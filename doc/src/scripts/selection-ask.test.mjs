@@ -112,3 +112,35 @@ test('shows the action only on release, not while the selection changes', () => 
   document.listeners.selectionchange();
   expect(button.hidden).toBe(true);
 });
+
+test('destroy hides the button and aborts registered listeners', () => {
+  const signals = [];
+  const target = () => ({
+    listeners: {},
+    addEventListener(name, fn, opts) {
+      this.listeners[name] = fn;
+      if (opts && typeof opts === 'object' && opts.signal) signals.push(opts.signal);
+    },
+  });
+  const label = {};
+  const button = Object.assign(target(), {
+    hidden: true, style: {}, contains: node => node === button,
+    querySelector: () => label, getBoundingClientRect: () => ({ width: 100, height: 36 }),
+  });
+  const node = { nodeType: 1, closest: () => null };
+  const range = { commonAncestorContainer: node, getClientRects: () => [{ left: 150, top: 100, bottom: 120, width: 100, height: 20 }] };
+  const selection = { isCollapsed: false, rangeCount: 1, toString: () => 'Selected question', getRangeAt: () => range, removeAllRanges: vi.fn() };
+  const window = Object.assign(target(), { getSelection: () => selection, innerWidth: 800, innerHeight: 600 });
+  const document = Object.assign(target(), {
+    defaultView: window, getElementById: () => button,
+    querySelector: () => ({ contains: n => n === node }),
+  });
+  const api = setupSelectionAsk(document, askUi.en, vi.fn());
+  document.listeners.pointerup();
+  expect(button.hidden).toBe(false);
+  expect(signals.length).toBeGreaterThan(0);
+  expect(signals.every(s => !s.aborted)).toBe(true);
+  api.destroy();
+  expect(button.hidden).toBe(true);
+  expect(signals.every(s => s.aborted)).toBe(true);
+});

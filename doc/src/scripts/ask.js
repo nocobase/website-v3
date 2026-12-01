@@ -5,9 +5,14 @@ import { askUi, progressMessage } from '../lib/ask-ui.mjs';
 
 import { setupSelectionAsk } from './selection-ask.mjs';
 
-const root = document.querySelector('[data-ask-root]');
-const dialog = document.getElementById('docChat');
-if (root && dialog) {
+let currentDialog;
+let destroyDialog;
+let bindPage;
+let cleanupPage;
+
+function initDialog(root, dialog) {
+  const dialogController = new AbortController();
+  const { signal: dialogSignal } = dialogController;
   const ui = askUi[root.dataset.lang] || askUi.en;
   const articles = JSON.parse(root.dataset.articles);
   const paths = new Set(Object.keys(articles));
@@ -17,8 +22,6 @@ if (root && dialog) {
   const welcome = dialog.querySelector('[data-chat-welcome]');
   const composer = dialog.querySelector('[data-ask-form]');
   const send = dialog.querySelector('[data-chat-send]');
-  const launcher = document.querySelector('[data-chat-open]');
-  const forms = [...document.querySelectorAll('[data-ask-form]')];
   const quoteCard = dialog.querySelector('[data-chat-quote]');
   const quoteText = dialog.querySelector('[data-quote-text]');
   const quoteError = dialog.querySelector('[data-quote-error]');
@@ -39,7 +42,10 @@ if (root && dialog) {
   };
   let active;
   let selectionAsk;
+  let launcher;
+  let externalForms = [];
   let opener;
+  const isInsideDialog = el => el === composer || Boolean(dialog.contains?.(el));
   const element = (tag, text, className) => {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
@@ -49,8 +55,8 @@ if (root && dialog) {
   const scroll = () => viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'instant' });
   const busy = value => {
     selectionAsk?.setBusy(value);
-    forms.forEach(form => {
-      if (form !== composer) form.querySelector('button[type="submit"]').disabled = value;
+    externalForms.forEach(form => {
+      form.querySelector('button[type="submit"]').disabled = value;
     });
     send.type = value ? 'button' : 'submit';
     send.setAttribute('aria-label', value ? ui.cancel : ui.send);
@@ -177,37 +183,36 @@ if (root && dialog) {
       scroll();
     }
   };
-  selectionAsk = setupSelectionAsk(document, ui, text => {
-    setQuote(text);
-    open();
-  });
-  dialog.querySelector('[data-quote-remove]').addEventListener('click', () => {
-    setQuote('');
-    input.focus();
-  });
-  input.addEventListener('input', () => validateQuote(input.value));
-  forms.forEach(form => {
+  const bindForm = (form, isComposer, signal) => {
     form.addEventListener('submit', event => {
       event.preventDefault();
       const textarea = form.querySelector('textarea');
       let question = textarea.value;
       if (active || !question.trim()) return;
-      if (form === composer) {
+      if (isComposer) {
         if (!validateQuote(question)) return;
         question = withQuote(question);
       }
       textarea.value = '';
-      if (form === composer) setQuote('');
+      if (isComposer) setQuote('');
       submit(question);
-    });
+    }, { signal });
     form.querySelector('textarea').addEventListener('keydown', event => {
       if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); form.requestSubmit(); }
-    });
-  });
-  document.querySelectorAll('[data-ask-question]').forEach(button => button.addEventListener('click', () => submit(button.dataset.askQuestion)));
+    }, { signal });
+  };
+  dialog.querySelector('[data-quote-remove]').addEventListener('click', () => {
+    setQuote('');
+    input.focus();
+  }, { signal: dialogSignal });
+  input.addEventListener('input', () => validateQuote(input.value), { signal: dialogSignal });
+  bindForm(composer, true, dialogSignal);
+  for (const button of dialog.querySelectorAll?.('[data-ask-question]') || []) {
+    button.addEventListener('click', () => submit(button.dataset.askQuestion), { signal: dialogSignal });
+  }
   send.addEventListener('click', event => {
     if (active) { event.preventDefault(); active.abort(); }
-  });
+  }, { signal: dialogSignal });
   // Non-modal dialogs need explicit Escape handling, scoped to the sidebar.
   dialog.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.isComposing) return;
@@ -215,18 +220,86 @@ if (root && dialog) {
     event.stopPropagation();
     if (active) active.abort();
     else dialog.close();
-  });
-  dialog.querySelector('[data-chat-close]').addEventListener('click', () => dialog.close());
-  if (launcher) { launcher.addEventListener('click', open); }
+  }, { signal: dialogSignal });
+  dialog.querySelector('[data-chat-close]').addEventListener('click', () => dialog.close(), { signal: dialogSignal });
+  // On narrow viewports where the dialog covers the full screen, clicking a cited link collapses the overlay so the navigated page is visible while keeping the conversation intact.
+  dialog.addEventListener('click', event => {
+    const link = event.target?.closest?.('a[href]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+    if (typeof matchMedia === 'function' && matchMedia('(max-width: 600px)').matches) dialog.close();
+  }, { signal: dialogSignal });
   document.addEventListener('keydown', event => {
     if ((event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       dialog.open ? dialog.close() : open();
     }
-  });
+  }, { signal: dialogSignal });
   dialog.addEventListener('close', () => {
     // Closing hides the conversation; Stop or Escape during generation stops a request.
     if (launcher) { launcher.setAttribute('aria-expanded', 'false'); }
-    if (!document.querySelector('dialog[open]')) opener?.focus();
-  });
+    if (!document.querySelector('dialog[open]')) {
+      const target = opener && opener.isConnected !== false ? opener : launcher;
+      target?.focus();
+    }
+  }, { signal: dialogSignal });
+
+  return {
+    destroy() {
+      active?.abort();
+      dialogController.abort();
+    },
+    bindPage() {
+      const pageController = new AbortController();
+      const { signal } = pageController;
+      launcher = document.querySelector('[data-chat-open]');
+      if (launcher) {
+        launcher.setAttribute('aria-expanded', String(Boolean(dialog.open)));
+        launcher.addEventListener('click', open, { signal });
+      }
+      externalForms = [...document.querySelectorAll('[data-ask-form]')].filter(f => !isInsideDialog(f));
+      for (const form of externalForms) {
+        form.querySelector('button[type="submit"]').disabled = Boolean(active);
+        bindForm(form, false, signal);
+      }
+      for (const button of [...document.querySelectorAll('[data-ask-question]')].filter(b => !isInsideDialog(b))) {
+        button.addEventListener('click', () => submit(button.dataset.askQuestion), { signal });
+      }
+      selectionAsk = setupSelectionAsk(document, ui, text => {
+        setQuote(text);
+        open();
+      });
+      selectionAsk?.setBusy(Boolean(active));
+      return () => {
+        selectionAsk?.destroy?.();
+        selectionAsk = undefined;
+        externalForms = [];
+        pageController.abort();
+      };
+    },
+  };
 }
+
+function mount() {
+  cleanupPage?.();
+  cleanupPage = undefined;
+  const root = document.querySelector('[data-ask-root]');
+  const dialog = document.getElementById('docChat');
+  if (!root || !dialog) {
+    destroyDialog?.();
+    destroyDialog = undefined;
+    currentDialog = undefined;
+    bindPage = undefined;
+    return;
+  }
+  if (dialog !== currentDialog) {
+    destroyDialog?.();
+    currentDialog = dialog;
+    const instance = initDialog(root, dialog);
+    destroyDialog = instance.destroy;
+    bindPage = instance.bindPage;
+  }
+  cleanupPage = bindPage?.();
+}
+
+mount();
+document.addEventListener('astro:page-load', mount);

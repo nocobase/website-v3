@@ -249,3 +249,175 @@ test('removing a quote preserves the draft; oversized combinations never send or
   await new Promise(resolve => setImmediate(resolve));
   expect(requests[0].question).toBe('问'.repeat(30));
 });
+
+test('persisted dialog keeps open state, messages and in-flight stream across astro:page-load', async () => {
+  class TrackedElement extends Element {
+    attrs = {};
+    focused = 0;
+    setAttribute(k, v) { this.attrs[k] = v; }
+    focus() { this.focused++; }
+    addEventListener(event, handler, opts) {
+      if (opts?.signal?.aborted) return;
+      this.listeners[event] = handler;
+      opts?.signal?.addEventListener('abort', () => {
+        if (this.listeners[event] === handler) delete this.listeners[event];
+      }, { once: true });
+    }
+  }
+  const dialog = new TrackedElement();
+  dialog.dataset = { lang: 'en', articles: '{}', endpoint: '/docs-ai' };
+  const composer = dialog.querySelector('[data-ask-form]');
+  const input = dialog.querySelector('textarea');
+  composer.nodes.textarea = input;
+  dialog.contains = el => el === composer;
+
+  const launcher1 = new TrackedElement();
+  launcher1.isConnected = true;
+  let currentLauncher = launcher1;
+  let externalForms = [];
+  const document = new TrackedElement();
+  document.activeElement = launcher1;
+  document.querySelector = selector => {
+    if (selector === '[data-ask-root]') return dialog;
+    if (selector === '[data-chat-open]') return currentLauncher;
+    if (selector === 'dialog[open]') return dialog.open ? dialog : null;
+    return null;
+  };
+  document.querySelectorAll = selector => selector === '[data-ask-form]' ? [composer, ...externalForms] : [];
+  document.getElementById = id => id === 'docChat' ? dialog : null;
+  document.createElement = tag => Object.assign(new TrackedElement(), { tag });
+
+  const selectionApis = [];
+  const location = { pathname: '/core/' };
+  const requests = [];
+  let stream;
+  const response = new Response(new ReadableStream({ start(controller) { stream = controller; } }));
+
+  runInNewContext(readFileSync(new URL('./ask.js', import.meta.url), 'utf8').replace(/^import .*;\n/gm, ''), {
+    document, AbortController, setTimeout, clearTimeout,
+    location, askUi, progressMessage, answerRequest, readAnswer, verifiedCitations,
+    sessionId: () => 'test',
+    setupSelectionAsk: () => {
+      const api = { busy: false, destroyed: false, setBusy(v) { this.busy = v; }, destroy() { this.destroyed = true; } };
+      selectionApis.push(api);
+      return api;
+    },
+    fetch: async (_url, options) => {
+      requests.push(JSON.parse(options.body));
+      if (requests.length === 1) return response;
+      throw new Error('offline');
+    },
+  });
+
+  // Start a streaming request on Page 1.
+  input.value = 'How does routing work?';
+  composer.listeners.submit({ preventDefault() {} });
+  expect(dialog.open).toBe(true);
+  expect(launcher1.attrs['aria-expanded']).toBe('true');
+
+  // Navigate to Page 2 (Home): same persisted dialog, new launcher and external Home form.
+  launcher1.isConnected = false;
+  const launcher2 = new TrackedElement();
+  launcher2.isConnected = true;
+  const homeForm = new TrackedElement();
+  const homeInput = new TrackedElement();
+  const homeSubmit = new TrackedElement();
+  homeForm.nodes.textarea = homeInput;
+  homeForm.nodes['button[type="submit"]'] = homeSubmit;
+  currentLauncher = launcher2;
+  externalForms = [homeForm];
+  location.pathname = '/';
+  document.listeners['astro:page-load']();
+
+  expect(selectionApis).toHaveLength(2);
+  expect(selectionApis[0].destroyed).toBe(true);
+  expect(selectionApis[1].busy).toBe(true);
+  expect(launcher2.attrs['aria-expanded']).toBe('true');
+  expect(homeSubmit.disabled).toBe(true);
+  expect(dialog.open).toBe(true);
+
+  // Finish the in-flight stream started on Page 1: it still renders into the persisted dialog.
+  stream.enqueue(new TextEncoder().encode(JSON.stringify({ type: 'answer', data: { status: 'insufficient_evidence', answer: '', citations: [] } }) + '\n'));
+  stream.close();
+  await new Promise(resolve => setImmediate(resolve));
+  await new Promise(resolve => setImmediate(resolve));
+  const messages = dialog.querySelector('.doc-chat-messages');
+  expect(messages.children[0].children[0].textContent).toBe('How does routing work?');
+  expect(messages.children[1].children[0].children[0].textContent).toBe(askUi.en.insufficient_evidence);
+  expect(homeSubmit.disabled).toBe(false);
+  expect(selectionApis[1].busy).toBe(false);
+
+  // Submitting from the new page's form uses the new pathname.
+  homeInput.value = 'Second question';
+  homeForm.listeners.submit({ preventDefault() {} });
+  await new Promise(resolve => setImmediate(resolve));
+  expect(requests[0].currentPage).toBe('https://docs.nocobase.com/core/');
+  expect(requests[1].currentPage).toBe('https://docs.nocobase.com/');
+
+  // Closing focuses the current page's launcher since Page 1's opener is detached.
+  dialog.close();
+  dialog.listeners.close();
+  expect(launcher2.attrs['aria-expanded']).toBe('false');
+  expect(launcher1.focused).toBe(0);
+  expect(launcher2.focused).toBe(1);
+});
+
+test('replacing the dialog on language switch aborts in-flight requests and rebinds to the new dialog', async () => {
+  class TrackedElement extends Element {
+    addEventListener(event, handler, opts) {
+      if (opts?.signal?.aborted) return;
+      this.listeners[event] = handler;
+      opts?.signal?.addEventListener('abort', () => {
+        if (this.listeners[event] === handler) delete this.listeners[event];
+      }, { once: true });
+    }
+  }
+  const makeDialog = lang => {
+    const dialog = new TrackedElement();
+    dialog.dataset = { lang, articles: '{}', endpoint: '/docs-ai' };
+    const composer = dialog.querySelector('[data-ask-form]');
+    composer.nodes.textarea = dialog.querySelector('textarea');
+    dialog.contains = el => el === composer;
+    return { dialog, composer };
+  };
+  let activePair = makeDialog('en');
+  const document = new TrackedElement();
+  document.querySelector = selector => selector === '[data-ask-root]' ? activePair.dialog : null;
+  document.querySelectorAll = () => [];
+  document.getElementById = id => id === 'docChat' ? activePair.dialog : null;
+  document.createElement = tag => Object.assign(new TrackedElement(), { tag });
+
+  const signals = [];
+  const requests = [];
+  runInNewContext(readFileSync(new URL('./ask.js', import.meta.url), 'utf8').replace(/^import .*;\n/gm, ''), {
+    document, AbortController, setTimeout, clearTimeout,
+    location: { pathname: '/' }, askUi, progressMessage, answerRequest,
+    sessionId: () => 'test',
+    setupSelectionAsk: () => ({ setBusy() {}, destroy() {} }),
+    fetch: (_url, options) => new Promise((_resolve, reject) => {
+      requests.push(JSON.parse(options.body));
+      signals.push(options.signal);
+      options.signal.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
+    }),
+  });
+
+  activePair.dialog.querySelector('textarea').value = 'English question';
+  activePair.composer.listeners.submit({ preventDefault() {} });
+  expect(signals).toHaveLength(1);
+  expect(signals[0].aborted).toBe(false);
+
+  // Switch to zh-CN: Astro mounts a fresh dialog because transition:persist ID differs by lang.
+  const zhPair = makeDialog('zh-CN');
+  activePair = zhPair;
+  document.listeners['astro:page-load']();
+  await new Promise(resolve => setImmediate(resolve));
+
+  expect(signals[0].aborted).toBe(true);
+  zhPair.dialog.querySelector('textarea').value = '中文问题';
+  zhPair.composer.listeners.submit({ preventDefault() {} });
+  expect(requests[1].language).toBe('zh-CN');
+  expect(zhPair.dialog.open).toBe(true);
+  // Stop cleanly so timers are cleared.
+  zhPair.dialog.querySelector('[data-chat-send]').listeners.click({ preventDefault() {} });
+  await new Promise(resolve => setImmediate(resolve));
+});

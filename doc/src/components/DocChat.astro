@@ -8,7 +8,7 @@ const ui = askUi[lang] || askUi.en;
 const articles = Object.fromEntries(getSite().pages.filter(p => !p.placeholder).map(p => [p.url, p.title]));
 ---
 <button id="docSelectionAsk" class="doc-selection-ask" type="button" hidden aria-controls="docChat" aria-haspopup="dialog" data-pagefind-ignore><Icon name="sparkles" /><span>{ui.selectionAsk}</span></button>
-<dialog class="doc-chat" id="docChat" aria-labelledby="chat-title" data-ask-root data-endpoint={endpoint} data-site-id={siteId} data-lang={lang} data-articles={JSON.stringify(articles)} data-pagefind-ignore>
+<dialog class="doc-chat" id="docChat" transition:persist={`doc-chat-${lang}`} aria-labelledby="chat-title" data-ask-root data-endpoint={endpoint} data-site-id={siteId} data-lang={lang} data-articles={JSON.stringify(articles)} data-pagefind-ignore>
   <header class="doc-chat-head"><h2 id="chat-title"><Icon name="sparkles" />{ui.title}</h2><button type="button" data-search-open aria-label={ui.search} title={ui.search}><Icon name="search" /></button><button type="button" data-chat-close aria-label={ui.close}><Icon name="x" /></button></header>
   <div class="doc-chat-scroll">
     <div class="doc-chat-welcome" data-chat-welcome>

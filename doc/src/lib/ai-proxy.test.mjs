@@ -13,7 +13,7 @@ async function listen(handler) {
 }
 afterEach(async () => { await Promise.all(servers.splice(0).map(server => new Promise(resolve => { server.close(resolve); server.closeAllConnections(); }))); });
 
-it('streams progress before completion and preserves request security headers and body', async () => {
+it.each(['v1', 'v3'])('streams progress on %s and preserves request headers and body', async version => {
   let seen, finish;
   const target = await listen(async (req, res) => {
     let body = '';
@@ -25,11 +25,11 @@ it('streams progress before completion and preserves request security headers an
   });
   const proxy = createAiProxy(target);
   const local = await listen((req, res) => proxy(req, res));
-  const response = await fetch(`${local}/docs-ai/v1/answers/stream/`, { method: 'POST', headers: { origin: 'http://localhost:4322', 'x-docs-ai-session': 'session-1', cookie: 'private=1' }, body: '{"question":"Core?"}' });
+  const response = await fetch(`${local}/docs-ai/${version}/answers/stream/`, { method: 'POST', headers: { origin: 'http://localhost:4322', 'x-docs-ai-session': 'session-1', cookie: 'private=1' }, body: '{"question":"Core?"}' });
   expect(response.headers.get('x-request-id')).toBe('request-1');
   const reader = response.body.getReader();
   expect(new TextDecoder().decode((await reader.read()).value)).toBe('{"type":"progress"}\n');
-  expect(seen).toEqual({ path: '/v1/answers/stream', origin: 'http://localhost:4322', session: 'session-1', cookie: undefined, body: '{"question":"Core?"}' });
+  expect(seen).toEqual({ path: `/${version}/answers/stream`, origin: 'http://localhost:4322', session: 'session-1', cookie: undefined, body: '{"question":"Core?"}' });
   finish();
   expect(new TextDecoder().decode((await reader.read()).value)).toBe('{"type":"answer"}\n');
   await reader.cancel();
@@ -42,6 +42,6 @@ it('is opt-in and cannot proxy arbitrary paths', async () => {
   expect((await fetch(`${local}/core/`)).status).toBe(204);
   expect((await fetch(`${local}/docs-ai/../../secret`)).status).toBe(204);
   expect((await fetch(`${local}/docs-ai/secret`)).status).toBe(404);
-  expect((await fetch(`${local}/docs-ai/v1/answers/stream`)).status).toBe(404);
+  expect((await fetch(`${local}/docs-ai/v3/answers/stream`)).status).toBe(404);
   expect((await fetch(`${local}/docs-ai/health/ready`)).status).toBe(502);
 });

@@ -1,5 +1,5 @@
 ---
-title: Accounts, permissions and operations
+title: Platform accounts and operations
 metaDescription: Manage the provider team's accounts and roles on the platform, limit which tenants each person can manage, and follow the platform's state through the operations monitor, logs and platform overview.
 ---
 

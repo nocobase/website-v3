@@ -34,21 +34,39 @@ pnpm check:portal-archive storage/exports/dist.tar.gz
 
 ## 由 CI 自动推送版本包
 
-除了在界面上传，也可以让租户应用的 CI 在每次构建后直接把版本包推送到平台端。推送的结果和界面上传相同：版本进入**测试中**，版本包里的门户自动登记到**门户目录**，不会开通租户，也不会升级已有租户。
+租户应用的开发团队可以在 CI 里发版后直接把版本包推送到平台端，不用管理员手动上传。推送的版本同样进入**测试中**，门户自动登记；发布给正式租户仍需要管理员确认。
 
-1. 在租户应用项目中生成部署配置 `deploy.yml`，其中的平台地址填平台端的访问地址（包含 `/main` 这样的路径），并提交到代码仓库。生成方法见[开发与部署子应用](../../multi-app/development.md)。
-2. 在平台端打开**系统设置**中的 API Key 设置，为 CI 新建一个 API Key，并确保它有上传构建产物的权限。
-3. 在 CI 的密钥配置中注入 `NB_DEPLOY_SERVER`（平台地址，与 `deploy.yml` 一致）和 `NB_DEPLOY_API_KEY`，不要把 API Key 写进仓库。
-4. 在 CI 中执行构建并推送：
+### 创建 API 密钥
+
+在平台端打开**系统设置 → API 密钥**，点击**新建密钥**：
+
+| 字段 | 怎么填 |
+| --- | --- |
+| 名称 | 写清是谁、在哪用，例如“财务应用 CI” |
+| 可推送的应用 | 选择**指定应用**；选择**全部应用**时，还可以推送平台上还没有的新应用 |
+| 有效期 | 密钥到期后推送会失败，需要轮换或新建 |
+
+创建后密钥只显示一次。复制后保存到 CI 的密钥变量，例如 `NB_PLATFORM_API_KEY`，不要写进代码仓库。这个密钥只能上传所选应用的新版本，不能发布版本，也不能访问平台的其他功能。
+
+在密钥列表中可以轮换、编辑、停用或删除密钥。轮换后旧密钥立即失效，记得同步更新 CI 里的变量。
+
+### 在 CI 中推送
+
+在租户应用的 CI 里，打 tag 发版后先按[准备版本包](#准备版本包)构建，再执行推送。在 **API 密钥**页点击**接入说明**，可以复制已经填好平台地址的命令：
 
 ```bash
-pnpm nocobase deploy artifact upload --build --yes --json
+OPERATION_KEY=$(node -e "console.log(Date.now() + '.' + crypto.randomUUID())")
+curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/artifacts/import" \
+  -H "x-api-key: $NB_PLATFORM_API_KEY" \
+  -H "Idempotency-Key: $OPERATION_KEY" \
+  -H "Content-Type: application/gzip" \
+  --data-binary @storage/exports/dist.tar.gz
 ```
 
-命令以 `--json` 输出结果，CI 根据 `ok` 和退出码判断是否成功。推送成功后，在**应用与版本**中能看到新版本。
+- `Idempotency-Key` 每次推送生成一个新值。网络中断后用同一个值重试，不会重复上传。
+- 推送失败时命令以非零状态退出，CI 任务会显示失败。常见原因是密钥已停用或过期，或者推送的应用不在密钥允许的范围内。
 
-> [!NOTE]
-> CI 只负责推送版本包。开通租户请在平台端的**租户管理**中操作：直接用部署命令创建的实例，不会建立租户、门户授权和租户管理员的关系。
+推送成功后，新版本出现在**应用与版本**中，状态为测试中。
 
 ## 验证后发布给正式租户
 

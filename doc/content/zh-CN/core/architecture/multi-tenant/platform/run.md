@@ -1,72 +1,111 @@
 ---
 title: 部署平台端
-metaDescription: 准备环境、配置访问地址和管理员，启动多租户平台端并确认运行节点就绪。
+metaDescription: 使用交付的平台端镜像，通过 Docker Compose 部署平台端，填写 License Key 并确认运行节点就绪。
 ---
 
-按下面的步骤安装并启动平台端，用管理员账号登录，再确认运行节点已就绪，就可以开始上传版本、开通租户。
+按下面的步骤用交付的镜像部署平台端，用管理员账号登录并填写授权，再确认运行节点已就绪，就可以开始上传版本、开通租户。
 
-## 准备环境
+## 开始前
 
-- Node.js 24 或更高版本，pnpm 11.11.0。
-- 对私有仓库 [nocobase/nocobase3-pro](https://github.com/nocobase/nocobase3-pro) 的读权限。平台端通过子模块引用它，没有权限时初始化会失败。
-- 一个浏览器和租户应用都能访问的 **HTTPS 地址**，例如 `https://tenants.example.com`。租户管理员用平台账号登录租户应用时走统一登录（SSO，一处登录、多个应用通用），这一步要求 HTTPS。只想先看看平台界面时，可以暂时用局域网地址。
+多租户平台属于企业版能力。平台端镜像和 License Key 请[联系我们](https://www.nocobase.com/zh-CN/contact/)获取。
 
-获取代码并安装依赖：
+请准备：
 
-```bash
-git clone https://github.com/nocobase/multi-tenant-platform-app.git
-cd multi-tenant-platform-app
-git submodule update --init --recursive -- vendor/nocobase3-pro
-pnpm install --frozen-lockfile
-```
-
-以后切换分支或拉取更新后，再执行一次 `git submodule update` 命令，然后重新安装依赖。
-
-## 配置访问地址与管理员
-
-首次运行时生成配置文件：
-
-```bash
-pnpm nocobase config init --dialect sqlite
-```
-
-打开生成的 `config.yml`，保留其中已生成的密钥和数据库配置，修改或补充以下几项：
-
-```yaml
-app:
-  publicOrigin: https://tenants.example.com
-
-users:
-  initialAdmin:
-    username: platform_admin
-    email: admin@example.com
-    password: <你的强密码>
-
-i18n:
-  defaultLocale: zh-CN
-```
-
-| 配置 | 说明 |
-| --- | --- |
-| `app.publicOrigin` | 平台对外的访问地址，只写协议、域名和端口，不带 `/main` 这样的路径 |
-| `users.initialAdmin` | 第一个管理员账号。只在用户表为空时创建，之后修改这里不会改动已有账号 |
-| `i18n.defaultLocale` | 界面默认语言 |
+- **一台装有 Docker 和 Docker Compose 的服务器**，能访问交付的镜像仓库。离线安装时，先用 `docker load -i <镜像包>` 导入镜像。平台托管的租户实例也运行在这台服务器上，磁盘和内存按租户数量预留。
+- **平台端的访问地址**。正式使用需要 HTTPS 地址，例如 `https://tenants.example.com`：租户管理员用平台账号登录租户应用时会经过统一登录（SSO，一处登录、多个应用通用），这一步要求 HTTPS。只想先看界面时，可以暂时用 `http://<服务器 IP>:13000`。
 
 > [!NOTE]
-> 在创建第一个租户之前确定访问地址和路径，之后不要再改。每个租户的访问地址都挂在平台地址下（例如 `https://tenants.example.com/main/tenant-xxx/`），当前版本不支持事后迁移这些地址。
+> 在开通第一个租户之前确定访问地址，之后不要再改。每个租户的访问地址都挂在平台地址下，例如 `https://tenants.example.com/main/tenant-xxx/`，当前版本不支持事后迁移这些地址。
 
-HTTPS 代理或隧道应转发到平台的端口，并保留完整路径、支持 WebSocket 和 Cookie。
+下文用 `<平台端镜像>` 表示交付的镜像名称和版本标签，替换为实际值。
 
-## 启动平台端
+## 准备部署目录和配置
 
-检查配置后启动：
+在服务器上创建部署目录。镜像以 UID `1000` 的用户运行，需要能写入部署目录和 `storage/`：
 
 ```bash
-pnpm nocobase config check
-APP_BASE_PATH=/main pnpm dev
+mkdir -p /srv/multi-tenant/storage
+cd /srv/multi-tenant
+sudo chown 1000:1000 . storage
 ```
 
-终端会打印实际访问地址，例如 `http://127.0.0.1:13000/main/`。用你配置的管理员账号登录。第一次登录时，租户列表为空，系统不会自动创建示例租户或账号。下图是开通了一个租户之后的租户管理页。
+用镜像中的命令生成 `config.yml`：
+
+```bash
+docker run --rm \
+  --mount "type=bind,src=$PWD,dst=/config" \
+  <平台端镜像> \
+  node dist/cli/index.js config init \
+  --dialect sqlite \
+  --config /config/config.yml
+```
+
+设置第一个管理员的密码：
+
+```bash
+read -r -s -p 'Initial admin password: ' ADMIN_PASSWORD
+export ADMIN_PASSWORD
+
+docker run --rm \
+  -e ADMIN_PASSWORD \
+  -e APP_CONFIG_FILE=/config/config.yml \
+  --mount "type=bind,src=$PWD,dst=/config" \
+  <平台端镜像> \
+  node dist/cli/index.js config set \
+  --from-env users.initialAdmin.password=ADMIN_PASSWORD
+
+unset ADMIN_PASSWORD
+```
+
+默认管理员用户名为 `nocobase`。初始管理员只在第一次启动、用户表为空时创建，之后修改配置不会重置已有账号。
+
+`config.yml` 中的密钥要和数据库一起备份，并限制访问。以后重启或升级时沿用这份配置，不要重新生成。
+
+示例使用 SQLite，数据保存在 `storage/` 中。使用 PostgreSQL 等外部数据库时，生成配置时把 `--dialect` 换成对应的数据库，再在 `config.yml` 中填写连接信息。
+
+## 创建 Compose 文件
+
+在部署目录创建 `docker-compose.yml`，把镜像名和访问地址替换为实际值：
+
+```yaml
+services:
+  platform:
+    image: <平台端镜像>
+    init: true
+    restart: unless-stopped
+    ports:
+      - '13000:13000'
+    environment:
+      APP_BASE_PATH: /main
+      APP_PUBLIC_ORIGIN: https://tenants.example.com
+    volumes:
+      - type: bind
+        source: ./config.yml
+        target: /app/config.yml
+        read_only: true
+      - type: bind
+        source: ./storage
+        target: /app/storage
+```
+
+- `APP_PUBLIC_ORIGIN` 是用户访问平台的协议、域名和端口，不包含 `/main`。
+- `storage/` 保存平台的数据库、上传的版本包，以及平台托管的租户实例和它们的数据，必须持久保存并定期备份。
+- 使用 HTTPS 时，在反向代理上把请求转发到服务器的 `13000` 端口，保留完整路径，并支持 WebSocket 和 Cookie。代理在同一台服务器时，可以把端口映射改为 `127.0.0.1:13000:13000`。
+
+## 启动并登录
+
+在部署目录执行：
+
+```bash
+docker compose -p multi-tenant run --rm --no-deps platform \
+  node dist/cli/index.js config check --connect
+
+docker compose -p multi-tenant up -d --wait --wait-timeout 180
+```
+
+第一条命令检查配置和数据库连接，第二条启动平台端并等待健康检查通过。第一次启动会自动建表并创建管理员。超时或启动失败时，用 `docker compose -p multi-tenant logs --tail=100 platform` 查看日志。
+
+打开 `<访问地址>/main/`，用 `nocobase` 和刚才设置的密码登录。第一次登录时，租户列表为空，系统不会创建示例租户或账号。下图是开通了一个租户之后的租户管理页。
 
 ![平台端的租户管理页，左侧是运营和管理两组菜单。](/assets/core/multi-tenant/platform-tenants.png)
 
@@ -81,22 +120,16 @@ APP_BASE_PATH=/main pnpm dev
 | 运维监控 | 运行节点、实例和告警 |
 | 账号、角色与权限 | 平台人员的账号和他们能做的事 |
 | 日志 | 登录日志和操作日志 |
-| 系统设置 | 品牌、登录安全、消息通知、备份、AI 模型等平台设置 |
+| 系统设置 | 品牌、登录安全、消息通知、备份、AI 模型、API 密钥和授权等平台设置 |
 
-正式运行时改用生产模式：
+## 填写 License Key
 
-```bash
-pnpm build
-pnpm nocobase config check
-APP_BASE_PATH=/main pnpm start
-```
-
-用进程管理器保持平台端运行。不要让开发进程和生产进程同时使用同一套数据库和存储目录。
+平台端使用交付的 License Key 授权。第一次登录后按页面提示填写，也可以在**系统设置 → 授权**中填写，并查看授权状态和可用的新版本。
 
 ## 检查运行节点
 
-平台托管的租户实例由**运行节点**启动和运行。平台端启动时会自动启动默认的 `Local Host` 节点，它与平台运行在同一台机器上。
+平台托管的租户实例由**运行节点**启动和运行。平台端启动时会自动启动默认的 `Local Host` 节点，它和平台端运行在同一个容器中，不需要另外开放端口：浏览器通过平台地址访问各个租户。
 
-打开**运维监控**的「部署节点」页签，确认 `Local Host` 显示为就绪。节点只能在 `config.yml` 的 `deployment.nodes` 中配置，不能在页面上新建；修改节点配置后需要重启平台端。
+打开**运维监控**的「部署节点」页签，确认 `Local Host` 显示为就绪。
 
-节点就绪后，继续[发布版本](publish-versions.md)。
+**完成的标志**：管理员可以登录，License Key 已生效，`Local Host` 节点就绪。接下来[发布版本](publish-versions.md)。

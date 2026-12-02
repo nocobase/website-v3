@@ -207,8 +207,8 @@ export default defineDocsConfig({
   // Opt in only after verifying the service allows the site's browser origin.
   // Public URL of the documentation answer service; never put model credentials here.
   ask: {
-    // Must match a key under sites in the service YAML. Omit for its default site.
-    siteId: process.env.DOCS_AI_SITE_ID ?? (process.env.NODE_ENV === 'development' ? 'nocobase-v3' : undefined),
+    // The v3 route selects the corpus. An explicit ID must match its configured v3Site.
+    siteId: process.env.DOCS_AI_SITE_ID || undefined,
     endpoint: process.env.DOCS_AI_API_URL ?? ((process.env.DOCS_AI_PROXY_TARGET || process.env.NODE_ENV === 'development') ? '/docs-ai' : ''),
   },
   // Same IDs as the website for now (the data lands in one account; reports tell the sites apart by hostname). Change them here to give the docs their own.

@@ -11,7 +11,7 @@ export function createAiProxy(target) {
     const path = (req.url || '').split('?')[0];
     if (!path.startsWith('/docs-ai/')) return false;
     const route = path.slice('/docs-ai/'.length).replace(/\/$/, '');
-    const allowed = req.method === 'POST' ? ['v1/answers', 'v1/answers/stream'] : req.method === 'GET' ? ['health/live', 'health/ready'] : [];
+    const allowed = req.method === 'POST' ? ['v1/answers', 'v1/answers/stream', 'v3/answers', 'v3/answers/stream'] : req.method === 'GET' ? ['health/live', 'health/ready'] : [];
     if (!allowed.includes(route)) { res.writeHead(404); res.end(); return true; }
     // Keep browser security/session headers. Credentials for the model never enter this proxy.
     const headers = {};

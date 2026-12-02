@@ -1,0 +1,51 @@
+---
+title: Multi-tenancy overview
+metaDescription: Learn what the platform and the tenant application each do, how tenants are isolated, and which permissions the service provider and each customer manage.
+---
+
+Multi-tenancy delivers one business application to many customers. The service provider deploys one platform and provisions a separately running tenant application for each customer (tenant). Each tenant's data, configuration and files are isolated from the others, and each tenant can have its own modules, its own expiry date and its own upgrade schedule.
+
+For example, a provider of a laboratory management system provisions two laboratories:
+
+| Customer | Modules provisioned | What the customer sees after signing in |
+| --- | --- | --- |
+| Northwind Research Lab | Equipment, Reagents, Inspections | Three portal entries on the workbench |
+| Contoso Lab | Equipment | Only Equipment on the workbench |
+
+Both laboratories use the same version of the application, but each runs its own copy and their data never mixes. If Contoso Lab later buys Reagents, the provider selects it on the platform; no extra development is needed.
+
+## Platform and tenant application
+
+Multi-tenancy consists of two applications:
+
+| | Platform | Tenant application |
+| --- | --- | --- |
+| Used by | The provider's operations, release, SRE and customer support staff | Each customer's administrators and employees |
+| Used for | Uploading versions, provisioning tenants, licensing portals, renewals, upgrades and troubleshooting | Day-to-day business: opening portals and managing the customer's own people and permissions |
+| Copies running | One | One per tenant |
+
+::figure multi-tenant-roles | The platform manages every tenant; each tenant runs its own tenant application and can use only the portals it is licensed for.
+
+The platform stores only each tenant's provisioning information, license and running state, never its business data. Business data stays in each tenant's own application.
+
+## Tenants, instances and portals
+
+- **Tenant**: one customer, together with its tenant administrators, licensed portals, user limits and license expiry date.
+- **Instance**: the copy of the tenant application actually running for a tenant, with its own database, configuration and address. Platform-hosted instances run on the platform's **runtime nodes** (the background service that starts and runs instances); self-hosted instances run on the customer's own servers.
+- **Portal**: a business entry in the tenant application, such as Equipment or Reagents. One instance can contain several portals that share the instance's sign-in and data. For how portals are developed, see [Multi-portal](../multi-portal/create-app.md).
+
+Different customers' data lives in their own instances' databases and is invisible to each other. Within one customer, which portals and data an employee can see is decided by roles and permissions in the tenant application.
+
+## Three kinds of permissions
+
+| Permission | Question it answers | Where it is set |
+| --- | --- | --- |
+| Tenant administrators | Who can sign in to this tenant with a platform account and become its administrator | On the platform, in the tenant's **Tenant administrators** tab |
+| Portal licenses | Which portals the tenant can use, how many users it can have and until when | On the platform, in the tenant's **License & portals** tab |
+| Business permissions | Which portals an employee of the customer can open and what they can do there | In the tenant application, under **Roles and permissions** |
+
+The provider decides what the customer has bought; the tenant administrators decide who inside the customer can use what.
+
+## Next steps
+
+Start by [deploying the platform](platform/run.md), then [publish a version](platform/publish-versions.md) and [provision tenants](platform/create-tenants.md).

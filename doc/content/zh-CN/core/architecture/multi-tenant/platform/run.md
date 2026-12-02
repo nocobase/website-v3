@@ -1,6 +1,6 @@
 ---
 title: 部署平台端
-metaDescription: 使用交付的平台端镜像，通过 Docker Compose 部署平台端，填写 License Key 并确认运行节点就绪。
+metaDescription: 使用交付的平台端镜像，通过 Docker Compose 部署平台端，填写 License Key、确认运行节点就绪，以及升级平台端。
 ---
 
 按下面的步骤用交付的镜像部署平台端，用管理员账号登录并填写授权，再确认运行节点已就绪，就可以开始上传版本、开通租户。
@@ -133,3 +133,19 @@ docker compose -p multi-tenant up -d --wait --wait-timeout 180
 打开**运维监控**的「部署节点」页签，确认 `Local Host` 显示为就绪。
 
 **完成的标志**：管理员可以登录，License Key 已生效，`Local Host` 节点就绪。接下来[发布版本](publish-versions.md)。
+
+## 升级平台端
+
+平台端发布新版本时，服务商会提供新的镜像版本标签。升级步骤：
+
+1. 备份部署目录中的 `storage/` 和 `config.yml`。`storage/` 里有平台数据库、版本包和平台托管的所有租户实例，务必完整备份。
+2. 把 `docker-compose.yml` 中的镜像换成新的版本标签，然后在部署目录执行：
+
+   ```bash
+   docker compose -p multi-tenant up -d --wait --wait-timeout 180
+   ```
+
+3. 登录平台端，确认左下角的版本号已更新，`Local Host` 节点就绪，租户列表中的租户正常运行。
+
+沿用原来的 `config.yml` 和 `storage/`，不要重新生成配置。新版本启动时会自动完成数据库升级。升级平台端不会升级租户应用，租户的升级见[升级租户](upgrade.md)。
+

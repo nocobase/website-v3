@@ -7,7 +7,7 @@ metaDescription: 把租户应用的版本包上传到平台端，用测试租户
 
 ## 准备版本包
 
-版本包由开发人员在租户应用仓库 [multi-tenant-sub-app](https://github.com/nocobase/multi-tenant-sub-app) 的根目录构建。构建的目标平台要与运行节点所在的机器一致，例如运行节点是 Linux x64、Node.js 24：
+版本包由开发人员在租户应用的项目根目录构建。构建的目标平台要与运行节点所在的机器一致，例如运行节点是 Linux x64、Node.js 24：
 
 ```bash
 pnpm build --target linux-x64 --node-version 24 --tar

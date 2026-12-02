@@ -124,7 +124,7 @@ docker compose -p multi-tenant up -d --wait --wait-timeout 180
 
 ## 填写 License Key
 
-平台端使用交付的 License Key 授权。第一次登录后按页面提示填写，也可以在**系统设置 → 授权**中填写，并查看授权状态和可用的新版本。
+平台端使用交付的 License Key 授权。管理员可在**系统设置 → 授权**中填写，并查看授权状态和可用的新版本。
 
 ## 检查运行节点
 

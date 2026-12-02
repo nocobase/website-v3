@@ -1,4 +1,4 @@
 ---
-title: "テナントのライセンスを管理する"
+title: "テナントを管理する"
 status: placeholder
 ---

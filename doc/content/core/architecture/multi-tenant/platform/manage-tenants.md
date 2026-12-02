@@ -1,4 +1,4 @@
 ---
-title: "Manage tenant licenses"
+title: "Manage tenants"
 status: placeholder
 ---

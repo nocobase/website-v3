@@ -88,6 +88,8 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
 
 包名来自版本包，平台据此识别应用，不能修改。
 
+不再售卖的应用，可以在同一个菜单中选择**停用应用**：停用后不能再用它新建租户，已有租户照常运行和升级。停用的应用会移到页面右上角的**已停用**里，可以随时恢复。
+
 ![编辑应用：修改显示名称、图标和行业。](/assets/core/multi-tenant/platform-app-edit.png)
 
 ## 整理门户目录

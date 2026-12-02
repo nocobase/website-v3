@@ -1,5 +1,5 @@
 ---
-title: 运行平台端
+title: 部署平台端
 metaDescription: 准备环境、配置访问地址和管理员，启动多租户平台端并确认运行节点就绪。
 ---
 
@@ -99,4 +99,4 @@ APP_BASE_PATH=/main pnpm start
 
 打开**运维监控**的「部署节点」页签，确认 `Local Host` 显示为就绪。节点只能在 `config.yml` 的 `deployment.nodes` 中配置，不能在页面上新建；修改节点配置后需要重启平台端。
 
-节点就绪后，继续[发布租户应用版本](publish-versions.md)。
+节点就绪后，继续[发布版本](publish-versions.md)。

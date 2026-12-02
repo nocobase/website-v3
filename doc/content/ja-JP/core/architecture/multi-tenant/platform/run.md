@@ -1,4 +1,4 @@
 ---
-title: "プラットフォームを起動する"
+title: "プラットフォームをデプロイする"
 status: placeholder
 ---

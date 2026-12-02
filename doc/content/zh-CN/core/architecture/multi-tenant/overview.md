@@ -48,4 +48,4 @@ metaDescription: 了解多租户的平台端与租户端分别做什么、租户
 
 ## 下一步
 
-从[运行平台端](platform/run.md)开始，再[发布租户应用版本](platform/publish-versions.md)和[开通租户](platform/create-tenants.md)。
+从[部署平台端](platform/run.md)开始，再[发布版本](platform/publish-versions.md)和[开通租户](platform/create-tenants.md)。

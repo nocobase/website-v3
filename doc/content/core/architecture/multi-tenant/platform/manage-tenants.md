@@ -1,4 +1,4 @@
 ---
-title: "Manage portal licenses and tenant administrators"
+title: "Manage tenant licenses"
 status: placeholder
 ---

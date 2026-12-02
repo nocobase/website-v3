@@ -1,4 +1,4 @@
 ---
-title: "Run the platform"
+title: "Deploy the platform"
 status: placeholder
 ---

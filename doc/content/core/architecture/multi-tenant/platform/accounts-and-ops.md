@@ -1,4 +1,4 @@
 ---
-title: "Platform accounts, roles and operations"
+title: "Accounts, permissions and operations"
 status: placeholder
 ---

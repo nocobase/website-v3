@@ -1,4 +1,4 @@
 ---
-title: "Publish tenant app versions"
+title: "Publish versions"
 status: placeholder
 ---

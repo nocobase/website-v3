@@ -1,4 +1,4 @@
 ---
-title: "プラットフォームのアカウント、ロールと運用"
+title: "アカウント権限と運用"
 status: placeholder
 ---

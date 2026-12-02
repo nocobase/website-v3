@@ -1,4 +1,4 @@
 ---
-title: "テナントアプリのバージョンを公開する"
+title: "バージョンを公開する"
 status: placeholder
 ---

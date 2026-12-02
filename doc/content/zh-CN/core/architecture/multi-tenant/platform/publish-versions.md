@@ -46,6 +46,8 @@ pnpm check:portal-archive storage/exports/dist.tar.gz
 | 可推送的应用 | 选择**指定应用**；选择**全部应用**时，还可以推送平台上还没有的新应用 |
 | 有效期 | 密钥到期后推送会失败，需要轮换或新建 |
 
+![新建 API 密钥：填写名称，选择可推送的应用和有效期。](/assets/core/multi-tenant/platform-api-key-create.png)
+
 创建后密钥只显示一次。复制后保存到 CI 的密钥变量，例如 `NB_PLATFORM_API_KEY`，不要写进代码仓库。这个密钥只能上传所选应用的新版本，不能发布版本，也不能访问平台的其他功能。
 
 在密钥列表中可以轮换、编辑、停用或删除密钥。轮换后旧密钥立即失效，记得同步更新 CI 里的变量。
@@ -62,6 +64,8 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
   -H "Content-Type: application/gzip" \
   --data-binary @storage/exports/dist.tar.gz
 ```
+
+![「接入说明」对话框中的推送命令和说明。](/assets/core/multi-tenant/platform-api-key-guide.png)
 
 - `Idempotency-Key` 每次推送生成一个新值。网络中断后用同一个值重试，不会重复上传。
 - 推送失败时命令以非零状态退出，CI 任务会显示失败。常见原因是密钥已停用或过期，或者推送的应用不在密钥允许的范围内。

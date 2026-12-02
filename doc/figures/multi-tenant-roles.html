@@ -1,0 +1,9 @@
+<div class="architecture-diagram" role="img" aria-label="服务商管理员在平台端开通和管理租户；每个租户运行一个独立的租户应用，租户管理员和员工在自己的租户应用中工作">
+<div class="platform"><strong>平台端</strong><span>multi-tenant-platform-app · 服务商管理员使用</span><div class="capability">发布版本 · 开通租户 · 授权门户 · 升级与运维<span>不保存租户的业务数据</span></div></div>
+<div class="arrow" aria-hidden="true">↓ 部署实例、下发许可证和租户管理员名单</div>
+<div class="tenant-apps">
+<div class="box tenant-app"><h3>北风实验室 · 租户应用</h3><div class="module-stack"><span>设备管理</span><span>试剂管理</span><span>实验室巡检</span></div><div class="base">独立的数据库、配置和文件</div></div>
+<div class="box tenant-app"><h3>康拓实验室 · 租户应用</h3><div class="module-stack"><span>设备管理</span></div><div class="base">独立的数据库、配置和文件</div></div>
+<div class="box tenant-app"><h3>私有部署租户 · 租户应用</h3><div class="module-stack"><span>设备管理</span><span>试剂管理</span></div><div class="base">运行在客户服务器，导入离线许可证</div></div>
+</div>
+</div>

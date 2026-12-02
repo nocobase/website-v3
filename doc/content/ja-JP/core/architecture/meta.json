@@ -15,8 +15,8 @@
       "path": "multi-app"
     },
     {
-      "type": "planned",
-      "title": "マルチテナンシー"
+      "type": "folder",
+      "path": "multi-tenant"
     }
   ]
 }

@@ -1,0 +1,66 @@
+{
+  "title": "Multi-tenancy",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview",
+      "title": "Overview"
+    },
+    {
+      "type": "group",
+      "title": "Platform",
+      "pages": [
+        {
+          "type": "page",
+          "path": "platform/run"
+        },
+        {
+          "type": "page",
+          "path": "platform/publish-versions"
+        },
+        {
+          "type": "page",
+          "path": "platform/create-tenants"
+        },
+        {
+          "type": "page",
+          "path": "platform/manage-tenants"
+        },
+        {
+          "type": "page",
+          "path": "platform/upgrade"
+        },
+        {
+          "type": "page",
+          "path": "platform/accounts-and-ops"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Tenant application",
+      "pages": [
+        {
+          "type": "page",
+          "path": "tenant/sign-in"
+        },
+        {
+          "type": "page",
+          "path": "tenant/license"
+        },
+        {
+          "type": "page",
+          "path": "tenant/users"
+        },
+        {
+          "type": "page",
+          "path": "tenant/develop"
+        },
+        {
+          "type": "page",
+          "path": "tenant/self-hosted"
+        }
+      ]
+    }
+  ]
+}

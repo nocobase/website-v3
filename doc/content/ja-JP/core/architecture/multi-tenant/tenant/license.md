@@ -1,4 +1,0 @@
----
-title: "バージョンとライセンス"
-status: placeholder
----

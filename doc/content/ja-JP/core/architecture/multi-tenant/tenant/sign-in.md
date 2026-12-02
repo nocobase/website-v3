@@ -1,4 +1,0 @@
----
-title: "サインインとワークベンチ"
-status: placeholder
----

@@ -7,9 +7,14 @@ metaDescription: 把租户应用的版本包上传到平台端，用测试租户
 
 ## 准备版本包
 
-版本包由开发人员在租户应用仓库中构建，步骤见[开发租户应用](../tenant/develop.md#构建版本包)。拿到的文件是 `storage/exports/dist.tar.gz`。
+版本包由开发人员在租户应用仓库 [multi-tenant-sub-app](https://github.com/nocobase/multi-tenant-sub-app) 的根目录构建。构建的目标平台要与运行节点所在的机器一致，例如运行节点是 Linux x64、Node.js 24：
 
-构建的目标平台要与运行节点所在的机器一致。例如运行节点是 Linux x64，就要按 `linux-x64` 构建。
+```bash
+pnpm build --target linux-x64 --node-version 24 --tar
+pnpm check:portal-archive storage/exports/dist.tar.gz
+```
+
+生成的 `storage/exports/dist.tar.gz` 就是版本包。`check:portal-archive` 检查其中的门户是否完整，失败时不要上传。每次内容有变化都要提升 `package.json` 中的版本号。
 
 ## 上传版本包
 

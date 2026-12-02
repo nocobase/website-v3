@@ -56,11 +56,9 @@ metaDescription: 了解多租户的平台端与租户端分别做什么、谁在
 ## 当前支持的范围
 
 - 平台托管的租户实例使用 SQLite 数据库，运行节点与平台运行在同一台机器上。
-- 租户端仓库目前包含设备管理门户作为参考实现；试剂管理、实验室巡检等其他门户需要按[开发租户应用](tenant/develop.md)开发后才能授权给租户。
+- 租户端仓库目前包含设备管理门户作为参考实现；试剂管理、实验室巡检等其他门户需要在租户端仓库中开发并发布新版本后，才能授权给租户。
 - 计费、客户自助购买、多台机器的运行节点尚未提供。
 
 ## 下一步
 
-- 服务商：从[运行平台端](platform/run.md)开始，再[发布租户应用版本](platform/publish-versions.md)和[开通租户](platform/create-tenants.md)。
-- 客户的管理员：从[登录与工作台](tenant/sign-in.md)开始。
-- 开发人员：阅读[开发租户应用](tenant/develop.md)。
+从[运行平台端](platform/run.md)开始，再[发布租户应用版本](platform/publish-versions.md)和[开通租户](platform/create-tenants.md)。

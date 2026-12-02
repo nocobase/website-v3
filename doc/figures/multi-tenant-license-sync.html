@@ -1,7 +1,0 @@
-<ol class="flow request-flow">
-<li class="human"><div class="step"><div class="step-head"><strong>修改授权</strong><span class="who human">服务商管理员</span></div><p>在租户详情调整门户、续期、修改用户数或租户管理员。</p></div></li>
-<li><div class="step"><div class="step-head"><strong>签发新修订</strong><span class="who sys">平台端</span></div><p>生成带签名的新许可证，修订号加一，例如从 r2 变为 r3。</p></div></li>
-<li><div class="step"><div class="step-head"><strong>拉取并生效</strong><span class="who sys">租户应用</span></div><p>约每 30 秒向平台同步一次，校验签名后安装新授权的门户，隐藏被收回的门户。</p></div></li>
-<li><div class="step"><div class="step-head"><strong>回报结果</strong><span class="who sys">租户应用</span></div><p>把已生效的修订号和每个门户的安装状态报回平台。</p></div></li>
-<li class="human"><div class="step"><div class="step-head"><strong>确认结果</strong><span class="who human">服务商管理员</span></div><p>在「授权与门户」看到「实例已生效」的修订号与签发的一致，门户状态为可用。</p></div></li>
-</ol>

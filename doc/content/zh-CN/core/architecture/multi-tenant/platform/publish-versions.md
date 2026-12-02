@@ -37,8 +37,8 @@ pnpm check:portal-archive storage/exports/dist.tar.gz
 除了在界面上传，也可以让租户应用的 CI 在每次构建后直接把版本包推送到平台端。推送的结果和界面上传相同：版本进入**测试中**，版本包里的门户自动登记到**门户目录**，不会开通租户，也不会升级已有租户。
 
 1. 在租户应用项目中生成部署配置 `deploy.yml`，其中的平台地址填平台端的访问地址（包含 `/main` 这样的路径），并提交到代码仓库。生成方法见[开发与部署子应用](../../multi-app/development.md)。
-2. 在平台端为 CI 准备一个有上传构建产物权限的 API key。
-3. 在 CI 的密钥配置中注入 `NB_DEPLOY_SERVER`（平台地址，与 `deploy.yml` 一致）和 `NB_DEPLOY_API_KEY`，不要把 API key 写进仓库。
+2. 在平台端打开**系统设置**中的 API Key 设置，为 CI 新建一个 API Key，并确保它有上传构建产物的权限。
+3. 在 CI 的密钥配置中注入 `NB_DEPLOY_SERVER`（平台地址，与 `deploy.yml` 一致）和 `NB_DEPLOY_API_KEY`，不要把 API Key 写进仓库。
 4. 在 CI 中执行构建并推送：
 
 ```bash

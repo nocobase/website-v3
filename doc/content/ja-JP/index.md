@@ -46,3 +46,47 @@ NocoBase を知り、自分に合った使い方を見つけます。
 </section>
 
 </div>
+
+<section class="doc-home-apps">
+
+## アプリ
+
+NocoBase で作られたオープンソースの業務アプリ。すぐに使えて、必要に応じてカスタマイズも可能。
+
+<div class="doc-home-modules">
+
+<section class="doc-home-card">
+
+### [NocoCRM](apps/crm/index.md)
+
+オールインワン営業 CRM · オープンソース、営業エージェント 7 種搭載。
+
+</section>
+
+<section class="doc-home-card doc-home-card-empty">
+
+### NocoITAM
+
+IT 資産管理 · オープンソース、IT エージェント 3 種搭載。ドキュメントは近日公開。
+
+</section>
+
+<section class="doc-home-card doc-home-card-empty">
+
+### NocoReach
+
+コンテンツとグロース · オープンソース、コンテンツ運用エージェント搭載。ドキュメントは近日公開。
+
+</section>
+
+<section class="doc-home-card doc-home-card-empty">
+
+### NocoSupport
+
+カスタマーサポート。ドキュメントは近日公開。
+
+</section>
+
+</div>
+
+</section>

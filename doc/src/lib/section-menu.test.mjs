@@ -1,0 +1,66 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { afterAll, expect, test } from 'vitest';
+import raw from '../../docs.config.ts';
+import { headerProps, menuEntryTitle } from './chrome.mjs';
+import { resolveConfig } from './config.mjs';
+import { buildSite } from './site.mjs';
+
+// A section with a `menu` (Apps) is a dropdown in the header: its pages and the entries not available yet, with the
+// page shown marked current and the tab itself marked current inside the section.
+
+const root = mkdtempSync(join(tmpdir(), 'docs-section-menu-'));
+afterAll(() => rmSync(root, { recursive: true, force: true }));
+const config = resolveConfig(raw);
+
+function site() {
+  const write = (path, body) => {
+    const file = join(root, path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, body);
+  };
+  for (const lang of config.languages) {
+    const prefix = lang.dir ? `${lang.dir}/` : '';
+    for (const key of [...new Set([...config.sections.map(s => s.home), 'apps/crm/leads'])]) {
+      write(`${prefix}${key}.md`, `---\ntitle: "Fixture ${lang.code} ${key}"\n---\n`);
+    }
+    for (const section of config.sections) {
+      const path = section.home === 'index' ? '../index' : section.home.slice(section.dir.length + 1);
+      write(`${prefix}${section.dir}/meta.json`, JSON.stringify({ pages: [
+        { type: 'page', path },
+        ...(section.id === 'apps' ? [{ type: 'page', path: 'crm/leads' }] : []),
+      ] }));
+    }
+  }
+  return buildSite({ config, contentDir: root });
+}
+
+test('the Apps tab is a dropdown of the apps, current within its section', () => {
+  const docs = site();
+  const header = headerProps(docs, { lang: 'zh-CN', sectionId: 'apps', pageKey: 'apps/crm/leads' });
+  const apps = header.menu.find(m => m.label === '应用');
+  expect(apps.active).toBe(true);
+  expect(apps.items.map(i => (i.sep ? '—' : i.title))).toEqual(['NocoCRM', 'NocoITAM', 'NocoReach', 'NocoSupport']);
+  const [crm, itam] = apps.items;
+  // A page below an app's directory marks the app current.
+  expect(crm).toMatchObject({ href: '/zh-CN/apps/crm/', active: true });
+  // Not available yet: no link, the language's label.
+  expect(itam.href).toBeUndefined();
+  expect(itam.soon).toBe('即将推出');
+  // Phones list the same entries as a group, without the separator.
+  expect(header.mobile.find(m => m.label === '应用').items.map(i => i.label)).toEqual(['NocoCRM', 'NocoITAM', 'NocoReach', 'NocoSupport']);
+
+  // The tab opens the first app; elsewhere the tab and its entries are not current.
+  expect(header.menu.find(m => m.label === '应用').href).toBe('/zh-CN/apps/crm/');
+  const other = headerProps(docs, { lang: 'en', sectionId: 'core', pageKey: 'core/index' });
+  const tab = other.menu.find(m => m.label === 'Apps');
+  expect(tab.active).toBe(false);
+  expect(tab.items.some(i => i.active)).toBe(false);
+});
+
+test('a page below an app names the app in its crumb', () => {
+  const docs = site();
+  expect(menuEntryTitle(docs, { lang: 'zh-CN', sectionId: 'apps', pageKey: 'apps/crm/leads' })).toBe('NocoCRM');
+  expect(menuEntryTitle(docs, { lang: 'en', sectionId: 'core', pageKey: 'core/index' })).toBeUndefined();
+});

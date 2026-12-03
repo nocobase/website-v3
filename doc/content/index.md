@@ -46,3 +46,47 @@ Find answers to questions about using NocoBase.
 </section>
 
 </div>
+
+<section class="doc-home-apps">
+
+## Apps
+
+Open-source business apps built on NocoBase. Ready to use out of the box, and open to customization.
+
+<div class="doc-home-modules">
+
+<section class="doc-home-card">
+
+### [NocoCRM](apps/crm/index.md)
+
+All-in-one Sales CRM · Open source, 7 Sales Agents.
+
+</section>
+
+<section class="doc-home-card doc-home-card-empty">
+
+### NocoITAM
+
+IT Asset Management · Open source, 3 IT Agents. Documentation coming soon.
+
+</section>
+
+<section class="doc-home-card doc-home-card-empty">
+
+### NocoReach
+
+Growth · Open source, Content Agent. Documentation coming soon.
+
+</section>
+
+<section class="doc-home-card doc-home-card-empty">
+
+### NocoSupport
+
+Customer support. Documentation coming soon.
+
+</section>
+
+</div>
+
+</section>

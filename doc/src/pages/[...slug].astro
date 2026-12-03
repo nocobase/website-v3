@@ -7,6 +7,7 @@ import HomeAsk from '../components/HomeAsk.astro';
 import Toc from '../components/Toc.astro';
 import PageActions from '../components/PageActions.astro';
 import { getSite } from '../lib/site.mjs';
+import { menuEntryTitle } from '../lib/chrome.mjs';
 
 export function getStaticPaths() {
   return getSite().pages.map(p => ({ params: { slug: p.url.replace(/^\/|\/$/g, '') || undefined }, props: { lang: p.lang, key: p.key } }));
@@ -37,7 +38,9 @@ const i = order.indexOf(key);
 const link = (k?: string) => (k ? { href: site.urlOf(lang, k), title: site.page(lang, k)!.title } : undefined);
 const prev = i > 0 ? link(order[i - 1]) : undefined;
 const next = i >= 0 ? link(order[i + 1]) : undefined;
-const crumb = [section.id === config.sections[0].id ? '' : section.title, ...page.trail].filter(Boolean).join(' · ');
+// The section, the dropdown entry the page belongs to (an app), then the page's groups
+const app = menuEntryTitle(site, { lang, sectionId: page.section, pageKey: key });
+const crumb = [section.id === config.sections[0].id ? '' : section.title, app, ...page.trail].filter(Boolean).join(' · ');
 ---
 <Layout home={key === 'index'} lang={lang} title={page.title} description={page.metaDescription} sectionId={key === 'index' ? undefined : page.section} pageKey={key} noindex={page.placeholder} searchable={!page.placeholder} sectionTitle={section.title}>
 {!page.placeholder && <div hidden data-pagefind-filter="section[data-value]" data-value={section.title}></div>}

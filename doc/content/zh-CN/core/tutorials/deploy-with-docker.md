@@ -222,7 +222,7 @@ my-app-deploy/
 
 `APP_PUBLIC_ORIGIN` 是用户访问的协议、主机和端口，不包含应用路径；路径由 `APP_BASE_PATH` 指定。这里直接开放服务器的 `13000` 端口，需要在防火墙或安全组允许访问。
 
-使用正式域名和 HTTPS 时，将 origin 改为实际地址，例如 `https://apps.example.com`，并配置反向代理转发 `/main/`、保留 Host 和协议头、传递 Cookie 及支持 WebSocket。代理在同一宿主机上时，可将端口映射改为 `127.0.0.1:13000:13000`，只允许本机代理连接。
+使用正式域名和 HTTPS 时，将 origin 改为实际地址，例如 `https://apps.example.com`，并配置反向代理转发 `/main/`、保留 Host 和协议头、传递 Cookie 及支持 WebSocket。代理在同一宿主机上时，可将端口映射改为 `127.0.0.1:13000:13000`，只允许本机代理连接。模板和验证步骤见[配置反向代理](../deployment/reverse-proxy.md)。
 
 ### 检查配置并启动应用
 

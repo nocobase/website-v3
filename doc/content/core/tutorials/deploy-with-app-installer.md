@@ -160,7 +160,7 @@ For a domain, HTTPS and a reverse proxy on the same server, replace the correspo
 --port 13000
 ```
 
-The proxy must forward `/main/`, preserve Host and protocol headers, forward cookies and support WebSocket. The installer does not configure DNS or HTTPS.
+The proxy must forward `/main/`, preserve Host and protocol headers, forward cookies and support WebSocket. The installer does not configure DNS or HTTPS. See [Configure a reverse proxy](../deployment/reverse-proxy.md) for a template and verification steps.
 
 ### Check the installation
 

@@ -222,7 +222,7 @@ Configuration is mounted read-only; the database and uploads live in writable `s
 
 `APP_PUBLIC_ORIGIN` is the external scheme, host and port without the application path; `APP_BASE_PATH` sets the path. This example exposes server port `13000` directly, so allow it through the firewall or security group.
 
-For a domain with HTTPS, set the actual origin, such as `https://apps.example.com`, and configure a reverse proxy to forward `/main/`, preserve Host and protocol headers, forward cookies and support WebSocket. When the proxy runs on the same host, you can restrict the port mapping to `127.0.0.1:13000:13000` for local proxy access only.
+For a domain with HTTPS, set the actual origin, such as `https://apps.example.com`, and configure a reverse proxy to forward `/main/`, preserve Host and protocol headers, forward cookies and support WebSocket. When the proxy runs on the same host, you can restrict the port mapping to `127.0.0.1:13000:13000` for local proxy access only. See [Configure a reverse proxy](../deployment/reverse-proxy.md) for a template and verification steps.
 
 ### Check configuration and start the application
 

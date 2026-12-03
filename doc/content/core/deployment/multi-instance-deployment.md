@@ -424,7 +424,7 @@ Database updates run as part of the release procedure. See the selected deployme
 
 Install Node.js 24 on the server and install PM2 globally. Run all commands below as the same service account. This example uses PM2 cluster mode: one application definition starts multiple workers that share port `13000`, with PM2 distributing connections. Use `pm2 scale` to adjust the worker count.
 
-All workers read the same production configuration and use the shared services and automatic Snowflake allocation prepared earlier. The reverse proxy connects to `127.0.0.1:13000`, which remains unchanged when the worker count changes.
+All workers read the same production configuration and use the shared services and automatic Snowflake allocation prepared earlier. The reverse proxy connects to `127.0.0.1:13000`, which remains unchanged when the worker count changes. See [Configure a reverse proxy](reverse-proxy.md) for a template and verification steps.
 
 **1. Prepare the deployment directory**
 

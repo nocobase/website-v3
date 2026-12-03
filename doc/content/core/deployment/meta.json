@@ -19,6 +19,10 @@
     },
     {
       "type": "page",
+      "path": "reverse-proxy"
+    },
+    {
+      "type": "page",
       "path": "multi-instance-deployment"
     },
     {

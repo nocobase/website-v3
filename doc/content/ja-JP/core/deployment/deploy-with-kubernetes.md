@@ -409,7 +409,7 @@ kubectl -n my-app get ingress my-app
 
 アプリのドメインが Ingress の入口アドレスを指すように設定し、HTTP から HTTPS へのリダイレクトを有効にします。リクエストの転送時は `/main` プレフィックスを維持し、`/` に書き換えないでください。
 
-Host やプロトコルのヘッダー転送、Cookie、WebSocket、アップロードサイズ、長時間接続のタイムアウトは、利用する Ingress Controller の設定方法に従って設定します。
+Host やプロトコルのヘッダー転送、Cookie、WebSocket、アップロードサイズ、長時間接続のタイムアウトは、利用する Ingress Controller の設定方法に従って設定します。設定例と確認手順は「[リバースプロキシを設定する](reverse-proxy.md)」を参照してください。
 
 ## アクセスと Pod 再作成を検証する
 

@@ -32,7 +32,7 @@ The platform stores only each tenant's provisioning information, license and run
 
 - **Tenant**: one customer, together with its tenant administrators, licensed portals, user limits and license expiry date.
 - **Instance**: the copy of the tenant application actually running for a tenant, with its own database, configuration and address. Platform-hosted instances run on the platform's **runtime nodes** (the background service that starts and runs instances); self-hosted instances run on the customer's own servers.
-- **Portal**: a business entry in the tenant application, such as Equipment or Reagents. One instance can contain several portals that share the instance's sign-in and data. For how portals are developed, see [Multi-portal](../multi-portal/create-app.md).
+- **Portal**: a business entry in the tenant application, such as Equipment or Reagents. One instance can contain several portals that share the instance's sign-in and data. For how portals are developed, see [Multi-portal](../multi-portal/quickstart.md).
 
 Different customers' data lives in their own instances' databases and is invisible to each other. Within one customer, which portals and data an employee can see is decided by roles and permissions in the tenant application.
 

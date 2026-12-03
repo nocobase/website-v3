@@ -1,48 +1,46 @@
 ---
-title: Create a multi-portal app
-metaDescription: Set up commercial registry access, then create, configure and start a multi-portal app.
+title: Quick start
+metaDescription: Create a multi-portal application, generate and install your first portal, and open it from My portals.
 ---
 
-Create and start a multi-portal app to host your business portals. The template includes multi-portal registration, the workbench and portal management, but no preinstalled business portals or sample data.
+Create a multi-portal application and add an inventory portal. Once installed, you can open it from **My portals**. It has its own logo, sidebar and home page, ready for you to build on.
 
-## Prepare the environment and commercial access
+## Prepare your environment and registry access
 
-Use Node.js 24 or later, pnpm 11, and an account authorized to download the commercial multi-portal packages. These commands use a POSIX shell such as Bash; on Windows, use WSL.
+You need Node.js 24 or later, pnpm 11 and an account with access to the Enterprise packages. The commands below run in Bash and similar POSIX shells. On Windows, you can use WSL.
 
-The template, management plugin and portal generator use the commercial registry. First follow [Configure the commercial package registry](../../developing-apps/overview.md#configure-the-commercial-package-registry), then verify that your account can query the multi-portal template version:
+Multi-portal is an Enterprise capability. Its application template, plugin and portal generator come from the commercial registry. [Configure the commercial package registry](../../developing-apps/overview.md#configure-the-commercial-package-registry), then check that your account can read the Enterprise template version.
 
 ```bash
-npm view @nocobase/app-template-multi-portal@beta version --registry=https://pkg-v3.nocobase.com/
+npm view @nocobase/app-template-enterprise@beta version --registry=https://pkg-v3.nocobase.com/
 ```
 
-## Create the app with an Agent
+If you use an agent, configure access on the machine and under the account that runs its commands. A remote agent does not inherit your local npm settings. Keep the read token out of the conversation.
 
-Complete [commercial package registry configuration](../../developing-apps/overview.md#configure-the-commercial-package-registry) on the machine and under the user account where the Agent runs commands. Your local npm configuration is not automatically available to a remote Agent. Do not paste read tokens into chat.
+## Create a multi-portal application
 
-Install the global `nocobase-create-app` Skill and select your Agent when prompted:
+Choose either method below.
+
+### Create the application with an agent
+
+Install the `nocobase-create-app` Skill globally and select your agent when prompted.
 
 ```bash
 npx skills@latest add nocobase/skills-v3 --skill nocobase-create-app -g
 ```
 
-Reopen the Agent session to load the Skill. Open the parent directory where you want the project, and provide its name, location, database and access requirements. Ask the Agent to clarify choices you have not made yet:
+Start a new agent session in the parent directory where you want to create the project. The new session loads the Skill. Ask:
 
 ```prompt
-Create a NocoBase 3 multi-portal app for local development in the my-portals directory.
-Confirm the database and access setup with me, then start it and give me the URL and initial login details.
+Create a NocoBase 3 multi-portal app for local development in a directory called my-portals.
+Check with me about the database and how I’ll access the app. Once it’s running, give me the URL and the account details for the first sign-in.
 ```
 
-The creation Skill supports the commercial multi-portal template. It checks package access, selects `multi-portal`, installs dependencies, configures and starts the app. Check the delivered directory and URL, then sign in to confirm the administrator workbench and portal management are available. An empty portal list is expected. A creation success message alone does not verify login.
+The agent checks registry access, creates the project from the multi-portal template, installs dependencies, configures the application and starts it. Sign in with the URL and account it provides and look for **My portals** and **System settings → Portal management**.
 
-Continue development inside the generated app directory, using its `AGENTS.md`, `.agents/rules/multi-portal.md` and project Skills. If the current session has not loaded that guidance, reopen the Agent in the app directory before [developing a portal](develop.md).
+### Create the application manually
 
-The manual steps below are an alternative. Do not repeat them if the Agent has already created, configured and started the app.
-
-## Create the app manually
-
-### Create the app
-
-Run from the parent directory. `my-portals` must be new or empty:
+Run the following in the project's parent directory. `my-portals` must be a new or empty directory.
 
 ```bash
 PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 \
@@ -53,48 +51,76 @@ pnpm create @nocobase/app@beta my-portals \
 cd my-portals
 ```
 
-`multi-portal` selects `@nocobase/app-template-multi-portal`. The creator generates source, installs dependencies and synchronizes development Skills. `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` lets this command install newly released beta packages. Replace the public registry URL if you use a public mirror.
+`--template=multi-portal` creates an Enterprise application with multi-portal enabled. The generator writes the source, installs dependencies and synchronizes their development Skills. `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` allows this command to install recently published beta packages. If you use a public registry mirror, substitute its URL for the public npm registry above.
 
-Create-app `0.1.0-beta.36` and later separate commercial and third-party registry installation. The project `.npmrc` records the `@nocobase:registry` URL; credentials remain in user configuration. Continue development using the project's `AGENTS.md`, `.agents/rules/multi-portal.md` and synchronized Skills.
-
-### Configure the database and access address
-
-Initialize configuration from the app root:
+Initialize the configuration, select your database and enter its connection settings when prompted.
 
 ```bash
 pnpm nocobase config init
-```
-
-Choose a database and fill in its connection settings. In a non-interactive shell, pass `--dialect` explicitly. If the driver is missing, install the driver suggested by the command and initialize again. See [Create an app with a different database](../../developing-apps/database-configuration.md) for complete configurations. Initialization writes `config.yml` and application secrets; do not replace that file with a documentation fragment.
-
-When using a LAN address, domain or proxy, set `app.publicOrigin` to the protocol, host and port used in the browser, without a path such as `/main`. Replace these placeholders with the machine's actual LAN IP and app port:
-
-```bash
-pnpm nocobase config set 'app.publicOrigin=http://<LAN_IP>:<PORT>'
 pnpm nocobase config check
 ```
 
-Resolve configuration findings before starting. Successful application startup and initialization are still needed to verify database and native driver operation.
+For non-interactive setup, pass `--dialect` explicitly. See [Create an application with different databases](../../developing-apps/database-configuration.md) for database-specific settings. For access over a LAN, a domain or a proxy, first set the browser's actual origin with `pnpm nocobase config set 'app.publicOrigin=http://<LAN_IP>:<PORT>'`. Omit paths such as `/main`.
 
-### Start the app
+Start the application.
 
 ```bash
 pnpm dev
 ```
 
-Open the printed `Local:` address, including the app base path. For LAN access, use `APP_SERVER_HOST=0.0.0.0 APP_SERVER_PORT=<PORT> pnpm dev`, matching the configured access port. If an occupied port causes the app to choose another, update `app.publicOrigin` and restart.
+Open the `Local:` URL printed in the terminal and sign in as the initial administrator. If you kept the default `users.initialAdmin` settings, use `nocobase` and `admin123`. Change the password after signing in.
 
-Sign in with the administrator configured under `users.initialAdmin`. Unchanged defaults are username `nocobase` and password `admin123`; change the password after first login.
+Open **My portals** and **System settings → Portal management**. Both lists are empty in a new application.
 
-After login, the administrator workbench and **System settings → Portal management** are available. A new app has no generated business portals, so an empty list is expected.
+## Generate your first portal
 
-## Troubleshooting
+Choose one of the following methods and run it from the application root. Generate the portal only once.
 
-| Symptom | Action |
-| --- | --- |
-| Commercial package returns 401, 403 or no accessible version, or a third-party package returns 404 from the commercial registry | Follow [Configure the commercial package registry](../../developing-apps/overview.md#configure-the-commercial-package-registry) to check the token, package access and `@nocobase` scope configuration, then run `pnpm install` in the existing app |
-| LAN login fails | Match `app.publicOrigin` to the actual browser origin |
+To use an agent, open your development agent in the application root and ask:
 
-## Next step
+```prompt
+Add an inventory portal to this app. Call it Inventory in English and 库存 in Chinese.
+Use a warehouse icon and the description “Manage materials and stock”. For now, I only need a home page I can open.
+```
 
-Continue with [Develop a portal](develop.md) to generate, install and extend your first portal.
+To use the command line, run:
+
+```bash
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal@beta inventory \
+  --title 'en-US=Inventory' --title 'zh-CN=库存' \
+  --description 'en-US=Manage materials and stock' \
+  --description 'zh-CN=管理物料和库存' \
+  --icon Warehouse
+```
+
+The generator creates `packages/app-portal-inventory/`, installs dependencies and registers the portal on both the client and server. Edit the package's `package.json` to change its name, description or icon. Generation leaves the server and database untouched and creates no business tables. The generated home page calls the included example endpoint, `GET /api/portals/inventory/examples`.
+
+The portal path is `/portals/inventory`. Append `--dry-run --json` to preview the result without writing files. For other options, run `pnpm create @nocobase/portal@beta --help`.
+
+If dependency installation fails, keep the generated source and follow the recovery instructions in the command output. Do not rerun the generator in the existing directory.
+
+## Install and open the portal
+
+Restart the application to load the newly registered portal.
+
+```bash
+pnpm dev
+```
+
+New portals start uninstalled. As an administrator, open **System settings → Portal management**, find **Inventory** and select **… → Install** on its row. Installation runs the portal’s database tasks and starts the portal. When the status changes to **Installed**, select **Open** from the same menu.
+
+You can also open **My portals** and select the **Inventory** card.
+
+The portal has its own interface:
+
+- The portal displays its own logo. Use the switcher to open another portal or return to My portals.
+- The menu on the left contains just **Overview** for now.
+- The header shares the application's action buttons, with the account menu on the far right.
+
+Refresh the page to confirm the portal still opens. The former `/workbench` address automatically redirects to My portals.
+
+## Next steps
+
+- [Develop portals](develop.md) to add pages and navigation, customize the layout, and define and call portal APIs.
+- [Configure portal permissions](access.md) to give other members access.
+- [Manage portals](manage.md) to uninstall, retry an operation or upgrade with the application.

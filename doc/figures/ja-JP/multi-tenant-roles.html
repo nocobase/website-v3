@@ -1,0 +1,37 @@
+<style>
+.mt-arch{margin:20px 0;padding:24px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);line-height:1.6}
+.mt-arch .mt-platform{max-width:560px;margin:0 auto;padding:16px 18px;border:1px solid color-mix(in oklch,var(--brand) 30%,var(--rule));border-radius:10px;background:var(--brand-tint);text-align:center}
+.mt-arch .mt-head{display:flex;align-items:baseline;justify-content:center;gap:8px}
+.mt-arch .mt-head b{font-size:16px;font-weight:650;color:var(--brand)}
+.mt-arch .mt-head span{font-size:12px;color:var(--ink-2)}
+.mt-arch .mt-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.mt-arch .mt-chips span{padding:3px 10px;border:1px solid var(--rule);border-radius:999px;background:#fff;font-size:13px;color:var(--ink)}
+.mt-arch .mt-note{margin-top:10px;font-size:12px;color:var(--muted)}
+.mt-arch .mt-link{display:flex;flex-direction:column;align-items:center}
+.mt-arch .mt-link i{display:block;width:1px;height:14px;background:var(--rule-2,var(--rule))}
+.mt-arch .mt-link span{padding:3px 12px;border:1px solid var(--rule);border-radius:999px;background:#fff;font-size:12px;color:var(--ink-2)}
+.mt-arch .mt-tenants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mt-arch .mt-tenant{display:flex;flex-direction:column;padding:14px;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.mt-arch .mt-tenant h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font-size:14.5px;font-weight:650;line-height:1.5}
+.mt-arch .mt-badge{padding:1px 8px;border-radius:999px;background:var(--paper-2);font-size:11px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.mt-arch .mt-badge.self{background:#fff0d7;color:#8a5100}
+.mt-arch .mt-label{margin:12px 0 6px;font-size:12px;color:var(--muted)}
+.mt-arch .mt-portals{display:flex;flex-wrap:wrap;gap:6px}
+.mt-arch .mt-portals span{padding:3px 10px;border-radius:6px;background:var(--paper-2);font-size:13px}
+.mt-arch .mt-base{margin-top:auto;padding-top:14px}
+.mt-arch .mt-base p{margin:0;padding-top:10px;border-top:1px dashed var(--rule);font-size:12px;color:var(--ink-2)}
+@media (max-width:640px){.mt-arch{padding:16px}.mt-arch .mt-tenants{grid-template-columns:1fr}}
+</style>
+<div class="mt-arch" role="img" aria-label="サービス提供者はプラットフォームでバージョンの公開、テナントの開通、ポータルのライセンス付与、更新とアップグレードを行います。プラットフォームはテナントごとに独立したテナントアプリをデプロイし、ライセンスとテナント管理者を配信します。Northwind Research Lab と Contoso Lab はプラットフォームでホストされ、Bayside Lab は顧客のサーバーにセルフホストされています。各テナントはライセンスされたポータルだけを使用でき、データは互いに分離されています">
+<div class="mt-platform">
+<div class="mt-head"><b>プラットフォーム</b><span>サービス提供者が使用</span></div>
+<div class="mt-chips"><span>バージョンの公開</span><span>テナントの開通</span><span>ポータルのライセンス</span><span>更新とアップグレード</span></div>
+<div class="mt-note">開通とライセンスの情報のみを保存し、テナントの業務データは保存しない</div>
+</div>
+<div class="mt-link" aria-hidden="true"><i></i><span>インスタンスのデプロイ · ライセンスの配信 · テナント管理者の同期</span><i></i></div>
+<div class="mt-tenants">
+<div class="mt-tenant"><h3>Northwind Research Lab<span class="mt-badge">プラットフォームホスト</span></h3><div class="mt-label">ライセンス済みポータル</div><div class="mt-portals"><span>Equipment</span><span>Reagents</span><span>Inspections</span></div><div class="mt-base"><p>独立したデータベース、設定、ファイル</p></div></div>
+<div class="mt-tenant"><h3>Contoso Lab<span class="mt-badge">プラットフォームホスト</span></h3><div class="mt-label">ライセンス済みポータル</div><div class="mt-portals"><span>Equipment</span></div><div class="mt-base"><p>独立したデータベース、設定、ファイル</p></div></div>
+<div class="mt-tenant"><h3>Bayside Lab<span class="mt-badge self">セルフホスト</span></h3><div class="mt-label">ライセンス済みポータル</div><div class="mt-portals"><span>Equipment</span><span>Reagents</span></div><div class="mt-base"><p>顧客のサーバーで稼働し、オフラインライセンスを使用</p></div></div>
+</div>
+</div>

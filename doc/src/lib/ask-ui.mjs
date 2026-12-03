@@ -1,5 +1,6 @@
 export const askUi = {
   en: {
+    elapsed: 'Thinking for {s}s…',
     submitting: 'Submitting your question…',
     progress: {
       submitted: "Question submitted…",
@@ -18,11 +19,12 @@ export const askUi = {
     label: 'Ask AI', placeholder: 'Ask anything about NocoBase…', send: 'Ask',
     suggested: 'Explore', questions: ['How do I create my first app?', 'What is the difference between Core and Studio?', 'How do I connect an existing database?'],
     title: 'NocoBase docs assistant', close: 'Close assistant', clear: 'Reset',
-    next: 'Ask a new question…', hint: 'Each question is answered independently, without earlier questions or answers. Include all relevant context.',
+    next: 'Ask a new question…', hint: 'You can ask follow-up questions about recent answers.', contextExpired: 'Earlier context expired. Include the subject in your next question.',
     waiting: 'Looking through the documentation…', cancel: 'Stop generating', cancelled: 'Generation stopped.',
     error: 'The answer service is unavailable. Try again or search the documentation.',
     forbidden: 'This page address is not allowed to access the answer service. Please contact the site administrator.',
     rate: 'Too many questions. Please try again later.', retry: 'Retry', search: 'Search documentation',
+    copy: 'Copy code', copied: 'Copied', copyManually: 'Select and copy',
     sources: 'Related articles', degraded: 'This answer does not have verified references in the current documentation.',
     insufficient_evidence: 'There is not enough documentation to answer this question.',
     clarification_required: 'More details are needed to answer this question.', refused: 'This question cannot be answered.',
@@ -31,6 +33,7 @@ export const askUi = {
     noScript: 'Enable JavaScript to ask a question. You can also browse the sections below.',
   },
   'zh-CN': {
+    elapsed: '已思考 {s} 秒…',
     submitting: '正在提交你的问题…',
     progress: {
       submitted: "问题已提交…",
@@ -49,11 +52,12 @@ export const askUi = {
     label: 'AI 问答', placeholder: '关于 NocoBase，你想了解什么？', send: '提问',
     suggested: '你可能想了解', questions: ['如何创建第一个应用？', 'Core 和 Studio 有什么区别？', '如何接入已有数据库？'],
     title: 'NocoBase 文档助手', close: '关闭助手', clear: '重置',
-    next: '提出新问题…', hint: '每次提问独立回答，不会参考之前的问答。请提供完整背景。',
+    next: '提出新问题…', hint: '可以接着上一条回答继续提问。', contextExpired: '先前的上下文已过期，请在下一次提问时写明主题。',
     waiting: '正在查阅文档…', cancel: '停止生成', cancelled: '已停止生成。',
     error: '问答服务暂时不可用，请重试或搜索文档。',
     forbidden: '当前访问地址尚未获准使用问答服务，请联系站点管理员。',
     rate: '提问过于频繁，请稍后再试。', retry: '重试', search: '搜索文档',
+    copy: '复制代码', copied: '已复制', copyManually: '请手动复制',
     sources: '相关文章', degraded: '此回复缺少当前文档中已验证的参考文章。',
     insufficient_evidence: '现有文档不足以回答这个问题。', clarification_required: '需要补充信息才能回答这个问题。', refused: '无法回答这个问题。',
     steps: '操作步骤', applies: '适用条件', missing: '需要补充的信息', you: '你', assistant: 'AI',
@@ -61,6 +65,7 @@ export const askUi = {
     noScript: '启用 JavaScript 后即可提问，也可以浏览下方文档模块。',
   },
   'ja-JP': {
+    elapsed: '思考中（{s}秒）…',
     submitting: '質問を送信しています…',
     progress: {
       submitted: "質問を送信しました…",
@@ -79,11 +84,12 @@ export const askUi = {
     label: 'AI に質問', placeholder: 'NocoBase について何を知りたいですか？', send: '質問する',
     suggested: '知りたいこと', questions: ['最初のアプリを作るには？', 'Core と Studio の違いは？', '既存のデータベースに接続するには？'],
     title: 'NocoBase ドキュメントアシスタント', close: 'アシスタントを閉じる', clear: 'リセット',
-    next: '新しい質問を入力…', hint: '質問は個別に回答され、過去の質問や回答は参照されません。必要な背景をすべて含めてください。',
+    next: '新しい質問を入力…', hint: '直前の回答について続けて質問できます。', contextExpired: '以前の文脈が失効しました。次の質問には話題を含めてください。',
     waiting: 'ドキュメントを調べています…', cancel: '生成を停止', cancelled: '生成を停止しました。',
     error: '回答サービスを利用できません。再試行するか、ドキュメントを検索してください。',
     forbidden: 'このページのアドレスは回答サービスへのアクセスが許可されていません。サイト管理者にお問い合わせください。',
     rate: '質問が多すぎます。しばらくしてから再試行してください。', retry: '再試行', search: 'ドキュメントを検索',
+    copy: 'コードをコピー', copied: 'コピーしました', copyManually: '選択してコピー',
     sources: '関連する記事', degraded: 'この回答には、現在のドキュメントで検証された参照記事がありません。',
     insufficient_evidence: '回答に必要なドキュメントが不足しています。', clarification_required: '回答には追加の情報が必要です。', refused: 'この質問には回答できません。',
     steps: '手順', applies: '適用条件', missing: '必要な情報', you: 'あなた', assistant: 'AI',

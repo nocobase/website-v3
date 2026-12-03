@@ -37,27 +37,20 @@ Studio keeps requests, discussions, progress, and spend across every project in 
 
 ## What makes up NocoBase 3
 
-<figure class="arch-overview" aria-label="Build business apps with local coding tools or NocoBase Studio; business apps and built-in business agents run independently on NocoBase Core">
-<div class="ao-zone">
-<p class="ao-zone-head"><span>Development &amp; delivery</span></p>
-<div class="ao-stack">
-<div class="ao-box"><b>Local coding tools</b><span>Start directly with Core</span><p>Use Claude Code, Codex, Cursor, and more to build business systems without installing Studio first.</p></div>
-<div class="ao-or">Or upgrade to team collaboration</div>
-<div class="ao-box ao-studio"><b>NocoBase Studio</b><span>Team development workbench</span><p>Coordinate a 24/7 agent team with structured workflows, review, and quality testing.</p></div>
+<figure class="arch-overview" aria-label="NocoBase 3 consists of NocoBase Studio and NocoBase Core: build business apps with Studio or a local Coding Agent, and run them independently on Core">
+<div class="ao-top">
+<div class="ao-box ao-studio"><div class="ao-box-head"><b>NocoBase Studio</b><span class="ao-tag">Team workbench</span></div><p>Coordinate agent teams with structured reviews and quality gates.</p></div>
+<div class="ao-box"><div class="ao-box-head"><b>Local Coding Agent</b><span class="ao-tag">Direct local development</span></div><p>Claude Code, Codex, Cursor, and more.</p></div>
 </div>
-</div>
-<div class="ao-link"><span>Build &amp; iterate</span><svg viewBox="0 0 44 16" fill="none" aria-hidden="true"><path d="M2 8h36M32 2.5L39 8l-7 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div class="ao-zone ao-zone-sys">
-<p class="ao-zone-head"><span>Your organization's business systems</span><span class="ao-pill">Independent runtime · No Studio in path</span></p>
-<div class="ao-runtime">
-<div class="ao-app-row">
-<div class="ao-app-card"><b>Business apps</b><p>Pages, APIs, data models, and business rules. Your organization owns the source code.</p></div>
-<div class="ao-app-card"><b>Business agents</b><p>Handle routine work 24/7 within their owner's permissions, handing key decisions to people.</p></div>
+<div class="ao-down"><svg viewBox="0 0 16 20" fill="none" aria-hidden="true"><path d="M8 2v14M3 11.5L8 16.5l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Build &amp; iterate</span></div>
+<div class="ao-system">
+<div class="ao-app">
+<div class="ao-sys-head"><b>Your business app</b><span class="ao-pill">Runs independently</span></div>
+<p>Pages, APIs, data models, and business rules. Your organization owns the source code.</p>
 </div>
 <div class="ao-core">
 <div class="ao-core-head"><b>NocoBase Core</b><span>Open-source application foundation</span></div>
 <div class="ao-core-band"><span class="ao-chip">Permissions &amp; auth</span><span class="ao-chip">Workflows &amp; approvals</span><span class="ao-chip">Multi-database</span><span class="ao-chip">Files &amp; notifications</span><span class="ao-chip">AI &amp; business agents</span><span class="ao-chip">Consistent architecture</span></div>
-</div>
 </div>
 </div>
 </figure>
@@ -76,15 +69,24 @@ It brings Claude Code, Codex, OpenCode, and other coding tools on personal compu
 
 Studio Community Edition is free to use and includes two built-in workflows (simple workflow and standard workflow) along with foundational collaboration features. When your team needs multi-role and custom workflows, deployment approvals, or quality management, upgrade to Professional or Enterprise. See [Choose an edition](../studio/setup/index.md#choose-an-edition).
 
-## How the way you work changes
+## What changes and how teams work
 
-### Development and delivery
+### What changes
 
-People define goals, business rules, and acceptance criteria. Coding agents build pages, APIs, data structures, and business rules on Core, with source code stored in your own repository. Changes pass automated checks, cross-model review, and human sign-off before release, and continue evolving on the existing app as business needs change.
+AI + NocoBase is changing how business systems are built and used in four places:
 
-### Business agents in daily operations
+| Area | Before | Now |
+| --- | --- | --- |
+| **Business teams: submit requests directly and sign off yourself** | Requirements went into documents handed to IT, followed by months of scheduling, development, testing, and acceptance. | Routine needs no longer wait in long queues. Business users submit requests directly, agents finish development within hours and return an acceptance report and live test environment, and business users sign off themselves. Complex core systems also take shape rapidly through continuous iteration. |
+| **IT teams: shift from writing code to setting rules and governing releases** | IT capacity was tight and mostly spent writing code. Backlogs grew while shadow apps built by departments became hard to govern. | The agent team handles development and testing, while IT sets architecture standards and approval workflows, reviews designs, governs quality, and approves releases, freeing engineers from repetitive work while protecting reliability and security. |
+| **Management: see progress and spend anytime** | Finding out where projects stood or how much they cost meant asking through layers of status updates. | View and query progress and spend across every project directly. |
+| **Day-to-day operations: AI handles routine work 24/7** | Business systems recorded data and routed forms, while people handled every operational task by hand. | Business agents work inside your business systems around the clock within their owner's permissions, and ask a person to confirm key actions. |
 
-After launch, business agents can stay active inside your business systems to handle routine operations. Connected through Core's Agents capability, these business agents inherit their owner's permissions, proactively handle routine work 24/7 following your business rules, and ask a person to confirm key actions with supporting evidence.
+### How the team works
+
+- **Business users**: Submit requests, answer agent questions, and verify results in a live test environment.
+- **Tech leads**: Define rules and standards, review plans, perform technical sign-off, and approve releases.
+- **Agents**: During development, the Coding Agent team handles design, implementation, testing, and review, handing back reports, screenshots, and a live test environment for human sign-off. After release, business agents handle routine work 24/7 within granted permissions and hand key decisions to people.
 
 ## Self-hosting and full control
 
@@ -94,8 +96,8 @@ After launch, business agents can stay active inside your business systems to ha
 
 ## Get started
 
-- Start directly with Core and your local coding tool: [Develop your first app](develop-your-first-app.md)
-- Try the free Studio Community Edition on your computer with one command: [Quick install Studio](quick-install-studio.md)
-- Walk through a request in a team Studio environment: [Collaborate with Studio](collaborate-with-studio.md)
+- See the recommended two-stage approach and when to move from local Core to Studio: [Best way to get started](from-core-to-studio.md)
+- Start directly with Core and your local Coding Agent: [Build your first app with Core](develop-your-first-app.md)
+- Install the free Studio Community Edition with one command and walk through your first request: [Install and use Studio](collaborate-with-studio.md)
 - Follow a complete IT asset management project from start to finish: [Build reliable enterprise apps with NocoBase 3](../guides/build-reliable-enterprise-apps.md)
 - Compare NocoBase with vibe coding and low-code platforms, or learn how NocoBase 2 relates to NocoBase 3: [Frequently asked questions](../faq/index.md)

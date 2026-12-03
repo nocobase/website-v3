@@ -16,11 +16,11 @@
       "pages": [
         {
           "type": "page",
-          "path": "develop-your-first-app"
+          "path": "from-core-to-studio"
         },
         {
           "type": "page",
-          "path": "quick-install-studio"
+          "path": "develop-your-first-app"
         },
         {
           "type": "page",

@@ -23,9 +23,9 @@ test.each([undefined, 'nocobase-v3'])('passes configured site ID %s', async site
   expect(config.ask?.siteId).toBe(siteId);
 });
 
-test('local development selects the local NocoBase 3 site', async () => {
-  vi.stubEnv('NODE_ENV', 'development');
-  vi.stubEnv('DOCS_AI_SITE_ID', undefined);
+test.each(['development', 'production'])('lets the v3 route select its site in %s when the build variable is empty', async mode => {
+  vi.stubEnv('NODE_ENV', mode);
+  vi.stubEnv('DOCS_AI_SITE_ID', '');
   const { default: config } = await import('../../docs.config');
-  expect(config.ask?.siteId).toBe('nocobase-v3');
+  expect(config.ask?.siteId).toBeUndefined();
 });

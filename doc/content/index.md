@@ -79,14 +79,6 @@ Growth · Open source, Content Agent. Documentation coming soon.
 
 </section>
 
-<section class="doc-home-card doc-home-card-empty">
-
-### NocoSupport
-
-Customer support. Documentation coming soon.
-
-</section>
-
 </div>
 
 </section>

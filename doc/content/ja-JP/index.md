@@ -79,14 +79,6 @@ IT 資産管理 · オープンソース、IT エージェント 3 種搭載。�
 
 </section>
 
-<section class="doc-home-card doc-home-card-empty">
-
-### NocoSupport
-
-カスタマーサポート。ドキュメントは近日公開。
-
-</section>
-
 </div>
 
 </section>

@@ -79,14 +79,6 @@ IT 资产管理 · 开源即用，配备 3 个资产 Agent。文档即将推出�
 
 </section>
 
-<section class="doc-home-card doc-home-card-empty">
-
-### NocoSupport
-
-客户服务。文档即将推出。
-
-</section>
-
 </div>
 
 </section>

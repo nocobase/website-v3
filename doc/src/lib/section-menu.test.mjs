@@ -41,7 +41,7 @@ test('the Apps tab is a dropdown of the apps, current within its section', () =>
   const header = headerProps(docs, { lang: 'zh-CN', sectionId: 'apps', pageKey: 'apps/crm/leads' });
   const apps = header.menu.find(m => m.label === '应用');
   expect(apps.active).toBe(true);
-  expect(apps.items.map(i => (i.sep ? '—' : i.title))).toEqual(['NocoCRM', 'NocoITAM', 'NocoReach', 'NocoSupport']);
+  expect(apps.items.map(i => (i.sep ? '—' : i.title))).toEqual(['NocoCRM', 'NocoITAM', 'NocoReach']);
   const [crm, itam] = apps.items;
   // A page below an app's directory marks the app current.
   expect(crm).toMatchObject({ href: '/zh-CN/apps/crm/', active: true });
@@ -49,7 +49,7 @@ test('the Apps tab is a dropdown of the apps, current within its section', () =>
   expect(itam.href).toBeUndefined();
   expect(itam.soon).toBe('即将推出');
   // Phones list the same entries as a group, without the separator.
-  expect(header.mobile.find(m => m.label === '应用').items.map(i => i.label)).toEqual(['NocoCRM', 'NocoITAM', 'NocoReach', 'NocoSupport']);
+  expect(header.mobile.find(m => m.label === '应用').items.map(i => i.label)).toEqual(['NocoCRM', 'NocoITAM', 'NocoReach']);
 
   // The tab opens the first app; elsewhere the tab and its entries are not current.
   expect(header.menu.find(m => m.label === '应用').href).toBe('/zh-CN/apps/crm/');

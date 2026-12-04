@@ -12,7 +12,7 @@ notes: |-
   purchase request = 구매 요청；PO = 발주서；joiner / leaver = 입사자 / 퇴사자；onboarding / offboarding = 입사·퇴사 처리；
   renewal = 갱신；skill = 스킬
   제품 화면 이름은 영문 UI 그대로（화면에서 찾을 수 있도록）：Inbox, Approvals, Leads, Opportunities, Companies, Contacts, Tasks, Reports,
-  Business guidance, Research Agent, Approval Agent。같은 개념을 일반 문장에서 말할 때는 위 한국어 용어
+  Business guidance, Form capture Agent, Approval review Agent。같은 개념을 일반 문장에서 말할 때는 위 한국어 용어
 title: NocoCRM — 영업팀을 위한 24시간 에이전트 팀
 description: NocoCRM은 NocoBase 기반의 오픈소스 CRM으로, 영업 에이전트 팀이 내장되어 있습니다. 모든 리드, 메시지, 영업 기회를 에이전트가 먼저 후속 조치하고, 승인 검토, 미팅 준비, 고객사 정보까지 준비해 둡니다. 결정은 당신이 내립니다.
 strings:
@@ -92,7 +92,7 @@ strings:
   "073": 모든 대화는 준비를 마치고 시작한다.
   "074": Approvals
   "075": 승인이 막히지 않는다. 계산도, 의견 초안도 이미 준비되어 있다.
-  "076": 할인, 결제 조건, 비표준 조항, 납품 약속이 제출되면 Approval Agent가 회사 정책, 마진, 과거 사례, 위험 요소와 대조해 검토하고, 승인자만 볼 수 있는 권고안과 의견을 작성합니다. 최종 결정은 당신이 내립니다.
+  "076": 할인, 결제 조건, 비표준 조항, 납품 약속이 제출되면 Approval review Agent가 회사 정책, 마진, 과거 사례, 위험 요소와 대조해 검토하고, 승인자만 볼 수 있는 권고안과 의견을 작성합니다. 최종 결정은 당신이 내립니다.
   "077": 에이전트가 하는 일
   "078": 고객 정보와 소통 이력 정리
   "079": 리드를 조사하고 후속 계획과 견적 준비
@@ -124,3 +124,5 @@ strings:
   "105": 잡무는 줄이고, 계약에 집중한다.
   "106": NocoCRM을 온라인으로 체험하거나, GitHub에서 소스를 받아 직접 실행해 보세요. Business guidance를 쓰고 모델을 고르면, 영업 에이전트가 바로 일을 시작합니다.
   "107": 승인
+  "108": NocoCRM에는 영업 에이전트 7종이 내장되어 있고, 이메일과 WhatsApp이 연동됩니다. 리드와 영업 기회를 후속 조치하고, 메시지에 바로 답하고, 승인 검토를 함께합니다. 제안은 에이전트가, 결정은 사람이 합니다.
+  "109": 상태, 업종, 규모, 유입 경로를 관리하며, 공개된 회사 정보는 Form capture Agent가 자동으로 보완합니다.

@@ -8,7 +8,7 @@ notes: |-
   inbox = kotak masuk；mailbox = kotak surat；channel = saluran；follow up = menindaklanjuti；owner = penanggung jawab；
   run (of an agent) = eksekusi；skill = skill；permissions = izin akses；field = field；pipeline = pipeline
   界面名称保留英文（产品界面显示英文）：Inbox、Approvals、Leads、Opportunities、Companies、Contacts、Tasks、Reports、
-  Business guidance、Research Agent、Approval Agent
+  Business guidance、Form capture Agent、Approval review Agent
 title: NocoCRM — Tim agen 24/7 untuk tim penjualan Anda
 description: "NocoCRM adalah CRM open source di atas NocoBase dengan tim agen penjualan bawaan: setiap prospek, pesan, dan peluang ditindaklanjuti secara proaktif, dengan persetujuan, persiapan rapat, dan informasi pelanggan yang sudah siap untuk Anda. Anda yang memutuskan."
 strings:
@@ -88,7 +88,7 @@ strings:
   "073": Hadapi setiap percakapan dengan persiapan matang.
   "074": Approvals
   "075": "Persetujuan tak lagi tertahan: hitungannya sudah beres, komentarnya sudah disiapkan."
-  "076": Saat diskon, syarat pembayaran, klausul khusus, atau komitmen pengiriman diajukan, Approval Agent memeriksanya terhadap kebijakan, margin, preseden sebelumnya, dan risiko, lalu menyusun rekomendasi dan komentar yang hanya terlihat oleh pemberi persetujuan. Keputusan akhir tetap di tangan Anda.
+  "076": Saat diskon, syarat pembayaran, klausul khusus, atau komitmen pengiriman diajukan, Approval review Agent memeriksanya terhadap kebijakan, margin, preseden sebelumnya, dan risiko, lalu menyusun rekomendasi dan komentar yang hanya terlihat oleh pemberi persetujuan. Keputusan akhir tetap di tangan Anda.
   "077": Agen mengerjakan
   "078": Merapikan riwayat pelanggan dan percakapan
   "079": Meriset prospek, menyiapkan tindak lanjut dan penawaran harga
@@ -120,3 +120,5 @@ strings:
   "105": Lebih sedikit pekerjaan remeh, lebih fokus pada closing.
   "106": Coba NocoCRM online, atau ambil kode sumbernya di GitHub dan jalankan sendiri. Atur panduan bisnis, pilih model Anda, dan biarkan agen penjualan mulai bekerja.
   "107": Persetujuan
+  "108": "NocoCRM dilengkapi 7 agen penjualan dan terhubung dengan email serta WhatsApp Anda: menindaklanjuti prospek dan peluang, langsung membalas pesan, dan meninjau persetujuan bersama Anda. Agen memberi saran, Anda yang memutuskan."
+  "109": Lacak status, industri, ukuran, dan sumber, dengan profil publik perusahaan yang dilengkapi otomatis oleh Form capture Agent.

@@ -4,7 +4,7 @@ notes: |-
   coding agent = agent de code；business logic = logique métier；business systems = systèmes métier；vibe coding = vibe coding；
   self-hosted = auto-hébergé；make the call = trancher；at a glance = en un coup d’œil；people = les humains
   页面用语（界面名称照英文界面写）：Inbox；Approvals；Leads；Opportunities；Companies；Contacts；Tasks；Reports；
-  Business guidance；Research Agent；Approval Agent
+  Business guidance；Form capture Agent；Approval review Agent
   正文用语：lead = lead；opportunity / deal = opportunité；account = compte；company = entreprise；record = fiche；timeline = chronologie；
   approval = validation（approve = valider，approve with conditions = valider sous conditions，reject = refuser）；
   follow up = relancer；business guidance（泛指）= consignes métier；skills = skills
@@ -87,7 +87,7 @@ strings:
   "073": Arrivez préparé à chaque échange.
   "074": Approvals
   "075": "Les validations ne traînent plus : les calculs sont faits, l’avis est rédigé."
-  "076": Quand une remise, une condition de paiement, une clause particulière ou un engagement de livraison est soumis, l’Approval Agent le confronte à la politique commerciale, aux marges, aux précédents et aux risques, puis rédige pour le valideur une recommandation et un avis privés. La décision finale vous revient.
+  "076": Quand une remise, une condition de paiement, une clause particulière ou un engagement de livraison est soumis, l’Approval review Agent le confronte à la politique commerciale, aux marges, aux précédents et aux risques, puis rédige pour le valideur une recommandation et un avis privés. La décision finale vous revient.
   "077": Les agents font
   "078": Organiser l’historique des clients et des échanges
   "079": Étudier les leads, préparer relances et devis
@@ -119,3 +119,5 @@ strings:
   "105": Moins de tâches administratives, plus de temps pour conclure.
   "106": Essayez NocoCRM en ligne, ou récupérez le code source sur GitHub et faites-le tourner vous-même. Rédigez vos consignes métier, choisissez vos modèles et mettez vos agents commerciaux au travail.
   "107": Validations
+  "108": "NocoCRM intègre 7 agents commerciaux et se connecte à votre messagerie et à WhatsApp : ils relancent leads et opportunités, répondent aux messages sans attendre et examinent les validations avec vous. Les agents proposent, vous décidez."
+  "109": Suivez statut, secteur, taille et origine, avec des profils publics d’entreprise enrichis automatiquement par le Form capture Agent.

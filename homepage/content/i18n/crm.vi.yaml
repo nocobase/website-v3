@@ -9,7 +9,7 @@ notes: |-
   close lost / loss reasons = thất bại / lý do thất bại；win rate = tỷ lệ thắng；pipeline = pipeline；touchpoint = điểm chạm；
   draft = bản nháp / soạn；task = tác vụ；model = model；Try It Online = Dùng thử trực tuyến
   界面名称照英文界面原样（见 ui-terms.md）：Inbox、Leads、Opportunities、Companies、Contacts、Tasks、Approvals、Reports、
-  Business guidance、Research Agent、Approval Agent
+  Business guidance、Form capture Agent、Approval review Agent
 title: NocoCRM — Đội agent 24/7 cho đội bán hàng của bạn
 description: "NocoCRM là CRM mã nguồn mở xây dựng trên NocoBase, tích hợp sẵn một đội agent bán hàng: mọi khách hàng tiềm năng, tin nhắn và cơ hội đều được chủ động theo dõi; phê duyệt, chuẩn bị cuộc họp và thông tin khách hàng luôn sẵn sàng cho bạn. Quyết định là của bạn."
 strings:
@@ -89,7 +89,7 @@ strings:
   "073": Cuộc trao đổi nào cũng chuẩn bị chu đáo.
   "074": Approvals
   "075": "Phê duyệt hết ách tắc: số liệu đã tính xong, ý kiến đã soạn sẵn."
-  "076": Khi chiết khấu, điều khoản thanh toán, điều khoản riêng hay cam kết giao hàng được gửi lên, Approval Agent đối chiếu với chính sách, biên lợi nhuận, tiền lệ và rủi ro, rồi soạn đề xuất cùng ý kiến chỉ người duyệt mới thấy. Quyết định cuối cùng là của bạn.
+  "076": Khi chiết khấu, điều khoản thanh toán, điều khoản riêng hay cam kết giao hàng được gửi lên, Approval review Agent đối chiếu với chính sách, biên lợi nhuận, tiền lệ và rủi ro, rồi soạn đề xuất cùng ý kiến chỉ người duyệt mới thấy. Quyết định cuối cùng là của bạn.
   "077": Agent làm
   "078": Sắp xếp hồ sơ khách hàng và lịch sử trao đổi
   "079": Tìm hiểu khách hàng tiềm năng, chuẩn bị kế hoạch theo dõi và báo giá
@@ -121,3 +121,5 @@ strings:
   "105": Bớt việc vặt, tập trung chốt đơn.
   "106": Dùng thử NocoCRM trực tuyến, hoặc lấy mã nguồn trên GitHub và tự triển khai. Thiết lập Business guidance, chọn model và để các agent bán hàng bắt tay vào việc.
   "107": Phê duyệt
+  "108": "NocoCRM có sẵn 7 agent bán hàng và kết nối email, WhatsApp của bạn: theo dõi khách hàng tiềm năng và cơ hội, trả lời tin nhắn ngay lập tức, cùng bạn xem xét phê duyệt. Agent đề xuất, bạn quyết định."
+  "109": Theo dõi trạng thái, ngành, quy mô và nguồn, với hồ sơ công khai của công ty được Form capture Agent tự động bổ sung.

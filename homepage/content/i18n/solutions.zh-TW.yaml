@@ -79,13 +79,12 @@ strings:
   "100": 每天分析資料、找出值得做的事並附上依據，修改頁面、撰寫文章、草擬社群回覆
   "101": 社群版免費
 ui:
-  Agent 工作: Agent 工作
-  6 个 Agent 在岗: 6 個 Agent 值班中
+  7 个 Agent 在岗: 7 個 Agent 值班中
   陈: 陳
   周二 · 陈思的一天: 週二 · 陳思的一天
   Agent 做了什么、你定了什么，按时间排列: Agent 做了什麼、你定了什麼，按時間排列
   你: 你
-  公司情报 Agent: 公司情報 Agent
+  公司信号 Agent: 公司訊號 Agent
   " 发现北辰能源完成 C 轮融资 8 亿元，附 2 个来源": " 發現北辰能源完成 C 輪融資 8 億元，附 2 個來源"
   " found Beichen Energy closed an ¥800M Series C, with 2 sources": " found Beichen Energy closed an NT$800M Series C, with 2 sources"
   建议本周约对方 CFO 谈企业版扩容: 建議本週約對方 CFO 談企業版擴容
@@ -99,7 +98,7 @@ ui:
   " 读到客户 WhatsApp：想下周三看方案": " 讀到客戶 WhatsApp：想下週三看方案"
   等级 B → A，建好拜访任务，起草回复: 等級 B → A，建好拜訪任務，起草回覆
   等你确认: 等你確認
-  审批助手 Agent: 簽核助手 Agent
+  审批辅助 Agent: 簽核輔助 Agent
   " 审阅 18% 折扣申请：对照标准、历史同类与毛利": " 審閱 18% 折扣申請：對照標準、歷史同類與毛利"
   建议以 15% 为上限批准，已起草审批意见: 建議以 15% 為上限批准，已起草簽核意見
   有条件同意: 有條件同意

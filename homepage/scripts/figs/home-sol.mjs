@@ -75,16 +75,16 @@ function win(icon, app, czh, cen, body, right = '') {
 }
 
 // NocoCRM：一支 7×24 小时的销售 Agent 团队——「Agent 做了 37 件事，你只拍板 6 件」
-// 底部一行：今天在岗的 6 个 Agent 各做了几件事（合计 37，和右侧数字对上）
-const ROSTER = [['公司情报 Agent', 'Research Agent', 'building-2', 4], ['线索跟进 Agent', 'Lead Agent', 'radar', 12], ['商机跟进 Agent', 'Deal Agent', 'bell', 5],
-  ['任务助手 Agent', 'Task Agent', 'list-checks', 9], ['审批助手 Agent', 'Approval Agent', 'stamp', 3], ['销售专家 Agent', 'Sales Expert Agent', 'message-square', 4]];
-const crm_roster = '<div class="sx-sec" style="color:var(--agent-ink)"><i data-lucide="zap" style="color:var(--agent)"></i>' + T('今天在岗的 6 个 Agent', '6 agents on duty today') + '<span class="r">' + T('合计 37 件', '37 tasks in total') + '</span></div>' +
-  '<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">' + ROSTER.map(([zh, en, ic, n]) =>
+// 底部一行：今天在岗的 7 个 Agent 各做了几件事（合计 37，和右侧数字对上）
+const ROSTER = [['公司信号 Agent', 'Company signals Agent', 'building-2', 4], ['线索跟进 Agent', 'Lead follow-up Agent', 'radar', 11], ['商机跟进 Agent', 'Opportunity follow-up Agent', 'bell', 5],
+  ['任务准备 Agent', 'Task preparation Agent', 'list-checks', 8], ['审批辅助 Agent', 'Approval review Agent', 'stamp', 3], ['表单整理 Agent', 'Form capture Agent', 'clipboard-pen', 2], ['销售专家 Agent', 'Sales Expert Agent', 'sparkles', 4]];
+const crm_roster = '<div class="sx-sec" style="color:var(--agent-ink)"><i data-lucide="zap" style="color:var(--agent)"></i>' + T('今天在岗的 7 个 Agent', '7 agents on duty today') + '<span class="r">' + T('合计 37 件', '37 tasks in total') + '</span></div>' +
+  '<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px">' + ROSTER.map(([zh, en, ic, n]) =>
     '<div style="display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 8px;align-items:center;padding:9px 10px;border:1px solid var(--rule);border-radius:9px">' +
     `<span class="ag" style="grid-row:span 2;width:24px;height:24px"><i data-lucide="${ic}"></i></span><b style="font-size:12px;font-weight:600;color:var(--agent-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${T(zh, en)}</b>` +
     `<span style="font-size:11.5px;color:var(--muted)">${T(`今天 ${n} 件`, `${n} today`)}</span></div>`).join('') + '</div>';
-const crm = win('handshake', 'CRM', 'Agent 工作', 'Agent work', drop_tl(wow_body('solution-crm.html'), ['08:30', '11:30', '18:20']),
-  '<span class="tag violet"><span class="spin" style="width:10px;height:10px;border-width:1.5px"></span>' + T('6 个 Agent 在岗', '6 agents on duty') + '</span>');
+const crm = win('handshake', 'CRM', 'Agents', 'Agents', drop_tl(wow_body('solution-crm.html'), ['08:30', '11:30', '18:20']),
+  '<span class="tag violet"><span class="spin" style="width:10px;height:10px;border-width:1.5px"></span>' + T('7 个 Agent 在岗', '7 agents on duty') + '</span>');
 
 // NocoITAM：省下的每一笔钱，都说得清来龙去脉
 // 底部补一条「等你确认」：Agent 只提建议，负责人确认后才执行

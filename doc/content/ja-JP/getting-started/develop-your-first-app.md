@@ -43,10 +43,10 @@ Coding Agent がアプリの作成、設定生成、起動までを行い、完�
 アプリを配置するディレクトリで次を実行すると、`my-app` ディレクトリが作成され依存パッケージがインストールされます。
 
 ```bash
-PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-app
 ```
 
-NocoBase 3 は現在 beta 版です。`PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` は今回の実行に限り公開されたばかりのパッケージをインストールできるようにするための指定です。
+`PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` は今回の実行に限り公開されたばかりのパッケージをインストールできるようにするための指定です。
 
 ディレクトリへ移動し、設定を生成・確認してから起動します。
 

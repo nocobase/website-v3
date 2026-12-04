@@ -22,7 +22,7 @@ metaDescription: 门户清单与生成命令参数，多门户插件各导入入
 
 ## 生成命令参数
 
-在应用根目录执行 `pnpm create @nocobase/portal@beta <name> [选项]`。`<name>` 决定包名 `@nocobase/app-portal-<name>`。
+在应用根目录执行 `pnpm create @nocobase/portal <name> [选项]`。`<name>` 决定包名 `@nocobase/app-portal-<name>`。
 
 | 参数 | 说明 |
 | --- | --- |

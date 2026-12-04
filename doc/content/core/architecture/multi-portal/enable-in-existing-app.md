@@ -23,7 +23,7 @@ node -p "JSON.stringify(require('./package.json').nocobase, null, 2)"
 Check the latest Enterprise template version.
 
 ```bash
-npm view @nocobase/app-template-enterprise@beta version --registry=https://pkg-v3.nocobase.com/
+npm view @nocobase/app-template-enterprise version --registry=https://pkg-v3.nocobase.com/
 ```
 
 These upgrade steps do not cover Professional applications (`edition: pro`).

@@ -22,7 +22,7 @@ metaDescription: ポータルのマニフェスト、生成コマンドのオプ
 
 ## 生成コマンドのオプション
 
-アプリのルートで `pnpm create @nocobase/portal@beta <name> [options]` を実行します。`<name>` からパッケージ名 `@nocobase/app-portal-<name>` が決まります。
+アプリのルートで `pnpm create @nocobase/portal <name> [options]` を実行します。`<name>` からパッケージ名 `@nocobase/app-portal-<name>` が決まります。
 
 | オプション | 説明 |
 | --- | --- |

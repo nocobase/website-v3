@@ -23,7 +23,7 @@ node -p "JSON.stringify(require('./package.json').nocobase, null, 2)"
 查询最新的企业版版本：
 
 ```bash
-npm view @nocobase/app-template-enterprise@beta version --registry=https://pkg-v3.nocobase.com/
+npm view @nocobase/app-template-enterprise version --registry=https://pkg-v3.nocobase.com/
 ```
 
 专业版应用（`edition` 为 `pro`）升级到企业版不在本文范围内。

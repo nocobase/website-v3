@@ -23,7 +23,7 @@ node -p "JSON.stringify(require('./package.json').nocobase, null, 2)"
 Enterprise テンプレートの最新バージョンを確認します。
 
 ```bash
-npm view @nocobase/app-template-enterprise@beta version --registry=https://pkg-v3.nocobase.com/
+npm view @nocobase/app-template-enterprise version --registry=https://pkg-v3.nocobase.com/
 ```
 
 Professional（`edition` が `pro`）から Enterprise への移行は、このアップグレード手順の対象外です。

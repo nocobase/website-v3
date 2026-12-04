@@ -43,10 +43,10 @@ The Coding Agent creates the app, generates configuration, and starts it, then r
 In the directory where you keep applications, run the command below to create `my-app` and install dependencies:
 
 ```bash
-PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app my-app
 ```
 
-NocoBase 3 is currently in beta. `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` allows pnpm to install newly published versions for this command only.
+`PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` allows pnpm to install newly published versions for this command only.
 
 Enter the directory, generate and check the configuration, and start the server:
 

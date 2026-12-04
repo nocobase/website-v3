@@ -12,7 +12,7 @@ Node.js 24 以降、pnpm 11、Enterprise の商用パッケージをダウンロ
 マルチポータルは Enterprise の機能です。アプリテンプレート、プラグイン、ポータル生成ツールは商用レジストリーから取得します。[商用パッケージのレジストリーを設定](../../developing-apps/overview.md#商用パッケージの認証済みレジストリーを設定する)し、利用するアカウントで Enterprise テンプレートのバージョンを取得できることを確認します。
 
 ```bash
-npm view @nocobase/app-template-enterprise@beta version --registry=https://pkg-v3.nocobase.com/
+npm view @nocobase/app-template-enterprise version --registry=https://pkg-v3.nocobase.com/
 ```
 
 エージェントを使う場合は、実際にコマンドを実行するマシンとユーザーで設定します。リモートのエージェントには手元の npm 設定が引き継がれません。読み取りトークンをチャットに貼り付けないでください。
@@ -46,12 +46,12 @@ npx skills@latest add nocobase/skills-v3 --skill nocobase-create-app -g
 PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 \
 NOCOBASE_REGISTRY=https://pkg-v3.nocobase.com/ \
 npm_config_registry=https://registry.npmjs.org \
-pnpm create @nocobase/app@beta my-portals \
-  --template=multi-portal --template-tag=beta
+pnpm create @nocobase/app my-portals \
+  --template=multi-portal
 cd my-portals
 ```
 
-`--template=multi-portal` でマルチポータルを有効にした Enterprise アプリを作成します。生成ツールはソースを作成し、依存関係をインストールして開発用 Skills を同期します。`PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` はこのコマンドに限って公開直後のベータ版をインストールできるようにします。公開レジストリーのミラーを使う場合は、上記の npm 公開レジストリーの URL を置き換えてください。
+`--template=multi-portal` でマルチポータルを有効にした Enterprise アプリを作成します。生成ツールはソースを作成し、依存関係をインストールして開発用 Skills を同期します。`PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` はこのコマンドに限って公開直後のパッケージをインストールできるようにします。公開レジストリーのミラーを使う場合は、上記の npm 公開レジストリーの URL を置き換えてください。
 
 設定を初期化し、案内に従ってデータベースと接続情報を指定します。
 
@@ -86,7 +86,7 @@ pnpm dev
 コマンドで生成する場合は、次を実行します。
 
 ```bash
-PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal@beta inventory \
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal inventory \
   --title 'en-US=Inventory' --title 'zh-CN=库存' \
   --description 'en-US=Manage materials and stock' \
   --description 'zh-CN=管理物料和库存' \
@@ -95,7 +95,7 @@ PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal@beta inventory \
 
 生成ツールは `packages/app-portal-inventory/` を作成し、依存関係をインストールしてクライアントとサーバーにポータルを登録します。名前、説明、アイコンはこのパッケージの `package.json` で変更できます。生成時にサーバーの起動、データベースの変更、業務テーブルの作成は行いません。生成されたホームページは付属のサンプル API `GET /api/portals/inventory/examples` を呼び出します。
 
-ポータルのパスは `/portals/inventory` です。コマンドの末尾に `--dry-run --json` を付けると、ファイルを書き込まずに結果を確認できます。その他のオプションは `pnpm create @nocobase/portal@beta --help` で確認できます。
+ポータルのパスは `/portals/inventory` です。コマンドの末尾に `--dry-run --json` を付けると、ファイルを書き込まずに結果を確認できます。その他のオプションは `pnpm create @nocobase/portal --help` で確認できます。
 
 依存関係のインストールに失敗したら、生成されたソースを残し、コマンド出力の復旧手順に従ってください。同じディレクトリで生成をやり直す必要はありません。
 

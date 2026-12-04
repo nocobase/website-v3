@@ -22,7 +22,7 @@ Declare portal metadata in the `nocobase` field of the portal package's `package
 
 ## Generator options
 
-Run `pnpm create @nocobase/portal@beta <name> [options]` from the application root. `<name>` determines the package name `@nocobase/app-portal-<name>`.
+Run `pnpm create @nocobase/portal <name> [options]` from the application root. `<name>` determines the package name `@nocobase/app-portal-<name>`.
 
 | Option | Description |
 | --- | --- |

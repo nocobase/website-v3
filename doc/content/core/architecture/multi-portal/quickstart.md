@@ -12,7 +12,7 @@ You need Node.js 24 or later, pnpm 11 and an account with access to the Enterpri
 Multi-portal is an Enterprise capability. Its application template, plugin and portal generator come from the commercial registry. [Configure the commercial package registry](../../developing-apps/overview.md#configure-the-commercial-package-registry), then check that your account can read the Enterprise template version.
 
 ```bash
-npm view @nocobase/app-template-enterprise@beta version --registry=https://pkg-v3.nocobase.com/
+npm view @nocobase/app-template-enterprise version --registry=https://pkg-v3.nocobase.com/
 ```
 
 If you use an agent, configure access on the machine and under the account that runs its commands. A remote agent does not inherit your local npm settings. Keep the read token out of the conversation.
@@ -46,12 +46,12 @@ Run the following in the project's parent directory. `my-portals` must be a new 
 PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 \
 NOCOBASE_REGISTRY=https://pkg-v3.nocobase.com/ \
 npm_config_registry=https://registry.npmjs.org \
-pnpm create @nocobase/app@beta my-portals \
-  --template=multi-portal --template-tag=beta
+pnpm create @nocobase/app my-portals \
+  --template=multi-portal
 cd my-portals
 ```
 
-`--template=multi-portal` creates an Enterprise application with multi-portal enabled. The generator writes the source, installs dependencies and synchronizes their development Skills. `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` allows this command to install recently published beta packages. If you use a public registry mirror, substitute its URL for the public npm registry above.
+`--template=multi-portal` creates an Enterprise application with multi-portal enabled. The generator writes the source, installs dependencies and synchronizes their development Skills. `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` allows this command to install recently published packages. If you use a public registry mirror, substitute its URL for the public npm registry above.
 
 Initialize the configuration, select your database and enter its connection settings when prompted.
 
@@ -86,7 +86,7 @@ Use a warehouse icon and the description “Manage materials and stock”. For n
 To use the command line, run:
 
 ```bash
-PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal@beta inventory \
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal inventory \
   --title 'en-US=Inventory' --title 'zh-CN=库存' \
   --description 'en-US=Manage materials and stock' \
   --description 'zh-CN=管理物料和库存' \
@@ -95,7 +95,7 @@ PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/portal@beta inventory \
 
 The generator creates `packages/app-portal-inventory/`, installs dependencies and registers the portal on both the client and server. Edit the package's `package.json` to change its name, description or icon. Generation leaves the server and database untouched and creates no business tables. The generated home page calls the included example endpoint, `GET /api/portals/inventory/examples`.
 
-The portal path is `/portals/inventory`. Append `--dry-run --json` to preview the result without writing files. For other options, run `pnpm create @nocobase/portal@beta --help`.
+The portal path is `/portals/inventory`. Append `--dry-run --json` to preview the result without writing files. For other options, run `pnpm create @nocobase/portal --help`.
 
 If dependency installation fails, keep the generated source and follow the recovery instructions in the command output. Do not rerun the generator in the existing directory.
 

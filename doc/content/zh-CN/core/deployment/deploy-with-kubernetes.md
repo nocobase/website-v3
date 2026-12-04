@@ -409,7 +409,7 @@ kubectl -n my-app get ingress my-app
 
 将应用域名解析到 Ingress 的入口地址，并启用 HTTP 到 HTTPS 的跳转。转发请求时保留 `/main` 前缀，不重写为 `/`。
 
-Host 和协议头转发、Cookie、WebSocket、上传大小及长连接超时等设置，遵循所用 Ingress Controller 的配置方式。
+Host 和协议头转发、Cookie、WebSocket、上传大小及长连接超时等设置，遵循所用 Ingress Controller 的配置方式。模板和验证步骤见[配置反向代理](reverse-proxy.md)。
 
 ## 验证访问与 Pod 重建
 

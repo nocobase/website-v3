@@ -160,7 +160,7 @@ unset MY_APP_ADMIN_PASSWORD
 --port 13000
 ```
 
-代理需要转发 `/main/`、保留 Host 和协议头、传递 Cookie，并支持 WebSocket。安装器不自动配置域名和 HTTPS。
+代理需要转发 `/main/`、保留 Host 和协议头、传递 Cookie，并支持 WebSocket。安装器不自动配置域名和 HTTPS。模板和验证步骤见[配置反向代理](../deployment/reverse-proxy.md)。
 
 ### 检查安装结果
 

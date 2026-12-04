@@ -160,7 +160,7 @@ unset MY_APP_ADMIN_PASSWORD
 --port 13000
 ```
 
-プロキシは `/main/` を転送し、Host とプロトコルのヘッダー、Cookie、WebSocket を適切に扱う必要があります。インストーラーは DNS や HTTPS を設定しません。
+プロキシは `/main/` を転送し、Host とプロトコルのヘッダー、Cookie、WebSocket を適切に扱う必要があります。インストーラーは DNS や HTTPS を設定しません。設定例と確認手順は「[リバースプロキシを設定する](../deployment/reverse-proxy.md)」を参照してください。
 
 ### インストール結果を確認する
 

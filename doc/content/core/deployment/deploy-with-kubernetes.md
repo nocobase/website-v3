@@ -409,7 +409,7 @@ kubectl -n my-app get ingress my-app
 
 Point the application's domain to the Ingress endpoint and enable HTTP-to-HTTPS redirection. Preserve the `/main` prefix when forwarding requests; do not rewrite it to `/`.
 
-Configure host and protocol header forwarding, cookies, WebSockets, upload size limits, and long-connection timeouts according to your Ingress Controller's configuration options.
+Configure host and protocol header forwarding, cookies, WebSockets, upload size limits, and long-connection timeouts according to your Ingress Controller's configuration options. See [Configure a reverse proxy](reverse-proxy.md) for a template and verification steps.
 
 ## Verify access and Pod recreation
 

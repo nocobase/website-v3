@@ -18,6 +18,7 @@ items:
     en: "NocoCRM comes with 6 sales agents and integrates your email and WhatsApp: following up on leads and opportunities, replying to messages right away, and reviewing approvals with you. Agents suggest; you decide."
     zh: NocoCRM 内置 6 个销售 Agent，并集成邮箱与 WhatsApp：自动跟进线索与商机，即时回复来信，审批时帮你分析。Agent 给建议，人来拍板。
     where: phero
+    unused: true
   "003":
     en: Try It Online
     zh: 在线体验
@@ -312,7 +313,7 @@ items:
     where: sec
   "076":
     en: When a discount, payment term, custom clause, or delivery commitment is submitted, the approval agent checks it against policy, margins, past precedents, and risks, drafting a private recommendation and comment for the approver. You make the final call.
-    zh: 折扣、账期、非标条款或交付承诺一提交，审批助手 Agent 即刻比对公司政策、成本底线、历史判例与潜在风险，给出建议并起草批注（仅审批人可见）。最终批与不批，由人决定。
+    zh: 折扣、账期、非标条款或交付承诺一提交，审批辅助 Agent 即刻比对公司政策、成本底线、历史判例与潜在风险，给出建议并起草批注（仅审批人可见）。最终批与不批，由人决定。
     where: sec
   "077":
     en: Agents do
@@ -398,6 +399,7 @@ items:
     en: Track status, industry, size, and source, with public company profiles enriched automatically by the research agent.
     zh: 统一管理客户状态、行业、规模与来源；新建公司时由 Agent 自动补全公开工商与背景信息。
     where: sec
+    unused: true
   "098":
     en: Tasks
     zh: 任务
@@ -439,3 +441,11 @@ items:
     zh: 审批
     where: sec
     k: Approvals (section)
+  "108":
+    en: "NocoCRM comes with 7 sales agents and integrates your email and WhatsApp: following up on leads and opportunities, replying to messages right away, and reviewing approvals with you. Agents suggest; you decide."
+    zh: NocoCRM 内置 7 个销售 Agent，并集成邮箱与 WhatsApp：自动跟进线索与商机，即时回复来信，审批时帮你分析。Agent 给建议，人来拍板。
+    where: phero
+  "109":
+    en: Track status, industry, size, and source, with public company profiles enriched automatically by the form capture agent.
+    zh: 统一管理客户状态、行业、规模与来源；新建公司时由 Agent 自动补全公开工商与背景信息。
+    where: sec

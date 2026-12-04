@@ -19,7 +19,7 @@ export const ANALYTICS = { ga4: 'G-237XXSVYHE', clarity: 'y0qzc9z3xg' };
 
 // 短句取自《NocoBase 产品定义与标准表述》
 const APPS = [
-  ['crm', 'solution-crm.html', 'handshake', 'NocoCRM', T('销售管理 · 开源即用，配备 6 个销售 Agent', 'Sales CRM · Open source, 6 Sales Agents')],
+  ['crm', 'solution-crm.html', 'handshake', 'NocoCRM', T('销售管理 · 开源即用，配备 7 个销售 Agent', 'Sales CRM · Open source, 7 Sales Agents')],
   ['itam', 'solution-itam.html', 'monitor-smartphone', 'NocoITAM', T('IT 资产管理 · 开源即用，配备 3 个资产 Agent', 'IT Asset Management · Open source, 3 IT Agents')],
   ['reach', 'solution-reach.html', 'megaphone', 'NocoReach', T('内容与增长 · 开源即用，配备内容运营 Agent', 'Growth · Open source, Content Agent')],
 ];

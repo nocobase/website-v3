@@ -11,7 +11,7 @@ notes: |-
   purchase request = Bestellanforderung；PO = Bestellung；joiner = neue Mitarbeitende；leaver = ausscheidende Mitarbeitende；
   joiners & leavers = Ein- und Austritte；skills = Skills
   界面名称照英文界面原样写（德语读者看到英文界面）：Inbox、Approvals、Leads、Opportunities、Companies、Contacts、Tasks、Reports、
-  Business guidance、Skills、Approval Agent、Research Agent；一般描述仍用上面的德语用语（Deal、Freigabe、Posteingang 等）
+  Business guidance、Skills、Approval review Agent、Form capture Agent；一般描述仍用上面的德语用语（Deal、Freigabe、Posteingang 等）
 title: NocoCRM — Ein 24/7-Agenten-Team für Ihren Vertrieb
 description: "NocoCRM ist ein Open-Source-CRM auf NocoBase mit eingebautem Team aus Vertriebs-Agenten: Jeder Lead, jede Nachricht und jeder Deal wird proaktiv nachverfolgt, und Freigaben, Meeting-Vorbereitung und Kundeninfos liegen für Sie bereit. Die Entscheidungen treffen Sie."
 strings:
@@ -91,7 +91,7 @@ strings:
   "073": Gut vorbereitet in jedes Gespräch.
   "074": Approvals
   "075": "Freigaben stocken nicht mehr: Die Zahlen sind gerechnet, der Kommentar ist entworfen."
-  "076": Wird ein Rabatt, ein Zahlungsziel, eine Sonderklausel oder eine Lieferzusage eingereicht, prüft der Approval Agent sie gegen Richtlinien, Margen, frühere Fälle und Risiken und entwirft für die freigebende Person eine vertrauliche Empfehlung samt Kommentar. Die letzte Entscheidung treffen Sie.
+  "076": Wird ein Rabatt, ein Zahlungsziel, eine Sonderklausel oder eine Lieferzusage eingereicht, prüft der Approval review Agent sie gegen Richtlinien, Margen, frühere Fälle und Risiken und entwirft für die freigebende Person eine vertrauliche Empfehlung samt Kommentar. Die letzte Entscheidung treffen Sie.
   "077": Agenten erledigen
   "078": Kunden- und Gesprächshistorie aufbereiten
   "079": Leads recherchieren, Nachfassen und Angebote vorbereiten
@@ -123,3 +123,5 @@ strings:
   "105": Weniger Kleinkram, mehr Zeit für Abschlüsse.
   "106": Testen Sie NocoCRM online, oder holen Sie sich den Quellcode auf GitHub und betreiben Sie ihn selbst. Legen Sie Ihre Business guidance fest, wählen Sie Ihre Modelle, und schicken Sie Ihre Vertriebs-Agenten an die Arbeit.
   "107": Freigaben
+  "108": "NocoCRM bringt 7 Vertriebs-Agenten mit und bindet Ihre E-Mail und WhatsApp ein: Die Agenten fassen bei Leads und Deals nach, beantworten Nachrichten sofort und prüfen Freigaben gemeinsam mit Ihnen. Agenten schlagen vor, Sie entscheiden."
+  "109": Erfassen Sie Status, Branche, Größe und Quelle. Öffentliche Firmenprofile ergänzt der Form capture Agent automatisch.

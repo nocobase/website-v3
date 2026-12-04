@@ -11,7 +11,7 @@ notes: |-
   joiner = nueva incorporación；leaver = salida / quien se va；standard kit = equipamiento estándar；
   purchase request = solicitud de compra；PO = orden de compra；Try It Online = Probar en línea；Watch the intro = Ver el video
   界面名称照英文界面原样写（西语读者看到的是英文界面）：Inbox、Approvals、Leads、Opportunities、Companies、Contacts、Tasks、Reports、
-  Business guidance、Research Agent、Approval Agent；上面的用语只用于一般描述
+  Business guidance、Form capture Agent、Approval review Agent；上面的用语只用于一般描述
 title: NocoCRM — Un equipo de agentes 24/7 para tu equipo de ventas
 description: "NocoCRM es un CRM de código abierto sobre NocoBase con un equipo de agentes de ventas integrado: cada lead, mensaje y oportunidad recibe seguimiento proactivo, con aprobaciones, preparación de reuniones e información de clientes listas para ti. Tú decides."
 strings:
@@ -91,7 +91,7 @@ strings:
   "073": Llega preparado a cada conversación.
   "074": Approvals
   "075": "Las aprobaciones ya no se atascan: las cuentas están hechas y el comentario, redactado."
-  "076": Cuando se envía un descuento, un plazo de pago, una cláusula personalizada o un compromiso de entrega, el Approval Agent lo contrasta con la política, los márgenes, los precedentes y los riesgos, y redacta una recomendación y un comentario privados para quien aprueba. La decisión final es tuya.
+  "076": Cuando se envía un descuento, un plazo de pago, una cláusula personalizada o un compromiso de entrega, el Approval review Agent lo contrasta con la política, los márgenes, los precedentes y los riesgos, y redacta una recomendación y un comentario privados para quien aprueba. La decisión final es tuya.
   "077": Los agentes hacen
   "078": Organizar el historial de clientes y conversaciones
   "079": Investigar leads y preparar seguimientos y cotizaciones
@@ -123,3 +123,5 @@ strings:
   "105": Menos tareas administrativas, más foco en cerrar ventas.
   "106": Prueba NocoCRM en línea, o descarga el código fuente en GitHub y ejecútalo tú mismo. Define tus pautas de negocio, elige tus modelos y pon a trabajar a tus agentes de ventas.
   "107": Aprobaciones
+  "108": "NocoCRM incluye 7 agentes de ventas e integra tu correo y WhatsApp: hacen seguimiento de leads y oportunidades, responden los mensajes al instante y revisan contigo las aprobaciones. Los agentes sugieren; tú decides."
+  "109": Registra estado, sector, tamaño y origen; el Form capture Agent completa automáticamente los perfiles públicos de las empresas.

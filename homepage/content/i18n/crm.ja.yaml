@@ -10,7 +10,7 @@ notes: |-
   stock = 在庫；purchase request = 購買申請；PO = 発注書；procurement = 調達；stocktake / audit = 棚卸し；discrepancy = 差異；
   reconcile = 照合；standard kit = 標準構成；joiner / leaver = 入社者 / 退職者（新入社員）；onboarding / offboarding = 入社・退職手続き
   画面上の名称：製品 UI は中国語と英語のみで、日本語の読者には英語 UI が表示されるため、メニュー、ページ、機能、エージェントの名前は英語 UI の表記どおりに書く（機能名は「Business guidance」のように「」で囲んでもよい）。一般的な説明は上の用語で書く。
-  英語のまま書く画面上の名称（NocoCRM）：Inbox、Approvals、Leads、Opportunities、Companies、Contacts、Tasks、Reports、Business guidance、Approval Agent、Research Agent
+  英語のまま書く画面上の名称（NocoCRM）：Inbox、Approvals、Leads、Opportunities、Companies、Contacts、Tasks、Reports、Business guidance、Approval review Agent、Form capture Agent
 title: NocoCRM — 営業チームに、24 時間体制のエージェントチームを
 description: NocoCRM は、NocoBase 上に構築されたオープンソースの CRM です。営業エージェントチームを搭載し、すべてのリード、メッセージ、商談をエージェントが先回りしてフォローします。承認、ミーティングの準備、顧客の情報もそろえておくので、あなたは判断するだけです。
 strings:
@@ -90,7 +90,7 @@ strings:
   "073": どの打ち合わせにも準備万端で臨む。
   "074": Approvals
   "075": 承認が滞らない。計算は済み、コメントも下書き済み。
-  "076": 割引、支払条件、特別条項、納期の約束が申請されると、Approval Agent がポリシー、利益率、過去の前例、リスクと照らし合わせ、承認者だけが見られる推奨とコメントを下書きします。最終判断はあなたが行います。
+  "076": 割引、支払条件、特別条項、納期の約束が申請されると、Approval review Agent がポリシー、利益率、過去の前例、リスクと照らし合わせ、承認者だけが見られる推奨とコメントを下書きします。最終判断はあなたが行います。
   "077": エージェントが行うこと
   "078": 顧客情報とやり取りの履歴を整理
   "079": リードを調査し、フォロー案と見積もりを準備
@@ -122,3 +122,5 @@ strings:
   "105": 雑務を減らし、受注に集中する。
   "106": NocoCRM をオンラインで試すか、GitHub からソースを入手してご自身で運用できます。「Business guidance」を書き、モデルを選べば、営業エージェントがすぐに働き始めます。
   "107": 承認
+  "108": NocoCRM は 7 種の営業エージェントを搭載し、メールと WhatsApp に連携します。リードや商談を自動でフォローし、届いたメッセージにすぐ返信し、承認では一緒に検討します。エージェントが提案し、人が判断します。
+  "109": ステータス、業種、規模、獲得経路を管理します。公開されている会社情報は、Form capture Agent が自動で補完します。

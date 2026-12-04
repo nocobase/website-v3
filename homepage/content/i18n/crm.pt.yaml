@@ -9,7 +9,7 @@ notes: |-
   entitlement = direito de uso；seat = direito de uso（不用 licença，避免与规格「Licença」混淆）；idle = ocioso；stock = estoque；stocktake / audit = inventário；
   joiner / leaver = admissão / desligamento（new hire = novo colaborador）；discrepancy = divergência；reconcile = conciliar；
   purchase request = solicitação de compra；PO = pedido de compra；repair = reparo；disposal = descarte
-  界面名称保留英文：Inbox、Approvals、Opportunities、Companies、Contacts、Tasks、Reports、Business guidance、Research Agent、Approval Agent
+  界面名称保留英文：Inbox、Approvals、Opportunities、Companies、Contacts、Tasks、Reports、Business guidance、Form capture Agent、Approval review Agent
 title: NocoCRM — Uma equipe de agentes 24/7 para as suas vendas
 description: "NocoCRM é um CRM open source construído sobre o NocoBase, com uma equipe de agentes de vendas integrada: cada lead, mensagem e oportunidade recebe acompanhamento proativo, com aprovações, preparação de reuniões e informações dos clientes prontas para você. A decisão é sua."
 strings:
@@ -89,7 +89,7 @@ strings:
   "073": Chegue preparado a cada conversa.
   "074": Approvals
   "075": "As aprovações não travam mais: as contas estão feitas, o parecer está redigido."
-  "076": Quando um desconto, uma condição de pagamento, uma cláusula personalizada ou um compromisso de entrega é enviado, o Approval Agent o confere com a política, as margens, os precedentes e os riscos, e redige uma recomendação e um parecer privados para quem aprova. A decisão final é sua.
+  "076": Quando um desconto, uma condição de pagamento, uma cláusula personalizada ou um compromisso de entrega é enviado, o Approval review Agent o confere com a política, as margens, os precedentes e os riscos, e redige uma recomendação e um parecer privados para quem aprova. A decisão final é sua.
   "077": Os agentes fazem
   "078": Organizam o histórico de clientes e conversas
   "079": Pesquisam leads e preparam acompanhamentos e propostas
@@ -121,3 +121,5 @@ strings:
   "105": Menos trabalho burocrático, mais foco em fechar vendas.
   "106": Experimente o NocoCRM online ou baixe o código-fonte no GitHub e rode por conta própria. Defina suas regras em Business guidance, escolha seus modelos e coloque seus agentes de vendas para trabalhar.
   "107": Aprovações
+  "108": "O NocoCRM vem com 7 agentes de vendas e se integra ao seu e-mail e ao WhatsApp: acompanha leads e oportunidades, responde mensagens na hora e revisa aprovações com você. Os agentes sugerem; você decide."
+  "109": Acompanhe status, setor, porte e origem, com perfis públicos das empresas enriquecidos automaticamente pelo Form capture Agent.

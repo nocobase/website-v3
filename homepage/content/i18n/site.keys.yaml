@@ -440,6 +440,7 @@ items:
     en: Sales CRM · Open source, 6 Sales Agents
     zh: 销售管理 · 开源即用，配备 6 个销售 Agent
     where: site
+    unused: true
   "105":
     en: IT Asset Management · Open source, 3 IT Agents
     zh: IT 资产管理 · 开源即用，配备 3 个资产 Agent
@@ -520,4 +521,8 @@ items:
   "124":
     en: Full quick start guide
     zh: 查看完整起步文档
+    where: site
+  "125":
+    en: Sales CRM · Open source, 7 Sales Agents
+    zh: 销售管理 · 开源即用，配备 7 个销售 Agent
     where: site

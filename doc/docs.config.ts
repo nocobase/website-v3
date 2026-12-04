@@ -194,6 +194,21 @@ export default defineDocsConfig({
     { id: 'getting-started', dir: 'getting-started', extra: ['index'], home: 'getting-started/what-is-nocobase', title: { en: 'Getting started', 'zh-CN': '开始', 'ja-JP': 'はじめに' } },
     { id: 'core', dir: 'core', home: 'core/index', title: { en: 'Core', 'zh-CN': 'Core', 'ja-JP': 'Core' } },
     { id: 'studio', dir: 'studio', home: 'studio/index', title: { en: 'Studio', 'zh-CN': 'Studio', 'ja-JP': 'Studio' } },
+    {
+      id: 'apps',
+      dir: 'apps',
+      home: 'apps/crm/index',
+      title: { en: 'Apps', 'zh-CN': '应用', 'ja-JP': 'アプリ' },
+      // The header's Apps dropdown, with the website's descriptions of each app; the tab itself opens the first app
+      menu: {
+        soon: { en: 'Coming soon', 'zh-CN': '即将推出', 'ja-JP': '近日公開' },
+        items: [
+          { page: 'apps/crm/index', icon: 'handshake', title: 'NocoCRM', desc: { en: 'All-in-one Sales CRM · Open source, 7 Sales Agents', 'zh-CN': '一体化销售管理 · 开源即用，配备 7 个销售 Agent', 'ja-JP': 'オールインワン営業 CRM · オープンソース、営業エージェント 7 種搭載' } },
+          { icon: 'monitor-smartphone', title: 'NocoITAM', soon: true, desc: { en: 'IT Asset Management · Open source, 3 IT Agents', 'zh-CN': 'IT 资产管理 · 开源即用，配备 3 个资产 Agent', 'ja-JP': 'IT 資産管理 · オープンソース、IT エージェント 3 種搭載' } },
+          { icon: 'megaphone', title: 'NocoReach', soon: true, desc: { en: 'Growth · Open source, Content Agent', 'zh-CN': '内容与增长 · 开源即用，配备内容运营 Agent', 'ja-JP': 'コンテンツとグロース · オープンソース、コンテンツ運用エージェント搭載' } },
+        ],
+      },
+    },
     { id: 'guides', dir: 'guides', home: 'guides/build-reliable-enterprise-apps', title: { en: 'Tutorials', 'zh-CN': '教程', 'ja-JP': 'チュートリアル' } },
     { id: 'faq', dir: 'faq', home: 'faq/index', title: { en: 'FAQ', 'zh-CN': 'FAQ', 'ja-JP': 'FAQ' } },
   ],

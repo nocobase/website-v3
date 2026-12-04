@@ -73,6 +73,20 @@ export interface DocsSection {
   home: string;
   /** Tab text by language code; a missing language falls back to the first one */
   title: Record<string, string>;
+  /** Turns the tab into a dropdown of the section's parts. `soon` is the label of entries not available yet */
+  menu?: { items: DocsMenuItem[]; soon: Record<string, string> };
+}
+
+/** An entry of a section's dropdown: a page, an entry not available yet (`soon`), or a separator (`sep`). Texts are by language code, falling back to the first one */
+export interface DocsMenuItem {
+  /** The page it opens, as a key relative to content/<language>/; pages below its directory mark it current */
+  page?: string;
+  /** Lucide icon name */
+  icon?: string;
+  title?: string | Record<string, string>;
+  desc?: Record<string, string>;
+  soon?: boolean;
+  sep?: boolean;
 }
 
 export interface DocsConfig {

@@ -12,6 +12,8 @@ html { scroll-padding-top: calc(var(--nav-h) + 20px); }
   .nav .in > .menu { position: absolute; left: 306px; top: 0; bottom: 0; }
 }
 .nav .container { max-width: 1440px; }
+/* A section tab that is a dropdown (DocsSection.menu, such as Apps) is marked current like the plain tabs (shell.css: .mi > a.on) */
+.mi > button.on { color: var(--ink); background: var(--paper-2); }
 .search-btn { display: flex; align-items: center; gap: 8px; height: 36px; min-width: 190px; padding: 0 8px 0 10px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); font-size: 14px; color: var(--muted); cursor: pointer; }
 .search-btn:hover { border-color: var(--rule-2); color: var(--ink); background: var(--paper-2); }
 .search-btn .search-text { flex: 1; text-align: left; }
@@ -477,6 +479,29 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .core-arch .ca-cap small { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.5; color: oklch(0.84 0.025 266); }
 .core-arch .ca-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / 0.12); font-size: 12px; color: oklch(0.86 0.025 266); }
 .core-arch .ca-foot b { color: #fff; font-weight: 600; }
+
+/* The NocoCRM banner under the page title (apps/crm/index): the logo (a local copy, so it does not depend on the static
+   host) and the slogan at the left; at the right a drawing made by a script, fine lines fanning out in the brand's
+   purples inside an organic shape that runs off the edges. Phones show the text only. */
+.crm-banner { position: relative; display: flex; align-items: center; min-height: 200px; margin: 8px 0 28px; padding: 32px 40px; border: 1px solid color-mix(in oklch, var(--rule) 55%, transparent); border-radius: 16px; overflow: hidden; container-type: inline-size; background: var(--card); }
+.crm-banner .cb-text { position: relative; z-index: 1; max-width: 52%; }
+.prose .crm-banner img, .prose .crm-banner p { margin: 0; }
+.crm-banner .cb-text img { display: block; height: 22px; width: auto; margin-bottom: 14px; }
+.crm-banner .cb-text p { font-size: 28px; line-height: 1.3; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+/* A phrase that must not break inside, such as the second half of the Chinese slogan */
+.crm-banner .cb-text p span { display: inline-block; }
+/* The round-the-clock figure in the slogan, in a gradient of the brand purple */
+.crm-banner .cb-text p b { font-weight: inherit; background: linear-gradient(100deg, color-mix(in oklch, var(--agent) 55%, #fff) 0%, var(--agent) 45%, color-mix(in oklch, var(--agent) 70%, #000) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.crm-banner .cb-art { position: absolute; top: 0; right: 0; height: 100%; width: auto; max-width: none; }
+/* A narrow banner (the docs column beside both sidebars) keeps the Chinese slogan on two lines */
+@container (max-width: 640px) { .crm-banner .cb-text p { font-size: 22px; } }
+@media (max-width: 760px) {
+  .crm-banner { min-height: 0; padding: 24px 20px; }
+  .crm-banner .cb-text { max-width: none; }
+  .crm-banner .cb-text img { height: 19px; margin-bottom: 10px; }
+  .crm-banner .cb-text p { font-size: 21px; }
+  .crm-banner .cb-art { display: none; }
+}
 .layers .ly-node { min-width: 0; padding: 18px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); }
 .layers .ly-node > b { display: block; font-size: 16px; font-weight: 650; line-height: 1.4; letter-spacing: -0.025em; }
 .layers .ly-node > strong { display: block; margin-top: 12px; font-size: 12px; font-weight: 600; line-height: 1.7; }

@@ -1,0 +1,44 @@
+---
+title: Leads
+description: Create and follow up on leads in NocoCRM, from New to Working, Nurturing, Invalid or Converted, and merge duplicate leads.
+---
+
+A lead is a sales opportunity that has not been verified yet. Follow it up until you convert it into a company, a contact and an opportunity, or decide it is invalid or should be nurtured.
+
+![The leads board, with New, Working, Nurturing and Converted columns](/assets/apps/crm/leads.png)
+
+## Create a lead
+
+When you create a lead, you can paste an email, a chat or notes and let the AI fill in the form (see [Form capture](form-capture.md#new-lead)), or fill it in yourself. Keep the customer's own words in **Original message**: follow-ups are based on it.
+
+Making someone else the owner needs the **Assign records to others** permission; see [Roles and permissions](roles-and-permissions.md).
+
+## Follow up on a lead
+
+| Status | Meaning |
+| --- | --- |
+| **New** | No one has contacted them yet. |
+| **Working** | Being contacted. A lead becomes Working on its own when a task on it is completed, someone comments on it, or emails are exchanged; scheduling a task does not count. |
+| **Nurturing** | No need for now; check back later. |
+| **Converted** | Converted into a company, a contact and an opportunity. Reached only by [converting the lead](#convert-a-lead). |
+| **Invalid** | No longer followed up, with an **Invalid reason**. |
+
+Record what happens with the customer as a comment or a completed task, and the [Lead follow-up](lead-follow-up.md) Agent suggests the next step from it.
+
+When you accept a follow-up's **Nurture** suggestion, a review task is scheduled with it: at the time the customer mentioned, or otherwise after the number of days in [General](settings.md#reminders) (90 by default). When it is due, the daily pass follows up on the lead again. Setting a lead to Nurturing by hand schedules no review.
+
+## Duplicate leads and merging
+
+Open leads may be duplicates when they share an email, a phone number or a LinkedIn profile, or have the same name and similar company names. A **Possible duplicate leads** card then appears at the top of the lead, saying why and offering **Merge**.
+
+When you merge, you choose which lead to keep and which value to keep for each field that differs; the AI suggests one and says why. The other lead's tasks, comments and attachments move to the lead you keep, then the other lead is deleted, and its old values are recorded on the kept lead's timeline. Merging needs edit permission on both leads.
+
+When you create a lead by organising with AI and a lead for the same person already exists, you can merge the content into it instead of creating another.
+
+## Convert a lead
+
+When you are sure there is a real opportunity, choose **Convert** on the lead. The company, contact and opportunity can each be created new or linked to an existing record: NocoCRM matches a company by name or website domain, and a contact by email, phone or the same name, and links the match by default when there is only one. Linking an existing record fills only its empty fields, unless you tick the fields to overwrite.
+
+![The lead conversion dialog, with its company and contact sections](/assets/apps/crm/lead-convert.png)
+
+A new company starts as **Qualified**, and a new opportunity starts at **Qualification**. A converted lead becomes read-only, and its tasks move to the company and the opportunity.

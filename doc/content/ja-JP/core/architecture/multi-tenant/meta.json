@@ -1,0 +1,34 @@
+{
+  "title": "マルチテナント",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview",
+      "title": "概要"
+    },
+    {
+      "type": "page",
+      "path": "platform/run"
+    },
+    {
+      "type": "page",
+      "path": "platform/publish-versions"
+    },
+    {
+      "type": "page",
+      "path": "platform/create-tenants"
+    },
+    {
+      "type": "page",
+      "path": "platform/manage-tenants"
+    },
+    {
+      "type": "page",
+      "path": "platform/upgrade"
+    },
+    {
+      "type": "page",
+      "path": "platform/accounts-and-ops"
+    }
+  ]
+}

@@ -29,26 +29,31 @@ export function setupSelectionAsk(document, ui, submit) {
     button.style.left = `${Math.max(8, Math.min(rect.left + rect.width / 2 - width / 2, window.innerWidth - width - 8))}px`;
     button.style.top = `${Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - height - 8))}px`;
   };
-  button.addEventListener('pointerdown', event => event.preventDefault());
+  const controller = new AbortController();
+  const { signal } = controller;
+  button.addEventListener('pointerdown', event => event.preventDefault(), { signal });
   button.addEventListener('click', () => {
     if (button.disabled || !question) return;
     const selected = question;
     hide();
     window.getSelection()?.removeAllRanges();
     submit(selected);
-  });
+  }, { signal });
   document.addEventListener('selectionchange', () => {
     // Keyboard users can tab to the button without losing the captured selection.
     if (document.activeElement !== button && window.getSelection()?.toString().trim() !== question) hide();
-  });
-  document.addEventListener('pointerup', update);
+  }, { signal });
+  document.addEventListener('pointerup', update, { signal });
   document.addEventListener('pointerdown', event => {
     if (!button.contains(event.target)) hide();
-  });
+  }, { signal });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') hide();
-  });
-  document.addEventListener('scroll', hide, true);
-  window.addEventListener('resize', hide);
-  return { setBusy(value) { busy = value; if (value) hide(); } };
+  }, { signal });
+  document.addEventListener('scroll', hide, { capture: true, signal });
+  window.addEventListener('resize', hide, { signal });
+  return {
+    setBusy(value) { busy = value; if (value) hide(); },
+    destroy() { hide(); controller.abort(); },
+  };
 }

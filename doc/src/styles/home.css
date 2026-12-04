@@ -14,12 +14,16 @@
 .doc-home-modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .prose .doc-home-card { position: relative; min-height: 120px; padding: 20px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); transition: border-color .15s, box-shadow .15s; }
 .prose .doc-home-card:has(a):hover { border-color: var(--brand); box-shadow: var(--doc-shadow); }
-.prose .doc-home-card h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: 18px; line-height: 1.4; }
-.prose .doc-home-card h2 a { color: var(--ink); text-decoration: none; }
-.prose .doc-home-card h2 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.prose .doc-home-card :is(h2, h3) { margin: 0 0 8px; padding: 0; border: 0; font-size: 18px; line-height: 1.4; }
+.prose .doc-home-card :is(h2, h3) a { color: var(--ink); text-decoration: none; }
+.prose .doc-home-card :is(h2, h3) a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .prose .doc-home-card p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
 .prose .doc-home-card-empty { background: transparent; border-style: dashed; }
-.prose .doc-home-card-empty h2 { color: var(--muted); }
+.prose .doc-home-card-empty :is(h2, h3) { color: var(--muted); }
+/* The apps below the modules: a heading, a line about them, one card per app */
+.doc-home-apps { margin-top: 56px; }
+.prose .doc-home-apps > h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: 22px; line-height: 1.4; }
+.prose .doc-home-apps > p { margin: 0 0 20px; font-size: 15px; color: var(--muted); }
 @container doc-page (max-width: 800px) { .doc-home-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container doc-page (max-width: 540px) {
   .docs-home .doc-main { padding: 40px 20px; }

@@ -11,7 +11,7 @@ To try Studio on your own computer, use the one-command install. To deploy Studi
 curl -fsSL https://get.nocobase.com/studio | sh
 ```
 
-It installs Studio Community Edition with a local Git server, a runtime and a first project on this computer. See [Install with one command](install.md#install-with-one-command) for prerequisites and options. For the full walk-through from installing to starting the first task, see [Quick install Studio](../../getting-started/quick-install-studio.md).
+It installs Studio Community Edition with a local Git server, a runtime and a first project on this computer. See [Install with one command](install.md#install-with-one-command) for prerequisites and options. For the full walk-through from installing to delivering your first request, see [Install and use Studio](../../getting-started/collaborate-with-studio.md).
 
 ## Set up with an Agent
 
@@ -65,7 +65,8 @@ After [accepting an invitation and signing in](../join/sign-in.md), members [wal
 | Setting | Documentation |
 | --- | --- |
 | Model responsibilities, execution machines, and shared skills | Agent management: [Agents](../configure/agents.md), [Runtimes](../configure/runtimes.md), and [Skills](../project/skills.md) |
-| Check sources and CI pipelines | [Configure repository checks and CI](../configure/checks.md) |
+| Check sources and CI pipelines | [Configure repository checks](../configure/checks.md) |
+| Repository preview builds | [Configure PR previews](../configure/pr-previews.md) |
 | Project information and members | Project management: [Project settings](../project/settings.md) |
 | Git connections and other code platforms | Administration: [Code platforms](../configure/git.md) |
 | Databases, access URLs, and deployment parameters | Reference: [Configuration](../reference/config.md) |

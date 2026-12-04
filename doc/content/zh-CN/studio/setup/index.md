@@ -13,7 +13,7 @@ description: 用一条命令在自己的电脑上试用 Studio，或为团队部
 curl -fsSL https://get.nocobase.com/studio | sh -s -- --lang zh-CN --mirror registry.cn-shanghai.aliyuncs.com --npm-registry https://registry.npmmirror.com/
 ```
 
-这条命令在本机安装 Studio 社区版、本地 Git 服务、运行环境和首个项目。前提和选项见[一键安装](install.md#一键安装)。从安装到开始第一个任务的完整流程见[快速安装 Studio](../../getting-started/quick-install-studio.md)。
+这条命令在本机安装 Studio 社区版、本地 Git 服务、运行环境和首个项目。前提和选项见[一键安装](install.md#一键安装)。从安装到完成首个需求的完整流程见[安装并使用 Studio](../../getting-started/collaborate-with-studio.md)。
 
 ## 交给 Agent
 
@@ -67,7 +67,8 @@ Agent 先检查目标环境，询问缺少的信息，再按下方步骤完成�
 | 要调整的内容 | 文档所在板块 |
 | --- | --- |
 | 模型分工、执行机器、团队技能 | Agent 管理：[Agent 配置](../configure/agents.md)、[运行环境](../configure/runtimes.md)、[技能](../project/skills.md) |
-| 检查来源、CI 流水线 | [配置仓库检查与 CI](../configure/checks.md) |
+| 检查来源、CI 流水线 | [配置仓库检查](../configure/checks.md) |
+| 仓库的 PR 预览方式 | [配置仓库的 PR 预览](../configure/pr-previews.md) |
 | 项目资料与成员 | 项目管理：[项目设置](../project/settings.md) |
 | Git 连接、其他代码平台 | 系统管理：[代码平台](../configure/git.md) |
 | 数据库、访问地址等部署参数 | 参考：[配置项](../reference/config.md) |

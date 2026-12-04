@@ -1,4 +1,4 @@
-// Contract: nocobase/docs-ai-service src/model.rs (NDJSON, single question only).
+// Contract: nocobase/docs-ai-service src/model.rs (NDJSON).
 export class AnswerError extends Error {
   constructor(requestId = '', status = 0) {
     super('Documentation answer request failed');
@@ -7,11 +7,11 @@ export class AnswerError extends Error {
   }
 }
 
-export function answerRequest(question, language, currentPage, siteId) {
+export function answerRequest(question, language, currentPage, siteId, previousAnswerId) {
   question = question.trim();
   if (!question || [...question].length > 500) throw new Error('Invalid question');
   if (siteId !== undefined && !/^[A-Za-z0-9_-]{1,64}$/.test(siteId)) throw new Error('Invalid siteId');
-  return { ...(siteId === undefined ? {} : { siteId }), question, language: language === 'en' ? 'en-US' : language, currentPage };
+  return { ...(previousAnswerId ? { previousAnswerId } : {}), ...(siteId === undefined ? {} : { siteId }), question, language: language === 'en' ? 'en-US' : language, currentPage };
 }
 
 export async function readAnswer(response, onProgress = () => {}) {

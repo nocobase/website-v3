@@ -46,3 +46,39 @@ Agent 自主推进，团队掌控全局。
 </section>
 
 </div>
+
+<section class="doc-home-apps">
+
+## 应用
+
+基于 NocoBase 的开源业务应用，开箱即用，也能按需二次开发。
+
+<div class="doc-home-modules">
+
+<section class="doc-home-card">
+
+### [NocoCRM](apps/crm/index.md)
+
+一体化销售管理 · 开源即用，配备 7 个销售 Agent。
+
+</section>
+
+<section class="doc-home-card doc-home-card-empty">
+
+### NocoITAM
+
+IT 资产管理 · 开源即用，配备 3 个资产 Agent。文档即将推出。
+
+</section>
+
+<section class="doc-home-card doc-home-card-empty">
+
+### NocoReach
+
+内容与增长 · 开源即用，配备内容运营 Agent。文档即将推出。
+
+</section>
+
+</div>
+
+</section>

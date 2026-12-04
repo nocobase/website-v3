@@ -1,0 +1,152 @@
+{
+  "pages": [
+    {
+      "type": "group",
+      "title": "Get started",
+      "pages": [
+        {
+          "type": "page",
+          "path": "crm/index"
+        },
+        {
+          "type": "page",
+          "path": "crm/get-started"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Sales",
+      "pages": [
+        {
+          "type": "page",
+          "path": "crm/leads"
+        },
+        {
+          "type": "page",
+          "path": "crm/opportunities"
+        },
+        {
+          "type": "page",
+          "path": "crm/companies-and-contacts"
+        },
+        {
+          "type": "page",
+          "path": "crm/tasks"
+        },
+        {
+          "type": "page",
+          "path": "crm/approvals"
+        },
+        {
+          "type": "page",
+          "path": "crm/overview-and-reports"
+        },
+        {
+          "type": "page",
+          "path": "crm/inbox"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "AI and agents",
+      "pages": [
+        {
+          "type": "page",
+          "path": "crm/agents"
+        },
+        {
+          "type": "page",
+          "path": "crm/assistant"
+        },
+        {
+          "type": "page",
+          "path": "crm/lead-follow-up"
+        },
+        {
+          "type": "page",
+          "path": "crm/opportunity-follow-up"
+        },
+        {
+          "type": "page",
+          "path": "crm/approval-review"
+        },
+        {
+          "type": "page",
+          "path": "crm/task-preparation"
+        },
+        {
+          "type": "page",
+          "path": "crm/company-signals"
+        },
+        {
+          "type": "page",
+          "path": "crm/form-capture"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Channels",
+      "pages": [
+        {
+          "type": "page",
+          "path": "crm/mail"
+        },
+        {
+          "type": "page",
+          "path": "crm/whatsapp"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Administration",
+      "pages": [
+        {
+          "type": "page",
+          "path": "crm/roles-and-permissions"
+        },
+        {
+          "type": "page",
+          "path": "crm/settings"
+        },
+        {
+          "type": "page",
+          "path": "crm/import-and-export"
+        },
+        {
+          "type": "page",
+          "path": "crm/demo-data"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Development",
+      "pages": [
+        {
+          "type": "page",
+          "path": "crm/development"
+        },
+        {
+          "type": "page",
+          "path": "crm/data-model"
+        },
+        {
+          "type": "page",
+          "path": "crm/customization"
+        },
+        {
+          "type": "page",
+          "path": "crm/upgrading"
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "path": "crm/faq"
+    }
+  ]
+}

@@ -15,8 +15,8 @@
       "path": "multi-app"
     },
     {
-      "type": "planned",
-      "title": "多租户"
+      "type": "folder",
+      "path": "multi-tenant"
     }
   ]
 }

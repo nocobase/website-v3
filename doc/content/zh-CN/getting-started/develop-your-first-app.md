@@ -1,65 +1,71 @@
 ---
 title: 用 Core 开发第一个应用
-metaDescription: "创建并启动 NocoBase 应用，让 Coding Agent 开发客户管理、检查权限，并继续迭代业务功能。"
+metaDescription: "创建并启动 NocoBase 应用，以客户管理为例演示如何用 Coding Agent 开发业务功能、检查权限并持续迭代。"
 ---
 
-从空目录创建一个 NocoBase 应用，再让 Coding Agent 开发客户管理：记录客户、负责销售和下次跟进，并按角色限制查看与修改范围。完成后，你可以登录应用操作客户数据，并继续提出需求迭代。
+创建并启动一个 NocoBase 应用，并用自然语言让 Coding Agent 开发业务功能。下文以“客户管理”为例，演示如何提出需求、验证角色权限并持续迭代；你也可以直接换成自己的业务场景。
 
 ## 准备环境
 
-- Node.js 24 或更高版本，pnpm 11（环境安装见[准备开发环境](../guides/prepare-environment.md)）。
+- Node.js 24 或更高版本，pnpm 11（安装步骤见[准备开发环境](../guides/prepare-environment.md)）。
 - 至少一个已安装并登录的本地 Coding Agent，例如 Claude Code、Codex 或 Cursor。
-- Windows 上在 WSL 中操作；下面的命令都在 Bash 等 POSIX shell 中运行。
+
+> [!WARNING] Windows 用户必须使用 WSL
+> NocoBase 3 暂不支持在 Windows PowerShell 或 cmd 中直接安装和开发。请先按[准备开发环境](../guides/prepare-environment.md)安装并进入 WSL（Ubuntu），**后续所有操作——包括安装 Node.js / pnpm、安装 Skill、执行命令以及打开 Coding Agent（如 Cursor 需连接到 WSL）——都必须在 WSL 环境中完成**，不要在 Windows 和 WSL 之间混用。
 
 以下使用 SQLite，无需单独安装数据库服务。使用其他数据库，请参阅[使用不同数据库创建应用](../core/developing-apps/database-configuration.md)。
 
 ## 创建并启动应用
 
-下面提供两种并列方式，任选其一即可，完成后直接进入[登录应用](#登录应用)。
+任选下面一种方式创建并启动应用，完成后进入[登录应用](#登录应用)。
 
 ### 方式一：交给 Coding Agent 创建（推荐）
 
-全局安装创建应用的 Skill（首次需要），按提示选择你使用的 Coding Agent：
+1. **安装创建应用的 Skill**（首次使用需要）
 
-```bash
-npx skills@latest add nocobase/skills-v3 --skill nocobase-create-app -g
-```
+   在终端运行下面的命令，按提示选择你使用的 Coding Agent（Windows 用户请在 WSL 终端中执行）：
 
-如果 Coding Agent 已经打开，重新开启会话让新安装的 Skill 生效。然后新建并进入一个空目录（例如 `my-app`），打开 Coding Agent 发送：
+   ```bash
+   npx skills@latest add nocobase/skills-v3 --skill nocobase-create-app -g
+   ```
 
-```bash
-mkdir my-app && cd my-app
-```
+   如果 Coding Agent 已经打开，安装完成后**重启**它，让新安装的 Skill 生效。
 
-```prompt
-在当前空目录创建一个本地开发用的 NocoBase 3 应用，使用默认模板和 SQLite。
-启动后告诉我访问地址和首次登录的账号。
-```
+2. **打开 Coding Agent，发送提示词**
 
-Coding Agent 会自动创建应用、生成配置并启动，完成后告诉你访问地址和首次登录的账号。
+   在你打算存放项目的目录打开 Coding Agent（如 Claude Code、Codex 或 Cursor），发送：
+
+   ```prompt
+   在 my-app 目录创建一个 NocoBase 3 应用，数据库用 SQLite。
+   启动后告诉我访问地址和登录账号。
+   ```
+
+   Coding Agent 会自动检查环境、新建 `my-app` 目录、生成配置并启动应用，完成后告诉你访问地址和首次登录账号。
 
 ### 方式二：手动执行命令创建
 
-在存放应用的目录执行下面的命令，创建工具会新建 `my-app` 目录并安装依赖：
+1. **创建应用并安装依赖**
 
-```bash
-PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
-```
+   在存放项目的目录执行下面的命令（Windows 用户请在 WSL 终端中执行），会自动新建 `my-app` 目录并安装依赖：
 
-NocoBase 3 还在 beta 阶段。`PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` 让 pnpm 可以安装刚发布的版本，只对这一次执行有效。
+   ```bash
+   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
+   ```
 
-进入目录，生成配置，检查后启动：
+   NocoBase 3 目前处于 beta 阶段，`PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` 仅对本次命令生效，用于允许 pnpm 安装刚发布的版本。
 
-```bash
-cd my-app
-pnpm nocobase config init --dialect sqlite
-pnpm nocobase config check
-pnpm dev
-```
+2. **初始化配置并启动**
 
-- `config init` 生成本机配置 `config.yml` 和应用密钥。数据库用 SQLite，不用另外安装。`config.yml` 不提交到 Git。
-- `config check` 按启动时的方式加载配置，有问题时给出修复提示。
-- `pnpm dev` 启动开发服务器，启动后在终端输出 `Local:` 地址。保持这个终端运行，关掉它，应用就停止。
+   ```bash
+   cd my-app
+   pnpm nocobase config init --dialect sqlite
+   pnpm nocobase config check
+   pnpm dev
+   ```
+
+   - `config init`：生成本机配置 `config.yml`（不提交到 Git）和应用密钥。使用 SQLite，无需单独安装数据库。
+   - `config check`：按启动方式检查配置，有问题时会给出修复提示。
+   - `pnpm dev`：启动开发服务器并在终端输出 `Local:` 地址。保持这个终端运行，关闭后应用会停止。
 
 ## 登录应用
 
@@ -74,9 +80,9 @@ pnpm dev
 
 ## 提出第一个业务需求
 
-在应用根目录 `my-app` 的 Coding Agent 会话中提出业务需求。如果刚才是手动执行命令启动的应用，保持 `pnpm dev` 终端继续运行，另开一个终端进入 `my-app` 目录启动 Coding Agent。
+在刚创建的 `my-app` 目录中打开 Coding Agent 并开始新会话，以便加载项目自带的 `AGENTS.md` 和开发 Skill。如果刚才是手动执行命令启动的应用，保持 `pnpm dev` 终端继续运行，另开一个终端进入 `my-app` 目录启动 Coding Agent。
 
-把下面这段发给 Coding Agent：
+你可以直接用自然语言描述自己的业务需求（例如设备台账、订单审批、工单系统或客户管理）。下面以“客户管理”为例，把这段需求发给 Coding Agent：
 
 ```prompt
 帮我做客户管理。客户有名称、联系方式、备注、负责销售、下次跟进日期，状态分潜在、跟进中、已成交。
@@ -92,21 +98,21 @@ pnpm dev
 
 开发完成后，Coding Agent 会运行测试并在浏览器里逐项验收、截图，然后交给你一份报告，列出已完成项和未验证部分。验收需要登录时，它会请你自己登录。
 
-打开应用地址，侧边栏出现 **Customers**。在这里可以新建客户、指定负责销售和下次跟进日期、更新状态，也可以搜索和筛选：
+以上面的客户管理为例，打开应用地址后，侧边栏会出现 **Customers**。在这里可以新建客户、指定负责销售和下次跟进日期、更新状态，也可以搜索和筛选：
 
-![客户列表，包含状态、负责销售、下次跟进日期和分页。](/assets/core/tutorials/crm/customer-list-en.png)
+![示例应用中的客户列表，包含状态、负责销售、下次跟进日期和分页。](/assets/core/tutorials/crm/customer-list-en.png)
 
-Coding Agent 会一并启用用户管理和权限管理。按下面的步骤检查销售角色的权限范围：
+Coding Agent 会一并启用用户管理和权限管理。以示例中的“销售”角色为例，按下面的步骤验证权限范围：
 
 1. 在 **System settings → Users** 添加一个用户，在 **Permission sets** 中加上销售角色（示例应用里叫 `Sales rep`）。
 2. 新建一个客户，负责销售选这个用户。
 3. 换这个账号登录。客户列表里只有这个用户负责的客户；可以更新状态，不能编辑资料或删除。
 
-再分别用销售主管和只读用户检查：主管应能管理全部客户；只读用户能查看全部客户，但不能新建、修改或删除。若报告中有未验证项，先完成对应检查，再继续增加功能。
+再分别用其他角色检查（例如示例中的销售主管应能管理全部客户；只读用户能查看全部客户，但不能新建、修改或删除）。若报告中有未验证项，先完成对应检查，再继续增加功能。
 
 ## 调整功能并继续迭代
 
-如果结果不符合预期，或者想换一种做法，直接告诉 Coding Agent 你做了什么、看到了什么、期望什么：
+如果结果不符合预期，或者想换一种做法，直接告诉 Coding Agent 你做了什么、看到了什么、期望什么，例如：
 
 ```prompt
 我用只分配了销售角色的账号登录，仍能看到别人负责的客户。
@@ -115,7 +121,7 @@ Coding Agent 会一并启用用户管理和权限管理。按下面的步骤检�
 
 交互也可以直接提，例如“点击客户名称先打开详情，再决定是否编辑”。
 
-接下来可以继续增加客户跟进记录。仍在应用根目录的 Coding Agent 会话中提出需求：
+接下来可以在应用根目录的 Coding Agent 会话中继续增量添加功能。仍以客户管理为例，继续加上跟进记录：
 
 ```prompt
 给客户加上跟进记录。销售每次联系客户后记一条：日期、方式（电话、拜访或邮件）和内容。
@@ -124,7 +130,7 @@ Coding Agent 会一并启用用户管理和权限管理。按下面的步骤检�
 已有的客户不用补历史记录。
 ```
 
-先确认设计，再按销售、主管和只读用户分别检查结果。需求较大时，按可独立使用的业务功能拆分（例如跟进记录、销售机会、报价和销售报表），每完成一部分就验证一次。
+同样先确认设计，再按不同角色分别检查结果。实际项目中需求较大时，按可独立使用的业务模块逐步拆分（例如在 CRM 中拆分为跟进记录、销售机会、报价和销售报表），每完成一部分就验证一次。
 
 长期适用的约定可以让 Coding Agent 保存到项目规范，例如“以后所有日期都按公司所在的时区计算，保存到项目规范”。这些约定记录在 `.agents/rules/`，由 `AGENTS.md` 索引，供后续会话使用。
 

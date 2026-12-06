@@ -46,6 +46,14 @@ metaDescription: プラットフォームとテナントアプリの役割、テ
 
 顧客が何を購入したかはサービス提供者が決め、顧客の中で誰が何を使えるかはテナント管理者が決めます。
 
+たとえばサービス提供者が A 社に Equipment ポータルをライセンスすると、A 社は Equipment を使えるようになりますが、A 社のどの従業員が閲覧だけでき、どの従業員が変更できるかはこれでは決まりません。A 社のテナント管理者がテナントアプリで次のように設定します。
+
+1. **Organization and users** で従業員のアカウントを作成します。
+2. **System settings → Permission management → Roles and permissions** でロールを作成します。たとえば Equipment の閲覧だけができる「設備閲覧者」と、作成や変更もできる「設備管理者」です。
+3. ロールを該当する従業員に割り当てます。
+
+ロールにポータル、ページ、操作へのアクセスを許可する方法は[ポータルの権限](../multi-portal/access.md)を参照してください。
+
 ## 次のステップ
 
 [プラットフォームをデプロイ](platform/run.md)し、続いて[バージョンを公開](platform/publish-versions.md)して[テナントを開通](platform/create-tenants.md)します。

@@ -38,6 +38,8 @@ In the **License & portals** tab, click **Adjust portals**:
 
 Confirm, then click **Issue and deliver**. Only portals in the tenant's current version can be selected; if a new portal is in a later version, [upgrade the tenant](upgrade.md) first.
 
+Portal licenses decide only which portals the tenant can use. Which employees can open a portal, and whether they can only view or also change data, is decided by the tenant administrators with roles in the tenant application; see [Three kinds of permissions](../overview.md#three-kinds-of-permissions).
+
 ### Edit user limits
 
 In the **License & portals** tab, click **Edit user limits** to change the internal and external user limits. Leave a limit empty for no limit, or enter 0 to stop new users from being added. Once a limit is reached, tenant administrators cannot add more users of that type; existing users are not affected.

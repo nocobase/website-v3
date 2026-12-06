@@ -46,6 +46,14 @@ Different customers' data lives in their own instances' databases and is invisib
 
 The provider decides what the customer has bought; the tenant administrators decide who inside the customer can use what.
 
+For example, when the provider licenses Equipment to Company A, Company A can use Equipment, but this does not decide which of its employees can view it and which can change it. Company A's tenant administrators arrange that in the tenant application:
+
+1. Create the employees' accounts in **Organization and users**.
+2. Create roles in **System settings → Permission management → Roles and permissions**, for example "Equipment viewer" that can only view Equipment and "Equipment manager" that can also create and edit.
+3. Assign the roles to the right employees.
+
+For how to give a role access to portals, pages and actions, see [Portal permissions](../multi-portal/access.md).
+
 ## Next steps
 
 Start by [deploying the platform](platform/run.md), then [publish a version](platform/publish-versions.md) and [provision tenants](platform/create-tenants.md).

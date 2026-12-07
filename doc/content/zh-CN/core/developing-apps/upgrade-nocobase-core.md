@@ -93,7 +93,7 @@ BASE=$(node -p "require('./package.json').nocobase.defaultTemplateVersion")
 npm view "$TEMPLATE" dist-tags --json
 ```
 
-如果工作区有修改，先整理并提交。若模板来源或基线字段缺失，先根据项目历史确认；不要从 `templateKind: app` 猜测它来自 Default 还是 Examples，也不要猜一个基线继续。
+如果工作区有修改，先整理并提交。若模板来源或基线字段缺失，先根据项目历史确认；不要从 `templateKind: app` 猜测模板来源，也不要猜一个基线继续。
 
 Beta 应用通常继续使用 `beta` 通道；稳定版应用通常使用 `latest`。`latest` 只是发布标签，不保证比 `beta` 新，也不保证指向稳定版。其他预发布通道需要单独确认。
 

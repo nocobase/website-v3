@@ -5,7 +5,7 @@ description: Connect to an externally managed schema, supply metadata and relati
 
 When another system such as a CRM or ERP owns the schema, connect with `schemaManagement: 'external'`. The framework reads existing structure and overlays application-maintained metadata. It does not run migrations, Seeds or Builder DDL on this connection.
 
-`external` defines schema ownership, not read-only permissions. Record access still depends on database credentials and application authorization. This guide follows the Examples template's `externalCrm` structure.
+`external` defines schema ownership, not read-only permissions. Record access still depends on database credentials and application authorization.
 
 ## Confirm the existing schema
 
@@ -14,7 +14,7 @@ Confirm tables, columns, primary keys and business meaning with the database own
 - `crm_customers`: `id`, `display_name`, `email`.
 - `crm_orders`: `id`, `order_no`, `customer_id`, with `customer_id` referring to the customer ID.
 
-Metadata files cannot create those tables. The Examples template's `ExternalCrmProvider` prepares a local SQLite demonstration database only; it is not the normal schema creation process for a real external system.
+Metadata files cannot create those tables.
 
 ## Configure the external connection
 

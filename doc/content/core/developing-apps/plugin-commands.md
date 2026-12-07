@@ -9,7 +9,7 @@ Plugins expose commands through their `./cli` entry. The application chooses con
 
 Read its documentation, `package.json` exports and `cli/index.ts`. Confirm the `./cli` entry and any services or configuration the commands require. A client or server plugin does not necessarily provide commands.
 
-The default template registers Foundation and Scheduler in `cli/plugins.ts`. Examples also registers CLI Example, Agents and other contributions. Preserve the application's existing entries and connect the runtime parts required by each plugin.
+The default template registers Foundation and Scheduler in `cli/plugins.ts`. Preserve the application's existing entries and connect the runtime parts required by each plugin.
 
 CLI, server and client registration serve different purposes. Registering a CLI contribution does not automatically register a service that its commands need: check `server/plugins.ts` too. See [Manage plugins](manage-plugins.md) for installation and registration.
 
@@ -56,13 +56,13 @@ pnpm nocobase notice-cli preview --text " " --json
 
 The second command returns `result: { text: "Hello", length: 5 }`. The third returns `INVALID_TEXT` with exit code `2`. Use `pnpm nocobase commands --json` to discover commands and a command's `--help` for its arguments. See [Write application commands](application-commands.md) for the shared output and error contract.
 
-Examples already includes another runnable command:
+An application that registers `@nocobase/app-plugin-cli-example` has another runnable command:
 
 ```bash
 pnpm nocobase cli-example greet world --json
 ```
 
-It comes from `@nocobase/app-plugin-cli-example` and returns a greeting and target name. The default template does not register this example plugin, so do not assume the command exists there.
+It returns a greeting and target name.
 
 A topic normally comes from the package name without its npm scope and `app-plugin-` prefix. Duplicate topics conflict; registration order cannot override them. Resolve the plugin naming conflict instead of removing unrelated application commands.
 
@@ -77,7 +77,7 @@ A topic normally comes from the package name without its npm scope and `app-plug
 
 Build stages are `beforeBuild`, `afterClientBuild`, `afterServerBuild` and `afterBuild`; the development stage is `beforeDev`. The application CLI collects registered hooks. Use the project's `pnpm build` and `pnpm dev`; do not copy every hook into application scripts.
 
-A hook's `command` is an executable and argument array, not a shell expression. See [Extend the CLI](../extension-development/extend-command-line.md#development-commands-and-hooks) for authoring details. The `preview-acceptance.ts` helper in Examples supports that application's acceptance checks; it is not required for general plugin registration.
+A hook's `command` is an executable and argument array, not a shell expression. See [Extend the CLI](../extension-development/extend-command-line.md#development-commands-and-hooks) for authoring details.
 
 ## Verify and remove
 
@@ -93,4 +93,4 @@ The deployment command set should include `commands` and exclude `devCommands`. 
 
 To stop exposing just the CLI contribution, remove its import and array entry from `cli/plugins.ts`, then rebuild. Before uninstalling the entire plugin, check other runtimes, dependencies and database resources as described in [Manage plugins](manage-plugins.md).
 
-Sources: [Examples CLI registration](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/cli/plugins.ts) and [CLI Example declaration](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/examples/app-plugin-cli-example/cli/index.ts).
+Sources: [default template CLI registration](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/cli/plugins.ts) and [CLI Example declaration](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/examples/app-plugin-cli-example/cli/index.ts).

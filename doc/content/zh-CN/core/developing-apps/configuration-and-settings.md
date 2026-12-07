@@ -5,7 +5,7 @@ description: 从 config.yml 修改现有配置，理解客户端与服务端代�
 
 `config.yml` 保存当前应用环境的配置，例如应用标题、数据库连接、默认语言和日志级别。`client/config/` 与 `server/config/` 则定义代码默认值，以及需要通过代码构造的配置。
 
-本篇先修改一个已有配置，再新增 `reports.pageSize`，串起配置声明、覆盖、业务读取和客户端使用。示例依据 Examples 模板，不依赖项目与任务教程。后台管理页面和管理员日常维护的业务设置，由相应业务模块负责。
+本篇先修改一个已有配置，再新增 `reports.pageSize`，串起配置声明、覆盖、业务读取和客户端使用。示例依据默认模板，不依赖项目与任务教程。后台管理页面和管理员日常维护的业务设置，由相应业务模块负责。
 
 ## 配置放在哪里
 
@@ -38,7 +38,7 @@ logging:
   level: info
 ```
 
-Examples 的 `client/config/app.ts` 默认标题为 `NocoBase`，配置文件原本将其覆盖为 `NocoBase Examples`。这里再改为 `My Reports` 后，模板的客户端 ServiceProvider 会在启动时将它用于浏览器标签页标题。侧边栏中的应用名称和版本来自另外的公开信息，不能假设改一个标题会替换所有位置的文案。
+默认模板的 `client/config/app.ts` 默认标题为 `NocoBase`。这里改为 `My Reports` 后，模板的客户端 ServiceProvider 会在启动时将它用于浏览器标签页标题。侧边栏中的应用名称和版本来自另外的公开信息，不能假设改一个标题会替换所有位置的文案。
 
 `i18n.defaultLocale` 设置默认语言，可选语言仍由语言资源决定；已有用户选择或浏览器偏好可能优先于默认值，见[多语言](localization.md)。`logging.level` 设置日志级别，完整日志行为见[日志](../framework/support/logging.md)。
 
@@ -52,7 +52,7 @@ Examples 的 `client/config/app.ts` 默认标题为 `NocoBase`，配置文件原
 
 ## 客户端配置
 
-Examples 的 `client/config/` 包含三个分区：
+默认模板的 `client/config/` 包含三个分区：
 
 | 文件 | 内容 |
 | --- | --- |
@@ -273,4 +273,4 @@ REPORTS_PAGE_SIZE=0 pnpm nocobase config check --no-connect --json
 
 运行时支持配置重载，不意味着已经创建的数据库连接、消费者和所有服务都会自动重建。相关操作与完整参数见[命令行参考](../reference/cli.md)和[配置项参考](../reference/configuration.md)。
 
-本文核对的模板来源：[配置示例](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/config.example.yml)、[客户端配置入口](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/client/config/index.ts)、[服务端配置入口](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/server/config/index.ts)。
+本文核对的模板来源：[配置示例](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/config.example.yml)、[客户端配置入口](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/client/config/index.ts)、[服务端配置入口](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/server/config/index.ts)。

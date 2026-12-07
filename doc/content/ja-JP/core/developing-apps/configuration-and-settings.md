@@ -5,7 +5,7 @@ description: config.yml を変更し、クライアントとサーバーのコ�
 
 `config.yml` には、アプリのタイトル、データベースの接続、既定のロケール、ログレベルなど、現在のアプリの環境の設定が入っています。`client/config/` と `server/config/` には、コードの既定値と、コードで組み立てる必要がある設定を定義します。
 
-このガイドでは、まず既存の設定を変更し、次に `reports.pageSize` を追加して、宣言、上書き、業務での利用、クライアントからのアクセスをつなぎます。例は Examples テンプレートに沿っており、プロジェクトとタスクのチュートリアルは必要ありません。管理ページや管理者が管理する業務の設定は、それぞれの業務モジュールに属します。
+このガイドでは、まず既存の設定を変更し、次に `reports.pageSize` を追加して、宣言、上書き、業務での利用、クライアントからのアクセスをつなぎます。例は既定のテンプレートに沿っており、プロジェクトとタスクのチュートリアルは必要ありません。管理ページや管理者が管理する業務の設定は、それぞれの業務モジュールに属します。
 
 ## 設定の置き場所
 
@@ -38,7 +38,7 @@ logging:
   level: info
 ```
 
-Examples は `client/config/app.ts` でタイトルの既定値を `NocoBase` にし、設定ファイルで `NocoBase Examples` に上書きしています。これを `My Reports` に変えると、テンプレートのクライアントの ServiceProvider が起動時にブラウザーのタブのタイトルをそれに設定します。サイドバーのアプリ名とバージョンは別の公開情報から来るため、1 つのタイトルを変えてもアプリのすべての文言が置き換わるわけではありません。
+既定のテンプレートは `client/config/app.ts` でタイトルの既定値を `NocoBase` にしています。これを `My Reports` に変えると、テンプレートのクライアントの ServiceProvider が起動時にブラウザーのタブのタイトルをそれに設定します。サイドバーのアプリ名とバージョンは別の公開情報から来るため、1 つのタイトルを変えてもアプリのすべての文言が置き換わるわけではありません。
 
 `i18n.defaultLocale` は既定の言語を選びます。利用できる言語は、引き続きロケールのリソースに依存します。ユーザーやブラウザーの既存の設定が優先されることがあります。[多言語化](localization.md) を参照してください。`logging.level` はログレベルを選びます。完全な動作は [ログ](../framework/support/logging.md) を参照してください。
 
@@ -52,7 +52,7 @@ Examples は `client/config/app.ts` でタイトルの既定値を `NocoBase` �
 
 ## クライアントの設定
 
-Examples の `client/config/` には 3 つのセクションがあります。
+既定のテンプレートの `client/config/` には 3 つのセクションがあります。
 
 | ファイル | 内容 |
 | --- | --- |
@@ -273,4 +273,4 @@ REPORTS_PAGE_SIZE=0 pnpm nocobase config check --no-connect --json
 
 実行時の再読み込みに対応していても、データベースの接続、コンシューマー、すべてのサービスが自動で作り直されるわけではありません。操作と完全なオプションについては、[CLI リファレンス](../reference/cli.md) と [設定リファレンス](../reference/configuration.md) を参照してください。
 
-このガイドで確認したテンプレートのソース：[設定の例](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/config.example.yml)、[クライアントの設定の入口](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/client/config/index.ts)、[サーバーの設定の入口](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/server/config/index.ts)。
+このガイドで確認したテンプレートのソース：[設定の例](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/config.example.yml)、[クライアントの設定の入口](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/client/config/index.ts)、[サーバーの設定の入口](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/server/config/index.ts)。

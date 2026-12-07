@@ -3,7 +3,7 @@ title: Multiple database connections
 description: Configure named connections, organize their migrations and Seeds, and select connections explicitly at runtime.
 ---
 
-An application can use several database connections. The Examples template stores application data in `main` and demonstrates separate analytics data in `analytics`; the app manages both schemas. Connection names correspond to `database/<connection>/`, not automatic module or tenant isolation.
+An application can use several database connections. This guide stores application data in `main` and separate analytics data in `analytics`; the app manages both schemas. Connection names correspond to `database/<connection>/`, not automatic module or tenant isolation.
 
 This guide adds a managed connection to an existing app. For databases owned by another system, see [Connect an existing database](existing-databases.md).
 
@@ -76,7 +76,7 @@ export default defineMigration({
 });
 ```
 
-This small `events` model is independent of the Examples template's full analytics features. If it needs initial records, put Seeds under the same connection; see [Create tables and initialize data](data-models-and-migrations.md).
+If the `events` model needs initial records, put Seeds under the same connection; see [Create tables and initialize data](data-models-and-migrations.md).
 
 ## Apply changes to an explicit connection
 
@@ -86,7 +86,7 @@ pnpm nocobase db apply --connection analytics
 pnpm nocobase collections generate --connection analytics --check
 ```
 
-The Examples template configures `migrations.autoRun` and `seeds.autoRun` for analytics. This guide uses explicit commands to make scope clear, without relying on automatic execution. Check actual startup settings first. `--all` and `--connection` are mutually exclusive; understand every connection's management mode before bulk operations. See [Command-line reference](../reference/cli.md).
+A connection can set `migrations.autoRun` and `seeds.autoRun`. This guide uses explicit commands to make scope clear, without relying on automatic execution. Check actual startup settings first. `--all` and `--connection` are mutually exclusive; understand every connection's management mode before bulk operations. See [Command-line reference](../reference/cli.md).
 
 ## Select the connection in business services
 

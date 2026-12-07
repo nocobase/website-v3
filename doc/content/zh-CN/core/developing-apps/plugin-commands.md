@@ -9,7 +9,7 @@ description: 通过 cli/plugins.ts 接入已有插件的命令，理解命名空
 
 检查插件的使用说明、`package.json` 导出和 `cli/index.ts`，确认是否提供 `./cli` 入口，以及命令需要哪些服务和配置。只提供客户端或服务端能力的插件不一定有 CLI。
 
-默认模板的 `cli/plugins.ts` 已注册 Foundation 与 Scheduler。Examples 模板还注册了 CLI Example、Agents 等贡献。保留当前应用已有的注册项，按插件说明接入需要的运行端。
+默认模板的 `cli/plugins.ts` 已注册 Foundation 与 Scheduler。保留当前应用已有的注册项，按插件说明接入需要的运行端。
 
 CLI 注册、服务端注册和客户端注册各有用途。例如，命令需要插件服务时，仅接入 CLI 并不会自动注册该服务，仍需检查 `server/plugins.ts`。完整的安装与注册流程见[管理插件](manage-plugins.md)。
 
@@ -56,13 +56,13 @@ pnpm nocobase notice-cli preview --text " " --json
 
 第二条返回 `result: { text: "Hello", length: 5 }`；第三条返回 `INVALID_TEXT`，退出码为 `2`。可以先运行 `pnpm nocobase commands --json` 查找命令，再查看具体命令的 `--help`。统一输出与错误处理见[编写应用命令](application-commands.md)。
 
-如果正在运行 Examples 应用，它已有另一个可用示例：
+注册了 `@nocobase/app-plugin-cli-example` 的应用还有另一个可用示例：
 
 ```bash
 pnpm nocobase cli-example greet world --json
 ```
 
-该命令由 `@nocobase/app-plugin-cli-example` 提供，返回问候语和目标名称。普通默认模板并未注册这个示例插件，不能直接假设这条命令存在。
+该命令返回问候语和目标名称。
 
 topic 通常取包名去掉 npm scope 和 `app-plugin-` 前缀后的部分。同名 topic 会冲突，注册顺序不能覆盖它。遇到冲突应调整插件的命名设计，而不是删除应用无关的已有命令。
 
@@ -77,7 +77,7 @@ topic 通常取包名去掉 npm scope 和 `app-plugin-` 前缀后的部分。同
 
 构建钩子的阶段包括 `beforeBuild`、`afterClientBuild`、`afterServerBuild`、`afterBuild`；开发钩子为 `beforeDev`。插件已经声明的钩子会由应用 CLI 汇总，使用项目的 `pnpm build`、`pnpm dev` 即可进入对应流程，不必把每个钩子再复制到应用脚本。
 
-钩子声明的 `command` 是可执行文件与参数组成的数组，不经过 shell。编写钩子的细节仍由[命令行扩展](../extension-development/extend-command-line.md#开发命令和构建钩子)介绍。Examples 中的 `preview-acceptance.ts` 是该示例应用特有的验收辅助逻辑，不是通用插件注册必需的文件。
+钩子声明的 `command` 是可执行文件与参数组成的数组，不经过 shell。编写钩子的细节仍由[命令行扩展](../extension-development/extend-command-line.md#开发命令和构建钩子)介绍。
 
 ## 验证与移除
 
@@ -93,4 +93,4 @@ node dist/cli/index.js commands --json
 
 只停止暴露该插件的 CLI 时，从 `cli/plugins.ts` 移除对应 import 与数组项，然后重新构建。卸载整个插件前，应一并检查其他运行端、依赖和数据资源，按[管理插件](manage-plugins.md)处理。
 
-实现参照：[Examples 的 CLI 注册](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/cli/plugins.ts)、[CLI Example 声明](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/examples/app-plugin-cli-example/cli/index.ts)。
+实现参照：[默认模板的 CLI 注册](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/cli/plugins.ts)、[CLI Example 声明](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/examples/app-plugin-cli-example/cli/index.ts)。

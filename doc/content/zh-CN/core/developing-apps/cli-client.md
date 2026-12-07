@@ -3,7 +3,7 @@ title: 为应用提供 CLI 客户端
 description: 使用 app-cli-client 为应用提供独立命令行入口，连接服务端业务 API，并完成本地调试与打包分发。
 ---
 
-应用可以拥有一个独立的 CLI，例如 `nocobase-examples`。使用者在自己的电脑上登录应用，然后通过命令执行服务端业务操作；无需拿到应用源码或数据库配置。它也可以作为 Agent 调用业务功能的入口。
+应用可以拥有一个独立的 CLI，例如 `my-app`。使用者在自己的电脑上登录应用，然后通过命令执行服务端业务操作；无需拿到应用源码或数据库配置。它也可以作为 Agent 调用业务功能的入口。
 
 `@nocobase/app-cli-client` 提供登录、命令发现和 HTTP 调用，服务端的命令清单决定有哪些业务命令。命令执行时，业务逻辑仍在服务端完成。
 
@@ -13,32 +13,32 @@ description: 使用 app-cli-client 为应用提供独立命令行入口，连接
 | --- | --- |
 | 在应用环境内导出数据或运行维护任务 | [应用命令](application-commands.md)，如 `pnpm nocobase app statuses export` |
 | 使用插件提供的本地维护或开发命令 | [插件命令](plugin-commands.md)，如 `pnpm nocobase notice-cli preview` |
-| 用户、自动化或 Agent 通过网络使用已运行应用 | 独立 CLI，如 `nocobase-examples user options` |
+| 用户、自动化或 Agent 通过网络使用已运行应用 | 独立 CLI，如 `my-app user options` |
 
 独立 CLI 根据业务 API 的描述生成命令。把一个文件放进 `cli/commands/` 不会把它变成远程业务命令。
 
 ## 先准备服务端
 
-本篇沿用 Examples 模板的已有配置与 `user options` 命令。需要一个能正常运行、已完成数据库初始化的 Examples 应用，以及有权读取用户管理选项的登录账号。
+本篇使用用户插件的 `user options` 命令。需要一个能正常运行、已完成数据库初始化的应用，以及有权读取用户管理选项的登录账号。
 
 服务端需具备以下接入，不能只在 `package.json` 中添加名称：
 
 - **API 文档与命令清单。** 路由通过 `describeRoute()` 等公开机制描述参数、响应与身份要求，CLI 从应用的命令清单读取它们，默认地址为 `/api/cli/manifest`。
-- **调用身份。** 当前 Examples 使用 Agents 插件向 CLI 服务接入调用者识别，配合认证、用户和权限插件处理身份与授权。自建应用需要提供相应集成；默认模板并不保证开箱具备整套接入。
-- **浏览器登录。** Examples 的认证配置包含 device authorization、bearer session 和 `/device` 确认页面，允许 `nocobase-cli` 这个 client ID。使用自己的 ID 时，客户端与服务端允许列表应一起调整。
+- **调用身份。** Agents 插件向 CLI 服务接入调用者识别，配合认证、用户和权限插件处理身份与授权。自建应用需要提供相应集成；默认模板并不保证开箱具备整套接入。
+- **浏览器登录。** 默认模板的认证配置包含 device authorization、bearer session 和 `/device` 确认页面，允许 `nocobase-cli` 这个 client ID。使用自己的 ID 时，客户端与服务端允许列表应一起调整。
 
-参照 [Examples 的认证配置](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/server/config/auth.ts)和 [Agents 的 CLI 身份集成](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/plugins/app-plugin-agents/server/cli/surface.ts)。命令清单可见性与实际接口授权是不同层次，业务接口仍需验证每次请求的权限与数据范围。
+参照[默认模板的认证配置](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/server/config/auth.ts)和 [Agents 的 CLI 身份集成](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/plugins/app-plugin-agents/server/cli/surface.ts)。命令清单可见性与实际接口授权是不同层次，业务接口仍需验证每次请求的权限与数据范围。
 
 ## 配置客户端名称
 
-Examples 的 `package.json` 已包含以下配置。为自己的应用接入时，将 `cli` 合并进已有 `nocobase` 对象，保留其他字段，并在 `devDependencies` 中添加与应用版本配套的 `@nocobase/app-cli-client`。
+在 `package.json` 中将 `cli` 合并进已有 `nocobase` 对象，保留其他字段，并在 `devDependencies` 中添加与应用版本配套的 `@nocobase/app-cli-client`。
 
 ```json
 {
   "nocobase": {
     "cli": {
-      "bin": "nocobase-examples",
-      "displayName": "NocoBase Examples",
+      "bin": "my-app",
+      "displayName": "My App",
       "auth": {
         "clientId": "nocobase-cli"
       }
@@ -53,11 +53,11 @@ Examples 的 `package.json` 已包含以下配置。为自己的应用接入时�
 
 ## 本地连接与调用
 
-在 Examples 应用根目录运行：
+在应用根目录运行：
 
 ```bash
 pnpm nocobase cli link
-pnpm exec nocobase-examples --help
+pnpm exec my-app --help
 ```
 
 `cli link` 在项目的 `node_modules/.bin` 创建命令入口，供本地调试。它不启动服务端，也不配置服务端的登录和命令清单。
@@ -65,11 +65,11 @@ pnpm exec nocobase-examples --help
 确保应用服务端已运行，将下面的示例地址替换为实际访问地址；若应用部署在子路径下，也要包含该路径：
 
 ```bash
-pnpm exec nocobase-examples login --server https://your-app.example.com
-pnpm exec nocobase-examples whoami
-pnpm exec nocobase-examples docs
-pnpm exec nocobase-examples user options --help
-pnpm exec nocobase-examples user options --json
+pnpm exec my-app login --server https://your-app.example.com
+pnpm exec my-app whoami
+pnpm exec my-app docs
+pnpm exec my-app user options --help
+pnpm exec my-app user options --json
 ```
 
 `login` 显示授权码并引导浏览器确认，成功后保存当前服务器的登录配置。`whoami` 检查当前身份，`docs` 查看可用业务命令，具体命令的 `--help` 查看参数。
@@ -108,7 +108,7 @@ pnpm nocobase cli build --universal --json
 
 默认产物位于应用的 `storage/runners/dist/` 下，按 channel、product 和 version 组织，包含归档与清单；具体路径以构建结果为准。`cli build` 负责打包，不会自动上传归档或部署应用。可按产品需要通过下载站或已有发布流程分发。
 
-交付前，在独立目录解压归档，用其中的 `bin/nocobase-examples` 验证帮助、登录、`whoami` 和一条有权限的业务命令，确认客户端能连接目标应用。客户端归档与 `pnpm build` 生成的应用部署目录用途不同，应分别验证。
+交付前，在独立目录解压归档，用其中的 `bin/my-app` 验证帮助、登录、`whoami` 和一条有权限的业务命令，确认客户端能连接目标应用。客户端归档与 `pnpm build` 生成的应用部署目录用途不同，应分别验证。
 
 ## 排查常见问题
 

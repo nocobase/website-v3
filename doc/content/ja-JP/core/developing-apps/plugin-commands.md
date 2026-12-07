@@ -9,7 +9,7 @@ description: 既存のプラグインのコマンドを cli/plugins.ts で登録
 
 プラグインのドキュメント、`package.json` の exports、`cli/index.ts` を読みます。`./cli` の入口と、コマンドが必要とするサービスや設定を確認します。クライアントやサーバーのプラグインが、必ずしもコマンドを提供するとは限りません。
 
-既定のテンプレートは、`cli/plugins.ts` に Foundation と Scheduler を登録しています。Examples ではさらに、CLI Example、Agents などの提供内容も登録しています。アプリの既存のエントリーを残し、各プラグインに必要な実行時の部分を接続してください。
+既定のテンプレートは、`cli/plugins.ts` に Foundation と Scheduler を登録しています。アプリの既存のエントリーを残し、各プラグインに必要な実行時の部分を接続してください。
 
 CLI、サーバー、クライアントの登録は、それぞれ目的が異なります。CLI の提供内容を登録しても、そのコマンドが必要とするサービスが自動で登録されるわけではありません。`server/plugins.ts` も確認してください。インストールと登録については [プラグインを管理する](manage-plugins.md) を参照してください。
 
@@ -56,13 +56,13 @@ pnpm nocobase notice-cli preview --text " " --json
 
 2 つ目のコマンドは `result: { text: "Hello", length: 5 }` を返します。3 つ目は終了コード `2` で `INVALID_TEXT` を返します。コマンドを探すには `pnpm nocobase commands --json` を、引数を確認するにはコマンドの `--help` を使います。共通の出力とエラーの取り決めについては [アプリのコマンドを書く](application-commands.md) を参照してください。
 
-Examples には、すでに実行できる別のコマンドも含まれています。
+`@nocobase/app-plugin-cli-example` を登録したアプリでは、別のコマンドも実行できます。
 
 ```bash
 pnpm nocobase cli-example greet world --json
 ```
 
-これは `@nocobase/app-plugin-cli-example` から来ており、挨拶と対象の名前を返します。既定のテンプレートはこのサンプルプラグインを登録していないため、そこにこのコマンドがあるとは考えないでください。
+このコマンドは挨拶と対象の名前を返します。
 
 トピックは通常、パッケージ名から npm のスコープと `app-plugin-` の接頭辞を除いたものになります。トピックが重複すると競合し、登録の順序で上書きすることはできません。無関係なアプリのコマンドを削除するのではなく、プラグインの命名の競合を解決してください。
 
@@ -77,7 +77,7 @@ pnpm nocobase cli-example greet world --json
 
 ビルドの段階は `beforeBuild`、`afterClientBuild`、`afterServerBuild`、`afterBuild` で、開発時の段階は `beforeDev` です。アプリの CLI は登録されたフックを収集します。プロジェクトの `pnpm build` と `pnpm dev` を使い、すべてのフックをアプリのスクリプトにコピーしないでください。
 
-フックの `command` は実行ファイルと引数の配列で、シェルの式ではありません。作成の詳細は [CLI を拡張する](../extension-development/extend-command-line.md#開発用コマンドとフック) を参照してください。Examples の `preview-acceptance.ts` ヘルパーは、そのアプリの検収のチェックを支えるもので、一般的なプラグインの登録には必要ありません。
+フックの `command` は実行ファイルと引数の配列で、シェルの式ではありません。作成の詳細は [CLI を拡張する](../extension-development/extend-command-line.md#開発用コマンドとフック) を参照してください。
 
 ## 確認して削除する
 
@@ -93,4 +93,4 @@ node dist/cli/index.js commands --json
 
 CLI の提供内容だけを公開しないようにするには、`cli/plugins.ts` からそのインポートと配列のエントリーを削除し、ビルドし直します。プラグイン全体をアンインストールする前に、[プラグインを管理する](manage-plugins.md) の説明に従って、ほかのランタイム、依存関係、データベースのリソースを確認してください。
 
-出典：[Examples の CLI の登録](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/cli/plugins.ts) と [CLI Example の宣言](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/examples/app-plugin-cli-example/cli/index.ts)。
+出典：[既定のテンプレートの CLI の登録](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/cli/plugins.ts) と [CLI Example の宣言](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/examples/app-plugin-cli-example/cli/index.ts)。

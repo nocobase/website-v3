@@ -93,7 +93,7 @@ BASE=$(node -p "require('./package.json').nocobase.defaultTemplateVersion")
 npm view "$TEMPLATE" dist-tags --json
 ```
 
-Review and commit outstanding changes first. If the template source or baseline is missing, establish it from project history before continuing. `templateKind: app` alone does not distinguish Default from Examples; do not guess a baseline.
+Review and commit outstanding changes first. If the template source or baseline is missing, establish it from project history before continuing. `templateKind: app` alone does not identify the source template; do not guess a baseline.
 
 Beta applications normally stay on `beta`; stable applications normally use `latest`. The `latest` tag is neither guaranteed to be newer than `beta` nor guaranteed to point to a stable release. Confirm other prerelease channels individually.
 

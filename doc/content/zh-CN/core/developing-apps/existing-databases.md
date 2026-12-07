@@ -5,7 +5,7 @@ description: 以 external 连接读取已有结构，补充元数据与关联，
 
 如果数据库结构由 CRM、ERP 等其他系统维护，应用可以通过 `schemaManagement: 'external'` 接入。框架读取已有结构，再叠加应用维护的元数据；不通过这个连接运行迁移、Seed 或 Builder DDL。
 
-`external` 是结构管理边界，不是只读权限开关。实际记录能否读写仍取决于数据库账号和应用授权。本篇按 Examples 模板的 `externalCrm` 组织配置与文件。
+`external` 是结构管理边界，不是只读权限开关。实际记录能否读写仍取决于数据库账号和应用授权。
 
 ## 确认已有结构
 
@@ -14,7 +14,7 @@ description: 以 external 连接读取已有结构，补充元数据与关联，
 - `crm_customers`：`id`、`display_name`、`email`。
 - `crm_orders`：`id`、`order_no`、`customer_id`，其中 `customer_id` 对应客户的 `id`。
 
-这些表必须已存在，元数据文件不能创建它们。示例模板的 `ExternalCrmProvider` 只用于准备本地 SQLite 演示库；接入真实系统时，不把这个准备步骤当作标准建表流程。
+这些表必须已存在，元数据文件不能创建它们。
 
 ## 配置 external 连接
 

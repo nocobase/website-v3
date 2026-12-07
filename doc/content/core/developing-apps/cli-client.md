@@ -3,7 +3,7 @@ title: Provide an application CLI client
 description: Give an application a standalone CLI using app-cli-client, connect to server business APIs, and test and package it for distribution.
 ---
 
-An application can have a standalone CLI such as `nocobase-examples`. Users sign in from their own computers and perform server-side business operations without application source code or database configuration. Agents can use the same interface.
+An application can have a standalone CLI such as `my-app`. Users sign in from their own computers and perform server-side business operations without application source code or database configuration. Agents can use the same interface.
 
 `@nocobase/app-cli-client` provides sign-in, command discovery and HTTP calls. The server's command manifest determines the business commands; their business logic executes on the server.
 
@@ -13,32 +13,32 @@ An application can have a standalone CLI such as `nocobase-examples`. Users sign
 | --- | --- |
 | Export data or run maintenance in the application environment | [Application commands](application-commands.md), such as `pnpm nocobase app statuses export` |
 | Use local maintenance or development commands from a plugin | [Plugin commands](plugin-commands.md), such as `pnpm nocobase notice-cli preview` |
-| Let users, automation or agents access a running application over the network | A standalone CLI, such as `nocobase-examples user options` |
+| Let users, automation or agents access a running application over the network | A standalone CLI, such as `my-app user options` |
 
 The standalone CLI derives commands from business API descriptions. Adding a file under `cli/commands/` does not expose it as a remote business command.
 
 ## Prepare the server
 
-This guide uses the existing Examples template configuration and its `user options` command. You need a running Examples application with its database initialized, and an account allowed to read user-management options.
+This guide uses the users plugin's `user options` command. You need a running application with its database initialized, and an account allowed to read user-management options.
 
 The server needs these integrations in addition to a name in `package.json`:
 
 - **API documentation and a command manifest.** Public route declarations such as `describeRoute()` describe inputs, responses and identity requirements. The CLI reads the application's manifest, at `/api/cli/manifest` by default.
-- **Caller identity.** Examples currently uses the Agents plugin to connect caller resolution to the CLI service, alongside authentication, users and authorization. A custom application needs the corresponding integration; do not assume the default template includes it all.
-- **Browser sign-in.** Examples configures device authorization, bearer sessions and a `/device` confirmation page, allowing the `nocobase-cli` client ID. When changing the ID, update both the client and the server allowlist.
+- **Caller identity.** The Agents plugin connects caller resolution to the CLI service, alongside authentication, users and authorization. A custom application needs the corresponding integration; do not assume the default template includes it all.
+- **Browser sign-in.** The default template configures device authorization, bearer sessions and a `/device` confirmation page, allowing the `nocobase-cli` client ID. When changing the ID, update both the client and the server allowlist.
 
-See [Examples authentication configuration](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/server/config/auth.ts) and [Agents CLI identity integration](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/plugins/app-plugin-agents/server/cli/surface.ts). Manifest visibility and endpoint authorization serve different purposes. Business APIs must still check permissions and data scopes for every request.
+See the [default template's authentication configuration](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/server/config/auth.ts) and [Agents CLI identity integration](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/plugins/app-plugin-agents/server/cli/surface.ts). Manifest visibility and endpoint authorization serve different purposes. Business APIs must still check permissions and data scopes for every request.
 
 ## Configure the client name
 
-Examples already has this configuration in `package.json`. For your own application, merge `cli` into the existing `nocobase` object, preserve its other fields and add a compatible `@nocobase/app-cli-client` version to `devDependencies`.
+In `package.json`, merge `cli` into the existing `nocobase` object, preserve its other fields and add a compatible `@nocobase/app-cli-client` version to `devDependencies`.
 
 ```json
 {
   "nocobase": {
     "cli": {
-      "bin": "nocobase-examples",
-      "displayName": "NocoBase Examples",
+      "bin": "my-app",
+      "displayName": "My App",
       "auth": {
         "clientId": "nocobase-cli"
       }
@@ -53,11 +53,11 @@ Options such as `envPrefix`, `stateDir` and `skills` are optional. See the [CLI 
 
 ## Link and use the client locally
 
-From the Examples application root, run:
+From the application root, run:
 
 ```bash
 pnpm nocobase cli link
-pnpm exec nocobase-examples --help
+pnpm exec my-app --help
 ```
 
 `cli link` creates an entry in the project's `node_modules/.bin` for local development. It does not start the server or configure server sign-in and the command manifest.
@@ -65,11 +65,11 @@ pnpm exec nocobase-examples --help
 With the server running, replace the example URL below with its actual address, including any deployment base path:
 
 ```bash
-pnpm exec nocobase-examples login --server https://your-app.example.com
-pnpm exec nocobase-examples whoami
-pnpm exec nocobase-examples docs
-pnpm exec nocobase-examples user options --help
-pnpm exec nocobase-examples user options --json
+pnpm exec my-app login --server https://your-app.example.com
+pnpm exec my-app whoami
+pnpm exec my-app docs
+pnpm exec my-app user options --help
+pnpm exec my-app user options --json
 ```
 
 `login` shows an authorization code and opens browser confirmation, then saves the server's login profile. Use `whoami` to check the active identity, `docs` to discover business commands and command-specific `--help` to inspect arguments.
@@ -108,7 +108,7 @@ pnpm nocobase cli build --universal --json
 
 Outputs default to the application's `storage/runners/dist/`, organized by channel, product and version, with archives and manifests. Read exact paths from the build result. `cli build` packages the client; it does not upload artifacts or deploy the application. Distribute through a download site or your existing release process.
 
-Before delivery, unpack into a separate directory and use its `bin/nocobase-examples` to verify help, sign-in, `whoami` and an authorized business command against the target application. Verify the CLI archive separately from the application deployment produced by `pnpm build`.
+Before delivery, unpack into a separate directory and use its `bin/my-app` to verify help, sign-in, `whoami` and an authorized business command against the target application. Verify the CLI archive separately from the application deployment produced by `pnpm build`.
 
 ## Troubleshooting
 

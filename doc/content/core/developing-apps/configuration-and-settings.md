@@ -5,7 +5,7 @@ description: Modify config.yml, understand client and server code configuration,
 
 `config.yml` contains configuration for the current application environment, such as the application title, database connections, default locale and logging level. `client/config/` and `server/config/` define code defaults and configuration that must be constructed in code.
 
-This guide first changes an existing setting, then adds `reports.pageSize` to connect declarations, overrides, business consumers and client access. Examples follow the Examples template and do not require the project-and-task tutorial. Administration pages and business settings managed by administrators belong to their business modules.
+This guide first changes an existing setting, then adds `reports.pageSize` to connect declarations, overrides, business consumers and client access. Examples follow the default template and do not require the project-and-task tutorial. Administration pages and business settings managed by administrators belong to their business modules.
 
 ## Where configuration lives
 
@@ -38,7 +38,7 @@ logging:
   level: info
 ```
 
-Examples defaults the title to `NocoBase` in `client/config/app.ts`, then overrides it to `NocoBase Examples` in the configuration file. Changing it to `My Reports` makes the template's client ServiceProvider set that browser-tab title at startup. The sidebar's application name and version come from separate public information; changing one title does not replace all application wording.
+The default template defaults the title to `NocoBase` in `client/config/app.ts`. Changing it to `My Reports` makes the template's client ServiceProvider set that browser-tab title at startup. The sidebar's application name and version come from separate public information; changing one title does not replace all application wording.
 
 `i18n.defaultLocale` selects the default language; available languages still depend on locale resources. Existing user or browser preferences may take precedence; see [Localization](localization.md). `logging.level` selects the logging level; see [Logging](../framework/support/logging.md) for complete behavior.
 
@@ -52,7 +52,7 @@ For example, `APP_SERVER_PORT` maps to `server.port`. When set, it overrides tha
 
 ## Client configuration
 
-Examples has three sections under `client/config/`:
+The default template has three sections under `client/config/`:
 
 | File | Contents |
 | --- | --- |
@@ -273,4 +273,4 @@ How a change takes effect depends on its consumer:
 
 Runtime reload support does not automatically recreate database connections, consumers or every service. See [CLI reference](../reference/cli.md) and [Configuration reference](../reference/configuration.md) for operations and complete options.
 
-Template sources checked for this guide: [configuration example](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/config.example.yml), [client configuration entry](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/client/config/index.ts) and [server configuration entry](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-examples/server/config/index.ts).
+Template sources checked for this guide: [configuration example](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/config.example.yml), [client configuration entry](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/client/config/index.ts) and [server configuration entry](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/server/config/index.ts).

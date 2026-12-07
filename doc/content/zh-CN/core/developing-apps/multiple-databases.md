@@ -3,7 +3,7 @@ title: 多数据库连接
 description: 配置命名连接，按连接维护迁移与初始数据，并明确运行时访问和事务范围。
 ---
 
-一个应用可以使用多个数据库连接。Examples 模板用 `main` 保存应用数据，用 `analytics` 演示独立的分析数据；两者都由应用管理结构。连接名称对应 `database/<连接名>/`，不是业务模块名或租户自动隔离规则。
+一个应用可以使用多个数据库连接。本篇用 `main` 保存应用数据，用 `analytics` 保存独立的分析数据；两者都由应用管理结构。连接名称对应 `database/<连接名>/`，不是业务模块名或租户自动隔离规则。
 
 本篇演示给已有应用增加第二个受管理连接。接入由其他系统维护的库，另见[接入已有数据库](existing-databases.md)。
 
@@ -76,7 +76,7 @@ export default defineMigration({
 });
 ```
 
-本例的 `events` 是独立的小模型，不要求复制 Examples 模板的全部分析业务。需要初始事件时，把 Seed 放入同一连接的 `seeds/`，参见[建表与数据初始化](data-models-and-migrations.md)。
+需要初始事件时，把 Seed 放入同一连接的 `seeds/`，参见[建表与数据初始化](data-models-and-migrations.md)。
 
 ## 对明确的连接执行变更
 
@@ -86,7 +86,7 @@ pnpm nocobase db apply --connection analytics
 pnpm nocobase collections generate --connection analytics --check
 ```
 
-Examples 模板为 `analytics` 配置了 `migrations.autoRun` 和 `seeds.autoRun`；本篇采用显式命令说明变更范围，不依赖自动执行。运行前先检查应用实际启动配置。`--all` 与 `--connection` 互斥，批量操作前确认所有连接的管理模式，完整选项见[命令行参考](../reference/cli.md)。
+连接可以配置 `migrations.autoRun` 和 `seeds.autoRun`；本篇采用显式命令说明变更范围，不依赖自动执行。运行前先检查应用实际启动配置。`--all` 与 `--connection` 互斥，批量操作前确认所有连接的管理模式，完整选项见[命令行参考](../reference/cli.md)。
 
 ## 在业务服务中明确选择连接
 

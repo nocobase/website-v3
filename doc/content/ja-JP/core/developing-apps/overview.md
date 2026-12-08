@@ -59,7 +59,7 @@ NocoBase は、人とエージェントが協力してアプリを開発する�
 
 <div class="states" aria-label="エージェントとの開発ワークフロー"><span>要件を伝える</span><span class="arrow" aria-hidden="true">→</span><span>実装を計画する</span><span class="arrow" aria-hidden="true">→</span><span>機能を構築する</span><span class="arrow" aria-hidden="true">→</span><span>テストと検証</span><span class="arrow" aria-hidden="true">→</span><span>人による検収</span></div>
 
-エージェントは、プロジェクトのルール、ドキュメント、スキルを使い、NocoBase の既存の機能で業務機能を実装できます。
+エージェントは、プロジェクト同梱の `AGENTS.md`、開発 Skill、ドキュメントを使い、NocoBase の既存の機能で業務機能を実装できます。まだアプリを作成していない場合は、[クイックスタート](../quickstart.md)に沿って `nocobase-create-app` Skill をインストールし、Coding Agent にアプリの作成と起動を任せてから、アプリディレクトリで新しいセッションを開いて自然言語で要件を伝えてください。一連の流れは[Core で最初のアプリを開発する](../../getting-started/develop-your-first-app.md)を参照してください。
 
 開発者の主な役割は、要件を明確にし、重要な設計上の判断をレビューし、結果を検収することです。
 

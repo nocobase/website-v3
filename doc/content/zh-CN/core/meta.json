@@ -5,6 +5,10 @@
       "path": "index"
     },
     {
+      "type": "page",
+      "path": "quickstart"
+    },
+    {
       "type": "folder",
       "path": "developing-apps"
     },

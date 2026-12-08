@@ -61,7 +61,7 @@ NocoBase 支持人和 Agent 协作开发应用。
 
 <div class="states" aria-label="与 Agent 协作开发的流程"><span>描述需求</span><span class="arrow" aria-hidden="true">→</span><span>制定方案</span><span class="arrow" aria-hidden="true">→</span><span>实现功能</span><span class="arrow" aria-hidden="true">→</span><span>测试验证</span><span class="arrow" aria-hidden="true">→</span><span>人工验收</span></div>
 
-Agent 可以结合项目规则、文档和 Skills，使用 NocoBase 已有的能力实现业务功能。
+Agent 可以结合项目自带的 `AGENTS.md`、开发 Skill 和文档，使用 NocoBase 已有的能力实现业务功能。如果还没有创建项目，可先按[快速开始](../quickstart.md)安装 `nocobase-create-app` Skill 让 Coding Agent 创建并启动应用，再在应用目录开启新会话直接用自然语言提出需求；完整示例见[用 Core 开发第一个应用](../../getting-started/develop-your-first-app.md)。
 
 开发者主要负责明确需求、审核关键设计和验收结果。
 

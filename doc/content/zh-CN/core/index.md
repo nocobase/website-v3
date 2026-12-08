@@ -11,6 +11,31 @@ NocoBase Core 是面向 AI 开发的开源应用底座——**让 Agent 专心�
 
 权限、审批、工作流引擎等复杂度高、对可靠性要求最高的底层部分不由 AI 从零生成，而是由应用底座直接提供并持续维护升级。Agent 只需要编写真正的业务源码，开发更快、更稳，人工测试和安全审查的范围也大幅缩小。业务代码保存在企业自己的 Git 仓库中，发布后独立运行。
 
+## 快速开始
+
+在已安装 Node.js 24+、pnpm 11 和本地 Coding Agent（Claude Code、Codex 或 Cursor）的环境中，两步即可创建并运行一个 Core 应用（Windows 需在 WSL 中执行；手动命令与详细步骤见[快速开始](quickstart.md)）：
+
+1. **安装创建应用的 Skill**（首次使用，完成后重启 Coding Agent）：
+
+   ```bash
+   npx skills@latest add nocobase/skills-v3 --skill nocobase-create-app -g
+   ```
+
+2. **在目标目录打开 Coding Agent，发送提示词**：
+
+   ```prompt
+   在 my-app 目录创建一个 NocoBase 3 应用，数据库用 SQLite。
+   启动后告诉我访问地址和登录账号。
+   ```
+
+应用启动后，进入 `my-app` 目录开启新会话，即可直接用自然语言让 Coding Agent 开发业务功能。
+
+- 查看环境准备、命令行手动创建与登录步骤：[快速开始](quickstart.md)
+- 跟随客户管理示例体验首个功能开发与权限验收：[用 Core 开发第一个应用](../getting-started/develop-your-first-app.md)
+- 跟随涵盖台账、审批、权限和部署的完整案例：[基于 NocoBase 3 开发可靠的企业应用](../guides/build-reliable-enterprise-apps.md)
+
+## 核心特色
+
 <figure class="core-arch" aria-label="NocoBase Core 分层架构：上方为业务应用与业务 Agent，下方为 Core 开源底座的 30 多项基础能力与工程规范">
 <div class="ca-layer">
 <div class="ca-head"><b>业务层（你的业务系统）</b><span>Coding Agent 专注编写 · 源码归企业所有 · 发布后独立运行</span></div>
@@ -32,8 +57,6 @@ NocoBase Core 是面向 AI 开发的开源应用底座——**让 Agent 专心�
 <div class="ca-foot"><b>工程规范与独立运行：</b><span>统一项目结构</span><span>·</span><span>AGENTS.md &amp; 开发技能</span><span>·</span><span>插件扩展机制</span><span>·</span><span>Docker / PM2 / K8s 私有部署</span></div>
 </div>
 </figure>
-
-## 核心特色
 
 ### 30 多项开箱即用的基础能力
 
@@ -68,14 +91,12 @@ Core 不只是给 Coding Agent 用来写代码的底座，它本身内置了模�
 - **不绑定工作台和工具**：使用 Core 不需要先安装 Studio，直接搭配你熟悉的 Claude Code、Codex、Cursor 等编码工具即可开始开发。
 - **私有部署与独立运行**：应用源码和数据完全归企业所有，部署在企业自己的服务器上，支持 Docker、PM2、多实例与 Kubernetes 等多种部署方式，发布后独立运行，日常业务请求不经过 Studio。
 
-## 开始使用
-
-首次使用建议直接完成[开发第一个应用](../getting-started/develop-your-first-app.md)，用几分钟初始化新应用并让编码工具开发第一个业务功能；如果想跟随一个涵盖台账、审批、权限和部署的完整案例，可以阅读[基于 NocoBase 3 开发可靠的企业应用](../guides/build-reliable-enterprise-apps.md)。
-
 ## 学习
 
 <div class="learn">
 
+- [**快速开始**](quickstart.md)
+  通过 Coding Agent 或命令行创建并启动 Core 应用，几分钟内开始本地开发。
 - [**开发应用**](developing-apps/overview.md)
   了解应用组成与项目结构，开发页面、接口、数据、权限、工作流、后台任务、命令和测试。
 - [**内置能力与插件**](using-plugins/overview.md)

@@ -11,6 +11,31 @@ You can start directly with Claude Code, Codex, Cursor, or other coding tools yo
 
 Complex, high-reliability modules such as permissions, approvals, and workflow engines are never generated from scratch by AI. Core provides them directly and maintains and upgrades them continuously. Agents write real source code only for your business logic, making development faster and more reliable while sharply reducing manual testing and security review scope. Your business source stays in your own Git repository and runs independently once released.
 
+## Quickstart
+
+With Node.js 24+, pnpm 11, and a local Coding Agent (Claude Code, Codex, or Cursor) ready, you can create and start a Core app in two steps (Windows requires WSL; see [Quickstart](quickstart.md) for manual CLI commands and full setup):
+
+1. **Install the app-creation Skill** (first time only; restart your Coding Agent afterward):
+
+   ```bash
+   npx skills@latest add nocobase/skills-v3 --skill nocobase-create-app -g
+   ```
+
+2. **Open your Coding Agent in your projects directory and send the prompt**:
+
+   ```prompt
+   Create a NocoBase 3 app in the my-app directory using SQLite.
+   When it is running, tell me the URL and login account.
+   ```
+
+Once the app is running, open a new Coding Agent session inside `my-app` to describe and build business features in plain language.
+
+- Environment setup, manual CLI creation, and sign-in details: [Quickstart](quickstart.md)
+- Walk through building customer management and verifying role permissions: [Build your first app with Core](../getting-started/develop-your-first-app.md)
+- Follow an end-to-end example covering an asset register, approvals, permissions, and deployment: [Build reliable enterprise apps with NocoBase 3](../guides/build-reliable-enterprise-apps.md)
+
+## Key features
+
 <figure class="core-arch" aria-label="NocoBase Core layered architecture: business apps and business agents on top, backed by Core's 30+ open-source building blocks and engineering standards">
 <div class="ca-layer">
 <div class="ca-head"><b>Business layer (your business system)</b><span>Written by coding agents · You own the source · Runs independently</span></div>
@@ -32,8 +57,6 @@ Complex, high-reliability modules such as permissions, approvals, and workflow e
 <div class="ca-foot"><b>Engineering standards &amp; independent runtime:</b><span>Consistent project structure</span><span>·</span><span>AGENTS.md &amp; development skills</span><span>·</span><span>Plugin extension system</span><span>·</span><span>Docker / PM2 / K8s self-hosting</span></div>
 </div>
 </figure>
-
-## Key features
 
 ### 30+ ready-made building blocks
 
@@ -68,14 +91,12 @@ Once a system is live, business agents can work inside it around the clock withi
 - **No workbench or tool lock-in**: You do not need to install Studio to use Core. Start building right away with Claude Code, Codex, Cursor, or other coding tools you already use.
 - **Self-hosted and independent runtime**: Your source code and data belong completely to your organization. Deploy on your own servers with Docker, PM2, multi-instance setups, or Kubernetes. Released apps run independently without Studio in the request path.
 
-## Get started
-
-If you are using Core for the first time, start with [Develop your first app](../getting-started/develop-your-first-app.md) to initialize a new app in minutes and build your first feature with a coding tool. To walk through a complete example covering an asset register, approvals, permissions, and deployment, read [Build reliable enterprise apps with NocoBase 3](../guides/build-reliable-enterprise-apps.md).
-
 ## Learn
 
 <div class="learn">
 
+- [**Quickstart**](quickstart.md)
+  Create and start a Core app with a Coding Agent or the CLI and begin developing locally in minutes.
 - [**Develop applications**](developing-apps/overview.md)
   Understand app composition and project structure, and build pages, APIs, data models, permissions, workflows, background tasks, CLI commands, and tests.
 - [**Built-in capabilities & plugins**](using-plugins/overview.md)

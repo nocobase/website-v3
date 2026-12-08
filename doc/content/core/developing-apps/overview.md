@@ -61,7 +61,7 @@ A typical workflow:
 
 <div class="states" aria-label="Development workflow with an Agent"><span>Describe requirements</span><span class="arrow" aria-hidden="true">→</span><span>Plan the implementation</span><span class="arrow" aria-hidden="true">→</span><span>Build the feature</span><span class="arrow" aria-hidden="true">→</span><span>Test and verify</span><span class="arrow" aria-hidden="true">→</span><span>Human acceptance</span></div>
 
-An Agent can use project rules, documentation and Skills to implement business features with NocoBase's existing capabilities.
+An Agent can use the project's built-in `AGENTS.md`, development Skills, and documentation to implement business features with NocoBase's existing capabilities. If you do not have an app yet, follow the [Quickstart](../quickstart.md) to install the `nocobase-create-app` Skill and let your Coding Agent create and start one, then open a new session in the app directory to describe your requirements. For a full walkthrough, see [Build your first app with Core](../../getting-started/develop-your-first-app.md).
 
 Developers are primarily responsible for clarifying requirements, reviewing key design decisions and accepting the results.
 

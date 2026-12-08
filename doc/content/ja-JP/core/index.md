@@ -11,6 +11,31 @@ NocoBase Core は、AI 開発のために設計されたオープンソースの
 
 権限、承認、ワークフローエンジンといった複雑で高い信頼性が求められる基盤部分を AI にゼロから書かせるのではなく、アプリケーション基盤として標準提供し、NocoBase が継続的に保守・アップデートします。エージェントは自社固有の業務コードだけを書けばよいため、開発はより速く安定し、人が行うテストやセキュリティレビューの範囲も大幅に絞れます。業務のソースコードは自社の Git リポジトリに保管され、リリース後は独立して稼働します。
 
+## クイックスタート
+
+Node.js 24 以降、pnpm 11、およびローカル Coding Agent（Claude Code、Codex、Cursor など）があれば、2 ステップで Core アプリを作成して起動できます（Windows は WSL 内で実行してください。CLI での手動作成や詳細手順は[クイックスタート](quickstart.md)を参照）。
+
+1. **アプリ作成用の Skill をインストールする**（初回のみ。インストール後に Coding Agent を再起動）：
+
+   ```bash
+   npx skills@latest add nocobase/skills-v3 --skill nocobase-create-app -g
+   ```
+
+2. **プロジェクト用ディレクトリで Coding Agent を開き、プロンプトを送る**：
+
+   ```prompt
+   my-app ディレクトリに SQLite を使う NocoBase 3 アプリを作成してください。
+   起動したらアクセス先 URL とログインアカウントを教えてください。
+   ```
+
+起動後は `my-app` ディレクトリで新しいセッションを開き、自然言語で業務機能を開発できます。
+
+- 環境準備、CLI での手動作成、サインイン手順：[クイックスタート](quickstart.md)
+- 顧客管理を例に最初の機能開発とロール権限確認を進める：[Core で最初のアプリを開発する](../getting-started/develop-your-first-app.md)
+- 台帳、承認、権限、デプロイまでを通しで実践する：[NocoBase 3 で信頼できるエンタープライズアプリを構築する](../guides/build-reliable-enterprise-apps.md)
+
+## 主な特長
+
 <figure class="core-arch" aria-label="NocoBase Core の階層アーキテクチャ：上層に業務アプリと業務エージェント、下層に Core オープンソース基盤の 30 以上の共通機能と開発規約を配置">
 <div class="ca-layer">
 <div class="ca-head"><b>業務層（自社の業務システム）</b><span>コーディングエージェントが専念して開発 · ソースコードは自社所有 · リリース後は独立稼働</span></div>
@@ -32,8 +57,6 @@ NocoBase Core は、AI 開発のために設計されたオープンソースの
 <div class="ca-foot"><b>開発規約と独立稼働：</b><span>統一プロジェクト構成</span><span>·</span><span>AGENTS.md と開発スキル</span><span>·</span><span>プラグイン拡張の仕組み</span><span>·</span><span>Docker / PM2 / K8s セルフホスト</span></div>
 </div>
 </figure>
-
-## 主な特長
 
 ### 30 以上のすぐに使える共通機能
 
@@ -68,14 +91,12 @@ Core はコーディングエージェントが開発に使うための基盤に
 - **ワークスペースやツールに縛られない**：Core を使うために Studio を先に導入する必要はありません。普段お使いの Claude Code、Codex、Cursor などのコーディングツールと組み合わせてそのまま開発を始められます。
 - **セルフホストと独立稼働**：アプリのソースコードとデータはすべて自社が所有し、自社サーバーにデプロイできます。Docker、PM2、マルチインスタンス、Kubernetes などの運用形態に対応しており、リリース後は Studio を経由せず独立して稼働します。
 
-## はじめよう
-
-初めて使う場合は[最初のアプリを開発する](../getting-started/develop-your-first-app.md)から進めてください。数分で新しいアプリを初期化し、コーディングツールで最初の業務機能を開発できます。台帳、承認、権限、デプロイまでをひとつの案件として実践したい場合は、[NocoBase 3 で信頼できるエンタープライズアプリを構築する](../guides/build-reliable-enterprise-apps.md)を参照してください。
-
 ## 学ぶ
 
 <div class="learn">
 
+- [**クイックスタート**](quickstart.md)
+  Coding Agent または CLI で Core アプリを作成・起動し、数分でローカル開発を始めます。
 - [**アプリ開発**](developing-apps/overview.md)
   アプリの構成とプロジェクト構造を理解し、ページ、API、データ、権限、ワークフロー、バックグラウンドジョブ、CLI、テストを開発します。
 - [**組み込み機能とプラグイン**](using-plugins/overview.md)

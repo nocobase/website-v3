@@ -1,0 +1,130 @@
+notes: |-
+  Bahasa Indonesia（Anda）
+  术语：foundation = fondasi；building blocks = komponen dasar；governance = tata kelola；agent team = tim agen；
+  coding agent = agen coding；business logic = logika bisnis；business systems = sistem bisnis；vibe coding = vibe coding；
+  self-hosted = self-hosted；open source = open source；at a glance = terlihat sekilas
+  本页用语：customer support = dukungan pelanggan；agent = agen（人工客服写 tim Anda / anggota tim / staf，不写 agen，以免与 AI agen混淆）；
+  ticket = tiket；SLA = SLA；help center（正文）= Help center；knowledge base = basis pengetahuan；
+  knowledge gap = celah pengetahuan（界面 Knowledge gaps）；triage = memilah / pemilahan；draft = draf；
+  hand over to a person = diteruskan ke tim Anda；customer portal（正文）= portal pelanggan（卡片标题 Customer portal）；
+  eval / evaluation = evaluasi（界面 Evaluations）；eval set = set evaluasi；case = kasus uji；ticket push = Ticket push；
+  approval = persetujuan；skill = skill；owner = penanggung jawab；run = eksekusi；task = tugas；
+  service（客户购买的服务）= layanan；chat apps = aplikasi chat；thread = utas；timeline = linimasa；channel（聊天群）= channel；
+  ticket channel = saluran
+  界面名称保留英文（产品界面显示英文）：Customer portal、Help center、Knowledge gaps、Ticket push、Insights、Evaluations、
+  Top issues、Automatic replies、Off / On trial / Send directly、Mark as wrong、Internal、External documents、
+  Write a new article、Mark resolved
+title: NocoSupport — Sistem tiket dukungan pelanggan untuk manusia dan agen
+description: NocoSupport adalah dukungan pelanggan B2B open source di atas NocoBase. Setiap pesan dari email, aplikasi chat, dan portal pelanggan lebih dulu dipilah, ditelusuri, dan dibuatkan draf balasan oleh agen; yang ada sumbernya langsung dijawab, dan yang perlu keputusan diteruskan ke tim Anda.
+strings:
+  "000": Dukungan pelanggan
+  "001": Sistem tiket dukungan pelanggan <span class="m">untuk manusia dan agen.</span>
+  "002": Setiap pesan dari email, aplikasi chat, dan portal pelanggan lebih dulu dipilah, ditelusuri, dan dibuatkan draf balasan oleh agen. Yang ada sumbernya langsung dijawab; yang perlu keputusan diteruskan ke tim Anda.
+  "003": Coba online
+  "004": Jadwalkan demo
+  "005": Lisensi
+  "006": Open source
+  "007": Berbasis
+  "008": Versi
+  "009": Saluran tiket
+  "010": Email · aplikasi chat · portal · formulir · API
+  "011": Platform tugas
+  "012": Model AI
+  "013": Bebas pilih
+  "014": Coba NocoSupport online
+  "015": Anda sudah masuk dengan akun demo. Semua datanya fiktif, jadi silakan coba apa saja.
+  "016": Buka penuh di tab baru
+  "017": "Pelanggan bertanya di mana saja. "
+  "018": Jawabannya kembali ke sana.
+  "019": "Dari mana pun pelanggan menghubungi, pertanyaan mereka masuk ke satu daftar tiket, dipilah dan dihitung SLA-nya dengan aturan yang sama. Anda menulis balasan di tiket, dan balasan itu kembali lewat jalur yang sama: ke obrolan jika pelanggan bertanya lewat chat, ke utas yang sama jika lewat email."
+  "020": Obrolan pelanggan
+  "021": Slack, Teams, Lark, WhatsApp, dan lainnya
+  "022": Email
+  "023": Email masuk membuka tiket, balasan tetap di utas yang sama
+  "024": Portal pelanggan
+  "025": Pelanggan masuk untuk mengajukan, memantau, dan membalas tiket
+  "026": Formulir web
+  "027": Di situs Anda, tanpa perlu akun
+  "028": Produk atau sistem Anda langsung membuat tiket
+  "029": Tiket · Semua saluran
+  "030": "#128 Pembacaan sensor terlalu tinggi"
+  "031": "#127 Ubah nama di faktur"
+  "032": "#126 Paket layanan tahunan"
+  "033": Formulir
+  "034": "#125 Materi pelatihan"
+  "035": Portal
+  "036": "#124 Peringatan perangkat offline"
+  "037": Telusuri &amp; susun draf
+  "038": "Sebelum ada yang membalas, "
+  "039": agen mencari tahu apa yang terjadi.
+  "040": Begitu tiket masuk, agen memeriksa tiket sebelumnya, pusat bantuan, dokumen eksternal, dan tugas terkait, lalu mencatat apa yang ditemukan beserta sumbernya. Draf balasan juga menyertakan sumbernya.
+  "041": Setiap temuan menyertakan sumber, dan yang tidak ditemukan juga dicatat
+  "042": Setiap tiket punya ringkasan dan langkah berikutnya, jadi tak ada yang perlu membaca dari awal
+  "043": "Draf ditulis dalam bahasa pelanggan: kirim, sunting, atau kembalikan"
+  "044": Balasan tidak memuat catatan internal, pelanggan lain, maupun sistem internal
+  "045": Masalah yang sama
+  "046": "Satu masalah, satu tugas. "
+  "047": Setiap pelanggan yang bertanya mendapat kabar.
+  "048": Tiga pelanggan melaporkan masalah yang sama lewat saluran berbeda. Agen mengenali bahwa itu satu masalah dan mengelompokkan tiketnya; tim Anda cukup membuat satu tugas yang tertaut ke semuanya. Setelah tugas selesai, penanggung jawab setiap tiket diberi tahu dan membalas pelanggannya.
+  "049": Balasan langsung
+  "050": "Lihat angkanya dulu. "
+  "051": Baru biarkan agen membalas pelanggan sendiri.
+  "052": Balasan dimulai dalam mode On trial dan baru terkirim setelah dikonfirmasi tim Anda. Mode Send directly baru bisa diaktifkan jika cukup banyak balasan terkirim tanpa diubah.
+  "053": Hanya jawaban yang ada sumbernya, basa-basi, dan pertanyaan untuk pelanggan yang terkirim otomatis
+  "054": Permintaan bicara dengan staf, soal biaya atau kontrak, atau pertanyaan yang tak terjawab di basis pengetahuan diteruskan ke tim Anda beserta alasannya
+  "055": Balasan yang ditandai Mark as wrong menurunkan rasio, dan jika di bawah ambang, mode otomatis kembali ke On trial
+  "056": Begitu ada anggota tim yang membalas sebuah tiket, agen berhenti membalas tiket itu
+  "057": Pertanyaan di malam hari atau akhir pekan mendapat jawaban bersumber tanpa menunggu hari Senin
+  "058": Basis pengetahuan
+  "059": "Tulis jawabannya sekali. "
+  "060": Agen dan pelanggan sama-sama memakainya.
+  "061": Artikel publik membantu pelanggan mencari solusi sendiri, artikel internal tetap untuk tim Anda, dan situs dokumentasi Anda disinkronkan secara terjadwal. Pertanyaan yang tak bisa dijawab siapa pun menjadi celah pengetahuan, dan agen menyarankan di mana jawabannya ditempatkan dan apa yang perlu ditulis.
+  "062": Fitur
+  "063": "Semua yang dibutuhkan tim dukungan, "
+  "064": dalam satu aplikasi.
+  "065": Tiket &amp; SLA
+  "066": Pesan, catatan, dan setiap tindakan manusia maupun agen ada di satu linimasa. Waktu respons dan penyelesaian dihitung sesuai layanan pelanggan, dengan peringatan sebelum waktunya habis.
+  "067": Perusahaan &amp; layanan
+  "068": Pelanggan dikelola sebagai perusahaan dan kontak, lengkap dengan layanan yang dibeli dan kapan berakhirnya. Tiket otomatis memakai SLA yang sesuai.
+  "069": Penugasan &amp; aturan alur kerja
+  "070": Tiket baru ditugaskan sesuai aturan Anda, tiket yang terlalu lama menunggu pelanggan diingatkan lalu ditutup, dan prioritas ditentukan oleh dampaknya. Setiap aturan bisa diaktifkan atau dinonaktifkan sendiri-sendiri.
+  "071": Tugas &amp; persetujuan bisnis
+  "072": Pekerjaan untuk tim engineering, perbaikan, atau logistik menjadi tugas atau disinkronkan ke Jira, GitHub, atau Linear. Refund dan diskon melewati persetujuan bisnis.
+  "073": Basis pengetahuan &amp; pusat bantuan
+  "074": Artikel publik membentuk pusat bantuan, artikel internal tetap untuk tim. Dokumen eksternal disinkronkan secara terjadwal, dan setiap kutipan menunjukkan sumbernya.
+  "075": Terjemahan
+  "076": Mendeteksi bahasa pelanggan dan menerjemahkan pesannya ke bahasa tim. Draf ditulis dalam bahasa pelanggan, dan balasan bisa diterjemahkan sebelum dikirim.
+  "077": Ticket push
+  "078": Tiket baru, pelanggaran SLA, dan tiket yang belum diambil siapa pun dikirim ke channel tim di Slack, Discord, atau Lark.
+  "079": Insights
+  "080": Laporan volume, waktu respons, dan pencapaian SLA. Top issues menampilkan masalah di balik beberapa tiket sekaligus; ringkasan mingguan menandai pelanggan yang tiketnya melonjak.
+  "081": Evaluasi
+  "082": "Sebelum mengganti model atau mengubah skill, "
+  "083": jalankan evaluasi.
+  "084": Setiap skill agen punya set evaluasinya sendiri. Setelah mengganti model atau memperbarui skill, jalankan set itu untuk melihat apakah hasilnya lebih baik atau lebih buruk.
+  "085": Pemilahan, penyusunan draf, balasan, dan terjemahan masing-masing punya kasus uji sendiri
+  "086": "Memeriksa hal yang penting: tanpa kutipan karangan, tanpa detail internal"
+  "087": Setiap kasus dijalankan beberapa putaran dan baru lulus jika semua putaran lulus
+  "088": Setiap eksekusi dibandingkan dengan yang sebelumnya, kasus demi kasus
+  "089": Jalankan langsung dari halaman, dengan info jumlah panggilan sebelum dimulai
+  "090": Tambahkan agen ke tim dukungan Anda.
+  "091": Coba NocoSupport online, atau ambil kode sumbernya di GitHub dan jalankan sendiri. Jadwalkan demo dan lihat agen menangani pertanyaan pertamanya, dengan saluran Anda dan beberapa tiket nyata.
+  "092": Aplikasi NocoBase
+  "093": Slack, Teams, Lark, WhatsApp, dan lainnya
+  "095": Setiap tindakan orang dan agen dalam satu linimasa, dihitung sesuai layanan pelanggan dan ditandai sebelum terlambat.
+  "096": Apa yang dibeli tiap perusahaan dan kapan berakhir; tiket memakai SLA yang sesuai.
+  "097": Penugasan, penutupan saat pelanggan tak membalas, prioritas menurut dampak. Tiap aturan bisa dinyalakan sendiri.
+  "098": Pekerjaan tim lain menjadi tugas atau disinkronkan ke Jira, GitHub, atau Linear; refund dan diskon melalui persetujuan.
+  "099": Artikel publik membentuk pusat bantuan, dokumen eksternal disinkronkan, dan setiap kutipan menyebut sumbernya.
+  "100": Pesan pelanggan diterjemahkan untuk tim; balasan dikirim dalam bahasa pelanggan.
+  "101": Tiket baru, terlambat, dan belum diambil, ke Slack, Discord, atau Lark.
+  "102": Volume, waktu respons, pencapaian SLA, dan masalah teratas, plus peringatan mingguan untuk pelanggan yang tiketnya melonjak.
+  "103": Setiap tindakan orang dan agen dalam satu linimasa, dengan pengatur waktu SLA.
+  "104": Apa yang dibeli tiap perusahaan dan sampai kapan; tiket mendapat SLA yang tepat.
+  "105": Penugasan dan penutupan otomatis, prioritas menurut dampak; tiap aturan terpisah.
+  "106": Tugas atau issue di Jira, GitHub, dan Linear; persetujuan untuk refund dan diskon.
+  "107": Pusat bantuan publik, dokumen eksternal tersinkron, dan sumber di setiap kutipan.
+  "108": Pesan diterjemahkan untuk tim, balasan dalam bahasa pelanggan.
+  "109": Volume, waktu respons, SLA, dan masalah teratas, plus peringatan lonjakan mingguan.
+  "110": Tugas atau issue di Jira, GitHub, dan Linear; persetujuan untuk refund dan diskon.
+  "111": Pesan diterjemahkan untuk tim, balasan dalam bahasa pelanggan.

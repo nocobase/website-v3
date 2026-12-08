@@ -319,3 +319,6 @@ strings:
   "330": 네, 가능합니다. Community에는 Core 전체, Studio의 핵심 기능, 모든 오픈소스 앱이 포함되어 있으며 프로덕션과 고객 납품에 무료로 사용할 수 있습니다.
   "331": 아니요, 별도로 구매할 필요가 없습니다. Studio Community 에디션은 이미 Community에 무료로 포함되어 있습니다. 팀 거버넌스, 사용자 지정 워크플로, 엔터프라이즈 품질·배포 기능은 각각 Professional과 Enterprise에 바로 포함됩니다.
   "332": 아니요. 상용 Studio(Pro/Enterprise)는 라이선스를 보유한 회사만 사용할 수 있습니다. 개발한 비즈니스 앱을 고객에게 납품하거나 고객이 Studio Community 에디션을 직접 셀프 호스팅하도록 안내할 수 있습니다.
+  "333": 모든 오픈소스 비즈니스 앱(NocoCRM, NocoITAM, NocoReach, NocoSupport 등)
+  "334": 고객 지원
+  "335": 프로젝트, HR 등 순차 출시 예정

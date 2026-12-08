@@ -604,6 +604,7 @@ items:
     en: Customize open-source NocoCRM, NocoITAM, or NocoReach to fit your client instead of building from scratch.
     zh: NocoCRM、NocoITAM、NocoReach 均开源可用，在其基础上按客户需求定制，远快于从零开发。
     where: sec
+    unused: true
   "147":
     en: Email partner@nocobase.com about your team and how you’d like to work with us, and we’ll get back to you soon.
     zh: 请写邮件到 partner@nocobase.com，介绍你的团队和想做的合作，我们会尽快联系你。
@@ -741,4 +742,8 @@ items:
   "180":
     en: With 25K GitHub stars, NocoBase powers enterprises, governments, and universities worldwide, now upgrading to the AI era.
     zh: GitHub 25K Star，NocoBase 已服务全球众多企业、机构与高校，庞大存量客户正迈向 AI 时代。
+    where: sec
+  "181":
+    en: Customize open-source NocoCRM, NocoITAM, NocoReach, or NocoSupport to fit your client instead of building from scratch.
+    zh: NocoCRM、NocoITAM、NocoReach、NocoSupport 均开源可用，在其基础上按客户需求定制，远快于从零开发。
     where: sec

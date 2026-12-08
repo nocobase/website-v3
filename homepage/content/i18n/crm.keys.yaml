@@ -449,3 +449,7 @@ items:
     en: Track status, industry, size, and source, with public company profiles enriched automatically by the form capture agent.
     zh: 统一管理客户状态、行业、规模与来源；新建公司时由 Agent 自动补全公开工商与背景信息。
     where: sec
+  "110":
+    en: NocoBase Apps
+    zh: NocoBase 应用
+    where: phero

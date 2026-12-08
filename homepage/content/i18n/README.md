@@ -4,7 +4,7 @@ Chinese and English are written directly in the page sources (`<t-zh>` / `<t-en>
 
 ## Files
 
-All files are YAML, one set per group. The groups are the home page `home`, the header, footer and form messages `site`, and the sub-pages `core`, `studio`, `solutions`, `crm`, `itam`, `pricing`, `partner`, `find-partner` and `contact` (the mapping between groups and pages is `PAGE_GROUPS` in `src/lib/i18n.mjs`):
+All files are YAML, one set per group. The groups are the home page `home`, the header, footer and form messages `site`, and the sub-pages `core`, `studio`, `solutions`, `crm`, `itam`, `support`, `pricing`, `partner`, `find-partner` and `contact` (the mapping between groups and pages is `PAGE_GROUPS` in `src/lib/i18n.mjs`):
 
 - `<group>.keys.yaml`: the entries to translate, extracted from the pages by `pnpm homepage:i18n:extract`; do not edit it by hand. `meta` holds the Chinese and English page title and description; `items` lists, by number, each entry's English source `en`, Chinese source `zh` and location `where`. An entry that is no longer on the page is marked `unused: true`, and when the same English text means something different on a page it gets a separate key `k` (written `<t-en data-k="…">` in the body).
 - `<group>.<language>.yaml`: the translations of one language; people edit this file directly. `notes` holds how this language is written and its fixed terms (for example German uses Sie and translates foundation as Fundament), `title` and `description` are the page title and description (the `site` group has none), and `strings` holds the translations by number. The Traditional Chinese files also have `ui`: Simplified Chinese → Traditional Chinese for the text in the product interface illustrations.

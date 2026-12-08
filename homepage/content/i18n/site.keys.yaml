@@ -526,3 +526,7 @@ items:
     en: Sales CRM · Open source, 7 Sales Agents
     zh: 销售管理 · 开源即用，配备 7 个销售 Agent
     where: site
+  "126":
+    en: Customer support · Open source, Support Agent
+    zh: 客户支持 · 开源即用，配备客服 Agent
+    where: site

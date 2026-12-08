@@ -1035,6 +1035,7 @@ items:
     en: All open-source business apps (NocoCRM, NocoITAM, NocoReach, and more)
     zh: 全部开源业务应用（NocoCRM、NocoITAM、NocoReach 等）
     where: tight
+    unused: true
   "225":
     en: Documentation and community support
     zh: 文档与社区支持
@@ -1267,6 +1268,7 @@ items:
     en: Support, Projects, HR, and more coming soon
     zh: 客户服务、项目协作、人事管理等持续推出
     where: compare
+    unused: true
   "280":
     en: Customize with coding agents to match your own business
     zh: 用 Agent 按企业自己的业务继续定制
@@ -1494,3 +1496,15 @@ items:
     en: No. Commercial Studio (Pro/Enterprise) may only be used by the licensed company. You can deliver the business apps you build to clients or have them self-host Studio Community Edition.
     zh: 不能。商业版（专业版、企业版）Studio 仅限获得授权的公司使用。你可以把用 Studio 开发的业务应用交付给客户，或让客户自行部署 Studio 社区版，但商业版 Studio 本身不能分发给未获授权的公司。
     where: faq
+  "333":
+    en: All open-source business apps (NocoCRM, NocoITAM, NocoReach, NocoSupport, and more)
+    zh: 全部开源业务应用（NocoCRM、NocoITAM、NocoReach、NocoSupport 等）
+    where: tight
+  "334":
+    en: Customer support
+    zh: 客户支持
+    where: compare
+  "335":
+    en: Projects, HR, and more coming soon
+    zh: 项目协作、人事管理等持续推出
+    where: compare

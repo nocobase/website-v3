@@ -319,3 +319,6 @@ strings:
   "330": Oui. Community inclut l’intégralité de Core, les fonctionnalités essentielles de Studio et toutes les applications open source, utilisables gratuitement en production et pour les livraisons clients.
   "331": Non. L’édition Community de Studio est déjà incluse gratuitement dans Community. La gouvernance d’équipe, les workflows personnalisés et les fonctionnalités entreprise de qualité et de mise en production sont directement inclus dans Professional et Enterprise.
   "332": Non. L’édition commerciale de Studio (Pro/Enterprise) est réservée à l’entreprise titulaire de la licence. Vous pouvez livrer à vos clients les applications métier que vous développez, ou les laisser auto-héberger l’édition Community de Studio.
+  "333": Toutes les applications métier open source (NocoCRM, NocoITAM, NocoReach, NocoSupport, etc.)
+  "334": Support client
+  "335": Projets, RH et d’autres à venir

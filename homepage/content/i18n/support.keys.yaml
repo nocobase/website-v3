@@ -1,0 +1,475 @@
+meta:
+  title:
+    zh: NocoSupport — 人和 Agent 协作的客户支持工单系统
+    en: NocoSupport — The Support Ticketing System Built for Humans and Agents
+  description:
+    zh: NocoSupport 是基于 NocoBase 的开源 B2B 客户支持。来自邮件、聊天工具和工单中心的每条消息，都由 Agent 先分诊、查资料、起草回复；有依据的直接答复，需要拍板的交给客服。
+    en: NocoSupport is open-source B2B customer support on NocoBase. Every message from email, chat apps and the customer portal is triaged, looked into and drafted by an agent first; what has a source gets answered directly, and what needs a call goes to your team.
+items:
+  "000":
+    en: Customer support
+    zh: 客户支持
+    where: phero
+  "001":
+    en: The support ticketing system <span class="m">built for humans and agents.</span>
+    zh: 人和 Agent 协作的<br><span class="m">客户支持工单系统。</span>
+    where: phero
+  "002":
+    en: Every message from email, chat apps and the customer portal is triaged, looked into and drafted by an agent first. What has a source gets answered directly; what needs a call goes to your team.
+    zh: 来自邮件、聊天工具和工单中心的每条消息，都由 Agent 先分诊、查资料、起草回复。有依据的直接答复，需要拍板的交给客服。
+    where: phero
+  "003":
+    en: Try It Online
+    zh: 在线体验
+    where: phero
+  "004":
+    en: Book a Demo
+    zh: 预约演示
+    where: phero
+  "005":
+    en: License
+    zh: 授权
+    where: phero
+  "006":
+    en: Open source
+    zh: 开源
+    where: phero
+  "007":
+    en: Built on
+    zh: 基于
+    where: phero
+  "008":
+    en: Version
+    zh: 当前版本
+    where: phero
+  "009":
+    en: Ticket channels
+    zh: 工单渠道
+    where: phero
+  "010":
+    en: Email · chat apps · portal · form · API
+    zh: 邮件 · IM · 工单中心 · 表单 · API
+    where: phero
+  "011":
+    en: Task platforms
+    zh: 任务平台
+    where: phero
+  "012":
+    en: AI models
+    zh: AI 模型
+    where: phero
+  "013":
+    en: Your choice
+    zh: 自选
+    where: phero
+  "014":
+    en: Try NocoSupport online
+    zh: 在线体验 NocoSupport
+    where: tryDemo
+  "015":
+    en: You're signed in to a demo account. All the data is made up, so try anything.
+    zh: 已用演示账号自动登录，数据都是虚构的，可以随意操作。
+    where: tryDemo
+  "016":
+    en: Open it in full in a new tab
+    zh: 在新页面完整打开
+    where: tryDemo
+  "017":
+    en: "Customers ask anywhere. "
+    zh: 客户在哪问，
+    where: tint
+  "018":
+    en: The answer goes back there.
+    zh: 就在哪得到回答。
+    where: tint
+  "019":
+    en: "Wherever customers write in, their questions land in one ticket list, triaged and timed by SLA under the same rules. You write the reply on the ticket, and it goes back the way the customer came: to the chat for a chat, to the thread for an email."
+    zh: 不管客户从哪来，问题都汇进同一个工单列表，按同一套规则分诊、计 SLA。回复在工单里写好，再沿客户来的路送回去：群里问的回到群里，邮件回到原来的线程。
+    where: tint
+  "020":
+    en: Customer chats
+    zh: 客户的群和会话
+    where: tint
+  "021":
+    en: Slack, Teams, Feishu, WhatsApp and more
+    zh: Slack、Teams、飞书、企业微信等
+    where: tint
+    unused: true
+  "022":
+    en: Email
+    zh: 邮件
+    where: tint
+  "023":
+    en: Mail opens a ticket, replies stay in the thread
+    zh: 来信成单，回信成线程
+    where: tint
+  "024":
+    en: Customer portal
+    zh: 客户工单中心
+    where: tint
+  "025":
+    en: Customers sign in to submit, follow and reply
+    zh: 客户登录后提交、查看和回复
+    where: tint
+  "026":
+    en: Web form
+    zh: 网页表单
+    where: tint
+  "027":
+    en: On your website, no account needed
+    zh: 嵌入官网，不用账号也能提交
+    where: tint
+  "028":
+    en: Your product or systems open tickets directly
+    zh: 你的产品或内部系统直接建单
+    where: tint
+  "029":
+    en: Tickets · All channels
+    zh: 工单 · 全部渠道
+    where: tint
+  "030":
+    en: "#128 Sensor reads high"
+    zh: "#128 传感器读数偏高"
+    where: tint
+  "031":
+    en: "#127 Change the invoice name"
+    zh: "#127 发票抬头需要更改"
+    where: tint
+  "032":
+    en: "#126 Annual service plans"
+    zh: "#126 想了解年度服务方案"
+    where: tint
+  "033":
+    en: Form
+    zh: 表单
+    where: tint
+  "034":
+    en: "#125 Training materials"
+    zh: "#125 培训资料在哪下载"
+    where: tint
+  "035":
+    en: Portal
+    zh: 工单中心
+    where: tint
+  "036":
+    en: "#124 Device offline alert"
+    zh: "#124 设备离线告警"
+    where: tint
+  "037":
+    en: Investigate &amp; Draft
+    zh: 调查与起草
+    where: sec
+  "038":
+    en: "Before anyone replies, "
+    zh: 回复之前，
+    where: sec
+  "039":
+    en: the agent finds out what is going on.
+    zh: Agent 先把情况查清楚。
+    where: sec
+  "040":
+    en: As soon as a ticket comes in, the agent checks past tickets, the help center, external documents and related tasks, and notes what it found and where. Drafted replies cite their sources too.
+    zh: 新工单一进来，Agent 就去过往工单、帮助中心、外部文档和相关任务里查，发现和出处都记在工单上，起草的回复也引用好来源。
+    where: sec
+  "041":
+    en: Every finding cites its source, and what turned up nothing says so
+    zh: 每条发现都附出处，没查到的也会写明
+    where: sec
+  "042":
+    en: Every ticket has a summary and a next step, so nobody starts from the top
+    zh: 每张工单都有摘要和下一步，接手不用从头读
+    where: sec
+  "043":
+    en: "Drafts come in the customer’s language: send, edit or send back"
+    zh: 草稿按客户的语言写好，客服可直接发送、修改或退回
+    where: sec
+  "044":
+    en: Replies leave out internal notes, other customers and internal systems
+    zh: 发给客户的话里，不提内部备注、其他客户和内部系统
+    where: sec
+  "045":
+    en: Same Problem
+    zh: 同类问题
+    where: sec
+  "046":
+    en: "One problem, one task. "
+    zh: 同一个问题只跟进一次，
+    where: sec
+  "047":
+    en: Every customer who asked hears back.
+    zh: 问过的客户一个不落。
+    where: sec
+  "048":
+    en: Three customers report the same problem on different channels. The agent sees it is one problem and groups the tickets; your team opens one task linked to them all. When it is done, each ticket’s owner is told, and replies to their customer.
+    zh: 三家客户从不同渠道报了同一个问题。Agent 发现它们是同一件事，归成一组；客服只建一个任务，关联这几张工单。任务完成后，每张工单的负责人都会收到通知，再逐个回复客户。
+    where: sec
+  "049":
+    en: Direct Replies
+    zh: 直接回复
+    where: sec
+  "050":
+    en: "Look at the numbers first. "
+    zh: 先看数据，
+    where: sec
+  "051":
+    en: Then let the agent answer customers itself.
+    zh: 再让 Agent 直接回复客户。
+    where: sec
+  "052":
+    en: Replies start on trial and go out once your team confirms them. Direct sending opens only when enough go out unchanged.
+    zh: 先试运行，回复由客服确认后发出；原样发出的比例达标，才能开启直接发送。
+    where: sec
+  "053":
+    en: Only answers with a source, courtesies and questions for the customer go out by themselves
+    zh: 只有有资料依据的回答、客气话和询问信息会直接发出
+    where: sec
+  "054":
+    en: A request for a person, money or contracts, or no answer in the knowledge base goes to your team, with the reason
+    zh: 客户要求人工、涉及费用或合同、知识库答不上的，转给客服并写明原因
+    where: sec
+  "055":
+    en: Replies marked as wrong pull the rate down, and below the bar it goes back to trial by itself
+    zh: 客服标为有误的会拉低比例，比例不够就自动改回试运行
+    where: sec
+  "056":
+    en: Once someone on your team has replied on a ticket, the agent stops replying on it
+    zh: 客服亲自回复过的工单，Agent 不再自动回复
+    where: sec
+  "057":
+    en: Questions at night or at the weekend get an answer with a source without waiting for Monday
+    zh: 夜里和周末的提问，有依据的不用等到上班
+    where: sec
+  "058":
+    en: Knowledge base
+    zh: 知识库
+    where: sec
+  "059":
+    en: "Write the answer down once. "
+    zh: 答案写进知识库，
+    where: sec
+  "060":
+    en: Agents and customers both use it.
+    zh: Agent 和客户都用得上。
+    where: sec
+  "061":
+    en: Public articles let customers help themselves, internal ones stay with your team, and your docs site syncs in on a schedule. Questions nobody could answer become knowledge gaps, and the agent suggests where the answer goes and what to write.
+    zh: 公开文章给客户自助，内部文章给团队，官网文档定期同步进来。答不上的问题记成知识缺口，Agent 建议补在哪里、写什么。
+    where: sec
+  "062":
+    en: Features
+    zh: 主要功能
+    where: sec
+  "063":
+    en: "Everything support needs, "
+    zh: 客户支持要用的，
+    where: sec
+  "064":
+    en: in one app.
+    zh: 都在一个应用里。
+    where: sec
+  "065":
+    en: Tickets &amp; SLAs
+    zh: 工单与 SLA
+    where: sec
+  "066":
+    en: Messages, notes and every action by people and agents sit on one timeline. Response and resolution are timed by the customer’s service, with a warning before time runs out.
+    zh: 消息、备注和人与 Agent 的每次操作都在时间线上；响应和解决时间按服务计时，快超时时提醒。
+    where: sec
+    unused: true
+  "067":
+    en: Companies &amp; services
+    zh: 公司与服务
+    where: sec
+  "068":
+    en: Customers are kept as companies and contacts, with the services each one bought and when they end. Tickets pick up the matching SLA by themselves.
+    zh: 客户按公司和联系人管理，记着每家买了哪些服务、何时到期；工单自动套用对应的 SLA。
+    where: sec
+    unused: true
+  "069":
+    en: Assignment &amp; workflow rules
+    zh: 自动分配与流程规则
+    where: sec
+  "070":
+    en: New tickets are assigned by your rules, tickets waiting too long on the customer get a reminder and then close, and impact sets the priority. Each rule turns on or off by itself.
+    zh: 新工单按规则自动分配，等客户太久先提醒再关闭，按影响范围定优先级；每条规则都能单独开关。
+    where: sec
+    unused: true
+  "071":
+    en: Tasks &amp; business approvals
+    zh: 任务与业务审批
+    where: sec
+  "072":
+    en: Work for engineering, repairs or logistics becomes a task or syncs to Jira, GitHub or Linear. Refunds and discounts go through business approval.
+    zh: 研发、维修、物流要处理的，建成内部任务或同步到 Jira、GitHub、Linear；退款、折扣走业务审批。
+    where: sec
+    unused: true
+  "073":
+    en: Knowledge base &amp; help center
+    zh: 知识库与帮助中心
+    where: sec
+  "074":
+    en: Public articles make up the help center and internal ones stay with the team. External docs sync in on a schedule, and every citation shows its source.
+    zh: 公开文章组成帮助中心，内部文章只给团队；外部文档定期同步进来，引用时标明出处。
+    where: sec
+    unused: true
+  "075":
+    en: Translation
+    zh: 多语言翻译
+    where: sec
+  "076":
+    en: Detects the customer’s language and translates their messages into the team’s. Drafts are written in the customer’s language, and a reply can be translated before it goes out.
+    zh: 识别客户用的语言，外语消息译成团队的工作语言；草稿按客户的语言写，客服的回复发出前可翻译。
+    where: sec
+    unused: true
+  "077":
+    en: Ticket push
+    zh: 工单事件推送
+    where: sec
+  "078":
+    en: New tickets, SLA breaches and tickets nobody has claimed are posted to the team’s Feishu, Slack or Discord channels.
+    zh: 新工单、SLA 超时、创建后迟迟无人认领的工单，推送到团队在飞书、Slack 或 Discord 的群里。
+    where: sec
+    unused: true
+  "079":
+    en: Insights
+    zh: 洞察
+    where: sec
+  "080":
+    en: Reports on volume, response times and SLA attainment. Top issues shows the problems behind several tickets; a weekly digest flags customers whose tickets spike.
+    zh: 报表看工单量、响应时长和 SLA 达成率；热门问题列出多张工单报的同一件事，每周提醒工单突增的客户。
+    where: sec
+    unused: true
+  "081":
+    en: Evaluation
+    zh: 评测
+    where: sec
+  "082":
+    en: "Before you switch models or change a skill, "
+    zh: 换模型、改技能之前，
+    where: sec
+  "083":
+    en: run the evals.
+    zh: 先跑一遍评测。
+    where: sec
+  "084":
+    en: Every agent skill has its own eval set. After switching models or updating a skill, run it to see whether things got better or worse.
+    zh: Agent 的每项技能都有一套评测集。换了模型或更新了技能，跑一遍就知道比上次好还是差。
+    where: sec
+  "085":
+    en: Triage, drafting, replies and translation each have their own cases
+    zh: 分诊、起草、自动回复、翻译，各有自己的用例
+    where: sec
+  "086":
+    en: "Checks what matters: no made-up citations, no internal details"
+    zh: 查要紧的事：不编造引用，不泄露内部信息
+    where: sec
+  "087":
+    en: Each case runs several rounds and passes only if every round does
+    zh: 每个用例跑多轮，轮轮都对才算通过
+    where: sec
+  "088":
+    en: Each run is compared with the last, case by case
+    zh: 和上次对比，修好和新失败的用例一目了然
+    where: sec
+  "089":
+    en: Run it from the page, told first how many calls it will make
+    zh: 在页面上就能跑，开始前先告诉你调用次数
+    where: sec
+  "090":
+    en: Add agents to your support team.
+    zh: 让 Agent 加入你的支持团队。
+    where: sec
+  "091":
+    en: Try NocoSupport online, or get the source on GitHub and run it yourself. Book a demo and watch the agent take on its first question, with your channels and a few real tickets.
+    zh: 在线体验 NocoSupport，或到 GitHub 获取源码自行部署。预约一次演示，用你们的渠道和几张真实工单，看 Agent 怎么接住第一个问题。
+    where: sec
+  "092":
+    en: NocoBase Apps
+    zh: NocoBase 应用
+    where: phero
+  "093":
+    en: Slack, Teams, Lark, WhatsApp and more
+    zh: Slack、Teams、飞书、企业微信等
+    where: tint
+  "094":
+    en: New tickets, SLA breaches and tickets nobody has claimed are posted to the team’s Slack, Discord or Lark channels.
+    zh: 新工单、SLA 超时、创建后迟迟无人认领的工单，推送到团队在 Slack、Discord 或飞书的群里。
+    where: sec
+    unused: true
+  "095":
+    en: Every action by people and agents on one timeline, timed by the customer’s service and flagged before it runs late.
+    zh: 人和 Agent 的每次操作都在时间线上；按服务计时，快超时时提醒。
+    where: sec
+    unused: true
+  "096":
+    en: What each company bought and when it ends; tickets pick up the matching SLA.
+    zh: 记着每家客户买了哪些服务、何时到期，工单自动套用对应的 SLA。
+    where: sec
+    unused: true
+  "097":
+    en: Assignment, closing after the customer goes quiet, priority by impact. Each rule switches on alone.
+    zh: 自动分配、等客户超时关闭、按影响范围定优先级，每条规则单独开关。
+    where: sec
+    unused: true
+  "098":
+    en: Work for other teams becomes a task or syncs to Jira, GitHub or Linear; refunds and discounts get approved.
+    zh: 建任务或同步到 Jira、GitHub、Linear；退款、折扣走审批。
+    where: sec
+    unused: true
+  "099":
+    en: Public articles form the help center, external docs sync in, and every citation shows its source.
+    zh: 公开文章组成帮助中心，外部文档定期同步，引用时标明出处。
+    where: sec
+    unused: true
+  "100":
+    en: Customer messages are translated for the team; replies go out in the customer’s language.
+    zh: 客户的消息译成团队的语言，回复按客户的语言发出。
+    where: sec
+    unused: true
+  "101":
+    en: New, overdue and unclaimed tickets, posted to Slack, Discord or Lark.
+    zh: 新工单、SLA 超时、无人认领，推送到 Slack、Discord 或飞书群。
+    where: sec
+  "102":
+    en: Volume, response times, SLA attainment and top issues, plus a weekly flag on customers whose tickets spike.
+    zh: 工单量、响应时长、SLA 达成率和热门问题，每周提醒工单突增的客户。
+    where: sec
+    unused: true
+  "103":
+    en: Every action by people and agents on one timeline, with SLA timers.
+    zh: 人和 Agent 的每次操作都在时间线上；按服务计时，快超时时提醒。
+    where: sec
+  "104":
+    en: What each company bought and until when; tickets get the right SLA.
+    zh: 记着每家客户买了哪些服务、何时到期，工单自动套用对应的 SLA。
+    where: sec
+  "105":
+    en: Auto-assign, auto-close, priority by impact; each rule on its own.
+    zh: 自动分配、等客户超时关闭、按影响范围定优先级，每条规则单独开关。
+    where: sec
+  "106":
+    en: Tasks or Jira, GitHub and Linear issues; approvals for refunds and discounts.
+    zh: 建任务或同步到 Jira、GitHub、Linear；退款、折扣走审批。
+    where: sec
+    unused: true
+  "107":
+    en: A public help center, synced external docs, and sources on every citation.
+    zh: 公开文章组成帮助中心，外部文档定期同步，引用时标明出处。
+    where: sec
+  "108":
+    en: Messages translated for the team, replies sent in the customer’s language.
+    zh: 客户的消息译成团队的语言，回复按客户的语言发出。
+    where: sec
+    unused: true
+  "109":
+    en: Volume, response times, SLA and top issues, plus weekly spike alerts.
+    zh: 工单量、响应时长、SLA 达成率和热门问题，每周提醒工单突增的客户。
+    where: sec
+  "110":
+    en: Tasks or issues in Jira, GitHub, Linear; approvals for refunds.
+    zh: 建任务或同步到 Jira、GitHub、Linear；退款、折扣走审批。
+    where: sec
+  "111":
+    en: Messages translated for the team; replies in the customer’s language.
+    zh: 客户的消息译成团队的语言，回复按客户的语言发出。
+    where: sec

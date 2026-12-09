@@ -3,6 +3,8 @@ title: 部署 Studio
 description: 用一条命令在自己的电脑上安装 Studio 试用，或使用 Docker Compose 手动部署供团队使用。
 ---
 
+先按[硬件需求](hardware.md)准备 Studio 和 Runner 所需的 CPU、内存与磁盘。
+
 ## 一键安装
 
 一键安装会在你的电脑上准备：

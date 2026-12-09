@@ -7,6 +7,7 @@ A runtime is the machine where Agents work. An administrator connects one shared
 
 ## Prepare a machine
 
+- Start with 8 CPU cores, 32 GB of RAM, and at least 100 GB of disk per runner. Allow [4 GB of RAM per concurrent session](hardware.md#runner-hardware-and-concurrent-sessions).
 - macOS or Linux; use WSL on Windows.
 - Node.js 24 or later, pnpm 11 (`npm install -g pnpm@11`), and Git.
 - At least one coding tool installed and signed in as the system user running the runtime.

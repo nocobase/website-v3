@@ -29,6 +29,10 @@
     {
       "type": "page",
       "path": "platform/accounts-and-ops"
+    },
+    {
+      "type": "page",
+      "path": "platform/remote-nodes"
     }
   ]
 }

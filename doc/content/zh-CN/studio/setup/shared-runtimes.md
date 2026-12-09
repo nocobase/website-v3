@@ -9,6 +9,7 @@ description: 接入共享运行环境，让已安装并登录的编码工具执�
 
 | 项目 | 要求 |
 | --- | --- |
+| 配置 | 每台 Runner 建议从 8 核 CPU、32 GB 内存、100 GB 以上磁盘起步。按[每个并发会话 4 GB](hardware.md#runner-执行机的起步配置与并发会话数)预留内存。 |
 | 系统 | macOS 或 Linux；Windows 使用 WSL |
 | 基础软件 | Node.js 24 或更高版本、Git。开发 NocoBase 应用还需要 pnpm 11：`npm install -g pnpm@11` |
 | 编码工具 | 安装 Claude Code、Codex 等支持的工具，并使用运行执行机的系统用户完成登录 |

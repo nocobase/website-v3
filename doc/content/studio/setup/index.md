@@ -5,6 +5,8 @@ description: Try Studio on your computer with one command, or deploy it for a te
 
 To try Studio on your own computer, use the one-command install. To deploy Studio for a team, we recommend having a local Coding Agent, such as Claude Code or Codex, install and configure it. If you already have an invitation, go to [Get started](../join/index.md).
 
+Use the [hardware requirements](hardware.md) to size machines for your deployment and expected concurrency.
+
 ## Try Studio with one command
 
 ```bash

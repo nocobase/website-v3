@@ -3,6 +3,8 @@ title: Deploy Studio
 description: Install Studio on your computer with one command to try it, or deploy it manually with Docker Compose for team use.
 ---
 
+Check the [hardware requirements](hardware.md) for Studio and its runners before installing.
+
 ## Install with one command
 
 The one-command install sets up Studio on your own computer:

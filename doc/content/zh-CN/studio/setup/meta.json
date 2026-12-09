@@ -8,6 +8,10 @@
     },
     {
       "type": "page",
+      "path": "hardware"
+    },
+    {
+      "type": "page",
       "path": "install"
     },
     {

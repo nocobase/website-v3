@@ -22,7 +22,7 @@ When several machines report the same tool and model, the Agent list shows one e
 
 ## Adjust tools and concurrency
 
-Open runtime details to change its name, enabled coding tools, and maximum concurrency. Allow for machine resources, project build costs, and model quotas. Start with one slot when connecting a new runtime.
+Open runtime details to change its name, enabled coding tools, and maximum concurrency. Start with one slot when connecting a new runtime. Before increasing concurrency, check the machine’s available RAM against the [recommended RAM per concurrent session](../setup/hardware.md#runner-hardware-and-concurrent-sessions). Also account for project builds and model quotas.
 
 If a tool needs sign-in, sign in on the machine as the system user running the service, then check again. If it is not installed, check both the installation and the background service's PATH.
 

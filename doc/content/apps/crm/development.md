@@ -77,6 +77,17 @@ These directories follow the common structure of a NocoBase 3 application; see [
 
 For everyday changes, check only the affected files, for example `pnpm exec vitest run tests/logic/crm.test.ts`. `pnpm check` runs every check and the build, which suits the time before a release.
 
+## Run the tests on PostgreSQL or MySQL
+
+The tests run on SQLite. To run the database tests on a PostgreSQL or MySQL server, set `NOCOBASE_TEST_DB_DIALECT`:
+
+| Value | Connection read from | Each test runs in |
+| --- | --- | --- |
+| `postgres` | `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE` | A schema of its own |
+| `mysql` | `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_ADMIN_USER`, `MYSQL_ADMIN_PASSWORD` | A database of its own |
+
+For example, `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm.test.ts`.
+
 ## API document and API keys
 
 Every CRM API is declared in the API document, and the tests check this:

@@ -77,6 +77,17 @@ tests/                      ロジックテスト、コンポーネントテス�
 
 日常の変更では、影響を受けるファイルだけをチェックすれば十分です。たとえば `pnpm exec vitest run tests/logic/crm.test.ts` を実行します。`pnpm check` はすべてのチェックとビルドを実行するので、リリース前に使うのに向いています。
 
+## PostgreSQL または MySQL でテストを実行する
+
+テストは SQLite で実行されます。データベースのテストを PostgreSQL または MySQL のサーバーで実行するには、`NOCOBASE_TEST_DB_DIALECT` を設定します。
+
+| 値 | 接続情報の読み取り元 | 各テストの実行先 |
+| --- | --- | --- |
+| `postgres` | `PGHOST`、`PGPORT`、`PGUSER`、`PGPASSWORD`、`PGDATABASE` | それぞれ専用のスキーマ |
+| `mysql` | `MYSQL_HOST`、`MYSQL_PORT`、`MYSQL_ADMIN_USER`、`MYSQL_ADMIN_PASSWORD` | それぞれ専用のデータベース |
+
+たとえば `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm.test.ts` です。
+
 ## API ドキュメントと API キー
 
 CRM のすべての API は API ドキュメントで宣言されており、テストでこれを確認しています。

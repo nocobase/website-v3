@@ -77,6 +77,17 @@ tests/                      逻辑测试、组件测试和浏览器测试
 
 日常改动只需检查受影响的文件，例如 `pnpm exec vitest run tests/logic/crm.test.ts`；`pnpm check` 会跑全部检查和构建，适合发布前使用。
 
+## 在 PostgreSQL 或 MySQL 上运行测试
+
+测试默认在 SQLite 上运行。要在 PostgreSQL 或 MySQL 服务器上运行数据库测试，设置 `NOCOBASE_TEST_DB_DIALECT`：
+
+| 取值 | 连接信息读取自 | 每个测试运行在 |
+| --- | --- | --- |
+| `postgres` | `PGHOST`、`PGPORT`、`PGUSER`、`PGPASSWORD`、`PGDATABASE` | 各自的 schema |
+| `mysql` | `MYSQL_HOST`、`MYSQL_PORT`、`MYSQL_ADMIN_USER`、`MYSQL_ADMIN_PASSWORD` | 各自的数据库 |
+
+例如 `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm.test.ts`。
+
 ## 接口文档与 API 密钥
 
 CRM 的每个接口都在 API 文档中声明，测试会检查这一点：

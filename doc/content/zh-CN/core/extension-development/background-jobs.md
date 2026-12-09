@@ -5,7 +5,7 @@ description: 在插件中声明公告摘要任务，通过应用 Jobs 服务取�
 
 本篇让公告插件异步生成文本摘要，说明 `server/jobs/` 与 Provider、应用 Jobs 服务如何配合。示例只截取前 80 个 Unicode 码点并记录到日志，不使用 AI、不写数据库，也不提供任务管理页面。需要持久业务结果时，将日志回调替换为自己的业务服务。
 
-任务契约与后端机制见[后台任务与执行器](../framework/background/jobs.md)，定时规则见[周期调度](../framework/background/scheduling.md)。插件目录不会自动注册任务，任务后端由应用配置。
+任务契约与后端机制见[后台任务](../framework/background/jobs.md)，定时规则见[定时任务](../framework/background/scheduling.md)。插件目录不会自动注册任务，任务后端由应用配置。
 
 ## 前提与相关文件
 
@@ -136,7 +136,7 @@ export type { AnnouncementSummaryJobs } from './jobs/provider.js';
 
 `jobs` 配置由宿主决定。默认 memory 适合单进程开发，正常关闭时的状态保存不能保证进程崩溃恢复；多进程部署需要共享后端并在每个消费进程注册同名任务实现。不要让插件为了自己的任务替换应用全局配置。
 
-重试不会自动让外部副作用幂等。本例重复写日志可以接受，正式摘要保存应使用业务 ID、版本或唯一约束控制重复结果。数据库提交和任务投递也不是同一个事务，可靠投递方案见[后台任务与定时执行](../developing-apps/background-tasks.md)。周期触发属于可选扩展，按[周期调度](../framework/background/scheduling.md)接入，无需在本篇再配置一个定时器。
+重试不会自动让外部副作用幂等。本例重复写日志可以接受，正式摘要保存应使用业务 ID、版本或唯一约束控制重复结果。数据库提交和任务投递也不是同一个事务，可靠投递方案见[后台任务与定时执行](../developing-apps/background-tasks.md)。周期触发属于可选扩展，按[定时任务](../framework/background/scheduling.md)接入，无需在本篇再配置一个定时器。
 
 任务代码随 Server 构建进入插件产物。升级时保留仍有排队任务使用的 `jobName` 和执行器 scope，并明确旧载荷的兼容方式。它们不能只因文件或包的显示名称变化就随意更名。
 

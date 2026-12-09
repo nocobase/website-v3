@@ -27,8 +27,9 @@ title: 框架概览
 | `@nocobase/db` | 连接、数据模型、查询、事务与结构演进 | [数据库](database/overview.md) |
 | `@nocobase/caching` | 命名空间缓存、计数器与布隆过滤器 | [缓存](support/caching.md) |
 | `@nocobase/drive` | 文件读写与存储驱动 | [文件存储与驱动](file-storage.md) |
-| `@nocobase/jobs` | 后台任务执行与周期调度 | [后台任务](background/jobs.md)、[周期调度](background/scheduling.md) |
-| `@nocobase/queue` | 消息生产、消费与投递控制 | [消息队列](background/queues.md) |
+| `@nocobase/jobs` | 后台任务执行与周期调度 | [后台任务](background/jobs.md)、[定时任务](background/scheduling.md) |
+| `@nocobase/queue` | 任务排队、延迟、优先级与限流 | [任务队列](background/task-queues.md) |
+| `@nocobase/message-broker` | 事务后发布事件、多订阅消费与外部系统消息 | [消息队列](background/queues.md) |
 | `@nocobase/realtime` | 实时主题、发布与订阅 | [实时通信](realtime/topics.md) |
 | `@nocobase/logging` | 结构化日志、输出与轮换 | [日志](support/logging.md) |
 | `@nocobase/snowflake` | 基于时间、Worker 和序列的 ID 生成 | [ID 生成](support/ids.md) |

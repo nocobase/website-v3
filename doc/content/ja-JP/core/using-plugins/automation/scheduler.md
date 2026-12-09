@@ -90,7 +90,7 @@ CLI を登録していれば、`pnpm nocobase scheduler sync` で宣言を同期
 
 短いテスト用の間隔で、タイムゾーン、次の実行、起動の記録、業務の結果をテストしてから、無効化を検証します。非同期の対象は、完了の通知が失われても、確認によって復旧できるべきです。
 
-終了時は、Scheduler の `drain()` が落ち着くまで依存関係を保ってください。外部の作業や人による作業がすべて終わるのを待つわけではありません。関連：[バックグラウンドジョブ](../../framework/background/jobs.md)、[スケジュール](../../framework/background/scheduling.md)、[プラグインを管理する](../../developing-apps/manage-plugins.md)。
+終了時は、Scheduler の `drain()` が落ち着くまで依存関係を保ってください。外部の作業や人による作業がすべて終わるのを待つわけではありません。関連：[バックグラウンドジョブ](../../framework/background/jobs.md)、[定期ジョブ](../../framework/background/scheduling.md)、[プラグインを管理する](../../developing-apps/manage-plugins.md)。
 
 これらはあなたの組み込みの検収の要件であり、実機での検証が完了したことを示すものではありません。実際の変更、実行したチェック、未検証の項目をエージェントに報告させてください。プロジェクトのガイダンス、スキル、共通のチェックについては [アプリの開発を続ける](../../../getting-started/develop-your-first-app.md#改善して開発を続ける) と [テスト](../../developing-apps/testing-and-acceptance.md) を参照してください。
 

@@ -16,7 +16,7 @@ description: バックグラウンドジョブを定義して投入し、スケ�
 | アプリのコードで、定期的な片付け、集計、同期を宣言する | `ScheduleExecutor` |
 | 管理者がルールを有効にし、実行記録を確認する必要がある | [定期タスクプラグイン](../using-plugins/automation/scheduler.md) |
 
-アプリの既存のサービスは、`@nocobase/app-server/jobs` の `jobExecutorServiceToken` で解決します。通常のジョブとスケジュールは `jobs` の設定を使います。遅延投入や優先度などのメッセージングの機能については [キュー](../framework/background/queues.md) を参照してください。キューは別の設定を使います。
+アプリの既存のサービスは、`@nocobase/app-server/jobs` の `jobExecutorServiceToken` で解決します。通常のジョブとスケジュールは `jobs` の設定を使います。遅延投入や優先度などのメッセージングの機能については [タスクキュー](../framework/background/task-queues.md) を参照してください。キューは別の設定を使います。
 
 ## バックグラウンドジョブを定義して投入する
 

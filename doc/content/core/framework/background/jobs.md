@@ -1,5 +1,5 @@
 ---
-title: Background jobs and executors
+title: Background jobs
 ---
 
 Use `@nocobase/jobs` for work that should outlive an HTTP request. Resolve `jobExecutorServiceToken` from `@nocobase/app-server/jobs` to obtain executors scoped to a plugin or business area.
@@ -65,7 +65,7 @@ Memory suits development; use Redis for distributed consumers. Memory cannot gua
 
 Retries can repeat business operations, so make external calls and database writes idempotent. `reportProgress()` reports progress rather than authoritative business completion; local events are not durable task history. Observe the abort `signal` and finish cleanup before dependent resources close.
 
-See [Scheduling](scheduling.md) for recurring work and [Queues](queues.md) for channels and lower-level producer/consumer control.
+See [Scheduled jobs](scheduling.md) for recurring work and [Task queues](task-queues.md) for channels and lower-level producer/consumer control.
 
 ## Interfaces and implementation
 

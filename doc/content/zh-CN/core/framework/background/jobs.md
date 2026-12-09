@@ -65,7 +65,7 @@ export async function startOrderJobs(container: ServiceResolver) {
 
 重试可能再次执行业务操作，外部请求和数据库写入需要幂等设计。`reportProgress()` 报告进度，不能作为业务完成的唯一依据；本地事件也不是持久任务历史。执行时检查 `signal` 并配合停止，避免关闭服务时继续使用已经释放的资源。
 
-周期任务见[定时任务](scheduling.md)，需要消息通道和更细的生产消费控制时见[任务队列](task-queues.md)。
+周期任务见[定时任务](scheduling.md)，需要消息通道和更细的生产消费控制时见[任务队列](task-queues.md)。CPU 密集的计算会阻塞主线程，可以放到 [Worker 线程](workers.md)中运行。
 
 ## 接口与实现
 

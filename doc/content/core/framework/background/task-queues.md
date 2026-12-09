@@ -49,7 +49,7 @@ Queue adapters are named `inMemory` and `redis`, unlike the jobs adapter named `
 
 Memory suits local development. Saving state during clean shutdown does not guarantee recovery after abrupt exit. Redis needs appropriate persistence and resource limits. Batch inputs are checked before submission, but network or server failures can still leave a partially submitted batch.
 
-Observe cancellation signals. Do not await self-unregistration from a handler, which can wait on its own completion. Persist authoritative business outcomes so repeated delivery and recovery are safe.
+Observe cancellation signals. Do not await self-unregistration from a handler, which can wait on its own completion. CPU-heavy handlers can run in [Worker threads](workers.md). Persist authoritative business outcomes so repeated delivery and recovery are safe.
 
 ## Interfaces and implementation
 

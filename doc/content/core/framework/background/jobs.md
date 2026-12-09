@@ -65,7 +65,7 @@ Memory suits development; use Redis for distributed consumers. Memory cannot gua
 
 Retries can repeat business operations, so make external calls and database writes idempotent. `reportProgress()` reports progress rather than authoritative business completion; local events are not durable task history. Observe the abort `signal` and finish cleanup before dependent resources close.
 
-See [Scheduled jobs](scheduling.md) for recurring work and [Task queues](task-queues.md) for channels and lower-level producer/consumer control.
+See [Scheduled jobs](scheduling.md) for recurring work and [Task queues](task-queues.md) for channels and lower-level producer/consumer control. CPU-heavy computation blocks the main thread; run it in [Worker threads](workers.md) instead.
 
 ## Interfaces and implementation
 

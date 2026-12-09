@@ -27,8 +27,9 @@ title: フレームワークの概要
 | `@nocobase/db` | 接続、モデル、照会、トランザクション、スキーマの進化 | [データベース](database/overview.md) |
 | `@nocobase/caching` | 名前空間付きのキャッシュ、カウンター、ブルームフィルター | [キャッシュ](support/caching.md) |
 | `@nocobase/drive` | ファイルの操作とストレージのドライバー | [ファイルストレージとドライバー](file-storage.md) |
-| `@nocobase/jobs` | バックグラウンドでの実行と定期的なスケジュール | [バックグラウンドジョブ](background/jobs.md)、[スケジュール](background/scheduling.md) |
-| `@nocobase/queue` | メッセージの生成、消費、配信の制御 | [メッセージキュー](background/queues.md) |
+| `@nocobase/jobs` | バックグラウンドでの実行と定期的なスケジュール | [バックグラウンドジョブ](background/jobs.md)、[定期ジョブ](background/scheduling.md) |
+| `@nocobase/queue` | ジョブのキューイング、遅延、優先度、レート制限 | [タスクキュー](background/task-queues.md) |
+| `@nocobase/message-broker` | コミット後のイベント公開、独立した購読、外部システムとのメッセージ | [メッセージキュー](background/queues.md) |
 | `@nocobase/realtime` | リアルタイムのトピック、公開、購読 | [リアルタイム通信](realtime/topics.md) |
 | `@nocobase/logging` | 構造化ログ、出力先、ローテーション | [ログ](support/logging.md) |
 | `@nocobase/snowflake` | 時刻、ワーカー、シーケンスに基づく ID | [ID の生成](support/ids.md) |

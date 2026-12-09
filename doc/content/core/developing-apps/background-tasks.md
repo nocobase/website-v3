@@ -16,7 +16,7 @@ The [order report example](https://github.com/nocobase/docs-examples-v3/tree/3cf
 | Application code declares recurring cleanup, summaries or synchronization | `ScheduleExecutor` |
 | Administrators need to enable rules and inspect execution records | [Scheduled tasks plugin](../using-plugins/automation/scheduler.md) |
 
-Resolve the application's existing service through `jobExecutorServiceToken` from `@nocobase/app-server/jobs`. Ordinary jobs and schedules use the `jobs` configuration. For messaging capabilities such as delayed submission or priorities, see [Queues](../framework/background/queues.md), which use separate configuration.
+Resolve the application's existing service through `jobExecutorServiceToken` from `@nocobase/app-server/jobs`. Ordinary jobs and schedules use the `jobs` configuration. For messaging capabilities such as delayed submission or priorities, see [Task queues](../framework/background/task-queues.md), which use separate configuration.
 
 When processing advances a record through stages involving human actions, external results and waiting deadlines, see [Workflow](business-workflows.md). It reuses application job executors while maintaining transition rules and processing history.
 

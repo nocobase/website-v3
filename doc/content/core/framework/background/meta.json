@@ -1,5 +1,5 @@
 {
-  "title": "Background jobs and scheduling",
+  "title": "Background processing",
   "pages": [
     {
       "type": "page",
@@ -8,6 +8,10 @@
     {
       "type": "page",
       "path": "scheduling"
+    },
+    {
+      "type": "page",
+      "path": "task-queues"
     }
   ]
 }

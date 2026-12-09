@@ -89,7 +89,7 @@ scheduler.defineSchedule({
 
 用短周期测试任务检查时区、下一次执行时间、触发记录和业务结果；再验证停用后不再产生新的计划执行。异步目标需验证丢失完成回调后仍可通过状态检查恢复。
 
-应用关闭时，依赖服务应保持到 Scheduler 的 `drain()` 完成；它不等待所有外部业务或人工任务结束。相关文档：[后台任务](../../framework/background/jobs.md)、[定时调度](../../framework/background/scheduling.md)、[管理插件](../../developing-apps/manage-plugins.md)。
+应用关闭时，依赖服务应保持到 Scheduler 的 `drain()` 完成；它不等待所有外部业务或人工任务结束。相关文档：[后台任务](../../framework/background/jobs.md)、[定时任务](../../framework/background/scheduling.md)、[管理插件](../../developing-apps/manage-plugins.md)。
 
 上述检查是接入后的验收要求，不表示本文已完成运行验证。让 Agent 报告实际改动、执行过的检查和未验证项；项目指引、Skills 与通用检查流程见[持续开发应用](../../../getting-started/develop-your-first-app.md#调整功能并继续迭代)和[测试](../../developing-apps/testing-and-acceptance.md)。
 

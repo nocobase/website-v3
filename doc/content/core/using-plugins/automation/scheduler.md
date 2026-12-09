@@ -90,7 +90,7 @@ With CLI registered, `pnpm nocobase scheduler sync` synchronizes declarations. U
 
 Test timezone, next execution, occurrences and business results with a short test interval, then verify disabling. Async targets should recover through inspection if completion notification is lost.
 
-Keep dependencies alive until Scheduler `drain()` settles during shutdown. It does not wait for all external or human work. Related: [Background jobs](../../framework/background/jobs.md), [Scheduling](../../framework/background/scheduling.md), [Manage plugins](../../developing-apps/manage-plugins.md).
+Keep dependencies alive until Scheduler `drain()` settles during shutdown. It does not wait for all external or human work. Related: [Background jobs](../../framework/background/jobs.md), [Scheduled jobs](../../framework/background/scheduling.md), [Manage plugins](../../developing-apps/manage-plugins.md).
 
 These are acceptance requirements for your integration, not claims of completed live verification. Ask the Agent to report actual changes, executed checks and unverified items. See [Continue developing your app](../../../getting-started/develop-your-first-app.md#refine-and-continue-developing) and [Testing](../../developing-apps/testing-and-acceptance.md) for project guidance, Skills and shared checks.
 

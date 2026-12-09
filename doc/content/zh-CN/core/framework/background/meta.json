@@ -1,5 +1,5 @@
 {
-  "title": "后台任务与调度",
+  "title": "后台处理",
   "pages": [
     {
       "type": "page",
@@ -8,6 +8,10 @@
     {
       "type": "page",
       "path": "scheduling"
+    },
+    {
+      "type": "page",
+      "path": "task-queues"
     }
   ]
 }

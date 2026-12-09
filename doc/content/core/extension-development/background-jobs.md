@@ -5,7 +5,7 @@ description: Define a plugin announcement-summary job, obtain an executor from t
 
 This article generates announcement summaries asynchronously, connecting `server/jobs/`, a Provider and the App's Jobs service. The example takes the first 80 Unicode code points and logs them. It uses no AI or database and provides no task-management page. Replace the logging callback with a business service when durable results are needed.
 
-Shared contracts and backends are covered in [Background jobs and executors](../framework/background/jobs.md), and periodic rules in [Scheduling](../framework/background/scheduling.md). A plugin directory does not register jobs automatically; the App chooses the backend.
+Shared contracts and backends are covered in [Background jobs](../framework/background/jobs.md), and periodic rules in [Scheduled jobs](../framework/background/scheduling.md). A plugin directory does not register jobs automatically; the App chooses the backend.
 
 ## Prerequisites and files
 
@@ -137,7 +137,7 @@ A receipt means backend acceptance, not summary completion. HTTP may return a re
 
 The host owns `jobs` configuration. Default memory execution suits single-process development; orderly-shutdown persistence does not guarantee crash recovery. Multi-process deployments need a shared backend and the same job implementation registered in every consumer. A plugin should not replace global application configuration for its own task.
 
-Retries do not make external effects idempotent. Repeated logs are acceptable here; durable summaries need business IDs, versions or uniqueness constraints to prevent duplicate results. Database commit and enqueue are not one transaction. See [Background jobs and scheduled execution](../developing-apps/background-tasks.md) for reliable delivery considerations. Periodic triggering is optional; use [Scheduling](../framework/background/scheduling.md) instead of adding another timer in this tutorial.
+Retries do not make external effects idempotent. Repeated logs are acceptable here; durable summaries need business IDs, versions or uniqueness constraints to prevent duplicate results. Database commit and enqueue are not one transaction. See [Background jobs and scheduled execution](../developing-apps/background-tasks.md) for reliable delivery considerations. Periodic triggering is optional; use [Scheduled jobs](../framework/background/scheduling.md) instead of adding another timer in this tutorial.
 
 Job code enters the plugin artifact with the Server build. Preserve `jobName` and executor scope while queued work still depends on them, and define compatibility for older payloads. Do not rename these identities merely because a file or display name changes.
 

@@ -27,8 +27,8 @@ Menu topics follow functionality. Each explains the package mechanism and host i
 | `@nocobase/db` | Connections, models, queries, transactions and schema evolution | [Database](database/overview.md) |
 | `@nocobase/caching` | Namespaced caches, counters and Bloom filters | [Caching](support/caching.md) |
 | `@nocobase/drive` | File operations and storage drivers | [File storage and drivers](file-storage.md) |
-| `@nocobase/jobs` | Background execution and recurring schedules | [Background jobs](background/jobs.md), [Scheduled jobs](background/scheduling.md) |
-| `@nocobase/queue` | Job queuing, delays, priorities and rate limits | [Task queues](background/task-queues.md) |
+| `@nocobase/jobs` | Background execution and recurring schedules | [Background jobs](background/jobs.md), [Scheduled jobs](background/scheduling.md), [Worker threads](background/workers.md) |
+| `@nocobase/queue` | Job queuing, delays, priorities and rate limits | [Task queues](background/task-queues.md), [Worker threads](background/workers.md) |
 | `@nocobase/message-broker` | Events published after commit, independent subscriptions and messages with external systems | [Message queues](background/queues.md) |
 | `@nocobase/realtime` | Realtime topics, publication and subscriptions | [Realtime communication](realtime/topics.md) |
 | `@nocobase/logging` | Structured logs, outputs and rotation | [Logging](support/logging.md) |

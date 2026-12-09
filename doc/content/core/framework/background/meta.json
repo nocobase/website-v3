@@ -12,6 +12,10 @@
     {
       "type": "page",
       "path": "task-queues"
+    },
+    {
+      "type": "page",
+      "path": "workers"
     }
   ]
 }

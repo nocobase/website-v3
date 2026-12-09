@@ -1,0 +1,129 @@
+notes: |-
+  Tiếng Việt（bạn）
+  术语：platform = nền tảng；foundation = nền móng（与 nền tảng 区分）；building blocks = khối chức năng；governance = quản trị；
+  agent = agent；agent team = đội agent；coding agent = coding agent；business logic = logic nghiệp vụ；
+  business systems = hệ thống nghiệp vụ；open source = mã nguồn mở；self-hosted = tự triển khai；at a glance = rõ ràng trong nháy mắt
+  本页术语：ticket = ticket；SLA = SLA；support team = đội hỗ trợ；reply = phản hồi / trả lời；source = nguồn；citation = trích dẫn；
+  help center = trung tâm trợ giúp；knowledge base = kho tri thức；knowledge gap = khoảng trống tri thức；article = bài viết；
+  triage = phân loại；draft = bản nháp / soạn；hand over to a person = chuyển cho đội của bạn / chuyển cho người thật；
+  customer portal = cổng khách hàng；eval / evaluation = đánh giá；eval set = bộ đánh giá；case = trường hợp；
+  ticket push = Ticket push；task = tác vụ；approval = phê duyệt；skill = kỹ năng；timeline = dòng thời gian；
+  owner = người phụ trách；model = model；Try It Online = Dùng thử trực tuyến；Book a Demo = Đặt lịch demo
+  界面名称照英文界面原样（见 ui-terms.md）：Automatic replies、Off、On trial、Send directly、Mark as wrong、Help center、Internal、
+  External documents、Knowledge gaps、Write a new article、Mark resolved、Ticket push、Insights、Evaluations、Customer portal。
+  一般性描述照常翻译（如正文里的 trung tâm trợ giúp、cổng khách hàng）
+title: NocoSupport — Hệ thống ticket hỗ trợ khách hàng cho cả con người và agent
+description: NocoSupport là phần mềm hỗ trợ khách hàng B2B mã nguồn mở xây dựng trên NocoBase. Mọi tin nhắn từ email, ứng dụng chat và cổng khách hàng đều được agent phân loại, tìm hiểu và soạn phản hồi trước; câu trả lời có nguồn được gửi ngay, việc cần quyết định được chuyển cho đội của bạn.
+strings:
+  "000": Hỗ trợ khách hàng
+  "001": Hệ thống ticket hỗ trợ <span class="m">cho cả con người và agent.</span>
+  "002": Mọi tin nhắn từ email, ứng dụng chat và cổng khách hàng đều được agent phân loại, tìm hiểu và soạn phản hồi trước. Câu trả lời có nguồn được gửi ngay; việc cần quyết định được chuyển cho đội của bạn.
+  "003": Dùng thử trực tuyến
+  "004": Đặt lịch demo
+  "005": Giấy phép
+  "006": Mã nguồn mở
+  "007": Xây dựng trên
+  "008": Phiên bản
+  "009": Kênh tiếp nhận ticket
+  "010": Email · chat · portal · biểu mẫu · API
+  "011": Nền tảng tác vụ
+  "012": Model AI
+  "013": Tùy bạn chọn
+  "014": Dùng thử NocoSupport trực tuyến
+  "015": Bạn đã được đăng nhập bằng tài khoản demo. Toàn bộ dữ liệu đều là giả lập, cứ thoải mái thử mọi thứ.
+  "016": Mở toàn trang trong tab mới
+  "017": "Khách hỏi ở đâu, "
+  "018": câu trả lời về đúng nơi đó.
+  "019": "Dù khách hàng liên hệ qua kênh nào, câu hỏi đều về chung một danh sách ticket, được phân loại và tính SLA theo cùng một bộ quy tắc. Bạn viết phản hồi ngay trên ticket, và phản hồi đi về đúng đường khách đã đến: hỏi qua chat thì trả lời trong chat, gửi email thì trả lời trong luồng email đó."
+  "020": Cuộc trò chuyện với khách hàng
+  "021": Slack, Teams, Lark, WhatsApp và nhiều nền tảng khác
+  "022": Email
+  "023": Email đến thành ticket, thư trả lời nằm trong cùng luồng
+  "024": Cổng khách hàng
+  "025": Khách hàng đăng nhập để gửi, theo dõi và trả lời
+  "026": Biểu mẫu web
+  "027": Đặt trên website của bạn, không cần tài khoản
+  "028": Sản phẩm hoặc hệ thống của bạn tạo ticket trực tiếp
+  "029": Ticket · Tất cả kênh
+  "030": "#128 Cảm biến đo cao hơn thực tế"
+  "031": "#127 Đổi tên trên hóa đơn"
+  "032": "#126 Gói dịch vụ theo năm"
+  "033": Biểu mẫu
+  "034": "#125 Tài liệu đào tạo"
+  "035": Portal
+  "036": "#124 Cảnh báo thiết bị mất kết nối"
+  "037": Tìm hiểu &amp; soạn thảo
+  "038": "Trước khi ai đó trả lời, "
+  "039": agent đã tìm hiểu rõ chuyện gì đang xảy ra.
+  "040": Ngay khi ticket đến, agent tra cứu các ticket trước đây, trung tâm trợ giúp, tài liệu bên ngoài và các tác vụ liên quan, rồi ghi lại những gì tìm thấy cùng nguồn. Phản hồi soạn sẵn cũng trích dẫn nguồn.
+  "041": Mỗi phát hiện đều kèm nguồn, chỗ nào không tìm thấy gì cũng ghi rõ
+  "042": Mỗi ticket đều có tóm tắt và bước tiếp theo, không ai phải đọc lại từ đầu
+  "043": "Bản nháp viết bằng ngôn ngữ của khách hàng: gửi, sửa hoặc trả lại"
+  "044": Phản hồi không nhắc đến ghi chú nội bộ, khách hàng khác hay hệ thống nội bộ
+  "045": Cùng một vấn đề
+  "046": "Một vấn đề, một tác vụ. "
+  "047": Khách hàng nào đã hỏi cũng nhận được phản hồi.
+  "048": Ba khách hàng báo cùng một vấn đề qua các kênh khác nhau. Agent nhận ra đó là một vấn đề và gom các ticket lại; đội của bạn chỉ tạo một tác vụ liên kết với tất cả. Khi tác vụ hoàn tất, người phụ trách từng ticket được thông báo và trả lời khách hàng của mình.
+  "049": Trả lời trực tiếp
+  "050": "Xem số liệu trước, "
+  "051": rồi mới để agent tự trả lời khách hàng.
+  "052": Phản hồi bắt đầu ở chế độ On trial và chỉ được gửi khi đội của bạn xác nhận. Chế độ Send directly chỉ mở khi đủ nhiều phản hồi được gửi đi nguyên văn.
+  "053": Chỉ câu trả lời có nguồn, câu xã giao và câu hỏi xin thêm thông tin từ khách hàng mới được gửi thẳng
+  "054": Khách yêu cầu gặp người thật, việc liên quan đến tiền hay hợp đồng, hoặc kho tri thức không có câu trả lời thì chuyển cho đội của bạn, kèm lý do
+  "055": Phản hồi bị đánh dấu Mark as wrong kéo tỷ lệ xuống; khi dưới ngưỡng, hệ thống tự chuyển về On trial
+  "056": Khi người trong đội đã trả lời trên một ticket, agent ngừng trả lời ticket đó
+  "057": Câu hỏi lúc nửa đêm hay cuối tuần, nếu có nguồn, được trả lời ngay mà không phải chờ đến thứ Hai
+  "058": Kho tri thức
+  "059": "Viết câu trả lời một lần. "
+  "060": Agent và khách hàng đều dùng được.
+  "061": Bài viết công khai giúp khách hàng tự tìm câu trả lời, bài viết nội bộ chỉ dành cho đội của bạn, còn trang tài liệu của bạn được đồng bộ vào theo lịch. Câu hỏi chưa ai trả lời được trở thành lỗ hổng kiến thức, và agent đề xuất nên bổ sung câu trả lời ở đâu, viết gì.
+  "062": Tính năng
+  "063": "Mọi thứ đội hỗ trợ cần, "
+  "064": trong một ứng dụng.
+  "065": Ticket &amp; SLA
+  "066": Tin nhắn, ghi chú và mọi thao tác của người lẫn agent nằm trên cùng một dòng thời gian. Thời gian phản hồi và giải quyết được tính theo dịch vụ khách hàng đã mua, có cảnh báo trước khi hết hạn.
+  "067": Công ty &amp; dịch vụ
+  "068": Khách hàng được quản lý theo công ty và liên hệ, kèm các dịch vụ mỗi bên đã mua và ngày hết hạn. Ticket tự động áp dụng SLA tương ứng.
+  "069": Quy tắc phân công &amp; quy trình
+  "070": Ticket mới được phân công theo quy tắc của bạn, ticket chờ khách quá lâu sẽ được nhắc rồi đóng, còn mức độ ảnh hưởng quyết định độ ưu tiên. Mỗi quy tắc bật tắt riêng.
+  "071": Tác vụ &amp; phê duyệt nghiệp vụ
+  "072": Việc cần đội kỹ thuật, sửa chữa hay vận chuyển xử lý sẽ thành tác vụ hoặc được đồng bộ sang Jira, GitHub hay Linear. Hoàn tiền và chiết khấu đi qua phê duyệt nghiệp vụ.
+  "073": Kho tri thức &amp; trung tâm trợ giúp
+  "074": Bài viết công khai tạo nên trung tâm trợ giúp, bài viết nội bộ chỉ dành cho đội. Tài liệu bên ngoài được đồng bộ theo lịch, và mọi trích dẫn đều ghi rõ nguồn.
+  "075": Dịch thuật
+  "076": Nhận diện ngôn ngữ của khách hàng và dịch tin nhắn sang ngôn ngữ của đội. Bản nháp được viết bằng ngôn ngữ của khách hàng, và phản hồi có thể được dịch trước khi gửi.
+  "077": Ticket push
+  "078": Ticket mới, ticket vi phạm SLA và ticket chưa ai nhận được đăng vào kênh Slack, Discord hoặc Lark của đội.
+  "079": Insights
+  "080": Báo cáo về số lượng ticket, thời gian phản hồi và tỷ lệ đạt SLA. Mục vấn đề nổi bật chỉ ra những vấn đề đứng sau nhiều ticket; bản tổng hợp hằng tuần cảnh báo khách hàng có số ticket tăng đột biến.
+  "081": Đánh giá
+  "082": "Trước khi đổi model hay sửa kỹ năng, "
+  "083": hãy chạy đánh giá.
+  "084": Mỗi kỹ năng của agent đều có bộ đánh giá riêng. Sau khi đổi model hoặc cập nhật kỹ năng, chỉ cần chạy lại là biết kết quả tốt hơn hay kém đi.
+  "085": Phân loại, soạn nháp, trả lời và dịch thuật đều có bộ trường hợp riêng
+  "086": "Kiểm tra điều quan trọng: không bịa trích dẫn, không lộ thông tin nội bộ"
+  "087": Mỗi trường hợp chạy nhiều lượt và chỉ đạt khi mọi lượt đều đạt
+  "088": Mỗi lần chạy được so sánh với lần trước, từng trường hợp một
+  "089": Chạy ngay trên trang, được báo trước số lượt gọi model
+  "090": Thêm agent vào đội hỗ trợ của bạn.
+  "091": Dùng thử NocoSupport trực tuyến, hoặc lấy mã nguồn trên GitHub và tự triển khai. Đặt lịch demo để xem agent xử lý câu hỏi đầu tiên, với chính các kênh của bạn và vài ticket thật.
+  "092": Ứng dụng NocoBase
+  "093": Slack, Teams, Lark, WhatsApp và nhiều nền tảng khác
+  "095": Mọi thao tác của người và Agent trên một dòng thời gian, tính giờ theo dịch vụ của khách và báo trước khi trễ hạn.
+  "096": Mỗi công ty đã mua dịch vụ gì và hết hạn khi nào; ticket tự áp SLA tương ứng.
+  "097": Phân công, đóng khi khách không phản hồi, ưu tiên theo mức ảnh hưởng. Mỗi quy tắc bật tắt riêng.
+  "098": Việc của các đội khác thành nhiệm vụ hoặc đồng bộ sang Jira, GitHub, Linear; hoàn tiền và giảm giá qua phê duyệt.
+  "099": Bài viết công khai tạo thành trung tâm trợ giúp, tài liệu bên ngoài được đồng bộ, mỗi trích dẫn ghi rõ nguồn.
+  "100": Tin nhắn của khách được dịch cho đội; câu trả lời gửi đi bằng ngôn ngữ của khách.
+  "101": Ticket mới, quá hạn và chưa ai nhận, gửi lên Slack, Discord hoặc Lark.
+  "102": Khối lượng, thời gian phản hồi, tỷ lệ đạt SLA và vấn đề nổi bật, cùng cảnh báo hằng tuần về khách có ticket tăng vọt.
+  "103": Mọi thao tác của người và Agent trên một dòng thời gian, có đồng hồ SLA.
+  "104": Mỗi công ty mua gì và đến khi nào; ticket tự nhận đúng SLA.
+  "105": Tự phân công, tự đóng, ưu tiên theo ảnh hưởng; mỗi quy tắc bật riêng.
+  "106": Nhiệm vụ hoặc issue trên Jira, GitHub, Linear; phê duyệt hoàn tiền và giảm giá.
+  "107": Trung tâm trợ giúp công khai, tài liệu ngoài được đồng bộ, trích dẫn có nguồn.
+  "108": Tin nhắn được dịch cho đội, câu trả lời theo ngôn ngữ của khách.
+  "109": Khối lượng, thời gian phản hồi, SLA và vấn đề nổi bật, kèm cảnh báo tăng vọt hằng tuần.
+  "110": Nhiệm vụ hoặc issue trên Jira, GitHub, Linear; phê duyệt hoàn tiền và giảm giá.
+  "111": Tin nhắn được dịch cho đội, câu trả lời theo ngôn ngữ của khách.
+  "112": Dùng thử NocoSupport trực tuyến, hoặc lấy mã nguồn trên GitHub và tự triển khai.

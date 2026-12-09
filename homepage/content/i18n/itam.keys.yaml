@@ -261,3 +261,7 @@ items:
     zh: 按 Agent 指定模型并监控用量。需要改字段、流程或报表？在 Studio 里让 Coding Agent 直接改源码。随专业版提供，私有部署，代码归你。
     where: sec
     unused: true
+  "063":
+    en: NocoBase Apps
+    zh: NocoBase 应用
+    where: phero

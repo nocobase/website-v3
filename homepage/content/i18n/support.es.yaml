@@ -1,0 +1,127 @@
+notes: |-
+  Español（中性拉美/西班牙通用，tú）
+  术语：foundation = base；agent = agente；agent team = equipo de agentes；skill = skill（阴性，las skills）；approval = aprobación；
+  self-hosted = autoalojado；open source = código abierto；make the call = decidir；Try It Online = Probar en línea；Book a Demo = Solicitar demo
+  NocoSupport 用语：ticket = ticket；SLA = SLA（复数不变）；help center = Help center（界面名，正文也照写）；knowledge base = base de conocimiento；
+  knowledge gap = brecha de conocimiento；triage = clasificar / clasificación；draft = borrador / redactar；
+  hand over to a person = pasar a tu equipo / hablar con una persona；customer portal = portal de clientes（作为渠道卡片标题时写界面名 Customer portal）；
+  eval / evaluation = evaluación，eval set = conjunto de evaluación；ticket push = Ticket push（功能名）；on trial = modo de prueba；
+  direct sending = envío directo；your team（人工客服）= tu equipo；timeline = cronología；workflow = flujo de trabajo
+  界面名称照英文界面原样写（西语读者看到的是英文界面）：Automatic replies、Off / On trial / Send directly、Mark as wrong、Help center、Internal、
+  External documents、Knowledge gap(s)、Write a new article、Mark resolved、Ticket push、Insights、Top issues、Evaluations、Customer portal；
+  上面的用语只用于一般描述
+title: NocoSupport — El sistema de tickets de soporte para personas y agentes
+description: "NocoSupport es soporte al cliente B2B de código abierto sobre NocoBase. Cada mensaje que llega por correo, apps de chat o el portal de clientes pasa primero por un agente, que lo clasifica, lo investiga y redacta la respuesta: lo que tiene una fuente se responde directamente, y lo que requiere una decisión pasa a tu equipo."
+strings:
+  "000": Soporte al cliente
+  "001": El sistema de tickets <span class="m">para personas y agentes.</span>
+  "002": Cada mensaje que llega por correo, apps de chat o el portal de clientes pasa primero por un agente, que lo clasifica, lo investiga y redacta la respuesta. Lo que tiene una fuente se responde directamente; lo que requiere una decisión pasa a tu equipo.
+  "003": Probar en línea
+  "004": Solicitar demo
+  "005": Licencia
+  "006": Código abierto
+  "007": Basado en
+  "008": Versión
+  "009": Canales de tickets
+  "010": Correo · apps de chat · portal · formulario · API
+  "011": Plataformas de tareas
+  "012": Modelos de IA
+  "013": Tú eliges
+  "014": Prueba NocoSupport en línea
+  "015": Ya iniciaste sesión con una cuenta de demostración. Todos los datos son ficticios, así que prueba lo que quieras.
+  "016": Abrir completo en una pestaña nueva
+  "017": "El cliente pregunta donde quiere. "
+  "018": Y ahí recibe la respuesta.
+  "019": "Escriban por donde escriban, las preguntas de tus clientes llegan a una sola lista de tickets, donde se clasifican y se miden por SLA con las mismas reglas. Escribes la respuesta en el ticket y vuelve por donde llegó el cliente: al chat si fue un chat, al hilo si fue un correo."
+  "020": Chats de clientes
+  "021": Slack, Teams, Lark, WhatsApp y más
+  "022": Correo
+  "023": Cada correo abre un ticket y las respuestas siguen en el hilo
+  "024": Portal de clientes
+  "025": Los clientes inician sesión para enviar, seguir y responder
+  "026": Formulario web
+  "027": En tu sitio web, sin necesidad de cuenta
+  "028": Tu producto o tus sistemas crean tickets directamente
+  "029": Tickets · Todos los canales
+  "030": "#128 Lectura alta del sensor"
+  "031": "#127 Cambiar el nombre en la factura"
+  "032": "#126 Planes de servicio anuales"
+  "033": Formulario
+  "034": "#125 Material de capacitación"
+  "035": Portal
+  "036": "#124 Alerta de dispositivo sin conexión"
+  "037": Investigación y borrador
+  "038": "Antes de que nadie responda, "
+  "039": el agente averigua qué está pasando.
+  "040": En cuanto entra un ticket, el agente revisa tickets anteriores, el centro de ayuda, la documentación externa y las tareas relacionadas, y anota qué encontró y dónde. Los borradores de respuesta también citan sus fuentes.
+  "041": Cada hallazgo cita su fuente, y lo que no dio resultados también se indica
+  "042": Cada ticket tiene un resumen y un siguiente paso, así nadie empieza desde cero
+  "043": "Borradores en el idioma del cliente: envíalos, edítalos o devuélvelos"
+  "044": Las respuestas omiten notas internas, otros clientes y sistemas internos
+  "045": Mismo problema
+  "046": "Un problema, una tarea. "
+  "047": Cada cliente que preguntó recibe respuesta.
+  "048": Tres clientes reportan el mismo problema por canales distintos. El agente detecta que es un solo problema y agrupa los tickets; tu equipo abre una única tarea vinculada a todos. Cuando se resuelve, se avisa al responsable de cada ticket, que responde a su cliente.
+  "049": Respuestas directas
+  "050": "Primero, mira los números. "
+  "051": Luego, deja que el agente responda por su cuenta.
+  "052": Las respuestas empiezan en modo de prueba y se envían cuando tu equipo las confirma. El envío directo solo se habilita cuando una proporción suficiente sale sin cambios.
+  "053": Solo salen automáticamente las respuestas con fuente, las cortesías y las preguntas al cliente
+  "054": Si piden hablar con una persona, hay dinero o contratos de por medio, o la base de conocimiento no tiene la respuesta, pasa a tu equipo con el motivo
+  "055": Las respuestas marcadas como incorrectas bajan la tasa y, por debajo del mínimo, el envío vuelve solo al modo de prueba
+  "056": Cuando alguien de tu equipo responde en un ticket, el agente deja de responder en él
+  "057": Las preguntas de noche o en fin de semana reciben una respuesta con fuente sin esperar al lunes
+  "058": Base de conocimiento
+  "059": "Escribe la respuesta una vez. "
+  "060": La usan agentes y clientes.
+  "061": Los artículos públicos permiten que los clientes se ayuden solos, los internos quedan para tu equipo y tu sitio de documentación se sincroniza de forma programada. Las preguntas que nadie supo responder se convierten en brechas de conocimiento, y el agente sugiere dónde va la respuesta y qué escribir.
+  "062": Funcionalidades
+  "063": "Todo lo que necesita el soporte, "
+  "064": en una sola app.
+  "065": Tickets y SLA
+  "066": Mensajes, notas y cada acción de personas y agentes quedan en una sola cronología. La respuesta y la resolución se miden según el servicio del cliente, con un aviso antes de que se acabe el tiempo.
+  "067": Empresas y servicios
+  "068": Los clientes se organizan en empresas y contactos, con los servicios que contrató cada uno y cuándo vencen. Los tickets aplican solos el SLA correspondiente.
+  "069": Asignación y reglas de flujo de trabajo
+  "070": Los tickets nuevos se asignan según tus reglas, los que esperan demasiado al cliente reciben un recordatorio y luego se cierran, y el impacto define la prioridad. Cada regla se activa o desactiva por separado.
+  "071": Tareas y aprobaciones de negocio
+  "072": El trabajo para ingeniería, reparaciones o logística se convierte en una tarea o se sincroniza con Jira, GitHub o Linear. Los reembolsos y descuentos pasan por una aprobación de negocio.
+  "073": Base de conocimiento y centro de ayuda
+  "074": Los artículos públicos forman el centro de ayuda y los internos quedan para el equipo. Los documentos externos se sincronizan de forma programada y cada cita muestra su fuente.
+  "075": Traducción
+  "076": Detecta el idioma del cliente y traduce sus mensajes al del equipo. Los borradores se escriben en el idioma del cliente y cada respuesta se puede traducir antes de enviarse.
+  "077": Ticket push
+  "078": Los tickets nuevos, los incumplimientos de SLA y los tickets que nadie ha tomado se publican en los canales del equipo en Slack, Discord o Lark.
+  "079": Insights
+  "080": Informes de volumen, tiempos de respuesta y cumplimiento de SLA. Top issues muestra los problemas detrás de varios tickets; un resumen semanal señala a los clientes con picos de tickets.
+  "081": Evaluación
+  "082": "Antes de cambiar de modelo o modificar una skill, "
+  "083": ejecuta las evaluaciones.
+  "084": Cada skill del agente tiene su propio conjunto de evaluación. Después de cambiar de modelo o actualizar una skill, ejecútalo para ver si los resultados mejoraron o empeoraron.
+  "085": Clasificación, redacción, respuestas y traducción tienen sus propios casos
+  "086": "Comprueba lo importante: sin citas inventadas ni detalles internos"
+  "087": Cada caso se ejecuta varias rondas y solo pasa si todas pasan
+  "088": Cada ejecución se compara con la anterior, caso por caso
+  "089": Se ejecuta desde la página, y antes te dice cuántas llamadas hará
+  "090": Suma agentes a tu equipo de soporte.
+  "091": Prueba NocoSupport en línea, o descarga el código fuente en GitHub y ejecútalo tú mismo. Solicita una demo y mira cómo el agente atiende su primera pregunta, con tus canales y algunos tickets reales.
+  "092": Apps de NocoBase
+  "093": Slack, Teams, Lark, WhatsApp y más
+  "095": Cada acción de personas y agentes en una sola cronología, medida según el servicio del cliente y avisada antes de que venza.
+  "096": Qué contrató cada empresa y cuándo vence; los tickets toman el SLA correspondiente.
+  "097": Asignación, cierre cuando el cliente no responde, prioridad por impacto. Cada regla se activa por separado.
+  "098": El trabajo de otros equipos se vuelve tarea o se sincroniza con Jira, GitHub o Linear; reembolsos y descuentos pasan por aprobación.
+  "099": Los artículos públicos forman el centro de ayuda, los documentos externos se sincronizan y cada cita muestra su fuente.
+  "100": Los mensajes del cliente se traducen para el equipo; las respuestas salen en el idioma del cliente.
+  "101": Tickets nuevos, vencidos y sin asignar, en Slack, Discord o Lark.
+  "102": Volumen, tiempos de respuesta, cumplimiento de SLA y temas frecuentes, más un aviso semanal de clientes cuyos tickets se disparan.
+  "103": Cada acción de personas y agentes en una cronología, con temporizadores de SLA.
+  "104": Qué contrató cada empresa y hasta cuándo; cada ticket recibe su SLA.
+  "105": Asignación y cierre automáticos, prioridad por impacto; cada regla por separado.
+  "106": Tareas o issues en Jira, GitHub y Linear; aprobaciones para reembolsos y descuentos.
+  "107": Centro de ayuda público, documentos externos sincronizados y fuentes en cada cita.
+  "108": Mensajes traducidos para el equipo, respuestas en el idioma del cliente.
+  "109": Volumen, tiempos de respuesta, SLA y temas frecuentes, más alertas semanales de picos.
+  "110": Tareas o issues en Jira, GitHub y Linear; aprobaciones para reembolsos y descuentos.
+  "111": Mensajes traducidos para el equipo, respuestas en el idioma del cliente.
+  "112": Prueba NocoSupport en línea, o descarga el código fuente en GitHub y ejecútalo tú mismo.

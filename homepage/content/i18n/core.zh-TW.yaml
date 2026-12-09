@@ -142,6 +142,7 @@ strings:
   "168": <b>30 多項基礎能力</b>，由 NocoBase 持續維護與升級。
   "169": NocoBase Core 是面向 AI 開發的開源應用基礎平台，可獨立起步、獨立運行。權限、登入驗證、流程、檔案、AI 接入等 30 多項基礎能力現成可用，直接用你熟悉的開發工具就能在統一架構上開發業務系統，也可以搭配 Studio 開展團隊協作。
   "170": 直接安裝 NocoCRM、NocoITAM、NocoReach 投入使用，也可以用你熟悉的開發工具或在工作台裡讓 Agent 依需求客製開發。
+  "171": 直接安裝 NocoCRM、NocoITAM、NocoReach、NocoSupport 投入使用，也可以用你熟悉的開發工具或在工作台裡讓 Agent 依需求客製開發。
 ui:
   返回: 返回
   账号与权限: 帳號與權限

@@ -68,10 +68,12 @@ items:
     en: Support · Soon
     zh: 客户服务 · 即将推出
     where: phero
+    unused: true
   "015":
     en: Overnight tickets are handled by morning. Only 3 need you.
     zh: 夜里进来的工单，早上已经处理完，只有 3 件等你拍板。
     where: phero
+    unused: true
   "016":
     en: Projects · Soon
     zh: 项目协作 · 即将推出
@@ -429,3 +431,15 @@ items:
     en: Free Community Edition
     zh: 社区版免费
     where: start
+  "102":
+    en: Customer support
+    zh: 客户支持
+    where: phero
+  "103":
+    en: Explore NocoSupport
+    zh: 了解 NocoSupport
+    where: phero
+  "104":
+    en: One problem, one task. Every customer who asked hears back.
+    zh: 同一个问题只跟进一次，问过的客户一个不落。
+    where: phero

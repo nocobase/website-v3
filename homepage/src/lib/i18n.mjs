@@ -10,7 +10,7 @@ import { readYaml } from './yaml-io.mjs';
 
 export const I18N = join(CONTENT, 'i18n');
 // 子页面的组 → 正文源文件 content/pages/<名称>.body.html（首页是 content/pages/home.html，site 是导航和页脚）
-export const PAGE_GROUPS = { core: 'core', studio: 'studio', solutions: 'solutions', crm: 'solution-crm', itam: 'solution-itam', pricing: 'pricing', partner: 'partner', 'find-partner': 'find-partner', contact: 'contact' };
+export const PAGE_GROUPS = { core: 'core', studio: 'studio', solutions: 'solutions', crm: 'solution-crm', itam: 'solution-itam', support: 'solution-support', pricing: 'pricing', partner: 'partner', 'find-partner': 'find-partner', contact: 'contact' };
 export const GROUPS = ['home', 'site', ...Object.keys(PAGE_GROUPS)];
 // 首页脚本里用到的条目（M()、Hero 收尾卡片、Core 图）：这些要内联进页面，其余的在构建时已经写进 HTML
 export const SCRIPT_WHERE = new Set(['figure', 'hero-finale', 'core-caps', 'core-mods']);

@@ -26,6 +26,7 @@ items:
     en: Book a Demo
     zh: 预约演示
     where: phero
+    unused: true
   "005":
     en: License
     zh: 授权
@@ -383,6 +384,7 @@ items:
     en: Try NocoSupport online, or get the source on GitHub and run it yourself. Book a demo and watch the agent take on its first question, with your channels and a few real tickets.
     zh: 在线体验 NocoSupport，或到 GitHub 获取源码自行部署。预约一次演示，用你们的渠道和几张真实工单，看 Agent 怎么接住第一个问题。
     where: sec
+    unused: true
   "092":
     en: NocoBase Apps
     zh: NocoBase 应用
@@ -472,4 +474,8 @@ items:
   "111":
     en: Messages translated for the team; replies in the customer’s language.
     zh: 客户的消息译成团队的语言，回复按客户的语言发出。
+    where: sec
+  "112":
+    en: Try NocoSupport online, or get the source on GitHub and run it yourself.
+    zh: 在线体验 NocoSupport，或到 GitHub 获取源码自行部署。
     where: sec

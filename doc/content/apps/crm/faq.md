@@ -50,3 +50,23 @@ Write them in the [business guidance](agents.md#business-guidance). Approval sta
 ## Can I change NocoCRM itself?
 
 Yes. NocoCRM is an open-source NocoBase application, so you can add fields, pages and rules in [Studio](../../studio/index.md) or with a coding agent. Business guidance and skills change the Agents' behaviour without any code.
+
+## Why doesn't the page open after I start it?
+
+Open the address on the line of `pnpm dev`'s output that starts with `Local:`, including its path, such as `/main/`. If port 13000 is taken, another port is used. Only one `pnpm dev` can run in a folder, so stop any other one first.
+
+## Why is the assistant not available?
+
+"The assistant is not available" means no model service has been added yet. An administrator adds one in **System settings › AI › Model services**; see [Set up AI models](get-started.md#set-up-ai-models).
+
+## What if I forget the administrator password?
+
+Another administrator resets it in **System settings › Users**, with **Reset password** in the account's actions menu. On a local copy with no other administrator, set a new initial administrator password under `users.initialAdmin` in `config.yml` and [start over with an empty database](#how-do-i-start-over-with-an-empty-database).
+
+## Why did saved keys or mailboxes stop working?
+
+NocoCRM encrypts the model keys, mailbox tokens and WhatsApp tokens it stores with the encryption keys in `config.yml` (`secrets.keys`). If `config.yml` was lost or generated again, the stored credentials can no longer be read. Restore the backed-up `config.yml`, or enter the model keys again and reconnect the mailboxes and WhatsApp numbers.
+
+## How do I start over with an empty database?
+
+Stop NocoCRM and delete the `storage/` folder, which holds the SQLite database `storage/crm.sqlite` and the uploaded files; keep `config.yml`. The next start creates an empty database. This deletes all local data. On PostgreSQL or MySQL, also empty that database.

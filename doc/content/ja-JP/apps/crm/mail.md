@@ -7,7 +7,7 @@ description: 自分のメールボックスを NocoCRM に接続し、各顧客�
 
 ## メールボックスを接続する
 
-よく使われるメールサービスは組み込まれており、IMAP/SMTP で接続します。Gmail、Yahoo、iCloud、Zoho、Fastmail、Tencent Exmail、Alibaba Mail、QQ Mail です。ほかのメールサービスに接続する場合や、Google、Microsoft のアカウントでログインする場合は、管理者が `config.yml` の `mail.providers` に追加する必要があります。
+よく使われるメールサービスは組み込まれており、IMAP/SMTP で接続します。Gmail、Yahoo、iCloud、Zoho、Fastmail、Tencent Exmail、Alibaba Mail、QQ Mail です。ほかのメールサービスに接続する場合や、Google、Microsoft のアカウントでログインする場合は、管理者が `config.yml` の `mail.providers` に追加する必要があります。Google または Microsoft のアカウントでログインするには、Google または Microsoft に OAuth クライアントを登録する必要もあります。リダイレクト URL はアプリケーションのアドレスに `/mail/oauth/callback` を付けたもので、たとえば `https://crm.example.com/main/mail/oauth/callback` です。正確なアドレスは **システム設定 › メール** に表示されます。
 
 接続の手順：
 

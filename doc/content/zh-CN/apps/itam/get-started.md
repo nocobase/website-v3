@@ -60,12 +60,27 @@ APP_SAMPLE_DATA=true pnpm dev
 
 正式使用的系统运行在服务器上，并且使用一个新的数据库，不加演示数据（不设置 `APP_SAMPLE_DATA`）。在本地配置过的内容不会随部署带过去，所以下面的配置都在服务器上的系统中完成。
 
-像部署其他 NocoBase 应用一样部署 NocoITAM，见[选择部署方式](../../core/deployment/choose-a-deployment-method.md)，以及仓库中的[部署说明](https://github.com/nocobase/NocoITAM/blob/main/docs/guide.md#deployment)；也可以交给编程 Agent 完成。第一次启动前，在应用的 `config.yml` 中，或通过对应的环境变量设置：
+像部署其他 NocoBase 应用一样部署 NocoITAM，见[选择部署方式](../../core/deployment/choose-a-deployment-method.md)。推荐[使用 PM2 部署（app-installer）](../../core/tutorials/deploy-with-app-installer.md)；放在 Nginx 或其他代理后面时，见[配置反向代理](../../core/deployment/reverse-proxy.md)。要使用 PostgreSQL 或 MySQL，在构建前配置好，见[使用 PostgreSQL 或 MySQL](#使用-postgresql-或-mysql)。也可以交给编程 Agent 完成。第一次启动前，在应用的 `config.yml` 中，或通过对应的环境变量设置：
 
 - **默认语言**（`i18n.defaultLocale`，或 `APP_DEFAULT_LOCALE`）：设为 `zh-CN`，初始数据才会用中文写入。
 - **初始管理员**（`users.initialAdmin`，或 `INITIAL_ADMIN_USERNAME`、`INITIAL_ADMIN_EMAIL`、`INITIAL_ADMIN_PASSWORD`）：你首次登录使用的账号。请替换示例密码。
 - **加密密钥**（`secrets.keys`，或 `SECRETS_KEYS`）：NocoITAM 用它加密存储的模型密钥和 MDM 凭据。请在上线前设置好并妥善备份，升级时保持不变；丢失后，这些凭据需要重新填写。
 - **访问地址**（`app.publicOrigin`，或 `APP_PUBLIC_ORIGIN`）：系统对外的地址，不含路径。不设置时，浏览器中的保存操作会被拒绝。
+
+### 使用 PostgreSQL 或 MySQL
+
+NocoITAM 默认把数据存在 SQLite 中，也可以运行在 PostgreSQL 和 MySQL 上（MariaDB 使用 MySQL 驱动）。在第一次启动前选定数据库：之后再换不会迁移数据，新数据库从空库开始。
+
+1. 创建一个空数据库，以及一个可以在其中建表的账号。MySQL 使用 `utf8mb4` 字符集。
+2. 在 NocoITAM 目录中为这个数据库生成配置：
+
+   ```bash
+   pnpm nocobase config init --dialect postgres   # 或 mysql
+   ```
+
+   NocoITAM 只在开发和测试时安装 PostgreSQL 和 MySQL 驱动，构建产物默认只带 SQLite；这条命令会同时把选中的驱动移入构建所带的依赖。如果 `config.yml` 已经存在，`--force` 会连同其中的加密密钥一起替换它，所以要在保存任何密钥之前做这一步。
+3. 按[使用不同数据库创建应用](../../core/developing-apps/database-configuration.md#postgresql)在 `config.yml` 中填好连接，再用 `pnpm nocobase config check` 检查。在服务器上，环境变量 `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE`、`DB_USERNAME` 和 `DB_PASSWORD` 会覆盖 `config.yml`。
+4. 启动 NocoITAM，或构建并部署。第一次启动时会建好数据表。
 
 ### 登录并配置 AI 模型
 

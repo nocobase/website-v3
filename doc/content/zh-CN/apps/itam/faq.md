@@ -53,6 +53,18 @@ pnpm nocobase config set i18n.defaultLocale=zh-CN
 
 `config.yml` 丢失或被重新生成，其中加密密钥用的 `secrets.keys` 变了。恢复备份的 `config.yml`，或重新填写模型密钥、重新连接 MDM 平台。
 
+## 启动后页面打不开？
+
+打开 `pnpm dev` 输出中以 `Local:` 开头那一行的地址，要带上路径，例如 `/main/`。13000 端口被占用时会换用其他端口。一个目录里只能运行一个 `pnpm dev`，先停掉另一个。
+
+## 忘记管理员密码怎么办？
+
+由另一位管理员在**系统设置 › 用户管理**中，用该账号操作菜单里的**重置密码**重置。在没有其他管理员的本地副本上，可以在 `config.yml` 的 `users.initialAdmin` 下设置新的初始管理员密码，然后[清空数据重新开始](#怎样清空数据重新开始)。
+
+## 怎样清空数据重新开始？
+
+停止 NocoITAM，删除 `storage/` 目录，其中有 SQLite 数据库 `storage/itam.sqlite`、上传的文件和 AI 读取过的文件；保留 `config.yml`。下次启动会创建一个空数据库，并重新写入初始数据。这会删除所有本地数据。使用 PostgreSQL 或 MySQL 时，还要清空那个数据库。
+
 ## 如何让 Agent 了解我们的规则？
 
 把标准配置、预算、更换周期和审批要求写进[业务指导](agents.md#业务指导)；AI 的工作方法写在[技能](agents.md#模型技能和指令)中，分别在 **Agent 团队 › 业务指导**和 **系统设置 › AI › 技能**中修改。

@@ -63,11 +63,11 @@ All-in-one Sales CRM · Open source, 7 Sales Agents.
 
 </section>
 
-<section class="doc-home-card doc-home-card-empty">
+<section class="doc-home-card">
 
-### NocoITAM
+### [NocoITAM](apps/itam/index.md)
 
-IT Asset Management · Open source, 3 IT Agents. Documentation coming soon.
+IT Asset Management · Open source, 3 IT Agents.
 
 </section>
 

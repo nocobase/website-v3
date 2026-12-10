@@ -63,11 +63,11 @@ NocoBase で作られたオープンソースの業務アプリ。すぐに使�
 
 </section>
 
-<section class="doc-home-card doc-home-card-empty">
+<section class="doc-home-card">
 
-### NocoITAM
+### [NocoITAM](apps/itam/index.md)
 
-IT 資産管理 · オープンソース、IT エージェント 3 種搭載。ドキュメントは近日公開。
+IT 資産管理 · オープンソース、IT エージェント 3 種搭載。
 
 </section>
 

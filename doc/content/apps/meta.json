@@ -147,6 +147,150 @@
     {
       "type": "page",
       "path": "crm/faq"
+    },
+    {
+      "type": "group",
+      "title": "Get started",
+      "pages": [
+        {
+          "type": "page",
+          "path": "itam/index"
+        },
+        {
+          "type": "page",
+          "path": "itam/get-started"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Asset management",
+      "pages": [
+        {
+          "type": "page",
+          "path": "itam/devices"
+        },
+        {
+          "type": "page",
+          "path": "itam/stock"
+        },
+        {
+          "type": "page",
+          "path": "itam/entitlements"
+        },
+        {
+          "type": "page",
+          "path": "itam/purchases"
+        },
+        {
+          "type": "page",
+          "path": "itam/repairs"
+        },
+        {
+          "type": "page",
+          "path": "itam/audits"
+        },
+        {
+          "type": "page",
+          "path": "itam/disposals"
+        },
+        {
+          "type": "page",
+          "path": "itam/people"
+        },
+        {
+          "type": "page",
+          "path": "itam/workbench-and-reports"
+        },
+        {
+          "type": "page",
+          "path": "itam/master-data"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "AI and agents",
+      "pages": [
+        {
+          "type": "page",
+          "path": "itam/agents"
+        },
+        {
+          "type": "page",
+          "path": "itam/assistant"
+        },
+        {
+          "type": "page",
+          "path": "itam/approval-review"
+        },
+        {
+          "type": "page",
+          "path": "itam/mdm-follow-up"
+        },
+        {
+          "type": "page",
+          "path": "itam/form-capture"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Device sync",
+      "pages": [
+        {
+          "type": "page",
+          "path": "itam/device-sync"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Administration",
+      "pages": [
+        {
+          "type": "page",
+          "path": "itam/roles-and-permissions"
+        },
+        {
+          "type": "page",
+          "path": "itam/settings"
+        },
+        {
+          "type": "page",
+          "path": "itam/import-and-export"
+        },
+        {
+          "type": "page",
+          "path": "itam/demo-data"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Development",
+      "pages": [
+        {
+          "type": "page",
+          "path": "itam/development"
+        },
+        {
+          "type": "page",
+          "path": "itam/data-model"
+        },
+        {
+          "type": "page",
+          "path": "itam/customization"
+        },
+        {
+          "type": "page",
+          "path": "itam/upgrading"
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "path": "itam/faq"
     }
   ]
 }

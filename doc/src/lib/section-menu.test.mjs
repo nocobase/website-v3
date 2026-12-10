@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, expect, test } from 'vitest';
 import raw from '../../docs.config.ts';
-import { headerProps, menuEntryTitle } from './chrome.mjs';
+import { headerProps, menuEntryDir, menuEntryTitle, scopeTree } from './chrome.mjs';
 import { resolveConfig } from './config.mjs';
 import { buildSite } from './site.mjs';
 
@@ -22,14 +22,19 @@ function site() {
   };
   for (const lang of config.languages) {
     const prefix = lang.dir ? `${lang.dir}/` : '';
-    for (const key of [...new Set([...config.sections.map(s => s.home), 'apps/crm/leads'])]) {
+    for (const key of [...new Set([...config.sections.map(s => s.home), 'apps/crm/leads', 'apps/itam/index', 'apps/itam/devices'])]) {
       write(`${prefix}${key}.md`, `---\ntitle: "Fixture ${lang.code} ${key}"\n---\n`);
     }
     for (const section of config.sections) {
       const path = section.home === 'index' ? '../index' : section.home.slice(section.dir.length + 1);
       write(`${prefix}${section.dir}/meta.json`, JSON.stringify({ pages: [
         { type: 'page', path },
-        ...(section.id === 'apps' ? [{ type: 'page', path: 'crm/leads' }] : []),
+        ...(section.id === 'apps'
+          ? [
+              { type: 'page', path: 'crm/leads' },
+              { type: 'group', title: 'ITAM', pages: [{ type: 'page', path: 'itam/index' }, { type: 'page', path: 'itam/devices' }] },
+            ]
+          : []),
       ] }));
     }
   }
@@ -42,12 +47,13 @@ test('the Apps tab is a dropdown of the apps, current within its section', () =>
   const apps = header.menu.find(m => m.label === '应用');
   expect(apps.active).toBe(true);
   expect(apps.items.map(i => (i.sep ? '—' : i.title))).toEqual(['NocoCRM', 'NocoITAM', 'NocoReach']);
-  const [crm, itam] = apps.items;
+  const [crm, itam, reach] = apps.items;
   // A page below an app's directory marks the app current.
   expect(crm).toMatchObject({ href: '/zh-CN/apps/crm/', active: true });
+  expect(itam).toMatchObject({ href: '/zh-CN/apps/itam/', active: false });
   // Not available yet: no link, the language's label.
-  expect(itam.href).toBeUndefined();
-  expect(itam.soon).toBe('即将推出');
+  expect(reach.href).toBeUndefined();
+  expect(reach.soon).toBe('即将推出');
   // Phones list the same entries as a group, without the separator.
   expect(header.mobile.find(m => m.label === '应用').items.map(i => i.label)).toEqual(['NocoCRM', 'NocoITAM', 'NocoReach']);
 
@@ -63,4 +69,16 @@ test('a page below an app names the app in its crumb', () => {
   const docs = site();
   expect(menuEntryTitle(docs, { lang: 'zh-CN', sectionId: 'apps', pageKey: 'apps/crm/leads' })).toBe('NocoCRM');
   expect(menuEntryTitle(docs, { lang: 'en', sectionId: 'core', pageKey: 'core/index' })).toBeUndefined();
+});
+
+test("an app's pages list only that app in the sidebar", () => {
+  const docs = site();
+  const section = docs.sections('zh-CN').find(s => s.id === 'apps');
+  const keys = nodes => nodes.flatMap(n => (n.type === 'page' ? [n.key] : keys(n.children ?? [])));
+  const dir = menuEntryDir(docs, { sectionId: 'apps', pageKey: 'apps/itam/devices' });
+  expect(dir).toBe('apps/itam/');
+  expect(keys(scopeTree(section.tree, dir))).toEqual(['apps/itam/index', 'apps/itam/devices']);
+  expect(keys(scopeTree(section.tree, menuEntryDir(docs, { sectionId: 'apps', pageKey: 'apps/crm/leads' })))).not.toContain('apps/itam/devices');
+  // Outside a dropdown entry the whole section is listed.
+  expect(menuEntryDir(docs, { sectionId: 'core', pageKey: 'core/index' })).toBeUndefined();
 });

@@ -67,6 +67,25 @@ function menuItems(site, section, lang, pageKey) {
 }
 
 /** The title (plain text) of the dropdown entry a page belongs to, for the page's crumb (Apps › NocoCRM › …); undefined outside a dropdown. */
+// The directory of the dropdown entry (an app) the page belongs to, such as `apps/itam/`; undefined outside one.
+export function menuEntryDir(site, { sectionId, pageKey }) {
+  const section = site.config.sections.find(s => s.id === sectionId);
+  const it = section?.menu?.items.find(x => !x.sep && !x.soon && covers(section, x, pageKey));
+  return it?.page.endsWith('/index') ? it.page.slice(0, -'index'.length) : undefined;
+}
+
+// A section's sidebar tree kept to the pages below `dir` (one app's), groups and folders left out once empty.
+export function scopeTree(nodes, dir) {
+  if (!dir) return nodes;
+  return nodes.flatMap(n => {
+    if (n.type === 'page') return n.key.startsWith(dir) ? [n] : [];
+    if (n.type === 'planned') return [];
+    const children = scopeTree(n.children, dir);
+    const link = n.link && n.link.key.startsWith(dir) ? n.link : undefined;
+    return children.length || link ? [{ ...n, children, link }] : [];
+  });
+}
+
 export function menuEntryTitle(site, { lang, sectionId, pageKey }) {
   const section = site.config.sections.find(s => s.id === sectionId);
   const it = section?.menu?.items.find(x => !x.sep && !x.soon && covers(section, x, pageKey));

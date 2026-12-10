@@ -63,11 +63,11 @@ Agent 自主推进，团队掌控全局。
 
 </section>
 
-<section class="doc-home-card doc-home-card-empty">
+<section class="doc-home-card">
 
-### NocoITAM
+### [NocoITAM](apps/itam/index.md)
 
-IT 资产管理 · 开源即用，配备 3 个资产 Agent。文档即将推出。
+IT 资产管理 · 开源即用，配备 3 个资产 Agent。
 
 </section>
 

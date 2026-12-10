@@ -493,6 +493,8 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 /* The round-the-clock figure in the slogan, in a gradient of the brand purple */
 .crm-banner .cb-text p b { font-weight: inherit; background: linear-gradient(100deg, color-mix(in oklch, var(--agent) 55%, #fff) 0%, var(--agent) 45%, color-mix(in oklch, var(--agent) 70%, #000) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .crm-banner .cb-art { position: absolute; top: 0; right: 0; height: 100%; width: auto; max-width: none; }
+/* NocoITAM's banner: the same drawing in its emerald (brand #047857), so the figure follows it */
+.crm-banner.itam-banner { --agent: #059669; }
 /* A narrow banner (the docs column beside both sidebars) keeps the Chinese slogan on two lines */
 @container (max-width: 640px) { .crm-banner .cb-text p { font-size: 22px; } }
 @media (max-width: 760px) {

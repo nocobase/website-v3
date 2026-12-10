@@ -1463,6 +1463,8 @@ html:is([lang="en"],[lang="es-ES"],[lang="fr-FR"],[lang="de-DE"],[lang="pt-BR"],
 .vbox { position: relative; }
 .vframe { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; }
 .vframe video, .vframe iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; }
+/* 博客正文里由视频链接生成的播放器（cms-import.mjs 的 embedVideos） */
+.prose .post-video { max-width: 760px; margin: 16px auto 28px; border-radius: 10px; }
 .vempty { display: grid; place-items: center; align-content: center; gap: 12px; height: 100%; color: var(--on-deep-2); font-size: 15px; }
 .vempty svg.lucide { width: 48px; height: 48px; color: var(--deep-accent); stroke-width: 1.4; }
 .vclose { position: absolute; top: -44px; right: 0; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: oklch(1 0 0 / 0.14); color: #fff; cursor: pointer; }

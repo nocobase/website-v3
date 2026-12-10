@@ -58,7 +58,7 @@ test('runChecks reports a broken link, a missing page and a reserved root name',
   assert.ok(errors.some(e => e.includes('/nope/')), errors.join('\n'));
   assert.ok(errors.some(e => e.includes('缺少页面 /core/')), errors.join('\n'));
   assert.ok(errors.some(e => e.includes('不能有 en/')), errors.join('\n'));
-});
+}, 30_000); // runChecks 会读全部翻译文件（checkTranslations），要 5 秒上下，默认 5 秒超时时有时失败
 
 test('every page needs an absolute JPG, PNG, WEBP or GIF og:image and a twitter:card for link previews', () => {
   const tags = '<meta property="og:image" content="https://static-docs.nocobase.com/a.jpg"><meta name="twitter:card" content="summary_large_image">';

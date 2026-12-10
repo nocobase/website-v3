@@ -120,12 +120,26 @@
   "displayOnBlog": null
  },
  {
+  "createdAt": "2024-07-09T12:38:10.829Z",
+  "updatedAt": "2026-12-10T03:04:48.733Z",
+  "createdById": 1,
+  "description": "Explore AI, no-code, and open-source tools, platforms, guides, and practical insights for building modern business applications.",
+  "description_cn": "探索 AI、无代码与开源工具、平台和实践指南，了解如何更高效地构建现代业务应用。",
+  "description_ja": "AI、ノーコード、オープンソースのツールやプラットフォーム、実践ガイドを通じて、モダンなビジネスアプリケーションの構築方法を紹介します。",
+  "displayOnAiBlueprint": false,
+  "displayOnAiBlueprintPage": false,
+  "displayOnBlog": true,
+  "displayOnPage": true,
   "id": 19,
+  "keywords": "AI, No-Code, Open Source, AI Tools, Business Applications",
+  "keywords_cn": "AI, 无代码, 开源工具, AI 工具, 业务应用",
+  "keywords_ja": "AI, ノーコード, オープンソース, AIツール, ビジネスアプリケーション",
   "slug": "nocode-news",
-  "title": "AI & No-Code",
-  "title_cn": "AI 与无代码",
-  "title_ja": "AI & ノーコード",
-  "displayOnBlog": true
+  "sort": 19,
+  "title": "AI & Business Software",
+  "title_cn": "AI 与企业软件",
+  "title_ja": "AI & 業務ソフトウェア",
+  "updatedById": 1
  },
  {
   "id": 20,

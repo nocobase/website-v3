@@ -37,6 +37,22 @@ for (const slug of Object.keys(posts)) if (posts[slug].source === 'cms') delete 
 const tagsPath = join(here, 'cms', 'article-tags.json');
 const TAGS = new Map((existsSync(tagsPath) ? JSON.parse(readFileSync(tagsPath, 'utf8')) : []).map(t => [t.id, t]));
 const current = t => TAGS.get(t.id) || t;
+// 正文里单独成段的视频链接（YouTube、Bilibili）下面加一个可以直接播放的播放器，链接本身保留：CMS 的 Markdown 编辑器（NocoBase 2.4 起）会删掉粘贴的 <iframe>，编辑只需贴链接。
+// 段落里只有这一个链接才加，句子中间提到的视频链接不动。
+const videoEmbed = href => {
+  const url = href.replace(/&amp;/g, '&');
+  let m = url.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);
+  if (m) return `https://www.youtube.com/embed/${m[1]}`;
+  m = url.match(/^https?:\/\/(?:www\.|m\.)?bilibili\.com\/video\/(BV\w{10})/);
+  if (m) return `https://player.bilibili.com/player.html?bvid=${m[1]}&autoplay=0&high_quality=1`;
+  return '';
+};
+const embedVideos = html => html.replace(/<p>((?:(?!<\/p>)[\s\S])*)<\/p>/g, (para, inner) => {
+  const links = [...inner.matchAll(/<a href="([^"]+)"/g)];
+  const src = links.length === 1 && videoEmbed(links[0][1]);
+  return src ? `${para}\n<div class="vframe post-video"><iframe src="${src.replace(/&/g, '&amp;')}" title="Video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>` : para;
+});
+const md = text => embedVideos(marked.parse(text).trim());
 let pages = 0, listed = 0, drafts = 0;
 // CMS 里改了 slug 的文章，旧 slug 的目录不会被删（推送只写不删），同一个 id 只用最近更新的那份
 const meta = slug => JSON.parse(readFileSync(join(root, slug, 'metadata.json'), 'utf8'));
@@ -66,9 +82,9 @@ for (const slug of [...newest.values()].map(v => v.slug).sort()) {
     listed: !draft && !m.hideOnListPage,
     ...(draft && { draft: true }),
     onBlog: !m.hideOnBlog,
-    en: { title: m.title || m.title_cn, desc: m.description || m.description_cn || '', date, author, tags: tags.map(t => t.title), image, body: marked.parse(en || cn).trim() },
-    cn: { title: m.title_cn || m.title, desc: m.description_cn || m.description || '', date, author, tags: tags.map(t => t.title_cn || t.title), image, body: marked.parse(cn).trim() },
-    ...(ja && { ja: { title: m.title_ja || m.title, desc: m.description_ja || m.description || '', date, author, tags: tags.map(t => t.title_ja || t.title), image, body: marked.parse(ja).trim() } }),
+    en: { title: m.title || m.title_cn, desc: m.description || m.description_cn || '', date, author, tags: tags.map(t => t.title), image, body: md(en || cn) },
+    cn: { title: m.title_cn || m.title, desc: m.description_cn || m.description || '', date, author, tags: tags.map(t => t.title_cn || t.title), image, body: md(cn) },
+    ...(ja && { ja: { title: m.title_ja || m.title, desc: m.description_ja || m.description || '', date, author, tags: tags.map(t => t.title_ja || t.title), image, body: md(ja) } }),
   };
   pages++;
   if (draft) drafts++;

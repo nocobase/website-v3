@@ -72,6 +72,17 @@ tests/                         ロジックテスト、コンポーネントテ�
 
 日常の変更では、影響を受けるファイルだけをチェックすれば十分です。たとえば `pnpm exec vitest run tests/logic/devices.test.ts` です。`pnpm check` はすべてのチェックとビルドを実行するため、リリース前に使うのに向いています。
 
+**PostgreSQL または MySQL でテストを実行する**
+
+テストはデフォルトで SQLite 上で実行されます。データベースのテストを PostgreSQL または MySQL サーバーで実行するには、`NOCOBASE_TEST_DB_DIALECT` を設定します。
+
+| 値 | 接続情報の読み取り元 | 各テストの実行先 |
+| --- | --- | --- |
+| `postgres` | `PGHOST`、`PGPORT`、`PGUSER`、`PGPASSWORD`、`PGDATABASE` | それぞれのスキーマ |
+| `mysql` | `MYSQL_HOST`、`MYSQL_PORT`、`MYSQL_ADMIN_USER`、`MYSQL_ADMIN_PASSWORD` | それぞれのデータベース |
+
+例：`NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/approver-range.test.ts`
+
 **API ドキュメントと API キー**
 
 NocoITAM のすべての API は API ドキュメントに宣言されています。

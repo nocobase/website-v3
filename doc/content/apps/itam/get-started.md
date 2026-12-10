@@ -60,12 +60,27 @@ The background Agents and the AI helpers across the app use the first enabled ch
 
 A system for real use runs on a server with a new database and no demo data (do not set `APP_SAMPLE_DATA`). What you configured locally does not move with the deployment, so do all the configuration below in the system on the server.
 
-Deploy NocoITAM as you would any other NocoBase application; see [Choose a deployment method](../../core/deployment/choose-a-deployment-method.md) and the [deployment notes](https://github.com/nocobase/NocoITAM/blob/main/docs/guide.md#deployment) in the repository. You can also hand this to a coding agent. Before the first start, set these in the application's `config.yml` or through the matching environment variables:
+Deploy NocoITAM as you would any other NocoBase application; see [Choose a deployment method](../../core/deployment/choose-a-deployment-method.md). The recommended way is [Deploy with PM2 (app-installer)](../../core/tutorials/deploy-with-app-installer.md); behind Nginx or another proxy, see [Configure a reverse proxy](../../core/deployment/reverse-proxy.md). To run on PostgreSQL or MySQL, set it up before you build; see [Use PostgreSQL or MySQL](#use-postgresql-or-mysql). You can also hand this to a coding agent. Before the first start, set these in the application's `config.yml` or through the matching environment variables:
 
 - **Default language** (`i18n.defaultLocale`, or `APP_DEFAULT_LOCALE`): the language the starting data is written in. It is English unless you set it; set `zh-CN` to have the starting data written in Simplified Chinese.
 - **Initial administrator** (`users.initialAdmin`, or `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD`): the account you sign in with the first time. Replace the example password.
 - **Encryption keys** (`secrets.keys`, or `SECRETS_KEYS`): NocoITAM uses them to encrypt the model keys and MDM credentials it stores. Set them before going live, back them up safely, and keep them unchanged when you upgrade. If they are lost, those credentials have to be entered again.
 - **Public address** (`app.publicOrigin`, or `APP_PUBLIC_ORIGIN`): the address the system is reached at, without a path. Without it, saving from the browser is refused.
+
+### Use PostgreSQL or MySQL
+
+NocoITAM stores its data in SQLite by default and also runs on PostgreSQL and MySQL (MariaDB uses the MySQL driver). Choose the database before the first start: changing it later does not move the data, and the new database starts empty.
+
+1. Create an empty database and an account that can create tables in it. For MySQL, use the `utf8mb4` character set.
+2. In the NocoITAM folder, generate the configuration for that database:
+
+   ```bash
+   pnpm nocobase config init --dialect postgres   # or mysql
+   ```
+
+   NocoITAM installs the PostgreSQL and MySQL drivers for development and tests only, so a build carries SQLite alone; this command also moves the selected driver into the dependencies a build carries. If `config.yml` already exists, `--force` replaces it, together with its encryption keys, so do this before you store any keys.
+3. Fill in the connection in `config.yml` as in [Create an app with a different database](../../core/developing-apps/database-configuration.md#postgresql), then check it with `pnpm nocobase config check`. On a server, the environment variables `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` override `config.yml`.
+4. Start NocoITAM, or build and deploy it. The first start creates the tables.
 
 ### Sign in and set up AI models
 

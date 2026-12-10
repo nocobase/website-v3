@@ -53,6 +53,18 @@ The system's default language decides the interface language new members see fir
 
 `config.yml` was lost or regenerated, and with it the `secrets.keys` used for encryption changed. Restore `config.yml` from a backup, or enter the model keys again and reconnect the MDM platforms.
 
+## The page does not open after starting?
+
+Open the address on the line starting with `Local:` in the output of `pnpm dev`, including the path, such as `/main/`. When port 13000 is taken, another port is used. Only one `pnpm dev` can run in a folder; stop the other one first.
+
+## What if I forget the administrator password?
+
+Another administrator resets it on **System settings › Users**, with **Reset password** in that account's action menu. On a local copy with no other administrator, set a new initial administrator password under `users.initialAdmin` in `config.yml`, then [clear the data and start over](#how-do-i-clear-the-data-and-start-over).
+
+## How do I clear the data and start over?
+
+Stop NocoITAM and delete the `storage/` folder, which holds the SQLite database `storage/itam.sqlite`, the uploaded files and the files the AI has read; keep `config.yml`. The next start creates an empty database and writes the starting data again. This deletes all local data. On PostgreSQL or MySQL, also empty that database.
+
 ## How do I teach the agents our rules?
 
 Write your standard equipment, budgets, replacement cycles and approval requirements in the [business guidance](agents.md#business-guidance); the AI's working methods are written in [skills](agents.md#models-skills-and-instructions). Change them in **Agent team › Business guidance** and **System settings › AI › Skills** respectively.

@@ -163,7 +163,7 @@ docker compose -p multi-tenant up -d --wait --wait-timeout 180
    ```
 
 3. 登录平台端，确认左下角的版本号已更新，`Local Host` 节点运行中，租户列表中的租户正常运行。
-4. 有远程节点时，在每个节点上[升级 nocobase-daemon](daemon.md#升级-nocobase-daemon)。
+4. 有远程节点时，在每个节点上[升级 nocobase-daemon](remote-nodes.md#升级-nocobase-daemon)。
 
 沿用原来的 `config.yml` 和 `storage/`，不要重新生成配置。新版本启动时会自动完成数据库升级。升级平台端不会升级租户应用，租户的升级见[升级租户](upgrade.md)。
 

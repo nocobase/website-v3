@@ -49,7 +49,7 @@ Click a node's name to open its details.
 
 When a node has a problem, red text under the title states the problem and what to do, for example to clean up data or add disk space when the disk is nearly full, together with the tenants that use the most storage.
 
-The **Configuration** note in Node information tells you where to change the listening address, port and data directory: for the local node, in the platform's `config.yml` (`deployment.nodes.<node ID>`), then restart the platform; for a remote node, in `~/.nocobase-daemon/config.yml` on the node's server; see [Configuration file](daemon.md#configuration-file). After changing it, click **Check again** to probe the node again immediately.
+The **Configuration** note in Node information tells you where to change the listening address, port and data directory: for the local node, in the platform's `config.yml` (`deployment.nodes.<node ID>`), then restart the platform; for a remote node, in `~/.nocobase-daemon/config.yml` on the node's server; see [Configuration file](remote-nodes.md#configuration-file). After changing it, click **Check again** to probe the node again immediately.
 
 ### Whether another tenant can start
 

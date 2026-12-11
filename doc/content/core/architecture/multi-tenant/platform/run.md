@@ -163,6 +163,6 @@ When a new platform version is released, the provider supplies a new image tag. 
    ```
 
 3. Sign in to the platform and check that the version number at the bottom left has changed, the `Local Host` node is running and the tenants in the list are running.
-4. If you have remote nodes, [upgrade nocobase-daemon](daemon.md#upgrade-nocobase-daemon) on each of them.
+4. If you have remote nodes, [upgrade nocobase-daemon](remote-nodes.md#upgrade-nocobase-daemon) on each of them.
 
 Keep the existing `config.yml` and `storage/`; do not generate the configuration again. The new version upgrades the database automatically when it starts. Upgrading the platform does not upgrade tenant applications; see [Upgrade tenants](upgrade.md) for that.

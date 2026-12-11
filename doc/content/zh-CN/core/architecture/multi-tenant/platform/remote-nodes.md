@@ -1,6 +1,6 @@
 ---
 title: 接入远程节点
-metaDescription: 在运维监控中把另一台服务器接入平台作为远程节点运行租户，选择接入后是否立即接收新租户，确认节点可用，以及重新接入和撤销凭据。
+metaDescription: 在运维监控中把另一台服务器接入平台作为远程节点运行租户，选择接入后是否立即接收新租户，确认节点可用，重新接入和撤销凭据，以及在节点服务器上维护 nocobase-daemon。
 ---
 
 平台托管的租户默认运行在平台端所在服务器的 `Local Host` 节点上。租户变多、需要更多资源，或想把部分客户放到单独的服务器上时，可以接入远程节点：在另一台服务器上安装 `nocobase-daemon`，它向平台注册后，就可以把租户开通到这台服务器上。租户仍通过平台地址访问，客户不需要直接访问节点。
@@ -41,7 +41,7 @@ metaDescription: 在运维监控中把另一台服务器接入平台作为远程
 
 内网地址和公网地址至少填一个。两个都填时，平台优先使用内网地址，内网不可达时改用公网地址。通过反向代理访问节点时，代理要转发应用路径、健康检查路径 `/__live` 和 WebSocket。
 
-这些设置会写入节点上的 `~/.nocobase-daemon/config.yml`，以后在节点上修改，见[配置文件](daemon.md#配置文件)。
+这些设置会写入节点上的 `~/.nocobase-daemon/config.yml`，以后在节点上修改，见[配置文件](#配置文件)。
 
 ### 在服务器上运行安装命令
 
@@ -89,7 +89,7 @@ Daemon started.
 | 应用服务 | 就绪 | 节点上运行租户应用的服务已启动 |
 | 内网入口 / 公网入口 | 可达 | 平台能通过这个地址访问节点。地址无效或不可达时，旁边写明原因 |
 | 新租户 | 接收新租户 | 维护中时显示不接收新租户 |
-| nocobase-daemon 版本 | 与平台端一致 | 平台端升级后，需要在节点上升级，见[升级 nocobase-daemon](daemon.md#升级-nocobase-daemon) |
+| nocobase-daemon 版本 | 与平台端一致 | 平台端升级后，需要在节点上升级，见[升级 nocobase-daemon](#升级-nocobase-daemon) |
 
 节点的 CPU、内存和磁盘由 `nocobase-daemon` 上报，和本地节点一样显示趋势、容量和告警，见[部署节点与实例](nodes.md#节点详情)。
 
@@ -109,6 +109,104 @@ Daemon started.
 - **撤销凭据**：节点立即与平台断开，重新接入之前不能在上面部署、升级、重启或修改配置。对话框会写明这个节点上有多少个租户，需要输入节点名称确认。服务器退役或怀疑凭据泄露时使用。
 
 撤销凭据不会停止节点上的应用，也不会从平台移除节点：租户照常运行，节点详情显示“这个节点的凭据已撤销”。
+
+## 在节点服务器上维护
+
+`nocobase-daemon` 是安装在远程节点上的后台程序：它连接平台、上报资源，并运行节点上的租户应用。接入之后，修改节点配置、设置开机自启或升级时，在节点服务器上用安装时的用户操作。
+
+### 配置文件
+
+配置文件默认是运行用户主目录下的 `~/.nocobase-daemon/config.yml`。同一目录中还保存节点凭据、日志和节点上租户应用的数据，需要备份，不要删除。
+
+要把 `~/.nocobase-daemon` 换到其他位置，在运行所有 `nocobase-daemon` 命令前设置环境变量 `NOCOBASE_DAEMON_HOME`。一个目录只能接入一个平台；同一台服务器要接入另一个平台时，为它使用另一个 `NOCOBASE_DAEMON_HOME`。
+
+示例节点的配置文件：
+
+```yaml
+schemaVersion: 1
+server:
+  url: https://tenants.example.com/main
+  tls:
+    allowUntrusted: false
+node:
+  name: lab-node-01
+  appHost:
+    type: in-process
+    listen: 0.0.0.0
+    port: 13101
+    directory: hosts/default
+  addresses:
+    internal: http://192.168.0.5:13101
+    public: null
+```
+
+| 配置项 | 说明 |
+| --- | --- |
+| `server.url` | 平台端地址，包含 `/main` 路径。必须与注册时的平台一致 |
+| `server.tls.allowUntrusted` | 是否跳过平台证书校验，只对 HTTPS 生效。生产环境保持 `false` |
+| `node.name` | 在平台中显示的节点名称。它不是节点 ID，修改后节点和实例的关联不变 |
+| `node.appHost.type` | 固定为 `in-process` |
+| `node.appHost.listen` | 应用服务的监听地址。省略时只监听 `127.0.0.1` |
+| `node.appHost.port` | 应用服务的端口。省略时由系统自动分配，每次启动可能不同 |
+| `node.appHost.directory` | 租户应用的运行和数据目录，相对于 `~/.nocobase-daemon`。不要修改 |
+| `node.addresses.internal` | 平台访问节点的内网地址，`http://` 或 `https://` 加主机和端口，不含路径。`null` 表示不配置 |
+| `node.addresses.public` | 平台访问节点的公网地址，格式同上 |
+
+### 修改配置后重启
+
+修改 `config.yml` 后重启 `nocobase-daemon`：
+
+```bash
+nocobase-daemon stop
+nocobase-daemon start
+```
+
+重启后，节点向平台上报新配置，平台重新探测地址，节点详情中的监听地址和入口状态随之更新。停止期间，这个节点上的租户应用也会停止，请先让节点[进入维护](nodes.md#进入和退出维护)，在维护时段操作。
+
+也可以在平台的节点详情中点击**⋯ → 重新接入**，在向导里修改地址和端口，再在节点上运行新生成的命令。
+
+### 常用命令
+
+| 命令 | 作用 |
+| --- | --- |
+| `nocobase-daemon status` | 查看是否在运行以及应用服务状态，正常时输出 `Daemon running. App Host ready on port 13101.` |
+| `nocobase-daemon status --json` | 以 JSON 输出状态，便于监控脚本使用，例如 `{"running":true,"hostReady":true,"port":13101}` |
+| `nocobase-daemon logs` | 查看后台运行日志的最近一段 |
+| `nocobase-daemon stop` | 停止 `nocobase-daemon`，节点上的租户应用随之停止 |
+| `nocobase-daemon start` | 在后台启动 |
+| `nocobase-daemon start --foreground` | 在前台运行，供 systemd 等进程管理工具使用 |
+| `nocobase-daemon update --check` | 检查平台端是否提供了新版本 |
+| `nocobase-daemon update` | 升级到平台端提供的新版本 |
+
+### 开机自启
+
+安装命令启动的后台进程在服务器重启后不会自动运行。需要开机自启时，先运行 `nocobase-daemon stop` 停止后台进程，再交给 systemd 等工具以前台方式运行。以运行用户 `nocobase` 为例：
+
+```ini
+[Unit]
+Description=NocoBase Daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=nocobase
+ExecStart=/home/nocobase/.local/bin/nocobase-daemon start --foreground
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+### 升级 nocobase-daemon
+
+`nocobase-daemon` 的新版本随平台端一起发布。[升级平台端](run.md#升级平台端)后，在每个远程节点上运行：
+
+```bash
+nocobase-daemon update --check
+nocobase-daemon update
+```
+
+`update` 从平台端下载并校验新版本后切换过去，保留上一个版本。正在运行的 `nocobase-daemon` 会处理完手头的工作后在后台重启，节点上的租户应用随之重启，请在维护时段操作。升级后，节点详情中的「nocobase-daemon 版本」随之更新。
 
 ## 排查问题
 
@@ -132,5 +230,6 @@ Daemon started.
 | 节点显示不可用，或入口不可达 | 检查节点防火墙、监听地址和端口，以及反向代理是否转发应用路径、`/__live` 和 WebSocket，然后在节点详情中点击**重新检测** |
 | 应用服务显示故障 | 端口被占用时释放端口，或修改节点 `config.yml` 中的端口后重启 `nocobase-daemon`。其他原因用 `nocobase-daemon logs` 查看 |
 | 新建租户时不能选择该节点 | 在下拉框中悬停节点右侧的状态标签查看原因，例如维护中、连接中断或内存不足；版本不可选时，检查版本的构建平台是否与节点一致 |
-
-`nocobase-daemon` 的配置、命令和升级见 [nocobase-daemon 参考](daemon.md)。
+| `nocobase-daemon status` 显示没有运行 | 运行 `nocobase-daemon start`，再用 `nocobase-daemon logs` 查看之前停止的原因 |
+| 运行安装命令时提示 `This Daemon home belongs to a different Main` | 这个目录已经接入了另一个平台。设置新的 `NOCOBASE_DAEMON_HOME` 后再运行 |
+| 服务器重启后节点显示连接中断 | 安装命令启动的进程不会开机自启，按[开机自启](#开机自启)交给 systemd 运行 |

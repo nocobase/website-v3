@@ -45,10 +45,6 @@
     {
       "type": "page",
       "path": "platform/alerts"
-    },
-    {
-      "type": "page",
-      "path": "platform/daemon"
     }
   ]
 }

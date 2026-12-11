@@ -1,6 +1,6 @@
 ---
 title: Connect remote nodes
-metaDescription: Connect another server to the platform as a remote node from the operations monitor, choose whether it takes new tenants right away, check that it works, and reconnect it or revoke its credential.
+metaDescription: Connect another server to the platform as a remote node from the operations monitor, choose whether it takes new tenants right away, check that it works, reconnect it or revoke its credential, and maintain nocobase-daemon on the node server.
 ---
 
 Platform-hosted tenants run on the `Local Host` node, on the same server as the platform, by default. When you have more tenants, need more resources, or want to put some customers on a separate server, connect a remote node: install `nocobase-daemon` on another server, and once it registers with the platform you can provision tenants on that server. Tenants are still reached through the platform address, so customers never need to access the node directly.
@@ -41,7 +41,7 @@ The wizard has two steps: fill in the node configuration, then run the generated
 
 Enter at least one of the internal and public addresses. When both are set, the platform uses the internal address first and falls back to the public address when the internal one cannot be reached. When the node is reached through a reverse proxy, the proxy must forward the application paths, the health check path `/__live` and WebSocket.
 
-These settings are written to `~/.nocobase-daemon/config.yml` on the node. To change them later on the node, see [Configuration file](daemon.md#configuration-file).
+These settings are written to `~/.nocobase-daemon/config.yml` on the node. To change them later on the node, see [Configuration file](#configuration-file).
 
 ### Run the install command on the server
 
@@ -89,7 +89,7 @@ Check these items in **Remote connection**:
 | Application service | Ready | The service that runs tenant applications on the node has started |
 | Internal entry / public entry | Reachable | The platform can reach the node through this address. When an address is invalid or unreachable, the reason is shown next to it |
 | New tenants | Takes new tenants | Shows that it does not take new tenants while in maintenance |
-| nocobase-daemon version | Matches the platform | After the platform is upgraded, upgrade it on the node; see [Upgrade nocobase-daemon](daemon.md#upgrade-nocobase-daemon) |
+| nocobase-daemon version | Matches the platform | After the platform is upgraded, upgrade it on the node; see [Upgrade nocobase-daemon](#upgrade-nocobase-daemon) |
 
 The node's CPU, memory and disk are reported by `nocobase-daemon` and show trends, capacity and alerts like the local node; see [Deployment nodes and instances](nodes.md#node-details).
 
@@ -109,6 +109,104 @@ The **⋯** menu at the top right of the node details has two actions:
 - **Revoke credential**: the node disconnects from the platform immediately, and until it is reconnected nothing can be deployed, upgraded, restarted or reconfigured on it. The dialog says how many tenants are on the node, and you type the node name to confirm. Use it when a server is retired or the credential may have leaked.
 
 Revoking the credential does not stop the applications on the node or remove the node from the platform: the tenants keep running, and the node details say that the node's credential has been revoked.
+
+## Maintain the node server
+
+`nocobase-daemon` is the background program installed on a remote node: it connects to the platform, reports resources and runs the tenant applications on the node. After connecting, change the node configuration, set up start at boot or upgrade it on the node server, as the user that installed it.
+
+### Configuration file
+
+The configuration file is `~/.nocobase-daemon/config.yml` in the running user's home directory by default. The same directory also holds the node credential, logs and the data of the tenant applications on the node; back it up and do not delete it.
+
+To keep `~/.nocobase-daemon` somewhere else, set the environment variable `NOCOBASE_DAEMON_HOME` before running any `nocobase-daemon` command. One directory can be connected to only one platform; to connect the same server to another platform, use another `NOCOBASE_DAEMON_HOME` for it.
+
+The example node's configuration file:
+
+```yaml
+schemaVersion: 1
+server:
+  url: https://tenants.example.com/main
+  tls:
+    allowUntrusted: false
+node:
+  name: lab-node-01
+  appHost:
+    type: in-process
+    listen: 0.0.0.0
+    port: 13101
+    directory: hosts/default
+  addresses:
+    internal: http://192.168.0.5:13101
+    public: null
+```
+
+| Setting | Description |
+| --- | --- |
+| `server.url` | The platform address, including the `/main` path. It must be the platform the node registered with |
+| `server.tls.allowUntrusted` | Whether to skip verifying the platform's certificate; applies only to HTTPS. Keep it `false` in production |
+| `node.name` | The node name shown in the platform. It is not the node ID; changing it does not change which instances belong to the node |
+| `node.appHost.type` | Always `in-process` |
+| `node.appHost.listen` | The listening address of the application service. When omitted, it listens only on `127.0.0.1` |
+| `node.appHost.port` | The port of the application service. When omitted, the system chooses one, which may change on each start |
+| `node.appHost.directory` | The run and data directory of the tenant applications, relative to `~/.nocobase-daemon`. Do not change it |
+| `node.addresses.internal` | The internal address the platform uses to reach the node: `http://` or `https://` plus host and port, without a path. `null` means not set |
+| `node.addresses.public` | The public address the platform uses to reach the node, in the same format |
+
+### Restart after changing the configuration
+
+After changing `config.yml`, restart `nocobase-daemon`:
+
+```bash
+nocobase-daemon stop
+nocobase-daemon start
+```
+
+After the restart, the node reports the new configuration, the platform probes the addresses again, and the listening address and entry states in the node details update. The tenant applications on this node stop while it is stopped, so first [put the node into maintenance](nodes.md#enter-and-exit-maintenance) and do this in a maintenance window.
+
+You can also click **⋯ → Reconnect** in the node details on the platform, change the addresses and port in the wizard, and run the newly generated command on the node.
+
+### Common commands
+
+| Command | What it does |
+| --- | --- |
+| `nocobase-daemon status` | Shows whether it is running and the application service state; normally prints `Daemon running. App Host ready on port 13101.` |
+| `nocobase-daemon status --json` | Prints the status as JSON for monitoring scripts, such as `{"running":true,"hostReady":true,"port":13101}` |
+| `nocobase-daemon logs` | Shows the latest part of the background log |
+| `nocobase-daemon stop` | Stops `nocobase-daemon`; the tenant applications on the node stop with it |
+| `nocobase-daemon start` | Starts it in the background |
+| `nocobase-daemon start --foreground` | Runs it in the foreground, for process managers such as systemd |
+| `nocobase-daemon update --check` | Checks whether the platform offers a new version |
+| `nocobase-daemon update` | Upgrades to the new version the platform offers |
+
+### Start at boot
+
+The background process started by the install command does not start again after the server reboots. To start it at boot, first stop the background process with `nocobase-daemon stop`, then let systemd or a similar tool run it in the foreground. For the running user `nocobase`:
+
+```ini
+[Unit]
+Description=NocoBase Daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=nocobase
+ExecStart=/home/nocobase/.local/bin/nocobase-daemon start --foreground
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+### Upgrade nocobase-daemon
+
+New versions of `nocobase-daemon` are released with the platform. After [upgrading the platform](run.md#upgrade-the-platform), run on each remote node:
+
+```bash
+nocobase-daemon update --check
+nocobase-daemon update
+```
+
+`update` downloads and verifies the new version from the platform, then switches to it and keeps the previous version. A running `nocobase-daemon` finishes its current work and restarts in the background, and the tenant applications on the node restart with it, so do this in a maintenance window. Afterwards, the nocobase-daemon version in the node details updates.
 
 ## Troubleshooting
 
@@ -132,5 +230,6 @@ Problems after connecting:
 | The node shows as unavailable, or an entry is unreachable | Check the node's firewall, listening address and port, and whether the reverse proxy forwards the application paths, `/__live` and WebSocket, then click **Check again** in the node details |
 | The application service shows as failed | If the port is in use, free it or change the port in the node's `config.yml` and restart `nocobase-daemon`. For other causes, check `nocobase-daemon logs` |
 | The node cannot be chosen when creating a tenant | Hover over the state label next to the node in the drop-down to see why, such as maintenance, a lost connection or not enough memory. If no version can be chosen, check that the version's build target matches the node |
-
-For `nocobase-daemon`'s configuration, commands and upgrades, see the [nocobase-daemon reference](daemon.md).
+| `nocobase-daemon status` says it is not running | Run `nocobase-daemon start`, then check `nocobase-daemon logs` for why it stopped |
+| Running the install command reports `This Daemon home belongs to a different Main` | This directory is already connected to another platform. Set a new `NOCOBASE_DAEMON_HOME` and run it again |
+| The node shows as disconnected after the server reboots | A process started by the install command does not start at boot; let systemd run it as described in [Start at boot](#start-at-boot) |

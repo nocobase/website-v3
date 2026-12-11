@@ -32,13 +32,13 @@ Under the state, the list gives the reason and how long it has lasted, for examp
 
 Click a node's name to open its details.
 
-![The details of Local Host: resource trend, capacity, top 5 tenants by storage and node information, with Enter maintenance at the top right.](/assets/core/multi-tenant/platform-node-detail.png)
+![The details of Local Host: resource trend, capacity, top 5 tenants by node disk and node information, with Enter maintenance at the top right.](/assets/core/multi-tenant/platform-node-detail.png)
 
 | Section | Contents |
 | --- | --- |
 | Resource trend | How CPU, memory and disk change. **24 hours** has one point every 5 minutes; **7 days** has one point an hour for CPU and memory and one a day for disk. Collection starts when the platform starts |
 | Capacity | Free memory, and whether another tenant can start; if not, why |
-| Top 5 by storage | The hosted tenants with the most database and file storage combined, and their growth over the last 30 days. Click **View all** to open the **Instances** tab sorted by storage |
+| Top 5 by node disk | The hosted tenants taking the most of this node's disk, ordered by SQLite database and files combined, with their growth over the last 30 days. A tenant whose database runs on another server is marked **External**, and that database is not counted. Click **View all** to open the **Instances** tab in the same order. Tenant storage is not measured on remote nodes yet |
 | Node information | Node ID, type, address, application service state, listening address, data directory and last report time |
 
 A remote node also has a **Remote connection** section; see [Check that the node works](remote-nodes.md#check-that-the-node-works).

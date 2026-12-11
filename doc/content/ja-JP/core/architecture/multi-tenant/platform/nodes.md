@@ -32,13 +32,13 @@ metaDescription: Operations monitor で各デプロイノードの状態とリ�
 
 ノード名をクリックすると詳細が開きます。
 
-![Local Host の詳細。リソースの推移、容量、ストレージ使用量の上位 5 テナント、ノード情報。右上に Enter maintenance。](/assets/core/multi-tenant/platform-node-detail.png)
+![Local Host の詳細。リソースの推移、容量、ノードのディスク使用量の上位 5 テナント、ノード情報。右上に Enter maintenance。](/assets/core/multi-tenant/platform-node-detail.png)
 
 | 区分 | 内容 |
 | --- | --- |
 | Resource trend | CPU、メモリ、ディスクの推移。**24 hours** は 5 分ごと、**7 days** は CPU とメモリが 1 時間ごと、ディスクが 1 日ごとに 1 点です。プラットフォームの起動後に収集が始まります |
 | Capacity | 空きメモリと、もう 1 つテナントを起動できるか。できない場合はその理由 |
-| Top 5 by storage | データベースとファイルの合計が多いホストテナントと、直近 30 日の増加量。**View all** をクリックすると、ストレージ使用量順の **Instances** タブが開きます |
+| Top 5 by node disk | このノードのディスクを最も多く使っているホストテナントを、SQLite データベースとファイルの合計順に、直近 30 日の増加量とともに表示します。データベースが別のサーバーにあるテナントには **External** が付き、そのデータベースは順位に含まれません。**View all** をクリックすると、同じ順の **Instances** タブが開きます。リモートノードのテナントのストレージ使用量はまだ集計されません |
 | Node information | ノード ID、種類、アドレス、アプリケーションサービスの状態、待ち受けアドレス、データディレクトリ、最後の報告時刻 |
 
 リモートノードには **Remote connection** の区分もあります。[ノードが使えることを確認する](remote-nodes.md#ノードが使えることを確認する)を参照してください。

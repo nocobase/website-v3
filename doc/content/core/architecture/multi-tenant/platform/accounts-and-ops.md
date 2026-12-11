@@ -1,9 +1,9 @@
 ---
-title: Platform accounts and operations
-metaDescription: Manage the provider team's accounts and roles on the platform, limit which tenants each person can manage, and follow the platform's state through the operations monitor, logs and platform overview.
+title: Manage platform accounts and settings
+metaDescription: Manage the provider team's accounts and roles on the platform, limit which tenants each person can manage, follow the platform's state through the platform overview and logs, and configure the platform settings.
 ---
 
-The platform is used by the provider's own team: create accounts for the members, give them roles that match their jobs, and follow the platform's state through the operations monitor, the platform overview and the logs. Customers' employee accounts are not managed here; tenant administrators create them in the tenant application.
+The platform is used by the provider's own team: create accounts for the members, give them roles that match their jobs, and follow the platform's state through the platform overview and the logs. Nodes, instances and alerts are covered in [Manage deployment nodes and instances](nodes.md). Customers' employee accounts are not managed here; tenant administrators create them in the tenant application.
 
 ## Platform accounts
 
@@ -52,17 +52,6 @@ For example, the support person responsible for Northwind Research Lab gets the 
 ![The Customer support role: menus and operations at the top, the tenants it may operate on below.](/assets/core/multi-tenant/platform-role-scope.png)
 
 The **Check by person** tab shows the permissions a person ends up with.
-
-## Operations monitor
-
-The **Operations monitor** shows how things are running and what needs attention:
-
-| Tab | Contents | Details |
-| --- | --- | --- |
-| Deployment nodes | Each node's state, resources and capacity; entering maintenance, setting the default node and connecting remote nodes | [Deployment nodes and instances](nodes.md), [Connect remote nodes](remote-nodes.md) |
-| Instances | The state and storage use of every tenant instance, where you can view logs, restart, start and recover | [Instances](nodes.md#instances) |
-| Alerts | Alerts about instances, nodes, resources, licenses and backups, plus alert settings and silences | [Alerts and notifications](alerts.md) |
-| Pending approvals | Deployment operations waiting for approval on nodes that require it; shown only when there are some | [Approve deployment operations](nodes.md#approve-deployment-operations) |
 
 A role's tenant range applies to every tenant operation: opening a tenant outside the range shows that the tenant does not exist or you cannot view it.
 

@@ -51,7 +51,7 @@ The drop-down selects the **Default** node that operations has set. When the def
 - **Selectable** nodes are sorted by free memory, from most to least, and show their free memory, disk and number of tenants. Remote nodes are marked "Not backed up by the platform".
 - Nodes that **cannot be selected now** are dimmed, with the reason on the right: in maintenance, unavailable, disconnected, not enough memory, at its limit, or no browser entry. Hover over the label to read the full explanation.
 
-When no node can be selected, the wizard asks you to wait until a node recovers or leaves maintenance; when memory is short, suspend tenants that are no longer used or add memory to the node. For what each node state means, see [Deployment nodes and instances](nodes.md#node-states).
+When no node can be selected, the wizard asks you to wait until a node recovers or leaves maintenance; when memory is short, suspend tenants that are no longer used or add memory to the node. For what each node state means, see [Manage deployment nodes and instances](nodes.md#node-states).
 
 ### Test tenant settings
 

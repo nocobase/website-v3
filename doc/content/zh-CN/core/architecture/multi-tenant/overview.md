@@ -44,7 +44,7 @@ metaDescription: 了解多租户的平台端与租户端分别做什么、租户
 - **远程节点**：租户变多、本地节点资源不够，或想把部分客户放到单独的服务器上时，可以再接入其他服务器，接入多台也可以。在平台上点击「接入远程节点」，把生成的安装命令拿到服务器上运行，装好 `nocobase-daemon` 就完成接入，步骤见[接入远程节点](platform/remote-nodes.md#接入节点)。客户仍通过平台地址访问，平台把请求转发到租户所在的节点；各节点的状态和资源在运维监控中统一查看。远程节点上的租户目前需要[自行备份](platform/backups.md#需要自行备份的租户)。
 - **私有部署**：租户应用运行在客户自己的服务器上，由客户自行运维。平台只交付安装包和离线许可证。
 
-新建租户时选择部署节点，默认选中默认节点；维护中、连接中断或资源不足的节点不能选。节点的状态、资源和维护见[部署节点与实例](platform/nodes.md)，接入方法见[接入远程节点](platform/remote-nodes.md)。
+新建租户时选择部署节点，默认选中默认节点；维护中、连接中断或资源不足的节点不能选。节点的状态、资源和维护见[管理部署节点与实例](platform/nodes.md)，接入方法见[接入远程节点](platform/remote-nodes.md)。
 
 ## 三类权限分别管什么
 
@@ -68,4 +68,4 @@ metaDescription: 了解多租户的平台端与租户端分别做什么、租户
 
 从[部署平台端](platform/run.md)开始，再[发布版本](platform/publish-versions.md)和[开通租户](platform/create-tenants.md)。
 
-日常运维见[部署节点与实例](platform/nodes.md)、[告警与通知](platform/alerts.md)和[备份与恢复](platform/backups.md)；需要更多服务器时，[接入远程节点](platform/remote-nodes.md)。
+日常运维见[管理部署节点与实例](platform/nodes.md)、[配置告警与通知](platform/alerts.md)和[备份与恢复](platform/backups.md)；需要更多服务器时，[接入远程节点](platform/remote-nodes.md)。

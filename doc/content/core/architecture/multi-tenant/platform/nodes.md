@@ -1,9 +1,20 @@
 ---
-title: Deployment nodes and instances
+title: Manage deployment nodes and instances
 metaDescription: In the operations monitor, view each deployment node's state, resources and capacity, set the default node, enter maintenance, configure node variables, manage tenant instances, and handle nodes that run out of resources and deployment operations that need approval.
 ---
 
 Platform-hosted tenant instances run on **deployment nodes**. The platform includes a local node, `Local Host`, which runs on the same server as the platform. When you need more resources, or want to put some customers on a separate server, [connect remote nodes](remote-nodes.md). Nodes and instances are viewed and managed in the **Operations monitor**.
+
+## Operations monitor
+
+The **Operations monitor** shows how things are running and what needs attention:
+
+| Tab | Contents | Details |
+| --- | --- | --- |
+| Deployment nodes | Each node's state, resources and capacity; entering maintenance, setting the default node and connecting remote nodes | [The node list](#the-node-list), [Connect remote nodes](remote-nodes.md) |
+| Instances | The state and storage use of every tenant instance, where you can view logs, restart, start and recover | [Instances](#instances) |
+| Alerts | Alerts about instances, nodes, resources, licenses and backups, plus alert settings and silences | [Configure alerts and notifications](alerts.md) |
+| Pending approvals | Deployment operations waiting for approval on nodes that require it; shown only when there are some | [Approve deployment operations](#approve-deployment-operations) |
 
 ## The node list
 

@@ -91,7 +91,7 @@ Daemon started.
 | 新租户 | 接收新租户 | 维护中时显示不接收新租户 |
 | nocobase-daemon 版本 | 与平台端一致 | 平台端升级后，需要在节点上升级，见[升级 nocobase-daemon](#升级-nocobase-daemon) |
 
-节点的 CPU、内存和磁盘由 `nocobase-daemon` 上报，和本地节点一样显示趋势、容量和告警，见[部署节点与实例](nodes.md#节点详情)。
+节点的 CPU、内存和磁盘由 `nocobase-daemon` 上报，和本地节点一样显示趋势、容量和告警，见[管理部署节点与实例](nodes.md#节点详情)。
 
 确认没有问题后，点击**退出维护**。退出后节点开始接收新租户。
 

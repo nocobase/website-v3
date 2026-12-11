@@ -44,7 +44,7 @@ Different customers' data lives in their own instances' databases and is invisib
 - **Remote nodes**: when you have more tenants, the local node runs short of resources, or you want to put some customers on a separate server, connect more servers; you can connect several. Click **Connect remote node** on the platform, then run the generated install command on the server to install `nocobase-daemon`, and the node is connected; see [Connect remote nodes](platform/remote-nodes.md#connect-the-node) for the steps. Customers still use the platform address, and the platform forwards requests to the node a tenant runs on; every node's state and resources are shown in the Operations monitor. Tenants on remote nodes currently need to be [backed up by you](platform/backups.md#tenants-you-back-up-yourself).
 - **Self-hosted**: the tenant application runs on the customer's own server and is operated by the customer. The platform only delivers the installer and an offline license.
 
-When creating a tenant, you choose its deployment node; the default node is selected, and nodes in maintenance, disconnected or short of resources cannot be chosen. For node states, resources and maintenance, see [Deployment nodes and instances](platform/nodes.md); for connecting a node, see [Connect remote nodes](platform/remote-nodes.md).
+When creating a tenant, you choose its deployment node; the default node is selected, and nodes in maintenance, disconnected or short of resources cannot be chosen. For node states, resources and maintenance, see [Manage deployment nodes and instances](platform/nodes.md); for connecting a node, see [Connect remote nodes](platform/remote-nodes.md).
 
 ## Three kinds of permissions
 
@@ -68,4 +68,4 @@ For how to give a role access to portals, pages and actions, see [Portal permiss
 
 Start by [deploying the platform](platform/run.md), then [publish a version](platform/publish-versions.md) and [provision tenants](platform/create-tenants.md).
 
-For day-to-day operations, see [Deployment nodes and instances](platform/nodes.md), [Alerts and notifications](platform/alerts.md) and [Backup and recovery](platform/backups.md). When you need more servers, [connect remote nodes](platform/remote-nodes.md).
+For day-to-day operations, see [Manage deployment nodes and instances](platform/nodes.md), [Configure alerts and notifications](platform/alerts.md) and [Backup and recovery](platform/backups.md). When you need more servers, [connect remote nodes](platform/remote-nodes.md).

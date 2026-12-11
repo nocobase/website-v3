@@ -93,7 +93,7 @@ Check these items in **Remote connection**:
 | New tenants | Takes new tenants | Shows that it does not take new tenants while in maintenance |
 | nocobase-daemon version | Matches the platform | After the platform is upgraded, upgrade it on the node; see [Upgrade nocobase-daemon](#upgrade-nocobase-daemon) |
 
-The node's CPU, memory and disk are reported by `nocobase-daemon` and show trends, capacity and alerts like the local node; see [Deployment nodes and instances](nodes.md#node-details).
+The node's CPU, memory and disk are reported by `nocobase-daemon` and show trends, capacity and alerts like the local node; see [Manage deployment nodes and instances](nodes.md#node-details).
 
 When everything is fine, click **Exit maintenance**. The node then starts taking new tenants.
 

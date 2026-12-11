@@ -30,7 +30,7 @@ Platform-hosted tenants run on the same server as the platform until you connect
   | 100 | About 32 GB |
 
 - **Disk**: `storage/` holds the platform database, version packages, the data of tenants on SQLite, uploaded files and backups. Tenant backups are taken daily and kept for 30 days by default, so they take far more space than the tenant data itself; leave plenty of room.
-- **After going live**: check free memory, days of disk left and capacity notes under **Deployment nodes** in the **Operations monitor**; see [Deployment nodes and instances](nodes.md). When resources run short, the platform refuses to create or start tenants; add memory or disk to the server, or connect remote nodes to share the load.
+- **After going live**: check free memory, days of disk left and capacity notes under **Deployment nodes** in the **Operations monitor**; see [Manage deployment nodes and instances](nodes.md). When resources run short, the platform refuses to create or start tenants; add memory or disk to the server, or connect remote nodes to share the load.
 
 ## Create the deployment directory
 
@@ -149,7 +149,7 @@ Open **System settings → Basic information** and confirm the platform time zon
 
 Platform-hosted tenant instances run on **deployment nodes**. When the platform starts, it starts the default `Local Host` node, which runs in the same container as the platform and needs no extra port: browsers reach each tenant through the platform address.
 
-Open the **Deployment nodes** tab of the **Operations monitor** and check that `Local Host` is **Running**. Click it to see its resources, capacity and application service state; see [Deployment nodes and instances](nodes.md). When you need more servers, [connect remote nodes](remote-nodes.md).
+Open the **Deployment nodes** tab of the **Operations monitor** and check that `Local Host` is **Running**. Click it to see its resources, capacity and application service state; see [Manage deployment nodes and instances](nodes.md). When you need more servers, [connect remote nodes](remote-nodes.md).
 
 **Done when**: the administrator can sign in, the License Key is valid, the platform time zone is confirmed and the `Local Host` node is running. Next, [publish a version](publish-versions.md).
 
@@ -164,7 +164,7 @@ The platform provides two health check addresses for different purposes:
 
 The address includes the platform path, for example `https://tenants.example.com/main/api/platformHealth`. No sign-in is needed: it answers 200 when healthy and 503 otherwise, and monitoring only needs the status code. Probe every 30 to 60 seconds and alert after 2 or 3 consecutive 503 responses. Do not use `/api/platformHealth` as Docker's liveness check: it also answers 503 when the database is briefly unavailable, and restarting the platform does not fix that.
 
-For the platform's own operations alerts, see [Alerts and notifications](alerts.md).
+For the platform's own operations alerts, see [Configure alerts and notifications](alerts.md).
 
 ## Upgrade the platform
 

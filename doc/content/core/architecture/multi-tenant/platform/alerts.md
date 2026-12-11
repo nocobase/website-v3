@@ -1,5 +1,5 @@
 ---
-title: Alerts and notifications
+title: Configure alerts and notifications
 metaDescription: View and handle operations alerts, learn each alert's default threshold, choose who receives alerts and whom to notify when nobody handles them, and silence alerts during maintenance or temporarily.
 ---
 

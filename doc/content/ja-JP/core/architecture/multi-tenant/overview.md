@@ -66,6 +66,8 @@ metaDescription: プラットフォームとテナントアプリの役割、テ
 
 ## 次のステップ
 
-[プラットフォームをデプロイ](platform/run.md)し、続いて[バージョンを公開](platform/publish-versions.md)して[テナントを開通](platform/create-tenants.md)します。
+左側のメニューの順に読み進めます。
 
-日々の運用は[デプロイノードとインスタンスの管理](platform/nodes.md)、[アラートと通知の設定](platform/alerts.md)、[バックアップと復旧](platform/backups.md)を参照してください。サーバーを増やすときは[リモートノードを接続](platform/remote-nodes.md)します。
+1. **プラットフォームの準備**：[プラットフォームをデプロイ](platform/run.md)し、[デプロイノードとインスタンスの管理](platform/nodes.md)でノードの準備ができていることを確認します。サーバーを増やすときは[リモートノードを接続](platform/remote-nodes.md)します。
+2. **テナントの提供**：[バージョンを公開](platform/publish-versions.md)して[テナントを開通](platform/create-tenants.md)し、その後[テナントを管理](platform/manage-tenants.md)・[アップグレード](platform/upgrade.md)します。[バックアップと復旧](platform/backups.md)も準備しておきます。
+3. **日々の管理**：[アラートと通知を設定](platform/alerts.md)し、[プラットフォームアカウントと設定の管理](platform/accounts-and-ops.md)でチームのメンバーにアカウントとロールを割り当てます。

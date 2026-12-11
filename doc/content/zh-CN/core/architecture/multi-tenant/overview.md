@@ -66,6 +66,8 @@ metaDescription: 了解多租户的平台端与租户端分别做什么、租户
 
 ## 下一步
 
-从[部署平台端](platform/run.md)开始，再[发布版本](platform/publish-versions.md)和[开通租户](platform/create-tenants.md)。
+按左侧菜单的顺序阅读：
 
-日常运维见[管理部署节点与实例](platform/nodes.md)、[配置告警与通知](platform/alerts.md)和[备份与恢复](platform/backups.md)；需要更多服务器时，[接入远程节点](platform/remote-nodes.md)。
+1. **准备平台**：[部署平台端](platform/run.md)，在[管理部署节点与实例](platform/nodes.md)中确认节点就绪；需要更多服务器时，[接入远程节点](platform/remote-nodes.md)。
+2. **交付租户**：[发布版本](platform/publish-versions.md)、[开通租户](platform/create-tenants.md)，之后[管理租户](platform/manage-tenants.md)、[升级租户](platform/upgrade.md)，并做好[备份与恢复](platform/backups.md)。
+3. **日常管理**：[配置告警与通知](platform/alerts.md)，在[管理平台账号与设置](platform/accounts-and-ops.md)中给团队成员分配账号和角色。

@@ -66,6 +66,8 @@ For how to give a role access to portals, pages and actions, see [Portal permiss
 
 ## Next steps
 
-Start by [deploying the platform](platform/run.md), then [publish a version](platform/publish-versions.md) and [provision tenants](platform/create-tenants.md).
+Read the pages in the order of the menu:
 
-For day-to-day operations, see [Manage deployment nodes and instances](platform/nodes.md), [Configure alerts and notifications](platform/alerts.md) and [Backup and recovery](platform/backups.md). When you need more servers, [connect remote nodes](platform/remote-nodes.md).
+1. **Prepare the platform**: [deploy the platform](platform/run.md) and check that its nodes are ready in [Manage deployment nodes and instances](platform/nodes.md); when you need more servers, [connect remote nodes](platform/remote-nodes.md).
+2. **Deliver tenants**: [publish a version](platform/publish-versions.md) and [provision tenants](platform/create-tenants.md), then [manage](platform/manage-tenants.md) and [upgrade](platform/upgrade.md) them, with [backup and recovery](platform/backups.md) in place.
+3. **Run it day to day**: [configure alerts and notifications](platform/alerts.md), and give your team accounts and roles in [Manage platform accounts and settings](platform/accounts-and-ops.md).

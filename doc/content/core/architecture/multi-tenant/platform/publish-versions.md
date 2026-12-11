@@ -3,7 +3,7 @@ title: Publish versions
 metaDescription: Upload a tenant application's version package manually or push it from CI, rename the application, organize the portal catalog, and release a version to production tenants after testing.
 ---
 
-After the platform is deployed, publish the tenant application on it before provisioning any customer.
+Once the platform is deployed and its deployment nodes are ready, publish the tenant application on it before provisioning any customer.
 
 Each version of the tenant application is a version package (`dist.tar.gz`) that contains the application and all of its portals. Publishing a version takes three steps:
 

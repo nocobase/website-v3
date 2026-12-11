@@ -9,13 +9,28 @@ The multi-tenant platform is an Enterprise edition capability. [Contact us](http
 
 Prepare:
 
-- **A server with Docker and Docker Compose** that can reach the delivered image registry. For an offline installation, load the image first with `docker load -i <image archive>`. Platform-hosted tenant instances run on the same server, so reserve disk and memory for the number of tenants.
+- **A server with Docker and Docker Compose** that can reach the delivered image registry. For an offline installation, load the image first with `docker load -i <image archive>`. Platform-hosted tenant instances run on the same server; see [Plan server resources](#plan-server-resources) to estimate memory and disk.
 - **The platform address**. Production use needs an HTTPS address such as `https://tenants.example.com`: when tenant administrators sign in to a tenant application with their platform account, they go through single sign-on (SSO, one sign-in shared by several applications), which requires HTTPS. To look around first, you can use `http://<server IP>:13000` for now.
 
 Below, `<platform image>` stands for the delivered image name and tag; replace it with the actual value.
 
 > [!NOTE]
 > Settle the platform address before provisioning the first tenant and keep it unchanged after deployment. Tenant addresses, single sign-on and license synchronization are all configured from it; changing it later means adjusting the existing tenant instances, application entries and single sign-on configuration as well.
+
+## Plan server resources
+
+Platform-hosted tenants run on the same server as the platform until you connect [remote nodes](remote-nodes.md). Memory depends mainly on the number of hosted tenants rather than the number of users, because each tenant is a separate running tenant application.
+
+- **Memory**: estimate about 320 MB per tenant. This is the amount the platform reserves when deciding whether another tenant can start; a tenant's actual use varies with its users, data and activity. Dormant tenants use no memory until someone visits them, but the platform still reserves memory for them, so estimate with the total number of hosted tenants. On top of that, leave room for the platform, the operating system and any database on the same server.
+
+  | Hosted tenants | Memory reserved for tenants |
+  | --- | --- |
+  | 10 | About 3.2 GB |
+  | 50 | About 16 GB |
+  | 100 | About 32 GB |
+
+- **Disk**: `storage/` holds the platform database, version packages, the data of tenants on SQLite, uploaded files and backups. Tenant backups are taken daily and kept for 30 days by default, so they take far more space than the tenant data itself; leave plenty of room.
+- **After going live**: check free memory, days of disk left and capacity notes under **Deployment nodes** in the **Operations monitor**; see [Deployment nodes and instances](nodes.md). When resources run short, the platform refuses to create or start tenants; add memory or disk to the server, or connect remote nodes to share the load.
 
 ## Create the deployment directory
 

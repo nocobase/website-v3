@@ -24,7 +24,7 @@ When the purchase order is ready, select **Submit for approval** and choose one 
 
 After it is submitted:
 
-- The approver is notified in the [Inbox](workbench-and-reports.md#inbox), the purchase order appears in the **To approve** column on their [To-dos](workbench-and-reports.md#to-dos) page, and **Waiting for me** in the **Purchases** list includes it too.
+- The approver is notified in the [Inbox](inbox.md), the purchase order appears in the **To approve** column on their [To-dos](workbench-and-reports.md#to-dos) page, and **Waiting for me** in the **Purchases** list includes it too.
 - The [Approval assistant](approval-review.md) starts reviewing it: it checks whether stock or idle devices could cover it, compares past prices and similar requests, and gives a recommendation with a drafted comment. The approver can use it or decide alone.
 - The approver selects **Approve** or **Reject** and writes a comment. The owner is notified of the result.
 

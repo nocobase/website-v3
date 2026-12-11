@@ -25,7 +25,7 @@ Once it is filled in, check the form:
 - Write your changes in **Tell the AI what to change** and click **Adjust**, and the AI organises the original material and the current form again.
 - Nothing is written until you save. Once saved, the changes the AI filled in are marked **AI suggested** in the record's history.
 
-When you create a model, software product or manufacturer, the AI first looks it up on the web and lists the pages it read under **Read from**; it fills in only dates the pages state. Without an available DeepSeek model service, it does not search the web, and the content comes from the model's own knowledge, so check every value. Above the form, records with the same code or name that may be duplicates are listed. When the manufacturer in the text is not in the list, the AI does not create it; you can click **New manufacturer** next to the hint.
+When you create a model, software product or manufacturer, the AI first looks it up on the web and lists the pages it read under **Read from**; it fills in only dates the pages state. When the model in use cannot search the web, it does not search, and the content comes from the model's own knowledge, so check every value. Above the form, records with the same code or name that may be duplicates are listed. When the manufacturer in the text is not in the list, the AI does not create it; you can click **New manufacturer** next to the hint.
 
 For an existing model, software product, manufacturer or category, click **Refine** on its page: the AI checks the record, completes it and corrects it. Values that differ from the original are marked **Changed**, and hovering shows the original value. Saving updates the record.
 

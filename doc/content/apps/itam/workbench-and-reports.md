@@ -1,6 +1,6 @@
 ---
 title: To-dos and reports
-description: "See the risks that need attention and the team's pending work on NocoITAM's To-dos page, view asset, cost, software compliance and operations data in the reports, and handle AI suggestions and notifications in the Inbox."
+description: "See the risks that need attention and the team's pending work on NocoITAM's To-dos page, view asset, cost, software compliance and operations data in the reports."
 ---
 
 ## To-dos
@@ -59,12 +59,3 @@ The days and ratios in the rules are set in the reminder thresholds in **System 
 | **Operations** | **Repairs** (failure rates by model and vendor performance), **Audit results** (coverage and differences of each audit), **Changes** (devices added, disposed of, transferred and changing status in the period) |
 
 All reports share one set of filters: the period (this month, this quarter, this year or custom), location, department and category. Each section is shown as a chart, and its table can be expanded; every table can be exported with **Export CSV**. **Interpret this report** asks Asset Steward to interpret the report with the current filters: the most important figures and changes, anything unusual, and one recommendation.
-
-## Inbox
-
-The **Inbox** has two views:
-
-- **AI suggestions**: suggestions the background Agents have prepared for you, including the [Approval assistant](approval-review.md)'s reviews of the requests you are to approve, and the plans prepared by [MDM difference follow-up](mdm-follow-up.md). Select one and handle it on the right: approve or reject an approval suggestion directly with the drafted comment, tick an MDM plan's steps and carry them out, or ignore it. If you do nothing, nothing changes. This view appears only when there are AI suggestions, and then it opens by default.
-- **Notifications**: someone has asked for your approval, your request has a result, an audit task has started, a device you own is overdue from a loan, a leaver holds assets you own, or someone has @mentioned you or replied to you in a comment. Select one to see the related record on the right.
-
-The number beside **Inbox** in the menu is the total of AI suggestions waiting for you and unread notifications.

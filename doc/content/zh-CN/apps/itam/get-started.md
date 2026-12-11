@@ -52,7 +52,7 @@ APP_SAMPLE_DATA=true pnpm dev
 
 资产管家和后台 Agent 需要模型服务，其他功能不需要。新安装的系统里还没有，要先在 **系统设置 › AI › 模型服务**中添加一个模型服务并填入密钥，比如 DeepSeek、OpenAI、Claude、Gemini 或通义千问。
 
-后台 Agent 和各处 AI 辅助使用列表中排在最前的已启用对话模型。联网搜索需要一个 DeepSeek 模型服务；见[模型、技能和指令](agents.md#模型技能和指令)。
+后台 Agent 和各处 AI 辅助使用列表中排在最前的已启用对话模型。联网搜索需要支持联网的模型，例如使用官方地址的 DeepSeek、OpenAI、Claude、Gemini 或通义千问；见[模型、技能和指令](agents.md#模型技能和指令)。
 
 ## 正式使用
 

@@ -204,6 +204,10 @@
         },
         {
           "type": "page",
+          "path": "itam/inbox"
+        },
+        {
+          "type": "page",
           "path": "itam/master-data"
         }
       ]

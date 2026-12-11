@@ -139,13 +139,14 @@ From then on, employee accounts, roles and portal permissions are managed by the
 
 ## Self-hosted tenants
 
-With **Self-hosted**, the platform only stores the tenant information and issues a license; it does not deploy an instance, and the customer installs the tenant application on their own server. After provisioning:
+With **Self-hosted**, the platform only stores the tenant information and issues a license; it does not deploy an instance, and the customer installs the tenant application on their own server. You download the license file from the platform, and the customer imports it into their own tenant application:
 
-1. In the **Delivery & version** tab of the tenant details, download the license file and the tenant configuration file.
-2. Give both files to the customer together with the installation package.
-3. After installing the tenant application, the customer signs in as the local administrator and imports the license file in **System settings → Version and license**.
+1. **Download two files from the platform**: in the **Delivery & version** tab of the tenant details, click **Download license file** and **Download tenant configuration file** (`nocobase-tenant.env`).
+2. **Hand them over**: give both files to the customer together with the installation package, then **register the delivery** in the same tab.
+3. **The customer deploys**: before starting the tenant application for the first time, the customer puts `nocobase-tenant.env` in the deployment directory next to `dist/`, then starts the application.
+4. **The customer imports the license**: the customer signs in to **their own tenant application** as the initial administrator and, in the tenant application's **System settings → Version and license**, clicks **Import license file** and chooses the license file from step 1. Until then, only the initial administrator can sign in.
 
-These tenants show as **Customer-run** in the list.
+These tenants show as **Customer-run** in the list. When you later renew or adjust portals, download the new license file from the platform in the same way, and the customer imports it again in the same place of the tenant application.
 
 ## Create a test tenant from a production tenant
 

@@ -55,15 +55,17 @@ When no node can be selected, the wizard asks you to wait until a node recovers 
 
 ### Test tenant settings
 
-When the purpose is **Test**, also set:
+Test tenants are for checking new versions and reproducing customer problems internally. They are not counted in the production statistics and can use versions still in testing. When you set the purpose to **Test**, **Test tenant settings** appear in the basic information, deciding how long the tenant lasts, what happens when it expires, and whether it can reach real people:
 
-![The test tenant settings shown when the purpose is Test: validity period, deletion on expiry and isolation from the outside.](/assets/core/multi-tenant/platform-tenant-test-options.png)
-
-| Setting | Description |
+| Setting | How to choose |
 | --- | --- |
-| Valid for | 7 days, 30 days (the default), 1 year or a custom date |
-| Delete when expired | When selected, the tenant is deleted together with its instance and data when it expires, and cannot be restored. Otherwise the tenant becomes **Expired** and its data is kept |
-| Isolated from the outside | On by default: the test tenant sends no text messages, emails, Feishu or WeCom notifications to real people, calls no integration endpoints, and turns off all scheduled reminders. The version must support it; self-hosted tenants cannot turn it on |
+| Valid for | How long you need it: 7 days, 30 days (the default), 1 year, or a custom date |
+| Delete when expired | Select it for a short-lived trial you will not keep: when it expires, the tenant is deleted together with its instance and data and cannot be restored. Otherwise the tenant becomes **Expired** and its data stays |
+| Isolated from the outside | On by default; keep it on. The test tenant then sends no text messages, emails, Feishu or WeCom notifications to real people, calls no connected external systems, and turns off all scheduled reminders. The chosen version must support it; self-hosted tenants cannot turn it on |
+
+![The test tenant settings that appear in the basic information when the purpose is Test.](/assets/core/multi-tenant/platform-tenant-test-options.png)
+
+To create a test tenant from a production tenant's setup, start from that tenant's details; see [Create a test tenant from a production tenant](#create-a-test-tenant-from-a-production-tenant).
 
 ### Portals
 

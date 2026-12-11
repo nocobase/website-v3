@@ -66,7 +66,7 @@ Add `~/.local/bin` to your `PATH` as suggested so you can run the `nocobase-daem
 
 ### Choose whether to take new tenants right away
 
-Back in the browser, the wizard detects the node and shows that `lab-node-01` registered, is waiting for its management connection and is starting its application service, then that it is connected, together with the state of its management connection, application service and addresses and the `nocobase-daemon` version. If the application service fails to start, the wizard asks you to run `nocobase-daemon logs` on the server to see why.
+Back in the browser, the wizard detects the node and shows that `lab-node-01` registered, is waiting for its management connection and is starting its application service, then that it is connected, together with the state of its management connection, application service and addresses and the `nocobase-daemon` version. If the application service fails to start, the wizard asks you to run `nocobase-daemon logs` on the server to see why. If the platform cannot reach any of the node's entries, the wizard says "lab-node-01 is connected, but the platform cannot reach its entries, so no tenant can run here yet."; check the addresses, port and firewall as described in [Troubleshooting](#troubleshooting).
 
 Once connected, **After connecting** offers two choices, with **Take new tenants now** selected by default:
 
@@ -110,7 +110,7 @@ The **⋯** menu at the top right of the node details has two actions:
 - **Reconnect**: opens the connection wizard with the node's current settings and generates a new install command. After you run it on the node server, the node connects to the platform again; its node ID and the instances on it stay the same. Use it to resume after revoking the credential, after reinstalling on the same server, or to change the node's addresses and port.
 - **Revoke credential**: the node disconnects from the platform immediately, and until it is reconnected nothing can be deployed, upgraded, restarted or reconfigured on it. The dialog says how many tenants are on the node, and you type the node name to confirm. Use it when a server is retired or the credential may have leaked.
 
-Revoking the credential does not stop the applications on the node or remove the node from the platform: the tenants keep running, and the node details say that the node's credential has been revoked.
+Revoking the credential does not stop the applications on the node or remove the node from the platform: the tenants keep running. The node shows as unavailable because its credential has been revoked, and the top of its details offers **Reconnect**.
 
 ## Maintain the node server
 

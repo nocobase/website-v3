@@ -46,7 +46,7 @@ Platform-hosted tenants also need a **Database**, whose type cannot change after
 
 ### Choose a deployment node
 
-The drop-down selects the **Default** node that operations has set. When the default node cannot be used right now, or no default node is set, it selects the **Recommended** node instead, the selectable node with the most free memory, and says why below. You can still choose another node.
+The drop-down selects the **Default** node that operations has set. When the default node cannot be used right now, or no default node is set, it selects the **Recommended** node instead, the selectable node with the most free memory; the default node is greyed out in the drop-down with the reason it cannot be chosen. You can still choose another node.
 
 - **Selectable** nodes are sorted by free memory, from most to least, and show their free memory, disk and number of tenants. Remote nodes are marked "Not backed up by the platform".
 - Nodes that **cannot be selected now** are dimmed, with the reason on the right: in maintenance, unavailable, disconnected, not enough memory, at its limit, or no browser entry. Hover over the label to read the full explanation.

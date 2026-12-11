@@ -34,8 +34,10 @@ Click the question mark next to the state at any time to read the explanation.
 | --- | --- | --- |
 | Running | The node is healthy | Yes |
 | Disconnected | The platform cannot reach the remote node's management connection. Its applications are still reachable, but nothing can be deployed, upgraded or restarted, and its resource data stops updating | No |
-| Unavailable | The applications on the node cannot be reached, and every tenant on it is affected; deal with it quickly. It returns to running automatically after two successful checks in a row | No |
+| Unavailable | The applications on the node cannot be reached, the remote node is offline, or its credential has been revoked. Every tenant on it is affected; deal with it quickly. Once the applications can be reached again, it returns to running after two successful checks in a row; after the credential is revoked, [reconnect](remote-nodes.md#reconnect-or-revoke-the-credential) the node | No |
 | In maintenance | Set manually by operations, or a remote node connected without taking new tenants yet. Existing tenants keep running; no new tenants are accepted | No |
+
+The list states the reason under each state. For an unavailable node, it says whether the applications cannot be reached, the node is offline or its credential has been revoked, and for how long. For a disconnected node, it says how long the connection has been down, and for a node in maintenance, who started it and when. When a running node cannot start one more tenant, it says whether memory is short or the limit is reached.
 
 ### The platform backup column
 
@@ -58,7 +60,15 @@ Click a node's name to open its details.
 | Top 5 by storage | The hosted tenants with the most database and file storage combined, and their growth over the last 30 days. Click **View all** to open the **Instances** tab sorted by storage |
 | Node information | Node ID, type, address, application service state, listening address, data directory and last report time |
 
-When a node has a problem, red text under the title states the problem and what to do, for example to clean up data or add disk space when the disk is nearly full, together with the tenants that use the most storage.
+When a node has a problem, a card at the top of its details states the problem, how many tenants are affected and what to do, with the matching actions:
+
+- **Offline, or applications cannot be reached**: steps to check `nocobase-daemon` or the entry address on the node server, with **Recheck** and **View affected tenants**.
+- **Credential revoked**: click **Reconnect** to manage the node again.
+- **Disconnected**: the commands to check and start `nocobase-daemon`.
+- **Short of memory or at the limit**: disable tenants no longer used, add memory, or create new tenants on another node.
+- **Resource alerts**: for example, clean up data or add disk space when the disk is nearly full.
+
+While a node is offline or its credential is revoked, the resource trends say since when no new data has arrived.
 
 The **Configuration** note in Node information tells you where to change the listening address, port and data directory: for the local node, in the platform's `config.yml` (`deployment.nodes.<node ID>`), then restart the platform; for a remote node, in `~/.nocobase-daemon/config.yml` on the node's server; see [Configuration file](remote-nodes.md#configuration-file). After changing it, click **Check again** to probe the node again immediately.
 
@@ -74,7 +84,7 @@ Otherwise, the **Capacity** card states the reason, for example that free memory
 
 ## Set the default node
 
-Click **Set as default node** at the top right of the node details. It is then selected by default when creating a tenant, and can still be changed. While the default node is in maintenance, unavailable, disconnected or short of memory, new tenants select the **Recommended** node instead, the selectable node with the most free memory. When no default node is set, the recommendation is also based on free memory.
+Click **Set as default node** at the top right of a running node's details. It is then selected by default when creating a tenant, and can still be changed. While the default node is in maintenance, unavailable, disconnected or short of memory, new tenants select the **Recommended** node instead, the selectable node with the most free memory. When no default node is set, the recommendation is also based on free memory.
 
 ## Enter and exit maintenance
 

@@ -41,7 +41,7 @@ Each tenant goes through three steps, and the tenant application pauses briefly 
 2. **Upgrade**: deploy the new version, run the database migrations and install the licensed portals in the new version.
 3. **Health check**: confirm that the instance is running normally.
 
-The **Upgrade records** tab of the version details shows each upgrade's progress, duration and result for each tenant, along with the logs. If the tenant's node requires approval, the status shows **Waiting for Deployment approval**, and the upgrade continues once another person with permission to approve deployment operations approves it in the **Pending approvals** tab of the **Operations monitor**; see [Approve deployment operations](nodes.md#approve-deployment-operations).
+The **Upgrade records** tab of **Apps & versions** shows each upgrade's progress, duration and result for each tenant, along with the logs. If the tenant's node requires approval, the status shows **Waiting for approval**, and the upgrade continues once another person with permission to approve deployment operations approves it in the **Pending approvals** tab of the **Operations monitor**; see [Approve deployment operations](nodes.md#approve-deployment-operations).
 
 ![Upgrade records: each tenant's result and duration, with the logs and rollback entries.](/assets/core/multi-tenant/platform-upgrade-record.png)
 

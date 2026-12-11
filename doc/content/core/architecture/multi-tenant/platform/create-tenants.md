@@ -69,7 +69,7 @@ To create a test tenant from a production tenant's setup, start from that tenant
 
 ### Portals
 
-Select the portals the customer has bought. The list contains every portal in the chosen version; the screenshot selects Equipment and Reagents but not Inspections.
+Select the portals the customer has bought. The list contains every portal in the chosen version; in the screenshot the version has a single portal, Equipment.
 
 For portals that are often sold together, [set up a common combination](publish-versions.md#set-up-common-combinations) in advance. Choose it in **Apply a common combination** to fill in its portals and user counts, which you can still adjust. Portals of the combination that the version does not contain are left out.
 
@@ -127,7 +127,7 @@ Common statuses in the tenant list:
 
 ## Check that tenant administrators can sign in
 
-Click **Open application** at the top of the tenant details to open the tenant application's sign-in page. For tenants with platform sign-in turned on, the page shows **Sign in with platform account** at the bottom.
+Click **Open app** in the provisioning-complete notice, or the address under **Basic information** in the tenant details, to open the tenant application's sign-in page. For tenants with platform sign-in turned on, the page shows **Sign in with platform account** at the bottom.
 
 ![The tenant application's sign-in page.](/assets/core/multi-tenant/tenant-sign-in.png)
 

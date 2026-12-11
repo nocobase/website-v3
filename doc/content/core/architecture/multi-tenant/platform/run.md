@@ -124,7 +124,7 @@ Open `<address>/main/` and sign in with `nocobase` and the password you set. On 
 
 ![The platform's Tenants page, with the Operations and Administration menu groups on the left.](/assets/core/multi-tenant/platform-tenants.png)
 
-The left menu has two groups:
+The left menu has two groups, **Operations** and **Administration**:
 
 | Menu | Used for |
 | --- | --- |
@@ -133,9 +133,10 @@ The left menu has two groups:
 | Apps & versions | Uploading version packages, publishing versions and upgrading tenants |
 | Portal catalog | Viewing the portals registered from version packages, editing their display names and descriptions, and maintaining common portal combinations |
 | Operations monitor | Deployment nodes, instances, alerts and deployment operations awaiting approval |
-| Accounts, Roles & permissions | Platform staff accounts and what they can do |
+| Accounts | Accounts of platform staff and tenant administrators |
+| Roles & permissions | What platform staff can do and which tenants they can operate on |
 | Logs | Sign-in and operation logs |
-| System settings | Platform settings such as basic information and time zone, sign-in security, notifications, backup, AI models, API keys and license |
+| System settings | Basic information (including the platform time zone), login and security, notifications, backup, AI and models, API keys and license |
 
 ## Enter the License Key
 

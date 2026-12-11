@@ -41,7 +41,7 @@ metaDescription: 既存のテナントを新しいバージョンにアップグ
 2. **アップグレード**：新しいバージョンをデプロイし、データベースのマイグレーションを実行して、新しいバージョンのライセンス済みポータルをインストールします。
 3. **ヘルスチェック**：インスタンスが正常に稼働していることを確認します。
 
-バージョン詳細の **Upgrade records** タブでは、各アップグレードの進行状況、所要時間、テナントごとの結果とログを確認できます。テナントのノードで承認が必要な場合、状態は **Waiting for Deployment approval** と表示され、デプロイ操作を承認する権限を持つ別の人が **Operations monitor** の **Pending approvals** タブで承認すると続行します。詳しくは[デプロイ操作の承認](nodes.md#デプロイ操作の承認)を参照してください。
+**Apps & versions** の **Upgrade records** タブでは、各アップグレードの進行状況、所要時間、テナントごとの結果とログを確認できます。テナントのノードで承認が必要な場合、状態は **Waiting for approval** と表示され、デプロイ操作を承認する権限を持つ別の人が **Operations monitor** の **Pending approvals** タブで承認すると続行します。詳しくは[デプロイ操作の承認](nodes.md#デプロイ操作の承認)を参照してください。
 
 ![Upgrade records：各テナントの結果、所要時間、ログとロールバックの入口。](/assets/core/multi-tenant/platform-upgrade-record.png)
 

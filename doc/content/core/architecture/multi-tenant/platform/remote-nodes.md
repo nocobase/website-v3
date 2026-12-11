@@ -1,58 +1,59 @@
 ---
-title: Add remote nodes
-metaDescription: Add a remote node to the platform by installing nocobase-daemon on another server so it can run tenant instances, and learn its configuration file, common commands and upgrades.
+title: Connect remote nodes
+metaDescription: Connect another server to the platform as a remote node from the operations monitor, choose whether it takes new tenants right away, check that it works, and reconnect it or revoke its credential.
 ---
 
-Platform-hosted tenants run on the `Local Host` node, on the same server as the platform, by default. When you have more tenants, need more resources, or want to put some customers on a separate server, add a remote node: install `nocobase-daemon` on another server, and once it registers with the platform you can provision tenants on that server. Tenants are still reached through the platform address, so customers never need to access the node directly.
+Platform-hosted tenants run on the `Local Host` node, on the same server as the platform, by default. When you have more tenants, need more resources, or want to put some customers on a separate server, connect a remote node: install `nocobase-daemon` on another server, and once it registers with the platform you can provision tenants on that server. Tenants are still reached through the platform address, so customers never need to access the node directly.
 
-The example below has the provider add a server named `lab-node-01`. Its internal address is `192.168.0.5` and its application service uses port `13101`. Once it is connected, the new customer Fabrikam Lab is provisioned on it.
+The example below has the provider add a server named `lab-node-01`. Its internal address is `192.168.0.5` and its application service uses port `13101`. It is first connected without taking new tenants; after checking it, the provider opens it and provisions the new customer Fabrikam Lab on it.
 
 ## Before you start
 
-- **A Linux server** with Node.js 24 or later (check with `node --version`) and `curl`. A regular user is enough; root is not required.
-- **The node can reach the platform address**, for example `https://tenants.example.com/main`. The node uses it to download the installation package, register, and keep a management connection (WebSocket) open.
-- **The platform can reach the node's application port** through the node's internal or public address. Allow this port in the node's firewall.
-- **Version packages are built for the node's platform**: the same operating system, CPU architecture and Node.js version as the node. See [Publish versions](publish-versions.md) for how to build them.
-- **A platform account that can configure runtime nodes**, such as a super administrator.
+- **A Linux server** with Node.js 24 or later (check with `node --version`) and `curl`.
+- **The node can reach the platform address**, for example `https://tenants.example.com/main`. The node uses it to download the installer, register, and keep a management connection.
+- **The platform can reach the node's application port**, through the node's internal or public address. Open this port in the node's firewall.
+- **Version packages built for the node**: the operating system, CPU architecture and Node.js version must match the node's. See [Publish versions](publish-versions.md#prepare-the-version-package) for building.
+- **A platform account that can connect nodes**, such as a super administrator or the preset **SRE** role.
 
-When the platform uses HTTPS, the node verifies the platform's certificate. A node can also connect while the platform is only reachable over HTTP, but the registration token and node credential then travel in plaintext, so do this only on a trusted internal network.
+When the platform uses HTTPS, the node verifies the platform's certificate. A platform that is only reachable over HTTP for now can still be connected, but the connection token and management traffic travel in plain text, so do this only on a trusted internal network.
 
-## Add the node
+> [!NOTE]
+> The platform does not back up tenants on remote nodes. Plan how to back them up before connecting the node, and register an external backup on the platform before each upgrade; see [Tenants the platform does not back up](backups.md#tenants-the-platform-does-not-back-up).
 
-Sign in with the platform's real address (not `localhost` or `127.0.0.1`: the installation command uses the platform address in your browser), open **System settings → More settings → Runtime nodes**, and click **Add remote node**.
+## Connect the node
 
-![The Runtime nodes list: Local Host, which runs with the platform, and the connected remote node lab-node-01. Add remote node is at the top right.](/assets/core/multi-tenant/remote-node-list.png)
+Sign in with the platform's real address (not `localhost` or `127.0.0.1`: the install command uses the platform address in your browser, and the node cannot reach the platform through those), open the **Deployment nodes** tab of the **Operations monitor**, and click **Connect remote node** at the top right.
 
-The wizard has two steps: fill in the node settings, then run the generated installation command on the server.
+The wizard has two steps: fill in the node configuration, then run the generated install command on the server.
 
-### Fill in the node settings
+### Fill in the node configuration
 
-![Step 1: the node name, application service listener and application addresses.](/assets/core/multi-tenant/remote-node-wizard-prepare.png)
+![Step 1: enter the node name, listening address, port and addresses.](/assets/core/multi-tenant/remote-node-wizard-prepare.png)
 
 | Field | What to enter |
 | --- | --- |
-| Node name | The name shown on the platform, for example `lab-node-01` |
-| Listen IP | The address the application service listens on. The default is **all interfaces** (`0.0.0.0`); to accept only a reverse proxy on the same server, choose **A specific IP** and enter `127.0.0.1` |
-| Port | The application service port, `13001` by default. Leave it empty to let the system assign one, but use a fixed port when you enter an internal address |
-| Internal address | The address the platform uses to reach the node's application service on the internal network: `http://` or `https://` plus host and port, with no path, for example `http://192.168.0.5:13101` |
-| Public address | The address the platform uses to reach the node over the internet, for example `https://apps.example.com` served by a reverse proxy on the node |
-| Allow an untrusted platform certificate | Turn this on only when the platform uses a self-signed certificate; the node then stops verifying the platform's certificate. Keep it off in production |
+| Node name | The name shown in the platform, such as `lab-node-01` |
+| Listening address | The address the application service listens on. **All interfaces (0.0.0.0)** by default; to allow only a reverse proxy on the same machine, choose a specific address and enter `127.0.0.1` |
+| Port | The application service port, `13001` by default. Leave it empty to let the system choose, but use a fixed port when you enter an internal address |
+| Internal address | The address the platform uses to reach the node on the internal network: `http://` or `https://` plus host and port, without a path, such as `http://192.168.0.5:13101` |
+| Public address | The node's address on the internet, such as `https://apps.example.com` for a reverse proxy on the node |
+| Allow untrusted certificates | Only needed when the platform uses a self-signed certificate or is reached over HTTPS by IP address; the node then stops verifying the platform's certificate. Keep it off in production |
 
-Enter at least one of the internal and public addresses. When both are set, the platform uses the internal address first and falls back to the public address when the internal one is unreachable. When a reverse proxy serves the node, it must forward the application paths, the `/__live` health check path and WebSocket connections.
+Enter at least one of the internal and public addresses. When both are set, the platform uses the internal address first and falls back to the public address when the internal one cannot be reached. When the node is reached through a reverse proxy, the proxy must forward the application paths, the health check path `/__live` and WebSocket.
 
-These settings are written to `~/.nocobase-daemon/config.yml` on the node; change them there later, see [Configure nocobase-daemon](#configure-nocobase-daemon).
+These settings are written to `~/.nocobase-daemon/config.yml` on the node. To change them later on the node, see [Configuration file](daemon.md#configuration-file).
 
-### Run the installation command on the server
+### Run the install command on the server
 
-Click **Next: install** and the wizard generates an installation command. It contains a one-time registration token that works once and expires after 10 minutes; when it expires, click **Regenerate command**.
+Click **Next** and the wizard generates an install command. The command contains a one-time connection token that can be used once and is valid for 10 minutes; once it expires, close the wizard and start again.
 
-Sign in to the node server as the user that will run `nocobase-daemon`, then paste and run the command. In the example it looks like this, with `<registration-token>` generated by the wizard:
+Sign in to the node server as the user that will run `nocobase-daemon`, then paste and run the command. `nocobase-daemon` is installed in that user's home directory and does not need root. In the example the command looks like this, with `<connection token>` generated by the wizard:
 
 ```bash
-curl -fsS --no-location https://tenants.example.com/main/api/deployment/daemon/dist/installScript | sh -s -- --server https://tenants.example.com/main --token <registration-token> --name lab-node-01 --listen 0.0.0.0 --port 13101 --internal-address http://192.168.0.5:13101
+curl -fsS --no-location https://tenants.example.com/main/api/deployment/daemon/dist/installScript | sh -s -- --server https://tenants.example.com/main --token <connection token> --name lab-node-01 --listen 0.0.0.0 --port 13101 --internal-address http://192.168.0.5:13101
 ```
 
-The command checks the Node.js version, downloads `nocobase-daemon` from the platform and verifies its checksum, installs it in `~/.local/share/nocobase-daemon`, writes the configuration, registers with the platform using the token, and starts it in the background. The last lines of output look like this:
+The command checks the Node.js version, downloads `nocobase-daemon` from the platform and verifies its digest, installs it in `~/.local/share/nocobase-daemon`, writes the configuration, registers with the platform using the token, and starts it in the background. The last lines of output look like this:
 
 ```text
 nocobase-daemon is installed: /home/nocobase/.local/bin/nocobase-daemon
@@ -61,167 +62,75 @@ Registered node tkkmh20pu9b0.
 Daemon started.
 ```
 
-Add `~/.local/bin` to `PATH` as suggested so you can run `nocobase-daemon` directly.
+Add `~/.local/bin` to your `PATH` as suggested so you can run the `nocobase-daemon` command directly.
 
-Back in the browser, the wizard detects the node automatically.
+### Choose whether to take new tenants right away
 
-![Step 2: after the installation command runs, the wizard shows the node as connected.](/assets/core/multi-tenant/remote-node-wizard-install.png)
+Back in the browser, the wizard detects the node and shows that it has registered and is waiting for the management connection and application service, then that `lab-node-01` is connected, together with the state of its management connection, application service and addresses.
 
-**Done when**: the wizard shows `lab-node-01 is connected.`, with the management connection Online, the Host Ready, and the internal or public address Reachable.
+Once connected, the bottom of the wizard has a **Take new tenants now** option, selected by default:
 
-## Check that the node is available
+- **Selected**: after you click **Done**, the node can be chosen when creating tenants.
+- **Cleared**: after you click **Done**, the node shows as **In maintenance**, not enabled after connecting, and takes no new tenants; alerts are still sent. Use this to check the node, install backup tools or run load tests before opening it.
 
-Click **Open node**, or click the node's name in the Runtime nodes list, to open its details. Remote nodes are tagged **Remote** in the list.
+In the example, the provider clears this option to check the node first.
 
-![The Overview tab of the node details: all checks passed.](/assets/core/multi-tenant/remote-node-detail.png)
+**Done when**: the node appears in the Deployment nodes list with a **Remote** label; a node that takes new tenants is **Running**, and one that does not is **In maintenance**.
 
-On the **Overview** tab, look at three checks:
+## Check that the node works
 
-| Check | Normal state | Meaning |
+Click `lab-node-01` in the node list to open its details. A remote node's details have an extra **Remote connection** section compared with the local node.
+
+Check these items in **Remote connection**:
+
+| Item | Normal state | Meaning |
 | --- | --- | --- |
-| Node management connection | Online | `nocobase-daemon` is connected to the platform. While it is offline you cannot deploy or manage instances on the node; applications already running there are not affected |
-| App Host | Ready | The service that runs tenant applications on the node has started |
-| Application access addresses | Reachable | The platform can reach the node through its internal or public address. After changing an address, click the refresh button next to it to probe again |
+| Management connection | Connected | `nocobase-daemon` keeps a connection with the platform. When it is lost, the node shows as disconnected: nothing can be deployed, upgraded or restarted on it, but applications already running on the node are not affected |
+| Application service | Ready | The service that runs tenant applications on the node has started |
+| Internal entry / public entry | Reachable | The platform can reach the node through this address. When an address is invalid or unreachable, the reason is shown next to it |
+| New tenants | Takes new tenants | Shows that it does not take new tenants while in maintenance |
+| nocobase-daemon version | Matches the platform | After the platform is upgraded, upgrade it on the node; see [Upgrade nocobase-daemon](daemon.md#upgrade-nocobase-daemon) |
 
-The node also appears on the **Deployment nodes** tab of the **Operations monitor**, with its instance and tenant counts, just like `Local Host`.
+The node's CPU, memory and disk are reported by `nocobase-daemon` and show trends, capacity and alerts like the local node; see [Deployment nodes and instances](nodes.md#node-details).
+
+When everything is fine, click **Exit maintenance**. The node then starts taking new tenants.
 
 ## Provision tenants on the remote node
 
-When the platform has more than one available node, the first step of the new tenant wizard shows **Deployment node**. Choose `lab-node-01`; fill in the other fields as described in [Provision tenants](create-tenants.md).
+When creating a tenant, choose `lab-node-01` in the **Deployment node** drop-down; for the other fields, see [Provision tenants](create-tenants.md). Remote nodes are marked "Not backed up by the platform" in the drop-down.
 
-![Choosing lab-node-01 as the deployment node for a new tenant.](/assets/core/multi-tenant/remote-node-tenant.png)
+Only versions built for the chosen node's platform can be selected. After provisioning, the tenant's instance runs on `lab-node-01`, its address stays under the platform domain, and the platform forwards requests to the node.
 
-Only versions built for the selected node's platform can be chosen. After provisioning, the tenant's instance runs on `lab-node-01`, its address stays under the platform domain, and the platform forwards requests to the node.
+## Reconnect or revoke the credential
 
-## Adjust the node's usage policy
+The **⋯** menu at the top right of the node details has two actions:
 
-On the **Configuration** tab of the node details, the **Platform settings** at the top can be changed directly and take effect immediately:
+- **Reconnect**: opens the connection wizard with the node's current settings and generates a new install command. After you run it on the node server, the node connects to the platform again; its node ID and the instances on it stay the same. Use it to resume after revoking the credential, after reinstalling on the same server, or to change the node's addresses and port.
+- **Revoke credential**: the node disconnects from the platform immediately, and until it is reconnected nothing can be deployed, upgraded, restarted or reconfigured on it. The dialog says how many tenants are on the node, and you type the node name to confirm. Use it when a server is retired or the credential may have leaked.
 
-| Setting | Effect |
-| --- | --- |
-| Allow new deployments | When on, new tenants can be provisioned on this node; new nodes have it on by default. When off, the node accepts no new tenants and existing tenants keep running |
-| Require deployment approval | When on, every deployment on this node must be approved by another authorized person |
-| Default target | Makes this node the default deployment node in place of the current one |
-| Environment variables | Provide the configuration variables declared by version packages to the instances on this node |
-
-![The Configuration tab of the node details: platform settings at the top, the configuration reported by the node below.](/assets/core/multi-tenant/remote-node-config.png)
-
-**Configuration reported by the node** below shows the listen address, internal address, public address and `nocobase-daemon` version from the node's `config.yml`. These values can only be changed on the node.
-
-## Configure nocobase-daemon
-
-### Where the configuration file is
-
-The configuration file is `~/.nocobase-daemon/config.yml` in the home directory of the user running `nocobase-daemon`. The same directory also holds the node credential, logs and the data of the tenant applications on the node, so back it up and do not delete it.
-
-To use another location instead of `~/.nocobase-daemon`, set the `NOCOBASE_DAEMON_HOME` environment variable before running any `nocobase-daemon` command. One directory can connect to only one platform; to connect the same server to another platform, give that one a different `NOCOBASE_DAEMON_HOME`.
-
-### Settings
-
-The configuration file of the example node:
-
-```yaml
-schemaVersion: 1
-server:
-  url: https://tenants.example.com/main
-  tls:
-    allowUntrusted: false
-node:
-  name: lab-node-01
-  appHost:
-    type: in-process
-    listen: 0.0.0.0
-    port: 13101
-    directory: hosts/default
-  addresses:
-    internal: http://192.168.0.5:13101
-    public: null
-```
-
-| Setting | Description |
-| --- | --- |
-| `server.url` | The platform address, including the `/main` path. It must be the platform the node registered with |
-| `server.tls.allowUntrusted` | Whether to skip verifying the platform's certificate; applies to HTTPS only. Keep it `false` in production |
-| `node.name` | The node name shown on the platform. It is not the node ID; changing it keeps the node's link to its instances |
-| `node.appHost.type` | Always `in-process` |
-| `node.appHost.listen` | The address the application service listens on. When omitted, it listens on `127.0.0.1` only |
-| `node.appHost.port` | The application service port. When omitted, the system assigns one, which can differ at each start |
-| `node.appHost.directory` | The runtime and data directory of the tenant applications, relative to `~/.nocobase-daemon`. Do not change it |
-| `node.addresses.internal` | The internal address the platform uses to reach the node: `http://` or `https://` plus host and port, with no path. `null` means not configured |
-| `node.addresses.public` | The public address the platform uses to reach the node, in the same format |
-
-### Restart after changing the configuration
-
-After editing `config.yml`, restart `nocobase-daemon`:
-
-```bash
-nocobase-daemon stop
-nocobase-daemon start
-```
-
-After the restart, the node reports its new configuration, the platform probes the addresses again, and the reported values on the node's **Configuration** tab update. While it is stopped, the tenant applications on this node are stopped too, so do this in a maintenance window.
-
-## Common commands
-
-Run these commands on the node server as the user that installed `nocobase-daemon`:
-
-| Command | What it does |
-| --- | --- |
-| `nocobase-daemon status` | Shows whether it is running and the Host state; normally prints `Daemon running. App Host ready on port 13101.` |
-| `nocobase-daemon status --json` | Prints the status as JSON for monitoring scripts, for example `{"running":true,"hostReady":true,"port":13101}` |
-| `nocobase-daemon logs` | Shows the most recent part of the background log |
-| `nocobase-daemon stop` | Stops `nocobase-daemon`; the tenant applications on the node stop with it |
-| `nocobase-daemon start` | Starts it in the background |
-| `nocobase-daemon start --foreground` | Runs it in the foreground, for process managers such as systemd |
-| `nocobase-daemon update --check` | Checks whether the platform offers a newer version |
-| `nocobase-daemon update` | Upgrades to the newer version the platform offers; see [Upgrade nocobase-daemon](#upgrade-nocobase-daemon) |
-
-The background process started by the installation command does not start again after the server reboots. To start it at boot, first stop the background process with `nocobase-daemon stop`, then let systemd or a similar tool run it in the foreground. For a user named `nocobase`:
-
-```ini
-[Unit]
-Description=NocoBase Daemon
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-User=nocobase
-ExecStart=/home/nocobase/.local/bin/nocobase-daemon start --foreground
-Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target
-```
-
-## Upgrade nocobase-daemon
-
-New versions of `nocobase-daemon` ship with the platform. After [upgrading the platform](run.md#upgrade-the-platform), run on each remote node:
-
-```bash
-nocobase-daemon update --check
-nocobase-daemon update
-```
-
-`update` downloads the new version from the platform, verifies it and switches to it, keeping the previous version. A running `nocobase-daemon` finishes its current work and restarts in the background, and the tenant applications on the node restart with it, so do this in a maintenance window.
-
-## Connect again or revoke the credential
-
-**More actions** at the top right of the node details has two actions:
-
-- **Revoke credential**: the node disconnects immediately and cannot connect to the platform again. The tenant applications on the node keep running and stay linked to the platform. Use it when a server is retired or its credential may have leaked.
-- **Connect again**: generates a new installation command for this node; run it on the node server to reconnect to the platform. The node ID and the instances on the node stay the same. Use it after revoking the credential, or when reinstalling on the same server.
+Revoking the credential does not stop the applications on the node or remove the node from the platform: the tenants keep running, and the node details say that the node's credential has been revoked.
 
 ## Troubleshooting
 
+Problems while connecting:
+
 | Symptom | What to do |
 | --- | --- |
-| The wizard says you are reaching the platform through `localhost` or `127.0.0.1` | Sign in through a platform address the node can reach (a domain or internal IP), then add the node |
-| The wizard says the platform has no `nocobase-daemon` installation package | The current platform image does not include it. Ask your provider for a newer platform image |
-| The installation command says Node.js 24 is required | Install Node.js 24 or later on the node, make sure `node` is on `PATH`, and run the command again |
-| The wizard says the command is no longer valid | The token expired or was revoked. Click **Regenerate command** and run the new command on the server |
-| Certificate verification fails during installation or registration | Give the platform a trusted certificate. Only in test environments, turn on **Allow an untrusted platform certificate** |
-| The node registered, but the Host failed to start | If the port is in use, free it or change the port in `config.yml`, then restart. For other causes, check `nocobase-daemon logs` |
-| The management connection shows as offline | Run `nocobase-daemon status` on the node and `nocobase-daemon start` if it is not running. If it stays offline, check that the node can reach the platform address |
-| An application address shows as unreachable | Check the node's firewall, listen IP and port, and whether the reverse proxy forwards the application paths, `/__live` and WebSocket connections, then probe again |
-| The node cannot be chosen when provisioning a tenant | The node has **Allow new deployments** turned off or has no reachable address. When the version cannot be chosen, check that it was built for the node's platform |
-| The installation command reports `This Daemon home belongs to a different Main` | This directory is already connected to another platform. Set a new `NOCOBASE_DAEMON_HOME` and run it again |
+| The wizard says the address points to the platform's own machine | You opened the platform through `localhost` or `127.0.0.1`. Sign in with a platform address the node can reach (a domain name or internal IP), then connect again |
+| The wizard says the platform is reached over HTTP | The node will connect to the platform in plain text. Outside a trusted internal network, set up HTTPS for the platform |
+| The wizard says the node cannot reach the platform through this address | When the HTTPS platform is opened by IP address, open it by domain name instead, or turn on **Allow untrusted certificates** |
+| The wizard says the token has expired | Close the wizard, start again and run the new command on the server |
+| The install command asks for Node.js 24 | Install Node.js 24 or later on the node, make sure `node` is on the `PATH`, then run it again |
+| Certificate verification fails during installation or registration | Give the platform a trusted certificate; only in test environments, turn on **Allow untrusted certificates** |
+| The wizard keeps waiting for the management connection and application service | Run `nocobase-daemon status` and `nocobase-daemon logs` on the node to see why; a port already in use is common |
+
+Problems after connecting:
+
+| Symptom | What to do |
+| --- | --- |
+| The node shows as disconnected | Run `nocobase-daemon status` on the node and, if it is not running, `nocobase-daemon start`; if it stays disconnected, check that the node can reach the platform address |
+| The node shows as unavailable, or an entry is unreachable | Check the node's firewall, listening address and port, and whether the reverse proxy forwards the application paths, `/__live` and WebSocket, then click **Check again** in the node details |
+| The application service shows as failed | If the port is in use, free it or change the port in the node's `config.yml` and restart `nocobase-daemon`. For other causes, check `nocobase-daemon logs` |
+| The node cannot be chosen when creating a tenant | Hover over the state label next to the node in the drop-down to see why, such as maintenance, a lost connection or not enough memory. If no version can be chosen, check that the version's build target matches the node |
+
+For `nocobase-daemon`'s configuration, commands and upgrades, see the [nocobase-daemon reference](daemon.md).

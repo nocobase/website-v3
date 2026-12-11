@@ -1,6 +1,6 @@
 ---
 title: Deploy the platform
-metaDescription: Deploy the platform from the delivered image with Docker Compose, enter the License Key, check that the runtime node is ready, and upgrade the platform.
+metaDescription: Deploy the platform from the delivered image with Docker Compose, enter the License Key, confirm the platform time zone and deployment node, connect external monitoring, and upgrade the platform.
 ---
 
 ## Prepare for deployment
@@ -117,22 +117,39 @@ The left menu has two groups:
 | Tenants | Provisioning, viewing and managing tenants |
 | Apps & versions | Uploading version packages, publishing versions and upgrading tenants |
 | Portal catalog | Viewing the portals registered from version packages, editing their display names and descriptions, and maintaining common portal combinations |
-| Operations monitor | Runtime nodes, instances and alerts |
+| Operations monitor | Deployment nodes, instances, alerts and deployment operations awaiting approval |
 | Accounts, Roles & permissions | Platform staff accounts and what they can do |
 | Logs | Sign-in and operation logs |
-| System settings | Platform settings such as brand, sign-in security, notifications, backup, AI models, API keys and license |
+| System settings | Platform settings such as basic information and time zone, sign-in security, notifications, backup, AI models, API keys and license |
 
 ## Enter the License Key
 
 The platform is licensed with the delivered License Key. Administrators enter it in **System settings → License**, where they can also see the license status and available new versions.
 
-## Confirm the runtime node is ready
+## Confirm the platform time zone
 
-Platform-hosted tenant instances are started and run by a **runtime node**. When the platform starts, it starts the default `Local Host` node, which runs in the same container as the platform and needs no extra port: browsers reach each tenant through the platform address.
+Open **System settings → Basic information** and confirm the platform time zone under **Time zone**, for example `Asia/Shanghai`. Daily platform and tenant backups run in this time zone. The platform time zone is first taken from the server; when the server uses UTC, the page asks you to confirm it, and you should change it to the local zone if the platform is mainly used elsewhere. See [Backup and recovery](backups.md#confirm-the-platform-time-zone).
 
-Open the **Deployment nodes** tab of the **Operations monitor** and check that `Local Host` shows as ready.
+## Confirm the deployment node is ready
 
-**Done when**: the administrator can sign in, the License Key is valid and the `Local Host` node is ready. Next, [publish a version](publish-versions.md).
+Platform-hosted tenant instances run on **deployment nodes**. When the platform starts, it starts the default `Local Host` node, which runs in the same container as the platform and needs no extra port: browsers reach each tenant through the platform address.
+
+Open the **Deployment nodes** tab of the **Operations monitor** and check that `Local Host` is **Running**. Click it to see its resources, capacity and application service state; see [Deployment nodes and instances](nodes.md). When you need more servers, [connect remote nodes](remote-nodes.md).
+
+**Done when**: the administrator can sign in, the License Key is valid, the platform time zone is confirmed and the `Local Host` node is running. Next, [publish a version](publish-versions.md).
+
+## Connect external monitoring
+
+The platform provides two health check addresses for different purposes:
+
+| Address | What it checks | Who uses it | On failure |
+| --- | --- | --- | --- |
+| `/api/healthz` | Whether the process is still serving; dependencies are not checked | Docker, process managers | Restart the process |
+| `/api/platformHealth` | Whether the platform can do its work: the database is available, platform storage is writable and the alert check has run within 5 minutes | Load balancers, cloud monitoring, uptime checks | Notify operations; do not restart the process |
+
+The address includes the platform path, for example `https://tenants.example.com/main/api/platformHealth`. No sign-in is needed: it answers 200 when healthy and 503 otherwise, and monitoring only needs the status code. Probe every 30 to 60 seconds and alert after 2 or 3 consecutive 503 responses. Do not use `/api/platformHealth` as Docker's liveness check: it also answers 503 when the database is briefly unavailable, and restarting the platform does not fix that.
+
+For the platform's own operations alerts, see [Alerts and notifications](alerts.md).
 
 ## Upgrade the platform
 
@@ -145,6 +162,7 @@ When a new platform version is released, the provider supplies a new image tag. 
    docker compose -p multi-tenant up -d --wait --wait-timeout 180
    ```
 
-3. Sign in to the platform and check that the version number at the bottom left has changed, the `Local Host` node is ready and the tenants in the list are running.
+3. Sign in to the platform and check that the version number at the bottom left has changed, the `Local Host` node is running and the tenants in the list are running.
+4. If you have remote nodes, [upgrade nocobase-daemon](daemon.md#upgrade-nocobase-daemon) on each of them.
 
 Keep the existing `config.yml` and `storage/`; do not generate the configuration again. The new version upgrades the database automatically when it starts. Upgrading the platform does not upgrade tenant applications; see [Upgrade tenants](upgrade.md) for that.

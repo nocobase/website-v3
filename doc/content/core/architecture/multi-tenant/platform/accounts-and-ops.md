@@ -31,7 +31,7 @@ The platform includes preset roles for common jobs that you can assign directly.
 | --- | --- | --- |
 | Operations | Customer success, sales operations | Provision tenants, renew licenses and manage customers' tenant administrators |
 | Release | Release managers | Upload and publish versions, schedule upgrades |
-| SRE | Operations engineers | Deployment nodes, monitoring and alerts, approving deployment operations, backup and restore |
+| SRE | Operations engineers | Deployment nodes, monitoring and alerts, backup and restore |
 | Customer support | Support staff | View chosen customers and help them troubleshoot |
 | Vendor support | Outside support staff | Temporary, read-only troubleshooting, usually combined with an account expiry date |
 

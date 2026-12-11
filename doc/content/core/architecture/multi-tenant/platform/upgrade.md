@@ -1,6 +1,6 @@
 ---
 title: Upgrade tenants
-metaDescription: "Upgrade existing tenants to a new version: test with test tenants first, upgrade production tenants at once or in batches, register external backups for tenants you back up yourself, and handle approvals, failures, restores and rollbacks."
+metaDescription: "Upgrade existing tenants to a new version: test with test tenants first, upgrade production tenants at once or in batches, register external backups for tenants you back up yourself, and handle failures, restores and rollbacks."
 ---
 
 Existing tenants are not upgraded automatically when a new version is released. The SRE team chooses which tenants to upgrade and when, and the platform upgrades them one by one. Tenants the platform backs up are backed up automatically before their upgrade and restored automatically if the upgrade fails.
@@ -41,7 +41,7 @@ Each tenant goes through three steps, and the tenant application pauses briefly 
 2. **Upgrade**: deploy the new version, run the database migrations and install the licensed portals in the new version.
 3. **Health check**: confirm that the instance is running normally.
 
-The **Upgrade records** tab of **Apps & versions** shows each upgrade's progress, duration and result for each tenant, along with the logs. If the tenant's node requires approval, the status shows **Waiting for approval**, and the upgrade continues once another person with permission to approve deployment operations approves it in the **Pending approvals** tab of the **Operations monitor**; see [Approve deployment operations](nodes.md#approve-deployment-operations).
+The **Upgrade records** tab of **Apps & versions** shows each upgrade's progress, duration and result for each tenant, along with the logs.
 
 ![Upgrade records: each tenant's result and duration, with the logs and rollback entries.](/assets/core/multi-tenant/platform-upgrade-record.png)
 

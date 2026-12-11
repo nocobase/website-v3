@@ -1,51 +1,32 @@
 ---
 title: Manage deployment nodes and instances
-metaDescription: In the operations monitor, view each deployment node's state, resources and capacity, set the default node, enter maintenance, configure node variables, manage tenant instances, and handle nodes that run out of resources and deployment operations that need approval.
+metaDescription: In the operations monitor, view each deployment node's state and resources, handle node problems and nodes that run out of resources, set the default node, enter maintenance, configure node variables and manage tenant instances.
 ---
 
-Platform-hosted tenant instances run on **deployment nodes**. The platform includes a local node, `Local Host`, which runs on the same server as the platform. When you need more resources, or want to put some customers on a separate server, [connect remote nodes](remote-nodes.md). Nodes and instances are viewed and managed in the **Operations monitor**.
+Platform-hosted tenant instances run on **deployment nodes**. The platform includes a local node, `Local Host`, which runs on the same server as the platform. When you need more resources, or want to put some customers on a separate server, [connect remote nodes](remote-nodes.md).
 
-## Operations monitor
+Nodes and instances are managed in the **Operations monitor**: the **Deployment nodes** tab shows and maintains the nodes, the **Instances** tab manages each tenant's instance, and the **Alerts** tab is described in [Configure alerts and notifications](alerts.md).
 
-The **Operations monitor** shows how things are running and what needs attention:
-
-| Tab | Contents | Details |
-| --- | --- | --- |
-| Deployment nodes | Each node's state, resources and capacity; entering maintenance, setting the default node and connecting remote nodes | [The node list](#the-node-list), [Connect remote nodes](remote-nodes.md) |
-| Instances | The state and storage use of every tenant instance, where you can view logs, restart, start and recover | [Instances](#instances) |
-| Alerts | Alerts about instances, nodes, resources, licenses and backups, plus alert settings and silences | [Configure alerts and notifications](alerts.md) |
-| Pending approvals | Deployment operations waiting for approval on nodes that require it; shown only when there are some | [Approve deployment operations](#approve-deployment-operations) |
-
-## The node list
+## View the nodes
 
 Open the **Operations monitor**. The **Deployment nodes** tab lists every node.
 
 ![The Deployment nodes tab of the operations monitor: counts of nodes, nodes needing attention and hosted tenants at the top, each node's state and resources below.](/assets/core/multi-tenant/platform-ops-nodes.png)
 
-The three cards at the top count the nodes (how many are running, in maintenance and remote), the nodes that need attention (unavailable, disconnected or with resource alerts), and the hosted tenants and instances. You can filter the list by state and search by node name or address; with **Problems first** as the order, nodes that need attention come first.
-
-Each node shows its state, number of tenants, CPU, memory, disk and whether platform backups are available; you can **Enter maintenance** directly at the end of the row. Resources are updated every minute. A remote node's resources are reported by `nocobase-daemon` on the node; while it is disconnected, the last reading and its time are shown.
+- **Cards at the top**: the number of nodes (how many are running, in maintenance and remote), the nodes that need attention (unavailable, disconnected or with resource alerts), and the hosted tenants and instances.
+- **The list**: each node's state, number of tenants, CPU, memory, disk and platform backup, with **Enter maintenance** at the end of the row. Resources are updated every minute; a remote node's resources are reported by `nocobase-daemon` on the node. You can filter by state and search by node name or address; with **Problems first** as the order, nodes that need attention come first.
+- **The Platform backup column**: whether the platform can back up the tenants on the node. **Missing pg_dump** and the like mean tenants using PostgreSQL or MySQL need backup tools the node does not have yet; see [Prepare the backup tools](backups.md#prepare-the-backup-tools). **Not supported** marks a remote node, whose tenants you currently [back up yourself](backups.md#tenants-you-back-up-yourself).
 
 ### Node states
 
-Click the question mark next to the state at any time to read the explanation.
-
-| State | Meaning | Can new tenants use it |
+| State | When | Can new tenants use it |
 | --- | --- | --- |
 | Running | The node is healthy | Yes |
+| In maintenance | Operations put the node in maintenance, or a remote node was connected without taking new tenants yet. Existing tenants keep running; no new tenants are accepted | No |
 | Disconnected | The platform cannot reach the remote node's management connection. Its applications are still reachable, but nothing can be deployed, upgraded or restarted, and its resource data stops updating | No |
-| Unavailable | The applications on the node cannot be reached, the remote node is offline, or its credential has been revoked. Every tenant on it is affected; deal with it quickly. Once the applications can be reached again, it returns to running after two successful checks in a row; after the credential is revoked, [reconnect](remote-nodes.md#reconnect-or-revoke-the-credential) the node | No |
-| In maintenance | Set manually by operations, or a remote node connected without taking new tenants yet. Existing tenants keep running; no new tenants are accepted | No |
+| Unavailable | The applications on the node cannot be reached, the remote node is offline, or its credential has been revoked. Every tenant on the node is affected; deal with it quickly | No |
 
-The list states the reason under each state. For an unavailable node, it says whether the applications cannot be reached, the node is offline or its credential has been revoked, and for how long. For a disconnected node, it says how long the connection has been down, and for a node in maintenance, who started it and when. When a running node cannot start one more tenant, it says whether memory is short or the limit is reached.
-
-### The platform backup column
-
-The **Platform backup** column says whether the platform can back up the tenants on the node:
-
-- **Tools ready**: the local node has the database command-line tools that backups need.
-- **Missing pg_dump** and similar: tenants on PostgreSQL or MySQL need the matching tools on the node, otherwise their platform backups fail. PostgreSQL needs `pg_dump`, `pg_restore` and `psql`; MySQL needs `mysqldump` and `mysql`.
-- **Not supported**: a remote node. The platform does not currently back up tenants on remote nodes; back them up yourself and register the backups; see [Tenants you back up yourself](backups.md#tenants-you-back-up-yourself).
+Under the state, the list gives the reason and how long it has lasted, for example "Node offline · for 4 hours" or "Zhang Min · started 30 minutes ago". When a running node cannot start one more tenant, it also says here that memory is short or the limit is reached. Click the question mark next to the Status column title to see these explanations at any time.
 
 ## Node details
 
@@ -60,31 +41,49 @@ Click a node's name to open its details.
 | Top 5 by storage | The hosted tenants with the most database and file storage combined, and their growth over the last 30 days. Click **View all** to open the **Instances** tab sorted by storage |
 | Node information | Node ID, type, address, application service state, listening address, data directory and last report time |
 
-When a node has a problem, a card at the top of its details states the problem, how many tenants are affected and what to do, with the matching actions:
-
-- **Offline, or applications cannot be reached**: steps to check `nocobase-daemon` or the entry address on the node server, with **Recheck** and **View affected tenants**.
-- **Credential revoked**: click **Reconnect** to manage the node again.
-- **Disconnected**: the commands to check and start `nocobase-daemon`.
-- **Short of memory or at the limit**: disable tenants no longer used, add memory, or create new tenants on another node.
-- **Resource alerts**: for example, clean up data or add disk space when the disk is nearly full.
-
-While a node is offline or its credential is revoked, the resource trends say since when no new data has arrived.
+A remote node also has a **Remote connection** section; see [Check that the node works](remote-nodes.md#check-that-the-node-works).
 
 The **Configuration** note in Node information tells you where to change the listening address, port and data directory: for the local node, in the platform's `config.yml` (`deployment.nodes.<node ID>`), then restart the platform; for a remote node, in `~/.nocobase-daemon/config.yml` on the node's server; see [Configuration file](remote-nodes.md#configuration-file). After changing it, click **Check again** to probe the node again immediately.
 
-### Whether another tenant can start
+## Handle node problems
+
+When a node has a problem, a card at the top of its details states the problem, how many tenants are affected and what to do, with the matching buttons such as **Check again** and **View affected tenants**.
+
+| Problem | What to do |
+| --- | --- |
+| Unavailable · the platform cannot reach the applications on the node | From the platform server, open `/__live` on the node's entry; it returns `{"status":"ok"}` when healthy. If it cannot be reached, check that the node's firewall allows the application port; under WSL2 or Docker, publish the port. Then click **Check again**; the node returns to running after two successful checks in a row |
+| Unavailable · node offline | Neither the management connection nor the applications can be reached, usually because the server is off, WSL has exited or `nocobase-daemon` is not running. Make sure the server is on, run `nocobase-daemon status` on it, and `nocobase-daemon start` if it is not running |
+| Unavailable · credential revoked | The platform no longer manages the node. To use it again, click **Reconnect**; see [Reconnect or revoke the credential](remote-nodes.md#reconnect-or-revoke-the-credential) |
+| Disconnected | The node's applications are still reachable. Run `nocobase-daemon status` on the node server, and `nocobase-daemon start` if it is not running; if it stays disconnected, check the network from the node to the platform address |
+| Resource alerts | For example, clean up data or add disk space when the disk is nearly full. Thresholds and notifications are described in [Configure alerts and notifications](alerts.md) |
+
+If fixing it needs downtime, [put the node in maintenance](#enter-and-exit-maintenance) first. While a node is offline or its credential is revoked, the resource trends stop updating and the details say since when no new data has arrived. For more remote-node problems, see [Troubleshooting](remote-nodes.md#troubleshooting).
+
+## When a node runs out of resources
 
 Every minute, the platform decides for each node whether another tenant can start on it. All three conditions must hold:
 
-- The node is running, not in maintenance, unavailable or disconnected.
+- The node is running.
 - There is enough free memory to start one more tenant. Dormant tenant instances use no memory, but they start automatically when someone visits them, so the platform first reserves memory for each dormant tenant.
 - The number of tenants on the node has not reached its running limit.
 
-Otherwise, the **Capacity** card states the reason, for example that free memory is not enough to start another tenant (with memory reserved for 3 dormant tenants). When creating a tenant, the node shows as not selectable.
+Otherwise, the node list and details state the reason, for example that free memory is not enough to start another tenant (with memory reserved for 3 dormant tenants). These operations are then refused straight away; the platform does not queue and wait, and does not take tenants in use offline to make room:
+
+- creating a tenant, including a test tenant; the node shows as not selectable when creating one;
+- resuming a suspended tenant (when its instance needs to start again);
+- starting a stopped instance, or restarting a stopped or failed instance.
+
+When an operation is refused, the dialog explains why, and people with access to the Operations monitor can click **View node**. You can:
+
+1. choose another node with free memory for a new tenant;
+2. suspend tenants that are no longer used to free memory, then try again;
+3. add memory to the node.
+
+For running out of resources during provisioning, see [When provisioning fails](create-tenants.md#when-provisioning-fails).
 
 ## Set the default node
 
-Click **Set as default node** at the top right of a running node's details. It is then selected by default when creating a tenant, and can still be changed. While the default node is in maintenance, unavailable, disconnected or short of memory, new tenants select the **Recommended** node instead, the selectable node with the most free memory. When no default node is set, the recommendation is also based on free memory.
+Click **Set as default node** at the top right of a running node's details. It is then selected by default when creating a tenant, and can still be changed. While the default node is in maintenance, unavailable, disconnected or out of resources, new tenants select the **Recommended** node instead, the selectable node with the most free memory. When no default node is set, the recommendation is also based on free memory.
 
 ## Enter and exit maintenance
 
@@ -107,7 +106,7 @@ The node stays in maintenance after it recovers. When everything is fine, click 
 - When an instance sets a variable with the same name, the instance's value wins. Variables the platform writes into instances (tenant ID, instance ID, license, single sign-on and so on) cannot be set here.
 - Changes take effect after the instances restart. The dialog says how many tenants are affected.
 
-## Instances
+## Manage tenant instances
 
 The **Instances** tab lists every tenant instance with its node, version, state, last heartbeat, storage use (database, file storage and 30-day growth) and latest operation.
 
@@ -119,28 +118,3 @@ The **Instances** tab lists every tenant instance with its node, version, state,
 - **Logs**: the instance's recent logs, with sensitive information masked.
 
 An instance in the **Dormant** state is not running and starts automatically when someone visits it. A note under the list such as "N more instances do not belong to a tenant" usually means instances created directly in deployment management, bypassing the platform; they also use node resources.
-
-## When a node runs out of resources
-
-When a node cannot start another tenant, these operations are refused straight away. The platform does not queue and wait, and does not take tenants in use offline to make room:
-
-- creating a tenant, including a test tenant;
-- resuming a suspended tenant (when its instance needs to start again);
-- starting a stopped instance, or restarting a stopped or failed instance.
-
-When an operation is refused, the dialog explains why and what to do, and people with access to the Operations monitor can click **View node**. You can:
-
-1. choose another node with free memory for a new tenant;
-2. suspend tenants that are no longer used to free memory, then try again;
-3. add memory to the node;
-4. if the node is in maintenance, unavailable or disconnected, wait until it recovers or leaves maintenance, then try again.
-
-For running out of resources during provisioning, see [When provisioning fails](create-tenants.md#when-provisioning-fails).
-
-## Approve deployment operations
-
-When a node requires approval (its node information shows that deployments need approval), installing, upgrading, starting, stopping, restarting, backing up and restoring on that node must be approved by another person with permission to approve deployment operations. While operations are waiting, a **Pending approvals** tab appears in the **Operations monitor**, where you approve or reject them.
-
-- You cannot approve an operation you started, but you can withdraw it.
-- When rejecting, enter a reason; the person who started the operation is notified. The dialog explains what rejecting does, for example rejecting an upgrade restarts the instance on its current version.
-- People who can approve are notified when a new operation is waiting.

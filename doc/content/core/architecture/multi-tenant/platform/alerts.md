@@ -55,13 +55,7 @@ While silenced, alerts are still raised and recorded and marked **Silenced**; on
 
 ## Change the notification content
 
-The in-app and email content of operations notifications is edited in the templates under **System settings → Notifications**:
-
-| Template | When it is sent | To whom |
-| --- | --- | --- |
-| Operations alert | When a new alert is raised | The recipients in the alert settings |
-| Deployment operation awaiting approval | When a deployment operation starts waiting for approval | People who can approve deployment operations, except the person who started it |
-| Deployment operation rejected | When a deployment operation awaiting approval is rejected | The person who started the operation |
+The in-app and email content of alerts is edited in the **Operations alert** template under **System settings → Notifications**. When a new alert is raised, the platform uses this template to notify the recipients in the alert settings.
 
 ## When the alert check stops
 

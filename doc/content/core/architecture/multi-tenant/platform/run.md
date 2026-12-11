@@ -132,7 +132,7 @@ The left menu has two groups, **Operations** and **Administration**:
 | Tenants | Provisioning, viewing and managing tenants |
 | Apps & versions | Uploading version packages, publishing versions and upgrading tenants |
 | Portal catalog | Viewing the portals registered from version packages, editing their display names and descriptions, and maintaining common portal combinations |
-| Operations monitor | Deployment nodes, instances, alerts and deployment operations awaiting approval |
+| Operations monitor | Deployment nodes, instances and alerts |
 | Accounts | Accounts of platform staff and tenant administrators |
 | Roles & permissions | What platform staff can do and which tenants they can operate on |
 | Logs | Sign-in and operation logs |

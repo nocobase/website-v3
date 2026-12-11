@@ -132,7 +132,7 @@ docker compose -p multi-tenant up -d --wait --wait-timeout 180
 | Tenants | テナントの開通、確認、管理 |
 | Apps & versions | バージョンパッケージのアップロード、バージョンの公開、テナントのアップグレード |
 | Portal catalog | バージョンパッケージから登録されたポータルの確認、表示名と説明の編集、よく使うポータルの組み合わせの管理 |
-| Operations monitor | デプロイノード、インスタンス、アラート、承認待ちのデプロイ操作 |
+| Operations monitor | デプロイノード、インスタンス、アラート |
 | Accounts | プラットフォーム担当者とテナント管理者のアカウント |
 | Roles & permissions | プラットフォーム担当者ができることと、運用できるテナント |
 | Logs | サインインログと操作ログ |

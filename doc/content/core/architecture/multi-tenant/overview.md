@@ -31,10 +31,20 @@ The platform stores only each tenant's provisioning information, license and run
 ## Tenants, instances and portals
 
 - **Tenant**: one customer, together with its tenant administrators, licensed portals, user limits and license expiry date.
-- **Instance**: the copy of the tenant application actually running for a tenant, with its own database, configuration and address. Platform-hosted instances run on the platform's **deployment nodes** (the servers that start and run instances): the server the platform runs on includes a local node, and other servers can be connected as remote nodes when more resources are needed. Self-hosted instances run on the customer's own servers.
+- **Instance**: the copy of the tenant application actually running for a tenant, with its own database, configuration and address. Platform-hosted instances run on the platform's **deployment nodes**, and self-hosted instances on the customer's own servers; see [Where tenants run](#where-tenants-run).
 - **Portal**: a business entry in the tenant application, such as Equipment or Reagents. One instance can contain several portals that share the instance's sign-in and data. For how portals are developed, see [Multi-portal](../multi-portal/quickstart.md).
 
 Different customers' data lives in their own instances' databases and is invisible to each other. Within one customer, which portals and data an employee can see is decided by roles and permissions in the tenant application.
+
+## Where tenants run
+
+::figure multi-tenant-deployment | Platform-hosted tenants run on the local node or on remote nodes and are all reached through the platform address; self-hosted tenants run on the customer's own server.
+
+- **Local node**: the server the platform runs on includes a local node, `Local Host`, so you can provision tenants as soon as the platform is deployed. The platform backs up its tenants every day.
+- **Remote nodes**: when you have more tenants, need more resources, or want to put some customers on a separate server, install `nocobase-daemon` on another server to connect it to the platform; you can connect several. Customers still use the platform address, and the platform forwards requests to the node a tenant runs on. The node keeps a management connection with the platform and reports its CPU, memory and disk. The platform does not back up tenants on remote nodes yet; back them up yourself.
+- **Self-hosted**: the tenant application runs on the customer's own server and is operated by the customer. The platform only delivers the installer and an offline license.
+
+When creating a tenant, you choose its deployment node; the default node is selected, and nodes in maintenance, disconnected or short of resources cannot be chosen. For node states, resources and maintenance, see [Deployment nodes and instances](platform/nodes.md); for connecting a node, see [Connect remote nodes](platform/remote-nodes.md).
 
 ## Three kinds of permissions
 

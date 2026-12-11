@@ -35,7 +35,7 @@ NocoITAM 自己的代码主要在下面这些位置：
 ```text
 client/
   routes.ts                    所有页面的路由和菜单
-  pages/itam/                  页面：待办、各类记录的列表和详情、报表、Agent 工作、业务指导、设置
+  pages/itam/                  页面：待办、各类记录的列表和详情、报表、Agents、业务指导、设置
   components/itam/             NocoITAM 的组件：页头、数据表格、详情页、表单、AI 卡片等
   components/ui/               shadcn/ui 基础组件，只用命令行添加
   lib/itam/                    接口调用、字段元数据、格式化等

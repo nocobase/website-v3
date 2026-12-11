@@ -35,7 +35,7 @@ NocoITAM's own code lives mainly here:
 ```text
 client/
   routes.ts                    Routes and menus of all pages
-  pages/itam/                  Pages: To-dos, list and detail pages of each record type, reports, Agent work, business guidance, settings
+  pages/itam/                  Pages: To-dos, list and detail pages of each record type, reports, Agents, business guidance, settings
   components/itam/             NocoITAM components: page header, data table, detail page, forms, AI cards and more
   components/ui/               shadcn/ui primitives, added only with the CLI
   lib/itam/                    API calls, field metadata, formatting and more

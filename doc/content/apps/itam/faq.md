@@ -9,7 +9,7 @@ No. The background agents only make suggestions, and the person responsible deci
 
 ## Which AI models can I use?
 
-Any model an administrator adds in **System settings › AI › Model services**, such as DeepSeek, OpenAI, Claude, Gemini or Qwen. All background work uses the first enabled chat model in the list; web search needs a DeepSeek model service. See [Models, skills and instructions](agents.md#models-skills-and-instructions).
+Any model an administrator adds in **System settings › AI › Model services**, such as DeepSeek, OpenAI, Claude, Gemini or Qwen. Each agent on the Agents page uses the system's default chat model unless you choose another one on its page, and Asset Steward's page sets which models conversations may use. Web search needs a DeepSeek, OpenAI, Claude, Gemini or Qwen model service that uses the provider's official address. See [Models, skills and instructions](agents.md#models-skills-and-instructions).
 
 ## What works without an AI model?
 
@@ -17,7 +17,7 @@ Everything except the AI: the register, purchasing, repairs, audits, disposals, 
 
 ## Why didn't the approval assistant make a suggestion?
 
-First check in **Agent team › Agent work** that the approval assistant and its **Sent for approval** trigger are switched on, and that a model is available. The suggestion is shown only to the approvers named in the request; nobody else can see it. An approver can always start it by hand with **Review** on the request's page. See [Approval assistant](approval-review.md).
+First check in **Agent team › Agents** that the approval assistant and its **Sent for approval** trigger are switched on, and that a model is available. The suggestion is shown only to the approvers named in the request; nobody else can see it. An approver can always start it by hand with **Review** on the request's page. See [Approval assistant](approval-review.md).
 
 ## Why can't I see anything about MDM?
 
@@ -67,7 +67,7 @@ Stop NocoITAM and delete the `storage/` folder, which holds the SQLite database 
 
 ## How do I teach the agents our rules?
 
-Write your standard equipment, budgets, replacement cycles and approval requirements in the [business guidance](agents.md#business-guidance); the AI's working methods are written in [skills](agents.md#models-skills-and-instructions). Change them in **Agent team › Business guidance** and **System settings › AI › Skills** respectively.
+Write your standard equipment, budgets, replacement cycles and approval requirements in the [business guidance](agents.md#business-guidance); the AI's working methods are written in [skills](agents.md#models-skills-and-instructions). Change them with **Business guidance** on **Agent team › Agents** and in **System settings › AI › Skills** respectively; each agent's instructions can also be rewritten on its page.
 
 ## Can I change NocoITAM itself?
 

@@ -15,10 +15,10 @@ description: 按自己的业务调整 NocoITAM：哪些在界面中就能改，�
 | 谁可以审批采购单和报废单 | **系统设置 › 资产管理设置 › 流程** |
 | MDM 连接和核对规则 | **系统设置 › 资产管理设置 › MDM**，见[连接 Intune 与 Jamf](device-sync.md) |
 | 每个人的角色，每个角色能做什么 | **系统设置 › 用户管理**和**系统设置 › 角色与权限**，见[角色与权限](roles-and-permissions.md) |
-| 公司规则、标准配置、预算和更换周期 | **Agent 团队 › 业务指导**，所有 Agent 都以它为准 |
-| AI 的工作方法 | **系统设置 › AI › 技能**，修改后立即生效 |
-| 后台 Agent 何时自动运行 | **Agent 团队 › Agent 工作**中的开关 |
-| 使用哪个模型 | **系统设置 › AI › 模型服务**中排在最前的已启用对话模型 |
+| 公司规则、标准配置、预算和更换周期 | **Agent 团队 › Agents** 上的**业务指导**，所有 Agent 都以它为准 |
+| AI 的工作方法 | **系统设置 › AI › 技能**，以及 **Agent 团队 › Agents** 中每个 Agent 页面上的技能和指令；修改后立即生效 |
+| 后台 Agent 何时自动运行，哪些表单提供 AI 整理 | **Agent 团队 › Agents** 中的开关 |
+| 使用哪个模型 | **Agent 团队 › Agents** 中每个 Agent 的页面；默认是 **系统设置 › AI › 模型服务**中的系统默认对话模型 |
 | AI 写作的语言 | **系统设置 › 资产管理设置 › 通用**中的 **AI 工作语言** |
 
 修改过的内置技能不会再随升级更新；没改过的会在新版本启动时更新为新内容。
@@ -48,7 +48,7 @@ description: 按自己的业务调整 NocoITAM：哪些在界面中就能改，�
 | --- | --- |
 | 内置技能的初始内容 | `ai/skills/<名称>/SKILL.md`。改了已发布的技能时，把被替换版本的哈希加到 `server/providers/itam-agents/shipped-skills.ts`，没改过的已安装技能才会自动更新 |
 | 资产管家的指令和工具 | `server/providers/itam-agents/`：基础指令在 `preset.ts`，工作方法在 `skill.ts`，工具在 `assistant.ts`，查询在 `reads.ts` |
-| 后台 Agent 的指令 | 共同规则在 `server/providers/itam-agents/work-agents.ts`；审批助手在 `server/providers/itam/approval-review.ts`，MDM 差异跟进在 `device-sync-followup.ts` |
+| 后台 Agent 的默认指令（可在每个 Agent 的页面上改写） | 共同规则在 `server/providers/itam-agents/work-agents.ts`；审批助手在 `server/providers/itam/approval-review.ts`，MDM 差异跟进在 `device-sync-followup.ts` |
 | AI 整理、诊断和读取单据 | `server/providers/itam/ai-reading.ts` |
 | 计划可以包含的操作 | `server/providers/itam/ai-writes.ts` 和 `server/routes/itam/ai-records.ts` |
 

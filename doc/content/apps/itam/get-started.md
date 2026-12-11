@@ -52,7 +52,7 @@ The demo data is a fictional company of about forty people, with devices, stock,
 
 Asset Steward and the background Agents need a model service; nothing else does. A new installation has none, so first add a model service with its key in **System settings › AI › Model services**, such as DeepSeek, OpenAI, Claude, Gemini or Qwen.
 
-The background Agents and the AI helpers across the app use the first enabled chat model in the list. Web search needs a model that can search, such as DeepSeek, OpenAI, Claude, Gemini or Qwen on the provider's official address; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
+Asset Steward, the background Agents and the AI helpers across the app use the system's default chat model, until you choose another model for one of them on its page in **Agent team › Agents**. Web search needs a model that can search, such as DeepSeek, OpenAI, Claude, Gemini or Qwen on the provider's official address; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
 
 ## Use it for real
 
@@ -89,7 +89,7 @@ Sign in as the initial administrator, then add a model service as in [Set up AI 
 ### Describe your business
 
 1. In **System settings › Asset management settings › General**, set the currency, the time zone and the AI working language, and adjust the numbering rules and reminder thresholds if you need to. In **Flows** in the same settings, set who may approve purchase orders and disposals; by default it is the IT Asset Manager. See [Business settings](settings.md).
-2. In **Agent team › Business guidance**, write down your company's rules: its size and offices, the standard kit for each role, replacement cycles, budgets, and what needs approval. Asset Steward and every Agent work by it; see [Business guidance](agents.md#business-guidance).
+2. In **Agent team › Agents**, click **Business guidance** and write down your company's rules: its size and offices, the standard kit for each role, replacement cycles, budgets, and what needs approval. Asset Steward and every Agent work by it; see [Business guidance](agents.md#business-guidance).
 3. In **Reference data**, complete the categories, models, vendors, locations and departments, and set the onboarding kits for departments and positions; see [Reference data](master-data.md) and [People, joiners and leavers](people.md#onboarding-kits-and-preparing-joiners).
 
 ### Add members

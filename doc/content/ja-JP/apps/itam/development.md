@@ -35,7 +35,7 @@ NocoITAM 独自のコードは主に次の場所にあります。
 ```text
 client/
   routes.ts                    すべてのページのルートとメニュー
-  pages/itam/                  ページ：ToDo、各レコードの一覧と詳細、レポート、エージェントの作業、業務ガイド、設定
+  pages/itam/                  ページ：ToDo、各レコードの一覧と詳細、レポート、エージェント、業務ガイド、設定
   components/itam/             NocoITAM のコンポーネント：ページヘッダー、データテーブル、詳細ページ、フォーム、AI カードなど
   components/ui/               shadcn/ui の基本コンポーネント。コマンドラインでのみ追加する
   lib/itam/                    API 呼び出し、フィールドのメタデータ、フォーマットなど

@@ -1,44 +1,54 @@
 ---
-title: Agent team
-description: "NocoITAM's Asset Steward and its two background agents: when they run, how to handle their suggestions, and how to set their models, skills and business guidance."
+title: Agents
+description: "NocoITAM's Agents page: Asset Steward, the approval assistant, MDM difference follow-up and form capture, with their switches, triggers, models, skills, instructions and the business guidance."
 ---
 
-NocoITAM has one agent you talk to, [Asset Steward](assistant.md), and two agents that work in the background. The background agents only suggest; the person responsible decides whether to accept.
+NocoITAM has one agent you talk to, [Asset Steward](assistant.md), and three kinds of work the AI does in the background. The approval assistant and MDM difference follow-up only suggest, and the person responsible decides whether to accept; form capture only fills in forms, and the person filling them in checks and saves.
 
 | Agent | What it does | Where the results appear |
 | --- | --- | --- |
+| [Asset Steward](assistant.md) | Answers questions about the register and turns the changes you need into a plan that runs once you confirm it. | The conversation panel, the ask box at the bottom of pages, and the global search |
 | [Approval assistant](approval-review.md) | When a purchase order or disposal is submitted for approval, analyses the request for the approver, recommends a decision and drafts the decision comment. | The approver's inbox, and **Waiting on you** on the request's page |
 | [MDM difference follow-up](mdm-follow-up.md) | After each sync from MDM, turns the differences on the MDM review into a plan for handling them. | The inboxes of the device owners and the IT Asset Managers, and the **MDM review** page |
+| [Form capture](form-capture.md) | Turns a pasted or uploaded quote, delivery note, invoice, product sheet or repair report into a purchase, receiving, model, repair or disposal form. | The form you are filling in |
 
-Beyond these, AI also does work for you directly on some pages, such as AI organise, repair diagnosis and choosing equipment for a joiner; see [AI on the pages](assistant.md#ai-on-the-pages).
+Beyond these, AI also does some work for you directly on pages, such as repair diagnosis and choosing equipment for a joiner; see [AI on the pages](assistant.md#ai-on-the-pages).
 
-**Agent team** in the menu holds two pages:
+## The Agents page
 
-| Page | What it is for |
-| --- | --- |
-| **Agent work** | The background agents' switches, how they did, and their runs |
-| **Business guidance** | Your company's rules, written for every agent |
+Open **Agent team › Agents** in the menu. The page has a card for each agent: Asset Steward under **Ask**, and the approval assistant, MDM difference follow-up and form capture under **Works in the background**.
+
+![The Agents page](/assets/apps/itam/agents.png)
+
+Each card shows the agent's switch and its state: **On**, **Manual only** when the agent is on but all its automatic triggers are off, or **Off**. A background agent's card also shows its runs and acceptance rate over the last 30 days and when it last ran; form capture's card shows the forms it is used in instead. Click a card to open the agent's own page, where it is set up and its runs are listed. **Business guidance** at the top right opens the [business guidance](#business-guidance).
+
+While no model is set up, a **No AI model is set up yet** banner appears above the cards, with **Set up model services** for administrators.
+
+Switching agents and changing their setup needs permission to change the asset management settings, which IT Asset Managers and IT Support both have by default. Other people see each agent's model and skills but cannot change them.
+
+> [!NOTE]
+> The Agents page replaces the earlier **Agent work** page, the **Business guidance** page and the **Receiving from delivery notes** tab of the asset management settings. Their old addresses do not redirect, so update any bookmarks.
 
 **System settings › AI** holds three more pages:
 
 | Page | What it is for |
 | --- | --- |
 | **Model services** | Model services and the models they provide |
-| **Skills** | The method each agent follows |
+| **Skills** | The methods the agents follow |
 | **Usage** | The usage of every model call |
 
 ## Automatic triggers
 
-Open **Agent team › Agent work**, which has a tab for each background agent. Under **When it runs**, the **Runs on its own** switch controls the whole agent, and each trigger below it has its own switch. All of them are on by default.
+On the page of the approval assistant or MDM difference follow-up, **Runs automatically** lists its triggers, each with its own switch. The switch on the card turns the whole agent on or off. All of them are on by default.
 
 | Agent | Trigger | When it fires |
 | --- | --- | --- |
 | Approval assistant | **Sent for approval** | When a purchase order or disposal goes to its approver |
 | MDM difference follow-up | **After an MDM sync** | After the nightly sync at 01:30, and after someone clicks **Sync now** in the MDM settings |
 
-Changing the switches needs permission to edit the asset management settings, which IT Asset Managers and IT Support both have by default.
+Whatever the switches say, you can run these agents by hand at any time: an approver clicks **Review** or **Review again** on the request's page; on the MDM review, click **MDM difference follow-up**, or **Run again** on an existing follow-up card.
 
-Whatever the switches say, you can run an agent by hand at any time: an approver clicks **Review** or **Review again** on the request's page; on the MDM review, click **MDM difference follow-up**, or **Run again** on an existing follow-up card.
+Form capture has no triggers. Its page lists **Where it is used** instead: **Purchasing**, **Receiving**, **Catalog**, **Repairs** and **Disposals**, each with its own switch. When a group is switched off, its forms no longer offer **AI organise**; see [Form capture](form-capture.md#where-it-is-used).
 
 A run that has not finished after 10 minutes counts as failed.
 
@@ -60,12 +70,34 @@ Nothing on the register changes until you decide. Changes you accept are made as
 
 ## Models, skills and instructions
 
-**Model**: add model services and enter their keys in **System settings › AI › Model services**, for example DeepSeek, OpenAI, Claude, Gemini or Qwen. NocoITAM's background work uses the first enabled chat model in the list: the approval assistant, MDM difference follow-up, AI organise, repair and disposal diagnosis and choosing equipment for a joiner all use it, and you cannot pick a separate model for one agent. The Agent work page shows the model in use, or **No model available** when there is none. When you talk to Asset Steward, you can choose another enabled model for a new conversation.
+**Model services**: add model services and enter their keys in **System settings › AI › Model services**, for example DeepSeek, OpenAI, Claude, Gemini or Qwen.
 
 Model services can also be written under `ai.llmServices` in the server's `config.yml`. When the application starts and the Model services page has no service of the same name, it creates the service from the configuration once; after that, the Model services page is what counts, and later changes to `config.yml` have no effect. Keys are stored encrypted, which needs `secrets.keys` to be set in `config.yml`.
 
+**Asset Steward's page** has one **Settings** card, saved with one **Save** button:
+
+| Setting | What it does |
+| --- | --- |
+| **Available models** | The models conversations may answer with. With none chosen, every model of the enabled model services is offered, including ones added later. |
+| **Default model** | The model a new conversation starts on. The ask box and the global search use it too. |
+| **Ask box at the bottom of pages** | Shows the ask box at the bottom of pages, for everyone. When it is off, Asset Steward is opened from the ✨ button at the top right. |
+
+![Asset Steward's settings](/assets/apps/itam/assistant-settings.png)
+
+The switch beside Asset Steward's name turns it off for everyone: the ask box, the ✨ button at the top right and the AI shortcuts on pages are hidden, and new conversations are refused. Choosing equipment for a joiner also uses Asset Steward's model, and is not offered while Asset Steward is off.
+
+**A background agent's page** has a **Settings** card for each of the approval assistant, MDM difference follow-up and form capture:
+
+- **Model**: **Default** uses the system's default chat model, shown in brackets; or choose another model of the enabled model services for this agent alone. The page shows **No model available** when there is none.
+- **Skill**: the skills from the skill library that each run follows, after the instructions. The agent's own skills are chosen until you change them; with none chosen, it follows the instructions alone. **Restore the default** chooses its own skills again.
+- **Instructions**: what every run starts with. You can rewrite them; **Restore the default** brings back the instructions NocoITAM ships.
+
+Nothing is kept until you click **Save**.
+
+![The approval assistant's page](/assets/apps/itam/approval-assistant-settings.png)
+
 > [!NOTE]
-> Web search uses the model's own search, through the model service's own key. It works with DeepSeek, OpenAI, Claude, Gemini and Qwen model services that use the provider's official address; a self-hosted model, such as one on Ollama, cannot search. With such a model, AI organise looks things up on the web first when you create a model, software product or manufacturer, and Asset Steward can search the web and links the pages it used, as long as **Web search** is on for its agent in **System settings › AI › Agents** (on by default for models that can search). Without one, these features answer only from the model's own knowledge, and Asset Steward says so.
+> Web search uses the model's own search, through the model service's own key. It works with DeepSeek, OpenAI, Claude, Gemini and Qwen model services that use the provider's official address; a self-hosted model, such as one on Ollama, cannot search. With such a model, AI organise looks things up on the web first when you create a model, software product or manufacturer, and Asset Steward can search the web and link the pages it used. Without one, these features answer only from the model's own knowledge, and Asset Steward says so.
 
 **Skills**: a skill is a method an agent follows, written in Markdown. NocoITAM ships these skills:
 
@@ -73,15 +105,13 @@ Model services can also be written under `ai.llmServices` in the server's `confi
 | --- | --- |
 | `approval-review` | Approval assistant |
 | `device-sync` | MDM difference follow-up; Asset Steward also uses it to explain MDM differences |
-| `form-capture` | AI organise: new purchase orders, manufacturers and categories, and **Parse a document** on draft purchase orders |
-| `product-lookup` | AI organise: creating or refining models and software products |
-| `delivery-matching` | Receiving from delivery notes |
+| `form-capture` | Form capture: new purchase orders, manufacturers and categories, and **Parse a document** on draft purchase orders |
+| `product-lookup` | Form capture: creating or refining models and software products |
+| `delivery-matching` | Form capture: receiving from delivery notes |
 | `onboarding` | Asset Steward preparing a joiner's equipment |
 | `offboarding` | Asset Steward recovering a leaver's assets |
 
-View and edit them in **System settings › AI › Skills**, or click a skill's name on the Agent work page to open it. Every save creates a new version, and the agents always use the latest one. When you upgrade NocoITAM, built-in skills that no one has changed are updated to the new version; changed skills keep what you saved.
-
-**Instructions**: the base instructions of each piece of background work are written in the code and cannot be changed in the interface. To make the AI work by your rules, write them in the [business guidance](#business-guidance) or change the skills; to change the instructions themselves, see [Customization](customization.md).
+View and edit them in **System settings › AI › Skills**. Every save creates a new version, and the agents always use the latest one. When you upgrade NocoITAM, built-in skills that no one has changed are updated to the new version; changed skills keep what you saved. Each form reads only the one of form capture's own skills that is meant for it.
 
 **AI working language**: what the background work writes (repair diagnoses, disposal diagnoses, AI organise, the approval assistant's suggestions and MDM difference follow-up) is in the **AI working language** set in **System settings › Asset management settings › General**: Follow the system default, 中文（简体） or English. Asset Steward answers in the language you ask in.
 
@@ -89,7 +119,7 @@ View and edit them in **System settings › AI › Skills**, or click a skill's 
 
 Business guidance describes your company's rules: who your company is, standard equipment, budgets, replacement cycles and what needs approval. Asset Steward reads it in every conversation, and the approval assistant, MDM difference follow-up and choosing equipment for a joiner read it on every run.
 
-Open **Agent team › Business guidance** and write it in Markdown. Once saved, it applies from the next conversation and the next run. Leave it empty for none.
+Open **Agent team › Agents**, click **Business guidance** at the top right, and write it in Markdown. Once saved, it applies from the next conversation and the next run. Leave it empty for none.
 
 A new installation comes with an example, written in the system's default language, in the parts below. Change it to your company's rules:
 
@@ -105,8 +135,8 @@ Anyone who can open the asset management settings can edit the business guidance
 
 ## Performance
 
-**How it did** on the **Agent work** page covers the last 7 days or the last 30 days: **Runs**, **Accepted**, **Dismissed**, **Waiting**, **Failed** and the **Acceptance rate** (the share of handled suggestions that were accepted).
+**How it did** on the page of the approval assistant or MDM difference follow-up covers the last 7 days or the last 30 days: **Runs**, **Accepted**, **Dismissed**, **Waiting**, **Failed** and the **Acceptance rate** (the share of handled suggestions that were accepted).
 
 Below it, **Runs** lists the runs of the last 90 days on records you can see, newest first, and you can filter them by **Waiting**, **Accepted**, **Dismissed**, **Running** and **Failed**. Each row shows how the run started (**Sent for approval**, **Asked by a person** or **After an MDM sync**). The content of a suggestion is shown only to the people who decide on it; everyone else sees only the run's status. A failed run states why, for example no model was available, the model's reply could not be read, or it timed out.
 
-While an agent is running, its tab shows a progress mark. Model calls are recorded under the name of each piece of work in **System settings › AI › Usage**. How the AI does at receiving from delivery notes is shown on a separate settings page; see [Receiving from delivery notes](form-capture.md#receiving-from-delivery-notes).
+While an agent is running, its card on the Agents page shows how many runs are under way. Form capture keeps no runs of its own; its page shows how receiving from delivery notes is doing instead; see [Receiving from delivery notes](form-capture.md#receiving-from-delivery-notes). Model calls are recorded under the name of each piece of work in **System settings › AI › Usage**.

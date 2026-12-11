@@ -24,7 +24,7 @@ The common actions are at the top right of the details: **Enter tenant (read-onl
 
 | Tab | Used for |
 | --- | --- |
-| Overview | Basic information, license summary, instance status, and resources and usage |
+| Overview | Basic information, license summary, instance status, and resources and usage (platform-hosted) |
 | Tenant administrators | Who can sign in with a platform account and administer this tenant |
 | License & portals | The current license, portal licenses, user limits and renewal |
 | Sign-in | Whether the tenant application accepts platform accounts |
@@ -38,9 +38,9 @@ When a customer changes its name or contact, click **Edit** on the basic informa
 
 ## View resources and usage
 
-People with access to the Operations monitor see a **Resources and usage** card in the **Overview** tab. For a platform-hosted tenant it shows the database size, file storage and seven-day active users over the last 30 or 90 days, with their growth in that period. Seven-day active users are the internal users who signed in during the last seven days. Tenants on the same node share one application service, so CPU and memory are only measured per node; click **View in operations monitor** to see the node.
+A platform-hosted tenant has a **Resources and usage** card in the **Overview** tab, visible to everyone who can view the tenant. It shows the database size, file storage and seven-day active users over the last 30 or 90 days, with their growth in that period. Seven-day active users are the internal users who signed in during the last seven days. Tenants on the same node share one application service, so CPU and memory are only measured per node; people with access to the Operations monitor can click **View in operations monitor** to see the node.
 
-A self-hosted tenant shows only what it reports itself: the latest week's seven-day active users and the time of its last license synchronization.
+A self-hosted tenant has no such card, because the platform collects nothing from it. The seven-day active users it reports itself appear in the **License & portals** tab, next to its last synchronization.
 
 ## License & portals
 

@@ -151,7 +151,7 @@ docker compose -p multi-tenant up -d --wait --wait-timeout 180
 
 打开**运维监控**的「部署节点」页签，确认 `Local Host` 的状态为运行中。点击它可以查看资源、容量和应用服务状态，见[管理部署节点与实例](nodes.md)。需要更多服务器时，可以[接入远程节点](remote-nodes.md)。
 
-**完成的标志**：管理员可以登录，License Key 已生效，平台时区已确认，`Local Host` 节点运行中。接下来[发布版本](publish-versions.md)。
+**完成的标志**：管理员可以登录，License Key 已生效，平台时区已确认，`Local Host` 节点运行中。接下来[发布租户应用版本](publish-versions.md)。
 
 ## 接入外部监控
 

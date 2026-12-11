@@ -1,5 +1,5 @@
 ---
-title: Publish versions
+title: Publish tenant application versions
 metaDescription: Upload a tenant application's version package manually or push it from CI, rename the application, organize the portal catalog, and release a version to production tenants after testing.
 ---
 

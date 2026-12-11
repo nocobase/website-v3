@@ -12,7 +12,7 @@ The example below has the provider add a server named `lab-node-01`. Its interna
 - **A Linux server** with Node.js 24 or later (check with `node --version`) and `curl`.
 - **The node can reach the platform address**, for example `https://tenants.example.com/main`. The node uses it to download the installer, register, and keep a management connection.
 - **The platform can reach the node's application port**, through the node's internal or public address. Open this port in the node's firewall.
-- **Version packages built for the node**: the operating system, CPU architecture and Node.js version must match the node's. See [Publish versions](publish-versions.md#prepare-the-version-package) for building.
+- **Version packages built for the node**: the operating system, CPU architecture and Node.js version must match the node's. See [Publish tenant application versions](publish-versions.md#prepare-the-version-package) for building.
 - **A platform account that can connect nodes**, such as a super administrator or the preset **SRE** role.
 
 When the platform uses HTTPS, the node verifies the platform's certificate. A platform that is only reachable over HTTP for now can still be connected, but the connection token and management traffic travel in plain text, so do this only on a trusted internal network.

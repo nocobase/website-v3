@@ -73,5 +73,5 @@ The platform settings in **System settings** include:
 | Notifications | Notification channels, rules, templates and delivery records, including the operations alert templates |
 | Backup | Daily backups of the platform's own data; see [Backup and recovery](backups.md#platform-backups) |
 | AI and models | The models the platform assistant uses, and their usage |
-| API keys | Keys the tenant application's CI uses to push version packages; see [Publish versions](publish-versions.md#push-from-ci) |
+| API keys | Keys the tenant application's CI uses to push version packages; see [Publish tenant application versions](publish-versions.md#push-from-ci) |
 | License | The platform's commercial license |

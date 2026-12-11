@@ -18,7 +18,7 @@ The example below has the provider add a server named `lab-node-01`. Its interna
 When the platform uses HTTPS, the node verifies the platform's certificate. A platform that is only reachable over HTTP for now can still be connected, but the connection token and management traffic travel in plain text, so do this only on a trusted internal network.
 
 > [!NOTE]
-> The platform does not back up tenants on remote nodes. Plan how to back them up before connecting the node, and register an external backup on the platform before each upgrade; see [Tenants the platform does not back up](backups.md#tenants-the-platform-does-not-back-up).
+> The platform does not currently back up tenants on remote nodes. Plan how to back them up before connecting the node, and register an external backup on the platform before each upgrade; see [Tenants you back up yourself](backups.md#tenants-you-back-up-yourself).
 
 ## Connect the node
 

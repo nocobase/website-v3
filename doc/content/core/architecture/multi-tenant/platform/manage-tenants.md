@@ -102,7 +102,7 @@ Each tenant keeps at least one administrator. The customer's ordinary employees 
 
 ## Backup & restore
 
-Platform-hosted tenants are backed up automatically every day, and also before every upgrade and restore. In the **Backup & restore** tab you can adjust this tenant's backup policy, back up now and restore. Tenants on remote nodes or on other databases are not backed up by the platform; back them up yourself and register the external backups. See [Backup and recovery](backups.md#tenant-backups) for the details.
+Platform-hosted tenants are backed up automatically every day, and also before every upgrade and restore. In the **Backup & restore** tab you can adjust this tenant's backup policy, back up now and restore. Tenants on remote nodes or on other databases currently need to be backed up by you and register the external backups. See [Backup and recovery](backups.md#tenant-backups) for the details.
 
 ## Troubleshooting
 

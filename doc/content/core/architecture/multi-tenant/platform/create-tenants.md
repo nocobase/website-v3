@@ -40,7 +40,7 @@ Platform-hosted tenants also need a **Database**, whose type cannot change after
 - **SQLite** is the default. Its data is kept in the platform's `storage/`, and nothing else needs preparing.
 - You can also choose another database whose driver is included in the version package, such as PostgreSQL or MySQL. Enter the host, port, database name, username and password (and the schema for PostgreSQL), select **Use SSL** if needed, then click **Test connection** to check that the deployment node can reach it.
 - Create an empty database for an external database in advance. The platform does not create or drop databases, and two tenants cannot share one database.
-- Platform backups support only SQLite, PostgreSQL and MySQL, and PostgreSQL and MySQL also need the matching backup tools on the deployment node; the page warns when they are missing. With any other database, back it up yourself, both routinely and before upgrades; see [Tenants the platform does not back up](backups.md#tenants-the-platform-does-not-back-up).
+- Platform backups support only SQLite, PostgreSQL and MySQL, and PostgreSQL and MySQL also need the matching backup tools on the deployment node; the page warns when they are missing. With any other database, back it up yourself, both routinely and before upgrades; see [Tenants you back up yourself](backups.md#tenants-you-back-up-yourself).
 
 ![The database connection form with PostgreSQL selected.](/assets/core/multi-tenant/platform-tenant-database.png)
 

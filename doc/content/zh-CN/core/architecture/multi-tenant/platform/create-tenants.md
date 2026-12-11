@@ -40,7 +40,7 @@ metaDescription: 为客户准备租户管理员账号，在平台端新建正式
 - 默认使用 **SQLite**，数据保存在平台的 `storage/` 中，不需要额外准备。
 - 也可以选择版本包中带有驱动的其他数据库，例如 PostgreSQL、MySQL。需要填写主机、端口、数据库名、用户名和密码（PostgreSQL 还有 Schema），按需勾选**启用 SSL**，再点击**测试连接**确认部署节点能连上。
 - 外部数据库需要提前建好空库。平台不会创建或删除数据库，两个租户也不能共用同一个库。
-- 平台备份只支持 SQLite、PostgreSQL 和 MySQL，PostgreSQL 和 MySQL 还需要部署节点安装对应的备份工具，缺少时页面会提示。选择其他数据库时，日常备份和升级前的备份都需要自行完成，见[平台不备份的租户](backups.md#平台不备份的租户)。
+- 平台备份只支持 SQLite、PostgreSQL 和 MySQL，PostgreSQL 和 MySQL 还需要部署节点安装对应的备份工具，缺少时页面会提示。选择其他数据库时，日常备份和升级前的备份都需要自行完成，见[需要自行备份的租户](backups.md#需要自行备份的租户)。
 
 ![选择 PostgreSQL 时的数据库连接表单。](/assets/core/multi-tenant/platform-tenant-database.png)
 

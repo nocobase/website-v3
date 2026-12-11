@@ -1,6 +1,6 @@
 ---
 title: Upgrade tenants
-metaDescription: "Upgrade existing tenants to a new version: test with test tenants first, upgrade production tenants at once or in batches, register external backups for tenants the platform does not back up, and handle approvals, failures, restores and rollbacks."
+metaDescription: "Upgrade existing tenants to a new version: test with test tenants first, upgrade production tenants at once or in batches, register external backups for tenants you back up yourself, and handle approvals, failures, restores and rollbacks."
 ---
 
 Existing tenants are not upgraded automatically when a new version is released. The SRE team chooses which tenants to upgrade and when, and the platform upgrades them one by one. Tenants the platform backs up are backed up automatically before their upgrade and restored automatically if the upgrade fails.
@@ -29,9 +29,9 @@ With **In batches**, clicking **Review plan** starts only batch 1. When a batch 
 
 ## Backups before the upgrade
 
-Tenants on remote nodes, or on databases other than SQLite, PostgreSQL and MySQL, are not backed up by the platform: they are not backed up automatically before an upgrade, and a failed upgrade is not restored automatically. Before upgrading them, back them up yourself and [register an external backup](backups.md#tenants-the-platform-does-not-back-up) in the **Backup & restore** tab of the tenant details.
+Tenants on remote nodes, or on databases other than SQLite, PostgreSQL and MySQL, cannot currently be backed up by the platform: they are not backed up automatically before an upgrade, and a failed upgrade is not restored automatically. Before upgrading them, back them up yourself and [register an external backup](backups.md#tenants-you-back-up-yourself) in the **Backup & restore** tab of the tenant details.
 
-When you start an upgrade, the confirmation dialog lists the tenants the platform does not back up. For those without an external backup registered since their latest upgrade, you must confirm that you want to upgrade without an external backup before the upgrade can start.
+When you start an upgrade, the confirmation dialog lists the tenants you back up yourself. For those without an external backup registered since their latest upgrade, you must confirm that you want to upgrade without an external backup before the upgrade can start.
 
 ## The upgrade and its results
 
@@ -47,7 +47,7 @@ The **Upgrade records** tab of the version details shows each upgrade's progress
 
 ## Failures and rollbacks
 
-- **Upgrade failed**: the platform restores the tenant to its original version and data from the pre-upgrade backup; other tenants are not affected. Tenants the platform does not back up are not restored automatically; restore them from your external backup. After fixing the cause, click **Retry**, or use **Retry N failed tenants** to retry them together.
+- **Upgrade failed**: the platform restores the tenant to its original version and data from the pre-upgrade backup; other tenants are not affected. Tenants you back up yourself are not restored automatically; restore them from your external backup. After fixing the cause, click **Retry**, or use **Retry N failed tenants** to retry them together.
 - **Restore failed**: check the instance, then click **Retry restore**. It uses the same pre-upgrade backup, so data written after that backup is lost.
 - **Roll back after an upgrade**: if the new version turns out to have a problem after a successful upgrade, click **Rollback** in the upgrade records to return to the original version, within 30 days of the upgrade. The platform first backs up the current state automatically; you must enter a reason and confirm that you understand that data written after the upgrade is lost.
 

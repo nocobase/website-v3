@@ -32,7 +32,7 @@ The **Platform backup** column says whether the platform can back up the tenants
 
 - **Tools ready**: the local node has the database command-line tools that backups need.
 - **Missing pg_dump** and similar: tenants on PostgreSQL or MySQL need the matching tools on the node, otherwise their platform backups fail. PostgreSQL needs `pg_dump`, `pg_restore` and `psql`; MySQL needs `mysqldump` and `mysql`.
-- **Not supported**: a remote node. The platform does not back up tenants on remote nodes; back them up yourself and register the backups; see [Tenants the platform does not back up](backups.md#tenants-the-platform-does-not-back-up).
+- **Not supported**: a remote node. The platform does not currently back up tenants on remote nodes; back them up yourself and register the backups; see [Tenants you back up yourself](backups.md#tenants-you-back-up-yourself).
 
 ## Node details
 

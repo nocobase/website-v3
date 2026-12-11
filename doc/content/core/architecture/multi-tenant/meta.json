@@ -12,6 +12,14 @@
     },
     {
       "type": "page",
+      "path": "platform/nodes"
+    },
+    {
+      "type": "page",
+      "path": "platform/remote-nodes"
+    },
+    {
+      "type": "page",
       "path": "platform/publish-versions"
     },
     {
@@ -28,11 +36,15 @@
     },
     {
       "type": "page",
-      "path": "platform/accounts-and-ops"
+      "path": "platform/backups"
     },
     {
       "type": "page",
-      "path": "platform/remote-nodes"
+      "path": "platform/alerts"
+    },
+    {
+      "type": "page",
+      "path": "platform/accounts-and-ops"
     }
   ]
 }

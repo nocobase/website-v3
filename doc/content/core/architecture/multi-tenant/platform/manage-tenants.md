@@ -1,29 +1,46 @@
 ---
 title: Manage tenants
-metaDescription: In the tenant details on the platform, edit basic information, adjust portal licenses, renew, manage tenant administrators, back up and restore, troubleshoot, and suspend or delete tenants.
+metaDescription: In the tenant details on the platform, edit basic information, adjust portal licenses and renew with a recorded basis, view resources and usage, manage tenant administrators, troubleshoot, and suspend or delete tenants.
 ---
 
 After provisioning, day-to-day maintenance happens in the tenant details. Click a tenant's name in **Tenants** to open them.
+
+## The tenant list
+
+**Tenants** has two tabs, **Production tenants** and **Test tenants**; test tenants are not counted in the production statistics. You can filter the list by status and search by name. Deleted tenants are in the **Recycle bin** at the top right.
+
+With the **Expiring in 30 days** filter, the list adds two columns to help plan renewals:
+
+- **Active users (7-day)**: the latest reported number of people who signed in during the last seven days, and how it changed against earlier weeks, so you can see whether the customer still uses the system.
+- **Last contact**: the latest renewal reminder that was delivered.
+
+When the platform assistant is configured, select tenants and click **Write renewal reminders** to have the assistant draft a reminder for each tenant, then check the recipients and send.
 
 ## Tenant details at a glance
 
 ![The tenant details overview: basic information, license summary and instance status.](/assets/core/multi-tenant/platform-tenant-overview.png)
 
-The common actions are at the top right of the details: **Enter tenant (read-only)**, **Renew** and **Suspend tenant**. The tabs below manage:
+The common actions are at the top right of the details: **Enter tenant (read-only)**, **Renew**, **Suspend tenant**, and **New test tenant** under **More**. The tabs below manage:
 
 | Tab | Used for |
 | --- | --- |
-| Overview | Basic information, license summary and instance status |
+| Overview | Basic information, license summary, instance status, and resources and usage (platform-hosted) |
 | Tenant administrators | Who can sign in with a platform account and administer this tenant |
 | License & portals | The current license, portal licenses, user limits and renewal |
 | Sign-in | Whether the tenant application accepts platform accounts |
 | Instance & version | Instance status and current version; shown as **Delivery & version** for self-hosted tenants |
-| Backup & restore | Backup list, back up now and restore |
+| Backup & restore | Backup policy, backup list, back up now, restore and external backup registration |
 | Activity log | Every change made to this tenant |
 
 ## Edit basic information
 
 When a customer changes its name or contact, click **Edit** on the basic information card in the **Overview** tab to change the customer name, short name, tags, contact, phone and note. The customer name must not duplicate another tenant's. The instance, address and license are not affected; the application cannot be changed after provisioning. Tenants still being provisioned cannot be edited.
+
+## View resources and usage
+
+A platform-hosted tenant has a **Resources and usage** card in the **Overview** tab, visible to everyone who can view the tenant. It shows the database size, file storage and seven-day active users over the last 30 or 90 days, with their growth in that period. Seven-day active users are the internal users who signed in during the last seven days. Tenants on the same node share one application service, so CPU and memory are only measured per node; people with access to the Operations monitor can click **View in operations monitor** to see the node.
+
+A self-hosted tenant has no such card, because the platform collects nothing from it. The seven-day active users it reports itself appear in the **License & portals** tab, next to its last synchronization.
 
 ## License & portals
 
@@ -33,6 +50,7 @@ In the **License & portals** tab, click **Adjust portals**:
 
 - **Select** a portal to license it to the tenant. The tenant application installs it automatically after synchronizing, and employees can then be given access.
 - **Clear** a portal to withdraw access. The portal is not uninstalled and its data is kept; select it again to restore access.
+- **Apply a common combination**: choose a [common combination](publish-versions.md#set-up-common-combinations) to replace the portals and user counts with its settings. Before you confirm, the portals to be added and withdrawn are listed.
 
 ![Adjust portals: select the portals to license, review the changes, then issue.](/assets/core/multi-tenant/platform-tenant-adjust-portals.png)
 
@@ -52,6 +70,12 @@ Click **Renew** at the top right of the details or in the **License & portals** 
 
 An expired tenant can still sign in but becomes read-only: employees can view data but not add or change it, and portals and data are kept. Renewing restores normal use.
 
+### Record the basis for a change
+
+When you adjust portals, edit user limits or renew, the bottom of the dialog has **Basis for this change (optional)**, where you can enter a **contract number** (such as `HT-2026-118`) and a **note** (such as "Trial extended"). You can submit without them.
+
+The basis is recorded in the tenant's **Activity log**. Choose **License changes** there to see only license-related records, or search by contract number, which makes reconciliation and tracing easier.
+
 ### When changes take effect
 
 After you change portals, the expiry date, user limits or tenant administrators in the tenant details, a platform-hosted tenant usually picks up the change within 30 seconds, without restarting the instance.
@@ -60,7 +84,7 @@ To check, open the **License & portals** tab and compare the revision numbers (s
 
 ![The tenant's License & portals tab: the current license at the top and portal licenses below.](/assets/core/multi-tenant/platform-tenant-license.png)
 
-If an instance temporarily cannot reach the platform, the tenant keeps working with its last license for up to one hour. Instances that have not synchronized for more than 7 days appear in the **Operations monitor**.
+If an instance temporarily cannot reach the platform, the tenant keeps working with its last license for up to one hour. After more than 7 days without synchronizing, a **License not synchronized** [alert](alerts.md) is raised.
 
 Self-hosted tenants do not synchronize automatically. After each change, download the new license file and give it to the customer to import in the tenant application.
 
@@ -78,21 +102,9 @@ Each tenant keeps at least one administrator. The customer's ordinary employees 
 
 ## Backup & restore
 
-Platform-hosted tenants are backed up automatically every day at 03:00 (UTC) and backups are kept for 30 days; a backup is also taken before every upgrade and restore. A backup contains the database and uploaded files. The **Backup & restore** tab of the tenant details lists all backups, and you can click **Back up now** at any time.
+Platform-hosted tenants are backed up automatically every day, and also before every upgrade and restore. In the **Backup & restore** tab you can adjust this tenant's backup policy, back up now and restore. Tenants on remote nodes or on other databases currently need to be backed up by you and register the external backups. See [Backup and recovery](backups.md#tenant-backups) for the details.
 
-Platform backups support only SQLite, PostgreSQL and MySQL. Tenants on other databases are not backed up automatically, are not backed up before upgrades, and cannot be rolled back with a platform backup when an upgrade fails; back them up yourself on the database service.
-
-![The Backup & restore tab: backup policy, backup list and recent operations.](/assets/core/multi-tenant/platform-tenant-backup.png)
-
-To return a tenant to an earlier point in time, click **Restore** next to a backup in the list:
-
-- The version, database and uploaded files all return to their state at the time of the backup, and anything created or changed after the backup is lost. You must confirm that you understand the data loss before continuing.
-- The platform first backs up the current state automatically, so a mistaken restore can itself be restored.
-- The tenant application is paused during the restore, and users see a maintenance page.
-
-Self-hosted tenants are backed up by the customer; the platform does not keep their backups.
-
-## Troubleshooting and test copies
+## Troubleshooting
 
 ### Read-only troubleshooting
 
@@ -100,13 +112,13 @@ When a customer reports a problem, platform staff can click **Enter tenant (read
 
 Customers decide in their tenant application whether troubleshooting is allowed: never, only with a temporary grant from their organization, or always. Self-hosted and suspended tenants cannot be entered.
 
-### Test copies
+### Reproduce problems in a test tenant
 
-To test a new version or investigate a problem without affecting the customer, click **Create test copy**. A copy can start with empty data or test data, has a fixed validity period after which it is deleted automatically, and can be extended by 7 days. Copies are isolated from the outside and do not send text messages, emails or notifications.
+To check a new version or reproduce a problem without affecting the customer, click **More → New test tenant** at the top right of the details to provision a test tenant with this tenant's version, portals and user limits; see [Create a test tenant from a production tenant](create-tenants.md#create-a-test-tenant-from-a-production-tenant). The test tenant does not copy the production tenant's data.
 
-This feature requires a platform administrator to turn on `testCopies.enabled` in the configuration. Test copies can currently be created only for tenants that use SQLite.
+Test copies created earlier still appear in the tenant details and can be entered, extended or deleted as before; they are removed automatically when they expire. The platform no longer creates new test copies.
 
 ## Suspend and delete tenants
 
-- **Suspend tenant**: suspends the license so employees cannot sign in; the instance and data are kept. Click **Resume tenant** at any time to restore it.
+- **Suspend tenant**: suspends the license so employees cannot sign in; the data is kept. For a platform-hosted tenant you can also stop the instance to free the node's resources. Click **Resume tenant** at any time to restore it; when the instance needs to start again and its node does not have enough resources, resuming is refused, and the dialog explains why and what to do; see [When a node runs out of resources](nodes.md#when-a-node-runs-out-of-resources).
 - **Delete tenant**: only suspended tenants can be deleted. After you type the tenant name to confirm, it moves to the **Recycle bin**, where it can be restored until it is cleaned up; a restored tenant is suspended.

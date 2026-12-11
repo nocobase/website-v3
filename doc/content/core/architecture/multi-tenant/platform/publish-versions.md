@@ -1,9 +1,9 @@
 ---
-title: Publish versions
+title: Publish tenant application versions
 metaDescription: Upload a tenant application's version package manually or push it from CI, rename the application, organize the portal catalog, and release a version to production tenants after testing.
 ---
 
-After the platform is deployed, publish the tenant application on it before provisioning any customer.
+Once the platform is deployed and its deployment nodes are ready, publish the tenant application on it before provisioning any customer.
 
 Each version of the tenant application is a version package (`dist.tar.gz`) that contains the application and all of its portals. Publishing a version takes three steps:
 
@@ -15,14 +15,14 @@ A released version can be used both to provision new tenants and to upgrade exis
 
 ## Prepare the version package
 
-Developers build the version package in the root directory of the tenant application project. The target must match the machine the runtime node runs on, for example Linux x64 with Node.js 24:
+Developers build the version package in the root directory of the tenant application project. The target must match the machine the deployment node runs on, for example Linux x64 with Node.js 24:
 
 ```bash
 pnpm build --target linux-x64 --node-version 24 --tar
 pnpm check:portal-archive storage/exports/dist.tar.gz
 ```
 
-The resulting `storage/exports/dist.tar.gz` is the version package. `check:portal-archive` checks that its portals are complete; do not upload it if the check fails. Increase the version in `package.json` whenever the content changes.
+The resulting `storage/exports/dist.tar.gz` is the version package. `check:portal-archive` checks that its portals are complete; do not upload it if the check fails. Increase the version in `package.json` whenever the content changes. When a [remote node](remote-nodes.md) has a different operating system, CPU architecture or Node.js version from the local node, tenants on it can only use versions built for its environment.
 
 ## Send the version package to the platform
 
@@ -115,12 +115,15 @@ Find the portal in the **Portals** tab and click **Edit display information** to
 In the **Common combinations** tab, click **New combination**:
 
 1. Choose the application. The application cannot be changed after the combination is created.
-2. Enter a name, such as "Lab full suite", and the default number of users.
-3. Select the portals the combination includes and click **Save**.
+2. Enter a name, such as "Lab full suite".
+3. Enter the internal users (at least 1), and optionally the external users and the default term.
+4. Select the portals the combination includes and click **Save**.
 
-![New common combination: choose the application, enter the name and default number of users, and select portals.](/assets/core/multi-tenant/platform-portal-combo.png)
+![New common combination: choose the application, enter the name, user counts and default term, and select portals.](/assets/core/multi-tenant/platform-portal-combo.png)
 
-When provisioning a tenant, choosing this combination selects its portals at once. Editing or deleting a combination does not affect tenants that are already provisioned.
+When creating a tenant or adjusting its portals, choose the combination in **Apply a common combination** to fill in its portals and user counts at once; you can still change them.
+
+To stop offering a combination for now, choose **Disable** in its action menu: it can no longer be chosen when creating tenants or adjusting portals, and you can **Enable** it again later. Editing, disabling or deleting a combination does not affect tenants that are already provisioned.
 
 ## Release to production tenants after testing
 
@@ -132,7 +135,7 @@ A version has one of these statuses:
 | Released | Both production and test tenants |
 | Deprecated | No longer used for new provisioning or upgrades; tenants already on it are not affected |
 
-Test a new version with test tenants first: create a tenant whose purpose is **Test**, or create a **test copy** of an existing tenant. Once it works, click **Release to production tenants** in the version details and optionally enter **Update notes for tenants** (or click **Write release notes** to let the assistant draft them). Tenant administrators see these notes when they upgrade.
+Test a new version with test tenants first: create a tenant whose purpose is **Test**, or choose **More → New test tenant** in a production tenant's details to create a test tenant with its version, portals and user limits; see [Create a test tenant from a production tenant](create-tenants.md#create-a-test-tenant-from-a-production-tenant). Once it works, click **Release to production tenants** in the version details and optionally enter **Update notes for tenants** (or click **Write release notes** to let the assistant draft them). Tenant administrators see these notes when they upgrade.
 
 ![The release dialog. Releasing only lets production tenants upgrade to this version; it does not upgrade any tenant.](/assets/core/multi-tenant/platform-version-release.png)
 
@@ -145,7 +148,7 @@ The version details have four tabs:
 - **Tenants**: which tenants use this version and which can upgrade to it. For upgrading, see [Upgrade tenants](upgrade.md).
 - **Portals**: the portals this version contains.
 - **Changelog**: what changed in each version.
-- **Build information**: the package name, build target and other details, used to confirm that it matches the runtime node.
+- **Build information**: the package name, build target and other details, used to confirm that it matches the deployment node.
 
 If a version has a problem, choose **Deprecate this version** in the more menu of the details; choose **Restore this version** when needed.
 

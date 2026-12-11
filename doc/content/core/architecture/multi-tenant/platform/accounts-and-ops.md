@@ -1,19 +1,27 @@
 ---
-title: Platform accounts and operations
-metaDescription: Manage the provider team's accounts and roles on the platform, limit which tenants each person can manage, and follow the platform's state through the operations monitor, logs and platform overview.
+title: Manage platform accounts and settings
+metaDescription: Manage the provider team's accounts and roles on the platform, limit which tenants each person can manage, follow the platform's state through the platform overview and logs, and configure the platform settings.
 ---
 
-The platform is used by the provider's own team: create accounts for the members, give them roles that match their jobs, and follow the platform's state through the operations monitor, the platform overview and the logs. Customers' employee accounts are not managed here; tenant administrators create them in the tenant application.
+The platform is used by the provider's own team: create accounts for the members, give them roles that match their jobs, and follow the platform's state through the platform overview and the logs. Nodes, instances and alerts are covered in [Manage deployment nodes and instances](nodes.md). Customers' employee accounts are not managed here; tenant administrators create them in the tenant application.
 
 ## Platform accounts
 
-Open **Accounts**, click **New account**, enter the name, username, email, phone number and initial password, and choose platform roles. For many people at once, **Import** a CSV file.
+Open **Accounts** and click **New account**. The form has three groups:
+
+| Group | Fields |
+| --- | --- |
+| Basic information | Name (only displayed; cannot be used to sign in), phone number |
+| Sign-in | Email (can be used to sign in), username (optional, can be used to sign in; without one, the person signs in with the email), initial password, valid until (leave empty for no expiry; temporary accounts stop working when they expire) |
+| Access | Platform roles. Without a role, the account cannot enter the platform |
+
+For many people at once, **Import** a CSV file; download the template first.
 
 Accounts without a platform role cannot enter the platform. Customer accounts that only sign in to tenant applications as tenant administrators do not need a platform role; the **Administered tenants** column of the list shows which tenants each one is responsible for.
 
-![The account list: the provider's super administrator and a tenant administrator responsible only for Northwind Research Lab.](/assets/core/multi-tenant/platform-accounts.png)
+![The account list: the provider's super administrator and a customer account without a platform role that only acts as a tenant administrator.](/assets/core/multi-tenant/platform-accounts.png)
 
-Row actions on an account include edit, unlock, reset password, reset two-step verification, disable and enable. When someone leaves the team, disable their account to stop them from signing in.
+Click **Edit** on a row to open the account details. Unlock, reset password, reset two-step verification, disable and enable are in the **⋯** menu at the end of the row, and also at the top right of the account details. When someone leaves the team, disable their account to stop them from signing in to the platform and every tenant.
 
 ## Roles and permissions
 
@@ -45,17 +53,7 @@ For example, the support person responsible for Northwind Research Lab gets the 
 
 The **Check by person** tab shows the permissions a person ends up with.
 
-## Operations monitor
-
-The **Operations monitor** collects the runtime problems that need attention:
-
-- **Deployment nodes**: the state of each runtime node.
-- **Instances**: the state of every tenant instance, where you can view logs, restart and recover.
-- **Alerts**: problems such as offline instances, failed upgrades and licenses that have not synchronized for a long time. Click **Mark handled** after dealing with one.
-
-![The Instances tab of the operations monitor: each tenant instance's node, version, status and last heartbeat.](/assets/core/multi-tenant/platform-ops-instances.png)
-
-In **Alert settings** you can choose who receives alerts and set the thresholds of each type. Alerts are delivered as in-app messages.
+A role's tenant range applies to every tenant operation: opening a tenant outside the range shows that the tenant does not exist or you cannot view it.
 
 ## Platform overview and logs
 
@@ -70,12 +68,10 @@ The platform settings in **System settings** include:
 
 | Setting | Used for |
 | --- | --- |
-| Basic information | Platform brand and support contact |
+| Basic information | Platform brand, support contact and platform time zone |
 | Login and security | Sign-in methods and security policies for platform accounts |
-| Notifications | Notification channels, rules, templates and delivery records |
-| Backup | Daily backups of the platform's own data |
+| Notifications | Notification channels, rules, templates and delivery records, including the operations alert templates |
+| Backup | Daily backups of the platform's own data; see [Backup and recovery](backups.md#platform-backups) |
 | AI and models | The models the platform assistant uses, and their usage |
-| API keys | Keys the tenant application's CI uses to push version packages; see [Publish versions](publish-versions.md#push-from-ci) |
+| API keys | Keys the tenant application's CI uses to push version packages; see [Publish tenant application versions](publish-versions.md#push-from-ci) |
 | License | The platform's commercial license |
-
-Lower-level deployment settings such as build artifacts, application instances, runtime nodes and deployment records are under **More settings** in system settings. Day-to-day provisioning and upgrades do not need them: an instance created directly on the instances page has no tenant, license or administrator attached.

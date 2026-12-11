@@ -15,10 +15,10 @@ description: 自社の業務に合わせて NocoITAM を調整します。画面
 | 発注書と廃棄を誰が承認できるか | **システム設定 › 資産管理の設定 › フロー** |
 | MDM の接続と照合ルール | **システム設定 › 資産管理の設定 › MDM**。[Intune と Jamf の接続](device-sync.md) を参照してください |
 | 各メンバーのロールと、各ロールでできること | **システム設定 › ユーザー管理** と **システム設定 › Roles & permissions**。[ロールと権限](roles-and-permissions.md) を参照してください |
-| 自社のルール、標準構成、予算、更新サイクル | **エージェントチーム › 業務ガイド**。すべての Agent がこれに従います |
-| AI の作業方法 | **システム設定 › AI › スキル**。変更するとすぐに反映されます |
-| バックグラウンドの Agent をいつ自動実行するか | **エージェントチーム › エージェントの作業** のスイッチ |
-| どのモデルを使うか | **システム設定 › AI › モデル** で一覧の最初にある有効な対話モデル |
+| 自社のルール、標準構成、予算、更新サイクル | **エージェントチーム › エージェント** の **業務ガイド**。すべての Agent がこれに従います |
+| AI の作業方法 | **システム設定 › AI › スキル** と、**エージェントチーム › エージェント** の各 Agent のページにあるスキルと指示。変更するとすぐに反映されます |
+| バックグラウンドの Agent をいつ自動実行するか、どのフォームで「AI で整理」を使えるか | **エージェントチーム › エージェント** のスイッチ |
+| どのモデルを使うか | **エージェントチーム › エージェント** の各 Agent のページ。既定では **システム設定 › AI › モデル** にあるシステムの既定の対話モデル |
 | AI が書く言語 | **システム設定 › 資産管理の設定 › 一般** の **AI の作業言語** |
 
 変更した組み込みスキルは、アップグレードしても更新されなくなります。変更していないスキルは、新しいバージョンの起動時に新しい内容に更新されます。
@@ -48,7 +48,7 @@ description: 自社の業務に合わせて NocoITAM を調整します。画面
 | --- | --- |
 | 組み込みスキルの初期内容 | `ai/skills/<名前>/SKILL.md`。公開済みのスキルを変更したときは、置き換えられたバージョンのハッシュを `server/providers/itam-agents/shipped-skills.ts` に追加します。こうすると、変更されていないインストール済みのスキルだけが自動で更新されます |
 | 資産管理エージェントの指示とツール | `server/providers/itam-agents/`：基本の指示は `preset.ts`、作業方法は `skill.ts`、ツールは `assistant.ts`、照会は `reads.ts` |
-| バックグラウンドの Agent の指示 | 共通のルールは `server/providers/itam-agents/work-agents.ts`。承認アシスタントは `server/providers/itam/approval-review.ts`、MDM 差異のフォローアップは `device-sync-followup.ts` |
+| バックグラウンドの Agent の既定の指示（各 Agent のページで書き換え可能） | 共通のルールは `server/providers/itam-agents/work-agents.ts`。承認アシスタントは `server/providers/itam/approval-review.ts`、MDM 差異のフォローアップは `device-sync-followup.ts` |
 | 「AI で整理」、診断、書類の読み取り | `server/providers/itam/ai-reading.ts` |
 | 計画に含められる操作 | `server/providers/itam/ai-writes.ts` と `server/routes/itam/ai-records.ts` |
 

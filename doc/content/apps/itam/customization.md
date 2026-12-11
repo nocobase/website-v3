@@ -15,10 +15,10 @@ Many adjustments can be made in the interface without changing code. When code d
 | Who may approve purchase orders and disposals | **System settings › Asset management settings › Flows** |
 | MDM connections and review rules | **System settings › Asset management settings › MDM**; see [Connect Intune and Jamf](device-sync.md) |
 | Each person's roles, and what each role can do | **System settings › Users** and **System settings › Roles & permissions**; see [Roles and permissions](roles-and-permissions.md) |
-| Company rules, standard equipment, budgets and replacement cycles | **Agent team › Business guidance**, which every agent follows |
-| How the AI works | **System settings › AI › Skills**; changes apply immediately |
-| When the background agents run on their own | The switches in **Agent team › Agent work** |
-| Which model is used | The first enabled chat model in **System settings › AI › Model services** |
+| Company rules, standard equipment, budgets and replacement cycles | **Business guidance** on **Agent team › Agents**, which every agent follows |
+| How the AI works | **System settings › AI › Skills**, and each agent's skills and instructions on its page in **Agent team › Agents**; changes apply immediately |
+| When the background agents run on their own, and which forms offer AI organise | The switches in **Agent team › Agents** |
+| Which model is used | Each agent's page in **Agent team › Agents**; by default the system's default chat model from **System settings › AI › Model services** |
 | The language the AI writes in | **AI working language** in **System settings › Asset management settings › General** |
 
 A built-in skill you have changed is no longer updated by upgrades; unchanged ones are updated to the new content when the new version starts.
@@ -48,7 +48,7 @@ A built-in skill you have changed is no longer updated by upgrades; unchanged on
 | --- | --- |
 | The initial content of the built-in skills | `ai/skills/<name>/SKILL.md`. When you change a skill that has already shipped, add the hash of the replaced version to `server/providers/itam-agents/shipped-skills.ts`, so that installed skills no one has changed are updated automatically |
 | Asset Steward's instructions and tools | `server/providers/itam-agents/`: the base instructions in `preset.ts`, the working method in `skill.ts`, the tools in `assistant.ts`, the queries in `reads.ts` |
-| The background agents' instructions | The shared rules in `server/providers/itam-agents/work-agents.ts`; the approval assistant in `server/providers/itam/approval-review.ts`, MDM difference follow-up in `device-sync-followup.ts` |
+| The background agents' default instructions (rewritable on each agent's page) | The shared rules in `server/providers/itam-agents/work-agents.ts`; the approval assistant in `server/providers/itam/approval-review.ts`, MDM difference follow-up in `device-sync-followup.ts` |
 | AI organise, diagnoses and reading documents | `server/providers/itam/ai-reading.ts` |
 | The operations a plan can contain | `server/providers/itam/ai-writes.ts` and `server/routes/itam/ai-records.ts` |
 

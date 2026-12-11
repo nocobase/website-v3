@@ -3,7 +3,7 @@ title: MDM difference follow-up
 description: After each sync from MDM, MDM difference follow-up turns the places where the register and MDM disagree into a plan, for the people responsible to confirm and carry out.
 ---
 
-The [MDM review](device-sync.md#mdm-review) lists the devices on which the register and MDM disagree, and MDM difference follow-up works out for you, device by device, how to handle each one. Devices whose user in MDM differs from the register go to the device's owner; records that are only in MDM and not on the register, and devices with no owner, go to the IT Asset Managers. Every item comes with a reason, and anything it is unsure of is left for a person to judge. It uses the `device-sync` skill and follows the [business guidance](agents.md#business-guidance).
+The [MDM review](device-sync.md#mdm-review) lists the devices on which the register and MDM disagree, and MDM difference follow-up works out for you, device by device, how to handle each one. Devices whose user in MDM differs from the register go to the device's owner; records that are only in MDM and not on the register, and devices with no owner, go to the IT Asset Managers. Every item comes with a reason, and anything it is unsure of is left for a person to judge. It uses the `device-sync` skill and follows the [business guidance](agents.md#business-guidance). Its model, skills and instructions are set on its page in **Agent team › Agents**; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
 
 **When it runs**: after every complete sync from MDM (the **After an MDM sync** trigger, which covers the nightly sync at 01:30 and clicking **Sync now**); for the switches, see [Automatic triggers](agents.md#automatic-triggers). It does not run when a sync stops part way. You can also start it by hand at any time: when a tab of the MDM review has no follow-up card yet, click **MDM difference follow-up** next to the tab's description; when there is a card, click **Run again** on it. A run you start by hand sorts things out for you only; if you are an IT Asset Manager, it also sorts out again the shared part for all the IT Asset Managers.
 
@@ -11,6 +11,8 @@ The [MDM review](device-sync.md#mdm-review) lists the devices on which the regis
 
 - **Your devices**: differences on the devices you own.
 - **For the asset managers**: records only in MDM and devices with no owner. Each IT Asset Manager gets their own copy.
+
+![A follow-up plan on the MDM review](/assets/apps/itam/mdm-review-plan.png)
 
 Each plan is one item in your inbox; open it, and the matching tab of the MDM review appears beside it. In the MDM review's list, the rows a plan covers carry a ✨ mark. Hover over it to see "Asset Steward suggests: …" and the reason, and the suggested operation becomes a button on that row.
 

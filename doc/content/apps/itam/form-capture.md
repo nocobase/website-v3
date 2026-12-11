@@ -3,9 +3,25 @@ title: AI organise and receiving from delivery notes
 description: Use AI organise to fill purchase orders, models and other forms from pasted text or uploaded documents, and receiving from delivery notes to read a delivery note and fill in the receipt; you check everything before saving.
 ---
 
-NocoITAM's AI can fill in forms for you: it organises material such as requests, quotes and delivery notes into a form, and you check it, change it and save. It never saves anything itself, and never creates reference data. These features need an available model; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
+NocoITAM's AI can fill in forms for you: it organises material such as requests, quotes and delivery notes into a form, and you check it, change it and save. It never saves anything itself, and never creates reference data. This work is done by **Form capture**, one of the agents on the [Agents page](agents.md#the-agents-page). It needs an available model. Its model, skills and instructions are set on its page; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
 
 You can paste the material, or upload or drop in files, several at a time. The AI reads text: Excel, CSV, Word, text-based PDF and plain text files work. Photos, scans and old .xls and .doc files have no text it can read, so paste their content instead. Uploaded files are kept as attachments on the record they were used for.
+
+## Where it is used
+
+On form capture's page in **Agent team › Agents**, **Where it is used** lists the forms it fills, by group. Each group has its own switch, and all of them are on by default:
+
+| Group | Forms |
+| --- | --- |
+| **Purchasing** | Purchase orders and their lines |
+| **Receiving** | Receiving by delivery document |
+| **Catalog** | Models, software products, manufacturers, categories and their fields |
+| **Repairs** | Logging a repair, its report and its quote |
+| **Disposals** | Logging a disposal and its certificate |
+
+![Form capture's page, with the form groups on the right](/assets/apps/itam/form-capture-settings.png)
+
+When a group is switched off, its forms no longer offer the AI, and you fill them in yourself. Switching form capture off on its card turns off every group. Changing the switches needs permission to change the asset management settings.
 
 ## AI organise
 
@@ -17,6 +33,8 @@ When a model is available, the dialogs below open on **AI organise** by default;
 | **Model**, **Software product** | The manufacturer and model, such as "Dell OptiPlex 7010 SFF" | Category, code, specification, warranty months, and release, end-of-sale and end-of-support dates, among others |
 | **Manufacturer** | The manufacturer's name | Website, support URL, support phone and email |
 | **Category** | The category's name, optionally with a sentence on what it is for | Parent category, rules, default values and extended fields |
+
+![AI organise when creating a purchase order](/assets/apps/itam/purchase-ai-organise.png)
 
 Once it is filled in, check the form:
 
@@ -31,7 +49,7 @@ For an existing model, software product, manufacturer or category, click **Refin
 
 On a draft or rejected purchase order, the owner or the creator can click **Parse a document** next to the lines and choose a quote, invoice or similar file; the lines the AI reads are added to the lines being edited.
 
-The method of AI organise is written in the `form-capture` skill, and how models and software products are looked up in the `product-lookup` skill. You can change both in **System settings › AI › Skills**. Repairs and disposals can read documents too: the repair report or invoice when you complete a repair, the quote when you record a quote, and the recycling or data destruction certificate when you execute a disposal; see [Repairs](repairs.md) and [Disposals](disposals.md).
+The method of AI organise is written in the `form-capture` skill, and how models and software products are looked up in the `product-lookup` skill. You can change both in **System settings › AI › Skills**, and choose on form capture's page which skills it follows. Repairs and disposals can read documents too: the repair report or invoice when you complete a repair, the quote when you record a quote, and the recycling or data destruction certificate when you execute a disposal; see [Repairs](repairs.md) and [Disposals](disposals.md).
 
 ## Receiving from delivery notes
 
@@ -49,7 +67,7 @@ While it reads, rules check the AI's result and list the problems under **Delive
 
 When you have checked everything, click **Receive N items**; only then is anything written to the register. Closing the dialog discards this reading. The receipt in the history notes which delivery note it was based on.
 
-How the AI reads delivery notes is written in the `delivery-matching` skill. **System settings › Asset management settings › Receiving from delivery notes** shows its boundary and how it is doing:
+How the AI reads delivery notes is written in the `delivery-matching` skill. For administrators, the **Receiving from delivery notes** card on form capture's page in **Agent team › Agents** shows its boundary and how it is doing:
 
 | Action | Who does it |
 | --- | --- |

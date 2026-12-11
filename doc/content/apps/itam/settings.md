@@ -3,7 +3,7 @@ title: Business settings
 description: "NocoITAM's business settings for administrators: currency, time zone, AI working language, reminder thresholds, numbering rules, approvers and scheduled tasks."
 ---
 
-NocoITAM's business settings are under **Business configuration** on the **System settings** home page: **Asset management settings** has four tabs, **General**, **MDM**, **Flows** and **Receiving from delivery notes**. By default, IT Asset Managers and IT Support can both view and change them.
+NocoITAM's business settings are under **Business configuration** on the **System settings** home page: **Asset management settings** has three tabs, **General**, **MDM** and **Flows**. By default, IT Asset Managers and IT Support can both view and change them.
 
 **General › General**
 
@@ -37,7 +37,6 @@ The initial values depend on the system's default language: CNY and Shanghai tim
 | Setting | Default | What it does |
 | --- | --- | --- |
 | **Onboarding suggestions** | On | The onboarding owner can click **Choose** on a joiner's **Onboarding** card, and Asset Steward chooses devices, accessories and entitlements from stock and explains why. When it is off, preparation can only be done in a conversation. |
-| **Ask box at the bottom of pages** | On | Applies to everyone. When it is off, use Asset Steward from the ✨ button at the top right. |
 
 **MDM**: connect Intune and Jamf Pro and set the review rules; see [Connect Intune and Jamf](device-sync.md).
 
@@ -45,7 +44,7 @@ The initial values depend on the system's default language: CNY and Shanghai tim
 
 The purchase and disposal tabs also have **Who may approve**: by **Roles**, by **People**, or both, and meeting either is enough; with neither chosen, everyone with the approval permission can be chosen. The default is IT Asset Manager. When submitting for approval, the requester chooses the approver from this range, and the approver must be active and hold the approval permission. A change affects only requests created afterwards; existing requests, drafts included, keep the range from when they were created.
 
-**Receiving from delivery notes**: the boundary of the AI's reading of delivery notes and how its results are accepted; see [Receiving from delivery notes](form-capture.md#receiving-from-delivery-notes).
+The agents' switches, models, skills and instructions, the **Ask box at the bottom of pages** switch and how receiving from delivery notes is doing are on the [Agents page](agents.md#the-agents-page), not in these settings.
 
 **Related items elsewhere in System settings**
 

@@ -66,7 +66,7 @@ These adjustments are saved in the database. They need no merging when you upgra
 
 - Asset management settings: the general settings, MDM connections and review rules, and the range of approvers;
 - Roles and permissions, and users;
-- Business guidance, the agents' switches, and model services;
+- Business guidance, the agents' switches, models, skills and instructions set on the Agents page, and model services;
 - Reference data such as the categories' extended fields and the onboarding kits;
 - Skills changed in the interface.
 

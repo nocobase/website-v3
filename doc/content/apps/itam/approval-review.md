@@ -25,6 +25,8 @@ The **suggestion card** appears in your inbox and under **Waiting on you** on th
 | **Basis and details** | Collapsed by default. Holds the **Basis**, **What could serve instead** from stock or idle devices, **Earlier requests of the kind**, **Risks** and **To add** |
 | **Decision comment** | The drafted comment, which you can edit directly |
 
+![The approval assistant's suggestion in the inbox](/assets/apps/itam/inbox-approval-suggestion.png)
+
 The card's button follows the recommendation: **Approve** when it recommends approving, with or without conditions, and **Reject** when it recommends rejecting or asking for more. Clicking it makes the decision with the decision comment. There is no "returned for more information" status, so when more material is needed, the comment says what to add, and the requester changes the request and submits it again.
 
 - **Dismiss**: sets this suggestion aside. The request keeps waiting for your approval, and you can decide it yourself on the request's page.
@@ -32,4 +34,4 @@ The card's button follows the recommendation: **Approve** when it recommends app
 
 If the request has already been decided or withdrawn elsewhere, the suggestion is marked **Handled elsewhere**. Deleting a purchase order or disposal deletes its suggestions with it.
 
-**Adjust how it judges**: the approval assistant has no built-in amount or quantity thresholds. Write your budgets, standard equipment and replacement cycles in the [business guidance](agents.md#business-guidance), and it follows them first. Its method is written in the `approval-review` skill, which you can change in **System settings › AI › Skills**. Who may approve is set in **System settings › Asset management settings › Flows**; see [Business settings](settings.md).
+**Adjust how it judges**: the approval assistant has no built-in amount or quantity thresholds. Write your budgets, standard equipment and replacement cycles in the [business guidance](agents.md#business-guidance), and it follows them first. Its method is written in the `approval-review` skill, which you can change in **System settings › AI › Skills**; its model, skills and instructions are set on its page in **Agent team › Agents**; see [Models, skills and instructions](agents.md#models-skills-and-instructions). Who may approve is set in **System settings › Asset management settings › Flows**; see [Business settings](settings.md).

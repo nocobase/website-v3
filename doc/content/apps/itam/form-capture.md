@@ -34,6 +34,8 @@ When a model is available, the dialogs below open on **AI organise** by default;
 | **Manufacturer** | The manufacturer's name | Website, support URL, support phone and email |
 | **Category** | The category's name, optionally with a sentence on what it is for | Parent category, rules, default values and extended fields |
 
+![AI organise when creating a purchase order](/assets/apps/itam/purchase-ai-organise.png)
+
 Once it is filled in, check the form:
 
 - Values marked **Check** are ones the AI was unsure of; the mark disappears once you change them.

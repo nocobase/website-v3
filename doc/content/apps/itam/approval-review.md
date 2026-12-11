@@ -25,6 +25,8 @@ The **suggestion card** appears in your inbox and under **Waiting on you** on th
 | **Basis and details** | Collapsed by default. Holds the **Basis**, **What could serve instead** from stock or idle devices, **Earlier requests of the kind**, **Risks** and **To add** |
 | **Decision comment** | The drafted comment, which you can edit directly |
 
+![The approval assistant's suggestion in the inbox](/assets/apps/itam/inbox-approval-suggestion.png)
+
 The card's button follows the recommendation: **Approve** when it recommends approving, with or without conditions, and **Reject** when it recommends rejecting or asking for more. Clicking it makes the decision with the decision comment. There is no "returned for more information" status, so when more material is needed, the comment says what to add, and the requester changes the request and submits it again.
 
 - **Dismiss**: sets this suggestion aside. The request keeps waiting for your approval, and you can decide it yourself on the request's page.

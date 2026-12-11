@@ -46,6 +46,8 @@ On the page of the approval assistant or MDM difference follow-up, **Runs automa
 | Approval assistant | **Sent for approval** | When a purchase order or disposal goes to its approver |
 | MDM difference follow-up | **After an MDM sync** | After the nightly sync at 01:30, and after someone clicks **Sync now** in the MDM settings |
 
+![MDM difference follow-up's page](/assets/apps/itam/mdm-follow-up-settings.png)
+
 Whatever the switches say, you can run these agents by hand at any time: an approver clicks **Review** or **Review again** on the request's page; on the MDM review, click **MDM difference follow-up**, or **Run again** on an existing follow-up card.
 
 Form capture has no triggers. Its page lists **Where it is used** instead: **Purchasing**, **Receiving**, **Catalog**, **Repairs** and **Disposals**, each with its own switch. When a group is switched off, its forms no longer offer **AI organise**; see [Form capture](form-capture.md#where-it-is-used).
@@ -120,6 +122,8 @@ View and edit them in **System settings › AI › Skills**. Every save creates 
 Business guidance describes your company's rules: who your company is, standard equipment, budgets, replacement cycles and what needs approval. Asset Steward reads it in every conversation, and the approval assistant, MDM difference follow-up and choosing equipment for a joiner read it on every run.
 
 Open **Agent team › Agents**, click **Business guidance** at the top right, and write it in Markdown. Once saved, it applies from the next conversation and the next run. Leave it empty for none.
+
+![The business guidance page](/assets/apps/itam/business-guidance.png)
 
 A new installation comes with an example, written in the system's default language, in the parts below. Change it to your company's rules:
 

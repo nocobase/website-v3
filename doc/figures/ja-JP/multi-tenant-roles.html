@@ -1,37 +1,65 @@
-<style>
-.mt-arch{margin:20px 0;padding:24px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);line-height:1.6}
-.mt-arch .mt-platform{max-width:560px;margin:0 auto;padding:16px 18px;border:1px solid color-mix(in oklch,var(--brand) 30%,var(--rule));border-radius:10px;background:var(--brand-tint);text-align:center}
-.mt-arch .mt-head{display:flex;align-items:baseline;justify-content:center;gap:8px}
-.mt-arch .mt-head b{font-size:16px;font-weight:650;color:var(--brand)}
-.mt-arch .mt-head span{font-size:12px;color:var(--ink-2)}
-.mt-arch .mt-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
-.mt-arch .mt-chips span{padding:3px 10px;border:1px solid var(--rule);border-radius:999px;background:#fff;font-size:13px;color:var(--ink)}
-.mt-arch .mt-note{margin-top:10px;font-size:12px;color:var(--muted)}
-.mt-arch .mt-link{display:flex;flex-direction:column;align-items:center}
-.mt-arch .mt-link i{display:block;width:1px;height:14px;background:var(--rule-2,var(--rule))}
-.mt-arch .mt-link span{padding:3px 12px;border:1px solid var(--rule);border-radius:999px;background:#fff;font-size:12px;color:var(--ink-2)}
-.mt-arch .mt-tenants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.mt-arch .mt-tenant{display:flex;flex-direction:column;padding:14px;border:1px solid var(--rule);border-radius:10px;background:#fff}
-.mt-arch .mt-tenant h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font-size:14.5px;font-weight:650;line-height:1.5}
-.mt-arch .mt-badge{padding:1px 8px;border-radius:999px;background:var(--paper-2);font-size:11px;font-weight:500;color:var(--ink-2);white-space:nowrap}
-.mt-arch .mt-badge.self{background:#fff0d7;color:#8a5100}
-.mt-arch .mt-label{margin:12px 0 6px;font-size:12px;color:var(--muted)}
-.mt-arch .mt-portals{display:flex;flex-wrap:wrap;gap:6px}
-.mt-arch .mt-portals span{padding:3px 10px;border-radius:6px;background:var(--paper-2);font-size:13px}
-.mt-arch .mt-base{margin-top:auto;padding-top:14px}
-.mt-arch .mt-base p{margin:0;padding-top:10px;border-top:1px dashed var(--rule);font-size:12px;color:var(--ink-2)}
-@media (max-width:640px){.mt-arch{padding:16px}.mt-arch .mt-tenants{grid-template-columns:1fr}}
-</style>
-<div class="mt-arch" role="img" aria-label="サービス提供者はプラットフォームでバージョンの公開、テナントの開通、ポータルのライセンス付与、更新とアップグレードを行います。プラットフォームはテナントごとに独立したテナントアプリをデプロイし、ライセンスとテナント管理者を配信します。Northwind Research Lab と Contoso Lab はプラットフォームでホストされ、Bayside Lab は顧客のサーバーにセルフホストされています。各テナントはライセンスされたポータルだけを使用でき、データは互いに分離されています">
-<div class="mt-platform">
-<div class="mt-head"><b>プラットフォーム</b><span>サービス提供者が使用</span></div>
-<div class="mt-chips"><span>バージョンの公開</span><span>テナントの開通</span><span>ポータルのライセンス</span><span>更新とアップグレード</span></div>
-<div class="mt-note">開通とライセンスの情報のみを保存し、テナントの業務データは保存しない</div>
-</div>
-<div class="mt-link" aria-hidden="true"><i></i><span>インスタンスのデプロイ · ライセンスの配信 · テナント管理者の同期</span><i></i></div>
-<div class="mt-tenants">
-<div class="mt-tenant"><h3>Northwind Research Lab<span class="mt-badge">プラットフォームホスト</span></h3><div class="mt-label">ライセンス済みポータル</div><div class="mt-portals"><span>Equipment</span><span>Reagents</span><span>Inspections</span></div><div class="mt-base"><p>独立したデータベース、設定、ファイル</p></div></div>
-<div class="mt-tenant"><h3>Contoso Lab<span class="mt-badge">プラットフォームホスト</span></h3><div class="mt-label">ライセンス済みポータル</div><div class="mt-portals"><span>Equipment</span></div><div class="mt-base"><p>独立したデータベース、設定、ファイル</p></div></div>
-<div class="mt-tenant"><h3>Bayside Lab<span class="mt-badge self">セルフホスト</span></h3><div class="mt-label">ライセンス済みポータル</div><div class="mt-portals"><span>Equipment</span><span>Reagents</span></div><div class="mt-base"><p>顧客のサーバーで稼働し、オフラインライセンスを使用</p></div></div>
-</div>
-</div>
+<svg class="mtr" viewBox="0 0 1000 500" width="100%" role="img" aria-label="プラットフォームはサービス提供者のチームが使い、バージョンの公開、テナントの開通、ポータルのライセンス、更新とアップグレードを行い、開通とライセンスの情報だけを保存します。各テナントは自分のテナントアプリを稼働させ、ライセンスされたポータルだけを使い、データは互いに分離されます。" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans, Noto Sans CJK SC, Noto Sans CJK JP, Microsoft YaHei, system-ui, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs><filter id="mtr-s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".08"/></filter>
+<g id="mtr-db"><ellipse cx="6" cy="2.5" rx="6" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M0 2.5v8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-8" fill="none" stroke="currentColor" stroke-width="1.3"/></g>
+<g id="mtr-ok"><circle cx="6" cy="6" r="6" fill="#2563eb"/><path d="M3.2 6.2l1.9 1.9 3.7-3.9" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="mtr-lock"><rect x="1.5" y="5" width="9" height="7" rx="1.5" fill="none" stroke="#94a3b8" stroke-width="1.3"/><path d="M3.8 5V3.6a2.2 2.2 0 0 1 4.4 0V5" fill="none" stroke="#94a3b8" stroke-width="1.3"/></g>
+<g id="mtr-person" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="4" r="3"/><path d="M0.5 13c0-3.2 2.5-5 5.5-5s5.5 1.8 5.5 5"/></g></defs>
+<rect width="1000" height="500" rx="14" fill="#f8fafc"/>
+<g filter="url(#mtr-s)"><rect x="170" y="24" width="660" height="150" rx="14" fill="#fff" stroke="#bfdbfe" stroke-width="1.5"/></g>
+<path d="M170 38a14 14 0 0 1 14-14h632a14 14 0 0 1 14 14v26h-660z" fill="#2563eb"/>
+<text x="190" y="50" font-size="15" font-weight="600" fill="#fff">プラットフォーム</text><text x="320" y="50" font-size="12" fill="#dbeafe">サービス提供者のチームが使用</text>
+<text x="190" y="96" font-size="12" fill="#64748b">利用者</text>
+<rect x="260" y="80" width="44" height="24" rx="12" fill="#eff6ff"/>
+<text x="282" y="96.3" text-anchor="middle" font-size="12" fill="#1e3a8a">運営</text>
+<rect x="310" y="80" width="68" height="24" rx="12" fill="#eff6ff"/>
+<text x="344" y="96.3" text-anchor="middle" font-size="12" fill="#1e3a8a">リリース</text>
+<rect x="384" y="80" width="40" height="24" rx="12" fill="#eff6ff"/>
+<text x="404" y="96.3" text-anchor="middle" font-size="12" fill="#1e3a8a">SRE</text>
+<rect x="430" y="80" width="68" height="24" rx="12" fill="#eff6ff"/>
+<text x="464" y="96.3" text-anchor="middle" font-size="12" fill="#1e3a8a">サポート</text>
+<text x="190" y="130" font-size="12" fill="#64748b">役割</text>
+<rect x="260" y="114" width="104" height="24" rx="12" fill="#fff" stroke="#bfdbfe"/>
+<text x="312" y="130.3" text-anchor="middle" font-size="12" fill="#1e3a8a">バージョン公開</text>
+<rect x="370" y="114" width="92" height="24" rx="12" fill="#fff" stroke="#bfdbfe"/>
+<text x="416" y="130.3" text-anchor="middle" font-size="12" fill="#1e3a8a">テナント開通</text>
+<rect x="468" y="114" width="140" height="24" rx="12" fill="#fff" stroke="#bfdbfe"/>
+<text x="538" y="130.3" text-anchor="middle" font-size="12" fill="#1e3a8a">ポータルのライセンス</text>
+<rect x="614" y="114" width="140" height="24" rx="12" fill="#fff" stroke="#bfdbfe"/>
+<text x="684" y="130.3" text-anchor="middle" font-size="12" fill="#1e3a8a">更新とアップグレード</text>
+<rect x="760" y="114" width="44" height="24" rx="12" fill="#fff" stroke="#bfdbfe"/>
+<text x="782" y="130.3" text-anchor="middle" font-size="12" fill="#1e3a8a">調査</text>
+<text x="500" y="162" text-anchor="middle" font-size="11.5" fill="#64748b">開通、ライセンス、稼働状態だけを保存し、テナントの業務データは保存しません</text>
+<path d="M500 174 V200 M190 200 H810 M190 200 V222 M500 200 V222 M810 200 V222" fill="none" stroke="#93c5fd" stroke-width="1.6"/>
+<rect x="381" y="188" width="239" height="24" rx="12" fill="#fff" stroke="#bfdbfe"/><text x="500" y="204" text-anchor="middle" font-size="11.5" fill="#1d4ed8">ライセンス発行 · テナント管理者の同期</text>
+<g filter="url(#mtr-s)"><rect x="40" y="226" width="300" height="250" rx="12" fill="#fff" stroke="#e2e8f0"/></g>
+<text x="56" y="254" font-size="14.5" font-weight="600" fill="#0f172a">Northwind Lab</text>
+<rect x="56" y="268" width="268" height="132" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="68" y="290" font-size="11.5" fill="#64748b">テナントアプリ</text>
+<rect x="68" y="300" width="244" height="24" rx="6" fill="#eff6ff" stroke="#bfdbfe"/><use href="#mtr-ok" x="76" y="306"/><text x="96" y="316.5" font-size="12" fill="#1e3a8a">Equipment</text>
+<rect x="68" y="330" width="244" height="24" rx="6" fill="#eff6ff" stroke="#bfdbfe"/><use href="#mtr-ok" x="76" y="336"/><text x="96" y="346.5" font-size="12" fill="#1e3a8a">Reagents</text>
+<rect x="68" y="360" width="244" height="24" rx="6" fill="#eff6ff" stroke="#bfdbfe"/><use href="#mtr-ok" x="76" y="366"/><text x="96" y="376.5" font-size="12" fill="#1e3a8a">Inspections</text>
+<text x="56" y="428" font-size="12" fill="#334155">上限 50 人 · 期限付きライセンス</text>
+<line x1="56" y1="442" x2="324" y2="442" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+<use href="#mtr-db" x="56" y="451" color="#64748b"/><text x="74" y="462" font-size="11" fill="#64748b">専用のデータベースとファイル</text>
+<g filter="url(#mtr-s)"><rect x="350" y="226" width="300" height="250" rx="12" fill="#fff" stroke="#e2e8f0"/></g>
+<text x="366" y="254" font-size="14.5" font-weight="600" fill="#0f172a">Contoso Lab</text>
+<rect x="366" y="268" width="268" height="132" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="378" y="290" font-size="11.5" fill="#64748b">テナントアプリ</text>
+<rect x="378" y="300" width="244" height="24" rx="6" fill="#eff6ff" stroke="#bfdbfe"/><use href="#mtr-ok" x="386" y="306"/><text x="406" y="316.5" font-size="12" fill="#1e3a8a">Equipment</text>
+<rect x="378" y="330" width="244" height="24" rx="6" fill="#fff" stroke="#cbd5e1" stroke-dasharray="4 3"/><use href="#mtr-lock" x="386" y="335"/><text x="406" y="346.5" font-size="12" fill="#94a3b8">Reagents</text>
+<rect x="378" y="360" width="244" height="24" rx="6" fill="#fff" stroke="#cbd5e1" stroke-dasharray="4 3"/><use href="#mtr-lock" x="386" y="365"/><text x="406" y="376.5" font-size="12" fill="#94a3b8">Inspections</text>
+<text x="366" y="428" font-size="12" fill="#334155">上限 20 人 · 期限付きライセンス</text>
+<line x1="366" y1="442" x2="634" y2="442" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+<use href="#mtr-db" x="366" y="451" color="#64748b"/><text x="384" y="462" font-size="11" fill="#64748b">専用のデータベースとファイル</text>
+<g filter="url(#mtr-s)"><rect x="660" y="226" width="300" height="250" rx="12" fill="#fff" stroke="#e2e8f0"/></g>
+<text x="676" y="254" font-size="14.5" font-weight="600" fill="#0f172a">Adatum Lab</text>
+<rect x="862" y="240" width="82" height="20" rx="10" fill="#fef3c7"/><text x="903" y="254" text-anchor="middle" font-size="11" fill="#92400e">セルフホスト</text>
+<rect x="676" y="268" width="268" height="132" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="688" y="290" font-size="11.5" fill="#64748b">テナントアプリ</text>
+<rect x="688" y="300" width="244" height="24" rx="6" fill="#eff6ff" stroke="#bfdbfe"/><use href="#mtr-ok" x="696" y="306"/><text x="716" y="316.5" font-size="12" fill="#1e3a8a">Equipment</text>
+<rect x="688" y="330" width="244" height="24" rx="6" fill="#eff6ff" stroke="#bfdbfe"/><use href="#mtr-ok" x="696" y="336"/><text x="716" y="346.5" font-size="12" fill="#1e3a8a">Reagents</text>
+<rect x="688" y="360" width="244" height="24" rx="6" fill="#fff" stroke="#cbd5e1" stroke-dasharray="4 3"/><use href="#mtr-lock" x="696" y="365"/><text x="716" y="376.5" font-size="12" fill="#94a3b8">Inspections</text>
+<text x="676" y="428" font-size="12" fill="#334155">上限 100 人 · 期限付きライセンス</text>
+<line x1="676" y1="442" x2="944" y2="442" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+<use href="#mtr-db" x="676" y="451" color="#64748b"/><text x="694" y="462" font-size="11" fill="#64748b">顧客のサーバーで稼働、オフラインライセンス</text>
+</svg>

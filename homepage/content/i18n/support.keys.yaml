@@ -479,3 +479,7 @@ items:
     en: Try NocoSupport online, or get the source on GitHub and run it yourself.
     zh: 在线体验 NocoSupport，或到 GitHub 获取源码自行部署。
     where: sec
+  "113":
+    en: Watch the intro
+    zh: 观看介绍
+    where: phero

@@ -65,7 +65,7 @@ Nothing on the register changes until you decide. Changes you accept are made as
 Model services can also be written under `ai.llmServices` in the server's `config.yml`. When the application starts and the Model services page has no service of the same name, it creates the service from the configuration once; after that, the Model services page is what counts, and later changes to `config.yml` have no effect. Keys are stored encrypted, which needs `secrets.keys` to be set in `config.yml`.
 
 > [!NOTE]
-> Web search uses DeepSeek's search API and needs a DeepSeek model service. With one, Asset Steward can search and read web pages, and AI organise looks things up on the web first when you create a model, software product or manufacturer. Without a DeepSeek service, these features answer only from the model's own knowledge.
+> Web search uses the model's own search, through the model service's own key. It works with DeepSeek, OpenAI, Claude, Gemini and Qwen model services that use the provider's official address; a self-hosted model, such as one on Ollama, cannot search. With such a model, AI organise looks things up on the web first when you create a model, software product or manufacturer, and Asset Steward can search the web and links the pages it used, as long as **Web search** is on for its agent in **System settings › AI › Agents** (on by default for models that can search). Without one, these features answer only from the model's own knowledge, and Asset Steward says so.
 
 **Skills**: a skill is a method an agent follows, written in Markdown. NocoITAM ships these skills:
 

@@ -11,7 +11,7 @@ description: NocoITAM 是基于 NocoBase 3 开发的开源 IT 资产管理系统
 <img class="cb-art" src="/assets/apps/itam/nocoitam-banner.svg" alt="" width="640" height="340">
 </figure>
 
-NocoITAM 是基于 NocoBase 3 开发的**开源 IT 资产管理系统**。它把设备、配件、耗材、组件和软件授权记在一本台账里，覆盖采购、到货入库、分配、借用、维修、盘点和报废，每条记录都保留完整历史。NocoITAM 由 IT 团队登录使用，员工作为人员记录在台账中，没有登录账号。
+NocoITAM 是基于 NocoBase 3 开发的**开源 IT 资产管理系统**。它把设备、配件、耗材、组件和软件授权记在一本台账里，覆盖采购、到货入库、分配、借用、维修、盘点和报废，每条记录都保留完整历史。
 
 ## Agent 与人如何分工
 
@@ -25,7 +25,7 @@ NocoITAM 是基于 NocoBase 3 开发的**开源 IT 资产管理系统**。它把
 | 新建型号、软件产品时联网补全规格和支持信息 | 核对后保存 |
 | 在对话中回答问题，提出改动方案 | 在卡片上确认方案 |
 
-后台 Agent 的建议会在[收件箱](workbench-and-reports.md#收件箱)和相关记录上等你处理，人不决定就什么都不会改。Agent 对你公司的了解来自管理员撰写的[业务指导](agents.md#业务指导)。
+后台 Agent 的建议会在[收件箱](inbox.md)和相关记录上等你处理，人不决定就什么都不会改。Agent 对你公司的了解来自管理员撰写的[业务指导](agents.md#业务指导)。
 
 ## NocoITAM 涵盖哪些内容
 

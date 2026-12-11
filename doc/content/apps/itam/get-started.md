@@ -52,7 +52,7 @@ The demo data is a fictional company of about forty people, with devices, stock,
 
 Asset Steward and the background Agents need a model service; nothing else does. A new installation has none, so first add a model service with its key in **System settings › AI › Model services**, such as DeepSeek, OpenAI, Claude, Gemini or Qwen.
 
-The background Agents and the AI helpers across the app use the first enabled chat model in the list. Web search needs a DeepSeek model service; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
+The background Agents and the AI helpers across the app use the first enabled chat model in the list. Web search needs a model that can search, such as DeepSeek, OpenAI, Claude, Gemini or Qwen on the provider's official address; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
 
 ## Use it for real
 

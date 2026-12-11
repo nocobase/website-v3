@@ -7,7 +7,7 @@ An audit task checks whether the devices in the register match what is on site. 
 
 **Create an audit task.** In the **Audits** list, select **New audit task**, enter a name, the owner, the executors (at least one) and the planned date, then choose the **Scope**: filter by location, department, category or specific devices, with at least one condition. The dialog shows how many devices are in scope. The owner is responsible for the whole task, by default the person who created it; the executors are the people who actually do the count.
 
-**Start the audit.** When it starts, the system creates the audit items from the scope as it is at that moment, and the scope can no longer be changed. The executors are notified in the [Inbox](workbench-and-reports.md#inbox), and the task appears in the **Auditing** column on their [To-dos](workbench-and-reports.md#to-dos) page and the owner's.
+**Start the audit.** When it starts, the system creates the audit items from the scope as it is at that moment, and the scope can no longer be changed. The executors are notified in the [Inbox](inbox.md), and the task appears in the **Auditing** column on their [To-dos](workbench-and-reports.md#to-dos) page and the owner's.
 
 **Count.** In **Audit items**, check the devices one by one, finding them by number, name or serial number, and choose a result for each:
 

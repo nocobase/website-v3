@@ -33,7 +33,7 @@ No. Only the IT team has accounts. Employees are people on the register who hold
 
 ## How do I find a record quickly?
 
-Press ⌘K (Ctrl+K on Windows) to search devices, people, purchase orders and reference data by name, number or serial number; searching "MacBook" also finds devices by their model name. Switch to **Ask AI** to ask in your own words and have Asset Steward answer.
+Press ⌘K (Ctrl+K on Windows) to search devices, people, purchase orders and reference data by name, number or serial number; searching "MacBook" also finds devices by their model name. Results are grouped by list, and the chips at the top show how many each list found: pick one to see more from that list, or click **All N in …** to open the list filtered by your words. Switch to **Ask AI** to ask in your own words and have Asset Steward answer.
 
 ## In which language does the AI write?
 

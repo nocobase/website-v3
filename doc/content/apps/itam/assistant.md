@@ -9,7 +9,7 @@ Ways to open Asset Steward:
 
 - **Header**: the ✨ button at the top right, or ⌘J, opens the conversation panel on the right. On phones, this is the only way in.
 - **Ask box**: most pages have an ask box at the bottom ("Ask anything…"); click it to see suggested questions for the current page. Ask on a record's page, and Asset Steward knows you mean that record. The ask box does not appear on To-dos, the conversation pages or in System settings. Administrators can switch **Ask box at the bottom of pages** off for everyone under **AI assistant** in **System settings › Asset management settings › General**.
-- **Global search**: press ⌘K (Ctrl+K on Windows) and switch to **Ask AI**; the answer appears right in the search box. **Keep asking** saves it as a conversation.
+- **Global search**: press ⌘K (Ctrl+K on Windows) and switch to **Ask AI**; the answer appears right in the search box. The question is saved as a conversation like any other; **Keep asking** continues it in the panel.
 
 From the panel's history you can reach the **All conversations** page, where you can view and archive conversations. For a new conversation you can choose which model to use, from those in **System settings › AI › Model services**.
 
@@ -27,7 +27,7 @@ Asset Steward can read devices, stock, entitlements, purchase orders, repairs, a
 
 It sees only the records and fields you are allowed to see: if you cannot see costs, neither can it. The conversation shows what it did in one line, such as "Searched the register" or "Counted the figures".
 
-You can use **Attach files** to ask about files. With a DeepSeek model service added, Asset Steward can also search and read web pages; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
+You can use **Attach files** to ask about files. When its model can search the web, Asset Steward can also look things up online and link the pages it used; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
 
 Asset Steward answers in the language you ask in, and follows the company rules written in the [business guidance](agents.md#business-guidance).
 

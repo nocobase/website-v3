@@ -11,7 +11,7 @@ description: NocoITAM is an open-source IT asset management system built on Noco
 <img class="cb-art" src="/assets/apps/itam/nocoitam-banner.svg" alt="" width="640" height="340">
 </figure>
 
-NocoITAM is an **open-source IT asset management system** built on NocoBase 3. It keeps devices, accessories, consumables, components and software entitlements in one register, covering purchasing, receiving, assignment, loans, repairs, audits and disposal, and every record keeps its full history. The IT team signs in to NocoITAM; employees are recorded in the register as people and have no account.
+NocoITAM is an **open-source IT asset management system** built on NocoBase 3. It keeps devices, accessories, consumables, components and software entitlements in one register, covering purchasing, receiving, assignment, loans, repairs, audits and disposal, and every record keeps its full history.
 
 ## How Agents and people share the work
 
@@ -25,7 +25,7 @@ NocoITAM is an **open-source IT asset management system** built on NocoBase 3. I
 | Fill in specifications and support details from the web when you create a model or software product | Check them and save |
 | Answer questions and propose changes in a conversation | Confirm the plan on its card |
 
-The background Agents' suggestions wait for you in the [Inbox](workbench-and-reports.md#inbox) and on the records they concern, and nothing changes until a person decides. What the Agents know about your company comes from the [business guidance](agents.md#business-guidance) your administrator writes.
+The background Agents' suggestions wait for you in the [Inbox](inbox.md) and on the records they concern, and nothing changes until a person decides. What the Agents know about your company comes from the [business guidance](agents.md#business-guidance) your administrator writes.
 
 ## What NocoITAM covers
 

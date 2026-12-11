@@ -73,6 +73,6 @@ For a device someone uses temporarily, select **Loan**. The borrower and the exp
 When a device is past its expected return date and has not been returned:
 
 - It appears in the **Loans overdue** column on the [To-dos](workbench-and-reports.md#to-dos) page, and its card shows who has it and how many days it is overdue. This column is visible to the whole team, not only the owner.
-- That night, the system notifies the device's owner in the [Inbox](workbench-and-reports.md#inbox). Each loan is notified only once.
+- That night, the system notifies the device's owner in the [Inbox](inbox.md). Each loan is notified only once.
 
 Borrowers are employees in the register and usually have no account, so it is the owner who chases the return.

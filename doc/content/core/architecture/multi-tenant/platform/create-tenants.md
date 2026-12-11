@@ -91,7 +91,7 @@ Choose who at the customer manages the tenant application:
 2. Choose the platform account of a tenant administrator in the drop-down and click **Add administrator**. At least one is required, and you can add several.
 3. The list includes your own platform account by default (marked **You**). If you do not manage this customer, click **Remove**.
 
-![Step 3: turn on platform sign-in and set the tenant administrators.](/assets/core/multi-tenant/platform-tenant-admins.png)
+![Step 3: turn on platform sign-in and set the tenant administrators.](/assets/core/multi-tenant/platform-tenant-create-admins.png)
 
 ### Confirm
 
@@ -160,7 +160,9 @@ To check a new version or reproduce a problem without affecting the customer, op
 
 While provisioning is still queued or in progress, you can click **Cancel provisioning**: the queued deployment is cancelled and the tenant is marked as failed (cancelled). You can then retry provisioning or delete the tenant.
 
-The tenant details show the failed step, the reason and the related deployment record. After fixing the cause, click **Retry provisioning**: the platform continues from the failed step and reuses the instance already created, without creating another one.
+**Provisioning progress** in the tenant details marks the failed step and the reason. Click **Deployment log** to read the full log of the deployment; when the platform assistant is configured, you can also click **Diagnose** to have it analyse the failure. After fixing the cause, click **Retry from the failed step**: the platform continues from the failed step and reuses the instance already created, without creating another one or deleting data.
+
+![A tenant whose provisioning failed: Provisioning progress marks the failed step and the reason, with Retry from the failed step, Diagnose and Deployment log below.](/assets/core/multi-tenant/platform-tenant-failed.png)
 
 If the database connection failed before the instance was created, click **Change database connection**, enter the connection details and password again, then retry.
 

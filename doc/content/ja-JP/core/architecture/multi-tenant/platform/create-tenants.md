@@ -91,7 +91,7 @@ metaDescription: 顧客のテナント管理者アカウントを用意し、プ
 2. ドロップダウンでテナント管理者にするプラットフォームアカウントを選択し、**Add administrator** をクリックします。1 人以上が必要で、複数人を指定できます。
 3. 一覧には操作中の自分のプラットフォームアカウント（**You** と表示）が既定で含まれます。この顧客を担当しない場合は **Remove** をクリックします。
 
-![ステップ 3：プラットフォームサインインをオンにし、テナント管理者を設定します。](/assets/core/multi-tenant/platform-tenant-admins.png)
+![ステップ 3：プラットフォームサインインをオンにし、テナント管理者を設定します。](/assets/core/multi-tenant/platform-tenant-create-admins.png)
 
 ### Confirm
 
@@ -160,7 +160,9 @@ metaDescription: 顧客のテナント管理者アカウントを用意し、プ
 
 開通がまだキュー待ちまたは実行中のときは、**Cancel provisioning** をクリックできます。キュー内のデプロイは取り消され、テナントは開通失敗（取り消し）になります。その後、開通を再試行するかテナントを削除できます。
 
-テナント詳細で、失敗したステップと原因、関連するデプロイ記録を確認します。原因を取り除いてから **Retry provisioning** をクリックすると、プラットフォームは失敗したステップから再開し、作成済みのインスタンスをそのまま使います。インスタンスが重複して作成されることはありません。
+テナント詳細の **Provisioning progress** に、失敗したステップと原因が表示されます。**Deployment log** をクリックするとデプロイのログ全体を確認でき、プラットフォームアシスタントを設定している場合は **Diagnose** で失敗の原因を分析させることもできます。原因を取り除いてから **Retry from the failed step** をクリックすると、プラットフォームは失敗したステップから再開し、作成済みのインスタンスをそのまま使います。インスタンスが重複して作成されることも、データが削除されることもありません。
+
+![開通に失敗したテナント。Provisioning progress に失敗したステップと原因が表示され、その下に Retry from the failed step、Diagnose、Deployment log があります。](/assets/core/multi-tenant/platform-tenant-failed.png)
 
 インスタンスの作成前にデータベース接続で失敗した場合は、**Change database connection** で接続情報とパスワードを入力し直してから、開通を再試行できます。
 

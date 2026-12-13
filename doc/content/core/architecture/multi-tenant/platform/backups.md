@@ -62,7 +62,7 @@ For tenants on PostgreSQL or MySQL, the deployment node needs the matching comma
 | PostgreSQL | `pg_dump`, `pg_restore`, `psql` |
 | MySQL | `mysqldump`, `mysql` |
 
-The **Platform backup** column of the Deployment nodes tab in the Operations monitor shows which tools the local node is missing, and the database step of creating a tenant also warns about them.
+The local node's details in the Operations monitor show which tools it is missing, and the database step of creating a tenant also warns about them.
 
 ## Tenants you back up yourself
 

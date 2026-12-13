@@ -62,7 +62,7 @@ PostgreSQL や MySQL を使うテナントでは、デプロイノードに対�
 | PostgreSQL | `pg_dump`、`pg_restore`、`psql` |
 | MySQL | `mysqldump`、`mysql` |
 
-Operations monitor の Deployment nodes タブの **Platform backup** 列に、ローカルノードで不足しているツールが表示されます。テナント作成時のデータベースの選択でも警告されます。
+Operations monitor のローカルノードの詳細に、不足しているツールが表示されます。テナント作成時のデータベースの選択でも警告されます。
 
 ## 自分でバックアップするテナント
 

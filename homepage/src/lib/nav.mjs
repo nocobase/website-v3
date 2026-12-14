@@ -19,10 +19,10 @@ export const ANALYTICS = { ga4: 'G-237XXSVYHE', clarity: 'y0qzc9z3xg' };
 
 // 短句取自《NocoBase 产品定义与标准表述》
 const APPS = [
-  ['crm', 'solution-crm.html', 'handshake', 'NocoCRM', T('销售管理 · 开源即用，配备 7 个销售 Agent', 'Sales CRM · Open source, 7 Sales Agents')],
-  ['itam', 'solution-itam.html', 'monitor-smartphone', 'NocoITAM', T('IT 资产管理 · 开源即用，配备 3 个资产 Agent', 'IT Asset Management · Open source, 3 IT Agents')],
-  ['reach', 'solution-reach.html', 'megaphone', 'NocoReach', T('内容与增长 · 开源即用，配备内容运营 Agent', 'Growth · Open source, Content Agent')],
-  ['support', 'solution-support.html', 'headset', 'NocoSupport', T('客户支持 · 开源即用，配备客服 Agent', 'Customer support · Open source, Support Agent')],
+  ['crm', 'solution-crm.html', 'handshake', 'NocoCRM', T('销售 CRM，Agent 帮你跟进每一条线索和商机', 'Sales CRM. Agents follow up every lead and deal')],
+  ['itam', 'solution-itam.html', 'monitor-smartphone', 'NocoITAM', T('IT 资产管理，Agent 帮你管好设备、采购和授权', 'IT asset management. Agents look after devices, purchases and licences')],
+  ['reach', 'solution-reach.html', 'megaphone', 'NocoReach', T('内容与增长，Agent 帮你做内容运营', 'Content and growth. Agents run your content')],
+  ['support', 'solution-support.html', 'headset', 'NocoSupport', T('客户支持工单，Agent 帮你分诊、调查和起草回复', 'Support tickets. Agents triage, investigate and draft replies')],
 ];
 
 // 站内链接 core.html#x 换成 lang 的地址；resolve(源文件名) 返回地址或 null。其他链接原样，中文页面的文档站链接补 zh-CN/。

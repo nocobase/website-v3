@@ -42,21 +42,27 @@ Click a node's name in the **Deployment nodes** list to open its details. At the
 
 ### Top 5 by node disk
 
-**Node disk usage** stays collapsed to a one-line summary while disk usage is healthy (below 85% with no open disk alert); click **Show top 5** to expand it. When disk usage is tight or a disk alert is open, it expands automatically.
+While disk usage is healthy (below 85% with no open disk alert), **Node disk usage** stays collapsed to a one-line summary; click **Show top 5** to expand it. When disk usage is tight or a disk alert is open, it expands automatically so you can spot which tenants take the most space.
 
-Expanded, it lists the 5 hosted tenants using the most space on this node's **local disk**, ranked by data stored on the node (uploaded files and, when SQLite is used, the SQLite database file), together with their 30-day growth:
+![Node disk usage expanded automatically when disk is tight: top 5 hosted tenants ranked by local disk usage and 30-day growth.](/assets/core/multi-tenant/platform-node-disk-top5.png)
 
-- PostgreSQL and MySQL databases on separate servers do not use the node's disk; they are marked **External**, noted as off-node, and excluded from the ranking.
-- Click **View all by disk** to open the **Instances** tab sorted the same way.
-- On remote nodes, **Node disk usage** shows a compact summary stating **Per-tenant usage is not supported yet**; you can still click **View all N instances** above to inspect the node's instances.
+The table counts only data stored on the node itself (uploaded files and, when SQLite is used, the SQLite database), ordered largest first. Tenants on a separate PostgreSQL or MySQL server carry an **External** badge and are excluded from the ranking because their database does not use the node's disk. Click **View all by disk** to open the **Instances** tab sorted the same way.
+
+On remote nodes, this row shows only overall disk usage with **Per-tenant usage is not supported yet**; use **View all N instances** above to inspect the node's instances.
 
 ### Node information and configuration
 
-**Node information** summarizes the node ID, type, address, application service state, listening address, data directory, last report time and platform backup status:
+Use **Node information** to check the application service state, entry probe, data directory and backup tools:
 
-- **Platform backup**: local nodes show **All tools present** or the first missing backup tool; see [Prepare the backup tools](backups.md#prepare-the-backup-tools). Remote nodes show **Not supported**, and their tenants currently need to be [backed up yourself](backups.md#tenants-you-back-up-yourself).
-- **Remote connection**: remote nodes include an extra **Remote connection** section showing the management connection, internal/public entry reachability and `nocobase-daemon` version; see [Check that the node works](remote-nodes.md#check-that-the-node-works).
-- **Change configuration**: follow the **Configuration** note to change the listening address, port or data directory—for a local node, edit `deployment.nodes.<node ID>` in the platform's `config.yml` and restart the platform; for a remote node, edit `~/.nocobase-daemon/config.yml` on the node server (see [Configuration file](remote-nodes.md#configuration-file)). After updating, click **Check again** to re-probe immediately.
+- **Platform backup**: local nodes show **All tools present** or the first missing backup tool; see [Prepare the backup tools](backups.md#prepare-the-backup-tools). Remote nodes show **Not supported** and require [backing up tenants yourself](backups.md#tenants-you-back-up-yourself).
+- **Remote connection**: remote nodes include an extra **Remote connection** section to check the management connection, internal/public entry reachability and `nocobase-daemon` version; see [Check that the node works](remote-nodes.md#check-that-the-node-works).
+
+To change the listening address, port or data directory, edit the configuration file noted under **Configuration**, apply the restart, then click **Check again** to re-probe immediately:
+
+| Node type | Configuration file and path | How changes take effect |
+| --- | --- | --- |
+| Local node | `deployment.nodes.<node ID>` in the platform's `config.yml` | Save and restart the platform |
+| Remote node | `~/.nocobase-daemon/config.yml` on the node server (see [Configuration file](remote-nodes.md#configuration-file)) | Save and restart `nocobase-daemon` |
 
 ## Node maintenance and settings
 

@@ -154,11 +154,11 @@ An instance cannot be stopped while another operation runs on it, such as an upg
 
 When a node is short of memory or runs as many instances as it may, clicking **Start** on a stopped instance or **Restart** on a failed one in the **Instances** tab opens a dialog listing the instances running on that node.
 
-![The dialog "Node Local Host has too little memory to start": the instances running on the node; after one has stopped, the start button is available.](/assets/core/multi-tenant/platform-ops-make-room.png)
+![The dialog "Node Local Host has too little memory to start": the instances running on the node, each with Stop, and the start button.](/assets/core/multi-tenant/platform-ops-make-room.png)
 
-1. Click **Stop** next to an instance you do not need, then **Confirm stop**. An instance busy with another operation cannot be stopped.
-2. The row shows **Stopping…** and the start button shows it is busy. Once the instance has stopped (after approval, on a node that requires it), the platform reads the node's free memory again.
-3. When there is enough, the start button becomes available; click **Start “tenant name”**. If there is still not enough, the dialog says so; stop one more instance.
+1. Click **Stop** next to an instance you do not need, then **Confirm stop**. The row shows **Stopping…**, or **Waiting for approval** on a node that requires approval. An instance busy with another operation cannot be stopped.
+2. Click **Start “tenant name”**. The start checks the node's free memory again first, so a stop that has just finished counts.
+3. If there is still not enough memory, the dialog opens again and says so; stop one more instance and start again.
 
 ### Stopped versus failed
 

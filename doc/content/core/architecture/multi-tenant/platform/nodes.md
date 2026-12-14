@@ -13,9 +13,9 @@ Open the **Operations monitor**. The **Deployment nodes** tab lists every node.
 
 ![The Deployment nodes tab of the operations monitor: counts of nodes, nodes needing attention and hosted tenants at the top, each node's state and resources below.](/assets/core/multi-tenant/platform-ops-nodes.png)
 
-- **Cards at the top**: the number of nodes (how many are running, in maintenance and remote), the nodes that need attention (unavailable, disconnected or with resource alerts), and the hosted tenants and instances.
-- **The list**: each node's state, number of instances, CPU, memory and disk, with **Enter maintenance** at the end of the row. Resources are updated every minute; a remote node's resources are reported by `nocobase-daemon` on the node. You can filter by state and search by node name or address; with **Problems first** as the order, nodes that need attention come first.
-- **The Instances column**: the number of instances on the node, including instances no tenant owns. The line below counts the running and stopped ones, and shows **N offline** in red when any instance is offline. Click the number to open the **Instances** tab with only this node's instances, or **N offline** to see only its offline ones. **N not owned by a tenant** are usually instances created directly in deployment management, bypassing the platform, or left behind when a tenant was deleted; they use the node's resources too.
+- **Cards at the top**: how many nodes there are, how many need attention, and how many tenants and instances are hosted.
+- **The list**: one row per node with its state, instances, CPU, memory and disk, updated every minute. Filter by state, search by name or address, or choose **Problems first** to bring nodes that need attention to the top. **Enter maintenance** is at the end of each row.
+- **The Instances column**: the number is every instance on the node; click it to see them. Below it are the running, stopped and offline (in red) counts; click **N offline** to see only those. Instances no tenant owns, such as ones created directly in deployment management, are counted too and noted separately.
 
 ### Node states
 

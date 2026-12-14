@@ -445,10 +445,12 @@ items:
     en: IT Asset Management · Open source, 3 IT Agents
     zh: IT 资产管理 · 开源即用，配备 3 个资产 Agent
     where: site
+    unused: true
   "106":
     en: Growth · Open source, Content Agent
     zh: 内容与增长 · 开源即用，配备内容运营 Agent
     where: site
+    unused: true
   "107":
     en: All Open-Source Apps
     zh: 全部开源应用
@@ -526,7 +528,25 @@ items:
     en: Sales CRM · Open source, 7 Sales Agents
     zh: 销售管理 · 开源即用，配备 7 个销售 Agent
     where: site
+    unused: true
   "126":
     en: Customer support · Open source, Support Agent
     zh: 客户支持 · 开源即用，配备客服 Agent
+    where: site
+    unused: true
+  "127":
+    en: Sales CRM. Agents follow up every lead and deal
+    zh: 销售 CRM，Agent 帮你跟进每一条线索和商机
+    where: site
+  "128":
+    en: IT asset management. Agents look after devices, purchases and licences
+    zh: IT 资产管理，Agent 帮你管好设备、采购和授权
+    where: site
+  "129":
+    en: Content and growth. Agents run your content
+    zh: 内容与增长，Agent 帮你做内容运营
+    where: site
+  "130":
+    en: Support tickets. Agents triage, investigate and draft replies
+    zh: 客户支持工单，Agent 帮你分诊、调查和起草回复
     where: site

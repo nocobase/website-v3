@@ -38,8 +38,8 @@ Click a node's name to open its details.
 | --- | --- |
 | Resource trend | How CPU, memory and disk change. **24 hours** has one point every 5 minutes; **7 days** has one point an hour for CPU and memory and one a day for disk. Collection starts when the platform starts |
 | Capacity | Free memory, and whether another tenant can start; if not, why |
-| Top 5 by node disk | The hosted tenants taking the most of this node's disk, ordered by SQLite database and files combined, with their growth over the last 30 days. A tenant whose database runs on another server is marked **External**, and that database is not counted. Click **View all** to open the **Instances** tab in the same order. Tenant storage is not measured on remote nodes yet |
-| Node information | Node ID, type, address, application service state, listening address, data directory, last report time and platform backup. Platform backup names the backup tools the node still lacks; see [Prepare the backup tools](backups.md#prepare-the-backup-tools). A remote node shows **Not supported**: you currently [back up its tenants yourself](backups.md#tenants-you-back-up-yourself) |
+| Top 5 by node disk | The hosted tenants taking the most of this node's disk, ordered by SQLite database and files combined, with their growth over the last 30 days. A tenant whose database runs on another server is marked **External**, and that database is not counted. Click **View all N tenants** to open the **Instances** tab in the same order. Tenant storage is not measured on remote nodes yet |
+| Node information | Node ID, type, address, application service state, listening address, data directory, last report time and platform backup. Platform backup shows the first backup tool the node lacks, or **All tools present**; see [Prepare the backup tools](backups.md#prepare-the-backup-tools). A remote node shows **Not supported**: you currently [back up its tenants yourself](backups.md#tenants-you-back-up-yourself) |
 
 A remote node also has a **Remote connection** section; see [Check that the node works](remote-nodes.md#check-that-the-node-works).
 
@@ -114,7 +114,7 @@ The **Instances** tab lists every instance with its tenant, version, state, stor
 
 ### View a node's instances
 
-Click a node's number of instances in the **Deployment nodes** tab, or **View all** or **View instances (N)** in the node's details, to open the **Instances** tab with only that node's instances. The node buttons at the top switch to another node or to **All nodes**; with a node selected, **View node details** next to them opens that node's details.
+Click a node's number of instances in the **Deployment nodes** tab, or **View all N tenants** or **View instances (N)** in the node's details, to open the **Instances** tab with only that node's instances. The node buttons at the top switch to another node or to **All nodes**; with a node selected, **View node details** next to them opens that node's details.
 
 The line under each tenant name says whether it is a production or a test tenant, followed by the instance ID. An instance no tenant owns shows **(No tenant)** and is listed too, so the list matches the node's number of instances.
 
@@ -138,7 +138,7 @@ The actions column stays at the right of each row, also when the table scrolls s
 - **Stop**: see [Stop an instance](#stop-an-instance).
 - **Recover** and **Cancel**: when the previous operation was interrupted, continue from where it stopped, or cancel it and start over.
 
-**Deployment record** under the latest operation opens that operation's deployment record, with each step and the reason for a failure. Starting, stopping and restarting need the Operations monitor permission **Start, stop and restart instances**; see [Roles and permissions](accounts-and-ops.md#roles-and-permissions).
+**Deployment record** under the latest operation opens that operation's deployment record, with each step and the reason for a failure. **Logs** and **Deployment record** are shown only to super administrators. Starting, stopping and restarting need the Operations monitor permission **Start, stop and restart instances**; see [Roles and permissions](accounts-and-ops.md#roles-and-permissions).
 
 ### Stop an instance
 
@@ -148,7 +148,7 @@ After you click **Stop** and confirm:
 - its database and files are kept, and it no longer uses the node's memory;
 - the tenant stays enabled; start the instance again at any time, here or on the tenant's page.
 
-An instance cannot be stopped while it is being upgraded, backed up or restored. Every stop is recorded in the tenant's history and the platform log, and the latest operation reads **Stopped by** followed by who stopped it. For a tenant that is no longer used, [suspend the tenant](manage-tenants.md#suspend-and-delete-tenants) instead, which also suspends its license.
+An instance cannot be stopped while another operation runs on it, such as an upgrade, a backup or a restore. On a node that requires approval, the stop takes effect once it is approved. Stopping a tenant's instance is recorded in the tenant's history and the platform log, and the latest operation reads **Stopped by** followed by who stopped it. For a tenant that is no longer used, [suspend the tenant](manage-tenants.md#suspend-and-delete-tenants) instead, which also suspends its license.
 
 ### Make room when memory is short
 
@@ -157,8 +157,8 @@ When a node is short of memory or runs as many instances as it may, clicking **S
 ![The dialog "Node Local Host has too little memory to start": the instances running on the node, and after stopping one, enough memory to start.](/assets/core/multi-tenant/platform-ops-make-room.png)
 
 1. Click **Stop** next to an instance you do not need, then **Confirm stop**. An instance busy with another operation cannot be stopped.
-2. Once it has stopped, the platform reads the node's free memory again and shows **Checking the memory available…**.
-3. When there is enough, it shows **Enough memory now; ready to start**; click **Start "tenant name"**. If there is still not enough, stop one more instance.
+2. Once it has stopped (after approval, on a node that requires it), the platform reads the node's free memory again and shows **Checking the memory available…**.
+3. When there is enough, it shows **Enough memory now; ready to start**; click **Start “tenant name”**. If there is still not enough, stop one more instance.
 
 ### Stopped versus failed
 

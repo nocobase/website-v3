@@ -32,20 +32,23 @@ Below the state, the list shows the reason and duration, such as "Node offline Â
 
 Click a node's name in the **Deployment nodes** list to open its details. At the top right you can **Set as default node**, **Enter maintenance**, or **Exit maintenance**; for remote nodes, the **â‹¯** menu also provides **Reconnect** and **Revoke credential**.
 
-![The details of Local Host: resource trend, capacity, top 5 tenants by node disk and node information, with Enter maintenance at the top right.](/assets/core/multi-tenant/platform-node-detail.png)
+![The details of Local Host: resource trend and capacity, instances on this node, collapsible node disk usage, and node information, with Enter maintenance at the top right.](/assets/core/multi-tenant/platform-node-detail.png)
 
 ### Resource trend and capacity
 
 - **Resource trend**: shows CPU, memory and disk trends. **24 hours** plots one point every 5 minutes; **7 days** plots one point per hour for CPU and memory and one point per day for disk. Collection starts after the platform boots.
 - **Capacity**: shows free memory and whether the node can start another tenant; if not, it explains why (such as insufficient memory or the running limit being reached).
+- **Instances on this node**: sits directly below capacity and summarizes running, stopped and offline instance counts (clicking any count opens the filtered **Instances** tab). When offline instances exist, up to 3 are surfaced inline with an **Inspect** link; click **View all N instances** to open all instances on this node.
 
 ### Top 5 by node disk
 
-Lists the 5 hosted tenants using the most space on this node's **local disk**, ranked by data stored on the node (uploaded files and, when SQLite is used, the SQLite database file), together with their 30-day growth:
+**Node disk usage** stays collapsed to a one-line summary while disk usage is healthy (below 85% with no open disk alert); click **Show top 5** to expand it. When disk usage is tight or a disk alert is open, it expands automatically.
 
-- PostgreSQL and MySQL databases on separate servers do not use the node's disk; they are marked **External** and excluded from the ranking.
-- Click **View all N tenants** to open the **Instances** tab sorted the same way.
-- Per-tenant node disk usage is not measured on remote nodes yet, so no ranking is shown here; you can still click **View all N tenants** to inspect the node's instances.
+Expanded, it lists the 5 hosted tenants using the most space on this node's **local disk**, ranked by data stored on the node (uploaded files and, when SQLite is used, the SQLite database file), together with their 30-day growth:
+
+- PostgreSQL and MySQL databases on separate servers do not use the node's disk; they are marked **External**, noted as off-node, and excluded from the ranking.
+- Click **View all by disk** to open the **Instances** tab sorted the same way.
+- On remote nodes, **Node disk usage** shows a compact summary stating **Per-tenant usage is not supported yet**; you can still click **View all N instances** above to inspect the node's instances.
 
 ### Node information and configuration
 
@@ -126,7 +129,7 @@ Use the **Instances** tab in the **Operations monitor** to browse, filter and op
 
 ### View and filter instances
 
-- **Filter by node**: click a node's instance count on the **Deployment nodes** tab, or click **View all N tenants** / **View instances (N)** in node details, to open the **Instances** tab filtered to that node. Use the node dropdown next to the state filter to switch to another node or **All nodes** (each option shows local/remote and its instance count). With a single node selected, **View node details** opens its details and closing them returns to that node's instances.
+- **Filter by node**: click a node's instance count on the **Deployment nodes** tab, or click **View all N instances**, **View all by disk**, or **View instances (N)** in node details, to open the **Instances** tab filtered to that node. Use the node dropdown next to the state filter to switch to another node or **All nodes** (each option shows local/remote and its instance count). With a single node selected, **View node details** opens its details and closing them returns to that node's instances.
 - **Filter by state**: the state tabs show counts for each state; instances currently being created or deleted appear only under **All**:
 
 | State | Included instances |

@@ -68,9 +68,12 @@ export function siteLinksIn(text, site) {
   return [...text.matchAll(SITE_URL)].map(([m]) => ({ from: urlParts(m)[0], ...siteLink(urlParts(m)[0], site) }));
 }
 
-// 中文页面（简体、繁体）上指向 v3 文档站的链接补上 zh-CN/（文档站英文在根目录，中文在 zh-CN/）
-export function zhDocLinks(text) {
-  return text.replace(/https:\/\/docs\.nocobase\.com\/(?!zh-CN\/)([^"'\s<>]*)/g, (m, path) => (DOCS_V3.has(path.split(/[/#?]/)[0]) ? `https://docs.nocobase.com/zh-CN/${path}` : m));
+// 文档站有简体中文（zh-CN/）和日文（ja-JP/）版，英文在根目录。简体中文、日文页面上指向 v3 文档站的链接补上该语言的目录，其他语言（繁体中文也是）链到英文文档。
+const DOCS_LANG_DIRS = { zh: 'zh-CN', ja: 'ja-JP' };
+export function docLinksFor(lang) {
+  const dir = DOCS_LANG_DIRS[lang];
+  if (!dir) return text => text;
+  return text => text.replace(/https:\/\/docs\.nocobase\.com\/(?!zh-CN\/|ja-JP\/)([^"'\s<>]*)/g, (m, path) => (DOCS_V3.has(path.split(/[/#?]/)[0]) ? `https://docs.nocobase.com/${dir}/${path}` : m));
 }
 
 // 源文件里的站内链接：core.html、index.html、blog/<slug>.html、changelog/page/<n>.html，前面可能带 ../

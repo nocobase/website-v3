@@ -38,7 +38,7 @@ Click a node's name to open its details.
 | --- | --- |
 | Resource trend | How CPU, memory and disk change. **24 hours** has one point every 5 minutes; **7 days** has one point an hour for CPU and memory and one a day for disk. Collection starts when the platform starts |
 | Capacity | Free memory, and whether another tenant can start; if not, why |
-| Top 5 by node disk | The hosted tenants taking the most of this node's disk, ordered by SQLite database and files combined, with their growth over the last 30 days. A tenant whose database runs on another server is marked **External**, and that database is not counted. Click **View all N tenants** to open the **Instances** tab in the same order. Tenant storage is not measured on remote nodes yet |
+| Top 5 by node disk | The hosted tenants taking the most of this node's disk, ordered by SQLite database and files combined, with their growth over the last 30 days. A tenant whose database runs on another server is marked **External**, and that database is not counted. Click **View all N tenants** to open the **Instances** tab in the same order. On remote nodes, tenants' files and SQLite databases are not measured yet |
 | Node information | Node ID, type, address, application service state, listening address, data directory, last report time and platform backup. Platform backup shows the first backup tool the node lacks, or **All tools present**; see [Prepare the backup tools](backups.md#prepare-the-backup-tools). A remote node shows **Not supported**: you currently [back up its tenants yourself](backups.md#tenants-you-back-up-yourself) |
 
 A remote node also has a **Remote connection** section; see [Check that the node works](remote-nodes.md#check-that-the-node-works).
@@ -133,7 +133,7 @@ Each state shows its number of instances; instances being created or deleted app
 The actions column stays at the right of each row, also when the table scrolls sideways.
 
 - **Logs**: the instance's recent logs, with sensitive information masked.
-- **Trend**: the tenant's database size, file storage and weekly active users over the last 30 or 90 days.
+- **Trend**: the tenant's database size, file storage and weekly active users over the last 30 or 90 days. For a tenant on a remote node, only weekly active users and the size of a PostgreSQL or MySQL database are recorded; file storage and a SQLite database read **Not recorded on remote nodes**.
 - **Restart**: reloads the instance. It cannot be reached for a short while; other instances on the node are not affected. A stopped instance shows **Start** here.
 - **Stop**: see [Stop an instance](#stop-an-instance).
 - **Recover** and **Cancel**: when the previous operation was interrupted, continue from where it stopped, or cancel it and start over.

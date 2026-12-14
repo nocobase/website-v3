@@ -37,7 +37,7 @@ The wizard has two steps: fill in the node configuration, then run the generated
 | Port | The application service port, `13001` by default. Leave it empty to let the system choose, but use a fixed port when you enter an internal address |
 | Internal address | The address the platform uses to reach the node on the internal network: `http://` or `https://` plus host and port, without a path, such as `http://192.168.0.5:13101` |
 | Public address | The node's address on the internet, such as `https://apps.example.com` for a reverse proxy on the node |
-| Allow an untrusted platform certificate | Only needed when the platform uses a self-signed certificate or is reached over HTTPS by IP address; the node then stops verifying the platform's certificate. Keep it off in production |
+| Allow an untrusted platform certificate | Shown only when the platform is reached over HTTPS. Turn it on only for a self-signed certificate or HTTPS by IP address; the node then skips verifying the platform's certificate. Keep it off in production |
 
 Enter at least one of the internal and public addresses; the wizard does not continue without one, since the platform reaches the node's tenants only through them and cannot provision tenants on a node without a reachable address. When both are set, the platform uses the internal address first and falls back to the public address when the internal one cannot be reached. When the node is reached through a reverse proxy, the proxy must forward the application paths, the health check path `/__live` and WebSocket.
 
@@ -66,16 +66,19 @@ Add `~/.local/bin` to your `PATH` as suggested so you can run the `nocobase-daem
 
 ### Choose whether to take new tenants right away
 
-Back in the browser, the wizard detects the node and shows that `lab-node-01` registered, is waiting for its management connection and is starting its application service, then that it is connected, together with the state of its management connection, application service and addresses and the `nocobase-daemon` version. If the application service fails to start, the wizard asks you to run `nocobase-daemon logs` on the server to see why. If the platform cannot reach any of the node's entries, the wizard says "lab-node-01 is connected, but the platform cannot reach its entries, so no tenant can run here yet."; check the addresses, port and firewall as described in [Troubleshooting](#troubleshooting).
+Back in the browser, the wizard detects the node automatically, steps through registering, waiting for its management connection and starting its application service, and then shows `lab-node-01 is connected.` together with badges for its management connection, application service, entries and `nocobase-daemon` version.
+
+- **Application service failed to start**: run `nocobase-daemon logs` on the server as prompted, fix the cause, and restart `nocobase-daemon`.
+- **Platform cannot reach any entry**: the wizard warns that no tenant can run on the node yet; check the addresses, port and firewall in [Troubleshooting](#troubleshooting).
+
+![Step 2: install command, connection status badges and After connecting options.](/assets/core/multi-tenant/remote-node-wizard-connected.png)
 
 Once connected, **After connecting** offers two choices, with **Take new tenants now** selected by default:
 
 - **Take new tenants now**: after you click **Done**, the node can be chosen when creating tenants.
 - **Keep in maintenance**: after you click **Done**, the node shows as **In maintenance**, not enabled after connecting, and takes no new tenants; alerts are still sent. Use this to check the node, install backup tools or run load tests before opening it.
 
-**View node** finishes the same way and opens the node's details.
-
-In the example, the provider clears this option to check the node first.
+**View node** finishes the same way and opens the node's details. In the example, the provider chooses **Keep in maintenance** to check the node first.
 
 **Done when**: the node appears in the Deployment nodes list with a **Remote** label; a node that takes new tenants is **Running**, and one that does not is **In maintenance**.
 
@@ -83,19 +86,21 @@ In the example, the provider clears this option to check the node first.
 
 Click `lab-node-01` in the node list to open its details. A remote node's details have an extra **Remote connection** section compared with the local node.
 
+![Remote connection section, maintenance state and header actions in a remote node's details.](/assets/core/multi-tenant/platform-remote-node-detail.png)
+
 Check these items in **Remote connection**:
 
 | Item | Normal state | Meaning |
 | --- | --- | --- |
-| Management connection | Connected | `nocobase-daemon` keeps a connection with the platform. When it is lost, the node shows as disconnected: nothing can be deployed, upgraded or restarted on it, but applications already running on the node are not affected |
-| Application service | Ready | The service that runs tenant applications on the node has started |
-| Internal entry / public entry | Reachable | The platform can reach the node through this address. When an address is invalid or unreachable, the reason is shown next to it |
-| New tenants | Takes new tenants | Shows that it does not take new tenants while in maintenance |
-| nocobase-daemon version | Matches the platform | After the platform is upgraded, upgrade it on the node; see [Upgrade nocobase-daemon](#upgrade-nocobase-daemon) |
+| Management | Connected | `nocobase-daemon` keeps a connection with the platform. When it is lost, the node shows as disconnected: nothing can be deployed, upgraded or restarted on it, but applications already running on the node are not affected |
+| Host | ready | The service that runs tenant applications on the node has started, shown with its listening address and port |
+| Entry check (Internal / Public) | reachable | The platform can reach the node through this address; when an address is invalid or unreachable, the reason is shown below it. Click **Check again** on the right after fixing network or firewall rules |
+| New tenants | Takes new tenants | Shows **Takes no new tenants (in maintenance)** while in maintenance |
+| Daemon version | Matches the platform | After the platform is upgraded, upgrade it on the node; see [Upgrade nocobase-daemon](#upgrade-nocobase-daemon) |
 
-The node's CPU, memory and disk are reported by `nocobase-daemon` and show trends, capacity and alerts like the local node; see [Manage deployment nodes and instances](nodes.md#node-details).
+The node's CPU, memory and disk are reported by `nocobase-daemon` and show trends, capacity and alerts like the local node; per-tenant top-5 disk usage is not supported on remote nodes yet. See [Manage deployment nodes and instances](nodes.md#node-details).
 
-When everything is fine, click **Exit maintenance**. The node then starts taking new tenants.
+When everything is fine, click **Exit maintenance** at the top. The node then starts taking new tenants.
 
 ## Provision tenants on the remote node
 
@@ -156,7 +161,7 @@ node:
 
 ### Restart after changing the configuration
 
-After changing `config.yml`, restart `nocobase-daemon`:
+After changing `config.yml`, restart `nocobase-daemon` (if systemd manages it as described in [Start at boot](#start-at-boot), run `sudo systemctl restart nocobase-daemon` instead):
 
 ```bash
 nocobase-daemon stop
@@ -182,7 +187,7 @@ You can also click **⋯ → Reconnect** in the node details on the platform, ch
 
 ### Start at boot
 
-The background process started by the install command does not start again after the server reboots. To start it at boot, first stop the background process with `nocobase-daemon stop`, then let systemd or a similar tool run it in the foreground. For the running user `nocobase`:
+The background process started by the install command does not start again after the server reboots. To start it at boot, first stop the background process with `nocobase-daemon stop`, then let systemd run it in the foreground. For the running user `nocobase`, save this unit as `/etc/systemd/system/nocobase-daemon.service`:
 
 ```ini
 [Unit]
@@ -199,6 +204,13 @@ Restart=on-failure
 WantedBy=multi-user.target
 ```
 
+Then reload systemd and enable the service:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now nocobase-daemon
+```
+
 ### Upgrade nocobase-daemon
 
 New versions of `nocobase-daemon` are released with the platform. After [upgrading the platform](run.md#upgrade-the-platform), run on each remote node:
@@ -208,7 +220,12 @@ nocobase-daemon update --check
 nocobase-daemon update
 ```
 
-`update` downloads and verifies the new version from the platform, then switches to it and keeps the previous version. A running `nocobase-daemon` finishes its current work and restarts in the background, and the tenant applications on the node restart with it, so do this in a maintenance window. Afterwards, the nocobase-daemon version in the node details updates.
+`update` downloads and verifies the new version from the platform, then switches to it and keeps the previous version. The tenant applications on the node restart with it, so first [put the node into maintenance](nodes.md#enter-and-exit-maintenance) and do this in a maintenance window.
+
+- A background `nocobase-daemon` restarts automatically after updating.
+- If systemd manages `nocobase-daemon`, run `sudo systemctl stop nocobase-daemon` before `nocobase-daemon update`, then `sudo systemctl start nocobase-daemon` afterwards so it stays under systemd instead of restarting detached in the background.
+
+Afterwards, the **Daemon version** in the node details updates.
 
 ## Troubleshooting
 
@@ -216,22 +233,20 @@ Problems while connecting:
 
 | Symptom | What to do |
 | --- | --- |
-| The wizard says the address points to the platform's own machine | You opened the platform through `localhost` or `127.0.0.1`. Sign in with a platform address the node can reach (a domain name or internal IP), then connect again |
-| The wizard says the platform is reached over HTTP | The node will connect to the platform in plain text. Outside a trusted internal network, set up HTTPS for the platform |
-| The wizard says the node cannot reach the platform through this address | When the HTTPS platform is opened by IP address, open it by domain name instead, or turn on **Allow an untrusted platform certificate** |
-| The wizard says the command no longer works | Click **Generate a new command** and run the new command on the server |
+| The wizard warns that you opened the platform at `localhost` or `127.0.0.1` | Other servers cannot reach a loopback address. Sign in with a platform address the node can reach (a domain name or internal IP), then connect again |
+| The wizard warns that the platform is reached over HTTP | The registration token and node credential travel in plain text. Outside a trusted internal network, set up HTTPS for the platform |
+| Certificate verification fails, or the wizard says a node cannot connect to the platform at this HTTPS address | Open the HTTPS platform by domain name or configure a trusted certificate; only in test environments, turn on **Allow an untrusted platform certificate** |
+| The wizard says the command no longer works (token expired or withdrawn) | Click **Generate a new command** and run the new command on the server |
 | The install command asks for Node.js 24 | Install Node.js 24 or later on the node, make sure `node` is on the `PATH`, then run it again |
-| Certificate verification fails during installation or registration | Give the platform a trusted certificate; only in test environments, turn on **Allow an untrusted platform certificate** |
-| The wizard keeps waiting for the management connection and application service | Run `nocobase-daemon status` and `nocobase-daemon logs` on the node to see why; a port already in use is common |
+| Running the install command reports `This Daemon home belongs to a different Main` | This directory is already connected to another platform. Set a new `NOCOBASE_DAEMON_HOME` and run it again |
+| The wizard stays on waiting for the management connection or starting the application service | Run `nocobase-daemon status` and `nocobase-daemon logs` on the node to see why; a port already in use is common |
 
 Problems after connecting:
 
 | Symptom | What to do |
 | --- | --- |
-| The node shows as disconnected | Run `nocobase-daemon status` on the node and, if it is not running, `nocobase-daemon start`; if it stays disconnected, check that the node can reach the platform address |
+| The node shows as disconnected | Run `nocobase-daemon status` on the node: if it is not running, run `nocobase-daemon start` and check `nocobase-daemon logs` for why it stopped; if it is running, check network connectivity to the platform address |
+| The node shows as disconnected after the server reboots | A process started by the install command does not start at boot; let systemd run it as described in [Start at boot](#start-at-boot) |
 | The node shows as unavailable, or an entry is unreachable | Check the node's firewall, listening address and port, and whether the reverse proxy forwards the application paths, `/__live` and WebSocket, then click **Check again** in the node details |
 | The application service shows as failed | If the port is in use, free it or change the port in the node's `config.yml` and restart `nocobase-daemon`. For other causes, check `nocobase-daemon logs` |
-| The node cannot be chosen when creating a tenant | Hover over the state label next to the node in the drop-down to see why, such as maintenance, a lost connection or not enough memory. If no version can be chosen, check that the version's build target matches the node |
-| `nocobase-daemon status` says it is not running | Run `nocobase-daemon start`, then check `nocobase-daemon logs` for why it stopped |
-| Running the install command reports `This Daemon home belongs to a different Main` | This directory is already connected to another platform. Set a new `NOCOBASE_DAEMON_HOME` and run it again |
-| The node shows as disconnected after the server reboots | A process started by the install command does not start at boot; let systemd run it as described in [Start at boot](#start-at-boot) |
+| The node cannot be chosen when creating a tenant | Hover over the state label next to the node in the drop-down to see why (such as maintenance, lost connection or low memory). If no version can be chosen, check that the version's build target matches the node |

@@ -4,7 +4,7 @@
    - 字段名就是请求体的字段名；伙伴申请里写了 data-answer 的字段放进 answers（问卷）。选填的文字留空时不发送，多选没有勾选时不发送。
    - language 是页面语言（en-US、zh-CN、zh-TW、ja-JP…）；hp 是对人隐藏的防机器人字段，照常发送，由 Portal 丢弃填了它的提交（伙伴表单的 website 是真实字段）。
    - 国家或地区的选项来自 Portal 的 GET /api/partnerProgram/countries（与线索接口同一个地址前缀），读不到时用 country-codes.js；名称按页面语言显示（Intl.DisplayNames），发送两位代码。
-     简体中文页不显示国家或地区，用隐藏字段固定提交 CN（页面里 .zh-only / .en-only 在构建时按语言取舍）；其他语言照常选择，但选项里没有中国大陆（港澳台照常可选）。电话只在简体中文页显示且必填，其他语言不收集。
+     简体中文页不显示国家或地区，用隐藏字段固定提交 CN（页面里 .zh-only / .en-only 在构建时按语言取舍）；其他语言照常选择，选项里包括中国大陆。电话只在简体中文页显示且必填，其他语言不收集。
    - 寻找伙伴的预算随国家切换：中国大陆是人民币档位，其他国家和地区（含港澳台）是美元档位；切换国家时清掉另一种币种的选择。
    - 下拉（data-options）的选项由这里生成，值是 Portal 的选项值，文字写成 T(中文, 英文)，其他语言按 window.NB_STRINGS 换成译文（条目由 pnpm i18n:extract 抽取）。
    - 多选（<select multiple>）换成和单选下拉同样外观的按钮，点开是带勾选框的下拉面板（选项多时带搜索框）；原 select 隐藏但保留，勾选同步到它的 selected。
@@ -275,8 +275,8 @@ import FALLBACK_COUNTRIES from './country-codes.js';
     var ready = countries.then(function (list) {
       each(form.querySelectorAll('select[data-countries]'), function (select) {
         if (!select.multiple) addOption(select, '', pick(T('请选择', 'Select')));
-        /* 中国大陆只走简体中文页（那里不显示国家，固定提交 CN）；其他语言页的国家或地区不提供中国大陆，服务区域照常可选 */
-        list.forEach(function (c) { if (select.multiple || c.code !== 'CN') addOption(select, c.code, c.name); });
+        /* 简体中文页不显示国家，固定提交 CN；其他语言页的国家或地区也可选中国（选了中国大陆时预算按人民币） */
+        list.forEach(function (c) { addOption(select, c.code, c.name); });
       });
     });
     var country = form.querySelector('select[name="countryCode"]');

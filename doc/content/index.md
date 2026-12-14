@@ -59,7 +59,7 @@ Open-source business apps built on NocoBase. Ready to use out of the box, and op
 
 ### [NocoCRM](apps/crm/index.md)
 
-All-in-one Sales CRM · Open source, 7 Sales Agents.
+Sales CRM. Agents follow up every lead and deal.
 
 </section>
 
@@ -67,7 +67,15 @@ All-in-one Sales CRM · Open source, 7 Sales Agents.
 
 ### [NocoITAM](apps/itam/index.md)
 
-IT Asset Management · Open source, 3 IT Agents.
+IT asset management. Agents look after devices, purchases and licences.
+
+</section>
+
+<section class="doc-home-card">
+
+### [NocoSupport](apps/support/index.md)
+
+Support tickets. Agents triage, investigate and draft replies.
 
 </section>
 
@@ -75,7 +83,7 @@ IT Asset Management · Open source, 3 IT Agents.
 
 ### NocoReach
 
-Growth · Open source, Content Agent. Documentation coming soon.
+Content and growth. Agents run your content. Documentation coming soon.
 
 </section>
 

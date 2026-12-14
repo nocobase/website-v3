@@ -22,7 +22,7 @@ Node.js 24 以降と pnpm 11（`corepack enable` を実行）が必要です。�
 最も簡単な方法です。NocoITAM を置くディレクトリで Claude Code、Codex、Cursor などのコーディングエージェントを開き、次のように伝えます。
 
 ```text
-https://github.com/nocobase/NocoITAM から NocoITAM をインストールし、既定の言語を日本語に設定して、デモデータ付きで起動してください。AGENTS.md と README に従って作業してください。
+https://github.com/nocobase/NocoITAM から NocoITAM をインストールし、デモデータ付きで起動してください。デモデータには日本語版がないため、既定の言語は英語のままにしてください。AGENTS.md と README に従って作業してください。
 ```
 
 コーディングエージェントがコードをクローンし、依存関係をインストールし、設定を生成して、デモデータ付きで NocoITAM を起動します。
@@ -36,11 +36,10 @@ git clone https://github.com/nocobase/NocoITAM.git
 cd NocoITAM
 pnpm install
 pnpm nocobase config init --dialect sqlite
-pnpm nocobase config set i18n.defaultLocale=ja-JP
 APP_SAMPLE_DATA=true pnpm dev
 ```
 
-`i18n.defaultLocale=ja-JP` はシステムの既定の言語を日本語に設定します。初期データ（カテゴリ、場所、部署、業務ガイド、デモデータ）には日本語版がないため英語で書き込まれ、通貨とタイムゾーンは米ドルと米国東部時間になります。この設定は初回起動でデータベースを作成するときにだけ反映されるため、初めて `pnpm dev` を実行する前に設定してください。`APP_SAMPLE_DATA=true` は初回起動時にデモデータを追加します。
+初期データ（カテゴリ、場所、部署、業務ガイド、デモデータ）は英語と簡体字中国語の 2 種類で、日本語版はありません。そのため既定の言語は英語のままにし、初期データを英語で追加します。通貨とタイムゾーンは米ドルと米国東部時間になります。画面の言語は、右上のアカウントメニューから自分で日本語に切り替えられます。`APP_SAMPLE_DATA=true` は初回起動時にデモデータを追加します。
 
 ### ログインする
 

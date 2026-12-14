@@ -295,6 +295,182 @@
     {
       "type": "page",
       "path": "itam/faq"
+    },
+    {
+      "type": "group",
+      "title": "Get started",
+      "pages": [
+        {
+          "type": "page",
+          "path": "support/index"
+        },
+        {
+          "type": "page",
+          "path": "support/get-started"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Customer support",
+      "pages": [
+        {
+          "type": "page",
+          "path": "support/tickets"
+        },
+        {
+          "type": "page",
+          "path": "support/ticket-page"
+        },
+        {
+          "type": "page",
+          "path": "support/customers"
+        },
+        {
+          "type": "page",
+          "path": "support/services-and-sla"
+        },
+        {
+          "type": "page",
+          "path": "support/customer-portal"
+        },
+        {
+          "type": "page",
+          "path": "support/tasks-and-approvals"
+        },
+        {
+          "type": "page",
+          "path": "support/knowledge"
+        },
+        {
+          "type": "page",
+          "path": "support/knowledge-gaps"
+        },
+        {
+          "type": "page",
+          "path": "support/insights"
+        },
+        {
+          "type": "page",
+          "path": "support/inbox"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "AI and agents",
+      "pages": [
+        {
+          "type": "page",
+          "path": "support/agents"
+        },
+        {
+          "type": "page",
+          "path": "support/triage-and-grouping"
+        },
+        {
+          "type": "page",
+          "path": "support/investigation"
+        },
+        {
+          "type": "page",
+          "path": "support/summary-and-drafts"
+        },
+        {
+          "type": "page",
+          "path": "support/auto-reply"
+        },
+        {
+          "type": "page",
+          "path": "support/ticket-assistant"
+        },
+        {
+          "type": "page",
+          "path": "support/translation"
+        },
+        {
+          "type": "page",
+          "path": "support/evaluations"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Channels",
+      "pages": [
+        {
+          "type": "page",
+          "path": "support/channels"
+        },
+        {
+          "type": "page",
+          "path": "support/mail"
+        },
+        {
+          "type": "page",
+          "path": "support/web-form"
+        },
+        {
+          "type": "page",
+          "path": "support/chat-platforms"
+        },
+        {
+          "type": "page",
+          "path": "support/api"
+        },
+        {
+          "type": "page",
+          "path": "support/ticket-push"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Administration",
+      "pages": [
+        {
+          "type": "page",
+          "path": "support/roles-and-permissions"
+        },
+        {
+          "type": "page",
+          "path": "support/settings"
+        },
+        {
+          "type": "page",
+          "path": "support/workflows"
+        },
+        {
+          "type": "page",
+          "path": "support/demo-data"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Development",
+      "pages": [
+        {
+          "type": "page",
+          "path": "support/development"
+        },
+        {
+          "type": "page",
+          "path": "support/data-model"
+        },
+        {
+          "type": "page",
+          "path": "support/customization"
+        },
+        {
+          "type": "page",
+          "path": "support/upgrading"
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "path": "support/faq"
     }
   ]
 }

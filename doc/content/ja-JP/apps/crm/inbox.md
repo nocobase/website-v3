@@ -5,7 +5,7 @@ description: NocoCRM の受信トレイには、あなたの判断を待つ AI �
 
 **受信トレイ** では、Agent からの提案を処理し、自分のレコードに何が起きたかを把握できます。メニューで受信トレイの横に表示される数は、対応待ちの提案の数と未読の通知の数の合計です。
 
-![AI 提案を表示し、右側で商談のフォローアップを開いた受信トレイ](/assets/apps/crm/inbox-suggestions.png)
+![AI 提案を表示し、右側で商談のフォローアップを開いた受信トレイ](/assets/apps/crm/ja-JP/inbox-suggestions.png)
 
 ## AI 提案
 

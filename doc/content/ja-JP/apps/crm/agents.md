@@ -7,7 +7,7 @@ NocoCRM には、対話できる Agent の [営業エキスパート](assistant.
 
 メニューの **AI › Agents** を開くと、**対話** の下に営業エキスパート、**バックグラウンドで動く** の下に 6 つの Agent が並びます。Agent ごとにカードがあり、有効かどうか、実行中の件数、過去 30 日間の実行回数と採用率、最後に実行した時刻が表示されます。フォーム整理は新規作成のときにだけ動くため、カードにこれらの数字は表示されません。
 
-![Agents ページ。営業エキスパートと各 Agent のカード](/assets/apps/crm/agent-work.png)
+![Agents ページ。営業エキスパートと各 Agent のカード](/assets/apps/crm/ja-JP/agent-work.png)
 
 | Agent | 役割 |
 | --- | --- |

@@ -114,7 +114,7 @@ The **Instances** tab lists every instance with its tenant, version, state, stor
 
 ### View a node's instances
 
-Click a node's number of instances in the **Deployment nodes** tab, or **View all N tenants** or **View instances (N)** in the node's details, to open the **Instances** tab with only that node's instances. The node buttons at the top switch to another node or to **All nodes**; with a node selected, **View node details** next to them opens that node's details.
+Click a node's number of instances in the **Deployment nodes** tab, or **View all N tenants** or **View instances (N)** in the node's details, to open the **Instances** tab with only that node's instances. The node list at the top, next to the state filter, switches to another node or to **All nodes**; each node shows whether it is local or remote and how many instances it holds. With a node selected, **View node details** next to it opens that node's details; closing them returns to these instances.
 
 The line under each tenant name says whether it is a production or a test tenant, followed by the instance ID. An instance no tenant owns shows **(No tenant)** and is listed too, so the list matches the node's number of instances.
 

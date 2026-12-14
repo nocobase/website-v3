@@ -495,6 +495,7 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .crm-banner .cb-art { position: absolute; top: 0; right: 0; height: 100%; width: auto; max-width: none; }
 /* NocoITAM's banner: the same drawing in its emerald (brand #047857), so the figure follows it */
 .crm-banner.itam-banner { --agent: #059669; }
+.crm-banner.support-banner { --agent: #002ad1; }
 /* A narrow banner (the docs column beside both sidebars) keeps the Chinese slogan on two lines */
 @container (max-width: 640px) { .crm-banner .cb-text p { font-size: 22px; } }
 @media (max-width: 760px) {

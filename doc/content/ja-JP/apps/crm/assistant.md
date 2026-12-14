@@ -5,7 +5,7 @@ description: NocoCRM の営業エキスパートにレコードについて質�
 
 **営業エキスパート** は、NocoCRM で対話できる Agent です。顧客や営業についての質問に答え、変更を提案してあなたの確認を求めます。CRM を読み取る権限は、あなたとまったく同じです。
 
-![営業エキスパートと値引き交渉について話している会話](/assets/apps/crm/conversation.png)
+![営業エキスパートと値引き交渉について話している会話](/assets/apps/crm/ja-JP/conversation.png)
 
 ## 営業エキスパートを開く
 

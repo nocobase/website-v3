@@ -205,6 +205,7 @@ export default defineDocsConfig({
         items: [
           { page: 'apps/crm/index', icon: 'handshake', title: 'NocoCRM', desc: { en: 'All-in-one Sales CRM · Open source, 7 Sales Agents', 'zh-CN': '一体化销售管理 · 开源即用，配备 7 个销售 Agent', 'ja-JP': 'オールインワン営業 CRM · オープンソース、営業エージェント 7 種搭載' } },
           { page: 'apps/itam/index', icon: 'monitor-smartphone', title: 'NocoITAM', desc: { en: 'IT Asset Management · Open source, 3 IT Agents', 'zh-CN': 'IT 资产管理 · 开源即用，配备 3 个资产 Agent', 'ja-JP': 'IT 資産管理 · オープンソース、IT エージェント 3 種搭載' } },
+          { page: 'apps/support/index', icon: 'headset', title: 'NocoSupport', desc: { en: 'Customer support · Open source, Support Agent', 'zh-CN': '客户支持 · 开源即用，配备客服 Agent', 'ja-JP': 'カスタマーサポート · オープンソース、サポートエージェント搭載' } },
           { icon: 'megaphone', title: 'NocoReach', soon: true, desc: { en: 'Growth · Open source, Content Agent', 'zh-CN': '内容与增长 · 开源即用，配备内容运营 Agent', 'ja-JP': 'コンテンツとグロース · オープンソース、コンテンツ運用エージェント搭載' } },
         ],
       },

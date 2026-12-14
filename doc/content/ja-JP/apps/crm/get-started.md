@@ -22,7 +22,7 @@ Node.js 24 以降と pnpm 11（`corepack enable` を実行）が必要です。�
 最も簡単な方法です。NocoCRM を置くディレクトリで Claude Code、Codex、Cursor などのコーディングエージェントを開き、次のように伝えます。
 
 ```text
-https://github.com/nocobase/NocoCRM から NocoCRM をインストールし、既定の言語を日本語に設定して、デモデータ付きで起動してください。AGENTS.md と README に従って作業してください。
+https://github.com/nocobase/NocoCRM から NocoCRM をインストールし、デモデータ付きで起動してください。デモデータには日本語版がないため、既定の言語は英語のままにしてください。AGENTS.md と README に従って作業してください。
 ```
 
 コーディングエージェントがコードをクローンし、依存関係をインストールし、設定を生成して、デモデータ付きで NocoCRM を起動します。
@@ -36,10 +36,10 @@ git clone https://github.com/nocobase/NocoCRM.git
 cd NocoCRM
 pnpm install
 pnpm nocobase config init --dialect sqlite
-APP_DEFAULT_LOCALE=ja-JP APP_SAMPLE_DATA=true pnpm dev
+APP_SAMPLE_DATA=true pnpm dev
 ```
 
-`APP_DEFAULT_LOCALE=ja-JP` はシステムの既定の言語を日本語に設定し、`APP_SAMPLE_DATA=true` は初回起動時にデモデータを追加します。
+デモデータは英語と簡体字中国語の 2 種類で、日本語版はありません。そのため既定の言語は英語のままにし、デモデータを英語で追加します。画面の言語は、右上のアカウントメニューから自分で日本語に切り替えられます。`APP_SAMPLE_DATA=true` は初回起動時にデモデータを追加します。
 
 ### ログインする
 
@@ -51,7 +51,7 @@ APP_DEFAULT_LOCALE=ja-JP APP_SAMPLE_DATA=true pnpm dev
 
 NocoCRM の AI 機能にはモデルサービスが必要です。新しくインストールしたシステムにはまだないため、まず **システム設定 › AI › モデル** で追加します。
 
-![DeepSeek のサービスがあるモデルサービスのページ](/assets/apps/crm/models.png)
+![DeepSeek のサービスがあるモデルサービスのページ](/assets/apps/crm/ja-JP/models.png)
 
 次に **AI › Agents** を開き、各 Agent のページの **設定** で、その Agent が使うモデルを選びます。選ばない場合は、モデルサービスの最初のモデルが使われます。
 

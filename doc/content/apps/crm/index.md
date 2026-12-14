@@ -6,7 +6,7 @@ description: NocoCRM is an open-source sales CRM built on NocoBase 3. It manages
 <figure class="crm-banner">
 <div class="cb-text">
 <img src="/assets/apps/crm/nococrm-logo.svg" alt="NocoCRM" width="149" height="22">
-<p>Your sales team just gained <span>a <b>24/7</b> Agent team</span></p>
+<p>Your sales team just gained <span>a <b>24/7</b> agent team</span></p>
 </div>
 <img class="cb-art" src="/assets/apps/crm/nococrm-banner.svg" alt="" width="640" height="340">
 </figure>

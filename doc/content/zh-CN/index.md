@@ -59,7 +59,7 @@ Agent 自主推进，团队掌控全局。
 
 ### [NocoCRM](apps/crm/index.md)
 
-一体化销售管理 · 开源即用，配备 7 个销售 Agent。
+销售 CRM，Agent 帮你跟进每一条线索和商机。
 
 </section>
 
@@ -67,7 +67,15 @@ Agent 自主推进，团队掌控全局。
 
 ### [NocoITAM](apps/itam/index.md)
 
-IT 资产管理 · 开源即用，配备 3 个资产 Agent。
+IT 资产管理，Agent 帮你管好设备、采购和授权。
+
+</section>
+
+<section class="doc-home-card">
+
+### [NocoSupport](apps/support/index.md)
+
+客户支持工单，Agent 帮你分诊、调查和起草回复。
 
 </section>
 
@@ -75,7 +83,7 @@ IT 资产管理 · 开源即用，配备 3 个资产 Agent。
 
 ### NocoReach
 
-内容与增长 · 开源即用，配备内容运营 Agent。文档即将推出。
+内容与增长，Agent 帮你做内容运营。文档即将推出。
 
 </section>
 

@@ -17,9 +17,11 @@ test('source file names become the page address in the page language, other link
   assert.equal(en('#'), '#');
 });
 
-test('Chinese pages link to the zh-CN docs, other languages to the English docs', () => {
+test('Simplified Chinese and Japanese pages link to their docs, other languages to the English docs', () => {
   assert.equal(makeHref(resolve, 'zh')('https://docs.nocobase.com/'), 'https://docs.nocobase.com/zh-CN/');
-  assert.equal(makeHref(resolve, 'zh-TW')('https://docs.nocobase.com/core/'), 'https://docs.nocobase.com/zh-CN/core/');
+  assert.equal(makeHref(resolve, 'ja')('https://docs.nocobase.com/apps/support/'), 'https://docs.nocobase.com/ja-JP/apps/support/');
+  assert.equal(makeHref(resolve, 'ja')('https://docs.nocobase.com/ja-JP/core/'), 'https://docs.nocobase.com/ja-JP/core/');
+  assert.equal(makeHref(resolve, 'zh-TW')('https://docs.nocobase.com/core/'), 'https://docs.nocobase.com/core/');
   assert.equal(makeHref(resolve, 'de')('https://docs.nocobase.com/'), 'https://docs.nocobase.com/');
   assert.equal(makeHref(resolve, 'zh')('https://nocode.nocobase.com/'), 'https://nocode.nocobase.com/');
 });

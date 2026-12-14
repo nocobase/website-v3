@@ -117,7 +117,7 @@ function localizeAll(spec, lang, { plain = false } = {}) {
 export function localizeQsModal(lang) {
   const qsModal = qsModalSpec();
   localizeAll(qsModal, lang, { plain: true });
-  const qsDocsUrl = lang === 'zh' || lang === 'zh-TW'
+  const qsDocsUrl = lang === 'zh'
     ? 'https://docs.nocobase.com/zh-CN/getting-started/develop-your-first-app/'
     : lang === 'ja'
       ? 'https://docs.nocobase.com/ja-JP/getting-started/develop-your-first-app/'
@@ -156,7 +156,7 @@ export function renderPage(page, lang) {
   };
   const finish = text => {
     text = links.rewrite(text, resolve);
-    return lang === 'zh' || lang === 'zh-TW' ? links.zhDocLinks(text) : text;
+    return links.docLinksFor(lang)(text);
   };
   const { lingo, title, desc, t } = lingoFor(page, lang);
   const main = localize(page.mains[lang] ?? page.main, lingo);

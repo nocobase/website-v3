@@ -4,7 +4,7 @@
 import { githubStars } from '@nocobase/site-shared/config';
 import { hasChangelog } from './changelog.mjs';
 import { LANGS } from './config.mjs';
-import { zhDocLinks } from './links.mjs';
+import { docLinksFor } from './links.mjs';
 
 export const T = (zh, en) => '<t-zh>' + zh + '</t-zh><t-en>' + en + '</t-en>';
 
@@ -25,12 +25,12 @@ const APPS = [
   ['support', 'solution-support.html', 'headset', 'NocoSupport', T('客户支持工单，Agent 帮你分诊、调查和起草回复', 'Support tickets. Agents triage, investigate and draft replies')],
 ];
 
-// 站内链接 core.html#x 换成 lang 的地址；resolve(源文件名) 返回地址或 null。其他链接原样，中文页面的文档站链接补 zh-CN/。
+// 站内链接 core.html#x 换成 lang 的地址；resolve(源文件名) 返回地址或 null。其他链接原样，简体中文、日文页面的文档站链接补 zh-CN/、ja-JP/（见 links.mjs 的 docLinksFor）。
 export function makeHref(resolve, lang) {
   return h => {
     const m = /^([a-z][a-z0-9-]*)\.html(#.*)?$/.exec(h);
     if (m) return (resolve(m[1]) ?? h) + (m[2] || '');
-    return lang === 'zh' || lang === 'zh-TW' ? zhDocLinks(h) : h;
+    return docLinksFor(lang)(h);
   };
 }
 

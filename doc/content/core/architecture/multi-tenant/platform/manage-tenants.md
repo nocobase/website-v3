@@ -20,7 +20,7 @@ When the platform assistant is configured, select tenants and click **Write rene
 
 ![The tenant details overview: basic information, license summary and instance status.](/assets/core/multi-tenant/platform-tenant-overview.png)
 
-The common actions are at the top right of the details: **Enter tenant (read-only)**, **Renew**, **Suspend tenant**, and **New test tenant** under **More**. The tabs below manage:
+The common actions are at the top right of the details: **Enter tenant (read-only)**, **Renew**, **Suspend tenant**, and **New test tenant** under **More**. In **Overview**, **License summary** lists **Tenant administrator** and **Initial administrator** separately, and **Instance** shows an **Upgrade to vX** entry beside the version when a newer release is available. The tabs below manage:
 
 | Tab | Used for |
 | --- | --- |
@@ -28,7 +28,7 @@ The common actions are at the top right of the details: **Enter tenant (read-onl
 | Tenant administrators | Who can sign in with a platform account and administer this tenant |
 | License & portals | The current license, portal licenses, user limits and renewal |
 | Sign-in | Whether the tenant application accepts platform accounts |
-| Instance & version | Instance status and current version; shown as **Delivery & version** for self-hosted tenants |
+| Instance & version | Instance status, current version and upgrade entry; shown as **Delivery & version** for self-hosted tenants |
 | Backup & restore | Backup policy, backup list, back up now, restore and external backup registration |
 | Activity log | Every change made to this tenant |
 
@@ -39,6 +39,8 @@ When a customer changes its name or contact, click **Edit** on the basic informa
 ## View resources and usage
 
 A platform-hosted tenant has a **Resources and usage** card in the **Overview** tab, visible to everyone who can view the tenant. It shows the database size, file storage and seven-day active users over the last 30 or 90 days, with their growth in that period. Seven-day active users are the internal users who signed in during the last seven days. Tenants on the same node share one application service, so CPU and memory are only measured per node; people with access to the Operations monitor can click **View in operations monitor** to see the node.
+
+For a tenant running on a remote node, the platform still records seven-day active users and external PostgreSQL or MySQL databases that the platform can reach; file storage and SQLite databases on remote nodes are not measured by the platform yet and are marked accordingly on the card.
 
 A self-hosted tenant has no such card, because the platform collects nothing from it. The seven-day active users it reports itself appear in the **License & portals** tab, next to its last synchronization.
 
@@ -120,5 +122,5 @@ Test copies created earlier still appear in the tenant details and can be entere
 
 ## Suspend and delete tenants
 
-- **Suspend tenant**: suspends the license so employees cannot sign in; the data is kept. For a platform-hosted tenant you can also stop the instance to free the node's resources. Click **Resume tenant** at any time to restore it; when the instance needs to start again and its node does not have enough resources, resuming is refused, and the dialog explains why and what to do; see [When a node runs out of resources](nodes.md#when-a-node-runs-out-of-resources).
+- **Suspend tenant**: suspends the license so employees cannot sign in; the data is kept. For a platform-hosted tenant you can also stop the instance to free the node's resources (a manually stopped instance is distinguished from an unexpected offline outage). Click **Resume tenant** at any time to restore it; when the instance needs to start again and its node is out of memory or at its instance limit, starting is refused and the dialog explains why and how to free room—or lets operators open **Make room** to stop other instances first; see [When a node runs out of resources](nodes.md#when-a-node-runs-out-of-resources).
 - **Delete tenant**: only suspended tenants can be deleted. After you type the tenant name to confirm, it moves to the **Recycle bin**, where it can be restored until it is cleaned up; a restored tenant is suspended.

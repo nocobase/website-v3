@@ -265,3 +265,7 @@ items:
     en: NocoBase Apps
     zh: NocoBase 应用
     where: phero
+  "064":
+    en: Docs
+    zh: 文档
+    where: phero

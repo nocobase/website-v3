@@ -37,7 +37,7 @@ The platform includes preset roles for common jobs that you can assign directly.
 
 A role has two parts:
 
-**① Menus and operations**: which menus the role can open, and which operations it can view, create, edit, delete or run in each menu.
+**① Menus and operations**: choose which menus the role can open using four common columns (**View**, **Create**, **Edit**, **Delete**) plus an **Other operations** column for menu-specific actions (a blank cell means that menu has no such operation).
 
 **② Tenants it may operate on**: which tenants the role can see and act on. The three options suit:
 
@@ -53,7 +53,7 @@ For example, the support person responsible for Northwind Research Lab gets the 
 
 The **Check by person** tab shows the permissions a person ends up with.
 
-A role's tenant range applies to every tenant operation: opening a tenant outside the range shows that the tenant does not exist or you cannot view it.
+A role's tenant range applies to every tenant operation: opening a tenant outside the range shows that the tenant does not exist or you cannot view it. People who are not super administrators can also create, edit, delete and assign platform roles when granted **Roles & permissions** operations, limited to the permissions and tenant range they hold themselves (they cannot change super-administrator roles or their own roles).
 
 ## Platform overview and logs
 

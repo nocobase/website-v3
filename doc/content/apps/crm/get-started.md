@@ -1,25 +1,33 @@
 ---
 title: Get started
-description: "Get started with NocoCRM: try the online demo, learn it with demo data on your own computer, or deploy it to a server for real use."
+description: "Get started with NocoCRM: try the online demo, install it with Docker or from the source code, then set it up for your team."
 ---
 
-There are three ways to start with NocoCRM:
+To look around without installing anything, open the [online demo](https://solutions.nocobase.com/crm/). It signs you in to a demo account; the data is fictional and cannot be changed. To run NocoCRM yourself, install it as below. NocoCRM is an open-source NocoBase 3 application, and its code is on [GitHub](https://github.com/nocobase/NocoCRM).
 
-- **Try the online demo**: open the [online demo](https://solutions.nocobase.com/crm/). It signs you in to a demo account, with nothing to install. The data is fictional and cannot be changed.
-- **Learn it with demo data**: run NocoCRM with demo data on your own computer. You can do anything you like in it, and the Agents really run.
-- **Use it for real**: deploy it to a server, fill in your company's information and customer data, and use it with your team.
+## Install
 
-NocoCRM is an open-source NocoBase 3 application. Its code is on [GitHub](https://github.com/nocobase/NocoCRM).
+### Install with Docker
 
-## Learn it with demo data
+This is the recommended way, both to try NocoCRM and to use it for real. On a computer or server with Docker installed (Linux, macOS, or Windows in WSL), one command runs NocoCRM with PostgreSQL:
 
-### Get the code and start it
+```bash
+curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-nococrm/install.sh | sh
+```
 
-You need Node.js 24 or later and pnpm 11 (run `corepack enable`). Data is stored in an SQLite file by default; PostgreSQL and MySQL are also supported. Use either of these ways:
+To try it out, add the demo data instead: a fictional sales team with its customers, opportunities, tasks and approvals; see [Demo data](demo-data.md). The demo data cannot be removed, so do not use that installation for real work.
 
-**Hand it to a coding agent**
+```bash
+curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-nococrm/install.sh | sh -s -- --sample-data
+```
 
-This is the easiest way. Open Claude Code, Codex, Cursor or another coding agent in the folder where NocoCRM will live, and tell it:
+For the other options, reaching it from other computers, upgrading and removing it, see [Deploy with Docker](docker.md).
+
+### Run from the source code
+
+Run NocoCRM from its source code when you want to change the code. You need Node.js 24 or later and pnpm 11 (run `corepack enable`); data is stored in an SQLite file by default.
+
+**Hand it to a coding agent**: open Claude Code, Codex, Cursor or another coding agent in the folder where NocoCRM will live, and tell it:
 
 ```text
 Install NocoCRM from https://github.com/nocobase/NocoCRM, set the default language to English, start it with demo data, and follow its AGENTS.md and README.
@@ -27,9 +35,7 @@ Install NocoCRM from https://github.com/nocobase/NocoCRM, set the default langua
 
 It clones the code, installs the dependencies, generates the configuration, and starts NocoCRM with demo data.
 
-**Install it by hand**
-
-Run these commands in a terminal, one after another:
+**Install it by hand**: run these commands in a terminal, one after another:
 
 ```bash
 git clone https://github.com/nocobase/NocoCRM.git
@@ -39,15 +45,18 @@ pnpm nocobase config init --dialect sqlite
 APP_DEFAULT_LOCALE=en-US APP_SAMPLE_DATA=true pnpm dev
 ```
 
-`APP_DEFAULT_LOCALE=en-US` sets the system's default language to English, and `APP_SAMPLE_DATA=true` adds the demo data on the first start.
+`APP_DEFAULT_LOCALE=en-US` sets the default language to English, and `APP_SAMPLE_DATA=true` adds the demo data on the first start; leave it out to start on a new database without demo data.
 
-### Sign in
+To deploy it to a server from the source code, or to run it on PostgreSQL or MySQL, see [Deploy from the source code](deploy-from-source.md).
 
-When it has started, the coding agent tells you the address. If you installed by hand, the address is on the terminal line that starts with `Local:`. By default it is `http://127.0.0.1:13000/main/`; if port 13000 is taken, another port is used. Open the address in a browser and sign in with the username `nocobase` and the password `admin123`.
+## Sign in
 
-The demo data is a fictional sales team, with the currency, time zone, business guidance and the accounts of four demo salespeople already set up. Sign in as one of them to look around; see [Demo data](demo-data.md). The demo data cannot be removed, so do not enter real data in this system.
+- **Docker**: open the address the installer shows at the end, normally `http://127.0.0.1:13000/`, and sign in with the account and password it shows: `admin` and a generated password.
+- **Source code**: the coding agent tells you the address; if you installed by hand, it is on the terminal line that starts with `Local:`, normally `http://127.0.0.1:13000/main/`. Sign in with the username `nocobase` and the password `admin123`.
 
-### Set up AI models
+If port 13000 is taken, another port is used. With the demo data, you can also sign in as one of the four demo salespeople; see [Demo data](demo-data.md).
+
+## Set up AI models
 
 NocoCRM's AI features need a model service. A new installation has none, so first add one in **System settings › AI › Model services**.
 
@@ -55,35 +64,9 @@ NocoCRM's AI features need a model service. A new installation has none, so firs
 
 Then open **AI › Agents**, and in **Settings** on each Agent's page choose the model it uses. If you choose none, it uses the first model in the model services.
 
-## Use it for real
+## Before using it for real
 
-### Deploy to a server
-
-A system for real use runs on a server with a new database and no demo data (do not set `APP_SAMPLE_DATA`). What you configured locally does not move with the deployment, so do all the configuration below in the system on the server.
-
-Deploy NocoCRM as you would any other NocoBase application; see [Choose a deployment method](../../core/deployment/choose-a-deployment-method.md). The recommended way is [Deploy with PM2 (app-installer)](../../core/tutorials/deploy-with-app-installer.md); behind Nginx or another proxy, see [Configure a reverse proxy](../../core/deployment/reverse-proxy.md). To run on PostgreSQL or MySQL, set it up before you build; see [Use PostgreSQL or MySQL](#use-postgresql-or-mysql). You can also hand this to a coding agent. Before going live, set these in the application's `config.yml` or through the matching environment variables:
-
-- **Initial administrator** (`users.initialAdmin`, or `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD`): the account you sign in with the first time. Replace the example password.
-- **Encryption keys** (`secrets.keys`, or `SECRETS_KEYS`): NocoCRM uses them to encrypt the credentials it stores, such as model keys, mailbox tokens and WhatsApp tokens. Set them before going live, and keep them unchanged when you upgrade.
-
-### Use PostgreSQL or MySQL
-
-NocoCRM stores its data in SQLite by default and also runs on PostgreSQL and MySQL (MariaDB uses the MySQL driver). Choose the database before the first start: changing it later does not move the data, and the new database starts empty.
-
-1. Create an empty database and an account that can create tables in it. For MySQL, use the `utf8mb4` character set.
-2. In the NocoCRM folder, generate the configuration for that database:
-
-   ```bash
-   pnpm nocobase config init --dialect postgres   # or mysql
-   ```
-
-   NocoCRM installs the PostgreSQL and MySQL drivers for development and tests only, so a build carries SQLite alone; this command also moves the selected driver into the dependencies a build carries. If `config.yml` already exists, `--force` replaces it, together with its encryption keys, so do this before you store any keys.
-3. Fill in the connection in `config.yml` as in [Create an app with a different database](../../core/developing-apps/database-configuration.md#postgresql), then check it with `pnpm nocobase config check`. On a server, the environment variables `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` override `config.yml`.
-4. Start NocoCRM, or build and deploy it. The first start creates the tables.
-
-### Sign in and set up AI models
-
-Sign in as the initial administrator, then add a model service and choose a model for each Agent as in [Set up AI models](#set-up-ai-models).
+A system for real use runs on a server with a new database and no demo data. What you configured on your own computer does not move with it, so do the following in the system on the server.
 
 ### Describe your business
 

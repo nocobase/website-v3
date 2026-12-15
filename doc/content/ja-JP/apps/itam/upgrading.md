@@ -9,6 +9,10 @@ description: 二次開発のあと、NocoITAM の新しいバージョンをマ�
 
 NocoITAM の各バージョンにはリポジトリでタグが付けられており、形式は `v1.0.0-beta.N` です。[GitHub のタグページ](https://github.com/nocobase/NocoITAM/tags) で確認できます。`main` ブランチの任意のコミットではなく、タグに対応するバージョンをマージすることをおすすめします。
 
+**Docker でインストールした場合のアップグレード**
+
+Docker で NocoITAM をインストールし、コードを変更していない場合は、「Docker でデプロイする」の [アップグレード](docker.md#アップグレード) を参照してください。
+
 **NocoBase の基盤をアップグレードする**
 
 NocoITAM の各バージョンは、NocoBase のアプリテンプレートのバージョンに基づいています。これは `package.json` の `nocobase.defaultTemplateVersion` に記録されており、NocoITAM 自身のバージョン番号とは別のものです。上流の新しいバージョンをマージすれば、基盤も一緒にアップグレードされます。これがおすすめの方法です。

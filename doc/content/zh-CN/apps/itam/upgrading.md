@@ -9,6 +9,10 @@ description: 二次开发之后，如何把 NocoITAM 的新版本合并进来、
 
 NocoITAM 的每个版本都在仓库中打了标签，格式为 `v1.0.0-beta.N`，可以在 [GitHub 的标签页](https://github.com/nocobase/NocoITAM/tags)中查看。建议合并某个标签对应的版本，而不是 `main` 分支上的任意一次提交。
 
+**用 Docker 安装的升级**
+
+如果你是用 Docker 安装的 NocoITAM，并且没有改过它的代码，见「用 Docker 部署」中的[升级](docker.md#升级)。
+
 **升级 NocoBase 底座**
 
 NocoITAM 的每个版本都基于一个 NocoBase 应用模板版本，记在 `package.json` 的 `nocobase.defaultTemplateVersion` 中，和 NocoITAM 自己的版本号是两回事。合并上游的新版本，底座就一起升级了，这是推荐的方式。

@@ -9,6 +9,18 @@ description: 二次開発のあと、NocoCRM の新しいバージョンをマ�
 
 NocoCRM の各バージョンにはリポジトリでタグが付けられており、形式は `v1.0.0-beta.N` です。[GitHub のタグページ](https://github.com/nocobase/NocoCRM/tags) で確認できます。`main` ブランチの任意のコミットではなく、タグに対応するバージョンをマージすることをおすすめします。
 
+## Docker でインストールした場合のアップグレード
+
+[Docker のインストーラー](get-started.md#docker-でインストールする) で NocoCRM をインストールし、コードを変更していない場合は、同じコマンドをもう一度実行します。
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-nococrm/install.sh | sh
+```
+
+最新バージョンを取得し、`~/.nococrm/data/` を `~/.nococrm/backups/` にバックアップしてから新しいバージョンを起動します。新しいバージョンは起動時にデータベースを更新します。設定、構成、データはそのまま残り、最初に付けたオプションも引き継がれます。
+
+特定のバージョンに更新するには、`| sh -s -- --version 1.0.0-beta.103` のように `--version` を付けます。その後は、別の `--version` を付けてインストーラーを実行するまでそのバージョンにとどまります。`--version latest` で再び最新バージョンに追従します。
+
 ## NocoBase の基盤をアップグレードする
 
 NocoCRM の各バージョンは、NocoBase のアプリテンプレートのバージョンに基づいています。これは `package.json` の `nocobase.defaultTemplateVersion` に記録されており、NocoCRM 自身のバージョン番号とは別のものです。上流の新しいバージョンをマージすれば、基盤も一緒にアップグレードされます。これがおすすめの方法です。

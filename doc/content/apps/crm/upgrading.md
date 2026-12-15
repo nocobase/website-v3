@@ -9,6 +9,18 @@ Once you customise NocoCRM, your code and the official NocoCRM repository (upstr
 
 Every NocoCRM version is tagged in the repository as `v1.0.0-beta.N`; see the [tags page on GitHub](https://github.com/nocobase/NocoCRM/tags). Merge the version of a tag rather than an arbitrary commit on the `main` branch.
 
+## Upgrade a Docker installation
+
+If you installed NocoCRM with [the Docker installer](get-started.md#install-with-docker) and have not changed its code, run the same command again:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-nococrm/install.sh | sh
+```
+
+It pulls the latest version, backs up `~/.nococrm/data/` to `~/.nococrm/backups/`, and starts the new version, which updates the database as it starts. Your settings, configuration and data stay, and so do the options given the first time.
+
+To move to a particular version instead, add `--version`, such as `| sh -s -- --version 1.0.0-beta.103`. The installation then stays on that version until you run the installer with another `--version`; `--version latest` follows the latest versions again.
+
 ## Upgrade the NocoBase foundation
 
 Each NocoCRM version is built on a NocoBase application template version, recorded in `nocobase.defaultTemplateVersion` in `package.json`. It is separate from NocoCRM's own version number. Merging a new upstream version upgrades the foundation along with it, and that is the recommended way.

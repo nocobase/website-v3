@@ -7,7 +7,7 @@ There are three ways to start with NocoCRM:
 
 - **Try the online demo**: open the [online demo](https://solutions.nocobase.com/crm/). It signs you in to a demo account, with nothing to install. The data is fictional and cannot be changed.
 - **Learn it with demo data**: run NocoCRM with demo data on your own computer. You can do anything you like in it, and the Agents really run.
-- **Use it for real**: deploy it to a server, fill in your company's information and customer data, and use it with your team.
+- **Use it for real**: install it on a server with one Docker command, or deploy it from the source code; then fill in your company's information and customer data, and use it with your team.
 
 NocoCRM is an open-source NocoBase 3 application. Its code is on [GitHub](https://github.com/nocobase/NocoCRM).
 
@@ -15,7 +15,7 @@ NocoCRM is an open-source NocoBase 3 application. Its code is on [GitHub](https:
 
 ### Get the code and start it
 
-You need Node.js 24 or later and pnpm 11 (run `corepack enable`). Data is stored in an SQLite file by default; PostgreSQL and MySQL are also supported. Use either of these ways:
+Use any of these ways. The first two need Node.js 24 or later and pnpm 11 (run `corepack enable`); they store data in an SQLite file by default, and PostgreSQL and MySQL are also supported.
 
 **Hand it to a coding agent**
 
@@ -41,9 +41,19 @@ APP_DEFAULT_LOCALE=en-US APP_SAMPLE_DATA=true pnpm dev
 
 `APP_DEFAULT_LOCALE=en-US` sets the system's default language to English, and `APP_SAMPLE_DATA=true` adds the demo data on the first start.
 
+**Run it with Docker**
+
+If Docker is installed, this command runs NocoCRM with PostgreSQL and the demo data, without getting the code:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-nococrm/install.sh | sh -s -- --sample-data
+```
+
+For the other options and the files it creates, see [Install with Docker](#install-with-docker).
+
 ### Sign in
 
-When it has started, the coding agent tells you the address. If you installed by hand, the address is on the terminal line that starts with `Local:`. By default it is `http://127.0.0.1:13000/main/`; if port 13000 is taken, another port is used. Open the address in a browser and sign in with the username `nocobase` and the password `admin123`.
+When it has started, the coding agent tells you the address. With Docker, open the address the installer prints at the end and sign in with the account and password it shows. If you installed by hand, the address is on the terminal line that starts with `Local:`. By default it is `http://127.0.0.1:13000/main/`; if port 13000 is taken, another port is used. Open the address in a browser and sign in with the username `nocobase` and the password `admin123`.
 
 The demo data is a fictional sales team, with the currency, time zone, business guidance and the accounts of four demo salespeople already set up. Sign in as one of them to look around; see [Demo data](demo-data.md). The demo data cannot be removed, so do not enter real data in this system.
 
@@ -57,11 +67,52 @@ Then open **AI › Agents**, and in **Settings** on each Agent's page choose the
 
 ## Use it for real
 
-### Deploy to a server
+A system for real use runs on a server with a new database and no demo data. What you configured locally does not move with the deployment, so do all the configuration below in the system on the server.
 
-A system for real use runs on a server with a new database and no demo data (do not set `APP_SAMPLE_DATA`). What you configured locally does not move with the deployment, so do all the configuration below in the system on the server.
+### Install with Docker
 
-Deploy NocoCRM as you would any other NocoBase application; see [Choose a deployment method](../../core/deployment/choose-a-deployment-method.md). The recommended way is [Deploy with PM2 (app-installer)](../../core/tutorials/deploy-with-app-installer.md); behind Nginx or another proxy, see [Configure a reverse proxy](../../core/deployment/reverse-proxy.md). To run on PostgreSQL or MySQL, set it up before you build; see [Use PostgreSQL or MySQL](#use-postgresql-or-mysql). You can also hand this to a coding agent. Before going live, set these in the application's `config.yml` or through the matching environment variables:
+On a server with Docker installed (Linux, macOS, or Windows in WSL), one command runs NocoCRM with PostgreSQL 16:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-nococrm/install.sh | sh
+```
+
+Options go after `sh -s --`, for example `| sh -s -- --origin https://crm.example.com`:
+
+| Option | What it does |
+| --- | --- |
+| `--origin <url>` | The address people open NocoCRM at, such as `https://crm.example.com`. By default `http://127.0.0.1:<port>`. |
+| `--port <port>` | The port on the server, 13000 by default. |
+| `--host <address>` | The address the port is published on. By default `127.0.0.1`, so only the server itself can reach it; `0.0.0.0` opens it to the network. |
+| `--lang zh-CN` | Simplified Chinese for the installer's output and NocoCRM's default language. English by default. |
+| `--version <version>` | Run this release instead of the latest, such as `1.0.0-beta.103`. |
+| `--dry-run` | Show what would be done without changing anything. |
+
+For your team to reach it, put a reverse proxy such as Nginx in front of the port and give your domain in `--origin`; see [Configure a reverse proxy](../../core/deployment/reverse-proxy.md). Without a proxy, use `--host 0.0.0.0 --origin http://<server address>:13000`.
+
+When it finishes, the installer prints the address, the administrator account (`admin`, or `admin@example.com`) and a generated password. The password is also kept in `~/.nococrm/.env`; change it after you sign in. The installer also generates the database password and the encryption keys, so nothing else needs setting before going live.
+
+Everything is in `~/.nococrm`:
+
+- `compose.yml`: the two containers, rewritten each time the installer runs.
+- `.env`: the installer's settings and the generated passwords. To change a setting, run the installer again with its option.
+- `config/config.yml`: NocoCRM's configuration, including the encryption keys. It is written once and then yours to change; after a change, run `docker compose -f ~/.nococrm/compose.yml restart nococrm`.
+- `data/`: the database and the uploaded files.
+- `backups/`: copies of `data/` taken before a new version starts, the latest three.
+
+Keep `.env` and `config/config.yml` together with `data/`: the database password and the encryption keys are in them.
+
+```bash
+docker compose -f ~/.nococrm/compose.yml logs -f nococrm   # follow the logs
+docker compose -f ~/.nococrm/compose.yml down              # stop
+docker compose -f ~/.nococrm/compose.yml up -d             # start again
+```
+
+To remove NocoCRM, run the install command with `--uninstall`. It removes the containers and keeps `~/.nococrm`; add `--purge` to delete the data and the settings too. To move to a new version, see [Upgrade a Docker installation](upgrading.md#upgrade-a-docker-installation).
+
+### Deploy from the source code
+
+To build NocoCRM from the source code yourself, for example after changing it, do not set `APP_SAMPLE_DATA`, and deploy it as you would any other NocoBase application; see [Choose a deployment method](../../core/deployment/choose-a-deployment-method.md). The recommended way is [Deploy with PM2 (app-installer)](../../core/tutorials/deploy-with-app-installer.md); behind Nginx or another proxy, see [Configure a reverse proxy](../../core/deployment/reverse-proxy.md). To run on PostgreSQL or MySQL, set it up before you build; see [Use PostgreSQL or MySQL](#use-postgresql-or-mysql). You can also hand this to a coding agent. Before going live, set these in the application's `config.yml` or through the matching environment variables:
 
 - **Initial administrator** (`users.initialAdmin`, or `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD`): the account you sign in with the first time. Replace the example password.
 - **Encryption keys** (`secrets.keys`, or `SECRETS_KEYS`): NocoCRM uses them to encrypt the credentials it stores, such as model keys, mailbox tokens and WhatsApp tokens. Set them before going live, and keep them unchanged when you upgrade.

@@ -9,6 +9,18 @@ description: 二次开发之后，如何把 NocoCRM 的新版本合并进来，�
 
 NocoCRM 的每个版本都在仓库中打了标签，格式为 `v1.0.0-beta.N`，可以在 [GitHub 的标签页](https://github.com/nocobase/NocoCRM/tags)中查看。建议合并某个标签对应的版本，而不是 `main` 分支上的任意一次提交。
 
+## 用 Docker 安装的升级
+
+如果你是用 [Docker 安装程序](get-started.md#用-docker-安装)安装的 NocoCRM，并且没有改过它的代码，再运行一次同一条命令即可：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-nococrm/install.sh | sh
+```
+
+它会拉取最新版本，把 `~/.nococrm/data/` 备份到 `~/.nococrm/backups/`，然后启动新版本，新版本启动时会更新数据库。你的设置、配置和数据都保留不变，第一次运行时加的 `--mirror` 等选项也一样。
+
+要升级到某个指定版本，加上 `--version`，例如 `| sh -s -- --version 1.0.0-beta.103`。之后安装会一直停留在这个版本，直到你用另一个 `--version` 运行安装程序；`--version latest` 表示重新跟随最新版本。
+
 ## 升级 NocoBase 底座
 
 NocoCRM 的每个版本都基于一个 NocoBase 应用模板版本，记在 `package.json` 的 `nocobase.defaultTemplateVersion` 中，和 NocoCRM 自己的版本号是两回事。合并上游的新版本，底座就一起升级了，这是推荐的方式。

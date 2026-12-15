@@ -29,6 +29,6 @@ NocoCRM はデフォルトでデータを SQLite に保存し、PostgreSQL と M
    pnpm nocobase config init --dialect postgres   # または mysql
    ```
 
-   NocoCRM は PostgreSQL と MySQL のドライバーを開発とテスト用にしかインストールしていないため、ビルドには SQLite だけが含まれます。このコマンドは選んだドライバーをビルドに含まれる依存関係にも移します。`config.yml` がすでにある場合、`--force` は暗号化キーごとそれを置き換えるので、キーを保存する前に行ってください。
+   ビルドには SQLite と PostgreSQL のドライバーが含まれます。MySQL のドライバーは開発とテスト用にしかインストールされておらず、`--dialect mysql` はそれをビルドに含まれる依存関係にも移します。`config.yml` がすでにある場合、`--force` は暗号化キーごとそれを置き換えるので、キーを保存する前に行ってください。
 3. [別のデータベースでアプリを作成する](../../core/developing-apps/database-configuration.md#postgresql) のとおりに `config.yml` に接続情報を入力し、`pnpm nocobase config check` で確認します。サーバーでは、環境変数 `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE`、`DB_USERNAME`、`DB_PASSWORD` が `config.yml` より優先されます。
 4. NocoCRM を起動するか、ビルドしてデプロイします。最初の起動でテーブルが作成されます。

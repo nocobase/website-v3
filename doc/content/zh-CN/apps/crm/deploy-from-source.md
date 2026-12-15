@@ -29,6 +29,6 @@ NocoCRM 默认把数据存在 SQLite 中，也可以运行在 PostgreSQL 和 MyS
    pnpm nocobase config init --dialect postgres   # 或 mysql
    ```
 
-   NocoCRM 只在开发和测试时安装 PostgreSQL 和 MySQL 驱动，构建产物默认只带 SQLite；这条命令会同时把选中的驱动移入构建所带的依赖。如果 `config.yml` 已经存在，`--force` 会连同其中的加密密钥一起替换它，所以要在保存任何密钥之前做这一步。
+   构建产物带有 SQLite 和 PostgreSQL 驱动；MySQL 驱动只在开发和测试时安装，`--dialect mysql` 会同时把它移入构建所带的依赖。如果 `config.yml` 已经存在，`--force` 会连同其中的加密密钥一起替换它，所以要在保存任何密钥之前做这一步。
 3. 按[使用不同数据库创建应用](../../core/developing-apps/database-configuration.md#postgresql)在 `config.yml` 中填好连接，再用 `pnpm nocobase config check` 检查。在服务器上，环境变量 `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE`、`DB_USERNAME` 和 `DB_PASSWORD` 会覆盖 `config.yml`。
 4. 启动 NocoCRM，或构建并部署。第一次启动时会建好数据表。

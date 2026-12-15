@@ -46,6 +46,6 @@ description: 在首次启动时加入一个虚构销售团队的数据来试用 
 
 ## 正式使用
 
-演示数据不能移除。正式使用时，在一个新的数据库上启动 NocoCRM，不要带 `APP_SAMPLE_DATA`；见[开始使用](get-started.md#正式使用)。
+演示数据不能移除。正式使用时，在一个新的数据库上启动 NocoCRM，不要带 `APP_SAMPLE_DATA`；见[开始使用](get-started.md#安装)。
 
 [在线体验](https://solutions-cn.nocobase.com/crm/)站点使用的是同一套演示数据，由 NocoBase 的演示模式插件生成，每天自动重置。

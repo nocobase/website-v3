@@ -11,6 +11,14 @@
         {
           "type": "page",
           "path": "crm/get-started"
+        },
+        {
+          "type": "page",
+          "path": "crm/docker"
+        },
+        {
+          "type": "page",
+          "path": "crm/deploy-from-source"
         }
       ]
     },

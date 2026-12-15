@@ -11,15 +11,7 @@ NocoCRM の各バージョンにはリポジトリでタグが付けられてお
 
 ## Docker でインストールした場合のアップグレード
 
-[Docker のインストーラー](get-started.md#docker-でインストールする) で NocoCRM をインストールし、コードを変更していない場合は、同じコマンドをもう一度実行します。
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-nococrm/install.sh | sh
-```
-
-最新バージョンを取得し、`~/.nococrm/data/` を `~/.nococrm/backups/` にバックアップしてから新しいバージョンを起動します。新しいバージョンは起動時にデータベースを更新します。設定、構成、データはそのまま残り、最初に付けたオプションも引き継がれます。
-
-特定のバージョンに更新するには、`| sh -s -- --version 1.0.0-beta.103` のように `--version` を付けます。その後は、別の `--version` を付けてインストーラーを実行するまでそのバージョンにとどまります。`--version latest` で再び最新バージョンに追従します。
+Docker で NocoCRM をインストールし、コードを変更していない場合は、「Docker でデプロイする」の [アップグレード](docker.md#アップグレード) を参照してください。
 
 ## NocoBase の基盤をアップグレードする
 

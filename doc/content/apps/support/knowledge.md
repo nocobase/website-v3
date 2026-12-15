@@ -21,7 +21,7 @@ The help center is a public website at `<application address>/help`, with no sig
 
 The help center's content is the articles in the **Help center** space. In the actions next to the title of the **Help center** tab in the knowledge base, you can turn off **Open the help center**; it is open by default. When it is off, the help center is no longer public, and automatic replies stop reading it.
 
-When a reply or automatic reply cites a help article, it ends with "Reference:" and the article's link. The link uses the [public address](get-started.md#deploy-to-a-server) `app.publicOrigin`, so set it for real use.
+When a reply or automatic reply cites a help article, it ends with "Reference:" and the article's link. The link uses the [public address](deploy-from-source.md#configure-before-going-live) `app.publicOrigin`, so set it for real use.
 
 ![The public help center, with the article folders on the left and the search box in the middle](/assets/apps/support/help-center.png)
 

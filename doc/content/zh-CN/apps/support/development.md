@@ -3,7 +3,7 @@ title: 二次开发概览
 description: NocoSupport 的源码结构、开发方式、常用命令和 API 文档，以及它从 NocoBase 3 底座得到了哪些能力。
 ---
 
-NocoSupport 是一个完整的 NocoBase 3 应用：它由 NocoBase 应用模板生成，在底座之上有自己的数据模型、服务、接口和页面。全部源码都在 [GitHub 仓库](https://github.com/nocobase/NocoSupport)中，你可以直接修改它，按自己的业务增加字段、页面、渠道或 Agent 能力。如何获取代码并在本地启动，见[开始使用](get-started.md#获取代码并启动)。
+NocoSupport 是一个完整的 NocoBase 3 应用：它由 NocoBase 应用模板生成，在底座之上有自己的数据模型、服务、接口和页面。全部源码都在 [GitHub 仓库](https://github.com/nocobase/NocoSupport)中，你可以直接修改它，按自己的业务增加字段、页面、渠道或 Agent 能力。如何获取代码并在本地启动，见[开始使用](get-started.md#从源码运行)。
 
 **NocoSupport 用到的底座能力**
 

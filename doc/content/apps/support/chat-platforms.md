@@ -18,7 +18,7 @@ In the **Ticket channels** group of **System settings › Business configuration
 | **WhatsApp** | The phone number ID, an access token, the App Secret, and the WhatsApp Business account ID used to read message templates |
 | **WeChat customer service** (through WeCom) | The corp ID, the app's secret, and the callback token and so on |
 
-Credentials are stored encrypted with the [encryption keys](get-started.md#deploy-to-a-server). The connection page shows the connection status (not connected, connecting, connected or connection failed) and the latest runs. For platforms that need a callback address, the page gives the address to enter on the platform.
+Credentials are stored encrypted with the [encryption keys](deploy-from-source.md#configure-before-going-live). The connection page shows the connection status (not connected, connecting, connected or connection failed) and the latest runs. For platforms that need a callback address, the page gives the address to enter on the platform.
 
 Once connected, the platform appears under **Support › Channels** in the sidebar. A new group or customer must first be [bound to a company](channels.md#bind-groups-and-chats) before its messages become tickets.
 

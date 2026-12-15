@@ -315,6 +315,14 @@
         {
           "type": "page",
           "path": "support/get-started"
+        },
+        {
+          "type": "page",
+          "path": "support/docker"
+        },
+        {
+          "type": "page",
+          "path": "support/deploy-from-source"
         }
       ]
     },

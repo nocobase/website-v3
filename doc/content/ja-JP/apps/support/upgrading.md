@@ -5,6 +5,10 @@ description: 二次開発のあとで NocoSupport の新しいバージョンを
 
 二次開発をすると、あなたのコードと NocoSupport の公式リポジトリ（以下、上流）はそれぞれ別に進んでいきます。このページでは、自分の変更を残したまま上流の新しいバージョンをマージする方法を説明します。新しいビルドをデプロイするだけの場合は、[デプロイ](../../core/deployment/choose-a-deployment-method.md) を参照してください。
 
+**Docker でインストールしたシステムをアップグレードする**
+
+Docker でインストールし、NocoSupport のコードを変更していない場合は、Docker でデプロイするの [アップグレード](docker.md#アップグレード) を参照してください。
+
 **バージョンとタグ**
 
 NocoSupport の各バージョンにはリポジトリでタグが付けられており、形式は `v1.0.0-beta.N` です。[GitHub のタグページ](https://github.com/nocobase/NocoSupport/tags) で確認できます。`main` ブランチの任意のコミットではなく、タグに対応するバージョンをマージすることをおすすめします。

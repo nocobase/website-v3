@@ -5,6 +5,10 @@ description: 二次开发之后，如何把 NocoSupport 的新版本合并进来
 
 二次开发之后，你的代码和 NocoSupport 官方仓库（下称上游）会各自前进。本页说明如何把上游的新版本合并进来，同时保留你自己的改动。只是部署新的构建，见[部署](../../core/deployment/choose-a-deployment-method.md)。
 
+**升级用 Docker 安装的系统**
+
+如果是用 Docker 安装的，并且没有改过 NocoSupport 的代码，见用 Docker 部署中的[升级](docker.md#升级)。
+
 **版本和标签**
 
 NocoSupport 的每个版本都在仓库中打了标签，格式为 `v1.0.0-beta.N`，可以在 [GitHub 的标签页](https://github.com/nocobase/NocoSupport/tags)中查看。建议合并某个标签对应的版本，而不是 `main` 分支上的任意一次提交。

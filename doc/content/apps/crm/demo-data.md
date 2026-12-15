@@ -33,7 +33,7 @@ Adding the demo data also sets the currency, time zone, AI working language and 
 
 ## Demo accounts
 
-The administrator account's username is `nocobase` and its password is `admin123`. In the demo data, this account is also a sales manager.
+The administrator account's username is `nocobase` and its password is `admin123`. When installed with Docker, the administrator is `admin`, with the password the installer shows at the end. In the demo data, this account is also a sales manager.
 
 The demo data also creates four salespeople. Each account's password is its username followed by `123`.
 

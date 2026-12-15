@@ -42,12 +42,8 @@
       "path": "agents-and-knowledge/knowledge"
     },
     {
-      "type": "page",
-      "path": "collaboration/approval"
-    },
-    {
-      "type": "page",
-      "path": "collaboration/task-center"
+      "type": "folder",
+      "path": "collaboration/approval-flows"
     },
     {
       "type": "page",

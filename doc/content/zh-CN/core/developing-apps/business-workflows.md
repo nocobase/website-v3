@@ -5,7 +5,7 @@ description: 定义工作流的状态、操作、条件与版本，接入自动�
 
 工作流基于状态机定义业务记录的状态、允许的流转及其触发条件，适合需要跨越多次请求、持续较长时间，并由人员操作、自动处理或外部系统共同推进的业务流程。例如，订单可以等待用户付款、接收支付回调，再由人员确认发货；等待期间只需保存当前状态，无需持续占用运行中的任务。`@nocobase/lifecycle` 用代码声明这些规则，应用负责接入存储、业务接口和页面。
 
-下面以示例项目的 **Order payment（订单支付）** 为主线说明基础接入，并结合 **Expense approval（费用报销）** 与 **Help desk（客服工单）** 介绍多版本演进和管理员处置在途流程。多级审批、会签和加签等人工审批需求见[审批插件](../using-plugins/collaboration/approval.md)。
+下面以示例项目的 **Order payment（订单支付）** 为主线说明基础接入，并结合 **Expense approval（费用报销）** 与 **Help desk（客服工单）** 介绍多版本演进和管理员处置在途流程。多级审批、会签和加签等人工审批需求见[审批插件](../using-plugins/collaboration/approval-flows/index.md)。
 
 ## 状态与流转
 
@@ -277,7 +277,7 @@ export const expenseV2Lifecycle = defineLifecycle<ExpenseV2Types>({
 
 ## 管理员处置在途流程
 
-当在途记录遇到异常阻塞、业务暂停或需要退回指定阶段重新处理时，可以通过 `@nocobase/lifecycle` 内置的管理员处置能力执行挂起、恢复、重置或指定状态重启。这些操作默认关闭，由流程定义显式声明策略，并在事务内记录完整的 `$manage` 审计日志。涉及审批人转交、加签等审批域操作时，仍应使用[审批插件](../using-plugins/collaboration/approval.md)及其适配层。
+当在途记录遇到异常阻塞、业务暂停或需要退回指定阶段重新处理时，可以通过 `@nocobase/lifecycle` 内置的管理员处置能力执行挂起、恢复、重置或指定状态重启。这些操作默认关闭，由流程定义显式声明策略，并在事务内记录完整的 `$manage` 审计日志。涉及审批人转交、加签等审批域操作时，仍应使用[审批插件](../using-plugins/collaboration/approval-flows/index.md)。
 
 ### 策略声明与存储迁移
 

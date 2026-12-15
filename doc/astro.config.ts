@@ -24,6 +24,12 @@ export default defineConfig({
   outDir: DIST,
   trailingSlash: 'always',
   redirects: {
+    '/core/using-plugins/collaboration/approval/': '/core/using-plugins/collaboration/approval-flows/',
+    '/core/using-plugins/collaboration/task-center/': '/core/using-plugins/collaboration/approval-flows/',
+    '/zh-CN/core/using-plugins/collaboration/approval/': '/zh-CN/core/using-plugins/collaboration/approval-flows/',
+    '/zh-CN/core/using-plugins/collaboration/task-center/': '/zh-CN/core/using-plugins/collaboration/approval-flows/',
+    '/ja-JP/core/using-plugins/collaboration/approval/': '/ja-JP/core/using-plugins/collaboration/approval-flows/',
+    '/ja-JP/core/using-plugins/collaboration/task-center/': '/ja-JP/core/using-plugins/collaboration/approval-flows/',
     '/zh-CN/studio/quality/follow-ups/': '/zh-CN/studio/quality/reports/#follow-ups',
     '/zh-CN/studio/quality/metrics/': '/zh-CN/studio/quality/standards/',
     '/zh-CN/studio/quality/scenarios/': '/zh-CN/studio/quality/settings/#scenarios',

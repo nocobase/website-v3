@@ -45,6 +45,7 @@ These commercial plugins are not included in the default template. Use is subjec
 | Package | Purpose |
 | --- | --- |
 | `@nocobase/app-plugin-approval` | Bind human approval tasks to record lifecycles, with policies and outcomes. |
+| `@nocobase/app-plugin-approval-flows` | Approvals with their own approval request models: versioned definitions, a Todo center and a designer. |
 | `@nocobase/app-plugin-lifecycle-coordination` | Coordinate parent lifecycles waiting on independent child processes with conditional branches, thresholds or strategies, cancellation and recovery. |
 | `@nocobase/app-plugin-task-center` | Index personal tasks from multiple business sources, with a default page, header count shortcut, query APIs and reusable UI. |
 

@@ -16,7 +16,7 @@ minimumEdition: professional
 | Transaction retry and durable recovery | `transaction()` conflict retries, `recover()` / `resume()` for pending settlements and cancellations, and `inspect()` diagnostics | Call `recover()` at startup and from periodic durable jobs (`onSweep`), and monitor returned errors |
 | Process diagram metadata | Optional fourth argument on `waitingState()` for nested child definitions and conclusion edges | Render definition diagrams, execution diagrams and round-scoped child drill-downs in host pages |
 
-[Approvals](approval.md) and Lifecycle Coordination are peer extensions with no mandatory dependency between them. A coordinated child lifecycle can include approval stages internally and report only its eventual business terminal outcome to the parent.
+[Approvals](approval-flows/index.md) and Lifecycle Coordination are peer extensions with no mandatory dependency between them. A coordinated child lifecycle can include approval stages internally and report only its eventual business terminal outcome to the parent.
 
 ## Scenarios and examples
 
@@ -28,7 +28,7 @@ Lifecycle Coordination fits two main scenarios:
 Adjacent capabilities fit simpler structures better:
 
 - Sequential transitions, conditional routing, guards and effects on one record: use [Workflows](../../developing-apps/business-workflows.md) directly.
-- Multiple people voting or signing off on one record: use [Approvals](approval.md). Add Lifecycle Coordination only when branches are independent multi-step child processes.
+- Multiple people voting or signing off on one record: use [Approvals](approval-flows/index.md). Add Lifecycle Coordination only when branches are independent multi-step child processes.
 - Standalone asynchronous work and retries: use [Background tasks](../../developing-apps/background-tasks.md).
 
 The activated branch set is fixed for each round when the parent enters the waiting state. Dynamically adding or removing branches mid-round, cross-database distributed transactions, global pause/resume and forced termination of running code are outside this plugin's contract.
@@ -166,7 +166,7 @@ To display nested process diagrams in host UI, pass graph metadata as the fourth
 - **Cancellation and idempotency**: Verify `retain` lets unfinished branches continue while `cancel` delivers cooperative cancellation and distinguishes `delivered` from a terminal `cancelled` outcome; confirm repeated requests and deliveries create no duplicate children or conclusions.
 - **Concurrency and recovery**: Verify concurrent child completions settle once; test dropped post-commit wakeups, application restarts, parent settlement failures and missing strategy versions to confirm `recover()` settles repaired runs and surfaces errors.
 
-Related: [Workflows](../../developing-apps/business-workflows.md), [Approvals](approval.md), [Background tasks](../../developing-apps/background-tasks.md), [Transactions and data consistency](../../developing-apps/transactions-and-consistency.md), [Manage plugins](../../developing-apps/manage-plugins.md).
+Related: [Workflows](../../developing-apps/business-workflows.md), [Approvals](approval-flows/index.md), [Background tasks](../../developing-apps/background-tasks.md), [Transactions and data consistency](../../developing-apps/transactions-and-consistency.md), [Manage plugins](../../developing-apps/manage-plugins.md).
 
 This guide follows the commercial plugin's public exports, bundled Skill and example plugin; the screenshot was captured from a local example run. Package access and use depend on your license.
 

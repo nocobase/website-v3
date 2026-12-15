@@ -82,7 +82,7 @@ curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-n
 | 选项 | 作用 |
 | --- | --- |
 | `--origin <url>` | 大家打开 NocoCRM 用的地址，例如 `https://crm.example.com`。默认是 `http://127.0.0.1:<端口>`。 |
-| `--port <端口>` | 服务器上的端口，默认 13000。 |
+| `--port <端口>` | 服务器上的端口。默认 13000，被占用时自动改用下一个空闲端口。 |
 | `--host <地址>` | 端口绑定的地址。默认是 `127.0.0.1`，只有服务器自己能访问；`0.0.0.0` 表示对网络开放。 |
 | `--lang zh-CN` | 安装过程的提示和 NocoCRM 的默认语言都用简体中文。不加时是英文。 |
 | `--mirror registry.cn-shanghai.aliyuncs.com` | 从国内的镜像仓库拉取 NocoCRM 和 PostgreSQL 的镜像，适合中国大陆的服务器。 |

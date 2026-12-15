@@ -82,7 +82,7 @@ Options go after `sh -s --`, for example `| sh -s -- --origin https://crm.exampl
 | Option | What it does |
 | --- | --- |
 | `--origin <url>` | The address people open NocoCRM at, such as `https://crm.example.com`. By default `http://127.0.0.1:<port>`. |
-| `--port <port>` | The port on the server, 13000 by default. |
+| `--port <port>` | The port on the server. By default 13000, or the next free port when 13000 is taken. |
 | `--host <address>` | The address the port is published on. By default `127.0.0.1`, so only the server itself can reach it; `0.0.0.0` opens it to the network. |
 | `--lang zh-CN` | Simplified Chinese for the installer's output and NocoCRM's default language. English by default. |
 | `--version <version>` | Run this release instead of the latest, such as `1.0.0-beta.103`. |

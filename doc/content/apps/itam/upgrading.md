@@ -9,6 +9,10 @@ Once you customise NocoITAM, your code and the official NocoITAM repository (ups
 
 Every NocoITAM version is tagged in the repository as `v1.0.0-beta.N`; see the [tags page on GitHub](https://github.com/nocobase/NocoITAM/tags). Merge the version of a tag rather than an arbitrary commit on the `main` branch.
 
+**Upgrade a Docker installation**
+
+If you installed NocoITAM with Docker and have not changed its code, see [Upgrade](docker.md#upgrade) on Deploy with Docker.
+
 **Upgrade the NocoBase foundation**
 
 Each NocoITAM version is built on a NocoBase application template version, recorded in `nocobase.defaultTemplateVersion` in `package.json`. It is separate from NocoITAM's own version number. Merging a new upstream version upgrades the foundation along with it, and that is the recommended way.

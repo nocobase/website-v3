@@ -3,7 +3,7 @@ title: Development overview
 description: NocoITAM's source layout, how to develop it, common commands and the API document, and what it gets from the NocoBase 3 foundation.
 ---
 
-NocoITAM is a complete NocoBase 3 application: it was generated from the NocoBase application template and has its own data model, services, APIs and pages on top of the foundation. All of its source is in the [GitHub repository](https://github.com/nocobase/NocoITAM), and you can change it directly to add fields, pages, reports or agent capabilities for your own business. To get the code and start it locally, see [Get started](get-started.md#get-the-code-and-start-it).
+NocoITAM is a complete NocoBase 3 application: it was generated from the NocoBase application template and has its own data model, services, APIs and pages on top of the foundation. All of its source is in the [GitHub repository](https://github.com/nocobase/NocoITAM), and you can change it directly to add fields, pages, reports or agent capabilities for your own business. To get the code and start it locally, see [Get started](get-started.md#run-from-the-source-code).
 
 **Foundation capabilities NocoITAM uses**
 

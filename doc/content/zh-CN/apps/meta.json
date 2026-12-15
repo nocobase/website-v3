@@ -167,6 +167,14 @@
         {
           "type": "page",
           "path": "itam/get-started"
+        },
+        {
+          "type": "page",
+          "path": "itam/docker"
+        },
+        {
+          "type": "page",
+          "path": "itam/deploy-from-source"
         }
       ]
     },

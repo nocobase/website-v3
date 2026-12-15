@@ -41,7 +41,7 @@ Only tickets entered by staff that have no approvals can be deleted, and by defa
 
 ## Why don't help center links in replies open?
 
-The links use the [public address](get-started.md#deploy-to-a-server) `app.publicOrigin`. A system for real use must set it to an address customers can reach.
+The links use the [public address](deploy-from-source.md#configure-before-going-live) `app.publicOrigin`. A system for real use must set it to an address customers can reach.
 
 ## Why did saved model keys or channel connections suddenly stop working?
 

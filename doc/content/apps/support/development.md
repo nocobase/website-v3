@@ -3,7 +3,7 @@ title: "Development overview"
 description: "NocoSupport's source structure, how to develop it, common commands and the API document, and the capabilities it gets from the NocoBase 3 platform."
 ---
 
-NocoSupport is a complete NocoBase 3 application: it was generated from the NocoBase application template, and on top of the platform it has its own data model, services, API and pages. All of its source code is in the [GitHub repository](https://github.com/nocobase/NocoSupport), and you can change it directly to add fields, pages, channels or Agent capabilities for your own business. To get the code and start it locally, see [Get started](get-started.md#get-the-code-and-start-it).
+NocoSupport is a complete NocoBase 3 application: it was generated from the NocoBase application template, and on top of the platform it has its own data model, services, API and pages. All of its source code is in the [GitHub repository](https://github.com/nocobase/NocoSupport), and you can change it directly to add fields, pages, channels or Agent capabilities for your own business. To get the code and start it locally, see [Get started](get-started.md#run-from-the-source-code).
 
 **Platform capabilities NocoSupport uses**
 

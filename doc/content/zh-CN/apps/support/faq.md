@@ -41,7 +41,7 @@ description: 关于 NocoSupport 的 AI、渠道、客户账号、数据和配置
 
 ## 回复里的帮助中心链接打不开？
 
-链接使用的是[访问地址](get-started.md#部署到服务器) `app.publicOrigin`。正式使用的系统要把它设置成客户能访问的地址。
+链接使用的是[访问地址](deploy-from-source.md#上线前的配置) `app.publicOrigin`。正式使用的系统要把它设置成客户能访问的地址。
 
 ## 保存的模型密钥或渠道连接突然失效了？
 

@@ -3,7 +3,7 @@ title: 二次開発の概要
 description: NocoSupport のソースコードの構成、開発の進め方、よく使うコマンド、API ドキュメント、そして NocoBase 3 の基盤から得ている機能を説明します。
 ---
 
-NocoSupport は完全な NocoBase 3 アプリケーションです。NocoBase のアプリケーションテンプレートから生成され、基盤の上に独自のデータモデル、サービス、API、ページを持っています。ソースコードはすべて [GitHub リポジトリ](https://github.com/nocobase/NocoSupport) にあり、直接変更して、自社の業務に合わせてフィールド、ページ、チャネル、Agent の機能を追加できます。コードを取得してローカルで起動する方法は、[はじめる](get-started.md#コードを取得して起動する) を参照してください。
+NocoSupport は完全な NocoBase 3 アプリケーションです。NocoBase のアプリケーションテンプレートから生成され、基盤の上に独自のデータモデル、サービス、API、ページを持っています。ソースコードはすべて [GitHub リポジトリ](https://github.com/nocobase/NocoSupport) にあり、直接変更して、自社の業務に合わせてフィールド、ページ、チャネル、Agent の機能を追加できます。コードを取得してローカルで起動する方法は、[はじめる](get-started.md#ソースコードから動かす) を参照してください。
 
 **NocoSupport が使う基盤の機能**
 

@@ -5,6 +5,10 @@ description: "After customizing NocoSupport, how to merge in its new versions an
 
 Once you have customized NocoSupport, your code and the official NocoSupport repository (upstream below) move forward separately. This page explains how to merge in upstream's new versions while keeping your own changes. To deploy a new build only, see [Deployment](../../core/deployment/choose-a-deployment-method.md).
 
+**Upgrade a Docker installation**
+
+If you installed NocoSupport with Docker and have not changed its code, see [Upgrade](docker.md#upgrade) on Deploy with Docker.
+
 **Versions and tags**
 
 Every NocoSupport version is tagged in the repository in the form `v1.0.0-beta.N`; you can see them on the [GitHub tags page](https://github.com/nocobase/NocoSupport/tags). We recommend merging the version of a tag rather than an arbitrary commit on the `main` branch.

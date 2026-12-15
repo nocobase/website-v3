@@ -71,7 +71,34 @@ The platform settings in **System settings** include:
 | Basic information | Platform brand, support contact and platform time zone |
 | Login and security | Sign-in methods and security policies for platform accounts |
 | Notifications | Notification channels, rules, templates and delivery records, including the operations alert templates |
+| [Database services](#add-and-manage-database-services) | Manage PostgreSQL and MySQL connections for creating tenant databases or schemas and restricted logins during provisioning |
 | Backup | Daily backups of the platform's own data; see [Backup and recovery](backups.md#platform-backups) |
 | AI and models | The models the platform assistant uses, and their usage |
 | API keys | Keys the tenant application's CI uses to push version packages; see [Publish tenant application versions](publish-versions.md#push-from-ci) |
 | License | The platform's commercial license |
+
+### Add and manage database services
+
+With the database services plugin enabled, **Database services** appears immediately before **Backup** in **System settings**. Opening the tab requires **Platform settings → View**. Administrators also need **Change settings** to manage services.
+
+1. Click **Add database service**, enter a unique name and select PostgreSQL or MySQL.
+2. Enter the host, port, management account and password. Select **Use SSL** if needed. The platform stores the password encrypted. Neither the interface nor the API returns it in plain text. When editing a service, leave the password blank to keep it if the connection details and account are unchanged.
+3. MySQL allocates one database per tenant. For PostgreSQL, check the **Maintenance database** (usually `postgres`) and choose the default allocation. For **Per schema**, enter the name of an existing, dedicated **Shared database**. The management account needs owner privileges on that database.
+4. Click **Save**. Once the service shows **Available**, you can [create a database from the service](create-tenants.md#create-from-a-database-service) when provisioning a tenant.
+
+For **Per schema**, ask your database administrator (DBA) to prepare an empty PostgreSQL database exclusively for tenant schemas. When creating the first schema in an empty database, the platform revokes `PUBLIC` privileges on the database and the `public` schema.
+
+Click **Edit** in the list to update a service. To stop offering it to new tenants, choose **Disable** from the row’s **More actions** menu. Existing tenants keep running. You cannot delete the service or change its connection target while a tenant uses it, including a tenant you can still restore from the recycle bin. Deleting a service removes only its configuration from the platform.
+
+### Check the connection and privileges
+
+Saving runs a check automatically. You can also click **Check connection and privileges** in the form. The platform signs in with the management account and checks its privileges to create databases and logins.
+
+| Database | Privileges checked |
+| --- | --- |
+| PostgreSQL | `CREATEDB` and `CREATEROLE`, plus owner privileges on the shared database if configured |
+| MySQL | Global `CREATE`, `CREATE USER` and `GRANT OPTION` |
+
+You can save a service that fails the check. It remains unavailable in the wizard. Use the reason in the list to correct the connection details, credentials or privileges, then click **Check again**. If the service is disabled, click **Enable** first. You can review service changes and checks in **Logs**.
+
+You do not select a deployment node when configuring a service. The check runs from the platform. Verify separately that the tenant application can reach the database from its deployment node.

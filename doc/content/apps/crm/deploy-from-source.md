@@ -29,6 +29,6 @@ NocoCRM stores its data in SQLite by default and also runs on PostgreSQL and MyS
    pnpm nocobase config init --dialect postgres   # or mysql
    ```
 
-   NocoCRM installs the PostgreSQL and MySQL drivers for development and tests only, so a build carries SQLite alone; this command also moves the selected driver into the dependencies a build carries. If `config.yml` already exists, `--force` replaces it, together with its encryption keys, so do this before you store any keys.
+   A build carries the SQLite and PostgreSQL drivers; the MySQL driver is installed for development and tests only, and `--dialect mysql` also moves it into the dependencies a build carries. If `config.yml` already exists, `--force` replaces it, together with its encryption keys, so do this before you store any keys.
 3. Fill in the connection in `config.yml` as in [Create an app with a different database](../../core/developing-apps/database-configuration.md#postgresql), then check it with `pnpm nocobase config check`. On a server, the environment variables `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` override `config.yml`.
 4. Start NocoCRM, or build and deploy it. The first start creates the tables.

@@ -38,9 +38,8 @@ metaDescription: 了解 NocoBase 3 应用 CLI（如 nocobase-app）与 pnpm noco
 
 ![点击右上角头像打开账号菜单，选择 Use NocoBase in agent 进入专属应用 CLI 安装与接入向导](/assets/manual/agent/app-cli-menu.png)
 
-:::tip 开发环境提示
-执行 `pnpm build` 时，应用会自动将通用版 CLI（含内置 Skill）打包到 `dist/runners/` 目录供在线分发（如需跳过可设置 `NOCOBASE_SKIP_CLI_BUILD=1`）。在本地 `pnpm dev` 首次尚未打包时，管理员打开该弹窗会直接看到可复制的 `pnpm nocobase cli build --universal` 与 `pnpm nocobase cli link` 命令。
-:::
+> [!TIP] 开发环境提示
+> 执行 `pnpm build` 时，应用会自动将通用版 CLI（含内置 Skill）打包到 `dist/runners/` 目录供在线分发（如需跳过可设置 `NOCOBASE_SKIP_CLI_BUILD=1`）。在本地 `pnpm dev` 首次尚未打包时，管理员打开该弹窗会直接看到可复制的 `pnpm nocobase cli build --universal` 与 `pnpm nocobase cli link` 命令。
 
 ### 3. 发给外部 Agent 一键安装与登录（推荐）
 
@@ -193,6 +192,7 @@ nocobase-app support-tickets get TK-2026-0001 --json
 
 ## 下一步
 
+- 解剖客户支持工单，看清 Agent 只写业务逻辑、其余全部复用底座的分工全景：[让 Agent 复用底座能力](built-in-capabilities.md)
 - 了解如何在应用内与在线 Agent 协同处理日常业务：[在线 Agent](online-agent.md)
 - 回到源码层继续扩展业务表、页面与接口：[用本地 Agent 搭建应用](local-agent.md)
 - 配置角色动作与行级数据范围：[角色与权限](../foundation/roles-and-permissions.md)

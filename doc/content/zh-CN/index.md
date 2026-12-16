@@ -7,15 +7,15 @@ description: NocoBase 是企业用 AI 开发和运行业务系统的开源平台
 
 <section class="doc-home-card">
 
-## [开始](getting-started/what-is-nocobase.md)
+## [指南](manual/index.md)
 
-了解 NocoBase，找到适合你的使用方式。
+了解产品界面、核心功能、系统配置与 Agent 使用方法。
 
 </section>
 
 <section class="doc-home-card">
 
-## [Core](core/index.md)
+## [开发](core/index.md)
 
 让 Agent 专心写业务，底座已经就绪。提供 30 多项基础能力与统一规范，可独立起步、独立运行。
 
@@ -31,7 +31,7 @@ Agent 自主推进，团队掌控全局。
 
 <section class="doc-home-card">
 
-## [教程](guides/build-reliable-enterprise-apps.md)
+## [实战](guides/build-reliable-enterprise-apps.md)
 
 跟随实践指南，构建自己的应用。
 

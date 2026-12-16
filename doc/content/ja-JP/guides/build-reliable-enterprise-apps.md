@@ -56,8 +56,8 @@ Core だけでも、完全なアプリを開発してリリースできます。
 ### はじめに
 
 1. [NocoBase 3 で信頼できるエンタープライズアプリを構築する](build-reliable-enterprise-apps.md)：このページ。
-2. [開発環境を準備する](prepare-environment.md)：Node.js、pnpm、Git をインストールします。
-3. [エージェントとモデルを選ぶ](choose-agent-and-model.md)：コーディングツールとモデルを選びます。
+2. [開発環境を準備する](../manual/start/prepare-environment.md)：Node.js、pnpm、Git をインストールします。
+3. [エージェントとモデルを選ぶ](../manual/start/prepare-environment.md#コーディングツールを選ぶ)：コーディングツールとモデルを選びます。
 
 ### パート 1：Core でアプリを構築する
 
@@ -83,5 +83,5 @@ Core だけでも、完全なアプリを開発してリリースできます。
 
 ### 付録
 
-- [よく使うプロンプト](prompts.md)：チュートリアルで使ったプロンプトをまとめたもの。
-- [NocoBase Core をアップグレードする](upgrade-core.md)：アップグレード用のスキルで Core を最新バージョンにアップグレードします。
+- [よく使うプロンプト](../manual/agent/prompts.md)：チュートリアルで使ったプロンプトをまとめたもの。
+- [NocoBase Core をアップグレードする](../core/developing-apps/upgrade-nocobase-core.md)：アップグレード用のスキルで Core を最新バージョンにアップグレードします。

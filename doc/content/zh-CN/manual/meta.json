@@ -1,0 +1,155 @@
+{
+  "pages": [
+    {
+      "type": "page",
+      "path": "index",
+      "title": "NocoBase 3 是什么"
+    },
+    {
+      "type": "group",
+      "title": "快速开始",
+      "pages": [
+        {
+          "type": "page",
+          "path": "start/prepare-environment"
+        },
+        {
+          "type": "page",
+          "path": "start/create-and-start"
+        },
+        {
+          "type": "page",
+          "path": "start/app-interface"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "使用 Agent",
+      "pages": [
+        {
+          "type": "page",
+          "path": "agent/overview"
+        },
+        {
+          "type": "page",
+          "path": "agent/local-agent"
+        },
+        {
+          "type": "page",
+          "path": "agent/built-in-capabilities"
+        },
+        {
+          "type": "page",
+          "path": "agent/online-agent"
+        },
+        {
+          "type": "page",
+          "path": "agent/app-cli"
+        },
+        {
+          "type": "page",
+          "path": "agent/prompts"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "应用底座",
+      "pages": [
+        {
+          "type": "page",
+          "path": "foundation/users"
+        },
+        {
+          "type": "page",
+          "path": "foundation/roles-and-permissions"
+        },
+        {
+          "type": "page",
+          "path": "foundation/authentication"
+        },
+        {
+          "type": "page",
+          "path": "foundation/api-keys"
+        },
+        {
+          "type": "page",
+          "path": "foundation/schedules"
+        },
+        {
+          "type": "page",
+          "path": "foundation/notifications"
+        },
+        {
+          "type": "page",
+          "path": "foundation/mail"
+        },
+        {
+          "type": "page",
+          "path": "foundation/agents"
+        },
+        {
+          "type": "page",
+          "path": "foundation/knowledge"
+        },
+        {
+          "type": "page",
+          "path": "foundation/file-storage"
+        },
+        {
+          "type": "page",
+          "path": "foundation/database"
+        },
+        {
+          "type": "page",
+          "path": "foundation/audit-logs"
+        },
+        {
+          "type": "page",
+          "path": "foundation/plugins"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "部署运维",
+      "pages": [
+        {
+          "type": "page",
+          "path": "operations/configuration"
+        },
+        {
+          "type": "page",
+          "path": "operations/deployment"
+        },
+        {
+          "type": "page",
+          "path": "operations/upgrade"
+        },
+        {
+          "type": "page",
+          "path": "operations/cluster"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "平台能力",
+      "pages": [
+        {
+          "type": "page",
+          "path": "platform/multi-portal"
+        },
+        {
+          "type": "page",
+          "path": "platform/multi-app"
+        },
+        {
+          "type": "page",
+          "path": "platform/multi-tenant"
+        }
+      ]
+    }
+  ]
+}

@@ -8,9 +8,10 @@ metaDescription: "Explore the documentation map and choose a reading route for a
 | Section | Contents | When to use it |
 | --- | --- | --- |
 | [Getting started](what-is-nocobase.md) | Product overview, best way to get started, your first app with Core, install and use Studio, learning path | Your first time with NocoBase 3 |
+| [User Guide](../manual/index.md) | Environment setup, app interface, working with Agents, access & permissions, configuration, commercial capabilities, optional plugins | Learn how to use and administer an application |
 | [Core manual](../core/index.md) | Core overview, developing apps, built-in capabilities & plugins, developing plugins, framework, multi-app architecture, deployment & operations, reference | Look up the feature you are building or maintaining |
 | [Studio manual](../studio/index.md) | Setup, member access, issues, project management, agent management, quality management, releases, administration, reference | Look up workflows and actions as you work |
-| [Complete project tutorial](../guides/build-reliable-enterprise-apps.md) | Environment & agent setup, building an app with Core, team collaboration in Studio, best practices, appendix | Follow a full project step by step |
+| [Playbook](../guides/build-reliable-enterprise-apps.md) | Building an app with Core, team collaboration in Studio, best practices | Follow a full project step by step |
 | [FAQ](../faq/index.md) | How NocoBase compares to vibe coding and low-code, NocoBase 2 vs. 3, tech stack, integration, deployment & maintenance | Evaluate options or check common questions |
 
 ## Complete your first walkthrough

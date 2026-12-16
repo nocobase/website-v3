@@ -26,7 +26,7 @@ NocoBase 3 是面向 AI 时代的企业业务系统开源平台：**人提需求
 
 | 层次 | 解决什么问题 | 典型使用方式 |
 | --- | --- | --- |
-| **[用本地 Agent 搭建应用](agent/local-agent.md)** | 在源码目录开发和迭代业务功能 | 搭配 Claude Code、Codex、Cursor、Antigravity CLI 等工具建表、建页、建接口、[接入底座能力](agent/built-in-capabilities.md)并跑测试 |
+| **[用本地 Agent 搭建应用](agent/local-agent.md)** | 在源码目录开发和迭代业务功能 | 搭配 Codex、Claude Code、Antigravity、DeepSeek Harness、OpenCode 等工具建表、建页、建接口、[接入底座能力](agent/built-in-capabilities.md)并跑测试 |
 | **[在线 Agent](agent/online-agent.md)** | 在运行中的应用里协助业务成员处理日常事务 | 在对话面板或业务详情页通过 Chat Agent / Coding Agent 查数、起草表单草稿、排查问题、按团队 Skill 回复客户 |
 | **[应用 CLI](agent/app-cli.md)** | 让终端、CI 与外部编码 Agent 按权限操作运行中的应用 | 从账号菜单一键接入专属 CLI 与内置 Skill，按当前用户或受限 API 密钥调用动态暴露的业务命令 |
 

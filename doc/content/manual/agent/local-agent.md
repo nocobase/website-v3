@@ -3,7 +3,7 @@ title: Build apps with a local Agent
 metaDescription: Understand how a local Coding Agent works with the NocoBase 3 interface, and learn how to request features and verify tables, pages, permissions, and built-in capabilities in the UI.
 ---
 
-Use a local Coding Agent (such as Claude Code, Codex, or Cursor) inside your application repository to build tables, pages, APIs, and plugin integrations. For how local Agents compare with online Agents and the business CLI, see [Overview](overview.md).
+Use a local Coding Agent (such as Codex, Claude Code, Antigravity, DeepSeek Harness, or OpenCode) inside your application repository to build tables, pages, APIs, and plugin integrations. For how local Agents compare with online Agents and the business CLI, see [Overview](overview.md).
 
 ## Raise requests, confirm plans, and iterate
 

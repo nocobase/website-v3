@@ -3,7 +3,7 @@ title: 用本地 Agent 搭建应用
 metaDescription: 了解本地 Coding Agent 与应用界面的分工，掌握用自然语言提需求并在数据库浏览、主菜单与角色权限中验收和治理搭建结果的方法。
 ---
 
-本地 Coding Agent（如 Claude Code、Codex、Cursor）用于在应用源码目录中建表、建页、建接口与复用内置能力；三层 Agent 的整体分工与权限边界见[概述](overview.md)。
+本地 Coding Agent（如 Codex、Claude Code、Antigravity、DeepSeek Harness、OpenCode 等）用于在应用源码目录中建表、建页、建接口与复用内置能力；三层 Agent 的整体分工与权限边界见[概述](overview.md)。
 
 ## 提需求、确认方案与持续迭代
 

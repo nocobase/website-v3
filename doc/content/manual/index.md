@@ -26,7 +26,7 @@ Across building, daily operations, and external automation, people and agents co
 
 | Layer | What it solves | How you use it |
 | --- | --- | --- |
-| **[Build apps with a local agent](agent/local-agent.md)** | Develop and iterate on business features in the codebase | Use Claude Code, Codex, Cursor, or Antigravity CLI to create tables, pages, and APIs, [wire built-in capabilities](agent/built-in-capabilities.md), and run tests |
+| **[Build apps with a local agent](agent/local-agent.md)** | Develop and iterate on business features in the codebase | Use Codex, Claude Code, Antigravity, DeepSeek Harness, or OpenCode to create tables, pages, and APIs, [wire built-in capabilities](agent/built-in-capabilities.md), and run tests |
 | **[Online Agent](agent/online-agent.md)** | Help team members with daily business work inside the running app | Work with Chat Agents and Coding Agents from the side panel or record pages to query data, draft forms, triage issues, and follow team Skills |
 | **[Application CLI](agent/app-cli.md)** | Let terminals, CI, and external agents act on the running app safely | Connect the branded CLI and bundled Skill from the account menu to invoke permission-filtered business commands as your user or a scoped API key |
 

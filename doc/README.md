@@ -6,7 +6,7 @@ The source of the NocoBase 3 docs site (`docs.nocobase.com`): an Astro static si
 doc/
 ├── docs.config.ts   Site config: origin, languages (and their interface strings), sections, links, analytics
 ├── content/         The pages, one Markdown file per page; menus in meta.json files
-│   ├── index.md, getting-started/, core/, studio/, apps/, guides/, faq/   English, mirroring the URLs (served at the site root)
+│   ├── index.md, getting-started/, manual/, core/, studio/, apps/, guides/, faq/   English, mirroring the URLs (served at the site root)
 │   ├── zh-CN/       Simplified Chinese (served under /zh-CN/)
 │   └── ja-JP/       Japanese (served under /ja-JP/), with the same pages and menus
 ├── figures/         Figure fragments (HTML), referenced from content with ::figure name | caption; figures/en/ and figures/ja-JP/ hold localized versions
@@ -214,9 +214,11 @@ Rules, all checked by the build (the error names the file and the entry):
 - **A language**: add an entry to `languages` in `docs.config.ts` (with its `ui` strings and `website` URL) and a directory `content/<dir>/` with the same structure; its name must not clash with a content directory (`core`, `studio`, ...) or the v2 redirect prefixes. If it has its own figures, put them in `figures/<code>/`. Add `@nocobase/site-shared`'s `inter.css` import in `src/layouts/Layout.astro` for languages that need Inter (Russian).
 - **A section**: add it to `sections` with a `dir`, create `content/<dir>/meta.json` (and the same for every other language) and the section's pages. Sections are tabs in the header, so keep their number small. Check that `dir` is not one of the v2 prefixes.
 
-## Tutorials
+## User Guide and Playbook
 
-The Tutorials tab (`guides/`, served at `/guides/`, `/zh-CN/guides/` and `/ja-JP/guides/`) holds end-to-end walkthroughs that span Core and Studio. The directory is named `guides` because `tutorials` is one of the v2 redirect prefixes. It is a series of 18 short tutorials in five menu groups (Getting started, Part 1: build an app with Core, Part 2: use Studio in a team, Best practices, Appendix), built around a slim IT asset management app whose code lives in `apps/itam-lite` of [nocobase/docs-examples-v3](https://github.com/nocobase/docs-examples-v3). Its home is `guides/build-reliable-enterprise-apps`. The pages use `metaDescription` rather than a visible `description`. The English versions are translated from the Chinese ones.
+The User Guide tab (`manual/`, served at `/manual/`, `/zh-CN/manual/` and `/ja-JP/manual/`) leads the header navigation (with `getting-started` hidden via `showInNav: false` while retaining its existing pages and URLs, and the `core/` tab titled Develop / 开发 / 開発). It uses `manual` to avoid v2 redirect prefixes (`guide`, `handbook`). Its sidebar opens at `manual/index` ("What is NocoBase 3") and groups the product manual into five sections: Quick Start, Using Agents, Application Foundation, Deployment & Operations, and Platform Capabilities. Environment setup and agent/model selection are merged into `manual/start/prepare-environment`, and common prompts moved to `manual/agent/prompts`; unwritten chapters use `status: placeholder` across all three languages.
+
+The Playbook tab (`guides/`, formerly Tutorials, served at `/guides/`, `/zh-CN/guides/` and `/ja-JP/guides/`) holds end-to-end walkthroughs that span Core and Studio. The directory stays `guides` because `tutorials` is one of the v2 redirect prefixes and to preserve existing URLs. It now focuses on the 14 walkthrough and best-practice pages (overview, Part 1: build an app with Core, Part 2: use Studio in a team, Best practices), built around a slim IT asset management app whose code lives in `apps/itam-lite` of [nocobase/docs-examples-v3](https://github.com/nocobase/docs-examples-v3). Its home is `guides/build-reliable-enterprise-apps`. The former `guides/upgrade-core` page redirects to `core/developing-apps/upgrade-nocobase-core`, and the three moved utility guides redirect to `manual/` in `astro.config.ts`. The pages use `metaDescription` rather than a visible `description`. The English versions are translated from the Chinese ones.
 
 ## Core content
 

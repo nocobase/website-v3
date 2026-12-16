@@ -7,15 +7,15 @@ description: NocoBase は、企業が AI で業務システムを開発・運用
 
 <section class="doc-home-card">
 
-## [はじめに](getting-started/what-is-nocobase.md)
+## [ガイド](manual/index.md)
 
-NocoBase を知り、自分に合った使い方を見つけます。
+アプリ画面の構成、組み込み機能、システム設定、エージェントの使い方を解説します。
 
 </section>
 
 <section class="doc-home-card">
 
-## [Core](core/index.md)
+## [開発](core/index.md)
 
 エージェントは業務開発に専念、基盤はもう整っています。30 以上の共通機能と統一された規約を備え、単体で始めて独立して稼働できます。
 
@@ -31,7 +31,7 @@ NocoBase を知り、自分に合った使い方を見つけます。
 
 <section class="doc-home-card">
 
-## [チュートリアル](guides/build-reliable-enterprise-apps.md)
+## [実践ガイド](guides/build-reliable-enterprise-apps.md)
 
 実践ガイドに沿って、自分のアプリを構築します。
 

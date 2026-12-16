@@ -56,8 +56,8 @@ The tutorial's code is in [nocobase/docs-examples-v3](https://github.com/nocobas
 ### Getting started
 
 1. [Build reliable enterprise apps with NocoBase 3](build-reliable-enterprise-apps.md): this page.
-2. [Prepare your development environment](prepare-environment.md): install Node.js, pnpm and Git.
-3. [Choose an agent and a model](choose-agent-and-model.md): pick a coding tool and a model.
+2. [Prepare your development environment](../manual/start/prepare-environment.md): install Node.js, pnpm and Git.
+3. [Choose an agent and a model](../manual/start/prepare-environment.md#choose-a-coding-tool): pick a coding tool and a model.
 
 ### Part 1: Build an app with Core
 
@@ -83,5 +83,5 @@ The tutorial's code is in [nocobase/docs-examples-v3](https://github.com/nocobas
 
 ### Appendix
 
-- [Common prompts](prompts.md): the prompts used in the tutorial, in one place.
-- [Upgrade NocoBase Core](upgrade-core.md): upgrade Core to the latest version with the upgrade skill.
+- [Common prompts](../manual/agent/prompts.md): the prompts used in the tutorial, in one place.
+- [Upgrade NocoBase Core](../core/developing-apps/upgrade-nocobase-core.md): upgrade Core to the latest version with the upgrade skill.

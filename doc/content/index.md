@@ -7,15 +7,15 @@ description: NocoBase is the open-source platform for enterprises to build and r
 
 <section class="doc-home-card">
 
-## [Getting started](getting-started/what-is-nocobase.md)
+## [User Guide](manual/index.md)
 
-Get to know NocoBase and find your starting point.
+Learn the application interface, built-in features, configuration, and how to work with Agents.
 
 </section>
 
 <section class="doc-home-card">
 
-## [Core](core/index.md)
+## [Develop](core/index.md)
 
 Let agents focus on your business logic. The foundation is ready. Start on your own with 30+ building blocks and consistent development standards, and run systems independently.
 
@@ -31,7 +31,7 @@ Agents keep the work moving. Your team stays in control.
 
 <section class="doc-home-card">
 
-## [Tutorials](guides/build-reliable-enterprise-apps.md)
+## [Playbook](guides/build-reliable-enterprise-apps.md)
 
 Follow practical guides to build your application.
 

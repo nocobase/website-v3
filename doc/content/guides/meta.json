@@ -1,22 +1,8 @@
 {
   "pages": [
     {
-      "type": "group",
-      "title": "Getting started",
-      "pages": [
-        {
-          "type": "page",
-          "path": "build-reliable-enterprise-apps"
-        },
-        {
-          "type": "page",
-          "path": "prepare-environment"
-        },
-        {
-          "type": "page",
-          "path": "choose-agent-and-model"
-        }
-      ]
+      "type": "page",
+      "path": "build-reliable-enterprise-apps"
     },
     {
       "type": "group",
@@ -85,20 +71,6 @@
         {
           "type": "page",
           "path": "best-practices"
-        }
-      ]
-    },
-    {
-      "type": "group",
-      "title": "Appendix",
-      "pages": [
-        {
-          "type": "page",
-          "path": "prompts"
-        },
-        {
-          "type": "page",
-          "path": "upgrade-core"
         }
       ]
     }

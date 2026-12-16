@@ -44,6 +44,6 @@ You do not need it when:
 | --- | --- |
 | New to the Approvals plugin | [Quick start](quickstart.md): register the plugin, generate a leave approval and take one request from submission to approval. |
 | Flow designer | [Create and adjust flows with an Agent](design-with-agent.md), [Adjust flows in the designer](designer.md), [Approval actions and extensions](actions-and-extensions.md). |
-| Application developer or release owner | [Versions, publishing and delivery](versions.md), [Approval actions and extensions](actions-and-extensions.md), [Reference](reference.md). |
-| Applicant, handler or CC recipient | [Start and handle approvals](participate.md). |
-| Approval administrator or operator | [Manage approval requests](manage.md), [Versions, publishing and delivery](versions.md), [Reference](reference.md). |
+| Application developer or release owner | [Versions, publishing and delivery](versions.md), [Approval actions and extensions](actions-and-extensions.md), [Custom form pages](form-pages.md), [Reference](reference.md). |
+| Applicant, handler or CC recipient | [Start and handle approvals](participate.md), [FAQ](faq.md). |
+| Approval administrator or operator | [Manage approval requests](manage.md), [Deployment and operations](operations.md), [Versions, publishing and delivery](versions.md), [FAQ](faq.md). |

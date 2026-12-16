@@ -5,6 +5,8 @@ description: Adjust basic information, approval request fields, nodes, handlers,
 
 The designer is on the Flows tab of **System settings › Approvals**: click an approval to open it, or click **New approval**, enter a name, a link name (the approval's key) and a category, and the designer opens. You can edit in the designer on a computer and view it on a phone.
 
+The designer's tabs are **Basic information**, **Form fields**, **Flow design** and **Notifications**; with View all approvals, an **Approvals** tab also lists every request of this approval. The designer's address includes the version number, such as `/settings/approvals/flows/leave/2/flow`, so you can share a link that opens the same version.
+
 The designer always edits the version named in its address, and the header switches between versions. A frozen version is read-only; click **Copy as new version** first, see [Versions, publishing and delivery](versions.md#concepts). Changes are saved to the selected version automatically and do not affect new approval requests until that version is enabled.
 
 ## Basic information
@@ -16,14 +18,14 @@ The designer always edits the version named in its address, and the header switc
 
 ## Approval request fields
 
-The approval request fields are maintained on the designer's fields tab, starting from one of two points:
+The approval request fields are maintained on the designer's **Form fields** tab, starting from one of two points:
 
 - **An empty model**: start blank, click **Add field**, choose a field type and fill in its name, help text, placeholder, unit and options. These texts can differ per language.
 - **Fields copied from a business collection**: click **Import fields from a business table** and follow the three steps to choose the collection, choose the fields and finish. Only field definitions are copied. Approval requests are still stored in the approval's own tables, and you can add, change or remove fields freely after the import.
 
-A business collection is available only when a developer has registered it on the application server (the approval's own tables and system collections such as users and files are excluded), and the person importing has read data permission on it, for all records or with a record scope. Grant that read permission in the application's data permissions; approval management cannot grant it.
+A business collection is available only when a developer has registered it on the application server (the approval's own tables and system collections such as users and files are excluded), and the person importing has read data permission on it, for all records or with a record scope. Grant that read permission in the application's data permissions; approval management cannot grant it. When a collection is missing from the list, check these two conditions, or ask a developer to register it.
 
-Use a subtable field for detail rows: each row can be entered as new data, or selected from existing business records with a snapshot of the chosen columns. People and attachment fields can hold one value or several. The start form preview on the fields tab is the same component as the start node's Interface, so you can try filling it in.
+Use a subtable field for detail rows: each row can be entered as new data, or selected from existing business records with a snapshot of the chosen columns. People and attachment fields can hold one value or several. The start form preview on the Form fields tab is the same component as the start node's Interface, so you can try filling it in.
 
 ## Nodes
 
@@ -47,6 +49,8 @@ Approval and handling nodes are handled by a role or by named people:
 - **By role**: when a request reaches the node, whoever holds the role at that moment handles it. A role with no members is marked, and the "no handler found" rule applies when the request arrives.
 - **Named people**: choose people in the node settings, and reorder them for sequential approval. Named people are saved in this environment's people configuration and are not exported with the approval package, so test and production environments each choose their own.
 
+The applicant's direct manager needs an organization structure to provide manager relationships. When the application has none, the designer does not offer this option, and an approval package that assigns the manager reports `MANAGER_UNAVAILABLE` in checks; use a role (such as Department manager) instead, or have a developer add an organization structure to the application.
+
 Changing the handling method or role needs design permission; changing named people needs configure permission. The **Node list** view shows each node's handling method and handlers, and can filter the nodes that still lack people so you can fill them one by one.
 
 ## Field permissions
@@ -59,6 +63,12 @@ New fields are editable at start and resubmission and read-only at other steps b
 
 The **Notifications** tab configures the notifications for the whole approval: the channels for each event, and its title and body. Approval, handling and CC nodes can override them in their own settings. Anything left unset uses the application defaults under **System settings › Notifications › Notification kinds**. While editing a text, use the variable picker to insert variables such as the request title, node name or comment, and preview the result with sample data. See [Reference](reference.md#notification-events) for the events.
 
+## Checks and simulation
+
+- When the header shows **N to resolve before enabling**, open it to go to each problem and fix it. For items marked as requiring the Agent, click **Fix with Agent**.
+- **Simulate** works out the path a request would take on the selected version, each step's handlers and the events it triggers, without saving anything. After changing branches or handlers, simulate a few typical inputs.
+- When the approval has tests, see the latest results under **More actions › Test results**, and click **Run tests** after a change.
+
 ## Code view
 
 The **Code** view of Flow design shows every file in the approval package: `approval.json`, `model.json`, `flow.json`, `permissions.json`, the people configuration, `steps/`, `hooks/`, `lib/`, `locales/` and others, marking the files that differ from the enabled version.
@@ -66,7 +76,7 @@ The **Code** view of Flow design shows every file in the approval package: `appr
 - The source is read-only, with search, folding, inline diffs and problem locations.
 - With `flow.json` open, the settings panel of the node under the cursor appears beside it and can be edited directly.
 - The people configuration file is read-only and shows the named people of each step in this environment.
-- For a step that still uses the generated interface, click **✦ Hand over to the Agent** to have an Agent write a custom page.
+- For a step that still uses the generated interface, click **Customize the interface with the Agent** to have an Agent write a [custom form page](form-pages.md).
 
 ## What the designer covers and what goes to an Agent
 
@@ -75,7 +85,7 @@ The **Code** view of Flow design shows every file in the approval package: `appr
 | Change the name, icon, category, start description, title and summary | Create a whole approval from a request, or make large changes to it |
 | Add, change and remove fields; import fields from a business collection | Complex conditions that combine fields or use an earlier node's outcome (the designer shows the expression read-only) |
 | Add and remove nodes; change approval modes and available actions | Hooks: validation, calculation, and reading or writing business collections when an approval starts, after a node is handled or when it ends |
-| Choose handlers and set field permissions | Custom form pages: grouped fields, columns, live hints |
+| Choose handlers and set field permissions | [Custom form pages](form-pages.md): grouped fields, columns, live hints |
 | Set notification channels and texts | Fixing code problems (items the designer marks as requiring the Agent) |
 
 See [Create and adjust flows with an Agent](design-with-agent.md) for how to hand work to an Agent.

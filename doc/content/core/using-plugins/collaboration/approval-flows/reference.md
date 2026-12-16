@@ -66,24 +66,26 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 // Add `approvals: ReturnType<typeof approvals>` to the type of defaultAppConfigs and `approvals` to its sections.
 ```
 
+Without the registration, the approval plugin still reads and uses the section, but `config check` only says `approvals` is not a known section, `config set` writes without approval checks, and an empty `APPROVALS_*` variable is caught only at startup. Once registered, both commands also reject empty variables. Register it in every application that uses the approval plugin.
+
 An invalid value stops the application from starting; settings that have no effect (such as `import.activate` while imports are off) are reported at startup.
 
 ## Permissions
 
-Approval permissions are granted under **System settings › Roles & permissions**. Checking approval management on the System settings tab turns on View approvals and lists the other approval actions on the same row. The Todo center needs no permission; everyone who is signed in can open it.
+Approval permissions are granted under **System settings › Roles & permissions**: on the System settings tab, the Approval management row lists the actions of two businesses, Approval flows and Approvals. Check at least View approval flows or View all approvals for a role to open approval management. The Todo center needs no permission; everyone who is signed in can open it.
 
-| Business | Action | What it allows | For Agents |
+| Business | Name in the interface (action) | What it allows | For Agents |
 | --- | --- | --- | --- |
-| `approvalFlows.flows` (approvals) | `view` | Open approval management and the designer; view approvals, versions and settings | Granted by default |
-| | `create` | Create approvals | Granted by default |
-| | `design` | Change the fields, flow, permissions and interface of unfrozen versions, excluding code | Granted by default |
-| | `code` | Write custom pages and hook code; equivalent to system administrator access within the application | Granted by default |
-| | `configure` | Configure a version's named people in this environment, including where definitions are read-only | Granted by default |
-| | `publish` | Enable versions, enable or disable approvals, roll back, import | People only |
-| | `delete` | Delete an approval that has no approval requests | People only |
-| `approvalFlows.documents` (approval requests) | `view` | View every approval request and its details | — |
-| | `manage` | Transfer (administrator), assign, terminate, retry external sync | People only |
-| | `handover` | Hand over a person's tasks; also requires `view` | People only |
+| Approval flows (`approvalFlows.flows`) | View approval flows (`view`) | Open the Flows tab of approval management and the designer; view approvals, versions and settings | Granted by default |
+| | Create approval flows (`create`) | Create approvals | Granted by default |
+| | Design drafts (`design`) | Change the fields, flow, permissions and interface of unfrozen versions, excluding code | Granted by default |
+| | Write interface code (`code`) | Write custom form pages and hook code; equivalent to system administrator access within the application | Granted by default |
+| | Configure approval participants (`configure`) | Configure a version's named people in this environment, including where definitions are read-only | Granted by default |
+| | Enable or disable approval flow versions (`publish`) | Enable versions, enable or disable approvals, roll back, import | People only |
+| | Delete approval flows (`delete`) | Delete an approval that has no approval requests | People only |
+| Approvals (`approvalFlows.documents`) | View all approvals (`view`) | Open the Approvals tab of approval management; view every approval request and its details | — |
+| | Manage approvals (`manage`) | Transfer (administrator), assign, terminate, retry external sync | People only |
+| | Hand over tasks (`handover`) | Hand over a person's tasks; also requires View all approvals | People only |
 
 Design and enabling also require `view`, and `code` also requires `design`. When choosing people by role in the designer, the role list comes from the approval's own endpoint, so no extra View users permission is needed.
 
@@ -231,6 +233,8 @@ Set the application defaults per language in the approval group under **System s
 | `VERSION_FROZEN` | The version is frozen; copy it and change the copy |
 | `DRAFT_NOT_EDITABLE` | The environment does not allow online changes to definitions; deliver the change with Git |
 | `ENV_MISSING` | A step has no named people; fill them in before enabling |
+| `ENV_UNUSED` | A people file has people or scopes the flow no longer refers to; remove them at the file and field named |
+| `MANAGER_UNAVAILABLE` | A handler is the applicant's direct manager, but the application has no organization structure; use a role, or add an organization structure first |
 | `DRAFT_HAS_ERRORS` | The version has check errors and cannot be simulated or enabled |
 | `CODE_NOT_ALLOWED` | A page or hook was changed without the code permission |
 | `AGENT_NOT_ALLOWED` | Only a person can do this, or the application turned off Agent writes |

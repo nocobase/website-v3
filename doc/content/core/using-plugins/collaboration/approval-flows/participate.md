@@ -26,7 +26,9 @@ Above the list you can filter by approval and search by title or number. Click a
 
 When the approval allows drafts, you can click **Save draft** first, open the draft from Started by me later to continue, or click **Delete draft**. If the approval changed since you saved the draft, the page tells you which saved values will no longer be submitted; fill in what it asks for.
 
-If the network drops or the page stops responding while you submit, do not start a new request. Click **Check status** first. If it finds a request number, your submission went through. Only after confirming that nothing was submitted, click **Retry original submission**, so one matter never ends up as two requests. Saving a draft works the same way with **Retry original save**.
+If the network drops or the page stops responding while you submit, do not start a new request and do not close the page. Click **Check status** first. If it finds a request number, your submission went through, and changes you make on the page afterwards are not written to the submitted request. If nothing is found yet, check again; only after confirming that nothing was submitted, click **Retry original submission**, so one matter never ends up as two requests. Saving a draft works the same way with **Retry original save**. If you refreshed the page, restore the original content as prompted before checking; if you still cannot tell, ask an approval administrator instead of starting another request.
+
+When a step's custom form page fails to load, the page uses the generated form with a notice, and filling in and acting on the request still work.
 
 ## Following up
 
@@ -34,7 +36,7 @@ Open your request from Started by me:
 
 - **Withdraw**: ends the request; start a new one if needed. The approval's settings decide when you may withdraw: before the first node is handled, before the flow ends, or never. When the button is unavailable, hover over it to see why.
 - **Remind**: reminds the current handlers. You can remind once per hour per request. **Record reminder without notifying** means the reminder is recorded but no notification is sent.
-- **Resubmit after a return**: when the request comes back to you, its status is Returned and the return comment appears at the top. Change the fields you are allowed to change and click **Resubmit**, or click **Cancel request** to end it. A resubmitted request starts the flow again on the same version.
+- **Resubmit after a return**: when the request comes back to you, its status is Returned and the return comment appears at the top. Change the fields you are allowed to change and click **Resubmit**. The page shows only the fields this round lets you see and change; if you are also a handler, a copy recipient or can view all approvals, you also see what those allow. Or click **Cancel request** to end it. A resubmitted request starts the flow again on the same version.
 
 ## Handling
 
@@ -47,7 +49,7 @@ Open a request from Waiting for me. The bottom of the task card (the action bar 
 | Complete | For handling nodes: fill in the result and complete the step |
 | Return | Send the request back to the applicant or an earlier step; a comment is required |
 | Transfer | Someone you choose handles this step instead of you |
-| Add signer | Ask someone else to take part: either they handle it before it moves on, or they give their opinion and it comes back to you, depending on the approval's settings |
+| Add signer | Ask someone else to take part: either they handle it before it moves on, or they give their opinion and it comes back to you, depending on the approval's settings. Fill in the fields required at your step before adding a signer |
 | Comment | Leave a message without changing the flow; everyone who can see the request can read it |
 
 A comment written in the task card's comment box is sent with Approve, and it is prefilled in the dialogs for Reject, Return, Transfer and Add signer.

@@ -44,6 +44,6 @@ description: 了解审批插件的审批单据模型、设计与流转能力、�
 | --- | --- |
 | 第一次接触审批插件 | [快速开始](quickstart.md)：注册插件，生成一个请假审批，从发起走到通过。 |
 | 流程设计者 | [用 Agent 创建和调整流程](design-with-agent.md)、[在界面上调整流程](designer.md)、[审批操作与扩展](actions-and-extensions.md)。 |
-| 应用开发者与发布负责人 | [版本、发布与交付](versions.md)、[审批操作与扩展](actions-and-extensions.md)、[参考](reference.md)。 |
-| 申请人、处理人和抄送人 | [发起与处理审批](participate.md)。 |
-| 审批管理员与运维人员 | [审批单管理](manage.md)、[版本、发布与交付](versions.md)、[参考](reference.md)。 |
+| 应用开发者与发布负责人 | [版本、发布与交付](versions.md)、[审批操作与扩展](actions-and-extensions.md)、[自定义表单页](form-pages.md)、[参考](reference.md)。 |
+| 申请人、处理人和抄送人 | [发起与处理审批](participate.md)、[常见问题](faq.md)。 |
+| 审批管理员与运维人员 | [审批单管理](manage.md)、[部署与运维](operations.md)、[版本、发布与交付](versions.md)、[常见问题](faq.md)。 |

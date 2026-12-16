@@ -29,7 +29,7 @@ The designer can only display the following; hand them to an Agent:
 
 - Complex conditions: branch expressions that combine several fields or use the outcome of an earlier node.
 - Writes to other collections: reading or writing business collections when an approval starts, after a node is handled or when it ends, such as reserving budget once it is approved.
-- Custom form pages: a dedicated layout for a step, such as grouped fields or a live hint.
+- [Custom form pages](form-pages.md): a dedicated layout for a step, such as grouped fields or a live hint.
 
 ## Two ways to work
 
@@ -60,7 +60,7 @@ The online Agent calls the application's command-line interface as you, and its 
 | --- | --- |
 | Runtime | Each command may run for at most 10 seconds. The file system holds 7 MiB in total and only `/tmp` is writable. Binary files such as images cannot be uploaded or downloaded. |
 | What it cannot do | Activate a version, enable or disable an approval, import an approval package, delete an approval or a version, or act on approval requests. When one of these is needed, the Agent gives you a designer link for someone with permission. |
-| Versions in use | It cannot change the current version of an enabled approval directly. It asks whether to copy it as a new version, have you switch to another version, or have you disable the approval first, and copies nothing until you answer. |
+| Versions in use | It cannot change the current version of an enabled approval directly. Any Agent entry in the designer first asks you to choose: copy it as a new version, switch to another version, or disable the approval first; after you choose to copy, the Agent continues on the new version. Started elsewhere, the Agent asks you and copies nothing until you answer. Switching versions does not interrupt approvals in progress; while the approval is disabled, no new requests can be started. |
 | Frozen versions | A version freezes once a real approval request has been submitted on it; only a copy can be changed. |
 | Import-only mode | When the environment does not allow online changes to definitions (`approvals.editable: false`), the Agent can only copy a version and adjust the people on the copy. Definition changes go to the application developer for delivery with Git. |
 | Permissions | The Agent's permissions are the intersection of the permissions of the person who starts the conversation and the approval actions granted to that Agent. A new Agent may by default view, create, design, write code and configure a candidate version's people; enabling, deleting and managing approval requests stay with people. With `approvals.agent: false` the Agent can only view. |

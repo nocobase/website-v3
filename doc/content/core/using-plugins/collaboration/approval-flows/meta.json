@@ -32,11 +32,23 @@
     },
     {
       "type": "page",
+      "path": "operations"
+    },
+    {
+      "type": "page",
       "path": "actions-and-extensions"
     },
     {
       "type": "page",
+      "path": "form-pages"
+    },
+    {
+      "type": "page",
       "path": "reference"
+    },
+    {
+      "type": "page",
+      "path": "faq"
     }
   ]
 }

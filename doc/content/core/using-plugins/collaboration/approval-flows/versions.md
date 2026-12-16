@@ -13,6 +13,8 @@ Each approval can have several versions, and each version is a complete definiti
 | Current version | The version new approval requests use. Each approval always has exactly one. When an approval is created, V1 is its current version but the approval is disabled. |
 | Frozen | A version freezes when the first real approval request is submitted on it, after which neither its definition nor its people can change. Opening the form, checking, simulating and saving drafts do not freeze it. To change a frozen version, click **Copy as new version** first. |
 
+**More actions › Version history** in the designer lists every version. There you can compare a version with the current one, export the approval package, roll back to an earlier version, and see each Git delivery's result and the test results at enable review.
+
 ### Activating a version and opening submissions
 
 These are two separate switches:
@@ -83,6 +85,12 @@ Automatic selection never changes the approval's enable switch, and no delivery 
 
 The result of every delivery appears under **Version history › Git deliveries** in the designer: the source, the commit or ZIP file name, the version created, or the reason it was skipped (same as the current version, a matching candidate exists, delivery unchanged, or failed checks). Consecutive restarts with the same skip are recorded once. In the target environment, `approvals deliveries list <key> --json` shows the same history.
 
+After deployment, check a delivery in this order:
+
+1. Under **Version history › Git deliveries**, find the delivery by time, commit or ZIP file name, and confirm that it created a candidate or see why it was skipped. When there is no entry, a package is missing or the manifest does not match, read the application's startup log.
+2. Click **Compare with current V…** next to the candidate and review the online changes it would undo, the people and the data access.
+3. An administrator with publish permission clicks **Use this version** to enable it, then starts a new request to verify. Requests already started keep their version.
+
 Deleting a delivered candidate that was never enabled declines that delivery: restarting with the same package does not create it again. To get it back, an administrator with publish permission imports the approvals directory or ZIP explicitly, or a different definition is delivered.
 
 ## Changing approvals online
@@ -136,6 +144,13 @@ With `approvals.import.activate: manual`, deliveries in import-only mode also wa
 - The build includes every environment file. Set `APPROVALS_ENV_FILE` in every non-development environment, even without a matching file; otherwise a real account with the same username as a test user can receive tasks.
 - Keep real people out of Git. `env.json` holds only synthetic test accounts; the people of production are chosen in that environment's designer by someone with configure permission.
 - On import, usernames in the people file become user IDs in the target environment. `unknownUsers` in the import log lists usernames that were not found, and `missing` lists the steps without people. A version with missing people cannot be enabled until they are filled in the designer.
+
+Check the people environment by environment before deploying:
+
+1. Compare usernames with the user IDs in the target environment using `approvals people` and `approvals versions get <key> <version> --json`. Matching names prove nothing.
+2. Read the import log and go through every username skipped in `unknownUsers`: even with an empty `missing`, only some of the people may have matched.
+3. Fill the steps listed in `missing`, keeping the people already chosen online. While the flow still uses named people, emptying the list keeps the version from being enabled.
+4. When `check` reports `ENV_UNUSED`, remove the people or scopes the flow no longer refers to at the file and field it names, such as a list left over after a step switched to a role.
 
 ## Syncing local files and online versions
 

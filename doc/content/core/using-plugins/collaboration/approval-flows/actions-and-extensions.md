@@ -78,26 +78,15 @@ Hooks are written in the approval directory's `hooks/<moment>.ts`, one file per 
 - **Intercepting hooks** can reject the action (`ctx.reject`) or compute and set fields the current step cannot edit, and later condition branches can use the results.
 - **After hooks** work with business collections, for example writing request values back with `ctx.writeBack(...)` or calling a function a plugin registered on the server with `defineApprovalFunction` (`ctx.fn(...)`).
 - Hooks cannot change the route, the handlers or the request status. Condition branch nodes have no hooks, and CC nodes have only `afterEnter` and `afterLeave`.
-- Hooks run in a server sandbox and cannot access the server or send network requests. Writing to another database goes through an outbox and needs a receipt table; an administrator can retry a failed external write from the approval details.
+- Hooks run in a server sandbox and cannot access the server or send network requests. Writing to another database goes through an outbox and needs a receipt table; an administrator can retry a failed external write from the approval details. See [Writes to other databases](operations.md#writes-to-other-databases).
 
-The confirmation dialog before enabling lists the collections and operations the hooks add or remove; review them one by one.
+The confirmation dialog before enabling lists the connections, collections and operations the hooks add or remove compared with the current version; review them one by one. Collections whose names are decided at run time show as an asterisk: review the hook code, and rely on the audit log for the actual writes.
 
 ### Form step pages
 
-Each step's form is generated from the field permissions by default. When a step needs grouped fields, columns, a custom control or a live hint, write a page for it: `steps/start.tsx` for starting and resubmitting after a return, and `steps/<node key>.tsx` for an approval, handling or CC node.
+Each step's form is generated from the field permissions by default. When a step needs grouped fields, columns, a custom control or a live hint, write a page for it: `steps/start.tsx` for starting and resubmitting after a return, and `steps/<node key>.tsx` for an approval, handling or CC node. The page lays out fields with the components from `@nocobase/approval-ui` and only decides how they appear; which fields can be seen and written still comes from the field permissions. To change only the order of the start form's fields, set `startFormOrder` in `approval.json`.
 
-Pages import components from `@nocobase/approval-ui`:
-
-| Export | Use |
-| --- | --- |
-| `ApprovalFields` | Renders every visible field with its default control; `names` selects fields and their order |
-| `ApprovalField` | Renders one field; can override its label or replace its control with `render` |
-| `useField(name)` | Reads a field's state; `null` when the field is hidden |
-| `useRecord()` | Reads the current form values, including read-only fields |
-| `useTask()` | Reads the current step, the mode (`start`, `resubmit`, `task`, `view`), the task and the request |
-| `useT()` | Reads texts from the approval package's `locales/` |
-
-A page only decides the layout. Which fields can be seen and written still comes from the field permissions, which the server checks on every write. If a page fails to load, the generated form is used instead and approval actions keep working. To change only the order of the start form's fields, set `startFormOrder` in `approval.json` instead of writing a page.
+See [Custom form pages](form-pages.md) for how to write them, what they can import, previewing and limits.
 
 ### Custom notification events
 

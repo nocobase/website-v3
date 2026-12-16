@@ -8,9 +8,10 @@ metaDescription: "查看文档站全貌，按应用开发、Studio 协作、完�
 | 板块 | 内容 | 使用方式 |
 | --- | --- | --- |
 | [开始](what-is-nocobase.md) | 产品介绍、最佳上手路径、用 Core 开发第一个应用、安装并使用 Studio、学习路径 | 第一次接触 NocoBase 3 时阅读 |
+| [指南](../manual/index.md) | 环境准备、应用界面、用 Agent 搭建与运行业务、账号权限、系统配置、商业平台能力与按需插件 | 了解产品使用与系统管理时查阅 |
 | [Core 手册](../core/index.md) | Core 介绍、开发应用、内置能力与插件、开发插件、框架原理、多应用架构、部署与运维、参考 | 按正在开发或维护的功能查阅 |
 | [Studio 手册](../studio/index.md) | 安装配置、成员接入、任务开发、项目管理、Agent 管理、质量管理、发布管理、系统管理、参考 | 按当前任务与操作查阅 |
-| [完整项目教程](../guides/build-reliable-enterprise-apps.md) | 准备环境与选择 Agent、用 Core 开发应用、通过 Studio 协作、最佳实践与附录 | 希望跟随一个完整项目逐步实践时阅读 |
+| [实战](../guides/build-reliable-enterprise-apps.md) | 用 Core 开发完整应用、通过 Studio 团队协作、最佳实践 | 希望跟随一个完整项目逐步实践时阅读 |
 | [FAQ](../faq/index.md) | 与 Vibe Coding 和低代码的区别、V2 与 V3 关系、技术栈、开发集成与部署维护 | 选型对比或遇到常见疑问时查阅 |
 
 ## 完成首次上手

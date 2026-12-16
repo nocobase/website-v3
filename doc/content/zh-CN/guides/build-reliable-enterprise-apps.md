@@ -56,8 +56,8 @@ metaDescription: NocoBase Core 是 AI 开发和运行业务系统的开源应用
 ### 起步
 
 1. [基于 NocoBase 3 开发可靠的企业应用](build-reliable-enterprise-apps.md)：本篇。
-2. [准备开发环境](prepare-environment.md)：装好 Node.js、pnpm 和 Git。
-3. [选择 Agent 和模型](choose-agent-and-model.md)：选编码工具和模型。
+2. [准备开发环境](../manual/start/prepare-environment.md)：装好 Node.js、pnpm 和 Git。
+3. [选择 Agent 和模型](../manual/start/prepare-environment.md#选择编码工具)：选编码工具和模型。
 
 ### 第一部分：用 Core 做出一个应用
 
@@ -83,5 +83,5 @@ metaDescription: NocoBase Core 是 AI 开发和运行业务系统的开源应用
 
 ### 附录
 
-- [常用提示词](prompts.md)：教程里用到的提示词汇总。
-- [升级 NocoBase Core](upgrade-core.md)：用升级技能把 Core 升级到最新版本。
+- [常用提示词](../manual/agent/prompts.md)：教程里用到的提示词汇总。
+- [升级 NocoBase Core](../core/developing-apps/upgrade-nocobase-core.md)：用升级技能把 Core 升级到最新版本。

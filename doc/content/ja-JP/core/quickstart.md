@@ -7,11 +7,11 @@ Coding Agent または CLI を使って NocoBase Core アプリを作成し、�
 
 ## 環境を準備する
 
-- Node.js 24 以降、pnpm 11（セットアップ手順は[開発環境を準備する](../guides/prepare-environment.md)を参照）。
+- Node.js 24 以降、pnpm 11（セットアップ手順は[開発環境を準備する](../manual/start/prepare-environment.md)を参照）。
 - Coding Agent にアプリの作成と開発を任せる場合は、インストールしてサインイン済みのローカル Coding Agent が 1 つ以上あること（Claude Code、Codex、Cursor など）。
 
 > [!WARNING] Windows では必ず WSL を使用してください
-> NocoBase 3 は Windows の PowerShell や cmd での直接インストール・開発には対応していません。まず[開発環境を準備する](../guides/prepare-environment.md)に沿って WSL（Ubuntu）をインストールして開いてください。**以降のすべての手順——Node.js / pnpm のインストール、Skill のインストール、コマンド実行、Coding Agent の起動（Cursor などは WSL に接続した状態で開く）——は必ず WSL 内で完結させ**、Windows 側と WSL 側を混在させないでください。
+> NocoBase 3 は Windows の PowerShell や cmd での直接インストール・開発には対応していません。まず[開発環境を準備する](../manual/start/prepare-environment.md)に沿って WSL（Ubuntu）をインストールして開いてください。**以降のすべての手順——Node.js / pnpm のインストール、Skill のインストール、コマンド実行、Coding Agent の起動（Cursor などは WSL に接続した状態で開く）——は必ず WSL 内で完結させ**、Windows 側と WSL 側を混在させないでください。
 
 以下の例では、データベースサーバーを別途用意せずに使える SQLite を利用します。PostgreSQL、MySQL、SQL Server、Oracle、または商用データベースを使う場合は[異なるデータベースでアプリを作成する](developing-apps/database-configuration.md)を参照してください。商用プラグインや商用ドライバーを導入する場合は、先に[商用パッケージの認証済みレジストリーを設定する](developing-apps/overview.md#商用パッケージの認証済みレジストリーを設定する)を済ませてください。
 

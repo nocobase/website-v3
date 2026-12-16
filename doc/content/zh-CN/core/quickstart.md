@@ -7,11 +7,11 @@ metaDescription: "通过 Coding Agent 或命令行创建并启动 NocoBase Core 
 
 ## 准备环境
 
-- Node.js 24 或更高版本，pnpm 11（安装步骤见[准备开发环境](../guides/prepare-environment.md)）。
+- Node.js 24 或更高版本，pnpm 11（安装步骤见[准备开发环境](../manual/start/prepare-environment.md)）。
 - 如需让 Coding Agent 自动创建并开发应用，准备至少一个已安装并登录的本地 Coding Agent，例如 Claude Code、Codex 或 Cursor。
 
 > [!WARNING] Windows 用户必须使用 WSL
-> NocoBase 3 暂不支持在 Windows PowerShell 或 cmd 中直接安装和开发。请先按[准备开发环境](../guides/prepare-environment.md)安装并进入 WSL（Ubuntu），**后续所有操作——包括安装 Node.js / pnpm、安装 Skill、执行命令以及打开 Coding Agent（如 Cursor 需连接到 WSL）——都必须在 WSL 环境中完成**，不要在 Windows 和 WSL 之间混用。
+> NocoBase 3 暂不支持在 Windows PowerShell 或 cmd 中直接安装和开发。请先按[准备开发环境](../manual/start/prepare-environment.md)安装并进入 WSL（Ubuntu），**后续所有操作——包括安装 Node.js / pnpm、安装 Skill、执行命令以及打开 Coding Agent（如 Cursor 需连接到 WSL）——都必须在 WSL 环境中完成**，不要在 Windows 和 WSL 之间混用。
 
 以下示例使用 SQLite，无需单独安装数据库服务。如需使用 PostgreSQL、MySQL、SQL Server、Oracle 或商业数据库，请参见[使用不同数据库创建应用](developing-apps/database-configuration.md)；如需安装商业插件或商业驱动，请先[配置商业包的授权源](developing-apps/overview.md#配置商业包的授权源)。
 

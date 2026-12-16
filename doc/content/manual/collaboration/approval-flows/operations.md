@@ -24,7 +24,7 @@ Before switching the deployment directory or migrating the database, pause write
 - **Single machine**: with the default local disk, keep the original application's `storage` directory, or point `APP_STORAGE_DIR` at the restored directory.
 - **Several instances**: use one shared object storage and check each instance's disk name, bucket, prefix and read and write permissions.
 - **Request attachments**: restore the objects on each disk by the `disk` and `key` in the file records. A request snapshot and a business record may share one file object, so restoring only the approval collections misses files.
-- **The approval Skill**: with the [Agents](../../agents-and-knowledge/agents.md) plugin, the Skill library's versions and file lists are in the database, and the files are on the disk named by `agents.skills.disk` (the default disk when unset), or under `agents/skills/blobs/` in the application storage without Drive. Skill source files in the deployment package do not replace the files of versions already in the library.
+- **The approval Skill**: with the [Agents](../../../core/using-plugins/agents-and-knowledge/agents.md) plugin, the Skill library's versions and file lists are in the database, and the files are on the disk named by `agents.skills.disk` (the default disk when unset), or under `agents/skills/blobs/` in the application storage without Drive. Skill source files in the deployment package do not replace the files of versions already in the library.
 
 After migrating, finish the database migration in an isolated environment first, then start two instances at once and check that:
 

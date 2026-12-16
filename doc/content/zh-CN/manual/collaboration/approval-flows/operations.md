@@ -24,7 +24,7 @@ description: 审批上线前的核对、多实例部署与存储迁移、跨库�
 - **单机**：使用默认本地盘时，保留原应用的 `storage` 目录，或把 `APP_STORAGE_DIR` 指向恢复后的目录。
 - **多实例**：使用同一套共享对象存储，核对各实例的盘名、桶、前缀和读写权限。
 - **审批单附件**：按文件记录中的 `disk` 和 `key` 恢复各盘的对象。审批单快照和业务记录可能共用一个文件对象，只恢复审批的表会漏掉文件。
-- **审批 Skill**：启用 [Agents](../../agents-and-knowledge/agents.md) 插件时，Skill 库的版本和文件清单在数据库里，文件在 `agents.skills.disk` 指定的盘上（未指定时用默认盘），没有 Drive 时在应用存储的 `agents/skills/blobs/` 下。部署包里的 Skill 源文件不能替代库中已有版本的文件。
+- **审批 Skill**：启用 [Agents](../../../core/using-plugins/agents-and-knowledge/agents.md) 插件时，Skill 库的版本和文件清单在数据库里，文件在 `agents.skills.disk` 指定的盘上（未指定时用默认盘），没有 Drive 时在应用存储的 `agents/skills/blobs/` 下。部署包里的 Skill 源文件不能替代库中已有版本的文件。
 
 迁移后在隔离环境里先完成数据库迁移，再同时启动两个实例，核对：
 

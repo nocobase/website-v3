@@ -27,8 +27,8 @@ description: 了解审批插件的审批单据模型、设计与流转能力、�
 不必用审批插件的情况：
 
 - 只是一个人把记录标为“已确认”，在业务表上加一个状态字段和对应操作就够了。
-- 流程中没有人做判断，只需按时间或事件自动执行，使用[工作流](../../../developing-apps/business-workflows.md)。
-- 一个流程要等待多个各自独立、各有多个步骤的子流程完成，使用[流程协调器](../lifecycle-coordination.md)。
+- 流程中没有人做判断，只需按时间或事件自动执行，使用[工作流](../../../core/developing-apps/business-workflows.md)。
+- 一个流程要等待多个各自独立、各有多个步骤的子流程完成，使用[流程协调器](../../../core/using-plugins/collaboration/lifecycle-coordination.md)。
 
 ## 上手流程
 

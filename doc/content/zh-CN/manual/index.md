@@ -40,13 +40,14 @@ NocoBase 3 是面向 AI 时代的企业业务系统开源平台：**人提需求
 
 ## 本指南的组织结构
 
-左侧目录按「上手 → 用 Agent 搭建与协同 → 配置应用底座 → 部署运维 → 企业级平台能力」组织，你可以按当前阶段直接跳转：
+左侧目录按「上手 → 用 Agent 搭建与协同 → 配置应用底座 → 业务协同 → 部署运维 → 企业级平台能力」组织，你可以按当前阶段直接跳转：
 
 | 板块 | 核心内容 | 常用入口 |
 | --- | --- | --- |
 | **快速开始** | 准备 Node.js 24+ 与编码工具、创建并启动应用、熟悉默认界面 | [准备环境与 Agent](start/prepare-environment.md) · [创建并启动应用](start/create-and-start.md) · [认识应用界面](start/app-interface.md) |
 | **使用 Agent** | 三层 Agent 分工、搭建业务、复用底座、在线协同、应用 CLI 与提示词模板 | [概述](agent/overview.md) · [本地 Agent](agent/local-agent.md) · [在线 Agent](agent/online-agent.md) · [应用 CLI](agent/app-cli.md) · [常用提示词](agent/prompts.md) |
 | **应用底座** | 系统设置中的各项开箱能力配置与管理 | [用户](foundation/users.md) · [角色与权限](foundation/roles-and-permissions.md) · [身份认证](foundation/authentication.md) · [API 密钥](foundation/api-keys.md) · [Agent](foundation/agents.md) · [知识库](foundation/knowledge.md) |
+| **业务协同** | 用 Agent 或设计器搭建审批、随 Git 交付，在待办中心发起和处理审批单（专业版及以上） | [审批概览](collaboration/approval-flows/index.md) · [快速开始](collaboration/approval-flows/quickstart.md) · [发起与处理审批](collaboration/approval-flows/participate.md) |
 | **部署运维** | 环境变量与配置管理、生产部署、版本升级与高可用集群 | [配置管理](operations/configuration.md) · [部署上线](operations/deployment.md) · [升级维护](operations/upgrade.md) · [集群部署](operations/cluster.md) |
 | **平台能力** | 面向复杂组织与多业务线的企业级架构扩展 | [多门户](platform/multi-portal.md) · [多应用](platform/multi-app.md) · [多租户](platform/multi-tenant.md) |
 

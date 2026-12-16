@@ -21,7 +21,7 @@ This section covers 23 plugins. Related features are grouped by topic, while oth
 | Email | [Email](notifications/mail.md) | Send email, synchronize mailboxes and extend mail services |
 | Agents | [Agents](agents-and-knowledge/agents.md) | Configure a model API or connect an Agent on a machine for conversations and task execution |
 | Knowledge base | [Knowledge base](agents-and-knowledge/knowledge.md) | Manage document spaces, versions, search and change reviews |
-| Approvals | [Approvals overview](collaboration/approval-flows/index.md) | Design versioned approval flows, and start and handle approval requests in the Todo center |
+| Approvals | [Approvals overview](../../manual/collaboration/approval-flows/index.md) | Design versioned approval flows, and start and handle approval requests in the Todo center |
 | Lifecycle Coordination | [Lifecycle Coordination](collaboration/lifecycle-coordination.md) | Coordinate parent lifecycles waiting on independent child processes with aggregation, cancellation and recovery |
 | Scheduled tasks | [Scheduled tasks](automation/scheduler.md) | Declare schedules, inspect execution records and enable or disable tasks |
 | Template printing | [Template printing](automation/template-print.md) | Use Skills to implement DOCX and PDF template printing |

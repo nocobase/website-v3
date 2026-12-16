@@ -46,7 +46,7 @@ Registering the Approvals plugin syncs the approval Skill into the repository's 
 
 ### In-app online Agent: Professional edition only
 
-The online Agent comes from the [Agents](../../agents-and-knowledge/agents.md) plugin, which installs the approval Skill into the Skill library when the application is ready. There are three entry points:
+The online Agent comes from the [Agents](../../../core/using-plugins/agents-and-knowledge/agents.md) plugin, which installs the approval Skill into the Skill library when the application is ready. There are three entry points:
 
 - **✦ Describe it to the Agent** on the Flows tab of **System settings › Approvals**, to create an approval.
 - **✦ Agent** in the designer header, which brings along the current approval, version, tab and selected node, to change this approval.

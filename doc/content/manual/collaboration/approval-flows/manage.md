@@ -79,7 +79,7 @@ audit:
 ```
 
 - **Professional edition**: audit records are written only to files, and the application has no page for them. Read the JSON Lines files in the configured directory, one record per line, with an `action` such as `approvalFlows.terminate` or `approvalFlows.handover`. In a handover record, `source` is the person handing over and `targets` holds the person taking over and the number of tasks moved; in a termination record, `targets` holds the request number and the reason. Only one application instance may write to a directory, so give each instance its own path.
-- **Enterprise edition**: register the [Audit logs](../../application-support/audit-logs.md) plugin and add a `driver: database` destination under `audit.transports`. Then filter and export the records by action, resource and actor under **System settings › Audit logs**.
+- **Enterprise edition**: register the [Audit logs](../../../core/using-plugins/application-support/audit-logs.md) plugin and add a `driver: database` destination under `audit.transports`. Then filter and export the records by action, resource and actor under **System settings › Audit logs**.
 
 ## config.yml configuration
 

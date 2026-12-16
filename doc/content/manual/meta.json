@@ -113,6 +113,16 @@
     },
     {
       "type": "group",
+      "title": "Business collaboration",
+      "pages": [
+        {
+          "type": "folder",
+          "path": "collaboration/approval-flows"
+        }
+      ]
+    },
+    {
+      "type": "group",
       "title": "Deployment & operations",
       "pages": [
         {

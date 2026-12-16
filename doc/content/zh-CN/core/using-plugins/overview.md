@@ -21,7 +21,7 @@ NocoBase 提供用户、认证、权限、文件、通知、Agents 等插件，�
 | 邮件 | [邮件](notifications/mail.md) | 发送邮件、同步邮箱及扩展邮件服务 |
 | Agents | [Agents](agents-and-knowledge/agents.md) | 配置模型 API，或接入机器上的 Agent，使用对话与任务执行能力 |
 | 知识库 | [知识库](agents-and-knowledge/knowledge.md) | 管理文档空间、版本、搜索与变更审阅 |
-| 审批 | [审批概览](collaboration/approval-flows/index.md) | 设计带版本的审批流程，在待办中心发起和处理审批单 |
+| 审批 | [审批概览](../../manual/collaboration/approval-flows/index.md) | 设计带版本的审批流程，在待办中心发起和处理审批单 |
 | 流程协调器 | [流程协调器](collaboration/lifecycle-coordination.md) | 协调父流程等待多个独立子流程、汇聚结果并处理取消与恢复 |
 | 定时任务 | [定时任务](automation/scheduler.md) | 声明计划任务，查看执行记录和管理启停 |
 | 模板打印 | [模板打印](automation/template-print.md) | 使用 Skills 实现 DOCX、PDF 模板打印 |

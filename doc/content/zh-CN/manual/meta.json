@@ -113,6 +113,16 @@
     },
     {
       "type": "group",
+      "title": "业务协同",
+      "pages": [
+        {
+          "type": "folder",
+          "path": "collaboration/approval-flows"
+        }
+      ]
+    },
+    {
+      "type": "group",
       "title": "部署运维",
       "pages": [
         {

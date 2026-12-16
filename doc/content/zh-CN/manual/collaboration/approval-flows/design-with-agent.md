@@ -46,7 +46,7 @@ Agent 回复时给出候选版本和当前版本的差异（diff），包括字�
 
 ### 应用内在线 Agent：仅专业版提供
 
-在线 Agent 来自 [Agents](../../agents-and-knowledge/agents.md) 插件，应用就绪时会把审批 Skill 安装到 Skill 库。入口有三个：
+在线 Agent 来自 [Agents](../../../core/using-plugins/agents-and-knowledge/agents.md) 插件，应用就绪时会把审批 Skill 安装到 Skill 库。入口有三个：
 
 - **系统设置 › 审批** 的“流程”页签：**✦ 和 Agent 说需求**，用于新建审批。
 - 设计器页头的 **✦ Agent**：带上当前审批、版本、页签和选中的节点，用于修改这个审批。

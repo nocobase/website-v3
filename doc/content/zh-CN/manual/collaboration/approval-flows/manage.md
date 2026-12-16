@@ -79,7 +79,7 @@ audit:
 ```
 
 - **专业版**：审计只写文件，应用里没有查看页面。到配置的目录查看 JSON Lines 文件，每行一条记录，`action` 为 `approvalFlows.terminate`、`approvalFlows.handover` 等。按人交接的记录里，`source` 是交接人，`targets` 是接手人和转走的条数；终止的记录里，`targets` 是审批单编号和原因。同一个目录只能由一个应用实例写入，多实例时每个实例配置不同的路径。
-- **企业版**：注册[审计日志](../../application-support/audit-logs.md)插件，并在 `audit.transports` 里加一个 `driver: database` 的目标，之后在 **系统设置 › 审计日志** 里按操作、资源和操作人筛选和导出。
+- **企业版**：注册[审计日志](../../../core/using-plugins/application-support/audit-logs.md)插件，并在 `audit.transports` 里加一个 `driver: database` 的目标，之后在 **系统设置 › 审计日志** 里按操作、资源和操作人筛选和导出。
 
 ## config.yml 配置
 

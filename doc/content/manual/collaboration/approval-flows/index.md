@@ -27,8 +27,8 @@ Use the Approvals plugin when:
 You do not need it when:
 
 - One person only marks a record as confirmed. A status field and an action on the business collection are enough.
-- Nobody makes a decision and the work runs on a schedule or an event. Use [workflows](../../../developing-apps/business-workflows.md).
-- A process waits for several independent child processes, each with several steps. Use [Lifecycle Coordination](../lifecycle-coordination.md).
+- Nobody makes a decision and the work runs on a schedule or an event. Use [workflows](../../../core/developing-apps/business-workflows.md).
+- A process waits for several independent child processes, each with several steps. Use [Lifecycle Coordination](../../../core/using-plugins/collaboration/lifecycle-coordination.md).
 
 ## Getting started
 

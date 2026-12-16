@@ -38,9 +38,8 @@ NocoBase 3 には役割の異なる 2 種類の CLI があります。
 
 ![右上のアカウントメニューを開き、Use NocoBase in agent を選択してアプリ CLI の接続ダイアログを起動する画面](/assets/manual/agent/app-cli-menu.png)
 
-:::tip ローカル開発時のヒント
-`pnpm build` を実行すると、汎用版 CLI（同梱 Skill を含む）が `dist/runners/` に自動生成され、そのまま配信可能になります（スキップする場合は `NOCOBASE_SKIP_CLI_BUILD=1`）。ローカルの `pnpm dev` で初回ビルド前にダイアログを開いた場合、管理者にはコピー可能な `pnpm nocobase cli build --universal` と `pnpm nocobase cli link` コマンドが表示されます。
-:::
+> [!TIP] ローカル開発時のヒント
+> `pnpm build` を実行すると、汎用版 CLI（同梱 Skill を含む）が `dist/runners/` に自動生成され、そのまま配信可能になります（スキップする場合は `NOCOBASE_SKIP_CLI_BUILD=1`）。ローカルの `pnpm dev` で初回ビルド前にダイアログを開いた場合、管理者にはコピー可能な `pnpm nocobase cli build --universal` と `pnpm nocobase cli link` コマンドが表示されます。
 
 ### 3. 外部 Agent にプロンプトを渡して自動セットアップ（`Prompt for agent`）
 
@@ -193,6 +192,7 @@ ai/skills/nocobase-app-cli/SKILL.md の Application-specific workflows セクシ
 
 ## 次のステップ
 
+- サポートチケットを分解し、エージェントが業務ロジックだけ書いて基盤を再利用する全体像を見る：[エージェントで基盤機能を再利用する](built-in-capabilities.md)
 - アプリ内でオンライン Agent と業務を協働する：[オンライン Agent](online-agent.md)
 - ソースコード層でテーブル・画面・API を構築する：[ローカル Agent でアプリを構築](local-agent.md)
 - ロール権限と行レベルデータ範囲を設定する：[ロールと権限](../foundation/roles-and-permissions.md)

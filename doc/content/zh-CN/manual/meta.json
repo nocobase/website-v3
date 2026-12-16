@@ -37,15 +37,15 @@
         },
         {
           "type": "page",
-          "path": "agent/built-in-capabilities"
-        },
-        {
-          "type": "page",
           "path": "agent/online-agent"
         },
         {
           "type": "page",
           "path": "agent/app-cli"
+        },
+        {
+          "type": "page",
+          "path": "agent/built-in-capabilities"
         },
         {
           "type": "page",

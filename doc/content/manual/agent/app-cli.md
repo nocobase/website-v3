@@ -38,9 +38,8 @@ Signed-in users with `Use application CLI` open their top-right account menu and
 
 ![Opening the top-right account menu and selecting Use NocoBase in agent to launch the branded application CLI setup dialog](/assets/manual/agent/app-cli-menu.png)
 
-:::tip Local development note
-Running `pnpm build` automatically packages the universal CLI (including bundled skills) into `dist/runners/` for runtime distribution (set `NOCOBASE_SKIP_CLI_BUILD=1` to skip). During local `pnpm dev` before a package has been built, administrators opening this dialog see copyable `pnpm nocobase cli build --universal` and `pnpm nocobase cli link` commands directly inside the empty state.
-:::
+> [!TIP] Local development note
+> Running `pnpm build` automatically packages the universal CLI (including bundled skills) into `dist/runners/` for runtime distribution (set `NOCOBASE_SKIP_CLI_BUILD=1` to skip). During local `pnpm dev` before a package has been built, administrators opening this dialog see copyable `pnpm nocobase cli build --universal` and `pnpm nocobase cli link` commands directly inside the empty state.
 
 ### 3. Paste the prompt into your external agent (`Prompt for agent`)
 
@@ -193,6 +192,7 @@ Update the "Application-specific workflows" section in `ai/skills/nocobase-app-c
 
 ## Next steps
 
+- Dissect Support Tickets to see how Agents write only business logic while reusing the foundation: [Reuse built-in capabilities with Agents](built-in-capabilities.md)
 - Collaborate with AI directly inside the running application: [Online Agent](online-agent.md)
 - Build new tables, pages, and APIs in the source workspace: [Build apps with a local agent](local-agent.md)
 - Manage role actions and row-level scopes: [Roles and permissions](../foundation/roles-and-permissions.md)

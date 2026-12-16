@@ -26,7 +26,7 @@ Across building, daily operations, and external automation, people and agents co
 
 | Layer | What it solves | How you use it |
 | --- | --- | --- |
-| **[Build apps with a local agent](agent/local-agent.md)** | Develop and iterate on business features in the codebase | Use Codex, Claude Code, Antigravity, DeepSeek Harness, or OpenCode to create tables, pages, and APIs, [wire built-in capabilities](agent/built-in-capabilities.md), and run tests |
+| **[Build apps with a local agent](agent/local-agent.md)** | Develop and iterate on business features in the codebase | Use Codex, Claude Code, Antigravity, DeepSeek Harness, or OpenCode to create tables, pages, and APIs, [reuse built-in capabilities](agent/built-in-capabilities.md), and run tests |
 | **[Online Agent](agent/online-agent.md)** | Help team members with daily business work inside the running app | Work with Chat Agents and Coding Agents from the side panel or record pages to query data, draft forms, triage issues, and follow team Skills |
 | **[Application CLI](agent/app-cli.md)** | Let terminals, CI, and external agents act on the running app safely | Connect the branded CLI and bundled Skill from the account menu to invoke permission-filtered business commands as your user or a scoped API key |
 
@@ -35,7 +35,7 @@ Whether a human clicks in the UI, collaborates with an Online Agent, or runs an 
 ## Who this guide is for & where to start
 
 - **Trying NocoBase 3 for the first time or building solo**: start with [Prepare environment & agent](start/prepare-environment.md), [create and launch your app](start/create-and-start.md), tour the [application interface](start/app-interface.md), and build your first module with a local agent.
-- **Adding AI collaboration to an existing app**: read [Using Agents](agent/overview.md) to learn how to [connect built-in capabilities](agent/built-in-capabilities.md) and enable [Online Agents](agent/online-agent.md) and the [Application CLI](agent/app-cli.md).
+- **Adding AI collaboration to an existing app**: read [Using Agents](agent/overview.md) to learn how to [reuse built-in capabilities](agent/built-in-capabilities.md) and enable [Online Agents](agent/online-agent.md) and the [Application CLI](agent/app-cli.md).
 - **Administrators & operations teams**: configure built-in modules under [Application Foundation](foundation/users.md), deploy and scale with [Deployment & Operations](operations/deployment.md), or adopt [Platform Capabilities](platform/multi-portal.md).
 
 ## How this guide is organized

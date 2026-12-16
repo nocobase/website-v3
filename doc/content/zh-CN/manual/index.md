@@ -26,7 +26,7 @@ NocoBase 3 是面向 AI 时代的企业业务系统开源平台：**人提需求
 
 | 层次 | 解决什么问题 | 典型使用方式 |
 | --- | --- | --- |
-| **[用本地 Agent 搭建应用](agent/local-agent.md)** | 在源码目录开发和迭代业务功能 | 搭配 Codex、Claude Code、Antigravity、DeepSeek Harness、OpenCode 等工具建表、建页、建接口、[接入底座能力](agent/built-in-capabilities.md)并跑测试 |
+| **[用本地 Agent 搭建应用](agent/local-agent.md)** | 在源码目录开发和迭代业务功能 | 搭配 Codex、Claude Code、Antigravity、DeepSeek Harness、OpenCode 等工具建表、建页、建接口、[复用底座能力](agent/built-in-capabilities.md)并跑测试 |
 | **[在线 Agent](agent/online-agent.md)** | 在运行中的应用里协助业务成员处理日常事务 | 在对话面板或业务详情页通过 Chat Agent / Coding Agent 查数、起草表单草稿、排查问题、按团队 Skill 回复客户 |
 | **[应用 CLI](agent/app-cli.md)** | 让终端、CI 与外部编码 Agent 按权限操作运行中的应用 | 从账号菜单一键接入专属 CLI 与内置 Skill，按当前用户或受限 API 密钥调用动态暴露的业务命令 |
 
@@ -35,7 +35,7 @@ NocoBase 3 是面向 AI 时代的企业业务系统开源平台：**人提需求
 ## 适合谁以及如何开始
 
 - **首次上手或单人搭建业务系统**：先按[准备环境与 Agent](start/prepare-environment.md)配好运行环境与编码工具，几分钟[创建并启动应用](start/create-and-start.md)，熟悉[应用界面](start/app-interface.md)后即可开始用自然语言搭建首个业务模块。
-- **已有业务模块，准备接入 AI 协作**：进入[使用 Agent](agent/overview.md)，掌握如何[让 Agent 接入底座能力](agent/built-in-capabilities.md)，并按需启用[在线 Agent](agent/online-agent.md) 与[应用 CLI](agent/app-cli.md)。
+- **已有业务模块，准备接入 AI 协作**：进入[使用 Agent](agent/overview.md)，了解如何[让 Agent 复用底座能力](agent/built-in-capabilities.md)，并按需启用[在线 Agent](agent/online-agent.md) 与[应用 CLI](agent/app-cli.md)。
 - **系统管理员与运维负责人**：通过[应用底座](foundation/users.md)管理账号、权限、认证、AI 与存储等系统设置，参考[部署运维](operations/deployment.md)完成生产发布与集群扩展，或按需启用[平台能力](platform/multi-portal.md)。
 
 ## 本指南的组织结构

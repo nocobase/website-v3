@@ -97,7 +97,8 @@ Check these items in **Remote connection**:
 | Entry check (Internal / Public) | reachable | The platform can reach the node through this address; when an address is invalid or unreachable, the reason is shown below it. Click **Check again** on the right after fixing network or firewall rules |
 | New tenants | Takes new tenants | Shows **Takes no new tenants (in maintenance)** while in maintenance |
 | Daemon version | Matches the platform | After the platform is upgraded, upgrade it on the node; see [Upgrade nocobase-daemon](#upgrade-nocobase-daemon) |
-| Config reported | A time after the node's last configuration change | When `nocobase-daemon` last reported a changed configuration, such as its listening address or entries, shown in your browser's time zone. It stays the same while the configuration does not change; **Last online** next to Management shows when the node was last heard from |
+
+At the bottom of **Remote connection**, a note says when the node reported the configuration above, in your browser's time zone, or that it has not reported it yet. It changes only after you edit `~/.nocobase-daemon/config.yml` and restart `nocobase-daemon`, so it can be days old on a healthy node; whether the node is online is shown only by **Last online** next to Management.
 
 The node's CPU, memory and disk are reported by `nocobase-daemon` and show trends, capacity and alerts like the local node; per-tenant top-5 disk usage is not supported on remote nodes yet. See [Manage deployment nodes and instances](nodes.md#node-details).
 

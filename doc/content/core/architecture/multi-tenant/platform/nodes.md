@@ -15,7 +15,7 @@ Open the **Operations monitor**. The **Deployment nodes** tab lists every node.
 
 - **Top summary cards**: total nodes, nodes needing attention, and hosted tenants and instances.
 - **Node list**: one row per node with state, instances, CPU, memory and disk, refreshed every minute. Filter by state, search by name or address, or sort by **Problems first** to bring nodes needing attention to the top. **Enter maintenance** is at the end of each row.
-- **Instances column**: the number is the total instances on the node; click it to view them. Below it are the running, stopped, unknown (amber) and offline (red) counts; click **N unknown** or **N offline** to see only those instances. Unknown counts instances whose remote node lost its management connection while the application entry still answers; once the entry fails too, they count as offline. Instances not owned by any tenant (such as ones created directly in deployment management) are included in the total and noted separately.
+- **Instances column**: the number is the total instances on the node; click it to view them. Below it are the running, stopped, status unknown (amber) and offline (red) counts; click **N status unknown** or **N offline** to see only those instances. **Status unknown** counts instances whose remote node lost its management connection while the application entry still answers: the entry answering does not prove each instance runs, and the node is not down either. Hover the count for this explanation and a link to the node's management connection alert, where the steps for `nocobase-daemon` are. Once the entry fails too, the instances count as offline. Instances not owned by any tenant (such as ones created directly in deployment management) are included in the total and noted separately.
 
 ### Node states
 
@@ -38,7 +38,7 @@ Click a node's name in the **Deployment nodes** list to open its details. At the
 
 - **Resource trend**: shows CPU, memory and disk trends. **24 hours** plots one point every 5 minutes; **7 days** plots one point per hour for CPU and memory and one point per day for disk. Collection starts after the platform boots.
 - **Capacity**: shows free memory and whether the node can start another tenant; if not, it explains why (such as insufficient memory or the running limit being reached).
-- **Instances on this node**: sits directly below capacity and summarizes running, stopped, unknown and offline instance counts (clicking any count opens the filtered **Instances** tab). When offline instances exist, up to 3 are surfaced inline with an **Inspect** link; click **View all N instances** to open all instances on this node.
+- **Instances on this node**: sits directly below capacity and summarizes running, stopped, status unknown and offline instance counts (clicking any count opens the filtered **Instances** tab). When offline instances exist, up to 3 are surfaced inline with an **Inspect** link; click **View all N instances** to open all instances on this node.
 
 ### Top 5 by node disk
 
@@ -142,7 +142,7 @@ Use the **Instances** tab in the **Operations monitor** to browse, filter and op
 | --- | --- |
 | Running | Running instances and dormant instances (dormant ones are not running and start automatically when visited) |
 | Stopped | Instances stopped manually |
-| Unknown | Instances on a remote node whose management connection is lost while its application entry still answers; they show **Status unknown** with their last known state |
+| Status unknown | Instances on a remote node whose management connection is lost while its application entry still answers. Each shows **Status unknown (before: Running)** with the state it reported before the connection was lost, or **Status unknown** when it never reported; hover it for the reason and a link to the management connection alert |
 | Offline | Instances that should run but do not: failed, missing heartbeats for too long, on an unavailable node, or state unconfirmed |
 
 - **Storage sorting and instance labels**: the table displays tenant, version, state, storage usage (database, file storage and 30-day growth), latest operation and last heartbeat. Click the **Database**, **File storage** or **30-day growth** column header to sort largest first. Under each tenant name are its production/test label and instance ID; instances owned by no tenant show **(No tenant)** so the list total matches the node's instance count.

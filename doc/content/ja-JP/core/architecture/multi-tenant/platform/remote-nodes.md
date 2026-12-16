@@ -97,7 +97,8 @@ Daemon started.
 | Entry check（Internal / Public） | reachable | プラットフォームがこのアドレスでノードにアクセスできます。無効または到達できない場合は下に理由が表示され、ネットワークやファイアウォールを修正したあと右側の **Check again** で再確認できます |
 | New tenants（新しいテナント） | Takes new tenants | メンテナンス中は **Takes no new tenants (in maintenance)** と表示されます |
 | Daemon version | プラットフォームと一致 | プラットフォームをアップグレードしたら、ノードでもアップグレードします。[nocobase-daemon のアップグレード](#nocobase-daemon-のアップグレード)を参照してください |
-| Config reported | ノードの最後の設定変更以降の時刻 | `nocobase-daemon` が待ち受けアドレスや入口などの変更後の設定を最後に報告した時刻で、ブラウザのタイムゾーンで表示されます。設定が変わらない間は更新されません。ノードと最後に通信した時刻は Management の横の **Last online** で確認します |
+
+**Remote connection** の下部には、上記の設定をノードがいつ報告したかがブラウザのタイムゾーンで表示されます。まだ報告していない場合はその旨が表示されます。この時刻は `~/.nocobase-daemon/config.yml` を編集して `nocobase-daemon` を再起動したときだけ更新されるため、正常なノードでも数日前になることがあります。ノードがオンラインかどうかは Management の横の **Last online** だけで判断します。
 
 ノードの CPU、メモリ、ディスクは `nocobase-daemon` が報告し、ローカルノードと同じように推移、容量、アラートが表示されます。なお、テナント別のディスク使用量トップ 5 はリモートノードではまだサポートされていません（[デプロイノードとインスタンスの管理](nodes.md#ノードの詳細)を参照）。
 

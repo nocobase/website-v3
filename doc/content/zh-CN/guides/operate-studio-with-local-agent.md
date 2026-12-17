@@ -37,22 +37,7 @@ metaDescription: 在日常使用的本地电脑上同时接入 NocoBase Studio �
 
 本地 Coding Agent 之所以能从“回答问题”进化到“直接定位并解决问题”，关键在于它在同一对话上下文里同时拥有**控制面**与**数据面**两双眼睛：
 
-```text
-管理员
-  │
-  ▼
-本地 Coding Agent（Claude Code / Codex / Antigravity 等）
-  ├── 控制面：nb-studio CLI + nb-studio-cli Skill
-  │     └──► NocoBase Studio 服务端（任务 / Agent / 运行环境状态 / 诊断日志导出）
-  │                 ▲
-  │                 │ 任务调度 / 心跳 / 状态上报
-  │                 ▼
-  └── 数据面：SSH 免密直连 / 私有组网
-        └──► NocoBase Studio 运行环境集群
-              ├── runner-1（Runner 日志 · Run 明细 · systemd · 系统指标）
-              ├── runner-2（Runner 日志 · Run 明细 · systemd · 系统指标）
-              └── runner-3（Runner 日志 · Run 明细 · systemd · 系统指标）
-```
+::figure studio-local-ops-console | 本地 Coding Agent 通过控制面（nb-studio）与数据面（SSH）同时连接 Studio 和全部运行环境
 
 | 通路 | 实现方式 | 提供的能力 |
 | --- | --- | --- |

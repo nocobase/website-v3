@@ -37,22 +37,7 @@ Studio への接続は完了しました。この NocoBase Studio ローカル�
 
 ローカルのコーディングエージェントが「質問に答えるだけ」から「原因を特定して直接直す」へ進化できるのは、同じ会話の中で**コントロールプレーン**と**データプレーン**の両方を見られるからです。
 
-```text
-管理者
-  │
-  ▼
-ローカルのコーディングエージェント（Claude Code / Codex / Antigravity など）
-  ├── コントロールプレーン：nb-studio CLI ＋ nb-studio-cli スキル
-  │     └──► NocoBase Studio サーバー（タスク / エージェント / ランタイム状態 / 診断ログ出力）
-  │                 ▲
-  │                 │ タスク割り当て / ハートビート / 状態報告
-  │                 ▼
-  └── データプレーン：パスワードなし SSH / プライベートネットワーク
-        └──► NocoBase Studio ランタイムクラスター
-              ├── runner-1（runner ログ · 実行詳細ログ · systemd · OS メトリクス）
-              ├── runner-2（runner ログ · 実行詳細ログ · systemd · OS メトリクス）
-              └── runner-3（runner ログ · 実行詳細ログ · systemd · OS メトリクス）
-```
+::figure studio-local-ops-console | ローカルのコーディングエージェントがコントロールプレーン（nb-studio）とデータプレーン（SSH）の両方で Studio と全ランタイムに接続する構成
 
 | 経路 | 実現方式 | 提供する能力 |
 | --- | --- | --- |

@@ -37,7 +37,9 @@ The sections below explain the engineering rationale behind each setting and ser
 
 ### Recommended host tiers and concurrency slots (`slots`)
 
-AI development workloads alternate between **model thinking waits (I/O-bound) and local builds or test runs (CPU and memory spikes)**. Choosing the right `slots` count maximizes concurrency without triggering heavy contention when several builds overlap:
+**What is a concurrency slot (`slots`)?** Under **Agent management › Runtimes** in Studio, each runtime has a **maximum concurrency** setting (reported as `slots` in the CLI and runner config). It caps **how many runs (active agent executions) that host can execute at the same time**. Each active step—such as a coordination turn, coding run, code review, or conversation turn—occupies 1 slot and frees it as soon as the run finishes. When all slots on a host are busy, incoming runs either queue or get routed by Studio to another eligible runtime with open slots.
+
+AI development workloads alternate between **model thinking waits (I/O-bound) and local builds or test runs (CPU and memory spikes)**, so concurrent runs rarely hit heavy compilation at the exact same second. Choosing the right `slots` count maximizes concurrency during model waits without triggering heavy contention when several builds overlap:
 
 | Host tier | Recommended `slots` | cgroup `MemoryHigh` | cgroup `MemoryMax` | cgroup `MemorySwapMax` | Typical use |
 | --- | --- | --- | --- | --- | --- |

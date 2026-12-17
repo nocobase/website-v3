@@ -55,7 +55,7 @@ PushPreferences を再利用し、VAPID と暗号化のキーを永続化し、S
 
 1. Server プラグインを Authentication、Authorization、Notifications のあとに登録し、Client を登録してマイグレーションを適用します。
 2. `/server` の `pushConfig` を、アプリの `push` の設定の下に組み込みます。
-3. 永続的な `push.privateKey` / `WEB_PUSH_PRIVATE_KEY`、`push.contact` / `WEB_PUSH_CONTACT`、購読の暗号化用の `SECRETS_KEYS` を設定します。
+3. 永続的な `push.privateKey` / `WEB_PUSH_PRIVATE_KEY`、`push.contact` / `WEB_PUSH_CONTACT`、購読の暗号化用の `SECRETS_KEYS` を設定します。設定ストアが有効な場合、管理者は **システム設定 › 通知 › 実行設定 › ブラウザープッシュ** で秘密鍵を生成し、連絡先を入力することもできます。環境変数が優先され、その場合ページでは読み取り専用で表示されます。
 4. `notification.channels.webPush: { type: 'web-push' }` を設定します。
 5. ホストの API、ロケール、トースト、クエリーのコンテキストを持つ認証済みのページの中に、`/client` の `PushPreferences` をマウントします。
 

@@ -44,6 +44,8 @@ description: "通过命名渠道发送通知，查询投递结果并处理重试
 
 在 `notification.channels` 中为每个用途配置一个渠道名称及其 `type`。例如 `system-email` 是渠道名称，`smtp` 是实现类型；两者不能互换。默认模板通过 `server/config/notification.ts` 的 `defineMailChannelsConfig` 组合配置。
 
+启用应用的配置存储时，管理员也可以在 **系统设置 › 通知 › 渠道** 中添加、修改和删除渠道，并在 **运行配置** 中修改重试、限流、任务队列和浏览器推送密钥。每种渠道类型列出其插件声明的字段；密钥保存后不再显示，留空表示不修改。修改带修订号保存到 `notification.channels` 及相关配置，并发修改会提示冲突而不是被覆盖，重启应用后生效。值来自 `config.yml` 或环境变量、配置存储未启用、或成员没有“配置”权限时，页面只读显示这些值及其来源。
+
 ### 发送通知
 
 业务在服务端从 `/server` 解析 `notificationServiceToken`，调用 `send()`。下面假设已注册站内信插件，并配置 `inbox: { type: 'in-app' }`：

@@ -20,7 +20,7 @@ NocoSupport 独自の設定はすべて **システム設定 › 業務設定** 
 | Workflows & automation | **ワークフロー管理**：チケット、タスク、承認のプロセスとパラメーター。[ワークフロー](workflows.md) を参照 |
 | AI | **モデル**、**スキル**、**利用状況**、**評価**。[Agent ページ](agents.md) と [評価](evaluations.md) を参照 |
 | Accounts & permissions | **ユーザー管理**、**Roles & permissions**。[ロールと権限](roles-and-permissions.md) を参照 |
-| Communications | **通知**：通知のチャネル、通知の種類、配信ログ。[受信トレイ](inbox.md) を参照 |
+| Communications | **通知**：通知のチャネル、通知テンプレート、配信ログ。[受信トレイ](inbox.md) を参照 |
 | System | **プラグイン** と **データベースエクスプローラー**（データテーブルを読み取り専用で閲覧） |
 
 ## タグ

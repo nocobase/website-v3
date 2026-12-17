@@ -227,21 +227,7 @@ A common anti-pattern is dedicating machines by tool or model: Host A only has t
 
 In NocoBase Studio's standard multi-role workflow (coordination → design → implementation → independent cross-review → fixes → verification), splitting hosts by agent forces every issue to bounce across machines, multiplying hidden waste:
 
-```text
-Anti-pattern: Split hosts by agent (cross-host relay)
-  Host A (Design/Review Agent): checkout + install deps + write plan
-    ──► Host B (Coding Agent): checkout again + install deps + implement + build
-      ──► Host C (Cross-Review Agent): third checkout + install deps + build + review
-        ──► Back to Host B (Coding Agent): sync branch + fix findings
-
-Best practice: Co-locate all workflow agents on every runner (single-host, single-workspace loop)
-  One Runner · One Task Workspace
-    └──► Lead Agent coordination
-          → Design / architecture review
-          → Feature implementation
-          → Independent cross-review & acceptance by a different model
-          → Warm-session fixes & regression verification
-```
+::figure studio-runtime-co-location | Splitting hosts by agent (cross-host relay) vs. co-locating all workflow agents on every runner (single-workspace loop).
 
 ### 2. Four major gains from single-host co-location and local cross-review
 

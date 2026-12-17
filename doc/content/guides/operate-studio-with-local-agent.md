@@ -37,22 +37,7 @@ The sections below serve both as a complete overview for you and as an actionabl
 
 What turns a local coding agent from a Q&A assistant into an operator that can actually diagnose and resolve incidents is having both the **control plane** and the **data plane** inside one conversation:
 
-```text
-Administrator
-  │
-  ▼
-Local Coding Agent (Claude Code / Codex / Antigravity, etc.)
-  ├── Control plane: nb-studio CLI + nb-studio-cli skill
-  │     └──► NocoBase Studio Server (issues / agents / runtime status / log export)
-  │                 ▲
-  │                 │ scheduling / heartbeats / status reports
-  │                 ▼
-  └── Data plane: passwordless SSH / private overlay network
-        └──► NocoBase Studio Runtime Fleet
-              ├── runner-1 (runner logs · per-run logs · systemd · host metrics)
-              ├── runner-2 (runner logs · per-run logs · systemd · host metrics)
-              └── runner-3 (runner logs · per-run logs · systemd · host metrics)
-```
+::figure studio-local-ops-console | One local coding agent connects to Studio via the control plane (nb-studio) and to every runtime host via the data plane (SSH).
 
 | Path | How it works | What it enables |
 | --- | --- | --- |

@@ -1,70 +1,120 @@
 ---
 title: Operate Studio with a local agent
-metaDescription: Connect your workstation to NocoBase Studio and every runtime host so a local coding agent can onboard machines, inspect logs, run health checks, and fix issues from one place.
+metaDescription: Connect your everyday computer to both NocoBase Studio and all runtime hosts so a local coding agent can handle onboarding, health checks, log analysis, and fixes from one console.
 ---
 
-Once a team runs several NocoBase Studio runtimes in parallel, jumping back and forth between the Studio web UI and a handful of SSH terminals slows down every investigation. A much simpler setup is to turn the computer you already work on into a single operations console: connect it to **NocoBase Studio** and to **every runtime host**, then let your local coding agent (Claude Code, Codex, Antigravity, or another tool) handle provisioning, health checks, log analysis, and fixes.
+In NocoBase Studio, tasks execute automatically on cloud or on-premises runtimes (runners). As you add more projects and runtime hosts, administrators quickly run into the same day-to-day questions:
 
-## Start here: hand operations to your local agent
+- A task is stuck or failing—is it queued, hitting a model quota, failing in code or CI, or running into an OOM kill or host resource ceiling?
+- With several runtimes running in parallel, how do you get an instant view of overall load, disk headroom, tool sign-in status, and error logs?
+- When you need to adjust runner settings, clean up workspaces, or tune servers, how do you avoid jumping back and forth between the browser and half a dozen SSH terminals running commands by hand?
 
-You do not need to memorize commands, configure servers by hand, or dig through logs one host at a time. Follow these three steps in order, then delegate day-to-day operations to your local agent.
+The easiest way to operate Studio is not memorizing a long list of CLI commands—it is **turning the computer you already work on into a single operations console for NocoBase Studio**: connect it to both **NocoBase Studio** and **every runtime host**, then let your **local coding agent** (such as Claude Code, Codex, or Antigravity) handle log inspection, root-cause analysis, configuration updates, and verification.
 
-### Connect your local coding agent to Studio
+---
 
-1. Open the avatar menu in the top-right corner of Studio and choose **Use Studio in your agent** (Node.js 24 or later is required on your computer).
-2. Copy the generated setup instructions and paste them into your local coding agent.
-3. The agent downloads the matching `nb-studio` CLI from your Studio instance and starts sign-in. Approve the code in your browser, and the agent verifies your account and installs the official `nb-studio-cli` skill. See [Use a local Coding Agent](../studio/join/local-agent.md) for details.
+## Quickest start: set up your console in three steps, then hand everything to your local agent
 
-### Connect over SSH to every runtime host
+You do not need to memorize commands, install tools manually, or SSH into servers one by one to dig through logs. Three steps are all it takes to put your local computer in charge of everything from provisioning new hosts to daily troubleshooting:
 
-Give your local agent the SSH hostnames or IP addresses, usernames, ports, and key paths for your runtime machines (including brand-new hosts waiting to be set up). Have it organize them in `~/.ssh/config` and verify passwordless SSH access to each machine.
-
-Give each host a short SSH alias that **matches its runtime name in Studio** (for example `runner-1`, `runner-2`, `runner-3`). When Studio logs mention a runtime, the agent can SSH straight into that host without you translating IP addresses.
-
-### Delegate checks and operations to the agent
-
-With both Studio and your runtime hosts connected, share this guide and [Tune Studio runtimes for multi-agent work](optimize-studio-runtimes.md) with your local agent and ask in plain language:
+1. **Connect to NocoBase Studio**: Open the **avatar menu** in the top-right corner of Studio, click **Use Studio in your agent**, and paste the generated setup instructions into your local coding agent. The agent automatically downloads the version-matched `nb-studio` CLI, starts browser sign-in, verifies your identity, and installs the `nb-studio-cli` skill.
+2. **Connect to every runtime server**: Give your local agent the SSH address, username, port, and key details for each server (including fresh machines waiting to be set up). Have it organize them in `~/.ssh/config` using short aliases that match their Studio runtime names (such as `runner-1`, `runner-2`, `runner-3`) and verify passwordless SSH connectivity to every host.
+3. **Start all-in-one provisioning, health checks, and troubleshooting**: Once every server is reachable, share this guide and [Tune Studio runtimes for multi-agent work](optimize-studio-runtimes.md) with your local agent. Whether you want to install and sign in coding agents on a new host, connect the host to Studio as a runtime, roll out OS tuning, or inspect logs and fix live issues, one request to the agent is enough:
 
 ```prompt
-Check that nb-studio is signed in and that SSH works for runner-1, runner-2, and runner-3. Once everything is reachable, run a read-only health check across all three runtimes—cover Studio status, load, disk usage, tool sign-in, and recent errors—without changing anything yet.
+I have already connected this machine to Studio. Please read this NocoBase Studio local operations guide, set up SSH access to our servers, and run an initial check:
+1. Using the connection details below, organize ~/.ssh/config with short aliases matching our Studio runtime names (such as runner-1, runner-2, runner-3) and test passwordless SSH to each host: <enter server addresses, usernames, and private key paths>.
+2. For any fresh machines that are not initialized yet, I will follow up with Studio's runtime install command and the list of coding agents to install so you can install them remotely, guide me through sign-ins, and connect the runtimes.
+3. Once all hosts are reachable, run a read-only fleet health check summarizing each runtime's online status, active concurrency, system resources, tool authentication status, and recent error logs.
+Note: keep all checks read-only first; before installing packages, restarting services, deleting data, or changing system configs, show me the plan and wait for my confirmation.
 ```
 
-## Two paths from one workstation
+The sections below serve both as a complete overview for you and as an actionable reference your local agent can follow directly.
 
-A local coding agent can diagnose and fix real issues because it sees both the control plane and the underlying machines in a single session:
+---
 
-| Path | How it connects | What it covers |
+## Core architecture: one local entry point, two full paths
+
+What turns a local coding agent from a Q&A assistant into an operator that can actually diagnose and resolve incidents is having both the **control plane** and the **data plane** inside one conversation:
+
+```text
+Administrator
+  │
+  ▼
+Local Coding Agent (Claude Code / Codex / Antigravity, etc.)
+  ├── Control plane: nb-studio CLI + nb-studio-cli skill
+  │     └──► NocoBase Studio Server (issues / agents / runtime status / log export)
+  │                 ▲
+  │                 │ scheduling / heartbeats / status reports
+  │                 ▼
+  └── Data plane: passwordless SSH / private overlay network
+        └──► NocoBase Studio Runtime Fleet
+              ├── runner-1 (runner logs · per-run logs · systemd · host metrics)
+              ├── runner-2 (runner logs · per-run logs · systemd · host metrics)
+              └── runner-3 (runner logs · per-run logs · systemd · host metrics)
+```
+
+| Path | How it works | What it enables |
 | --- | --- | --- |
-| **Control plane (Studio view)** | `nb-studio` CLI + `nb-studio-cli` skill | Inspect issues, lead-agent routing, runtime online status, concurrency slots, tool authentication, and disk metrics; export merged logs; clear quota or model marks; create issues and post comments |
-| **Data plane (runtime hosts)** | Passwordless SSH + `~/.ssh/config` | Read runner daemon logs, per-run logs, `journalctl` memory peaks and OOM events, live process trees, and working directories; install tools, register runners, and apply system tuning after approval |
+| **Control plane (Studio-wide view)** | `nb-studio` CLI + official `nb-studio-cli` skill | Inspect issue progress, Lead Agent routing, runtime online status, concurrency slots, tool authentication, and disk space; export merged diagnostics logs; clear quota or unavailable-model marks; create issues and post comments |
+| **Data plane (host-level view)** | Passwordless SSH + standardized `~/.ssh/config` (paired with a private network such as Tailscale or WireGuard) | Inspect each runner's daemon logs, per-run logs, `journalctl` memory and OOM records, live process trees, and working directories; apply OS tuning and fixes directly after confirmation |
 
-### Inspect and manage Studio with `nb-studio`
+---
 
-`nb-studio` loads its commands dynamically from the connected Studio server, stores your session in the system keychain, and runs with your own account permissions. Common operations commands include (see [nb-studio commands](../studio/reference/cli.md) for the full reference):
+## Step 1: Connect your local computer to NocoBase Studio
 
-| Goal | Command |
-| --- | --- |
-| Verify identity and permissions | `nb-studio whoami --json`, `nb-studio whoami --missing` |
-| List all runtimes, slots, tool auth, and disk space | `nb-studio runtime list --json` |
-| Inspect recent runs on a runtime | `nb-studio runtime runs <runtime-id> --json` |
-| Check active work and workspace diagnostics | `nb-studio runtime work <runtime-id>`, `nb-studio runtime workspaces <runtime-id>` |
-| Inspect online agents and lead-agent settings | `nb-studio agent list --json`, `nb-studio project-manager get --json` |
-| Clear recovered quota or unavailable-model marks | `nb-studio runtime quota clear ...`, `nb-studio runtime model clear ...` |
-| Export a Studio and runner diagnostics bundle | `nb-studio logs export --out diag.tar.gz --days 1 --runner runner-1` |
-| Merge a bundle into one local JSONL timeline | `nb-studio logs timeline diag.tar.gz --request-id <request-id>` |
+### One-click setup from Studio (recommended)
 
-When your computer connects to both staging and production Studio instances, confirm the active profile or pass `--profile` explicitly before running commands:
+You do not need to hunt for packages or type a sequence of bootstrap commands to set up `nb-studio`:
+
+1. Open the **avatar menu › Use Studio in your agent** in the top-right corner of Studio (Node.js 24+ is required locally).
+2. Copy the generated setup instructions and paste them directly to your local coding agent.
+3. The agent downloads the matching `nb-studio` CLI from your Studio instance and launches sign-in. Once you check the code in your browser and click **Approve**, the agent runs `whoami` to verify your account and installs the official `nb-studio-cli` skill automatically.
+
+Key benefits and mechanics:
+
+- **Secure credential storage**: Your session is stored in the OS keychain (such as macOS Keychain) rather than plain-text files, and the CLI strictly inherits your own Studio account permissions.
+- **Dynamic command discovery**: `nb-studio` commands come dynamically from your Studio server version and permissions. With the `nb-studio-cli` skill installed, your agent checks `nb-studio --help` and `nb-studio docs <command>` first and reads structured `--json` output instead of guessing flags.
+- **Multiple environments and updates**: If your computer connects to both staging and production Studio servers, repeat the setup flow or switch profiles and update with:
 
 ```bash
 nb-studio profile list
 nb-studio profile use <profile-name>
+# Or specify the profile per command to avoid changing your default
 nb-studio --profile <profile-name> runtime list --json
+
+# Keep the local CLI and skill in sync after Studio upgrades
 nb-studio update
 ```
 
-### Reach every runtime host over SSH
+### Frequently used `nb-studio` operations commands
 
-Use a dedicated SSH key, keepalive intervals, and aliases matching Studio's runtime names in `~/.ssh/config`. For runtimes hosted on internal servers, connect over your corporate VPN or a private overlay network (such as Tailscale or WireGuard) instead of exposing SSH directly to the public internet.
+You do not have to run these manually, but knowing what is available helps you direct your agent with precision:
+
+| Goal | Command |
+| --- | --- |
+| Check your identity and available/missing permissions | `nb-studio whoami --json`, `nb-studio whoami --missing` |
+| List all runtimes, slots, tool authentication, and disk space | `nb-studio runtime list --json` |
+| View recent runs on a runtime | `nb-studio runtime runs <runtime-id> --json` |
+| Inspect active work and workspace diagnostics on a runtime | `nb-studio runtime work <runtime-id>`, `nb-studio runtime workspaces <runtime-id>` |
+| Inspect online agents and Lead Agent routing configuration | `nb-studio agent list --json`, `nb-studio project-manager get --json` |
+| Clear recovered quota or unavailable-model marks | `nb-studio runtime quota clear ...`, `nb-studio runtime model clear ...` |
+| Export a combined Studio and runner diagnostics archive | `nb-studio logs export --out diag.tar.gz --days 1 --runner runner-1` |
+| Merge a diagnostics archive into one local JSONL timeline | `nb-studio logs timeline diag.tar.gz --request-id <request-id>` |
+
+---
+
+## Step 2: Connect over SSH to every runtime host
+
+Studio's UI status alone cannot always reveal OS-level causes such as kernel OOM kills, exhausted thread limits, orphaned processes eating RAM, or filesystem permission errors. Passwordless SSH from your workstation lets your local agent inspect the host directly in seconds.
+
+### Configuration guidelines
+
+1. **Match Studio's runtime names exactly**: Define short aliases in `~/.ssh/config` that match each runtime's name in Studio (for example `runner-1`, `runner-2`, `runner-3`). When an alert names a runtime, the agent can run `ssh runner-2` immediately without looking up IP addresses.
+2. **Use a dedicated key and keepalives**: Configure a single `ed25519` key with `IdentitiesOnly yes` and `ServerAliveInterval 30` so fleet-wide checks never stall on key retries or idle disconnects.
+3. **Prefer private networking for internal hosts**: For runtimes hosted on office or internal virtualization hosts, connect over your corporate VPN or a private mesh network (such as Tailscale or WireGuard) rather than exposing SSH directly to the public internet.
+
+Example `~/.ssh/config`:
 
 ```sshconfig
 Host runner-1
@@ -84,76 +134,104 @@ Host runner-2
     StrictHostKeyChecking accept-new
     ServerAliveInterval 30
     ServerAliveCountMax 6
+
+Host runner-3
+    HostName <runner-3-host-or-ip>
+    User <runner-user>
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    StrictHostKeyChecking accept-new
+    ServerAliveInterval 30
+    ServerAliveCountMax 6
 ```
 
-## Where to find all four log layers
+---
 
-During troubleshooting, your local agent combines four layers of logs depending on where the symptom appears (see also [nocobase-runner commands](../studio/reference/runner.md)):
+## All four log layers at a glance (tell your agent where to look)
 
-| Layer | Location or command | What it tells you |
+Organizing logs into four layers lets both people and agents jump straight to the right source in seconds:
+
+| Layer | Location or command | Typical troubleshooting use |
 | --- | --- | --- |
-| **Merged cross-service timeline** | `nb-studio logs export` + `nb-studio logs timeline` | Combines Studio server logs and selected runner logs into one chronological JSONL timeline by request ID |
-| **Runner daemon log** | Remote `~/.nocobase-runner/logs/runner.YYYY-MM-DD.000000.log` (or `nocobase-runner logs`) | Heartbeat timeouts, claim errors, worker start/exit codes, scheduled garbage collection, and pnpm store pruning |
-| **Per-run execution log** | Remote `~/.nocobase-runner/logs/runs/YYYY-MM-DD/<runId>.log` | Repository checkouts, branches and submodules, host CLI credential wrapping, and coding-tool errors |
-| **System and kernel logs** | Remote `journalctl --user -u nocobase-runner`, `dmesg` | cgroup memory and swap peaks, kernel OOM killer events, service exit codes, and restart counts |
+| **L1: End-to-end merged logs** | `nb-studio logs export` + `nb-studio logs timeline` | Merge Studio server logs and selected runner logs into a single chronological JSONL timeline to trace a request or dispatch across boundaries |
+| **L2: Runner daemon logs** | Remote `~/.nocobase-runner/logs/runner.YYYY-MM-DD.000000.log` (or `nocobase-runner logs`) | Investigate heartbeat timeouts, claim failures, worker start/exit codes, scheduled GC, and pnpm store pruning |
+| **L3: Per-run execution logs** | Remote `~/.nocobase-runner/logs/runs/YYYY-MM-DD/<runId>.log` | Investigate repository checkouts, branches and submodules, host tool credential wrapping, and coding agent errors |
+| **L4: System and kernel logs** | Remote `journalctl --user -u nocobase-runner`, `dmesg` | Investigate cgroup memory and swap peaks, kernel OOM killer events, service exit codes, and restart counts |
 
-## Common workflows to delegate
+---
 
-### Set up and connect a new runtime from scratch
+## Let the agent do the work: 6 high-frequency operational workflows
 
-Once your workstation can SSH into a fresh Linux host, the local agent can handle the entire onboarding flow—installing your team's coding tools, walking you through tool sign-ins, registering `nocobase-runner`, and applying system tuning. Copy the one-line install command from **Agent management › Runtimes › Add runtime** in Studio (or have the agent create a registration token with `nb-studio`), then hand it to your local agent:
+With both paths connected, you rarely need to type operational commands by hand—from bringing up a brand-new server to daily checks and incident response, just direct your local coding agent in plain language.
 
-```prompt
-Set up runner-3 as a shared Studio runtime: install our team's coding tools and send me the sign-in links or prompts whenever browser authorization is needed. Then register and start nocobase-runner using the install command below, apply the tuning checklist from "Tune Studio runtimes for multi-agent work", and verify that it comes online with every tool authenticated.
-```
+### Scenario 1: Provision a new runtime end to end (install coding agents, sign in, connect to Studio)
 
-### Run a fleet-wide health check
-
-Combine Studio's reported status with live host metrics in one summary table to spot disk pressure, missing swap on a new VM, expired tool logins, or configuration drift:
+As long as your workstation can SSH into a fresh server, installing your team's coding agents, walking through account sign-ins, and connecting the machine to NocoBase Studio can all be delegated to your local coding agent:
 
 ```prompt
-Run a health check on runner-1, runner-2, and runner-3. Compare Studio's online status, active slots, and tool sign-in state with each host's CPU load, memory, swap/ZRAM, disk usage, and any OOM kills or restarts in the last 24 hours. Present the results in a single table.
+Please set up the new server runner-3 as a shared NocoBase Studio runtime:
+1. Under the runner system user on runner-3, install all coding agents used across our workflow (for example: <list your team's tools, such as Claude Code / Codex / Antigravity CLI / DeepSeek Harness / OpenCode>) and confirm they are all on the service PATH;
+2. Start sign-in or credential setup for each tool—whenever browser approval, a one-time code, or a credential is required from me, send me the link and steps;
+3. Install, register, and start nocobase-runner as a background service using this Studio runtime command (or generate a registration token via nb-studio): <paste the command from Studio "Agent management › Runtimes › Add runtime">;
+4. Apply the OS and systemd tuning from "Tune Studio runtimes for multi-agent work", then verify with nb-studio runtime list that the host is online and every tool is authenticated.
 ```
 
-### Trace a stuck or failing issue end to end
-
-Instead of hunting through UI tabs and terminals for run IDs, give the agent the issue key directly:
+### Scenario 2: One-command fleet health check
 
 ```prompt
-Find out why APP-123 is stuck. Check which runtime picked up its latest runs in Studio, inspect the diagnostics logs along with the run log and workspace state on that host, and tell me the root cause and recommended fix without making changes yet.
+Check all online shared runtimes (runner-1, runner-2, runner-3) using both nb-studio and SSH:
+1. Studio side: online status, concurrency slots and active runs, enabled tools and authentication status, and free disk space;
+2. Host side: CPU load, RAM and Swap/ZRAM usage, disk utilization, and any OOM kills or service restarts over the last 24 hours;
+3. Configuration consistency: verify that systemd memory limits, OOMPolicy, thread limits, and Node heap settings match across hosts.
+Summarize the results in a table and highlight any anomalies or configuration drift.
 ```
 
-### Roll out runtime tuning across hosts
-
-Share [Tune Studio runtimes for multi-agent work](optimize-studio-runtimes.md) with your local agent so it audits drift first and rolls out approved changes consistently:
+### Scenario 3: Trace a stuck or failed task end to end
 
 ```prompt
-Compare runner-1, runner-2, and runner-3 against "Tune Studio runtimes for multi-agent work" and list any missing OS or systemd settings per host. Wait for my confirmation before applying changes, then reload the services and verify every value took effect.
+Issue APP-123 has not moved forward for a while—please find out why:
+1. Use nb-studio to inspect the issue details, comments, and recent runs to identify which runtime handled it;
+2. If helpful, export today's diagnostics logs for that runtime and filter them with logs timeline;
+3. SSH into that runtime to inspect the per-run log, workspace state, and active process tree.
+Tell me whether the root cause is code/CI, a model quota or rate limit, or a host resource issue, and recommend next steps (do not change anything live yet).
 ```
 
-### Recover quickly from disk, orphan-process, or quota incidents
+### Scenario 4: Roll out runtime optimizations across hosts and verify each one
 
-- **Low disk space**: Have the agent check `nb-studio runtime workspaces <id>` for large or unpushed directories, preview cleanup with `nocobase-runner gc`, and run `nocobase-runner gc --ended --apply` once confirmed.
-- **Lingering dev or test processes**: Have the agent inspect processes tied to finished workspaces (such as orphaned `vite`, `tsx`, or browser test processes) and terminate only that process tree without restarting the runner.
-- **Recovered tool quotas or models**: Once limits reset or sign-in is restored on the host, have the agent run `nb-studio runtime quota clear` or `nb-studio runtime model clear` so scheduling resumes immediately.
-
-### Turn operational findings into tracked issues
-
-When log analysis uncovers a bug in project scripts, configuration, or platform behavior, close the loop in the same conversation:
+Combine this console with [Tune Studio runtimes for multi-agent work](optimize-studio-runtimes.md) by handing both the guide and your host list to the local agent:
 
 ```prompt
-Summarize the error logs and reproduction details we just found—with any tokens, keys, or private addresses removed—and create a bug issue in the right Studio project. Leave it in Backlog without starting it.
+Compare runner-1, runner-2, and runner-3 against the standard configuration in "Tune Studio runtimes for multi-agent work" and identify any missing OS or systemd settings.
+List the per-host differences and planned changes first; once I confirm, apply them host by host, reload services, and verify every setting is active.
 ```
 
-## Safety and operational guardrails
+### Scenario 5: Fast incident mitigation
 
-> [!WARNING] Inspect read-only first, confirm before mutating
-> Restarting `nocobase-runner.service` interrupts active runs, and `nocobase-runner gc --apply` deletes completed workspaces. Before any service restart, kernel parameter change, cleanup, or credential revocation, have the agent show the exact diff and commands and wait for your approval.
+- **Disk space warning**: Have the agent run `nb-studio runtime workspaces <id>` to spot large directories and unpushed workspaces, preview cleanup on the host with `nocobase-runner gc`, and run `nocobase-runner gc --ended --apply` after confirmation.
+- **Lingering dev or test processes consuming RAM**: Have the agent check over SSH for orphaned `vite`, `tsx`, or browser test processes belonging to finished workspaces and terminate only that process tree without interrupting other runs on the same host.
+- **Recovered tool quotas or models**: Once tool authentication or quota resets on the host, have the agent run `nb-studio runtime quota clear` or `nb-studio runtime model clear` to resume dispatch immediately.
 
-- **Redact secrets everywhere**: Runtime environments and configs may hold model tokens or API keys. Strip all credentials, passwords, and private addresses before pasting findings into issues or reports.
-- **Check the active profile**: If you manage multiple Studio servers, verify `nb-studio whoami` or pass `--profile` explicitly before making changes.
-- **Keep personal credentials off shared runtimes**: Your local `nb-studio` login carries your personal permissions—keep it on your controlled workstation rather than copying it onto shared runtime machines.
+### Scenario 6: File tracked issues straight from troubleshooting
 
-## Next steps
+When your local agent uncovers a bug in project code, scripts, or platform configuration while reading logs, turn it into a tracked issue without leaving the conversation:
 
-With your local operations console in place, read [Tune Studio runtimes for multi-agent work](optimize-studio-runtimes.md)—or send it directly to your local agent—to maximize concurrency, stability, and token efficiency across your runtime hosts.
+```prompt
+Redact any sensitive details from the error logs and reproduction context we just found, then use nb-studio to create a bug issue in the appropriate project (leave it in Backlog without starting it) so Studio's agent team can pick it up and fix it.
+```
+
+Investigate → gather evidence → open an issue for Studio's agent team → ship and auto-update—the entire loop closes inside a single local agent conversation.
+
+---
+
+## Safety and operational discipline
+
+When delegating operational work to a local coding agent, stick to four guardrails:
+
+1. **Read-only first, always confirm mutations**: Let the agent run read-only status checks, log collection, and root-cause analysis freely. For anything with side effects—restarting `nocobase-runner.service` (which interrupts active runs), running `gc --apply`, editing `/etc/sysctl.d`, changing concurrency, or revoking credentials—always require a preview plan and explicit approval first.
+2. **Never leak secrets**: Runtime environments and config files may contain model OAuth tokens or API keys. Whenever asking the agent to summarize host configs or file issues in Studio, explicitly require redacting all tokens, keys, passwords, and private addresses.
+3. **Verify the active profile first**: If your computer is signed in to multiple Studio instances, check `nb-studio whoami` or pass `--profile` explicitly so staging actions never hit production.
+4. **Keep personal credentials off shared runtimes**: Your local `nb-studio` session carries your personal account permissions—keep it on your controlled workstation and never copy it onto shared runtime machines.
+
+---
+
+With your local operations console ready, your agent can take over day-to-day operations end to end. Next, read [Tune Studio runtimes for multi-agent work](optimize-studio-runtimes.md) for the complete reference setup that maximizes throughput while minimizing hardware use, token spend, and turnaround time—and hand that guide straight to your local agent to roll out.

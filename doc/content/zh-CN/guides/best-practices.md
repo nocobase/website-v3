@@ -1,6 +1,6 @@
 ---
-title: 最佳实践
-metaDescription: 用 NocoBase Core 和 Studio 开发业务系统时的经验和技巧。
+title: 在 Studio 中梳理需求与日常协作
+metaDescription: 用 NocoBase Studio 梳理需求、围绕项目提问，以及跨团队提出清晰需求的实用技巧。
 ---
 
 ## 在 Studio 里先聊清楚需求，再建任务

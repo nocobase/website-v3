@@ -9,7 +9,7 @@ The **Mailboxes** foundation is provided by the default-enabled `@nocobase/app-p
 - **Member self-service**: **Personal settings › Integrations › My mailboxes** (`/me/mail`)
 - **Business pages**: **Mailboxes** (`/mail`) and **Team mailboxes** (`/mail/team`), which are not in the left main menu by default; turn on their navigation entries when needed or open the paths directly
 
-## System settings: providers, logs, and runtime configuration
+## System settings
 
 Under **System settings › Communications › Mailboxes**, administrators configure mail providers, review every account and log across the app, and adjust sync and push settings. When an account's authorization has lapsed, or syncs or sends have failed in the last 24 hours, a banner at the top shows a reminder with links to the filtered results.
 
@@ -31,7 +31,7 @@ When configuring providers and runtime settings, pay attention to three groups o
 - **Sync and log retention**: mailboxes sync incrementally every `5` minutes by default (minimum `1` minute) and fetch `100` messages per batch (range `1–200`; lower it if you hit rate limits). Finished sync and send logs are kept for `90` days by default; enter `0` to keep them forever.
 - **Receive new mail instantly**: when turned on, Gmail (Pub/Sub) and Microsoft 365 (Graph subscriptions) push new mail to the app as it arrives. This requires a public HTTPS address. Turning it on generates a push secret and shows, once, the full callback address to enter in Google Cloud. IMAP / SMTP supports scheduled sync only.
 
-## Personal settings: connect mailboxes and manage signatures, templates, and labels
+## Personal settings
 
 Members with permission to use mail can open **Personal settings › Integrations › My mailboxes** to manage their mailbox accounts and the material they reuse when sending:
 

@@ -1,0 +1,547 @@
+---
+title: 部门
+description: 接入社区版部门插件：放置部门页面，给业务表加 departmentId 并按部门授权，回填历史数据，新建记录时写入部门，按部门筛选列表，在服务端查询成员、负责人和上级，嵌入组件或接管页面与接口。
+---
+
+## 提供的能力
+
+### 适用版本与前置条件
+
+- **版本与包**：NocoBase 3 社区版及以上，包 `@nocobase/app-plugin-department`。插件不预装，需要在应用中注册后执行迁移，方法见[管理插件](../../developing-apps/manage-plugins.md)。
+- **依赖**：用户、身份认证、权限和并发插件。默认应用模板都已包含，不需要额外改造。
+- **互斥**：不能与已废弃的旧组织插件 `organization` 同时启用，两者都会写用户的主部门字段。
+- **企业版**：Excel 导入、直属上级、组织架构图和汇报关系图由 `@nocobase/app-plugin-department-pro` 提供，见[部门（企业版）](department-pro.md)。
+
+管理员和使用者的界面操作见[部门用户指南](../../../manual/foundation/departments.md)。
+
+### 插件提供什么，应用需要做什么
+
+| 能力 | 插件提供什么 | 应用如何使用 |
+| --- | --- | --- |
+| 管理页面 | **部门与成员**、**职位管理** 两个页面，默认在 **系统设置 › 部门** | 默认即可用；也可以挂到应用菜单、嵌入自定义页面或接管 |
+| 数据范围 | 角色中的「本部门」「本部门及以下」 | 给需要按部门授权的业务表加 `departmentId` 字段，在角色中选择 |
+| 服务端查询 | 查询、数据范围筛选、业务部门来源、扩展点四个服务 Token | 在业务接口或审批等服务端逻辑中调用 |
+| 按部门选人 | 四类人员范围：部门成员、部门负责人、某人的主部门负责人、某人的第 N 级上级 | 经用户插件现有的人员范围服务解析 |
+| 前端组件 | `DepartmentSelect`、`DepartmentFilterTree`、`DepartmentPeoplePicker`、`DepartmentName`、`useMyDepartments`；可嵌入页面 `DepartmentMembersPage`、`DepartmentPositionsPage`；客户端扩展 Token `departmentClientExtensionsToken` | 在业务表单和列表中使用 |
+| 命令行 | 由管理接口派生的 `department …` 命令，例如 `department users sync-primary` | 运维核对与脚本 |
+| 开发指引 | 随包 Skill `nocobase-app-plugin-department` | 开发 Agent 接入时读取 |
+
+应用自己要做的只有四件事：给需要按部门授权的业务表加 `departmentId`；按需回填历史数据；在写接口里校验提交的部门；在角色里选择数据范围。不需要维护业务表清单，也不需要改权限、用户或审批插件。
+
+### 页面、路由与权限
+
+| 页面 | 路由名（id 前缀 `@nocobase/app-plugin-department:`） | 默认路径 |
+| --- | --- | --- |
+| 部门（设置分组） | `department` | `/settings/department` |
+| 部门与成员 | `members`，菜单副本 `menuMembers` | `/settings/department/members` |
+| 职位管理 | `positions`，菜单副本 `menuPositions` | `/settings/department/positions` |
+
+权限：
+
+- **页面权限**：`settings.department`。
+- **资源 `department`**：`read` 查看部门、成员和职位；`manage` 增删改，标记为高风险。插件不预置权限集，管理员角色按平台规则拥有全部资源。
+- **只需登录的三个接口**：业务表单要显示部门名称、让用户选部门，因此以下接口不要求 `department.read`：
+
+| 接口 | 返回 | 不返回 |
+| --- | --- | --- |
+| `GET /api/departments/me` | 当前用户本人的进行中任职：`id`、`name`、`path`、`isPrimary`、`isLeader`、`positionName`，主部门在前；非真人返回空数组；不接受 `userId` 参数 | 他人的任职、成员名单、负责人 |
+| `GET /api/departments/options` | 按业务部门来源计算的可选部门及其祖先：`id`、`name`、`parentId`、`path`、`selectable` | 成员、负责人 |
+| `GET /api/departments/names` | 按 id 取名称与路径，带 `deleted` 标记，每次最多 200 个 id | 成员、负责人 |
+
+成员、负责人、部门详情、部门树等其他读接口仍需 `department.read`，无权时返回 403 `PERMISSION_DENIED`。
+
+## 使用场景与示例
+
+以下示例以合同表 `contracts` 为业务表。代码按插件公开契约编写，表名、文件位置和处理函数的写法沿用你的应用结构。
+
+### 启用插件并放置页面
+
+**目标与前提**：人事管理员希望在应用的「人事」菜单下打开部门与成员页，职位管理仍留在系统设置。插件已注册。
+
+```prompt
+我们启用了部门插件，想把「部门与成员」放到应用的「人事」菜单下，职位管理还放在系统设置里。
+```
+
+客户端插件选项 `routes` 按页面选择位置：
+
+```ts
+// client/plugins.ts（节选）
+import department from '@nocobase/app-plugin-department/client';
+
+export default [
+  // ...
+  department({
+    routes: {
+      settings: { pages: ['positions'] },
+      menu: { path: '/hr', pages: ['members'] },
+    },
+  }),
+];
+```
+
+- `settings` 默认为 `true`，即两个页面都在系统设置；也可以写 `{ pages: [...] }` 只放部分页面。
+- `menu` 为 `{ path, parent?, order?, pages }`。路径不能是 `/`、`/settings`、`/me`、`/api`、`/assets`。
+- 菜单中的页面使用独立的路由名（`menuMembers` 等），与系统设置中的页面共用同一套权限；路由 id 和权限不会因位置改变。
+
+**完成的标志**：「人事」菜单下有部门与成员页，系统设置的 **部门** 只剩职位管理；没有页面权限 `settings.department` 的账号看不到这个菜单项。
+
+### 让业务表支持按部门授权
+
+**目标与前提**：销售主管只能看到本部门的合同。合同表在应用的主数据源中，并且已注册为授权资源。
+
+```prompt
+合同要按部门管理：每份合同记录所属部门，角色里能选「只看本部门」或「本部门及以下」。
+```
+
+字段名固定为 `departmentId`，类型与部门 id 一致（字符串，长度 64），并建索引：
+
+```ts
+// database/main/migrations/202612200001_add_contract_department.ts
+import { defineMigration } from '@nocobase/db';
+
+export default defineMigration({
+  name: '202612200001_add_contract_department',
+  async up({ builder }) {
+    await builder.alterCollection('contracts', (c) => {
+      c.string('departmentId', { length: 64 }).nullable();
+      c.index('departmentId');
+    });
+  },
+  async down({ builder }) {
+    await builder.dropField('contracts', 'departmentId');
+  },
+});
+```
+
+迁移执行后，管理员在[角色与权限](../../../manual/foundation/roles-and-permissions.md)中为合同的操作选择 **本部门** 或 **本部门及以下**。
+
+- 只有主数据源中、已注册为授权资源、且有 `departmentId` 标量字段的表会出现这两项。没有这个字段的表不会出现，也不需要加。
+- 不支持其他字段名，也不提供字段映射；不需要在部门插件里登记业务表清单。
+- 资源注册方可以限定本资源能选哪些数据范围，部门插件沿用这个规则。
+- 删除这个字段或改成关系字段前，先调整用到部门范围的角色；否则带部门范围的请求会被拒绝（403）。
+
+**完成的标志**：在角色中为合同配置数据范围时出现两项部门范围；只选「本部门」的用户读合同列表时，只返回 `departmentId` 属于他任职部门的记录。
+
+### 回填历史数据
+
+**目标与前提**：合同表已有记录，新加的 `departmentId` 为空。先在部门插件里建好部门并加好成员，再回填。
+
+```prompt
+合同表刚加了所属部门字段，帮我把已有合同补上部门：按合同负责人的主部门填，没有负责人的按创建人的主部门填。补完告诉我还有多少条是空的。
+```
+
+规则：
+
+1. 按合同负责人的主部门回填；
+2. 没有负责人，或负责人没有主部门时，按创建人的主部门回填；
+3. 仍为空的记录，只有记录负责人（按「我拥有的记录」）和能看全部记录的人看得到。
+
+用户的主部门在用户表的 `departmentId` 字段。下面假设合同的负责人和创建人字段为 `ownerId`、`createdById`；表名和列名按你的数据库实际命名调整。
+
+```sql
+-- PostgreSQL / SQLite
+UPDATE contracts
+SET "departmentId" = (SELECT u."departmentId" FROM "user" u WHERE u.id = contracts."ownerId")
+WHERE "departmentId" IS NULL AND "ownerId" IS NOT NULL;
+
+UPDATE contracts
+SET "departmentId" = (SELECT u."departmentId" FROM "user" u WHERE u.id = contracts."createdById")
+WHERE "departmentId" IS NULL AND "createdById" IS NOT NULL;
+```
+
+```sql
+-- MySQL
+UPDATE contracts c
+JOIN `user` u ON u.id = c.ownerId
+SET c.departmentId = u.departmentId
+WHERE c.departmentId IS NULL AND u.departmentId IS NOT NULL;
+
+UPDATE contracts c
+JOIN `user` u ON u.id = c.createdById
+SET c.departmentId = u.departmentId
+WHERE c.departmentId IS NULL AND u.departmentId IS NOT NULL;
+```
+
+```sql
+-- SQL Server
+UPDATE c SET c.[departmentId] = u.[departmentId]
+FROM [contracts] c JOIN [user] u ON u.[id] = c.[ownerId]
+WHERE c.[departmentId] IS NULL AND u.[departmentId] IS NOT NULL;
+
+UPDATE c SET c.[departmentId] = u.[departmentId]
+FROM [contracts] c JOIN [user] u ON u.[id] = c.[createdById]
+WHERE c.[departmentId] IS NULL AND u.[departmentId] IS NOT NULL;
+```
+
+回填前后各统计一次仍为空的记录：
+
+```sql
+SELECT COUNT(*) FROM contracts WHERE departmentId IS NULL;
+```
+
+要随应用升级自动执行时，把回填写成一个新的不可逆迁移，放在添加字段的迁移之后，写法见[回填与转换历史数据](../../framework/database/migrations.md#回填与转换历史数据)。随包 Skill 的 `backfill.md` 给出四种数据库的迁移写法。
+
+**完成的标志**：回填后统计到的空记录数符合预期（通常只剩负责人和创建人都没有主部门的记录）；抽查几条合同，所属部门与负责人的主部门一致。
+
+### 新建记录时写入部门
+
+**目标与前提**：销售新建合同时可以从自己任职的部门里选一个，不选时默认主部门；不能提交别的部门。
+
+```prompt
+新建合同时，让销售从自己所在的部门里选所属部门，默认选主部门；不能选别的部门。
+```
+
+**服务端**：未传部门时取创建人的主部门；传了部门时，用业务部门来源校验，不信任浏览器传来的值。内置来源有 `any`（全部活动部门）、`mine`（我的进行中任职部门）、`mineAndBelow`（我的任职部门及下级）。
+
+```ts
+// 合同创建接口的处理逻辑（节选）
+import { departmentSourcesToken } from '@nocobase/app-plugin-department/server/tokens';
+
+const sources = app.container.resolve(departmentSourcesToken);
+
+// actorId：当前登录用户；connection：本次写入的事务连接
+if (input.departmentId) {
+  await sources.assertSelectable('mine', actorId, [input.departmentId], connection);
+}
+```
+
+`assertSelectable` 在部门不在可选范围内时抛出 `DEPARTMENT_NOT_SELECTABLE`（400），记录不会写入。业务需要自己的规则时，用 `register({ key, resolve(userId, ctx) })` 登记新的来源，`resolve` 返回可选部门 id 数组或 `'all'`；`register` 返回移除函数。
+
+**前端**：
+
+```tsx
+import { DepartmentSelect } from '@nocobase/app-plugin-department/client';
+
+<DepartmentSelect source="mine" defaultToPrimary value={value} onChange={onChange} />
+```
+
+- `defaultToPrimary` 默认填当前用户的主部门；主部门不在来源范围内时留空。
+- 不可选的部门仍在树里显示以保持层级，灰显并标 **不在可选范围内**。
+
+**完成的标志**：只在测试部任职的用户，下拉里只有测试部可选；绕过界面提交销售部 id 时，接口返回 400 `DEPARTMENT_NOT_SELECTABLE`，合同未写入。
+
+### 在列表中按部门筛选
+
+**目标与前提**：合同列表左侧有部门树，可以选部门并决定是否含下级，筛选结果与数据范围一致。
+
+```prompt
+合同列表左边加一个部门树，点部门只看这个部门的合同，可以选是否包含下级部门。
+```
+
+**前端**：`DepartmentFilterTree` 的值为 `{ departmentIds, includeDescendants }`，作为查询参数传给合同列表接口。
+
+```tsx
+import { DepartmentFilterTree } from '@nocobase/app-plugin-department/client';
+
+<DepartmentFilterTree
+  variant="sidebar"
+  value={filter}
+  onChange={setFilter} // { departmentIds: string[]; includeDescendants: boolean }
+/>
+```
+
+**服务端**：用 `departmentFilter` 生成筛选条件，与角色的记录范围同时生效。
+
+```ts
+import { departmentScopeServiceToken } from '@nocobase/app-plugin-department/server/tokens';
+
+const scope = app.container.resolve(departmentScopeServiceToken);
+const filter = await scope.departmentFilter({
+  userId: actorId,
+  scope: 'departments',
+  departmentIds: query.departmentIds,
+  includeDescendants: query.includeDescendants,
+});
+if (filter === false) {
+  // 非真人：没有可匹配的记录，返回空列表
+}
+// 把 filter 与业务筛选合并后，按惯例经 ctx.policy() / withPolicy() 查询合同
+```
+
+- `scope` 可以是 `'mine'`、`'mineAndBelow'` 或 `'departments'`。`'mine'`、`'mineAndBelow'` 与角色中「本部门」「本部门及以下」的结果一致。
+- 生成的条件固定作用于 `departmentId` 字段，用于你自己的主库表。
+- 非真人返回 `false`；读取部门数据失败时抛错，不会退回成全部记录。
+
+![原型示意：「选择上级部门」弹窗。DepartmentSelect 和 DepartmentFilterTree 使用同样的部门树交互，业务表单中不可选的部门显示为「不在可选范围内」](/assets/manual/foundation/departments/08-choose-parent.png)
+
+**完成的标志**：选测试部并关闭「含下级部门」时只列测试部的合同；同一用户用 `scope: 'mineAndBelow'` 得到的合同，与角色选「本部门及以下」时一致。
+
+### 按部门查询人员与上级
+
+**目标与前提**：服务端逻辑（例如审批或通知）需要按部门找成员、负责人或某人的上级。
+
+```prompt
+合同提交后要通知所属部门的负责人；如果那个部门没有负责人，就通知提交人的上一级上级。
+```
+
+查询服务只供服务端进程内调用，不对浏览器开放：
+
+```ts
+import { departmentQueryServiceToken } from '@nocobase/app-plugin-department/server/tokens';
+
+const departments = app.container.resolve(departmentQueryServiceToken);
+
+const leaders = await departments.leadersOf([contract.departmentId], { connection });
+// { [departmentId]: DepartmentPerson[] }，部门没有负责人时为空数组，不向上找
+
+const superiors = await departments.superiorsOf([submitterId], { levels: 1, connection });
+// { [userId]: { levels: DepartmentPerson[][], fallback } }
+```
+
+| 方法 | 用途 |
+| --- | --- |
+| `membersOf(departmentIds, { includeDescendants?, connection? })` | 部门成员，每人一次 |
+| `leadersOf(departmentIds, { connection? })` | 各部门的全部负责人，只看本部门 |
+| `departmentsOf(userIds, { connection? })` | 每人所在部门，主部门在前，带 `isLeader`、`position`、`ancestorIds` |
+| `superiorsOf(userIds, { levels, type?, fromAssignmentId?, connection? })` | 每人第 1 到第 N 级上级，每级可能多人 |
+| `departmentsById(ids, { connection? })` | 按 id 取部门 |
+
+- 全部只读、批量；传入调用方的事务 `connection` 时在同一事务里读取，能读到本事务刚写入的任职。
+- `DepartmentPerson` 为 `{ id, name, username, disabled }`。停用账号照样返回并标 `disabled: true`，已删除的账号不返回。
+- 数据中存在环时安全停止，已出现的人不会重复。
+
+**按部门选人**：插件在用户插件的人员范围服务中登记四类条件，key 稳定不变：
+
+| key | 参数 | 结果 |
+| --- | --- | --- |
+| `department.members` | `{ departmentIds, includeDescendants? }` | 部门成员 |
+| `department.leaders` | `{ departmentIds }` | 指定部门的全部负责人；部门没有负责人时为空，不向上找 |
+| `department.subjectLeaders` | `{}`，需要参照人 | 参照人（如发起人）主部门的负责人；参照人没有主部门时为空 |
+| `department.subjectSuperiors` | `{ level, type? }`，需要参照人 | 参照人第 `level` 层的全部上级（不含前几层）；`type` 默认 `'department'`；越顶为空 |
+
+调用方式有两种，权限处理不同：
+
+- **经 HTTP `POST /api/users/scopes/resolve`**：用户插件要求 `users` 的 `view` 权限；不给参照人时按当前登录人解析，参照人对登录人隐藏或不存在返回 404，可见但无编辑权限返回 403；结果按登录人的人员查看范围过滤。不需要任何部门权限。
+- **进程内调用 `userScopeServiceToken.resolve`**：服务不检查参照人。代表某个用户调用时，调用方要自己检查参照人，并传入该用户的查看策略；没有传策略的结果不能直接作为受限的人员预览。
+
+相对条件缺少参照人时抛 `USER_SCOPE_SUBJECT_REQUIRED`；引用已删除的部门时抛 `USER_SCOPE_REFERENCE_NOT_FOUND`；`level` 不是正整数时抛 `INVALID_USER_SCOPE_PARAMS`。人员范围结果中不含停用账号；需要停用账号时用查询服务。
+
+**完成的标志**：测试部没有负责人时，`leadersOf` 对测试部返回空数组；研发中心有两位负责人时，研发中心普通成员的 `superiorsOf(..., { levels: 1 })` 返回这两位。
+
+### 嵌入组件与接管页面
+
+**目标与前提**：在自定义的人事工作台里直接放部门与成员页，或深度修改某个页面或接口。
+
+```prompt
+人事工作台里直接放部门与成员管理，不用再跳到系统设置。
+```
+
+**组件**（`@nocobase/app-plugin-department/client`）：
+
+| 名称 | 主要参数 | 用途 |
+| --- | --- | --- |
+| `DepartmentSelect` | `value`、`onChange`、`multiple?`、`source?`（默认 `'any'`）、`defaultToPrimary?`、`disabled?`、`placeholder?` | 业务表单选部门 |
+| `DepartmentFilterTree` | `value: { departmentIds, includeDescendants }`、`onChange`、`source?`、`variant?: 'sidebar' \| 'bar'` | 列表按部门筛选；手机上一律为 `bar` 形态 |
+| `DepartmentPeoplePicker` | `value: string[]`、`onChange`、`disabledUserIds?`（id → 原因）、`multiple?` | 按部门选人 |
+| `DepartmentName` | `id`、`mode?: 'name' \| 'path'` | 按 id 显示部门名称或路径；已删除的部门带「已删除」；同一渲染周期的请求会合并 |
+| `useMyDepartments()` | 返回 `{ data, loading }` | 当前用户的部门，主部门在前 |
+
+![原型示意：「选择要添加的人员」弹窗，DepartmentPeoplePicker 提供同样的全部人员、未分配人员和部门树浏览](/assets/manual/foundation/departments/10-choose-people.png)
+
+**嵌入页面**：`DepartmentMembersPage`、`DepartmentPositionsPage` 不需要参数，组件内部检查 `department.read` / `manage`，无权时显示无权状态。
+
+```tsx
+import { DepartmentMembersPage } from '@nocobase/app-plugin-department/client';
+
+export default function HrWorkbench() {
+  return <DepartmentMembersPage />;
+}
+```
+
+**客户端扩展**：`departmentClientExtensionsToken` 提供两个扩展点，均返回移除函数：
+
+- `memberListActions.add({ key, order, render })`：在成员列表右上追加按钮与面板；
+- `memberEditorSections.add({ key, order, Section })`：在编辑成员面板追加内容段，`Section` 收到草稿任职和 `onChange(extensionValue)`。
+
+**接管**：需要深改页面或接口时，用 eject 把对应单元复制到应用中：
+
+```bash
+pnpm nocobase plugin eject department --list
+```
+
+清单列出全部页面和接口单元。接管后原 URL 由应用里的副本响应；副本不会随插件升级，需要自己合并上游修改。插件不提供 UI Library Registry 条目。
+
+**完成的标志**：工作台页面显示完整的部门与成员管理；只有 `department.read` 的账号打开时为只读。
+
+## 重要原理与实现
+
+### 数据模型与用户主部门
+
+| 表 | 要点 |
+| --- | --- |
+| `departments` | 部门树。`parentId` 为空即一级部门；删除只做标记（`deletedAt`），并记录历史单据去向 `recordsDisposition`（`transfer` / `archive`）和接收部门 `recordsTransferredToId` |
+| `departmentPositions` | 全局职位库，名称唯一，`enabled` 表示启用 |
+| `departmentAssignments` | 任职：`userId`、`departmentId`、`positionId`、`isPrimary`、`isLeader`、`startedAt`、`endedAt`。`endedAt` 为空即进行中，离开部门时保留为已结束 |
+
+规则：
+
+- 同一人在同一部门最多一项进行中任职；有进行中任职的人恰好一项主部门。
+- 用户表的 `departmentId` 是此人主部门的 id，没有任职时为空。部门插件在每次写入的同一事务里更新它；用户插件的账号和资料接口不接受这个字段（提交会返回 400 `INVALID_INPUT`）。
+- 删除账号时，插件在删除事务内结束此人的全部任职（含负责人身份）并清空主部门。
+- 所有写操作在同一把写锁和事务里校验并提交，并发修改同一人时串行执行。
+
+外部系统同步了用户、或从旧组织插件切换后，按进行中的主部门任职重算全部用户的主部门：
+
+```bash
+pnpm nocobase department users sync-primary
+```
+
+命令返回改动的人数。它对应接口 `POST /api/departments/users/syncPrimaryDepartments`，需要 `department.manage`。
+
+### 数据范围的计算与失效
+
+插件参照权限插件内置的「我拥有的记录」登记两个记录范围：`department.myDepartment`（本部门）和 `department.myDepartmentAndBelow`（本部门及以下），适用于全部集合（`collections: ['*']`），并要求字段 `departmentId`（`requiredFields: ['departmentId']`）。权限插件按表的实际字段决定是否列出这两项。
+
+每次权限判定时：
+
+1. **复验字段**：集合带数据源前缀、不在主库、表不存在、没有 `departmentId` 或它是关系字段时抛错，权限插件拒绝本次请求（403），同一动作的其他范围也不会放宽结果。
+2. **按凭证计算**：只对真人生效。本人会话和关联本人的个人 API Key 按本人计算，Key 自身的动作、记录和数据限制再收窄结果；系统 Key 不从部门范围获得记录（角色只有部门范围时 403）；服务账号没有任职，结果为空。
+3. **求可见部门**：按当时的进行中任职求可见部门集合。多部门取并集；「本部门及以下」加全部活动下级；删除时划归的部门计入接收部门，封存的部门永不计入。
+4. **返回结果**：集合为空时返回无匹配（只有部门范围时读到空列表、写不命中，不是错误）；读取失败时抛错，不会退回成全部记录；可见部门超过 20,000 个时拒绝请求（403），不会裁剪。
+
+| 凭证 | 只有部门范围时读合同的结果 |
+| --- | --- |
+| 本人会话 | 按本人任职计算 |
+| 本人的个人 API Key | 同本人，再与 Key 自身限制取交集 |
+| 系统 Key | 403 |
+| 服务账号会话及其 Key | 200，空列表 |
+
+服务端不跨请求缓存范围结果，因此调整部门、成员或负责人后，下一次请求就按新范围计算，多个应用实例同样如此。写入提交后插件发布 `permissions-changed`，已打开的页面刷新客户端权限缓存；写入回滚时不发布。
+
+### 部门上级的计算规则
+
+`superiorsOf` 和人员范围 `department.subjectSuperiors` 按以下规则计算部门上级：
+
+1. 默认从此人的主部门任职算起；`fromAssignmentId` 可以指定从某项兼任算起。
+2. 此人在该部门不是负责人：候选部门是该部门；是负责人：候选部门是上级部门。
+3. 候选部门有负责人（不含本人）时，这些负责人就是这一级上级；没有时继续往上一级部门找；再往上没有部门就到顶，返回空。
+4. 第 N+1 级对第 N 级的每位上级按他的主部门重复以上规则；已出现过的人不再重复。
+
+返回值 `{ levels, fallback }` 中，`levels[i]` 是第 i+1 级的人（可能多人）。`type` 可选 `'department'` 或 `'direct'`：只装社区版时没有直属上级，`type: 'direct'` 按部门上级计算，并返回 `fallback: 'directSourceUnavailable'`。直属上级的规则见[部门（企业版）](department-pro.md#直属上级与部门上级的解析)。
+
+任何改变部门上级的写入（设负责人、改主部门、改上级部门、添加成员、删除部门时调动）如果让上级关系形成环，都会被拒绝，返回 `REPORTING_CYCLE` 和环链。
+
+### 接口与错误处理
+
+社区版接口都在 `/api/departments` 下，`R` = `department.read`，`M` = `department.manage`，`登录` = 只要求已登录：
+
+| 方法 | 路径 | operationId | 权限 | 用途 |
+| --- | --- | --- | --- | --- |
+| GET | `/api/departments/tree` | `departmentGetTree` | R | 部门树、含下级去重人数、负责人、三段计数 |
+| GET | `/api/departments/search` | `departmentSearchDirectory` | R | 搜索部门与人员 |
+| GET | `/api/departments/members` | `departmentListMembers` | R | 成员列表（按人分页，含任职行） |
+| GET | `/api/departments/users/{userId}` | `departmentGetMember` | R | 某人的进行中任职 |
+| GET | `/api/departments/people` | `departmentListPeople` | R | 选人候选 |
+| GET | `/api/departments/{departmentId}` | `departmentGetDepartment` | R | 部门信息 |
+| GET | `/api/departments/positions` | `departmentListPositions` | R | 职位列表 |
+| GET | `/api/departments/me` | `departmentGetMyDepartments` | 登录 | 当前用户的部门 |
+| GET | `/api/departments/options` | `departmentListDepartmentOptions` | 登录 | 业务部门来源下的可选部门 |
+| GET | `/api/departments/names` | `departmentListDepartmentNames` | 登录 | 按 id 取名称与路径 |
+| POST | `/api/departments` | `departmentCreateDepartment` | M | 添加部门 |
+| PATCH | `/api/departments/{departmentId}` | `departmentUpdateDepartment` | M | 改名称、上级、负责人 |
+| POST | `/api/departments/{departmentId}/remove` | `departmentRemoveDepartment` | M | 删除部门 |
+| POST | `/api/departments/{departmentId}/addMembers` | `departmentAddMembers` | M | 批量添加成员 |
+| POST | `/api/departments/users/{userId}/replaceAssignments` | `departmentReplaceAssignments` | M | 整体替换某人的任职 |
+| POST | `/api/departments/positions` | `departmentCreatePosition` | M | 新增职位 |
+| PATCH | `/api/departments/positions/{positionId}` | `departmentUpdatePosition` | M | 改名、启停 |
+| DELETE | `/api/departments/positions/{positionId}` | `departmentDeletePosition` | M | 删除未用过的职位 |
+| POST | `/api/departments/users/syncPrimaryDepartments` | `departmentSyncPrimaryDepartments` | M | 按主部门重算全部用户 |
+
+通用约定：
+
+- 列表返回 `{ data, meta: { total, page, pageSize } }`；创建返回 201，删除返回 204；ID 为字符串，时间为 RFC 3339。
+- 接口接受会话和 `x-api-key`。先认证、再检查权限、最后校验输入：无权的请求即使输入非法，也返回 403 而不是 400。
+- 声明了命令行的接口可以用 `department …` 命令调用；Run 凭证只能调用只读接口。
+
+**读接口示例**：取某人的任职。
+
+```http
+GET /api/departments/users/u_huanghaoran
+```
+
+```json
+{
+  "data": {
+    "user": { "id": "u_huanghaoran", "name": "黄浩然", "username": "huanghaoran", "disabled": false },
+    "assignments": [
+      { "departmentId": "d_platform", "positionId": "p_backend", "isPrimary": true, "isLeader": false },
+      { "departmentId": "d_qa", "positionId": "p_tester", "isPrimary": false, "isLeader": false }
+    ],
+    "extensions": {}
+  }
+}
+```
+
+**写接口示例**：删除人力资源部，成员默认调往职能中心，其中一人离开组织，历史单据划归职能中心。
+
+```http
+POST /api/departments/d_hr/remove
+Content-Type: application/json
+
+{
+  "members": {
+    "default": { "departmentId": "d_admin_center" },
+    "groups": [{ "to": "leave", "assignmentIds": ["a_weixinran_hr"] }],
+    "expected": { "count": 3, "version": "<打开面板时部门信息返回的 membersVersion>" }
+  },
+  "records": { "mode": "transfer", "departmentId": "d_admin_center" }
+}
+```
+
+成功返回 204。`expected` 取自 `GET /api/departments/{departmentId}` 的 `memberCount` 和 `membersVersion`；提交时成员已经变化，返回 409 `MEMBERS_CHANGED`，数据不变，重新读取后再提交。
+
+常见错误：
+
+| 状态 | reason | 何时出现 | 怎么处理 |
+| --- | --- | --- | --- |
+| 400 | `INVALID_INPUT` | 输入校验失败、未知字段 | 按 `message` 修正请求 |
+| 401 | — | 未登录，或凭证不被该接口接受 | 登录或换用人的凭证 |
+| 403 | `PERMISSION_DENIED` | 缺少 `department.read` / `manage` | 给角色授予相应权限 |
+| 404 | `NOT_FOUND` | URL 中的部门、职位或人不存在或已删除 | 刷新数据 |
+| 400 | `REFERENCED_RESOURCE_NOT_FOUND` | 请求体引用的部门、职位或人不存在 | 检查 id |
+| 409 | `DEPARTMENT_NAME_TAKEN` / `POSITION_NAME_TAKEN` | 同一上级下部门重名 / 职位重名 | 换名称 |
+| 400 | `DEPARTMENT_NAME_INVALID` | 部门名称含 `/` | 去掉 `/` |
+| 400 | `DEPARTMENT_HAS_CHILDREN` | 删除有下级的部门 | 先移走或删除下级 |
+| 400 | `DEPARTMENT_PARENT_INVALID` | 上级设为本部门或下级 | 换上级 |
+| 400 | `ASSIGNMENT_DUPLICATED` | 同一人同一部门两项任职 | 去掉重复 |
+| 400 | `PRIMARY_DEPARTMENT_REQUIRED` | 有任职但主部门不是恰好一个 | 指定一个主部门 |
+| 400 | `POSITION_DISABLED` / `POSITION_IN_USE` | 新任职选了停用职位 / 删除用过的职位 | 换职位 / 改为停用 |
+| 400 | `USER_NOT_ELIGIBLE` | 服务账号或已删除账号 | 只选真人账号 |
+| 400 | `MEMBER_DISPOSITION_REQUIRED` | 删除部门时有成员没有去向，`metadata.count` 为人数 | 设置默认去向或补齐分组 |
+| 400 | `REPORTING_CYCLE` | 写入会形成循环汇报，`code` 为 `FAILED_PRECONDITION`，`metadata.chain` 为环链 | 按链路调整 |
+| 400 | `DEPARTMENT_NOT_SELECTABLE` | 提交的部门不在业务来源范围内 | 只提交可选部门 |
+| 409 | `MEMBERS_CHANGED` | 删除部门时成员已变化 | 重新读取后再提交 |
+| 409 | `LOCK_TIMEOUT` | 其他人正在修改部门，等待写锁超时 | 稍后重试 |
+| 413 | `BODY_TOO_LARGE` | 请求体过大 | 缩小请求 |
+
+## AI 开发的约束与验证
+
+### 应读取的 Skill 与契约
+
+让 Agent 接入部门插件前先读随包 Skill `nocobase-app-plugin-department`，它的 `references/` 包括：业务表部门字段、回填、新建记录写部门、按部门授权、列表筛选、用户主部门、页面与菜单、审批查询。
+
+人员范围 key、服务 Token 名、路由 id 和 operationId 是稳定契约。升级插件后让 Agent 重新读取 Skill，核对用到的契约是否变化。
+
+### 必须保留的边界
+
+- 查询服务只在服务端调用，不要包成接口把成员、负责人或上级链直接返回给浏览器。
+- 写接口必须用 `assertSelectable` 校验提交的部门，不能只靠前端下拉限制。
+- 业务表字段名固定为 `departmentId`，不要另起字段名或做映射。
+- 列表筛选与数据范围同时生效，不能用部门筛选结果绕过角色的记录范围或人员可见范围。
+- 不修改权限、用户或审批插件；需要的能力通过上面的公开契约获得。
+
+### 验证方法
+
+```prompt
+帮我检查一下合同的按部门权限：只在测试部的人是不是只能看到和选择测试部的合同，没有部门的人是不是什么都看不到。
+```
+
+与改动相称地检查以下结果，测试的组织方式见[测试与验收](../../developing-apps/testing-and-acceptance.md)：
+
+- 同一用户，`departmentFilter({ scope: 'mineAndBelow' })` 筛出的合同与角色选「本部门及以下」时的结果一致。
+- 绕过界面提交不在来源范围内的部门，返回 400 `DEPARTMENT_NOT_SELECTABLE`，没有写入。
+- 没有任职的用户在只有部门范围时读到空列表，不是错误。
+- 删除或改坏合同表的 `departmentId` 后，带部门范围的读和写都返回 403。
+- 人员范围按参照人解析的结果正确；不给参照人的相对条件返回 `USER_SCOPE_SUBJECT_REQUIRED`。
+
+这些是接入后的验收要求。让 Agent 报告实际改动、执行过的检查和未验证项；通用流程见[持续开发应用](../../../getting-started/develop-your-first-app.md#调整功能并继续迭代)。

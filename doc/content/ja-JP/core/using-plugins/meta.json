@@ -18,6 +18,10 @@
       "path": "authorization"
     },
     {
+      "type": "folder",
+      "path": "departments"
+    },
+    {
       "type": "page",
       "path": "data-and-files/database-explorer"
     },

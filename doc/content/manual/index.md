@@ -16,7 +16,7 @@ Building and running an application with NocoBase 3 rests on two pillars working
 Every newly created application ships with enterprise essentials maintained and upgraded by NocoBase:
 
 - **Accounts & access control**: users, roles with page/operation/row-level data scopes, multiple authentication providers, least-privilege API keys, and audit logs;
-- **Core operational building blocks**: multi-database support and database explorer, local and S3 file storage, scheduled jobs, in-app and multi-channel notifications, mail integration, and plugin management;
+- **Core operational building blocks**: multi-database support and database explorer, local and S3 file storage, scheduled jobs, in-app and multi-channel notifications, mailboxes, and plugin management;
 - **Built-in AI infrastructure**: model services, agent runtimes, Online Agents, versioned Skills, permission-aware Knowledge bases, and usage tracking;
 - **Consistent engineering conventions**: standard project layout, `AGENTS.md` rules, and development Skills so different people, models, and coding tools stay aligned on one maintainable architecture.
 

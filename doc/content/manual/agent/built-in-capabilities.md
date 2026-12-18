@@ -55,7 +55,7 @@ As requirements grow further, you still avoid asking Agents to build shared syst
 
 - **Optional capability plugins ([Plugins](../foundation/plugins.md))**: once enabled and synced via Skills, Agents can wire them straight into existing modules:
   - **[Knowledge](../foundation/knowledge.md)**: index runbooks and product FAQs with permission boundaries so Online Agents cite verified docs before drafting replies;
-  - **[Mail](../foundation/mail.md)**: connect a `support@` team mailbox so customer emails automatically open tickets, save attachments into file storage, and trigger AI triage;
+  - **[Mailboxes](../foundation/mail.md)**: connect a `support@` team mailbox so customer emails automatically open tickets, save attachments into file storage, and trigger AI triage;
   - **Common business extensions**: approval workflows (commercial), personal table views (`table-views`), DOCX/PDF template printing (`template-print`), verification codes and step-up checks (`verification`), and realtime updates.
 - **Operations and platform foundations**: [Configuration](../operations/configuration.md), [Deployment](../operations/deployment.md), [Cluster](../operations/cluster.md) (Redis caching, queues, and concurrency), plus [Multi-portal](../platform/multi-portal.md), [Multi-app](../platform/multi-app.md), and [Multi-tenant](../platform/multi-tenant.md) architectures—cleanly decoupled from your business code so scaling out never forces a business rewrite.
 
@@ -120,7 +120,7 @@ You do not need to read every line of code to tell whether an Agent **truly reus
 | **File attachments** | Feature row, storage disk, download policy, and live size appear in **File storage › Features** | Writes files straight to `public/` or raw disk paths invisible to File storage |
 | **Scheduled checks** | Schedule rule, run history, and enable switch appear in **Schedules** | Runs an invisible `setInterval` or background script that admins cannot inspect or pause |
 
-If a feature appears to work on screen but cannot be seen or governed in System settings, send it back to the local Agent and ask it to replace the custom implementation with the built-in foundation. In day-to-day prompts, stick to business rules; when using a newly enabled optional plugin (such as Knowledge, Mail, or Approval), naming that capability in your prompt helps the Agent load the right Skill immediately.
+If a feature appears to work on screen but cannot be seen or governed in System settings, send it back to the local Agent and ask it to replace the custom implementation with the built-in foundation. In day-to-day prompts, stick to business rules; when using a newly enabled optional plugin (such as Knowledge, Mailboxes, or Approval), naming that capability in your prompt helps the Agent load the right Skill immediately.
 
 ## Reuse boundaries: foundation, business code, or `eject`
 

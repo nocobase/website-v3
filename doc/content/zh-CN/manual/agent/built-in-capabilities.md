@@ -55,7 +55,7 @@ metaDescription: 解剖客户支持工单示例，看清 NocoBase 3 中“Agent 
 
 - **扩展业务插件（[插件](../foundation/plugins.md)）**：启用并同步 Skill 后，Agent 可立刻接入业务：
   - **[知识库](../foundation/knowledge.md)**：将历史排障手册与产品 FAQ 按权限导入知识库，直接接入客服在线 Agent 检索引用；
-  - **[邮箱接入](../foundation/mail.md)**：连接 `support@` 团队邮箱，自动将客户来信转为工单、将邮件附件存入文件存储并交由 AI 初步分类；
+  - **[邮箱](../foundation/mail.md)**：连接 `support@` 团队邮箱，自动将客户来信转为工单、将邮件附件存入文件存储并交由 AI 初步分类；
   - **常见业务增强**：审批流程（商业版）、个人表格视图（`table-views`）、DOCX/PDF 模板打印（`template-print`）、验证码与二次确认（`verification`）、实时推送等。
 - **运维与平台级底座**：[配置管理](../operations/configuration.md)、[部署上线](../operations/deployment.md)、[集群部署](../operations/cluster.md)（Redis 缓存/队列/并发协调），以及[多门户](../platform/multi-portal.md)、[多应用](../platform/multi-app.md)与[多租户](../platform/multi-tenant.md)——这些能力与业务代码天然解耦，系统扩容或走向多租户平台化时，不必让 Agent 重写业务逻辑。
 
@@ -120,7 +120,7 @@ metaDescription: 解剖客户支持工单示例，看清 NocoBase 3 中“Agent 
 | **文件附件** | **文件存储 › Features** 中自动登记业务项、存储盘、鉴权策略与实时体积 | 直接把文件写进 `public/` 或裸磁盘目录，文件存储概览里看不到 |
 | **定时巡检** | **定时任务** 中出现对应计划、运行结果历史与启停开关 | 后台悄悄起了 `setInterval` 或进程内脚本，管理员看不见也停不掉 |
 
-一旦发现功能“能跑”但系统设置里管不住，直接打回给本地 Agent，明确要求它移除自写实现并改接对应底座即可。日常提需求时只需专注描述业务规则；若刚启用了新扩展插件（如知识库、邮箱接入、审批），在提示词中直接点名对应能力名称，能让 Agent 更快读取正确 Skill。
+一旦发现功能“能跑”但系统设置里管不住，直接打回给本地 Agent，明确要求它移除自写实现并改接对应底座即可。日常提需求时只需专注描述业务规则；若刚启用了新扩展插件（如知识库、邮箱、审批），在提示词中直接点名对应能力名称，能让 Agent 更快读取正确 Skill。
 
 ## 复用边界：何时用底座、何时自写、何时 `eject`
 

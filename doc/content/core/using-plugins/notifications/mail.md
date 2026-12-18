@@ -1,19 +1,19 @@
 ---
-title: "Email"
-description: "Connect personal mailboxes, synchronize messages and compose email workflows."
+title: "Mailboxes"
+description: "Connect personal mailboxes, send and receive mail, synchronize history, and integrate the Mailboxes workspace and Team mailboxes."
 ---
 
 ## Capabilities
 
-`@nocobase/app-plugin-mail` manages user-connected mailboxes: authorization, synchronization, reading, composing, sending, drafts, attachments and delivery history. Use [Notification providers](providers.md) for system emails; use Mail to read a person's mailbox or send through their connected account.
+`@nocobase/app-plugin-mail` manages the personal work mailboxes members connect: authorization, synchronization, reading, composing, sending, drafts, attachments, team mailboxes and delivery history. Password recovery, email verification and user invitations are sent through the application mailers (`mailers`), and business notifications through [Notification providers](providers.md); use this plugin to read a member's mailbox or send through their connected account.
 
-The application mounts personal account and workspace pages. System notification emails use notification channels.
+The Client plugin registers four pages: **Mailboxes** (`/mail`), **Team mailboxes** (`/mail/team`), **My mailboxes** (`/me/mail`) and **System settings › Communications › Mailboxes** (`/settings/mail`). It also exports a client and reusable components for embedding in business pages.
 
 ## Scenarios and examples
 
 ### Example: customer correspondence
 
-1. Connect an account and choose an initial synchronization date.
+1. A member connects an account in **Personal settings › Integrations › My mailboxes** and chooses an initial synchronization date.
 2. Wait for the relevant messages to synchronize.
 3. Use `MailClient.listMessages({ participant: 'alice@example.com' })`, or `participant: '@example.com'` for an exact domain.
 4. Render the results and let users select a sendable identity when composing.
@@ -22,13 +22,8 @@ The application mounts personal account and workspace pages. System notification
 
 **Development prompt** (for a Coding Agent working in the application directory):
 
-```text
-Use Mail to show the current user's customer correspondence. Compose Mail config
-and integrate personal account connection and workspace pages with existing access
-checks. Query synchronized messages by the customer's exact participant address
-and handle loading and failures. Select sendable identities and associate business
-records with exact submission IDs. Verify synchronization, sending, receiving and
-mailbox isolation using a test mailbox; do not blindly resubmit unknown outcomes.
+```prompt
+Use the Mailboxes plugin to show, on the customer detail page, the current member's correspondence with the customer's email address or company domain. Support sending with a template directly, and link the returned submission ID to the customer's activity record. Show only synchronized mail the current member is allowed to see.
 ```
 
 **Done when**: Customer detail shows the user's synchronized correspondence, sends have exact record associations, and other mailboxes remain inaccessible.
@@ -39,13 +34,13 @@ These are the integration areas and expected interface changes for this example.
 
 | Integration area | Code or configuration change | UI and behavior change |
 | --- | --- | --- |
-| Mail config and app composition | Integrate mailConfig and named providers | Authorization and synchronization use configured services |
-| Client routes and mailbox pages | Compose MailAccountsPage and MailWorkspacePage | Users connect personal mailboxes and open the workspace |
-| Customer detail and send callback | Query participant and retain submission IDs | Show authorized synchronized mail and trace send outcomes |
+| Mail config and app composition | Integrate `mailConfig`; add providers online or declare them in `mail.providers` | Authorization and synchronization use real configuration |
+| client/plugins.ts navigation options | Register `mail()` and control main menu entries through `routes` as needed | The four built-in pages are available; members connect mailboxes and send and receive in the workspace |
+| Customer detail and send callback | Query `participant` and retain submission IDs | Show authorized synchronized mail and trace send outcomes |
 
 ### Configuration
 
-Register both runtimes and apply migrations. Explicitly compose Mail configuration; registration does not modify application configuration composition:
+Register both runtimes and apply migrations. Explicitly compose Mail configuration:
 
 ```ts
 // server/config/mail.ts
@@ -53,32 +48,42 @@ import { mailConfig } from '@nocobase/app-plugin-mail/server';
 export default mailConfig;
 ```
 
-Add this factory under `mail` in `defaultAppConfigs()` and update its configuration type. Configure named instances in `mail.providers`. Built-in Gmail, Microsoft 365 and IMAP/SMTP implementations still require external-service configuration.
+Add this factory under `mail` in `defaultAppConfigs()` and update its configuration type. Administrators can add Gmail, Microsoft 365 and IMAP / SMTP providers online in **System settings › Communications › Mailboxes** (credentials are kept in configuration storage); `mail.providers` is an optional configuration starting point, and custom provider types are still declared in configuration.
 
-Keep credentials in private server settings. Configure provider OAuth callbacks and set `mail.oauthReturnUrl` to the application's personal account page; its default is the application root.
+For OAuth, register the callback URL with the provider. The callback is bound to the initiating browser and current user through a short-lived HttpOnly cookie, so the callback URL and the initiating request must be on the same host. `mail.oauthReturnUrl` defaults to `/me/mail` (the personal **My mailboxes** page); set it explicitly only if you hide or move that page.
 
-### Compose the UI
+The built-in credential store encrypts OAuth tokens and IMAP / SMTP passwords with `secrets.keys` (rotate them with `nocobase secrets rotate`). IMAP / SMTP requires STARTTLS when implicit TLS is off, and by default rejects loopback, private, link-local and cloud metadata addresses (`MAIL_HOST_NOT_ALLOWED`). To reach a plaintext or private relay server, allow it only through the deployment settings `mail.imapSmtp.allowPlaintext` (`MAIL_IMAP_SMTP_ALLOW_PLAINTEXT`) and `mail.imapSmtp.allowedPrivateHosts` (`MAIL_IMAP_SMTP_ALLOWED_PRIVATE_HOSTS`). Push webhook URLs saved at runtime must use `app.publicOrigin`; Gmail push can instead verify Pub/Sub OIDC tokens when `mail.gmailPushAudience` and `mail.gmailPushServiceAccount` are configured.
 
-No Mail pages are registered automatically. `/client` provides:
+### Built-in pages and extensions
 
-- `MailAccountsPage` for personal connections.
-- `MailWorkspacePage`, with `accountsHref` pointing to account management.
-- `MailClient` and `mailClientToken` for `/api/mail` access.
-- `/client/components` for composers, lists, conversations, labels and signatures.
+The Client plugin registers four pages by default. Replace a whole page by route name through `routeComponentOverrides`:
 
-The personal account page needs authentication and `page:mail.workspace/access`. An administrator overview cannot replace personal account connection.
+| Route name | Path | Location | Permission |
+| --- | --- | --- | --- |
+| `mail` | `/mail` | Main navigation **Mailboxes** | `page:mail.workspace/access` |
+| `mailTeam` | `/mail/team` | Main navigation **Team mailboxes** | `page:mail.team/access` |
+| `mailAccounts` | `/me/mail` | **Personal settings › Integrations › My mailboxes** | Signed in |
+| `mailSettings` | `/settings/mail` | **System settings › Communications › Mailboxes** | `page:settings.mail/access` |
+
+Pass `mail({ workspaceRoutes: false })` to turn off the `/mail` and `/mail/team` business pages; pass `mail({ routes: { mail: false, mailTeam: false } })` to hide only the main navigation entries while keeping the routes and permissions. To assemble pages yourself or embed mail in business modules, reuse exports from `/client` and `/client/components`:
+
+- `MailAccountsPage` and `MailWorkspacePage` (point `accountsHref` to the account page when assembling a workspace yourself);
+- `MailClient` and `mailClientToken` for `/api/mail` calls;
+- `/client/components` for the composer, message lists, conversations, labels, signatures and other components.
+
+API permissions are split by resource: `mail.workspace` (`use`, `send`; every `/api/me/mail/*` personal mailbox API also requires `mail.workspace/use`), `mail.team` (`view`, `process`; team mailboxes do not show members' drafts, notes, to-dos or labels), `mail.admin` (`read`, `manage`) and `mail.settings` (`manage`).
 
 ## AI development constraints and verification
 
 ### Plugin-specific development constraints
 
-- An administrator overview does not replace personal authorization. Retain mailbox access checks; participant does not widen access.
-- Keep exact address/domain matching separate from fuzzy q. Do not imply queries inspect unsynchronized remote mail.
+- System settings and team mailboxes do not replace personal authorization. Retain mailbox access checks; `participant` does not widen access.
+- Keep exact address/domain matching separate from fuzzy `q`. Do not imply queries inspect unsynchronized remote mail.
 - Check OAuth return paths, sync boundaries and send states. Investigate the specific submission before retrying an unknown outcome.
 
 ### Verification and extension
 
-Verify callbacks, synchronization, reading, sending, drafts and attachments. Distinguish submission, failure and unknown outcomes. Associate business records with the composer's exact submission IDs rather than the newest history row.
+Verify callbacks, synchronization, reading, sending, drafts and attachments. Distinguish submission, failure and unknown outcomes. Associate business records with the exact returned submission IDs rather than the newest history row. `GET /api/mail/conversations` paginates by conversation, and `MailMessageList` takes `rows` (the old `messages` prop is deprecated).
 
 Server integrations use `mailServiceToken`; custom providers register through `mailProviderRegistryToken`. Render capabilities actually supported by the provider. Review migration requirements for upgrades with existing data: participant indexes and IMAP-location migrations can require an offline maintenance window.
 
@@ -86,4 +91,4 @@ Related: [Notification providers](providers.md), [Authentication](../authenticat
 
 These are acceptance requirements for your integration, not claims of completed live verification. Ask the Agent to report actual changes, executed checks and unverified items. See [Continue developing your app](../../../getting-started/develop-your-first-app.md#refine-and-continue-developing) and [Testing](../../developing-apps/testing-and-acceptance.md) for project guidance, Skills and shared checks.
 
-Source: [public plugin entries and implementation](https://github.com/nocobase/nocobase/tree/015404ecd0dbed33cc46831f73907329c577d375/packages/plugins/app-plugin-mail).
+Source: [public plugin entries and implementation](https://github.com/nocobase/nocobase/tree/4e58728595c628efa8a25a130509749d11b1ac7f/packages/plugins/app-plugin-mail).

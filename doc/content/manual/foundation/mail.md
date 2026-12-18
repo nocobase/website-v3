@@ -112,4 +112,4 @@ The Agent follows the built-in `nocobase-app-plugin-mail` Skill to wire it up:
 - Configure system invitations, password recovery, and multi-channel notification delivery: [Notifications](notifications.md)
 - Configure permissions for the Mail workspace, Team mailboxes, and administration: [Roles & permissions](roles-and-permissions.md)
 - Configure the app's public origin (`app.publicOrigin`) and sign-in: [Authentication](authentication.md)
-- Plugin configuration, extension points, and API reference for source developers: [Develop › Email](../../core/using-plugins/notifications/mail.md)
+- Plugin configuration, extension points, and API reference for source developers: [Develop › Mailboxes](../../core/using-plugins/notifications/mail.md)

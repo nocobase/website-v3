@@ -1,9 +1,9 @@
 ---
-title: Answer questions
+title: Handle pending actions
 description: Confirm business rules and handle failed runs, ownership handoffs, and personal runtime requests.
 ---
 
-When a task needs a business decision or missing information, the Lead Agent explains the question. Open it from **My issues › Waiting for you**.
+Open a task under **My issues › Waiting for you**. Check **Needs you** to answer a question, handle a failed run, or accept a handoff. For completed work, see [Accept a task](accept.md).
 
 ## Answer a blocking question
 

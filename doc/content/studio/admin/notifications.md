@@ -90,6 +90,8 @@ Push notifications need:
 
 Without the private key, members can't subscribe to push.
 
+Mobile devices can show alerts while Studio is open. On devices that support badges, the installed app icon shows how many items need your attention. See [Inbox and reminders](../use/inbox.md) to subscribe.
+
 > [!WARNING] Preserve the push key
 > If you change the push private key, every subscribed device has to subscribe again. Store it somewhere safe together with `secrets.keys`, back them up together, and never commit it to a repository.
 

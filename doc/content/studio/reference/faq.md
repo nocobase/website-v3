@@ -50,7 +50,7 @@ glab ci trace 345 -R inventory-team/warehouse
 | Tool works in a terminal but not the service | Run `nocobase-runner service install` from the correct terminal |
 | Task does not start | Check status, predecessors, initialization, and queue reasons |
 | Work pauses after many runs | Inspect the task run limit and repeated failures before continuing |
-| Tool quota exhausted | Use the quota decision card to wait for recovery, change Agent, or change runtime. Unpushed work remains on the original runtime |
+| Tool quota exhausted | If the reset time is known, the issue waits for it. After three consecutive rate-limit failures, the owner can continue, change the Agent, or switch runners. Unpushed changes stay on the original runner. |
 
 Use **Start** for backlog tasks. A task can legitimately queue while shared runtimes are busy. See [Follow progress](../use/follow-progress.md).
 
@@ -62,7 +62,9 @@ When Studio shows a request ID, copy it from the error details. Give the adminis
 
 When results are missing, check the repository's selected source. Code-host CI, external CI, and Agent self-check do not combine their results. See [Configure repository checks](../configure/checks.md).
 
-For missing previews, inspect build records, CI connectivity to Studio, required variables, and the `no-preview` label. Stopped or dormant previews restart when visited.
+If a preview is missing, check **No preview environment** on the issue, then verify the [repository build mode](../configure/pr-previews.md) and current commit. For CI builds, check the build records, connectivity to Studio, and the PR’s `no-preview` label.
+
+For `BUILD_TARGET_MISMATCH`, run the rebuild command in the error. It targets the destination platform and Node.js version. Upload the rebuilt archive.
 
 Resolve conflicts, draft state, or pending checks before merging. Overriding failed or missing checks requires permission and does not bypass code-host protection.
 

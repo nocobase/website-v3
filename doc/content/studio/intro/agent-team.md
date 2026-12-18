@@ -12,15 +12,15 @@ Connect coding tools such as Claude Code and Codex to form an Agent team. The Le
 | Lead Agent | Built into Studio, shared by the team | Assign steps, read results, and decide what comes next. Ask the owner questions or submit work for acceptance. Does not write code or merge PRs. |
 | Execution Agent | A coding tool installed and signed in on a runtime | Design, develop, test, review, or investigate CI failures. Report results without changing task status or reassigning work. |
 
-Each tool and model combination is an execution Agent. Administrators describe its strengths under **Good at**, such as design and code review. The Lead Agent uses this description to assess its capabilities. See [Configure Agents](../setup/agents.md).
+Each tool and model combination identifies an execution Agent. Administrators describe its strengths, such as design or code review, under **Good at**.
 
-The Lead Agent also needs a model. An administrator selects a primary and fallback. If the primary cannot start within two minutes, the fallback takes over.
+Administrators choose a primary model for the Lead Agent and can add a fallback. An idle fallback can take over after the configured wait, 120 seconds by default. If no runner supports the primary model, Studio tries the fallback immediately.
 
 ![Agent strengths, available runtimes, and the Lead Agent's primary and fallback models](https://static-docs.nocobase.com/studio-en-agents-20261111-normal-2x.webp)
 
 **Where it runs** lists the runtimes available to each Agent. Administrators connect shared runtimes for the team. Personal runtimes serve only their owner; Agents available only there also serve only that member. See [Agents and runtimes](concepts.md#agents-and-runtimes).
 
-Members can discuss requirements in **My sessions** before creating tasks. See [My sessions](../use/sessions.md).
+Members can discuss requirements in **My sessions** before creating tasks. See [My sessions](../join/runner-agent.md).
 
 ## Work assignment
 
@@ -32,7 +32,7 @@ Each handoff appears in the task comments. It identifies the Agent, goal, refere
 
 ![A design handoff includes business documents and verification requirements](https://static-docs.nocobase.com/studio-en-req-dispatch-20261111-normal-2x.webp)
 
-Administrators can adjust assignment rules or restore the defaults in [Agent settings](../setup/agents.md).
+Administrators can adjust assignment rules or restore the defaults when [configuring the Agent team](../configure/agents.md).
 
 ## Task workflow
 
@@ -43,7 +43,7 @@ The task’s [workflow](../use/multi-role-workflow.md) determines its steps. In 
 | Design | Write a short plan for changes involving multiple modules, migrations, concurrency, permissions, or an unclear approach. Well-defined changes can go straight to development. | `studio-workflow`, `studio-approach` |
 | Develop and verify | Implement the agreed plan and verify results. Changes beyond the plan require the Lead Agent's agreement. | `studio-development` |
 | Check and review | Run checks and request an independent review. Return required fixes to the developer, then review again. | `studio-development`, `studio-review` |
-| Deliver for acceptance | After review and all checks pass, prepare a delivery report and submit it to the owner. | `studio-workflow`, `studio-comment-style` |
+| Deliver for acceptance | After review and required checks pass, prepare a delivery report and submit it to the owner. | `studio-workflow`, `studio-comment-style` |
 
 ![Codex fixes a failed check and Claude completes an independent review](https://static-docs.nocobase.com/studio-en-review-thread-20261111-normal-2x.webp)
 

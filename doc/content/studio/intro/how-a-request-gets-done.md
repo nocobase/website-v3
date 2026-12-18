@@ -62,7 +62,7 @@ Once checks and review pass, the task moves to **In review**. The Lead Agent pro
 
 ![The delivery report summarizes changes and checks, with actions to merge or request changes](https://static-docs.nocobase.com/studio-en-req-accept-20261111-normal-2x.webp)
 
-This project has CI and PR previews configured. Jordan opens the preview and creates a $10,000 order for a tier C supplier. The order correctly requires purchasing manager approval. Previews support hands-on verification; see [Configure checks and previews](../setup/ci.md).
+Jordan opens the [PR preview](../release/previews.md) from the task and places a $10,000 order with a tier C supplier. The order goes to the purchasing manager for approval. This project uses CI for checks. The [repository settings](../configure/pr-previews.md) determine how to build the preview.
 
 ![The PR preview includes build status and an access link](https://static-docs.nocobase.com/studio-en-req-preview-20261111-normal-2x.webp)
 

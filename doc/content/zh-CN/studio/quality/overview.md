@@ -17,7 +17,7 @@ description: 按内置的质量标准测试每个项目，自动生成报告，�
 
 ### 复用成熟的测试工具实测
 
-测试结果由测试工具实际运行得出，不靠 Agent 读代码估算：Vitest 和 Playwright 跑自动化用例，pnpm audit 和 gitleaks 查依赖漏洞与密钥泄露，OWASP ZAP 做安全扫描，Lighthouse 测页面性能，jscpd、knip、dependency-cruiser 检查代码质量。服务端再把结果和标准比对，判定是否达标。
+Vitest 和 Playwright 运行自动化用例，pnpm audit 和 gitleaks 检查依赖漏洞与密钥泄露，OWASP ZAP 被动分析接口响应。Lighthouse 测量页面性能，jscpd、knip 和 dependency-cruiser 检查代码质量。Studio 将结果与项目标准对照，判定是否达标。
 
 每个维度在 Runner 上准备独立的测试环境和测试数据，各维度并行执行，不影响团队正在使用的系统。
 
@@ -51,13 +51,19 @@ description: 按内置的质量标准测试每个项目，自动生成报告，�
 | 代码质量 | 重复代码、认知复杂度、未使用代码、循环依赖 | jscpd、eslint-plugin-sonarjs、knip、dependency-cruiser |
 | 用户体验 | 桌面和移动端页面是否符合项目的界面规范 | 浏览器、axe |
 
+<span id="scenarios"></span>
+
 ## 核心场景
 
-核心场景把项目的功能按模块整理成一条条业务场景。每条场景写明用户要完成的目标和最终看到的结果，例如「暂停合作的供应商不能新建订单」。
+每个核心场景描述一个业务目标和预期结果，例如「暂停合作的供应商不能新建订单」。
 
-- **按统一规范拆分**：一个场景只对应一个用户目标和一个最终结果。Studio 按内置的拆分规范和粒度整理场景，确保粒度一致。
-- **项目的功能蓝图**：项目测试以核心场景为核心，逐条验证整个项目；团队成员也可以从这里看到项目有哪些功能。
-- **无需人工维护**：场景随任务和测试持续更新。开发任务改动功能时同步更新相关场景，项目测试补齐缺失的场景、更新过时的场景，见[核心场景](settings.md#scenarios)。
+打开「质量 › 核心场景」，按业务功能查看场景、预期结果和最近一次的验证结果。
+
+![核心场景与最近一次验证结果](https://static-docs.nocobase.com/studio-zh-quality-scenarios-20261111-normal-2x.webp)
+
+Agent 在开发任务中更新受影响的场景。项目测试会补齐缺失的场景，并更新过时的场景。
+
+场景保存在被测仓库的 `.nb-studio/scenarios/` 中，和代码一起评审、一起留存版本。有特殊的业务规则需要补充时，也可以在任务中说明，由 Agent 更新。
 
 ## 开始使用
 

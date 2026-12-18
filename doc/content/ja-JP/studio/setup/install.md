@@ -82,6 +82,8 @@ curl -fsSL https://get.nocobase.com/studio | sh -s -- --uninstall
 
 以下の手順ではライセンスキーが不要なコミュニティ版（CE）を使います。他のエディションの入手方法は[エディションを選ぶ](index.md#エディションを選ぶ)を参照してください。
 
+プロフェッショナル版とエンタープライズ版では、テンプレートを取り出す `docker run` コマンドと Compose の `services.studio.image` の両方に、提供された同じイメージとタグを指定します。初回サインイン時に[ライセンスを有効にします](license.md)。
+
 PostgreSQL を使う Studio インスタンスを 1 つデプロイします。既存のデータベースを使うこともできます。[設定リファレンス](../reference/config.md) を参照してください。
 
 ### 環境を準備する
@@ -94,7 +96,7 @@ PostgreSQL を使う Studio インスタンスを 1 つデプロイします。�
 
 ### 設定を準備する
 
-[Docker Hub の CE 公式イメージ](https://hub.docker.com/r/nocobase/studio-ce)から設定テンプレートを取り出します。
+使用するイメージから設定テンプレートを取り出します。以下は [Docker Hub の CE 公式イメージ](https://hub.docker.com/r/nocobase/studio-ce)を使う例です。
 
 ```bash
 mkdir studio
@@ -335,9 +337,9 @@ docker compose up -d --force-recreate studio
 
 これらの管理者の設定は、初回インストール時にだけ適用されます。あとからパスワードを変更するには、**Account settings › Account and security** を使います。
 
-**完了の条件**：管理者がサインインでき、プロジェクト一覧が空で、サインインページに登録用のリンクがないこと。runner と CLI を接続するときは、`/main` を含む完全な URL を使います。
+商用版では登録したドメインからログインし、[ライセンスを有効にします](license.md)。
 
-プロフェッショナル版とエンタープライズ版では、提供されたライセンスキーを入力します。管理者は **Settings › License** でライセンスと更新を確認できます。アプリの初期化に商用パッケージが必要な場合は、ここで認証情報を設定します。
+**完了の条件**：管理者がサインインでき、プロジェクト一覧が空で、サインインページに登録用のリンクがないこと。runner と CLI を接続するときは、`/main` を含む完全な URL を使います。
 
 ![初回サインイン後の空のプロジェクト一覧](https://static-docs.nocobase.com/studio-en-ce-empty-projects-20261119-7bcc68297d.webp)
 

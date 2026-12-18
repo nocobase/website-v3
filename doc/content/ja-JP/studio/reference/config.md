@@ -70,6 +70,22 @@ KingbaseES は PostgreSQL 互換モード（`DB_MODE=pg`）で使用します。
 
 `maxFileSizeMb` はタスク、コメント、エージェント会話の添付ファイルに適用され、保存先ディスクごとに設定します。変更後は Studio を再起動し、ページを再読み込みしてください。リバースプロキシの上限にも multipart フォームの分を含めた余裕が必要です。`api.bodyLimit` を設定した場合は、その上限も満たす必要があります。ドライバーの例は[ファイルと成果物の保存](storage.md)を参照してください。
 
+## HTML ファイルのプレビュー
+
+既定では静的ページとソースを表示します。スクリプトを実行するには Studio とは別のホスト名を用意します。元の `Host` ヘッダーを保持して、すべてのパスを同じ Studio サービスに転送します。
+
+```yaml
+studio:
+  htmlPreview:
+    origin: https://preview.example.net
+    ticketTtlSeconds: 300
+    allowExternalResources: false
+```
+
+`origin` にはプロトコル、ホスト名、必要に応じてポートを指定します。既定ではチケットの有効期間は 300 秒で、外部リソースの読み込みは無効です。10 MB を超える HTML はダウンロードして確認します。
+
+CDN を使う場合は、`allowExternalResources` を `true` に設定します。HTTPS 経由でスクリプト、スタイルシート、画像、フォント、音声、動画を読み込めます。API リクエストとフォームの送信は引き続きブロックされます。
+
 ## API リクエスト制限
 
 | 項目 | 説明 |
@@ -158,6 +174,8 @@ Compose の `.env` は Compose 設定内の変数置換用です。Studio に渡
 | `MAILERS_SYSTEM_FROM` / `MAILERS_SYSTEM_REPLY_TO` / `MAILERS_SYSTEM_ENABLED` | `mailers.system.from` / `replyTo` / `enabled` |
 | `WEB_PUSH_PRIVATE_KEY` | `push.privateKey` |
 | `API_BODY_LIMIT` / `API_TIMEOUT` | `api.bodyLimit` / `api.timeout` |
+| `STUDIO_HTML_PREVIEW_ORIGIN` | `studio.htmlPreview.origin` |
+| `STUDIO_HTML_PREVIEW_ALLOW_EXTERNAL` | `studio.htmlPreview.allowExternalResources` |
 | `STUDIO_MANAGER_IDLE_MINUTES` / `STUDIO_MANAGER_IDLE_SWEEP_MINUTES` | `studio.agents.managerIdleMinutes` / `managerIdleSweepMinutes` |
 | `RELEASES_HOST_ENABLED` | `releases.host.enabled` |
 | `APP_CONFIG_FILE` | 起動時に読む設定ファイル。Studio イメージの既定は `/app/config.yml` |

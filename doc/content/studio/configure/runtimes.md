@@ -1,5 +1,5 @@
 ---
-title: Runtimes
+title: Manage runtimes
 description: Manage execution capacity, tool availability, concurrency, and working directories.
 ---
 
@@ -24,7 +24,13 @@ When several machines report the same tool and model, the Agent list shows one e
 
 Open runtime details to change its name, enabled coding tools, and maximum concurrency. Start with one slot when connecting a new runtime. Before increasing concurrency, check the machine’s available RAM against the [recommended RAM per concurrent session](../setup/hardware.md#runner-hardware-and-concurrent-sessions). Also account for project builds and model quotas.
 
+Open **System resources** to check CPU usage, load, memory, and the last report time. Only members with access to the host can see these figures. Update older runners if they do not report resources.
+
+![Check CPU and memory before increasing concurrency](https://static-docs.nocobase.com/studio-en-resources-20261218-6906931b20.webp)
+
 If a tool needs sign-in, sign in on the machine as the system user running the service, then check again. If it is not installed, check both the installation and the background service's PATH.
+
+Select a quota figure to see usage and reset times. If a model is unavailable, expand the latest failure and open the run. After correcting the account or model configuration, the runtime owner can restore the model.
 
 ## Inspect and maintain
 

@@ -22,7 +22,7 @@ Each task appears once. Canceled tasks are hidden by default; use a status filte
 
 ## Handle waiting work
 
-Use the role filter to find tasks where you are the requester or owner. Requirements and deliveries awaiting your decision appear under **Waiting for you**. See [Workflows](multi-role-workflow.md#requester).
+Filter by your role to see tasks where you are the requester or the owner. Requesters can confirm requirements, answer questions, and accept delivery under **Waiting for you** or [Requester decisions in the inbox](inbox.md). The owner starts the task and merges the code after acceptance. See [Workflow](multi-role-workflow.md#requester).
 
 | Prompt | Action |
 | --- | --- |
@@ -41,7 +41,17 @@ After an action, the task stays in place until you select another. Use the offer
 - **Board**: group by status and drag cards to change status.
 - **Agent queue**: see running and waiting work by Agent.
 
-Studio remembers your selected view. See [Workload and model usage](../project/usage.md) for the queue.
+Studio remembers your view.
+
+<span id="agent-queue"></span>
+
+## Check the Agent queue
+
+Switch to **Agent queue** in **My issues** to see each Agent’s running, queued, waiting, and idle tasks. For work across the team, use the same view in **Issues**. You see only tasks you can access.
+
+![See running, queued, and waiting work by Agent](https://static-docs.nocobase.com/studio-en-agent-queue-20261111-normal-2x.webp)
+
+Expand a queued task to see why it is waiting. If runs often wait for a free slot, ask an administrator to check [runtime capacity and concurrency](../configure/runtimes.md). If an Agent rarely receives work, check its [capabilities and available models](../configure/agents.md).
 
 ## Follow a task
 

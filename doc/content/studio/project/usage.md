@@ -1,26 +1,30 @@
 ---
-title: Workload and usage
-description: Track Agent queues, runtime capacity, and estimated model costs.
+title: Usage
+description: Compare average and median cost per issue, token usage, and model prices.
 ---
 
-## View workload
+Open **Insights › Usage** and choose a date range. Studio counts calendar days in your time zone. Filter by project, runtime, Agent, or the person who started the run.
 
-Open **Issues** and switch to **Agent queue**. Each Agent has a lane for running work, queued work, items waiting for a reply, and assigned but idle tasks. Waiting reasons appear with each item. Open items that need your response directly from the queue.
+![Average and median cost per issue](https://static-docs.nocobase.com/studio-en-usage-20261218-3f29d2550c.webp)
 
-![See running, queued, and waiting work by Agent](https://static-docs.nocobase.com/studio-en-agent-queue-20261111-normal-2x.webp)
+## Compare costs per issue
 
-Frequent capacity waits may call for more concurrency or additional [Runtimes](../configure/runtimes.md). If an Agent rarely receives work, review its capability description and available models.
+Compare average and median costs and runs per issue by period, runtime, project, or person. If the average cost is much higher than the median, check which issues account for the difference.
 
-## View usage
+Each issue counts once per grouping. Studio assigns it to the period of its last usage and to the runtime and person with the most runs. The latest run breaks ties.
 
-Open **Usage**, choose a date range, and group by Agent, requester, subject, model, coding tool, or date. Reports include run counts, duration, input and output tokens, cache usage, and estimated cost.
+## View totals
 
-![Model usage and cost trends](https://static-docs.nocobase.com/studio-en-usage-20261111-normal-2x.webp)
+1. Select **Totals**. Studio groups usage by model by default.
+2. Under **Group by**, select **Woken by**. Expand a person’s name to see runs, duration, and estimated cost for each issue they triggered.
+3. Open the issue’s **Runs** tab for a breakdown by model.
 
-Daily trends show cost or token changes. Calls outside Agent runs, such as knowledge indexing, appear under other model usage.
+![Expand a person’s row to compare usage and costs across issues](https://static-docs.nocobase.com/studio-en-usage-detail-20261218-76a9fb95a7.webp)
+
+Calls such as knowledge indexing appear under **Other model usage**.
 
 ## Set prices
 
-Members with model pricing permission can open the price settings. Enter input, output, and cache prices per million tokens, or apply pricing rules to multiple models.
+Members with model pricing permission can open the price settings. Enter input, output, and cache prices per million tokens, or apply pricing rules to multiple models. Select **Save** to recalculate costs at the new prices.
 
 Mark subscription-based coding tools as non-billable subscriptions. Models without prices show **—** for cost. These figures are team estimates; the provider's invoice determines the actual charge.

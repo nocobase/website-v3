@@ -12,15 +12,15 @@ Claude Code、Codex 等编码工具接入 Studio 后，组成 Agent 团队。调
 | 调度 Agent | Studio 内置，全团队共用一个 | 分派步骤，读取结果，决定下一步。需要时向负责人提问或提交验收。不写代码，也不合并 PR。 |
 | 执行 Agent | 运行环境中已安装并登录的编码工具 | 完成设计、开发、测试、评审或 CI 排查。完成后回复结果，不修改任务状态，也不转派工作。 |
 
-每个「工具 · 模型」组合对应一个执行 Agent。管理员填写「擅长什么」，例如「方案设计和代码评审」。调度 Agent 仅依据这段描述判断其能力。见 [启用 Agent](../setup/agents.md)。
+每个「工具 · 模型」组合对应一个执行 Agent。管理员在「擅长什么」中描述它适合的工作，例如方案设计或代码评审。
 
-调度 Agent 也需要模型。管理员指定首选和备选。首选在 2 分钟内未能开始，备选接手。
+管理员为调度 Agent 选择首选模型，也可以指定备选模型。首选排队超过设定时间后，空闲的备选可以接手。默认等待 120 秒。没有兼容首选模型的执行机时，Studio 会立即尝试备选。
 
 ![Agent 列表展示模型分工、可用运行环境，以及调度 Agent 的首选和备选](https://static-docs.nocobase.com/studio-zh-agents-20261111-normal-verified-2x.webp)
 
 列表中的「在哪跑」显示 Agent 可用的运行环境。共享环境由管理员接入，服务全体成员。个人环境由成员接入，只执行本人发起的任务。仅在个人环境中可用的 Agent，也只为该成员工作。见 [核心概念](concepts.md#agent-与运行环境)。
 
-成员也可以先在「我的会话」中讨论需求，再整理成任务交给团队执行。见 [我的会话](../use/sessions.md)。
+成员也可以先在「我的会话」中讨论需求，再整理成任务交给团队执行。见 [我的会话](../join/runner-agent.md)。
 
 ## 工作分派
 
@@ -32,7 +32,7 @@ Claude Code、Codex 等编码工具接入 Studio 后，组成 Agent 团队。调
 
 ![调度 Agent 分派方案设计，交接内容包括业务资料和验证要求](https://static-docs.nocobase.com/studio-zh-req-dispatch-20261111-normal-2x.webp)
 
-管理员可以按团队习惯调整分配原则，也可以恢复内置规则。见 [启用 Agent](../setup/agents.md)。
+管理员可在[配置 Agent 团队](../configure/agents.md)时调整分配原则，也可以恢复内置规则。
 
 ## 任务流转
 
@@ -43,7 +43,7 @@ Claude Code、Codex 等编码工具接入 Studio 后，组成 Agent 团队。调
 | 方案设计 | 涉及跨模块、数据迁移、并发或权限时，先写简短方案。实现方式不明确时也先设计。范围明确的改动可直接开发。 | `studio-workflow`、`studio-approach` |
 | 开发与验证 | 按确认的方案开发并验证结果。超出方案范围，需经调度 Agent 同意。 | `studio-development` |
 | 检查与评审 | 运行检查，由独立 Agent 评审。需要修复的问题交回开发 Agent，修复后再次评审。 | `studio-development`、`studio-review` |
-| 交付验收 | PR 通过评审和全部检查后，整理交付报告。随后提交负责人验收。 | `studio-workflow`、`studio-comment-style` |
+| 交付验收 | PR 通过评审和必需检查后，整理交付报告。随后提交负责人验收。 | `studio-workflow`、`studio-comment-style` |
 
 ![Codex 修复检查发现的问题，Claude 完成独立评审](https://static-docs.nocobase.com/studio-zh-review-thread-20261111-normal-2x.webp)
 
@@ -64,7 +64,6 @@ Claude Code、Codex 等编码工具接入 Studio 后，组成 Agent 团队。调
 | 持续执行 | 运行环境在线时持续领取排队工作，无需人工值守。 |
 
 ![Agent 队列显示正在执行、等待执行和受依赖阻塞的工作](https://static-docs.nocobase.com/studio-zh-agent-queue-20261111-normal-2x.webp)
-
 
 ## 人工介入
 

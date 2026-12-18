@@ -27,7 +27,7 @@ Xu Ning はデバイスの廃棄を管理したいと考えています。Studio
 わからないことがあれば、先に質問してください。
 ```
 
-エージェントが追加で質問し、Xu Ning は会社の規程に沿って答えます。ノート PC は 4 年、モニターは 5 年たてば廃棄できる。それより前は損傷を説明する必要がある。従業員がまだ持っているデバイスは先に返却する必要がある。承認は資産管理者が行う。Xu Ning が「タスクを作成して」と伝え、**Start** をクリックします。Xu Ning がタスク責任者なので、以降の質問と検収は Xu Ning に直接届きます。[My sessions](../studio/use/sessions.md) を参照してください。
+エージェントが追加で質問し、Xu Ning は会社の規程に沿って答えます。ノート PC は 4 年、モニターは 5 年たてば廃棄できる。それより前は損傷を説明する必要がある。従業員がまだ持っているデバイスは先に返却する必要がある。承認は資産管理者が行う。Xu Ning が「タスクを作成して」と伝え、**Start** をクリックします。Xu Ning がタスク責任者なので、以降の質問と検収は Xu Ning に直接届きます。[My sessions](../studio/join/runner-agent.md) を参照してください。
 
 <!-- TODO screenshot (English interface, browser width 1440): Xu Ning discussing device retirement in the Runner Agent mode of My sessions, with the created issue and Start listed on the right of the session -->
 

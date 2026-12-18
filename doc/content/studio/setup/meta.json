@@ -16,6 +16,10 @@
     },
     {
       "type": "page",
+      "path": "license"
+    },
+    {
+      "type": "page",
       "path": "git"
     },
     {

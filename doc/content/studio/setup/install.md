@@ -82,6 +82,8 @@ Add `--purge` to delete the data too.
 
 These steps use the Community Edition (CE) image, which requires no license key. For other images, see [Choose an edition](index.md#choose-an-edition).
 
+For Professional or Enterprise, use the image and tag supplied to you in both the `docker run` command that extracts the template and the Compose field `services.studio.image`. Use the same version in both places. [Activate Studio](license.md) at first sign-in.
+
 They deploy one Studio instance with PostgreSQL. You can use an existing database instead; see the [configuration reference](../reference/config.md).
 
 ### Prepare the environment
@@ -94,7 +96,7 @@ Coding tools run on a separate [runtime](shared-runtimes.md), connected later. A
 
 ### Prepare configuration
 
-Extract the configuration template from the [official CE image on Docker Hub](https://hub.docker.com/r/nocobase/studio-ce).
+Extract the configuration template from your chosen image. This example uses the [official CE image on Docker Hub](https://hub.docker.com/r/nocobase/studio-ce).
 
 ```bash
 mkdir studio
@@ -335,7 +337,7 @@ Open `https://studio.example.com/main/`, or `http://localhost:13000/main/` for a
 
 These administrator settings apply only on first installation. To change the password later, use **Account settings › Account and security**.
 
-For Professional or Enterprise, enter the license key supplied with your image. Administrators can check license status and available updates in **Settings › License**. If your application uses commercial dependencies, configure the supplied package access credential there.
+For Professional and Enterprise, sign in on a licensed domain and [activate Studio](license.md).
 
 **Done when**: the administrator can sign in, the project list is empty, and the sign-in page has no registration link. Use the complete URL including `/main` when connecting runners and the CLI.
 

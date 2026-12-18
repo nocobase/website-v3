@@ -41,7 +41,7 @@ description: 集中查看自己负责、执行和关注的任务，优先处理�
 - **看板**：按状态查看，拖动卡片可更新状态。
 - **Agent 队列**：按 Agent 查看运行和等待的工作。
 
-Studio 会记住所选视图。队列说明见[工作负荷与模型用量](../project/usage.md)。
+Studio 会记住所选视图。队列说明见[工作负荷](../configure/workload.md)。
 
 ## 关注任务
 

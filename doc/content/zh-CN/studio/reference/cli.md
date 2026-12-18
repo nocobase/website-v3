@@ -41,9 +41,24 @@ nb-studio whoami --missing
 | `kb`、`memory` | 知识库与项目记忆 |
 | `git`、`pr`、`commit` | 仓库、PR 和检查 |
 | `quality` | 项目测试、报告、核心场景、指标和跟进任务 |
-| `app`、`deploy`、`env`、`release`、`build` | 应用、环境、制品和交付 |
+| `app`、`deploy`、`preview`、`env`、`release`、`build` | 应用、环境、制品和交付 |
 | `conversation` | Runner Agent 会话 |
 | `user`、`access`、`api-key` | 授权范围内的管理操作 |
+
+## 查看和重试 PR 预览
+
+例如，先查看任务 `PM-12` 的预览状态，核对应用 ID 和部署的提交。部署失败时，解决报错后重试。将 `shop-pr-42` 换成查询到的应用 ID。
+
+```bash
+nb-studio preview status --issue PM-12
+nb-studio preview retry PM-12 shop-pr-42
+```
+
+仓库使用 Agent 构建时，私人会话中的 Agent 也可以为指定任务发布预览。发起人需要任务编辑、应用创建和部署权限。将 `PR_HEAD_SHA` 设为 PR 最新提交的完整哈希，`--file` 指向该提交的部署包。
+
+```bash
+nb-studio deploy --preview --issue PM-12 --sha "$PR_HEAD_SHA" --file storage/exports/dist.tar.gz
+```
 
 ## 多个 Studio
 

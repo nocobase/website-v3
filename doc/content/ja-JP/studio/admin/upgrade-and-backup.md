@@ -40,6 +40,8 @@ docker compose exec -T postgres pg_restore -U studio -d studio   < backup/studio
 
 ## Studio をアップグレードする
 
+商用版では、[Settings › License](../setup/license.md) の **Check for updates** で更新先のバージョンが対象か確認します。
+
 1. Studio をバックアップし、利用中のエディションに合う新しいタグを選びます。CE は[デプロイ手順](../setup/install.md)にある公開レジストリ、プロフェッショナル版とエンタープライズ版は提供されたレジストリを使用します。
 2. Compose ファイルの `services.studio.image` を更新します。
 3. イメージを取得し、Studio コンテナを再作成します。

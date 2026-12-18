@@ -41,7 +41,7 @@ After an action, the task stays in place until you select another. Use the offer
 - **Board**: group by status and drag cards to change status.
 - **Agent queue**: see running and waiting work by Agent.
 
-Studio remembers your selected view. See [Workload and model usage](../project/usage.md) for the queue.
+Studio remembers your view. See [Workload](../configure/workload.md) for the Agent queue.
 
 ## Follow a task
 

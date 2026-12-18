@@ -13,6 +13,8 @@ description: 为仓库选择由 Agent 或 CI 构建 PR 预览，按需接入流�
 
 选好后点「保存」。
 
+如果预览环境已上报运行平台和 Node.js 版本，Studio 会生成匹配的构建命令。即使执行机使用其他系统，也要保留命令中的 `--target` 和 `--node-version`。
+
 ![在「预览环境」中单独选择构建方式](https://static-docs.nocobase.com/studio-guide-zh-preview-20261127-121d9c6618de.webp)
 
 ## 通过 CI 发布预览
@@ -36,4 +38,4 @@ description: 为仓库选择由 Agent 或 CI 构建 PR 预览，按需接入流�
    ```
 
 2. 将 `PR` 设为 PR 编号，`SHA` 设为 PR 最新提交，`CI_RUN_URL` 设为本次构建的日志地址。生成的命令先上报构建状态，再向 Studio 确认是否需要预览。
-3. 在脚本的构建占位处填入项目命令，保留外层的条件判断。例如，NocoBase 应用运行 `pnpm build --tar` 后得到 `storage/exports/dist.tar.gz`。部署命令的 `--file` 应指向实际产物。Studio 跳过预览时，这次流水线也会跳过构建和部署。
+3. 将项目的构建命令填入脚本中的条件分支。以运行 Node.js 24 的 Alpine Linux ARM64 环境为例，执行 `pnpm build --target linux-arm64-musl --node-version 24 --tar`，将部署命令的 `--file` 指向 `storage/exports/dist.tar.gz`。保留条件判断，Studio 跳过预览时也会跳过构建和部署。

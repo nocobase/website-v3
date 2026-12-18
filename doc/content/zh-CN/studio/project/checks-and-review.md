@@ -11,7 +11,7 @@ description: 跟进检查结果、Agent 评审和合并条件。
 
 ![任务中的 PR 检查结果](https://static-docs.nocobase.com/studio-zh-req-preview-20261111-normal-2x.webp)
 
-必需检查失败时，打开日志查看原因。如果项目启用了自动处理，调度 Agent 会安排修复。否则，可在任务中留言，请它跟进。参考检查失败不会阻止 Studio 内的正常合并。
+必需检查失败时，打开日志查看原因。启用自动处理后，调度 Agent 会安排修复。任务已待验收时，负责人可以在[任务验收](../use/accept.md)时直接退回修复。参考检查失败不影响 Studio 内的正常合并。
 
 ## 安排评审
 

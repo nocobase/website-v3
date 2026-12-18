@@ -11,7 +11,7 @@ Open **Code & previews** on the task to see each PR's check source, results, and
 
 ![PR check results on a task](https://static-docs.nocobase.com/studio-en-req-preview-20261111-normal-2x.webp)
 
-If a required check fails, open its log. The Lead Agent arranges a fix when automatic follow-up is enabled. Otherwise, ask it to investigate in a task comment. Advisory checks do not block a normal merge in Studio.
+Open the log of a failed required check. If automatic handling is enabled, the Lead Agent arranges a fix. The owner can also [send an issue back for repair during acceptance](../use/accept.md). Failed reference checks allow a normal merge in Studio.
 
 ## Arrange review
 

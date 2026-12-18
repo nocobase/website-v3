@@ -335,7 +335,7 @@ Open `https://studio.example.com/main/`, or `http://localhost:13000/main/` for a
 
 These administrator settings apply only on first installation. To change the password later, use **Account settings › Account and security**.
 
-For Professional or Enterprise, enter the license key supplied with your image. Administrators can check license status and available updates in **Settings › License**. If your application uses commercial dependencies, configure the supplied package access credential there.
+For Professional and Enterprise, sign in on a licensed domain and [activate Studio](license.md).
 
 **Done when**: the administrator can sign in, the project list is empty, and the sign-in page has no registration link. Use the complete URL including `/main` when connecting runners and the CLI.
 

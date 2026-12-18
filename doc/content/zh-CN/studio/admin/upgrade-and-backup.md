@@ -40,6 +40,8 @@ docker compose exec -T postgres pg_restore -U studio -d studio   < backup/studio
 
 ## 升级 Studio
 
+专业版和企业版升级前，先在[设置 › 授权](../setup/license.md)中点「检查更新」，确认目标版本在可升级范围内。
+
 1. 完成备份，选择当前版本类型对应的新镜像标签。社区版使用[部署指南](../setup/install.md)中的公开仓库，专业版和企业版使用交付的镜像仓库。
 2. 更新 Compose 文件中的 `services.studio.image`。
 3. 拉取并重建 Studio 容器。

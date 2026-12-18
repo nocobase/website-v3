@@ -50,7 +50,7 @@ https://docs.nocobase.com/ja-JP/studio/setup/ に従って NocoBase Studio を�
 
 | ステップ | 結果 |
 | --- | --- |
-| 1. [Studio をデプロイする](install.md) | 管理者がサインインできる |
+| 1. [Studio をデプロイする](install.md) | 管理者がサインインできる。商用版では[ライセンスを有効化](license.md)済み |
 | 2. [Git プラットフォームを接続する](git.md) | Studio がリポジトリを作成し、コードを提出できる |
 | 3. [ランタイムを接続する](shared-runtimes.md) | コーディングツールがオンラインになり、作業できる |
 | 4. [エージェントを設定する](agents.md) | コーディネーターエージェントが仕事を割り振れる |

@@ -39,6 +39,8 @@ Changed requirements affect later work. Say explicitly when you want discussion 
 
 ![Inspect the Agent, status, duration, and transcript of each execution](https://static-docs.nocobase.com/studio-en-runs-20261111-normal-2x.webp)
 
+When comments change the requirements, the Lead Agent records the agreed changes in **Current spec**. Open **Runs** to compare the latest revision with the delivery. The same tab shows tokens and estimated cost by model for this issue.
+
 | Action | Purpose |
 | --- | --- |
 | View transcript | Read the execution process and result |
@@ -52,4 +54,4 @@ After stopping, inspect completed work before explaining how to continue. See [R
 
 ## Project-wide progress
 
-See [Project progress](../project/progress.md) for tasks and blockers across the project. See [Workload and model usage](../project/usage.md) for capacity and usage.
+See [Project progress](../project/progress.md) for the project as a whole and [Usage](../project/usage.md) for model costs across the team.

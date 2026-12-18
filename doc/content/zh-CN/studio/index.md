@@ -30,7 +30,9 @@ Studio 提供完整的命令行工具，团队可以在本地 Coding Agent 中�
 - [**项目管理**](project/settings.md)
   新建项目，管理成员和设置、知识库和项目记忆，掌握项目进展。
 - [**Agent 管理**](configure/agents.md)
-  启用 Agent，接入共享和个人运行环境，维护技能，查看用量。
+  启用 Agent，管理运行环境和技能，查看任务队列。
+- [**洞察**](insights/efficiency.md)
+  比较交付周期、运行成功率和[单任务费用](project/usage.md)。
 - [**质量管理**](quality/overview.md)
   项目测试、核心场景、质量报告与问题跟进。
 - [**发布管理**](release/overview.md)

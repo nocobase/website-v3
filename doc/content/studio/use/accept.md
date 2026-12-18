@@ -37,7 +37,9 @@ Merges use your connected personal Git identity first, otherwise the workspace c
 
 ## When checks do not pass
 
-Conflicts, pending checks, draft PRs, or code-host rules may prevent merging.
+When a PR has conflicts or failed checks during acceptance, select **Resolve conflicts**, **Fix failed checks**, or **Resolve conflicts and fix checks** under **Needs you**. The issue returns to **In progress** for an Agent to fix.
+
+![Send failed checks back to the Agent from Needs you](https://static-docs.nocobase.com/studio-en-fix-20261218-fe655663f1.webp)
 
 For failed or missing checks, Studio may offer **Merge anyway**. You can provide a reason; Studio records the override on the PR and task. This does not bypass code-host protection, and Agents cannot perform the override.
 

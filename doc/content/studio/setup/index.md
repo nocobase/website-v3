@@ -50,7 +50,7 @@ We recommend a separate container or virtual machine for the runtime, isolated f
 
 | Step | Result |
 | --- | --- |
-| 1. [Deploy Studio](install.md) | Administrators can sign in |
+| 1. [Deploy Studio](install.md) | Administrators can sign in. Professional and Enterprise instances have an [active license](license.md). |
 | 2. [Connect a Git platform](git.md) | Studio can create repositories and submit code |
 | 3. [Connect a runtime](shared-runtimes.md) | Coding tools are online and ready to work |
 | 4. [Configure Agents](agents.md) | The Lead Agent can assign work |

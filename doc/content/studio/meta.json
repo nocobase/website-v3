@@ -153,6 +153,20 @@
         },
         {
           "type": "page",
+          "path": "configure/workload"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Insights",
+      "pages": [
+        {
+          "type": "page",
+          "path": "insights/efficiency"
+        },
+        {
+          "type": "page",
           "path": "project/usage"
         }
       ]

@@ -153,6 +153,20 @@
         },
         {
           "type": "page",
+          "path": "configure/workload"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "洞察",
+      "pages": [
+        {
+          "type": "page",
+          "path": "insights/efficiency"
+        },
+        {
+          "type": "page",
           "path": "project/usage"
         }
       ]

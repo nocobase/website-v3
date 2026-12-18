@@ -40,6 +40,8 @@ For a database with existing data, follow your team's replacement procedure rath
 
 ## Upgrade Studio
 
+For Professional and Enterprise, select **Check for updates** under [Settings › License](../setup/license.md) to verify that your license covers the target version.
+
 1. Back up Studio and select a new image tag for your edition. For CE, use the public registry in [Deploy Studio](../setup/install.md). For Professional or Enterprise, use the registry supplied with your image.
 2. Update `services.studio.image` in the Compose file.
 3. Pull the image and recreate the Studio container.

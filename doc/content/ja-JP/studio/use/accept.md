@@ -37,7 +37,9 @@ PR があるタスクでは **Merge** を選びます。対象ブランチ、方
 
 ## チェックが通らない場合
 
-競合、チェック待ち、ドラフト PR、コードプラットフォームのルールでマージできない場合があります。
+検収時に PR の競合やチェックの失敗があれば、**Needs you** で **Resolve conflicts** または **Fix failed checks** を選びます。両方ある場合は **Resolve conflicts and fix checks** を選びます。タスクが進行中に戻り、エージェントが修正します。
+
+![Needs you から失敗したチェックの修正を依頼](https://static-docs.nocobase.com/studio-en-fix-20261218-fe655663f1.webp)
 
 チェック失敗や結果不足の場合、Studio が **Merge anyway** を表示することがあります。理由を入力でき、操作は PR とタスクに記録されます。コードプラットフォームの保護は回避できず、エージェントはこの操作を行えません。
 

@@ -30,7 +30,9 @@ The CLI lets members create and follow tasks from local Coding Agents, with Stud
 - [**Project management**](project/settings.md)
   Manage settings, members, knowledge, memory, and project progress.
 - [**Agent management**](configure/agents.md)
-  Configure Agents, shared and personal runtimes, skills, and usage.
+  Configure Agents, runtimes, and skills, and monitor queues.
+- [**Insights**](insights/efficiency.md)
+  Compare cycle time, run success rates, and [cost per issue](project/usage.md).
 - [**Quality management**](quality/overview.md)
   Project tests, core scenarios, quality reports, and follow-up work.
 - [**Release management**](release/overview.md)

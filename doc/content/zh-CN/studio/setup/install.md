@@ -304,13 +304,13 @@ curl -fsS http://localhost:13000/main/api/healthz
 
 ### 首次登录
 
-本机试用打开 `http://localhost:13000/main/`。团队使用时，按下文配置 HTTPS 地址。使用 `config.yml` 中 `users.initialAdmin` 的用户名和密码登录。
+本机试用打开 `http://localhost:13000/main/`。团队使用时，先[配置团队访问地址](#团队访问可选)。使用 `config.yml` 中 `users.initialAdmin` 的用户名和密码登录。
 
 ![使用初始管理员账号登录 Studio](https://static-docs.nocobase.com/studio-zh-login-20261111-normal-2x.webp)
 
 初始管理员配置仅在首次安装时生效。以后修改密码，使用「个人设置 › 账号与安全」。
 
-专业版和企业版使用交付的 License Key。管理员可在「设置 › 授权」查看授权状态和可用更新。初始化应用需要商业依赖时，在此配置对应的依赖访问凭据。
+使用专业版或企业版时，请通过已授权的域名登录并[激活 Studio](license.md)。
 
 **完成的标志**：管理员可以登录，项目列表为空，登录页没有注册入口。后续连接执行机和 CLI 时，使用包含 `/main` 的完整地址。
 

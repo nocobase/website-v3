@@ -17,6 +17,8 @@ Open **Skills**, select **New skill**, write `SKILL.md`, and add any reference f
 
 An Agent working in the skill library uses the permissions of the person who started the run. Built-in workflows and plugin-managed skills are read-only.
 
+Studio keeps local edits to built-in skills. Preview the differences and export any changes you want to keep before syncing with the latest bundled version. Automatic updates resume when the contents match.
+
 ## Set the scope
 
 Choose the project default under [Workflow](../use/multi-role-workflow.md). To load the same instructions on every run, add an ordinary skill under **Resident skills** and select the project or a repository as its scope.

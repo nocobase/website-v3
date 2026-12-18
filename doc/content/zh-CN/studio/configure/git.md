@@ -34,6 +34,8 @@ description: 连接团队的 Git 平台，配置仓库访问和状态同步。
 | 群组 | `inventory-team`，使用仓库所属群组的 URL 路径。子群组填写完整路径，如 `inventory-team/apps` |
 | 连接名称 | 取一个便于识别的名称，如“库存团队” |
 
+GitLab 14.1 及以上也可使用群组成员的个人访问令牌。选择 `api` 范围，确认该成员有目标项目的访问权限。Studio 能执行的操作取决于这个账号的权限。以下以群组访问令牌为例。
+
 创建群组令牌需要该群组的 Owner 权限。使用 GitLab.com 时，此功能需要 Premium 或 Ultimate 套餐。[GitLab 群组访问令牌](https://docs.gitlab.com/user/group/settings/group_access_tokens/)
 
 1. 在 GitLab 打开目标群组，进入 **Settings › Access tokens**，点 **Add new token**。令牌名称可自定。

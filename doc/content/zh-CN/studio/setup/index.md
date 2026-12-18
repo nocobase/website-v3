@@ -52,7 +52,7 @@ Agent 先检查目标环境，询问缺少的信息，再按下方步骤完成�
 
 | 步骤 | 结果 |
 | --- | --- |
-| 1. [部署 Studio](install.md) | 管理员可以登录 |
+| 1. [部署 Studio](install.md) | 管理员可以登录。专业版和企业版已[激活授权](license.md) |
 | 2. [连接 Git 平台](git.md) | Studio 可以创建仓库、提交代码 |
 | 3. [接入运行环境](shared-runtimes.md) | 编码工具在线，可以执行任务 |
 | 4. [配置 Agent](agents.md) | 调度 Agent 可以分派工作 |

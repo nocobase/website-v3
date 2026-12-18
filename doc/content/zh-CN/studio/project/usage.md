@@ -3,7 +3,7 @@ title: 用量
 description: 查看单个任务的平均费用、中位费用、Token 消耗和模型价格。
 ---
 
-打开「洞察 › 用量」，选择日期范围。Studio 按你所在时区的自然日统计。可以按项目、运行环境、Agent 或唤醒人筛选。
+在侧栏打开「用量」，选择日期范围。Studio 按你所在时区的自然日统计。可以按项目、运行环境、Agent 或唤醒人筛选。
 
 ![单任务平均费用与中位费用的变化](https://static-docs.nocobase.com/studio-zh-usage-20261218-a265bae5f6.webp)
 

@@ -42,7 +42,7 @@ metaDescription: デフォルトの NocoBase 3 アプリを構成する 4 つの
 | --- | --- | --- |
 | Accounts & permissions | ユーザー、ロールと権限、認証、API キー | アカウント、権限、サインイン方式、キーの管理（[ユーザー](../foundation/users.md)、[ロールと権限](../foundation/roles-and-permissions.md)、[認証](../foundation/authentication.md)、[API キー](../foundation/api-keys.md)） |
 | Workflows & automation | スケジュール | 定期タスクの確認と有効／無効の切替（[スケジュール](../foundation/schedules.md)） |
-| Communications | 通知 | 通知チャネル、通知種別、送信履歴の設定（[通知](../foundation/notifications.md)） |
+| Communications | 通知 | 通知チャネル、通知テンプレート、送信履歴、実行設定（[通知](../foundation/notifications.md)） |
 | AI | Agents、Model services、Runtimes、Skills、Usage | エージェント、モデルサービス、スキル、利用状況の設定（[エージェント](../foundation/agents.md)） |
 | System | File storage、Database、Plugins | ストレージ設定、テーブル構造の閲覧、有効なプラグインの確認（[ファイルストレージ](../foundation/file-storage.md)、[データベース](../foundation/database.md)、[プラグイン](../foundation/plugins.md)） |
 

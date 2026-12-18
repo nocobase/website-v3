@@ -54,7 +54,7 @@ messages: {
 
 1. 在身份认证、权限管理及通知之后注册 Server 插件，同时注册 Client 插件并执行迁移。
 2. 将 `/server` 导出的 `pushConfig` 组合到应用配置的 `push` 下。
-3. 配置持久的 `push.privateKey` / `WEB_PUSH_PRIVATE_KEY`、联系地址 `push.contact` / `WEB_PUSH_CONTACT`，并保留用于订阅加密的 `SECRETS_KEYS`。
+3. 配置持久的 `push.privateKey` / `WEB_PUSH_PRIVATE_KEY`、联系地址 `push.contact` / `WEB_PUSH_CONTACT`，并保留用于订阅加密的 `SECRETS_KEYS`。启用配置存储时，管理员也可以在 **系统设置 › 通知 › 运行配置 › 浏览器推送** 中生成私钥并填写联系地址；环境变量优先，此时页面上只读显示。
 4. 配置 `notification.channels.webPush: { type: 'web-push' }`。
 5. 在已登录页面挂载 `/client` 导出的 `PushPreferences`，提供宿主 API、语言、提示和查询上下文。
 

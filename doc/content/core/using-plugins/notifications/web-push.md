@@ -55,7 +55,7 @@ These are the integration areas and expected interface changes for this example.
 
 1. Register the Server plugin after Authentication, Authorization and Notifications, register Client and apply migrations.
 2. Compose `pushConfig` from `/server` under the application's `push` configuration.
-3. Set persistent `push.privateKey` / `WEB_PUSH_PRIVATE_KEY`, `push.contact` / `WEB_PUSH_CONTACT`, and subscription-encryption `SECRETS_KEYS`.
+3. Set persistent `push.privateKey` / `WEB_PUSH_PRIVATE_KEY`, `push.contact` / `WEB_PUSH_CONTACT`, and subscription-encryption `SECRETS_KEYS`. When the configuration store is enabled, an administrator can also generate the private key and set the contact under **System settings › Notifications › Runtime settings › Browser push**; an environment variable takes precedence and shows the value as read-only there.
 4. Configure `notification.channels.webPush: { type: 'web-push' }`.
 5. Mount `PushPreferences` from `/client` inside an authenticated page with host API, locale, toast and query contexts.
 

@@ -116,7 +116,7 @@ You do not need to read every line of code to tell whether an Agent **truly reus
 | Capability in your feature | Sign of real foundation reuse (visible & manageable in System settings) | Warning sign of a hand-rolled workaround |
 | --- | --- | --- |
 | **Permissions & scopes** | Page and business actions appear in **Roles & permissions**, and non-admin test accounts are enforced on both UI and API | Only hides UI buttons; no matching business operations exist under role settings |
-| **Notifications** | Kind and delivery metrics appear in **Notifications › Notification kinds**, and messages land in the top-bar **Inbox** | Created a custom messages table and standalone popup absent from Notifications |
+| **Notifications** | The template and delivery metrics appear in **Notifications › Notification templates**, and messages land in the top-bar **Inbox** | Created a custom messages table and standalone popup absent from Notifications |
 | **File attachments** | Feature row, storage disk, download policy, and live size appear in **File storage › Features** | Writes files straight to `public/` or raw disk paths invisible to File storage |
 | **Scheduled checks** | Schedule rule, run history, and enable switch appear in **Schedules** | Runs an invisible `setInterval` or background script that admins cannot inspect or pause |
 

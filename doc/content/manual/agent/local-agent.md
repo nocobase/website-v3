@@ -70,7 +70,7 @@ When a feature needs event alerts, the local Agent follows the synced `nocobase-
 
 Verify the ticket-closed notification in two steps:
 
-1. **Admin registration check**: open **System settings › Communications › Notifications › Notification kinds** and confirm `Support ticket closed` is listed under `Customer support` with its delivery policy (`In-app messages: Always`) and 7-day send count:
+1. **Admin registration check**: open **System settings › Communications › Notifications › Notification templates** and confirm `Support ticket closed` is listed under `Customer support` with its delivery policy (`In-app messages: Always`) and 7-day send count:
 
    ![Verifying the registered Support ticket closed notification kind, channel policy, and send count under System settings › Notifications](/assets/manual/agent/notification-kinds.png)
 

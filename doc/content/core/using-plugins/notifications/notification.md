@@ -45,6 +45,8 @@ Register the Server plugin and required channel plugins, apply migrations and se
 
 Each `notification.channels` entry has a name and a `type`: `system-email` can name an `smtp` channel. The default template composes this through `defineMailChannelsConfig` in `server/config/notification.ts`.
 
+When the application's configuration store is enabled, an administrator can also add, change and delete channels under **System settings › Notifications › Channels**, and change retries, rate limits, the job queue and browser push keys under **Runtime settings**. Each channel type lists the fields its plugin declares; secrets are never shown again and are kept when left empty. Changes are saved to `notification.channels` and the related configuration with a revision, so a concurrent change is reported instead of overwritten, and they take effect after the application restarts. A value set in `config.yml` or by an environment variable, a disabled configuration store, or a member without the Configure permission shows the values read-only with where they come from.
+
 ### Send a message
 
 Resolve `notificationServiceToken` from `/server` in trusted business code. With the in-app plugin registered and `inbox: { type: 'in-app' }` configured:

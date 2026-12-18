@@ -70,9 +70,9 @@ metaDescription: 以客户支持工单为例，掌握用本地 Coding Agent 提�
 
 以工单关闭通知为例，验收分两步：
 
-1. **后台登记验收**：打开 **系统设置 › 通信 › 通知 › 通知类型（Notification kinds）**，核对 `Support ticket closed` 已自动归入 `Customer support` 分类，渠道策略（站内信必达 `Always`）与近 7 天发送统计可见：
+1. **后台登记验收**：打开 **系统设置 › 通信 › 通知 › 通知模板（Notification templates）**，核对 `Support ticket closed` 已自动归入 `Customer support` 分类，渠道策略（站内信必达 `Always`）与近 7 天发送统计可见：
 
-   ![在系统设置的通知类型列表中验收自动注册的 Support ticket closed 通知策略与发送统计](/assets/manual/agent/notification-kinds.png)
+   ![在系统设置的通知模板列表中验收自动注册的 Support ticket closed 通知策略与发送统计](/assets/manual/agent/notification-kinds.png)
 
 2. **成员端闭环实测**：客服主管 `Nora Chen` 关闭工单 `TK-2026-0005` 后，切回客服专员 `Maya Lin` 打开顶栏 **收件箱（Inbox）**（`/inbox`），确认收到未读提醒并可点击直达该工单详情：
 

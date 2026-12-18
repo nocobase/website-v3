@@ -70,9 +70,9 @@ metaDescription: カスタマーサポートチケット機能を題材に、ロ
 
 チケットクローズ通知を例に、次の 2 段階で検収します。
 
-1. **管理画面での登録確認**：**System settings › Communications › Notifications › Notification kinds** を開き、`Customer support` 配下に `Support ticket closed` が自動登録され、配信ポリシー（アプリ内通知は常時 `Always`）と直近 7 日間の送信件数が確認できること。
+1. **管理画面での登録確認**：**System settings › Communications › Notifications › Notification templates** を開き、`Customer support` 配下に `Support ticket closed` が自動登録され、配信ポリシー（アプリ内通知は常時 `Always`）と直近 7 日間の送信件数が確認できること。
 
-   ![System settings の Notifications › Notification kinds で自動登録された Support ticket closed の配信ポリシーと送信件数を確認する](/assets/manual/agent/notification-kinds.png)
+   ![System settings の Notifications › Notification templates で自動登録された Support ticket closed の配信ポリシーと送信件数を確認する](/assets/manual/agent/notification-kinds.png)
 
 2. **利用者画面での到達確認**：サポートリーダー `Nora Chen` が `TK-2026-0005` をクローズしたあと、担当者 `Maya Lin` で上部バーの **Inbox**（`/inbox`）を開き、未読通知が届いて対象チケット詳細へ直接遷移できること。
 

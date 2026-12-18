@@ -23,8 +23,6 @@ Select **Edit**, describe what the Agent is good at, and choose its reasoning ef
 
 Select **Add Agent**, choose a reported model, and describe its capabilities. Resolve setup or version warnings on the runtime, then check the tool again.
 
-To use Command Code or TRAE CLI, install and sign in to the tool on the runner. Enable it in the runtime, then select a reported model under **Add Agent**.
-
 Disable an Agent in its editor to stop assigning new work. Show disabled Agents to enable it again. If a model is missing, check tool sign-in and runtime connectivity.
 
 ## Configure the Lead Agent

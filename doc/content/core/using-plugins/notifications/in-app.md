@@ -1,32 +1,29 @@
 ---
 title: "In-app notifications"
-description: "Deliver in-app messages and integrate an inbox, unread counts and refresh."
+description: "Deliver in-app messages with a built-in inbox page, header entry, unread counts and realtime refresh."
 ---
 
 ## Capabilities
 
-`@nocobase/app-plugin-notification-in-app` provides the `in-app` channel and a user-owned inbox with unread counts, read/unread actions, mark-all-read and deletion.
+`@nocobase/app-plugin-notification-in-app` provides the `in-app` channel and a user-owned inbox with unread counts, category filters, read/unread actions, mark all as read and deletion.
 
-The plugin provides inbox storage and delivery; the application composes navigation and pages.
+The Client plugin registers the **Inbox** page (`/inbox`) and a header **Inbox** button, plus two extension points: message renderers (`inboxRenderersToken`) and pending sources (`inboxSourcesToken`). To build your own inbox UI, use the hooks exported from `/client/inbox`.
 
 ## Scenarios and examples
 
-### Example: a header inbox
+### Example: inbox reminders and quick actions for order approvals
 
-Inside the application's QueryClientProvider, use `useInboxUnreadCount()`, `useInboxItems()`, `useInboxActions()` and `useInboxRefresh()`. Handle failed mutations. Realtime events, reconnection and window focus trigger refresh; HTTP remains authoritative.
+Once the in-app plugin is registered, the header button and the `/inbox` page are available. A business plugin registers a notification template and sends `in-app` notifications. It can also register item renderers and pending sources to show an order summary and quick actions in the inbox's right-hand detail pane.
 
-A target such as `{ type: 'route', path: '/orders/123' }` omits the deployment prefix; the Router adds it. External links use `{ type: 'url', url: 'https://example.com/...' }`.
+Message targets use `{ type: 'route', path: '/orders/123' }` (without a deployment prefix such as `/main`; the Router adds it), and external links use `{ type: 'url', url: 'https://example.com/...' }`. To build your own inbox UI, compose `useInboxUnreadCount()`, `useInboxItems()`, `useInboxActions()` and `useInboxRefresh()` inside the application's existing `QueryClientProvider`.
 
 **Development prompt** (for a Coding Agent working in the application directory):
 
-```text
-Use In-app Notifications to add a header unread count and inbox. Reuse public
-components or hooks for pagination, read actions, realtime refresh and errors.
-Address order messages to actual user IDs and use app-relative route targets.
-Test two-user isolation, unread changes, reconnect refresh and denial after sign-out.
+```prompt
+Connect order approval notifications to the inbox: pending approvals should appear in the header inbox and in the inbox's pending list, clicking one should go straight to the order detail page, and the detail should let me mark it as read or approve it directly.
 ```
 
-**Done when**: Only the recipient sees the message; reading updates the count and persists after reopening.
+**Done when**: Only the recipient sees the message; reading updates the unread count, clicking the link opens the matching order page, and the APIs deny access after sign-out.
 
 ## Key principles and implementation
 
@@ -34,51 +31,51 @@ These are the integration areas and expected interface changes for this example.
 
 | Integration area | Code or configuration change | UI and behavior change |
 | --- | --- | --- |
-| Notification channel config | Configure an in-app inbox channel | Business notices can reach inbox storage |
-| Header and inbox page | Integrate components or hooks under the existing query context | Show unread counts, messages and reading actions |
-| Business messages and links | Set recipients and application-relative targets | Message clicks reach the intended page |
+| client/plugins.ts and server/plugins.ts | Register the in-app plugin (the default template already declares the protected `inbox` channel) | The header shows an **Inbox** button and the `/inbox` page is available |
+| Client extension points (optional) | Register `inboxRenderersToken` and `inboxSourcesToken` | Specific notifications show custom cards and pending actions in the inbox |
+| Business notification sending | Register a template and call `notify()` with an application `route` target | Messages land in the inbox, and clicking one opens the business page |
 
 ### Integration
 
-For notification delivery, register its Server plugin after Notifications, apply migrations and configure:
+For notification delivery, register the in-app Server plugin after the Notifications Server plugin and apply migrations. The default template's `config.yml` already declares `inbox: { type: 'in-app' }`; this channel is protected in settings and cannot be deleted.
 
-```yaml
-notification:
-  channels:
-    inbox:
-      type: in-app
-```
+The Client plugin registers the `/inbox` route and header button through `notificationInApp()`, with these options:
 
-The Client plugin loads locales without registering an inbox page. Compose `NotificationInAppProvider` and `NotificationInAppInbox` from `/client`, or build a custom UI with `/client/inbox` hooks.
+- `inboxRoute: false`: do not register the built-in `/inbox` route;
+- `headerButton: false`: do not register the header button (also turns off `appBadge`);
+- `inboxPath`: change the inbox path (default `/inbox`);
+- `appBadge: (count) => ...`: sync the unread count to the installed app's icon badge.
+
+To replace the whole page or the header button, use `routeComponentOverrides` (`INBOX_ROUTE_ID`), `headerActionOverrides` (`inbox`) or `pnpm nocobase plugin eject notification-in-app --list`; for a fully custom inbox UI, use the `/client/inbox` hooks.
 
 ### Send and read
 
-Send `messages.inbox` through [Notifications](notification.md), supplying `to`, `title` and `body`. Recipients are real user IDs or a nonempty array of IDs, not emails or an inferred current user.
+To send in-app messages to application users, prefer registering a notification template through [Notifications](notification.md) and calling `notify()`; the runtime fills in the message's `kind`, `category`, `sourceType` and `sourceId`. To send directly, call `notification.send()` with `messages.inbox`, supplying `to` (a real user ID or a nonempty array), `title` and `body`.
 
 | Operation | Endpoint |
 | --- | --- |
-| List | `GET /api/notificationInApp/messages` |
-| Unread count | `GET /api/notificationInApp/messages/unreadCount` |
+| List | `GET /api/notificationInApp/messages` (supports `pageToken`, `unreadOnly=true` and `category`) |
+| Unread count | `GET /api/notificationInApp/messages/unreadCount` (pass `byCategory=true` for per-category unread counts) |
 | Mark all read | `POST /api/notificationInApp/messages/markAllRead` |
 | Mark one | `POST /api/notificationInApp/messages/:id/markRead` or `/markUnread` |
 | Delete one | `DELETE /api/notificationInApp/messages/:id` |
 
-Every request uses the signed-in user's identity. Another user's message is reported as missing. Follow `pageToken` and optionally filter with `unreadOnly=true`.
+Every request uses the signed-in user's identity; reading another user's message returns 404. When the inbox changes, the server publishes the user-scoped realtime event `inbox.changed` with the latest `unreadCount`; the client updates the badge and refreshes the list, and the HTTP APIs remain authoritative.
 
 ## AI development constraints and verification
 
 ### Plugin-specific development constraints
 
-- Use authenticated identity for inbox APIs; do not add an unprotected arbitrary-user query.
-- Treat realtime events as refresh signals and HTTP as authoritative; do not retain incorrect read state after failure.
-- Test pagination, repeated refresh, cross-user access and sign-out. Do not double-prefix internal routes with /main.
+- Use authenticated identity for inbox APIs; do not add an unprotected query for an arbitrary `userId`.
+- Use realtime events to sync the badge and trigger refresh, with HTTP as authoritative; restore the previous read state after a failure.
+- Test pagination, category filters, cross-user access and sign-out. Do not double-prefix internal routes with `/main`.
 
 ### Boundaries
 
-Inbox storage and APIs can run without the notification Server plugin, but no delivery channel is registered in that case. An in-app message is not an operating-system notification; use [Web push](web-push.md) for that.
+Inbox storage and APIs can run without the notification Server plugin, but no delivery channel is registered in that case. Inbox messages only appear inside the application; for system notifications after the user leaves the page, see [Web push](web-push.md).
 
 Verify user isolation, unread counts, pagination and access after sign-out. Recipients have separate delivery/retry outcomes; nonexistent users fail recipient validation.
 
 These are acceptance requirements for your integration, not claims of completed live verification. Ask the Agent to report actual changes, executed checks and unverified items. See [Continue developing your app](../../../getting-started/develop-your-first-app.md#refine-and-continue-developing) and [Testing](../../developing-apps/testing-and-acceptance.md) for project guidance, Skills and shared checks.
 
-Source: [public plugin entries and implementation](https://github.com/nocobase/nocobase/tree/015404ecd0dbed33cc46831f73907329c577d375/packages/plugins/app-plugin-notification-in-app).
+Source: [public plugin entries and implementation](https://github.com/nocobase/nocobase/tree/4e58728595c628efa8a25a130509749d11b1ac7f/packages/plugins/app-plugin-notification-in-app).

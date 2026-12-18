@@ -5,28 +5,25 @@ description: "签发和撤销 API 密钥，并限制外部调用的权限范围�
 
 ## 提供的能力
 
-`@nocobase/app-plugin-api-keys` 为脚本和外部系统提供 API 密钥认证。请求使用 `x-api-key`，以密钥所属用户的身份执行；带范围的密钥还会受到自身范围限制。
+`@nocobase/app-plugin-api-keys` 为脚本和外部系统提供 API 密钥认证。请求携带 `x-api-key` 请求头：个人密钥以所属成员的身份执行，受自身 `permissions` 与成员当前权限的交集限制；系统密钥以独立服务账号身份执行，按自身授予的权限访问接口。
 
-插件提供密钥认证与管理接口，个人管理页和业务接口的范围接入由应用实现。
+插件自动注册 **个人设置 › 集成 › 个人 API 密钥**（`/me/api-keys`）和 **系统设置 › 账号与权限 › API 密钥**（`/settings/api-keys`，含 **系统密钥**、**成员密钥审查** 与 **密钥规则** 三个页签）；业务接口是否接受带范围密钥由路由选项决定。
 
 ## 使用场景与示例
 
 ### 示例：给报表脚本只读访问
 
-1. 由应用声明报表业务对应的密钥权限组和记录范围。
-2. 用户登录密钥管理页，选择已被授予的只读能力和有效期，保存创建时返回的 secret。
+1. 在授权系统中为报表业务声明可授予的动作、记录范围或只读模板，并让报表接口显式接受带范围密钥。
+2. 成员进入 **个人设置 › 集成 › 个人 API 密钥**，勾选报表只读权限与有效期，保存创建时返回的 secret。
 3. 脚本通过 `x-api-key` 调用报表接口。
 4. 验证允许的查询成功，写入、超范围记录和撤销后的请求被拒绝。
 
-带范围密钥的有效权限是“用户当前权限与密钥范围的交集”。范围不会授予用户原本没有的权限。使用 `auth.required()` 的业务接口需要明确允许 scoped keys，并通过授权系统或相应范围检查执行操作；未接入的接口拒绝这类密钥。
+带范围密钥的有效权限是“用户当前权限与密钥 `permissions` 的交集”。使用 `auth.required()` 的业务接口需通过 `auth.required({ scopedKeys: true })` 显式允许带范围密钥，再通过授权系统或范围策略检查操作；未显式放行的接口会返回 `403 SCOPED_KEY_FORBIDDEN`。
 
 **开发提示词**（交给当前应用目录中的 Coding Agent）：
 
-```text
-请使用 API 密钥插件，为报表脚本提供有有效期的只读密钥。
-沿用认证配置，为报表声明操作与记录范围，接入个人密钥的创建、轮换和撤销。
-只在签发或轮换时展示返回的 secret，不把密钥写入源码或日志。
-验证允许查询、越界读取、写入、旧密钥与撤销后的请求。
+```prompt
+帮我给报表接口接入 API 密钥只读访问，支持成员通过个人 API 密钥按动作和记录范围签发有有效期的只读密钥，给外部报表脚本调用。
 ```
 
 **完成标志**：脚本只能读取允许的报表记录，写入与失效密钥请求被拒绝。
@@ -37,27 +34,32 @@ description: "签发和撤销 API 密钥，并限制外部调用的权限范围�
 
 | 接入位置 | 代码或配置变化 | 界面与行为变化 |
 | --- | --- | --- |
-| 认证配置与插件数组 | 组合 apiKey()、apiKeyClient() 并应用迁移 | 密钥认证与管理端点可用 |
-| 个人设置页面 | 接入密钥范围、有效期、轮换与撤销 | 用户管理自己的密钥，secret 只在返回时展示 |
-| 报表接口 | 显式支持 scoped keys 并应用数据策略 | 脚本只能访问用户权限与密钥范围的交集 |
+| 认证配置与插件数组 | 组合 `apiKey()`、`apiKeyClient()` 并应用迁移 | 密钥认证、内置管理页与管理接口可用 |
+| 授权资源与模板声明 | 通过授权插件声明业务动作、记录来源或只读模板 | 个人与系统密钥创建页展示对应权限选项 |
+| 报表接口 | 路由使用 `auth.required({ scopedKeys: true })` 并应用数据策略 | 脚本只能访问允许的操作与记录范围 |
 
 ### 接入与配置
 
 除 Client、Server 插件注册和数据库迁移外，还要在服务端认证配置中加入 `/server` 导出的 `apiKey()`，在客户端认证配置中加入 `/client` 导出的 `apiKeyClient()`。默认模板已组合这些配置，先检查再补充。
 
-只注册服务端插件会创建密钥表，但不会启用 Better Auth 密钥端点；只加 `apiKey()` 而不执行插件迁移则缺少数据表。插件不注册密钥管理页，应用可使用认证客户端或 `/api/apiKeys` 构建个人管理页。
+只注册服务端插件会创建密钥表，但不会启用 Better Auth 密钥端点；只加 `apiKey()` 而不执行插件迁移则缺少数据表。需要关闭内置页面时传入 `apiKeys({ routes: false })`，或通过 `routeComponentOverrides`、`pnpm nocobase plugin eject api-keys --list` 定制页面。
 
 ### 创建与使用
 
-用户必须通过交互登录后的会话管理自己的密钥。密钥本身不能创建、修改或删除其他密钥。带范围的密钥可通过以下接口管理：
+用户必须通过交互登录后的会话管理密钥，密钥本身不能创建、修改或删除其他密钥。个人密钥通过 `/api/apiKeys` 管理（创建与轮换需要角色拥有 `personalApiKeys/create` 权限）：
 
 | 接口 | 用途 |
 | --- | --- |
-| `GET /api/apiKeys/scopeOptions` | 获取可选权限组、预设和有效期信息 |
-| `POST /api/apiKeys` | 创建密钥，返回一次性的明文 secret |
-| `GET /api/apiKeys` | 查看自己的密钥及范围，不返回 secret |
-| `POST /api/apiKeys/:keyId/rotate` | 轮换 secret，旧值立即失效 |
+| `GET /api/apiKeys/grantable` | 获取当前用户可授予的权限、模板与有效期配置（旧的 `GET /api/apiKeys/scopeOptions` 与权限组 `scope` 已弃用） |
+| `POST /api/apiKeys` | 按 `permissions` 创建密钥，返回一次性的明文 secret |
+| `GET /api/apiKeys` | 查看自己的密钥及权限范围，不返回 secret |
+| `POST /api/apiKeys/:keyId/rotate` | 轮换 secret，旧值失效 |
 | `DELETE /api/apiKeys/:keyId` | 撤销密钥 |
+
+系统密钥与全局治理接口需要 `apiKeys/read`（查看）与 `apiKeys/manage`（变更）权限：
+
+- **系统密钥**：通过 `/api/systemApiKeys` 创建、查询、修改权限、轮换、启停、删除与查看变更记录（`GET /api/systemApiKeys/:identityId/events`）。
+- **成员密钥审查与密钥规则**：通过 `/api/apiKeys/members` 审查或撤销成员个人密钥，通过 `GET` / `PUT /api/apiKeys/rules` 读取和保存 **密钥规则**。
 
 例如，应用挂载在 `/main` 时，可使用密钥读取其 API 文档：
 
@@ -72,15 +74,15 @@ curl -H 'x-api-key: <your-key>' https://app.example.com/main/api/swagger
 ### 本插件的开发约束
 
 - 管理密钥使用登录会话，不能让 API 密钥再管理其他密钥。
-- 无范围密钥不等于只读；报表接口必须落实操作和记录范围，而不是只校验 key 有效。
-- 测试轮换立即使旧 secret 失效，以及用户失去权限、过期和撤销后的调用。
+- 业务接口须通过 `auth.required({ scopedKeys: true })` 显式放行，并落实动作授权和记录范围。
+- 测试轮换使旧 secret 失效，以及用户失去权限、过期和撤销后的调用。
 
 ### 使用边界
 
-无范围密钥继承所属用户的权限，不能把它描述成默认只读。用户失去权限或被停用后，密钥也受到影响。`apiKeys.maxScopedKeyDays` 可限制带范围密钥的有效期；轮换后需要更新调用方保存的 secret。
+**与我相同**（无范围，`permissions: null`）的个人密钥默认被拒绝并返回 `403 SAME_AS_ME_DISABLED`，需在应用配置设置 `apiKeys.allowSameAsMe: true` 或在 **系统设置 › 账号与权限 › API 密钥 › 密钥规则** 中开启。用户失去权限或被停用后，其个人密钥同步受影响。**密钥规则**（`PUT /api/apiKeys/rules`）保存后会覆盖 `apiKeys.maxScopedKeyDays` 等应用配置，对之后新建或轮换的密钥生效。
 
 相关文档：[身份认证](sign-in.md)、[权限管理](../authorization/permissions.md)、[管理插件](../../developing-apps/manage-plugins.md)。
 
 上述检查是接入后的验收要求，不表示本文已完成运行验证。让 Agent 报告实际改动、执行过的检查和未验证项；项目指引、Skills 与通用检查流程见[持续开发应用](../../../getting-started/develop-your-first-app.md#调整功能并继续迭代)和[测试](../../developing-apps/testing-and-acceptance.md)。
 
-源码依据：[插件公开入口与实现](https://github.com/nocobase/nocobase/tree/015404ecd0dbed33cc46831f73907329c577d375/packages/plugins/app-plugin-api-keys)。
+源码依据：[插件公开入口与实现](https://github.com/nocobase/nocobase/tree/4e58728595c628efa8a25a130509749d11b1ac7f/packages/plugins/app-plugin-api-keys)。

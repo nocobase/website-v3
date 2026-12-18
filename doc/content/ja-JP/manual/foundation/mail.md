@@ -112,4 +112,4 @@ metaDescription: NocoBase 3 のメールボックス基盤を解説：システ�
 - システムの招待・パスワード再設定・多チャネル通知の送信設定：[通知](notifications.md)
 - メールボックス画面・チームメールボックス・管理権限の設定：[ロールと権限](roles-and-permissions.md)
 - アプリの公開アドレス（`app.publicOrigin`）とログイン認証の設定：[認証](authentication.md)
-- ソースコード開発者向けのプラグイン設定・拡張ポイント・API リファレンス：[開発 › メール](../../core/using-plugins/notifications/mail.md)
+- ソースコード開発者向けのプラグイン設定・拡張ポイント・API リファレンス：[開発 › メールボックス](../../core/using-plugins/notifications/mail.md)

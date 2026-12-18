@@ -112,4 +112,4 @@ Agent 会按内置的 `nocobase-app-plugin-mail` Skill 完成接入：
 - 配置系统邀请、密码找回与多渠道通知发信：[通知](notifications.md)
 - 配置邮箱工作台、团队邮箱与后台管理权限：[角色与权限](roles-and-permissions.md)
 - 配置应用公开地址（`app.publicOrigin`）与登录认证：[身份认证](authentication.md)
-- 面向源码开发者的插件配置、扩展点与接口参考：[开发 › 邮件](../../core/using-plugins/notifications/mail.md)
+- 面向源码开发者的插件配置、扩展点与接口参考：[开发 › 邮箱](../../core/using-plugins/notifications/mail.md)

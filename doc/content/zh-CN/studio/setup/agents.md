@@ -24,4 +24,4 @@ description: 确认可用模型，并为调度 Agent 选择执行模型。
 
 **完成的标志**：团队有已启用的 Agent，调度 Agent 的首选有可用运行环境。
 
-接着[创建首个项目](new-project.md)。添加模型、调整分工和调度规则，见[Agent 配置](../configure/agents.md)。
+接着[创建首个项目](new-project.md)。添加模型、调整分工和调度规则，见[配置 Agent 团队](../configure/agents.md)。

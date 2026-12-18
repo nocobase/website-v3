@@ -56,4 +56,4 @@ description: 查看当前步骤、交接和运行记录，通过评论补充要�
 
 ## 看整个项目
 
-项目整体情况见[项目进展](../project/progress.md)。团队费用和模型消耗见[用量](../project/usage.md)。
+项目整体情况见[项目进展](../project/settings.md#project-overview)。团队费用和模型消耗见[用量](../project/usage.md)。

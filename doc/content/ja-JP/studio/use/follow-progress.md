@@ -54,4 +54,4 @@ description: "実行中のステップ、引き継ぎ、履歴を確認し、コ
 
 ## プロジェクト全体の進捗
 
-プロジェクト全体の状況は[プロジェクトの進捗](../project/progress.md)、チームのモデル別費用は[使用量](../project/usage.md)で確認できます。
+プロジェクト全体の状況は[プロジェクトの進捗](../project/settings.md#project-overview)、チームのモデル別費用は[使用量](../project/usage.md)で確認できます。

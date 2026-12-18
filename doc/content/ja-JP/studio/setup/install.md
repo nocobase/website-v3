@@ -82,6 +82,8 @@ curl -fsSL https://get.nocobase.com/studio | sh -s -- --uninstall
 
 以下の手順ではライセンスキーが不要なコミュニティ版（CE）を使います。他のエディションの入手方法は[エディションを選ぶ](index.md#エディションを選ぶ)を参照してください。
 
+プロフェッショナル版とエンタープライズ版では、テンプレートを取り出す `docker run` コマンドと Compose の `services.studio.image` の両方に、提供された同じイメージとタグを指定します。初回サインイン時に[ライセンスを有効にします](license.md)。
+
 PostgreSQL を使う Studio インスタンスを 1 つデプロイします。既存のデータベースを使うこともできます。[設定リファレンス](../reference/config.md) を参照してください。
 
 ### 環境を準備する
@@ -94,7 +96,7 @@ PostgreSQL を使う Studio インスタンスを 1 つデプロイします。�
 
 ### 設定を準備する
 
-[Docker Hub の CE 公式イメージ](https://hub.docker.com/r/nocobase/studio-ce)から設定テンプレートを取り出します。
+使用するイメージから設定テンプレートを取り出します。以下は [Docker Hub の CE 公式イメージ](https://hub.docker.com/r/nocobase/studio-ce)を使う例です。
 
 ```bash
 mkdir studio

@@ -23,6 +23,9 @@ An idle preview wakes on the next visit. Studio removes the preview app when the
 
 ## Skip a preview
 
-Only a person with edit access can turn on **No preview environment** in the issue properties. The generated CI workflow skips the preview on its next run. Existing previews stay available.
+Members with edit access can turn on **No preview environment** in the task properties. Existing previews remain available.
+
+- **Agent build**. When the Lead Agent submits the task for acceptance, Studio no longer requires a preview of the latest commit for each open PR.
+- **CI build**. The generated workflow skips the preview on its next run. A running pipeline continues unchanged. If any linked task has this setting on, CI skips the preview for that PR.
 
 See [Configure PR previews for a repository](../configure/pr-previews.md) to change the repository default.

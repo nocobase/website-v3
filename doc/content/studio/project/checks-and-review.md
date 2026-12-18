@@ -18,14 +18,4 @@ Open the log of a failed required check. If automatic handling is enabled, the L
 The Standard workflow prefers a suitable, available reviewer from another vendor. It can use a model from the same vendor when no suitable alternative is available. Skills such as `studio-review` define review criteria and finding severity. See [Skills](skills.md).
 
 The Lead Agent returns blocking findings to the implementer. Unrelated problems should be recorded with their impact and evidence, then scheduled separately.
-
-## Decide whether to merge
-
-| PR condition | Action |
-| --- | --- |
-| Required checks pass and the PR is mergeable | The owner accepts and merges |
-| Required checks fail or results are missing | A person with force-merge permission can explicitly proceed; the action is recorded |
-| Checks are pending, or the PR is conflicted or a draft | Wait or resolve the blocker |
-| The code host rejects the merge | Meet the platform's requirements |
-
-Agents cannot merge PRs. See [Accept a task](../use/accept.md) for the steps. When the requester and owner are different people, the [requester must accept delivery](../use/multi-role-workflow.md#requester) before the owner can merge.
+After review, the owner verifies the result. For merge requirements and actions, see [Accept a task](../use/accept.md).

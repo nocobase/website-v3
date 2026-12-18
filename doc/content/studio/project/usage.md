@@ -9,13 +9,19 @@ Open **Insights › Usage** and choose a date range. Studio counts calendar days
 
 ## Compare costs per issue
 
-Compare average and median costs and runs per issue by period, runtime, project, or person. If the average is much higher than the median, open the totals by person and expand a row to find expensive issues.
+Compare average and median costs and runs per issue by period, runtime, project, or person. If the average cost is much higher than the median, check which issues account for the difference.
 
 Each issue counts once per grouping. Studio assigns it to the period of its last usage and to the runtime and person with the most runs. The latest run breaks ties.
 
 ## View totals
 
-Switch to the totals view. Studio groups usage by model by default. Group by the person who started the runs to expand their issues, or open an issue’s **Runs** tab for its model breakdown. Calls such as knowledge indexing appear under **Other model usage**.
+1. Select **Totals**. Studio groups usage by model by default.
+2. Under **Group by**, select **Woken by**. Expand a person’s name to see runs, duration, and estimated cost for each issue they triggered.
+3. Open the issue’s **Runs** tab for a breakdown by model.
+
+![Expand a person’s row to compare usage and costs across issues](https://static-docs.nocobase.com/studio-en-usage-detail-20261218-76a9fb95a7.webp)
+
+Calls such as knowledge indexing appear under **Other model usage**.
 
 ## Set prices
 

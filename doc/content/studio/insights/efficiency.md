@@ -15,9 +15,11 @@ Open **Insights › Delivery efficiency**. Select today or the last 7, 30, or 90
 | Median cycle time | Median time from first entering In progress to completion, excluding issues completed without a start. |
 | Runs per issue | All runs on issues completed by Agents, including runs before the period, divided by the number of those issues. |
 | Run success rate | Successful runs divided by successful and failed runs queued in the period. Canceled and unfinished runs are excluded. |
+| Agent share | Share of completed issues in the period that had an Agent as executor. |
+| Rework rate | Agent issues sent back from review or reopened after completion in the period, divided by Agent issues completed in that period. |
 
 ## Investigate a slowdown
 
-Suppose the median cycle time rose by a day. Switch to **Queue wait** and compare runtimes. If waits increased on just one runtime, check its [workload](../configure/workload.md) and concurrency limits.
+Suppose median cycle time increased by a day. Switch to **Queue wait** and compare runtimes. If only one runtime slowed down, expand a task in the [Agent queue](../use/my-tasks.md#agent-queue) to find the reason and check [runtime concurrency](../configure/runtimes.md).
 
 If queue times held steady, check **Runs per issue** and the rework rate. Open issues sent back several times and compare the feedback with their [run history](../use/follow-progress.md) to find repeated steps.

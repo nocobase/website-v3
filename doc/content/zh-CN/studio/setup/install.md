@@ -82,6 +82,8 @@ curl -fsSL https://get.nocobase.com/studio | sh -s -- --uninstall
 
 以下步骤使用社区版（CE）镜像，无需 License Key。其他版本的获取方式见[选择版本](index.md#选择版本)。
 
+部署专业版或企业版时，请将下文两处社区版镜像地址都替换为交付给你的镜像和版本标签。提取配置模板的 `docker run` 命令和 Compose 的 `services.studio.image` 必须使用同一版本。首次登录时[配置商业授权](license.md)。
+
 使用 Docker Compose 部署单个 Studio 实例，数据库以 PostgreSQL 为例。已有数据库可以直接接入，配置项见[配置参考](../reference/config.md)。
 
 ### 准备环境
@@ -94,7 +96,7 @@ curl -fsSL https://get.nocobase.com/studio | sh -s -- --uninstall
 
 ### 准备配置文件
 
-从社区版镜像提取配置模板。
+从要部署的镜像提取配置模板。
 
 ```bash
 mkdir studio

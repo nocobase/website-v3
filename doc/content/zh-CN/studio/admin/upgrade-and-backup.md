@@ -18,7 +18,9 @@ description: 备份并恢复 Studio 数据，升级服务端、执行机和 CLI�
 
 ```bash
 mkdir -p backup
-docker compose exec -T postgres pg_dump -U studio -Fc studio   > "backup/studio-$(date +%F).dump"
+BACKUP_FILE="backup/studio-$(date +%F-%H%M%S).dump"
+docker compose exec -T postgres pg_dump -U studio -Fc studio > "$BACKUP_FILE"
+printf '%s\n' "$BACKUP_FILE"
 ```
 
 数据库用户名和名称按实际配置调整。备份期间暂停写入，或使用能保持数据库与文件一致的快照方案。业务应用的数据库需要另行备份。
@@ -30,10 +32,11 @@ docker compose exec -T postgres pg_dump -U studio -Fc studio   > "backup/studio-
 3. 使用备份对应的镜像版本启动。
 4. 检查登录、项目任务、文件下载和 Git 连接。
 
-将备份恢复到准备好的空数据库，例如：
+恢复前，核对备份时间和目标数据库。将下例的文件名换成备份命令输出的路径，用户名和数据库名按实际配置填写。目标数据库应为空。
 
 ```bash
-docker compose exec -T postgres pg_restore -U studio -d studio   < backup/studio-backup.dump
+BACKUP_FILE="backup/studio-2026-12-18-093000.dump"
+docker compose exec -T postgres pg_restore -U studio -d studio < "$BACKUP_FILE"
 ```
 
 已有数据的数据库应先按团队的恢复流程处理，避免把备份叠加到现有记录。恢复时必须保留 `config.yml` 中原有的 `secrets.keys`。

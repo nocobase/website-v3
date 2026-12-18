@@ -37,6 +37,8 @@ On the runtime machine, run `git --version` as the user that runs the service. T
 4. Set maximum concurrency to 1 for the first setup.
 5. Generate the installation command and select the operating system.
 
+![Select Shared, choose the coding tools, and set maximum concurrency](https://static-docs.nocobase.com/studio-en-shared-20261218-15a43155ab.webp)
+
 ## Install on the machine
 
 Copy the installation prompt to your local Coding Agent, or run the installation command as the user who signed in to the coding tools.

@@ -21,7 +21,7 @@ Studio keeps local edits to built-in skills. Preview the differences and export 
 
 ## Set the scope
 
-Choose the project default under [Workflow](../use/multi-role-workflow.md). To load the same instructions on every run, add an ordinary skill under **Resident skills** and select the project or a repository as its scope.
+For an existing project, set its default workflow and resident skills under [Workflow](../use/multi-role-workflow.md).
 
 If all projects need the same instructions, enable global attachment in the ordinary skill’s details.
 

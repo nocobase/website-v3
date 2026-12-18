@@ -54,4 +54,4 @@ After stopping, inspect completed work before explaining how to continue. See [R
 
 ## Project-wide progress
 
-See [Project progress](../project/progress.md) for the project as a whole and [Usage](../project/usage.md) for model costs across the team.
+See [Project progress](../project/settings.md#project-overview) for the project as a whole and [Usage](../project/usage.md) for model costs across the team.

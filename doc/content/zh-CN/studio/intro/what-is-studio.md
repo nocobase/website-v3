@@ -11,7 +11,7 @@ NocoBase Studio 是面向团队的 AI 开发治理平台。它连接 Coding Agen
 
 ### 多个 Agent 分工，持续推进任务
 
-Studio 接入 Claude Code、Codex、OpenCode 等工具和模型。[调度 Agent](agent-team.md) 按能力分派设计、开发、评审和测试，并根据结果安排下一步，减少人工转交任务和结果的工作。成员也可以直接与 [Runner Agent](../use/sessions.md) 对话，讨论需求并驱动任务。
+Studio 接入 Claude Code、Codex、OpenCode 等工具和模型。[调度 Agent](agent-team.md) 按能力分派设计、开发、评审和测试，并根据结果安排下一步，减少人工转交任务和结果的工作。成员也可以直接与 [Runner Agent](../join/runner-agent.md) 对话，讨论需求并驱动任务。
 
 ![调度 Agent 分派设计任务，并明确目标和交付要求](https://static-docs.nocobase.com/studio-zh-req-dispatch-20261111-normal-2x.webp)
 

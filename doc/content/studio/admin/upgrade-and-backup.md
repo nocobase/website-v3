@@ -18,7 +18,9 @@ Run from the deployment directory:
 
 ```bash
 mkdir -p backup
-docker compose exec -T postgres pg_dump -U studio -Fc studio   > "backup/studio-$(date +%F).dump"
+BACKUP_FILE="backup/studio-$(date +%F-%H%M%S).dump"
+docker compose exec -T postgres pg_dump -U studio -Fc studio > "$BACKUP_FILE"
+printf '%s\n' "$BACKUP_FILE"
 ```
 
 Adjust the database user and name to your configuration. Pause writes during backup or use a snapshot method that keeps database and files consistent. Back up business application databases separately.
@@ -30,10 +32,11 @@ Adjust the database user and name to your configuration. Pause writes during bac
 3. Start the image version corresponding to that backup.
 4. Check sign-in, project tasks, file downloads, and Git connectivity.
 
-Restore into a prepared empty database, for example:
+Check the backup timestamp and destination before restoring. Replace the example path with the path printed by the backup command. Use your PostgreSQL user and an empty target database.
 
 ```bash
-docker compose exec -T postgres pg_restore -U studio -d studio   < backup/studio-backup.dump
+BACKUP_FILE="backup/studio-2026-12-18-093000.dump"
+docker compose exec -T postgres pg_restore -U studio -d studio < "$BACKUP_FILE"
 ```
 
 For a database with existing data, follow your team's replacement procedure rather than adding backup records to it. Preserve the original `secrets.keys` in `config.yml` during recovery.

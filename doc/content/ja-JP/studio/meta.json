@@ -64,10 +64,6 @@
         },
         {
           "type": "page",
-          "path": "use/sessions"
-        },
-        {
-          "type": "page",
           "path": "use/my-tasks"
         },
         {
@@ -76,8 +72,7 @@
         },
         {
           "type": "page",
-          "path": "use/answer",
-          "title": "質問に答える"
+          "path": "use/answer"
         },
         {
           "type": "page",
@@ -124,10 +119,6 @@
         {
           "type": "page",
           "path": "project/project-memory"
-        },
-        {
-          "type": "page",
-          "path": "project/progress"
         }
       ]
     },
@@ -150,10 +141,6 @@
         {
           "type": "page",
           "path": "project/skills"
-        },
-        {
-          "type": "page",
-          "path": "configure/workload"
         }
       ]
     },

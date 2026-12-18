@@ -11,7 +11,7 @@ The **Mailboxes** foundation is provided by the default-enabled `@nocobase/app-p
 
 ## System settings
 
-Under **System settings › Communications › Mailboxes**, administrators configure mail providers, review every account and log across the app, and adjust sync and push settings. When an account's authorization has lapsed, or syncs or sends have failed in the last 24 hours, a banner at the top shows a reminder with links to the filtered results.
+Under **System settings › Communications › Mailboxes**, administrators configure mail providers, review every account and log across the app, and adjust sync and push settings. When an account's authorization has lapsed, or syncs or sends have failed in the last 24 hours, a banner at the top shows a reminder with links to the filtered results. A sync or send failure reminder goes away when you follow its link or click the close button, and comes back when a new failure occurs; a lapsed-authorization reminder stays until the account is reconnected.
 
 ![Managing configured mail providers, their account counts, and enabled status, and adding a new provider on the Providers tab under System settings › Communications › Mailboxes](https://static-docs.nocobase.com/mail-settings-providers.webp)
 

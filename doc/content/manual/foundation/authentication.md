@@ -1,84 +1,92 @@
 ---
 title: Authentication
-metaDescription: Review effective sign-in methods, self-registration policy, password recovery readiness, and session security in System settings, and manage personal passwords and signed-in devices in NocoBase 3.
+metaDescription: Learn about the Authentication foundation in NocoBase 3. Review sign-in methods and adjust registration, password recovery, session, and security policies online in System settings, and change passwords and manage signed-in devices and linked accounts in Personal settings.
 ---
 
-The **Authentication** foundation is provided by `@nocobase/app-plugin-authentication` (built on Better Auth). It answers "who is making this request?"—handling sign-in methods, sessions, CLI device login, third-party SSO, and multi-factor authentication. What a signed-in caller may do is governed separately by [Roles & permissions](roles-and-permissions.md).
+The **Authentication** foundation confirms who is making each request and manages how members sign in, self-registration, password recovery, and session security. It is provided by the default-enabled `@nocobase/app-plugin-authentication` plugin, built on Better Auth.
 
-- **Administrator overview**: **System settings › Accounts & permissions › Authentication** (`/settings/authentication`, read-only view of effective configuration and sources)
-- **Member self-service**: **Personal settings › Account › Account & security** (`/me/security`, available to every signed-in member)
+- **Administration surface**: **System settings › Accounts & permissions › Authentication** (`/settings/authentication`)
+- **Member self-service**: **Personal settings › Account › Account & security** (`/me/security`)
 
-## System settings: effective configuration and four tabs
+## System settings
 
-Because authentication settings govern site-wide security, they live in application configuration (`config.yml`, environment variables, and `server/config/auth.ts`) and take effect on deployment or restart. **System settings › Authentication** shows every effective value, where it came from (`config.yml`, `env`, `Code`, or `Default`), and any gaps to fix—without ever exposing secrets or credentials:
+Under **System settings › Accounts & permissions › Authentication**, administrators can review sign-in methods and change settings directly on the **Registration**, **Password & recovery**, and **Sessions & security** tabs. Submit changes with **Save** in the save bar at the bottom; items set by environment variables or code, or locked by the deployment, are read-only and show where they come from. When something needs attention, a banner at the top of the page shows it; click **View** to go to the setting.
 
-![Reviewing attention warnings, enabled sign-in methods, configuration sources, and setup guides for OIDC, social accounts, two-factor auth, and passkeys under System settings › Authentication](/assets/manual/foundation/authentication-settings.png)
+### Sign-in methods
 
-The top **attention banner** highlights common production omissions automatically (such as a missing `app.publicOrigin` preventing email reset links and OAuth callback URLs, or disabled password recovery). Below it are four tabs:
+The **Sign-in methods** tab lists every sign-in method in a table with its status (**On**, **Incomplete**, or **Not configured**), where its configuration comes from, and its actions.
 
-### 1. Sign-in methods
+![Viewing each sign-in method's status, setup guides, and the entries the sign-in page will show on the Sign-in methods tab under System settings › Accounts & permissions › Authentication](https://static-docs.nocobase.com/authentication-methods.webp)
 
-Displays every built-in and optional sign-in method along with built-in **How to enable** guides:
+- **On by default**: **Password** (email or username and a password), **Command line sign-in** (the [Application CLI](../agent/app-cli.md) signs in through approval at `/device` in the browser), and **API keys** (see [API keys](api-keys.md)).
+- **Added when needed**: **Single sign-on (OIDC)**, **Social accounts**, **Two-factor authentication**, and **Passkeys** require changing code or configuration and redeploying (**Two-factor authentication** and **Passkeys** also need a database migration). When settings are missing, the row shows **Incomplete** and names what is missing. Click **How to enable** or **Add a provider** to open a guide that generates a prompt from your choices for a development Agent.
+- **What the sign-in page shows**: the card below the table sums up the entries the sign-in page actually shows, including **Email or username and password**, **No account? Register**, **Forgot password**, and third-party sign-in buttons.
 
-- **Enabled by default**:
-  - **Password**: email or username with password (`emailAndPassword · username()`).
-  - **Command line sign-in**: browser `/device` approval for the [Application CLI](../agent/app-cli.md) (`deviceAuthorization() · bearer()`).
-  - **API keys**: programmatic `x-api-key` access for scripts and integrations (`apiKey()`, see [API keys](api-keys.md)).
-- **Enable on demand**:
-  - **Single sign-on (OIDC)**: connect Feishu, DingTalk, WeCom, Okta, Microsoft Entra ID, and other enterprise identity providers via `genericOAuth()`.
-  - **Social accounts**: enable Google, GitHub, Microsoft, and more via `socialProviders`.
-  - **Two-factor authentication & Passkeys**: turn on official Better Auth plugins (`twoFactor()`, `passkey()`) with their schema migrations.
-  - **LDAP & Enterprise Platform SSO**: optionally install `@nocobase/app-plugin-auth-ldap` for LDAP / Active Directory directories; in Enterprise [Multi-app](../platform/multi-app.md) deployments, use Platform identity provider and Platform SSO for unified login across main and child apps.
+![The sign-in page showing password sign-in, Forgot password?, and Sign up, matching the What the sign-in page shows card on the Sign-in methods tab](https://static-docs.nocobase.com/authentication-sign-in-page.webp)
 
-### 2. Registration
+### Registration
 
-Controls how new accounts are created:
+![Configuring the self-registration switches, email verification, and the mailer for user invitations on the Registration tab under System settings › Accounts & permissions › Authentication](https://static-docs.nocobase.com/authentication-registration.webp)
 
-- **Self-registration**: enabled by default (`auth.emailAndPassword.disableSignUp`). For internal business apps, turning self-registration off hides the sign-up entry and makes the server reject direct registration requests—onboarding new members solely through invitations in [Users](users.md).
-- **Email verification & auto sign-in**: require email verification when a system mail sender is configured.
+- **Self-registration**: turn **People can register themselves**, **Signed in right after registering**, and **Email verification** on or off.
+- **Invitations**: on the **Invitation links** row, click **Invite in Users** to send invitations; under **Invitation emails**, choose the mailer.
 
-### 3. Password & recovery
+Verification, invitation, and password reset emails are all sent through the email channels configured in [Notifications](notifications.md). If none is configured, the page points you to **Add an email channel in Notifications**.
 
-Shows active password length rules (default `8–128` characters), username rules, and the three prerequisites for **Forgot password (recovery by email)**—all three must be met before the sign-in page shows self-service password reset:
+### Password & recovery
 
-1. `auth.passwordReset.enabled` is enabled in configuration;
-2. A working system mail sender (`mailers`) is configured;
-3. `app.publicOrigin` is set so reset links can be constructed safely.
+![Adjusting password length rules and configuring email password recovery and its mailer on the Password & recovery tab under System settings › Accounts & permissions › Authentication](https://static-docs.nocobase.com/authentication-password.webp)
 
-When email recovery is off, administrators reset forgotten passwords from [Users](users.md).
+- **Password rules**: set the **Minimum length** and **Maximum length** of passwords, and view the read-only **Username** format rule.
+- **Forgot password (recovery by email)**: turn on **Recover by email** and choose a **Mailer**; members can then click **Forgot password?** on the sign-in page to reset their password by email.
 
-### 4. Sessions & security
+### Sessions & security
 
-Displays session lifetime, storage, and cookie settings:
+![Configuring sessions and the sign-in rate limit, and viewing keys, cookies, and the number of accounts that cannot sign in, on the Sessions & security tab under System settings › Accounts & permissions › Authentication](https://static-docs.nocobase.com/authentication-session.webp)
 
-- **Session lifetime**: defaults to `7 days`, extended automatically while active (at most once every `1 day`).
-- **Storage & revocation**: stored in the database by default (or shared storage in clusters), allowing administrators to revoke all sessions for a user immediately from [Users](users.md).
-- **Cookies & secrets**: cookies default to `HttpOnly` and `SameSite=Lax`. In production, configure persistent `secrets.keys` (shared across all instances in a cluster; changing the active key signs everyone out) and trusted origins for HTTPS deployments.
+- **Sessions**: adjust **Stay signed in for**, **Refresh interval**, **Stored in** (**Database** or **Cache only**), and **Cookie cache**.
+- **Sign-in rate limit**: turn **Limit requests** on or off, and set the **Time window** and **Requests per window**.
+- **Keys and cookies**: shows the current **Signing keys**, **Cookie** attributes, and whether **Third-party tokens** are encrypted, read-only.
+- **Accounts that cannot sign in**: shows the actual number of **Disabled users** and **Service accounts**, or **None**; click the number of disabled users to see them filtered in the [Users](users.md) list.
 
-## Personal settings: Account & security
+## Personal settings
 
-Every signed-in member can open **Personal settings › Account › Account & security** (`/me/security`) from the top-right account menu:
+Members can open **Personal settings › Account › Account & security** (`/me/security`) to view their sign-in details, change their password, and manage signed-in devices and linked accounts:
 
-![Managing personal sign-in details, password changes, and active browser and CLI devices in Personal settings › Account & security](/assets/manual/foundation/account-security.png)
+![Viewing sign-in details, changing the password, and managing signed-in devices under Personal settings › Account › Account & security](https://static-docs.nocobase.com/authentication-account-security.webp)
 
-- **Sign-in details & password**: inspect username and email (contact an administrator to change them) and change your own password.
-- **Signed-in devices**: view all active browser and Application CLI sessions, sign out a specific device, or click **Sign out of all other devices** in one step.
-- **Linked accounts**: when OIDC or social sign-in is configured, members can link or unlink external identities here.
+- **Sign-in details**: the **Username** and **Email** of the current account.
+- **Password**: click **Change password** to update your password, optionally selecting **Sign out of other devices**.
+- **Signed-in devices**: the active browser and command-line sessions. Click **Sign out** to sign out one device, or **Sign out of all other devices** to end the rest.
+- **Linked accounts**: once the app has single sign-on or social sign-in, **Link** or **Unlink** the corresponding accounts here.
+
+## Permissions and security boundaries
+
+In [Roles & permissions](roles-and-permissions.md), authentication administration maps to the **Authentication** (`authentication.settings`) resource on the **System settings** tab, and access to the page is controlled separately:
+
+| Permission | Action | Description |
+| --- | --- | --- |
+| **Authentication** (page access) | Open the page | Lets members open the **System settings › Accounts & permissions › Authentication** page |
+| **Authentication** (`authentication.settings`) | **Read** | View the sign-in methods, registration, password & recovery, and sessions & security settings (browser sessions only) |
+| **Authentication** (`authentication.settings`) | **Configure** | Change the registration, password & recovery, and sessions & security settings (sensitive action, browser sessions only) |
+
+**Authentication** confirms who is making a request; what a signed-in member can do with pages, actions, and rows is controlled by [Roles & permissions](roles-and-permissions.md), and member accounts are created, invited, disabled, and have their passwords reset in [Users](users.md).
 
 ## Working with Agents
 
-When changing authentication policy (such as switching to invite-only access, adding OIDC SSO, or enabling 2FA/passkeys), tell your local Agent the target behavior directly:
+When you need single sign-on, social accounts, two-factor authentication, or passkeys, describe what you want to your local Agent:
 
 ```prompt
-Switch the app to invite-only access (disable self-registration) and configure Feishu OIDC single sign-on.
-Keep password login, CLI device sign-in, and API keys intact, update the sign-in page buttons, and verify there are no remaining warnings under System settings › Authentication.
+Add Feishu single sign-on to this app. Only members already invited in Users should be able to link their Feishu account and use it; don't create new accounts automatically. Add a Feishu sign-in button to the sign-in page.
 ```
 
-The Agent follows `nocobase-app-plugin-authentication` to update server and client configs in pairs, generate any required migrations, and preserve existing Better Auth plugins. After restarting, open **System settings › Authentication** to confirm statuses and resolve any attention alerts.
+- **Set up a sign-in method from the guide**: you can also click **How to enable** or **Add a provider** on the **Sign-in methods** tab, choose the provider and the first sign-in policy, and copy the pre-filled prompt for a development Agent, which follows the `nocobase-app-plugin-authentication` Skill to set it up.
+- **Customize built-in pages**: when you need to adjust the authentication settings page or the Account & security page, have the Agent eject and take over the page unit with `pnpm nocobase plugin eject authentication --list`.
 
 ## Related guides
 
-- Invite members, reset passwords, and revoke sessions centrally: [Users](users.md)
-- Issue personal and system credentials for non-interactive callers: [API keys](api-keys.md)
-- Sign in external coding agents via browser device approval: [Application CLI](../agent/app-cli.md)
-- Developer authentication configuration and custom plugins: [Develop › Authentication](../../core/using-plugins/authentication/sign-in.md)
+- Manage member accounts, send invitations, and revoke sessions as an administrator: [Users](users.md)
+- Configure the email channels the system sends mail through: [Notifications](notifications.md)
+- Configure page, business operation, and row-level data permissions: [Roles & permissions](roles-and-permissions.md)
+- Issue scoped credentials for scripts and external systems: [API keys](api-keys.md)
+- Authentication configuration and extension guide for source developers: [Develop › Authentication](../../core/using-plugins/authentication/sign-in.md)

@@ -1,0 +1,13 @@
+{
+  "title": "部門と組織",
+  "pages": [
+    {
+      "type": "page",
+      "path": "department"
+    },
+    {
+      "type": "page",
+      "path": "department-pro"
+    }
+  ]
+}

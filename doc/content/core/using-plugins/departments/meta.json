@@ -1,0 +1,13 @@
+{
+  "title": "Departments and organization",
+  "pages": [
+    {
+      "type": "page",
+      "path": "department"
+    },
+    {
+      "type": "page",
+      "path": "department-pro"
+    }
+  ]
+}

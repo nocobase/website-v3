@@ -133,9 +133,10 @@ export default defineMigration({
 
 规则：
 
-1. 按合同负责人的主部门回填；
-2. 没有负责人，或负责人没有主部门时，按创建人的主部门回填；
-3. 仍为空的记录，只有记录负责人（按「我拥有的记录」）和能看全部记录的人看得到。
+1. 有负责人的合同，按负责人的主部门回填；负责人没有主部门时保持为空，不改用创建人。
+2. 没有负责人的合同，按创建人的主部门回填。
+3. 已有所属部门的合同不改动。
+4. 仍为空的记录，只有记录负责人（按「我拥有的记录」）和能看全部记录的人看得到。
 
 用户的主部门在用户表的 `departmentId` 字段。下面假设合同的负责人和创建人字段为 `ownerId`、`createdById`；表名和列名按你的数据库实际命名调整。
 
@@ -147,7 +148,7 @@ WHERE "departmentId" IS NULL AND "ownerId" IS NOT NULL;
 
 UPDATE contracts
 SET "departmentId" = (SELECT u."departmentId" FROM "user" u WHERE u.id = contracts."createdById")
-WHERE "departmentId" IS NULL AND "createdById" IS NOT NULL;
+WHERE "departmentId" IS NULL AND "ownerId" IS NULL AND "createdById" IS NOT NULL;
 ```
 
 ```sql
@@ -155,34 +156,51 @@ WHERE "departmentId" IS NULL AND "createdById" IS NOT NULL;
 UPDATE contracts c
 JOIN `user` u ON u.id = c.ownerId
 SET c.departmentId = u.departmentId
-WHERE c.departmentId IS NULL AND u.departmentId IS NOT NULL;
+WHERE c.departmentId IS NULL;
 
 UPDATE contracts c
 JOIN `user` u ON u.id = c.createdById
 SET c.departmentId = u.departmentId
-WHERE c.departmentId IS NULL AND u.departmentId IS NOT NULL;
+WHERE c.departmentId IS NULL AND c.ownerId IS NULL;
 ```
 
 ```sql
 -- SQL Server
 UPDATE c SET c.[departmentId] = u.[departmentId]
 FROM [contracts] c JOIN [user] u ON u.[id] = c.[ownerId]
-WHERE c.[departmentId] IS NULL AND u.[departmentId] IS NOT NULL;
+WHERE c.[departmentId] IS NULL;
 
 UPDATE c SET c.[departmentId] = u.[departmentId]
 FROM [contracts] c JOIN [user] u ON u.[id] = c.[createdById]
-WHERE c.[departmentId] IS NULL AND u.[departmentId] IS NOT NULL;
+WHERE c.[departmentId] IS NULL AND c.[ownerId] IS NULL;
 ```
 
-回填前后各统计一次仍为空的记录：
+回填前后各统计一次仍为空的记录，并分开看有负责人和没有负责人的两类：
 
 ```sql
-SELECT COUNT(*) FROM contracts WHERE departmentId IS NULL;
+-- PostgreSQL / SQLite
+SELECT ("ownerId" IS NOT NULL) AS has_owner, COUNT(*) FROM contracts
+WHERE "departmentId" IS NULL GROUP BY ("ownerId" IS NOT NULL);
+
+-- MySQL
+SELECT (ownerId IS NOT NULL) AS has_owner, COUNT(*) FROM contracts
+WHERE departmentId IS NULL GROUP BY (ownerId IS NOT NULL);
+
+-- SQL Server
+SELECT CASE WHEN [ownerId] IS NULL THEN 0 ELSE 1 END AS has_owner, COUNT(*) FROM [contracts]
+WHERE [departmentId] IS NULL GROUP BY CASE WHEN [ownerId] IS NULL THEN 0 ELSE 1 END;
 ```
 
 要随应用升级自动执行时，把回填写成一个新的不可逆迁移，放在添加字段的迁移之后，写法见[回填与转换历史数据](../../framework/database/migrations.md#回填与转换历史数据)。随包 Skill 的 `backfill.md` 给出四种数据库的迁移写法。
 
-**完成的标志**：回填后统计到的空记录数符合预期（通常只剩负责人和创建人都没有主部门的记录）；抽查几条合同，所属部门与负责人的主部门一致。
+**完成的标志**：按下表抽查，结果都与规则一致；回填后仍为空的只剩「负责人没有主部门」和「没有负责人且创建人没有主部门」两类。
+
+| 合同情况 | 回填后的所属部门 |
+| --- | --- |
+| 负责人有主部门 | 负责人的主部门 |
+| 没有负责人 | 创建人的主部门（创建人也没有主部门时为空） |
+| 有负责人，但负责人没有主部门 | 仍为空，不按创建人填 |
+| 原来已有所属部门 | 不变 |
 
 ### 新建记录时写入部门
 
@@ -196,14 +214,25 @@ SELECT COUNT(*) FROM contracts WHERE departmentId IS NULL;
 
 ```ts
 // 合同创建接口的处理逻辑（节选）
-import { departmentSourcesToken } from '@nocobase/app-plugin-department/server/tokens';
+import {
+  departmentQueryServiceToken,
+  departmentSourcesToken,
+} from '@nocobase/app-plugin-department/server/tokens';
 
+const departments = app.container.resolve(departmentQueryServiceToken);
 const sources = app.container.resolve(departmentSourcesToken);
 
 // actorId：当前登录用户；connection：本次写入的事务连接
-if (input.departmentId) {
-  await sources.assertSelectable('mine', actorId, [input.departmentId], connection);
+let departmentId: string | null = input.departmentId ?? null;
+if (departmentId) {
+  // 传了部门：不在「我的任职部门」里时抛出 DEPARTMENT_NOT_SELECTABLE，下面不会执行
+  await sources.assertSelectable('mine', actorId, [departmentId], connection);
+} else {
+  // 没传部门：取创建人的主部门（departmentsOf 的结果主部门在前）；没有任职时为 null
+  const mine = (await departments.departmentsOf([actorId], { connection }))[actorId] ?? [];
+  departmentId = mine[0]?.id ?? null;
 }
+// 用 departmentId 写入合同，与校验在同一个事务里
 ```
 
 `assertSelectable` 在部门不在可选范围内时抛出 `DEPARTMENT_NOT_SELECTABLE`（400），记录不会写入。业务需要自己的规则时，用 `register({ key, resolve(userId, ctx) })` 登记新的来源，`resolve` 返回可选部门 id 数组或 `'all'`；`register` 返回移除函数。
@@ -219,7 +248,10 @@ import { DepartmentSelect } from '@nocobase/app-plugin-department/client';
 - `defaultToPrimary` 默认填当前用户的主部门；主部门不在来源范围内时留空。
 - 不可选的部门仍在树里显示以保持层级，灰显并标 **不在可选范围内**。
 
-**完成的标志**：只在测试部任职的用户，下拉里只有测试部可选；绕过界面提交销售部 id 时，接口返回 400 `DEPARTMENT_NOT_SELECTABLE`，合同未写入。
+**完成的标志**：
+
+- 不传部门：合同的所属部门是创建人的主部门；创建人没有任职（例如服务账号）时为空。
+- 只在测试部任职的用户，下拉里只有测试部可选；绕过界面提交销售部 id 时，接口返回 400 `DEPARTMENT_NOT_SELECTABLE`，合同未写入。
 
 ### 在列表中按部门筛选
 
@@ -254,7 +286,8 @@ const filter = await scope.departmentFilter({
   includeDescendants: query.includeDescendants,
 });
 if (filter === false) {
-  // 非真人：没有可匹配的记录，返回空列表
+  // 非真人：没有可匹配的记录，直接返回空列表，不再查询
+  return { data: [], meta: { total: 0, page: query.page, pageSize: query.pageSize } };
 }
 // 把 filter 与业务筛选合并后，按惯例经 ctx.policy() / withPolicy() 查询合同
 ```
@@ -265,7 +298,7 @@ if (filter === false) {
 
 ![原型示意：「选择上级部门」弹窗。DepartmentSelect 和 DepartmentFilterTree 使用同样的部门树交互，业务表单中不可选的部门显示为「不在可选范围内」](/assets/manual/foundation/departments/08-choose-parent.png)
 
-**完成的标志**：选测试部并关闭「含下级部门」时只列测试部的合同；同一用户用 `scope: 'mineAndBelow'` 得到的合同，与角色选「本部门及以下」时一致。
+**完成的标志**：选测试部并关闭「含下级部门」时只列测试部的合同；同一用户用 `scope: 'mineAndBelow'` 得到的合同，与角色选「本部门及以下」时一致；服务账号调用列表时得到空列表。
 
 ### 按部门查询人员与上级
 
@@ -289,13 +322,13 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 // { [userId]: { levels: DepartmentPerson[][], fallback } }
 ```
 
-| 方法 | 用途 |
-| --- | --- |
-| `membersOf(departmentIds, { includeDescendants?, connection? })` | 部门成员，每人一次 |
-| `leadersOf(departmentIds, { connection? })` | 各部门的全部负责人，只看本部门 |
-| `departmentsOf(userIds, { connection? })` | 每人所在部门，主部门在前，带 `isLeader`、`position`、`ancestorIds` |
-| `superiorsOf(userIds, { levels, type?, fromAssignmentId?, connection? })` | 每人第 1 到第 N 级上级，每级可能多人 |
-| `departmentsById(ids, { connection? })` | 按 id 取部门 |
+| 方法 | 返回 | 用途 |
+| --- | --- | --- |
+| `membersOf(departmentIds, { includeDescendants?, connection? })` | `DepartmentPerson[]` | 部门成员，每人一次 |
+| `leadersOf(departmentIds, { connection? })` | `Record<departmentId, DepartmentPerson[]>` | 各部门的全部负责人，只看本部门 |
+| `departmentsOf(userIds, { connection? })` | `Record<userId, UserDepartment[]>` | 每人所在部门，主部门在前，带 `isLeader`、`position`、`ancestorIds` |
+| `superiorsOf(userIds, { levels, type?, fromAssignmentId?, connection? })` | `Record<userId, { levels: DepartmentPerson[][]; fallback }>` | 每人第 1 到第 N 级上级，每级可能多人 |
+| `departmentsById(ids, { connection? })` | 按 id 返回的部门，字段以随包 Skill 为准 | 按 id 取部门 |
 
 - 全部只读、批量；传入调用方的事务 `connection` 时在同一事务里读取，能读到本事务刚写入的任职。
 - `DepartmentPerson` 为 `{ id, name, username, disabled }`。停用账号照样返回并标 `disabled: true`，已删除的账号不返回。
@@ -342,10 +375,14 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 **嵌入页面**：`DepartmentMembersPage`、`DepartmentPositionsPage` 不需要参数，组件内部检查 `department.read` / `manage`，无权时显示无权状态。
 
 ```tsx
-import { DepartmentMembersPage } from '@nocobase/app-plugin-department/client';
+import { DepartmentMembersPage, DepartmentPositionsPage } from '@nocobase/app-plugin-department/client';
 
-export default function HrWorkbench() {
+export function HrMembersTab() {
   return <DepartmentMembersPage />;
+}
+
+export function HrPositionsTab() {
+  return <DepartmentPositionsPage />;
 }
 ```
 
@@ -362,7 +399,7 @@ pnpm nocobase plugin eject department --list
 
 清单列出全部页面和接口单元。接管后原 URL 由应用里的副本响应；副本不会随插件升级，需要自己合并上游修改。插件不提供 UI Library Registry 条目。
 
-**完成的标志**：工作台页面显示完整的部门与成员管理；只有 `department.read` 的账号打开时为只读。
+**完成的标志**：工作台的两个页签分别显示完整的部门与成员管理、职位管理；只有 `department.read` 的账号打开时为只读。
 
 ## 重要原理与实现
 
@@ -565,11 +602,11 @@ Content-Type: application/json
 
 与改动相称地检查以下结果，测试的组织方式见[测试与验收](../../developing-apps/testing-and-acceptance.md)：
 
-- 同一用户，`departmentFilter({ scope: 'mineAndBelow' })` 筛出的合同与角色选「本部门及以下」时的结果一致。
+- 同一用户，`departmentFilter({ userId, scope: 'mineAndBelow' })` 筛出的合同与角色选「本部门及以下」时的结果一致。
 - 绕过界面提交不在来源范围内的部门，返回 400 `DEPARTMENT_NOT_SELECTABLE`，没有写入。
 - 没有任职的用户在只有部门范围时读到空列表，不是错误。
 - 删除或改坏合同表的 `departmentId` 后，带部门范围的读和写都返回 403。
-- 人员范围按参照人解析的结果正确；不给参照人的相对条件返回 `USER_SCOPE_SUBJECT_REQUIRED`。
+- 人员范围按参照人解析的结果正确。不给参照人时：经 `POST /api/users/scopes/resolve` 按当前登录人解析；进程内调用 `userScopeServiceToken.resolve` 的相对条件抛 `USER_SCOPE_SUBJECT_REQUIRED`。
 - 没有 `department.read` 的业务用户能在表单里选部门、看到部门名称，`/api/departments/me` 只返回他本人的任职；直接调用部门树、成员、部门详情接口返回 403。
 
 这些是接入后的验收要求。让 Agent 报告实际改动、执行过的检查和未验证项；通用流程见[持续开发应用](../../../getting-started/develop-your-first-app.md#调整功能并继续迭代)。

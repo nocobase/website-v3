@@ -8,7 +8,7 @@ minimumEdition: enterprise
 
 ### 适用版本与前置条件
 
-- **版本与包**：NocoBase 3 企业版，需要企业版授权，包 `@nocobase/app-plugin-department-pro`。
+- **版本与包**：NocoBase 3 企业版，需要企业版授权，包 `@nocobase/app-plugin-department-pro`。插件不预装，需要在应用中注册后执行迁移，方法见[管理插件](../../developing-apps/manage-plugins.md)。
 - **依赖社区版**：必须先注册并启用社区版 `@nocobase/app-plugin-department`。社区版的页面、数据范围、查询服务、组件和接口见[部门](department.md)，本文只写企业版增加的部分。
 - **权限不变**：企业版不新增权限资源、动作、数据范围或人员范围类型。组织架构、汇报关系和冲突列表属于 `department.read`；导入、直属上级和重新对账属于 `department.manage`。
 - **界面操作**：管理员的操作步骤见[部门（企业版）用户指南](../../../manual/foundation/departments-pro.md)。
@@ -65,8 +65,13 @@ export default [
 ```tsx
 import { OrgChartPage, ReportingPage } from '@nocobase/app-plugin-department-pro/client';
 
-<OrgChartPage />
-<ReportingPage userId={userId} />
+export function OrgChartTab() {
+  return <OrgChartPage />;
+}
+
+export function MemberReportingTab({ userId }: { userId: string }) {
+  return <ReportingPage userId={userId} />;
+}
 ```
 
 企业版的页面和接口同样可以用 `pnpm nocobase plugin eject department-pro --list` 列出并接管。
@@ -90,17 +95,17 @@ x-api-key: <受限 API Key>
 
 {
   "departments": [
-    { "row": 2, "path": "研发中心/数据平台部" },
-    { "row": 3, "path": "研发中心/数据平台部/数据治理组" }
+    { "row": 3, "path": "研发中心/数据平台部" },
+    { "row": 4, "path": "研发中心/数据平台部/数据治理组" }
   ],
   "members": [
-    { "row": 2, "username": "zhaoguoqing", "path": "研发中心/数据平台部", "kind": "secondary", "head": "yes" },
-    { "row": 3, "username": "zhouzihan", "name": "周子涵", "path": "研发中心/数据平台部/数据治理组", "position": "数据工程师", "kind": "primary", "startedOn": "2026-12-01" }
+    { "row": 3, "username": "zhaoguoqing", "path": "研发中心/数据平台部", "kind": "secondary", "head": "yes" },
+    { "row": 4, "username": "zhouzihan", "name": "周子涵", "path": "研发中心/数据平台部/数据治理组", "position": "后端工程师", "kind": "primary", "startedOn": "2026-12-01" }
   ]
 }
 ```
 
-- `row` 是源文件中的行号，用于回报问题。
+- `row` 是源文件中的行号，用于回报问题。按模板填写时第 1 行是列名、第 2 行是填写说明，数据从第 3 行开始。
 - `path` 从一级部门写起，用 `/` 分隔。
 - `kind` 为 `primary`（主部门）或 `secondary`（兼任）；`head` 为 `yes`、`no` 或省略（不变）；`startedOn` 为日期。Excel 里的中文列值（「主部门」「是」）要由调用方先映射成这些枚举。
 - 一次最多 2,000 个部门、20,000 行成员，超出返回 400 `IMPORT_LIMIT_EXCEEDED`；请求体不超过 10 MB，超出返回 413 `BODY_TOO_LARGE`。
@@ -112,18 +117,29 @@ x-api-key: <受限 API Key>
   "data": {
     "valid": true,
     "issues": [],
-    "warnings": [ /* 提醒，例如职位库里没有「数据工程师」，导入时自动添加 */ ],
+    "warnings": [],
     "issueCountBySheet": { "departments": 0, "members": 0 },
     "skippedCount": 0,
     "summary": {
-      "newDepartments": 2, "newPositions": ["数据工程师"], "joins": 2,
-      "primaryChanges": 1, "leaderChanges": 1, "positionChanges": 0, "startChanges": 0, "unchanged": 0
+      "newDepartments": 2, "newPositions": [], "joins": 2,
+      "primaryChanges": 1, "leaderChanges": 0, "positionChanges": 0, "startChanges": 0, "unchanged": 0
     }
   }
 }
 ```
 
-`valid` 为 `true` 时，用同一请求体调用 `POST /api/departmentPro/imports`。执行接口会在写锁内重新完整校验；期间数据被别人改动导致出现新问题时返回 400 `IMPORT_INVALID`，`metadata.issues` 带前 1,000 条问题和总数，不写入任何数据。成功返回 `{ data: { summary } }`，导入立即生效。
+`summary` 中各项计数的口径以实际返回为准，示例数字只作示意。`warnings` 每项为 `{ sheet, row, code, params }`，列出不阻止导入的提醒，例如自动新增的职位、姓名与账号不一致；具体 `code` 以随包 Skill 为准。
+
+`valid` 为 `true` 时，用同一请求体调用 `POST /api/departmentPro/imports`。成功返回 `{ data: { summary } }`，导入立即生效。
+
+导入中的问题按调用阶段从不同位置读取：
+
+| 阶段 | 问题在哪里 | 怎么处理 |
+| --- | --- | --- |
+| 校验接口 | 200 响应的 `data.valid` 为 `false`，问题在 `data.issues`；导入后会新出现循环汇报时，也是其中一项，`code` 为 `REPORTING_CYCLE`，链路在 `params` 中 | 按 `sheet`、`row`、`column` 修正源数据后重新校验 |
+| 执行接口 | 写锁内重新校验失败时返回 400 `IMPORT_INVALID`，问题在 `metadata.issues`（前 1,000 条，并给出总数），结构与 `data.issues` 相同；不写入任何数据 | 通常是校验之后别人改了数据；按问题修正后从校验接口重新开始 |
+
+导入不会返回普通保存时的 `REPORTING_CYCLE` 错误（`metadata.chain`）；那是编辑成员、部门信息等保存接口的错误，见[接口与错误处理](#接口与错误处理)。
 
 `issues` 每项为 `{ sheet, row, column, value, code, params }`，`code` 包括 `REQUIRED`、`USER_NOT_FOUND`、`USER_NOT_ELIGIBLE`、`PATH_INVALID`、`PATH_DUPLICATED`、`PARENT_NOT_FOUND`、`DEPARTMENT_NOT_FOUND`、`DUPLICATE_ROW`、`KIND_INVALID`、`MULTIPLE_PRIMARY`、`POSITION_NAME_INVALID`、`POSITION_DISABLED`、`HEAD_INVALID`、`DATE_INVALID`、`PARENT_ROW_INVALID`、`REPORTING_CYCLE`。界面上的错误表与这些字段一一对应：
 
@@ -222,10 +238,16 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 
 `chain` 按当前数据实时计算。处理方式：
 
-1. 在编辑成员中移除被暂停的直属上级，或调整环上某人的主部门、负责人后保存。保存时如果仍保留被暂停的直属上级，会按新数据重新校验：不再成环就恢复生效，仍成环就返回 `REPORTING_CYCLE`。
-2. 修正后可以调用 `POST /api/departmentPro/directSuperiors/revalidate`（请求体 `{}`，需要 `manage`）再对账一次，返回 `{ removed, suspended, departmentCycles }`。它只会新增暂停，不会自动恢复已暂停的直属上级。
+1. 不再需要这条关系：在被暂停者的编辑成员中移除它并保存。
+2. 还要保留这条关系：先按 `chain` 调整环上某人的主部门或负责人并保存；再打开被暂停者的编辑成员，保留这条直属上级并保存（社区版保存接口的 `extensions.direct` 中仍带着它）。保存时按新数据重新校验：不再成环就恢复生效，仍成环就返回 400 `REPORTING_CYCLE` 和 `metadata.chain`。只调整他人、不回来保存，这条关系不会恢复。
+3. 部门负责人之间的环（`departmentCycle`）：调整环上某人的主部门或负责人即可。
+4. 修正后可以调用 `POST /api/departmentPro/directSuperiors/revalidate`（请求体 `{}`，需要 `manage`）再对账一次。它只会新增暂停，不会恢复已暂停的直属上级。返回：
 
-**完成的标志**：冲突列表为空，`revalidate` 返回 `departmentCycles: 0`，部门与成员页顶部不再有提示条。
+```json
+{ "data": { "removed": 0, "suspended": 0, "departmentCycles": 0 } }
+```
+
+**完成的标志**：冲突列表为空，`revalidate` 返回的 `data.departmentCycles` 为 0，部门与成员页顶部不再有提示条。
 
 ## 重要原理与实现
 
@@ -282,8 +304,8 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 
 | 状态 | reason | 何时出现 | 怎么处理 |
 | --- | --- | --- | --- |
-| 400 | `REPORTING_CYCLE` | 保存直属上级、导入等写入会形成循环汇报 | 按 `metadata.chain` 调整 |
-| 400 | `IMPORT_INVALID` | 执行导入时重新校验发现问题 | 读取 `metadata.issues`，修正后重新校验 |
+| 400 | `REPORTING_CYCLE` | 普通保存（编辑成员保存直属上级、改主部门或负责人，部门信息改负责人或上级等）会形成循环汇报；`code` 为 `FAILED_PRECONDITION` | 按 `metadata.chain` 调整 |
+| 400 | `IMPORT_INVALID` | 执行导入时重新校验发现问题，包括导入后会新出现的循环汇报 | 读取 `metadata.issues`，修正后从校验接口重新开始 |
 | 400 | `IMPORT_LIMIT_EXCEEDED` | 超过 2,000 个部门或 20,000 行成员 | 分批导入 |
 | 413 | `BODY_TOO_LARGE` | 请求体超过上限 | 缩小请求 |
 | 409 | `LOCK_TIMEOUT` | 其他人正在修改部门 | 稍后重试 |

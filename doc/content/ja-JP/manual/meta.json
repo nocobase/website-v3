@@ -63,6 +63,14 @@
         },
         {
           "type": "page",
+          "path": "foundation/departments"
+        },
+        {
+          "type": "page",
+          "path": "foundation/departments-pro"
+        },
+        {
+          "type": "page",
           "path": "foundation/roles-and-permissions"
         },
         {

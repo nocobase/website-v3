@@ -1,0 +1,13 @@
+{
+  "title": "部门与组织",
+  "pages": [
+    {
+      "type": "page",
+      "path": "department"
+    },
+    {
+      "type": "page",
+      "path": "department-pro"
+    }
+  ]
+}

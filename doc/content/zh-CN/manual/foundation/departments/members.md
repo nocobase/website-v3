@@ -36,7 +36,7 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
 
 打开 **部门与成员** 标签页，左侧选择要看的范围，右侧列出这个范围里的人。
 
-![部门与成员页：左侧选中「全部人员」，部门树中每个部门后面显示人数；右侧成员列表上方是「全部 / 已分配 / 未分配」筛选](/assets/manual/foundation/departments/01-members-overview.png)
+![原型示意：部门与成员页：左侧选中「全部人员」，部门树中每个部门后面显示人数；右侧成员列表上方是「全部 / 已分配 / 未分配」筛选](/assets/manual/foundation/departments/01-members-overview.png)
 
 ### 左侧导航
 
@@ -55,11 +55,11 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
 
 - 选中 **全部人员** 时，可以在 **全部 / 已分配 / 未分配（All / Assigned / Unassigned）** 之间切换。想找出还没安排部门的人，就切到 **未分配**。
 
-  ![切到「未分配」后，成员列表只剩还没有加入任何部门的人](/assets/manual/foundation/departments/02-unassigned-filter.png)
+  ![原型示意：切到「未分配」后，成员列表只剩还没有加入任何部门的人](/assets/manual/foundation/departments/02-unassigned-filter.png)
 
 - 选中某个部门时，筛选换成 **含下级部门（Include sub-departments）** 开关。打开时列出这个部门和全部下级部门的成员，关闭时只列直接属于这个部门的人。
 
-  ![选中研发中心并打开「含下级部门」：同一位成员在平台研发部和测试部各有一行任职，研发中心的负责人姓名旁带「负责人」标签](/assets/manual/foundation/departments/03-sub-department-members.png)
+  ![原型示意：选中研发中心并打开「含下级部门」：同一位成员在平台研发部和测试部各有一行任职，研发中心的负责人姓名旁带「负责人」标签](/assets/manual/foundation/departments/03-sub-department-members.png)
 
 成员列表用来查看和逐个编辑，没有勾选框和批量操作。每页可以显示 10、20 或 50 条，底部显示总数。
 
@@ -67,7 +67,7 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
 
 部门多或人多时，可以在部门树上方的搜索框里输入部门名称、姓名或账号。部门树会换成搜索结果，按 **部门** 和 **人员** 分组，每组先显示 5 条，可以展开查看更多。点部门结果会选中这个部门；点人员结果，右侧列表只显示这个人。清空搜索框后回到部门树。
 
-![搜索后，左侧结果分为部门和人员两组](/assets/manual/foundation/departments/04-search-results.png)
+![原型示意：搜索后，左侧结果分为部门和人员两组](/assets/manual/foundation/departments/04-search-results.png)
 
 ## 搭建部门结构
 
@@ -78,7 +78,7 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
 3. 填写 **名称**。**上级部门** 已经带入刚才选中的部门，也可以改成其他部门，或选 **不设上级部门（No parent department）** 建成一级部门。
 4. 点 **保存**。
 
-![选中测试部后打开「添加部门」面板，上级部门已带入测试部](/assets/manual/foundation/departments/05-add-department.png)
+![原型示意：选中测试部后打开「添加部门」面板，上级部门已带入测试部](/assets/manual/foundation/departments/05-add-department.png)
 
 部门名称必填，去掉首尾空格后为 1–100 个字。名称里不能有 `/`，因为部门路径用 `/` 分隔各级部门。同一个上级部门下不能有两个同名部门，不同上级下可以同名。
 
@@ -88,7 +88,7 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
 
 每个部门右侧的 **⋯** 菜单有 **编辑部门信息** 和 **删除** 两项。
 
-![部门右侧的「⋯」菜单，包含「编辑部门信息」和「删除」](/assets/manual/foundation/departments/06-department-menu.png)
+![原型示意：部门右侧的「⋯」菜单，包含「编辑部门信息」和「删除」](/assets/manual/foundation/departments/06-department-menu.png)
 
 1. 点部门的 **⋯ › 编辑部门信息**，打开 **部门信息（Department details）** 面板。
 2. 按需修改：
@@ -97,9 +97,9 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
    - **负责人**：可以选多位。也可以选还不在这个部门的人，保存后他会加入这个部门并成为负责人；如果他还没有任何任职，这个部门同时成为他的主部门。
 3. 点 **保存**，部门树和成员列表随即更新。
 
-![编辑研发中心时选择上级部门：研发中心和它的下级部门显示为灰色，不能作为上级](/assets/manual/foundation/departments/08-choose-parent.png)
+![原型示意：编辑研发中心时选择上级部门：研发中心和它的下级部门显示为灰色，不能作为上级](/assets/manual/foundation/departments/08-choose-parent.png)
 
-![在测试部的「部门信息」面板中把一位还不在本部门的成员设为负责人，面板提示保存后会把他加入本部门](/assets/manual/foundation/departments/07-department-details.png)
+![原型示意：在测试部的「部门信息」面板中把一位还不在本部门的成员设为负责人，面板提示保存后会把他加入本部门](/assets/manual/foundation/departments/07-department-details.png)
 
 取消某人的负责人身份不会把他移出部门，他仍是这个部门的普通成员。
 
@@ -123,9 +123,9 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
    每行还标出这项任职是主部门还是兼任：还没有任何部门的人，这个部门成为他的主部门；已经有主部门的人，这里记为兼任。
 5. 点 **添加**。
 
-![在「选择人员」弹窗中浏览研发中心：已在测试部的成员显示为灰色，底部汇总已选的两个人](/assets/manual/foundation/departments/10-choose-people.png)
+![原型示意：在「选择人员」弹窗中浏览研发中心：已在测试部的成员显示为灰色，底部汇总已选的两个人](/assets/manual/foundation/departments/10-choose-people.png)
 
-![选好人员后的「添加成员」面板：每人一行，还没有部门的人标为主部门，已有主部门的人标为兼任](/assets/manual/foundation/departments/09-add-members.png)
+![原型示意：选好人员后的「添加成员」面板：每人一行，还没有部门的人标为主部门，已有主部门的人标为兼任](/assets/manual/foundation/departments/09-add-members.png)
 
 添加后面板关闭，提示已添加的人数，这些人出现在成员列表里。
 
@@ -135,7 +135,7 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
 
 有人调岗、兼任新部门或改任负责人时，在成员行点 **编辑**。右侧面板顶部显示姓名和账号，下面的 **部门** 区列出他的每项任职，每行可以调整部门、职位、主部门和负责人，或移除这一行。
 
-![编辑一位成员：他在平台研发部任职（主部门），同时兼任测试部](/assets/manual/foundation/departments/11-edit-member.png)
+![原型示意：编辑一位成员：他在平台研发部任职（主部门），同时兼任测试部](/assets/manual/foundation/departments/11-edit-member.png)
 
 - **兼任新部门**：点 **添加所属部门（Add department）**，在弹出的选择部门里选好部门后新增一行。他已经在的部门显示为灰色，同一个部门不能有两行。
 - **设置职位**：在职位下拉里选择，选中后可以清除。已停用的职位不能新选；已经设了停用职位的任职照常显示，并标 **已停用**。职位库里还没有的职位，可以在下拉底部输入名称当场新建。
@@ -150,11 +150,11 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
 
 职位库全组织共用，所有部门都从这里选职位。打开 **职位管理** 标签页，表格列出每个职位的名称、在任人数和启用状态，每页显示 10、20 或 50 个。
 
-![「职位管理」标签页列出职位、在任人数、启用开关和编辑、删除操作](/assets/manual/foundation/departments/13-positions.png)
+![原型示意：「职位管理」标签页列出职位、在任人数、启用开关和编辑、删除操作](/assets/manual/foundation/departments/13-positions.png)
 
 - **新增职位**：点 **新增职位（Add position）**，填写名称后保存。名称必填，最多 50 字，不能与已有职位重名。
 
-  ![「新增职位」面板](/assets/manual/foundation/departments/14-add-position.png)
+  ![原型示意：「新增职位」面板](/assets/manual/foundation/departments/14-add-position.png)
 
 - **改名**：点 **编辑** 修改名称。所有设了这个职位的人都会显示新名称。
 - **停用**：不再使用某个职位时，关闭它的状态开关。已经设了这个职位的人不受影响，面板会提示当前有几位在任人员；以后新增或更换职位时不能再选它。重新打开开关即可恢复。
@@ -171,7 +171,7 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
 3. 在 **历史单据去向** 中选择 **划归其他部门** 或 **封存只读**。
 4. 点 **删除**，在确认框中再次确认。
 
-![删除人力资源部：三项任职的去向都设为职能中心，历史单据划归职能中心](/assets/manual/foundation/departments/12-delete-department.png)
+![原型示意：删除人力资源部：三项任职的去向都设为职能中心，历史单据划归职能中心](/assets/manual/foundation/departments/12-delete-department.png)
 
 删除后提示 **部门已删除**，部门树和各处的部门选择里不再有这个部门。
 
@@ -204,7 +204,7 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
 
 在部门与成员页点 **从 Excel 导入（Import from Excel）**，打开导入面板，再点 **下载模板（Download template）**。模板有 **部门** 和 **成员** 两个工作表，每列第二行是填写说明，数据从第三行开始填。
 
-![导入面板：顶部说明导入后立即生效、只新建和补充，下方是下载模板和上传文件两步](/assets/manual/foundation/departments-pro/02-import-panel.png)
+![原型示意：导入面板：顶部说明导入后立即生效、只新建和补充，下方是下载模板和上传文件两步](/assets/manual/foundation/departments-pro/02-import-panel.png)
 
 **部门** 工作表列出要新建的部门，已有的部门不用写：
 
@@ -233,7 +233,7 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
 3. 有错误时，面板按工作表统计错误数，并逐条列出出错的工作表、行、列、内容和原因。点 **下载标好错误的文件（Download file with errors marked）** 可以得到原文件的副本，出错的单元格标红，每行附有问题说明。改好后点 **重新上传（Upload again）**。
 4. 没有错误时，面板汇总这次导入会带来的变化：新建多少部门、新增哪些职位、多少人加入部门，以及主部门、负责人、职位和开始日期各有多少项变化、多少行没有变化。确认无误后点 **确认导入（Import）**。
 
-![检查发现错误时，逐条列出出错的工作表、行、列、内容和原因，底部可以下载标好错误的文件或重新上传](/assets/manual/foundation/departments-pro/03-import-errors.png)
+![原型示意：检查发现错误时，逐条列出出错的工作表、行、列、内容和原因，底部可以下载标好错误的文件或重新上传](/assets/manual/foundation/departments-pro/03-import-errors.png)
 
 导入立即生效，面板提示 **已导入**，部门树出现新部门，成员列表出现文件里的人。
 

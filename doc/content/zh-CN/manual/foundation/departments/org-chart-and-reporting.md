@@ -21,7 +21,7 @@ minimumEdition: enterprise
 
 **组织架构** 标签页把整个部门树自上而下画成一张图，适合向新同事介绍组织、检查哪些部门还缺负责人，或导出图片放进汇报材料。
 
-![组织架构图自上而下展示各部门：顶部是组织节点，每张部门卡片显示负责人和人数](/assets/manual/foundation/departments-pro/08-org-chart.png)
+![原型示意：组织架构图自上而下展示各部门：顶部是组织节点，每张部门卡片显示负责人和人数](/assets/manual/foundation/departments-pro/08-org-chart.png)
 
 ### 读懂组织架构图
 
@@ -37,19 +37,19 @@ minimumEdition: enterprise
 
 点一张部门卡片，右侧打开部门详情，显示上级部门、负责人、人数（本部门和含下级部门分开显示）以及成员列表，成员列表可以切换是否包括下级部门。
 
-![搜索「Sales」匹配到两个销售部门并高亮，点其中一个后右侧打开部门详情](/assets/manual/foundation/departments-pro/09-org-chart-search.png)
+![原型示意：搜索「Sales」匹配到两个销售部门并高亮，点其中一个后右侧打开部门详情](/assets/manual/foundation/departments-pro/09-org-chart-search.png)
 
 ### 聚焦某个部门
 
 只关心某个部门时，在它的部门详情右上点 **以此为中心查看（Focus here）**。图里只保留它的上一级部门（不含同级的其他部门）、它本身和它的全部下级部门，图上方显示从顶部到它的路径。点路径中的上级部门可以改为以那个部门为中心；点 **全部** 或 **×** 回到完整的图。
 
-![以研发中心为中心查看：图中只留上一级的组织节点、研发中心和它的三个下级部门，上方显示路径和关闭按钮](/assets/manual/foundation/departments-pro/10-org-chart-focus.png)
+![原型示意：以研发中心为中心查看：图中只留上一级的组织节点、研发中心和它的三个下级部门，上方显示路径和关闭按钮](/assets/manual/foundation/departments-pro/10-org-chart-focus.png)
 
 ### 导出图片
 
 点 **导出图片（Export image）**，选择 PNG 或 SVG，预览后下载。导出的是当前看到的范围：完整的图，或聚焦后的那一支。导出的图片始终是浅色背景，不含界面上的按钮。
 
-![导出组织架构图前的预览面板](/assets/manual/foundation/departments-pro/11-org-chart-export.png)
+![原型示意：导出组织架构图前的预览面板](/assets/manual/foundation/departments-pro/11-org-chart-export.png)
 
 ## 维护汇报线
 
@@ -77,7 +77,7 @@ minimumEdition: enterprise
    - 点 **直属上级（Direct superior）** 选择一位或多位。不选时显示 **不指定，按部门上级汇报**。不能选他自己；已停用的用户也可以选，会标 **已停用**。
 3. 点 **保存**。部门、职位和直属上级一起保存。
 
-![编辑一位质检员：汇报线区显示部门上级为工厂负责人（按主部门自动得出），直属上级为总部的质量经理](/assets/manual/foundation/departments-pro/06-reporting-line.png)
+![原型示意：编辑一位质检员：汇报线区显示部门上级为工厂负责人（按主部门自动得出），直属上级为总部的质量经理](/assets/manual/foundation/departments-pro/06-reporting-line.png)
 
 保存后，汇报关系图里会出现一条从他指向直属上级的虚线。点汇报线区右上的 **查看汇报关系（View reporting）** 可以直接跳到他的汇报关系图；面板里有未保存的修改时，会先询问保存后查看、不保存直接查看，还是取消。
 
@@ -88,7 +88,7 @@ minimumEdition: enterprise
 - **选择直属上级时**：会形成循环的人显示为灰色，并写出完整的链路，例如「会形成循环汇报：会计 → … → 行政副总」。
 - **保存时**：设置直属上级、设负责人、改主部门、改上级部门、添加成员时勾选负责人、删除部门时调动成员和导入部门与成员，只要会导致循环汇报，都会被拒绝，并提示 **会形成循环汇报：** 以及完整的链路。
 
-![为一位部门负责人选择直属上级时，汇报线上以他为上级的人显示为灰色，并注明会形成循环汇报](/assets/manual/foundation/departments-pro/07-cycle-blocked.png)
+![原型示意：为一位部门负责人选择直属上级时，汇报线上以他为上级的人显示为灰色，并注明会形成循环汇报](/assets/manual/foundation/departments-pro/07-cycle-blocked.png)
 
 遇到提示时，按链路修改其中一个人的直属上级、主部门或负责人即可。
 
@@ -100,7 +100,7 @@ minimumEdition: enterprise
 2. 在搜索框输入姓名或账号，从下拉中选人；或点 **从组织树选择人员（Choose from the org tree）**，在部门树里选。
 3. 图中这个人在最底层，一级一级往上直到顶端。每个人同时沿部门上级（实线）和直属上级（虚线）往上追溯，直属上级自己的上级也一直画到顶；同一级有多位上级时都会画出来。
 
-![一位质检员的汇报关系图：本人在最底层，实线经工厂负责人向上，虚线经直属上级向上，工具条显示往上的层数、人数和虚线汇报数](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
+![原型示意：一位质检员的汇报关系图：本人在最底层，实线经工厂负责人向上，虚线经直属上级向上，工具条显示往上的层数、人数和虚线汇报数](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
 
 读图时：
 

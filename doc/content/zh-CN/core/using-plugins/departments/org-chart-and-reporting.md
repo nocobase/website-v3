@@ -147,7 +147,7 @@ GET /api/departmentPro/users/u_1042/reportingChain
 - 不做数据范围过滤；账号不存在时返回 404。
 - 也可以用命令行或 Run 凭证只读调用。
 
-![一位质检员的汇报关系图：工具条「往上 3 级到顶 · 5 人 · 3 条虚线汇报」对应接口返回的 stats](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
+![原型示意：一位质检员的汇报关系图：工具条「往上 3 级到顶 · 5 人 · 3 条虚线汇报」对应接口返回的 stats](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
 
 **完成的标志**：返回的 `stats` 与页面工具条的数字一致，`nodes` 包含图中的每张卡片。
 

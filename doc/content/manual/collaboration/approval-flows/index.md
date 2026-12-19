@@ -12,7 +12,7 @@ Each approval has its own approval request model: the fields to fill in and how 
 Approvals comes in two plugin packages that share the same definitions, approval requests and tables:
 
 - **Community** (`@nocobase/app-plugin-approvals`): the core, with the Todo center, approval request management, versions and delivery from the application repository. Approval definitions are written in the repository and imported when the application starts.
-- **Pro** (`@nocobase/app-plugin-approvals-pro`): a commercial extension registered together with the Community plugin. Professional and Enterprise applications preinstall both packages.
+- **Pro** (`@nocobase/app-plugin-approvals-pro`): a commercial extension registered together with the Community plugin. Both packages come from the NocoBase commercial package registry. Applications created from the Professional or Enterprise template preinstall both, and you register them to enable them.
 
 | Capability | Community | Pro |
 | --- | --- | --- |

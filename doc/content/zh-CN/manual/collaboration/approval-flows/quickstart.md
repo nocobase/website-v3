@@ -3,23 +3,33 @@ title: 快速开始
 description: 注册审批插件，用 Agent 一句话生成请假审批，激活后发起一张审批单并审批通过。
 ---
 
-下面从注册插件开始，用 Agent 生成一个请假审批，激活后由员工发起、部门经理审批通过。需要一个 NocoBase 3 应用和它的源码目录，社区版、专业版和企业版都可以；操作审批管理的账号需要审批的查看和发布权限（管理员账号默认都有）。
+下面从注册插件开始，用 Agent 生成一个请假审批，激活后由员工发起、部门经理审批通过。需要一个 NocoBase 3 应用和它的源码目录；只用社区版功能时注册社区版插件，要用专业版功能时两个插件都注册。操作审批管理的账号需要审批的查看和发布权限（管理员账号默认都有）。
 
 ## 注册插件
 
-在应用根目录执行：
+两个审批包都从 NocoBase 的商业包授权源安装，公共 npm 源上没有。注册前，在执行命令的机器上配置授权源，令牌需要有这两个包的下载权限，见[配置商业包的授权源](../../../core/developing-apps/overview.md#配置商业包的授权源)。用专业版或企业版模板创建的应用已经预装了两个包，但预装不会启用插件，仍要注册。
+
+只用社区版功能时，在应用根目录执行：
 
 ```bash
 pnpm nocobase plugin register approvals
 ```
 
-专业版和企业版应用已预装审批的两个包。要使用设计器、在线 Agent 等专业版功能，再注册专业版插件：
+要用设计器、在线 Agent 等专业版功能，把两个插件放在同一条命令里注册，社区版插件写在前面：
 
 ```bash
-pnpm nocobase plugin register approvals-pro
+pnpm nocobase plugin register approvals approvals-pro
 ```
 
-然后检查三处注册，缺一处都不完整：
+这条命令会安装插件包（已预装的包按 `package.json` 里记录的版本装进 `dependencies`），在服务端、客户端和命令行三处写入注册，并把插件带的审批 Skill 同步到应用仓库。想先看会改哪些文件，加 `--dry-run`。
+
+不是用专业版或企业版模板创建的应用，注册专业版插件前还要装上设计器代码编辑器用到的包，版本以专业版插件的 `peerDependencies` 为准；缺少时前端构建会报找不到这些包：
+
+```bash
+pnpm add @codemirror/commands @codemirror/lang-javascript @codemirror/lang-json @codemirror/language @codemirror/merge @codemirror/search @codemirror/state @codemirror/view @lezer/highlight
+```
+
+注册后检查下面几处，缺一处都不完整：
 
 | 位置 | 应当看到 | 缺少时 |
 | --- | --- | --- |

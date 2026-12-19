@@ -3,23 +3,33 @@ title: Quick start
 description: Register the Approvals plugin, generate a leave approval from one sentence with an Agent, activate it and take one approval request through to approval.
 ---
 
-This walkthrough registers the plugin, has an Agent generate a leave approval, activates it, and then has an employee start a request that a department manager approves. You need a NocoBase 3 application and its source directory; the Community, Professional and Enterprise editions all work. The account working in approval management needs the View and Publish approval permissions; administrator accounts have them by default.
+This walkthrough registers the plugin, has an Agent generate a leave approval, activates it, and then has an employee start a request that a department manager approves. You need a NocoBase 3 application and its source directory. Register the Community plugin for the Community features, or both plugins for the Pro features. The account working in approval management needs the View and Publish approval permissions; administrator accounts have them by default.
 
 ## Register the plugin
 
-From the application root, run:
+Both approval packages are installed from the NocoBase commercial package registry; they are not on the public npm registry. Before registering, configure the registry on the machine that runs the commands, with a token that can download both packages. See [Configure the commercial package registry](../../../core/developing-apps/overview.md#configure-the-commercial-package-registry). Applications created from the Professional or Enterprise template already have both packages preinstalled, but preinstalling does not enable a plugin, so you still register them.
+
+For the Community features only, run from the application root:
 
 ```bash
 pnpm nocobase plugin register approvals
 ```
 
-Professional and Enterprise applications preinstall both approval packages. To use Pro features such as the designer and the online Agent, also register the Pro plugin:
+For Pro features such as the designer and the online Agent, register both plugins in one command, with the Community plugin first:
 
 ```bash
-pnpm nocobase plugin register approvals-pro
+pnpm nocobase plugin register approvals approvals-pro
 ```
 
-Then check the three registrations. Missing any one leaves the setup incomplete:
+The command installs the packages (a preinstalled package is installed into `dependencies` at the version recorded in `package.json`), writes the server, client and CLI registrations, and syncs the plugins' approval Skills into the application repository. Add `--dry-run` to see which files it would change first.
+
+If the application was not created from the Professional or Enterprise template, install the packages the designer's code editor uses before registering the Pro plugin, at versions the Pro plugin's `peerDependencies` accept. Without them the client build cannot resolve these packages:
+
+```bash
+pnpm add @codemirror/commands @codemirror/lang-javascript @codemirror/lang-json @codemirror/language @codemirror/merge @codemirror/search @codemirror/state @codemirror/view @lezer/highlight
+```
+
+After registering, check the following. Missing any one leaves the setup incomplete:
 
 | Where | What you should see | If it is missing |
 | --- | --- | --- |

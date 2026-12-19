@@ -10,15 +10,19 @@ description: 用 steps/*.tsx 为审批的某个环节编写表单页：何时需
 
 ## 准备
 
-表单页由运行中的应用编译，需要在应用的 `vite.config.ts` 里加载专业版插件提供的 Vite 插件，让表单页和宿主页面共用同一份 `@nocobase/approval-ui`：
+表单页由运行中的应用编译，表单页和宿主页面要共用同一份 `@nocobase/approval-ui`，这由专业版插件提供的 Vite 插件（`@nocobase/app-plugin-approvals-pro/vite`）负责。
+
+用 NocoBase 3 模板创建的应用不需要手动配置：模板的 `vite.config.ts` 调用 `loadAppVitePlugins()`，自动加载 `client/plugins.ts` 里已注册插件的 Vite 插件，所以[注册专业版插件](quickstart.md#注册插件)后就生效了。
+
+如果应用的 `vite.config.ts` 改过、没有调用 `loadAppVitePlugins()`，把它加回 `plugins` 数组，写法和模板一致：
 
 ```ts
-import approvalsVite from '@nocobase/app-plugin-approvals-pro/vite';
+import { loadAppVitePlugins } from '@nocobase/dev-config/vite/plugins';
 
-// 加到 defineConfig 的 plugins 数组中
+// createAppViteConfig(async (environment) => ({ ... })) 返回的配置里
 plugins: [
-  // ...应用已有的插件
-  approvalsVite(),
+  ...(await loadAppVitePlugins({ appRoot: __dirname, environment })),
+  // ...应用已有的其他插件
 ],
 ```
 

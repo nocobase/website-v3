@@ -37,7 +37,7 @@ minimumEdition: enterprise
 
 点一张部门卡片，右侧打开部门详情，显示上级部门、负责人、人数（本部门和含下级部门分开显示）以及成员列表，成员列表可以切换是否包括下级部门。
 
-![搜索「销售」匹配到两个部门并高亮，点营销中心后右侧打开部门详情](/assets/manual/foundation/departments-pro/09-org-chart-search.png)
+![搜索「Sales」匹配到两个销售部门并高亮，点其中一个后右侧打开部门详情](/assets/manual/foundation/departments-pro/09-org-chart-search.png)
 
 ### 聚焦某个部门
 

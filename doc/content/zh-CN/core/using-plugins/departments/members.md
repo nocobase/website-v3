@@ -296,8 +296,6 @@ if (filter === false) {
 - 生成的条件固定作用于 `departmentId` 字段，用于你自己的主库表。
 - 系统用户返回 `false`；读取部门数据失败时抛错，不会退回成全部记录。
 
-![合同表单中的 DepartmentSelect：只在测试部任职的用户只能选测试部，其他部门保留在树中以显示层级，并标「不在可选范围内」](/assets/manual/foundation/departments/08-choose-parent.png)
-
 **完成的标志**：选测试部并关闭「含下级部门」时只列测试部的合同；同一用户用 `scope: 'mineAndBelow'` 得到的合同，与角色选「本部门及以下」时一致；服务账号调用列表时得到空列表。
 
 ### 按部门查询人员与上级

@@ -401,7 +401,7 @@ pnpm nocobase plugin eject department --list
 
 ### 通过接口导入部门和成员（企业版）
 
-数据导入由企业版插件 `@nocobase/app-plugin-department-pro` 提供，接口在 `/api/departmentPro` 下，启用方法见[组织架构与汇报关系](org-chart-and-reporting.md#适用版本与前置条件)。界面上的导入操作见[批量导入部门和成员](../../../manual/foundation/departments/members.md#批量导入部门和成员企业版)，导入接口的 operationId 和错误码列在[组织架构与汇报关系的接口与错误处理](org-chart-and-reporting.md#接口与错误处理)中。
+数据导入由企业版插件 `@nocobase/app-plugin-department-pro` 提供，接口在 `/api/departmentPro` 下，启用方法见[组织架构与汇报关系](org-chart-and-reporting.md#适用版本与前置条件)。界面上的导入操作见[数据导入](../../../manual/foundation/departments/org-chart-and-reporting.md#数据导入)，导入接口的 operationId 和错误码列在[组织架构与汇报关系的接口与错误处理](org-chart-and-reporting.md#接口与错误处理)中。
 
 **目标与前提**：人事系统每月把新组建的部门和人员同步过来。账号已在用户管理中创建；调用方持有 `department.manage`，可以用只授予这个动作的受限 API Key。
 

@@ -145,7 +145,7 @@ GET /api/departmentPro/users/u_1042/reportingChain
 - `level` 是从本人出发的最长路径层数，上级总在下级之上；`stats.people` 不含本人，`stats.dashed` 是直属上级边数。
 - 不分页、不截断，`stats` 按完整的图计算。数据中有环时，会构成环的边被丢弃并计入 `brokenEdges`，本人始终在最底层。
 - 不做数据范围过滤；账号不存在时返回 404。
-- 也可以用命令行或 Run 凭证只读调用。
+- 也可以用命令行或 Run 凭证调用。Run 凭证的结果取 Agent 被授予的动作与发起者本人权限的交集，任一方缺少 `department.read` 时被拒（403）。
 
 ![原型示意：一位质检员的汇报关系图：工具条「往上 3 级到顶 · 5 人 · 3 条虚线汇报」对应接口返回的 stats](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
 

@@ -15,7 +15,7 @@ minimumEdition: enterprise
   - 查看组织架构和汇报关系需要 `department.read`。
   - 设置直属上级需要 `department.manage`。
 
-启用后，**系统设置 › 部门** 多出 **组织架构（Org chart）** 和 **汇报关系（Reporting）** 两个标签页，**部门与成员** 标签页的成员列表上方多出 **从 Excel 导入（Import from Excel）** 按钮，编辑成员的面板多出 **汇报线** 区。
+启用后，**系统设置 › 部门管理** 多出 **组织架构（Org chart）** 和 **汇报关系（Reporting）** 两个标签页，**部门与成员** 标签页的成员列表上方多出 **从 Excel 导入（Import from Excel）** 按钮，编辑成员的面板多出 **汇报线** 区。
 
 ## 查看组织架构
 
@@ -26,7 +26,7 @@ minimumEdition: enterprise
 ### 读懂组织架构图
 
 - **组织节点**：图的顶部，显示应用名称和在任人数。在任人数是至少加入了一个部门的用户数，每人只算一次，不含未分配的人，所以可能小于部门与成员页「全部人员」后面的数字。
-- **部门卡片**：显示部门名称、负责人和人数，人数包括下级部门，每人只算一次。部门还没有负责人时，卡片上用红字显示 **负责人缺位（No head）**。点卡片下方的按钮可以折叠或展开它的下级部门。
+- **部门卡片**：显示部门名称、负责人和人数，人数包括下级部门，每人只算一次。部门还没有负责人时，卡片上用红字显示 **负责人缺位（No head）**。点卡片底边的折叠按钮（上面的数字是直属下级部门数）可以折叠或展开它的下级部门。
 - **缩放与全屏**：用工具条放大、缩小，点 **适应** 让整张图放进画布，或点 **全屏** 查看，按 Esc 退出全屏。
 
 部门删除后，它也会从组织架构图和汇报关系图中消失。
@@ -37,7 +37,7 @@ minimumEdition: enterprise
 
 点一张部门卡片，右侧打开部门详情，显示上级部门、负责人、人数（本部门和含下级部门分开显示）以及成员列表，成员列表可以切换是否包括下级部门。
 
-![搜索「Sales」匹配到 2 个部门，点 Sales – EMEA 后右侧打开部门详情，显示上级部门、负责人、人数和成员列表](/assets/manual/foundation/departments-pro/09-org-chart-search.png)
+![搜索「Sales」后点 Sales – EMEA，右侧打开部门详情，显示上级部门、负责人（No head）、本部门和含下级部门的人数，以及 14 人的成员列表](/assets/manual/foundation/departments-pro/09-org-chart-search.png)
 
 ### 聚焦某个部门
 
@@ -49,7 +49,7 @@ minimumEdition: enterprise
 
 点 **导出图片（Export image）**，选择 PNG 或 SVG，预览后下载。导出的是当前看到的范围：完整的图，或聚焦后的那一支。导出的图片始终是浅色背景，不含界面上的按钮。
 
-![导出图片面板：选择 PNG 或 SVG，下方预览浅色背景的组织架构图，确认后下载](/assets/manual/foundation/departments-pro/11-org-chart-export.png)
+![导出图片面板：选择 PNG 或 SVG，下方预览浅色背景、不含画布按钮的组织架构图，点 Download 下载](/assets/manual/foundation/departments-pro/11-org-chart-export.png)
 
 ## 维护汇报线
 
@@ -98,12 +98,12 @@ minimumEdition: enterprise
 
 1. 打开 **汇报关系** 标签页。还没有选人时，页面说明实线和虚线的含义，并列出 **最近查看（Recently viewed）** 的人，最多 6 人，保存在当前浏览器里；还没有记录时，列出你自己和你的部门负责人。
 
-   ![还没有选人时，汇报关系页说明实线和虚线的含义，下方是 Choose from the org tree 和最近查看的人](/assets/manual/foundation/departments-pro/14-reporting-empty.png)
+   ![还没有选人时，汇报关系页说明实线和虚线的含义，下方是 Choose from the org tree 按钮和 Recently viewed 中的人；搜索框旁是 Choose 按钮](/assets/manual/foundation/departments-pro/14-reporting-empty.png)
 
-2. 在搜索框输入姓名或账号，从下拉中选人；或点 **从组织树选择人员（Choose from the org tree）**，在部门树里选。
+2. 在搜索框输入姓名或账号，从下拉中选人；也可以点搜索框旁的 **选人（Choose）**，或空白页里的 **从组织树选择人员（Choose from the org tree）**，打开 **选择人员（Choose people）** 弹窗。弹窗左侧可以按全部人员、未分配人员或部门缩小范围，点一个人就选中他并关闭弹窗。
 3. 图中这个人在最底层，一级一级往上直到顶端。每个人同时沿部门上级（实线）和直属上级（虚线）往上追溯，直属上级自己的上级也一直画到顶；同一级有多位上级时都会画出来。
 
-![Member 1019 的汇报关系图：本人在最底层，实线向上到部门负责人 Member 1021，虚线经直属上级向上，工具条显示 2 levels up · 2 people · 1 dashed lines](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
+![Member 1019 的汇报关系图：本人在最底层，实线向上到部门负责人 Member 1021，虚线连到琥珀色虚线边框、带 Direct superior 标签的直属上级，工具条显示 2 levels up · 2 people · 1 dashed lines](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
 
 读图时：
 
@@ -215,7 +215,7 @@ minimumEdition: enterprise
 
 **启用企业版后为什么看不到变化？**
 
-刚启用时没有人设过直属上级，所以上级和数据范围都和启用前相同。新增的是两个标签页、导入按钮和汇报线区。看不到标签页时，检查当前账号是否有页面权限 **部门** 和 `department.read`。
+刚启用时没有人设过直属上级，所以上级和数据范围都和启用前相同。新增的是两个标签页、导入按钮和汇报线区。看不到标签页时，检查当前账号的角色是否开启了 **部门与成员** 页面权限，并有 `department.read`。
 
 **停用企业版后，审批找到的上级会变吗？**
 

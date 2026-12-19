@@ -19,7 +19,7 @@ description: 接入社区版部门插件：放置部门页面，给业务表加 
 
 | 能力 | 插件提供什么 | 应用如何使用 |
 | --- | --- | --- |
-| 管理页面 | **部门与成员**、**职位管理** 两个页面，默认在 **系统设置 › 部门** | 默认即可用；也可以挂到应用菜单、嵌入自定义页面或接管 |
+| 管理页面 | **部门与成员**、**职位管理** 两个页面，默认在 **系统设置 › 部门管理** | 默认即可用；也可以挂到应用菜单、嵌入自定义页面或接管 |
 | 数据范围 | 角色中的「本部门」「本部门及以下」 | 给需要按部门授权的业务表加 `departmentId` 字段，在角色中选择 |
 | 服务端查询 | 查询、数据范围筛选、业务部门来源、扩展点四个服务 Token | 在业务接口或审批等服务端逻辑中调用 |
 | 按部门选人 | 四类人员范围：部门成员、部门负责人、某人的主部门负责人、某人的第 N 级上级 | 经用户插件现有的人员范围服务解析 |
@@ -33,7 +33,7 @@ description: 接入社区版部门插件：放置部门页面，给业务表加 
 
 | 页面 | 路由名（id 前缀 `@nocobase/app-plugin-department:`） | 默认路径 |
 | --- | --- | --- |
-| 部门（设置分组） | `department` | `/settings/department` |
+| 部门管理（设置分组） | `department` | `/settings/department` |
 | 部门与成员 | `members`，菜单副本 `menuMembers` | `/settings/department/members` |
 | 职位管理 | `positions`，菜单副本 `menuPositions` | `/settings/department/positions` |
 
@@ -84,7 +84,7 @@ export default [
 - `menu` 为 `{ path, parent?, order?, pages }`。路径不能是 `/`、`/settings`、`/me`、`/api`、`/assets`。
 - 菜单中的页面使用独立的路由名（`menuMembers` 等），与系统设置中的页面共用同一套权限；路由 id 和权限不会因位置改变。
 
-**完成的标志**：「人事」菜单下有部门与成员页，系统设置的 **部门** 只剩职位管理；没有页面权限 `settings.department` 的账号看不到这个菜单项。
+**完成的标志**：「人事」菜单下有部门与成员页，系统设置的 **部门管理** 只剩职位管理；没有页面权限 `settings.department` 的账号看不到这个菜单项。
 
 ### 让业务表支持按部门授权
 
@@ -370,7 +370,7 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 | `DepartmentName` | `id`、`mode?: 'name' \| 'path'` | 按 id 显示部门名称或路径；已删除的部门带「已删除」；同一渲染周期的请求会合并 |
 | `useMyDepartments()` | 返回 `{ data, loading }` | 当前用户的部门，主部门在前 |
 
-![「选择人员」弹窗：DepartmentPeoplePicker 提供同样的 Everyone、Unassigned 和部门树浏览，已在目标部门的人显示为灰色](/assets/manual/foundation/departments/10-choose-people.png)
+![「选择人员」弹窗：DepartmentPeoplePicker 提供 Everyone、Unassigned 和部门树浏览，传入 disabledUserIds 的人显示为灰色并注明原因（此处为 Already in this department），底部汇总已选的人](/assets/manual/foundation/departments/10-choose-people.png)
 
 **嵌入页面**：`DepartmentMembersPage`、`DepartmentPositionsPage` 不需要参数，组件内部检查 `department.read` / `manage`，无权时显示无权状态。
 

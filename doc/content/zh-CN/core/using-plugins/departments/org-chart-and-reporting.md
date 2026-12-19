@@ -61,6 +61,8 @@ export default [
 | 组织架构 | `chart`，菜单副本 `menuChart` | `/settings/department/chart` |
 | 汇报关系 | `reporting`，菜单副本 `menuReporting` | `/settings/department/reporting` |
 
+组织架构图的根节点使用应用的显示名称（应用 `package.json` 中的 `displayName`，通过公开配置 `app.displayName` 提供）；未设置时显示「组织架构」。
+
 两个页面的页面权限都是 `settings.department`，与社区版相同，升级后已配好的角色不用改。也可以嵌入自定义页面：
 
 ```tsx

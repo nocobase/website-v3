@@ -45,6 +45,8 @@ description: NocoBase 3 插件清单、主要用途及是否内置。
 | 插件包 | 用途 |
 | --- | --- |
 | `@nocobase/app-plugin-approval` | 审批：将人工审批与记录生命周期关联，处理审批策略和结果。 |
+| `@nocobase/app-plugin-approvals` | 审批（社区版）：带独立审批单据模型和版本的审批定义、待办中心、审批单管理和仓库交付。 |
+| `@nocobase/app-plugin-approvals-pro` | 审批专业版扩展：与 `app-plugin-approvals` 一起注册，提供设计器、在线修改与同步、在线 Agent、投票、转交、加签、委托、交接、自定义表单页和跨库写回。 |
 | `@nocobase/app-plugin-lifecycle-coordination` | 流程协调器：协调父流程等待多个独立子流程，按条件分支、阈值或策略汇聚结果，并处理协作取消与恢复。 |
 | `@nocobase/app-plugin-task-center` | 待办中心：聚合不同业务来源的个人待办，提供默认页面、顶栏计数、查询接口和可复用界面。 |
 

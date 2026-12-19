@@ -43,14 +43,6 @@
     },
     {
       "type": "page",
-      "path": "collaboration/approval"
-    },
-    {
-      "type": "page",
-      "path": "collaboration/task-center"
-    },
-    {
-      "type": "page",
       "path": "collaboration/lifecycle-coordination"
     },
     {

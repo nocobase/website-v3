@@ -113,6 +113,16 @@
     },
     {
       "type": "group",
+      "title": "業務コラボレーション",
+      "pages": [
+        {
+          "type": "folder",
+          "path": "collaboration/approval-flows"
+        }
+      ]
+    },
+    {
+      "type": "group",
       "title": "デプロイと運用",
       "pages": [
         {

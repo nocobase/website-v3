@@ -9,7 +9,7 @@ NocoBase 提供用户、认证、权限、文件、通知、Agents 等插件，�
 
 ## 按功能查找插件
 
-本章介绍 24 个插件，相关功能按主题分组，其余插件提供独立入口。
+本章介绍 23 个插件，相关功能按主题分组，其余插件提供独立入口。
 
 | 功能 | 使用文档 | 主要用途 |
 | --- | --- | --- |
@@ -21,8 +21,7 @@ NocoBase 提供用户、认证、权限、文件、通知、Agents 等插件，�
 | 邮箱 | [邮箱](notifications/mail.md) | 连接个人工作邮箱，同步邮件、收发与查看团队邮箱 |
 | Agents | [Agents](agents-and-knowledge/agents.md) | 配置模型 API，或接入机器上的 Agent，使用对话与任务执行能力 |
 | 知识库 | [知识库](agents-and-knowledge/knowledge.md) | 管理文档空间、版本、搜索与变更审阅 |
-| 审批 | [审批](collaboration/approval.md) | 配置审批策略并处理审批结果 |
-| 待办中心 | [待办中心](collaboration/task-center.md) | 聚合多业务来源的个人待办，提供默认页面、顶栏计数与查询接口 |
+| 审批 | [审批概览](../../manual/collaboration/approval-flows/index.md) | 设计带版本的审批流程，在待办中心发起和处理审批单 |
 | 流程协调器 | [流程协调器](collaboration/lifecycle-coordination.md) | 协调父流程等待多个独立子流程、汇聚结果并处理取消与恢复 |
 | 定时任务 | [定时任务](automation/scheduler.md) | 声明计划任务，查看执行记录和管理启停 |
 | 模板打印 | [模板打印](automation/template-print.md) | 使用 Skills 实现 DOCX、PDF 模板打印 |
@@ -38,7 +37,7 @@ NocoBase 提供用户、认证、权限、文件、通知、Agents 等插件，�
 
 ## 阅读插件使用文档
 
-每个插件文档统一按四章组织：
+除审批外，每个插件文档统一按四章组织：
 
 1. **提供的能力**：解决什么问题，提供哪些页面、组件、接口、服务或 Skills，哪些部分由应用负责。
 2. **使用场景与示例**：具体业务需求、交给 Coding Agent 的开发提示词、使用步骤与完成标志。
@@ -49,7 +48,7 @@ NocoBase 提供用户、认证、权限、文件、通知、Agents 等插件，�
 
 各插件提供的能力不同。例如，模板打印只提供实现指导；用户管理、知识库和应用底座则内置可注册的页面。每篇会说明页面、数据和业务逻辑分别由谁负责。
 
-本章按 2026-10-28 核对的源码整理，主仓库基线为 [`015404ecd`](https://github.com/nocobase/nocobase/tree/015404ecd0dbed33cc46831f73907329c577d375/packages/plugins)，审批另按商业插件公开契约核对。[Agents](agents-and-knowledge/agents.md)另有独立应用的实测基线、截图与下载源码。具体安装版本可能存在差异；文中的验证步骤用于检查你的应用，不表示所有插件集成都已经在本次文档整理中运行测试。
+本章按 2026-10-28 核对的源码整理，主仓库基线为 [`015404ecd`](https://github.com/nocobase/nocobase/tree/015404ecd0dbed33cc46831f73907329c577d375/packages/plugins)，审批文档按审批插件的实现、随包文档和 Skill 核对，并按目录分为多篇。[Agents](agents-and-knowledge/agents.md)另有独立应用的实测基线、截图与下载源码。具体安装版本可能存在差异；文中的验证步骤用于检查你的应用，不表示所有插件集成都已经在本次文档整理中运行测试。
 
 ## 相关文档
 

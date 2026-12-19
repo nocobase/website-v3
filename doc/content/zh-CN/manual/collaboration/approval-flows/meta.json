@@ -1,0 +1,53 @@
+{
+  "title": "审批",
+  "pages": [
+    {
+      "type": "page",
+      "path": "index"
+    },
+    {
+      "type": "page",
+      "path": "quickstart"
+    },
+    {
+      "type": "page",
+      "path": "design-with-agent"
+    },
+    {
+      "type": "page",
+      "path": "designer"
+    },
+    {
+      "type": "page",
+      "path": "versions"
+    },
+    {
+      "type": "page",
+      "path": "participate"
+    },
+    {
+      "type": "page",
+      "path": "manage"
+    },
+    {
+      "type": "page",
+      "path": "operations"
+    },
+    {
+      "type": "page",
+      "path": "actions-and-extensions"
+    },
+    {
+      "type": "page",
+      "path": "form-pages"
+    },
+    {
+      "type": "page",
+      "path": "reference"
+    },
+    {
+      "type": "page",
+      "path": "faq"
+    }
+  ]
+}

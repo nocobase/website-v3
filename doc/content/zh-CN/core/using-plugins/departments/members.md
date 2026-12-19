@@ -296,6 +296,8 @@ if (filter === false) {
 - 生成的条件固定作用于 `departmentId` 字段，用于你自己的主库表。
 - 系统用户返回 `false`；读取部门数据失败时抛错，不会退回成全部记录。
 
+![合同列表左侧的 DepartmentFilterTree 选中 Quality Assurance 并关闭 Include sub-departments，列表只剩这个部门的 1 条合同](/assets/manual/foundation/departments/19-contract-filter-tree.png)
+
 **完成的标志**：选测试部并关闭「含下级部门」时只列测试部的合同；同一用户用 `scope: 'mineAndBelow'` 得到的合同，与角色选「本部门及以下」时一致；没有任职的用户调用列表时得到空列表。
 
 ### 按部门查询人员与上级
@@ -368,7 +370,7 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 | `DepartmentName` | `id`、`mode?: 'name' \| 'path'` | 按 id 显示部门名称或路径；已删除的部门带「已删除」；同一渲染周期的请求会合并 |
 | `useMyDepartments()` | 返回 `{ data, loading }` | 当前用户的部门，主部门在前 |
 
-![原型示意：「选择人员」弹窗，DepartmentPeoplePicker 提供同样的全部人员、未分配人员和部门树浏览](/assets/manual/foundation/departments/10-choose-people.png)
+![「选择人员」弹窗：DepartmentPeoplePicker 提供同样的 Everyone、Unassigned 和部门树浏览，已在目标部门的人显示为灰色](/assets/manual/foundation/departments/10-choose-people.png)
 
 **嵌入页面**：`DepartmentMembersPage`、`DepartmentPositionsPage` 不需要参数，组件内部检查 `department.read` / `manage`，无权时显示无权状态。
 
@@ -466,7 +468,7 @@ x-api-key: <受限 API Key>
 
 `issues` 每项为 `{ sheet, row, column, value, code, params }`，`code` 包括 `REQUIRED`、`USER_NOT_FOUND`、`USER_NOT_ELIGIBLE`、`PATH_INVALID`、`PATH_DUPLICATED`、`PARENT_NOT_FOUND`、`DEPARTMENT_NOT_FOUND`、`DUPLICATE_ROW`、`KIND_INVALID`、`MULTIPLE_PRIMARY`、`POSITION_NAME_INVALID`、`POSITION_DISABLED`、`HEAD_INVALID`、`DATE_INVALID`、`PARENT_ROW_INVALID`、`REPORTING_CYCLE`。界面上的错误表与这些字段一一对应：
 
-![原型示意：导入面板中的错误表：工作表、行、列、内容、问题各列对应校验接口返回的 issues 字段](/assets/manual/foundation/departments-pro/03-import-errors.png)
+![导入面板中的错误表：Sheet、Row、Column、Content、Problem 各列对应校验接口返回的 issues 字段](/assets/manual/foundation/departments-pro/03-import-errors.png)
 
 **完成的标志**：有问题时校验接口返回 `valid: false` 和问题列表，数据不变；修正后执行导入，部门树出现新部门，`summary` 与校验时一致。
 

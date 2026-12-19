@@ -21,12 +21,12 @@ minimumEdition: enterprise
 
 **组织架构** 标签页把整个部门树自上而下画成一张图，适合向新同事介绍组织、检查哪些部门还缺负责人，或导出图片放进汇报材料。
 
-![原型示意：组织架构图自上而下展示各部门：顶部是组织节点，每张部门卡片显示负责人和人数](/assets/manual/foundation/departments-pro/08-org-chart.png)
+![组织架构图自上而下展示各部门：顶部是 Northstar Industries 组织节点和在任人数，每张部门卡片显示负责人和人数，没有负责人的卡片用红字显示 No head](/assets/manual/foundation/departments-pro/08-org-chart.png)
 
 ### 读懂组织架构图
 
 - **组织节点**：图的顶部，显示应用名称和在任人数。在任人数是至少加入了一个部门的用户数，每人只算一次，不含未分配的人，所以可能小于部门与成员页「全部人员」后面的数字。
-- **部门卡片**：显示部门名称、负责人和人数，人数包括下级部门，每人只算一次。部门还没有负责人时，卡片上用红字显示 **负责人缺位**。点卡片下方的按钮可以折叠或展开它的下级部门。
+- **部门卡片**：显示部门名称、负责人和人数，人数包括下级部门，每人只算一次。部门还没有负责人时，卡片上用红字显示 **负责人缺位（No head）**。点卡片下方的按钮可以折叠或展开它的下级部门。
 - **缩放与全屏**：用工具条放大、缩小，点 **适应** 让整张图放进画布，或点 **全屏** 查看，按 Esc 退出全屏。
 
 部门删除后，它也会从组织架构图和汇报关系图中消失。
@@ -37,19 +37,19 @@ minimumEdition: enterprise
 
 点一张部门卡片，右侧打开部门详情，显示上级部门、负责人、人数（本部门和含下级部门分开显示）以及成员列表，成员列表可以切换是否包括下级部门。
 
-![原型示意：搜索「Sales」匹配到两个销售部门并高亮，点其中一个后右侧打开部门详情](/assets/manual/foundation/departments-pro/09-org-chart-search.png)
+![搜索「Sales」匹配到 2 个部门，点 Sales – EMEA 后右侧打开部门详情，显示上级部门、负责人、人数和成员列表](/assets/manual/foundation/departments-pro/09-org-chart-search.png)
 
 ### 聚焦某个部门
 
 只关心某个部门时，在它的部门详情右上点 **以此为中心查看（Focus here）**。图里只保留它的上一级部门（不含同级的其他部门）、它本身和它的全部下级部门，图上方显示从顶部到它的路径。点路径中的上级部门可以改为以那个部门为中心；点 **全部** 或 **×** 回到完整的图。
 
-![原型示意：以研发中心为中心查看：图中只留上一级的组织节点、研发中心和它的三个下级部门，上方显示路径和关闭按钮](/assets/manual/foundation/departments-pro/10-org-chart-focus.png)
+![以 R&D Center 为中心查看：图中只留顶部的组织节点、R&D Center 和它的下级部门，上方显示路径 All / R&D Center 和 × 按钮](/assets/manual/foundation/departments-pro/10-org-chart-focus.png)
 
 ### 导出图片
 
 点 **导出图片（Export image）**，选择 PNG 或 SVG，预览后下载。导出的是当前看到的范围：完整的图，或聚焦后的那一支。导出的图片始终是浅色背景，不含界面上的按钮。
 
-![原型示意：导出组织架构图前的预览面板](/assets/manual/foundation/departments-pro/11-org-chart-export.png)
+![导出图片面板：选择 PNG 或 SVG，下方预览浅色背景的组织架构图，确认后下载](/assets/manual/foundation/departments-pro/11-org-chart-export.png)
 
 ## 维护汇报线
 
@@ -77,7 +77,7 @@ minimumEdition: enterprise
    - 点 **直属上级（Direct superior）** 选择一位或多位。不选时显示 **不指定，按部门上级汇报**。不能选他自己；已停用的用户也可以选，会标 **已停用**。
 3. 点 **保存**。部门、职位和直属上级一起保存。
 
-![原型示意：编辑一位质检员：汇报线区显示部门上级为工厂负责人（按主部门自动得出），直属上级为总部的质量经理](/assets/manual/foundation/departments-pro/06-reporting-line.png)
+![编辑 Member 1019：汇报线区显示部门上级为 Plant Operations 的负责人 Member 1021，注明 From primary department；直属上级为 Member 1020](/assets/manual/foundation/departments-pro/06-reporting-line.png)
 
 保存后，汇报关系图里会出现一条从他指向直属上级的虚线。点汇报线区右上的 **查看汇报关系（View reporting）** 可以直接跳到他的汇报关系图；面板里有未保存的修改时，会先询问保存后查看、不保存直接查看，还是取消。
 
@@ -88,7 +88,7 @@ minimumEdition: enterprise
 - **选择直属上级时**：会形成循环的人显示为灰色，并写出完整的链路，例如「会形成循环汇报：会计 → … → 行政副总」。
 - **保存时**：设置直属上级、设负责人、改主部门、改上级部门、添加成员时勾选负责人、删除部门时调动成员和导入部门与成员，只要会导致循环汇报，都会被拒绝，并提示 **会形成循环汇报：** 以及完整的链路。
 
-![原型示意：为一位部门负责人选择直属上级时，汇报线上以他为上级的人显示为灰色，并注明会形成循环汇报](/assets/manual/foundation/departments-pro/07-cycle-blocked.png)
+![为 Member 1017 选择直属上级时，Member 1023 显示为灰色，并写出会形成的循环链路](/assets/manual/foundation/departments-pro/07-cycle-blocked.png)
 
 遇到提示时，按链路修改其中一个人的直属上级、主部门或负责人即可。
 
@@ -97,10 +97,13 @@ minimumEdition: enterprise
 **汇报关系** 标签页按人查看向上的汇报线，可以用来确认审批会找到谁，或检查直属上级是否设置正确。只能按人查看，不能按部门查看。
 
 1. 打开 **汇报关系** 标签页。还没有选人时，页面说明实线和虚线的含义，并列出 **最近查看（Recently viewed）** 的人，最多 6 人，保存在当前浏览器里；还没有记录时，列出你自己和你的部门负责人。
+
+   ![还没有选人时，汇报关系页说明实线和虚线的含义，下方是 Choose from the org tree 和最近查看的人](/assets/manual/foundation/departments-pro/14-reporting-empty.png)
+
 2. 在搜索框输入姓名或账号，从下拉中选人；或点 **从组织树选择人员（Choose from the org tree）**，在部门树里选。
 3. 图中这个人在最底层，一级一级往上直到顶端。每个人同时沿部门上级（实线）和直属上级（虚线）往上追溯，直属上级自己的上级也一直画到顶；同一级有多位上级时都会画出来。
 
-![原型示意：一位质检员的汇报关系图：本人在最底层，实线经工厂负责人向上，虚线经直属上级向上，工具条显示往上的层数、人数和虚线汇报数](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
+![Member 1019 的汇报关系图：本人在最底层，实线向上到部门负责人 Member 1021，虚线经直属上级向上，工具条显示 2 levels up · 2 people · 1 dashed lines](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
 
 读图时：
 
@@ -120,7 +123,7 @@ minimumEdition: enterprise
 
 在 **部门与成员** 标签页点成员列表上方的 **从 Excel 导入（Import from Excel）**，打开导入面板，再点 **下载模板（Download template）**。模板有 **部门** 和 **成员** 两个工作表，每列第二行是填写说明，数据从第三行开始填。
 
-![原型示意：导入面板：顶部说明导入后立即生效、只新建和补充，下方是下载模板和上传文件两步](/assets/manual/foundation/departments-pro/02-import-panel.png)
+![导入面板：顶部说明导入立即生效、只新建和补充，下方是下载模板和上传文件两步](/assets/manual/foundation/departments-pro/02-import-panel.png)
 
 **部门** 工作表列出要新建的部门，已有的部门不用写：
 
@@ -147,9 +150,12 @@ minimumEdition: enterprise
 1. 把填好的 `.xlsx` 文件拖到导入面板的上传区，或点 **选择文件** 选择。
 2. 系统检查整个文件。只要有一处错误，整个文件都不会导入，已有数据保持不变。
 3. 有错误时，面板按工作表统计错误数，并逐条列出出错的工作表、行、列、内容和原因。点 **下载标好错误的文件（Download file with errors marked）** 可以得到原文件的副本，出错的单元格标红，每行附有问题说明。改好后点 **重新上传（Upload again）**。
+
+   ![检查发现错误时，按工作表统计错误数，逐条列出出错的工作表、行、列、内容和问题，底部可以下载标好错误的文件或重新上传](/assets/manual/foundation/departments-pro/03-import-errors.png)
+
 4. 没有错误时，面板汇总这次导入会带来的变化：新建多少部门、新增哪些职位、多少人加入部门，以及主部门、负责人、职位和开始日期各有多少项变化、多少行没有变化。确认无误后点 **确认导入（Import）**。
 
-![原型示意：检查发现错误时，逐条列出出错的工作表、行、列、内容和原因，底部可以下载标好错误的文件或重新上传](/assets/manual/foundation/departments-pro/03-import-errors.png)
+   ![检查通过后，面板汇总新建部门、新增职位、加入部门的人数，以及主部门、负责人、职位、开始日期的变化和没有变化的行数](/assets/manual/foundation/departments-pro/04-import-summary.png)
 
 导入立即生效，面板提示 **已导入**，部门树出现新部门，成员列表出现文件里的人。
 
@@ -188,14 +194,18 @@ minimumEdition: enterprise
 
 停用期间，部门上级的计算不考虑直属上级。如果这期间有人改了负责人或主部门，某条直属上级可能和部门上级合起来绕成一个圈。重新启用时，这样的直属上级会被暂停：数据保留，但不参与上级计算，也不画进汇报关系图。
 
-被暂停时，**部门与成员** 页顶部会出现提示条，说明有多少条直属上级被暂停；对应的人的编辑面板里，这条直属上级标为 **已暂停：会形成循环汇报**，并显示链路。按是否还需要这条关系选择处理方式：
+被暂停时，**部门与成员** 页的成员列表上方会出现红色提示，说明有多少条直属上级因循环汇报被暂停；对应的人的编辑面板里，这条直属上级标为 **已暂停：会形成循环汇报**，并显示链路。
+
+![被暂停的直属上级在编辑面板里标红，写明 Paused: would create a reporting loop 和完整链路，下方可以直接移除](/assets/manual/foundation/departments-pro/15-paused-superior.png)
+
+按是否还需要这条关系选择处理方式：
 
 - **不再需要**：在他的编辑面板里移除这条直属上级并保存。
 - **还要保留**：先按链路调整相关人员的主部门或负责人并保存，再回到他的编辑面板，保留这条直属上级并点 **保存**。保存时会重新检查，不再成圈就恢复生效；仍会成圈则提示 **会形成循环汇报**。
 
 被暂停的直属上级不会自动恢复，只有这样重新保存才会恢复。
 
-如果部门负责人之间本身就绕成了一个圈，例如两人各以对方负责的部门为主部门，提示条也会列出来，调整其中一人的主部门或负责人即可。
+如果部门负责人之间本身就绕成了一个圈，例如两人各以对方负责的部门为主部门，成员列表上方的提示也会列出来，调整其中一人的主部门或负责人即可。
 
 ## 常见问题
 

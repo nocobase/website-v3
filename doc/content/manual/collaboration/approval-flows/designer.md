@@ -8,7 +8,7 @@ The designer comes with the Pro plugin. With Community alone, clicking an approv
 
 In Pro, the designer is on the Flows tab of **System settings › Approvals**: click an approval to open it, or click **New approval**, enter a name, a link name (the approval's key) and a category, and the designer opens. You can edit in the designer on a computer and view it on a phone.
 
-The designer's tabs are **Basic information**, **Form fields**, **Flow design** and **Notifications**; with View all approvals, an **Approvals** tab also lists every request of this approval. The designer's address includes the version number, such as `/settings/approvals/flows/leave/2/flow`, so you can share a link that opens the same version.
+The designer's tabs are **Basic information**, **Form fields**, **Flow design** and **Notifications**; with View all approvals, an **Items** tab also lists every request of this approval. The designer's address includes the version number, such as `/settings/approvals/flows/leave/2/flow`, so you can share a link that opens the same version.
 
 The designer always edits the version named in its address, and the header switches between versions. A frozen version is read-only; click **Copy as new version** first, see [Versions, publishing and delivery](versions.md#concepts). Changes are saved to the selected version automatically and do not affect new approval requests until that version is enabled.
 

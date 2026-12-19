@@ -4,7 +4,9 @@ minimumEdition: professional
 description: Adjust basic information, approval request fields, nodes, handlers, field permissions and notifications in the approval designer, and learn about the code view and the changes to hand to an Agent.
 ---
 
-The designer is on the Flows tab of **System settings › Approvals**: click an approval to open it, or click **New approval**, enter a name, a link name (the approval's key) and a category, and the designer opens. You can edit in the designer on a computer and view it on a phone.
+The designer comes with the Pro plugin. With Community alone, clicking an approval on the Flows tab of **System settings › Approvals** opens a read-only version page: you can view the basic information, form fields, flow, notifications and this approval's requests; with publish permission you can enable another version, delete a version that was never used and is not current from the version history, or delete an approval that has no requests. Community approval definitions are changed in the application repository; see [Create and adjust flows with an Agent](design-with-agent.md).
+
+In Pro, the designer is on the Flows tab of **System settings › Approvals**: click an approval to open it, or click **New approval**, enter a name, a link name (the approval's key) and a category, and the designer opens. You can edit in the designer on a computer and view it on a phone.
 
 The designer's tabs are **Basic information**, **Form fields**, **Flow design** and **Notifications**; with View all approvals, an **Approvals** tab also lists every request of this approval. The designer's address includes the version number, such as `/settings/approvals/flows/leave/2/flow`, so you can share a link that opens the same version.
 
@@ -50,7 +52,9 @@ Approval and handling nodes are handled by a role or by named people:
 - **By role**: when a request reaches the node, whoever holds the role at that moment handles it. A role with no members is marked, and the "no handler found" rule applies when the request arrives.
 - **Named people**: choose people in the node settings, and reorder them for sequential approval. Named people are saved in this environment's people configuration and are not exported with the approval package, so test and production environments each choose their own.
 
-The applicant's direct manager needs an organization structure to provide manager relationships. When the application has none, the designer does not offer this option, and an approval package that assigns the manager reports `MANAGER_UNAVAILABLE` in checks; use a role (such as Department manager) instead, or have a developer add an organization structure to the application.
+Pro can also pick handlers from a user field in the form, for example an approver the applicant chooses in the form.
+
+The designer has no option for the applicant's direct manager. An approval package that assigns the manager (`manager`) fails the check with `FEATURE_UNAVAILABLE` on that handler's `type`; use a role (such as Department manager) or named people instead.
 
 Changing the handling method or role needs design permission; changing named people needs configure permission. The **Node list** view shows each node's handling method and handlers, and can filter the nodes that still lack people so you can fill them one by one.
 

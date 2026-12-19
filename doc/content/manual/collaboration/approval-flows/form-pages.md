@@ -4,9 +4,25 @@ minimumEdition: professional
 description: Write a form page for an approval step with steps/*.tsx — when you need one, the @nocobase/approval-ui components, common patterns, what a page can import, compiling and previewing, limits and a complete expense claim example.
 ---
 
-Each step's form is generated from the field permissions by default, with no code. When the generated form is not enough, write a form page for the step: a React component that only decides how the fields are laid out and shown. The approval plugin still handles the form state, the action buttons, comments and submission, and the field permissions still decide what can be seen and written.
+Each step's form is generated from the field permissions by default, with no code. Custom form pages come with Pro: when the generated form is not enough, write a form page for the step: a React component that only decides how the fields are laid out and shown. The approval plugin still handles the form state, the action buttons, comments and submission, and the field permissions still decide what can be seen and written.
 
 An Agent can write the page for you (click **Customize the interface with the Agent** in the designer, or ask a Coding Agent in the application repository; see [Create and adjust flows with an Agent](design-with-agent.md)), or a developer can write it directly in the approval's directory in the application repository. Writing and saving page code needs the Write interface code permission (`code` on `approvalFlows.flows`). Code in the designer can be read but not edited there.
+
+## Setup
+
+The running application compiles form pages, so load the Vite plugin from the Pro plugin in the application's `vite.config.ts`. It makes form pages and the host page share one copy of `@nocobase/approval-ui`:
+
+```ts
+import approvalsVite from '@nocobase/app-plugin-approvals-pro/vite';
+
+// add it to the plugins array of defineConfig
+plugins: [
+  // ...the application's existing plugins
+  approvalsVite(),
+],
+```
+
+Without it, the startup log shows a warning and every step uses the default form.
 
 ## When you need one
 
@@ -409,7 +425,7 @@ Compiling looks for the application's component first, then the one in the appro
 
 - **Compiling**: the server compiles all pages of a version, one entry per `steps/<key>.tsx`, separately from the application's build. Styles apply only inside the page and do not affect the rest of the application; content the page renders into overlays (such as a Popover or Dialog attached to `body`) is outside the page container, so use classes the application already has there.
 - **Preview**: open the step's interface in the designer: the start and resubmit forms on the **Form fields** tab, other steps on the **Interface** tab of the node settings under **Flow design**. Switch between desktop and phone widths and fill in sample data; the preview uses the saved version's build and the current field permissions.
-- **Checks**: a page that does not compile reports `UI_COMPILE` and an unlisted package `UI_IMPORT`, both with file and line. Check with `pnpm nocobase approval-flows check approvals/<key>` in the application repository, or `approvals check <key> <version>` on a running application; a version with these errors cannot be enabled.
+- **Checks**: a page that does not compile reports `UI_COMPILE` and an unlisted package `UI_IMPORT`, both with file and line. Check with `pnpm nocobase approvals check approvals/<key>` in the application repository, or `approvals check <key> <version>` on a running application; a version with these errors cannot be enabled.
 - **Runtime errors**: when a page fails to load or render, the generated form is used with a notice, and the approval continues with its buttons and comment box intact. So check in the preview that the custom layout actually appears.
 - **Versions**: pages go with versions. A request always uses the pages of the version locked when it started; enabling a new version affects only requests started afterwards.
 - **Application upgrades**: after the application is rebuilt, startup checks the enabled versions again. A version whose page needs a component that is gone and still does not compile is marked as having a broken interface, falls back to the generated form, and approval management tells administrators.

@@ -3,50 +3,61 @@ title: Quick start
 description: Register the Approvals plugin, generate a leave approval from one sentence with an Agent, activate it and take one approval request through to approval.
 ---
 
-This walkthrough registers the plugin, has an Agent generate a leave approval, activates it, and then has an employee start a request that a department manager approves. You need a NocoBase 3 application on the Professional or Enterprise edition and its source directory. The account working in approval management needs the View, Create, Design and Publish approval permissions; administrator accounts have them by default.
+This walkthrough registers the plugin, has an Agent generate a leave approval, activates it, and then has an employee start a request that a department manager approves. You need a NocoBase 3 application and its source directory; the Community, Professional and Enterprise editions all work. The account working in approval management needs the View and Publish approval permissions; administrator accounts have them by default.
 
 ## Register the plugin
 
 From the application root, run:
 
 ```bash
-pnpm nocobase plugin register approval-flows
+pnpm nocobase plugin register approvals
 ```
 
-Then check all three registrations. Missing any one of them leaves the setup incomplete:
+Professional and Enterprise applications preinstall both approval packages. To use Pro features such as the designer and the online Agent, also register the Pro plugin:
+
+```bash
+pnpm nocobase plugin register approvals-pro
+```
+
+Then check the three registrations. Missing any one leaves the setup incomplete:
 
 | Where | What you should see | If it is missing |
 | --- | --- | --- |
-| `package.json` | `@nocobase/app-plugin-approval-flows` in `dependencies` | Deployments do not install the plugin |
-| `server/plugins.ts`, `client/plugins.ts` | The Approvals plugin registered in both | No Todo center, approval management or approval APIs |
-| `cli/plugins.ts` | A default export from `@nocobase/app-plugin-approval-flows/cli` | No `approval-flows` commands; a build can succeed without the approval definitions |
+| `package.json` | `@nocobase/app-plugin-approvals` in `dependencies` (and `@nocobase/app-plugin-approvals-pro` for Pro) | The plugin is not installed on deployment |
+| `server/plugins.ts`, `client/plugins.ts` | The Approvals plugin registered in both; for Pro, the Pro plugin registered in both | No Todo center, approval management or approval APIs; Pro features work on one side only |
+| `cli/plugins.ts` | A default export of `@nocobase/app-plugin-approvals/cli` (and `@nocobase/app-plugin-approvals-pro/cli` for Pro) | No `approvals` commands; a build can succeed but leaves the approval definitions out. Without the Pro entry, offline checks do not recognize Pro settings |
 
-Also register the approvals configuration section in `server/config/index.ts`, so `pnpm nocobase config check` can check the `approvals` section of `config.yml`. See [Reference](reference.md#configuration-and-environment-variables).
+We recommend also registering the approvals configuration section in `server/config/index.ts`, so `pnpm nocobase config check` validates the `approvals` section of `config.yml`. See [Reference](reference.md#configuration-and-environment-variables).
 
 Restart the application. A **Todo center** button in the top right of the header and **Approvals** in System settings show that the plugin is registered.
 
 ## Generate a leave approval with an Agent
 
-Both the online Agent and a local Coding Agent can do this step; see [Create and adjust flows with an Agent](design-with-agent.md#two-ways-to-work) for the differences. With the online Agent, open **System settings › Approvals** and click **✦ Describe it to the Agent** on the Flows tab. With a local Coding Agent, ask it in the application repository.
+In the application repository, tell a local coding agent such as Claude Code or Codex. This works with Community and Pro:
 
 ```prompt
-Create a leave approval. Employees fill in the leave type, start date, end date, number of days and a reason, and can attach supporting documents. Their department manager approves it, and HR gets a copy once it is approved.
+Create a leave approval: employees fill in the leave type, start date, end date, number of days and reason, and can upload supporting documents. The department manager approves first, then HR gets a copy.
 ```
 
-If the application has no matching department manager or HR role, the Agent first asks who should handle those steps. When it finishes, the Agent replies with:
+If the application has no matching "department manager" or "HR" role, the Agent asks who should handle those steps before it continues. The Agent writes the approval directory under `approvals/leave/`, runs the checks and tests, and replies with:
 
-- The new approval's name, key and candidate version (V1 for a new approval), with a link to the designer.
-- The check results, the simulated paths and the test results.
-- What it filled in from common practice, such as field help texts and the request title, for you to adjust.
-- What is left for you, such as assigning people to a step or reviewing and enabling the version.
+- the new approval's name and key;
+- the check and test results;
+- what it filled in by common practice, such as field descriptions and the approval request title, for you to adjust;
+- anything left for you, such as assigning people to a step.
+
+Restart the application (during development, restart `pnpm dev`) and it imports the approval.
+
+With Pro you can also use the in-app online Agent: open **System settings › Approvals**, click **✦ Describe it to the Agent** on the Flows tab and give the same request. The online Agent creates a candidate version in the application directly, without a restart. See [the two ways to use an Agent](design-with-agent.md#two-ways-to-work).
 
 ## Activate and open submissions
 
-1. Open the designer link from the Agent and review the fields, the flow and the handlers. If the header says there are problems to resolve, open them and fix each one.
-2. Click **Enable** in the header. The confirmation dialog lists this version's change summary, the data it accesses and its latest test results.
-3. Keep **Also enable this approval flow** checked and confirm.
+Once the new approval is imported, V1 is the current version, but the approval is disabled and nobody else can see it yet:
 
-V1 is now the current version and the approval accepts submissions. If you enable the version without that option, the approval stays disabled and nobody else can see it.
+1. Open the Flows tab of **System settings › Approvals**, find the leave approval and open it to review the fields, the flow and the handlers.
+2. Turn on the switch in the leave approval's row.
+
+With Pro in an environment that allows online editing (the default during development), an import or the online Agent produces a candidate version waiting to be enabled instead. Open the designer; if the header says there are problems to resolve, open them and fix each one. Then click **Enable** in the header, review the change summary, the data it accesses and the latest test results in the confirmation dialog, keep **Also enable this approval flow** checked and confirm. If you enable the version without that option, the approval stays disabled.
 
 ## Start a request and approve it
 

@@ -23,7 +23,7 @@ Open it under Started by me in the Todo center. Its status is Returned; change i
 
 ### The Remind button is unavailable
 
-A request can be reminded once an hour, and a finished request cannot be reminded.
+Reminders are a Pro feature; with Community alone there is no Remind button. In Pro, a request can be reminded once an hour, and a finished request cannot be reminded.
 
 ### Why did someone else handle a request I had not looked at yet?
 
@@ -37,11 +37,11 @@ Under **System settings › Roles & permissions**, on the System settings tab, c
 
 ### The applicant's direct manager cannot be chosen as a handler
 
-Manager relationships come from an organization structure. When the application has none, the designer does not offer this option, and an approval package that assigns the applicant's manager reports `MANAGER_UNAVAILABLE` in checks. Use a role (such as Department manager) instead, or have a developer add an organization structure to the application.
+Approvals does not offer choosing the manager. An approval package that assigns the manager (`manager`) fails the check with `FEATURE_UNAVAILABLE` on the handler's `type`. Use a role (such as Department manager) or named people instead; with Pro, the applicant can also choose the approver in a user field of the form.
 
 ### A business collection is missing when importing fields
 
-A developer must first register the collection on the application's server, and the person importing needs read data permission on it (a record scope is fine). The approval plugin's own collections and system collections such as users and files cannot be imported. See [Approval request fields](designer.md#approval-request-fields).
+Importing fields from a business collection is part of the Pro designer. A developer must first register the collection on the application's server, and the person importing needs read data permission on it (a record scope is fine). The approval plugin's own collections and system collections such as users and files cannot be imported. See [Approval request fields](designer.md#approval-request-fields).
 
 ### How do I check what data hooks access before enabling?
 
@@ -49,11 +49,11 @@ Review the connections, collections and operations added and removed in the enab
 
 ### A handover has thousands of tasks
 
-There is no need to split it by approval first. Each confirmation moves the oldest 200, the dialog previews the rest, and you confirm again until nothing is left. See [Hand over a person's tasks](manage.md#hand-over-a-persons-tasks).
+There is no need to split it by approval first. Each confirmation moves the oldest 200, the dialog previews the rest, and you confirm again until nothing is left. See [Hand over a person's tasks](manage.md#hand-over-a-persons-tasks-pro).
 
 ### After a handover, the previous person still has their copies
 
-That is by design: a handover moves only open tasks and signer tasks, and copies do not move. The preview says so too.
+A handover moves only open tasks and signer tasks, and copies do not move. The preview says so too.
 
 ### What happens to requests in progress when an approval is disabled?
 
@@ -61,9 +61,17 @@ Disabling only closes new submissions. Requests in progress continue on their ve
 
 ### Where can I see approval audit records?
 
-Auditing is off by default. After you configure a destination under `audit.transports` in `config.yml` and restart the application, the Professional edition writes JSON Lines files to the configured directory; with the Enterprise edition's Audit logs plugin and a database destination, the records appear under **System settings › Audit logs**. See [Auditing](manage.md#auditing).
+Auditing is off by default. After you configure a destination under `audit.transports` in `config.yml` and restart the application, the Community and Professional editions write JSON Lines files to the configured directory; with the Enterprise edition's Audit logs plugin and a database destination, the records appear under **System settings › Audit logs**. See [Auditing](manage.md#auditing).
 
 ## Configuration and deployment
+
+### Community has no New approval button
+
+Community does not create or change approvals in the interface. Write the approval in `approvals/<key>/` in the application repository (a local coding agent can do it), and once the checks and tests pass, restart or deploy the application to import it at startup. The designer and the online Agent come with Pro. See [Create and adjust flows with an Agent](design-with-agent.md).
+
+### The check reports `FEATURE_UNAVAILABLE`
+
+The approval package uses a file, field or option the registered plugins do not provide, such as `env.prod.json`, `notifications.json`, `steps/`, voting or transfer settings in Community. Check the spelling at the reported file, line, column and JSON Pointer. If you need the feature, register the Pro plugin; otherwise remove the setting together with its key, even if its value is `false`. In Community, an approval package with such errors is not imported.
 
 ### `config check` says `approvals` is not a known section, and `config set approvals.…` reports `UNKNOWN_KEY`
 

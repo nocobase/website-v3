@@ -17,7 +17,7 @@ import { getSite } from './src/lib/site.mjs';
 // DOCS_SITE_ORIGIN sets the site origin (docs.config.ts), DOCS_OUT_DIR the output directory (default doc/dist).
 const site = getSite();
 const { config } = site;
-// The Approvals guides moved from Develop (core/using-plugins/collaboration/approval-flows/) to the User Guide; the retired Approvals and Task Center guides point to the overview.
+// The Approvals guides moved from Develop (core/using-plugins/collaboration/approval-flows/, also linked as .../approvals/ from the plugin READMEs) to the User Guide; the retired Approvals and Task Center guides point to the overview.
 const APPROVAL_PAGES = ['', 'quickstart/', 'design-with-agent/', 'designer/', 'versions/', 'participate/', 'manage/', 'operations/', 'actions-and-extensions/', 'form-pages/', 'reference/', 'faq/'];
 const approvalRedirects = Object.fromEntries(
   ['', '/zh-CN', '/ja-JP'].flatMap(lang => {
@@ -27,6 +27,7 @@ const approvalRedirects = Object.fromEntries(
       [`${from}/approval/`, to],
       [`${from}/task-center/`, to],
       ...APPROVAL_PAGES.map(page => [`${from}/approval-flows/${page}`, `${to}${page}`]),
+      ...APPROVAL_PAGES.map(page => [`${from}/approvals/${page}`, `${to}${page}`]),
     ];
   }),
 );

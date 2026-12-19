@@ -3,7 +3,7 @@ title: Create and adjust flows with an Agent
 description: Generate and change approvals from a business request with a local Coding Agent or the in-app online Agent, and learn the online Agent's limits, common prompts and how to review the result.
 ---
 
-The Approvals plugin ships an approval Skill. An Agent follows it to create an approval or change an existing one from the business request you describe, and leaves the result as a candidate version for you to review. An Agent never enables a version and never acts on approval requests for anyone.
+The Approvals plugins ship approval Skills: one with the Community plugin and a Pro supplement with the Pro plugin. An Agent follows them to create an approval or change an existing one from the business request you describe, and leaves the result as a definition for you to review. An Agent never enables a version and never acts on approval requests for anyone.
 
 ## Why use an Agent
 
@@ -13,7 +13,7 @@ The Agent writes everything a candidate version needs in one pass: the approval 
 
 ### Automatic checks and simulations
 
-Once the files are written, the Agent runs the check and fixes what it reports until no errors remain. It then simulates submissions with a few typical inputs to confirm that each branch, its handlers and the events it triggers match the request. A simulation only computes the path and creates no approval request.
+Once the files are written, the Agent runs the check and fixes what it reports until no errors remain. With Pro it also simulates submissions with a few typical inputs to confirm that each branch, its handlers and the events it triggers match the request; a simulation only computes the path and creates no approval request.
 
 ### Your own words become passing test cases
 
@@ -21,15 +21,15 @@ The Agent turns each rule in your request into a test case titled after the rule
 
 ### A diff and a report on delivery
 
-The Agent's reply includes the differences between the candidate and the current version, covering fields, nodes, people, field permissions, notifications, events and data access, together with the check, simulation and test results. When the diff adds data access, the Agent asks you to review it closely.
+The Agent's reply includes the differences its change makes, covering fields, nodes, people, field permissions, notifications, events and data access, together with the check and test results. For a local coding agent the change is the file diff in the repository; with Pro, `approvals diff` also compares with a version in the application. When the diff adds data access, the Agent asks you to review it closely.
 
 ### Changes the designer cannot make
 
-The designer can only display the following; hand them to an Agent:
+Community has no designer: approval definitions are written in the repository, and a local coding agent is the easiest way to do it. In the Pro designer, the following can also only be displayed; hand them to an Agent:
 
 - Complex conditions: branch expressions that combine several fields or use the outcome of an earlier node.
 - Writes to other collections: reading or writing business collections when an approval starts, after a node is handled or when it ends, such as reserving budget once it is approved.
-- [Custom form pages](form-pages.md): a dedicated layout for a step, such as grouped fields or a live hint.
+- [Custom form pages](form-pages.md) (Pro): a dedicated layout for a step, such as grouped fields or a live hint.
 
 ## Two ways to work
 
@@ -38,15 +38,15 @@ The designer can only display the following; hand them to an Agent:
 | Where you use it | Claude Code, Codex or a similar coding tool in the application repository | The Agent panel in the header, or the ✦ buttons on the approval pages |
 | What it changes | The `approvals/<key>/` directory in the repository | A candidate version in the current environment's database |
 | How it is delivered | With a Git commit and pull request, then imported into each environment after a build and deployment | Reviewed and enabled in the same environment |
-| Edition | Professional and higher | Professional edition only |
+| Edition | Community and Pro | Pro only |
 
 ### Local Coding Agent: delivered with Git
 
-Registering the Approvals plugin syncs the approval Skill into the repository's `.agents/skills/`; run `pnpm nocobase skills sync` to update it later. The Agent edits `approvals/<key>/` in the repository, checks, tests and simulates it with the local `pnpm nocobase approval-flows` commands, and submits it in a pull request with the rest of the code. These commands read and write only local files and the development database, never another environment. After merging, building and deploying, each environment imports the approvals as described in [Versions, publishing and delivery](versions.md#delivering-with-git).
+Run `pnpm nocobase skills sync` to copy the approval Skills of the registered plugins into the repository's `.agents/skills/`, and run it again after the plugins are updated. The Agent edits `approvals/<key>/` in the repository, checks and tests it with the local `pnpm nocobase approvals` commands (Pro adds simulation and comparison), and submits it in a pull request with the rest of the code. These commands read and write only local files and the development database, never another environment. After merging, building and deploying, each environment imports the approvals as described in [Versions, publishing and delivery](versions.md#delivering-with-git).
 
-### In-app online Agent: Professional edition only
+### In-app online Agent: Pro only
 
-The online Agent comes from the [Agents](../../../core/using-plugins/agents-and-knowledge/agents.md) plugin, which installs the approval Skill into the Skill library when the application is ready. There are three entry points:
+The online Agent comes from the [Agents](../../agent/online-agent.md) plugin. With the Pro plugin registered, both approval Skills, Community and Pro, are installed into the Skill library when the application is ready; Community alone gives the online Agent no approval abilities. There are three entry points:
 
 - **✦ Describe it to the Agent** on the Flows tab of **System settings › Approvals**, to create an approval.
 - **✦ Agent** in the designer header, which brings along the current approval, version, tab and selected node, to change this approval.
@@ -63,7 +63,7 @@ The online Agent calls the application's command-line interface as you, and its 
 | Versions in use | It cannot change the current version of an enabled approval directly. Any Agent entry in the designer first asks you to choose: copy it as a new version, switch to another version, or disable the approval first; after you choose to copy, the Agent continues on the new version. Started elsewhere, the Agent asks you and copies nothing until you answer. Switching versions does not interrupt approvals in progress; while the approval is disabled, no new requests can be started. |
 | Frozen versions | A version freezes once a real approval request has been submitted on it; only a copy can be changed. |
 | Import-only mode | When the environment does not allow online changes to definitions (`approvals.editable: false`), the Agent can only copy a version and adjust the people on the copy. Definition changes go to the application developer for delivery with Git. |
-| Permissions | The Agent's permissions are the intersection of the permissions of the person who starts the conversation and the approval actions granted to that Agent. A new Agent may by default view, create, design, write code and configure a candidate version's people; enabling, deleting and managing approval requests stay with people. With `approvals.agent: false` the Agent can only view. |
+| Permissions | The Agent's permissions are the intersection of the permissions of the person who starts the conversation and the approval actions granted to that Agent. A new Agent may by default view, create, design, write code and configure a candidate version's people; enabling, deleting and managing approval requests stay with people. With `approvals.agent: false` the Agent cannot write. |
 
 Grant the approval permissions the Agent needs to the role of the person starting the conversation under **System settings › Roles & permissions › Business actions › Approvals**: view, create and design; writing hooks and custom pages also needs the code permission, and adjusting people needs the configure permission.
 
@@ -77,13 +77,13 @@ Create a purchase approval. The applicant enters the item, department, amount, c
 
 ### Add an amount branch
 
-With the approval open in the designer, ask in ✦ Agent:
+Tell a local coding agent, or open the approval in the Pro designer and ask in ✦ Agent:
 
 ```prompt
 For purchases over 50,000, add a CFO approval after the department manager. Leave purchases of 50,000 or less as they are.
 ```
 
-The Agent uses simulations and tests to confirm the route just below, at and above 50,000.
+The Agent uses tests (and simulations with Pro) to confirm the route just below, at and above 50,000.
 
 ### Adjust field permissions
 
@@ -103,7 +103,15 @@ The Agent first looks up which business collections and fields it can write. If 
 
 ## Review the Agent's work
 
+A local coding agent delivers changes in the repository:
+
+1. **Check the diff**: review the changes to `approvals/<key>/` in the pull request, paying particular attention to added data access and hook code.
+2. **Run the checks and tests**: in the application repository, `pnpm nocobase approvals check approvals/<key>` and `pnpm nocobase approvals test approvals/<key>` should both pass.
+3. **Activate it after release**: once merged and deployed, the approval is imported as described in [Delivering with Git](versions.md#delivering-with-git), and someone with publish permission confirms the version and opens submissions.
+
+The online Agent (Pro) delivers a candidate version in the current environment:
+
 1. **Check the candidate version**: open the designer link from the Agent, confirm the version number matches its reply, and review the fields, flow, handlers and field permissions. Steps that still lack people are marked and must be filled before enabling.
 2. **Check the test report**: under **More actions › Test results** in the designer, review this version's latest test results, and click **Run tests** again after any change.
 3. **Check the diff**: compare the changes with the diff in the Agent's reply, paying particular attention to added data access and hook code.
-4. **Activate it yourself**: someone with publish permission clicks **Enable**, reviews the change summary in the confirmation dialog and enables the version. See [Versions, publishing and delivery](versions.md#concepts).
+4. **Activate it yourself**: someone with publish permission clicks **Enable**, reviews the change summary in the confirmation dialog and enables the version. See [Versions, publishing and delivery](versions.md#activating-a-version-and-opening-submissions).

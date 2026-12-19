@@ -9,7 +9,7 @@ For releasing versions, Git delivery and people across environments, see [Versio
 
 First run through it in an isolated environment with the same template, database, account permissions and notification channels as production:
 
-1. **Registration**: confirm the approval plugin is registered on the server, the client and the command line; see [Register the plugin](quickstart.md#register-the-plugin).
+1. **Registration**: confirm the approval plugin (and the Pro plugin for Pro) is registered on the server, the client and the command line; see [Register the plugin](quickstart.md#register-the-plugin).
 2. **People**: test with the approval's test people or synthetic accounts, never real people. Check named people environment by environment; see [Environments and people](versions.md#environments-and-people).
 3. **Entries and data scope**: sign in as an applicant, a handler, a copy recipient and a read-only observer, refresh, and check the entries, requests and fields each one sees.
 4. **Enabling**: in approval management, check the version, people and field permissions, have a person with publish permission enable it, and take a new request through every branch.
@@ -24,18 +24,18 @@ Before switching the deployment directory or migrating the database, pause write
 - **Single machine**: with the default local disk, keep the original application's `storage` directory, or point `APP_STORAGE_DIR` at the restored directory.
 - **Several instances**: use one shared object storage and check each instance's disk name, bucket, prefix and read and write permissions.
 - **Request attachments**: restore the objects on each disk by the `disk` and `key` in the file records. A request snapshot and a business record may share one file object, so restoring only the approval collections misses files.
-- **The approval Skill**: with the [Agents](../../../core/using-plugins/agents-and-knowledge/agents.md) plugin, the Skill library's versions and file lists are in the database, and the files are on the disk named by `agents.skills.disk` (the default disk when unset), or under `agents/skills/blobs/` in the application storage without Drive. Skill source files in the deployment package do not replace the files of versions already in the library.
+- **The approval Skills** (Pro): with the [Agents](../../agent/online-agent.md) plugin, the Skill library's versions and file lists are in the database, and the files are on the disk named by `agents.skills.disk` (the default disk when unset), or under `agents/skills/blobs/` in the application storage without Drive. Skill source files in the deployment package do not replace the files of versions already in the library.
 
 After migrating, finish the database migration in an isolated environment first, then start two instances at once and check that:
 
-- the Skill library has exactly one `nocobase-app-plugin-approval-flows`, both instances open the same version, and the version number stays the same after a restart;
+- with Pro, the Skill library has exactly one `nocobase-app-plugin-approvals` and one `nocobase-app-plugin-approvals-pro`, both instances open the same version, and the version number stays the same after a restart;
 - a test attachment uploaded on one instance opens on the other, with its request and linked business record, and old and new attachments download with the same content.
 
 After restoring only the database, the service may still pass health checks. On `SKILL_INSTALL_FAILED` or an approval Skill installation warning, use the file key and error in the log to tell a missing object, denied access and unavailable storage apart. Stop switching traffic, restore the same application's storage or fix the configuration and permissions, restart and check again as above. Do not delete the Skill, rebuild versions or clear file records to make the warning go away.
 
-## Writes to other databases
+## Writes to other databases (Pro)
 
-Hooks can write to other databases (external data sources), for example when an approval ends. These writes run after the approval's transaction commits, and need the prerequisites below; without them, do not turn this on.
+Hooks can write to other databases (external data sources), for example when an approval ends. This is a Pro feature; Community hooks write only to the application's main database. These writes run after the approval's transaction commits, and need the prerequisites below; without them, do not turn this on.
 
 ### Prerequisites
 

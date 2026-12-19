@@ -229,17 +229,15 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 | `URGE_TOO_FREQUENT` | 一小时内已经催办过（专业版） |
 | `DOCUMENT_CHANGED` | 审批单已被别人处理或修改，刷新后再操作 |
 | `NO_ASSIGNEE` | 某一步找不到处理人，且审批设置为 `onEmpty: "fail"`（社区版只有这一种），本次操作回滚；给这个环节补人后重试 |
-| `VERSION_FROZEN` | 版本已有正式审批单，不能再改定义或人员；交付新版本，或（专业版）复制后修改 |
 | `FEATURE_UNAVAILABLE` | 用到了当前注册的插件没有提供的文件、字段或选项；按报出的文件、行列和 JSON 指针检查拼写，或注册专业版插件 |
 | `HOOK_REJECTED` | 拦截型钩子拒绝了这次操作，按返回的字段提示修改 |
 | `HOOK_FAILED` | 钩子编译或执行失败，查看诊断和日志 |
 | `DRAFT_CHANGED` | 版本的 revision 已过期，重新读取并合并后再保存 |
 | `VERSION_ACTIVE` | 已启用审批的当前版本不能由 Agent 直接修改：复制为新版本、切换版本或停用审批 |
-| `VERSION_FROZEN` | 版本已冻结，复制后修改副本 |
+| `VERSION_FROZEN` | 版本已冻结，不能再改定义或人员；交付新版本，或（专业版）复制后修改副本 |
 | `DRAFT_NOT_EDITABLE` | 环境禁止在线修改定义，改动需随 Git 交付 |
 | `ENV_MISSING` | 某个环节缺少指定人员，补齐后才能启用 |
 | `ENV_UNUSED` | 人员文件里有流程不再引用的人员或范围，按指出的文件和字段删掉 |
-| `MANAGER_UNAVAILABLE` | 处理人设为申请人的直属上级，但应用没有组织架构；改用角色，或先接入组织架构 |
 | `DRAFT_HAS_ERRORS` | 版本有检查错误，不能模拟或启用 |
 | `CODE_NOT_ALLOWED` | 没有编写代码的权限却修改了页面或钩子 |
 | `AGENT_NOT_ALLOWED` | 这个操作只能由人做，或应用关闭了 Agent 写入 |

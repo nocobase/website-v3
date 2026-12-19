@@ -1,6 +1,6 @@
 ---
 title: Start and handle approvals
-description: Start approvals and save drafts in the Todo center, follow up on and handle approval requests, read copies, activity, attachments and notifications, and see what changes after a handover.
+description: Start approvals and save drafts in the Todo center, follow up on and handle approval requests, set up delegation, read copies, activity, attachments and notifications, and see what changes after a handover.
 ---
 
 Everyone who is signed in can open the Todo center without any extra permission: click **Todo center** in the top right of the header, or open `/approvals`. Each person sees only the approval requests they started, handled or were copied on. The number on the button is how many requests are waiting for you.
@@ -15,6 +15,7 @@ The left side groups requests by source, and each source by approval. The number
 | Handled by me | `/approvals/done` | Requests you approved, rejected, returned or completed |
 | Started by me | `/approvals/mine` | Requests and drafts you submitted, with tabs such as In progress and Finished |
 | Copied to me | `/approvals/cc` | Requests copied to you, with Unread and Read tabs |
+| Delegated (Pro) | `/approvals/delegated` | Requests your delegation rules passed to a delegate, which you can view |
 
 Above the list you can filter by approval and search by title or number. Click a row to open the approval details (`/approvals/<number>`). On a phone the list shows cards; scroll down to load more.
 
@@ -35,7 +36,7 @@ When a step's custom form page fails to load, the page uses the generated form w
 Open your request from Started by me:
 
 - **Withdraw**: ends the request; start a new one if needed. The approval's settings decide when you may withdraw: before the first node is handled, before the flow ends, or never. When the button is unavailable, hover over it to see why.
-- **Remind**: reminds the current handlers. You can remind once per hour per request. **Record reminder without notifying** means the reminder is recorded but no notification is sent.
+- **Remind** (Pro): reminds the current handlers. You can remind once per hour per request. **Record reminder without notifying** means the reminder is recorded but no notification is sent.
 - **Resubmit after a return**: when the request comes back to you, its status is Returned and the return comment appears at the top. Change the fields you are allowed to change and click **Resubmit**. The page shows only the fields this round lets you see and change; if you are also a handler, a copy recipient or can view all approvals, you also see what those allow. Or click **Cancel request** to end it. A resubmitted request starts the flow again on the same version.
 
 ## Handling
@@ -48,15 +49,19 @@ Open a request from Waiting for me. The bottom of the task card (the action bar 
 | Reject | Ends the request without sending it back to the applicant; use Return when the applicant should change it. In ratio or count voting, a rejection counts as one vote against |
 | Complete | For handling nodes: fill in the result and complete the step |
 | Return | Send the request back to the applicant or an earlier step; a comment is required |
-| Transfer | Someone you choose handles this step instead of you |
-| Add signer | Ask someone else to take part: either they handle it before it moves on, or they give their opinion and it comes back to you, depending on the approval's settings. Fill in the fields required at your step before adding a signer |
+| Transfer (Pro) | Someone you choose handles this step instead of you; a node can turn transfers off |
+| Add signer (Pro) | Ask someone else to take part: either they handle it before it moves on, or they give their opinion and it comes back to you, depending on the approval's settings. Fill in the fields required at your step before adding a signer |
 | Comment | Leave a message without changing the flow; everyone who can see the request can read it |
 
 A comment written in the task card's comment box is sent with Approve, and it is prefilled in the dialogs for Reject, Return, Transfer and Add signer.
 
-When you are asked for your opinion, choose **Agree** or **Disagree** and write a comment (required when you disagree). Your opinion goes back to the person who asked; it never rejects the request. Once everyone has answered, the original handler decides.
+When you are asked for your opinion (Pro), choose **Agree** or **Disagree** and write a comment (required when you disagree). Your opinion goes back to the person who asked; it never rejects the request. Once everyone has answered, the original handler decides.
 
 After you handle one request, **Next item** opens the next one in the order of your todo list. If someone else handled the same request first, the page says the request has changed; refresh before acting. Your comment is kept.
+
+## Delegation (Pro)
+
+Before a trip or leave, add a delegation rule under **Approval delegation** in your personal settings to pass your tasks to a delegate. The delegate finds them in Waiting for me, and handling them shows that it is on your behalf. You can view them in Delegated but cannot handle them. When the delegate transfers a task on, the new handler does not inherit the delegation.
 
 ## Copies and read status
 
@@ -71,13 +76,15 @@ The approval details show a progress bar at the top, with who did what at each s
 - **Activity** lists, in time order, the submission, every handling action, comments, reminders, withdrawals, handovers and other events, followed by the steps in progress and those not reached yet. When handling changed fields, the changes you can see appear below it, for example "Amount: 1000 → 800". For a request resubmitted after a return, each earlier submission is collapsed at the top and can be expanded.
 - **Information** shows the request number, the approval, the version (the one it was submitted on and follows to the end), the current step, and the submitted and finished times.
 
+In Pro, a submitted request offers **Print approval record** and **Export approval record (CSV)** under **More actions**, covering the activity of every round; drafts have neither.
+
 The request content shows the latest values after all changes. Attachments are uploaded in the form; previewing or downloading one from the details checks your permission to view this request. Which fields you see depends on your role in this request: applicant, handler of the current step or CC recipient.
 
 ## Notifications
 
 You are notified when:
 
-- A new task is waiting for you, or you are reminded (handlers).
+- A new task is waiting for you, or you are reminded (handlers; reminders are a Pro feature).
 - A request is copied to you (CC recipients).
 - Your request is approved, rejected, returned for changes or terminated by an administrator (applicants).
 
@@ -85,6 +92,6 @@ Notifications are sent as in-app messages by default, and also through other cha
 
 ## After a handover
 
-After an administrator hands over someone's work, the open tasks and signer tasks that were in their name move to the person taking over, who finds them in Waiting for me. Later steps pick their handlers by role when the request reaches them. Copies do not move with a handover and stay with the original person.
+Handover by person is a Pro feature. After an administrator hands over someone's work, the open tasks and signer tasks that were in their name move to the person taking over, who finds them in Waiting for me. Later steps pick their handlers by role when the request reaches them. Copies do not move with a handover and stay with the original person.
 
-An administrator can also transfer a task on a single request to someone else, or assign a handler to a step that found nobody. These actions are recorded in the request's activity.
+In Pro, an administrator can also transfer a task on a single request to someone else, or assign a handler to a step that found nobody. These actions are recorded in the request's activity. Community still shows earlier transfers in the activity.

@@ -18,7 +18,7 @@ This section covers 23 plugins. Related features are grouped by topic, while oth
 | Database explorer | [Database explorer](data-and-files/database-explorer.md) | Inspect database connections, tables and fields |
 | Files | [Files](data-and-files/file-management.md) | Upload, store and access files |
 | Notifications | [Notifications](notifications/notification.md), [Notification providers](notifications/providers.md), [In-app notifications](notifications/in-app.md), [Web push](notifications/web-push.md) | Configure notification channels, deliver notifications and integrate inboxes and browser push |
-| Email | [Email](notifications/mail.md) | Send email, synchronize mailboxes and extend mail services |
+| Mailboxes | [Mailboxes](notifications/mail.md) | Connect personal work mailboxes, synchronize, send and receive mail, and view team mailboxes |
 | Agents | [Agents](agents-and-knowledge/agents.md) | Configure a model API or connect an Agent on a machine for conversations and task execution |
 | Knowledge base | [Knowledge base](agents-and-knowledge/knowledge.md) | Manage document spaces, versions, search and change reviews |
 | Approvals | [Approvals overview](../../manual/collaboration/approval-flows/index.md) | Design versioned approval flows, and start and handle approval requests in the Todo center |
@@ -46,7 +46,7 @@ Except for Approvals, each plugin guide follows four chapters:
 
 Development prompts target a Coding Agent working in the current application directory. Have it read `AGENTS.md`, application rules and relevant Skills shipped with installed versions first. Where no development Skill exists, use public interfaces, types and documentation. Chapter four addresses reliable AI-assisted integration; it does not require the plugin itself to have AI features. See [Continue developing your app](../../getting-started/develop-your-first-app.md#refine-and-continue-developing) and [Testing](../developing-apps/testing-and-acceptance.md) for shared workflows.
 
-Plugins provide different kinds of capabilities. Template printing supplies implementation guidance. User management supplies administration APIs and an invitation page, while the application owns its administration UI. Knowledge base and Application foundation provide registrable pages. Each guide explains ownership of pages, data and business logic.
+Plugins provide different kinds of capabilities. Template printing supplies implementation guidance, while User management, Knowledge base and Application foundation include registrable pages. Each guide explains ownership of pages, data and business logic.
 
 These guides were checked against source on 2026-10-28, using main-repository revision [`015404ecd`](https://github.com/nocobase/nocobase/tree/015404ecd0dbed33cc46831f73907329c577d375/packages/plugins). The Approvals guides were checked against the Approvals plugin's implementation, bundled documentation and Skill, and are split into several pages. [Agents](agents-and-knowledge/agents.md) has a separately verified application baseline, screenshots and source download. Installed versions may differ. Verification steps describe checks for the consuming application; they do not claim that every plugin integration was executed while writing these guides.
 

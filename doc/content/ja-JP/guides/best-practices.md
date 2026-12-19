@@ -1,6 +1,6 @@
 ---
-title: ベストプラクティス
-metaDescription: NocoBase Core と Studio で業務システムを構築するための教訓とヒント。
+title: Studio で要件を整理して日々の開発を進める
+metaDescription: NocoBase Studio で要件を整理し、プロジェクトについて質問し、他部署からの依頼をわかりやすくまとめるための実践ヒント。
 ---
 
 ## Studio では、タスクを作成する前に要件を話し合う

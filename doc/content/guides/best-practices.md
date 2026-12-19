@@ -1,6 +1,6 @@
 ---
-title: Best practices
-metaDescription: Lessons and tips for building business systems with NocoBase Core and Studio.
+title: Refine requests and work day to day in Studio
+metaDescription: Practical habits for shaping requests, asking project questions, and bringing clear cross-team requirements into NocoBase Studio.
 ---
 
 ## In Studio, talk the request through before creating issues

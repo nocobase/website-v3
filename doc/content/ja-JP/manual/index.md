@@ -16,7 +16,7 @@ NocoBase 3 での業務システム構築・運用は、2 つの柱が噛み合�
 新しいアプリを作成するだけで、業務システムに共通する基盤機能が最初から揃っており、NocoBase 側で継続的に保守・アップデートされます。
 
 - **アカウントと権限**：ユーザー、ページ／操作／行レベルデータ範囲を含むロール権限、多様なログイン認証、最小権限 API キー、監査ログ
-- **業務共通モジュール**：複数データベース対応とデータベースブラウザー、ローカル／S3 ファイルストレージ、スケジュール実行、アプリ内および外部通知、メール連携、プラグイン管理
+- **業務共通モジュール**：複数データベース対応とデータベースブラウザー、ローカル／S3 ファイルストレージ、スケジュール実行、アプリ内および外部通知、メールボックス、プラグイン管理
 - **組み込み AI 基盤**：モデルサービス連携、ランタイム管理、オンライン Agent、バージョン管理付きスキル（Skills）、権限連動ナレッジベース、利用量集計
 - **統一された開発規約**：標準ディレクトリ構造、`AGENTS.md`、開発用 Skills を同梱し、担当者・モデル・コーディングツールが変わっても一貫した保守しやすいアーキテクチャを維持します
 
@@ -26,7 +26,7 @@ NocoBase 3 での業務システム構築・運用は、2 つの柱が噛み合�
 
 | 層 | 解決する課題 | 主な使い方 |
 | --- | --- | --- |
-| **[ローカル Agent でアプリを構築](agent/local-agent.md)** | ソースコード上で業務機能を構築・改善する | Claude Code、Codex、Cursor、Antigravity CLI などでテーブル・画面・API を作成し、[組み込み基盤を連携](agent/built-in-capabilities.md)してテストを実行 |
+| **[ローカル Agent でアプリを構築](agent/local-agent.md)** | ソースコード上で業務機能を構築・改善する | Codex、Claude Code、Antigravity、DeepSeek Harness、OpenCode などでテーブル・画面・API を作成し、[組み込み基盤を再利用](agent/built-in-capabilities.md)してテストを実行 |
 | **[オンライン Agent](agent/online-agent.md)** | 稼働中アプリの中で日常業務を支援する | チャットパネルや詳細画面から Chat Agent / Coding Agent と協働し、データ照会、フォーム下書き作成、原因調査、チーム規約に沿った返信作成を実行 |
 | **[アプリ CLI](agent/app-cli.md)** | 端末・CI・外部 Agent から稼働中アプリを安全に操作する | アカウントメニューから専用 CLI と同梱 Skill を導入し、ログインユーザーまたはスコープ付き API キーの権限で業務コマンドを実行 |
 
@@ -35,7 +35,7 @@ NocoBase 3 での業務システム構築・運用は、2 つの柱が噛み合�
 ## 対象読者と始め方
 
 - **初めて試す・個人で素早く立ち上げる**：[環境と Agent の準備](start/prepare-environment.md)から始め、数分で[アプリを作成して起動](start/create-and-start.md)し、[アプリ画面の構成](start/app-interface.md)を確認したうえで最初の業務モジュールを作成します。
-- **構築した業務に AI 協働を組み込む**：[Agent を使う](agent/overview.md)を読み、[基盤機能の連携方法](agent/built-in-capabilities.md)や[オンライン Agent](agent/online-agent.md)・[アプリ CLI](agent/app-cli.md)の活用へ進みます。
+- **構築した業務に AI 協働を組み込む**：[Agent を使う](agent/overview.md)を読み、[基盤機能の再利用方法](agent/built-in-capabilities.md)や[オンライン Agent](agent/online-agent.md)・[アプリ CLI](agent/app-cli.md)の活用へ進みます。
 - **システム管理者・運用担当者**：[アプリ基盤](foundation/users.md)でアカウント・権限・認証・AI・ストレージを管理し、[デプロイ・運用](operations/deployment.md)や[プラットフォーム機能](platform/multi-portal.md)で本番運用・拡張を行います。
 
 ## 本ガイドの構成

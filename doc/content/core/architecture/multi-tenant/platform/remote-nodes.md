@@ -98,6 +98,8 @@ Check these items in **Remote connection**:
 | New tenants | Takes new tenants | Shows **Takes no new tenants (in maintenance)** while in maintenance |
 | Daemon version | Matches the platform | After the platform is upgraded, upgrade it on the node; see [Upgrade nocobase-daemon](#upgrade-nocobase-daemon) |
 
+At the bottom of **Remote connection**, a note says when the node reported the configuration above, in your browser's time zone, or that it has not reported it yet. It changes only after you edit `~/.nocobase-daemon/config.yml` and restart `nocobase-daemon`, so it can be days old on a healthy node; whether the node is online is shown only by **Last online** next to Management.
+
 The node's CPU, memory and disk are reported by `nocobase-daemon` and show trends, capacity and alerts like the local node; per-tenant top-5 disk usage is not supported on remote nodes yet. See [Manage deployment nodes and instances](nodes.md#node-details).
 
 When everything is fine, click **Exit maintenance** at the top. The node then starts taking new tenants.

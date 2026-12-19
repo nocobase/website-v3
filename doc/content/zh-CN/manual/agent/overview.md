@@ -9,7 +9,7 @@ metaDescription: 了解 NocoBase 3 中本地 Agent、在线 Agent 与应用业�
 
 | 层次 | 运行位置 | 主要职责 | 授权与约束 |
 | --- | --- | --- | --- |
-| **[用本地 Agent 搭建应用](local-agent.md)** | 本机应用源码目录（Claude Code、Codex、Cursor 等） | 写代码、建表、建页、建接口、复用内置插件与跑测试 | 面向研发与搭建，受 Git 版本管理和测试约束 |
+| **[用本地 Agent 搭建应用](local-agent.md)** | 本机应用源码目录（Codex、Claude Code、Antigravity、DeepSeek Harness、OpenCode 等） | 写代码、建表、建页、建接口、复用内置插件与跑测试 | 面向研发与搭建，受 Git 版本管理和测试约束 |
 | **[在线 Agent](online-agent.md)** | 应用内右侧对话面板或 `/chat` | 在运行中的应用里用自然语言查询、汇总和执行日常业务 | 继承当前登录人的角色权限与行级规则，自动排除 `humanOnly` 操作 |
 | **[应用 CLI](app-cli.md)** | 终端命令行或外部脚本、外部 Agent | 调用应用业务命令，用于批处理、集成或脚本自动化 | 通过账号登录或 API 密钥授权，遵循同一套角色权限与行级规则 |
 

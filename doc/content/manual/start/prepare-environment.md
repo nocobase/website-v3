@@ -46,21 +46,22 @@ git config --global user.email "you@example.com"
 
 ## Choose a coding tool
 
-For the coding tool, use a common coding agent such as Codex, Claude Code or OpenCode; the prompts work the same. Install and sign in by following each tool's official instructions.
+For the coding tool, use a common Coding Agent such as Codex, Claude Code, Antigravity, DeepSeek Harness, or OpenCode. All of them read `AGENTS.md` and the synced Skills in your repository, and the same prompts work across them. The first four are the official tools from OpenAI, Anthropic, Google, and DeepSeek, while OpenCode lets you connect multiple providers. Install and sign in by following each tool's official instructions.
 
 ## Choose a model
 
-As of late 2026, the recommended models are the top models in the Claude and GPT families, and DeepSeek among open-source models:
+As of December 2026, here are the recommended models across the major model families and their usual coding tools:
 
-| Model | Strengths |
-| --- | --- |
-| Claude Opus | Builds better-looking pages and has stronger all-round ability |
-| GPT Astra/Sol | Given a fairly complete system design document, can build the whole system |
-| DeepSeek | Fast and low-cost. Use it in OpenCode, or connect it to Claude Code by following DeepSeek's documentation |
+| Model family | Recommended models | Usual tools | Strengths and when to use |
+| --- | --- | --- | --- |
+| **Claude** | **Claude Opus 5.5** (primary); Sonnet 5.5 for quick routine edits, Fable 5.2 for ultra-complex reasoning | Claude Code / OpenCode | Builds better-looking pages with strong long-running coding and all-round ability; switch to Sonnet 5.5 for fast, lower-cost routine changes |
+| **GPT** | **GPT-6.2 Astra** (design, deep debugging, review); **GPT-6.2 Sol** (everyday coding) | Codex / OpenCode | Strong engineering and architecture execution; builds a complete system from a solid design doc, while Sol balances speed and cost |
+| **Gemini** | **Gemini 4 Neon** (everyday coding); **Gemini 4 Carbon** (heavy architecture and hard investigations) | Antigravity / OpenCode | Strong long-context handling and multi-file refactoring; Neon is well-balanced for daily work, while Carbon handles deep architectural tasks |
+| **DeepSeek** | **DeepSeek-V4.1-Flash** (primary); DeepSeek-V4-Pro as an alternative | DeepSeek Harness / OpenCode / Claude Code integration | Open-source, fast, and cost-effective with native vision and long-horizon coding support; well suited for frequent iteration and budget-conscious teams |
 
 For design documents and new features, use a strong model with a higher reasoning effort. For small changes such as copy or styling, switch to a faster, cheaper model.
 
-For code review, a model from another vendor finds problems more easily. For example, when Codex built a feature with GPT, open a Claude Code session and have Opus review it:
+For code review, a model from another vendor finds problems more easily. For example, when Codex built a feature with GPT-6.2, open a Claude Code session and have Opus 5.5 review it:
 
 ```prompt
 Review the uncommitted changes. Look for problems against the conventions in AGENTS.md, list them by severity, and don't change any code.

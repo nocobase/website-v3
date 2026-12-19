@@ -1,9 +1,11 @@
 ---
 title: Build apps with a local Agent
-metaDescription: Understand how a local Coding Agent works with the NocoBase 3 interface, and learn how to request features and verify tables, pages, permissions, and built-in capabilities in the UI.
+metaDescription: Walk through building a Customer Support Tickets module with a local Coding Agent, then verifying tables, menus, role and row-level permissions, and inbox notifications in the UI.
 ---
 
-Use a local Coding Agent (such as Claude Code, Codex, or Cursor) inside your application repository to build tables, pages, APIs, and plugin integrations. For how local Agents compare with online Agents and the business CLI, see [Overview](overview.md).
+Use a local Coding Agent (such as Codex, Claude Code, Antigravity, DeepSeek Harness, or OpenCode) inside your application repository to build tables, pages, APIs, and plugin integrations. For how local Agents compare with online Agents and the business CLI, see [Overview](overview.md).
+
+This guide series uses one continuous scenario—**Customer Support Tickets**—to show how to build the module with a local Agent, bring [Online Agents](online-agent.md) into daily triage, expose the same module through the [Application CLI](app-cli.md), and layer on more [built-in capabilities](built-in-capabilities.md).
 
 ## Raise requests, confirm plans, and iterate
 
@@ -14,72 +16,73 @@ Follow a simple four-step loop:
 1. **Describe business goals and rules in plain language**: state who uses the feature, what data it stores, what actions it supports, and who can see what. For example:
 
    ```prompt
-   Add a purchase order feature with order number, item, applicant, amount, and status.
-   Applicants can create and view only their own orders; reviewers can view all pending orders and approve or reject them.
-   After a decision, notify the applicant in the inbox with a link to the order.
+   Add a Customer Support Tickets feature with ticket number, subject, customer name, priority, status, assignee, issue description, and triage notes.
+   Support agents can create tickets and view or update only tickets assigned to themselves; support leads can view all team tickets and close a ticket after customer confirmation.
+   Mark closing a ticket as a sensitive action, and send an in-app inbox notification with a link to the ticket to the assignee when a lead closes it.
    Give me a design plan first and change code only after I confirm.
    ```
 
 2. **Confirm the plan before edits**: review the proposed pages, fields, and permission boundaries before letting the Agent implement them.
 3. **Verify in the running app**: in addition to the Agent's automated tests, sign in with accounts assigned to different roles and test key actions yourself. If something is wrong, send back the exact account, steps, observed result, and expected behavior.
-4. **Save recurring conventions**: ask the Agent to record ongoing project rules (such as timezone or numbering rules) under `.agents/rules/` and index them in `AGENTS.md` so future sessions follow them automatically.
+4. **Save recurring conventions**: ask the Agent to record ongoing project rules (such as ticket numbering or triage SLA rules) under `.agents/rules/` and index them in `AGENTS.md` so future sessions follow them automatically.
 
 For reusable templates covering design, review, handoff, upgrades, and deployment, see [Common prompts](prompts.md).
 
 ## Verify and govern results in the app interface
 
-Changes built by a local Agent connect directly to the built-in administration pages, so you can inspect and manage them in the UI:
+Changes built by a local Agent connect directly to the built-in administration pages, so you can inspect and manage the Support Tickets module right in the UI:
 
 ### Tables and Database Explorer checks
 
 When a local Agent creates or updates tables, it writes migrations under `database/main/migrations/` and applies them on startup. Open **System settings › System › Database** (`/settings/database-explorer`) to check:
 
-- Your new business table (such as `purchaseOrders`) appears in the table list alongside the built-in system tables, confirming the migration ran cleanly.
-- Switching between **Logical definition** and **Physical structure** shows the expected table name, column types, defaults, nullability, and unique indexes.
+- Your new `supportTickets` table appears in the table list alongside the built-in system tables, confirming the migration ran cleanly.
+- Switching between **Logical definition** and **Physical structure** shows the expected table name, column types, defaults (`priority = 'medium'`, `status = 'open'`), nullability, primary key `id`, and unique index on `ticketNo`.
 
-![Inspecting the new purchaseOrders table schema, primary key, unique index, and default status in System settings › Database](/assets/manual/agent/database-explorer.png)
+![Inspecting the new supportTickets table schema, primary key, unique index, and default values in System settings › Database](/assets/manual/agent/database-explorer.png)
 
 ### Pages, main menu, and page permissions
 
-Business pages registered in `client/routes.ts` appear in the left **main menu**, while administration screens join the matching category under **System settings** (`/settings`).
+Business pages registered in `client/routes.ts` appear automatically in the left **main menu**—here **Support tickets** includes search, status and priority filters, ticket creation, and detail navigation—while administration screens join the matching category under **System settings** (`/settings`).
 
-![The Purchase orders page mounted in the left main menu with search, status filter, creation button, and order list](/assets/manual/agent/purchase-orders-page.png)
+![The Support tickets page mounted in the left main menu with search, status and priority filters, New ticket button, and ticket list](/assets/manual/agent/support-tickets-page.png)
 
 Open **System settings › Accounts & permissions › Roles & permissions** and check each role's **Page access** tab to control who can see and open each page. Pages without permission are hidden from navigation automatically.
 
-![Checking Purchase orders under Page access for the Purchase applicant role in Roles & permissions](/assets/manual/agent/page-permissions.png)
+![Checking Support tickets under Page access for the Support agent role in Roles & permissions](/assets/manual/agent/page-permissions.png)
 
 ### APIs, action permissions, and row-level data rules
 
-Once the local Agent declares business objects, routes, and authorization policies on the server, the **Business operations** tab in **Roles & permissions** lists each business action (such as View, Create, Approve, or Reject) together with its data scope:
+Once the local Agent declares business objects, routes, and authorization policies on the server, the **Business operations** tab in **Roles & permissions** lists each Support Tickets action (`View`, `Create`, `Update triage notes`, `Close ticket`) together with its data scope:
 
-- **Action permissions**: control which API operations a role may call, highlighting sensitive actions automatically.
-- **Row-level data rules**: narrow which records a role can see or act on (such as own purchase orders, pending purchase orders, or custom conditions).
+- **Action permissions**: control which API operations a role may call, highlighting high-risk actions such as `Close ticket` with a `Sensitive` badge automatically.
+- **Row-level data rules**: narrow which records a role can see or act on (`All Records`, `Own assigned tickets`, `Active tickets`, or custom filter rules).
 
-![Checking View, Approve, and Reject permissions with the Pending purchase orders row-level scope on the Purchase reviewer role](/assets/manual/agent/action-permissions.png)
+![Checking View, Create, Update triage notes, and sensitive Close ticket permissions with their data scopes on the Support lead role](/assets/manual/agent/action-permissions.png)
 
-After updating rules, sign in as an ordinary user with that role to verify both UI controls and actual list visibility (see [Roles & permissions](../foundation/roles-and-permissions.md)). For example, signing in as applicant `Alice Chen` hides **System settings**, shows only her own three orders (none of `Bob Lin`'s), keeps **New purchase order** available, and omits approval actions:
+After updating rules, sign in as an ordinary user with that role to verify both UI controls and actual list visibility (see [Roles & permissions](../foundation/roles-and-permissions.md)). For example, signing in as support agent `Maya Lin` (`support-agent`) hides **System settings**, returns only her own three assigned tickets (`TK-2026-0001`, `TK-2026-0002`, `TK-2026-0005`) with none of colleague `Liam Park`'s tickets, keeps **New ticket** available, and omits ticket closure:
 
-![Live check signed in as applicant Alice Chen, showing only her own orders with no System settings or approval actions](/assets/manual/agent/applicant-view.png)
+![Live check signed in as support agent Maya Lin, showing only her three assigned tickets with no System settings or close action](/assets/manual/agent/support-agent-view.png)
 
-### Reusing built-in capabilities
+### Reusing built-in notifications
 
-When a feature needs common building blocks such as notifications, the local Agent follows the synced Skills to connect NocoBase's built-in capabilities instead of rebuilding tables and UI from scratch. Once wired in, they appear in **System settings** for centralized administration and reuse member-facing surfaces such as the inbox.
+When a feature needs event alerts, the local Agent follows the synced `nocobase-app-plugin-notification` Skill to connect NocoBase's built-in notification foundation instead of rebuilding tables and an inbox UI from scratch. Once wired in, alerts appear in **System settings** for centralized administration and deliver straight to the header inbox.
 
-Using the purchase order approval notification as an example, verify it in two steps:
+Verify the ticket-closed notification in two steps:
 
-1. **Admin registration check**: open **System settings › Communications › Notifications › Notification kinds** and confirm `Purchase order reviewed` is registered with its delivery policy (`In-app messages: Always`) and recent count:
+1. **Admin registration check**: open **System settings › Communications › Notifications › Notification kinds** and confirm `Support ticket closed` is listed under `Customer support` with its delivery policy (`In-app messages: Always`) and 7-day send count:
 
-   ![Verifying the registered Purchase order reviewed notification kind, channel policy, and delivery count under System settings › Notifications](/assets/manual/agent/notification-kinds.png)
+   ![Verifying the registered Support ticket closed notification kind, channel policy, and send count under System settings › Notifications](/assets/manual/agent/notification-kinds.png)
 
-2. **End-user delivery check**: have reviewer `Carol Wu` approve an order, then sign in as applicant `Alice Chen` and open **Inbox** (`/inbox`) to confirm the unread notification arrives and links straight to the order:
+2. **End-user delivery check**: have support lead `Nora Chen` close ticket `TK-2026-0005`, then sign in as assignee `Maya Lin` and open **Inbox** (`/inbox`) to confirm the unread notification arrives and links straight to the ticket:
 
-   ![Applicant Alice Chen receiving the in-app approval notification in Inbox with a direct link to the reviewed purchase order](/assets/manual/agent/inbox-notification.png)
+   ![Support agent Maya Lin receiving the in-app notification in Inbox after lead Nora Chen closed TK-2026-0005, with a direct link to the ticket](/assets/manual/agent/inbox-notification.png)
 
-File storage, scheduled jobs, and optional plugins follow the same integration pattern—see [Connect built-in capabilities with an Agent](built-in-capabilities.md) for how to request and verify each capability.
+Beyond notifications, this Support Tickets module reuses the app shell, authorization, file storage, schedules, and optional plugins—see [Reuse built-in capabilities with Agents](built-in-capabilities.md).
 
 ## Next steps
 
-- Wire notifications, files, schedules, and plugins into business features: [Connect built-in capabilities with an Agent](built-in-capabilities.md)
+- Bring in-app AI triage and form drafting into Support Tickets: [Online Agent](online-agent.md)
+- Expose Support Tickets commands to terminals and external Coding Agents: [Application CLI](app-cli.md)
+- See how Agents write only business logic while everything else reuses the foundation: [Reuse built-in capabilities with Agents](built-in-capabilities.md)
 - Bookmark ready-to-use prompt templates: [Common prompts](prompts.md)
-- Configure and use in-app online Agents: [Online Agent](online-agent.md)

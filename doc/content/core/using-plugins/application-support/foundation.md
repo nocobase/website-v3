@@ -20,7 +20,7 @@ Installed, registered, configured and used are distinct evidence. A dependency a
 ### Example: check Mail integration
 
 1. Inspect the recognized Mail runtime and connected accounts.
-2. Open the business module to confirm its [Email](../notifications/mail.md) account and workspace pages are integrated.
+2. Open the business module to confirm its [Mailboxes](../notifications/mail.md) account and workspace pages are integrated.
 3. Perform a controlled send/receive check and inspect available usage evidence.
 
 Foundation does not replace actual delivery, model calls or acceptance tests. Record counts run only on explicit request; failed collection is not zero.

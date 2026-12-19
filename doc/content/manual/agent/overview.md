@@ -9,7 +9,7 @@ In NocoBase 3, people and Agents work across three layers: local Agents build fe
 
 | Layer | Where it runs | Primary role | Authorization and guardrails |
 | --- | --- | --- | --- |
-| **[Build apps with a local Agent](local-agent.md)** | Local application source directory (Claude Code, Codex, Cursor, etc.) | Writes code: tables, pages, APIs, plugin integration, and tests | Development-time work governed by Git history and automated tests |
+| **[Build apps with a local Agent](local-agent.md)** | Local application source directory (Codex, Claude Code, Antigravity, DeepSeek Harness, OpenCode, etc.) | Writes code: tables, pages, APIs, plugin integration, and tests | Development-time work governed by Git history and automated tests |
 | **[Online Agent](online-agent.md)** | In-app side panel or `/chat` | Answers questions, summarizes data, and runs day-to-day business tasks in the running app | Inherits the signed-in user's roles and row-level rules; excludes `humanOnly` actions |
 | **[Application CLI](app-cli.md)** | Terminal, scripts, or external Agents | Runs application business commands for batch tasks and automation | Authorized via user sign-in or API keys under the same roles and row-level rules |
 

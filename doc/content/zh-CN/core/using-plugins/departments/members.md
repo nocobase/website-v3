@@ -1,5 +1,5 @@
 ---
-title: 部门
+title: 部门与成员
 description: 接入社区版部门插件：放置部门页面，给业务表加 departmentId 并按部门授权，回填历史数据，新建记录时写入部门，按部门筛选列表，在服务端查询成员、负责人和上级，嵌入组件或接管页面与接口。
 ---
 
@@ -10,10 +10,10 @@ description: 接入社区版部门插件：放置部门页面，给业务表加 
 - **版本与包**：NocoBase 3 社区版及以上，包 `@nocobase/app-plugin-department`。插件不预装，需要在应用中注册后执行迁移，方法见[管理插件](../../developing-apps/manage-plugins.md)。
 - **依赖**：用户、身份认证、权限和并发插件。默认应用模板都已包含，不需要额外改造。
 - **数据库**：支持应用模板所支持的数据库。SQL Server 需要 2016 及以上且兼容级别不低于 130，否则带部门范围的查询会报错。
-- **互斥**：不能与已废弃的旧组织插件 `organization` 同时启用，两者都会写用户的主部门字段。
-- **企业版**：Excel 导入、直属上级、组织架构图和汇报关系图由 `@nocobase/app-plugin-department-pro` 提供，见[部门（企业版）](department-pro.md)。
+- **用户与系统用户**：本文的「用户」指代表具体某个人的账号，包括他通过本人的个人 API Key 发起的请求。服务账号、系统 API Key 等不代表具体某个人的身份称为系统用户：它们不能加入部门，没有任职，也不会通过部门范围获得记录。
+- **企业版**：数据导入、组织架构图和汇报线管理（直属上级、汇报关系图）由 `@nocobase/app-plugin-department-pro` 提供。数据导入接口见本文[通过接口导入部门和成员](#通过接口导入部门和成员企业版)，其余见[组织架构与汇报关系](org-chart-and-reporting.md)。
 
-管理员和使用者的界面操作见[部门用户指南](../../../manual/foundation/departments.md)。
+管理员和使用者的界面操作见[部门与成员用户指南](../../../manual/foundation/departments/members.md)。
 
 ### 插件提供什么，应用需要做什么
 
@@ -45,7 +45,7 @@ description: 接入社区版部门插件：放置部门页面，给业务表加 
 
 | 接口 | 返回 | 不返回 |
 | --- | --- | --- |
-| `GET /api/departments/me` | 当前用户本人的进行中任职：`id`、`name`、`path`、`isPrimary`、`isLeader`、`positionName`，主部门在前；非真人返回空数组；不接受 `userId` 参数 | 他人的任职、成员名单、负责人 |
+| `GET /api/departments/me` | 当前用户本人的进行中任职：`id`、`name`、`path`、`isPrimary`、`isLeader`、`positionName`，主部门在前；系统用户返回空数组；不接受 `userId` 参数 | 他人的任职、成员名单、负责人 |
 | `GET /api/departments/options` | 按业务部门来源计算的可选部门及其祖先：`id`、`name`、`parentId`、`path`、`selectable` | 成员、负责人 |
 | `GET /api/departments/names` | 按 id 取名称与路径，带 `deleted` 标记，每次最多 200 个 id | 成员、负责人 |
 
@@ -125,7 +125,7 @@ export default defineMigration({
 
 ### 回填历史数据
 
-**目标与前提**：合同表已有记录，新加的 `departmentId` 为空。先在部门插件里建好部门并加好成员，再回填。这里只补应用自己的业务记录，不涉及旧组织插件的数据迁移。
+**目标与前提**：合同表已有记录，新加的 `departmentId` 为空。先在部门插件里建好部门并加好成员，再回填。
 
 ```prompt
 合同表刚加了所属部门字段，帮我把已有合同补上部门：按合同负责人的主部门填，没有负责人的按创建人的主部门填。补完告诉我还有多少条是空的。
@@ -286,7 +286,7 @@ const filter = await scope.departmentFilter({
   includeDescendants: query.includeDescendants,
 });
 if (filter === false) {
-  // 非真人：没有可匹配的记录，直接返回空列表，不再查询
+  // 系统用户：没有可匹配的记录，直接返回空列表，不再查询
   return { data: [], meta: { total: 0, page: query.page, pageSize: query.pageSize } };
 }
 // 把 filter 与业务筛选合并后，按惯例经 ctx.policy() / withPolicy() 查询合同
@@ -294,9 +294,9 @@ if (filter === false) {
 
 - `scope` 可以是 `'mine'`、`'mineAndBelow'` 或 `'departments'`。`'mine'`、`'mineAndBelow'` 与角色中「本部门」「本部门及以下」的结果一致。
 - 生成的条件固定作用于 `departmentId` 字段，用于你自己的主库表。
-- 非真人返回 `false`；读取部门数据失败时抛错，不会退回成全部记录。
+- 系统用户返回 `false`；读取部门数据失败时抛错，不会退回成全部记录。
 
-![原型示意：「选择上级部门」弹窗。DepartmentSelect 和 DepartmentFilterTree 使用同样的部门树交互，业务表单中不可选的部门显示为「不在可选范围内」](/assets/manual/foundation/departments/08-choose-parent.png)
+![合同表单中的 DepartmentSelect：只在测试部任职的用户只能选测试部，其他部门保留在树中以显示层级，并标「不在可选范围内」](/assets/manual/foundation/departments/08-choose-parent.png)
 
 **完成的标志**：选测试部并关闭「含下级部门」时只列测试部的合同；同一用户用 `scope: 'mineAndBelow'` 得到的合同，与角色选「本部门及以下」时一致；服务账号调用列表时得到空列表。
 
@@ -365,12 +365,12 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 | 名称 | 主要参数 | 用途 |
 | --- | --- | --- |
 | `DepartmentSelect` | `value`、`onChange`、`multiple?`、`source?`（默认 `'any'`）、`defaultToPrimary?`、`disabled?`、`placeholder?` | 业务表单选部门 |
-| `DepartmentFilterTree` | `value: { departmentIds, includeDescendants }`、`onChange`、`source?`、`variant?: 'sidebar' \| 'bar'` | 列表按部门筛选；手机上一律为 `bar` 形态 |
+| `DepartmentFilterTree` | `value: { departmentIds, includeDescendants }`、`onChange`、`source?`、`variant?: 'sidebar' \| 'bar'` | 列表按部门筛选 |
 | `DepartmentPeoplePicker` | `value: string[]`、`onChange`、`disabledUserIds?`（id → 原因）、`multiple?` | 按部门选人 |
 | `DepartmentName` | `id`、`mode?: 'name' \| 'path'` | 按 id 显示部门名称或路径；已删除的部门带「已删除」；同一渲染周期的请求会合并 |
 | `useMyDepartments()` | 返回 `{ data, loading }` | 当前用户的部门，主部门在前 |
 
-![原型示意：「选择要添加的人员」弹窗，DepartmentPeoplePicker 提供同样的全部人员、未分配人员和部门树浏览](/assets/manual/foundation/departments/10-choose-people.png)
+![「选择人员」弹窗，DepartmentPeoplePicker 提供同样的全部人员、未分配人员和部门树浏览](/assets/manual/foundation/departments/10-choose-people.png)
 
 **嵌入页面**：`DepartmentMembersPage`、`DepartmentPositionsPage` 不需要参数，组件内部检查 `department.read` / `manage`，无权时显示无权状态。
 
@@ -399,7 +399,78 @@ pnpm nocobase plugin eject department --list
 
 清单列出全部页面和接口单元。接管后原 URL 由应用里的副本响应；副本不会随插件升级，需要自己合并上游修改。插件不提供 UI Library Registry 条目。
 
-**完成的标志**：工作台的两个页签分别显示完整的部门与成员管理、职位管理；只有 `department.read` 的账号打开时为只读。
+**完成的标志**：工作台的两个标签页分别显示完整的部门与成员管理、职位管理；只有 `department.read` 的账号打开时为只读。
+
+### 通过接口导入部门和成员（企业版）
+
+数据导入由企业版插件 `@nocobase/app-plugin-department-pro` 提供，接口在 `/api/departmentPro` 下，启用方法见[组织架构与汇报关系](org-chart-and-reporting.md#适用版本与前置条件)。界面上的导入操作见[批量导入部门和成员](../../../manual/foundation/departments/members.md#批量导入部门和成员企业版)，导入接口的 operationId 和错误码列在[组织架构与汇报关系的接口与错误处理](org-chart-and-reporting.md#接口与错误处理)中。
+
+**目标与前提**：人事系统每月把新组建的部门和人员同步过来。账号已在用户管理中创建；调用方持有 `department.manage`，可以用只授予这个动作的受限 API Key。
+
+```prompt
+人事系统每个月会导出新部门和人员，帮我做个同步：先检查一遍，有问题就把问题列出来，没问题再导入。
+```
+
+先校验，再执行。两个接口使用同一个请求体：
+
+```http
+POST /api/departmentPro/imports/validate
+Content-Type: application/json
+x-api-key: <受限 API Key>
+
+{
+  "departments": [
+    { "row": 3, "path": "R&D Center/Data Platform" },
+    { "row": 4, "path": "R&D Center/Data Platform/Data Governance" }
+  ],
+  "members": [
+    { "row": 3, "username": "member0318", "path": "R&D Center/Data Platform", "kind": "secondary", "head": "yes" },
+    { "row": 4, "username": "member1207", "name": "Member 1207", "path": "R&D Center/Data Platform/Data Governance", "position": "Backend Engineer", "kind": "primary", "startedOn": "2026-12-01" }
+  ]
+}
+```
+
+- `row` 是源文件中的行号，用于回报问题。按模板填写时第 1 行是列名、第 2 行是填写说明，数据从第 3 行开始。
+- `path` 从一级部门写起，用 `/` 分隔。
+- `kind` 为 `primary`（主部门）或 `secondary`（兼任）；`head` 为 `yes`、`no` 或省略（不变）；`startedOn` 为日期。Excel 里的中文列值（「主部门」「是」）要由调用方先映射成这些枚举。
+- 一次最多 2,000 个部门、20,000 行成员，超出返回 400 `IMPORT_LIMIT_EXCEEDED`；请求体不超过 10 MB，超出返回 413 `BODY_TOO_LARGE`。
+
+校验接口不写入，返回：
+
+```json
+{
+  "data": {
+    "valid": true,
+    "issues": [],
+    "warnings": [],
+    "issueCountBySheet": { "departments": 0, "members": 0 },
+    "skippedCount": 0,
+    "summary": {
+      "newDepartments": 2, "newPositions": [], "joins": 2,
+      "primaryChanges": 1, "leaderChanges": 0, "positionChanges": 0, "startChanges": 0, "unchanged": 0
+    }
+  }
+}
+```
+
+`summary` 中各项计数的口径以实际返回为准，示例数字只作示意。`warnings` 每项为 `{ sheet, row, code, params }`，列出不阻止导入的提醒，例如自动新增的职位、姓名与账号不一致；具体 `code` 以随包 Skill 为准。
+
+`valid` 为 `true` 时，用同一请求体调用 `POST /api/departmentPro/imports`。成功返回 `{ data: { summary } }`，导入立即生效。
+
+导入中的问题按调用阶段从不同位置读取：
+
+| 阶段 | 问题在哪里 | 怎么处理 |
+| --- | --- | --- |
+| 校验接口 | 200 响应的 `data.valid` 为 `false`，问题在 `data.issues`；导入后会新出现循环汇报时，也是其中一项，`code` 为 `REPORTING_CYCLE`，链路在 `params` 中 | 按 `sheet`、`row`、`column` 修正源数据后重新校验 |
+| 执行接口 | 写锁内重新校验失败时返回 400 `IMPORT_INVALID`，问题在 `metadata.issues`（前 1,000 条，并给出总数），结构与 `data.issues` 相同；不写入任何数据 | 通常是校验之后别人改了数据；按问题修正后从校验接口重新开始 |
+
+导入不会返回普通保存时的 `REPORTING_CYCLE` 错误（`metadata.chain`）；那是编辑成员、部门信息等保存接口的错误，见[接口与错误处理](#接口与错误处理)。
+
+`issues` 每项为 `{ sheet, row, column, value, code, params }`，`code` 包括 `REQUIRED`、`USER_NOT_FOUND`、`USER_NOT_ELIGIBLE`、`PATH_INVALID`、`PATH_DUPLICATED`、`PARENT_NOT_FOUND`、`DEPARTMENT_NOT_FOUND`、`DUPLICATE_ROW`、`KIND_INVALID`、`MULTIPLE_PRIMARY`、`POSITION_NAME_INVALID`、`POSITION_DISABLED`、`HEAD_INVALID`、`DATE_INVALID`、`PARENT_ROW_INVALID`、`REPORTING_CYCLE`。界面上的错误表与这些字段一一对应：
+
+![导入面板中的错误表：工作表、行、列、内容、问题各列对应校验接口返回的 issues 字段](/assets/manual/foundation/departments-pro/03-import-errors.png)
+
+**完成的标志**：有问题时校验接口返回 `valid: false` 和问题列表，数据不变；修正后执行导入，部门树出现新部门，`summary` 与校验时一致。
 
 ## 重要原理与实现
 
@@ -418,7 +489,7 @@ pnpm nocobase plugin eject department --list
 - 删除账号时，插件在删除事务内结束此人的全部任职（含负责人身份）并清空主部门。
 - 所有写操作在同一把写锁和事务里校验并提交，并发修改同一人时串行执行。
 
-外部系统同步了用户、或从旧组织插件切换后，按进行中的主部门任职重算全部用户的主部门：
+外部系统批量同步用户后，可以按进行中的主部门任职重算全部用户的主部门：
 
 ```bash
 pnpm nocobase department users sync-primary
@@ -433,7 +504,7 @@ pnpm nocobase department users sync-primary
 每次权限判定时：
 
 1. **复验字段**：集合带数据源前缀、不在主库、表不存在、没有 `departmentId` 或它是关系字段时抛错，权限插件拒绝本次请求（403），同一动作的其他范围也不会放宽结果。
-2. **按凭证计算**：只对真人生效。本人会话和关联本人的个人 API Key 按本人计算，Key 自身的动作、记录和数据限制再收窄结果；系统 Key 不从部门范围获得记录（角色只有部门范围时 403）；服务账号没有任职，结果为空。
+2. **按凭证计算**：只对用户生效。本人会话和关联本人的个人 API Key 按本人计算，Key 自身的动作、记录和数据限制再收窄结果；系统 Key 不从部门范围获得记录（角色只有部门范围时 403）；服务账号没有任职，结果为空。
 3. **求可见部门**：按当时的进行中任职求可见部门集合。多部门取并集；「本部门及以下」加全部活动下级；删除时划归的部门计入接收部门，封存的部门永不计入。
 4. **返回结果**：集合为空时返回无匹配（只有部门范围时读到空列表、写不命中，不是错误）；读取失败时抛错，不会退回成全部记录；可见部门超过 20,000 个时拒绝请求（403），不会裁剪。
 
@@ -455,9 +526,19 @@ pnpm nocobase department users sync-primary
 3. 候选部门有负责人（不含本人）时，这些负责人就是这一级上级；没有时继续往上一级部门找；再往上没有部门就到顶，返回空。
 4. 第 N+1 级对第 N 级的每位上级按他的主部门重复以上规则；已出现过的人不再重复。
 
-返回值 `{ levels, fallback }` 中，`levels[i]` 是第 i+1 级的人（可能多人）。`type` 可选 `'department'` 或 `'direct'`：只装社区版时没有直属上级，`type: 'direct'` 按部门上级计算，并返回 `fallback: 'directSourceUnavailable'`。直属上级的规则见[部门（企业版）](department-pro.md#直属上级与部门上级的解析)。
+返回值 `{ levels, fallback }` 中，`levels[i]` 是第 i+1 级的人（可能多人）。`type` 可选 `'department'` 或 `'direct'`：只装社区版时没有直属上级，`type: 'direct'` 按部门上级计算，并返回 `fallback: 'directSourceUnavailable'`。直属上级的规则见[组织架构与汇报关系](org-chart-and-reporting.md#直属上级与部门上级的解析)。
 
 任何改变部门上级的写入（设负责人、改主部门、改上级部门、添加成员、删除部门时调动）如果让上级关系形成环，都会被拒绝，返回 `REPORTING_CYCLE` 和环链。
+
+### 导入的校验与事务（企业版）
+
+- **解析位置**：模板和标好错误的文件都在浏览器里生成，浏览器解析 `.xlsx` 后只把 JSON 提交给服务端，服务端不保存上传文件。
+- **部门表**：按段从一级部门往下匹配活动部门；已存在的路径原样复用，不存在的末段新建；上级既不存在也不在部门表中时报 `PARENT_NOT_FOUND`。
+- **成员行**：部门必须已存在或由部门表新建，不会从成员行隐式建部门。
+- **只新建和补充**：不改名、不移动、不删除部门，不结束任何任职。同一人同一部门已有任职时，职位、开始日期只在填写时更新；负责人 `yes` 设置、`no` 取消、省略不变；主部门改到文件指定的部门，原主部门降为兼任。
+- **职位**：不存在的自动创建并启用，以提醒列出；已停用的报 `POSITION_DISABLED`。
+- **整体判断**：全部行通过后，把改动应用到草稿，与导入前对比；只有本次新出现的问题（循环汇报、主部门规则）阻止导入，数据中原有的问题不阻止。
+- **写入**：单事务批量写入，任一步失败整体回滚。主部门字段同步更新，权限刷新在提交后发布。
 
 ### 接口与错误处理
 
@@ -500,8 +581,8 @@ GET /api/departments/me
 ```json
 {
   "data": [
-    { "id": "d_platform", "name": "平台技术研发部", "path": "研发中心/平台技术研发部", "isPrimary": true, "isLeader": false, "positionName": "后端工程师" },
-    { "id": "d_qa", "name": "测试部", "path": "研发中心/测试部", "isPrimary": false, "isLeader": false, "positionName": "测试工程师" }
+    { "id": "d_platform", "name": "Platform Engineering", "path": "R&D Center/Platform Engineering", "isPrimary": true, "isLeader": false, "positionName": "Backend Engineer" },
+    { "id": "d_qa", "name": "Quality Assurance", "path": "R&D Center/Quality Assurance", "isPrimary": false, "isLeader": false, "positionName": "QA Engineer" }
   ]
 }
 ```
@@ -509,13 +590,13 @@ GET /api/departments/me
 **管理读接口示例**：取某人的任职，需要 `department.read`。
 
 ```http
-GET /api/departments/users/u_huanghaoran
+GET /api/departments/users/u_1024
 ```
 
 ```json
 {
   "data": {
-    "user": { "id": "u_huanghaoran", "name": "黄浩然", "username": "huanghaoran", "disabled": false },
+    "user": { "id": "u_1024", "name": "Member 1024", "username": "member1024", "disabled": false },
     "assignments": [
       { "departmentId": "d_platform", "positionId": "p_backend", "isPrimary": true, "isLeader": false },
       { "departmentId": "d_qa", "positionId": "p_tester", "isPrimary": false, "isLeader": false }
@@ -534,7 +615,7 @@ Content-Type: application/json
 {
   "members": {
     "default": { "departmentId": "d_admin_center" },
-    "groups": [{ "to": "leave", "assignmentIds": ["a_weixinran_hr"] }],
+    "groups": [{ "to": "leave", "assignmentIds": ["a_hr_0007"] }],
     "expected": { "count": 3, "version": "<打开面板时部门信息返回的 membersVersion>" }
   },
   "records": { "mode": "transfer", "departmentId": "d_admin_center" }
@@ -559,7 +640,7 @@ Content-Type: application/json
 | 400 | `ASSIGNMENT_DUPLICATED` | 同一人同一部门两项任职 | 去掉重复 |
 | 400 | `PRIMARY_DEPARTMENT_REQUIRED` | 有任职但主部门不是恰好一个 | 指定一个主部门 |
 | 400 | `POSITION_DISABLED` / `POSITION_IN_USE` | 新任职选了停用职位 / 删除用过的职位 | 换职位 / 改为停用 |
-| 400 | `USER_NOT_ELIGIBLE` | 服务账号或已删除账号 | 只选真人账号 |
+| 400 | `USER_NOT_ELIGIBLE` | 系统用户或已删除账号 | 只选用户 |
 | 400 | `MEMBER_DISPOSITION_REQUIRED` | 删除部门时有成员没有去向，`metadata.count` 为人数 | 设置默认去向或补齐分组 |
 | 400 | `REPORTING_CYCLE` | 写入会形成循环汇报，`code` 为 `FAILED_PRECONDITION`，`metadata.chain` 为环链 | 按链路调整 |
 | 400 | `DEPARTMENT_NOT_SELECTABLE` | 提交的部门不在业务来源范围内 | 只提交可选部门 |

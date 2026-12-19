@@ -62,12 +62,8 @@
           "path": "foundation/users"
         },
         {
-          "type": "page",
+          "type": "folder",
           "path": "foundation/departments"
-        },
-        {
-          "type": "page",
-          "path": "foundation/departments-pro"
         },
         {
           "type": "page",

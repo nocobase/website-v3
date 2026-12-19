@@ -1,5 +1,5 @@
 ---
-title: 部門（エンタープライズ版）
+title: 組織図とレポートライン
 status: placeholder
 minimumEdition: enterprise
 ---

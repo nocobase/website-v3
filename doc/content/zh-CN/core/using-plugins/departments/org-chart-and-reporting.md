@@ -1,6 +1,6 @@
 ---
-title: 部门（企业版）
-description: 接入企业版部门插件：了解它如何通过社区版扩展点接入，通过接口导入部门和成员，查询直属上级与汇报链并处理回落，处理被暂停的直属上级，规划升级、降级与重新启用。
+title: 组织架构与汇报关系
+description: 接入企业版部门插件：了解它如何通过社区版扩展点接入，放置组织架构和汇报关系页面，查询直属上级与汇报链并处理回落，处理被暂停的直属上级，规划升级、降级与重新启用。
 minimumEdition: enterprise
 ---
 
@@ -9,9 +9,10 @@ minimumEdition: enterprise
 ### 适用版本与前置条件
 
 - **版本与包**：NocoBase 3 企业版，需要企业版授权，包 `@nocobase/app-plugin-department-pro`。插件不预装，需要在应用中注册后执行迁移，方法见[管理插件](../../developing-apps/manage-plugins.md)。
-- **依赖社区版**：必须先注册并启用社区版 `@nocobase/app-plugin-department`。社区版的页面、数据范围、查询服务、组件和接口见[部门](department.md)，本文只写企业版增加的部分。
+- **依赖社区版**：必须先注册并启用社区版 `@nocobase/app-plugin-department`。社区版的页面、数据范围、查询服务、组件和接口见[部门与成员](members.md)，本文只写企业版增加的部分。企业版的数据导入接口也写在[部门与成员](members.md#通过接口导入部门和成员企业版)中。
 - **权限不变**：企业版不新增权限资源、动作、数据范围或人员范围类型。组织架构、汇报关系和冲突列表属于 `department.read`；导入、直属上级和重新对账属于 `department.manage`。
-- **界面操作**：管理员的操作步骤见[部门（企业版）用户指南](../../../manual/foundation/departments-pro.md)。
+- **用户与系统用户**：与社区版相同，「用户」指代表具体某个人的账号，服务账号、系统 API Key 等称为系统用户，定义见[部门与成员](members.md#适用版本与前置条件)。
+- **界面操作**：管理员的操作步骤见[组织架构与汇报关系用户指南](../../../manual/foundation/departments/org-chart-and-reporting.md)。
 
 ### 企业版如何扩展社区版
 
@@ -21,7 +22,7 @@ minimumEdition: enterprise
 | --- | --- | --- |
 | 直属上级 | 新表 `departmentDirectSuperiors`（人对人、有序，可暂停） | 服务端 `departmentExtensionsToken.superiorEdges` 登记 `direct` 上级边来源 |
 | 编辑成员的汇报线区 | 部门上级（只读）与直属上级 | 客户端 `memberEditorSections`；服务端 `memberEditor` 扩展段，随社区版保存接口在同一事务写入 |
-| Excel 导入 | 成员列表的 **从 Excel 导入** 按钮与面板；导入校验与执行接口 | 客户端 `memberListActions`，面板挂在社区版成员页的通用子路由下 |
+| 数据导入 | 成员列表的 **从 Excel 导入** 按钮与面板；导入校验与执行接口，用法见[通过接口导入部门和成员](members.md#通过接口导入部门和成员企业版) | 客户端 `memberListActions`，面板挂在社区版成员页的通用子路由下 |
 | 账号删除联动 | 删除指向被删账号的直属上级 | 服务端 `onUserRemoved` |
 | 组织架构、汇报关系 | 两个页面，追加到社区版的 **部门** 设置分组 | 客户端路由，降级时随插件注销消失 |
 | 写入一致性 | 直属上级写入与成环校验 | 服务端 `mutate`，与社区版共用写锁和事务 |
@@ -76,76 +77,7 @@ export function MemberReportingTab({ userId }: { userId: string }) {
 
 企业版的页面和接口同样可以用 `pnpm nocobase plugin eject department-pro --list` 列出并接管。
 
-**完成的标志**：「人事」菜单下出现组织架构；从客户端和服务端插件列表移除企业版后，这个菜单项和页签消失，没有失效链接。
-
-### 通过接口导入部门和成员
-
-**目标与前提**：人事系统每月把新组建的部门和人员同步过来。账号已在用户管理中创建；调用方持有 `department.manage`，可以用只授予这个动作的受限 API Key。
-
-```prompt
-人事系统每个月会导出新部门和人员，帮我做个同步：先检查一遍，有问题就把问题列出来，没问题再导入。
-```
-
-先校验，再执行。两个接口使用同一个请求体：
-
-```http
-POST /api/departmentPro/imports/validate
-Content-Type: application/json
-x-api-key: <受限 API Key>
-
-{
-  "departments": [
-    { "row": 3, "path": "研发中心/数据平台部" },
-    { "row": 4, "path": "研发中心/数据平台部/数据治理组" }
-  ],
-  "members": [
-    { "row": 3, "username": "zhaoguoqing", "path": "研发中心/数据平台部", "kind": "secondary", "head": "yes" },
-    { "row": 4, "username": "zhouzihan", "name": "周子涵", "path": "研发中心/数据平台部/数据治理组", "position": "后端工程师", "kind": "primary", "startedOn": "2026-12-01" }
-  ]
-}
-```
-
-- `row` 是源文件中的行号，用于回报问题。按模板填写时第 1 行是列名、第 2 行是填写说明，数据从第 3 行开始。
-- `path` 从一级部门写起，用 `/` 分隔。
-- `kind` 为 `primary`（主部门）或 `secondary`（兼任）；`head` 为 `yes`、`no` 或省略（不变）；`startedOn` 为日期。Excel 里的中文列值（「主部门」「是」）要由调用方先映射成这些枚举。
-- 一次最多 2,000 个部门、20,000 行成员，超出返回 400 `IMPORT_LIMIT_EXCEEDED`；请求体不超过 10 MB，超出返回 413 `BODY_TOO_LARGE`。
-
-校验接口不写入，返回：
-
-```json
-{
-  "data": {
-    "valid": true,
-    "issues": [],
-    "warnings": [],
-    "issueCountBySheet": { "departments": 0, "members": 0 },
-    "skippedCount": 0,
-    "summary": {
-      "newDepartments": 2, "newPositions": [], "joins": 2,
-      "primaryChanges": 1, "leaderChanges": 0, "positionChanges": 0, "startChanges": 0, "unchanged": 0
-    }
-  }
-}
-```
-
-`summary` 中各项计数的口径以实际返回为准，示例数字只作示意。`warnings` 每项为 `{ sheet, row, code, params }`，列出不阻止导入的提醒，例如自动新增的职位、姓名与账号不一致；具体 `code` 以随包 Skill 为准。
-
-`valid` 为 `true` 时，用同一请求体调用 `POST /api/departmentPro/imports`。成功返回 `{ data: { summary } }`，导入立即生效。
-
-导入中的问题按调用阶段从不同位置读取：
-
-| 阶段 | 问题在哪里 | 怎么处理 |
-| --- | --- | --- |
-| 校验接口 | 200 响应的 `data.valid` 为 `false`，问题在 `data.issues`；导入后会新出现循环汇报时，也是其中一项，`code` 为 `REPORTING_CYCLE`，链路在 `params` 中 | 按 `sheet`、`row`、`column` 修正源数据后重新校验 |
-| 执行接口 | 写锁内重新校验失败时返回 400 `IMPORT_INVALID`，问题在 `metadata.issues`（前 1,000 条，并给出总数），结构与 `data.issues` 相同；不写入任何数据 | 通常是校验之后别人改了数据；按问题修正后从校验接口重新开始 |
-
-导入不会返回普通保存时的 `REPORTING_CYCLE` 错误（`metadata.chain`）；那是编辑成员、部门信息等保存接口的错误，见[接口与错误处理](#接口与错误处理)。
-
-`issues` 每项为 `{ sheet, row, column, value, code, params }`，`code` 包括 `REQUIRED`、`USER_NOT_FOUND`、`USER_NOT_ELIGIBLE`、`PATH_INVALID`、`PATH_DUPLICATED`、`PARENT_NOT_FOUND`、`DEPARTMENT_NOT_FOUND`、`DUPLICATE_ROW`、`KIND_INVALID`、`MULTIPLE_PRIMARY`、`POSITION_NAME_INVALID`、`POSITION_DISABLED`、`HEAD_INVALID`、`DATE_INVALID`、`PARENT_ROW_INVALID`、`REPORTING_CYCLE`。界面上的错误表与这些字段一一对应：
-
-![原型示意：导入面板中的错误表，工作表、行、列、内容、问题各列对应校验接口返回的 issues 字段](/assets/manual/foundation/departments-pro/03-import-errors.png)
-
-**完成的标志**：有问题时校验接口返回 `valid: false` 和问题列表，数据不变；修正后执行导入，部门树出现新部门，`summary` 与校验时一致。
+**完成的标志**：「人事」菜单下出现组织架构；从客户端和服务端插件列表移除企业版后，这个菜单项和标签页消失，没有失效链接。
 
 ### 查询直属上级
 
@@ -180,25 +112,25 @@ const { levels, fallback } = result[applicantId];
 **目标与前提**：需要在别的系统里展示某人的完整向上汇报关系，或由 Agent 只读检查。调用方有 `department.read`。
 
 ```prompt
-帮我看看萧子墨往上的汇报关系，一共几级、有哪些人。
+帮我看看质检员 member1042 往上的汇报关系，一共几级、有哪些人。
 ```
 
 ```http
-GET /api/departmentPro/users/u_xiaozimo/reportingChain
+GET /api/departmentPro/users/u_1042/reportingChain
 ```
 
 ```json
 {
   "data": {
-    "subjectId": "u_xiaozimo",
+    "subjectId": "u_1042",
     "nodes": [
-      { "id": "u_xiaozimo", "name": "萧子墨", "username": "xiaozimo", "disabled": false, "positionName": "质检员", "departmentName": "苏州工厂", "isLeader": false, "level": 0, "isDirectSuperior": false },
-      { "id": "u_hanlixin", "name": "韩立新", "username": "hanlixin", "disabled": false, "positionName": "厂长", "departmentName": "苏州工厂", "isLeader": true, "level": 1, "isDirectSuperior": false },
-      { "id": "u_liangjing", "name": "梁静", "username": "liangjing", "disabled": false, "positionName": "部门经理", "departmentName": "测试部", "isLeader": true, "level": 1, "isDirectSuperior": true }
+      { "id": "u_1042", "name": "Member 1042", "username": "member1042", "disabled": false, "positionName": "Quality Inspector", "departmentName": "Plant Operations", "isLeader": false, "level": 0, "isDirectSuperior": false },
+      { "id": "u_0311", "name": "Member 0311", "username": "member0311", "disabled": false, "positionName": "Plant Manager", "departmentName": "Plant Operations", "isLeader": true, "level": 1, "isDirectSuperior": false },
+      { "id": "u_0207", "name": "Member 0207", "username": "member0207", "disabled": false, "positionName": "Quality Manager", "departmentName": "Quality Assurance", "isLeader": true, "level": 1, "isDirectSuperior": true }
     ],
     "edges": [
-      { "from": "u_xiaozimo", "to": "u_hanlixin", "kind": "department" },
-      { "from": "u_xiaozimo", "to": "u_liangjing", "kind": "direct" }
+      { "from": "u_1042", "to": "u_0311", "kind": "department" },
+      { "from": "u_1042", "to": "u_0207", "kind": "direct" }
     ],
     "stats": { "levels": 3, "people": 5, "dashed": 3 },
     "brokenEdges": 0
@@ -215,7 +147,7 @@ GET /api/departmentPro/users/u_xiaozimo/reportingChain
 - 不做数据范围过滤；账号不存在时返回 404。
 - 也可以用命令行或 Run 凭证只读调用。
 
-![原型示意：萧子墨的汇报关系图，工具条「往上 3 级到顶 · 5 人 · 3 条虚线汇报」对应接口返回的 stats](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
+![一位质检员的汇报关系图：工具条「往上 3 级到顶 · 5 人 · 3 条虚线汇报」对应接口返回的 stats](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
 
 **完成的标志**：返回的 `stats` 与页面工具条的数字一致，`nodes` 包含图中的每张卡片。
 
@@ -251,19 +183,9 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 
 ## 重要原理与实现
 
-### 导入的校验与事务
-
-- **解析位置**：模板和标好错误的文件都在浏览器里生成，浏览器解析 `.xlsx` 后只把 JSON 提交给服务端，服务端不保存上传文件。
-- **部门表**：按段从一级部门往下匹配活动部门；已存在的路径原样复用，不存在的末段新建；上级既不存在也不在部门表中时报 `PARENT_NOT_FOUND`。
-- **成员行**：部门必须已存在或由部门表新建，不会从成员行隐式建部门。
-- **只新建和补充**：不改名、不移动、不删除部门，不结束任何任职。同一人同一部门已有任职时，职位、开始日期只在填写时更新；负责人 `yes` 设置、`no` 取消、省略不变；主部门改到文件指定的部门，原主部门降为兼任。
-- **职位**：不存在的自动创建并启用，以提醒列出；已停用的报 `POSITION_DISABLED`。
-- **整体判断**：全部行通过后，把改动应用到草稿，与导入前对比；只有本次新出现的问题（循环汇报、主部门规则）阻止导入，数据中原有的问题不阻止。
-- **写入**：单事务批量写入，任一步失败整体回滚。主部门字段同步更新，权限刷新在提交后发布。
-
 ### 直属上级与部门上级的解析
 
-- 直属上级是人对人的有序关系，每人最多 10 位，只能是真人、未删除账号，不能是本人。
+- 直属上级是人对人的有序关系，每人最多 10 位，只能是未删除的用户，不能是系统用户或本人。
 - 与部门上级并存。`type: 'direct'` 时逐级取上级：此人有生效的直属上级就用直属上级，否则用部门上级；对下一层的每个人重复同样的规则。
 - 被暂停的直属上级保留数据，但不参与上级查询、成环判断、汇报图和候选灰显。
 - 直属上级随社区版的 `POST /api/departments/users/{userId}/replaceAssignments` 一起保存，写在 `extensions.direct = { superiorIds: string[] }` 中；`GET /api/departments/users/{userId}` 的 `extensions.direct` 返回 `{ superiorIds, suspended }`。
@@ -281,7 +203,7 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 | 场景 | 行为 |
 | --- | --- |
 | 社区版 → 企业版 | 迁移新建空的直属上级表；资源、动作、数据范围、人员范围和菜单都不变；没有直属上级时所有上级计算结果与社区版相同 |
-| 企业版 → 社区版 | 页签、菜单副本、导入按钮、汇报线区和 `direct` 上级边来源消失；直属上级数据保留但不参与计算，`type: 'direct'` 回落部门上级并标 `directSourceUnavailable` |
+| 企业版 → 社区版 | 标签页、菜单副本、导入按钮、汇报线区和 `direct` 上级边来源消失；直属上级数据保留但不参与计算，`type: 'direct'` 回落部门上级并标 `directSourceUnavailable` |
 | 停用期间 | 社区版写入不知道直属上级：删除账号不会清理直属上级，改负责人或主部门也不做混合成环校验 |
 | 重新启用 | 启动时在社区版的写锁内对账一次，完成后才登记 `direct` 上级边来源：删除指向已删除账号的直属上级；暂停位于环上的直属上级；只由部门上级构成的环只列入冲突列表，不阻止启用 |
 

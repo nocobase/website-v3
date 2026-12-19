@@ -1,13 +1,13 @@
 {
-  "title": "Departments and organization",
+  "title": "Departments",
   "pages": [
     {
       "type": "page",
-      "path": "department"
+      "path": "members"
     },
     {
       "type": "page",
-      "path": "department-pro"
+      "path": "org-chart-and-reporting"
     }
   ]
 }

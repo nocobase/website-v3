@@ -1,5 +1,6 @@
 ---
 title: Adjust flows in the designer
+minimumEdition: professional
 description: Adjust basic information, approval request fields, nodes, handlers, field permissions and notifications in the approval designer, and learn about the code view and the changes to hand to an Agent.
 ---
 

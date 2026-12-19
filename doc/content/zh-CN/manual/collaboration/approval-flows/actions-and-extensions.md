@@ -5,7 +5,7 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 
 ## 已支持的操作
 
-审批详情里出现哪些按钮由服务端决定：只显示当前身份、当前环节可以用的操作。下面的配置项写在 `flow.json` 里，在设计器的发起节点和各节点设置中都能修改。
+审批详情里出现哪些按钮由服务端决定：只显示当前身份、当前环节可以用的操作。下面的配置项写在 `flow.json` 里，专业版也可以在设计器的发起节点和各节点设置中修改。标为专业版的操作和配置项，只有社区版时不提供；在 `flow.json` 里写了这些配置项（包括设为 `false`），社区版检查会报 `FEATURE_UNAVAILABLE`。
 
 ### 发起人
 
@@ -14,7 +14,7 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 | 提交 | 在发起人范围内，审批已启用 | 发起节点的发起人（`start.initiators`） | — |
 | 存草稿、删除草稿 | 审批允许存草稿 | `start.draft`，默认允许 | — |
 | 撤回 | 审批进行中，且符合撤回规则 | `settings.withdraw`：第一个节点处理前（默认）、流程结束前、不允许 | 不需要 |
-| 催办 | 审批进行中，同一张审批单每小时一次 | — | 不需要 |
+| 催办（专业版） | 审批进行中，同一张审批单每小时一次 | — | 不需要 |
 | 重新提交 | 审批单被退回给申请人 | 可修改的字段由“退回修改”列的字段权限决定 | 不需要 |
 | 撤销申请 | 审批单被退回给申请人 | — | 不需要 |
 | 评论 | 能查看这张审批单 | — | 评论内容必填 |
@@ -27,13 +27,13 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 | 驳回 | 审批 | `actions.reject`（默认允许）、`actions.rejectNeedsComment` | 默认必填 |
 | 完成办理 | 办理 | `actions.doneNeedsComment` | 默认选填 |
 | 退回 | 审批、办理 | `actions.return`：申请人（默认）、上一个处理节点、走过的任一节点，或不允许 | 总是必填 |
-| 转交 | 审批、办理 | `actions.transfer`，默认允许 | 选填 |
-| 加签 | 审批、办理 | `actions.addSigner`：不允许（默认）、加签人处理后直接往下（`next`）、加签人提意见后回到我（`back`） | 选填 |
+| 转交（专业版） | 审批、办理 | `actions.transfer`，默认允许 | 选填 |
+| 加签（专业版） | 审批、办理 | `actions.addSigner`：不允许（默认）、加签人处理后直接往下（`next`）、加签人提意见后回到我（`back`） | 选填 |
 | 评论 | 任意 | — | 评论内容必填 |
 
-审批节点的审批方式（或签、会签、顺序会签、按比例、按人数）决定多人时如何得出这一步的结论；按比例或按人数时，一次驳回计为一张反对票。
+审批节点的审批方式决定多人时如何得出这一步的结论：或签、会签和顺序会签两版都有，按比例和按人数表决（`mode: "vote"`）由专业版提供；表决时一次驳回计为一张反对票。
 
-### 加签人
+### 加签人（专业版）
 
 | 加签方式 | 加签人能做什么 | 意见 |
 | --- | --- | --- |
@@ -48,22 +48,22 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 
 | 操作 | 需要的权限 | 意见 |
 | --- | --- | --- |
-| 转交（管理员） | `approvalFlows.documents/manage` | 选填 |
-| 指定处理人 | `approvalFlows.documents/manage`，环节有待指定处理人的任务 | 不需要 |
 | 终止 | `approvalFlows.documents/manage`，审批单进行中或退回修改 | 原因必填 |
-| 催办 | `approvalFlows.documents/manage`，不受频率限制 | 不需要 |
-| 重试外部同步 | `approvalFlows.documents/manage`，钩子登记的外部写入失败 | 不需要 |
-| 按人交接 | `approvalFlows.documents/view` 和 `handover` | 不需要 |
+| 转交（管理员，专业版） | `approvalFlows.documents/manage` | 选填 |
+| 指定处理人（专业版） | `approvalFlows.documents/manage`，环节有待指定处理人的任务 | 不需要 |
+| 催办（专业版） | `approvalFlows.documents/manage`，不受频率限制 | 不需要 |
+| 重试外部同步（专业版） | `approvalFlows.documents/manage`，钩子登记的外部写入失败 | 不需要 |
+| 按人交接（专业版） | `approvalFlows.documents/view` 和 `handover` | 不需要 |
 
-找不到处理人时转给管理员还是自动通过，由 `settings.onEmpty` 决定；处理人是申请人本人时照常处理还是自动通过，由 `settings.onApplicant` 决定；开启审批合并（`settings.dedupe`）后，同一个人在后续环节会沿用之前的意见自动通过。
+找不到处理人时怎么办由 `settings.onEmpty` 决定：社区版只有 `fail`（本次操作失败并回滚）；专业版还有 `admin`（转给管理员指定，专业版的默认值）和 `autoApprove`（自动通过）。处理人是申请人本人时照常处理还是自动通过，由 `settings.onApplicant` 决定，两版都有。开启审批合并（`settings.dedupe`，专业版）后，同一个人在后续环节会沿用之前的意见自动通过。
 
 ## 扩展方式
 
-编写钩子和自定义页面需要 `approvalFlows.flows/code` 权限。这个权限相当于应用内的系统管理员：钩子可以读写全部业务数据，只授予可信的人。
+钩子在社区版和专业版都可以用，写在应用仓库的审批目录里；专业版在线编写钩子和自定义页面需要 `approvalFlows.flows/code` 权限。钩子可以读写全部业务数据，相当于应用内的系统管理员，只把编写钩子的权限交给可信的人。
 
 ### 钩子
 
-钩子写在审批目录的 `hooks/<时机>.ts` 中，每个时机一个文件，默认导出一个 `defineHook(...)`。钩子在当前操作的数据库事务里同步执行，失败时整次操作回滚，并把错误返回给操作人。
+钩子写在审批目录的 `hooks/<时机>.ts` 中，每个时机一个文件，默认导出一个从 `@nocobase/app-plugin-approvals/hooks` 引入的 `defineHook(...)`。钩子在当前操作的数据库事务里同步执行，失败时整次操作回滚，并把错误返回给操作人。
 
 | 时机 | 类型 | 何时运行 |
 | --- | --- | --- |
@@ -78,11 +78,11 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 - **拦截型**可以拒绝本次操作（`ctx.reject`），或计算并写入本环节不可编辑的字段，计算结果可以参与后续条件分支。
 - **后置型**用于和业务表联动，例如用 `ctx.writeBack(...)` 把审批单的值写回业务表，或调用服务端注册的函数（`ctx.fn(...)`，由插件用 `defineApprovalFunction` 注册）。
 - 钩子不能改变流程走向、处理人或审批单状态。条件分支节点没有钩子，抄送节点只有 `afterEnter` 和 `afterLeave`。
-- 钩子在服务端沙箱里运行，不能直接访问服务器或发网络请求。写其他数据库需要通过发件箱并准备回执表，失败的外部写入由管理员在审批详情里重试，见[跨库写回](operations.md#跨库写回)。
+- 钩子在服务端沙箱里运行，不能直接访问服务器或发网络请求。写其他数据库由专业版提供，需要通过发件箱并准备回执表，失败的外部写入由管理员在审批详情里重试，见[跨库写回](operations.md#跨库写回专业版)。
 
 启用前的确认弹窗会列出钩子相对当前版本新增和减少的连接、数据表与操作，审核时逐项核对。名称动态确定的表显示为星号，需要复核钩子代码，实际写入以审计记录为准。
 
-### 表单步骤页
+### 表单步骤页（专业版）
 
 每个环节的表单默认按字段权限自动生成。需要分组、分栏、自定义控件或实时提示时，给环节写一个页面：`steps/start.tsx` 用于发起和退回后重新提交，`steps/<节点 key>.tsx` 用于审批、办理或抄送节点。页面用 `@nocobase/approval-ui` 的组件摆放字段，只决定怎么显示，能看和能写的字段仍以字段权限为准。只调整发起表单的字段顺序时，在 `approval.json` 里设置 `startFormOrder` 即可。
 
@@ -90,10 +90,10 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 
 ### 自定义通知事件
 
-除了八类内置事件，插件可以注册自己的通知事件，例如“报销逾期”。在服务端 provider 的启动阶段调用：
+除了内置事件，插件可以注册自己的通知事件，例如“报销逾期”。在服务端 provider 的启动阶段调用：
 
 ```ts
-import { registerApprovalNoticeEvent } from '@nocobase/app-plugin-approval-flows/server';
+import { registerApprovalNoticeEvent } from '@nocobase/app-plugin-approvals/server';
 
 const handle = await registerApprovalNoticeEvent(app, {
   // 带命名空间的事件 key（如 expense.overdue）、接收人身份（沿用一个内置事件）、
@@ -101,4 +101,4 @@ const handle = await registerApprovalNoticeEvent(app, {
 });
 ```
 
-注册后，这个事件出现在系统通知设置和设计器的通知页签里，适用的节点也可以单独覆盖。业务事务提交后调用 `handle.notify({ documentId, taskId, factId, variables })` 发送：节点事件传任务 ID，面向申请人的事件省略 `taskId`；同一次事件重试时使用相同的 `factId`。接收人、锁定版本、文案、语言、可见字段和渠道由审批插件确定。应用关闭时调用 `handle.unregister()`。
+注册后，这个事件出现在系统通知设置里；专业版的设计器通知页签里也会出现，适用的节点可以单独覆盖。业务事务提交后调用 `handle.notify({ documentId, taskId, factId, variables })` 发送：节点事件传任务 ID，面向申请人的事件省略 `taskId`；同一次事件重试时使用相同的 `factId`。接收人、锁定版本、文案、语言、可见字段和渠道由审批插件确定。应用关闭时调用 `handle.unregister()`。

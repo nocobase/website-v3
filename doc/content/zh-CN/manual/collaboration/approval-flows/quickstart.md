@@ -3,23 +3,29 @@ title: 快速开始
 description: 注册审批插件，用 Agent 一句话生成请假审批，激活后发起一张审批单并审批通过。
 ---
 
-下面从注册插件开始，用 Agent 生成一个请假审批，激活后由员工发起、部门经理审批通过。需要一个专业版或企业版的 NocoBase 3 应用，以及应用的源码目录；操作审批管理的账号需要审批的查看、新建、设计和发布权限（管理员账号默认都有）。
+下面从注册插件开始，用 Agent 生成一个请假审批，激活后由员工发起、部门经理审批通过。需要一个 NocoBase 3 应用和它的源码目录，社区版、专业版和企业版都可以；操作审批管理的账号需要审批的查看和发布权限（管理员账号默认都有）。
 
 ## 注册插件
 
 在应用根目录执行：
 
 ```bash
-pnpm nocobase plugin register approval-flows
+pnpm nocobase plugin register approvals
+```
+
+专业版和企业版应用已预装审批的两个包。要使用设计器、在线 Agent 等专业版功能，再注册专业版插件：
+
+```bash
+pnpm nocobase plugin register approvals-pro
 ```
 
 然后检查三处注册，缺一处都不完整：
 
 | 位置 | 应当看到 | 缺少时 |
 | --- | --- | --- |
-| `package.json` | `dependencies` 里有 `@nocobase/app-plugin-approval-flows` | 部署时装不上插件 |
-| `server/plugins.ts`、`client/plugins.ts` | 都注册了审批插件 | 没有待办中心、审批管理和审批接口 |
-| `cli/plugins.ts` | 默认导出了 `@nocobase/app-plugin-approval-flows/cli` | 没有 `approval-flows` 命令；构建可以成功，但产物里不带审批定义 |
+| `package.json` | `dependencies` 里有 `@nocobase/app-plugin-approvals`（专业版还有 `@nocobase/app-plugin-approvals-pro`） | 部署时装不上插件 |
+| `server/plugins.ts`、`client/plugins.ts` | 都注册了审批插件；专业版两处都注册了专业版插件 | 没有待办中心、审批管理和审批接口；专业版功能只在一端生效 |
+| `cli/plugins.ts` | 默认导出了 `@nocobase/app-plugin-approvals/cli`（专业版还有 `@nocobase/app-plugin-approvals-pro/cli`） | 没有 `approvals` 命令；构建可以成功，但产物里不带审批定义。专业版没有登记时，离线检查不认识专业版的配置 |
 
 建议同时在 `server/config/index.ts` 里登记审批的配置段，让 `pnpm nocobase config check` 能检查 `config.yml` 里的 `approvals` 配置，写法见[参考](reference.md#配置项与环境变量)。
 
@@ -27,26 +33,31 @@ pnpm nocobase plugin register approval-flows
 
 ## 用 Agent 一句话生成请假审批
 
-在线 Agent 和本地的 Coding Agent 都能完成这一步，区别见[用 Agent 创建和调整流程](design-with-agent.md#两种用法)。用在线 Agent 时，打开 **系统设置 › 审批**，在“流程”页签点 **✦ 和 Agent 说需求**；用本地 Coding Agent 时，在应用仓库里直接对它说。
+在应用仓库里对本地 Coding Agent（如 Claude Code、Codex）说，社区版和专业版都可以：
 
 ```prompt
 帮我建一个请假审批：员工填写请假类型、开始日期、结束日期、天数和事由，可以上传证明材料。先由部门经理审批，通过后抄送人事。
 ```
 
-应用里没有对应的“部门经理”或“人事”角色时，Agent 会先问你由谁处理，确认后再继续。完成后，Agent 会回复：
+应用里没有对应的“部门经理”或“人事”角色时，Agent 会先问你由谁处理，确认后再继续。Agent 在 `approvals/leave/` 下写好审批目录，运行检查和测试，然后回复：
 
-- 新审批的名称、key 和候选版本号（第一次创建是 V1），以及打开设计器的链接；
-- 检查结果、模拟走过的路径和测试结果；
+- 新审批的名称和 key；
+- 检查和测试的结果；
 - 它按常见做法补充的内容，例如字段说明和审批单标题，供你调整；
-- 需要你完成的事，例如给某个环节补人、审核后启用。
+- 需要你完成的事，例如给某个环节补人。
+
+重新启动应用（开发时重启 `pnpm dev`），应用会导入这个审批。
+
+专业版也可以用应用内的在线 Agent 完成这一步：打开 **系统设置 › 审批**，在“流程”页签点 **✦ 和 Agent 说需求**，说同样的需求。在线 Agent 直接在应用里生成候选版本，不需要重启。两种用法的区别见[用 Agent 创建和调整流程](design-with-agent.md#两种用法)。
 
 ## 激活并开启提交
 
-1. 打开 Agent 给出的设计器链接，查看字段、流程和处理人。页头提示还有问题要处理时，点开逐项修复。
-2. 点页头的 **启用**。确认弹窗列出这个版本的变更摘要、它要访问的数据和最近一次测试结果。
-3. 保持勾选 **同时启用此审批流程**，确认。
+新审批导入后，V1 就是当前版本，但审批处于停用状态，别人还看不到它：
 
-启用后，V1 成为当前版本，审批也开始接受提交。只启用版本、不勾选这一项时，审批仍然关闭，别人看不到它。
+1. 打开 **系统设置 › 审批** 的“流程”页签，找到“请假”，点开查看字段、流程和处理人。
+2. 打开“请假”这一行的启用开关。
+
+专业版在可在线修改的环境里（开发环境默认如此），导入或在线 Agent 生成的是一个待启用的候选版本：打开设计器，页头提示还有问题要处理时点开逐项修复；然后点页头的 **启用**，在确认弹窗里核对变更摘要、要访问的数据和最近一次测试结果，保持勾选 **同时启用此审批流程** 后确认。只启用版本、不勾选这一项时，审批仍然关闭。
 
 ## 发起一单并审批通过
 

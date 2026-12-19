@@ -7,27 +7,27 @@ description: 审批插件的命令行、配置项与环境变量、权限、审�
 
 ### 本地命令
 
-在应用仓库根目录运行 `pnpm nocobase approval-flows <命令>`。这些命令读写本地文件和开发数据库，不登录、不检查审批权限，只能写开发环境的应用。加 `--json` 输出结构化结果：成功时读 `result`，失败时读 `error.code` 和 `error.details`。
+在应用仓库根目录运行 `pnpm nocobase approvals <命令>`。这些命令读写本地文件和开发数据库，不登录、不检查审批权限，只能写开发环境的应用。加 `--json` 输出结构化结果：成功时读 `result`，失败时读 `error.code` 和 `error.details`。专业版的命令需要在 `cli/plugins.ts` 里同时登记两个审批插件。
 
-| 命令 | 作用 |
-| --- | --- |
-| `info` | 查看应用和审批目录的信息 |
-| `options [--include-collections]` | 列出角色及成员数，可附带可导入字段的业务表 |
-| `data options` | 列出钩子可以读写的业务表、字段和操作 |
-| `people --q <名字>` | 按名字查找用户，得到用户 ID |
-| `check [dir]` | 检查一个审批目录，或审批目录下的每个审批。`--offline` 只检查文件，`--env-file prod` 检查 `env.prod.json` 的人员，`--version <no>` 按已保存的人员检查而不交付。有错误时退出码为 1 |
-| `test [dir]` | 在临时 SQLite 数据库里运行 `tests/` 下的用例。`--only <id>`、`--tag <tag>` 选择用例。用例失败时退出码为 1 |
-| `simulate <key> <no> --file <json>` | 按给定的申请人和字段值计算路径、处理人和事件，不产生审批单 |
-| `diff <key> <no>` | 和父版本比较；`--against <no>` 和指定版本比较，`--dir <path>` 和本地目录比较 |
-| `versions list <key>` | 列出版本、当前版本、状态、冻结和 revision |
-| `versions env set <key> <no> --file <json>` | 设置某个版本的人员，需带最新 revision |
-| `pull <key>`、`status <key>`、`push <key>` | 本地目录与版本同步，见[版本、发布与交付](versions.md#本地与线上同步) |
-| `build` | 构建钩子：检查全部审批并复制到 `dist/approvals/`，生成 `manifest.json`。注册 CLI 后随 `pnpm build` 自动运行 |
-| `verify <dir>` | 核对构建产物里的审批与当前检出是否一致 |
+| 命令 | 版本 | 作用 |
+| --- | --- | --- |
+| `info` | 社区版 | 查看应用和审批目录的信息 |
+| `options [--include-collections]` | 社区版 | 列出角色及成员数，可附带可导入字段的业务表 |
+| `data options` | 社区版 | 列出钩子可以读写的业务表、字段和操作 |
+| `people --q <名字>` | 社区版 | 按名字查找用户，得到用户 ID |
+| `check [dir]` | 社区版 | 检查一个审批目录，或审批目录下的每个审批。`--offline` 只检查文件，`--env prod` 检查 `env.prod.json` 的人员（专业版），`--version <no>` 按已保存的人员检查而不交付。有错误时退出码为 1 |
+| `test [dir]` | 社区版 | 在临时 SQLite 数据库里运行 `tests/` 下的用例。`--only <id>`、`--tag <tag>` 选择用例。用例失败时退出码为 1 |
+| `versions list <key>` | 社区版 | 列出版本、当前版本、状态、冻结和 revision |
+| `versions env set <key> <no> --file <json>` | 社区版 | 设置未冻结版本的人员，需带最新 revision |
+| `build` | 社区版 | 构建钩子：检查全部审批并复制到 `dist/approvals/`，生成 `manifest.json`。注册 CLI 后随 `pnpm build` 自动运行 |
+| `verify <dir>` | 社区版 | 核对构建产物里的审批与当前检出是否一致 |
+| `simulate <key> <no> --file <json>` | 专业版 | 按给定的申请人和字段值计算路径、处理人和事件，不产生审批单 |
+| `diff <key> <no>` | 专业版 | 和父版本比较；`--against <no>` 和指定版本比较，`--dir <path>` 和本地目录比较 |
+| `pull <key>`、`status <key>`、`push <key>` | 专业版 | 本地目录与版本同步，见[版本、发布与交付](versions.md#本地与线上同步) |
 
-### 应用 CLI 命令
+### 应用 CLI 命令（专业版）
 
-运行中的应用通过应用 CLI 提供 `approvals …` 命令，在线 Agent 也用这些命令。它们以调用者的身份执行，逐个检查审批权限，用 `approvals --help` 查看当前身份可用的命令。
+注册专业版插件后，运行中的应用通过[应用 CLI](../../agent/app-cli.md) 提供 `approvals …` 命令，在线 Agent 也用这些命令。它们以调用者的身份执行，逐个检查审批权限，用 `approvals --help` 查看当前身份可用的命令。只有社区版时没有这些命令。
 
 | 分组 | 命令 |
 | --- | --- |
@@ -42,29 +42,31 @@ description: 审批插件的命令行、配置项与环境变量、权限、审�
 
 ## 配置项与环境变量
 
-配置写在 `config.yml` 的 `approvals` 段，改后重启应用生效。环境变量优先于 `config.yml`；设置了但为空的 `APPROVALS_*` 变量会阻止应用启动。
+配置写在 `config.yml` 的 `approvals` 段，改后重启应用生效。环境变量优先于 `config.yml`；设置了但为空的 `APPROVALS_*` 变量会阻止应用启动。社区版出现专业版的配置项时报 `FEATURE_UNAVAILABLE`，应用不启动。
 
-| 配置项 | 取值 | 默认 | 环境变量 | 说明 |
-| --- | --- | --- | --- | --- |
-| `editable` | `true` / `false` | 开发环境 `true`，其他 `false` | `APPROVALS_EDITABLE` | 设计器和 Agent 能否修改定义 |
-| `import.enabled` | `true` / `false` | `true` | `APPROVALS_IMPORT` | 启动时是否从审批目录导入 |
-| `import.activate` | `auto` / `manual` | `auto` | `APPROVALS_IMPORT_ACTIVATE` | 仅导入模式下，自动选用通过校验的交付，或等人审核 |
-| `import.only` | `all` / `new` | 开发环境 `new`，其他 `all` | `APPROVALS_IMPORT_ONLY` | 已废弃，不再限制导入范围 |
-| `agent` | `true` / `false` | `true` | — | Agent 能否新建审批、修改候选版本 |
-| `agentMaxSteps` | 正整数 | `48` | `APPROVALS_AGENT_MAX_STEPS` | 在线 Agent 每轮对话的模型步数上限 |
-| `dir` | 路径 | 开发时 `approvals/`，部署时 `dist/approvals/` | `APPROVALS_DIR` | 审批目录，相对路径按应用根目录解析 |
-| `env.file` | 名称 | 不设置，读 `env.json` | `APPROVALS_ENV_FILE` | 例如 `prod` 读 `env.prod.json`，文件不存在时不提供人员 |
-| `ui.packages` | npm 包名列表 | `[]` | `APPROVALS_UI_PACKAGES`（逗号分隔） | 自定义页面还能导入的包，需装在应用的 `dependencies` 里；`lucide-react` 总是可用 |
+| 配置项 | 版本 | 取值 | 默认 | 环境变量 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| `import.enabled` | 社区版 | `true` / `false` | `true` | `APPROVALS_IMPORT` | 启动时是否从审批目录导入 |
+| `import.activate` | 社区版 | `auto` / `manual` | `auto` | `APPROVALS_IMPORT_ACTIVATE` | 仅导入模式下，自动选用通过校验的交付，或等人审核 |
+| `import.only` | 社区版 | `all` / `new` | 开发环境 `new`，其他 `all` | `APPROVALS_IMPORT_ONLY` | 已废弃，不再限制导入范围 |
+| `dir` | 社区版 | 路径 | 开发时 `approvals/`，部署时 `dist/approvals/` | `APPROVALS_DIR` | 审批目录，相对路径按应用根目录解析 |
+| `editable` | 专业版 | `true` / `false` | 开发环境 `true`，其他 `false` | `APPROVALS_EDITABLE` | 设计器和 Agent 能否修改定义；社区版固定为 `false` |
+| `agent` | 专业版 | `true` / `false` | `true` | — | 在线 Agent 能否新建审批、修改候选版本 |
+| `agentMaxSteps` | 专业版 | 正整数 | `48` | `APPROVALS_AGENT_MAX_STEPS` | 在线 Agent 每轮对话的模型步数上限 |
+| `env.file` | 专业版 | 名称 | 不设置，读 `env.json` | `APPROVALS_ENV_FILE` | 例如 `prod` 读 `env.prod.json`，文件不存在时不提供人员 |
+| `ui.packages` | 专业版 | npm 包名列表 | `[]` | `APPROVALS_UI_PACKAGES`（逗号分隔） | 自定义页面还能导入的包，需装在应用的 `dependencies` 里；`lucide-react` 总是可用 |
 
-在应用的 `server/config/index.ts` 里登记配置段后，`pnpm nocobase config check` 才会校验 `approvals`，`config set approvals.<item>=<value>` 写入前会校验，`config variables` 会列出这些环境变量：
+在应用的 `server/config/index.ts` 里登记配置段后，`pnpm nocobase config check` 才会校验 `approvals`，`config set approvals.<item>=<value>` 写入前会校验，`config variables` 会列出这些环境变量。社区版用 `defineApprovalsConfig`：
 
 ```ts
-import { defineApprovalsConfig } from '@nocobase/app-plugin-approval-flows/server';
+import { defineApprovalsConfig } from '@nocobase/app-plugin-approvals/server';
 
 const approvals: ReturnType<typeof defineApprovalsConfig> =
   defineApprovalsConfig();
 // 在 defaultAppConfigs 的类型里加上 approvals: ReturnType<typeof approvals>，并把 approvals 加进它的配置段。
 ```
+
+注册了专业版插件时，改用 `@nocobase/app-plugin-approvals-pro/server` 导出的 `defineApprovalsProConfig()`，命令行和服务端才会共用专业版的配置项；仍用社区版的工厂时，启动时会列出缺少的配置项。
 
 没有登记时，审批插件仍然读取并使用这一段，但 `config check` 只提示 `approvals` 不是已知的配置段，`config set` 写入时不做审批相关的检查，空的 `APPROVALS_*` 变量要到启动时才被拦下。登记后，这两个命令也会拦截空变量。用到审批插件的应用都建议登记。
 
@@ -74,24 +76,25 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 
 审批的权限在 **系统设置 › 角色和权限** 中授予：在“系统设置”页签里，“审批管理”一行同时列出“审批流程”和“审批”两项业务的操作。至少勾选“查看审批流程”或“查看全部审批”之一，角色才能打开审批管理。待办中心不需要授权，所有登录的人都能打开。
 
-| 业务 | 界面名称（动作） | 能做什么 | 授予 Agent |
-| --- | --- | --- | --- |
-| 审批流程（`approvalFlows.flows`） | 查看审批流程（`view`） | 打开审批管理的“流程”页签和设计器，查看审批、版本和设置 | 默认授予 |
-| | 新建审批流程（`create`） | 新建审批 | 默认授予 |
-| | 设计草稿（`design`） | 修改未冻结版本的字段、流程、权限和界面，不含代码 | 默认授予 |
-| | 编写界面代码（`code`） | 编写自定义表单页和钩子的代码；相当于应用内的系统管理员 | 默认授予 |
-| | 配置审批人员（`configure`） | 配置版本在本环境的指定人员，定义只读的环境也可以 | 默认授予 |
-| | 启停审批流程版本（`publish`） | 启用版本、启停审批、回滚、导入 | 只能由人 |
-| | 删除审批流程（`delete`） | 删除没有审批单的审批 | 只能由人 |
-| 审批（`approvalFlows.documents`） | 查看全部审批（`view`） | 打开审批管理的“审批”页签，查看全部审批单和详情 | — |
-| | 管理审批（`manage`） | 转交（管理员）、指定处理人、终止、重试外部同步 | 只能由人 |
-| | 按人交接（`handover`） | 按人交接，还需要“查看全部审批” | 只能由人 |
+| 业务 | 界面名称（动作） | 版本 | 能做什么 | 授予在线 Agent |
+| --- | --- | --- | --- | --- |
+| 审批流程（`approvalFlows.flows`） | 查看审批流程（`view`） | 社区版 | 打开审批管理的“流程”页签和版本页（专业版为设计器），查看审批、版本和设置 | 默认授予 |
+| | 启停审批流程版本（`publish`） | 社区版 | 启用版本、启停审批、回滚；专业版还可以导入 | 只能由人 |
+| | 配置审批人员（`configure`） | 社区版 | 配置版本在本环境的指定人员，定义只读的环境也可以 | 默认授予 |
+| | 删除审批流程（`delete`） | 社区版 | 删除没用过的非当前版本，删除没有审批单的审批 | 只能由人 |
+| | 新建审批流程（`create`） | 专业版 | 新建审批 | 默认授予 |
+| | 设计草稿（`design`） | 专业版 | 修改未冻结版本的字段、流程、权限和界面，不含代码 | 默认授予 |
+| | 编写界面代码（`code`） | 专业版 | 编写自定义表单页和钩子的代码；相当于应用内的系统管理员 | 默认授予 |
+| 审批（`approvalFlows.documents`） | 查看全部审批（`view`） | 社区版 | 打开审批管理的审批单列表，查看全部审批单和详情 | — |
+| | 管理审批（`manage`） | 社区版 | 终止审批单；专业版还可以转交（管理员）、指定处理人、重试外部同步 | 只能由人 |
+| | 按人交接（`handover`） | 专业版 | 按人交接，还需要“查看全部审批” | 只能由人 |
+| 审批委托（`approvalFlows.delegations`） | 查看审批委托、修改审批委托 | 专业版 | 查看和修改个人的审批委托规则 | — |
 
-设计和启用还要求有 `view`，`code` 还要求有 `design`。在设计器里按角色选人时，角色列表来自审批自己的接口，不需要额外的“查看用户”权限。
+在线 Agent 由专业版提供。设计和启用还要求有 `view`，`code` 还要求有 `design`。在设计器里按角色选人时，角色列表来自审批自己的接口，不需要额外的“查看用户”权限。
 
 ## 文件格式
 
-每个审批是 `approvals/<key>/` 下的一组文本文件，`check` 会对照格式检查并给出文件、行号和位置。
+每个审批是 `approvals/<key>/` 下的一组文本文件，`check` 会对照格式检查并给出文件、行号和位置。`notifications.json`、`env.<name>.json`、`steps/` 和 `connections/` 只在注册了专业版插件时可用；社区版遇到它们，以及 `mode: "vote"`、`settings.dedupe`、`actions.transfer`、`actions.addSigner`、节点 `notifications` 等专业版配置项时报 `FEATURE_UNAVAILABLE`。删除不用的配置项时连同键一起删掉，即使值为 `false`。
 
 ### approval.json
 
@@ -109,7 +112,7 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 
 ### flow.json
 
-流程。顶层有 `start`（发起人和是否允许草稿）、`settings`（撤回规则、审批合并、找不到处理人时、处理人是申请人时）和 `nodes`。节点类型为 `approve`（审批）、`handle`（办理）、`branch`（条件分支）和 `cc`（抄送），每个节点有稳定的 `key`。处理人写在 `assignee`：`{ "type": "role", "role": "<角色>" }` 或 `{ "type": "users" }`（具体的人写在人员文件里）。可用操作写在节点的 `actions`，节点级通知写在 `notifications`。
+流程。顶层有 `start`（发起人和是否允许草稿）、`settings`（撤回规则、审批合并、找不到处理人时、处理人是申请人时）和 `nodes`。节点类型为 `approve`（审批）、`handle`（办理）、`branch`（条件分支）和 `cc`（抄送），每个节点有稳定的 `key`。处理人写在 `assignee`：`{ "type": "role", "role": "<角色>" }` 或 `{ "type": "users" }`（具体的人写在人员文件里）。专业版还支持按表单人员字段（`userField`）和环境范围（`envScope`）选人；按上级（`manager`）没有提供，检查会报错。可用操作写在节点的 `actions`，节点级通知写在 `notifications`。
 
 ```json
 {
@@ -146,7 +149,7 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 
 ### notifications.json
 
-可选，审批级的通知默认值，按事件写在 `events` 下：`channels` 是渠道类型数组（`[]` 表示不发送），`title` 和 `body` 是文案 key。节点级覆盖写在 `flow.json` 的节点上。
+可选，专业版。审批级的通知默认值，按事件写在 `events` 下：`channels` 是渠道类型数组（`[]` 表示不发送），`title` 和 `body` 是文案 key。节点级覆盖写在 `flow.json` 的节点上。
 
 ```json
 {
@@ -159,7 +162,7 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 
 ### env.json
 
-本环境的指定人员，用用户名：发起人写在 `start.users`，节点写在 `nodes.<节点 key>.users`，范围条件写在 `scopes`。`env.<name>.json` 是某个环境的人员，由 `APPROVALS_ENV_FILE` 选择。人员文件不计入定义的 hash，`push` 和 `pull` 不写它。
+本环境的指定人员，用用户名：发起人写在 `start.users`，节点写在 `nodes.<节点 key>.users`，范围条件写在 `scopes`。`env.<name>.json` 是某个环境的人员，由 `APPROVALS_ENV_FILE` 选择，只在专业版可用。人员文件不计入定义的 hash，`push` 和 `pull` 不写它。
 
 ```json
 {
@@ -202,15 +205,15 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 | 事件 | 何时发送 | 接收人 | 节点可覆盖 |
 | --- | --- | --- | --- |
 | `todo` | 出现可以处理的待办，包括顺序审批轮到下一人、转交或指定处理人后 | 任务的处理人 | 审批、办理 |
-| `urge` | 催办登记成功 | 被催办的处理人 | 审批、办理 |
-| `unassigned` | 找不到处理人，转给管理员指定 | 审批单管理员 | 审批、办理 |
+| `urge` | 催办登记成功（专业版） | 被催办的处理人 | 审批、办理 |
+| `unassigned` | 找不到处理人，转给管理员指定（专业版的 `onEmpty: "admin"`） | 审批单管理员 | 审批、办理 |
 | `cc` | 抄送节点发出抄送 | 抄送人 | 抄送 |
 | `approved` | 审批单通过 | 申请人 | — |
 | `rejected` | 审批单被驳回 | 申请人 | — |
 | `returned` | 审批单被退回给申请人修改 | 申请人 | — |
 | `terminated` | 管理员终止审批单 | 申请人 | — |
 
-应用默认文案在 **系统设置 › 通知 › 通知类型** 的审批分组里按语言设置；审批和节点上的设置覆盖应用默认值。文案可用 `{{document.title}}`、`{{values.<字段>}}`、`{{node.name}}`、`{{action.comment}}` 等变量，只能引用接收人可见的字段。申请人主动撤回或撤销申请不发结果通知。
+应用默认文案在 **系统设置 › 通知 › 通知类型** 的审批分组里按语言设置；专业版里，审批和节点上的设置覆盖应用默认值。文案可用 `{{document.title}}`、`{{values.<字段>}}`、`{{node.name}}`、`{{action.comment}}` 等变量，只能引用接收人可见的字段。申请人主动撤回或撤销申请不发结果通知。
 
 ## 错误码
 
@@ -223,9 +226,11 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 | `WITHDRAW_NOT_ALLOWED` | 撤回规则不允许撤回 |
 | `COMMENT_REQUIRED` | 这个操作必须填写意见 |
 | `FIELD_NOT_WRITABLE` | 提交了当前环节只读或隐藏的字段 |
-| `MODEL_INVALID` | 提交的数据不符合锁定版本的字段定义 |
-| `URGE_TOO_FREQUENT` | 一小时内已经催办过 |
+| `URGE_TOO_FREQUENT` | 一小时内已经催办过（专业版） |
 | `DOCUMENT_CHANGED` | 审批单已被别人处理或修改，刷新后再操作 |
+| `NO_ASSIGNEE` | 某一步找不到处理人，且审批设置为 `onEmpty: "fail"`（社区版只有这一种），本次操作回滚；给这个环节补人后重试 |
+| `VERSION_FROZEN` | 版本已有正式审批单，不能再改定义或人员；交付新版本，或（专业版）复制后修改 |
+| `FEATURE_UNAVAILABLE` | 用到了当前注册的插件没有提供的文件、字段或选项；按报出的文件、行列和 JSON 指针检查拼写，或注册专业版插件 |
 | `HOOK_REJECTED` | 拦截型钩子拒绝了这次操作，按返回的字段提示修改 |
 | `HOOK_FAILED` | 钩子编译或执行失败，查看诊断和日志 |
 | `DRAFT_CHANGED` | 版本的 revision 已过期，重新读取并合并后再保存 |

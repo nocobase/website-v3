@@ -1,5 +1,6 @@
 ---
 title: Custom form pages
+minimumEdition: professional
 description: Write a form page for an approval step with steps/*.tsx — when you need one, the @nocobase/approval-ui components, common patterns, what a page can import, compiling and previewing, limits and a complete expense claim example.
 ---
 

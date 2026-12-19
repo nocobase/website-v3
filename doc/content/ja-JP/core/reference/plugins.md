@@ -45,7 +45,8 @@ description: NocoBase 3 のプラグイン、その用途、組み込みかど�
 | パッケージ | 用途 |
 | --- | --- |
 | `@nocobase/app-plugin-approval` | 人による承認のタスクを、ポリシーと結果とともにレコードのライフサイクルに結び付けます。 |
-| `@nocobase/app-plugin-approval-flows` | 独自の承認申請モデルを持つ承認：バージョン付きの定義、タスクセンター、デザイナーを提供します。 |
+| `@nocobase/app-plugin-approvals` | 承認（コミュニティ版）：独自の承認申請モデルを持つ承認。バージョン付きの定義、タスクセンター、申請管理、リポジトリからの配信を提供します。 |
+| `@nocobase/app-plugin-approvals-pro` | 承認 Pro：`app-plugin-approvals` と一緒に登録し、デザイナー、オンライン編集と同期、オンライン Agent、投票、転送、追加承認者、委任、引き継ぎ、カスタムフォームページ、外部書き込みを追加します。 |
 | `@nocobase/app-plugin-lifecycle-coordination` | 独立した子プロセスを待つ親ライフサイクルを、条件分岐、しきい値・戦略による集約、協調キャンセル、復旧とともに連携します。 |
 | `@nocobase/app-plugin-task-center` | 複数の業務ソースから個人のタスクを集約し、既定のページ、ヘッダーの件数入口、照会 API、再利用可能な UI を提供します。 |
 

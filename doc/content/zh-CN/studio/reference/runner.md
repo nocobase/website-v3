@@ -140,6 +140,8 @@ nocobase-runner gc --ended --apply
 | `artifact-ttl` | `24h` | 工作目录闲置多久后清理可再生成的文件，支持 `30m`、`2d` 或 `off` |
 | `artifact-patterns` | `node_modules,.next,.turbo` | 要清理的目录名，逗号分隔；`default` 恢复默认 |
 
+在 Studio 中为这台运行环境[设置磁盘阈值](../configure/runtimes.md#设置资源阈值)后，Studio 的设置优先于本机的 `min-free-disk`。点「恢复默认」后，重新使用本机设置。
+
 `artifact-ttl` 清理保留代码检出目录，只移除匹配的目录。这些磁盘与清理设置无需重启。
 
 ## 注销与卸载

@@ -28,13 +28,13 @@ description: 用一条命令在自己的电脑上安装 Studio 试用，或使�
 curl -fsSL https://get.nocobase.com/studio | sh -s -- --lang zh-CN --mirror registry.cn-shanghai.aliyuncs.com --npm-registry https://registry.npmmirror.com/
 ```
 
-完成后，安装程序会输出要打开的地址和登录账号。
+首次安装时，安装程序会随机生成管理员密码。请保存终端最后显示的访问地址、管理员邮箱和初始密码。
 
 ### 打开 Studio
 
-打开输出的地址，用 `admin@nocobase.com` 和 `admin123` 登录，然后在「个人设置 › 账号与安全」修改密码。
+打开终端显示的地址，用该邮箱和初始密码登录。登录后，在「个人设置 › 账号与安全」修改密码。
 
-Gitea 也可以用同一邮箱和初始密码登录。
+本地 Gitea 使用相同的邮箱和初始密码。修改 Studio 密码不会改变 Gitea 的密码。
 
 **完成的标志**：首个对话中显示 Agent 的计划和带「开始」按钮的建议任务。
 

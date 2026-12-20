@@ -53,7 +53,7 @@ Teams can write their review standards or testing requirements as [skills](../pr
 
 ## Parallel tasks
 
-Runtimes pick up queued work. Multiple tasks can advance at once, each with its own branch and working directory.
+Multiple tasks can run in parallel, each with its own branch and working directory. Steps in one task [prefer the same runner](../configure/runtimes.md#runtime-selection), even when different Agents handle them.
 
 | Mechanism | Behavior |
 | --- | --- |
@@ -89,7 +89,7 @@ Members can add requirements, stop a run, or take over a task at any time. See [
 | --- | --- |
 | Checks fail or a PR has conflicts | Assign a fix. Notify the owner after three consecutive failing commits. |
 | The same step fails twice | Try another suitable Agent. If it fails again, mark the task Blocked. |
-| A coding tool runs out of quota | Keep the original runtime, session, and working directory. Resume after the known reset time, or let a person switch the Agent or runtime. |
-| A runtime goes offline | Return work to the queue for another runtime. |
+| A tool hits a rate limit during a run | If the reset time is known, Studio keeps the session and working directory while it waits. The owner can also switch Agents or runtimes. |
+| A runtime goes offline | Once the work returns to the queue, another eligible runtime can take over. |
 | Work remains unclaimed for 24 hours | Fail the run and notify the owner, who can retry, reassign, or cancel. |
 | Agents repeatedly hand work back and forth | By default, allow up to 20 runs triggered by Agent comments per task every 24 hours. Pause at the limit and ask the owner whether to continue. |

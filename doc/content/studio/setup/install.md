@@ -28,13 +28,13 @@ The one-command install sets up Studio on your own computer:
 curl -fsSL https://get.nocobase.com/studio | sh
 ```
 
-When it finishes, it prints the address to open and the sign-in.
+On the first installation, the installer generates a random administrator password. Save the Studio URL, administrator email, and initial password printed at the end.
 
 ### Open Studio
 
-Open the printed address and sign in with `admin@nocobase.com` and `admin123`. Then change the password under **Account settings › Account and security**.
+Open the Studio URL and sign in with the email and password from the terminal. Change your password under **Account settings › Account and security**.
 
-Gitea accepts the same email and initial password.
+Local Gitea uses the same email and initial password. Changing your Studio password leaves the Gitea password unchanged.
 
 **Done when**: the first conversation shows the Agent's plan and a suggested task with **Start**.
 

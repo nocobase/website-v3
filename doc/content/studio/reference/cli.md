@@ -40,10 +40,25 @@ Use `docs` for current commands and `--help` for arguments. `whoami --missing` g
 | `skill`, `variable`, `run` | Skills, variables, and run history |
 | `kb`, `memory` | Knowledge and project memory |
 | `git`, `pr`, `commit` | Repositories, PRs, and checks |
+| `report` | Delivery, runner distribution, and usage reports |
 | `quality` | Project tests, reports, core scenarios, metrics, and follow-ups |
 | `app`, `deploy`, `preview`, `env`, `release`, `build` | Applications, environments, artifacts, and delivery |
 | `conversation` | Runner Agent conversations |
 | `user`, `access`, `api-key` | Authorized administration operations |
+
+## Check runner distribution
+
+With permission to view reports, run this command to see how many tasks used multiple runners.
+
+```bash
+nb-studio report metrics
+```
+
+On the `Runners` line, `single-runner` is the share of tasks that stayed on one runner throughout. The `workers single-runner` figure counts only execution Agents.
+
+For example, if the two figures are 80% and 100%, some tasks used another runner for the Lead Agent. Within each task, all execution Agents stayed on one runner.
+
+Members who can view all runs also see how many workspaces exist on multiple runners, the number of extra copies, and the disk space those copies use.
 
 ## Inspect and retry a PR preview
 

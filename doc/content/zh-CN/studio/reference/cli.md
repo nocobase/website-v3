@@ -40,10 +40,25 @@ nb-studio whoami --missing
 | `skill`、`variable`、`run` | 技能、变量和运行记录 |
 | `kb`、`memory` | 知识库与项目记忆 |
 | `git`、`pr`、`commit` | 仓库、PR 和检查 |
+| `report` | 任务交付、执行机分配和用量统计 |
 | `quality` | 项目测试、报告、核心场景、指标和跟进任务 |
 | `app`、`deploy`、`preview`、`env`、`release`、`build` | 应用、环境、制品和交付 |
 | `conversation` | Runner Agent 会话 |
 | `user`、`access`、`api-key` | 授权范围内的管理操作 |
+
+## 查看执行机分配统计
+
+有报告查看权限的成员可以用以下命令统计跨执行机运行的任务数。
+
+```bash
+nb-studio report metrics
+```
+
+在输出的 `Runners` 行中，`single-runner` 表示全程使用同一台执行机的任务占比。`workers single-runner` 只统计执行 Agent，排除调度 Agent 临时换机的影响。
+
+如果两项占比分别为 80% 和 100%，说明有些任务的调度 Agent 换过机器，但每个任务的执行 Agent 始终在同一台机器上工作。
+
+有权查看全部运行记录的成员还可以看到重复保留的工作目录数量、多余副本数和占用空间。
 
 ## 查看和重试 PR 预览
 

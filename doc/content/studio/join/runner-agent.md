@@ -39,6 +39,8 @@ Review the tasks in the conversation. Select **Start** to hand them to the Lead 
 - Task starts, blockers, acceptance requests, and completion return to the conversation.
 - Archive inactive conversations and restore them when needed.
 
+On a phone, open a linked task and use **Back** to return to the conversation with your draft intact. If you’re previewing an attachment in the task, **Back** closes the preview first. Use **Back** again to return to the conversation.
+
 Archives are not permanent storage. Runner Agent conversations are deleted after 30 archived days by default. Save lasting decisions in tasks, the [knowledge base](../project/knowledge-base.md), or [project memory](../project/project-memory.md).
 
 Conversations are private by default. Sharing gives selected members a read-only snapshot; share again to include later messages. The Agent acts with your permissions. Linked tasks follow project permissions.

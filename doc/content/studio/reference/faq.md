@@ -49,6 +49,8 @@ glab ci trace 345 -R inventory-team/warehouse
 | Tool missing or signed out | Install and sign in as the service's system user, then check again |
 | Tool works in a terminal but not the service | Run `nocobase-runner service install` from the correct terminal |
 | Task does not start | Check status, predecessors, initialization, and queue reasons |
+| A task waits while other runners are idle | Check the [Agent queue](../use/my-tasks.md#agent-queue). Check whether the original runner is full or another step of the same task is still running there. See [How Studio selects a runtime](../configure/runtimes.md#runtime-selection). |
+| An online runner shows **Paused** | Check for **Low disk**, **Low memory**, or **High CPU** beside the status. Open **System resources** to check the [recovery conditions](../configure/runtimes.md#set-resource-thresholds). If disk space is low, [clean up workspaces](../configure/runtimes.md#inspect-and-maintain). |
 | Work pauses after many runs | Inspect the task run limit and repeated failures before continuing |
 | Tool quota exhausted | If the reset time is known, the issue waits for it. After three consecutive rate-limit failures, the owner can continue, change the Agent, or switch runners. Unpushed changes stay on the original runner. |
 
@@ -72,6 +74,6 @@ If a merged PR has not updated the task, allow time for synchronization and chec
 
 ## Email and delivery
 
-If invitation email fails, copy the invitation link. Invitations and password resets use the configured mailers; check SMTP credentials and the selected mailer in [Notifications and push](../admin/notifications.md).
+If an invitation shows **Email not sent**, copy the link and check `app.publicOrigin` and the mailer in `config.yml`. If password resets arrive but invitations do not, check whether `users.invitations.mailer` selects a different service. See [Invitation email](../admin/notifications.md#invitation-email).
 
 If a deployment is awaiting approval, ask an environment approver to review the application and artifact in their inbox. After production deployment, the lead must [record the version](../project/release.md#record-the-production-version) before delivery marks update.

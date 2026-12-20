@@ -3,7 +3,7 @@ title: Invite members
 description: Invite members to Studio and assign projects and roles.
 ---
 
-Once the project is ready, administrators can invite requesters and teammates. Before sending invitations, [configure invitation email](../admin/notifications.md#invitation-email).
+Once the project is ready, administrators can invite members by email or share an invitation link. To send email, [configure the Studio URL and mailer](../admin/notifications.md#invitation-email).
 
 ## Invite people
 
@@ -14,9 +14,9 @@ Once the project is ready, administrators can invite requesters and teammates. B
 
 ![Enter member email addresses and select their projects](https://static-docs.nocobase.com/studio-en-invite-20261111-normal-2x.webp)
 
-When email is configured, each address gets an email with a link to set a name and password and join. The link is valid for 7 days.
+If the result shows **Email not sent**, click **Copy invitation link** and share it directly with the invitee.
 
-If Studio has no email set up yet, the result shows **Email not sent**. Click **Copy invitation link** and send the link to your colleague yourself.
+The link is valid for 7 days. The invitee opens it and sets a name and password to join the team.
 
 ## Roles
 

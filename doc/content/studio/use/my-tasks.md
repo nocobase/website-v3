@@ -41,6 +41,8 @@ After an action, the task stays in place until you select another. Use the offer
 - **Board**: group by status and drag cards to change status.
 - **Agent queue**: see running and waiting work by Agent.
 
+For example, a parent issue may still be in **Backlog** when a subtask starts. **Split** lists the subtask under **In progress** with a link to its parent. You can also find the subtask by filtering by development owner or requester. **Table** expands the issue tree to show the active subtask.
+
 Studio remembers your view.
 
 <span id="agent-queue"></span>

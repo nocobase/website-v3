@@ -193,7 +193,7 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 ```
 
 ```http
-GET /api/departmentPro/changeLogs?dateFrom=2026-12-17&dateTo=2026-12-18&opType=job&page=1&pageSize=10
+GET /api/departmentPro/changeLogs?dateFrom=2026-12-17&dateTo=2026-12-18&opType=job&page=1&pageSize=20
 ```
 
 ```json
@@ -216,16 +216,16 @@ GET /api/departmentPro/changeLogs?dateFrom=2026-12-17&dateTo=2026-12-18&opType=j
       }
     }
   ],
-  "meta": { "page": 1, "pageSize": 10, "total": 2, "asOf": "1290", "timeZone": "America/New_York", "today": "2026-12-20" }
+  "meta": { "page": 1, "pageSize": 20, "total": 2, "asOf": "1290", "timeZone": "America/New_York", "today": "2026-12-20" }
 }
 ```
 
 （ID 和版本号为示意；`data` 只节选了一项，`meta` 省略了 `typeCounts` 和 `hasAny`。）
 
-- 最新的在前；同一次写入产生的几条记录共用 `version`，`seq` 从条数倒数到 1，所以只有一条时为 1。`type` 取 `dept`、`member`、`head`、`job`、`reporting`、`import`，`action` 是带类型前缀的具体动作，如 `job.rename`；`details` 按 `action` 记录改动内容，人名、部门路径和职位名是改动当时的值。
+- 最新的在前；同一次写入产生的几条记录共用 `version`，`seq` 从条数倒数到 1，所以只有一条时为 1。`type` 取 `dept`、`member`、`head`、`job`、`reporting`、`import`，`action` 是带类型前缀的具体动作，如 `job.rename`。`job` 和 `job.*` 是接口与存储中的值，不随界面文字变化；界面和导出文件中，这一类在英文下显示为 Job Title，中文下显示为「职位」。`details` 按 `action` 记录改动内容，人名、部门路径和职位名是改动当时的值。
 - `operator` 按记录里的操作人姓名或账号做不区分大小写的匹配；`operatorId` 只取某个账号的记录，优先于 `operator`，系统自动校正的记录为 `system`。账号候选用 `GET /api/departmentPro/changeLogOperators?q=…`，已删除的账号带 `current: false`。
 - `dateFrom`、`dateTo` 是 `YYYY-MM-DD`，含两端，按服务器时区 `meta.timeZone` 计算；`opType` 可以重复或用逗号分隔。
-- 第一页返回的 `meta.asOf` 固定了这次读取的快照，翻后续页时原样传回，期间新提交的记录不会让分页错位。`pageSize` 默认 10，最大 500。
+- 第一页返回的 `meta.asOf` 固定了这次读取的快照，翻后续页时原样传回，期间新提交的记录不会让分页错位。**变更记录** 页面默认每页 20 条；接口的 `pageSize` 最大 500。
 - 只读核对用这个列表接口分页即可。导出接口是给浏览器下载文件用的，见[变更记录导出](#变更记录导出)。
 
 **完成的标志**：返回的 `meta.total` 与页面在相同条件下显示的匹配条数一致，每条的操作内容与页面一致。

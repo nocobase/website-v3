@@ -18,7 +18,7 @@ NocoBase 提供用户、认证、权限、文件、通知、Agents 等插件，�
 | 数据库浏览 | [数据库浏览](data-and-files/database-explorer.md) | 查看数据库连接、表和字段 |
 | 文件 | [文件](data-and-files/file-management.md) | 上传、存储和访问文件 |
 | 通知 | [通知](notifications/notification.md)、[通知渠道](notifications/providers.md)、[站内信](notifications/in-app.md)、[浏览器推送](notifications/web-push.md) | 配置通知渠道、投递通知并接入收件箱与浏览器推送 |
-| 邮件 | [邮件](notifications/mail.md) | 发送邮件、同步邮箱及扩展邮件服务 |
+| 邮箱 | [邮箱](notifications/mail.md) | 连接个人工作邮箱，同步邮件、收发与查看团队邮箱 |
 | Agents | [Agents](agents-and-knowledge/agents.md) | 配置模型 API，或接入机器上的 Agent，使用对话与任务执行能力 |
 | 知识库 | [知识库](agents-and-knowledge/knowledge.md) | 管理文档空间、版本、搜索与变更审阅 |
 | 审批 | [审批](collaboration/approval.md) | 配置审批策略并处理审批结果 |
@@ -47,7 +47,7 @@ NocoBase 提供用户、认证、权限、文件、通知、Agents 等插件，�
 
 开发提示词用于当前应用目录中的 Coding Agent。先让它阅读项目 `AGENTS.md`、应用规则和当前安装版本随包提供的相关 Skills；没有开发 Skill 的能力以公开接口、类型与文档为准。第四章讨论 AI 帮助开发者使用插件时的约束，不要求插件本身具有 AI 功能。通用协作方法与检查流程见[持续开发应用](../../getting-started/develop-your-first-app.md#调整功能并继续迭代)和[测试](../developing-apps/testing-and-acceptance.md)。
 
-各插件提供的能力不同。例如，模板打印只提供实现指导；用户管理提供管理接口和邀请页，用户管理页面由应用接入；知识库和应用底座则提供可注册的页面。每篇会说明页面、数据和业务逻辑分别由谁负责。
+各插件提供的能力不同。例如，模板打印只提供实现指导；用户管理、知识库和应用底座则内置可注册的页面。每篇会说明页面、数据和业务逻辑分别由谁负责。
 
 本章按 2026-10-28 核对的源码整理，主仓库基线为 [`015404ecd`](https://github.com/nocobase/nocobase/tree/015404ecd0dbed33cc46831f73907329c577d375/packages/plugins)，审批另按商业插件公开契约核对。[Agents](agents-and-knowledge/agents.md)另有独立应用的实测基线、截图与下载源码。具体安装版本可能存在差异；文中的验证步骤用于检查你的应用，不表示所有插件集成都已经在本次文档整理中运行测试。
 

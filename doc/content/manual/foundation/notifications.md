@@ -11,7 +11,7 @@ The **Notifications** foundation alerts the right members through in-app message
 
 ## System settings
 
-Under **System settings › Communications › Notifications**, administrators manage notification channels, review notification templates and the delivery log, and adjust runtime settings. When deliveries have failed in the last 24 hours, a banner at the top of the page shows a reminder; click **Show failed deliveries** to go straight to them.
+Under **System settings › Communications › Notifications**, administrators manage notification channels, review notification templates and the delivery log, and adjust runtime settings. When deliveries have failed in the last 24 hours, a banner at the top of the page shows a reminder; click **Show failed deliveries** to look into them, or click the close button. Either way the banner goes away until a new delivery fails.
 
 ### Channels
 
@@ -34,7 +34,7 @@ The built-in and available channel types:
 
 ![Configuring an SMTP sending service while editing an email channel, with a note at the top of the dialog that this sender is also used for password resets and user invitations](https://static-docs.nocobase.com/notifications-email-channel.webp)
 
-- **Email channels**: adding an email channel also creates a sender, which **Password reset** and **User invitations** use as well. The first sender becomes the default automatically; to switch, turn on **Default sender** when editing another email channel. An email channel still used by **Password reset**, **User invitations**, or other channels cannot be deleted.
+- **Email channels**: adding an email channel also creates a sender, which **Password reset**, **Email verification**, and **User invitations** use as well. The first sender becomes the default automatically; to switch, turn on **Default sender** when editing another email channel. An email channel still used by **Password reset**, **Email verification**, **User invitations**, or other channels cannot be deleted.
 - **`config.yml` and environment variables**: channels and senders defined in `config.yml` can be overridden on the page and reverted with **Restore config.yml values** in the action menu. Fields set by environment variables are read-only.
 
 Click **Test** in the action menu to send a test notification, which is recorded in the **Delivery log**: **In-app messages**, **Email**, **SMS**, and **Browser push** go to the current administrator's inbox, account email, verified phone number, or subscribed devices; **Feishu group bot** and **DingTalk group bot** go to their groups.

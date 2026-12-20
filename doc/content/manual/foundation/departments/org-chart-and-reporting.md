@@ -215,7 +215,9 @@ People, department and job title names in each entry are the names at the time o
 3. Entries are grouped by date, calculated in the time zone of the application server; today's and yesterday's groups are labeled as today and yesterday. Grouping happens within the current page, so the count on the right of a group heading only covers that day's entries on this page. One page may contain several days, and entries for one day may span pages.
 4. The total number of entries is shown below the list. The list shows 20 entries per page by default; you can change the page size and move between pages.
 
-![The Change log tab: the main sample has 162 entries in total; the first page shows 10 entries under the Fri, Dec 18, 2026 group, of the types Position, Reporting and Member, all changed by Morgan Hayes; above are the operator search, Date range, Operation type and Export](/assets/manual/foundation/departments-pro/17-change-log-list.png)
+![The change log list: the capture copy has 168 entries without filters, and the bottom shows Showing 1–20 of 168 with the default 20 / page; the Today · Sun, Dec 20 group includes the types Member, Reporting, Dept head, Batch import and Job Title. The content area is scrolled down to show the pager, so the page title and tabs are out of view; red frames mark the Job Title type and 20 / page](/assets/manual/foundation/departments-pro/17-change-log-list.png)
+
+The screenshots in this section come from a capture copy that had an extra Excel import and a system correction, so it has 168 entries without filters, more than the 162 in the main sample.
 
 When there is nothing to show, the page tells you why:
 
@@ -229,27 +231,27 @@ The three filters can be used on their own or combined. Active filters appear as
 
 - **Operator**: type a name or username in the search box. The dropdown lists accounts that have made changes; pick one to see only that account's entries. If you do not pick one, the text you typed is matched against the operator names and usernames in the entries. Deleted accounts can still be found and are shown with the name they had at their last change.
 
-  ![Typing Morgan in the operator search box lists Morgan Hayes with the username morgan.hayes in the dropdown, and a By: Morgan tag appears below the filter bar](/assets/manual/foundation/departments-pro/18-change-log-operator.png)
+  ![Typing Morgan in the operator search box shows the hint Type a name or account, or pick below and lists Morgan Hayes with the username morgan.hayes; red frames mark the search box and the matching option](/assets/manual/foundation/departments-pro/18-change-log-operator.png)
 
 - **Date**: click **Date range** and use the quick ranges (all dates, today, the last 7 days, the last 14 days and this month), or click a start date and an end date in the calendar, then click **Done**. A dot under a date means there are entries on that day. Dates after today cannot be selected; for example, when today is the 20th, dates from the 21st onward cannot be selected. **Clear date** removes the date filter.
 
-  ![The date panel: the operator Morgan Hayes is already selected; December 17 to 18 is selected in the calendar, the 13th to the 18th have dots below them, and dates from the 21st onward are grayed out; quick ranges are at the top, and Clear date and Done at the bottom](/assets/manual/foundation/departments-pro/19-change-log-date-range.png)
+  ![The date panel: the operator Morgan Hayes is already selected; December 19 to 20, 2026 is selected in the calendar, the 20th has a dot below it, and dates from the 21st onward are future dates that cannot be selected; the quick ranges All dates, Today, Last 7 days, Last 14 days and This month are at the top, and Clear date and Done at the bottom; a red frame marks the date panel](/assets/manual/foundation/departments-pro/19-change-log-date-range.png)
 
 - **Operation type**: click **Operation type** and select one or more of the six types above.
 
-![Combined filters: operator Morgan Hayes, dates Dec 17 – Dec 18 and type Position give 2 matching entries, both job title renames on December 18](/assets/manual/foundation/departments-pro/20-change-log-combined-filters.png)
+![Combined filters: operator Morgan Hayes, dates Dec 19 – Dec 20 and type Job Title; below the filter bar are the three filter tags and 27 matching entries; the current page shows 20 of them, including two job title renames and several added job titles; a red frame marks the filter bar and tags](/assets/manual/foundation/departments-pro/20-change-log-combined-filters.png)
 
 ### Export CSV
 
 Click **Export** in the top right to export all entries that match the current filters into one CSV file, not just the current page. Without filters, all entries are exported.
 
 1. After you click **Export**, the button shows that the export is in progress, and the server starts generating the file. If you leave the page while it is being generated, you are asked first, and leaving cancels the export.
-2. When the file has been generated, the page shows **Generated N change log entries; the download is starting** (with filters, the message says the N entries matching the current filters were generated), and the browser starts downloading. This message only means the file was generated and the download has started; check your browser's download list to see whether the download finished.
+2. When the file has been generated, the page shows **Generated N change log entries; the download is starting** (with filters, **Generated N filtered change log entries; the download is starting**), and the browser starts downloading. This message only means the file was generated and the download has started; check your browser's download list to see whether the download finished.
 3. If the download does not start, click **Download again** in the message. You can download the file again for 15 minutes after it is generated; after that, the message says the file is no longer available and you need to export again.
 
-![Export completed in the capture copy: the list has 168 entries, and the bottom right shows Generated 168 change log entries; the download is starting, explaining that download progress is shown in the browser's download list and that the file can be downloaded again within 15 minutes, next to Download again](/assets/manual/foundation/departments-pro/21-change-log-export.png)
+![Exporting with the same combined filters: the bottom right shows Generated 27 filtered change log entries; the download is starting, explaining that download progress is shown in the browser's download list and that the file can be downloaded again within 15 minutes, with Download again below; a red frame marks the message](/assets/manual/foundation/departments-pro/21-change-log-export.png)
 
-The screenshot above comes from a capture copy that had an extra Excel import and a system correction, so it has 168 entries, more than the 162 in the main sample shown earlier.
+The export above contains the 27 entries matching the combined filters, not all 168 entries in the capture copy; clicking **Download again** gives a file identical to the first download.
 
 The exported file:
 

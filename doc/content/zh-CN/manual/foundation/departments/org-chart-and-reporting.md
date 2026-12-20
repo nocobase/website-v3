@@ -215,7 +215,9 @@ minimumEdition: enterprise
 3. 记录按日期分组，日期按应用服务器所在的时区计算，当天和前一天标为 **今天**、**昨天**。分组在当前页内进行，组标题右侧的条数只统计这一页里当天的记录；一页里可能有好几天，同一天的记录也可能跨页。
 4. 列表下方显示共有多少条，默认每页 20 条，可以调整每页条数和翻页。
 
-![变更记录标签页：主企业样本共 162 条，第一页显示 Fri, Dec 18, 2026 分组下的 10 条记录，包括 Position、Reporting、Member 三类，操作人都是 Morgan Hayes；上方是操作人搜索、Date range、Operation type 和 Export](/assets/manual/foundation/departments-pro/17-change-log-list.png)
+![变更记录列表：拍摄副本无筛选时共 168 条，底部显示 Showing 1–20 of 168，默认每页 20 条（20 / page）；Today · Sun, Dec 20 分组下有 Member、Reporting、Dept head、Batch import 和 Job Title 等类型。为露出分页控件，内容区向下滚动了，页面标题和标签页不在画面内；红框标出 Job Title 类型和 20 / page](/assets/manual/foundation/departments-pro/17-change-log-list.png)
+
+本节截图都来自另做过一次 Excel 导入和系统校正的拍摄副本，无筛选时共 168 条，比主样本的 162 条多。
 
 页面没有内容可显示时，按原因给出不同提示：
 
@@ -229,15 +231,15 @@ minimumEdition: enterprise
 
 - **操作人**：在搜索框输入姓名或账号，下拉列出做过改动的账号，点选后只看这个账号的记录。不点选时，按输入的文字匹配记录里的操作人姓名和账号。已删除的账号仍可以搜到，显示它最后一次改动时的名字。
 
-  ![在操作人搜索框输入 Morgan，下拉列出 Morgan Hayes 和账号 morgan.hayes，筛选栏下方出现 By: Morgan 标签](/assets/manual/foundation/departments-pro/18-change-log-operator.png)
+  ![在操作人搜索框输入 Morgan，下拉提示 Type a name or account, or pick below，并列出 Morgan Hayes 和账号 morgan.hayes；红框标出搜索框和这个匹配项](/assets/manual/foundation/departments-pro/18-change-log-operator.png)
 
 - **日期**：点 **按日期（Date range）**，用 **全部日期**、**今天**、**近 7 天**、**近 14 天**、**本月** 快速选择，或在日历上依次点开始和结束日期，再点 **完成**。日历里带圆点的日期表示当天有记录，今天之后的日期不能选，例如今天是 20 日时从 21 日起不能选。**清除日期** 去掉日期条件。
 
-  ![日期面板：已选操作人 Morgan Hayes，日历中选中 12 月 17 日到 18 日，13 至 18 日下方有圆点，从 21 日起显示为灰色；上方是快速选择，底部是 Clear date 和 Done](/assets/manual/foundation/departments-pro/19-change-log-date-range.png)
+  ![日期面板：已选操作人 Morgan Hayes，日历中选中 2026 年 12 月 19 日到 20 日，20 日下方有圆点，从 21 日起是不能选的未来日期；上方是 All dates、Today、Last 7 days、Last 14 days、This month 快速选择，底部是 Clear date 和 Done；红框标出日期面板](/assets/manual/foundation/departments-pro/19-change-log-date-range.png)
 
 - **操作类型**：点 **操作类型（Operation type）**，勾选上面六类中的一类或几类。
 
-![组合筛选：操作人 Morgan Hayes、日期 Dec 17 – Dec 18、类型 Position，共 2 条匹配记录，都是 12 月 18 日的职位更名](/assets/manual/foundation/departments-pro/20-change-log-combined-filters.png)
+![组合筛选：操作人 Morgan Hayes、日期 Dec 19 – Dec 20、类型 Job Title，筛选栏下方显示三个条件标签和 27 matching entries；当前页显示其中 20 条，包括两次职位更名和多条新增职位；红框标出筛选栏和条件标签](/assets/manual/foundation/departments-pro/20-change-log-combined-filters.png)
 
 ### 导出 CSV
 
@@ -247,9 +249,9 @@ minimumEdition: enterprise
 2. 生成完成后，页面提示 **已生成 N 条变更记录，开始下载**（有筛选条件时为「已生成当前筛选的 N 条变更记录」），浏览器随即开始下载。这条提示只说明文件已生成并开始下载，下载是否完成以浏览器的下载列表为准。
 3. 下载没有开始时，点提示里的 **重新下载（Download again）**。文件生成后 15 分钟内可以重新下载，过期后提示 **文件已不可下载，请重新导出**。
 
-![拍摄副本中导出完成：列表共 168 条，右下角提示 Generated 168 change log entries; the download is starting，说明下载进度以浏览器下载列表为准、15 分钟内可重新下载，旁边是 Download again](/assets/manual/foundation/departments-pro/21-change-log-export.png)
+![按同一组合筛选导出：右下角提示 Generated 27 filtered change log entries; the download is starting，说明下载进度以浏览器下载列表为准、15 分钟内可重新下载，下方是 Download again；红框标出这条提示](/assets/manual/foundation/departments-pro/21-change-log-export.png)
 
-上图来自另做过一次 Excel 导入和系统校正的拍摄副本，所以共 168 条，比前面主样本的 162 条多。
+上图导出的是前面组合筛选匹配的 27 条记录，不是拍摄副本的全部 168 条；点 **重新下载** 得到的文件与第一次下载的完全相同。
 
 导出文件：
 

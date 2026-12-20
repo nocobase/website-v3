@@ -215,7 +215,9 @@ minimumEdition: enterprise
 3. 記録は日付ごとにグループ化され、日付はアプリケーションサーバーのタイムゾーンで計算されます。当日と前日のグループには今日、昨日であることが示されます。グループ化は現在のページ内で行われるため、グループ見出し右側の件数はこのページにあるその日の記録だけを数えます。1 ページに複数の日が含まれることも、同じ日の記録が複数ページにまたがることもあります。
 4. 一覧の下に総件数が表示されます。既定では 1 ページに 20 件表示され、1 ページあたりの件数の変更やページ送りができます。
 
-![Change log タブ。メインのサンプルは合計 162 件で、1 ページ目には Fri, Dec 18, 2026 グループの 10 件が表示されています。種類は Position、Reporting、Member の 3 つで、操作者はすべて Morgan Hayes です。上部には操作者の検索、Date range、Operation type、Export があります](/assets/manual/foundation/departments-pro/17-change-log-list.png)
+![変更履歴の一覧。撮影用コピーは絞り込みなしで合計 168 件で、下部に Showing 1–20 of 168 と既定の 20 / page が表示されています。Today · Sun, Dec 20 グループには Member、Reporting、Dept head、Batch import、Job Title などの種類があります。ページ送りを表示するためにコンテンツ領域を下へスクロールしているので、ページタイトルとタブは画面外です。赤枠は Job Title の種類と 20 / page を示しています](/assets/manual/foundation/departments-pro/17-change-log-list.png)
+
+このセクションの画面はすべて、Excel インポートとシステムによる修正をもう 1 回ずつ行った撮影用コピーのものです。そのため絞り込みなしで合計 168 件あり、メインのサンプルの 162 件より多くなっています。
 
 表示する内容がないときは、理由に応じて異なるメッセージが表示されます：
 
@@ -229,27 +231,27 @@ minimumEdition: enterprise
 
 - **操作者**：検索ボックスに氏名またはユーザー名を入力すると、変更を行ったアカウントがドロップダウンに表示されます。選ぶとそのアカウントの記録だけが表示されます。選ばない場合は、入力した文字を記録内の操作者の氏名とユーザー名に照合します。削除されたアカウントも検索でき、最後に変更を行ったときの名前で表示されます。
 
-  ![操作者の検索ボックスに Morgan と入力すると、ドロップダウンに Morgan Hayes とユーザー名 morgan.hayes が表示され、絞り込みバーの下に By: Morgan タグが表示されます](/assets/manual/foundation/departments-pro/18-change-log-operator.png)
+  ![操作者の検索ボックスに Morgan と入力すると、ドロップダウンに Type a name or account, or pick below というヒントと、Morgan Hayes とユーザー名 morgan.hayes が表示されます。赤枠は検索ボックスと一致した候補を示しています](/assets/manual/foundation/departments-pro/18-change-log-operator.png)
 
 - **日付**：**Date range** をクリックし、クイック選択（すべての日付、今日、過去 7 日、過去 14 日、今月）を使うか、カレンダーで開始日と終了日を順にクリックしてから **Done** をクリックします。日付の下の点は、その日に記録があることを示します。今日より後の日付は選択できません。たとえば今日が 20 日なら、21 日以降は選択できません。**Clear date** で日付の条件を外します。
 
-  ![日付パネル。操作者 Morgan Hayes が選択済みで、カレンダーでは 12 月 17 日から 18 日が選択され、13 日から 18 日の下に点があり、21 日以降はグレー表示です。上部にクイック選択、下部に Clear date と Done があります](/assets/manual/foundation/departments-pro/19-change-log-date-range.png)
+  ![日付パネル。操作者 Morgan Hayes が選択済みで、カレンダーでは 2026 年 12 月 19 日から 20 日が選択されています。20 日の下に点があり、21 日以降は選択できない未来の日付です。上部に All dates、Today、Last 7 days、Last 14 days、This month のクイック選択、下部に Clear date と Done があります。赤枠は日付パネルを示しています](/assets/manual/foundation/departments-pro/19-change-log-date-range.png)
 
 - **種類**：**Operation type** をクリックし、上記 6 種類から 1 つ以上を選択します。
 
-![組み合わせた絞り込み。操作者 Morgan Hayes、日付 Dec 17 – Dec 18、種類 Position で一致する記録は 2 件で、どちらも 12 月 18 日の役職名の変更です](/assets/manual/foundation/departments-pro/20-change-log-combined-filters.png)
+![組み合わせた絞り込み。操作者 Morgan Hayes、日付 Dec 19 – Dec 20、種類 Job Title で、絞り込みバーの下に 3 つの条件タグと 27 matching entries が表示されています。現在のページにはそのうち 20 件が表示され、役職名の変更 2 件と複数の役職の追加が含まれます。赤枠は絞り込みバーと条件タグを示しています](/assets/manual/foundation/departments-pro/20-change-log-combined-filters.png)
 
 ### CSV をエクスポートする
 
 右上の **Export** をクリックすると、現在のページだけでなく、現在の絞り込み条件に一致するすべての記録を 1 つの CSV ファイルにエクスポートします。絞り込み条件がない場合は、すべての記録をエクスポートします。
 
 1. **Export** をクリックすると、ボタンがエクスポート中の表示に変わり、サーバーがファイルの生成を始めます。生成中にページを離れようとすると確認され、離れるとエクスポートは取り消されます。
-2. 生成が終わると、ページに **Generated N change log entries; the download is starting** と表示され（絞り込み条件がある場合は、現在の絞り込みに一致する N 件を生成した旨のメッセージになります）、ブラウザがダウンロードを始めます。このメッセージはファイルが生成されてダウンロードが始まったことだけを示します。ダウンロードが完了したかどうかは、ブラウザのダウンロード一覧で確認してください。
+2. 生成が終わると、ページに **Generated N change log entries; the download is starting** と表示され（絞り込み条件がある場合は **Generated N filtered change log entries; the download is starting**）、ブラウザがダウンロードを始めます。このメッセージはファイルが生成されてダウンロードが始まったことだけを示します。ダウンロードが完了したかどうかは、ブラウザのダウンロード一覧で確認してください。
 3. ダウンロードが始まらない場合は、メッセージ内の **Download again** をクリックします。ファイルは生成後 15 分間再ダウンロードでき、期限が過ぎるとファイルを利用できない旨が表示されるので、再度エクスポートしてください。
 
-![撮影用コピーでのエクスポート完了画面。一覧は合計 168 件で、右下に Generated 168 change log entries; the download is starting と表示され、ダウンロードの進行状況はブラウザのダウンロード一覧で確認すること、15 分以内なら再ダウンロードできることが説明され、横に Download again があります](/assets/manual/foundation/departments-pro/21-change-log-export.png)
+![同じ組み合わせの絞り込みでエクスポートした画面。右下に Generated 27 filtered change log entries; the download is starting と表示され、ダウンロードの進行状況はブラウザのダウンロード一覧で確認すること、15 分以内なら再ダウンロードできることが説明され、下に Download again があります。赤枠はこのメッセージを示しています](/assets/manual/foundation/departments-pro/21-change-log-export.png)
 
-上の画面は、Excel インポートとシステムによる修正をもう 1 回ずつ行った撮影用コピーのものです。そのため合計 168 件で、前述のメインのサンプルの 162 件より多くなっています。
+上の例でエクスポートされるのは、組み合わせた絞り込みに一致する 27 件で、撮影用コピーの全 168 件ではありません。**Download again** で得られるファイルは、最初のダウンロードとまったく同じです。
 
 エクスポートされるファイル：
 

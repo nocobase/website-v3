@@ -20,7 +20,7 @@ metaDescription: 了解 NocoBase 3 中 Chat Agent 与 Coding Agent 两种在线 
 
 ![在系统设置 › AI › Agent 中为接入共享运行环境 agent-01 的 Coding Agent 勾选客户支持工单的查看、新建与更新排查记录动作，关闭工单自动受 humanOnly 保护](/assets/manual/agent/online-agent-config.png)
 
-模型服务、运行环境与用量的具体后台配置见[应用底座 › Agent](../foundation/agents.md)。
+模型服务、运行环境与用量的具体后台配置见[应用底座 › Agent](../foundation/agents/index.md)。
 
 ## 具体业务如何与在线 Agent 协同
 
@@ -110,5 +110,5 @@ metaDescription: 了解 NocoBase 3 中 Chat Agent 与 Coding Agent 两种在线 
 ## 下一步
 
 - 把业务接口暴露给运行环境与外部自动化：[应用 CLI](app-cli.md)
-- 在后台配置模型服务、运行环境、技能与用量：[Agent](../foundation/agents.md)
+- 在后台配置模型服务、运行环境、技能与用量：[Agent](../foundation/agents/index.md)
 - 查看更多业务开发与评审提示词：[常用提示词](prompts.md)

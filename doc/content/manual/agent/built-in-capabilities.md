@@ -46,7 +46,7 @@ When a module needs alerts, file attachments, recurring checks, structured lifec
 - **File storage and in-app previews ([File storage](../foundation/file-storage.md))**: local disk and S3/OSS storage abstraction, authenticated streaming upload/download, built-in previews for images, text logs, PDFs, and Office files, plus per-feature usage reporting in System settings.
 - **Schedules ([Schedules](../foundation/schedules.md))**: cron execution, run history and status visibility, multi-instance coordination, and administrator pause/resume controls.
 - **Record lifecycles**: for records with fixed developer-defined stages (tickets, orders, contracts), reuse the built-in lifecycle state machine for allowed transitions, process diagrams, and controlled admin recovery.
-- **Online AI foundation ([Agents](../foundation/agents.md))**: model providers, shared runtimes, right-side chat panel and `/chat`, permission-filtered tools and confirmation cards, versioned business Skills, and token usage metering (see [Online Agents](online-agent.md)).
+- **Online AI foundation ([Agents](../foundation/agents/index.md))**: model providers, shared runtimes, right-side chat panel and `/chat`, permission-filtered tools and confirmation cards, versioned business Skills, and token usage metering (see [Online Agents](online-agent.md)).
 - **Application CLI foundation ([Application CLI](app-cli.md))**: account-menu onboarding wizard, short-lived download tokens, bundled CLI packaging and self-update, live command discovery (`GET /api/cli/manifest`), and offline Skill sync.
 
 ### Layer 3: Enabled as your system scales (optional plugins and platform capabilities)
@@ -55,9 +55,9 @@ As requirements grow further, you still avoid asking Agents to build shared syst
 
 - **Optional capability plugins ([Plugins](../foundation/plugins.md))**: once enabled and synced via Skills, Agents can wire them straight into existing modules:
   - **[Knowledge](../foundation/knowledge.md)**: index runbooks and product FAQs with permission boundaries so Online Agents cite verified docs before drafting replies;
-  - **[Mailboxes](../foundation/mail.md)**: connect a `support@` team mailbox so customer emails automatically open tickets, save attachments into file storage, and trigger AI triage;
+  - **[Mailboxes](../foundation/mail/index.md)**: connect a `support@` team mailbox so customer emails automatically open tickets, save attachments into file storage, and trigger AI triage;
   - **Common business extensions**: approval workflows (commercial), personal table views (`table-views`), DOCX/PDF template printing (`template-print`), verification codes and step-up checks (`verification`), and realtime updates.
-- **Operations and platform foundations**: [Configuration](../operations/configuration.md), [Deployment](../operations/deployment.md), [Cluster](../operations/cluster.md) (Redis caching, queues, and concurrency), plus [Multi-portal](../platform/multi-portal.md), [Multi-app](../platform/multi-app.md), and [Multi-tenant](../platform/multi-tenant.md) architectures—cleanly decoupled from your business code so scaling out never forces a business rewrite.
+- **Operations and platform foundations**: [Configuration](../operations/configuration.md), [Deployment](../operations/deployment/index.md), [Cluster](../operations/cluster/index.md) (Redis caching, queues, and concurrency), plus [Multi-portal](../platform/multi-portal.md), [Multi-app](../platform/multi-app.md), and [Multi-tenant](../platform/multi-tenant.md) architectures—cleanly decoupled from your business code so scaling out never forces a business rewrite.
 
 ## Two concrete slices: seeing the split in action
 
@@ -131,4 +131,4 @@ If a feature appears to work on screen but cannot be seen or governed in System 
 ## Next steps
 
 - Keep prompt templates handy for requirements, send-backs, and cross-model reviews: [Common prompts](prompts.md)
-- Explore administration and configuration for each foundation module: [Users](../foundation/users.md), [Roles & permissions](../foundation/roles-and-permissions.md), [Notifications](../foundation/notifications.md), [File storage](../foundation/file-storage.md), [Schedules](../foundation/schedules.md), [Agents](../foundation/agents.md)
+- Explore administration and configuration for each foundation module: [Users](../foundation/users.md), [Roles & permissions](../foundation/roles-and-permissions.md), [Notifications](../foundation/notifications.md), [File storage](../foundation/file-storage.md), [Schedules](../foundation/schedules.md), [Agents](../foundation/agents/index.md)

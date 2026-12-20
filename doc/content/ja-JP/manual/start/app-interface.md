@@ -43,13 +43,13 @@ metaDescription: デフォルトの NocoBase 3 アプリを構成する 4 つの
 | Accounts & permissions | ユーザー、ロールと権限、認証、API キー | アカウント、権限、サインイン方式、キーの管理（[ユーザー](../foundation/users.md)、[ロールと権限](../foundation/roles-and-permissions.md)、[認証](../foundation/authentication.md)、[API キー](../foundation/api-keys.md)） |
 | Workflows & automation | スケジュール | 定期タスクの確認と有効／無効の切替（[スケジュール](../foundation/schedules.md)） |
 | Communications | 通知 | 通知チャネル、通知種別、送信履歴の設定（[通知](../foundation/notifications.md)） |
-| AI | Agents、Model services、Runtimes、Skills、Usage | エージェント、モデルサービス、スキル、利用状況の設定（[エージェント](../foundation/agents.md)） |
+| AI | Agents、Model services、Runtimes、Skills、Usage | エージェント、モデルサービス、スキル、利用状況の設定（[エージェント](../foundation/agents/index.md)） |
 | System | File storage、Database、Plugins | ストレージ設定、テーブル構造の閲覧、有効なプラグインの確認（[ファイルストレージ](../foundation/file-storage.md)、[データベース](../foundation/database.md)、[プラグイン](../foundation/plugins.md)） |
 
 補足：
 
-- **エンタープライズ版の既定差分**：エンタープライズ版テンプレートでは **System** カテゴリーに **Cluster readiness** が追加されます（下図はエンタープライズ版の画面。詳しくは[クラスター構成](../operations/cluster.md)を参照）。
-- **読み取り専用の設定一覧**：`/settings/config` では有効な設定と参照元を読み取り専用で確認できます。既定ではメニューに表示されないため、URL を直接開いて参照します（詳しくは[アプリ設定](../operations/configuration.md)を参照）。
+- **エンタープライズ版の既定差分**：エンタープライズ版テンプレートでは **System** カテゴリーに **Cluster readiness** が追加されます（下図はエンタープライズ版の画面。詳しくは[クラスター構成](../operations/cluster/index.md)を参照）。
+- **外観とグローバル設定**：アプリ名、ロゴ、既定言語、テーマ、サイドバーレイアウトは **Application & appearance › Interface and appearance**（`/settings/appearance`、詳しくは[外観](../foundation/appearance.md)）からオンラインで変更できます。その他のランタイム設定は各モジュールの設定画面に分かれており、全体の設定ソースやノード状態は `pnpm nocobase config` で確認します（詳しくは[アプリ設定](../operations/configuration.md)を参照）。
 
 ![システム設定画面。左サイドバーに 5 つの標準カテゴリーが並びます](/assets/manual/start/system-settings.png)
 

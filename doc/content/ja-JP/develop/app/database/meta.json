@@ -1,0 +1,25 @@
+{
+  "title": "データベース",
+  "pages": [
+    {
+      "type": "page",
+      "path": "migrations-and-seeds"
+    },
+    {
+      "type": "page",
+      "path": "querying-and-repositories"
+    },
+    {
+      "type": "page",
+      "path": "transactions-and-concurrency"
+    },
+    {
+      "type": "page",
+      "path": "multiple-and-existing-databases"
+    },
+    {
+      "type": "page",
+      "path": "database-configuration-and-compatibility"
+    }
+  ]
+}

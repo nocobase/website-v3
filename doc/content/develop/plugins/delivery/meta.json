@@ -1,0 +1,29 @@
+{
+  "title": "Advanced capabilities and delivery",
+  "pages": [
+    {
+      "type": "page",
+      "path": "configuration-and-settings"
+    },
+    {
+      "type": "page",
+      "path": "cli-extensions"
+    },
+    {
+      "type": "page",
+      "path": "ejectable-units"
+    },
+    {
+      "type": "page",
+      "path": "plugin-skills"
+    },
+    {
+      "type": "page",
+      "path": "testing-and-verification"
+    },
+    {
+      "type": "page",
+      "path": "build-and-publish"
+    }
+  ]
+}

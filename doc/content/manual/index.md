@@ -36,7 +36,7 @@ Whether a human clicks in the UI, collaborates with an Online Agent, or runs an 
 
 - **Trying NocoBase 3 for the first time or building solo**: start with [Prepare environment & agent](start/prepare-environment.md), [create and launch your app](start/create-and-start.md), tour the [application interface](start/app-interface.md), and build your first module with a local agent.
 - **Adding AI collaboration to an existing app**: read [Using Agents](agent/overview.md) to learn how to [reuse built-in capabilities](agent/built-in-capabilities.md) and enable [Online Agents](agent/online-agent.md) and the [Application CLI](agent/app-cli.md).
-- **Administrators & operations teams**: configure built-in modules under [Application Foundation](foundation/users.md), deploy and scale with [Deployment & Operations](operations/deployment.md), or adopt [Platform Capabilities](platform/multi-portal.md).
+- **Administrators & operations teams**: configure built-in modules under [Application Foundation](foundation/users.md), deploy and scale with [Deployment & Operations](operations/deployment/index.md), or adopt [Platform Capabilities](platform/multi-portal.md).
 
 ## How this guide is organized
 
@@ -46,8 +46,8 @@ The sidebar follows the full lifecycle from first launch to production scale:
 | --- | --- | --- |
 | **Quick Start** | Environment & coding tool setup, creating and running an app, interface tour | [Prepare environment & agent](start/prepare-environment.md) · [Create and start](start/create-and-start.md) · [App interface](start/app-interface.md) |
 | **Using Agents** | Three-layer agent workflow, building features, wiring capabilities, Online Agents, CLI, prompts | [Overview](agent/overview.md) · [Local agent](agent/local-agent.md) · [Online Agent](agent/online-agent.md) · [Application CLI](agent/app-cli.md) · [Common prompts](agent/prompts.md) |
-| **Application Foundation** | Configuring built-in System settings modules | [Users](foundation/users.md) · [Roles & permissions](foundation/roles-and-permissions.md) · [Authentication](foundation/authentication.md) · [API keys](foundation/api-keys.md) · [Agents](foundation/agents.md) · [Knowledge](foundation/knowledge.md) |
-| **Deployment & Operations** | Configuration, production deployment, upgrades, and clustering | [Configuration](operations/configuration.md) · [Deployment](operations/deployment.md) · [Upgrade](operations/upgrade.md) · [Cluster](operations/cluster.md) |
+| **Application Foundation** | Configuring built-in System settings modules | [Users](foundation/users.md) · [Roles & permissions](foundation/roles-and-permissions.md) · [Authentication](foundation/authentication.md) · [API keys](foundation/api-keys.md) · [Agents](foundation/agents/index.md) · [Knowledge](foundation/knowledge.md) |
+| **Deployment & Operations** | Configuration, production deployment, upgrades, and clustering | [Configuration](operations/configuration.md) · [Deployment](operations/deployment/index.md) · [Upgrade](operations/upgrade.md) · [Cluster](operations/cluster/index.md) |
 | **Platform Capabilities** | Enterprise architecture for multi-portal, multi-app, and multi-tenant scenarios | [Multi-portal](platform/multi-portal.md) · [Multi-app](platform/multi-app.md) · [Multi-tenant](platform/multi-tenant.md) |
 
 ## How User Guide relates to Develop and Studio

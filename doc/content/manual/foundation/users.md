@@ -12,7 +12,7 @@ The **Users** foundation is provided by the default-enabled `@nocobase/app-plugi
 
 Under **System settings › Accounts & permissions › Users**, administrators can search members by name, username, or email, filter by account status (`Enabled` / `Disabled`) and assigned roles, and sort by name, email, or creation date:
 
-![Viewing team members, account status, assigned roles, and the Invite users and New user actions in System settings › Accounts & permissions › Users](/assets/manual/foundation/users-list.png)
+![Viewing team members, account status, assigned roles, and the Invite users and New user actions in System settings › Accounts & permissions › Users](/assets/manual/foundation/users-list.webp)
 
 Two onboarding options appear in the top-right corner:
 
@@ -20,13 +20,13 @@ Two onboarding options appear in the top-right corner:
 - **Invite users**: invite one or more email addresses with pre-assigned roles. When a system mail sender is configured, invitation emails are delivered automatically; even if email delivery is not configured or fails, the invitation record is still created and authorized administrators can copy the returned `inviteUrl` to share directly. Regenerating a link immediately invalidates the previous link.
 
 > [!TIP] Invitations do not require Mailboxes
-> System invitation emails use [Notifications](notifications.md) and the global mail sender configuration—you do not need to enable the two-way [Mailboxes](mail.md) plugin.
+> System invitation emails use [Notifications](notifications.md) and the global mail sender configuration—you do not need to enable the two-way [Mailboxes](mail/index.md) plugin.
 
 ## Editing profiles and assigning roles
 
 Select a member row or its row menu to open the **Edit user** drawer, where you can update profile details and assign business roles (for example, assigning `Support agent` to `Maya Lin`):
 
-![Editing Maya Lin's profile and assigning the Support agent role in the Edit user drawer](/assets/manual/foundation/users-edit.png)
+![Editing Maya Lin's profile and assigning the Support agent role in the Edit user drawer](/assets/manual/foundation/users-edit.webp)
 
 - **Atomic save**: updating profile details and role assignments in the same drawer is validated and committed in a single server transaction, preventing partial updates.
 - **Role-scope enforcement**: the role selector only offers roles the administrator is authorized to assign; creating a user with roles requires both `create` and `assignRole` permissions.

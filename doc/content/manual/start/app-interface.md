@@ -43,13 +43,13 @@ The default template provides five categories:
 | Accounts & permissions | Users, Roles & permissions, Authentication, API keys | Accounts, permissions, sign-in methods, and keys — see [Users](../foundation/users.md), [Roles & permissions](../foundation/roles-and-permissions.md), [Authentication](../foundation/authentication.md), and [API keys](../foundation/api-keys.md) |
 | Workflows & automation | Schedules | Inspect and toggle scheduled tasks — see [Schedules](../foundation/schedules.md) |
 | Communications | Notifications | Channels, kinds, and delivery logs — see [Notifications](../foundation/notifications.md) |
-| AI | Agents, Model services, Runtimes, Skills, Usage | Configure Agents, model services, skills, and usage — see [Agents](../foundation/agents.md) |
+| AI | Agents, Model services, Runtimes, Skills, Usage | Configure Agents, model services, skills, and usage — see [Agents](../foundation/agents/index.md) |
 | System | File storage, Database, Plugins | Storage disks, table browsing, and enabled plugins — see [File storage](../foundation/file-storage.md), [Database](../foundation/database.md), and [Plugins](../foundation/plugins.md) |
 
 Two additional notes:
 
-- **Enterprise template default**: the Enterprise template adds **Cluster readiness** under **System** (shown in the screenshot below; see [Cluster deployment](../operations/cluster.md)).
-- **Read-only configuration overview**: `/settings/config` displays a read-only summary of active configuration sources; it is not linked from the settings menu by default and can be opened directly by URL (see [Configuration](../operations/configuration.md)).
+- **Enterprise template default**: the Enterprise template adds **Cluster readiness** under **System** (shown in the screenshot below; see [Cluster deployment](../operations/cluster/index.md)).
+- **Appearance & global configuration**: change the app title, logo, default language, theme, and sidebar layout online under **Application & appearance › Interface and appearance** (`/settings/appearance`; see [Appearance](../foundation/appearance.md)). Other runtime settings live on each owning module's settings page, and global configuration sources and node status are inspected with `pnpm nocobase config` (see [Configuration](../operations/configuration.md)).
 
 ![System settings with five default categories on the left sidebar](/assets/manual/start/system-settings.png)
 

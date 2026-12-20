@@ -1,0 +1,29 @@
+{
+  "title": "リファレンス",
+  "pages": [
+    {
+      "type": "page",
+      "path": "api-and-http-conventions"
+    },
+    {
+      "type": "page",
+      "path": "cli"
+    },
+    {
+      "type": "page",
+      "path": "configuration"
+    },
+    {
+      "type": "page",
+      "path": "project-conventions"
+    },
+    {
+      "type": "page",
+      "path": "packages-and-plugins"
+    },
+    {
+      "type": "page",
+      "path": "faq"
+    }
+  ]
+}

@@ -43,13 +43,13 @@ metaDescription: 快速了解默认 NocoBase 3 应用的四个组成部分：主
 | 账号与权限 | 用户管理、角色与权限、身份认证、API 密钥 | 管理账号、权限、登录方式与密钥，见[用户](../foundation/users.md)、[角色与权限](../foundation/roles-and-permissions.md)、[身份认证](../foundation/authentication.md)和[API 密钥](../foundation/api-keys.md) |
 | 流程与自动化 | 定时任务 | 查看与启停定时任务，见[定时任务](../foundation/schedules.md) |
 | 通信 | 通知 | 配置通知渠道、类型与发送记录，见[通知](../foundation/notifications.md) |
-| AI | Agent、模型服务、运行环境、技能、用量 | 统一配置 Agent、模型服务、技能与用量，见[Agent](../foundation/agents.md) |
+| AI | Agent、模型服务、运行环境、技能、用量 | 统一配置 Agent、模型服务、技能与用量，见[Agent](../foundation/agents/index.md) |
 | 系统 | 文件存储、数据库、插件 | 管理存储磁盘、浏览表结构、查看已启用插件，见[文件存储](../foundation/file-storage.md)、[数据库](../foundation/database.md)和[插件](../foundation/plugins.md) |
 
 两点补充：
 
-- **企业版默认差异**：企业版模板在 **系统** 分类下默认多出 **集群就绪检查**（下图即为企业版界面，详见[集群部署](../operations/cluster.md)）。
-- **只读配置总览**：应用还内置了 `/settings/config` 页面，用于只读查看当前生效的配置来源与摘要；该页面默认不出现在系统设置菜单中，可直接通过地址访问（详见[应用配置](../operations/configuration.md)）。
+- **企业版默认差异**：企业版模板在 **系统** 分类下默认多出 **集群就绪检查**（下图即为企业版界面，详见[集群部署](../operations/cluster/index.md)）。
+- **外观与全局配置**：应用名称、Logo、默认语言、主题与侧栏布局可在 **应用与外观 › 外观**（`/settings/appearance`，详见[外观](../foundation/appearance.md)）在线修改；其余运行时配置归属各自模块设置页，全局配置来源与节点状态统一通过 `pnpm nocobase config` 查看（详见[应用配置](../operations/configuration.md)）。
 
 ![系统设置界面，左侧按 5 个默认分类组织全部管理模块](/assets/manual/start/system-settings.png)
 

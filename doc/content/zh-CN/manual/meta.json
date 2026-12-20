@@ -151,6 +151,10 @@
       "pages": [
         {
           "type": "page",
+          "path": "platform/overview"
+        },
+        {
+          "type": "page",
           "path": "platform/multi-portal"
         },
         {

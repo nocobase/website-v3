@@ -633,7 +633,7 @@ Content-Type: application/json
 | 400 | `INVALID_INPUT` | 输入校验失败、未知字段 | 按 `message` 修正请求 |
 | 401 | — | 未登录，或凭证无效、已过期 | 重新登录或换用有效凭证 |
 | 403 | `CREDENTIAL_NOT_ACCEPTED` | 用 Run 凭证调用写接口或登录型接口 | 改用本人会话或个人 API Key |
-| 403 | `PERMISSION_DENIED` | 缺少 `department.read` / `manage` | 给角色授予相应权限 |
+| 403 | `AUTHORIZATION_DENIED` | 缺少 `department.read` / `manage`；`error.status` 为 `PERMISSION_DENIED` | 给角色授予相应权限 |
 | 404 | `NOT_FOUND` | URL 中的部门、职位或人不存在或已删除 | 刷新数据 |
 | 400 | `REFERENCED_RESOURCE_NOT_FOUND` | 请求体引用的部门、职位或人不存在 | 检查 id |
 | 409 | `DEPARTMENT_NAME_TAKEN` / `POSITION_NAME_TAKEN` | 同一上级下部门重名 / 职位重名 | 换名称 |

@@ -234,7 +234,7 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 | 413 | `BODY_TOO_LARGE` | 请求体超过上限 | 缩小请求 |
 | 409 | `LOCK_TIMEOUT` | 其他人正在修改部门 | 稍后重试 |
 | 400 | `INVALID_INPUT` | 直属上级超过 10 位、`draft` 过长等 | 按 `message` 修正 |
-| 403 | `PERMISSION_DENIED` | 缺少 `department.read` / `manage` | 授予相应权限 |
+| 403 | `AUTHORIZATION_DENIED` | 缺少 `department.read` / `manage`；`error.status` 为 `PERMISSION_DENIED` | 授予相应权限 |
 
 ## AI 开发的约束与验证
 

@@ -17,17 +17,34 @@ import { getSite } from './src/lib/site.mjs';
 // DOCS_SITE_ORIGIN sets the site origin (docs.config.ts), DOCS_OUT_DIR the output directory (default doc/dist).
 const site = getSite();
 const { config } = site;
-// The Approvals guides moved from Develop (core/using-plugins/collaboration/approval-flows/, also linked as .../approvals/ from the plugin READMEs) to the User Guide; the retired Approvals and Task Center guides point to the overview.
-const APPROVAL_PAGES = ['', 'quickstart/', 'design-with-agent/', 'designer/', 'versions/', 'participate/', 'manage/', 'operations/', 'actions-and-extensions/', 'form-pages/', 'reference/', 'faq/'];
+// Approvals: the guide is in the User Guide under Application foundation (manual/foundation/approvals/) and the developer reference under Develop (core/using-plugins/approvals/).
+// Former URLs (core/using-plugins/collaboration/approval-flows/, .../approvals/ as linked from the plugin READMEs, and manual/collaboration/approval-flows/) and the retired Approvals and Task Center guides redirect there in every language.
+const APPROVAL_PAGE_TARGETS: Record<string, string> = {
+  '': 'manual/foundation/approvals/',
+  'quickstart/': 'manual/foundation/approvals/quickstart/',
+  'design-with-agent/': 'manual/foundation/approvals/design-with-agent/',
+  'designer/': 'manual/foundation/approvals/designer/',
+  'versions/': 'manual/foundation/approvals/versions/',
+  'participate/': 'manual/foundation/approvals/participate/',
+  'manage/': 'manual/foundation/approvals/manage/',
+  'operations/': 'manual/foundation/approvals/operations/',
+  'faq/': 'manual/foundation/approvals/faq/',
+  'actions-and-extensions/': 'core/using-plugins/approvals/actions/',
+  'form-pages/': 'core/using-plugins/approvals/form-pages/',
+  'reference/': 'core/using-plugins/approvals/cli/',
+};
 const approvalRedirects = Object.fromEntries(
   ['', '/zh-CN', '/ja-JP'].flatMap(lang => {
     const from = `${lang}/core/using-plugins/collaboration`;
-    const to = `${lang}/manual/collaboration/approval-flows/`;
+    const overview = `${lang}/${APPROVAL_PAGE_TARGETS['']}`;
     return [
-      [`${from}/approval/`, to],
-      [`${from}/task-center/`, to],
-      ...APPROVAL_PAGES.map(page => [`${from}/approval-flows/${page}`, `${to}${page}`]),
-      ...APPROVAL_PAGES.map(page => [`${from}/approvals/${page}`, `${to}${page}`]),
+      [`${from}/approval/`, overview],
+      [`${from}/task-center/`, overview],
+      ...Object.entries(APPROVAL_PAGE_TARGETS).flatMap(([page, target]) => [
+        [`${from}/approval-flows/${page}`, `${lang}/${target}`],
+        [`${from}/approvals/${page}`, `${lang}/${target}`],
+        [`${lang}/manual/collaboration/approval-flows/${page}`, `${lang}/${target}`],
+      ]),
     ];
   }),
 );

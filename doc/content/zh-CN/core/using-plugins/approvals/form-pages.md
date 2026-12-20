@@ -6,13 +6,13 @@ description: 用 steps/*.tsx 为审批的某个环节编写表单页：何时需
 
 每个环节的表单默认按字段权限自动生成，不需要写代码。自定义表单页由专业版提供：默认表单满足不了时，给这个环节写一个表单页：一个 React 组件，只负责字段怎么摆放、怎么显示。表单状态、操作按钮、审批意见和提交仍由审批插件处理，能看和能写哪些字段仍由字段权限决定。
 
-页面可以交给 Agent 写（在设计器里点 **让 Agent 定制界面**，或在应用仓库里让 Coding Agent 修改，见[用 Agent 创建和调整流程](design-with-agent.md)），也可以由开发者在应用仓库的审批目录里直接编写。编写和保存页面代码需要“编写界面代码”权限（`approvalFlows.flows` 的 `code`）。设计器里的代码只能查看，不能直接编辑。
+页面可以交给 Agent 写（在设计器里点 **让 Agent 定制界面**，或在应用仓库里让 Coding Agent 修改，见[用 Agent 创建和调整流程](../../../manual/foundation/approvals/design-with-agent.md)），也可以由开发者在应用仓库的审批目录里直接编写。编写和保存页面代码需要“管理审批流程”权限（`approvalFlows.flows` 的 `manage`）。设计器里的代码只能查看，不能直接编辑。
 
 ## 准备
 
 表单页由运行中的应用编译，表单页和宿主页面要共用同一份 `@nocobase/approval-ui`，这由专业版插件提供的 Vite 插件（`@nocobase/app-plugin-approvals-pro/vite`）负责。
 
-用 NocoBase 3 模板创建的应用不需要手动配置：模板的 `vite.config.ts` 调用 `loadAppVitePlugins()`，自动加载 `client/plugins.ts` 里已注册插件的 Vite 插件，所以[注册专业版插件](quickstart.md#注册插件)后就生效了。
+用 NocoBase 3 模板创建的应用不需要手动配置：模板的 `vite.config.ts` 调用 `loadAppVitePlugins()`，自动加载 `client/plugins.ts` 里已注册插件的 Vite 插件，所以[注册专业版插件](../../../manual/foundation/approvals/quickstart.md#注册插件)后就生效了。
 
 如果应用的 `vite.config.ts` 改过、没有调用 `loadAppVitePlugins()`，把它加回 `plugins` 数组，写法和模板一致：
 
@@ -253,7 +253,7 @@ export default function Start() {
 }
 ```
 
-- `useRecord()` 只用来展示。页面里算出的值不会写回审批单，也不能当作校验；需要服务端计算或拦住提交时，用 `beforeStart` 或 `node.<key>.beforeAct` [钩子](actions-and-extensions.md#钩子)。
+- `useRecord()` 只用来展示。页面里算出的值不会写回审批单，也不能当作校验；需要服务端计算或拦住提交时，用 `beforeStart` 或 `node.<key>.beforeAct` [钩子](hooks.md)。
 - 这一步隐藏的字段不会出现在 `useRecord()` 里。
 
 ### 按场景显示不同内容

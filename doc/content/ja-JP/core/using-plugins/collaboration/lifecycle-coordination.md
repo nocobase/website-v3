@@ -16,7 +16,7 @@ minimumEdition: professional
 | トランザクション再試行と復旧 | `transaction()` の競合再試行、未確定結果や未配信キャンセルの `recover()` / `resume()`、`inspect()` 診断ビュー | 起動時と永続ジョブ（`onSweep`）から `recover()` を呼び、返却されたエラーを監視する |
 | プロセス図のメタデータ | `waitingState()` の第 4 引数で入れ子子定義と結論エッジのメタデータを宣言可能 | 必要に応じてアプリ画面で定義図、実行図、ラウンド別の子プロセス詳細を描画する |
 
-[承認](../../../manual/collaboration/approval-flows/index.md) とライフサイクル連携は対等な拡張であり、相互の必須依存はありません。子プロセスの内部で承認を使い、最終的な業務結果だけを親プロセスへ報告できます。
+[承認](../../../manual/foundation/approvals/index.md) とライフサイクル連携は対等な拡張であり、相互の必須依存はありません。子プロセスの内部で承認を使い、最終的な業務結果だけを親プロセスへ報告できます。
 
 ## シナリオと例
 
@@ -28,7 +28,7 @@ minimumEdition: professional
 次のような隣接する要件では、別の仕組みを優先します。
 
 - 1 つの業務レコード内での順次遷移、条件分岐、ガード、エフェクト：[ワークフロー](../../developing-apps/business-workflows.md) をそのまま使います。
-- 1 つの申請に対して複数人が合議・承認するだけの場合：[承認](../../../manual/collaboration/approval-flows/index.md) を使います。各分岐が独立した多段階の子プロセスになるときだけライフサイクル連携を追加します。
+- 1 つの申請に対して複数人が合議・承認するだけの場合：[承認](../../../manual/foundation/approvals/index.md) を使います。各分岐が独立した多段階の子プロセスになるときだけライフサイクル連携を追加します。
 - 単発の非同期処理や再試行：[バックグラウンドタスク](../../developing-apps/background-tasks.md) を使います。
 
 各ラウンドで起動する分岐の集合は待機状態に入った時点で固定されます。実行中の動的な分岐追加・削除、複数データベースにまたがる分散トランザクション、全体の一時停止、実行中コードの強制終了は本プラグインの対象外です。
@@ -166,7 +166,7 @@ coordinator.protect('procurement.v1', ['order', 'reject']);
 - **協調キャンセルと冪等性**：`retain` と `cancel` の動作（`delivered` と終端 `cancelled` の区別を含む）および、重複リクエストや重複報告で子や結論が増えないことを確認する。
 - **並行処理と復旧**：子プロセスの同時完了で二重確定しないこと、コミット後通知の欠落、アプリ再起動、親確定の失敗、戦略バージョン欠落からの `recover()` 復旧とエラー可視化を確認する。
 
-関連：[ワークフロー](../../developing-apps/business-workflows.md)、[承認](../../../manual/collaboration/approval-flows/index.md)、[バックグラウンドタスク](../../developing-apps/background-tasks.md)、[トランザクションとデータ整合性](../../developing-apps/transactions-and-consistency.md)、[プラグインを管理する](../../developing-apps/manage-plugins.md)。
+関連：[ワークフロー](../../developing-apps/business-workflows.md)、[承認](../../../manual/foundation/approvals/index.md)、[バックグラウンドタスク](../../developing-apps/background-tasks.md)、[トランザクションとデータ整合性](../../developing-apps/transactions-and-consistency.md)、[プラグインを管理する](../../developing-apps/manage-plugins.md)。
 
 このガイドは商用プラグインの公開エクスポート、同梱スキル、サンプルプラグインに基づいて確認し、スクリーンショットはローカルのサンプル実行環境で取得しました。パッケージの入手と利用はライセンスに従います。
 

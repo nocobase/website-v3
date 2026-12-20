@@ -1,11 +1,11 @@
 ---
-title: 审批操作与扩展
-description: 按发起人、处理人、加签人、抄送人和管理员查看已支持的审批操作及其配置项，了解钩子、表单步骤页和自定义通知事件三种扩展方式。
+title: 审批操作
+description: 按发起人、处理人、加签人、抄送人和管理员查看已支持的审批操作及其配置项，并用插件代码给审批添加自定义操作。
 ---
 
 ## 已支持的操作
 
-审批详情里出现哪些按钮由服务端决定：只显示当前身份、当前环节可以用的操作。下面的配置项写在 `flow.json` 里，专业版也可以在设计器的发起节点和各节点设置中修改。标为专业版的操作和配置项，只有社区版时不提供；在 `flow.json` 里写了这些配置项（包括设为 `false`），社区版检查会报 `FEATURE_UNAVAILABLE`。
+审批单详情里出现哪些按钮由服务端决定：只显示当前身份、当前环节可以用的操作。下面的配置项写在 `flow.json` 里，专业版也可以在设计器的发起节点和各节点设置中修改。标为专业版的操作和配置项，只有社区版时不提供；在 `flow.json` 里写了这些配置项（包括设为 `false`），社区版检查会报 `FEATURE_UNAVAILABLE`。
 
 ### 发起人
 
@@ -49,6 +49,7 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 | 操作 | 需要的权限 | 意见 |
 | --- | --- | --- |
 | 终止 | `approvalFlows.documents/manage`，审批单进行中或退回修改 | 原因必填 |
+| 允许管理员使用的自定义操作 | `approvalFlows.documents/view` 和 `approvalFlows.documents/manage` | 按操作的定义 |
 | 转交（管理员，专业版） | `approvalFlows.documents/manage` | 选填 |
 | 指定处理人（专业版） | `approvalFlows.documents/manage`，环节有待指定处理人的任务 | 不需要 |
 | 催办（专业版） | `approvalFlows.documents/manage`，不受频率限制 | 不需要 |
@@ -57,48 +58,149 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 
 找不到处理人时怎么办由 `settings.onEmpty` 决定：社区版只有 `fail`（本次操作失败并回滚）；专业版还有 `admin`（转给管理员指定，专业版的默认值）和 `autoApprove`（自动通过）。处理人是申请人本人时照常处理还是自动通过，由 `settings.onApplicant` 决定，两版都有。开启审批合并（`settings.dedupe`，专业版）后，同一个人在后续环节会沿用之前的意见自动通过。
 
-## 扩展方式
+## 添加自定义审批操作
 
-钩子在社区版和专业版都可以用，写在应用仓库的审批目录里；专业版在线编写钩子和自定义页面需要 `approvalFlows.flows/code` 权限。钩子可以读写全部业务数据，相当于应用内的系统管理员，只把编写钩子的权限交给可信的人。
+内置操作不够用时，可以用插件代码注册自己的操作，社区版和专业版都支持。以费用报销为例：财务审批时，财务想请经理补充说明一笔费用，但不想退回整张审批单。示例插件为此注册了两个操作：
 
-### 钩子
+- **请求补充说明**（`example.consult`）：财务环节待处理的处理人选择本轮之前的审批人或抄送人，填写问题。
+- **回复**（`example.reply`）：收到问题的人在同一个任务仍待处理时回复一次，和“请求补充说明”共用一个开关。
 
-钩子写在审批目录的 `hooks/<时机>.ts` 中，每个时机一个文件，默认导出一个从 `@nocobase/app-plugin-approvals/hooks` 引入的 `defineHook(...)`。钩子在当前操作的数据库事务里同步执行，失败时整次操作回滚，并把错误返回给操作人。
+问题、回复和双方都会显示在审批单动态里，能查看审批单的人都能看到。这两个操作不授予额外的查看权限、不计票、不改变处理人，也不影响审批结论。
 
-| 时机 | 类型 | 何时运行 |
-| --- | --- | --- |
-| `beforeStart` | 拦截 | 提交和重新提交，保存本轮内容之前 |
-| `afterStart` | 后置 | 提交和重新提交，保存本轮内容之后 |
-| `node.<key>.afterEnter` | 后置 | 到达节点、待办已生成时（抄送节点：抄送已发出时），每轮一次 |
-| `node.<key>.beforeAct` | 拦截 | 处理人处理自己的待办、写入改动之前 |
-| `node.<key>.afterAct` | 后置 | 一条待办处理完成之后，包括自动同意、转交、加签和指定处理人 |
-| `node.<key>.afterLeave` | 后置 | 节点得出结论或被退回、驳回、撤回、终止打断时，每轮一次 |
-| `afterEnd` | 后置 | 审批单进入最终状态时，可按结果（通过、驳回、撤回、终止）过滤 |
+一个自定义操作由三部分组成：服务端注册操作的逻辑，客户端注册按钮，审批版本在节点上开启它。
 
-- **拦截型**可以拒绝本次操作（`ctx.reject`），或计算并写入本环节不可编辑的字段，计算结果可以参与后续条件分支。
-- **后置型**用于和业务表联动，例如用 `ctx.writeBack(...)` 把审批单的值写回业务表，或调用服务端注册的函数（`ctx.fn(...)`，由插件用 `defineApprovalFunction` 注册）。
-- 钩子不能改变流程走向、处理人或审批单状态。条件分支节点没有钩子，抄送节点只有 `afterEnter` 和 `afterLeave`。
-- 钩子在服务端沙箱里运行，不能直接访问服务器或发网络请求。写其他数据库由专业版提供，需要通过发件箱并准备回执表，失败的外部写入由管理员在审批详情里重试，见[跨库写回](operations.md#跨库写回专业版)。
+### 在服务端注册操作
 
-启用前的确认弹窗会列出钩子相对当前版本新增和减少的连接、数据表与操作，审核时逐项核对。名称动态确定的表显示为星号，需要复核钩子代码，实际写入以审计记录为准。
-
-### 表单步骤页（专业版）
-
-每个环节的表单默认按字段权限自动生成。需要分组、分栏、自定义控件或实时提示时，给环节写一个页面：`steps/start.tsx` 用于发起和退回后重新提交，`steps/<节点 key>.tsx` 用于审批、办理或抄送节点。页面用 `@nocobase/approval-ui` 的组件摆放字段，只决定怎么显示，能看和能写的字段仍以字段权限为准。只调整发起表单的字段顺序时，在 `approval.json` 里设置 `startFormOrder` 即可。
-
-写法、可导入的模块、预览和限制见[自定义表单页](form-pages.md)。
-
-### 自定义通知事件
-
-除了内置事件，插件可以注册自己的通知事件，例如“报销逾期”。在服务端 provider 的启动阶段调用：
+在插件服务端 Provider 的 `boot()` 中调用 `registerApprovalAction`，保存返回的注销函数，在 `shutdown()` 中调用：
 
 ```ts
-import { registerApprovalNoticeEvent } from '@nocobase/app-plugin-approvals/server';
+import { registerApprovalAction } from '@nocobase/app-plugin-approvals/server';
+import type { AppPluginApplication } from '@nocobase/app-server/plugins';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { z } from 'zod';
 
-const handle = await registerApprovalNoticeEvent(app, {
-  // 带命名空间的事件 key（如 expense.overdue）、接收人身份（沿用一个内置事件）、
-  // 名称、多语言默认标题和正文、变量说明
+export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication> {
+  public readonly name: string = '@example/approval-consult';
+  private unregister?: () => void;
+
+  public override boot(): Promise<void> {
+    this.unregister = registerApprovalAction(this.app, {
+      key: 'example.consult',
+      label: { 'en-US': 'Request clarification', 'zh-CN': '请求补充说明' },
+      target: 'task',
+      nodes: ['approve'],
+      roles: ['assignee'],
+      statuses: ['running'],
+      bumpRevision: false,
+      schema: z.strictObject({
+        recipient: z.string(),
+        comment: z.string().trim().min(1).max(4000),
+      }),
+      // 列出可以提问的人：本轮之前的审批人和抄送人
+      available: (context) =>
+        [...context.participants]
+          .filter((id) => id !== context.actorId)
+          .map((id) => ({ id, userId: id })),
+      execute: (context, { recipient, comment }) => {
+        if (!context.participants.has(recipient)) {
+          throw new Error('The recipient is not a participant of this round');
+        }
+        return {
+          data: { recipient, comment },
+          notify: { event: 'example.consult', userIds: [recipient], comment },
+        };
+      },
+    });
+    return Promise.resolve();
+  }
+
+  public override async shutdown(): Promise<void> {
+    this.unregister?.();
+  }
+}
+```
+
+主要配置项：
+
+| 配置项 | 说明 |
+| --- | --- |
+| `key` | 带命名空间的唯一 key，例如 `example.consult` |
+| `label` | 按语言的名称，设计器开关和按钮都使用它 |
+| `target` | `task`：针对当前人的待办；`document`：针对整张审批单 |
+| `nodes` | 适用的节点类型：`approve`、`handle` |
+| `roles` | 谁可以用：`applicant`、`assignee`、`cc`、`admin`。`admin` 指同时有 `approvalFlows.documents/view` 和 `manage` 的人；`task` 目标还要求是这条待办的处理人 |
+| `statuses` | 审批单处于哪些状态时可用，例如 `running` |
+| `bumpRevision` | 操作是否改变审批单的修订号；改变时，调用方必须带上打开时的修订号 |
+| `schema` | 输入的校验规则 |
+| `available` | 可选。返回是否可用，或返回可选项（例如可提问的人）。保持为纯函数 |
+| `execute` | 执行操作，返回写进动态的公开字段 `data`，需要通知时返回 `notify` |
+| `switchKey` | 可选。与另一个已注册操作共用开关，例如“回复”共用“请求补充说明”的开关 |
+
+`execute` 里要按只读的本轮、任务、参与人和之前的扩展事件再核对一次输入。回调里不要产生外部副作用：预检会执行后回滚，测试也运行同一段代码。通知在事务提交后发送；`notify.event` 要用已注册的通知事件（见[自定义通知事件](hooks.md#自定义通知事件)），只发给仍在参与的人。操作不能修改任务或流程走向。
+
+### 在客户端注册按钮
+
+在客户端插件初始化时调用 `registerApprovalActionButton`，`key` 与服务端相同：
+
+```ts
+import { registerApprovalActionButton } from '@nocobase/app-plugin-approvals/client';
+
+registerApprovalActionButton({
+  key: 'example.consult',
+  label: { 'en-US': 'Request clarification', 'zh-CN': '请求补充说明' },
+  position: 'task',
 });
 ```
 
-注册后，这个事件出现在系统通知设置里；专业版的设计器通知页签里也会出现，适用的节点可以单独覆盖。业务事务提交后调用 `handle.notify({ documentId, taskId, factId, variables })` 发送：节点事件传任务 ID，面向申请人的事件省略 `taskId`；同一次事件重试时使用相同的 `factId`。接收人、锁定版本、文案、语言、可见字段和渠道由审批插件确定。应用关闭时调用 `handle.unregister()`。
+`position` 可以是 `task`（任务卡片上）、`taskMore`（任务卡片的更多操作里）或 `header`（详情页头）。不传 `form` 时使用默认的意见输入框，提交 `comment`；需要选择提问对象等输入时，传入自定义 `form` 组件，它收到可见的审批单、可用操作、当前输入和 `onChange`。用 `activity` 自定义这条操作在动态里的显示。两个注册函数都返回注销函数，不需要覆盖页面或接口。
+
+### 在审批版本中开启
+
+注册后，操作出现在 `approvals options --json` 的 `actionExtensions` 里。在审批的 `flow.json` 中，给适用节点的 `actions.extensions` 开启它，保留其他操作配置：
+
+```json
+{
+  "key": "fin",
+  "type": "approve",
+  "actions": { "extensions": { "example.consult": true } }
+}
+```
+
+不写或设为 `false` 即关闭。专业版的设计器在节点设置的“设置 › 可以做什么”里显示同样的开关。修改后交付新版本，由人选择使用；进行中的审批单仍按原版本，看不到新操作。
+
+先运行离线检查确认文件结构，再在应用里检查操作已注册、节点类型匹配。版本里引用了应用没有注册的操作时检查会报错，请应用开发者先安装对应插件，不要在审批版本里自己编造 key。
+
+### 测试自定义操作
+
+在测试用例里用 `executeAction` 步骤调用操作，`as` 是测试人员别名，`node` 选这个人的待办（`document` 目标省略）。输入里可以用 `{ "$user": "mike" }` 引用测试人员，用 `{ "$event": "question" }` 引用前面步骤用 `saveAs` 保存的动态：
+
+```json
+{
+  "title": "Finance asks the manager for clarification",
+  "steps": [
+    { "action": "submit", "values": { "title": "Booth", "amount": 2400, "expenseType": "travel" } },
+    { "action": "approve", "as": "mike" },
+    {
+      "action": "executeAction",
+      "as": "fiona",
+      "node": "fin",
+      "key": "example.consult",
+      "input": { "recipient": { "$user": "mike" }, "comment": "Does this include delivery?" },
+      "saveAs": "question"
+    },
+    {
+      "action": "executeAction",
+      "as": "mike",
+      "key": "example.reply",
+      "input": { "replyTo": { "$event": "question" }, "comment": "Yes" }
+    },
+    { "expect": "notices", "items": [{ "type": "example.reply", "to": "fiona" }] }
+  ]
+}
+```
+
+重复同一个 `requestId` 可以测试重放；用 `{ "expect": "precheck", "event": "extension", ... }` 检查预检结果。专业版还可以在 `approvals simulate` 的输入里加 `actionSteps`，在临时数据库里预演这些步骤。测试用例的完整写法见[审批目录文件](files.md#测试用例)。
+
+### 从接口调用
+
+审批单详情的 `actions.extensions` 列出当前可用的自定义操作。调用 `POST /api/approvalFlows/documents/{id}/precheck` 预检，`event` 设为 `extension`，带上 `key`、`input`、`task` 目标的任务 ID 和打开时的修订号；正式执行时把 `event` 换成唯一的 `requestId`。结果不确定时按原内容重试，重放会返回当前详情，并带上 `Idempotency-Replayed: true` 响应头。

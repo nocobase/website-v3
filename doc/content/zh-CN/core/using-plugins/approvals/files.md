@@ -1,0 +1,220 @@
+---
+title: 审批目录文件
+description: 审批目录 approvals/<key>/ 中各文件的格式：approval.json、model.json、flow.json、permissions.json、locales、人员文件和测试用例。
+---
+
+每个审批是应用仓库里 `approvals/<key>/` 下的一组文本文件，目录名就是审批的 key。`pnpm nocobase approvals check` 按格式检查每个文件，并给出文件、行号和 JSON 路径；以检查结果为准。本页用一个费用报销审批做例子：经理审批，金额超过 1500 美元时再由财务审批，最后抄送应付会计。
+
+```text
+approvals/
+  expense-claim/
+    approval.json        名称、图标、分类、审批单标题和摘要字段
+    model.json           审批单字段
+    flow.json            节点、条件分支、处理人和可用操作
+    permissions.json     各环节的字段权限
+    locales/<lang>.json  各语言文案
+    env.json             指定人员（开发和测试用的人员）
+    hooks/<moment>.ts    可选：钩子
+    lib/*.ts             可选：钩子和页面共用的代码
+    tests/               可选：测试用例和测试人员
+    notifications.json   可选，专业版：审批级的通知设置
+    env.<name>.json      可选，专业版：某个环境的人员
+    steps/<node>.tsx     可选，专业版：自定义表单页
+```
+
+`notifications.json`、`env.<name>.json`、`steps/`，以及 `mode: "vote"`、`settings.dedupe`、`onEmpty: "admin"`、`actions.transfer`、`actions.addSigner`、节点上的 `notifications` 等配置只在注册了专业版插件时可用。只有社区版时，检查在对应的文件和 JSON 指针上报 `FEATURE_UNAVAILABLE`，整个审批包不会导入。删除这类配置时连同键一起删掉，即使值为 `false`。
+
+## approval.json
+
+```json
+{
+  "name": "approval.name",
+  "icon": "receipt",
+  "category": "Finance",
+  "title": "{{title}}",
+  "summary": ["expenseType", "amount"],
+  "startFormOrder": ["title", "expenseType", "amount", "expenseDate", "description"]
+}
+```
+
+| 键 | 说明 |
+| --- | --- |
+| `name` | 必填。文案 key 或直接写文字 |
+| `icon` | lucide 图标名 |
+| `category` | 分类，文案 key 或文字 |
+| `title` | 审批单标题模板。`{{字段}}` 引用的字段要在发起、退回修改和每个审批、办理、抄送环节都可见；`{{applicant.nickname}}` 是唯一支持的申请人占位符 |
+| `summary` | 卡片上显示的摘要字段，建议不超过三个 |
+| `refKey` | 可选，关联业务记录，例如 `"purchases:{{orderNo}}"` |
+| `startFormOrder` | 可选，默认发起表单和退回修改表单里字段的先后顺序 |
+
+## model.json
+
+审批单字段是有序数组 `fields`，每个字段有 `name` 和存储类型 `type`，用 `interface` 指定字段类型、`ui` 指定显示方式、`validation` 指定校验。字段标题、说明和选项文案写在 `locales/` 中。
+
+```json
+{
+  "fields": [
+    { "name": "title", "type": "string", "validation": { "maxLength": 120 } },
+    { "name": "expenseType", "type": "enum", "values": ["travel", "meals", "office"] },
+    { "name": "amount", "type": "decimal", "interface": "money", "scale": 2, "ui": { "currency": "USD" }, "validation": { "minimum": 0 } },
+    { "name": "expenseDate", "type": "date", "defaultValue": "{{today}}" },
+    { "name": "description", "type": "text" }
+  ]
+}
+```
+
+- **默认值**：`{{today}}`（日期）、`{{now}}`（时间）、`{{actor.id}}`（当前人，用于 `belongsTo` 到 `users`）。
+- **校验**：数字用 `minimum`、`maximum`；文本用 `minLength`、`maxLength`、`pattern`；多选和多条关联用 `minItems`、`maxItems`。`nullable: false` 表示存草稿时也必须有值。
+- **选项**：单选用 `type: "enum"`，多选用 `type: "json"` 加 `interface: "multiSelect"`，都在 `values` 里写稳定的选项值。
+- **关联与明细**：`belongsTo` 加 `target` 选择已有业务记录并保存快照，`hasOne` 加 `fields` 新建一条记录，子表可以逐行填写。
+- **附件**：`"type": "belongsTo", "target": "files"` 是单个附件，`hasMany` 是多个。应用需要注册文件插件并配置默认存储。
+
+## flow.json
+
+```json
+{
+  "start": { "allUsers": true, "draft": true },
+  "settings": { "withdraw": "beforeFirstAction" },
+  "nodes": [
+    {
+      "key": "mgr",
+      "type": "approve",
+      "name": "node.mgr",
+      "assignee": { "type": "env" },
+      "actions": { "return": ["applicant"] }
+    },
+    {
+      "key": "big",
+      "type": "branch",
+      "name": "node.big",
+      "branches": [
+        {
+          "key": "over1500",
+          "name": "br.big.over1500",
+          "when": "values.amount > 1500",
+          "nodes": [
+            {
+              "key": "fin",
+              "type": "approve",
+              "name": "node.fin",
+              "assignee": { "type": "env" },
+              "actions": { "return": ["applicant", "previous"] }
+            }
+          ]
+        },
+        { "key": "other", "name": "br.big.other", "else": true, "nodes": [] }
+      ]
+    },
+    { "key": "cc", "type": "cc", "name": "node.cc", "to": [{ "type": "env" }] }
+  ]
+}
+```
+
+- **节点**按顺序执行。`key` 在整棵树里唯一，用小写字母开头，它也是 `permissions.json` 的列名，定下来后不要改。类型有 `approve`（审批）、`handle`（办理）、`branch`（条件分支）和 `cc`（抄送）。
+- **审批方式**：`approve` 和 `handle` 的 `mode` 为 `any`（或签，默认）或 `all`（会签），`all` 加 `sequential: true` 为顺序会签。专业版增加 `vote`（按 `passCount` 或 `passPercentage` 表决）。
+- **处理人和发起人**：`{ "type": "role", "params": { "roles": ["finance"] } }` 按角色；`{ "type": "users", "params": { "userIds": ["12"] } }` 是固定的本地用户 ID；`{ "type": "env" }` 表示具体的人写在人员文件里。抄送的 `to` 还可以是 `{ "type": "applicant" }`。专业版增加 `envScope` 和按表单人员字段选人。
+- **发起人范围**：`start.allUsers: true` 表示所有在用的人都能发起；设为 `false` 时按 `start.initiators`。`start.draft` 默认允许存草稿。
+- **条件分支**：每个分支有 `key`、`name`，以及 `when` 表达式或 `else: true`；`else` 恰好一个，放在最后。表达式可以用字段（`values.amount`）、申请人字段（`applicant.<字段>`）、前序结果（`steps.<节点 key>.outcome`）、比较、`and`/`or`/`not`、`in [...]` 和算术，不能调用函数。出错的表达式（例如比较空字段）按 false 处理。
+- **规则**：`settings.withdraw` 为 `beforeFirstAction`（默认）、`beforeEnd` 或 `never`；`settings.onApplicant` 为 `normal`（默认）或 `autoApprove`；找不到处理人时社区版只支持 `onEmpty: "fail"`。
+- **可用操作**写在节点的 `actions`，自定义操作写在 `actions.extensions`，见[审批操作](actions.md)。
+
+## permissions.json
+
+每个顶层字段在每一列上的权限为 `hide`、`read`、`edit` 或 `req`（必填），没写的是 `hide`。列为 `start`（发起）、`resubmit`（退回修改）和每个审批、办理、抄送节点的 key；抄送列只能是 `hide` 或 `read`。新增或改名节点时，同时加上它的列。
+
+```json
+{
+  "fields": {
+    "title": { "start": "req", "resubmit": "edit", "mgr": "read", "fin": "read", "cc": "read" },
+    "amount": { "start": "req", "resubmit": "edit", "mgr": "read", "fin": "read", "cc": "read" },
+    "description": { "start": "edit", "resubmit": "edit", "mgr": "read", "fin": "read", "cc": "hide" }
+  }
+}
+```
+
+## locales/&lt;lang&gt;.json
+
+每种语言一个扁平的文案文件，从应用的默认语言（默认 `en-US`）开始写。`flow.json` 里用到的名称 key 必须在默认语言里存在，缺少时检查报 `LOCALE_KEY_MISSING`，审批包不会导入。
+
+```json
+{
+  "approval.name": "Expense claim",
+  "field.title": "Title",
+  "field.amount": "Amount",
+  "option.expenseType.travel": "Travel",
+  "help.description": "What this expense was for",
+  "node.mgr": "Manager review",
+  "node.big": "Amount check",
+  "br.big.over1500": "Over $1,500",
+  "br.big.other": "$1,500 or less",
+  "node.fin": "Finance review",
+  "node.cc": "Copy accounts payable"
+}
+```
+
+## 人员文件
+
+`env.json` 写 `{ "type": "env" }` 的环节具体由谁处理，用用户名：发起人写在 `start.users`，节点写在 `nodes.<节点 key>.users`。导入时转换成目标环境的用户 ID，找不到的用户名记在导入日志的 `unknownUsers` 里。人员文件不计入定义的 hash。
+
+```json
+{
+  "nodes": {
+    "mgr": { "users": ["mike"] },
+    "fin": { "users": ["fiona"] },
+    "cc": { "users": ["carol"] }
+  }
+}
+```
+
+`env.<name>.json` 是专业版里某个环境的人员，由 `APPROVALS_ENV_FILE` 选择，见[多环境与人员](../../../manual/foundation/approvals/versions.md#多环境与人员)。
+
+## 测试用例
+
+`tests/` 下每个 `*.test.json` 是一个用例，它的 id 是相对路径（例如 `route/large`）。`tests/fixtures/people.json` 定义测试人员、他们的角色，以及代替 `env.json` 的人员；`tests/fixtures/documents.json` 可以定义复用的表单值。每个用例在临时 SQLite 数据库里运行，不碰应用数据。
+
+```json
+{
+  "actors": {
+    "alice": { "roles": ["member"] },
+    "mike": { "roles": ["member"] },
+    "fiona": { "roles": ["member"] },
+    "carol": { "roles": ["member"] }
+  },
+  "defaultApplicant": "alice",
+  "env": {
+    "nodes": {
+      "mgr": { "users": ["mike"] },
+      "fin": { "users": ["fiona"] },
+      "cc": { "users": ["carol"] }
+    }
+  }
+}
+```
+
+```json
+{
+  "title": "A claim over $1,500 goes to finance",
+  "steps": [
+    { "action": "submit", "values": { "title": "Conference trip", "expenseType": "travel", "amount": 1850, "expenseDate": "2026-12-18" } },
+    { "action": "approve", "as": "mike" },
+    { "expect": "pendingExactly", "tasks": { "fin": ["fiona"] } }
+  ]
+}
+```
+
+**操作**（`action`，用 `as` 指定由谁操作，省略时是申请人）：`submit`、`save`、`resubmit`、`withdraw`、`cancel`、`terminate`，以及对待办的 `approve`、`reject`、`complete`、`return`（`target` 为 `applicant` 或节点 key）、`markRead` 和 `executeAction`（[自定义操作](actions.md#测试自定义操作)）。专业版增加 `transfer`、`assign`、`addSigners` 和 `opine`。动作上加 `expectError` 表示预期失败，例如 `{ "reason": "FIELD_NOT_WRITABLE", "field": "amount" }`。
+
+**断言**（`expect`）：
+
+| `expect` | 检查什么 |
+| --- | --- |
+| `path` | 不发起审批单，按给定的值计算能否发起（`startable`）、经过的节点（`nodes`）和处理人（`assignees`） |
+| `pendingExactly` | 当前所有待办，按节点列出处理人；`{}` 表示没有 |
+| `document` | 审批单的 `status`、`title`、`refKey`、`data`、`revision` 等 |
+| `visible` | 某一列或某个参与人能看到、只读或能编辑的字段 |
+| `copies` | 某人收到的抄送数量和已读状态 |
+| `notices` | 已经记录的通知，按事件、接收人、渠道和文案匹配 |
+| `calls`、`writes` | 钩子调用的服务端函数，以及对业务表的写入 |
+| `precheck` | 存草稿或预检时钩子返回的结果 |
+
+用 `pnpm nocobase approvals test approvals/expense-claim` 运行全部用例，`--only <id>`、`--tag <tag>` 选择用例；有用例失败时退出码为 1。失败时报告给出失败的步骤、期望值和实际值。

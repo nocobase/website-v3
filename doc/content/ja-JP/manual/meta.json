@@ -106,18 +106,12 @@
           "path": "foundation/audit-logs"
         },
         {
+          "type": "folder",
+          "path": "foundation/approvals"
+        },
+        {
           "type": "page",
           "path": "foundation/plugins"
-        }
-      ]
-    },
-    {
-      "type": "group",
-      "title": "業務コラボレーション",
-      "pages": [
-        {
-          "type": "folder",
-          "path": "collaboration/approval-flows"
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "title": "审批",
+  "title": "Approvals",
   "pages": [
     {
       "type": "page",
@@ -32,18 +32,6 @@
     {
       "type": "page",
       "path": "operations"
-    },
-    {
-      "type": "page",
-      "path": "actions-and-extensions"
-    },
-    {
-      "type": "page",
-      "path": "form-pages"
-    },
-    {
-      "type": "page",
-      "path": "reference"
     },
     {
       "type": "page",

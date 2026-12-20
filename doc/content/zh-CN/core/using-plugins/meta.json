@@ -42,6 +42,10 @@
       "path": "agents-and-knowledge/knowledge"
     },
     {
+      "type": "folder",
+      "path": "approvals"
+    },
+    {
       "type": "page",
       "path": "collaboration/lifecycle-coordination"
     },

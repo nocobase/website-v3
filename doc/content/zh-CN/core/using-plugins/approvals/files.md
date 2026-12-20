@@ -142,13 +142,13 @@ approvals/
   "field.title": "Title",
   "field.amount": "Amount",
   "option.expenseType.travel": "Travel",
-  "help.description": "What this expense was for",
+  "help.description": "What the expense was for",
   "node.mgr": "Manager review",
   "node.big": "Amount check",
   "br.big.over1500": "Over $1,500",
   "br.big.other": "$1,500 or less",
   "node.fin": "Finance review",
-  "node.cc": "Copy accounts payable"
+  "node.cc": "Copy to accounts payable"
 }
 ```
 

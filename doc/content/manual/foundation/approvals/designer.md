@@ -1,96 +1,107 @@
 ---
 title: Adjust flows in the designer
 minimumEdition: professional
-description: Adjust basic information, approval request fields, nodes, handlers, field permissions and notifications in the approval designer, and learn about the code view and the changes to hand to an Agent.
+description: Adjust basic information, request fields, nodes, handlers, field permissions and notifications in the approval designer, and learn about the code view and the changes to leave to an Agent.
 ---
 
-The designer comes with the Pro plugin. With Community alone, clicking an approval on the Flows tab of **System settings › Approvals** opens a read-only version page: you can view the basic information, form fields, flow, notifications and this approval's requests; with publish permission you can enable another version, delete a version that was never used and is not current from the version history, or delete an approval that has no requests. Community approval definitions are changed in the application repository; see [Create and adjust flows with an Agent](design-with-agent.md).
+The designer comes with the Pro plugin. With Community alone, clicking an approval on the "Flows" tab of **System settings › Approval management** opens a read-only view with the same layout: you can view the basic information, form fields, flow, notifications and this approval's requests. With the "Manage approval flows" permission you can enable the approval, activate another version in the version history, delete versions that were never used and are not current, or delete an approval that has no requests. To change a flow in Community, hand it to a local coding agent or edit the approval directory in Git directly; see [Create and adjust flows with an Agent](design-with-agent.md). The screenshots on this page come from that read-only view; the Pro editing interface adds entry points for adding, changing and deleting.
 
-In Pro, the designer is on the Flows tab of **System settings › Approvals**: click an approval to open it, or click **New approval**, enter a name, a link name (the approval's key) and a category, and the designer opens. You can edit in the designer on a computer and view it on a phone.
+The Pro designer is on the "Flows" tab of **System settings › Approval management**: click an approval to open it in the designer, or click **New approval**, fill in the name, link name (the approval's key) and category, and the designer opens too. The designer edits only on desktop; on mobile you can view.
 
-The designer's tabs are **Basic information**, **Form fields**, **Flow design** and **Notifications**; with View all approvals, an **Items** tab also lists every request of this approval. The designer's address includes the version number, such as `/settings/approvals/flows/leave/2/flow`, so you can share a link that opens the same version.
+The designer's tabs are **Basic information**, **Form fields**, **Flow design** and **Notifications**; with the "View all approvals" permission there is also an **Items** tab listing all of this approval's requests. The designer's URL includes the version number, for example `/settings/approvals/flows/expense-claim/2/flow`, so you can share it for others to open the same version.
 
-The designer always edits the version named in its address, and the header switches between versions. A frozen version is read-only; click **Copy as new version** first, see [Versions, publishing and delivery](versions.md#concepts). Changes are saved to the selected version automatically and do not affect new approval requests until that version is enabled.
+The designer always edits the version given in the URL, and you can switch versions in the header. A frozen version can only be viewed; to change it, first **Copy as new version**. See [Changes after freezing](versions.md#changes-after-freezing). Changes are saved to the selected version automatically and do not affect newly started requests until that version is chosen for use.
 
 ## Basic information
 
-- **Name, icon and category**: edit them at the top of the page; they are saved with the version.
-- **Start entry**: write the start description and preview how it appears under Start an approval in the Todo center. Who can start lists the roles, named people and the actual number of people who can start it.
-- **Request display**: set the request title template and the summary fields, and preview them per step as they appear in todo lists and notifications. A field hidden at a step is left out of that step's summary.
-- **More actions**: open the version history, export the approval package and view test results. With delete permission you can delete the whole approval; an approval that has approval requests cannot be deleted.
+- **Name, icon and category**: change them directly at the top of the page; they are saved with the version.
+- **Start entry**: fill in the start description and preview how it looks in "Start an approval" in the approval center; "Who can start" lists the roles, named people and actual head count that can start the approval.
+- **Request display**: set the request title template and summary fields, and preview by step how they look in to-do lists and notifications. A field a step cannot see does not appear in that step's summary.
+- **More actions**: open the version history, export the approval package and view test results; with delete permission you can delete the whole approval, though an approval with requests cannot be deleted.
 
 ## Approval request fields
 
-The approval request fields are maintained on the designer's **Form fields** tab, starting from one of two points:
+You maintain the request fields on the designer's **Form fields** tab, starting in one of two ways:
 
-- **An empty model**: start blank, click **Add field**, choose a field type and fill in its name, help text, placeholder, unit and options. These texts can differ per language.
-- **Fields copied from a business collection**: click **Import fields from a business table** and follow the three steps to choose the collection, choose the fields and finish. Only field definitions are copied. Approval requests are still stored in the approval's own tables, and you can add, change or remove fields freely after the import.
+- **Blank model**: start from scratch. Click **Add field**, choose a field type, then fill in the name, description, placeholder, unit and options; these texts can be filled in per language.
+- **Copy fields from a business collection**: click **Import fields from a business collection** and import in three steps: choose the collection, choose fields, finish. Only field definitions are copied; request data is still stored in the approval's own tables, and you can freely add, change and remove fields after importing.
 
-A business collection is available only when a developer has registered it on the application server (the approval's own tables and system collections such as users and files are excluded), and the person importing has read data permission on it, for all records or with a record scope. Grant that read permission in the application's data permissions; approval management cannot grant it. When a collection is missing from the list, check these two conditions, or ask a developer to register it.
+A business collection can be chosen only when both of these hold: a developer has registered the collection on the application server (the approval's own tables and system tables such as users and files cannot be chosen), and the person importing has read data permission on the collection (a record scope is allowed). Read permission is granted in the application's data permissions, not in approval management. When a collection is missing from the list, check these two conditions one by one, or ask a developer to register it.
 
-Use a subtable field for detail rows: each row can be entered as new data, or selected from existing business records with a snapshot of the chosen columns. People and attachment fields can hold one value or several. The start form preview on the Form fields tab is the same component as the start node's Interface, so you can try filling it in.
+Use a subtable field for line items: rows can be filled in with new data, or existing records can be picked from a business collection with a snapshot of the chosen columns saved. User and attachment fields can be single or multiple. The start form preview on the "Form fields" tab is the same component as the start node's "Interface", so you can try filling it in directly.
+
+![The "Form fields" tab: the field list on the left and the start form preview on the right](/assets/manual/foundation/approvals/designer-form-fields.png)
 
 ## Nodes
 
-The **Flow design** tab has four views: Diagram, Node list, Events and Code. In the diagram, click **＋** between nodes or inside a branch to add a node:
+The "Flow design" tab has four views: flowchart, node list, events and code. In the flowchart, click **＋** between nodes or inside a branch and choose the node to add:
+
+![The flowchart on the "Flow design" tab: manager review, a finance review branch by amount, and a copy](/assets/manual/foundation/approvals/designer-flow.png)
 
 | Node | Purpose | Main settings |
 | --- | --- | --- |
-| Approval | Approve, reject or return | Approval mode: any one, all (optionally in order), by ratio or by count; whether a comment is required to approve or reject; whether reject, return (to the applicant, the previous handling node or any visited node), transfer and add signer (signers continue onward, or come back to me) are allowed |
-| Handling | Fill in fields and continue | Any one or everyone completes; whether a note is required to complete; whether return, transfer and add signer are allowed |
-| Condition branch | Take different paths by condition | Branches are evaluated by priority from left to right, and the last one is the default; each branch's condition is made of a field, an operator and a value, with "all match" or "any match" for several conditions |
-| CC | Notify people when the flow reaches this point; they only need to know | Copy to roles or named people, and whether the applicant also gets a copy |
+| Approval | Approve, reject or return | Review mode: any-one, unanimous (optionally in sequence), by ratio, by count; whether a comment is required to approve or reject; whether rejecting, returning (to the applicant, the previous handling node or any visited node), transferring and adding signers (the added signer handles it and the flow moves on, or it comes back to me) are allowed |
+| Handling | Fill in fields and continue | Completed by any one person or by everyone; whether a note is required on completion; whether returning, transferring and adding signers are allowed |
+| Condition branch | Take different paths by condition | Branches are evaluated by priority from left to right, and the last one is the default branch; each branch's condition is made of a field, an operator and a value, with "All conditions" or "Any condition" for multiple conditions |
+| CC | Notify people when the flow reaches this point; they only need to be informed | Copy to roles or named people, and whether to copy the applicant too |
 
-The start node sets who can start the approval, whether drafts are allowed, and the rules for the whole approval: when withdrawal is allowed, whether duplicate approvals are merged, whether a step with no handler goes to an administrator or is approved automatically, and whether a step whose handler is the applicant is handled normally or approved automatically.
+On the start node you set who can start, whether drafts are allowed, and the rules for the whole approval: when withdrawing is allowed, whether approval deduplication is on, whether a step without handlers goes to an administrator or is approved automatically, and whether a handler who is also the applicant handles it normally or it is approved automatically.
 
-Click a node to open its settings, with the Settings, Fields and Interface tabs. Deleting a node also deletes its field permissions and interface code; approval requests in flight are not affected.
+Click a node to open its settings, with three tabs: "Settings", "Fields" and "Interface". Deleting a node also deletes its field permissions and interface code; requests in progress are not affected.
 
 ## Handlers
 
-Approval and handling nodes are handled by a role or by named people:
+Handlers of approval and handling nodes can be by role or named people:
 
-- **By role**: when a request reaches the node, whoever holds the role at that moment handles it. A role with no members is marked, and the "no handler found" rule applies when the request arrives.
-- **Named people**: choose people in the node settings, and reorder them for sequential approval. Named people are saved in this environment's people configuration and are not exported with the approval package, so test and production environments each choose their own.
+- **By role**: whoever holds the role when the request reaches this node handles it. A role with no members is flagged, and when the time comes the "no handler" rule applies.
+- **Named people**: choose people in the node settings; for sequential review you can adjust the order. Named people are saved in this environment's people settings and are not exported with the approval package, so test and production environments must each choose them.
 
-Pro can also pick handlers from a user field in the form, for example an approver the applicant chooses in the form.
+Pro can also choose handlers from a user field in the form (for example, an "Approver" the applicant picks in the form).
 
-The designer has no option for the applicant's direct manager. An approval package that assigns the manager (`manager`) fails the check with `FEATURE_UNAVAILABLE` on that handler's `type`; use a role (such as Department manager) or named people instead.
+The designer has no "applicant's direct manager" option. When an approval package uses manager-based approval (`manager`), the check reports `FEATURE_UNAVAILABLE` on that handler's `type`; use a role (such as "Department manager") or named people instead.
 
-Changing the handling method or role needs design permission; changing named people needs configure permission. The **Node list** view shows each node's handling method and handlers, and can filter the nodes that still lack people so you can fill them one by one.
+Changing the review mode and roles needs the "Manage approval flows" permission, and changing named people needs the "Configure approval people" permission. The "Node list" view lists each node's review mode and handlers, and can filter for nodes missing people so you can fill them one by one.
+
+![Settings of the manager review node: handlers, review mode and available actions](/assets/manual/foundation/approvals/designer-assignee.png)
 
 ## Field permissions
 
-Each node's **Fields** tab sets whether the people at that step see each field as hidden, read-only, editable or required. Start and resubmission each have their own column; resubmission reuses the start form but has separate field permissions.
+Each node's "Fields" tab sets whether the people in this step see each field as hidden, read-only, editable or required. Starting and resubmitting after a return each have their own column; resubmitting reuses the start form, but its field permissions are set separately.
 
-New fields are editable at start and resubmission and read-only at other steps by default; new nodes are read-only by default. Field permissions apply per node, so everyone at one node sees the same fields.
+New fields are editable by default when starting and resubmitting, and read-only in other steps; new nodes default to read-only. Field permissions are set per node, and everyone in the same node sees the same fields.
+
+![The "Fields" tab of the finance review node, where each field can be hidden, read-only, editable or required](/assets/manual/foundation/approvals/designer-permissions.png)
 
 ## Notifications
 
-The **Notifications** tab configures the notifications for the whole approval: the channels for each event, and its title and body. Approval, handling and CC nodes can override them in their own settings. Anything left unset uses the application defaults under **System settings › Notifications › Notification kinds**. While editing a text, use the variable picker to insert variables such as the request title, node name or comment, and preview the result with sample data. See [Reference](reference.md#notification-events) for the events.
+The "Notifications" tab sets notifications for the whole approval: which channels each type of event goes to, and the title and body. Approval, handling and CC nodes can also override them in their node settings. Anything left unset uses the application's default texts in **System settings › Notifications › Notification types**. When editing a text, use "Insert variable" to insert variables such as the request title, node name and comment, and preview it with sample data below. For the event types, see [Hooks and notification events](../../../core/using-plugins/approvals/hooks.md#notification-events).
 
-## Checks and simulation
+![The "Notifications" tab, listing recipients, channels and text source by event](/assets/manual/foundation/approvals/designer-notifications.png)
 
-- When the header shows **N to resolve before enabling**, open it to go to each problem and fix it. For items marked as requiring the Agent, click **Fix with Agent**.
-- **Simulate** works out the path a request would take on the selected version, each step's handlers and the events it triggers, without saving anything. After changing branches or handlers, simulate a few typical inputs.
-- When the approval has tests, see the latest results under **More actions › Test results**, and click **Run tests** after a change.
+## Checks and simulated submissions
+
+- When the header shows **N items to resolve before enabling**, open it and go to each problem's location to fix it. For items marked "Needs to be fixed by the Agent", click **Ask the Agent to fix**.
+- **Simulate submission** computes, for the selected version, the path a request would take, each step's handlers and the triggered events, without saving any data. After adjusting a condition branch or handlers, simulate once with each of a few sets of typical data.
+- When the approval has bundled tests, view the latest results in **More actions › Test results**; after changing anything, click **Run tests** to run them again.
 
 ## Code view
 
-The **Code** view of Flow design shows every file in the approval package: `approval.json`, `model.json`, `flow.json`, `permissions.json`, the people configuration, `steps/`, `hooks/`, `lib/`, `locales/` and others, marking the files that differ from the enabled version.
+The "Code" view of "Flow design" shows every file of the approval package: `approval.json`, `model.json`, `flow.json`, `permissions.json`, people settings, `steps/`, `hooks/`, `lib/`, `locales/` and so on, with files changed relative to the current version marked.
 
-- The source is read-only, with search, folding, inline diffs and problem locations.
-- With `flow.json` open, the settings panel of the node under the cursor appears beside it and can be edited directly.
-- The people configuration file is read-only and shows the named people of each step in this environment.
-- For a step that still uses the generated interface, click **Customize the interface with the Agent** to have an Agent write a [custom form page](form-pages.md).
+- Source is read-only; you can search, fold, view inline diffs and go to problems.
+- When `flow.json` is open, the settings panel of the node under the cursor appears beside it, where you can make changes directly.
+- People settings files are read-only and show this environment's named people for each step.
+- For a step still using the default interface, you can click **Customize the interface with the Agent** to have an Agent write a [custom form page](../../../core/using-plugins/approvals/form-pages.md).
 
-## What the designer covers and what goes to an Agent
+## What the interface does and what to leave to an Agent
 
-| Do it in the designer | Hand it to an Agent |
+| Do it directly in the designer | Leave it to an Agent |
 | --- | --- |
-| Change the name, icon, category, start description, title and summary | Create a whole approval from a request, or make large changes to it |
-| Add, change and remove fields; import fields from a business collection | Complex conditions that combine fields or use an earlier node's outcome (the designer shows the expression read-only) |
-| Add and remove nodes; change approval modes and available actions | Hooks: validation, calculation, and reading or writing business collections when an approval starts, after a node is handled or when it ends |
-| Choose handlers and set field permissions | [Custom form pages](form-pages.md): grouped fields, columns, live hints |
-| Set notification channels and texts | Fixing code problems (items the designer marks as requiring the Agent) |
+| Change the name, icon, category, start description, title and summary | Create a whole approval or change it substantially from requirements in one go |
+| Add, change and remove fields, import fields from a business collection | Complex conditions that combine several fields or refer to earlier nodes' results (the designer shows the expression read-only) |
+| Add and remove nodes, adjust review modes and available actions | Hooks: validation, computation, and reading and writing business collections when the approval starts, after a step is handled and when it ends |
+| Choose handlers, set field permissions | [Custom form pages](../../../core/using-plugins/approvals/form-pages.md): field groups, columns, live hints |
+| Set notification channels and texts | Fix code problems (items the designer marks "Needs to be fixed by the Agent") |
+| | [Custom approval actions](../../../core/using-plugins/approvals/actions.md): registered by plugin code and turned on for a node |
 
-See [Create and adjust flows with an Agent](design-with-agent.md) for how to hand work to an Agent.
+For how to hand changes to an Agent, see [Create and adjust flows with an Agent](design-with-agent.md).

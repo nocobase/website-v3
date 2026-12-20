@@ -1,86 +1,98 @@
 ---
 title: FAQ
-description: Common questions from applicants, handlers and approval administrators, and what to do about them.
+description: Common questions from applicants, handlers and approval administrators about using approvals, and how to resolve them.
 ---
 
 ## Applicants and handlers
 
-### An approval is missing from Start an approval
+### An approval is missing from "Start an approval"
 
-The list shows only enabled approvals you can start. You do not see an approval when it is not enabled, when you are not among its initiators, or when it has never had a version enabled. Ask an approval administrator.
+Only enabled approvals you can start are listed. You cannot see an approval that is not yet enabled, or one whose applicants do not include you; contact an approval administrator.
 
-### The network dropped while I submitted. Should I start again?
+### The network dropped while I was submitting. Should I start again?
 
-No. Click **Check status** first: if it finds a request number, your submission went through. Only after confirming that nothing was submitted, click **Retry original submission**, so one matter never ends up as two requests. See [Starting and drafts](participate.md#starting-and-drafts).
+No. First click **Check status**: if a number is found, the request was submitted; only after confirming it was not submitted, click **Retry original submission**. This avoids submitting two requests for the same thing. See [Start and save drafts](participate.md#start-and-save-drafts).
 
 ### Why is a copied request still unread after I opened it?
 
-Opening a request does not change the read status of a copy. Click **Mark as read** on the card or in the details.
+Opening a request does not change a copy's read status; click **Mark as read** on the card or in the details.
 
-### Where do I change a returned request?
+### Where do I make changes after a request is returned?
 
-Open it under Started by me in the Todo center. Its status is Returned; change it as the return comment asks and click **Resubmit**.
+Open it from "Started by me" in the approval center. Its status is "Returned"; make changes according to the return comment and click **Resubmit**.
 
-### The Remind button is unavailable
+### The remind button is unavailable
 
-Reminders are a Pro feature; with Community alone there is no Remind button. In Pro, a request can be reminded once an hour, and a finished request cannot be reminded.
+Reminders come with Pro; with Community alone, there is no such button. With Pro, a request can be reminded only once an hour, and a finished request cannot be reminded.
 
 ### Why did someone else handle a request I had not looked at yet?
 
-An administrator may have transferred the task or handed over your tasks. A handover moves only open tasks and signer tasks; copies do not move. See [After a handover](participate.md#after-a-handover).
+An administrator may have transferred the task to someone else, or done a handover by person. A handover by person moves only to-dos and added-signer tasks in progress; copies do not move with it. See [Changes after a handover](participate.md#changes-after-a-handover).
 
 ## Approval administrators
 
-### Approvals does not appear in System settings
+### "Approval management" does not appear in System settings
 
-Under **System settings › Roles & permissions**, on the System settings tab, check View approval flows or View all approvals, or both, in the Approval management row of the role. See [Permissions](reference.md#permissions).
+On the "System settings" tab of **System settings › Roles and permissions**, check at least one of "View approval flows" or "View all approvals" in the role's "Approval management" row. See [Permissions](../../../core/using-plugins/approvals/cli.md#permissions).
 
-### The applicant's direct manager cannot be chosen as a handler
+### I cannot choose "the applicant's direct manager" as a handler
 
-Approvals does not offer choosing the manager. An approval package that assigns the manager (`manager`) fails the check with `FEATURE_UNAVAILABLE` on the handler's `type`. Use a role (such as Department manager) or named people instead; with Pro, the applicant can also choose the approver in a user field of the form.
+Approvals do not currently offer choosing handlers by manager. When an approval package uses manager-based approval (`manager`), the check reports `FEATURE_UNAVAILABLE` on the handler's `type`. Use a role (such as "Department manager") or named people instead; with Pro you can also let the applicant choose the approver in a user field on the form.
 
-### A business collection is missing when importing fields
+### A collection is missing when importing fields from a business collection
 
-Importing fields from a business collection is part of the Pro designer. A developer must first register the collection on the application's server, and the person importing needs read data permission on it (a record scope is fine). The approval plugin's own collections and system collections such as users and files cannot be imported. See [Approval request fields](designer.md#approval-request-fields).
+Importing fields from a business collection comes with the Pro designer. A developer must first register the collection on the application server, and the person importing needs read data permission on it (a record scope is allowed). The approval's own tables and system tables such as users and files cannot be imported. See [Approval request fields](designer.md#approval-request-fields).
 
-### How do I check what data hooks access before enabling?
+### How do I check which data hooks will access when enabling?
 
-Review the connections, collections and operations added and removed in the enable confirmation dialog. Collections whose names are decided at run time show as an asterisk; review the hook code and confirm the actual writes in the audit log. See [Hooks](actions-and-extensions.md#hooks).
+Review the added and removed connections, tables and operations in the enable confirmation dialog. Tables whose names are decided dynamically show as an asterisk; review the hook code, and verify the actual writes from the audit records. See [Hooks](../../../core/using-plugins/approvals/hooks.md).
 
-### A handover has thousands of tasks
+### A handover by person has thousands of to-dos
 
-There is no need to split it by approval first. Each confirmation moves the oldest 200, the dialog previews the rest, and you confirm again until nothing is left. See [Hand over a person's tasks](manage.md#hand-over-a-persons-tasks-pro).
+You do not need to split by approval first. Each confirmation moves the earliest 200; the dialog previews the rest automatically, and you confirm again until no more remain. See [Handover by person](manage.md#handover-by-person).
 
-### After a handover, the previous person still has their copies
+### After a handover, the original person's copies are still there
 
-A handover moves only open tasks and signer tasks, and copies do not move. The preview says so too.
+A handover by person moves only to-dos and added-signer tasks in progress; copies do not move with it, and the preview notes this too.
 
-### What happens to requests in progress when an approval is disabled?
+### I delivered a new version. Why do new requests still follow the old one?
 
-Disabling only closes new submissions. Requests in progress continue on their version until they finish.
+Every delivery only creates or reuses a candidate version and never takes effect automatically. Review the candidate in the version history, then choose **Activate version** (with Pro, **Use this version**). Requests already started continue on their original version. See [A person chooses to use every delivery](versions.md#a-person-chooses-to-use-every-delivery).
 
-### Where can I see approval audit records?
+### A deleted candidate version did not come back after a restart
 
-Auditing is off by default. After you configure a destination under `audit.transports` in `config.yml` and restart the application, the Community and Professional editions write JSON Lines files to the configured directory; with the Enterprise edition's Audit logs plugin and a database destination, the records appear under **System settings › Audit logs**. See [Auditing](manage.md#auditing).
+The same delivery is processed only once, and deleting a candidate created by a delivery discards that delivery. To get it back, deliver a definition with different content or people; with Pro you can also import the approval package explicitly.
+
+### What happens to requests in progress after an approval is disabled?
+
+Disabling only closes the entry for starting new requests; requests in progress continue on their original version until they finish.
+
+### Where do I find the approval audit records?
+
+Auditing is off by default. After you configure a target in `audit.transports` in `config.yml` and restart the application, Community and Pro read the JSON Lines files in the configured directory; Enterprise registers the Audit logs plugin, adds a database target, and views them in **System settings › Audit logs**. See [Audit](manage.md#audit).
 
 ## Configuration and deployment
 
-### Community has no New approval button
+### There is no "New approval" button in Community
 
-Community does not create or change approvals in the interface. Write the approval in `approvals/<key>/` in the application repository (a local coding agent can do it), and once the checks and tests pass, restart or deploy the application to import it at startup. The designer and the online Agent come with Pro. See [Create and adjust flows with an Agent](design-with-agent.md).
+Community does not offer creating or changing approvals in the interface. Write the approval in `approvals/<key>/` in the application repository (a local coding agent can do it), and once checks and tests pass, restart or deploy the application; it is imported at startup, and you then choose to use it in the version history. The designer and online Agent come with Pro. See [Create and adjust flows with an Agent](design-with-agent.md).
 
 ### The check reports `FEATURE_UNAVAILABLE`
 
-The approval package uses a file, field or option the registered plugins do not provide, such as `env.prod.json`, `notifications.json`, `steps/`, voting or transfer settings in Community. Check the spelling at the reported file, line, column and JSON Pointer. If you need the feature, register the Pro plugin; otherwise remove the setting together with its key, even if its value is `false`. In Community, an approval package with such errors is not imported.
+The approval package uses a file, field or option that the currently registered plugins do not provide, such as `env.prod.json`, `notifications.json`, `steps/`, voting or transfer settings in Community. Check the spelling at the reported file, line and column, and JSON pointer; if you really need it, register the Pro plugin, otherwise remove these settings together with their keys, even if the value is `false`. In Community, an approval package with such errors is not imported.
 
 ### `config check` says `approvals` is not a known section, and `config set approvals.…` reports `UNKNOWN_KEY`
 
-The application has not registered the approvals section in `server/config/index.ts`. Without it the approval plugin still reads the section, but the configuration commands do not know it; once it is registered, both commands check the approvals settings. See [Configuration and environment variables](reference.md#configuration-and-environment-variables).
+The application has not registered the approvals configuration section in `server/config/index.ts`. Without registration, the Approvals plugin still reads this section, but the configuration commands do not recognize it; once registered, both commands validate the approvals configuration. For how to register it, see [Configuration and environment variables](../../../core/using-plugins/approvals/cli.md#configuration-and-environment-variables).
 
-### A change to `approvals.ui.packages` in `config.yml` has no effect
+### The startup log says `editable` or `import.activate` no longer takes effect
 
-When the deployment sets the environment variable `APPROVALS_UI_PACKAGES`, it replaces the whole list in `config.yml`, so change the variable. The same goes for the other `APPROVALS_*` variables: environment variables take precedence.
+These settings have been removed, as have `draft` and `activateOnSave`. Online changes and Git delivery coexist in every environment, and permissions decide who can change things online; every delivery creates a candidate that a person chooses to use. Just remove these settings. `import.only` is deprecated and no longer limits imports.
 
-### Startup fails with `APPROVALS_… is set but empty`
+### Changing `approvals.ui.packages` in `config.yml` has no effect
 
-The deployment defines this environment variable without a value. An empty variable neither keeps the value from `config.yml` nor falls back to the default. Remove the variable to use `config.yml`, or give it a value.
+When the deployment sets the environment variable `APPROVALS_UI_PACKAGES`, it replaces the whole list in `config.yml`, so change the environment variable. The same goes for other `APPROVALS_*` variables: environment variables take precedence.
+
+### Startup reports `APPROVALS_… is set but empty`
+
+The deployment defines this environment variable without a value. An empty variable neither keeps the `config.yml` value nor falls back to the default. Remove the variable to use the `config.yml` setting, or give it a value.

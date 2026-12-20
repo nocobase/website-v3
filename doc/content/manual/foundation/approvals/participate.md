@@ -1,97 +1,115 @@
 ---
 title: Start and handle approvals
-description: Start approvals and save drafts in the Todo center, follow up on and handle approval requests, set up delegation, read copies, activity, attachments and notifications, and see what changes after a handover.
+description: Start approvals, save drafts, follow up and handle requests in the approval center, set up delegation, view copies, activity, attachments and notifications, and learn what changes after a handover.
 ---
 
-Everyone who is signed in can open the Todo center without any extra permission: click **Todo center** in the top right of the header, or open `/approvals`. Each person sees only the approval requests they started, handled or were copied on. The number on the button is how many requests are waiting for you.
+Everyone who is signed in can open the approval center without extra permissions: click **Approvals** in the main menu, or open `/approvals`. Each person sees only the requests they started, handled or were copied on. The number on the menu is how many requests are waiting for you. Application developers can also add a to-do button to the header; see [Approvals developer reference](../../../core/using-plugins/approvals/index.md#approval-center-entry-points).
 
-## Sources in the Todo center
+## Lists in the approval center
 
-The left side groups requests by source, and each source by approval. The numbers count what is still unhandled:
+The lists are on the left, and the numbers show how many are pending or unread:
 
-| Source | Address | What it holds |
+| List | URL | What it contains |
 | --- | --- | --- |
-| Waiting for me | `/approvals/pending` | Requests waiting for you, including requests where someone added you as a signer or asked for your opinion |
+| Waiting for me | `/approvals/pending` | Requests it is your turn to handle, including added-signer requests and "Asked for your opinion" |
 | Handled by me | `/approvals/done` | Requests you approved, rejected, returned or completed |
-| Started by me | `/approvals/mine` | Requests and drafts you submitted, with tabs such as In progress and Finished |
-| Copied to me | `/approvals/cc` | Requests copied to you, with Unread and Read tabs |
-| Delegated (Pro) | `/approvals/delegated` | Requests your delegation rules passed to a delegate, which you can view |
+| Started by me | `/approvals/mine` | Requests and drafts you submitted, viewable by tabs such as "In progress", "Drafts" and "Finished" |
+| Copied to me | `/approvals/cc` | Requests copied to you, viewable by the "Unread" and "Read" tabs |
+| Delegated (Pro) | `/approvals/delegated` | Requests handed to your delegate under your delegation rules, which you can view |
 
-Above the list you can filter by approval and search by title or number. Click a row to open the approval details (`/approvals/<number>`). On a phone the list shows cards; scroll down to load more.
+Above the list you can filter by approval and search by title or number. Click an item to open the request details (`/approvals/<number>`). On mobile, lists appear as cards; scroll down to load more.
 
-## Starting and drafts
+![The "Started by me" list, showing requests the applicant submitted and their status](/assets/manual/foundation/approvals/center-mine.png)
 
-1. In the Todo center, click **Start an approval** and search for the approval or find it by category. Only enabled approvals you may start are listed. If one is missing, it is not enabled or you are not among its applicants; contact your administrator.
-2. Fill in the form; fields marked as required must be filled. While you type, the approval flow beside the form shows which steps the request will go through, who handles each one and which steps are skipped.
-3. Click **Submit** to open the approval details.
+## Start and save drafts
 
-When the approval allows drafts, you can click **Save draft** first, open the draft from Started by me later to continue, or click **Delete draft**. If the approval changed since you saved the draft, the page tells you which saved values will no longer be submitted; fill in what it asks for.
+1. In the approval center, click **Start an approval**, and search for the approval or find it by category. Only enabled approvals you can start are listed; if you cannot find one, the approval is not enabled or you are not among its applicants, so contact an administrator.
+2. Fill in the form; items marked "Required" must be filled in. As you fill it in, the approval flow beside the form shows which steps this request will go through, who handles each one, and which steps will be skipped.
+3. Click **Submit** to open the request details.
 
-If the network drops or the page stops responding while you submit, do not start a new request and do not close the page. Click **Check status** first. If it finds a request number, your submission went through, and changes you make on the page afterwards are not written to the submitted request. If nothing is found yet, check again; only after confirming that nothing was submitted, click **Retry original submission**, so one matter never ends up as two requests. Saving a draft works the same way with **Retry original save**. If you refreshed the page, restore the original content as prompted before checking; if you still cannot tell, ask an approval administrator instead of starting another request.
+![The start form, with the approval flow on the right showing the steps this request will go through](/assets/manual/foundation/approvals/start-form.png)
 
-When a step's custom form page fails to load, the page uses the generated form with a notice, and filling in and acting on the request still work.
+When the approval allows drafts, you can click **Save draft** first, and later open the draft in "Started by me" to continue, or **Delete draft**. If the approval has been updated when you open a draft, the page tells you which filled-in content will no longer be submitted; complete it as prompted.
 
-## Following up
+If the network drops or the page stops responding while you submit, do not start a new request and do not close the page. First click **Check status**. If a number is found, the request was submitted successfully, and changes you make on the page afterwards are not written to it; if nothing is found yet, check again, and only after confirming it was not submitted, click **Retry original submission**. This avoids submitting two requests for the same thing. Saving a draft works the same way with **Retry original save**. If you refreshed the page, restore the original content as prompted and then check. If you still cannot confirm, ask an approval administrator to look into it rather than starting another request.
 
-Open your request from Started by me:
+When a step's custom form page fails to load, the page falls back to the default form and shows a notice; filling in and approval actions are not affected.
 
-- **Withdraw**: ends the request; start a new one if needed. The approval's settings decide when you may withdraw: before the first node is handled, before the flow ends, or never. When the button is unavailable, hover over it to see why.
-- **Remind** (Pro): reminds the current handlers. You can remind once per hour per request. **Record reminder without notifying** means the reminder is recorded but no notification is sent.
-- **Resubmit after a return**: when the request comes back to you, its status is Returned and the return comment appears at the top. Change the fields you are allowed to change and click **Resubmit**. The page shows only the fields this round lets you see and change; if you are also a handler, a copy recipient or can view all approvals, you also see what those allow. Or click **Cancel request** to end it. A resubmitted request starts the flow again on the same version.
+## Follow up
 
-## Handling
+Open your request in "Started by me":
 
-Open a request from Waiting for me. The bottom of the task card (the action bar at the bottom on a phone) shows the actions available at your step; what you see on the page is what you can do:
+- **Withdraw**: ends the request, so you can start it again if needed. Whether you can withdraw depends on the approval's settings: before the first node is handled, before the flow ends, or never. When the button is unavailable, hover over it to see why.
+- **Remind** (Pro): reminds the current handlers. A request can be reminded only once an hour; when it shows "Reminder recorded only (no notification sent)", the reminder is only recorded and no notification is sent.
+- **Resubmit after a return**: when the request is returned to you, its status is "Returned", and the return comment appears at the top of the page. Change the fields you are allowed to change according to the comment, and click **Resubmit**. The page shows only the fields you may view and change in this round; if you are also a handler or CC recipient, or have permission to view all approvals, you can see the corresponding content too. You can also **Cancel request** to end it. After resubmitting, the flow starts over and still follows the original version.
 
-| Action | What it does |
+![A returned request, with the person who returned it and their comment at the top of the page](/assets/manual/foundation/approvals/document-returned.png)
+
+## Handle
+
+Open the request in "Waiting for me". The bottom of the task card (the bottom action bar on mobile) lists the actions available to you in this step; what appears on screen is what applies:
+
+![Request details opened by a handler, with a comment box and Approve, Reject, Return and Comment buttons on the task card](/assets/manual/foundation/approvals/document-handler.png)
+
+| Action | Description |
 | --- | --- |
-| Approve | Approve after filling in the fields your step asks for; a comment is required when the approval's settings say so |
-| Reject | Ends the request without sending it back to the applicant; use Return when the applicant should change it. In ratio or count voting, a rejection counts as one vote against |
-| Complete | For handling nodes: fill in the result and complete the step |
-| Return | Send the request back to the applicant or an earlier step; a comment is required |
-| Transfer (Pro) | Someone you choose handles this step instead of you; a node can turn transfers off |
-| Add signer (Pro) | Ask someone else to take part: either they handle it before it moves on, or they give their opinion and it comes back to you, depending on the approval's settings. Fill in the fields required at your step before adding a signer |
-| Comment | Leave a message without changing the flow; everyone who can see the request can read it |
+| Approve | Approve after filling in the fields this step asks of you; a comment is required when the approval's settings say so |
+| Reject | The request ends immediately and does not go back to the applicant; when you only want the applicant to make changes, use "Return". When voting by ratio or count, a rejection counts as one vote against |
+| Complete | Used in handling nodes: fill in the result and complete |
+| Return | Return to the applicant or an earlier step; a comment is required |
+| Transfer (Pro) | Someone you choose handles this step instead of you; a node can turn off transfers |
+| Add signer (Pro) | Ask someone else to handle it with you: "the added signer handles it and the flow moves on", or "the added signer gives an opinion and it comes back to you", as the approval's settings decide. Fill in this step's required fields before adding a signer |
+| Comment | Only leaves a message without changing the flow; everyone who can see the request can see it |
 
-A comment written in the task card's comment box is sent with Approve, and it is prefilled in the dialogs for Reject, Return, Transfer and Add signer.
+An approval may also add custom actions to a step, such as "Request clarification" in the finance step. The buttons appear together with the other actions; use them as the approval describes.
 
-When you are asked for your opinion (Pro), choose **Agree** or **Disagree** and write a comment (required when you disagree). Your opinion goes back to the person who asked; it never rejects the request. Once everyone has answered, the original handler decides.
+After you write a comment in "Comment" on the task card, approving includes it directly, and the dialogs for rejecting, returning, transferring and adding signers are prefilled with it. When returning, choose in the dialog whether to return to the applicant or to an earlier step the request went through:
 
-After you handle one request, **Next item** opens the next one in the order of your todo list. If someone else handled the same request first, the page says the request has changed; refresh before acting. Your comment is kept.
+![The return dialog, where you can return to the applicant or the manager review step and enter a return comment](/assets/manual/foundation/approvals/return-dialog.png)
 
-## Delegation (Pro)
+When you are asked for your opinion (Pro), you only need to **Agree** or **Disagree** and write a comment (required when you disagree). Your opinion goes back to the person who asked; it does not reject the request. Once everyone has answered, the original handler decides.
 
-Before a trip or leave, add a delegation rule under **Approval delegation** in your personal settings to pass your tasks to a delegate. The delegate finds them in Waiting for me, and handling them shows that it is on your behalf. You can view them in Delegated but cannot handle them. When the delegate transfers a task on, the new handler does not inherit the delegation.
+After you handle one, the page offers **Next item**, which opens the next request in the order of your to-do list. If someone else handled the same request before you, the page tells you the request has changed; refresh and act again, and the comment you entered is kept.
+
+## Delegation
+
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+When you travel or take leave, add a delegation rule in **Approval delegation** in your personal settings to hand your to-dos to a delegate. The delegate sees these to-dos in "Waiting for me", and their handling is marked as on your behalf; you can view them in "Delegated" but cannot handle them. If the delegate transfers one on, the new handler does not inherit the delegation.
 
 ## Copies and read status
 
-Requests copied to you appear in Copied to me, one entry per copy (by round, step and arrival time). A copy is for your information: you do not handle it, and it does not affect the outcome. You can view the request and comment on it.
+Requests copied to you are in "Copied to me", with one entry for each copy (by round, step and arrival time). Copies are for your information only: you do not need to handle them, and they do not affect the result; you can view and comment.
 
-Opening a request does not change its read status. Click **Mark as read** or **Mark as unread** on the card or in the details. Only you can mark your copy, even after the request has ended. The read status of in-app messages is tracked separately.
+![The "Copied to me" list, showing requests copied to you under the Unread and Read tabs](/assets/manual/foundation/approvals/center-cc.png)
+
+Opening a request does not change its read status. Click **Mark as read** or **Mark as unread** on the card or in the details; only you can mark your own copies, and you can still mark them after the request ends. In-app message read status is tracked separately.
 
 ## Request activity and attachments
 
-The approval details show a progress bar at the top, with who did what at each step and when. The right side has Activity and Information:
+At the top of the request details is a progress bar showing who did what at each step and when; on the right are "Activity" and "Information":
 
-- **Activity** lists, in time order, the submission, every handling action, comments, reminders, withdrawals, handovers and other events, followed by the steps in progress and those not reached yet. When handling changed fields, the changes you can see appear below it, for example "Amount: 1000 → 800". For a request resubmitted after a return, each earlier submission is collapsed at the top and can be expanded.
-- **Information** shows the request number, the approval, the version (the one it was submitted on and follows to the end), the current step, and the submitted and finished times.
+- **Activity**: lists in time order the submission, each handling, comments, reminders, withdrawals, handovers and other events, plus the steps in progress and those not yet reached. When a handling changed fields, the field changes you can see appear below it, for example "Amount: 1000 → 800". For a request resubmitted after a return, each earlier submission is collapsed at the top and can be expanded.
+- **Information**: the request number, approval, version (the version at submission, followed to the end), current step, submission time and end time.
 
-In Pro, a submitted request offers **Print approval record** and **Export approval record (CSV)** under **More actions**, covering the activity of every round; drafts have neither.
+With Pro, a submitted request can be printed with **Print approval record** or exported with **Export approval record (CSV)** under **More actions**, including the activity of every round; drafts do not have these two options.
 
-The request content shows the latest values after all changes. Attachments are uploaded in the form; previewing or downloading one from the details checks your permission to view this request. Which fields you see depends on your role in this request: applicant, handler of the current step or CC recipient.
+The request content shows the latest values after all changes are merged. Attachment fields are uploaded in the form; previewing and downloading attachments in the details checks your view permission on this request. Which fields you can see depends on your role on this request: applicant, a handler of the current step, or CC recipient.
 
 ## Notifications
 
-You are notified when:
+You receive a notification when:
 
-- A new task is waiting for you, or you are reminded (handlers; reminders are a Pro feature).
-- A request is copied to you (CC recipients).
-- Your request is approved, rejected, returned for changes or terminated by an administrator (applicants).
+- you have a new to-do, or are reminded (handlers; reminders are Pro);
+- you are copied (CC recipients);
+- the request is approved, rejected, returned for changes, or terminated by an administrator (applicants).
 
-Notifications are sent as in-app messages by default, and also through other channels the application provides. The link in a notification opens the approval details and checks your permission to view the request again. The approval administrator sets the titles and bodies.
+Notifications are sent as in-app messages by default, and also through other channels the application has enabled. Click the link in a notification to open the request details; your view permission is checked again when it opens. The approval administrator sets notification titles and bodies.
 
-## After a handover
+## Changes after a handover
 
-Handover by person is a Pro feature. After an administrator hands over someone's work, the open tasks and signer tasks that were in their name move to the person taking over, who finds them in Waiting for me. Later steps pick their handlers by role when the request reaches them. Copies do not move with a handover and stay with the original person.
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-In Pro, an administrator can also transfer a task on a single request to someone else, or assign a handler to a step that found nobody. These actions are recorded in the request's activity. Community still shows earlier transfers in the activity.
+Handover by person comes with Pro. After an administrator hands over a person's work, the to-dos and added-signer tasks still in progress under your name go to the person taking over, who sees them in "Waiting for me". Later steps determine handlers by role when the request reaches them. Copies do not move with a handover and stay with the original person.
+
+With Pro, an administrator may also transfer a task on a request to someone else, or assign handlers to a step that found none; these actions are all recorded in the request's activity. In Community, the activity still shows earlier transfer records.

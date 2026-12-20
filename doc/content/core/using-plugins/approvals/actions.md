@@ -1,25 +1,25 @@
 ---
-title: Approval actions and extensions
-description: See the approval actions available to applicants, handlers, signers, CC recipients and administrators with their settings, and the three ways to extend an approval with hooks, form step pages and custom notification events.
+title: Approval actions
+description: See the supported approval actions and their settings for applicants, handlers, added signers, CC recipients and administrators, and add custom actions to approvals with plugin code.
 ---
 
 ## Supported actions
 
-The server decides which buttons the approval details show: only the actions available to your role at the current step. The settings below live in `flow.json`; with Pro they can also be changed on the start node and each node's settings in the designer. Actions and settings marked Pro are not available with Community alone, and writing them in `flow.json` (even as `false`) fails Community's check with `FEATURE_UNAVAILABLE`.
+The server decides which buttons appear in the request details: only the actions available to the current role in the current step are shown. The settings below are written in `flow.json`; with Pro, they can also be changed in the designer's start node and node settings. Actions and settings marked Pro are not available with Community alone; if `flow.json` contains these settings (even set to `false`), the Community check reports `FEATURE_UNAVAILABLE`.
 
-### Applicants
+### Applicant
 
-| Action | When it is available | Setting | Comment |
+| Action | When available | Setting | Comment |
 | --- | --- | --- | --- |
-| Submit | You are among the applicants and the approval is enabled | The start node's applicants (`start.initiators`) | — |
-| Save draft, delete draft | The approval allows drafts | `start.draft`, allowed by default | — |
-| Withdraw | The request is in progress and the withdrawal rule allows it | `settings.withdraw`: before the first node is handled (default), before the flow ends, or never | Not needed |
-| Remind (Pro) | The request is in progress; once per hour per request | — | Not needed |
-| Resubmit | The request was returned to the applicant | The editable fields come from the field permissions of the resubmission column | Not needed |
+| Submit | Among the applicants, with the approval enabled | Applicants on the start node (`start.initiators`) | — |
+| Save draft, Delete draft | The approval allows drafts | `start.draft`, allowed by default | — |
+| Withdraw | The approval is in progress and the withdraw rule allows it | `settings.withdraw`: before the first node is handled (default), before the flow ends, never | Not needed |
+| Remind (Pro) | The approval is in progress, once an hour per request | — | Not needed |
+| Resubmit | The request was returned to the applicant | The editable fields are decided by the field permissions in the "resubmit" column | Not needed |
 | Cancel request | The request was returned to the applicant | — | Not needed |
-| Comment | You can view the request | — | The comment text is required |
+| Comment | Can view the request | — | Comment text required |
 
-### Handlers
+### Handler
 
 | Action | Node | Setting | Comment |
 | --- | --- | --- | --- |
@@ -28,77 +28,179 @@ The server decides which buttons the approval details show: only the actions ava
 | Complete | Handling | `actions.doneNeedsComment` | Optional by default |
 | Return | Approval, handling | `actions.return`: the applicant (default), the previous handling node, any visited node, or not allowed | Always required |
 | Transfer (Pro) | Approval, handling | `actions.transfer`, allowed by default | Optional |
-| Add signer (Pro) | Approval, handling | `actions.addSigner`: not allowed (default), signers handle it and it moves on (`next`), or signers give their opinion and it comes back (`back`) | Optional |
-| Comment | Any | — | The comment text is required |
+| Add signer (Pro) | Approval, handling | `actions.addSigner`: not allowed (default), the added signer handles it and the flow moves on (`next`), the added signer gives an opinion and it comes back to me (`back`) | Optional |
+| Comment | Any | — | Comment text required |
 
-An approval node's mode decides how a step with several people reaches its outcome: any one, all and all in order exist in both editions, while voting by ratio or count (`mode: "vote"`) comes with Pro. In a vote, a rejection counts as one vote against.
+An approval node's review mode decides how the step reaches a conclusion with several people: any-one, unanimous and sequential review are in both editions, and voting by ratio or count (`mode: "vote"`) comes with Pro; when voting, a rejection counts as one vote against.
 
-### Signers (Pro)
+### Added signer (Pro)
 
-| Signer mode | What the signer can do | Comment |
+| Add signer mode | What the added signer can do | Comment |
 | --- | --- | --- |
-| Signers handle it and it moves on (`next`) | Approve, reject, return or complete like a handler; the request then moves to the next step | Same as the node's handlers |
-| Signers give their opinion and it comes back (`back`) | Agree or disagree; the opinion goes back to the person who asked and never rejects the request | Required to disagree |
+| The added signer handles it and the flow moves on (`next`) | Approve, reject, return or complete like a handler; the flow moves to the next step afterwards | Same as the node's handlers |
+| The added signer gives an opinion and it comes back to me (`back`) | Agree or disagree; the opinion goes back to the person who asked and does not reject the request | Required when disagreeing |
 
-### CC recipients
+### CC recipient
 
-CC recipients can view the request (with the field permissions of the CC node), comment, and mark their own copy as read or unread. A CC node's recipients are set in `to`: roles, named people or the applicant.
+CC recipients can view the request (fields are shown according to the CC node's field permissions), comment, and mark their own copies as read or unread. A CC node's recipients are set in `to`: roles, named people or the applicant.
 
-### Administrators
+### Administrator
 
-| Action | Permission | Comment |
+| Action | Permission needed | Comment |
 | --- | --- | --- |
-| Terminate | `approvalFlows.documents/manage`, when the request is in progress or returned | Reason required |
+| Terminate | `approvalFlows.documents/manage`, with the request in progress or returned | Reason required |
+| Custom actions that allow administrators | `approvalFlows.documents/view` and `approvalFlows.documents/manage` | As the action defines |
 | Transfer (administrator, Pro) | `approvalFlows.documents/manage` | Optional |
-| Assign (Pro) | `approvalFlows.documents/manage`, when a step has a task waiting for a handler | Not needed |
-| Remind (Pro) | `approvalFlows.documents/manage`, without the frequency limit | Not needed |
+| Assign handler (Pro) | `approvalFlows.documents/manage`, with the step having tasks waiting for a handler | Not needed |
+| Remind (Pro) | `approvalFlows.documents/manage`, without the rate limit | Not needed |
 | Retry external sync (Pro) | `approvalFlows.documents/manage`, when an external write registered by a hook failed | Not needed |
-| Hand over (Pro) | `approvalFlows.documents/view` and `handover` | Not needed |
+| Handover by person (Pro) | `approvalFlows.documents/view` and `handover` | Not needed |
 
-`settings.onEmpty` decides what happens at a step with no handler: Community offers only `fail` (the action fails and rolls back); Pro adds `admin` (an administrator assigns a handler, the Pro default) and `autoApprove`. `settings.onApplicant` decides whether a step whose handler is the applicant is handled normally or approved automatically, in both editions. With duplicate approvals merged (`settings.dedupe`, Pro), a person who already decided earlier is approved automatically at later steps with the same opinion.
+What happens when no handler is found is decided by `settings.onEmpty`: Community has only `fail` (the action fails and rolls back); Pro also has `admin` (sent to an administrator to assign, Pro's default) and `autoApprove` (approved automatically). Whether a handler who is also the applicant handles it normally or it is approved automatically is decided by `settings.onApplicant`, in both editions. With approval deduplication on (`settings.dedupe`, Pro), the same person is approved automatically in later steps using their earlier opinion.
 
-## Ways to extend
+## Add a custom approval action
 
-Hooks work in both Community and Pro and are written in the approval directory in the application repository; writing hooks and custom pages online in Pro requires the `approvalFlows.flows/code` permission. Hooks can read and write all business data, which is equivalent to system administrator access within the application, so let only trusted people write them.
+When the built-in actions are not enough, you can register your own actions with plugin code, in both Community and Pro. Take an expense claim: during finance review, finance wants the manager to clarify an expense without returning the whole request. The example plugin registers two actions for this:
 
-### Hooks
+- **Request clarification** (`example.consult`): a handler with a pending task in the finance step chooses an approver or CC recipient from before this round and writes a question.
+- **Reply** (`example.reply`): the person who received the question replies once while the same task is still pending. It shares a switch with "Request clarification".
 
-Hooks are written in the approval directory's `hooks/<moment>.ts`, one file per moment, each default-exporting a `defineHook(...)` imported from `@nocobase/app-plugin-approvals/hooks`. A hook runs synchronously in the database transaction of the current action; when it fails, the whole action rolls back and the error goes to the person acting.
+The question, the reply and both people appear in the request's activity, visible to everyone who can view the request. These two actions grant no extra view permission, cast no votes, do not change handlers and do not affect the approval's result.
 
-| Moment | Kind | When it runs |
-| --- | --- | --- |
-| `beforeStart` | Intercepting | On submit and resubmit, before this round's content is saved |
-| `afterStart` | After | On submit and resubmit, after this round's content is saved |
-| `node.<key>.afterEnter` | After | When the request reaches the node and its tasks exist (for CC nodes, once copies are sent); once per round |
-| `node.<key>.beforeAct` | Intercepting | When a handler acts on their own task, before the changes are written |
-| `node.<key>.afterAct` | After | After a task is handled, including automatic approval, transfer, adding signers and assigning |
-| `node.<key>.afterLeave` | After | When the node reaches its outcome or is interrupted by a return, rejection, withdrawal or termination; once per round |
-| `afterEnd` | After | When the request reaches its final status; can be filtered by outcome (approved, rejected, withdrawn, terminated) |
+A custom action has three parts: the server registers the action's logic, the client registers the button, and the approval version turns it on for a node.
 
-- **Intercepting hooks** can reject the action (`ctx.reject`) or compute and set fields the current step cannot edit, and later condition branches can use the results.
-- **After hooks** work with business collections, for example writing request values back with `ctx.writeBack(...)` or calling a function a plugin registered on the server with `defineApprovalFunction` (`ctx.fn(...)`).
-- Hooks cannot change the route, the handlers or the request status. Condition branch nodes have no hooks, and CC nodes have only `afterEnter` and `afterLeave`.
-- Hooks run in a server sandbox and cannot access the server or send network requests. Writing to another database is a Pro feature that goes through an outbox and needs a receipt table; an administrator can retry a failed external write from the approval details. See [Writes to other databases](operations.md#writes-to-other-databases-pro).
+### Register the action on the server
 
-The confirmation dialog before enabling lists the connections, collections and operations the hooks add or remove compared with the current version; review them one by one. Collections whose names are decided at run time show as an asterisk: review the hook code, and rely on the audit log for the actual writes.
-
-### Form step pages (Pro)
-
-Each step's form is generated from the field permissions by default. When a step needs grouped fields, columns, a custom control or a live hint, write a page for it: `steps/start.tsx` for starting and resubmitting after a return, and `steps/<node key>.tsx` for an approval, handling or CC node. The page lays out fields with the components from `@nocobase/approval-ui` and only decides how they appear; which fields can be seen and written still comes from the field permissions. To change only the order of the start form's fields, set `startFormOrder` in `approval.json`.
-
-See [Custom form pages](form-pages.md) for how to write them, what they can import, previewing and limits.
-
-### Custom notification events
-
-Besides the built-in events, a plugin can register its own notification event, such as an overdue expense. Call this in the boot phase of a server provider:
+In `boot()` of your plugin's server Provider, call `registerApprovalAction`, keep the returned unregister function, and call it in `shutdown()`:
 
 ```ts
-import { registerApprovalNoticeEvent } from '@nocobase/app-plugin-approvals/server';
+import { registerApprovalAction } from '@nocobase/app-plugin-approvals/server';
+import type { AppPluginApplication } from '@nocobase/app-server/plugins';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { z } from 'zod';
 
-const handle = await registerApprovalNoticeEvent(app, {
-  // a namespaced event key (such as expense.overdue), the recipient context (that of a built-in event),
-  // labels, default titles and bodies per language, and variable descriptions
+export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication> {
+  public readonly name: string = '@example/approval-consult';
+  private unregister?: () => void;
+
+  public override boot(): Promise<void> {
+    this.unregister = registerApprovalAction(this.app, {
+      key: 'example.consult',
+      label: { 'en-US': 'Request clarification', 'zh-CN': '请求补充说明' },
+      target: 'task',
+      nodes: ['approve'],
+      roles: ['assignee'],
+      statuses: ['running'],
+      bumpRevision: false,
+      schema: z.strictObject({
+        recipient: z.string(),
+        comment: z.string().trim().min(1).max(4000),
+      }),
+      // List who can be asked: approvers and CC recipients from before this round
+      available: (context) =>
+        [...context.participants]
+          .filter((id) => id !== context.actorId)
+          .map((id) => ({ id, userId: id })),
+      execute: (context, { recipient, comment }) => {
+        if (!context.participants.has(recipient)) {
+          throw new Error('The recipient is not a participant of this round');
+        }
+        return {
+          data: { recipient, comment },
+          notify: { event: 'example.consult', userIds: [recipient], comment },
+        };
+      },
+    });
+    return Promise.resolve();
+  }
+
+  public override async shutdown(): Promise<void> {
+    this.unregister?.();
+  }
+}
+```
+
+Main settings:
+
+| Setting | Description |
+| --- | --- |
+| `key` | A unique namespaced key, for example `example.consult` |
+| `label` | The name per language, used by both the designer switch and the button |
+| `target` | `task`: the current person's to-do; `document`: the whole request |
+| `nodes` | Node types it applies to: `approve`, `handle` |
+| `roles` | Who can use it: `applicant`, `assignee`, `cc`, `admin`. `admin` means someone with both `approvalFlows.documents/view` and `manage`; a `task` target also requires being this to-do's handler |
+| `statuses` | The request statuses in which it is available, for example `running` |
+| `bumpRevision` | Whether the action changes the request's revision; when it does, callers must pass the revision from when they opened it |
+| `schema` | Validation rules for the input |
+| `available` | Optional. Returns whether it is available, or returns choices (such as the people who can be asked). Keep it a pure function |
+| `execute` | Runs the action, returns the public fields `data` written to the activity, and `notify` when a notification is needed |
+| `switchKey` | Optional. Shares a switch with another registered action, for example "Reply" sharing the switch of "Request clarification" |
+
+In `execute`, check the input again against the read-only round, task, participants and earlier extension events. Do not cause external side effects in the callbacks: prechecks run them and then roll back, and tests run the same code. Notifications are sent after the transaction commits; `notify.event` must be a registered notification event (see [Custom notification events](hooks.md#custom-notification-events)) and is sent only to people still participating. Actions cannot change tasks or the route.
+
+### Register the button on the client
+
+When the client plugin initializes, call `registerApprovalActionButton` with the same `key` as on the server:
+
+```ts
+import { registerApprovalActionButton } from '@nocobase/app-plugin-approvals/client';
+
+registerApprovalActionButton({
+  key: 'example.consult',
+  label: { 'en-US': 'Request clarification', 'zh-CN': '请求补充说明' },
+  position: 'task',
 });
 ```
 
-Once registered, the event appears in the system notification settings; with Pro it also appears on the designer's Notifications tab, and applicable nodes can override it. After the business transaction commits, call `handle.notify({ documentId, taskId, factId, variables })` to send it: pass the task ID for a node event, and leave out `taskId` for an event addressed to the applicant. Reuse the same `factId` when retrying the same occurrence. The Approvals plugin resolves the recipients, locked version, texts, language, visible fields and channels. Call `handle.unregister()` when the application shuts down.
+`position` can be `task` (on the task card), `taskMore` (in the task card's more actions) or `header` (the details header). Without `form`, the default comment box is used and submits `comment`; when you need input such as choosing whom to ask, pass a custom `form` component, which receives the visible request, available actions, current input and `onChange`. Use `activity` to customize how the action appears in the activity. Both registration functions return an unregister function, and you do not need to override pages or APIs.
+
+### Enable it in an approval version
+
+Once registered, the action appears in `actionExtensions` of `approvals options --json`. In the approval's `flow.json`, turn it on in `actions.extensions` of the applicable node, keeping the other action settings:
+
+```json
+{
+  "key": "fin",
+  "type": "approve",
+  "actions": { "extensions": { "example.consult": true } }
+}
+```
+
+Leave it out or set it to `false` to turn it off. The Pro designer shows the same switch in the node settings under "Settings › What can be done". After changing it, deliver a new version for a person to choose to use; requests in progress stay on the original version and do not see the new action.
+
+Run the offline check first to confirm the file structure, then check in the application that the action is registered and the node type matches. When a version references an action the application has not registered, the check reports an error; ask the application developer to install the corresponding plugin first, rather than inventing a key in the approval version.
+
+### Test a custom action
+
+Call the action in a test case with an `executeAction` step: `as` is the test person's alias, and `node` picks that person's to-do (omit it for a `document` target). In the input, `{ "$user": "mike" }` refers to a test person, and `{ "$event": "question" }` refers to an activity entry saved with `saveAs` in an earlier step:
+
+```json
+{
+  "title": "Finance asks the manager for clarification",
+  "steps": [
+    { "action": "submit", "values": { "title": "Booth", "amount": 2400, "expenseType": "travel" } },
+    { "action": "approve", "as": "mike" },
+    {
+      "action": "executeAction",
+      "as": "fiona",
+      "node": "fin",
+      "key": "example.consult",
+      "input": { "recipient": { "$user": "mike" }, "comment": "Does this include delivery?" },
+      "saveAs": "question"
+    },
+    {
+      "action": "executeAction",
+      "as": "mike",
+      "key": "example.reply",
+      "input": { "replyTo": { "$event": "question" }, "comment": "Yes" }
+    },
+    { "expect": "notices", "items": [{ "type": "example.reply", "to": "fiona" }] }
+  ]
+}
+```
+
+Repeat the same `requestId` to test replays; check precheck results with `{ "expect": "precheck", "event": "extension", ... }`. With Pro you can also add `actionSteps` to the input of `approvals simulate` to rehearse these steps in a temporary database. For the full test case format, see [Approval directory files](files.md#test-cases).
+
+### Call it from the API
+
+`actions.extensions` in the request details lists the custom actions currently available. Call `POST /api/approvalFlows/documents/{id}/precheck` to precheck, with `event` set to `extension`, plus the `key`, `input`, the task ID for a `task` target, and the revision from when the request was opened; to run it for real, replace `event` with a unique `requestId`. When the result is uncertain, retry with the same content; a replay returns the current details with the `Idempotency-Replayed: true` response header.

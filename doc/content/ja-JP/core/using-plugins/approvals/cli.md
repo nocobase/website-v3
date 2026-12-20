@@ -1,4 +1,124 @@
 ---
-title: "リファレンス"
-status: placeholder
+title: コマンドラインと設定
+description: 承認のコマンドライン、config.yml の設定項目と環境変数、権限、エラーコードです。
 ---
+
+## CLI
+
+### ローカルコマンド
+
+アプリリポジトリのルートディレクトリで `pnpm nocobase approvals <コマンド>` を実行します。これらのコマンドはローカルファイルと開発用データベースを読み書きし、ログインも承認の権限チェックも行わず、開発環境のアプリにしか書き込めません。`--json` を付けると構造化された結果を出力します。成功時は `result`、失敗時は `error.code` と `error.details` を読みます。プロフェッショナル版のコマンドを使うには、`cli/plugins.ts` に 2 つの承認プラグインを両方登録する必要があります。
+
+| コマンド | エディション | 機能 |
+| --- | --- | --- |
+| `info` | コミュニティ版 | アプリと承認ディレクトリの情報を表示する |
+| `options [--include-collections]` | コミュニティ版 | ロールとそのメンバー数、利用できるカスタム操作（`actionExtensions`）を列挙する。フィールドをインポートできる業務テーブルも併せて表示できる |
+| `data options` | コミュニティ版 | フックが読み書きできる業務テーブル、フィールド、操作を列挙する |
+| `people --q <名前>` | コミュニティ版 | 名前、ユーザー名、メールアドレスでユーザーを検索し、ユーザー ID を得る |
+| `check [dir]` | コミュニティ版 | 1 つの承認ディレクトリ、または承認ディレクトリ配下の各承認をチェックする。`--offline` はファイルだけをチェックし、`--env prod` は `env.prod.json` のユーザーをチェックし（プロフェッショナル版）、`--version <no>` は配信せずに保存済みのユーザー設定でチェックする。エラーがあると終了コードは 1 |
+| `test [dir]` | コミュニティ版 | 一時的な SQLite データベースで `tests/` のケースを実行する。`--only <id>`、`--tag <tag>` でケースを選ぶ。ケースが失敗すると終了コードは 1 |
+| `versions list <key>` | コミュニティ版 | バージョン、現在のバージョン、ステータス、凍結、revision を列挙する |
+| `versions env set <key> <no> --file <json>` | コミュニティ版 | 未凍結のバージョンのユーザー設定を設定する。最新の revision が必要 |
+| `build` | コミュニティ版 | ビルドフック: すべての承認をチェックして `dist/approvals/` にコピーし、`manifest.json` を生成する。CLI を登録すると `pnpm build` で自動的に実行される |
+| `verify <dir>` | コミュニティ版 | 展開したデプロイ成果物内の承認が、現在のチェックアウトおよびビルドマニフェストと一致するかを照合する |
+| `simulate <key> <no> --file <json>` | プロフェッショナル版 | 指定した申請者とフィールド値で経路、処理者、イベントを計算する。承認申請は作成しない |
+| `diff <key> <no>` | プロフェッショナル版 | 親バージョンと比較する。`--against <no>` で指定したバージョンと、`--dir <path>` でローカルディレクトリと比較する |
+| `pull <key>`、`status <key>`、`push <key>` | プロフェッショナル版 | ローカルディレクトリとバージョンを同期する。[ローカルとオンラインの同期](../../../manual/foundation/approvals/versions.md#ローカルとオンラインの同期)を参照 |
+
+### アプリ CLI コマンド
+
+<span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span>
+
+プロフェッショナル版プラグインを登録すると、実行中のアプリが[アプリ CLI](../../../manual/agent/app-cli.md) を通じて `approvals …` コマンドを提供し、オンラインエージェントもこれらのコマンドを使います。呼び出したユーザーの身分で実行され、承認の権限を 1 つずつチェックします。`approvals --help` で現在の身分で使えるコマンドを確認できます。コミュニティ版だけの場合、これらのコマンドはありません。
+
+| グループ | コマンド |
+| --- | --- |
+| 承認 | `approvals list`、`get`、`create`、`settings get`、`export`、`import` |
+| バージョン | `approvals versions list`、`get`、`create`、`copy`、`editor`、`edit`、`file get / put / delete`、`env set`、`ui` |
+| チェックとテスト | `approvals check`、`simulate`、`diff`、`test run / get / cancel` |
+| 照会 | `approvals options`、`options fields`、`people`、`data options`、`functions list`、`fields`、`initiators` |
+| 配信記録 | `approvals deliveries list <key>` |
+| 承認申請 | `approvals documents list / get / events / retry-external-sync`、`tasks list / groups / counts`、`start-form`、`preview-path` |
+
+インポート、バージョンの使用、承認の有効化、削除、承認申請の処理を行う API は、エージェントからの呼び出しを拒否します。
+
+## 設定項目と環境変数
+
+設定は `config.yml` の `approvals` セクションに書き、変更後にアプリを再起動すると反映されます。環境変数は `config.yml` より優先されます。設定されているが空の `APPROVALS_*` 変数があるとアプリは起動しません。コミュニティ版でプロフェッショナル版の設定項目があると `FEATURE_UNAVAILABLE` を報告し、アプリは起動しません。
+
+| 設定項目 | エディション | 値 | デフォルト | 環境変数 | 説明 |
+| --- | --- | --- | --- | --- | --- |
+| `import.enabled` | コミュニティ版 | `true` / `false` | `true` | `APPROVALS_IMPORT` | 起動時に承認ディレクトリからインポートするか。配信のたびに候補バージョンを作成または再利用するだけ |
+| `import.only` | コミュニティ版 | `all` / `new` | — | `APPROVALS_IMPORT_ONLY` | 非推奨。インポートする承認を制限しなくなった |
+| `dir` | コミュニティ版 | パス | `database/` の隣の `approvals/`。デプロイ時は `dist/approvals/` | `APPROVALS_DIR` | 承認ディレクトリ。相対パスはアプリのルートディレクトリを基準に解決される |
+| `agent` | プロフェッショナル版 | `true` / `false` | `true` | — | オンラインエージェントが承認を新規作成し、候補バージョンを変更できるか |
+| `agentMaxSteps` | プロフェッショナル版 | 正の整数 | — | `APPROVALS_AGENT_MAX_STEPS` | オンラインエージェントの会話 1 ターンあたりのモデルのステップ数の上限 |
+| `env.file` | プロフェッショナル版 | 名前 | 未設定。`env.json` を読む | `APPROVALS_ENV_FILE` | 例: `prod` は `env.prod.json` を読む。ファイルが存在しない場合はユーザーを提供せず、`env.json` にもフォールバックしない |
+| `ui.packages` | プロフェッショナル版 | npm パッケージ名のリスト | `[]` | `APPROVALS_UI_PACKAGES`（カンマ区切り） | カスタムページで追加でインポートできるパッケージ。アプリの `dependencies` にインストールされている必要がある。`lucide-react` は常に使える |
+
+`draft`、`activateOnSave`、`editable`、`import.activate` は削除されました。オンライン編集と Git による配信はどの環境でも併用でき、誰がオンラインで編集できるかは権限で決まり、配信のたびに人が使用を選択します。これらの項目を設定していると、起動ログに効果がないことが通知されます。
+
+アプリの `server/config/index.ts` に設定セクションを登録すると、`pnpm nocobase config check` が `approvals` を検証し、`config set approvals.<item>=<value>` が書き込み前に検証し、`config variables` がこれらの環境変数を列挙するようになります。コミュニティ版では `defineApprovalsConfig` を使います。
+
+```ts
+import { defineApprovalsConfig } from '@nocobase/app-plugin-approvals/server';
+
+const approvals: ReturnType<typeof defineApprovalsConfig> =
+  defineApprovalsConfig();
+// defaultAppConfigs の型に approvals: ReturnType<typeof approvals> を追加し、approvals をその設定セクションに加える。
+```
+
+プロフェッショナル版プラグインを登録している場合は、`@nocobase/app-plugin-approvals-pro/server` がエクスポートする `defineApprovalsProConfig()` に切り替えると、コマンドラインとサーバーがプロフェッショナル版の設定項目を共有するようになります。コミュニティ版のファクトリーのままだと、起動時に不足している設定項目が列挙されます。
+
+登録していない場合も承認プラグインはこのセクションを読み込んで使いますが、`config check` は `approvals` が既知の設定セクションではないと通知するだけで、`config set` は書き込み時に承認関連のチェックを行わず、空の `APPROVALS_*` 変数は起動時まで検出されません。登録すると、この 2 つのコマンドも空の変数を検出します。承認プラグインを使うアプリでは登録をおすすめします。
+
+不正な値があるとアプリの起動は失敗します。効果のない項目を設定している場合は起動時に通知されます。
+
+## 権限
+
+承認の権限は **システム設定 › Roles & permissions** で付与します。「システム設定」タブの「Approval management」の行に、「承認フロー」と「承認」の 2 つの業務の操作がまとめて表示されます。ロールが承認管理を開くには、「View approval flows」または「View all approvals」の少なくとも一方にチェックを入れる必要があります。承認センターに権限は不要で、ログインしているユーザーは誰でも開けますが、表示されるのは自分の承認申請と ToDo だけです。
+
+| 業務 | 画面上の名前（アクション） | できること | オンラインエージェントへの付与 |
+| --- | --- | --- | --- |
+| 承認フロー（`approvalFlows.flows`） | View approval flows（`view`） | 承認管理の **Flows** タブとデザイナー（コミュニティ版では読み取り専用ビュー）を開き、承認、バージョン、設定を閲覧する | 可 |
+| | Manage approval flows（`manage`） | 承認の新規作成と設計、フックとカスタムページのコードの記述、テストの実行、バージョンのインポートと使用、承認の有効化と無効化。ロールエディターでは高リスクと表示され、システム管理者に相当する | 候補バージョンの変更は可。バージョンの使用と承認の有効化・無効化は人のみ |
+| | Configure approval people（`configure`） | 未凍結のバージョンにこの環境のユーザーを指定する。定義をインポートでしか変更できない環境でも可能 | 可 |
+| | Delete approval flows（`delete`） | 未使用で現在のバージョンではないバージョンを削除し、承認申請がない承認を削除する | 人のみ |
+| 承認（`approvalFlows.documents`） | View all approvals（`view`） | 承認管理の **Items** タブを開き、すべての承認申請とその詳細を閲覧する | — |
+| | Manage approvals（`manage`） | 承認申請を終了し、管理者に許可されたカスタム操作を実行する。プロフェッショナル版では、管理者としての転送、処理者の指定、外部同期の再試行もできる | 人のみ |
+
+プロフェッショナル版は、この 2 つの業務に担当者ごとの引き継ぎや個人の承認委任の設定などの独自のアクションを追加します。「Manage approval flows」を持つユーザーやその代わりに操作するエージェントは、承認のトランザクション内でシステムレベルのデータベース権限で動作するフックを書けるため、この権限はシステム管理者にのみ付与します。デザイナーでロールによって処理者を選ぶとき、ロールの一覧は承認専用の API から取得されるため、追加の「ユーザーの閲覧」やロール設定の権限は不要です。
+
+## エラーコード
+
+| エラーコード | 意味と対処 |
+| --- | --- |
+| `NOT_INITIATOR` | 現在のバージョンの申請者の範囲に含まれていない |
+| `NOT_PARTICIPANT` | この承認申請の申請者、処理者、CC 受信者のいずれでもなく、すべての承認申請を閲覧する権限もない |
+| `APPROVAL_DISABLED` | 承認が無効になっているか、現在のバージョンがまだ有効になっていない |
+| `ACTION_NOT_ALLOWED` | ノードでこの操作（却下、転送、追加署名）が有効になっていない |
+| `WITHDRAW_NOT_ALLOWED` | 取り下げのルールにより取り下げできない |
+| `COMMENT_REQUIRED` | この操作には意見の入力が必須 |
+| `FIELD_NOT_WRITABLE` | 現在のステップで読み取り専用または非表示のフィールドを送信した |
+| `URGE_TOO_FREQUENT` | 1 時間以内にすでに催促している（プロフェッショナル版） |
+| `DOCUMENT_CHANGED` | 承認申請が他のユーザーによって処理または変更された。再読み込みしてから操作する |
+| `NO_ASSIGNEE` | あるステップで処理者が見つからず、承認が `onEmpty: "fail"` に設定されている（コミュニティ版はこれのみ）。今回の操作はロールバックされる。そのステップに担当者を補ってから再試行する |
+| `FEATURE_UNAVAILABLE` | 現在登録されているプラグインにないファイル、フィールド、オプションを使っている。報告されたファイル、行と列、JSON ポインターでスペルを確認するか、プロフェッショナル版プラグインを登録する |
+| `HOOK_REJECTED` | ブロック型のフックが今回の操作を拒否した。返されたフィールドのメッセージに従って修正する |
+| `HOOK_FAILED` | フックのコンパイルまたは実行に失敗した。診断情報とログを確認する |
+| `DRAFT_CHANGED` | バージョンの revision が古くなっている。読み込み直してマージしてから保存する |
+| `VERSION_ACTIVE` | 有効な承認の現在のバージョンはエージェントが直接変更できない。新しいバージョンとして複製する、バージョンを切り替える、承認を無効にする、のいずれかを行う |
+| `VERSION_FROZEN` | バージョンが凍結されており、定義もユーザー設定も変更できない。新しいバージョンを配信するか、（プロフェッショナル版）複製してコピーを変更する |
+| `ENV_MISSING` | あるステップに指定ユーザーが欠けている。補ってからでないとこのバージョンは使用できない |
+| `ENV_UNUSED` | ユーザーファイルに、フローから参照されなくなったユーザーや範囲がある。示されたファイルとフィールドに従って削除する |
+| `DRAFT_HAS_ERRORS` | バージョンにチェックエラーがあり、シミュレーションも使用もできない |
+| `LOCALE_KEY_MISSING` | `flow.json` などのファイルが参照する文言のキーがデフォルト言語に存在せず、承認パッケージはインポートされない。このキーを追加する |
+| `HOOKS_SHAPE`、`HOOKS_METADATA_REQUIRED`、`HOOKS_DUPLICATE_ID`、`HOOKS_WHEN_INVALID` | フックファイルの場所、エクスポート、`id`/`title`/`description`/`kind`、または `when` が要件を満たしていない。報告されたファイルを修正する |
+| `HOOKS_DATA_NOT_ALLOWED` | フックが許可されていない接続、テーブル、フィールドにアクセスした。承認専用のテーブルは読み書きできない |
+| `CODE_NOT_ALLOWED` | 「Manage approval flows」権限がないのにページやフックを変更した |
+| `AGENT_NOT_ALLOWED` | この操作は人しか行えない、またはアプリでエージェントの書き込みが無効になっている |
+| `PERMISSION_DENIED` | 必要な承認の権限がない |
+| `KEY_EXISTS` | 新規作成する承認のキーがすでに使われている |
+| `APPROVAL_BUSY` | この承認はインポート中またはバージョンの切り替え中。しばらくしてから再試行する |
+| `UI_COMPILE`、`UI_IMPORT` | カスタムページのコンパイルに失敗した、または `ui.packages` に列挙されていないパッケージをインポートした |
+| `INVALID_PACKAGE` | アップロードされた承認パッケージが読み込める ZIP ではない、パスが安全ではない、または承認ディレクトリがない |

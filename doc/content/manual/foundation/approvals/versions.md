@@ -1,181 +1,156 @@
 ---
-title: Versions, publishing and delivery
-description: Learn about candidate, current and frozen versions, the difference between activating a version and opening submissions, and what Git delivery and online changes each do and allow, including people across environments.
+title: Versions and delivery
+description: Learn about candidate, current and frozen approval versions, how every delivery creates a candidate that a person chooses to use, checking and building for Git delivery, Git deliveries, people across environments, and syncing local files with the application.
 ---
 
-## Concepts
+## Versions
 
 Each approval can have several versions, and each version is a complete definition: fields, flow, field permissions, interface, notifications, hooks, and the named people in this environment.
 
 | Concept | Meaning |
 | --- | --- |
-| Candidate version | A version that has not been enabled. There is no limit on their number. Git deliveries, the Pro designer and the online Agent work on candidate versions. |
-| Current version | The version new approval requests use. Each approval always has exactly one. When an approval is created, V1 is its current version but the approval is disabled. |
-| Frozen | A version freezes when the first real approval request is submitted on it, after which neither its definition nor its people can change. Opening the form, checking, simulating and saving drafts do not freeze it. Community changes it by delivering a new version with Git; Pro can click **Copy as new version** first. |
+| Candidate version | A version not yet used, labeled "Draft" in the version history. There is no limit on how many. Every delivery creates or reuses a candidate; the Pro designer and online Agent also work on candidates. |
+| Current version | The version newly started requests use. Each approval always has exactly one. |
+| Frozen | A version is frozen once its first real request has been submitted; its files and local people can no longer be changed, in test environments too. Opening the form, checking, testing and simulating do not freeze a version. |
 
-**Version history** on the version page lists every version. In both editions you can enable another version there (roll back) and delete a version that was never used and is not current. Pro also lets you compare a version with the current one, export the approval package, and see each Git delivery's result and the test results at enable review.
+### A person chooses to use every delivery
 
-### Activating a version and opening submissions
+Whether it is an import at application startup or, with Pro, importing an approval directory or ZIP, `push --as version` or an online check, a delivery only creates or reuses a candidate version; it never becomes the current version by itself. Someone with the "Manage approval flows" permission reviews it in the version history and chooses to use it:
 
-These are two separate switches:
+- Community: click **Activate version** in the candidate's row menu.
+- Pro: click **Use this version** in the designer or version history. The confirmation dialog lists the changes compared with the current version, the data it will access and the latest test results; it warns you when tests failed or there are none, and the version history records the test results at that moment. An Agent cannot do this for you.
 
-- **Activate** (enable a version): makes the selected version current. It needs publish permission (`flows/publish`) and only people can do it. In Community you enable another version on the version page, and a new version delivered with Git becomes current automatically when there are no online changes, as described in [Imported at startup after deployment](#imported-at-startup-after-deployment). In Pro you click **Enable** or **Use this version** in the designer; the confirmation dialog lists the change summary against the current version, the data it accesses and its latest test results, and the change takes effect once you confirm. Failed or missing tests produce a warning but can still be confirmed, and the version history records the test results at that moment.
-- **Open submissions** (enable the approval): decides whether others can start this approval. Use the approval's enable switch on the Flows tab; in Pro, checking **Also enable this approval flow** while activating turns it on as well. Disabling an approval only closes the start entry and keeps the current version.
+A brand-new approval is the exception: on its first import, V1 becomes the current version directly, but the approval is disabled. Review it in the designer and click **Enable** in the header to open it for submissions.
 
-### Requests in flight keep their version
+![Version history: V2 is a draft waiting to be used, with "Activate version" and "Delete version" in its row menu; V1 is the current version](/assets/manual/foundation/approvals/version-history.png)
 
-An approval request locks the current version when it starts and follows it to the end. Enabling another version, rolling back or disabling the approval does not affect requests already started, and a resubmission after a return keeps the original version too. A form that was already open needs a refresh before it uses the new version.
+### Enabling the approval and using a version
 
-## Delivering with Git
+These are two separate things:
 
-When approval definitions are part of the application's source, change them in the repository and release them to each environment with the application's build and deployment.
+- **Using a version** decides which version newly started requests follow; see the previous section.
+- **Enabling the approval** decides whether others can start it; toggle the approval's enable switch on the "Flows" tab. With Pro, checking **Also enable this approval flow** when using a version turns it on as well. Disabling an approval only closes the start entry; the current version stays the same, and requests in progress continue to the end.
 
-### The approvals/&lt;key&gt;/ directory
+### Requests in progress keep their version
 
-Each approval is one directory named after the approval's key:
+A request locks the current version when it is started and follows it to the end: using a new version, rolling back and disabling the approval do not affect requests already started, and resubmitting after a return still uses the original version. An old form that is already open uses the new version only after a refresh.
 
-```text
-approvals/
-  purchase/
-    approval.json        name, icon, category, request title and summary fields
-    model.json           approval request fields
-    flow.json            nodes, condition branches, handlers and available actions
-    permissions.json     field permissions per step
-    notifications.json   optional, Pro: approval-wide notification settings
-    env.json             named people (test people for development)
-    env.prod.json        optional, Pro: the people of one environment
-    steps/<node>.tsx     optional, Pro: custom form pages
-    hooks/<moment>.ts    optional: hooks
-    lib/                 optional: code shared by hooks and pages
-    locales/<lang>.json  texts per language
-    tests/               test cases and test people
-```
+### Changes after freezing
 
-See [Reference](reference.md#file-formats) for the format of each file. In Community, files and settings that only Pro provides (such as `env.prod.json`, `notifications.json`, `steps/` and voting) fail the check with `FEATURE_UNAVAILABLE`, and the whole approval package is not imported; register the Pro plugin or remove them.
+A frozen version can no longer be changed. In Community, change the approval directory in Git and deliver it again to get a new candidate. With Pro you can also click **Copy as new version** in the designer or version history, change the copy and then use it.
 
-### check, test, build and the manifest
+When the current version is enabled but not yet frozen, changing it directly affects the next request started. People need the corresponding permission; an Agent does not change it directly but asks you to choose between copying the version, switching versions or disabling the approval.
 
-From the application root, run:
+### Rolling back and deleting
+
+In the version history, click **Activate version** (with Pro, **Use this version**) on an earlier version to return to it; requests started afterwards follow it.
+
+The current version and versions referenced by requests cannot be deleted, and a deleted version's number is never reused. An approval with no requests can be deleted entirely; if its approval directory is still in Git, it is imported again on the next start, so to delete it for good, also remove the directory from the deployment source.
+
+## Deliver with Git
+
+Approval definitions are part of the application source. You change them in the `approvals/<key>/` directory of the application repository, and they are released to each environment with the application's build and deployment. This is the only way to change flows in Community; with Pro, online changes and Git delivery coexist, and permissions decide who can change things online. For the format of each file in the directory, see [Approval directory files](../../../core/using-plugins/approvals/files.md).
+
+### Check, test and build
+
+From the application root, run in order:
 
 ```bash
-pnpm nocobase approvals check approvals/purchase --offline
-pnpm nocobase approvals check approvals/purchase
-pnpm nocobase approvals test approvals/purchase
+pnpm nocobase approvals check approvals/expense-claim --offline
+pnpm nocobase approvals check approvals/expense-claim
+pnpm nocobase approvals test approvals/expense-claim
 pnpm build
 ```
 
-- `check --offline` checks the files only; without `--offline` it also checks roles and fields against the development database. Errors make the command exit with a nonzero status; warnings do not.
-- `test` runs the cases under `tests/` on a throwaway database with test people, without touching application data.
-- `pnpm build` checks every approval again and fails on an error. When they pass, it copies `approvals/` into `dist/approvals/` and writes `manifest.json`, recording each approval's content hash and the commit of the build.
+- `check --offline` checks only the files; without `--offline` it also checks roles and people against the development database. With errors the command exits with a non-zero status; with only warnings it does not.
+- `test` runs the test cases under `tests/` in a temporary database with test people, without touching application data.
+- `pnpm build` checks all approvals again and fails on errors. When they pass, it copies `approvals/` to `dist/approvals/` and generates `manifest.json`, which records each approval's content hash and the commit at build time.
 
-Before a release, you can run `sh .agents/skills/nocobase-app-plugin-approvals/scripts/verify-build.sh` in a clean checkout. It builds the application, extracts the archive and checks that the approval definitions in it match the source. Deploy only an archive from a successful build.
+In a Community check, files and settings only Pro has (such as `env.prod.json`, `notifications.json`, `steps/` and voting) are reported as `FEATURE_UNAVAILABLE`, and the whole approval package is not imported. Register the Pro plugin or remove them; Pro settings whose value is `false` must also be removed entirely.
 
-### Imported at startup after deployment
+Before releasing, you can run `sh .agents/skills/nocobase-app-plugin-approvals/scripts/verify-build.sh` in a clean checkout: it builds the application, unpacks the output, and confirms that the approval definitions in the output match the source. Deploy only output from a successful build.
 
-With startup import on (`approvals.import.enabled`, on by default), the application reads the approvals in its deployment directory on every start and handles them as follows:
+### Import at startup
 
-- **A new approval** is imported as V1 and stays disabled. When it passes the checks and has all its people, V1 becomes the current version automatically and a person reviews it and opens submissions. In a Pro environment that allows online editing (`editable: true`), V1 stays a candidate for a person to enable in the designer.
-- **An unchanged delivery** is skipped. Restarting repeatedly with the same delivery handles it once and creates no duplicate candidates.
-- **A changed delivery for an existing approval** creates a candidate version that is not enabled, and the current version stays. In import-only mode (always the case in Community), `approvals.import.activate: auto` (the default) makes it current automatically when it passes the checks, has all its people, and the current version has had no online changes, no rollback and no manual disabling since the last selected delivery. Otherwise it stays a candidate for review.
-- **An approval that cannot be read or imported** is logged by key. Its current version stays, and the other approvals import as usual.
+With import at startup on (`approvals.import.enabled`, on by default), the application checks every approval in the deployment directory each time it starts:
 
-Automatic selection never changes the approval's enable switch, and no delivery affects requests in flight.
+- **A new approval** is imported as V1 and becomes the current version, with the approval left disabled.
+- **A changed delivery** creates a candidate, or reuses an existing candidate with the same content; the current version does not change.
+- **An unchanged delivery** is skipped. The same delivery is processed only once across repeated restarts; a change in only the commit or the test cases does not count as a change.
+- **An approval that cannot be read or fails to import** is logged by key in the startup log; its current version stays the same, and the other approvals are imported as usual.
 
-Approvals that cannot be read or imported are written to the application's startup log. In Pro, **Version history › Git deliveries** in the designer lists the result of every delivery: the source, the commit or ZIP file name, the version created, or the reason it was skipped (same as the current version, a matching candidate exists, delivery unchanged, or failed checks). Consecutive restarts with the same skip are recorded once. In the target environment, the app CLI command `approvals deliveries list <key> --json` shows the same history.
+`approvals.import.only` (`APPROVALS_IMPORT_ONLY`) is deprecated and no longer limits which approvals are imported.
 
-In Pro, check a delivery after deployment in this order:
+Deleting a candidate created by a delivery discards that delivery: restarting with the same package does not create it again. To get it back, deliver a definition with different content or people; with Pro you can also import the approval package explicitly.
 
-1. Under **Version history › Git deliveries**, find the delivery by time, commit or ZIP file name, and confirm that it created a candidate or see why it was skipped. When there is no entry, a package is missing or the manifest does not match, read the application's startup log.
-2. Click **Compare with current V…** next to the candidate and review the online changes it would undo, the people and the data access.
-3. An administrator with publish permission clicks **Use this version** to enable it, then starts a new request to verify. Requests already started keep their version.
+### Git deliveries
 
-Deleting a delivered candidate that was never enabled declines that delivery: restarting with the same package does not create it again. To get it back, deliver a different definition; in Pro, an administrator with publish permission can also import the approvals directory or ZIP explicitly.
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-## Changing approvals online
+Expand **Git deliveries** in the **Version history** to see each import's source, time, commit or ZIP file name, the version number it created and the result. Identical skip results across consecutive restarts are recorded only once; a skip states its reason: same as the current version, reused an existing candidate, content unchanged, or validation failed. The record stays after the candidate is deleted.
 
-Online changes are a Pro feature. Community is always import-only, and definitions change only through Git deliveries.
+After deploying, check a delivery in this order:
 
-### Editable mode
+1. In Git deliveries, find the delivery by time, commit or ZIP file name, and confirm that a candidate was created or read the reason it was skipped. If there is no record, read the application's startup log.
+2. Click **Compare with current** beside the candidate to review which online changes using it would undo, and what changes in people and data access.
+3. Fill in steps missing people, click **Use this version**, and submit a new request to verify. Requests already started keep their original version.
 
-With `approvals.editable: true`, people with design permission and Agents can change the definition of unfrozen versions in the designer. It is on by default in development (`pnpm dev`) and off in every other mode; turn it on explicitly when a test environment should accept online changes.
+Community has no such record. Read the import results in the startup log, and view a version's origin with `pnpm nocobase approvals versions list <key> --json` (`origin.commit` and `hash`), which you can compare with `dist/approvals/manifest.json`.
 
-Online changes are not written back to Git. Bring them back to the repository with `pull`, see [Syncing local files and online versions](#syncing-local-files-and-online-versions).
+### Deliveries to approvals changed online
 
-### Copy a frozen version before changing it
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-Once a request has been submitted on the current version, it is frozen. To change it, click **Copy as new version** in the designer or the version history, change the copy, and have someone with publish permission enable it. Like any candidate, the copy only affects requests started after it is enabled.
+When an approval whose definition or people were changed online receives a Git delivery, it likewise only creates a candidate. When you compare it with the current version, the diff marks "Online changes that using this version will undo"; for online changes you want to keep, merge them into the candidate first, or bring them back into the repository with `pull` and deliver again.
 
-When the current version is enabled but not yet frozen, changing it affects the next submission directly. A person needs the corresponding design or people permission together with publish permission; an Agent cannot change it directly and asks you to choose between copying, switching versions and disabling the approval.
-
-### A Git delivery for an approval changed online
-
-When an approval whose definition or people were changed online, which was rolled back, or which was disabled manually receives a Git delivery:
-
-- The delivery always creates a new candidate that is not enabled. It is not enabled automatically, even in import-only mode with `import.activate: auto`.
-- In the version history, click **Compare with current V…** next to the candidate. The diff marks the online changes this version would undo. Merge the online changes you want to keep into the candidate (or back into the repository for a new delivery) before enabling it.
-- People are merged with online choices first and Git only filling empty slots: people already chosen online are never replaced by the Git people files, and Git fills only the steps that still have nobody.
-- The current version and requests in flight are not affected. Once a person enables the candidate, new requests use it, and later deliveries are compared with this reviewed content.
-
-## Editable and import-only compared
-
-| Action | Pro, editable (`editable: true`) | Pro, import-only (`editable: false`) | Community (always import-only) |
-| --- | --- | --- | --- |
-| Change the flow definition | People with design permission and Agents, on unfrozen versions | Not online; only through Git delivery | Only through Git delivery |
-| Change named people | People with configure permission, on unfrozen versions | Same; for a frozen version, copy it and change the people on the copy | `approvals versions env set` on unfrozen versions in development; otherwise through Git delivery |
-| Copy a version | Yes | Yes, to adjust people on the copy | Not available |
-| Online Agent | Can create approvals and change candidate versions | Can only copy versions and adjust people on the copy | Not available |
-| Receive a Git delivery | Creates or reuses a candidate that a person reviews and enables | Becomes current automatically when the current version has no online changes and `import.activate: auto`; otherwise stays a candidate | Same as Pro import-only |
-| Enable versions, enable or disable the approval | People with publish permission | People with publish permission | People with publish permission |
-
-With `approvals.import.activate: manual`, deliveries in import-only mode also wait for a person to review and enable them, which suits production environments that confirm every change before it goes live.
+People are merged by "existing choices win, deliveries only fill gaps": people already chosen online are not overwritten by the people files in Git; a delivery only fills steps that are still empty. If the current definition differs from Git, changing only a people file also delivers the definition in Git again.
 
 ## Environments and people
 
-`flow.json` only says that a step is handled by named people (`{ "type": "users" }`). Who they are goes into a people file, by username:
+`flow.json` only says "the people for this step are decided by the environment" (`{ "type": "env" }`); who exactly is written in a people file, by username:
 
 ```json
 {
   "start": { "users": ["alice"] },
-  "nodes": { "fin": { "users": ["bob", "carol"] } }
+  "nodes": { "fin": { "users": ["fiona"] } }
 }
 ```
 
-- Community reads only `env.json`, which suits the people of development and testing. In production, assign handlers by role, so staff changes only need a change of role members rather than a new version.
-- Pro can keep separate people files per environment. Without a selected environment, `env.json` is read. `APPROVALS_ENV_FILE=prod` (or `approvals.env.file: prod` in `config.yml`) selects `env.prod.json`. When the selected file does not exist, it supplies no people and never falls back to `env.json`.
-- In Pro, the build includes every environment file. Set `APPROVALS_ENV_FILE` in every non-development environment, even without a matching file; otherwise a real account with the same username as a test user can receive tasks.
-- Keep real people out of Git. `env.json` holds only synthetic test accounts. In Pro, the people of production are chosen in that environment's designer by someone with configure permission.
-- On import, usernames in the people file become user IDs in the target environment. `unknownUsers` in the import log lists usernames that were not found, and `missing` lists the steps without people. A version with missing people cannot be enabled until they are filled (in Pro, in the designer).
+- Community reads only `env.json`, which suits people for development and testing; for production handlers, we recommend assigning by role, so when people change you only adjust role members instead of delivering a new version. In both editions you can assign people to an unfrozen version in the development environment with `pnpm nocobase approvals versions env set <key> <version> --file <json>`.
+- Pro can use a different people file per environment: `APPROVALS_ENV_FILE=prod` (or `approvals.env.file: prod` in `config.yml`) selects `env.prod.json`; without a selection, `env.json` is read; when the selected file does not exist, no people are provided, and it does not fall back to `env.json`.
+- The build output includes every environment file. With Pro, set `APPROVALS_ENV_FILE` in every non-development environment, even if there is no matching file; otherwise `env.json` is read, and a real account with the same name as a test user may be assigned tasks.
+- Real people do not go into Git: `env.json` holds only synthetic test accounts. Production people are chosen in that environment by someone with the "Configure approval people" permission.
+- On import, usernames in the people file are converted to user IDs in the target environment. The import log's `unknownUsers` lists usernames that were not found, and `missing` lists steps without people; a version missing people cannot be used until they are filled in.
 
-Check the people environment by environment before deploying:
+Before deploying, check people environment by environment:
 
-1. Compare usernames with the user IDs in the target environment using `pnpm nocobase approvals people` and `pnpm nocobase approvals versions list <key> --json` (in Pro, also the app CLI command `approvals versions get <key> <version> --json`). Matching names prove nothing.
-2. Read the import log and go through every username skipped in `unknownUsers`: even with an empty `missing`, only some of the people may have matched.
-3. Fill the steps listed in `missing`, keeping the people already chosen online. While the flow still uses named people, emptying the list keeps the version from being enabled.
-4. When `check` reports `ENV_UNUSED`, remove the people or scopes the flow no longer refers to at the file and field it names, such as a list left over after a step switched to a role.
+1. Use `pnpm nocobase approvals people` and `pnpm nocobase approvals versions list <key> --json` to match usernames with user IDs in the target environment. A matching name is not proof.
+2. Read the import log and look into each skipped username in `unknownUsers`: even when `missing` is empty, only some people may have matched.
+3. Fill in people for the steps listed in `missing`. While a step is still set to named people, clearing its list makes the version unusable.
+4. When `check` reports `ENV_UNUSED`, remove the people or scopes the flow no longer references, at the file and field it points to, such as a list left over after a step switched to role-based handling.
 
-## Syncing local files and online versions
+## Sync local files with the application
 
-The sync commands come with Pro and need both approval plugins' commands registered in `cli/plugins.ts`. They run in the application repository and read and write local files and the development database:
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+The sync commands need the commands of both approval plugins registered in `cli/plugins.ts`. They run in the application repository and read and write local files and the development database:
 
 | Command | What it does |
 | --- | --- |
-| `pnpm nocobase approvals pull <key> --version <no>` | Pulls the version into `approvals/<key>/` and binds the directory to it; `--current` selects the current version and `--dir <path>` another directory |
-| `pnpm nocobase approvals pull <key> --version <no> --bind` | Only binds an existing Git checkout, keeping the local files |
-| `pnpm nocobase approvals status <key>` | Shows the changes on each side, local and bound version |
-| `pnpm nocobase approvals push <key>` | Writes the local files back to the bound version, keeping the target environment's people |
-| `pnpm nocobase approvals push <key> --as version` | Delivers the directory as a new candidate version |
+| `pnpm nocobase approvals pull <key> --version <no>` | Pulls the given version into `approvals/<key>/` and binds to it; `--current` picks the current version, `--dir <path>` sets the directory |
+| `pnpm nocobase approvals pull <key> --version <no> --bind` | Only binds, keeping the local files, when Git source already exists |
+| `pnpm nocobase approvals status <key>` | Shows changes on each side: the local files and the bound version |
+| `pnpm nocobase approvals push <key>` | Writes the local files back to the bound version, keeping the target environment's people settings |
+| `pnpm nocobase approvals push <key> --as version` | Delivers the directory as a new candidate version, waiting for a person to choose to use it |
 
-The binding is stored in `.approval-sync/` under the approval directory. When both sides changed, `push` and `pull` return `DRAFT_CHANGED`. Back up your local changes, pull the online version into another directory, compare and merge, rebind with `pull --version <no> --bind`, and check and test again. Avoid overwriting with `--force`. `push` and `pull` never write people files.
+When both sides have changed, `push` and `pull` report a conflict: back up your local changes, pull the online version into another directory to compare and merge, then bind again with `pull --version <no> --bind`, and check and test. `push` and `pull` do not write people files.
 
-## Rules and limits
+## Rules at a glance
 
-- An approval has exactly one current version at a time. Candidates are unlimited; only people with publish permission can enable one, and Agents cannot.
-- A frozen version's definition and people cannot change. Community delivers a new version; Pro can change a copy.
-- Community is always import-only. Online editing, copying and comparing versions, the online Agent and the sync commands come with Pro.
-- When Community's check finds a Pro-only file or setting, it reports `FEATURE_UNAVAILABLE` and the whole approval package is not imported.
-- Requests in flight always finish on the version they started with.
-- A Git delivery for an existing approval only creates a candidate. Import-only mode enables it automatically only when the current version has had no online changes, rollback or manual disabling.
-- The same delivery is handled once. After its candidate is deleted, restarting with the same package does not recreate it, and delivering different content, or an explicit import in Pro, brings it back.
-- People merge with online choices first and Git filling empty slots. Real people stay out of Git.
-- Changing files under `approvals/` never changes a deployed environment by itself; only a build and deployment, or an import in that environment, does.
-- To delete a version, enable another one first. The current version and versions referenced by approval requests cannot be deleted, and a deleted version number is never reused. After you delete an approval that has no requests, the next startup imports it again if its directory is still in Git; to delete it for good, also remove the directory from the deployed source.
+- An approval has only one current version at a time; there is no limit on candidates.
+- Every delivery only creates or reuses a candidate, and a person chooses to use it; an Agent cannot use a version or enable an approval.
+- Frozen versions cannot be changed; in Community deliver a new version, and with Pro you can also copy it and change the copy.
+- Requests in progress always finish on the version they were started with.
+- The same delivery is processed only once; after you delete a candidate created by a delivery, restarting with the same package does not recreate it.
+- When people are merged, existing choices win and deliveries only fill gaps; real people do not go into Git.
+- Changing files under `approvals/` does not change any deployed environment; only building and deploying, or importing in that environment, does.

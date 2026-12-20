@@ -1,0 +1,50 @@
+---
+title: 承認開発リファレンス
+description: アプリ開発者向けの承認リファレンスです。プラグインパッケージと登録、承認センターの入口、公開されている拡張 API、承認ディレクトリのファイル、フック、カスタム操作、カスタムフォームページ、コマンドラインへの入口をまとめています。
+---
+
+承認の使い方と管理はユーザーガイドの[承認](../../../manual/foundation/approvals/index.md)を参照してください。このセクションは、アプリリポジトリで承認を記述する開発者や、プラグインのコードで承認を拡張する開発者向けです。
+
+## プラグインパッケージと登録
+
+| パッケージ | エディション | 説明 |
+| --- | --- | --- |
+| `@nocobase/app-plugin-approvals` | コミュニティ版 | 承認のコア: エンジン、承認センター、承認管理、ローカルコマンド。デフォルトのアプリテンプレートに含まれており、登録が必要 |
+| `@nocobase/app-plugin-approvals-pro` | プロフェッショナル版 | 商用拡張。コミュニティ版と一緒に登録する: デザイナー、オンラインエージェント、同期コマンド、カスタムフォームページなど |
+
+`pnpm nocobase plugin register approvals`（プロフェッショナル版は `approvals approvals-pro`）は `server/plugins.ts`、`client/plugins.ts`、`cli/plugins.ts` の 3 か所に登録を書き込みます。コマンドラインの登録ではビルドフックも同時に登録されます。これが欠けているとビルドは成功しますが、成果物に承認定義が含まれません。登録手順は[クイックスタート](../../../manual/foundation/approvals/quickstart.md#プラグインを登録する)を参照してください。
+
+承認プラグインは、非推奨の `@nocobase/app-plugin-approval`、`@nocobase/app-plugin-task-center` とデータテーブル、ルート、グローバル名を共有しないため、同じアプリにインストールできます。この 2 つのプラグインのデータを読み込んだり移行したりはしません。
+
+## 承認センターの入口
+
+承認センター（`/approvals`）はデフォルトでメインメニューに表示され、未処理の件数が付きます。調整が必要な場合は、アプリのクライアント設定で変更します。
+
+- `appMenu` で `hide('@nocobase/app-plugin-approvals:approvals')` を使うと、メインメニューの入口を非表示にできます。
+- `client/config/header-menu.ts` に `headerAction('approval-flows-todo')` を追加すると、ヘッダーに ToDo ボタンが表示されます。数字は未処理のタスク数です。
+
+承認管理は `/settings/approvals` にあります。**Flows** タブ（`/settings/approvals/flows`）とデザイナーには「View approval flows」、**Items** タブ（`/settings/approvals/items`）には「View all approvals」が必要です。
+
+## 拡張 API
+
+| エントリー | エクスポート | 用途 |
+| --- | --- | --- |
+| `@nocobase/app-plugin-approvals/hooks` | `defineHook` | 承認ディレクトリの `hooks/*.ts` でフックを宣言する。[フックと通知イベント](hooks.md)を参照 |
+| `@nocobase/app-plugin-approvals/server` | `registerApprovalAction` | カスタム承認操作を登録する。[承認操作](actions.md#カスタム承認操作を追加する)を参照 |
+| | `registerApprovalNoticeEvent` | カスタム通知イベントを登録する。[カスタム通知イベント](hooks.md#カスタム通知イベント)を参照 |
+| | `defineApprovalFunction` | フックから呼び出せるサーバー側の関数を登録する |
+| | `defineApprovalsConfig` | `server/config/index.ts` に `approvals` 設定セクションを登録する。[設定項目と環境変数](cli.md#設定項目と環境変数)を参照 |
+| `@nocobase/app-plugin-approvals/client` | `registerApprovalActionButton` | カスタム操作のボタンを登録する |
+| | `ApprovalTaskBoxView`、`useTaskCounts` | 拡張ページで承認センターのリストと件数を再利用する |
+
+拡張はプラグインの Provider で登録します。登録関数は登録解除関数を返すので、終了時に呼び出します。承認のページや API を上書きする必要はありません。
+
+## このセクションの内容
+
+| ページ | 内容 |
+| --- | --- |
+| [承認ディレクトリのファイル](files.md) | `approvals/<key>/` の各ファイルの形式とテストケース |
+| [フックと通知イベント](hooks.md) | フックのタイミングと書き方、業務データの読み書き、組み込みの通知イベント、カスタム通知イベント |
+| [承認操作](actions.md) | 立場ごとに使える組み込みの操作と設定項目、カスタム承認操作の追加とテスト |
+| [カスタムフォームページ](form-pages.md) | プロフェッショナル版: `steps/*.tsx` でステップのフォームページを書く |
+| [コマンドラインと設定](cli.md) | ローカルコマンドとアプリ CLI コマンド、`config.yml` の設定項目、権限、エラーコード |

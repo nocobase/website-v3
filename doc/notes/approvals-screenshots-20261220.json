@@ -1,0 +1,167 @@
+[
+  {
+    "file": "/assets/manual/foundation/approvals/center-pending.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Waiting for me list for the manager, with expense claims waiting for review.",
+      "zh-CN": "“待我处理”列表，显示等待经理审批的费用报销单。",
+      "ja-JP": "マネージャーの Waiting for me リスト。承認待ちの経費精算が表示されています。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/start-form.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Expense claim start form; the flow on the right shows the steps for the entered amount.",
+      "zh-CN": "费用报销的发起表单，右侧显示按当前金额将经过的审批环节。",
+      "ja-JP": "Expense claim の申請フォーム。右側に入力金額に応じた承認ステップが表示されます。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/document-handler.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The manager's view of a request, with a comment and the Return, Reject and Approve actions.",
+      "zh-CN": "处理人打开的审批单详情，带审批意见和退回、驳回、同意按钮。",
+      "ja-JP": "処理者が開いた承認申請の詳細。コメントと Return、Reject、Approve ボタンがあります。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/return-dialog.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The return dialog, where finance chooses the applicant or Manager review and writes a comment.",
+      "zh-CN": "退回弹窗，可以选择退回给申请人或经理审批环节并填写意见。",
+      "ja-JP": "差し戻しダイアログ。申請者または Manager review を選び、コメントを入力します。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/document-returned.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "A returned request as the applicant sees it, with the return comment at the top.",
+      "zh-CN": "被退回的审批单，页面上方显示退回人和退回意见。",
+      "ja-JP": "申請者に差し戻された承認申請。上部に差し戻したユーザーとコメントが表示されます。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/center-cc.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Copied to me list with Unread and Read tabs.",
+      "zh-CN": "“抄送我的”列表，按未读和已读分页签。",
+      "ja-JP": "Copied to me リスト。Unread と Read のタブがあります。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/center-mine.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Started by me list with the applicant's requests and their status.",
+      "zh-CN": "“我发起的”列表，显示申请人提交的审批单及其状态。",
+      "ja-JP": "Started by me リスト。申請者が提出した承認申請と状態が表示されます。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/admin-flows.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Flows tab of Approval management.",
+      "zh-CN": "审批管理的“流程”页签。",
+      "ja-JP": "Approval management の Flows タブ。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/admin-items.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Items tab of Approval management, listing every request with its current step.",
+      "zh-CN": "审批管理的“单据”页签，列出全部审批单及其当前环节。",
+      "ja-JP": "Approval management の Items タブ。すべての承認申請と現在のステップが表示されます。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-flow.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The flow diagram: manager review, finance review by amount, and a copy.",
+      "zh-CN": "流程图：经理审批、按金额的财务审批和抄送。",
+      "ja-JP": "フロー図：マネージャー承認、金額による財務承認、CC。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-assignee.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Manager review node settings: assignee, approval mode and allowed actions.",
+      "zh-CN": "经理审批节点的设置：处理人、审批方式和可用操作。",
+      "ja-JP": "Manager review ノードの設定：処理者、承認方式、使える操作。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-permissions.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Fields tab of Finance review: hidden, read, edit or required per field.",
+      "zh-CN": "财务审批节点的“字段”页签：每个字段可选隐藏、只读、可编辑或必填。",
+      "ja-JP": "Finance review の Fields タブ：項目ごとに非表示、閲覧、編集、必須を選びます。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-form-fields.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Form fields tab with the field list and a start form preview.",
+      "zh-CN": "“表单字段”页签：字段列表和发起表单预览。",
+      "ja-JP": "Form fields タブ：項目一覧と申請フォームのプレビュー。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-notifications.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "The Notifications tab with recipients, channels and text source per event.",
+      "zh-CN": "“通知”页签，按事件列出接收人、渠道和文案来源。",
+      "ja-JP": "Notifications タブ：イベントごとの受信者、チャネル、文面の出所。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/version-history.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "Version history: V2 is a draft with Activate version and Delete version; V1 is active.",
+      "zh-CN": "版本历史：V2 是草稿，行菜单有“启用此版本”和“删除版本”；V1 是当前版本。",
+      "ja-JP": "バージョン履歴：V2 は Draft で Activate version と Delete version があり、V1 が Active です。"
+    }
+  }
+]

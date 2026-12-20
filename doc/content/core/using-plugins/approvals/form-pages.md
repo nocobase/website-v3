@@ -6,13 +6,13 @@ description: Write a form page for an approval step with steps/*.tsx — when yo
 
 Each step's form is generated from the field permissions by default, with no code. Custom form pages come with Pro: when the generated form is not enough, write a form page for the step: a React component that only decides how the fields are laid out and shown. The approval plugin still handles the form state, the action buttons, comments and submission, and the field permissions still decide what can be seen and written.
 
-An Agent can write the page for you (click **Customize the interface with the Agent** in the designer, or ask a Coding Agent in the application repository; see [Create and adjust flows with an Agent](design-with-agent.md)), or a developer can write it directly in the approval's directory in the application repository. Writing and saving page code needs the Write interface code permission (`code` on `approvalFlows.flows`). Code in the designer can be read but not edited there.
+An Agent can write the page for you (click **Customize the interface with the Agent** in the designer, or ask a Coding Agent in the application repository; see [Create and adjust flows with an Agent](../../../manual/foundation/approvals/design-with-agent.md)), or a developer can write it directly in the approval's directory in the application repository. Writing and saving page code needs the "Manage approval flows" permission (`manage` on `approvalFlows.flows`). Code in the designer can be read but not edited there.
 
 ## Setup
 
 The running application compiles form pages, and form pages must share one copy of `@nocobase/approval-ui` with the host page. The Vite plugin from the Pro plugin (`@nocobase/app-plugin-approvals-pro/vite`) takes care of that.
 
-Applications created from a NocoBase 3 template need no manual setup: the template's `vite.config.ts` calls `loadAppVitePlugins()`, which loads the Vite plugins of the plugins registered in `client/plugins.ts`, so it takes effect once you [register the Pro plugin](quickstart.md#register-the-plugin).
+Applications created from a NocoBase 3 template need no manual setup: the template's `vite.config.ts` calls `loadAppVitePlugins()`, which loads the Vite plugins of the plugins registered in `client/plugins.ts`, so it takes effect once you [register the Pro plugin](../../../manual/foundation/approvals/quickstart.md#register-the-plugins).
 
 If your `vite.config.ts` has been changed and no longer calls `loadAppVitePlugins()`, add it back to the `plugins` array the way the template does:
 
@@ -253,7 +253,7 @@ export default function Start() {
 }
 ```
 
-- `useRecord()` is only for display. A value computed in the page is not written back to the request and is no validation; to compute on the server or stop a submission, use a `beforeStart` or `node.<key>.beforeAct` [hook](actions-and-extensions.md#hooks).
+- `useRecord()` is only for display. A value computed in the page is not written back to the request and is no validation; to compute on the server or stop a submission, use a `beforeStart` or `node.<key>.beforeAct` [hook](hooks.md).
 - Fields hidden in this step are not in `useRecord()`.
 
 ### Show different content in different situations
@@ -421,7 +421,9 @@ Several components can be added at once, and the components they depend on come 
 approvals versions file put <key> <version> components/ui/progress.tsx --revision <revision> --content-file progress.tsx
 ```
 
-`--revision` is the version's current revision, which `approvals versions list <key>` shows; when someone else changed the version meanwhile, the command returns `DRAFT_CHANGED`, so read it again and retry. Get the component source with `pnpm exec shadcn view progress` in the application root (the `files[].content` of its output). The npm packages the component uses must also be importable by pages, or `UI_IMPORT` is reported.
+`--revision` is the version's current revision, which `approvals versions list <key>` shows; when someone else changed the version meanwhile, the command returns `DRAFT_CHANGED`, so read it again and retry.
+
+Get the component source with `pnpm exec shadcn view progress` in the application root (the `files[].content` of its output). The npm packages the component uses must also be importable by pages, or `UI_IMPORT` is reported.
 
 Compiling looks for the application's component first, then the one in the approval package. When the application later installs a component of the same name, the application's copy is used automatically and the package's copy can be removed. To change the look, pass `className` to the component first.
 

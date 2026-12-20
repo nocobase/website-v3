@@ -1,68 +1,71 @@
 ---
 title: Deployment and operations
-description: Checks before approvals go live, multi-instance deployment and storage migration, the prerequisites and recovery for writes to other databases, and notification reconciliation.
+description: Checks before taking approvals live, multi-instance deployment and storage migration, prerequisites and recovery for cross-database writes, and notification reconciliation.
 ---
 
-For releasing versions, Git delivery and people across environments, see [Versions, publishing and delivery](versions.md); for day-to-day request management, see [Manage approval requests](manage.md).
+For approval versions, Git delivery and people across environments, see [Versions and delivery](versions.md); for day-to-day request management, see [Manage approval requests](manage.md).
 
-## Checks before going live
+## Before going live
 
-First run through it in an isolated environment with the same template, database, account permissions and notification channels as production:
+First run through everything in an isolated environment with the same template, database, account permissions and notification channels as production:
 
-1. **Registration**: confirm the approval plugin (and the Pro plugin for Pro) is registered on the server, the client and the command line; see [Register the plugin](quickstart.md#register-the-plugin).
-2. **People**: test with the approval's test people or synthetic accounts, never real people. Check named people environment by environment; see [Environments and people](versions.md#environments-and-people).
-3. **Entries and data scope**: sign in as an applicant, a handler, a copy recipient and a read-only observer, refresh, and check the entries, requests and fields each one sees.
-4. **Enabling**: in approval management, check the version, people and field permissions, have a person with publish permission enable it, and take a new request through every branch.
-5. **Records**: note the request numbers, times, actors and conclusions. Do not copy form contents, email bodies, raw exceptions or credentials into troubleshooting notes.
+1. **Registration**: confirm that the Approvals plugin (and, for Pro, the Pro plugin) is registered in all three places: server, client and command line. See [Register the plugins](quickstart.md#register-the-plugins).
+2. **People**: test with the approval's test people or synthetic accounts, not real people. Check named people environment by environment; see [Environments and people](versions.md#environments-and-people).
+3. **Entry points and data scope**: sign in as an applicant, a handler, a CC recipient and a read-only observer in turn, refresh the page, and check the entry points, requests and fields each can see.
+4. **Use the version and enable**: check the version, people and field permissions in approval management. Someone with the "Manage approval flows" permission chooses to use the version and enables the approval; then submit a new request and take it through each branch.
+5. **Check the delivery**: confirm the target environment has the correct `APPROVALS_ENV_FILE` (Pro), the import log has no `unknownUsers` or `missing`, and the commit in the version's origin matches `dist/approvals/manifest.json`.
+6. **Record**: note the request numbers, times, operators and conclusions. Do not copy form content, email bodies, raw exceptions or credentials into troubleshooting records.
 
 ## Multi-instance deployment and storage migration
 
-Several application instances must share one public address, session configuration, database, file storage, queue and lock, and each needs its own `SNOWFLAKE_WORKER_ID`. Never give each instance an empty storage directory of its own. After deployment, verify sign-in, attachment downloads and concurrent writes across instances.
+Multiple application instances must share the same public URL, session configuration, database, file storage, queue and locks, and each instance needs a different `SNOWFLAKE_WORKER_ID`. Do not give each instance its own empty storage directory. After deploying, verify cross-instance sign-in, attachment reads and concurrent writes separately.
 
 Before switching the deployment directory or migrating the database, pause writes and back up the database and this application's persistent file storage to the same point in time:
 
 - **Single machine**: with the default local disk, keep the original application's `storage` directory, or point `APP_STORAGE_DIR` at the restored directory.
-- **Several instances**: use one shared object storage and check each instance's disk name, bucket, prefix and read and write permissions.
-- **Request attachments**: restore the objects on each disk by the `disk` and `key` in the file records. A request snapshot and a business record may share one file object, so restoring only the approval collections misses files.
-- **The approval Skills** (Pro): with the [Agents](../../agent/online-agent.md) plugin, the Skill library's versions and file lists are in the database, and the files are on the disk named by `agents.skills.disk` (the default disk when unset), or under `agents/skills/blobs/` in the application storage without Drive. Skill source files in the deployment package do not replace the files of versions already in the library.
+- **Multiple instances**: use the same shared object storage, and check each instance's disk name, bucket, prefix and read/write permissions.
+- **Request attachments**: restore each disk's objects by the `disk` and `key` in the file records. Request snapshots and business records may share one file object, so restoring only the approval tables misses files.
+- **Approval Skills** (Pro): with the [Agents](../../agent/online-agent.md) plugin enabled, the Skill library's versions and file lists are in the database, and the files are on the disk set by `agents.skills.disk` (the default disk when unset), or under `agents/skills/blobs/` in the application storage when there is no Drive. The Skill source files in the deployment package cannot replace the files of versions already in the library.
 
-After migrating, finish the database migration in an isolated environment first, then start two instances at once and check that:
+After migrating, finish the database migration in an isolated environment first, then start both instances together and check:
 
-- with Pro, the Skill library has exactly one `nocobase-app-plugin-approvals` and one `nocobase-app-plugin-approvals-pro`, both instances open the same version, and the version number stays the same after a restart;
-- a test attachment uploaded on one instance opens on the other, with its request and linked business record, and old and new attachments download with the same content.
+- Pro: the Skill library has exactly one `nocobase-app-plugin-approvals` and one `nocobase-app-plugin-approvals-pro`, both instances can open the same version, and the version numbers stay the same after a restart;
+- upload a test attachment from one instance, open the request and the related business record from the other, and confirm that both old and new attachments download with the same content.
 
-After restoring only the database, the service may still pass health checks. On `SKILL_INSTALL_FAILED` or an approval Skill installation warning, use the file key and error in the log to tell a missing object, denied access and unavailable storage apart. Stop switching traffic, restore the same application's storage or fix the configuration and permissions, restart and check again as above. Do not delete the Skill, rebuild versions or clear file records to make the warning go away.
+When only the database was restored, the service may still pass health checks. When you see `SKILL_INSTALL_FAILED` or an approval Skill installation warning, use the file key and error in the log to tell apart a missing object, denied access and unavailable storage; stop the traffic switch, restore the same application's storage or fix the configuration and permissions, restart and check again as above. Do not clear the warning by deleting Skills, recreating versions or clearing file records.
 
-## Writes to other databases (Pro)
+## Cross-database writes
 
-Hooks can write to other databases (external data sources), for example when an approval ends. This is a Pro feature; Community hooks write only to the application's main database. These writes run after the approval's transaction commits, and need the prerequisites below; without them, do not turn this on.
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+Hooks can write data to an external database (an external data source) at moments such as the end of an approval; this capability comes with Pro, and Community hooks write only to the application's main database. These writes run only after the approval's transaction commits. Meet the following prerequisites first; otherwise do not enable them.
 
 ### Prerequisites
 
-1. Create and register the receipt collection `approvalHookReceipts` in every target database written to: a string primary key `id` that holds at least 64 characters and an integer `affectedRows`.
-2. Give the application account read, insert, update and delete permission on the receipts, and only the minimum permissions it needs on business tables. Prove with a rollback test that a receipt and its business write commit in the same transaction.
-3. Turn on the concurrency service; with several instances, share one lock backend. Confirm that the application's background jobs run and that audit transport works.
-4. Check the connections, tables, operations, fields and filters in the hook code against what is expected, and review data access in the confirmation dialog before enabling.
+1. Every target database you write to must have the receipt table `approvalHookReceipts` created and registered in advance: a string primary key `id` holding at least 64 characters, and an integer field `affectedRows`.
+2. The application account has read, insert, update and delete permissions on the receipt table, and only the minimum needed permissions on the business tables. Use a rollback test to confirm that the receipt and the business write commit in the same transaction.
+3. Enable the concurrency service; with several instances, share one lock backend. Confirm that the application's background jobs run and audit transport works.
+4. Check the connections, tables, operations, fields and filters against the hook code, and review the data access in the confirmation dialog before enabling.
 
 ### Automatic and manual retries
 
-Each write is tried up to three times, waiting one second before the first retry and doubling each time. When it still fails, the approval details' activity shows External sync failed with the sync number, connection and target table.
+Each write is attempted at most three times; the first retry waits one second, and each later one doubles. If it still fails, the request's activity shows "External sync failed" with the sync ID, connection and target table.
 
 1. Restore the target database's connection and permissions first.
-2. An administrator with both View all approvals and Manage approvals clicks **Retry** on the original request. Only that request's failed syncs are retried. Do not create a second write task by hand, and do not delete receipts.
-3. If the request is rejected or times out waiting for the lock, refresh and try again. An accepted retry has only started: check the receipt, affected rows and business record in the target database by the original sync number, and confirm that the activity shows it completed.
+2. An administrator with both "View all approvals" and "Manage approvals" clicks **Retry** on the original request. This retries only this request's failed sync; do not create another write-back task by hand, and do not delete receipts.
+3. When the request is denied or times out waiting for a lock, refresh and try again. A message that the retry was accepted only means it has started; check the receipt, affected rows and business records in the target database by the original sync ID, and confirm the activity shows it as completed.
 
-Administrators can see the automatic retry events `hook_outbox_retry` with `approvals documents events`. With auditing on, a manual retry is recorded as `approvalFlows.retryExternalSync` with the actor, sync number and result.
+Administrators can view the automatic retry event `hook_outbox_retry` with `approvals documents events`; with auditing on, a manual retry is recorded as `approvalFlows.retryExternalSync`, with the operator, sync ID and result.
 
 ### Receipt cleanup
 
-Thirty days after a successful sync, receipts are cleaned up in the background in batches of up to 100 per round; unconfirmed receipts are kept. Check cleanup warnings and the target database's delete permission, and never edit sync states by hand.
+Thirty days after a sync succeeds, its receipt is cleaned up in the background in batches of at most 100 per round; unconfirmed receipts are kept. When checking, look for cleanup warnings and delete permission on the target database; do not change sync states by hand.
 
-## Reconcile notifications
+## Notification reconciliation
 
-Approval notifications are delivered person by person after an action completes. Nothing persistent resends them between the approval and the notification platform, so a process that exits midway can miss some, not always with a warning. When the business requires reliable delivery:
+Approval notifications are delivered person by person after an action completes. There is no persistent resend queue between submitting the approval and the notification platform receiving it, so if the process exits midway, notifications may be lost, possibly without a warning. When your business needs reliable delivery:
 
-1. Receive each enabled channel once with a test account and check the language, visible fields, deduplication and the request link. The default email channel sends only the title and body and does not turn in-app links into email links; if people must open the request from the email, leave that channel out for now.
-2. From each round's tasks and events, list who should have been notified. People with the event turned off, without an available channel, or disabled or deleted are not included.
-3. Find each person's record in the notification log. For built-in events, the per-person key is `approvalFlows:<run>:<event>:<fact>:user:<user>`. When a record exists, check the delivery status of each channel and retry failed deliveries in the notification platform.
-4. Mark entries without a record as unconfirmed and hand them to an authorized maintainer. Do not resend with a different key, and do not run the approval again to send a notification. While a request is in progress, you can send a reminder within your permissions; for a finished one, tell the people through an approved channel.
+1. For each enabled channel, receive one notification with a test account and check the language, visible fields, deduplication and request link. The default email channel sends only the title and body and does not turn in-app links into links in the email; if readers must reach the request by clicking the email, do not use this channel yet.
+2. From the tasks and events of each round of the request, list who should have been notified at the time; disabled events, people without an available channel, and disabled or deleted people are excluded.
+3. Look up each person's record in the notification log. The per-person ID of a built-in event is `approvalFlows:<run ID>:<event>:<fact>:user:<user ID>`. When you find a record, check the delivery status of each channel, and retry failed deliveries on the notification platform as the original delivery.
+4. Mark people with no record as unconfirmed and pass them to a maintainer with permission to investigate. Do not resend with a different ID, and do not rerun the approval to resend notifications. While the request is still in progress, you can remind as your permissions allow; once it has ended, inform people manually through an approved channel.

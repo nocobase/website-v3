@@ -5,7 +5,7 @@ description: Define workflow states, actions, conditions and versions, integrate
 
 A workflow uses a state machine to define the states of a business record, the allowed transitions and the conditions that trigger them. It suits long-running business processes that span multiple requests and involve human actions, automated processing or external systems. For example, an order can wait for a customer to pay, receive a payment callback and then wait for someone to confirm shipment. While waiting, only the current state needs to be stored; no task needs to keep running. `@nocobase/lifecycle` declares these rules in code, while the application supplies storage, APIs and pages.
 
-The core integration below uses **Order payment** from the example project, while **Expense approval** and **Help desk** illustrate multi-version workflows and administrator controls for running instances. For multi-stage approvals, countersigning or added reviewers, see the [Approvals plugin](../../manual/collaboration/approval-flows/index.md).
+The core integration below uses **Order payment** from the example project, while **Expense approval** and **Help desk** illustrate multi-version workflows and administrator controls for running instances. For multi-stage approvals, countersigning or added reviewers, see the [Approvals plugin](../../manual/foundation/approvals/index.md).
 
 ## States and transitions
 
@@ -277,7 +277,7 @@ When **retiring or deleting** a version:
 
 ## Administrator controls for running instances
 
-When an in-flight record is blocked, needs a temporary pause or must return to an earlier stage, `@nocobase/lifecycle` provides opt-in administrator controls for suspending, resuming, resetting and restarting instances. Commands are disabled by default and record transactional `$manage` audit entries when enabled. For approval-specific actions such as reassignment or adding reviewers, use the [Approvals plugin](../../manual/collaboration/approval-flows/index.md).
+When an in-flight record is blocked, needs a temporary pause or must return to an earlier stage, `@nocobase/lifecycle` provides opt-in administrator controls for suspending, resuming, resetting and restarting instances. Commands are disabled by default and record transactional `$manage` audit entries when enabled. For approval-specific actions such as reassignment or adding reviewers, use the [Approvals plugin](../../manual/foundation/approvals/index.md).
 
 ### Policy declaration and storage migration
 

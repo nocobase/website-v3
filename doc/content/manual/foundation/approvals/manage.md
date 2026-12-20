@@ -1,83 +1,91 @@
 ---
 title: Manage approval requests
-description: View every approval request, terminate requests, handle requests that need a handler and failed external syncs, hand over a person's tasks, set notification texts, turn on auditing and configure config.yml, and see what Community and Pro each offer.
+description: View all approval requests, terminate requests, handle requests waiting for a handler and failed external sync, hand over a person's to-dos, set notification texts, turn on auditing and configure config.yml; learn the management capabilities of Community and Pro.
 ---
 
-Approval management is under **System settings › Approvals** (`/settings/approvals`) and has these tabs:
+Approval management is in **System settings › Approval management** (`/settings/approvals`), with these tabs:
 
-| Tab | Address | Contents | Permission needed |
+| Tab | URL | Contents | Permission needed |
 | --- | --- | --- | --- |
-| Flows | `/settings/approvals/flows` | Every approval and its versions, with each approval's enable switch | View approval flows |
-| Items | `/settings/approvals/items` | Every approval request | View all approvals |
-| Tools (Pro) | `/settings/approvals/tools` | Handover by person | View all approvals and Hand over tasks |
+| Flows | `/settings/approvals/flows` | All approvals and their versions, and each approval's enable switch | View approval flows |
+| Items | `/settings/approvals/items` | All approval requests | View all approvals |
+| Tools (Pro) | `/settings/approvals/tools` | Handover by person | View all approvals and handover by person |
 
-People with View approval flows land on Flows, others on the approval request list; people with neither permission do not see the item.
+When opened, people with "View approval flows" land on the "Flows" tab, and others land on the request list; people with neither do not see this setting.
 
-The actions on this page need the permissions below, checked in the Approval management row on the System settings tab of **System settings › Roles & permissions**:
+The actions on this page need the following permissions, checked in the "Approval management" row on the "System settings" tab of **System settings › Roles and permissions**:
 
 | Permission | What it allows |
 | --- | --- |
-| View all approvals (`view` on `approvalFlows.documents`) | View every approval request and its details, with every field used shown read-only |
-| Manage approvals (`manage`) | Terminate requests; with Pro also transfer (administrator), assign handlers, retry external sync, and remind without the frequency limit |
-| Hand over tasks (`handover`, Pro) | Hand over a person's tasks; also requires View all approvals |
+| View all approvals (`view` on `approvalFlows.documents`) | View all requests and their details, with every field used shown read-only |
+| Manage approvals (`manage`) | Terminate requests; with Pro, also transfer (as administrator), assign handlers, retry external sync, and remind without the rate limit |
+| Handover by person (`handover`, Pro) | Hand over by person; also needs "View all approvals" |
 
-Manage approvals and Hand over tasks can be granted only to people, never to Agents. See [Reference](reference.md#permissions) for the full list.
+"Manage approvals" and "Handover by person" can only be granted to people, not to Agents. For the full permission list, see [Command line and configuration](../../../core/using-plugins/approvals/cli.md#permissions).
 
-## The approval request list
+## Approval request list
 
-The approval request list (`/settings/approvals/items`) has status tabs for In progress, Returned, Finished and All. Filter by approval and version, search by number, title or applicant, and sort by longest waiting, latest submitted or latest finished. Filters and the page number are kept when you return from the details. With View all approvals but not View approval flows, you cannot filter by approval and version.
+The request list (`/settings/approvals/items`) has tabs by status: "In progress", "Returned", "Finished" and "All". You can filter by approval and version, search by number, title or applicant, and sort by longest waiting, most recently submitted or most recently finished. Filters and the page number are kept when you return from the details. With only "View all approvals" and not "View approval flows", you cannot filter by approval and version.
 
-Each row shows the request title, its approval, the applicant, the status, the current step and its handlers, how long it has waited, and the version. Click a row to open the approval details, where an administrator with Manage approvals can use **Terminate** in the header; Pro adds **Transfer (administrator)** and **Assign**.
+Each row shows the request title, its approval, the applicant, status, current step and handlers, waiting time and version. Click a row to open the request details. Administrators with the "Manage approvals" permission can **Terminate** from the details header, and run [custom actions](../../../core/using-plugins/approvals/actions.md) that allow administrators; Pro also has **Transfer (administrator)** and **Assign handler**.
+
+![The "Items" tab of approval management, listing all requests by status with their current step](/assets/manual/foundation/approvals/admin-items.png)
 
 ## Terminate
 
-Click **Terminate** in the approval details and enter a reason, which is required. The request ends at once with the status Terminated. The reason is recorded in the request's activity and the audit record, and the applicant is notified. Only requests in progress or returned for changes can be terminated.
+Click **Terminate** in the request details; a reason is required. The request ends immediately with the status "Terminated"; the reason is written to the request's activity and the audit record, and the applicant receives a termination notification. Only requests that are in progress or returned can be terminated.
 
-## Requests that need a handler (Pro)
+## Requests waiting for a handler
 
-In Community, when a step finds no handler, for example because a role has no members, the submission or action fails (`NO_ASSIGNEE`) with a message, and someone must assign people to the step first.
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-Once the Pro plugin is registered, approvals without `settings.onEmpty` send such requests to an administrator to assign a handler, and the request waits at that step; requests already in progress that later reach a step without handlers do the same. To keep the earlier behavior, set `"onEmpty": "fail"` in the version's `flow.json`. With Manage approvals, these requests appear under Needs a handler in the approval request list (`/settings/approvals/items?status=unassigned`).
+In Community, when a step finds no handler (for example, a role with no members), the submission or handling fails outright (`NO_ASSIGNEE`). The person acting sees a message, and the step needs people before anyone can continue.
 
-Open the request and click **Assign** to choose a person, and the request continues. To keep it from happening again, add people to that step in the designer or add members to the role.
+Once the Pro plugin is registered, approvals without `settings.onEmpty` instead send the step to an administrator to assign, and the request waits at that step; requests in progress that later reach a step without handlers are handled the same way. To keep the previous behavior, set `"onEmpty": "fail"` in the version's `flow.json`. With the "Manage approvals" permission, these requests appear under **Needs a handler** in the Items tab (`/settings/approvals/items?status=unassigned`).
 
-## Failed external syncs (Pro)
+Open the request and click **Assign handler** to choose someone; the request moves on. To keep it from happening again, add people to the step in the designer, or add members to the matching role.
 
-When a hook's write to another database fails and its automatic retries are used up, the approval details' activity shows External sync failed. After the target database's connection and permissions are restored, an administrator with Manage approvals clicks **Retry** on the original request. For the prerequisites, checking the result and receipt cleanup, see [Writes to other databases](operations.md#writes-to-other-databases-pro).
+## Failed external sync
 
-## Hand over a person's tasks (Pro)
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-When someone leaves or changes jobs, use **Hand over** on the Tools tab to move their open tasks to another person:
+When a hook fails to write to an external database and the automatic retries are used up, the request's activity shows "External sync failed". After the target database's connection and permissions are restored, an administrator with the "Manage approvals" permission clicks **Retry** on the original request. For the prerequisites of retrying, checking the result and receipt cleanup, see [Cross-database writes](operations.md#cross-database-writes).
 
-1. Choose the person handing over (people who are disabled can be chosen) and the person taking over (only active people, and not the same person). Optionally check only some approvals; with none checked, all are included.
-2. Once both are chosen, a preview appears: the number of open tasks, how many are main tasks and how many are signer tasks, and the requests, approvals, nodes and task types in this batch.
-3. Review it and confirm. A message says how many tasks were handed to the new person.
+## Handover by person
+
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+When someone leaves or changes jobs, use **Handover by person** on the "Tools" tab to hand their open to-dos to another person:
+
+1. Choose the person handing over (disabled users can be chosen) and the person taking over (only active users, and not the same person). You can check only some approvals; with none checked, all are included.
+2. Once both are chosen, a preview appears automatically: how many open to-dos there are, how many are main tasks and how many added-signer tasks, and the requests, approvals, nodes and types in this batch.
+3. Review and click Confirm. On success, a message tells you how many to-dos went to the person taking over.
 
 Keep in mind:
 
-- **Copies do not move with a handover** and stay with the person handing over. Tasks without a handler and finished tasks do not move either.
-- Later steps pick their handlers by role when a request reaches them, so adjust the roles of the person handing over as well.
-- When the person taking over already has the same kind of task at the same step, the preview lists the conflicting requests and tasks and the confirm button is unavailable. Choose another person, or remove those approvals and preview again.
-- **More than 200 tasks are handed over in batches**: each confirmation moves the oldest 200, the dialog stays open and previews the rest, and you confirm again until nothing is left. Do the same when one approval has thousands of tasks; there is no need to split them by approval first. Each batch makes other writes wait, so schedule large handovers outside business hours.
-- If someone handles one of the requests after the preview, the confirmation cancels the whole batch and says the requests have changed. Preview again before confirming.
-- If the page does not respond after you confirm, keep the dialog open and confirm again with the same content. If you cannot tell the result, check the requests' activity and both people's tasks first.
+- **Copies do not move with a handover**; they stay with the person handing over. Tasks without handlers and finished tasks are not moved either.
+- Later steps determine handlers by role when the request reaches them, so also adjust the roles of the person handing over.
+- When the person taking over already has a to-do of the same kind in the same step, there is a conflict: the preview lists the conflicting requests and tasks, and the Confirm button is unavailable. Choose a different person, or remove those approvals and preview again.
+- **More than 200 to-dos are handed over in batches**: each confirmation moves the earliest 200; the dialog stays open, previews the rest automatically, and you confirm again until none remain. Do the same for a single approval with thousands of to-dos; you do not need to split by approval first. Each batch makes other writes queue, so schedule large handovers outside peak hours where possible.
+- If someone handles one of the requests after the preview, the whole batch is canceled on confirmation with a message that the requests have changed; preview again and then confirm.
+- If the page does not respond after you confirm, do not close the dialog; confirm again with the same content. If you cannot confirm the result, first check the requests' activity and both people's to-dos.
 
 ## Notification texts
 
-The approval notification kinds (new task, needs a handler, copy, approved, rejected, returned for changes, terminated by an administrator, plus reminder with Pro) are in the Approvals group under **System settings › Notifications › Notification kinds**. The texts set here are the application-wide defaults:
+The approval notification types (new to-do, waiting for a handler, copy, approved, rejected, returned for changes, terminated by administrator, plus reminder with Pro) are in the "Approvals" group of **System settings › Notifications › Notification types**. What you set here is the application-wide default text:
 
-1. Click a notification to open it, change its title and body per language under Text, and use **Insert variable** to add variables such as the request title, node name or comment. The preview below shows the result with sample data.
-2. Click **Save**; notifications sent afterwards use the new text, including those of requests in progress. Restoring the built-in text returns to the default.
+1. Click a notification type to open its details. Under "Text", change the title and body per language, use **Insert variable** to insert variables such as the request title, node name and comment, and preview with sample data below.
+2. Click **Save**. Notifications sent afterwards use the new text, including those for requests in progress. **Restore built-in text** goes back to the default.
 
-- When a text uses a variable this notification does not have, the preview reports unknown variables and the text cannot be saved. Remove it, or use one of the variables listed by Insert variable.
-- Each language is saved separately. If the preview still shows another language after you switch, that language has no custom text yet.
-- For texts specific to one approval (Pro), use the designer's Notifications tab, where approval, handling and CC nodes can also have their own; see [Notifications](designer.md#notifications).
+- When a text uses a variable this notification type does not have, the preview shows "Template contains unknown variables" and you cannot save; remove it, or replace it with a variable listed in "Insert variable".
+- Each language is saved separately. If the preview still shows another language's text after you switch languages, that language has no custom text yet.
+- For texts specific to one approval (Pro), set them on the designer's "Notifications" tab; approval, handling and CC nodes can also have their own. See [Notifications](designer.md#notifications).
 
-To check whether notifications were delivered, see [Reconcile notifications](operations.md#reconcile-notifications).
+To check whether notifications were delivered, see [Notification reconciliation](operations.md#notification-reconciliation).
 
-## Auditing
+## Audit
 
-Auditing is off by default, and administrator actions are then recorded only in each request's activity. After you configure an audit destination in `config.yml` and restart the application, the following actions are written to the audit log under the `approvalFlows` resource: terminating (with the reason), enabling and rolling back versions, deleting versions and approvals, changing settings, adding people to a version and importing approval packages. Pro also records assigning handlers, handing over tasks (the people handing over and taking over and the count; previews are not recorded), retrying external sync, and creating, changing and copying versions.
+Auditing is off by default; while it is off, administrator actions are recorded only in each request's activity. After you configure an audit target in `config.yml` and restart the application, the following actions are written to the audit record with the resource `approvalFlows`: termination (with reason), activating and rolling back versions, deleting versions and approvals, changing settings, adding people to a version, and importing approval packages. Pro also records assigning handlers, handover by person (the person handing over, the person taking over and the count; previews are not recorded), retrying external sync, and creating, changing and copying versions.
 
 ```yaml
 audit:
@@ -85,26 +93,25 @@ audit:
     localFile:
       driver: file
       options:
-        path: logs/audit.jsonl # the actual file name carries the date, such as logs/audit.2026-12-14.000000.jsonl
+        path: logs/audit.jsonl # the actual file name includes the date, for example logs/audit.2026-12-14.000000.jsonl
 ```
 
-- **Community and Professional editions**: audit records are written only to files, and the application has no page for them. Read the JSON Lines files in the configured directory, one record per line, with an `action` such as `approvalFlows.terminate` or `approvalFlows.handover`. In a handover record, `source` is the person handing over and `targets` holds the person taking over and the number of tasks moved; in a termination record, `targets` holds the request number and the reason. Only one application instance may write to a directory, so give each instance its own path.
-- **Enterprise edition**: register the [Audit logs](../../../core/using-plugins/application-support/audit-logs.md) plugin and add a `driver: database` destination under `audit.transports`. Then filter and export the records by action, resource and actor under **System settings › Audit logs**.
+- **Community and Pro**: auditing only writes files, and there is no viewing page in the application. Read the JSON Lines files in the configured directory, one record per line, with `action` such as `approvalFlows.terminate` or `approvalFlows.handover`. In a handover record, `source` is the person handing over and `targets` are the person taking over and the number moved; in a termination record, `targets` are the request number and the reason. Only one application instance can write to a directory; with several instances, give each a different path.
+- **Enterprise**: register the [Audit logs](../../../core/using-plugins/application-support/audit-logs.md) plugin and add a `driver: database` target to `audit.transports`, then filter and export by action, resource and operator in **System settings › Audit logs**.
 
-## config.yml configuration
+## config.yml settings
 
-The application-wide approval settings are in the `approvals` section of `config.yml`. Restart the application after changing them:
+Application-level approval settings are in the `approvals` section of `config.yml`; restart the application after changing them:
 
 ```yaml
 approvals:
   import:
-    enabled: true # import from the approvals directory at startup
-    activate: auto # in import-only mode, auto selects a delivery that passes the checks and manual waits for review
-  # Pro settings
-  editable: false # whether the designer and Agents may change definitions; true by default in development
-  agent: true # whether the online Agent may create approvals and change candidate versions
+    enabled: true # import new versions from the approval directory at startup
+  # dir: approvals # the approval directory, relative to the application root
+  # The following are Pro settings
   # env:
-  #   file: prod # read people from env.prod.json
+  #   file: prod # read people from env.prod.json instead of env.json
+  # agent: true # whether the online Agent can create approvals and change candidate versions
 ```
 
-Community accepts only the import settings, such as `import` and `dir`; a Pro setting fails with `FEATURE_UNAVAILABLE` and the application does not start. Environment variables such as `APPROVALS_IMPORT_ACTIVATE` take precedence over `config.yml`. An `APPROVALS_*` variable that is set but empty stops the application from starting; remove it or give it a value. See [Reference](reference.md#configuration-and-environment-variables) for every setting, its environment variable and how to register the section.
+Community recognizes only the import settings; Pro settings cause `FEATURE_UNAVAILABLE`, and the application does not start. Environment variables (such as `APPROVALS_IMPORT` and `APPROVALS_DIR`) take precedence over `config.yml`; an `APPROVALS_*` variable that is set but empty prevents the application from starting, so remove the variable or give it a value. The removed `draft`, `activateOnSave`, `editable` and `import.activate` no longer take effect, and the startup log says so; `import.only` is deprecated and no longer limits imports. For every setting and how to register the configuration section, see [Command line and configuration](../../../core/using-plugins/approvals/cli.md#configuration-and-environment-variables).

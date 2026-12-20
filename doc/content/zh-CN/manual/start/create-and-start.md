@@ -66,7 +66,7 @@ metaDescription: 使用 Coding Agent 或命令行创建 NocoBase 3 应用，完�
 
 在浏览器打开应用地址（例如 `http://127.0.0.1:13000/main/`，**不要漏掉末尾的 `/main/`**），使用默认管理员账号登录：用户名 `nocobase`，密码 `admin123`。
 
-![首次登录后的默认应用首页](/assets/manual/start/home.png)
+![首次登录后的默认应用首页](/assets/manual/start/home.webp)
 
 登录后的两点提醒：
 

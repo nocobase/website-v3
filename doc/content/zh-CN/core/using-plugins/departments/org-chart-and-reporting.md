@@ -189,11 +189,11 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 **目标与前提**：需要按操作人、日期或类型查部门目录的改动，或由 Agent 只读核对某次调整。调用方有 `department.manage`。界面操作见[查看变更记录](../../../manual/foundation/departments/org-chart-and-reporting.md#查看变更记录)。
 
 ```prompt
-帮我查一下 12 月 17 日到 18 日 Morgan Hayes 改过哪些职位。
+帮我查一下 12 月 17 日到 18 日职位有哪些改动、是谁改的。
 ```
 
 ```http
-GET /api/departmentPro/changeLogs?operator=morgan.hayes&dateFrom=2026-12-17&dateTo=2026-12-18&opType=job&page=1&pageSize=10
+GET /api/departmentPro/changeLogs?dateFrom=2026-12-17&dateTo=2026-12-18&opType=job&page=1&pageSize=10
 ```
 
 ```json
@@ -202,7 +202,7 @@ GET /api/departmentPro/changeLogs?operator=morgan.hayes&dateFrom=2026-12-17&date
     {
       "id": "…",
       "version": "1287",
-      "seq": 0,
+      "seq": 1,
       "occurredAt": "2026-12-18T20:30:00.000Z",
       "type": "job",
       "action": "job.rename",
@@ -222,7 +222,7 @@ GET /api/departmentPro/changeLogs?operator=morgan.hayes&dateFrom=2026-12-17&date
 
 （ID 和版本号为示意；`data` 只节选了一项，`meta` 省略了 `typeCounts` 和 `hasAny`。）
 
-- 最新的在前。`type` 取 `dept`、`member`、`head`、`job`、`reporting`、`import`，`action` 是带类型前缀的具体动作，如 `job.rename`；`details` 按 `action` 记录改动内容，人名、部门路径和职位名是改动当时的值。
+- 最新的在前；同一次写入产生的几条记录共用 `version`，`seq` 从条数倒数到 1，所以只有一条时为 1。`type` 取 `dept`、`member`、`head`、`job`、`reporting`、`import`，`action` 是带类型前缀的具体动作，如 `job.rename`；`details` 按 `action` 记录改动内容，人名、部门路径和职位名是改动当时的值。
 - `operator` 按记录里的操作人姓名或账号做不区分大小写的匹配；`operatorId` 只取某个账号的记录，优先于 `operator`，系统自动校正的记录为 `system`。账号候选用 `GET /api/departmentPro/changeLogOperators?q=…`，已删除的账号带 `current: false`。
 - `dateFrom`、`dateTo` 是 `YYYY-MM-DD`，含两端，按服务器时区 `meta.timeZone` 计算；`opType` 可以重复或用逗号分隔。
 - 第一页返回的 `meta.asOf` 固定了这次读取的快照，翻后续页时原样传回，期间新提交的记录不会让分页错位。`pageSize` 默认 10，最大 500。
@@ -265,7 +265,7 @@ GET /api/departmentPro/changeLogs?operator=morgan.hayes&dateFrom=2026-12-17&date
 1. `POST /api/departmentPro/changeLogExports` 提交筛选条件和 `locale`，返回 201，带 `id`、`expected`（将写入的行数）、`asOf` 和 `downloadUrl`。条件、语言和快照在这时固定，之后的新记录不进入文件。
 2. 轮询 `GET /api/departmentPro/changeLogExports/{exportId}`。`state` 依次为 `preparing`、`generating`（`written` 为已写行数），只有 `ready` 表示整个文件已写完并校验，此时带 `expiresAt`；`failed`、`canceled`、`expired` 带 `errorCode`。
 3. `ready` 后用同一会话或同一 Key 请求 `downloadUrl`（`…/{exportId}/file`），得到 `department-changelog-YYYY-MM-DD.csv`：带 BOM 的 UTF-8、CRLF 换行、五列（时间、操作类型、操作人、账号、操作内容）全部加引号，以 `=`、`+`、`-`、`@` 等开头的内容前加 `'`，避免被表格软件当作公式。
-4. `POST …/{exportId}/cancel` 取消正在生成或已就绪的导出并删除文件，只需登录。
+4. `POST …/{exportId}/cancel` 取消正在生成或已就绪的导出并删除文件。只有创建者能用创建时的会话或 Key 取消自己的导出；这个接口不检查 `manage`，失去 `manage` 后仍可取消自己的导出。
 
 生命周期规则：
 
@@ -293,7 +293,7 @@ GET /api/departmentPro/changeLogs?operator=morgan.hayes&dateFrom=2026-12-17&date
 | POST | `/api/departmentPro/changeLogExports` | `departmentProCreateChangeLogExport` | manage | 创建导出 |
 | GET | `/api/departmentPro/changeLogExports/{exportId}` | `departmentProGetChangeLogExport` | manage | 导出状态 |
 | GET | `/api/departmentPro/changeLogExports/{exportId}/file` | `departmentProDownloadChangeLogExport` | manage | 下载导出文件 |
-| POST | `/api/departmentPro/changeLogExports/{exportId}/cancel` | `departmentProCancelChangeLogExport` | 登录即可 | 取消导出 |
+| POST | `/api/departmentPro/changeLogExports/{exportId}/cancel` | `departmentProCancelChangeLogExport` | 创建者本人（原会话或原 Key），不需 manage | 取消导出 |
 
 候选接口的 `draft` 参数是当前编辑面板未保存的主部门与负责人（JSON：`{ assignments: [{ departmentId, isPrimary, isLeader }] }`，不超过 2 KB），让灰显基于未保存的修改。可选的 `departmentId` 把候选限定为该部门及其下级部门的现有成员，`unassigned=true` 只列出未分配的人；带搜索词时在所有部门里查找。编辑成员面板的 **选择直属上级** 弹窗用这两个参数按部门浏览，从此人的主部门开始。
 

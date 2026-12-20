@@ -204,7 +204,7 @@ minimumEdition: enterprise
 - **负责人（Dept head）**：设为或取消部门负责人。
 - **职位（Position）**：新增、更名、删除、停用和启用职位。
 - **汇报关系（Reporting）**：设置、修改或取消直属上级。系统因循环汇报自动暂停或移除直属上级时也会记一条，操作人显示为 **系统（System）**。
-- **批量导入（Batch import）**：每次 Excel 导入记一条，汇总新建了多少部门、导入了多少成员、自动新增了多少职位。
+- **批量导入（Batch import）**：一次 Excel 导入成功并实际改动了数据时，整批只记一条汇总，写明新建的部门数、有变化的成员人数和自动新增的职位数。导入没有带来任何变化时不记。
 
 每条记录里的人名、部门名和职位名都是改动当时的名称，之后再改名也不会变。
 
@@ -227,9 +227,9 @@ minimumEdition: enterprise
 
   ![在操作人搜索框输入 Morgan，下拉列出 Morgan Hayes 和账号 morgan.hayes，筛选栏下方出现 By: Morgan 标签](/assets/manual/foundation/departments-pro/18-change-log-operator.png)
 
-- **日期**：点 **按日期（Date range）**，用 **全部日期**、**今天**、**近 7 天**、**近 14 天**、**本月** 快速选择，或在日历上依次点开始和结束日期，再点 **完成**。日历里带圆点的日期表示当天有记录，今天之后的日期不能选。**清除日期** 去掉日期条件。
+- **日期**：点 **按日期（Date range）**，用 **全部日期**、**今天**、**近 7 天**、**近 14 天**、**本月** 快速选择，或在日历上依次点开始和结束日期，再点 **完成**。日历里带圆点的日期表示当天有记录，今天之后的日期不能选，例如今天是 20 日时从 21 日起不能选。**清除日期** 去掉日期条件。
 
-  ![日期面板：已选操作人 Morgan Hayes，日历中选中 12 月 17 日到 18 日，13 至 18 日下方有圆点，21 日之后显示为灰色；上方是快速选择，底部是 Clear date 和 Done](/assets/manual/foundation/departments-pro/19-change-log-date-range.png)
+  ![日期面板：已选操作人 Morgan Hayes，日历中选中 12 月 17 日到 18 日，13 至 18 日下方有圆点，从 21 日起显示为灰色；上方是快速选择，底部是 Clear date 和 Done](/assets/manual/foundation/departments-pro/19-change-log-date-range.png)
 
 - **操作类型**：点 **操作类型（Operation type）**，勾选上面六类中的一类或几类。
 
@@ -259,16 +259,6 @@ minimumEdition: enterprise
 - 文件只能由发起导出的人，在同一次登录中下载。退出登录、失去 `department.manage` 或文件过期后，都需要重新导出。
 - 应用需要配置私有文件存储才能导出，见[文件存储](../../../core/framework/file-storage.md#配置磁盘)。没有配置时导出会失败。
 - 导出失败时提示 **导出失败，筛选条件已保留**，可以点 **重试**。
-
-### 在手机上查看
-
-在手机上，记录按日期分组显示为卡片，每张卡片显示时间、操作类型、操作人和操作内容。操作人搜索框和 **导出** 留在列表上方，日期和操作类型收进 **筛选（Filter）** 按钮，按钮上的数字是其中已设置的条件数。已设置的条件同样以标签显示在列表上方。
-
-![手机上的变更记录：搜索框中是 Morgan Hayes，Filter 按钮显示 2，下方是 By、Date、Type 三个筛选标签和 2 matching entries；Fri, Dec 18, 2026 分组下是两张职位更名卡片](/assets/manual/foundation/departments-pro/22-change-log-mobile-list.png)
-
-点 **筛选** 打开筛选面板，依次是操作人、日期和操作类型，底部是 **重置** 和 **查看结果（N 条）**。部门管理的标签栏可以左右滑动，**变更记录** 标签可能在屏幕外，可以从页面顶部的标题确认当前所在页面。
-
-![手机上的筛选面板：操作人 Morgan Hayes，日期选中 12 月 17 日到 18 日，操作类型勾选 Position，底部是 Reset 和 Show results (2)](/assets/manual/foundation/departments-pro/23-change-log-mobile-filters.png)
 
 ## 停用或重新启用企业版
 

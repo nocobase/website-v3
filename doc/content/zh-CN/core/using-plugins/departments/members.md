@@ -374,6 +374,8 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 
 ![部门管理页的「选择人员」弹窗（`data='management'`）：提供 Everyone、Unassigned 和部门树浏览，传入 disabledUserIds 的人显示为灰色并注明原因（此处为 Already in this department），底部汇总已选的人](/assets/manual/foundation/departments/10-choose-people.png)
 
+![合同表单中默认的业务选人弹窗（`data='business'`）「Choose reviewers」：左侧是不带人数的 Everyone 和部门树，没有 Unassigned；右上是 Select all 20，已勾选 Alex Chen 和 Daniel Kim](/assets/manual/foundation/departments/20-business-people-picker.png)
+
 **嵌入页面**：`DepartmentMembersPage`、`DepartmentPositionsPage` 不需要参数，组件内部检查 `department.read` / `manage`，无权时显示无权状态。
 
 ```tsx

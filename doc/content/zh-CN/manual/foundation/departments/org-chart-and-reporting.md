@@ -21,7 +21,7 @@ minimumEdition: enterprise
 
 **组织架构** 标签页把整个部门树自上而下画成一张图，适合向新同事介绍组织、检查哪些部门还缺负责人，或导出图片放进汇报材料。
 
-![组织架构图自上而下展示各部门：顶部是 Northstar Industries 组织节点和在任人数，每张部门卡片显示负责人和人数，没有负责人的卡片用红字显示 No head](/assets/manual/foundation/departments-pro/08-org-chart.png)
+![组织架构图自上而下展示各部门：顶部是 Alderbrook Software 组织节点和在任人数 52，下面是一级部门 Alderbrook Software 及其五个下级部门，每张部门卡片显示负责人和人数](/assets/manual/foundation/departments-pro/08-org-chart.png)
 
 ### 读懂组织架构图
 
@@ -37,19 +37,19 @@ minimumEdition: enterprise
 
 点一张部门卡片，右侧打开部门详情，显示上级部门、负责人、人数（本部门和含下级部门分开显示）以及成员列表，成员列表可以切换是否包括下级部门。
 
-![搜索「Sales」后点 Sales – EMEA，右侧打开部门详情，显示上级部门、负责人（No head）、本部门和含下级部门的人数，以及 14 人的成员列表](/assets/manual/foundation/departments-pro/09-org-chart-search.png)
+![搜索「Sales」后点 Sales，右侧打开部门详情，显示上级部门 Sales & Marketing、负责人 Thomas Baker、本部门和含下级部门的人数（都是 5），以及 5 人的成员列表](/assets/manual/foundation/departments-pro/09-org-chart-search.png)
 
 ### 聚焦某个部门
 
 只关心某个部门时，在它的部门详情右上点 **以此为中心查看（Focus here）**。图里只保留它的上一级部门（不含同级的其他部门）、它本身和它的全部下级部门，图上方显示从顶部到它的路径。点路径中的上级部门可以改为以那个部门为中心；点 **全部** 或 **×** 回到完整的图。
 
-![以 R&D Center 为中心查看：图中只留顶部的组织节点、R&D Center 和它的下级部门，上方显示路径 All / R&D Center 和 × 按钮](/assets/manual/foundation/departments-pro/10-org-chart-focus.png)
+![以 Engineering 为中心查看：图中留下上级 Alderbrook Software（虚线显示）、Engineering 和它的三个下级部门，上方显示路径 All / Alderbrook Software / Engineering 和 × 按钮](/assets/manual/foundation/departments-pro/10-org-chart-focus.png)
 
 ### 导出图片
 
 点 **导出图片（Export image）**，选择 PNG 或 SVG，预览后下载。导出的是当前看到的范围：完整的图，或聚焦后的那一支。导出的图片始终是浅色背景，不含界面上的按钮。
 
-![导出图片面板：选择 PNG 或 SVG，下方预览浅色背景、不含画布按钮的组织架构图，点 Download 下载](/assets/manual/foundation/departments-pro/11-org-chart-export.png)
+![导出图片面板：选择 PNG 或 SVG，下方预览当前聚焦的 Engineering 分支，浅色背景、不含画布按钮，文件名为 Org chart-2026-12-20.png，点 Download 下载](/assets/manual/foundation/departments-pro/11-org-chart-export.png)
 
 ## 维护汇报线
 
@@ -76,13 +76,16 @@ minimumEdition: enterprise
    - **部门上级（Department superior）** 只读，显示这个人的部门上级以及他负责哪个部门，并注明是按主部门自动得出的。在上方的部门区修改主部门或负责人时，这里会按尚未保存的修改立即重新计算；没有部门上级时会注明没有。
    - **直属上级（Direct superior）** 一栏列出已指定的人；还没有指定时显示 **不指定，按部门上级汇报（Not set — reports to the department superior）**，这时他按部门上级汇报。点这一栏，打开 **选择直属上级（Choose direct superiors）** 弹窗。
 3. 在弹窗里找到并勾选直属上级：
-   - 左侧是部门树，打开时已选中这个人的主部门，右侧列出这个部门里的人。点另一个部门，就换成在那个部门里找。
+   - 左侧是全部人员、未分配人员和部门树，打开时已选中这个人的主部门，右侧列出这个部门里的人。点另一个部门，就换成在那个部门里找。
    - 不确定对方在哪个部门时，按姓名或账号搜索，会在所有部门里查找；清空搜索后回到刚才浏览的部门，已勾选的人仍然保留。
    - 可以勾选一位或多位，最多 10 位，弹窗里会显示已选人数。他本人显示为灰色，不能选；已停用的用户也可以选，会标 **已停用**。
    - 点 **确定** 后，所选的人出现在 **直属上级** 一栏里。点 **取消** 则放弃这次选择。
+
+   ![为 Alex Chen 选择直属上级：左侧依次是 Everyone (52)、Unassigned (0) 和部门树，已选中他的主部门 Engineering，右侧列出这个部门的 22 人；顶部注明 Up to 10 direct superiors，Alex Chen 本人显示为灰色并注明 You cannot choose yourself，已勾选 Daniel Kim，底部显示 Selected: 1](/assets/manual/foundation/departments-pro/16-choose-direct-superiors.png)
+
 4. 点 **保存**。部门、职位和直属上级一起保存。
 
-![编辑 Member 1019：汇报线区显示部门上级为 Plant Operations 的负责人 Member 1021，注明 From primary department；直属上级为 Member 1020](/assets/manual/foundation/departments-pro/06-reporting-line.png)
+![编辑 Alice Wood：汇报线区显示部门上级为 People & Finance 的负责人 Sarah Mitchell，注明 From primary department；直属上级为 Avery Brooks](/assets/manual/foundation/departments-pro/06-reporting-line.png)
 
 保存后，汇报关系图里会出现一条从他指向直属上级的虚线。点汇报线区右上的 **查看汇报关系（View reporting）** 可以直接跳到他的汇报关系图；面板里有未保存的修改时，会先询问保存后查看、不保存直接查看，还是取消。
 
@@ -93,7 +96,7 @@ minimumEdition: enterprise
 - **选择直属上级时**：会形成循环的人显示为灰色，并写出完整的链路，例如「会形成循环汇报：会计 → … → 行政副总」。
 - **保存时**：设置直属上级、设负责人、改主部门、改上级部门、添加成员时勾选负责人、删除部门时调动成员和导入部门与成员，只要会导致循环汇报，都会被拒绝，并提示 **会形成循环汇报：** 以及完整的链路。
 
-![为 Member 1017 选择直属上级时，Member 1023 显示为灰色，并写出会形成的循环链路](/assets/manual/foundation/departments-pro/07-cycle-blocked.png)
+![为 Daniel Kim 选择直属上级时，会形成循环的人显示为灰色并写出完整链路，例如 Alex Chen → Daniel Kim → Alex Chen；已选 Morgan Hayes](/assets/manual/foundation/departments-pro/07-cycle-blocked.png)
 
 遇到提示时，按链路修改其中一个人的直属上级、主部门或负责人即可。
 
@@ -103,14 +106,16 @@ minimumEdition: enterprise
 
 1. 打开 **汇报关系** 标签页。还没有选人时，页面说明实线和虚线的含义，下方列出几个人，点一下就能查看他的汇报关系：
    - **第一次打开**：当前浏览器里还没有查看记录，这一行标为 **快速查看**，列出你自己和你的部门负责人。
-   - **查看过别人之后**：这一行改为列出最近查看过的人，最多 6 人，记录保存在当前浏览器里。下图就是这种情况，英文界面标为 **Recently viewed**。
+   - **查看过别人之后**：这一行改为列出最近查看过的人，最多 6 人，记录保存在当前浏览器里，英文界面标为 **Recently viewed**。
 
-   ![还没有选人时，汇报关系页说明实线和虚线的含义，下方是 Choose from the org tree 按钮，以及 Recently viewed 中刚查看过的 Member 1019；搜索框旁是 Choose 按钮](/assets/manual/foundation/departments-pro/14-reporting-empty.png)
+   下图是第一次打开的情况。当前账号没有部门上级，所以 **快速查看（Quick view）** 里只有自己。
+
+   ![还没有选人时，汇报关系页说明实线和虚线的含义，下方是 Choose from the org tree 按钮，以及 Quick view 中的 Morgan Hayes（Alderbrook Software）；搜索框旁是 Choose 按钮](/assets/manual/foundation/departments-pro/14-reporting-empty.png)
 
 2. 在搜索框输入姓名或账号，从下拉中选人；也可以点搜索框旁的 **选人（Choose）**，或空白页里的 **从组织树选择人员（Choose from the org tree）**，打开 **选择人员（Choose people）** 弹窗。弹窗左侧可以按全部人员、未分配人员或部门缩小范围，点一个人就选中他并关闭弹窗。
 3. 图中这个人在最底层，一级一级往上直到顶端。每个人同时沿部门上级（实线）和直属上级（虚线）往上追溯，直属上级自己的上级也一直画到顶；同一级有多位上级时都会画出来。
 
-![Member 1019 的汇报关系图：本人在最底层，实线向上到部门负责人 Member 1021，虚线连到琥珀色虚线边框、带 Direct superior 标签的直属上级，工具条显示 2 levels up · 2 people · 1 dashed lines](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
+![Alice Wood 的汇报关系图：本人在最底层，实线向上到 People & Finance 的负责人 Sarah Mitchell，虚线连到琥珀色虚线边框、带 Direct superior 标签的直属上级 Avery Brooks，顶端是 Morgan Hayes；工具条显示 3 levels up · 3 people · 2 dashed lines](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
 
 读图时：
 
@@ -158,11 +163,11 @@ minimumEdition: enterprise
 2. 系统检查整个文件。只要有一处错误，整个文件都不会导入，已有数据保持不变。
 3. 有错误时，面板按工作表统计错误数，并逐条列出出错的工作表、行、列、内容和原因。点 **下载标好错误的文件（Download file with errors marked）** 可以得到原文件的副本，出错的单元格标红，每行附有问题说明。改好后点 **重新上传（Upload again）**。
 
-   ![检查发现错误时，按工作表统计错误数，逐条列出出错的工作表、行、列、内容和问题，底部可以下载标好错误的文件或重新上传](/assets/manual/foundation/departments-pro/03-import-errors.png)
+   ![检查 customer-enablement-review.xlsx 发现 2 处错误，什么都没有导入：Members 表第 3 行的账号 harper.stnoe 不存在，第 4 行的「Full time」不是 Primary 或 Secondary；底部可以下载标好错误的文件或重新上传](/assets/manual/foundation/departments-pro/03-import-errors.png)
 
 4. 没有错误时，面板汇总这次导入会带来的变化：新建多少部门、新增哪些职位、多少人加入部门，以及主部门、负责人、职位和开始日期各有多少项变化、多少行没有变化。确认无误后点 **确认导入（Import）**。
 
-   ![检查通过后，面板汇总新建部门、新增职位、加入部门的人数，以及主部门、负责人、职位、开始日期的变化和没有变化的行数](/assets/manual/foundation/departments-pro/04-import-summary.png)
+   ![customer-enablement.xlsx 检查通过后，面板汇总 1 个新建部门、1 个新增职位、2 人加入部门，主部门、负责人、职位、开始日期的变化和没有变化的行数都是 0，并注明会新增职位 Customer Enablement Specialist](/assets/manual/foundation/departments-pro/04-import-summary.png)
 
 导入立即生效，面板提示 **已导入**，部门树出现新部门，成员列表出现文件里的人。
 
@@ -203,7 +208,7 @@ minimumEdition: enterprise
 
 被暂停时，**部门与成员** 页的成员列表上方会出现红色提示，说明有多少条直属上级因循环汇报被暂停；对应的人的编辑面板里，这条直属上级标为 **已暂停：会形成循环汇报**，并显示链路。
 
-![被暂停的直属上级在编辑面板里标红，写明 Paused: would create a reporting loop 和完整链路，下方可以直接移除](/assets/manual/foundation/departments-pro/15-paused-superior.png)
+![编辑 Daniel Kim：被暂停的直属上级 Morgan Hayes 标红，写明 Paused: would create a reporting loop 和完整链路 Daniel Kim → Morgan Hayes → Daniel Kim，旁边可以直接移除](/assets/manual/foundation/departments-pro/15-paused-superior.png)
 
 按是否还需要这条关系选择处理方式：
 

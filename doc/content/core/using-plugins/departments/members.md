@@ -7,7 +7,7 @@ description: Integrate the Community edition Departments plugin, place its pages
 
 ### Editions and prerequisites
 
-- **Edition and package**: NocoBase 3 Community edition and above, package `@nocobase/app-plugin-department`. The plugin is not preinstalled; register it in your app and run the migrations, as described in [Manage plugins](../../developing-apps/manage-plugins.md).
+- **Edition and package**: NocoBase 3 Community edition and above, package `@nocobase/app-plugin-department`. The default template `@nocobase/app-template-default` declares it as a dependency and registers it in both the client and server plugin lists, so new apps created from this template have it installed and enabled, with no extra registration needed for normal use; the Professional and Enterprise templates build on the default template and include it too. Only an existing or custom app that is missing the plugin needs to register it and run the migrations, as described in [Manage plugins](../../developing-apps/manage-plugins.md).
 - **Dependencies**: the users, authentication, permissions and concurrency plugins. The default app templates already include them, so no extra changes are needed.
 - **Database**: any database the app template supports. SQL Server must be 2016 or later with a compatibility level of at least 130; otherwise queries with a department scope fail.
 - **Users and system users**: in this article, a "user" is an account that represents a specific person, including requests that person makes with their own personal API key. Identities that do not represent a specific person, such as service accounts and system API keys, are called system users: they cannot join departments, have no memberships and never get records through department scopes.

@@ -9,7 +9,7 @@ The Enterprise department plugin `@nocobase/app-plugin-department-pro` adds two 
 ## Before you begin
 
 - **Edition**: NocoBase 3 Enterprise edition, which requires an Enterprise license.
-- **Enable the plugin**: the Enterprise plugin is added on top of the department plugin; it does not replace it. Enable the department plugin `@nocobase/app-plugin-department` first, then register `@nocobase/app-plugin-department-pro` and run the database migrations, as described in [Manage plugins](../../../core/developing-apps/manage-plugins.md#register-a-missing-plugin).
+- **Enable the plugin**: the Enterprise plugin is added on top of the department plugin; it does not replace it. Applications created from the default or Enterprise template already have the department plugin `@nocobase/app-plugin-department` installed and enabled; an existing or custom application that is missing it must add it first. The Enterprise plugin `@nocobase/app-plugin-department-pro` is not registered automatically: a developer or operator needs to register it and run the database migrations, as described in [Manage plugins](../../../core/developing-apps/manage-plugins.md#register-a-missing-plugin).
 - **Existing data stays as it is**: enabling it does not change existing departments, members or job titles, and you do not need to change configured roles, menus or the department fields of business collections. Right after enabling, nobody has a direct superior yet, so everyone's superiors and visible data are the same as before.
 - **Required permissions**: the department plugin's permissions are reused; no new permission items are added.
   - Viewing the org chart and reporting relationships requires `department.read`.

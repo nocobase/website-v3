@@ -10,7 +10,7 @@ The people in departments come from [Users](../users.md). The Departments plugin
 ## Before you begin
 
 - **Edition**: NocoBase 3 Community edition and above.
-- **Enable the plugin**: the Departments plugin is not preinstalled. A developer or operator needs to register it in the application and run the database migrations; see [Manage plugins](../../../core/developing-apps/manage-plugins.md#register-a-missing-plugin).
+- **Enable the plugin**: new applications created from the default template come with the Departments plugin installed and enabled, and the Professional and Enterprise templates build on the default template, so they include it too. No extra registration is needed for normal use. Only when an existing or custom application is missing the plugin does a developer or operator need to register it and run the database migrations; see [Manage plugins](../../../core/developing-apps/manage-plugins.md#register-a-missing-plugin).
 - **Required permissions**: configured in [Roles & permissions](../roles-and-permissions.md).
   - To open the pages, enable both the **Departments & members** and **Job titles** pages in the role's system settings permissions.
   - Viewing departments, members and job titles requires `department.read`.

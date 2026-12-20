@@ -8,8 +8,8 @@ minimumEdition: enterprise
 
 ### 适用版本与前置条件
 
-- **版本与包**：NocoBase 3 企业版，需要企业版授权，包 `@nocobase/app-plugin-department-pro`。插件不预装，需要在应用中注册后执行迁移，方法见[管理插件](../../developing-apps/manage-plugins.md)。
-- **依赖社区版**：必须先注册并启用社区版 `@nocobase/app-plugin-department`。社区版的页面、数据范围、查询服务、组件和接口见[部门与成员](members.md)，本文只写企业版增加的部分。
+- **版本与包**：NocoBase 3 企业版，需要企业版授权，包 `@nocobase/app-plugin-department-pro`。插件不预装，企业版模板也不会自动注册它，需要在应用的客户端和服务端插件列表中注册后执行迁移，方法见[管理插件](../../developing-apps/manage-plugins.md)。
+- **依赖社区版**：社区版 `@nocobase/app-plugin-department` 必须已注册并启用。企业版模板以默认模板为基础，用它创建的应用已包含社区版；已有应用或自定义应用缺少社区版时，要先接入。社区版的页面、数据范围、查询服务、组件和接口见[部门与成员](members.md)，本文只写企业版增加的部分。
 - **权限不变**：企业版不新增权限资源、动作、数据范围或人员范围类型。组织架构、汇报关系和冲突列表属于 `department.read`；导入、直属上级、重新对账和变更记录（列表与导出）属于 `department.manage`。
 - **用户与系统用户**：与社区版相同，「用户」指代表具体某个人的账号，服务账号、系统 API Key 等称为系统用户，定义见[部门与成员](members.md#适用版本与前置条件)。
 - **界面操作**：管理员的操作步骤见[组织架构与汇报关系用户指南](../../../manual/foundation/departments/org-chart-and-reporting.md)。

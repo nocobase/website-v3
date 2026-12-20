@@ -9,7 +9,7 @@ minimumEdition: enterprise
 ## 开始之前
 
 - **适用版本**：NocoBase 3 企业版，需要企业版授权。
-- **启用插件**：企业版插件是在部门插件之上再加一个插件，不替换它。先启用部门插件 `@nocobase/app-plugin-department`，再注册 `@nocobase/app-plugin-department-pro` 并执行数据库迁移，方法见[管理插件](../../../core/developing-apps/manage-plugins.md#注册确实缺少的插件)。
+- **启用插件**：企业版插件是在部门插件之上再加一个插件，不替换它。用默认模板或企业版模板创建的应用已预装并启用部门插件 `@nocobase/app-plugin-department`；已有应用或自定义应用缺少它时，要先接入。企业版插件 `@nocobase/app-plugin-department-pro` 不会自动注册，需要开发或运维人员注册它并执行数据库迁移，方法见[管理插件](../../../core/developing-apps/manage-plugins.md#注册确实缺少的插件)。
 - **现有数据不受影响**：启用时不会改动已有的部门、成员和职位，已配好的角色、菜单和业务表的所属部门字段都不用改。刚启用时还没有人设过直属上级，所以每个人的上级和能看到的数据都和启用前一样。
 - **所需权限**：沿用部门插件的权限，不新增权限项。
   - 查看组织架构和汇报关系需要 `department.read`。

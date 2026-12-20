@@ -23,7 +23,7 @@ description: コミュニティ版の部門プラグインを組み込みます�
 | データ範囲 | ロールの **My departments** と **My departments and subdepartments** | 部門単位の権限が必要な業務テーブルに `departmentId` フィールドを追加し、ロールで選択します |
 | サーバー側の照会 | 照会、データ範囲の絞り込み、業務部門ソース、拡張ポイントの 4 つのサービス Token | 業務 API や承認などのサーバー側ロジックから呼び出します |
 | 部門による人の選択 | 4 種類の人員範囲：部門メンバー、部門の責任者、ある人の主部門の責任者、ある人の N 階層上の上司 | ユーザープラグインの既存の人員範囲サービスで解決されます |
-| フロントエンドコンポーネント | `DepartmentSelect`、`DepartmentFilterTree`、`DepartmentPeoplePicker`、`DepartmentName`、`useMyDepartments`。埋め込み可能なページ `DepartmentMembersPage`、`DepartmentPositionsPage`。クライアント拡張 Token `departmentClientExtensionsToken` | 業務フォームや一覧で使います |
+| フロントエンドコンポーネント | `DepartmentSelect`、`DepartmentFilterTree`、`DepartmentPeoplePicker`、`DepartmentName`、`useMyDepartments`。埋め込み可能なページ `DepartmentMembersPage`、`DepartmentJobTitlesPage`。クライアント拡張 Token `departmentClientExtensionsToken` | 業務フォームや一覧で使います |
 | CLI | 管理 API から派生した `department …` コマンド。例：`department users sync-primary` | 運用時の確認やスクリプト |
 | 開発ガイド | パッケージ同梱の Skill `nocobase-app-plugin-department` | 開発エージェントが組み込み時に読みます |
 
@@ -35,7 +35,7 @@ description: コミュニティ版の部門プラグインを組み込みます�
 | --- | --- | --- |
 | Departments（設定グループ） | `department` | `/settings/department` |
 | Departments & members | `members`、メニュー用コピー `menuMembers` | `/settings/department/members` |
-| Job titles | `positions`、メニュー用コピー `menuPositions` | `/settings/department/positions` |
+| Job titles | `jobTitles`、メニュー用コピー `menuJobTitles` | `/settings/department/job-titles` |
 
 権限：
 
@@ -45,7 +45,7 @@ description: コミュニティ版の部門プラグインを組み込みます�
 
 | API | 返すもの | 返さないもの |
 | --- | --- | --- |
-| `GET /api/departments/me` | 現在のユーザー本人の有効な所属：`id`、`name`、`path`、`isPrimary`、`isLeader`、`positionName`（主部門が先頭）。システムユーザーには空配列を返し、`userId` パラメーターは受け付けません | 他人の所属、メンバー一覧、責任者 |
+| `GET /api/departments/me` | 現在のユーザー本人の有効な所属：`id`、`name`、`path`、`isPrimary`、`isLeader`、`jobTitleName`（主部門が先頭）。システムユーザーには空配列を返し、`userId` パラメーターは受け付けません | 他人の所属、メンバー一覧、責任者 |
 | `GET /api/departments/options` | 業務部門ソースから算出した選択可能な部門とその祖先：`id`、`name`、`parentId`、`path`、`selectable` | メンバー、責任者 |
 | `GET /api/departments/names` | id から名前とパスを取得し、`deleted` フラグを付けます。1 回あたり最大 200 件の id | メンバー、責任者 |
 
@@ -75,7 +75,7 @@ export default [
   // ...
   department({
     routes: {
-      settings: { pages: ['positions'] },
+      settings: { pages: ['jobTitles'] },
       menu: { path: '/hr', pages: ['members'] },
     },
   }),
@@ -328,7 +328,7 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 | --- | --- | --- |
 | `membersOf(departmentIds, { includeDescendants?, connection? })` | `DepartmentPerson[]` | 部門メンバー。各人 1 回ずつ |
 | `leadersOf(departmentIds, { connection? })` | `Record<departmentId, DepartmentPerson[]>` | 各部門のすべての責任者。その部門のみが対象 |
-| `departmentsOf(userIds, { connection? })` | `Record<userId, UserDepartment[]>` | 各人の所属部門。主部門が先頭で、`isLeader`、`position`、`ancestorIds` を含みます |
+| `departmentsOf(userIds, { connection? })` | `Record<userId, UserDepartment[]>` | 各人の所属部門。主部門が先頭で、`isLeader`、`jobTitle`、`ancestorIds` を含みます |
 | `superiorsOf(userIds, { levels, type?, fromAssignmentId?, connection? })` | `Record<userId, { levels: DepartmentPerson[][]; fallback }>` | 各人の 1 階層目から N 階層目までの上司。各階層に複数人いることがあります |
 | `departmentsById(ids, { connection? })` | id ごとの部門。フィールドは同梱 Skill を参照 | id から部門を取得 |
 
@@ -376,17 +376,17 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 
 ![契約フォームの既定の業務用人選択ダイアログ（`data='business'`）「Choose reviewers」。左側には人数のない Everyone と部門ツリーがあり、Unassigned はありません。右上に Select all 20 があり、Alex Chen と Daniel Kim にチェックが入っています](/assets/manual/foundation/departments/20-business-people-picker.png)
 
-**埋め込みページ**：`DepartmentMembersPage` と `DepartmentPositionsPage` はパラメーターを取りません。コンポーネント内部で `department.read` / `manage` をチェックし、権限がない場合は権限なしの状態を表示します。
+**埋め込みページ**：`DepartmentMembersPage` と `DepartmentJobTitlesPage` はパラメーターを取りません。コンポーネント内部で `department.read` / `manage` をチェックし、権限がない場合は権限なしの状態を表示します。
 
 ```tsx
-import { DepartmentMembersPage, DepartmentPositionsPage } from '@nocobase/app-plugin-department/client';
+import { DepartmentMembersPage, DepartmentJobTitlesPage } from '@nocobase/app-plugin-department/client';
 
 export function HrMembersTab() {
   return <DepartmentMembersPage />;
 }
 
-export function HrPositionsTab() {
-  return <DepartmentPositionsPage />;
+export function HrJobTitlesTab() {
+  return <DepartmentJobTitlesPage />;
 }
 ```
 
@@ -429,7 +429,7 @@ x-api-key: <制限付き API Key>
   ],
   "members": [
     { "row": 3, "username": "member0318", "path": "R&D Center/Data Platform", "kind": "secondary", "head": "yes" },
-    { "row": 4, "username": "member1207", "name": "Member 1207", "path": "R&D Center/Data Platform/Data Governance", "position": "Backend Engineer", "kind": "primary", "startedOn": "2026-12-01" }
+    { "row": 4, "username": "member1207", "name": "Member 1207", "path": "R&D Center/Data Platform/Data Governance", "jobTitle": "Backend Engineer", "kind": "primary", "startedOn": "2026-12-01" }
   ]
 }
 ```
@@ -450,8 +450,8 @@ x-api-key: <制限付き API Key>
     "issueCountBySheet": { "departments": 0, "members": 0 },
     "skippedCount": 0,
     "summary": {
-      "newDepartments": 2, "newPositions": [], "joins": 2,
-      "primaryChanges": 1, "leaderChanges": 0, "positionChanges": 0, "startChanges": 0, "unchanged": 0
+      "newDepartments": 2, "newJobTitles": [], "joins": 2,
+      "primaryChanges": 1, "leaderChanges": 0, "jobTitleChanges": 0, "startChanges": 0, "unchanged": 0
     }
   }
 }
@@ -470,7 +470,7 @@ x-api-key: <制限付き API Key>
 
 インポートは、通常の保存時の `REPORTING_CYCLE` エラー（`metadata.chain`）を返しません。これはメンバーの編集や部門情報など保存 API のエラーです。[API とエラー処理](#api-とエラー処理)を参照してください。
 
-`issues` の各項目は `{ sheet, row, column, value, code, params }` で、`code` には `REQUIRED`、`USER_NOT_FOUND`、`USER_NOT_ELIGIBLE`、`PATH_INVALID`、`PATH_DUPLICATED`、`PARENT_NOT_FOUND`、`DEPARTMENT_NOT_FOUND`、`DUPLICATE_ROW`、`KIND_INVALID`、`MULTIPLE_PRIMARY`、`POSITION_NAME_INVALID`、`POSITION_DISABLED`、`HEAD_INVALID`、`DATE_INVALID`、`PARENT_ROW_INVALID`、`REPORTING_CYCLE` があります。画面のエラー表はこれらのフィールドと 1 対 1 で対応します。
+`issues` の各項目は `{ sheet, row, column, value, code, params }` で、`code` には `REQUIRED`、`USER_NOT_FOUND`、`USER_NOT_ELIGIBLE`、`PATH_INVALID`、`PATH_DUPLICATED`、`PARENT_NOT_FOUND`、`DEPARTMENT_NOT_FOUND`、`DUPLICATE_ROW`、`KIND_INVALID`、`MULTIPLE_PRIMARY`、`JOB_TITLE_NAME_INVALID`、`JOB_TITLE_DISABLED`、`HEAD_INVALID`、`DATE_INVALID`、`PARENT_ROW_INVALID`、`REPORTING_CYCLE` があります。画面のエラー表はこれらのフィールドと 1 対 1 で対応します。
 
 ![インポートパネルのエラー表。Sheet、Row、Column、Content、Problem の各列が、検証 API が返す issues のフィールドに対応しています](/assets/manual/foundation/departments-pro/03-import-errors.png)
 
@@ -483,8 +483,8 @@ x-api-key: <制限付き API Key>
 | テーブル | 要点 |
 | --- | --- |
 | `departments` | 部門ツリー。`parentId` が空なら最上位の部門です。削除はマークのみ（`deletedAt`）で、既存レコードの移動先 `recordsDisposition`（`transfer` / `archive`）と受け入れ部門 `recordsTransferredToId` を記録します |
-| `departmentPositions` | 全体共通の役職ライブラリ。名前は一意で、`enabled` は有効を表します |
-| `departmentAssignments` | 所属：`userId`、`departmentId`、`positionId`、`isPrimary`、`isLeader`、`startedAt`、`endedAt`。`endedAt` が空なら有効で、部門を離れたときは終了済みとして残ります |
+| `departmentJobTitles` | 全体共通の役職ライブラリ。名前は一意で、`enabled` は有効を表します |
+| `departmentAssignments` | 所属：`userId`、`departmentId`、`jobTitleId`、`isPrimary`、`isLeader`、`startedAt`、`endedAt`。`endedAt` が空なら有効で、部門を離れたときは終了済みとして残ります |
 
 ルール：
 
@@ -540,7 +540,7 @@ pnpm nocobase department users sync-primary
 - **部門シート**：最上位の部門から段階ごとに有効な部門と照合します。既存のパスはそのまま再利用し、存在しない末尾の段階を新規作成します。上位部門が存在せず部門シートにもない場合は `PARENT_NOT_FOUND` を報告します。
 - **メンバー行**：部門はすでに存在するか、部門シートで新規作成されている必要があります。メンバー行から暗黙的に部門が作られることはありません。
 - **新規作成と追加のみ**：部門の名前変更、移動、削除は行わず、所属を終了することもありません。同じ人が同じ部門にすでに所属している場合、役職と開始日は記入されたときだけ更新されます。責任者は `yes` で設定、`no` で解除、省略で変更なしです。主部門はファイルで指定した部門に変わり、元の主部門は兼務になります。
-- **役職**：存在しない役職は自動で作成・有効化され、注意事項として示されます。無効化された役職は `POSITION_DISABLED` を報告します。
+- **役職**：存在しない役職は自動で作成・有効化され、注意事項として示されます。無効化された役職は `JOB_TITLE_DISABLED` を報告します。
 - **全体の判定**：すべての行が通ったら、変更を下書きに適用してインポート前と比較します。今回新たに生じた問題（循環レポート、主部門のルール）だけがインポートを止め、データにもともとある問題では止まりません。
 - **書き込み**：単一のトランザクションで一括して書き込み、どこかのステップで失敗すると全体をロールバックします。主部門フィールドも同時に更新され、権限の更新はコミット後に発行されます。
 
@@ -556,7 +556,7 @@ pnpm nocobase department users sync-primary
 | GET | `/api/departments/users/{userId}` | `departmentGetMember` | R | ある人の有効な所属 |
 | GET | `/api/departments/people` | `departmentListPeople` | R | 部門管理ページでの人選択の候補。無効化された人を含む |
 | GET | `/api/departments/{departmentId}` | `departmentGetDepartment` | R | 部門情報 |
-| GET | `/api/departments/positions` | `departmentListPositions` | R | 役職一覧 |
+| GET | `/api/departments/job-titles` | `departmentListJobTitles` | R | 役職一覧 |
 | GET | `/api/departments/me` | `departmentGetMyDepartments` | サインイン | 現在のユーザーの部門 |
 | GET | `/api/departments/options` | `departmentListDepartmentOptions` | サインイン | 業務部門ソースでの選択可能な部門 |
 | GET | `/api/departments/names` | `departmentListDepartmentNames` | サインイン | id から名前とパスを取得 |
@@ -566,9 +566,9 @@ pnpm nocobase department users sync-primary
 | POST | `/api/departments/{departmentId}/remove` | `departmentRemoveDepartment` | M | 部門を削除 |
 | POST | `/api/departments/{departmentId}/addMembers` | `departmentAddMembers` | M | メンバーを一括追加 |
 | POST | `/api/departments/users/{userId}/replaceAssignments` | `departmentReplaceAssignments` | M | ある人の所属を丸ごと置き換え |
-| POST | `/api/departments/positions` | `departmentCreatePosition` | M | 役職を追加 |
-| PATCH | `/api/departments/positions/{positionId}` | `departmentUpdatePosition` | M | 名前変更、有効化・無効化 |
-| DELETE | `/api/departments/positions/{positionId}` | `departmentDeletePosition` | M | 使われたことのない役職を削除 |
+| POST | `/api/departments/job-titles` | `departmentCreateJobTitle` | M | 役職を追加 |
+| PATCH | `/api/departments/job-titles/{jobTitleId}` | `departmentUpdateJobTitle` | M | 名前変更、有効化・無効化 |
+| DELETE | `/api/departments/job-titles/{jobTitleId}` | `departmentDeleteJobTitle` | M | 使われたことのない役職を削除 |
 | POST | `/api/departments/users/syncPrimaryDepartments` | `departmentSyncPrimaryDepartments` | M | 主部門の所属から全ユーザーを再計算 |
 
 共通の取り決め：
@@ -588,8 +588,8 @@ GET /api/departments/me
 ```json
 {
   "data": [
-    { "id": "d_platform", "name": "Platform Engineering", "path": "R&D Center/Platform Engineering", "isPrimary": true, "isLeader": false, "positionName": "Backend Engineer" },
-    { "id": "d_qa", "name": "Quality Assurance", "path": "R&D Center/Quality Assurance", "isPrimary": false, "isLeader": false, "positionName": "QA Engineer" }
+    { "id": "d_platform", "name": "Platform Engineering", "path": "R&D Center/Platform Engineering", "isPrimary": true, "isLeader": false, "jobTitleName": "Backend Engineer" },
+    { "id": "d_qa", "name": "Quality Assurance", "path": "R&D Center/Quality Assurance", "isPrimary": false, "isLeader": false, "jobTitleName": "QA Engineer" }
   ]
 }
 ```
@@ -605,8 +605,8 @@ GET /api/departments/users/u_1024
   "data": {
     "user": { "id": "u_1024", "name": "Member 1024", "username": "member1024", "disabled": false },
     "assignments": [
-      { "departmentId": "d_platform", "positionId": "p_backend", "isPrimary": true, "isLeader": false },
-      { "departmentId": "d_qa", "positionId": "p_tester", "isPrimary": false, "isLeader": false }
+      { "departmentId": "d_platform", "jobTitleId": "jt_backend", "isPrimary": true, "isLeader": false },
+      { "departmentId": "d_qa", "jobTitleId": "jt_tester", "isPrimary": false, "isLeader": false }
     ],
     "extensions": {}
   }
@@ -641,13 +641,13 @@ Content-Type: application/json
 | 403 | `AUTHORIZATION_DENIED` | `department.read` / `manage` がない。`error.status` は `PERMISSION_DENIED` | ロールに該当する権限を付与する |
 | 404 | `NOT_FOUND` | URL 内の部門、役職、人が存在しないか削除済み | データを更新する |
 | 400 | `REFERENCED_RESOURCE_NOT_FOUND` | リクエストボディが参照する部門、役職、人が存在しない | id を確認する |
-| 409 | `DEPARTMENT_NAME_TAKEN` / `POSITION_NAME_TAKEN` | 同じ上位部門の下で部門名が重複 / 役職名が重複 | 名前を変える |
+| 409 | `DEPARTMENT_NAME_TAKEN` / `JOB_TITLE_NAME_TAKEN` | 同じ上位部門の下で部門名が重複 / 役職名が重複 | 名前を変える |
 | 400 | `DEPARTMENT_NAME_INVALID` | 部門名に `/` が含まれる | `/` を取り除く |
 | 400 | `DEPARTMENT_HAS_CHILDREN` | 配下のある部門を削除しようとした | 先に配下を移動または削除する |
 | 400 | `DEPARTMENT_PARENT_INVALID` | 上位部門に自部門または配下を指定した | 別の上位部門を選ぶ |
 | 400 | `ASSIGNMENT_DUPLICATED` | 同じ人が同じ部門に 2 つの所属を持つ | 重複を取り除く |
 | 400 | `PRIMARY_DEPARTMENT_REQUIRED` | 所属があるのに主部門がちょうど 1 つではない | 主部門を 1 つ指定する |
-| 400 | `POSITION_DISABLED` / `POSITION_IN_USE` | 新しい所属に無効化された役職を選んだ / 使われたことのある役職を削除しようとした | 別の役職を選ぶ / 無効化に切り替える |
+| 400 | `JOB_TITLE_DISABLED` / `JOB_TITLE_IN_USE` | 新しい所属に無効化された役職を選んだ / 使われたことのある役職を削除しようとした | 別の役職を選ぶ / 無効化に切り替える |
 | 400 | `USER_NOT_ELIGIBLE` | システムユーザーまたは削除済みのアカウント | ユーザーだけを選ぶ |
 | 400 | `MEMBER_DISPOSITION_REQUIRED` | 部門削除時に移動先のないメンバーがいる。`metadata.count` は人数 | 既定の移動先を設定するか、グループを補う |
 | 400 | `REPORTING_CYCLE` | 書き込みによって循環レポートが生じる。`code` は `FAILED_PRECONDITION`、`metadata.chain` は循環の経路 | 経路に沿って調整する |

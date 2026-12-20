@@ -23,7 +23,7 @@ For what administrators and users do in the interface, see the [Departments and 
 | Data scopes | **My departments** and **My departments and subdepartments** in roles | Add a `departmentId` field to business collections that need department-based permissions, then choose the scope in a role |
 | Server-side queries | Four service tokens: query, data scope filter, business department sources and extension points | Call them in business APIs or server-side logic such as approvals |
 | Picking people by department | Four people scopes: department members, department heads, the head of someone's primary department, and someone's Nth-level superiors | Resolved through the users plugin's existing people scope service |
-| Frontend components | `DepartmentSelect`, `DepartmentFilterTree`, `DepartmentPeoplePicker`, `DepartmentName`, `useMyDepartments`; embeddable pages `DepartmentMembersPage` and `DepartmentPositionsPage`; client extension token `departmentClientExtensionsToken` | Use them in business forms and lists |
+| Frontend components | `DepartmentSelect`, `DepartmentFilterTree`, `DepartmentPeoplePicker`, `DepartmentName`, `useMyDepartments`; embeddable pages `DepartmentMembersPage` and `DepartmentJobTitlesPage`; client extension token `departmentClientExtensionsToken` | Use them in business forms and lists |
 | CLI | `department …` commands derived from the management APIs, such as `department users sync-primary` | Operational checks and scripts |
 | Development guide | The bundled Skill `nocobase-app-plugin-department` | Read by the development Agent during integration |
 
@@ -35,7 +35,7 @@ Your app only has four things to do: add `departmentId` to business collections 
 | --- | --- | --- |
 | Departments (settings group) | `department` | `/settings/department` |
 | Departments & members | `members`, menu copy `menuMembers` | `/settings/department/members` |
-| Job titles | `positions`, menu copy `menuPositions` | `/settings/department/positions` |
+| Job titles | `jobTitles`, menu copy `menuJobTitles` | `/settings/department/job-titles` |
 
 Permissions:
 
@@ -45,7 +45,7 @@ Permissions:
 
 | API | Returns | Does not return |
 | --- | --- | --- |
-| `GET /api/departments/me` | The current user's own active memberships: `id`, `name`, `path`, `isPrimary`, `isLeader`, `positionName`, primary department first; an empty array for system users; no `userId` parameter accepted | Other people's memberships, member lists, heads |
+| `GET /api/departments/me` | The current user's own active memberships: `id`, `name`, `path`, `isPrimary`, `isLeader`, `jobTitleName`, primary department first; an empty array for system users; no `userId` parameter accepted | Other people's memberships, member lists, heads |
 | `GET /api/departments/options` | The selectable departments computed from a business department source, plus their ancestors: `id`, `name`, `parentId`, `path`, `selectable` | Members, heads |
 | `GET /api/departments/names` | Names and paths by id, with a `deleted` flag, up to 200 ids per call | Members, heads |
 
@@ -75,7 +75,7 @@ export default [
   // ...
   department({
     routes: {
-      settings: { pages: ['positions'] },
+      settings: { pages: ['jobTitles'] },
       menu: { path: '/hr', pages: ['members'] },
     },
   }),
@@ -328,7 +328,7 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 | --- | --- | --- |
 | `membersOf(departmentIds, { includeDescendants?, connection? })` | `DepartmentPerson[]` | Department members, each person once |
 | `leadersOf(departmentIds, { connection? })` | `Record<departmentId, DepartmentPerson[]>` | All heads of each department, that department only |
-| `departmentsOf(userIds, { connection? })` | `Record<userId, UserDepartment[]>` | Each person's departments, primary first, with `isLeader`, `position` and `ancestorIds` |
+| `departmentsOf(userIds, { connection? })` | `Record<userId, UserDepartment[]>` | Each person's departments, primary first, with `isLeader`, `jobTitle` and `ancestorIds` |
 | `superiorsOf(userIds, { levels, type?, fromAssignmentId?, connection? })` | `Record<userId, { levels: DepartmentPerson[][]; fallback }>` | Each person's superiors from level 1 to level N; a level can have several people |
 | `departmentsById(ids, { connection? })` | Departments by id; see the bundled Skill for the fields | Get departments by id |
 
@@ -376,17 +376,17 @@ Put department and member management right in the HR workspace so people don't h
 
 ![The default business people picker (`data='business'`) in the contract form, "Choose reviewers": on the left, Everyone without counts and the department tree, with no Unassigned; at the top right, Select all 20; Alex Chen and Daniel Kim are checked](/assets/manual/foundation/departments/20-business-people-picker.png)
 
-**Embedded pages**: `DepartmentMembersPage` and `DepartmentPositionsPage` take no props. They check `department.read` / `manage` internally and show a no-access state when the user lacks permission.
+**Embedded pages**: `DepartmentMembersPage` and `DepartmentJobTitlesPage` take no props. They check `department.read` / `manage` internally and show a no-access state when the user lacks permission.
 
 ```tsx
-import { DepartmentMembersPage, DepartmentPositionsPage } from '@nocobase/app-plugin-department/client';
+import { DepartmentMembersPage, DepartmentJobTitlesPage } from '@nocobase/app-plugin-department/client';
 
 export function HrMembersTab() {
   return <DepartmentMembersPage />;
 }
 
-export function HrPositionsTab() {
-  return <DepartmentPositionsPage />;
+export function HrJobTitlesTab() {
+  return <DepartmentJobTitlesPage />;
 }
 ```
 
@@ -429,7 +429,7 @@ x-api-key: <restricted API key>
   ],
   "members": [
     { "row": 3, "username": "member0318", "path": "R&D Center/Data Platform", "kind": "secondary", "head": "yes" },
-    { "row": 4, "username": "member1207", "name": "Member 1207", "path": "R&D Center/Data Platform/Data Governance", "position": "Backend Engineer", "kind": "primary", "startedOn": "2026-12-01" }
+    { "row": 4, "username": "member1207", "name": "Member 1207", "path": "R&D Center/Data Platform/Data Governance", "jobTitle": "Backend Engineer", "kind": "primary", "startedOn": "2026-12-01" }
   ]
 }
 ```
@@ -450,8 +450,8 @@ The validate API writes nothing and returns:
     "issueCountBySheet": { "departments": 0, "members": 0 },
     "skippedCount": 0,
     "summary": {
-      "newDepartments": 2, "newPositions": [], "joins": 2,
-      "primaryChanges": 1, "leaderChanges": 0, "positionChanges": 0, "startChanges": 0, "unchanged": 0
+      "newDepartments": 2, "newJobTitles": [], "joins": 2,
+      "primaryChanges": 1, "leaderChanges": 0, "jobTitleChanges": 0, "startChanges": 0, "unchanged": 0
     }
   }
 }
@@ -470,7 +470,7 @@ Where to read import problems depends on the stage:
 
 The import never returns the `REPORTING_CYCLE` error of ordinary saves (`metadata.chain`); that error belongs to save APIs such as editing a member or a department's information; see [API and error handling](#api-and-error-handling).
 
-Each item in `issues` is `{ sheet, row, column, value, code, params }`, and `code` includes `REQUIRED`, `USER_NOT_FOUND`, `USER_NOT_ELIGIBLE`, `PATH_INVALID`, `PATH_DUPLICATED`, `PARENT_NOT_FOUND`, `DEPARTMENT_NOT_FOUND`, `DUPLICATE_ROW`, `KIND_INVALID`, `MULTIPLE_PRIMARY`, `POSITION_NAME_INVALID`, `POSITION_DISABLED`, `HEAD_INVALID`, `DATE_INVALID`, `PARENT_ROW_INVALID` and `REPORTING_CYCLE`. The error table in the interface maps one-to-one to these fields:
+Each item in `issues` is `{ sheet, row, column, value, code, params }`, and `code` includes `REQUIRED`, `USER_NOT_FOUND`, `USER_NOT_ELIGIBLE`, `PATH_INVALID`, `PATH_DUPLICATED`, `PARENT_NOT_FOUND`, `DEPARTMENT_NOT_FOUND`, `DUPLICATE_ROW`, `KIND_INVALID`, `MULTIPLE_PRIMARY`, `JOB_TITLE_NAME_INVALID`, `JOB_TITLE_DISABLED`, `HEAD_INVALID`, `DATE_INVALID`, `PARENT_ROW_INVALID` and `REPORTING_CYCLE`. The error table in the interface maps one-to-one to these fields:
 
 ![The error table in the import panel: the Sheet, Row, Column, Content and Problem columns correspond to the issues fields returned by the validate API](/assets/manual/foundation/departments-pro/03-import-errors.png)
 
@@ -483,8 +483,8 @@ Each item in `issues` is `{ sheet, row, column, value, code, params }`, and `cod
 | Table | Key points |
 | --- | --- |
 | `departments` | The department tree. An empty `parentId` means a top-level department. Deletion only marks the row (`deletedAt`) and records where existing records went, `recordsDisposition` (`transfer` / `archive`), and the receiving department `recordsTransferredToId` |
-| `departmentPositions` | The global job title library; names are unique, and `enabled` means enabled |
-| `departmentAssignments` | Memberships: `userId`, `departmentId`, `positionId`, `isPrimary`, `isLeader`, `startedAt`, `endedAt`. An empty `endedAt` means active; when someone leaves a department, the membership is kept as ended |
+| `departmentJobTitles` | The global job title library; names are unique, and `enabled` means enabled |
+| `departmentAssignments` | Memberships: `userId`, `departmentId`, `jobTitleId`, `isPrimary`, `isLeader`, `startedAt`, `endedAt`. An empty `endedAt` means active; when someone leaves a department, the membership is kept as ended |
 
 Rules:
 
@@ -540,7 +540,7 @@ Any write that changes department superiors (setting a head, changing a primary 
 - **Departments sheet**: paths are matched segment by segment against active departments from the top level down; existing paths are reused as they are, and a missing last segment is created. A parent that neither exists nor appears in the departments sheet reports `PARENT_NOT_FOUND`.
 - **Member rows**: the department must already exist or be created by the departments sheet; member rows never create departments implicitly.
 - **Only creates and adds**: it never renames, moves or deletes departments and never ends a membership. When the person already has a membership in the same department, the job title and start date are updated only when filled in; head `yes` sets, `no` clears, and omitted leaves it unchanged; the primary department moves to the department given in the file, and the former primary becomes a concurrent post.
-- **Job titles**: missing ones are created and enabled automatically and listed as warnings; disabled ones report `POSITION_DISABLED`.
+- **Job titles**: missing ones are created and enabled automatically and listed as warnings; disabled ones report `JOB_TITLE_DISABLED`.
 - **Overall check**: once every row passes, the changes are applied to a draft and compared with the data before the import; only problems introduced by this import (reporting loops, primary department rules) block it, and problems already in the data do not.
 - **Writing**: a single transaction writes in batches, and any failed step rolls back the whole import. The primary department field is updated with it, and the permission refresh is published after the commit.
 
@@ -556,7 +556,7 @@ The Community edition APIs are all under `/api/departments`. `R` = `department.r
 | GET | `/api/departments/users/{userId}` | `departmentGetMember` | R | A person's active memberships |
 | GET | `/api/departments/people` | `departmentListPeople` | R | People candidates for the department management page, including disabled people |
 | GET | `/api/departments/{departmentId}` | `departmentGetDepartment` | R | Department information |
-| GET | `/api/departments/positions` | `departmentListPositions` | R | Job title list |
+| GET | `/api/departments/job-titles` | `departmentListJobTitles` | R | Job title list |
 | GET | `/api/departments/me` | `departmentGetMyDepartments` | Sign-in | The current user's departments |
 | GET | `/api/departments/options` | `departmentListDepartmentOptions` | Sign-in | Selectable departments under a business department source |
 | GET | `/api/departments/names` | `departmentListDepartmentNames` | Sign-in | Names and paths by id |
@@ -566,9 +566,9 @@ The Community edition APIs are all under `/api/departments`. `R` = `department.r
 | POST | `/api/departments/{departmentId}/remove` | `departmentRemoveDepartment` | M | Delete a department |
 | POST | `/api/departments/{departmentId}/addMembers` | `departmentAddMembers` | M | Add members in bulk |
 | POST | `/api/departments/users/{userId}/replaceAssignments` | `departmentReplaceAssignments` | M | Replace all of a person's memberships |
-| POST | `/api/departments/positions` | `departmentCreatePosition` | M | Add a job title |
-| PATCH | `/api/departments/positions/{positionId}` | `departmentUpdatePosition` | M | Rename, enable or disable |
-| DELETE | `/api/departments/positions/{positionId}` | `departmentDeletePosition` | M | Delete an unused job title |
+| POST | `/api/departments/job-titles` | `departmentCreateJobTitle` | M | Add a job title |
+| PATCH | `/api/departments/job-titles/{jobTitleId}` | `departmentUpdateJobTitle` | M | Rename, enable or disable |
+| DELETE | `/api/departments/job-titles/{jobTitleId}` | `departmentDeleteJobTitle` | M | Delete an unused job title |
 | POST | `/api/departments/users/syncPrimaryDepartments` | `departmentSyncPrimaryDepartments` | M | Recompute every user from primary memberships |
 
 General conventions:
@@ -588,8 +588,8 @@ GET /api/departments/me
 ```json
 {
   "data": [
-    { "id": "d_platform", "name": "Platform Engineering", "path": "R&D Center/Platform Engineering", "isPrimary": true, "isLeader": false, "positionName": "Backend Engineer" },
-    { "id": "d_qa", "name": "Quality Assurance", "path": "R&D Center/Quality Assurance", "isPrimary": false, "isLeader": false, "positionName": "QA Engineer" }
+    { "id": "d_platform", "name": "Platform Engineering", "path": "R&D Center/Platform Engineering", "isPrimary": true, "isLeader": false, "jobTitleName": "Backend Engineer" },
+    { "id": "d_qa", "name": "Quality Assurance", "path": "R&D Center/Quality Assurance", "isPrimary": false, "isLeader": false, "jobTitleName": "QA Engineer" }
   ]
 }
 ```
@@ -605,8 +605,8 @@ GET /api/departments/users/u_1024
   "data": {
     "user": { "id": "u_1024", "name": "Member 1024", "username": "member1024", "disabled": false },
     "assignments": [
-      { "departmentId": "d_platform", "positionId": "p_backend", "isPrimary": true, "isLeader": false },
-      { "departmentId": "d_qa", "positionId": "p_tester", "isPrimary": false, "isLeader": false }
+      { "departmentId": "d_platform", "jobTitleId": "jt_backend", "isPrimary": true, "isLeader": false },
+      { "departmentId": "d_qa", "jobTitleId": "jt_tester", "isPrimary": false, "isLeader": false }
     ],
     "extensions": {}
   }
@@ -641,13 +641,13 @@ Common errors:
 | 403 | `AUTHORIZATION_DENIED` | Missing `department.read` / `manage`; `error.status` is `PERMISSION_DENIED` | Grant the permission to the role |
 | 404 | `NOT_FOUND` | The department, job title or person in the URL does not exist or was deleted | Refresh the data |
 | 400 | `REFERENCED_RESOURCE_NOT_FOUND` | A department, job title or person referenced in the body does not exist | Check the ids |
-| 409 | `DEPARTMENT_NAME_TAKEN` / `POSITION_NAME_TAKEN` | Duplicate department name under the same parent / duplicate job title name | Use another name |
+| 409 | `DEPARTMENT_NAME_TAKEN` / `JOB_TITLE_NAME_TAKEN` | Duplicate department name under the same parent / duplicate job title name | Use another name |
 | 400 | `DEPARTMENT_NAME_INVALID` | The department name contains `/` | Remove the `/` |
 | 400 | `DEPARTMENT_HAS_CHILDREN` | Deleting a department that has subdepartments | Move or delete the subdepartments first |
 | 400 | `DEPARTMENT_PARENT_INVALID` | The parent is set to the department itself or one of its subdepartments | Choose another parent |
 | 400 | `ASSIGNMENT_DUPLICATED` | Two memberships for the same person in the same department | Remove the duplicate |
 | 400 | `PRIMARY_DEPARTMENT_REQUIRED` | The person has memberships but not exactly one primary department | Choose one primary department |
-| 400 | `POSITION_DISABLED` / `POSITION_IN_USE` | A new membership uses a disabled job title / deleting a job title that has been used | Choose another job title / disable it instead |
+| 400 | `JOB_TITLE_DISABLED` / `JOB_TITLE_IN_USE` | A new membership uses a disabled job title / deleting a job title that has been used | Choose another job title / disable it instead |
 | 400 | `USER_NOT_ELIGIBLE` | A system user or a deleted account | Choose users only |
 | 400 | `MEMBER_DISPOSITION_REQUIRED` | Some members have no destination when deleting a department; `metadata.count` is the number of people | Set a default destination or complete the groups |
 | 400 | `REPORTING_CYCLE` | The write would create a reporting loop; `code` is `FAILED_PRECONDITION` and `metadata.chain` is the cycle chain | Adjust along the chain |

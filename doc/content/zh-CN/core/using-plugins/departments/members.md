@@ -23,7 +23,7 @@ description: 接入社区版部门插件：放置部门页面，给业务表加 
 | 数据范围 | 角色中的「本部门」「本部门及以下」 | 给需要按部门授权的业务表加 `departmentId` 字段，在角色中选择 |
 | 服务端查询 | 查询、数据范围筛选、业务部门来源、扩展点四个服务 Token | 在业务接口或审批等服务端逻辑中调用 |
 | 按部门选人 | 四类人员范围：部门成员、部门负责人、某人的主部门负责人、某人的第 N 级上级 | 经用户插件现有的人员范围服务解析 |
-| 前端组件 | `DepartmentSelect`、`DepartmentFilterTree`、`DepartmentPeoplePicker`、`DepartmentName`、`useMyDepartments`；可嵌入页面 `DepartmentMembersPage`、`DepartmentPositionsPage`；客户端扩展 Token `departmentClientExtensionsToken` | 在业务表单和列表中使用 |
+| 前端组件 | `DepartmentSelect`、`DepartmentFilterTree`、`DepartmentPeoplePicker`、`DepartmentName`、`useMyDepartments`；可嵌入页面 `DepartmentMembersPage`、`DepartmentJobTitlesPage`；客户端扩展 Token `departmentClientExtensionsToken` | 在业务表单和列表中使用 |
 | 命令行 | 由管理接口派生的 `department …` 命令，例如 `department users sync-primary` | 运维核对与脚本 |
 | 开发指引 | 随包 Skill `nocobase-app-plugin-department` | 开发 Agent 接入时读取 |
 
@@ -35,7 +35,7 @@ description: 接入社区版部门插件：放置部门页面，给业务表加 
 | --- | --- | --- |
 | 部门管理（设置分组） | `department` | `/settings/department` |
 | 部门与成员 | `members`，菜单副本 `menuMembers` | `/settings/department/members` |
-| 职位管理 | `positions`，菜单副本 `menuPositions` | `/settings/department/positions` |
+| 职位管理 | `jobTitles`，菜单副本 `menuJobTitles` | `/settings/department/job-titles` |
 
 权限：
 
@@ -45,7 +45,7 @@ description: 接入社区版部门插件：放置部门页面，给业务表加 
 
 | 接口 | 返回 | 不返回 |
 | --- | --- | --- |
-| `GET /api/departments/me` | 当前用户本人的进行中任职：`id`、`name`、`path`、`isPrimary`、`isLeader`、`positionName`，主部门在前；系统用户返回空数组；不接受 `userId` 参数 | 他人的任职、成员名单、负责人 |
+| `GET /api/departments/me` | 当前用户本人的进行中任职：`id`、`name`、`path`、`isPrimary`、`isLeader`、`jobTitleName`，主部门在前；系统用户返回空数组；不接受 `userId` 参数 | 他人的任职、成员名单、负责人 |
 | `GET /api/departments/options` | 按业务部门来源计算的可选部门及其祖先：`id`、`name`、`parentId`、`path`、`selectable` | 成员、负责人 |
 | `GET /api/departments/names` | 按 id 取名称与路径，带 `deleted` 标记，每次最多 200 个 id | 成员、负责人 |
 
@@ -75,7 +75,7 @@ export default [
   // ...
   department({
     routes: {
-      settings: { pages: ['positions'] },
+      settings: { pages: ['jobTitles'] },
       menu: { path: '/hr', pages: ['members'] },
     },
   }),
@@ -328,7 +328,7 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 | --- | --- | --- |
 | `membersOf(departmentIds, { includeDescendants?, connection? })` | `DepartmentPerson[]` | 部门成员，每人一次 |
 | `leadersOf(departmentIds, { connection? })` | `Record<departmentId, DepartmentPerson[]>` | 各部门的全部负责人，只看本部门 |
-| `departmentsOf(userIds, { connection? })` | `Record<userId, UserDepartment[]>` | 每人所在部门，主部门在前，带 `isLeader`、`position`、`ancestorIds` |
+| `departmentsOf(userIds, { connection? })` | `Record<userId, UserDepartment[]>` | 每人所在部门，主部门在前，带 `isLeader`、`jobTitle`、`ancestorIds` |
 | `superiorsOf(userIds, { levels, type?, fromAssignmentId?, connection? })` | `Record<userId, { levels: DepartmentPerson[][]; fallback }>` | 每人第 1 到第 N 级上级，每级可能多人 |
 | `departmentsById(ids, { connection? })` | 按 id 返回的部门，字段以随包 Skill 为准 | 按 id 取部门 |
 
@@ -376,17 +376,17 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 
 ![合同表单中默认的业务选人弹窗（`data='business'`）「Choose reviewers」：左侧是不带人数的 Everyone 和部门树，没有 Unassigned；右上是 Select all 20，已勾选 Alex Chen 和 Daniel Kim](/assets/manual/foundation/departments/20-business-people-picker.png)
 
-**嵌入页面**：`DepartmentMembersPage`、`DepartmentPositionsPage` 不需要参数，组件内部检查 `department.read` / `manage`，无权时显示无权状态。
+**嵌入页面**：`DepartmentMembersPage`、`DepartmentJobTitlesPage` 不需要参数，组件内部检查 `department.read` / `manage`，无权时显示无权状态。
 
 ```tsx
-import { DepartmentMembersPage, DepartmentPositionsPage } from '@nocobase/app-plugin-department/client';
+import { DepartmentMembersPage, DepartmentJobTitlesPage } from '@nocobase/app-plugin-department/client';
 
 export function HrMembersTab() {
   return <DepartmentMembersPage />;
 }
 
-export function HrPositionsTab() {
-  return <DepartmentPositionsPage />;
+export function HrJobTitlesTab() {
+  return <DepartmentJobTitlesPage />;
 }
 ```
 
@@ -429,7 +429,7 @@ x-api-key: <受限 API Key>
   ],
   "members": [
     { "row": 3, "username": "member0318", "path": "R&D Center/Data Platform", "kind": "secondary", "head": "yes" },
-    { "row": 4, "username": "member1207", "name": "Member 1207", "path": "R&D Center/Data Platform/Data Governance", "position": "Backend Engineer", "kind": "primary", "startedOn": "2026-12-01" }
+    { "row": 4, "username": "member1207", "name": "Member 1207", "path": "R&D Center/Data Platform/Data Governance", "jobTitle": "Backend Engineer", "kind": "primary", "startedOn": "2026-12-01" }
   ]
 }
 ```
@@ -450,8 +450,8 @@ x-api-key: <受限 API Key>
     "issueCountBySheet": { "departments": 0, "members": 0 },
     "skippedCount": 0,
     "summary": {
-      "newDepartments": 2, "newPositions": [], "joins": 2,
-      "primaryChanges": 1, "leaderChanges": 0, "positionChanges": 0, "startChanges": 0, "unchanged": 0
+      "newDepartments": 2, "newJobTitles": [], "joins": 2,
+      "primaryChanges": 1, "leaderChanges": 0, "jobTitleChanges": 0, "startChanges": 0, "unchanged": 0
     }
   }
 }
@@ -470,7 +470,7 @@ x-api-key: <受限 API Key>
 
 导入不会返回普通保存时的 `REPORTING_CYCLE` 错误（`metadata.chain`）；那是编辑成员、部门信息等保存接口的错误，见[接口与错误处理](#接口与错误处理)。
 
-`issues` 每项为 `{ sheet, row, column, value, code, params }`，`code` 包括 `REQUIRED`、`USER_NOT_FOUND`、`USER_NOT_ELIGIBLE`、`PATH_INVALID`、`PATH_DUPLICATED`、`PARENT_NOT_FOUND`、`DEPARTMENT_NOT_FOUND`、`DUPLICATE_ROW`、`KIND_INVALID`、`MULTIPLE_PRIMARY`、`POSITION_NAME_INVALID`、`POSITION_DISABLED`、`HEAD_INVALID`、`DATE_INVALID`、`PARENT_ROW_INVALID`、`REPORTING_CYCLE`。界面上的错误表与这些字段一一对应：
+`issues` 每项为 `{ sheet, row, column, value, code, params }`，`code` 包括 `REQUIRED`、`USER_NOT_FOUND`、`USER_NOT_ELIGIBLE`、`PATH_INVALID`、`PATH_DUPLICATED`、`PARENT_NOT_FOUND`、`DEPARTMENT_NOT_FOUND`、`DUPLICATE_ROW`、`KIND_INVALID`、`MULTIPLE_PRIMARY`、`JOB_TITLE_NAME_INVALID`、`JOB_TITLE_DISABLED`、`HEAD_INVALID`、`DATE_INVALID`、`PARENT_ROW_INVALID`、`REPORTING_CYCLE`。界面上的错误表与这些字段一一对应：
 
 ![导入面板中的错误表：Sheet、Row、Column、Content、Problem 各列对应校验接口返回的 issues 字段](/assets/manual/foundation/departments-pro/03-import-errors.png)
 
@@ -483,8 +483,8 @@ x-api-key: <受限 API Key>
 | 表 | 要点 |
 | --- | --- |
 | `departments` | 部门树。`parentId` 为空即一级部门；删除只做标记（`deletedAt`），并记录历史单据去向 `recordsDisposition`（`transfer` / `archive`）和接收部门 `recordsTransferredToId` |
-| `departmentPositions` | 全局职位库，名称唯一，`enabled` 表示启用 |
-| `departmentAssignments` | 任职：`userId`、`departmentId`、`positionId`、`isPrimary`、`isLeader`、`startedAt`、`endedAt`。`endedAt` 为空即进行中，离开部门时保留为已结束 |
+| `departmentJobTitles` | 全局职位库，名称唯一，`enabled` 表示启用 |
+| `departmentAssignments` | 任职：`userId`、`departmentId`、`jobTitleId`、`isPrimary`、`isLeader`、`startedAt`、`endedAt`。`endedAt` 为空即进行中，离开部门时保留为已结束 |
 
 规则：
 
@@ -540,7 +540,7 @@ pnpm nocobase department users sync-primary
 - **部门表**：按段从一级部门往下匹配活动部门；已存在的路径原样复用，不存在的末段新建；上级既不存在也不在部门表中时报 `PARENT_NOT_FOUND`。
 - **成员行**：部门必须已存在或由部门表新建，不会从成员行隐式建部门。
 - **只新建和补充**：不改名、不移动、不删除部门，不结束任何任职。同一人同一部门已有任职时，职位、开始日期只在填写时更新；负责人 `yes` 设置、`no` 取消、省略不变；主部门改到文件指定的部门，原主部门降为兼任。
-- **职位**：不存在的自动创建并启用，以提醒列出；已停用的报 `POSITION_DISABLED`。
+- **职位**：不存在的自动创建并启用，以提醒列出；已停用的报 `JOB_TITLE_DISABLED`。
 - **整体判断**：全部行通过后，把改动应用到草稿，与导入前对比；只有本次新出现的问题（循环汇报、主部门规则）阻止导入，数据中原有的问题不阻止。
 - **写入**：单事务批量写入，任一步失败整体回滚。主部门字段同步更新，权限刷新在提交后发布。
 
@@ -556,7 +556,7 @@ pnpm nocobase department users sync-primary
 | GET | `/api/departments/users/{userId}` | `departmentGetMember` | R | 某人的进行中任职 |
 | GET | `/api/departments/people` | `departmentListPeople` | R | 部门管理页的选人候选，含已停用的人 |
 | GET | `/api/departments/{departmentId}` | `departmentGetDepartment` | R | 部门信息 |
-| GET | `/api/departments/positions` | `departmentListPositions` | R | 职位列表 |
+| GET | `/api/departments/job-titles` | `departmentListJobTitles` | R | 职位列表 |
 | GET | `/api/departments/me` | `departmentGetMyDepartments` | 登录 | 当前用户的部门 |
 | GET | `/api/departments/options` | `departmentListDepartmentOptions` | 登录 | 业务部门来源下的可选部门 |
 | GET | `/api/departments/names` | `departmentListDepartmentNames` | 登录 | 按 id 取名称与路径 |
@@ -566,9 +566,9 @@ pnpm nocobase department users sync-primary
 | POST | `/api/departments/{departmentId}/remove` | `departmentRemoveDepartment` | M | 删除部门 |
 | POST | `/api/departments/{departmentId}/addMembers` | `departmentAddMembers` | M | 批量添加成员 |
 | POST | `/api/departments/users/{userId}/replaceAssignments` | `departmentReplaceAssignments` | M | 整体替换某人的任职 |
-| POST | `/api/departments/positions` | `departmentCreatePosition` | M | 新增职位 |
-| PATCH | `/api/departments/positions/{positionId}` | `departmentUpdatePosition` | M | 改名、启停 |
-| DELETE | `/api/departments/positions/{positionId}` | `departmentDeletePosition` | M | 删除未用过的职位 |
+| POST | `/api/departments/job-titles` | `departmentCreateJobTitle` | M | 新增职位 |
+| PATCH | `/api/departments/job-titles/{jobTitleId}` | `departmentUpdateJobTitle` | M | 改名、启停 |
+| DELETE | `/api/departments/job-titles/{jobTitleId}` | `departmentDeleteJobTitle` | M | 删除未用过的职位 |
 | POST | `/api/departments/users/syncPrimaryDepartments` | `departmentSyncPrimaryDepartments` | M | 按主部门重算全部用户 |
 
 通用约定：
@@ -588,8 +588,8 @@ GET /api/departments/me
 ```json
 {
   "data": [
-    { "id": "d_platform", "name": "Platform Engineering", "path": "R&D Center/Platform Engineering", "isPrimary": true, "isLeader": false, "positionName": "Backend Engineer" },
-    { "id": "d_qa", "name": "Quality Assurance", "path": "R&D Center/Quality Assurance", "isPrimary": false, "isLeader": false, "positionName": "QA Engineer" }
+    { "id": "d_platform", "name": "Platform Engineering", "path": "R&D Center/Platform Engineering", "isPrimary": true, "isLeader": false, "jobTitleName": "Backend Engineer" },
+    { "id": "d_qa", "name": "Quality Assurance", "path": "R&D Center/Quality Assurance", "isPrimary": false, "isLeader": false, "jobTitleName": "QA Engineer" }
   ]
 }
 ```
@@ -605,8 +605,8 @@ GET /api/departments/users/u_1024
   "data": {
     "user": { "id": "u_1024", "name": "Member 1024", "username": "member1024", "disabled": false },
     "assignments": [
-      { "departmentId": "d_platform", "positionId": "p_backend", "isPrimary": true, "isLeader": false },
-      { "departmentId": "d_qa", "positionId": "p_tester", "isPrimary": false, "isLeader": false }
+      { "departmentId": "d_platform", "jobTitleId": "jt_backend", "isPrimary": true, "isLeader": false },
+      { "departmentId": "d_qa", "jobTitleId": "jt_tester", "isPrimary": false, "isLeader": false }
     ],
     "extensions": {}
   }
@@ -641,13 +641,13 @@ Content-Type: application/json
 | 403 | `AUTHORIZATION_DENIED` | 缺少 `department.read` / `manage`；`error.status` 为 `PERMISSION_DENIED` | 给角色授予相应权限 |
 | 404 | `NOT_FOUND` | URL 中的部门、职位或人不存在或已删除 | 刷新数据 |
 | 400 | `REFERENCED_RESOURCE_NOT_FOUND` | 请求体引用的部门、职位或人不存在 | 检查 id |
-| 409 | `DEPARTMENT_NAME_TAKEN` / `POSITION_NAME_TAKEN` | 同一上级下部门重名 / 职位重名 | 换名称 |
+| 409 | `DEPARTMENT_NAME_TAKEN` / `JOB_TITLE_NAME_TAKEN` | 同一上级下部门重名 / 职位重名 | 换名称 |
 | 400 | `DEPARTMENT_NAME_INVALID` | 部门名称含 `/` | 去掉 `/` |
 | 400 | `DEPARTMENT_HAS_CHILDREN` | 删除有下级的部门 | 先移走或删除下级 |
 | 400 | `DEPARTMENT_PARENT_INVALID` | 上级设为本部门或下级 | 换上级 |
 | 400 | `ASSIGNMENT_DUPLICATED` | 同一人同一部门两项任职 | 去掉重复 |
 | 400 | `PRIMARY_DEPARTMENT_REQUIRED` | 有任职但主部门不是恰好一个 | 指定一个主部门 |
-| 400 | `POSITION_DISABLED` / `POSITION_IN_USE` | 新任职选了停用职位 / 删除用过的职位 | 换职位 / 改为停用 |
+| 400 | `JOB_TITLE_DISABLED` / `JOB_TITLE_IN_USE` | 新任职选了停用职位 / 删除用过的职位 | 换职位 / 改为停用 |
 | 400 | `USER_NOT_ELIGIBLE` | 系统用户或已删除账号 | 只选用户 |
 | 400 | `MEMBER_DISPOSITION_REQUIRED` | 删除部门时有成员没有去向，`metadata.count` 为人数 | 设置默认去向或补齐分组 |
 | 400 | `REPORTING_CYCLE` | 写入会形成循环汇报，`code` 为 `FAILED_PRECONDITION`，`metadata.chain` 为环链 | 按链路调整 |

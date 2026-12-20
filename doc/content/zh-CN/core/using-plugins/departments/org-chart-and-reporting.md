@@ -47,7 +47,7 @@ import departmentPro from '@nocobase/app-plugin-department-pro/client';
 
 export default [
   // ...
-  department({ routes: { settings: { pages: ['positions'] }, menu: { path: '/hr', pages: ['members'] } } }),
+  department({ routes: { settings: { pages: ['jobTitles'] }, menu: { path: '/hr', pages: ['members'] } } }),
   departmentPro({
     routes: {
       settings: { pages: ['reporting'] },
@@ -127,9 +127,9 @@ GET /api/departmentPro/users/u_1042/reportingChain
   "data": {
     "subjectId": "u_1042",
     "nodes": [
-      { "id": "u_1042", "name": "Member 1042", "username": "member1042", "disabled": false, "positionName": "Quality Inspector", "departmentName": "Plant Operations", "isLeader": false, "level": 0, "isDirectSuperior": false },
-      { "id": "u_0311", "name": "Member 0311", "username": "member0311", "disabled": false, "positionName": "Plant Manager", "departmentName": "Plant Operations", "isLeader": true, "level": 1, "isDirectSuperior": false },
-      { "id": "u_0207", "name": "Member 0207", "username": "member0207", "disabled": false, "positionName": "Quality Manager", "departmentName": "Quality Assurance", "isLeader": true, "level": 1, "isDirectSuperior": true }
+      { "id": "u_1042", "name": "Member 1042", "username": "member1042", "disabled": false, "jobTitleName": "Quality Inspector", "departmentName": "Plant Operations", "isLeader": false, "level": 0, "isDirectSuperior": false },
+      { "id": "u_0311", "name": "Member 0311", "username": "member0311", "disabled": false, "jobTitleName": "Plant Manager", "departmentName": "Plant Operations", "isLeader": true, "level": 1, "isDirectSuperior": false },
+      { "id": "u_0207", "name": "Member 0207", "username": "member0207", "disabled": false, "jobTitleName": "Quality Manager", "departmentName": "Quality Assurance", "isLeader": true, "level": 1, "isDirectSuperior": true }
     ],
     "edges": [
       { "from": "u_1042", "to": "u_0311", "kind": "department" },
@@ -207,10 +207,10 @@ GET /api/departmentPro/changeLogs?dateFrom=2026-12-17&dateTo=2026-12-18&opType=j
       "type": "job",
       "action": "job.rename",
       "actor": { "id": "u_morgan", "name": "Morgan Hayes", "username": "morgan.hayes" },
-      "subjectId": "pos_marketing",
+      "subjectId": "jt_marketing",
       "details": {
         "v": 1,
-        "position": { "id": "pos_marketing", "name": "Marketing Specialist" },
+        "jobTitle": { "id": "jt_marketing", "name": "Marketing Specialist" },
         "from": "Growth Marketing Specialist",
         "to": "Marketing Specialist"
       }

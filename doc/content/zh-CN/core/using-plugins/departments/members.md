@@ -49,6 +49,8 @@ description: 接入社区版部门插件：放置部门页面，给业务表加 
 | `GET /api/departments/options` | 按业务部门来源计算的可选部门及其祖先：`id`、`name`、`parentId`、`path`、`selectable` | 成员、负责人 |
 | `GET /api/departments/names` | 按 id 取名称与路径，带 `deleted` 标记，每次最多 200 个 id | 成员、负责人 |
 
+业务表单选人另用 `GET /api/departments/candidates`：同样不要求部门权限，但需要用户插件的 `users.view`。它只列出当前用户按 `users.view` 能看到的启用用户，返回姓名和账号，不含人数、未分配人员、部门路径和职位；停用和看不到的人不列出，也搜不到。
+
 成员、负责人、部门详情、部门树等其他读接口仍需 `department.read`，无权时返回 403 `PERMISSION_DENIED`。
 
 ## 使用场景与示例
@@ -345,7 +347,7 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 
 调用方式有两种，权限处理不同：
 
-- **经 HTTP `POST /api/users/scopes/resolve`**：用户插件要求 `users` 的 `view` 权限；不给参照人时按当前登录人解析，参照人对登录人隐藏或不存在返回 404，可见但无编辑权限返回 403；结果按登录人的人员查看范围过滤。不需要任何部门权限。
+- **经 HTTP `POST /api/users/scopes/resolve`**：用户插件要求 `users` 的 `view` 权限；不给参照人时按当前登录人解析，参照人对登录人隐藏或不存在返回 404，可见但无编辑权限返回 403；结果按登录人的人员查看范围过滤。不需要任何部门权限。同一部门、同一登录人下，「部门成员」条件解析出的人与业务选人接口 `/api/departments/candidates` 列出的人一致。
 - **进程内调用 `userScopeServiceToken.resolve`**：服务不检查参照人。代表某个用户调用时，调用方要自己检查参照人，并传入该用户的查看策略；没有传策略的结果不能直接作为受限的人员预览。
 
 相对条件缺少参照人时抛 `USER_SCOPE_SUBJECT_REQUIRED`；引用已删除的部门时抛 `USER_SCOPE_REFERENCE_NOT_FOUND`；`level` 不是正整数时抛 `INVALID_USER_SCOPE_PARAMS`。人员范围结果中不含停用账号；需要停用账号时用查询服务。
@@ -366,11 +368,11 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 | --- | --- | --- |
 | `DepartmentSelect` | `value`、`onChange`、`multiple?`、`source?`（默认 `'any'`）、`defaultToPrimary?`、`disabled?`、`placeholder?` | 业务表单选部门 |
 | `DepartmentFilterTree` | `value: { departmentIds, includeDescendants }`、`onChange`、`source?`、`variant?: 'sidebar' \| 'bar'` | 列表按部门筛选 |
-| `DepartmentPeoplePicker` | `value: string[]`、`onChange`、`disabledUserIds?`（id → 原因）、`multiple?` | 按部门选人 |
+| `DepartmentPeoplePicker` | `value: string[]`、`onChange`、`disabledUserIds?`（id → 原因）、`multiple?`、`data?: 'business' \| 'management'`（默认 `'business'`） | 按部门选人。默认读 `/api/departments/candidates`，只需 `users.view`；传 `'management'` 时读部门管理数据，需要 `department.read`，显示人数、未分配人员和已停用的人 |
 | `DepartmentName` | `id`、`mode?: 'name' \| 'path'` | 按 id 显示部门名称或路径；已删除的部门带「已删除」；同一渲染周期的请求会合并 |
 | `useMyDepartments()` | 返回 `{ data, loading }` | 当前用户的部门，主部门在前 |
 
-![「选择人员」弹窗：DepartmentPeoplePicker 提供 Everyone、Unassigned 和部门树浏览，传入 disabledUserIds 的人显示为灰色并注明原因（此处为 Already in this department），底部汇总已选的人](/assets/manual/foundation/departments/10-choose-people.png)
+![部门管理页的「选择人员」弹窗（`data='management'`）：提供 Everyone、Unassigned 和部门树浏览，传入 disabledUserIds 的人显示为灰色并注明原因（此处为 Already in this department），底部汇总已选的人](/assets/manual/foundation/departments/10-choose-people.png)
 
 **嵌入页面**：`DepartmentMembersPage`、`DepartmentPositionsPage` 不需要参数，组件内部检查 `department.read` / `manage`，无权时显示无权状态。
 
@@ -550,12 +552,13 @@ pnpm nocobase department users sync-primary
 | GET | `/api/departments/search` | `departmentSearchDirectory` | R | 搜索部门与人员 |
 | GET | `/api/departments/members` | `departmentListMembers` | R | 成员列表（按人分页，含任职行） |
 | GET | `/api/departments/users/{userId}` | `departmentGetMember` | R | 某人的进行中任职 |
-| GET | `/api/departments/people` | `departmentListPeople` | R | 选人候选 |
+| GET | `/api/departments/people` | `departmentListPeople` | R | 部门管理页的选人候选，含已停用的人 |
 | GET | `/api/departments/{departmentId}` | `departmentGetDepartment` | R | 部门信息 |
 | GET | `/api/departments/positions` | `departmentListPositions` | R | 职位列表 |
 | GET | `/api/departments/me` | `departmentGetMyDepartments` | 登录 | 当前用户的部门 |
 | GET | `/api/departments/options` | `departmentListDepartmentOptions` | 登录 | 业务部门来源下的可选部门 |
 | GET | `/api/departments/names` | `departmentListDepartmentNames` | 登录 | 按 id 取名称与路径 |
+| GET | `/api/departments/candidates` | `departmentListPeopleCandidates` | 登录 + `users.view` | 业务表单的选人候选 |
 | POST | `/api/departments` | `departmentCreateDepartment` | M | 添加部门 |
 | PATCH | `/api/departments/{departmentId}` | `departmentUpdateDepartment` | M | 改名称、上级、负责人 |
 | POST | `/api/departments/{departmentId}/remove` | `departmentRemoveDepartment` | M | 删除部门 |
@@ -692,5 +695,6 @@ Content-Type: application/json
 - 删除或改坏合同表的 `departmentId` 后，带部门范围的读和写都返回 403。
 - 人员范围按参照人解析的结果正确。不给参照人时：经 `POST /api/users/scopes/resolve` 按当前登录人解析；进程内调用 `userScopeServiceToken.resolve` 的相对条件抛 `USER_SCOPE_SUBJECT_REQUIRED`。
 - 没有 `department.read` 的业务用户能在表单里选部门、看到部门名称，`/api/departments/me` 只返回他本人的任职；直接调用部门树、成员、部门详情接口返回 403。
+- 只有 `users.view`、没有 `department.read` 的业务用户能在表单里用 `DepartmentPeoplePicker` 选人，列表里只有他能看到的启用用户，停用和看不到的人搜不到；他仍然打不开部门管理页。
 
 这些是接入后的验收要求。让 Agent 报告实际改动、执行过的检查和未验证项；通用流程见[持续开发应用](../../../getting-started/develop-your-first-app.md#调整功能并继续迭代)。

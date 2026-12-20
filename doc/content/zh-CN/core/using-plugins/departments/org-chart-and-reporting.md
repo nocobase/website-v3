@@ -224,7 +224,7 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 | GET | `/api/departmentPro/directSuperiors/conflicts` | `departmentProListDirectSuperiorConflicts` | read | 暂停的直属上级与部门负责人环 |
 | POST | `/api/departmentPro/directSuperiors/revalidate` | `departmentProRevalidateDirectSuperiors` | manage | 重新对账（只暂停不恢复） |
 
-候选接口的 `draft` 参数是当前编辑面板未保存的主部门与负责人（JSON：`{ assignments: [{ departmentId, isPrimary, isLeader }] }`，不超过 2 KB），让灰显基于未保存的修改。
+候选接口的 `draft` 参数是当前编辑面板未保存的主部门与负责人（JSON：`{ assignments: [{ departmentId, isPrimary, isLeader }] }`，不超过 2 KB），让灰显基于未保存的修改。可选的 `departmentId` 把候选限定为该部门及其下级部门的现有成员，`unassigned=true` 只列出未分配的人；带搜索词时在所有部门里查找。编辑成员面板的 **选择直属上级** 弹窗用这两个参数按部门浏览，从此人的主部门开始。
 
 | 状态 | reason | 何时出现 | 怎么处理 |
 | --- | --- | --- | --- |

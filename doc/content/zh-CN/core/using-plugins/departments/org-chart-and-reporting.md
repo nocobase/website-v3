@@ -1,6 +1,6 @@
 ---
 title: 组织架构与汇报关系
-description: 接入企业版部门插件：了解它如何通过社区版扩展点接入，放置组织架构和汇报关系页面，查询直属上级与汇报链并处理回落，处理被暂停的直属上级，规划升级、降级与重新启用。
+description: 接入企业版部门插件：了解它如何通过社区版扩展点接入，放置组织架构和汇报关系页面，查询直属上级与汇报链并处理回落，处理被暂停的直属上级，读取和导出变更记录，规划升级、降级与重新启用。
 minimumEdition: enterprise
 ---
 
@@ -10,7 +10,7 @@ minimumEdition: enterprise
 
 - **版本与包**：NocoBase 3 企业版，需要企业版授权，包 `@nocobase/app-plugin-department-pro`。插件不预装，需要在应用中注册后执行迁移，方法见[管理插件](../../developing-apps/manage-plugins.md)。
 - **依赖社区版**：必须先注册并启用社区版 `@nocobase/app-plugin-department`。社区版的页面、数据范围、查询服务、组件和接口见[部门与成员](members.md)，本文只写企业版增加的部分。
-- **权限不变**：企业版不新增权限资源、动作、数据范围或人员范围类型。组织架构、汇报关系和冲突列表属于 `department.read`；导入、直属上级和重新对账属于 `department.manage`。
+- **权限不变**：企业版不新增权限资源、动作、数据范围或人员范围类型。组织架构、汇报关系和冲突列表属于 `department.read`；导入、直属上级、重新对账和变更记录（列表与导出）属于 `department.manage`。
 - **用户与系统用户**：与社区版相同，「用户」指代表具体某个人的账号，服务账号、系统 API Key 等称为系统用户，定义见[部门与成员](members.md#适用版本与前置条件)。
 - **界面操作**：管理员的操作步骤见[组织架构与汇报关系用户指南](../../../manual/foundation/departments/org-chart-and-reporting.md)。
 
@@ -25,6 +25,7 @@ minimumEdition: enterprise
 | 数据导入 | 成员列表的 **从 Excel 导入** 按钮与面板；导入校验与执行接口，用法见[通过接口导入部门和成员](members.md#通过接口导入部门和成员企业版) | 客户端 `memberListActions`，面板挂在社区版成员页的通用子路由下 |
 | 账号删除联动 | 删除指向被删账号的直属上级 | 服务端 `onUserRemoved` |
 | 组织架构、汇报关系 | 两个页面，追加到社区版的 **部门管理** 设置分组 | 客户端路由，降级时随插件注销消失 |
+| 变更记录 | 新表 `departmentChangeLogs` 记录部门、成员、负责人、职位、直属上级和导入的改动；**变更记录** 页面与 CSV 导出 | 服务端接收社区版的目录变更通知，在同一事务内写入记录；页面是第三个客户端路由，设置页沿用 **部门与成员** 页面权限，页面本身还要求 `department.manage` |
 | 写入一致性 | 直属上级写入与成环校验 | 服务端 `mutate`，与社区版共用写锁和事务 |
 
 因为都是登记在扩展点上的内容，停用企业版时这些按钮、区块、页面和上级边来源一起消失，社区版照常工作。
@@ -183,6 +184,52 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 
 **完成的标志**：冲突列表为空，`revalidate` 返回的 `data.departmentCycles` 为 0，部门与成员页顶部不再有提示条。
 
+### 读取和导出变更记录
+
+**目标与前提**：需要按操作人、日期或类型查部门目录的改动，或由 Agent 只读核对某次调整。调用方有 `department.manage`。界面操作见[查看变更记录](../../../manual/foundation/departments/org-chart-and-reporting.md#查看变更记录)。
+
+```prompt
+帮我查一下 12 月 17 日到 18 日 Morgan Hayes 改过哪些职位。
+```
+
+```http
+GET /api/departmentPro/changeLogs?operator=morgan.hayes&dateFrom=2026-12-17&dateTo=2026-12-18&opType=job&page=1&pageSize=10
+```
+
+```json
+{
+  "data": [
+    {
+      "id": "…",
+      "version": "1287",
+      "seq": 0,
+      "occurredAt": "2026-12-18T20:30:00.000Z",
+      "type": "job",
+      "action": "job.rename",
+      "actor": { "id": "u_morgan", "name": "Morgan Hayes", "username": "morgan.hayes" },
+      "subjectId": "pos_marketing",
+      "details": {
+        "v": 1,
+        "position": { "id": "pos_marketing", "name": "Marketing Specialist" },
+        "from": "Growth Marketing Specialist",
+        "to": "Marketing Specialist"
+      }
+    }
+  ],
+  "meta": { "page": 1, "pageSize": 10, "total": 2, "asOf": "1290", "timeZone": "America/New_York", "today": "2026-12-20" }
+}
+```
+
+（ID 和版本号为示意；`data` 只节选了一项，`meta` 省略了 `typeCounts` 和 `hasAny`。）
+
+- 最新的在前。`type` 取 `dept`、`member`、`head`、`job`、`reporting`、`import`，`action` 是带类型前缀的具体动作，如 `job.rename`；`details` 按 `action` 记录改动内容，人名、部门路径和职位名是改动当时的值。
+- `operator` 按记录里的操作人姓名或账号做不区分大小写的匹配；`operatorId` 只取某个账号的记录，优先于 `operator`，系统自动校正的记录为 `system`。账号候选用 `GET /api/departmentPro/changeLogOperators?q=…`，已删除的账号带 `current: false`。
+- `dateFrom`、`dateTo` 是 `YYYY-MM-DD`，含两端，按服务器时区 `meta.timeZone` 计算；`opType` 可以重复或用逗号分隔。
+- 第一页返回的 `meta.asOf` 固定了这次读取的快照，翻后续页时原样传回，期间新提交的记录不会让分页错位。`pageSize` 默认 10，最大 500。
+- 只读核对用这个列表接口分页即可。导出接口是给浏览器下载文件用的，见[变更记录导出](#变更记录导出)。
+
+**完成的标志**：返回的 `meta.total` 与页面在相同条件下显示的匹配条数一致，每条的操作内容与页面一致。
+
 ## 重要原理与实现
 
 ### 直属上级与部门上级的解析
@@ -211,6 +258,23 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 
 对账每轮至少暂停一条直属上级，因此一定会在有限轮内结束，不会长时间占用写锁。停用期间没有改动时，对账结果为空，数据与停用前完全相同；第二次重启的对账同样为空。
 
+### 变更记录导出
+
+导出生成的是应用私有存储里的临时文件，不在请求里直接返回 CSV：
+
+1. `POST /api/departmentPro/changeLogExports` 提交筛选条件和 `locale`，返回 201，带 `id`、`expected`（将写入的行数）、`asOf` 和 `downloadUrl`。条件、语言和快照在这时固定，之后的新记录不进入文件。
+2. 轮询 `GET /api/departmentPro/changeLogExports/{exportId}`。`state` 依次为 `preparing`、`generating`（`written` 为已写行数），只有 `ready` 表示整个文件已写完并校验，此时带 `expiresAt`；`failed`、`canceled`、`expired` 带 `errorCode`。
+3. `ready` 后用同一会话或同一 Key 请求 `downloadUrl`（`…/{exportId}/file`），得到 `department-changelog-YYYY-MM-DD.csv`：带 BOM 的 UTF-8、CRLF 换行、五列（时间、操作类型、操作人、账号、操作内容）全部加引号，以 `=`、`+`、`-`、`@` 等开头的内容前加 `'`，避免被表格软件当作公式。
+4. `POST …/{exportId}/cancel` 取消正在生成或已就绪的导出并删除文件，只需登录。
+
+生命周期规则：
+
+- 文件只属于发起导出的账号和发起时的会话或 Key，`ready` 后 15 分钟过期。
+- 每个账号同一时间只能有一个导出在生成，再发起返回 409 `EXPORT_IN_PROGRESS`；每个账号只保留一份当前文件，新建导出会让上一份文件失效。
+- 下载过程中每段数据发出前都会重新检查导出状态和调用者的凭证与 `manage` 权限；退出登录、Key 被撤销、失去 `manage`、取消、被替换或过期后文件不再提供，已发出的数据无法收回。失去 `manage` 或会话结束会让导出直接结束，恢复权限后也不会找回文件。
+- 应用没有配置私有磁盘（`visibility: 'private'` 且不带 `url`，见[文件存储](../../framework/file-storage.md#配置磁盘)）时，创建导出返回 503 `EXPORT_STORAGE_UNAVAILABLE`。
+- 页面上的 **导出** 按这套流程工作：轮询到 `ready` 后自动开始下载，提示「已生成 N 条变更记录，开始下载」并提供 15 分钟内的 **重新下载**。这条提示只表示文件已生成、下载已开始，浏览器是否落盘以浏览器为准。
+
 ### 接口与错误处理
 
 企业版接口都在 `/api/departmentPro` 下：
@@ -223,6 +287,13 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 | POST | `/api/departmentPro/imports` | `departmentProCreateImport` | manage | 执行导入 |
 | GET | `/api/departmentPro/directSuperiors/conflicts` | `departmentProListDirectSuperiorConflicts` | read | 暂停的直属上级与部门负责人环 |
 | POST | `/api/departmentPro/directSuperiors/revalidate` | `departmentProRevalidateDirectSuperiors` | manage | 重新对账（只暂停不恢复） |
+| GET | `/api/departmentPro/changeLogs` | `departmentProListChangeLogs` | manage | 变更记录列表 |
+| GET | `/api/departmentPro/changeLogOperators` | `departmentProListChangeLogOperators` | manage | 操作人候选 |
+| GET | `/api/departmentPro/changeLogDays` | `departmentProListChangeLogDays` | manage | 某月（`month=YYYY-MM`）有记录的日期，用于日历圆点 |
+| POST | `/api/departmentPro/changeLogExports` | `departmentProCreateChangeLogExport` | manage | 创建导出 |
+| GET | `/api/departmentPro/changeLogExports/{exportId}` | `departmentProGetChangeLogExport` | manage | 导出状态 |
+| GET | `/api/departmentPro/changeLogExports/{exportId}/file` | `departmentProDownloadChangeLogExport` | manage | 下载导出文件 |
+| POST | `/api/departmentPro/changeLogExports/{exportId}/cancel` | `departmentProCancelChangeLogExport` | 登录即可 | 取消导出 |
 
 候选接口的 `draft` 参数是当前编辑面板未保存的主部门与负责人（JSON：`{ assignments: [{ departmentId, isPrimary, isLeader }] }`，不超过 2 KB），让灰显基于未保存的修改。可选的 `departmentId` 把候选限定为该部门及其下级部门的现有成员，`unassigned=true` 只列出未分配的人；带搜索词时在所有部门里查找。编辑成员面板的 **选择直属上级** 弹窗用这两个参数按部门浏览，从此人的主部门开始。
 
@@ -234,6 +305,9 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 | 413 | `BODY_TOO_LARGE` | 请求体超过上限 | 缩小请求 |
 | 409 | `LOCK_TIMEOUT` | 其他人正在修改部门 | 稍后重试 |
 | 400 | `INVALID_INPUT` | 直属上级超过 10 位、`draft` 过长等 | 按 `message` 修正 |
+| 409 | `EXPORT_IN_PROGRESS` | 这个账号已有一个导出在生成 | 等它结束或取消后再导出 |
+| 503 | `EXPORT_STORAGE_UNAVAILABLE` | 应用没有配置私有磁盘 | 配置私有磁盘后再导出 |
+| 410 | `EXPORT_NOT_READY` | 下载时文件未就绪、已过期、被替换或取消，或导出已结束 | 重新导出 |
 | 403 | `AUTHORIZATION_DENIED` | 缺少 `department.read` / `manage`；`error.status` 为 `PERMISSION_DENIED` | 授予相应权限 |
 
 ## AI 开发的约束与验证
@@ -248,6 +322,7 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 - 消费上级时处理 `fallback`，不要假设企业版一定启用，也不要把 `noDirectSuperior` 当成错误。
 - 导入先调用校验接口，执行接口失败时以 `IMPORT_INVALID` 中的问题为准，不要拆成多次请求绕过整体校验。
 - 不覆盖社区版的路由、表或数据范围 key；企业版的页面放在社区版的设置分组或应用菜单中。
+- 读取变更记录用列表接口分页并传回 `asOf`，不要为了读数据调用导出接口；导出文件只给发起者的浏览器下载。
 
 ### 验证方法
 

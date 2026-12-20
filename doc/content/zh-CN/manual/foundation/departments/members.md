@@ -292,5 +292,5 @@ metaDescription: 用 NocoBase 3 部门插件搭建部门结构，把用户加入
 ## 相关文档
 
 - [角色与权限](../roles-and-permissions.md)：配置页面权限、`department.read` / `department.manage` 和数据范围。
-- [组织架构与汇报关系](org-chart-and-reporting.md)：企业版的组织架构图、直属上级、汇报关系图和数据导入。
+- [组织架构与汇报关系](org-chart-and-reporting.md)：企业版的组织架构图、直属上级、汇报关系图、数据导入和变更记录。
 - [部门与成员开发文档](../../../core/using-plugins/departments/members.md)：为业务表添加所属部门字段，使用部门组件和接口。

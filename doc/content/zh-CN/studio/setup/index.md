@@ -3,9 +3,9 @@ title: 安装概览
 description: 用一条命令在自己的电脑上试用 Studio，或为团队部署 Studio，准备项目、Agent 和检查方式，再邀请团队成员使用。
 ---
 
-想在自己的电脑上试用 Studio，使用一键安装。为团队部署 Studio 时，推荐交给 Claude Code、Codex 等本地 Coding Agent 安装和配置。
+在本机试用 Studio，推荐[一键安装](install.md#一键安装)。为团队部署时，可将安装与配置交给本地的 Claude Code、Codex 等 Coding Agent。
 
-如果你已收到团队邀请，请前往[开始使用](../join/index.md)。
+已收到邀请的成员可直接[加入项目](../join/index.md)。
 
 安装前可参考[硬件需求](hardware.md)，按部署方式和预计并发数准备机器。
 
@@ -15,12 +15,14 @@ description: 用一条命令在自己的电脑上试用 Studio，或为团队部
 curl -fsSL https://get.nocobase.com/studio | sh -s -- --lang zh-CN --mirror registry.cn-shanghai.aliyuncs.com --npm-registry https://registry.npmmirror.com/
 ```
 
-这条命令在本机安装 Studio 社区版、本地 Git 服务、运行环境和首个项目。前提和选项见[一键安装](install.md#一键安装)。从安装到完成首个需求的完整流程见[安装并使用 Studio](../../getting-started/collaborate-with-studio.md)。
+安装程序会准备好社区版、本地 Git 服务、运行环境和首个项目。安装完成后，可直接[提交第一个需求](../../getting-started/collaborate-with-studio.md)，无需再执行下方的团队部署步骤。
 
-## 交给 Agent
+<span id="交给-agent"></span>
+
+## 让 Agent 部署团队环境
 
 ```prompt
-请按照 https://docs.nocobase.com/zh-CN/studio/setup/ 安装 NocoBase Studio，并完成首个项目的配置。
+请按 https://docs.nocobase.com/zh-CN/studio/setup/ 的团队部署步骤安装 NocoBase Studio，并配置好首个项目。
 ```
 
 Agent 先检查目标环境，询问缺少的信息，再按下方步骤完成配置和验证。需要本人登录或授权时，按提示操作。
@@ -52,7 +54,7 @@ Agent 先检查目标环境，询问缺少的信息，再按下方步骤完成�
 
 | 步骤 | 结果 |
 | --- | --- |
-| 1. [部署 Studio](install.md) | 管理员可以登录 |
+| 1. [部署 Studio](install.md) | 管理员可以登录。专业版和企业版已[激活授权](license.md) |
 | 2. [连接 Git 平台](git.md) | Studio 可以创建仓库、提交代码 |
 | 3. [接入运行环境](shared-runtimes.md) | 编码工具在线，可以执行任务 |
 | 4. [配置 Agent](agents.md) | 调度 Agent 可以分派工作 |
@@ -68,9 +70,9 @@ Agent 先检查目标环境，询问缺少的信息，再按下方步骤完成�
 
 | 要调整的内容 | 文档所在板块 |
 | --- | --- |
-| 模型分工、执行机器、团队技能 | Agent 管理：[Agent 配置](../configure/agents.md)、[运行环境](../configure/runtimes.md)、[技能](../project/skills.md) |
+| 模型分工、执行机器、团队技能 | Agent 管理：[配置 Agent 团队](../configure/agents.md)、[运行环境](../configure/runtimes.md)、[技能](../project/skills.md) |
 | 检查来源、CI 流水线 | [配置仓库检查](../configure/checks.md) |
 | 仓库的 PR 预览方式 | [配置仓库的 PR 预览](../configure/pr-previews.md) |
-| 项目资料与成员 | 项目管理：[项目设置](../project/settings.md) |
+| 项目资料与成员 | 项目管理：[管理项目](../project/settings.md) |
 | Git 连接、其他代码平台 | 系统管理：[代码平台](../configure/git.md) |
 | 数据库、访问地址等部署参数 | 参考：[配置项](../reference/config.md) |

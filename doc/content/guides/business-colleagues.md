@@ -27,7 +27,7 @@ When a device is broken or too old, it gets retired. Today we just delete it fro
 Ask me about anything you're not sure of first.
 ```
 
-The agent asks follow-up questions, and Xu Ning answers according to company policy: laptops can be retired after 4 years and monitors after 5; before that, the damage has to be described; a device an employee still has must be returned first; the asset manager approves. Xu Ning says "create the issue", then clicks **Start**. Xu Ning is the issue owner, so later questions and acceptance go straight to Xu Ning. See [My sessions](../studio/use/sessions.md).
+The agent asks follow-up questions, and Xu Ning answers according to company policy: laptops can be retired after 4 years and monitors after 5; before that, the damage has to be described; a device an employee still has must be returned first; the asset manager approves. Xu Ning says "create the issue", then clicks **Start**. Xu Ning is the issue owner, so later questions and acceptance go straight to Xu Ning. See [My sessions](../studio/join/runner-agent.md).
 
 <!-- TODO screenshot (English interface, browser width 1440): Xu Ning discussing device retirement in the Runner Agent mode of My sessions, with the created issue and Start listed on the right of the session -->
 

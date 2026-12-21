@@ -49,7 +49,7 @@ Sessions are private to their owner. Tasks are shared according to project permi
 
 ![An Agent turns confirmed rules into a task, with progress shown alongside the conversation](https://static-docs.nocobase.com/studio-en-req-session-20261111-normal-2x.webp)
 
-See [My sessions](../use/sessions.md).
+See [My sessions](../join/runner-agent.md).
 
 ## Agents and runtimes
 
@@ -85,11 +85,11 @@ Skills can apply globally, to a project, or to a repository. Agents maintain pro
 
 A **PR** (pull request) links a task to code changes. Agents submit code and complete checks and review. The owner accepts the result and merges it.
 
-Applications in **preview and test environments** run as Studio child processes to verify changes.
+By default, Studio runs preview and test applications as child processes. Test applications can also run in separate Docker containers. See [Hosted environments](../admin/environments.md).
 
 | Environment | Use |
 | --- | --- |
-| PR preview | Created by CI to verify changes before merging |
+| PR preview | An Agent or CI builds the preview so you can verify changes before merging. |
 | Test environment | Runs merged code to verify combined changes |
 
 For **production**, build an image and deploy it on your own infrastructure. Studio records production versions; it does not deploy production environments.

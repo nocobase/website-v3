@@ -17,7 +17,7 @@ Functionality, permissions, security, performance, code quality, and user experi
 
 ### Measured by established testing tools
 
-Test results come from running testing tools, not from an Agent estimating by reading code. Vitest and Playwright run automated tests, pnpm audit and gitleaks check dependency vulnerabilities and leaked secrets, OWASP ZAP scans for security issues, Lighthouse measures page performance, and jscpd, knip, and dependency-cruiser check code quality. The server then compares the results with the standards to decide whether they pass.
+Vitest and Playwright run automated tests. pnpm audit and gitleaks check dependencies and secrets. OWASP ZAP passively inspects API responses. Lighthouse measures page performance, while jscpd, knip, and dependency-cruiser check code quality. Studio compares these results with project standards.
 
 Each dimension prepares its own test environment and test data on a Runner. Dimensions run in parallel and do not touch the systems your team is using.
 
@@ -51,13 +51,19 @@ Each test creates a testing task. You accept its results through the task's deli
 | Code quality | Duplication, cognitive complexity, unused code, circular dependencies | jscpd, eslint-plugin-sonarjs, knip, dependency-cruiser |
 | User experience | Desktop and mobile pages against the project’s UI standards | Browser, axe |
 
+<span id="scenarios"></span>
+
 ## Core scenarios
 
 Core scenarios organize the project's features, module by module, into business scenarios. Each scenario states the goal a user wants to reach and the result they finally see, such as “Suspended suppliers cannot receive new orders.”
 
-- **Split by one standard**: Each scenario covers exactly one user goal and one final result. Studio organizes scenarios by a built-in splitting standard and granularity, so the granularity stays consistent.
-- **The project's feature blueprint**: Project tests are built around core scenarios and verify the whole project one scenario at a time. Team members can also see here which features the project has.
-- **No manual maintenance**: Scenarios keep up with tasks and tests. Development tasks update the related scenarios when they change a feature, and project tests add missing scenarios and update outdated ones. See [Core scenarios](settings.md#scenarios).
+Open **Quality › Core scenarios** to see scenarios, expected results, and their latest verification results by business function.
+
+![Core scenarios and their latest verification results](https://static-docs.nocobase.com/studio-en-quality-scenarios-20261111-normal-2x.webp)
+
+Agents update affected scenarios when they change a feature. Project tests add missing scenarios and revise outdated ones.
+
+Scenarios live in `.nb-studio/scenarios/` in the tested repository, so they are reviewed and versioned with the code. When a special business rule needs to be added, you can also describe it on a task and an Agent updates the scenarios.
 
 ## Get started
 

@@ -8,16 +8,19 @@ Studio reminds people in three ways:
 | Reminder | Setup needed | Used for |
 | --- | --- | --- |
 | In-app reminders | None | The inbox, the count on **My issues**, the sound reminder, and desktop notifications |
-| Email | A service in `mailers` | Invitations and password resets |
+| Email | `app.publicOrigin` and `mailers` | Invitations and password resets |
 | Push notifications | HTTPS and a push key | Reminders on a phone or computer even when Studio isn't open |
 
 For how members turn on the sound reminder and desktop notifications and subscribe to push on their phones, see [Inbox and reminders](../use/inbox.md).
 
 ## Invitation email
 
-Invitations and password resets share the default service in `mailers`. Merge this SMTP example into the matching sections of `config.yml`:
+To send invitations, configure both `app.publicOrigin` and a mailer in `config.yml`. Use the scheme, host, and port that members use to reach Studio, without `/main`. If you configure only the mailer, you can still copy invitation links, but Studio won’t email them.
 
 ```yaml
+app:
+  publicOrigin: https://studio.example.com
+
 mailers:
   default: system
   system:
@@ -44,7 +47,7 @@ mailers:
     from: "Studio <notifications@example.com>"
 ```
 
-Invitations use `mailers.default`. To select another configured service, set `users.invitations.mailer` to its name. Without email configuration, administrators can copy and share invitation links. See [Invite members](../setup/invite.md).
+Invitations use `mailers.default`. To use a different configured mailer, set `users.invitations.mailer` to its name.
 
 ## Password reset email
 
@@ -89,6 +92,8 @@ Push notifications need:
 - A stable 32-byte P-256 private key, encoded as base64url or 64 hexadecimal characters. Set `push.privateKey` in `config.yml`. Set a contact address in `push.contact`, such as `mailto:admin@example.com`.
 
 Without the private key, members can't subscribe to push.
+
+Mobile devices can show alerts while Studio is open. On devices that support badges, the installed app icon shows how many items need your attention. See [Inbox and reminders](../use/inbox.md) to subscribe.
 
 > [!WARNING] Preserve the push key
 > If you change the push private key, every subscribed device has to subscribe again. Store it somewhere safe together with `secrets.keys`, back them up together, and never commit it to a repository.

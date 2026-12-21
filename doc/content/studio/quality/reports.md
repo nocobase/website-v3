@@ -30,10 +30,10 @@ Select a dimension to open its detailed report. Tabs show the dimension's result
 | --- | --- |
 | Functional | Task results, core scenario results, automated test results, failure cause analysis |
 | Permissions | Access violations, evidence, unverified items and reasons, identity coverage, comparison with the last test |
-| Security | Dependency vulnerabilities, leaked secrets, code security issues, ZAP passive scan alerts, ZAP active scan alerts |
+| Security | Dependency audit and repository advisories, exposed secrets, source findings, and ZAP passive scan alerts |
 | Performance | Page performance data, API performance data, items over budget |
-| Code quality | Metric values, locations of new issues |
-| User experience | Must violations, Should suggestions, unverified pages, and screenshot evidence |
+| Code quality | Total findings, counts by type, and findings added or resolved since the previous test or baseline commit |
+| User experience | Counts of passed, failed, and unverified pages. Expand a page for rules, measurements, annotated screenshots, and suggested fixes. |
 
 The detailed notes attachment lists the time spent per stage and explains which activities took the longest. It includes ways to save time when the measurements support them.
 
@@ -69,11 +69,13 @@ Findings are grouped by cause and registered as follow-up tasks linked to their 
 | Defect | A confirmed functional failure, unauthorized access, or security problem, with reproduction evidence |
 | Question | An unclear business rule; a person decides the expected behavior |
 | Test data | Records, identities, or other data needed so unverified checks can run |
-| Code cleanup | New complex functions, unused code, circular dependencies, and similar issues |
+| Code cleanup | New and existing complex functions, duplicate code, unused code, and circular dependencies |
 | Performance | Pages and endpoints over budget, grouped by cause |
 | Dependencies | Vulnerability fixes, grouped by package |
 
 When an open task already covers the same problem, Studio reuses it instead of registering a duplicate.
+
+If the team decides to leave a finding as is, cancel its follow-up and record the reason. The report lists it separately with the issue link and reason, and excludes it from failure counts.
 
 ## Fix and retest
 
@@ -87,4 +89,4 @@ Closing a follow-up task does not rewrite earlier results. Historical reports ke
 
 In **Quality › Metrics**, choose a test type to see how each dimension's metrics change across recent tests. Select a metric to see the related tests, scenarios, or findings.
 
-![Metrics distinguish recorded results from unverified items](https://static-docs.nocobase.com/studio-en-quality-metrics-20261111-normal-2x.webp)
+![Metrics by test type and trends across the last ten tests](https://static-docs.nocobase.com/studio-en-qualitymetrics-20261218-814c3d81ee.webp)

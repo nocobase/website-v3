@@ -1,5 +1,5 @@
 ---
-title: Agent 配置
+title: 配置 Agent 团队
 description: 设置可用模型、工作分工和调度 Agent。
 ---
 

@@ -28,13 +28,13 @@ description: 用一条命令在自己的电脑上安装 Studio 试用，或使�
 curl -fsSL https://get.nocobase.com/studio | sh -s -- --lang zh-CN --mirror registry.cn-shanghai.aliyuncs.com --npm-registry https://registry.npmmirror.com/
 ```
 
-完成后，安装程序会输出要打开的地址和登录账号。
+首次安装时，安装程序会随机生成管理员密码。请保存终端最后显示的访问地址、管理员邮箱和初始密码。
 
 ### 打开 Studio
 
-打开输出的地址，用 `admin@nocobase.com` 和 `admin123` 登录，然后在「个人设置 › 账号与安全」修改密码。
+打开终端显示的地址，用该邮箱和初始密码登录。登录后，在「个人设置 › 账号与安全」修改密码。
 
-Gitea 也可以用同一邮箱和初始密码登录。
+本地 Gitea 使用相同的邮箱和初始密码。修改 Studio 密码不会改变 Gitea 的密码。
 
 **完成的标志**：首个对话中显示 Agent 的计划和带「开始」按钮的建议任务。
 
@@ -82,6 +82,8 @@ curl -fsSL https://get.nocobase.com/studio | sh -s -- --uninstall
 
 以下步骤使用社区版（CE）镜像，无需 License Key。其他版本的获取方式见[选择版本](index.md#选择版本)。
 
+部署专业版或企业版时，请将下文两处社区版镜像地址都替换为交付给你的镜像和版本标签。提取配置模板的 `docker run` 命令和 Compose 的 `services.studio.image` 必须使用同一版本。首次登录时[配置商业授权](license.md)。
+
 使用 Docker Compose 部署单个 Studio 实例，数据库以 PostgreSQL 为例。已有数据库可以直接接入，配置项见[配置参考](../reference/config.md)。
 
 ### 准备环境
@@ -94,7 +96,7 @@ curl -fsSL https://get.nocobase.com/studio | sh -s -- --uninstall
 
 ### 准备配置文件
 
-从社区版镜像提取配置模板。
+从要部署的镜像提取配置模板。
 
 ```bash
 mkdir studio
@@ -304,13 +306,13 @@ curl -fsS http://localhost:13000/main/api/healthz
 
 ### 首次登录
 
-本机试用打开 `http://localhost:13000/main/`。团队使用时，按下文配置 HTTPS 地址。使用 `config.yml` 中 `users.initialAdmin` 的用户名和密码登录。
+本机试用打开 `http://localhost:13000/main/`。团队使用时，先[配置团队访问地址](#团队访问可选)。使用 `config.yml` 中 `users.initialAdmin` 的用户名和密码登录。
 
 ![使用初始管理员账号登录 Studio](https://static-docs.nocobase.com/studio-zh-login-20261111-normal-2x.webp)
 
 初始管理员配置仅在首次安装时生效。以后修改密码，使用「个人设置 › 账号与安全」。
 
-专业版和企业版使用交付的 License Key。管理员可在「设置 › 授权」查看授权状态和可用更新。初始化应用需要商业依赖时，在此配置对应的依赖访问凭据。
+使用专业版或企业版时，请通过已授权的域名登录并[激活 Studio](license.md)。
 
 **完成的标志**：管理员可以登录，项目列表为空，登录页没有注册入口。后续连接执行机和 CLI 时，使用包含 `/main` 的完整地址。
 

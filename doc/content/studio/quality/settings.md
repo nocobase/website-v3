@@ -1,6 +1,6 @@
 ---
 title: Quality settings
-description: Configure each test type, dimensions, and project standards, and view core scenarios.
+description: Configure test schedules, owners, scenario language, dimensions, and project standards.
 ---
 
 Open the project’s **Quality › Settings** tab to configure test triggers, owners, and dimensions. You need permission to manage quality settings.
@@ -20,17 +20,17 @@ Automatic tests are off for new projects. After enabling a trigger, select an **
 
 If the owner is deactivated or loses permission, automatic runs pause for that test type. The quality overview shows why and links to the owner setting.
 
+<span id="scenarios"></span>
+
 ## Scenario language
 
-Scenario language controls the language of newly generated core scenarios. If unset, it follows the instance's default language.
+Scenario language controls the language of newly generated core scenarios. If unset, it follows the instance's default language. See [Core scenarios](overview.md#scenarios) to review the results.
 
 ## Dimensions and Skills
 
 Functional checks are always enabled. For other dimensions, choose the applicable test types and bind a Skill; the Skill defines how the dimension tests and judges.
 
 To add a dimension, enter its name, choose a Skill from the library, and select the test types.
-
-New tests use an updated Skill version. Existing tests keep the version frozen at creation.
 
 ## Adjust project standards
 
@@ -39,16 +39,3 @@ To change a dimension’s standards, create a skill with your team’s rules and
 For example, the performance dimension's budgets live in its Skill's `budgets.json`, where API P95 response time defaults to at most 500 ms. Change it to 800 ms, and later tests judge against 800 ms.
 
 Only tests started after the change use the new standard; existing tests keep the Skill version from when they were created, and their results are never rewritten. See [Quality standards](standards.md) for the defaults.
-
-<h2 id="scenarios">Core scenarios</h2>
-
-Open **Quality › Core scenarios** to see scenarios, expected results, and their latest verification results by business function.
-
-![Core scenarios and their latest verification results](https://static-docs.nocobase.com/studio-en-quality-scenarios-20261111-normal-2x.webp)
-
-**Studio maintains core scenarios automatically; no one needs to curate them by hand**:
-
-- Development tasks that change a feature update its scenarios at the same time.
-- Project tests add missing scenarios and update outdated ones.
-
-Scenarios live in `.nb-studio/scenarios/` in the tested repository, so they are reviewed and versioned with the code. When a special business rule needs to be added, you can also describe it on a task and an Agent updates the scenarios.

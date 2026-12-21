@@ -12,11 +12,34 @@ Administrators add and maintain environments under **Hosted environments**. Each
 1. Select **Add environment** and enter a name and ID, such as **Staging** and `staging`.
 2. Choose its purpose and runtime mode.
 3. Set a public URL pattern, such as `https://apps.example.com/{appId}/`. Prepare DNS and certificates when using subdomains.
-4. Set application capacity, stop, and dormancy policies as needed. Test the connection and save.
+4. Set the application limit and idle stop and dormancy times as needed, then save.
 
-The default in-process mode runs application subprocesses and uses archive artifacts. With Docker hosting enabled, test applications can run in separate containers. This mode requires image artifacts and registry pull access. See [Configuration reference](../reference/config.md).
+The default **In process** mode uses release archives. Studio starts an App Host child process that can run several applications. For a separate container per test application, choose Docker and use image artifacts.
+
+The environment URL can include a path prefix such as `https://apps.example.com/test/{appId}/`. Forward that path through the reverse proxy.
 
 Deploy production on your own infrastructure rather than creating a production hosted environment here.
+
+### Host a test application in Docker
+
+You cannot change how an environment runs after creation. To switch from release archives to images, create a Docker test environment.
+
+1. Verify that Studio can reach Docker Engine on its host. In `config.yml`, enable Docker under `releases` and choose a fixed port. This example assumes the reverse proxy can reach the listener on the same loopback interface. Restart Studio after saving.
+
+   ```yaml
+   releases:
+     docker:
+       enabled: true
+       host: 127.0.0.1
+       port: 13200
+   ```
+
+2. In **Hosted environments**, add a Docker environment for testing. Set a public URL pattern such as `https://apps.example.com/{appId}/`. Forward that domain to the Docker listener (`127.0.0.1:13200` here). The main Studio port does not forward these requests.
+
+   ![Select Testing and Docker, then enter the public URL pattern](https://static-docs.nocobase.com/studio-en-test-host-20261218-c660b10226.webp)
+
+3. Choose or add a registry. Enter its URL, namespace, and pull credentials. Public images can use anonymous pulls. Test the connection and save.
+4. Deploy a release with an image artifact. Check the deployment record for a successful health check, then open the application. If the new container fails the check, the previous container continues serving requests.
 
 ## Manage preview applications
 
@@ -75,6 +98,8 @@ These values apply to the test application. Migrate any SQLite data you want to 
 ## Protected environments and approvals
 
 Enable protection and assign approvers to restrict test deployments. Members with deployment access can submit a request. Another approver reviews the application and artifact in the inbox. An eligible approver can deploy directly. Agent runs use the initiating member’s access. Approvals require a person.
+
+For unprotected environments, Studio keeps the generated initial administrator credentials until the app is deleted. In protected environments, save them in your team’s password manager before confirming **I’ve saved it**. A second confirmation deletes the stored credentials.
 
 ## Roll back
 

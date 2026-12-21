@@ -1,11 +1,23 @@
 ---
-title: Project settings
-description: Manage project members, repositories, and run variables.
+title: Manage projects
+description: Track project progress and manage members, repositories, and Agent variables.
 ---
 
-Project leads and administrators can change project settings. Open **Members** to manage access and **Settings** to configure development work.
+<span id="project-overview"></span>
+
+## Check project progress
+
+Open a project's **Overview** to see task counts, status distribution, and release progress. Unfinished setup appears under the next steps, such as adding a repository or configuring checks and previews.
+
+![Project overview with task and delivery progress](https://static-docs.nocobase.com/studio-en-project-overview-20261111-normal-2x.webp)
+
+Compare projects in [Delivery efficiency](../insights/efficiency.md). [Follow progress](../use/follow-progress.md) on individual issues or check pending changes in the [release overview](../release/overview.md).
+
+Testing and follow-up tasks use the same project task list. For test coverage and findings, open [Quality](../quality/overview.md).
 
 ## Members and visibility
+
+Project leads and administrators can change project settings. Open **Members** to manage access and **Settings** to configure development work.
 
 Search for existing members and add them to the project. New members must [join Studio](../setup/invite.md); an invitation can also assign them to a project.
 

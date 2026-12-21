@@ -34,6 +34,8 @@ For a repository at `https://git.example.com/gitlab/inventory-team/warehouse.git
 | Group | `inventory-team`, the group path in the repository URL. Include parent groups for a subgroup, such as `inventory-team/apps` |
 | Connection name | A recognizable label, such as Inventory team |
 
+GitLab 14.1 and later also accept a group member’s personal access token. Select the `api` scope and check the member’s project access. Studio acts with that account’s permissions. The steps below use a group access token.
+
 Creating a group token requires the Owner role in that group. On GitLab.com, group tokens require Premium or Ultimate. [GitLab group access tokens](https://docs.gitlab.com/user/group/settings/group_access_tokens/)
 
 1. Open the target group in GitLab. Go to **Settings › Access tokens** and select **Add new token**. Give the token a descriptive name.

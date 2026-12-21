@@ -1,5 +1,5 @@
 ---
-title: Agent configuration
+title: Configure the Agent team
 description: Configure available models, responsibilities, and the Lead Agent.
 ---
 

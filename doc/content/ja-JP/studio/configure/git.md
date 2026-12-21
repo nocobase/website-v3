@@ -34,6 +34,8 @@ GitHub App で GitHub または GitHub Enterprise Server に接続します。�
 | グループ | URL に含まれるグループのパス `inventory-team`。サブグループなら `inventory-team/apps` のように親から指定する |
 | 接続名 | 「在庫チーム」など、一覧で識別できる名前 |
 
+GitLab 14.1 以降では、グループメンバーの個人アクセストークンも使用できます。`api` スコープを選び、対象プロジェクトへのアクセス権を確認します。Studio はそのアカウントの権限で操作します。以下ではグループアクセストークンを使います。
+
 グループトークンの作成には、そのグループの Owner 権限が必要です。GitLab.com では Premium または Ultimate プランが必要です。[GitLab のグループアクセストークン](https://docs.gitlab.com/user/group/settings/group_access_tokens/)
 
 1. GitLab で対象グループの **Settings › Access tokens** を開き、**Add new token** を選びます。トークンには任意の名前を付けます。

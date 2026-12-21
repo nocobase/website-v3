@@ -93,7 +93,7 @@ proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
 
 ## 関連ドキュメント
 
-- デプロイの全体像：[本番デプロイ](index.md)
+- デプロイの全体像：[本番デプロイ](overview.md)
 - 各方式の手順：[Docker でデプロイ](docker.md)・[PM2 でデプロイ（app-installer）](pm2.md)
 - `app.publicOrigin` の設定と検証：[アプリ設定](../configuration.md)
 - ファイルサイズ上限の確認：[ファイルストレージ](../../foundation/file-storage.md)

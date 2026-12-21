@@ -1,5 +1,5 @@
 ---
-title: Agents
+title: Agents overview
 metaDescription: Overview of NocoBase 3's built-in Agents foundation, covering Chat Agents vs Coding Agents, the six System settings › AI pages, chat panel and /chat workspace, personal preferences, App CLI, and MCP access.
 ---
 

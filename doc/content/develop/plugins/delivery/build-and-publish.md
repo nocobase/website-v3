@@ -18,7 +18,7 @@ pnpm --filter @nocobase/app-plugin-announcements check
 pnpm build
 ```
 
-Verify the plugin's `dist/` exports, type declarations, compiled database migrations/seeds and `.manifest.json` checksums, and actual App runtime behavior, then deploy the App normally; see [Deployment](../../../manual/operations/deployment/index.md).
+Verify the plugin's `dist/` exports, type declarations, compiled database migrations/seeds and `.manifest.json` checksums, and actual App runtime behavior, then deploy the App normally; see [Deployment](../../../manual/operations/deployment/overview.md).
 
 ## Packaging rules: `peerDependencies`, tarballs, and `nocobase.ejectable`
 

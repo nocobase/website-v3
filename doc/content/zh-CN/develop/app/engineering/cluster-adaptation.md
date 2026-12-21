@@ -4,7 +4,7 @@ metaDescription: 使用 @nocobase/app-plugin-cluster-readiness、Redis 分布式
 minimumEdition: enterprise
 ---
 
-在负载均衡器后运行同一 NocoBase 3 应用的多个实例，核心前提是消除进程内本地状态，在扩容前将需要跨实例协作的能力切换为共享后端。本文聚焦应用代码改造、企业版插件注册、配置契约与跨实例验证；PM2 集群、Docker Compose、Kubernetes 与反向代理运维步骤见[集群部署](../../../manual/operations/cluster/index.md)和[部署](../../../manual/operations/deployment/index.md)。
+在负载均衡器后运行同一 NocoBase 3 应用的多个实例，核心前提是消除进程内本地状态，在扩容前将需要跨实例协作的能力切换为共享后端。本文聚焦应用代码改造、企业版插件注册、配置契约与跨实例验证；PM2 集群、Docker Compose、Kubernetes 与反向代理运维步骤见[集群部署](../../../manual/operations/cluster/overview.md)和[部署](../../../manual/operations/deployment/overview.md)。
 
 ## 无状态运行时约束
 
@@ -341,4 +341,4 @@ pnpm nocobase snowflake-worker release <worker-id> \
 | **Snowflake** | `mode: auto` 下 A 和 B 获得不同 `workerId`，并发创建记录无 ID 冲突 |
 | **文件存储** | 经 A 上传的文件可经 B 按原权限下载，后台任务可正常读取附件 |
 
-完成上述跨实例验证后，按[集群部署](../../../manual/operations/cluster/index.md)与[部署](../../../manual/operations/deployment/index.md)指引进行 PM2 集群、Docker Compose、Kubernetes 及反向代理上线。
+完成上述跨实例验证后，按[集群部署](../../../manual/operations/cluster/overview.md)与[部署](../../../manual/operations/deployment/overview.md)指引进行 PM2 集群、Docker Compose、Kubernetes 及反向代理上线。

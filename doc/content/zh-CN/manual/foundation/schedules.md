@@ -113,5 +113,5 @@ Agent 会按内置的定时任务 Skill 完成注册。完成后打开 **系统�
 - 配置定时任务的查看与管理权限：[角色与权限](roles-and-permissions.md)
 - 追踪启停、手动执行与重跑操作记录：[审计日志](audit-logs.md)
 - 在任务失败时发送站内信或邮件提醒：[通知](notifications.md)
-- 多实例集群部署与共享 Redis 配置：[集群部署](../operations/cluster/index.md)与[应用配置](../operations/configuration.md)
+- 多实例集群部署与共享 Redis 配置：[集群部署](../operations/cluster/overview.md)与[应用配置](../operations/configuration.md)
 - 面向开发者的任务注册与配置参考：[开发 › 定时任务](../../core/using-plugins/automation/scheduler.md)

@@ -11,7 +11,7 @@ NocoBase 3 应用由 **包依赖** 和 **复制到项目里的模板源码**（�
 
 | 你想做的事 | 在哪操作 | 对应做法 |
 | --- | --- | --- |
-| **发布自己的业务新版本** | 源码仓库 → 生产服务器 | 重新构建并按原方式更新生产（见[生产部署](deployment/index.md)） |
+| **发布自己的业务新版本** | 源码仓库 → 生产服务器 | 重新构建并按原方式更新生产（见[生产部署](deployment/overview.md)） |
 | **只更新某一个插件** | 源码仓库 | 运行 `pnpm nocobase plugin update <插件名>`（见[插件](../foundation/plugins.md)），验证后再部署 |
 | **升级 NocoBase 版本，或切换商业版本** | 源码仓库（独立分支）→ 验证 → 发布 | **本篇重点**：按模板做三方对比合并，保留业务代码后再部署上线 |
 
@@ -174,7 +174,7 @@ pnpm check
 
 ## 相关文档
 
-- 打包并发布新版本到生产服务器：[生产部署](deployment/index.md)
+- 打包并发布新版本到生产服务器：[生产部署](deployment/overview.md)
 - 单独启用、修复或更新单个插件：[插件](../foundation/plugins.md)
 - 核对升级前后的 `config.yml` 与配置校验：[应用配置](configuration.md)
 - 生产构建产物与进阶模板升级细节：[生产构建与模板升级](../../develop/app/engineering/build-and-upgrade.md)

@@ -67,7 +67,7 @@ metaDescription: System settings › File storage でストレージディスク
 | **Alibaba Cloud OSS（`oss`）** | Alibaba Cloud Object Storage Service | `bucket`、`region`（必ず `oss-<region>` 形式）、任意のカスタム HTTPS `domain`、AccessKey または ECS RAM Role（併用不可） |
 
 > [!TIP]
-> 複数インスタンスやコンテナ構成では、各インスタンスのローカルディスクが共有されないため、`local` ディスクに保存したファイルを別インスタンスから読み出せません。本番の複数インスタンス運用ではオブジェクトストレージ（`s3` / `oss`）または共有ボリュームを利用してください。詳しくは[クラスターデプロイ](../operations/cluster/index.md)を参照してください。
+> 複数インスタンスやコンテナ構成では、各インスタンスのローカルディスクが共有されないため、`local` ディスクに保存したファイルを別インスタンスから読み出せません。本番の複数インスタンス運用ではオブジェクトストレージ（`s3` / `oss`）または共有ボリュームを利用してください。詳しくは[クラスターデプロイ](../operations/cluster/overview.md)を参照してください。
 
 ### 既定ディスクの切り替えとファイルサイズ上限の調整
 
@@ -98,5 +98,5 @@ config.yml に Alibaba Cloud OSS のディスクを追加して既定ストレ�
 - Alibaba Cloud OSS・S3 連携のよくある質問：[ファイルは Alibaba Cloud OSS などのオブジェクトストレージに保存できますか？](../../faq/object-storage.md)
 - 閲覧・チェック権限の設定：[ロールと権限](roles-and-permissions.md)
 - ディスクチェックの実行履歴の確認：[監査ログ](audit-logs.md)
-- 設定レイヤーと複数インスタンス要件：[アプリ設定](../operations/configuration.md)・[クラスターデプロイ](../operations/cluster/index.md)
+- 設定レイヤーと複数インスタンス要件：[アプリ設定](../operations/configuration.md)・[クラスターデプロイ](../operations/cluster/overview.md)
 - 開発者向けのストレージドライバーとファイル API：[ファイルストレージとドライバー](../../core/framework/file-storage.md)・[ファイル](../../core/using-plugins/data-and-files/file-management.md)

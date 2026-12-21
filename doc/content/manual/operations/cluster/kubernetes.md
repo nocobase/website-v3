@@ -1,10 +1,9 @@
 ---
 title: Kubernetes and Helm deployment
 metaDescription: "Deploy multi-replica NocoBase 3 Enterprise on Kubernetes: manage namespaces, ConfigMap, Secret, and shared storage, run serialized migration Jobs, configure Deployments, readiness probes, and Ingress, handle rolling upgrades and rollbacks, and optionally package as a Helm Chart."
-minimumEdition: enterprise
 ---
 
-When your organization runs Kubernetes and needs multi-node high availability, automatic pod recovery, and standardized rollouts, deploy your [cluster-adapted](index.md) NocoBase 3 image as a multi-replica Deployment—and optionally wrap the verified manifests into a Helm Chart for multi-environment reuse.
+When your organization runs Kubernetes and needs multi-node high availability, automatic pod recovery, and standardized rollouts, deploy your [cluster-adapted](overview.md) NocoBase 3 image as a multi-replica Deployment—and optionally wrap the verified manifests into a Helm Chart for multi-environment reuse.
 
 ## Prerequisites and directory layout
 
@@ -19,7 +18,7 @@ kubectl get storageclass
 
 Verify four prerequisites before applying manifests:
 
-- **Cluster-adapted image**: Built for the cluster's CPU architecture with shared database, Redis (and RabbitMQ if needed), and Enterprise distributed plugins configured per [Cluster deployment overview](index.md), and pushed to your registry.
+- **Cluster-adapted image**: Built for the cluster's CPU architecture with shared database, Redis (and RabbitMQ if needed), and Enterprise distributed plugins configured per [Cluster deployment overview](overview.md), and pushed to your registry.
 - **Shared file storage**: Object storage (such as S3 or Alibaba Cloud OSS) is recommended. If using filesystem storage, provision a `ReadWriteMany` (RWX) StorageClass (such as NFS, CephFS, or cloud file storage).
 - **Ingress and TLS**: An Ingress Controller installed in the cluster along with your domain and TLS certificate.
 - **Dedicated manifest directory**: Keep all Kubernetes manifests in one working directory and exclude `secrets.env` in `.gitignore` so secrets never enter Git:
@@ -297,7 +296,7 @@ kubectl apply -f ingress.yml
 curl --fail https://apps.example.com/main/api/healthz
 ```
 
-After verifying the [two-instance acceptance checklist](index.md#two-instance-acceptance-checklist), delete one Pod in staging (`kubectl -n my-app delete pod '<pod-name>'`) and verify that the Deployment replaces it automatically while data and uploaded files remain intact.
+After verifying the [two-instance acceptance checklist](overview.md#two-instance-acceptance-checklist), delete one Pod in staging (`kubectl -n my-app delete pod '<pod-name>'`) and verify that the Deployment replaces it automatically while data and uploaded files remain intact.
 
 ## Scaling, rolling upgrades, and rollbacks
 
@@ -327,7 +326,7 @@ When reusing this deployment across staging, pre-production, and production, wra
 
 ## Related documentation
 
-- Cluster readiness checks, distributed backend selection, and two-instance verification: [Cluster deployment overview](index.md)
+- Cluster readiness checks, distributed backend selection, and two-instance verification: [Cluster deployment overview](overview.md)
 - Multi-instance hosting on traditional Linux servers: [PM2 cluster and Docker Compose](pm2-and-docker.md)
 - Configuration layers, environment variables, and master keys: [Application configuration](../configuration.md)
 - Reverse proxy headers, HTTPS, and WebSockets: [Reverse proxy and HTTPS](../deployment/reverse-proxy.md)

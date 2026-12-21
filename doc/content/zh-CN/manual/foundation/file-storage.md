@@ -67,7 +67,7 @@ metaDescription: 在 NocoBase 3「系统设置 › 文件存储」中查看存�
 | **阿里云 OSS（`oss`）** | 阿里云对象存储 | `bucket`、`region`（固定为 `oss-<region>`）、可选自定义 HTTPS `domain`，凭据支持 AccessKey 或 ECS RAM Role（二者不可混用） |
 
 > [!TIP]
-> 在多实例或容器化部署中，各实例本地文件系统彼此隔离，上传到 `local` 磁盘的文件无法被其他实例读取。生产环境多实例运行请切换至对象存储（`s3` / `oss`）或共享存储卷，详见[集群部署](../operations/cluster/index.md)。
+> 在多实例或容器化部署中，各实例本地文件系统彼此隔离，上传到 `local` 磁盘的文件无法被其他实例读取。生产环境多实例运行请切换至对象存储（`s3` / `oss`）或共享存储卷，详见[集群部署](../operations/cluster/overview.md)。
 
 ### 切换默认磁盘与调整单文件上限
 
@@ -98,5 +98,5 @@ metaDescription: 在 NocoBase 3「系统设置 › 文件存储」中查看存�
 - 了解阿里云 OSS 与 S3 接入的常见问答：[文件可以存到阿里云 OSS 等对象存储吗？](../../faq/object-storage.md)
 - 配置本页查看与检查权限：[角色与权限](roles-and-permissions.md)
 - 查看磁盘检查操作的留痕记录：[审计日志](audit-logs.md)
-- 了解 `config.yml` 配置层级与多实例部署要求：[应用配置](../operations/configuration.md)与[集群部署](../operations/cluster/index.md)
+- 了解 `config.yml` 配置层级与多实例部署要求：[应用配置](../operations/configuration.md)与[集群部署](../operations/cluster/overview.md)
 - 面向开发者的存储驱动与文件上传接口说明：[文件存储与驱动](../../core/framework/file-storage.md)与[文件](../../core/using-plugins/data-and-files/file-management.md)

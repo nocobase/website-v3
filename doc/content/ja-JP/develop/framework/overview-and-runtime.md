@@ -136,7 +136,7 @@ server/runtime.ts + server/config/
 
 リソースは、非同期のライフサイクルのフックで作成、確認、解放します。後片付けは、初期化が途中までの場合にも耐え、所有するリソースだけを閉じる必要があります。ホストの起動の方針、ヘルスチェック、プロセスの監視でも、内部の準備状態を考慮すべきです。
 
-サーバーのサービスとデプロイ方法については、[サービスコンテナ、トークン、DI](service-container.md) と [デプロイ](../../manual/operations/deployment/index.md) を参照してください。
+サーバーのサービスとデプロイ方法については、[サービスコンテナ、トークン、DI](service-container.md) と [デプロイ](../../manual/operations/deployment/overview.md) を参照してください。
 
 ## コマンドラインのランタイム
 

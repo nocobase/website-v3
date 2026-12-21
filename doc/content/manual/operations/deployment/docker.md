@@ -270,7 +270,7 @@ docker compose -p my-app up -d --force-recreate --wait --wait-timeout 180
 
 ## Related documentation
 
-- Deployment overview and comparison: [Production deployment](index.md)
+- Deployment overview and comparison: [Production deployment](overview.md)
 - Domain, HTTPS, and WebSocket proxy: [Configure reverse proxy and HTTPS](reverse-proxy.md)
 - Config layers, runtime store, and master keys: [Application configuration](../configuration.md)
-- Multi-instance scaling and Kubernetes: [Cluster deployment](../cluster/index.md)
+- Multi-instance scaling and Kubernetes: [Cluster deployment](../cluster/overview.md)

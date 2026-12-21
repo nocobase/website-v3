@@ -56,7 +56,7 @@ config:
 | [身份认证](../foundation/authentication.md)（`/settings/authentication`） | 账号密码注册与登录开关、密码重置、OAuth / SSO / LDAP 等认证方式 | 常用项即时生效，底层项需重启 |
 | [API 密钥](../foundation/api-keys.md)（`/settings/api-keys`） | 个人密钥最长/默认有效期、是否允许「与本人权限相同」、闲置自动停用天数 | 即时生效 |
 | [通知](../foundation/notifications.md)（`/settings/notifications`） | 站内信、邮件通道与发件服务、Webhook、短信、浏览器推送渠道 | 即时生效 |
-| [邮箱](../foundation/mail/index.md)（`/settings/mail`） | 邮箱服务商（OAuth / IMAP / SMTP）、同步间隔与批次等设置 | 即时生效 |
+| [邮箱](../foundation/mail/overview.md)（`/settings/mail`） | 邮箱服务商（OAuth / IMAP / SMTP）、同步间隔与批次等设置 | 即时生效 |
 | [定时任务](../foundation/schedules.md)（`/settings/schedules`） | 执行历史保留天数、单任务最大保留记录数等 | 即时生效（后端切换需重启） |
 | [AI › MCP](../foundation/agents/cli-and-mcp.md)（`/settings/mcp`） | 应用作为 MCP 服务的开关、请求限制与允许暴露的工具 | 即时生效 |
 | [审计日志](../foundation/audit-logs.md)（`/settings/system/audit-logs`，企业版） | 审计日志保留天数 | 即时生效 |
@@ -148,6 +148,6 @@ pnpm nocobase config store clear
 
 - 在线修改外观与默认语言：[外观](../foundation/appearance.md)
 - 配置本地磁盘与对象存储：[文件存储](../foundation/file-storage.md)
-- 生产上线与多实例部署：[生产部署](deployment/index.md)与[集群部署](cluster/index.md)
+- 生产上线与多实例部署：[生产部署](deployment/overview.md)与[集群部署](cluster/overview.md)
 - 完整配置字段字典、环境变量清单与 CLI 参考：[配置项参考](../../core/reference/configuration.md)与[命令行参考](../../core/reference/cli.md)
 - 为应用和插件新增配置段或扩展外部配置中心：[应用配置开发](../../core/developing-apps/configuration-and-settings.md)

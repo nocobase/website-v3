@@ -53,7 +53,7 @@ metaDescription: "在 NocoBase 3 系统设置 › 邮箱（/settings/mail）中�
 
 - **公网 HTTPS 与推送密钥**：开启 **即时接收新邮件** 需要配置公网可访问的 HTTPS Webhook 地址与推送密钥（32 至 128 位字母、数字、下划线或短横线）。首次启用时页面生成的 Google Cloud 完整推送地址仅显示一次，请立即复制保存。
 - **环境变量与配置锁定**：如果运维通过 `MAIL_*` 环境变量（如 `MAIL_AUTOMATIC_SYNC_INTERVAL_MS`、`MAIL_PUSH_WEBHOOK_SECRET`）或 `config.locked` 锁定了某项参数，对应行会显示为只读并标注来源，需调整部署配置后重启生效（详见[应用配置](../../operations/configuration.md)）。
-- **多实例部署**：多节点[集群部署](../../operations/cluster/index.md)下应配置共享任务队列（`MAIL_JOBS` 指向共享 Redis 后端），避免重复拉取或丢失推送续期。
+- **多实例部署**：多节点[集群部署](../../operations/cluster/overview.md)下应配置共享任务队列（`MAIL_JOBS` 指向共享 Redis 后端），避免重复拉取或丢失推送续期。
 
 ## 全站账号巡检与日志排障
 
@@ -71,6 +71,6 @@ metaDescription: "在 NocoBase 3 系统设置 › 邮箱（/settings/mail）中�
 - 成员连接邮箱与维护签名、模板、标签、活动：[邮箱设置](accounts.md)
 - 个人工作区收发与整理邮件：[收发邮件](workspace.md)
 - 跨成员检索与批量处理全团队邮件：[团队邮箱](team.md)
-- 了解邮箱权限划分与安全边界：[邮箱概览](index.md)
-- 调整环境变量、配置锁定与多实例队列：[应用配置](../../operations/configuration.md)、[集群部署](../../operations/cluster/index.md)
+- 了解邮箱权限划分与安全边界：[邮箱概览](overview.md)
+- 调整环境变量、配置锁定与多实例队列：[应用配置](../../operations/configuration.md)、[集群部署](../../operations/cluster/overview.md)
 - 面向开发者的自定义服务商与接口参考：[开发 › 邮件](../../../core/using-plugins/notifications/mail.md)

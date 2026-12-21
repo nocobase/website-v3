@@ -1,5 +1,5 @@
 ---
-title: 本番デプロイ
+title: 本番デプロイ概要
 metaDescription: 自社サーバーへ NocoBase 3 アプリを独立デプロイする手順の全体像。Docker と PM2（app-installer）の比較、事前準備、初回デプロイと新バージョン更新の違い、検証・ロールバック原則を整理します。
 ---
 
@@ -14,7 +14,7 @@ metaDescription: 自社サーバーへ NocoBase 3 アプリを独立デプロイ
 | **Docker** | 本番イメージをビルドし、Docker Compose で設定と永続データをマウントして起動 | コンテナやイメージレジストリ運用に慣れており、環境の再現性を重視する場合 | [Docker でデプロイ](docker.md) |
 | **PM2（`app-installer`）** | デプロイアーカイブをパッケージ化（または公開 npm アプリを指定）し、`app-installer` がリリース切替・バックアップ・PM2 を管理 | コンテナを使わず Linux サーバー上で Node.js プロセスを直接管理したい場合 | [PM2 でデプロイ（app-installer）](pm2.md) |
 
-いずれの方式でも、インターネットへ公開する場合はドメイン・HTTPS・リバースプロキシを組み合わせてください（[リバースプロキシと HTTPS の設定](reverse-proxy.md)）。複数サーバー構成や Kubernetes 運用は[クラスターデプロイ](../cluster/index.md)を参照してください。
+いずれの方式でも、インターネットへ公開する場合はドメイン・HTTPS・リバースプロキシを組み合わせてください（[リバースプロキシと HTTPS の設定](reverse-proxy.md)）。複数サーバー構成や Kubernetes 運用は[クラスターデプロイ](../cluster/overview.md)を参照してください。
 
 ## デプロイ前の準備
 
@@ -52,4 +52,4 @@ NocoBase 本体や公式プラグインのバージョンを上げる場合は�
 - Linux サーバーで Node.js プロセスを直接管理する：[PM2 でデプロイ（app-installer）](pm2.md)
 - ドメイン・HTTPS・WebSocket 転送を設定する：[リバースプロキシと HTTPS の設定](reverse-proxy.md)
 - 設定レイヤー・ランタイムストア・マスターキー管理：[アプリ設定](../configuration.md)
-- フレームワーク更新と複数インスタンス構成：[アップグレードと保守](../upgrade.md)・[クラスターデプロイ](../cluster/index.md)
+- フレームワーク更新と複数インスタンス構成：[アップグレードと保守](../upgrade.md)・[クラスターデプロイ](../cluster/overview.md)

@@ -1,10 +1,9 @@
 ---
 title: PM2 クラスターと Docker Compose 複数インスタンス
 metaDescription: "共有データベース、Redis、オブジェクトストレージ、Enterprise 分散プラグインを整備した NocoBase 3 アプリを、PM2 cluster モードまたは Docker Compose 複数レプリカで稼働・単発マイグレーション・スケールする方法を案内します。"
-minimumEdition: enterprise
 ---
 
-[クラスター構成概要](index.md)に沿って共有データベース、Redis（必要に応じ RabbitMQ）、オブジェクトストレージ、Enterprise 分散プラグインの登録を終え、本番 `config.yml` で `migrations.autoRun` と `seeds.autoRun` を `false` にした後は、**PM2 クラスターモード** または **Docker Compose 複数レプリカ** でマルチインスタンス運用を開始できます。
+[クラスター構成概要](overview.md)に沿って共有データベース、Redis（必要に応じ RabbitMQ）、オブジェクトストレージ、Enterprise 分散プラグインの登録を終え、本番 `config.yml` で `migrations.autoRun` と `seeds.autoRun` を `false` にした後は、**PM2 クラスターモード** または **Docker Compose 複数レプリカ** でマルチインスタンス運用を開始できます。
 
 > [!NOTE]
 > 1 台のサーバー上で PM2 マルチワーカーや Docker Compose 複数レプリカを動かす構成は、マルチコア活用や単一プロセス再起動時の可用性向上に有効ですが、サーバー本体障害は防げません。複数物理ノードでの耐障害性が必要な場合は、複数ホストへ展開して高可用ロードバランサーを前段に置くか、[Kubernetes と Helm デプロイ](kubernetes.md)を利用してください。
@@ -208,10 +207,10 @@ docker compose -p my-app ps
 ## リバースプロキシ連携と検証
 
 - **ロードバランサーへの登録**：PM2 `cluster` モードは `127.0.0.1:13000` を指定し、Docker Compose 複数レプリカは Nginx の `upstream` に各レプリカのポートを列挙します（または同一 Docker ネットワークからサービス名へ転送）。Compose のスケールや再作成でポートが変わった場合は上流設定を更新・リロードしてください。`/main` パスを維持し WebSocket アップグレードを有効化します（[リバースプロキシと HTTPS](../deployment/reverse-proxy.md)参照）。
-- **2 インスタンス検証**：`https://apps.example.com/main/settings/distributed` で **対応必須** が 0 件であることを確認し、[本番切り替え前の受け入れチェックリスト](index.md#本番切り替え前の受け入れチェックリスト)に沿ってログイン、ファイル、ジョブ、リアルタイム、片系停止を検証します。
+- **2 インスタンス検証**：`https://apps.example.com/main/settings/distributed` で **対応必須** が 0 件であることを確認し、[本番切り替え前の受け入れチェックリスト](overview.md#本番切り替え前の受け入れチェックリスト)に沿ってログイン、ファイル、ジョブ、リアルタイム、片系停止を検証します。
 
 ## 関連ドキュメント
 
-- 準備状況診断、分散プラグイン選定、受け入れチェックリスト：[クラスター構成概要](index.md)
+- 準備状況診断、分散プラグイン選定、受け入れチェックリスト：[クラスター構成概要](overview.md)
 - マルチノードオーケストレーションと Helm 運用：[Kubernetes と Helm デプロイ](kubernetes.md)
 - 単機デプロイの基礎とリバースプロキシ設定：[PM2 によるデプロイ](../deployment/pm2.md)、[Docker によるデプロイ](../deployment/docker.md)、[リバースプロキシと HTTPS](../deployment/reverse-proxy.md)

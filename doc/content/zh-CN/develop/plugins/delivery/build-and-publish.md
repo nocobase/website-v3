@@ -18,7 +18,7 @@ pnpm --filter @nocobase/app-plugin-announcements check
 pnpm build
 ```
 
-核对插件 `dist/` 中的公开导出、类型声明、编译后的数据库迁移/种子及 `.manifest.json` 校验清单，并在运行中的 App 验证业务流程后按常规方式部署，见[部署](../../../manual/operations/deployment/index.md)。
+核对插件 `dist/` 中的公开导出、类型声明、编译后的数据库迁移/种子及 `.manifest.json` 校验清单，并在运行中的 App 验证业务流程后按常规方式部署，见[部署](../../../manual/operations/deployment/overview.md)。
 
 ## 打包规则：`peerDependencies`、tarball 与 `nocobase.ejectable`
 

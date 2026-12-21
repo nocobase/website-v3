@@ -16,7 +16,7 @@ After signing in to a newly created app, the interface is organized into four ar
 
 ## Main menu and home
 
-By default, the left navigation sidebar contains **Home** (`/`) and **Mailboxes** (`/mail`, which switches the sidebar into the dedicated Mail workspace; see [Mail](../foundation/mail/overview.md)). Enabling optional or Enterprise plugins such as **Multi-app**, **Multi-portal**, or **Approvals** adds their workspace entries to the main menu as well (as shown in the Enterprise screenshot below). **Home** shows prompt guidance for your local Coding Agent along with shortcuts to built-in capabilities the signed-in user can open. Business pages built by a local Agent mount into this menu and respect each role's page permissions.
+By default, the left navigation sidebar contains **Home** (`/`) and **Mailboxes** (`/mailboxes`, which switches the sidebar into the dedicated Mail workspace; see [Mail](../foundation/mail/overview.md)). Enabling optional or Enterprise plugins such as **Multi-app**, **Multi-portal**, or **Approvals** adds their workspace entries to the main menu as well (as shown in the Enterprise screenshot below). **Home** shows prompt guidance for your local Coding Agent along with shortcuts to built-in capabilities the signed-in user can open. Business pages built by a local Agent mount into this menu and respect each role's page permissions.
 
 The bottom of the sidebar holds the **System settings** entry (which can be moved to the top bar or hidden under [Appearance](../foundation/appearance.md)) and the application edition and version badge.
 

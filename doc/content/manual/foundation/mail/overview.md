@@ -7,18 +7,18 @@ The **Mailboxes** foundation lets members connect their own **Gmail**, **Microso
 
 ## What the foundation includes
 
-New applications show **Mailboxes** (`/mail`) in the left main menu by default, with an unread count badge whenever unread mail is non-zero. The top-bar shortcut button is off by default and can be enabled or repositioned in menu configuration (see [Pages and menus](../pages-and-menus.md)).
+New applications show **Mailboxes** (`/mailboxes`) in the left main menu by default, with an unread count badge whenever unread mail is non-zero. The top-bar shortcut button is off by default and can be enabled or repositioned in menu configuration (see [Pages and menus](../pages-and-menus.md)).
 
 Opening **Mailboxes** switches the left navigation to a dedicated Mail workspace sidebar connecting four core surfaces:
 
 | Section | Route | Audience and purpose |
 | --- | --- | --- |
-| **[Mail workspace](workspace.md)** | `/mail` | Members send, receive, and organize multi-account mail, schedule or send separately, filter by customer address or `@domain`, and attach private notes, to-dos, and labels |
-| **[Team mailboxes](team.md)** | `/mail/team` | Authorized managers, support/sales leads, and compliance reviewers search synced correspondence across members read-only or run permitted batch actions |
-| **[Mail settings](accounts.md)** | `/mail/accounts` | Members connect personal mailboxes, pick initial sync dates and folders, maintain signatures, variable-driven templates, and labels, and inspect or retry personal send and sync activity (legacy `/me/mail` redirects here) |
+| **[Mail workspace](workspace.md)** | `/mailboxes` | Members send, receive, and organize multi-account mail, schedule or send separately, filter by customer address or `@domain`, and attach private notes, to-dos, and labels |
+| **[Team mailboxes](team.md)** | `/mailboxes/team` | Authorized managers, support/sales leads, and compliance reviewers search synced correspondence across members read-only or run permitted batch actions |
+| **[Mail settings](accounts.md)** | `/mailboxes/accounts` | Members connect personal mailboxes, pick initial sync dates and folders, maintain signatures, variable-driven templates, and labels, and inspect or retry personal send and sync activity (legacy `/me/mail` redirects here) |
 | **[Providers and administration](admin.md)** | `/settings/mail` | Administrators configure Gmail, Microsoft 365, and IMAP / SMTP providers, tune global sync, log retention, and instant-push settings, and monitor all accounts, sync logs, and send logs |
 
-Members who have **Team mailboxes** permission without personal mailbox access land directly on **Team mailboxes** when opening `/mail`. Navigating across these Mail pages keeps the sidebar accounts, unread counts, and any active composer state intact. Even if an application turns off the dedicated workspace sidebar in menu configuration, Mail pages retain their built-in navigation.
+Members who have **Team mailboxes** permission without personal mailbox access land directly on **Team mailboxes** when opening `/mailboxes`. Navigating across these Mail pages keeps the sidebar accounts, unread counts, and any active composer state intact. Even if an application turns off the dedicated workspace sidebar in menu configuration, Mail pages retain their built-in navigation. Links to the former `/mail`, `/mail/team`, and `/mail/accounts` addresses open the matching page.
 
 ## Quickest setup path
 

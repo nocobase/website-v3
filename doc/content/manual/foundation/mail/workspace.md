@@ -1,15 +1,15 @@
 ---
 title: Mail workspace
-metaDescription: "Use the NocoBase 3 Mail workspace (/mail) to send, receive, and organize multi-account email, filter by exact address or domain, use drafts, scheduled send, and send separately, and add local private notes, to-dos, and labels."
+metaDescription: "Use the NocoBase 3 Mail workspace (/mailboxes) to send, receive, and organize multi-account email, filter by exact address or domain, use drafts, scheduled send, and send separately, and add local private notes, to-dos, and labels."
 ---
 
-Once a mailbox is connected in [Mail settings](accounts.md), members open **Mailboxes** (`/mail`) from the left main menu to handle day-to-day email across their own accounts inside a dedicated workspace. For cross-member search and review, see [Team mailboxes](team.md).
+Once a mailbox is connected in [Mail settings](accounts.md), members open **Mailboxes** (`/mailboxes`) from the left main menu to handle day-to-day email across their own accounts inside a dedicated workspace. For cross-member search and review, see [Team mailboxes](team.md).
 
 ## Workspace layout and multi-account switching
 
 Entering **Mailboxes** replaces the main application menu with Mail's dedicated workspace sidebar so the interface never shows nested double sidebars:
 
-![The Mail workspace with the dedicated sidebar and footer entries on the left, the conversation list with labels, attachments, and thread counts in the middle, and a multi-message thread with to-do status and a private note on the right](/assets/manual/foundation/mail-workspace.webp)
+![The Mail workspace with the dedicated sidebar and footer entries on the left, the conversation list with account tags, labels, attachments, and thread counts in the middle, and a multi-message thread with to-do status and a private note on the right](/assets/manual/foundation/mail-workspace.webp)
 
 - **Top actions and account selector**: The top provides **Back** (to return to the main menu) and **Compose**, followed by an account picker that switches between **All accounts** and any single connected mailbox.
 - **Unified views and custom folders**: With **All accounts** selected, the top aggregates **Inbox**, **Unread**, **Starred**, **Sent**, **Drafts**, **Archive**, **Spam**, and **Trash** across accounts, while custom folders expand per account below. Collapsing the desktop sidebar to icon mode preserves hover labels and unread dots.

@@ -99,59 +99,64 @@
     }
   },
   {
-    "file": "/assets/manual/foundation/approvals/designer-flow.png",
+    "file": "/assets/manual/foundation/approvals/designer-flow.webp",
     "width": 2880,
     "height": 1800,
     "interfaceLanguage": "en-US",
     "caption": {
-      "en": "The flow diagram: manager review, finance review by amount, and a copy.",
-      "zh-CN": "流程图：经理审批、按金额的财务审批和抄送。",
-      "ja-JP": "フロー図：マネージャー承認、金額による財務承認、CC。"
-    }
+      "en": "The flowchart on the \"Flow design\" tab: manager review and a finance review branch by amount, with the start node's settings on the right",
+      "zh-CN": "“流程设计”页签的流程图：经理审批和按金额分支的财务审批，右侧是发起节点的设置",
+      "ja-JP": "「Flow design」タブのダイアグラム。マネージャーの承認と金額による分岐の財務承認。右側は申請ノードの設定"
+    },
+    "edition": "professional"
   },
   {
-    "file": "/assets/manual/foundation/approvals/designer-assignee.png",
+    "file": "/assets/manual/foundation/approvals/designer-assignee.webp",
     "width": 2880,
     "height": 1800,
     "interfaceLanguage": "en-US",
     "caption": {
-      "en": "The Manager review node settings: assignee, approval mode and allowed actions.",
-      "zh-CN": "经理审批节点的设置：处理人、审批方式和可用操作。",
-      "ja-JP": "Manager review ノードの設定：処理者、承認方式、使える操作。"
-    }
+      "en": "Settings of the manager review node: handlers, review mode and available actions",
+      "zh-CN": "经理审批节点的设置：处理人、审批方式和可用操作",
+      "ja-JP": "マネージャー承認ノードの設定。処理者、承認方式、利用できる操作"
+    },
+    "edition": "professional"
   },
   {
-    "file": "/assets/manual/foundation/approvals/designer-permissions.png",
+    "file": "/assets/manual/foundation/approvals/designer-permissions.webp",
     "width": 2880,
     "height": 1800,
     "interfaceLanguage": "en-US",
     "caption": {
-      "en": "The Fields tab of Finance review: hidden, read, edit or required per field.",
-      "zh-CN": "财务审批节点的“字段”页签：每个字段可选隐藏、只读、可编辑或必填。",
-      "ja-JP": "Finance review の Fields タブ：項目ごとに非表示、閲覧、編集、必須を選びます。"
-    }
+      "en": "The \"Fields\" tab of the finance review node, where each field can be hidden, read-only, editable or required",
+      "zh-CN": "财务审批节点的“字段”页签，每个字段可选隐藏、只读、可编辑或必填",
+      "ja-JP": "財務承認ノードの「Fields」タブ。各フィールドで非表示、読み取り専用、編集可能、必須を選べる"
+    },
+    "edition": "professional"
   },
   {
-    "file": "/assets/manual/foundation/approvals/designer-form-fields.png",
+    "file": "/assets/manual/foundation/approvals/designer-form-fields.webp",
     "width": 2880,
     "height": 1800,
     "interfaceLanguage": "en-US",
     "caption": {
-      "en": "The Form fields tab with the field list and a start form preview.",
-      "zh-CN": "“表单字段”页签：字段列表和发起表单预览。",
-      "ja-JP": "Form fields タブ：項目一覧と申請フォームのプレビュー。"
-    }
+      "en": "The \"Form fields\" tab: the field list on the left and the start form preview on the right",
+      "zh-CN": "“表单字段”页签：左侧是字段列表，右侧是发起表单预览",
+      "ja-JP": "「Form fields」タブ。左側にフィールド一覧、右側に申請フォームのプレビュー"
+    },
+    "edition": "professional"
   },
   {
-    "file": "/assets/manual/foundation/approvals/designer-notifications.png",
+    "file": "/assets/manual/foundation/approvals/designer-notifications.webp",
     "width": 2880,
     "height": 1800,
     "interfaceLanguage": "en-US",
     "caption": {
-      "en": "The Notifications tab with recipients, channels and text source per event.",
-      "zh-CN": "“通知”页签，按事件列出接收人、渠道和文案来源。",
-      "ja-JP": "Notifications タブ：イベントごとの受信者、チャネル、文面の出所。"
-    }
+      "en": "The \"Notifications\" tab, listing recipients, channels and text source by event",
+      "zh-CN": "“通知”页签，按事件列出接收人、发送渠道和文案来源",
+      "ja-JP": "「Notifications」タブ。イベントごとに受信者、送信チャネル、文面の出所が一覧表示されている"
+    },
+    "edition": "professional"
   },
   {
     "file": "/assets/manual/foundation/approvals/version-history.png",
@@ -162,6 +167,150 @@
       "en": "Version history: V2 is a draft with Activate version and Delete version; V1 is active.",
       "zh-CN": "版本历史：V2 是草稿，行菜单有“启用此版本”和“删除版本”；V1 是当前版本。",
       "ja-JP": "バージョン履歴：V2 は Draft で Activate version と Delete version があり、V1 が Active です。"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/designer-actions.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "caption": {
+      "en": "\"What they can do\" on the finance review node, with Ask for feedback and Adding signers switched on",
+      "zh-CN": "财务审批节点的“可以做什么”：打开了征询意见和加签",
+      "ja-JP": "財務承認ノードの「What they can do」。Ask for feedback と Adding signers をオンにした状態"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/enable-version.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "caption": {
+      "en": "The Pro confirmation when enabling V1 for the first time, with Also enable this approval flow checked",
+      "zh-CN": "专业版第一次启用 V1 的确认弹窗，勾选了“同时启用此审批流程”",
+      "ja-JP": "プロフェッショナル版で V1 を初めて有効にするときの確認ダイアログ。Also enable this approval flow がオン"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/use-version.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "caption": {
+      "en": "The confirmation after clicking Use this version in Pro: the test warning and the change summary compared with the current version",
+      "zh-CN": "专业版点“使用此版本”后的确认弹窗：测试提醒和与当前版本相比的变更摘要",
+      "ja-JP": "プロフェッショナル版で Use this version をクリックした後の確認ダイアログ。テストの警告と、現在のバージョンと比べた変更の概要"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/git-deliveries.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "caption": {
+      "en": "Version history: expanded Git deliveries list two startup imports, V2 is not enabled yet, and the current V1 is below",
+      "zh-CN": "版本历史：展开的 Git 交付记录列出两次启动导入，V2 尚未启用，下方是当前的 V1",
+      "ja-JP": "バージョン履歴。展開した Git deliveries に起動時のインポートが 2 件あり、V2 はまだ有効になっておらず、下に現在の V1 がある"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/compare-versions.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "caption": {
+      "en": "V2 compared with V1: changes listed by nodes, settings, texts and files",
+      "zh-CN": "V2 与 V1 的比较：按节点、设置、文案和文件列出变化",
+      "ja-JP": "V2 と V1 の比較。ノード、設定、テキスト、ファイルごとに変更が一覧表示される"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/task-more-menu.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "caption": {
+      "en": "The Pro task card: the More menu holds Transfer and Add signer, next to the Ask for feedback button added by the expense claim example",
+      "zh-CN": "专业版的任务卡片：更多菜单里有转交和加签，旁边是报销示例添加的“征询意见”按钮",
+      "ja-JP": "プロフェッショナル版のタスクカード。More メニューに Transfer と Add signer があり、隣に経費精算サンプルが追加した Ask for feedback ボタンがある"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/transfer-dialog.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "caption": {
+      "en": "The Transfer dialog: choose who takes over and add a note",
+      "zh-CN": "转交弹窗：选择接手的人并填写说明",
+      "ja-JP": "Transfer ダイアログ。引き継ぐ人を選び、メモを入力する"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/add-signer-dialog.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "caption": {
+      "en": "The Add signer dialog: choose the signer and add a comment; after you approve, the signer handles it before the next step",
+      "zh-CN": "加签弹窗：选择加签人并填写意见，你同意后由加签人先处理，再进入下一步",
+      "ja-JP": "Add signer ダイアログ。追加する人を選んで意見を入力する。あなたが承認した後、追加した人が先に処理してから次のステップへ進む"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/delegation-new.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "caption": {
+      "en": "New delegation: choose the delegate, the dates and the time zone, with a preview of the period below",
+      "zh-CN": "新建委托：选择代理人、起止日期和时区，下方预览生效时段",
+      "ja-JP": "New delegation。代理人、期間、タイムゾーンを選び、下に有効期間のプレビューが表示される"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/delegations.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "caption": {
+      "en": "My delegations on the Approval delegation page: one upcoming delegation that can be edited or canceled",
+      "zh-CN": "“审批委托”页的“我的委托”：一条即将开始的委托，可以编辑或取消",
+      "ja-JP": "Approval delegation ページの My delegations。開始前の代理が 1 件あり、編集や取り消しができる"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/custom-action-dialog.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "caption": {
+      "en": "Finance chooses the manager and writes a question in the Ask for feedback dialog",
+      "zh-CN": "财务在征询意见弹窗里选择经理并填写问题",
+      "ja-JP": "財務担当が Ask for feedback ダイアログでマネージャーを選び、質問を入力する"
+    }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/custom-action-activity.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "caption": {
+      "en": "After the manager replies, the question and answer appear in the activity at the finance step",
+      "zh-CN": "经理答复后，问答显示在财务这一步的动态里",
+      "ja-JP": "マネージャーが回答すると、質問と回答が財務のステップのアクティビティに表示される"
     }
   }
 ]

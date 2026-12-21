@@ -60,50 +60,90 @@ CC 受信者は承認申請を閲覧し（フィールドは CC ノードのフ�
 
 ## カスタム承認操作を追加する
 
-組み込みの操作で足りない場合は、プラグインのコードで独自の操作を登録できます。コミュニティ版とプロフェッショナル版の両方でサポートされています。経費精算を例にします。財務が承認するとき、ある費用についてマネージャーに補足説明を求めたいものの、承認申請全体を差し戻したくはありません。サンプルプラグインはそのために 2 つの操作を登録します。
+組み込みの操作で足りない場合は、プラグインのコードで独自の操作を登録できます。コミュニティ版とプロフェッショナル版の両方で使えます。経費精算を例にします。財務承認のとき、財務担当は承認申請全体を差し戻さずに、先に承認したマネージャーに確認したいとします。プロフェッショナル版のサンプルプラグイン `@nocobase/app-plugin-approval-flows-example` は、このために 2 つの操作を登録しています。
 
-- **Request clarification**（`example.consult`）: 財務のステップで処理待ちの処理者が、このラウンドより前の承認者または CC 受信者を選び、質問を入力します。
-- **Reply**（`example.reply`）: 質問を受けた人が、同じタスクがまだ処理待ちの間に 1 回返信します。「Request clarification」と同じスイッチを共有します。
+- **Ask for feedback**（意見を求める、`example.consult`）: 承認ノードまたは処理ノードで処理待ちの処理者が、このラウンドですでに処理した人または CC の参加者を選び、質問を書きます。
+- **Reply to question**（質問に回答、`example.reply`）: 質問された人が承認申請のヘッダーから 1 回回答します。質問した人のタスクがまだ処理待ちであることが条件です。「Ask for feedback」とスイッチを共有します。
 
-質問、返信、双方のユーザーは承認申請のアクティビティに表示され、承認申請を閲覧できるユーザー全員に見えます。この 2 つの操作は追加の閲覧権限を付与せず、票として数えられず、処理者を変えず、承認の結論にも影響しません。
+質問、回答、双方の名前は承認申請のアクティビティに表示され、承認申請を閲覧できる人全員に見えます。この 2 つの操作は追加の閲覧権限を与えず、票として数えられず、処理者を変えず、承認の結論にも影響しません。
+
+![財務担当が Ask for feedback ダイアログでマネージャーを選び、質問を入力する](/assets/manual/foundation/approvals/custom-action-dialog.webp)
+
+![マネージャーが回答すると、質問と回答が財務のステップのアクティビティに表示される](/assets/manual/foundation/approvals/custom-action-activity.webp)
 
 カスタム操作は 3 つの部分で構成されます。サーバー側で操作のロジックを登録し、クライアント側でボタンを登録し、承認のバージョンでノードに対して有効にします。
 
 ### サーバー側で操作を登録する
 
-プラグインのサーバー側 Provider の `boot()` で `registerApprovalAction` を呼び出し、返された登録解除関数を保持して `shutdown()` で呼び出します。
+プラグインのサーバー側 Provider の `boot()` で通知イベントと操作を登録し、`registerApprovalAction` が返す登録解除関数を保存して、`shutdown()` で呼び出します。以下のコードはサンプルプラグインの `server/consultation.ts` を簡略化したもので、「Ask for feedback」だけを残しています。「Reply to question」も同じ書き方で、`switchKey: 'example.consult'` でスイッチを共有し、`target` は `document`、`roles` は `['assignee', 'cc']` です。
 
 ```ts
-import { registerApprovalAction } from '@nocobase/app-plugin-approvals/server';
+import {
+  ApprovalFlowsError,
+  registerApprovalAction,
+  registerApprovalNoticeEvent,
+  type ApprovalActionContext,
+} from '@nocobase/app-plugin-approvals/server';
 import type { AppPluginApplication } from '@nocobase/app-server/plugins';
 import { ServiceProvider } from '@nocobase/service-provider';
 import { z } from 'zod';
+
+const askLabel = { 'en-US': 'Ask for feedback', 'zh-CN': '征询意见', 'ja-JP': '意見を求める' };
+
+// 質問できる人：このラウンドですでに処理した承認者と処理者、および CC の参加者。自分と自動処理のタスクは除く
+function recipients(ctx: ApprovalActionContext) {
+  if (ctx.task?.kind !== 'main') return [];
+  const people = new Set<string>();
+  for (const t of ctx.tasks) {
+    if (
+      t.assigneeId &&
+      t.assigneeId !== ctx.actorId &&
+      ctx.participants.has(t.assigneeId) &&
+      !t.auto &&
+      (t.kind === 'cc' || ['approved', 'done', 'agreed', 'disagreed'].includes(t.status))
+    )
+      people.add(t.assigneeId);
+  }
+  return [...people].map((id) => ({ id, userId: id }));
+}
 
 export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication> {
   public readonly name: string = '@example/approval-consult';
   private unregister?: () => void;
 
-  public override boot(): Promise<void> {
+  public override async boot(): Promise<void> {
+    // 通知には登録済みの通知イベントを使う
+    await registerApprovalNoticeEvent(this.app, {
+      event: 'example.consult',
+      context: 'todo',
+      contributor: '@example/approval-consult',
+      contributorLabel: 'Approval example',
+      name: askLabel['en-US'],
+      trigger: 'A reviewer asks for feedback',
+      recipients: 'Selected participant',
+      variables: [],
+      locales: Object.keys(askLabel),
+      defaults: (locale) => ({
+        title: askLabel[locale as keyof typeof askLabel] + ' ({{document.title}})',
+        body: '{{actor.nickname}}\n{{action.comment}}',
+      }),
+    });
     this.unregister = registerApprovalAction(this.app, {
       key: 'example.consult',
-      label: { 'en-US': 'Request clarification', 'zh-CN': '请求补充说明' },
+      label: askLabel,
       target: 'task',
-      nodes: ['approve'],
+      nodes: ['approve', 'handle'],
       roles: ['assignee'],
       statuses: ['running'],
       bumpRevision: false,
       schema: z.strictObject({
-        recipient: z.string(),
-        comment: z.string().trim().min(1).max(4000),
+        recipient: z.string().min(1),
+        comment: z.string().trim().min(1).max(2000),
       }),
-      // 質問できる人を列挙する: このラウンドより前の承認者と CC 受信者
-      available: (context) =>
-        [...context.participants]
-          .filter((id) => id !== context.actorId)
-          .map((id) => ({ id, userId: id })),
-      execute: (context, { recipient, comment }) => {
-        if (!context.participants.has(recipient)) {
-          throw new Error('The recipient is not a participant of this round');
+      available: recipients,
+      execute(ctx, { recipient, comment }) {
+        if (!recipients(ctx).some((p) => p.id === recipient)) {
+          throw new ApprovalFlowsError('INVALID_ASSIGNEE', 'Select a previous reviewer or copied participant.');
         }
         return {
           data: { recipient, comment },
@@ -111,7 +151,6 @@ export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication
         };
       },
     });
-    return Promise.resolve();
   }
 
   public override async shutdown(): Promise<void> {
@@ -134,21 +173,31 @@ export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication
 | `schema` | 入力の検証ルール |
 | `available` | 任意。使えるかどうか、または選択肢（質問できる人など）を返す。純粋関数に保つ |
 | `execute` | 操作を実行し、アクティビティに書き込む公開フィールド `data` を返す。通知が必要な場合は `notify` を返す |
-| `switchKey` | 任意。登録済みの別の操作とスイッチを共有する。例: 「Reply」が「Request clarification」のスイッチを共有する |
+| `switchKey` | 任意。登録済みの別の操作とスイッチを共有する。例: 「Reply to question」が「Ask for feedback」のスイッチを共有する |
 
 `execute` では、読み取り専用のこのラウンド、タスク、参加者、以前の拡張イベントに照らして入力をもう一度確認します。コールバック内で外部への副作用を起こさないでください。事前チェックでは実行後にロールバックされ、テストでも同じコードが実行されます。通知はトランザクションのコミット後に送られます。`notify.event` には登録済みの通知イベントを使い（[カスタム通知イベント](hooks.md#カスタム通知イベント)を参照）、まだ参加しているユーザーにだけ送ります。操作でタスクやフローの進み方を変更することはできません。
 
 ### クライアント側でボタンを登録する
 
-クライアントプラグインの初期化時に `registerApprovalActionButton` を呼び出します。`key` はサーバー側と同じにします。
+クライアント側プラグインの初期化時に `registerApprovalActionButton` を呼び出します。`key` はサーバー側と同じです。サンプルプラグインは「Ask for feedback」をタスクカードに、「Reply to question」を詳細ページのヘッダーに置き、2 つのボタンで相手（または回答する質問）を選んで本文を書くフォームを共有しています。
 
 ```ts
 import { registerApprovalActionButton } from '@nocobase/app-plugin-approvals/client';
+import { ConsultationForm, Activity } from './consultation';
 
 registerApprovalActionButton({
   key: 'example.consult',
-  label: { 'en-US': 'Request clarification', 'zh-CN': '请求补充说明' },
   position: 'task',
+  label: { 'en-US': 'Ask for feedback', 'zh-CN': '征询意见', 'ja-JP': '意見を求める' },
+  form: ConsultationForm,
+  activity: Activity,
+});
+registerApprovalActionButton({
+  key: 'example.reply',
+  position: 'header',
+  label: { 'en-US': 'Reply to question', 'zh-CN': '答复征询', 'ja-JP': '質問に回答' },
+  form: ConsultationForm,
+  activity: Activity,
 });
 ```
 
@@ -176,7 +225,7 @@ registerApprovalActionButton({
 
 ```json
 {
-  "title": "Finance asks the manager for clarification",
+  "title": "Finance asks the manager for feedback",
   "steps": [
     { "action": "submit", "values": { "title": "Booth", "amount": 2400, "expenseType": "travel" } },
     { "action": "approve", "as": "mike" },

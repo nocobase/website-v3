@@ -49,7 +49,7 @@ Open your request in "Started by me":
 
 Open the request in "Waiting for me". The bottom of the task card (the bottom action bar on mobile) lists the actions available to you in this step; what appears on screen is what applies:
 
-![Request details opened by a handler, with a comment box and Approve, Reject, Return and Comment buttons on the task card](/assets/manual/foundation/approvals/document-handler.png)
+![Request details opened by a handler: the task card has a comment box and the Approve, Reject and Return buttons, and the comment box for everyone is below Activity on the right](/assets/manual/foundation/approvals/document-handler.png)
 
 | Action | Description |
 | --- | --- |
@@ -57,13 +57,19 @@ Open the request in "Waiting for me". The bottom of the task card (the bottom ac
 | Reject | The request ends immediately and does not go back to the applicant; when you only want the applicant to make changes, use "Return". When voting by ratio or count, a rejection counts as one vote against |
 | Complete | Used in handling nodes: fill in the result and complete |
 | Return | Return to the applicant or an earlier step; a comment is required |
-| Transfer (Pro) | Someone you choose handles this step instead of you; a node can turn off transfers |
-| Add signer (Pro) | Ask someone else to handle it with you: "the added signer handles it and the flow moves on", or "the added signer gives an opinion and it comes back to you", as the approval's settings decide. Fill in this step's required fields before adding a signer |
-| Comment | Only leaves a message without changing the flow; everyone who can see the request can see it |
+| Transfer (Pro) | In the **More** menu. Someone you choose handles this step instead of you; a node can turn off transfers |
+| Add signer (Pro) | In the **More** menu. Ask someone else to handle it with you: "the added signer handles it and the flow moves on", or "the added signer gives an opinion and it comes back to you", as the approval's settings decide. Fill in this step's required fields before adding a signer |
+| Comment | Write it in the comment box below **Activity** on the right and click **Send**. Only leaves a message without changing the flow; everyone who can see the request can see it |
 
-An approval may also add custom actions to a step, such as "Request clarification" in the finance step. The buttons appear together with the other actions; use them as the approval describes.
+![The Pro task card: the More menu holds Transfer and Add signer, next to the Ask for feedback button added by the expense claim example](/assets/manual/foundation/approvals/task-more-menu.webp)
 
-After you write a comment in "Comment" on the task card, approving includes it directly, and the dialogs for rejecting, returning, transferring and adding signers are prefilled with it. When returning, choose in the dialog whether to return to the applicant or to an earlier step the request went through:
+![The Transfer dialog: choose who takes over and add a note](/assets/manual/foundation/approvals/transfer-dialog.webp)
+
+![The Add signer dialog: choose the signer and add a comment; after you approve, the signer handles it before the next step](/assets/manual/foundation/approvals/add-signer-dialog.webp)
+
+A plugin in the application may also add [custom actions](../../../core/using-plugins/approvals/actions.md) to a step; their buttons appear with the other actions. For example, the expense claim example offers **Ask for feedback** at finance review: finance asks an earlier reviewer or a copied participant a question, that person answers with **Reply to question** in the request header, the exchange is recorded in the activity, and the request stays at its step.
+
+After you write a comment in **Comment on this step** on the task card, approving includes it directly, and the dialogs for rejecting, returning, transferring and adding signers are prefilled with it. When returning, choose in the dialog whether to return to the applicant or to an earlier step the request went through:
 
 ![The return dialog, where you can return to the applicant or the manager review step and enter a return comment](/assets/manual/foundation/approvals/return-dialog.png)
 
@@ -75,7 +81,19 @@ After you handle one, the page offers **Next item**, which opens the next reques
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-When you travel or take leave, add a delegation rule in **Approval delegation** in your personal settings to hand your to-dos to a delegate. The delegate sees these to-dos in "Waiting for me", and their handling is marked as on your behalf; you can view them in "Delegated" but cannot handle them. If the delegate transfers one on, the new handler does not inherit the delegation.
+When you travel or take leave, open **Delegation › Approval delegation** in the approval center sidebar (`/approvals/delegations`) and click **New delegation**: choose the delegate, the dates (first and last day included) and the time zone. After you save, approvals that reach you during that period go to the delegate. Tasks you already have stay with you, and steps whose node turns off "Allow delegation" still need you.
+
+![New delegation: choose the delegate, the dates and the time zone, with a preview of the period below](/assets/manual/foundation/approvals/delegation-new.webp)
+
+The Approval delegation page has three tabs:
+
+- **My delegations**: your delegations grouped as in effect, upcoming and ended; you can edit or cancel them.
+- **Delegated to me**: periods others have delegated to you. The delegate sees these to-dos in "Waiting for me", and their handling is marked as on the other person's behalf.
+- **Delegated approvals**: requests handed to your delegate; you can view them but cannot handle them.
+
+![My delegations on the Approval delegation page: one upcoming delegation that can be edited or canceled](/assets/manual/foundation/approvals/delegations.webp)
+
+If the delegate transfers one on, the new handler does not inherit the delegation.
 
 ## Copies and read status
 

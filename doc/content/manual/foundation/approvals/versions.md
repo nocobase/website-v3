@@ -18,9 +18,13 @@ Each approval can have several versions, and each version is a complete definiti
 Whether it is an import at application startup or, with Pro, importing an approval directory or ZIP, `push --as version` or an online check, a delivery only creates or reuses a candidate version; it never becomes the current version by itself. Someone with the "Manage approval flows" permission reviews it in the version history and chooses to use it:
 
 - Community: click **Activate version** in the candidate's row menu.
-- Pro: click **Use this version** in the designer or version history. The confirmation dialog lists the changes compared with the current version, the data it will access and the latest test results; it warns you when tests failed or there are none, and the version history records the test results at that moment. An Agent cannot do this for you.
+- Pro: click **Use this version** in the designer or version history. The confirmation dialog lists the changes compared with the current version, the data it will access and the latest test results; it warns you when tests failed or there are none, and the version history records the test results at that moment. The dialog is titled with the version, such as "Enable V2?"; click **Enable** to confirm. An Agent cannot do this for you.
 
-A brand-new approval is the exception: on its first import, V1 becomes the current version directly, but the approval is disabled. Review it in the designer and click **Enable** in the header to open it for submissions.
+![The confirmation after clicking Use this version in Pro: the test warning and the change summary compared with the current version](/assets/manual/foundation/approvals/use-version.webp)
+
+A brand-new approval is the exception: on its first import, V1 becomes the current version directly, but the approval is disabled. Review it in the designer and click **Enable** in the header to open it for submissions. In Pro, an "Enable V1?" dialog lists the change summary first, with **Also enable this approval flow** checked by default; uncheck it to set the version only and keep the approval disabled.
+
+![The Pro confirmation when enabling V1 for the first time, with Also enable this approval flow checked](/assets/manual/foundation/approvals/enable-version.webp)
 
 ![Version history: V2 is a draft waiting to be used, with "Activate version" and "Delete version" in its row menu; V1 is the current version](/assets/manual/foundation/approvals/version-history.png)
 
@@ -89,11 +93,15 @@ Deleting a candidate created by a delivery discards that delivery: restarting wi
 
 Expand **Git deliveries** in the **Version history** to see each import's source, time, commit or ZIP file name, the version number it created and the result. Identical skip results across consecutive restarts are recorded only once; a skip states its reason: same as the current version, reused an existing candidate, content unchanged, or validation failed. The record stays after the candidate is deleted.
 
+![Version history: expanded Git deliveries list two startup imports, V2 is not enabled yet, and the current V1 is below](/assets/manual/foundation/approvals/git-deliveries.webp)
+
 After deploying, check a delivery in this order:
 
 1. In Git deliveries, find the delivery by time, commit or ZIP file name, and confirm that a candidate was created or read the reason it was skipped. If there is no record, read the application's startup log.
-2. Click **Compare with current** beside the candidate to review which online changes using it would undo, and what changes in people and data access.
+2. Click **Compare with current V1** beside the candidate (the number follows the current version) to review which online changes using it would undo, and what changes in people and data access.
 3. Fill in steps missing people, click **Use this version**, and submit a new request to verify. Requests already started keep their original version.
+
+![V2 compared with V1: changes listed by nodes, settings, texts and files](/assets/manual/foundation/approvals/compare-versions.webp)
 
 Community has no such record. Read the import results in the startup log, and view a version's origin with `pnpm nocobase approvals versions list <key> --json` (`origin.commit` and `hash`), which you can compare with `dist/approvals/manifest.json`.
 

@@ -60,50 +60,90 @@ What happens when no handler is found is decided by `settings.onEmpty`: Communit
 
 ## Add a custom approval action
 
-When the built-in actions are not enough, you can register your own actions with plugin code, in both Community and Pro. Take an expense claim: during finance review, finance wants the manager to clarify an expense without returning the whole request. The example plugin registers two actions for this:
+When the built-in actions are not enough, you can register your own actions with plugin code, in both Community and Pro. Take an expense claim: during finance review, finance wants to ask the manager who approved earlier, without returning the whole request. The Pro example plugin `@nocobase/app-plugin-approval-flows-example` registers two actions for this:
 
-- **Request clarification** (`example.consult`): a handler with a pending task in the finance step chooses an approver or CC recipient from before this round and writes a question.
-- **Reply** (`example.reply`): the person who received the question replies once while the same task is still pending. It shares a switch with "Request clarification".
+- **Ask for feedback** (`example.consult`): a handler with a pending task at an approve or handle node chooses someone who already acted in this round, or a copied participant, and writes a question.
+- **Reply to question** (`example.reply`): the person asked replies once from the request header, while the asker's task is still pending. It shares a switch with "Ask for feedback".
 
-The question, the reply and both people appear in the request's activity, visible to everyone who can view the request. These two actions grant no extra view permission, cast no votes, do not change handlers and do not affect the approval's result.
+The question, the reply and both people appear in the request's activity, visible to everyone who can view the request. These two actions grant no extra view permission, do not count as votes, do not change handlers and do not affect the outcome.
+
+![Finance chooses the manager and writes a question in the Ask for feedback dialog](/assets/manual/foundation/approvals/custom-action-dialog.webp)
+
+![After the manager replies, the question and answer appear in the activity at the finance step](/assets/manual/foundation/approvals/custom-action-activity.webp)
 
 A custom action has three parts: the server registers the action's logic, the client registers the button, and the approval version turns it on for a node.
 
 ### Register the action on the server
 
-In `boot()` of your plugin's server Provider, call `registerApprovalAction`, keep the returned unregister function, and call it in `shutdown()`:
+In `boot()` of the plugin's server Provider, register the notice event and the action, keep the unregister function returned by `registerApprovalAction`, and call it in `shutdown()`. The code below is simplified from the example plugin's `server/consultation.ts` and keeps only "Ask for feedback"; "Reply to question" is written the same way, with `switchKey: 'example.consult'` to share the switch, `target` set to `document` and `roles` set to `['assignee', 'cc']`:
 
 ```ts
-import { registerApprovalAction } from '@nocobase/app-plugin-approvals/server';
+import {
+  ApprovalFlowsError,
+  registerApprovalAction,
+  registerApprovalNoticeEvent,
+  type ApprovalActionContext,
+} from '@nocobase/app-plugin-approvals/server';
 import type { AppPluginApplication } from '@nocobase/app-server/plugins';
 import { ServiceProvider } from '@nocobase/service-provider';
 import { z } from 'zod';
+
+const askLabel = { 'en-US': 'Ask for feedback', 'zh-CN': '征询意见', 'ja-JP': '意見を求める' };
+
+// People who can be asked: reviewers and handlers who already acted in this round, plus copied participants, excluding yourself and automatic tasks
+function recipients(ctx: ApprovalActionContext) {
+  if (ctx.task?.kind !== 'main') return [];
+  const people = new Set<string>();
+  for (const t of ctx.tasks) {
+    if (
+      t.assigneeId &&
+      t.assigneeId !== ctx.actorId &&
+      ctx.participants.has(t.assigneeId) &&
+      !t.auto &&
+      (t.kind === 'cc' || ['approved', 'done', 'agreed', 'disagreed'].includes(t.status))
+    )
+      people.add(t.assigneeId);
+  }
+  return [...people].map((id) => ({ id, userId: id }));
+}
 
 export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication> {
   public readonly name: string = '@example/approval-consult';
   private unregister?: () => void;
 
-  public override boot(): Promise<void> {
+  public override async boot(): Promise<void> {
+    // Notifications must use a registered notice event
+    await registerApprovalNoticeEvent(this.app, {
+      event: 'example.consult',
+      context: 'todo',
+      contributor: '@example/approval-consult',
+      contributorLabel: 'Approval example',
+      name: askLabel['en-US'],
+      trigger: 'A reviewer asks for feedback',
+      recipients: 'Selected participant',
+      variables: [],
+      locales: Object.keys(askLabel),
+      defaults: (locale) => ({
+        title: askLabel[locale as keyof typeof askLabel] + ' ({{document.title}})',
+        body: '{{actor.nickname}}\n{{action.comment}}',
+      }),
+    });
     this.unregister = registerApprovalAction(this.app, {
       key: 'example.consult',
-      label: { 'en-US': 'Request clarification', 'zh-CN': '请求补充说明' },
+      label: askLabel,
       target: 'task',
-      nodes: ['approve'],
+      nodes: ['approve', 'handle'],
       roles: ['assignee'],
       statuses: ['running'],
       bumpRevision: false,
       schema: z.strictObject({
-        recipient: z.string(),
-        comment: z.string().trim().min(1).max(4000),
+        recipient: z.string().min(1),
+        comment: z.string().trim().min(1).max(2000),
       }),
-      // List who can be asked: approvers and CC recipients from before this round
-      available: (context) =>
-        [...context.participants]
-          .filter((id) => id !== context.actorId)
-          .map((id) => ({ id, userId: id })),
-      execute: (context, { recipient, comment }) => {
-        if (!context.participants.has(recipient)) {
-          throw new Error('The recipient is not a participant of this round');
+      available: recipients,
+      execute(ctx, { recipient, comment }) {
+        if (!recipients(ctx).some((p) => p.id === recipient)) {
+          throw new ApprovalFlowsError('INVALID_ASSIGNEE', 'Select a previous reviewer or copied participant.');
         }
         return {
           data: { recipient, comment },
@@ -111,7 +151,6 @@ export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication
         };
       },
     });
-    return Promise.resolve();
   }
 
   public override async shutdown(): Promise<void> {
@@ -134,21 +173,31 @@ Main settings:
 | `schema` | Validation rules for the input |
 | `available` | Optional. Returns whether it is available, or returns choices (such as the people who can be asked). Keep it a pure function |
 | `execute` | Runs the action, returns the public fields `data` written to the activity, and `notify` when a notification is needed |
-| `switchKey` | Optional. Shares a switch with another registered action, for example "Reply" sharing the switch of "Request clarification" |
+| `switchKey` | Optional. Shares a switch with another registered action, for example "Reply to question" sharing the switch of "Ask for feedback" |
 
 In `execute`, check the input again against the read-only round, task, participants and earlier extension events. Do not cause external side effects in the callbacks: prechecks run them and then roll back, and tests run the same code. Notifications are sent after the transaction commits; `notify.event` must be a registered notification event (see [Custom notification events](hooks.md#custom-notification-events)) and is sent only to people still participating. Actions cannot change tasks or the route.
 
 ### Register the button on the client
 
-When the client plugin initializes, call `registerApprovalActionButton` with the same `key` as on the server:
+Call `registerApprovalActionButton` when the client plugin initializes, with the same `key` as on the server. The example plugin puts "Ask for feedback" on the task card and "Reply to question" in the request header; both buttons share a form for choosing whom to ask (or which question to answer) and writing the text:
 
 ```ts
 import { registerApprovalActionButton } from '@nocobase/app-plugin-approvals/client';
+import { ConsultationForm, Activity } from './consultation';
 
 registerApprovalActionButton({
   key: 'example.consult',
-  label: { 'en-US': 'Request clarification', 'zh-CN': '请求补充说明' },
   position: 'task',
+  label: { 'en-US': 'Ask for feedback', 'zh-CN': '征询意见', 'ja-JP': '意見を求める' },
+  form: ConsultationForm,
+  activity: Activity,
+});
+registerApprovalActionButton({
+  key: 'example.reply',
+  position: 'header',
+  label: { 'en-US': 'Reply to question', 'zh-CN': '答复征询', 'ja-JP': '質問に回答' },
+  form: ConsultationForm,
+  activity: Activity,
 });
 ```
 
@@ -176,7 +225,7 @@ Call the action in a test case with an `executeAction` step: `as` is the test pe
 
 ```json
 {
-  "title": "Finance asks the manager for clarification",
+  "title": "Finance asks the manager for feedback",
   "steps": [
     { "action": "submit", "values": { "title": "Booth", "amount": 2400, "expenseType": "travel" } },
     { "action": "approve", "as": "mike" },

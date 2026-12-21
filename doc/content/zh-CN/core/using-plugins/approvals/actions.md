@@ -60,50 +60,90 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 
 ## 添加自定义审批操作
 
-内置操作不够用时，可以用插件代码注册自己的操作，社区版和专业版都支持。以费用报销为例：财务审批时，财务想请经理补充说明一笔费用，但不想退回整张审批单。示例插件为此注册了两个操作：
+内置操作不够用时，可以用插件代码注册自己的操作，社区版和专业版都支持。以费用报销为例：财务审批时，财务想先问问之前审批过的经理，但不想退回整张审批单。专业版的示例插件 `@nocobase/app-plugin-approval-flows-example` 为此注册了两个操作：
 
-- **请求补充说明**（`example.consult`）：财务环节待处理的处理人选择本轮之前的审批人或抄送人，填写问题。
-- **回复**（`example.reply`）：收到问题的人在同一个任务仍待处理时回复一次，和“请求补充说明”共用一个开关。
+- **征询意见**（`example.consult`）：审批或办理节点上待处理的处理人，选择本轮里已经处理过的人或抄送人，填写问题。
+- **答复征询**（`example.reply`）：被征询的人在审批单页头答复一次，前提是提问人的任务仍待处理。它和“征询意见”共用一个开关。
 
-问题、回复和双方都会显示在审批单动态里，能查看审批单的人都能看到。这两个操作不授予额外的查看权限、不计票、不改变处理人，也不影响审批结论。
+问题、答复和双方都会显示在审批单动态里，能查看审批单的人都能看到。这两个操作不授予额外的查看权限、不计票、不改变处理人，也不影响审批结论。
+
+![财务在征询意见弹窗里选择经理并填写问题](/assets/manual/foundation/approvals/custom-action-dialog.webp)
+
+![经理答复后，问答显示在财务这一步的动态里](/assets/manual/foundation/approvals/custom-action-activity.webp)
 
 一个自定义操作由三部分组成：服务端注册操作的逻辑，客户端注册按钮，审批版本在节点上开启它。
 
 ### 在服务端注册操作
 
-在插件服务端 Provider 的 `boot()` 中调用 `registerApprovalAction`，保存返回的注销函数，在 `shutdown()` 中调用：
+在插件服务端 Provider 的 `boot()` 中注册通知事件和操作，保存 `registerApprovalAction` 返回的注销函数，在 `shutdown()` 中调用。下面的代码简化自示例插件的 `server/consultation.ts`，只保留“征询意见”；“答复征询”的写法相同，用 `switchKey: 'example.consult'` 共用开关，`target` 为 `document`，`roles` 为 `['assignee', 'cc']`：
 
 ```ts
-import { registerApprovalAction } from '@nocobase/app-plugin-approvals/server';
+import {
+  ApprovalFlowsError,
+  registerApprovalAction,
+  registerApprovalNoticeEvent,
+  type ApprovalActionContext,
+} from '@nocobase/app-plugin-approvals/server';
 import type { AppPluginApplication } from '@nocobase/app-server/plugins';
 import { ServiceProvider } from '@nocobase/service-provider';
 import { z } from 'zod';
+
+const askLabel = { 'en-US': 'Ask for feedback', 'zh-CN': '征询意见', 'ja-JP': '意見を求める' };
+
+// 可以征询的人：本轮里已经处理过的审批人和办理人，以及抄送人，不含自己和自动处理的任务
+function recipients(ctx: ApprovalActionContext) {
+  if (ctx.task?.kind !== 'main') return [];
+  const people = new Set<string>();
+  for (const t of ctx.tasks) {
+    if (
+      t.assigneeId &&
+      t.assigneeId !== ctx.actorId &&
+      ctx.participants.has(t.assigneeId) &&
+      !t.auto &&
+      (t.kind === 'cc' || ['approved', 'done', 'agreed', 'disagreed'].includes(t.status))
+    )
+      people.add(t.assigneeId);
+  }
+  return [...people].map((id) => ({ id, userId: id }));
+}
 
 export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication> {
   public readonly name: string = '@example/approval-consult';
   private unregister?: () => void;
 
-  public override boot(): Promise<void> {
+  public override async boot(): Promise<void> {
+    // 通知要用已注册的通知事件
+    await registerApprovalNoticeEvent(this.app, {
+      event: 'example.consult',
+      context: 'todo',
+      contributor: '@example/approval-consult',
+      contributorLabel: 'Approval example',
+      name: askLabel['en-US'],
+      trigger: 'A reviewer asks for feedback',
+      recipients: 'Selected participant',
+      variables: [],
+      locales: Object.keys(askLabel),
+      defaults: (locale) => ({
+        title: askLabel[locale as keyof typeof askLabel] + ' ({{document.title}})',
+        body: '{{actor.nickname}}\n{{action.comment}}',
+      }),
+    });
     this.unregister = registerApprovalAction(this.app, {
       key: 'example.consult',
-      label: { 'en-US': 'Request clarification', 'zh-CN': '请求补充说明' },
+      label: askLabel,
       target: 'task',
-      nodes: ['approve'],
+      nodes: ['approve', 'handle'],
       roles: ['assignee'],
       statuses: ['running'],
       bumpRevision: false,
       schema: z.strictObject({
-        recipient: z.string(),
-        comment: z.string().trim().min(1).max(4000),
+        recipient: z.string().min(1),
+        comment: z.string().trim().min(1).max(2000),
       }),
-      // 列出可以提问的人：本轮之前的审批人和抄送人
-      available: (context) =>
-        [...context.participants]
-          .filter((id) => id !== context.actorId)
-          .map((id) => ({ id, userId: id })),
-      execute: (context, { recipient, comment }) => {
-        if (!context.participants.has(recipient)) {
-          throw new Error('The recipient is not a participant of this round');
+      available: recipients,
+      execute(ctx, { recipient, comment }) {
+        if (!recipients(ctx).some((p) => p.id === recipient)) {
+          throw new ApprovalFlowsError('INVALID_ASSIGNEE', 'Select a previous reviewer or copied participant.');
         }
         return {
           data: { recipient, comment },
@@ -111,7 +151,6 @@ export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication
         };
       },
     });
-    return Promise.resolve();
   }
 
   public override async shutdown(): Promise<void> {
@@ -134,21 +173,31 @@ export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication
 | `schema` | 输入的校验规则 |
 | `available` | 可选。返回是否可用，或返回可选项（例如可提问的人）。保持为纯函数 |
 | `execute` | 执行操作，返回写进动态的公开字段 `data`，需要通知时返回 `notify` |
-| `switchKey` | 可选。与另一个已注册操作共用开关，例如“回复”共用“请求补充说明”的开关 |
+| `switchKey` | 可选。与另一个已注册操作共用开关，例如“答复征询”共用“征询意见”的开关 |
 
 `execute` 里要按只读的本轮、任务、参与人和之前的扩展事件再核对一次输入。回调里不要产生外部副作用：预检会执行后回滚，测试也运行同一段代码。通知在事务提交后发送；`notify.event` 要用已注册的通知事件（见[自定义通知事件](hooks.md#自定义通知事件)），只发给仍在参与的人。操作不能修改任务或流程走向。
 
 ### 在客户端注册按钮
 
-在客户端插件初始化时调用 `registerApprovalActionButton`，`key` 与服务端相同：
+在客户端插件初始化时调用 `registerApprovalActionButton`，`key` 与服务端相同。示例插件把“征询意见”放在任务卡片上，把“答复征询”放在详情页头，两个按钮共用一个选择对象并填写内容的表单：
 
 ```ts
 import { registerApprovalActionButton } from '@nocobase/app-plugin-approvals/client';
+import { ConsultationForm, Activity } from './consultation';
 
 registerApprovalActionButton({
   key: 'example.consult',
-  label: { 'en-US': 'Request clarification', 'zh-CN': '请求补充说明' },
   position: 'task',
+  label: { 'en-US': 'Ask for feedback', 'zh-CN': '征询意见', 'ja-JP': '意見を求める' },
+  form: ConsultationForm,
+  activity: Activity,
+});
+registerApprovalActionButton({
+  key: 'example.reply',
+  position: 'header',
+  label: { 'en-US': 'Reply to question', 'zh-CN': '答复征询', 'ja-JP': '質問に回答' },
+  form: ConsultationForm,
+  activity: Activity,
 });
 ```
 
@@ -176,7 +225,7 @@ registerApprovalActionButton({
 
 ```json
 {
-  "title": "Finance asks the manager for clarification",
+  "title": "Finance asks the manager for feedback",
   "steps": [
     { "action": "submit", "values": { "title": "Booth", "amount": 2400, "expenseType": "travel" } },
     { "action": "approve", "as": "mike" },

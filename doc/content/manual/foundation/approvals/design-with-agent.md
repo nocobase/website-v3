@@ -32,7 +32,7 @@ Community has no designer, so approval definitions are all written in the reposi
 - Complex conditions: branch expressions that combine several fields or use the results of earlier nodes.
 - Writing to other collections: reading and writing business collections when the approval starts, after a node is handled or when it ends, for example deducting budget once approved.
 - [Custom form pages](../../../core/using-plugins/approvals/form-pages.md) (Pro): a dedicated page layout for a step, for example grouping fields or showing live hints.
-- [Custom approval actions](../../../core/using-plugins/approvals/actions.md): for example a "Request clarification" action in the finance step, registered by plugin code and then turned on for the node.
+- [Custom approval actions](../../../core/using-plugins/approvals/actions.md): for example an "Ask for feedback" action in the finance step, registered by plugin code and then turned on for the node.
 
 ## Two ways to use an Agent
 

@@ -108,7 +108,7 @@ NocoBase 3 的审计能力由开源核心库与企业版插件分层协作，二
 
 ### 多实例部署注意
 
-在多节点[集群部署](../operations/cluster/index.md)环境中运行审计日志时，需注意三项共享存储与队列前提（启用 **集群就绪** 页面时会自动检查并提示）：
+在多节点[集群部署](../operations/cluster/overview.md)环境中运行审计日志时，需注意三项共享存储与队列前提（启用 **集群就绪** 页面时会自动检查并提示）：
 
 - **集中存储事件**：本地 `file` 输出只写在各自节点磁盘上，每个实例仅保留自己处理的请求。多实例下应配置 `driver: database` 集中落库，或通过外部日志采集器汇总各节点文件（各实例使用独立文件路径或前缀）。
 - **共享私有导出磁盘**：如果导出文件写入本地文件系统（`fs`）磁盘，其他节点无法响应下载请求。多实例下需为导出配置共享私有对象存储（如私有 S3 或 OSS 存储桶），且在导出文件过期前保留该磁盘配置。
@@ -138,5 +138,5 @@ NocoBase 3 的审计能力由开源核心库与企业版插件分层协作，二
 - 了解 API 密钥如何记入审计主体与 `humanOnly` 限制：[API 密钥](api-keys.md)
 - 配置导出文件所需的私有存储磁盘：[文件存储](file-storage.md)
 - 接收导出完成提醒与查看每日清理任务：[通知](notifications.md)、[定时任务](schedules.md)
-- 调整 `audit.*` 配置、环境变量与配置锁定：[应用配置](../operations/configuration.md)、[集群部署](../operations/cluster/index.md)
+- 调整 `audit.*` 配置、环境变量与配置锁定：[应用配置](../operations/configuration.md)、[集群部署](../operations/cluster/overview.md)
 - 面向开发者的 `describeAudit` 路由写法、自定义脱敏与弹出定制：[开发 › 数据库浏览与审计日志](../../develop/app/capabilities/database-explorer-and-audit-logs.md)、[插件 › 审计日志](../../core/using-plugins/application-support/audit-logs.md)

@@ -1,7 +1,6 @@
 ---
-title: 集群部署
+title: 集群部署概览
 metaDescription: "面向企业版多实例与高可用运维：使用集群就绪检查（/settings/distributed）评估当前应用缺口，备齐共享基础设施与企业版分布式后端插件，理解运行时配置同步与统一发布流程，并完成双实例上线验收。"
-minimumEdition: enterprise
 ---
 
 当单机实例的 CPU、并发承载或容灾能力不足，或者希望在停止某个节点时业务持续在线，可以将同一份 NocoBase 3 应用运行为多个实例，由负载均衡器统一分发流量。所有实例共用同一个业务数据库、共享存储与对外访问地址，对外表现为一套完整应用。
@@ -15,7 +14,7 @@ minimumEdition: enterprise
 
 ## 什么时候需要集群部署
 
-- **适合保持单机**：中小团队日常使用、单台服务器硬件余量充足、允许短维护窗口停机升级的场景，沿用[生产部署](../deployment/index.md)的单实例 Docker 或 PM2 方案更省心。
+- **适合保持单机**：中小团队日常使用、单台服务器硬件余量充足、允许短维护窗口停机升级的场景，沿用[生产部署](../deployment/overview.md)的单实例 Docker 或 PM2 方案更省心。
 - **需要升级为集群**：需要充分利用多核或跨节点分担流量、避免单点故障导致服务中断、后台异步任务与定时调度需要多节点协同承载，或者组织要求运行在 Kubernetes 平台上。
 
 ## 使用集群就绪检查评估现状
@@ -139,5 +138,5 @@ database:
 - 在单台或多台 Linux 主机运行多进程/多容器：[PM2 集群与 Docker Compose 多实例](pm2-and-docker.md)
 - 在容器编排平台部署、滚动升级与 Helm 化：[Kubernetes 与 Helm 部署](kubernetes.md)
 - 理解 `config.yml` 分层、运行时配置库与密钥轮换：[应用配置](../configuration.md)
-- 单机部署基础与反向代理 HTTPS 配置：[生产部署](../deployment/index.md)、[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)
+- 单机部署基础与反向代理 HTTPS 配置：[生产部署](../deployment/overview.md)、[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)
 - 源码级分布式插件注册、完整后端配置与扩展 API：[开发 › 集群与分布式后端适配](../../../develop/app/engineering/cluster-adaptation.md)

@@ -1,5 +1,5 @@
 ---
-title: 生产部署
+title: 生产部署概览
 metaDescription: 在自己的服务器上独立部署 NocoBase 3 生产应用：对比 Docker 与 PM2（app-installer）两种方式，了解部署前准备、构建产物边界、首次上线与发布新版本差异，以及发布后验收与回退原则。
 ---
 
@@ -14,7 +14,7 @@ metaDescription: 在自己的服务器上独立部署 NocoBase 3 生产应用：
 | **Docker** | 构建应用镜像，通过 Docker Compose 挂载配置与持久化存储运行 | 已有容器或镜像仓库运维习惯、希望环境高度隔离和一致 | [使用 Docker 部署](docker.md) |
 | **PM2（`app-installer`）** | 打包部署归档（或直接安装已发布 npm 包），在 Linux 服务器由 `app-installer` 管理版本切换、备份与 PM2 进程 | 希望直接在 Linux 服务器托管 Node.js 进程，不想引入容器层 | [使用 PM2 部署（app-installer）](pm2.md) |
 
-无论选择哪一种，通过公网对外提供服务时，都应配合域名、HTTPS 与反向代理（见[配置反向代理与 HTTPS](reverse-proxy.md)）。如果需要多台服务器横向扩容或运行在 Kubernetes 上，请继续阅读[集群部署](../cluster/index.md)。
+无论选择哪一种，通过公网对外提供服务时，都应配合域名、HTTPS 与反向代理（见[配置反向代理与 HTTPS](reverse-proxy.md)）。如果需要多台服务器横向扩容或运行在 Kubernetes 上，请继续阅读[集群部署](../cluster/overview.md)。
 
 ## 部署前准备
 
@@ -52,4 +52,4 @@ metaDescription: 在自己的服务器上独立部署 NocoBase 3 生产应用：
 - 在 Linux 服务器托管 Node.js 进程：[使用 PM2 部署（app-installer）](pm2.md)
 - 配置域名、HTTPS 与 WebSocket 转发：[配置反向代理与 HTTPS](reverse-proxy.md)
 - 理解 `config.yml`、运行时配置库与主密钥管理：[应用配置](../configuration.md)
-- 升级框架依赖与横向扩容：[升级维护](../upgrade.md)与[集群部署](../cluster/index.md)
+- 升级框架依赖与横向扩容：[升级维护](../upgrade.md)与[集群部署](../cluster/overview.md)

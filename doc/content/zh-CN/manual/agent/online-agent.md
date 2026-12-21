@@ -3,7 +3,7 @@ title: 在线 Agent
 metaDescription: 了解 NocoBase 3 中 Chat Agent 与 Coding Agent 两种在线 Agent 的区别，结合客户支持工单场景掌握业务与在线 Agent 的协同方式、权限边界与实测验收。
 ---
 
-在线 Agent 运行在应用内部（顶栏 `✦` 对话面板或全屏 `/chat`），让业务成员直接在日常工作中与 AI 协同处理事务；三层 Agent 的整体分工见[概述](overview.md)。
+在线 Agent 运行在应用内部（顶栏 `✦` 对话面板或全屏 `/chat`），让业务成员直接在日常工作中与 AI 协同处理事务；三层 Agent 的整体分工见[概览](overview.md)。
 
 ## 两种在线 Agent：Chat Agent 与 Coding Agent
 
@@ -20,7 +20,7 @@ metaDescription: 了解 NocoBase 3 中 Chat Agent 与 Coding Agent 两种在线 
 
 ![在系统设置 › AI › Agent 中为接入共享运行环境 agent-01 的 Coding Agent 勾选客户支持工单的查看、新建与更新排查记录动作，关闭工单自动受 humanOnly 保护](/assets/manual/agent/online-agent-config.png)
 
-模型服务、运行环境与用量的具体后台配置见[应用底座 › Agent](../foundation/agents/index.md)。
+模型服务、运行环境与用量的具体后台配置见[应用底座 › Agent](../foundation/agents/overview.md)。
 
 ## 具体业务如何与在线 Agent 协同
 
@@ -110,5 +110,5 @@ metaDescription: 了解 NocoBase 3 中 Chat Agent 与 Coding Agent 两种在线 
 ## 下一步
 
 - 把业务接口暴露给运行环境与外部自动化：[应用 CLI](app-cli.md)
-- 在后台配置模型服务、运行环境、技能与用量：[Agent](../foundation/agents/index.md)
+- 在后台配置模型服务、运行环境、技能与用量：[Agent](../foundation/agents/overview.md)
 - 查看更多业务开发与评审提示词：[常用提示词](prompts.md)

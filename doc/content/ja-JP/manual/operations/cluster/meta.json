@@ -1,9 +1,11 @@
 {
   "title": "クラスター構成",
+  "minimumEdition": "enterprise",
   "pages": [
     {
       "type": "page",
-      "path": "index"
+      "path": "overview",
+      "title": "概要"
     },
     {
       "type": "page",

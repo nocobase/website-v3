@@ -1,10 +1,9 @@
 ---
 title: Kubernetes 与 Helm 部署
 metaDescription: "在 Kubernetes 集群中部署多副本 NocoBase 3 企业版应用：管理命名空间、ConfigMap、Secret 与共享存储，通过独立 Job 串行执行数据库迁移，配置 Deployment、健康探针与 Ingress，完成扩缩容、滚动升级、回退及可选 Helm Chart 封装。"
-minimumEdition: enterprise
 ---
 
-当企业已有 Kubernetes 集群并需要跨节点高可用、自动拉起与标准化发布时，可以按本指南将已完成[集群适配](index.md)的 NocoBase 3 镜像部署为多副本 Deployment，并在需要复用模板时进一步整理为 Helm Chart。
+当企业已有 Kubernetes 集群并需要跨节点高可用、自动拉起与标准化发布时，可以按本指南将已完成[集群适配](overview.md)的 NocoBase 3 镜像部署为多副本 Deployment，并在需要复用模板时进一步整理为 Helm Chart。
 
 ## 集群前置准备与目录结构
 
@@ -19,7 +18,7 @@ kubectl get storageclass
 
 部署前确认四项前置条件已就绪：
 
-- **已完成集群适配的镜像**：按[集群部署总览](index.md)接入共享数据库、Redis（及按需 RabbitMQ）与所需企业版分布式插件，构建与集群节点架构匹配的镜像并推送至镜像仓库。
+- **已完成集群适配的镜像**：按[集群部署总览](overview.md)接入共享数据库、Redis（及按需 RabbitMQ）与所需企业版分布式插件，构建与集群节点架构匹配的镜像并推送至镜像仓库。
 - **共享存储方案**：推荐使用对象存储（如 S3、阿里云 OSS）；若使用文件系统存储业务文件，需准备支持多节点同时读写（`ReadWriteMany`，RWX）的 StorageClass（如 NFS、CephFS 或云文件存储）。
 - **访问入口与证书**：集群已安装 Ingress Controller，并备好应用域名与 TLS 证书。
 - **独立部署目录**：在管理机创建工作目录统一保存清单文件，敏感环境变量文件 `secrets.env` 加入 `.gitignore` 绝不提交到 Git：
@@ -297,7 +296,7 @@ kubectl apply -f ingress.yml
 curl --fail https://apps.example.com/main/api/healthz
 ```
 
-上线后除按[双实例上线前验收清单](index.md#双实例上线前验收清单)逐项验证外，建议在测试环境主动删除一个应用 Pod（`kubectl -n my-app delete pod '<Pod 名称>'`），确认 Deployment 自动补齐副本且业务数据与上传文件不受影响。
+上线后除按[双实例上线前验收清单](overview.md#双实例上线前验收清单)逐项验证外，建议在测试环境主动删除一个应用 Pod（`kubectl -n my-app delete pod '<Pod 名称>'`），确认 Deployment 自动补齐副本且业务数据与上传文件不受影响。
 
 ## 扩缩容、滚动升级与回退
 
@@ -327,7 +326,7 @@ curl --fail https://apps.example.com/main/api/healthz
 
 ## 相关文档
 
-- 集群就绪检查、分布式后端选型与双实例验收：[集群部署总览](index.md)
+- 集群就绪检查、分布式后端选型与双实例验收：[集群部署总览](overview.md)
 - 传统服务器上的多实例部署：[PM2 集群与 Docker Compose 多实例](pm2-and-docker.md)
 - 配置分层、环境变量与主密钥管理：[应用配置](../configuration.md)
 - 反向代理、HTTPS 与 WebSocket 转发：[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)

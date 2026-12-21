@@ -93,7 +93,7 @@ In multi-application setups, forward each child application's mount path as well
 
 ## Related documentation
 
-- Deployment overview: [Production deployment](index.md)
+- Deployment overview: [Production deployment](overview.md)
 - Deployment guides: [Deploy with Docker](docker.md) and [Deploy with PM2 (app-installer)](pm2.md)
 - Adjusting `app.publicOrigin` and config checks: [Application configuration](../configuration.md)
 - Adjusting max upload size: [File storage](../../foundation/file-storage.md)

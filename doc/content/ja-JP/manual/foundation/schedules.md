@@ -113,5 +113,5 @@ metaDescription: "NocoBase 3 のスケジュール管理基盤を解説します
 - スケジュールの閲覧と管理権限を設定する：[ロールと権限](roles-and-permissions.md)
 - 停止、手動実行、再実行の操作履歴を追跡する：[監査ログ](audit-logs.md)
 - タスク失敗時に受信トレイやメールで通知する：[通知](notifications.md)
-- 複数インスタンス構成と共有 Redis の設定：[クラスタデプロイ](../operations/cluster/index.md)および[アプリ設定](../operations/configuration.md)
+- 複数インスタンス構成と共有 Redis の設定：[クラスタデプロイ](../operations/cluster/overview.md)および[アプリ設定](../operations/configuration.md)
 - 開発者向けタスク登録と設定リファレンス：[開発 › スケジューラー](../../core/using-plugins/automation/scheduler.md)

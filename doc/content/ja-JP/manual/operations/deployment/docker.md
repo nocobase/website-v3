@@ -270,7 +270,7 @@ docker compose -p my-app up -d --force-recreate --wait --wait-timeout 180
 
 ## 関連ドキュメント
 
-- デプロイ方式の比較と原則：[本番デプロイ](index.md)
+- デプロイ方式の比較と原則：[本番デプロイ](overview.md)
 - ドメイン・HTTPS・WebSocket 設定：[リバースプロキシと HTTPS の設定](reverse-proxy.md)
 - 設定レイヤー・ランタイムストア・鍵管理：[アプリ設定](../configuration.md)
-- 複数インスタンス構成と Kubernetes：[クラスターデプロイ](../cluster/index.md)
+- 複数インスタンス構成と Kubernetes：[クラスターデプロイ](../cluster/overview.md)

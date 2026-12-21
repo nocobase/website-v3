@@ -5,7 +5,7 @@ metaDescription: 在 NocoBase 3 应用中集成 @nocobase/app-plugin-mail，使�
 
 `@nocobase/app-plugin-mail` 将个人邮箱与团队邮箱（Gmail、Microsoft 365、IMAP/SMTP）接入 NocoBase 3 应用，提供 OAuth 与凭据加密存储、增量同步、阅信、撰写、草稿、附件、标签、签名以及发送状态追踪。系统告警通知请使用[通知与多渠道投递](notifications.md)；当用户需要连接自身或团队邮箱进行读写同步时使用邮件插件。
 
-关于 **邮件** 工作区（`/mail`、`/mail/team`、`/mail/accounts`）和 **系统设置 › 通信 › 邮箱**（`/settings/mail`）的界面配置指南，请参阅[邮件管理](../../../manual/foundation/mail/index.md)。
+关于 **邮件** 工作区（`/mail`、`/mail/team`、`/mail/accounts`）和 **系统设置 › 通信 › 邮箱**（`/settings/mail`）的界面配置指南，请参阅[邮件管理](../../../manual/foundation/mail/overview.md)。
 
 ## 配置与内置工作区路由
 

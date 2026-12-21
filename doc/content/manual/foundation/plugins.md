@@ -94,5 +94,5 @@ List the ejectable pages and routes for the users plugin, eject the user list an
 - See how plugins plug into the four application UI areas: [Pages & menus](pages-and-menus.md)
 - How local Agents reuse built-in and optional plugins: [Reusing foundation capabilities](../agent/built-in-capabilities.md)
 - Grant page and action permissions for plugin settings: [Roles & permissions](roles-and-permissions.md)
-- Build and deploy applications after changing plugins: [Deployment](../operations/deployment/index.md) and [Upgrade](../operations/upgrade.md)
+- Build and deploy applications after changing plugins: [Deployment](../operations/deployment/overview.md) and [Upgrade](../operations/upgrade.md)
 - Developer references for composition roots and building plugins: [Manage plugins](../../core/developing-apps/manage-plugins.md) and [Write your first plugin](../../core/extension-development/write-your-first-plugin.md)

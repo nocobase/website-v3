@@ -3,7 +3,7 @@ title: 生产构建与模板升级
 metaDescription: 掌握 NocoBase 3 的 pnpm build 产物布局、dist/package.json 依赖边界、pnpm check:packages 检查、新版本发布流程以及基于 nocobase-app-upgrade Skill 的模板升级。
 ---
 
-本文介绍如何构建 NocoBase 3 生产部署产物、发布业务应用新版本，以及在保留业务代码、主题、权限和数据的前提下升级应用模板与框架依赖。服务器环境准备、Docker、PM2 与反向代理部署详见[部署](../../../manual/operations/deployment/index.md)。
+本文介绍如何构建 NocoBase 3 生产部署产物、发布业务应用新版本，以及在保留业务代码、主题、权限和数据的前提下升级应用模板与框架依赖。服务器环境准备、Docker、PM2 与反向代理部署详见[部署](../../../manual/operations/deployment/overview.md)。
 
 ## 生产构建与产物布局
 
@@ -54,7 +54,7 @@ pnpm build --target linux-arm64-musl --node-version 24 --tar
 部署目录是 /srv/nocobase/shop。保留已有数据和配置，更新前做好备份，更新后检查应用是否正常。
 ```
 
-不使用 Agent 时，先完成测试并确认待发布提交、备份数据库和文件，再按原有方式更新（完整服务器命令见[部署](../../../manual/operations/deployment/index.md)）：
+不使用 Agent 时，先完成测试并确认待发布提交、备份数据库和文件，再按原有方式更新（完整服务器命令见[部署](../../../manual/operations/deployment/overview.md)）：
 
 | 部署方式 | 更新方法 |
 | --- | --- |

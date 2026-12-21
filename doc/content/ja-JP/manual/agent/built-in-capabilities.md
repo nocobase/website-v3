@@ -46,7 +46,7 @@ NocoBase 3 で速く安定して構築できる理由は、役割分担が明確
 - **ファイルストレージとオンラインプレビュー（[ファイルストレージ](../foundation/file-storage.md)）**：ローカル／S3・OSS ストレージ抽象化、認証付きストリーミング配信、画像・テキスト・PDF・Office 文書プレビュー、機能別の容量集計。
 - **スケジュール（[スケジュール](../foundation/schedules.md)）**：Cron 実行、実行ステータスと履歴の可視化、マルチインスタンス協調、管理画面からの一時停止／再開トグル。
 - **レコードライフサイクル（状態遷移）**：チケット・注文・契約など段階が定まった業務データでは、組み込みステートマシンを使って許可遷移の定義・プロセス図表示・管理者による再開や監査を再利用します。
-- **オンライン AI 基盤（[エージェント](../foundation/agents/index.md)）**：モデルプロバイダー、共有ランタイム、右側の対話パネルと `/chat`、権限連動ツールと承認カード、版管理された業務 Skills、トークン利用量集計（[オンライン Agent](online-agent.md)を参照）。
+- **オンライン AI 基盤（[エージェント](../foundation/agents/overview.md)）**：モデルプロバイダー、共有ランタイム、右側の対話パネルと `/chat`、権限連動ツールと承認カード、版管理された業務 Skills、トークン利用量集計（[オンライン Agent](online-agent.md)を参照）。
 - **アプリ CLI 基盤（[アプリ CLI](app-cli.md)）**：アカウントメニューの導入ガイド、短期ダウンロードトークン、汎用 CLI 配布と自己更新、動的コマンド検出（`GET /api/cli/manifest`）、同梱 Skill 同期。
 
 ### 第 3 層：業務の成長に合わせて追加できる拡張・プラットフォーム基盤
@@ -55,9 +55,9 @@ NocoBase 3 で速く安定して構築できる理由は、役割分担が明確
 
 - **拡張プラグイン（[プラグイン](../foundation/plugins.md)）**：有効化して Skill を同期すれば、エージェントが既存業務へそのまま接続できます。
   - **[ナレッジベース](../foundation/knowledge.md)**：障害対応手順書や FAQ を権限付きで管理し、オンラインエージェントの回答時に参照・引用。
-  - **[メールボックス](../foundation/mail/index.md)**：`support@` 受信メールから自動でチケットを起票し、添付ファイルをファイルストレージへ保存して AI で優先度分類。
+  - **[メールボックス](../foundation/mail/overview.md)**：`support@` 受信メールから自動でチケットを起票し、添付ファイルをファイルストレージへ保存して AI で優先度分類。
   - **よくある業務拡張**：承認ワークフロー（商用）、個人テーブルビュー（`table-views`）、DOCX／PDF テンプレート印刷（`template-print`）、確認コードと追加認証（`verification`）、リアルタイム更新など。
-- **運用・プラットフォーム基盤**：[設定管理](../operations/configuration.md)、[デプロイ](../operations/deployment/index.md)、[クラスター](../operations/cluster/index.md)（Redis キャッシュ／キュー／同時実行制御）、さらに[マルチポータル](../platform/multi-portal.md)・[マルチアプリ](../platform/multi-app.md)・[マルチテナント](../platform/multi-tenant.md)。業務コードと疎結合なため、拡張やマルチテナント化のために業務ロジックを書き直す必要はありません。
+- **運用・プラットフォーム基盤**：[設定管理](../operations/configuration.md)、[デプロイ](../operations/deployment/overview.md)、[クラスター](../operations/cluster/overview.md)（Redis キャッシュ／キュー／同時実行制御）、さらに[マルチポータル](../platform/multi-portal.md)・[マルチアプリ](../platform/multi-app.md)・[マルチテナント](../platform/multi-tenant.md)。業務コードと疎結合なため、拡張やマルチテナント化のために業務ロジックを書き直す必要はありません。
 
 ## 2 つの実例で見る「業務コードだけ書き、基盤を再利用する」姿
 
@@ -131,4 +131,4 @@ NocoBase 3 で速く安定して構築できる理由は、役割分担が明確
 ## 次のステップ
 
 - 要件出し・差し戻し・別モデルレビューに使える定型テンプレート：[よく使うプロンプト](prompts.md)
-- 次のセクションで各アプリ基盤の管理・設定詳細を確認する：[ユーザー](../foundation/users.md)、[ロールと権限](../foundation/roles-and-permissions.md)、[通知](../foundation/notifications.md)、[ファイルストレージ](../foundation/file-storage.md)、[スケジュール](../foundation/schedules.md)、[エージェント](../foundation/agents/index.md)
+- 次のセクションで各アプリ基盤の管理・設定詳細を確認する：[ユーザー](../foundation/users.md)、[ロールと権限](../foundation/roles-and-permissions.md)、[通知](../foundation/notifications.md)、[ファイルストレージ](../foundation/file-storage.md)、[スケジュール](../foundation/schedules.md)、[エージェント](../foundation/agents/overview.md)

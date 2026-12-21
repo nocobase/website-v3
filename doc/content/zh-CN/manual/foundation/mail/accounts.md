@@ -59,4 +59,4 @@ metaDescription: "在 NocoBase 3 邮箱设置（/mail/accounts）中连接与同
 - 在个人工作区收发邮件与按 `@域名` 筛选：[收发邮件](workspace.md)
 - 跨成员检索与批量处理全团队邮件：[团队邮箱](team.md)
 - 配置 Gmail、Microsoft 365、IMAP / SMTP 服务商与全局参数：[服务商与后台管理](admin.md)
-- 了解邮箱权限划分与接入业务页面的方法：[邮箱概览](index.md)
+- 了解邮箱权限划分与接入业务页面的方法：[邮箱概览](overview.md)

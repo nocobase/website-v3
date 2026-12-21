@@ -3,7 +3,7 @@ title: CLI reference
 metaDescription: "Reference for the NocoBase 3 application CLI (pnpm nocobase), package quality scripts, configuration and store editing, database and backup operations, OpenAPI/authorization/locale checks, plugin registration and eject, skills sync, and JSON automation."
 ---
 
-This page covers the application's `nocobase` command (`@nocobase/app-cli`) and default template `package.json` scripts. Separate scaffolding and deployment tools create apps, create plugins or install production releases: see [Create and start an app](../../manual/start/create-and-start.md), [Create and structure a plugin](../plugins/start/create-and-structure.md) and [Deployment](../../manual/operations/deployment/index.md).
+This page covers the application's `nocobase` command (`@nocobase/app-cli`) and default template `package.json` scripts. Separate scaffolding and deployment tools create apps, create plugins or install production releases: see [Create and start an app](../../manual/start/create-and-start.md), [Create and structure a plugin](../plugins/start/create-and-structure.md) and [Deployment](../../manual/operations/deployment/overview.md).
 
 ## Entry points
 

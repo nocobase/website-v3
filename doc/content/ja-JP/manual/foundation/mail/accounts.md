@@ -59,4 +59,4 @@ metaDescription: "NocoBase 3 のメール設定（/mail/accounts）で個人の�
 - 個人ワークスペースでの送受信と `@ドメイン` 絞り込み：[メールワークスペース](workspace.md)
 - 全メンバーの同期済みメールを横断検索：[チームメールボックス](team.md)
 - Gmail、Microsoft 365、IMAP / SMTP プロバイダーと実行設定：[プロバイダーと管理](admin.md)
-- メールボックスの権限分離と業務ページ連携の概要：[メールボックス概要](index.md)
+- メールボックスの権限分離と業務ページ連携の概要：[メールボックス概要](overview.md)

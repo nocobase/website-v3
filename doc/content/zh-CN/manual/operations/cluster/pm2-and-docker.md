@@ -1,10 +1,9 @@
 ---
 title: PM2 集群与 Docker Compose 多实例
 metaDescription: "在完成共享数据库、Redis、对象存储与企业版分布式插件适配后，使用 PM2 cluster 模式或 Docker Compose 多副本运行 NocoBase 3 应用、执行单次迁移并在线扩缩容。"
-minimumEdition: enterprise
 ---
 
-在已按[集群部署总览](index.md)完成共享数据库、Redis（及按需 RabbitMQ）、对象存储、企业版分布式插件注册，并在生产 `config.yml` 中关闭 `migrations.autoRun` 与 `seeds.autoRun` 之后，可以通过 **PM2 集群模式** 或 **Docker Compose 多副本** 运行多个应用实例。
+在已按[集群部署总览](overview.md)完成共享数据库、Redis（及按需 RabbitMQ）、对象存储、企业版分布式插件注册，并在生产 `config.yml` 中关闭 `migrations.autoRun` 与 `seeds.autoRun` 之后，可以通过 **PM2 集群模式** 或 **Docker Compose 多副本** 运行多个应用实例。
 
 > [!NOTE]
 > 在单台服务器上运行 PM2 多 worker 或 Docker Compose 多副本可以充分利用多核 CPU 并在单个进程重启时保持可用，但不能抵御整台服务器宕机。如需跨物理节点容灾，请在多台主机部署并前置高可用负载均衡器，或采用 [Kubernetes 与 Helm 部署](kubernetes.md)。
@@ -208,10 +207,10 @@ docker compose -p my-app ps
 ## 对接反向代理与验证
 
 - **配置负载均衡入口**：PM2 `cluster` 模式将反向代理指向上游 `127.0.0.1:13000`；Docker Compose 多副本在 Nginx `upstream` 中列出各副本映射端口（或将反向代理接入同一 Docker 网络并按服务名转发）。每次 Compose 扩缩容或重建容器端口变化后，同步更新反向代理上游列表并重载。反向代理需保留 `/main` 路径前缀并开启 WebSocket 升级（详见[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)）。
-- **完成双实例验收**：打开 `https://apps.example.com/main/settings/distributed` 确认 **集群就绪检查** 无阻断项，再按[双实例上线前验收清单](index.md#双实例上线前验收清单)逐项验证跨实例登录、文件读写、任务调度、实时消息与单实例故障切换。
+- **完成双实例验收**：打开 `https://apps.example.com/main/settings/distributed` 确认 **集群就绪检查** 无阻断项，再按[双实例上线前验收清单](overview.md#双实例上线前验收清单)逐项验证跨实例登录、文件读写、任务调度、实时消息与单实例故障切换。
 
 ## 相关文档
 
-- 检查就绪状态、选择分布式插件与双实例验收清单：[集群部署总览](index.md)
+- 检查就绪状态、选择分布式插件与双实例验收清单：[集群部署总览](overview.md)
 - 在 Kubernetes 集群中部署、滚动升级与管理 Helm Chart：[Kubernetes 与 Helm 部署](kubernetes.md)
 - 单机部署基础与反向代理配置：[使用 PM2 部署](../deployment/pm2.md)、[使用 Docker 部署](../deployment/docker.md)、[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)

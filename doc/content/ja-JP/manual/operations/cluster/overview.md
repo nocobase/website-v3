@@ -1,7 +1,6 @@
 ---
-title: クラスター構成
+title: クラスター構成概要
 metaDescription: "NocoBase 3 Enterprise のマルチインスタンス・高可用構成ガイド。クラスター準備状況（/settings/distributed）で不足項目を診断し、共有インフラと Enterprise 分散プラグインを整備、動的設定同期と 2 インスタンス受け入れ検証を行います。"
-minimumEdition: enterprise
 ---
 
 単一インスタンスでは CPU や同時接続数、耐障害性が不足する場合や、1 ノードを停止してもサービスを継続したい場合は、同じ NocoBase 3 アプリを複数インスタンスで稼働させ、ロードバランサー配下でトラフィックを分散できます。全インスタンスが同一の業務データベース、共有ストレージ、公開 URL を共有し、外部からは 1 つのアプリとして振る舞います。
@@ -15,7 +14,7 @@ minimumEdition: enterprise
 
 ## クラスター構成が必要になるタイミング
 
-- **単一インスタンスのままでよい場合**：中小規模チームでサーバー余力が十分あり、メンテナンス時間帯の短時間停止を許容できる場合は、[本番デプロイ](../deployment/index.md)の Docker または PM2 単機構成がシンプルです。
+- **単一インスタンスのままでよい場合**：中小規模チームでサーバー余力が十分あり、メンテナンス時間帯の短時間停止を許容できる場合は、[本番デプロイ](../deployment/overview.md)の Docker または PM2 単機構成がシンプルです。
 - **クラスター化を検討する場合**：複数コア・複数ノードへの水平スケール、単一プロセスやノード障害への耐性、バックグラウンドジョブとスケジュール実行の複数ノード協調、あるいは Kubernetes 基盤での標準運用が必要な場合です。
 
 ## クラスター準備状況で現状を評価する
@@ -139,5 +138,5 @@ database:
 - Linux サーバーでのマルチプロセス / マルチコンテナ運用：[PM2 クラスターと Docker Compose 複数インスタンス](pm2-and-docker.md)
 - コンテナ基盤での展開、ローリング更新、Helm 化：[Kubernetes と Helm デプロイ](kubernetes.md)
 - `config.yml` の階層構造、動的設定ストア、鍵ローテーション：[アプリ設定](../configuration.md)
-- 単機デプロイの基礎と HTTPS リバースプロキシ：[本番デプロイ](../deployment/index.md)、[リバースプロキシと HTTPS](../deployment/reverse-proxy.md)
+- 単機デプロイの基礎と HTTPS リバースプロキシ：[本番デプロイ](../deployment/overview.md)、[リバースプロキシと HTTPS](../deployment/reverse-proxy.md)
 - ソースコードレベルの分散プラグイン登録・設定契約・拡張 API：[開発 › クラスターと分散バックエンド適応](../../../develop/app/engineering/cluster-adaptation.md)

@@ -4,7 +4,7 @@ metaDescription: "@nocobase/app-plugin-cluster-readiness、Redis バックエン
 minimumEdition: enterprise
 ---
 
-ロードバランサー配下で同じ NocoBase 3 アプリを複数インスタンス稼働させるには、スケールアウト前に各レプリカをステートレス化し、プロセスローカルなバックエンドを共有サービスへ切り替える必要があります。このガイドでは、アプリのコード適応、Enterprise プラグイン登録、設定契約、インスタンス間検証を扱います。PM2 クラスター、Docker Compose、Kubernetes、リバースプロキシの運用手順については、[クラスターデプロイ](../../../manual/operations/cluster/index.md)と[デプロイ](../../../manual/operations/deployment/index.md)を参照してください。
+ロードバランサー配下で同じ NocoBase 3 アプリを複数インスタンス稼働させるには、スケールアウト前に各レプリカをステートレス化し、プロセスローカルなバックエンドを共有サービスへ切り替える必要があります。このガイドでは、アプリのコード適応、Enterprise プラグイン登録、設定契約、インスタンス間検証を扱います。PM2 クラスター、Docker Compose、Kubernetes、リバースプロキシの運用手順については、[クラスターデプロイ](../../../manual/operations/cluster/overview.md)と[デプロイ](../../../manual/operations/deployment/overview.md)を参照してください。
 
 ## ステートレスなランタイム制約
 
@@ -341,4 +341,4 @@ package.json、server/plugins.ts、server/config/、有効なプラグイン、�
 | **Snowflake** | `mode: auto` で A と B が異なる `workerId` を取得し、並列作成で ID 衝突が起きないこと |
 | **ファイルストレージ** | A でアップロードしたファイルを B から認可チェック付きでダウンロードでき、バックグラウンドワーカーも添付ファイルを読めること |
 
-インスタンス間の検証が完了したら、[クラスターデプロイ](../../../manual/operations/cluster/index.md)と[デプロイ](../../../manual/operations/deployment/index.md)の手順に従って PM2 クラスター、Docker Compose、Kubernetes、リバースプロキシへ展開してください。
+インスタンス間の検証が完了したら、[クラスターデプロイ](../../../manual/operations/cluster/overview.md)と[デプロイ](../../../manual/operations/deployment/overview.md)の手順に従って PM2 クラスター、Docker Compose、Kubernetes、リバースプロキシへ展開してください。

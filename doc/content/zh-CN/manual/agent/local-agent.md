@@ -3,7 +3,7 @@ title: 用本地 Agent 搭建应用
 metaDescription: 以客户支持工单为例，掌握用本地 Coding Agent 提需求建表、建页、建权限与接通知，并在数据库浏览、主菜单和角色权限中实机验收与治理的方法。
 ---
 
-本地 Coding Agent（如 Codex、Claude Code、Antigravity、DeepSeek Harness、OpenCode 等）用于在应用源码目录中建表、建页、建接口与复用内置能力；三层 Agent 的整体分工与权限边界见[概述](overview.md)。
+本地 Coding Agent（如 Codex、Claude Code、Antigravity、DeepSeek Harness、OpenCode 等）用于在应用源码目录中建表、建页、建接口与复用内置能力；三层 Agent 的整体分工与权限边界见[概览](overview.md)。
 
 本组文档统一以**客户支持工单（Support Tickets）**为例，依次演示如何用本地 Agent 从零搭出工单功能、再把它接入[在线 Agent](online-agent.md)与[应用 CLI](app-cli.md)，并叠加更多[底座能力](built-in-capabilities.md)。
 

@@ -1,10 +1,9 @@
 ---
 title: Kubernetes と Helm デプロイ
 metaDescription: "Kubernetes クラスター上で NocoBase 3 Enterprise を複数レプリカ構成でデプロイします。Namespace、ConfigMap、Secret、共有ストレージ、直列マイグレーション Job、Deployment、Ingress、ローリング更新・ロールバック、Helm Chart 化を網羅します。"
-minimumEdition: enterprise
 ---
 
-Kubernetes クラスターを活用して複数ノードでの高可用性、Pod 自動復旧、標準化されたリリース運用を実現する場合は、[クラスター適応](index.md)を済ませた NocoBase 3 イメージを複数レプリカの Deployment として展開します。複数環境へ再利用する場合は Helm Chart として整理できます。
+Kubernetes クラスターを活用して複数ノードでの高可用性、Pod 自動復旧、標準化されたリリース運用を実現する場合は、[クラスター適応](overview.md)を済ませた NocoBase 3 イメージを複数レプリカの Deployment として展開します。複数環境へ再利用する場合は Helm Chart として整理できます。
 
 ## クラスター事前準備とディレクトリ構成
 
@@ -19,7 +18,7 @@ kubectl get storageclass
 
 作業前に次の 4 点を準備します。
 
-- **クラスター適応済みイメージ**：[クラスター構成概要](index.md)に従い共有 DB、Redis（必要時 RabbitMQ）、Enterprise 分散プラグインを組み込み、クラスターノードの CPU アーキテクチャに合わせてビルド・レジストリへプッシュ済みであること。
+- **クラスター適応済みイメージ**：[クラスター構成概要](overview.md)に従い共有 DB、Redis（必要時 RabbitMQ）、Enterprise 分散プラグインを組み込み、クラスターノードの CPU アーキテクチャに合わせてビルド・レジストリへプッシュ済みであること。
 - **共有ファイルストレージ**：S3 や Alibaba Cloud OSS などのオブジェクトストレージを推奨します。ファイルシステムを使う場合は複数ノード同時読み書き（`ReadWriteMany`、RWX）対応の StorageClass（NFS、CephFS、クラウドファイルストレージ等）を用意します。
 - **Ingress と TLS**：クラスターに Ingress Controller が導入され、ドメインと TLS 証明書が準備済みであること。
 - **専用マニフェストディレクトリ**：マニフェストを 1 つの作業ディレクトリにまとめ、`secrets.env` を `.gitignore` に入れて Git へコミットしないようにします。
@@ -297,7 +296,7 @@ kubectl apply -f ingress.yml
 curl --fail https://apps.example.com/main/api/healthz
 ```
 
-[本番切り替え前の受け入れチェックリスト](index.md#本番切り替え前の受け入れチェックリスト)の確認に加え、ステージング環境で Pod を 1 つ削除（`kubectl -n my-app delete pod '<Pod 名>'`）し、自動再生成後もデータとアップロードファイルが維持されることを検証してください。
+[本番切り替え前の受け入れチェックリスト](overview.md#本番切り替え前の受け入れチェックリスト)の確認に加え、ステージング環境で Pod を 1 つ削除（`kubectl -n my-app delete pod '<Pod 名>'`）し、自動再生成後もデータとアップロードファイルが維持されることを検証してください。
 
 ## スケール、ローリングアップグレード、ロールバック
 
@@ -327,7 +326,7 @@ curl --fail https://apps.example.com/main/api/healthz
 
 ## 関連ドキュメント
 
-- クラスター準備状況診断、分散プラグイン選定、2 インスタンス検証：[クラスター構成概要](index.md)
+- クラスター準備状況診断、分散プラグイン選定、2 インスタンス検証：[クラスター構成概要](overview.md)
 - 従来サーバーでのマルチプロセス / コンテナ構成：[PM2 クラスターと Docker Compose 複数インスタンス](pm2-and-docker.md)
 - 設定階層、環境変数、マスターキー管理：[アプリ設定](../configuration.md)
 - リバースプロキシ、HTTPS、WebSocket 透過：[リバースプロキシと HTTPS](../deployment/reverse-proxy.md)

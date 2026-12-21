@@ -18,7 +18,7 @@ pnpm --filter @nocobase/app-plugin-announcements check
 pnpm build
 ```
 
-プラグインの `dist/` 出力、型宣言、コンパイル済みマイグレーションやシードと `.manifest.json`、およびアプリ実動作を確認したら通常どおりデプロイします（[デプロイ](../../../manual/operations/deployment/index.md)）。
+プラグインの `dist/` 出力、型宣言、コンパイル済みマイグレーションやシードと `.manifest.json`、およびアプリ実動作を確認したら通常どおりデプロイします（[デプロイ](../../../manual/operations/deployment/overview.md)）。
 
 ## パッケージング規約：`peerDependencies`、tarball、`nocobase.ejectable`
 

@@ -22,7 +22,7 @@ NocoBase 3 是面向 AI 时代的企业业务系统开源平台：**人提需求
 
 ### 2. 三层 Agent 协作
 
-在 NocoBase 3 里，人与 Agent 从搭建、日常使用到外部集成形成三层协作，且全程复用**同一套角色权限与行级数据规则**（详见[使用 Agent › 概述](agent/overview.md)）：
+在 NocoBase 3 里，人与 Agent 从搭建、日常使用到外部集成形成三层协作，且全程复用**同一套角色权限与行级数据规则**（详见[使用 Agent › 概览](agent/overview.md)）：
 
 | 层次 | 解决什么问题 | 典型使用方式 |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ NocoBase 3 是面向 AI 时代的企业业务系统开源平台：**人提需求
 
 - **首次上手或单人搭建业务系统**：先按[准备环境与 Agent](start/prepare-environment.md)配好运行环境与编码工具，几分钟[创建并启动应用](start/create-and-start.md)，熟悉[应用界面](start/app-interface.md)后即可开始用自然语言搭建首个业务模块。
 - **已有业务模块，准备接入 AI 协作**：进入[使用 Agent](agent/overview.md)，了解如何[让 Agent 复用底座能力](agent/built-in-capabilities.md)，并按需启用[在线 Agent](agent/online-agent.md) 与[应用 CLI](agent/app-cli.md)。
-- **系统管理员与运维负责人**：通过[应用底座](foundation/users.md)管理账号、权限、认证、AI 与存储等系统设置，参考[部署运维](operations/deployment/index.md)完成生产发布与集群扩展，或按需启用[平台能力](platform/overview.md)。
+- **系统管理员与运维负责人**：通过[应用底座](foundation/users.md)管理账号、权限、认证、AI 与存储等系统设置，参考[部署运维](operations/deployment/overview.md)完成生产发布与集群扩展，或按需启用[平台能力](platform/overview.md)。
 
 ## 本指南的组织结构
 
@@ -45,9 +45,9 @@ NocoBase 3 是面向 AI 时代的企业业务系统开源平台：**人提需求
 | 板块 | 核心内容 | 常用入口 |
 | --- | --- | --- |
 | **快速开始** | 准备 Node.js 24+ 与编码工具、创建并启动应用、熟悉默认界面 | [准备环境与 Agent](start/prepare-environment.md) · [创建并启动应用](start/create-and-start.md) · [认识应用界面](start/app-interface.md) |
-| **使用 Agent** | 三层 Agent 分工、搭建业务、复用底座、在线协同、应用 CLI 与提示词模板 | [概述](agent/overview.md) · [本地 Agent](agent/local-agent.md) · [在线 Agent](agent/online-agent.md) · [应用 CLI](agent/app-cli.md) · [常用提示词](agent/prompts.md) |
-| **应用底座** | 系统设置中的各项开箱能力配置与管理 | [用户](foundation/users.md) · [角色与权限](foundation/roles-and-permissions.md) · [身份认证](foundation/authentication.md) · [API 密钥](foundation/api-keys.md) · [Agent](foundation/agents/index.md) · [知识库](foundation/knowledge.md) |
-| **部署运维** | 环境变量与配置管理、生产部署、版本升级与高可用集群 | [配置管理](operations/configuration.md) · [部署上线](operations/deployment/index.md) · [升级维护](operations/upgrade.md) · [集群部署](operations/cluster/index.md) |
+| **使用 Agent** | 三层 Agent 分工、搭建业务、复用底座、在线协同、应用 CLI 与提示词模板 | [概览](agent/overview.md) · [本地 Agent](agent/local-agent.md) · [在线 Agent](agent/online-agent.md) · [应用 CLI](agent/app-cli.md) · [常用提示词](agent/prompts.md) |
+| **应用底座** | 系统设置中的各项开箱能力配置与管理 | [用户](foundation/users.md) · [角色与权限](foundation/roles-and-permissions.md) · [身份认证](foundation/authentication.md) · [API 密钥](foundation/api-keys.md) · [Agent](foundation/agents/overview.md) · [知识库](foundation/knowledge.md) |
+| **部署运维** | 环境变量与配置管理、生产部署、版本升级与高可用集群 | [配置管理](operations/configuration.md) · [部署上线](operations/deployment/overview.md) · [升级维护](operations/upgrade.md) · [集群部署](operations/cluster/overview.md) |
 | **平台能力** | 面向复杂组织与多业务线的企业级架构扩展 | [概览](platform/overview.md)、[多门户](platform/multi-portal.md)、[多应用](platform/multi-app.md)、[多租户](platform/multi-tenant.md) |
 
 ## 指南与「开发」「Studio」的分工

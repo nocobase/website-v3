@@ -338,4 +338,4 @@ pnpm list @nocobase/app-client @nocobase/app-server @nocobase/app-cli @nocobase/
 
 升级前备份数据库、运行配置和密钥并保留锁文件，按[构建与升级](../engineering/build-and-upgrade.md)更新模板和依赖，并在独立环境中验证迁移、查询、事务及权限。回退代码不会自动撤销数据库结构变更，需同时准备数据恢复方案。
 
-跨操作系统或 CPU 架构部署时，应为目标平台重新构建（如 `pnpm build --target linux-x64`），避免直接复制本机原生依赖。数据库驱动需安装在应用的生产 `dependencies` 中，并在新增驱动后重新构建部署包。构建参数见[命令行参考](../../reference/cli.md)，部署步骤见[部署指南](../../../manual/operations/deployment/index.md)。
+跨操作系统或 CPU 架构部署时，应为目标平台重新构建（如 `pnpm build --target linux-x64`），避免直接复制本机原生依赖。数据库驱动需安装在应用的生产 `dependencies` 中，并在新增驱动后重新构建部署包。构建参数见[命令行参考](../../reference/cli.md)，部署步骤见[部署指南](../../../manual/operations/deployment/overview.md)。

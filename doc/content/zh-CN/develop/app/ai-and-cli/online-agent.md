@@ -5,7 +5,7 @@ metaDescription: 将业务能力接入 @nocobase/app-plugin-agents 在线 Agent�
 
 `@nocobase/app-plugin-agents` 在应用内部提供在线 Agent（顶栏 `✦` 对话面板与 `/chat/:conversationId`），同时支持进程内运行的 **Chat Agent** 与连接运行环境的 **Coding Agent**。插件负责对话持久化、模型路由、执行控制与流式传输；应用负责注册业务工具、页面上下文解析器、业务 Skills 与权限边界。
 
-面向业务成员的协同场景与实测示例见[在线 Agent](../../../manual/agent/online-agent.md)。后台配置（**系统设置 › AI**）与插件启用见[Agent](../../../manual/foundation/agents/index.md) 和[Agent 与知识库](../capabilities/agents-and-knowledge.md)。
+面向业务成员的协同场景与实测示例见[在线 Agent](../../../manual/agent/online-agent.md)。后台配置（**系统设置 › AI**）与插件启用见[Agent](../../../manual/foundation/agents/overview.md) 和[Agent 与知识库](../capabilities/agents-and-knowledge.md)。
 
 ## 开通 Chat Agent 与限定对话角色
 

@@ -5,7 +5,7 @@ metaDescription: 了解 NocoBase 3 知识库插件的空间结构、Markdown 文
 
 NocoBase 3 提供独立的 **知识库** 插件（`@nocobase/app-plugin-knowledge`），用于在应用内沉淀团队文档、规范手册与业务附件，支持多空间组织、版本历史、变更提议审阅、全文与可选语义检索，以及节点级细粒度权限控制。
 
-知识库**不依赖 AI、Agent 或项目模块**，单独启用即可作为团队文档库使用；当应用同时启用了 [Agent](agents/index.md) 时，[在线 Agent](../agent/online-agent.md) 会自动按当前成员的真实权限检索知识库内容，并可提交变更提议交由人工审阅。
+知识库**不依赖 AI、Agent 或项目模块**，单独启用即可作为团队文档库使用；当应用同时启用了 [Agent](agents/overview.md) 时，[在线 Agent](../agent/online-agent.md) 会自动按当前成员的真实权限检索知识库内容，并可提交变更提议交由人工审阅。
 
 - **安装策略**：默认预装在社区版默认模板与企业版模板中，初始处于停用状态，按需启用。
 - **默认入口**：启用后出现在主菜单 **知识库**（`/knowledge`），也可按业务需要嵌入到项目详情页等自定义页面中。
@@ -74,7 +74,7 @@ NocoBase 3 提供独立的 **知识库** 插件（`@nocobase/app-plugin-knowledg
 
 ## 与在线 Agent 联动
 
-当应用同时启用知识库与 [Agent](agents/index.md) 时，两者无需手工拼装提示词即可协同工作：
+当应用同时启用知识库与 [Agent](agents/overview.md) 时，两者无需手工拼装提示词即可协同工作：
 
 - **自动按需检索**：在线 Agent 会自动获得知识库检索指引，当成员提出涉及团队制度、操作流程或历史方案的问题时，主动搜索并按片段阅读相关文档后再作答。
 - **始终检索模式**：对于专职客服答疑、规范顾问等场景，也可以在会话上下文中要求 Agent 对每条新请求先查知识库再回复。
@@ -115,7 +115,7 @@ NocoBase 3 提供独立的 **知识库** 插件（`@nocobase/app-plugin-knowledg
 
 ## 相关文档
 
-- 在应用内配置模型服务、Chat Agent 与 Coding Agent：[应用底座 › Agent](agents/index.md)
+- 在应用内配置模型服务、Chat Agent 与 Coding Agent：[应用底座 › Agent](agents/overview.md)
 - 配置对话与向量化模型接入：[模型服务](agents/models.md)
 - 了解在线 Agent 如何结合业务页面与权限边界工作：[在线 Agent](../agent/online-agent.md)
 - 配置页面访问权、知识库业务动作与全局索引权限：[角色与权限](roles-and-permissions.md)

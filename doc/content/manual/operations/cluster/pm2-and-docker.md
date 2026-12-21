@@ -1,10 +1,9 @@
 ---
 title: PM2 cluster and Docker Compose
 metaDescription: "Run multiple instances of an adapted NocoBase 3 Enterprise application using PM2 cluster mode or Docker Compose replicas, execute one-time migrations, scale up or down, and wire up reverse proxy load balancing."
-minimumEdition: enterprise
 ---
 
-After completing the shared database, Redis (and RabbitMQ if needed), object storage, Enterprise distributed plugin registration, and disabling `migrations.autoRun` and `seeds.autoRun` in production `config.yml` (see [Cluster deployment overview](index.md)), you can run multiple application replicas with **PM2 cluster mode** or **Docker Compose**.
+After completing the shared database, Redis (and RabbitMQ if needed), object storage, Enterprise distributed plugin registration, and disabling `migrations.autoRun` and `seeds.autoRun` in production `config.yml` (see [Cluster deployment overview](overview.md)), you can run multiple application replicas with **PM2 cluster mode** or **Docker Compose**.
 
 > [!NOTE]
 > Running PM2 cluster workers or Docker Compose replicas on a single host utilizes multiple CPU cores and survives individual process restarts, but does not protect against a full host outage. For multi-host resilience, deploy across separate servers behind a highly available load balancer or use [Kubernetes and Helm deployment](kubernetes.md).
@@ -208,10 +207,10 @@ Check the `PORTS` column of `docker compose ps` for each replica's assigned loop
 ## Connecting a reverse proxy and verifying
 
 - **Load-balancer upstream**: Point Nginx or your reverse proxy to `127.0.0.1:13000` for PM2 cluster mode, or list every replica's loopback port in an `upstream` block for Docker Compose (or place the proxy on the same Docker network). After scaling or recreating Compose containers, sync the upstream port list and reload the proxy. Preserve the `/main` path prefix and enable WebSocket upgrades (see [Reverse proxy and HTTPS](../deployment/reverse-proxy.md)).
-- **Two-instance verification**: Open `https://apps.example.com/main/settings/distributed` to confirm no **Must fix** items remain, then complete every step in the [two-instance acceptance checklist](index.md#two-instance-acceptance-checklist).
+- **Two-instance verification**: Open `https://apps.example.com/main/settings/distributed` to confirm no **Must fix** items remain, then complete every step in the [two-instance acceptance checklist](overview.md#two-instance-acceptance-checklist).
 
 ## Related documentation
 
-- Cluster readiness checks, distributed backend selection, and two-instance verification: [Cluster deployment overview](index.md)
+- Cluster readiness checks, distributed backend selection, and two-instance verification: [Cluster deployment overview](overview.md)
 - Multi-node container orchestration and Helm charts: [Kubernetes and Helm deployment](kubernetes.md)
 - Single-instance baselines and reverse proxy setup: [Deploy with PM2](../deployment/pm2.md), [Deploy with Docker](../deployment/docker.md), [Reverse proxy and HTTPS](../deployment/reverse-proxy.md)

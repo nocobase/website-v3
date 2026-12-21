@@ -1,7 +1,6 @@
 ---
-title: Cluster deployment
+title: Cluster deployment overview
 metaDescription: "Run NocoBase 3 Enterprise across multiple instances behind a load balancer: inspect gaps with Cluster readiness (/settings/distributed), set up shared infrastructure and distributed backends, sync runtime configuration, and complete two-instance verification."
-minimumEdition: enterprise
 ---
 
 When a single instance runs short on CPU, concurrency headroom, or fault tolerance—or when you want service to remain available while stopping a node—you can run multiple instances of the same NocoBase 3 application behind a load balancer. All instances share one database, shared storage, and one public URL, appearing externally as a single application.
@@ -15,7 +14,7 @@ Starting more processes alone does not make an application clustered. If auth ca
 
 ## When you need cluster deployment
 
-- **Stay single-instance**: Small-to-medium teams with comfortable hardware headroom and brief maintenance windows for upgrades are usually better served by the single-instance Docker or PM2 setups in [Production deployment](../deployment/index.md).
+- **Stay single-instance**: Small-to-medium teams with comfortable hardware headroom and brief maintenance windows for upgrades are usually better served by the single-instance Docker or PM2 setups in [Production deployment](../deployment/overview.md).
 - **Move to a cluster**: When you need horizontal scaling across cores or nodes, resilience against individual process or node failures, coordinated multi-node background jobs and schedules, or deployment on Kubernetes.
 
 ## Assessing readiness with Cluster readiness
@@ -139,5 +138,5 @@ Install and register the required Enterprise distributed plugins, disable auto-m
 - Run multiple processes or containers on Linux hosts: [PM2 cluster and Docker Compose](pm2-and-docker.md)
 - Deploy, roll out, and package Helm charts on Kubernetes: [Kubernetes and Helm deployment](kubernetes.md)
 - Layered configuration, runtime store, and `secrets.keys` rotation: [Application configuration](../configuration.md)
-- Single-instance deployment basics and reverse proxy HTTPS: [Production deployment](../deployment/index.md), [Reverse proxy and HTTPS](../deployment/reverse-proxy.md)
+- Single-instance deployment basics and reverse proxy HTTPS: [Production deployment](../deployment/overview.md), [Reverse proxy and HTTPS](../deployment/reverse-proxy.md)
 - Code-level distributed plugin registration, backend schemas, and extension APIs: [Develop › Cluster and distributed backend adaptation](../../../develop/app/engineering/cluster-adaptation.md)

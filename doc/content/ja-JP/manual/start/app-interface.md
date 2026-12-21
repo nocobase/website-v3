@@ -16,7 +16,7 @@ metaDescription: デフォルトの NocoBase 3 アプリを構成する 4 つの
 
 ## メインメニューとホーム
 
-左側のメインメニューには、初期状態で **Home**（`/`）と **Mailboxes**（`/mail`。開くとメール専用のサイドバーに切り替わります。詳しくは[メール](../foundation/mail/index.md)を参照）が並び、**マルチアプリ**、**マルチポータル**、**承認** などの追加プラグインやエンタープライズ版機能を有効にすると、それぞれのワークスペース入口も自動的に加わります（下図はエンタープライズ版の画面）。ホーム画面にはローカルの Coding Agent 向けプロンプト例と、現在のユーザーが開ける組み込み機能カードが表示されます。ローカルエージェントで構築した業務ページもこのメニューに配置され、ロールのページ権限に応じて表示が制御されます。
+左側のメインメニューには、初期状態で **Home**（`/`）と **Mailboxes**（`/mail`。開くとメール専用のサイドバーに切り替わります。詳しくは[メール](../foundation/mail/overview.md)を参照）が並び、**マルチアプリ**、**マルチポータル**、**承認** などの追加プラグインやエンタープライズ版機能を有効にすると、それぞれのワークスペース入口も自動的に加わります（下図はエンタープライズ版の画面）。ホーム画面にはローカルの Coding Agent 向けプロンプト例と、現在のユーザーが開ける組み込み機能カードが表示されます。ローカルエージェントで構築した業務ページもこのメニューに配置され、ロールのページ権限に応じて表示が制御されます。
 
 サイドバーの下部には **System settings**（[外観](../foundation/appearance.md)から上部バーへの移動や非表示が可能）とエディション・バージョン表示があります。
 
@@ -45,9 +45,9 @@ metaDescription: デフォルトの NocoBase 3 アプリを構成する 4 つの
 | Roles & permissions | ロールごとのページ権限、業務アクション権限、行レベルデータ権限の設定 | [ロールと権限](../foundation/roles-and-permissions.md) |
 | Authentication | サインイン・サインアップ方式、パスワードポリシー、二要素認証、SSO の設定 | [認証](../foundation/authentication.md) |
 | API keys | システムおよび個人用アクセスキーの発行、確認、失効 | [API キー](../foundation/api-keys.md) |
-| AI（折りたたみサブメニュー） | **Agents**、**Model services**、**Runtimes**、**Skills**、**MCP**、**Usage** の管理 | [エージェント](../foundation/agents/index.md) |
+| AI（折りたたみサブメニュー） | **Agents**、**Model services**、**Runtimes**、**Skills**、**MCP**、**Usage** の管理 | [エージェント](../foundation/agents/overview.md) |
 | Notifications | アプリ内通知およびメール・チャットボット等の外部通知チャネルと送信履歴の設定 | [通知](../foundation/notifications.md) |
-| Mailboxes | メールプロバイダー連携、同期ルール、管理者ポリシーの設定 | [メール](../foundation/mail/index.md) |
+| Mailboxes | メールプロバイダー連携、同期ルール、管理者ポリシーの設定 | [メール](../foundation/mail/overview.md) |
 | Approvals（任意有効化） | 承認フロー定義、フォームバージョン、業務承認ルールの管理 | [承認](../../core/using-plugins/collaboration/approval.md) |
 | Schedules | 定期ジョブの確認、有効化・停止、実行履歴の監視 | [スケジュール](../foundation/schedules.md) |
 | File storage | 添付ファイルやアップロード用ストレージディスクとポリシーの設定 | [ファイルストレージ](../foundation/file-storage.md) |
@@ -57,7 +57,7 @@ metaDescription: デフォルトの NocoBase 3 アプリを構成する 4 つの
 | Application hosting（エンタープライズ版、折りたたみサブメニュー） | **Build artifacts**、**Application instances**、**External apps**、**Runtime nodes**、**Deployment records** の管理 | [マルチアプリ](../platform/multi-app.md) |
 | Plugins | 有効なプラグインの確認と組み込み機能の管理 | [プラグイン](../foundation/plugins.md) |
 | Audit logs（エンタープライズ版、任意有効化） | 操作およびデータ変更の監査ログ検索、絞り込み、エクスポート、保持期間設定 | [監査ログ](../foundation/audit-logs.md) |
-| Cluster readiness（エンタープライズ版） | マルチインスタンス構成前の共有サービス、ストレージ、設定同期、ID 生成の不足項目診断 | [クラスター構成](../operations/cluster/index.md) |
+| Cluster readiness（エンタープライズ版） | マルチインスタンス構成前の共有サービス、ストレージ、設定同期、ID 生成の不足項目診断 | [クラスター構成](../operations/cluster/overview.md) |
 
 オンライン設定以外のグローバル設定ソースやノード間の同期状態は `pnpm nocobase config` で確認できます（詳しくは[アプリ設定](../operations/configuration.md)を参照）。
 

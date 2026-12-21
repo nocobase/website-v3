@@ -8,7 +8,7 @@ NocoBase 3 では、AI アシスタントとチーム向けドキュメント管
 - **`@nocobase/app-plugin-agents`**：モデル API を使う Chat Agent、マシン上の Runner に接続する Coding Agent、業務 Skills、ツール登録、任意の MCP Server（`/api/mcp`）、利用量管理を提供します。
 - **`@nocobase/app-plugin-knowledge`**：スコープ付きドキュメントスペース、フォルダー、バージョン管理された Markdown 記事、添付ファイル、差分レビュー付き変更提案、全文検索、任意のセマンティック検索を提供します。基本的なナレッジ管理は Agents やセマンティックモデルなしで利用できます。
 
-**システム設定 › AI** や **ナレッジベース** の管理画面操作は[Agents](../../../manual/foundation/agents/index.md)および[ナレッジベース](../../../manual/foundation/knowledge.md)を参照してください。
+**システム設定 › AI** や **ナレッジベース** の管理画面操作は[Agents](../../../manual/foundation/agents/overview.md)および[ナレッジベース](../../../manual/foundation/knowledge.md)を参照してください。
 
 ## Agents の組み込み（`@nocobase/app-plugin-agents`）
 

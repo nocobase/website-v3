@@ -3,7 +3,7 @@ title: Production build and template upgrades
 metaDescription: Build relocatable NocoBase 3 production artifacts with pnpm build and pnpm check:packages, publish application releases, and upgrade templates safely with the nocobase-app-upgrade Skill.
 ---
 
-This guide covers building production artifacts, publishing new releases of your application, and upgrading the NocoBase 3 application template and framework dependencies while preserving business code, themes, permissions, and data. For server provisioning, Docker, PM2, and reverse proxy setup, see [Deployment](../../../manual/operations/deployment/index.md).
+This guide covers building production artifacts, publishing new releases of your application, and upgrading the NocoBase 3 application template and framework dependencies while preserving business code, themes, permissions, and data. For server provisioning, Docker, PM2, and reverse proxy setup, see [Deployment](../../../manual/operations/deployment/overview.md).
 
 ## Production build and artifact layout
 
@@ -54,7 +54,7 @@ Please deploy the current application's new version to the existing server using
 The deployment directory is /srv/nocobase/shop. Keep the existing data and configuration, back up before updating, and check the app afterward.
 ```
 
-Without an agent, finish tests, confirm the commit to release, back up database and files, and update using your existing deployment method (see [Deployment](../../../manual/operations/deployment/index.md) for full server commands):
+Without an agent, finish tests, confirm the commit to release, back up database and files, and update using your existing deployment method (see [Deployment](../../../manual/operations/deployment/overview.md) for full server commands):
 
 | Deployment method | How to update |
 | --- | --- |

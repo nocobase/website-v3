@@ -20,7 +20,7 @@ Two onboarding options appear in the top-right corner:
 - **Invite users**: invite one or more email addresses with pre-assigned roles. When a system mail sender is configured, invitation emails are delivered automatically; even if email delivery is not configured or fails, the invitation record is still created and authorized administrators can copy the returned `inviteUrl` to share directly. Regenerating a link immediately invalidates the previous link.
 
 > [!TIP] Invitations do not require Mailboxes
-> System invitation emails use [Notifications](notifications.md) and the global mail sender configuration—you do not need to enable the two-way [Mailboxes](mail/index.md) plugin.
+> System invitation emails use [Notifications](notifications.md) and the global mail sender configuration—you do not need to enable the two-way [Mailboxes](mail/overview.md) plugin.
 
 ## Editing profiles and assigning roles
 

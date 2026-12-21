@@ -59,4 +59,4 @@ Switch to the **Activity** tab to inspect sending and synchronization history ac
 - Send, receive, and filter by `@domain` in your personal inbox: [Mail workspace](workspace.md)
 - Search and review synced mail across all members: [Team mailboxes](team.md)
 - Configure Gmail, Microsoft 365, IMAP / SMTP providers, and runtime settings: [Providers and administration](admin.md)
-- Review Mail permissions and embedding mail into business pages: [Mailboxes overview](index.md)
+- Review Mail permissions and embedding mail into business pages: [Mailboxes overview](overview.md)

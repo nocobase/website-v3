@@ -46,7 +46,7 @@ metaDescription: 解剖客户支持工单示例，看清 NocoBase 3 中“Agent 
 - **文件存储与在线预览（[文件存储](../foundation/file-storage.md)）**：本地磁盘与 S3/OSS 驱动抽象、鉴权流式上传下载、图片/文本/PDF/Office 在线预览组件，以及后台按业务聚合的存储用量概览。
 - **定时任务（[定时任务](../foundation/schedules.md)）**：Cron 计划调度、执行状态与历史记录、多实例防重复执行，以及后台一键暂停/恢复开关。
 - **记录生命周期（状态流转）**：针对工单、订单、合同等阶段固定的业务单据，复用内置状态机声明合法流转路径、展示流程图谱并接入管理员干预与审计。
-- **在线 AI 底座（[Agent](../foundation/agents/index.md)）**：模型服务商、共享运行环境、右侧对话面板与 `/chat`、工具权限过滤与人工确认卡片、版本化业务 Skills 以及 Token 消耗统计（见[在线 Agent](online-agent.md)）。
+- **在线 AI 底座（[Agent](../foundation/agents/overview.md)）**：模型服务商、共享运行环境、右侧对话面板与 `/chat`、工具权限过滤与人工确认卡片、版本化业务 Skills 以及 Token 消耗统计（见[在线 Agent](online-agent.md)）。
 - **应用 CLI 底座（[应用 CLI](app-cli.md)）**：账号菜单一键接入向导、短期下载令牌、通用 CLI 打包分发与自更新、动态命令清单（`GET /api/cli/manifest`）与内置 Skill 同步。
 
 ### 第三层：随业务成长按需启用的扩展与平台底座
@@ -55,9 +55,9 @@ metaDescription: 解剖客户支持工单示例，看清 NocoBase 3 中“Agent 
 
 - **扩展业务插件（[插件](../foundation/plugins.md)）**：启用并同步 Skill 后，Agent 可立刻接入业务：
   - **[知识库](../foundation/knowledge.md)**：将历史排障手册与产品 FAQ 按权限导入知识库，直接接入客服在线 Agent 检索引用；
-  - **[邮箱](../foundation/mail/index.md)**：连接 `support@` 团队邮箱，自动将客户来信转为工单、将邮件附件存入文件存储并交由 AI 初步分类；
+  - **[邮箱](../foundation/mail/overview.md)**：连接 `support@` 团队邮箱，自动将客户来信转为工单、将邮件附件存入文件存储并交由 AI 初步分类；
   - **常见业务增强**：审批流程（商业版）、个人表格视图（`table-views`）、DOCX/PDF 模板打印（`template-print`）、验证码与二次确认（`verification`）、实时推送等。
-- **运维与平台级底座**：[配置管理](../operations/configuration.md)、[部署上线](../operations/deployment/index.md)、[集群部署](../operations/cluster/index.md)（Redis 缓存/队列/并发协调），以及[多门户](../platform/multi-portal.md)、[多应用](../platform/multi-app.md)与[多租户](../platform/multi-tenant.md)——这些能力与业务代码天然解耦，系统扩容或走向多租户平台化时，不必让 Agent 重写业务逻辑。
+- **运维与平台级底座**：[配置管理](../operations/configuration.md)、[部署上线](../operations/deployment/overview.md)、[集群部署](../operations/cluster/overview.md)（Redis 缓存/队列/并发协调），以及[多门户](../platform/multi-portal.md)、[多应用](../platform/multi-app.md)与[多租户](../platform/multi-tenant.md)——这些能力与业务代码天然解耦，系统扩容或走向多租户平台化时，不必让 Agent 重写业务逻辑。
 
 ## 两个典型切片：看懂“只写业务 + 复用底座”
 
@@ -131,4 +131,4 @@ metaDescription: 解剖客户支持工单示例，看清 NocoBase 3 中“Agent 
 ## 下一步
 
 - 收藏提需求、验收打回与跨模型评审的常用模板：[常用提示词](prompts.md)
-- 进入下一板块，系统了解各项应用底座的后台配置与治理：[用户](../foundation/users.md)、[角色与权限](../foundation/roles-and-permissions.md)、[通知](../foundation/notifications.md)、[文件存储](../foundation/file-storage.md)、[定时任务](../foundation/schedules.md)、[Agent](../foundation/agents/index.md)
+- 进入下一板块，系统了解各项应用底座的后台配置与治理：[用户](../foundation/users.md)、[角色与权限](../foundation/roles-and-permissions.md)、[通知](../foundation/notifications.md)、[文件存储](../foundation/file-storage.md)、[定时任务](../foundation/schedules.md)、[Agent](../foundation/agents/overview.md)

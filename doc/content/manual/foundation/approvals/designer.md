@@ -64,9 +64,9 @@ Changing the review mode and roles needs the "Manage approval flows" permission,
 
 ![Settings of the manager review node: handlers, review mode and available actions](/assets/manual/foundation/approvals/designer-assignee.webp)
 
-Under "What they can do" on an approve node's "Settings" tab, switch on each action the people at this step can use: Allow rejecting, Allow returning (to the applicant, the previous handling node or any node passed; several can be checked), Allow transferring, Allow delegation and Adding signers (then continue, or then back to me). When the application has a plugin with [custom approval actions](../../../core/using-plugins/approvals/actions.md), those actions appear here as switches too, such as "Ask for feedback" in the expense claim example.
+Under "What they can do" on an approve node's "Settings" tab, switch on each action the people at this step can use: Allow rejecting, Allow returning (to the applicant, the previous handling node or any node passed; several can be checked), Allow transferring, Allow delegation and Adding signers (then continue, or then back to me). When the application has a plugin with [custom approval actions](../../../core/using-plugins/approvals/actions.md), those actions appear here as switches too, such as "Request info" in the expense claim example.
 
-!["What they can do" on the finance review node, with Ask for feedback and Adding signers switched on](/assets/manual/foundation/approvals/designer-actions.webp)
+!["What they can do" on the finance review node, with a custom action and Adding signers switched on](/assets/manual/foundation/approvals/designer-actions.webp)
 
 ## Field permissions
 

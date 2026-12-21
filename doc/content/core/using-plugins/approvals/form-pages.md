@@ -445,7 +445,7 @@ Compiling looks for the application's component first, then the one in the appro
 
 ## Complete example: an expense claim
 
-The expense claim goes to the department manager (`mgr`), then the general manager (`gm`) when the amount is over 5,000, then a finance countersign (`fin`). Its fields are `title`, `expenseType`, `amount`, `occurredOn`, `description` and `financeNote`.
+The expense claim goes to the department manager (`mgr`), then the general manager (`gm`) when the amount is over 5,000, then a finance countersign (`fin`). Its fields are `title`, `expenseType`, `amount`, `occurredOn`, `description` and `financeNote`. To show several steps sharing a layout, it adds a general manager step to the expense claim from the [Quick start](../../../manual/foundation/approvals/quickstart.md), with a different amount threshold; form pages are a Pro feature, so the Community [example application](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim) does not contain these files.
 
 ```text
 approvals/expense-claim/

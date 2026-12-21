@@ -445,7 +445,7 @@ approvals versions file put <key> <版本号> components/ui/progress.tsx --revis
 
 ## 完整示例：报销审批
 
-报销审批的流程是部门经理（`mgr`）→ 金额超过 5000 时总经理（`gm`）→ 财务会签（`fin`）；字段有 `title`、`expenseType`、`amount`、`occurredOn`、`description` 和 `financeNote`。
+报销审批的流程是部门经理（`mgr`）→ 金额超过 5000 时总经理（`gm`）→ 财务会签（`fin`）；字段有 `title`、`expenseType`、`amount`、`occurredOn`、`description` 和 `financeNote`。为了演示几个环节共用布局，这里在[快速开始](../../../manual/foundation/approvals/quickstart.md)的报销审批上加了总经理环节，金额门槛也不同；表单页是专业版功能，社区版的[示例应用](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim)里没有这些文件。
 
 ```text
 approvals/expense-claim/

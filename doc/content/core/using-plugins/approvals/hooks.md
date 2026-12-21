@@ -5,7 +5,10 @@ description: Use hooks to validate, compute, and read and write business data at
 
 ## Hooks
 
-Hooks work in both Community and Pro. They are written in `hooks/<moment>.ts` in the approval directory, one file per moment, each default-exporting a `defineHook(...)` imported from `@nocobase/app-plugin-approvals/hooks`. A hook runs inside the database transaction of the current action; when it fails, the whole action rolls back and the error is returned to the person acting.
+Hooks are written in `hooks/<moment>.ts` in the approval directory, one file per moment, each default-exporting a `defineHook(...)` imported from `@nocobase/app-plugin-approvals/hooks`. A hook runs inside the database transaction of the current action; when it fails, the whole action rolls back and the error is returned to the person acting.
+
+> [!NOTE]
+> Community imports and runs the hooks delivered with the application repository, but offers no way to author them: there is no event editor, and the Community Skill has no hook-writing guidance. To have an Agent write or change hooks, you need the Pro Skill (`nocobase-app-plugin-approvals-pro`); hooks that write to external databases are Pro only as well.
 
 The following hook writes an expense record for the applicant after an expense claim is approved, for finance reconciliation:
 

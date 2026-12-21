@@ -60,195 +60,205 @@ CC 受信者は承認申請を閲覧し（フィールドは CC ノードのフ�
 
 ## カスタム承認操作を追加する
 
-組み込みの操作で足りない場合は、プラグインのコードで独自の操作を登録できます。コミュニティ版とプロフェッショナル版の両方で使えます。経費精算を例にします。財務承認のとき、財務担当は承認申請全体を差し戻さずに、先に承認したマネージャーに確認したいとします。プロフェッショナル版のサンプルプラグイン `@nocobase/app-plugin-approval-flows-example` は、このために 2 つの操作を登録しています。
+組み込みの操作で足りない場合は、コードで独自の操作を登録できます。コミュニティ版とプロフェッショナル版の両方で使えます。経費精算を例にします。財務承認のとき、財務担当は承認申請全体を差し戻さずに、先に承認したマネージャーに確認したいとします。サンプルアプリ [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim) はコミュニティ版のアプリで、npm で公開されている `@nocobase/app-plugin-approvals` だけに依存し、このために 2 つの操作を登録しています。
 
-- **Ask for feedback**（意見を求める、`example.consult`）: 承認ノードまたは処理ノードで処理待ちの処理者が、このラウンドですでに処理した人または CC の参加者を選び、質問を書きます。
-- **Reply to question**（質問に回答、`example.reply`）: 質問された人が承認申請のヘッダーから 1 回回答します。質問した人のタスクがまだ処理待ちであることが条件です。「Ask for feedback」とスイッチを共有します。
+- **Request info**（補足説明の依頼、`expense.requestInfo`）: 財務承認で処理待ちの処理者が、タスクカードの **More** から、このラウンドで前のステップをすでに処理した人を選び、質問を書きます。
+- **Answer request**（依頼に回答、`expense.answerInfo`）: 質問された人が承認申請のヘッダーから質問ごとに 1 回回答します。質問した人のタスクがまだ処理待ちであることが条件です。「Request info」とスイッチを共有します。
 
-質問、回答、双方の名前は承認申請のアクティビティに表示され、承認申請を閲覧できる人全員に見えます。この 2 つの操作は追加の閲覧権限を与えず、票として数えられず、処理者を変えず、承認の結論にも影響しません。
+質問と回答は承認申請のアクティビティに表示され、承認申請を閲覧できる人全員に見えます。双方にアプリ内通知が 1 件ずつ届きます。この 2 つの操作は追加の閲覧権限を与えず、票として数えられず、処理者を変えず、承認の結論にも影響しません。
 
-![財務担当が Ask for feedback ダイアログでマネージャーを選び、質問を入力する](/assets/manual/foundation/approvals/custom-action-dialog.webp)
+![財務担当が Request info ダイアログでマネージャーを選び、質問を入力する](/assets/manual/foundation/approvals/custom-action-dialog.webp)
 
 ![マネージャーが回答すると、質問と回答が財務のステップのアクティビティに表示される](/assets/manual/foundation/approvals/custom-action-activity.webp)
 
-カスタム操作は 3 つの部分で構成されます。サーバー側で操作のロジックを登録し、クライアント側でボタンを登録し、承認のバージョンでノードに対して有効にします。
+カスタム操作は 3 つの部分で構成されます。サーバー側で操作のロジックを登録し、クライアント側でボタンを登録し、承認のバージョンでノードに対して有効にします。サンプルアプリの実行手順は [README](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/README.MD) を参照してください。
 
 ### サーバー側で操作を登録する
 
-プラグインのサーバー側 Provider の `boot()` で通知イベントと操作を登録し、`registerApprovalAction` が返す登録解除関数を保存して、`shutdown()` で呼び出します。以下のコードはサンプルプラグインの `server/consultation.ts` を簡略化したもので、「Ask for feedback」だけを残しています。「Reply to question」も同じ書き方で、`switchKey: 'example.consult'` でスイッチを共有し、`target` は `document`、`roles` は `['assignee', 'cc']` です。
+アプリまたはプラグインのサーバー側 Provider の `boot()` で通知イベントと操作を登録します。以下はサンプルの [`server/providers/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/server/providers/expense-feedback.ts) からの抜粋で、「Request info」とその通知イベントだけを残しています。
 
 ```ts
+import type { Application } from '@nocobase/app-server/application';
 import {
   ApprovalFlowsError,
   registerApprovalAction,
   registerApprovalNoticeEvent,
   type ApprovalActionContext,
 } from '@nocobase/app-plugin-approvals/server';
-import type { AppPluginApplication } from '@nocobase/app-server/plugins';
 import { ServiceProvider } from '@nocobase/service-provider';
 import { z } from 'zod';
 
-const askLabel = { 'en-US': 'Ask for feedback', 'zh-CN': '征询意见', 'ja-JP': '意見を求める' };
-
-// 質問できる人：このラウンドですでに処理した承認者と処理者、および CC の参加者。自分と自動処理のタスクは除く
-function recipients(ctx: ApprovalActionContext) {
-  if (ctx.task?.kind !== 'main') return [];
-  const people = new Set<string>();
-  for (const t of ctx.tasks) {
-    if (
-      t.assigneeId &&
-      t.assigneeId !== ctx.actorId &&
-      ctx.participants.has(t.assigneeId) &&
-      !t.auto &&
-      (t.kind === 'cc' || ['approved', 'done', 'agreed', 'disagreed'].includes(t.status))
+// このラウンドで前のステップを処理し、まだ参加している人。自分と自動処理のタスクは除く
+function earlierReviewers(context: ApprovalActionContext): string[] {
+  const ids = context.tasks
+    .filter(
+      (task) =>
+        task.kind !== 'cc' &&
+        task.nodeKey !== context.node.key &&
+        task.status !== 'pending' &&
+        !task.auto &&
+        task.assigneeId !== null &&
+        task.assigneeId !== context.actorId &&
+        context.participants.has(task.assigneeId),
     )
-      people.add(t.assigneeId);
-  }
-  return [...people].map((id) => ({ id, userId: id }));
+    .map((task) => task.assigneeId as string);
+  return [...new Set(ids)];
 }
 
-export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication> {
-  public readonly name: string = '@example/approval-consult';
-  private unregister?: () => void;
+export default class ExpenseFeedbackProvider extends ServiceProvider<Application> {
+  readonly name = 'app/expense-feedback';
 
-  public override async boot(): Promise<void> {
-    // 通知には登録済みの通知イベントを使う
+  override async boot(): Promise<void> {
+    // notify には登録済みの通知イベントを使う
     await registerApprovalNoticeEvent(this.app, {
-      event: 'example.consult',
-      context: 'todo',
-      contributor: '@example/approval-consult',
-      contributorLabel: 'Approval example',
-      name: askLabel['en-US'],
-      trigger: 'A reviewer asks for feedback',
-      recipients: 'Selected participant',
+      event: 'expense.infoRequested',
+      context: 'cc',
+      contributor: 'approvals-expense-claim',
+      contributorLabel: 'Expense claims',
+      name: 'Information requested',
+      trigger: 'A finance reviewer asks you about a claim',
+      recipients: 'The earlier reviewer who was asked',
+      locales: ['en-US'],
       variables: [],
-      locales: Object.keys(askLabel),
-      defaults: (locale) => ({
-        title: askLabel[locale as keyof typeof askLabel] + ' ({{document.title}})',
-        body: '{{actor.nickname}}\n{{action.comment}}',
+      defaults: () => ({
+        title: '{{actor.nickname}} asks about “{{document.title}}”',
+        body: '{{actor.nickname}} needs more information about {{approval.name}} “{{document.title}}”. Open it to answer: {{document.url}}',
       }),
     });
-    this.unregister = registerApprovalAction(this.app, {
-      key: 'example.consult',
-      label: askLabel,
+
+    registerApprovalAction(this.app, {
+      key: 'expense.requestInfo',
+      label: { 'en-US': 'Request info', 'zh-CN': '请求补充说明' },
       target: 'task',
-      nodes: ['approve', 'handle'],
+      nodes: ['approve'],
       roles: ['assignee'],
       statuses: ['running'],
       bumpRevision: false,
       schema: z.strictObject({
-        recipient: z.string().min(1),
+        recipientId: z.string().min(1),
         comment: z.string().trim().min(1).max(2000),
       }),
-      available: recipients,
-      execute(ctx, { recipient, comment }) {
-        if (!recipients(ctx).some((p) => p.id === recipient)) {
-          throw new ApprovalFlowsError('INVALID_ASSIGNEE', 'Select a previous reviewer or copied participant.');
-        }
+      // 前の承認者だけを選択肢にする。空ならボタンは表示されない
+      available: (context) =>
+        earlierReviewers(context).map((userId) => ({ id: userId, userId })),
+      execute: (context, input) => {
+        if (!earlierReviewers(context).includes(input.recipientId))
+          throw new ApprovalFlowsError('INVALID_ARGUMENT', 'Ask someone who reviewed an earlier step.');
         return {
-          data: { recipient, comment },
-          notify: { event: 'example.consult', userIds: [recipient], comment },
+          data: { recipientId: input.recipientId, comment: input.comment },
+          notify: { event: 'expense.infoRequested', userIds: [input.recipientId], comment: input.comment },
         };
       },
     });
   }
-
-  public override async shutdown(): Promise<void> {
-    this.unregister?.();
-  }
 }
 ```
+
+「Answer request」も同じ書き方です。`switchKey: 'expense.requestInfo'` でスイッチを共有し、`target` は `document` です。`available` は `context.events` から、現在の人に送られ、まだ回答がなく、質問した人のタスクが処理待ちの質問を選択肢として返します。`execute` はもう一度確認し、質問した人に通知します。Provider を `server/providers/index.ts` のリストに追加すると、アプリの起動時に登録されます。
 
 主な設定項目:
 
 | 設定項目 | 説明 |
 | --- | --- |
-| `key` | 名前空間付きの一意なキー。例: `example.consult` |
-| `label` | 言語ごとの名前。デザイナーのスイッチとボタンの両方で使われる |
-| `target` | `task`: 現在のユーザーの ToDo が対象。`document`: 承認申請全体が対象 |
-| `nodes` | 適用するノードの種類: `approve`、`handle` |
-| `roles` | 誰が使えるか: `applicant`、`assignee`、`cc`、`admin`。`admin` は `approvalFlows.documents/view` と `manage` の両方を持つユーザーを指す。`task` が対象の場合は、その ToDo の処理者であることも必要 |
-| `statuses` | 承認申請がどの状態のときに使えるか。例: `running` |
-| `bumpRevision` | 操作が承認申請のリビジョン番号を変えるかどうか。変える場合、呼び出し側は開いたときのリビジョン番号を渡す必要がある |
+| `key` | 名前空間付きの一意なキー。例: `expense.requestInfo` |
+| `label` | 言語ごとの名前。デザイナーのスイッチとボタンで使われる |
+| `target` | `task`: 現在の人の処理待ちタスクが対象。`document`: 承認申請全体が対象 |
+| `nodes` | 対象のノードの種類: `approve`、`handle` |
+| `roles` | 使える人: `applicant`、`assignee`、`cc`、`admin`。`assignee` にはこのラウンドで処理済みの人も含まれる。`admin` は `approvalFlows.documents/view` と `manage` の両方を持つ人。`task` が対象の場合は、そのタスクの処理者であることも必要 |
+| `statuses` | 使える承認申請の状態。例: `running` |
+| `bumpRevision` | 操作で承認申請のリビジョン番号が変わるかどうか。変わる場合、呼び出し側は開いたときのリビジョン番号を渡す必要がある |
 | `schema` | 入力の検証ルール |
-| `available` | 任意。使えるかどうか、または選択肢（質問できる人など）を返す。純粋関数に保つ |
-| `execute` | 操作を実行し、アクティビティに書き込む公開フィールド `data` を返す。通知が必要な場合は `notify` を返す |
-| `switchKey` | 任意。登録済みの別の操作とスイッチを共有する。例: 「Reply to question」が「Ask for feedback」のスイッチを共有する |
+| `available` | 省略可。使えるかどうか、または選択肢（質問できる人など）を返す。純粋関数にする |
+| `execute` | 操作を実行し、アクティビティに書き込む公開フィールド `data` と、通知が必要な場合は `notify` を返す |
+| `switchKey` | 省略可。別の登録済み操作とスイッチを共有する。例: 「Answer request」が「Request info」のスイッチを共有する |
 
-`execute` では、読み取り専用のこのラウンド、タスク、参加者、以前の拡張イベントに照らして入力をもう一度確認します。コールバック内で外部への副作用を起こさないでください。事前チェックでは実行後にロールバックされ、テストでも同じコードが実行されます。通知はトランザクションのコミット後に送られます。`notify.event` には登録済みの通知イベントを使い（[カスタム通知イベント](hooks.md#カスタム通知イベント)を参照）、まだ参加しているユーザーにだけ送ります。操作でタスクやフローの進み方を変更することはできません。
+`execute` では、読み取り専用のラウンド、タスク、参加者、それまでの拡張イベントと照らして入力をもう一度確認します。コールバックで外部への副作用を起こさないでください。事前チェックは実行後にロールバックされ、`approvals test` も同じコードを実行します。通知はトランザクションのコミット後に送られます。`notify.event` には登録済みの通知イベント（[カスタム通知イベント](hooks.md#カスタム通知イベント)を参照）を使い、まだ参加している人にだけ送られます。操作でタスクやフローの経路を変えることはできません。
+
+登録関数は登録解除関数を返します。サンプルはアプリ自身の Provider で登録しており、登録はアプリのコンテナと一緒に破棄されるので、`shutdown()` では解除していません。`approvals test` はアプリを起動して終了したあとに登録済みの操作を読むため、先に解除するとテストが操作を見つけられなくなります。
 
 ### クライアント側でボタンを登録する
 
-クライアント側プラグインの初期化時に `registerApprovalActionButton` を呼び出します。`key` はサーバー側と同じです。サンプルプラグインは「Ask for feedback」をタスクカードに、「Reply to question」を詳細ページのヘッダーに置き、2 つのボタンで相手（または回答する質問）を選んで本文を書くフォームを共有しています。
+クライアントの起動時に、サーバー側と同じ `key` で `registerApprovalActionButton` を呼び出します。サンプルは [`client/approvals/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/client/approvals/expense-feedback.ts) で 2 つのボタンを登録し、`client/service-provider.ts` のクライアント Provider が `register()` でそれを呼び出します。
 
 ```ts
 import { registerApprovalActionButton } from '@nocobase/app-plugin-approvals/client';
-import { ConsultationForm, Activity } from './consultation';
+import { AnswerInfoForm, RequestInfoActivity, RequestInfoForm } from './expense-feedback-forms.js';
 
 registerApprovalActionButton({
-  key: 'example.consult',
-  position: 'task',
-  label: { 'en-US': 'Ask for feedback', 'zh-CN': '征询意见', 'ja-JP': '意見を求める' },
-  form: ConsultationForm,
-  activity: Activity,
+  key: 'expense.requestInfo',
+  label: { 'en-US': 'Request info', 'zh-CN': '请求补充说明' },
+  position: 'taskMore',
+  form: RequestInfoForm,
+  activity: RequestInfoActivity,
 });
 registerApprovalActionButton({
-  key: 'example.reply',
+  key: 'expense.answerInfo',
+  label: { 'en-US': 'Answer request', 'zh-CN': '回复补充说明' },
   position: 'header',
-  label: { 'en-US': 'Reply to question', 'zh-CN': '答复征询', 'ja-JP': '質問に回答' },
-  form: ConsultationForm,
-  activity: Activity,
+  form: AnswerInfoForm,
 });
 ```
 
-`position` は `task`（タスクカード上）、`taskMore`（タスクカードのその他の操作の中）、`header`（詳細のヘッダー）のいずれかです。`form` を渡さない場合はデフォルトの意見入力欄が使われ、`comment` が送信されます。質問の相手を選ぶなどの入力が必要な場合はカスタムの `form` コンポーネントを渡します。このコンポーネントは、閲覧可能な承認申請、使える操作、現在の入力、`onChange` を受け取ります。`activity` で、この操作のアクティビティでの表示をカスタマイズします。どちらの登録関数も登録解除関数を返し、ページや API を上書きする必要はありません。
+`position` は `task`（タスクカード上）、`taskMore`（タスクカードの More メニュー内）、`header`（詳細ページのヘッダー）のいずれかです。`form` を渡さない場合は既定のコメント入力欄が使われ、`comment` が送信されます。`available` が返す選択肢は自動では表示されません。質問する相手の選択などの入力が必要な場合は、カスタムの `form` コンポーネントを渡します。このコンポーネントは、閲覧できる承認申請、使える操作（`choices` を含む）、現在の入力、`onChange` を受け取ります。サンプルの [`expense-feedback-forms.tsx`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/client/approvals/expense-feedback-forms.tsx) は選択肢をラジオボタンの一覧で表示し、承認申請の各ステップのタスクから名前を取り出します。`activity` を使うと、この操作のアクティビティでの表示をカスタマイズできます。サンプルでは「Asked Mike Brown」と表示します。ページや API を上書きする必要はありません。
 
 ### 承認のバージョンで有効にする
 
-登録すると、操作は `approvals options --json` の `actionExtensions` に表示されます。承認の `flow.json` で、適用するノードの `actions.extensions` で有効にし、ほかの操作の設定はそのまま残します。
+登録すると、操作は `approvals options --json` の `actionExtensions` に表示されます。承認の `flow.json` で、対象のノードの `actions.extensions` で有効にし、ほかの操作の設定はそのまま残します。サンプルの [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/approvals/expense-claim/flow.json) では財務承認で有効にしています。
 
 ```json
 {
   "key": "fin",
   "type": "approve",
-  "actions": { "extensions": { "example.consult": true } }
+  "name": "node.fin",
+  "assignee": { "type": "env" },
+  "actions": {
+    "return": ["applicant", "previous"],
+    "extensions": { "expense.requestInfo": true }
+  }
 }
 ```
 
-書かないか `false` にすると無効になります。プロフェッショナル版のデザイナーでは、ノード設定の **Settings › What they can do** に同じスイッチが表示されます。変更後は新しいバージョンを配信し、人が使用を選択します。進行中の承認申請は元のバージョンのままなので、新しい操作は表示されません。
+書かないか `false` にすると無効です。スイッチを共有する「Answer request」は個別に書く必要はありません。プロフェッショナル版のデザイナーでは、ノード設定の「Settings › What they can do」に同じスイッチが表示されます。変更後は新しいバージョンを納品し、人が使用を選びます。進行中の承認申請は元のバージョンのままで、新しい操作は表示されません。
 
-まずオフラインチェックでファイル構造を確認し、次にアプリ上で操作が登録済みであること、ノードの種類が一致することをチェックします。アプリに登録されていない操作をバージョンが参照しているとチェックがエラーを報告します。アプリ開発者に対応するプラグインを先にインストールしてもらい、承認のバージョンで勝手にキーを作らないでください。
+オフラインチェック（`approvals check --offline`）はファイル構造だけを確認します。アプリに対して `approvals check` を実行すると、操作が登録されていること、ノードの種類が一致することが確認されます。アプリで登録されていない操作をバージョンが参照していると、チェックは `FEATURE_UNAVAILABLE` を報告します。バージョンで独自にキーを作らず、アプリの開発者に操作を登録してもらってください。
 
 ### カスタム操作をテストする
 
-テストケースで `executeAction` ステップを使って操作を呼び出します。`as` はテスト用ユーザーの別名で、`node` でそのユーザーの ToDo を選びます（`document` が対象の場合は省略）。入力では `{ "$user": "mike" }` でテスト用ユーザーを、`{ "$event": "question" }` で前のステップが `saveAs` で保存したアクティビティを参照できます。
+テストケースでは `executeAction` ステップで操作を呼び出します。`as` はテスト用ユーザーの別名で、`node` でその人の処理待ちタスクを選びます（`document` が対象の場合は省略）。入力では `{ "$user": "mike" }` でテスト用ユーザーを、`{ "$event": "request" }` で前のステップが `saveAs` で保存したアクティビティを参照できます。サンプルの [`request-info.test.json`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/approvals/expense-claim/tests/route/request-info.test.json):
 
 ```json
 {
-  "title": "Finance asks the manager for feedback",
+  "title": "Finance asks the manager for more information",
   "steps": [
-    { "action": "submit", "values": { "title": "Booth", "amount": 2400, "expenseType": "travel" } },
+    { "action": "submit", "values": { "title": "Client dinner", "expenseType": "meals", "amount": 1240, "expenseDate": "2026-12-17" } },
     { "action": "approve", "as": "mike" },
     {
       "action": "executeAction",
       "as": "fiona",
       "node": "fin",
-      "key": "example.consult",
-      "input": { "recipient": { "$user": "mike" }, "comment": "Does this include delivery?" },
-      "saveAs": "question"
+      "key": "expense.requestInfo",
+      "input": { "recipientId": { "$user": "mike" }, "comment": "Which client attended?" },
+      "saveAs": "request"
     },
     {
       "action": "executeAction",
       "as": "mike",
-      "key": "example.reply",
-      "input": { "replyTo": { "$event": "question" }, "comment": "Yes" }
+      "key": "expense.answerInfo",
+      "input": { "requestId": { "$event": "request" }, "comment": "Northwind Traders, two people." }
     },
-    { "expect": "notices", "items": [{ "type": "example.reply", "to": "fiona" }] }
+    { "expect": "pendingExactly", "tasks": { "fin": ["fiona"] } },
+    {
+      "expect": "notices",
+      "items": [
+        { "type": "expense.infoRequested", "to": "mike" },
+        { "type": "expense.infoAnswered", "to": "fiona" }
+      ]
+    }
   ]
 }
 ```
 
-同じ `requestId` を繰り返すとリプレイをテストできます。`{ "expect": "precheck", "event": "extension", ... }` で事前チェックの結果を確認します。プロフェッショナル版では、`approvals simulate` の入力に `actionSteps` を加え、一時データベースでこれらのステップを予行演習することもできます。テストケースの完全な書き方は[承認ディレクトリのファイル](files.md#テストケース)を参照してください。
+承認のバージョンでカスタム操作を有効にしている場合、`approvals test` は登録済みの操作を読み込むためにアプリを起動します。先にアプリの設定（`pnpm nocobase config init`）を済ませてください。同じ `requestId` を繰り返すとリプレイをテストできます。事前チェックの結果は `{ "expect": "precheck", "event": "extension", ... }` で確認します。プロフェッショナル版では、`approvals simulate` の入力に `actionSteps` を加えると、一時データベースでこれらのステップを予行演習できます。テストケースの書き方の詳細は[承認ディレクトリのファイル](files.md#テストケース)を参照してください。
 
 ### API から呼び出す
 

@@ -60,195 +60,205 @@ What happens when no handler is found is decided by `settings.onEmpty`: Communit
 
 ## Add a custom approval action
 
-When the built-in actions are not enough, you can register your own actions with plugin code, in both Community and Pro. Take an expense claim: during finance review, finance wants to ask the manager who approved earlier, without returning the whole request. The Pro example plugin `@nocobase/app-plugin-approval-flows-example` registers two actions for this:
+When the built-in actions are not enough, you can register your own actions in code, in both Community and Pro. Take an expense claim: during finance review, finance wants to ask the manager who approved earlier, without returning the whole claim. The example application [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim) is a Community application that depends only on `@nocobase/app-plugin-approvals` as published on npm. It registers two actions for this:
 
-- **Ask for feedback** (`example.consult`): a handler with a pending task at an approve or handle node chooses someone who already acted in this round, or a copied participant, and writes a question.
-- **Reply to question** (`example.reply`): the person asked replies once from the request header, while the asker's task is still pending. It shares a switch with "Ask for feedback".
+- **Request info** (`expense.requestInfo`): a handler with a pending task at finance review opens **More** on the task card, chooses someone who already handled an earlier step in this round and writes a question.
+- **Answer request** (`expense.answerInfo`): the person asked answers from the request header, once per question, while the asker's task is still pending. It shares a switch with "Request info".
 
-The question, the reply and both people appear in the request's activity, visible to everyone who can view the request. These two actions grant no extra view permission, do not count as votes, do not change handlers and do not affect the outcome.
+The question and answer appear in the request's activity, visible to everyone who can see the request, and each side gets an inbox notification. The two actions grant no extra viewing permission, cast no vote, change no handler and do not affect the outcome.
 
-![Finance chooses the manager and writes a question in the Ask for feedback dialog](/assets/manual/foundation/approvals/custom-action-dialog.webp)
+![Finance chooses the manager and writes a question in the Request info dialog](/assets/manual/foundation/approvals/custom-action-dialog.webp)
 
-![After the manager replies, the question and answer appear in the activity at the finance step](/assets/manual/foundation/approvals/custom-action-activity.webp)
+![After the manager answers, the exchange appears in the activity of the finance step](/assets/manual/foundation/approvals/custom-action-activity.webp)
 
-A custom action has three parts: the server registers the action's logic, the client registers the button, and the approval version turns it on for a node.
+A custom action has three parts: the action's logic registered on the server, the button registered on the client, and the switch that an approval version turns on for a node. To run the example application, follow its [README](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/README.MD).
 
 ### Register the action on the server
 
-In `boot()` of the plugin's server Provider, register the notice event and the action, keep the unregister function returned by `registerApprovalAction`, and call it in `shutdown()`. The code below is simplified from the example plugin's `server/consultation.ts` and keeps only "Ask for feedback"; "Reply to question" is written the same way, with `switchKey: 'example.consult'` to share the switch, `target` set to `document` and `roles` set to `['assignee', 'cc']`:
+Register the notice event and the action in `boot()` of a server Provider in your application or plugin. The code below is taken from the example's [`server/providers/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/server/providers/expense-feedback.ts) and keeps only "Request info" and its notice event:
 
 ```ts
+import type { Application } from '@nocobase/app-server/application';
 import {
   ApprovalFlowsError,
   registerApprovalAction,
   registerApprovalNoticeEvent,
   type ApprovalActionContext,
 } from '@nocobase/app-plugin-approvals/server';
-import type { AppPluginApplication } from '@nocobase/app-server/plugins';
 import { ServiceProvider } from '@nocobase/service-provider';
 import { z } from 'zod';
 
-const askLabel = { 'en-US': 'Ask for feedback', 'zh-CN': '征询意见', 'ja-JP': '意見を求める' };
-
-// People who can be asked: reviewers and handlers who already acted in this round, plus copied participants, excluding yourself and automatic tasks
-function recipients(ctx: ApprovalActionContext) {
-  if (ctx.task?.kind !== 'main') return [];
-  const people = new Set<string>();
-  for (const t of ctx.tasks) {
-    if (
-      t.assigneeId &&
-      t.assigneeId !== ctx.actorId &&
-      ctx.participants.has(t.assigneeId) &&
-      !t.auto &&
-      (t.kind === 'cc' || ['approved', 'done', 'agreed', 'disagreed'].includes(t.status))
+// People who handled an earlier step of this round and are still participating, excluding yourself and automatic tasks
+function earlierReviewers(context: ApprovalActionContext): string[] {
+  const ids = context.tasks
+    .filter(
+      (task) =>
+        task.kind !== 'cc' &&
+        task.nodeKey !== context.node.key &&
+        task.status !== 'pending' &&
+        !task.auto &&
+        task.assigneeId !== null &&
+        task.assigneeId !== context.actorId &&
+        context.participants.has(task.assigneeId),
     )
-      people.add(t.assigneeId);
-  }
-  return [...people].map((id) => ({ id, userId: id }));
+    .map((task) => task.assigneeId as string);
+  return [...new Set(ids)];
 }
 
-export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication> {
-  public readonly name: string = '@example/approval-consult';
-  private unregister?: () => void;
+export default class ExpenseFeedbackProvider extends ServiceProvider<Application> {
+  readonly name = 'app/expense-feedback';
 
-  public override async boot(): Promise<void> {
-    // Notifications must use a registered notice event
+  override async boot(): Promise<void> {
+    // notify must use a registered notice event
     await registerApprovalNoticeEvent(this.app, {
-      event: 'example.consult',
-      context: 'todo',
-      contributor: '@example/approval-consult',
-      contributorLabel: 'Approval example',
-      name: askLabel['en-US'],
-      trigger: 'A reviewer asks for feedback',
-      recipients: 'Selected participant',
+      event: 'expense.infoRequested',
+      context: 'cc',
+      contributor: 'approvals-expense-claim',
+      contributorLabel: 'Expense claims',
+      name: 'Information requested',
+      trigger: 'A finance reviewer asks you about a claim',
+      recipients: 'The earlier reviewer who was asked',
+      locales: ['en-US'],
       variables: [],
-      locales: Object.keys(askLabel),
-      defaults: (locale) => ({
-        title: askLabel[locale as keyof typeof askLabel] + ' ({{document.title}})',
-        body: '{{actor.nickname}}\n{{action.comment}}',
+      defaults: () => ({
+        title: '{{actor.nickname}} asks about “{{document.title}}”',
+        body: '{{actor.nickname}} needs more information about {{approval.name}} “{{document.title}}”. Open it to answer: {{document.url}}',
       }),
     });
-    this.unregister = registerApprovalAction(this.app, {
-      key: 'example.consult',
-      label: askLabel,
+
+    registerApprovalAction(this.app, {
+      key: 'expense.requestInfo',
+      label: { 'en-US': 'Request info', 'zh-CN': '请求补充说明' },
       target: 'task',
-      nodes: ['approve', 'handle'],
+      nodes: ['approve'],
       roles: ['assignee'],
       statuses: ['running'],
       bumpRevision: false,
       schema: z.strictObject({
-        recipient: z.string().min(1),
+        recipientId: z.string().min(1),
         comment: z.string().trim().min(1).max(2000),
       }),
-      available: recipients,
-      execute(ctx, { recipient, comment }) {
-        if (!recipients(ctx).some((p) => p.id === recipient)) {
-          throw new ApprovalFlowsError('INVALID_ASSIGNEE', 'Select a previous reviewer or copied participant.');
-        }
+      // Offer only the earlier reviewers; an empty list hides the button
+      available: (context) =>
+        earlierReviewers(context).map((userId) => ({ id: userId, userId })),
+      execute: (context, input) => {
+        if (!earlierReviewers(context).includes(input.recipientId))
+          throw new ApprovalFlowsError('INVALID_ARGUMENT', 'Ask someone who reviewed an earlier step.');
         return {
-          data: { recipient, comment },
-          notify: { event: 'example.consult', userIds: [recipient], comment },
+          data: { recipientId: input.recipientId, comment: input.comment },
+          notify: { event: 'expense.infoRequested', userIds: [input.recipientId], comment: input.comment },
         };
       },
     });
   }
-
-  public override async shutdown(): Promise<void> {
-    this.unregister?.();
-  }
 }
 ```
 
-Main settings:
+"Answer request" is written the same way: `switchKey: 'expense.requestInfo'` shares the switch, and `target` is `document`. Its `available` returns, as choices, the questions from `context.events` that were sent to the current person, have no answer yet and whose asker's task is still pending; `execute` checks again and notifies the asker. Add the Provider to the list in `server/providers/index.ts`, and the actions are registered when the application starts.
 
-| Setting | Description |
+Main options:
+
+| Option | Description |
 | --- | --- |
-| `key` | A unique namespaced key, for example `example.consult` |
-| `label` | The name per language, used by both the designer switch and the button |
-| `target` | `task`: the current person's to-do; `document`: the whole request |
+| `key` | A unique namespaced key, for example `expense.requestInfo` |
+| `label` | The name per language, used by the designer switch and the button |
+| `target` | `task`: the current person's pending task; `document`: the whole request |
 | `nodes` | Node types it applies to: `approve`, `handle` |
-| `roles` | Who can use it: `applicant`, `assignee`, `cc`, `admin`. `admin` means someone with both `approvalFlows.documents/view` and `manage`; a `task` target also requires being this to-do's handler |
-| `statuses` | The request statuses in which it is available, for example `running` |
-| `bumpRevision` | Whether the action changes the request's revision; when it does, callers must pass the revision from when they opened it |
+| `roles` | Who can use it: `applicant`, `assignee`, `cc`, `admin`. `assignee` includes people who already handled a task in this round; `admin` means someone with both `approvalFlows.documents/view` and `manage`; a `task` target also requires being the handler of that task |
+| `statuses` | Request statuses in which it is available, for example `running` |
+| `bumpRevision` | Whether the action changes the request's revision; if so, callers must pass the revision from when they opened it |
 | `schema` | Validation rules for the input |
 | `available` | Optional. Returns whether it is available, or returns choices (such as the people who can be asked). Keep it a pure function |
-| `execute` | Runs the action, returns the public fields `data` written to the activity, and `notify` when a notification is needed |
-| `switchKey` | Optional. Shares a switch with another registered action, for example "Reply to question" sharing the switch of "Ask for feedback" |
+| `execute` | Runs the action and returns the public `data` written to the activity, plus `notify` when it sends a notification |
+| `switchKey` | Optional. Shares a switch with another registered action, for example "Answer request" sharing the switch of "Request info" |
 
-In `execute`, check the input again against the read-only round, task, participants and earlier extension events. Do not cause external side effects in the callbacks: prechecks run them and then roll back, and tests run the same code. Notifications are sent after the transaction commits; `notify.event` must be a registered notification event (see [Custom notification events](hooks.md#custom-notification-events)) and is sent only to people still participating. Actions cannot change tasks or the route.
+In `execute`, check the input again against the read-only round, tasks, participants and earlier extension events. Do not cause external side effects in the callbacks: a precheck runs them and rolls back, and `approvals test` runs the same code. Notifications are sent after the transaction commits; `notify.event` must be a registered notice event (see [Custom notification events](hooks.md#custom-notification-events)) and only reaches people who are still participating. An action cannot change tasks or the route.
+
+The register functions return an unregister function. The example registers in the application's own Provider, and the registrations go away with the application's container, so it does not unregister in `shutdown()`: `approvals test` starts and closes the application before it reads the registered actions, and unregistering early would leave the tests without them.
 
 ### Register the button on the client
 
-Call `registerApprovalActionButton` when the client plugin initializes, with the same `key` as on the server. The example plugin puts "Ask for feedback" on the task card and "Reply to question" in the request header; both buttons share a form for choosing whom to ask (or which question to answer) and writing the text:
+Call `registerApprovalActionButton` when the client starts, with the same `key` as on the server. The example registers the two buttons in [`client/approvals/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/client/approvals/expense-feedback.ts), called by the client Provider in `client/service-provider.ts` during `register()`:
 
 ```ts
 import { registerApprovalActionButton } from '@nocobase/app-plugin-approvals/client';
-import { ConsultationForm, Activity } from './consultation';
+import { AnswerInfoForm, RequestInfoActivity, RequestInfoForm } from './expense-feedback-forms.js';
 
 registerApprovalActionButton({
-  key: 'example.consult',
-  position: 'task',
-  label: { 'en-US': 'Ask for feedback', 'zh-CN': '征询意见', 'ja-JP': '意見を求める' },
-  form: ConsultationForm,
-  activity: Activity,
+  key: 'expense.requestInfo',
+  label: { 'en-US': 'Request info', 'zh-CN': '请求补充说明' },
+  position: 'taskMore',
+  form: RequestInfoForm,
+  activity: RequestInfoActivity,
 });
 registerApprovalActionButton({
-  key: 'example.reply',
+  key: 'expense.answerInfo',
+  label: { 'en-US': 'Answer request', 'zh-CN': '回复补充说明' },
   position: 'header',
-  label: { 'en-US': 'Reply to question', 'zh-CN': '答复征询', 'ja-JP': '質問に回答' },
-  form: ConsultationForm,
-  activity: Activity,
+  form: AnswerInfoForm,
 });
 ```
 
-`position` can be `task` (on the task card), `taskMore` (in the task card's more actions) or `header` (the details header). Without `form`, the default comment box is used and submits `comment`; when you need input such as choosing whom to ask, pass a custom `form` component, which receives the visible request, available actions, current input and `onChange`. Use `activity` to customize how the action appears in the activity. Both registration functions return an unregister function, and you do not need to override pages or APIs.
+`position` is `task` (on the task card), `taskMore` (in the task card's More menu) or `header` (in the request header). Without `form`, the default comment box is used and submits `comment`. The choices returned by `available` are not shown automatically; when the action needs input such as whom to ask, pass a custom `form` component. It receives the visible request, the available action (with `choices`), the current input and `onChange`. The example's [`expense-feedback-forms.tsx`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/client/approvals/expense-feedback-forms.tsx) shows the choices as a radio list and takes the names from the tasks of the request's steps. Use `activity` to customize how the action appears in the activity; the example writes "Asked Mike Brown". No page or API needs to be overridden.
 
 ### Enable it in an approval version
 
-Once registered, the action appears in `actionExtensions` of `approvals options --json`. In the approval's `flow.json`, turn it on in `actions.extensions` of the applicable node, keeping the other action settings:
+Once registered, the action appears under `actionExtensions` in `approvals options --json`. In the approval's `flow.json`, turn it on in `actions.extensions` of the nodes it applies to, keeping the other action settings. The example's [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/approvals/expense-claim/flow.json) turns it on for finance review:
 
 ```json
 {
   "key": "fin",
   "type": "approve",
-  "actions": { "extensions": { "example.consult": true } }
+  "name": "node.fin",
+  "assignee": { "type": "env" },
+  "actions": {
+    "return": ["applicant", "previous"],
+    "extensions": { "expense.requestInfo": true }
+  }
 }
 ```
 
-Leave it out or set it to `false` to turn it off. The Pro designer shows the same switch in the node settings under "Settings › What can be done". After changing it, deliver a new version for a person to choose to use; requests in progress stay on the original version and do not see the new action.
+Leave it out or set it to `false` to turn it off; "Answer request", which shares the switch, needs no entry of its own. The Pro designer shows the same switches under "Settings › What they can do" in the node settings. After the change, deliver a new version and have someone choose to use it; requests in progress keep their version and do not get the new action.
 
-Run the offline check first to confirm the file structure, then check in the application that the action is registered and the node type matches. When a version references an action the application has not registered, the check reports an error; ask the application developer to install the corresponding plugin first, rather than inventing a key in the approval version.
+The offline check (`approvals check --offline`) only checks the file structure; `approvals check` against the application confirms that the action is registered and the node type matches. When a version refers to an action the application has not registered, the check reports `FEATURE_UNAVAILABLE`; ask the application developer to register it rather than making up a key in the version.
 
 ### Test a custom action
 
-Call the action in a test case with an `executeAction` step: `as` is the test person's alias, and `node` picks that person's to-do (omit it for a `document` target). In the input, `{ "$user": "mike" }` refers to a test person, and `{ "$event": "question" }` refers to an activity entry saved with `saveAs` in an earlier step:
+In a test case, call the action with an `executeAction` step: `as` is the test person's alias and `node` picks that person's pending task (leave it out for a `document` target). In the input, `{ "$user": "mike" }` refers to a test person and `{ "$event": "request" }` to an activity entry saved by an earlier step with `saveAs`. The example's [`request-info.test.json`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/approvals/expense-claim/tests/route/request-info.test.json):
 
 ```json
 {
-  "title": "Finance asks the manager for feedback",
+  "title": "Finance asks the manager for more information",
   "steps": [
-    { "action": "submit", "values": { "title": "Booth", "amount": 2400, "expenseType": "travel" } },
+    { "action": "submit", "values": { "title": "Client dinner", "expenseType": "meals", "amount": 1240, "expenseDate": "2026-12-17" } },
     { "action": "approve", "as": "mike" },
     {
       "action": "executeAction",
       "as": "fiona",
       "node": "fin",
-      "key": "example.consult",
-      "input": { "recipient": { "$user": "mike" }, "comment": "Does this include delivery?" },
-      "saveAs": "question"
+      "key": "expense.requestInfo",
+      "input": { "recipientId": { "$user": "mike" }, "comment": "Which client attended?" },
+      "saveAs": "request"
     },
     {
       "action": "executeAction",
       "as": "mike",
-      "key": "example.reply",
-      "input": { "replyTo": { "$event": "question" }, "comment": "Yes" }
+      "key": "expense.answerInfo",
+      "input": { "requestId": { "$event": "request" }, "comment": "Northwind Traders, two people." }
     },
-    { "expect": "notices", "items": [{ "type": "example.reply", "to": "fiona" }] }
+    { "expect": "pendingExactly", "tasks": { "fin": ["fiona"] } },
+    {
+      "expect": "notices",
+      "items": [
+        { "type": "expense.infoRequested", "to": "mike" },
+        { "type": "expense.infoAnswered", "to": "fiona" }
+      ]
+    }
   ]
 }
 ```
 
-Repeat the same `requestId` to test replays; check precheck results with `{ "expect": "precheck", "event": "extension", ... }`. With Pro you can also add `actionSteps` to the input of `approvals simulate` to rehearse these steps in a temporary database. For the full test case format, see [Approval directory files](files.md#test-cases).
+When an approval version turns on a custom action, `approvals test` starts the application to load the registered actions, so configure the application first (`pnpm nocobase config init`). Repeating the same `requestId` tests a replay; check precheck results with `{ "expect": "precheck", "event": "extension", ... }`. In Pro, you can also add `actionSteps` to the `approvals simulate` input to rehearse these steps in a temporary database. For the full test case format, see [Approval files](files.md#test-cases).
 
 ### Call it from the API
 

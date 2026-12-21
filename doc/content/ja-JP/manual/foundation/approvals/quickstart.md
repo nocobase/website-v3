@@ -3,7 +3,14 @@ title: クイックスタート
 description: 承認プラグインを登録し、ローカルのエージェントで経費精算の承認を生成して、有効化後に承認申請を 1 件申請し承認します。
 ---
 
-プラグインの登録から始め、ローカルのコーディングエージェントで経費精算の承認を生成します。有効にした後、従業員が申請し、マネージャーが承認するまでを通します。NocoBase 3 のアプリとそのソースディレクトリが必要です。承認管理を操作するアカウントには承認の閲覧権限と設定権限が必要で、管理者アカウントはデフォルトで両方を持っています。
+プラグインの登録から始め、ローカルのコーディングエージェントで経費精算の承認を生成します。有効にした後、従業員が申請し、マネージャーが承認するまでを通します。
+
+始める前に次を用意します。
+
+- NocoBase 3 のアプリとそのソースディレクトリ。
+- アプリのアカウント: 従業員（申請者）、マネージャー、財務、買掛金担当を 1 人ずつと、管理者アカウント。承認管理を操作するアカウントには承認の閲覧権限と設定権限が必要で、管理者アカウントはデフォルトで両方を持っています。承認はユーザー名で処理者を指定するため、アプリが承認をインポートする前にこれらのアカウントを作成しておきます。
+
+完成した結果はサンプルアプリ [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim) と同じなので、見比べながら進められます。サンプルの 4 つのデモアカウントを同じように作成してもかまいません。
 
 ## プラグインを登録する
 
@@ -17,11 +24,21 @@ pnpm nocobase plugin register approvals
 
 <span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span>
 
-デザイナーやオンラインエージェントなどのプロフェッショナル版の機能を使う場合は、2 つのプラグインを 1 つのコマンドで登録し、コミュニティ版を先に書きます。プロフェッショナル版のパッケージは NocoBase の商用パッケージ用認証済みレジストリーからインストールされるため、コマンドを実行するマシンで先に[認証済みレジストリーを設定](../../../core/developing-apps/overview.md#商用パッケージの認証済みレジストリーを設定する)してください。
+デザイナーやオンラインエージェントなどのプロフェッショナル版の機能を使う場合は、次の 3 ステップで登録します。プロフェッショナル版のパッケージは NocoBase の商用パッケージ用認証済みレジストリーからインストールされるため、コマンドを実行するマシンで先に[認証済みレジストリーを設定](../../../core/developing-apps/overview.md#商用パッケージの認証済みレジストリーを設定する)してください。
 
-```bash
-pnpm nocobase plugin register approvals approvals-pro
-```
+1. デザイナーのコードエディターが使うパッケージをインストールします。これらはアプリ自身のクライアントで動作し、ないとクライアントのビルドが失敗します。
+
+   ```bash
+   pnpm add @codemirror/commands @codemirror/lang-javascript @codemirror/lang-json @codemirror/language @codemirror/merge @codemirror/search @codemirror/state @codemirror/view @lezer/highlight
+   ```
+
+2. 2 つのプラグインを 1 つのコマンドで登録し、コミュニティ版を先に書きます。
+
+   ```bash
+   pnpm nocobase plugin register approvals approvals-pro
+   ```
+
+3. `server/config/index.ts` で、`@nocobase/app-plugin-approvals-pro/server` がエクスポートする `defineApprovalsProConfig()` を使って `approvals` 設定セクションを登録します。書き方は[コマンドラインと設定](../../../core/using-plugins/approvals/cli.md#設定項目と環境変数)を参照してください。コミュニティ版の `defineApprovalsConfig()` のままだと、起動時に不足しているプロフェッショナル版の設定項目が表示されます。
 
 登録後、次の各箇所を確認します。1 か所でも欠けていると不完全です。
 
@@ -31,7 +48,7 @@ pnpm nocobase plugin register approvals approvals-pro
 | `server/plugins.ts`、`client/plugins.ts` | 両方に承認プラグインが登録されている。プロフェッショナル版は両方にプロフェッショナル版プラグインも登録されている | 承認センター、承認管理、承認 API がない。プロフェッショナル版の機能が片側でしか有効にならない |
 | `cli/plugins.ts` | `@nocobase/app-plugin-approvals/cli` が登録されている（プロフェッショナル版は `@nocobase/app-plugin-approvals-pro/cli` も） | `approvals` コマンドがない。ビルドは成功するが、成果物に承認定義が含まれない |
 
-あわせて `server/config/index.ts` に承認の設定セクションを登録し、`pnpm nocobase config check` で `config.yml` の `approvals` 設定をチェックできるようにすることをおすすめします。書き方は[コマンドラインと設定](../../../core/using-plugins/approvals/cli.md#設定項目と環境変数)を参照してください。
+コミュニティ版でも、`server/config/index.ts` で `defineApprovalsConfig()` を使って承認の設定セクションを登録し、`pnpm nocobase config check` で `config.yml` の `approvals` 設定をチェックできるようにすることをおすすめします。書き方は同じです。
 
 アプリを再起動します。メインメニューに **Approvals**、システム設定に **Approval management** が表示されれば登録は成功です。
 
@@ -40,10 +57,10 @@ pnpm nocobase plugin register approvals approvals-pro
 アプリリポジトリで、ローカルのコーディングエージェント（Claude Code、Codex など）に次のように伝えます。コミュニティ版でもプロフェッショナル版でも使えます。
 
 ```prompt
-経費精算の承認を作ってください。従業員はタイトル、費用の種類（出張、飲食、事務用品）、金額、発生日、説明を入力します。まずマネージャーが承認し、金額が 1000 ドルを超える場合は財務も承認します。承認後は総務に CC します。
+経費精算の承認を作ってください。従業員はタイトル、費用の種類（出張、飲食、事務用品）、米ドル建ての金額、発生日、説明を入力します。まずマネージャーが承認し、金額が 1000 ドルを超える場合は財務も承認します。承認後は買掛金担当に CC します。
 ```
 
-アプリに該当するマネージャー、財務、総務のユーザーがいない場合、エージェントはまず誰が処理するかを尋ねます。確認が済むと、`approvals/expense-claim/` に承認ディレクトリを書き、チェックとテストケースを実行してから、次の内容を伝えます。
+アプリに該当するマネージャー、財務、買掛金担当のユーザーが見つからない場合、エージェントはまず誰が処理するかを尋ねます。確認が済むと、`approvals/expense-claim/` に承認ディレクトリを書き、チェックとテストケースを実行してから、次の内容を伝えます。
 
 - 新しい承認の名前とキー
 - チェックとテストの結果
@@ -60,8 +77,8 @@ pnpm nocobase plugin register approvals approvals-pro
 
 新しい承認がインポートされると V1 が現在のバージョンになりますが、申請は受け付けない状態で、他のユーザーにはまだ表示されません。
 
-1. **システム設定 › Approval management** を開き、**Flows** タブで「Expense claim」を見つけてクリックし、フィールド、フロー、処理者を確認します。
-2. デザイナーのヘッダーで **Enable** をクリックし、確認すると承認が申請を受け付けるようになります。
+1. **システム設定 › Approval management** を開き、**Flows** タブで「Expense claim」を見つけてそのバージョンページを開き、フィールド、フロー、処理者を確認します。コミュニティ版のバージョンページは閲覧専用で、編集はできません。
+2. バージョンページのヘッダーで **Enable** をクリックすると、承認が申請を受け付けるようになります。プロフェッショナル版ではデザイナーが開き、ヘッダーに同じく **Enable** があります。確認ダイアログで承認も有効にするオプションをオンにします。
 
 ![承認管理の「Flows」タブ。各承認のカテゴリー、現在のバージョン、有効状態が一覧表示されている](/assets/manual/foundation/approvals/admin-flows.png)
 
@@ -75,6 +92,6 @@ pnpm nocobase plugin register approvals approvals-pro
    ![経費精算の申請フォーム。右側に現在の金額で通過する承認ステップが表示されている](/assets/manual/foundation/approvals/start-form.png)
 
 3. マネージャーのアカウントでログインし、**Waiting for me** でこの承認申請を開き、意見を入力して **Approve** をクリックします。
-4. 従業員のアカウントに戻ると、**Started by me** でステータスが「Approved」になっています。総務は **Copied to me** でこの申請を確認できます。
+4. 従業員のアカウントに戻ると、**Started by me** でステータスが「Approved」になっています。買掛金担当は **Copied to me** でこの申請を確認できます。金額が 1000 ドルを超える場合は、マネージャーの承認後に財務のアカウントでも承認します。
 
 次のステップ: 自分の業務に合わせてこの承認を調整するには[エージェントでフローを作成・調整する](design-with-agent.md)を、承認をアプリと一緒に他の環境へリリースするには[バージョンと配信](versions.md)を参照してください。

@@ -64,9 +64,9 @@ description: 在审批设计器里调整基本信息、审批单字段、节点�
 
 ![经理审批节点的设置：处理人、审批方式和可用操作](/assets/manual/foundation/approvals/designer-assignee.webp)
 
-审批节点“设置”页签的“可以做什么”里逐项开关这一步的人能用的操作：允许驳回、允许退回（可多选退回到申请人、上一个处理节点或走过的任一节点）、允许转交、允许委托和加签（加签人处理后直接往下，或回到我）。应用安装了带[自定义审批操作](../../../core/using-plugins/approvals/actions.md)的插件时，这些操作也会作为开关出现在这里，例如报销示例的“征询意见”。
+审批节点“设置”页签的“可以做什么”里逐项开关这一步的人能用的操作：允许驳回、允许退回（可多选退回到申请人、上一个处理节点或走过的任一节点）、允许转交、允许委托和加签（加签人处理后直接往下，或回到我）。应用安装了带[自定义审批操作](../../../core/using-plugins/approvals/actions.md)的插件时，这些操作也会作为开关出现在这里，例如报销示例的“Request info”（请求补充说明）。
 
-![财务审批节点的“可以做什么”：打开了征询意见和加签](/assets/manual/foundation/approvals/designer-actions.webp)
+![财务审批节点的“可以做什么”：打开了一个自定义操作和加签](/assets/manual/foundation/approvals/designer-actions.webp)
 
 ## 字段权限
 

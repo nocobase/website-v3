@@ -1,6 +1,6 @@
 ---
 title: Manage approval requests
-description: View all approval requests, terminate requests, handle requests waiting for a handler and failed external sync, hand over a person's to-dos, set notification texts, turn on auditing and configure config.yml; learn the management capabilities of Community and Pro.
+description: View all approval requests, terminate requests, handle requests waiting for a handler and failed external sync, hand over a person's to-dos, and set notification texts; learn the management capabilities of Community and Pro.
 ---
 
 Approval management is in **System settings › Approval management** (`/settings/approvals`), with these tabs:
@@ -82,36 +82,3 @@ The approval notification types (new to-do, waiting for a handler, copy, approve
 - For texts specific to one approval (Pro), set them on the designer's "Notifications" tab; approval, handling and CC nodes can also have their own. See [Notifications](designer.md#notifications).
 
 To check whether notifications were delivered, see [Notification reconciliation](operations.md#notification-reconciliation).
-
-## Audit
-
-Auditing is off by default; while it is off, administrator actions are recorded only in each request's activity. After you configure an audit target in `config.yml` and restart the application, the following actions are written to the audit record with the resource `approvalFlows`: termination (with reason), activating and rolling back versions, deleting versions and approvals, changing settings, adding people to a version, and importing approval packages. Pro also records assigning handlers, handover by person (the person handing over, the person taking over and the count; previews are not recorded), retrying external sync, and creating, changing and copying versions.
-
-```yaml
-audit:
-  transports:
-    localFile:
-      driver: file
-      options:
-        path: logs/audit.jsonl # the actual file name includes the date, for example logs/audit.2026-12-14.000000.jsonl
-```
-
-- **Community and Pro**: auditing only writes files, and there is no viewing page in the application. Read the JSON Lines files in the configured directory, one record per line, with `action` such as `approvalFlows.terminate` or `approvalFlows.handover`. In a handover record, `source` is the person handing over and `targets` are the person taking over and the number moved; in a termination record, `targets` are the request number and the reason. Only one application instance can write to a directory; with several instances, give each a different path.
-- **Enterprise**: register the [Audit logs](../../../core/using-plugins/application-support/audit-logs.md) plugin and add a `driver: database` target to `audit.transports`, then filter and export by action, resource and operator in **System settings › Audit logs**.
-
-## config.yml settings
-
-Application-level approval settings are in the `approvals` section of `config.yml`; restart the application after changing them:
-
-```yaml
-approvals:
-  import:
-    enabled: true # import new versions from the approval directory at startup
-  # dir: approvals # the approval directory, relative to the application root
-  # The following are Pro settings
-  # env:
-  #   file: prod # read people from env.prod.json instead of env.json
-  # agent: true # whether the online Agent can create approvals and change candidate versions
-```
-
-Community recognizes only the import settings; Pro settings cause `FEATURE_UNAVAILABLE`, and the application does not start. Environment variables (such as `APPROVALS_IMPORT` and `APPROVALS_DIR`) take precedence over `config.yml`; an `APPROVALS_*` variable that is set but empty prevents the application from starting, so remove the variable or give it a value. The removed `draft`, `activateOnSave`, `editable` and `import.activate` no longer take effect, and the startup log says so; `import.only` is deprecated and no longer limits imports. For every setting and how to register the configuration section, see [Command line and configuration](../../../core/using-plugins/approvals/cli.md#configuration-and-environment-variables).

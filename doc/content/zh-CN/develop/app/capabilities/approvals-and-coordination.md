@@ -16,6 +16,9 @@ NocoBase 3 通过三个职责明确的插件分别支持人工审批流与父子
 
 ## 仓库化审批流（`@nocobase/app-plugin-approvals`）
 
+> [!NOTE]
+> 本节只概述开发者需要的接入点。审批目录各文件的写法、操作、钩子、表单页和命令行见[审批插件参考](../../../core/using-plugins/approvals/index.md)，面向使用者和管理员的说明见[审批手册](../../../manual/foundation/approvals/overview.md)。
+
 ### 启用与配置社区版审批
 
 默认模板已预装 `@nocobase/app-plugin-approvals` 但未启用。执行注册，在 `server/config/index.ts` 中接入 `defineApprovalsConfig()`，并校验配置与迁移：
@@ -52,11 +55,11 @@ pnpm nocobase approvals test approvals/<key> --json
 pnpm nocobase approvals versions list <key> --json
 ```
 
-启动导入只会生成 **候选版本**，需由管理员在 **系统设置 › 审批** 中审查后手动点击 **使用此版本** 并开启发起。社区版支持 `onEmpty: "fail"` 以及全员会签或依次审批。
+启动导入只会生成 **候选版本**，需由管理员在 **系统设置 › 审批管理** 中审查后手动点击 **使用此版本** 并开启发起。社区版支持 `onEmpty: "fail"` 以及全员会签或依次审批。
 
 ## 商业版增量扩展（`@nocobase/app-plugin-approvals-pro`）
 
-需要在线设计器、投票阈值、个人委托或外部系统回写时，按顺序在 Server、Client 和 CLI 注册 `approvals` 与 `approvals-pro`，并在 `server/config/index.ts` 中使用 `@nocobase/app-plugin-approvals-pro/server` 导出的 `defineApprovalsProConfig()` **替代** 社区版 `defineApprovalsConfig()`：
+需要在线设计器、投票阈值、个人委托或外部系统回写时，先安装设计器代码编辑器依赖的 `@codemirror/*` 与 `@lezer/highlight` 包（清单见[快速开始](../../../manual/foundation/approvals/quickstart.md#注册插件)），再按顺序在 Server、Client 和 CLI 注册 `approvals` 与 `approvals-pro`，并在 `server/config/index.ts` 中使用 `@nocobase/app-plugin-approvals-pro/server` 导出的 `defineApprovalsProConfig()` **替代** 社区版 `defineApprovalsConfig()`：
 
 - **在线设计器与 CLI 同步**：支持在线编辑候选版本（`flows/manage` 权限属于高危权限，因为审批钩子在审批事务内拥有系统级数据库读写能力，仅授予系统管理员），并通过 `nocobase approvals pull`、`push`（仅限开发环境）、`status`、`diff`、`simulate` 与本地仓库同步。
 - **高级路由与审批人策略**：支持按票数或比例通过（`mode: "vote"`、`passPercentage`/`passCount`）、审批人去重（`settings.dedupe`）、动态环境范围（`envScope` 与 `env.<name>.json`）、空审批人策略（`onEmpty: "admin" | "autoApprove"`）、加签（`addSigner: "next" | "back"`）与转交（`actions.transfer`、`actions.delegate`）。

@@ -9,30 +9,12 @@ A local coding agent works with both Community and Pro; the in-app online Agent 
 
 ## What an Agent does for you
 
-### A complete candidate version from one request
+From one request, an Agent writes everything a candidate version needs: request fields, the flow and handlers, field permissions for each step, forms and notification texts (the Pro Skill also writes any hooks required). Whatever your requirements leave out, it fills in by common practice and lists as adjustable items in its reply. Handlers come only from your requirements or your answers: when no matching role exists, or several people share a name, the Agent asks you first. The Agent also:
 
-An Agent writes everything a candidate version needs in one go: request fields, the flow and handlers, field permissions for each step, forms, notification texts and any hooks required. Whatever your requirements leave out, it fills in by common practice and lists as adjustable items in its reply. Handlers come only from your requirements or your answers: when no matching role exists, or several people share a name, the Agent asks you first.
-
-### Automatic checks and simulations
-
-After writing, the Agent runs the checks (check) and fixes the reported errors until there are none. With Pro it also simulates submissions (simulate) with a few sets of typical data to confirm that each branch, handler and triggered event matches your requirements. Simulations only compute the path; they do not create requests.
-
-### Your requirements as passing test cases
-
-The Agent turns each of your rules into a test case whose title is the rule itself, for example "A claim of exactly 5000 does not go to finance". Test cases run in an isolated temporary database with test people and never touch application data. When a test case fails, the Agent changes the same candidate version until every case passes.
-
-### A diff and report with every delivery
-
-The Agent's reply includes the diff of the change, covering fields, nodes, people, field permissions, notifications, events and data access, along with the check and test results. A local coding agent's change is the file diff in the repository; with Pro you can also compare with the online version using `approvals diff`. When the diff shows new data access, the Agent reminds you to review it closely.
-
-### Changes the interface cannot make
-
-Community has no designer, so approval definitions are all written in the repository, and a local coding agent is the easiest way to do it. In the Pro designer, the following changes can only be viewed and need an Agent:
-
-- Complex conditions: branch expressions that combine several fields or use the results of earlier nodes.
-- Writing to other collections: reading and writing business collections when the approval starts, after a node is handled or when it ends, for example deducting budget once approved.
-- [Custom form pages](../../../core/using-plugins/approvals/form-pages.md) (Pro): a dedicated page layout for a step, for example grouping fields or showing live hints.
-- [Custom approval actions](../../../core/using-plugins/approvals/actions.md): for example an "Ask for feedback" action in the finance step, registered by plugin code and then turned on for the node.
+- **Checks and tests**: it runs the checks (check) and fixes the reported errors until there are none, and turns each of your rules into a test case titled with the rule itself, such as "An amount of exactly 5,000 skips finance". Test cases run with test people in an isolated temporary database and never touch application data. With Pro it also simulates submissions (simulate) with a few sets of typical data to confirm branches, handlers and triggered events; simulations only compute the path and create no requests.
+- **Keeps changing until everything passes**: a local coding agent edits the approval directory in the repository and checks and tests again; the online Agent changes the same candidate version instead of creating a new one each time.
+- **Delivers a diff and a report**: changes to fields, nodes, people, field permissions, notifications, events and data access, plus the check and test results. A local coding agent's changes are the file diff in the repository; with Pro you can also compare with the online version using `approvals diff`. When new data access appears, the Agent asks you to review it closely.
+- **Makes changes the interface cannot**: Community has no designer, so approval definitions are written in the repository. In the Pro designer, complex conditions (combining fields or using earlier nodes' results), writing back to other collections, [custom form pages](../../../core/using-plugins/approvals/form-pages.md) and turning on [custom approval actions](../../../core/using-plugins/approvals/actions.md) are view-only as well and need an Agent.
 
 ## Two ways to use an Agent
 
@@ -75,18 +57,18 @@ The online Agent calls the application's command line interface as you, and save
 
 ## Scenarios and prompts
 
+The prompts below use the same purchase approval and go in order. Unless marked Pro, they work with a local coding agent and with the Pro online Agent; for the online Agent, open this approval in the designer first.
+
 ### Create a purchase approval
 
 ```prompt
-Create a purchase approval: the applicant fills in the items, department, amount, currency and reason for the purchase, and can attach quotes. The department manager approves first, then the purchasing team handles it. Once approved, send a copy to finance.
+Create a purchase approval: the applicant fills in the items, department, supplier, amount in RMB and reason for the purchase, and can attach quotes. The department manager approves first, then the purchasing team handles it and can add internal notes. Once approved, send a copy to finance.
 ```
 
 ### Add an amount branch
 
-Tell a local coding agent, or open this approval in the Pro designer and tell ✦ Agent:
-
 ```prompt
-For purchases over 50,000, add a CFO review after the department manager approves. Keep purchases of 50,000 or less as they are.
+For purchases over 50,000 RMB, add a CFO review after the department manager approves. Keep purchases of 50,000 RMB or less as they are.
 ```
 
 The Agent uses tests (and, with Pro, simulations) to confirm the route when the amount is just below, exactly at and above 50,000.
@@ -101,11 +83,37 @@ Field permissions are set per node, and everyone in the same node sees the same 
 
 ### Add a hook that writes back to a business collection
 
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
 ```prompt
 When a purchase is approved, add the amount to the requesting department's used budget for this month. Don't touch the budget when it's rejected or withdrawn.
 ```
 
-The Agent first checks which business collections and fields in the application it can write to. When a required collection is missing, it finishes the rest of the approval and states in its reply which collections and fields a developer needs to prepare. Writing back to business collections needs the "Manage approval flows" permission.
+Writing hooks needs the Pro Skill; Community runs hooks delivered with the repository, but the Community Skill does not write them. The Agent first checks which business collections and fields in the application it can write to. When a required collection is missing, it finishes the rest of the approval and states in its reply which collections and fields a developer needs to prepare. For the online Agent, writing back to business collections needs the "Manage approval flows" permission.
+
+### Troubleshoot and maintain versions
+
+After delivery, an Agent can also find out why a version is blocked, fill in people and summarize changes:
+
+```prompt
+Why can't the latest version of the purchase approval be used yet? List what needs to be filled in.
+```
+
+```prompt
+The CFO review has no one assigned. Assign Wang Fang from finance.
+```
+
+```prompt
+Compare the purchase approval's candidate version with the current version and list the changes, especially new data access.
+```
+
+People can only be changed on versions that are not frozen; a local coding agent changes the people file in the repository, which takes effect with the next delivery. With Pro, pull an approval that was changed online before changing it locally:
+
+```prompt
+Pull the online changes to the purchase approval into the repository first, then make the reason for the purchase required.
+```
+
+The Agent runs `approvals pull` to bring back the online changes before editing the local directory, so the next delivery does not undo them.
 
 ## Review the Agent's results
 

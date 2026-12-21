@@ -1,6 +1,6 @@
 ---
 title: 审批单管理
-description: 查看全部审批单，终止审批单，处理待指定处理人和外部同步失败，按人交接待办，设置通知文案，开启审计并配置 config.yml；了解社区版与专业版的管理能力。
+description: 查看全部审批单，终止审批单，处理待指定处理人和外部同步失败，按人交接待办，设置通知文案；了解社区版与专业版的管理能力。
 ---
 
 审批管理在 **系统设置 › 审批管理**（`/settings/approvals`），有这些页签：
@@ -82,36 +82,3 @@ description: 查看全部审批单，终止审批单，处理待指定处理人�
 - 某个审批要单独的文案（专业版），在设计器的“通知”页签设置，审批、办理和抄送节点还可以单独设置，见[通知](designer.md#通知)。
 
 需要核对通知是否送达时，见[通知对账](operations.md#通知对账)。
-
-## 审计
-
-审计默认关闭，关闭时管理员的操作只记在各审批单的动态里。在 `config.yml` 里配置审计目标并重启应用后，下面的操作会写入审计记录，资源为 `approvalFlows`：终止（含原因）、启用和回滚版本、删除版本和审批、修改设置、补充版本人员、导入审批包；专业版还会记录指定处理人、按人交接（交接人、接手人和条数，预览不记）、重试外部同步，以及新建、修改和复制版本。
-
-```yaml
-audit:
-  transports:
-    localFile:
-      driver: file
-      options:
-        path: logs/audit.jsonl # 实际文件名带日期，例如 logs/audit.2026-12-14.000000.jsonl
-```
-
-- **社区版和专业版**：审计只写文件，应用里没有查看页面。到配置的目录查看 JSON Lines 文件，每行一条记录，`action` 为 `approvalFlows.terminate`、`approvalFlows.handover` 等。按人交接的记录里，`source` 是交接人，`targets` 是接手人和转走的条数；终止的记录里，`targets` 是审批单编号和原因。同一个目录只能由一个应用实例写入，多实例时每个实例配置不同的路径。
-- **企业版**：注册[审计日志](../../../core/using-plugins/application-support/audit-logs.md)插件，并在 `audit.transports` 里加一个 `driver: database` 的目标，之后在 **系统设置 › 审计日志** 里按操作、资源和操作人筛选和导出。
-
-## config.yml 配置
-
-审批的应用级配置在 `config.yml` 的 `approvals` 段，改完重启应用生效：
-
-```yaml
-approvals:
-  import:
-    enabled: true # 启动时从审批目录导入新版本
-  # dir: approvals # 审批目录，相对应用根目录
-  # 以下为专业版配置项
-  # env:
-  #   file: prod # 读取 env.prod.json 中的人员，而不是 env.json
-  # agent: true # 在线 Agent 能否新建审批、修改候选版本
-```
-
-社区版只认导入相关的配置项，出现专业版的配置项时报 `FEATURE_UNAVAILABLE`，应用不启动。环境变量（如 `APPROVALS_IMPORT`、`APPROVALS_DIR`）优先于 `config.yml`；设置了但值为空的 `APPROVALS_*` 变量会让应用无法启动，去掉这个变量或填上值即可。已经移除的 `draft`、`activateOnSave`、`editable`、`import.activate` 不再生效，启动日志会提示；`import.only` 已弃用，不再限制导入。全部配置项和配置段的登记方法见[命令行与配置](../../../core/using-plugins/approvals/cli.md#配置项与环境变量)。

@@ -17,16 +17,18 @@ Each approval can have several versions, and each version is a complete definiti
 
 Whether it is an import at application startup or, with Pro, importing an approval directory or ZIP, `push --as version` or an online check, a delivery only creates or reuses a candidate version; it never becomes the current version by itself. Someone with the "Manage approval flows" permission reviews it in the version history and chooses to use it:
 
-- Community: click **Activate version** in the candidate's row menu.
-- Pro: click **Use this version** in the designer or version history. The confirmation dialog lists the changes compared with the current version, the data it will access and the latest test results; it warns you when tests failed or there are none, and the version history records the test results at that moment. The dialog is titled with the version, such as "Enable V2?"; click **Enable** to confirm. An Agent cannot do this for you.
+- In the **version history**: open the candidate's row menu and choose **Use this version**.
+- On the candidate's version page (the designer in Pro): click **Use this version** in the header.
+
+Both entries do the same thing, in Community and Pro alike. Pro first opens a confirmation dialog that lists the changes compared with the current version, the data it will access and the latest test results; it warns you when tests failed or there are none, and the version history records the test results at that moment. The dialog is titled with the version, such as "Enable V2?"; click **Enable** to confirm. An Agent cannot do this for you. In the Community plugin 3.0.0-beta.1 on npm, this button is labeled **Activate version**.
 
 ![The confirmation after clicking Use this version in Pro: the test warning and the change summary compared with the current version](/assets/manual/foundation/approvals/use-version.webp)
 
-A brand-new approval is the exception: on its first import, V1 becomes the current version directly, but the approval is disabled. Review it in the designer and click **Enable** in the header to open it for submissions. In Pro, an "Enable V1?" dialog lists the change summary first, with **Also enable this approval flow** checked by default; uncheck it to set the version only and keep the approval disabled.
+A brand-new approval is the exception: on its first import, V1 becomes the current version directly, but the approval is disabled. Review it on the version page (the designer in Pro) and click **Enable** in the header to open it for submissions. In Pro, an "Enable V1?" dialog lists the change summary first, with **Also enable this approval flow** checked by default; uncheck it to set the version only and keep the approval disabled.
 
 ![The Pro confirmation when enabling V1 for the first time, with Also enable this approval flow checked](/assets/manual/foundation/approvals/enable-version.webp)
 
-![Version history: V2 is a draft waiting to be used, with "Activate version" and "Delete version" in its row menu; V1 is the current version](/assets/manual/foundation/approvals/version-history.png)
+![Version history: V2 is a draft waiting to be used, with the use and delete entries in its row menu; V1 is the current version (Community plugin 3.0.0-beta.1)](/assets/manual/foundation/approvals/version-history.png)
 
 ### Enabling the approval and using a version
 
@@ -47,7 +49,7 @@ When the current version is enabled but not yet frozen, changing it directly aff
 
 ### Rolling back and deleting
 
-In the version history, click **Activate version** (with Pro, **Use this version**) on an earlier version to return to it; requests started afterwards follow it.
+In the version history, click **Use this version** on an earlier version to return to it; requests started afterwards follow it.
 
 The current version and versions referenced by requests cannot be deleted, and a deleted version's number is never reused. An approval with no requests can be deleted entirely; if its approval directory is still in Git, it is imported again on the next start, so to delete it for good, also remove the directory from the deployment source.
 

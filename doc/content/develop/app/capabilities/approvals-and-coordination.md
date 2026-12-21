@@ -16,6 +16,9 @@ NocoBase 3 separates human approval flows from parent-child process orchestratio
 
 ## Repository-managed approvals (`@nocobase/app-plugin-approvals`)
 
+> [!NOTE]
+> This section only outlines the integration points developers need. For the approval directory files, actions, hooks, form pages and command line, see the [Approvals plugin reference](../../../core/using-plugins/approvals/index.md); for people using and administering approvals, see the [Approvals manual](../../../manual/foundation/approvals/overview.md).
+
 ### Enable and configure Community Approvals
 
 The default template preinstalls `@nocobase/app-plugin-approvals` without enabling it. Register it on Server, Client, and CLI, declare `defineApprovalsConfig()` in `server/config/index.ts`, and verify configuration:
@@ -52,11 +55,11 @@ pnpm nocobase approvals test approvals/<key> --json
 pnpm nocobase approvals versions list <key> --json
 ```
 
-Startup imports create **candidate** versions only; a human administrator reviews the candidate in **System settings › Approvals**, activates it with **Use this version**, and enables submissions. Community supports `onEmpty: "fail"` and sequential or parallel all-approver steps.
+Startup imports create **candidate** versions only; a human administrator reviews the candidate in **System settings › Approval management**, activates it with **Use this version**, and enables submissions. Community supports `onEmpty: "fail"` and sequential or parallel all-approver steps.
 
 ## Commercial extensions (`@nocobase/app-plugin-approvals-pro`)
 
-To add online design, advanced routing, delegations, or external writebacks, install and register `approvals` followed by `approvals-pro` across Server, Client, and CLI, and replace `defineApprovalsConfig()` in `server/config/index.ts` with `defineApprovalsProConfig()` from `@nocobase/app-plugin-approvals-pro/server`:
+To add online design, advanced routing, delegations, or external writebacks, first install the `@codemirror/*` and `@lezer/highlight` packages used by the designer's code editor (listed in the [Quick start](../../../manual/foundation/approvals/quickstart.md#register-the-plugins)), then register `approvals` followed by `approvals-pro` across Server, Client, and CLI, and replace `defineApprovalsConfig()` in `server/config/index.ts` with `defineApprovalsProConfig()` from `@nocobase/app-plugin-approvals-pro/server`:
 
 - **Online designer and CLI sync**: Edit candidate versions online (`flows/manage` permission — high risk because hooks execute with system-level database privileges inside the approval transaction, so grant only to system administrators), and sync via `nocobase approvals pull`, `push` (development apps only), `status`, `diff`, and `simulate`.
 - **Advanced routing and assignees**: Voting thresholds (`mode: "vote"`, `passPercentage`, `passCount`), approver deduplication (`settings.dedupe`), dynamic `envScope` assignees (`env.<name>.json`), `onEmpty: "admin" | "autoApprove"`, added signers (`addSigner: "next" | "back"`), and task transfers (`actions.transfer`, `actions.delegate`).

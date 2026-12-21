@@ -164,9 +164,9 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "caption": {
-      "en": "Version history: V2 is a draft with Activate version and Delete version; V1 is active.",
-      "zh-CN": "版本历史：V2 是草稿，行菜单有“启用此版本”和“删除版本”；V1 是当前版本。",
-      "ja-JP": "バージョン履歴：V2 は Draft で Activate version と Delete version があり、V1 が Active です。"
+      "en": "Version history: V2 is a draft with the use and delete entries in its row menu; V1 is the current version (Community plugin 3.0.0-beta.1, where the use entry reads Activate version)",
+      "zh-CN": "版本历史：V2 是待使用的草稿，行菜单里有使用版本和删除版本两项，V1 是当前版本（社区版插件 3.0.0-beta.1 界面，使用版本一项显示为 Activate version）",
+      "ja-JP": "バージョン履歴。V2 は使用待ちの Draft で、行メニューに使用と削除の 2 項目があり、V1 が現在のバージョン（コミュニティ版プラグイン 3.0.0-beta.1 の画面で、使用の項目は Activate version と表示）"
     }
   },
   {
@@ -176,9 +176,9 @@
     "interfaceLanguage": "en-US",
     "edition": "professional",
     "caption": {
-      "en": "\"What they can do\" on the finance review node, with Ask for feedback and Adding signers switched on",
-      "zh-CN": "财务审批节点的“可以做什么”：打开了征询意见和加签",
-      "ja-JP": "財務承認ノードの「What they can do」。Ask for feedback と Adding signers をオンにした状態"
+      "en": "\"What they can do\" on the finance review node, with a custom action and Adding signers switched on",
+      "zh-CN": "财务审批节点的“可以做什么”：打开了一个自定义操作和加签",
+      "ja-JP": "財務承認ノードの「What they can do」。カスタム操作と Adding signers をオンにした状態"
     }
   },
   {
@@ -236,9 +236,9 @@
     "interfaceLanguage": "en-US",
     "edition": "professional",
     "caption": {
-      "en": "The Pro task card: the More menu holds Transfer and Add signer, next to the Ask for feedback button added by the expense claim example",
-      "zh-CN": "专业版的任务卡片：更多菜单里有转交和加签，旁边是报销示例添加的“征询意见”按钮",
-      "ja-JP": "プロフェッショナル版のタスクカード。More メニューに Transfer と Add signer があり、隣に経費精算サンプルが追加した Ask for feedback ボタンがある"
+      "en": "The Pro task card: the More menu holds Transfer and Add signer, next to a custom action button added by a plugin",
+      "zh-CN": "专业版的任务卡片：更多菜单里有转交和加签，旁边是插件添加的一个自定义操作按钮",
+      "ja-JP": "プロフェッショナル版のタスクカード。More メニューに Transfer と Add signer があり、隣にプラグインが追加したカスタム操作のボタンがある"
     }
   },
   {
@@ -294,11 +294,10 @@
     "width": 2880,
     "height": 1800,
     "interfaceLanguage": "en-US",
-    "edition": "professional",
     "caption": {
-      "en": "Finance chooses the manager and writes a question in the Ask for feedback dialog",
-      "zh-CN": "财务在征询意见弹窗里选择经理并填写问题",
-      "ja-JP": "財務担当が Ask for feedback ダイアログでマネージャーを選び、質問を入力する"
+      "en": "Finance chooses the manager and writes a question in the Request info dialog",
+      "zh-CN": "财务在“请求补充说明”弹窗里选择经理并填写问题",
+      "ja-JP": "財務担当が Request info ダイアログでマネージャーを選び、質問を入力する"
     }
   },
   {
@@ -306,10 +305,9 @@
     "width": 2880,
     "height": 1800,
     "interfaceLanguage": "en-US",
-    "edition": "professional",
     "caption": {
-      "en": "After the manager replies, the question and answer appear in the activity at the finance step",
-      "zh-CN": "经理答复后，问答显示在财务这一步的动态里",
+      "en": "After the manager answers, the exchange appears in the activity of the finance step",
+      "zh-CN": "经理回复后，问答显示在财务这一步的动态里",
       "ja-JP": "マネージャーが回答すると、質問と回答が財務のステップのアクティビティに表示される"
     }
   }

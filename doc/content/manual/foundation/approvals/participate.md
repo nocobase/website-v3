@@ -15,7 +15,7 @@ The lists are on the left, and the numbers show how many are pending or unread:
 | Handled by me | `/approvals/done` | Requests you approved, rejected, returned or completed |
 | Started by me | `/approvals/mine` | Requests and drafts you submitted, viewable by tabs such as "In progress", "Drafts" and "Finished" |
 | Copied to me | `/approvals/cc` | Requests copied to you, viewable by the "Unread" and "Read" tabs |
-| Delegated (Pro) | `/approvals/delegated` | Requests handed to your delegate under your delegation rules, which you can view |
+| Delegated approvals (Pro) | `/approvals/delegations?tab=tasks` | Requests handed to your delegate under your delegation rules, which you can view; it is the Delegated approvals tab of the Approval delegation page, and the old address `/approvals/delegated` redirects here |
 
 Above the list you can filter by approval and search by title or number. Click an item to open the request details (`/approvals/<number>`). On mobile, lists appear as cards; scroll down to load more.
 
@@ -61,13 +61,13 @@ Open the request in "Waiting for me". The bottom of the task card (the bottom ac
 | Add signer (Pro) | In the **More** menu. Ask someone else to handle it with you: "the added signer handles it and the flow moves on", or "the added signer gives an opinion and it comes back to you", as the approval's settings decide. Fill in this step's required fields before adding a signer |
 | Comment | Write it in the comment box below **Activity** on the right and click **Send**. Only leaves a message without changing the flow; everyone who can see the request can see it |
 
-![The Pro task card: the More menu holds Transfer and Add signer, next to the Ask for feedback button added by the expense claim example](/assets/manual/foundation/approvals/task-more-menu.webp)
+![The Pro task card: the More menu holds Transfer and Add signer, next to a custom action button added by a plugin](/assets/manual/foundation/approvals/task-more-menu.webp)
 
 ![The Transfer dialog: choose who takes over and add a note](/assets/manual/foundation/approvals/transfer-dialog.webp)
 
 ![The Add signer dialog: choose the signer and add a comment; after you approve, the signer handles it before the next step](/assets/manual/foundation/approvals/add-signer-dialog.webp)
 
-A plugin in the application may also add [custom actions](../../../core/using-plugins/approvals/actions.md) to a step; their buttons appear with the other actions. For example, the expense claim example offers **Ask for feedback** at finance review: finance asks an earlier reviewer or a copied participant a question, that person answers with **Reply to question** in the request header, the exchange is recorded in the activity, and the request stays at its step.
+A plugin in the application may also add [custom actions](../../../core/using-plugins/approvals/actions.md) to a step; their buttons appear with the other actions. For example, the [expense claim example](../../../core/using-plugins/approvals/actions.md#add-a-custom-approval-action) puts **Request info** in the **More** menu at finance review: finance chooses an earlier reviewer and writes a question, that person gets an inbox notification and answers with **Answer request** in the request header, the exchange is recorded in the activity, and the request stays at its step.
 
 After you write a comment in **Comment on this step** on the task card, approving includes it directly, and the dialogs for rejecting, returning, transferring and adding signers are prefilled with it. When returning, choose in the dialog whether to return to the applicant or to an earlier step the request went through:
 

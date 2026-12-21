@@ -15,7 +15,7 @@ description: 承認センターで承認を申請し、下書きを保存し、�
 | Handled by me | `/approvals/done` | あなたが承認、却下、差し戻し、処理完了した承認申請 |
 | Started by me | `/approvals/mine` | あなたが送信した承認申請と下書き。**In progress**、**Draft**、**Ended** などのタブで表示できる |
 | Copied to me | `/approvals/cc` | あなたに CC された承認申請。**Unread**、**Read** のタブで表示できる |
-| Delegated（プロフェッショナル版） | `/approvals/delegated` | あなたの委任ルールにより代理人に任された承認申請。閲覧できる |
+| Delegated approvals（プロフェッショナル版） | `/approvals/delegations?tab=tasks` | あなたの委任ルールにより代理人に任された承認申請。閲覧できる。Approval delegation ページの Delegated approvals タブで、旧アドレス `/approvals/delegated` はここにリダイレクトされる |
 
 リストの上部で承認ごとに絞り込んだり、タイトルや番号で検索したりできます。項目をクリックすると承認申請の詳細（`/approvals/<番号>`）が開きます。スマートフォンではリストがカードで表示され、下にスクロールするとさらに読み込まれます。
 
@@ -61,13 +61,13 @@ description: 承認センターで承認を申請し、下書きを保存し、�
 | Add signer（プロフェッショナル版） | **More** メニューにある。他のユーザーに一緒に処理してもらう。「追加署名者の処理後にそのまま次へ進む」か「追加署名者が意見を出した後にあなたに戻る」かは承認の設定で決まる。追加署名の前に、このステップの必須フィールドを入力しておく |
 | Comment | 右側の **Activity** の下にあるコメント欄に書いて **Send** をクリックする。コメントを残すだけで、フローは変わらない。この承認申請を閲覧できるユーザー全員に表示される |
 
-![プロフェッショナル版のタスクカード。More メニューに Transfer と Add signer があり、隣に経費精算サンプルが追加した Ask for feedback ボタンがある](/assets/manual/foundation/approvals/task-more-menu.webp)
+![プロフェッショナル版のタスクカード。More メニューに Transfer と Add signer があり、隣にプラグインが追加したカスタム操作のボタンがある](/assets/manual/foundation/approvals/task-more-menu.webp)
 
 ![Transfer ダイアログ。引き継ぐ人を選び、メモを入力する](/assets/manual/foundation/approvals/transfer-dialog.webp)
 
 ![Add signer ダイアログ。追加する人を選んで意見を入力する。あなたが承認した後、追加した人が先に処理してから次のステップへ進む](/assets/manual/foundation/approvals/add-signer-dialog.webp)
 
-アプリのプラグインが、あるステップに[カスタム操作](../../../core/using-plugins/approvals/actions.md)を追加していることもあります。ボタンはほかの操作と一緒に表示されます。たとえば経費精算サンプルは財務承認で **Ask for feedback**（意見を求める）を提供します。財務担当は以前に処理した人や CC の参加者に質問でき、相手は承認申請のヘッダーにある **Reply to question**（質問に回答）で答えます。やり取りはアクティビティに記録され、承認申請は元のステップにとどまります。
+アプリのプラグインが、あるステップに[カスタム操作](../../../core/using-plugins/approvals/actions.md)を追加していることもあります。ボタンはほかの操作と一緒に表示されます。たとえば[経費精算サンプル](../../../core/using-plugins/approvals/actions.md#カスタム承認操作を追加する)は財務承認の **More** メニューに **Request info**（補足説明の依頼）を追加します。財務担当は以前に承認した人を選んで質問を書き、相手はアプリ内通知を受け取って承認申請のヘッダーにある **Answer request**（依頼に回答）で答えます。やり取りはアクティビティに記録され、承認申請は元のステップにとどまります。
 
 タスクカードの **Comment on this step** に意見を書いておくと、承認時にはその意見がそのまま添えられ、却下、差し戻し、転送、追加署名のダイアログにもこの意見があらかじめ入力されます。差し戻すときは、ダイアログで申請者に差し戻すか、通過済みの前のステップに差し戻すかを選びます。
 

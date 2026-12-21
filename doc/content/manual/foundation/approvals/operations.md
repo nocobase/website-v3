@@ -1,6 +1,6 @@
 ---
 title: Deployment and operations
-description: Checks before taking approvals live, multi-instance deployment and storage migration, prerequisites and recovery for cross-database writes, and notification reconciliation.
+description: Checks before taking approvals live, multi-instance deployment and storage migration, prerequisites and recovery for cross-database writes, notification reconciliation, and auditing.
 ---
 
 For approval versions, Git delivery and people across environments, see [Versions and delivery](versions.md); for day-to-day request management, see [Manage approval requests](manage.md).
@@ -69,3 +69,19 @@ Approval notifications are delivered person by person after an action completes.
 2. From the tasks and events of each round of the request, list who should have been notified at the time; disabled events, people without an available channel, and disabled or deleted people are excluded.
 3. Look up each person's record in the notification log. The per-person ID of a built-in event is `approvalFlows:<run ID>:<event>:<fact>:user:<user ID>`. When you find a record, check the delivery status of each channel, and retry failed deliveries on the notification platform as the original delivery.
 4. Mark people with no record as unconfirmed and pass them to a maintainer with permission to investigate. Do not resend with a different ID, and do not rerun the approval to resend notifications. While the request is still in progress, you can remind as your permissions allow; once it has ended, inform people manually through an approved channel.
+
+## Audit
+
+Auditing is off by default; while it is off, administrator actions are recorded only in each request's activity. After you configure an audit target in `config.yml` and restart the application, the following actions are written to the audit record with the resource `approvalFlows`: termination (with reason), activating and rolling back versions, deleting versions and approvals, changing settings, adding people to a version, and importing approval packages. Pro also records assigning handlers, handover by person (the person handing over, the person taking over and the count; previews are not recorded), retrying external sync, and creating, changing and copying versions.
+
+```yaml
+audit:
+  transports:
+    localFile:
+      driver: file
+      options:
+        path: logs/audit.jsonl # the actual file name includes the date, for example logs/audit.2026-12-14.000000.jsonl
+```
+
+- **Community and Pro**: auditing only writes files, and there is no viewing page in the application. Read the JSON Lines files in the configured directory, one record per line, with `action` such as `approvalFlows.terminate` or `approvalFlows.handover`. In a handover record, `source` is the person handing over and `targets` are the person taking over and the number moved; in a termination record, `targets` are the request number and the reason. Only one application instance can write to a directory; with several instances, give each a different path.
+- **Enterprise**: register the [Audit logs](../../../core/using-plugins/application-support/audit-logs.md) plugin and add a `driver: database` target to `audit.transports`, then filter and export by action, resource and operator in **System settings › Audit logs**.

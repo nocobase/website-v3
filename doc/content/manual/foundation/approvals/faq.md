@@ -57,7 +57,7 @@ A handover by person moves only to-dos and added-signer tasks in progress; copie
 
 ### I delivered a new version. Why do new requests still follow the old one?
 
-Every delivery only creates or reuses a candidate version and never takes effect automatically. Review the candidate in the version history, then choose **Activate version** (with Pro, **Use this version**). Requests already started continue on their original version. See [A person chooses to use every delivery](versions.md#a-person-chooses-to-use-every-delivery).
+Every delivery only creates or reuses a candidate version and never takes effect automatically. Choose **Use this version** in the candidate's row menu in the version history, or in the header of its version page. Requests already started continue on their original version. See [A person chooses to use every delivery](versions.md#a-person-chooses-to-use-every-delivery).
 
 ### A deleted candidate version did not come back after a restart
 
@@ -69,7 +69,7 @@ Disabling only closes the entry for starting new requests; requests in progress 
 
 ### Where do I find the approval audit records?
 
-Auditing is off by default. After you configure a target in `audit.transports` in `config.yml` and restart the application, Community and Pro read the JSON Lines files in the configured directory; Enterprise registers the Audit logs plugin, adds a database target, and views them in **System settings › Audit logs**. See [Audit](manage.md#audit).
+Auditing is off by default. After you configure a target in `audit.transports` in `config.yml` and restart the application, Community and Pro read the JSON Lines files in the configured directory; Enterprise registers the Audit logs plugin, adds a database target, and views them in **System settings › Audit logs**. See [Audit](operations.md#audit).
 
 ## Configuration and deployment
 

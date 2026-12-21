@@ -445,7 +445,7 @@ approvals versions file put <key> <バージョン番号> components/ui/progress
 
 ## 完全な例: 経費精算の承認
 
-経費精算の承認のフローは、部門長（`mgr`）→ 金額が 5000 を超える場合は社長（`gm`）→ 財務の全員承認（`fin`）です。フィールドは `title`、`expenseType`、`amount`、`occurredOn`、`description`、`financeNote` です。
+経費精算の承認のフローは、部門長（`mgr`）→ 金額が 5000 を超える場合は社長（`gm`）→ 財務の全員承認（`fin`）です。フィールドは `title`、`expenseType`、`amount`、`occurredOn`、`description`、`financeNote` です。複数のステップでレイアウトを共有する例を示すため、[クイックスタート](../../../manual/foundation/approvals/quickstart.md)の経費精算の承認に社長のステップを加えており、金額の基準も異なります。フォームページはプロフェッショナル版の機能なので、コミュニティ版の[サンプルアプリ](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim)にはこれらのファイルは含まれていません。
 
 ```text
 approvals/expense-claim/

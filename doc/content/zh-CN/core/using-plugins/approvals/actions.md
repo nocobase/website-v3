@@ -60,195 +60,205 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 
 ## 添加自定义审批操作
 
-内置操作不够用时，可以用插件代码注册自己的操作，社区版和专业版都支持。以费用报销为例：财务审批时，财务想先问问之前审批过的经理，但不想退回整张审批单。专业版的示例插件 `@nocobase/app-plugin-approval-flows-example` 为此注册了两个操作：
+内置操作不够用时，可以用代码注册自己的操作，社区版和专业版都支持。以费用报销为例：财务审批时想先问问之前审批过的经理，但不想退回整张审批单。示例应用 [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim) 是一个社区版应用，只依赖 npm 上公开发布的 `@nocobase/app-plugin-approvals`，为此注册了两个操作：
 
-- **征询意见**（`example.consult`）：审批或办理节点上待处理的处理人，选择本轮里已经处理过的人或抄送人，填写问题。
-- **答复征询**（`example.reply`）：被征询的人在审批单页头答复一次，前提是提问人的任务仍待处理。它和“征询意见”共用一个开关。
+- **请求补充说明**（`expense.requestInfo`）：财务审批环节待处理的处理人，在任务卡片的“更多”里选择本轮之前环节已经处理过的人，填写问题。
+- **回复补充说明**（`expense.answerInfo`）：被问到的人在审批单页头回复，前提是提问人的任务仍待处理，每个问题回复一次。它和“请求补充说明”共用一个开关。
 
-问题、答复和双方都会显示在审批单动态里，能查看审批单的人都能看到。这两个操作不授予额外的查看权限、不计票、不改变处理人，也不影响审批结论。
+问题和回复会显示在审批单动态里，能查看审批单的人都能看到；双方各收到一条站内通知。这两个操作不授予额外的查看权限、不计票、不改变处理人，也不影响审批结论。
 
-![财务在征询意见弹窗里选择经理并填写问题](/assets/manual/foundation/approvals/custom-action-dialog.webp)
+![财务在“请求补充说明”弹窗里选择经理并填写问题](/assets/manual/foundation/approvals/custom-action-dialog.webp)
 
-![经理答复后，问答显示在财务这一步的动态里](/assets/manual/foundation/approvals/custom-action-activity.webp)
+![经理回复后，问答显示在财务这一步的动态里](/assets/manual/foundation/approvals/custom-action-activity.webp)
 
-一个自定义操作由三部分组成：服务端注册操作的逻辑，客户端注册按钮，审批版本在节点上开启它。
+一个自定义操作由三部分组成：服务端注册操作的逻辑，客户端注册按钮，审批版本在节点上开启它。运行示例应用的步骤见它的 [README](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/README.MD)。
 
 ### 在服务端注册操作
 
-在插件服务端 Provider 的 `boot()` 中注册通知事件和操作，保存 `registerApprovalAction` 返回的注销函数，在 `shutdown()` 中调用。下面的代码简化自示例插件的 `server/consultation.ts`，只保留“征询意见”；“答复征询”的写法相同，用 `switchKey: 'example.consult'` 共用开关，`target` 为 `document`，`roles` 为 `['assignee', 'cc']`：
+在应用或插件的服务端 Provider 的 `boot()` 中注册通知事件和操作。下面摘自示例的 [`server/providers/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/server/providers/expense-feedback.ts)，只保留“请求补充说明”和它的通知事件：
 
 ```ts
+import type { Application } from '@nocobase/app-server/application';
 import {
   ApprovalFlowsError,
   registerApprovalAction,
   registerApprovalNoticeEvent,
   type ApprovalActionContext,
 } from '@nocobase/app-plugin-approvals/server';
-import type { AppPluginApplication } from '@nocobase/app-server/plugins';
 import { ServiceProvider } from '@nocobase/service-provider';
 import { z } from 'zod';
 
-const askLabel = { 'en-US': 'Ask for feedback', 'zh-CN': '征询意见', 'ja-JP': '意見を求める' };
-
-// 可以征询的人：本轮里已经处理过的审批人和办理人，以及抄送人，不含自己和自动处理的任务
-function recipients(ctx: ApprovalActionContext) {
-  if (ctx.task?.kind !== 'main') return [];
-  const people = new Set<string>();
-  for (const t of ctx.tasks) {
-    if (
-      t.assigneeId &&
-      t.assigneeId !== ctx.actorId &&
-      ctx.participants.has(t.assigneeId) &&
-      !t.auto &&
-      (t.kind === 'cc' || ['approved', 'done', 'agreed', 'disagreed'].includes(t.status))
+// 本轮之前环节已经处理过、仍在参与的人，不含自己和自动处理的任务
+function earlierReviewers(context: ApprovalActionContext): string[] {
+  const ids = context.tasks
+    .filter(
+      (task) =>
+        task.kind !== 'cc' &&
+        task.nodeKey !== context.node.key &&
+        task.status !== 'pending' &&
+        !task.auto &&
+        task.assigneeId !== null &&
+        task.assigneeId !== context.actorId &&
+        context.participants.has(task.assigneeId),
     )
-      people.add(t.assigneeId);
-  }
-  return [...people].map((id) => ({ id, userId: id }));
+    .map((task) => task.assigneeId as string);
+  return [...new Set(ids)];
 }
 
-export class ConsultActionsProvider extends ServiceProvider<AppPluginApplication> {
-  public readonly name: string = '@example/approval-consult';
-  private unregister?: () => void;
+export default class ExpenseFeedbackProvider extends ServiceProvider<Application> {
+  readonly name = 'app/expense-feedback';
 
-  public override async boot(): Promise<void> {
-    // 通知要用已注册的通知事件
+  override async boot(): Promise<void> {
+    // notify 要用已注册的通知事件
     await registerApprovalNoticeEvent(this.app, {
-      event: 'example.consult',
-      context: 'todo',
-      contributor: '@example/approval-consult',
-      contributorLabel: 'Approval example',
-      name: askLabel['en-US'],
-      trigger: 'A reviewer asks for feedback',
-      recipients: 'Selected participant',
+      event: 'expense.infoRequested',
+      context: 'cc',
+      contributor: 'approvals-expense-claim',
+      contributorLabel: 'Expense claims',
+      name: 'Information requested',
+      trigger: 'A finance reviewer asks you about a claim',
+      recipients: 'The earlier reviewer who was asked',
+      locales: ['en-US'],
       variables: [],
-      locales: Object.keys(askLabel),
-      defaults: (locale) => ({
-        title: askLabel[locale as keyof typeof askLabel] + ' ({{document.title}})',
-        body: '{{actor.nickname}}\n{{action.comment}}',
+      defaults: () => ({
+        title: '{{actor.nickname}} asks about “{{document.title}}”',
+        body: '{{actor.nickname}} needs more information about {{approval.name}} “{{document.title}}”. Open it to answer: {{document.url}}',
       }),
     });
-    this.unregister = registerApprovalAction(this.app, {
-      key: 'example.consult',
-      label: askLabel,
+
+    registerApprovalAction(this.app, {
+      key: 'expense.requestInfo',
+      label: { 'en-US': 'Request info', 'zh-CN': '请求补充说明' },
       target: 'task',
-      nodes: ['approve', 'handle'],
+      nodes: ['approve'],
       roles: ['assignee'],
       statuses: ['running'],
       bumpRevision: false,
       schema: z.strictObject({
-        recipient: z.string().min(1),
+        recipientId: z.string().min(1),
         comment: z.string().trim().min(1).max(2000),
       }),
-      available: recipients,
-      execute(ctx, { recipient, comment }) {
-        if (!recipients(ctx).some((p) => p.id === recipient)) {
-          throw new ApprovalFlowsError('INVALID_ASSIGNEE', 'Select a previous reviewer or copied participant.');
-        }
+      // 只提供之前的审批人；列表为空时按钮不显示
+      available: (context) =>
+        earlierReviewers(context).map((userId) => ({ id: userId, userId })),
+      execute: (context, input) => {
+        if (!earlierReviewers(context).includes(input.recipientId))
+          throw new ApprovalFlowsError('INVALID_ARGUMENT', 'Ask someone who reviewed an earlier step.');
         return {
-          data: { recipient, comment },
-          notify: { event: 'example.consult', userIds: [recipient], comment },
+          data: { recipientId: input.recipientId, comment: input.comment },
+          notify: { event: 'expense.infoRequested', userIds: [input.recipientId], comment: input.comment },
         };
       },
     });
   }
-
-  public override async shutdown(): Promise<void> {
-    this.unregister?.();
-  }
 }
 ```
+
+“回复补充说明”的写法相同：`switchKey: 'expense.requestInfo'` 共用开关，`target` 为 `document`；`available` 从 `context.events` 里找出发给当前人、还没有回复、提问人任务仍待处理的问题，作为可选项返回；`execute` 再核对一次，并通知提问人。把 Provider 加入 `server/providers/index.ts` 的列表后，应用启动时就会注册。
 
 主要配置项：
 
 | 配置项 | 说明 |
 | --- | --- |
-| `key` | 带命名空间的唯一 key，例如 `example.consult` |
+| `key` | 带命名空间的唯一 key，例如 `expense.requestInfo` |
 | `label` | 按语言的名称，设计器开关和按钮都使用它 |
 | `target` | `task`：针对当前人的待办；`document`：针对整张审批单 |
 | `nodes` | 适用的节点类型：`approve`、`handle` |
-| `roles` | 谁可以用：`applicant`、`assignee`、`cc`、`admin`。`admin` 指同时有 `approvalFlows.documents/view` 和 `manage` 的人；`task` 目标还要求是这条待办的处理人 |
+| `roles` | 谁可以用：`applicant`、`assignee`、`cc`、`admin`。`assignee` 包括本轮里处理过的人；`admin` 指同时有 `approvalFlows.documents/view` 和 `manage` 的人；`task` 目标还要求是这条待办的处理人 |
 | `statuses` | 审批单处于哪些状态时可用，例如 `running` |
 | `bumpRevision` | 操作是否改变审批单的修订号；改变时，调用方必须带上打开时的修订号 |
 | `schema` | 输入的校验规则 |
 | `available` | 可选。返回是否可用，或返回可选项（例如可提问的人）。保持为纯函数 |
 | `execute` | 执行操作，返回写进动态的公开字段 `data`，需要通知时返回 `notify` |
-| `switchKey` | 可选。与另一个已注册操作共用开关，例如“答复征询”共用“征询意见”的开关 |
+| `switchKey` | 可选。与另一个已注册操作共用开关，例如“回复补充说明”共用“请求补充说明”的开关 |
 
-`execute` 里要按只读的本轮、任务、参与人和之前的扩展事件再核对一次输入。回调里不要产生外部副作用：预检会执行后回滚，测试也运行同一段代码。通知在事务提交后发送；`notify.event` 要用已注册的通知事件（见[自定义通知事件](hooks.md#自定义通知事件)），只发给仍在参与的人。操作不能修改任务或流程走向。
+`execute` 里要按只读的本轮、任务、参与人和之前的扩展事件再核对一次输入。回调里不要产生外部副作用：预检会执行后回滚，`approvals test` 也运行同一段代码。通知在事务提交后发送；`notify.event` 要用已注册的通知事件（见[自定义通知事件](hooks.md#自定义通知事件)），只发给仍在参与的人。操作不能修改任务或流程走向。
+
+注册函数返回注销函数。示例在应用自己的 Provider 里注册，注册随应用的容器一起释放，所以没有在 `shutdown()` 里注销：`approvals test` 会先启动再关闭应用，然后读取已注册的操作，提前注销会让测试找不到它们。
 
 ### 在客户端注册按钮
 
-在客户端插件初始化时调用 `registerApprovalActionButton`，`key` 与服务端相同。示例插件把“征询意见”放在任务卡片上，把“答复征询”放在详情页头，两个按钮共用一个选择对象并填写内容的表单：
+在客户端启动时调用 `registerApprovalActionButton`，`key` 与服务端相同。示例在 [`client/approvals/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/client/approvals/expense-feedback.ts) 里注册两个按钮，由 `client/service-provider.ts` 的客户端 Provider 在 `register()` 中调用：
 
 ```ts
 import { registerApprovalActionButton } from '@nocobase/app-plugin-approvals/client';
-import { ConsultationForm, Activity } from './consultation';
+import { AnswerInfoForm, RequestInfoActivity, RequestInfoForm } from './expense-feedback-forms.js';
 
 registerApprovalActionButton({
-  key: 'example.consult',
-  position: 'task',
-  label: { 'en-US': 'Ask for feedback', 'zh-CN': '征询意见', 'ja-JP': '意見を求める' },
-  form: ConsultationForm,
-  activity: Activity,
+  key: 'expense.requestInfo',
+  label: { 'en-US': 'Request info', 'zh-CN': '请求补充说明' },
+  position: 'taskMore',
+  form: RequestInfoForm,
+  activity: RequestInfoActivity,
 });
 registerApprovalActionButton({
-  key: 'example.reply',
+  key: 'expense.answerInfo',
+  label: { 'en-US': 'Answer request', 'zh-CN': '回复补充说明' },
   position: 'header',
-  label: { 'en-US': 'Reply to question', 'zh-CN': '答复征询', 'ja-JP': '質問に回答' },
-  form: ConsultationForm,
-  activity: Activity,
+  form: AnswerInfoForm,
 });
 ```
 
-`position` 可以是 `task`（任务卡片上）、`taskMore`（任务卡片的更多操作里）或 `header`（详情页头）。不传 `form` 时使用默认的意见输入框，提交 `comment`；需要选择提问对象等输入时，传入自定义 `form` 组件，它收到可见的审批单、可用操作、当前输入和 `onChange`。用 `activity` 自定义这条操作在动态里的显示。两个注册函数都返回注销函数，不需要覆盖页面或接口。
+`position` 可以是 `task`（任务卡片上）、`taskMore`（任务卡片的更多操作里）或 `header`（详情页头）。不传 `form` 时使用默认的意见输入框，提交 `comment`。`available` 返回的可选项不会自动显示，需要选择提问对象等输入时，传入自定义 `form` 组件：它收到可见的审批单、可用操作（含 `choices`）、当前输入和 `onChange`。示例的 [`expense-feedback-forms.tsx`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/client/approvals/expense-feedback-forms.tsx) 用单选列表显示可选项，并从审批单的环节任务里取出人名。用 `activity` 自定义这条操作在动态里的显示，例如示例写出“Asked Mike Brown”。不需要覆盖页面或接口。
 
 ### 在审批版本中开启
 
-注册后，操作出现在 `approvals options --json` 的 `actionExtensions` 里。在审批的 `flow.json` 中，给适用节点的 `actions.extensions` 开启它，保留其他操作配置：
+注册后，操作出现在 `approvals options --json` 的 `actionExtensions` 里。在审批的 `flow.json` 中，给适用节点的 `actions.extensions` 开启它，保留其他操作配置。示例的 [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/approvals/expense-claim/flow.json) 在财务审批上开启：
 
 ```json
 {
   "key": "fin",
   "type": "approve",
-  "actions": { "extensions": { "example.consult": true } }
+  "name": "node.fin",
+  "assignee": { "type": "env" },
+  "actions": {
+    "return": ["applicant", "previous"],
+    "extensions": { "expense.requestInfo": true }
+  }
 }
 ```
 
-不写或设为 `false` 即关闭。专业版的设计器在节点设置的“设置 › 可以做什么”里显示同样的开关。修改后交付新版本，由人选择使用；进行中的审批单仍按原版本，看不到新操作。
+不写或设为 `false` 即关闭；共用开关的“回复补充说明”不用单独写。专业版的设计器在节点设置的“设置 › 可以做什么”里显示同样的开关。修改后交付新版本，由人选择使用；进行中的审批单仍按原版本，看不到新操作。
 
-先运行离线检查确认文件结构，再在应用里检查操作已注册、节点类型匹配。版本里引用了应用没有注册的操作时检查会报错，请应用开发者先安装对应插件，不要在审批版本里自己编造 key。
+离线检查（`approvals check --offline`）只检查文件结构；在应用里运行 `approvals check` 会确认操作已注册、节点类型匹配。版本里引用了应用没有注册的操作时检查会报 `FEATURE_UNAVAILABLE`，请应用开发者先注册对应操作，不要在审批版本里自己编造 key。
 
 ### 测试自定义操作
 
-在测试用例里用 `executeAction` 步骤调用操作，`as` 是测试人员别名，`node` 选这个人的待办（`document` 目标省略）。输入里可以用 `{ "$user": "mike" }` 引用测试人员，用 `{ "$event": "question" }` 引用前面步骤用 `saveAs` 保存的动态：
+在测试用例里用 `executeAction` 步骤调用操作，`as` 是测试人员别名，`node` 选这个人的待办（`document` 目标省略）。输入里可以用 `{ "$user": "mike" }` 引用测试人员，用 `{ "$event": "request" }` 引用前面步骤用 `saveAs` 保存的动态。示例的 [`request-info.test.json`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/approvals/expense-claim/tests/route/request-info.test.json)：
 
 ```json
 {
-  "title": "Finance asks the manager for feedback",
+  "title": "Finance asks the manager for more information",
   "steps": [
-    { "action": "submit", "values": { "title": "Booth", "amount": 2400, "expenseType": "travel" } },
+    { "action": "submit", "values": { "title": "Client dinner", "expenseType": "meals", "amount": 1240, "expenseDate": "2026-12-17" } },
     { "action": "approve", "as": "mike" },
     {
       "action": "executeAction",
       "as": "fiona",
       "node": "fin",
-      "key": "example.consult",
-      "input": { "recipient": { "$user": "mike" }, "comment": "Does this include delivery?" },
-      "saveAs": "question"
+      "key": "expense.requestInfo",
+      "input": { "recipientId": { "$user": "mike" }, "comment": "Which client attended?" },
+      "saveAs": "request"
     },
     {
       "action": "executeAction",
       "as": "mike",
-      "key": "example.reply",
-      "input": { "replyTo": { "$event": "question" }, "comment": "Yes" }
+      "key": "expense.answerInfo",
+      "input": { "requestId": { "$event": "request" }, "comment": "Northwind Traders, two people." }
     },
-    { "expect": "notices", "items": [{ "type": "example.reply", "to": "fiona" }] }
+    { "expect": "pendingExactly", "tasks": { "fin": ["fiona"] } },
+    {
+      "expect": "notices",
+      "items": [
+        { "type": "expense.infoRequested", "to": "mike" },
+        { "type": "expense.infoAnswered", "to": "fiona" }
+      ]
+    }
   ]
 }
 ```
 
-重复同一个 `requestId` 可以测试重放；用 `{ "expect": "precheck", "event": "extension", ... }` 检查预检结果。专业版还可以在 `approvals simulate` 的输入里加 `actionSteps`，在临时数据库里预演这些步骤。测试用例的完整写法见[审批目录文件](files.md#测试用例)。
+审批版本开启了自定义操作时，`approvals test` 会启动应用来加载已注册的操作，因此要先完成应用配置（`pnpm nocobase config init`）。重复同一个 `requestId` 可以测试重放；用 `{ "expect": "precheck", "event": "extension", ... }` 检查预检结果。专业版还可以在 `approvals simulate` 的输入里加 `actionSteps`，在临时数据库里预演这些步骤。测试用例的完整写法见[审批目录文件](files.md#测试用例)。
 
 ### 从接口调用
 

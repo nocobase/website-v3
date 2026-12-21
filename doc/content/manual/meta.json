@@ -62,6 +62,10 @@
           "path": "foundation/users"
         },
         {
+          "type": "folder",
+          "path": "foundation/departments"
+        },
+        {
           "type": "page",
           "path": "foundation/roles-and-permissions"
         },

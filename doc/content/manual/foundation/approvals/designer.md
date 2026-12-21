@@ -4,7 +4,7 @@ minimumEdition: professional
 description: Adjust basic information, request fields, nodes, handlers, field permissions and notifications in the approval designer, and learn about the code view and the changes to leave to an Agent.
 ---
 
-The designer comes with the Pro plugin. With Community alone, clicking an approval on the "Flows" tab of **System settings › Approval management** opens a read-only view with the same layout: you can view the basic information, form fields, flow, notifications and this approval's requests. With the "Manage approval flows" permission you can enable the approval, activate another version in the version history, delete versions that were never used and are not current, or delete an approval that has no requests. To change a flow in Community, hand it to a local coding agent or edit the approval directory in Git directly; see [Create and adjust flows with an Agent](design-with-agent.md). The screenshots on this page come from that read-only view; the Pro editing interface adds entry points for adding, changing and deleting.
+The designer comes with the Pro plugin. With Community alone, clicking an approval on the "Flows" tab of **System settings › Approval management** opens a read-only view with the same layout: you can view the basic information, form fields, flow, notifications and this approval's requests. With the "Manage approval flows" permission you can enable the approval, activate another version in the version history, delete versions that were never used and are not current, or delete an approval that has no requests. To change a flow in Community, hand it to a local coding agent or edit the approval directory in Git directly; see [Create and adjust flows with an Agent](design-with-agent.md). The screenshots on this page come from the Pro editing interface; the read-only view has the same layout without the entry points for adding, changing and deleting.
 
 The Pro designer is on the "Flows" tab of **System settings › Approval management**: click an approval to open it in the designer, or click **New approval**, fill in the name, link name (the approval's key) and category, and the designer opens too. The designer edits only on desktop; on mobile you can view.
 
@@ -30,13 +30,13 @@ A business collection can be chosen only when both of these hold: a developer ha
 
 Use a subtable field for line items: rows can be filled in with new data, or existing records can be picked from a business collection with a snapshot of the chosen columns saved. User and attachment fields can be single or multiple. The start form preview on the "Form fields" tab is the same component as the start node's "Interface", so you can try filling it in directly.
 
-![The "Form fields" tab: the field list on the left and the start form preview on the right](/assets/manual/foundation/approvals/designer-form-fields.png)
+![The "Form fields" tab: the field list on the left and the start form preview on the right](/assets/manual/foundation/approvals/designer-form-fields.webp)
 
 ## Nodes
 
 The "Flow design" tab has four views: flowchart, node list, events and code. In the flowchart, click **＋** between nodes or inside a branch and choose the node to add:
 
-![The flowchart on the "Flow design" tab: manager review, a finance review branch by amount, and a copy](/assets/manual/foundation/approvals/designer-flow.png)
+![The flowchart on the "Flow design" tab: manager review and a finance review branch by amount, with the start node's settings on the right](/assets/manual/foundation/approvals/designer-flow.webp)
 
 | Node | Purpose | Main settings |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ The "Flow design" tab has four views: flowchart, node list, events and code. In 
 
 On the start node you set who can start, whether drafts are allowed, and the rules for the whole approval: when withdrawing is allowed, whether approval deduplication is on, whether a step without handlers goes to an administrator or is approved automatically, and whether a handler who is also the applicant handles it normally or it is approved automatically.
 
-Click a node to open its settings, with three tabs: "Settings", "Fields" and "Interface". Deleting a node also deletes its field permissions and interface code; requests in progress are not affected.
+Click a node to open its settings, with five tabs: "Settings", "Fields", "Interface", "Notifications" and "Events". Deleting a node also deletes its field permissions and interface code; requests in progress are not affected.
 
 ## Handlers
 
@@ -62,7 +62,11 @@ The designer has no "applicant's direct manager" option. When an approval packag
 
 Changing the review mode and roles needs the "Manage approval flows" permission, and changing named people needs the "Configure approval people" permission. The "Node list" view lists each node's review mode and handlers, and can filter for nodes missing people so you can fill them one by one.
 
-![Settings of the manager review node: handlers, review mode and available actions](/assets/manual/foundation/approvals/designer-assignee.png)
+![Settings of the manager review node: handlers, review mode and available actions](/assets/manual/foundation/approvals/designer-assignee.webp)
+
+Under "What they can do" on an approve node's "Settings" tab, switch on each action the people at this step can use: Allow rejecting, Allow returning (to the applicant, the previous handling node or any node passed; several can be checked), Allow transferring, Allow delegation and Adding signers (then continue, or then back to me). When the application has a plugin with [custom approval actions](../../../core/using-plugins/approvals/actions.md), those actions appear here as switches too, such as "Ask for feedback" in the expense claim example.
+
+!["What they can do" on the finance review node, with Ask for feedback and Adding signers switched on](/assets/manual/foundation/approvals/designer-actions.webp)
 
 ## Field permissions
 
@@ -70,13 +74,13 @@ Each node's "Fields" tab sets whether the people in this step see each field as 
 
 New fields are editable by default when starting and resubmitting, and read-only in other steps; new nodes default to read-only. Field permissions are set per node, and everyone in the same node sees the same fields.
 
-![The "Fields" tab of the finance review node, where each field can be hidden, read-only, editable or required](/assets/manual/foundation/approvals/designer-permissions.png)
+![The "Fields" tab of the finance review node, where each field can be hidden, read-only, editable or required](/assets/manual/foundation/approvals/designer-permissions.webp)
 
 ## Notifications
 
 The "Notifications" tab sets notifications for the whole approval: which channels each type of event goes to, and the title and body. Approval, handling and CC nodes can also override them in their node settings. Anything left unset uses the application's default texts in **System settings › Notifications › Notification types**. When editing a text, use "Insert variable" to insert variables such as the request title, node name and comment, and preview it with sample data below. For the event types, see [Hooks and notification events](../../../core/using-plugins/approvals/hooks.md#notification-events).
 
-![The "Notifications" tab, listing recipients, channels and text source by event](/assets/manual/foundation/approvals/designer-notifications.png)
+![The "Notifications" tab, listing recipients, channels and text source by event](/assets/manual/foundation/approvals/designer-notifications.webp)
 
 ## Checks and simulated submissions
 

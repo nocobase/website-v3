@@ -3,7 +3,7 @@ title: 在线 Agent
 metaDescription: 了解 NocoBase 3 中 Chat Agent 与 Coding Agent 两种在线 Agent 的区别，结合客户支持工单场景掌握业务与在线 Agent 的协同方式、权限边界与实测验收。
 ---
 
-在线 Agent 运行在应用内部（顶栏 `✦` 对话面板或全屏 `/chat`），让业务成员直接在日常工作中与 AI 协同处理事务；三层 Agent 的整体分工见[概述](overview.md)。
+在线 Agent 运行在应用内部（顶栏 `✦` 对话面板或全屏 `/chat`），让业务成员直接在日常工作中与 AI 协同处理事务；三层 Agent 的整体分工见[概览](overview.md)。
 
 ## 两种在线 Agent：Chat Agent 与 Coding Agent
 

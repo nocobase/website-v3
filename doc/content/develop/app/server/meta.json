@@ -1,0 +1,37 @@
+{
+  "title": "Server",
+  "pages": [
+    {
+      "type": "page",
+      "path": "routes-and-apis"
+    },
+    {
+      "type": "page",
+      "path": "validation-and-errors"
+    },
+    {
+      "type": "page",
+      "path": "services-and-providers"
+    },
+    {
+      "type": "page",
+      "path": "auth-permissions-and-data-scopes"
+    },
+    {
+      "type": "page",
+      "path": "workflows-and-lifecycle"
+    },
+    {
+      "type": "page",
+      "path": "background-tasks-and-queues"
+    },
+    {
+      "type": "page",
+      "path": "realtime-and-messaging"
+    },
+    {
+      "type": "page",
+      "path": "localization"
+    }
+  ]
+}

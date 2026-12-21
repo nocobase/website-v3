@@ -1,0 +1,21 @@
+{
+  "title": "はじめに",
+  "pages": [
+    {
+      "type": "page",
+      "path": "when-to-write"
+    },
+    {
+      "type": "page",
+      "path": "create-and-structure"
+    },
+    {
+      "type": "page",
+      "path": "manifest-and-exports"
+    },
+    {
+      "type": "page",
+      "path": "write-your-first-plugin"
+    }
+  ]
+}

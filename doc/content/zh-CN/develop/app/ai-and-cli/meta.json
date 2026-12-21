@@ -1,0 +1,21 @@
+{
+  "title": "AI 与命令行",
+  "pages": [
+    {
+      "type": "page",
+      "path": "commands"
+    },
+    {
+      "type": "page",
+      "path": "app-cli"
+    },
+    {
+      "type": "page",
+      "path": "mcp"
+    },
+    {
+      "type": "page",
+      "path": "online-agent"
+    }
+  ]
+}

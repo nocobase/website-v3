@@ -12,7 +12,7 @@ metaDescription: NocoBase 3 標準のユーザー基盤を解説：System settin
 
 **System settings › Accounts & permissions › Users** では、氏名・ユーザー名・メールアドレスによる検索、ステータス（Enabled / Disabled）やロールによる絞り込み、作成日などでの並び替えが行えます。
 
-![System settings › Accounts & permissions › Users でメンバー一覧、ステータス、割り当て済みロール、Invite users と New user ボタンを確認する](/assets/manual/foundation/users-list.png)
+![System settings › Accounts & permissions › Users でメンバー一覧、ステータス、割り当て済みロール、Invite users と New user ボタンを確認する](/assets/manual/foundation/users-list.webp)
 
 右上から 2 通りの方法でメンバーを追加できます。
 
@@ -20,13 +20,13 @@ metaDescription: NocoBase 3 標準のユーザー基盤を解説：System settin
 - **Invite users（招待）**：メールアドレスとロールを指定して招待を作成します。システムメール送信が設定済みなら自動で招待メールを送り、未設定または送信失敗時でも招待自体は作成されるため、権限を持つ管理者が `inviteUrl` をコピーして直接共有できます。リンクを再発行すると旧リンクは即座に無効化されます。
 
 > [!TIP] 招待メールに「メールボックス」プラグインは不要です
-> 招待メールは[通知](notifications.md)と共通メーラー設定を利用するため、双方向メール同期の[メールボックス](mail.md)を有効化する必要はありません。
+> 招待メールは[通知](notifications.md)と共通メーラー設定を利用するため、双方向メール同期の[メールボックス](mail/index.md)を有効化する必要はありません。
 
 ## プロフィール編集とロール割り当て
 
 メンバー行または操作メニューから **Edit user** ドロワーを開くと、プロフィール編集と業務ロールの割り当て（例：`Maya Lin` へ `Support agent` を付与）をまとめて行えます。
 
-![Edit user ドロワーで Maya Lin のプロフィールを編集し、Support agent ロールを割り当てる](/assets/manual/foundation/users-edit.png)
+![Edit user ドロワーで Maya Lin のプロフィールを編集し、Support agent ロールを割り当てる](/assets/manual/foundation/users-edit.webp)
 
 - **アトミック保存**：プロフィール変更とロール更新を同時に保存すると、サーバー側で単一トランザクションとして検証・コミットされるため、途中失敗による不整合を防ぎます。
 - **許可されたロールのみ割り当て可能**：画面には管理者が割り当て可能なロールのみが表示され、作成時にロールを付ける場合は `create` と `assignRole` の双方を検証します。

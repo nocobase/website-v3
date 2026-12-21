@@ -1,0 +1,29 @@
+{
+  "title": "多应用",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview-and-quickstart"
+    },
+    {
+      "type": "page",
+      "path": "main-app-and-nodes"
+    },
+    {
+      "type": "page",
+      "path": "develop-sub-apps"
+    },
+    {
+      "type": "page",
+      "path": "platform-sso"
+    },
+    {
+      "type": "page",
+      "path": "artifacts-instances-and-hooks"
+    },
+    {
+      "type": "page",
+      "path": "external-apps"
+    }
+  ]
+}

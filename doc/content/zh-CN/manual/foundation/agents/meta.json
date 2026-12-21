@@ -1,0 +1,37 @@
+{
+  "title": "Agent",
+  "pages": [
+    {
+      "type": "page",
+      "path": "index"
+    },
+    {
+      "type": "page",
+      "path": "agents"
+    },
+    {
+      "type": "page",
+      "path": "models"
+    },
+    {
+      "type": "page",
+      "path": "runtimes"
+    },
+    {
+      "type": "page",
+      "path": "skills"
+    },
+    {
+      "type": "page",
+      "path": "usage"
+    },
+    {
+      "type": "page",
+      "path": "chat"
+    },
+    {
+      "type": "page",
+      "path": "cli-and-mcp"
+    }
+  ]
+}

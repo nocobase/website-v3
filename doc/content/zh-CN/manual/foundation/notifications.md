@@ -97,7 +97,7 @@ metaDescription: 了解 NocoBase 3 的通知底座：在系统设置中在线配
 | **通知**（`notification`） | **管理** | 发送渠道测试通知、重试失败投递、编辑支持自定义的模板文案（敏感操作） |
 | **通知**（`notification`） | **配置** | 添加、编辑、停用、删除或恢复渠道，以及修改运行配置（敏感操作） |
 
-**通知**与[邮箱](mail.md)职责分离：**通知**负责成员邀请、密码重置与业务事件等单向提醒；成员连接个人工作邮箱收发邮件和跨成员查看由[邮箱](mail.md)底座负责。
+**通知**与[邮箱](mail/index.md)职责分离：**通知**负责成员邀请、密码重置与业务事件等单向提醒；成员连接个人工作邮箱收发邮件和跨成员查看由[邮箱](mail/index.md)底座负责。
 
 ## 与 Agent 协作时怎么用
 
@@ -118,7 +118,7 @@ Agent 会按内置的 `nocobase-app-plugin-notification` 与 `nocobase-app-plugi
 
 ## 相关文档
 
-- 成员连接个人工作邮箱与团队邮件查看：[邮箱](mail.md)
+- 成员连接个人工作邮箱与团队邮件查看：[邮箱](mail/index.md)
 - 成员邀请与系统发信配置：[用户](users.md)
 - 配置应用公开地址（`app.publicOrigin`）与邮件找回密码：[身份认证](authentication.md)
 - 分配通知查看、管理与配置权限：[角色与权限](roles-and-permissions.md)

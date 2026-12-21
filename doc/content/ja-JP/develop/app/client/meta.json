@@ -1,0 +1,33 @@
+{
+  "title": "クライアント",
+  "pages": [
+    {
+      "type": "page",
+      "path": "pages-routes-and-navigation"
+    },
+    {
+      "type": "page",
+      "path": "ui-components-and-interactions"
+    },
+    {
+      "type": "page",
+      "path": "data-requests-and-forms"
+    },
+    {
+      "type": "page",
+      "path": "layouts-and-providers"
+    },
+    {
+      "type": "page",
+      "path": "themes-and-styles"
+    },
+    {
+      "type": "page",
+      "path": "client-services"
+    },
+    {
+      "type": "page",
+      "path": "localization"
+    }
+  ]
+}

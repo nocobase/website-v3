@@ -1,0 +1,33 @@
+{
+  "title": "フレームワークの仕組み",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview-and-runtime"
+    },
+    {
+      "type": "page",
+      "path": "service-container"
+    },
+    {
+      "type": "page",
+      "path": "http-and-repository-routes"
+    },
+    {
+      "type": "page",
+      "path": "database-engine"
+    },
+    {
+      "type": "page",
+      "path": "background-queues-and-workers"
+    },
+    {
+      "type": "page",
+      "path": "realtime-and-websocket"
+    },
+    {
+      "type": "page",
+      "path": "support-utilities"
+    }
+  ]
+}

@@ -36,7 +36,7 @@ NocoBase 3 での業務システム構築・運用は、2 つの柱が噛み合�
 
 - **初めて試す・個人で素早く立ち上げる**：[環境と Agent の準備](start/prepare-environment.md)から始め、数分で[アプリを作成して起動](start/create-and-start.md)し、[アプリ画面の構成](start/app-interface.md)を確認したうえで最初の業務モジュールを作成します。
 - **構築した業務に AI 協働を組み込む**：[Agent を使う](agent/overview.md)を読み、[基盤機能の再利用方法](agent/built-in-capabilities.md)や[オンライン Agent](agent/online-agent.md)・[アプリ CLI](agent/app-cli.md)の活用へ進みます。
-- **システム管理者・運用担当者**：[アプリ基盤](foundation/users.md)でアカウント・権限・認証・AI・ストレージを管理し、[デプロイ・運用](operations/deployment.md)や[プラットフォーム機能](platform/multi-portal.md)で本番運用・拡張を行います。
+- **システム管理者・運用担当者**：[アプリ基盤](foundation/users.md)でアカウント・権限・認証・AI・ストレージを管理し、[デプロイ・運用](operations/deployment/index.md)や[プラットフォーム機能](platform/overview.md)で本番運用・拡張を行います。
 
 ## 本ガイドの構成
 
@@ -46,9 +46,9 @@ NocoBase 3 での業務システム構築・運用は、2 つの柱が噛み合�
 | --- | --- | --- |
 | **クイックスタート** | Node.js 24+ とツール準備、アプリ作成・起動、画面構成 | [環境と Agent の準備](start/prepare-environment.md) · [アプリの作成と起動](start/create-and-start.md) · [アプリ画面を知る](start/app-interface.md) |
 | **Agent を使う** | 3 層 Agent の役割分担、業務構築、基盤連携、オンライン協働、CLI、プロンプト集 | [概要](agent/overview.md) · [ローカル Agent](agent/local-agent.md) · [オンライン Agent](agent/online-agent.md) · [アプリ CLI](agent/app-cli.md) · [よく使うプロンプト](agent/prompts.md) |
-| **アプリ基盤** | システム設定に組み込まれた各機能の運用・設定方法 | [ユーザー](foundation/users.md) · [ロールと権限](foundation/roles-and-permissions.md) · [認証](foundation/authentication.md) · [API キー](foundation/api-keys.md) · [Agent](foundation/agents.md) · [ナレッジベース](foundation/knowledge.md) |
-| **デプロイ・運用** | 設定管理、本番デプロイ、アップグレード、クラスター構成 | [設定管理](operations/configuration.md) · [デプロイ](operations/deployment.md) · [アップグレード](operations/upgrade.md) · [クラスター](operations/cluster.md) |
-| **プラットフォーム機能** | マルチポータル・マルチアプリ・マルチテナントなどの拡張アーキテクチャ | [マルチポータル](platform/multi-portal.md) · [マルチアプリ](platform/multi-app.md) · [マルチテナント](platform/multi-tenant.md) |
+| **アプリ基盤** | システム設定に組み込まれた各機能の運用・設定方法 | [ユーザー](foundation/users.md) · [ロールと権限](foundation/roles-and-permissions.md) · [認証](foundation/authentication.md) · [API キー](foundation/api-keys.md) · [Agent](foundation/agents/index.md) · [ナレッジベース](foundation/knowledge.md) |
+| **デプロイ・運用** | 設定管理、本番デプロイ、アップグレード、クラスター構成 | [設定管理](operations/configuration.md) · [デプロイ](operations/deployment/index.md) · [アップグレード](operations/upgrade.md) · [クラスター](operations/cluster/index.md) |
+| **プラットフォーム機能** | マルチポータル・マルチアプリ・マルチテナントなどの拡張アーキテクチャ | [概要](platform/overview.md)、[マルチポータル](platform/multi-portal.md)、[マルチアプリ](platform/multi-app.md)、[マルチテナント](platform/multi-tenant.md) |
 
 ## ガイドと「開発」「Studio」の役割分担
 

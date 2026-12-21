@@ -1,87 +1,123 @@
 ---
 title: API keys
-metaDescription: Issue least-privilege personal API keys and long-lived system keys, review member keys, rotate or revoke secrets, and enforce lifetime and inactivity policies in NocoBase 3.
+metaDescription: "Learn when to use personal API keys vs. system keys in NocoBase 3, issue least-privilege credentials, audit member keys and global key rules, call APIs and OpenAPI docs, and troubleshoot common auth errors."
 ---
 
-The **API keys** foundation is provided by the default-enabled `@nocobase/app-plugin-api-keys` plugin. It enables non-interactive callers—CI/CD pipelines, cron scripts, BI sync jobs, external integrations, and headless [Application CLI](../agent/app-cli.md) sessions—to authenticate using the `x-api-key` header.
+When scripts, CI/CD pipelines, BI sync jobs, external systems, the [Application CLI](../agent/app-cli.md), or MCP clients need to call your app without a browser session, authenticate requests with an **API key** header. Every key request goes through the exact same server-side [Roles & permissions](roles-and-permissions.md) checks as the web app.
 
-- **Member personal keys**: **Personal settings › Integrations › API keys** (`/me/api-keys`)
-- **System keys & governance**: **System settings › Accounts & permissions › API keys** (`/settings/api-keys`)
+Keys are managed in two places:
+
+- **For members**: **Personal settings › Personal API keys** (`/me/api-keys`) to manage your own personal keys.
+- **For administrators**: **System settings › API keys** (`/settings/api-keys`), organized into three top tabs (**System keys**, **Review member keys**, and **Key rules**), with a **Personal keys** shortcut button in the header.
 
 ## Personal keys vs. system keys
 
-NocoBase 3 separates personal keys from system keys so production integrations never break when an employee leaves, and teams never share personal credentials:
+Choosing the right key type avoids production outages when teammates leave and keeps personal scripts scoped to their owner:
 
 | Dimension | Personal keys | System keys |
 | --- | --- | --- |
-| **Where managed** | Personal settings › Integrations › API keys (`/me/api-keys`) | System settings › Accounts & permissions › API keys (`/settings/api-keys`) |
-| **Effective authority** | Acts as the member: **member's current permissions ∩ key's selected scopes** | Standalone integration identity governed strictly by its own selected permissions—**never acts as the owner** |
-| **When a person leaves** | Automatically stops working if the member is disabled or deleted, and shrinks if their roles narrow | Has an **Owner** for expiry reminders and notices; **keeps running even if the owner leaves or is disabled** |
-| **Best suited for** | Personal scripts, scoped [Application CLI](../agent/app-cli.md) access for external Agents, temporary debugging | BI reporting syncs, ERP/CRM integrations, shared CI/CD and production automation |
+| **Where to manage** | Personal settings › Personal API keys (`/me/api-keys`) | System settings › API keys › System keys (`/settings/api-keys`) |
+| **Identity** | Acts as you; effective access = **your current permissions ∩ permissions chosen on the key** | Creates its own hidden service account and dedicated permission set (**never acts as the owner**) |
+| **When a person leaves** | Disabling, deleting, or reducing the member's roles immediately stops or narrows the key | Assigns an active owner for expiry/idle notices only; **keeps working if the owner leaves** |
+| **Edit permissions later** | **No** (fixed at creation; create a new key and revoke the old one to widen access) | **Yes, edit online anytime** with immediate effect and full change history |
+| **Row-level data scope** | Follows the member's rows (and may narrow to selected records) | **All** or **selected records** only ("mine" and department-relative rules do not apply; restriction rules still apply) |
+| **Typical use cases** | Personal scripts, local debugging, personal Application CLI or MCP credentials | ERP/CRM integrations, BI syncs, shared team CI/CD, production automation |
 
-## Personal keys: least-privilege credentials for members
+Shared guardrails across both types: **no Page access**, **no Human-only (`humanOnly`) operations**, and **no key can create, rotate, or revoke another key**.
 
-Under **Personal settings › Integrations › API keys**, click **New key** to name the key, pick an expiry, and choose the exact operations it may invoke (using the **Read only** preset or per-module checkboxes and record scopes):
+## Personal API keys: least-privilege access per action
 
-![Viewing a scoped personal API key with its masked prefix, expiry countdown, and Rotate and Revoke controls under Personal settings › Integrations › API keys](/assets/manual/foundation/api-keys-personal.png)
+Every signed-in member can open **Personal settings › Personal API keys** to view and revoke their existing keys. **Creating and rotating personal keys** requires the **Create personal API keys** permission on a role in [Roles & permissions](roles-and-permissions.md) (not granted automatically to the built-in `member` role).
 
-Key security rules to keep in mind:
+![New personal key page under Personal settings › Personal API keys showing Custom vs. disabled Same as me options, expiry choices, and the action permission picker](/assets/manual/foundation/api-keys-personal.webp)
 
-- **Plaintext secret shown once**: the full secret is displayed only immediately after creation or rotation—store it in a secret manager or CI environment variable. Afterward, the UI displays only a masked prefix (such as `FnLKSA…`).
-- **Immutable permissions & strict intersection**: a personal key's chosen permissions cannot be broadened after creation, never exceed the owner's live role permissions, and cannot invoke `humanOnly` actions.
-- **Rotate or revoke anytime**: **Rotate** generates a fresh secret and invalidates the old value immediately while keeping the key's scope; **Revoke** permanently terminates the key.
-- **Keys cannot manage keys**: creating, rotating, or revoking API keys always requires an interactive browser sign-in session.
+Click **New personal key**, enter a name and expiry, and choose its permission scope:
 
-## System keys: durable credentials for integrations
+- **Custom (recommended)**: lists only non-`humanOnly` actions you currently hold, with **Start from a template…**, **Read only**, and **Everything I can do** quick actions, plus optional record narrowing. Turning on high-risk actions requires confirmation.
+- **Same as me (off by default)**: follows your role changes automatically (including permissions granted later) and carries session-takeover risk if leaked. Keep it off unless needed for a trusted local script; the list surfaces reminders for any **Same as me** or long-idle key.
+- **User directory excluded by default**: neither **Same as me** nor the **Read only** / **Everything I can do** presets include reading the user directory. To read user directory entries, create a Custom key and explicitly check **View users**.
 
-Administrators create integration keys under **System settings › Accounts & permissions › API keys** via **New system key**:
+Key lifecycle facts to keep in mind:
 
-![Managing a read-only system API key for external integrations under System settings › Accounts & permissions › API keys, showing its owner, masked prefix, permission summary, status, and remaining lifetime](/assets/manual/foundation/api-keys-system.png)
+- **Secret shown once**: the full secret (along with a ready-to-run `curl` example) appears only right after creation or rotation; afterward only the masked prefix is shown. Rotate a lost key—secrets cannot be recovered.
+- **Automatic lapse on role reduction**: if your role later loses a permission, the key immediately loses it too and marks it struck-through as lapsed on its detail page (automatically restored if you regain the role permission).
+- **Rotate in place or revoke anytime**: **Rotate** issues a new secret and invalidates the old one immediately while keeping the name, permissions, and lifetime; **Revoke** permanently disables the key.
 
-System keys provide dedicated operational controls:
+## System keys: durable credentials for external integrations
 
-- **Owner contact**: receives expiry warnings and lifecycle notifications without tying the key's permissions or uptime to that person's account.
-- **Granular operations & settings scopes**: pick exact business operations (for example, granting only `Support tickets › View` to a BI sync key) or system settings permissions, with `Sensitive` actions clearly flagged.
-- **Lifecycle & auditability**: enable/disable keys without deleting them, rotate secrets while keeping the same identity and permissions, inspect event history, and diagnose effective access directly in [Roles & permissions › Permission check](roles-and-permissions.md#permission-check-and-configuration-health).
+Administrators with **API keys** page access and **Manage** permission can click **New system key** under **System settings › API keys › System keys** to issue long-lived integration credentials.
+
+![New system key page under System settings › API keys showing Owner assignment, expiry selector, and Business operations and System settings permission tabs](/assets/manual/foundation/api-keys-system.webp)
+
+- **Owner receives notices, not impersonation**: pick an active member as **Owner** to receive notifications a week before expiry or idle disablement. The key acts strictly under its own permission set, and an administrator can grant only permissions and records they themselves currently reach.
+- **Editable permissions with diff history**: open any system key to adjust its business or system settings permissions online (effective immediately). Every create, edit, permission change, rotation, enable, and disable is recorded under **Change history** with before-and-after diffs.
+- **Lifecycle controls and one-click inspection**: **Disable / Enable** temporarily without losing config, **Rotate** secrets in place, **Delete** permanently, or click **Permission check** from the detail page to jump straight into [Roles & permissions › Permission check](roles-and-permissions.md#diagnosing-access-with-permission-check).
+- **Managed system keys**: keys created automatically by another feature carry a **Managed** badge. Their permissions and rotation belong to that manager; administrators can view, disable, or delete them here (notifying the manager on disable or delete).
 
 ## Reviewing member keys and setting key rules
 
-From the `…` menu in the top-right corner of **System settings › API keys**, administrators access two governance views:
+Use the other two top tabs under **System settings › API keys** to audit member keys and set site-wide defaults.
 
-### 1. Review member keys
+### Review member keys
 
-Lists every personal key issued by members across the app, with quick filters for **All**, **Same as member**, and **Unused for 90 days**. Administrators can audit ownership, permission scope summaries, and last-used timestamps (never the plaintext secret) and immediately revoke overly broad or stale keys.
+Open **Review member keys** to inspect every personal key issued across the app—its owner, permission summary, and last-used time (secrets stay hidden and permissions cannot be edited). Filter by **All**, **Inherits member permissions** (Same as me), or **idle days** to spot stale or overly broad keys and revoke them in one click.
 
-### 2. Key rules
+### Key rules
 
-Sets organization-wide policies for all newly created or rotated keys (existing keys keep their current expiry until rotated):
+Open **Key rules** to set organization-wide baselines (changes apply only to keys **created or rotated afterward**; existing keys keep their current expiry):
 
-![Configuring organization-wide API key rules under System settings › API keys › Key rules, including scoped-key enforcement, maximum and default lifetimes, and automatic disablement for unused keys](/assets/manual/foundation/api-keys-rules.png)
+![Key rules tab under System settings › API keys showing the Same as me toggle, lifetime segmented controls, idle disablement setting, and Source badges](/assets/manual/foundation/api-keys-rules.webp)
 
-- **Personal key permissions**: **Allow members to create keys with all their permissions** is off by default, requiring members to pick explicit scopes for every new key.
-- **Longest & default personal key lifetime**: cap maximum validity (`30 / 90 / 180 / 365 days / No limit`) and set the default selection (`90 days` by default).
-- **Disable keys unused for**: automatically disable personal and system keys left unused for `30 / 60 / 90 / 180 days`, notifying the owner one week beforehand.
+- **Personal key permissions**: **Allow members to create keys with all their permissions** is off by default, requiring explicit permission picks on every new personal key.
+- **Longest and default personal key lifetime**: cap scoped personal key lifetimes (`30 / 90 / 180 / 365 days / No limit`) and set the default pre-selected duration (`90 days` by default, capped by the longest allowed lifetime).
+- **Disable keys unused for**: optionally auto-disable personal and system keys created or rotated afterward after `30 / 60 / 90 / 180` idle days (checked daily, with an in-app notice to the owner one week beforehand).
 
-## Usage examples
+All four rules use the unified runtime configuration system: each rule displays its **Source** (`Default`, `config.yml`, environment variable, or `Saved here`) with per-rule reset. Rules pinned by `API_KEYS_*` env vars, `config.locked`, or a disabled config store appear read-only (see [Configuration](../operations/configuration.md)).
 
-Pass the key in the `x-api-key` header (adjust the base path to match your deployment):
+## Calling APIs, reading OpenAPI docs, and troubleshooting
+
+Send your key in the `x-api-key` header to call opted-in API routes or fetch the app's OpenAPI spec (adjust the path prefix to match your deployment):
 
 ```bash
-# Call a permission-checked business API directly
-curl -H "x-api-key: <your-api-key>" https://your-app.example.com/main/api/support-tickets
+# Call a business route that accepts scoped keys
+curl -H "x-api-key: <your-api-key>" https://your-app.example.com/api/orders
 
-# Run Application CLI commands in headless CI
-export NOCOBASE_APP_SERVER=https://your-app.example.com/main
+# Read the OpenAPI JSON spec (Swagger UI lives at /api/swagger/docs)
+curl -H "x-api-key: <your-api-key>" https://your-app.example.com/api/swagger
+
+# Use with the Application CLI in headless CI
+export NOCOBASE_APP_SERVER=https://your-app.example.com
 export NOCOBASE_APP_API_KEY=<your-api-key>
-nocobase-app support-tickets list --json
+nocobase-app orders list --json
 ```
 
-## Working with Agents
+When a call is refused, check `error.reason` in the response:
 
-When asking a local Agent to add new business APIs intended for external scripts or system integrations, specify that those endpoints should allow scoped API keys under the module's row-level policies while keeping high-risk operations `humanOnly`. The Agent follows `nocobase-app-plugin-api-keys` and `nocobase-app-plugin-authorization` so the new business operations automatically appear in both the personal and system key selectors.
+| Status and `error.reason` | Likely cause | What to do |
+| --- | --- | --- |
+| `401 KEY_EXPIRED` / `KEY_NOT_FOUND` | Key expired, revoked, or disabled, or the personal key's member account is disabled | Rotate or issue a new key, or check the account/key status |
+| `403 SCOPED_KEY_FORBIDDEN` | Target route has not opted in to scoped API keys | Verify whether the route should allow scripts; ask your agent to enable scoped key access if intended |
+| `403 KEY_SCOPE` | Key does not include that action, or the holder's role lost it | Issue a replacement personal key, or add the permission on the system key and verify in Permission check |
+| `403 KEY_HUMAN_ONLY` | Action is marked human-only | Cannot run via any API key; a signed-in member must run it in the browser |
 
-## Related guides
+## Enabling API key access when building with your agent
 
-- Configure action permissions, row-level scopes, and diagnose API key access: [Roles & permissions](roles-and-permissions.md)
-- Use scoped API keys with headless terminal automation: [Application CLI](../agent/app-cli.md)
-- Developer setup and scoped-key route rules: [Develop › API keys](../../core/using-plugins/authentication/api-keys.md)
+To prevent newly built endpoints from being exposed to external scripts by accident, business routes in NocoBase 3 **reject scoped API keys by default** until the server route explicitly opts in alongside authorization guards and data policies, while `humanOnly` actions stay blocked automatically.
+
+When asking your local agent to build an integration-ready module, state which actions should accept API keys and which must remain human-only:
+
+```prompt
+Enable API key access for the Orders module:
+Allow order listing and shipping status updates to be called with scoped API keys while enforcing each role's or selected records' data scope.
+Keep "Void order" and "Refund" human-only in the browser so no API key can call them.
+```
+
+After delivery, issue a test key with only `Orders › View`, inspect it in **System settings › Roles & permissions › Permission check** to verify its effective scope and `humanOnly` blocks, and test with `curl` that allowed calls return `200` while unchecked or human-only actions return `403`.
+
+## Related docs
+
+- Configure role permissions, row scopes, and inspect effective key access: [Roles & permissions](roles-and-permissions.md)
+- Manage sign-in methods, sessions, and active devices: [Authentication](authentication.md)
+- Run business commands in terminals and CI with a key: [Application CLI](../agent/app-cli.md)
+- Environment variables, deployment locks, and dynamic config for key rules: [Configuration](../operations/configuration.md)
+- Developer guide for scoped routes, credential templates, and key rules: [API keys (Development)](../../develop/app/capabilities/api-keys.md)

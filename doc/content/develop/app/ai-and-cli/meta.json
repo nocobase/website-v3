@@ -1,0 +1,21 @@
+{
+  "title": "AI and CLI",
+  "pages": [
+    {
+      "type": "page",
+      "path": "commands"
+    },
+    {
+      "type": "page",
+      "path": "app-cli"
+    },
+    {
+      "type": "page",
+      "path": "mcp"
+    },
+    {
+      "type": "page",
+      "path": "online-agent"
+    }
+  ]
+}

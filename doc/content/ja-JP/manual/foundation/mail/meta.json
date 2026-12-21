@@ -1,0 +1,25 @@
+{
+  "title": "メールボックス",
+  "pages": [
+    {
+      "type": "page",
+      "path": "index"
+    },
+    {
+      "type": "page",
+      "path": "workspace"
+    },
+    {
+      "type": "page",
+      "path": "team"
+    },
+    {
+      "type": "page",
+      "path": "accounts"
+    },
+    {
+      "type": "page",
+      "path": "admin"
+    }
+  ]
+}

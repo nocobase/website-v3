@@ -97,7 +97,7 @@ In [Roles & permissions](roles-and-permissions.md), notification administration 
 | **Notifications** (`notification`) | **Manage** | Send channel test notifications, retry failed deliveries, and edit customizable template text (sensitive action) |
 | **Notifications** (`notification`) | **Configure** | Add, edit, disable, delete, or restore channels, and change runtime settings (sensitive action) |
 
-**Notifications** and [Mailboxes](mail.md) have separate jobs: **Notifications** handles one-way alerts such as member invitations, password resets, and business events, while the [Mailboxes](mail.md) foundation lets members connect their personal work mailboxes to send and receive mail, and supports reviewing mail across members.
+**Notifications** and [Mailboxes](mail/index.md) have separate jobs: **Notifications** handles one-way alerts such as member invitations, password resets, and business events, while the [Mailboxes](mail/index.md) foundation lets members connect their personal work mailboxes to send and receive mail, and supports reviewing mail across members.
 
 ## Working with Agents
 
@@ -118,7 +118,7 @@ The Agent follows the built-in `nocobase-app-plugin-notification` and `nocobase-
 
 ## Related guides
 
-- Connect members' personal work mailboxes and review team mail: [Mailboxes](mail.md)
+- Connect members' personal work mailboxes and review team mail: [Mailboxes](mail/index.md)
 - Configure member invitations and system email: [Users](users.md)
 - Configure the app's public origin (`app.publicOrigin`) and password recovery by email: [Authentication](authentication.md)
 - Assign permissions to view, manage, and configure notifications: [Roles & permissions](roles-and-permissions.md)

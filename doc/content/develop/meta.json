@@ -1,0 +1,101 @@
+{
+  "pages": [
+    {
+      "type": "page",
+      "path": "index"
+    },
+    {
+      "type": "group",
+      "title": "Developing apps",
+      "pages": [
+        {
+          "type": "folder",
+          "path": "app/start"
+        },
+        {
+          "type": "folder",
+          "path": "app/database"
+        },
+        {
+          "type": "folder",
+          "path": "app/server"
+        },
+        {
+          "type": "folder",
+          "path": "app/client"
+        },
+        {
+          "type": "folder",
+          "path": "app/ai-and-cli"
+        },
+        {
+          "type": "folder",
+          "path": "app/engineering"
+        },
+        {
+          "type": "folder",
+          "path": "app/capabilities"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Developing plugins",
+      "pages": [
+        {
+          "type": "folder",
+          "path": "plugins/start"
+        },
+        {
+          "type": "folder",
+          "path": "plugins/client"
+        },
+        {
+          "type": "folder",
+          "path": "plugins/server"
+        },
+        {
+          "type": "folder",
+          "path": "plugins/delivery"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Developing multi-app",
+      "minimumEdition": "enterprise",
+      "pages": [
+        {
+          "type": "page",
+          "path": "multi-app/overview"
+        },
+        {
+          "type": "folder",
+          "path": "multi-app/multi-portal"
+        },
+        {
+          "type": "folder",
+          "path": "multi-app/apps"
+        },
+        {
+          "type": "folder",
+          "path": "multi-app/multi-tenant"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Framework and reference",
+      "pages": [
+        {
+          "type": "folder",
+          "path": "framework"
+        },
+        {
+          "type": "folder",
+          "path": "reference"
+        }
+      ]
+    }
+  ]
+}

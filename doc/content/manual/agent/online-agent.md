@@ -20,7 +20,7 @@ Once enabled, both types appear in the same conversation picker. In **System set
 
 ![Configuring a Coding Agent on shared runtime agent-01 in System settings › AI › Agents with Support tickets view, create, and update triage notes granted while Close ticket stays protected under Hidden human-only actions](/assets/manual/agent/online-agent-config.png)
 
-For full configuration of model services, runtimes, skills, and usage tracking, see [Application foundation › Agents](../foundation/agents.md).
+For full configuration of model services, runtimes, skills, and usage tracking, see [Application foundation › Agents](../foundation/agents/index.md).
 
 ## Connecting business modules with Online Agents
 
@@ -110,5 +110,5 @@ Online Agent collaboration also extends beyond the interactive chat panel:
 ## Next steps
 
 - Expose business APIs to runtimes and external automation: [Application CLI](app-cli.md)
-- Configure model services, runtimes, skills, and usage: [Agents](../foundation/agents.md)
+- Configure model services, runtimes, skills, and usage: [Agents](../foundation/agents/index.md)
 - Browse more prompt patterns for building and reviewing features: [Common prompts](prompts.md)

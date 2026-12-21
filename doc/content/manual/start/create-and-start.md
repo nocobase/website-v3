@@ -66,7 +66,7 @@ Choose either option below, then continue to [First sign-in and check](#first-si
 
 Open the application URL in your browser (for example `http://127.0.0.1:13000/main/`, **keeping the trailing `/main/` path**) and sign in as the default administrator: username `nocobase`, password `admin123`.
 
-![Default application home page after first sign-in](/assets/manual/start/home.png)
+![Default application home page after first sign-in](/assets/manual/start/home.webp)
 
 Two reminders after signing in:
 

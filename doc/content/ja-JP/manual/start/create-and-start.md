@@ -66,7 +66,7 @@ metaDescription: Coding Agent またはコマンドラインで NocoBase 3 ア�
 
 ブラウザーでアプリのアドレス（例：`http://127.0.0.1:13000/main/`、**末尾の `/main/` を省略しないこと**）を開き、既定の管理者（ユーザー名 `nocobase`、パスワード `admin123`）でサインインします。
 
-![初回サインイン後に表示されるデフォルトアプリのホーム画面](/assets/manual/start/home.png)
+![初回サインイン後に表示されるデフォルトアプリのホーム画面](/assets/manual/start/home.webp)
 
 サインイン後の注意点：
 

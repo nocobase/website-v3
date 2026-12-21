@@ -1,0 +1,17 @@
+{
+  "title": "Cluster deployment",
+  "pages": [
+    {
+      "type": "page",
+      "path": "index"
+    },
+    {
+      "type": "page",
+      "path": "pm2-and-docker"
+    },
+    {
+      "type": "page",
+      "path": "kubernetes"
+    }
+  ]
+}

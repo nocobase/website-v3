@@ -1,0 +1,22 @@
+{
+  "title": "起步",
+  "defaultOpen": true,
+  "pages": [
+    {
+      "type": "page",
+      "path": "project-structure"
+    },
+    {
+      "type": "page",
+      "path": "build-a-feature"
+    },
+    {
+      "type": "page",
+      "path": "best-practices"
+    },
+    {
+      "type": "page",
+      "path": "agent-engineering"
+    }
+  ]
+}

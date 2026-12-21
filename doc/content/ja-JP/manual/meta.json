@@ -59,6 +59,14 @@
       "pages": [
         {
           "type": "page",
+          "path": "foundation/pages-and-menus"
+        },
+        {
+          "type": "page",
+          "path": "foundation/appearance"
+        },
+        {
+          "type": "page",
           "path": "foundation/users"
         },
         {
@@ -86,11 +94,11 @@
           "path": "foundation/notifications"
         },
         {
-          "type": "page",
+          "type": "folder",
           "path": "foundation/mail"
         },
         {
-          "type": "page",
+          "type": "folder",
           "path": "foundation/agents"
         },
         {
@@ -128,7 +136,7 @@
           "path": "operations/configuration"
         },
         {
-          "type": "page",
+          "type": "folder",
           "path": "operations/deployment"
         },
         {
@@ -136,7 +144,7 @@
           "path": "operations/upgrade"
         },
         {
-          "type": "page",
+          "type": "folder",
           "path": "operations/cluster"
         }
       ]
@@ -145,6 +153,10 @@
       "type": "group",
       "title": "プラットフォーム機能",
       "pages": [
+        {
+          "type": "page",
+          "path": "platform/overview"
+        },
         {
           "type": "page",
           "path": "platform/multi-portal"

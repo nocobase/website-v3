@@ -1,0 +1,21 @@
+{
+  "title": "本番デプロイ",
+  "pages": [
+    {
+      "type": "page",
+      "path": "index"
+    },
+    {
+      "type": "page",
+      "path": "docker"
+    },
+    {
+      "type": "page",
+      "path": "pm2"
+    },
+    {
+      "type": "page",
+      "path": "reverse-proxy"
+    }
+  ]
+}

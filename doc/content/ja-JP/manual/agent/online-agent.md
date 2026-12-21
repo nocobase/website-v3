@@ -20,7 +20,7 @@ metaDescription: NocoBase 3 の Chat Agent と Coding Agent の違いを理解�
 
 ![システム設定 › AI › Agent で共有ランタイム agent-01 の Coding Agent にサポートチケットの閲覧・作成・調査メモ更新のみを許可し、チケットクローズが humanOnly として保護されている様子](/assets/manual/agent/online-agent-config.png)
 
-モデルサービス、ランタイム、スキル、利用量の管理画面設定は[アプリ基盤 › Agent](../foundation/agents.md)を参照してください。
+モデルサービス、ランタイム、スキル、利用量の管理画面設定は[アプリ基盤 › Agent](../foundation/agents/index.md)を参照してください。
 
 ## 具体的な業務をオンライン Agent と連携させる
 
@@ -110,5 +110,5 @@ metaDescription: NocoBase 3 の Chat Agent と Coding Agent の違いを理解�
 ## 次のステップ
 
 - 業務 API をランタイムや外部自動化に公開する：[アプリ CLI](app-cli.md)
-- モデルサービス、ランタイム、スキル、利用量を管理する：[Agent](../foundation/agents.md)
+- モデルサービス、ランタイム、スキル、利用量を管理する：[Agent](../foundation/agents/index.md)
 - 機能開発・レビューに使える指示テンプレートを見る：[よく使うプロンプト](prompts.md)

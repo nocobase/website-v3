@@ -1,0 +1,33 @@
+{
+  "title": "多租户",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview"
+    },
+    {
+      "type": "page",
+      "path": "develop-tenant-app"
+    },
+    {
+      "type": "page",
+      "path": "platform-and-nodes"
+    },
+    {
+      "type": "page",
+      "path": "remote-nodes"
+    },
+    {
+      "type": "page",
+      "path": "publish-versions"
+    },
+    {
+      "type": "page",
+      "path": "tenant-lifecycle"
+    },
+    {
+      "type": "page",
+      "path": "backups-alerts-and-ops"
+    }
+  ]
+}

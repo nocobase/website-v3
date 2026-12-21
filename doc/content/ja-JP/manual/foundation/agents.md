@@ -1,4 +1,0 @@
----
-title: エージェント
-status: placeholder
----

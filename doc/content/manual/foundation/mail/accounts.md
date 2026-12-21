@@ -1,9 +1,9 @@
 ---
 title: Mail settings
-metaDescription: "Connect and synchronize personal mailboxes in NocoBase 3 Mail settings (/mail/accounts), adjust synced folders, maintain signatures, variable-driven templates, and labels, and monitor personal send and sync activity."
+metaDescription: "Connect and synchronize personal mailboxes in NocoBase 3 Mail settings (/mailboxes/accounts), adjust synced folders, maintain signatures, variable-driven templates, and labels, and monitor personal send and sync activity."
 ---
 
-Members with **Use mailboxes** permission open **Mail settings** (`/mail/accounts`; legacy `/me/mail` redirects here) from the workspace sidebar footer to manage their own connected accounts, reusable messaging assets, and personal activity logs. Only you can edit your settings; synced messages are visible only to you and roles granted **Team mailboxes** access.
+Members with **Use mailboxes** permission open **Mail settings** (`/mailboxes/accounts`; legacy `/mail/accounts` and `/me/mail` redirect here) from the workspace sidebar footer to manage their own connected accounts, reusable messaging assets, and personal activity logs. Only you can edit your settings; synced messages are visible only to you and roles granted **Team mailboxes** access.
 
 ## Connecting and synchronizing personal mailboxes
 

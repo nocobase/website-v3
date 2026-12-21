@@ -1,11 +1,11 @@
 ---
 title: Mail and mailbox sync
-metaDescription: Integrate @nocobase/app-plugin-mail, its /mail workspace sidebar and team mailboxes, mailExtensionsToken slots, participant queries, and server mail services.
+metaDescription: Integrate @nocobase/app-plugin-mail, its /mailboxes workspace sidebar and team mailboxes, mailExtensionsToken slots, participant queries, and server mail services.
 ---
 
 `@nocobase/app-plugin-mail` connects personal and team mailboxes (Gmail, Microsoft 365, and IMAP/SMTP) to a NocoBase 3 application, managing OAuth/credential storage, incremental synchronization, reading, composing, drafts, attachments, labels, signatures, and delivery tracking. Use [Notifications and delivery channels](notifications.md) for system alerts; use Mail when users read or send through connected mailboxes.
 
-For administrator and end-user configuration in **Mail** (`/mail`, `/mail/team`, `/mail/accounts`) and **System settings › Communications › Mailboxes** (`/settings/mail`), see [Mail](../../../manual/foundation/mail/overview.md).
+For administrator and end-user configuration in **Mail** (`/mailboxes`, `/mailboxes/team`, `/mailboxes/accounts`) and **System settings › Communications › Mailboxes** (`/settings/mail`), see [Mail](../../../manual/foundation/mail/overview.md).
 
 ## Configuration and built-in workspace routes
 
@@ -20,7 +20,7 @@ import { mailConfig } from '@nocobase/app-plugin-mail/server';
 export default mailConfig;
 ```
 
-Configure named providers under `mail.providers` (`gmail`, `microsoft`, or `imap-smtp`) and keep client secrets in private environment settings. Configure `secrets.keys` / `SECRETS_KEYS` so the default credential vault encrypts stored mailbox tokens rather than falling back to plain JSON. `mail.oauthReturnUrl` defaults to `/mail/accounts`, where OAuth callbacks finalize and reload account state.
+Configure named providers under `mail.providers` (`gmail`, `microsoft`, or `imap-smtp`) and keep client secrets in private environment settings. Configure `secrets.keys` / `SECRETS_KEYS` so the default credential vault encrypts stored mailbox tokens rather than falling back to plain JSON. `mail.oauthReturnUrl` defaults to `/mailboxes/accounts`, where OAuth callbacks finalize and reload account state.
 
 ### Built-in routes, sidebar, and team mailboxes
 
@@ -28,12 +28,12 @@ Unlike earlier releases that required manually mounting every mail page, `@nocob
 
 | Route ID | Path | Purpose and access |
 | --- | --- | --- |
-| `mail` | `/mail` | Mail workspace with a route sidebar (Compose, account switcher, folders, labels, unread count badge) and footer links to Team mailboxes, Mail settings, and Mail administration |
-| `mailTeam` | `/mail/team` | Shared **Team mailboxes** view integrated inside the Mail workspace (`mail.team/view`, `mail.team/process`) |
-| `mailAccounts` | `/mail/accounts` | **Mail settings** for personal mailbox connections, signatures, templates, and labels (`mail.workspace/use`; legacy `/me/mail` redirects here) |
+| `mail` | `/mailboxes` | Mail workspace with a route sidebar (Compose, account switcher, folders, labels, unread count badge) and footer links to Team mailboxes, Mail settings, and Mail administration |
+| `mailTeam` | `/mailboxes/team` | Shared **Team mailboxes** view integrated inside the Mail workspace (`mail.team/view`, `mail.team/process`) |
+| `mailAccounts` | `/mailboxes/accounts` | **Mail settings** for personal mailbox connections, signatures, templates, and labels (`mail.workspace/use`) |
 | `mailSettings` | `/settings/mail` | **System settings › Communications › Mailboxes** (`mail.admin/read`, `mail.admin/manage`, `mail.settings/manage`) |
 
-The workspace sidebar automatically shows only footer links the signed-in user is permitted to open; users granted only Team mailboxes land directly on `/mail/team`. To omit built-in workspace pages, pass `workspaceRoutes: false` (or `routes: { mailTeam: false }`); to show the optional header icon, enable `headerAction: true` or list `mail` in `client/config/header-menu.ts`.
+The workspace sidebar automatically shows only footer links the signed-in user is permitted to open; users granted only Team mailboxes land directly on `/mailboxes/team`. The former addresses `/mail`, `/mail/team`, `/mail/accounts`, and `/me/mail` redirect to these pages with their query and hash, so bookmarks and a `mail.oauthReturnUrl` still set to `/mail/accounts` keep working. To omit built-in workspace pages and these redirects, pass `workspaceRoutes: false` (or `routes: { mailTeam: false }`); to show the optional header icon, enable `headerAction: true` or list `mail` in `client/config/header-menu.ts`.
 
 ## Extend the Mail workspace (`mailExtensionsToken`)
 
@@ -94,7 +94,7 @@ const companyMail = await mail.listMessages({
 Use @nocobase/app-plugin-mail to integrate customer correspondence without
 duplicating the Mail workspace pages.
 Confirm server/config/mail.ts exports mailConfig in defaultAppConfigs(), SECRETS_KEYS
-is configured for the credential vault, and mail.oauthReturnUrl uses /mail/accounts.
+is configured for the credential vault, and mail.oauthReturnUrl uses /mailboxes/accounts.
 Register a customer aside panel and composer completion hook via mailExtensionsToken
 so outbound emails record exact submission IDs against the customer record.
 In the customer detail page, query useMailClient().listMessages({ participant }) by

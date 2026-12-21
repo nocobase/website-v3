@@ -7,13 +7,13 @@ description: "Connect personal mailboxes, send and receive mail, synchronize his
 
 `@nocobase/app-plugin-mail` manages the personal work mailboxes members connect: authorization, synchronization, reading, composing, sending, drafts, attachments, team mailboxes and delivery history. Password recovery, email verification and user invitations are sent through the application mailers (`mailers`), and business notifications through [Notification providers](providers.md); use this plugin to read a member's mailbox or send through their connected account.
 
-The Client plugin registers four pages: **Mailboxes** (`/mail`), **Team mailboxes** (`/mail/team`), **My mailboxes** (`/me/mail`) and **System settings › Communications › Mailboxes** (`/settings/mail`). It also exports a client and reusable components for embedding in business pages.
+The Client plugin registers four pages: **Mailboxes** (`/mailboxes`), **Team mailboxes** (`/mailboxes/team`), **Mail settings** (`/mailboxes/accounts`) and **System settings › Communications › Mailboxes** (`/settings/mail`). It also exports a client and reusable components for embedding in business pages.
 
 ## Scenarios and examples
 
 ### Example: customer correspondence
 
-1. A member connects an account in **Personal settings › Integrations › My mailboxes** and chooses an initial synchronization date.
+1. A member connects an account in **Mail settings**, at the bottom of the Mailboxes sidebar, and chooses an initial synchronization date.
 2. Wait for the relevant messages to synchronize.
 3. Use `MailClient.listMessages({ participant: 'alice@example.com' })`, or `participant: '@example.com'` for an exact domain.
 4. Render the results and let users select a sendable identity when composing.
@@ -50,7 +50,7 @@ export default mailConfig;
 
 Add this factory under `mail` in `defaultAppConfigs()` and update its configuration type. Administrators can add Gmail, Microsoft 365 and IMAP / SMTP providers online in **System settings › Communications › Mailboxes** (credentials are kept in configuration storage); `mail.providers` is an optional configuration starting point, and custom provider types are still declared in configuration.
 
-For OAuth, register the callback URL with the provider. The callback is bound to the initiating browser and current user through a short-lived HttpOnly cookie, so the callback URL and the initiating request must be on the same host. `mail.oauthReturnUrl` defaults to `/me/mail` (the personal **My mailboxes** page); set it explicitly only if you hide or move that page.
+For OAuth, register the callback URL with the provider. The callback is bound to the initiating browser and current user through a short-lived HttpOnly cookie, so the callback URL and the initiating request must be on the same host. `mail.oauthReturnUrl` defaults to `/mailboxes/accounts` (**Mail settings**); set it explicitly only if you hide or move that page.
 
 The built-in credential store encrypts OAuth tokens and IMAP / SMTP passwords with `secrets.keys` (rotate them with `nocobase secrets rotate`). IMAP / SMTP requires STARTTLS when implicit TLS is off, and by default rejects loopback, private, link-local and cloud metadata addresses (`MAIL_HOST_NOT_ALLOWED`). To reach a plaintext or private relay server, allow it only through the deployment settings `mail.imapSmtp.allowPlaintext` (`MAIL_IMAP_SMTP_ALLOW_PLAINTEXT`) and `mail.imapSmtp.allowedPrivateHosts` (`MAIL_IMAP_SMTP_ALLOWED_PRIVATE_HOSTS`). Push webhook URLs saved at runtime must use `app.publicOrigin`; Gmail push can instead verify Pub/Sub OIDC tokens when `mail.gmailPushAudience` and `mail.gmailPushServiceAccount` are configured.
 
@@ -60,12 +60,14 @@ The Client plugin registers four pages by default. Replace a whole page by route
 
 | Route name | Path | Location | Permission |
 | --- | --- | --- | --- |
-| `mail` | `/mail` | Main navigation **Mailboxes** | `page:mail.workspace/access` |
-| `mailTeam` | `/mail/team` | Main navigation **Team mailboxes** | `page:mail.team/access` |
-| `mailAccounts` | `/me/mail` | **Personal settings › Integrations › My mailboxes** | Signed in |
+| `mail` | `/mailboxes` | Main navigation **Mailboxes** | `page:mail.workspace/access` |
+| `mailTeam` | `/mailboxes/team` | **Team mailboxes** at the bottom of the Mailboxes sidebar | `page:mail.team/access` |
+| `mailAccounts` | `/mailboxes/accounts` | **Mail settings** at the bottom of the Mailboxes sidebar | `mail.workspace/use` |
 | `mailSettings` | `/settings/mail` | **System settings › Communications › Mailboxes** | `page:settings.mail/access` |
 
-Pass `mail({ workspaceRoutes: false })` to turn off the `/mail` and `/mail/team` business pages; pass `mail({ routes: { mail: false, mailTeam: false } })` to hide only the main navigation entries while keeping the routes and permissions. To assemble pages yourself or embed mail in business modules, reuse exports from `/client` and `/client/components`:
+The former addresses `/mail`, `/mail/team`, `/mail/accounts`, and `/me/mail` redirect to these pages with their query and hash.
+
+Pass `mail({ workspaceRoutes: false })` to turn off the `/mailboxes`, `/mailboxes/team`, and `/mailboxes/accounts` pages and these redirects; pass `mail({ routes: { mail: false, mailTeam: false } })` to hide only the main navigation entries while keeping the routes and permissions. To assemble pages yourself or embed mail in business modules, reuse exports from `/client` and `/client/components`:
 
 - `MailAccountsPage` and `MailWorkspacePage` (point `accountsHref` to the account page when assembling a workspace yourself);
 - `MailClient` and `mailClientToken` for `/api/mail` calls;

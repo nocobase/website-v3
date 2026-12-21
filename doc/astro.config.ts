@@ -38,6 +38,8 @@ const approvalRedirects = Object.fromEntries(
     const from = `${lang}/core/using-plugins/collaboration`;
     const overview = `${lang}/${APPROVAL_PAGE_TARGETS['']}`;
     return [
+      // The folder URL, linked from the plugin READMEs, leads to its overview page.
+      [`${lang}/manual/foundation/approvals/`, overview],
       [`${from}/approval/`, overview],
       [`${from}/task-center/`, overview],
       ...Object.entries(APPROVAL_PAGE_TARGETS).flatMap(([page, target]) => [

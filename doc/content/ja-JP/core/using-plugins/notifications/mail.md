@@ -7,13 +7,13 @@ description: "個人のメールボックスを接続し、メールの送受信
 
 `@nocobase/app-plugin-mail` は、メンバーが接続した個人の業務用メールボックスを管理します。認可、同期、閲覧、作成、送信、下書き、添付ファイル、チームメールボックス、配信の履歴です。パスワードの再設定、メールアドレスの確認、ユーザーの招待はアプリの送信サービス（`mailers`）で、業務の通知は [通知チャネル](providers.md) で送ります。メンバーのメールボックスを読んだり、メンバーが接続したアカウントで送信したりするには、このプラグインを使います。
 
-Client プラグインは **メールボックス**（`/mail`）、**チームメールボックス**（`/mail/team`）、**マイメールボックス**（`/me/mail`）、**システム設定 › Communications › メールボックス**（`/settings/mail`）の 4 つのページを自動で登録し、業務のページに埋め込むためのクライアントと再利用できるコンポーネントもエクスポートします。
+Client プラグインは **メールボックス**（`/mailboxes`）、**チームメールボックス**（`/mailboxes/team`）、**メール設定**（`/mailboxes/accounts`）、**システム設定 › Communications › メールボックス**（`/settings/mail`）の 4 つのページを自動で登録し、業務のページに埋め込むためのクライアントと再利用できるコンポーネントもエクスポートします。
 
 ## シナリオと例
 
 ### 例：顧客とのやり取り
 
-1. メンバーが **個人設定 › Integrations › マイメールボックス** でアカウントを接続し、最初の同期の開始日を選びます。
+1. メンバーがメールボックスのサイドバー下部にある **メール設定** でアカウントを接続し、最初の同期の開始日を選びます。
 2. 関係するメッセージが同期されるのを待ちます。
 3. `MailClient.listMessages({ participant: 'alice@example.com' })` を使います。ドメインを完全一致させるには `participant: '@example.com'` を使います。
 4. メールボックスのコンポーネントで結果をレンダリングし、作成時にはユーザーが送信できる差出人を選べるようにします。
@@ -50,7 +50,7 @@ export default mailConfig;
 
 このファクトリーを `defaultAppConfigs()` の `mail` に追加し、その設定の型を更新します。管理者は **システム設定 › Communications › メールボックス** で、Gmail、Microsoft 365、IMAP / SMTP のプロバイダーをその場で追加できます（認証情報は設定の保存先に保存されます）。`mail.providers` は任意の設定の出発点で、独自のプロバイダーの種類は引き続き設定に書きます。
 
-OAuth を使うときは、プロバイダーにコールバックのアドレスを登録します。コールバックは短期間の HttpOnly Cookie で、認可を始めたブラウザーと現在のユーザーに結び付けられるため、コールバックのアドレスと開始のリクエストは同じホストにする必要があります。`mail.oauthReturnUrl` の既定は `/me/mail`（個人の **マイメールボックス** ページ）です。このページを隠したり移動したりした場合は、`mail.oauthReturnUrl` を明示的に変更してください。
+OAuth を使うときは、プロバイダーにコールバックのアドレスを登録します。コールバックは短期間の HttpOnly Cookie で、認可を始めたブラウザーと現在のユーザーに結び付けられるため、コールバックのアドレスと開始のリクエストは同じホストにする必要があります。`mail.oauthReturnUrl` の既定は `/mailboxes/accounts`（**メール設定**）です。このページを隠したり移動したりした場合は、`mail.oauthReturnUrl` を明示的に変更してください。
 
 組み込みの認証情報の保存先は、`secrets.keys` で OAuth のトークンと IMAP / SMTP のパスワードを暗号化します（`nocobase secrets rotate` でローテーションできます）。IMAP / SMTP で暗黙の TLS を使わない場合は STARTTLS が必要で、既定ではループバック、内部ネットワーク、リンクローカル、クラウドのメタデータのアドレスを拒否します（`MAIL_HOST_NOT_ALLOWED` を返します）。平文や内部ネットワークのリレーサーバーに接続する必要がある場合は、デプロイの設定の `mail.imapSmtp.allowPlaintext`（`MAIL_IMAP_SMTP_ALLOW_PLAINTEXT`）と `mail.imapSmtp.allowedPrivateHosts`（`MAIL_IMAP_SMTP_ALLOWED_PRIVATE_HOSTS`）でだけ許可できます。実行中に保存するプッシュの Webhook のアドレスには `app.publicOrigin` を使う必要があります。Gmail のプッシュでは、`mail.gmailPushAudience` と `mail.gmailPushServiceAccount` を設定すると、Pub/Sub の OIDC トークンによる署名の検証に切り替えられます。
 
@@ -60,12 +60,14 @@ Client プラグインは既定で 4 つのページを登録し、`routeCompone
 
 | ルート名 | パス | 場所 | 必要な権限 |
 | --- | --- | --- | --- |
-| `mail` | `/mail` | メインナビゲーションの **メールボックス** | `page:mail.workspace/access` |
-| `mailTeam` | `/mail/team` | メインナビゲーションの **チームメールボックス** | `page:mail.team/access` |
-| `mailAccounts` | `/me/mail` | **個人設定 › Integrations › マイメールボックス** | サインイン済み |
+| `mail` | `/mailboxes` | メインナビゲーションの **メールボックス** | `page:mail.workspace/access` |
+| `mailTeam` | `/mailboxes/team` | メールボックスのサイドバー下部の **チームメールボックス** | `page:mail.team/access` |
+| `mailAccounts` | `/mailboxes/accounts` | メールボックスのサイドバー下部の **メール設定** | `mail.workspace/use` |
 | `mailSettings` | `/settings/mail` | **システム設定 › Communications › メールボックス** | `page:settings.mail/access` |
 
-`mail({ workspaceRoutes: false })` を渡すと、`/mail` と `/mail/team` の 2 つの業務のページを無効にできます。`mail({ routes: { mail: false, mailTeam: false } })` を渡すと、ルートと権限は残したまま、メインナビゲーションの入口だけを隠します。ページを独自に組み立てたり業務のモジュールに埋め込んだりする場合は、`/client` と `/client/components` から次を再利用できます。
+以前の `/mail`、`/mail/team`、`/mail/accounts`、`/me/mail` は、クエリとハッシュを保ったまま対応するページへリダイレクトします。
+
+`mail({ workspaceRoutes: false })` を渡すと、`/mailboxes`、`/mailboxes/team`、`/mailboxes/accounts` の 3 つのページとこれらのリダイレクトを無効にできます。`mail({ routes: { mail: false, mailTeam: false } })` を渡すと、ルートと権限は残したまま、メインナビゲーションの入口だけを隠します。ページを独自に組み立てたり業務のモジュールに埋め込んだりする場合は、`/client` と `/client/components` から次を再利用できます。
 
 - `MailAccountsPage`、`MailWorkspacePage`（ワークスペースを独自に組み立てるときは、`accountsHref` でアカウントのページを指します）。
 - `MailClient`、`mailClientToken`：`/api/mail` を呼び出します。

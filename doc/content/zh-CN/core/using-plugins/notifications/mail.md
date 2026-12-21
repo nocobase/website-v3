@@ -7,13 +7,13 @@ description: "连接用户邮箱，收发邮件、同步历史并集成邮箱工
 
 `@nocobase/app-plugin-mail` 面向成员连接的个人工作邮箱，提供账户授权、邮件同步、阅读、撰写、发送、草稿、附件、团队邮箱与发送记录。找回密码、邮箱验证与用户邀请通过应用发件服务（`mailers`）发送，业务通知通过[通知渠道](providers.md)发送；需要读取成员邮箱或以成员连接的账户发信时使用本插件。
 
-Client 插件自动注册 **邮箱**（`/mail`）、**团队邮箱**（`/mail/team`）、**我的邮箱**（`/me/mail`）与 **系统设置 › 通信 › 邮箱**（`/settings/mail`）四个页面，同时导出客户端和可复用组件供业务页面嵌入。
+Client 插件自动注册 **邮箱**（`/mailboxes`）、**团队邮箱**（`/mailboxes/team`）、**邮箱设置**（`/mailboxes/accounts`）与 **系统设置 › 通信 › 邮箱**（`/settings/mail`）四个页面，同时导出客户端和可复用组件供业务页面嵌入。
 
 ## 使用场景与示例
 
 ### 示例：在客户详情中查看往来邮件
 
-1. 成员进入 **个人设置 › 集成 › 我的邮箱** 连接邮箱并选择首次同步的日期边界。
+1. 成员从邮箱侧边栏底部进入 **邮箱设置** 连接邮箱并选择首次同步的日期边界。
 2. 等待同步完成，确认目标邮件已经进入本地数据。
 3. 应用通过 `MailClient.listMessages({ participant: 'alice@example.com' })` 查询往来邮件，或用 `participant: '@example.com'` 匹配一个精确域名。
 4. 使用邮箱组件展示记录；需要发信时让用户选择可发送的身份，核对真实发送结果。
@@ -50,7 +50,7 @@ export default mailConfig;
 
 在应用 `defaultAppConfigs()` 中以 `mail` 键接入上述工厂并更新配置类型。管理员可直接在 **系统设置 › 通信 › 邮箱** 中在线添加 Gmail、Microsoft 365 与 IMAP / SMTP 服务商（凭据保存在配置存储中）；`mail.providers` 作为可选的配置起点，自定义服务商类型仍写在配置中。
 
-使用 OAuth 时需在提供方登记回调地址，回调与发起授权的浏览器及当前用户通过短期 HttpOnly Cookie 绑定，因此回调地址与发起请求需处于同一主机。`mail.oauthReturnUrl` 默认为 `/me/mail`（个人 **我的邮箱** 页）；若隐藏或移动了该页面，再显式修改 `mail.oauthReturnUrl`。
+使用 OAuth 时需在提供方登记回调地址，回调与发起授权的浏览器及当前用户通过短期 HttpOnly Cookie 绑定，因此回调地址与发起请求需处于同一主机。`mail.oauthReturnUrl` 默认为 `/mailboxes/accounts`（**邮箱设置**）；若隐藏或移动了该页面，再显式修改 `mail.oauthReturnUrl`。
 
 内置凭据存储使用 `secrets.keys` 加密 OAuth 令牌与 IMAP / SMTP 密码（可通过 `nocobase secrets rotate` 轮换）。IMAP / SMTP 未开启隐式 TLS 时要求 STARTTLS，且默认拒绝回环、内网、链路本地与云元数据地址（返回 `MAIL_HOST_NOT_ALLOWED`）；需要连接明文或内网中继服务器时，仅可通过部署配置 `mail.imapSmtp.allowPlaintext`（`MAIL_IMAP_SMTP_ALLOW_PLAINTEXT`）与 `mail.imapSmtp.allowedPrivateHosts`（`MAIL_IMAP_SMTP_ALLOWED_PRIVATE_HOSTS`）放开。运行时保存的推送 Webhook 地址须使用 `app.publicOrigin`；Gmail 推送可配置 `mail.gmailPushAudience` 与 `mail.gmailPushServiceAccount` 改用 Pub/Sub OIDC 令牌验签。
 
@@ -60,12 +60,14 @@ Client 插件默认注册四个页面，可通过 `routeComponentOverrides` 按�
 
 | 路由名 | 路径 | 位置 | 权限要求 |
 | --- | --- | --- | --- |
-| `mail` | `/mail` | 主导航 **邮箱** | `page:mail.workspace/access` |
-| `mailTeam` | `/mail/team` | 主导航 **团队邮箱** | `page:mail.team/access` |
-| `mailAccounts` | `/me/mail` | **个人设置 › 集成 › 我的邮箱** | 已登录 |
+| `mail` | `/mailboxes` | 主导航 **邮箱** | `page:mail.workspace/access` |
+| `mailTeam` | `/mailboxes/team` | 邮箱侧边栏底部的 **团队邮箱** | `page:mail.team/access` |
+| `mailAccounts` | `/mailboxes/accounts` | 邮箱侧边栏底部的 **邮箱设置** | `mail.workspace/use` |
 | `mailSettings` | `/settings/mail` | **系统设置 › 通信 › 邮箱** | `page:settings.mail/access` |
 
-传入 `mail({ workspaceRoutes: false })` 可关闭 `/mail` 和 `/mail/team` 两个业务页；传入 `mail({ routes: { mail: false, mailTeam: false } })` 仅隐藏主导航入口而保留路由与权限。需要自行组装页面或嵌入业务模块时，可从 `/client` 与 `/client/components` 复用：
+旧地址 `/mail`、`/mail/team`、`/mail/accounts` 和 `/me/mail` 会带着查询参数和锚点重定向到对应页面。
+
+传入 `mail({ workspaceRoutes: false })` 可关闭 `/mailboxes`、`/mailboxes/team`、`/mailboxes/accounts` 三个页面和这些重定向；传入 `mail({ routes: { mail: false, mailTeam: false } })` 仅隐藏主导航入口而保留路由与权限。需要自行组装页面或嵌入业务模块时，可从 `/client` 与 `/client/components` 复用：
 
 - `MailAccountsPage`、`MailWorkspacePage`（自组装工作台时通过 `accountsHref` 指向账户页）；
 - `MailClient`、`mailClientToken`：调用 `/api/mail`；

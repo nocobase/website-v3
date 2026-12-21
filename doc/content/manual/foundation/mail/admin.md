@@ -47,7 +47,7 @@ Switch to the **Runtime configuration** tab to adjust global sync and logging se
 | **Messages per sync batch** | Default `100` (`1–200`) | Maximum messages fetched per batch; lower this if a provider rate-limits requests |
 | **Log retention** | Default `90` days (`0–3,650` days) | Days to keep finished sync and send logs (`0` keeps them forever); never deletes emails or active/scheduled jobs |
 | **Receive new mail instantly** | Off by default | Enables Gmail (Pub/Sub) and Microsoft 365 (Graph subscriptions) push notifications instead of waiting for polling; IMAP / SMTP always uses polling |
-| **OAuth redirect and return URLs** | `/mail/oauth/callback`, `/mail/accounts` | Redirect URL to register in Google/Microsoft consoles, and the post-authorization landing page |
+| **OAuth redirect and return URLs** | `/mail/oauth/callback`, `/mailboxes/accounts` | Redirect URL to register in Google/Microsoft consoles, and the post-authorization landing page (a return URL still set to `/mail/accounts` keeps working) |
 
 Key operational details for runtime configuration and instant push:
 

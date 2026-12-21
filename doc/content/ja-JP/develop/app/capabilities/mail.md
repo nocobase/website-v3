@@ -1,11 +1,11 @@
 ---
 title: メールとメールボックス同期
-metaDescription: NocoBase 3 アプリで @nocobase/app-plugin-mail、/mail ワークスペースのサイドバーとチームメールボックス、mailExtensionsToken、参加者検索、サーバー連携を組み込む方法を解説します。
+metaDescription: NocoBase 3 アプリで @nocobase/app-plugin-mail、/mailboxes ワークスペースのサイドバーとチームメールボックス、mailExtensionsToken、参加者検索、サーバー連携を組み込む方法を解説します。
 ---
 
 `@nocobase/app-plugin-mail` は個人およびチームのメールボックス（Gmail、Microsoft 365、IMAP/SMTP）を NocoBase 3 アプリに接続し、OAuth と資格情報の暗号化保管、増分同期、閲覧、作成、下書き、添付ファイル、ラベル、署名、送信履歴管理を提供します。システム通知には[通知と配信チャネル](notifications.md)を使い、接続済みメールボックスでの送受信や同期が必要な場合にメールプラグインを利用します。
 
-**メール** ワークスペース（`/mail`、`/mail/team`、`/mail/accounts`）と **システム設定 › コミュニケーション › メールボックス**（`/settings/mail`）の操作手順は[メール管理](../../../manual/foundation/mail/overview.md)を参照してください。
+**メール** ワークスペース（`/mailboxes`、`/mailboxes/team`、`/mailboxes/accounts`）と **システム設定 › コミュニケーション › メールボックス**（`/settings/mail`）の操作手順は[メール管理](../../../manual/foundation/mail/overview.md)を参照してください。
 
 ## 設定と標準ワークスペースルート
 
@@ -20,7 +20,7 @@ import { mailConfig } from '@nocobase/app-plugin-mail/server';
 export default mailConfig;
 ```
 
-`mail.providers` に名前付きプロバイダー（`gmail`、`microsoft`、`imap-smtp`）を構成し、シークレットはサーバー専用環境設定に保持します。資格情報ボールトを平文 JSON ではなく暗号化保存にするため、`secrets.keys` / `SECRETS_KEYS` を必ず設定してください。`mail.oauthReturnUrl` の既定値は `/mail/accounts` で、OAuth コールバック後にアカウント状態を再読み込みします。
+`mail.providers` に名前付きプロバイダー（`gmail`、`microsoft`、`imap-smtp`）を構成し、シークレットはサーバー専用環境設定に保持します。資格情報ボールトを平文 JSON ではなく暗号化保存にするため、`secrets.keys` / `SECRETS_KEYS` を必ず設定してください。`mail.oauthReturnUrl` の既定値は `/mailboxes/accounts` で、OAuth コールバック後にアカウント状態を再読み込みします。
 
 ### 標準ルート、サイドバー、チームメールボックス
 
@@ -28,12 +28,12 @@ export default mailConfig;
 
 | ルート ID | パス | 用途と権限 |
 | --- | --- | --- |
-| `mail` | `/mail` | 作成、アカウント切替、フォルダー、ラベル、未読件数バッジを備えたサイドバー付きメールワークスペース。フッターからチームメールボックス、メール設定、メール管理へ遷移可能 |
-| `mailTeam` | `/mail/team` | メールワークスペース内に統合された **チームメールボックス**（`mail.team/view`、`mail.team/process`） |
-| `mailAccounts` | `/mail/accounts` | 個人メール接続、署名、テンプレート、ラベルを管理する **メール設定**（`mail.workspace/use`。旧 `/me/mail` はここへリダイレクト） |
+| `mail` | `/mailboxes` | 作成、アカウント切替、フォルダー、ラベル、未読件数バッジを備えたサイドバー付きメールワークスペース。フッターからチームメールボックス、メール設定、メール管理へ遷移可能 |
+| `mailTeam` | `/mailboxes/team` | メールワークスペース内に統合された **チームメールボックス**（`mail.team/view`、`mail.team/process`） |
+| `mailAccounts` | `/mailboxes/accounts` | 個人メール接続、署名、テンプレート、ラベルを管理する **メール設定**（`mail.workspace/use`） |
 | `mailSettings` | `/settings/mail` | **システム設定 › コミュニケーション › メールボックス**（`mail.admin/read`、`mail.admin/manage`、`mail.settings/manage`） |
 
-サイドバーのフッター項目はサインイン中ユーザーの権限に応じて自動表示され、チームメールボックス権限のみを持つ利用者は `/mail/team` へ直接遷移します。標準ワークスペースを省くには `workspaceRoutes: false`（または `routes: { mailTeam: false }`）を渡し、ヘッダーボタンを表示するには `headerAction: true` または `client/config/header-menu.ts` への `mail` 追加を使用します。
+サイドバーのフッター項目はサインイン中ユーザーの権限に応じて自動表示され、チームメールボックス権限のみを持つ利用者は `/mailboxes/team` へ直接遷移します。以前の `/mail`、`/mail/team`、`/mail/accounts`、`/me/mail` はクエリとハッシュを保ったまま対応するページへリダイレクトするため、既存のブックマークや `/mail/accounts` のままの `mail.oauthReturnUrl` も引き続き使えます。標準ワークスペースとこれらのリダイレクトを省くには `workspaceRoutes: false`（または `routes: { mailTeam: false }`）を渡し、ヘッダーボタンを表示するには `headerAction: true` または `client/config/header-menu.ts` への `mail` 追加を使用します。
 
 ## `mailExtensionsToken` でワークスペースを拡張する
 
@@ -95,7 +95,7 @@ const companyMail = await mail.listMessages({
 顧客とのメール履歴を統合してください。
 server/config/mail.ts が defaultAppConfigs() に mailConfig を提供し、
 SECRETS_KEYS で資格情報ボールトが暗号化され、mail.oauthReturnUrl が
-/mail/accounts になっていることを確認してください。
+/mailboxes/accounts になっていることを確認してください。
 mailExtensionsToken でメール詳細横の顧客パネルと送信完了フックを登録し、
 送信時の正確な submission ID で顧客活動履歴を関連付けてください。
 顧客詳細画面では useMailClient().listMessages({ participant }) でメールアドレスまたは

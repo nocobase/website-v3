@@ -1,11 +1,11 @@
 ---
 title: Team mailboxes
-metaDescription: "Search synced correspondence across all members in NocoBase 3 Team mailboxes (/mail/team), understand visible scope, read-only inspection and attachment downloads, permitted batch handling, and permission isolation."
+metaDescription: "Search synced correspondence across all members in NocoBase 3 Team mailboxes (/mailboxes/team), understand visible scope, read-only inspection and attachment downloads, permitted batch handling, and permission isolation."
 ---
 
-**Team mailboxes** (`/mail/team`) brings together synced email across all members for team leads, customer support or sales managers, and compliance reviewers handling handovers, full customer timeline reviews, and audits.
+**Team mailboxes** (`/mailboxes/team`) brings together synced email across all members for team leads, customer support or sales managers, and compliance reviewers handling handovers, full customer timeline reviews, and audits.
 
-Members with **Team mailboxes** access open it from the Mail workspace sidebar footer. If a role has **Team mailboxes** permission without personal mailbox access, opening **Mailboxes** (`/mail`) from the main menu lands directly on **Team mailboxes**.
+Members with **Team mailboxes** access open it from the Mail workspace sidebar footer. If a role has **Team mailboxes** permission without personal mailbox access, opening **Mailboxes** (`/mailboxes`) from the main menu lands directly on **Team mailboxes**.
 
 ![Team mailboxes filtered by the @acme-corp.example domain, showing customer correspondence across multiple members and accounts](/assets/manual/foundation/mail-team.webp)
 

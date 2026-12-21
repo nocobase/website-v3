@@ -1,11 +1,11 @@
 ---
 title: 邮件服务与邮箱同步
-metaDescription: 在 NocoBase 3 应用中集成 @nocobase/app-plugin-mail，使用内置 /mail 侧边栏与团队邮箱、mailExtensionsToken 扩展槽位、参与者精确筛选与服务端邮件能力。
+metaDescription: 在 NocoBase 3 应用中集成 @nocobase/app-plugin-mail，使用内置 /mailboxes 侧边栏与团队邮箱、mailExtensionsToken 扩展槽位、参与者精确筛选与服务端邮件能力。
 ---
 
 `@nocobase/app-plugin-mail` 将个人邮箱与团队邮箱（Gmail、Microsoft 365、IMAP/SMTP）接入 NocoBase 3 应用，提供 OAuth 与凭据加密存储、增量同步、阅信、撰写、草稿、附件、标签、签名以及发送状态追踪。系统告警通知请使用[通知与多渠道投递](notifications.md)；当用户需要连接自身或团队邮箱进行读写同步时使用邮件插件。
 
-关于 **邮件** 工作区（`/mail`、`/mail/team`、`/mail/accounts`）和 **系统设置 › 通信 › 邮箱**（`/settings/mail`）的界面配置指南，请参阅[邮件管理](../../../manual/foundation/mail/overview.md)。
+关于 **邮件** 工作区（`/mailboxes`、`/mailboxes/team`、`/mailboxes/accounts`）和 **系统设置 › 通信 › 邮箱**（`/settings/mail`）的界面配置指南，请参阅[邮件管理](../../../manual/foundation/mail/overview.md)。
 
 ## 配置与内置工作区路由
 
@@ -20,7 +20,7 @@ import { mailConfig } from '@nocobase/app-plugin-mail/server';
 export default mailConfig;
 ```
 
-在 `mail.providers` 中配置命名服务商实例（`gmail`、`microsoft` 或 `imap-smtp`），并将客户端密钥保存在私有环境配置中。务必配置 `secrets.keys` / `SECRETS_KEYS`，使默认凭据保险库加密保存邮箱令牌而非退回明文 JSON。`mail.oauthReturnUrl` 默认指向 `/mail/accounts`，用于在 OAuth 回调后完成授权并刷新账号列表。
+在 `mail.providers` 中配置命名服务商实例（`gmail`、`microsoft` 或 `imap-smtp`），并将客户端密钥保存在私有环境配置中。务必配置 `secrets.keys` / `SECRETS_KEYS`，使默认凭据保险库加密保存邮箱令牌而非退回明文 JSON。`mail.oauthReturnUrl` 默认指向 `/mailboxes/accounts`，用于在 OAuth 回调后完成授权并刷新账号列表。
 
 ### 内置路由、工作区侧边栏与团队邮箱
 
@@ -28,12 +28,12 @@ export default mailConfig;
 
 | 路由 ID | 路径 | 用途与权限 |
 | --- | --- | --- |
-| `mail` | `/mail` | 邮件工作区，自带路由侧边栏（写邮件、账号切换、文件夹、标签、未读角标）及底部的团队邮箱、邮件设置、邮箱管理入口 |
-| `mailTeam` | `/mail/team` | 集成在邮件工作区内的 **团队邮箱** 视图（`mail.team/view`、`mail.team/process`） |
-| `mailAccounts` | `/mail/accounts` | **邮件设置**，管理个人邮箱连接、签名、模板与标签（`mail.workspace/use`；旧路径 `/me/mail` 会自动重定向至此） |
+| `mail` | `/mailboxes` | 邮件工作区，自带路由侧边栏（写邮件、账号切换、文件夹、标签、未读角标）及底部的团队邮箱、邮件设置、邮箱管理入口 |
+| `mailTeam` | `/mailboxes/team` | 集成在邮件工作区内的 **团队邮箱** 视图（`mail.team/view`、`mail.team/process`） |
+| `mailAccounts` | `/mailboxes/accounts` | **邮件设置**，管理个人邮箱连接、签名、模板与标签（`mail.workspace/use`） |
 | `mailSettings` | `/settings/mail` | **系统设置 › 通信 › 邮箱**（`mail.admin/read`、`mail.admin/manage`、`mail.settings/manage`） |
 
-工作区侧边栏底部链接会按当前登录用户权限自动过滤；仅拥有团队邮箱权限的成员访问 `/mail` 时会直接落到 `/mail/team`。可通过 `workspaceRoutes: false`（或 `routes: { mailTeam: false }`）隐藏内置工作区页面，通过 `headerAction: true` 或在 `client/config/header-menu.ts` 中加入 `mail` 显示顶栏图标。
+工作区侧边栏底部链接会按当前登录用户权限自动过滤；仅拥有团队邮箱权限的成员访问 `/mailboxes` 时会直接落到 `/mailboxes/team`。旧地址 `/mail`、`/mail/team`、`/mail/accounts` 和 `/me/mail` 会带着查询参数和锚点重定向到对应页面，已有书签和仍为 `/mail/accounts` 的 `mail.oauthReturnUrl` 都能继续使用。可通过 `workspaceRoutes: false`（或 `routes: { mailTeam: false }`）隐藏内置工作区页面和这些重定向，通过 `headerAction: true` 或在 `client/config/header-menu.ts` 中加入 `mail` 显示顶栏图标。
 
 ## 通过 `mailExtensionsToken` 扩展邮件工作区
 
@@ -93,7 +93,7 @@ const companyMail = await mail.listMessages({
 ```text
 请使用 @nocobase/app-plugin-mail 集成客户往来邮件，不要复制内置邮件工作区页面。
 确认 server/config/mail.ts 已在 defaultAppConfigs() 中导出 mailConfig、配置了
-SECRETS_KEYS 以加密凭据保险库，且 mail.oauthReturnUrl 指向 /mail/accounts。
+SECRETS_KEYS 以加密凭据保险库，且 mail.oauthReturnUrl 指向 /mailboxes/accounts。
 通过 mailExtensionsToken 注册邮件侧栏客户面板与写信完成钩子，在发信完成后用
 details 中的精确提交 ID 关联客户跟进记录。
 在客户详情页通过 useMailClient().listMessages({ participant }) 按精确邮箱或

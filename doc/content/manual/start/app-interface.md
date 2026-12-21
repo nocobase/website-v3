@@ -16,7 +16,7 @@ After signing in to a newly created app, the interface is organized into four ar
 
 ## Main menu and home
 
-By default, the left navigation sidebar contains **Home** (`/`) and **Mailboxes** (`/mail`, which switches the sidebar into the dedicated Mail workspace; see [Mail](../foundation/mail/index.md)). Enabling optional or Enterprise plugins such as **Multi-app**, **Multi-portal**, or **Approvals** adds their workspace entries to the main menu as well (as shown in the Enterprise screenshot below). **Home** shows prompt guidance for your local Coding Agent along with shortcuts to built-in capabilities the signed-in user can open. Business pages built by a local Agent mount into this menu and respect each role's page permissions.
+By default, the left navigation sidebar contains **Home** (`/`) and **Mailboxes** (`/mail`, which switches the sidebar into the dedicated Mail workspace; see [Mail](../foundation/mail/overview.md)). Enabling optional or Enterprise plugins such as **Multi-app**, **Multi-portal**, or **Approvals** adds their workspace entries to the main menu as well (as shown in the Enterprise screenshot below). **Home** shows prompt guidance for your local Coding Agent along with shortcuts to built-in capabilities the signed-in user can open. Business pages built by a local Agent mount into this menu and respect each role's page permissions.
 
 The bottom of the sidebar holds the **System settings** entry (which can be moved to the top bar or hidden under [Appearance](../foundation/appearance.md)) and the application edition and version badge.
 
@@ -45,10 +45,10 @@ The table below lists built-in modules in menu order (items marked Optional or E
 | Roles & permissions | Configure page access, business actions, and row-level data rules per role | [Roles & permissions](../foundation/roles-and-permissions.md) |
 | Authentication | Configure sign-in and sign-up methods, password rules, 2FA, and SSO | [Authentication](../foundation/authentication.md) |
 | API keys | Issue, review, and revoke system and personal access keys | [API keys](../foundation/api-keys.md) |
-| AI (collapsible submenu) | Configure **Agents**, **Model services**, **Runtimes**, **Skills**, **MCP**, and **Usage** | [Agents](../foundation/agents/index.md) |
+| AI (collapsible submenu) | Configure **Agents**, **Model services**, **Runtimes**, **Skills**, **MCP**, and **Usage** | [Agents](../foundation/agents/overview.md) |
 | Notifications | Configure in-app and external notification channels, kinds, and delivery logs | [Notifications](../foundation/notifications.md) |
-| Mailboxes | Configure mail providers, sync policies, and administrator settings | [Mail](../foundation/mail/index.md) |
-| Approvals (optional) | Manage approval workflow definitions, form versions, and routing rules | [Approval](../foundation/approvals/index.md) |
+| Mailboxes | Configure mail providers, sync policies, and administrator settings | [Mail](../foundation/mail/overview.md) |
+| Approvals (optional) | Manage approval workflow definitions, form versions, and routing rules | [Approval](../foundation/approvals/overview.md) |
 | Schedules | Inspect, toggle, and monitor scheduled jobs and run history | [Schedules](../foundation/schedules.md) |
 | File storage | Configure storage disks and policies for uploads and attachments | [File storage](../foundation/file-storage.md) |
 | Database | Browse tables, columns, indexes, and constraints read-only | [Database](../foundation/database.md) |
@@ -57,7 +57,7 @@ The table below lists built-in modules in menu order (items marked Optional or E
 | Application hosting (Enterprise, collapsible submenu) | Manage **Build artifacts**, **Application instances**, **External apps**, **Runtime nodes**, and **Deployment records** | [Multi-app](../platform/multi-app.md) |
 | Plugins | Inspect enabled plugins and manage built-in capabilities | [Plugins](../foundation/plugins.md) |
 | Audit logs (Enterprise, optional) | Search, filter, and export application audit records and configure retention policies | [Audit logs](../foundation/audit-logs.md) |
-| Cluster readiness (Enterprise) | Diagnose shared services, storage, config sync, and ID generation gaps before multi-instance rollout | [Cluster deployment](../operations/cluster/index.md) |
+| Cluster readiness (Enterprise) | Diagnose shared services, storage, config sync, and ID generation gaps before multi-instance rollout | [Cluster deployment](../operations/cluster/overview.md) |
 
 Outside these online settings pages, inspect global configuration sources and node sync status with `pnpm nocobase config` (see [Configuration](../operations/configuration.md)).
 

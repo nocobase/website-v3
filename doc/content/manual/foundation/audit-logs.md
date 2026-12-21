@@ -108,7 +108,7 @@ Every Audit Logs management API response carries `Cache-Control: private, no-sto
 
 ### Multi-instance considerations
 
-When running Audit Logs in a multi-node [cluster deployment](../operations/cluster/index.md), ensure shared storage and job infrastructure are configured (the **Cluster readiness** page checks these automatically when enabled):
+When running Audit Logs in a multi-node [cluster deployment](../operations/cluster/overview.md), ensure shared storage and job infrastructure are configured (the **Cluster readiness** page checks these automatically when enabled):
 
 - **Shared event storage**: Local `file` destinations write only to each host's disk, so each node holds only the requests it handled. Use `driver: database` for centralized review, or collect per-instance log files with distinct paths or prefixes.
 - **Shared private export disk**: Exports saved to a local filesystem (`fs`) disk can only be downloaded from the instance that generated them. Configure a shared private object store (such as a private S3 or OSS bucket) for exports and keep that disk configured until active exports expire.
@@ -138,5 +138,5 @@ After the Agent finishes, run one successful test action and one unauthorized at
 - Understand how API keys appear as audit actors and `humanOnly` rules: [API keys](api-keys.md)
 - Configure a private storage disk for background exports: [File storage](file-storage.md)
 - Receive export notifications and inspect the daily cleanup schedule: [Notifications](notifications.md), [Schedules](schedules.md)
-- Configure `audit.*` options, environment variables, locks, and clusters: [Application configuration](../operations/configuration.md), [Cluster deployment](../operations/cluster/index.md)
+- Configure `audit.*` options, environment variables, locks, and clusters: [Application configuration](../operations/configuration.md), [Cluster deployment](../operations/cluster/overview.md)
 - Developer guide for `describeAudit`, custom redaction, and ejecting units: [Develop › Database explorer and audit logs](../../develop/app/capabilities/database-explorer-and-audit-logs.md), [Plugins › Audit logs](../../core/using-plugins/application-support/audit-logs.md)

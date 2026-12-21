@@ -3,7 +3,7 @@ title: CLI リファレンス
 metaDescription: "NocoBase 3 のアプリ CLI（pnpm nocobase）、package.json の品質スクリプト、設定とランタイムストア編集、データベースとバックアップ操作、OpenAPI、認可、ロケール検証、プラグイン登録と eject、Skills 同期、JSON 自動化をまとめたリファレンスです。"
 ---
 
-このページでは、アプリの `nocobase` コマンド（`@nocobase/app-cli`）と既定テンプレートの `package.json` スクリプトを解説します。アプリやプラグインの新規作成、本番リリースのインストールは独立したツールで行います。[アプリの作成と起動](../../manual/start/create-and-start.md)、[プラグインの作成と構成](../plugins/start/create-and-structure.md)、[デプロイ](../../manual/operations/deployment/index.md) を参照してください。
+このページでは、アプリの `nocobase` コマンド（`@nocobase/app-cli`）と既定テンプレートの `package.json` スクリプトを解説します。アプリやプラグインの新規作成、本番リリースのインストールは独立したツールで行います。[アプリの作成と起動](../../manual/start/create-and-start.md)、[プラグインの作成と構成](../plugins/start/create-and-structure.md)、[デプロイ](../../manual/operations/deployment/overview.md) を参照してください。
 
 ## 呼び出し入口
 

@@ -18,7 +18,7 @@ Describe the problem, business rules, and how you will check the result. Studio 
 Show each supplier’s score and tier in the supplier list. Buyers should be able to filter by tier. Suspended suppliers must not receive new orders.
 ```
 
-You can also create tasks from an existing discussion. See [My sessions](sessions.md).
+You can also create tasks from an existing discussion. See [My sessions](../join/runner-agent.md).
 
 ## Fill in a task directly
 

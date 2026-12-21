@@ -67,7 +67,7 @@ Disks are declared under `drive` in `config.yml` (or via environment variables) 
 | **Alibaba Cloud OSS (`oss`)** | Alibaba Cloud Object Storage Service | `bucket`, `region` (always `oss-<region>`), optional custom HTTPS `domain`, credentials via AccessKey or ECS RAM Role (never both) |
 
 > [!TIP]
-> In multi-instance or container deployments, each instance's local filesystem is isolated, so files written to `local` cannot be read by other instances. Use object storage (`s3` or `oss`) or a shared volume in production clusters; see [Cluster deployment](../operations/cluster/index.md).
+> In multi-instance or container deployments, each instance's local filesystem is isolated, so files written to `local` cannot be read by other instances. Use object storage (`s3` or `oss`) or a shared volume in production clusters; see [Cluster deployment](../operations/cluster/overview.md).
 
 ### Switching the default disk and adjusting upload size limits
 
@@ -98,5 +98,5 @@ Add private attachment upload, listing, and online preview to the Contract detai
 - Quick Q&A on Alibaba Cloud OSS and S3: [Can files be stored in Alibaba Cloud OSS or other object storage?](../../faq/object-storage.md)
 - Granting view and check permissions: [Roles and permissions](roles-and-permissions.md)
 - Tracking disk check history: [Audit logs](audit-logs.md)
-- Configuration layers and multi-instance requirements: [Application configuration](../operations/configuration.md) and [Cluster deployment](../operations/cluster/index.md)
+- Configuration layers and multi-instance requirements: [Application configuration](../operations/configuration.md) and [Cluster deployment](../operations/cluster/overview.md)
 - Developer guides for storage drivers and upload APIs: [File storage and drivers](../../core/framework/file-storage.md) and [Files](../../core/using-plugins/data-and-files/file-management.md)

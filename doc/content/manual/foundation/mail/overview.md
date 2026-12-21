@@ -1,5 +1,5 @@
 ---
-title: Mailboxes
+title: Mailboxes overview
 metaDescription: "Understand the NocoBase 3 Mailboxes foundation: how it differs from Notifications, its four UI surfaces, quickest setup path, permission split, and working with an Agent to embed mail into business pages."
 ---
 

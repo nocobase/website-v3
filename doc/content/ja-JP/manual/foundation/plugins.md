@@ -94,5 +94,5 @@ users プラグインで eject 可能な画面と API を確認し、ユーザ�
 - プラグインがアプリの 4 つの UI 拡張領域へ組み込まれる仕組み：[ページとメニュー](pages-and-menus.md)
 - ローカル Agent が既存プラグインを優先再利用する流れ：[基盤機能を Agent で再利用する](../agent/built-in-capabilities.md)
 - プラグイン設定画面のアクセス・操作権限：[ロールと権限](roles-and-permissions.md)
-- プラグイン変更後の本番ビルドとアップグレード手順：[デプロイ](../operations/deployment/index.md)・[アップグレード](../operations/upgrade.md)
+- プラグイン変更後の本番ビルドとアップグレード手順：[デプロイ](../operations/deployment/overview.md)・[アップグレード](../operations/upgrade.md)
 - 開発者向けの構成ルート管理とプラグイン開発ガイド：[プラグインの管理](../../core/developing-apps/manage-plugins.md)・[最初のプラグインを書く](../../core/extension-development/write-your-first-plugin.md)

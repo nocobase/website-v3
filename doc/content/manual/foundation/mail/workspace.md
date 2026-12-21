@@ -51,4 +51,4 @@ While reading a conversation, you can attach local workflow context that **stays
 - Search and review synced correspondence across all members: [Team mailboxes](team.md)
 - Connect accounts and manage signatures, templates, labels, and personal activity: [Mail settings](accounts.md)
 - Configure mail providers, runtime parameters, and global logs: [Providers and administration](admin.md)
-- Review Mail permissions and how Agents embed mail into business pages: [Mailboxes overview](index.md)
+- Review Mail permissions and how Agents embed mail into business pages: [Mailboxes overview](overview.md)

@@ -3,7 +3,7 @@ title: 命令行参考
 metaDescription: 查阅 NocoBase 3 应用命令行（pnpm nocobase）、package.json 质量脚本、配置与运行时存储编辑、数据库与备份命令、OpenAPI/授权/语言检查、插件注册与接管（plugin eject）、Skills 同步及 JSON 自动化契约。
 ---
 
-本页说明 NocoBase 3 应用的 `nocobase` 命令行（`@nocobase/app-cli`）及默认模板中的 `package.json` 脚本。创建应用、创建插件和生产发布安装由独立工具完成，见[创建并启动应用](../../manual/start/create-and-start.md)、[创建插件与目录结构](../plugins/start/create-and-structure.md)与[部署指南](../../manual/operations/deployment/index.md)。
+本页说明 NocoBase 3 应用的 `nocobase` 命令行（`@nocobase/app-cli`）及默认模板中的 `package.json` 脚本。创建应用、创建插件和生产发布安装由独立工具完成，见[创建并启动应用](../../manual/start/create-and-start.md)、[创建插件与目录结构](../plugins/start/create-and-structure.md)与[部署指南](../../manual/operations/deployment/overview.md)。
 
 ## 调用入口
 

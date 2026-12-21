@@ -1,5 +1,5 @@
 ---
-title: Agent
+title: Agent 概览
 metaDescription: 了解 NocoBase 3 应用内置的 Agent 底座组成：Chat Agent 与 Coding Agent 的区别、最快启用路径、系统设置 › AI 六个管理页、对话工作区、个人偏好以及应用 CLI 与 MCP 对外接入。
 ---
 

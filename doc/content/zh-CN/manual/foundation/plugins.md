@@ -94,5 +94,5 @@ metaDescription: 在 NocoBase 3「系统设置 › 插件」中查看应用已�
 - 了解插件如何自动挂入应用界面的四个扩展区域：[页面与菜单](pages-and-menus.md)
 - 了解本地 Agent 如何优先复用内置与扩展插件：[让 Agent 复用底座能力](../agent/built-in-capabilities.md)
 - 配置各插件后台页面的访问与操作权限：[角色与权限](roles-and-permissions.md)
-- 变更插件后的线上打包与升级流程：[部署](../operations/deployment/index.md)与[升级](../operations/upgrade.md)
+- 变更插件后的线上打包与升级流程：[部署](../operations/deployment/overview.md)与[升级](../operations/upgrade.md)
 - 面向源码开发者的插件组合入口、更新与编写指南：[管理插件](../../core/developing-apps/manage-plugins.md)与[编写第一个插件](../../core/extension-development/write-your-first-plugin.md)

@@ -30,7 +30,7 @@ The first commit is pushed to the default branch. The initialization task comple
 
 Initialization downloads the template and dependencies, so timing depends on the network, runtime, and model. If work stays queued, check that a runtime is online and the Lead Agent is available.
 
-## Start adding tasks
+## Verify initialization
 
 Confirm that:
 
@@ -38,12 +38,10 @@ Confirm that:
 - The repository's default branch contains the application code.
 - The overview no longer asks you to complete initialization.
 
-The application is ready. Prepare checks and previews, then invite members.
-
 ![Project overview with task progress and project settings](https://static-docs.nocobase.com/studio-en-supplier-overview-20261111-normal-2x.webp)
 
 ## Next steps
 
 New repositories use Agent self-checks by default. Review [checks and previews](ci.md), then [invite your team](invite.md).
 
-Manage repositories and members in [Project settings](../project/settings.md). Choose a workflow and resident skills under [Workflow](../use/multi-role-workflow.md). Adjust models in [Agent configuration](../configure/agents.md) and execution resources in [Runtimes](../configure/runtimes.md).
+To add repositories or manage members, see [Manage projects](../project/settings.md). To choose a default workflow and resident skills, see [Workflow](../use/multi-role-workflow.md).

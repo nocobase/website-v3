@@ -70,6 +70,22 @@ Generate a key with `openssl rand -hex 32`. Back up the entire `secrets.keys` li
 
 `maxFileSizeMb` applies to task, comment, and Agent conversation attachments on their destination disk. Restart Studio and reload the page after changes. Increase the reverse proxy limit with room for the multipart form; a configured `api.bodyLimit` must also accommodate the request. See [File and artifact storage](storage.md) for driver examples.
 
+## HTML file previews
+
+By default, Studio shows a static page and its source. To run scripts in a preview, use a dedicated hostname different from Studio’s. Proxy all paths on that host to the same Studio service and preserve the original `Host` header.
+
+```yaml
+studio:
+  htmlPreview:
+    origin: https://preview.example.net
+    ticketTtlSeconds: 300
+    allowExternalResources: false
+```
+
+Set `origin` to the scheme, hostname, and optional port. Preview tickets last 300 seconds by default. External resources are blocked by default. Download HTML files over 10 MB to view them.
+
+If the page uses a CDN, set `allowExternalResources` to `true` to load scripts, stylesheets, images, fonts, and media over HTTPS. API requests and form submissions remain blocked.
+
 ## API request limits
 
 | Field | Meaning |
@@ -158,6 +174,8 @@ Compose uses `.env` for variable substitution in its own configuration; it does 
 | `MAILERS_SYSTEM_FROM` / `MAILERS_SYSTEM_REPLY_TO` / `MAILERS_SYSTEM_ENABLED` | `mailers.system.from` / `replyTo` / `enabled` |
 | `WEB_PUSH_PRIVATE_KEY` | `push.privateKey` |
 | `API_BODY_LIMIT` / `API_TIMEOUT` | `api.bodyLimit` / `api.timeout` |
+| `STUDIO_HTML_PREVIEW_ORIGIN` | `studio.htmlPreview.origin` |
+| `STUDIO_HTML_PREVIEW_ALLOW_EXTERNAL` | `studio.htmlPreview.allowExternalResources` |
 | `STUDIO_MANAGER_IDLE_MINUTES` / `STUDIO_MANAGER_IDLE_SWEEP_MINUTES` | `studio.agents.managerIdleMinutes` / `managerIdleSweepMinutes` |
 | `RELEASES_HOST_ENABLED` | `releases.host.enabled` |
 | `APP_CONFIG_FILE` | Configuration path read at startup; `/app/config.yml` in the Studio image |

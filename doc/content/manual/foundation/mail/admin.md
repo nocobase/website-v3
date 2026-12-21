@@ -53,7 +53,7 @@ Key operational details for runtime configuration and instant push:
 
 - **Public HTTPS and push secret**: Turning on **Receive new mail instantly** requires a publicly reachable HTTPS webhook URL and a push secret (32 to 128 letters, digits, underscores, or hyphens). When enabled for the first time, the generated Google Cloud push endpoint URL is shown only once—copy and store it immediately.
 - **Environment variables and locks**: If deployment sets a `MAIL_*` environment variable (such as `MAIL_AUTOMATIC_SYNC_INTERVAL_MS` or `MAIL_PUSH_WEBHOOK_SECRET`) or lists a setting under `config.locked`, that row appears read-only with its configuration source; update deployment config and restart to change it (see [Application configuration](../../operations/configuration.md)).
-- **Multi-instance deployment**: In a multi-node [cluster deployment](../../operations/cluster/index.md), point `MAIL_JOBS` to a shared Redis jobs backend so sync polling and push renewals coordinate cleanly across nodes.
+- **Multi-instance deployment**: In a multi-node [cluster deployment](../../operations/cluster/overview.md), point `MAIL_JOBS` to a shared Redis jobs backend so sync polling and push renewals coordinate cleanly across nodes.
 
 ## Global accounts and log troubleshooting
 
@@ -71,6 +71,6 @@ Use the **Accounts** tab to filter every member's mailbox by connection status (
 - Connect personal accounts and manage signatures, templates, labels, and activity: [Mail settings](accounts.md)
 - Daily personal inbox workflows: [Mail workspace](workspace.md)
 - Cross-member search and review: [Team mailboxes](team.md)
-- Review Mail permissions and security boundaries: [Mailboxes overview](index.md)
-- Environment variables, config locks, and shared Redis queues: [Application configuration](../../operations/configuration.md), [Cluster deployment](../../operations/cluster/index.md)
+- Review Mail permissions and security boundaries: [Mailboxes overview](overview.md)
+- Environment variables, config locks, and shared Redis queues: [Application configuration](../../operations/configuration.md), [Cluster deployment](../../operations/cluster/overview.md)
 - Developer guide for custom providers and Mail APIs: [Develop › Mail](../../../core/using-plugins/notifications/mail.md)

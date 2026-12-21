@@ -338,4 +338,4 @@ pnpm list @nocobase/app-client @nocobase/app-server @nocobase/app-cli @nocobase/
 
 アップグレード前にはデータベース、実行時設定、シークレットをバックアップし、ロックファイルを保持してください。[ビルドとアップグレード](../engineering/build-and-upgrade.md) に従ってテンプレートと依存関係を更新し、分離環境でマイグレーション、クエリー、トランザクション、権限を検証します。コードを戻してもスキーマ変更は元に戻らないため、データ復旧計画も準備してください。
 
-異なる OS や CPU アーキテクチャへデプロイする場合は、ローカルのネイティブ依存をコピーせず対象プラットフォーム向けに再ビルドしてください（例：`pnpm build --target linux-x64`）。データベースドライバーは本番 `dependencies` に追加し、追加後にデプロイ用パッケージを再ビルドします。ビルドオプションは [CLI リファレンス](../../reference/cli.md)、デプロイ手順は [デプロイ](../../../manual/operations/deployment/index.md) を参照してください。
+異なる OS や CPU アーキテクチャへデプロイする場合は、ローカルのネイティブ依存をコピーせず対象プラットフォーム向けに再ビルドしてください（例：`pnpm build --target linux-x64`）。データベースドライバーは本番 `dependencies` に追加し、追加後にデプロイ用パッケージを再ビルドします。ビルドオプションは [CLI リファレンス](../../reference/cli.md)、デプロイ手順は [デプロイ](../../../manual/operations/deployment/overview.md) を参照してください。

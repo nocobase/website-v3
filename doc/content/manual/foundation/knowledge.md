@@ -5,7 +5,7 @@ metaDescription: "Learn how NocoBase 3's Knowledge base plugin organizes spaces,
 
 NocoBase 3 ships with a standalone **Knowledge base** plugin (`@nocobase/app-plugin-knowledge`) for maintaining team documentation, operating procedures, and reference files inside your application. It supports multi-space organization, version history, change proposal reviews, built-in full-text search with optional semantic indexing, and per-node access control.
 
-Knowledge **does not depend on AI, Agents, or Projects**. Teams can enable and use it on its own as a structured documentation workspace. When [Agents](agents/index.md) is also enabled, [Online Agents](../agent/online-agent.md) automatically search Knowledge under the active user's permissions and can submit change proposals for human review.
+Knowledge **does not depend on AI, Agents, or Projects**. Teams can enable and use it on its own as a structured documentation workspace. When [Agents](agents/overview.md) is also enabled, [Online Agents](../agent/online-agent.md) automatically search Knowledge under the active user's permissions and can submit change proposals for human review.
 
 - **Install policy**: Preinstalled in both the default Community template and the Enterprise template, disabled by default until enabled.
 - **Default entry**: Appears in the main sidebar as **Knowledge** (`/knowledge`), and can also be embedded inside custom business pages such as a project's Knowledge tab.
@@ -74,7 +74,7 @@ When your library grows and you want meaning-based recall alongside keyword matc
 
 ## Working with Online Agents
 
-When both Knowledge and [Agents](agents/index.md) are enabled, Online Agents integrate with Knowledge automatically without custom prompt wiring:
+When both Knowledge and [Agents](agents/overview.md) are enabled, Online Agents integrate with Knowledge automatically without custom prompt wiring:
 
 - **On-demand retrieval by default**: Online Agents receive built-in Knowledge retrieval instructions and automatically search and read relevant sections when a user asks about internal policies, runbooks, or project background.
 - **Always-search mode**: Dedicated support or policy-assistant flows can configure session context so the agent checks Knowledge before answering every new request.
@@ -115,7 +115,7 @@ If it spots an outdated step, allow it only to submit a change proposal with a r
 
 ## Related docs
 
-- Configure Model services, Chat Agents, and Coding Agents: [Application foundation › Agents](agents/index.md)
+- Configure Model services, Chat Agents, and Coding Agents: [Application foundation › Agents](agents/overview.md)
 - Connect chat, embedding, and reranking providers: [Model services](agents/models.md)
 - Connect business modules and permissions to Online Agents: [Online Agents](../agent/online-agent.md)
 - Manage page access, Knowledge actions, and indexing grants: [Roles & permissions](roles-and-permissions.md)

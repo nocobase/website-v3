@@ -16,7 +16,7 @@ metaDescription: 快速了解默认 NocoBase 3 应用的四个区域：主菜单
 
 ## 主菜单与首页
 
-左侧主菜单默认包含 **首页**（`/`）与 **邮箱**（`/mail`，点击后切换为邮箱工作区侧边栏，详见[邮箱](../foundation/mail/index.md)）；启用 **多应用**、**多门户**、**审批** 等内置或企业版插件后（如下图企业版界面所示），对应工作区入口也会自动出现在主菜单中。首页展示与本地 Coding Agent 协作的示例提示词，以及当前账号可访问的内置能力快捷卡片；后续通过本地 Agent 搭建的业务页面同样会挂进主菜单，并按角色权限控制可见范围。
+左侧主菜单默认包含 **首页**（`/`）与 **邮箱**（`/mail`，点击后切换为邮箱工作区侧边栏，详见[邮箱](../foundation/mail/overview.md)）；启用 **多应用**、**多门户**、**审批** 等内置或企业版插件后（如下图企业版界面所示），对应工作区入口也会自动出现在主菜单中。首页展示与本地 Coding Agent 协作的示例提示词，以及当前账号可访问的内置能力快捷卡片；后续通过本地 Agent 搭建的业务页面同样会挂进主菜单，并按角色权限控制可见范围。
 
 侧栏底部默认提供 **系统设置** 入口（可在[外观](../foundation/appearance.md)中移至顶栏或隐藏）与应用版本徽标。
 
@@ -45,10 +45,10 @@ metaDescription: 快速了解默认 NocoBase 3 应用的四个区域：主菜单
 | 角色与权限 | 配置各角色的页面访问、业务操作与行级数据权限 | [角色与权限](../foundation/roles-and-permissions.md) |
 | 身份认证 | 配置登录注册方式、密码策略、两步验证与企业单点登录 | [身份认证](../foundation/authentication.md) |
 | API 密钥 | 签发、查看与吊销系统及个人访问密钥 | [API 密钥](../foundation/api-keys.md) |
-| AI（折叠子菜单） | 集中管理 **Agent**、**模型服务**、**运行环境**、**技能**、**MCP** 与 **用量** | [Agent](../foundation/agents/index.md) |
+| AI（折叠子菜单） | 集中管理 **Agent**、**模型服务**、**运行环境**、**技能**、**MCP** 与 **用量** | [Agent](../foundation/agents/overview.md) |
 | 通知 | 配置站内信及邮件、群机器人等外部通知渠道与发送记录 | [通知](../foundation/notifications.md) |
-| 邮箱 | 配置邮箱服务接入、同步规则与管理员策略 | [邮箱](../foundation/mail/index.md) |
-| 审批（按需启用） | 管理审批流程定义、表单版本与业务审批规则 | [审批](../foundation/approvals/index.md) |
+| 邮箱 | 配置邮箱服务接入、同步规则与管理员策略 | [邮箱](../foundation/mail/overview.md) |
+| 审批（按需启用） | 管理审批流程定义、表单版本与业务审批规则 | [审批](../foundation/approvals/overview.md) |
 | 定时任务 | 查看、启停与监控周期性任务及其执行记录 | [定时任务](../foundation/schedules.md) |
 | 文件存储 | 管理附件与上传文件的存储磁盘及策略 | [文件存储](../foundation/file-storage.md) |
 | 数据库 | 只读浏览应用数据库的数据表、字段、索引与约束 | [数据库](../foundation/database.md) |
@@ -57,7 +57,7 @@ metaDescription: 快速了解默认 NocoBase 3 应用的四个区域：主菜单
 | 应用托管（企业版，折叠子菜单） | 集中管理 **构建产物**、**应用实例**、**外部应用**、**运行节点** 与 **部署记录** | [多应用](../platform/multi-app.md) |
 | 插件 | 查看已启用插件并管理可按需扩展的内置能力 | [插件](../foundation/plugins.md) |
 | 审计日志（企业版，按需启用） | 查询、筛选、导出应用操作与数据变更审计记录并配置保留期限 | [审计日志](../foundation/audit-logs.md) |
-| 集群就绪检查（企业版） | 诊断多实例部署前的共享服务、存储、配置同步与 ID 生成缺口 | [集群部署](../operations/cluster/index.md) |
+| 集群就绪检查（企业版） | 诊断多实例部署前的共享服务、存储、配置同步与 ID 生成缺口 | [集群部署](../operations/cluster/overview.md) |
 
 除上述在线管理模块外，全局配置文件来源与多节点配置状态可通过 `pnpm nocobase config` 查看，详见[应用配置](../operations/configuration.md)。
 

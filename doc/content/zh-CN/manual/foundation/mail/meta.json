@@ -3,7 +3,8 @@
   "pages": [
     {
       "type": "page",
-      "path": "index"
+      "path": "overview",
+      "title": "概览"
     },
     {
       "type": "page",

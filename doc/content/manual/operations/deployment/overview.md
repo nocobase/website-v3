@@ -1,5 +1,5 @@
 ---
-title: Production deployment
+title: Production deployment overview
 metaDescription: "Deploy NocoBase 3 applications independently on your own servers: compare Docker and PM2 (app-installer), prepare production config and storage, understand first-time vs. release updates, and apply verification and rollback principles."
 ---
 
@@ -14,7 +14,7 @@ NocoBase 3 offers two official single-server deployment methods—**Docker** and
 | **Docker** | Build a production image and run it with Docker Compose mounting config and persistent storage | Teams already using containers, image registries, and strict environment isolation | [Deploy with Docker](docker.md) |
 | **PM2 (`app-installer`)** | Package a deployment archive (or install a published npm app) on Linux; `app-installer` manages releases, backups, and PM2 | Teams running Node.js processes directly on Linux servers without containers | [Deploy with PM2 (app-installer)](pm2.md) |
 
-Whichever option you pick, put a domain, HTTPS, and reverse proxy in front of any public deployment (see [Configure reverse proxy and HTTPS](reverse-proxy.md)). For horizontal scaling across multiple servers or Kubernetes, continue to [Cluster deployment](../cluster/index.md).
+Whichever option you pick, put a domain, HTTPS, and reverse proxy in front of any public deployment (see [Configure reverse proxy and HTTPS](reverse-proxy.md)). For horizontal scaling across multiple servers or Kubernetes, continue to [Cluster deployment](../cluster/overview.md).
 
 ## Before you deploy
 
@@ -52,4 +52,4 @@ When upgrading the NocoBase framework or official plugin dependencies, finish th
 - Linux Node.js process deployment: [Deploy with PM2 (app-installer)](pm2.md)
 - Domain, HTTPS, and WebSocket proxy setup: [Configure reverse proxy and HTTPS](reverse-proxy.md)
 - Configuration layers, runtime store, and master keys: [Application configuration](../configuration.md)
-- Framework upgrades and scaling out: [Upgrade and maintenance](../upgrade.md) and [Cluster deployment](../cluster/index.md)
+- Framework upgrades and scaling out: [Upgrade and maintenance](../upgrade.md) and [Cluster deployment](../cluster/overview.md)

@@ -13,6 +13,8 @@ description: リポジトリごとに PR プレビューのビルド方法を選
 
 選択したら **Save** を押します。
 
+プレビュー先の OS や CPU、Node.js バージョンが報告されると、Studio は対応するビルドコマンドを生成します。実行マシンと環境が異なっても `--target` と `--node-version` を残します。
+
 ![Previews でビルド方法を選ぶ](https://static-docs.nocobase.com/studio-guide-en-preview-20261127-ad12d3e0f876.webp)
 
 ## CI からプレビューを公開する
@@ -36,4 +38,4 @@ description: リポジトリごとに PR プレビューのビルド方法を選
    ```
 
 2. `PR` には PR 番号、`SHA` には PR の最新コミット、`CI_RUN_URL` にはビルドログの URL を設定します。生成されたコマンドはビルド状態を報告し、プレビューが必要かどうかを Studio に問い合わせます。
-3. 条件分岐の内側にあるビルド用のコメントをプロジェクトのコマンドに置き換えます。たとえば NocoBase アプリで `pnpm build --tar` を実行すると、`storage/exports/dist.tar.gz` が生成されます。デプロイコマンドの `--file` には実際の成果物を指定します。条件分岐を残すと、Studio がプレビューを省略した場合にビルドとデプロイも省略されます。
+3. 条件分岐の中にビルドコマンドを入れます。たとえば Node.js 24 を使う ARM64 版 Alpine Linux なら `pnpm build --target linux-arm64-musl --node-version 24 --tar` を実行し、`--file` に `storage/exports/dist.tar.gz` を指定します。プレビューが不要な場合に両方の処理を省略できるよう、条件分岐を残します。

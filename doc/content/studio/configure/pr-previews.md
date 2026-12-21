@@ -13,6 +13,8 @@ Open **Project settings › Code repositories** and edit **Previews** on the rep
 
 Select **Save** to apply the choice.
 
+When the preview host reports its platform and Node.js version, Studio generates a matching build command. Keep its `--target` and `--node-version` even if the runner uses another platform.
+
 ![Choose a build mode in the Previews drawer](https://static-docs.nocobase.com/studio-guide-en-preview-20261127-ad12d3e0f876.webp)
 
 ## Publish previews from CI
@@ -36,4 +38,4 @@ Select **CI build**. If external CI already reports checks with this repository�
    ```
 
 2. Set `PR` to the PR number, `SHA` to its head commit, and `CI_RUN_URL` to the build log URL. The generated commands report the build status and ask Studio whether the PR needs a preview.
-3. Replace the build placeholder inside the conditional with your project’s build command. For example, `pnpm build --tar` produces `storage/exports/dist.tar.gz` for a NocoBase app. Point the deployment command’s `--file` at the resulting archive. Keeping the conditional lets the pipeline skip both the build and the deployment when Studio skips the preview.
+3. Put your build command inside the conditional. For an ARM64 Alpine Linux host running Node.js 24, run `pnpm build --target linux-arm64-musl --node-version 24 --tar`. Point `--file` at `storage/exports/dist.tar.gz`. Keep the conditional so the pipeline skips both steps when Studio skips the preview.

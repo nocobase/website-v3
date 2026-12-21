@@ -56,7 +56,7 @@ config:
 | [認証](../foundation/authentication.md)（`/settings/authentication`） | メール／パスワード登録・ログイン切替、パスワード再設定、OAuth / SSO / LDAP 認証器 | 主要項目は即時、基盤項目は再起動後 |
 | [API キー](../foundation/api-keys.md)（`/settings/api-keys`） | 個人キーの最大／既定有効期限、「自分と同じ権限」許可、未使用時の自動無効化日数 | 即時反映 |
 | [通知](../foundation/notifications.md)（`/settings/notifications`） | アプリ内通知、メールチャネル・送信サービス、Webhook、SMS、ブラウザプッシュ | 即時反映 |
-| [メール](../foundation/mail/index.md)（`/settings/mail`） | メールプロバイダー（OAuth / IMAP / SMTP）、自動同期間隔・バッチ設定 | 即時反映 |
+| [メール](../foundation/mail/overview.md)（`/settings/mail`） | メールプロバイダー（OAuth / IMAP / SMTP）、自動同期間隔・バッチ設定 | 即時反映 |
 | [スケジュール](../foundation/schedules.md)（`/settings/schedules`） | 実行履歴の保持日数、スケジュールごとの最大保持件数 | 即時反映（バックエンド変更は再起動後） |
 | [AI › MCP](../foundation/agents/cli-and-mcp.md)（`/settings/mcp`） | アプリの MCP サーバー公開スイッチ、リクエスト制限、公開ツールの範囲 | 即時反映 |
 | [監査ログ](../foundation/audit-logs.md)（`/settings/system/audit-logs`、Enterprise） | 監査ログの保持日数 | 即時反映 |
@@ -148,6 +148,6 @@ pnpm nocobase config store clear
 
 - 外観と既定言語をオンライン変更する：[外観](../foundation/appearance.md)
 - ローカルディスクとオブジェクトストレージを設定する：[ファイルストレージ](../foundation/file-storage.md)
-- 本番デプロイと複数インスタンス構成：[本番デプロイ](deployment/index.md)・[クラスターデプロイ](cluster/index.md)
+- 本番デプロイと複数インスタンス構成：[本番デプロイ](deployment/overview.md)・[クラスターデプロイ](cluster/overview.md)
 - 全設定項目・環境変数・CLI 詳細リファレンス：[設定項目リファレンス](../../core/reference/configuration.md)・[CLI リファレンス](../../core/reference/cli.md)
 - コードでの設定セクション追加や外部ストア拡張：[アプリ設定の開発](../../core/developing-apps/configuration-and-settings.md)

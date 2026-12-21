@@ -140,6 +140,8 @@ Adjust automatic cleanup with `nocobase-runner config set <key> <value>`:
 | `artifact-ttl` | `24h` | How long a working directory stays idle before regenerable files are removed; accepts `30m`, `2d`, or `off` |
 | `artifact-patterns` | `node_modules,.next,.turbo` | Comma-separated directory names to remove; `default` restores the defaults |
 
+If you [set a disk threshold in Studio](../configure/runtimes.md#set-resource-thresholds), it takes precedence over the runner’s local `min-free-disk` setting. Select **Restore defaults** to use the local setting again.
+
 Artifact cleanup keeps the code checkout and removes only matching directories. These disk and cleanup settings do not require a restart.
 
 ## Unregister and uninstall

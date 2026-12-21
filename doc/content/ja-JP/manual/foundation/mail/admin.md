@@ -53,7 +53,7 @@ metaDescription: "NocoBase 3 のシステム設定 › メールボックス（/
 
 - **公開 HTTPS とプッシュシークレット**：**新着メールを即時受信** を有効化するには、外部から到達可能な HTTPS Webhook URL とプッシュシークレット（32〜128 文字の英数字、アンダースコア、ハイフン）が必要です。初回有効化時に生成される Google Cloud 用の完全なプッシュ URL は一度だけ表示されるため、その場でコピーして保管してください。
 - **環境変数と設定ロック**：デプロイ側で `MAIL_*` 環境変数（`MAIL_AUTOMATIC_SYNC_INTERVAL_MS` や `MAIL_PUSH_WEBHOOK_SECRET` など）を指定している場合や、`config.locked` でロックされている場合、該当項目は読み取り専用となり設定元が表示されます（詳細は[アプリ設定](../../operations/configuration.md)を参照）。
-- **マルチインスタンス構成**：複数ノードの[クラスター構成](../../operations/cluster/index.md)では、`MAIL_JOBS` に共有 Redis ジョブバックエンドを指定し、定期同期とプッシュ購読更新がノード間で競合しないようにします。
+- **マルチインスタンス構成**：複数ノードの[クラスター構成](../../operations/cluster/overview.md)では、`MAIL_JOBS` に共有 Redis ジョブバックエンドを指定し、定期同期とプッシュ購読更新がノード間で競合しないようにします。
 
 ## 全アカウントの監視とログ調査
 
@@ -71,6 +71,6 @@ metaDescription: "NocoBase 3 のシステム設定 › メールボックス（/
 - メンバーによるアカウント接続と署名、テンプレート、ラベル、アクティビティ管理：[メール設定](accounts.md)
 - 個人ワークスペースでの送受信と整理：[メールワークスペース](workspace.md)
 - 全メンバーの同期済みメールを横断検索：[チームメールボックス](team.md)
-- メールボックスの権限分離とセキュリティ境界：[メールボックス概要](index.md)
-- 環境変数、設定ロック、共有 Redis キュー：[アプリ設定](../../operations/configuration.md)、[クラスター構成](../../operations/cluster/index.md)
+- メールボックスの権限分離とセキュリティ境界：[メールボックス概要](overview.md)
+- 環境変数、設定ロック、共有 Redis キュー：[アプリ設定](../../operations/configuration.md)、[クラスター構成](../../operations/cluster/overview.md)
 - 開発者向けのカスタムプロバイダーと API リファレンス：[開発 › メール](../../../core/using-plugins/notifications/mail.md)

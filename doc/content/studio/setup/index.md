@@ -3,7 +3,9 @@ title: Installation overview
 description: Try Studio on your computer with one command, or deploy it for a team, prepare projects and Agents, configure checks, and invite members.
 ---
 
-To try Studio on your own computer, use the one-command install. To deploy Studio for a team, we recommend having a local Coding Agent, such as Claude Code or Codex, install and configure it. If you already have an invitation, go to [Get started](../join/index.md).
+For a local trial, [install with one command](install.md#install-with-one-command) to create your first project. For a team, we recommend asking a local Coding Agent such as Claude Code or Codex to set up the shared environment.
+
+If you already have an invitation, [join your project](../join/index.md).
 
 Use the [hardware requirements](hardware.md) to size machines for your deployment and expected concurrency.
 
@@ -13,12 +15,14 @@ Use the [hardware requirements](hardware.md) to size machines for your deploymen
 curl -fsSL https://get.nocobase.com/studio | sh
 ```
 
-It installs Studio Community Edition with a local Git server, a runtime and a first project on this computer. See [Install with one command](install.md#install-with-one-command) for prerequisites and options. For the full walk-through from installing to delivering your first request, see [Install and use Studio](../../getting-started/collaborate-with-studio.md).
+The installer sets up Community Edition, a local Git service, a runtime, and your first project. You can go straight to [your first request](../../getting-started/collaborate-with-studio.md) and skip the team setup below.
 
-## Set up with an Agent
+<span id="set-up-with-an-agent"></span>
+
+## Set up a team environment with an Agent
 
 ```prompt
-Follow https://docs.nocobase.com/studio/setup/ to install NocoBase Studio and configure my first project.
+Follow the team setup steps at https://docs.nocobase.com/studio/setup/ to install NocoBase Studio and configure my first project.
 ```
 
 The Agent checks the target environment, asks for missing information, and follows the steps below to configure and verify the setup. Follow its prompts when sign-in or authorization requires your participation.
@@ -50,7 +54,7 @@ We recommend a separate container or virtual machine for the runtime, isolated f
 
 | Step | Result |
 | --- | --- |
-| 1. [Deploy Studio](install.md) | Administrators can sign in |
+| 1. [Deploy Studio](install.md) | Administrators can sign in. Professional and Enterprise instances have an [active license](license.md). |
 | 2. [Connect a Git platform](git.md) | Studio can create repositories and submit code |
 | 3. [Connect a runtime](shared-runtimes.md) | Coding tools are online and ready to work |
 | 4. [Configure Agents](agents.md) | The Lead Agent can assign work |
@@ -69,6 +73,6 @@ After [accepting an invitation and signing in](../join/sign-in.md), members [wal
 | Model responsibilities, execution machines, and shared skills | Agent management: [Agents](../configure/agents.md), [Runtimes](../configure/runtimes.md), and [Skills](../project/skills.md) |
 | Check sources and CI pipelines | [Configure repository checks](../configure/checks.md) |
 | Repository preview builds | [Configure PR previews](../configure/pr-previews.md) |
-| Project information and members | Project management: [Project settings](../project/settings.md) |
+| Project information and members | Project management: [Manage projects](../project/settings.md) |
 | Git connections and other code platforms | Administration: [Code platforms](../configure/git.md) |
 | Databases, access URLs, and deployment parameters | Reference: [Configuration](../reference/config.md) |

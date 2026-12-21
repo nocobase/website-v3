@@ -1,9 +1,11 @@
 {
   "title": "Cluster deployment",
+  "minimumEdition": "enterprise",
   "pages": [
     {
       "type": "page",
-      "path": "index"
+      "path": "overview",
+      "title": "Overview"
     },
     {
       "type": "page",

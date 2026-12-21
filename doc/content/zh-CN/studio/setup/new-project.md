@@ -3,7 +3,7 @@ title: 创建首个项目
 description: 为项目连接代码仓库，使用 NocoBase 应用模板初始化，准备接收业务需求。
 ---
 
-先完成[Git 平台连接](git.md)和[Agent 配置](agents.md)。至少有一台在线运行环境，已安装 Node.js 24 和 pnpm 11。
+先[连接 Git 平台](git.md)，再[配置 Agent](agents.md)。至少有一台在线运行环境，已安装 Node.js 24 和 pnpm 11。
 
 团队成员都可以创建项目，创建者默认成为项目负责人。先确认 GitHub App 安装范围为「All repositories」，见[连接 GitHub](git.md#连接-github)。
 
@@ -30,7 +30,7 @@ Studio 自动创建「初始化项目」任务。调度 Agent 分派工作，执
 
 初始化需要下载模板和依赖，耗时取决于网络、运行环境和模型。任务停在队列中时，先检查运行环境是否在线、调度 Agent 是否可用。
 
-## 开始添加任务
+## 确认初始化结果
 
 确认以下结果：
 
@@ -38,12 +38,10 @@ Studio 自动创建「初始化项目」任务。调度 Agent 分派工作，执
 - 仓库默认分支包含应用代码。
 - 项目概览不再提示「完成项目初始化」。
 
-应用初始化已完成。接下来准备检查与预览，再邀请成员使用。
-
 ![项目概览中的任务进度与设置入口](https://static-docs.nocobase.com/studio-zh-supplier-overview-20261111-normal-2x.webp)
 
 ## 下一步
 
 新仓库默认使用 Agent 自检。确认[检查与预览](ci.md)后，[邀请成员](invite.md)加入项目。
 
-在[项目设置](../project/settings.md)管理仓库和成员，在[工作流程](../use/multi-role-workflow.md)选择项目流程和常驻技能。模型分工和执行资源分别在[Agent 配置](../configure/agents.md)和[运行环境](../configure/runtimes.md)中调整。
+要添加仓库或管理成员，见[管理项目](../project/settings.md)。要选择默认开发流程和常驻技能，见[工作流程](../use/multi-role-workflow.md)。

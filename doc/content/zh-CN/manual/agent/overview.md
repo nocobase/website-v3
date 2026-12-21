@@ -1,5 +1,5 @@
 ---
-title: 概述
+title: 概览
 metaDescription: 了解 NocoBase 3 中本地 Agent、在线 Agent 与应用业务 CLI 三层协作方式、统一权限边界及选型建议。
 ---
 

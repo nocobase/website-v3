@@ -39,6 +39,8 @@ description: "実行中のステップ、引き継ぎ、履歴を確認し、コ
 
 ![各実行のエージェント、状態、時間、記録を確認する](https://static-docs.nocobase.com/studio-en-runs-20261111-normal-2x.webp)
 
+コメントで要件が変わると、Lead Agent が合意内容を **Current spec** にまとめます。**Runs** で最新版と納品内容を照合できます。タスクのモデル別トークン使用量と推定費用もここで確認できます。
+
 | 操作 | 用途 |
 | --- | --- |
 | View transcript | 実行過程と結果を読む |
@@ -52,4 +54,4 @@ description: "実行中のステップ、引き継ぎ、履歴を確認し、コ
 
 ## プロジェクト全体の進捗
 
-プロジェクト内のタスクと阻害要因は[プロジェクトの進捗](../project/progress.md)、実行容量と使用量は[作業量とモデル使用量](../project/usage.md)で確認できます。
+プロジェクト全体の状況は[プロジェクトの進捗](../project/settings.md#project-overview)、チームのモデル別費用は[使用量](../project/usage.md)で確認できます。

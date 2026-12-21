@@ -21,7 +21,7 @@ NocoBase は、ユーザー、認証、権限、ファイル、通知、エー�
 | メールボックス | [メールボックス](notifications/mail.md) | 個人の業務用メールボックスを接続し、メールの同期と送受信、チームメールボックスの閲覧を行う |
 | エージェント | [エージェント](agents-and-knowledge/agents.md) | モデル API を設定するか、マシン上のエージェントを接続して、会話とタスクの実行に使う |
 | ナレッジベース | [ナレッジベース](agents-and-knowledge/knowledge.md) | ドキュメントのスペース、バージョン、検索、変更のレビューを管理する |
-| 承認 | [承認の概要](../../manual/foundation/approvals/index.md) | バージョン付きの承認フローを設計し、承認センターで承認申請を開始・処理する |
+| 承認 | [承認の概要](../../manual/foundation/approvals/overview.md) | バージョン付きの承認フローを設計し、承認センターで承認申請を開始・処理する |
 | ライフサイクル連携 | [ライフサイクル連携](collaboration/lifecycle-coordination.md) | 独立した子プロセスを待つ親ライフサイクルの結果集約、キャンセル、復旧を連携する |
 | 定期タスク | [定期タスク](automation/scheduler.md) | スケジュールを宣言し、実行記録を確認し、タスクを有効・無効にする |
 | テンプレート印刷 | [テンプレート印刷](automation/template-print.md) | スキルを使って DOCX と PDF のテンプレート印刷を実装する |

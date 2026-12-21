@@ -54,4 +54,4 @@ In [Roles and permissions](../roles-and-permissions.md), **Team mailboxes** page
 - Personal multi-account inbox, composing, notes, and to-dos: [Mail workspace](workspace.md)
 - Connect, deactivate, or remove personal mailbox accounts: [Mail settings](accounts.md)
 - Configure providers and troubleshoot global sync and send logs: [Providers and administration](admin.md)
-- Review overall Mail permissions and Agent integration: [Mailboxes overview](index.md)
+- Review overall Mail permissions and Agent integration: [Mailboxes overview](overview.md)

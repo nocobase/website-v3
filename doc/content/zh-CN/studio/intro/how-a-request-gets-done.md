@@ -62,7 +62,7 @@ Codex 在运行环境中开发，基于 Core 的数据和权限能力扩展供�
 
 ![交付报告汇总业务改动和验证结果，负责人可合并或退回修改](https://static-docs.nocobase.com/studio-zh-req-accept-20261111-normal-2x.webp)
 
-这个项目已接入 CI 并配置 PR 预览。周航打开预览，给一家 C 级供应商创建 1 万元订单，确认订单进入采购经理审批。预览用于需要亲自操作的验证，配置方式见 [连接 CI](../setup/ci.md)。
+周航从任务打开 [PR 预览](../release/previews.md)，给一家 C 级供应商创建 1 万元订单，确认订单进入采购经理审批。这个项目由 CI 运行检查，预览方式在[仓库设置](../configure/pr-previews.md)中指定。
 
 ![任务中的 PR 预览提供构建状态、访问入口和登录信息](https://static-docs.nocobase.com/studio-zh-req-preview-20261111-normal-2x.webp)
 

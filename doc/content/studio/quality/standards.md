@@ -34,8 +34,7 @@ Studio includes a set of metrics and pass criteria for each dimension. During a 
 | Leaked secrets | = 0 | gitleaks | Scan current code and Git history |
 | Critical code security issues | = 0 | Agent | Review code against the security checklist |
 | High code security issues | = 0 | Agent | Review code against the security checklist |
-| High alerts from passive scanning | = 0 | OWASP ZAP | Check every endpoint's headers, cookies, and information disclosure |
-| High alerts from active scanning | = 0 | OWASP ZAP | Test every endpoint with injection, XSS, and other attacks |
+| High alerts from passive scanning | = 0 | OWASP ZAP | Inspect recorded API responses for header and cookie issues and information disclosure |
 
 Security tests run in an isolated environment the test prepares itself; they never scan the systems your team is using. The permissions dimension covers unauthorized access.
 
@@ -54,13 +53,13 @@ Security tests run in an isolated environment the test prepares itself; they nev
 | Metric | Standard | Tool | Method |
 | --- | --- | --- | --- |
 | Duplication rate | ≤ 3% | jscpd | Find duplicated code blocks |
-| New functions with complexity > 50 | = 0 | eslint-plugin-sonarjs | Calculate each function's cognitive complexity |
+| New functions with cognitive complexity > 15 | = 0 | eslint-plugin-sonarjs | Measure each function. A score above 50 is severe. |
 | New unused files | = 0 | knip | Find files nothing references |
 | New unused dependencies | = 0 | knip | Find dependencies nothing uses |
 | New circular dependencies | = 0 | dependency-cruiser | Analyze imports between modules |
 | High-level issues from Agent review | = 0 | Agent | Review design, project conventions, and test value by module |
 
-Code quality judges only **new** code. Issues in existing code are counted separately and do not affect the conclusion. Lint and type checks run in CI, not in this dimension.
+Studio evaluates new findings against the baseline. Existing findings remain in the report and the cleanup issue. On a first run without a baseline, all findings count as new. Run lint and type checks in CI.
 
 ## User experience
 

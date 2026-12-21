@@ -1,5 +1,5 @@
 ---
-title: Agent
+title: Agent 概要
 metaDescription: NocoBase 3 標準の Agent 基盤の全体像：Chat Agent と Coding Agent の違い、System settings › AI の 6 画面、対話パネルと /chat、個人設定、アプリ CLI と MCP 連携を解説します。
 ---
 

@@ -113,5 +113,5 @@ The agent uses the built-in scheduler Skill to register the task. Afterward, ope
 - Grant read and manage permissions for Schedules: [Roles & permissions](roles-and-permissions.md)
 - Track pause, manual run, and retry actions: [Audit logs](audit-logs.md)
 - Send inbox or email alerts when a task fails: [Notifications](notifications.md)
-- Multi-instance clusters and shared Redis setup: [Cluster deployment](../operations/cluster/index.md) and [Configuration](../operations/configuration.md)
+- Multi-instance clusters and shared Redis setup: [Cluster deployment](../operations/cluster/overview.md) and [Configuration](../operations/configuration.md)
 - Developer guide for registering and configuring scheduled jobs: [Development › Scheduler](../../core/using-plugins/automation/scheduler.md)

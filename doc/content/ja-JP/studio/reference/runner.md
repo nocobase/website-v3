@@ -140,6 +140,8 @@ nocobase-runner gc --ended --apply
 | `artifact-ttl` | `24h` | 再生成できるファイルを削除するまでの未使用期間。`30m`、`2d`、`off` などを指定 |
 | `artifact-patterns` | `node_modules,.next,.turbo` | 削除対象のディレクトリ名をカンマ区切りで指定。`default` で既定に戻す |
 
+Studio でこのランタイムの[ディスクのしきい値](../configure/runtimes.md#リソースのしきい値を設定する)を設定すると、ローカルの `min-free-disk` より優先されます。**Restore defaults** を選ぶとローカルの設定に戻ります。
+
 生成ファイルのクリーンアップではコードのチェックアウトを残し、一致するディレクトリだけを削除します。これらのディスクとクリーンアップの設定に再起動は不要です。
 
 ## 登録解除とアンインストール

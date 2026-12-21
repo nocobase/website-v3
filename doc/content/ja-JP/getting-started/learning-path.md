@@ -31,8 +31,8 @@ metaDescription: "ドキュメントの全体像を確認し、アプリ開発�
 
 ## Studio を利用・管理する
 
-- **メンバーの日常業務**：[要件の提出](../studio/use/raise-a-request.md)と[セッション](../studio/use/sessions.md)から始め、必要に応じて[進捗を追う](../studio/use/follow-progress.md)、[質問に回答する](../studio/use/answer.md)、[タスクを検収する](../studio/use/accept.md)を参照します。
-- **プロジェクト責任者**：[プロジェクト設定](../studio/project/settings.md)、[ナレッジベース](../studio/project/knowledge-base.md)、[プロジェクトメモリー](../studio/project/project-memory.md)、[プロジェクトの進捗](../studio/project/progress.md)を確認し、続けて[チェックとレビュー](../studio/project/checks-and-review.md)や[リリース管理](../studio/release/overview.md)へ進みます。
+- **メンバーの日常業務**：[要件の提出](../studio/use/raise-a-request.md)と[セッション](../studio/join/runner-agent.md)から始め、必要に応じて[進捗を追う](../studio/use/follow-progress.md)、[質問に回答する](../studio/use/answer.md)、[タスクを検収する](../studio/use/accept.md)を参照します。
+- **プロジェクト責任者**：[プロジェクト設定](../studio/project/settings.md)、[ナレッジベース](../studio/project/knowledge-base.md)、[プロジェクトメモリー](../studio/project/project-memory.md)、[プロジェクトの進捗](../studio/project/settings.md#project-overview)を確認し、続けて[チェックとレビュー](../studio/project/checks-and-review.md)や[リリース管理](../studio/release/overview.md)へ進みます。
 - **管理者**：[インストールの概要](../studio/setup/index.md)を終えたあと、必要に応じて[エージェント](../studio/configure/agents.md)、[ランタイム](../studio/configure/runtimes.md)、[スキル](../studio/project/skills.md)、[使用量](../studio/project/usage.md)、[メンバーとロール](../studio/admin/members-and-roles.md)、[アップグレードとバックアップ](../studio/admin/upgrade-and-backup.md)を管理します。
 
 ステータス、権限、エージェントの実行ルール、コマンド、設定項目は Studio のリファレンスにまとまっています。

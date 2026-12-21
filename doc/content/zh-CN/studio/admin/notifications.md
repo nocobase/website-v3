@@ -8,16 +8,19 @@ Studio 的提醒有三种：
 | 提醒 | 需要配置 | 用在 |
 | --- | --- | --- |
 | 站内提醒 | 不需要 | 收件箱、「我的任务」上的数量、提示音、桌面通知 |
-| 邮件 | `mailers` 发件服务 | 邀请成员、找回密码 |
+| 邮件 | `app.publicOrigin` 和 `mailers` | 邀请成员、找回密码 |
 | 推送通知 | 配置 HTTPS 和推送密钥 | Studio 页面没打开时，手机或电脑也能收到提醒 |
 
 成员怎样打开提示音、桌面通知，怎样在手机上订阅推送，见 [收件箱与提醒](../use/inbox.md)。
 
 ## 邀请邮件
 
-邀请和密码重置共用 `mailers` 中的默认发件服务。在 `config.yml` 的对应节点中合并以下 SMTP 配置：
+发送邀请邮件需要在 `config.yml` 中配置 Studio 的访问地址和发件服务。`app.publicOrigin` 填成员访问 Studio 时使用的协议、域名和端口，不含 `/main`。只配置发件服务时，仍可复制邀请链接，但 Studio 不会发送邀请邮件。
 
 ```yaml
+app:
+  publicOrigin: https://studio.example.com
+
 mailers:
   default: system
   system:
@@ -44,7 +47,7 @@ mailers:
     from: "Studio <notifications@example.com>"
 ```
 
-邀请默认使用 `mailers.default`。如需使用其他已配置的服务，将其名称填入 `users.invitations.mailer`。未配置邮件时，管理员仍可复制邀请链接，见[邀请成员](../setup/invite.md)。
+邀请邮件默认使用 `mailers.default`。如需单独指定发件服务，将服务名填入 `users.invitations.mailer`。
 
 ## 密码重置邮件
 
@@ -89,6 +92,8 @@ docker compose up -d --force-recreate studio
 - 一把长期不变的推送私钥：32 字节的 P-256 私钥，用 base64url 或 64 位十六进制表示，写在 `config.yml` 的 `push.privateKey`。`push.contact` 填一个联系邮箱，例如 `mailto:admin@example.com`。
 
 没有私钥时，成员无法订阅推送。
+
+手机打开 Studio 时也能收到提醒。添加到主屏幕后，支持角标的设备会在应用图标上显示待处理数量。成员可在[收件箱与提醒](../use/inbox.md)查看订阅步骤。
 
 > [!WARNING] 推送私钥要长期保存
 > 换了推送私钥，所有已订阅的设备都要重新订阅。把它和 `secrets.keys` 一起保存在安全的地方、一起备份，不要提交到代码仓库。

@@ -8,7 +8,7 @@ NocoBase 3 通过两个互补的预装可选插件提供 AI 与团队知识管�
 - **`@nocobase/app-plugin-agents`**：提供基于模型 API 的对话 Agent、接入机器 Runner 的编程 Agent、业务 Skills 库、业务工具注册、可选 MCP Server（`/api/mcp`）及用量管理。
 - **`@nocobase/app-plugin-knowledge`**：提供按空间隔离的文件夹、带版本控制的 Markdown 文档、文件附件、变更提案与差异审阅、全文搜索及可选语义索引。基础文档与文本搜索不依赖 Agents 或语义模型。
 
-关于管理员在 **系统设置 › AI** 与 **知识库** 中的可视化配置，请参阅[Agents](../../../manual/foundation/agents/index.md)与[知识库](../../../manual/foundation/knowledge.md)。
+关于管理员在 **系统设置 › AI** 与 **知识库** 中的可视化配置，请参阅[Agents](../../../manual/foundation/agents/overview.md)与[知识库](../../../manual/foundation/knowledge.md)。
 
 ## 集成 Agents（`@nocobase/app-plugin-agents`）
 

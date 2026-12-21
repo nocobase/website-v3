@@ -24,6 +24,8 @@ Open a project's **Knowledge** tab. Project work can reference both project know
 
 Text can be extracted from PDF, Word, Excel, PowerPoint, CSV, text, Markdown, and JSON files for search and reading. Images are not processed with OCR. Original files remain available to download. Folders support up to four levels.
 
+For HTML files in knowledge, issues, and conversations, switch between the rendered page and the source. Only members who can read the file can open a shared link. To run page scripts, ask an administrator to [configure HTML previews](../reference/config.md#html-file-previews).
+
 Open a Markdown file and expand **Preview** to read it full screen. When you follow an Agent citation, **Extracted text** highlights the cited lines.
 
 Each save creates a version. Archive outdated material to exclude it from search; restore it when needed.

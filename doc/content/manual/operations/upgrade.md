@@ -11,7 +11,7 @@ People often say "upgrade the app" for three different tasks—pick the right wo
 
 | What you want to do | Where it happens | How to do it |
 | --- | --- | --- |
-| **Ship your own new business release** | Source repo → production server | Rebuild and update production using your existing method (see [Production deployment](deployment/index.md)) |
+| **Ship your own new business release** | Source repo → production server | Rebuild and update production using your existing method (see [Production deployment](deployment/overview.md)) |
 | **Update a single plugin** | Source repo | Run `pnpm nocobase plugin update <name>` (see [Plugins](../foundation/plugins.md)), test, then deploy |
 | **Upgrade NocoBase itself, or switch editions** | Source repo (new branch) → test → deploy | **This guide**: merge upstream template changes via three-way diff while keeping your business code |
 
@@ -174,7 +174,7 @@ pnpm check
 
 ## Related documentation
 
-- Packaging and deploying new releases to production: [Production deployment](deployment/index.md)
+- Packaging and deploying new releases to production: [Production deployment](deployment/overview.md)
 - Enabling, repairing, or updating individual plugins: [Plugins](../foundation/plugins.md)
 - Checking `config.yml` before and after upgrades: [Application configuration](configuration.md)
 - Deep dive on production builds and template upgrades: [Build and template upgrade](../../develop/app/engineering/build-and-upgrade.md)

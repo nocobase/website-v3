@@ -216,7 +216,7 @@ pm2 stop nocobase-my-app
 
 ## 相关文档
 
-- 返回部署总览与方式对比：[生产部署](index.md)
+- 返回部署总览与方式对比：[生产部署](overview.md)
 - 配置域名、HTTPS 与 WebSocket 转发：[配置反向代理与 HTTPS](reverse-proxy.md)
 - 了解 `config.yml`、运行时配置库与主密钥管理：[应用配置](../configuration.md)
-- 升级框架依赖与多实例部署：[升级维护](../upgrade.md)与[集群部署](../cluster/index.md)
+- 升级框架依赖与多实例部署：[升级维护](../upgrade.md)与[集群部署](../cluster/overview.md)

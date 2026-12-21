@@ -5,7 +5,7 @@ metaDescription: "@nocobase/app-plugin-agents のオンライン Agent と業務
 
 `@nocobase/app-plugin-agents` は、アプリ内にオンライン Agent（ヘッダーの `✦` サイドパネルと `/chat/:conversationId`）を組み込み、プロセス内で動く **Chat Agent** とランナー上で動く **Coding Agent** の双方を扱います。プラグインは会話永続化、モデル選択、実行制御、ストリーミング配信を担い、アプリ側は業務ツール、コンテキスト解決、業務 Skills、認可境界を所有します。
 
-業務メンバー向けの操作手順と利用例は [オンライン Agent](../../../manual/agent/online-agent.md) を参照してください。**システム設定 › AI** での管理設定やプラグイン登録は [Agent](../../../manual/foundation/agents/index.md) および [Agent とナレッジベース](../capabilities/agents-and-knowledge.md) を参照してください。
+業務メンバー向けの操作手順と利用例は [オンライン Agent](../../../manual/agent/online-agent.md) を参照してください。**システム設定 › AI** での管理設定やプラグイン登録は [Agent](../../../manual/foundation/agents/overview.md) および [Agent とナレッジベース](../capabilities/agents-and-knowledge.md) を参照してください。
 
 ## Chat Agent を用意して利用ロールを制限する
 

@@ -3,7 +3,7 @@ title: 应用 CLI
 metaDescription: 了解 NocoBase 3 应用 CLI（如 nocobase-app）与 pnpm nocobase 的区别，掌握从账号菜单一键接入外部 Agent、动态命令发现、内置 Skill 安装及权限安全边界。
 ---
 
-应用 CLI 是随每个 NocoBase 3 应用一起分发的专属命令行工具（默认命令名为 `nocobase-app`，创建应用时可按应用名自动定制）。它让团队成员和外部编码 Agent（Claude Code、Codex、T3 Code、Antigravity CLI 等）在终端里直接通过 HTTP API 操作运行中的应用，同时完整复用应用内置的账号、角色与行级数据权限；三层 Agent 的整体分工见[概述](overview.md)。
+应用 CLI 是随每个 NocoBase 3 应用一起分发的专属命令行工具（默认命令名为 `nocobase-app`，创建应用时可按应用名自动定制）。它让团队成员和外部编码 Agent（Claude Code、Codex、T3 Code、Antigravity CLI 等）在终端里直接通过 HTTP API 操作运行中的应用，同时完整复用应用内置的账号、角色与行级数据权限；三层 Agent 的整体分工见[概览](overview.md)。
 
 ## 应用 CLI 与 `pnpm nocobase` 的区别
 

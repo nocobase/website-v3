@@ -54,4 +54,4 @@ metaDescription: "在 NocoBase 3 团队邮箱（/mail/team）中跨成员检索�
 - 个人工作区收发邮件、写信、备注与待办：[收发邮件](workspace.md)
 - 成员连接、停用或移除个人邮箱账号：[邮箱设置](accounts.md)
 - 配置服务商与排查全站同步、发送日志：[服务商与后台管理](admin.md)
-- 了解邮箱整体权限划分与 Agent 业务集成：[邮箱概览](index.md)
+- 了解邮箱整体权限划分与 Agent 业务集成：[邮箱概览](overview.md)

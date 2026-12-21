@@ -36,6 +36,8 @@ Studio freezes the scope and each dimension's Skill version when it creates the 
 3. Each dimension prepares its own test environment and data, runs its tools, and submits results and evidence against the standards.
 4. When every dimension has submitted, Studio generates the delivery report.
 
+For applications that support test datasets, the Agent sets `APP_TEST_DATA` before starting the isolated app. For example, `quality` prepares identities and business records, while `perf` generates the volume of data needed for performance tests.
+
 The functional dimension runs the tests in scope. Daily, release, and custom tests for selected tasks run only test files added or modified by the relevant PRs. If no test files changed, the report records manual verification. Project tests and custom tests covering the whole codebase run the full suite.
 
 Testing does not change product code. Unclear rules are registered as questions; checks missing an environment or data are recorded as unverified with a reason.

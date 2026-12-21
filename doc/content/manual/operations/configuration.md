@@ -56,7 +56,7 @@ With the store enabled, each feature manages its own writable settings inside it
 | [Authentication](../foundation/authentication.md) (`/settings/authentication`) | Email/password sign-up and sign-in toggles, password reset, OAuth / SSO / LDAP authenticators | Common options live; lower-level options on restart |
 | [API keys](../foundation/api-keys.md) (`/settings/api-keys`) | Personal key max/default expiry, "same permissions as me" toggle, idle auto-disable days | Live |
 | [Notifications](../foundation/notifications.md) (`/settings/notifications`) | In-app inbox, email channels & mailers, webhooks, SMS, and web-push channels | Live |
-| [Mailboxes](../foundation/mail/index.md) (`/settings/mail`) | Mail providers (OAuth / IMAP / SMTP), sync interval, and batch settings | Live |
+| [Mailboxes](../foundation/mail/overview.md) (`/settings/mail`) | Mail providers (OAuth / IMAP / SMTP), sync interval, and batch settings | Live |
 | [Schedules](../foundation/schedules.md) (`/settings/schedules`) | Run history retention days and max occurrences per schedule | Live (backend change requires restart) |
 | [AI › MCP](../foundation/agents/cli-and-mcp.md) (`/settings/mcp`) | Exposing the app as an MCP server, request limits, and allowed tools | Live |
 | [Audit logs](../foundation/audit-logs.md) (`/settings/system/audit-logs`, Enterprise) | Audit log retention days | Live |
@@ -148,6 +148,6 @@ If restoring a database into another environment logs `CONFIG_STORE_UNSEALABLE`,
 
 - Edit branding and default language online: [Appearance](../foundation/appearance.md)
 - Configure local disks and object storage: [File storage](../foundation/file-storage.md)
-- Production rollout and multi-instance setup: [Production deployment](deployment/index.md) and [Cluster deployment](cluster/index.md)
+- Production rollout and multi-instance setup: [Production deployment](deployment/overview.md) and [Cluster deployment](cluster/overview.md)
 - Complete configuration fields, environment variables, and CLI reference: [Configuration reference](../../core/reference/configuration.md) and [CLI reference](../../core/reference/cli.md)
 - Define custom config sections or external Store backends in code: [Application configuration development](../../core/developing-apps/configuration-and-settings.md)

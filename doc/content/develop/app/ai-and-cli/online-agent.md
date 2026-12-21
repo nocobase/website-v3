@@ -5,7 +5,7 @@ metaDescription: Integrate your NocoBase 3 business domain with @nocobase/app-pl
 
 `@nocobase/app-plugin-agents` embeds an Online Agent inside your application (the header `✦` side panel and `/chat/:conversationId`) supporting both in-process **Chat Agents** and runner-backed **Coding Agents**. The plugin owns conversation storage, model routing, execution control, and streaming transport; your application owns its business tools, page context resolvers, Skills, and permission boundaries.
 
-For end-user collaboration patterns, see [Online Agent](../../../manual/agent/online-agent.md). For administrator setup in **System settings › AI** and plugin registration, see [Agents](../../../manual/foundation/agents/index.md) and [Agents and knowledge base](../capabilities/agents-and-knowledge.md).
+For end-user collaboration patterns, see [Online Agent](../../../manual/agent/online-agent.md). For administrator setup in **System settings › AI** and plugin registration, see [Agents](../../../manual/foundation/agents/overview.md) and [Agents and knowledge base](../capabilities/agents-and-knowledge.md).
 
 ## Provision Chat Agents and restrict access
 

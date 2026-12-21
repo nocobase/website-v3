@@ -8,16 +8,19 @@ Studio の通知には 3 種類あります。
 | 通知 | 必要な設定 | 用途 |
 | --- | --- | --- |
 | アプリ内の通知 | なし | 受信トレイ、My issues の件数、通知音、デスクトップ通知 |
-| メール | `mailers` の送信サービス | 招待、パスワード再設定 |
+| メール | `app.publicOrigin` と `mailers` | 招待、パスワード再設定 |
 | プッシュ通知 | HTTPS とプッシュ用キー | Studio を開いていない端末への通知 |
 
 メンバーによる通知音、デスクトップ通知、携帯端末のプッシュ購読は[受信トレイと通知](../use/inbox.md)を参照してください。
 
 ## 招待メール
 
-招待とパスワード再設定は、`mailers` の既定の送信サービスを共有します。以下の SMTP 設定を `config.yml` の対応する項目に統合します。
+招待メールを送るには、`config.yml` で `app.publicOrigin` と送信サービスの両方を設定します。メンバーが使う URL のスキーム、ホスト名、ポートを指定し、`/main` は含めません。送信サービスだけを設定した場合は、招待リンクをコピーできますが、メールは送信されません。
 
 ```yaml
+app:
+  publicOrigin: https://studio.example.com
+
 mailers:
   default: system
   system:
@@ -44,7 +47,7 @@ mailers:
     from: "Studio <notifications@example.com>"
 ```
 
-招待は `mailers.default` を使います。別の設定済みサービスを使う場合は、その名前を `users.invitations.mailer` に指定します。メール未設定でも、管理者は招待リンクをコピーして共有できます。[メンバーを招待する](../setup/invite.md)を参照してください。
+招待メールは既定で `mailers.default` を使います。別の送信サービスを使う場合は、その名前を `users.invitations.mailer` に指定します。
 
 ## パスワード再設定メール
 
@@ -89,6 +92,8 @@ docker compose up -d --force-recreate studio
 - 長期保存する 32 バイトの P-256 秘密鍵。base64url または 64 桁の 16 進数で `config.yml` の `push.privateKey` に設定します。`push.contact` には `mailto:admin@example.com` などの連絡先を指定します。
 
 秘密鍵がない場合、メンバーはプッシュ通知を購読できません。
+
+スマートフォンで Studio を開いている間も通知を受け取れます。バッジ対応端末ではホーム画面のアイコンに要対応件数が表示されます。購読手順は[受信トレイと通知](../use/inbox.md)を参照してください。
 
 > [!WARNING] プッシュ用キーを保管する
 > 秘密鍵を変更すると、すべての端末で再購読が必要です。`secrets.keys` と一緒に安全に保管・バックアップし、リポジトリにはコミットしないでください。

@@ -4,7 +4,7 @@ metaDescription: Adapt NocoBase 3 applications for stateless multi-instance clus
 minimumEdition: enterprise
 ---
 
-Running multiple instances of the same NocoBase 3 application behind a load balancer requires making every replica stateless and replacing process-local backends with shared services before scaling out. This guide focuses on application code, plugin registration, configuration contracts, and cross-instance verification. For PM2 cluster, Docker Compose, Kubernetes, and reverse proxy operations, see [Cluster deployment](../../../manual/operations/cluster/index.md) and [Deployment](../../../manual/operations/deployment/index.md).
+Running multiple instances of the same NocoBase 3 application behind a load balancer requires making every replica stateless and replacing process-local backends with shared services before scaling out. This guide focuses on application code, plugin registration, configuration contracts, and cross-instance verification. For PM2 cluster, Docker Compose, Kubernetes, and reverse proxy operations, see [Cluster deployment](../../../manual/operations/cluster/overview.md) and [Deployment](../../../manual/operations/deployment/overview.md).
 
 ## Stateless runtime constraints
 
@@ -341,4 +341,4 @@ Passing `config check`, `/api/healthz`, or `/api/distributed/status` on one inst
 | **Snowflake** | Confirm A and B acquire distinct worker IDs in `mode: auto` and concurrent record creation produces no ID collisions |
 | **File storage** | Upload a file on A, download it on B with authorization checks intact, and verify background workers can read attachments |
 
-Once cross-instance verification passes, follow [Cluster deployment](../../../manual/operations/cluster/index.md) and [Deployment](../../../manual/operations/deployment/index.md) to roll out PM2 cluster, Docker Compose, Kubernetes, and reverse proxy routing.
+Once cross-instance verification passes, follow [Cluster deployment](../../../manual/operations/cluster/overview.md) and [Deployment](../../../manual/operations/deployment/overview.md) to roll out PM2 cluster, Docker Compose, Kubernetes, and reverse proxy routing.

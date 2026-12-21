@@ -95,7 +95,7 @@ proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
 
 ## 相关文档
 
-- 返回部署总览：[生产部署](index.md)
+- 返回部署总览：[生产部署](overview.md)
 - 具体部署步骤：[使用 Docker 部署](docker.md)与[使用 PM2 部署（app-installer）](pm2.md)
 - 调整 `app.publicOrigin` 与配置校验：[应用配置](../configuration.md)
 - 调整单文件上传上限：[文件存储](../../foundation/file-storage.md)

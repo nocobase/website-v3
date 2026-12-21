@@ -136,7 +136,7 @@ Use `app.paths` instead of assuming a working directory. Uploaded files and SQLi
 
 Create, check, and release resources in asynchronous lifecycle hooks. Cleanup must tolerate partial initialization and close only owned resources. Host startup policy, health checks, and process supervision should account for internal readiness as well.
 
-For server services and deployment options, see [Service container, tokens, and DI](service-container.md) and [Deployment](../../manual/operations/deployment/index.md).
+For server services and deployment options, see [Service container, tokens, and DI](service-container.md) and [Deployment](../../manual/operations/deployment/overview.md).
 
 ## Command-line runtime
 

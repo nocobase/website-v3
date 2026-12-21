@@ -70,6 +70,22 @@ PostgreSQL 的完整示例见[部署 Studio](../setup/install.md)。连接已有
 
 `maxFileSizeMb` 用于任务、评论和 Agent 会话附件，按实际写入的磁盘生效。修改后重启 Studio 并刷新页面。反向代理上限也需调大，并为 multipart 表单留出余量；配置了 `api.bodyLimit` 时，请求还需满足该限制。驱动示例见[文件与产物存储](storage.md)。
 
+## HTML 文件预览
+
+默认只能查看静态页面和源码。要让预览执行文件中的脚本，为 HTML 预览配置独立域名。将这个域名下的所有路径代理到同一个 Studio 服务，保留原始 `Host` 请求头。预览域名必须与 Studio 的访问域名不同。
+
+```yaml
+studio:
+  htmlPreview:
+    origin: https://preview.example.net
+    ticketTtlSeconds: 300
+    allowExternalResources: false
+```
+
+在 `origin` 中只填写协议、域名和可选端口。预览凭证默认有效 300 秒，页面默认不能加载外部资源。超过 10 MB 的 HTML 文件需下载后查看。
+
+如果页面依赖 CDN，可将 `allowExternalResources` 设为 `true`。页面可通过 HTTPS 加载脚本、样式、图片、字体和音视频。接口请求和表单提交仍会被阻止。
+
 ## API 请求限制
 
 | 字段 | 说明 |
@@ -158,6 +174,8 @@ Compose 的 `.env` 用于替换 Compose 文件中的变量，不会自动传入 
 | `MAILERS_SYSTEM_FROM` / `MAILERS_SYSTEM_REPLY_TO` / `MAILERS_SYSTEM_ENABLED` | `mailers.system.from` / `replyTo` / `enabled` |
 | `WEB_PUSH_PRIVATE_KEY` | `push.privateKey` |
 | `API_BODY_LIMIT` / `API_TIMEOUT` | `api.bodyLimit` / `api.timeout` |
+| `STUDIO_HTML_PREVIEW_ORIGIN` | `studio.htmlPreview.origin` |
+| `STUDIO_HTML_PREVIEW_ALLOW_EXTERNAL` | `studio.htmlPreview.allowExternalResources` |
 | `STUDIO_MANAGER_IDLE_MINUTES` / `STUDIO_MANAGER_IDLE_SWEEP_MINUTES` | `studio.agents.managerIdleMinutes` / `managerIdleSweepMinutes` |
 | `RELEASES_HOST_ENABLED` | `releases.host.enabled` |
 | `APP_CONFIG_FILE` | 启动时读取的配置文件路径；Studio 镜像默认 `/app/config.yml` |

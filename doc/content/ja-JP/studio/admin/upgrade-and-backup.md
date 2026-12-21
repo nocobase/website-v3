@@ -18,7 +18,9 @@ description: "Studio のバックアップと復元、サーバー・runner・CL
 
 ```bash
 mkdir -p backup
-docker compose exec -T postgres pg_dump -U studio -Fc studio   > "backup/studio-$(date +%F).dump"
+BACKUP_FILE="backup/studio-$(date +%F-%H%M%S).dump"
+docker compose exec -T postgres pg_dump -U studio -Fc studio > "$BACKUP_FILE"
+printf '%s\n' "$BACKUP_FILE"
 ```
 
 ユーザー名とデータベース名は実際の設定に合わせてください。バックアップ中は書き込みを停止するか、データベースとファイルの整合性を保てるスナップショットを使います。業務アプリのデータベースは別にバックアップします。
@@ -30,15 +32,18 @@ docker compose exec -T postgres pg_dump -U studio -Fc studio   > "backup/studio-
 3. そのバックアップに対応するバージョンのイメージを起動します。
 4. サインイン、プロジェクトのタスク、ファイルのダウンロード、Git 接続を確認します。
 
-用意した空のデータベースに復元します。例：
+復元前にバックアップ日時と復元先を確認します。次の例のパスはバックアップ時に表示されたパスに、ユーザー名とデータベース名は実際の値に置き換えます。復元先には空のデータベースを用意します。
 
 ```bash
-docker compose exec -T postgres pg_restore -U studio -d studio   < backup/studio-backup.dump
+BACKUP_FILE="backup/studio-2026-12-18-093000.dump"
+docker compose exec -T postgres pg_restore -U studio -d studio < "$BACKUP_FILE"
 ```
 
 既存データがある場合は、バックアップのレコードを追加するのではなく、チームの置き換え手順に従ってください。復元時には `config.yml` の元の `secrets.keys` を保持してください。
 
 ## Studio をアップグレードする
+
+商用版では、[Settings › License](../setup/license.md) の **Check for updates** で更新先のバージョンが対象か確認します。
 
 1. Studio をバックアップし、利用中のエディションに合う新しいタグを選びます。CE は[デプロイ手順](../setup/install.md)にある公開レジストリ、プロフェッショナル版とエンタープライズ版は提供されたレジストリを使用します。
 2. Compose ファイルの `services.studio.image` を更新します。

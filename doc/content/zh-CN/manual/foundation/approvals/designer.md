@@ -30,7 +30,7 @@ description: 在审批设计器里调整基本信息、审批单字段、节点�
 
 明细用子表字段：可以逐行填写新数据，也可以从业务表选择已有记录并保存所选列的快照。人员和附件字段可以设成单个或多个。“表单字段”页签里的发起表单预览和发起节点的“界面”是同一个组件，可以直接试填。
 
-![“表单字段”页签：左侧是字段列表，右侧是发起表单预览](/assets/manual/foundation/approvals/designer-form-fields.webp)
+![“表单字段”页签的字段列表，旁边的“发起表单”视图可以预览表单](/assets/manual/foundation/approvals/designer-form-fields.webp)
 
 ## 节点
 
@@ -66,7 +66,7 @@ description: 在审批设计器里调整基本信息、审批单字段、节点�
 
 审批节点“设置”页签的“可以做什么”里逐项开关这一步的人能用的操作：允许驳回、允许退回（可多选退回到申请人、上一个处理节点或走过的任一节点）、允许转交、允许委托和加签（加签人处理后直接往下，或回到我）。应用安装了带[自定义审批操作](../../../core/using-plugins/approvals/actions.md)的插件时，这些操作也会作为开关出现在这里，例如报销示例的“Request info”（请求补充说明）。
 
-![财务审批节点的“可以做什么”：打开了一个自定义操作和加签](/assets/manual/foundation/approvals/designer-actions.webp)
+![财务审批节点的“可以做什么”：打开了自定义操作 Request info（请求补充说明）和加签](/assets/manual/foundation/approvals/designer-actions.webp)
 
 ## 字段权限
 

@@ -140,9 +140,9 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "caption": {
-      "en": "The \"Form fields\" tab: the field list on the left and the start form preview on the right",
-      "zh-CN": "“表单字段”页签：左侧是字段列表，右侧是发起表单预览",
-      "ja-JP": "「Form fields」タブ。左側にフィールド一覧、右側に申請フォームのプレビュー"
+      "en": "The \"Form fields\" tab: the field list, with a Start form view next to it for the preview",
+      "zh-CN": "“表单字段”页签的字段列表，旁边的“发起表单”视图可以预览表单",
+      "ja-JP": "「Form fields」タブのフィールド一覧。隣の「Start form」ビューで申請フォームをプレビューできる"
     },
     "edition": "professional"
   },
@@ -176,9 +176,9 @@
     "interfaceLanguage": "en-US",
     "edition": "professional",
     "caption": {
-      "en": "\"What they can do\" on the finance review node, with a custom action and Adding signers switched on",
-      "zh-CN": "财务审批节点的“可以做什么”：打开了一个自定义操作和加签",
-      "ja-JP": "財務承認ノードの「What they can do」。カスタム操作と Adding signers をオンにした状態"
+      "en": "\"What they can do\" on the finance review node, with the custom action Request info and Adding signers switched on",
+      "zh-CN": "财务审批节点的“可以做什么”：打开了自定义操作 Request info（请求补充说明）和加签",
+      "ja-JP": "財務承認ノードの「What they can do」。カスタム操作 Request info と Adding signers をオンにした状態"
     }
   },
   {
@@ -236,9 +236,9 @@
     "interfaceLanguage": "en-US",
     "edition": "professional",
     "caption": {
-      "en": "The Pro task card: the More menu holds Transfer and Add signer, next to a custom action button added by a plugin",
-      "zh-CN": "专业版的任务卡片：更多菜单里有转交和加签，旁边是插件添加的一个自定义操作按钮",
-      "ja-JP": "プロフェッショナル版のタスクカード。More メニューに Transfer と Add signer があり、隣にプラグインが追加したカスタム操作のボタンがある"
+      "en": "The Pro task card: the More menu holds Transfer, Add signer and the example's custom action Request info",
+      "zh-CN": "专业版的任务卡片：更多菜单里有转交、加签，以及示例应用添加的自定义操作 Request info（请求补充说明）",
+      "ja-JP": "プロフェッショナル版のタスクカード。More メニューに Transfer、Add signer と、サンプルアプリが追加したカスタム操作 Request info がある"
     }
   },
   {

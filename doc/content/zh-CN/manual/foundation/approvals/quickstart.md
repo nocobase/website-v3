@@ -26,7 +26,7 @@ pnpm nocobase plugin register approvals
 
 要用设计器、在线 Agent 等专业版能力，按下面三步注册。专业版包从 NocoBase 商业包授权源安装，先在执行命令的机器上[配置授权源](../../../core/developing-apps/overview.md#配置商业包的授权源)。
 
-1. 安装设计器代码编辑器用到的包。它们运行在应用自己的客户端里，缺少时客户端构建会失败：
+1. 安装设计器代码编辑器用到的包。它们运行在应用自己的客户端里，应写进应用的依赖。pnpm 默认会自动补装缺少的 peer 依赖；关闭自动补装后，没有写上这些包时客户端构建会失败：
 
    ```bash
    pnpm add @codemirror/commands @codemirror/lang-javascript @codemirror/lang-json @codemirror/language @codemirror/merge @codemirror/search @codemirror/state @codemirror/view @lezer/highlight

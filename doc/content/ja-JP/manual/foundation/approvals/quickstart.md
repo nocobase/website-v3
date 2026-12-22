@@ -26,7 +26,7 @@ pnpm nocobase plugin register approvals
 
 デザイナーやオンラインエージェントなどのプロフェッショナル版の機能を使う場合は、次の 3 ステップで登録します。プロフェッショナル版のパッケージは NocoBase の商用パッケージ用認証済みレジストリーからインストールされるため、コマンドを実行するマシンで先に[認証済みレジストリーを設定](../../../core/developing-apps/overview.md#商用パッケージの認証済みレジストリーを設定する)してください。
 
-1. デザイナーのコードエディターが使うパッケージをインストールします。これらはアプリ自身のクライアントで動作し、ないとクライアントのビルドが失敗します。
+1. デザイナーのコードエディターが使うパッケージをインストールします。これらはアプリ自身のクライアントで動作するため、アプリの依存関係に記載しておきます。pnpm は不足している peer 依存関係をデフォルトで自動インストールしますが、自動インストールを無効にしている場合、記載がないとクライアントのビルドが失敗します。
 
    ```bash
    pnpm add @codemirror/commands @codemirror/lang-javascript @codemirror/lang-json @codemirror/language @codemirror/merge @codemirror/search @codemirror/state @codemirror/view @lezer/highlight

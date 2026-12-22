@@ -30,7 +30,7 @@ A business collection can be chosen only when both of these hold: a developer ha
 
 Use a subtable field for line items: rows can be filled in with new data, or existing records can be picked from a business collection with a snapshot of the chosen columns saved. User and attachment fields can be single or multiple. The start form preview on the "Form fields" tab is the same component as the start node's "Interface", so you can try filling it in directly.
 
-![The "Form fields" tab: the field list on the left and the start form preview on the right](/assets/manual/foundation/approvals/designer-form-fields.webp)
+![The "Form fields" tab: the field list, with a Start form view next to it for the preview](/assets/manual/foundation/approvals/designer-form-fields.webp)
 
 ## Nodes
 
@@ -66,7 +66,7 @@ Changing the review mode and roles needs the "Manage approval flows" permission,
 
 Under "What they can do" on an approve node's "Settings" tab, switch on each action the people at this step can use: Allow rejecting, Allow returning (to the applicant, the previous handling node or any node passed; several can be checked), Allow transferring, Allow delegation and Adding signers (then continue, or then back to me). When the application has a plugin with [custom approval actions](../../../core/using-plugins/approvals/actions.md), those actions appear here as switches too, such as "Request info" in the expense claim example.
 
-!["What they can do" on the finance review node, with a custom action and Adding signers switched on](/assets/manual/foundation/approvals/designer-actions.webp)
+!["What they can do" on the finance review node, with the custom action Request info and Adding signers switched on](/assets/manual/foundation/approvals/designer-actions.webp)
 
 ## Field permissions
 

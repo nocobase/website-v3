@@ -26,7 +26,7 @@ This command writes the registration in three places (server, client and command
 
 For Pro features such as the designer and the online Agent, register in three steps. The Pro package is installed from the NocoBase commercial package registry, so first [configure the registry](../../../core/developing-apps/overview.md#configure-the-commercial-package-registry) on the machine that runs the command.
 
-1. Install the packages used by the designer's code editor. They run in the application's own client, and the client build fails without them:
+1. Install the packages used by the designer's code editor. They run in the application's own client, so keep them in its dependencies. pnpm installs missing peer dependencies by default; with that turned off, the client build fails when they are not listed:
 
    ```bash
    pnpm add @codemirror/commands @codemirror/lang-javascript @codemirror/lang-json @codemirror/language @codemirror/merge @codemirror/search @codemirror/state @codemirror/view @lezer/highlight

@@ -33,10 +33,10 @@ Run `pnpm nocobase skills sync` to sync the approval Skills of the registered pl
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-The online Agent comes from the [Agents](../../agent/online-agent.md) plugin. When the Pro plugin is registered, the application installs both the Community and Pro approval Skills into the Skill library once it is ready; with Community alone, the online Agent has no approval capabilities. There are three entry points:
+The online Agent comes from the [Agents](../../agent/online-agent.md) plugin. When the Pro plugin is registered, the application installs both the Community and Pro approval Skills into the Skill library once it is ready; with Community alone, the online Agent has no approval capabilities. An administrator first adds a model service and enables a chat model under **System settings › AI › Model services**; without one, the application reports that the Agent could not start a conversation. There are three entry points:
 
 - The "Flows" tab of **System settings › Approval management**: **✦ Describe it to the Agent**, for creating a new approval.
-- **✦ Agent** in the designer header: carries the current approval, version, tab and selected node, for changing this approval.
+- **✦ Ask Agent** in the designer header: carries the current approval, version, tab and selected node, for changing this approval.
 - Buttons in the designer such as "Ask the Agent to change" and "Ask the Agent to fix": start a change from a specific place.
 
 The online Agent calls the application's command line interface as you, and saves its changes to the version open in the designer, which loads them automatically. The interface does not distinguish whether a change came from a person or an Agent; the confirmation dialog before enabling lists every change.

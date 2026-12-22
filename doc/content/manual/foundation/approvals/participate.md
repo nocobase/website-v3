@@ -61,7 +61,7 @@ Open the request in "Waiting for me". The bottom of the task card (the bottom ac
 | Add signer (Pro) | In the **More** menu. Ask someone else to handle it with you: "the added signer handles it and the flow moves on", or "the added signer gives an opinion and it comes back to you", as the approval's settings decide. Fill in this step's required fields before adding a signer |
 | Comment | Write it in the comment box below **Activity** on the right and click **Send**. Only leaves a message without changing the flow; everyone who can see the request can see it |
 
-![The Pro task card: the More menu holds Transfer and Add signer, next to a custom action button added by a plugin](/assets/manual/foundation/approvals/task-more-menu.webp)
+![The Pro task card: the More menu holds Transfer, Add signer and the example's custom action Request info](/assets/manual/foundation/approvals/task-more-menu.webp)
 
 ![The Transfer dialog: choose who takes over and add a note](/assets/manual/foundation/approvals/transfer-dialog.webp)
 

@@ -61,7 +61,7 @@ description: 承認センターで承認を申請し、下書きを保存し、�
 | Add signer（プロフェッショナル版） | **More** メニューにある。他のユーザーに一緒に処理してもらう。「追加署名者の処理後にそのまま次へ進む」か「追加署名者が意見を出した後にあなたに戻る」かは承認の設定で決まる。追加署名の前に、このステップの必須フィールドを入力しておく |
 | Comment | 右側の **Activity** の下にあるコメント欄に書いて **Send** をクリックする。コメントを残すだけで、フローは変わらない。この承認申請を閲覧できるユーザー全員に表示される |
 
-![プロフェッショナル版のタスクカード。More メニューに Transfer と Add signer があり、隣にプラグインが追加したカスタム操作のボタンがある](/assets/manual/foundation/approvals/task-more-menu.webp)
+![プロフェッショナル版のタスクカード。More メニューに Transfer、Add signer と、サンプルアプリが追加したカスタム操作 Request info がある](/assets/manual/foundation/approvals/task-more-menu.webp)
 
 ![Transfer ダイアログ。引き継ぐ人を選び、メモを入力する](/assets/manual/foundation/approvals/transfer-dialog.webp)
 

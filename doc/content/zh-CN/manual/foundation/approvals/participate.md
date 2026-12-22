@@ -61,7 +61,7 @@ description: 在审批中心发起审批、保存草稿、跟进和处理审批�
 | 加签（专业版） | 在 **更多** 菜单里。请别人一起处理：“加签人处理后直接往下”，或“加签人提意见后回到你”，由审批的设置决定。加签前先填好这一步必填的字段 |
 | 评论 | 在右侧“动态”下方的评论框里填写并发送。只留言，不改变流程，能看到这张审批单的人都能看到 |
 
-![专业版的任务卡片：更多菜单里有转交和加签，旁边是插件添加的一个自定义操作按钮](/assets/manual/foundation/approvals/task-more-menu.webp)
+![专业版的任务卡片：更多菜单里有转交、加签，以及示例应用添加的自定义操作 Request info（请求补充说明）](/assets/manual/foundation/approvals/task-more-menu.webp)
 
 ![转交弹窗：选择接手的人并填写说明](/assets/manual/foundation/approvals/transfer-dialog.webp)
 

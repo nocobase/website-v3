@@ -30,7 +30,7 @@ description: 承認デザイナーで基本情報、承認申請のフィール�
 
 明細にはサブテーブルフィールドを使います。新しいデータを行ごとに入力することも、業務テーブルから既存のレコードを選び、選んだ列のスナップショットを保存することもできます。ユーザーと添付ファイルのフィールドは単一または複数に設定できます。**Form fields** タブの申請フォームのプレビューは申請ノードの **Interface** と同じコンポーネントで、そのまま試しに入力できます。
 
-![「Form fields」タブ。左側にフィールド一覧、右側に申請フォームのプレビュー](/assets/manual/foundation/approvals/designer-form-fields.webp)
+![「Form fields」タブのフィールド一覧。隣の「Start form」ビューで申請フォームをプレビューできる](/assets/manual/foundation/approvals/designer-form-fields.webp)
 
 ## ノード
 
@@ -66,7 +66,7 @@ description: 承認デザイナーで基本情報、承認申請のフィール�
 
 承認ノードの **Settings** タブにある **What they can do** で、このステップの人が使える操作を一つずつオンにします。Allow rejecting（却下）、Allow returning（差し戻し。申請者、直前の処理ノード、通過した任意のノードから複数選べます）、Allow transferring（転送）、Allow delegation（代理）、Adding signers（承認者の追加。追加した人の処理後に次へ進むか、自分に戻るか）です。[カスタム承認操作](../../../core/using-plugins/approvals/actions.md)を持つプラグインがアプリにあると、その操作もここにスイッチとして表示されます。たとえば経費精算サンプルの **Request info**（補足説明の依頼）です。
 
-![財務承認ノードの「What they can do」。カスタム操作と Adding signers をオンにした状態](/assets/manual/foundation/approvals/designer-actions.webp)
+![財務承認ノードの「What they can do」。カスタム操作 Request info と Adding signers をオンにした状態](/assets/manual/foundation/approvals/designer-actions.webp)
 
 ## フィールド権限
 

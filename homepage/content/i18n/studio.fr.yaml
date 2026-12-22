@@ -4,8 +4,8 @@ notes: |-
   coding agent = agent de code；business logic = logique métier；business systems = systèmes métier；vibe coding = vibe coding；
   self-hosted = auto-hébergé；make the call = trancher；at a glance = en un coup d’œil；people = les humains
   页面用语：issue = tâche；coordinator agent = agent coordinateur；sign-off = validation；My sessions 等产品界面名称照英文
-title: NocoBase Studio — Les agents font avancer le travail. Votre équipe garde la maîtrise.
-description: NocoBase Studio est l’espace de travail de NocoBase. Transformez Claude Code, Codex et OpenCode répartis sur vos appareils en une équipe d’agents active 24h/24 qui développe, teste et relit selon vos processus, pendant que les humains pilotent et décident depuis un ordinateur ou un mobile.
+title: NocoBase Studio · Chaque service peut créer des logiciels métier fiables avec l’IA.
+description: NocoBase Studio est une plateforme centralisée de développement et de livraison d’applications avec l’IA. La DSI définit les environnements, droits et règles de qualité pour automatiser les déploiements.
 strings:
   "000": Les agents font avancer le travail. <span class="m">Votre équipe garde la maîtrise.</span>
   "002": Essayer en ligne
@@ -157,3 +157,468 @@ strings:
   "168": Community gratuit
   "169": Inclut tâches, équipes d’agents, runtimes, deux workflows intégrés (simple &amp; standard) avec skills permanentes, contrôles CI &amp; revue croisée multi-modèles, validation sur aperçu, base de connaissances/mémoire, approbations mobiles et permissions par rôle.
   "170": Ou démarrez directement avec NocoBase Core
+  "173": Voir le processus de livraison
+  "174": Déploiement centralisé
+  "175": Les équipes métier demandent et valident les changements
+  "176": La DSI configure les identités, les modèles, les données et les règles de publication. Depuis son téléphone ou son ordinateur, la responsable commerciale demande un contrôle financier des commandes de plus de 100 000 $.
+  "177": Elle vérifie dans l’environnement de test que la commande de 100 000 $ suit le circuit habituel et que celle de 128 000 $ passe par la finance. Sinon, elle demande une correction.
+  "178": Plusieurs projets avancent en parallèle, jour et nuit
+  "179": Validation, liaison des e-mails clients et rappels d’expédition avancent ensemble. Claude Code, Codex et OpenCode travaillent sur des branches et dans des environnements distincts et signalent les décisions à prendre.
+  "180": Plans qualité et tests de régression
+  "181": Valider avant la mise en production et continuer les contrôles
+  "182": Les petits changements suivent un circuit court. Les droits et validations passent par des tests automatiques et une revue croisée entre modèles de fournisseurs différents. Le métier vérifie le processus et les ingénieurs le code. Le déploiement est automatique après accord, avec retour arrière possible.
+  "183": Ajoutez les seuils et les droits au plan qualité. Vérifiez fonctions, accès, performances, qualité du code et sécurité chaque jour, avant publication ou à la demande. Chaque anomalie génère une tâche de suivi.
+  "184": Analyses
+  "185": Où passent le temps et le budget ?
+  "186": Comparez le temps des agents, les délais de réponse et le taux de reprise. Consultez les jetons et les coûts estimés au tarif des modèles par projet, personne ou environnement.
+  "187": Les connaissances restent dans l’équipe, même si les personnes et les modèles changent
+  "188": Studio est facultatif. Conservez vos dépôts, votre code et vos tests. Vos applications déployées fonctionnent de façon autonome même si vous arrêtez Studio.
+  "189": Projets, tâches, collaboration avec les agents, tests, revues et validation gratuits.
+  "190": Ajoute les processus multirôles, les validations métier et technique, les approbations de déploiement et la maîtrise des coûts.
+  "191": Ajoute les plans qualité, les tests de régression automatiques avant publication et la gestion des versions entre environnements.
+  "192": Chaque équipe formule ses besoins et valide la mise en ligne
+  "193": Le service informatique définit les environnements et les règles de déploiement. Les équipes font leurs demandes sur ordinateur ou mobile, testent et valident le déploiement automatique.
+  "194": Contrôler avant la mise en ligne et tester en continu
+  "195": Après les tests automatiques et la revue par un autre modèle, les équipes métier et technique valident le résultat. Le plan qualité vérifie les scénarios clés et crée une tâche en cas d’échec.
+  "196": Studio répartit les tâches entre Claude Code, Codex et OpenCode sur plusieurs machines selon leurs spécialités. Chaque tâche dispose de sa branche et de son environnement de test.
+  "197": Les compétences regroupent les normes de développement et la base de connaissances les règles métier. Le dépôt conserve les leçons des validations et corrections pour le prochain agent.
+  "198": Les équipes métier demandent et valident les changements
+  "199": Le service informatique définit environnements, droits et règles de publication. Les équipes testent les modifications en prévisualisation et demandent des corrections ou valident. Le déploiement suit automatiquement les règles établies.
+  "200": Retester les processus clés à chaque modification
+  "201": Après les tests automatiques et la revue par un autre modèle, les responsables métier et technique valident. Le module Qualité reteste les scénarios clés chaque jour ou à chaque version et crée une tâche en cas d’échec.
+  "202": Suivi qualité et module de test dédié
+  "203": Le processus standard de Studio couvre l’évaluation de la solution, le développement, la revue par un autre modèle et les contrôles CI. Le responsable technique fusionne le code après validation du demandeur.
+  "204": Le module Qualité vérifie les fonctions, les droits, la sécurité, les performances, le code et l’expérience utilisateur chaque jour, à chaque version ou à la demande.
+  "205": Voir le processus standard
+  "206": Préserver les pratiques et le savoir de l’organisation
+  "207": Les compétences regroupent les normes de développement, la base de connaissances les règles métier et la mémoire du projet les leçons des validations et corrections. Personnes et modèles peuvent prendre le relais.
+  "208": Les équipes métier demandent et valident les changements. Studio les déploie automatiquement.
+  "209": Vérifiez les processus métier clés avant la mise en production
+  "210": Studio peut retester automatiquement les scénarios métier clés avant chaque version. Votre équipe peut consulter les échecs et suivre les corrections.
+  "211": Dans le processus standard, un deuxième modèle d’IA vérifie le code et des tests automatiques précèdent la livraison. L’agent corrige les problèmes et relance les tests pour limiter les vérifications manuelles.
+  "212": Résultats des tests
+  "213": Processus standard
+  "214": Mes tâches
+  "215": Développement
+  "216": Tâches
+  "217": Qualité
+  "218": Projets
+  "219": Publications
+  "220": Environnements hébergés
+  "221": Efficacité de livraison
+  "222": Utilisation
+  "223": Gestion des Agents
+  "224": Environnement
+  "225": Paramètres
+  "226": Sessions de recherche
+  "227": Tous
+  "228": Me concerne
+  "229": En cours
+  "230": Aujourd’hui
+  "231": Validation et expédition
+  "232": En attente de vous
+  "233": Analyse des paiements
+  "234": Alertes de stock
+  "235": Rapprochement mensuel
+  "236": Devis fournisseurs
+  "237": Tickets SAV
+  "238": Droits des commerciaux
+  "239": Import des achats
+  "240": Modèles de devis
+  "241": Scan des expéditions
+  "242": Archivées
+  "243": Commandes
+  "244": En attente de recette
+  "245": Au-delà de 100 000 ¥, la finance doit valider après le responsable. Préviens ensuite l’entrepôt.
+  "246": TTC ou hors taxes ? Faut-il revérifier le montant à la nouvelle soumission ?
+  "247": Entrée
+  "248": Sortie
+  "249": TTC. À 100 000 ¥ exactement, pas de contrôle. Utilise le dernier montant.
+  "250": 1 commande exécutée
+  "251": La règle est en prévisualisation. Essayez ces deux commandes.
+  "252": Total TTC
+  "253": Circuit de validation
+  "254": Chef des ventes
+  "255": Finance
+  "256": Les tests de notification et de nouvelle soumission avancent en parallèle.
+  "257": Posez une question ou décrivez la tâche…
+  "258": Envoyer
+  "259": nouvelle ligne
+  "260": Associer une tâche
+  "261": Contrôle des grosses commandes
+  "262": Avertir l’entrepôt
+  "263": Tester le renvoi
+  "264": Export mensuel des validations
+  "265": Backlog
+  "266": Afficher les totaux TTC
+  "267": Terminé
+  "268": Session
+  "269": Modèle
+  "270": Projet
+  "271": Démarrer
+  "272": En cache
+  "273": Coût
+  "274": Suivre
+  "275": Demander à l’Agent
+  "276": Maintenant
+  "277": Besoins confirmés
+  "278": Démarrée
+  "279": Travail de l’agent
+  "280": Fusion en attente
+  "281": Requiert votre intervention
+  "282": Testez-la dans l’aperçu selon les critères d’acceptation. Le rapport de livraison figure ci-dessous.
+  "283": Valider
+  "284": Renvoyer
+  "285": Demandeur
+  "286": Lin Yue
+  "287": Responsable
+  "288": Chen Zhou
+  "289": Flux de travail
+  "290": Simple
+  "291": Plus de propriétés
+  "292": Activité
+  "293": Description
+  "294": Code et aperçus
+  "295": Exécutions
+  "296": Conversation
+  "297": événements système
+  "298": a changé le statut
+  "299": Testez deux commandes de 100 000 ¥ et 128 000 ¥. Seule la seconde doit passer par la finance.
+  "300": Le nouveau montant sera-t-il pris en compte après un renvoi ?
+  "301": Wang Min
+  "302": J’ajoute un test de régression pour une commande passée de 128 000 ¥ à 90 000 ¥.
+  "303": Commenter PM-5
+  "304": Note
+  "305": Maîtrisez la qualité du développement à l’exploitation
+  "306": Adaptez le processus au risque. Pour les systèmes critiques, les responsables métier et techniques valident après les tests automatisés et la revue croisée par plusieurs modèles.
+  "307": Vérifiez fonctions, droits, sécurité, performances, qualité du code et expérience utilisateur à la demande ou selon un calendrier. Studio crée des tâches de suivi pour suivre les corrections et l’évolution de la qualité.
+  "308": Lancer un test
+  "309": Aperçu
+  "310": Tâches de test
+  "311": Scénarios clés
+  "312": Suivis
+  "313": Indicateurs
+  "314": jours
+  "315": Problèmes ouverts
+  "316": Période préc.
+  "317": Nouveaux problèmes
+  "318": Problèmes clos
+  "319": Quotidien
+  "320": Personnalisé
+  "321": Ouvrir la tâche de test
+  "322": Fonctionnel
+  "323": Problèmes détectés
+  "324": Résultats
+  "325": Échec
+  "326": Non vérifié
+  "327": Tests automatisés
+  "328": Voir les détails
+  "329": Autorisations
+  "330": Réussie
+  "331": Élévation
+  "332": Sécurité
+  "333": Vulnérabilités des dépendances
+  "334": Dépendances
+  "335": Élevé
+  "336": Performances
+  "337": Risques de performances
+  "338": Qualité du code
+  "339": Problèmes de qualité du code
+  "340": Expérience utilisateur
+  "341": Flux de travail
+  "342": Nouveau flux de travail
+  "343": Test qualité
+  "344": Besoins confirmés
+  "345": Le responsable démarre
+  "346": Intégré · lecture seule
+  "347": Conception
+  "348": Réalisation
+  "349": Revue croisée
+  "350": Tests CI
+  "351": Livraison
+  "352": Une approche si la tâche en a besoin, l’implémentation, une revue par un autre modèle et la CI avant la livraison.
+  "353": Recette de la livraison
+  "354": Fusion terminée
+  "355": Quand le demandeur renvoie une livraison, le responsable poursuit avec le même flux de travail.
+  "356": Nouvelle tâche
+  "357": Rechercher des tâches…
+  "358": Tous les projets
+  "359": Tout propriétaire
+  "360": Tout exécutant
+  "361": En file d'attente
+  "362": En attente
+  "363": En ligne
+  "364": T
+  "365": Tests
+  "366": Au travail
+  "367": Maintenant
+  "368": Tester le renvoi
+  "369": À suivre
+  "370": Planifier les relevés
+  "371": Après la course, déjà dessus
+  "372": Pourquoi elle attend
+  "373": Copie des validations
+  "374": Synchroniser les avis
+  "375": I
+  "376": Intégrations
+  "377": Détecter les doublons
+  "378": Retours par lot
+  "379": Dépôt par défaut
+  "380": Exporter les alertes
+  "381": D
+  "382": Paiements par région
+  "383": Fusionner les doublons
+  "384": Modifier l’attribution
+  "385": Mise en page des devis
+  "386": Les agents consignent les leçons tirées et les relisent avant chaque tâche.
+  "387": Dépôt
+  "388": Rechercher dans les mémoires
+  "389": Retour
+  "390": Référence
+  "391": Seuil TTC
+  "392": Contrôle financier uniquement au-delà de 100 000 ¥.
+  "393": Recalcul au renvoi
+  "394": Le nouveau total détermine le circuit de validation.
+  "395": Droits à l’export
+  "396": Filtrer détails et totaux par service.
+  "397": Tests de seuil
+  "398": Tester le seuil et les écarts de ±0,01.
+  "399": Date d’expédition
+  "400": Rapprocher par date d’envoi et séparer les lots par mois.
+  "401": Synchronisation ERP
+  "402": À identifiant externe identique, actualiser uniquement le statut.
+  "403": Environnements d’exécution
+  "404": Demandeur
+  "405": C
+  "406": L
+  "407": W
+  "408": Tests réalisés
+  "409": En savoir plus
+  "410": L’équipe informatique configure les environnements, les droits, les modèles et les règles de publication. Les équipes métier soumettent leurs demandes et valident le résultat en prévisualisation. Le déploiement suit automatiquement les règles établies. Le catalogue interne centralise la gestion des applications.
+  "411": Assurance qualité de bout en bout
+  "412": Studio propose plusieurs processus intégrés. Pour les systèmes critiques, les responsables métier et techniques valident les changements après les tests automatisés et la revue croisée par plusieurs modèles.
+  "413": Le module Qualité vérifie en continu les fonctionnalités, les droits, les performances, la qualité du code et la sécurité. Il crée et suit automatiquement les tâches de correction.
+  "414": Projets et tâches en parallèle 24 h/24
+  "415": Studio coordonne Claude Code, Codex et OpenCode sur plusieurs machines selon leurs spécialités. Chaque tâche dispose de sa branche et de son environnement de test. Envoyez vos demandes, prévisualisez et décidez sur ordinateur ou mobile.
+  "416": Normes, connaissances et mémoire de projet partagées
+  "417": Suivi de la qualité
+  "418": Déploiement à l’échelle de l’entreprise, en libre-service et mise en production automatique
+  "419": La DSI configure une fois pour toutes les environnements, les droits, les modèles et les règles de publication. Les équipes métier décrivent leurs besoins avec leurs propres mots, les testent dans un environnement de test et les mettent en production dès qu’elles les ont validés.
+  "420": Faites vos demandes sur ordinateur ou mobile et répondez aux questions de l’agent
+  "421": Les changements validés et conformes aux règles se déploient automatiquement
+  "422": Les applications en production sont gérées depuis un catalogue d’entreprise
+  "423": Des tableaux de bord suivent l’avancement, le temps de cycle, les reprises et le coût des modèles
+  "424": Demander
+  "425": Catalogue d’applications
+  "426": Nouvelle conversation
+  "427": Signale en rouge sur le tableau des encaissements les clients en retard de plus de 30 jours et préviens leur commercial chaque lundi.
+  "428": "Deux questions avant de commencer :"
+  "429": Le retard se compte-t-il à partir de l’échéance de la facture ou de la date d’expédition ?
+  "430": Les clients ayant payé partiellement sont-ils concernés ?
+  "431": À partir de l’échéance. Tout solde impayé compte.
+  "432": "Compris. Voici la tâche. Lancez-la quand vous voulez :"
+  "433": Signaler les clients en retard de 30 jours et relancer chaque semaine
+  "434": Emily Carter
+  "435": Standard
+  "436": Critères d’acceptation
+  "437": Les clients en retard de 31 jours avec un solde impayé sont signalés en rouge
+  "438": Les clients en retard de 30 jours exactement ne sont pas signalés
+  "439": Leur commercial reçoit un rappel chaque lundi à 9 h
+  "440": Références
+  "441": Politique de gestion des créances (base de connaissances)
+  "442": Lancer 1 tâche
+  "443": Pas maintenant
+  "444": Décrivez ce que vous voulez faire
+  "445": Saisir manuellement
+  "446": Laura Price
+  "447": Toutes les applications livrées via Studio, référencées et exploitées au même endroit.
+  "448": Tous les services
+  "449": Tous les statuts
+  "450": Tous les environnements
+  "451": Rechercher des applications…
+  "452": Active
+  "453": À publier
+  "454": Désactivée
+  "455": Application
+  "456": Service
+  "457": Version
+  "458": Ventes
+  "459": Production
+  "460": Transférer
+  "461": Ouvrir
+  "462": Déploiements
+  "463": Désactiver
+  "464": Opérations
+  "465": Sarah Mitchell
+  "466": 1 tâche ouverte
+  "467": Test de publication en cours
+  "468": Test
+  "469": Anciens devis
+  "470": Restaurer
+  "471": Rythme de livraison, temps des agents, attente des humains, exécutions et reprises.
+  "472": 7 derniers jours
+  "473": 30 derniers jours
+  "474": 90 derniers jours
+  "475": Tous les environnements d’exécution
+  "476": Tâches terminées
+  "477": vs période préc.
+  "478": Agents 81 %
+  "479": Temps médian des agents
+  "480": 34 min
+  "481": Attente 4,6 h · Cycle 1,1 j
+  "482": Exécutions par tâche
+  "483": Agent coordinateur 0,4
+  "484": Taux de réussite
+  "485": +2,3 pts
+  "486": Reprises 8,1 %
+  "487": Charge des agents
+  "488": File P50 1,2 min · P90 6,5 min
+  "489": Saturé
+  "490": MacBook Pro (Laura Price)
+  "491": En attente de réponse
+  "492": Coût des modèles
+  "493": 298 exécutions · 6,90 $ US par tâche
+  "494": Autres
+  "495": Efficacité de livraison et d’exécution
+  "496": Par projet
+  "497": Par environnement d’exécution
+  "498": Par période
+  "499": Temps agent
+  "500": Cycle
+  "501": Reprises
+  "502": 31 min
+  "503": 0,9 j
+  "504": 38 min
+  "505": 1,2 j
+  "506": 36 min
+  "507": 1,0 j
+  "508": 42 min
+  "509": 1,6 j
+  "510": 29 min
+  "511": 0,8 j
+  "512": Les petits changements suivent un processus allégé, les systèmes critiques le processus complet. Chaque changement passe les tests automatisés et une revue par un autre modèle avant d’arriver à un humain.
+  "513": Processus allégé, standard ou multirôle, ou le vôtre
+  "514": Un modèle d’un autre fournisseur relit le code ; aucun modèle ne relit le sien
+  "515": Les responsables métier et technique valident séparément
+  "516": Le module Qualité poursuit les contrôles et crée des tâches de suivi
+  "517": Définir par défaut pour le projet
+  "518": "Le parcours des tâches de ce projet, du lancement à la fusion : les étapes humaines autour du flux IA et les compétences chargées à chaque exécution."
+  "519": Allégé
+  "520": Par défaut
+  "521": Multirôle
+  "522": Correction de bug
+  "523": Test qualité
+  "524": Petits changements bien délimités
+  "525": Réaliser et livrer
+  "526": "Ex. : renommer un champ"
+  "527": Règles métier ou plusieurs parties de l’application
+  "528": Le métier confirme et valide
+  "529": Travail de l’agent (Standard)
+  "530": Un renvoi reprend le même flux
+  "531": Chaque tâche peut passer à un autre flux. Le changement s’applique dès sa prochaine exécution.
+  "533": Mémoire
+  "534": Membres
+  "535": Hébergé par Studio
+  "536": 3 disponibles
+  "537": "Plus récent #142 Contrôle des grosses commandes"
+  "538": 1 environnement
+  "539": Guide de déploiement
+  "540": Publication
+  "541": Dépôt de code
+  "542": 4 en attente
+  "543": Mode de publication
+  "544": Votre serveur
+  "545": Déploiement auto selon les règles
+  "546": Consigner le déploiement
+  "547": Aperçus
+  "548": Tâche
+  "549": Emplacement
+  "550": Mis à jour
+  "551": En test
+  "552": Il y a 2 heures
+  "553": Il y a 5 heures
+  "554": Pas encore déployé
+  "555": Hier
+  "556": Il y a 2 jours
+  "557": Studio coordonne Claude Code, Codex, OpenCode et d’autres outils de code sur plusieurs machines, et répartit conception, développement, tests et revue selon leurs spécialités.
+  "558": Chaque tâche dispose de sa branche, de son espace de travail et de son environnement de test
+  "559": Si un environnement d’exécution se déconnecte, son travail passe à un autre
+  "560": Les décisions vous parviennent sur ordinateur et mobile
+  "561": File des agents
+  "562": Mobile
+  "563": maintenant
+  "564": "En attente de votre validation : Contrôle des grosses commandes"
+  "565": PM–5 · Commandes — L’aperçu est prêt. Testez les deux commandes.
+  "566": Paramètres du compte › Notifications
+  "567": Son
+  "568": Notifications de bureau
+  "569": Notifications push
+  "570": Abonné sur cet appareil · iPhone
+  "571": Boîte de réception
+  "572": À trancher
+  "574": Décisions du demandeur
+  "575": En attente de Laura Price
+  "576": Requiert votre intervention
+  "577": Testez dans l’aperçu deux commandes de 100 000 ¥ et 128 000 ¥. Seule la seconde doit passer par la finance.
+  "579": E
+  "580": vous a demandé
+  "581": Le retard se compte-t-il à partir de l’échéance de la facture ?
+  "582": Répondre
+  "583": "Les méthodes de votre équipe restent dans l’entreprise : n’importe quel collègue ou modèle peut reprendre le travail sans accroc."
+  "584": "Compétences : normes et critères de revue, chargés à chaque exécution"
+  "585": "Base de connaissances : règles métier pour les humains comme pour les agents"
+  "586": "Mémoire du projet : leçons des recettes et des corrections, conservées avec le code"
+  "587": Importer
+  "588": Nouvelle compétence
+  "589": "Instructions et fichiers réutilisables : flux de travail, compétences classiques chargées à chaque exécution et compétences gérées par des plugins."
+  "590": Compétences classiques
+  "591": Gérées par plugin
+  "592": Nom
+  "593": Usage
+  "594": Intégrée
+  "595": "Le déroulement standard d’une tâche : conception, réalisation, revue et livraison."
+  "596": Il y a 3 jours
+  "597": Classique
+  "598": Les changements de validation doivent couvrir les seuils de montant et les nouvelles soumissions.
+  "599": Normes d’interface pour les listes, les formulaires et le mobile.
+  "600": Il y a 5 jours
+  "601": "Conventions de synchronisation ERP : identifiants externes, relances et idempotence."
+  "602": Il y a 1 semaine
+  "603": "Comment mener chaque étape : concevoir, vérifier, traiter les échecs de CI, relire et livrer."
+  "604": "Comment relire une pull request : défauts, sécurité, conception et tests, avec des constats classés par gravité."
+  "605": "Comment rédiger une approche : une courte proposition de conception avant de commencer."
+  "606": Les personnes autorisées peuvent modifier directement les connaissances. Les autres peuvent demander des modifications dans une tâche.
+  "607": Rechercher dans les connaissances
+  "608": Contexte de la gestion des commandes
+  "609": Notes d’intégration ERP
+  "610": Besoins et recette
+  "611": Règles de validation des commandes
+  "612": Liste de recette des grosses commandes
+  "613": Notes de livraison
+  "614": Système
+  "615": Politique de validation des achats et de la finance
+  "616": Politique de gestion des créances
+  "617": Glossaire des produits et références
+  "618": Afficher les archives
+  "619": 6 documents · Modifiables par le responsable du projet et les membres autorisés
+  "620": Mis à jour récemment
+  "621": Non vérifié récemment
+  "622": Non vérifié
+  "623": Les agents ne lisent que ce que le demandeur peut lire, et chaque citation ouvre le texte extrait avec les lignes surlignées.
+  "624": Auto-hébergé, adopté à votre rythme
+  "625": Tourne sur vos serveurs
+  "626": Le code, les données et les clés des modèles restent dans votre entreprise, gérés par la DSI.
+  "627": Garde vos dépôts et vos outils
+  "628": Connectez vos dépôts Git et votre CI, et utilisez Claude Code, Codex et d’autres agents de code.
+  "629": Rien ne casse si vous arrêtez
+  "630": Les apps sont des projets NocoBase ordinaires. Développez-les, déployez-les et exécutez-les sans Studio.
+  "631": "Deux questions avant de commencer : le retard se compte-t-il à partir de l’échéance de la facture ou de la date d’expédition ? Les clients ayant payé en partie comptent-ils encore ?"
+  "632": Lancer la tâche
+  "633": Vérifiez les critères d’acceptation dans l’aperçu.
+  "634": Installer Studio
+  "635": La DSI configure une fois pour toutes les environnements, les droits, les modèles et les règles de publication. Les équipes métier décrivent leurs besoins simplement, testent les aperçus en direct et déploient automatiquement dès la validation.
+  "636": Les petits changements suivent un circuit allégé ; les systèmes critiques passent par une revue multi-rôles. Chaque modification passe les tests automatisés et la revue croisée entre modèles avant d’arriver à un humain, avec des contrôles qualité en continu.
+  "637": Orchestrez Claude Code, Codex et OpenCode sur vos serveurs et postes de travail. Chaque tâche s’exécute dans sa propre branche et son environnement de test isolé, sans interférer avec les autres.
+  "638": Transformez les standards de l’équipe en skills, conservez les règles métier dans une base de connaissances et enregistrez les enseignements dans la mémoire de projet. N’importe quel collègue ou modèle peut prendre le relais sans accroc.
+  "639": Auto-hébergé, entièrement facultatif
+  "640": Studio est facultatif. Connectez votre dépôt NocoBase, votre code et vos tests existants. Même si vous coupez Studio, chaque application déployée continue de fonctionner en toute autonomie.

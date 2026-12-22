@@ -5,7 +5,7 @@ notes: |-
   vibe coding = Vibe Coding；self-hosted = selbst gehostet；at a glance = auf einen Blick
   页面用语：business agents = Fach-Agenten；business guidance = Geschäftsleitfaden；skills = Skills；record = Datensatz；disposal = Aussonderung
 title: NocoBase Solution — Open-Source-Geschäftsanwendungen, KI-gesteuert und sofort einsatzbereit
-description: NocoBase Solution ist eine Reihe agentengesteuerter Geschäftsanwendungen auf Basis von Core.
+description: NocoBase Solution ist eine Reihe agentengesteuerter Geschäftsanwendungen auf Basis von NocoBase.
 strings:
   "000": Geschäftsanwendungen als Open Source. <span class="m">KI-gesteuert, sofort einsatzbereit.</span>
   "003": Läuft auf Ihren eigenen Servern
@@ -82,3 +82,11 @@ strings:
   "102": Kundensupport
   "103": NocoSupport entdecken
   "104": Ein Problem, eine Aufgabe. Jeder Kunde, der gefragt hat, bekommt Antwort.
+  "105": NocoBase Solution ist eine Reihe agentengesteuerter Geschäftsanwendungen auf Basis von NocoBase. Agenten erledigen den Großteil der Arbeit, Menschen treffen nur die wichtigen Entscheidungen.
+  "106": Jede App basiert auf NocoBase, mit einheitlicher Architektur und verlässlichem Fundament. So können Sie sie von einem Coding-Agenten anpassen lassen.
+  "107": Solution-Apps basieren auf NocoBase
+  "108": NocoBase und alle Solution-Apps sind kostenlos, Open Source und bereit für den Produktivbetrieb.
+  "109": NocoBase, Solution und Studio laufen auf Ihren eigenen Servern. Ihr Code und Ihre Daten gehören Ihnen.
+  "110": Eigene Systeme auf NocoBase bauen
+  "111": Agenten nutzen die fertigen Bausteine von NocoBase und bauen nur, was Ihr Geschäft ausmacht.
+  "112": NocoBase entdecken

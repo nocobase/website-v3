@@ -4,7 +4,7 @@ notes: |-
   代码 = 程式碼；数据 = 資料；文件 = 檔案；服务器 = 伺服器；视频 = 影片；默认 = 預設；支持 = 支援；Agent、Vibe Coding 不譯
   頁面用語（產品介面上的名稱，用簡體中文介面的說法、只轉繁體字）：业务指导 = 業務指導；技能 = 技能；线索 = 線索；商机 = 商機
 title: NocoBase Solution — 開源業務應用，AI 驅動，開箱即用
-description: NocoBase Solution 是由 Agent 驅動、以 Core 打造的一系列企業業務應用，Agent 做大部分執行工作，人只做關鍵決策。
+description: NocoBase Solution 是由 Agent 驅動、以 NocoBase 打造的一系列企業業務應用，Agent 做大部分執行工作，人只做關鍵決策。
 strings:
   "000": 開源業務應用，<span class="m">AI 驅動，開箱即用。</span>
   "003": 部署在企業自己的伺服器上
@@ -81,6 +81,14 @@ strings:
   "102": 客戶支援
   "103": 了解 NocoSupport
   "104": 同一個問題只跟進一次，問過的客戶一個不漏。
+  "105": NocoBase Solution 是由 Agent 驅動、以 NocoBase 打造的一系列企業業務應用，Agent 做大部分執行工作，人只做關鍵決策。
+  "106": 以 NocoBase 開發，具備統一的架構和可靠的基礎平台，可以讓 Coding Agent 為它們進行客製開發。
+  "107": Solution 建立在 NocoBase 之上
+  "108": NocoBase 和所有 Solution 皆開源免費，可直接用於正式環境。
+  "109": NocoBase、Solution 和 Studio 都部署在企業自己的伺服器上，程式碼和資料歸企業所有。
+  "110": 用 NocoBase 開發自己的系統
+  "111": Agent 使用 NocoBase 的現成功能，只開發企業自己的業務部分。
+  "112": 了解 NocoBase
 ui:
   7 个 Agent 在岗: 7 個 Agent 值班中
   陈: 陳

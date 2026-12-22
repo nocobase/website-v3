@@ -4,7 +4,7 @@ notes: |-
   coding agent = agente de programación；business logic = lógica de negocio；business systems = sistemas empresariales；
   vibe coding = vibe coding；self-hosted = autoalojado；make the call = decidir；at a glance = de un vistazo
 title: NocoBase Solution — Apps empresariales de código abierto, impulsadas por IA y listas para usar
-description: NocoBase Solution es una línea de apps empresariales impulsadas por agentes y construidas sobre Core.
+description: NocoBase Solution es una línea de apps empresariales impulsadas por agentes y construidas sobre NocoBase.
 strings:
   "000": Apps empresariales de código abierto. <span class="m">Impulsadas por IA, listas para usar.</span>
   "003": Se ejecuta en tus propios servidores
@@ -81,3 +81,11 @@ strings:
   "102": Soporte al cliente
   "103": Descubre NocoSupport
   "104": Un problema, una tarea. Cada cliente que preguntó recibe respuesta.
+  "105": NocoBase Solution es una línea de apps empresariales impulsadas por agentes y construidas sobre NocoBase. Los agentes hacen la mayor parte del trabajo y las personas solo toman las decisiones clave.
+  "106": Todas las apps se construyen sobre NocoBase, con su arquitectura coherente y su base fiable, así que puedes pedir a un agente de programación que las personalice.
+  "107": Las apps de Solution están construidas sobre NocoBase
+  "108": NocoBase y todas las apps de Solution son gratuitas, de código abierto y están listas para producción.
+  "109": NocoBase, Solution y Studio se ejecutan en tus propios servidores. Tu código y tus datos te pertenecen.
+  "110": Crea tu propio sistema sobre NocoBase
+  "111": Los agentes usan los componentes base ya listos de NocoBase y solo desarrollan lo específico de tu negocio.
+  "112": Descubre NocoBase

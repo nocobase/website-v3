@@ -5,7 +5,7 @@ notes: |-
   vibe coding = バイブコーディング；self-hosted = セルフホスト；at a glance = ひと目でわかる；make the call = 判断する
   用語（Solutions ページ）：business agent = 業務エージェント；business guidance = 業務ガイダンス；skill = スキル；Soon = 近日公開
 title: NocoBase Solution — オープンソースの業務アプリ、AI 駆動ですぐに使える
-description: NocoBase Solution は、Core 上に構築された、エージェントが動かす業務アプリのシリーズです。
+description: NocoBase Solution は、NocoBase 上に構築された、エージェントが動かす業務アプリのシリーズです。
 strings:
   "000": オープンソースの業務アプリ。<span class="m">AI 駆動で、すぐに使える。</span>
   "003": 自社サーバーで稼働
@@ -82,3 +82,11 @@ strings:
   "102": カスタマーサポート
   "103": NocoSupport の詳細
   "104": 問題ひとつに、タスクひとつ。問い合わせた顧客全員に、返事が届く。
+  "105": NocoBase Solution は、NocoBase 上に構築された、エージェントが動かす業務アプリのシリーズです。作業の大部分はエージェントが担い、人は重要な判断だけを行います。
+  "106": どのアプリも NocoBase で開発されており、統一されたアーキテクチャと信頼できる基盤を備えているため、コーディングエージェントにカスタマイズを任せられます。
+  "107": Solution のアプリは NocoBase 上に構築
+  "108": NocoBase とすべての Solution アプリは無料のオープンソースで、そのまま本番環境で使えます。
+  "109": NocoBase、Solution、Studio はすべて自社サーバーで稼働します。コードとデータは自社のものです。
+  "110": NocoBase で自社のシステムを開発
+  "111": エージェントは NocoBase の共通機能をそのまま使い、自社固有の業務部分だけを開発します。
+  "112": NocoBase の詳細

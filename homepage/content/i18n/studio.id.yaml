@@ -4,8 +4,8 @@ notes: |-
   coding agent = agen coding；business logic = logika bisnis；business systems = sistem bisnis；vibe coding = vibe coding；
   self-hosted = self-hosted；at a glance = terlihat sekilas
   页面用语：issue = tugas；coordinator agent = agen koordinator；My sessions 等产品界面名称照英文
-title: NocoBase Studio — Agen menggerakkan pekerjaan secara mandiri. Tim Anda tetap memegang kendali.
-description: NocoBase Studio adalah ruang kerja untuk NocoBase. Satukan Claude Code, Codex, dan OpenCode di berbagai perangkat Anda menjadi tim agen 24/7 yang membangun, menguji, dan me-review sesuai proses, sementara manusia mengarahkan dan mengambil keputusan dari desktop maupun ponsel.
+title: NocoBase Studio · Setiap departemen dapat membuat perangkat lunak andal dengan AI.
+description: NocoBase Studio adalah platform terpusat untuk pengembangan dan pengiriman aplikasi dengan AI. TI menentukan lingkungan, izin, standar kualitas, dan kebijakan rilis untuk mengotomatiskan pekerjaan sehari-hari.
 strings:
   "000": Agen menggerakkan pekerjaan secara mandiri. <span class="m">Tim Anda tetap memegang kendali.</span>
   "002": Coba online
@@ -116,6 +116,7 @@ strings:
   "119": Edisi &amp; self-hosting
   "120": Mulai gratis dengan Community, <span class="m">tingkatkan seiring pertumbuhan tim.</span>
   "121": Setiap edisi berjalan self-hosted di server Anda sendiri, termasuk di jaringan air-gapped. Mulai gratis dengan Community, atau upgrade dengan lisensi permanen sekali bayar.
+  "122": Community
   "124": Untuk perorangan &amp; tim kecil
   "125": Mencakup tugas, tim agen, runtime, tes &amp; review lintas model, persetujuan pratinjau, skill/basis pengetahuan/memori, persetujuan ponsel, log pemakaian, dan izin berbasis peran.
   "126": Pro
@@ -157,3 +158,469 @@ strings:
   "168": Community Gratis
   "169": Mencakup tugas, tim agen, runtime, dua alur kerja bawaan (ringkas &amp; standar) dengan skill tersemat, pemeriksaan CI &amp; review lintas model, persetujuan pratinjau, basis pengetahuan/memori, persetujuan ponsel, dan izin berbasis peran.
   "170": Atau mulai langsung dengan NocoBase Core
+  "173": Lihat proses rilis
+  "174": Penerapan terpusat
+  "175": Tim bisnis mengajukan dan memeriksa perubahan
+  "176": TI menyiapkan identitas, templat, data dan kebijakan rilis. Dari ponsel atau komputer, manajer penjualan meminta tinjauan keuangan untuk pesanan di atas US$100.000.
+  "177": Di lingkungan uji, pesanan US$100.000 mengikuti alur lama dan US$128.000 masuk ke bagian keuangan. Jika berbeda, manajer meminta perbaikan.
+  "178": Banyak proyek berjalan bersamaan sepanjang hari
+  "179": Persetujuan, tautan surel dan pengingat pengiriman dikembangkan bersamaan. Claude Code, Codex dan OpenCode bekerja di cabang dan lingkungan terpisah dan memberi tahu saat keputusan diperlukan.
+  "180": Rencana mutu dan uji regresi
+  "181": Terima hasil sebelum rilis dan terus periksa setelahnya
+  "182": Perubahan kecil memakai alur singkat. Izin dan persetujuan melewati tes otomatis dan tinjauan silang model dari penyedia berbeda. Tim bisnis memeriksa proses dan tim teknis memeriksa implementasi. Setelah disetujui, perubahan diterapkan otomatis dan dapat dibatalkan.
+  "183": Tambahkan ambang nilai dan izin ke rencana mutu. Periksa fungsi, izin, kinerja, mutu kode dan keamanan setiap hari, sebelum rilis atau sesuai permintaan. Masalah memicu tugas tindak lanjut.
+  "184": Wawasan
+  "185": Ke mana waktu dan biaya dialokasikan?
+  "186": Bandingkan waktu kerja agen, waktu menunggu keputusan dan tingkat pengerjaan ulang. Lihat token dan estimasi biaya berdasarkan tarif model menurut proyek, orang atau lingkungan.
+  "187": Pengetahuan tetap bersama tim saat orang atau model berganti
+  "188": Studio bersifat opsional. Pertahankan repositori, kode dan pengujian Anda. Aplikasi yang sudah dirilis tetap berjalan sendiri meski Studio dihentikan.
+  "189": Gunakan proyek, tugas, kolaborasi agen, tes, tinjauan dan penerimaan secara gratis.
+  "190": Menambahkan alur multi-peran, penerimaan bisnis dan teknis, persetujuan penerapan dan kendali biaya.
+  "191": Menambahkan rencana mutu, uji regresi otomatis sebelum rilis dan pengelolaan rilis lintas lingkungan.
+  "192": Setiap divisi mengajukan permintaan dan menyetujui penerapan otomatis
+  "193": Tim TI mengatur lingkungan dan kebijakan rilis. Pengguna mengirim permintaan dari komputer atau ponsel, mencoba hasilnya, lalu menyetujui penerapan otomatis.
+  "194": Tinjau sebelum rilis dan terus uji setelahnya
+  "195": Setelah pengujian otomatis dan tinjauan oleh model lain, tim bisnis dan teknis memvalidasi hasil secara terpisah. Rencana kualitas terus menguji skenario utama dan membuat tugas jika terjadi kegagalan.
+  "196": Studio membagi tugas ke Claude Code, Codex, dan OpenCode di berbagai perangkat sesuai keahlian. Setiap tugas memiliki cabang dan lingkungan uji sendiri.
+  "197": Standar pengembangan tersimpan dalam keterampilan, aturan bisnis dalam basis pengetahuan. Agen berikutnya dapat memakai pengalaman validasi dan perbaikan dari repositori.
+  "198": Tim bisnis mengajukan dan menyetujui perubahan
+  "199": Tim TI menyiapkan lingkungan, izin, dan kebijakan rilis. Tim bisnis mencoba pratinjau, meminta revisi atau menyetujui perubahan. Perubahan yang disetujui diterapkan otomatis sesuai kebijakan.
+  "200": Uji ulang alur penting setiap ada perubahan
+  "201": Setelah pengujian otomatis dan tinjauan model lain, penanggung jawab bisnis dan teknis memeriksa hasilnya. Modul kualitas menguji ulang skenario utama setiap hari atau saat rilis dan membuat tugas jika ada kegagalan.
+  "202": Kontrol kualitas menyeluruh dan modul kualitas khusus
+  "203": Alur standar Studio mencakup evaluasi rancangan, implementasi, tinjauan oleh model lain, dan pemeriksaan CI. Pemimpin pengembangan menggabungkan kode setelah pemohon menyetujui hasilnya.
+  "204": Modul kualitas memeriksa fungsi, izin, keamanan, kinerja, kualitas kode, dan pengalaman pengguna setiap hari, saat rilis, atau sesuai kebutuhan.
+  "205": Lihat alur standar
+  "206": Simpan standar, pengetahuan, dan pengalaman organisasi
+  "207": Keterampilan memuat standar pengembangan, basis pengetahuan menyimpan aturan bisnis, dan memori proyek mencatat pelajaran dari validasi dan perbaikan. Anggota dan model baru dapat melanjutkan pekerjaan.
+  "208": Tim bisnis mengajukan dan menyetujui perubahan. Studio menerapkannya secara otomatis.
+  "209": Periksa proses bisnis utama sebelum rilis
+  "210": Studio dapat menguji ulang skenario bisnis utama secara otomatis sebelum setiap rilis. Tim Anda dapat melihat pengujian yang gagal dan memantau perbaikannya.
+  "211": Dalam alur standar, model AI lain meninjau kode dan pengujian otomatis dijalankan sebelum serah terima. Agen memperbaiki masalah dan mengulangi pengujian sehingga pemeriksaan manual berkurang.
+  "212": Hasil pengujian
+  "213": Alur standar
+  "214": Tugas saya
+  "215": Pengembangan
+  "216": Tugas
+  "217": Kualitas
+  "218": Proyek
+  "219": Rilis
+  "220": Lingkungan terkelola
+  "221": Efisiensi pengiriman
+  "222": Penggunaan
+  "223": Manajemen Agent
+  "224": Lingkungan
+  "225": Pengaturan
+  "226": Sesi pencarian
+  "227": Semua
+  "228": Perlu saya
+  "229": Sedang berjalan
+  "230": Hari ini
+  "231": Persetujuan dan pengiriman
+  "232": Menunggu Anda
+  "233": Analisis pembayaran
+  "234": Peringatan stok
+  "235": Rekonsiliasi bulanan
+  "236": Penawaran pemasok
+  "237": Layanan purnajual
+  "238": Akses tim penjualan
+  "239": Impor pesanan
+  "240": Templat penawaran
+  "241": Pindai barang keluar
+  "242": Diarsipkan
+  "243": Pesanan
+  "244": Menunggu penerimaan
+  "245": Di atas ¥100.000, bagian keuangan juga harus menyetujui setelah manajer. Lalu beri tahu gudang.
+  "246": Termasuk pajak? Periksa kembali nominal saat diajukan ulang?
+  "247": Masukan
+  "248": Keluaran
+  "249": Termasuk pajak. Tepat ¥100.000 tidak perlu ditinjau. Gunakan nominal terbaru.
+  "250": 1 perintah dijalankan
+  "251": Aturan siap di pratinjau. Coba dua pesanan berikut.
+  "252": Total dengan pajak
+  "253": Alur persetujuan
+  "254": Manajer penjualan
+  "255": Keuangan
+  "256": Uji notifikasi gudang dan pengajuan ulang berjalan paralel.
+  "257": Tanyakan atau jelaskan tugas…
+  "258": Kirim
+  "259": baris baru
+  "260": Tautkan tugas
+  "261": Tinjau pesanan besar
+  "262": Beri tahu gudang
+  "263": Uji pengajuan ulang
+  "264": Ekspor persetujuan bulanan
+  "265": Backlog
+  "266": Tampilkan total dengan pajak
+  "267": Selesai
+  "268": Sesi
+  "269": Model
+  "270": Proyek
+  "271": Mulai
+  "272": Cache
+  "273": Biaya
+  "274": Ikuti
+  "275": Tanya Agent
+  "276": Sekarang
+  "277": Kebutuhan dikonfirmasi
+  "278": Dimulai
+  "279": Pekerjaan Agent
+  "280": Menunggu penggabungan
+  "281": Perlu Anda
+  "282": Uji di pratinjau sesuai kriteria penerimaan. Laporan pengiriman ada di bawah.
+  "283": Terima
+  "284": Kembalikan
+  "285": Peminta
+  "286": Lin Yue
+  "287": Penanggung jawab
+  "288": Chen Zhou
+  "289": Alur kerja
+  "290": Sederhana
+  "291": Properti lainnya
+  "292": Aktivitas
+  "293": Deskripsi
+  "294": Kode dan pratinjau
+  "295": Proses
+  "296": Percakapan
+  "297": catatan sistem
+  "298": mengubah statusnya
+  "299": Uji pesanan ¥100.000 dan ¥128.000. Hanya pesanan kedua yang perlu ditinjau bagian keuangan.
+  "300": Apakah pengajuan ulang memakai nominal terbaru?
+  "301": Wang Min
+  "302": Saya tambahkan uji regresi dari ¥128.000 ke ¥90.000.
+  "303": Komentari PM-5
+  "304": Catatan
+  "305": Jaga kualitas dari pengembangan hingga operasional
+  "306": Pilih alur sesuai risiko. Perubahan sistem penting melewati pengujian otomatis dan tinjauan lintas model sebelum disetujui penanggung jawab bisnis dan teknis.
+  "307": Periksa fungsi, izin, keamanan, kinerja, kualitas kode, dan pengalaman pengguna sesuai jadwal atau kebutuhan. Studio membuat tugas tindak lanjut agar tim bisa memantau perbaikan dan tren kualitas.
+  "308": Jalankan pengujian
+  "309": Ikhtisar
+  "310": Tugas pengujian
+  "311": Skenario inti
+  "312": Tindak lanjut
+  "313": Metrik
+  "314": hari
+  "315": Masalah terbuka
+  "316": Sebelumnya
+  "317": Masalah baru
+  "318": Masalah ditutup
+  "319": Harian
+  "320": Kustom
+  "321": Buka tugas tes
+  "322": Fungsional
+  "323": Ada masalah
+  "324": Hasil
+  "325": Gagal
+  "326": Belum terverifikasi
+  "327": Pengujian otomatis
+  "328": Lihat detail
+  "329": Izin
+  "330": Lolos
+  "331": Eskalasi
+  "332": Keamanan
+  "333": Kerentanan dependensi
+  "334": Dependensi
+  "335": Tinggi
+  "336": Performa
+  "337": Risiko performa
+  "338": Kualitas kode
+  "339": Masalah kualitas kode
+  "340": Pengalaman pengguna
+  "341": Alur kerja
+  "342": Alur kerja baru
+  "343": Pengujian kualitas
+  "344": Kebutuhan dikonfirmasi
+  "345": Penanggung jawab memulai
+  "346": Bawaan sistem · hanya baca
+  "347": Rencana
+  "348": Implementasi
+  "349": Tinjauan silang
+  "350": Uji CI
+  "351": Penyerahan
+  "352": Pendekatan bila tugas memerlukannya, implementasi, tinjauan oleh model lain, dan CI sebelum penyerahan.
+  "353": Penerimaan hasil
+  "354": Merge selesai
+  "355": Saat peminta mengembalikan hasil, penanggung jawab melanjutkan dengan alur kerja yang sama.
+  "356": Tugas baru
+  "357": Cari tugas…
+  "358": Semua proyek
+  "359": Pemilik mana pun
+  "360": Pelaksana mana pun
+  "361": Mengantri
+  "362": Menunggu
+  "363": Daring
+  "364": T
+  "365": Pengujian
+  "366": Bekerja
+  "367": Sekarang
+  "368": Uji pengajuan ulang
+  "369": Berikutnya
+  "370": Jadwalkan laporan
+  "371": Setelah dijalankan sudah di atasnya
+  "372": Mengapa menunggu
+  "373": Salinan persetujuan
+  "374": Sinkronkan hasil
+  "375": I
+  "376": Integrasi
+  "377": Periksa duplikasi kiriman
+  "378": Retur per batch
+  "379": Gudang default
+  "380": Ekspor peringatan
+  "381": D
+  "382": Pembayaran per wilayah
+  "383": Gabungkan duplikat
+  "384": Atur penugasan
+  "385": Format penawaran
+  "386": Agen mencatat pelajaran dan membacanya sebelum tugas berikutnya.
+  "387": Repositori
+  "388": Cari memori
+  "389": Masukan
+  "390": Referensi
+  "391": Ambang dengan pajak
+  "392": Peninjauan hanya di atas ¥100.000.
+  "393": Hitung ulang saat diajukan
+  "394": Gunakan total baru untuk alur persetujuan.
+  "395": Izin ekspor
+  "396": Filter detail dan total per bagian.
+  "397": Uji batas
+  "398": Uji nilai batas dan selisih ±0,01.
+  "399": Tanggal pengiriman
+  "400": Cocokkan tanggal kirim dan pisahkan batch per bulan.
+  "401": Sinkronisasi ERP
+  "402": Jika ID eksternal sama, perbarui status saja.
+  "403": Lingkungan runtime
+  "404": Peminta
+  "405": C
+  "406": L
+  "407": W
+  "408": Jumlah uji
+  "409": Pelajari lebih lanjut
+  "410": Tim TI menyiapkan lingkungan, izin, templat, dan kebijakan rilis sekali saja. Tim bisnis mengajukan permintaan dan memeriksa hasil di pratinjau. Perubahan yang disetujui diterapkan otomatis sesuai kebijakan. Aplikasi dikelola dari katalog perusahaan.
+  "411": Jaminan kualitas di setiap tahap
+  "412": Studio menyediakan beberapa alur kerja bawaan. Perubahan sistem inti melewati pengujian otomatis dan tinjauan lintas model sebelum disetujui penanggung jawab bisnis dan teknis.
+  "413": Modul kualitas memeriksa fungsi, izin, kinerja, kualitas kode, dan keamanan secara berkelanjutan. Saat menemukan masalah, modul ini otomatis membuat dan melacak tugas perbaikan.
+  "414": Proyek dan tugas berjalan paralel 24 jam
+  "415": Studio membagi tugas sesuai keahlian antara Claude Code, Codex, dan OpenCode di beberapa perangkat. Setiap tugas memiliki cabang dan lingkungan pengujian sendiri. Ajukan permintaan, lihat pratinjau, dan ambil keputusan dari komputer atau ponsel.
+  "416": Standar, pengetahuan, dan memori proyek bersama
+  "417": Pemantauan kualitas
+  "418": Penerapan terpusat di seluruh perusahaan, swalayan, dan rilis otomatis
+  "419": TI menyiapkan lingkungan, izin, templat, dan kebijakan rilis sekali saja. Tim bisnis menjelaskan kebutuhannya dengan bahasa mereka sendiri, mencobanya di lingkungan uji, dan merilisnya setelah menerimanya.
+  "420": Ajukan permintaan dari desktop atau ponsel dan jawab pertanyaan agen
+  "421": Perubahan yang diterima dan sesuai kebijakan diterapkan otomatis
+  "422": Aplikasi yang sudah live dikelola dari satu direktori perusahaan
+  "423": Dasbor menampilkan progres, waktu siklus, pengerjaan ulang, dan biaya model
+  "424": Permintaan
+  "425": Direktori aplikasi
+  "426": Percakapan baru
+  "427": Tandai merah pelanggan yang telat bayar lebih dari 30 hari di papan pembayaran dan ingatkan sales mereka setiap Senin.
+  "428": "Dua pertanyaan sebelum saya mulai:"
+  "429": Keterlambatan dihitung dari jatuh tempo faktur atau tanggal kirim?
+  "430": Pelanggan yang membayar sebagian tetap dihitung?
+  "431": Dari jatuh tempo faktur. Sisa tagihan berapa pun tetap dihitung.
+  "432": "Baik. Ini tugasnya. Mulai kapan pun Anda siap:"
+  "433": Tandai telat 30 hari dan ingatkan mingguan
+  "434": Emily Carter
+  "435": Standar
+  "436": Kriteria penerimaan
+  "437": Pelanggan telat 31 hari dengan sisa tagihan ditandai merah
+  "438": Pelanggan telat tepat 30 hari tidak ditandai
+  "439": Sales mereka diingatkan setiap Senin pukul 9:00
+  "440": Referensi
+  "441": Kebijakan piutang usaha (basis pengetahuan)
+  "442": Mulai 1 tugas
+  "443": Nanti saja
+  "444": Jelaskan apa yang ingin dikerjakan
+  "445": Isi manual
+  "446": Laura Price
+  "447": Semua aplikasi yang dirilis lewat Studio, terdaftar dan dikelola di satu tempat.
+  "448": Semua departemen
+  "449": Semua status
+  "450": Semua lingkungan
+  "451": Cari aplikasi…
+  "452": Aktif
+  "453": Menunggu rilis
+  "454": Dihentikan
+  "455": Aplikasi
+  "456": Departemen
+  "457": Versi
+  "458": Penjualan
+  "459": Produksi
+  "460": Serahkan
+  "461": Buka aplikasi
+  "462": Penerapan
+  "463": Hentikan
+  "464": Operasional
+  "465": Sarah Mitchell
+  "466": 1 tugas terbuka
+  "467": Uji rilis berjalan
+  "468": Staging
+  "469": Penawaran lama
+  "470": Pulihkan
+  "471": Kecepatan pengiriman, waktu agen, waktu tunggu manusia, eksekusi, dan pengerjaan ulang.
+  "472": 7 hari terakhir
+  "473": 30 hari terakhir
+  "474": 90 hari terakhir
+  "475": Semua runtime
+  "476": Tugas selesai
+  "477": vs periode lalu
+  "478": Agen 81%
+  "479": Median waktu agen
+  "480": 34 mnt
+  "481": Menunggu 4,6 jam · Siklus 1,1 hari
+  "482": Eksekusi per tugas
+  "483": Koordinator 0,4
+  "484": Tingkat keberhasilan
+  "485": +2,3 poin
+  "486": Pengerjaan ulang 8,1%
+  "487": Beban agen
+  "488": Antrean P50 1,2 mnt · P90 6,5 mnt
+  "489": Penuh
+  "490": MacBook Pro (Laura Price)
+  "491": Menunggu balasan
+  "492": Biaya model
+  "493": 298 eksekusi · US$6,90 per tugas
+  "494": Lainnya
+  "495": Efisiensi pengiriman dan eksekusi
+  "496": Per proyek
+  "497": Per runtime
+  "498": Per periode
+  "499": Waktu agen
+  "500": Siklus
+  "501": Pengerjaan ulang
+  "502": 31 mnt
+  "503": 0,9 hari
+  "504": 38 mnt
+  "505": 1,2 hari
+  "506": 36 mnt
+  "507": 1,0 hari
+  "508": 42 mnt
+  "509": 1,6 hari
+  "510": 29 mnt
+  "511": 0,8 hari
+  "512": Perubahan kecil lewat jalur ringan, sistem inti lewat proses lengkap. Setiap perubahan melewati uji otomatis dan tinjauan lintas model sebelum sampai ke manusia.
+  "513": Alur ringan, standar, dan multi-peran, atau alur Anda sendiri
+  "514": Model dari vendor lain yang meninjau; tak ada model yang meninjau kodenya sendiri
+  "515": Pimpinan bisnis dan teknis menerima secara terpisah
+  "516": Modul Kualitas terus memeriksa dan membuat tugas tindak lanjut
+  "517": Jadikan default proyek
+  "518": "Alur tugas di proyek ini dari mulai hingga merge: langkah manusia di sekitar alur kerja AI, dan skill yang dimuat di setiap eksekusi."
+  "519": Ringan
+  "520": Default
+  "521": Multi-peran
+  "522": Perbaikan bug
+  "523": Uji kualitas
+  "524": Perubahan kecil dengan cakupan jelas
+  "525": Implementasi dan serahkan
+  "526": Mis. ganti nama field
+  "527": Aturan bisnis atau beberapa bagian aplikasi
+  "528": Bisnis mengonfirmasi dan menerima
+  "529": Eksekusi AI (Standar)
+  "530": Setelah dikembalikan, lanjut di alur yang sama
+  "531": Setiap tugas bisa beralih ke alur lain. Perubahan berlaku mulai eksekusi berikutnya.
+  "532": Pengetahuan
+  "533": Memori
+  "534": Anggota
+  "535": Di-host Studio
+  "536": 3 tersedia
+  "537": "Terbaru #142 Tinjau pesanan besar"
+  "538": 1 lingkungan
+  "539": Panduan penerapan
+  "540": Rilis
+  "541": Repositori kode
+  "542": 4 tertunda
+  "543": Cara merilis
+  "544": Server Anda
+  "545": Terapkan otomatis sesuai kebijakan
+  "546": Catat penerapan
+  "547": Pratinjau
+  "548": Tugas
+  "549": Posisi
+  "550": Diperbarui
+  "551": Di staging
+  "552": 2 jam lalu
+  "553": 5 jam lalu
+  "554": Belum diterapkan
+  "555": Kemarin
+  "556": 2 hari lalu
+  "557": Studio mengoordinasikan Claude Code, Codex, OpenCode, dan alat coding lainnya di berbagai mesin, serta membagi desain, coding, pengujian, dan tinjauan sesuai keahlian.
+  "558": Setiap tugas punya branch, workspace, dan lingkungan uji sendiri
+  "559": Jika satu runtime offline, pekerjaannya pindah ke runtime lain
+  "560": Keputusan sampai ke Anda di desktop dan ponsel
+  "561": Antrean agen
+  "562": Ponsel
+  "563": sekarang
+  "564": "Menunggu penerimaan Anda: Tinjau pesanan besar"
+  "565": PM–5 · Pesanan — Pratinjau siap. Coba dua pesanan ini.
+  "566": Pengaturan akun › Notifikasi
+  "567": Suara
+  "568": Notifikasi desktop
+  "569": Notifikasi push
+  "570": Berlangganan di perangkat ini · iPhone
+  "571": Kotak masuk
+  "572": Perlu diputuskan
+  "574": Keputusan peminta
+  "575": Menunggu Laura Price
+  "576": Perlu Anda
+  "577": Ajukan pesanan ¥100.000 dan ¥128.000 di pratinjau. Hanya yang kedua yang perlu ditinjau bagian keuangan.
+  "579": E
+  "580": bertanya kepada Anda
+  "581": Apakah keterlambatan dihitung dari jatuh tempo faktur?
+  "582": Balas
+  "583": Cara kerja tim Anda tetap di perusahaan, sehingga rekan atau model mana pun bisa melanjutkan dengan mulus.
+  "584": "Skill: standar dan kriteria tinjauan, dimuat di setiap eksekusi"
+  "585": "Basis pengetahuan: aturan bisnis untuk manusia dan agen"
+  "586": "Memori proyek: pelajaran dari penerimaan dan perbaikan, disimpan bersama kode"
+  "587": Impor
+  "588": Skill baru
+  "589": "Instruksi dan berkas yang dapat digunakan ulang: alur kerja, skill biasa yang dimuat setiap eksekusi, dan skill yang dikelola plugin."
+  "590": Skill biasa
+  "591": Dikelola plugin
+  "592": Nama
+  "593": Kegunaan
+  "594": Bawaan
+  "595": "Alur standar sebuah tugas: rencana, implementasi, tinjauan, dan penyerahan."
+  "596": 3 hari lalu
+  "597": Biasa
+  "598": Perubahan persetujuan wajib mencakup batas nominal dan pengajuan ulang.
+  "599": Standar UI untuk daftar, formulir, dan seluler.
+  "600": 5 hari lalu
+  "601": "Konvensi sinkronisasi ERP: ID eksternal, percobaan ulang, dan idempotensi."
+  "602": 1 minggu lalu
+  "603": "Cara mengerjakan satu langkah: desain, verifikasi, tangani kegagalan CI, tinjauan, dan penyerahan."
+  "604": "Cara meninjau pull request: cacat, keamanan, desain, dan pengujian, dengan temuan bertingkat."
+  "605": "Cara menulis pendekatan: usulan desain singkat sebelum pekerjaan dimulai."
+  "606": Orang dengan akses edit bisa langsung mengubah pengetahuan. Yang lain bisa meminta perubahan di tugas.
+  "607": Cari pengetahuan
+  "608": Latar belakang manajemen pesanan
+  "609": Catatan integrasi ERP
+  "610": Kebutuhan dan penerimaan
+  "611": Aturan persetujuan pesanan
+  "612": Daftar periksa penerimaan pesanan besar
+  "613": Catatan penyerahan
+  "614": Sistem
+  "615": Kebijakan persetujuan pembelian dan keuangan
+  "616": Kebijakan piutang usaha
+  "617": Glosarium produk dan model
+  "618": Tampilkan arsip
+  "619": 6 dokumen · Dapat diedit pimpinan proyek dan anggota yang diberi akses
+  "620": Baru diperbarui
+  "621": Lama tidak diverifikasi
+  "622": Belum diverifikasi
+  "623": Agen hanya membaca apa yang boleh dibaca peminta, dan setiap kutipan membuka teks hasil ekstraksi dengan baris yang disorot.
+  "624": Self-hosted, diadopsi sesuai kecepatan Anda
+  "625": Berjalan di server Anda
+  "626": Kode, data, dan kunci model tetap di dalam perusahaan, dikelola oleh TI.
+  "627": Tetap memakai repositori dan alat Anda
+  "628": Hubungkan repositori Git dan CI Anda, lalu gunakan Claude Code, Codex, dan alat coding lainnya.
+  "629": Tidak ada yang rusak jika berhenti
+  "630": Aplikasi adalah proyek NocoBase biasa. Kembangkan, deploy, dan jalankan tanpa Studio.
+  "631": "Dua pertanyaan sebelum mulai: keterlambatan dihitung dari jatuh tempo faktur atau tanggal kirim? Apakah pelanggan yang baru membayar sebagian tetap dihitung?"
+  "632": Mulai tugas
+  "633": Periksa kriteria penerimaan di pratinjau.
+  "634": Instal Studio
+  "635": TI mengonfigurasi lingkungan, izin, templat, dan kebijakan rilis sekali saja. Tim bisnis menjelaskan kebutuhan dengan bahasa sehari-hari, mencoba pratinjau langsung, dan otomatis deploy setelah disetujui.
+  "636": Perubahan kecil lewat jalur ringan; sistem inti lewat tinjauan multi-peran. Perubahan melewati uji otomatis dan tinjauan lintas model sebelum sampai ke manusia, didukung pemeriksaan kualitas berkelanjutan.
+  "637": Jadwalkan Claude Code, Codex, dan OpenCode di berbagai server dan laptop. Setiap tugas berjalan di branch dan lingkungan uji terisolasi tanpa saling mengganggu.
+  "638": Ubah standar tim menjadi skill, simpan aturan bisnis di basis pengetahuan, dan catat pelajaran di memori proyek. Rekan atau model mana pun bisa melanjutkan dengan mulus.
+  "639": Self-hosted, sepenuhnya opsional
+  "640": Studio bersifat opsional. Gunakan repositori, kode, dan pengujian NocoBase yang sudah Anda miliki. Meski Studio dimatikan, setiap aplikasi yang sudah dirilis tetap berjalan mandiri.

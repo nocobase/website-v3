@@ -90,6 +90,7 @@ items:
     en: Map your workflows, choose the right starting point on Solutions or Core, and break delivery into phased milestones.
     zh: 理清业务流程，选定从现成 Solution 还是从 Core 起步，拆解为可分批上线的模块。
     where: tint
+    unused: true
   "021":
     en: System development
     zh: 定制开发
@@ -282,6 +283,7 @@ items:
     en: You do. Your business logic lives as clean source code in your repository, powered by NocoBase Core plugins, with code, Skills, knowledge, and support terms clearly defined.
     zh: 完全归你。业务逻辑全部是你仓库里的干净源码，通用能力由 NocoBase Core 插件提供；合同中会明确约定源码、Skills、知识库及维保权责。
     where: sec
+    unused: true
   "069":
     en: Can we switch partners or bring maintenance in-house later?
     zh: 以后能换伙伴，或者转由内部团队维护吗？
@@ -290,6 +292,7 @@ items:
     en: Anytime. Because the system is built on standard NocoBase Core with practices in Skills and context in the knowledge base, your own team or another partner can take over smoothly.
     zh: 随时可以。系统构建在标准的 NocoBase Core 之上，开发规范沉淀在技能中，业务上下文保存在知识库里，任何团队接手都无需从零摸索。
     where: sec
+    unused: true
   "071":
     en: Submit your requirements
     zh: 提交你的需求
@@ -419,3 +422,15 @@ items:
     en: Tell us about the system you want, your budget and timeline, and we’ll recommend a partner that fits your region and the services you need. You can also email partner@nocobase.com.
     zh: 说说你想做的系统、预算和时间，我们会按地区和需要的服务，为你推荐合适的合作伙伴。也可以直接写邮件到 partner@nocobase.com。
     where: req
+  "100":
+    en: Map your workflows, choose the right starting point on Solutions or NocoBase, and break delivery into phased milestones.
+    zh: 理清业务流程，选定从现成 Solution 还是从 NocoBase 起步，拆解为可分批上线的模块。
+    where: tint
+  "101":
+    en: You do. Your business logic lives as clean source code in your repository, powered by NocoBase plugins, with code, Skills, knowledge, and support terms clearly defined.
+    zh: 完全归你。业务逻辑全部是你仓库里的干净源码，通用能力由 NocoBase 插件提供；合同中会明确约定源码、Skills、知识库及维保权责。
+    where: sec
+  "102":
+    en: Anytime. Because the system is built on standard NocoBase with practices in Skills and context in the knowledge base, your own team or another partner can take over smoothly.
+    zh: 随时可以。系统构建在标准的 NocoBase 之上，开发规范沉淀在技能中，业务上下文保存在知识库里，任何团队接手都无需从零摸索。
+    where: sec

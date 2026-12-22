@@ -5,7 +5,7 @@ notes: |-
   business systems = hệ thống nghiệp vụ；open source = mã nguồn mở；self-hosted = tự triển khai；at a glance = rõ ràng trong nháy mắt
   页面用语：版本名 Community、Professional、Enterprise 不译；价格用美元（8.000 USD）；信创数据库只在中文版列出
 title: Phiên bản và giá — NocoBase 3
-description: Core và mọi ứng dụng Solution đều miễn phí và mã nguồn mở, còn Studio phiên bản Community miễn phí sử dụng (với hai quy trình tích hợp sẵn). Professional giá 8.000 USD trả một lần, bổ sung quản trị đội ngũ, quy trình tùy chỉnh cùng 1 năm nâng cấp và hỗ trợ kỹ thuật. Enterprise báo giá theo nhu cầu.
+description: NocoBase và mọi ứng dụng Solution đều miễn phí và mã nguồn mở, còn Studio phiên bản Community miễn phí sử dụng (với hai quy trình tích hợp sẵn). Professional giá 8.000 USD trả một lần, bổ sung quản trị đội ngũ, quy trình tùy chỉnh cùng 1 năm nâng cấp và hỗ trợ kỹ thuật. Enterprise báo giá theo nhu cầu.
 strings:
   "001": Bắt đầu miễn phí. <span class="m">Mua một lần, dùng mãi mãi.</span>
   "002": Mã nguồn mở

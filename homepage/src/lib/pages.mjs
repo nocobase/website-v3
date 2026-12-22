@@ -1,5 +1,5 @@
 // 读取页面正文源文件 content/pages/<名称>.body.html：头部的元信息、正文开头的 <style>、正文，以及 <!-- AFTER-MAIN --> 之后页面自己的脚本。
-// 正文里的 {{SNIP:名称:宽度}} 换成 content/pages/snips/ 里的界面示意（由 scripts/figs/ 的脚本生成），{{DOCS}} 换成文档站地址。
+// 正文里的 {{SHOT:名称:形状}} 换成产品界面的截图（见 scripts/figs/shots.mjs），{{SNIP:名称:宽度}} 换成 content/pages/snips/ 里的界面示意（由 scripts/figs/ 的脚本生成），{{DOCS}} 换成文档站地址。
 //
 // 正文头部（--- 之前）每行「键: 值」：
 //   page        页面标识，导航里高亮当前页用（core、studio、crm……）
@@ -11,6 +11,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { unescape } from './html.mjs';
+import { poster, projectView, portalView, ejectView } from '../../scripts/figs/feature-ui.mjs';
+import { insertStats } from './github-stats.mjs';
+import { place } from '../../scripts/figs/shots.mjs';
+import { highlights } from './feature-pages.mjs';
 import { CONTENT } from './paths.mjs';
 
 const PAGES = join(CONTENT, 'pages');
@@ -21,7 +25,7 @@ const escText = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g
 
 export function expand(body) {
   body = body.replace(/\{\{SNIP:(\w+):(\d+)\}\}/g, (m, name, w) => `<div class="fit" data-w="${w}"><div class="fit-in">${read(join(PAGES, 'snips', `${name}.html`))}</div></div>`);
-  return body.split('{{DOCS}}').join(DOCS);
+  return body.replace(/\{\{SHOT:(\w+):(\w+)\}\}/g, (_, id, kind) => place(id, kind)).split('{{DOCS}}').join(DOCS);
 }
 
 export function parsePage(text) {
@@ -41,7 +45,7 @@ export function parsePage(text) {
   return { meta, style, main: expand(body).trim(), after };
 }
 
-// 首页 content/pages/home.html：头两行是带 data-zh / data-en 的 <title> 和 <meta name="description">，然后是 <main id="top">…</main>（正文），再后面是弹窗和首页脚本（after，放在页脚之后）。
+// 首页 content/pages/home.html：头两行是带 data-zh / data-en 的 <title> 和 <meta name="description">，然后是 <main id="top">…</main>（正文）。首页和其他页面共用快速开始弹窗。
 // 导航、页脚、样式（src/styles/home.css）和语言设置都不在这里。
 export function parseHome(text) {
   const m = /^<title data-zh="([^"]*)" data-en="([^"]*)">[^<]*<\/title>\n<meta name="description" content="[^"]*" data-zh="([^"]*)" data-en="([^"]*)">\n/.exec(text);
@@ -54,7 +58,13 @@ export function parseHome(text) {
     after: text.slice(end + '\n</main>'.length).trim(),
   };
 }
-export const readHome = () => parseHome(read(join(CONTENT, 'pages', 'home.html')));
+export const homeSource = () => insertStats(expand(read(join(CONTENT, 'pages', 'home.html'))))
+  .replace('{{POSTER}}', poster)
+  .replace('{{HIGHLIGHTS}}', highlights)
+  .replace('{{PROJECT_VIEW}}', projectView)
+  .replace('{{PORTAL_VIEW}}', portalView)
+  .replace('{{EJECT_VIEW}}', ejectView);
+export const readHome = () => parseHome(homeSource());
 
 export const readPage = name => parsePage(read(join(PAGES, `${name}.body.html`)));
 

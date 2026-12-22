@@ -1,6 +1,7 @@
 // 导航规格和链接换算：站内链接换成各语言的地址、文档站链接按语言补 zh-CN/、星标数从共用配置来。
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
+import { headerStars } from './github-stats.mjs';
 import { ALL } from './config.mjs';
 import { collectText, languageList, makeHref, navSpec, qsModalSpec } from './nav.mjs';
 import { localizeQsModal } from './site.mjs';
@@ -36,7 +37,8 @@ test('the active page is highlighted in the menu, the mobile menu and nowhere el
 
 test('the GitHub star count comes from the shared config and can be overridden with GITHUB_STARS', () => {
   const stars = spec => spec.header.links[0].label;
-  assert.equal(stars(navSpec('home')), '25K');
+  assert.equal(stars(navSpec('home')), headerStars());
+  assert.equal(headerStars({ GITHUB_STARS: '30101' }), '30.1K');
   assert.equal(stars(navSpec('home', { stars: '30.1K' })), '30.1K');
   assert.equal(navSpec('home', { stars: '30.1K' }).header.mobile.at(-1).small, '30.1K');
 });
@@ -82,7 +84,7 @@ test('quick-start modal fields are localized as plain text without <t-zh>/<t-en>
       assert.doesNotMatch(value, /\{url\}/, `${lang}.${key}: ${value}`);
     }
   }
-  assert.equal(localizeQsModal('zh').title, '快速开始 · NocoBase Core');
-  assert.equal(localizeQsModal('en').title, 'Quick Start · NocoBase Core');
-  assert.equal(localizeQsModal('ja').title, 'クイックスタート · NocoBase Core');
+  assert.equal(localizeQsModal('zh').title, '快速开始 · NocoBase');
+  assert.equal(localizeQsModal('en').title, 'Quick Start · NocoBase');
+  assert.equal(localizeQsModal('ja').title, 'クイックスタート · NocoBase');
 });

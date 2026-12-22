@@ -432,6 +432,7 @@ items:
     en: The new way to build business software with AI
     zh: AI 时代的企业软件开发方式
     where: site
+    unused: true
   "103":
     en: Apps
     zh: 应用
@@ -468,10 +469,12 @@ items:
     en: The new way to build business software with AI.
     zh: AI 时代的企业软件开发方式。
     where: site
+    unused: true
   "111":
     en: Open-Source Apps
     zh: 开源应用
     where: site
+    unused: true
   "112":
     en: Studio
     zh: 工作台
@@ -480,14 +483,17 @@ items:
     en: Core
     zh: 底座
     where: site
+    unused: true
   "114":
     en: NocoBase Studio
     zh: 工作台（Studio）
     where: site
+    unused: true
   "115":
     en: NocoBase Core
     zh: 应用底座（Core）
     where: site
+    unused: true
   "116":
     en: Install and use right away, or customize with coding tools or Studio
     zh: 装上即用，也能用编码工具或 Studio 按需二次开发
@@ -496,6 +502,7 @@ items:
     en: Quick Start · NocoBase Core
     zh: 快速开始 · NocoBase Core
     where: site
+    unused: true
   "118":
     en: Copy and send this prompt to Claude Code, Codex, Cursor, or any coding agent in an empty directory.
     zh: 复制下面这段提示词，在空目录发给 Claude Code、Codex、Cursor 等 Coding Agent 即可。
@@ -538,15 +545,209 @@ items:
     en: Sales CRM. Agents follow up every lead and deal
     zh: 销售 CRM，Agent 帮你跟进每一条线索和商机
     where: site
+    unused: true
   "128":
     en: IT asset management. Agents look after devices, purchases and licences
     zh: IT 资产管理，Agent 帮你管好设备、采购和授权
     where: site
+    unused: true
   "129":
     en: Content and growth. Agents run your content
     zh: 内容与增长，Agent 帮你做内容运营
     where: site
+    unused: true
   "130":
     en: Support tickets. Agents triage, investigate and draft replies
     zh: 客户支持工单，Agent 帮你分诊、调查和起草回复
+    where: site
+    unused: true
+  "131":
+    en: The open-source foundation for building business software with AI
+    zh: 用 AI 开发业务系统的开源底座
+    where: site
+  "132":
+    en: Identity &amp; Collaboration
+    zh: 身份与业务协同
+    where: site
+    unused: true
+  "133":
+    en: Authentication
+    zh: 认证与登录
+    where: site
+  "134":
+    en: Permissions
+    zh: 角色与精细权限
+    where: site
+  "135":
+    en: Organization
+    zh: 组织架构
+    where: site
+  "136":
+    en: Approvals
+    zh: 审批
+    where: site
+  "137":
+    en: Mail &amp; Notifications
+    zh: 邮件与通知
+    where: site
+    unused: true
+  "138":
+    en: Data, AI &amp; Automation
+    zh: 数据、AI 与自动化
+    where: site
+    unused: true
+  "139":
+    en: Database
+    zh: 数据库
+    where: site
+  "140":
+    en: Storage &amp; Files
+    zh: 文件与文档
+    where: site
+    unused: true
+  "141":
+    en: AI &amp; Agents
+    zh: 内建 AI 与业务 Agent
+    where: site
+    unused: true
+  "142":
+    en: Automation &amp; Jobs
+    zh: 自动化与后台任务
+    where: site
+    unused: true
+  "143":
+    en: Architecture, Extensibility &amp; Operations
+    zh: 架构、扩展与企业级运维
+    where: site
+    unused: true
+  "144":
+    en: Plugins &amp; Extensibility
+    zh: 插件化架构与局部扩展
+    where: site
+    unused: true
+  "145":
+    en: Multi-App &amp; Multi-Tenant
+    zh: 多门户、多应用与多租户
+    where: site
+    unused: true
+  "146":
+    en: Audit &amp; High Availability
+    zh: 审计与集群高可用
+    where: site
+    unused: true
+  "147":
+    en: All features
+    zh: 查看全部特性
+    where: site
+  "148":
+    en: The open-source foundation for building business software with AI.
+    zh: 用 AI 开发业务系统的开源底座。
+    where: site
+  "149":
+    en: Quick Start · NocoBase
+    zh: 快速开始 · NocoBase
+    where: site
+  "150":
+    en: Sales CRM with agents that follow up every lead and deal
+    zh: 销售 CRM，Agent 帮你跟进每一条线索和商机
+    where: site
+  "151":
+    en: IT asset management with agents tracking devices, purchases, and licenses
+    zh: IT 资产管理，Agent 帮你管好设备、采购和授权
+    where: site
+  "152":
+    en: Content and growth workflows powered by agents
+    zh: 内容与增长，Agent 帮你做内容运营
+    where: site
+  "153":
+    en: Support desk with agents that triage, investigate, and draft replies
+    zh: 客户支持工单，Agent 帮你分诊、调查和起草回复
+    where: site
+  "154":
+    en: Features
+    zh: 特性
+    where: site
+  "155":
+    en: Identity &amp; Access
+    zh: 身份与权限
+    where: site
+  "156":
+    en: Audit Logs
+    zh: 审计日志
+    where: site
+  "157":
+    en: Workflow &amp; Collaboration
+    zh: 流程与协作
+    where: site
+  "158":
+    en: Record Lifecycles
+    zh: 业务流转
+    where: site
+  "159":
+    en: Notifications
+    zh: 通知
+    where: site
+  "160":
+    en: Mail
+    zh: 邮箱
+    where: site
+  "161":
+    en: Data &amp; Files
+    zh: 数据与文件
+    where: site
+  "162":
+    en: File Storage
+    zh: 文件存储
+    where: site
+  "163":
+    en: Template Printing
+    zh: 模板打印
+    where: site
+  "164":
+    en: AI
+    zh: AI
+    where: site
+  "165":
+    en: Business Agents
+    zh: 业务 Agent
+    where: site
+  "166":
+    en: Knowledge Base
+    zh: 知识库
+    where: site
+  "167":
+    en: Development &amp; Extensibility
+    zh: 开发与扩展
+    where: site
+  "168":
+    en: Plugins &amp; Eject
+    zh: 插件与局部接管
+    where: site
+  "169":
+    en: Agent-Ready Codebase
+    zh: Agent 友好的工程
+    where: site
+  "170":
+    en: Jobs &amp; Messaging
+    zh: 后台任务与消息
+    where: site
+  "171":
+    en: Multi-App &amp; Operations
+    zh: 多应用与运维
+    where: site
+  "172":
+    en: Multi-Portal &amp; Multi-App
+    zh: 多门户与多应用
+    where: site
+  "173":
+    en: Multi-Tenancy
+    zh: 多租户
+    where: site
+  "174":
+    en: Deployment &amp; Upgrades
+    zh: 部署与升级
+    where: site
+  "175":
+    en: High Availability
+    zh: 集群高可用
     where: site

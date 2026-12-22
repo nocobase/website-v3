@@ -5,7 +5,7 @@ notes: |-
   vibe coding = 바이브 코딩；self-hosted = 셀프 호스팅；at a glance = 한눈에
   페이지 용어：에디션 이름 Community, Professional, Enterprise는 번역하지 않음；가격은 달러（8,000달러）；信创数据库는 중국어 간체판에만
 title: 에디션과 가격 — NocoBase 3
-description: Core와 모든 Solution 앱은 무료 오픈소스이며, Studio Community 에디션은 무료로 사용할 수 있습니다(기본 내장 워크플로 2종 포함). Professional은 8,000달러 1회 구매로 팀 거버넌스, 사용자 지정 워크플로, 1년 업그레이드 및 기술 지원이 포함됩니다. Enterprise는 요구사항에 따른 맞춤 견적입니다.
+description: NocoBase와 모든 Solution 앱은 무료 오픈소스이며, Studio Community 에디션은 무료로 사용할 수 있습니다(기본 내장 워크플로 2종 포함). Professional은 8,000달러 1회 구매로 팀 거버넌스, 사용자 지정 워크플로, 1년 업그레이드 및 기술 지원이 포함됩니다. Enterprise는 요구사항에 따른 맞춤 견적입니다.
 strings:
   "001": 무료로 시작하고, <span class="m">한 번 구매로 영구 사용.</span>
   "002": 오픈소스

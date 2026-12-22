@@ -4,7 +4,7 @@ notes: |-
   coding agent = 코딩 에이전트；business logic = 비즈니스 로직；business systems = 비즈니스 시스템；
   vibe coding = 바이브 코딩；self-hosted = 셀프 호스팅；at a glance = 한눈에
 title: NocoBase Solution — 오픈소스 비즈니스 앱, AI 기반으로 설치 즉시 사용
-description: NocoBase Solution은 Core 위에 구축된, 에이전트가 움직이는 비즈니스 앱 시리즈입니다.
+description: NocoBase Solution은 NocoBase 위에 구축된, 에이전트가 움직이는 비즈니스 앱 시리즈입니다.
 strings:
   "000": 오픈소스 비즈니스 앱. <span class="m">AI 기반으로, 설치 즉시 사용.</span>
   "003": 기업의 자체 서버에 배포
@@ -81,3 +81,11 @@ strings:
   "102": 고객 지원
   "103": NocoSupport 살펴보기
   "104": 문제 하나에 작업 하나. 문의한 고객 모두에게 답한다.
+  "105": NocoBase Solution은 NocoBase 위에 구축된, 에이전트가 움직이는 비즈니스 앱 시리즈입니다. 대부분의 일은 에이전트가 하고, 사람은 중요한 결정만 내립니다.
+  "106": 모든 앱이 일관된 아키텍처와 신뢰할 수 있는 기반을 갖춘 NocoBase 위에 구축되어, 코딩 에이전트에게 맞춤 개발을 맡길 수 있습니다.
+  "107": Solution 앱은 NocoBase 위에 구축
+  "108": NocoBase와 모든 Solution 앱은 무료 오픈소스이며 바로 운영 환경에 쓸 수 있습니다.
+  "109": NocoBase, Solution, Studio 모두 기업의 자체 서버에서 실행됩니다. 코드와 데이터는 기업의 소유입니다.
+  "110": NocoBase로 자체 시스템 구축
+  "111": 에이전트가 NocoBase의 기본 기능을 활용하고, 기업 고유의 업무 부분만 개발합니다.
+  "112": NocoBase 자세히 보기

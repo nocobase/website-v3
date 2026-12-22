@@ -11,6 +11,7 @@ notes: |-
   joiner = nueva incorporación；leaver = salida / quien se va；standard kit = equipamiento estándar；
   purchase request = solicitud de compra；PO = orden de compra；Try It Online = Probar en línea；Watch the intro = Ver el video
 strings:
+  "017": Docs
   "033": Entrega más proyectos a clientes con un equipo de agentes
   "036": Todas las soluciones
   "046": Alianzas, consultas sobre el producto y soporte

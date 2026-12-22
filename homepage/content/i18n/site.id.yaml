@@ -5,6 +5,7 @@ notes: |-
   self-hosted = self-hosted；at a glance = terlihat sekilas
   站点用语：Solutions = Solusi；client project = proyek klien
 strings:
+  "017": Docs
   "033": Selesaikan lebih banyak proyek klien bersama tim agen
   "036": Semua solusi
   "046": Kemitraan, pertanyaan produk, dan dukungan

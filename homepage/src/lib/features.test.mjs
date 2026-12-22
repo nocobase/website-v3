@@ -85,11 +85,11 @@ test('How covers ready-made capabilities, handoffs and scaling in Why order', ()
   expect(how.indexOf('My Apps')).toBeGreaterThan(how.indexOf('AGENTS.md'));
 });
 
-test('How shows the department hierarchy, approval inbox and both application sign-in modes', () => {
+test('How shows the department hierarchy, approval flow and both application sign-in modes', () => {
   const how = readHome().main.split('id="how">')[1].split('</section>')[0];
   expect(how).toContain('cv-branches');
-  expect(how).toContain('SO-2026-0418');
-  expect(how).toContain('当前环节');
+  expect(how).toContain('cv-flow');
+  expect(how).toContain('按折扣率');
   expect(how).toContain('自有登录');
   expect(how).toContain('平台登录');
 });

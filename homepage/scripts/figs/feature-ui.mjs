@@ -40,12 +40,14 @@ const permissions = () => {
   ], '5.6em minmax(0,1fr)');
 };
 
+// Part of the flow designer on the approvals page.
 const approvals = () => {
-  const item = (title, no, applicant, amount) => '<div class="cv-request"><div>' + icon('layers') + '<span><b>' + title + '</b><small>' + t('销售订单', 'Sales order') + ' · ' + no + '</small></span>' +
-    badge(t('审批中', 'In approval')) + '</div><dl><div><dt>' + t('申请人', 'Applicant') + '</dt><dd>' + applicant + '</dd></div><div><dt>' + t('当前环节', 'Current step') + '</dt><dd>' + t('总经办复核', 'GM review') +
-    '</dd></div><div><dt>' + t('金额', 'Amount') + '</dt><dd>' + amount + '</dd></div></dl></div>';
-  return '<div class="cv-list">' + item(t('华东精工机械', 'Eastline Machinery'), 'SO-2026-0418', t('林悦', 'Laura Price'), t('¥286,000', '$286,000')) +
-    item(t('海纳电子', 'Haven Electronics'), 'SO-2026-0433', t('赵晨', 'Jason Cole'), t('¥342,500', '$342,500')) + '</div>';
+  const node = (name, note, cls = '', mark = 'stamp') => '<div class="cv-step ' + cls + '"><i>' + icon(mark) + '</i><span><b>' + name + '</b><small>' + note + '</small></span></div>';
+  const branch = (n, rule, note, cls) => '<div class="cv-branch"><div class="cv-rule"><i>' + n + '</i>' + rule + '</div>' + node(t('价格复核', 'Price review'), note, cls) + '</div>';
+  return '<div class="cv-flow">' + node(t('申请人', 'Applicant'), t('所有用户', 'All users'), 'line start', 'play') +
+    node(t('销售经理审批', 'Sales manager'), t('部门负责人', 'Dept. head'), 'line') +
+    '<div class="cv-split">' + icon('split') + t('按折扣率', 'By discount') + '</div><div class="cv-branches">' +
+    branch(1, t('折扣超过 15%', 'Over 15%'), t('财务中心', 'Finance Center'), 'hot') + branch(2, t('折扣超过 8%', 'Over 8%'), t('韩梅', 'Megan Hall')) + '</div></div>';
 };
 
 const database = () => {

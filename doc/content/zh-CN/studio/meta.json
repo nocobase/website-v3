@@ -24,6 +24,10 @@
         {
           "type": "page",
           "path": "intro/concepts"
+        },
+        {
+          "type": "page",
+          "path": "intro/best-practices"
         }
       ]
     },

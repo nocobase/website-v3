@@ -62,7 +62,34 @@ Run `pnpm nocobase approvals data options --json` to see the connections, busine
 
 Hooks run in a server sandbox and cannot access the server or make network requests, but they run with system-level database permissions and can read and write any table other than the approval's own tables, including records the person acting cannot access. That is why writing hooks needs the "Manage approval flows" permission (`approvalFlows.flows/manage`), which should be granted only to system administrators.
 
-Writing to external databases comes with Pro. It goes through an outbox and needs a receipt table prepared in the target database; failed writes are retried by an administrator in the request details. See [Cross-database writes](../../../manual/foundation/approvals/operations.md#cross-database-writes).
+To write to external databases, see [Cross-database writes](#cross-database-writes).
+
+### Cross-database writes
+
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+Hooks can write data to an external database (an external data source) at moments such as the end of an approval; this capability comes with Pro, and Community hooks write only to the application's main database. These writes run only after the approval's transaction commits. Meet the following prerequisites first; otherwise do not enable them.
+
+#### Prerequisites
+
+1. Every target database you write to must have the receipt table `approvalHookReceipts` created and registered in advance: a string primary key `id` holding at least 64 characters, and an integer field `affectedRows`.
+2. The application account has read, insert, update and delete permissions on the receipt table, and only the minimum needed permissions on the business tables. Use a rollback test to confirm that the receipt and the business write commit in the same transaction.
+3. Enable the concurrency service; with several instances, share one lock backend. Confirm that the application's background jobs run and audit transport works.
+4. Check the connections, tables, operations, fields and filters against the hook code, and review the data access in the confirmation dialog before enabling.
+
+#### Automatic and manual retries
+
+Each write is attempted at most three times; the first retry waits one second, and each later one doubles. If it still fails, the request's activity shows "External sync failed" with the sync ID, connection and target table.
+
+1. Restore the target database's connection and permissions first.
+2. An administrator with both "View all approvals" and "Manage approvals" clicks **Retry** on the original request. This retries only this request's failed sync; do not create another write-back task by hand, and do not delete receipts.
+3. When the request is denied or times out waiting for a lock, refresh and try again. A message that the retry was accepted only means it has started; check the receipt, affected rows and business records in the target database by the original sync ID, and confirm the activity shows it as completed.
+
+Administrators can view the automatic retry event `hook_outbox_retry` with `approvals documents events`; with auditing on, a manual retry is recorded as `approvalFlows.retryExternalSync`, with the operator, sync ID and result.
+
+#### Receipt cleanup
+
+Thirty days after a sync succeeds, its receipt is cleaned up in the background in batches of at most 100 per round; unconfirmed receipts are kept. When checking, look for cleanup warnings and delete permission on the target database; do not change sync states by hand.
 
 ### Call server functions
 
@@ -138,7 +165,7 @@ Use fixed table names where possible, so changes are easy to compare. The confir
 | --- | --- | --- | --- |
 | `todo` | A to-do becomes available, including when sequential review moves to the next person, and after a transfer or handler assignment | The task's handler | Approval, handling |
 | `urge` | A reminder is recorded (Pro) | The handler being reminded | Approval, handling |
-| `unassigned` | No handler is found and the step goes to an administrator to assign (Pro's `onEmpty: "admin"`) | Request administrators | Approval, handling |
+| `unassigned` | No handler is found and the step goes to an administrator to assign (Pro's `onEmpty: "admin"`) | Approval administrators | Approval, handling |
 | `cc` | A CC node sends copies | CC recipients | CC |
 | `approved` | The request is approved | The applicant | — |
 | `rejected` | The request is rejected | The applicant | — |

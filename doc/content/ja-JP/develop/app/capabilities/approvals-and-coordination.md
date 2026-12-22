@@ -59,7 +59,7 @@ pnpm nocobase approvals versions list <key> --json
 
 ## 商用増分拡張（`@nocobase/app-plugin-approvals-pro`）
 
-オンライン編集、高度なルーティング、代理承認、外部 DB 連携が必要な場合は、まずデザイナーのコードエディターが使う `@codemirror/*` と `@lezer/highlight` パッケージをインストールし（一覧は[クイックスタート](../../../manual/foundation/approvals/quickstart.md#プラグインを登録する)を参照）、Server、Client、CLI に `approvals`、続けて `approvals-pro` を登録し、`server/config/index.ts` で Community の `defineApprovalsConfig()` の **代わりに** `@nocobase/app-plugin-approvals-pro/server` の `defineApprovalsProConfig()` を組み込みます。
+オンライン編集、高度なルーティング、代理承認、外部 DB 連携が必要な場合は、まずデザイナーのコードエディターが使う `@codemirror/*` と `@lezer/highlight` パッケージをインストールし（一覧は[手動でインストールして登録する](../../../core/using-plugins/approvals/index.md#手動でインストールして登録する)を参照）、Server、Client、CLI に `approvals`、続けて `approvals-pro` を登録し、`server/config/index.ts` で Community の `defineApprovalsConfig()` の **代わりに** `@nocobase/app-plugin-approvals-pro/server` の `defineApprovalsProConfig()` を組み込みます。
 
 - **オンラインデザイナーと CLI 同期**：オンラインで候補バージョンを作成および編集でき（`flows/manage` は承認トランザクション内でシステム権限の DB フックを記述できる高リスク権限のため、システム管理者のみに付与してください）、`nocobase approvals pull`、`push`（開発環境のみ）、`status`、`diff`、`simulate` で同期できます。
 - **高度なルーティングと担当者指定**：投票しきい値（`mode: "vote"`、`passPercentage`/`passCount`）、承認者重複排除（`settings.dedupe`）、動的環境スコープ（`envScope` と `env.<name>.json`）、担当者不在ポリシー（`onEmpty: "admin" | "autoApprove"`）、承認者追加（`addSigner: "next" | "back"`）、転送（`actions.transfer`、`actions.delegate`）。

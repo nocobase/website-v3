@@ -12,9 +12,50 @@ For using and managing approvals, see [Approvals](../../../manual/foundation/app
 | `@nocobase/app-plugin-approvals` | Community | The approvals core: engine, approval center, approval management and local commands. Included in the default application template; needs to be registered |
 | `@nocobase/app-plugin-approvals-pro` | Pro | A commercial extension registered together with the Community plugin: designer, online Agent, sync commands, custom form pages and more |
 
-`pnpm nocobase plugin register approvals` (for Pro, `approvals approvals-pro`) writes the registration in three places: `server/plugins.ts`, `client/plugins.ts` and `cli/plugins.ts`. It also creates `server/config/approvals.ts` and registers the `approvals` section in `server/config/index.ts`; when Pro is registered too, that file uses `defineApprovalsProConfig()`. The command line registration also registers the build hook: without it the build can succeed, but the output leaves out the approval definitions. For the registration steps, see [Quick start](../../../manual/foundation/approvals/quickstart.md#register-the-plugins).
+`pnpm nocobase plugin register approvals` (for Pro, `approvals approvals-pro`) writes the registration in three places: `server/plugins.ts`, `client/plugins.ts` and `cli/plugins.ts`. It also creates `server/config/approvals.ts` and registers the `approvals` section in `server/config/index.ts`; when Pro is registered too, that file uses `defineApprovalsProConfig()`. The command line registration also registers the build hook: without it the build can succeed, but the output leaves out the approval definitions. For the registration steps, see [Install and register manually](#install-and-register-manually).
 
 The Approvals plugin shares no tables, routes or global names with the deprecated `@nocobase/app-plugin-approval` and `@nocobase/app-plugin-task-center`, so they can be installed in the same application; it neither reads nor migrates those plugins' data.
+
+## Install and register manually
+
+Usually an Agent does this; see [Quick start](../../../manual/foundation/approvals/quickstart.md). Follow these steps to do it yourself.
+
+The default application template already includes the Community approvals package, but does not enable it automatically. From the application root, run:
+
+```bash
+pnpm nocobase plugin register approvals
+```
+
+This command writes the registration in three places (server, client and command line), creates the approvals configuration file `server/config/approvals.ts` and registers it in `server/config/index.ts`, and syncs the approval Skills into the application repository. Add `--dry-run` to see which files it would change first.
+
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+For Pro features such as the designer and the online Agent, register in two steps. The Pro package is installed from the NocoBase commercial package registry, so first [configure the registry](../../developing-apps/overview.md#configure-the-commercial-package-registry) on the machine that runs the command.
+
+1. Install the packages used by the designer's code editor. They run in the application's own client, so keep them in its dependencies. pnpm installs missing peer dependencies by default; with that turned off, the client build fails when they are not listed:
+
+   ```bash
+   pnpm add @codemirror/commands @codemirror/lang-javascript @codemirror/lang-json @codemirror/language @codemirror/merge @codemirror/search @codemirror/state @codemirror/view @lezer/highlight
+   ```
+
+2. Register both plugins in one command, with the Community plugin first:
+
+   ```bash
+   pnpm nocobase plugin register approvals approvals-pro
+   ```
+
+   Use the same command in an application that already has Community registered; `server/config/approvals.ts` switches to the Pro configuration. If you have changed that file, the command keeps it and tells you. Switch it to `defineApprovalsProConfig()` yourself as shown in [Configuration and environment variables](cli.md#configuration-and-environment-variables).
+
+After registering, the application contains the following. If something is missing, run the registration command again:
+
+| Where | What you should see | If it is missing |
+| --- | --- | --- |
+| `package.json` | `@nocobase/app-plugin-approvals` in `dependencies` (and `@nocobase/app-plugin-approvals-pro` for Pro) | The plugin cannot be installed on deployment |
+| `server/plugins.ts`, `client/plugins.ts` | The Approvals plugin registered in both; for Pro, the Pro plugin registered in both | No approval center, approval management or approval APIs; Pro features work on one side only |
+| `cli/plugins.ts` | `@nocobase/app-plugin-approvals/cli` registered (and `@nocobase/app-plugin-approvals-pro/cli` for Pro) | No `approvals` commands; the build can succeed, but the output leaves out the approval definitions |
+| `server/config/approvals.ts`, `server/config/index.ts` | The first exports `defineApprovalsConfig()` (`defineApprovalsProConfig()` for Pro), and the second registers `approvals` | `config check` does not recognize the `approvals` settings; Pro reports missing settings at startup. Run the registration command above again to add them |
+
+Restart the application for the change to take effect.
 
 ## Approval center entry points
 

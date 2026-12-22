@@ -12,9 +12,50 @@ description: アプリ開発者向けの承認リファレンスです。プラ�
 | `@nocobase/app-plugin-approvals` | コミュニティ版 | 承認のコア: エンジン、承認センター、承認管理、ローカルコマンド。デフォルトのアプリテンプレートに含まれており、登録が必要 |
 | `@nocobase/app-plugin-approvals-pro` | プロフェッショナル版 | 商用拡張。コミュニティ版と一緒に登録する: デザイナー、オンラインエージェント、同期コマンド、カスタムフォームページなど |
 
-`pnpm nocobase plugin register approvals`（プロフェッショナル版は `approvals approvals-pro`）は `server/plugins.ts`、`client/plugins.ts`、`cli/plugins.ts` の 3 か所に登録を書き込みます。さらに `server/config/approvals.ts` を作成し、`server/config/index.ts` に `approvals` 設定セクションを登録します。プロフェッショナル版も登録する場合、設定ファイルは `defineApprovalsProConfig()` を使います。コマンドラインの登録ではビルドフックも同時に登録されます。これが欠けているとビルドは成功しますが、成果物に承認定義が含まれません。登録手順は[クイックスタート](../../../manual/foundation/approvals/quickstart.md#プラグインを登録する)を参照してください。
+`pnpm nocobase plugin register approvals`（プロフェッショナル版は `approvals approvals-pro`）は `server/plugins.ts`、`client/plugins.ts`、`cli/plugins.ts` の 3 か所に登録を書き込みます。さらに `server/config/approvals.ts` を作成し、`server/config/index.ts` に `approvals` 設定セクションを登録します。プロフェッショナル版も登録する場合、設定ファイルは `defineApprovalsProConfig()` を使います。コマンドラインの登録ではビルドフックも同時に登録されます。これが欠けているとビルドは成功しますが、成果物に承認定義が含まれません。登録手順は[手動でインストールして登録する](#手動でインストールして登録する)を参照してください。
 
 承認プラグインは、非推奨の `@nocobase/app-plugin-approval`、`@nocobase/app-plugin-task-center` とデータテーブル、ルート、グローバル名を共有しないため、同じアプリにインストールできます。この 2 つのプラグインのデータを読み込んだり移行したりはしません。
+
+## 手動でインストールして登録する
+
+通常はエージェントに任せます。[クイックスタート](../../../manual/foundation/approvals/quickstart.md)を参照してください。自分で行う場合は次の手順に従います。
+
+デフォルトのアプリテンプレートにはコミュニティ版の承認パッケージが含まれていますが、自動では有効になりません。アプリのルートディレクトリで次を実行します。
+
+```bash
+pnpm nocobase plugin register approvals
+```
+
+このコマンドはサーバー、クライアント、コマンドラインの 3 か所に登録を書き込み、承認の設定ファイル `server/config/approvals.ts` を作成して `server/config/index.ts` に登録し、承認のスキルをアプリリポジトリに同期します。どのファイルが変更されるかを先に確認したい場合は `--dry-run` を付けます。
+
+<span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span>
+
+デザイナーやオンラインエージェントなどのプロフェッショナル版の機能を使う場合は、次の 2 ステップで登録します。プロフェッショナル版のパッケージは NocoBase の商用パッケージ用認証済みレジストリーからインストールされるため、コマンドを実行するマシンで先に[認証済みレジストリーを設定](../../developing-apps/overview.md#商用パッケージの認証済みレジストリーを設定する)してください。
+
+1. デザイナーのコードエディターが使うパッケージをインストールします。これらはアプリ自身のクライアントで動作するため、アプリの依存関係に記載しておきます。pnpm は不足している peer 依存関係をデフォルトで自動インストールしますが、自動インストールを無効にしている場合、記載がないとクライアントのビルドが失敗します。
+
+   ```bash
+   pnpm add @codemirror/commands @codemirror/lang-javascript @codemirror/lang-json @codemirror/language @codemirror/merge @codemirror/search @codemirror/state @codemirror/view @lezer/highlight
+   ```
+
+2. 2 つのプラグインを 1 つのコマンドで登録し、コミュニティ版を先に書きます。
+
+   ```bash
+   pnpm nocobase plugin register approvals approvals-pro
+   ```
+
+   コミュニティ版をすでに登録しているアプリでも同じコマンドを使います。`server/config/approvals.ts` がプロフェッショナル版の設定に切り替わります。このファイルを変更している場合、コマンドはファイルを残して通知します。[コマンドラインと設定](cli.md#設定項目と環境変数)に従って、手動で `defineApprovalsProConfig()` に変更してください。
+
+登録すると、アプリには次の内容が入ります。足りないものがあれば、登録コマンドをもう一度実行します。
+
+| 場所 | 確認すべき内容 | 欠けている場合 |
+| --- | --- | --- |
+| `package.json` | `dependencies` に `@nocobase/app-plugin-approvals` がある（プロフェッショナル版は `@nocobase/app-plugin-approvals-pro` も） | デプロイ時にプラグインがインストールされない |
+| `server/plugins.ts`、`client/plugins.ts` | 両方に承認プラグインが登録されている。プロフェッショナル版は両方にプロフェッショナル版プラグインも登録されている | 承認センター、承認管理、承認 API がない。プロフェッショナル版の機能が片側でしか有効にならない |
+| `cli/plugins.ts` | `@nocobase/app-plugin-approvals/cli` が登録されている（プロフェッショナル版は `@nocobase/app-plugin-approvals-pro/cli` も） | `approvals` コマンドがない。ビルドは成功するが、成果物に承認定義が含まれない |
+| `server/config/approvals.ts`、`server/config/index.ts` | 前者が `defineApprovalsConfig()`（プロフェッショナル版は `defineApprovalsProConfig()`）をエクスポートし、後者に `approvals` が登録されている | `config check` が `approvals` の設定を認識しない。プロフェッショナル版は起動時に不足している設定項目を報告する。上の登録コマンドをもう一度実行すると補われる |
+
+アプリを再起動すると反映されます。
 
 ## 承認センターの入口
 

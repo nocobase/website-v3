@@ -3,8 +3,7 @@
   "pages": [
     {
       "type": "page",
-      "path": "overview",
-      "title": "概览"
+      "path": "overview"
     },
     {
       "type": "page",
@@ -29,10 +28,6 @@
     {
       "type": "page",
       "path": "manage"
-    },
-    {
-      "type": "page",
-      "path": "operations"
     },
     {
       "type": "page",

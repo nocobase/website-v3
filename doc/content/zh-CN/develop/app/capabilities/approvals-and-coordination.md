@@ -59,7 +59,7 @@ pnpm nocobase approvals versions list <key> --json
 
 ## 商业版增量扩展（`@nocobase/app-plugin-approvals-pro`）
 
-需要在线设计器、投票阈值、个人委托或外部系统回写时，先安装设计器代码编辑器依赖的 `@codemirror/*` 与 `@lezer/highlight` 包（清单见[快速开始](../../../manual/foundation/approvals/quickstart.md#注册插件)），再按顺序在 Server、Client 和 CLI 注册 `approvals` 与 `approvals-pro`，并在 `server/config/index.ts` 中使用 `@nocobase/app-plugin-approvals-pro/server` 导出的 `defineApprovalsProConfig()` **替代** 社区版 `defineApprovalsConfig()`：
+需要在线设计器、投票阈值、个人委托或外部系统回写时，先安装设计器代码编辑器依赖的 `@codemirror/*` 与 `@lezer/highlight` 包（清单见[手动安装与注册](../../../core/using-plugins/approvals/index.md#手动安装与注册)），再按顺序在 Server、Client 和 CLI 注册 `approvals` 与 `approvals-pro`，并在 `server/config/index.ts` 中使用 `@nocobase/app-plugin-approvals-pro/server` 导出的 `defineApprovalsProConfig()` **替代** 社区版 `defineApprovalsConfig()`：
 
 - **在线设计器与 CLI 同步**：支持在线编辑候选版本（`flows/manage` 权限属于高危权限，因为审批钩子在审批事务内拥有系统级数据库读写能力，仅授予系统管理员），并通过 `nocobase approvals pull`、`push`（仅限开发环境）、`status`、`diff`、`simulate` 与本地仓库同步。
 - **高级路由与审批人策略**：支持按票数或比例通过（`mode: "vote"`、`passPercentage`/`passCount`）、审批人去重（`settings.dedupe`）、动态环境范围（`envScope` 与 `env.<name>.json`）、空审批人策略（`onEmpty: "admin" | "autoApprove"`）、加签（`addSigner: "next" | "back"`）与转交（`actions.transfer`、`actions.delegate`）。

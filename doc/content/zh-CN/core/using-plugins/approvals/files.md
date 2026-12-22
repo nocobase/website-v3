@@ -181,7 +181,24 @@ approvals/
 }
 ```
 
-`env.<name>.json` 是专业版里某个环境的人员，由 `APPROVALS_ENV_FILE` 选择，见[多环境与人员](../../../manual/foundation/approvals/versions.md#多环境与人员)。
+`env.<name>.json` 是专业版里某个环境的人员。
+
+### 多环境的人员
+
+- 社区版只读 `env.json`，适合放开发和测试用的人员；正式环境的处理人建议按角色指定，人员变动时调整角色成员即可，不用交付新版本。两个版本都可以在开发环境里用 `pnpm nocobase approvals versions env set <key> <版本号> --file <json>` 给还没发起过审批单的版本指定人员。
+- 专业版可以按环境区分人员文件：用 `APPROVALS_ENV_FILE=prod`（或 `config.yml` 的 `approvals.env.file: prod`）选择 `env.prod.json`；没有选择时读 `env.json`；选中的文件不存在时不提供任何人员，也不会退回到 `env.json`。
+- 构建产物包含所有环境文件。专业版的每个非开发环境都要设置 `APPROVALS_ENV_FILE`，即使没有对应文件，否则会读 `env.json`，可能把同名的真实账号当成测试用户分配任务。
+- 真实人员不进 Git：`env.json` 只放测试用的合成账号。正式环境的人员在那个环境里由有“配置审批人员”权限的人选择。
+- 导入时人员文件里的用户名转换成目标环境的用户 ID。导入日志的 `unknownUsers` 列出找不到的用户名，`missing` 列出缺人员的环节；缺人员的版本不能使用，需要先补齐。
+
+部署前逐个环境核对人员：
+
+1. 用 `pnpm nocobase approvals people` 和 `pnpm nocobase approvals versions list <key> --json` 对照用户名和目标环境里的用户 ID。同名不能作为判断依据。
+2. 查看导入日志，逐一排查 `unknownUsers` 里被跳过的用户名：即使 `missing` 为空，也可能只匹配到了部分人员。
+3. 按 `missing` 列出的环节补人。流程仍是“指定人员”时，把名单清空会使版本无法使用。
+4. `check` 报 `ENV_UNUSED` 时，按指出的文件和字段删掉不再被流程引用的人员或范围，例如环节改成按角色处理后留下的名单。
+
+人员按“已有选择优先、交付只补空位”合并：线上已经选好的人不会被 Git 里的人员文件覆盖，交付只填补还空着的环节。如果当前定义和 Git 不同，只改人员文件也会让 Git 里的定义再交付一次。
 
 ## 测试用例
 

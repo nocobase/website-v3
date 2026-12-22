@@ -17,13 +17,13 @@ description: 审批的命令行、config.yml 配置项与环境变量、权限�
 | `people --q <名字>` | 社区版 | 按名字、用户名或邮箱查找用户，得到用户 ID |
 | `check [dir]` | 社区版 | 检查一个审批目录，或审批目录下的每个审批。`--offline` 只检查文件，`--env prod` 检查 `env.prod.json` 的人员（专业版），`--version <no>` 按已保存的人员检查而不交付。有错误时退出码为 1 |
 | `test [dir]` | 社区版 | 在临时 SQLite 数据库里运行 `tests/` 下的用例。`--only <id>`、`--tag <tag>` 选择用例。用例失败时退出码为 1 |
-| `versions list <key>` | 社区版 | 列出版本、当前版本、状态、冻结和 revision |
-| `versions env set <key> <no> --file <json>` | 社区版 | 设置未冻结版本的人员，需带最新 revision |
+| `versions list <key>` | 社区版 | 列出版本、当前版本、状态、是否发起过审批单和 revision |
+| `versions env set <key> <no> --file <json>` | 社区版 | 给还没发起过审批单的版本设置人员，需带最新 revision |
 | `build` | 社区版 | 构建钩子：检查全部审批并复制到 `dist/approvals/`，生成 `manifest.json`。注册 CLI 后随 `pnpm build` 自动运行 |
 | `verify <dir>` | 社区版 | 核对解压后的部署产物里的审批与当前检出和构建清单是否一致 |
 | `simulate <key> <no> --file <json>` | 专业版 | 按给定的申请人和字段值计算路径、处理人和事件，不产生审批单 |
 | `diff <key> <no>` | 专业版 | 和父版本比较；`--against <no>` 和指定版本比较，`--dir <path>` 和本地目录比较 |
-| `pull <key>`、`status <key>`、`push <key>` | 专业版 | 本地目录与版本同步，见[本地与线上同步](../../../manual/foundation/approvals/versions.md#本地与线上同步) |
+| `pull <key>`、`status <key>`、`push <key>` | 专业版 | 本地目录与版本同步，见[本地与版本同步](#本地与版本同步) |
 
 ### 应用 CLI 命令
 
@@ -41,6 +41,58 @@ description: 审批的命令行、config.yml 配置项与环境变量、权限�
 | 审批单 | `approvals documents list / get / events / retry-external-sync`、`tasks list / groups / counts`、`start-form`、`preview-path` |
 
 导入、使用版本、启用审批、删除和处理审批单的接口拒绝 Agent 调用。
+
+## 随应用构建和导入
+
+### 检查、测试和构建
+
+在应用根目录依次运行：
+
+```bash
+pnpm nocobase approvals check approvals/expense-claim --offline
+pnpm nocobase approvals check approvals/expense-claim
+pnpm nocobase approvals test approvals/expense-claim
+pnpm build
+```
+
+- `check --offline` 只检查文件，不认识[按部门和上级选人](files.md#按部门和上级选人)，也读不到[服务端函数](hooks.md#调用服务端函数)的返回类型；不带 `--offline` 时加载应用，还会对照开发数据库检查角色和人员。有错误时命令以非零状态退出，只有警告时不会。
+- `test` 在临时数据库里用测试人员运行 `tests/` 下的用例，不碰应用数据。
+- `pnpm build` 会再检查一遍所有审批，有错误时构建失败；通过后把 `approvals/` 复制到 `dist/approvals/`，并生成 `manifest.json`，记录每个审批的内容 hash 和构建时的提交号。
+
+社区版检查时，专业版才有的文件和配置项（例如 `env.prod.json`、`notifications.json`、`steps/`、投票）报 `FEATURE_UNAVAILABLE`，整个审批包不会导入。注册专业版插件，或删掉这些内容；值为 `false` 的专业版配置项也要整项删除。
+
+发布前可以在干净的检出里运行 `sh .agents/skills/nocobase-app-plugin-approvals/scripts/verify-build.sh`：它构建应用、解压产物，再核对产物里的审批定义和源码一致。只部署构建成功的产物。
+
+### 启动时导入
+
+开启启动导入（`approvals.import.enabled`，默认开启）时，应用每次启动都检查部署目录里的所有审批：
+
+- **新的审批**：导入为 V1，作为当前版本，审批保持停用。
+- **有变化的交付**：生成一个候选，或复用内容相同的已有候选，当前版本不变。
+- **没有变化的交付**：跳过。同一份交付反复重启只处理一次；只改了提交号或测试用例不算变化。
+- **读不了或导入失败的审批**：在启动日志里按 key 记录，当前版本保持不变，其余审批照常导入。
+
+删除一个交付生成的候选，等于放弃这次交付：同一个包重启也不会再生成它。需要找回时，交付一份内容或人员不同的定义；专业版也可以显式导入这个审批包。
+
+专业版在版本历史的“Git 交付记录”里查看导入结果。社区版看启动日志，版本来源用 `pnpm nocobase approvals versions list <key> --json` 查看（`origin.commit` 和 `hash`），可与 `dist/approvals/manifest.json` 对照。
+
+## 本地与版本同步
+
+<span class="edition-badge professional" title="适用于专业版和企业版">专业版+</span>
+
+同步命令需要在 `cli/plugins.ts` 里同时登记两个审批插件的命令。它们在应用仓库里运行，读写本地文件和本地应用连接的数据库，不会连到正式环境。这里的“线上版本”指这个数据库里的版本，例如你在本地应用的设计器里改过的版本：
+
+| 命令 | 作用 |
+| --- | --- |
+| `pnpm nocobase approvals pull <key> --version <no>` | 把指定版本拉到 `approvals/<key>/` 并建立绑定；`--current` 选当前版本，`--dir <path>` 指定目录 |
+| `pnpm nocobase approvals pull <key> --version <no> --bind` | 已有 Git 源码时只建立绑定，保留本地文件 |
+| `pnpm nocobase approvals status <key>` | 查看本地文件和绑定版本各自的改动 |
+| `pnpm nocobase approvals push <key>` | 把本地文件写回绑定的版本，保留目标环境的人员配置 |
+| `pnpm nocobase approvals push <key> --as version` | 把目录作为一个新的候选版本交付，等人选择使用 |
+
+两边都改过时，`push` 和 `pull` 会提示冲突：先备份本地改动，把线上版本拉到另一个目录比较合并，再用 `pull --version <no> --bind` 重新绑定，然后检查和测试。`push` 和 `pull` 不写人员文件。
+
+正式环境里改过的审批，用设计器导出审批包后合并到仓库，见[线上改过流程，怎样合回仓库](../../../manual/foundation/approvals/versions.md#线上改过流程怎样合回仓库)。
 
 ## 配置项与环境变量
 
@@ -100,7 +152,7 @@ export default approvals;
 | --- | --- | --- | --- |
 | 审批流程（`approvalFlows.flows`） | 查看审批流程（`view`） | 打开审批管理的“流程”页签和设计器（社区版为只读视图），查看审批、版本和设置 | 可以 |
 | | 管理审批流程（`manage`） | 新建和设计审批、编写钩子和自定义页面代码、运行测试、导入和使用版本、启停审批。角色编辑器把它标为高风险，相当于系统管理员 | 可以修改候选版本；使用版本和启停审批只能由人 |
-| | 配置审批人员（`configure`） | 给未冻结的版本指定本环境的人员，只能通过导入修改定义的环境也可以 | 可以 |
+| | 配置审批人员（`configure`） | 给还没发起过审批单的版本指定本环境的人员，只能通过导入修改定义的环境也可以 | 可以 |
 | | 删除审批流程（`delete`） | 删除没用过的非当前版本，删除没有审批单的审批 | 只能由人 |
 | 审批（`approvalFlows.documents`） | 查看全部审批（`view`） | 打开审批管理的“单据”页签，查看全部审批单和详情 | — |
 | | 管理审批（`manage`） | 终止审批单，执行允许管理员使用的自定义操作；专业版还可以转交（管理员）、指定处理人、重试外部同步 | 只能由人 |
@@ -113,7 +165,7 @@ export default approvals;
 | --- | --- |
 | `NOT_INITIATOR` | 不在当前版本的发起人范围内 |
 | `NOT_PARTICIPANT` | 不是这张审批单的申请人、处理人、抄送人，也没有查看全部审批单的权限 |
-| `APPROVAL_DISABLED` | 审批已停用，或当前版本还没有启用 |
+| `APPROVAL_DISABLED` | 审批没有启用 |
 | `ACTION_NOT_ALLOWED` | 节点没有开启这个操作（拒绝、转交、加签） |
 | `WITHDRAW_NOT_ALLOWED` | 撤回规则不允许撤回 |
 | `COMMENT_REQUIRED` | 这个操作必须填写意见 |
@@ -126,7 +178,7 @@ export default approvals;
 | `HOOK_FAILED` | 钩子编译或执行失败，查看诊断和日志 |
 | `DRAFT_CHANGED` | 版本的 revision 已过期，重新读取并合并后再保存 |
 | `VERSION_ACTIVE` | 已启用审批的当前版本不能由 Agent 直接修改：复制为新版本、切换版本或停用审批 |
-| `VERSION_FROZEN` | 版本已冻结，不能再改定义或人员；交付新版本，或（专业版）复制后修改副本 |
+| `VERSION_FROZEN` | 版本已经发起过审批单，不能再改定义或人员；交付新版本，或（专业版）复制后修改副本 |
 | `ENV_MISSING` | 某个环节缺少指定人员，补齐后才能使用这个版本 |
 | `ENV_UNUSED` | 人员文件里有流程不再引用的人员或范围，按指出的文件和字段删掉 |
 | `DRAFT_HAS_ERRORS` | 版本有检查错误，不能模拟或使用 |
@@ -140,3 +192,25 @@ export default approvals;
 | `APPROVAL_BUSY` | 这个审批正在导入或切换版本，稍后重试 |
 | `UI_COMPILE`、`UI_IMPORT` | 自定义页面编译失败，或导入了未在 `ui.packages` 中列出的包 |
 | `INVALID_PACKAGE` | 上传的审批包不是可读的 ZIP、路径不安全或缺少审批目录 |
+
+## 常见报错
+
+### 检查报 `FEATURE_UNAVAILABLE`
+
+审批包用到了当前注册的插件没有提供的文件、字段或选项，例如社区版里的 `env.prod.json`、`notifications.json`、`steps/`、投票或转交设置。按报出的文件、行列和 JSON 指针检查拼写；确实需要时注册专业版插件，否则连同键一起删掉这些配置，即使值为 `false`。社区版里有这类错误的审批包不会导入。
+
+### `config check` 说 `approvals` 不是已知配置段，`config set approvals.…` 报 `UNKNOWN_KEY`
+
+应用还没有登记审批的配置段。没登记时审批插件照样读取这一段，只是配置命令不认识它。重新运行 `pnpm nocobase plugin register approvals`（专业版为 `approvals approvals-pro`）会补上 `server/config/approvals.ts` 和登记，之后两个命令就会校验审批配置。见[配置项与环境变量](#配置项与环境变量)。
+
+### 启动日志提示 `editable` 或 `import.activate` 不再生效
+
+这些配置项已经移除，`draft`、`activateOnSave` 也一样。在线修改和 Git 交付在每个环境都可以并存，由权限决定谁能在线修改；每次交付都生成候选、由人选择使用。删掉这些配置项即可。`import.only` 已弃用，不再限制导入。
+
+### 改了 `config.yml` 的 `approvals.ui.packages` 不生效
+
+部署里设置了环境变量 `APPROVALS_UI_PACKAGES` 时，它会整个替换 `config.yml` 里的列表，要改环境变量。其他 `APPROVALS_*` 变量同理，环境变量优先。
+
+### 启动时报 `APPROVALS_… is set but empty`
+
+部署里定义了这个环境变量但没有填值。空变量既不会沿用 `config.yml` 的值，也不会退回默认值。去掉这个变量就使用 `config.yml` 的设置，或者给它填上值。

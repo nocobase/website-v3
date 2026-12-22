@@ -12,7 +12,7 @@ description: "steps/*.tsx で承認のステップのフォームページを書
 
 フォームページは実行中のアプリがコンパイルし、フォームページとホストページは同じ `@nocobase/approval-ui` を共有する必要があります。これはプロフェッショナル版プラグインが提供する Vite プラグイン（`@nocobase/app-plugin-approvals-pro/vite`）が担います。
 
-NocoBase 3 のテンプレートで作成したアプリでは手動の設定は不要です。テンプレートの `vite.config.ts` が `loadAppVitePlugins()` を呼び出し、`client/plugins.ts` に登録済みのプラグインの Vite プラグインを自動で読み込むため、[プロフェッショナル版プラグインを登録](../../../manual/foundation/approvals/quickstart.md#プラグインを登録する)すれば有効になります。
+NocoBase 3 のテンプレートで作成したアプリでは手動の設定は不要です。テンプレートの `vite.config.ts` が `loadAppVitePlugins()` を呼び出し、`client/plugins.ts` に登録済みのプラグインの Vite プラグインを自動で読み込むため、[プロフェッショナル版プラグインを登録](index.md#手動でインストールして登録する)すれば有効になります。
 
 アプリの `vite.config.ts` が変更されていて `loadAppVitePlugins()` を呼び出していない場合は、テンプレートと同じ書き方で `plugins` 配列に戻します。
 

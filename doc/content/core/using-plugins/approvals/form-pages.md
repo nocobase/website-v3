@@ -12,7 +12,7 @@ An Agent can write the page for you (click **Customize the interface with the Ag
 
 The running application compiles form pages, and form pages must share one copy of `@nocobase/approval-ui` with the host page. The Vite plugin from the Pro plugin (`@nocobase/app-plugin-approvals-pro/vite`) takes care of that.
 
-Applications created from a NocoBase 3 template need no manual setup: the template's `vite.config.ts` calls `loadAppVitePlugins()`, which loads the Vite plugins of the plugins registered in `client/plugins.ts`, so it takes effect once you [register the Pro plugin](../../../manual/foundation/approvals/quickstart.md#register-the-plugins).
+Applications created from a NocoBase 3 template need no manual setup: the template's `vite.config.ts` calls `loadAppVitePlugins()`, which loads the Vite plugins of the plugins registered in `client/plugins.ts`, so it takes effect once you [register the Pro plugin](index.md#install-and-register-manually).
 
 If your `vite.config.ts` has been changed and no longer calls `loadAppVitePlugins()`, add it back to the `plugins` array the way the template does:
 

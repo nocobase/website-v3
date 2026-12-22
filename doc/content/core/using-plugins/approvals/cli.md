@@ -17,13 +17,13 @@ Run `pnpm nocobase approvals <command>` in the application repository root. Thes
 | `people --q <name>` | Community | Finds users by name, username or email to get user IDs |
 | `check [dir]` | Community | Checks one approval directory, or every approval under the approval directory. `--offline` checks only the files, `--env prod` checks the people in `env.prod.json` (Pro), `--version <no>` checks against saved people without delivering. Exit code 1 on errors |
 | `test [dir]` | Community | Runs the test cases under `tests/` in a temporary SQLite database. `--only <id>` and `--tag <tag>` choose test cases. Exit code 1 when a test case fails |
-| `versions list <key>` | Community | Lists versions, the current version, status, frozen state and revision |
-| `versions env set <key> <no> --file <json>` | Community | Sets the people of an unfrozen version; needs the latest revision |
+| `versions list <key>` | Community | Lists versions, the current version, status, whether it has had a request, and revision |
+| `versions env set <key> <no> --file <json>` | Community | Sets the people of a version that has not had a request; needs the latest revision |
 | `build` | Community | The build hook: checks all approvals, copies them to `dist/approvals/` and generates `manifest.json`. Runs automatically with `pnpm build` once the CLI is registered |
 | `verify <dir>` | Community | Confirms that the approvals in an unpacked deployment output match the current checkout and the build manifest |
 | `simulate <key> <no> --file <json>` | Pro | Computes the path, handlers and events for a given applicant and field values, without creating a request |
 | `diff <key> <no>` | Pro | Compares with the parent version; `--against <no>` compares with a given version, `--dir <path>` with a local directory |
-| `pull <key>`, `status <key>`, `push <key>` | Pro | Syncs a local directory with a version; see [Sync local files with the application](../../../manual/foundation/approvals/versions.md#sync-local-files-with-the-application) |
+| `pull <key>`, `status <key>`, `push <key>` | Pro | Syncs a local directory with a version; see [Sync local files with a version](#sync-local-files-with-a-version) |
 
 ### Application CLI commands
 
@@ -41,6 +41,58 @@ Once the Pro plugin is registered, the running application provides `approvals �
 | Requests | `approvals documents list / get / events / retry-external-sync`, `tasks list / groups / counts`, `start-form`, `preview-path` |
 
 The APIs for importing, using versions, enabling approvals, deleting and handling requests reject calls from Agents.
+
+## Build and import with the application
+
+### Check, test and build
+
+From the application root, run in order:
+
+```bash
+pnpm nocobase approvals check approvals/expense-claim --offline
+pnpm nocobase approvals check approvals/expense-claim
+pnpm nocobase approvals test approvals/expense-claim
+pnpm build
+```
+
+- `check --offline` checks only the files. It does not recognize [people chosen by department or superior](files.md#choose-people-by-department-or-superior), and it cannot see the return types of [server functions](hooks.md#call-server-functions). Without `--offline` it loads the application and also checks roles and people against the development database. With errors the command exits with a non-zero status; with only warnings it does not.
+- `test` runs the test cases under `tests/` in a temporary database with test people, without touching application data.
+- `pnpm build` checks all approvals again and fails on errors. When they pass, it copies `approvals/` to `dist/approvals/` and generates `manifest.json`, which records each approval's content hash and the commit at build time.
+
+In a Community check, files and settings only Pro has (such as `env.prod.json`, `notifications.json`, `steps/` and voting) are reported as `FEATURE_UNAVAILABLE`, and the whole approval package is not imported. Register the Pro plugin or remove them; Pro settings whose value is `false` must also be removed entirely.
+
+Before releasing, you can run `sh .agents/skills/nocobase-app-plugin-approvals/scripts/verify-build.sh` in a clean checkout: it builds the application, unpacks the output, and confirms that the approval definitions in the output match the source. Deploy only output from a successful build.
+
+### Import at startup
+
+With import at startup on (`approvals.import.enabled`, on by default), the application checks every approval in the deployment directory each time it starts:
+
+- **A new approval** is imported as V1 and becomes the current version, with the approval left disabled.
+- **A changed delivery** creates a candidate, or reuses an existing candidate with the same content; the current version does not change.
+- **An unchanged delivery** is skipped. The same delivery is processed only once across repeated restarts; a change in only the commit or the test cases does not count as a change.
+- **An approval that cannot be read or fails to import** is logged by key in the startup log; its current version stays the same, and the other approvals are imported as usual.
+
+Deleting a candidate created by a delivery discards that delivery: restarting with the same package does not create it again. To get it back, deliver a definition with different content or people; with Pro you can also import the approval package explicitly.
+
+In Pro, read the import results under Git deliveries in the version history. In Community, read the startup log, and view a version's origin with `pnpm nocobase approvals versions list <key> --json` (`origin.commit` and `hash`), which you can compare with `dist/approvals/manifest.json`.
+
+## Sync local files with a version
+
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+The sync commands need the commands of both approval plugins registered in `cli/plugins.ts`. They run in the application repository and read and write local files and the database your local application is connected to; they never connect to production. "Online version" here means a version in that database, such as one you changed in the designer of your local application:
+
+| Command | What it does |
+| --- | --- |
+| `pnpm nocobase approvals pull <key> --version <no>` | Pulls the given version into `approvals/<key>/` and binds to it; `--current` picks the current version, `--dir <path>` sets the directory |
+| `pnpm nocobase approvals pull <key> --version <no> --bind` | Only binds, keeping the local files, when Git source already exists |
+| `pnpm nocobase approvals status <key>` | Shows changes on each side: the local files and the bound version |
+| `pnpm nocobase approvals push <key>` | Writes the local files back to the bound version, keeping the target environment's people settings |
+| `pnpm nocobase approvals push <key> --as version` | Delivers the directory as a new candidate version, waiting for a person to choose to use it |
+
+When both sides have changed, `push` and `pull` report a conflict: back up your local changes, pull the online version into another directory to compare and merge, then bind again with `pull --version <no> --bind`, and check and test. `push` and `pull` do not write people files.
+
+For an approval changed in production, export its package from the designer and merge it into the repository; see [Bring online changes back to the repository](../../../manual/foundation/approvals/versions.md#bring-online-changes-back-to-the-repository).
 
 ## Configuration and environment variables
 
@@ -100,7 +152,7 @@ Approval permissions are granted in **System settings › Roles & permissions**:
 | --- | --- | --- | --- |
 | Approval flows (`approvalFlows.flows`) | View approval flows (`view`) | Open the "Flows" tab of approval management and the designer (a read-only view in Community), and view approvals, versions and settings | Yes |
 | | Manage approval flows (`manage`) | Create and design approvals, write hook and custom page code, run tests, import and use versions, enable and disable approvals. The role editor marks it as high risk; it is equivalent to system administrator | Can change candidate versions; only people can use versions and enable or disable approvals |
-| | Configure approval participants (`configure`) | Assign this environment's people to unfrozen versions, including in environments where definitions can only be changed by import | Yes |
+| | Configure approval participants (`configure`) | Assign this environment's people to versions that have not had a request, including in environments where definitions can only be changed by import | Yes |
 | | Delete approval flows (`delete`) | Delete unused non-current versions, and approvals with no requests | People only |
 | Approvals (`approvalFlows.documents`) | View all approvals (`view`) | Open the "Items" tab of approval management and view all requests and their details | — |
 | | Manage approvals (`manage`) | Terminate requests and run custom actions that allow administrators; with Pro, also transfer (as administrator), assign handlers and retry external sync | People only |
@@ -113,7 +165,7 @@ Pro adds its own actions to these two resources, such as task handover, and pers
 | --- | --- |
 | `NOT_INITIATOR` | Not among the current version's applicants |
 | `NOT_PARTICIPANT` | Not the applicant, a handler or a CC recipient of this request, and without permission to view all requests |
-| `APPROVAL_DISABLED` | The approval is disabled, or the current version is not yet enabled |
+| `APPROVAL_DISABLED` | The approval is not enabled |
 | `ACTION_NOT_ALLOWED` | The node does not have this action turned on (reject, transfer, add signer) |
 | `WITHDRAW_NOT_ALLOWED` | The withdraw rule does not allow withdrawing |
 | `COMMENT_REQUIRED` | This action requires a comment |
@@ -126,7 +178,7 @@ Pro adds its own actions to these two resources, such as task handover, and pers
 | `HOOK_FAILED` | A hook failed to compile or run; read the diagnostics and logs |
 | `DRAFT_CHANGED` | The version's revision is out of date; read it again and merge before saving |
 | `VERSION_ACTIVE` | An Agent cannot change the current version of an enabled approval directly: copy it as a new version, switch versions or disable the approval |
-| `VERSION_FROZEN` | The version is frozen, and its definition and people can no longer be changed; deliver a new version, or (Pro) copy it and change the copy |
+| `VERSION_FROZEN` | The version has had a request, and its definition and people can no longer be changed; deliver a new version, or (Pro) copy it and change the copy |
 | `ENV_MISSING` | A step is missing named people; fill them in before using this version |
 | `ENV_UNUSED` | The people file has people or scopes the flow no longer references; remove them at the file and field it points to |
 | `DRAFT_HAS_ERRORS` | The version has check errors and cannot be simulated or used |
@@ -140,3 +192,25 @@ Pro adds its own actions to these two resources, such as task handover, and pers
 | `APPROVAL_BUSY` | This approval is being imported or switching versions; try again later |
 | `UI_COMPILE`, `UI_IMPORT` | A custom page failed to compile, or imported a package not listed in `ui.packages` |
 | `INVALID_PACKAGE` | The uploaded approval package is not a readable ZIP, has an unsafe path or lacks an approval directory |
+
+## Common errors
+
+### The check reports `FEATURE_UNAVAILABLE`
+
+The approval package uses a file, field or option that the currently registered plugins do not provide, such as `env.prod.json`, `notifications.json`, `steps/`, voting or transfer settings in Community. Check the spelling at the reported file, line and column, and JSON pointer; if you really need it, register the Pro plugin, otherwise remove these settings together with their keys, even if the value is `false`. In Community, an approval package with such errors is not imported.
+
+### `config check` says `approvals` is not a known section, and `config set approvals.…` reports `UNKNOWN_KEY`
+
+The application has not registered the approvals configuration section. Without registration, the Approvals plugin still reads this section, but the configuration commands do not recognize it. Run `pnpm nocobase plugin register approvals` again (`approvals approvals-pro` for Pro) to add `server/config/approvals.ts` and its registration; both commands then validate the approvals configuration. See [Configuration and environment variables](#configuration-and-environment-variables).
+
+### The startup log says `editable` or `import.activate` no longer takes effect
+
+These settings have been removed, as have `draft` and `activateOnSave`. Online changes and Git delivery coexist in every environment, and permissions decide who can change things online; every delivery creates a candidate that a person chooses to use. Just remove these settings. `import.only` is deprecated and no longer limits imports.
+
+### Changing `approvals.ui.packages` in `config.yml` has no effect
+
+When the deployment sets the environment variable `APPROVALS_UI_PACKAGES`, it replaces the whole list in `config.yml`, so change the environment variable. The same goes for other `APPROVALS_*` variables: environment variables take precedence.
+
+### Startup reports `APPROVALS_… is set but empty`
+
+The deployment defines this environment variable without a value. An empty variable neither keeps the `config.yml` value nor falls back to the default. Remove the variable to use the `config.yml` setting, or give it a value.

@@ -1,6 +1,34 @@
 # Approvals guide verification (2026-12-20, updated 2026-12-22)
 
-The guide describes the next plugin release. The section "Next release" is the current record; the sections after it record the earlier runs on the published packages, and their screenshots have been replaced.
+The guide describes the next plugin release. The sections "Guide restructure" and "Next release" are the current record; the sections after it record the earlier runs on the published packages, and their screenshots have been replaced.
+
+## Guide restructure (2026-12-22)
+
+The guide now leads with what readers want to do and leaves commands to the developer reference. The operations page was never published and has been removed; what developers need from it (external writes) is in `core/using-plugins/approvals/hooks.md`, and its former URLs lead to the overview.
+
+### Sources
+
+- nocobase/nocobase3-pro `f147d886e` (the head of nocobase3-pro#532, not merged; submodule nocobase/nocobase `9015f4c37d1`), running the example package from docs-examples-v3 `5d8a124` on a fresh SQLite database.
+- `agent-create-request`, `agent-designer-request` and `agent-reply` show a real conversation on the preview of commit `f147d88`. `agent-reply` keeps the top 1195 of 1800 pixel rows, because the end of the reply contains an internal preview address. Nothing in the pictures was changed.
+- `agent-review-*` show the expense claim example, not the result of that conversation. The numbered frames were added afterwards. The change summary contains a few Chinese texts because the example's zh-CN locale file is part of the change.
+
+### Checked in the running application
+
+- V1 and V2 of the example were imported with no unknown or missing people.
+- **Run tests** in the designer on V2: 3 passed, 0 failed.
+- Word template: the sample was downloaded from the designer and uploaded again, 29 variables were recognized, and availability was limited to approved requests.
+- **Print** on an approved request: the Standard document and the Word template both show a preview.
+
+### Not verified
+
+- Printing from the browser, the downloaded Word file, the Full process signatures and the activity entry for printing: described from the source of nocobase3-pro#532.
+- The prompts for installing Pro and for merging an exported package were not run with an Agent.
+
+### To recapture or check again
+
+- Recapture `use-version`, `enable-version`, `git-deliveries` and `agent-review-changes` once the version wording change (nocobase#12457, nocobase3-pro#542) is merged. They still show "Enable" for a version, "Not enabled yet" or "Frozen".
+- Check `agent-create-request`, `agent-reply`, `admin-flows` and `designer-assignee` against the same change.
+- Check `designer-basic`, `designer-print`, `designer-print-template`, `print-dialog`, `print-word`, `task-more-menu` and the printing text once nocobase3-pro#532 is merged.
 
 ## Next release (2026-12-22)
 

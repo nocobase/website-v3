@@ -181,7 +181,24 @@ Each language has one flat text file; start with the application's default langu
 }
 ```
 
-`env.<name>.json` holds the people for one environment in Pro, selected by `APPROVALS_ENV_FILE`; see [Environments and people](../../../manual/foundation/approvals/versions.md#environments-and-people).
+`env.<name>.json` holds the people for one environment in Pro.
+
+### People in several environments
+
+- Community reads only `env.json`, which suits people for development and testing; for production handlers, we recommend assigning by role, so when people change you only adjust role members instead of delivering a new version. In both editions you can assign people to a version that has not had a request in the development environment with `pnpm nocobase approvals versions env set <key> <version> --file <json>`.
+- Pro can use a different people file per environment: `APPROVALS_ENV_FILE=prod` (or `approvals.env.file: prod` in `config.yml`) selects `env.prod.json`; without a selection, `env.json` is read; when the selected file does not exist, no people are provided, and it does not fall back to `env.json`.
+- The build output includes every environment file. With Pro, set `APPROVALS_ENV_FILE` in every non-development environment, even if there is no matching file; otherwise `env.json` is read, and a real account with the same name as a test user may be assigned tasks.
+- Real people do not go into Git: `env.json` holds only synthetic test accounts. Production people are chosen in that environment by someone with the "Configure approval participants" permission.
+- On import, usernames in the people file are converted to user IDs in the target environment. The import log's `unknownUsers` lists usernames that were not found, and `missing` lists steps without people; a version missing people cannot be used until they are filled in.
+
+Before deploying, check people environment by environment:
+
+1. Use `pnpm nocobase approvals people` and `pnpm nocobase approvals versions list <key> --json` to match usernames with user IDs in the target environment. A matching name is not proof.
+2. Read the import log and look into each skipped username in `unknownUsers`: even when `missing` is empty, only some people may have matched.
+3. Fill in people for the steps listed in `missing`. While a step is still set to named people, clearing its list makes the version unusable.
+4. When `check` reports `ENV_UNUSED`, remove the people or scopes the flow no longer references, at the file and field it points to, such as a list left over after a step switched to role-based handling.
+
+People are merged by "existing choices win, deliveries only fill gaps": people already chosen online are not overwritten by the people files in Git; a delivery only fills steps that are still empty. If the current definition differs from Git, changing only a people file also delivers the definition in Git again.
 
 ## Test cases
 

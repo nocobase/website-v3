@@ -27,7 +27,7 @@ const APPROVAL_PAGE_TARGETS: Record<string, string> = {
   'versions/': 'manual/foundation/approvals/versions/',
   'participate/': 'manual/foundation/approvals/participate/',
   'manage/': 'manual/foundation/approvals/manage/',
-  'operations/': 'manual/foundation/approvals/operations/',
+  'operations/': 'manual/foundation/approvals/overview/',
   'faq/': 'manual/foundation/approvals/faq/',
   'actions-and-extensions/': 'core/using-plugins/approvals/actions/',
   'form-pages/': 'core/using-plugins/approvals/form-pages/',

@@ -1,84 +1,78 @@
 ---
-title: Manage approval requests
-description: View all approval requests, terminate requests, handle requests waiting for a handler and failed external sync, hand over a person's to-dos, and set notification texts; learn the management capabilities of Community and Pro.
+title: Approval management
+description: For approval administrators. See the progress of every approval and request, deal with stuck requests, terminate requests, and hand over to-dos when someone leaves or changes jobs.
 ---
 
-Approval management is in **System settings › Approvals** (`/settings/approvals`), with these tabs:
+Approval management is for approval administrators. It shows every approval and request in the application, so you can:
 
-| Tab | URL | Contents | Permission needed |
-| --- | --- | --- | --- |
-| Flows | `/settings/approvals/flows` | All approvals and their versions, and each approval's enable switch | View approval flows |
-| Items | `/settings/approvals/items` | All approval requests | View all approvals |
-| Tools (Pro) | `/settings/approvals/tools` | Task handover | View all approvals and Hand over tasks |
+- see which step a request is at and how long it has waited;
+- deal with requests that are stuck because no handler was found or a sync failed;
+- terminate requests that should not go on;
+- hand over to-dos when someone leaves or changes jobs.
 
-When opened, people with "View approval flows" land on the "Flows" tab, and others land on the request list; people with neither do not see this setting.
+Open it in **System settings › Approvals**. If you only handle your own approvals, the [approval center](participate.md) is all you need.
 
-The actions on this page need the following permissions, checked in the "Approvals" row on the "System settings" tab of **System settings › Roles & permissions**:
+## Permissions you need
 
-| Permission | What it allows |
+On the System settings tab of **System settings › Roles & permissions**, grant the role the permissions under Approvals:
+
+| What you want to do | Permission needed |
 | --- | --- |
-| View all approvals (`view` on `approvalFlows.documents`) | View all requests and their details, with every field used shown read-only |
-| Manage approvals (`manage`) | Terminate requests; with Pro, also transfer (as administrator), assign handlers, retry external sync, and remind without the rate limit |
-| Hand over tasks (`handover`, Pro) | Hand over a person's to-dos; also needs "View all approvals" |
+| View approvals and versions | View approval flows |
+| Change flows, use versions, enable approvals | Manage approval flows |
+| View all requests | View all approvals |
+| Terminate, transfer, assign handlers, retry a sync | View all approvals, Manage approvals |
+| Hand over to-dos (Pro) | View all approvals, Hand over tasks |
 
-"Manage approvals" and "Hand over tasks" can only be granted to people, not to Agents. For the full permission list, see [Command line and configuration](../../../core/using-plugins/approvals/cli.md#permissions).
+"Manage approval flows" is equivalent to system administrator permission. Grant it only to system administrators.
 
-## Approval request list
+## See progress
 
-The request list (`/settings/approvals/items`) has tabs by status: "In progress", "Returned", "Finished" and "All". You can filter by approval and version, search by number, title or applicant, and sort by longest waiting, most recently submitted or most recently finished. Filters and the page number are kept when you return from the details. With only "View all approvals" and not "View approval flows", you cannot filter by approval and version.
+Open the Items tab to view requests by status. You can also filter by approval, or search by number, title or applicant. Sort by Waiting longest to see the slowest ones first.
 
-Each row shows the request title, its approval, the applicant, status, current step and handlers, waiting time and version. Click a row to open the request details. Administrators with the "Manage approvals" permission can **Terminate** from the **More actions** menu in the details header (on mobile, from **More** at the bottom), and run [custom actions](../../../core/using-plugins/approvals/actions.md) that allow administrators; Pro also has **Transfer (administrator)** and **Assign** in the header.
+![The Items tab of approval management, listing all requests by status with their current step](/assets/manual/foundation/approvals/admin-items.png)
 
-![The "Items" tab of approval management, listing all requests by status with their current step](/assets/manual/foundation/approvals/admin-items.png)
+Click a row to open the request and see its details and the comments at each step.
 
-## Terminate
+## Deal with stuck requests
 
-Click **More actions › Terminate** in the request details header, or **More › Terminate** at the bottom on mobile; a reason is required. The request ends immediately with the status "Terminated"; the reason is written to the request's activity and the audit record, and the applicant receives a termination notification. Only requests that are in progress or returned can be terminated.
-
-## Requests waiting for a handler
-
-<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
-
-In Community, when a step finds no handler (for example, a role with no members), the submission or handling fails outright (`NO_ASSIGNEE`). The person acting sees a message, and the step needs people before anyone can continue.
-
-Once the Pro plugin is registered, approvals without `settings.onEmpty` instead send the step to an administrator to assign, and the request waits at that step; requests in progress that later reach a step without handlers are handled the same way. To keep the previous behavior, set `"onEmpty": "fail"` in the version's `flow.json`. With the "Manage approvals" permission, these requests appear under **Needs an assignee** in the Items tab (`/settings/approvals/items?status=unassigned`).
-
-Open the request and click **Assign** to choose someone; the request moves on. To keep it from happening again, add people to the step in the designer, or add members to the matching role.
-
-## Failed external sync
+### The handler is unavailable
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-When a hook fails to write to an external database and the automatic retries are used up, the request's activity shows "External sync failed". After the target database's connection and permissions are restored, an administrator with the "Manage approvals" permission clicks **Retry** on the original request. For the prerequisites of retrying, checking the result and receipt cleanup, see [Cross-database writes](operations.md#cross-database-writes).
+Open the request, click **Transfer (administrator)** and choose who takes over.
 
-## Task handover
+### No handler was found
+
+- **Pro**: the request waits at that step and appears under Needs an assignee. Open it and click **Assign**.
+- **Community**: submitting or handling fails with a message. Add a handler, then try again.
+
+Then add members to the role, or change the step's handler, so it does not happen again.
+
+### An external sync failed
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-When someone leaves or changes jobs, use **Task handover** on the "Tools" tab to hand their open to-dos to another person:
+When an approval result must be written to an external database and still fails after several attempts, the request's activity shows "External sync failed". Have the person who maintains the external database restore it, then click **Retry** in the request and confirm that the activity shows it completed.
 
-1. Choose the person handing over (disabled users can be chosen) and the person taking over (only active users, and not the same person). You can check only some approvals; with none checked, all are included.
-2. Once both are chosen, a preview appears automatically: how many open to-dos there are, how many are main tasks and how many added-signer tasks, and the requests, approvals, nodes and types in this batch.
-3. Review and click Confirm. On success, a message tells you how many to-dos went to the person taking over.
+## Terminate a request
+
+Open a request that is in progress or returned, click **More actions › Terminate** and enter a reason. The request ends immediately, the applicant is notified, and the reason stays in the activity.
+
+## Hand over to-dos
+
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+When someone leaves or changes jobs, pass their unhandled to-dos to someone else:
+
+1. Open **Task handover** on the Tools tab.
+2. Choose the person handing over and the person taking over. To hand over only some approvals, check them.
+3. Review the to-dos in the preview and confirm.
+4. More than 200 to-dos are handed over in batches. Keep confirming until none remain.
 
 Keep in mind:
 
-- **Copies do not move with a handover**; they stay with the person handing over. Tasks without handlers and finished tasks are not moved either.
-- Later steps determine handlers by role when the request reaches them, so also adjust the roles of the person handing over.
-- When the person taking over already has a to-do of the same kind in the same step, there is a conflict: the preview lists the conflicting requests and tasks, and the Confirm button is unavailable. Choose a different person, or remove those approvals and preview again.
-- **More than 200 to-dos are handed over in batches**: each confirmation moves the earliest 200; the dialog stays open, previews the rest automatically, and you confirm again until none remain. Do the same for a single approval with thousands of to-dos; you do not need to split by approval first. Each batch makes other writes queue, so schedule large handovers outside peak hours where possible.
-- If someone handles one of the requests after the preview, the whole batch is canceled on confirmation with a message that the requests have changed; preview again and then confirm.
-- If the page does not respond after you confirm, do not close the dialog; confirm again with the same content. If you cannot confirm the result, first check the requests' activity and both people's to-dos.
-
-## Notification texts
-
-The approval notification types (new to-do, waiting for a handler, copy, approved, rejected, returned for changes, terminated by administrator, plus reminder with Pro) are in the "Approvals" group of **System settings › Notifications › Notification templates**. What you set here is the application-wide default text:
-
-1. Click a notification type to open its details. Under "Text", change the title and body per language, use **Insert variable** to insert variables such as the request title, node name and comment, and preview with sample data below.
-2. Click **Save**. Notifications sent afterwards use the new text, including those for requests in progress. **Restore built-in text** goes back to the default.
-
-- When a text uses a variable this notification type does not have, the preview reports unknown variables and you cannot save; remove it, or replace it with a variable listed in "Insert variable".
-- Each language is saved separately. If the preview still shows another language's text after you switch languages, that language has no custom text yet.
-- For texts specific to one approval (Pro), set them on the designer's "Notifications" tab; approval, handling and CC nodes can also have their own. See [Notifications](designer.md#notifications).
-
-To check whether notifications were delivered, see [Notification reconciliation](operations.md#notification-reconciliation).
+- Only unhandled to-dos move. Copies stay with the original person.
+- Later approvals still find people by role, so adjust the roles of the person handing over as well.
+- If the person taking over already has a to-do in the same step, the handover cannot go ahead. Choose someone else, or leave out that approval.
+- If a request was handled after the preview, preview again before confirming.

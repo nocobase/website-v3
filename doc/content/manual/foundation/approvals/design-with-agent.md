@@ -1,133 +1,194 @@
 ---
 title: Create and adjust flows with an Agent
-description: Generate and change approvals from your requirements with a local coding agent or the in-app online Agent, and learn the online Agent's limits, common prompts and how to review the results.
+description: Explain what you need and let a local Agent or the in-app online Agent create and change approvals. Learn what the online Agent can and cannot do, useful prompts and how to review the result.
 ---
 
-The Approvals plugins come with approval Skills: the Community plugin brings one, and the Pro plugin adds a Pro supplement. An Agent reads these Skills and creates a new approval or changes an existing one from the business requirements you describe. The result is a candidate version waiting for your review. An Agent never uses a version or enables an approval, and never handles approval requests for anyone.
+Once you explain what you need, an Agent can set up a complex approval quickly, without you configuring it node by node. This equipment purchase, for example, has several conditions and roles, and each step sees and changes different content:
 
-A local coding agent works with both Community and Pro; the in-app online Agent is available only with Pro.
+```prompt
+Create an equipment purchase approval. Any employee can start one and fills in the item name, quantity, total amount, date needed and reason, and can attach quotes.
+The department head approves first, then finance. If the total is over 50,000, the general manager approves after finance.
+Finance can change the total amount; everyone else can only view.
+Once approved, copy the purchasing team, but do not show them the reason. If it is rejected, notify the applicant.
+```
 
-## What an Agent does for you
+Cover these points and the Agent will not have to keep asking:
 
-From one request, an Agent writes everything a candidate version needs: request fields, the flow and handlers, field permissions for each step, forms and notification texts (the Pro Skill also writes any hooks required). Whatever your requirements leave out, it fills in by common practice and lists as adjustable items in its reply. Handlers come only from your requirements or your answers: when no matching role exists, or several people share a name, the Agent asks you first. The Agent also:
+- **Who starts it**: everyone, or certain roles.
+- **Who approves**: which role or person handles each step, and whether one approval is enough or everyone must agree.
+- **On what conditions**: which steps apply by amount, type or department. State the boundary, such as whether "over 50,000" includes 50,000.
+- **What each person can see and change**: what each step can view and edit.
+- **What happens at the end**: who is copied or notified, and whether business data is updated.
 
-- **Checks and tests**: it runs the checks (check) and fixes the reported errors until there are none, and turns each of your rules into a test case titled with the rule itself, such as "An amount of exactly 5,000 skips finance". Test cases run with test people in an isolated temporary database and never touch application data. With Pro it also simulates submissions (simulate) with a few sets of typical data to confirm branches, handlers and triggered events; simulations only compute the path and create no requests.
-- **Keeps changing until everything passes**: a local coding agent edits the approval directory in the repository and checks and tests again; the online Agent changes the same candidate version instead of creating a new one each time.
-- **Delivers a diff and a report**: changes to fields, nodes, people, field permissions, notifications, events and data access, plus the check and test results. A local coding agent's changes are the file diff in the repository; with Pro you can also compare with the online version using `approvals diff`. When new data access appears, the Agent asks you to review it closely.
-- **Makes changes the interface cannot**: Community has no designer, so approval definitions are written in the repository. In the Pro designer, complex conditions (combining fields or using earlier nodes' results), writing back to other collections, [custom form pages](../../../core/using-plugins/approvals/form-pages.md) and turning on [custom approval actions](../../../core/using-plugins/approvals/actions.md) are view-only as well and need an Agent.
+The Agent fills in what you leave out by common practice and lists it in its reply so you can adjust it. It does not guess handlers: when no role matches, or several people share a name, it asks you first.
 
-## Two ways to use an Agent
+When it finishes, the Agent checks the approval, turns each of your rules into a test, runs the tests and tells you the conclusion. The result is a version waiting for your review. A person decides whether to use it; the Agent never enables an approval or handles requests for you.
 
-| | Local coding agent | In-app online Agent |
+Flows can be defined in code, so they are not limited to the preset node types or a fixed form. You can extend them freely with conditions that combine several fields and earlier results, [custom form pages](../../../core/using-plugins/approvals/form-pages.md) or [custom approval actions](../../../core/using-plugins/approvals/actions.md).
+
+## Two ways to work
+
+| | Local Agent | In-app online Agent |
 | --- | --- | --- |
-| Where you use it | Coding tools such as Claude Code or Codex, in the application repository | The Agent panel in the header, or the ✦ button on approval pages |
-| What it changes | The `approvals/<key>/` directory in the repository | A candidate version in the current environment's database |
-| How it is delivered | With Git commits and pull requests; after building and deploying, each environment imports it as a candidate | Reviewed as a candidate in this environment, and a person chooses to use it |
-| Edition | Community and Pro | Pro only |
+| Where you use it | The application's source directory | The application itself |
+| What it changes | Approvals in the application repository | A version in the current environment |
+| How it takes effect | Released with the application, then used by a person | Used directly after a person reviews it |
+| Best for | Developing with the application and releasing to several environments | Making changes inside the application |
+| Edition | Community and Pro | Pro |
 
-### Local coding agent: deliver with Git
+### Local Agent
 
-Run `pnpm nocobase skills sync` to sync the approval Skills of the registered plugins into the application repository's `.agents/skills/`, and run it again after the plugins are updated. The Agent edits `approvals/<key>/` in the repository, checks and tests with the local `pnpm nocobase approvals` commands (with Pro, also simulating and comparing), and then opens a pull request together with your other code. These commands only read and write local files and the development database; they never change other environments. After merging, building and deploying, each environment imports the change following the rules in [Deliver with Git](versions.md#deliver-with-git).
+Describe what you need in the application's source directory. The Agent uses the approval Skills that come with the plugin to write, check and test the approval, and its changes are committed with the rest of your code. It does not touch other environments. For how changes are released, see [Deliver with Git](versions.md#deliver-with-git).
 
-### Use the online Agent in the application
+### In-app online Agent
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-The online Agent comes from the [Agents](../../agent/online-agent.md) plugin. When the Pro plugin is registered, the application installs both the Community and Pro approval Skills into the Skill library once it is ready; with Community alone, the online Agent has no approval capabilities. An administrator first adds a model service and enables a chat model under **System settings › AI › Model services**; without one, the application reports that the Agent could not start a conversation. There are three entry points:
+[Install Pro](quickstart.md#install-pro) first. An administrator then adds a model service and enables a chat model in **System settings › AI › Model services**.
 
-- The "Flows" tab of **System settings › Approvals**: **✦ Describe it to the Agent**, for creating a new approval.
-- **✦ Ask Agent** in the designer header: carries the current approval, version, tab and selected node, for changing this approval.
-- Buttons in the designer such as "Ask the Agent to change it" and "Fix with Agent": start a change from a specific place.
+To create an approval, click **Describe it to the Agent** on the Flows tab of **System settings › Approvals**, write what you need and send it:
 
-The online Agent calls the application's command line interface as you, and saves its changes to the version open in the designer, which loads them automatically. The interface does not distinguish whether a change came from a person or an Agent; the confirmation dialog before enabling lists every change.
+![Asking the online Agent in approval management to create an equipment purchase approval; the panel lists what it can and cannot do](/assets/manual/foundation/approvals/agent-create-request.webp)
+
+To change an existing approval, click **Ask Agent** in the designer. The Agent knows which approval and version you are viewing. Here it is asked to add a general manager approval above 50,000, and it first explains what it changed:
+
+![Asking for a general manager approval in the designer; the Agent's reply lists the changes](/assets/manual/foundation/approvals/agent-designer-request.webp)
+
+It then reports the checks, and which steps amounts of 20,000 and 80,000 go through:
+
+![The Agent's reply with the check result, trial results for two amounts and things you may want to adjust](/assets/manual/foundation/approvals/agent-reply.webp)
+
+The changes are saved in the version shown at the top of the page. The approval in the screenshots is brand new, so V1 is shown as the Current version, but the approval is not enabled and nobody else can start it. Review it, then click **Enable**.
 
 ## Online Agent permissions and limits
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-| Limit | Details |
-| --- | --- |
-| Runtime | Each command runs for at most 10 seconds; the file system totals 7 MiB, with only `/tmp` writable; binary files such as images cannot be uploaded or downloaded. |
-| What it cannot do | It cannot use a version, enable or disable an approval, import an approval package, delete an approval or version, or handle approval requests. When needed, the Agent gives you a designer link so someone with permission can do it. |
-| The version in use | The current version of an enabled approval cannot be changed directly. When you click any Agent entry point in the designer, you are first asked to choose: copy it as a new version and change that, switch to another version, or disable the approval first. If you choose to copy, the Agent continues on the new version. When the request starts elsewhere, the Agent asks you first and never copies without your answer. Switching versions does not affect requests in progress; while the approval is disabled, no new requests can be started. |
-| Frozen versions | Once a version has had a real request, it is frozen; you can only copy it and change the copy. |
-| Permissions | The Agent's permissions are the intersection of the permissions of the person in the conversation and the approval actions granted to this Agent. Changing definitions needs "Manage approval flows", and adjusting people needs "Configure approval participants"; using a version, enabling an approval, deleting and managing requests can only be done by a person. With `approvals.agent: false`, the Agent cannot write. |
+The online Agent works as you and never has more permission than you do.
 
-"Manage approval flows" is equivalent to system administrator permission: the holder, or an Agent acting for them, can write hooks, and hooks run inside the approval transaction with system-level database permissions, so they can read and write any table other than the approval's own tables. Grant it only to system administrators, and check new data access in the diff before using a version.
+**What it can do**
+
+- Create approvals and change fields, steps, handlers, conditions, field permissions and notifications.
+- Check a version, try typical data to see which steps it goes through, and run tests.
+- Copy the version in use and change the copy.
+
+**What it cannot do**
+
+- Use a version, or enable or disable an approval.
+- Import an approval, or delete an approval or version.
+- View or handle requests other people submitted.
+
+Someone with permission does these. The Agent tells them which page to open.
+
+**Limits when using it**
+
+| Situation | What happens |
+| --- | --- |
+| You want to change the version in use | You choose first: copy it as a new version, switch to another version, or disable the approval |
+| The version has had a request | It cannot be changed; copy it and change the copy |
+| Images and similar files are attached | It cannot read or create them |
+| An operation takes long | Each step runs for at most 10 seconds, so split large changes into several requests |
+
+Changing a flow needs the "Manage approval flows" permission. Adjusting only people needs "Configure approval participants". "Manage approval flows" is equivalent to system administrator permission: its holder, and an Agent acting for them, can make approvals read and write business data, so grant it only to system administrators.
 
 ## Scenarios and prompts
 
-The prompts below use the same purchase approval and go in order. Unless marked Pro, they work with a local coding agent and with the Pro online Agent; for the online Agent, open this approval in the designer first.
+These examples continue with the equipment purchase, from the first version to changes after it goes live. When using the online Agent, open this approval in the designer first.
 
-### Create a purchase approval
+### Start with the simplest flow
 
-```prompt
-Create a purchase approval: the applicant fills in the items, department, supplier, amount in RMB and reason for the purchase, and can attach quotes. The department manager approves first, then the purchasing team handles it and can add internal notes. Once approved, send a copy to finance.
-```
-
-### Add an amount branch
+Purchase requests are confirmed by email today, and you want the main steps running first.
 
 ```prompt
-For purchases over 50,000 RMB, add a CFO review after the department manager approves. Keep purchases of 50,000 RMB or less as they are.
+Create an equipment purchase approval. The applicant fills in the item name, quantity, total amount, date needed and reason, and can attach quotes. The department head approves first, then finance. Once approved, copy the purchasing team.
 ```
 
-The Agent uses tests (and, with Pro, simulations) to confirm the route when the amount is just below, exactly at and above 50,000.
+You get an approval to review: the form has these fields, and the flow goes from the department head to finance, then copies purchasing.
 
-### Adjust field permissions
+### Add a step for large purchases
+
+After a trial, the general manager wants to confirm large purchases personally.
 
 ```prompt
-When the purchasing team handles the request, they can change the amount and supplier. The department manager can only view them and should not see the internal notes.
+For purchases over 50,000 in total, add a general manager approval after finance. Keep 50,000 or less as it is.
 ```
 
-Field permissions are set per node, and everyone in the same node sees the same fields. When different people in one step need to see different fields, the Agent suggests splitting it into two nodes and asks you to confirm the order.
+The flow gains an amount condition and a general manager approval. The Agent tests amounts just below, exactly at and above 50,000 and tells you which steps each goes through.
 
-### Add a hook that writes back to a business collection
+### Let finance correct the amount
+
+Quotes change often, and finance wants to correct the amount without returning the request.
+
+```prompt
+Let finance change the total amount and add attachments when approving. The department head and general manager can only view. Do not show the reason to the purchasing team when they are copied.
+```
+
+What each step can see and change is set as you asked. Everyone in the same step sees the same content; when different people need different content, the Agent suggests splitting it into two steps and asks you to confirm the order.
+
+### Deduct the department budget after approval
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-```prompt
-When a purchase is approved, add the amount to the requesting department's used budget for this month. Don't touch the budget when it's rejected or withdrawn.
-```
-
-Writing hooks needs the Pro Skill; Community runs hooks delivered with the repository, but the Community Skill does not write them. The Agent first checks which business collections and fields in the application it can write to. When a required collection is missing, it finishes the rest of the approval and states in its reply which collections and fields a developer needs to prepare. For the online Agent, writing back to business collections needs the "Manage approval flows" permission.
-
-### Troubleshoot and maintain versions
-
-After delivery, an Agent can also find out why a version is blocked, fill in people and summarize changes:
+Someone still records the budget by hand after each approval, and it is easy to miss.
 
 ```prompt
-Why can't the latest version of the purchase approval be used yet? List what needs to be filled in.
+When a purchase is approved, deduct it from the requesting department's budget. Leave the budget alone if it is rejected or withdrawn.
 ```
+
+The budget is deducted automatically on approval. The Agent works out how to do it: it first checks whether the application has budget data it can write to. If something is missing, it finishes the rest and lists what a developer needs to prepare.
+
+### Find out why a version cannot be used yet
+
+Nobody is set for the general manager step, so the version cannot be used.
 
 ```prompt
-The CFO review has no one assigned. Use the test account fiona locally for now.
+Why can't the latest version of the equipment purchase approval be used yet? List what is missing. For local use, let the test account fiona handle the general manager approval for now.
 ```
+
+You get a list of what is missing, and can run the flow locally with the test account. Only test accounts go in the repository; people in production are chosen in that environment. See [Handlers in each environment](versions.md#handlers-in-each-environment).
+
+## Review the Agent's work
+
+### Local Agent
+
+Look at two things in its reply and pull request. You do not need to run any commands:
+
+- **The diff**: it touches only the approval you asked about, and the fields, steps and handlers are right. Pay special attention to new reads and writes of business data.
+- **The test conclusion**: every rule you gave has a test, and all tests passed.
+
+If something is unclear, ask:
 
 ```prompt
-Compare the purchase approval's candidate version with the current version and list the changes, especially new data access.
+List this change in words I can follow, and for each of my requirements, tell me which test covers it and what the result was.
 ```
 
-People can only be changed on versions that are not frozen. A local coding agent changes the people file in the repository, which goes into Git, so put only test accounts there. Production people are assigned in that environment by someone with the "Configure approval participants" permission. See [Environments and people](versions.md#environments-and-people).
+### Online Agent
 
-With Pro, when an approval was changed in production, merge that definition into the repository before you change it locally. Ask the release owner to open that version in production, export it as a ZIP with **More actions › Export package**, and give the file to the Agent:
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-```prompt
-This is the package exported from the current production version of the purchase approval. Merge it into the purchase approval in the repository and show me the diff, then make the reason for the purchase required.
-```
+Review in the designer in three steps. The screenshots use the expense claim example, where the finance review now applies above 1,500 dollars instead of 1,000, and finance can add signers.
 
-Once you have reviewed the diff and continued from there, the next delivery does not undo the production changes. An exported package leaves out that environment's specific people. `approvals pull` reads the database your local application is connected to, so it cannot fetch production changes; see [Sync local files with the application](versions.md#sync-local-files-with-the-application).
+1. **Check the version and flow**
 
-## Review the Agent's results
+   ![A V2 draft in the designer, with the version number, amount condition and finance review marked](/assets/manual/foundation/approvals/agent-review-version.webp)
 
-A local coding agent delivers changes in the repository:
+   - ① The version number is the one in the Agent's reply, and it is a draft.
+   - ② The condition and amount are what you asked for.
+   - ③ Steps marked "Changed" were modified; check their handlers and allowed actions.
 
-1. **Review the diff**: in the pull request, check the scope of the changes to `approvals/<key>/`, especially new data access and hook code.
-2. **Review the checks and tests**: in the application repository, run `pnpm nocobase approvals check approvals/<key>` and `pnpm nocobase approvals test approvals/<key>`. Both should pass.
-3. **A person chooses to use it after deployment**: after merging and deploying, the application imports it as a candidate, and someone with the "Manage approval flows" permission reviews and uses it in the version history. See [A person chooses to use every delivery](versions.md#a-person-chooses-to-use-every-delivery).
+2. **Check the test results**: open **More actions › Test results** and click **Run tests**.
 
-The online Agent (Pro) delivers a candidate version in this environment:
+   ![The test results dialog, with the number passed and the list of cases marked](/assets/manual/foundation/approvals/agent-review-tests.webp)
 
-1. **Review the candidate version**: open the designer link the Agent gives you, confirm the version number matches the one in the Agent's reply, and review the fields, flow, handlers and field permissions. Steps missing people are flagged and must be filled before the version can be used.
-2. **Review the test report**: in the designer, open **More actions › Test results** to see this version's latest results; after changing anything, click **Run tests** to run them again.
-3. **Review the diff**: compare the scope of the changes against the diff in the Agent's reply, especially new data access and hook code.
-4. **A person chooses to use it**: someone with permission clicks **Use this version**, reviews the change summary in the confirmation dialog and confirms. See [A person chooses to use every delivery](versions.md#a-person-chooses-to-use-every-delivery).
+   - ① No test failed.
+   - ② Every rule has a test.
+
+3. **Check the change summary**: click **Use this version** and review before confirming.
+
+   ![The confirmation dialog before using V2, with the test conclusion, change summary and data access marked](/assets/manual/foundation/approvals/agent-review-changes.webp)
+
+   - ① The conclusion of the latest test run.
+   - ② What changed from the current version, with nothing unexpected.
+   - ③ Whether it reads or writes business data; look closely at anything new.
+
+If everything is right, confirm. Otherwise cancel and ask the Agent for further changes.

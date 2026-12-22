@@ -11,6 +11,7 @@ notes: |-
   purchase request = Bestellanforderung；PO = Bestellung；joiner = neue Mitarbeitende；leaver = ausscheidende Mitarbeitende；
   joiners & leavers = Ein- und Austritte；skills = Skills
 strings:
+  "017": Docs
   "033": Mit einem Agenten-Team mehr Kundenprojekte umsetzen
   "036": Alle Lösungen
   "046": Partnerschaften, Produktfragen und Support

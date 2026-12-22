@@ -5,6 +5,7 @@ notes: |-
   self-hosted = auto-hébergé；make the call = trancher；at a glance = en un coup d’œil；people = les humains
   页面用语：client project = projet client；all solutions = toutes les solutions
 strings:
+  "017": Docs
   "033": Livrez plus de projets clients avec une équipe d’agents
   "036": Toutes les solutions
   "046": Partenariats, questions produit et support
@@ -64,7 +65,7 @@ strings:
   "100": Certaines réponses n’ont pas pu être acceptées. Vérifiez-les et réessayez, ou écrivez à {mail}.
   "101": Trop d’envois. Réessayez dans quelques minutes.
   "102": La nouvelle façon de créer des logiciels métier avec l’IA
-  "103": Applications
+  "103": Apps
   "104": CRM commercial · Open source, 6 agents commerciaux
   "105": Parc informatique · Open source, 3 agents IT
   "106": Croissance · Open source, agent de contenu

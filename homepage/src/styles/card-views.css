@@ -220,61 +220,143 @@
 .cv-select {
   vertical-align: middle;
 }
-/* Approval inbox */
-.cv-request {
-  padding: 0.85em;
-  border: 1px solid var(--cv-line);
-  border-radius: 9px;
+/* Approval flow */
+[data-view='approvals'].cv {
+  background: #fafafa radial-gradient(circle, #d9dbe0 0.7px, transparent 0.8px) 0 0 / 14px 14px;
+}
+.cv-step,
+.cv-rule,
+.cv-split {
+  position: relative;
+  border: 1px solid #dcdee3;
   background: #fff;
 }
-.cv-request + .cv-request {
-  margin-top: 10px;
-}
-.cv-request > div {
+.cv-step {
   display: flex;
   align-items: flex-start;
-  gap: 0.75em;
+  gap: 0.55em;
+  padding: 0.5em 0.6em;
+  font-size: 0.93em;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
 }
-.cv-request > div > svg.lucide {
-  width: 2.3em;
-  height: 2.3em;
-  padding: 0.55em;
-  border-radius: 6px;
+.cv-step > i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 4px;
   background: #edf2ff;
   color: var(--cv-primary);
 }
-.cv-request > div > span:not(.cv-badge) {
+.cv-step svg.lucide {
+  width: 0.95em;
+  height: 0.95em;
+}
+.cv-step.start > i {
+  background: #181818;
+  color: #fff;
+}
+.cv-step > span {
   flex: 1;
   min-width: 0;
 }
-.cv-request b,
-.cv-request small {
+.cv-step :is(b, small),
+.cv-rule {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cv-step b {
   display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
-.cv-request dl {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr auto;
-  gap: 0.8em;
-  margin: 0.75em 0 0;
-  padding: 0.6em 0.8em;
-  border-radius: 6px;
-  background: #f6f6f6;
+.cv-step.line {
+  align-items: center;
+  width: 68%;
+  margin: 0 auto 10px;
+  padding-block: 0.3em;
 }
-.cv-request :is(dt, dd) {
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.cv-step.line > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6em;
 }
-.cv-request dt {
-  color: var(--cv-muted);
+.cv-step.line b {
+  flex: none;
+}
+.cv-step.hot {
+  border-color: var(--cv-primary);
+  box-shadow: 0 0 0 1px var(--cv-primary);
+}
+.cv-split {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  width: max-content;
+  margin-inline: auto;
+  padding: 0.1em 0.8em;
   font-size: 0.9em;
+  font-weight: 500;
+  border-color: #c9b6f5;
+  border-radius: 99px;
 }
-.cv-request dl > div {
-  min-width: 0;
+.cv-split svg.lucide,
+.cv-rule i {
+  color: #7a3fe0;
+}
+.cv-rule {
+  padding: 0.2em 0.5em;
+  font-size: 0.9em;
+  font-weight: 500;
+  border-radius: 6px;
+}
+.cv-rule i {
+  display: inline-block;
+  margin-inline-end: 0.5em;
+  padding: 0 0.4em;
+  border-radius: 4px;
+  background: #f1eafe;
+  font-style: normal;
+}
+.cv-flow .cv-branches {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 18px;
+}
+.cv-flow .cv-branches::before {
+  inset-inline: 24.2%;
+  top: -9px;
+}
+.cv-flow .cv-branches::after {
+  bottom: calc(100% + 9px);
+  height: 9px;
+}
+/* Stems: below a step, and above a branch. */
+.cv-step.line::after,
+.cv-flow .cv-branch::before,
+.cv-rule + .cv-step::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  height: 11px;
+  border-left: 1px solid #b9bdc6;
+}
+.cv-step.line::after {
+  top: 100%;
+}
+.cv-flow .cv-branch {
+  position: relative;
+}
+.cv-flow .cv-branch::before {
+  bottom: 100%;
+  height: 9px;
+}
+.cv-rule + .cv-step {
+  margin-top: 10px;
+}
+.cv-rule + .cv-step::before {
+  bottom: 100%;
 }
 /* Database designer */
 .nb-feature .nb-preview[data-view='database'] {

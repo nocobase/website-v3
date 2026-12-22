@@ -10,6 +10,7 @@ notes: |-
   joiner / leaver = admissão / desligamento（new hire = novo colaborador）；discrepancy = divergência；reconcile = conciliar；
   purchase request = solicitação de compra；PO = pedido de compra；repair = reparo；disposal = descarte
 strings:
+  "017": Docs
   "033": Entregue mais projetos de clientes com uma equipe de agentes
   "036": Todas as soluções
   "046": Parcerias, dúvidas sobre o produto e suporte
@@ -112,14 +113,14 @@ strings:
   "144": Plugins e extensibilidade
   "145": Vários aplicativos e locatários
   "146": Auditoria e alta disponibilidade
-  "147": Todos os recursos
+  "147": Todas as funcionalidades
   "148": A base de código aberto para criar software empresarial com IA.
   "149": Início rápido · NocoBase
   "150": CRM de vendas com agentes que acompanham cada lead e oportunidade
   "151": Gestão de ativos de TI com agentes acompanhando dispositivos, compras e licenças
   "152": Fluxos de conteúdo e crescimento movidos por agentes
   "153": Central de suporte com agentes que fazem triagem, investigam e redigem respostas
-  "154": Recursos
+  "154": Funcionalidades
   "155": Identidade e acesso
   "156": Logs de auditoria
   "157": Workflow e colaboração

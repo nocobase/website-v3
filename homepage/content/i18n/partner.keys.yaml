@@ -3,21 +3,24 @@ meta:
     zh: NocoBase 合作伙伴计划 — 用 Agent 团队交付更多客户项目
     en: NocoBase Partner Program — Deliver More Client Projects with an Agent Team
   description:
-    zh: 成为 NocoBase 合作伙伴：渠道分销佣金 15%–40%，服务收入 100% 归你。基于 Core、Studio 与 Solution，实施顾问专注客户需求，开发交给 Agent 团队，同时推进多个客户项目。
-    en: "Become a NocoBase partner: 15–40% channel commission and 100% of your service revenue. With Core, Studio, and Solution, your consultants focus on client needs while an agent team builds, so many client projects move at once."
+    zh: 成为 NocoBase 合作伙伴：渠道佣金 15%–40% 终身累计，服务收入 100% 归你。基于开源底座 NocoBase，配套 Studio 和开源应用，用 Agent 团队并行推进多个客户项目。
+    en: "Become a NocoBase partner: 15%–40% lifetime cumulative channel commission and 100% of your service revenue. Build on the open-source NocoBase foundation, with Studio and open-source apps alongside, so agent teams move multiple client projects in parallel."
 items:
   "000":
     en: Partner Program
     zh: 合作伙伴计划
     where: phero
+    unused: true
   "001":
     en: AI reshaped software delivery. <span class="m">Turn it into your business.</span>
     zh: AI 改写了软件交付模式，<span class="m">把它变成你的生意。</span>
     where: phero
+    unused: true
   "002":
     en: Project capacity used to be capped by developer headcount. Today, your consultants only need to focus on analyzing client needs, key decisions, and acceptance, while an agent team handles coding, testing, and deployment, so many client projects can move in parallel. NocoBase 3 provides Core as the foundation, Studio, and Solution business apps. Your domain expertise and client relationships are what set you apart.
     zh: 过去，能接多少项目取决于养多少开发人员。现在，你的实施顾问只需专注分析客户需求、方案拍板与交付验收，开发、测试与部署都交给 Agent 团队，多个客户项目可以并行推进。NocoBase 3 提供 Core 底座、Studio 与 Solution 业务应用，你的行业经验与客户关系，就是最核心的竞争力。
     where: phero
+    unused: true
   "003":
     en: Become a Partner
     zh: 申请成为合作伙伴
@@ -48,7 +51,7 @@ items:
     where: phero
   "010":
     en: Delivered code
-    zh: 交付的代码
+    zh: 交付代码
     where: phero
   "011":
     en: Client-owned, maintainable
@@ -58,34 +61,40 @@ items:
     en: Delivery in the AI Era
     zh: AI 时代的交付
     where: tint
+    unused: true
   "013":
     en: "Stop scaling by headcount. "
     zh: 项目规模不再取决于人数，
     where: tint
+    unused: true
   "014":
     en: Scale by your domain judgment.
     zh: 而在于你的业务判断力。
     where: tint
+    unused: true
   "015":
     en: AI made writing code cheap. What clients pay for now is someone who understands their business, along with a production-grade system that can keep evolving for years. That is the core value partners bring.
     zh: AI 让写代码变得廉价，客户真正愿意付费的，是懂业务的专家，以及一套上线后稳定可靠、未来还能持续演进的系统，这正是伙伴能带来的核心价值。
     where: tint
+    unused: true
   "016":
     en: Traditional delivery
-    zh: 传统交付模式
+    zh: 传统交付
     where: tint
   "017":
     en: Scaled by headcount
     zh: 靠增加人手扩规模
     where: tint
+    unused: true
   "018":
     en: With NocoBase 3
-    zh: 基于 NocoBase 3 交付
+    zh: 基于 NocoBase 3
     where: tint
   "019":
     en: Scaled by domain judgment
     zh: 靠业务判断力扩规模
     where: tint
+    unused: true
   "020":
     en: Capacity
     zh: 交付能力
@@ -94,10 +103,12 @@ items:
     en: Project capacity capped by developer headcount
     zh: 项目数量受限于开发人员规模
     where: tint
+    unused: true
   "022":
     en: One agent team moves every client project forward, around the clock
     zh: 一支 Agent 团队 24 小时同步推进所有客户项目
     where: tint
+    unused: true
   "023":
     en: Pricing
     zh: 报价方式
@@ -106,22 +117,27 @@ items:
     en: Billed by man-days; margins locked to hours
     zh: 按人天报价，利润被工时锁死
     where: tint
+    unused: true
   "025":
     en: Price by module and outcome for faster delivery and higher margins
     zh: 按模块与成果定价，交付更快、毛利更高
     where: tint
+    unused: true
   "026":
     en: What you hand over
     zh: 交付物
     where: tint
+    unused: true
   "027":
     en: Opaque configs or bespoke code that’s painful to hand over
     zh: 黑盒配置或定制代码，换人即难以维护
     where: tint
+    unused: true
   "028":
     en: Clean source code on a standard foundation, auditable, upgradable, and AI-evolvable
     zh: 标准底座上的干净源码，可审查、可升级、可持续交由 AI 迭代
     where: tint
+    unused: true
   "029":
     en: Know-how
     zh: 行业经验
@@ -130,178 +146,221 @@ items:
     en: Know-how stays in a few people’s heads
     zh: 经验留在老员工脑子里，人员流动即流失
     where: tint
+    unused: true
   "031":
     en: Captured in Skills and knowledge bases, ready to reuse on the next client
     zh: 沉淀为技能与知识库，下一个同类客户直接复用
     where: tint
+    unused: true
   "032":
     en: After go-live
     zh: 上线之后
     where: tint
+    unused: true
   "033":
     en: Post-launch firefighting that’s hard to bill
     zh: 上线后陷入被动救火，维保难收钱
     where: tint
+    unused: true
   "034":
     en: Agent teams take on upgrades and everyday improvements, turning into recurring annual care
     zh: Agent 团队承接升级与日常改进，轻松转化为年度维保与迭代服务
     where: tint
+    unused: true
   "035":
     en: One consultant, four client projects moving in parallel.
     zh: 一位实施顾问，并行推进四个客户项目。
     where: tint
+    unused: true
   "036":
     en: In NocoBase Studio, each client gets an isolated project and repo. The consultant only steps in for key calls in My issues (verifying previews, answering business questions, and approving releases), while agents build, test, and prep deployments in the background.
     zh: 在 NocoBase Studio 中，每个客户拥有独立的项目与代码仓库。顾问只需在「我的任务」里处理关键节点：验收预览、解答业务疑问、批准发版；编码、测试与发版准备均由 Agent 团队在后台完成。
     where: tint
+    unused: true
   "037":
     en: Client stakeholders can submit feedback and accept features directly in live previews
     zh: 客户业务方可在独立预览环境内直接提反馈、做验收
     where: tint
+    unused: true
   "038":
     en: Every change passes automated checks and human sign-off, ensuring quality without burnout
     zh: 每次变更均经自动化测试与人工审批，交付质量不靠加班堆砌
     where: tint
+    unused: true
   "039":
     en: Deliver complete source code, Skills, and knowledge bases at handover
     zh: 结项时将源码、技能与知识库完整移交客户
     where: tint
+    unused: true
   "040":
     en: Partnership Models
     zh: 合作方式
     where: sec
+    unused: true
   "041":
     en: "Resell, deliver, or build industry solutions. "
     zh: 分销、交付、共建行业方案，
     where: sec
+    unused: true
   "042":
     en: Pick one or combine them.
     zh: 按需选择，也可自由组合。
     where: sec
+    unused: true
   "043":
     en: Channel Distribution
     zh: 渠道分销
     where: sec
+    unused: true
   "044":
     en: Recommend and resell NocoBase commercial licenses for tiered commission.
     zh: 推广与销售 NocoBase 商业授权，按累计销售额获取阶梯返佣。
     where: sec
+    unused: true
   "045":
     en: 15%–40% commission based on lifetime cumulative sales
     zh: 佣金比例 15%–40%，按历史累计销售额定级
     where: sec
+    unused: true
   "046":
     en: Lifetime accumulation, so your tier never resets or drops
     zh: 业绩终身累计不清零，佣金比例只升不降
     where: sec
+    unused: true
   "047":
     en: One-time perpetual licensing with unlimited seats makes client approval easy
     zh: 一次付费、永久授权、不限席位，客户采购门槛低
     where: sec
+    unused: true
   "048":
     en: Backed by sales collateral, demo environments, and battlecards
     zh: 提供全套销售资料、演示环境与竞品对比手册
     where: sec
+    unused: true
   "049":
     en: Service Delivery
     zh: 服务交付
     where: sec
+    unused: true
   "050":
     en: Deliver deployment, customization, integration, and training in Studio with your agent team.
     zh: 用 Studio 和 Agent 团队，为客户提供部署、定制、集成与培训服务。
     where: sec
+    unused: true
   "051":
     en: Keep 100% of your service revenue, with zero cut to NocoBase
     zh: 服务收入 100% 归你，官方不抽成
     where: sec
+    unused: true
   "052":
     en: "Price your way: fixed project, per module, or annual retainer"
     zh: 自主定价：支持按项目、按模块或按年维保收费
     where: sec
+    unused: true
   "053":
     en: Move up tiers as you ship projects to get priority lead referrals
     zh: 按成功上线项目数晋升等级，高级别优先获得官方商机推荐
     where: sec
+    unused: true
   "054":
     en: Industry Solutions
     zh: 行业方案
     where: sec
+    unused: true
   "055":
     en: Build vertical solutions on Core with built-in domain agents, just like NocoCRM.
     zh: 基于 Core 打造垂直行业解决方案，像 NocoCRM 一样内置专属业务 Agent。
     where: sec
+    unused: true
   "056":
     en: Build once, then deploy and maintain across clients in your vertical
     zh: 一次沉淀，面向同行业客户批量复制与维护
     where: sec
+    unused: true
   "057":
     en: Package domain rules into Skills and guidance so agents know the industry day one
     zh: 将行业经验封装进技能与业务指导，让 Agent 开箱即懂行
     where: sec
+    unused: true
   "058":
     en: Get listed in the NocoBase Solutions catalog with joint launch and marketing
     zh: 上架官方 Solutions 目录，享联合发布与市场推广
     where: sec
+    unused: true
   "059":
     en: Technology Ecosystem
     zh: 技术生态
     where: sec
+    unused: true
   "060":
     en: Bring models, agent tooling, cloud infrastructure, or connectors into NocoBase 3 deployments.
     zh: 将模型、Agent 工具、云设施或连接器融入 NocoBase 3 客户方案。
     where: sec
+    unused: true
   "061":
     en: Publish Skills, connectors, and UI components for developers and agents
     zh: 发布技能包、连接器与 UI 组件，供开发者与 Agent 直接调用
     where: sec
+    unused: true
   "062":
     en: Co-publish solutions, technical docs, and customer case studies
     zh: 联合输出解决方案、技术文档与标杆案例
     where: sec
+    unused: true
   "063":
     en: Get early access to Core releases for compatibility validation
     zh: 提前获取 Core 预览版，完成兼容性认证
     where: sec
+    unused: true
   "064":
     en: Why NocoBase
-    zh: 为什么是 NocoBase
+    zh: 为什么基于 NocoBase 交付
     where: sec
   "065":
     en: "Faster, steadier delivery. "
     zh: 交付更快更稳，
     where: sec
+    unused: true
   "066":
     en: More confident clients.
     zh: 客户更放心。
     where: sec
+    unused: true
   "067":
     en: 100% source code
     zh: 全量源码交付
     where: sec
+    unused: true
   "068":
     en: Deliverables pass technical due diligence with zero vendor lock-in, building the trust that closes deals.
     zh: 交付物经得起客户技术团队审查，权属清晰、无黑盒锁定，打消客户顾虑、加速签单。
     where: sec
+    unused: true
   "069":
     en: Enterprise primitives built in
     zh: 企业级能力开箱即用
     where: sec
+    unused: true
   "070":
     en: Auth, permissions, workflows, approvals, and AI employees come standard, so agents only write client-specific logic.
     zh: 认证、权限、工作流、审批、通知与 AI 员工现成可用，Agent 只需专注编写客户特定业务逻辑。
     where: sec
+    unused: true
   "071":
     en: Scalable delivery in Studio
     zh: Studio 支撑规模化交付
     where: sec
+    unused: true
   "072":
     en: Manage multiple clients and repos in one workspace with tests and review, isolated previews, and gated releases.
     zh: 集中管理多客户、多项目，用测试与评审、独立预览和受控发布保障一致的交付质量。
     where: sec
+    unused: true
   "073":
     en: Start from ready-made Solutions
     zh: 基于现成方案高起点起步
     where: sec
+    unused: true
   "074":
     en: Customize open-source NocoCRM or NocoReach, or Professional apps such as NocoITAM, to fit your client instead of building from scratch.
     zh: NocoCRM、NocoReach 开源可用，NocoITAM 等应用随专业版提供，在其基础上按客户需求定制，远快于从零开发。
@@ -311,14 +370,17 @@ items:
     en: Self-hosted, full data sovereignty
     zh: 私有部署，数据主权归客户
     where: sec
+    unused: true
   "076":
     en: Deploy on-prem with any model, meeting strict compliance requirements for finance, government, and manufacturing.
     zh: 支持纯内网部署与本地模型接入，轻松满足政务、金融、制造等行业的严苛合规要求。
     where: sec
+    unused: true
   "077":
     en: Proven global adoption
     zh: 成熟的全球社区与口碑
     where: sec
+    unused: true
   "078":
     en: With 24.6K GitHub stars, NocoBase powers enterprises, governments, and universities worldwide, now upgrading to the AI era.
     zh: GitHub 24.6K Star，NocoBase 已服务全球众多企业、机构与高校，庞大存量客户正迈向 AI 时代。
@@ -328,66 +390,80 @@ items:
     en: How We Support You
     zh: 我们怎么支持你
     where: sec
+    unused: true
   "080":
     en: "From your very first client, "
     zh: 从首个客户开始，
     where: sec
+    unused: true
   "081":
     en: we’re in it with you.
     zh: 全程与你并肩。
     where: sec
+    unused: true
   "082":
     en: Training &amp; certification
     zh: 培训与认证
     where: sec
+    unused: true
   "083":
     en: Bring a real requirement to learn how to direct agents, verify previews, and ship safely in Studio.
     zh: 带着真实需求参加实战培训，掌握在 Studio 中调度 Agent、验收预览与受控发布的完整方法。
     where: sec
+    unused: true
   "084":
     en: Sales enablement
     zh: 销售赋能
     where: sec
+    unused: true
   "085":
     en: Access pitch decks, case studies, battlecards, and demo environments, plus joint calls on key deals.
     zh: 提供售前物料、客户案例、竞品分析与演示环境；重点项目提供原厂联合支持与演示。
     where: sec
+    unused: true
   "086":
     en: Technical support
-    zh: 原厂技术支持
+    zh: 技术支持
     where: sec
   "087":
     en: Dedicated support channels with priority response for higher tiers, plus early access to Core releases and Skills.
     zh: 开通专属支持通道，高等级伙伴享优先响应；提前获取 Core 新版本、更新说明与配套技能包。
     where: sec
+    unused: true
   "088":
     en: Lead referrals
     zh: 官方商机推荐
     where: sec
+    unused: true
   "089":
     en: Receive qualified client leads matched by region, industry, language, and service, and deliver NocoBase-built business systems to them.
     zh: 按地区、行业、语言与服务类型精准派发客户线索，为客户交付基于 NocoBase 搭建的业务系统。
     where: sec
+    unused: true
   "090":
     en: Brand &amp; co-marketing
     zh: 品牌与市场合作
     where: sec
+    unused: true
   "091":
     en: Official partner badge, directory listing, co-marketing events, and joint customer stories.
     zh: 授予官方伙伴证书与标识使用权，入驻官网伙伴名录，联合开展市场活动与标杆案例推广。
     where: sec
+    unused: true
   "092":
     en: Requirements
-    zh: 加入条件
+    zh: 准入门槛
     where: sec
   "093":
     en: "Start free. "
     zh: 零门槛起步，
     where: sec
+    unused: true
   "094":
     en: Commit more, get more support.
     zh: 投入越深，支持越多。
     where: sec
+    unused: true
   "095":
     en: Channel Partner
     zh: 渠道合作伙伴
@@ -400,38 +476,45 @@ items:
     en: Register for free and sign the channel agreement
     zh: 免费注册，签署渠道合作协议
     where: sec
+    unused: true
   "098":
     en: Hold a Professional license and sign the partner agreement
     zh: 持有专业版授权，签署合作伙伴协议
     where: sec
+    unused: true
   "099":
     en: Mainly public documentation
     zh: 以公开的文档资源为主
     where: sec
+    unused: true
   "100":
     en: Dedicated training and certification program
     zh: 专属的培训与认证体系
     where: sec
+    unused: true
   "101":
     en: Commission
     zh: 渠道佣金
     where: sec
   "102":
     en: Activated by your first license sale
-    zh: 卖出首笔商业授权后激活佣金权益
+    zh: 卖出首笔商业授权后激活
     where: sec
   "103":
     en: Tiered by lifetime sales, 15% up to 40%, never decreasing
     zh: 按终身累计销售额分级，15% 起，最高 40%，只升不降
     where: sec
+    unused: true
   "104":
     en: Partner certificate
     zh: 伙伴认证证书
     where: sec
+    unused: true
   "105":
     en: Directory listing
     zh: 伙伴名录展示
     where: sec
+    unused: true
   "106":
     en: Community support
     zh: 社区支持
@@ -440,22 +523,27 @@ items:
     en: Dedicated channel
     zh: 专属渠道
     where: sec
+    unused: true
   "108":
     en: Co-marketing
     zh: 联合市场与案例
     where: sec
+    unused: true
   "109":
     en: How to Join
     zh: 加入流程
     where: sec
+    unused: true
   "110":
     en: "Four steps "
     zh: 从申请到交付，
     where: sec
+    unused: true
   "111":
     en: to your first NocoBase 3 project.
     zh: 开启你的第一个项目。
     where: sec
+    unused: true
   "112":
     en: Apply
     zh: 提交申请
@@ -464,34 +552,42 @@ items:
     en: Tell us about your team, region, industries, and the models you want.
     zh: 介绍你的团队、所在地区、擅长的行业和想选的合作方式。
     where: sec
+    unused: true
   "114":
     en: Talk &amp; sign
     zh: 沟通与签约
     where: sec
+    unused: true
   "115":
     en: Agree on models, target clients, and a first-year plan, then sign.
     zh: 一起确认合作方式、目标客户和首年计划，签署伙伴协议。
     where: sec
+    unused: true
   "116":
     en: Train &amp; certify
     zh: 培训与认证
     where: sec
+    unused: true
   "117":
     en: Bring a real requirement and ship it in Studio (built, accepted, and released) to complete training and certification.
     zh: 带一个真实需求，在 Studio 里完成开发、验收和上线，完成培训认证。
     where: sec
+    unused: true
   "118":
     en: Sell &amp; deliver
     zh: 开始销售与交付
     where: sec
+    unused: true
   "119":
     en: Join the partner ecosystem, receive referrals, and resell NocoBase licenses and deliver for clients.
     zh: 加入伙伴生态，接收客户推荐，分销 NocoBase 授权并为客户交付。
     where: sec
+    unused: true
   "120":
     en: FAQ
     zh: 常见问题
     where: sec
+    unused: true
   "121":
     en: Do we need a large development team first?
     zh: 需要先组建一支开发团队吗？
@@ -500,6 +596,7 @@ items:
     en: No need to grow your dev team. Consultants lead scoping and acceptance in Studio. We recommend having at least one technical lead to oversee environments, integrations, and release sign-off.
     zh: 不需要扩充开发团队。实施顾问在 Studio 中主导需求与验收；建议至少配备一位技术负责人，把关环境、系统集成与上线发布。
     where: sec
+    unused: true
   "123":
     en: Can we combine partnership models?
     zh: 多种合作方式可以同时选吗？
@@ -508,6 +605,7 @@ items:
     en: Yes. Many partners resell licenses while delivering implementation and annual care, and vertical specialists often package their own industry solutions.
     zh: 可以。许多伙伴既分销商业授权，又提供定制交付与年度维保；深耕垂直行业的伙伴还会将经验沉淀为自有行业方案。
     where: sec
+    unused: true
   "125":
     en: Do we share service revenue with NocoBase?
     zh: 服务收入需要和 NocoBase 分成吗？
@@ -524,13 +622,14 @@ items:
     en: You or your client pay the providers directly with zero markup from NocoBase. Use Claude Code, Codex, OpenCode, and any cloud or local model.
     zh: 由你或客户直接向对应服务商采购，NocoBase 不加收任何差价。可自由接入 Claude Code、Codex、OpenCode 及各类云端或本地私有模型。
     where: sec
+    unused: true
   "129":
     en: Can we still deliver projects on NocoBase 2?
     zh: 还能继续用 NocoBase 2 为客户交付吗？
     where: sec
   "130":
     en: Yes. NocoBase 2 is maintained alongside NocoBase 3. Use 2.x for UI-configured apps and 3.x for AI-built, complex systems.
-    zh: 可以。NocoBase 2 与 NocoBase 3 长期并行维护：适合可视化配置的项目用 2.x，需要 AI 深度开发与复杂逻辑的项目用 3.x。
+    zh: 可以。NocoBase 2 和 NocoBase 3 长期并行维护：适合可视化配置的项目用 2.x，需要 AI 深度开发和复杂逻辑的项目用 3.x。
     where: sec
   "131":
     en: Who owns the industry solutions we build?
@@ -538,12 +637,13 @@ items:
     where: sec
   "132":
     en: You do. Open-source or license them commercially on your own terms; catalog listing and co-marketing are arranged together.
-    zh: 完全归你。你可自行决定开源或商业授权方式；上架官方目录及联合推广事宜在合作中具体沟通约定。
+    zh: 完全归你。你可自行决定开源或商业授权方式；上架官方目录和联合推广事宜在合作中具体约定。
     where: sec
   "133":
     en: Apply to become a NocoBase partner
     zh: 申请成为 NocoBase 合作伙伴
     where: apply
+    unused: true
   "134":
     en: Tell us about your team and plans, and we’ll get back to you soon. Or write to partner@nocobase.com.
     zh: 告诉我们你的团队和想做的事，我们会尽快联系你。也可以直接写信到 partner@nocobase.com。
@@ -619,9 +719,10 @@ items:
     en: Tell us about your team and the clients you serve. The more detail you share, the better we’ll understand your business. We’ll reach out soon after we receive your application, or you can email us at partner@nocobase.com.
     zh: 介绍一下你的团队和服务的客户。填写得越详细，我们越能了解你的情况。收到申请后我们会尽快联系你，也可以直接发邮件到 partner@nocobase.com。
     where: apply
+    unused: true
   "150":
     en: Company and contact
-    zh: 公司与联系人
+    zh: 公司和联系人
     where: apply
   "151":
     en: Country or region
@@ -641,7 +742,7 @@ items:
     where: apply
   "155":
     en: Team and experience
-    zh: 团队与经验
+    zh: 团队和经验
     where: apply
   "156":
     en: Optional
@@ -743,7 +844,329 @@ items:
     en: With 25K GitHub stars, NocoBase powers enterprises, governments, and universities worldwide, now upgrading to the AI era.
     zh: GitHub 25K Star，NocoBase 已服务全球众多企业、机构与高校，庞大存量客户正迈向 AI 时代。
     where: sec
+    unused: true
   "181":
     en: Customize open-source NocoCRM, NocoITAM, NocoReach, or NocoSupport to fit your client instead of building from scratch.
     zh: NocoCRM、NocoITAM、NocoReach、NocoSupport 均开源可用，在其基础上按客户需求定制，远快于从零开发。
     where: sec
+    unused: true
+  "182":
+    en: AI reshaped software delivery.
+    zh: AI 改写了软件交付模式
+    where: pt-intro
+  "183":
+    en: Turn it into your business.
+    zh: 把它变成你的生意
+    where: pt-intro
+  "184":
+    en: Taking on more projects used to mean hiring more developers. With NocoBase, your consultants focus on requirements, solutions, and acceptance, while agent teams build, test, and deploy for several clients in parallel. Your industry expertise and client relationships become your real edge.
+    zh: 过去，能接多少项目取决于养多少开发。现在有了 NocoBase，顾问专注需求、方案和验收，开发、测试、部署交给 Agent 团队，多个项目并行推进。行业经验和客户关系，就是你的核心竞争力。
+    where: pt-intro
+  "185":
+    en: Delivery in the AI era
+    zh: AI 时代的交付
+    where: delivery
+  "186":
+    en: Take on more projects without hiring.
+    zh: 不用扩招，也能接更多项目。
+    where: delivery
+  "187":
+    en: Code keeps getting cheaper. Clients pay for people who understand their business, and for systems that stay reliable and easy to change.
+    zh: 写代码越来越便宜。客户愿意付费的，是懂业务的人，和一套上线后靠得住、改得动的系统。
+    where: delivery
+  "188":
+    en: Limited by developer headcount
+    zh: 项目数量受限于研发人手
+    where: delivery
+  "189":
+    en: Agent teams move projects forward in parallel, 24/7
+    zh: Agent 团队 24 小时并行推进多个项目
+    where: delivery
+  "190":
+    en: Billed by the day, margins tied to hours
+    zh: 按人天报价，利润被工时锁死
+    where: delivery
+  "191":
+    en: Priced by module and outcome, at better margins
+    zh: 按模块和成果定价，毛利更高
+    where: delivery
+  "192":
+    en: Handover
+    zh: 交付物
+    where: delivery
+  "193":
+    en: Opaque configs or one-off code
+    zh: 黑盒配置或定制代码，换人难接手
+    where: delivery
+  "194":
+    en: Source code on a standard foundation, easy to audit and upgrade
+    zh: 标准底座上的源码，可审查、可升级
+    where: delivery
+  "195":
+    en: Lives in a few people’s heads
+    zh: 留在老员工脑子里，人走就没了
+    where: delivery
+  "196":
+    en: Captured in skills and knowledge bases for the next client
+    zh: 沉淀为技能和知识库，下个客户直接用
+    where: delivery
+  "197":
+    en: After launch
+    zh: 上线之后
+    where: delivery
+  "198":
+    en: Firefighting that’s hard to bill
+    zh: 被动救火，维保难收费
+    where: delivery
+  "199":
+    en: Upgrades and improvements become a yearly service
+    zh: Agent 承接升级和改进，做成年度维保
+    where: delivery
+  "200":
+    en: Faster, steadier delivery. More confident clients.
+    zh: 交付更快更稳，客户更放心。
+    where: why
+  "201":
+    en: Many client projects at once
+    zh: 多个客户项目同时推进
+    where: why
+  "202":
+    en: Every client gets an isolated repository and live preview to test and comment in. Changes pass automated tests and cross-model review first.
+    zh: 每个客户有独立的仓库和预览环境，客户可以直接在里面提反馈、做验收。改动先过自动测试和跨模型评审。
+    where: why
+  "203":
+    en: Start from what already works
+    zh: 通用能力和开源应用现成可用
+    where: why
+  "204":
+    en: Build on 30+ capabilities such as authentication, permissions, and approvals, or on open-source apps like NocoCRM. Agents write only what is unique to the client.
+    zh: 认证、权限、审批等 30 多项能力开箱即用，NocoCRM、NocoITAM 等应用可以直接改。Agent 只写客户的业务。
+    where: why
+  "205":
+    en: Hand over everything
+    zh: 源码、技能和知识库完整移交
+    where: why
+  "206":
+    en: The client’s own engineers can review every line. Ownership is clear and nothing is locked in, which makes deals easier to close.
+    zh: 客户的技术团队可以审查每一行源码，权属清晰，没有黑盒锁定，签单更容易。
+    where: why
+  "207":
+    en: Self-hosted and open source
+    zh: 私有部署，客户放心用
+    where: why
+  "208":
+    en: Run on-premises with local models to meet strict compliance rules. 25K stars on GitHub, used by companies, institutions, and universities worldwide.
+    zh: 支持纯内网和本地模型，满足金融、政务、制造行业的合规要求。GitHub 25K Star，全球众多企业、机构和高校在用。
+    where: why
+  "209":
+    en: Partnership models
+    zh: 合作方式
+    where: models
+  "210":
+    en: Four ways to partner. Mix and match.
+    zh: 四种合作方式，自由组合。
+    where: models
+  "211":
+    en: Channel distribution
+    zh: 渠道分销
+    where: models
+  "212":
+    en: Resell commercial licenses and earn tiered commission on cumulative sales.
+    zh: 销售 NocoBase 商业授权，按累计销售额拿阶梯佣金。
+    where: models
+  "213":
+    en: 15%–40% commission, never decreases
+    zh: 15%–40% 佣金，只升不降
+    where: models
+  "214":
+    en: "One payment, perpetual use, unlimited seats: an easy purchase"
+    zh: 一次付费、永久授权、不限席位，客户采购门槛低
+    where: models
+  "215":
+    en: Sales materials, demo environments, and competitor comparisons included
+    zh: 提供销售资料、演示环境和竞品对比手册
+    where: models
+  "216":
+    en: Service delivery
+    zh: 服务交付
+    where: models
+  "217":
+    en: Deploy, customize, integrate, and train for clients with Studio and agent teams.
+    zh: 用 Studio 和 Agent 团队，为客户做部署、定制、集成和培训。
+    where: models
+  "218":
+    en: 100% of service revenue is yours
+    zh: 服务收入 100% 归你
+    where: models
+  "219":
+    en: Set your own prices, by project, module, or annual care
+    zh: 自主定价，按项目、按模块或按年维保收费
+    where: models
+  "220":
+    en: Level up with each launch; higher levels get client referrals first
+    zh: 按上线项目数晋升等级，高等级优先获得客户推荐
+    where: models
+  "221":
+    en: Industry solutions
+    zh: 行业方案
+    where: models
+  "222":
+    en: Package your industry know-how as a vertical solution with its own business agents.
+    zh: 把行业经验做成垂直方案，内置专属的业务 Agent。
+    where: models
+  "223":
+    en: You own the IP
+    zh: 知识产权归你
+    where: models
+  "224":
+    en: Build once, sell to many clients in the same industry
+    zh: 一次开发，卖给更多同行业客户
+    where: models
+  "225":
+    en: List it in our catalog, with joint launches and promotion
+    zh: 可上架官方目录，联合发布和推广
+    where: models
+  "226":
+    en: Technology ecosystem
+    zh: 技术生态
+    where: models
+  "227":
+    en: Connect models, agent tools, cloud infrastructure, or connectors to NocoBase.
+    zh: 把模型、Agent 工具、云设施或连接器接入 NocoBase。
+    where: models
+  "228":
+    en: Early access to previews
+    zh: 提前拿到预览版
+    where: models
+  "229":
+    en: Publish skills, connectors, and UI components for developers and agents
+    zh: 发布技能包、连接器和 UI 组件，供开发者和 Agent 调用
+    where: models
+  "230":
+    en: Co-create solutions, technical docs, and reference cases
+    zh: 联合输出方案、技术文档和标杆案例
+    where: models
+  "231":
+    en: Tiers and support
+    zh: 等级和支持
+    where: tiers
+  "232":
+    en: Start free. Commit more, get more support.
+    zh: 零门槛起步，投入越深，支持越多。
+    where: tiers
+  "233":
+    en: Sign up free and start reselling. With a Professional license, you can apply to become an Official Partner.
+    zh: 免费签约就能开始分销。持有专业版授权后，可以申请成为官方合作伙伴。
+    where: tiers
+  "234":
+    en: Register free, sign the channel agreement
+    zh: 免费注册，签署渠道合作协议
+    where: tiers
+  "235":
+    en: Hold a Professional license, sign the partner agreement
+    zh: 持有专业版授权，签署合作伙伴协议
+    where: tiers
+  "236":
+    en: 15%–40%, never decreases
+    zh: 15%–40%，只升不降
+    where: tiers
+  "237":
+    en: Sales support
+    zh: 销售支持
+    where: tiers
+  "238":
+    en: Sales decks, case studies, competitor analysis, and demo environments
+    zh: 售前资料、客户案例、竞品分析和演示环境
+    where: tiers
+  "239":
+    en: Request our team for key demos
+    zh: 重点项目可申请原厂演示
+    where: tiers
+  "240":
+    en: Training
+    zh: 培训
+    where: tiers
+  "241":
+    en: Public documentation
+    zh: 公开的文档资源
+    where: tiers
+  "242":
+    en: Dedicated hands-on training
+    zh: 专属实战培训
+    where: tiers
+  "243":
+    en: Dedicated support channel
+    zh: 专属支持通道
+    where: tiers
+  "244":
+    en: Client referrals
+    zh: 客户推荐
+    where: tiers
+  "245":
+    en: Leads referred by us
+    zh: 官方推荐客户线索
+    where: tiers
+  "246":
+    en: Brand and marketing
+    zh: 品牌和市场
+    where: tiers
+  "247":
+    en: Official certificate and directory listing
+    zh: 官方证书，入驻官网名录
+    where: tiers
+  "248":
+    en: Questions &amp; answers
+    zh: 常见问题
+    where: faq
+  "249":
+    en: No need to expand your dev headcount. Consultants lead scoping and acceptance in Studio; we recommend at least one technical lead to oversee environments, integrations, and releases.
+    zh: 不需要扩充研发人手。实施顾问在 Studio 中主导需求和验收；建议至少配一位技术负责人，把关环境、集成和发布。
+    where: faq
+  "250":
+    en: Yes. Many partners combine license reselling, implementation, and annual care, and vertical specialists often package their own industry solutions.
+    zh: 可以。很多伙伴同时做授权分销、定制交付和年度维保，深耕行业的伙伴还会做自己的行业方案。
+    where: faq
+  "251":
+    en: You or your client pay providers directly with zero markup from NocoBase. Use Claude Code, Codex, OpenCode, and any cloud or local model.
+    zh: 由你或客户直接向对应厂商采购，NocoBase 不加差价。支持 Claude Code、Codex、OpenCode 及各类云端或本地模型。
+    where: faq
+  "252":
+    en: Apply now
+    zh: 申请加入
+    where: apply
+  "253":
+    en: Four steps to your first project.
+    zh: 四步加入，从第一个项目做起。
+    where: apply
+  "254":
+    en: Tell us about your team, region, and preferred model.
+    zh: 介绍团队、所在地区和想做的合作方式。
+    where: apply
+  "255":
+    en: Talk and sign
+    zh: 沟通签约
+    where: apply
+  "256":
+    en: Agree on target clients and a first-year plan, then sign.
+    zh: 一起确定目标客户和首年计划，签署协议。
+    where: apply
+  "257":
+    en: Train on real work
+    zh: 实战培训
+    where: apply
+  "258":
+    en: Take a real requirement to release in Studio.
+    zh: 带一个真实需求，在 Studio 里做到上线。
+    where: apply
+  "259":
+    en: Sell and deliver
+    zh: 销售交付
+    where: apply
+  "260":
+    en: Resell licenses and deliver client projects.
+    zh: 分销授权，承接客户项目。
+    where: apply
+  "261":
+    en: "Or email us directly at "
+    zh: "也可以直接发邮件至 "
+    where: apply

@@ -5,7 +5,7 @@ notes: |-
   vibe coding = vibe coding；self-hosted = autoalojado；make the call = decidir；at a glance = de un vistazo
   页面用语：partner = partner；consultant = consultor；channel distribution = distribución；My issues 等产品界面名称照英文
 title: Programa de partners de NocoBase — Entrega más proyectos de clientes con un equipo de agentes
-description: "Hazte partner de NocoBase: comisión de canal del 15 al 40 % y el 100 % de tus ingresos por servicios. Con NocoBase, Studio y Solution, tus consultores se centran en las necesidades del cliente mientras un equipo de agentes desarrolla, y muchos proyectos avanzan a la vez."
+description: "Hazte partner de NocoBase: comisión de canal del 15 al 40 % acumulada de por vida y el 100 % de tus ingresos por servicios. Sobre la base de código abierto de NocoBase, con Studio y apps de código abierto, los equipos de agentes avanzan varios proyectos de clientes en paralelo."
 strings:
   "000": Programa de partners
   "001": La IA transformó la entrega de software. <span class="m">Conviértelo en tu negocio.</span>
@@ -188,3 +188,83 @@ strings:
   "179": Cualquier otra cosa que quieras que sepa nuestro equipo de partners
   "180": Con 25K estrellas en GitHub, NocoBase impulsa a empresas, gobiernos y universidades de todo el mundo, que ahora dan el salto a la era de la IA.
   "181": Personaliza NocoCRM, NocoITAM, NocoReach o NocoSupport, de código abierto, para tu cliente en lugar de partir de cero.
+  "182": La IA ha cambiado la entrega de software.
+  "183": Conviértelo en tu negocio.
+  "184": Antes, aceptar más proyectos significaba contratar más desarrolladores. Con NocoBase, tus consultores se centran en los requisitos, las soluciones y la validación, mientras los equipos de agentes desarrollan, prueban y despliegan para varios clientes en paralelo. Tu experiencia en el sector y tus relaciones con los clientes son tu verdadera ventaja.
+  "185": La entrega en la era de la IA
+  "186": Más proyectos, sin contratar más.
+  "187": Escribir código es cada vez más barato. Los clientes pagan por personas que entienden su negocio y por sistemas que siguen siendo fiables y fáciles de cambiar.
+  "188": Limitada por el número de desarrolladores
+  "189": Los equipos de agentes avanzan varios proyectos en paralelo, 24/7
+  "190": Se cobra por día, con el margen atado a las horas
+  "191": Precio por módulo y resultado, con mejor margen
+  "192": Entregables
+  "193": Configuraciones opacas o código a medida, difícil de traspasar
+  "194": Código fuente sobre una base estándar, fácil de auditar y actualizar
+  "195": En la cabeza de unos pocos
+  "196": Recogido en skills y bases de conocimiento para el próximo cliente
+  "197": Tras la puesta en marcha
+  "198": Apagar fuegos, difícil de facturar
+  "199": Las actualizaciones y mejoras se convierten en un servicio anual
+  "200": Entregas más rápidas y estables. Clientes más tranquilos.
+  "201": Varios proyectos de clientes a la vez
+  "202": Cada cliente tiene su propio repositorio y una vista previa donde probar y comentar. Los cambios pasan antes por pruebas automáticas y una revisión cruzada entre modelos.
+  "203": Parte de lo que ya funciona
+  "204": Más de 30 capacidades listas para usar, como autenticación, permisos y aprobaciones, y apps de código abierto como NocoCRM y NocoITAM que puedes adaptar. Los agentes solo escriben lo propio de cada cliente.
+  "205": Entrégalo todo
+  "206": El equipo técnico del cliente puede revisar cada línea. La propiedad es clara y no hay dependencia del proveedor, así que es más fácil cerrar la venta.
+  "207": Autoalojado y de código abierto
+  "208": Funciona en redes internas y con modelos locales para cumplir normativas estrictas. 25K estrellas en GitHub; lo usan empresas, instituciones y universidades de todo el mundo.
+  "209": Modelos de colaboración
+  "210": Cuatro formas de colaborar. Combínalas a tu gusto.
+  "211": Distribución
+  "212": Revende licencias comerciales de NocoBase y gana una comisión escalonada según tus ventas acumuladas.
+  "213": Comisión del 15 al 40 %, nunca baja
+  "214": "Pago único, uso perpetuo y usuarios ilimitados: una compra fácil"
+  "215": Incluye material de ventas, entornos de demostración y comparativas con la competencia
+  "216": Servicios de implementación
+  "217": Despliega, personaliza, integra y forma a tus clientes con Studio y equipos de agentes.
+  "218": El 100 % de los ingresos por servicios es tuyo
+  "219": "Tú fijas los precios: por proyecto, por módulo o por mantenimiento anual"
+  "220": Subes de nivel con cada proyecto en producción; los niveles altos reciben antes las recomendaciones de clientes
+  "221": Soluciones sectoriales
+  "222": Convierte tu experiencia en una solución vertical con sus propios agentes de negocio.
+  "223": La propiedad intelectual es tuya
+  "224": Desarrolla una vez y vende a muchos clientes del mismo sector
+  "225": Publícala en nuestro catálogo, con lanzamiento y promoción conjuntos
+  "226": Ecosistema tecnológico
+  "227": Conecta modelos, herramientas de agentes, infraestructura en la nube o conectores con NocoBase.
+  "228": Acceso anticipado a versiones preliminares
+  "229": Publica skills, conectores y componentes de UI para desarrolladores y agentes
+  "230": Crea con nosotros soluciones, documentación técnica y casos de referencia
+  "231": Niveles y soporte
+  "232": Empieza gratis. Cuanto más te implicas, más apoyo recibes.
+  "233": Regístrate gratis y empieza a revender. Con una licencia Professional puedes solicitar ser Partner oficial.
+  "234": Registro gratuito y firma del acuerdo de canal
+  "235": Licencia Professional y firma del acuerdo de partner
+  "236": 15–40 %, nunca baja
+  "237": Apoyo comercial
+  "238": Presentaciones de venta, casos de éxito, análisis de la competencia y entornos de demostración
+  "239": Puedes solicitar a nuestro equipo para demos clave
+  "240": Formación
+  "241": Documentación pública
+  "242": Formación práctica exclusiva
+  "243": Canal de soporte exclusivo
+  "244": Recomendación de clientes
+  "245": Te recomendamos clientes potenciales
+  "246": Marca y marketing
+  "247": Certificado oficial y presencia en el directorio
+  "248": Preguntas frecuentes
+  "249": No hace falta ampliar el equipo de desarrollo. Los consultores dirigen los requisitos y la validación en Studio; recomendamos contar con al menos un responsable técnico que supervise entornos, integraciones y publicaciones.
+  "250": Sí. Muchos partners combinan la reventa de licencias, la implementación y el mantenimiento anual, y los especialistas en un sector suelen crear además sus propias soluciones.
+  "251": Tú o tu cliente pagan directamente a cada proveedor, sin recargo de NocoBase. Puedes usar Claude Code, Codex, OpenCode y cualquier modelo en la nube o local.
+  "252": Solicitud
+  "253": Cuatro pasos hasta tu primer proyecto.
+  "254": Cuéntanos sobre tu equipo, tu región y el modelo que te interesa.
+  "255": Habla y firma
+  "256": Acordamos los clientes objetivo y el plan del primer año, y firmamos.
+  "257": Fórmate con un caso real
+  "258": Lleva un requisito real hasta producción en Studio.
+  "259": Vende y entrega
+  "260": Revende licencias y entrega proyectos de clientes.
+  "261": "También puedes escribirnos a "

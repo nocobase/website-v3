@@ -5,7 +5,7 @@ notes: |-
   self-hosted = self-hosted；at a glance = terlihat sekilas
   页面用语：partner = mitra；consultant = konsultan；channel distribution = distribusi；My issues 等产品界面名称照英文
 title: Program Mitra NocoBase — Kerjakan lebih banyak proyek klien dengan tim agen
-description: "Jadilah mitra NocoBase: komisi kanal 15%–40% dan 100% pendapatan layanan untuk Anda. Dengan NocoBase, Studio, dan Solution, konsultan Anda fokus pada kebutuhan klien sementara tim agen membangun, sehingga banyak proyek berjalan bersamaan."
+description: "Jadilah mitra NocoBase: komisi kanal 15%–40% yang terakumulasi seumur hidup dan 100% pendapatan layanan untuk Anda. Di atas fondasi open source NocoBase, dengan Studio dan aplikasi open source, tim agen menjalankan beberapa proyek klien secara paralel."
 strings:
   "000": Program Mitra
   "001": AI mengubah cara perangkat lunak dikirimkan. <span class="m">Jadikan itu bisnis Anda.</span>
@@ -14,7 +14,7 @@ strings:
   "004": Temukan Mitra
   "005": Komisi kanal
   "006": Akumulasi
-  "007": Seumur hidup, tak pernah turun
+  "007": Seumur hidup, tidak turun
   "008": Pendapatan layanan
   "009": 100% milik Anda
   "010": Kode yang diserahkan
@@ -188,3 +188,83 @@ strings:
   "179": Hal lain yang ingin Anda sampaikan kepada tim mitra kami
   "180": Dengan 25K bintang GitHub, NocoBase digunakan oleh perusahaan, instansi pemerintah, dan universitas di seluruh dunia yang kini beralih ke era AI.
   "181": Kustomisasi NocoCRM, NocoITAM, NocoReach, atau NocoSupport yang open source untuk klien Anda, alih-alih membangun dari nol.
+  "182": AI mengubah cara software dikerjakan.
+  "183": Jadikan ini bisnis Anda.
+  "184": Dulu, mengambil lebih banyak proyek berarti merekrut lebih banyak developer. Dengan NocoBase, konsultan Anda fokus pada kebutuhan, solusi, dan penerimaan, sementara tim agen membangun, menguji, dan men-deploy untuk beberapa klien secara paralel. Keahlian industri dan hubungan dengan klien menjadi keunggulan utama Anda.
+  "185": Pengerjaan proyek di era AI
+  "186": Lebih banyak proyek tanpa merekrut.
+  "187": Menulis kode makin murah. Klien membayar untuk orang yang memahami bisnis mereka, dan untuk sistem yang tetap andal serta mudah diubah.
+  "188": Dibatasi jumlah developer
+  "189": Tim agen menjalankan beberapa proyek secara paralel, 24 jam
+  "190": Dihitung per hari kerja, margin terikat jam kerja
+  "191": Harga per modul dan hasil, margin lebih baik
+  "192": Hasil serah terima
+  "193": Konfigurasi tertutup atau kode khusus yang sulit diteruskan
+  "194": Kode sumber di atas fondasi standar, mudah diaudit dan di-upgrade
+  "195": Hanya ada di kepala beberapa orang
+  "196": Dicatat dalam skill dan basis pengetahuan untuk klien berikutnya
+  "197": Setelah go-live
+  "198": Memadamkan masalah, sulit ditagihkan
+  "199": Upgrade dan perbaikan menjadi layanan tahunan
+  "200": Lebih cepat, lebih stabil. Klien lebih yakin.
+  "201": Banyak proyek klien sekaligus
+  "202": Setiap klien punya repo sendiri dan pratinjau langsung untuk mencoba dan memberi masukan. Setiap perubahan lebih dulu melewati pengujian otomatis dan review lintas model.
+  "203": Mulai dari yang sudah jadi
+  "204": Lebih dari 30 fitur siap pakai seperti autentikasi, izin, dan persetujuan, serta aplikasi open source seperti NocoCRM dan NocoITAM yang bisa langsung diubah. Agen hanya menulis bagian yang khas bagi klien.
+  "205": Serahkan semuanya
+  "206": Tim teknis klien bisa memeriksa setiap baris kode. Kepemilikannya jelas dan tidak ada yang terkunci, sehingga kesepakatan lebih mudah dicapai.
+  "207": Self-hosted dan open source
+  "208": Berjalan di jaringan internal dengan model lokal untuk memenuhi aturan kepatuhan yang ketat. 25K bintang di GitHub, digunakan perusahaan, lembaga, dan universitas di seluruh dunia.
+  "209": Model kemitraan
+  "210": Empat cara bermitra. Bebas digabungkan.
+  "211": Distribusi
+  "212": Jual lisensi komersial NocoBase dan dapatkan komisi berjenjang dari akumulasi penjualan.
+  "213": Komisi 15%–40%, tak pernah turun
+  "214": "Sekali bayar, lisensi permanen, pengguna tanpa batas: mudah dibeli klien"
+  "215": Tersedia materi penjualan, lingkungan demo, dan perbandingan pesaing
+  "216": Layanan implementasi
+  "217": Deploy, kustomisasi, integrasi, dan pelatihan untuk klien dengan Studio dan tim agen.
+  "218": 100% pendapatan layanan milik Anda
+  "219": Tentukan harga sendiri, per proyek, per modul, atau pemeliharaan tahunan
+  "220": Naik tingkat di setiap go-live; tingkat lebih tinggi didahulukan untuk rujukan klien
+  "221": Solusi industri
+  "222": Kemas keahlian industri Anda menjadi solusi vertikal dengan agen bisnisnya sendiri.
+  "223": Kekayaan intelektual milik Anda
+  "224": Bangun sekali, jual ke banyak klien di industri yang sama
+  "225": Tampil di katalog kami, dengan peluncuran dan promosi bersama
+  "226": Ekosistem teknologi
+  "227": Hubungkan model, alat agen, infrastruktur cloud, atau konektor ke NocoBase.
+  "228": Akses awal ke versi pratinjau
+  "229": Terbitkan skill, konektor, dan komponen UI untuk developer dan agen
+  "230": Buat bersama solusi, dokumentasi teknis, dan studi kasus acuan
+  "231": Tingkat dan dukungan
+  "232": Mulai gratis. Makin serius, makin banyak dukungan.
+  "233": Daftar gratis dan mulai menjual. Dengan lisensi Professional, Anda bisa mengajukan diri menjadi Mitra resmi.
+  "234": Daftar gratis, tanda tangani perjanjian kanal
+  "235": Punya lisensi Professional, tanda tangani perjanjian mitra
+  "236": 15%–40%, tak pernah turun
+  "237": Dukungan penjualan
+  "238": Materi presentasi, studi kasus, analisis pesaing, dan lingkungan demo
+  "239": Bisa meminta tim kami untuk demo penting
+  "240": Pelatihan
+  "241": Dokumentasi publik
+  "242": Pelatihan praktik khusus
+  "243": Saluran dukungan khusus
+  "244": Rujukan klien
+  "245": Prospek yang kami rujuk
+  "246": Merek dan pemasaran
+  "247": Sertifikat resmi dan tampil di direktori mitra
+  "248": Pertanyaan umum
+  "249": Tidak perlu menambah developer. Konsultan memimpin kebutuhan dan penerimaan di Studio; kami menyarankan minimal satu pemimpin teknis untuk mengawasi lingkungan, integrasi, dan rilis.
+  "250": Bisa. Banyak mitra menggabungkan penjualan lisensi, implementasi, dan pemeliharaan tahunan, dan spesialis industri sering membuat solusi mereka sendiri.
+  "251": Anda atau klien membayar langsung ke penyedia tanpa tambahan biaya dari NocoBase. Gunakan Claude Code, Codex, OpenCode, serta model cloud atau lokal apa pun.
+  "252": Daftar sekarang
+  "253": Empat langkah menuju proyek pertama.
+  "254": Ceritakan tim, wilayah, dan model kemitraan yang Anda minati.
+  "255": Diskusi dan tanda tangan
+  "256": Sepakati target klien dan rencana tahun pertama, lalu tanda tangan.
+  "257": Berlatih dengan kasus nyata
+  "258": Bawa satu kebutuhan nyata sampai rilis di Studio.
+  "259": Jual dan kerjakan
+  "260": Jual lisensi dan kerjakan proyek klien.
+  "261": "Atau kirim email langsung ke "

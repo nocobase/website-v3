@@ -4,7 +4,7 @@ import './lucide.js';
 
 // Every panel is readable without JavaScript. Once the switch is enabled only
 // the chosen one shows; the buttons sit above it, so the text never moves.
-for (const previews of document.querySelectorAll('.studio-story .ss-previews')) {
+for (const previews of document.querySelectorAll('.studio-story .ss-previews, .pt-picks')) {
   const choices = [...previews.querySelectorAll('button')].map(button => ({
     button, panel: document.getElementById(button.getAttribute('aria-controls'))
   }));

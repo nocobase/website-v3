@@ -107,3 +107,57 @@ strings:
   "100": Memetakan proses Anda, memilih titik awal yang tepat di Solution atau NocoBase, dan membagi pengiriman menjadi tahapan.
   "101": Milik Anda. Logika bisnis Anda berupa kode sumber bersih di repo Anda, ditopang plugin NocoBase, dengan kode, skill, pengetahuan, dan ketentuan dukungan yang jelas.
   "102": Kapan saja. Karena sistem dibangun di atas NocoBase standar, dengan praktik di skill dan konteks di basis pengetahuan, tim Anda atau mitra lain bisa mengambil alih dengan mulus.
+  "103": Temukan mitra yang tepat.
+  "104": Wujudkan sistem Anda.
+  "105": Mitra memahami NocoBase sekaligus industri Anda. Bersama tim agen mereka, mitra merumuskan kebutuhan, membangun, menguji, dan meluncurkan sistem bersama Anda. Kode dan basis pengetahuan menjadi milik Anda.
+  "106": Kapan perlu mitra
+  "107": Ingin membangun dengan AI, tetapi tim belum siap.
+  "108": Kekurangan developer
+  "109": Tidak ada developer internal atau pengalaman pengerjaan. Tim profesional memimpin agen dan menuntaskan proyek.
+  "110": Tenggat yang ketat
+  "111": Bisnis tidak bisa menunggu. Mulai dari aplikasi atau solusi industri yang sudah jadi dan go-live dalam hitungan minggu.
+  "112": Integrasi atau migrasi rumit
+  "113": Anda perlu menghubungkan ERP, aplikasi chat kantor, atau database yang ada, atau pindah dari sistem lama atau NocoBase 2.
+  "114": Mengembangkan tim sendiri
+  "115": Belajar di proyek nyata cara memberi tugas ke agen, menerima hasilnya, dan merilisnya.
+  "116": Cara kerjanya
+  "117": Mitra memimpin agen. Anda yang memutuskan.
+  "118": Kerjakan di Studio Anda sendiri, atau di Studio mitra lalu dikirim ke repo Anda. Kemajuan, hambatan, dan tanggal rilis selalu terlihat.
+  "119": Jelaskan
+  "120": Anda menjelaskan alur kerja dan kendalanya. Mitra menyusunnya menjadi rencana bertahap.
+  "121": Sepakati
+  "122": Anda mengonfirmasi aturan bisnis, cakupan, dan kriteria penerimaan.
+  "123": Bangun
+  "124": Agen menulis dan menguji kode. Mitra bertanggung jawab atas kualitasnya.
+  "125": Terima
+  "126": Anda mencobanya di pratinjau langsung lalu menyetujui rilis.
+  "127": Serah terima
+  "128": Kode, skill, dan pengetahuan ada di repo Anda. Pelihara sendiri atau tetap bersama mitra.
+  "129": Lingkungan, integrasi, migrasi, dan persiapan rilis
+  "130": Menuliskan aturan bisnis Anda ke dalam skill dan basis pengetahuan
+  "131": Yang dikerjakan mitra
+  "132": Dari kebutuhan hingga dukungan, semua tertangani.
+  "133": Perumusan kebutuhan
+  "134": Memetakan alur kerja, memilih antara aplikasi jadi dan fondasi dasar, lalu membagi pekerjaan ke dalam beberapa rilis.
+  "135": Pengembangan khusus
+  "136": Memimpin tim agen di Studio untuk membangun dan menguji. Setiap perubahan Anda terima di pratinjau langsung.
+  "137": Integrasi
+  "138": Menghubungkan ERP, CRM, SSO, aplikasi chat kantor, dan database eksternal, dengan izin yang diterapkan di server.
+  "139": Pindah dari spreadsheet, sistem lama, atau NocoBase 2. Skrip diverifikasi di pratinjau sebelum dijalankan sungguhan.
+  "140": Dukungan di lokasi
+  "141": Deploy, menangani masalah, dan membahas kebutuhan dengan tim Anda secara langsung.
+  "142": Operasional dan pelatihan
+  "143": Menangani deployment, cadangan, upgrade, dan perubahan berkelanjutan, atau melatih tim Anda sambil berjalan.
+  "144": Pertanyaan umum
+  "145": Apa bedanya bekerja dengan mitra dan langsung dengan NocoBase?
+  "146": "NocoBase menyediakan produk, lisensi komersial, dan uji coba praktik. Mitra menangani implementasi di wilayah dan industri Anda: pengembangan khusus, integrasi, migrasi, dan pemeliharaan jangka panjang. Untuk proyek penting, keduanya bisa bekerja sama."
+  "147": Rekomendasi mitra
+  "148": Ceritakan kebutuhan Anda. Kami sarankan 1–3 mitra.
+  "149": "Kami memilih berdasarkan wilayah, industri, dan cakupan. Saat berbicara dengan mereka, tanyakan tiga hal:"
+  "150": Pengalaman industri
+  "151": Apakah mereka punya sistem yang sudah berjalan di industri Anda, dan bisa mendemokannya?
+  "152": Cara pengerjaan
+  "153": Di Studio siapa pekerjaan dilakukan, dan bagaimana kode serta pengetahuan diserahkan?
+  "154": Pemeliharaan lanjutan
+  "155": Bagaimana ketentuan operasional, upgrade, dan waktu respons setelah go-live?
+  "156": "Atau kirim email langsung ke "

@@ -105,5 +105,59 @@ strings:
   "098": Das gewünschte System, das zu lösende Problem und was Sie heute nutzen
   "099": Beschreiben Sie das gewünschte System, Ihr Budget und Ihren Zeitplan. Wir empfehlen Ihnen einen Partner, der zu Ihrer Region und den benötigten Leistungen passt. Sie können auch an partner@nocobase.com schreiben.
   "100": Prozesse erfassen, den passenden Einstieg über Solution oder NocoBase wählen und die Lieferung in Etappen aufteilen.
-  "101": Ihnen. Ihre Geschäftslogik liegt als sauberer Quellcode in Ihrem Repository, gestützt auf NocoBase-NocoBase-Plugins; Code, Skills, Wissen und Supportbedingungen sind klar geregelt.
-  "102": Jederzeit. Da das System auf dem Standard-NocoBase von NocoBase basiert, mit Praktiken in Skills und Kontext in der Wissensdatenbank, können Ihr Team oder ein anderer Partner reibungslos übernehmen.
+  "101": Ihnen. Ihre Geschäftslogik liegt als sauberer Quellcode in Ihrem Repository, die gemeinsamen Funktionen liefern NocoBase-Plugins; Code, Skills, Wissen und Supportbedingungen sind klar geregelt.
+  "102": Jederzeit. Das System baut auf dem Standard-NocoBase auf, die Praktiken stehen in Skills und der Kontext in der Wissensdatenbank. So können Ihr Team oder ein anderer Partner reibungslos übernehmen.
+  "103": Den richtigen Partner finden.
+  "104": Ihr System live bringen.
+  "105": NocoBase-Partner kennen das Produkt und Ihre Branche. Mit ihren Agenten-Teams klären, entwickeln, testen und starten sie das System gemeinsam mit Ihnen. Code und Wissensdatenbank gehören Ihnen.
+  "106": Wann ein Partner hilft
+  "107": Sie wollen mit KI entwickeln, aber Ihr Team ist noch nicht so weit.
+  "108": Zu wenige Entwickler
+  "109": Keine eigenen Entwickler oder keine Projekterfahrung. Ein professionelles Team führt die Agenten und bringt das Projekt ins Ziel.
+  "110": Enger Zeitplan
+  "111": Das Geschäft kann nicht warten. Starten Sie mit einer fertigen App oder Branchenlösung und gehen Sie in wenigen Wochen live.
+  "112": Komplexe Integration oder Migration
+  "113": Sie müssen ERP, Team-Chat oder bestehende Datenbanken anbinden oder von einem Altsystem oder NocoBase 2 umsteigen.
+  "114": Das eigene Team aufbauen
+  "115": Lernen Sie am echten Projekt, wie man Agenten beauftragt, ihre Arbeit abnimmt und veröffentlicht.
+  "116": So funktioniert es
+  "117": Der Partner führt die Agenten. Sie entscheiden.
+  "118": Gearbeitet wird in Ihrem eigenen Studio oder im Studio des Partners, mit Übergabe in Ihr Repository. Fortschritt, Hindernisse und Release-Termine bleiben durchgehend sichtbar.
+  "119": Beschreiben
+  "120": Sie erklären Abläufe und Probleme. Der Partner macht daraus einen Plan in Etappen.
+  "121": Abstimmen
+  "122": Sie bestätigen Geschäftsregeln, Umfang und Abnahmekriterien.
+  "123": Entwickeln
+  "124": Agenten schreiben und testen den Code. Der Partner steht für die Qualität ein.
+  "125": Abnehmen
+  "126": Sie probieren es in der Live-Vorschau aus und geben das Release frei.
+  "127": Übergeben
+  "128": Code, Skills und Wissen liegen in Ihrem Repository. Pflegen Sie das System selbst oder behalten Sie den Partner an Bord.
+  "129": Umgebungen, Integration, Migration und Release-Vorbereitung
+  "130": Ihre Geschäftsregeln in Skills und Wissensdatenbank festhalten
+  "131": Was Partner leisten
+  "132": Von den Anforderungen bis zum Betrieb ist alles abgedeckt.
+  "133": Anforderungsplanung
+  "134": Abläufe klären, zwischen fertiger App und reinem Fundament wählen und die Arbeit in Releases aufteilen.
+  "135": Individuelle Entwicklung
+  "136": Agenten-Teams in Studio beim Entwickeln und Testen führen. Sie nehmen jede Änderung in der Live-Vorschau ab.
+  "137": Integration
+  "138": ERP, CRM, SSO, Team-Chat und externe Datenbanken anbinden, mit serverseitig geprüften Berechtigungen.
+  "139": Umzug aus Tabellen, Altsystemen oder NocoBase 2. Skripte werden vor der echten Ausführung in der Vorschau geprüft.
+  "140": Unterstützung vor Ort
+  "141": Deployment, Fehlersuche und Klärung der Anforderungen persönlich mit Ihren Teams.
+  "142": Betrieb und Schulung
+  "143": Deployment, Backups, Upgrades und laufende Änderungen übernehmen oder dabei Ihr eigenes Team anlernen.
+  "144": Häufige Fragen
+  "145": Was ist der Unterschied zwischen einem Partner und der direkten Zusammenarbeit mit NocoBase?
+  "146": "NocoBase stellt das Produkt, kommerzielle Lizenzen und praktische Pilotprojekte bereit. Partner übernehmen die Umsetzung in Ihrer Region und Branche: individuelle Entwicklung, Integrationen, Migrationen und langfristige Betreuung. Bei wichtigen Projekten arbeiten beide zusammen."
+  "147": Partner empfehlen lassen
+  "148": Bedarf nennen, 1–3 Partner empfohlen bekommen.
+  "149": "Wir wählen nach Region, Branche und Umfang aus. Fragen Sie im Gespräch nach drei Dingen:"
+  "150": Branchenerfahrung
+  "151": Gibt es produktive Systeme in Ihrer Branche, und lässt sich eines zeigen?
+  "152": Lieferung
+  "153": In wessen Studio wird gearbeitet, und wie werden Code und Wissen übergeben?
+  "154": Laufende Betreuung
+  "155": Welche Regelungen gelten nach dem Go-live für Betrieb, Upgrades und Reaktionszeiten?
+  "156": "Oder schreiben Sie uns direkt an "

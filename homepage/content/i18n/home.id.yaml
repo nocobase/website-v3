@@ -3,8 +3,8 @@ notes: |-
   术语：foundation = fondasi；building blocks = komponen dasar；governance = tata kelola；agent team = tim agen；
   coding agent = agen coding；business logic = logika bisnis；business systems = sistem bisnis；vibe coding = vibe coding；
   self-hosted = self-hosted；at a glance = terlihat sekilas
-title: NocoBase 3 — Platform open source untuk sistem bisnis yang dibangun dengan AI
-description: NocoBase adalah platform open source bagi perusahaan untuk membangun dan menjalankan sistem bisnis dengan AI. Manusia merumuskan kebutuhan dan mengambil keputusan, agen menulis kode dan mengeksekusi, dan NocoBase menjaga sistem tetap andal serta proses tetap terkendali.
+title: NocoBase 3 — Bangun dengan AI. Di atas NocoBase.
+description: NocoBase adalah fondasi sumber terbuka untuk membangun perangkat lunak bisnis dengan AI. Lebih dari 30 fitur seperti autentikasi, izin, organisasi, dan persetujuan membantu agen menghadirkan sistem andal lebih cepat.
 strings:
   "000": Terbaru
   "001": Platform pengembangan untuk agen
@@ -356,3 +356,232 @@ strings:
   "351": Menambahkan alur kerja multi-peran dan kustom, persetujuan deploy, SSO enterprise, kontrol biaya, pengujian regresi otomatis dengan perbaikan siklus tertutup, promosi lintas lingkungan, dan klaster ketersediaan tinggi.
   "352": Lihat Harga
   "353": Tonton video
+  "354": Bangun dengan AI.
+  "355": Di atas NocoBase.
+  "356": Fondasi sumber terbuka untuk membuat perangkat lunak bisnis dengan AI.
+  "357": Agen pemrograman Anda dapat memakai lebih dari 30 fitur, termasuk autentikasi, izin, dan persetujuan.
+  "358": Salin prompt instalasi
+  "359": Lihat prompt
+  "360": Pratinjau video · Pengelolaan pesanan dengan NocoBase
+  "361": AI menulis kode dengan cepat. Mengapa membangun ulang fondasinya setiap kali?
+  "362": Hak akses punya pengecualian
+  "363": Apakah staf yang pindah masih melihat pesanan tim lama? Admin dapat mengatur peran dan cakupan data secara langsung.
+  "364": Tim dan model berubah
+  "365": Pengembang atau agen berikutnya mewarisi struktur proyek, kontrak API, dan keterampilan sesuai versi di repositori.
+  "366": Dari alat tim ke seluruh perusahaan
+  "367": Tambahkan portal staf dan dealer dengan satu akses masuk untuk beberapa aplikasi.
+  "368": Tulis logika bisnis dengan modul bawaan.
+  "369": Semua fitur
+  "370": Autentikasi
+  "371": Masuk dengan akun kerja dan verifikasi tindakan sensitif.
+  "372": Organisasi
+  "373": Gunakan direktori departemen dan jabatan untuk izin dan persetujuan.
+  "374": Atur halaman, tindakan, dan data per peran.
+  "375": Persetujuan
+  "376": Arahkan pesanan ke pusat persetujuan sesuai aturan.
+  "377": Basis data
+  "378": Periksa skema tanpa mengubahnya dan kelola migrasi.
+  "379": AI dan agen
+  "380": Agen menyiapkan balasan dengan izin Anda dan menunggu konfirmasi.
+  "381": Setiap departemen dapat membuat perangkat lunak andal dengan AI.
+  "382": Di NocoBase Studio, TI menetapkan lingkungan, izin, dan aturan rilis. Departemen meminta dan memeriksa perubahan. Agen mengembangkan, menguji, dan menerapkan aplikasi.
+  "383": Mulai dengan aplikasi bisnis sumber terbuka.
+  "384": Semua Aplikasi Open Source
+  "385": Penjualan dan pelanggan
+  "386": Aset TI
+  "387": Tiket dukungan
+  "388": Konten dan pertumbuhan
+  "389": Mengapa memakai NocoBase bersama Claude Code, Codex, atau Cursor?
+  "390": Tetap gunakan alat dan proses peninjauan Anda. Modul autentikasi, izin, dan persetujuan membantu agen fokus pada logika bisnis.
+  "391": Kapan memilih NocoBase?
+  "392": Prototipe sederhana bisa dimulai dari nol. Modul memudahkan pengaturan akses, persetujuan bertahap, dan pemeliharaan jangka panjang.
+  "393": Apakah Studio wajib?
+  "394": Tidak. Kembangkan dan jalankan aplikasi secara mandiri. Hubungkan repositori dan pengujian nanti.
+  "395": Apa bedanya dengan NocoBase 2?
+  "396": Versi 2 berfokus pada konfigurasi visual. Di versi 3, pengembang dan agen mengelola kode langsung. Periksa dependensi sebelum migrasi.
+  "397": Apakah AI diperlukan setelah rilis?
+  "398": Aplikasi berjalan mandiri. Model lokal atau cloud hanya diperlukan untuk fitur AI.
+  "399": Repositori Anda. Infrastruktur Anda.
+  "400": Edisi komunitas gratis dan bersumber terbuka. Jalankan di server sendiri dan pilih model, alat, serta jadwal rilis.
+  "401": Bandingkan edisi
+  "402": NocoBase adalah fondasi sumber terbuka untuk membangun perangkat lunak bisnis dengan AI.
+  "403": Lebih dari 30 fitur seperti autentikasi, izin, organisasi, dan persetujuan membantu agen menghadirkan sistem andal lebih cepat.
+  "404": Instal dengan agen
+  "405": Jelajahi fitur
+  "406": AI menulis kode dengan cepat. Mengapa membangun ulang fondasinya setiap kali?
+  "407": Fungsi dasar sulit dibuat dari nol
+  "408": Autentikasi, izin, persetujuan, dan organisasi punya banyak pengecualian. Membangun layar admin dan memeriksa cacat tersembunyi memerlukan upaya besar.
+  "409": Arsitektur berubah saat tim atau model berganti
+  "410": Pendekatan berbeda membuat uji regresi, serah terima, dan pemeliharaan semakin sulit.
+  "411": Arsitektur sementara membatasi pertumbuhan
+  "412": Saat aplikasi melayani banyak departemen, aplikasi, atau pelanggan, struktur awal sering harus dibangun ulang.
+  "413": Lebih dari 30 fitur perusahaan siap pakai.
+  "414": NocoBase Studio adalah platform terpusat untuk pengembangan dan pengiriman aplikasi dengan AI. TI menentukan lingkungan, izin, standar kualitas, dan kebijakan rilis untuk mengotomatiskan pekerjaan sehari-hari.
+  "415": Aplikasi bisnis sumber terbuka dengan AI, siap pakai.
+  "416": Mengapa memakai NocoBase bersama Claude Code, Codex, atau Cursor?
+  "417": Tetap gunakan alat dan proses peninjauan Anda. Modul autentikasi, izin, dan persetujuan membantu agen fokus pada logika bisnis.
+  "418": Kapan memilih NocoBase?
+  "419": Prototipe sederhana bisa dimulai dari nol. Modul memudahkan pengaturan akses, persetujuan bertahap, dan pemeliharaan jangka panjang.
+  "420": Bagaimana NocoBase dan Studio menjaga keandalan aplikasi buatan AI?
+  "421": <strong>NocoBase</strong> — Modul autentikasi, izin, dan persetujuan teruji memakai struktur dan kontrak API yang konsisten.
+  "422": <strong>NocoBase Studio</strong> — Pengujian otomatis, tinjauan lintas model, penerimaan teknis dan bisnis, serta pemulihan versi melindungi rilis.
+  "423": Apakah Studio wajib?
+  "424": Tidak. Kembangkan dan jalankan aplikasi secara mandiri. Hubungkan repositori dan pengujian nanti.
+  "425": Bisakah pengguna nonteknis membuat aplikasi dengan bahasa sehari-hari?
+  "426": Ya. Agen menulis kode yang dapat ditinjau. Dengan Studio, pengguna meminta dan memeriksa perubahan sementara agen menguji dan menerapkannya.
+  "427": Apa bedanya dengan NocoBase 2?
+  "428": Versi 2 berfokus pada konfigurasi visual. Di versi 3, pengembang dan agen mengelola kode langsung. Periksa dependensi sebelum migrasi. <a href="https://nocode.docs.nocobase.com/">NocoBase 2 ↗</a>
+  "429": Bagaimana menilai NocoBase bersama sistem lama?
+  "430": Bangun modul dan satu perubahan dengan kedua pendekatan. Bandingkan keandalan, pemeliharaan, waktu, dan serah terima.
+  "431": Bagaimana melindungi data? Apakah AI diperlukan setelah rilis?
+  "432": Kode dan data bisa disimpan di jaringan internal. Konteks yang dikirim bergantung pada layanan. Model lokal tersedia dan aplikasi berjalan tanpa AI pengembangan.
+  "433": Gratis, sumber terbuka, dan dapat dihosting sendiri.
+  "434": Kode ada di repositori Anda. Aplikasi berjalan tanpa bergantung pada alat pengembangan atau Studio.
+  "435": Termasuk prarilis
+  "436": Gabung forum
+  "437": Lihat demo
+  "438": Agen pemrograman menggabungkan modul yang telah teruji. Setelah aplikasi diluncurkan, admin dan tim bisnis dapat menyesuaikan alur kerja, izin, dan pengaturan langsung di antarmuka.
+  "439": Satu arsitektur untuk berbagai tim dan model.
+  "440": Struktur proyek, standar pengembangan, kontrak API, dan keterampilan agen yang selaras dengan setiap versi menjaga sistem tetap stabil serta mudah ditinjau dan dipelihara meski ada perubahan dan pergantian tim.
+  "441": Lihat struktur proyek
+  "442": Dari satu aplikasi ke banyak aplikasi dan tenant.
+  "443": Fondasi ini mendukung banyak portal, aplikasi, dan tenant serta ketersediaan tinggi. Simpan kode di repositori sendiri, sesuaikan bagian tertentu, lakukan deployment secara mandiri, dan gunakan kembali plugin yang teruji di proyek lain.
+  "444": Jelajahi fitur multiaplikasi dan multitenant
+  "445": Pesanan
+  "446": Menunggu penerimaan
+  "447": Ikuti
+  "448": Tanya Agent
+  "449": Tinjau pesanan besar
+  "450": Sekarang
+  "451": Kebutuhan dikonfirmasi
+  "452": Dimulai
+  "453": Pekerjaan Agent
+  "454": Menunggu penggabungan
+  "455": Perlu Anda
+  "456": Uji di pratinjau sesuai kriteria penerimaan. Laporan pengiriman ada di bawah.
+  "457": Terima
+  "458": Kembalikan
+  "460": Lin Yue
+  "461": Penanggung jawab
+  "462": Chen Zhou
+  "463": Alur kerja
+  "464": Sederhana
+  "465": Properti lainnya
+  "466": Aktivitas
+  "467": Deskripsi
+  "468": Kode dan pratinjau
+  "469": Proses
+  "470": Percakapan
+  "471": Semua
+  "472": catatan sistem
+  "473": mengubah statusnya
+  "474": Sedang berjalan
+  "475": Uji pesanan ¥100.000 dan ¥128.000. Hanya pesanan kedua yang perlu ditinjau bagian keuangan.
+  "476": Apakah pengajuan ulang memakai nominal terbaru?
+  "477": Wang Min
+  "478": Saya tambahkan uji regresi dari ¥128.000 ke ¥90.000.
+  "479": Komentari PM-5
+  "480": Catatan
+  "481": Peminta
+  "482": C
+  "483": L
+  "484": W
+  "485": Putar demo produk
+  "486": Rancang alur persetujuan sesuai aturan bisnis. Kelola tugas, delegasi, dan serah terima di satu tempat.
+  "487": Hubungkan basis data yang ada dan gunakan kembali data bisnis tanpa entri ulang atau sinkronisasi tambahan.
+  "488": Agen menjalankan tugas secara otomatis sesuai hak akses dan meminta konfirmasi untuk tindakan penting.
+  "489": Struktur proyek, standar, dan keahlian pengembangan yang konsisten menjaga sistem tetap stabil, mudah ditinjau, dan mudah dirawat meski berkali-kali diubah atau dialihkan ke tim lain.
+  "490": Kebutuhan dikonfirmasi
+  "491": Evaluasi rencana
+  "492": Cakupan dan kriteria penerimaan diperiksa
+  "493": Implementasi
+  "494": Alur diperbarui dan uji nilai batas ditambahkan
+  "495": Tinjauan lintas model
+  "496": Perubahan ditinjau dan disetujui
+  "497": Pengujian otomatis
+  "498": Semua 32 pengujian lulus
+  "499": Penerapan pratinjau
+  "500": Pratinjau siap
+  "501": Menunggu penerimaan tim bisnis
+  "502": Buka pratinjau
+  "503": Pastikan pesanan di atas ¥100.000 diteruskan ke bagian keuangan untuk diperiksa.
+  "504": Kemampuan dasar yang kompleks sulit dibangun dari nol
+  "505": Autentikasi, izin terperinci, persetujuan, dan struktur organisasi penuh kasus tepi. Membangunnya beserta antarmuka admin dari nol dengan AI itu sulit, dan celah tersembunyi sulit diverifikasi.
+  "506": NocoBase menyediakan kemampuan ini, sudah teruji dan siap pakai.
+  "507": Setiap pengembang dan model menulis kode dengan caranya sendiri. Setelah beberapa putaran perubahan, strukturnya melenceng dan sistem jadi sulit diuji serta diserahterimakan.
+  "508": Satu struktur proyek, konvensi, dan skill memandu setiap perubahan.
+  "509": Arsitektur dadakan tak sanggup mengikuti pertumbuhan bisnis
+  "510": Saat satu aplikasi berkembang ke banyak departemen, aplikasi, atau pelanggan, arsitektur yang disusun seadanya di awal jarang bisa berevolusi. Akhirnya harus dibangun ulang.
+  "511": Portal, multi-aplikasi, multi-tenant, dan klaster sudah tersedia bawaan.
+  "512": SSO perusahaan, LDAP, passkey, dan kunci API, dengan pengaturan yang menunjukkan apa yang benar-benar berfungsi.
+  "513": Satu direktori untuk akses dan persetujuan, jalur pelaporan anti-loop, reorganisasi terjadwal.
+  "514": Dari halaman dan aksi hingga setiap baris, satu aturan untuk manusia, kunci API, dan agen.
+  "515": Rancang alur secara visual dan rilis sebagai versi. Pengajuan yang sedang berjalan tetap di versinya.
+  "516": Hubungkan database yang ada tanpa mengubahnya, dan kembangkan tabel Anda sendiri dengan migrasi berversi.
+  "517": Agen bisnis bekerja dalam batas hak penanggung jawabnya dan menunggu Anda untuk tindakan penting.
+  "518": Ramah agen
+  "519": Satu arsitektur, siapa pun orang dan modelnya.
+  "520": Satu struktur proyek, konvensi, dan skill yang tersinkron dengan versi membuat setiap agen coding menulis kode dengan cara yang sama.
+  "521": Dapat diperluas
+  "522": Ubah tepat yang Anda perlukan.
+  "523": Ambil alih kode sumber satu halaman atau API dan tetap perbarui sisanya. Kemas logika bersama sebagai plugin dan gunakan ulang di berbagai proyek.
+  "524": Jelajahi plugin dan ekstensi
+  "525": Siap berkembang
+  "526": Portal, multi-aplikasi, multi-tenant, dan ketersediaan tinggi sudah bawaan, jadi pertumbuhan tidak pernah memaksa Anda membangun ulang.
+  "527": Jelajahi multi-aplikasi dan multi-tenant
+  "528": Terbuka sejak awal
+  "529": Bekerja dengan alat yang sudah Anda gunakan.
+  "530": Tanpa ketergantungan pada alat coding, model, atau database. Ganti kapan saja.
+  "531": Model
+  "532": Model lokal via Ollama
+  "533": Database
+  "534": Dameng
+  "535": KingbaseES
+  "536": Tim bisnis mengajukan, menerima, dan merilis aplikasinya sendiri
+  "537": Uji otomatis, tinjauan lintas model, dan penerimaan dua pihak
+  "538": Alat coding bekerja paralel 24/7, masing-masing di lingkungannya sendiri
+  "539": Standar, pengetahuan, dan pelajaran tersimpan sebagai skill dan memori proyek
+  "540": Satu direktori departemen untuk formulir, akses, dan persetujuan.
+  "541": Satu struktur proyek, satu set konvensi, dan skill yang diperbarui di setiap versi.
+  "542": Ambil alih satu halaman atau API, sisanya tetap ikut upgrade. Gunakan ulang logika bersama sebagai plugin.
+  "543": Berkembang tanpa membangun ulang.
+  "544": Portal, banyak aplikasi, multi-tenant, dan ketersediaan tinggi sudah bawaan.
+  "545": Tidak terikat pada alat coding, model, atau database.
+  "546": "Keandalan dijamin di dua lapisan:"
+  "547": Agen coding memanggil dan mengatur modul yang sudah teruji, lalu fokus pada bisnis.
+  "548": 20+ secara total
+  "549": dan model apa pun yang kompatibel dengan OpenAI
+  "550": Satu struktur proyek, konvensi, dan skill, sehingga arsitektur tetap konsisten meski orang atau model berganti.
+  "551": Ambil alih satu halaman atau API, sisanya tetap ikut upgrade.
+  "552": Putar
+  "553": Jeda
+  "554": Posisi pemutaran
+  "555": Bisukan
+  "556": Bunyikan
+  "557": Layar penuh
+  "558": Keluar dari layar penuh
+  "559": Tonton demo
+  "560": Bagaimana pemimpin global energi bersih membangun dan mengembangkan sistem bisnis inti di atas satu fondasi bersama.
+  "561": Autentikasi, izin terperinci, persetujuan, dan struktur organisasi penuh kasus tepi. Membangunnya beserta UI admin dengan AI tidak mudah, dan celah halus mudah terlewat.
+  "562": Setiap developer dan model menulis kode dengan caranya sendiri. Setelah beberapa putaran perubahan, basis kode kehilangan konsistensi dan jadi sulit diuji maupun diserahterimakan.
+  "563": Saat satu aplikasi berkembang ke banyak departemen, aplikasi, atau pelanggan, arsitektur dadakan jarang sanggup mengikuti. Akhirnya tim harus membangun ulang dari nol.
+  "564": Agen coding membangun langsung di atas modul teruji dan fokus pada logika bisnis Anda.
+  "565": Manajemen pengguna, SSO perusahaan, LDAP, 2FA, passkey, dan kunci API siap pakai.
+  "566": Direktori departemen dan struktur pelaporan bersama yang dipakai lintas formulir, izin akses, dan persetujuan.
+  "567": Izin halaman, aksi, tingkat baris, dan field yang ditegakkan seragam untuk manusia, kunci API, dan agen.
+  "568": Mesin persetujuan berversi dengan desainer visual, pengiriman via Git, delegasi, dan pra-tinjau agen.
+  "569": Satu lapisan data dan migrasi berversi di 8 database, plus koneksi aman ke database eksternal yang sudah ada.
+  "570": Penyedia model terpadu, agen bisnis, log eksekusi, dan basis pengetahuan berversi, selalu dalam batas izin pengguna.
+  "571": Struktur proyek yang konsisten, konvensi yang jelas, dan skill bawaan menjaga arsitektur tetap selaras lintas orang dan model.
+  "572": Ambil alih satu halaman atau rute API untuk dikustomisasi, sementara sisanya tetap ikut upgrade.
+  "573": Multi-portal, multi-aplikasi, multi-tenant, dan ketersediaan tinggi sudah bawaan, sehingga pertumbuhan tidak memaksa Anda menulis ulang.
+  "574": Tanpa ketergantungan pada alat coding, model, atau database.
+  "575": dan 20+ lainnya
+  "576": Ollama (lokal)
+  "577": dan API apa pun yang kompatibel dengan OpenAI
+  "578": Tim bisnis mengajukan, memverifikasi, dan merilis aplikasinya sendiri
+  "579": Uji otomatis, tinjauan lintas model, serta persetujuan bisnis dan teknis secara terpisah
+  "580": Alat coding bekerja paralel 24/7, masing-masing di lingkungan terisolasi
+  "581": Standar, aturan, dan pelajaran tersimpan di skill, basis pengetahuan, dan memori proyek
+  "582": Agen bisnis
+  "583": Hubungkan model cloud dan lokal, lalu jalankan agen bisnis di dalam aplikasi, selalu dalam batas izin pengguna.

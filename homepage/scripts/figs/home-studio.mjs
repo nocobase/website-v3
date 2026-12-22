@@ -1,11 +1,11 @@
-// 首页 Studio 段：五条核心特色各一张图，左侧点特色、右侧换图。一张图只讲一件事，只画和这件事有关的那部分界面。
+// Studio 页面与首页共用的界面示意图。
 //   team      一支 24 小时工作的 Agent 团队：运行环境 + 调度 Agent 的分派记录
 //   decide    随时随地的人机协作与决策：桌面端验收详情 + 手机画面，附报告、清单、截图和测试环境
 //   workflow  按流程推进，关键节点由人把关：项目工作流程（多流程并存、人把关两头/AI 执行中间、退回闭环）+ 不可移除的常驻技能
 //   quality   全自动质量测试，问题闭环修复：四种触发、多机并行、成熟工具多维实测、报告与跟进任务自动闭环
 //   memory    方法、经验、知识沉淀在团队里：技能、知识库、项目记忆，以及换人、换模型自动带上
 // 界面字段对照 nocobase-studio 仓库（运行环境、我的任务、工作流程、质量、技能、知识库、项目记忆的中文文案）。
-// 写进 content/pages/home.html 的 <!-- STUDIOTPL --> 标记之间（<template id="stv-…">），样式写在 src/styles/site.css 的 /* HOME-STUDIO */ 标记之间（首页也加载 site.css）；同一批图也写成 content/pages/snips/stv*.html。
+// 写进 content/pages/snips/，样式写在 src/styles/site.css 的 /* HOME-STUDIO */ 标记之间。
 // 用法（在 html 目录下）：node scripts/figs/home-studio.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -813,14 +813,7 @@ function replaceOnce(s, a, b) {
 }
 const CSS_RE = /\/\* HOME-STUDIO \*\/\n[\s\S]*?\/\* \/HOME-STUDIO \*\/\n/g;
 
-const tpls = FIGS.map(([k, v]) => `<template id="stv-${k}">${v}</template>`).join('');
-const p = join(CONTENT, 'pages', 'home.html');
-let s = readFileSync(p, 'utf8'), n;
-[s, n] = subn(/<!-- STUDIOTPL -->[\s\S]*?<!-- \/STUDIOTPL -->/g, '<!-- STUDIOTPL -->' + tpls + '<!-- /STUDIOTPL -->', s);
-if (n !== 1) throw new Error('content/pages/home.html 里没有 <!-- STUDIOTPL --> 标记');
-writeFileSync(p, s, 'utf8');
-// Studio 页每条特色一节，用同一批图：写成 snips/stvTeam.html 等，正文里用 {{SNIP:stvTeam:1120}} 引用；
-// 样式同步到 src/styles/site.css 的 STUDIO-UI 之后（和首页一样，同等优先级的规则才能覆盖它）
+let n;
 const snipdir = join(CONTENT, 'pages', 'snips');
 const capitalize = k => k.charAt(0).toUpperCase() + k.slice(1).toLowerCase();
 for (const [k, v] of FIGS) writeFileSync(join(snipdir, `stv${capitalize(k)}.html`), v, 'utf8');

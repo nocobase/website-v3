@@ -1,15 +1,16 @@
 meta:
   title:
-    zh: NocoBase Studio — Agent 自主推进，团队掌控全局
-    en: NocoBase Studio — Agents keep the work moving. Your team stays in control.
+    zh: NocoBase Studio · 让企业的每个部门，都能用 AI 做出可靠的业务系统。
+    en: NocoBase Studio · Empower every department to build reliable business software with AI.
   description:
-    zh: NocoBase Studio 是 NocoBase 的工作台。把多台设备上的 Claude Code、Codex、OpenCode 等组建成一支 24 小时工作的 Agent 团队，按流程自主推进开发、测试和评审；人在电脑或手机上提需求、看进展、做决策。
-    en: NocoBase Studio is the workbench for NocoBase. Turn Claude Code, Codex, and OpenCode across your devices into a 24/7 agent team that builds, tests, and reviews by process while people guide and decide from desktop or mobile.
+    zh: NocoBase Studio 是企业统一部署的 AI 应用开发与交付平台，与 NocoBase 底座配套使用。IT 一次配好环境、权限、质量标准和发布策略，日常开发与部署即可自动运转。
+    en: NocoBase Studio is an enterprise AI app development and delivery platform, deployed centrally alongside NocoBase. IT sets up environments, permissions, quality standards, and release policies once so day-to-day development and deployment run automatically.
 items:
   "000":
     en: Agents keep the work moving. <span class="m">Your team stays in control.</span>
     zh: Agent 自主推进，<span class="m">团队掌控全局。</span>
     where: phero
+    unused: true
   "001":
     en: NocoBase Studio is the governance platform for people and agents building software together. It brings Claude Code, Codex, and OpenCode into one agent team that moves issues forward on its own. Progress is clear at a glance, and people make the key decisions.
     zh: NocoBase Studio 是人与 Agent 协同开发的治理平台。把 Claude Code、Codex、OpenCode 组成一支 Agent 团队自主推进任务，进展一目了然，关键处由人做决策。
@@ -19,6 +20,7 @@ items:
     en: Try It Online
     zh: 在线体验
     where: phero
+    unused: true
   "003":
     en: View Editions &amp; Pricing
     zh: 查看版本与价格
@@ -43,6 +45,7 @@ items:
     en: Agent team
     zh: Agent 团队
     where: team
+    unused: true
   "008":
     en: An agent team <span class="m">that keeps work moving.</span>
     zh: 一支持续推进的 <span class="m">Agent 团队。</span>
@@ -95,7 +98,7 @@ items:
     unused: true
   "018":
     en: Progress
-    zh: 进展
+    zh: 进度
     where: progress
     unused: true
   "019":
@@ -235,7 +238,7 @@ items:
     unused: true
   "046":
     en: Preview
-    zh: 预览验收
+    zh: 预览
     where: decide
     unused: true
   "047":
@@ -272,6 +275,7 @@ items:
     en: Know-how <span class="m">stays with the team.</span>
     zh: 方法、经验、知识<span class="m">沉淀在团队里。</span>
     where: memory
+    unused: true
   "054":
     en: Requirement context, business documents, and lessons learned are scattered across chat sessions on different computers. When people or agents change, they are hard to find. Studio captures methods and experience in skills, the knowledge base, and project memory, so a new person or agent can pick up where the last one left off.
     zh: 需求背景、业务资料、项目经验散落在不同电脑的不同会话里，换人、换 Agent 就很难找到。Studio 用技能、知识库和项目记忆沉淀方法和经验，换人、换 Agent 都能无障碍交接。
@@ -363,14 +367,17 @@ items:
     en: Try NocoBase Studio online
     zh: 在线体验 NocoBase Studio
     where: tryDemo
+    unused: true
   "073":
     en: Open it in full in a new tab
     zh: 在新页面完整打开
     where: tryDemo
+    unused: true
   "074":
     en: You're signed in to a demo account. All the data is made up, so try anything.
     zh: 已用演示账号自动登录，数据都是虚构的，可以随意操作。
     where: tryDemo
+    unused: true
   "075":
     en: NocoBase Studio is the workbench for NocoBase. It brings Claude Code, Codex, and OpenCode across your devices into one 24/7 agent team that handles development, testing, and review by process, while people make requests, track progress, and decide from desktop or mobile.
     zh: NocoBase Studio 是 NocoBase 的工作台。它把多台设备上的 Claude Code、Codex、OpenCode 等组建成一支 24 小时工作的 Agent 团队，按流程自主推进开发、测试和评审；人在电脑或手机上提需求、看进展、做决策。
@@ -385,86 +392,107 @@ items:
     en: Studio Docs
     zh: Studio 文档
     where: phero
+    unused: true
   "078":
     en: Community Edition is free and includes core Studio features
     zh: 社区版免费使用，包含工作台基础功能
     where: phero
+    unused: true
   "079":
     en: Self-hosted on your own servers, air-gapped ready
     zh: 私有部署在企业自己的服务器上，支持纯内网
     where: phero
+    unused: true
   "080":
     en: Works with Claude Code, Codex, OpenCode, and more
     zh: 支持 Claude Code、Codex、OpenCode 等编码工具
     where: phero
+    unused: true
   "081":
     en: A 24/7 <span class="m">agent team.</span>
     zh: 一支 24 小时工作的 <span class="m">Agent 团队。</span>
     where: team
+    unused: true
   "082":
     en: Connect coding tools on laptops and team servers in one workbench. A coordinator assigns the work, and agents run in isolated environments across multiple projects around the clock.
     zh: 把个人电脑和团队服务器上的编码工具统一接入工作台，由调度 Agent 自动分派任务，在独立环境里并行推进多个项目。
     where: team
+    unused: true
   "083":
     en: Many devices, any coding tool
     zh: 多设备、多工具统一接入
     where: team
+    unused: true
   "084":
     en: Connect Claude Code, Codex, OpenCode, and others across laptops and servers with no vendor lock-in. Add machines to run more work in parallel.
     zh: 统一接入个人电脑和服务器上的 Claude Code、Codex、OpenCode 等编码工具，不绑定单一模型或厂商，机器越多并发越高。
     where: team
+    unused: true
   "085":
     en: Automatic dispatch by specialty
     zh: 调度 Agent 自动分派
     where: team
+    unused: true
   "086":
     en: A coordinator assigns design, build, test, and review tasks by each agent’s strengths—no babysitting terminals, while people keep final sign-off.
     zh: 调度 Agent 按每个 Agent 的专长分派设计、开发、测试和评审任务，不用人逐个盯着终端会话，验收始终由人把关。
     where: team
+    unused: true
   "087":
     en: Isolated parallel runs
     zh: 独立环境并行推进
     where: team
+    unused: true
   "088":
     en: Every issue runs in its own branch, worktree, and test environment so dozens of tasks move in parallel without colliding.
     zh: 每个任务在独立的分支、worktree 和测试环境里运行，互不干扰，24 小时同时推进多个项目和大量任务。
     where: team
+    unused: true
   "089":
     en: Collaboration &amp; decisions
     zh: 人机协作与决策
     where: collab
+    unused: true
   "090":
     en: Clear decisions, <span class="m">anywhere.</span>
     zh: 随时随地，<span class="m">有理有据做决策。</span>
     where: collab
+    unused: true
   "091":
     en: Business teams submit requests and accept work from desktop or mobile with delivery reports and live test environments, while progress, cycle time, and model spend stay visible across every project.
     zh: 业务人员在电脑或手机上直接提需求、看交付报告和可操作的测试环境并亲自验收；多人多项目的进展、周期和模型花费一目了然。
     where: collab
+    unused: true
   "092":
     en: Plain-language requests &amp; direct sign-off
     zh: 业务人员直接提需求、亲自验收
     where: collab
+    unused: true
   "093":
     en: Describe needs in plain language and answer quick follow-ups. Every delivery brings a report, checklist, screenshots, and a live test environment.
     zh: 用自然语言提需求并回答 Agent 追问；交付时附上报告、验收清单、截图和可操作的测试环境，不懂技术也能直接拍板。
     where: collab
+    unused: true
   "094":
     en: Ready on desktop and mobile
     zh: 电脑和手机随时可用
     where: collab
+    unused: true
   "095":
     en: Add to your phone’s home screen to submit requests, answer questions, inspect screenshots, and approve from anywhere with instant notifications.
     zh: 添加到手机主屏幕，随时提需求、回答 Agent 的问题、看截图并完成验收或审批；需要人做决定时及时推送提醒，不必守在电脑前。
     where: collab
+    unused: true
   "096":
     en: Progress, load, and spend in one place
     zh: 进展、负荷与花费一目了然
     where: collab
+    unused: true
   "097":
     en: Every project’s issues, context, and hand-overs live together, with dashboards for throughput, cycle time, rework, agent load, and cost per issue.
     zh: 所有项目的需求、讨论和交付集中在一处；仪表盘直观展示完成任务数、周期时间、返工率、Agent 负荷与单任务模型花费。
     where: collab
+    unused: true
   "098":
     en: Process &amp; quality
     zh: 流程与质量把关
@@ -534,50 +562,62 @@ items:
     en: Clear roles
     zh: 角色分工
     where: process
+    unused: true
   "112":
     en: Business teams own requirements and sign-off; tech leads own rules and releases.
     zh: 业务人员提需求、做验收，技术负责人定规则、批准上线。
     where: process
+    unused: true
   "113":
     en: Business teams state rules in plain language and verify with real data in a test environment—branches, tests, reviews, and deploys are handled by agents and Studio.
     zh: 业务人员不用懂代码，用业务语言说清规则、回答 Agent 追问，在测试环境里用真实数据验收；分支、测试、评审与部署由 Agent 和工作台承担。
     where: process
+    unused: true
   "114":
     en: Team know-how
     zh: 团队资产
     where: memory
+    unused: true
   "115":
     en: Put team practices into skills, keep business material in the knowledge base, and save what agents learn in project memory—nothing gets lost when people or models change.
     zh: 做事的方法放进技能，业务资料放进知识库，Agent 平时学到的经验记在项目记忆里。不再散落在个人电脑的会话中，换人、换模型都能接着往下做。
     where: memory
+    unused: true
   "116":
     en: Turn development standards, review checklists, and team habits into skills scoped globally, per project, or per directory—applied automatically on every run.
     zh: 把开发规范、评审标准和做事方法做成技能，按全局、项目、工作目录三级生效，每次运行自动带上。
     where: memory
+    unused: true
   "117":
     en: Keep business policies, rules, specs, and templates in one place with file parsing so both people and agents read the same source of truth.
     zh: 业务制度、规则、需求说明和合同模板集中管理，支持上传解析，供人和 Agent 工作时直接查阅。
     where: memory
+    unused: true
   "118":
     en: Lessons agents learn during builds and reviews are saved right in the repo, reviewed in PRs, and read before the next task starts.
     zh: Agent 在开发和验收反馈里学到的经验持续记在项目仓库中，随 PR 一起评审，下次开工前先读。
     where: memory
+    unused: true
   "119":
     en: Editions &amp; self-hosting
     zh: 版本与私有部署
     where: editions
+    unused: true
   "120":
     en: Start free with Community, <span class="m">scale as your team grows.</span>
     zh: 社区版免费起步，<span class="m">随团队成长升级。</span>
     where: editions
+    unused: true
   "121":
     en: Every edition self-hosts on your own servers, including air-gapped networks. Start free with Community, or upgrade with one-time perpetual licensing.
     zh: 工作台全部部署在企业自己的服务器上，支持纯内网。个人和小团队直接免费上手，专业版与企业版一次买断、永久授权。
     where: editions
+    unused: true
   "122":
     en: Community
     zh: 社区版
     where: editions
+    unused: true
   "123":
     en: Free &amp; Open Source
     zh: 开源免费
@@ -587,6 +627,7 @@ items:
     en: For individuals &amp; small teams
     zh: 个人与小团队免费起步
     where: editions
+    unused: true
   "125":
     en: Includes issues, agent teams, runtimes, tests &amp; cross-model review, preview sign-off, skills/KB/memory, mobile approvals, usage logs, and role permissions.
     zh: 包含项目与任务、Agent 团队、运行环境、自动测试与交叉评审、验收上线、技能/知识库/项目记忆、手机做决策、运行记录与成员权限。
@@ -596,14 +637,17 @@ items:
     en: Pro
     zh: 专业版
     where: editions
+    unused: true
   "127":
     en: One-time license
     zh: 一次买断
     where: editions
+    unused: true
   "128":
     en: For teams shipping continuously
     zh: 一个团队持续交付业务系统
     where: editions
+    unused: true
   "129":
     en: Adds multi-role workflows with dual sign-off, deployment approvals, enterprise SSO (SAML/LDAP/Feishu/DingTalk/WeCom), and budget limits.
     zh: 在社区版基础上，增加多角色流程（业务/技术双重验收）、部署审批、企业 SSO（飞书/钉钉/企微/SAML/LDAP）以及按项目和成员的成本预算控制。
@@ -613,14 +657,17 @@ items:
     en: Compare Editions
     zh: 查看版本与价格
     where: editions
+    unused: true
   "131":
     en: Enterprise
     zh: 企业版
     where: editions
+    unused: true
   "132":
     en: For multi-team &amp; critical systems
     zh: 多团队协作与关键业务
     where: editions
+    unused: true
   "133":
     en: Adds project quality plans, automated release regression, cross-environment promotions with release windows and freeze periods, and HA clustering.
     zh: 在专业版基础上，增加项目级质量计划、发版自动回归测试、跨环境发布（预发布验证、上线窗口与冻结期）以及高可用与集群支持。
@@ -634,14 +681,17 @@ items:
     en: Code and data stay on your servers
     zh: 代码与数据全在企业自有服务器
     where: editions
+    unused: true
   "136":
     en: Any model or coding tool, including local models
     zh: 模型与编码工具自由选择，支持本地模型
     where: editions
+    unused: true
   "137":
     en: Released apps run standalone without Studio in the request path
     zh: 业务系统发布后独立运行，请求不经过工作台
     where: editions
+    unused: true
   "138":
     en: Read the Studio Docs
     zh: 阅读 Studio 完整文档
@@ -655,14 +705,16 @@ items:
     en: See open-source apps built on NocoBase
     zh: 看看用 NocoBase 做出来的开源应用
     where: editions
+    unused: true
   "141":
     en: Workflows
-    zh: 工作流程
+    zh: 执行流程
     where: process
   "142":
     en: Structured workflows, <span class="m">people at the gates.</span>
     zh: 按流程推进，<span class="m">关键节点由人把关。</span>
     where: process
+    unused: true
   "143":
     en: Match each issue to a fast, standard, or custom workflow with pinned skills loaded on every run—keeping clear ownership, automatic rework loops, and a full audit trail.
     zh: 同一项目可按任务选用快速流程、标准开发流程或自定义流程；常驻技能每次运行自动加载、不可移除，每一步谁做、谁确认全程留痕。
@@ -672,6 +724,7 @@ items:
     en: Built-in &amp; custom workflows
     zh: 多流程并存，支持自定义
     where: process
+    unused: true
   "145":
     en: Community ships with fast and standard development workflows; Professional adds multi-role workflows, custom steps, and configurable ownership rules.
     zh: 社区版内置快速流程与标准开发流程，小改动快跑、核心改造走完整步骤；专业版支持多角色流程、自定义流程与权责规则。
@@ -681,6 +734,7 @@ items:
     en: Clear gates &amp; automatic rework
     zh: 清晰把关，退回自动闭环
     where: process
+    unused: true
   "147":
     en: Requesters and tech leads own the start and finish while agents run design, coding, independent read-only cross-model review, and CI gates in between—with rejections looping back automatically.
     zh: 需求方确认、开发负责人启动，中间由 AI 完成方案、编码、独立只读跨模型评审与 CI 门禁；验收退回自动回到 AI 执行阶段，各节点任务数一目了然。
@@ -690,46 +744,57 @@ items:
     en: Pinned skills on every run
     zh: 常驻技能自动生效，不可移除
     where: process
+    unused: true
   "149":
     en: Attach development, review-grading, and reporting rules as pinned skills that load automatically and cannot be dropped per issue, paired with approved releases and rollback.
     zh: 开发规范、评审分级标准与汇报格式作为常驻技能绑定到流程，按项目或仓库强制加载，搭配审批上线与一键回滚，确保规范落地不走样。
     where: process
+    unused: true
   "150":
     en: Quality management
     zh: 质量管理
     where: quality
+    unused: true
   "151":
     en: Automated quality testing, <span class="m">closed-loop fixes.</span>
     zh: 全自动质量测试，<span class="m">问题闭环修复。</span>
     where: quality
+    unused: true
   "152":
     en: Proven testing tools run in parallel across seven dimensions instead of agents guessing from code—generating reports automatically and turning findings into follow-up issues that fix and retest in a closed loop.
     zh: 不靠 AI 读代码估算，而是调用业界成熟测试工具多机并行实测七个维度；测完自动生成报告，问题自动登记为跟进任务修复并复测。
     where: quality
+    unused: true
   "153":
     en: Proven tools &amp; custom standards
     zh: 成熟工具实测，标准可自定义
     where: quality
+    unused: true
   "154":
     en: Covers features, smoke checks, permissions, security, performance, code quality, and UX with Playwright, a role-matrix engine, OWASP ZAP, gitleaks, Lighthouse, PostgreSQL EXPLAIN, and jscpd. Customize thresholds, skills, and dimensions; missing prerequisites stay clearly marked unverified.
     zh: 覆盖功能、冒烟、权限、安全、性能、代码质量和 UX，调用 Playwright、权限引擎、OWASP ZAP、gitleaks、Lighthouse、PostgreSQL 执行计划与 jscpd 等工具实测；内置业界标准并支持自定义阈值、技能和维度，缺条件标未验证不凑数。
     where: quality
+    unused: true
   "155":
     en: Four triggers, parallel runners
     zh: 四种触发、多机并行，无人值守
     where: quality
+    unused: true
   "156":
     en: Daily, release, project, and custom runs share one engine and rule set. Core scenarios live in the repo and evolve with the product while multiple test machines execute dimensions in parallel.
     zh: 每日测试、发布测试、项目测试和自定义测试共用一套引擎与标准；核心业务场景随项目演进沉淀在仓库中，由多台测试机按维度并行执行，全程无需值守。
     where: quality
+    unused: true
   "157":
     en: Auto reports &amp; closed-loop fixes
     zh: 自动出报告，问题闭环修复
     where: quality
+    unused: true
   "158":
     en: Dimension reports roll up into one delivery report. Deduplicated defects, performance regressions, security findings, and cleanup items enter the dev workflow for agents to fix, review, and retest—leaving only ambiguous rules for people.
     zh: 维度报告自动汇总为交付报告；发现的缺陷、性能、安全漏洞和代码清理问题按原因合并登记为跟进任务，进入开发流程修复、评审并在下次测试复测，仅规则不明的交人拍板。
     where: quality
+    unused: true
   "159":
     en: Includes issues, agent teams, runtimes, two built-in workflows (fast &amp; standard dev) with pinned skills, CI checks &amp; cross-model review, preview sign-off, knowledge/memory, mobile approvals, and role permissions.
     zh: 包含项目与任务、Agent 团队、运行环境、两种内置工作流程（快速与标准开发）与常驻技能、CI 检查与跨模型评审、验收上线、知识库/项目记忆、手机决策与成员权限。
@@ -739,43 +804,2382 @@ items:
     en: Adds multi-role workflows with dual sign-off and custom workflows, deployment approvals, enterprise SSO (SAML/LDAP/Feishu/DingTalk/WeCom), and budget limits.
     zh: 在社区版基础上，增加多角色流程（业务/技术双重验收）与自定义流程、部署审批、企业 SSO（飞书/钉钉/企微/SAML/LDAP）以及按项目和成员的成本预算控制。
     where: editions
+    unused: true
   "161":
     en: Adds project quality management across seven dimensions with proven tools, automated regression with closed-loop fixes, cross-environment promotions with release windows and freeze periods, and HA clustering.
     zh: 在专业版基础上，增加项目级质量管理（成熟工具实测七个维度）、自动回归与问题闭环、跨环境发布（预发布验证、上线窗口与冻结期）以及高可用与集群支持。
     where: editions
+    unused: true
   "162":
     en: Requesters and tech leads own the start and finish while agents handle planning, coding, read-only review by another model, and automated CI checks in between—with rejections looping back automatically.
     zh: 需求方确认、开发负责人启动，中间由 AI 完成方案、编码、换另一家模型只读评审并通过 CI 自动检查；验收退回自动回到 AI 执行阶段，各节点任务数一目了然。
     where: process
+    unused: true
   "163":
     en: NocoBase Studio
     zh: 工作台 · NocoBase Studio
     where: phero
+    unused: true
   "164":
     en: NocoBase Studio is the team development workbench for NocoBase. It brings Claude Code, Codex, and OpenCode across your devices into one 24/7 agent team that handles development, testing, and review by process, while people make requests, track progress, and decide from desktop or mobile.
     zh: NocoBase Studio 是 NocoBase 的团队开发工作台。它把多台设备上的 Claude Code、Codex、OpenCode 等组建成一支 24 小时工作的 Agent 团队，按流程自主推进开发、测试和评审；人在电脑或手机上提需求、看进展、做决策。
     where: phero
+    unused: true
   "165":
     en: Quick Install Studio
     zh: 快速安装 Studio
     where: phero
+    unused: true
   "166":
     en: Match each issue to a simple, standard, or custom workflow with resident skills loaded on every run—keeping clear ownership, automatic rework loops, and a full audit trail.
     zh: 同一项目可按任务选用精简流程、标准流程或自定义流程；常驻技能每次运行自动加载，每一步谁做、谁确认全程留痕。
     where: process
+    unused: true
   "167":
     en: Community ships with simple and standard workflows; Professional adds multi-role workflows, custom steps, and configurable ownership rules.
     zh: 社区版内置精简流程与标准流程，小改动快跑、核心改造走完整步骤；专业版支持多角色流程、自定义流程与权责规则。
     where: process
+    unused: true
   "168":
     en: Free Community
     zh: 社区版免费
     where: editions
+    unused: true
   "169":
     en: Includes issues, agent teams, runtimes, two built-in workflows (simple &amp; standard) with resident skills, CI checks &amp; cross-model review, preview sign-off, knowledge/memory, mobile approvals, and role permissions.
     zh: 包含项目与任务、Agent 团队、运行环境、两种内置工作流程（精简与标准流程）与常驻技能、CI 检查与跨模型评审、验收上线、知识库/项目记忆、手机决策与成员权限。
     where: editions
+    unused: true
   "170":
     en: Or start directly with NocoBase Core
     zh: 也可以直接从应用底座 NocoBase Core 起步
     where: editions
+    unused: true
+  "171":
+    en: Empower every department to build reliable business software with AI.
+    zh: 让企业的每个部门，都能用 AI 做出可靠的业务系统。
+    where: ss-intro
+  "172":
+    en: NocoBase Studio is an enterprise AI app development and delivery platform, deployed centrally alongside NocoBase. IT sets up environments, permissions, quality standards, and release policies once so day-to-day development and deployment run automatically.
+    zh: NocoBase Studio 是企业统一部署的 AI 应用开发与交付平台，与 NocoBase 底座配套使用。IT 一次配好环境、权限、质量标准和发布策略，日常开发与部署即可自动运转。
+    where: ss-intro
+  "173":
+    en: See how delivery works
+    zh: 查看交付流程
+    where: ss-intro
+    unused: true
+  "174":
+    en: Central deployment
+    zh: 企业统一部署
+    where: collab
+    unused: true
+  "175":
+    en: Business teams request and verify changes
+    zh: 业务部门提需求，亲自验收
+    where: collab
+    unused: true
+  "176":
+    en: IT sets up identities, templates, approved data and release policies on company infrastructure. A sales manager can ask for finance review on orders over $100,000 from a phone or laptop, without setting up a development environment.
+    zh: IT 在自有环境配好组织身份、应用模板、可用数据和发布策略。销售主管在电脑或手机上提出“超过 10 万元的订单需要财务复核”，不用搭建开发环境。
+    where: collab
+    unused: true
+  "177":
+    en: The manager tries both cases in the test environment. A $100,000 order follows the original process. A $128,000 order goes to finance. If either case fails, the manager sends the change back.
+    zh: 交付时，销售主管打开测试环境，按验收清单试一遍。10 万元的订单保持原流程，12.8 万元的订单交给财务。规则有偏差，直接退回修改。
+    where: collab
+    unused: true
+  "178":
+    en: Work on multiple projects around the clock
+    zh: 多个项目和任务，24 小时并行推进
+    where: team
+    unused: true
+  "179":
+    en: Approval changes, customer email links and shipping reminders can progress together. Claude Code, Codex and OpenCode work in separate branches and test environments, notifying people when a decision is needed.
+    zh: 修改审批、关联客户邮件和开发发货提醒可以同时进行。Claude Code、Codex、OpenCode 等工具在独立分支和测试环境中工作，遇到需要人决定的问题再发出提醒。
+    where: team
+    unused: true
+  "180":
+    en: Quality plans and regression tests
+    zh: 质量计划与回归测试
+    where: quality
+    unused: true
+  "181":
+    en: Verify each release and keep testing after launch
+    zh: 上线前逐项验收，上线后持续检查
+    where: quality
+    unused: true
+  "182":
+    en: Use a lighter workflow for small changes. For approvals and permissions, run tests and cross-review with a different provider’s model. Business owners verify the workflow and technical leads check the implementation. Approved changes deploy automatically under your policy, with rollback available.
+    zh: 小改动可以走精简流程。涉及审批和权限时，先自动测试，再由不同厂商的模型交叉评审。业务验收确认流程，技术验收检查实现。审批通过后按策略自动部署，必要时回滚。
+    where: quality
+    unused: true
+  "183":
+    en: Add thresholds and access rules to a quality plan. Check functionality, permissions, performance, code quality and security daily, before releases or on demand. Failed checks create follow-up issues.
+    zh: 把金额边界和权限规则加入质量计划。每天、每次发布前或按需检查功能、权限、性能、代码质量与安全，发现问题自动创建跟进任务。
+    where: quality
+    unused: true
+  "184":
+    en: Insights
+    zh: 洞察
+    where: insights
+    unused: true
+  "185":
+    en: Where do time and money go?
+    zh: 一次交付，时间和费用花在哪里？
+    where: insights
+    unused: true
+  "186":
+    en: Compare agent time, human wait time and rework in Delivery efficiency. Switch to Usage to see tokens and estimated costs at model prices by project, person or runtime.
+    zh: 在「交付效率」里，对比 Agent 耗时、人工等待和返工率。切换到「用量」，按项目、人员或运行环境查看 Token 用量和按模型单价估算的费用。
+    where: insights
+    unused: true
+  "187":
+    en: Keep project knowledge across people and models
+    zh: 换人、换模型，项目经验留在团队里
+    where: memory
+    unused: true
+  "188":
+    en: Studio is optional. Bring your existing NocoBase repository, code and tests. Your deployed apps keep running independently even if you stop using Studio.
+    zh: Studio 可按需采用。已有 NocoBase 项目接入后，继续使用自己的仓库、代码和测试。即使停用 Studio，已上线的业务系统依然照常运行。
+    where: editions
+    unused: true
+  "189":
+    en: Start free with projects, issues, agent collaboration, testing, review and acceptance.
+    zh: 免费使用项目与任务、Agent 协作、测试、评审和验收等基础功能。
+    where: editions
+    unused: true
+  "190":
+    en: Add multi-role workflows, separate business and technical acceptance, deployment approvals and cost controls.
+    zh: 增加多角色流程、业务验收与技术验收、部署审批和成本控制。
+    where: editions
+    unused: true
+  "191":
+    en: Add quality plans, automated pre-release regression tests and cross-environment release management.
+    zh: 增加质量计划、发版自动回归测试与跨环境发布管理。
+    where: editions
+    unused: true
+  "192":
+    en: Departments request, verify and launch their own apps
+    zh: IT 统一部署，各部门自主开发
+    where: collab
+    unused: true
+  "193":
+    en: IT sets the environment and release policy. Teams request changes on desktop or mobile, try them in a test environment and sign off for automatic deployment.
+    zh: 业务人员用电脑或手机提需求、试用应用，验收通过后按策略自动上线。
+    where: collab
+    unused: true
+  "194":
+    en: Review each change and keep testing critical workflows
+    zh: 上线前双验收，上线后持续检测
+    where: quality
+    unused: true
+  "195":
+    en: Automated tests and cross-model reviews precede business and technical sign-off. Quality plans keep checking core scenarios and create follow-up issues for failures.
+    zh: 自动测试和跨模型评审后，业务与技术分别验收。质量模块持续检查核心场景。
+    where: quality
+    unused: true
+  "196":
+    en: Studio assigns work by specialty across Claude Code, Codex and OpenCode on multiple machines. Each issue has its own branch and test environment.
+    zh: Studio 统一调度多台设备上的 Claude Code、Codex、OpenCode 等编码工具，按专长分派任务。每个任务都有独立的分支和测试环境，互不干扰。
+    where: team
+    unused: true
+  "197":
+    en: Skills carry development standards. The knowledge base holds business rules. Project memory keeps lessons from reviews and fixes in the repository for the next agent.
+    zh: 开发规范做成技能，业务规则存进知识库。Agent 把「订单退回重提时，按最新金额判断」这样的验收经验写入项目记忆，保存在团队自己的代码仓库里。
+    where: memory
+    unused: true
+  "198":
+    en: Business teams request changes and sign off
+    zh: 业务部门提需求，亲自验收
+    where: collab
+    unused: true
+  "199":
+    en: IT sets up environments, permissions and release policies once. Teams try the changes in a preview, request revisions or sign off. Approved changes deploy automatically when policy allows.
+    zh: IT 一次配好环境、权限和发布策略。Agent 按需求完成开发后，业务人员在预览环境里试用，决定通过还是退回修改。符合发布策略的改动自动上线。
+    where: collab
+    unused: true
+  "200":
+    en: Retest critical workflows with every change
+    zh: 交付前双验收，关键流程持续复测
+    where: quality
+    unused: true
+  "201":
+    en: Automated tests and cross-model reviews precede business and technical sign-off. The Quality module reruns key scenarios daily or at release and opens follow-up issues when checks fail.
+    zh: 自动测试和跨模型交叉评审通过后，由业务和技术负责人分别验收。质量模块可每天或每次发版运行回归测试，发现问题自动创建跟进任务。
+    where: quality
+    unused: true
+  "202":
+    en: Quality checks throughout development and a dedicated Quality module
+    zh: 全流程质量把关与独立质量模块
+    where: quality
+    unused: true
+  "203":
+    en: Studio’s standard workflow covers planning, implementation, cross-model review and CI checks. The development lead merges the code after the requester signs off.
+    zh: Studio 的标准流程包括方案评估、编码实现、跨模型评审和 CI 检查。需求方验收通过后，由开发负责人合并代码。
+    where: quality
+    unused: true
+  "204":
+    en: The Quality module checks functionality, permissions, security, performance, code quality and user experience daily, at release or on demand.
+    zh: 独立的质量模块可每天、每次发版或按需执行测试，持续检查功能、权限、安全、性能、代码质量和用户体验。
+    where: quality
+    unused: true
+  "205":
+    en: View the standard workflow
+    zh: 查看标准流程
+    where: quality
+    unused: true
+  "206":
+    en: Keep standards, knowledge and experience in the organization
+    zh: 组织规范、知识与经验持续沉淀
+    where: memory
+    unused: true
+  "207":
+    en: Skills capture development standards, the knowledge base holds business rules, and project memory records lessons from reviews and fixes. New team members and models can pick up where others left off.
+    zh: 开发规范固化为技能，业务规则沉淀进知识库，历次验收与修复经验记入项目记忆。换人、换模型都能顺畅接手。
+    where: memory
+    unused: true
+  "208":
+    en: Business teams request and approve changes. Studio deploys them automatically.
+    zh: 业务部门提需求，亲自验收，自动部署
+    where: collab
+    unused: true
+  "209":
+    en: Check critical business processes before release
+    zh: 上线前，验证关键业务流程
+    where: quality
+    unused: true
+  "210":
+    en: Studio can rerun tests for critical business scenarios before each release. Your team can see which tests failed and track fixes.
+    zh: 每次发版前，Studio 可自动复测核心业务场景。哪些测试没通过、问题是否已修复，团队随时可查。
+    where: quality
+    unused: true
+  "211":
+    en: In the standard workflow, a second AI model reviews the code and automated tests run before handoff. The agent fixes issues and reruns tests, reducing manual checks.
+    zh: 交付前，代码先经过跨模型评审和自动化测试。Agent 修复问题并重测，减少人工核查。
+    where: quality
+    unused: true
+  "212":
+    en: Test results
+    zh: 质量检测结果
+    where: quality
+    unused: true
+  "213":
+    en: Standard workflow
+    zh: 标准流程
+    where: quality
+    unused: true
+  "214":
+    en: My issues
+    zh: 我的任务
+    where: ss-intro
+    unused: true
+  "215":
+    en: Development
+    zh: 开发
+    where: ss-intro
+    unused: true
+  "216":
+    en: Issues
+    zh: 任务
+    where: ss-intro
+    unused: true
+  "217":
+    en: Quality
+    zh: 质量监测
+    where: ss-intro
+  "218":
+    en: Projects
+    zh: 项目
+    where: ss-intro
+    unused: true
+  "219":
+    en: Releases
+    zh: 发布
+    where: ss-intro
+  "220":
+    en: Managed environments
+    zh: 托管环境
+    where: ss-intro
+    unused: true
+  "221":
+    en: Delivery efficiency
+    zh: 交付效率
+    where: ss-intro
+  "222":
+    en: Usage
+    zh: 用量
+    where: ss-intro
+    unused: true
+  "223":
+    en: Agent management
+    zh: Agent 管理
+    where: ss-intro
+    unused: true
+  "224":
+    en: Environment
+    zh: 运行环境
+    where: ss-intro
+    unused: true
+  "225":
+    en: Settings
+    zh: 设置
+    where: ss-intro
+    unused: true
+  "226":
+    en: Search sessions
+    zh: 搜索会话
+    where: ss-intro
+    unused: true
+  "227":
+    en: All
+    zh: 全部
+    where: ss-intro
+    unused: true
+  "228":
+    en: Needs me
+    zh: 需要我
+    where: ss-intro
+    unused: true
+  "229":
+    en: In progress
+    zh: 进行中
+    where: ss-intro
+    unused: true
+  "230":
+    en: Today
+    zh: 今天
+    where: ss-intro
+    unused: true
+  "231":
+    en: Order approval and shipping
+    zh: 订单审批与发货协作
+    where: ss-intro
+    unused: true
+  "232":
+    en: Your turn
+    zh: 等你
+    where: ss-intro
+    unused: true
+  "233":
+    en: Payment analysis
+    zh: 客户回款分析
+    where: ss-intro
+    unused: true
+  "234":
+    en: Stock alerts and restocking
+    zh: 库存预警与补货
+    where: ss-intro
+    unused: true
+  "235":
+    en: Dealer reconciliation
+    zh: 经销商月度对账
+    where: ss-intro
+    unused: true
+  "236":
+    en: Supplier quotes
+    zh: 供应商报价管理
+    where: ss-intro
+    unused: true
+  "237":
+    en: Service requests
+    zh: 售后工单流转
+    where: ss-intro
+    unused: true
+  "238":
+    en: Sales data access
+    zh: 销售团队的数据权限
+    where: ss-intro
+    unused: true
+  "239":
+    en: Import purchase orders
+    zh: 采购订单导入
+    where: ss-intro
+    unused: true
+  "240":
+    en: Quote templates
+    zh: 报价单打印模板
+    where: ss-intro
+    unused: true
+  "241":
+    en: Outbound scanning
+    zh: 仓库扫码出库
+    where: ss-intro
+    unused: true
+  "242":
+    en: Archived
+    zh: 已归档
+    where: ss-intro
+    unused: true
+  "243":
+    en: Order management
+    zh: 订单管理
+    where: ss-intro
+    unused: true
+  "244":
+    en: Awaiting acceptance
+    zh: 待验收
+    where: ss-intro
+    unused: true
+  "245":
+    en: After manager approval, orders over ¥100,000 need a finance review. Notify the warehouse once approved.
+    zh: 主管审批后，超过 10 万元的订单还需要财务复核。全部通过后通知仓库。
+    where: ss-intro
+    unused: true
+  "246":
+    en: Should I use the total with or without tax? Should I check the amount again on resubmission?
+    zh: 按含税还是未税金额判断？订单退回后修改金额再提交，需要重新判断吗？
+    where: ss-intro
+    unused: true
+  "247":
+    en: Input
+    zh: 输入
+    where: ss-intro
+    unused: true
+  "248":
+    en: Output
+    zh: 输出
+    where: ss-intro
+    unused: true
+  "249":
+    en: Use the total with tax. Exactly ¥100,000 needs no review. Use the latest amount on resubmission.
+    zh: 用含税总额，等于 10 万元不用复核。退回重提按最新金额算。
+    where: ss-intro
+    unused: true
+  "250":
+    en: Ran 1 command
+    zh: 运行 1 条命令
+    where: ss-intro
+    unused: true
+  "251":
+    en: The rule is ready in preview. Try these two orders.
+    zh: 审批规则已部署到预览环境，请试用这两笔订单。
+    where: ss-intro
+    unused: true
+  "252":
+    en: Total with tax
+    zh: 含税总额
+    where: ss-intro
+    unused: true
+  "253":
+    en: Approval path
+    zh: 审批路径
+    where: ss-intro
+    unused: true
+  "254":
+    en: Sales manager
+    zh: 销售主管
+    where: ss-intro
+    unused: true
+  "255":
+    en: Finance
+    zh: 财务
+    where: ss-intro
+    unused: true
+  "256":
+    en: Warehouse notifications and resubmission tests are running in parallel.
+    zh: 仓库通知和退回重提的回归测试正在并行处理。
+    where: ss-intro
+    unused: true
+  "257":
+    en: Ask a question or describe the work…
+    zh: 提问，或描述要安排的工作…
+    where: ss-intro
+    unused: true
+  "258":
+    en: Send
+    zh: 发送
+    where: ss-intro
+    unused: true
+  "259":
+    en: New line
+    zh: 换行
+    where: ss-intro
+    unused: true
+  "260":
+    en: Link issue
+    zh: 关联任务
+    where: ss-intro
+    unused: true
+  "261":
+    en: Finance review for large orders
+    zh: 大额订单增加财务复核
+    where: ss-intro
+    unused: true
+  "262":
+    en: Notify warehouse after approval
+    zh: 审批通过后通知仓库
+    where: ss-intro
+    unused: true
+  "263":
+    en: Resubmission tests
+    zh: 退回重提的回归测试
+    where: ss-intro
+    unused: true
+  "264":
+    en: Monthly approval export
+    zh: 按月导出审批记录
+    where: ss-intro
+    unused: true
+  "265":
+    en: Unplanned
+    zh: 待规划
+    where: ss-intro
+    unused: true
+  "266":
+    en: Show totals with tax
+    zh: 订单明细增加含税金额
+    where: ss-intro
+    unused: true
+  "267":
+    en: Completed
+    zh: 已完成
+    where: ss-intro
+    unused: true
+  "268":
+    en: Session
+    zh: 会话
+    where: ss-intro
+    unused: true
+  "269":
+    en: Model
+    zh: 模型
+    where: ss-intro
+    unused: true
+  "270":
+    en: Project
+    zh: 项目
+    where: ss-intro
+    unused: true
+  "271":
+    en: Start
+    zh: 开始
+    where: ss-intro
+    unused: true
+  "272":
+    en: Cache
+    zh: 缓存
+    where: ss-intro
+    unused: true
+  "273":
+    en: Cost
+    zh: 费用
+    where: ss-intro
+    unused: true
+  "274":
+    en: Follow
+    zh: 关注
+    where: collab
+    unused: true
+  "275":
+    en: Ask Agent
+    zh: 问 Agent
+    where: collab
+    unused: true
+  "276":
+    en: Now
+    zh: 现在
+    where: collab
+    unused: true
+  "277":
+    en: Requirements confirmed
+    zh: 需求已确认
+    where: collab
+    unused: true
+  "278":
+    en: Started
+    zh: 已启动
+    where: collab
+    unused: true
+  "279":
+    en: AI execution
+    zh: AI 执行
+    where: collab
+    unused: true
+  "280":
+    en: Awaiting merge
+    zh: 待负责人合并
+    where: collab
+    unused: true
+  "281":
+    en: Action needed
+    zh: 需要你
+    where: collab
+    unused: true
+  "282":
+    en: Check the acceptance criteria in preview. The delivery report is below.
+    zh: 请在预览环境中按验收标准验收，交付报告见下方。
+    where: collab
+    unused: true
+  "283":
+    en: Accept
+    zh: 通过
+    where: collab
+    unused: true
+  "284":
+    en: Return
+    zh: 退回
+    where: collab
+    unused: true
+  "285":
+    en: Requester
+    zh: 需求负责人
+    where: collab
+    unused: true
+  "286":
+    en: Lin Yue
+    zh: 林悦
+    where: collab
+    unused: true
+  "287":
+    en: Owner
+    zh: 开发负责人
+    where: collab
+    unused: true
+  "288":
+    en: Chen Zhou
+    zh: 陈舟
+    where: collab
+    unused: true
+  "289":
+    en: Process
+    zh: 流程
+    where: collab
+    unused: true
+  "290":
+    en: Simple
+    zh: 精简流程
+    where: collab
+    unused: true
+  "291":
+    en: More properties
+    zh: 更多属性
+    where: collab
+    unused: true
+  "292":
+    en: Activity
+    zh: 动态
+    where: collab
+    unused: true
+  "293":
+    en: Description
+    zh: 说明
+    where: collab
+    unused: true
+  "294":
+    en: Code and preview
+    zh: 代码与预览
+    where: collab
+    unused: true
+  "295":
+    en: Runs
+    zh: 运行记录
+    where: collab
+    unused: true
+  "296":
+    en: Comments
+    zh: 只看对话
+    where: collab
+    unused: true
+  "297":
+    en: system events
+    zh: 条系统记录
+    where: collab
+    unused: true
+  "298":
+    en: changed status
+    zh: 修改了状态
+    where: collab
+    unused: true
+  "299":
+    en: The preview is ready. Submit orders for ¥100,000 and ¥128,000. Only the second should need finance approval.
+    zh: 测试环境已准备好。请各提一笔 10 万元和 12.8 万元的订单，确认只有后一笔需要财务复核。
+    where: collab
+    unused: true
+  "300":
+    en: If I change the amount after a return, will resubmitting use the new amount?
+    zh: 退回后修改金额，重新提交时会按最新金额判断吗？
+    where: collab
+    unused: true
+  "301":
+    en: Wang Min
+    zh: 王敏
+    where: collab
+    unused: true
+  "302":
+    en: I’ll add a regression test for an order reduced from ¥128,000 to ¥90,000 after a return.
+    zh: 我会把这种情况也加进回归测试，检查退回后从 12.8 万元改到 9 万元的订单。
+    where: collab
+    unused: true
+  "303":
+    en: Comment on PM-5
+    zh: 评论到 PM-5
+    where: collab
+    unused: true
+  "304":
+    en: Note
+    zh: 备注
+    where: collab
+    unused: true
+  "305":
+    en: Keep application quality in check from development through operations
+    zh: 从开发到运维，全程把关应用质量
+    where: quality
+    unused: true
+  "306":
+    en: Teams choose a delivery workflow based on risk. Changes to critical systems go through automated tests and cross-model review before business and technical leads sign off.
+    zh: 团队按风险选择交付流程。核心系统的改动通过自动测试和跨模型交叉评审后，再由业务和技术负责人验收。
+    where: quality
+    unused: true
+  "307":
+    en: Schedule checks or run them on demand across functionality, permissions, security, performance, code quality and user experience. Studio creates follow-up tasks so teams can track fixes and quality trends.
+    zh: Studio 可定期或按需检测功能、权限、安全、性能、代码质量和用户体验。发现问题后自动创建跟进任务，修复进度和质量趋势随时可查。
+    where: quality
+    unused: true
+  "308":
+    en: Run tests
+    zh: 运行测试
+    where: quality
+    unused: true
+  "309":
+    en: Overview
+    zh: 概览
+    where: quality
+    unused: true
+  "310":
+    en: Test runs
+    zh: 测试任务
+    where: quality
+    unused: true
+  "311":
+    en: Core scenarios
+    zh: 核心场景
+    where: quality
+    unused: true
+  "312":
+    en: Follow-ups
+    zh: 跟进任务
+    where: quality
+    unused: true
+  "313":
+    en: Metrics
+    zh: 指标
+    where: quality
+    unused: true
+  "314":
+    en: days
+    zh: 天
+    where: quality
+    unused: true
+  "315":
+    en: Open issues
+    zh: 待处理问题
+    where: quality
+    unused: true
+  "316":
+    en: Previous period
+    zh: 上一周期
+    where: quality
+    unused: true
+  "317":
+    en: New issues
+    zh: 新发现问题
+    where: quality
+    unused: true
+  "318":
+    en: Closed issues
+    zh: 关闭问题
+    where: quality
+    unused: true
+  "319":
+    en: Daily
+    zh: 每日
+    where: quality
+    unused: true
+  "320":
+    en: Custom
+    zh: 自定义
+    where: quality
+    unused: true
+  "321":
+    en: Open test run
+    zh: 打开测试任务
+    where: quality
+    unused: true
+  "322":
+    en: Functionality
+    zh: 功能
+    where: quality
+    unused: true
+  "323":
+    en: Issues found
+    zh: 有问题
+    where: quality
+    unused: true
+  "324":
+    en: Results
+    zh: 结果
+    where: quality
+    unused: true
+  "325":
+    en: Failed
+    zh: 失败
+    where: quality
+    unused: true
+  "326":
+    en: Unverified
+    zh: 未验证
+    where: quality
+    unused: true
+  "327":
+    en: Automated tests
+    zh: 自动化测试
+    where: quality
+    unused: true
+  "328":
+    en: Details
+    zh: 查看详情
+    where: quality
+    unused: true
+  "329":
+    en: Permissions
+    zh: 权限
+    where: quality
+    unused: true
+  "330":
+    en: Passed
+    zh: 通过
+    where: quality
+    unused: true
+  "331":
+    en: Unauthorized
+    zh: 越权
+    where: quality
+    unused: true
+  "332":
+    en: Security
+    zh: 安全
+    where: quality
+    unused: true
+  "333":
+    en: Dependency vulnerabilities
+    zh: 依赖漏洞
+    where: quality
+    unused: true
+  "334":
+    en: Dependencies
+    zh: 依赖
+    where: quality
+    unused: true
+  "335":
+    en: High
+    zh: 高
+    where: quality
+    unused: true
+  "336":
+    en: Performance
+    zh: 性能
+    where: quality
+    unused: true
+  "337":
+    en: Performance risks
+    zh: 性能风险
+    where: quality
+    unused: true
+  "338":
+    en: Code quality
+    zh: 代码质量
+    where: quality
+    unused: true
+  "339":
+    en: Code issues
+    zh: 代码质量问题
+    where: quality
+    unused: true
+  "340":
+    en: User experience
+    zh: 用户体验
+    where: quality
+    unused: true
+  "341":
+    en: Workflow
+    zh: 工作流程
+    where: quality
+    unused: true
+  "342":
+    en: New workflow
+    zh: 新建流程
+    where: quality
+    unused: true
+  "343":
+    en: Quality tests
+    zh: 质量测试
+    where: quality
+    unused: true
+  "344":
+    en: Confirm requirements
+    zh: 需求确认
+    where: quality
+    unused: true
+  "345":
+    en: Start work
+    zh: 接管启动
+    where: quality
+    unused: true
+  "346":
+    en: Built-in · Read-only
+    zh: 内置 · 只读
+    where: quality
+    unused: true
+  "347":
+    en: Planning
+    zh: 方案评估
+    where: quality
+    unused: true
+  "348":
+    en: Implementation
+    zh: 编码实现
+    where: quality
+    unused: true
+  "349":
+    en: Cross-model review
+    zh: 跨模型评审
+    where: quality
+    unused: true
+  "350":
+    en: CI checks
+    zh: CI 检查
+    where: quality
+    unused: true
+  "351":
+    en: Delivery
+    zh: 提交交付
+    where: quality
+    unused: true
+  "352":
+    en: Plan if needed, implement, then deliver after review by a second model and successful CI checks.
+    zh: 需要时先出方案，再编码实现，由另一模型评审并通过 CI 后交付。
+    where: quality
+    unused: true
+  "353":
+    en: Acceptance
+    zh: 验收
+    where: quality
+  "354":
+    en: Merge
+    zh: 合并完成
+    where: quality
+    unused: true
+  "355":
+    en: If the requester returns the delivery, the owner resumes the same workflow.
+    zh: 需求方退回交付后，负责人按原流程继续处理。
+    where: quality
+    unused: true
+  "356":
+    en: New issue
+    zh: 新建任务
+    where: team
+    unused: true
+  "357":
+    en: Search issues…
+    zh: 搜索任务…
+    where: team
+    unused: true
+  "358":
+    en: All projects
+    zh: 全部项目
+    where: team
+    unused: true
+  "359":
+    en: Any owner
+    zh: 任意开发负责人
+    where: team
+    unused: true
+  "360":
+    en: Any assignee
+    zh: 任意执行人
+    where: team
+    unused: true
+  "361":
+    en: Queued
+    zh: 排队
+    where: team
+    unused: true
+  "362":
+    en: Waiting
+    zh: 等待处理
+    where: team
+    unused: true
+  "363":
+    en: Online
+    zh: 在线
+    where: team
+    unused: true
+  "364":
+    en: T
+    zh: 测
+    where: team
+    unused: true
+  "365":
+    en: Testing
+    zh: 测试
+    where: team
+    unused: true
+  "366":
+    en: Working
+    zh: 工作中
+    where: team
+    unused: true
+  "367":
+    en: Running
+    zh: 正在执行
+    where: team
+    unused: true
+  "368":
+    en: Add resubmission tests
+    zh: 为退回重提补充回归测试
+    where: team
+    unused: true
+  "369":
+    en: Up next
+    zh: 接下来
+    where: team
+    unused: true
+  "370":
+    en: Schedule statements
+    zh: 定期生成对账单
+    where: team
+    unused: true
+  "371":
+    en: Waiting for previous run
+    zh: 等前一个运行结束
+    where: team
+    unused: true
+  "372":
+    en: Reason
+    zh: 等待原因
+    where: team
+    unused: true
+  "373":
+    en: CC order reviewers
+    zh: 订单审批增加抄送人
+    where: team
+    unused: true
+  "374":
+    en: Sync finance decisions
+    zh: 同步财务复核结果
+    where: team
+    unused: true
+  "375":
+    en: I
+    zh: 集
+    where: team
+    unused: true
+  "376":
+    en: Integration
+    zh: 集成
+    where: team
+    unused: true
+  "377":
+    en: Detect duplicate shipments
+    zh: 校验重复出库单
+    where: team
+    unused: true
+  "378":
+    en: Track returns by batch
+    zh: 按批次追踪退货
+    where: team
+    unused: true
+  "379":
+    en: Set default warehouse
+    zh: 补货单带出默认仓库
+    where: team
+    unused: true
+  "380":
+    en: Export stock alerts
+    zh: 导出库存预警明细
+    where: team
+    unused: true
+  "381":
+    en: D
+    zh: 开
+    where: team
+    unused: true
+  "382":
+    en: Group payments by region
+    zh: 按地区汇总客户回款
+    where: team
+    unused: true
+  "383":
+    en: Merge duplicate accounts
+    zh: 合并重复客户
+    where: team
+    unused: true
+  "384":
+    en: Update assignment rules
+    zh: 客户分配规则调整
+    where: team
+    unused: true
+  "385":
+    en: Refine quote layout
+    zh: 优化报价单打印样式
+    where: team
+    unused: true
+  "386":
+    en: Agents record lessons from each issue and read them before starting new work.
+    zh: Agent 自动记下任务中的经验和教训，下次开工前先读，不再重复犯错。
+    where: memory
+    unused: true
+  "387":
+    en: Repository
+    zh: 仓库
+    where: memory
+    unused: true
+  "388":
+    en: Search memory
+    zh: 搜索记忆
+    where: memory
+    unused: true
+  "389":
+    en: Feedback
+    zh: 反馈
+    where: memory
+    unused: true
+  "390":
+    en: Reference
+    zh: 参考
+    where: memory
+    unused: true
+  "391":
+    en: Tax-inclusive approval threshold
+    zh: 大额订单按含税总额判断
+    where: memory
+    unused: true
+  "392":
+    en: Only totals above ¥100,000 require finance review. Exactly ¥100,000 uses the regular workflow.
+    zh: 财务复核的门槛是「超过 10 万元」。恰好 10 万元仍走原审批流程。
+    where: memory
+    unused: true
+  "393":
+    en: Recalculate on resubmission
+    zh: 退回重提时重新计算金额
+    where: memory
+    unused: true
+  "394":
+    en: Route a returned order using the revised total, ignoring the earlier decision.
+    zh: 订单被退回后，按重新提交时的金额选择审批分支，不能沿用上次的结果。
+    where: memory
+    unused: true
+  "395":
+    en: Keep order permissions on export
+    zh: 导出沿用订单列表的数据权限
+    where: memory
+    unused: true
+  "396":
+    en: Filter both details and totals by department when exporting orders.
+    zh: 导出时也要按所属部门过滤订单，包含明细和汇总金额。
+    where: memory
+    unused: true
+  "397":
+    en: Test approval thresholds
+    zh: 修改金额规则要补边界测试
+    where: memory
+    unused: true
+  "398":
+    en: Test one cent below, exactly at and one cent above the threshold.
+    zh: 调整审批门槛时，覆盖低一分、刚好相等、高一分三种情况。
+    where: memory
+    unused: true
+  "399":
+    en: Use warehouse dispatch times
+    zh: 发货时间以仓库签出为准
+    where: memory
+    unused: true
+  "400":
+    en: Reconcile by dispatch date. Split orders across months by batch.
+    zh: 月末对账按仓库实际出库日期统计，跨月订单按批次拆分。
+    where: memory
+    unused: true
+  "401":
+    en: ERP order sync
+    zh: ERP 订单同步约定
+    where: memory
+    unused: true
+  "402":
+    en: Match the external order ID. For duplicates, update only the status.
+    zh: 用外部订单编号匹配已有记录，重复推送仅更新状态。
+    where: memory
+    unused: true
+  "403":
+    en: Runtimes
+    zh: 运行环境
+    where: ss-intro
+    unused: true
+  "404":
+    en: Request owner
+    zh: 需求负责人
+    where: collab
+    unused: true
+  "405":
+    en: C
+    zh: 陈
+    where: collab
+    unused: true
+  "406":
+    en: L
+    zh: 林
+    where: collab
+    unused: true
+  "407":
+    en: W
+    zh: 王
+    where: collab
+    unused: true
+  "408":
+    en: Tests run
+    zh: 测试次数
+    where: quality
+    unused: true
+  "409":
+    en: Learn more
+    zh: 详细了解
+    where: ss-intro
+  "410":
+    en: IT sets up environments, permissions, templates, and release policies once. Business teams submit requests and verify the results in preview. Approved changes deploy automatically according to policy, and live apps are managed centrally in the enterprise directory.
+    zh: IT 一次配好环境、权限、模板和发布策略。业务部门直接提需求，在预览环境里亲自验收。通过后按策略自动部署，上线的应用统一纳入企业目录运维。
+    where: collab
+    unused: true
+  "411":
+    en: End-to-end quality assurance
+    zh: 全流程把关质量
+    where: quality
+  "412":
+    en: Studio offers several built-in workflows. Changes to core systems pass automated tests and cross-model reviews before business and technical leads sign off.
+    zh: Studio 内置多种执行流程。核心系统的改动通过自动测试和跨模型交叉评审后，再由业务和技术负责人验收。
+    where: quality
+    unused: true
+  "413":
+    en: A dedicated Quality module continuously checks functionality, permissions, performance, code quality, and security. Studio automatically creates and tracks tasks to fix issues.
+    zh: 独立质量模块持续检测功能、权限、性能、代码质量与安全，发现问题后自动创建并跟进修复任务。
+    where: quality
+    unused: true
+  "414":
+    en: 24/7 parallel delivery across projects and tasks
+    zh: 24&nbsp;小时并行推进<wbr>多个项目和任务
+    where: team
+  "415":
+    en: Studio coordinates Claude Code, Codex, OpenCode, and other coding tools across machines, assigning tasks by specialty. Each task has its own branch and test environment. Submit requests, preview changes, and make decisions from your computer or phone.
+    zh: Studio 统一调度多台设备上的 Claude Code、Codex、OpenCode 等编码工具，按专长分派任务。每个任务都有独立的分支和测试环境，互不干扰。电脑和手机上都能随时提需求、看预览、做决策。
+    where: team
+    unused: true
+  "416":
+    en: Shared standards, knowledge, and project memory
+    zh: 组织规范、知识与经验持续沉淀
+    where: memory
+  "417":
+    en: Quality monitoring
+    zh: 质量监测
+    where: quality
+    unused: true
+  "418":
+    en: Company-wide deployment with self-service and auto-deploy
+    zh: 企业统一部署，支持全员开发与自动上线
+    where: collab
+  "419":
+    en: IT sets up environments, permissions, templates and release policies once. Business teams describe what they need in their own words, try it in a test environment and ship it once they accept it.
+    zh: IT 一次配好环境、权限、模板和发布策略。业务部门不用搭环境，用工作语言提需求，在测试环境亲自验收，通过后自动上线。
+    where: collab
+    unused: true
+  "420":
+    en: Request from desktop or phone and answer the agent’s questions
+    zh: 电脑或手机上提需求，回答 Agent 的追问
+    where: collab
+    unused: true
+  "421":
+    en: Accepted changes within policy deploy automatically
+    zh: 风险范围内的改动验收后按策略自动部署
+    where: collab
+    unused: true
+  "422":
+    en: Live apps are run from one enterprise directory
+    zh: 上线的应用统一纳入企业目录运维
+    where: collab
+    unused: true
+  "423":
+    en: Dashboards show progress, cycle time, rework and model spend
+    zh: 看板呈现进度、周期、返工率与模型花费
+    where: collab
+    unused: true
+  "424":
+    en: Request
+    zh: 提需求
+    where: collab
+  "425":
+    en: App directory
+    zh: 企业目录
+    where: collab
+  "426":
+    en: New conversation
+    zh: 新对话
+    where: collab
+    unused: true
+  "427":
+    en: Flag customers more than 30 days overdue on the payment board and remind their sales rep every Monday.
+    zh: 逾期超过 30 天的客户，在回款看板上标红，每周一提醒对应的销售跟进。
+    where: collab
+    unused: true
+  "428":
+    en: "Two questions before I start:"
+    zh: 开始之前想确认两点：
+    where: collab
+    unused: true
+  "429":
+    en: Count overdue from the invoice due date or the ship date?
+    zh: 逾期从发票到期日算，还是从发货日算？
+    where: collab
+    unused: true
+  "430":
+    en: Do partially paid customers still count?
+    zh: 部分回款的客户还算逾期吗？
+    where: collab
+    unused: true
+  "431":
+    en: From the due date. Any unpaid balance counts.
+    zh: 从发票到期日算。只要还有未回款金额就算逾期。
+    where: collab
+    unused: true
+  "432":
+    en: "Got it. Here is the issue. Start it when you are ready:"
+    zh: 明白了。整理好的任务如下，确认后就开始：
+    where: collab
+    unused: true
+  "433":
+    en: Flag 30-day overdue customers and remind weekly
+    zh: 逾期 30 天客户标红并每周提醒
+    where: collab
+    unused: true
+  "434":
+    en: Emily Carter
+    zh: 何静
+    where: collab
+    unused: true
+  "435":
+    en: Standard
+    zh: 标准流程
+    where: collab
+    unused: true
+  "436":
+    en: Acceptance criteria
+    zh: 验收标准
+    where: collab
+    unused: true
+  "437":
+    en: Customers 31 days past due with an unpaid balance are flagged red
+    zh: 到期 31 天且有未回款金额的客户标红
+    where: collab
+    unused: true
+  "438":
+    en: Customers exactly 30 days past due are not flagged
+    zh: 到期刚好 30 天的客户不标红
+    where: collab
+    unused: true
+  "439":
+    en: Their sales rep gets a reminder every Monday at 9:00
+    zh: 每周一 9:00 提醒对应的销售跟进
+    where: collab
+    unused: true
+  "440":
+    en: References
+    zh: 资料
+    where: collab
+    unused: true
+  "441":
+    en: Accounts receivable policy (knowledge base)
+    zh: 知识库《应收账款管理制度》
+    where: collab
+    unused: true
+  "442":
+    en: Start 1 issue
+    zh: 开始执行 1 个任务
+    where: collab
+    unused: true
+  "443":
+    en: Not now
+    zh: 先不开始
+    where: collab
+    unused: true
+  "444":
+    en: Describe what you want done
+    zh: 描述你想做的事
+    where: collab
+    unused: true
+  "445":
+    en: Fill in manually
+    zh: 手动填写
+    where: collab
+    unused: true
+  "446":
+    en: Laura Price
+    zh: 林悦
+    where: collab
+    unused: true
+  "447":
+    en: Every app shipped through Studio, registered and run in one place.
+    zh: 通过 Studio 上线的应用，统一登记和运维。
+    where: collab
+    unused: true
+  "448":
+    en: All departments
+    zh: 全部部门
+    where: collab
+    unused: true
+  "449":
+    en: All statuses
+    zh: 全部状态
+    where: collab
+    unused: true
+  "450":
+    en: All environments
+    zh: 全部环境
+    where: collab
+    unused: true
+  "451":
+    en: Search apps…
+    zh: 搜索应用…
+    where: collab
+    unused: true
+  "452":
+    en: Live
+    zh: 运行中
+    where: collab
+    unused: true
+  "453":
+    en: Pending release
+    zh: 待上线
+    where: collab
+    unused: true
+  "454":
+    en: Retired
+    zh: 已停用
+    where: collab
+    unused: true
+  "455":
+    en: App
+    zh: 应用
+    where: collab
+    unused: true
+  "456":
+    en: Department
+    zh: 负责部门
+    where: collab
+    unused: true
+  "457":
+    en: Version
+    zh: 版本
+    where: collab
+    unused: true
+  "458":
+    en: Sales
+    zh: 销售部
+    where: collab
+    unused: true
+  "459":
+    en: Production
+    zh: 生产
+    where: collab
+    unused: true
+  "460":
+    en: Hand over
+    zh: 移交
+    where: collab
+    unused: true
+  "461":
+    en: Open app
+    zh: 打开应用
+    where: collab
+    unused: true
+  "462":
+    en: Deployments
+    zh: 部署记录
+    where: collab
+    unused: true
+  "463":
+    en: Retire
+    zh: 停用
+    where: collab
+    unused: true
+  "464":
+    en: Operations
+    zh: 运营部
+    where: collab
+    unused: true
+  "465":
+    en: Sarah Mitchell
+    zh: 陈思
+    where: collab
+    unused: true
+  "466":
+    en: 1 open issue
+    zh: 1 个待处理
+    where: collab
+    unused: true
+  "467":
+    en: Release test running
+    zh: 发布测试中
+    where: collab
+    unused: true
+  "468":
+    en: Staging
+    zh: 测试
+    where: collab
+    unused: true
+  "469":
+    en: Legacy quotes
+    zh: 旧版报价单
+    where: collab
+    unused: true
+  "470":
+    en: Restore
+    zh: 恢复
+    where: collab
+    unused: true
+  "471":
+    en: Delivery pace, agent time, waiting for people, runs and rework.
+    zh: 交付速度、Agent 耗时、人工等待、运行次数与返工。
+    where: collab
+    unused: true
+  "472":
+    en: Last 7 days
+    zh: 近 7 天
+    where: collab
+    unused: true
+  "473":
+    en: Last 30 days
+    zh: 近 30 天
+    where: collab
+    unused: true
+  "474":
+    en: Last 90 days
+    zh: 近 90 天
+    where: collab
+    unused: true
+  "475":
+    en: All runtimes
+    zh: 全部运行环境
+    where: collab
+    unused: true
+  "476":
+    en: Issues completed
+    zh: 完成任务
+    where: collab
+    unused: true
+  "477":
+    en: vs previous
+    zh: 较上周期
+    where: collab
+    unused: true
+  "478":
+    en: Agents 81%
+    zh: Agent 占比 81%
+    where: collab
+    unused: true
+  "479":
+    en: Median agent time
+    zh: Agent 耗时中位数
+    where: collab
+    unused: true
+  "480":
+    en: 34 min
+    zh: 34 分钟
+    where: collab
+    unused: true
+  "481":
+    en: Waiting 4.6 hr · Cycle 1.1 days
+    zh: 等待 4.6 小时 · 周期 1.1 天
+    where: collab
+    unused: true
+  "482":
+    en: Worker runs per issue
+    zh: 执行次数 / 任务
+    where: collab
+    unused: true
+  "483":
+    en: Lead Agent 0.4
+    zh: 调度 Agent 0.4
+    where: collab
+    unused: true
+  "484":
+    en: Run success rate
+    zh: 运行成功率
+    where: collab
+    unused: true
+  "485":
+    en: +2.3 pts
+    zh: +2.3 个百分点
+    where: collab
+    unused: true
+  "486":
+    en: Rework 8.1%
+    zh: 返工率 8.1%
+    where: collab
+    unused: true
+  "487":
+    en: Agent load
+    zh: Agent 负荷
+    where: collab
+    unused: true
+  "488":
+    en: Queue P50 1.2 min · P90 6.5 min
+    zh: 排队 P50 1.2 分钟 · P90 6.5 分钟
+    where: collab
+    unused: true
+  "489":
+    en: Full
+    zh: 满载
+    where: collab
+    unused: true
+  "490":
+    en: MacBook Pro (Laura Price)
+    zh: MacBook Pro（林悦）
+    where: collab
+    unused: true
+  "491":
+    en: Waiting for reply
+    zh: 等待回复
+    where: collab
+    unused: true
+  "492":
+    en: Model spend
+    zh: 模型花费
+    where: collab
+    unused: true
+  "493":
+    en: 298 runs · US$6.90 per issue
+    zh: 298 次运行 · US$6.90 / 任务
+    where: collab
+    unused: true
+  "494":
+    en: Other
+    zh: 其他
+    where: collab
+    unused: true
+  "495":
+    en: Delivery and run efficiency
+    zh: 交付与运行效率明细
+    where: collab
+    unused: true
+  "496":
+    en: By project
+    zh: 按项目
+    where: collab
+    unused: true
+  "497":
+    en: By runtime
+    zh: 按运行环境
+    where: collab
+    unused: true
+  "498":
+    en: By period
+    zh: 按时段
+    where: collab
+    unused: true
+  "499":
+    en: Agent time
+    zh: Agent 耗时
+    where: collab
+    unused: true
+  "500":
+    en: Cycle
+    zh: 总周期
+    where: collab
+    unused: true
+  "501":
+    en: Rework
+    zh: 返工率
+    where: collab
+    unused: true
+  "502":
+    en: 31 min
+    zh: 31 分钟
+    where: collab
+    unused: true
+  "503":
+    en: 0.9 day
+    zh: 0.9 天
+    where: collab
+    unused: true
+  "504":
+    en: 38 min
+    zh: 38 分钟
+    where: collab
+    unused: true
+  "505":
+    en: 1.2 days
+    zh: 1.2 天
+    where: collab
+    unused: true
+  "506":
+    en: 36 min
+    zh: 36 分钟
+    where: collab
+    unused: true
+  "507":
+    en: 1.0 day
+    zh: 1.0 天
+    where: collab
+    unused: true
+  "508":
+    en: 42 min
+    zh: 42 分钟
+    where: collab
+    unused: true
+  "509":
+    en: 1.6 days
+    zh: 1.6 天
+    where: collab
+    unused: true
+  "510":
+    en: 29 min
+    zh: 29 分钟
+    where: collab
+    unused: true
+  "511":
+    en: 0.8 day
+    zh: 0.8 天
+    where: collab
+    unused: true
+  "512":
+    en: Small changes take a lightweight path and core systems the full process. Every change passes automated tests and cross-model review before it reaches a person.
+    zh: 小改动走轻量流程，核心系统走完整流程。改动交给人之前，先过自动测试和跨模型评审。
+    where: quality
+    unused: true
+  "513":
+    en: Lightweight, standard and multi-role workflows, or your own
+    zh: 内置轻量、标准与多角色流程，也可按研发制度自定义
+    where: quality
+    unused: true
+  "514":
+    en: A model from another vendor reviews; no model reviews its own code
+    zh: 换一家厂商的模型评审，写代码的模型不评审自己
+    where: quality
+    unused: true
+  "515":
+    en: Business and technical leads accept separately
+    zh: 业务负责人与技术负责人分别验收
+    where: quality
+    unused: true
+  "516":
+    en: The Quality module keeps checking and files follow-up issues
+    zh: 质量模块持续检测，发现问题自动创建并跟进任务
+    where: quality
+    unused: true
+  "517":
+    en: Set as project default
+    zh: 设为项目默认
+    where: quality
+    unused: true
+  "518":
+    en: "How issues in this project go from start to merge: the human steps around the AI workflow, and the skills loaded on every run."
+    zh: 本项目任务从启动到合并的完整流转：AI 执行流程前后的人工步骤，以及每次运行都加载的技能。
+    where: quality
+    unused: true
+  "519":
+    en: Lightweight
+    zh: 轻量流程
+    where: quality
+    unused: true
+  "520":
+    en: Default
+    zh: 默认
+    where: quality
+    unused: true
+  "521":
+    en: Multi-role
+    zh: 多角色流程
+    where: quality
+    unused: true
+  "522":
+    en: Bug fix
+    zh: 缺陷修复
+    where: quality
+    unused: true
+  "523":
+    en: Quality test
+    zh: 质量测试
+    where: quality
+    unused: true
+  "524":
+    en: Small, clearly scoped changes
+    zh: 范围清楚的小改动
+    where: quality
+    unused: true
+  "525":
+    en: Implement and deliver
+    zh: 实现并交付
+    where: quality
+    unused: true
+  "526":
+    en: e.g. Rename a field
+    zh: 例：字段改名
+    where: quality
+    unused: true
+  "527":
+    en: Business rules or several parts of the app
+    zh: 涉及业务规则或多处代码
+    where: quality
+    unused: true
+  "528":
+    en: Business confirms and accepts
+    zh: 业务方确认需求并验收
+    where: quality
+    unused: true
+  "529":
+    en: AI execution (Standard)
+    zh: AI 执行（标准流程）
+    where: quality
+    unused: true
+  "530":
+    en: Returns resume the same workflow
+    zh: 退回后按原流程继续
+    where: quality
+    unused: true
+  "531":
+    en: Each issue can switch to another workflow. The change applies from its next run.
+    zh: 每个任务也可以单独切换流程，从下一轮运行起生效。
+    where: quality
+    unused: true
+  "532":
+    en: Knowledge
+    zh: 知识库
+    where: quality
+    unused: true
+  "533":
+    en: Memory
+    zh: 记忆
+    where: quality
+    unused: true
+  "534":
+    en: Members
+    zh: 成员
+    where: quality
+    unused: true
+  "535":
+    en: Studio-hosted
+    zh: Studio 托管
+    where: quality
+    unused: true
+  "536":
+    en: 3 available
+    zh: 3 个可访问
+    where: quality
+    unused: true
+  "537":
+    en: "Newest #142 Finance review for large orders"
+    zh: "最新 #142 大额订单增加财务复核"
+    where: quality
+    unused: true
+  "538":
+    en: 1 environment
+    zh: 1 个环境
+    where: quality
+    unused: true
+  "539":
+    en: Deployment guide
+    zh: 部署指引
+    where: quality
+    unused: true
+  "540":
+    en: Release
+    zh: 发布
+    where: quality
+    unused: true
+  "541":
+    en: Code repository
+    zh: 代码仓库
+    where: quality
+    unused: true
+  "542":
+    en: 4 pending
+    zh: 4 个待发布
+    where: quality
+    unused: true
+  "543":
+    en: How to publish
+    zh: 如何发布
+    where: quality
+    unused: true
+  "544":
+    en: Your server
+    zh: 你的服务器
+    where: quality
+    unused: true
+  "545":
+    en: Auto-deploy by policy
+    zh: 按策略自动部署
+    where: quality
+    unused: true
+  "546":
+    en: Record deployment
+    zh: 记录部署
+    where: quality
+    unused: true
+  "547":
+    en: Previews
+    zh: 预览环境
+    where: quality
+    unused: true
+  "548":
+    en: Issue
+    zh: 任务
+    where: quality
+    unused: true
+  "549":
+    en: Where it is
+    zh: 所在位置
+    where: quality
+    unused: true
+  "550":
+    en: Updated
+    zh: 更新时间
+    where: quality
+    unused: true
+  "551":
+    en: In staging
+    zh: 测试环境
+    where: quality
+    unused: true
+  "552":
+    en: 2 hours ago
+    zh: 2 小时前
+    where: quality
+    unused: true
+  "553":
+    en: 5 hours ago
+    zh: 5 小时前
+    where: quality
+    unused: true
+  "554":
+    en: Not deployed yet
+    zh: 尚未部署
+    where: quality
+    unused: true
+  "555":
+    en: Yesterday
+    zh: 昨天
+    where: quality
+    unused: true
+  "556":
+    en: 2 days ago
+    zh: 2 天前
+    where: quality
+    unused: true
+  "557":
+    en: Studio coordinates Claude Code, Codex, OpenCode and other coding tools across machines and assigns design, coding, testing and review by specialty.
+    zh: 统一调度多台设备上的 Claude Code、Codex、OpenCode 等编码工具，按专长分派设计、开发、测试和评审。
+    where: team
+    unused: true
+  "558":
+    en: Every issue gets its own branch, workspace and test environment
+    zh: 每个任务都有独立的分支、工作目录和测试环境
+    where: team
+    unused: true
+  "559":
+    en: If a runtime goes offline, its work moves to another
+    zh: 执行机离线时，工作自动转到其他设备
+    where: team
+    unused: true
+  "560":
+    en: Decisions reach you on desktop and phone
+    zh: 需要人决策时，推送到电脑和手机
+    where: team
+    unused: true
+  "561":
+    en: Agent queue
+    zh: 任务队列
+    where: team
+  "562":
+    en: Mobile
+    zh: 手机
+    where: team
+  "563":
+    en: now
+    zh: 现在
+    where: team
+    unused: true
+  "564":
+    en: "Ready for your acceptance: Finance review for large orders"
+    zh: 待你验收：大额订单增加财务复核
+    where: team
+    unused: true
+  "565":
+    en: PM–5 · Order management — Preview is ready. Try the two orders.
+    zh: PM–5 · 订单管理 — 预览已就绪，请试用两笔订单。
+    where: team
+    unused: true
+  "566":
+    en: Account settings › Notifications
+    zh: 个人设置 › 通知
+    where: team
+    unused: true
+  "567":
+    en: Sound
+    zh: 提示音
+    where: team
+    unused: true
+  "568":
+    en: Desktop notifications
+    zh: 桌面通知
+    where: team
+    unused: true
+  "569":
+    en: Push notifications
+    zh: 推送通知
+    where: team
+    unused: true
+  "570":
+    en: Subscribed on this device · iPhone
+    zh: 本设备已订阅 · iPhone
+    where: team
+    unused: true
+  "571":
+    en: Inbox
+    zh: 收件箱
+    where: team
+    unused: true
+  "572":
+    en: To decide
+    zh: 待我决定
+    where: team
+    unused: true
+  "573":
+    en: Notifications
+    zh: 通知
+    where: team
+    unused: true
+  "574":
+    en: Requester decisions
+    zh: 需求待办
+    where: team
+    unused: true
+  "575":
+    en: Awaiting Laura Price
+    zh: 待林悦验收
+    where: team
+    unused: true
+  "576":
+    en: Needs you
+    zh: 需要你
+    where: team
+    unused: true
+  "577":
+    en: Submit orders for ¥100,000 and ¥128,000 in preview. Only the second should need finance review.
+    zh: 在预览中提交 10 万元和 12.8 万元的订单，确认只有后一笔需要财务复核。
+    where: team
+    unused: true
+  "578":
+    en: Open preview
+    zh: 打开预览
+    where: team
+    unused: true
+  "579":
+    en: E
+    zh: 何
+    where: team
+    unused: true
+  "580":
+    en: asked you
+    zh: 问你
+    where: team
+    unused: true
+  "581":
+    en: Is overdue counted from the invoice due date?
+    zh: 逾期按发票到期日计算吗？
+    where: team
+    unused: true
+  "582":
+    en: Reply
+    zh: 回复
+    where: team
+    unused: true
+  "583":
+    en: Your team’s way of working stays with the company, so any teammate or model can pick up cleanly.
+    zh: 团队的做法留在公司里。换人、换模型，都能顺畅接手。
+    where: memory
+    unused: true
+  "584":
+    en: "Skills: standards and review criteria, loaded on every run"
+    zh: 技能：开发规范与评审标准，每次开工自动加载
+    where: memory
+    unused: true
+  "585":
+    en: "Knowledge base: business rules for people and agents alike"
+    zh: 知识库：业务规则与制度，供人和 Agent 共同查阅
+    where: memory
+    unused: true
+  "586":
+    en: "Project memory: lessons from acceptance and fixes, kept with the code"
+    zh: 项目记忆：验收与修复的经验，随代码仓库沉淀
+    where: memory
+    unused: true
+  "587":
+    en: Import
+    zh: 导入
+    where: memory
+    unused: true
+  "588":
+    en: New skill
+    zh: 新建技能
+    where: memory
+    unused: true
+  "589":
+    en: "Reusable instructions and files: workflows, ordinary skills loaded on every run, and plugin-managed skills."
+    zh: 可复用的说明与配套文件：任务执行的流程、项目每次运行常驻加载的普通技能，以及插件托管的技能。
+    where: memory
+    unused: true
+  "590":
+    en: Ordinary skills
+    zh: 普通技能
+    where: memory
+    unused: true
+  "591":
+    en: Plugin-managed
+    zh: 插件托管
+    where: memory
+    unused: true
+  "592":
+    en: Name
+    zh: 名称
+    where: memory
+    unused: true
+  "593":
+    en: Use
+    zh: 用途
+    where: memory
+    unused: true
+  "594":
+    en: Built-in
+    zh: 内置
+    where: memory
+    unused: true
+  "595":
+    en: "The standard run of an issue: plan, implement, review and deliver."
+    zh: 任务从方案、实现、评审到交付的标准执行流程。
+    where: memory
+    unused: true
+  "596":
+    en: 3 days ago
+    zh: 3 天前
+    where: memory
+    unused: true
+  "597":
+    en: Ordinary
+    zh: 普通
+    where: memory
+    unused: true
+  "598":
+    en: Approval changes must cover amount boundaries and resubmission.
+    zh: 审批类改动必须覆盖金额边界与退回重提。
+    where: memory
+    unused: true
+  "599":
+    en: List, form and mobile UI standards.
+    zh: 列表、表单与移动端界面规范。
+    where: memory
+    unused: true
+  "600":
+    en: 5 days ago
+    zh: 5 天前
+    where: memory
+    unused: true
+  "601":
+    en: "ERP sync conventions: external IDs, retries and idempotency."
+    zh: ERP 同步接口约定：外部编号、重试与幂等。
+    where: memory
+    unused: true
+  "602":
+    en: 1 week ago
+    zh: 1 周前
+    where: memory
+    unused: true
+  "603":
+    en: "How to work on a step: design, verify, handle CI failures, review and deliver."
+    zh: 开发每一步的做法：设计、验证、处理 CI 失败、评审与交付。
+    where: memory
+    unused: true
+  "604":
+    en: "How to review a pull request: defects, security, design and tests, with graded findings."
+    zh: 评审拉取请求：看缺陷、安全、设计与测试，并给问题分级。
+    where: memory
+    unused: true
+  "605":
+    en: "How to write an approach: a short design proposal before the work starts."
+    zh: 出方案的写法：在动手前先给出简短的设计提案。
+    where: memory
+    unused: true
+  "606":
+    en: People with edit access can edit knowledge directly. Others can ask for changes in an issue.
+    zh: 有编辑权限的人可直接编辑知识；没有权限时，请在任务中留言请求修改。
+    where: memory
+    unused: true
+  "607":
+    en: Search knowledge
+    zh: 搜索知识
+    where: memory
+    unused: true
+  "608":
+    en: Order management background
+    zh: 订单管理业务背景
+    where: memory
+    unused: true
+  "609":
+    en: ERP integration notes
+    zh: ERP 对接说明
+    where: memory
+    unused: true
+  "610":
+    en: Requirements and acceptance
+    zh: 需求与验收
+    where: memory
+    unused: true
+  "611":
+    en: Order approval rules
+    zh: 订单审批规则
+    where: memory
+    unused: true
+  "612":
+    en: Large order acceptance checklist
+    zh: 大额订单验收清单
+    where: memory
+    unused: true
+  "613":
+    en: Delivery notes
+    zh: 交付说明
+    where: memory
+    unused: true
+  "614":
+    en: System
+    zh: 系统
+    where: memory
+    unused: true
+  "615":
+    en: Purchasing and finance approval policy
+    zh: 采购与财务审批制度
+    where: memory
+    unused: true
+  "616":
+    en: Accounts receivable policy
+    zh: 应收账款管理制度
+    where: memory
+    unused: true
+  "617":
+    en: Product and model glossary
+    zh: 产品与型号术语表
+    where: memory
+    unused: true
+  "618":
+    en: Show archived
+    zh: 显示已归档
+    where: memory
+    unused: true
+  "619":
+    en: 6 docs · Editable by the project lead and granted members
+    zh: 6 篇文档 · 项目负责人和授权成员可编辑
+    where: memory
+    unused: true
+  "620":
+    en: Recently updated
+    zh: 最近更新
+    where: memory
+    unused: true
+  "621":
+    en: Not recently verified
+    zh: 近期未核实
+    where: memory
+    unused: true
+  "622":
+    en: Not verified
+    zh: 尚未核对
+    where: memory
+    unused: true
+  "623":
+    en: Agents read only what the requester can read, and every citation opens the extracted text with the lines highlighted.
+    zh: Agent 只读取需求方有权查看的知识，引用时可打开提取的原文并高亮对应段落。
+    where: memory
+    unused: true
+  "624":
+    en: Self-hosted, adopted at your pace
+    zh: 私有部署，按需采用
+    where: self-hosting
+    unused: true
+  "625":
+    en: Runs on your servers
+    zh: 部署在你的服务器上
+    where: self-hosting
+    unused: true
+  "626":
+    en: Code, data and model keys stay inside your company, managed by IT.
+    zh: 代码、数据和模型密钥都留在企业内部，由 IT 统一管理。
+    where: self-hosting
+    unused: true
+  "627":
+    en: Keeps your repos and tools
+    zh: 沿用你的仓库和工具
+    where: self-hosting
+    unused: true
+  "628":
+    en: Connect your Git repositories and CI, and use Claude Code, Codex and other coding tools.
+    zh: 接入已有的 Git 仓库与 CI，Claude Code、Codex 等编程工具都能用。
+    where: self-hosting
+    unused: true
+  "629":
+    en: Nothing breaks if you stop
+    zh: 停用也不受影响
+    where: self-hosting
+    unused: true
+  "630":
+    en: Apps are ordinary NocoBase projects. Build, deploy and run them without Studio.
+    zh: 应用就是普通的 NocoBase 项目，离开 Studio 照常开发、部署和运行。
+    where: self-hosting
+    unused: true
+  "631":
+    en: "Two questions before I start: count overdue from the invoice due date or the ship date? Do partially paid customers still count?"
+    zh: 开始之前想确认两点：逾期从发票到期日算，还是从发货日算？部分回款的客户还算逾期吗？
+    where: collab
+    unused: true
+  "632":
+    en: Start issue
+    zh: 开始执行
+    where: collab
+    unused: true
+  "633":
+    en: Check the acceptance criteria in preview.
+    zh: 请在预览环境中按验收标准验收。
+    where: collab
+    unused: true
+  "634":
+    en: Install Studio
+    zh: 快速安装 Studio
+    where: ss-intro
+  "635":
+    en: IT configures environments, permissions, templates, and release policies once. Business teams describe what they need in plain language, test live previews, and auto-deploy on sign-off.
+    zh: IT 一次配好环境、权限、模板和发布策略。业务部门不用搭环境，用工作语言提需求，在测试环境亲自验收，通过后自动上线。
+    where: collab
+  "636":
+    en: Small changes take a lightweight path; core systems run through multi-role review. Changes pass automated tests and cross-model reviews before reaching people, backed by continuous quality checks.
+    zh: 小改动走轻量流程，核心系统走多角色流程。改动交给人之前，先过自动测试和跨模型评审，独立质量模块持续巡检核心场景。
+    where: quality
+  "637":
+    en: Schedule Claude Code, Codex, and OpenCode across servers and laptops. Each task runs in its own isolated branch and test environment without getting in the way of others.
+    zh: 统一调度服务器和个人电脑上的 Claude Code、Codex、OpenCode，每个任务在独立分支和测试环境中并行推进。
+    where: team
+  "638":
+    en: Turn team standards into skills, keep business rules in a knowledge base, and save lessons in project memory. Any teammate or model can pick up cleanly.
+    zh: 开发规范固化为技能，业务规则存进知识库，验收与修复经验记入项目记忆。换人、换模型都能顺畅接手。
+    where: memory
+  "639":
+    en: Self-hosted, completely optional
+    zh: 私有部署，按需采用
+    where: self-hosting
+  "640":
+    en: Studio is optional. Bring your existing NocoBase repository, code, and tests. Even if you turn Studio off, every deployed app keeps running independently.
+    zh: Studio 可按需采用。已有 NocoBase 项目接入后，继续使用自己的仓库、代码和测试。即使停用 Studio，已上线的业务系统依然照常运行。
+    where: self-hosting

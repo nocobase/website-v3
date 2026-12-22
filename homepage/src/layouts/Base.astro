@@ -7,6 +7,11 @@ import '@nocobase/site-shared/fonts/fonts.css';
 import '@nocobase/site-shared/fonts/inter.css';
 import '@nocobase/site-shared/styles/shell.css';
 import '../styles/site.css';
+import '../styles/product-detail.css';
+import '../styles/shots.css';
+import '../styles/card-views.css';
+import featureDemo from '../scripts/feature-views.js?raw';
+import featureViews from '../styles/feature-views.css?url';
 import Analytics from '@nocobase/site-shared/Analytics.astro';
 import Footer from '@nocobase/site-shared/Footer.astro';
 import Header from '@nocobase/site-shared/Header.astro';
@@ -15,6 +20,7 @@ import { ANALYTICS } from '../lib/nav.mjs';
 
 const { page } = Astro.props;
 const { qsModal } = page;
+const hasFeatureViews = page.pageId.startsWith('features/');
 ---
 <!doctype html>
 <html lang={page.htmlLang}>
@@ -22,6 +28,7 @@ const { qsModal } = page;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{page.title}</title>
+{hasFeatureViews && <link rel="stylesheet" href={featureViews} />}
 <meta name="description" content={page.description}>
 {page.noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={page.canonical}>}
 {page.alternates.map(([h, u]) => <link rel="alternate" hreflang={h} href={u}>)}
@@ -35,9 +42,10 @@ const { qsModal } = page;
 </head>
 <body data-page={page.pageId || undefined} class={page.band ? 'has-band' : undefined}>
 <Fragment set:html={page.style} />
-<Header {...page.header}>{page.header.cta && <a slot="action" class="nav-cta" href={page.header.cta.href} set:html={page.header.cta.label} />}</Header>
+<Header {...page.header}>{page.mainId === 'top' ? <button type="button" slot="action" class="nav-cta" command="show-modal" commandfor="qsCoreModal" set:html={page.header.cta.label} /> : page.header.cta && <a slot="action" class="nav-cta" href={page.header.cta.href} set:html={page.header.cta.label} />}</Header>
 <main id={page.mainId}><Fragment set:html={page.main} /></main>
 <Footer {...page.footer} />
+{hasFeatureViews && <script is:inline set:html={featureDemo}></script>}
 <Fragment set:html={page.after} />
 <slot />
 <dialog id="qsCoreModal" class="qs-modal" closedby="any" aria-labelledby="qsCoreTitle">

@@ -2,6 +2,23 @@
    导航、页脚和语言菜单由 Astro 在构建时写进每个页面（手机菜单和语言下拉框的交互在 packages/shared/src/shell.js），每种语言是一个单独的页面，这里不再切换语言。 */
 import './lucide.js';
 
+// Every panel is readable without JavaScript. Once the switch is enabled only
+// the chosen one shows; the buttons sit above it, so the text never moves.
+for (const previews of document.querySelectorAll('.studio-story .ss-previews')) {
+  const choices = [...previews.querySelectorAll('button')].map(button => ({
+    button, panel: document.getElementById(button.getAttribute('aria-controls'))
+  }));
+  const select = active => {
+    for (const { button, panel } of choices) {
+      button.setAttribute('aria-pressed', String(button === active));
+      panel.classList.toggle('ss-inactive', button !== active);
+    }
+  };
+  for (const { button } of choices) button.addEventListener('click', () => select(button));
+  select(previews.querySelector('[aria-pressed="true"]'));
+  previews.classList.add('is-ready');
+}
+
 if (document.querySelector('form[data-public-form-zh][data-public-form-en]')) import('./public-form.js');
 if (document.querySelector('form[data-lead-form]')) import('./lead-form.js');
 if (document.querySelector('form[data-partner-form]')) import('./partner-forms.js');

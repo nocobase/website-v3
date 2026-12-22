@@ -4,7 +4,7 @@
 //   pnpm i18n:check     检查各语言的译文（构建时也会检查），列出缺的译文
 //
 // 条目的来源：
-// - home：首页 content/pages/home.html 上写死的 <t-en>（不含模板里的界面示意和脚本画的图），以及脚本里的 M(中文, 英文)、Hero 收尾卡片、Core 图的能力和模块；
+// - home：首页 content/pages/home.html 上写死的 <t-en>（不含模板里的界面示意和脚本画的图），含构建时展开的首页模块；
 // - site：导航和页脚（src/lib/nav.mjs 的 T(中文, 英文)），表单脚本 src/scripts/public-form.js、lead-form.js 和 partner-forms.js 的 T(中文, 英文)；
 // - 各子页面：正文里的 <t-en>（同一段英文在页面上意思不同时写 <t-en data-k="…"> 给它单独的键），表单上 data-ph-en、data-text-en、data-ok-en 的英文，以及页面标题和描述（联系页的多选选项就写在页面的 <t-en> 里）。
 // 界面示意图（.fit-in 和 <template> 里）不翻译：繁体中文显示繁体中文界面，文字表在 <组>.zh-TW.yaml 的 ui（简体中文 → 繁体中文），由人填写，用语见 content/i18n/ui-terms.md。
@@ -15,13 +15,13 @@ import { join } from 'node:path';
 import { TRANSLATED } from '../src/lib/config.mjs';
 import { parse, unescape } from '../src/lib/html.mjs';
 import { checkAll, keysFile, langFile, PAGE_GROUPS, readKeys } from '../src/lib/i18n.mjs';
-import { renderBilingual } from '../src/lib/pages.mjs';
+import { renderBilingual, homeSource as homeSrc } from '../src/lib/pages.mjs';
+import { featurePages } from '../src/lib/feature-pages.mjs';
 import { CONTENT, HOMEPAGE } from '../src/lib/paths.mjs';
 import { collectText, navSpec, qsModalSpec } from '../src/lib/nav.mjs';
 import { readYaml, writeYaml } from '../src/lib/yaml-io.mjs';
 
 const HAN = /[一-鿿¥]/;
-const homeSrc = () => readFileSync(join(CONTENT, 'pages', 'home.html'), 'utf8');
 
 // 界面示意图（class 含 fit-in 的元素）在源码里的起止位置：[开始标签的开头, 结束标签的开头)
 function fitRegions(src) {
@@ -85,17 +85,6 @@ function homeItems() {
     n.children.forEach(walk);
   };
   walk(root);
-  // 脚本：M(中文, 英文)、Hero 收尾卡片的三行、Core 能力（中英两组数组）、Core 图上的业务模块
-  const scripts = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-  const js = scripts[scripts.length - 1][1], unq = x => x.replaceAll("\\'", "'");
-  for (const m of js.matchAll(/\bM\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'((?:[^'\\]|\\.)*)'\s*\)/g)) items.push({ en: unq(m[2]), zh: unq(m[1]), where: 'figure' });
-  for (const m of js.matchAll(/row\('r-\w+', '[\w-]+', '([^']*)', '([^']*)', '([^']*)', '([^']*)'\)/g)) {
-    items.push({ en: m[2], zh: m[1], where: 'hero-finale' }, { en: m[4], zh: m[3], where: 'hero-finale' });
-  }
-  const caps = /trCaps\(\[([\s\S]*?)\]\) : \[([\s\S]*?)\];/.exec(js);
-  const en = [...caps[1].matchAll(/\['[\w-]+', '([^']*)', '([^']*)'\]/g)], zh = [...caps[2].matchAll(/\['[\w-]+', '([^']*)', '([^']*)'\]/g)];
-  en.forEach((e, i) => items.push({ en: e[1], zh: zh[i][1], where: 'core-caps' }, { en: e[2], zh: zh[i][2], where: 'core-caps' }));
-  for (const m of js.matchAll(/\['([^']*)', '([^']*)', '([^']*)', '([^']*)', \[/g)) items.push({ en: m[2], zh: m[1], where: 'core-mods' }, { en: m[4], zh: m[3], where: 'core-mods' });
   const t = /<title data-zh="([^"]*)" data-en="([^"]*)">[^<]*<\/title>\n<meta name="description" content="[^"]*" data-zh="([^"]*)" data-en="([^"]*)">/.exec(src);
   return { items, meta: { title: { zh: unescape(t[1]), en: unescape(t[2]) }, description: { zh: unescape(t[3]), en: unescape(t[4]) } } };
 }
@@ -109,17 +98,13 @@ function pageUiTexts(group) {
   return [...new Set(out)];
 }
 
-// 首页：脚本里 L() 的中文、{ zh: … } 数据、NAMES_ZH 的人名，模板 <template> 里成对的 <t-zh>…</t-zh><t-en> 的中文（整段）
+// Marketing and UI text are both rendered at build time.
 function homeUiTexts() {
-  const page = homeSrc(), i = page.indexOf('var L = function'), body = page.slice(i, page.indexOf('</script>', i));
-  const STR = String.raw`'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"`;
-  const keys = [];
-  for (const m of body.matchAll(new RegExp(String.raw`\bL\(\s*(?:${STR})\s*,`, 'g'))) keys.push(m[1] ?? m[2]);
-  for (const m of body.matchAll(new RegExp(String.raw`\bzh:\s*(?:${STR})`, 'g'))) keys.push(m[1] ?? m[2]);
-  for (const t of page.matchAll(/<template id="[^"]+">([\s\S]*?)<\/template>/g)) for (const m of t[1].matchAll(/<t-zh>([\s\S]*?)<\/t-zh>\s*<t-en>/g)) keys.push(m[1]);
-  const nm = /NAMES_ZH\s*=\s*\{([^}]*)\}/.exec(body);
-  if (nm) for (const m of nm[1].matchAll(/'([^']+)'/g)) keys.push(m[1]);
-  return [...new Set(keys)].filter(k => HAN.test(k) && k !== '简体中文');
+  const src = homeSrc(), keys = new Set();
+  for (const [a, b] of fitRegions(src)) {
+    for (const m of src.slice(a, b).matchAll(/<t-zh>([\s\S]*?)<\/t-zh>/g)) if (HAN.test(m[1])) keys.add(m[1]);
+  }
+  return [...keys];
 }
 
 function updateKeys(group, { items: found, meta }) {
@@ -154,9 +139,24 @@ function updateUi(group, texts) {
   for (const k of todo) console.log('  待填写：' + k.replaceAll('\n', '\\n'));
 }
 
+function featuresItems() {
+  const pages = featurePages(), items = [];
+  for (const p of pages) {
+    for (const m of p.main.matchAll(/(?:<t-zh>((?:(?!<\/t-zh>)[\s\S])*)<\/t-zh>)?<t-en(?: data-k="([^"]*)")?>((?:(?!<\/t-en>)[\s\S])*)<\/t-en>/g)) {
+      if (m[3].trimStart().startsWith('<img')) continue;
+      const item = { en: m[3], zh: m[1] || '', where: p.id };
+      if (m[2]) item.k = m[2];
+      items.push(item);
+    }
+  }
+  const ov = pages[0].meta;
+  return { items, meta: { title: { zh: ov.title_zh, en: ov.title_en }, description: { zh: ov.desc_zh, en: ov.desc_en } } };
+}
+
 function extract() {
   updateKeys('home', homeItems());
   updateKeys('site', siteItems());
+  updateKeys('features', featuresItems());
   for (const group of Object.keys(PAGE_GROUPS)) updateKeys(group, pageItems(group));
   updateUi('home', homeUiTexts());
   for (const group of Object.keys(PAGE_GROUPS)) updateUi(group, pageUiTexts(group));

@@ -5,7 +5,7 @@ notes: |-
   self-hosted = self-hosted；at a glance = terlihat sekilas
   页面用语：版本名 Community、Professional、Enterprise 不译；价格用美元（US$8.000）；信创数据库只在中文版列出
 title: Edisi dan harga — NocoBase 3
-description: Core dan semua aplikasi Solution gratis dan open source, sedangkan Studio Edisi Community gratis digunakan (dengan dua alur kerja bawaan). Professional seharga US$8.000 sekali bayar dengan tata kelola tim, alur kerja kustom, serta 1 tahun upgrade dan dukungan. Enterprise disesuaikan dengan kebutuhan Anda.
+description: NocoBase dan semua aplikasi Solution gratis dan open source, sedangkan Studio Edisi Community gratis digunakan (dengan dua alur kerja bawaan). Professional seharga US$8.000 sekali bayar dengan tata kelola tim, alur kerja kustom, serta 1 tahun upgrade dan dukungan. Enterprise disesuaikan dengan kebutuhan Anda.
 strings:
   "001": Mulai gratis. <span class="m">Beli sekali, pakai selamanya.</span>
   "002": Open source

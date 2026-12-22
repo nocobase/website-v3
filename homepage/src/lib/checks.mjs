@@ -13,12 +13,12 @@ import * as links from './links.mjs';
 // CDN 不允许出现在产物根目录的名字
 export const RESERVED_ROOT_NAMES = ['en', 'api'];
 
-// 产物里所有的 HTML：{ 地址: 内容 }
+// 产物里所有的网页：{ 地址: 内容 }。/ui/ 里是嵌在插图里的产品界面，不是网页
 export function readOutput(dist) {
   const files = {};
   const walk = (dir, rel) => {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
-      if (e.isDirectory()) walk(join(dir, e.name), rel + e.name + '/');
+      if (e.isDirectory()) { if (rel || e.name !== 'ui') walk(join(dir, e.name), rel + e.name + '/'); }
       else if (e.name.endsWith('.html')) files[e.name === 'index.html' ? '/' + rel : '/' + rel + e.name] = readFileSync(join(dir, e.name), 'utf8');
     }
   };

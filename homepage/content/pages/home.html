@@ -1,33 +1,39 @@
-<title data-zh="NocoBase 3 — AI + NocoBase，构建可靠的业务系统" data-en="NocoBase 3 — Open-Source Platform for AI-Built Business Systems">NocoBase 3 — Open-Source Platform for AI-Built Business Systems</title>
-<meta name="description" content="NocoBase is the open-source platform for enterprises to build and run business systems with AI." data-zh="NocoBase 是企业用 AI 开发和运行业务系统的开源平台。人提需求、做决策；Agent 写代码、做执行；NocoBase 确保系统可靠、过程可控。" data-en="NocoBase is the open-source platform for enterprises to build and run business systems with AI. People define needs and make decisions, agents write code and execute, and NocoBase keeps systems reliable and the process under control.">
+<title data-zh="NocoBase 3 — 用 AI 开发业务系统，从 NocoBase 开始。" data-en="NocoBase 3 — Build with AI. Build on NocoBase.">NocoBase 3 — Build with AI. Build on NocoBase.</title>
+<meta name="description" content="NocoBase is the open-source foundation for building business software with AI, with 30+ built-in enterprise capabilities including authentication, permissions, organization management, and approvals so coding agents ship faster and more reliably." data-zh="NocoBase 是用 AI 开发业务系统的开源底座，内置认证、权限、组织架构、审批等 30 多项企业级通用能力，让 Coding Agent 交付更快、系统更可靠。" data-en="NocoBase is the open-source foundation for building business software with AI, with 30+ built-in enterprise capabilities including authentication, permissions, organization management, and approvals so coding agents ship faster and more reliably.">
 <main id="top">
-
-<!-- ================= 首屏 ================= -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-top">
-      <div>
-        <h1><span>AI + NocoBase</span><span><t-zh>构建可靠的业务系统</t-zh><t-en>Build reliable business systems</t-en></span></h1>
-      </div>
-      <div>
-        <p class="lede"><t-zh><span class="ln">NocoBase 是企业用 AI 开发和运行业务系统的开源平台。</span><span class="ln"><span class="ph">人提需求、做决策；</span><span class="ph">Agent 写代码、做执行；</span><span class="ph">NocoBase 确保系统可靠、过程可控。</span></span></t-zh><t-en><span class="ln">NocoBase is the open-source platform for enterprises to build and run business systems with AI.</span><span class="ln">People define needs and make decisions, agents write code and execute, and NocoBase keeps systems reliable and the process under control.</span></t-en></p>
-        <div class="cta">
-          <button class="btn btn-pri" type="button" id="videoBtn"><i data-lucide="circle-play"></i><t-zh>观看介绍</t-zh><t-en>Watch the Film</t-en></button>
-          <a class="btn btn-sec" href="#start"><t-zh>开始使用</t-zh><t-en>Get Started</t-en><i data-lucide="arrow-right"></i></a>
-        </div>
-      </div>
+<section class="nb-hero container" id="start">
+  <div class="nb-intro">
+    <h1><span><t-zh>用 AI 开发业务系统</t-zh><t-en>Build with AI.</t-en></span><span><t-zh>从 NocoBase 开始</t-zh><t-en>Build on NocoBase.</t-en></span></h1>
+    <div class="nb-pitch">
+      <p><t-zh>NocoBase 是用 AI 开发业务系统的开源底座。</t-zh><t-en>NocoBase is the open-source foundation for building business software with AI.</t-en></p>
+      <p><t-zh>内置认证、权限、组织架构、审批等 30 多项企业级通用能力，让 Coding Agent 交付更快、系统更可靠。</t-zh><t-en>With 30+ built-in enterprise capabilities including authentication, permissions, organization management, and approvals, coding agents ship faster and more reliably.</t-en></p>
     </div>
-    <div class="sheet" id="heroSheet">
-      <div class="fit" data-w="1120" data-up data-focus="424"><div class="fit-in" id="heroFig"></div></div>
-      <div class="hfoot" id="heroFoot"></div>
+    <div class="nb-actions">
+      <button class="btn btn-pri" type="button" command="show-modal" commandfor="qsCoreModal"><i data-lucide="terminal"></i><t-zh>用 Agent 安装</t-zh><t-en>Install with an agent</t-en></button>
+      <a class="btn btn-sec" href="#video" id="demo-link"><t-zh>观看演示</t-zh><t-en>Watch demo</t-en><i data-lucide="arrow-down"></i></a>
     </div>
   </div>
+  <figure class="nb-poster" id="video" tabindex="-1" aria-labelledby="demo-link">
+    {{POSTER}}
+    <button class="nb-play" type="button">
+      <span class="nb-play-label"><t-zh>播放产品演示</t-zh><t-en>Play product demo</t-en></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8a1.6 1.6 0 0 1 2.4-1.4l12 7.2a1.6 1.6 0 0 1 0 2.8l-12 7.2A1.6 1.6 0 0 1 6 19.2Z"/></svg>
+    </button>
+    <div class="nb-vc" hidden>
+      <button class="nb-vc-play" type="button"><svg class="nb-vc-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.2a1.2 1.2 0 0 1 1.8-1l10.4 6.8a1.2 1.2 0 0 1 0 2L8.8 19.8A1.2 1.2 0 0 1 7 18.8Z"/></svg><svg class="nb-vc-b" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg><span class="nb-vc-l nb-vc-a"><t-zh>播放</t-zh><t-en>Play</t-en></span><span class="nb-vc-l nb-vc-b"><t-zh>暂停</t-zh><t-en>Pause</t-en></span></button>
+      <span class="nb-vc-time" aria-hidden="true">0:00 / 0:00</span>
+      <input class="nb-vc-seek" type="range" min="0" max="1000" step="1" value="0" aria-labelledby="nb-vc-seek">
+      <span class="nb-vc-l" id="nb-vc-seek"><t-zh>播放进度</t-zh><t-en>Playback position</t-en></span>
+      <button class="nb-vc-mute" type="button"><span class="nb-vc-a"><i data-lucide="volume-2"></i></span><span class="nb-vc-b"><i data-lucide="volume-x"></i></span><span class="nb-vc-l nb-vc-a"><t-zh>静音</t-zh><t-en>Mute</t-en></span><span class="nb-vc-l nb-vc-b"><t-zh>取消静音</t-zh><t-en>Unmute</t-en></span></button>
+      <button class="nb-vc-full" type="button"><span class="nb-vc-a"><i data-lucide="maximize"></i></span><span class="nb-vc-b"><i data-lucide="minimize"></i></span><span class="nb-vc-l nb-vc-a"><t-zh>全屏</t-zh><t-en>Full screen</t-en></span><span class="nb-vc-l nb-vc-b"><t-zh>退出全屏</t-zh><t-en>Exit full screen</t-en></span></button>
+    </div>
+  </figure>
 </section>
 
 <!-- ================= 客户 ================= -->
 <section class="customers" id="customers">
   <div class="container">
-    <p class="logos-cap"><t-zh>全球各行业用 NocoBase 构建核心业务系统</t-zh><t-en>Teams across industries build core business systems on NocoBase</t-en></p>
+    <p class="logos-cap"><t-zh>全球各行业团队用 NocoBase 构建核心业务系统</t-zh><t-en>Teams across industries build core business systems on NocoBase</t-en></p>
     <div class="logos">
       <img src="https://static-docs.nocobase.com/nxp.png" alt="NXP" loading="lazy">
       <img src="https://static-docs.nocobase.com/lenovo.png" alt="Lenovo" loading="lazy">
@@ -39,954 +45,173 @@
     </div>
     <div class="case">
       <div>
-        <p class="k"><t-zh>用户故事 · 阳光电源</t-zh><t-en>User Story · Sungrow</t-en></p>
+        <p class="k"><t-zh>客户故事 · 阳光电源</t-zh><t-en>Customer Story · Sungrow</t-en></p>
         <p class="t"><t-zh>基于 NocoBase 构建支撑全球业务的数字化管理系统</t-zh><t-en>Running global operations on one NocoBase foundation</t-en></p>
-        <p class="d"><t-zh>作为全球新能源领军企业，阳光电源以一套统一底座支撑多个核心业务系统的快速交付与长期演进。</t-zh><t-en>How a global clean-energy leader builds and evolves dozens of core systems on a single shared platform.</t-en></p>
+        <p class="d"><t-zh>阳光电源以一套统一底座，支撑全球多个核心业务系统的快速交付与长期演进。</t-zh><t-en>How a global clean-energy leader builds and evolves core business systems on one shared foundation.</t-en></p>
       </div>
       <a class="link case-more" href="customers/sungrow.html"><t-zh>阅读全文</t-zh><t-en>Read the full story</t-en><i data-lucide="arrow-right"></i></a>
     </div>
   </div>
 </section>
 
-<!-- ================= 新的工作方式 ================= -->
-<section class="sec" id="new-way">
-  <div class="container">
-    <div class="sec-head">
-      <p class="label"><b><t-zh>新的工作方式</t-zh><t-en>A New Way of Working</t-en></b></p>
-      <h2 class="h2"><t-zh>业务系统的开发和使用方式，</t-zh><t-en>How business systems are built and run </t-en><span class="m"><t-zh>正在改变。</t-zh><t-en>is changing.</t-en></span></h2>
-      <p class="lead"><t-zh>由应用底座（Core）和工作台（Studio）共同支撑，让企业实现这些变化，同时确保系统可靠、过程可控。</t-zh><t-en>Powered by Core and Studio together, enterprises adopt this new workflow while keeping every system reliable and under control.</t-en></p>
+<section class="sec container" id="why">
+  <div class="label"><b>Why NocoBase</b></div>
+  <h2 class="h2"><t-zh>AI 写代码很快，但可靠的业务系统<wbr>不能每次从零写起。</t-zh><t-en>AI writes code fast. Reliable business software shouldn't be built from scratch every time.</t-en></h2>
+  <div class="nb-reasons">
+    <div>
+      <h3><t-zh>复杂通用能力很难从零做好</t-zh><t-en>Complex foundations are hard to get right from scratch</t-en></h3>
+      <p><t-zh>认证、精细权限、审批和组织架构边界多、容错低。靠 AI 从零做出企业级能力和管理界面难度很大，隐藏漏洞也难以逐一验证。</t-zh><t-en>Authentication, fine-grained permissions, approvals, and org structures are full of edge cases. Getting them and their admin UIs right with AI is tough, and subtle flaws are easy to miss.</t-en></p>
     </div>
-    <div class="sec-body">
-      <div class="cols4 roles4">
-        <div><span class="role"><t-zh>业务部门</t-zh><t-en>Business teams</t-en></span><h3><t-zh>直接提需求，自己做验收</t-zh><t-en>Request directly, verify yourself</t-en></h3><p><t-zh>常规需求不再漫长排期：业务人员直接提需求，Agent 几小时内完成开发，交回验收报告和测试环境，由业务人员亲自验收。</t-zh><t-en>No more months-long queues. State what you need, and agents build it in hours—returning a delivery report and test environment for you to verify.</t-en></p></div>
-        <div><span class="role"><t-zh>IT 部门</t-zh><t-en>IT &amp; engineering</t-en></span><h3><t-zh>从写代码转到定规则、把关上线</t-zh><t-en>Set rules, review, and approve releases</t-en></h3><p><t-zh>Agent 团队完成开发和测试，IT 部门制定架构规范和审批流程、审核方案、把关质量、批准上线。</t-zh><t-en>Agent teams handle coding and testing while IT defines architecture standards, reviews plans, guards quality, and approves releases.</t-en></p></div>
-        <div><span class="role"><t-zh>管理层</t-zh><t-en>Leadership</t-en></span><h3><t-zh>随时掌握进展和花费</t-zh><t-en>See progress and spend anytime</t-en></h3><p><t-zh>不必层层询问汇总，直观查看和查询所有项目的进展、周期和花费。</t-zh><t-en>No chasing updates across layers. View progress, cycle time, and model spend across every project in one place.</t-en></p></div>
-        <div><span class="role"><t-zh>日常业务</t-zh><t-en>Daily operations</t-en></span><h3><t-zh>AI 24 小时主动处理</t-zh><t-en>AI handles routine work 24/7</t-en></h3><p><t-zh>业务 Agent 入驻业务系统，按负责人的权限 24 小时自动处理日常事务，关键操作请求人确认。</t-zh><t-en>Business agents live inside each app, handling routine work around the clock under their owner’s permissions and confirming key actions.</t-en></p></div>
-      </div>
+    <div>
+      <h3><t-zh>换人、换模型后，架构容易漂移</t-zh><t-en>Architecture drifts across people and models</t-en></h3>
+      <p><t-zh>不同开发者、不同模型各有写法。系统改过几轮就结构失控，难以回归测试，也难以交接维护。</t-zh><t-en>Different developers and models each write code their own way. After a few rounds of changes, the codebase loses coherence and becomes hard to test or hand off.</t-en></p>
     </div>
-  </div>
-</section>
-
-<!-- ================= NocoBase Core ================= -->
-<section class="sec band-core" id="core">
-  <div class="container">
-    <div class="sec-head">
-      <p class="label prod"><b><i data-lucide="blocks"></i><t-zh>应用底座 · NocoBase Core</t-zh><t-en>NocoBase Core</t-en></b></p>
-      <h2 class="h2"><t-zh>让 Agent 专心写业务，</t-zh><t-en>Let agents focus on your business logic.<br></t-en><span class="m"><t-zh>底座已经就绪。</t-zh><t-en>The foundation is ready.</t-en></span></h2>
-      <p class="lead"><t-zh>应用底座（Core）面向 AI 开发，可独立起步、独立运行。权限、登录认证、流程、文件、AI 接入等 30 多项基础能力现成可用，直接用你熟悉的编码工具就能在统一架构上写业务，也可搭配 Studio 开展团队协作。</t-zh><t-en>Core is the open-source engineering foundation behind Studio. Over 30 building blocks—permissions, workflows, files, AI integration, and more—come ready to use so agents build only your business logic on one consistent architecture.</t-en></p>
-    </div>
-    <div class="sec-body">
-      <!-- CORETPL --><template id="crv-blocks"><div class="sv-win cr-app" data-live="core-blocks" data-tab="wf"><aside class="cr-side"><div class="cr-side-top"><span class="sv-brand"><img src="https://static-docs.nocobase.com/logo-nocobase.png" alt="NocoBase"></span></div><nav class="cr-nav" role="tablist" aria-label="NocoBase Core" aria-orientation="vertical"><span class="cr-back"><i data-lucide="arrow-left"></i><t-zh>返回</t-zh><t-en>Back</t-en></span><small class="cr-ng"><t-zh>账号与权限</t-zh><t-en>Accounts & access</t-en></small><span class="cr-ni"><i data-lucide="users"></i><span><t-zh>用户管理</t-zh><t-en>Users</t-en></span></span><button type="button" role="tab" class="cr-ni cr-ni-btn" data-cr-tab="roles" aria-selected="false" tabindex="-1"><i data-lucide="shield-check"></i><span><t-zh>角色和权限</t-zh><t-en>Roles & permissions</t-en></span><i class="cr-dot" aria-hidden="true"></i></button><span class="cr-ni"><i data-lucide="key-round"></i><span><t-zh>API 密钥</t-zh><t-en>API keys</t-en></span></span><button type="button" role="tab" class="cr-ni cr-ni-btn" data-cr-tab="auth" aria-selected="false" tabindex="-1"><i data-lucide="lock-keyhole"></i><span><t-zh>登录与认证</t-zh><t-en>Sign-in & auth</t-en></span><i class="cr-dot" aria-hidden="true"></i></button><small class="cr-ng"><t-zh>流程与自动化</t-zh><t-en>Workflows</t-en></small><button type="button" role="tab" class="cr-ni cr-ni-btn" data-cr-tab="wf" aria-selected="true" tabindex="0"><i data-lucide="workflow"></i><span><t-zh>流程管理</t-zh><t-en>Workflows</t-en></span><i class="cr-dot" aria-hidden="true"></i></button><span class="cr-ni"><i data-lucide="calendar-clock"></i><span><t-zh>定时任务</t-zh><t-en>Schedules</t-en></span></span><small class="cr-ng"><t-zh>消息</t-zh><t-en>Messages</t-en></small><span class="cr-ni"><i data-lucide="bell"></i><span><t-zh>通知</t-zh><t-en>Notifications</t-en></span></span><span class="cr-ni"><i data-lucide="mail"></i><span><t-zh>邮箱</t-zh><t-en>Mailbox</t-en></span></span><small class="cr-ng"><t-zh>AI</t-zh><t-en>AI</t-en></small><span class="cr-ni"><i data-lucide="bot"></i><span><t-zh>Agent</t-zh><t-en>Agents</t-en></span></span><span class="cr-ni"><i data-lucide="server"></i><span><t-zh>运行环境</t-zh><t-en>Runtimes</t-en></span></span><span class="cr-ni"><i data-lucide="sparkles"></i><span><t-zh>技能</t-zh><t-en>Skills</t-en></span></span><small class="cr-ng"><t-zh>系统</t-zh><t-en>System</t-en></small><span class="cr-ni"><i data-lucide="hard-drive"></i><span><t-zh>文件存储</t-zh><t-en>File storage</t-en></span></span><button type="button" role="tab" class="cr-ni cr-ni-btn" data-cr-tab="db" aria-selected="false" tabindex="-1"><i data-lucide="database"></i><span><t-zh>数据库</t-zh><t-en>Database</t-en></span><i class="cr-dot" aria-hidden="true"></i></button><button type="button" role="tab" class="cr-ni cr-ni-btn" data-cr-tab="plugins" aria-selected="false" tabindex="-1"><i data-lucide="blocks"></i><span><t-zh>插件</t-zh><t-en>Plugins</t-en></span><i class="cr-dot" aria-hidden="true"></i></button></nav></aside><div class="cr-stage"><div class="sv-top cr-top"><span class="cr-top-mbrand"><img src="https://static-docs.nocobase.com/logo-nocobase.png" alt="NocoBase"><span>Core</span></span><span class="cr-tog" aria-hidden="true"><i data-lucide="panel-left"></i></span><span class="cr-crumb" data-cr-crumb="wf"><span><t-zh>系统设置</t-zh><t-en>System settings</t-en></span><i data-lucide="chevron-right"></i><span><t-zh>流程管理</t-zh><t-en>Workflows</t-en></span><i data-lucide="chevron-right"></i><b><t-zh>合同审批与履约</t-zh><t-en>Contract approval</t-en></b></span><span class="cr-crumb" data-cr-crumb="roles" hidden><span><t-zh>系统设置</t-zh><t-en>System settings</t-en></span><i data-lucide="chevron-right"></i><span><t-zh>角色和权限</t-zh><t-en>Roles &amp; permissions</t-en></span><i data-lucide="chevron-right"></i><b><t-zh>编辑角色</t-zh><t-en>Edit role</t-en></b></span><span class="cr-crumb" data-cr-crumb="auth" hidden><span><t-zh>系统设置</t-zh><t-en>System settings</t-en></span><i data-lucide="chevron-right"></i><b><t-zh>登录与认证</t-zh><t-en>Sign-in &amp; auth</t-en></b></span><span class="cr-crumb" data-cr-crumb="db" hidden><span><t-zh>系统设置</t-zh><t-en>System settings</t-en></span><i data-lucide="chevron-right"></i><span><t-zh>数据库</t-zh><t-en>Database</t-en></span><i data-lucide="chevron-right"></i><b>account</b></span><span class="cr-crumb" data-cr-crumb="plugins" hidden><span><t-zh>系统设置</t-zh><t-en>System settings</t-en></span><i data-lucide="chevron-right"></i><b><t-zh>插件</t-zh><t-en>Plugins</t-en></b></span><span class="r"><span class="cr-uico" aria-hidden="true"><i data-lucide="mail"></i></span><span class="cr-uico" aria-hidden="true"><i data-lucide="bot"></i></span><span class="st-av">SA</span></span></div><div class="cr-canvas"><div class="cr-msw" role="tablist" aria-label="NocoBase Core"><button type="button" role="tab" data-cr-tab="wf" aria-selected="true"><t-zh>流程管理</t-zh><t-en>Workflows</t-en></button><button type="button" role="tab" data-cr-tab="roles" aria-selected="false"><t-zh>角色权限</t-zh><t-en>Roles</t-en></button><button type="button" role="tab" data-cr-tab="auth" aria-selected="false"><t-zh>登录认证</t-zh><t-en>Auth</t-en></button><button type="button" role="tab" data-cr-tab="db" aria-selected="false"><t-zh>数据库</t-zh><t-en>Database</t-en></button><button type="button" role="tab" data-cr-tab="plugins" aria-selected="false"><t-zh>插件</t-zh><t-en>Plugins</t-en></button></div><div class="cr-views"><div class="cr-view on" role="tabpanel" data-cr-view="wf"><div class="cr-ph"><div class="cr-ph-t"><h4><t-zh>合同审批与履约</t-zh><t-en>Contract approval &amp; fulfillment</t-en></h4><span class="cr-tag b mono">v1</span><span class="cr-tag"><t-zh>11 次执行 · 8 个进行中</t-zh><t-en>11 runs · 8 in progress</t-en></span></div><p><t-zh>法务审核所有合同，超过金额阈值的再由财务审核，任一环节可退回修改；签署后进入履约期。</t-zh><t-en>Legal reviews all contracts; amounts over the threshold also route to Finance, with return allowed at any step before signing.</t-en></p></div><div class="cr-wf-grid"><div class="cr-wf-box"><div class="cr-wf-hd"><t-zh>流程图</t-zh><t-en>Flow diagram</t-en></div><div class="cr-wf-stage"><svg class="cr-wf-svg" viewBox="0 0 460 390" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="crWfArr" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1.5 L6.5 4 L1 6.5" fill="none" stroke="#8a96ad" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path vector-effect="non-scaling-stroke" d="M135 42 V54 Q135 60 129 60 H92 Q86 60 86 66 V94" marker-end="url(#crWfArr)"/><path vector-effect="non-scaling-stroke" d="M86 128 V164" marker-end="url(#crWfArr)"/><path vector-effect="non-scaling-stroke" d="M175 42 V54 Q175 60 181 60 H252 Q258 60 258 66 V92" marker-end="url(#crWfArr)"/><path vector-effect="non-scaling-stroke" d="M258 130 V178" marker-end="url(#crWfArr)"/><path vector-effect="non-scaling-stroke" d="M258 216 V264" marker-end="url(#crWfArr)"/><path class="cr-wf-alt" vector-effect="non-scaling-stroke" d="M298 130 V140 Q298 146 304 146 H386 Q392 146 392 152 V240 Q392 246 386 246 H304 Q298 246 298 252 V264" marker-end="url(#crWfArr)"/><path vector-effect="non-scaling-stroke" d="M258 302 V344" marker-end="url(#crWfArr)"/></svg><div class="cr-wfn cr-wfn-start" style="left:33.7%;top:7.5%">▶ <t-zh>起草</t-zh><t-en>Draft</t-en></div><span class="cr-wfl" style="left:18.7%;top:20%"><t-zh>作废</t-zh><t-en>Void</t-en></span><span class="cr-wfl" style="left:56.1%;top:20%"><t-zh>提交审核</t-zh><t-en>Submit</t-en></span><div class="cr-wfn cr-wfn-void" style="left:18.7%;top:28.5%"><t-zh>已作废</t-zh><t-en>Voided</t-en></div><div class="cr-wfn cr-wfn-void" style="left:18.7%;top:46%"><t-zh>结束</t-zh><t-en>End</t-en></div><div class="cr-wfn" style="left:56.1%;top:28.5%"><t-zh>法务审核</t-zh><t-en>Legal review</t-en></div><span class="cr-wfl" style="left:56.1%;top:40.5%"><t-zh>通过 · > 20 万</t-zh><t-en>Pass · &gt; $200k</t-en></span><div class="cr-wfn" style="left:56.1%;top:50.5%"><t-zh>财务审核</t-zh><t-en>Finance review</t-en></div><span class="cr-wfl" style="left:85.2%;top:50.5%"><t-zh>通过 · ≤ 20 万</t-zh><t-en>Pass · ≤ $200k</t-en></span><span class="cr-wfl" style="left:56.1%;top:62%"><t-zh>财务通过</t-zh><t-en>Finance OK</t-en></span><div class="cr-wfn" style="left:56.1%;top:72.5%"><t-zh>待签署</t-zh><t-en>To sign</t-en></div><span class="cr-wfl" style="left:56.1%;top:83%"><t-zh>双方签署</t-zh><t-en>Signed</t-en></span><div class="cr-wfn cr-wfn-ok" style="left:56.1%;top:92%">✓ <t-zh>履约中</t-zh><t-en>Active</t-en></div></div></div><div class="cr-wf-param"><div class="cr-wf-hd"><t-zh>流程参数</t-zh><t-en>Parameters</t-en></div><div class="cr-param-row"><span><t-zh>超过多少金额需财务审核（元）</t-zh><t-en>Finance review threshold</t-en></span><b class="mono"><t-zh>200,000</t-zh><t-en>$200,000</t-en></b></div><p class="cr-param-hint"><t-zh>参数随流程定义在代码中声明；管理员可按权限在界面调整阈值，每张单据保留创建时的参数值。</t-zh><t-en>Declared in code with the workflow; admins adjust thresholds in the UI while each record keeps its creation-time value.</t-en></p><div class="cr-wf-audit"><b><t-zh>完整留痕与审计</t-zh><t-en>Full audit trail</t-en></b><span><t-zh>每次流转、审批意见和触发身份均有服务端日志记录。</t-zh><t-en>Every transition, approval note, and actor identity is logged server-side.</t-en></span></div></div></div></div><div class="cr-view" role="tabpanel" data-cr-view="roles" hidden><div class="cr-ph"><div class="cr-ph-t"><h4><t-zh>角色和权限</t-zh><t-en>Roles &amp; permissions</t-en></h4></div><p><t-zh>设置每个角色可访问的页面和可执行的操作。</t-zh><t-en>Configure which pages and actions each role can access.</t-en></p></div><div class="cr-utabs"><span class="on"><t-zh>角色</t-zh><t-en>Roles</t-en></span><span><t-zh>数据规则</t-zh><t-en>Data rules</t-en></span><span><t-zh>权限检查</t-zh><t-en>Access check</t-en></span></div><div class="cr-card cr-split cr-roles-split"><div class="cr-split-l"><div class="cr-sbar"><span class="cr-inp"><i data-lucide="search"></i><t-zh>搜索角色名称</t-zh><t-en>Search roles</t-en></span><span class="cr-plus"><i data-lucide="plus"></i></span></div><div class="cr-rlist"><div class="cr-role-it"><div><b><t-zh>系统管理员</t-zh><t-en>System admin</t-en></b><small class="mono">root</small></div><span class="cr-rbadge"><t-zh>全部权限</t-zh><t-en>Full</t-en></span></div><div class="cr-role-it"><div><b><t-zh>部门经理</t-zh><t-en>Dept manager</t-en></b><small class="mono">dept-manager</small></div></div><div class="cr-role-it on"><div><b><t-zh>财务人员</t-zh><t-en>Finance</t-en></b><small class="mono">finance</small></div></div><div class="cr-role-it"><div><b><t-zh>采购专员</t-zh><t-en>Procurement</t-en></b><small class="mono">procurement</small></div></div><div class="cr-role-it"><div><b><t-zh>成员</t-zh><t-en>Member</t-en></b><small class="mono">member</small></div><span class="cr-rbadge"><t-zh>受保护</t-zh><t-en>Protected</t-en></span></div><div class="cr-role-it"><div><b><t-zh>法务</t-zh><t-en>Legal</t-en></b><small class="mono">legal</small></div></div><div class="cr-role-it"><div><b><t-zh>销售</t-zh><t-en>Sales</t-en></b><small class="mono">sales</small></div></div></div></div><div class="cr-split-r"><div class="cr-rh"><b><t-zh>财务人员</t-zh><t-en>Finance</t-en></b><span class="mono">finance</span></div><div class="cr-stabs"><span><i data-lucide="layout-grid"></i><t-zh>页面访问</t-zh><t-en>Pages</t-en></span><span><i data-lucide="layers"></i><t-zh>业务操作</t-zh><t-en>Actions</t-en></span><span class="on"><i data-lucide="sliders-horizontal"></i><t-zh>系统设置</t-zh><t-en>Settings</t-en></span><span><i data-lucide="users"></i><t-zh>成员</t-zh><t-en>Members</t-en></span></div><table class="st-tbl cr-ptbl"><thead><tr><th><t-zh>设置页面</t-zh><t-en>Settings page</t-en></th><th><t-zh>进入页面</t-zh><t-en>Page access</t-en></th><th><t-zh>管理操作</t-zh><t-en>Actions</t-en></th></tr></thead><tbody><tr class="cr-pgrp"><td colspan="3"><t-zh>账号与权限</t-zh><t-en>Accounts &amp; access</t-en> <em><t-zh>已开放 1/4 个页面</t-zh><t-en>1/4 pages open</t-en></em></td></tr><tr><td><b><t-zh>用户管理</t-zh><t-en>Users</t-en></b> <span class="cr-cnt">1/7</span></td><td><span class="cr-chk on"><i></i><t-zh>查看用户</t-zh><t-en>View users</t-en></span></td><td><div class="cr-chks"><span class="cr-chk"><i></i><t-zh>创建</t-zh><t-en>Create</t-en></span><span class="cr-chk"><i></i><t-zh>禁用</t-zh><t-en>Disable</t-en><em class="cr-risk w"><t-zh>敏感</t-zh><t-en>Sens.</t-en></em></span><span class="cr-chk"><i></i><t-zh>分配角色</t-zh><t-en>Roles</t-en><em class="cr-risk"><t-zh>高危</t-zh><t-en>High</t-en></em></span></div></td></tr><tr><td><b><t-zh>角色和权限</t-zh><t-en>Roles</t-en></b> <span class="cr-cnt">0/17</span></td><td><span class="cr-chk"><i></i><t-zh>查看</t-zh><t-en>View</t-en></span></td><td><div class="cr-chks"><span class="cr-chk"><i></i><t-zh>新建</t-zh><t-en>New</t-en><em class="cr-risk"><t-zh>高危</t-zh><t-en>High</t-en></em></span><span class="cr-chk"><i></i><t-zh>编辑</t-zh><t-en>Edit</t-en><em class="cr-risk"><t-zh>高危</t-zh><t-en>High</t-en></em></span><span class="cr-chk"><i></i><t-zh>删除</t-zh><t-en>Delete</t-en><em class="cr-risk"><t-zh>高危</t-zh><t-en>High</t-en></em></span></div></td></tr><tr><td><b><t-zh>API 密钥</t-zh><t-en>API keys</t-en></b> <span class="cr-cnt">0/3</span></td><td><span class="cr-chk"><i></i><t-zh>查看</t-zh><t-en>View</t-en></span></td><td><div class="cr-chks"><span class="cr-chk"><i></i><t-zh>管理系统密钥</t-zh><t-en>System keys</t-en><em class="cr-risk"><t-zh>高危</t-zh><t-en>High</t-en></em></span></div></td></tr><tr class="cr-pgrp"><td colspan="3"><t-zh>流程与自动化</t-zh><t-en>Workflows &amp; automation</t-en> <em><t-zh>已开放 1/2 个页面</t-zh><t-en>1/2 pages open</t-en></em></td></tr><tr><td><b><t-zh>流程管理</t-zh><t-en>Workflows</t-en></b> <span class="cr-cnt">2/2</span></td><td><span class="cr-chk on"><i></i><t-zh>查看定义与记录</t-zh><t-en>View runs</t-en></span></td><td><div class="cr-chks"><span class="cr-chk on"><i></i><t-zh>调整流程参数</t-zh><t-en>Edit params</t-en></span></div></td></tr><tr><td><b><t-zh>定时任务</t-zh><t-en>Schedules</t-en></b> <span class="cr-cnt">0/2</span></td><td><span class="cr-chk"><i></i><t-zh>查看</t-zh><t-en>View</t-en></span></td><td><div class="cr-chks"><span class="cr-chk"><i></i><t-zh>管理</t-zh><t-en>Manage</t-en></span></div></td></tr></tbody></table></div></div></div><div class="cr-view" role="tabpanel" data-cr-view="auth" hidden><div class="cr-ph"><div class="cr-ph-t"><h4><t-zh>登录与认证</t-zh><t-en>Sign-in &amp; auth</t-en></h4></div><p><t-zh>配置写在应用代码里随部署生效；本页显示当前生效的值和来源，并提示待处理项。</t-zh><t-en>Settings live in app config and apply on deploy; this page shows active values, sources, and items to review.</t-en></p></div><div class="cr-warn"><i data-lucide="alert-triangle"></i><div><b><t-zh>2 项需要处理</t-zh><t-en>2 items need attention</t-en></b><span><t-zh>找回密码未开启；未设置 app.publicOrigin，第三方登录回调地址无法确定。</t-zh><t-en>Password reset is off; app.publicOrigin is unset for SSO callbacks.</t-en></span></div></div><div class="cr-utabs"><span class="on"><t-zh>登录方式</t-zh><t-en>Sign-in methods</t-en></span><span><t-zh>注册</t-zh><t-en>Sign-up</t-en></span><span><t-zh>密码与找回</t-zh><t-en>Password</t-en></span><span><t-zh>会话与安全</t-zh><t-en>Sessions</t-en></span></div><div class="cr-card"><table class="st-tbl cr-atbl"><thead><tr><th><t-zh>方式</t-zh><t-en>Method</t-en></th><th><t-zh>配置项</t-zh><t-en>Config</t-en></th><th><t-zh>状态</t-zh><t-en>Status</t-en></th><th><t-zh>来源</t-zh><t-en>Source</t-en></th><th></th></tr></thead><tbody><tr><td><b><t-zh>账号密码</t-zh><t-en>Password</t-en></b><small><t-zh>邮箱或用户名 + 密码</t-zh><t-en>Email or username</t-en></small></td><td><code class="cr-code">emailAndPassword</code></td><td><span class="cr-st on"><i></i><t-zh>已开启</t-zh><t-en>Enabled</t-en></span></td><td><span class="cr-src-pill cfg"><t-zh>config.yml</t-zh><t-en>config.yml</t-en></span></td><td class="r"></td></tr><tr><td><b><t-zh>命令行登录</t-zh><t-en>CLI login</t-en></b><small><t-zh>在浏览器批准 /device 请求</t-zh><t-en>Approve /device in browser</t-en></small></td><td><code class="cr-code">deviceAuthorization()</code></td><td><span class="cr-st on"><i></i><t-zh>已开启</t-zh><t-en>Enabled</t-en></span></td><td><span class="cr-src-pill code"><t-zh>代码</t-zh><t-en>Code</t-en></span></td><td class="r"></td></tr><tr><td><b><t-zh>API 密钥</t-zh><t-en>API keys</t-en></b><small><t-zh>程序调用接口，不经过登录页</t-zh><t-en>Programmatic API access</t-en></small></td><td><code class="cr-code">apiKey()</code></td><td><span class="cr-st on"><i></i><t-zh>已开启</t-zh><t-en>Enabled</t-en></span></td><td><span class="cr-src-pill code"><t-zh>代码</t-zh><t-en>Code</t-en></span></td><td class="r"></td></tr><tr><td><b><t-zh>企业 SSO (OIDC)</t-zh><t-en>Enterprise SSO</t-en></b><small><t-zh>飞书、钉钉、企微、Okta、Entra ID</t-zh><t-en>Feishu, DingTalk, Okta, Entra ID</t-en></small></td><td><code class="cr-code">genericOAuth()</code></td><td><span class="cr-st"><i></i><t-zh>未配置</t-zh><t-en>Not set</t-en></span></td><td><span class="cr-dash">—</span></td><td class="r"><span class="cr-mbtn"><t-zh>如何开启</t-zh><t-en>How to enable</t-en></span></td></tr><tr><td><b><t-zh>两步验证</t-zh><t-en>Two-factor (2FA)</t-en></b><small><t-zh>登录时再输入一次验证码</t-zh><t-en>Verification code on sign-in</t-en></small></td><td><code class="cr-code">twoFactor()</code></td><td><span class="cr-st"><i></i><t-zh>未配置</t-zh><t-en>Not set</t-en></span></td><td><span class="cr-dash">—</span></td><td class="r"><span class="cr-mbtn"><t-zh>如何开启</t-zh><t-en>How to enable</t-en></span></td></tr><tr><td><b><t-zh>通行密钥</t-zh><t-en>Passkeys</t-en></b><small><t-zh>用指纹、面容或安全密钥登录</t-zh><t-en>Biometrics or security key</t-en></small></td><td><code class="cr-code">passkey()</code></td><td><span class="cr-st"><i></i><t-zh>未配置</t-zh><t-en>Not set</t-en></span></td><td><span class="cr-dash">—</span></td><td class="r"><span class="cr-mbtn"><t-zh>如何开启</t-zh><t-en>How to enable</t-en></span></td></tr></tbody></table></div><div class="cr-card cr-auth-prev"><small><t-zh>登录页上会显示</t-zh><t-en>Shown on sign-in page</t-en></small><div class="cr-auth-chips"><span class="on"><t-zh>账号密码</t-zh><t-en>Password</t-en></span><span class="on"><t-zh>没有账号? 注册</t-zh><t-en>Sign up</t-en></span><span><t-zh>忘记密码 (不显示)</t-zh><t-en>Forgot password (off)</t-en></span><span><t-zh>第三方登录按钮 (不显示)</t-zh><t-en>SSO buttons (off)</t-en></span></div></div></div><div class="cr-view" role="tabpanel" data-cr-view="db" hidden><div class="cr-ph"><div class="cr-ph-t"><h4><t-zh>数据库</t-zh><t-en>Database</t-en></h4></div><p><t-zh>查看应用的数据库连接、数据表和字段。</t-zh><t-en>Inspect database connections, tables, and fields.</t-en></p></div><div class="cr-card cr-split cr-db-split"><div class="cr-split-l"><div class="cr-db-conn"><small><t-zh>数据库连接</t-zh><t-en>Connection</t-en></small><div class="cr-sel"><span class="mono">main</span><i data-lucide="chevron-down"></i></div><div class="cr-db-meta"><span>sqlite · <t-zh>由应用管理</t-zh><t-en>App-managed</t-en></span><em><t-zh>默认</t-zh><t-en>Default</t-en></em></div></div><div class="cr-db-s"><span class="cr-inp"><i data-lucide="search"></i><t-zh>按表名搜索</t-zh><t-en>Search tables</t-en></span><small><t-zh>共 104 张表</t-zh><t-en>104 tables</t-en></small></div><div class="cr-tlist"><div class="cr-tbit on"><i data-lucide="table-2"></i><span class="mono">account</span></div><div class="cr-tbit"><i data-lucide="table-2"></i><span class="mono">agAgents</span></div><div class="cr-tbit"><i data-lucide="table-2"></i><span class="mono">agConversations</span></div><div class="cr-tbit"><i data-lucide="table-2"></i><span class="mono">agJobs</span></div><div class="cr-tbit"><i data-lucide="table-2"></i><span class="mono">agModelServices</span></div><div class="cr-tbit"><i data-lucide="table-2"></i><span class="mono">contracts</span></div><div class="cr-tbit"><i data-lucide="table-2"></i><span class="mono">customers</span></div><div class="cr-tbit"><i data-lucide="table-2"></i><span class="mono">orders</span></div></div></div><div class="cr-split-r"><div class="cr-rh"><b class="mono">account</b></div><div class="cr-db-bar"><span class="cr-inp"><i data-lucide="search"></i><t-zh>按字段名、标题或类型搜索</t-zh><t-en>Search fields or types</t-en></span><span class="cr-cnt-r"><t-zh>共 13 个字段</t-zh><t-en>13 fields</t-en></span></div><table class="st-tbl cr-ftbl"><thead><tr><th><t-zh>字段</t-zh><t-en>Field</t-en></th><th><t-zh>类型</t-zh><t-en>Type</t-en></th><th><t-zh>允许为空</t-zh><t-en>Nullable</t-en></th><th><t-zh>引用</t-zh><t-en>Ref</t-en></th></tr></thead><tbody><tr><td><span class="cr-fname mono">id</span><span class="cr-pk"><i data-lucide="key-round"></i><t-zh>主键</t-zh><t-en>PK</t-en></span></td><td><span class="mono">string</span> <small class="cr-raw mono">varchar(64)</small></td><td><t-zh>否</t-zh><t-en>No</t-en></td><td class="cr-dash">—</td></tr><tr><td><span class="cr-fname mono">accountId</span></td><td><span class="mono">string</span> <small class="cr-raw mono">varchar(320)</small></td><td><t-zh>否</t-zh><t-en>No</t-en></td><td class="cr-dash">—</td></tr><tr><td><span class="cr-fname mono">providerId</span></td><td><span class="mono">string</span> <small class="cr-raw mono">varchar(128)</small></td><td><t-zh>否</t-zh><t-en>No</t-en></td><td class="cr-dash">—</td></tr><tr><td><span class="cr-fname mono">userId</span></td><td><span class="mono">string</span> <small class="cr-raw mono">varchar(64)</small></td><td><t-zh>否</t-zh><t-en>No</t-en></td><td class="cr-dash">—</td></tr><tr><td><span class="cr-fname mono">accessToken</span></td><td><span class="mono">text</span> <small class="cr-raw mono"></small></td><td><t-zh>是</t-zh><t-en>Yes</t-en></td><td class="cr-dash">—</td></tr><tr><td><span class="cr-fname mono">refreshToken</span></td><td><span class="mono">text</span> <small class="cr-raw mono"></small></td><td><t-zh>是</t-zh><t-en>Yes</t-en></td><td class="cr-dash">—</td></tr><tr><td><span class="cr-fname mono">accessTokenExpiresAt</span></td><td><span class="mono">datetime</span> <small class="cr-raw mono">TEXT</small></td><td><t-zh>是</t-zh><t-en>Yes</t-en></td><td class="cr-dash">—</td></tr><tr><td><span class="cr-fname mono">createdAt</span></td><td><span class="mono">datetime</span> <small class="cr-raw mono">TEXT</small></td><td><t-zh>否</t-zh><t-en>No</t-en></td><td class="cr-dash">—</td></tr></tbody></table></div></div></div><div class="cr-view" role="tabpanel" data-cr-view="plugins" hidden><div class="cr-ph"><div class="cr-ph-t"><h4><t-zh>插件</t-zh><t-en>Plugins</t-en></h4></div><p><t-zh>查看应用加载了哪些插件；启用和停用通过应用代码生效，这里给出对应命令。</t-zh><t-en>See which plugins are loaded; enable or disable via app code with the CLI command.</t-en></p></div><div class="cr-pbar"><div class="cr-fpills"><span class="on"><t-zh>全部 21</t-zh><t-en>All 21</t-en></span><span><t-zh>已启用 18</t-zh><t-en>Enabled 18</t-en></span><span><t-zh>未启用 3</t-zh><t-en>Disabled 3</t-en></span></div><span class="cr-inp"><i data-lucide="search"></i><t-zh>搜索名称或包名</t-zh><t-en>Search plugins</t-en></span></div><div class="cr-card"><table class="st-tbl cr-plgtbl"><thead><tr><th><t-zh>插件</t-zh><t-en>Plugin</t-en></th><th><t-zh>版本</t-zh><t-en>Version</t-en></th><th><t-zh>状态</t-zh><t-en>Status</t-en></th><th></th></tr></thead><tbody><tr class="cr-pgrp"><td colspan="4"><t-zh>已启用 18</t-zh><t-en>Enabled 18</t-en></td></tr><tr><td><b><t-zh>并发控制</t-zh><t-en>Concurrency</t-en></b><small><t-zh>锁和并发限制</t-zh><t-en>Locks and concurrency limits</t-en></small></td><td class="mono cr-ver-c">0.1.0-beta.4</td><td><span class="cr-plg-st"><t-zh>已启用</t-zh><t-en>Enabled</t-en></span></td><td class="r"><span class="cr-mbtn"><t-zh>命令</t-zh><t-en>CLI</t-en></span></td></tr><tr><td><b><t-zh>登录与认证</t-zh><t-en>Authentication</t-en></b><small><t-zh>登录方式、会话和账号安全</t-zh><t-en>Sign-in, sessions, and security</t-en></small></td><td class="mono cr-ver-c">2.0.0-beta.25</td><td><span class="cr-plg-st"><t-zh>已启用</t-zh><t-en>Enabled</t-en></span></td><td class="r"><span class="cr-mbtn"><t-zh>命令</t-zh><t-en>CLI</t-en></span></td></tr><tr><td><b><t-zh>角色和权限</t-zh><t-en>Authorization</t-en></b><small><t-zh>角色、权限和授权检查</t-zh><t-en>Roles, permissions, and checks</t-en></small></td><td class="mono cr-ver-c">1.0.0-beta.39</td><td><span class="cr-plg-st"><t-zh>已启用</t-zh><t-en>Enabled</t-en></span></td><td class="r"><span class="cr-mbtn"><t-zh>命令</t-zh><t-en>CLI</t-en></span></td></tr><tr><td><b><t-zh>默认访问规则</t-zh><t-en>Default access</t-en></b><small><t-zh>新角色默认能看什么</t-zh><t-en>Default scope for new roles</t-en></small></td><td class="mono cr-ver-c">1.0.0-beta.22</td><td><span class="cr-plg-st"><t-zh>已启用</t-zh><t-en>Enabled</t-en></span></td><td class="r"><span class="cr-mbtn"><t-zh>命令</t-zh><t-en>CLI</t-en></span></td></tr><tr><td><b><t-zh>数据库</t-zh><t-en>Database</t-en></b><small><t-zh>查看数据表和数据</t-zh><t-en>Inspect tables and data</t-en></small></td><td class="mono cr-ver-c">1.0.0-beta.21</td><td><span class="cr-plg-st"><t-zh>已启用</t-zh><t-en>Enabled</t-en></span></td><td class="r"><span class="cr-mbtn"><t-zh>命令</t-zh><t-en>CLI</t-en></span></td></tr><tr><td><b><t-zh>用户管理</t-zh><t-en>Users</t-en></b><small><t-zh>成员、资料和邀请</t-zh><t-en>Members, profiles, and invites</t-en></small></td><td class="mono cr-ver-c">2.0.0-beta.22</td><td><span class="cr-plg-st"><t-zh>已启用</t-zh><t-en>Enabled</t-en></span></td><td class="r"><span class="cr-mbtn"><t-zh>命令</t-zh><t-en>CLI</t-en></span></td></tr><tr><td><b><t-zh>文件存储</t-zh><t-en>File storage</t-en></b><small><t-zh>上传、多端存储、预览与连通自检</t-zh><t-en>Uploads, providers, preview &amp; health checks</t-en></small></td><td class="mono cr-ver-c">2.0.0-beta.14</td><td><span class="cr-plg-st"><t-zh>已启用</t-zh><t-en>Enabled</t-en></span></td><td class="r"><span class="cr-mbtn"><t-zh>命令</t-zh><t-en>CLI</t-en></span></td></tr><tr><td><b><t-zh>通知</t-zh><t-en>Notifications</t-en></b><small><t-zh>通知类型和个人接收设置</t-zh><t-en>Types and personal channels</t-en></small></td><td class="mono cr-ver-c">2.0.0-beta.10</td><td><span class="cr-plg-st"><t-zh>已启用</t-zh><t-en>Enabled</t-en></span></td><td class="r"><span class="cr-mbtn"><t-zh>命令</t-zh><t-en>CLI</t-en></span></td></tr></tbody></table></div></div></div></div></div></div></template><template id="crv-arch"><div class="sv-win"><div class="sv-top"><span class="sv-brand"><img src="https://static-docs.nocobase.com/logo-nocobase.png" alt="NocoBase"><span>Core</span></span><i class="sep"></i><span><t-zh>项目结构</t-zh><t-en>Project structure</t-en></span><i data-lucide="chevron-right"></i><b><t-zh>crm-app</t-zh><t-en>crm-app</t-en></b><span class="r"><span class="st-av"><t-zh>管</t-zh><t-en>A</t-en></span></span></div><div class="sv-body cr-body"><div class="cr-arch"><div class="st-card cr-pane"><div class="sv-ch"><i data-lucide="folder-git-2"></i><b>crm-app</b><span><t-zh>新建应用的统一目录</t-zh><t-en>Standard app layout</t-en></span></div><div class="cr-tree"><div class="cr-rprow d0"><i data-lucide="file-text"></i><code class="mono">AGENTS.md</code><span><t-zh>架构规范：业务代码放哪、哪些不能改</t-zh><t-en>Rules: where business code goes</t-en></span><em class="cr-who"><t-zh>Core 提供</t-zh><t-en>From Core</t-en></em></div><div class="cr-rprow d0"><i data-lucide="folder"></i><code class="mono">.agents/skills/</code><span><t-zh>开发技能，随底座发布并同步</t-zh><t-en>Dev skills shipped with Core</t-en></span><em class="cr-who"><t-zh>Core 提供</t-zh><t-en>From Core</t-en></em></div><div class="cr-rprow d1"><i data-lucide="sparkles"></i><code class="mono">nocobase-app-development</code><span><t-zh>页面、接口、数据、迁移、测试</t-zh><t-en>Pages, APIs, data, tests</t-en></span></div><div class="cr-rprow d1"><i data-lucide="sparkles"></i><code class="mono">plugin-authorization</code><span><t-zh>权限与数据范围</t-zh><t-en>Permissions &amp; scopes</t-en></span></div><div class="cr-rprow d1"><i data-lucide="sparkles"></i><code class="mono">plugin-workflow</code><span><t-zh>流程、审批与定时任务</t-zh><t-en>Workflows &amp; schedules</t-en></span></div><div class="cr-rprow d0"><i data-lucide="folder"></i><code class="mono">client/</code><span><t-zh>业务页面与交互</t-zh><t-en>Business pages &amp; UI</t-en></span><em class="cr-who biz"><t-zh>Agent 编写</t-zh><t-en>By agents</t-en></em></div><div class="cr-rprow d0"><i data-lucide="folder"></i><code class="mono">server/</code><span><t-zh>业务接口与服务</t-zh><t-en>Business APIs &amp; services</t-en></span><em class="cr-who biz"><t-zh>Agent 编写</t-zh><t-en>By agents</t-en></em></div><div class="cr-rprow d0"><i data-lucide="folder"></i><code class="mono">database/main/</code><span><t-zh>表结构迁移与初始数据</t-zh><t-en>Migrations &amp; seed data</t-en></span><em class="cr-who biz"><t-zh>Agent 编写</t-zh><t-en>By agents</t-en></em></div><div class="cr-rprow d0"><i data-lucide="folder"></i><code class="mono">tests/</code><span><t-zh>自动化测试</t-zh><t-en>Automated tests</t-en></span><em class="cr-who biz"><t-zh>Agent 编写</t-zh><t-en>By agents</t-en></em></div><div class="cr-rprow d0"><i data-lucide="package"></i><code class="mono">package.json</code><span><t-zh>以 @nocobase/* 引入底层能力</t-zh><t-en>Core packages as @nocobase/*</t-en></span><em class="cr-who"><t-zh>Core 提供</t-zh><t-en>From Core</t-en></em></div></div></div><div class="st-card cr-pane"><div class="sv-ch"><i data-lucide="sparkles"></i><b>nocobase-app-development</b><span>SKILL.md</span></div><div class="cr-skill-body"><p class="cr-sub"><t-zh>不同的人、模型和会话，开工前先读同一份规范和技能。</t-zh><t-en>Every developer, model, and session reads the same rules and skills first.</t-en></p><table class="st-tbl cr-sktbl"><thead><tr><th><t-zh>开发任务</t-zh><t-en>Task</t-en></th><th><t-zh>对应参考</t-zh><t-en>Reference</t-en></th></tr></thead><tbody><tr><td><t-zh>页面、路由与界面文字</t-zh><t-en>Pages, routes &amp; UI</t-en></td><td class="mono">ui-workflow.md</td></tr><tr><td><t-zh>新增服务端接口</t-zh><t-en>Add a server endpoint</t-en></td><td class="mono">server-routes.md</td></tr><tr><td><t-zh>读写数据与表结构迁移</t-zh><t-en>Data &amp; schema migrations</t-en></td><td class="mono">migrations.md</td></tr><tr><td><t-zh>测试与验收验证</t-zh><t-en>Testing &amp; verification</t-en></td><td class="mono">testing.md</td></tr></tbody></table><div class="cr-rules"><div><i data-lucide="check"></i><span><t-zh>权限、通知、登录、文件直接复用底座能力，不由 AI 从零重写</t-zh><t-en>Reuse Core for auth, permissions, files, and alerts—never rewrite from scratch</t-en></span></div><div><i data-lucide="check"></i><span><t-zh>每个新增接口统一经过底座的身份验证与权限检查</t-zh><t-en>Every new endpoint runs through Core auth and permission checks</t-en></span></div></div></div></div></div></div></div></template><template id="crv-ai"><div class="sv-win"><div class="sv-top"><span class="sv-brand"><img src="https://static-docs.nocobase.com/logo-nocobase.png" alt="NocoBase"><span>Core</span></span><i class="sep"></i><span><t-zh>内置 AI 能力</t-zh><t-en>Built-in AI</t-en></span><i data-lucide="chevron-right"></i><b><t-zh>业务 Agent 运行闭环</t-zh><t-en>How business agents work</t-en></b><span class="r"><span class="st-tag on"><t-zh>7×24 运行中</t-zh><t-en>24/7 Active</t-en></span><span class="st-av"><t-zh>管</t-zh><t-en>A</t-en></span></span></div><div class="sv-body cr-body"><div class="cr-ai-flow"><div class="cr-ai-col cr-ai-base"><div class="cr-ai-ch"><em>01</em><b><t-zh>Core 底座内置能力</t-zh><t-en>Built into Core</t-en></b></div><div class="cr-ai-stack"><div class="st-card cr-ai-cap"><div class="cr-ai-chd"><span class="cr-ai-ic"><i data-lucide="cpu"></i></span><b><t-zh>模型接入</t-zh><t-en>Model services</t-en></b><span class="cr-rtag"><t-zh>自由选择</t-zh><t-en>BYO / Local</t-en></span></div><p><t-zh>Claude、GPT、DeepSeek 或本地私有模型，统一密钥与用量统计</t-zh><t-en>Cloud or self-hosted local models under one key &amp; usage layer</t-en></p></div><div class="st-card cr-ai-cap"><div class="cr-ai-chd"><span class="cr-ai-ic"><i data-lucide="book-open"></i></span><b><t-zh>AI 知识库</t-zh><t-en>AI knowledge base</t-en></b><span class="cr-rtag"><t-zh>有版本</t-zh><t-en>Versioned</t-en></span></div><p><t-zh>企业制度、SOP 与业务资料，按权限检索、回答注明来源</t-zh><t-en>Policies, SOPs &amp; docs with scoped search and cited answers</t-en></p></div><div class="st-card cr-ai-cap"><div class="cr-ai-chd"><span class="cr-ai-ic"><i data-lucide="shield-check"></i></span><b><t-zh>权限与审计</t-zh><t-en>Permissions &amp; audit</t-en></b><span class="cr-rtag"><t-zh>与人同权</t-zh><t-en>Scoped</t-en></span></div><p><t-zh>继承负责人角色与数据范围，每次调用与执行全程留痕</t-zh><t-en>Inherits the owner’s exact role &amp; data scope with full logs</t-en></p></div></div></div><div class="cr-ai-conn" aria-hidden="true"><span><t-zh>驱动</t-zh><t-en>Powers</t-en></span><svg viewBox="0 0 32 16" fill="none" aria-hidden="true"><path d="M2 8h25M21.5 3L27.5 8l-6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cr-ai-col cr-ai-agent"><div class="cr-ai-ch"><em>02</em><b><t-zh>业务 Agent 主动执行</t-zh><t-en>Business agent executes</t-en></b></div><div class="st-card cr-ai-run"><div class="cr-ai-rhd"><span class="cr-ai-bot"><i data-lucide="bot"></i></span><div><b><t-zh>采购考核 Agent</t-zh><t-en>Supplier Review Agent</t-en></b><span><t-zh>入驻采购系统 · 季末自动触发</t-zh><t-en>Embedded in Procurement · Quarterly</t-en></span></div><span class="st-tag on"><t-zh>在岗</t-zh><t-en>On duty</t-en></span></div><ol class="cr-ai-steps"><li><span class="cr-ai-sdot"><i data-lucide="database"></i></span><div><b><t-zh>读取业务数据</t-zh><t-en>Reads business data</t-en></b><p><t-zh>汇总 126 家供应商质检合格率与延期记录</t-zh><t-en>Aggregates QA &amp; delay records for 126 suppliers</t-en></p></div></li><li><span class="cr-ai-sdot"><i data-lucide="book-open"></i></span><div><b><t-zh>检索知识库制度</t-zh><t-en>Checks KB policy</t-en></b><p><t-zh>对照《供应商考核办法》v4，识别 2 家连续 D 级</t-zh><t-en>Matches Policy v4 and flags 2 repeat Grade-D suppliers</t-en></p></div></li><li><span class="cr-ai-sdot"><i data-lucide="file-check-2"></i></span><div><b><t-zh>起草业务动作</t-zh><t-en>Drafts action &amp; evidence</t-en></b><p><t-zh>生成 2 份暂停新订单审批单并附上 6 份质检依据</t-zh><t-en>Prepares 2 order-hold approvals with 6 QA logs attached</t-en></p></div></li></ol></div></div><div class="cr-ai-conn cr-ai-conn-h" aria-hidden="true"><span><t-zh>交给人</t-zh><t-en>Hands off</t-en></span><svg viewBox="0 0 32 16" fill="none" aria-hidden="true"><path d="M2 8h25M21.5 3L27.5 8l-6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cr-ai-col cr-ai-human"><div class="cr-ai-ch"><em>03</em><b><t-zh>关键操作由人拍板</t-zh><t-en>Human confirms</t-en></b></div><div class="st-card cr-ai-dec"><div class="cr-ai-dtop"><span class="cr-ai-dpill"><i data-lucide="user-check"></i><t-zh>待采购经理确认</t-zh><t-en>Manager sign-off</t-en></span></div><div class="cr-ai-dbody"><h4><t-zh>暂停 2 家 D 级供应商新订单</t-zh><t-en>Hold new orders for 2 Grade-D suppliers</t-en></h4><div class="cr-ai-ev"><div><span><t-zh>涉及对象</t-zh><t-en>Targets</t-en></span><b><t-zh>宏达塑胶、联创包装</t-zh><t-en>Hongda, Lianchuang</t-en></b></div><div><span><t-zh>附带依据</t-zh><t-en>Evidence</t-en></span><b><t-zh>6 份质检记录 · 《考核办法》v4</t-zh><t-en>6 QA logs · Policy v4</t-en></b></div><div><span><t-zh>执行权限</t-zh><t-en>Scope</t-en></span><b><t-zh>与采购经理账号一致</t-zh><t-en>Same as manager role</t-en></b></div></div><div class="cr-ai-dacts"><span class="st-btn p"><i data-lucide="check"></i><t-zh>批准并流转审批</t-zh><t-en>Approve &amp; route</t-en></span><span class="st-btn"><t-zh>退回</t-zh><t-en>Return</t-en></span></div></div><div class="cr-ai-dft"><i data-lucide="lock-keyhole"></i><t-zh>未获确认绝不写入 · 全程留痕可追溯</t-zh><t-en>No write without approval · Full audit trail</t-en></div></div></div></div></div></div></template><template id="crv-ops"><div class="sv-win"><div class="sv-top"><span class="sv-brand"><img src="https://static-docs.nocobase.com/logo-nocobase.png" alt="NocoBase"><span>Core</span></span><i class="sep"></i><span><t-zh>架构与部署</t-zh><t-en>Architecture & runtime</t-en></span><i data-lucide="chevron-right"></i><b><t-zh>开源、持续维护与独立运行</t-zh><t-en>Open source & standalone</t-en></b><span class="r"><span class="st-av"><t-zh>管</t-zh><t-en>A</t-en></span></span></div><div class="sv-body cr-body"><div class="cr-arch-ops"><div class="cr-ops-left"><div class="st-card cr-ops-src"><div class="cr-ops-hd"><i data-lucide="code-xml"></i><b>NocoBase Core</b><span class="cr-rtag on"><t-zh>开源可审查</t-zh><t-en>Open Source</t-en></span></div><p class="cr-ops-sub"><t-zh>GitHub 持续维护，安全修复与新能力随版本升级</t-zh><t-en>Maintained on GitHub with ongoing fixes &amp; upgrades</t-en></p><div class="cr-ops-ver"><code class="mono">v3.1</code><span class="cr-tarr">→</span><code class="mono on">v3.2</code><span class="cr-ops-cmd mono">nocobase upgrade</span></div></div><div class="st-card cr-ops-studio"><div class="cr-ops-hd"><i data-lucide="git-branch"></i><b>NocoBase Studio</b><span class="cr-rtag"><t-zh>仅开发期</t-zh><t-en>Dev only</t-en></span></div><p class="cr-ops-sub"><t-zh>只在开发与发版时使用，不参与生产运行</t-zh><t-en>Used only to build and ship—never in production traffic</t-en></p></div></div><div class="cr-ops-links" aria-hidden="true"><div class="cr-ops-arr on"><span><t-zh>平滑升级底座</t-zh><t-en>Upgrades Core</t-en></span><i>→</i></div><div class="cr-ops-arr off"><span><t-zh>运行无依赖</t-zh><t-en>Decoupled</t-en></span><i>✕</i></div></div><div class="st-card cr-ops-app"><div class="cr-ops-hd"><i data-lucide="server"></i><b><t-zh>你的业务系统</t-zh><t-en>Your business app</t-en></b><span class="st-tag on"><t-zh>独立运行</t-zh><t-en>Standalone</t-en></span></div><div class="cr-ops-layers"><div class="cr-ops-layer cr-ly-biz"><i data-lucide="folder-git-2"></i><div><b><t-zh>业务源码归你所有</t-zh><t-en>Your business source</t-en></b><span><t-zh>存在企业 Git 仓库 · 标准代码无锁定</t-zh><t-en>In your Git repo · standard code, no lock-in</t-en></span></div></div><div class="cr-ops-layer cr-ly-core"><i data-lucide="layers"></i><div><b><t-zh>NocoBase Core 底座</t-zh><t-en>NocoBase Core layer</t-en></b><span><t-zh>随版本升级，不动业务代码</t-zh><t-en>Upgrades cleanly without touching app code</t-en></span></div></div><div class="cr-ops-layer cr-ly-db"><i data-lucide="database"></i><div><b><t-zh>企业自有服务器与数据库</t-zh><t-en>Your servers &amp; database</t-en></b><span><t-zh>纯内网 · PostgreSQL / MySQL / Oracle / 国产库</t-zh><t-en>Air-gapped · PostgreSQL, MySQL, Oracle &amp; more</t-en></span></div></div></div><div class="cr-ops-live"><i class="cr-ldot"></i><span><t-zh>日常业务请求直接访问应用，完全不经过工作台</t-zh><t-en>Live traffic hits your app directly—never through Studio</t-en></span></div></div></div></div></div></template><!-- /CORETPL -->
-      <div class="stv-runway" data-showcase="crv">
-        <div class="stv-pin">
-          <div class="stv">
-            <div class="stv-tabs" role="tablist" aria-label="NocoBase Core" aria-orientation="vertical">
-              <button type="button" class="stv-tab" role="tab" id="crvTab-blocks" aria-controls="crvPanel" aria-selected="true" tabindex="0" data-k="blocks"><i data-lucide="blocks"></i><b><t-zh>30 多项现成、可靠的基础能力</t-zh><t-en>30+ ready-made, reliable building blocks</t-en></b><p><t-zh>内置用户与权限、数据与文件、工作流与审批、消息通知等基础能力，不由 AI 从零生成，测试和安全审查集中在新增业务部分。</t-zh><t-en>Users, permissions, data, files, workflows, approvals, and notifications come built in—never generated from scratch—so reviews focus on your business logic.</t-en></p></button>
-              <button type="button" class="stv-tab" role="tab" id="crvTab-arch" aria-controls="crvPanel" aria-selected="false" tabindex="-1" data-k="arch"><i data-lucide="layout-template"></i><b><t-zh>架构统一，长期稳定迭代</t-zh><t-en>Consistent architecture built to evolve</t-en></b><p><t-zh>提供项目脚手架、架构规范和随底座发布的开发技能，不同的人、模型和会话写出来的都是同一种结构。</t-zh><t-en>Project scaffolding, architecture rules, and development skills ship with Core, keeping the structure consistent across people, models, and sessions.</t-en></p></button>
-              <button type="button" class="stv-tab" role="tab" id="crvTab-ai" aria-controls="crvPanel" aria-selected="false" tabindex="-1" data-k="ai"><i data-lucide="bot"></i><b><t-zh>业务系统自带 AI 能力</t-zh><t-en>Built-in AI inside every business system</t-en></b><p><t-zh>内置模型接入、业务 Agent 调度和 AI 知识库，业务 Agent 入驻每个系统，继承负责人权限 24 小时处理日常业务，关键操作请求人确认。</t-zh><t-en>Model connections, business agent scheduling, and an AI knowledge base are built in. Business agents run 24/7 under their owner’s permissions and confirm key actions.</t-en></p></button>
-              <button type="button" class="stv-tab" role="tab" id="crvTab-ops" aria-controls="crvPanel" aria-selected="false" tabindex="-1" data-k="ops"><i data-lucide="lock-keyhole"></i><b><t-zh>开源、持续维护，业务系统独立运行</t-zh><t-en>Open source, maintained, apps run independently</t-en></b><p><t-zh>底座开源可审查，基础能力随版本持续升级；业务源码保存在企业自己的仓库里，发布后独立运行，日常请求不经过工作台。</t-zh><t-en>Core is open source and continuously maintained. Your business source stays in your own repository, and released apps run independently of Studio.</t-en></p></button>
-            </div>
-            <div class="stv-stage">
-              <div class="sheet" id="crvPanel" role="tabpanel" aria-labelledby="crvTab-blocks">
-                <div class="fit" data-w="880" data-up><div class="fit-in" id="crvFig"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="links">
-        <a class="link" href="core.html"><t-zh>深入了解 NocoBase Core</t-zh><t-en>Explore NocoBase Core</t-en><i data-lucide="arrow-right"></i></a>
-        <a class="link" href="https://docs.nocobase.com/core/" target="_blank" rel="noopener"><t-zh>Core 文档</t-zh><t-en>Core Docs</t-en><i data-lucide="arrow-up-right"></i></a>
-      </div>
+    <div>
+      <h3><t-zh>业务变复杂后，临时架构承接不住</t-zh><t-en>Ad-hoc architectures break down as the business grows</t-en></h3>
+      <p><t-zh>系统从单应用发展为多部门、多应用或多客户交付时，临时拼出来的架构往往难以演进，只能推倒重来。</t-zh><t-en>When a single app expands across departments, apps, or customers, an ad-hoc architecture rarely scales. Teams end up rebuilding from scratch.</t-en></p>
     </div>
   </div>
 </section>
 
-<!-- ================= NocoBase Studio ================= -->
-<section class="sec band-studio" id="studio">
-  <div class="container">
-    <div class="sec-head">
-      <p class="label prod"><b><i data-lucide="users-round"></i><t-zh>工作台 · NocoBase Studio</t-zh><t-en>NocoBase Studio</t-en></b></p>
-      <h2 class="h2"><t-zh>Agent 自主推进，</t-zh><t-en>Agents keep the work moving.<br></t-en><span class="m"><t-zh>团队掌控全局。</t-zh><t-en>Your team stays in control.</t-en></span></h2>
-      <p class="lead"><t-zh>工作台（Studio）面向团队协作与全流程治理。它把多台设备上的 Claude Code、Codex、OpenCode 组建成一支 24 小时工作的 Agent 团队，按流程自主推进开发、评审和全自动质量测试；人在电脑或手机上提需求、看进展、做决策。</t-zh><t-en>Studio is the workspace for this new way of working. It brings Claude Code, Codex, and OpenCode across your devices into a 24/7 agent team that handles development, testing, and review, while people define needs, track progress, and make decisions on desktop or mobile.</t-en></p>
+<section class="sec container" id="how">
+  <div class="label"><b>How it works</b></div>
+  <div class="nb-section-head"><h2 class="h2"><t-zh>30 多项企业级通用能力，开箱即用。</t-zh><t-en>30+ enterprise capabilities, ready out of the box.</t-en></h2>
+  <a class="link" href="features.html"><t-zh>查看全部特性</t-zh><t-en>All features</t-en><i data-lucide="arrow-right"></i></a></div>
+  <p class="nb-how-intro"><t-zh>Coding Agent 直接调用经过验证的内置模块，专注编写业务代码。</t-zh><t-en>Coding agents build directly on proven modules and focus on your business logic.</t-en></p>
+  <div class="nb-grid">{{HIGHLIGHTS}}</div>
+  <div class="nb-how-pair nb-how-trio">
+    <div>
+      <h3><a href="features/agent-ready.html"><t-zh>Agent 友好</t-zh><t-en>Built for agents</t-en><i data-lucide="arrow-right"></i></a></h3>
+      <p><t-zh>统一的项目结构、开发规范和技能，换人、换模型，架构依然一致。</t-zh><t-en>A consistent project layout, clear conventions, and built-in skills keep the architecture aligned across people and models.</t-en></p>
+      {{PROJECT_VIEW}}
     </div>
-    <div class="sec-body">
-      <!-- STUDIOTPL --><template id="stv-team"><div class="sv-win" data-live="team" data-step="0"><div class="sv-top"><span class="sv-brand"><img src="https://static-docs.nocobase.com/logo-nocobase.png" alt="NocoBase"><span>Studio</span></span><i class="sep"></i><b><t-zh>运行环境</t-zh><t-en>Runtimes</t-en></b><span class="r"><span class="st-av"><t-zh>王</t-zh><t-en>L</t-en></span></span></div><div class="sv-body"><div class="st-ph"><div><h4><t-zh>运行环境</t-zh><t-en>Runtimes</t-en></h4><p><t-zh><span class="mono" data-tm-vals="23:40|00:25|02:10|04:35|06:50|09:05|14:20|19:45">23:40</span> · 9 台运行环境上的 Agent 持续推进 4 个项目的 <b data-tm-vals="24|26|22|19|21|25|28|23">24</b> 个任务</t-zh><t-en><span class="mono" data-tm-vals="23:40|00:25|02:10|04:35|06:50|09:05|14:20|19:45">23:40</span> · Agents on 9 runtimes are moving <b data-tm-vals="24|26|22|19|21|25|28|23">24</b> issues across 4 projects</t-en></p></div><span class="r"><span class="sv-night"><svg class="sv-clock" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.55"/><line class="sv-ck-h" x1="10" y1="10" x2="10" y2="5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line class="sv-ck-m" x1="10" y1="10" x2="10" y2="3.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="10" cy="10" r="1.2" fill="currentColor"/></svg><time class="mono" data-tm-vals="23:40|00:25|02:10|04:35|06:50|09:05|14:20|19:45">23:40</time> · <t-zh>24 小时运转</t-zh><t-en>Running 24/7</t-en></span></span></div><div class="sv-team"><div class="st-card"><table class="st-tbl"><thead><tr><th><t-zh>名称</t-zh><t-en>Name</t-en></th><th><t-zh>状态</t-zh><t-en>Status</t-en></th><th><t-zh>编码工具 · 当前 / 上限</t-zh><t-en>Tools · running / limit</t-en></th></tr></thead><tbody><tr><td><b><i data-lucide="server"></i><t-zh>Server 01</t-zh><t-en>Server 01</t-en></b><small><t-zh>团队</t-zh><t-en>Team</t-en> · linux</small></td><td><span class="st-tag on"><t-zh>在线</t-zh><t-en>Online</t-en> <em class="sv-num" data-tm-vals="4/4|4/4|3/4|4/4|3/4|4/4|4/4|3/4">4/4</em></span></td><td><div class="st-tags"><span class="st-tag nd"><span class="st-spin"></span>Codex <b data-tm-vals="2/2|2/2|1/2|2/2|1/2|2/2|2/2|1/2">2/2</b></span><span class="st-tag nd"><span class="st-spin"></span>Claude Code <b data-tm-vals="2/2|2/2|2/2|2/2|2/2|2/2|2/2|2/2">2/2</b></span></div></td></tr><tr><td><b><i data-lucide="server"></i><t-zh>Server 02</t-zh><t-en>Server 02</t-en></b><small><t-zh>团队</t-zh><t-en>Team</t-en> · linux</small></td><td><span class="st-tag on"><t-zh>在线</t-zh><t-en>Online</t-en> <em class="sv-num" data-tm-vals="4/4|3/4|4/4|3/4|4/4|4/4|3/4|4/4">4/4</em></span></td><td><div class="st-tags"><span class="st-tag nd"><span class="st-spin"></span>Claude Code <b data-tm-vals="2/2|2/2|2/2|1/2|2/2|2/2|2/2|2/2">2/2</b></span><span class="st-tag nd"><span class="st-spin"></span>OpenCode <b data-tm-vals="2/2|1/2|2/2|2/2|2/2|2/2|1/2|2/2">2/2</b></span></div></td></tr><tr><td><b><i data-lucide="server"></i><t-zh>Server 03</t-zh><t-en>Server 03</t-en></b><small><t-zh>团队</t-zh><t-en>Team</t-en> · linux</small></td><td><span class="st-tag on"><t-zh>在线</t-zh><t-en>Online</t-en> <em class="sv-num" data-tm-vals="3/4|4/4|2/4|3/4|4/4|3/4|4/4|3/4">3/4</em></span></td><td><div class="st-tags"><span class="st-tag nd"><span class="st-spin"></span>Codex <b data-tm-vals="2/2|2/2|1/2|2/2|2/2|1/2|2/2|2/2">2/2</b></span><span class="st-tag nd"><span class="st-spin"></span>Claude Code <b data-tm-vals="1/2|2/2|1/2|1/2|2/2|2/2|2/2|1/2">1/2</b></span></div></td></tr><tr><td><b><i data-lucide="laptop"></i><t-zh>王磊的 Mac</t-zh><t-en>Leo’s Mac</t-en></b><small><t-zh>个人</t-zh><t-en>Personal</t-en> · macOS</small></td><td><span class="st-tag on"><t-zh>在线</t-zh><t-en>Online</t-en> <em class="sv-num" data-tm-vals="2/2|1/2|2/2|1/2|2/2|2/2|2/2|1/2">2/2</em></span></td><td><div class="st-tags"><span class="st-tag nd"><span class="st-spin"></span>Claude Code <b data-tm-vals="1/1|1/1|1/1|0/1|1/1|1/1|1/1|1/1">1/1</b></span><span class="st-tag nd"><span class="st-spin"></span>Codex <b data-tm-vals="1/1|0/1|1/1|1/1|1/1|1/1|1/1|0/1">1/1</b></span></div></td></tr><tr><td><b><i data-lucide="laptop"></i><t-zh>林悦的工作站</t-zh><t-en>Maya’s workstation</t-en></b><small><t-zh>个人</t-zh><t-en>Personal</t-en> · linux</small></td><td><span class="st-tag"><t-zh>离线 · 3 小时前</t-zh><t-en>Offline · 3h ago</t-en></span></td><td><div class="st-tags"><span class="st-tag nd">Claude Code <b>0/1</b></span></div></td></tr></tbody></table><div class="st-more"><i data-lucide="chevron-right"></i><t-zh>另有 4 台运行环境 · <b data-tm-vals="11|14|11|8|8|12|15|12">11</b> 个任务在跑</t-zh><t-en>4 more runtimes · <b data-tm-vals="11|14|11|8|8|12|15|12">11</b> issues running</t-en></div></div><div class="st-card sv-dps"><div class="sv-ch"><span class="st-a pm"><t-zh>调</t-zh><t-en>C</t-en></span><b><t-zh>调度 Agent</t-zh><t-en>Coordinator</t-en></b><span><t-zh>统一分派</t-zh><t-en>Assigns the work</t-en></span></div><div class="sv-dp is-live"><time data-tm-vals="23:38|00:24|02:09|04:33|06:48|09:04|14:18|19:44">23:38</time><div><b><span class="id">CRM-144</span><t-zh>第 4 步：写测试</t-zh><t-en>Step 4: write tests</t-en></b><p><span class="st-a cc">CC</span><t-zh>Server 02 上的 Claude Code</t-zh><t-en>Claude Code on Server 02</t-en></p></div></div><div class="sv-dp"><time data-tm-vals="23:36|00:21|02:05|04:29|06:42|08:59|14:12|19:38">23:36</time><div><b><span class="id">SUP-91</span><t-zh>修复评审意见</t-zh><t-en>Fix review comments</t-en></b><p><span class="st-a cx">CX</span><t-zh>Server 01 上的 Codex</t-zh><t-en>Codex on Server 01</t-en></p></div></div><div class="sv-dp"><time data-tm-vals="23:31|00:16|01:58|04:20|06:35|08:51|14:05|19:30">23:31</time><div><b><span class="id">HR-45</span><t-zh>代码评审（换一家模型）</t-zh><t-en>Code review by another model</t-en></b><p><span class="st-a cc">CC</span><t-zh>Server 04 上的 Claude Code</t-zh><t-en>Claude Code on Server 04</t-en></p></div></div><div class="sv-dp"><time data-tm-vals="23:20|00:08|01:49|04:12|06:24|08:44|13:56|19:21">23:20</time><div><b><span class="id">ITAM-12</span><t-zh>资产盘点导入</t-zh><t-en>Asset audit import</t-en></b><p><span class="st-a cx">CX</span><t-zh>Server 03 上的 Codex</t-zh><t-en>Codex on Server 03</t-en></p></div></div><div class="sv-dp"><time data-tm-vals="23:12|23:56|01:40|04:01|06:15|08:36|13:45|19:10">23:12</time><div><b><span class="id">CRM-147</span><t-zh>方案设计</t-zh><t-en>Solution design</t-en></b><p><span class="st-a oc">OC</span><t-zh>Server 02 上的 OpenCode</t-zh><t-en>OpenCode on Server 02</t-en></p></div></div></div></div></div></div></template><template id="stv-decide"><div class="sv-dec-wrap"><div class="sv-win"><div class="sv-top"><span class="sv-brand"><img src="https://static-docs.nocobase.com/logo-nocobase.png" alt="NocoBase"><span>Studio</span></span><i class="sep"></i><span><t-zh>我的任务</t-zh><t-en>My issues</t-en></span><i data-lucide="chevron-right"></i><b><t-zh>CRM-135</t-zh><t-en>CRM-135</t-en></b><span class="r"><span class="st-av"><t-zh>王</t-zh><t-en>L</t-en></span></span></div><div class="sv-body"><div class="sv-dh"><div><h4><t-zh>客户分级与负责人变更审批</t-zh><t-en>Customer tiers &amp; owner-change approval</t-en></h4><div class="st-meta"><span><span class="k"><t-zh>负责人</t-zh><t-en>Owner</t-en></span><span class="st-av"><t-zh>王</t-zh><t-en>L</t-en></span><t-zh>王磊</t-zh><t-en>Leo Walker</t-en></span><span><t-zh>测试 35/35 通过 · 跨模型评审通过</t-zh><t-en>Tests 35/35 · cross-model review passed</t-en></span></div></div><span class="st-pill sv-wait"><span class="si review"></span><t-zh>等你验收</t-zh><t-en>Waiting on you</t-en></span></div><div class="sv-env"><i data-lucide="globe"></i><div class="sv-env-t"><b><t-zh>可操作的测试环境已就绪</t-zh><t-en>Live test environment ready</t-en></b><span class="mono">preview-crm-135.internal.app</span></div><span class="st-btn"><t-zh>打开测试环境</t-zh><t-en>Open preview</t-en><i data-lucide="arrow-up-right"></i></span></div><div class="st-box"><div class="h"><i data-lucide="file-text"></i><t-zh>交付摘要与影响</t-zh><t-en>Summary &amp; impact</t-en><span class="r"><t-zh>重算结果已附名单</t-zh><t-en>Recalculated list attached</t-en></span></div><p class="sv-p"><t-zh>按近 12 个月合同额将客户分为 A、B、C 三级（满 100 万为 A 级，每月 1 日重算）；更换 A 级客户负责人需销售经理审批。重算后 A 级客户由 212 家增至 236 家。</t-zh><t-en>Customers tier into A/B/C by 12-month contract value (A from $1M, recalculated on the 1st); changing a Tier A owner requires sales manager approval. Tier A grows from 212 to 236.</t-en></p></div><div class="st-box"><div class="h"><i data-lucide="list-checks"></i><t-zh>验收清单</t-zh><t-en>Acceptance checklist</t-en><span class="r"><t-zh>6 / 6 通过</t-zh><t-en>6 / 6 passed</t-en></span></div><div class="sv-ck"><span class="si done"></span><span><t-zh>合同额 100 万分到 A 级，99.9 万分到 B 级</t-zh><t-en>$1M lands in Tier A; $999k in Tier B</t-en></span><span class="st-chip"><t-zh>已附截图</t-zh><t-en>Screenshot</t-en></span></div><div class="sv-ck"><span class="si done"></span><span><t-zh>每月 1 日自动重算客户等级并记录变更</t-zh><t-en>Recalculates tiers on the 1st with audit log</t-en></span></div><div class="sv-ck"><span class="si done"></span><span><t-zh>更换 A 级客户负责人时触发销售经理审批</t-zh><t-en>Changing a Tier A owner triggers approval</t-en></span><span class="st-chip"><t-zh>已附截图</t-zh><t-en>Screenshot</t-en></span></div><div class="sv-ck"><span class="si done"></span><span><t-zh>无权限销售看不到审批按钮</t-zh><t-en>Reps without access never see the button</t-en></span><span class="st-chip"><t-zh>已验证</t-zh><t-en>Verified</t-en></span></div></div><div class="sv-act-bar"><span class="st-btn p"><i data-lucide="check"></i><t-zh>验收通过</t-zh><t-en>Approve</t-en></span><span class="st-btn"><i data-lucide="undo-2"></i><t-zh>退回修改</t-zh><t-en>Send back</t-en></span><span class="r"><t-zh>批准后发布到生产 · 可回滚</t-zh><t-en>Ships on approval · rollback ready</t-en></span></div></div></div><div class="sv-phone" aria-hidden="true"><div class="sv-ph-bar"><span>09:05</span><i class="sv-ph-notch"></i><span>5G</span></div><div class="sv-ph-hd"><img src="https://static-docs.nocobase.com/logo-nocobase.png" alt=""><span><t-zh>待你处理</t-zh><t-en>Needs you</t-en></span><em>1</em></div><div class="sv-ph-body"><div class="sv-ph-card"><div class="sv-ph-meta"><span class="id">CRM-135</span><span class="sv-ph-st"><t-zh>等你验收</t-zh><t-en>To verify</t-en></span></div><b><t-zh>客户分级与负责人变更审批</t-zh><t-en>Customer tiers &amp; approval</t-en></b><ul class="sv-ph-list"><li><i data-lucide="circle-check"></i><t-zh>自动测试 35/35 通过</t-zh><t-en>35/35 tests passed</t-en></li><li><i data-lucide="circle-check"></i><t-zh>跨模型评审已通过</t-zh><t-en>Cross-model review passed</t-en></li><li><i data-lucide="circle-check"></i><t-zh>6 项验收清单通过</t-zh><t-en>6/6 checklist passed</t-en></li></ul><p class="sv-ph-adv"><t-zh>Agent 建议通过：重算后 A 级客户 212 → 236 家。</t-zh><t-en>Agent recommends approving: Tier A 212 → 236.</t-en></p><div class="sv-ph-link"><i data-lucide="globe"></i><t-zh>打开测试环境</t-zh><t-en>Open preview</t-en><i data-lucide="arrow-up-right"></i></div></div><div class="sv-ph-acts"><span class="st-btn p"><i data-lucide="check"></i><t-zh>验收通过</t-zh><t-en>Approve</t-en></span><span class="st-btn"><t-zh>退回修改</t-zh><t-en>Send back</t-en></span></div></div></div></div></template><template id="stv-workflow"><div class="sv-win" data-live="studio-workflow" data-wf="standard"><div class="sv-top"><span class="sv-brand"><img src="https://static-docs.nocobase.com/logo-nocobase.png" alt="NocoBase"><span>Studio</span></span><i class="sep"></i><span><t-zh>项目</t-zh><t-en>Projects</t-en></span><i data-lucide="chevron-right"></i><span><t-zh>NocoCRM</t-zh><t-en>NocoCRM</t-en></span><i data-lucide="chevron-right"></i><b><t-zh>工作流程</t-zh><t-en>Workflow</t-en></b><span class="r"><span class="st-av"><t-zh>王</t-zh><t-en>L</t-en></span></span></div><div class="sv-body"><div class="sv-ptabs"><span><t-zh>概览</t-zh><t-en>Overview</t-en></span><span><t-zh>任务 12</t-zh><t-en>Issues 12</t-en></span><span class="on"><t-zh>工作流程</t-zh><t-en>Workflow</t-en></span><span><t-zh>质量</t-zh><t-en>Quality</t-en></span><span><t-zh>知识库</t-zh><t-en>Knowledge</t-en></span><span><t-zh>记忆</t-zh><t-en>Memory</t-en></span><span><t-zh>发布</t-zh><t-en>Releases</t-en></span><span><t-zh>设置</t-zh><t-en>Settings</t-en></span></div><div class="sv-wf-head"><div><h4><t-zh>工作流程</t-zh><t-en>Workflow</t-en></h4><p><t-zh>本项目任务从启动到合并的完整流转：AI 执行流程前后的人工步骤，以及每次运行都加载的技能。</t-zh><t-en>How an issue in this project moves from start to merge: people’s steps around the agent’s workflow, and the skills every run gets.</t-en></p></div></div><div class="sv-wf-bar"><div class="sv-wf-seg" role="tablist" aria-label="Workflow"><button type="button" role="tab" class="sv-wf-tab" data-wf-tab="simple" aria-selected="false" tabindex="-1"><t-zh>精简流程</t-zh><t-en>Simple</t-en><em><t-zh>默认</t-zh><t-en>Default</t-en></em></button><button type="button" role="tab" class="sv-wf-tab" data-wf-tab="standard" aria-selected="true" tabindex="0"><t-zh>标准流程</t-zh><t-en>Standard</t-en></button><button type="button" role="tab" class="sv-wf-tab" data-wf-tab="quality" aria-selected="false" tabindex="-1"><i data-lucide="lock"></i><t-zh>质量测试</t-zh><t-en>Quality test</t-en></button></div><span class="st-btn p sv-wf-new"><i data-lucide="plus"></i><t-zh>新建流程</t-zh><t-en>New workflow</t-en></span></div><div class="st-card sv-wf-canvas"><div class="sv-wf-pane on" role="tabpanel" data-wf-panel="standard"><div class="sv-wf-flow"><div class="sv-wf-gate"><span class="sv-wf-role bl"><i></i><t-zh>需求方 / 负责人</t-zh><t-en>Requester / Lead</t-en></span><div class="sv-wf-act"><i data-lucide="play"></i><b><t-zh>需求确认</t-zh><t-en>Confirm scope</t-en></b></div></div><span class="sv-wf-arr" aria-hidden="true">→</span><div class="sv-wf-box"><div class="sv-wf-bhd"><span class="sv-wf-bic"><i data-lucide="bot"></i></span><b><t-zh>标准流程</t-zh><t-en>Standard</t-en></b><code class="mono">standard-flow · v12</code><span class="sv-wf-bacts"><span class="sv-wf-mb"><i data-lucide="file-text"></i><t-zh>查看规则</t-zh><t-en>View rules</t-en></span><span class="sv-wf-mb"><t-zh>编辑步骤</t-zh><t-en>Edit steps</t-en></span></span></div><div class="sv-wf-steps"><div class="sv-wf-pill"><i>1</i><span><t-zh>方案评估</t-zh><t-en>Approach</t-en></span></div><span class="sv-wf-sa" aria-hidden="true">→</span><div class="sv-wf-pill"><i>2</i><span><t-zh>编码实现</t-zh><t-en>Implement</t-en></span></div><span class="sv-wf-sa" aria-hidden="true">→</span><div class="sv-wf-par"><div class="sv-wf-parh"><span class="sv-wf-pn"><i>3</i><t-zh>质量门禁</t-zh><t-en>Quality gates</t-en></span><em><t-zh>2 项必过</t-zh><t-en>2 required</t-en></em></div><div class="sv-wf-dims"><span class="sv-wf-dim"><i></i><t-zh>跨模型只读评审</t-zh><t-en>Cross-model review</t-en></span><span class="sv-wf-dim"><i></i><t-zh>CI 自动检查</t-zh><t-en>CI checks</t-en></span></div></div><span class="sv-wf-sa" aria-hidden="true">→</span><div class="sv-wf-pill"><i>4</i><span><t-zh>提交交付</t-zh><t-en>Hand off</t-en></span></div></div><p class="sv-wf-bn"><t-zh>适合核心功能、跨模块改造与数据迁移；每次运行自动加载下方常驻技能。</t-zh><t-en>For core features, refactors, and migrations; loads resident skills on every run.</t-en></p></div><span class="sv-wf-arr" aria-hidden="true">→</span><div class="sv-wf-gate"><span class="sv-wf-role gr"><i></i><t-zh>需求方 / 负责人</t-zh><t-en>Requester / Lead</t-en></span><div class="sv-wf-act"><i data-lucide="file-check-2"></i><b><t-zh>交付验收</t-zh><t-en>Accept &amp; merge</t-en></b></div></div></div><div class="sv-wf-cap"><span><t-zh>需求方退回修改时自动回到 AI 执行阶段；关键节点始终由人把关</t-zh><t-en>Rejected deliveries return automatically to AI execution; people stay at the gates</t-en></span></div></div><div class="sv-wf-pane" role="tabpanel" data-wf-panel="quality" hidden><div class="sv-wf-flow"><div class="sv-wf-gate"><span class="sv-wf-role bl"><i></i><t-zh>发起人 / 定时</t-zh><t-en>Initiator / Schedule</t-en></span><div class="sv-wf-act"><i data-lucide="play"></i><b><t-zh>发起测试</t-zh><t-en>Start a test</t-en></b></div></div><span class="sv-wf-arr" aria-hidden="true">→</span><div class="sv-wf-box"><div class="sv-wf-bhd"><span class="sv-wf-bic"><i data-lucide="bot"></i></span><b><t-zh>质量测试</t-zh><t-en>Quality test</t-en></b><span class="sv-wf-lock"><i data-lucide="lock"></i><t-zh>插件托管</t-zh><t-en>Plugin managed</t-en></span><code class="mono">quality-flow · v1</code><span class="sv-wf-bacts"><span class="sv-wf-mb"><i data-lucide="file-text"></i><t-zh>查看规则</t-zh><t-en>View rules</t-en></span><span class="sv-wf-mb"><t-zh>配置维度</t-zh><t-en>Configure dimensions</t-en><i data-lucide="arrow-up-right"></i></span></span></div><div class="sv-wf-steps"><div class="sv-wf-pill"><i>1</i><span><t-zh>确定范围</t-zh><t-en>Set the scope</t-en></span></div><span class="sv-wf-sa" aria-hidden="true">→</span><div class="sv-wf-par"><div class="sv-wf-parh"><span class="sv-wf-pn"><i>2</i><t-zh>多维度并行测试</t-zh><t-en>Test dimensions in parallel</t-en></span><em><t-zh>已启用 6 项</t-zh><t-en>6 enabled</t-en></em></div><div class="sv-wf-dims"><span class="sv-wf-dim"><i></i><t-zh>功能</t-zh><t-en>Functional</t-en></span><span class="sv-wf-dim"><i></i><t-zh>权限</t-zh><t-en>Permissions</t-en></span><span class="sv-wf-dim"><i></i><t-zh>安全</t-zh><t-en>Security</t-en></span><span class="sv-wf-dim"><i></i><t-zh>性能</t-zh><t-en>Performance</t-en></span><span class="sv-wf-dim"><i></i><t-zh>代码质量</t-zh><t-en>Code quality</t-en></span><span class="sv-wf-dim cust"><i></i><t-zh>Accessibility · 自定义</t-zh><t-en>Accessibility · Custom</t-en></span></div></div><span class="sv-wf-sa" aria-hidden="true">→</span><div class="sv-wf-pill"><i>3</i><span><t-zh>汇总与跟进</t-zh><t-en>Summarize &amp; follow up</t-en></span></div></div><p class="sv-wf-bn"><t-zh>支持日常、发版、项目与自定义四类测试；测试不修改业务代码。</t-zh><t-en>Supports daily, release, project and custom tests; a test never changes product code.</t-en></p></div><span class="sv-wf-arr" aria-hidden="true">→</span><div class="sv-wf-gate"><span class="sv-wf-role gr"><i></i><t-zh>发起人</t-zh><t-en>Initiator</t-en></span><div class="sv-wf-act"><i data-lucide="file-check-2"></i><b><t-zh>报告验收</t-zh><t-en>Accept the report</t-en></b></div></div></div><div class="sv-wf-cap"><span><t-zh>由质量插件自动触发与托管，不可在任务中手动选用；问题在跟进任务中单独闭环，不退回本次测试</t-zh><t-en>Started and managed by the quality plugin, never chosen in an issue; problems close in follow-up issues</t-en></span></div></div><div class="sv-wf-pane" role="tabpanel" data-wf-panel="simple" hidden><div class="sv-wf-flow"><div class="sv-wf-gate"><span class="sv-wf-role bl"><i></i><t-zh>需求方</t-zh><t-en>Requester</t-en></span><div class="sv-wf-act"><i data-lucide="play"></i><b><t-zh>发起任务</t-zh><t-en>Start issue</t-en></b></div></div><span class="sv-wf-arr" aria-hidden="true">→</span><div class="sv-wf-box"><div class="sv-wf-bhd"><span class="sv-wf-bic"><i data-lucide="bot"></i></span><b><t-zh>精简流程</t-zh><t-en>Simple</t-en></b><span class="sv-wf-def"><t-zh>默认</t-zh><t-en>Default</t-en></span><code class="mono">simple-flow · v6</code><span class="sv-wf-bacts"><span class="sv-wf-mb"><i data-lucide="file-text"></i><t-zh>查看规则</t-zh><t-en>View rules</t-en></span><span class="sv-wf-mb"><t-zh>编辑步骤</t-zh><t-en>Edit steps</t-en></span></span></div><div class="sv-wf-steps sv-wf-steps-sm"><div class="sv-wf-pill"><i>1</i><span><t-zh>编码实现</t-zh><t-en>Implement</t-en></span></div><span class="sv-wf-sa" aria-hidden="true">→</span><div class="sv-wf-pill"><i>2</i><span><t-zh>CI 检查与评审</t-zh><t-en>CI &amp; review</t-en></span></div><span class="sv-wf-sa" aria-hidden="true">→</span><div class="sv-wf-pill"><i>3</i><span><t-zh>提交交付</t-zh><t-en>Hand off</t-en></span></div></div><p class="sv-wf-bn"><t-zh>适合文案调整、轻量修复与小需求快速交付；同样自动加载下方常驻技能。</t-zh><t-en>For small fixes and lightweight changes; still loads resident skills on every run.</t-en></p></div><span class="sv-wf-arr" aria-hidden="true">→</span><div class="sv-wf-gate"><span class="sv-wf-role gr"><i></i><t-zh>需求方</t-zh><t-en>Requester</t-en></span><div class="sv-wf-act"><i data-lucide="file-check-2"></i><b><t-zh>验收合并</t-zh><t-en>Accept &amp; merge</t-en></b></div></div></div><div class="sv-wf-cap"><span><t-zh>轻量改动直接走精简流程快速交付；涉及复杂改动时可随时切换为标准流程</t-zh><t-en>Fast path for small changes; switch to Standard anytime a design approach is needed</t-en></span></div></div></div><div class="sv-wf-sec"><div class="sv-wf-sh"><div><b><t-zh>常驻技能</t-zh><t-en>Resident skills</t-en></b><span><t-zh>此作用域内的每次运行都会加载这些技能，与流程无关。修改从各任务的下一轮运行起生效。</t-zh><t-en>Every run in this scope gets these skills, whatever its workflow. Changes apply on the next run.</t-en></span></div><span class="sv-wf-add"><i data-lucide="plus"></i><t-zh>添加技能</t-zh><t-en>Add skill</t-en></span></div><div class="st-card sv-wf-skills"><table class="st-tbl sv-wf-stbl"><thead><tr><th><t-zh>技能</t-zh><t-en>Skill</t-en></th><th><t-zh>作用域</t-zh><t-en>Scope</t-en></th><th><t-zh>说明</t-zh><t-en>Description</t-en></th><th class="r"><t-zh>操作</t-zh><t-en>Actions</t-en></th></tr></thead><tbody><tr><td class="mono sv-wf-sname">studio-development · v10</td><td class="sv-wf-scope"><t-zh>整个项目</t-zh><t-en>The whole project</t-en></td><td class="sv-wf-sd"><t-zh>开发与验证规范：编码实现、本地验证、CI 失败处理、评审与交付标准</t-zh><t-en>Development standard for agents: implement, verify, handle CI failures, review &amp; deliver</t-en></td><td class="sv-wf-op"><span><t-zh>查看</t-zh><t-en>View</t-en></span><span><t-zh>移除</t-zh><t-en>Remove</t-en></span></td></tr><tr><td class="mono sv-wf-sname">studio-approach · v3</td><td class="sv-wf-scope"><t-zh>整个项目</t-zh><t-en>The whole project</t-en></td><td class="sv-wf-sd"><t-zh>方案设计规范：实现前如何撰写设计方案、边界拆解与影响评估</t-zh><t-en>How to write a design approach, scope breakdown, and impact plan before coding</t-en></td><td class="sv-wf-op"><span><t-zh>查看</t-zh><t-en>View</t-en></span><span><t-zh>移除</t-zh><t-en>Remove</t-en></span></td></tr><tr><td class="mono sv-wf-sname">studio-review · v4</td><td class="sv-wf-scope"><t-zh>整个项目</t-zh><t-en>The whole project</t-en></td><td class="sv-wf-sd"><t-zh>代码评审规范：缺陷、安全与简洁性分级（must fix / should fix）与合并门禁</t-zh><t-en>PR review standard: defects, security, severity tiers, and merge-blocking rules</t-en></td><td class="sv-wf-op"><span><t-zh>查看</t-zh><t-en>View</t-en></span><span><t-zh>移除</t-zh><t-en>Remove</t-en></span></td></tr></tbody></table></div></div></div></div></template><template id="stv-quality"><div class="sv-win"><div class="sv-top"><span class="sv-brand"><img src="https://static-docs.nocobase.com/logo-nocobase.png" alt="NocoBase"><span>Studio</span></span><i class="sep"></i><span><t-zh>项目</t-zh><t-en>Projects</t-en></span><i data-lucide="chevron-right"></i><span><t-zh>NocoCRM</t-zh><t-en>NocoCRM</t-en></span><i data-lucide="chevron-right"></i><b><t-zh>质量</t-zh><t-en>Quality</t-en></b><span class="r"><span class="st-av"><t-zh>王</t-zh><t-en>L</t-en></span></span></div><div class="sv-body"><div class="sv-q-head"><div><h4><t-zh>质量测试与闭环</t-zh><t-en>Automated quality runs</t-en></h4><p><t-zh>四种触发共用一套引擎，多台测试机按维度并行实测，问题自动转为跟进任务</t-zh><t-en>One engine across four triggers, parallel runners per dimension, and automatic follow-up fixes</t-en></p></div><div class="sv-q-ctrl"><div class="sv-q-seg"><span><t-zh>每日</t-zh><t-en>Daily</t-en></span><span class="on"><t-zh>发布</t-zh><t-en>Release</t-en></span><span><t-zh>项目</t-zh><t-en>Project</t-en></span><span><t-zh>自定义</t-zh><t-en>Custom</t-en></span></div><span class="st-btn p"><i data-lucide="play"></i><t-zh>运行测试</t-zh><t-en>Run test</t-en></span></div></div><div class="sv-q-loop"><span><b>1</b><t-zh>定时 / 发版触发</t-zh><t-en>Trigger run</t-en></span><i>→</i><span><b>2</b><t-zh>多机并行实测</t-zh><t-en>Parallel runners</t-en></span><i>→</i><span><b>3</b><t-zh>自动汇总报告</t-zh><t-en>Auto reports</t-en></span><i>→</i><span class="hi"><b>4</b><t-zh>问题转跟进任务修复</t-zh><t-en>Auto follow-up fixes</t-en></span><i>→</i><span><b>5</b><t-zh>下次测试再验证</t-zh><t-en>Retest & verify</t-en></span></div><div class="sv-q-grid"><div class="st-card sv-qc"><div class="sv-qch"><div><b><t-zh>功能与冒烟</t-zh><t-en>Features & smoke</t-en></b><small><t-zh>Playwright · Vitest</t-zh><t-en>Playwright · Vitest</t-en></small></div><span class="sv-qst ok"><t-zh>通过</t-zh><t-en>Passed</t-en></span></div><div class="sv-qval"><t-zh>42 / 42</t-zh><t-en>42 / 42</t-en></div><div class="sv-qbar"><i class="ok" style="width:100%"></i></div><p class="sv-qdesc"><t-zh>核心业务与 P0 冒烟场景全部通过</t-zh><t-en>All core & P0 smoke scenarios passed</t-en></p></div><div class="st-card sv-qc"><div class="sv-qch"><div><b><t-zh>权限</t-zh><t-en>Permissions</t-en></b><small><t-zh>多身份权限引擎</t-zh><t-en>Role-matrix engine</t-en></small></div><span class="sv-qst err"><t-zh>有问题</t-zh><t-en>Issues</t-en></span></div><div class="sv-qval"><t-zh>1 处读越权</t-zh><t-en>1 read leak</t-en></div><div class="sv-qbar"><i class="err" style="width:82%"></i></div><p class="sv-qdesc"><t-zh>非成员接口越权 · 已建跟进 #QM-41</t-zh><t-en>Non-member read leak · Filed #QM-41</t-en></p></div><div class="st-card sv-qc"><div class="sv-qch"><div><b><t-zh>安全</t-zh><t-en>Security</t-en></b><small><t-zh>OWASP ZAP · gitleaks · audit</t-zh><t-en>OWASP ZAP · gitleaks · audit</t-en></small></div><span class="sv-qst ok"><t-zh>通过</t-zh><t-en>Passed</t-en></span></div><div class="sv-qval"><t-zh>0 高危</t-zh><t-en>0 critical</t-en></div><div class="sv-qbar"><i class="ok" style="width:100%"></i></div><p class="sv-qdesc"><t-zh>依赖漏洞、密钥与主被动扫描全过</t-zh><t-en>Audit, secrets & active/passive scans clean</t-en></p></div><div class="st-card sv-qc"><div class="sv-qch"><div><b><t-zh>性能</t-zh><t-en>Performance</t-en></b><small><t-zh>Lighthouse · 采样 · SQL</t-zh><t-en>Lighthouse · API · SQL</t-en></small></div><span class="sv-qst err"><t-zh>有问题</t-zh><t-en>Issues</t-en></span></div><div class="sv-qval"><t-zh>1 条慢 SQL</t-zh><t-en>1 slow SQL</t-en></div><div class="sv-qbar"><i class="warn" style="width:88%"></i></div><p class="sv-qdesc"><t-zh>P95 210 ms · 已建优化 #QM-42</t-zh><t-en>P95 210 ms · Filed #QM-42</t-en></p></div><div class="st-card sv-qc"><div class="sv-qch"><div><b><t-zh>代码质量</t-zh><t-en>Code quality</t-en></b><small><t-zh>jscpd · sonarjs · knip</t-zh><t-en>jscpd · sonarjs · knip</t-en></small></div><span class="sv-qst ok"><t-zh>通过</t-zh><t-en>Passed</t-en></span></div><div class="sv-qval"><t-zh>重复率 1.8%</t-zh><t-en>1.8% dup</t-en></div><div class="sv-qbar"><i class="ok" style="width:100%"></i></div><p class="sv-qdesc"><t-zh>0 循环依赖 · 覆盖率 86%</t-zh><t-en>0 circular deps · 86% coverage</t-en></p></div><div class="st-card sv-qc"><div class="sv-qch"><div><b><t-zh>UX 防错</t-zh><t-en>UX safeguards</t-en></b><small><t-zh>Playwright · 可用性检查</t-zh><t-en>Playwright · UX checks</t-en></small></div><span class="sv-qst warn"><t-zh>未验证</t-zh><t-en>Unverified</t-en></span></div><div class="sv-qval"><t-zh>缺测试账号</t-zh><t-en>Missing role</t-en></div><div class="sv-qbar"><i class="warn" style="width:62%"></i></div><p class="sv-qdesc"><t-zh>不凑数通过，缺条件明确标出</t-zh><t-en>Flagged honestly instead of false pass</t-en></p></div></div><div class="sv-q-foot"><span class="sv-q-fl"><i data-lucide="refresh-cw"></i><b><t-zh>自动闭环</t-zh><t-en>Closed loop</t-en></b></span><span class="st-chip bl"><span class="st-spin"></span><t-zh>QM-41 权限越权 · Agent 修复中</t-zh><t-en>QM-41 Permission leak · Agent fixing</t-en></span><span class="st-chip"><span class="si done"></span><t-zh>QM-42 慢 SQL · 跨模型评审通过</t-zh><t-en>QM-42 Slow SQL · Review passed</t-en></span><span class="st-chip o"><t-zh>1 项待确认 · 等人拍板</t-zh><t-en>1 ambiguous rule · Human call</t-en></span></div></div></div></template><template id="stv-memory"><div class="sv-win"><div class="sv-top"><span class="sv-brand"><img src="https://static-docs.nocobase.com/logo-nocobase.png" alt="NocoBase"><span>Studio</span></span><i class="sep"></i><span><t-zh>项目</t-zh><t-en>Projects</t-en></span><i data-lucide="chevron-right"></i><b><t-zh>NocoCRM 定制</t-zh><t-en>NocoCRM custom</t-en></b><span class="r"><span class="st-av"><t-zh>王</t-zh><t-en>L</t-en></span></span></div><div class="sv-body"><div class="sv-know"><div class="st-card sv-kc"><div class="sv-kh"><i data-lucide="sparkles"></i><div><b><t-zh>技能</t-zh><t-en>Skills</t-en></b><span><t-zh>做事的方法</t-zh><t-en>How the work is done</t-en></span></div></div><div class="sv-it"><span class="st-chip mono">studio-development</span><span><t-zh>开发规范</t-zh><t-en>Development rules</t-en></span><em>v12 · <t-zh>全局</t-zh><t-en>Global</t-en></em></div><div class="sv-it"><span class="st-chip mono">studio-review</span><span><t-zh>评审规范</t-zh><t-en>Review rules</t-en></span><em>v7 · <t-zh>全局</t-zh><t-en>Global</t-en></em></div><div class="sv-it"><span class="st-chip mono">studio-testing</span><span><t-zh>测试规范</t-zh><t-en>Testing rules</t-en></span><em>v5 · <t-zh>全局</t-zh><t-en>Global</t-en></em></div><div class="sv-it"><span class="st-chip mono">crm-fields</span><span><t-zh>CRM 字段与命名</t-zh><t-en>CRM fields &amp; naming</t-en></span><em>v3 · <t-zh>本项目</t-zh><t-en>This project</t-en></em></div><p class="sv-note"><t-zh>每次运行自动带上：全局 → 项目 → 工作目录</t-zh><t-en>Every run carries them: global → project → workdir</t-en></p></div><div class="st-card sv-kc"><div class="sv-kh"><i data-lucide="book-open"></i><div><b><t-zh>知识库</t-zh><t-en>Knowledge base</t-en></b><span><t-zh>业务资料</t-zh><t-en>Business material</t-en></span></div></div><div class="sv-it"><i data-lucide="file-text"></i><span><t-zh>折扣审批规则</t-zh><t-en>Discount approval rules</t-en></span><em><i data-lucide="badge-check"></i><t-zh>已核实</t-zh><t-en>Verified</t-en></em></div><div class="sv-it"><i data-lucide="file-text"></i><span><t-zh>客户分级口径</t-zh><t-en>Customer tier definitions</t-en></span><em><t-zh>v4</t-zh><t-en>v4</t-en></em></div><div class="sv-it"><i data-lucide="file-text"></i><span><t-zh>销售流程说明</t-zh><t-en>Sales process</t-en></span><em><t-zh>v2</t-zh><t-en>v2</t-en></em></div><div class="sv-it"><i data-lucide="file"></i><span><t-zh>合同模板.pdf</t-zh><t-en>Contract template.pdf</t-en></span><em><t-zh>文件</t-zh><t-en>File</t-en></em></div><div class="sv-prop"><span class="st-av"><t-zh>王</t-zh><t-en>L</t-en></span><p><t-zh>王磊上传了《2026 年价格政策.pdf》</t-zh><t-en>Leo uploaded 2026 pricing policy.pdf</t-en><span class="up"><t-zh>已提取文字，Agent 工作时可以查阅</t-zh><t-en>Text extracted, ready for agents to read</t-en></span></p></div></div><div class="st-card sv-kc"><div class="sv-kh"><i data-lucide="lightbulb"></i><div><b><t-zh>项目记忆</t-zh><t-en>Project memory</t-en></b><span><t-zh>Agent 学到的经验</t-zh><t-en>What agents learned</t-en></span></div></div><div class="sv-mem"><p><t-zh>测试前先跑数据迁移，否则阶段字段为空，6 个场景会有 2 个失败。</t-zh><t-en>Run the migration before tests, or the stage field is empty and 2 of 6 scenarios fail.</t-en></p><span><span class="st-a cx">CX</span>Codex · CRM-144<em><t-zh>项目</t-zh><t-en>Project</t-en></em></span></div><div class="sv-mem"><p><t-zh>客户手机号导入前去掉 +86 前缀，否则查重会漏掉。</t-zh><t-en>Strip +86 from phone numbers before import, or dedupe misses them.</t-en></p><span><span class="st-a cc">CC</span>Claude Code · CRM-152<em><t-zh>项目</t-zh><t-en>Project</t-en></em></span></div><div class="sv-mem"><p><t-zh>评审时一并检查暗色模式，客户反馈过两次对比度问题。</t-zh><t-en>Check dark mode in every review; the customer has flagged contrast twice.</t-en></p><span><span class="st-a cc">CC</span>Claude Code · CRM-139<em><t-zh>反馈</t-zh><t-en>Feedback</t-en></em></span></div><p class="sv-note"><t-zh>写在仓库的 .nb-studio/memory，下次开工前先读</t-zh><t-en>Kept in the repo’s .nb-studio/memory and read before each issue</t-en></p></div></div></div></div></template><template id="stv-progress"><div class="sv-win"><div class="sv-top"><span class="sv-brand"><img src="https://static-docs.nocobase.com/logo-nocobase.png" alt="NocoBase"><span>Studio</span></span><i class="sep"></i><b><t-zh>我的任务</t-zh><t-en>My issues</t-en></b><span class="r"><span class="st-av"><t-zh>王</t-zh><t-en>L</t-en></span></span></div><div class="sv-body"><div class="st-flt"><h4><t-zh>我的任务</t-zh><t-en>My issues</t-en></h4><span class="q"><i data-lucide="search"></i><t-zh>搜索任务…</t-zh><t-en>Search issues…</t-en></span><span><t-zh>全部项目</t-zh><t-en>All projects</t-en><i data-lucide="chevron-down"></i></span><span><t-zh>任意执行者</t-zh><t-en>Any executor</t-en><i data-lucide="chevron-down"></i></span><span class="st-btn p"><i data-lucide="plus"></i><t-zh>新建任务</t-zh><t-en>New issue</t-en></span></div><div class="sv-tasks"><div class="st-list"><div class="st-card st-grp"><div class="st-gh"><i data-lucide="hand" class="hand"></i><t-zh>等你处理</t-zh><t-en>Needs you</t-en><span class="st-cnt">2</span><i data-lucide="chevron-down"></i></div><div class="st-li"><span class="si review"></span><b><t-zh>客户分级与负责人变更审批</t-zh><t-en>Customer tiers &amp; owner-change approval</t-en></b><time><t-zh>10月20日</t-zh><t-en>Oct 20</t-en></time><div class="s2"><span class="id">CRM-135</span>·<span class="w"><t-zh>等你验收</t-zh><t-en>Waiting for your sign-off</t-en></span></div></div><div class="st-li"><span class="si blocked"></span><b><t-zh>夜间工单自动分派</t-zh><t-en>Overnight ticket routing</t-en></b><time><t-zh>10月20日</t-zh><t-en>Oct 20</t-en></time><div class="s2"><span class="id">SUP-88</span>·<span class="w"><t-zh>等你回答：交给哪个班组？</t-zh><t-en>Question: which shift gets them?</t-en></span></div></div></div><div class="st-card st-grp"><div class="st-gh"><span class="si progress"></span><t-zh>进行中</t-zh><t-en>In progress</t-en><span class="st-cnt">14</span><i data-lucide="chevron-down"></i></div><div class="st-li on"><span class="si progress"></span><b><t-zh>商机阶段看板</t-zh><t-en>Deal stage board</t-en></b><time><t-zh>10月21日</t-zh><t-en>Oct 21</t-en></time><div class="s2"><span class="id">CRM-144</span>·<span class="st-spin"></span><span class="run"><t-zh>Codex 开发中</t-zh><t-en>Codex building</t-en></span></div></div><div class="st-li"><span class="si progress"></span><b><t-zh>退款工单 SLA 提醒</t-zh><t-en>Refund ticket SLA alerts</t-en></b><time><t-zh>10月21日</t-zh><t-en>Oct 21</t-en></time><div class="s2"><span class="id">SUP-91</span>·<span class="st-spin"></span><span class="run"><t-zh>Claude Code 测试中</t-zh><t-en>Claude Code testing</t-en></span></div></div><div class="st-li"><span class="si progress"></span><b><t-zh>报价单审批流</t-zh><t-en>Quote approval flow</t-en></b><time><t-zh>10月22日</t-zh><t-en>Oct 22</t-en></time><div class="s2"><span class="id">CRM-147</span>·<span class="st-spin"></span><span class="run"><t-zh>OpenCode 设计方案中</t-zh><t-en>OpenCode designing</t-en></span></div></div></div><div class="st-card st-grp"><div class="st-gh"><span class="si done"></span><t-zh>已完成</t-zh><t-en>Done</t-en><span class="st-cnt">41</span><i data-lucide="chevron-right"></i></div></div></div><div class="st-card st-det"><div class="st-dh"><i data-lucide="chevron-up"></i><i data-lucide="chevron-down"></i><span>3 / 16</span><span class="id">CRM-144</span>·<span>NocoCRM</span><span class="r"><span class="st-pill"><span class="si progress"></span><t-zh>进行中</t-zh><t-en>In progress</t-en><i data-lucide="chevron-down"></i></span><span><i data-lucide="star"></i><t-zh>关注</t-zh><t-en>Star</t-en></span><span><i data-lucide="messages-square"></i><t-zh>问 Agent</t-zh><t-en>Ask agent</t-en></span></span></div><div class="st-db"><h5><t-zh>商机阶段看板</t-zh><t-en>Deal stage board</t-en></h5><div class="st-meta"><span><span class="k"><t-zh>负责人</t-zh><t-en>Owner</t-en></span><span class="st-av"><t-zh>王</t-zh><t-en>L</t-en></span><t-zh>王磊</t-zh><t-en>Leo Walker</t-en></span><span><span class="k"><t-zh>执行者</t-zh><t-en>Executor</t-en></span><span class="st-a pm"><t-zh>调</t-zh><t-en>C</t-en></span><t-zh>调度 Agent</t-zh><t-en>Coordinator</t-en></span><span><span class="k"><t-zh>预计</t-zh><t-en>ETA</t-en></span><t-zh>今晚 23:40</t-zh><t-en>Tonight 23:40</t-en></span></div><div class="st-box"><div class="h"><i data-lucide="list-checks"></i><t-zh>执行计划</t-zh><t-en>Plan</t-en><span class="r"><t-zh>第 3 / 5 步 · 2 个 Agent 并行</t-zh><t-en>Step 3 of 5 · 2 agents in parallel</t-en></span></div><div class="st-step"><span class="si done"></span><span><t-zh>梳理阶段规则与 6 个验收场景</t-zh><t-en>Stage rules and 6 acceptance scenarios</t-en></span><span class="who"><span class="st-a cc">CC</span>Claude Code</span></div><div class="st-step"><span class="si done"></span><span><t-zh>阶段字段与数据迁移</t-zh><t-en>Stage field and data migration</t-en></span><span class="who"><span class="st-a cx">CX</span>Codex</span></div><div class="st-step"><span class="st-spin"></span><span><t-zh>看板拖拽与阶段变更权限</t-zh><t-en>Drag-and-drop and stage permissions</t-en><small><t-zh>已改 7 个文件</t-zh><t-en>7 files changed</t-en></small></span><span class="who"><span class="st-a cx">CX</span>Codex</span></div><div class="st-step"><span class="st-spin"></span><span><t-zh>为 6 个验收场景写测试</t-zh><t-en>Tests for the 6 scenarios</t-en><small><t-zh>31 / 38 通过</t-zh><t-en>31 / 38 passing</t-en></small></span><span class="who"><span class="st-a cc">CC</span>Claude Code</span></div><div class="st-step off"><span class="si backlog"></span><span><t-zh>代码评审（换一家模型）</t-zh><t-en>Code review by another model</t-en></span><span class="who"><span class="st-a cc">CC</span>Claude Code</span></div></div><div class="st-log"><div class="st-le"><span class="st-a pm"><t-zh>调</t-zh><t-en>C</t-en></span><div><t-zh><b>调度 Agent</b> 把第 2、3 步交给 Codex，第 4 步并行交给 Claude Code</t-zh><t-en><b>Coordinator</b> gave steps 2–3 to Codex and step 4 to Claude Code in parallel</t-en></div><time>18:36</time></div><div class="st-le"><span class="st-a cx">CX</span><div><t-zh><b>Codex</b> 正在开发看板拖拽，已改 7 个文件<span class="st-spin"></span></t-zh><t-en><b>Codex</b> is building drag-and-drop; 7 files changed<span class="st-spin"></span></t-en></div><time><t-zh>现在</t-zh><t-en>now</t-en></time></div></div></div></div></div></div></div></template><!-- /STUDIOTPL -->
-      <div class="stv-runway" data-showcase="stv">
-        <div class="stv-pin">
-          <div class="stv">
-            <div class="stv-tabs" role="tablist" aria-label="NocoBase Studio" aria-orientation="vertical">
-              <button type="button" class="stv-tab" role="tab" id="stvTab-team" aria-controls="stvPanel" aria-selected="true" tabindex="0" data-k="team"><i data-lucide="bot"></i><b><t-zh>一支 24 小时工作的 Agent 团队</t-zh><t-en>A 24/7 agent team</t-en></b><p><t-zh>统一接入个人电脑和服务器上的 Claude Code、Codex、OpenCode，独立分支并行推进多个项目，不绑定单一模型。</t-zh><t-en>Connect Claude Code, Codex, and OpenCode across personal computers and servers to move projects forward in parallel without vendor lock-in.</t-en></p></button>
-              <button type="button" class="stv-tab" role="tab" id="stvTab-decide" aria-controls="stvPanel" aria-selected="false" tabindex="-1" data-k="decide"><i data-lucide="user-check"></i><b><t-zh>随时随地的人机协作与决策</t-zh><t-en>Collaboration and decisions anywhere</t-en></b><p><t-zh>电脑和手机都能提需求、看进展与花费并亲自验收；交付附带报告、验收清单、截图和可操作的测试环境，不懂技术也能直接拍板。</t-zh><t-en>Submit requests, track progress and spend, and verify results on desktop or mobile. Deliveries include reports, checklists, screenshots, and a live test environment.</t-en></p></button>
-              <button type="button" class="stv-tab" role="tab" id="stvTab-workflow" aria-controls="stvPanel" aria-selected="false" tabindex="-1" data-k="workflow"><i data-lucide="git-branch"></i><b><t-zh>按流程推进，关键节点由人把关</t-zh><t-en>Structured workflows, human gates</t-en></b><p><t-zh>按任务选用精简、标准或自定义流程，常驻技能每次运行自动加载；换另一家模型只读评审并过 CI 自动检查后交人验收，退回自动回到 AI 执行。</t-zh><t-en>Pick fast, standard, or custom workflows with pinned skills loaded on every run. Another model reviews read-only and automated CI checks pass before human sign-off.</t-en></p></button>
-              <button type="button" class="stv-tab" role="tab" id="stvTab-quality" aria-controls="stvPanel" aria-selected="false" tabindex="-1" data-k="quality"><i data-lucide="shield-check"></i><b><t-zh>全自动质量测试，问题闭环修复</t-zh><t-en>Automated testing, closed-loop fixes</t-en></b><p><t-zh>每日、发布、项目、自定义四种触发，多机并行用 Playwright、OWASP ZAP、Lighthouse 等成熟工具实测七个维度；问题自动转为跟进任务修复并复测。</t-zh><t-en>Daily, release, project, and custom runs execute in parallel with Playwright, OWASP ZAP, Lighthouse, and more across seven dimensions, filing follow-up issues that fix and retest automatically.</t-en></p></button>
-              <button type="button" class="stv-tab" role="tab" id="stvTab-memory" aria-controls="stvPanel" aria-selected="false" tabindex="-1" data-k="memory"><i data-lucide="library"></i><b><t-zh>方法、经验、知识沉淀在团队里</t-zh><t-en>Know-how stays with the team</t-en></b><p><t-zh>做事的方法放进技能，业务资料放进知识库，Agent 平时学到的经验记在项目记忆里。换人、换模型都能接着往下做。</t-zh><t-en>Keep your team’s methods in skills, business documents in the knowledge base, and what agents learn in project memory. When people or models change, work picks right up.</t-en></p></button>
-            </div>
-            <div class="stv-stage">
-              <div class="sheet" id="stvPanel" role="tabpanel" aria-labelledby="stvTab-team">
-                <div class="fit" data-w="880" data-up><div class="fit-in" id="stvFig"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="links">
-        <a class="link" href="studio.html"><t-zh>深入了解 NocoBase Studio</t-zh><t-en>Explore NocoBase Studio</t-en><i data-lucide="arrow-right"></i></a>
-        <a class="link" href="https://docs.nocobase.com/studio/" target="_blank" rel="noopener"><t-zh>Studio 文档</t-zh><t-en>Studio Docs</t-en><i data-lucide="arrow-up-right"></i></a>
-      </div>
+    <div>
+      <h3><a href="features/plugins.html"><t-zh>可扩展</t-zh><t-en>Extensible</t-en><i data-lucide="arrow-right"></i></a></h3>
+      <p><t-zh>按页面或接口局部接管源码，其余部分照常升级。</t-zh><t-en>Eject a single page or API route to customize it, while everything else keeps upgrading.</t-en></p>
+      {{EJECT_VIEW}}
+    </div>
+    <div>
+      <h3><a href="features/multi-app.html"><t-zh>可演进</t-zh><t-en>Ready to grow</t-en><i data-lucide="arrow-right"></i></a></h3>
+      <p><t-zh>多门户、多应用、多租户与集群高可用，业务变复杂也不必推倒重来。</t-zh><t-en>Multi-portal, multi-app, multi-tenancy, and high availability are built in, so growth never forces a rewrite.</t-en></p>
+      {{PORTAL_VIEW}}
     </div>
   </div>
 </section>
 
-<!-- ================= 开源与私有部署 ================= -->
-<section class="sec" id="open">
-  <div class="container">
-    <div class="sec-head">
-      <p class="label"><b><t-zh>开源与私有部署</t-zh><t-en>Open Source &amp; Self-Hosting</t-en></b></p>
-      <h2 class="h2"><t-zh>开源免费，私有部署，</t-zh><t-en>Free, open source, self-hosted.<br></t-en><span class="m"><t-zh>代码和数据归企业所有。</t-zh><t-en>Your code and data belong to you.</t-en></span></h2>
-      <p class="lead"><t-zh>应用底座（Core）和全部 Solution 开源免费，工作台（Studio）社区版免费使用，可从 Core 独立起步或直接部署 Studio；商业版一次买断、永久授权。</t-zh><t-en>Core and every Solution app are free and open source, and Studio Community Edition is free to use. Start directly with Core or deploy Studio; commercial editions are a one-time purchase with a perpetual license.</t-en></p>
+<section class="sec container" id="tools">
+  <div class="nb-tools">
+    <div>
+      <div class="label"><b><t-zh>开放生态</t-zh><t-en>Open by design</t-en></b></div>
+      <h2 class="h2"><t-zh>不绑定编码工具、模型和数据库。</t-zh><t-en>No lock-in to coding tools, models, or databases.</t-en></h2>
     </div>
-    <div class="sec-body open-grid">
-      <a class="ghcard" href="https://github.com/nocobase/nocobase" target="_blank" rel="noopener">
-        <div class="h"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12.02c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12.02C22 6.48 17.52 2 12 2z"/></svg><span>nocobase / <b>nocobase</b></span></div>
-        <div class="stats">
-          <div><small>GitHub Stars</small><b>25K</b></div>
-          <div><small>Forks</small><b>3K</b></div>
-          <div><small><t-zh>代码贡献者</t-zh><t-en>Contributors</t-en></small><b>122</b></div>
-          <div><small><t-zh>累计下载</t-zh><t-en>Downloads</t-en></small><b><t-zh>300 万+</t-zh><t-en>3M+</t-en></b></div>
-        </div>
-        <div class="f"><span class="link"><t-zh>在 GitHub 上查看源码</t-zh><t-en>View on GitHub</t-en><i data-lucide="arrow-right"></i></span></div>
-      </a>
-      <ul class="olist">
-        <li><h3><i data-lucide="server"></i><t-zh>代码和数据归企业所有</t-zh><t-en>Your code and data belong to you</t-en></h3><p><t-zh>工作台与业务应用都部署在企业自己的服务器上，支持纯内网环境。</t-zh><t-en>Studio and your business apps run on your own servers, including air-gapped networks.</t-en></p></li>
-        <li><h3><i data-lucide="shuffle"></i><t-zh>模型与 Agent 自由选择</t-zh><t-en>Your choice of models and agents</t-en></h3><p><t-zh>不绑定厂商，支持 Claude Code、Codex 等编码工具、各类大模型以及本地部署的模型。</t-zh><t-en>No vendor lock-in. Use Claude Code, Codex, other coding tools, and cloud or local models.</t-en></p></li>
-        <li><h3><i data-lucide="box"></i><t-zh>应用独立运行</t-zh><t-en>Apps run independently</t-en></h3><p><t-zh>业务应用发布后独立运行，日常业务请求不经过工作台。</t-zh><t-en>Once released, your business apps run on their own. Day-to-day requests never go through Studio.</t-en></p></li>
-        <li><h3><i data-lucide="badge-check"></i><t-zh>一次买断</t-zh><t-en>One-time purchase</t-en></h3><p><t-zh>商业版一次买断、永久授权。服务器、大模型和编码工具由企业自选，直接向服务商付费。</t-zh><t-en>Commercial editions are a one-time purchase with a perpetual license. Choose and pay your own servers, models, and tools directly.</t-en></p></li>
-      </ul>
-    </div>
+    <dl class="nb-stack">
+      <div><dt>Coding Agent</dt><dd><span>Claude Code</span><span>Codex</span><span>OpenCode</span><span>Cursor</span><em><t-zh>等 20+ 种</t-zh><t-en>and 20+ more</t-en></em></dd></div>
+      <div><dt><t-zh>大模型</t-zh><t-en>Models</t-en></dt><dd><span>Claude</span><span>GPT</span><span>Gemini</span><span>DeepSeek</span><span>Qwen</span><span>Kimi</span><span>GLM</span><span><t-zh>Ollama 本地模型</t-zh><t-en>Ollama (local)</t-en></span><em><t-zh>及任意 OpenAI 兼容模型</t-zh><t-en>and any OpenAI-compatible API</t-en></em></dd></div>
+      <div><dt><t-zh>数据库</t-zh><t-en>Databases</t-en></dt><dd><span>PostgreSQL</span><span>MySQL</span><span>SQL Server</span><span>Oracle</span><span>SQLite</span><span><t-zh>达梦</t-zh><t-en>Dameng</t-en></span><span><t-zh>人大金仓</t-zh><t-en>KingbaseES</t-en></span><span>OceanBase</span></dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- ================= FAQ ================= -->
-<section class="sec" id="faq" aria-labelledby="faq-heading">
-  <div class="container">
-    <div class="sec-head">
-      <p class="label"><b>FAQ</b></p>
-      <h2 class="h2" id="faq-heading"><t-zh>常见问题</t-zh><t-en>Questions &amp; answers</t-en></h2>
+<section class="sec container" id="studio">
+  <div class="nb-studio">
+    <div><div class="label"><b>NocoBase Studio</b></div>
+      <h2 class="h2"><t-zh>让企业的每个部门，都能用 AI 做出可靠的业务系统。</t-zh><t-en>Empower every department to build reliable business software with AI.</t-en></h2>
+      <p class="lead"><t-zh>NocoBase Studio 是企业统一部署的 AI 应用开发与交付平台，与 NocoBase 底座配套使用。IT 一次配好环境、权限、质量标准和发布策略，日常开发与部署即可自动运转。</t-zh><t-en>NocoBase Studio is an enterprise AI app development and delivery platform, deployed centrally alongside NocoBase. IT sets up environments, permissions, quality standards, and release policies once so day-to-day development and deployment run automatically.</t-en></p>
+      <a class="link" href="studio.html"><t-zh>了解 NocoBase Studio</t-zh><t-en>Explore NocoBase Studio</t-en><i data-lucide="arrow-right"></i></a>
     </div>
-    <div class="sec-body">
-      <div class="faq-acc">
-        <details>
-          <summary><t-zh>NocoBase 和 Vibe Coding 有什么区别？</t-zh><t-en>How is NocoBase different from vibe coding?</t-en></summary>
-          <div class="faq-ans"><p><t-zh>Vibe Coding 让软件开发更加高效，但当项目涉及复杂业务、多人协作和长期迭代时，仅靠 AI 生成代码还不够，还需要可靠的应用底座、规范的开发流程和全自动的质量测试。NocoBase 并不是 Vibe Coding 的替代品，而是通过应用底座（Core）提供现成的基础能力和统一架构，通过工作台（Studio）按工作流程加载常驻技能、做好不同模型交叉评审和关键节点把关，并调用业界成熟测试工具从功能、冒烟、权限、安全、性能、代码质量和 UX 多维度实测、自动闭环修复，把 AI 写出的代码变成可靠的业务系统。</t-zh><t-en>Vibe coding speeds up writing code, but complex enterprise systems also need a reliable foundation, structured workflows, and automated quality testing. NocoBase doesn’t replace vibe coding—Core supplies ready-made building blocks and one consistent architecture, while Studio runs every issue through workflows with pinned skills, cross-model review, and human gates, plus parallel multi-dimensional testing with proven tools and closed-loop fixes to turn AI-written code into reliable business systems.</t-en></p></div>
-        </details>
-        <details>
-          <summary><t-zh>和低代码平台有什么区别？</t-zh><t-en>How is it different from low-code platforms?</t-en></summary>
-          <div class="faq-ans"><p><t-zh>两者在开发速度、能力上限和运行方式上有本质区别：低代码平台仍靠人逐页拖拽配置，遇到复杂规则或深度定制往往碰壁，且应用绑定平台运行；NocoBase 由 Agent 直接编写标准源码并可 24 小时并行推进，开发速度更快、几乎没有能力上限，代码保存在企业自己的 Git 仓库里且发布后独立运行，同时业务系统天然内置业务 Agent 主动分担日常事务。</t-zh><t-en>Low-code platforms still rely on manual drag-and-drop configuration, hit limits on complex rules or custom UIs, and tie apps to the platform. With NocoBase, agents write standard source code in parallel—delivering much faster with virtually no capability ceiling. Your code lives in your own Git repo, runs standalone, and comes with built-in business agents for daily operations.</t-en></p></div>
-        </details>
-        <details>
-          <summary><t-zh>已经在用 Claude Code、Codex、Cursor，还需要 NocoBase 吗？</t-zh><t-en>We already use Claude Code, Codex, or Cursor—why NocoBase?</t-en></summary>
-          <div class="faq-ans"><p><t-zh>需要。这些编码工具解决的是写代码的速度，NocoBase 解决的是如何持续交付可靠的业务系统。你可以先直接用你手头的编码工具从 Core 起步——权限、认证、流程、数据库等 30 多项基础能力开箱就绪，Agent 按统一规范只写业务，架构不会漂移；当项目变多、需要多人协作、业务参与验收和全自动质量把关时，再接入 Studio 把这些编码工具组建成受控的 Agent 团队。</t-zh><t-en>Yes. Coding tools solve how fast code gets written; NocoBase solves how to deliver reliable business systems continuously. Start directly with Core using your existing coding tools—30+ building blocks come ready out of the box so agents focus on business logic without architecture drift. When projects multiply and you need team collaboration, business sign-off, and automated quality gates, add Studio to coordinate them as one governed agent team.</t-en></p></div>
-        </details>
-        <details>
-          <summary><t-zh>不懂代码的业务人员能用吗？</t-zh><t-en>Can non-technical business users participate?</t-en></summary>
-          <div class="faq-ans"><p><t-zh>能。业务人员可以在电脑或手机上直接提需求、回答 Agent 的问题，在测试环境里用真实数据验收；环境、分支、测试和发布，由 Agent 和工作台承担。</t-zh><t-en>Yes. Business users describe requirements, answer agent questions, and verify results with real data in a test environment on desktop or mobile. Agents and Studio handle branches, environments, testing, and releases.</t-en></p></div>
-        </details>
-        <details>
-          <summary><t-zh>AI 写的系统可靠吗？</t-zh><t-en>Are systems built by AI reliable enough for production?</t-en></summary>
-          <div class="faq-ans"><p><t-zh>权限、审批等核心基础能力由应用底座提供，不由 AI 从零生成。每个改动都按工作流程经过自动检查和不同模型交叉评审才交给人验收；项目级质量测试用成熟工具覆盖功能、冒烟、权限、安全、性能、代码质量和 UX 并自动闭环修复；经人批准才发布到生产，出了问题可以回滚。</t-zh><t-en>Permissions, approvals, and other critical modules come from Core rather than being generated from scratch. Every change runs through a structured workflow with automated checks and cross-model review before human sign-off. Project-level quality testing uses proven tools across features, smoke checks, permissions, security, performance, code quality, and UX with closed-loop fixes, and releases require approval with instant rollback.</t-en></p></div>
-        </details>
-        <details>
-          <summary><t-zh>数据会不会传到外部？</t-zh><t-en>Does our data leave our infrastructure?</t-en></summary>
-          <div class="faq-ans"><p><t-zh>NocoBase 部署在企业自己的服务器上，支持纯内网。Agent 工作时，相关代码会发给企业选择的模型服务；需要时可以使用本地部署的模型。</t-zh><t-en>NocoBase runs on your own servers, including air-gapped networks. While agents work, relevant code is sent only to the model provider you choose, and you can use locally hosted models whenever required.</t-en></p></div>
-        </details>
+    <div class="nb-studio-shot" aria-hidden="true">{{SHOT:studiorequest:panel}}</div>
+  </div>
+</section>
+
+<section class="sec container" id="apps">
+  <div class="label"><b>NocoBase Apps</b></div>
+  <div class="nb-section-head"><h2 class="h2"><t-zh>开源业务应用，AI 驱动，开箱即用。</t-zh><t-en>Open-source business apps. AI-driven, ready out of the box.</t-en></h2>
+    <a class="link" href="solutions.html"><t-zh>全部开源应用</t-zh><t-en>All Open-Source Apps</t-en><i data-lucide="arrow-right"></i></a></div>
+  <div class="nb-apps">
+    <a href="solution-crm.html"><i data-lucide="handshake"></i><strong>NocoCRM</strong><span><t-zh>销售与客户管理</t-zh><t-en>Sales and customers</t-en></span></a>
+    <a href="solution-itam.html"><i data-lucide="monitor-smartphone"></i><strong>NocoITAM</strong><span><t-zh>IT 资产管理</t-zh><t-en>IT asset management</t-en></span></a>
+    <a href="solution-support.html"><i data-lucide="headset"></i><strong>NocoSupport</strong><span><t-zh>客户支持与工单</t-zh><t-en>Support tickets</t-en></span></a>
+    <a href="solution-reach.html"><i data-lucide="megaphone"></i><strong>NocoReach</strong><span><t-zh>内容与增长</t-zh><t-en>Content and growth</t-en></span></a>
+  </div>
+</section>
+
+<section class="sec container nb-faq" id="faq">
+  <div>
+    <div class="label"><b>FAQ</b></div>
+    <h2 class="h2"><t-zh>常见问题</t-zh><t-en>Questions &amp; answers</t-en></h2>
+  </div>
+  <div class="faq-acc">
+    <details>
+      <summary><t-zh>已经在用 Claude Code、Codex、Cursor，还需要 NocoBase 吗？</t-zh><t-en>We already use Claude Code, Codex, or Cursor. Why do we still need NocoBase?</t-en></summary>
+      <div class="faq-ans">
+        <p><t-zh>需要。AI 编程工具解决的是“怎么用 AI 写代码”，NocoBase 解决的是“怎么用 AI 建出可靠、能长期投入生产的业务系统”。只用编码工具，每个项目都要从零生成并验证认证、权限、组织架构、审批、文件、通知、多租户与业务 Agent 等高风险底层模块，换人或换模型后架构也容易漂移。基于 NocoBase 开发，Coding Agent 直接站在经过验证的底座和统一规范上写业务，系统更可靠，交付更快，也更容易长期维护。</t-zh><t-en>AI coding tools solve how to write code with AI. NocoBase solves how to build reliable business software that can run in production for years. With coding tools alone, every project rebuilds and re-verifies high-risk layers like authentication, permissions, organization management, approvals, files, notifications, multi-tenancy, and business agents, and the architecture tends to drift across people and models. Starting on NocoBase lets coding agents build directly on proven capabilities and shared engineering standards, delivering more reliable software faster and keeping it maintainable long term.</t-en></p>
+      </div>
+    </details>
+    <details>
+      <summary><t-zh>什么场景适合用 NocoBase，什么场景直接用 AI 从零开发更好？</t-zh><t-en>When should we start on NocoBase, and when is building from scratch with AI better?</t-en></summary>
+      <div class="faq-ans">
+        <p><t-zh>一次性脚本、短期原型或简单小工具，直接用 AI 从零开发更轻快，未必需要引入整套底座。一旦系统要投入日常运转、涉及复杂权限与业务规则、需要多人长期迭代，或计划在企业内和多个客户间复用技术积累，选择 NocoBase 就会带来明显的长期优势。评估时可以挑一项典型业务需求，用最熟悉的模型和工具从零开发作对照，实测对比首次交付、二次改需求和换人接手后的可靠性与维护成本。</t-zh><t-en>For one-off scripts, throwaway prototypes, or small utilities, starting from scratch with AI is lighter and faster. NocoBase pays off once software needs to run daily operations, enforce complex permissions and business rules, evolve across multiple developers, or share proven capabilities across internal systems or client deliveries. To evaluate fairly, pick a representative requirement and build it both from scratch with your favorite AI tool and on NocoBase. Compare reliability and maintenance effort after the first release, a second round of rule changes, and a developer handoff.</t-en></p>
+      </div>
+    </details>
+    <details>
+      <summary><t-zh>AI 写的业务系统可靠吗？NocoBase 和 Studio 分别如何保障？</t-zh><t-en>Can we trust business software built with AI? How do NocoBase and Studio ensure reliability?</t-en></summary>
+      <div class="faq-ans">
+        <p><t-zh>可靠性分两层保障：</t-zh><t-en>Reliability is built in at two layers:</t-en></p>
+        <p><t-zh><strong>底层能力与架构层（由 NocoBase 底座保障）</strong>：认证、精细权限、组织架构、审批、文件、审计、多租户等高风险模块由底座持续维护并反复验证，不由 AI 从零生成。统一的项目结构、接口契约与开发技能，防止系统在持续迭代中架构漂移。</t-zh><t-en><strong>Foundation and architecture layer (NocoBase)</strong>: High-risk modules like authentication, fine-grained permissions, organization management, approvals, files, audit logs, and multi-tenancy are continuously maintained and verified in the foundation instead of generated from scratch by AI. Consistent project structure, API contracts, and agent skills prevent architecture drift over time.</t-en></p>
+        <p><t-zh><strong>开发与交付过程层（由 Studio 进一步把控）</strong>：团队和各部门规模化用 AI 产出改动时，Studio 通过分级流程、自动测试、不同厂商模型交叉评审和业务与技术双验收把好上线关。独立质量模块还会围绕功能、权限、性能、代码质量与安全持续检测和回归，配合审批上线与回滚机制守住生产质量，并通过技能、知识库与项目记忆持续抬高交付水准。</t-zh><t-en><strong>Development and delivery layer (Studio)</strong>: As teams and departments scale AI-generated changes, Studio guards every release with risk-matched workflows, automated testing, cross-model reviews, and separate business and technical acceptance. A dedicated Quality module continuously checks and regresses functionality, permissions, performance, code quality, and security, backed by approved deployments, fast rollback, and shared skills, knowledge, and project memory.</t-en></p>
+      </div>
+    </details>
+    <details>
+      <summary><t-zh>使用 NocoBase 必须安装 Studio 吗？</t-zh><t-en>Do we have to install Studio to use NocoBase?</t-en></summary>
+      <div class="faq-ans">
+        <p><t-zh>不必须。NocoBase 本身就是完整、独立可用的开源底座。个人开发者和团队配合现有的 AI 编程工具和研发流程，就能直接开发、部署和维护业务系统。当面临多任务并行、需要更系统的质量把控，或企业希望统一部署平台、让各部门都能自主开发并用上应用时，再按需引入 Studio。</t-zh><t-en>No. NocoBase is a complete, standalone open-source foundation. Individuals and teams can build, deploy, and maintain production apps directly with their existing AI coding tools and engineering pipelines. Add Studio when you want to keep many tasks moving in parallel 24/7, enforce systematic quality checks, or deploy one company-wide platform so every department can build and run its own apps safely.</t-en></p>
+      </div>
+    </details>
+    <details>
+      <summary><t-zh>NocoBase 适合 Vibe Coding 吗？不懂代码的业务人员能用吗？</t-zh><t-en>Does NocoBase work for vibe coding? Can non-technical business users use it?</t-en></summary>
+      <div class="faq-ans">
+        <p><t-zh>适合，且能把自然语言开发的结果真正带入正式生产。用自然语言指挥 Coding Agent 在 NocoBase 项目里写代码，产出的是结构清晰、可审查、可测试的真实源码。对不懂代码的业务人员来说，NocoBase 内置的企业级能力本身开箱即用，可直接配置、审批和日常使用。企业统一部署 Studio 后，业务人员更不用搭开发环境，在电脑或手机上用工作语言提需求、亲自试用验收，通过后自动上线就能直接用。代码仓库、分支、测试和发布全由 Agent 与 Studio 在后台处理。</t-zh><t-en>Yes, and it gives natural-language development a reliable path into production. Describing requirements to a coding agent inside a NocoBase project produces clean, reviewable, testable source code. For non-technical business users, NocoBase's built-in enterprise modules already work out of the box for daily configuration, approvals, and operations. Once your company deploys Studio, business users never need a local dev setup. They describe needs in plain language from desktop or mobile, verify live previews, and let accepted changes auto-deploy straight to production. Agents and Studio handle branches, tests, and releases in the background.</t-en></p>
+      </div>
+    </details>
+    <details>
+      <summary><t-zh>和 NocoBase 2 及传统低代码平台有什么区别？</t-zh><t-en>How is NocoBase 3 different from NocoBase 2 and traditional low-code platforms?</t-en></summary>
+      <div class="faq-ans">
+        <p><t-zh>传统低代码平台和 NocoBase 2 也内置了大量开箱即用的能力，但主要靠人拖拽配置，复杂业务容易碰到上限，应用也依附平台运行。NocoBase 3 延续了开箱即用的理念，但把这些能力做成<strong>既面向 Agent 又面向人</strong>，由 AI 直接编写和维护业务源码。复杂规则、系统集成与定制界面没有上限，源码留在企业自己的仓库里，应用独立运行。既有 NocoBase 2 项目可继续查阅 <a href="https://nocode.docs.nocobase.com/">NocoBase 2 文档</a>，评估升级或迁移时需核对具体功能与依赖。</t-zh><t-en>Traditional low-code platforms and NocoBase 2 also ship with rich built-in capabilities, but they are built primarily for visual drag-and-drop configuration. Complex requirements eventually hit platform ceilings, and apps remain tied to the platform. NocoBase 3 keeps that out-of-the-box depth while rebuilding the foundation for both people and agents, letting AI write and maintain real source code for your business logic. Complex rules, integrations, and custom UIs have no ceiling, the code stays in your repository, and apps run independently. Existing NocoBase 2 projects can continue using the <a href="https://nocode.docs.nocobase.com/">NocoBase 2 documentation</a>. Review specific features and dependencies before planning any migration.</t-en></p>
+      </div>
+    </details>
+    <details>
+      <summary><t-zh>已经有成熟开发框架或历史系统，如何评估和引入 NocoBase？</t-zh><t-en>We already have an established stack or legacy systems. How should we evaluate NocoBase?</t-en></summary>
+      <div class="faq-ans">
+        <p><t-zh>不需要推倒现有技术栈。建议从新立项的业务系统或可独立部署的业务模块切入，用现有技术栈与 NocoBase 分别完成同一需求及后续一次变更，实测对比系统可靠性、自维护代码量、交付周期和交接成本。看到明确增量价值后，再逐步扩大采用范围。</t-zh><t-en>You don't need to replace your existing stack. Start with a new business system or an independently deployable module. Build the same requirement, plus one follow-up change, in both your current stack and NocoBase. Compare system reliability, code you have to maintain, delivery time, and handoff effort, and expand adoption only where the incremental value is clear.</t-en></p>
+      </div>
+    </details>
+    <details>
+      <summary><t-zh>私有部署时，代码、数据和模型安全如何保障？系统上线后还依赖 AI 吗？</t-zh><t-en>How does self-hosting affect code, data, and model security? Do deployed apps still depend on AI?</t-en></summary>
+      <div class="faq-ans">
+        <p><t-zh>基于 NocoBase 开发的业务应用、NocoBase Apps 和 Studio 都支持部署在企业自有环境或纯内网中，业务数据与代码归企业所有。开发阶段使用外部编码工具或云端模型时，发送的上下文取决于所选服务和配置；有严格内网合规要求的企业，可选用支持内网运行的编码工具与本地部署大模型。业务系统上线后独立运行，不再依赖开发时的 AI 编程工具。如果希望 AI 参与日常业务运转，可按需在应用内接入选定模型，并配置业务 Agent 的权限与人工确认规则。</t-zh><t-en>Business apps built on NocoBase, NocoBase Apps, and Studio can all run on your own servers or inside air-gapped networks, keeping code and operational data under your control. During development, whatever context is sent to an external coding tool or model provider depends on the service you choose; teams with strict internal-network policies can use self-hosted models and local-compatible coding tools. Once deployed, apps run independently of the AI coding tools used to build them. If you want AI inside daily operations, connect your chosen model on demand and configure exact permissions and human-confirmation rules for each business agent.</t-en></p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="sec container" id="open">
+  <div class="nb-open">
+    <div>
+      <div class="label"><b>Open source</b></div>
+      <h2 class="h2"><t-zh>开源免费，支持私有部署。</t-zh><t-en>Free, open source, and self-hosted.</t-en></h2>
+      <p class="lead"><t-zh>业务源码保存在企业自己的代码仓库里，发布后独立运行，不依赖开发时的编程工具，也不依赖 Studio。</t-zh><t-en>Your application source code lives in your own repository. Once deployed, every app runs independently without depending on your AI coding tools or Studio.</t-en></p>
+    </div>
+    <div class="nb-community" data-stats-date="{{STATS_DATE}}">
+      <div class="nb-counts">
+        <a href="https://github.com/nocobase/nocobase/stargazers"><strong>{{STARS}}</strong><span><i data-lucide="star"></i>Stars</span></a>
+        <a href="https://github.com/nocobase/nocobase/forks"><strong>{{FORKS}}</strong><span><i data-lucide="git-fork"></i>Forks</span></a>
+        <a href="https://github.com/nocobase/nocobase/releases"><strong>{{RELEASES}}</strong><span><i data-lucide="tag"></i>Releases</span></a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ================= 开始使用 ================= -->
-<section class="sec" id="start">
-  <div class="container">
-    <div class="sec-head">
-      <p class="label"><b><t-zh>开始使用</t-zh><t-en>Get Started</t-en></b></p>
-      <h2 class="h2"><t-zh>选择适合你们的起点。</t-zh><t-en>Choose your starting point.</t-en></h2>
-      <p class="lead"><t-zh>用你手头的编码工具直接从 Core 起步，或部署 Studio 社区版开展团队协作；均可免费开始。</t-zh><t-en>Start directly with Core using your existing coding tools, or deploy Studio Community Edition for team collaboration—both are free to start.</t-en></p>
-    </div>
-    <div class="sec-body">
-      <div class="start3">
-        <div class="scard pro">
-          <div class="hd"><i data-lucide="blocks"></i><b><t-zh>从 Core 起步</t-zh><t-en>Start with Core</t-en></b><span><t-zh>开源免费</t-zh><t-en>Free &amp; Open Source</t-en></span></div>
-          <h3><t-zh>个人开发者与技术评估</t-zh><t-en>For developers &amp; evaluation</t-en></h3>
-          <p><t-zh>几分钟初始化新应用，权限、登录认证、流程、数据库等 30 多项基础能力与统一规范开箱就绪，直接搭配 Claude Code、Codex、Cursor 写业务，无需先部署工作台。</t-zh><t-en>Initialize an app in minutes with 30+ building blocks and consistent standards ready out of the box—build business logic right away with Claude Code, Codex, or Cursor.</t-en></p>
-          <div class="sacts">
-            <button type="button" class="btn btn-pri" command="show-modal" commandfor="qsCoreModal"><t-zh>开发第一个应用</t-zh><t-en>Build First App</t-en><i data-lucide="arrow-right"></i></button>
-            <a class="link" href="https://github.com/nocobase/nocobase" target="_blank" rel="noopener"><t-zh>GitHub</t-zh><t-en>GitHub</t-en><i data-lucide="arrow-up-right"></i></a>
-          </div>
-        </div>
-        <div class="scard">
-          <div class="hd"><i data-lucide="users-round"></i><b><t-zh>从 Studio 起步</t-zh><t-en>Start with Studio</t-en></b><span><t-zh>社区版免费</t-zh><t-en>Free Community</t-en></span></div>
-          <h3><t-zh>团队协作与全流程治理</t-zh><t-en>For teams &amp; workflows</t-en></h3>
-          <p><t-zh>部署社区版工作台，把个人电脑和团队服务器上的编码工具组建成 24 小时工作的 Agent 团队，让业务、IT 与管理层按流程协同交付、验收与沉淀知识。</t-zh><t-en>Deploy Studio Community Edition to organize coding tools into a 24/7 agent team with structured workflows, live preview sign-off, and shared team know-how.</t-en></p>
-          <div class="sacts">
-            <a class="btn btn-sec" href="https://docs.nocobase.com/getting-started/quick-install-studio/" target="_blank" rel="noopener"><t-zh>快速安装 Studio</t-zh><t-en>Quick Install Studio</t-en><i data-lucide="arrow-right"></i></a>
-            <a class="link" href="studio.html"><t-zh>了解工作台</t-zh><t-en>Explore Studio</t-en><i data-lucide="arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="scard">
-          <div class="hd"><i data-lucide="building-2"></i><b><t-zh>专业版与企业版</t-zh><t-en>Pro &amp; Enterprise</t-en></b><span><t-zh>一次买断</t-zh><t-en>One-Time License</t-en></span></div>
-          <h3><t-zh>规模化团队与关键业务</t-zh><t-en>For scaling teams &amp; critical apps</t-en></h3>
-          <p><t-zh>增加多角色与自定义流程、部署审批、企业 SSO、成本控制、项目级质量管理与自动回归闭环、跨环境发布及高可用集群，一次买断、永久授权。</t-zh><t-en>Adds multi-role and custom workflows, deployment approvals, enterprise SSO, cost controls, automated regression with closed-loop fixes, cross-environment promotion, and HA clustering.</t-en></p>
-          <div class="sacts">
-            <a class="btn btn-sec" href="pricing.html"><t-zh>查看版本与价格</t-zh><t-en>View Pricing</t-en><i data-lucide="arrow-right"></i></a>
-            <a class="link" href="contact.html"><t-zh>联系我们</t-zh><t-en>Contact Us</t-en><i data-lucide="arrow-right"></i></a>
-          </div>
-        </div>
-      </div>
+    <div class="nb-actions">
+      <a class="btn btn-pri" href="https://github.com/nocobase/nocobase"><i data-lucide="github"></i><t-zh>在 GitHub 查看源码</t-zh><t-en>View on GitHub</t-en></a>
+      <a class="btn btn-sec" href="https://forum.nocobase.com/"><t-zh>参与社区讨论</t-zh><t-en>Join the forum</t-en><i data-lucide="arrow-up-right"></i></a>
     </div>
   </div>
 </section>
-
 </main>
-
-<dialog class="vmodal" id="videoModal" closedby="any" aria-label="NocoBase">
-  <div class="vbox">
-    <button class="vclose" type="button" aria-label="Close"><i data-lucide="x"></i></button>
-    <div class="vframe" id="videoFrame"></div>
-  </div>
-</dialog>
-
-<script>
-(function () {
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  /* 每种语言是一个单独生成的页面：scripts/build.mjs 写好 window.__lang（zh、en、de……），其他语言另外内联 window.NB_I18N[语言]（脚本里 M() 要用的译文，
-     繁体中文还有界面文字 ui，来自 content/i18n/home.zh-TW.yaml 的 ui）。页面上写死的文字（<t-zh>/<t-en>）和模板里的界面示意在构建时已经换成本页语言。
-     界面示意图（L，以及模板里成对的 <t-zh>/<t-en>）：中文显示中文界面，繁体中文显示繁体中文界面，其他语言显示英文界面。营销文案和结构图换成该语言（M），译文以英文原文为键，缺的显示英文 */
-  var isEn = function () { return window.__lang !== 'zh'; };
-  var isTW = function () { return window.__lang === 'zh-TW'; };
-  var ui = function (zh) { var d = window.NB_I18N && window.NB_I18N['zh-TW']; return (d && d.ui && d.ui[zh]) || zh; };
-  var L = function (zh, en) { return isTW() ? ui(zh) : isEn() ? en : zh; };
-  var tr = function (en) { var d = window.NB_I18N && window.NB_I18N[window.__lang]; return (d && d.strings[en]) || en; };
-  var M = function (zh, en) { return isEn() ? tr(en) : zh; };
-  var trCaps = function (c) { return c.map(function (x) { return [x[0], tr(x[1]), tr(x[2])]; }); };
-  var NAMES_ZH = { WL: '王磊', CS: '陈思', LY: '林悦', ZH: '周航' };
-  var NAMES_EN = { WL: 'Leo Walker', CS: 'Ava Clarke', LY: 'Maya Collins', ZH: 'ethan Zhou' };
-  NAMES_EN.ZH = 'Ethan Cole';
-  var NAME = function (c) { return isTW() ? ui(NAMES_ZH[c]) : isEn() ? NAMES_EN[c] : NAMES_ZH[c]; };
-  var AV = function (c) { return '<span class="av">' + NAME(c).charAt(0) + '</span>'; };
-  var BOT = '<span class="ag"><i data-lucide="bot"></i></span>';
-  var WF = '<span class="ag wf"><i data-lucide="workflow"></i></span>';
-  var LOGO = 'https://static-docs.nocobase.com/logo-nocobase.png';
-  var $ = function (id) { return document.getElementById(id); };
-
-  /* ---------- Studio 侧栏（与产品菜单一致：我的任务、我的 Agent 在最上面） ---------- */
-  function studioSide(active, count) {
-    var it = function (k, ic, t, extra) { return '<a class="it' + (k === active ? ' on' : '') + '"><i data-lucide="' + ic + '"></i>' + t + (extra || '') + '</a>'; };
-    return '<aside class="sb"><div class="brand"><img src="' + LOGO + '" alt=""><span>Studio</span></div>' +
-      it('mine', 'circle-user-round', L('我的任务', 'My issues'), '<em data-k="count">' + count + '</em>') + it('agent', 'messages-square', L('我的会话', 'My sessions')) + it('dash', 'layout-dashboard', L('仪表盘', 'Dashboard')) +
-      '<div class="grp">' + L('开发', 'Build') + '</div>' + it('tasks', 'list-todo', L('任务', 'Issues')) + it('quality', 'shield-check', L('质量', 'Quality')) + it('projects', 'folder-kanban', L('项目', 'Projects')) + it('kb', 'book-open', L('知识库', 'Knowledge')) +
-      '<div class="grp">' + L('发布', 'Release') + '</div>' + it('apps', 'boxes', L('发布', 'Releases')) + it('envs', 'server', L('托管环境', 'Environments')) +
-      '<div class="grp">' + L('Agent 团队', 'Agent Team') + '</div>' + it('agents', 'bot', L('Agent', 'Agents')) + it('rt', 'monitor-cog', L('运行环境', 'Runtimes')) + it('skills', 'sparkles', L('技能', 'Skills')) + '</aside>';
-  }
-
-  /* ---------- 首屏：在「我的 Agent」里说一句需求，Agent 团队并行做完，人验收一次 ---------- */
-  function getREQ() {
-    return L(
-      '按最近 12 个月的合同额把客户分成 A、B、C 三级；如果要更换 A 级客户的负责人，必须经销售经理审批。',
-      'Tier customers into A, B, and C by 12-month contract value; changing a Tier A owner requires Sales Manager approval.'
-    );
-  }
-  /* 会话列表里的任务条：每个任务一段，颜色是任务状态（与线上一致：完成、待验收、进行中、阻塞、待规划） */
-  var SEG = { d: 'done', r: 'review', s: 'started', k: 'blocked', b: 'backlog' };
-  function segs(list) { return list.map(function (k) { return '<i class="' + SEG[k] + '"></i>'; }).join(''); }
-  /* 会话列表第二行很窄：任务数由进度条的格数表示，只在没有任务时写“暂无任务” */
-  function noTasks(n) { return n ? '' : L('暂无任务', 'No issues'); }
-  function sstat(k, n) {
-    if (k === 'need') return '<span class="need">' + L('待你处理 ', 'Needs you ') + (n || 1) + '</span>';
-    if (k === 'run') return '<span class="sst run">' + L('进行中', 'Active') + '</span>';
-    if (k === 'done') return '<span class="sst done">' + L('已完成', 'Done') + '</span>';
-    return '';
-  }
-  function getSESS() {
-    return [
-      { id: 'cur', t: L('新会话', 'New session'), time: '', pj: 'NocoCRM', bar: [], st: '', cur: 1 },
-      { id: 'quote', t: L('报价单导出模板', 'Quote export template'), time: '17:05', pj: 'NocoCRM', bar: ['d', 'r'], st: 'need' },
-      { id: 'board', t: L('商机阶段看板', 'Deal stage board'), time: '16:30', pj: 'NocoCRM', bar: ['s'], st: 'run' },
-      { id: 'q4', t: L('拆分 Q4 权限需求', 'Split Q4 permission scope'), time: '14:12', pj: 'Studio', bar: ['d', 'd', 's', 's', 'b'], st: 'run' },
-      { id: 'night', t: L('夜间工单分派规则', 'Night ticket routing'), time: '11:20', pj: 'NocoSupport', bar: ['s', 'b'], st: 'run' },
-      { id: 'renew', t: L('到期续约提醒', 'Renewal reminders'), time: L('昨天', 'Yesterday'), pj: 'NocoCRM', bar: ['d', 'd', 'd'], st: 'done', y: 1 }
-    ];
-  }
-  function getHTASKS() {
-    return [['CRM-136', L('客户等级字段与数据迁移', 'Tier field and migration')], ['CRM-137', L('每月自动重算等级', 'Monthly re-tiering')], ['CRM-138', L('更换负责人的审批与通知', 'Owner-change approval')]];
-  }
-  function heroFig() {
-    var sess = getSESS();
-    var row = function (x, i) {
-      return (i === 0 ? '<div class="hs-g">' + L('今天', 'Today') + '</div>' : x.y && !sess[i - 1].y ? '<div class="hs-g">' + L('更早', 'Earlier') + '</div>' : '') +
-        '<div class="hs-it' + (x.cur ? ' on' : '') + '" data-s="' + x.id + '"><div class="hs-t"><b class="st-t">' + x.t + '</b><time class="st-time">' + x.time + '</time></div>' +
-        '<div class="hs-m"><span class="pj">' + x.pj + '</span><span class="st-n">' + noTasks(x.bar.length) + '</span><span class="lb"' + (x.bar.length ? '' : ' hidden') + '>' + segs(x.bar) + '</span><span class="st-s">' + sstat(x.st) + '</span></div></div>';
-    };
-    return '<div class="win hwin">' + studioSide('agent', 2) +
-      '<section class="hs"><div class="hs-h">' + L('我的会话', 'My sessions') + '<span class="b"><i data-lucide="plus"></i>' + L('新会话', 'New') + '</span></div><div class="hs-q"><i data-lucide="search"></i>' + L('搜索会话', 'Search sessions') + '</div>' +
-        '<div class="hs-f"><span class="on">' + L('全部', 'All') + '</span><span>' + L('待你确认 1', 'Needs you 1') + '</span><span>' + L('进行中 3', 'Active 3') + '</span></div>' + sess.map(row).join('') +
-        '<div class="hs-arch"><i data-lucide="laptop"></i>' + L('我的电脑', 'My computer') + '<i data-lucide="archive" style="margin-left:14px"></i>' + L('已归档', 'Archived') + '</div></section>' +
-      '<div class="hc"><div class="wtop"><b data-k="title">' + L('新会话', 'New session') + '</b><span class="m">Claude Code · Opus 5.5 · NocoCRM · ' + L('王磊的 Mac', 'Leo’s Mac') + ' <i class="on-dot"></i></span><span class="r"><button type="button" class="replay" data-k="replay" hidden><i data-lucide="rotate-ccw"></i>' + L('重播', 'Replay') + '</button></span></div>' +
-        '<div class="hmsgs" data-k="msgs" aria-live="polite"><div class="hhello" data-k="hello"><span class="ag"><i data-lucide="bot"></i></span><b>' + L('今天想做点什么？', 'What should we build next?') + '</b><span>' + L('描述你的需求，Agent 会帮你理清规则、拆成任务，交给 Agent 团队推进。', 'Describe what you need. Your agent clarifies the rules, breaks the work into issues, and hands them to the agent team.') + '</span></div></div>' +
-        '<div class="hcomp" data-k="comp">' +
-          '<div class="hbox"><div class="t" data-k="draft"><span class="caret"></span></div>' +
-          '<div class="f"><span class="c"><i data-lucide="cpu"></i>Opus 5.5</span><span class="c"><i data-lucide="brain"></i>High</span><span class="c"><i data-lucide="shield"></i>' + L('完整权限', 'Full access') + '</span>' +
-          '<button type="button" class="b p lg" data-k="send"><i data-lucide="arrow-up"></i><span>' + L('发送', 'Send') + '</span></button></div></div></div>' +
-      '</div>' +
-      '<aside class="hp"><div class="wtop"><b>' + L('任务', 'Issues') + ' <span data-k="tcount" class="n">0</span></b><span class="r hsum" data-k="tsum"></span></div><div class="hp-b">' +
-        '<div data-k="tasks"><div class="hempty">' + L('当前会话还没有关联任务。', 'No issues linked to this session yet.') + '</div></div>' +
-        '<div class="hp-sec"><p class="hd">' + L('会话上下文', 'Session') + '</p><dl class="hkv2"><dt>' + L('运行设备', 'Machine') + '</dt><dd>' + L('王磊的 Mac', 'Leo’s Mac') + ' <i class="on-dot"></i></dd><dt>Agent</dt><dd>Claude Code 0.89</dd><dt>' + L('所属项目', 'Project') + '</dt><dd>NocoCRM</dd><dt>' + L('工作目录', 'Folder') + '</dt><dd class="mono">~/code/crm</dd></dl></div>' +
-        '<div class="hp-sec"><p class="hd">' + L('Agent 团队实时状态', 'Agent team status') + '</p><p class="hteam"><span class="spin"></span><span data-k="team">' + L('9 台运行环境 · 21 个任务推进中', '9 runtimes · 21 issues in flight') + '</span></p></div>' +
-      '</div></aside></div>';
-  }
-  function heroTaskRows() {
-    return getHTASKS().map(function (t, i) {
-      return '<div class="ht" data-t="' + i + '"><div class="ht1"><span class="si backlog"></span><b>' + t[1] + '</b><span class="hst">' + L('待规划', 'To plan') + '</span></div><div class="ht2"><span class="id">' + t[0] + '</span><span class="w"></span></div></div>';
-    }).join('');
-  }
-  var CAPK = ['data', 'file', 'org', 'acl', 'wf', 'ai', 'kb', 'mail', 'notify', 'ext', 'ui', 'audit', 'ops'];
-  function getCAPS() {
-    return isEn() ? trCaps([
-      ['database', 'Data Model', 'Tables, fields, relations & migrations'],
-      ['file', 'Files', 'Storage providers, preview & ACL'],
-      ['users', 'Users & Org', 'Accounts, departments & roles'],
-      ['key-round', 'Permissions', 'Pages, actions & records, for people and agents'],
-      ['workflow', 'Workflows', 'Stages, branching & approvals'],
-      ['bot', 'AI & Agents', 'Models, tools & agent runtime'],
-      ['book-open', 'Knowledge', 'Domain docs & scoped retrieval'],
-      ['mail', 'Email', 'Two-way sync tied to records'],
-      ['bell', 'Notifications', 'In-app, email & group chats'],
-      ['plug', 'Integrations', 'APIs, API keys & external DBs'],
-      ['layout-dashboard', 'UI & Views', 'Pages, blocks, nav & i18n'],
-      ['history', 'Records', 'Workflow, approval & agent-run history'],
-      ['wrench', 'Deployment', 'Deploys, upgrades & rollback']
-    ]) : [
-      ['database', '数据建模', '数据表、字段、关联关系与迁移'],
-      ['file', '文件管理', '上传、多端存储、在线预览与权限'],
-      ['users', '用户与组织', '账号体系、部门架构与成员管理'],
-      ['key-round', '权限控制', '页面、操作与数据范围，人与 Agent 同一套'],
-      ['workflow', '工作流与审批', '多阶段流转、条件分支与审批'],
-      ['bot', 'AI 与 Agent', '模型接入、工具调用与 Agent 接口'],
-      ['book-open', '知识库', '业务文档沉淀与受控检索'],
-      ['mail', '邮件互通', '收发邮件并自动关联业务记录'],
-      ['bell', '消息通知', '站内信、邮件与群消息'],
-      ['plug', '外部集成', 'API、API Key 与外部数据库'],
-      ['layout-dashboard', '界面与配置', '页面布局、导航菜单与多语言'],
-      ['history', '处理记录', '流程、审批与 Agent 运行都有记录'],
-      ['wrench', '部署与升级', '部署、升级与回滚']
-    ];
-  }
-  function heroFootHTML() {
-    var caps = getCAPS();
-    return '<div class="base"><div class="base-h"><b><i data-lucide="layers"></i>NocoBase Core</b></div><div class="base-c">' +
-      '<span data-cap="std"><i data-lucide="ruler"></i>' + M('开发规范', 'Standards') + '</span>' +
-      caps.map(function (c, i) { return '<span data-cap="' + CAPK[i] + '"><i data-lucide="' + c[0] + '"></i>' + c[1] + '</span>'; }).join('') + '</div></div>';
-  }
-
-  /* ---------- Studio & Core：三端差异化体验
-     - 桌面端（>1080px 且精细指针）：整块居中吸顶，滚轮滚一下切一项（带左侧 2px 进度条），点击同步跳位
-     - 平板端（641–1080px 或触控大屏）：顶部 2×2 卡片 Tab + 摘要与 ‹ 1/4 › 控制条 + 大图左右滑动切换
-     - 手机端（≤640px）：顶部 4 步胶囊切换 + 原生横向 scroll-snap 滑动卡片 + 100% 原生单栏界面（免缩成小字和横向拖拽） ---------- */
-  var showcases = [];
-  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = matchMedia('(pointer: fine)');
-
-  function initShowcase(prefix) {
-    var runway = document.querySelector('.stv-runway[data-showcase="' + prefix + '"]');
-    if (!runway) return { measure: function () {}, layout: function () {}, sync: function () {} };
-    var pin = runway.querySelector('.stv-pin');
-    var list = runway.querySelector('.stv-tabs');
-    var tabBtns = [].slice.call(list.querySelectorAll('.stv-tab'));
-    var panel = $(prefix + 'Panel');
-    var fig = $(prefix + 'Fig');
-    var cur = tabBtns[0] ? tabBtns[0].dataset.k : '';
-    var maxH = 0, stickyTop = 96, travel = 0, clickLockUntil = 0;
-
-    /* 平板端控制条：显示当前选中项的完整说明 + ‹ 1 / 4 › 切换按钮 */
-    var tabBar = document.createElement('div');
-    tabBar.className = 'stv-tbar';
-    tabBar.innerHTML = '<p class="stv-tbar-d"></p><div class="stv-tbar-nav"><button type="button" class="stv-nb" data-dir="-1" aria-label="' + L('上一项', 'Previous') + '"><i data-lucide="chevron-left"></i></button><span class="stv-cnt-txt mono">1 / ' + tabBtns.length + '</span><button type="button" class="stv-nb" data-dir="1" aria-label="' + L('下一项', 'Next') + '"><i data-lucide="chevron-right"></i></button></div>';
-    panel.parentNode.insertBefore(tabBar, panel);
-
-    /* 手机端专属视图：胶囊切换条 + 原生 scroll-snap 横向滑动卡片 + 底部圆点与翻页 */
-    var mob = document.createElement('div');
-    mob.className = 'stv-mob';
-    mob.innerHTML =
-      '<div class="stv-mob-pills" role="tablist" aria-label="' + (list.getAttribute('aria-label') || '') + '">' +
-        tabBtns.map(function (b, idx) {
-          var title = b.querySelector('b') ? b.querySelector('b').textContent : '';
-          return '<button type="button" class="stv-mpill' + (idx === 0 ? ' on' : '') + '" role="tab" aria-selected="' + (idx === 0) + '" data-i="' + idx + '"><span>0' + (idx + 1) + '</span>' + esc(title) + '</button>';
-        }).join('') +
-      '</div>' +
-      '<div class="stv-mob-track">' +
-        tabBtns.map(function (b, idx) {
-          var title = b.querySelector('b') ? b.querySelector('b').innerHTML : '';
-          var desc = b.querySelector('p') ? b.querySelector('p').innerHTML : '';
-          var tpl = $(prefix + '-' + b.dataset.k);
-          return '<article class="stv-mob-slide" data-i="' + idx + '">' +
-            '<div class="stv-mob-copy"><h3>' + title + '</h3><p>' + desc + '</p></div>' +
-            '<div class="stv-mobile-fig">' + (tpl ? tpl.innerHTML : '') + '</div>' +
-          '</article>';
-        }).join('') +
-      '</div>' +
-      '<div class="stv-mob-foot">' +
-        '<div class="stv-mob-dots">' + tabBtns.map(function (_, idx) { return '<button type="button" class="stv-dot' + (idx === 0 ? ' on' : '') + '" data-i="' + idx + '" aria-label="' + (idx + 1) + '"></button>'; }).join('') + '</div>' +
-        '<div class="stv-tbar-nav"><button type="button" class="stv-nb" data-dir="-1" aria-label="' + L('上一项', 'Previous') + '"><i data-lucide="chevron-left"></i></button><span class="stv-mob-cnt mono">1 / ' + tabBtns.length + '</span><button type="button" class="stv-nb" data-dir="1" aria-label="' + L('下一项', 'Next') + '"><i data-lucide="chevron-right"></i></button></div>' +
-      '</div>';
-    runway.after(mob);
-
-    var mobPills = [].slice.call(mob.querySelectorAll('.stv-mpill'));
-    var mobTrack = mob.querySelector('.stv-mob-track');
-    var mobSlides = [].slice.call(mob.querySelectorAll('.stv-mob-slide'));
-    var mobDots = [].slice.call(mob.querySelectorAll('.stv-dot'));
-    var mobCnt = mob.querySelector('.stv-mob-cnt');
-    var mobCur = 0;
-
-    function syncMobUI(idx) {
-      mobCur = idx;
-      mobPills.forEach(function (p, i) {
-        var on = i === idx;
-        p.classList.toggle('on', on);
-        p.setAttribute('aria-selected', String(on));
-        if (on && window.innerWidth <= 640) p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      });
-      mobDots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
-      mobCnt.textContent = (idx + 1) + ' / ' + tabBtns.length;
-    }
-
-    function goMob(idx) {
-      var n = tabBtns.length;
-      idx = (idx + n) % n;
-      syncMobUI(idx);
-      mobTrack.scrollTo({ left: mobSlides[idx].offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
-    }
-
-    mob.addEventListener('click', function (e) {
-      var p = e.target.closest('.stv-mpill, .stv-dot');
-      if (p) { goMob(+p.dataset.i); return; }
-      var nb = e.target.closest('.stv-nb');
-      if (nb) goMob(mobCur + +nb.dataset.dir);
-    });
-
-    var mobScrollTimer;
-    mobTrack.addEventListener('scroll', function () {
-      clearTimeout(mobScrollTimer);
-      mobScrollTimer = setTimeout(function () {
-        var w = mobTrack.clientWidth || 1;
-        var idx = Math.max(0, Math.min(tabBtns.length - 1, Math.round(mobTrack.scrollLeft / w)));
-        if (idx !== mobCur) syncMobUI(idx);
-      }, 60);
-    }, { passive: true });
-
-    function isPinnedMode() {
-      return window.innerWidth > 1080 && finePointer.matches && !reduceMotion;
-    }
-
-    function updateTabletBar(idx) {
-      var pEl = tabBtns[idx] && tabBtns[idx].querySelector('p');
-      tabBar.querySelector('.stv-tbar-d').innerHTML = pEl ? pEl.innerHTML : '';
-      tabBar.querySelector('.stv-cnt-txt').textContent = (idx + 1) + ' / ' + tabBtns.length;
-    }
-
-    function show(k, focus) {
-      if (!k) return;
-      var changed = k !== cur || !fig.innerHTML;
-      cur = k;
-      var activeIdx = 0;
-      tabBtns.forEach(function (b, i) {
-        var on = b.dataset.k === k;
-        if (on) activeIdx = i;
-        b.setAttribute('aria-selected', String(on));
-        b.tabIndex = on ? 0 : -1;
-        if (!on) b.style.setProperty('--p', '0');
-        if (on && focus) b.focus();
-      });
-      updateTabletBar(activeIdx);
-      if (!changed) return;
-      panel.setAttribute('aria-labelledby', prefix + 'Tab-' + k);
-      var tpl = $(prefix + '-' + k);
-      if (!tpl) return;
-      fig.innerHTML = tpl.innerHTML;
-      var el = fig.firstElementChild;
-      if (el && maxH) el.style.minHeight = maxH + 'px';
-      icons();
-      fit();
-    }
-
-    function layoutRunway() {
-      if (window.innerWidth > 640 && !maxH) { measure(); return; }
-      var pinned = isPinnedMode();
-      runway.classList.toggle('is-pinned', pinned);
-      if (!pinned) {
-        runway.style.minHeight = '';
-        pin.style.top = '';
-        travel = 0;
-        tabBtns.forEach(function (b) { b.style.setProperty('--p', b.dataset.k === cur ? '1' : '0'); });
-        return;
-      }
-      var pinH = pin.offsetHeight;
-      stickyTop = Math.max(84, Math.min(148, Math.round((window.innerHeight - pinH) / 2)));
-      pin.style.top = stickyTop + 'px';
-      /* 每项约 230–280px（约滚轮滚 2 下切换一项，节奏稳、不易一滑错过），4 项共约 1000px */
-      var step = Math.max(230, Math.min(280, Math.round(window.innerHeight * 0.28)));
-      travel = step * tabBtns.length;
-      runway.style.minHeight = (pinH + travel) + 'px';
-    }
-
-    function sync() {
-      if (!isPinnedMode() || travel <= 0 || Date.now() < clickLockUntil) return;
-      var scrolled = stickyTop - runway.getBoundingClientRect().top;
-      if (scrolled <= 0) {
-        show(tabBtns[0].dataset.k);
-        tabBtns[0].style.setProperty('--p', '0');
-        return;
-      }
-      if (scrolled >= travel) {
-        var last = tabBtns[tabBtns.length - 1];
-        show(last.dataset.k);
-        last.style.setProperty('--p', '1');
-        return;
-      }
-      var pos = (scrolled / travel) * tabBtns.length;
-      var idx = Math.min(tabBtns.length - 1, Math.floor(pos));
-      var localP = Math.max(0, Math.min(1, pos - idx));
-      show(tabBtns[idx].dataset.k);
-      tabBtns[idx].style.setProperty('--p', localP.toFixed(3));
-    }
-
-    function measure() {
-      if (window.innerWidth <= 640) { icons(); return; }
-      var max = 0;
-      fig.style.width = fig.closest('.fit').dataset.w + 'px';
-      tabBtns.forEach(function (b) {
-        var tpl = $(prefix + '-' + b.dataset.k);
-        if (!tpl) return;
-        fig.innerHTML = tpl.innerHTML;
-        icons();
-        if (fig.firstElementChild) max = Math.max(max, fig.firstElementChild.offsetHeight);
-      });
-      maxH = max;
-      fig.innerHTML = '';
-      show(cur);
-      layoutRunway();
-      sync();
-    }
-
-    function jumpTo(idx, focus) {
-      var n = tabBtns.length;
-      idx = (idx + n) % n;
-      var k = tabBtns[idx].dataset.k;
-      show(k, focus);
-      if (isPinnedMode() && travel > 0) {
-        clickLockUntil = Date.now() + 650;
-        tabBtns[idx].style.setProperty('--p', '0.35');
-        var targetY = window.scrollY + runway.getBoundingClientRect().top - stickyTop + (idx + 0.35) * (travel / tabBtns.length);
-        window.scrollTo({ top: Math.max(0, Math.round(targetY)), behavior: 'smooth' });
-      }
-    }
-
-    list.addEventListener('click', function (e) {
-      var b = e.target.closest('.stv-tab');
-      if (!b) return;
-      jumpTo(tabBtns.indexOf(b), false);
-    });
-    list.addEventListener('keydown', function (e) {
-      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (!d) return;
-      e.preventDefault();
-      var i = tabBtns.findIndex(function (b) { return b.dataset.k === cur; });
-      jumpTo(i + d, true);
-    });
-    tabBar.addEventListener('click', function (e) {
-      var nb = e.target.closest('.stv-nb');
-      if (!nb) return;
-      var i = tabBtns.findIndex(function (b) { return b.dataset.k === cur; });
-      jumpTo(i + +nb.dataset.dir, false);
-    });
-
-    /* 平板触控：在大图上左右滑动即可切换上一项 / 下一项 */
-    var touchX = 0, touchY = 0;
-    panel.addEventListener('touchstart', function (e) {
-      if (e.touches.length !== 1) return;
-      touchX = e.touches[0].clientX;
-      touchY = e.touches[0].clientY;
-    }, { passive: true });
-    panel.addEventListener('touchend', function (e) {
-      if (!e.changedTouches.length) return;
-      var dx = e.changedTouches[0].clientX - touchX;
-      var dy = e.changedTouches[0].clientY - touchY;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-        var i = tabBtns.findIndex(function (b) { return b.dataset.k === cur; });
-        jumpTo(i + (dx < 0 ? 1 : -1), false);
-      }
-    }, { passive: true });
-
-    var api = { measure: measure, layout: layoutRunway, sync: sync };
-    showcases.push(api);
-    return api;
-  }
-
-  var stvShowcase = initShowcase('stv');
-  var crvShowcase = initShowcase('crv');
-
-  var scrollTicking = false;
-  window.addEventListener('scroll', function () {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    requestAnimationFrame(function () {
-      scrollTicking = false;
-      showcases.forEach(function (sc) { sc.sync(); });
-    });
-  }, { passive: true });
-
-  function renderStaticFigs() {
-    $('heroFig').innerHTML = heroFig();
-    $('heroFoot').innerHTML = heroFootHTML();
-  }
-  renderStaticFigs();
-
-  /* ---------- 首屏演示：在会话里说一句 → Agent 分析、开发、测试 → 人批准上线 ---------- */
-  var hero = $('heroSheet');
-  var hq = function (k) { return hero.querySelector('[data-k="' + k + '"]'); };
-  var SPEED = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.08 : 1;
-  var S = {};
-  var timers = [];
-  var typer, testTimer;
-  function at(ms, fn) { timers.push(setTimeout(fn, ms * SPEED)); }
-  function clearTimers() {
-    while (timers.length) clearTimeout(timers.pop());
-    clearInterval(typer);
-    clearInterval(testTimer);
-  }
-  /* 任务状态同时更新：右栏任务、对话里的任务卡、左栏这条会话的任务条 */
-  var TST = {
-    backlog: { si: 'backlog', zh: '待规划', en: 'To plan', seg: 'b' },
-    progress: { si: 'progress', zh: '进行中', en: 'In progress', seg: 's' },
-    review: { si: 'review', zh: '待验收', en: 'To accept', seg: 'r' },
-    done: { si: 'review', zh: '已完成', en: 'Done', seg: 'd' }
-  };
-  S.ts = [];
-  function sessRow(id) { return hero.querySelector('[data-s="' + id + '"]'); }
-  function setSess(id, o) {
-    var r = sessRow(id);
-    if (!r) return;
-    if (o.t) r.querySelector('.st-t').textContent = o.t;
-    if (o.time) r.querySelector('.st-time').textContent = o.time;
-    if (o.bar) { var lb = r.querySelector('.lb'); lb.hidden = !o.bar.length; lb.innerHTML = segs(o.bar); r.querySelector('.st-n').textContent = noTasks(o.bar.length); }
-    if (o.st !== undefined) r.querySelector('.st-s').innerHTML = sstat(o.st, o.n);
-  }
-  function setTask(i, st, who) {
-    S.ts[i] = st;
-    var d = TST[st], row = hero.querySelector('[data-t="' + i + '"]');
-    row.querySelector('.si').className = 'si ' + d.si;
-    row.querySelector('.hst').textContent = L(d.zh, d.en);
-    row.querySelector('.hst').className = 'hst ' + st;
-    if (who !== undefined) row.querySelector('.w').innerHTML = who;
-    var c = hq('cs' + i);
-    if (c) { c.textContent = L(d.zh, d.en); c.className = 'hst ' + st; }
-    setSess('cur', { bar: S.ts.map(function (s) { return TST[s].seg; }) });
-    var n = { progress: 0, review: 0, done: 0, backlog: 0 };
-    S.ts.forEach(function (s) { n[s]++; });
-    hq('tsum').textContent = [n.done && n.done + ' ' + L('完成', 'done'), n.review && n.review + ' ' + L('待验收', 'to accept'), n.progress && n.progress + ' ' + L('进行中', 'active'), n.backlog && n.backlog + ' ' + L('待规划', 'to plan')].filter(Boolean).join(' · ');
-    icons();
-  }
-  var RUN = function (text) { return '<span class="spin"></span><span>' + text + '</span>'; };
-  function setInbox(n) { hq('count').textContent = n; }
-  function show(k) { hero.querySelectorAll('[data-k="' + k + '"]').forEach(function (n) { n.hidden = false; }); }
-  /* 会话消息：新内容出现时滚到底 */
-  function down() { var m = hq('msgs'); m.scrollTop = m.scrollHeight; }
-  function node(cls, html) { var el = document.createElement('div'); el.className = cls; el.innerHTML = html; return el; }
-  function put(el) { hq('msgs').appendChild(el); icons(); down(); return el; }
-  function day(t) { put(node('day', t)); }
-  function me(text, time) { put(node('hm me', '<div class="hb">' + esc(text) + '</div><span class="hw">' + time + '</span>')); }
-  function say(av, who, time) { return put(node('hm', av + '<div class="body"><div class="who"><b>' + who + '</b>' + time + '</div></div>')); }
-  function part(msg, cls, html) { var el = node(cls, html); msg.querySelector('.body').appendChild(el); icons(); down(); return el; }
-  /* 任务进展回到会话：一行，不加装饰 */
-  function note(icon, text, time) { return put(node('hnote', '<i data-lucide="' + icon + '"></i><span>' + text + '</span><time>' + time + '</time>')); }
-  /* 底座上亮起正在使用的能力；用过的保持浅色 */
-  function useCap(key) {
-    hero.querySelectorAll('.base-c .on').forEach(function (n) { n.classList.remove('on'); n.classList.add('used'); });
-    if (key) { var c = hero.querySelector('[data-cap="' + key + '"]'); c.classList.remove('used'); c.classList.add('on'); }
-  }
-
-  /* 页面打开后把需求一个字一个字打进输入框，打完停 5 秒，删掉再打，一直循环到访客点「发送」；
-     整句都在输入框里时「发送」才亮。减少动态效果时直接显示整句，不循环 */
-  function typeReq() {
-    var d = hq('draft'), send = hq('send'), txt = getREQ(), i = 0, dir = 1, hold = 0;
-    if (!d || S.started) return;
-    clearInterval(typer);
-    var draw = function () { d.innerHTML = esc(txt.slice(0, i)) + '<span class="caret"></span>'; send.classList.toggle('hot', i === txt.length); };
-    if (SPEED < 1) { i = txt.length; draw(); return; }
-    typer = setInterval(function () {
-      if (hold > 0) { hold--; return; }
-      if (dir > 0) {
-        i++;
-        if (i >= txt.length) { dir = -1; hold = 120; }
-      } else {
-        i = Math.max(0, i - 3);
-        if (i === 0) { dir = 1; hold = 15; }
-      }
-      draw();
-    }, 42);
-  }
-  function start() {
-    if (S.started) return;
-    S.started = true;
-    clearInterval(typer);
-    var send = hq('send');
-    send.disabled = true;
-    send.classList.remove('hot');
-    hq('comp').classList.add('sent');
-    hq('draft').className = 't ph';
-    hq('draft').textContent = L('回复，或说下一件事… 用 # 提到任务', 'Reply, or start the next thing… # to mention an issue');
-    hq('hello').remove();
-    day(L('周二', 'Tuesday'));
-    me(getREQ(), '18:20');
-    hq('title').textContent = L('客户分级', 'Customer tiering');
-    setSess('cur', { t: L('客户分级', 'Customer tiering'), time: '18:20' });
-
-    /* 1 我的 Agent 读代码和知识库，说清规则，建任务 */
-    at(800, function () {
-      S.cc = say(BOT, 'Claude Code', '18:21');
-      S.tool = part(S.cc, 'tool', '<i data-lucide="chevron-right"></i><span>' + L('读了 5 个文件 · 知识库 1 篇 · 项目记忆 2 条', 'Read 5 files · 1 knowledge doc · 2 project memories') + '</span><span class="d"><span class="spin"></span></span>');
-      useCap('kb');
-    });
-    at(2100, function () {
-      S.tool.querySelector('.d').innerHTML = '';
-      useCap();
-      part(S.cc, 'tx', L('规则这样定：', 'The rules:') +
-        '<ul><li>' + L('近 12 个月合同额满 100 万为 A 级，20–100 万为 B 级，其余为 C 级，每月 1 日重算', 'A: ≥ $1M in 12 months; B: $200k–$1M; C: the rest. Recalculated on the 1st') + '</li><li>' + L('更换 A 级客户的负责人要销售经理审批，用现成的审批工作流', 'Changing a Tier A owner needs the sales manager’s approval, on the existing approval workflow') + '</li></ul>');
-      part(S.cc, 'mem', '<i data-lucide="lightbulb"></i><span>' + L('按项目记忆，改等级字段前先跑数据迁移', 'Per project memory: migrate data before changing the tier field') + '</span>');
-      part(S.cc, 'tx', L('拆成 3 个任务，你确认后交给 Agent 团队执行：', 'Here’s the plan as 3 issues. Confirm and the agent team takes over:'));
-    });
-    at(3300, function () {
-      var t = getHTASKS();
-      part(S.cc, 'hcard', '<div class="ch"><i data-lucide="list-checks"></i>' + L('已创建 3 个任务', 'Created 3 issues') + '<span class="r">NocoCRM</span></div>' +
-        t.map(function (x, i) { return '<div class="trow2"><i data-lucide="square-check"></i><span class="id">' + x[0] + '</span><b>' + x[1] + '</b><span class="hst" data-k="cs' + i + '">' + L('待规划', 'To plan') + '</span></div>'; }).join('') +
-        '<div class="cf"><button type="button" class="b p invite long" data-k="go"><i data-lucide="play"></i><span>' + L('方案确认，开始执行', 'Confirm plan & start') + '</span></button><span class="b">' + L('先不开始', 'Not yet') + '</span></div>');
-      hq('tasks').innerHTML = heroTaskRows();
-      hq('tcount').textContent = '3';
-      S.ts = ['backlog', 'backlog', 'backlog'];
-      setTask(0, 'backlog');
-      setSess('cur', { st: 'need' });
-    });
-  }
-
-  /* 人确认方案后，Agent 团队才开始执行 */
-  function go() {
-    var b = hq('go');
-    if (!b || b.disabled || S.going) return;
-    S.going = true;
-    b.disabled = true;
-    b.className = 'b done';
-    if (b.nextElementSibling) b.nextElementSibling.remove();
-    b.innerHTML = '<i data-lucide="check"></i><span>' + L('已确认，交给 Agent 团队', 'Confirmed · handed to the agent team') + '</span>';
-    icons();
-    /* 2 Agent 团队按统一的开发规范并行开发、测试，再换一家模型做代码评审，进展回到会话。固定节拍推进，每次只亮起一项底座能力，看得清 */
-    var BEAT = 1700;
-    var dev = function (who, srv, zh, en) { return RUN(who + ' · ' + srv + ' ' + L(zh, en)); };
-    [
-      function () { note('play', L('调度 Agent 开始执行：3 个任务交给 3 个 Agent 并行', 'Coordinator started: 3 issues to 3 agents in parallel'), '18:23'); setSess('cur', { st: 'run' }); useCap('std'); },
-      function () { setTask(0, 'progress', dev('Codex · GPT-5.5', 'Server 02', '正在开发', 'building')); useCap('data'); },
-      function () { setTask(1, 'progress', dev('OpenCode · DeepSeek V4', 'Server 03', '正在开发', 'building')); useCap('wf'); },
-      function () { setTask(2, 'progress', dev('Codex · GPT-5.5', 'Server 05', '正在开发', 'building')); useCap('acl'); },
-      function () { setTask(0, 'progress', dev('Claude · Sonnet 5.5', 'Server 02', '正在测试 14 项', 'running 14 tests')); useCap('ui'); setSess('board', { bar: ['r'], st: 'need' }); setInbox(3); },
-      function () { setTask(0, 'progress', dev('Claude · Opus 5.5', 'Server 02', '代码评审（换一家模型）', 'code review by another model')); useCap('std'); },
-      function () {
-        setTask(0, 'review', L('测试 14/14 · 评审通过', 'Tests 14/14 · review passed'));
-        note('circle-check', L('CRM-136 字段与迁移完成：测试 14/14，评审通过', 'CRM-136 field and migration: tests 14/14, review passed'), '19:40');
-        useCap();
-      },
-      function () { setTask(2, 'progress', dev('Codex · GPT-5.5', 'Server 05', '正在接入审批通知', 'wiring approval alerts')); useCap('notify'); setSess('q4', { bar: ['d', 'd', 'd', 's', 'b'] }); },
-      function () { setTask(1, 'progress', dev('Claude · Sonnet 5.5', 'Server 03', '正在测试 12 项', 'running 12 tests')); useCap('org'); },
-      function () {
-        setTask(1, 'review', L('测试 12/12 · 评审通过', 'Tests 12/12 · review passed'));
-        note('circle-check', L('CRM-137 每月重算完成：测试 12/12，评审通过', 'CRM-137 monthly re-tiering: tests 12/12, review passed'), '21:05');
-        useCap();
-      },
-      function () { setTask(2, 'progress', dev('Claude · Sonnet 5.5', 'Server 05', '正在测试 9 项', 'running 9 tests')); useCap('audit'); setSess('night', { bar: ['r', 's'], st: 'need' }); setInbox(4); },
-      function () {
-        setTask(2, 'review', L('测试 9/9 · 评审通过', 'Tests 9/9 · review passed'));
-        note('circle-check', L('CRM-138 审批与通知完成：测试 9/9，评审通过', 'CRM-138 approval and alerts: tests 9/9, review passed'), '22:10');
-        useCap();
-      },
-      /* 3 第二天早上：Agent 附上验收清单和截图，只有验收轮到人 */
-      function () {
-        day(L('周三', 'Wednesday'));
-        S.ask = say(BOT, 'Claude Code', '09:02');
-        part(S.ask, 'tx', L('3 个任务都已完成，测试 35/35 通过，代码评审通过。我在预览环境里走了一遍验收场景，截图都附上了，建议验收。', 'All 3 issues are done: 35/35 tests pass and code review passed. I walked through the acceptance scenarios in preview and attached screenshots. I recommend accepting.'));
-        /* 和 Studio 段「有理有据做决策」那张图是同一份清单（6 项，4 项附截图），这里节选 3 项 */
-        var rows = [[L('合同额 100 万分到 A 级', '$1M lands in Tier A'), 1], [L('更换 A 级客户负责人时提交审批', 'Changing a Tier A owner asks for approval'), 1], [L('每月 1 日自动重算等级', 'Tiers recalculate on the 1st'), 0]];
-        part(S.ask, 'hcard hrep', '<div class="ch"><i data-lucide="list-checks"></i>' + L('验收清单', 'Acceptance checklist') + '<span class="r">' + L('6 / 6 通过', '6 / 6 passed') + '</span></div>' +
-          '<div class="cb">' + rows.map(function (r) { return '<div class="rk"><i data-lucide="circle-check"></i><span>' + r[0] + '</span>' + (r[1] ? '<em><i data-lucide="image"></i>' + L('截图', 'Shot') + '</em>' : '') + '</div>'; }).join('') +
-          '<div class="mo">' + L('另有 3 项 · 测试 35/35 · 代码评审通过（换一家模型）', '3 more · tests 35/35 · reviewed by another model') + '</div></div>' +
-          '<div class="cf"><button type="button" class="b p invite long" data-k="approve"><i data-lucide="check"></i><span>' + L('验收通过', 'Accept & Ship') + '</span></button><span class="b">' + L('退回修改', 'Request Changes') + '</span></div>');
-        setSess('cur', { st: 'need', time: '09:02' });
-        setInbox(5);
-      }
-    ].forEach(function (f, i) { at(400 + i * BEAT, f); });
-  }
-
-  /* 4 人验收，调度 Agent 发布，上线后庆祝一下 */
-  function approve() {
-    var b = hq('approve');
-    if (!b || b.disabled) return;
-    b.disabled = true;
-    b.classList.remove('invite');
-    b.innerHTML = '<span class="spin"></span><span>' + L('处理中…', 'Working…') + '</span>';
-    setInbox(4);
-    [0, 1, 2].forEach(function (i) { at(500 + i * 400, function () { setTask(i, 'done', L('已合并', 'Merged')); }); });
-    at(1900, function () {
-      note('rocket', L('已合并 · v1.8.0 按你的批准发布到生产', 'Merged · v1.8.0 is deploying to production with your approval'), '09:06');
-      setSess('cur', { st: 'run', time: '09:06' });
-      useCap('ops');
-    });
-    at(4400, function () {
-      [0, 1, 2].forEach(function (i) { setTask(i, 'done', L('生产 ✓ 1.8.0', 'Production ✓ 1.8.0')); });
-      setSess('cur', { st: 'done' });
-      note('lightbulb', L('Claude Code 记下 1 条项目记忆：重算等级前先排除已作废的合同', 'Claude Code saved a project memory: drop voided contracts before re-tiering'), '09:07');
-      useCap('audit');
-      at(1500, function () { useCap(); });
-      b.className = 'b done';
-      b.innerHTML = '<i data-lucide="check"></i>' + L('已验收', 'Accepted');
-      if (b.nextElementSibling) b.nextElementSibling.remove();
-      celebrate();
-      hq('replay').hidden = false;
-    });
-  }
-  /* 收尾：三行对回定义「Agent 写代码、做执行，NocoBase 提供底座和治理能力，人来做决策」，配上这一次的数字 */
-  function celebrate() {
-    var used = [].filter.call(hero.querySelectorAll('.base-c [data-cap]'), function (n) { return n.dataset.cap !== 'std' && (n.classList.contains('used') || n.classList.contains('on')); }).length;
-    var row = function (cls, ic, zh, en, dzh, den) { return '<li class="' + cls + '"><i data-lucide="' + ic + '"></i><b>' + M(zh, en) + '</b><span>' + M(dzh, den).replace('{n}', used) + '</span></li>'; };
-    var card = put(node('hfin',
-      '<div class="hd"><span class="ic"><i data-lucide="party-popper"></i></span><div><b>' + M('v1.8.0 已上线', 'v1.8.0 is live') + '</b><span>' + M('客户分级已进入生产 · 可回滚到上一版本', 'Customer tiering is in production · roll back anytime') + '</span></div><time>09:08</time></div>' +
-      '<ul>' +
-        row('r-hu', 'user-check', '人提需求、做决策', 'People define needs and make decisions', '你做了 2 次决定', 'You made 2 decisions') +
-        row('r-ag', 'bot', 'Agent 写代码、做执行', 'Agents write code and execute', '3 个任务 · 35 项测试 · 3 轮代码评审', '3 issues · 35 tests · 3 code reviews') +
-        row('r-nb', 'layers', 'NocoBase 确保系统可靠、过程可控', 'NocoBase keeps systems reliable and under control', '用到 {n} 项底座能力 · 统一开发规范 · 测试、评审、验收三道检查', '{n} building blocks · one set of dev standards · tests, review, and sign-off') +
-      '</ul>'));
-    if (SPEED < 1) return;
-    var box = hero.getBoundingClientRect(), r = card.getBoundingClientRect();
-    var cx = r.left - box.left + r.width / 2, cy = r.top - box.top + r.height / 2;
-    var colors = ['var(--pass)', 'var(--brand)', 'var(--human)', 'var(--agent)', 'oklch(0.7 0.16 25)'];
-    var html = '';
-    for (var i = 0; i < 44; i++) {
-      var ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 190;
-      html += '<i style="left:' + cx + 'px;top:' + cy + 'px;--c:' + colors[i % colors.length] + ';--x:' + Math.round(Math.cos(ang) * dist) + 'px;--y:' + Math.round(Math.sin(ang) * dist * 0.75 - 40) + 'px;--r:' + Math.round(Math.random() * 720 - 360) + 'deg;animation-delay:' + Math.round(Math.random() * 120) + 'ms"></i>';
-    }
-    var fx = document.createElement('div');
-    fx.className = 'confetti';
-    fx.innerHTML = html;
-    hero.appendChild(fx);
-    setTimeout(function () { fx.remove(); }, 2600);
-  }
-  function replay() {
-    clearTimers();
-    $('heroFig').innerHTML = heroFig();
-    $('heroFoot').innerHTML = heroFootHTML();
-    S = {};
-    icons();
-    fit();
-    typeReq();
-  }
-  hero.addEventListener('click', function (e) {
-    if (e.target.closest('[data-k="send"]')) start();
-    else if (e.target.closest('[data-k="go"]')) go();
-    else if (e.target.closest('[data-k="approve"]')) approve();
-    else if (e.target.closest('[data-k="replay"]')) replay();
-  });
-
-  /* ---------- 演示视频：打开时才加载，关闭时停止播放。VIDEO 按当前语言给出视频地址（mp4，或 YouTube / Bilibili 的嵌入地址）。
-     品牌片每种语言一版，在 static-docs 上：nocobase-3-<语言>.mp4（zh、en、de、es、fr、pt、ru、id、vi、zh-TW、ja、ko） ---------- */
-  var VIDEO = function () { return 'https://static-docs.nocobase.com/nocobase-3-' + (window.__lang || 'en') + '.mp4'; };
-  var modal = $('videoModal'), frame = $('videoFrame');
-  function videoHTML() {
-    var v = VIDEO();
-    if (!v) return '<div class="vempty"><i data-lucide="circle-play"></i><span>' + M('演示视频即将上线', 'Demo video coming soon') + '</span></div>';
-    if (/\.(mp4|webm)(\?|$)/.test(v)) return '<video src="' + v + '" controls controlslist="nodownload" autoplay playsinline></video>';
-    return '<iframe src="' + v + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
-  }
-  $('videoBtn').addEventListener('click', function () { frame.innerHTML = videoHTML(); icons(); modal.showModal(); });
-  modal.addEventListener('close', function () { frame.innerHTML = ''; });
-  modal.addEventListener('click', function (e) {
-    if (e.target.closest('.vclose')) { modal.close(); return; }
-    if (!('closedBy' in HTMLDialogElement.prototype) && e.target === modal) {
-      var r = modal.getBoundingClientRect();
-      var inside = r.top <= e.clientY && e.clientY <= r.top + r.height && r.left <= e.clientX && e.clientX <= r.left + r.width;
-      if (!inside) modal.close();
-    }
-  });
-
-  /* ---------- 图纸等比缩放 ---------- */
-  /* 手机上（视口窄于 640px）界面图最小按 PAN_MIN 倍显示，字不会小到看不清；超出屏幕的部分左右滑动查看。
-     初始位置停在界面主体：有 data-focus（设计稿横坐标）就用它，否则跳过最左侧的导航栏 */
-  var PAN_MIN = 0.72;
-  function panHint(box, on) {
-    var h = box.nextElementSibling;
-    if (!h || !h.classList.contains('pan-hint')) {
-      if (!on) return;
-      h = document.createElement('p');
-      h.className = 'pan-hint';
-      h.innerHTML = '<i data-lucide="move-horizontal"></i><t-zh>左右滑动查看完整界面</t-zh><t-en>Swipe to see the full screen</t-en>';
-      box.after(h);
-      if (window.lucide) lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
-    }
-    h.hidden = !on;
-  }
-  function fit() {
-    var narrow = window.innerWidth < 640;
-    /* 手机上首屏演示只留中间的对话栏，按 460 宽排，不用左右滑 */
-    var hf = $('heroSheet').querySelector('.fit'), hw = hf.querySelector('.hwin');
-    hf.dataset.w = narrow ? 460 : 1120;
-    if (hw) hw.classList.toggle('solo', narrow);
-    var capH = Math.max(480, Math.min(640, window.innerHeight - 150));
-    document.querySelectorAll('.fit').forEach(function (box) {
-      var inner = box.querySelector('.fit-in'), w = +box.dataset.w;
-      var clip = inner.parentNode !== box ? inner.parentNode : null;
-      inner.style.width = w + 'px';
-      /* 可滑动时容器向两侧多出的宽度正好是内边距，减掉后就是版心宽度 */
-      var cs = getComputedStyle(box);
-      var s = (box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / w;
-      if (!box.hasAttribute('data-up') && !box.closest('.sheet')) s = Math.min(1, s);
-      var pan = narrow && s < PAN_MIN;
-      if (pan) s = PAN_MIN;
-      /* 桌面上图纸里的大图不超过一屏：高度超过 640px 或「窗口高度 − 导航与留白」时等比缩小，水平居中 */
-      var ih = inner.offsetHeight, capped = false;
-      if (!narrow && box.closest('.sheet') && ih * s > capH) { s = capH / ih; capped = true; }
-      inner.style.marginLeft = capped ? Math.floor((box.clientWidth - w * s) / 2) + 'px' : '';
-      box.classList.toggle('pan', pan);
-      if (pan && !clip) { clip = document.createElement('div'); clip.className = 'fit-clip'; box.insertBefore(clip, inner); clip.appendChild(inner); }
-      if (!pan && clip) { box.insertBefore(inner, clip); clip.remove(); clip = null; }
-      inner.style.transform = s !== 1 ? 'scale(' + s + ')' : '';
-      var h = Math.ceil(inner.offsetHeight * s);
-      if (clip) { clip.style.width = Math.ceil(w * s) + 'px'; clip.style.height = h + 24 + 'px'; }
-      box.style.height = h + (pan ? 24 : 0) + 'px';
-      if (pan && !box.dataset.panned) {
-        var side = inner.querySelector('.sb, .sx-side');
-        var f = box.dataset.focus ? +box.dataset.focus : (side && side.getBoundingClientRect().left - inner.getBoundingClientRect().left < 4 ? side.offsetWidth : 0);
-        box.scrollLeft = f * s;
-        box.dataset.panned = '1';
-      }
-      panHint(box, pan);
-    });
-  }
-  function icons() { if (window.lucide) lucide.createIcons({ attrs: { 'aria-hidden': 'true' } }); }
-
-  icons();
-  stvShowcase.measure();
-  crvShowcase.measure();
-  fit();
-  setTimeout(typeReq, 700);
-  window.addEventListener('resize', function () {
-    fit();
-    showcases.forEach(function (sc) { sc.layout(); sc.sync(); });
-  });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { stvShowcase.measure(); crvShowcase.measure(); fit(); });
-  window.addEventListener('load', function () { fit(); showcases.forEach(function (sc) { sc.layout(); sc.sync(); }); });
-})();
-</script>

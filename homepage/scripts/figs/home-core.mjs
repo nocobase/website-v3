@@ -1,10 +1,9 @@
-// 首页 Core 段：四条核心特色各一张图，左侧点/滑特色、右侧换图（880 宽，与 Studio 段统一窗口比例与克制配色）。
+// 旧版底座页仍然引用这四张图。
 //   blocks  30 多项现成、可靠的基础能力：对照 Core 系统设置界面（左侧能力导航 + 文件存储读写自检与企业 SSO）
 //   arch    架构统一，长期稳定迭代：新建应用目录（Core 提供 vs Agent 编写）与随底座发布的开发技能
 //   ai      业务系统自带 AI 能力：业务 Agent 调度、AI 知识库与关键操作由人确认
 //   ops     开源、持续维护，业务系统独立运行：应用底座状态、定时任务与代码配置来源、独立运行与命令行升级
-// 写进 content/pages/home.html 的 <!-- CORETPL --> 标记之间（<template id="crv-…">），样式写在 src/styles/site.css 的 /* HOME-CORE */ 标记之间；
-// 同一批图也写成 content/pages/snips/crv*.html。
+// 写进 content/pages/snips/，样式写在 src/styles/site.css 的 /* HOME-CORE */ 标记之间；
 // 用法（在 homepage 目录下）：node scripts/figs/home-core.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -845,14 +844,7 @@ function replaceOnce(s, a, b) {
 }
 
 const CSS_RE = /\/\* HOME-CORE \*\/\n[\s\S]*?\/\* \/HOME-CORE \*\/\n/g;
-const tpls = FIGS.map(([k, v]) => `<template id="crv-${k}">${v}</template>`).join('');
-
-const p = join(CONTENT, 'pages', 'home.html');
-let s = readFileSync(p, 'utf8'), n;
-[s, n] = subn(/<!-- CORETPL -->[\s\S]*?<!-- \/CORETPL -->/g, '<!-- CORETPL -->' + tpls + '<!-- /CORETPL -->', s);
-if (n !== 1) throw new Error('content/pages/home.html 里没有 <!-- CORETPL --> 标记');
-writeFileSync(p, s, 'utf8');
-
+let n;
 const snipdir = join(CONTENT, 'pages', 'snips');
 const capitalize = k => k.charAt(0).toUpperCase() + k.slice(1).toLowerCase();
 for (const [k, v] of FIGS) writeFileSync(join(snipdir, `crv${capitalize(k)}.html`), v, 'utf8');

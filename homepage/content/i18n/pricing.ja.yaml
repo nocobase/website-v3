@@ -5,7 +5,7 @@ notes: |-
   vibe coding = バイブコーディング；self-hosted = セルフホスト；at a glance = ひと目でわかる；make the call = 判断する
   ページ用語：エディション名 Community、Professional、Enterprise は訳さない；価格は米ドル（8,000 米ドル）；信创数据库は簡体字中国語版のみ
 title: エディションと価格 — NocoBase 3
-description: Core とすべての Solution アプリは無料のオープンソース、Studio Community エディションは無料で利用できます（2 種類の組み込みワークフロー付き）。Professional は 8,000 米ドルの買い切りで、チームガバナンス、カスタムワークフロー、1 年間のアップデートと技術サポートが含まれます。Enterprise は個別見積もりです。
+description: NocoBase とすべての Solution アプリは無料のオープンソース、Studio Community エディションは無料で利用できます（2 種類の組み込みワークフロー付き）。Professional は 8,000 米ドルの買い切りで、チームガバナンス、カスタムワークフロー、1 年間のアップデートと技術サポートが含まれます。Enterprise は個別見積もりです。
 strings:
   "001": 無料で始めて、<span class="m">一度の購入でずっと使える。</span>
   "002": オープンソース

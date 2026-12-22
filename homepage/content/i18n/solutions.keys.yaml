@@ -3,8 +3,8 @@ meta:
     zh: NocoBase Solution — 开源业务应用，AI 驱动，开箱即用
     en: NocoBase Solution — Open-source business apps, AI-driven and ready out of the box
   description:
-    zh: NocoBase Solution 是由 Agent 驱动的、基于 Core 构建的一系列企业业务应用，Agent 做大部分执行工作，人只做关键决策。
-    en: NocoBase Solution is a line of agent-driven business apps built on Core.
+    zh: NocoBase Solution 是由 Agent 驱动的、基于 NocoBase 构建的一系列企业业务应用，Agent 做大部分执行工作，人只做关键决策。
+    en: NocoBase Solution is a line of agent-driven business apps built on NocoBase.
 items:
   "000":
     en: Open-source business apps. <span class="m">AI-driven, ready out of the box.</span>
@@ -14,6 +14,7 @@ items:
     en: NocoBase Solution is a line of agent-driven business apps built on Core. Agents do most of the work, and people make only the key decisions.
     zh: NocoBase Solution 是由 Agent 驱动的、基于 Core 构建的一系列企业业务应用，Agent 做大部分执行工作，人只做关键决策。
     where: phero
+    unused: true
   "002":
     en: Free and open source
     zh: 开源免费
@@ -243,6 +244,7 @@ items:
     en: Every app is built on NocoBase Core, with its consistent architecture and reliable foundation, so you can have a coding agent customize it.
     zh: 基于 NocoBase Core 开发，具备统一的架构和可靠的底座，可以让 Coding Agent 对它们进行定制开发。
     where: customize
+    unused: true
   "058":
     en: Deploy and run
     zh: 部署即用
@@ -271,6 +273,7 @@ items:
     en: Solution apps are built on NocoBase Core
     zh: Solution 建在 NocoBase Core 上
     where: customize
+    unused: true
   "065":
     en: "Customize as a team of people and agents: NocoBase Studio"
     zh: 团队和 Agent 一起定制：NocoBase Studio
@@ -291,6 +294,7 @@ items:
     en: Core and every Solution app are free, open source, and ready for production.
     zh: Core 和所有 Solution 开源免费，可以直接用于生产。
     where: open
+    unused: true
   "070":
     en: Self-hosted
     zh: 私有部署
@@ -299,6 +303,7 @@ items:
     en: Core, Solution, and Studio all run on your own servers. Your code and data belong to you.
     zh: Core、Solution 和 Studio 都部署在企业自己的服务器上，代码和数据归企业所有。
     where: open
+    unused: true
   "072":
     en: Your choice of models and agents
     zh: 模型与 Agent 自由选择
@@ -335,14 +340,17 @@ items:
     en: Build your own system on Core
     zh: 用 Core 开发自己的系统
     where: start
+    unused: true
   "081":
     en: Agents use Core’s ready-made building blocks and build only what is specific to your business.
     zh: Agent 使用 Core 的现成能力，只开发企业自己的业务部分。
     where: start
+    unused: true
   "082":
     en: Explore Core
     zh: 了解 Core
     where: start
+    unused: true
   "083":
     en: Commercial
     zh: 商业版
@@ -443,3 +451,35 @@ items:
     en: One problem, one task. Every customer who asked hears back.
     zh: 同一个问题只跟进一次，问过的客户一个不落。
     where: phero
+  "105":
+    en: NocoBase Solution is a line of agent-driven business apps built on NocoBase. Agents do most of the work, and people make only the key decisions.
+    zh: NocoBase Solution 是由 Agent 驱动的、基于 NocoBase 构建的一系列企业业务应用，Agent 做大部分执行工作，人只做关键决策。
+    where: phero
+  "106":
+    en: Every app is built on NocoBase, with its consistent architecture and reliable foundation, so you can have a coding agent customize it.
+    zh: 基于 NocoBase 开发，具备统一的架构和可靠的底座，可以让 Coding Agent 对它们进行定制开发。
+    where: customize
+  "107":
+    en: Solution apps are built on NocoBase
+    zh: Solution 建在 NocoBase 上
+    where: customize
+  "108":
+    en: NocoBase and every Solution app are free, open source, and ready for production.
+    zh: NocoBase 和所有 Solution 开源免费，可以直接用于生产。
+    where: open
+  "109":
+    en: NocoBase, Solution, and Studio all run on your own servers. Your code and data belong to you.
+    zh: NocoBase、Solution 和 Studio 都部署在企业自己的服务器上，代码和数据归企业所有。
+    where: open
+  "110":
+    en: Build your own system on NocoBase
+    zh: 用 NocoBase 开发自己的系统
+    where: start
+  "111":
+    en: Agents use NocoBase’s ready-made building blocks and build only what is specific to your business.
+    zh: Agent 使用 NocoBase 的现成能力，只开发企业自己的业务部分。
+    where: start
+  "112":
+    en: Explore NocoBase
+    zh: 了解 NocoBase
+    where: start

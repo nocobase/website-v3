@@ -5,7 +5,7 @@ notes: |-
   vibe coding = vibe coding；self-hosted = autoalojado；make the call = decidir；at a glance = de un vistazo
   页面用语：版本名 Community、Professional、Enterprise 不译；价格用美元（8.000 USD）；信创数据库只在中文版列出
 title: Ediciones y precios — NocoBase 3
-description: Core y todas las apps de Solution son gratuitos y de código abierto, y la edición Community de Studio es gratuita (con dos flujos integrados). Professional cuesta 8.000 USD en pago único con gobernanza de equipo, flujos personalizados y 1 año de actualizaciones y soporte. Enterprise se cotiza según tus necesidades.
+description: NocoBase y todas las apps de Solution son gratuitos y de código abierto, y la edición Community de Studio es gratuita (con dos flujos integrados). Professional cuesta 8.000 USD en pago único con gobernanza de equipo, flujos personalizados y 1 año de actualizaciones y soporte. Enterprise se cotiza según tus necesidades.
 strings:
   "001": Empieza gratis. <span class="m">Compra una vez, úsalo para siempre.</span>
   "002": Código abierto

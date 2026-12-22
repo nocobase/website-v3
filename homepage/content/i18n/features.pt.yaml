@@ -1,0 +1,793 @@
+notes: |-
+  Português（巴西，você）
+  术语：foundation = base；coding agent = agente de código；business logic = lógica de negócio；
+  role = papel；row-level = em nível de linha / por linha；step-up verification = verificação adicional；
+  reorg = reorganização；delegation = delegação；handover = transferência；mailbox = caixa de e-mail；
+  data layer = camada de dados；knowledge base = base de conhecimento；audit log = log de auditoria；
+  key ring = anel de chaves；multi-tenant = multi-tenant；staging = homologação
+title: Todos os recursos · NocoBase
+description: Mais de 30 recursos corporativos comprovados já integrados à base. Desenvolvedores e agentes de código usam tudo diretamente e focam na lógica de negócio.
+strings:
+  "000": Todos os recursos
+  "001": Mais de 30 recursos corporativos comprovados já integrados à base. Desenvolvedores e agentes de código usam tudo diretamente e focam na lógica de negócio.
+  "002": Identidade e colaboração
+  "003": Dados, IA e automação
+  "004": Arquitetura, extensões e operações
+  "005": Autenticação
+  "006": Gestão de usuários, SSO corporativo, LDAP, 2FA, passkeys e chaves de API prontos para usar.
+  "007": Usuários, convites e sessões
+  "008": SSO corporativo, OIDC, login social e LDAP
+  "009": 2FA, passkeys e verificação adicional
+  "010": Login de dispositivo via CLI e chaves de API
+  "011": Permissões
+  "012": Permissões de página, ação, linha e campo aplicadas de forma uniforme para pessoas, chaves de API e agentes.
+  "013": RBAC de páginas e ações
+  "014": Escopos em nível de linha e permissões de campo
+  "015": Regras padrão, de compartilhamento e de restrição
+  "016": Revisão antes de salvar e checagem de permissões
+  "017": Organização
+  "018": Um diretório compartilhado de departamentos e linhas de reporte usado em formulários, permissões e aprovações.
+  "019": Departamentos, membros e acumulação de funções
+  "020": Gestores diretos com prevenção de ciclos
+  "021": Organogramas, gráficos de reporte e importação via Excel
+  "022": Planos de reorganização, comparação de versões e histórico de alterações
+  "023": Aprovações
+  "024": Um motor de aprovações versionado com designer visual, entrega via Git, delegação e pré-revisão por agentes.
+  "025": Designer visual e fluxos como código
+  "026": Central de aprovações, delegação e transferência
+  "027": Ramificações, votação e simulação
+  "028": Dados externos e pré-revisão por agentes
+  "029": E-mail e notificações
+  "030": Caixas de e-mail pessoais e da equipe integradas, central unificada de notificações e entrega multicanal.
+  "031": Caixas de e-mail pessoais e da equipe
+  "032": Central de notificações e preferências
+  "033": E-mail, SMS, Feishu e DingTalk
+  "034": Caixa de entrada no app, Web Push e atualizações em tempo real
+  "035": Banco de dados
+  "036": Uma única camada de dados e migrações versionadas em 8 bancos de dados, além de conexões seguras com bancos externos já existentes.
+  "037": Camada de dados unificada e múltiplas conexões
+  "038": Migrações versionadas e rollbacks
+  "039": 8 bancos de dados, incluindo Dameng, KingbaseES e OceanBase
+  "040": Explorador somente leitura, backups e restaurações
+  "041": Armazenamento e arquivos
+  "042": Armazenamento local e em objetos, controle de acesso por registro, prévia no navegador, extração local de texto e impressão Office.
+  "043": Disco local, S3 e Alibaba Cloud OSS
+  "044": Acesso por registro e downloads assinados
+  "045": Prévia no navegador e extração local
+  "046": Impressão em Word, Excel e PowerPoint
+  "047": IA e agentes
+  "048": Provedores de modelos unificados, agentes de negócio, registros de execução e base de conhecimento versionada — sempre dentro das permissões do usuário.
+  "049": Provedores de modelos na nuvem e locais
+  "050": Agentes de negócio, sessões e registros de execução
+  "051": Permissões herdadas e aprovação humana
+  "052": Agent Runner, ACP Bridge e base de conhecimento
+  "053": Automação e tarefas
+  "054": Ciclos de vida declarativos de registros, tarefas agendadas, filas persistentes e mensageria transacional para confiabilidade em várias instâncias.
+  "055": Ciclos de vida declarativos e subprocessos
+  "056": Tarefas agendadas, histórico e novas tentativas
+  "057": Filas persistentes, outbox/inbox e RabbitMQ
+  "058": Locks distribuídos e limites globais de taxa
+  "059": Plugins e extensibilidade
+  "060": Arquitetura modular de plugins com eject de código por página ou API e reaproveitamento entre projetos.
+  "061": Plugins modulares reaproveitados entre projetos
+  "062": Eject granular por página ou API
+  "063": TypeScript full-stack, i18n e CLI do app
+  "064": Skills sincronizadas por versão e testes isolados
+  "065": Multi-app e multi-tenant
+  "066": Apps com múltiplos portais, workspace multi-app com SSO da plataforma, hospedagem central e multi-tenant pronto para usar.
+  "067": Portais de negócio isolados em um único app
+  "068": Workspace multi-app e SSO da plataforma
+  "069": Hospedagem central e nós de execução
+  "070": Plataforma multi-tenant com instância isolada
+  "071": Auditoria e alta disponibilidade
+  "072": Logs de auditoria imutáveis por requisição, rotação de chaves, atualizações com rollback automático e pilha completa de alta disponibilidade com Redis.
+  "073": Logs de auditoria no banco, mascaramento e exportação
+  "074": Políticas de retenção e anel de chaves de criptografia
+  "075": Atualizações padronizadas com rollback automático
+  "076": Prontidão para cluster e pilha Redis HA
+  "077": Autenticação completa para software de negócio, de senhas e SSO corporativo a LDAP, passkeys e chaves de API.
+  "078": Instalar com agente
+  "079": Ler a documentação
+  "080": Usuários e convites
+  "081": Convide membros em lote por e-mail e gerencie contas e sessões.
+  "082": Login com senha
+  "083": Regras de senha configuráveis, autocadastro e recuperação por e-mail.
+  "084": SSO e login social
+  "085": Suporte a OIDC com modelos prontos para Google, GitHub, Microsoft e provedores corporativos.
+  "086": LDAP / Active Directory
+  "087": Conecte o diretório corporativo, mapeie grupos para papéis e teste direto na interface.
+  "088": Autenticação em dois fatores
+  "089": Apps autenticadores TOTP com códigos de recuperação de uso único.
+  "090": Passkeys
+  "091": Login WebAuthn com impressão digital, Face ID ou chaves de segurança.
+  "092": Login de dispositivo via CLI
+  "093": Fluxo OAuth de dispositivo para terminais, aprovado no navegador.
+  "094": Chaves de API pessoais e de sistema
+  "095": Chaves pessoais respeitam os direitos do usuário; chaves de sistema mantêm integrações contínuas.
+  "096": Verificação adicional
+  "097": Exija nova verificação antes de exportações, exclusões ou ações críticas.
+  "098": Conecte o diretório que sua empresa já usa
+  "099": Conecte Okta, Microsoft Entra ID ou qualquer provedor OIDC com configuração guiada, ou sincronize o Active Directory via LDAP mapeando grupos direto para papéis.
+  "100": SSO corporativo
+  "101": Teste de conexão LDAP
+  "102": Gestão de usuários e sessões
+  "103": Administradores desativam contas e revogam sessões ativas na hora. Os membros também veem os dispositivos conectados e podem encerrar a sessão de um notebook ou celular perdido.
+  "104": Conta e segurança
+  "105": Chaves de API e login pela linha de comando
+  "106": Chaves pessoais concedem apenas um subconjunto das permissões que o usuário já tem. Integrações contínuas, como sincronização com ERP, usam chaves de sistema que continuam funcionando se alguém sair da empresa, e ferramentas CLI fazem login via fluxo de dispositivo aprovado no navegador.
+  "107": Chaves de API
+  "108": Login pela linha de comando
+  "109": Verificação adicional para ações sensíveis
+  "110": Exija um código por SMS ou passkey antes de ações sensíveis, como exportar dados de clientes ou desativar um tenant. Cada verificação vale somente para aquela ação.
+  "111": Feito para agentes
+  "112": Use com seu agente de código
+  "113": Seu agente de código lê as skills de autenticação para configurar login e verificação adicional no padrão certo, mantendo todos os segredos em variáveis de ambiente.
+  "114": Permita que todos entrem com o Active Directory e atribua o grupo Sales-East ao papel Representante de Vendas. Exija um código por SMS antes de qualquer pessoa exportar a lista de clientes.
+  "115": verificação de configuração aprovada; todas as 7 etapas de conexão LDAP passaram
+  "116": Manual
+  "117": Usuários
+  "118": Recursos relacionados
+  "119": Controle de acesso aplicado no servidor, de páginas e ações até linhas e campos individuais, compartilhado por pessoas, chaves de API e agentes.
+  "120": Acesso a páginas
+  "121": Páginas sem permissão somem da navegação e URLs diretas são bloqueadas.
+  "122": Permissões de operação
+  "123": Permissões granulares de visualizar, criar, editar, aprovar e exportar por módulo.
+  "124": Escopos de dados em nível de linha
+  "125": Filtre linhas por responsável, departamento, subdepartamentos ou condições personalizadas.
+  "126": Permissões de campo
+  "127": Defina campos de leitura e escrita de forma independente para cada operação.
+  "128": Acesso padrão
+  "129": Escopo base de dados aplicado a novos papéis sem configuração manual.
+  "130": Regras de compartilhamento
+  "131": Compartilhe registros que atendam a critérios com pessoas ou papéis específicos.
+  "132": Regras de restrição
+  "133": Limites rígidos de acesso que prevalecem sobre qualquer permissão de papel ou regra de compartilhamento.
+  "134": Checagem de permissões
+  "135": Rastreie camada por camada por que um usuário ou chave pode ou não executar uma ação.
+  "136": Fronteiras unificadas
+  "137": Um único motor de políticas para pessoas, chaves e agentes, com travas exclusivas para humanos.
+  "138": Na mesma tabela de pedidos, representantes veem apenas os próprios pedidos, gerentes veem o departamento e líderes de filial veem toda a região. Os filtros rodam na consulta ao banco, então interface, API, exportações e agentes retornam sempre os mesmos registros.
+  "139": Escopos em nível de linha
+  "140": O acesso por linha combina três camadas. Acesso padrão e regras de compartilhamento ampliam a visibilidade onde necessário, enquanto regras de restrição definem um teto rígido que sempre prevalece.
+  "141": Regra de compartilhamento
+  "142": Revise alterações de permissão antes de salvar
+  "143": Antes de salvar edições em papéis, revise cada concessão, remoção e mudança de escopo em um diff claro, com permissões de alto risco destacadas à parte.
+  "144": Depure acessos em um só lugar
+  "145": Escolha qualquer usuário ou chave de API, selecione um recurso e uma ação, e rastreie exatamente por que o acesso é permitido ou negado, junto com os registros alcançáveis.
+  "146": Uma única fronteira para pessoas, chaves e agentes
+  "147": Chaves pessoais respeitam os direitos do titular, chaves de sistema têm seu próprio conjunto de permissões e agentes online herdam as permissões do usuário ativo. Ações marcadas como exclusivas para humanos permanecem fechadas para chaves e agentes.
+  "148": Seu agente de código lê a skill de autorização e declara recursos, ações e escopos de linha no padrão oficial, sem middleware de permissão escrito à mão.
+  "149": Representantes de vendas podem visualizar e editar apenas os próprios clientes e pedidos; gerentes de vendas veem todos os pedidos do seu departamento e subordinados. O cancelamento de pedido deve ser confirmado por uma pessoa no navegador.
+  "150": "checagem de autorização: 0 problemas; representante de vendas vê apenas os seus 3 pedidos"
+  "151": Papéis e permissões
+  "152": Agentes online
+  "153": Mantenha um único diretório da empresa para departamentos e linhas de reporte, conectado diretamente a formulários, permissões de dados e roteamento de aprovações.
+  "154": Diretório de departamentos
+  "155": Hierarquia sem limite de níveis, com um ou mais responsáveis por departamento.
+  "156": Função principal e funções acumuladas
+  "157": Vincule membros a vários departamentos com cargos e lideranças independentes.
+  "158": Gestores diretos
+  "159": Defina linhas de reporte matriciais além da hierarquia de departamentos.
+  "160": Prevenção de ciclos
+  "161": Impede automaticamente cadeias circulares de reporte ao escolher gestores.
+  "162": Importação em lote via Excel
+  "163": Valide a planilha inteira antes e aplique todas as alterações de forma atômica.
+  "164": Organograma e gráfico de reporte
+  "165": Foque em qualquer ramo e exporte os gráficos como imagem.
+  "166": Planos de reorganização
+  "167": Prepare rascunhos de mudanças estruturais, rode validações e agende a data de entrada em vigor.
+  "168": Histórico de versões e comparação
+  "169": Inspecione qualquer versão anterior em modo somente leitura e compare as mudanças no gráfico.
+  "170": Histórico de alterações e exportação
+  "171": Registro legível de cada mudança, pesquisável e exportável.
+  "172": Mantenha uma vez, use em tudo
+  "173": Departamentos nos pedidos, escopos de "meu departamento e subordinados" e aprovações por "gestor do departamento" leem todos do mesmo diretório. Mova uma pessoa uma vez e todas as regras ficam sincronizadas.
+  "174": Departamentos e membros
+  "175": Importação via Excel
+  "176": Reporte por departamento e matricial
+  "177": Linhas sólidas seguem os departamentos e linhas tracejadas acompanham gestores diretos, com verificação de ciclos integrada. As aprovações sobem por esse mesmo grafo de reporte.
+  "178": Gráfico de reporte
+  "179": Escolher gestor direto
+  "180": Planeje reorganizações antes que entrem em vigor
+  "181": Desenhe reorganizações em rascunho enquanto edições do dia a dia continuam sendo incorporadas. Rode verificações de integridade, agende a data de virada e faça rollback completo se precisar.
+  "182": Histórico de versões e comparações visuais
+  "183": Cada mudança organizacional salva uma versão. Abra qualquer retrato anterior em modo somente leitura, compare com a estrutura atual no gráfico ou exporte o histórico completo.
+  "184": Comparar versões
+  "185": Histórico de alterações
+  "186": Seu agente de código lê a skill de departamentos para conectar campos de departamento, escopos de dados e roteamento por gestor no padrão oficial.
+  "187": Adicione um campo de departamento aos pedidos, preenchido por padrão com o departamento principal do criador. Gerentes de vendas veem apenas os pedidos do seu departamento, e pedidos acima de US$ 500 mil passam pelo líder do departamento e depois pelo gestor direto.
+  "188": "12 testes passaram: gerente de vendas vê apenas os pedidos do seu departamento"
+  "189": Organograma e reporte
+  "190": Desenhe fluxos de aprovação visualmente, edite com um agente ou publique via Git, com versionamento rigoroso para não afetar solicitações em aberto.
+  "191": Designer de fluxos
+  "192": Central de aprovações
+  "193": Definições e motor
+  "194": Esquemas de formulário ficam travados por versão, com roteamento e acesso garantidos no servidor.
+  "195": Designer visual de fluxos
+  "196": Alterne entre canvas, lista de etapas, hooks de eventos e código do fluxo.
+  "197": Entrega baseada em Git
+  "198": Guarde fluxos como código no Git, rode testes automáticos e ative manualmente.
+  "199": Ramificações e votação
+  "200": Direcione conforme os valores do formulário, com votação por unanimidade, percentual ou quórum.
+  "201": Interface personalizada por etapa
+  "202": Renderize uma página React personalizada em qualquer etapa quando o formulário padrão não bastar.
+  "203": Fontes de dados externas
+  "204": Aprove registros em tabelas externas de ERP e grave o resultado de volta.
+  "205": Um só lugar para tarefas pendentes, solicitações enviadas, histórico e itens em cópia.
+  "206": Delegação e transferência
+  "207": Delegue aprovações durante ausências e transfira tarefas em aberto em lote em desligamentos.
+  "208": Pré-revisão por agentes
+  "209": Agentes de negócio conferem o contexto e sinalizam riscos antes; as pessoas decidem.
+  "210": Desenhe no canvas ou edite com um agente
+  "211": Arraste etapas e configure regras visualmente, ou diga ao agente o que mudar em linguagem natural. Ele atualiza o fluxo e salva um rascunho para sua revisão.
+  "212": Fluxos versionados que protegem solicitações em aberto
+  "213": Cada versão publicada é imutável, então solicitações em andamento seguem na versão em que começaram. Simule novos caminhos, revise o diff e ative manualmente quando estiver pronto.
+  "214": Simular
+  "215": Revisar antes de ativar
+  "216": Roteamento flexível, votação e permissões por etapa
+  "217": Resolva aprovadores a partir do diretório organizacional e das linhas de reporte com regras flexíveis de votação. O acesso aos campos é validado no servidor em cada etapa, e qualquer etapa pode exibir uma página personalizada.
+  "218": Lista de etapas
+  "219": Página personalizada da etapa
+  "220": Conecte sistemas externos e grave o resultado de volta
+  "221": Execute aprovações diretamente sobre registros em bancos de dados externos. Consulte limites de crédito antes do envio e grave o status final de volta no ERP automaticamente.
+  "222": Delegação e transferência de tarefas
+  "223": Defina um substituto antes de sair de férias para encaminhar novas tarefas automaticamente. Quando alguém sai ou muda de função, administradores transferem todas as tarefas abertas em lote para nada travar.
+  "224": Seu agente de código lê as skills de aprovação, escreve fluxos como arquivos no repositório e testa cada ramificação com casos de teste em JSON.
+  "225": Atualize a aprovação de grandes pedidos para que descontos acima de 15% passem pela análise de preço do Financeiro com 60% de aprovação antes de chegar ao diretor-geral. Após aprovado, mude o status do pedido no ERP para Em produção.
+  "226": 6 casos passaram; candidato V3 pronto para revisão e ativação no designer
+  "227": Incorpore caixas de e-mail pessoais e da equipe dentro do app, junto com uma central unificada de notificações por e-mail, SMS, IM e push.
+  "228": Caixas de e-mail
+  "229": Caixa de entrada e push
+  "230": Caixas de e-mail pessoais
+  "231": Conecte Gmail, Microsoft 365 ou qualquer servidor IMAP/SMTP.
+  "232": Caixas de e-mail da equipe
+  "233": Veja conversas da equipe inteira por domínio do cliente, em modo somente leitura para líderes.
+  "234": Sincronização retomável
+  "235": A sincronização com checkpoints retoma de onde parou após reinicializações.
+  "236": Envio confiável
+  "237": Envios agendados no servidor com retentativas idempotentes que nunca enviam duas vezes.
+  "238": Central de notificações
+  "239": Gerencie modelos, canais de entrega e logs em um só lugar.
+  "240": Preferências do usuário
+  "241": Cada usuário escolhe os canais por tipo de notificação; alertas obrigatórios permanecem ativos.
+  "242": Entrega multicanal
+  "243": Entregue por e-mail via SMTP/Resend, SMS, Feishu e DingTalk.
+  "244": Caixa de entrada e Web Push
+  "245": Notificações push em navegadores desktop e mobile, com links diretos para agir em aprovações.
+  "246": WebSocket em tempo real
+  "247": Atualizações instantâneas da caixa de entrada e contagem de não lidas via WebSocket, sem polling.
+  "248": Conversas com clientes direto no registro
+  "249": Páginas de pedidos e clientes listam conversas por domínio e destacam mensagens ligadas àquele registro. Líderes podem consultar todo o histórico da equipe com o cliente em modo somente leitura.
+  "250": E-mails no pedido
+  "251": Sincronização retomável e envio idempotente
+  "252": Cada página sincronizada é gravada junto com seu checkpoint, então reinicializações retomam sem lacunas. E-mails enviados carregam uma chave de idempotência para que retentativas após timeout nunca dupliquem o envio.
+  "253": Logs de sincronização
+  "254": Envio idempotente
+  "255": Entregue do jeito que cada usuário prefere
+  "256": Quando um evento de negócio dispara, cada destinatário recebe o alerta no idioma preferido e nos canais escolhidos, enquanto alertas críticos continuam travados como obrigatórios.
+  "257": Logs completos de entrega e retentativas seguras
+  "258": Cada destinatário e canal gera seu próprio registro de log. Endereços aparecem mascarados na interface, mas podem ser buscados por completo, e entregas com falha podem ser reenviadas com motivo registrado.
+  "259": Seu agente de código lê as skills de e-mail e notificações para chamar notify() e MailClient, e nunca conecta uma caixa de e-mail nem envia e-mails reais sem permissão.
+  "260": Quando um pedido for enviado, notifique o vendedor responsável conforme suas preferências de canal e envie um e-mail ao contato do cliente. Exiba as conversas de e-mail com esse cliente na página de detalhes do pedido.
+  "261": "9 testes passaram: eventos duplicados de envio ainda notificam apenas uma vez"
+  "262": Visão geral das caixas de e-mail
+  "263": Notificações
+  "264": Uma camada de dados para 8 bancos de dados, de SQLite e PostgreSQL a Oracle e Dameng. Evolua tabelas do app com migrações e conecte bancos existentes sem alterá-los.
+  "265": Oito motores de banco de dados
+  "266": SQLite, PostgreSQL, MySQL, SQL Server, Oracle, Dameng, KingbaseES e OceanBase.
+  "267": Camada de dados unificada
+  "268": Uma única API para repositórios, consultas e transações em todos os bancos.
+  "269": Bancos de dados externos
+  "270": Leia e grave registros em bancos externos bloqueando DDL e migrações.
+  "271": Migrações versionadas
+  "272": Mudanças de esquema versionadas no Git, reversíveis ou marcadas explicitamente como irreversíveis.
+  "273": Locks e checksums
+  "274": Locks evitam execuções simultâneas; checksums detectam alterações no histórico.
+  "275": Explorador somente leitura
+  "276": Inspecione modelos lógicos lado a lado com colunas físicas, chaves e índices.
+  "277": Credenciais isoladas
+  "278": Hosts, usuários e senhas nunca chegam ao navegador ou à API.
+  "279": Backups atômicos
+  "280": Empacote bancos gerenciados e arquivos em um único arquivo verificado com SHA-256.
+  "281": Restaurações reversíveis
+  "282": Tira um snapshot do estado atual antes, rejeita arquivos incompatíveis e faz rollback em caso de erro.
+  "283": Conecte bancos de ERP e CRM existentes com segurança
+  "284": Conecte quantos bancos de dados seu app precisar. Conexões gerenciadas externamente leem e gravam registros enquanto bloqueiam completamente DDL e migrações.
+  "285": Conexões
+  "286": Aplicando migrações
+  "287": Migrações versionadas em todos os ambientes
+  "288": Mudanças de esquema ficam como arquivos de migração no Git. Cada ambiente mantém seu próprio registro e aplica apenas as migrações pendentes no deploy.
+  "289": Modelos lógicos e esquemas físicos juntos
+  "290": Inspecione campos e relações do app ao lado das colunas reais, chaves estrangeiras, índices e restrições — em modo somente leitura e atualizável a qualquer momento.
+  "291": Oito bancos de dados, uma única base de código
+  "292": Todos os oito motores ficam atrás da mesma camada de acesso a dados. Trocar de banco para atender a um cliente ou requisito de conformidade é uma mudança de configuração, não uma reescrita.
+  "293": Backups atômicos e restaurações seguras
+  "294": Os backups empacotam todos os bancos gerenciados e armazenamentos de arquivos em um único arquivo verificado. Se qualquer etapa falhar, nada é gravado. As restaurações fazem snapshot do estado atual antes e revertem tudo em caso de erro.
+  "295": Backups
+  "296": Restaurar
+  "297": Seu agente de código lê a skill nocobase-db para seguir as convenções de migração, escrever rollbacks e respeitar os limites de esquema em bancos externos.
+  "298": "Crie as tabelas de contratos e pagamentos com pagamentos vinculados a contratos e um índice por contrato e data de pagamento. Depois conecte o banco Oracle do ERP como erp: apenas leitura/escrita de dados, sem alterações de esquema."
+  "299": "main: 2 migrações aplicadas; erp ignorado (gerenciado externamente)"
+  "300": Atualização
+  "301": Guarde contratos, faturas e anexos em disco local, S3 ou OSS, com controle de acesso por registro, prévia no navegador, extração local de texto e impressão Office.
+  "302": Uploads e anexos
+  "303": Anexe arquivos a qualquer tabela com barra de progresso, retentativas e cancelamento.
+  "304": Vários discos de armazenamento
+  "305": Use disco local, buckets compatíveis com S3 e Alibaba Cloud OSS lado a lado.
+  "306": ACLs em nível de registro
+  "307": Valide permissões do registro antes do download e gere URLs assinadas de curta duração.
+  "308": Testes reais de disco
+  "309": "Verificação em quatro etapas: gravar, ler de volta, URL assinada e excluir."
+  "310": Prévia no navegador
+  "311": Visualize imagens, PDFs, mídia, Word, Excel e PowerPoint direto no navegador.
+  "312": Extração local de texto
+  "313": Extraia texto de documentos em workers isolados no seu servidor, sem APIs externas.
+  "314": Impressão com modelos Office
+  "315": Preencha modelos Word, Excel ou PowerPoint a partir de registros em arquivos originais ou PDF.
+  "316": Limpeza transacional
+  "317": Gravações de negócio que falham removem automaticamente os arquivos enviados.
+  "318": Incluído nos backups
+  "319": Arquivos gerenciados e bancos de dados compartilham o mesmo backup verificado.
+  "320": Acesso vinculado ao registro de negócio
+  "321": Anexos sensíveis só podem ser baixados pela rota do registro pai. Cada requisição verifica se quem chama pode ver aquele registro, então links encaminhados nunca burlam permissões.
+  "322": Anexos do pedido
+  "323": Recursos
+  "324": Combine disco local, S3 e OSS livremente
+  "325": Mantenha arquivos do dia a dia em disco local, contratos no S3 e faturas no Alibaba Cloud OSS no mesmo app. Ao trocar o disco padrão, novos uploads vão para lá enquanto arquivos antigos seguem acessíveis.
+  "326": Visualize documentos Office com segurança no navegador
+  "327": Arquivos Word, Excel e PowerPoint renderizam direto no navegador, sem serviços externos de visualização. Formatos com suporte a scripts, como HTML e SVG, nunca são renderizados inline.
+  "328": Extração de texto isolada no próprio servidor
+  "329": Documentos PDF e Office são convertidos em Markdown dentro de workers locais isolados para busca na base de conhecimento e agentes, mantendo todos os arquivos na sua infraestrutura.
+  "330": Gere documentos a partir de modelos Office
+  "331": Monte confirmações, contratos e extratos direto no Word, Excel ou PowerPoint e preencha-os com um ou vários registros em formato original ou PDF.
+  "332": Impressão por modelo
+  "333": Modelos de impressão
+  "334": Seu agente de código lê as skills de armazenamento e impressão por modelo para configurar repositórios de arquivos e rotas de download protegidas por permissão.
+  "335": Adicione anexos de contrato à página do pedido no disco contracts, liberando o download apenas para quem pode ver o pedido. Inclua um botão “Baixar confirmação do pedido” que preenche nosso modelo Word em PDF.
+  "336": "14 testes passaram: usuários sem acesso ao pedido recebem 403 nos anexos"
+  "337": Armazenamento de arquivos
+  "338": Base de conhecimento
+  "339": Provedores de modelos integrados, agentes de negócio e base de conhecimento versionada. Os agentes cuidam da rotina dentro das permissões do usuário e pausam para aprovação em ações críticas.
+  "340": Serviços de modelos unificados
+  "341": Configure modelos de chat, embedding e rerank, na nuvem ou locais, em um só lugar.
+  "342": Agentes de negócio
+  "343": Configure cada agente com suas próprias skills, modelo e ferramentas permitidas.
+  "344": Sessões com contexto
+  "345": Abra ao lado de qualquer tela com o registro ativo anexado automaticamente.
+  "346": Execuções agendadas e por evento
+  "347": Rode por agendamento ou eventos de negócio e grave os resultados de volta nos registros.
+  "348": Registros de execução e consumo
+  "349": Inspecione transcrições completas, prompts, contagem de tokens e custos de cada execução.
+  "350": Permissões limitadas ao usuário
+  "351": O acesso efetivo é a interseção entre o escopo do agente e os direitos do usuário.
+  "352": Confirmação humana
+  "353": Ferramentas sensíveis pausam antes de rodar e aguardam o aceite do solicitante.
+  "354": Agent Runner e ACP Bridge
+  "355": Conecte runtimes de agentes de código em servidores remotos ou notebooks locais.
+  "356": Base de conhecimento versionada
+  "357": Espaços, busca, citações e revisão; agentes leem e propõem edições, sem nunca sobrescrever.
+  "358": Coloque agentes de negócio para cuidar da rotina
+  "359": Um agente de vendas redige respostas para clientes, um agente de aprovações faz a pré-revisão de pedidos e um agente de análise prepara o resumo das 8h. Cada execução registra transcrição completa, duração e custo em tokens.
+  "360": Agentes
+  "361": Log de execução
+  "362": Limites rigorosos de permissão
+  "363": Um agente só alcança o que tanto o próprio escopo quanto as permissões do usuário ativo permitem. Quando um gerente regional chama um agente, ele vê apenas os registros daquela região.
+  "364": Confirmação humana em ações sensíveis
+  "365": Ferramentas marcadas para confirmação pausam antes de executar e mostram a ação exata ao solicitante. Após a aprovação, conferem novamente os dados mais recentes antes de rodar, e as decisões finais ficam sempre com pessoas.
+  "366": Traga seus próprios modelos e runtimes
+  "367": Gerencie LLMs na nuvem e Ollama local lado a lado, direcionando trabalhos sensíveis como revisão de contratos somente para modelos locais. Rode agentes de código nos seus servidores ou nos notebooks da equipe.
+  "368": Serviços de modelos
+  "369": Runtimes
+  "370": Base de conhecimento versionada com revisão
+  "371": Organize políticas e documentos em espaços onde cada salvamento gera uma versão. Os agentes pesquisam e citam documentos livremente, enquanto alterações passam por proposta de revisão antes da publicação.
+  "372": Seu agente de código lê a skill de agentes para registrar agentes de negócio, objetos de contexto, ferramentas e regras de confirmação pelos pontos de extensão padrão.
+  "373": Faça o Agente de Aprovações pré-revisar toda aprovação de pedido conferindo pagamentos do cliente, estoque e prazos de entrega, anexando suas notas. Ele pode enviar e-mail aos clientes pedindo documentos faltantes, mas o solicitante precisa confirmar cada e-mail antes.
+  "374": "9 testes passaram: nenhum e-mail sai antes da confirmação do solicitante"
+  "375": Visão geral dos agentes
+  "376": Gerencie transições de estado com ciclos de vida declarativos, apoiados por tarefas agendadas, filas persistentes e mensageria transacional consistentes em reinicializações e clusters.
+  "377": Ciclo de vida do pedido
+  "378": Agendamentos
+  "379": Ciclos de vida de registros
+  "380": Declare estados, transições e validações diretamente no código.
+  "381": Ramificação condicional
+  "382": Direcione fluxos dinamicamente conforme os campos do registro.
+  "383": Subprocessos
+  "384": Dispare fluxos filhos em paralelo e conclua o fluxo pai segundo a política definida.
+  "385": Tarefas agendadas
+  "386": Jobs cron com fuso horário, garantidos para disparar uma única vez no cluster.
+  "387": Histórico e novas tentativas
+  "388": Veja gatilho, duração e erros de cada execução, com reenvio em um clique.
+  "389": Fila persistente de tarefas
+  "390": Atrasos, prioridades e retentativas que sobrevivem a reinicializações.
+  "391": Mensageria transacional
+  "392": Entrega outbox/inbox garante publicação após o commit e processamento sem duplicidade.
+  "393": Integração com RabbitMQ
+  "394": Confirmações de publicação, reconexão automática e filas de mensagens mortas.
+  "395": Locks e limites de taxa
+  "396": Locks distribuídos nomeados e limitação de taxa em todo o cluster.
+  "397": Ciclos de vida declarativos com transições seguras
+  "398": Cada etapa e transição válida fica declarada no código, com o estado salvo no próprio registro. Mesmo que duas pessoas ajam no mesmo instante, apenas uma transição acontece e cada passo fica registrado.
+  "399": Ramificação e coordenação de subprocessos
+  "400": "Divida pedidos complexos em fluxos filhos paralelos como produção, QA e expedição. Declare como o fluxo pai conclui: quando todos terminarem, quando qualquer um terminar ou ao concluir pelo menos N."
+  "401": Tarefas agendadas seguras para cluster
+  "402": Quando vários servidores atingem o mesmo horário agendado, o lock distribuído executa a tarefa em uma instância e ignora as demais. Revise status e duração de cada execução e tente novamente falhas em um clique.
+  "403": Histórico de execuções
+  "404": Detalhes da tarefa
+  "405": Mensageria transacional outbox e inbox
+  "406": Eventos são gravados na mesma transação de banco que o registro e publicados somente após o commit, sofrendo rollback junto em caso de falha. Consumidores deduplicam pelo ID da mensagem para que reentregas nunca rodem duas vezes.
+  "407": Filas persistentes e limites globais de taxa
+  "408": Envie tarefas pesadas para uma fila persistente com execução assíncrona. Limites de taxa valem sobre todas as instâncias somadas, protegendo ERPs e APIs de terceiros em picos de tráfego.
+  "409": Seu agente de código lê as skills de ciclo de vida e agendamento para usar o motor de estados, o agendador cron e o broker integrados em vez de improvisar timers e retentativas.
+  "410": Se um pedido ficar sem pagamento 7 dias após o envio, lembre o representante de vendas todo dia útil às 9h; após 30 dias, escale para o gerente financeiro. Também sincronize novos pedidos com o ERP toda noite às 2h30, rodando uma única vez entre todas as instâncias.
+  "411": "server/providers/erp-sync.ts  { cron: '30 2 * * *', tz: 'America/Sao_Paulo' }"
+  "412": "9 testes passaram: representante avisado no dia 7, gerente financeiro assume no dia 30"
+  "413": Implantação em cluster
+  "414": Cada recurso integrado é um plugin TypeScript padrão no seu repositório. Ative o que precisar, faça eject de uma única página ou rota de API quando os requisitos mudarem e continue atualizando todo o resto.
+  "415": Plugins
+  "416": Eject de uma página
+  "417": Tudo é um plugin
+  "418": Mais de 30 recursos corporativos empacotados como plugins modulares ativados sob demanda.
+  "419": Plugins de negócio compartilhados
+  "420": Empacote lógica de domínio compartilhada uma vez e fixe versões de forma independente por projeto.
+  "421": Eject granular
+  "422": Copie uma única página ou rota de API para o seu app enquanto o resto continua atualizável.
+  "423": TypeScript full-stack
+  "424": React, Hono, OpenAPI, migrações e Vitest padrão prontos para usar.
+  "425": i18n integrado
+  "426": Mais de 11 idiomas prontos, com substituição de textos por chave dentro do próprio app.
+  "427": Visualizações de tabela salvas
+  "428": Layouts pessoais de colunas junto com padrões da equipe definidos pelo administrador.
+  "429": CLI do aplicativo
+  "430": Plugins registram comandos automaticamente; seu app adiciona os próprios comandos de negócio.
+  "431": Skills sincronizadas por versão
+  "432": Sincronizadas na instalação e atualização para que os agentes de código acompanhem sua versão exata.
+  "433": Ambiente de testes isolado
+  "434": Sobe uma instância real do app em um banco de dados isolado para cada suíte de testes.
+  "435": Plugins como código, reproduzíveis em qualquer ambiente
+  "436": Um único comando instala o pacote, conecta registros no cliente e no servidor e adiciona dependências direto no seu repositório. As mudanças passam por revisão no Git para que todo ambiente gere o mesmo build.
+  "437": Faça eject de uma unidade, continue atualizando o resto
+  "438": Execute <code>plugin eject</code> para copiar uma única página ou rota de API para o seu app e personalizá-la enquanto o resto segue gerenciado. Após atualizar, <code>--status</code> mostra quais cópias receberam mudanças na origem.
+  "439": Empacote lógica compartilhada para reutilizar entre projetos
+  "440": Reúna tabelas, rotas, páginas, traduções e testes em um único plugin. Reaproveite módulos comprovados entre apps internos ou projetos de clientes, com cada projeto fixando a própria versão.
+  "441": Skills sincronizadas por versão e CLI do app
+  "442": Cada plugin traz uma Agent Skill alinhada à sua versão, sincronizada ao projeto na instalação e atualização. A CLI do app reúne comandos dos plugins para que desenvolvedores e agentes de código usem exatamente a mesma caixa de ferramentas.
+  "443": Localização integrada
+  "444": Mais de 11 idiomas prontos para usar. Os textos dos plugins usam chaves de tradução que você pode sobrescrever no seu app sem tocar no código do plugin.
+  "445": Seu agente de código lê primeiro a skill do plugin, faz eject apenas da página e rota que precisa personalizar e roda testes para garantir que autenticação e permissões continuam intactas.
+  "446": Adicione uma coluna Nº de Matrícula à lista de usuários e torne o campo obrigatório nos convites. Mantenha o restante da gestão de usuários no plugin oficial para facilitar as atualizações.
+  "447": 2 rotas sobrescritas retornam 401 para acessos anônimos; as outras 25 unidades continuam atualizando com o plugin
+  "448": Reaproveitar recursos da base
+  "449": Escale na mesma base, de múltiplos portais dentro de um único app até um workspace multi-app com SSO da plataforma, hospedagem central e multi-tenant com instância isolada.
+  "450": Portais de negócio
+  "451": Execute vários portais no mesmo app, cada um com seu menu e página inicial.
+  "452": Controle de acesso por portal
+  "453": Controle entrada no portal, acesso a páginas e operações de negócio por papel.
+  "454": Workspace Meus Apps
+  "455": Um único lançador para apps NocoBase hospedados e sistemas externos.
+  "456": Provedor de identidade OIDC
+  "457": O app principal atua como IdP OIDC, emitindo clientes dedicados para cada app filho.
+  "458": SSO da plataforma
+  "459": Faça login uma vez em todos os apps enquanto cada um gerencia as próprias permissões.
+  "460": Hospedagem central de apps
+  "461": Gerencie artefatos de build, instâncias em execução e histórico de versões em um só console.
+  "462": Daemon de nó
+  "463": Instale o daemon leve em qualquer servidor para trazê-lo à hospedagem central.
+  "464": Escala sob demanda
+  "465": Instâncias ociosas param automaticamente e acordam na próxima requisição.
+  "466": Plataforma multi-tenant
+  "467": Provisione uma instância isolada do app, banco de dados, arquivos e URL para cada cliente.
+  "468": Vários portais dentro de um único app
+  "469": Execute Operação de Equipamentos, Peças de Reposição e Assistência Técnica como portais separados dentro do mesmo app. Cada um tem menus, página inicial e papéis próprios, compartilhando contas, dados e deploys.
+  "470": Workspace de portais
+  "471": Acesso a portais
+  "472": Mantenha pedidos, estoque e financeiro em repositórios separados, com bancos e ciclos de versão independentes. Os usuários entram uma vez, alternam entre apps por Meus Apps ou pelo cabeçalho e seguem as permissões de cada app.
+  "473": Meus Apps
+  "474": Seletor de apps e papéis locais
+  "475": Hospedagem central com execução sob demanda
+  "476": Gerencie builds, instâncias e logs de deploy pelo app principal. Conecte servidores remotos instalando o daemon de nó e deixe apps ociosos pararem automaticamente até o próximo acesso.
+  "477": Multi-tenant com instância dedicada
+  "478": "Feito para SaaS e entregas multicliente: provisione instância, banco de dados, armazenamento de arquivos e domínio isolados por cliente em minutos. O plano de controle guarda apenas provisionamento, licenciamento e saúde das instâncias."
+  "479": Provisionar tenant
+  "480": Atualização em lote
+  "481": Seu agente de código lê as skills de multi-portal e deploy para criar portais, configurar permissões e implantar nos ambientes de destino.
+  "482": Adicione um portal Peças de Reposição à nossa nuvem de equipamentos com as páginas Visão geral, Peças e Depósitos. Libere acesso aos gerentes de peças, exija uma permissão separada para transferências de estoque e implante em homologação.
+  "483": "Portal Peças de Reposição implantado: gerentes de peças entram normalmente e papéis sem permissão de transferência recebem 403"
+  "484": Portais, apps e tenants
+  "485": Multi-portal
+  "486": Multi-app
+  "487": Multi-tenant
+  "488": Logs de auditoria imutáveis para cada escrita, rotação versionada de chaves, atualizações que fazem rollback automático em caso de falha e uma pilha completa de Redis HA para escalar sem reescrever o app.
+  "489": Log de auditoria por requisição
+  "490": Registra automaticamente cada gravação no banco de dados, somente acréscimo e imutável.
+  "491": Mascaramento antes da gravação
+  "492": Senhas, tokens e segredos são mascarados antes de chegar ao armazenamento.
+  "493": Busca e exportação
+  "494": Filtre por autor, registro, IP ou ID da requisição e exporte para Excel.
+  "495": Governança de retenção
+  "496": Regras de retenção exclusivas para humanos que a equipe de operações pode travar contra alterações.
+  "497": Anel de chaves de criptografia
+  "498": Chaves mestras versionadas com recriptografia de todos os segredos em um único comando.
+  "499": Atualizações seguras
+  "500": Backup, migração e checagens de saúde automáticos com rollback imediato em caso de falha.
+  "501": Host Docker de apps
+  "502": Contêiner isolado por app com inicialização e parada sob demanda.
+  "503": Prontidão para cluster
+  "504": Identifica armadilhas de múltiplas instâncias e entrega correções de configuração prontas para copiar.
+  "505": Pilha Redis HA
+  "506": Cache compartilhado, locks, agendamentos, filas, Pub/Sub em tempo real e IDs de nó.
+  "507": Auditoria automática na camada de requisição
+  "508": A auditoria roda na camada de requisição, registrando automaticamente criações, atualizações, exclusões, logins e mudanças de permissão ou configuração. Você vê quem agiu, em nome de quem e o que mudou, sem código repetitivo em cada módulo.
+  "509": Somente acréscimo por definição
+  "510": Não existe interface nem API para editar ou excluir entradas de auditoria. Os registros só saem pela limpeza agendada de retenção, e as regras de retenção são exclusivas para humanos e bloqueáveis pela equipe de operações.
+  "511": Anel de chaves central e rotação em um comando
+  "512": Segredos de SSO, chaves de API de modelos e credenciais de e-mail compartilham o mesmo anel de chaves versionado, com texto cifrado vinculado à própria linha. Adicione uma nova chave mestra e recriptografe tudo com um comando.
+  "513": Rollback automático em atualizações com falha
+  "514": Sua versão atual continua atendendo enquanto a atualização roda. Se o backup, as migrações ou as checagens de saúde falharem em qualquer etapa, o sistema volta automaticamente e restaura o banco de dados.
+  "515": Checagem de prontidão para cluster e Redis HA
+  "516": Antes de escalar horizontalmente, a checagem de prontidão aponta configurações que quebram em várias instâncias — como SQLite, discos locais, locks em processo ou IDs de nó duplicados — com correções prontas para colar. Conecte os adaptadores Redis HA para rodar em várias instâncias sem reescrever a lógica de negócio.
+  "517": Cluster com múltiplas instâncias
+  "518": Seu agente de código lê as skills de auditoria e prontidão para cluster e usa describeAudit para rotular ações de negócio e mascarar campos sensíveis.
+  "519": "Adicione metadados de auditoria para clientes e pedidos: registre alterações de limite de crédito, cancelamentos de pedidos e reembolsos, e mascare telefones, documentos de identidade e segredos de pagamento antes de gravar no log."
+  "520": 3 ações auditadas; telefones, documentos de identidade e segredos de pagamento mascarados como ******
+  "521": Logs de auditoria
+  "522": Configuração e rotação de chaves
+  "523": Identidade e acesso
+  "524": Workflow e colaboração
+  "525": Dados e arquivos
+  "526": IA
+  "527": Desenvolvimento e extensões
+  "528": Multi-app e operações
+  "529": Cargos e histórico de alterações
+  "530": Logs de auditoria
+  "531": Logs de auditoria imutáveis por requisição, com mascaramento automático e retenção configurável.
+  "532": Cada gravação registrada automaticamente
+  "533": Comparação antes e depois com mascaramento
+  "534": Busca por autor, registro ou requisição
+  "535": Exportação para Excel e políticas de retenção
+  "536": Ciclos de vida de registros
+  "537": Declare estados, transições e subprocessos no código; a base cuida de validações, prazos e novas tentativas.
+  "538": Máquinas de estado e rotas condicionais
+  "539": Lembretes, repasses e fechamento por prazo
+  "540": Processos principais e subprocessos
+  "541": Definições versionadas e histórico
+  "542": Uma única central de notificações, com entrega no app ou por e-mail, SMS, Feishu e DingTalk, como cada pessoa preferir.
+  "543": Modelos multilíngues e logs de entrega
+  "544": E-mail
+  "545": Caixas de e-mail pessoais e da equipe dentro do seu app, com conversas vinculadas a clientes e pedidos.
+  "546": Gmail, Outlook, WeCom e IMAP
+  "547": Conversas vinculadas a clientes e pedidos
+  "548": O agente redige, a pessoa envia
+  "549": Armazenamento de arquivos
+  "550": Armazenamento local e em objetos, controle de acesso por registro, prévia no navegador e extração local de texto.
+  "551": Impressão por modelo
+  "552": Preencha modelos Word, Excel e PowerPoint com dados de negócio para gerar contratos, confirmações e extratos.
+  "553": Modelos Word, Excel e PowerPoint
+  "554": Itens de linha, imagens e QR codes
+  "555": Formato original do Office ou PDF
+  "556": Geração individual e em lote
+  "557": Agentes de negócio
+  "558": Conecte modelos na nuvem e locais e execute agentes de negócio dentro do seu app, sempre dentro das permissões do usuário.
+  "559": Base de conhecimento
+  "560": Uma base de conhecimento versionada para pessoas e agentes, com edições revisadas e busca que respeita as permissões.
+  "561": Acesso a espaços, pastas e documentos
+  "562": Histórico de versões e edições revisadas
+  "563": Busca textual e semântica
+  "564": Respostas de agentes com citações
+  "565": Plugins e eject
+  "566": Acompanhamento da origem após o eject
+  "567": Ativação de plugins e dependências
+  "568": Código pronto para agentes
+  "570": Skills de desenvolvimento sincronizadas por versão
+  "571": TypeScript full-stack e contratos de API
+  "572": CLI do app e localização
+  "573": Testes em bancos de dados isolados
+  "574": Tarefas e mensageria
+  "575": Tarefas agendadas, filas persistentes e mensageria transacional para confiabilidade em várias instâncias.
+  "576": Filas persistentes
+  "577": Outbox/inbox e RabbitMQ
+  "578": Multi-portal e multi-app
+  "579": Apps com múltiplos portais, workspace multi-app com SSO da plataforma e hospedagem central.
+  "580": Workspace multi-app
+  "581": Multi-tenant
+  "582": App, banco de dados e URL dedicados para cada cliente, com provisionamento, licenças e atualizações centralizados.
+  "583": Instância dedicada por cliente
+  "584": Provisionamento guiado
+  "585": Licenças, limites de usuários e vencimentos
+  "586": Atualização em etapas com restauração automática
+  "587": Implantação e atualizações
+  "588": Instalações, atualizações e rollbacks padronizados, com retorno automático à versão anterior em caso de falha.
+  "589": Contêineres sob demanda
+  "590": Histórico de versões e artefatos
+  "591": Anel de chaves de criptografia e rotação
+  "592": Alta disponibilidade
+  "593": Checagens de prontidão para cluster e um conjunto completo de adaptadores Redis para escalar horizontalmente sem mexer no código de negócio.
+  "594": Checagem de cluster antes da produção
+  "595": Cache, locks e agendamento compartilhados
+  "596": Filas compartilhadas e mensagens em tempo real
+  "597": IDs de nó automáticos
+  "598": Conta e segurança
+  "599": Cargos
+  "600": Uma lista única de cargos, com um diferente por departamento se necessário.
+  "601": Escolher gestor direto
+  "602": Registro de cada mudança
+  "603": Cada mudança em departamentos, membros, responsáveis e linhas de reporte fica registrada com quem mudou o quê e quando. Pesquise ou exporte.
+  "604": Cada gravação é registrada automaticamente e não pode ser alterada, então você sempre sabe quem mudou o quê e quando.
+  "605": Quem agiu e por quem
+  "606": Veja quem agiu e em nome de quem um agente ou uma chave atuou.
+  "607": Antes e depois
+  "608": Valores antigos e novos lado a lado em cada campo alterado.
+  "609": Rastreie qualquer pessoa ou registro
+  "610": Busque por autor, registro, IP ou ID da requisição e veja tudo o que uma única requisição alterou. Exporte os resultados para Excel em auditorias e revisões de conformidade.
+  "611": Uma só caixa de entrada, pré-revisada por agentes
+  "612": Solicitações pendentes, enviadas, concluídas e em cópia ficam em uma única central de aprovações. Agentes de negócio verificam os riscos antes e anexam suas notas; as pessoas decidem.
+  "613": Detalhes da solicitação
+  "614": Declare cada estado, transição e subprocesso no código. As regras valem em todo lugar e cada etapa fica registrada.
+  "615": Condições e validação
+  "616": Verifica quem pode agir e o que falta, e informa o motivo antes de avançar.
+  "617": Gatilhos de tempo
+  "618": Lembra, reatribui ou fecha registros parados há tempo demais.
+  "619": Ações após o commit
+  "620": Notifica e sincroniza só depois que a mudança é confirmada, com novas tentativas.
+  "621": Definições versionadas
+  "622": Registros em andamento terminam na versão em que começaram.
+  "623": Histórico de transições
+  "624": Veja quem moveu um registro, quando e para qual estado.
+  "625": Registros atrasados avançam sozinhos
+  "626": Lembre o vendedor quando um pedido estiver sem pagamento 7 dias após o envio e passe para o financeiro aos 30. As regras de tempo ficam na mesma definição, sem scripts separados.
+  "627": Seu agente de código lê o guia de ciclos de vida e usa o motor de estados em vez de escrever à mão verificações de status e timers.
+  "628": Se um pedido ficar sem pagamento 7 dias após o envio, lembre o representante de vendas todo dia útil às 9h; após 30 dias, escale para o gerente financeiro.
+  "629": Coordenação de processos
+  "630": Eventos de negócio chegam a cada pessoa nos canais e no idioma que ela escolher, com registro de cada entrega.
+  "631": Modelos multilíngues
+  "632": Um modelo por notificação, gerado no idioma de cada destinatário.
+  "633": Envie uma vez, chegue a todos os canais
+  "634": Canais e modelos são configurados na administração. Seu código só envia a notificação, então trocar de provedor ou adicionar um canal não exige mudança no código.
+  "635": Canais
+  "636": Modelos
+  "637": Seu agente de código lê a skill de notificações e chama notify() nos eventos de negócio, em vez de integrar cada canal.
+  "638": Quando um pedido for enviado, notifique o vendedor responsável conforme suas preferências de canal. Nunca notifique duas vezes pelo mesmo envio.
+  "639": Incorpore caixas de e-mail pessoais e da equipe ao seu app, com as conversas de clientes ao lado dos pedidos a que se referem.
+  "640": Vinculado aos registros
+  "641": Associa conversas pelo domínio do cliente e as exibe em pedidos e clientes.
+  "642": Respostas redigidas por agentes
+  "643": Agentes redigem com base em pedidos e estoque; o titular da caixa revisa e envia.
+  "644": E-mails enviados
+  "645": Agentes redigem, pessoas enviam
+  "646": Quando chega uma mensagem, um agente de negócio consulta o pedido, o estoque e os prazos de entrega e prepara um rascunho. Confira e envie.
+  "647": Seu agente de código lê a skill de e-mail para integrar o MailClient, e nunca conecta uma caixa de e-mail nem envia e-mails reais sem permissão.
+  "648": Quando um pedido for enviado, mande um e-mail de confirmação de envio ao contato do cliente. Exiba as conversas de e-mail com esse cliente na página de detalhes do pedido.
+  "649": "7 testes passaram: uma nova tentativa após timeout ainda envia uma única confirmação"
+  "650": Banco de dados externo
+  "651": Guarde contratos, faturas e anexos em disco local, S3 ou OSS, com controle de acesso por registro, prévia no navegador e extração de texto no próprio servidor.
+  "652": Seu agente de código lê a skill de armazenamento de arquivos para configurar repositórios de arquivos padrão e rotas de download protegidas por permissão.
+  "653": Adicione anexos de contrato à página do pedido, guardados no disco contracts e com download liberado apenas para quem pode ver o pedido.
+  "654": "8 testes passaram: usuários sem acesso ao pedido recebem 403 nos anexos"
+  "655": Monte modelos no Word, Excel ou PowerPoint, preencha-os com dados de negócio e receba contratos, confirmações e extratos prontos.
+  "656": Modelos Office
+  "657": Use arquivos Word, Excel ou PowerPoint que a própria equipe de negócio consegue editar.
+  "658": Linhas repetidas
+  "659": A tabela gera tantas linhas quantos forem os itens do registro.
+  "660": Imagens e QR codes
+  "661": Insira carimbos, fotos de produtos e QR codes a partir dos dados.
+  "662": Formato original ou PDF
+  "663": Exporte um arquivo Office editável ou um PDF pronto para o cliente.
+  "664": Individual ou em lote
+  "665": Selecione vários registros e gere todos os documentos de uma vez.
+  "666": Respeita as permissões
+  "667": Cada pessoa só imprime os dados que tem permissão para ver.
+  "668": Modelo Word
+  "669": Documento pronto
+  "670": Gere um lote inteiro de uma vez
+  "671": No fim do mês, selecione os pedidos do período e gere o extrato de cada cliente de uma só vez, sem copiar e colar.
+  "672": Gerado nos seus próprios servidores
+  "673": Modelos, dados e arquivos gerados são processados na sua própria infraestrutura, nunca por um conversor de terceiros. As permissões são verificadas a cada impressão.
+  "674": Seu agente de código lê a skill de impressão por modelo para carregar dados, verificar permissões e gerar arquivos no padrão certo.
+  "675": Adicione à página do pedido um botão “Baixar confirmação do pedido” que preenche nosso modelo Word em PDF, com uma linha por item do pedido.
+  "676": "6 testes passaram: usuários sem acesso ao pedido recebem 403 ao imprimir"
+  "677": Provedores de modelos e agentes de negócio integrados. Os agentes cuidam da rotina dentro das permissões do usuário e pausam para aprovação em ações críticas.
+  "678": Reúna políticas, documentação de produtos e regras de negócio em um só lugar para pessoas e agentes. Os agentes propõem edições; as pessoas aprovam.
+  "679": Espaços e pastas
+  "680": Espaços separados por equipe ou assunto, com artigos e arquivos na mesma árvore.
+  "681": Histórico de versões
+  "682": Cada salvamento é uma versão que você pode comparar ou rever.
+  "683": Combina palavras-chave e significado para chegar ao trecho exato.
+  "684": Propostas e revisão
+  "685": Agentes e leitores sugerem mudanças; os responsáveis decidem.
+  "686": Acesso a espaços e documentos
+  "687": Conceda leitura, proposta, edição e gestão separadamente.
+  "688": Arquivos pesquisáveis
+  "689": O texto de PDFs e arquivos Office enviados é extraído automaticamente.
+  "690": Revisar uma edição
+  "691": Respostas com link para a fonte
+  "692": Agentes de negócio pesquisam a base de conhecimento antes de responder e citam o documento e o trecho. Os resultados incluem apenas o que quem pergunta pode ler.
+  "693": Acesso por espaço e documento
+  "694": Restrinja as políticas financeiras ao financeiro e abra os manuais de produtos a todos. O acesso passa dos espaços para as pastas e documentos, com exceções onde você precisar.
+  "695": Seu agente de código lê a skill de desenvolvimento de apps para declarar espaços, regras de acesso e busca, sem precisar criar índice nem filtro de permissões.
+  "696": Crie um espaço Documentação de Produtos que todos possam ler e a equipe de assistência técnica possa editar. Na página do chamado, liste os manuais do modelo da máquina.
+  "697": "8 testes passaram: a busca retorna apenas documentos que o usuário pode ler"
+  "698": Pontos de extensão
+  "699": Mude o comportamento com opções do plugin e tokens de serviço, sem precisar de eject.
+  "700": Acompanhamento de eject
+  "701": Após uma atualização, veja quais cópias com eject mudaram na origem.
+  "702": Pré-requisitos incluídos
+  "703": Ativar um plugin registra tudo de que ele depende.
+  "704": Acompanhar mudanças na origem
+  "705": Uma estrutura de projeto consistente, contratos de API claros e skills sincronizadas por versão para que Claude Code, Codex e outras ferramentas comecem a desenvolver na hora.
+  "706": A mesma arquitetura para qualquer pessoa ou modelo
+  "707": Páginas, APIs, migrações e testes têm cada um seu lugar fixo, e as regras ficam no repositório. Quem assumir depois, pessoa ou modelo, desenvolve do mesmo jeito.
+  "708": Testado antes de chegar a você
+  "709": Cada suíte sobe um app real com banco de dados próprio, então os agentes verificam login, permissões e regras de negócio antes de entregar o trabalho.
+  "710": Basta descrever a necessidade de negócio. Seu agente de código lê o AGENTS.md e as skills correspondentes e depois escreve código e testes seguindo as convenções do projeto.
+  "711": "Crie ordens de serviço para equipamentos: gere uma quando o cliente relatar uma falha, deixe os técnicos verem apenas as próprias e notifique o gerente de contas no fechamento."
+  "712": "11 testes passaram: técnicos veem apenas as próprias ordens de serviço"
+  "713": Agentes locais
+  "714": Estrutura do projeto
+  "715": Tarefas agendadas, filas persistentes e mensageria transacional consistentes em reinicializações e clusters.
+  "716": Seu agente de código lê a skill de agendamento para usar o agendador cron, a fila e o broker integrados em vez de improvisar timers e retentativas.
+  "717": Sincronize novos pedidos com o ERP toda noite às 2h30, rodando uma única vez entre todas as instâncias. Tente novamente em caso de falha e avise a TI após três seguidas.
+  "718": "7 testes passaram: duas instâncias disparam juntas, a tarefa roda uma vez"
+  "719": Comece com portais por papel dentro de um único app, separe em apps distintos conforme cresce e mantenha um login único para todos.
+  "720": Dê a cada cliente app, banco de dados e URL próprios e cuide de provisionamento, renovações e atualizações em um só lugar.
+  "721": Instâncias dedicadas
+  "722": Cada cliente roda separadamente, sem processo compartilhado.
+  "723": Isolamento físico de dados
+  "724": Bancos de dados e arquivos separados; a plataforma nunca guarda dados de negócio dos tenants.
+  "725": Escolha versão, nó e portais; a implantação e o login são configurados automaticamente.
+  "726": Licenças e vencimentos
+  "727": Defina portais, limite de usuários e vencimento por tenant; ao vencer, ele passa a somente leitura.
+  "728": Atualizações em etapas
+  "729": Backup, atualização e checagem de um tenant por vez; uma falha restaura apenas aquele.
+  "730": Monitoramento da operação
+  "731": Acompanhe a capacidade dos nós, a saúde das instâncias e os próximos vencimentos.
+  "732": Detalhes do tenant
+  "733": Uma atualização com falha não afeta os demais
+  "734": "As atualizações rodam tenant por tenant: backup, migração, checagem. Se uma falhar, só aquele tenant é restaurado enquanto os outros continuam trabalhando."
+  "735": Você cuida da plataforma, eles cuidam do app
+  "736": A plataforma cobre provisionamento, licenciamento e monitoramento. Dentro de cada tenant, os administradores do próprio cliente definem papéis, fluxos e dados.
+  "737": Seu agente de código lê o guia de multi-tenant, empacota seu app como versão para tenants e publica quando os testes passam.
+  "738": Publique a nuvem de equipamentos como v2.4.0. Atualize primeiro o tenant de teste da East China Chemicals e, quando as checagens passarem, os demais em lotes.
+  "739": Tenant de teste saudável; mais 7 tenants estão na fila aguardando seu aval
+  "740": Instalações, atualizações e rollbacks padronizados nos seus próprios servidores. Toda atualização faz backup antes e volta à versão anterior se qualquer etapa falhar.
+  "741": Checagem de configuração
+  "742": Valida todas as configurações antes da inicialização e lista todos os problemas de uma vez.
+  "743": Cada versão registrada e pronta para rollback
+  "744": Artefatos, horários de implantação e operadores ficam registrados. Se algo parecer errado, escolha uma versão anterior e volte para ela.
+  "745": Histórico de versões
+  "746": Artefatos
+  "747": Seu agente de código lê a skill de implantação para gerar o build, checar e publicar com uma única CLI. As etapas em produção aguardam sua aprovação.
+  "748": Atualize a gestão de pedidos para a 2.4.0. Faça backup do banco de dados, verifique em homologação e depois atualize a produção.
+  "749": Homologação está na 2.4.0 e saudável; aguardando seu aval para produção
+  "751": Conecte o Redis e escale de uma instância para um cluster sem reescrever código de negócio. As checagens de prontidão detectam problemas antes da entrada em produção.
+  "752": Cache compartilhado
+  "753": Todas as instâncias leem e gravam o mesmo cache.
+  "754": Locks distribuídos
+  "755": Exclusão mútua entre instâncias, renovada automaticamente.
+  "756": Tarefas que rodam uma vez
+  "757": Cada agendamento dispara em uma única instância por período.
+  "758": Filas compartilhadas
+  "759": Qualquer instância livre pega o trabalho e assume se outra sair.
+  "760": Tempo real entre instâncias
+  "761": Pessoas em instâncias diferentes recebem as atualizações juntas.
+  "762": Cada instância obtém um ID único, então as chaves nunca colidem.
+  "763": Sem degradação silenciosa
+  "764": Se o Redis estiver indisponível, o app não inicia, em vez de voltar ao modo de instância única sem avisar.
+  "765": Primeiro cheque, depois escale
+  "766": Antes de escalar horizontalmente, a checagem de prontidão aponta configurações que quebram em várias instâncias, como SQLite, discos locais, locks em processo ou IDs de nó duplicados, com correções prontas para colar.
+  "767": Mude a configuração, não o código
+  "768": Cache, locks, tarefas, filas e tempo real têm cada um seu adaptador Redis. Troque o backend na configuração e deixe o código de negócio como está.
+  "769": Uma instância cai, o trabalho continua
+  "770": O tráfego vai para as instâncias saudáveis e as tarefas pendentes continuam em outra. Publique uma instância por vez, sem janela de manutenção.
+  "771": Seu agente de código lê a skill de prontidão para cluster, roda as checagens e preenche a configuração do Redis necessária.
+  "772": Escale o sistema de pedidos para duas instâncias. Encontre tudo o que só funciona em uma, corrija a configuração e verifique se as tarefas agendadas não rodam duas vezes.
+  "773": Prontidão 9 / 9 aprovada; com duas instâncias ativas, cada agendamento roda uma vez por período
+  "774": Sem degradação silenciosa
+  "775": Aprovadores e votação
+  "776": Acesso a campos por etapa
+  "777": Uso e custo
+  "778": Disco local, MinIO, Amazon S3, Cloudflare R2 e mais
+  "779": Guarde contratos, faturas e anexos em disco local ou em armazenamento de objetos como MinIO e Amazon S3, com controle de acesso por registro, visualização no navegador e extração de texto no seu servidor.
+  "780": Use lado a lado disco local, MinIO, Amazon S3, Cloudflare R2 e outros armazenamentos compatíveis com S3.
+  "781": Combine disco local e armazenamento de objetos
+  "782": Mantenha arquivos do dia a dia em disco local, contratos no seu próprio MinIO e faturas no Amazon S3, tudo em um só aplicativo. Ao trocar o disco padrão, os novos envios vão para ele e os arquivos antigos continuam acessíveis.
+  "783": Estrutura de projeto uniforme
+  "784": Páginas, APIs, migrações e testes têm cada um o seu lugar, com as regras no AGENTS.md.

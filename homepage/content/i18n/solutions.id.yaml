@@ -5,7 +5,7 @@ notes: |-
   self-hosted = self-hosted；at a glance = terlihat sekilas
   本页用语：business agents = agen bisnis；business guidance (concept) = panduan bisnis；skill = skill；owner = penanggung jawab；run = eksekusi
 title: NocoBase Solution — Aplikasi bisnis open source, digerakkan AI dan siap pakai
-description: NocoBase Solution adalah rangkaian aplikasi bisnis yang digerakkan agen dan dibangun di atas Core.
+description: NocoBase Solution adalah rangkaian aplikasi bisnis yang digerakkan agen dan dibangun di atas NocoBase.
 strings:
   "000": Aplikasi bisnis open source. <span class="m">Digerakkan AI, siap pakai.</span>
   "003": Berjalan di server Anda sendiri
@@ -82,3 +82,11 @@ strings:
   "102": Dukungan pelanggan
   "103": Jelajahi NocoSupport
   "104": Satu masalah, satu tugas. Setiap pelanggan yang bertanya mendapat kabar.
+  "105": NocoBase Solution adalah rangkaian aplikasi bisnis yang digerakkan agen dan dibangun di atas NocoBase. Agen mengerjakan sebagian besar pekerjaan, dan manusia hanya mengambil keputusan penting.
+  "106": Setiap aplikasi dibangun di atas NocoBase, dengan arsitektur yang konsisten dan fondasi yang andal, sehingga Anda bisa meminta agen coding untuk menyesuaikannya.
+  "107": Aplikasi Solution dibangun di atas NocoBase
+  "108": NocoBase dan semua aplikasi Solution gratis, open source, dan siap untuk produksi.
+  "109": NocoBase, Solution, dan Studio berjalan di server Anda sendiri. Kode dan data Anda adalah milik Anda.
+  "110": Bangun sistem Anda sendiri di atas NocoBase
+  "111": Agen memakai komponen dasar siap pakai dari NocoBase dan hanya membangun bagian yang khas untuk bisnis Anda.
+  "112": Pelajari NocoBase

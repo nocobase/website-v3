@@ -3,8 +3,8 @@ notes: |-
   术语：foundation = base；building blocks = componentes básicos；governance = governança；agent team = equipe de agentes；
   coding agent = agente de código；business logic = lógica de negócio；business systems = sistemas de negócio；
   vibe coding = vibe coding；self-hosted = auto-hospedado；make the call = dar a palavra final / decidir；at a glance = à vista
-title: NocoBase 3 — Plataforma open source para sistemas de negócio criados com IA
-description: O NocoBase é a plataforma open source para empresas criarem e operarem sistemas de negócio com IA. As pessoas definem as necessidades e decidem, os agentes escrevem o código e executam, e o NocoBase mantém os sistemas confiáveis e o processo sob controle.
+title: NocoBase 3 — Crie com IA. Use o NocoBase.
+description: O NocoBase é a base de código aberto para criar software empresarial com IA. Mais de 30 recursos, como autenticação, permissões, organização e aprovações, ajudam agentes a entregar sistemas confiáveis mais rápido.
 strings:
   "000": Atual
   "001": A plataforma de desenvolvimento para agentes
@@ -356,3 +356,232 @@ strings:
   "351": Adiciona fluxos com múltiplos papéis e personalizados, aprovação de implantações, SSO corporativo, controle de custos, regressão automática com correção em ciclo fechado, promoção entre ambientes e cluster de alta disponibilidade.
   "352": Ver preços
   "353": Assistir ao vídeo
+  "354": Crie com IA.
+  "355": Use o NocoBase.
+  "356": A base de código aberto para criar software empresarial com IA.
+  "357": Seu agente de programação conta com mais de 30 recursos, incluindo autenticação, permissões e aprovações.
+  "358": Copiar prompt
+  "359": Ver prompt
+  "360": Prévia do vídeo · Gestão de pedidos com NocoBase
+  "361": A IA escreve código rápido. Por que refazer a base toda vez?
+  "362": As permissões têm exceções
+  "363": Quem muda de setor ainda vê os pedidos antigos? Administradores ajustam funções e limites de acesso diretamente.
+  "364": Equipes e modelos mudam
+  "365": O próximo desenvolvedor ou agente recebe a estrutura do projeto, os contratos de API e as habilidades versionadas.
+  "366": Uma ferramenta de equipe ganha escala
+  "367": Adicione portais para funcionários e revendedores e mantenha um único login mesmo com vários aplicativos.
+  "368": Escreva sua lógica de negócio com módulos integrados.
+  "369": Todos os recursos
+  "370": Autenticação
+  "371": Use contas corporativas e confirme operações sensíveis.
+  "372": Organização
+  "373": Use os mesmos departamentos e cargos em permissões e aprovações.
+  "374": Defina páginas, ações e registros por função.
+  "375": Aprovações
+  "376": Encaminhe pedidos de acordo com as regras de aprovação.
+  "377": Banco de dados
+  "378": Confira esquemas em modo de leitura e gerencie migrações.
+  "379": IA e agentes
+  "380": Agentes preparam respostas com suas permissões e aguardam confirmação.
+  "381": Cada departamento pode criar software confiável com IA.
+  "382": No NocoBase Studio, a TI configura ambientes, permissões e regras de entrega. As áreas solicitam e validam mudanças. Agentes desenvolvem, testam e implantam.
+  "383": Comece com um aplicativo de código aberto.
+  "384": Todos os apps open source
+  "385": Vendas e clientes
+  "386": Ativos de TI
+  "387": Chamados de suporte
+  "388": Conteúdo e crescimento
+  "389": Por que usar NocoBase com Claude Code, Codex ou Cursor?
+  "390": Mantenha suas ferramentas e revisões. Com autenticação, permissões e aprovações prontas, seu agente se concentra na lógica de negócio.
+  "391": Quando escolher NocoBase?
+  "392": Protótipos simples podem começar do zero. Os módulos ajudam com permissões, aprovações em etapas e manutenção contínua.
+  "393": Preciso do Studio?
+  "394": Não. Desenvolva e implante de forma independente e conecte o repositório e os testes mais tarde.
+  "395": O que muda em relação ao NocoBase 2?
+  "396": A versão 2 prioriza a configuração visual. Na 3, desenvolvedores e agentes mantêm o código diretamente. Confira as dependências antes de migrar.
+  "397": Preciso de IA após a implantação?
+  "398": O aplicativo roda sozinho. Apenas os recursos de IA exigem um modelo local ou na nuvem.
+  "399": Seu repositório. Sua infraestrutura.
+  "400": A edição comunitária é gratuita, de código aberto e pode ser hospedada por você. Escolha modelos, ferramentas e datas de lançamento.
+  "401": Comparar edições
+  "402": O NocoBase é a base de código aberto para criar software empresarial com IA.
+  "403": Mais de 30 recursos, como autenticação, permissões, organização e aprovações, ajudam agentes a entregar sistemas confiáveis mais rápido.
+  "404": Instalar com agente
+  "405": Ver recursos
+  "406": A IA escreve código rápido. Por que refazer a base toda vez?
+  "407": É difícil criar funções comuns do zero
+  "408": Autenticação, permissões, aprovações e organização têm muitas exceções. Criar as telas de gestão e encontrar falhas ocultas exige trabalho.
+  "409": A arquitetura muda com a equipe e os modelos
+  "410": Abordagens diferentes dificultam testes de regressão, manutenção e transferência de conhecimento.
+  "411": Soluções provisórias limitam o crescimento
+  "412": Ao atender várias áreas, aplicativos ou clientes, muitas vezes é preciso refazer a arquitetura inicial.
+  "413": Mais de 30 recursos empresariais prontos para uso.
+  "414": O NocoBase Studio é uma plataforma centralizada para desenvolvimento e entrega de aplicativos com IA. A TI configura ambientes, permissões, padrões de qualidade e políticas de publicação para automatizar a rotina.
+  "415": Aplicativos empresariais de código aberto com IA, prontos para uso.
+  "416": Por que usar NocoBase com Claude Code, Codex ou Cursor?
+  "417": Mantenha suas ferramentas e revisões. Com autenticação, permissões e aprovações prontas, seu agente se concentra na lógica de negócio.
+  "418": Quando escolher NocoBase?
+  "419": Protótipos simples podem começar do zero. Os módulos ajudam com permissões, aprovações em etapas e manutenção contínua.
+  "420": Como NocoBase e Studio garantem a confiabilidade do software criado com IA?
+  "421": <strong>NocoBase</strong> — Módulos validados de autenticação, permissões e aprovações usam uma estrutura e contratos de API comuns.
+  "422": <strong>NocoBase Studio</strong> — Testes automáticos, revisões entre modelos, aceite técnico e de negócio e reversão protegem a entrega.
+  "423": Preciso do Studio?
+  "424": Não. Desenvolva e implante de forma independente e conecte o repositório e os testes mais tarde.
+  "425": É possível criar aplicativos em linguagem natural sem programar?
+  "426": Sim. O agente gera código verificável. No Studio, as áreas solicitam e validam mudanças e os agentes cuidam dos testes e da implantação.
+  "427": O que muda em relação ao NocoBase 2?
+  "428": A versão 2 prioriza a configuração visual. Na 3, desenvolvedores e agentes mantêm o código diretamente. Confira as dependências antes de migrar. <a href="https://nocode.docs.nocobase.com/">NocoBase 2 ↗</a>
+  "429": Como avaliar o NocoBase junto a sistemas existentes?
+  "430": Implemente um módulo e uma alteração nas duas soluções. Compare confiabilidade, manutenção, prazo e transição da equipe.
+  "431": Como proteger os dados? Preciso de IA após a implantação?
+  "432": Código e dados podem ficar na rede interna. O contexto enviado depende do serviço. É possível usar modelos locais e executar o aplicativo sem a IA de desenvolvimento.
+  "433": Gratuito, de código aberto e com hospedagem própria.
+  "434": O código fica no seu repositório. Os aplicativos implantados funcionam sem depender das ferramentas de desenvolvimento ou do Studio.
+  "435": Inclui pré-lançamentos
+  "436": Participar do fórum
+  "437": Ver demonstração
+  "438": Os agentes de programação combinam módulos comprovados. Após a implantação, administradores e equipes de negócio podem ajustar fluxos, permissões e configurações na interface.
+  "439": Uma arquitetura comum a todas as equipes e modelos.
+  "440": Uma estrutura de projeto unificada, padrões de desenvolvimento, contratos de API e habilidades dos agentes sincronizadas com cada versão mantêm o sistema estável e fácil de revisar e manter, mesmo com mudanças de equipe.
+  "441": Ver a estrutura do projeto
+  "442": De um aplicativo a vários aplicativos e locatários.
+  "443": A base oferece suporte nativo a vários portais, aplicativos e locatários, além de alta disponibilidade. Mantenha o código em seu repositório, personalize partes específicas, faça implantações independentes e reutilize plugins comprovados em outros projetos.
+  "444": Explorar vários aplicativos e locatários
+  "445": Pedidos
+  "446": Aguardando aceite
+  "447": Acompanhar
+  "448": Perguntar ao Agent
+  "449": Revisar pedidos de alto valor
+  "450": Agora
+  "451": Requisitos confirmados
+  "452": Iniciada
+  "453": Trabalho do agente
+  "454": Aguardando mesclagem
+  "455": Precisa de você
+  "456": Teste na prévia conforme os critérios de aceite. O relatório de entrega está abaixo.
+  "457": Aceitar
+  "458": Devolver
+  "460": Lin Yue
+  "461": Responsável
+  "462": Chen Zhou
+  "463": Fluxos de trabalho
+  "464": Simples
+  "465": Mais propriedades
+  "466": Atividade
+  "467": Descrição
+  "468": Código e pré-visualizações
+  "469": Execuções
+  "470": Conversa
+  "471": Todos
+  "472": registros do sistema
+  "473": mudou o status
+  "474": Em andamento
+  "475": Teste pedidos de ¥ 100.000 e ¥ 128.000. Só o segundo deve passar pelo financeiro.
+  "476": O reenvio usa o valor atualizado?
+  "477": Wang Min
+  "478": Vou testar a redução de ¥ 128.000 para ¥ 90.000 após a devolução.
+  "479": Comentar PM-5
+  "480": Nota
+  "481": Solicitante
+  "482": C
+  "483": L
+  "484": W
+  "485": Reproduzir demonstração
+  "486": Crie fluxos de aprovação com as regras da empresa. Centralize tarefas, delegações e transferências.
+  "487": Conecte os bancos de dados existentes e reutilize os dados sem duplicar o cadastro nem criar rotinas de sincronização.
+  "488": Os agentes automatizam tarefas dentro das permissões concedidas e pedem confirmação para ações críticas.
+  "489": Uma estrutura de projeto, padrões e habilidades de desenvolvimento em comum mantêm o sistema estável e fácil de revisar e manter a cada alteração ou troca de equipe.
+  "490": Requisitos confirmados
+  "491": Avaliação do plano
+  "492": Escopo e critérios de aceite verificados
+  "493": Implementação
+  "494": Fluxo atualizado e testes de limite incluídos
+  "495": Revisão entre modelos
+  "496": Alterações revisadas e aprovadas
+  "497": Testes automatizados
+  "498": 32 testes aprovados de 32
+  "499": Implantação da prévia
+  "500": Prévia disponível
+  "501": Aguardando aceite da área de negócio
+  "502": Abrir prévia
+  "503": Confirme se os pedidos acima de ¥ 100.000 vão para análise do Financeiro.
+  "504": Funções complexas são difíceis de criar do zero
+  "505": Autenticação, permissões granulares, aprovações e estruturas organizacionais estão cheias de exceções. Criar tudo isso e as telas de administração do zero com IA é difícil, e falhas ocultas são difíceis de verificar.
+  "506": O NocoBase traz esses recursos comprovados e prontos para usar.
+  "507": Cada desenvolvedor e cada modelo escreve código do seu jeito. Depois de algumas rodadas de mudanças, a estrutura se perde e o sistema fica difícil de testar e de passar adiante.
+  "508": Uma estrutura de projeto, convenções e skills em comum orientam cada mudança.
+  "509": Arquiteturas improvisadas não acompanham o crescimento do negócio
+  "510": Quando um aplicativo cresce para vários departamentos, aplicativos ou clientes, uma arquitetura montada às pressas raramente evolui. Ela acaba sendo refeita.
+  "511": Portais, vários aplicativos, multilocação e clusters já vêm integrados.
+  "512": SSO corporativo, LDAP, passkeys e chaves de API, com configurações que mostram o que realmente está funcionando.
+  "513": Um só diretório para acessos e aprovações, linhas de reporte sem ciclos e reorganizações agendadas.
+  "514": De páginas e ações até cada linha, as mesmas regras para pessoas, chaves de API e agentes.
+  "515": Desenhe fluxos visualmente e publique-os como versões. Solicitações em andamento continuam na versão em que começaram.
+  "516": Conecte bancos de dados existentes sem alterá-los e evolua suas próprias tabelas com migrações versionadas.
+  "517": Os agentes de negócio trabalham dentro das permissões do responsável e aguardam sua confirmação nas ações importantes.
+  "518": Feito para agentes
+  "519": Uma só arquitetura, com qualquer pessoa ou modelo.
+  "520": Uma estrutura de projeto, convenções e skills sincronizadas com cada versão fazem todo agente de código escrever código do mesmo jeito.
+  "521": Extensível
+  "522": Mude exatamente o que precisar.
+  "523": Assuma o código-fonte de uma página ou API e continue atualizando o resto normalmente. Empacote a lógica compartilhada como plugins e reutilize-a entre projetos.
+  "524": Conheça plugins e extensões
+  "525": Pronto para crescer
+  "526": Portais, vários aplicativos, multilocação e alta disponibilidade já vêm integrados, então crescer nunca obriga a refazer tudo.
+  "527": Conheça multiaplicativos e multilocação
+  "528": Aberto por natureza
+  "529": Funciona com as ferramentas que você já usa.
+  "530": Sem dependência de ferramenta de código, modelo ou banco de dados. Troque quando quiser.
+  "531": Modelos
+  "532": Modelos locais via Ollama
+  "533": Bancos de dados
+  "534": Dameng
+  "535": KingbaseES
+  "536": As áreas de negócio solicitam, aceitam e publicam os próprios aplicativos
+  "537": Testes automatizados, revisão entre modelos e aceite pelo negócio e pela TI
+  "538": Ferramentas de código trabalham 24/7 em paralelo, cada uma em seu próprio ambiente
+  "539": Padrões, conhecimento e lições ficam guardados como skills e memória do projeto
+  "540": Um só diretório para formulários, acessos e aprovações.
+  "541": Uma estrutura de projeto, um conjunto de convenções e skills que acompanham cada versão.
+  "542": Assuma uma página ou API e continue atualizando o resto. Reaproveite a lógica comum como plugins.
+  "543": Cresça sem reconstruir.
+  "544": Portais, vários apps, multi-tenant e alta disponibilidade já incluídos.
+  "545": Sem amarras a ferramentas de código, modelos ou bancos de dados.
+  "546": "A confiabilidade é garantida em duas camadas:"
+  "547": Agentes de código chamam e orquestram módulos comprovados e se concentram no negócio.
+  "548": 20+ no total
+  "549": e qualquer modelo compatível com OpenAI
+  "550": "Uma estrutura de projeto, convenções e skills: a arquitetura se mantém mesmo quando mudam pessoas ou modelos."
+  "551": Assuma uma página ou API e continue atualizando o resto.
+  "552": Reproduzir
+  "553": Pausar
+  "554": Posição da reprodução
+  "555": Silenciar
+  "556": Ativar som
+  "557": Tela cheia
+  "558": Sair da tela cheia
+  "559": Ver demonstração
+  "560": Como uma líder global em energia limpa constrói e evolui sistemas de negócio essenciais sobre uma única base compartilhada.
+  "561": Autenticação, permissões granulares, aprovações e estruturas organizacionais são cheias de casos-limite. Acertar tudo isso — e suas telas administrativas — com IA dá trabalho, e falhas sutis passam despercebidas.
+  "562": Cada desenvolvedor e cada modelo escreve código do seu jeito. Depois de poucas rodadas de mudanças, o código perde coerência e fica difícil de testar ou passar adiante.
+  "563": Quando um app cresce para atender vários departamentos, apps ou clientes, uma arquitetura improvisada raramente escala. A equipe acaba reconstruindo tudo do zero.
+  "564": Os agentes de código partem de módulos comprovados e focam na sua lógica de negócio.
+  "565": Gestão de usuários, SSO corporativo, LDAP, 2FA, passkeys e chaves de API prontos para usar.
+  "566": Um diretório compartilhado de departamentos e linhas de reporte usado em formulários, permissões e aprovações.
+  "567": Permissões de página, ação, linha e campo aplicadas de forma uniforme para pessoas, chaves de API e agentes.
+  "568": Um motor de aprovações versionado com designer visual, entrega via Git, delegação e pré-revisão por agentes.
+  "569": Uma única camada de dados e migrações versionadas em 8 bancos de dados, além de conexões seguras com bancos externos já existentes.
+  "570": Provedores de modelos unificados, agentes de negócio, registros de execução e base de conhecimento versionada — sempre dentro das permissões do usuário.
+  "571": Uma estrutura de projeto consistente, convenções claras e skills integradas mantêm a arquitetura alinhada entre pessoas e modelos.
+  "572": Faça eject de uma única página ou rota de API para personalizá-la, enquanto o resto continua sendo atualizado.
+  "573": Multi-portal, multi-app, multi-tenant e alta disponibilidade já vêm integrados, para que crescer nunca obrigue a reescrever o sistema.
+  "574": Sem dependência de ferramentas de código, modelos ou bancos de dados.
+  "575": e mais de 20 outros
+  "576": Ollama (local)
+  "577": e qualquer API compatível com OpenAI
+  "578": As áreas de negócio solicitam, validam e publicam os próprios apps
+  "579": Testes automáticos, revisão entre modelos e aceite separado das áreas de negócio e técnica
+  "580": Ferramentas de código rodam 24/7 em paralelo, cada uma em seu próprio ambiente isolado
+  "581": Padrões, regras e lições ficam guardados em skills, bases de conhecimento e memória do projeto
+  "582": Agentes de negócio
+  "583": Conecte modelos na nuvem e locais e execute agentes de negócio dentro do seu app, sempre dentro das permissões do usuário.

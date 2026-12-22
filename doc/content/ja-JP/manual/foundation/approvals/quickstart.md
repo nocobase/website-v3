@@ -20,11 +20,11 @@ description: 承認プラグインを登録し、ローカルのエージェン�
 pnpm nocobase plugin register approvals
 ```
 
-このコマンドはサーバー、クライアント、コマンドラインの 3 か所に登録を書き込み、承認のスキルをアプリリポジトリに同期します。どのファイルが変更されるかを先に確認したい場合は `--dry-run` を付けます。
+このコマンドはサーバー、クライアント、コマンドラインの 3 か所に登録を書き込み、承認の設定ファイル `server/config/approvals.ts` を作成して `server/config/index.ts` に登録し、承認のスキルをアプリリポジトリに同期します。どのファイルが変更されるかを先に確認したい場合は `--dry-run` を付けます。
 
 <span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span>
 
-デザイナーやオンラインエージェントなどのプロフェッショナル版の機能を使う場合は、次の 3 ステップで登録します。プロフェッショナル版のパッケージは NocoBase の商用パッケージ用認証済みレジストリーからインストールされるため、コマンドを実行するマシンで先に[認証済みレジストリーを設定](../../../core/developing-apps/overview.md#商用パッケージの認証済みレジストリーを設定する)してください。
+デザイナーやオンラインエージェントなどのプロフェッショナル版の機能を使う場合は、次の 2 ステップで登録します。プロフェッショナル版のパッケージは NocoBase の商用パッケージ用認証済みレジストリーからインストールされるため、コマンドを実行するマシンで先に[認証済みレジストリーを設定](../../../core/developing-apps/overview.md#商用パッケージの認証済みレジストリーを設定する)してください。
 
 1. デザイナーのコードエディターが使うパッケージをインストールします。これらはアプリ自身のクライアントで動作するため、アプリの依存関係に記載しておきます。pnpm は不足している peer 依存関係をデフォルトで自動インストールしますが、自動インストールを無効にしている場合、記載がないとクライアントのビルドが失敗します。
 
@@ -38,7 +38,7 @@ pnpm nocobase plugin register approvals
    pnpm nocobase plugin register approvals approvals-pro
    ```
 
-3. `server/config/index.ts` で、`@nocobase/app-plugin-approvals-pro/server` がエクスポートする `defineApprovalsProConfig()` を使って `approvals` 設定セクションを登録します。書き方は[コマンドラインと設定](../../../core/using-plugins/approvals/cli.md#設定項目と環境変数)を参照してください。コミュニティ版の `defineApprovalsConfig()` のままだと、起動時に不足しているプロフェッショナル版の設定項目が表示されます。
+   コミュニティ版をすでに登録しているアプリでも同じコマンドを使います。`server/config/approvals.ts` がプロフェッショナル版の設定に切り替わります。このファイルを変更している場合、コマンドはファイルを残して通知します。[コマンドラインと設定](../../../core/using-plugins/approvals/cli.md#設定項目と環境変数)に従って、手動で `defineApprovalsProConfig()` に変更してください。
 
 登録後、次の各箇所を確認します。1 か所でも欠けていると不完全です。
 
@@ -47,10 +47,9 @@ pnpm nocobase plugin register approvals
 | `package.json` | `dependencies` に `@nocobase/app-plugin-approvals` がある（プロフェッショナル版は `@nocobase/app-plugin-approvals-pro` も） | デプロイ時にプラグインがインストールされない |
 | `server/plugins.ts`、`client/plugins.ts` | 両方に承認プラグインが登録されている。プロフェッショナル版は両方にプロフェッショナル版プラグインも登録されている | 承認センター、承認管理、承認 API がない。プロフェッショナル版の機能が片側でしか有効にならない |
 | `cli/plugins.ts` | `@nocobase/app-plugin-approvals/cli` が登録されている（プロフェッショナル版は `@nocobase/app-plugin-approvals-pro/cli` も） | `approvals` コマンドがない。ビルドは成功するが、成果物に承認定義が含まれない |
+| `server/config/approvals.ts`、`server/config/index.ts` | 前者が `defineApprovalsConfig()`（プロフェッショナル版は `defineApprovalsProConfig()`）をエクスポートし、後者に `approvals` が登録されている | `config check` が `approvals` の設定を認識しない。プロフェッショナル版は起動時に不足している設定項目を報告する。上の登録コマンドをもう一度実行すると補われる |
 
-コミュニティ版でも、`server/config/index.ts` で `defineApprovalsConfig()` を使って承認の設定セクションを登録し、`pnpm nocobase config check` で `config.yml` の `approvals` 設定をチェックできるようにすることをおすすめします。書き方は同じです。
-
-アプリを再起動します。メインメニューに **Approvals**、システム設定に **Approval management** が表示されれば登録は成功です。
+アプリを再起動します。メインメニューに **Approvals**、システム設定に **Approvals** が表示されれば登録は成功です。
 
 ## エージェントで経費精算の承認を生成する
 
@@ -77,7 +76,7 @@ pnpm nocobase plugin register approvals
 
 新しい承認がインポートされると V1 が現在のバージョンになりますが、申請は受け付けない状態で、他のユーザーにはまだ表示されません。
 
-1. **システム設定 › Approval management** を開き、**Flows** タブで「Expense claim」を見つけてそのバージョンページを開き、フィールド、フロー、処理者を確認します。コミュニティ版のバージョンページは閲覧専用で、編集はできません。
+1. **システム設定 › Approvals** を開き、**Flows** タブで生成した経費精算の承認（サンプルでは Expense claim）を見つけてそのバージョンページを開き、フィールド、フロー、処理者を確認します。コミュニティ版のバージョンページは閲覧専用で、編集はできません。
 2. バージョンページのヘッダーで **Enable** をクリックすると、承認が申請を受け付けるようになります。プロフェッショナル版ではデザイナーが開き、ヘッダーに同じく **Enable** があります。確認ダイアログで承認も有効にするオプションをオンにします。
 
 ![承認管理の「Flows」タブ。各承認のカテゴリー、現在のバージョン、有効状態が一覧表示されている](/assets/manual/foundation/approvals/admin-flows.png)
@@ -86,7 +85,7 @@ pnpm nocobase plugin register approvals
 
 ## 承認申請を 1 件申請して承認する
 
-1. 従業員のアカウントでログインし、メインメニューの **Approvals** を開いて **Start an approval** をクリックし、「Expense claim」を選びます。
+1. 従業員のアカウントでログインし、メインメニューの **Approvals** を開いて **Start an approval** をクリックし、この経費精算の承認を選びます。
 2. フォームに入力して **Submit** をクリックします。フォームの横の承認フローに、この承認申請が通過するステップと処理者が表示されます。
 
    ![経費精算の申請フォーム。右側に現在の金額で通過する承認ステップが表示されている](/assets/manual/foundation/approvals/start-form.png)

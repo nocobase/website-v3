@@ -3,7 +3,7 @@ title: Approval directory files
 description: "The format of each file in the approval directory approvals/<key>/: approval.json, model.json, flow.json, permissions.json, locales, people files and test cases."
 ---
 
-Each approval is a set of text files under `approvals/<key>/` in the application repository, and the directory name is the approval's key. `pnpm nocobase approvals check` checks each file against its format and reports the file, line number and JSON path; the check result is authoritative. This page uses an expense claim approval as the example: the manager approves, finance also approves when the amount is over $1,500, and finally accounts payable gets a copy.
+Each approval is a set of text files under `approvals/<key>/` in the application repository, and the directory name is the approval's key. `pnpm nocobase approvals check` checks each file against its format and reports the file, line number and JSON path; the check result is authoritative. This page uses an expense claim approval as the example: the manager approves, finance also approves when the amount is over $1,000, and finally accounts payable gets a copy.
 
 ```text
 approvals/
@@ -89,9 +89,9 @@ Request fields are an ordered array `fields`. Each field has a `name` and a stor
       "name": "node.big",
       "branches": [
         {
-          "key": "over1500",
-          "name": "br.big.over1500",
-          "when": "values.amount > 1500",
+          "key": "over1k",
+          "name": "br.big.over1k",
+          "when": "values.amount > 1000",
           "nodes": [
             {
               "key": "fin",
@@ -112,11 +112,26 @@ Request fields are an ordered array `fields`. Each field has a `name` and a stor
 
 - **Nodes** run in order. A `key` is unique across the whole tree and starts with a lowercase letter; it is also the column name in `permissions.json`, so do not change it once set. The types are `approve` (approval), `handle` (handling), `branch` (condition branch) and `cc` (copy).
 - **Review mode**: the `mode` of `approve` and `handle` is `any` (any-one, the default) or `all` (unanimous); `all` with `sequential: true` is sequential review. Pro adds `vote` (voting by `passCount` or `passPercentage`).
-- **Handlers and applicants**: `{ "type": "role", "params": { "roles": ["finance"] } }` is by role; `{ "type": "users", "params": { "userIds": ["12"] } }` is fixed local user IDs; `{ "type": "env" }` means the actual people are written in the people file. A CC node's `to` can also be `{ "type": "applicant" }`. Pro adds `envScope` and choosing people from a user field in the form.
+- **Handlers and applicants**: `{ "type": "role", "params": { "roles": ["finance"] } }` is by role; `{ "type": "users", "params": { "userIds": ["12"] } }` is fixed local user IDs; `{ "type": "env" }` means the actual people are written in the people file. A CC node's `to` can also be `{ "type": "applicant" }`. For departments and superiors, see [the next section](#choose-people-by-department-or-superior). Pro adds `envScope` and choosing people from a user field in the form.
 - **Who can start**: `start.allUsers: true` means every active user can start; when set to `false`, `start.initiators` applies. `start.draft` allows drafts by default.
 - **Condition branches**: each branch has a `key`, a `name`, and either a `when` expression or `else: true`; there is exactly one `else`, placed last. Expressions can use fields (`values.amount`), applicant fields (`applicant.<field>`), earlier results (`steps.<node key>.outcome`), comparisons, `and`/`or`/`not`, `in [...]` and arithmetic, but cannot call functions. An expression that errors (for example, comparing an empty field) counts as false.
 - **Rules**: `settings.withdraw` is `beforeFirstAction` (default), `beforeEnd` or `never`; `settings.onApplicant` is `normal` (default) or `autoApprove`; when no handler is found, Community supports only `onEmpty: "fail"`.
 - **Available actions** go in the node's `actions`, and custom actions in `actions.extensions`; see [Approval actions](actions.md).
+
+### Choose people by department or superior
+
+When the application has the departments plugin enabled (the default application template enables it), handlers can also use these four types:
+
+| `type` | `params` | Who handles it |
+| --- | --- | --- |
+| `department.members` | `{ "departmentIds": ["<department ID>"], "includeDescendants": true }` | Members of the chosen departments; `includeDescendants: true` includes sub-departments |
+| `department.leaders` | `{ "departmentIds": ["<department ID>"] }` | Heads of the chosen departments |
+| `department.subjectLeaders` | `{}` | Heads of the applicant's primary department |
+| `department.subjectSuperiors` | `{ "level": 2 }` | The applicant's Nth-level superiors, that level only |
+
+For how superiors are worked out, see [How department superiors are resolved](../departments/members.md#how-department-superiors-are-resolved).
+
+`approvals check` without `--offline` and the running application accept all four types. `check --offline`, `approvals test`, `approvals build` and `pnpm build` do not load the departments plugin, so they report `FEATURE_UNAVAILABLE` on the handler's `type` and the build stops, with Pro registered too. For approvals delivered from `approvals/` in the application repository, use roles or `env` for handlers; to choose by department or superior, set it in the Pro designer of the target environment. Department IDs differ between environments, so do not copy them from one to another.
 
 ## permissions.json
 
@@ -145,8 +160,8 @@ Each language has one flat text file; start with the application's default langu
   "help.description": "What the expense was for",
   "node.mgr": "Manager review",
   "node.big": "Amount check",
-  "br.big.over1500": "Over $1,500",
-  "br.big.other": "$1,500 or less",
+  "br.big.over1k": "Over $1,000",
+  "br.big.other": "$1,000 or less",
   "node.fin": "Finance review",
   "node.cc": "Copy to accounts payable"
 }
@@ -193,7 +208,7 @@ Each `*.test.json` under `tests/` is a test case, whose id is its relative path 
 
 ```json
 {
-  "title": "A claim over $1,500 goes to finance",
+  "title": "A claim over $1,000 goes to finance",
   "steps": [
     { "action": "submit", "values": { "title": "Conference trip", "expenseType": "travel", "amount": 1850, "expenseDate": "2026-12-18" } },
     { "action": "approve", "as": "mike" },

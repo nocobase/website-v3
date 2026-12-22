@@ -35,9 +35,9 @@ Run `pnpm nocobase skills sync` to sync the approval Skills of the registered pl
 
 The online Agent comes from the [Agents](../../agent/online-agent.md) plugin. When the Pro plugin is registered, the application installs both the Community and Pro approval Skills into the Skill library once it is ready; with Community alone, the online Agent has no approval capabilities. An administrator first adds a model service and enables a chat model under **System settings › AI › Model services**; without one, the application reports that the Agent could not start a conversation. There are three entry points:
 
-- The "Flows" tab of **System settings › Approval management**: **✦ Describe it to the Agent**, for creating a new approval.
+- The "Flows" tab of **System settings › Approvals**: **✦ Describe it to the Agent**, for creating a new approval.
 - **✦ Ask Agent** in the designer header: carries the current approval, version, tab and selected node, for changing this approval.
-- Buttons in the designer such as "Ask the Agent to change" and "Ask the Agent to fix": start a change from a specific place.
+- Buttons in the designer such as "Ask the Agent to change it" and "Fix with Agent": start a change from a specific place.
 
 The online Agent calls the application's command line interface as you, and saves its changes to the version open in the designer, which loads them automatically. The interface does not distinguish whether a change came from a person or an Agent; the confirmation dialog before enabling lists every change.
 
@@ -51,7 +51,7 @@ The online Agent calls the application's command line interface as you, and save
 | What it cannot do | It cannot use a version, enable or disable an approval, import an approval package, delete an approval or version, or handle approval requests. When needed, the Agent gives you a designer link so someone with permission can do it. |
 | The version in use | The current version of an enabled approval cannot be changed directly. When you click any Agent entry point in the designer, you are first asked to choose: copy it as a new version and change that, switch to another version, or disable the approval first. If you choose to copy, the Agent continues on the new version. When the request starts elsewhere, the Agent asks you first and never copies without your answer. Switching versions does not affect requests in progress; while the approval is disabled, no new requests can be started. |
 | Frozen versions | Once a version has had a real request, it is frozen; you can only copy it and change the copy. |
-| Permissions | The Agent's permissions are the intersection of the permissions of the person in the conversation and the approval actions granted to this Agent. Changing definitions needs "Manage approval flows", and adjusting people needs "Configure approval people"; using a version, enabling an approval, deleting and managing requests can only be done by a person. With `approvals.agent: false`, the Agent cannot write. |
+| Permissions | The Agent's permissions are the intersection of the permissions of the person in the conversation and the approval actions granted to this Agent. Changing definitions needs "Manage approval flows", and adjusting people needs "Configure approval participants"; using a version, enabling an approval, deleting and managing requests can only be done by a person. With `approvals.agent: false`, the Agent cannot write. |
 
 "Manage approval flows" is equivalent to system administrator permission: the holder, or an Agent acting for them, can write hooks, and hooks run inside the approval transaction with system-level database permissions, so they can read and write any table other than the approval's own tables. Grant it only to system administrators, and check new data access in the diff before using a version.
 
@@ -100,20 +100,22 @@ Why can't the latest version of the purchase approval be used yet? List what nee
 ```
 
 ```prompt
-The CFO review has no one assigned. Assign Wang Fang from finance.
+The CFO review has no one assigned. Use the test account fiona locally for now.
 ```
 
 ```prompt
 Compare the purchase approval's candidate version with the current version and list the changes, especially new data access.
 ```
 
-People can only be changed on versions that are not frozen; a local coding agent changes the people file in the repository, which takes effect with the next delivery. With Pro, pull an approval that was changed online before changing it locally:
+People can only be changed on versions that are not frozen. A local coding agent changes the people file in the repository, which goes into Git, so put only test accounts there. Production people are assigned in that environment by someone with the "Configure approval participants" permission. See [Environments and people](versions.md#environments-and-people).
+
+With Pro, when an approval was changed in production, merge that definition into the repository before you change it locally. Ask the release owner to open that version in production, export it as a ZIP with **More actions › Export package**, and give the file to the Agent:
 
 ```prompt
-Pull the online changes to the purchase approval into the repository first, then make the reason for the purchase required.
+This is the package exported from the current production version of the purchase approval. Merge it into the purchase approval in the repository and show me the diff, then make the reason for the purchase required.
 ```
 
-The Agent runs `approvals pull` to bring back the online changes before editing the local directory, so the next delivery does not undo them.
+Once you have reviewed the diff and continued from there, the next delivery does not undo the production changes. An exported package leaves out that environment's specific people. `approvals pull` reads the database your local application is connected to, so it cannot fetch production changes; see [Sync local files with the application](versions.md#sync-local-files-with-the-application).
 
 ## Review the Agent's results
 

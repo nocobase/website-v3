@@ -21,7 +21,7 @@ NocoBase 3 separates human approval flows from parent-child process orchestratio
 
 ### Enable and configure Community Approvals
 
-The default template preinstalls `@nocobase/app-plugin-approvals` without enabling it. Register it on Server, Client, and CLI, declare `defineApprovalsConfig()` in `server/config/index.ts`, and verify configuration:
+The default template preinstalls `@nocobase/app-plugin-approvals` without enabling it. The command below registers it on Server, Client, and CLI, and creates and registers `server/config/approvals.ts`. Then verify the configuration:
 
 ```bash
 pnpm nocobase plugin register approvals
@@ -29,7 +29,7 @@ pnpm nocobase config check
 pnpm nocobase db apply
 ```
 
-Once registered, the plugin adds the **Approval center** at `/approvals` with its own application-shell sidebar (**Start an approval**, **Waiting for me** `/approvals/pending`, **Started by me** `/approvals/mine` with Drafts tab, **Handled by me**, **Copied to me**, and **Approval management**). Customize sidebar items through `sidebarMenus['@nocobase/app-plugin-approvals:approvals']`, hide the main navigation entry with `hide('@nocobase/app-plugin-approvals:approvals')` in `appMenu`, add the optional header button with `headerAction('approval-flows-todo')` in `client/config/header-menu.ts`, or add custom task boxes via `ApprovalTaskBoxView` from `@nocobase/app-plugin-approvals/client`.
+Once registered, the plugin adds the **Approval center** at `/approvals` with its own application-shell sidebar (**Start an approval**, **Waiting for me** `/approvals/pending`, **Started by me** `/approvals/mine` with Drafts tab, **Handled by me**, **Copied to me**, and **Approval administration**). Customize sidebar items through `sidebarMenus['@nocobase/app-plugin-approvals:approvals']`, hide the main navigation entry with `hide('@nocobase/app-plugin-approvals:approvals')` in `appMenu`, add the optional header button with `headerAction('approval-flows-todo')` in `client/config/header-menu.ts`, or add custom task boxes via `ApprovalTaskBoxView` from `@nocobase/app-plugin-approvals/client`.
 
 ### Approval package layout and local CLI workflow
 
@@ -42,7 +42,7 @@ Each approval flow lives under `approvals/<key>/` in your repository:
 | `model.json` | Form field model, including `relation` references |
 | `permissions.json` | Per-node field permission matrix |
 | `env.json` | Environment-specific user bindings (`start.users`, `nodes.<key>.users`) |
-| `hooks/*.ts` | Transactional main-database hooks (`defineHook`, `defineApprovalFunction`) |
+| `hooks/*.ts` | Transactional main-database hooks (`defineHook`) |
 | `locales/*.json` | Localized names and field labels |
 | `tests/**/*.test.json` | Offline package tests executed by the CLI |
 
@@ -55,7 +55,7 @@ pnpm nocobase approvals test approvals/<key> --json
 pnpm nocobase approvals versions list <key> --json
 ```
 
-Startup imports create **candidate** versions only; a human administrator reviews the candidate in **System settings › Approval management**, activates it with **Use this version**, and enables submissions. Community supports `onEmpty: "fail"` and sequential or parallel all-approver steps.
+Startup imports create **candidate** versions only; a human administrator reviews the candidate in **System settings › Approvals**, activates it with **Use this version**, and enables submissions. Community supports `onEmpty: "fail"` and sequential or parallel all-approver steps.
 
 ## Commercial extensions (`@nocobase/app-plugin-approvals-pro`)
 

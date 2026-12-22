@@ -58,17 +58,35 @@ Settings go in the `approvals` section of `config.yml`; restart the application 
 
 `draft`, `activateOnSave`, `editable` and `import.activate` have been removed: online changes and Git delivery coexist in every environment, permissions decide who can change things online, and a person chooses to use every delivery. When these are configured, the startup log says they no longer take effect.
 
-Only after you register the configuration section in the application's `server/config/index.ts` does `pnpm nocobase config check` validate `approvals`, `config set approvals.<item>=<value>` validate before writing, and `config variables` list these environment variables. Community uses `defineApprovalsConfig`:
+`pnpm nocobase plugin register approvals` creates `server/config/approvals.ts` and registers the `approvals` section in `server/config/index.ts`. With the section registered, `pnpm nocobase config check` validates `approvals`, `config set approvals.<item>=<value>` validates before writing, and `config variables` lists these environment variables. For Community, the generated file is:
 
 ```ts
-import { defineApprovalsConfig } from '@nocobase/app-plugin-approvals/server';
+// server/config/approvals.ts
+import {
+  defineApprovalsConfig,
+  type ApprovalsConfigInput,
+} from '@nocobase/app-plugin-approvals/server';
+import type { AppConfigFactory } from '@nocobase/app-server/config';
 
-const approvals: ReturnType<typeof defineApprovalsConfig> =
+const approvals: AppConfigFactory<ApprovalsConfigInput> =
   defineApprovalsConfig();
-// Add approvals: ReturnType<typeof approvals> to the type of defaultAppConfigs, and add approvals to its configuration sections.
+
+export default approvals;
 ```
 
-When the Pro plugin is registered, use `defineApprovalsProConfig()` exported by `@nocobase/app-plugin-approvals-pro/server` instead, so the command line and server share the Pro settings; if you keep the Community factory, startup lists the missing settings.
+When you register Pro with `pnpm nocobase plugin register approvals approvals-pro`, the file switches to the Pro configuration, so the command line and server share the Pro settings:
+
+```ts
+// server/config/approvals.ts
+import { defineApprovalsProConfig } from '@nocobase/app-plugin-approvals-pro/server';
+
+const approvals: ReturnType<typeof defineApprovalsProConfig> =
+  defineApprovalsProConfig();
+
+export default approvals;
+```
+
+`plugin unregister approvals-pro` puts the Community file back. If you have changed the file, the commands keep it and name it, and you switch the factory yourself; with Pro registered and the Community factory still in place, startup lists the missing settings. If the plugin was registered before this file existed, run the registration command again to add it.
 
 Without registration, the Approvals plugin still reads and uses this section, but `config check` only says `approvals` is not a known section, `config set` writes without approval-specific checks, and an empty `APPROVALS_*` variable is caught only at startup. Once registered, these two commands also catch empty variables. We recommend registering it in every application that uses the Approvals plugin.
 
@@ -76,18 +94,18 @@ Invalid values make the application fail to start; settings that do not take eff
 
 ## Permissions
 
-Approval permissions are granted in **System settings › Roles and permissions**: on the "System settings" tab, the "Approval management" row lists the actions of two resources, "Approval flows" and "Approvals". A role needs at least "View approval flows" or "View all approvals" to open approval management. The approval center needs no permission: everyone who is signed in can open it and sees only their own requests and to-dos.
+Approval permissions are granted in **System settings › Roles & permissions**: on the "System settings" tab, the "Approvals" row lists the actions of two resources, "Approval flows" and "Approvals". A role needs at least "View approval flows" or "View all approvals" to open approval management. The approval center needs no permission: everyone who is signed in can open it and sees only their own requests and to-dos.
 
 | Resource | Interface name (action) | What it allows | Grant to the online Agent |
 | --- | --- | --- | --- |
 | Approval flows (`approvalFlows.flows`) | View approval flows (`view`) | Open the "Flows" tab of approval management and the designer (a read-only view in Community), and view approvals, versions and settings | Yes |
 | | Manage approval flows (`manage`) | Create and design approvals, write hook and custom page code, run tests, import and use versions, enable and disable approvals. The role editor marks it as high risk; it is equivalent to system administrator | Can change candidate versions; only people can use versions and enable or disable approvals |
-| | Configure approval people (`configure`) | Assign this environment's people to unfrozen versions, including in environments where definitions can only be changed by import | Yes |
+| | Configure approval participants (`configure`) | Assign this environment's people to unfrozen versions, including in environments where definitions can only be changed by import | Yes |
 | | Delete approval flows (`delete`) | Delete unused non-current versions, and approvals with no requests | People only |
 | Approvals (`approvalFlows.documents`) | View all approvals (`view`) | Open the "Items" tab of approval management and view all requests and their details | — |
 | | Manage approvals (`manage`) | Terminate requests and run custom actions that allow administrators; with Pro, also transfer (as administrator), assign handlers and retry external sync | People only |
 
-Pro adds its own actions to these two resources, such as handover by person, and personal approval delegation settings. Holders of "Manage approval flows", or Agents acting for them, can write hooks that run inside the approval transaction with system-level database permissions, so grant it only to system administrators. When choosing people by role in the designer, the role list comes from the approvals API, so no extra "View users" or role settings permission is needed.
+Pro adds its own actions to these two resources, such as task handover, and personal approval delegation settings. Holders of "Manage approval flows", or Agents acting for them, can write hooks that run inside the approval transaction with system-level database permissions, so grant it only to system administrators. When choosing people by role in the designer, the role list comes from the approvals API, so no extra "View users" or role settings permission is needed.
 
 ## Error codes
 
@@ -103,7 +121,7 @@ Pro adds its own actions to these two resources, such as handover by person, and
 | `URGE_TOO_FREQUENT` | Already reminded within the last hour (Pro) |
 | `DOCUMENT_CHANGED` | The request has been handled or changed by someone else; refresh and try again |
 | `NO_ASSIGNEE` | A step found no handler and the approval is set to `onEmpty: "fail"` (the only option in Community), so the action rolls back; add people to the step and retry |
-| `FEATURE_UNAVAILABLE` | Uses a file, field or option the currently registered plugins do not provide; check the spelling at the reported file, line and column, and JSON pointer, or register the Pro plugin |
+| `FEATURE_UNAVAILABLE` | Uses a file, field or option the currently registered plugins do not provide. The offline check and the build also report it for [people chosen by department or superior](files.md#choose-people-by-department-or-superior). Check the spelling at the reported file, line and column, and JSON pointer, or register the Pro plugin |
 | `HOOK_REJECTED` | An intercepting hook rejected the action; make changes according to the returned field hints |
 | `HOOK_FAILED` | A hook failed to compile or run; read the diagnostics and logs |
 | `DRAFT_CHANGED` | The version's revision is out of date; read it again and merge before saving |

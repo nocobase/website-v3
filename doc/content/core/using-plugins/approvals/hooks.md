@@ -53,7 +53,7 @@ export default defineHook<Values, 'afterEnd'>({
 
 - `when` filters: `afterLeave` and `afterEnd` by result (`outcome`, such as `approved` or `rejected`), and `beforeAct` and `afterAct` by action (`action`, such as `return`). To run once only when the whole request is rejected, use `afterEnd` with `when: { outcome: ['rejected'] }`.
 - **Intercepting** hooks can reject the action (`ctx.reject({ field, message })`), or compute and return fields that this step cannot edit; computed results can be used by later condition branches.
-- **Post** hooks work with business collections: read and write them with `ctx.db.repository(...)`, write request values back to a business collection with `ctx.writeBack(...)`, or call a server function a plugin registered with `defineApprovalFunction` through `ctx.fn(...)`.
+- **Post** hooks work with business collections: read and write them with `ctx.db.repository(...)`, write request values back to a business collection with `ctx.writeBack(...)`, or call a registered [server function](#call-server-functions) with `ctx.fn(...)`.
 - Hooks cannot change the route, handlers or request status. Condition branch nodes have no hooks, and CC nodes have only `afterEnter` and `afterLeave`.
 
 ### Read and write business data
@@ -63,6 +63,70 @@ Run `pnpm nocobase approvals data options --json` to see the connections, busine
 Hooks run in a server sandbox and cannot access the server or make network requests, but they run with system-level database permissions and can read and write any table other than the approval's own tables, including records the person acting cannot access. That is why writing hooks needs the "Manage approval flows" permission (`approvalFlows.flows/manage`), which should be granted only to system administrators.
 
 Writing to external databases comes with Pro. It goes through an outbox and needs a receipt table prepared in the target database; failed writes are retried by an administrator in the request details. See [Cross-database writes](../../../manual/foundation/approvals/operations.md#cross-database-writes).
+
+### Call server functions
+
+To reuse business logic the application already has, or to compute something the hook sandbox cannot, register it as a server function and call it from a hook with `ctx.fn(<name>, <arguments>)`. `defineApprovalFunction` only returns the definition. You also need to call `register()` on the service behind `approvalFunctionsToken`, in the `register()` method of a server provider:
+
+```ts
+// server/providers/expense-policy.ts
+import {
+  approvalFunctionsToken,
+  defineApprovalFunction,
+} from '@nocobase/app-plugin-approvals/server';
+import type { Application } from '@nocobase/app-server/application';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { z } from 'zod';
+
+const limits: Record<string, number> = { travel: 5000, meals: 2000, office: 1000 };
+
+const limitFor = defineApprovalFunction({
+  name: 'expense.limitFor',
+  title: 'Expense limit',
+  readOnly: true,
+  args: z.object({ expenseType: z.string() }),
+  result: z.object({ limit: z.number() }),
+  run: (_context, { expenseType }) => ({ limit: limits[expenseType] ?? 0 }),
+});
+
+export default class ExpensePolicyProvider extends ServiceProvider<Application> {
+  readonly name = 'app/expense-policy';
+
+  override register(): void {
+    this.app.container.resolve(approvalFunctionsToken).register(limitFor);
+  }
+}
+```
+
+Add `ExpensePolicyProvider` to the list in `server/providers/index.ts`, then call the function before submission and reject claims over the limit:
+
+```ts
+// approvals/expense-claim/hooks/beforeStart.ts
+import { defineHook } from '@nocobase/app-plugin-approvals/hooks';
+import type { Values } from '../approval-env';
+
+export default defineHook<Values, 'beforeStart'>({
+  id: 'check-limit',
+  title: 'hook.limit.title',
+  description: 'hook.limit.description',
+  kind: 'validate',
+  async run(ctx) {
+    const { expenseType, amount } = ctx.values;
+    if (!expenseType) return;
+    const { limit } = await ctx.fn('expense.limitFor', { expenseType });
+    if (Number(amount) > limit)
+      ctx.reject({ field: 'amount', message: `The limit is ${limit}.` });
+  },
+});
+```
+
+Add `hook.limit.title` and `hook.limit.description` to the language files in `locales/`. Submitting a travel claim of $6,000 is rejected, with `The limit is 5000.` on the amount field; $4,000 can be submitted.
+
+- Write `name` as `<namespace>.<name>`. It is unique across the application, and registering it twice throws an error. `args` and `result` are described with zod; they validate each call and generate the types used in hooks.
+- Intercepting hooks can call only functions with `readOnly: true`. For a function that writes data, set `readOnly: false` and take `transaction` from the first argument of `run`, so it writes in the same transaction as the approval.
+- Register in `register()`: the build runs only up to this step, so with registration in `boot()` it reports `HOOKS_UNKNOWN_FUNCTION`.
+- `check --offline` does not load the application and does not know a function's return type, so hooks that use the result report `HOOKS_TYPE`. Check these approvals with `approvals check` without `--offline`, or with `approvals build`. Rebuild after changing a function's arguments or return type.
+- `approvals test` does not run the real function. Provide its result in `tests/fixtures/functions.json`, for example `{ "expense.limitFor": { "result": { "limit": 5000 } } }`, and verify the calls with the `calls` assertion.
 
 ### Review data access
 
@@ -81,7 +145,7 @@ Use fixed table names where possible, so changes are easy to compare. The confir
 | `returned` | The request is returned to the applicant for changes | The applicant | — |
 | `terminated` | An administrator terminates the request | The applicant | — |
 
-The application's default texts are set per language in the approvals group of **System settings › Notifications › Notification types**, and every send reads them, including for requests in progress. With Pro, the `events` in `notifications.json` and `notifications` on nodes in `flow.json` can override the application defaults; keep a node's text keys when it is renamed or moved. Texts can use variables such as `{{document.title}}`, `{{values.<field>}}`, `{{node.name}}` and `{{action.comment}}`, and can only reference fields the recipient can see. No result notification is sent when the applicant withdraws or cancels the request.
+The application's default texts are set per language in the approvals group of **System settings › Notifications › Notification templates**, and every send reads them, including for requests in progress. With Pro, the `events` in `notifications.json` and `notifications` on nodes in `flow.json` can override the application defaults; keep a node's text keys when it is renamed or moved. Texts can use variables such as `{{document.title}}`, `{{values.<field>}}`, `{{node.name}}` and `{{action.comment}}`, and can only reference fields the recipient can see. No result notification is sent when the applicant withdraws or cancels the request.
 
 ## Custom notification events
 

@@ -12,7 +12,7 @@ description: 面向应用开发者的审批参考：插件包与注册、审批�
 | `@nocobase/app-plugin-approvals` | 社区版 | 审批内核：引擎、审批中心、审批管理、本地命令。默认应用模板已带上，需要注册 |
 | `@nocobase/app-plugin-approvals-pro` | 专业版 | 商业扩展，和社区版一起注册：设计器、在线 Agent、同步命令、自定义表单页等 |
 
-`pnpm nocobase plugin register approvals`（专业版为 `approvals approvals-pro`）在 `server/plugins.ts`、`client/plugins.ts` 和 `cli/plugins.ts` 三处写入注册。命令行的注册同时登记了构建钩子：缺少时构建可以成功，但产物里不带审批定义。注册步骤见[快速开始](../../../manual/foundation/approvals/quickstart.md#注册插件)。
+`pnpm nocobase plugin register approvals`（专业版为 `approvals approvals-pro`）在 `server/plugins.ts`、`client/plugins.ts` 和 `cli/plugins.ts` 三处写入注册，并新建 `server/config/approvals.ts`、在 `server/config/index.ts` 里登记 `approvals` 配置段；同时注册专业版时，配置文件用 `defineApprovalsProConfig()`。命令行的注册同时登记了构建钩子：缺少时构建可以成功，但产物里不带审批定义。注册步骤见[快速开始](../../../manual/foundation/approvals/quickstart.md#注册插件)。
 
 审批插件和已弃用的 `@nocobase/app-plugin-approval`、`@nocobase/app-plugin-task-center` 不共用数据表、路由和全局名称，可以装在同一个应用里；它不读取也不迁移这两个插件的数据。
 
@@ -32,12 +32,12 @@ description: 面向应用开发者的审批参考：插件包与注册、审批�
 | `@nocobase/app-plugin-approvals/hooks` | `defineHook` | 在审批目录的 `hooks/*.ts` 里声明钩子，见[钩子与通知事件](hooks.md) |
 | `@nocobase/app-plugin-approvals/server` | `registerApprovalAction` | 注册自定义审批操作，见[审批操作](actions.md#添加自定义审批操作) |
 | | `registerApprovalNoticeEvent` | 注册自定义通知事件，见[自定义通知事件](hooks.md#自定义通知事件) |
-| | `defineApprovalFunction` | 注册钩子可以调用的服务端函数 |
-| | `defineApprovalsConfig` | 在 `server/config/index.ts` 里登记 `approvals` 配置段，见[配置项与环境变量](cli.md#配置项与环境变量) |
+| | `defineApprovalFunction`、`approvalFunctionsToken` | 定义并注册钩子可以调用的服务端函数，见[调用服务端函数](hooks.md#调用服务端函数) |
+| | `defineApprovalsConfig` | 在 `server/config/approvals.ts` 里定义 `approvals` 配置段，注册插件时自动生成，见[配置项与环境变量](cli.md#配置项与环境变量) |
 | `@nocobase/app-plugin-approvals/client` | `registerApprovalActionButton` | 注册自定义操作的按钮 |
 | | `ApprovalTaskBoxView`、`useTaskCounts` | 在扩展页面里复用审批中心的列表和计数 |
 
-扩展在插件的 Provider 里注册，注册函数返回注销函数，在关闭时调用。不需要覆盖审批的页面或接口。
+扩展在插件的 Provider 里注册，按钮、操作和通知事件的注册函数返回注销用的函数或句柄，在关闭时调用；服务端函数随应用容器释放，不用注销。不需要覆盖审批的页面或接口。
 
 ## 本节内容
 

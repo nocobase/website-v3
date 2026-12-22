@@ -58,17 +58,35 @@ description: 审批的命令行、config.yml 配置项与环境变量、权限�
 
 `draft`、`activateOnSave`、`editable` 和 `import.activate` 已经移除：在线修改和 Git 交付在每个环境都可以并存，由权限决定谁能在线修改，每次交付都由人选择使用。配置了这些项时启动日志会提示它们不再生效。
 
-在应用的 `server/config/index.ts` 里登记配置段后，`pnpm nocobase config check` 才会校验 `approvals`，`config set approvals.<item>=<value>` 写入前会校验，`config variables` 会列出这些环境变量。社区版用 `defineApprovalsConfig`：
+`pnpm nocobase plugin register approvals` 会新建 `server/config/approvals.ts`，并在 `server/config/index.ts` 里登记 `approvals` 配置段。登记后，`pnpm nocobase config check` 会校验 `approvals`，`config set approvals.<item>=<value>` 写入前会校验，`config variables` 会列出这些环境变量。社区版生成的文件是：
 
 ```ts
-import { defineApprovalsConfig } from '@nocobase/app-plugin-approvals/server';
+// server/config/approvals.ts
+import {
+  defineApprovalsConfig,
+  type ApprovalsConfigInput,
+} from '@nocobase/app-plugin-approvals/server';
+import type { AppConfigFactory } from '@nocobase/app-server/config';
 
-const approvals: ReturnType<typeof defineApprovalsConfig> =
+const approvals: AppConfigFactory<ApprovalsConfigInput> =
   defineApprovalsConfig();
-// 在 defaultAppConfigs 的类型里加上 approvals: ReturnType<typeof approvals>，并把 approvals 加进它的配置段。
+
+export default approvals;
 ```
 
-注册了专业版插件时，改用 `@nocobase/app-plugin-approvals-pro/server` 导出的 `defineApprovalsProConfig()`，命令行和服务端才会共用专业版的配置项；仍用社区版的工厂时，启动时会列出缺少的配置项。
+用 `pnpm nocobase plugin register approvals approvals-pro` 注册专业版时，这个文件换成专业版的配置，命令行和服务端共用专业版的配置项：
+
+```ts
+// server/config/approvals.ts
+import { defineApprovalsProConfig } from '@nocobase/app-plugin-approvals-pro/server';
+
+const approvals: ReturnType<typeof defineApprovalsProConfig> =
+  defineApprovalsProConfig();
+
+export default approvals;
+```
+
+`plugin unregister approvals-pro` 会换回社区版的文件。你改过这个文件时，命令保留它并提示文件名，需要自己换成对应的工厂；注册了专业版却仍用社区版的工厂时，启动会列出缺少的配置项。早先注册过插件、但还没有这个文件的应用，重新运行注册命令即可补上。
 
 没有登记时，审批插件仍然读取并使用这一段，但 `config check` 只提示 `approvals` 不是已知的配置段，`config set` 写入时不做审批相关的检查，空的 `APPROVALS_*` 变量要到启动时才被拦下。登记后，这两个命令也会拦截空变量。用到审批插件的应用都建议登记。
 
@@ -76,7 +94,7 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 
 ## 权限
 
-审批的权限在 **系统设置 › 角色和权限** 中授予：在“系统设置”页签里，“审批管理”一行同时列出“审批流程”和“审批”两项业务的操作。至少勾选“查看审批流程”或“查看全部审批”之一，角色才能打开审批管理。审批中心不需要授权，所有登录的人都能打开，只看到自己的审批单和待办。
+审批的权限在 **系统设置 › 角色与权限** 中授予：在“系统设置”页签里，“审批管理”一行同时列出“审批流程”和“审批”两项业务的操作。至少勾选“查看审批流程”或“查看全部审批”之一，角色才能打开审批管理。审批中心不需要授权，所有登录的人都能打开，只看到自己的审批单和待办。
 
 | 业务 | 界面名称（动作） | 能做什么 | 授予在线 Agent |
 | --- | --- | --- | --- |
@@ -87,7 +105,7 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 | 审批（`approvalFlows.documents`） | 查看全部审批（`view`） | 打开审批管理的“单据”页签，查看全部审批单和详情 | — |
 | | 管理审批（`manage`） | 终止审批单，执行允许管理员使用的自定义操作；专业版还可以转交（管理员）、指定处理人、重试外部同步 | 只能由人 |
 
-专业版会在这两项业务上增加自己的动作，例如按人交接，以及个人的审批委托设置。“管理审批流程”的持有人或代其操作的 Agent 可以写在审批事务里以系统级数据库权限运行的钩子，只授予系统管理员。在设计器里按角色选人时，角色列表来自审批自己的接口，不需要额外的“查看用户”或角色设置权限。
+专业版会在这两项业务上增加自己的动作，例如待办交接，以及个人的审批委托设置。“管理审批流程”的持有人或代其操作的 Agent 可以写在审批事务里以系统级数据库权限运行的钩子，只授予系统管理员。在设计器里按角色选人时，角色列表来自审批自己的接口，不需要额外的“查看用户”或角色设置权限。
 
 ## 错误码
 
@@ -96,14 +114,14 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 | `NOT_INITIATOR` | 不在当前版本的发起人范围内 |
 | `NOT_PARTICIPANT` | 不是这张审批单的申请人、处理人、抄送人，也没有查看全部审批单的权限 |
 | `APPROVAL_DISABLED` | 审批已停用，或当前版本还没有启用 |
-| `ACTION_NOT_ALLOWED` | 节点没有开启这个操作（驳回、转交、加签） |
+| `ACTION_NOT_ALLOWED` | 节点没有开启这个操作（拒绝、转交、加签） |
 | `WITHDRAW_NOT_ALLOWED` | 撤回规则不允许撤回 |
 | `COMMENT_REQUIRED` | 这个操作必须填写意见 |
 | `FIELD_NOT_WRITABLE` | 提交了当前环节只读或隐藏的字段 |
 | `URGE_TOO_FREQUENT` | 一小时内已经催办过（专业版） |
 | `DOCUMENT_CHANGED` | 审批单已被别人处理或修改，刷新后再操作 |
 | `NO_ASSIGNEE` | 某一步找不到处理人，且审批设置为 `onEmpty: "fail"`（社区版只有这一种），本次操作回滚；给这个环节补人后重试 |
-| `FEATURE_UNAVAILABLE` | 用到了当前注册的插件没有提供的文件、字段或选项；按报出的文件、行列和 JSON 指针检查拼写，或注册专业版插件 |
+| `FEATURE_UNAVAILABLE` | 用到了当前注册的插件没有提供的文件、字段或选项；离线检查和构建时，[按部门和上级选人](files.md#按部门和上级选人)也报这个错误。按报出的文件、行列和 JSON 指针检查拼写，或注册专业版插件 |
 | `HOOK_REJECTED` | 拦截型钩子拒绝了这次操作，按返回的字段提示修改 |
 | `HOOK_FAILED` | 钩子编译或执行失败，查看诊断和日志 |
 | `DRAFT_CHANGED` | 版本的 revision 已过期，重新读取并合并后再保存 |

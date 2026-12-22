@@ -3,7 +3,7 @@ title: 承認ディレクトリのファイル
 description: "承認ディレクトリ approvals/<key>/ の各ファイルの形式: approval.json、model.json、flow.json、permissions.json、locales、ユーザーファイル、テストケース。"
 ---
 
-各承認は、アプリリポジトリの `approvals/<key>/` にある一連のテキストファイルで、ディレクトリ名が承認のキーです。`pnpm nocobase approvals check` は各ファイルを形式に沿ってチェックし、ファイル、行番号、JSON パスを示します。最終的にはチェック結果に従ってください。このページでは経費精算の承認を例にします。マネージャーが承認し、金額が 1500 ドルを超える場合は財務も承認し、最後に買掛金担当に CC します。
+各承認は、アプリリポジトリの `approvals/<key>/` にある一連のテキストファイルで、ディレクトリ名が承認のキーです。`pnpm nocobase approvals check` は各ファイルを形式に沿ってチェックし、ファイル、行番号、JSON パスを示します。最終的にはチェック結果に従ってください。このページでは経費精算の承認を例にします。マネージャーが承認し、金額が 1000 ドルを超える場合は財務も承認し、最後に買掛金担当に CC します。
 
 ```text
 approvals/
@@ -89,9 +89,9 @@ approvals/
       "name": "node.big",
       "branches": [
         {
-          "key": "over1500",
-          "name": "br.big.over1500",
-          "when": "values.amount > 1500",
+          "key": "over1k",
+          "name": "br.big.over1k",
+          "when": "values.amount > 1000",
           "nodes": [
             {
               "key": "fin",
@@ -112,11 +112,26 @@ approvals/
 
 - **ノード**は順番に実行されます。`key` はツリー全体で一意で、小文字で始めます。これは `permissions.json` の列名でもあるため、一度決めたら変更しないでください。種類は `approve`（承認）、`handle`（処理）、`branch`（条件分岐）、`cc`（CC）です。
 - **承認方式**: `approve` と `handle` の `mode` は `any`（いずれか 1 人、デフォルト）または `all`（全員）で、`all` に `sequential: true` を加えると順次の全員承認になります。プロフェッショナル版では `vote`（`passCount` または `passPercentage` による投票）が加わります。
-- **処理者と申請者**: `{ "type": "role", "params": { "roles": ["finance"] } }` はロールによる指定、`{ "type": "users", "params": { "userIds": ["12"] } }` は固定のローカルユーザー ID、`{ "type": "env" }` は具体的なユーザーをユーザーファイルに書くことを示します。CC の `to` には `{ "type": "applicant" }` も使えます。プロフェッショナル版では `envScope` と、フォームのユーザーフィールドによる選択が加わります。
+- **処理者と申請者**: `{ "type": "role", "params": { "roles": ["finance"] } }` はロールによる指定、`{ "type": "users", "params": { "userIds": ["12"] } }` は固定のローカルユーザー ID、`{ "type": "env" }` は具体的なユーザーをユーザーファイルに書くことを示します。CC の `to` には `{ "type": "applicant" }` も使えます。部門と上司による指定は[次のセクション](#部門と上司で選ぶ)を参照してください。プロフェッショナル版では `envScope` と、フォームのユーザーフィールドによる選択が加わります。
 - **申請者の範囲**: `start.allUsers: true` は有効なすべてのユーザーが申請できることを示します。`false` にすると `start.initiators` に従います。`start.draft` はデフォルトで下書きの保存を許可します。
 - **条件分岐**: 各分岐は `key`、`name` と、`when` 式または `else: true` を持ちます。`else` はちょうど 1 つで、最後に置きます。式では、フィールド（`values.amount`）、申請者のフィールド（`applicant.<フィールド>`）、前のノードの結果（`steps.<ノードのキー>.outcome`）、比較、`and`/`or`/`not`、`in [...]`、算術を使えますが、関数は呼び出せません。エラーになる式（空のフィールドの比較など）は false として扱われます。
 - **ルール**: `settings.withdraw` は `beforeFirstAction`（デフォルト）、`beforeEnd`、`never` のいずれか。`settings.onApplicant` は `normal`（デフォルト）または `autoApprove`。処理者が見つからない場合、コミュニティ版は `onEmpty: "fail"` のみをサポートします。
 - **利用できる操作**はノードの `actions` に書き、カスタム操作は `actions.extensions` に書きます。[承認操作](actions.md)を参照してください。
+
+### 部門と上司で選ぶ
+
+アプリで部門プラグインが有効な場合（デフォルトのアプリテンプレートでは有効）、処理者に次の 4 種類も使えます。
+
+| `type` | `params` | 処理する人 |
+| --- | --- | --- |
+| `department.members` | `{ "departmentIds": ["<部門 ID>"], "includeDescendants": true }` | 選んだ部門のメンバー。`includeDescendants` が `true` なら下位部門も含む |
+| `department.leaders` | `{ "departmentIds": ["<部門 ID>"] }` | 選んだ部門の責任者 |
+| `department.subjectLeaders` | `{}` | 申請者の主所属部門の責任者 |
+| `department.subjectSuperiors` | `{ "level": 2 }` | 申請者の N 階層上の上司。その階層だけが対象 |
+
+上司の算出方法は[部門の上司の算出ルール](../departments/members.md#部門の上司の算出ルール)を参照してください。
+
+`--offline` を付けない `approvals check` と実行中のアプリは、この 4 種類をすべて受け付けます。`check --offline`、`approvals test`、`approvals build`、`pnpm build` は部門プラグインを読み込まないため、処理者の `type` に `FEATURE_UNAVAILABLE` を報告し、ビルドは停止します。プロフェッショナル版を登録していても同じです。そのため、アプリリポジトリの `approvals/` から配信する承認では、処理者にロールか `env` を使ってください。部門や上司で選ぶ必要がある場合は、プロフェッショナル版で対象環境のデザイナーから設定します。部門 ID は環境ごとに異なるため、別の環境へそのまま写さないでください。
 
 ## permissions.json
 
@@ -145,8 +160,8 @@ approvals/
   "help.description": "What the expense was for",
   "node.mgr": "Manager review",
   "node.big": "Amount check",
-  "br.big.over1500": "Over $1,500",
-  "br.big.other": "$1,500 or less",
+  "br.big.over1k": "Over $1,000",
+  "br.big.other": "$1,000 or less",
   "node.fin": "Finance review",
   "node.cc": "Copy to accounts payable"
 }
@@ -193,7 +208,7 @@ approvals/
 
 ```json
 {
-  "title": "A claim over $1,500 goes to finance",
+  "title": "A claim over $1,000 goes to finance",
   "steps": [
     { "action": "submit", "values": { "title": "Conference trip", "expenseType": "travel", "amount": 1850, "expenseDate": "2026-12-18" } },
     { "action": "approve", "as": "mike" },

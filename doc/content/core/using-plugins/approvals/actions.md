@@ -54,7 +54,7 @@ CC recipients can view the request (fields are shown according to the CC node's 
 | Assign handler (Pro) | `approvalFlows.documents/manage`, with the step having tasks waiting for a handler | Not needed |
 | Remind (Pro) | `approvalFlows.documents/manage`, without the rate limit | Not needed |
 | Retry external sync (Pro) | `approvalFlows.documents/manage`, when an external write registered by a hook failed | Not needed |
-| Handover by person (Pro) | `approvalFlows.documents/view` and `handover` | Not needed |
+| Task handover (Pro) | `approvalFlows.documents/view` and `handover` | Not needed |
 
 What happens when no handler is found is decided by `settings.onEmpty`: Community has only `fail` (the action fails and rolls back); Pro also has `admin` (sent to an administrator to assign, Pro's default) and `autoApprove` (approved automatically). Whether a handler who is also the applicant handles it normally or it is approved automatically is decided by `settings.onApplicant`, in both editions. With approval deduplication on (`settings.dedupe`, Pro), the same person is approved automatically in later steps using their earlier opinion.
 
@@ -218,7 +218,7 @@ Once registered, the action appears under `actionExtensions` in `approvals optio
 }
 ```
 
-Leave it out or set it to `false` to turn it off; "Answer request", which shares the switch, needs no entry of its own. The Pro designer shows the same switches under "Settings › What they can do" in the node settings. After the change, deliver a new version and have someone choose to use it; requests in progress keep their version and do not get the new action.
+Leave it out or set it to `false` to turn it off; "Answer request", which shares the switch, needs no entry of its own. The Pro designer shows the same switches under "Settings › Allowed actions" in the node settings. After the change, deliver a new version and have someone choose to use it; requests in progress keep their version and do not get the new action.
 
 The offline check (`approvals check --offline`) only checks the file structure; `approvals check` against the application confirms that the action is registered and the node type matches. When a version refers to an action the application has not registered, the check reports `FEATURE_UNAVAILABLE`; ask the application developer to register it rather than making up a key in the version.
 

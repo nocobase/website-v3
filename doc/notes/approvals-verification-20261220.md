@@ -1,11 +1,72 @@
-# Approvals guide verification (2026-12-20)
+# Approvals guide verification (2026-12-20, updated 2026-12-22)
 
-## Sources
+The guide describes the next plugin release. The section "Next release" is the current record; the sections after it record the earlier runs on the published packages, and their screenshots have been replaced.
+
+## Next release (2026-12-22)
+
+### Sources
+
+- nocobase/nocobase `v3` `9e916830959` (Community application) and `9015f4c37d1` (the submodule used by Pro; approvals and departments behave the same in both).
+- nocobase/nocobase3-pro `develop` `4b496e701`.
+- docs-examples-v3 `5d8a124222b5b7590e03315f93de3ded39924d77`, `apps/approvals-expense-claim`: approval package, seed, demo and capture scripts. The published example still pins the released packages.
+
+Two applications were generated from the Default template in the source checkouts, one Community and one with Approvals Pro, on SQLite with fresh databases. Their plugin packages are workspace links, so `plugin register` ran with `--no-install`; downloading the next release from a registry is not covered.
+
+### Registration
+
+| Command | Result |
+| --- | --- |
+| `plugin register approvals --no-install` | Writes `server/plugins.ts`, `client/plugins.ts` and `cli/plugins.ts`, creates `server/config/approvals.ts` with `defineApprovalsConfig()` and adds it to `server/config/index.ts` |
+| `plugin register approvals approvals-pro --no-install` | Switches the file to `defineApprovalsProConfig()`; a second run reports both as already registered |
+| `plugin unregister approvals-pro --no-install` | Restores the Community file |
+
+### Handlers by department and superior
+
+Data: Company (head fiona) › Sales (head mike, member alice). Set the `assignee` of the first approval node in `flow.json` to each type in turn, then run the commands and submit a request as alice.
+
+| `type` | `approvals check --offline` | `approvals build` | `approvals check` | Handlers at run time |
+| --- | --- | --- | --- | --- |
+| `department.members` with `includeDescendants` | `FEATURE_UNAVAILABLE`, exit 1 | Stops | No problems | fiona, mike, alice |
+| `department.leaders` | `FEATURE_UNAVAILABLE`, exit 1 | Stops | No problems | mike |
+| `department.subjectLeaders` | `FEATURE_UNAVAILABLE`, exit 1 | Stops | No problems | mike |
+| `department.subjectSuperiors`, level 2 | `FEATURE_UNAVAILABLE`, exit 1 | Stops | No problems | fiona |
+
+The error is at `/nodes/0/assignee/type`, with Pro registered. `approvals build` ends with `APPROVALS_CHECK_FAILED`. `approvals test` was tried with `department.subjectSuperiors` only and reports the same error. The four types are registered when the departments plugin boots, which these commands do not do.
+
+### Server function example
+
+The provider and hook in `core/using-plugins/approvals/hooks.md` were added to the example package as printed.
+
+| Step | Result |
+| --- | --- |
+| `approvals build`, `approvals check` | Pass |
+| `approvals check --offline` | `HOOKS_TYPE`: the return type is unknown |
+| `approvals test` | 3 of 3 with `tests/fixtures/functions.json`; `HOOK_FAILED` without it |
+| `register()` moved to `boot()`, or left out | The build reports `HOOKS_UNKNOWN_FUNCTION` |
+| Submit a travel claim of 6000 | Rejected on `amount`: "The limit is 5000." |
+| Submit a travel claim of 4000 | Accepted |
+| `pnpm build` (Pro application) | Passes; `dist/approvals/manifest.json` contains the compiled hook |
+
+### Screenshots
+
+All 27 images were recaptured from these two applications with the example's scripts, at the size and with the file names described below. The scripts needed the new comment placeholder text and longer waits. The version history now shows **Use this version**.
+
+### Not verified
+
+- Community using an older version with hooks and no build record: written from the source, the package README and the locale message.
+- The online Agent beyond its entry point: no model service was available.
+- Installing the next release from a registry.
+
+### Links to replace after docs-examples-v3#19 is merged
+
+The links pinned to `15566c541867c015ed1d24ad805983caf76b686f` in each language's `manual/foundation/approvals/quickstart.md`, `core/using-plugins/approvals/actions.md` and `core/using-plugins/approvals/form-pages.md` move to a checked commit on `main`.
+
+## Sources (published packages)
 
 - Community: nocobase/nocobase `71ec8e5` ("refactor(approvals): split document views by domain (#12367)"), `packages/plugins/app-plugin-approvals` (README, `docs/edition-split.md`, the package Skill under `skills/nocobase-app-plugin-approvals/`, locales, public exports and `approvals --help`).
 - Pro (`@nocobase/app-plugin-approvals-pro`): first written from the Community README, `edition-split.md` and Skill. On 2026-12-21 the Pro statements touched by the screenshots (designer tabs and node actions, Use this version and the first Enable dialog, Git deliveries and comparison, the task card's More menu, transfer, add signer, approval delegation and the example custom action) were checked against nocobase/nocobase3-pro `develop` `06c775f9a` (submodule `vendor/nocobase3` at nocobase/nocobase `v3` `30fd3fe9ea2`), its locales and a running Pro application.
 
-## Screenshots
+## Screenshots (published packages)
 
 27 English screenshots in `public/assets/manual/foundation/approvals/`, listed with captions in `approvals-screenshots-20261220.json`: 12 Community images (10 PNGs plus `custom-action-dialog.webp` and `custom-action-activity.webp`) and 15 Pro WebPs (entries marked `"edition": "professional"`). 1440×900 at device scale 2 (2880×1800), `en-US`, `America/New_York`, Chromium 1243 (1260 for the Pro images). Fonts: the application's bundled web font; the host has only DejaVu, Liberation and Noto Color Emoji, which the UI does not use.
 
@@ -19,7 +80,7 @@ File names: `pro-designer-actions` is `designer-actions`, `pro-version-history` 
 
 Not captured: the online Agent generating a candidate. **Ask Agent** answers "The Agent could not start a conversation"; the server log gives the cause, `No enabled chat model is configured.` No model service was available to this run. The preview of nocobase/nocobase#12380 could not replace it: it is a Default (Community) application whose client bundle does not include `app-plugin-approvals-pro`, so it has neither the editable designer nor the Agent's approval commands.
 
-## Checks
+## Checks (published packages)
 
 - `approvals check --offline`, the online `approvals check` and `approvals test` (3 of 3 cases, including `request-info.test.json` for both custom actions and their notifications) pass for both deliveries of the Community example package.
 - Startup import: V1 imported as current with submissions closed (enabled in the designer), V2 imported as a candidate (`activated: false`), shown as Draft in Version history with Activate version and Delete version.

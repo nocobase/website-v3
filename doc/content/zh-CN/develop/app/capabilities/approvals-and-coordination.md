@@ -21,7 +21,7 @@ NocoBase 3 通过三个职责明确的插件分别支持人工审批流与父子
 
 ### 启用与配置社区版审批
 
-默认模板已预装 `@nocobase/app-plugin-approvals` 但未启用。执行注册，在 `server/config/index.ts` 中接入 `defineApprovalsConfig()`，并校验配置与迁移：
+默认模板已预装 `@nocobase/app-plugin-approvals` 但未启用。执行下面的命令注册，它同时创建并登记 `server/config/approvals.ts`，然后校验配置与迁移：
 
 ```bash
 pnpm nocobase plugin register approvals
@@ -42,7 +42,7 @@ pnpm nocobase db apply
 | `model.json` | 表单字段模型（含 `relation` 关联引用） |
 | `permissions.json` | 按节点配置的字段权限矩阵 |
 | `env.json` | 环境人员绑定（`start.users`、`nodes.<key>.users`） |
-| `hooks/*.ts` | 针对主数据库的事务级生命周期钩子（`defineHook`、`defineApprovalFunction`） |
+| `hooks/*.ts` | 针对主数据库的事务级生命周期钩子（`defineHook`） |
 | `locales/*.json` | 多语言名称与标签 |
 | `tests/**/*.test.json` | 由 CLI 运行的离线包测试用例 |
 

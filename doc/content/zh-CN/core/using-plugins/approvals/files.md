@@ -3,7 +3,7 @@ title: 审批目录文件
 description: 审批目录 approvals/<key>/ 中各文件的格式：approval.json、model.json、flow.json、permissions.json、locales、人员文件和测试用例。
 ---
 
-每个审批是应用仓库里 `approvals/<key>/` 下的一组文本文件，目录名就是审批的 key。`pnpm nocobase approvals check` 按格式检查每个文件，并给出文件、行号和 JSON 路径；以检查结果为准。本页用一个费用报销审批做例子：经理审批，金额超过 1500 美元时再由财务审批，最后抄送应付会计。
+每个审批是应用仓库里 `approvals/<key>/` 下的一组文本文件，目录名就是审批的 key。`pnpm nocobase approvals check` 按格式检查每个文件，并给出文件、行号和 JSON 路径；以检查结果为准。本页用一个费用报销审批做例子：经理审批，金额超过 1000 美元时再由财务审批，最后抄送应付会计。
 
 ```text
 approvals/
@@ -89,9 +89,9 @@ approvals/
       "name": "node.big",
       "branches": [
         {
-          "key": "over1500",
-          "name": "br.big.over1500",
-          "when": "values.amount > 1500",
+          "key": "over1k",
+          "name": "br.big.over1k",
+          "when": "values.amount > 1000",
           "nodes": [
             {
               "key": "fin",
@@ -112,11 +112,26 @@ approvals/
 
 - **节点**按顺序执行。`key` 在整棵树里唯一，用小写字母开头，它也是 `permissions.json` 的列名，定下来后不要改。类型有 `approve`（审批）、`handle`（办理）、`branch`（条件分支）和 `cc`（抄送）。
 - **审批方式**：`approve` 和 `handle` 的 `mode` 为 `any`（或签，默认）或 `all`（会签），`all` 加 `sequential: true` 为顺序会签。专业版增加 `vote`（按 `passCount` 或 `passPercentage` 表决）。
-- **处理人和发起人**：`{ "type": "role", "params": { "roles": ["finance"] } }` 按角色；`{ "type": "users", "params": { "userIds": ["12"] } }` 是固定的本地用户 ID；`{ "type": "env" }` 表示具体的人写在人员文件里。抄送的 `to` 还可以是 `{ "type": "applicant" }`。专业版增加 `envScope` 和按表单人员字段选人。
+- **处理人和发起人**：`{ "type": "role", "params": { "roles": ["finance"] } }` 按角色；`{ "type": "users", "params": { "userIds": ["12"] } }` 是固定的本地用户 ID；`{ "type": "env" }` 表示具体的人写在人员文件里。抄送的 `to` 还可以是 `{ "type": "applicant" }`。按部门和上级选人见[下一节](#按部门和上级选人)。专业版增加 `envScope` 和按表单人员字段选人。
 - **发起人范围**：`start.allUsers: true` 表示所有在用的人都能发起；设为 `false` 时按 `start.initiators`。`start.draft` 默认允许存草稿。
 - **条件分支**：每个分支有 `key`、`name`，以及 `when` 表达式或 `else: true`；`else` 恰好一个，放在最后。表达式可以用字段（`values.amount`）、申请人字段（`applicant.<字段>`）、前序结果（`steps.<节点 key>.outcome`）、比较、`and`/`or`/`not`、`in [...]` 和算术，不能调用函数。出错的表达式（例如比较空字段）按 false 处理。
 - **规则**：`settings.withdraw` 为 `beforeFirstAction`（默认）、`beforeEnd` 或 `never`；`settings.onApplicant` 为 `normal`（默认）或 `autoApprove`；找不到处理人时社区版只支持 `onEmpty: "fail"`。
 - **可用操作**写在节点的 `actions`，自定义操作写在 `actions.extensions`，见[审批操作](actions.md)。
+
+### 按部门和上级选人
+
+应用启用部门插件（默认应用模板已启用）后，处理人还可以用下面四种类型：
+
+| `type` | `params` | 谁来处理 |
+| --- | --- | --- |
+| `department.members` | `{ "departmentIds": ["<部门 ID>"], "includeDescendants": true }` | 所选部门的成员，`includeDescendants` 为 `true` 时包含下级部门 |
+| `department.leaders` | `{ "departmentIds": ["<部门 ID>"] }` | 所选部门的负责人 |
+| `department.subjectLeaders` | `{}` | 申请人主部门的负责人 |
+| `department.subjectSuperiors` | `{ "level": 2 }` | 申请人的第 N 级上级，只取这一级 |
+
+上级的计算规则见[部门上级的计算规则](../departments/members.md#部门上级的计算规则)。
+
+不带 `--offline` 的 `approvals check` 和运行中的应用都接受这四种类型。`check --offline`、`approvals test`、`approvals build` 和 `pnpm build` 不加载部门插件，会在处理人的 `type` 上报 `FEATURE_UNAVAILABLE`，构建随之停止，注册专业版也一样。所以放在应用仓库 `approvals/` 里交付的审批，处理人用角色或 `env`；需要按部门或上级选人时，用专业版在目标环境的设计器里设置。部门 ID 因环境而异，不要从一个环境抄到另一个环境。
 
 ## permissions.json
 
@@ -145,8 +160,8 @@ approvals/
   "help.description": "What the expense was for",
   "node.mgr": "Manager review",
   "node.big": "Amount check",
-  "br.big.over1500": "Over $1,500",
-  "br.big.other": "$1,500 or less",
+  "br.big.over1k": "Over $1,000",
+  "br.big.other": "$1,000 or less",
   "node.fin": "Finance review",
   "node.cc": "Copy to accounts payable"
 }
@@ -193,7 +208,7 @@ approvals/
 
 ```json
 {
-  "title": "A claim over $1,500 goes to finance",
+  "title": "A claim over $1,000 goes to finance",
   "steps": [
     { "action": "submit", "values": { "title": "Conference trip", "expenseType": "travel", "amount": 1850, "expenseDate": "2026-12-18" } },
     { "action": "approve", "as": "mike" },

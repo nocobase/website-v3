@@ -58,17 +58,35 @@ description: 承認のコマンドライン、config.yml の設定項目と環�
 
 `draft`、`activateOnSave`、`editable`、`import.activate` は削除されました。オンライン編集と Git による配信はどの環境でも併用でき、誰がオンラインで編集できるかは権限で決まり、配信のたびに人が使用を選択します。これらの項目を設定していると、起動ログに効果がないことが通知されます。
 
-アプリの `server/config/index.ts` に設定セクションを登録すると、`pnpm nocobase config check` が `approvals` を検証し、`config set approvals.<item>=<value>` が書き込み前に検証し、`config variables` がこれらの環境変数を列挙するようになります。コミュニティ版では `defineApprovalsConfig` を使います。
+`pnpm nocobase plugin register approvals` は `server/config/approvals.ts` を作成し、`server/config/index.ts` に `approvals` 設定セクションを登録します。登録すると、`pnpm nocobase config check` が `approvals` を検証し、`config set approvals.<item>=<value>` が書き込み前に検証し、`config variables` がこれらの環境変数を列挙します。コミュニティ版で生成されるファイルは次のとおりです。
 
 ```ts
-import { defineApprovalsConfig } from '@nocobase/app-plugin-approvals/server';
+// server/config/approvals.ts
+import {
+  defineApprovalsConfig,
+  type ApprovalsConfigInput,
+} from '@nocobase/app-plugin-approvals/server';
+import type { AppConfigFactory } from '@nocobase/app-server/config';
 
-const approvals: ReturnType<typeof defineApprovalsConfig> =
+const approvals: AppConfigFactory<ApprovalsConfigInput> =
   defineApprovalsConfig();
-// defaultAppConfigs の型に approvals: ReturnType<typeof approvals> を追加し、approvals をその設定セクションに加える。
+
+export default approvals;
 ```
 
-プロフェッショナル版プラグインを登録している場合は、`@nocobase/app-plugin-approvals-pro/server` がエクスポートする `defineApprovalsProConfig()` に切り替えると、コマンドラインとサーバーがプロフェッショナル版の設定項目を共有するようになります。コミュニティ版のファクトリーのままだと、起動時に不足している設定項目が列挙されます。
+`pnpm nocobase plugin register approvals approvals-pro` でプロフェッショナル版を登録すると、このファイルがプロフェッショナル版の設定に切り替わり、コマンドラインとサーバーが同じ設定項目を共有します。
+
+```ts
+// server/config/approvals.ts
+import { defineApprovalsProConfig } from '@nocobase/app-plugin-approvals-pro/server';
+
+const approvals: ReturnType<typeof defineApprovalsProConfig> =
+  defineApprovalsProConfig();
+
+export default approvals;
+```
+
+`plugin unregister approvals-pro` を実行するとコミュニティ版のファイルに戻ります。このファイルを変更している場合、コマンドはファイルを残してファイル名を知らせるので、対応するファクトリーに自分で変更してください。プロフェッショナル版を登録したままコミュニティ版のファクトリーを使うと、起動時に不足している設定項目が列挙されます。このファイルができる前にプラグインを登録したアプリでは、登録コマンドをもう一度実行すると補われます。
 
 登録していない場合も承認プラグインはこのセクションを読み込んで使いますが、`config check` は `approvals` が既知の設定セクションではないと通知するだけで、`config set` は書き込み時に承認関連のチェックを行わず、空の `APPROVALS_*` 変数は起動時まで検出されません。登録すると、この 2 つのコマンドも空の変数を検出します。承認プラグインを使うアプリでは登録をおすすめします。
 
@@ -76,18 +94,18 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 
 ## 権限
 
-承認の権限は **システム設定 › Roles & permissions** で付与します。「システム設定」タブの「Approval management」の行に、「承認フロー」と「承認」の 2 つの業務の操作がまとめて表示されます。ロールが承認管理を開くには、「View approval flows」または「View all approvals」の少なくとも一方にチェックを入れる必要があります。承認センターに権限は不要で、ログインしているユーザーは誰でも開けますが、表示されるのは自分の承認申請と ToDo だけです。
+承認の権限は **システム設定 › Roles & permissions** で付与します。「システム設定」タブの「Approvals」の行に、「承認フロー」と「承認」の 2 つの業務の操作がまとめて表示されます。ロールが承認管理を開くには、「View approval flows」または「View all approvals」の少なくとも一方にチェックを入れる必要があります。承認センターに権限は不要で、ログインしているユーザーは誰でも開けますが、表示されるのは自分の承認申請と ToDo だけです。
 
 | 業務 | 画面上の名前（アクション） | できること | オンラインエージェントへの付与 |
 | --- | --- | --- | --- |
 | 承認フロー（`approvalFlows.flows`） | View approval flows（`view`） | 承認管理の **Flows** タブとデザイナー（コミュニティ版では読み取り専用ビュー）を開き、承認、バージョン、設定を閲覧する | 可 |
 | | Manage approval flows（`manage`） | 承認の新規作成と設計、フックとカスタムページのコードの記述、テストの実行、バージョンのインポートと使用、承認の有効化と無効化。ロールエディターでは高リスクと表示され、システム管理者に相当する | 候補バージョンの変更は可。バージョンの使用と承認の有効化・無効化は人のみ |
-| | Configure approval people（`configure`） | 未凍結のバージョンにこの環境のユーザーを指定する。定義をインポートでしか変更できない環境でも可能 | 可 |
+| | Configure approval participants（`configure`） | 未凍結のバージョンにこの環境のユーザーを指定する。定義をインポートでしか変更できない環境でも可能 | 可 |
 | | Delete approval flows（`delete`） | 未使用で現在のバージョンではないバージョンを削除し、承認申請がない承認を削除する | 人のみ |
 | 承認（`approvalFlows.documents`） | View all approvals（`view`） | 承認管理の **Items** タブを開き、すべての承認申請とその詳細を閲覧する | — |
 | | Manage approvals（`manage`） | 承認申請を終了し、管理者に許可されたカスタム操作を実行する。プロフェッショナル版では、管理者としての転送、処理者の指定、外部同期の再試行もできる | 人のみ |
 
-プロフェッショナル版は、この 2 つの業務に担当者ごとの引き継ぎや個人の承認委任の設定などの独自のアクションを追加します。「Manage approval flows」を持つユーザーやその代わりに操作するエージェントは、承認のトランザクション内でシステムレベルのデータベース権限で動作するフックを書けるため、この権限はシステム管理者にのみ付与します。デザイナーでロールによって処理者を選ぶとき、ロールの一覧は承認専用の API から取得されるため、追加の「ユーザーの閲覧」やロール設定の権限は不要です。
+プロフェッショナル版は、この 2 つの業務に ToDo の引き継ぎや個人の承認委任の設定などの独自のアクションを追加します。「Manage approval flows」を持つユーザーやその代わりに操作するエージェントは、承認のトランザクション内でシステムレベルのデータベース権限で動作するフックを書けるため、この権限はシステム管理者にのみ付与します。デザイナーでロールによって処理者を選ぶとき、ロールの一覧は承認専用の API から取得されるため、追加の「ユーザーの閲覧」やロール設定の権限は不要です。
 
 ## エラーコード
 
@@ -103,7 +121,7 @@ const approvals: ReturnType<typeof defineApprovalsConfig> =
 | `URGE_TOO_FREQUENT` | 1 時間以内にすでに催促している（プロフェッショナル版） |
 | `DOCUMENT_CHANGED` | 承認申請が他のユーザーによって処理または変更された。再読み込みしてから操作する |
 | `NO_ASSIGNEE` | あるステップで処理者が見つからず、承認が `onEmpty: "fail"` に設定されている（コミュニティ版はこれのみ）。今回の操作はロールバックされる。そのステップに担当者を補ってから再試行する |
-| `FEATURE_UNAVAILABLE` | 現在登録されているプラグインにないファイル、フィールド、オプションを使っている。報告されたファイル、行と列、JSON ポインターでスペルを確認するか、プロフェッショナル版プラグインを登録する |
+| `FEATURE_UNAVAILABLE` | 現在登録されているプラグインにないファイル、フィールド、オプションを使っている。オフラインチェックとビルドでは、[部門と上司による指定](files.md#部門と上司で選ぶ)でもこのエラーになる。報告されたファイル、行と列、JSON ポインターでスペルを確認するか、プロフェッショナル版プラグインを登録する |
 | `HOOK_REJECTED` | ブロック型のフックが今回の操作を拒否した。返されたフィールドのメッセージに従って修正する |
 | `HOOK_FAILED` | フックのコンパイルまたは実行に失敗した。診断情報とログを確認する |
 | `DRAFT_CHANGED` | バージョンの revision が古くなっている。読み込み直してマージしてから保存する |

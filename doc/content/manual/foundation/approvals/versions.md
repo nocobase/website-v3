@@ -20,7 +20,7 @@ Whether it is an import at application startup or, with Pro, importing an approv
 - In the **version history**: open the candidate's row menu and choose **Use this version**.
 - On the candidate's version page (the designer in Pro): click **Use this version** in the header.
 
-Both entries do the same thing, in Community and Pro alike. Pro first opens a confirmation dialog that lists the changes compared with the current version, the data it will access and the latest test results; it warns you when tests failed or there are none, and the version history records the test results at that moment. The dialog is titled with the version, such as "Enable V2?"; click **Enable** to confirm. An Agent cannot do this for you. In the Community plugin 3.0.0-beta.1 on npm, this button is labeled **Activate version**.
+Both entries do the same thing, in Community and Pro alike. Pro first opens a confirmation dialog that lists the changes compared with the current version, the data it will access and the latest test results; it warns you when tests failed or there are none, and the version history records the test results at that moment. The dialog is titled with the version, such as "Enable V2?"; click **Enable** to confirm. An Agent cannot do this for you.
 
 ![The confirmation after clicking Use this version in Pro: the test warning and the change summary compared with the current version](/assets/manual/foundation/approvals/use-version.webp)
 
@@ -28,7 +28,7 @@ A brand-new approval is the exception: on its first import, V1 becomes the curre
 
 ![The Pro confirmation when enabling V1 for the first time, with Also enable this approval flow checked](/assets/manual/foundation/approvals/enable-version.webp)
 
-![Version history: V2 is a draft waiting to be used, with the use and delete entries in its row menu; V1 is the current version (Community plugin 3.0.0-beta.1)](/assets/manual/foundation/approvals/version-history.png)
+![Version history: V2 is a draft waiting to be used, with the use and delete entries in its row menu; V1 is the current version](/assets/manual/foundation/approvals/version-history.png)
 
 ### Enabling the approval and using a version
 
@@ -51,6 +51,8 @@ When the current version is enabled but not yet frozen, changing it directly aff
 
 In the version history, click **Use this version** on an earlier version to return to it; requests started afterwards follow it.
 
+When a version has hooks, Community can use it only if the application has a matching build record. If an earlier version has none, the page asks you to restore the approval to the repository and rebuild: put that version's source back in `approvals/<key>/`, rebuild and deploy, then use the version. This does not change the version's content, and requests already following it are not affected.
+
 The current version and versions referenced by requests cannot be deleted, and a deleted version's number is never reused. An approval with no requests can be deleted entirely; if its approval directory is still in Git, it is imported again on the next start, so to delete it for good, also remove the directory from the deployment source.
 
 ## Deliver with Git
@@ -68,7 +70,7 @@ pnpm nocobase approvals test approvals/expense-claim
 pnpm build
 ```
 
-- `check --offline` checks only the files; without `--offline` it also checks roles and people against the development database. With errors the command exits with a non-zero status; with only warnings it does not.
+- `check --offline` checks only the files. It does not recognize [people chosen by department or superior](../../../core/using-plugins/approvals/files.md#choose-people-by-department-or-superior), and it cannot see the return types of [server functions](../../../core/using-plugins/approvals/hooks.md#call-server-functions). Without `--offline` it loads the application and also checks roles and people against the development database. With errors the command exits with a non-zero status; with only warnings it does not.
 - `test` runs the test cases under `tests/` in a temporary database with test people, without touching application data.
 - `pnpm build` checks all approvals again and fails on errors. When they pass, it copies `approvals/` to `dist/approvals/` and generates `manifest.json`, which records each approval's content hash and the commit at build time.
 
@@ -111,7 +113,7 @@ Community has no such record. Read the import results in the startup log, and vi
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-When an approval whose definition or people were changed online receives a Git delivery, it likewise only creates a candidate. When you compare it with the current version, the diff marks "Online changes that using this version will undo"; for online changes you want to keep, merge them into the candidate first, or bring them back into the repository with `pull` and deliver again.
+When an approval whose definition or people were changed online receives a Git delivery, it likewise only creates a candidate. When you compare it with the current version, the diff marks "Online changes this version would undo"; for online changes you want to keep, merge them into the candidate first, or export the current version's package from that environment, merge it into the repository and deliver again.
 
 People are merged by "existing choices win, deliveries only fill gaps": people already chosen online are not overwritten by the people files in Git; a delivery only fills steps that are still empty. If the current definition differs from Git, changing only a people file also delivers the definition in Git again.
 
@@ -129,7 +131,7 @@ People are merged by "existing choices win, deliveries only fill gaps": people a
 - Community reads only `env.json`, which suits people for development and testing; for production handlers, we recommend assigning by role, so when people change you only adjust role members instead of delivering a new version. In both editions you can assign people to an unfrozen version in the development environment with `pnpm nocobase approvals versions env set <key> <version> --file <json>`.
 - Pro can use a different people file per environment: `APPROVALS_ENV_FILE=prod` (or `approvals.env.file: prod` in `config.yml`) selects `env.prod.json`; without a selection, `env.json` is read; when the selected file does not exist, no people are provided, and it does not fall back to `env.json`.
 - The build output includes every environment file. With Pro, set `APPROVALS_ENV_FILE` in every non-development environment, even if there is no matching file; otherwise `env.json` is read, and a real account with the same name as a test user may be assigned tasks.
-- Real people do not go into Git: `env.json` holds only synthetic test accounts. Production people are chosen in that environment by someone with the "Configure approval people" permission.
+- Real people do not go into Git: `env.json` holds only synthetic test accounts. Production people are chosen in that environment by someone with the "Configure approval participants" permission.
 - On import, usernames in the people file are converted to user IDs in the target environment. The import log's `unknownUsers` lists usernames that were not found, and `missing` lists steps without people; a version missing people cannot be used until they are filled in.
 
 Before deploying, check people environment by environment:
@@ -143,7 +145,7 @@ Before deploying, check people environment by environment:
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-The sync commands need the commands of both approval plugins registered in `cli/plugins.ts`. They run in the application repository and read and write local files and the development database:
+The sync commands need the commands of both approval plugins registered in `cli/plugins.ts`. They run in the application repository and read and write local files and the database your local application is connected to; they never connect to production. "Online version" here means a version in that database, such as one you changed in the designer of your local application:
 
 | Command | What it does |
 | --- | --- |
@@ -154,6 +156,8 @@ The sync commands need the commands of both approval plugins registered in `cli/
 | `pnpm nocobase approvals push <key> --as version` | Delivers the directory as a new candidate version, waiting for a person to choose to use it |
 
 When both sides have changed, `push` and `pull` report a conflict: back up your local changes, pull the online version into another directory to compare and merge, then bind again with `pull --version <no> --bind`, and check and test. `push` and `pull` do not write people files.
+
+For an approval changed in production, the release owner first opens that version in production and exports it with **More actions › Export package**. Merge the files into `approvals/<key>/` in the repository, review the diff, then make your changes and deliver again. Do not point a development environment at the production database just to run `pull`.
 
 ## Rules at a glance
 

@@ -11,7 +11,7 @@ The lists are on the left, and the numbers show how many are pending or unread:
 
 | List | URL | What it contains |
 | --- | --- | --- |
-| Waiting for me | `/approvals/pending` | Requests it is your turn to handle, including added-signer requests and "Asked for your opinion" |
+| Waiting for me | `/approvals/pending` | Requests it is your turn to handle, including added-signer requests and "Opinion requested" |
 | Handled by me | `/approvals/done` | Requests you approved, rejected, returned or completed |
 | Started by me | `/approvals/mine` | Requests and drafts you submitted, viewable by tabs such as "In progress", "Drafts" and "Finished" |
 | Copied to me | `/approvals/cc` | Requests copied to you, viewable by the "Unread" and "Read" tabs |
@@ -40,7 +40,7 @@ When a step's custom form page fails to load, the page falls back to the default
 Open your request in "Started by me":
 
 - **Withdraw**: ends the request, so you can start it again if needed. Whether you can withdraw depends on the approval's settings: before the first node is handled, before the flow ends, or never. When the button is unavailable, hover over it to see why.
-- **Remind** (Pro): reminds the current handlers. A request can be reminded only once an hour; when it shows "Reminder recorded only (no notification sent)", the reminder is only recorded and no notification is sent.
+- **Remind** (Pro): reminds the current handlers. A request can be reminded only once an hour; when it shows "Record reminder without notifying", the reminder is only recorded and no notification is sent.
 - **Resubmit after a return**: when the request is returned to you, its status is "Returned", and the return comment appears at the top of the page. Change the fields you are allowed to change according to the comment, and click **Resubmit**. The page shows only the fields you may view and change in this round; if you are also a handler or CC recipient, or have permission to view all approvals, you can see the corresponding content too. You can also **Cancel request** to end it. After resubmitting, the flow starts over and still follows the original version.
 
 ![A returned request, with the person who returned it and their comment at the top of the page](/assets/manual/foundation/approvals/document-returned.png)
@@ -69,7 +69,7 @@ Open the request in "Waiting for me". The bottom of the task card (the bottom ac
 
 A plugin in the application may also add [custom actions](../../../core/using-plugins/approvals/actions.md) to a step; their buttons appear with the other actions. For example, the [expense claim example](../../../core/using-plugins/approvals/actions.md#add-a-custom-approval-action) puts **Request info** in the **More** menu at finance review: finance chooses an earlier reviewer and writes a question, that person gets an inbox notification and answers with **Answer request** in the request header, the exchange is recorded in the activity, and the request stays at its step.
 
-After you write a comment in **Comment on this step** on the task card, approving includes it directly, and the dialogs for rejecting, returning, transferring and adding signers are prefilled with it. When returning, choose in the dialog whether to return to the applicant or to an earlier step the request went through:
+After you write a comment in **Approval comment** on the task card, approving includes it directly, and the dialogs for rejecting, returning, transferring and adding signers are prefilled with it. When returning, choose in the dialog whether to return to the applicant or to an earlier step the request went through:
 
 ![The return dialog, where you can return to the applicant or the manager review step and enter a return comment](/assets/manual/foundation/approvals/return-dialog.png)
 
@@ -128,6 +128,6 @@ Notifications are sent as in-app messages by default, and also through other cha
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-Handover by person comes with Pro. After an administrator hands over a person's work, the to-dos and added-signer tasks still in progress under your name go to the person taking over, who sees them in "Waiting for me". Later steps determine handlers by role when the request reaches them. Copies do not move with a handover and stay with the original person.
+Task handover comes with Pro. After an administrator hands over a person's work, the to-dos and added-signer tasks still in progress under your name go to the person taking over, who sees them in "Waiting for me". Later steps determine handlers by role when the request reaches them. Copies do not move with a handover and stay with the original person.
 
 With Pro, an administrator may also transfer a task on a request to someone else, or assign handlers to a step that found none; these actions are all recorded in the request's activity. In Community, the activity still shows earlier transfer records.

@@ -53,7 +53,7 @@ export default defineHook<Values, 'afterEnd'>({
 
 - `when` で絞り込みます。`afterLeave` と `afterEnd` は結果（`outcome`。例: `approved`、`rejected`）、`beforeAct` と `afterAct` は操作（`action`。例: `return`）で絞り込みます。承認申請全体が却下されたときに 1 回だけ実行したい場合は、`afterEnd` に `when: { outcome: ['rejected'] }` を指定します。
 - **ブロック型**は、今回の操作を拒否したり（`ctx.reject({ field, message })`）、このステップで編集できないフィールドを計算して返したりできます。計算結果は後続の条件分岐で使えます。
-- **事後型**は業務テーブルとの連動に使います。`ctx.db.repository(...)` で業務テーブルを読み書きする、`ctx.writeBack(...)` で承認申請の値を業務テーブルに書き戻す、`ctx.fn(...)` でプラグインが `defineApprovalFunction` で登録したサーバー側の関数を呼び出す、といったことができます。
+- **事後型**は業務テーブルとの連動に使います。`ctx.db.repository(...)` で業務テーブルを読み書きする、`ctx.writeBack(...)` で承認申請の値を業務テーブルに書き戻す、`ctx.fn(...)` で登録済みの[サーバー側の関数](#サーバー側の関数を呼び出す)を呼び出す、といったことができます。
 - フックはフローの進み方、処理者、承認申請のステータスを変更できません。条件分岐ノードにはフックがなく、CC ノードには `afterEnter` と `afterLeave` だけがあります。
 
 ### 業務データの読み書き
@@ -63,6 +63,70 @@ export default defineHook<Values, 'afterEnd'>({
 フックはサーバー側のサンドボックスで実行され、サーバーにアクセスしたりネットワークリクエストを送ったりはできません。ただし、システムレベルのデータベース権限で実行されるため、操作したユーザー自身がアクセスできないレコードも含め、承認専用テーブル以外の任意のテーブルを読み書きできます。そのため、フックを書くには「Manage approval flows」権限（`approvalFlows.flows/manage`）が必要で、この権限はシステム管理者にのみ付与します。
 
 外部データベースへの書き込みはプロフェッショナル版が提供します。アウトボックスを経由し、対象データベースに受領記録テーブルを用意する必要があります。失敗した書き込みは、管理者が承認申請の詳細で再試行します。[データベースをまたぐ書き戻し](../../../manual/foundation/approvals/operations.md#データベースをまたぐ書き戻し)を参照してください。
+
+### サーバー側の関数を呼び出す
+
+アプリにある業務ロジックを再利用したい場合や、フックのサンドボックスではできない計算が必要な場合は、サーバー側の関数として登録し、フックから `ctx.fn(<名前>, <引数>)` で呼び出します。`defineApprovalFunction` は定義を返すだけです。サーバー側の Provider の `register()` で、`approvalFunctionsToken` に対応するサービスの `register()` も呼び出す必要があります。
+
+```ts
+// server/providers/expense-policy.ts
+import {
+  approvalFunctionsToken,
+  defineApprovalFunction,
+} from '@nocobase/app-plugin-approvals/server';
+import type { Application } from '@nocobase/app-server/application';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { z } from 'zod';
+
+const limits: Record<string, number> = { travel: 5000, meals: 2000, office: 1000 };
+
+const limitFor = defineApprovalFunction({
+  name: 'expense.limitFor',
+  title: 'Expense limit',
+  readOnly: true,
+  args: z.object({ expenseType: z.string() }),
+  result: z.object({ limit: z.number() }),
+  run: (_context, { expenseType }) => ({ limit: limits[expenseType] ?? 0 }),
+});
+
+export default class ExpensePolicyProvider extends ServiceProvider<Application> {
+  readonly name = 'app/expense-policy';
+
+  override register(): void {
+    this.app.container.resolve(approvalFunctionsToken).register(limitFor);
+  }
+}
+```
+
+`ExpensePolicyProvider` を `server/providers/index.ts` のリストに加え、送信前にこの関数を呼び出して、上限を超える申請を拒否します。
+
+```ts
+// approvals/expense-claim/hooks/beforeStart.ts
+import { defineHook } from '@nocobase/app-plugin-approvals/hooks';
+import type { Values } from '../approval-env';
+
+export default defineHook<Values, 'beforeStart'>({
+  id: 'check-limit',
+  title: 'hook.limit.title',
+  description: 'hook.limit.description',
+  kind: 'validate',
+  async run(ctx) {
+    const { expenseType, amount } = ctx.values;
+    if (!expenseType) return;
+    const { limit } = await ctx.fn('expense.limitFor', { expenseType });
+    if (Number(amount) > limit)
+      ctx.reject({ field: 'amount', message: `The limit is ${limit}.` });
+  },
+});
+```
+
+`hook.limit.title` と `hook.limit.description` は `locales/` の言語ファイルに追加します。6000 ドルの出張費を送信すると拒否され、金額フィールドに `The limit is 5000.` と表示されます。4000 ドルなら送信できます。
+
+- `name` は `<名前空間>.<名前>` の形式で、アプリ全体で一意です。同じ名前を 2 回登録するとエラーになります。`args` と `result` は zod で記述し、呼び出し時の検証とフック内の型の生成に使われます。
+- ブロック型のフックから呼び出せるのは `readOnly: true` の関数だけです。データを書き込む関数は `readOnly: false` にし、`run` の第 1 引数から `transaction` を取り出して、承認と同じトランザクションで書き込みます。
+- 登録は `register()` で行います。ビルドはこの段階までしか実行しないため、`boot()` で登録するとビルドが `HOOKS_UNKNOWN_FUNCTION` を報告します。
+- `check --offline` はアプリを読み込まず、関数の戻り値の型がわからないため、戻り値を使うフックは `HOOKS_TYPE` になります。このような承認は、`--offline` を付けない `approvals check` か `approvals build` でチェックします。関数の引数や戻り値の型を変更したら再ビルドしてください。
+- `approvals test` は実際の関数を実行しません。戻り値を `tests/fixtures/functions.json` に、たとえば `{ "expense.limitFor": { "result": { "limit": 5000 } } }` のように書き、呼び出しは `calls` アサーションで確認します。
 
 ### データアクセスのレビュー
 
@@ -81,7 +145,7 @@ export default defineHook<Values, 'afterEnd'>({
 | `returned` | 承認申請が修正のため申請者に差し戻されたとき | 申請者 | — |
 | `terminated` | 管理者が承認申請を終了したとき | 申請者 | — |
 
-アプリのデフォルトの文面は **システム設定 › Notifications › Notification kinds** の承認グループで言語ごとに設定し、以降は送信のたびにそれを読み込みます。進行中の承認申請も含みます。プロフェッショナル版では、`notifications.json` の `events` と `flow.json` のノードの `notifications` でアプリのデフォルトを上書きできます。ノードの名前変更や移動の際は、その文言のキーを保持してください。文面では `{{document.title}}`、`{{values.<フィールド>}}`、`{{node.name}}`、`{{action.comment}}` などの変数を使えますが、参照できるのは受信者が閲覧できるフィールドだけです。申請者が自分で取り下げた場合や申請を取り消した場合は、結果の通知は送られません。
+アプリのデフォルトの文面は **システム設定 › Notifications › Notification templates** の承認グループで言語ごとに設定し、以降は送信のたびにそれを読み込みます。進行中の承認申請も含みます。プロフェッショナル版では、`notifications.json` の `events` と `flow.json` のノードの `notifications` でアプリのデフォルトを上書きできます。ノードの名前変更や移動の際は、その文言のキーを保持してください。文面では `{{document.title}}`、`{{values.<フィールド>}}`、`{{node.name}}`、`{{action.comment}}` などの変数を使えますが、参照できるのは受信者が閲覧できるフィールドだけです。申請者が自分で取り下げた場合や申請を取り消した場合は、結果の通知は送られません。
 
 ## カスタム通知イベント
 

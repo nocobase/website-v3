@@ -21,7 +21,7 @@ NocoBase 3 では、人による承認フローと親子プロセス協調を 3 
 
 ### Community 版の有効化と構成
 
-デフォルトテンプレートには `@nocobase/app-plugin-approvals` が事前導入されていますが未登録です。Server、Client、CLI へ登録し、`server/config/index.ts` に `defineApprovalsConfig()` を宣言して検証します。
+デフォルトテンプレートには `@nocobase/app-plugin-approvals` が事前導入されていますが未登録です。次のコマンドで Server、Client、CLI に登録すると、`server/config/approvals.ts` の作成と登録も行われます。その後、設定を検証します。
 
 ```bash
 pnpm nocobase plugin register approvals
@@ -42,7 +42,7 @@ pnpm nocobase db apply
 | `model.json` | フォームフィールドモデル（`relation` 参照を含む） |
 | `permissions.json` | ノードごとのフィールド権限マトリクス |
 | `env.json` | 環境別のユーザー割り当て（`start.users`、`nodes.<key>.users`） |
-| `hooks/*.ts` | メイン DB に対するトランザクションフック（`defineHook`、`defineApprovalFunction`） |
+| `hooks/*.ts` | メイン DB に対するトランザクションフック（`defineHook`） |
 | `locales/*.json` | 多言語の表示名とラベル |
 | `tests/**/*.test.json` | CLI で実行するオフラインテスト定義 |
 
@@ -55,7 +55,7 @@ pnpm nocobase approvals test approvals/<key> --json
 pnpm nocobase approvals versions list <key> --json
 ```
 
-起動時インポートは **候補バージョン** のみを作成します。人間の管理者が **システム設定 › Approval management** で候補を確認し、**このバージョンを使用** で有効化して申請を受け付けます。Community 版は `onEmpty: "fail"` および全員並列または順次承認をサポートします。
+起動時インポートは **候補バージョン** のみを作成します。人間の管理者が **システム設定 › Approvals** で候補を確認し、**Use this version** で有効化して申請を受け付けます。Community 版は `onEmpty: "fail"` および全員並列または順次承認をサポートします。
 
 ## 商用増分拡張（`@nocobase/app-plugin-approvals-pro`）
 

@@ -27,19 +27,21 @@ Reminders come with Pro; with Community alone, there is no such button. With Pro
 
 ### Why did someone else handle a request I had not looked at yet?
 
-An administrator may have transferred the task to someone else, or done a handover by person. A handover by person moves only to-dos and added-signer tasks in progress; copies do not move with it. See [Changes after a handover](participate.md#changes-after-a-handover).
+An administrator may have transferred the task to someone else, or done a task handover. A handover moves only to-dos and added-signer tasks in progress; copies do not move with it. See [Changes after a handover](participate.md#changes-after-a-handover).
 
 ## Approval administrators
 
-### "Approval management" does not appear in System settings
+### "Approvals" does not appear in System settings
 
-On the "System settings" tab of **System settings › Roles and permissions**, check at least one of "View approval flows" or "View all approvals" in the role's "Approval management" row. See [Permissions](../../../core/using-plugins/approvals/cli.md#permissions).
+On the "System settings" tab of **System settings › Roles & permissions**, check at least one of "View approval flows" or "View all approvals" in the role's "Approvals" row. See [Permissions](../../../core/using-plugins/approvals/cli.md#permissions).
 
-### I cannot choose "the applicant's direct manager" as a handler
+### How do I have the applicant's department head or superior approve?
 
-Approvals do not currently offer choosing handlers by manager. When an approval package uses manager-based approval (`manager`), the check reports `FEATURE_UNAVAILABLE` on the handler's `type`. Use a role (such as "Department manager") or named people instead; with Pro you can also let the applicant choose the approver in a user field on the form.
+When the application has the departments plugin enabled (the default application template enables it), click **Add condition** under a node's approvers in the designer and choose "Reference person's primary department leaders" or "Reference person's superiors". The reference person is the applicant. The applicant needs a primary department, and the departments involved need a head. See [Handlers](designer.md#handlers). If you do not see these options, check that the departments plugin is enabled.
 
-### A collection is missing when importing fields from a business collection
+Approvals delivered from the application repository cannot use this yet: `check --offline`, `approvals test` and `pnpm build` report `FEATURE_UNAVAILABLE`. Use a role (such as "Department manager") or specific people instead. See [Choose people by department or superior](../../../core/using-plugins/approvals/files.md#choose-people-by-department-or-superior).
+
+### A collection is missing when importing fields
 
 Importing fields from a business collection comes with the Pro designer. A developer must first register the collection on the application server, and the person importing needs read data permission on it (a record scope is allowed). The approval's own tables and system tables such as users and files cannot be imported. See [Approval request fields](designer.md#approval-request-fields).
 
@@ -47,13 +49,13 @@ Importing fields from a business collection comes with the Pro designer. A devel
 
 Review the added and removed connections, tables and operations in the enable confirmation dialog. Tables whose names are decided dynamically show as an asterisk; review the hook code, and verify the actual writes from the audit records. See [Hooks](../../../core/using-plugins/approvals/hooks.md).
 
-### A handover by person has thousands of to-dos
+### A task handover has thousands of to-dos
 
-You do not need to split by approval first. Each confirmation moves the earliest 200; the dialog previews the rest automatically, and you confirm again until no more remain. See [Handover by person](manage.md#handover-by-person).
+You do not need to split by approval first. Each confirmation moves the earliest 200; the dialog previews the rest automatically, and you confirm again until no more remain. See [Task handover](manage.md#task-handover).
 
 ### After a handover, the original person's copies are still there
 
-A handover by person moves only to-dos and added-signer tasks in progress; copies do not move with it, and the preview notes this too.
+A task handover moves only to-dos and added-signer tasks in progress; copies do not move with it, and the preview notes this too.
 
 ### I delivered a new version. Why do new requests still follow the old one?
 
@@ -62,6 +64,10 @@ Every delivery only creates or reuses a candidate version and never takes effect
 ### A deleted candidate version did not come back after a restart
 
 The same delivery is processed only once, and deleting a candidate created by a delivery discards that delivery. To get it back, deliver a definition with different content or people; with Pro you can also import the approval package explicitly.
+
+### Using an earlier version asks me to restore it to the repository and rebuild
+
+The version has hooks, but the application has no build record that matches it; Community shows this message. Put that version's source back in `approvals/<key>/` in the repository, rebuild and deploy, then use the version. See [Rolling back and deleting](versions.md#rolling-back-and-deleting).
 
 ### What happens to requests in progress after an approval is disabled?
 
@@ -83,7 +89,7 @@ The approval package uses a file, field or option that the currently registered 
 
 ### `config check` says `approvals` is not a known section, and `config set approvals.…` reports `UNKNOWN_KEY`
 
-The application has not registered the approvals configuration section in `server/config/index.ts`. Without registration, the Approvals plugin still reads this section, but the configuration commands do not recognize it; once registered, both commands validate the approvals configuration. For how to register it, see [Configuration and environment variables](../../../core/using-plugins/approvals/cli.md#configuration-and-environment-variables).
+The application has not registered the approvals configuration section. Without registration, the Approvals plugin still reads this section, but the configuration commands do not recognize it. Run `pnpm nocobase plugin register approvals` again (`approvals approvals-pro` for Pro) to add `server/config/approvals.ts` and its registration; both commands then validate the approvals configuration. See [Configuration and environment variables](../../../core/using-plugins/approvals/cli.md#configuration-and-environment-variables).
 
 ### The startup log says `editable` or `import.activate` no longer takes effect
 

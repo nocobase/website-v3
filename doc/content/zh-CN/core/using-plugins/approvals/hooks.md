@@ -48,12 +48,12 @@ export default defineHook<Values, 'afterEnd'>({
 | `node.<key>.afterEnter` | 后置 | 到达节点、待办已生成时（抄送节点：抄送已发出时），每轮一次 |
 | `node.<key>.beforeAct` | 拦截 | 处理人处理自己的待办、写入改动之前 |
 | `node.<key>.afterAct` | 后置 | 一条待办处理完成之后，包括自动同意、转交、加签和指定处理人 |
-| `node.<key>.afterLeave` | 后置 | 节点得出结论或被退回、驳回、撤回、终止打断时，每轮一次 |
+| `node.<key>.afterLeave` | 后置 | 节点得出结论或被退回、拒绝、撤回、终止打断时，每轮一次 |
 | `afterEnd` | 后置 | 审批单进入最终状态时 |
 
-- `when` 用来过滤：`afterLeave` 和 `afterEnd` 按结果（`outcome`，例如 `approved`、`rejected`），`beforeAct` 和 `afterAct` 按操作（`action`，例如 `return`）。只想在整张审批单被驳回时执行一次，用 `afterEnd` 加 `when: { outcome: ['rejected'] }`。
+- `when` 用来过滤：`afterLeave` 和 `afterEnd` 按结果（`outcome`，例如 `approved`、`rejected`），`beforeAct` 和 `afterAct` 按操作（`action`，例如 `return`）。只想在整张审批单被拒绝时执行一次，用 `afterEnd` 加 `when: { outcome: ['rejected'] }`。
 - **拦截型**可以拒绝本次操作（`ctx.reject({ field, message })`），或计算并返回本环节不可编辑的字段，计算结果可以参与后续条件分支。
-- **后置型**用于和业务表联动：用 `ctx.db.repository(...)` 读写业务表，用 `ctx.writeBack(...)` 把审批单的值写回业务表，或用 `ctx.fn(...)` 调用插件用 `defineApprovalFunction` 注册的服务端函数。
+- **后置型**用于和业务表联动：用 `ctx.db.repository(...)` 读写业务表，用 `ctx.writeBack(...)` 把审批单的值写回业务表，或用 `ctx.fn(...)` 调用注册过的[服务端函数](#调用服务端函数)。
 - 钩子不能改变流程走向、处理人或审批单状态。条件分支节点没有钩子，抄送节点只有 `afterEnter` 和 `afterLeave`。
 
 ### 读写业务数据
@@ -63,6 +63,70 @@ export default defineHook<Values, 'afterEnd'>({
 钩子在服务端沙箱里运行，不能访问服务器或发网络请求，但它以系统级数据库权限执行，可以读写审批自有表以外的任意表，包括操作人自己无权访问的记录。所以编写钩子需要“管理审批流程”权限（`approvalFlows.flows/manage`），只授予系统管理员。
 
 写外部数据库由专业版提供，需要通过发件箱并在目标库准备回执表，失败的写入由管理员在审批单详情里重试，见[跨库写回](../../../manual/foundation/approvals/operations.md#跨库写回)。
+
+### 调用服务端函数
+
+需要复用应用已有的业务逻辑，或做钩子沙箱里做不了的计算时，把它注册成服务端函数，在钩子里用 `ctx.fn(<名称>, <参数>)` 调用。`defineApprovalFunction` 只返回定义，还要在服务端 Provider 的 `register()` 中，调用 `approvalFunctionsToken` 对应服务的 `register()`：
+
+```ts
+// server/providers/expense-policy.ts
+import {
+  approvalFunctionsToken,
+  defineApprovalFunction,
+} from '@nocobase/app-plugin-approvals/server';
+import type { Application } from '@nocobase/app-server/application';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { z } from 'zod';
+
+const limits: Record<string, number> = { travel: 5000, meals: 2000, office: 1000 };
+
+const limitFor = defineApprovalFunction({
+  name: 'expense.limitFor',
+  title: 'Expense limit',
+  readOnly: true,
+  args: z.object({ expenseType: z.string() }),
+  result: z.object({ limit: z.number() }),
+  run: (_context, { expenseType }) => ({ limit: limits[expenseType] ?? 0 }),
+});
+
+export default class ExpensePolicyProvider extends ServiceProvider<Application> {
+  readonly name = 'app/expense-policy';
+
+  override register(): void {
+    this.app.container.resolve(approvalFunctionsToken).register(limitFor);
+  }
+}
+```
+
+把 `ExpensePolicyProvider` 加进 `server/providers/index.ts` 的列表，然后在提交前调用它，超过限额就拒绝提交：
+
+```ts
+// approvals/expense-claim/hooks/beforeStart.ts
+import { defineHook } from '@nocobase/app-plugin-approvals/hooks';
+import type { Values } from '../approval-env';
+
+export default defineHook<Values, 'beforeStart'>({
+  id: 'check-limit',
+  title: 'hook.limit.title',
+  description: 'hook.limit.description',
+  kind: 'validate',
+  async run(ctx) {
+    const { expenseType, amount } = ctx.values;
+    if (!expenseType) return;
+    const { limit } = await ctx.fn('expense.limitFor', { expenseType });
+    if (Number(amount) > limit)
+      ctx.reject({ field: 'amount', message: `The limit is ${limit}.` });
+  },
+});
+```
+
+`hook.limit.title` 和 `hook.limit.description` 要写进 `locales/` 的语言文件。提交一张 6000 美元的差旅报销会被拒绝，金额下方提示 `The limit is 5000.`；4000 美元可以提交。
+
+- `name` 写成 `<命名空间>.<名称>`，全局唯一，重复注册会报错。`args` 和 `result` 用 zod 描述，调用时校验，也用来生成钩子里的类型。
+- 拦截型钩子只能调用 `readOnly: true` 的函数。会写数据的函数设为 `readOnly: false`，在 `run` 的第一个参数里取 `transaction`，和审批在同一个事务里写入。
+- 要在 `register()` 里注册：构建只执行到这一步，放在 `boot()` 里时，构建会报 `HOOKS_UNKNOWN_FUNCTION`。
+- `check --offline` 不加载应用，不知道函数的返回类型，用到返回值的钩子会报 `HOOKS_TYPE`。这类审批用不带 `--offline` 的 `approvals check` 或 `approvals build` 检查。修改函数的参数或返回类型后要重新构建。
+- `approvals test` 不执行真实函数，在 `tests/fixtures/functions.json` 里给出返回值，例如 `{ "expense.limitFor": { "result": { "limit": 5000 } } }`；用 `calls` 断言核对调用。
 
 ### 审核数据访问
 
@@ -77,11 +141,11 @@ export default defineHook<Values, 'afterEnd'>({
 | `unassigned` | 找不到处理人，转给管理员指定（专业版的 `onEmpty: "admin"`） | 审批单管理员 | 审批、办理 |
 | `cc` | 抄送节点发出抄送 | 抄送人 | 抄送 |
 | `approved` | 审批单通过 | 申请人 | — |
-| `rejected` | 审批单被驳回 | 申请人 | — |
+| `rejected` | 审批单被拒绝 | 申请人 | — |
 | `returned` | 审批单被退回给申请人修改 | 申请人 | — |
 | `terminated` | 管理员终止审批单 | 申请人 | — |
 
-应用默认文案在 **系统设置 › 通知 › 通知类型** 的审批分组里按语言设置，之后每次发送都读取它，包括进行中的审批单。专业版里，`notifications.json` 的 `events` 和 `flow.json` 节点上的 `notifications` 可以覆盖应用默认值；节点改名或移动时保留它的文案 key。文案可用 `{{document.title}}`、`{{values.<字段>}}`、`{{node.name}}`、`{{action.comment}}` 等变量，只能引用接收人可见的字段。申请人主动撤回或撤销申请不发结果通知。
+应用默认文案在 **系统设置 › 通知 › 通知模板** 的审批分组里按语言设置，之后每次发送都读取它，包括进行中的审批单。专业版里，`notifications.json` 的 `events` 和 `flow.json` 节点上的 `notifications` 可以覆盖应用默认值；节点改名或移动时保留它的文案 key。文案可用 `{{document.title}}`、`{{values.<字段>}}`、`{{node.name}}`、`{{action.comment}}` 等变量，只能引用接收人可见的字段。申请人主动撤回或撤销申请不发结果通知。
 
 ## 自定义通知事件
 

@@ -1,3 +1,5 @@
+import { renderDrawn } from '../../scripts/figs/features/product.mjs';
+import { fillShots } from '../../scripts/figs/shots.mjs';
 // 官网的页面：收集所有页面（首页、子页面、博客、客户案例、更新日志）和它们的语言，按语言生成每个页面要渲染的内容（标题、描述、处理好语言的正文、导航页脚的参数、head 里的 canonical 和 hreflang）。
 // Astro 的页面（content/pages/）用 getPaths() 列出地址，用 renderPage() 取内容，再交给 layouts/Base.astro 输出。
 //
@@ -9,7 +11,6 @@
 // 只有英文和简体中文的页面，语言菜单和站内链接里繁体中文链接到简体中文版，其他语言链接到英文版。
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { githubStars } from '@nocobase/site-shared/config';
 import { blogPages } from './blog.mjs';
 import { changelogPages } from './changelog.mjs';
 import { ALL, BY_CODE, LANGS, LEADS_ENDPOINT, ORIGIN, ZH_EN } from './config.mjs';
@@ -17,6 +18,8 @@ import { Lingo, localize, unescape } from './html.mjs';
 import * as i18n from './i18n.mjs';
 import * as links from './links.mjs';
 import { collectText, languageList, makeHref, navSpec, qsModalSpec } from './nav.mjs';
+import { headerStars } from './github-stats.mjs';
+import { featurePages } from './feature-pages.mjs';
 import { readHome, readPage } from './pages.mjs';
 import { CONTENT } from './paths.mjs';
 
@@ -49,6 +52,7 @@ export function getSite() {
   if (SITE) return SITE;
   const home = readHome();
   const pages = [new Page('', ALL, home.meta, { main: home.main, after: home.after, kind: 'home' })];
+  for (const { id, meta, main } of featurePages()) pages.push(new Page(id, ALL, meta, { main }));
   const dir = join(CONTENT, 'pages');
   for (const f of readdirSync(dir).filter(f => f.endsWith('.body.html')).sort()) {
     const name = f.slice(0, -'.body.html'.length);
@@ -94,7 +98,12 @@ function lingoFor(page, lang) {
   const t = translations(page.group || 'site', lang);
   const strings = page.group === 'home' ? t.strings : { ...translations('site', lang).strings, ...t.strings };
   const lingo = new Lingo(lang, strings, t.ui, page.group === 'home');
-  return { lingo, title: m[`title_${lang}`] ?? t.meta.title ?? m.title_en, desc: m[`desc_${lang}`] ?? t.meta.description ?? m.desc_en, t };
+  if (page.group === 'features' && page.id !== 'features') {
+    const title = (m.title_key ? unescape(lingo.tr(m.title_key)) + ' · NocoBase' : m.title_en);
+    const desc = unescape(lingo.tr(m.desc_en));
+    return { lingo, title, desc };
+  }
+  return { lingo, title: m[`title_${lang}`] ?? t.meta.title ?? m.title_en, desc: m[`desc_${lang}`] ?? t.meta.description ?? m.desc_en };
 }
 
 const NAV_LINGO = new Map();
@@ -118,10 +127,10 @@ export function localizeQsModal(lang) {
   const qsModal = qsModalSpec();
   localizeAll(qsModal, lang, { plain: true });
   const qsDocsUrl = lang === 'zh'
-    ? 'https://docs.nocobase.com/zh-CN/getting-started/develop-your-first-app/'
+    ? 'https://docs.nocobase.com/zh-CN/manual/start/create-and-start/'
     : lang === 'ja'
-      ? 'https://docs.nocobase.com/ja-JP/getting-started/develop-your-first-app/'
-      : 'https://docs.nocobase.com/getting-started/develop-your-first-app/';
+      ? 'https://docs.nocobase.com/ja-JP/manual/start/create-and-start/'
+      : 'https://docs.nocobase.com/manual/start/create-and-start/';
   qsModal.prompt = qsModal.prompt.replace('{url}', qsDocsUrl);
   qsModal.docsHref = qsDocsUrl;
   return qsModal;
@@ -158,19 +167,12 @@ export function renderPage(page, lang) {
     text = links.rewrite(text, resolve);
     return links.docLinksFor(lang)(text);
   };
-  const { lingo, title, desc, t } = lingoFor(page, lang);
+  const { lingo, title, desc } = lingoFor(page, lang);
+  const qsModal = localizeQsModal(lang);
   const main = localize(page.mains[lang] ?? page.main, lingo);
   if (lingo.missingUi.size) warn(`${page.id || 'home'} 繁体中文缺 ${lingo.missingUi.size} 条界面文字（显示简体中文）：` + [...lingo.missingUi].sort().slice(0, 5).join('；'));
 
   let inline = `window.__lang = ${JSON.stringify(lang)};`;
-  if (page.kind === 'home' && lang !== 'zh' && lang !== 'en') {
-    // 首页脚本里 M() 要用的译文，繁体中文另有界面文字（L() 和数据里的中文 → 繁体）
-    const script = page.after.slice(page.after.lastIndexOf('<script>'));
-    const keys = i18n.scriptKeys();
-    const used = sortKeys(Object.fromEntries(Object.entries(t.strings).filter(([k]) => keys.has(k) || script.includes(`'${k.replaceAll("'", "\\'")}'`))));
-    const data = Object.keys(t.ui).length ? { strings: used, ui: sortKeys(t.ui) } : { strings: used };
-    inline += ` window.NB_I18N = {}; window.NB_I18N[${JSON.stringify(lang)}] = ${inlineJson(data)};`;
-  }
   if (page.kind !== 'home' && /\bdata-(lead|partner)-form\b/.test(page.main)) inline += ` window.NB_LEADS_ENDPOINT = ${inlineJson(LEADS_ENDPOINT)};`;
   if (page.kind !== 'home' && /\bdata-(public|lead|partner)-form\b/.test(page.main) && lang !== 'zh' && lang !== 'en') {
     // 表单脚本（public-form.js、lead-form.js、partner-forms.js）在浏览器里要用的译文（提示语、下拉和多选的选项）
@@ -181,7 +183,6 @@ export function renderPage(page, lang) {
   const { header, footer } = navSpec(m.page);
   localizeAll(header, lang);
   localizeAll(footer, lang);
-  const qsModal = localizeQsModal(lang);
   const href = makeHref(resolve, lang);
   mapHrefs(header, href);
   mapHrefs(footer, href);
@@ -202,9 +203,9 @@ export function renderPage(page, lang) {
     band: /class="(?:[^"]*\s)?band(?:\s[^"]*)?"/.test(page.main),
     mainId: page.kind === 'home' ? 'top' : undefined,
     style: page.style,
-    main: finish(main),
+    main: fillShots(renderDrawn(finish(main), lang), lang),
     after: deferInlineScripts(finish(page.after)),
     header, footer, qsModal,
-    stars: githubStars(),
+    stars: headerStars(),
   };
 }

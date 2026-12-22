@@ -11,10 +11,7 @@ import { readYaml } from './yaml-io.mjs';
 export const I18N = join(CONTENT, 'i18n');
 // 子页面的组 → 正文源文件 content/pages/<名称>.body.html（首页是 content/pages/home.html，site 是导航和页脚）
 export const PAGE_GROUPS = { core: 'core', studio: 'studio', solutions: 'solutions', crm: 'solution-crm', itam: 'solution-itam', support: 'solution-support', pricing: 'pricing', partner: 'partner', 'find-partner': 'find-partner', contact: 'contact' };
-export const GROUPS = ['home', 'site', ...Object.keys(PAGE_GROUPS)];
-// 首页脚本里用到的条目（M()、Hero 收尾卡片、Core 图）：这些要内联进页面，其余的在构建时已经写进 HTML
-export const SCRIPT_WHERE = new Set(['figure', 'hero-finale', 'core-caps', 'core-mods']);
-
+export const GROUPS = ['home', 'site', 'features', ...Object.keys(PAGE_GROUPS)];
 // ---- 文件格式 ----
 
 export const keysFile = group => join(I18N, `${group}.keys.yaml`);
@@ -86,10 +83,6 @@ export function load(group, lang) {
 // 表单脚本 public-form.js 在浏览器里要用的条目（提示语、下拉和多选的选项）
 export function formKeys(group) {
   return new Set(Object.values(readKeys(group).items).filter(it => ['form', 'form-options'].includes(it.where) && !it.unused).map(it => it.en));
-}
-
-export function scriptKeys() {
-  return new Set(Object.values(readKeys('home').items).filter(it => SCRIPT_WHERE.has(it.where) && !it.unused).map(it => it.en));
 }
 
 export function checkAll(log = console.log) {

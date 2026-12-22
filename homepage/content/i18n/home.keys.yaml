@@ -1,10 +1,10 @@
 meta:
   title:
-    zh: NocoBase 3 — AI + NocoBase，构建可靠的业务系统
-    en: NocoBase 3 — Open-Source Platform for AI-Built Business Systems
+    zh: NocoBase 3 — 用 AI 开发业务系统，从 NocoBase 开始。
+    en: NocoBase 3 — Build with AI. Build on NocoBase.
   description:
-    zh: NocoBase 是企业用 AI 开发和运行业务系统的开源平台。人提需求、做决策；Agent 写代码、做执行；NocoBase 确保系统可靠、过程可控。
-    en: NocoBase is the open-source platform for enterprises to build and run business systems with AI. People define needs and make decisions, agents write code and execute, and NocoBase keeps systems reliable and the process under control.
+    zh: NocoBase 是用 AI 开发业务系统的开源底座，内置认证、权限、组织架构、审批等 30 多项企业级通用能力，让 Coding Agent 交付更快、系统更可靠。
+    en: NocoBase is the open-source foundation for building business software with AI, with 30+ built-in enterprise capabilities including authentication, permissions, organization management, and approvals so coding agents ship faster and more reliably.
 items:
   "000":
     en: Current
@@ -103,7 +103,7 @@ items:
     unused: true
   "019":
     en: Customers
-    zh: 客户案例
+    zh: 客户
     where: menu
     unused: true
   "020":
@@ -145,6 +145,7 @@ items:
     en: Contact Us
     zh: 联系我们
     where: menu
+    unused: true
   "028":
     en: Sales, partnerships, and support
     zh: 商务合作、产品咨询与技术支持
@@ -209,6 +210,7 @@ items:
     en: Build reliable business systems
     zh: 构建可靠的业务系统
     where: hero
+    unused: true
   "041":
     en: <span class="ln">NocoBase is the open-source platform for building, running, and evolving business systems with AI.</span><span class="ln">Agents write the code and do the work, NocoBase provides the foundation and governance, and people make the decisions.</span>
     zh: <span class="ln">NocoBase 是用 AI 持续开发和运行业务系统的开源平台。</span><span class="ln"><span class="ph">Agent 写代码、做执行，</span><span class="ph">NocoBase 提供底座和治理能力，</span><span class="ph">人来做决策。</span></span>
@@ -223,15 +225,15 @@ items:
     en: Get Started
     zh: 开始使用
     where: hero
+    unused: true
   "044":
     en: Teams across industries build core business systems on NocoBase
-    zh: 全球各行业用 NocoBase 构建核心业务系统
+    zh: 全球各行业团队用 NocoBase 构建核心业务系统
     where: customers
   "045":
     en: Customer Story · Sungrow
     zh: 客户故事 · 阳光电源
     where: customers
-    unused: true
   "046":
     en: Running global operations on one NocoBase foundation
     zh: 基于 NocoBase 构建支撑全球业务的数字化管理系统
@@ -240,6 +242,7 @@ items:
     en: How a global clean-energy leader builds and evolves dozens of core systems on a single shared platform.
     zh: 作为全球新能源领军企业，阳光电源以一套统一底座支撑多个核心业务系统的快速交付与长期演进。
     where: customers
+    unused: true
   "048":
     en: Read story
     zh: 阅读完整故事
@@ -309,10 +312,12 @@ items:
     en: Let agents focus on your business logic.<br>
     zh: 让 Agent 专心写业务，
     where: core
+    unused: true
   "062":
     en: The foundation is ready.
     zh: 底座已经就绪。
     where: core
+    unused: true
   "063":
     en: NocoBase Core is the open-source application foundation for business systems built and run with AI. Permissions, workflows, files, and other building blocks come ready to use, so agents build only what is specific to your business, all on one consistent architecture.
     zh: NocoBase Core 是 AI 开发和运行业务系统的开源应用底座。权限、流程、文件等基础能力现成可用，Agent 在统一架构上只开发企业自己的业务。
@@ -352,6 +357,7 @@ items:
     en: Explore NocoBase Core
     zh: 深入了解 NocoBase Core
     where: core
+    unused: true
   "071":
     en: Let your team focus on decisions.<br>
     zh: 让团队专心做决策，
@@ -401,6 +407,7 @@ items:
     en: Know-how stays with the team
     zh: 方法、经验、知识沉淀在团队里
     where: studio
+    unused: true
   "081":
     en: Skills hold how work gets done, the knowledge base holds business documents, and project memory holds what agents learn on their own. When people or agents change, the next one picks up where the last one left off.
     zh: 技能保存做事的方法，知识库保存业务资料，项目记忆保存 Agent 自主学到的经验。换人、换 Agent 都能无障碍交接。
@@ -408,7 +415,7 @@ items:
     unused: true
   "082":
     en: Explore NocoBase Studio
-    zh: 深入了解 NocoBase Studio
+    zh: 了解 NocoBase Studio
     where: studio
   "083":
     en: Open-source business apps.<br>
@@ -474,6 +481,7 @@ items:
     en: How is NocoBase different from vibe coding?
     zh: NocoBase 和 Vibe Coding 有什么区别？
     where: faq
+    unused: true
   "096":
     en: In both, AI writes the code. Vibe coding works well for quick prototypes and small tools. NocoBase is for business systems that have to run reliably for years and keep evolving.
     zh: 二者都是由 AI 写代码。Vibe Coding 适合快速做出原型和开发小型工具，NocoBase 用来构建需要长期可靠运行、持续迭代的业务系统。
@@ -548,14 +556,17 @@ items:
     en: Open Source &amp; Self-Hosting
     zh: 开源与私有部署
     where: open
+    unused: true
   "111":
     en: Free, open source, self-hosted.<br>
     zh: 开源免费，私有部署，
     where: open
+    unused: true
   "112":
     en: Your code and data belong to you.
     zh: 代码和数据归企业所有。
     where: open
+    unused: true
   "113":
     en: Core and Solution are free and open source. Studio is available in the commercial editions.
     zh: Core 和 Solution 开源免费；Studio 在商业版中提供。
@@ -565,17 +576,20 @@ items:
     en: Contributors
     zh: 代码贡献者
     where: open
+    unused: true
   "115":
     en: Downloads
     zh: 累计下载
     where: open
+    unused: true
   "116":
     en: 3M+
     zh: 300 万+
     where: open
+    unused: true
   "117":
     en: View on GitHub
-    zh: 在 GitHub 上查看源码
+    zh: 在 GitHub 查看源码
     where: open
   "118":
     en: Free and open source
@@ -601,6 +615,7 @@ items:
     en: Your choice of models and agents
     zh: 模型与 Agent 自由选择
     where: open
+    unused: true
   "123":
     en: No vendor lock-in. Works with Claude Code, Codex, and other coding tools, and with a wide range of models.
     zh: 不绑定厂商，支持 Claude Code、Codex 等编码工具和各类大模型。
@@ -610,6 +625,7 @@ items:
     en: Apps run independently
     zh: 应用独立运行
     where: open
+    unused: true
   "125":
     en: Once released, your business apps run on their own. Day-to-day business requests never go through Studio.
     zh: 业务应用发布后独立运行，日常业务请求不经过 Studio。
@@ -619,10 +635,12 @@ items:
     en: Choose your starting point.
     zh: 选择适合你们的起点。
     where: start
+    unused: true
   "127":
     en: Free &amp; Open Source
     zh: 开源免费
     where: start
+    unused: true
   "128":
     en: Build your own system on Core
     zh: 用 Core 开发自己的系统
@@ -717,6 +735,7 @@ items:
     en: Standards
     zh: 开发规范
     where: figure
+    unused: true
   "147":
     en: Your business logic · written by agents
     zh: 你的业务 · Agent 编写
@@ -836,14 +855,17 @@ items:
     en: v1.8.0 is live
     zh: v1.8.0 已上线
     where: figure
+    unused: true
   "171":
     en: Customer tiering is in production · roll back anytime
     zh: 客户分级已进入生产 · 可回滚到上一版本
     where: figure
+    unused: true
   "172":
     en: Demo video coming soon
     zh: 演示视频即将上线
     where: figure
+    unused: true
   "173":
     en: Agents write the code and do the work
     zh: Agent 写代码、做执行
@@ -853,6 +875,7 @@ items:
     en: 3 issues · 35 tests · 3 code reviews
     zh: 3 个任务 · 35 项测试 · 3 轮代码评审
     where: hero-finale
+    unused: true
   "175":
     en: NocoBase provides the foundation and governance
     zh: NocoBase 提供底座和治理能力
@@ -862,6 +885,7 @@ items:
     en: "{n} building blocks · one set of dev standards · tests, review, and sign-off"
     zh: 用到 {n} 项底座能力 · 统一开发规范 · 测试、评审、验收三道检查
     where: hero-finale
+    unused: true
   "177":
     en: People make the decisions
     zh: 人来做决策
@@ -871,110 +895,136 @@ items:
     en: You made 2 decisions
     zh: 你做了 2 次决定
     where: hero-finale
+    unused: true
   "179":
     en: Data Model
     zh: 数据建模
     where: core-caps
+    unused: true
   "180":
     en: Tables, fields, relations & migrations
     zh: 数据表、字段、关联关系与迁移
     where: core-caps
+    unused: true
   "181":
     en: Files
     zh: 文件管理
     where: core-caps
+    unused: true
   "182":
     en: Storage providers, preview & ACL
     zh: 上传、多端存储、在线预览与权限
     where: core-caps
+    unused: true
   "183":
     en: Users & Org
     zh: 用户与组织
     where: core-caps
+    unused: true
   "184":
     en: Accounts, departments & roles
     zh: 账号体系、部门架构与成员管理
     where: core-caps
+    unused: true
   "185":
     en: Permissions
-    zh: 权限控制
+    zh: 角色与精细权限
     where: core-caps
   "186":
     en: Pages, actions & records, for people and agents
     zh: 页面、操作与数据范围，人与 Agent 同一套
     where: core-caps
+    unused: true
   "187":
     en: Workflows
     zh: 工作流与审批
     where: core-caps
+    unused: true
   "188":
     en: Stages, branching & approvals
     zh: 多阶段流转、条件分支与审批
     where: core-caps
+    unused: true
   "189":
     en: AI & Agents
     zh: AI 与 Agent
     where: core-caps
+    unused: true
   "190":
     en: Models, tools & agent runtime
     zh: 模型接入、工具调用与 Agent 接口
     where: core-caps
+    unused: true
   "191":
     en: Knowledge
     zh: 知识库
     where: core-caps
+    unused: true
   "192":
     en: Domain docs & scoped retrieval
     zh: 业务文档沉淀与受控检索
     where: core-caps
+    unused: true
   "193":
     en: Email
     zh: 邮件互通
     where: core-caps
+    unused: true
   "194":
     en: Two-way sync tied to records
     zh: 收发邮件并自动关联业务记录
     where: core-caps
+    unused: true
   "195":
     en: Notifications
     zh: 消息通知
     where: core-caps
+    unused: true
   "196":
     en: In-app, email & group chats
     zh: 站内信、邮件与群消息
     where: core-caps
+    unused: true
   "197":
     en: Integrations
     zh: 外部集成
     where: core-caps
+    unused: true
   "198":
     en: APIs, API keys & external DBs
     zh: API、API Key 与外部数据库
     where: core-caps
+    unused: true
   "199":
     en: UI & Views
     zh: 界面与配置
     where: core-caps
+    unused: true
   "200":
     en: Pages, blocks, nav & i18n
     zh: 页面布局、导航菜单与多语言
     where: core-caps
+    unused: true
   "201":
     en: Records
     zh: 处理记录
     where: core-caps
+    unused: true
   "202":
     en: Workflow, approval & agent-run history
     zh: 流程、审批与 Agent 运行都有记录
     where: core-caps
+    unused: true
   "203":
     en: Deployment
     zh: 部署与升级
     where: core-caps
+    unused: true
   "204":
     en: Deploys, upgrades & rollback
     zh: 部署、升级与回滚
     where: core-caps
+    unused: true
   "205":
     en: Customer tiers
     zh: 客户分级
@@ -1049,10 +1099,12 @@ items:
     en: Agents keep the work moving.<br>
     zh: Agent 自主推进，
     where: studio
+    unused: true
   "220":
     en: Your team stays in control.
     zh: 团队掌控全局。
     where: studio
+    unused: true
   "221":
     en: NocoBase Studio is the governance platform for people and agents building software together. It brings Claude Code and Codex together into one agent team that moves issues forward on its own. Progress is clear at a glance, and people make the key decisions.
     zh: NocoBase Studio 是人与 Agent 协同开发的治理平台。把 Claude Code、Codex 组成一支 Agent 团队自主推进任务，进展一目了然，关键处由人做决策。
@@ -1196,22 +1248,27 @@ items:
     en: <span class="ln">NocoBase is the open-source platform for enterprises to build and run business systems with AI.</span><span class="ln">People define needs and make decisions, agents write code and execute, and NocoBase keeps systems reliable and the process under control.</span>
     zh: <span class="ln">NocoBase 是企业用 AI 开发和运行业务系统的开源平台。</span><span class="ln"><span class="ph">人提需求、做决策；</span><span class="ph">Agent 写代码、做执行；</span><span class="ph">NocoBase 确保系统可靠、过程可控。</span></span>
     where: hero
+    unused: true
   "250":
     en: User Story · Sungrow
     zh: 用户故事 · 阳光电源
     where: customers
+    unused: true
   "251":
     en: A New Way of Working
     zh: 新的工作方式
     where: new-way
+    unused: true
   "252":
     en: "How business systems are built and run "
     zh: 业务系统的开发和使用方式，
     where: new-way
+    unused: true
   "253":
     en: is changing.
     zh: 正在改变。
     where: new-way
+    unused: true
   "254":
     en: Powered by Studio and Core together, enterprises adopt this new workflow while keeping every system reliable and under control.
     zh: 由工作台（Studio）和应用底座（Core）共同支撑，让企业实现这些变化，同时确保系统可靠、过程可控。
@@ -1221,62 +1278,77 @@ items:
     en: Business teams
     zh: 业务部门
     where: new-way
+    unused: true
   "256":
     en: Request directly, verify yourself
     zh: 直接提需求，自己做验收
     where: new-way
+    unused: true
   "257":
     en: No more months-long queues. State what you need, and agents build it in hours—returning a delivery report and test environment for you to verify.
     zh: 常规需求不再漫长排期：业务人员直接提需求，Agent 几小时内完成开发，交回验收报告和测试环境，由业务人员亲自验收。
     where: new-way
+    unused: true
   "258":
     en: IT &amp; engineering
     zh: IT 部门
     where: new-way
+    unused: true
   "259":
     en: Set rules, review, and approve releases
     zh: 从写代码转到定规则、把关上线
     where: new-way
+    unused: true
   "260":
     en: Agent teams handle coding and testing while IT defines architecture standards, reviews plans, guards quality, and approves releases.
     zh: Agent 团队完成开发和测试，IT 部门制定架构规范和审批流程、审核方案、把关质量、批准上线。
     where: new-way
+    unused: true
   "261":
     en: Leadership
     zh: 管理层
     where: new-way
+    unused: true
   "262":
     en: See progress and spend anytime
     zh: 随时掌握进展和花费
     where: new-way
+    unused: true
   "263":
     en: No chasing updates across layers. View progress, cycle time, and model spend across every project in one place.
     zh: 不必层层询问汇总，直观查看和查询所有项目的进展、周期和花费。
     where: new-way
+    unused: true
   "264":
     en: Daily operations
     zh: 日常业务
     where: new-way
+    unused: true
   "265":
     en: AI handles routine work 24/7
     zh: AI 24 小时主动处理
     where: new-way
+    unused: true
   "266":
     en: Business agents live inside each app, handling routine work around the clock under their owner’s permissions and confirming key actions.
     zh: 业务 Agent 入驻业务系统，按负责人的权限 24 小时自动处理日常事务，关键操作请求人确认。
     where: new-way
+    unused: true
   "267":
     en: Studio is the workspace for this new way of working. It brings Claude Code, Codex, and OpenCode across your devices into a 24/7 agent team that handles development, testing, and review, while people define needs, track progress, and make decisions on desktop or mobile.
     zh: 工作台（Studio）面向团队协作与全流程治理。它把多台设备上的 Claude Code、Codex、OpenCode 组建成一支 24 小时工作的 Agent 团队，按流程自主推进开发、评审和全自动质量测试；人在电脑或手机上提需求、看进展、做决策。
     where: studio
+    unused: true
   "268":
     en: A 24/7 agent team
     zh: 一支 24 小时工作的 Agent 团队
     where: studio
+    unused: true
   "269":
     en: Connect Claude Code, Codex, and OpenCode across personal computers and servers to move projects forward in parallel without vendor lock-in.
     zh: 统一接入个人电脑和服务器上的 Claude Code、Codex、OpenCode，独立分支并行推进多个项目，不绑定单一模型。
     where: studio
+    unused: true
   "270":
     en: Structured workflows, clear progress
     zh: 按流程推进，进展一目了然
@@ -1301,10 +1373,12 @@ items:
     en: Keep your team’s methods in skills, business documents in the knowledge base, and what agents learn in project memory. When people or models change, work picks right up.
     zh: 做事的方法放进技能，业务资料放进知识库，Agent 平时学到的经验记在项目记忆里。换人、换模型都能接着往下做。
     where: studio
+    unused: true
   "275":
     en: Studio Docs
     zh: Studio 文档
     where: studio
+    unused: true
   "276":
     en: Core is the open-source engineering foundation behind Studio. Over 20 building blocks—permissions, workflows, files, AI integration, and more—come ready to use so agents build only your business logic on one consistent architecture.
     zh: 应用底座（Core）为新工作方式提供可靠的工程支撑。权限、流程、文件、AI 接入等 20 多项基础能力现成可用，Agent 在统一架构上只开发企业自己的业务，系统发布后独立运行。
@@ -1319,34 +1393,42 @@ items:
     en: Users, permissions, data, files, workflows, approvals, and notifications come built in—never generated from scratch—so reviews focus on your business logic.
     zh: 内置用户与权限、数据与文件、工作流与审批、消息通知等基础能力，不由 AI 从零生成，测试和安全审查集中在新增业务部分。
     where: core
+    unused: true
   "279":
     en: Consistent architecture built to evolve
     zh: 架构统一，长期稳定迭代
     where: core
+    unused: true
   "280":
     en: Project scaffolding, architecture rules, and development skills ship with Core, keeping the structure consistent across people, models, and sessions.
     zh: 提供项目脚手架、架构规范和随底座发布的开发技能，不同的人、模型和会话写出来的都是同一种结构。
     where: core
+    unused: true
   "281":
     en: Built-in AI inside every business system
     zh: 业务系统自带 AI 能力
     where: core
+    unused: true
   "282":
     en: Model connections, business agent scheduling, and an AI knowledge base are built in. Business agents run 24/7 under their owner’s permissions and confirm key actions.
     zh: 内置模型接入、业务 Agent 调度和 AI 知识库，业务 Agent 入驻每个系统，继承负责人权限 24 小时处理日常业务，关键操作请求人确认。
     where: core
+    unused: true
   "283":
     en: Open source, maintained, apps run independently
     zh: 开源、持续维护，业务系统独立运行
     where: core
+    unused: true
   "284":
     en: Core is open source and continuously maintained. Your business source stays in your own repository, and released apps run independently of Studio.
     zh: 底座开源可审查，基础能力随版本持续升级；业务源码保存在企业自己的仓库里，发布后独立运行，日常请求不经过工作台。
     where: core
+    unused: true
   "285":
     en: Core Docs
     zh: Core 文档
     where: core
+    unused: true
   "286":
     en: The Community Edition is free and open source, including Studio basics and every Core capability. Commercial editions are a one-time purchase with a perpetual license.
     zh: 社区版开源免费，包含工作台的基础功能和应用底座的全部基础能力；商业版一次买断、永久授权。
@@ -1356,26 +1438,32 @@ items:
     en: Your code and data belong to you
     zh: 代码和数据归企业所有
     where: open
+    unused: true
   "288":
     en: Studio and your business apps run on your own servers, including air-gapped networks.
     zh: 工作台与业务应用都部署在企业自己的服务器上，支持纯内网环境。
     where: open
+    unused: true
   "289":
     en: No vendor lock-in. Use Claude Code, Codex, other coding tools, and cloud or local models.
     zh: 不绑定厂商，支持 Claude Code、Codex 等编码工具、各类大模型以及本地部署的模型。
     where: open
+    unused: true
   "290":
     en: Once released, your business apps run on their own. Day-to-day requests never go through Studio.
     zh: 业务应用发布后独立运行，日常业务请求不经过工作台。
     where: open
+    unused: true
   "291":
     en: One-time purchase
     zh: 一次买断
     where: open
+    unused: true
   "292":
     en: Commercial editions are a one-time purchase with a perpetual license. Choose and pay your own servers, models, and tools directly.
     zh: 商业版一次买断、永久授权。服务器、大模型和编码工具由企业自选，直接向服务商付费。
     where: open
+    unused: true
   "293":
     en: Questions &amp; answers
     zh: 常见问题
@@ -1389,6 +1477,7 @@ items:
     en: How is it different from low-code platforms?
     zh: 和低代码平台有什么区别？
     where: faq
+    unused: true
   "296":
     en: Low-code platforms rely on manual drag-and-drop configuration, hit platform ceilings on complex requirements, and lock apps to the platform. With NocoBase, agents write real source code for complex rules, integrations, and custom UIs—stored in your own repo and running independently.
     zh: 低代码平台靠人拖拽配置，复杂需求要绕开平台限制，应用依附于平台。NocoBase 由 Agent 编写真正的源码，复杂规则、系统集成、定制界面都能做；代码在企业自己的仓库里，应用独立运行。
@@ -1398,6 +1487,7 @@ items:
     en: We already use Claude Code, Codex, or Cursor—why NocoBase?
     zh: 已经在用 Claude Code、Codex、Cursor，还需要 NocoBase 吗？
     where: faq
+    unused: true
   "298":
     en: Coding tools solve how one developer writes code with AI; NocoBase solves how a team delivers reliable business systems continuously. Studio orchestrates those tools as a governed agent team, and Core gives them ready-made building blocks and consistent standards so the architecture never drifts.
     zh: 需要。这些编码工具解决的是一个人怎样用 AI 写代码，NocoBase 解决的是企业怎样用它们持续交付可靠的业务系统。工作台把这些编码工具组成一支 Agent 团队统一调度、按流程把关；应用底座提供现成的基础能力和统一规范，编码工具在上面只写业务，换人、换模型架构也不会漂移。
@@ -1407,14 +1497,17 @@ items:
     en: Can non-technical business users participate?
     zh: 不懂代码的业务人员能用吗？
     where: faq
+    unused: true
   "300":
     en: Yes. Business users describe requirements, answer agent questions, and verify results with real data in a test environment on desktop or mobile. Agents and Studio handle branches, environments, testing, and releases.
     zh: 能。业务人员可以在电脑或手机上直接提需求、回答 Agent 的问题，在测试环境里用真实数据验收；环境、分支、测试和发布，由 Agent 和工作台承担。
     where: faq
+    unused: true
   "301":
     en: Are systems built by AI reliable enough for production?
     zh: AI 写的系统可靠吗？
     where: faq
+    unused: true
   "302":
     en: Permissions, approvals, and other critical modules come from Core rather than being generated from scratch. Every change passes automated tests and cross-model review before human verification, ships only after approval, and can be rolled back anytime.
     zh: 权限、审批等核心基础能力由应用底座提供，不由 AI 从零生成。每个改动都经过自动测试和不同模型交叉评审，才交给人验收；经人批准才发布到生产，出了问题可以回滚。
@@ -1424,10 +1517,12 @@ items:
     en: Does our data leave our infrastructure?
     zh: 数据会不会传到外部？
     where: faq
+    unused: true
   "304":
     en: NocoBase runs on your own servers, including air-gapped networks. While agents work, relevant code is sent only to the model provider you choose, and you can use locally hosted models whenever required.
     zh: NocoBase 部署在企业自己的服务器上，支持纯内网。Agent 工作时，相关代码会发给企业选择的模型服务；需要时可以使用本地部署的模型。
     where: faq
+    unused: true
   "305":
     en: Start with your first real requirement.
     zh: 从第一个真实需求开始。
@@ -1462,6 +1557,7 @@ items:
     en: Pro &amp; Enterprise
     zh: 专业版与企业版
     where: start
+    unused: true
   "312":
     en: One-Time Purchase
     zh: 一次买断
@@ -1481,26 +1577,32 @@ items:
     en: People define needs and make decisions
     zh: 人提需求、做决策
     where: hero-finale
+    unused: true
   "316":
     en: Agents write code and execute
     zh: Agent 写代码、做执行
     where: hero-finale
+    unused: true
   "317":
     en: NocoBase keeps systems reliable and under control
     zh: NocoBase 确保系统可靠、过程可控
     where: hero-finale
+    unused: true
   "318":
     en: Collaboration and decisions anywhere
     zh: 随时随地的人机协作与决策
     where: studio
+    unused: true
   "319":
     en: Submit requests, track progress and spend, and verify results on desktop or mobile. Deliveries include reports, checklists, screenshots, and a live test environment.
     zh: 电脑和手机都能提需求、看进展与花费并亲自验收；交付附带报告、验收清单、截图和可操作的测试环境，不懂技术也能直接拍板。
     where: studio
+    unused: true
   "320":
     en: Structured workflows, human gates
     zh: 按流程推进，关键节点由人把关
     where: studio
+    unused: true
   "321":
     en: Pick fast, standard, or custom workflows with pinned skills loaded on every run. Independent read-only cross-model review and CI gates run before human sign-off.
     zh: 按任务选用快速、标准开发或自定义流程，常驻技能每次自动加载、不可移除；经独立只读跨模型评审和 CI 门禁后交人验收，退回自动回到 AI 执行。
@@ -1510,10 +1612,12 @@ items:
     en: Automated testing, closed-loop fixes
     zh: 全自动质量测试，问题闭环修复
     where: studio
+    unused: true
   "323":
     en: Daily, release, project, and custom runs execute in parallel with Playwright, OWASP ZAP, Lighthouse, and more across seven dimensions, filing follow-up issues that fix and retest automatically.
     zh: 每日、发布、项目、自定义四种触发，多机并行用 Playwright、OWASP ZAP、Lighthouse 等成熟工具实测七个维度；问题自动转为跟进任务修复并复测。
     where: studio
+    unused: true
   "324":
     en: Permissions, approvals, and other critical modules come from Core rather than being generated from scratch. Every change runs through a structured workflow with automated tests, independent read-only cross-model review, and CI gates before human sign-off. Project-level quality testing uses proven tools across features, smoke checks, permissions, security, performance, code quality, and UX with closed-loop fixes, and releases require approval with instant rollback.
     zh: 权限、审批等核心基础能力由应用底座提供，不由 AI 从零生成。每个改动都按工作流程经过自动测试、独立只读跨模型评审和 CI 门禁才交给人验收；项目级质量测试用成熟工具覆盖功能、冒烟、权限、安全、性能、代码质量和 UX 并自动闭环修复；经人批准才发布到生产，出了问题可以回滚。
@@ -1528,111 +1632,1594 @@ items:
     en: Pick fast, standard, or custom workflows with pinned skills loaded on every run. Another model reviews read-only and automated CI checks pass before human sign-off.
     zh: 按任务选用精简、标准或自定义流程，常驻技能每次运行自动加载；换另一家模型只读评审并过 CI 自动检查后交人验收，退回自动回到 AI 执行。
     where: studio
+    unused: true
   "327":
     en: Vibe coding speeds up writing code, but complex enterprise systems also need a reliable foundation, structured workflows, and automated quality testing. NocoBase doesn’t replace vibe coding—Core supplies ready-made building blocks and one consistent architecture, while Studio runs every issue through workflows with pinned skills, cross-model review, and human gates, plus parallel multi-dimensional testing with proven tools and closed-loop fixes to turn AI-written code into reliable business systems.
     zh: Vibe Coding 让软件开发更加高效，但当项目涉及复杂业务、多人协作和长期迭代时，仅靠 AI 生成代码还不够，还需要可靠的应用底座、规范的开发流程和全自动的质量测试。NocoBase 并不是 Vibe Coding 的替代品，而是通过应用底座（Core）提供现成的基础能力和统一架构，通过工作台（Studio）按工作流程加载常驻技能、做好不同模型交叉评审和关键节点把关，并调用业界成熟测试工具从功能、冒烟、权限、安全、性能、代码质量和 UX 多维度实测、自动闭环修复，把 AI 写出的代码变成可靠的业务系统。
     where: faq
+    unused: true
   "328":
     en: Permissions, approvals, and other critical modules come from Core rather than being generated from scratch. Every change runs through a structured workflow with automated checks and cross-model review before human sign-off. Project-level quality testing uses proven tools across features, smoke checks, permissions, security, performance, code quality, and UX with closed-loop fixes, and releases require approval with instant rollback.
     zh: 权限、审批等核心基础能力由应用底座提供，不由 AI 从零生成。每个改动都按工作流程经过自动检查和不同模型交叉评审才交给人验收；项目级质量测试用成熟工具覆盖功能、冒烟、权限、安全、性能、代码质量和 UX 并自动闭环修复；经人批准才发布到生产，出了问题可以回滚。
     where: faq
+    unused: true
   "329":
     en: NocoBase Studio
     zh: 工作台 · NocoBase Studio
     where: studio
+    unused: true
   "330":
     en: NocoBase Core
     zh: 应用底座 · NocoBase Core
     where: core
+    unused: true
   "331":
     en: Core is the open-source engineering foundation behind Studio. Over 30 building blocks—permissions, workflows, files, AI integration, and more—come ready to use so agents build only your business logic on one consistent architecture.
     zh: 应用底座（Core）面向 AI 开发，可独立起步、独立运行。权限、登录认证、流程、文件、AI 接入等 30 多项基础能力现成可用，直接用你熟悉的编码工具就能在统一架构上写业务，也可搭配 Studio 开展团队协作。
     where: core
+    unused: true
   "332":
     en: 30+ ready-made, reliable building blocks
     zh: 30 多项现成、可靠的基础能力
     where: core
+    unused: true
   "333":
     en: Powered by Core and Studio together, enterprises adopt this new workflow while keeping every system reliable and under control.
     zh: 由应用底座（Core）和工作台（Studio）共同支撑，让企业实现这些变化，同时确保系统可靠、过程可控。
     where: new-way
+    unused: true
   "334":
     en: Core and every Solution app are free and open source, and Studio Community Edition is free to use. Start directly with Core or deploy Studio; commercial editions are a one-time purchase with a perpetual license.
     zh: 应用底座（Core）和全部 Solution 开源免费，工作台（Studio）社区版免费使用，可从 Core 独立起步或直接部署 Studio；商业版一次买断、永久授权。
     where: open
+    unused: true
   "335":
     en: Low-code platforms still rely on manual drag-and-drop configuration, hit limits on complex rules or custom UIs, and tie apps to the platform. With NocoBase, agents write standard source code in parallel—delivering much faster with virtually no capability ceiling. Your code lives in your own Git repo, runs standalone, and comes with built-in business agents for daily operations.
     zh: 两者在开发速度、能力上限和运行方式上有本质区别：低代码平台仍靠人逐页拖拽配置，遇到复杂规则或深度定制往往碰壁，且应用绑定平台运行；NocoBase 由 Agent 直接编写标准源码并可 24 小时并行推进，开发速度更快、几乎没有能力上限，代码保存在企业自己的 Git 仓库里且发布后独立运行，同时业务系统天然内置业务 Agent 主动分担日常事务。
     where: faq
+    unused: true
   "336":
     en: Yes. Coding tools solve how fast code gets written; NocoBase solves how to deliver reliable business systems continuously. Start directly with Core using your existing coding tools—30+ building blocks come ready out of the box so agents focus on business logic without architecture drift. When projects multiply and you need team collaboration, business sign-off, and automated quality gates, add Studio to coordinate them as one governed agent team.
     zh: 需要。这些编码工具解决的是写代码的速度，NocoBase 解决的是如何持续交付可靠的业务系统。你可以先直接用你手头的编码工具从 Core 起步——权限、认证、流程、数据库等 30 多项基础能力开箱就绪，Agent 按统一规范只写业务，架构不会漂移；当项目变多、需要多人协作、业务参与验收和全自动质量把关时，再接入 Studio 把这些编码工具组建成受控的 Agent 团队。
     where: faq
+    unused: true
   "337":
     en: Start directly with Core using your existing coding tools, or deploy Studio Community Edition for team collaboration—both are free to start.
     zh: 用你手头的编码工具直接从 Core 起步，或部署 Studio 社区版开展团队协作；均可免费开始。
     where: start
+    unused: true
   "338":
     en: Start with Core
     zh: 从 Core 起步
     where: start
+    unused: true
   "339":
     en: For developers &amp; evaluation
     zh: 个人开发者与技术评估
     where: start
+    unused: true
   "340":
     en: Initialize an app in minutes with 30+ building blocks and consistent standards ready out of the box—build business logic right away with Claude Code, Codex, or Cursor.
     zh: 几分钟初始化新应用，权限、登录认证、流程、数据库等 30 多项基础能力与统一规范开箱就绪，直接搭配 Claude Code、Codex、Cursor 写业务，无需先部署工作台。
     where: start
+    unused: true
   "341":
     en: Build First App
     zh: 开发第一个应用
     where: start
+    unused: true
   "342":
     en: GitHub
     zh: GitHub
     where: start
+    unused: true
   "343":
     en: Start with Studio
     zh: 从 Studio 起步
     where: start
+    unused: true
   "344":
     en: Free Community
     zh: 社区版免费
     where: start
+    unused: true
   "345":
     en: For teams &amp; workflows
     zh: 团队协作与全流程治理
     where: start
+    unused: true
   "346":
     en: Deploy Studio Community Edition to organize coding tools into a 24/7 agent team with structured workflows, live preview sign-off, and shared team know-how.
     zh: 部署社区版工作台，把个人电脑和团队服务器上的编码工具组建成 24 小时工作的 Agent 团队，让业务、IT 与管理层按流程协同交付、验收与沉淀知识。
     where: start
+    unused: true
   "347":
     en: Quick Install Studio
     zh: 快速安装 Studio
     where: start
+    unused: true
   "348":
     en: Explore Studio
     zh: 了解工作台
     where: start
+    unused: true
   "349":
     en: One-Time License
     zh: 一次买断
     where: start
+    unused: true
   "350":
     en: For scaling teams &amp; critical apps
     zh: 规模化团队与关键业务
     where: start
+    unused: true
   "351":
     en: Adds multi-role and custom workflows, deployment approvals, enterprise SSO, cost controls, automated regression with closed-loop fixes, cross-environment promotion, and HA clustering.
     zh: 增加多角色与自定义流程、部署审批、企业 SSO、成本控制、项目级质量管理与自动回归闭环、跨环境发布及高可用集群，一次买断、永久授权。
     where: start
+    unused: true
   "352":
     en: View Pricing
     zh: 查看版本与价格
     where: start
+    unused: true
   "353":
     en: Watch the Film
     zh: 观看介绍
     where: hero
+    unused: true
+  "354":
+    en: Build with AI.
+    zh: 用 AI 开发业务系统
+    where: start
+  "355":
+    en: Build on NocoBase.
+    zh: 从 NocoBase 开始
+    where: start
+  "356":
+    en: The open-source foundation for building business software with AI.
+    zh: NocoBase 是用 AI 开发业务系统的开源底座。
+    where: start
+    unused: true
+  "357":
+    en: Give your coding agent 30+ built-in capabilities, including authentication, permissions and approvals.
+    zh: 认证、权限、组织架构、审批等 30 多项能力开箱即用。让熟悉的 Coding Agent 直接编写业务逻辑。
+    where: start
+    unused: true
+  "358":
+    en: Copy install prompt
+    zh: 复制安装提示词
+    where: start
+    unused: true
+  "359":
+    en: View prompt
+    zh: 查看提示词
+    where: start
+    unused: true
+  "360":
+    en: Film preview · Building an order management system with NocoBase
+    zh: 主视频预览 · 用 NocoBase 搭建订单管理系统
+    where: start
+    unused: true
+  "361":
+    en: AI writes code fast. Why rebuild the foundations every time?
+    zh: AI 写代码很快，但可靠的业务系统不能每次从零写起。
+    where: why
+    unused: true
+  "362":
+    en: Access rules have edge cases
+    zh: 权限边界很难一次想全
+    where: why
+    unused: true
+  "363":
+    en: Can a rep still see the old team’s orders after a transfer? Administrators can adjust roles and record access directly in NocoBase.
+    zh: 销售调岗后，还能看到原部门的订单吗？用内置的角色和数据范围规则处理这类变化，管理员可以直接在界面里调整。
+    where: why
+    unused: true
+  "364":
+    en: Teams and models change
+    zh: 换人、换模型，代码容易越写越乱
+    where: why
+    unused: true
+  "365":
+    en: The next developer or agent inherits the same project structure, API contracts and versioned skills in your repository.
+    zh: 下一位开发者或 Agent 接手时，项目结构、接口约定和随版本更新的 Skills 都在仓库里，改动有据可循。
+    where: why
+    unused: true
+  "366":
+    en: One team’s tool grows company-wide
+    zh: 一个部门的工具，后来全公司都要用
+    where: why
+    unused: true
+  "367":
+    en: Start with orders, then add separate portals for staff and dealers. Keep one sign-in even when the system grows into multiple apps.
+    zh: 从一个订单系统起步，逐步为员工和经销商开设独立门户。将来拆分应用，仍能共用一套登录体系。
+    where: why
+    unused: true
+  "368":
+    en: Start with built-in modules. Write your own business logic.
+    zh: 用现成的模块，写自己的业务逻辑。
+    where: how
+    unused: true
+  "369":
+    en: All features
+    zh: 查看全部特性
+    where: how
+  "370":
+    en: Authentication
+    zh: 认证与登录
+    where: how
+  "371":
+    en: Let employees sign in with their work accounts and verify sensitive actions.
+    zh: 员工用已有的企业账号登录，敏感操作可要求再次验证。
+    where: how
+    unused: true
+  "372":
+    en: Organization
+    zh: 组织架构
+    where: how
+  "373":
+    en: Use the same departments, positions and reporting lines for access and approvals.
+    zh: 部门、职位和汇报关系由权限和审批共同使用。
+    where: how
+    unused: true
+  "374":
+    en: Decide which pages, actions and records each role can access.
+    zh: 按角色分配页面和操作权限，限定每个人能看到的记录。
+    where: how
+    unused: true
+  "375":
+    en: Approvals
+    zh: 审批
+    where: how
+  "376":
+    en: Route orders by business rules and bring decisions into one approval center.
+    zh: 让订单按业务规则流转，负责人在审批中心处理待办。
+    where: how
+    unused: true
+  "377":
+    en: Database
+    zh: 数据库
+    where: how
+  "378":
+    en: Inspect existing schemas in a read-only explorer and track changes with migrations.
+    zh: 连接现有业务数据库，只读查看表结构，用迁移管理变更。
+    where: how
+    unused: true
+  "379":
+    en: AI &amp; Agents
+    zh: 内建 AI 与业务 Agent
+    where: how
+    unused: true
+  "380":
+    en: Let agents draft replies with the owner’s permissions and ask before sending.
+    zh: 让业务 Agent 按负责人的权限起草回复，发送前由人确认。
+    where: how
+    unused: true
+  "381":
+    en: Empower every department to build reliable business software with AI.
+    zh: 让企业的每个部门，都能用 AI 做出可靠的业务系统。
+    where: studio
+  "382":
+    en: Add NocoBase Studio when you need a shared delivery process. IT sets up environments, access and release rules. Departments request and review changes while agents build, test and deploy.
+    zh: 需要统一交付时，可以引入 NocoBase Studio。IT 配好环境、权限和发布规则，各部门直接提需求、试用和验收，Agent 在后台开发、测试和部署。
+    where: studio
+    unused: true
+  "383":
+    en: Start with an open-source business app.
+    zh: 从现成的开源业务应用开始。
+    where: apps
+    unused: true
+  "384":
+    en: All Open-Source Apps
+    zh: 全部开源应用
+    where: apps
+  "385":
+    en: Sales and customers
+    zh: 销售与客户管理
+    where: apps
+  "386":
+    en: IT asset management
+    zh: IT 资产管理
+    where: apps
+  "387":
+    en: Support tickets
+    zh: 客户支持与工单
+    where: apps
+  "388":
+    en: Content and growth
+    zh: 内容与增长
+    where: apps
+  "389":
+    en: We already use Claude Code, Codex or Cursor. Why add NocoBase?
+    zh: 已经在用 Claude Code、Codex 或 Cursor，还需要 NocoBase 吗？
+    where: faq
+    unused: true
+  "390":
+    en: Keep the tools you know. NocoBase provides authentication, permissions, approvals and project conventions so your coding agent can focus on business logic. Your review, test and release process stays in place.
+    zh: 继续用你熟悉的工具。NocoBase 提供认证、权限、审批等通用模块和统一的工程规范，Coding Agent 可以直接写业务逻辑，团队也能沿用现有的评审、测试和发布流程。
+    where: faq
+    unused: true
+  "391":
+    en: When does NocoBase make sense?
+    zh: 什么场景适合从 NocoBase 开始？
+    where: faq
+    unused: true
+  "392":
+    en: One-off scripts and simple prototypes can start from scratch. Built-in modules help when you need role-based access, multi-step approvals or long-term maintenance by a team.
+    zh: 一次性脚本和简单原型可以直接写。系统需要处理不同岗位的权限、多人审批，或要交给团队长期维护时，使用现成模块更合适。
+    where: faq
+    unused: true
+  "393":
+    en: Do I need Studio to use NocoBase?
+    zh: 使用 NocoBase 必须安装 Studio 吗？
+    where: faq
+    unused: true
+  "394":
+    en: No. Develop, deploy and run NocoBase independently. You can connect your existing repository, code and tests to Studio later.
+    zh: 不需要。NocoBase 可独立开发、部署和运行。需要多团队协作或统一管理交付时，再按需接入 Studio，沿用已有仓库、代码和测试。
+    where: faq
+    unused: true
+  "395":
+    en: How does NocoBase 3 differ from NocoBase 2?
+    zh: NocoBase 3 和 NocoBase 2 有什么区别？
+    where: faq
+    unused: true
+  "396":
+    en: NocoBase 2 centers on visual configuration. NocoBase 3 keeps ready-to-use modules and lets developers and coding agents maintain the application source directly. Check features and dependencies before migrating.
+    zh: NocoBase 2 主要通过可视化配置开发。NocoBase 3 保留开箱即用的能力，由人和 Coding Agent 直接编写和维护业务源码。已有项目的迁移需要逐项核对功能和依赖。
+    where: faq
+    unused: true
+  "397":
+    en: Do deployed apps still need AI?
+    zh: 应用上线后还依赖 AI 吗？
+    where: faq
+    unused: true
+  "398":
+    en: Apps run independently of the tools that built them. Connect a cloud or local model only for features that use AI at runtime.
+    zh: 应用独立运行，不依赖开发时的编码工具。只有业务本身需要 AI 时，才需要接入相应的云端或本地模型。
+    where: faq
+    unused: true
+  "399":
+    en: Your repository. Your infrastructure.
+    zh: 源码在你的仓库，应用在你的服务器。
+    where: open
+    unused: true
+  "400":
+    en: The Community Edition is free, open source and self-hosted. Choose your models and coding tools, and release on your own schedule.
+    zh: 社区版开源免费，可以私有部署。自行选择模型和编码工具，按自己的节奏升级和发布。
+    where: open
+    unused: true
+  "401":
+    en: Compare editions
+    zh: 比较版本
+    where: open
+    unused: true
+  "402":
+    en: NocoBase is the open-source foundation for building business software with AI.
+    zh: NocoBase 是用 AI 开发业务系统的开源底座。
+    where: start
+  "403":
+    en: With 30+ built-in enterprise capabilities including authentication, permissions, organization management, and approvals, coding agents ship faster and more reliably.
+    zh: 内置认证、权限、组织架构、审批等 30 多项企业级通用能力，让 Coding Agent 交付更快、系统更可靠。
+    where: start
+  "404":
+    en: Install with an agent
+    zh: 用 Agent 安装
+    where: start
+  "405":
+    en: Explore features
+    zh: 浏览功能
+    where: start
+    unused: true
+  "406":
+    en: AI writes code fast. Reliable business software shouldn't be built from scratch every time.
+    zh: AI 写代码很快，但可靠的业务系统<wbr>不能每次从零写起。
+    where: why
+  "407":
+    en: Complex foundations are hard to get right from scratch
+    zh: 复杂通用能力很难从零做好
+    where: why
+  "408":
+    en: Authentication, fine-grained permissions, approvals, and organization management are complex and full of edge cases. Having AI build production-grade logic and admin UIs from scratch is difficult, and subtle flaws are hard to verify.
+    zh: 认证、精细权限、审批、组织架构等模块复杂度高、边界多，靠 AI 从零做出企业级能力和配套配置界面难度很大，隐藏漏洞也很难逐一验证。
+    where: why
+    unused: true
+  "409":
+    en: Architecture drifts across people and models
+    zh: 换人、换模型后，架构容易漂移
+    where: why
+  "410":
+    en: Different developers and models each write code their own way. After a few rounds of changes, the codebase gets messy, hard to test, and painful to hand off.
+    zh: 不同开发者、不同模型各有写法，系统改过几轮后结构容易失控，难以回归测试，也难以交接维护。
+    where: why
+    unused: true
+  "411":
+    en: Ad-hoc architectures break down as the business grows
+    zh: 业务变复杂后，临时架构承接不住
+    where: why
+  "412":
+    en: When a single app expands to multiple departments, apps, or customers, an ad-hoc codebase rarely scales cleanly and often has to be rebuilt.
+    zh: 系统从单应用发展为多部门、多应用或多客户交付时，最初临时拼出来的架构往往难以演进，最后只能推倒重来。
+    where: why
+    unused: true
+  "413":
+    en: 30+ enterprise capabilities, ready out of the box.
+    zh: 30 多项企业级通用能力，开箱即用。
+    where: how
+  "414":
+    en: NocoBase Studio is an enterprise AI app development and delivery platform, deployed centrally alongside NocoBase. IT sets up environments, permissions, quality standards, and release policies once so day-to-day development and deployment run automatically.
+    zh: NocoBase Studio 是企业统一部署的 AI 应用开发与交付平台，与 NocoBase 底座配套使用。IT 一次配好环境、权限、质量标准和发布策略，日常开发与部署即可自动运转。
+    where: studio
+  "415":
+    en: Open-source business apps. AI-driven, ready out of the box.
+    zh: 开源业务应用，AI 驱动，开箱即用。
+    where: apps
+  "416":
+    en: We already use Claude Code, Codex, or Cursor. Why do we still need NocoBase?
+    zh: 已经在用 Claude Code、Codex、Cursor，还需要 NocoBase 吗？
+    where: faq
+  "417":
+    en: AI coding tools solve how to write code with AI. NocoBase solves how to build reliable business software that can run in production for years. With coding tools alone, every project rebuilds and re-verifies high-risk layers like authentication, permissions, organization management, approvals, files, notifications, multi-tenancy, and business agents, and the architecture tends to drift across people and models. Starting on NocoBase lets coding agents build directly on proven capabilities and shared engineering standards, delivering more reliable software faster and keeping it maintainable long term.
+    zh: 需要。AI 编程工具解决的是“怎么用 AI 写代码”，NocoBase 解决的是“怎么用 AI 建出可靠、能长期投入生产的业务系统”。只用编码工具，每个项目都要从零生成并验证认证、权限、组织架构、审批、文件、通知、多租户与业务 Agent 等高风险底层模块，换人或换模型后架构也容易漂移。基于 NocoBase 开发，Coding Agent 直接站在经过验证的底座和统一规范上写业务，系统更可靠，交付更快，也更容易长期维护。
+    where: faq
+  "418":
+    en: When should we start on NocoBase, and when is building from scratch with AI better?
+    zh: 什么场景适合用 NocoBase，什么场景直接用 AI 从零开发更好？
+    where: faq
+  "419":
+    en: For one-off scripts, throwaway prototypes, or small utilities, starting from scratch with AI is lighter and faster. NocoBase pays off once software needs to run daily operations, enforce complex permissions and business rules, evolve across multiple developers, or share proven capabilities across internal systems or client deliveries. To evaluate fairly, pick a representative requirement and build it both from scratch with your favorite AI tool and on NocoBase. Compare reliability and maintenance effort after the first release, a second round of rule changes, and a developer handoff.
+    zh: 一次性脚本、短期原型或简单小工具，直接用 AI 从零开发更轻快，未必需要引入整套底座。一旦系统要投入日常运转、涉及复杂权限与业务规则、需要多人长期迭代，或计划在企业内和多个客户间复用技术积累，选择 NocoBase 就会带来明显的长期优势。评估时可以挑一项典型业务需求，用最熟悉的模型和工具从零开发作对照，实测对比首次交付、二次改需求和换人接手后的可靠性与维护成本。
+    where: faq
+  "420":
+    en: Can we trust business software built with AI? How do NocoBase and Studio ensure reliability?
+    zh: AI 写的业务系统可靠吗？NocoBase 和 Studio 分别如何保障？
+    where: faq
+  "421":
+    en: "<strong>Foundation and architecture layer (NocoBase)</strong>: High-risk modules like authentication, fine-grained permissions, organization management, approvals, files, audit logs, and multi-tenancy are continuously maintained and verified in the foundation instead of generated from scratch by AI. Consistent project structure, API contracts, and agent skills prevent architecture drift over time."
+    zh: <strong>底层能力与架构层（由 NocoBase 底座保障）</strong>：认证、精细权限、组织架构、审批、文件、审计、多租户等高风险模块由底座持续维护并反复验证，不由 AI 从零生成。统一的项目结构、接口契约与开发技能，防止系统在持续迭代中架构漂移。
+    where: faq
+  "422":
+    en: "<strong>Development and delivery layer (Studio)</strong>: As teams and departments scale AI-generated changes, Studio guards every release with risk-matched workflows, automated testing, cross-model reviews, and separate business and technical acceptance. A dedicated Quality module continuously checks and regresses functionality, permissions, performance, code quality, and security, backed by approved deployments, fast rollback, and shared skills, knowledge, and project memory."
+    zh: <strong>开发与交付过程层（由 Studio 进一步把控）</strong>：团队和各部门规模化用 AI 产出改动时，Studio 通过分级流程、自动测试、不同厂商模型交叉评审和业务与技术双验收把好上线关。独立质量模块还会围绕功能、权限、性能、代码质量与安全持续检测和回归，配合审批上线与回滚机制守住生产质量，并通过技能、知识库与项目记忆持续抬高交付水准。
+    where: faq
+  "423":
+    en: Do we have to install Studio to use NocoBase?
+    zh: 使用 NocoBase 必须安装 Studio 吗？
+    where: faq
+  "424":
+    en: No. NocoBase is a complete, standalone open-source foundation. Individuals and teams can build, deploy, and maintain production apps directly with their existing AI coding tools and engineering pipelines. Add Studio when you want to keep many tasks moving in parallel 24/7, enforce systematic quality checks, or deploy one company-wide platform so every department can build and run its own apps safely.
+    zh: 不必须。NocoBase 本身就是完整、独立可用的开源底座。个人开发者和团队配合现有的 AI 编程工具和研发流程，就能直接开发、部署和维护业务系统。当面临多任务并行、需要更系统的质量把控，或企业希望统一部署平台、让各部门都能自主开发并用上应用时，再按需引入 Studio。
+    where: faq
+  "425":
+    en: Does NocoBase work for vibe coding? Can non-technical business users use it?
+    zh: NocoBase 适合 Vibe Coding 吗？不懂代码的业务人员能用吗？
+    where: faq
+  "426":
+    en: Yes, and it gives natural-language development a reliable path into production. Describing requirements to a coding agent inside a NocoBase project produces clean, reviewable, testable source code. For non-technical business users, NocoBase's built-in enterprise modules already work out of the box for daily configuration, approvals, and operations. Once your company deploys Studio, business users never need a local dev setup. They describe needs in plain language from desktop or mobile, verify live previews, and let accepted changes auto-deploy straight to production. Agents and Studio handle branches, tests, and releases in the background.
+    zh: 适合，且能把自然语言开发的结果真正带入正式生产。用自然语言指挥 Coding Agent 在 NocoBase 项目里写代码，产出的是结构清晰、可审查、可测试的真实源码。对不懂代码的业务人员来说，NocoBase 内置的企业级能力本身开箱即用，可直接配置、审批和日常使用。企业统一部署 Studio 后，业务人员更不用搭开发环境，在电脑或手机上用工作语言提需求、亲自试用验收，通过后自动上线就能直接用。代码仓库、分支、测试和发布全由 Agent 与 Studio 在后台处理。
+    where: faq
+  "427":
+    en: How is NocoBase 3 different from NocoBase 2 and traditional low-code platforms?
+    zh: 和 NocoBase 2 及传统低代码平台有什么区别？
+    where: faq
+  "428":
+    en: Traditional low-code platforms and NocoBase 2 also ship with rich built-in capabilities, but they are built primarily for visual drag-and-drop configuration. Complex requirements eventually hit platform ceilings, and apps remain tied to the platform. NocoBase 3 keeps that out-of-the-box depth while rebuilding the foundation for both people and agents, letting AI write and maintain real source code for your business logic. Complex rules, integrations, and custom UIs have no ceiling, the code stays in your repository, and apps run independently. Existing NocoBase 2 projects can continue using the <a href="https://nocode.docs.nocobase.com/">NocoBase 2 documentation</a>. Review specific features and dependencies before planning any migration.
+    zh: 传统低代码平台和 NocoBase 2 也内置了大量开箱即用的能力，但主要靠人拖拽配置，复杂业务容易碰到上限，应用也依附平台运行。NocoBase 3 延续了开箱即用的理念，但把这些能力做成<strong>既面向 Agent 又面向人</strong>，由 AI 直接编写和维护业务源码。复杂规则、系统集成与定制界面没有上限，源码留在企业自己的仓库里，应用独立运行。既有 NocoBase 2 项目可继续查阅 <a href="https://nocode.docs.nocobase.com/">NocoBase 2 文档</a>，评估升级或迁移时需核对具体功能与依赖。
+    where: faq
+  "429":
+    en: We already have an established stack or legacy systems. How should we evaluate NocoBase?
+    zh: 已经有成熟开发框架或历史系统，如何评估和引入 NocoBase？
+    where: faq
+  "430":
+    en: You don't need to replace your existing stack. Start with a new business system or an independently deployable module. Build the same requirement, plus one follow-up change, in both your current stack and NocoBase. Compare system reliability, code you have to maintain, delivery time, and handoff effort, and expand adoption only where the incremental value is clear.
+    zh: 不需要推倒现有技术栈。建议从新立项的业务系统或可独立部署的业务模块切入，用现有技术栈与 NocoBase 分别完成同一需求及后续一次变更，实测对比系统可靠性、自维护代码量、交付周期和交接成本。看到明确增量价值后，再逐步扩大采用范围。
+    where: faq
+  "431":
+    en: How does self-hosting affect code, data, and model security? Do deployed apps still depend on AI?
+    zh: 私有部署时，代码、数据和模型安全如何保障？系统上线后还依赖 AI 吗？
+    where: faq
+  "432":
+    en: Business apps built on NocoBase, NocoBase Apps, and Studio can all run on your own servers or inside air-gapped networks, keeping code and operational data under your control. During development, whatever context is sent to an external coding tool or model provider depends on the service you choose; teams with strict internal-network policies can use self-hosted models and local-compatible coding tools. Once deployed, apps run independently of the AI coding tools used to build them. If you want AI inside daily operations, connect your chosen model on demand and configure exact permissions and human-confirmation rules for each business agent.
+    zh: 基于 NocoBase 开发的业务应用、NocoBase Apps 和 Studio 都支持部署在企业自有环境或纯内网中，业务数据与代码归企业所有。开发阶段使用外部编码工具或云端模型时，发送的上下文取决于所选服务和配置；有严格内网合规要求的企业，可选用支持内网运行的编码工具与本地部署大模型。业务系统上线后独立运行，不再依赖开发时的 AI 编程工具。如果希望 AI 参与日常业务运转，可按需在应用内接入选定模型，并配置业务 Agent 的权限与人工确认规则。
+    where: faq
+  "433":
+    en: Free, open source, and self-hosted.
+    zh: 开源免费，支持私有部署。
+    where: open
+  "434":
+    en: Your application source code lives in your own repository. Once deployed, every app runs independently without depending on your AI coding tools or Studio.
+    zh: 业务源码保存在企业自己的代码仓库里，发布后独立运行，不依赖开发时的编程工具，也不依赖 Studio。
+    where: open
+  "435":
+    en: Includes pre-releases
+    zh: 含预发布版本
+    where: open
+    unused: true
+  "436":
+    en: Join the forum
+    zh: 参与社区讨论
+    where: open
+  "437":
+    en: View demo
+    zh: 查看演示
+    where: start
+    unused: true
+  "438":
+    en: Coding agents build on proven modules. Once the app is live, admins and business users can adjust workflows, permissions, and settings directly in the UI.
+    zh: 开发时，Coding Agent 直接调用和编排经过验证的模块。上线后，管理员和业务人员也能直接在界面里调整流程、权限与配置。
+    where: how
+    unused: true
+  "439":
+    en: One architecture across teams and models.
+    zh: 换人、换模型，架构依然一致。
+    where: how
+    unused: true
+  "440":
+    en: A unified project layout, development standards, API contracts, and version-synced agent skills keep systems stable, reviewable, and maintainable across iterations and handoffs.
+    zh: 统一的项目结构、开发规范、接口契约与随版本同步的开发技能（Skills），让系统历经多次变更和团队交接，依然稳定、可审查、可维护。
+    where: how
+    unused: true
+  "441":
+    en: Explore the project structure
+    zh: 查看项目结构
+    where: how
+    unused: true
+  "442":
+    en: From one app to many apps and tenants.
+    zh: 从单应用到多应用、多租户。
+    where: how
+    unused: true
+  "443":
+    en: The foundation supports multiple portals, apps, tenants, and high availability. Keep your code in your own repository, customize and deploy independently, and reuse proven plugins across projects.
+    zh: 底座原生支撑多门户、多应用、多租户与高可用。业务源码保存在企业自有仓库，支持局部定制和独立部署，已验证的插件也能跨项目复用。
+    where: how
+    unused: true
+  "444":
+    en: Explore multi-app and multi-tenant features
+    zh: 了解多应用与多租户
+    where: how
+    unused: true
+  "445":
+    en: Order management
+    zh: 订单管理
+    where: studio
+    unused: true
+  "446":
+    en: Awaiting acceptance
+    zh: 待验收
+    where: studio
+    unused: true
+  "447":
+    en: Follow
+    zh: 关注
+    where: studio
+    unused: true
+  "448":
+    en: Ask Agent
+    zh: 问 Agent
+    where: studio
+    unused: true
+  "449":
+    en: Finance review for large orders
+    zh: 大额订单增加财务复核
+    where: studio
+    unused: true
+  "450":
+    en: Now
+    zh: 现在
+    where: studio
+    unused: true
+  "451":
+    en: Requirements confirmed
+    zh: 需求已确认
+    where: studio
+    unused: true
+  "452":
+    en: Started
+    zh: 已启动
+    where: studio
+    unused: true
+  "453":
+    en: AI execution
+    zh: AI 执行
+    where: studio
+    unused: true
+  "454":
+    en: Awaiting merge
+    zh: 待合并
+    where: studio
+    unused: true
+  "455":
+    en: Action needed
+    zh: 需要你
+    where: studio
+    unused: true
+  "456":
+    en: Check the acceptance criteria in preview. The delivery report is below.
+    zh: 请在预览环境中按验收标准验收，交付报告见下方。
+    where: studio
+    unused: true
+  "457":
+    en: Accept
+    zh: 通过
+    where: studio
+    unused: true
+  "458":
+    en: Return
+    zh: 退回
+    where: studio
+    unused: true
+  "459":
+    en: Requester
+    zh: 需求负责人
+    where: studio
+    unused: true
+  "460":
+    en: Lin Yue
+    zh: 林悦
+    where: studio
+    unused: true
+  "461":
+    en: Owner
+    zh: 开发负责人
+    where: studio
+    unused: true
+  "462":
+    en: Chen Zhou
+    zh: 陈舟
+    where: studio
+    unused: true
+  "463":
+    en: Process
+    zh: 流程
+    where: studio
+    unused: true
+  "464":
+    en: Simple
+    zh: 精简流程
+    where: studio
+    unused: true
+  "465":
+    en: More properties
+    zh: 更多属性
+    where: studio
+    unused: true
+  "466":
+    en: Activity
+    zh: 动态
+    where: studio
+    unused: true
+  "467":
+    en: Description
+    zh: 说明
+    where: studio
+    unused: true
+  "468":
+    en: Code and preview
+    zh: 代码与预览
+    where: studio
+    unused: true
+  "469":
+    en: Runs
+    zh: 运行记录
+    where: studio
+    unused: true
+  "470":
+    en: Comments
+    zh: 只看对话
+    where: studio
+    unused: true
+  "471":
+    en: All
+    zh: 全部
+    where: studio
+    unused: true
+  "472":
+    en: system events
+    zh: 条系统记录
+    where: studio
+    unused: true
+  "473":
+    en: changed status
+    zh: 修改了状态
+    where: studio
+    unused: true
+  "474":
+    en: In progress
+    zh: 进行中
+    where: studio
+    unused: true
+  "475":
+    en: The preview is ready. Submit orders for ¥100,000 and ¥128,000. Only the second should need finance approval.
+    zh: 测试环境已准备好。请各提一笔 10 万元和 12.8 万元的订单，确认只有后一笔需要财务复核。
+    where: studio
+    unused: true
+  "476":
+    en: If I change the amount after a return, will resubmitting use the new amount?
+    zh: 退回后修改金额，重新提交时会按最新金额判断吗？
+    where: studio
+    unused: true
+  "477":
+    en: Wang Min
+    zh: 王敏
+    where: studio
+    unused: true
+  "478":
+    en: I’ll add a regression test for an order reduced from ¥128,000 to ¥90,000 after a return.
+    zh: 我会把这种情况也加进回归测试，检查退回后从 12.8 万元改到 9 万元的订单。
+    where: studio
+    unused: true
+  "479":
+    en: Comment on PM-5
+    zh: 评论到 PM-5
+    where: studio
+    unused: true
+  "480":
+    en: Note
+    zh: 备注
+    where: studio
+    unused: true
+  "481":
+    en: Request owner
+    zh: 需求负责人
+    where: studio
+    unused: true
+  "482":
+    en: C
+    zh: 客
+    where: studio
+    unused: true
+  "483":
+    en: L
+    zh: 林
+    where: studio
+    unused: true
+  "484":
+    en: W
+    zh: 王
+    where: studio
+    unused: true
+  "485":
+    en: Play product demo
+    zh: 播放产品演示
+    where: start
+  "486":
+    en: Design approval flows around your rules. Manage tasks, delegation and handovers in one place.
+    zh: 按业务规则编排审批流程，集中处理待办、委托与交接。
+    where: how
+    unused: true
+  "487":
+    en: Connect existing databases and reuse business data without duplicate entry or extra sync jobs.
+    zh: 连接现有业务数据库，直接复用已有数据，减少重复录入和同步。
+    where: how
+    unused: true
+  "488":
+    en: Let agents automate work within their permissions and ask for confirmation on critical actions.
+    zh: 让 Agent 在授权范围内自动处理业务，关键操作由人确认。
+    where: how
+    unused: true
+  "489":
+    en: A consistent project structure, development standards and agent skills keep systems stable, reviewable, and maintainable across iterations and handoffs.
+    zh: 统一的项目结构、开发规范及开发技能，让系统历经多次变更和团队交接，依然稳定、可审查、可维护。
+    where: how
+    unused: true
+  "490":
+    en: Confirmed
+    zh: 需求已确认
+    where: studio
+    unused: true
+  "491":
+    en: Plan review
+    zh: 方案评估
+    where: studio
+    unused: true
+  "492":
+    en: Scope and acceptance criteria checked
+    zh: 已确认影响范围和验收标准
+    where: studio
+    unused: true
+  "493":
+    en: Implementation
+    zh: 编码实现
+    where: studio
+    unused: true
+  "494":
+    en: Updated the flow and added boundary tests
+    zh: 已更新审批流程，补充金额边界测试
+    where: studio
+    unused: true
+  "495":
+    en: Cross-model review
+    zh: 跨模型评审
+    where: studio
+    unused: true
+  "496":
+    en: Reviewed and approved the changes
+    zh: 已检查代码变更，评审通过
+    where: studio
+    unused: true
+  "497":
+    en: Automated tests
+    zh: 自动化测试
+    where: studio
+    unused: true
+  "498":
+    en: All 32 tests passed
+    zh: 32 项测试全部通过
+    where: studio
+    unused: true
+  "499":
+    en: Preview deployment
+    zh: 预览部署
+    where: studio
+    unused: true
+  "500":
+    en: Preview ready
+    zh: 预览环境已就绪
+    where: studio
+    unused: true
+  "501":
+    en: Ready for business acceptance
+    zh: 等待业务验收
+    where: studio
+    unused: true
+  "502":
+    en: Open preview
+    zh: 打开预览
+    where: studio
+    unused: true
+  "503":
+    en: Verify that orders above ¥100,000 go to Finance for review.
+    zh: 请确认金额超过 10 万元的订单会进入财务复核。
+    where: studio
+    unused: true
+  "504":
+    en: Complex foundations are hard to build from scratch
+    zh: 复杂通用能力很难从零做好
+    where: why
+    unused: true
+  "505":
+    en: Authentication, fine-grained permissions, approvals and org structures are full of edge cases. Building them and their admin UIs from scratch with AI is hard, and hidden flaws are hard to verify.
+    zh: 认证、精细权限、审批、组织架构边界多、容错低。靠 AI 从零做出企业级能力和配置界面难度很大，隐藏漏洞也难以逐一验证。
+    where: why
+    unused: true
+  "506":
+    en: NocoBase ships these capabilities proven and ready to use.
+    zh: NocoBase 内置经过验证的通用能力，开箱即用。
+    where: why
+    unused: true
+  "507":
+    en: Every developer and model writes code its own way. After a few rounds of changes the structure slips, and the system gets hard to test and hand over.
+    zh: 不同开发者、不同模型各有写法。系统改过几轮就结构失控，难以回归测试，也难以交接维护。
+    where: why
+    unused: true
+  "508":
+    en: One project structure, set of conventions and skills guide every change.
+    zh: 统一的项目结构、开发规范与技能约束每一次改动。
+    where: why
+    unused: true
+  "509":
+    en: Ad-hoc architectures break as the business grows
+    zh: 业务变复杂后，临时架构承接不住
+    where: why
+    unused: true
+  "510":
+    en: When one app grows into many departments, apps or customers, an architecture pieced together early rarely evolves. It gets rebuilt.
+    zh: 系统从单应用发展为多部门、多应用或多客户交付时，临时拼出来的架构往往难以演进，只能推倒重来。
+    where: why
+    unused: true
+  "511":
+    en: Portals, multiple apps, multi-tenancy and clustering are built in.
+    zh: 原生支撑多门户、多应用、多租户与集群高可用。
+    where: why
+    unused: true
+  "512":
+    en: Enterprise SSO, LDAP, passkeys and API keys, with settings that show what actually works.
+    zh: 企业 SSO、LDAP、通行密钥和 API 密钥，配置是否生效一目了然。
+    where: how
+    unused: true
+  "513":
+    en: One directory for access and approvals, loop-proof reporting lines, reorganizations on a schedule.
+    zh: 一份部门目录供权限和审批共用，汇报线防循环，组织调整按方案生效。
+    where: how
+    unused: true
+  "514":
+    en: From pages and actions down to each row, one set of rules for people, API keys and agents.
+    zh: 从页面、操作到每一行记录，人、API 密钥和 Agent 遵守同一套规则。
+    where: how
+    unused: true
+  "515":
+    en: Design flows visually and ship them as versions. Requests in progress stay on theirs.
+    zh: 可视化设计、版本化交付，进行中的申请不受改版影响。
+    where: how
+    unused: true
+  "516":
+    en: Attach existing databases untouched and evolve your own tables with versioned migrations.
+    zh: 接入已有数据库而不改动它，自建表用版本化迁移管理。
+    where: how
+    unused: true
+  "517":
+    en: Business agents work within their owner’s rights and wait for you on key actions.
+    zh: 业务 Agent 在负责人的权限内工作，关键操作等人确认。
+    where: how
+    unused: true
+  "518":
+    en: Built for agents
+    zh: Agent 友好
+    where: how
+  "519":
+    en: One architecture across people and models.
+    zh: 换人、换模型，架构依然一致。
+    where: how
+    unused: true
+  "520":
+    en: One project structure, set of conventions and version-synced skills keep every coding agent writing code the same way.
+    zh: 统一的项目结构、开发规范和随版本同步的技能，让每个 Coding Agent 都按同一套方式写代码。
+    where: how
+    unused: true
+  "521":
+    en: Extensible
+    zh: 可扩展
+    where: how
+  "522":
+    en: Change exactly what you need.
+    zh: 需要改的地方，随时局部定制。
+    where: how
+    unused: true
+  "523":
+    en: Take over the source of one page or API and keep upgrading the rest. Package shared logic as plugins and reuse it across projects.
+    zh: 按页面或接口接管源码，其余部分照常随版本升级。共用业务封装成插件，跨项目复用。
+    where: how
+    unused: true
+  "524":
+    en: Explore plugins and extensions
+    zh: 了解插件与扩展
+    where: how
+    unused: true
+  "525":
+    en: Ready to grow
+    zh: 可演进
+    where: how
+  "526":
+    en: Portals, multiple apps, multi-tenancy and high availability are built in, so growth never forces a rebuild.
+    zh: 多门户、多应用、多租户与集群高可用，业务变复杂也不必推倒重来。
+    where: how
+    unused: true
+  "527":
+    en: Explore multi-app and multi-tenant
+    zh: 了解多应用与多租户
+    where: how
+    unused: true
+  "528":
+    en: Open by design
+    zh: 开放生态
+    where: tools
+  "529":
+    en: Works with the tools you already use.
+    zh: 配合你熟悉的工具和模型。
+    where: tools
+    unused: true
+  "530":
+    en: No lock-in to a coding tool, model or database. Switch whenever you like.
+    zh: 不绑定特定编码工具、模型或数据库，随时可以更换。
+    where: tools
+    unused: true
+  "531":
+    en: Models
+    zh: 大模型
+    where: tools
+  "532":
+    en: Local models via Ollama
+    zh: Ollama 本地模型
+    where: tools
+    unused: true
+  "533":
+    en: Databases
+    zh: 数据库
+    where: tools
+  "534":
+    en: Dameng
+    zh: 达梦
+    where: tools
+  "535":
+    en: KingbaseES
+    zh: 人大金仓
+    where: tools
+  "536":
+    en: Business teams request, accept and ship their own apps
+    zh: 业务部门提需求、亲自验收，通过后自动上线
+    where: studio
+    unused: true
+  "537":
+    en: Automated tests, cross-model review and two-sided acceptance
+    zh: 自动测试、跨模型评审，业务与技术负责人分别验收
+    where: studio
+    unused: true
+  "538":
+    en: Coding tools work 24/7 in parallel, each in its own environment
+    zh: 多种编码工具在独立环境中 24 小时并行推进
+    where: studio
+    unused: true
+  "539":
+    en: Standards, knowledge and lessons stay as skills and project memory
+    zh: 规范、知识与经验沉淀为技能、知识库和项目记忆
+    where: studio
+    unused: true
+  "540":
+    en: One directory for forms, access and approvals.
+    zh: 一份部门目录，表单、权限和审批共用。
+    where: how
+    unused: true
+  "541":
+    en: One project structure, one set of conventions, and skills that ship with each version.
+    zh: 统一的项目结构、开发规范，以及随版本同步的技能。
+    where: how
+    unused: true
+  "542":
+    en: Take over one page or API and keep upgrading the rest. Reuse shared logic as plugins.
+    zh: 按页面或接口接管源码，其余照常升级。共用业务做成插件，跨项目复用。
+    where: how
+    unused: true
+  "543":
+    en: Grow without a rebuild.
+    zh: 业务变复杂，不必推倒重来。
+    where: how
+    unused: true
+  "544":
+    en: Portals, multiple apps, multi-tenancy and high availability are built in.
+    zh: 原生支持多门户、多应用、多租户与集群高可用。
+    where: how
+    unused: true
+  "545":
+    en: No lock-in to coding tools, models or databases.
+    zh: 不绑定编码工具、模型和数据库。
+    where: tools
+    unused: true
+  "546":
+    en: "Reliability is built in at two layers:"
+    zh: 可靠性分两层保障：
+    where: faq
+  "547":
+    en: Coding agents call and orchestrate proven modules and focus on the business.
+    zh: Coding Agent 直接调用和编排经过验证的模块，专注开发业务。
+    where: how
+    unused: true
+  "548":
+    en: 20+ in all
+    zh: 等 20+ 种
+    where: tools
+    unused: true
+  "549":
+    en: and any OpenAI-compatible model
+    zh: 及任意 OpenAI 兼容模型
+    where: tools
+    unused: true
+  "550":
+    en: One project structure, set of conventions and skills, so the architecture holds across people and models.
+    zh: 统一的项目结构、开发规范和技能，换人、换模型，架构依然一致。
+    where: how
+    unused: true
+  "551":
+    en: Take over one page or API and keep upgrading the rest.
+    zh: 按页面或接口接管源码，其余照常升级。
+    where: how
+    unused: true
+  "552":
+    en: Play
+    zh: 播放
+    where: start
+  "553":
+    en: Pause
+    zh: 暂停
+    where: start
+  "554":
+    en: Playback position
+    zh: 播放进度
+    where: start
+  "555":
+    en: Mute
+    zh: 静音
+    where: start
+  "556":
+    en: Unmute
+    zh: 取消静音
+    where: start
+  "557":
+    en: Full screen
+    zh: 全屏
+    where: start
+  "558":
+    en: Exit full screen
+    zh: 退出全屏
+    where: start
+  "559":
+    en: Watch demo
+    zh: 观看演示
+    where: start
+  "560":
+    en: How a global clean-energy leader builds and evolves core business systems on one shared foundation.
+    zh: 阳光电源以一套统一底座，支撑全球多个核心业务系统的快速交付与长期演进。
+    where: customers
+  "561":
+    en: Authentication, fine-grained permissions, approvals, and org structures are full of edge cases. Getting them and their admin UIs right with AI is tough, and subtle flaws are easy to miss.
+    zh: 认证、精细权限、审批和组织架构边界多、容错低。靠 AI 从零做出企业级能力和管理界面难度很大，隐藏漏洞也难以逐一验证。
+    where: why
+  "562":
+    en: Different developers and models each write code their own way. After a few rounds of changes, the codebase loses coherence and becomes hard to test or hand off.
+    zh: 不同开发者、不同模型各有写法。系统改过几轮就结构失控，难以回归测试，也难以交接维护。
+    where: why
+  "563":
+    en: When a single app expands across departments, apps, or customers, an ad-hoc architecture rarely scales. Teams end up rebuilding from scratch.
+    zh: 系统从单应用发展为多部门、多应用或多客户交付时，临时拼出来的架构往往难以演进，只能推倒重来。
+    where: why
+  "564":
+    en: Coding agents build directly on proven modules and focus on your business logic.
+    zh: Coding Agent 直接调用经过验证的内置模块，专注编写业务代码。
+    where: how
+  "565":
+    en: User management, enterprise SSO, LDAP, 2FA, passkeys, and API keys out of the box.
+    zh: 开箱即用的用户管理、企业 SSO、LDAP、两步验证与 API 密钥。
+    where: how
+  "566":
+    en: A shared department directory and reporting structure used across forms, permissions, and approvals.
+    zh: 企业统一的部门目录与汇报关系，表单、权限和审批直接引用。
+    where: how
+  "567":
+    en: Page, action, row-level, and field permissions enforced uniformly across people, API keys, and agents.
+    zh: 页面、操作、行级数据与字段权限，人、API 密钥和 Agent 共用同一套规则。
+    where: how
+  "568":
+    en: A versioned approval engine with a visual designer, Git delivery, delegation, and agent pre-review.
+    zh: 可视化设计、版本化发布的审批引擎，支持委托交接、外部数据与 Agent 预审。
+    where: how
+  "569":
+    en: One data layer and versioned migrations across 8 databases, plus safe connections to existing external databases.
+    zh: 统一数据访问层与版本化迁移，支持 8 种数据库，可直接接入已有外部库。
+    where: how
+  "570":
+    en: Unified model providers, business agents, run logs, and a versioned knowledge base, always within user permissions.
+    zh: 统一模型接入、业务 Agent、运行记录与版本化知识库，权限不越过人。
+    where: how
+    unused: true
+  "571":
+    en: A consistent project layout, clear conventions, and built-in skills keep the architecture aligned across people and models.
+    zh: 统一的项目结构、开发规范和技能，换人、换模型，架构依然一致。
+    where: how
+  "572":
+    en: Eject a single page or API route to customize it, while everything else keeps upgrading.
+    zh: 按页面或接口局部接管源码，其余部分照常升级。
+    where: how
+  "573":
+    en: Multi-portal, multi-app, multi-tenancy, and high availability are built in, so growth never forces a rewrite.
+    zh: 多门户、多应用、多租户与集群高可用，业务变复杂也不必推倒重来。
+    where: how
+  "574":
+    en: No lock-in to coding tools, models, or databases.
+    zh: 不绑定编码工具、模型和数据库。
+    where: tools
+  "575":
+    en: and 20+ more
+    zh: 等 20+ 种
+    where: tools
+  "576":
+    en: Ollama (local)
+    zh: Ollama 本地模型
+    where: tools
+  "577":
+    en: and any OpenAI-compatible API
+    zh: 及任意 OpenAI 兼容模型
+    where: tools
+  "578":
+    en: Business teams request, verify, and ship their own apps
+    zh: 业务部门提需求、亲自验收，通过后自动上线
+    where: studio
+    unused: true
+  "579":
+    en: Automated tests, cross-model reviews, and separate business and technical sign-off
+    zh: 自动测试、跨模型评审，业务与技术负责人分别验收
+    where: studio
+    unused: true
+  "580":
+    en: Coding tools run 24/7 in parallel, each in its own isolated environment
+    zh: 多种编码工具在独立环境中 24 小时并行推进
+    where: studio
+    unused: true
+  "581":
+    en: Standards, rules, and lessons stay in skills, knowledge bases, and project memory
+    zh: 规范、知识与经验沉淀为技能、知识库和项目记忆
+    where: studio
+    unused: true
+  "582":
+    en: Business Agents
+    zh: 业务 Agent
+    where: how
+  "583":
+    en: Connect cloud and local models and run business agents inside your app, always within user permissions.
+    zh: 统一接入云端与本地大模型，在应用里运行业务 Agent，权限不越过人。
+    where: how
+  "584":
+    en: <video controls playsinline preload="none" aria-labelledby="demo-link" src="https://static-docs.nocobase.com/nocobase-3-en.mp4"></video>
+    zh: <video controls playsinline preload="none" aria-labelledby="demo-link" src="https://static-docs.nocobase.com/nocobase-3-zh.mp4"></video>
+    where: start
+    unused: true
+  "585":
+    en: Method
+    zh: 方式
+    where: how
+    unused: true
+  "586":
+    en: Status
+    zh: 状态
+    where: how
+    unused: true
+  "587":
+    en: Password
+    zh: 账号密码
+    where: how
+    unused: true
+  "588":
+    en: Email or username
+    zh: 邮箱或用户名
+    where: how
+    unused: true
+  "589":
+    en: On
+    zh: 已开启
+    where: how
+    unused: true
+  "590":
+    en: Single sign-on
+    zh: 企业 SSO
+    where: how
+    unused: true
+  "591":
+    en: Okta, Entra ID
+    zh: 飞书、钉钉、Okta
+    where: how
+    unused: true
+  "592":
+    en: Two-factor
+    zh: 两步验证
+    where: how
+    unused: true
+  "593":
+    en: Authenticator app
+    zh: 验证器应用
+    where: how
+    unused: true
+  "594":
+    en: Passkeys
+    zh: 通行密钥
+    where: how
+    unused: true
+  "595":
+    en: Fingerprint, face
+    zh: 指纹、面容
+    where: how
+    unused: true
+  "596":
+    en: Summit Labs
+    zh: 远山科技
+    where: how
+    unused: true
+  "597":
+    en: " people"
+    zh: " 人"
+    where: how
+    unused: true
+  "598":
+    en: East Branch
+    zh: 华东分公司
+    where: how
+    unused: true
+  "599":
+    en: Sales
+    zh: 销售部
+    where: how
+    unused: true
+  "600":
+    en: South Branch
+    zh: 华南分公司
+    where: how
+    unused: true
+  "601":
+    en: North Branch
+    zh: 华北分公司
+    where: how
+    unused: true
+  "602":
+    en: Module
+    zh: 模块
+    where: how
+    unused: true
+  "603":
+    en: Operation
+    zh: 操作
+    where: how
+    unused: true
+  "604":
+    en: Orders
+    zh: 订单
+    where: how
+    unused: true
+  "605":
+    en: View
+    zh: 查看
+    where: how
+    unused: true
+  "606":
+    en: My dept. and below
+    zh: 本部门及以下
+    where: how
+    unused: true
+  "607":
+    en: Edit
+    zh: 编辑
+    where: how
+    unused: true
+  "608":
+    en: Approve
+    zh: 审批
+    where: how
+    unused: true
+  "609":
+    en: Sensitive
+    zh: 敏感
+    where: how
+    unused: true
+  "610":
+    en: Records I own
+    zh: 我负责的
+    where: how
+    unused: true
+  "611":
+    en: Create
+    zh: 新建
+    where: how
+    unused: true
+  "612":
+    en: Inventory
+    zh: 库存
+    where: how
+    unused: true
+  "613":
+    en: Eastline Machinery
+    zh: 华东精工机械
+    where: how
+    unused: true
+  "614":
+    en: Sales order
+    zh: 销售订单
+    where: how
+    unused: true
+  "615":
+    en: In approval
+    zh: 审批中
+    where: how
+    unused: true
+  "616":
+    en: Applicant
+    zh: 申请人
+    where: how
+    unused: true
+  "617":
+    en: Laura Price
+    zh: 林悦
+    where: how
+    unused: true
+  "618":
+    en: Current step
+    zh: 当前环节
+    where: how
+    unused: true
+  "619":
+    en: GM review
+    zh: 总经办复核
+    where: how
+    unused: true
+  "620":
+    en: Amount
+    zh: 金额
+    where: how
+    unused: true
+  "621":
+    en: $286,000
+    zh: ¥286,000
+    where: how
+    unused: true
+  "622":
+    en: Haven Electronics
+    zh: 海纳电子
+    where: how
+    unused: true
+  "623":
+    en: Jason Cole
+    zh: 赵晨
+    where: how
+    unused: true
+  "624":
+    en: $342,500
+    zh: ¥342,500
+    where: how
+    unused: true
+  "625":
+    en: Field
+    zh: 字段
+    where: how
+    unused: true
+  "626":
+    en: Type
+    zh: 类型
+    where: how
+    unused: true
+  "627":
+    en: S
+    zh: 销
+    where: how
+    unused: true
+  "628":
+    en: Sales Assistant
+    zh: 销售助理
+    where: how
+    unused: true
+  "629":
+    en: GPT
+    zh: 通义千问
+    where: how
+    unused: true
+  "630":
+    en: Enabled
+    zh: 已启用
+    where: how
+    unused: true
+  "631":
+    en: A
+    zh: 审
+    where: how
+    unused: true
+  "632":
+    en: Approval Assistant
+    zh: 审批助理
+    where: how
+    unused: true
+  "633":
+    en: B
+    zh: 经
+    where: how
+    unused: true
+  "634":
+    en: Business Analyst
+    zh: 经营分析
+    where: how
+    unused: true
+  "635":
+    en: Claude
+    zh: Kimi
+    where: how
+    unused: true
+  "636":
+    en: Support Assistant
+    zh: 客服助理
+    where: how
+    unused: true
+  "637":
+    en: Application development guidelines
+    zh: 应用开发规范
+    where: how
+    unused: true
+  "638":
+    en: Page components
+    zh: 页面组件
+    where: how
+    unused: true
+  "639":
+    en: API endpoints
+    zh: 接口
+    where: how
+    unused: true
+  "640":
+    en: Migrations and seeds
+    zh: 迁移与初始数据
+    where: how
+    unused: true
+  "641":
+    en: Tests
+    zh: 测试
+    where: how
+    unused: true
+  "642":
+    en: Load the development skills
+    zh: 加载开发技能
+    where: how
+    unused: true
+  "643":
+    en: Copied to
+    zh: 已复制到
+    where: how
+    unused: true
+  "644":
+    en: Your copy replaces the plugin page
+    zh: 应用里的副本替代插件页面
+    where: how
+    unused: true
+  "645":
+    en: Everything else keeps upgrading with NocoBase
+    zh: 其余部分继续随 NocoBase 升级
+    where: how
+    unused: true
+  "646":
+    en: Invitation page
+    zh: 邀请页面
+    where: how
+    unused: true
+  "647":
+    en: Business pages
+    zh: 业务页面
+    where: how
+    unused: true
+  "648":
+    en: Business API
+    zh: 业务接口
+    where: how
+    unused: true
+  "649":
+    en: Shared plugin
+    zh: 共用插件
+    where: how
+    unused: true
+  "650":
+    en: My Apps
+    zh: 我的应用
+    where: how
+    unused: true
+  "651":
+    en: Choose an application to start working.
+    zh: 选择一个应用，开始工作。
+    where: how
+    unused: true
+  "652":
+    en: O
+    zh: 订
+    where: how
+    unused: true
+  "653":
+    en: Hosted
+    zh: 托管
+    where: how
+    unused: true
+  "654":
+    en: Platform sign-in
+    zh: 平台登录
+    where: how
+    unused: true
+  "655":
+    en: I
+    zh: 库
+    where: how
+    unused: true
+  "656":
+    en: CRM
+    zh: 客户管理
+    where: how
+    unused: true
+  "657":
+    en: External
+    zh: 外部
+    where: how
+    unused: true
+  "658":
+    en: Own sign-in
+    zh: 自有登录
+    where: how
+    unused: true
+  "659":
+    en: E
+    zh: 费
+    where: how
+    unused: true
+  "660":
+    en: Expenses
+    zh: 费用管理
+    where: how
+    unused: true

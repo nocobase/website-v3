@@ -104,3 +104,60 @@ strings:
   "097": Cảm ơn bạn! Chúng tôi đã nhận được yêu cầu và sẽ sớm giới thiệu đối tác phù hợp.
   "098": Bạn muốn làm hệ thống gì, cần giải quyết vấn đề gì và hiện đang dùng gì
   "099": Hãy cho chúng tôi biết hệ thống bạn muốn làm, ngân sách và thời gian, chúng tôi sẽ giới thiệu đối tác phù hợp với khu vực và dịch vụ bạn cần. Bạn cũng có thể gửi email đến partner@nocobase.com.
+  "100": Làm rõ quy trình nghiệp vụ, chọn bắt đầu từ Solution có sẵn hay từ NocoBase, chia thành các module triển khai theo từng đợt.
+  "101": Hoàn toàn thuộc về bạn. Logic nghiệp vụ là mã nguồn sạch trong repository của bạn, năng lực chung do plugin NocoBase cung cấp; hợp đồng ghi rõ quyền và trách nhiệm về mã nguồn, kỹ năng, kho tri thức và bảo trì.
+  "102": Bất cứ lúc nào. Hệ thống xây trên NocoBase chuẩn, quy chuẩn phát triển đúc kết trong kỹ năng, bối cảnh nghiệp vụ lưu trong kho tri thức, đội nào tiếp nhận cũng không phải mò mẫm từ đầu.
+  "103": Tìm đúng đối tác.
+  "104": Đưa hệ thống vào vận hành.
+  "105": Đối tác am hiểu NocoBase và cả ngành của bạn, dẫn dắt đội agent cùng bạn làm rõ yêu cầu, phát triển, nghiệm thu và đưa vào vận hành. Mã nguồn và kho tri thức đều thuộc về bạn.
+  "106": Khi nào cần đối tác
+  "107": Muốn dùng AI, nhưng đội ngũ chưa sẵn sàng.
+  "108": Thiếu lập trình viên
+  "109": Không có đội phát triển nội bộ hoặc thiếu kinh nghiệm bàn giao. Một đội chuyên nghiệp sẽ dẫn dắt agent và hoàn thành dự án.
+  "110": Thời hạn gấp
+  "111": Công việc không thể chờ. Bắt đầu từ ứng dụng hoặc giải pháp ngành có sẵn và đưa vào dùng trong vài tuần.
+  "112": Tích hợp hoặc di chuyển phức tạp
+  "113": Cần kết nối ERP, ứng dụng chat nội bộ hoặc cơ sở dữ liệu sẵn có, hoặc chuyển từ hệ thống cũ hay NocoBase 2.
+  "114": Xây dựng đội ngũ của mình
+  "115": Vừa làm vừa học, để đội nội bộ biết cách giao việc cho agent, nghiệm thu và phát hành.
+  "116": Cách hợp tác
+  "117": Đối tác dẫn dắt agent. Bạn quyết định.
+  "118": Dự án có thể chạy trong Studio của bạn, hoặc phát triển trong Studio của đối tác rồi bàn giao vào repository của bạn. Tiến độ, vướng mắc và thời điểm phát hành luôn hiển thị rõ.
+  "119": Mô tả nghiệp vụ
+  "120": Bạn trình bày quy trình và khó khăn, đối tác sắp xếp thành kế hoạch theo từng đợt.
+  "121": Chốt phương án
+  "122": Bạn xác nhận quy tắc nghiệp vụ, phạm vi và tiêu chí nghiệm thu.
+  "123": Phát triển
+  "124": Agent viết code và kiểm thử, đối tác chịu trách nhiệm về chất lượng.
+  "125": Nghiệm thu
+  "126": Bạn tự dùng thử trên bản xem trước, đạt thì duyệt phát hành.
+  "127": Bàn giao
+  "128": Mã nguồn, kỹ năng và kho tri thức đều nằm trong repository của bạn. Sau đó tự bảo trì hoặc tiếp tục nhờ đối tác.
+  "129": Môi trường, tích hợp, di chuyển dữ liệu và chuẩn bị phát hành
+  "130": Ghi quy tắc nghiệp vụ vào kỹ năng và kho tri thức
+  "131": Đối tác làm được gì
+  "132": Từ yêu cầu đến vận hành, đều có người lo.
+  "133": Hoạch định yêu cầu
+  "134": Làm rõ quy trình, chọn bắt đầu từ ứng dụng có sẵn hay từ nền móng, rồi chia thành các module phát hành theo đợt.
+  "135": Phát triển theo yêu cầu
+  "136": Dẫn dắt đội agent trong Studio để phát triển và kiểm thử. Bạn nghiệm thu từng thay đổi trên bản xem trước.
+  "137": Tích hợp hệ thống
+  "138": Kết nối ERP, CRM, SSO, ứng dụng chat nội bộ và cơ sở dữ liệu bên ngoài, quyền được kiểm soát ở phía máy chủ.
+  "139": Chuyển từ bảng tính, hệ thống cũ hoặc NocoBase 2. Script được kiểm chứng trên bản xem trước rồi mới chạy chính thức.
+  "140": Hỗ trợ tại chỗ
+  "141": Đến tận nơi để triển khai, xử lý sự cố và trao đổi yêu cầu trực tiếp với các bộ phận nghiệp vụ.
+  "142": Vận hành và đào tạo
+  "143": Phụ trách triển khai, sao lưu, nâng cấp và cải tiến liên tục, hoặc vừa làm vừa đào tạo đội ngũ của bạn.
+  "144": Câu hỏi thường gặp
+  "145": Làm việc với đối tác khác gì so với làm việc trực tiếp với NocoBase?
+  "146": NocoBase cung cấp sản phẩm, giấy phép thương mại và dự án thử nghiệm thực tế. Đối tác am hiểu khu vực và ngành của bạn, đảm nhận phát triển theo yêu cầu, tích hợp hệ thống, di chuyển dữ liệu và bảo trì dài hạn. Với dự án trọng điểm, hai bên có thể cùng phục vụ.
+  "147": Giới thiệu đối tác
+  "148": Gửi yêu cầu, chúng tôi gợi ý 1–3 đối tác.
+  "149": "Chúng tôi chọn theo khu vực, ngành và phạm vi dịch vụ. Khi trao đổi, bạn nên hỏi rõ ba điều:"
+  "150": Kinh nghiệm ngành
+  "151": Họ có hệ thống đang vận hành trong ngành của bạn không, và có thể demo không?
+  "152": Cách bàn giao
+  "153": Phát triển trong Studio của ai, mã nguồn và kho tri thức được bàn giao thế nào?
+  "154": Bảo trì về sau
+  "155": Vận hành, nâng cấp và thời gian phản hồi sau khi đưa vào dùng được thỏa thuận ra sao?
+  "156": "Hoặc gửi email trực tiếp đến "

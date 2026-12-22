@@ -1,0 +1,792 @@
+notes: |-
+  Tiếng Việt（bạn）
+  术语：platform = nền tảng；foundation = nền móng（与 nền tảng 区分）；building blocks = khối chức năng；governance = quản trị；
+  agent = agent；coding agent = coding agent；business agent = agent nghiệp vụ；business logic = logic nghiệp vụ；
+  business systems = hệ thống nghiệp vụ；open source = mã nguồn mở；self-hosted = tự triển khai；
+  permissions = phân quyền；audit log = nhật ký kiểm toán；multi-portal = đa cổng；multi-app = đa ứng dụng；multi-tenant = đa khách thuê
+title: Tất cả tính năng · NocoBase
+description: Hơn 30 năng lực doanh nghiệp đã kiểm chứng tích hợp sẵn trong nền móng. Lập trình viên và coding agent gọi dùng trực tiếp để tập trung vào logic nghiệp vụ.
+strings:
+  "000": Tất cả tính năng
+  "001": Hơn 30 năng lực doanh nghiệp đã kiểm chứng tích hợp sẵn trong nền móng. Lập trình viên và coding agent gọi dùng trực tiếp để tập trung vào logic nghiệp vụ.
+  "002": Danh tính &amp; Cộng tác
+  "003": Dữ liệu, AI &amp; Tự động hóa
+  "004": Kiến trúc, Mở rộng &amp; Vận hành
+  "005": Xác thực
+  "006": Quản lý người dùng, SSO doanh nghiệp, LDAP, 2FA, passkey và API key dùng được ngay.
+  "007": Người dùng, lời mời và phiên đăng nhập
+  "008": SSO doanh nghiệp, OIDC, đăng nhập mạng xã hội và LDAP
+  "009": 2FA, passkey và xác minh bổ sung
+  "010": Đăng nhập thiết bị qua CLI và API key
+  "011": Phân quyền
+  "012": Phân quyền trang, thao tác, cấp dòng dữ liệu và cấp trường được áp dụng thống nhất cho con người, API key và agent.
+  "013": RBAC cho trang và thao tác
+  "014": Phạm vi dữ liệu cấp dòng và quyền theo trường
+  "015": Quy tắc truy cập mặc định, chia sẻ và giới hạn
+  "016": Rà soát trước khi lưu và kiểm tra quyền
+  "017": Cơ cấu tổ chức
+  "018": Danh mục phòng ban và sơ đồ báo cáo dùng chung cho biểu mẫu, phân quyền và phê duyệt.
+  "019": Phòng ban, thành viên và vai trò kiêm nhiệm
+  "020": Quản lý trực tiếp có chống vòng lặp
+  "021": Sơ đồ tổ chức, sơ đồ báo cáo và nhập từ Excel
+  "022": Kế hoạch tái cơ cấu, đối chiếu phiên bản và nhật ký thay đổi
+  "023": Phê duyệt
+  "024": Engine phê duyệt có phiên bản kèm trình thiết kế trực quan, bàn giao qua Git, ủy quyền và tiền kiểm bởi agent.
+  "025": Trình thiết kế trực quan và quy trình dạng mã nguồn
+  "026": Trung tâm phê duyệt, ủy quyền và bàn giao
+  "027": Rẽ nhánh, biểu quyết và mô phỏng chạy thử
+  "028": Dữ liệu ngoài và tiền kiểm bởi agent
+  "029": Email &amp; Thông báo
+  "030": Hộp thư cá nhân và hộp thư nhóm tích hợp sẵn, trung tâm thông báo thống nhất và gửi đa kênh.
+  "031": Hộp thư cá nhân và hộp thư nhóm
+  "032": Trung tâm thông báo và tùy chọn nhận tin
+  "033": Email, SMS, Feishu và DingTalk
+  "034": Hộp thư trong ứng dụng, Web Push và cập nhật thời gian thực
+  "035": Cơ sở dữ liệu
+  "036": Một tầng dữ liệu thống nhất và migration có phiên bản cho 8 cơ sở dữ liệu, cùng kết nối an toàn tới cơ sở dữ liệu ngoài sẵn có.
+  "037": Tầng dữ liệu thống nhất và đa kết nối
+  "038": Migration có phiên bản và rollback
+  "039": 8 cơ sở dữ liệu, gồm Dameng, KingbaseES, OceanBase
+  "040": Trình duyệt dữ liệu chỉ đọc, sao lưu và khôi phục
+  "041": Lưu trữ &amp; Tệp tin
+  "042": Lưu trữ cục bộ và đối tượng, phân quyền theo bản ghi, xem trước trên trình duyệt, trích xuất văn bản cục bộ và in mẫu Office.
+  "043": Ổ đĩa cục bộ, S3 và Alibaba Cloud OSS
+  "044": Phân quyền theo bản ghi và liên kết tải có chữ ký
+  "045": Xem trước trên trình duyệt và trích xuất cục bộ
+  "046": In từ mẫu Word, Excel và PowerPoint
+  "047": AI &amp; Agent
+  "048": Quản lý tập trung nhà cung cấp model, agent nghiệp vụ, nhật ký chạy và kho tri thức có phiên bản, luôn trong phạm vi quyền của người dùng.
+  "049": Nhà cung cấp model đám mây và cục bộ
+  "050": Agent nghiệp vụ, phiên làm việc và nhật ký chạy
+  "051": Kế thừa phân quyền và xác nhận bởi con người
+  "052": Agent Runner, ACP Bridge và kho tri thức
+  "053": Tự động hóa &amp; Tác vụ
+  "054": Vòng đời bản ghi khai báo, tác vụ định kỳ, hàng đợi bền vững và truyền tin theo giao dịch bảo đảm tin cậy trên nhiều instance.
+  "055": Vòng đời khai báo và quy trình con
+  "056": Tác vụ định kỳ, lịch sử chạy và thử lại
+  "057": Hàng đợi bền vững, outbox/inbox và RabbitMQ
+  "058": Khóa phân tán và giới hạn tốc độ toàn cụm
+  "059": Plugin &amp; Khả năng mở rộng
+  "060": Kiến trúc plugin mô-đun hỗ trợ tách mã nguồn theo từng trang hoặc API và tái sử dụng giữa các dự án.
+  "061": Plugin mô-đun tái sử dụng giữa các dự án
+  "062": Tách mã nguồn chi tiết theo từng trang hoặc API
+  "063": TypeScript toàn ngăn xếp, đa ngôn ngữ và CLI ứng dụng
+  "064": Kỹ năng đồng bộ theo phiên bản và kiểm thử cô lập
+  "065": Đa ứng dụng &amp; Đa khách thuê
+  "066": Ứng dụng đa cổng, không gian làm việc đa ứng dụng kèm SSO nền tảng, lưu trữ tập trung và đa khách thuê dùng ngay.
+  "067": Các cổng nghiệp vụ tách biệt trong một ứng dụng
+  "068": Không gian làm việc đa ứng dụng và SSO nền tảng
+  "069": Lưu trữ tập trung và các node chạy ứng dụng
+  "070": Nền tảng đa khách thuê với instance độc lập
+  "071": Kiểm toán &amp; Tính sẵn sàng cao
+  "072": Nhật ký kiểm toán bất biến ở cấp yêu cầu, xoay vòng khóa, nâng cấp tự động rollback và trọn bộ tính sẵn sàng cao với Redis.
+  "073": Nhật ký kiểm toán cơ sở dữ liệu, che dữ liệu nhạy cảm và xuất tệp
+  "074": Chính sách lưu giữ và vòng khóa mã hóa
+  "075": Nâng cấp chuẩn hóa với tự động rollback
+  "076": Kiểm tra sẵn sàng cụm và bộ tính sẵn sàng cao Redis
+  "077": Hệ thống xác thực người dùng hoàn chỉnh cho phần mềm doanh nghiệp, từ mật khẩu và SSO doanh nghiệp đến LDAP, passkey và API key.
+  "078": Cài bằng agent
+  "079": Đọc tài liệu
+  "080": Người dùng và lời mời
+  "081": Mời thành viên hàng loạt qua email và quản lý tập trung tài khoản cùng phiên đăng nhập.
+  "082": Đăng nhập bằng mật khẩu
+  "083": Quy tắc mật khẩu tùy chỉnh, tự đăng ký và khôi phục qua email.
+  "084": SSO và đăng nhập mạng xã hội
+  "085": Hỗ trợ OIDC với cấu hình sẵn cho Google, GitHub, Microsoft và các IdP doanh nghiệp.
+  "086": LDAP / Active Directory
+  "087": Kết nối danh bạ doanh nghiệp, ánh xạ nhóm sang vai trò và kiểm tra kết nối trực tiếp.
+  "088": Xác thực hai yếu tố
+  "089": Hỗ trợ ứng dụng xác thực TOTP kèm mã dự phòng dùng một lần.
+  "090": Passkey
+  "091": Đăng nhập WebAuthn bằng vân tay, nhận diện khuôn mặt hoặc khóa bảo mật phần cứng.
+  "092": Đăng nhập thiết bị qua CLI
+  "093": Luồng OAuth device flow cho terminal, xác nhận trực tiếp trên trình duyệt.
+  "094": API key hệ thống và cá nhân
+  "095": API key cá nhân không vượt quyền người sở hữu; API key hệ thống phục vụ tích hợp dài hạn.
+  "096": Xác minh bổ sung
+  "097": Yêu cầu xác minh lại trước khi xuất dữ liệu, xóa bản ghi hoặc thực hiện thao tác rủi ro cao.
+  "098": Kết nối trực tiếp danh bạ sẵn có của công ty
+  "099": Kết nối Okta, Microsoft Entra ID hoặc bất kỳ nhà cung cấp OIDC nào qua trình hướng dẫn, hoặc đồng bộ Active Directory qua LDAP và ánh xạ nhóm thẳng sang vai trò.
+  "100": SSO doanh nghiệp
+  "101": Kiểm tra kết nối LDAP
+  "102": Quản lý người dùng và phiên đăng nhập
+  "103": Quản trị viên có thể vô hiệu hóa tài khoản và thu hồi phiên đang hoạt động ngay lập tức. Thành viên cũng tự xem được thiết bị đã đăng nhập và đăng xuất từ xa máy tính hoặc điện thoại bị thất lạc.
+  "104": Tài khoản & bảo mật
+  "105": API key và đăng nhập CLI
+  "106": API key cá nhân chỉ cấp một phần quyền mà người dùng đang có. Các tích hợp chạy dài hạn như đồng bộ ERP dùng API key hệ thống để không bị gián đoạn khi nhân sự nghỉ việc, còn công cụ CLI đăng nhập qua device flow xác nhận trên trình duyệt.
+  "107": API key
+  "108": Đăng nhập dòng lệnh
+  "109": Xác minh bổ sung cho thao tác nhạy cảm
+  "110": Yêu cầu mã SMS hoặc passkey trước các thao tác nhạy cảm như xuất danh sách khách hàng hay vô hiệu hóa khách thuê. Mỗi lần xác minh chỉ có hiệu lực cho duy nhất thao tác đó.
+  "111": Thiết kế cho agent
+  "112": Dùng cùng coding agent của bạn
+  "113": Coding agent đọc các kỹ năng xác thực để thiết lập đăng nhập và xác minh bổ sung đúng chuẩn, giữ toàn bộ khóa bí mật trong biến môi trường.
+  "114": Cho phép mọi người đăng nhập bằng Active Directory và tự gán nhóm Sales-East vào vai trò Nhân viên bán hàng. Yêu cầu mã SMS trước khi bất kỳ ai xuất danh sách khách hàng.
+  "115": kiểm tra cấu hình đạt; toàn bộ 7 bước kiểm tra kết nối LDAP đều thành công
+  "116": Hướng dẫn sử dụng
+  "117": Người dùng
+  "118": Tính năng liên quan
+  "119": Kiểm soát truy cập thực thi ở phía máy chủ từ trang, thao tác đến từng dòng dữ liệu và từng trường, áp dụng thống nhất cho con người, API key và agent.
+  "120": Quyền truy cập trang
+  "121": Trang không được cấp quyền bị ẩn khỏi điều hướng và bị chặn khi truy cập trực tiếp qua URL.
+  "122": Quyền thao tác
+  "123": Phân quyền chi tiết xem, tạo, sửa, phê duyệt và xuất dữ liệu cho từng module.
+  "124": Phạm vi dữ liệu cấp dòng
+  "125": Giới hạn bản ghi theo người phụ trách, phòng ban, phòng ban trực thuộc hoặc bộ lọc tùy chỉnh.
+  "126": Quyền theo trường
+  "127": Cấu hình độc lập các trường được đọc và được ghi cho từng thao tác.
+  "128": Truy cập mặc định
+  "129": Phạm vi dữ liệu nền tảng tự động áp dụng cho vai trò mới mà không cần cấu hình thủ công.
+  "130": Quy tắc chia sẻ
+  "131": Chia sẻ các bản ghi thỏa điều kiện với người hoặc vai trò cụ thể.
+  "132": Quy tắc giới hạn
+  "133": Trần truy cập cứng ghi đè mọi quyền của vai trò và quy tắc chia sẻ.
+  "134": Kiểm tra phân quyền
+  "135": Truy vết từng tầng lý do một người dùng hoặc API key được phép hay bị chặn thao tác.
+  "136": Ranh giới quyền thống nhất
+  "137": Một engine chính sách cho con người, API key và agent, kèm chốt bảo vệ cho thao tác chỉ dành cho người.
+  "138": Trên cùng một bảng đơn hàng, nhân viên bán hàng chỉ thấy đơn của mình, quản lý thấy đơn của phòng ban, còn giám đốc chi nhánh thấy toàn khu vực. Bộ lọc chạy ngay trong truy vấn cơ sở dữ liệu nên giao diện, API, tệp xuất và agent luôn trả về đúng một tập bản ghi.
+  "139": Phạm vi cấp dòng
+  "140": Quyền truy cập dòng dữ liệu kết hợp ba lớp. Truy cập mặc định và quy tắc chia sẻ mở rộng phạm vi khi cần, trong khi quy tắc giới hạn đặt trần cứng luôn có mức ưu tiên cao nhất.
+  "141": Quy tắc chia sẻ
+  "142": Rà soát thay đổi phân quyền trước khi lưu
+  "143": Trước khi lưu chỉnh sửa vai trò, hệ thống hiển thị đối chiếu rõ ràng từng quyền thêm mới, gỡ bỏ và thay đổi phạm vi, đồng thời đánh dấu riêng các quyền rủi ro cao.
+  "144": Gỡ lỗi quyền truy cập tại một nơi
+  "145": Chọn bất kỳ người dùng hoặc API key nào, chỉ định tài nguyên và thao tác để truy vết chính xác vì sao truy cập được cho phép hay bị từ chối, kèm danh sách bản ghi họ có thể thấy.
+  "146": Một ranh giới chung cho con người, API key và agent
+  "147": API key cá nhân nằm trong quyền của chủ sở hữu, API key hệ thống mang bộ quyền riêng, còn agent trực tuyến kế thừa quyền của người đang thao tác. Các hành động đánh dấu chỉ dành cho con người luôn đóng với API key và agent.
+  "148": Coding agent đọc kỹ năng phân quyền để khai báo tài nguyên, thao tác và phạm vi dòng dữ liệu đúng chuẩn mà không phải tự viết middleware kiểm tra quyền.
+  "149": Nhân viên bán hàng chỉ được xem và sửa khách hàng, đơn hàng của chính mình; quản lý bán hàng thấy toàn bộ đơn hàng của phòng ban và cấp dưới. Hủy đơn hàng phải do con người xác nhận trên trình duyệt.
+  "150": "kiểm tra phân quyền: 0 lỗi; nhân viên bán hàng chỉ thấy 3 đơn hàng của mình"
+  "151": Vai trò & phân quyền
+  "152": Agent trực tuyến
+  "153": Duy trì một danh mục công ty duy nhất cho phòng ban và tuyến báo cáo, kết nối trực tiếp vào biểu mẫu, phân quyền dữ liệu và định tuyến phê duyệt.
+  "154": Danh mục phòng ban
+  "155": Lồng cấp không giới hạn với một hoặc nhiều trưởng bộ phận cho mỗi phòng ban.
+  "156": Phòng ban chính và kiêm nhiệm
+  "157": Phân công thành viên vào nhiều phòng ban với chức danh và vai trò quản lý riêng biệt.
+  "158": Quản lý trực tiếp
+  "159": Thiết lập tuyến báo cáo chéo bên cạnh cây phòng ban.
+  "160": Chống vòng lặp báo cáo
+  "161": Tự động ngăn chuỗi báo cáo khép kín khi chọn quản lý.
+  "162": Nhập hàng loạt từ Excel
+  "163": Kiểm tra hợp lệ toàn bộ bảng tính trước và áp dụng mọi thay đổi theo nguyên tử.
+  "164": Sơ đồ tổ chức và sơ đồ báo cáo
+  "165": Tập trung xem từng nhánh và xuất sơ đồ thành hình ảnh.
+  "166": Kế hoạch tái cơ cấu
+  "167": Soạn thảo thay đổi cơ cấu, chạy kiểm tra hợp lệ và hẹn ngày có hiệu lực.
+  "168": Lịch sử phiên bản và đối chiếu
+  "169": Xem chỉ đọc mọi phiên bản cũ và đối chiếu thay đổi trực tiếp trên sơ đồ.
+  "170": Nhật ký thay đổi và xuất dữ liệu
+  "171": Ghi chép dễ hiểu mọi thay đổi tổ chức, hỗ trợ tìm kiếm và xuất tệp.
+  "172": Cập nhật một nơi, đồng bộ mọi nơi
+  "173": Phòng ban của đơn hàng, phạm vi "phòng ban của tôi và cấp dưới" và tuyến duyệt "trưởng phòng" đều đọc từ một danh mục duy nhất. Điều chuyển nhân sự một lần, mọi quy tắc tự động cập nhật.
+  "174": Phòng ban và thành viên
+  "175": Nhập từ Excel
+  "176": Tuyến báo cáo theo phòng ban và ma trận
+  "177": Nét liền thể hiện phòng ban, nét đứt thể hiện quản lý trực tiếp, có sẵn kiểm tra chống vòng lặp. Quy trình phê duyệt đi theo đúng sơ đồ báo cáo này.
+  "178": Sơ đồ báo cáo
+  "179": Chọn quản lý trực tiếp
+  "180": Lập kế hoạch tái cơ cấu trước khi áp dụng
+  "181": Soạn thảo kế hoạch tái cơ cấu trong khi các chỉnh sửa hằng ngày vẫn được gộp bình thường. Chạy kiểm tra toàn vẹn, hẹn ngày áp dụng và rollback toàn bộ nếu cần.
+  "182": Lịch sử phiên bản và đối chiếu trực quan
+  "183": Mỗi lần thay đổi tổ chức đều lưu lại một phiên bản. Mở chỉ đọc bất kỳ ảnh chụp quá khứ nào, so sánh với hiện tại ngay trên sơ đồ hoặc xuất toàn bộ nhật ký thay đổi.
+  "184": So sánh phiên bản
+  "185": Nhật ký thay đổi
+  "186": Coding agent đọc kỹ năng phòng ban để gắn trường phòng ban, phạm vi dữ liệu và định tuyến cấp quản lý đúng chuẩn.
+  "187": Thêm trường phòng ban vào đơn hàng, mặc định lấy phòng ban chính của người tạo. Quản lý bán hàng chỉ thấy đơn của phòng mình, còn đơn trên 500.000 USD chuyển trưởng phòng rồi đến quản lý trực tiếp của họ.
+  "188": "12 kiểm thử đạt: quản lý bán hàng chỉ thấy đơn hàng thuộc phòng ban của mình"
+  "189": Sơ đồ tổ chức và tuyến báo cáo
+  "190": Thiết kế luồng phê duyệt trực quan, chỉnh sửa bằng agent hoặc bàn giao từ Git, với cơ chế quản lý phiên bản chặt chẽ để hồ sơ đang chạy không bị ảnh hưởng.
+  "191": Trình thiết kế quy trình
+  "192": Trung tâm phê duyệt
+  "193": Định nghĩa và engine phê duyệt
+  "194": Cấu trúc biểu mẫu được khóa theo phiên bản, định tuyến và phân quyền thực thi ở phía máy chủ.
+  "195": Trình thiết kế luồng trực quan
+  "196": Chuyển đổi linh hoạt giữa bảng vẽ, danh sách bước, event hook và mã quy trình.
+  "197": Bàn giao qua Git
+  "198": Lưu quy trình dạng mã nguồn trong Git, chạy kiểm thử tự động và kích hoạt thủ công.
+  "199": Rẽ nhánh và biểu quyết
+  "200": Định tuyến theo giá trị biểu mẫu với cơ chế đồng thuận tuyệt đối, theo tỷ lệ hoặc theo số người.
+  "201": Giao diện bước tùy chỉnh
+  "202": Hiển thị trang React tùy chỉnh ở bất kỳ bước nào khi biểu mẫu chuẩn chưa đủ.
+  "203": Nguồn dữ liệu ngoài
+  "204": Phê duyệt bản ghi trong bảng ERP ngoài và ghi ngược kết quả về hệ thống đó.
+  "205": Một nơi tập trung cho việc chờ duyệt, yêu cầu đã gửi, lịch sử và mục được CC.
+  "206": Ủy quyền và bàn giao
+  "207": Ủy quyền phê duyệt khi vắng mặt và chuyển giao hàng loạt tác vụ đang mở khi nhân sự nghỉ việc.
+  "208": Tiền kiểm bởi agent
+  "209": Agent nghiệp vụ kiểm tra bối cảnh và cảnh báo rủi ro trước; con người là người quyết định.
+  "210": Thiết kế trên bảng vẽ hoặc chỉnh sửa cùng agent
+  "211": Kéo thả các bước và cấu hình quy tắc trực quan, hoặc nói với agent điều bạn muốn sửa bằng ngôn ngữ tự nhiên. Agent cập nhật luồng và lưu bản nháp để bạn rà soát.
+  "212": Quy trình có phiên bản bảo vệ hồ sơ đang xử lý
+  "213": Mỗi bản phát hành là bất biến, nên các yêu cầu đang mở vẫn chạy theo đúng phiên bản lúc khởi tạo. Mô phỏng đường đi mới, xem diff và tự kích hoạt khi sẵn sàng.
+  "214": Mô phỏng
+  "215": Rà soát trước khi kích hoạt
+  "216": Định tuyến, biểu quyết và phân quyền từng bước linh hoạt
+  "217": Xác định người duyệt từ danh mục tổ chức và tuyến báo cáo với quy tắc biểu quyết linh hoạt. Quyền truy cập trường được kiểm tra trên máy chủ ở từng bước, và bước nào cũng có thể gắn trang tùy chỉnh.
+  "218": Danh sách bước
+  "219": Trang bước tùy chỉnh
+  "220": Kết nối hệ thống ngoài và tự động ghi ngược kết quả
+  "221": Chạy phê duyệt trực tiếp trên bản ghi trong cơ sở dữ liệu ngoài. Kiểm tra hạn mức tín dụng trước khi gửi và tự động ghi trạng thái cuối cùng về ERP của bạn.
+  "222": Ủy quyền và bàn giao công việc
+  "223": Thiết lập người được ủy quyền trước kỳ nghỉ để tác vụ mới tự động chuyển tiếp. Khi nhân sự nghỉ việc hoặc chuyển vị trí, quản trị viên chuyển giao hàng loạt tác vụ đang mở để quy trình không bị tắc.
+  "224": Coding agent đọc các kỹ năng phê duyệt, viết luồng dưới dạng tệp trong kho mã và kiểm thử mọi nhánh bằng bộ test JSON.
+  "225": Cập nhật luồng duyệt đơn hàng lớn để chiết khấu trên 15% đi qua Tài chính thẩm định giá với ngưỡng biểu quyết 60% trước khi trình tổng giám đốc. Khi được duyệt, đổi trạng thái đơn ERP thành Đang sản xuất.
+  "226": 6 tình huống đạt; bản ứng viên V3 đã sẵn sàng rà soát và kích hoạt trong trình thiết kế
+  "227": Nhúng hộp thư cá nhân và hộp thư nhóm ngay trong ứng dụng, kết hợp trung tâm thông báo thống nhất qua email, SMS, ứng dụng nhắn tin và thông báo đẩy.
+  "228": Hộp thư
+  "229": Hộp thư đến và đẩy tin
+  "230": Hộp thư cá nhân
+  "231": Kết nối Gmail, Microsoft 365 hoặc bất kỳ máy chủ IMAP/SMTP nào.
+  "232": Hộp thư nhóm
+  "233": Xem chuỗi email toàn nhóm theo tên miền khách hàng ở chế độ chỉ đọc cho quản lý.
+  "234": Đồng bộ nối tiếp điểm dừng
+  "235": Đồng bộ lưu checkpoint giúp tiếp tục đúng điểm dừng sau khi khởi động lại.
+  "236": Gửi thư tin cậy
+  "237": Hẹn giờ gửi phía máy chủ kèm cơ chế thử lại lũy đẳng, không bao giờ gửi trùng.
+  "238": Trung tâm thông báo
+  "239": Quản lý mẫu tin, kênh gửi và nhật ký gửi tập trung tại một nơi.
+  "240": Tùy chọn người dùng
+  "241": Người dùng tự chọn kênh cho từng loại thông báo; cảnh báo bắt buộc luôn được khóa bật.
+  "242": Gửi đa kênh
+  "243": Gửi qua email SMTP/Resend, SMS, Feishu và DingTalk.
+  "244": Hộp thư trong ứng dụng và Web Push
+  "245": Thông báo đẩy trên trình duyệt máy tính và điện thoại, kèm liên kết mở thẳng tới mục cần duyệt.
+  "246": WebSocket thời gian thực
+  "247": Cập nhật hộp thư đến và số tin chưa đọc tức thì qua WebSocket, không cần polling.
+  "248": Chuỗi email khách hàng ngay trên bản ghi
+  "249": Trang đơn hàng và khách hàng tự liệt kê chuỗi email theo tên miền và làm nổi bật các thư gắn với bản ghi đó. Trưởng nhóm xem được lịch sử trao đổi của cả nhóm với khách hàng ở chế độ chỉ đọc.
+  "250": Email gắn với đơn hàng
+  "251": Đồng bộ nối tiếp điểm dừng và gửi thư lũy đẳng
+  "252": Mỗi trang email đồng bộ được ghi cùng checkpoint nên khi khởi động lại sẽ tiếp nối mượt mà, không sót thư. Thư gửi đi mang khóa lũy đẳng nên thử lại sau lỗi timeout không bao giờ gửi hai lần.
+  "253": Nhật ký đồng bộ
+  "254": Gửi thư lũy đẳng
+  "255": Gửi đúng kênh và ngôn ngữ của từng người
+  "256": Khi sự kiện nghiệp vụ xảy ra, mỗi người nhận được thông báo bằng ngôn ngữ họ chọn trên đúng kênh đã cấu hình, còn các cảnh báo trọng yếu luôn được giữ bật.
+  "257": Nhật ký gửi đầy đủ và thử lại an toàn
+  "258": Mỗi người nhận và mỗi kênh có một dòng nhật ký riêng. Địa chỉ được che bớt trên giao diện nhưng vẫn tìm kiếm đầy đủ, và lượt gửi lỗi có thể thử lại kèm lý do lưu vết.
+  "259": Coding agent đọc kỹ năng email và thông báo để gọi notify() và MailClient, tuyệt đối không tự kết nối hộp thư hay gửi email thật khi chưa được phép.
+  "260": Khi đơn hàng xuất kho, thông báo cho nhân viên bán hàng phụ trách theo tùy chọn kênh của họ và gửi email xác nhận cho đầu mối khách hàng. Hiển thị chuỗi email với khách hàng đó trên trang chi tiết đơn hàng.
+  "261": "9 kiểm thử đạt: sự kiện xuất kho lặp lại vẫn chỉ gửi thông báo một lần"
+  "262": Tổng quan hộp thư
+  "263": Thông báo
+  "264": Một tầng dữ liệu cho 8 cơ sở dữ liệu, từ SQLite và PostgreSQL đến Oracle và Dameng. Tiến hóa bảng ứng dụng bằng migration và gắn cơ sở dữ liệu sẵn có mà không đụng vào cấu trúc.
+  "265": Tám hệ quản trị cơ sở dữ liệu
+  "266": SQLite, PostgreSQL, MySQL, SQL Server, Oracle, Dameng, KingbaseES và OceanBase.
+  "267": Tầng dữ liệu thống nhất
+  "268": Một API chung cho repository, truy vấn và giao dịch trên mọi hệ quản trị.
+  "269": Cơ sở dữ liệu ngoài
+  "270": Đọc và ghi bản ghi trong cơ sở dữ liệu ngoài đồng thời chặn DDL và migration.
+  "271": Migration có phiên bản
+  "272": Thay đổi lược đồ được lưu trong Git, hỗ trợ rollback hoặc đánh dấu rõ là không thể đảo ngược.
+  "273": Khóa và checksum
+  "274": Khóa ngăn chạy song song; checksum phát hiện lịch sử migration bị sửa đổi.
+  "275": Trình duyệt dữ liệu chỉ đọc
+  "276": Xem mô hình logic song song với cột vật lý, khóa ngoại và chỉ mục.
+  "277": Cô lập thông tin kết nối
+  "278": Địa chỉ máy chủ, tên đăng nhập và mật khẩu không bao giờ lọt ra trình duyệt hay API.
+  "279": Sao lưu nguyên tử
+  "280": Đóng gói toàn bộ cơ sở dữ liệu và tệp được quản lý vào một gói lưu trữ có kiểm tra SHA-256.
+  "281": Khôi phục có thể hoàn tác
+  "282": Chụp nhanh trạng thái hiện tại trước, từ chối gói không tương thích và tự hoàn tác khi lỗi.
+  "283": Kết nối an toàn cơ sở dữ liệu ERP và CRM sẵn có
+  "284": Gắn bao nhiêu cơ sở dữ liệu tùy nhu cầu ứng dụng. Các kết nối do bên ngoài quản lý chỉ đọc và ghi bản ghi, chặn hoàn toàn DDL và migration.
+  "285": Kết nối
+  "286": Áp dụng migration
+  "287": Migration có phiên bản đồng nhất mọi môi trường
+  "288": Thay đổi lược đồ nằm dưới dạng tệp migration trong Git. Mỗi môi trường theo dõi sổ cái riêng và chỉ chạy các migration chưa áp dụng khi phát hành.
+  "289": Mô hình logic và lược đồ vật lý song hành
+  "290": Xem các trường và quan hệ của ứng dụng ngay cạnh cột thực tế, khóa ngoại, chỉ mục và ràng buộc ở chế độ chỉ đọc, làm mới bất cứ lúc nào.
+  "291": Tám cơ sở dữ liệu, một mã nguồn duy nhất
+  "292": Cả tám hệ quản trị được hỗ trợ đều nằm sau một tầng truy cập dữ liệu thống nhất. Đổi cơ sở dữ liệu theo yêu cầu khách hàng hoặc tuân thủ chỉ cần sửa cấu hình, không phải viết lại code.
+  "293": Sao lưu nguyên tử và khôi phục an toàn
+  "294": Bản sao lưu đóng gói mọi cơ sở dữ liệu và kho tệp được quản lý vào một tệp lưu trữ có kiểm chứng. Nếu bất kỳ bước nào lỗi, không có dữ liệu dở dang nào được ghi. Khi khôi phục, hệ thống chụp nhanh hiện trạng trước và rollback sạch sẽ nếu gặp sự cố.
+  "295": Sao lưu
+  "296": Khôi phục
+  "297": Coding agent đọc kỹ năng nocobase-db để tuân thủ quy ước migration, viết rollback và tôn trọng ranh giới lược đồ trên cơ sở dữ liệu ngoài.
+  "298": "Tạo bảng hợp đồng và thanh toán, liên kết thanh toán với hợp đồng và đánh chỉ mục theo hợp đồng cùng ngày thanh toán. Sau đó gắn cơ sở dữ liệu Oracle của ERP với tên erp: chỉ đọc/ghi dữ liệu, cấm thay đổi lược đồ."
+  "299": "main: đã áp dụng 2 migration; erp đã bỏ qua (do bên ngoài quản lý)"
+  "300": Nâng cấp
+  "301": Lưu trữ hợp đồng, hóa đơn và tệp đính kèm trên ổ đĩa cục bộ, S3 hoặc OSS, kèm kiểm soát truy cập theo bản ghi, xem trước trên trình duyệt, trích xuất văn bản cục bộ và in mẫu Office.
+  "302": Tải lên và tệp đính kèm
+  "303": Đính kèm tệp vào bất kỳ bảng nào kèm thanh tiến trình, thử lại và hủy tải.
+  "304": Nhiều ổ lưu trữ
+  "305": Dùng song song ổ đĩa cục bộ, bucket tương thích S3 và Alibaba Cloud OSS.
+  "306": ACL theo bản ghi
+  "307": Kiểm tra quyền xem bản ghi trước khi tải và cấp liên kết có chữ ký ngắn hạn.
+  "308": Kiểm tra ổ lưu trữ trực tiếp
+  "309": "Kiểm tra trực tiếp bốn bước: ghi, đọc lại, tạo liên kết ký và xóa."
+  "310": Xem trước trên trình duyệt
+  "311": Xem trực tiếp hình ảnh, PDF, media, Word, Excel và PowerPoint ngay trên trình duyệt.
+  "312": Trích xuất văn bản cục bộ
+  "313": Trích xuất nội dung tài liệu trong worker cô lập trên máy chủ của bạn, không gọi API ngoài.
+  "314": In từ mẫu Office
+  "315": Điền dữ liệu bản ghi vào mẫu Word, Excel hoặc PowerPoint để xuất tệp gốc hoặc PDF.
+  "316": Dọn dẹp theo giao dịch
+  "317": Ghi dữ liệu nghiệp vụ thất bại sẽ tự động xóa tệp vừa tải lên.
+  "318": Tích hợp trong sao lưu
+  "319": Tệp được quản lý và cơ sở dữ liệu nằm chung trong một gói sao lưu có kiểm chứng.
+  "320": Quyền truy cập gắn liền với bản ghi nghiệp vụ
+  "321": Tệp đính kèm nhạy cảm chỉ tải được qua route của bản ghi cha. Mọi yêu cầu đều kiểm tra xem người gọi có quyền xem bản ghi đó hay không, nên đường dẫn bị chuyển tiếp cũng không vượt qua được phân quyền.
+  "322": Tệp đính kèm đơn hàng
+  "323": Tính năng
+  "324": Kết hợp linh hoạt ổ đĩa cục bộ, S3 và OSS
+  "325": Lưu tệp thông thường trên ổ đĩa cục bộ, hợp đồng trên S3 và hóa đơn trên Alibaba Cloud OSS trong cùng một ứng dụng. Đổi ổ mặc định sẽ đưa tệp mới vào ổ mới trong khi tệp cũ vẫn đọc bình thường.
+  "326": Xem trước tài liệu Office an toàn ngay trên trình duyệt
+  "327": Tệp Word, Excel và PowerPoint hiển thị trực tiếp trên trình duyệt mà không cần dịch vụ xem hộ bên thứ ba. Các định dạng chạy được script như HTML và SVG không bao giờ hiển thị nội tuyến.
+  "328": Trích xuất văn bản cô lập ngay trên máy chủ của bạn
+  "329": Tài liệu PDF và Office được phân tích sang Markdown trong các worker cục bộ cô lập để phục vụ tìm kiếm tri thức và agent, giữ trọn vẹn mọi tệp trong hạ tầng của bạn.
+  "330": In chứng từ từ mẫu Office
+  "331": Thiết kế phiếu xác nhận, hợp đồng và bảng đối chiếu ngay trong Word, Excel hoặc PowerPoint, rồi điền dữ liệu từ một hoặc nhiều bản ghi để xuất tệp gốc hoặc PDF.
+  "332": In theo mẫu
+  "333": Mẫu in
+  "334": Coding agent đọc kỹ năng lưu trữ tệp và in mẫu để thiết lập kho tệp chuẩn và route tải xuống có kiểm tra phân quyền.
+  "335": Thêm tệp đính kèm hợp đồng vào trang đơn hàng, lưu trên ổ contracts và chỉ cho người có quyền xem đơn hàng tải xuống. Thêm nút “Tải phiếu xác nhận đơn hàng” điền mẫu Word của chúng tôi ra tệp PDF.
+  "336": "14 kiểm thử đạt: người dùng không có quyền xem đơn hàng nhận mã 403 khi tải tệp đính kèm"
+  "337": Lưu trữ tệp tin
+  "338": Kho tri thức
+  "339": Tích hợp sẵn nhà cung cấp model, agent nghiệp vụ và kho tri thức có phiên bản. Agent xử lý công việc thường ngày trong phạm vi quyền người dùng và tạm dừng xin xác nhận ở các thao tác then chốt.
+  "340": Dịch vụ model thống nhất
+  "341": Cấu hình tập trung model chat, embedding và rerank, cả đám mây lẫn cục bộ, tại một nơi.
+  "342": Agent nghiệp vụ
+  "343": Cấu hình riêng cho từng agent bộ kỹ năng, model và danh sách công cụ được phép dùng.
+  "344": Phiên làm việc theo ngữ cảnh
+  "345": Mở cạnh bất kỳ màn hình nào với bản ghi đang xem được đính kèm tự động.
+  "346": Chạy theo lịch và theo sự kiện
+  "347": Tự động chạy theo lịch hoặc sự kiện nghiệp vụ và ghi kết quả trực tiếp về bản ghi.
+  "348": Nhật ký chạy và đo lường
+  "349": Xem toàn bộ lịch sử phiên, prompt, số token và chi phí của mỗi lần chạy.
+  "350": Quyền giới hạn theo người dùng
+  "351": Quyền thực tế là giao của phạm vi agent và quyền của người đang sử dụng.
+  "352": Xác nhận bởi con người
+  "353": Công cụ nhạy cảm tạm dừng trước khi chạy và chờ người yêu cầu xác nhận.
+  "354": Agent Runner và ACP Bridge
+  "355": Kết nối môi trường chạy coding agent trên máy chủ từ xa hoặc máy tính cá nhân.
+  "356": Kho tri thức có phiên bản
+  "357": Phân không gian, tìm kiếm, trích dẫn và xét duyệt; agent chỉ đọc và đề xuất chỉnh sửa, không tự ghi đè.
+  "358": Giao việc thường ngày cho agent nghiệp vụ
+  "359": Agent bán hàng soạn thư phản hồi khách, agent phê duyệt tiền kiểm đơn hàng, còn agent phân tích chuẩn bị bản tin 8 giờ sáng. Mỗi lượt chạy đều lưu đầy đủ nội dung, thời lượng và chi phí token.
+  "360": Danh sách Agent
+  "361": Nhật ký thực thi
+  "362": Ranh giới phân quyền nghiêm ngặt
+  "363": Agent chỉ truy cập được những gì nằm trong cả phạm vi của nó lẫn quyền của người đang thao tác. Khi quản lý khu vực gọi agent, nó cũng chỉ thấy dữ liệu của khu vực đó.
+  "364": Con người xác nhận các thao tác nhạy cảm
+  "365": Công cụ yêu cầu xác nhận sẽ tạm dừng trước khi chạy và hiển thị chính xác hành động cho người yêu cầu. Sau khi được duyệt, hệ thống kiểm tra lại dữ liệu mới nhất rồi mới thực thi, còn quyết định cuối cùng luôn thuộc về con người.
+  "366": Tự chọn model và môi trường chạy
+  "367": Quản lý song song LLM đám mây và Ollama nội bộ, định tuyến tác vụ nhạy cảm như rà soát hợp đồng chỉ qua model cục bộ. Chạy coding agent trên máy chủ của bạn hoặc máy tính của đội.
+  "368": Dịch vụ model
+  "369": Môi trường chạy
+  "370": Kho tri thức có phiên bản và xét duyệt
+  "371": Tổ chức quy định và tài liệu theo không gian, mỗi lần lưu tạo một phiên bản mới. Agent thoải mái tìm kiếm và trích dẫn, còn mọi chỉnh sửa đều phải gửi đề xuất duyệt trước khi xuất bản.
+  "372": Coding agent đọc kỹ năng agent để đăng ký agent nghiệp vụ, đối tượng ngữ cảnh, công cụ và quy tắc xác nhận qua các điểm mở rộng chuẩn.
+  "373": Cho Agent phê duyệt tiền kiểm mọi yêu cầu duyệt đơn hàng bằng cách kiểm tra công nợ khách hàng, tồn kho và ngày giao rồi đính kèm ghi chú. Agent có thể gửi email nhắc khách bổ sung chứng từ, nhưng người yêu cầu phải xác nhận từng email trước khi gửi.
+  "374": "9 kiểm thử đạt: không có email nào được gửi trước khi người yêu cầu xác nhận"
+  "375": Tổng quan Agent
+  "376": Quản lý chuyển trạng thái bằng vòng đời khai báo, đi kèm tác vụ định kỳ, hàng đợi bền vững và truyền tin theo giao dịch luôn nhất quán qua các lần khởi động lại và trên cụm máy chủ.
+  "377": Vòng đời đơn hàng
+  "378": Lịch chạy
+  "379": Vòng đời bản ghi
+  "380": Khai báo trạng thái, bước chuyển và điều kiện chặn trực tiếp trong mã nguồn.
+  "381": Rẽ nhánh có điều kiện
+  "382": Điều hướng quy trình linh hoạt dựa trên giá trị trường của bản ghi.
+  "383": Quy trình con
+  "384": Tách các quy trình con chạy song song và chốt quy trình cha theo chính sách định sẵn.
+  "385": Tác vụ định kỳ
+  "386": Tác vụ cron hỗ trợ múi giờ, bảo đảm chỉ kích hoạt đúng một lần trên toàn cụm.
+  "387": Lịch sử chạy và thử lại
+  "388": Xem nguồn kích hoạt, thời lượng và lỗi của mỗi lượt chạy, thử lại chỉ bằng một cú nhấp.
+  "389": Hàng đợi tác vụ bền vững
+  "390": Hỗ trợ trễ hẹn, độ ưu tiên và tự động thử lại, không mất tác vụ khi khởi động lại.
+  "391": Truyền tin theo giao dịch
+  "392": Cơ chế outbox/inbox bảo đảm chỉ phát tin sau khi commit và khử trùng lặp ở bên nhận.
+  "393": Tích hợp RabbitMQ
+  "394": Hỗ trợ xác nhận xuất bản, tự động kết nối lại và hàng đợi dead-letter.
+  "395": Khóa và giới hạn tốc độ
+  "396": Khóa phân tán theo tên và giới hạn tốc độ yêu cầu trên toàn cụm.
+  "397": Vòng đời khai báo với bước chuyển an toàn
+  "398": Mọi giai đoạn và bước chuyển hợp lệ đều được khai báo trong mã nguồn, trạng thái lưu trực tiếp trên bản ghi. Dù hai người thao tác cùng một khoảnh khắc, chỉ một chuyển đổi hợp lệ thành công và từng bước đều được ghi nhật ký.
+  "399": Rẽ nhánh và điều phối quy trình con
+  "400": "Tách đơn hàng phức tạp thành các quy trình con song song như sản xuất, kiểm định và giao vận. Khai báo rõ điều kiện hoàn tất quy trình cha: khi tất cả hoàn thành, bất kỳ nhánh nào hoàn thành hoặc đạt tối thiểu N nhánh."
+  "401": Tác vụ định kỳ an toàn trên cụm
+  "402": Khi nhiều máy chủ cùng đến mốc lịch chạy, khóa phân tán bảo đảm chỉ một instance thực thi còn các instance khác bỏ qua. Theo dõi trạng thái và thời lượng mọi lượt chạy, thử lại tác vụ lỗi chỉ với một cú nhấp.
+  "403": Lịch sử chạy
+  "404": Chi tiết tác vụ
+  "405": Truyền tin outbox và inbox theo giao dịch
+  "406": Sự kiện được ghi trong cùng giao dịch cơ sở dữ liệu với bản ghi và chỉ phát đi sau khi commit thành công, đồng thời rollback cùng nhau nếu lỗi. Bên nhận khử trùng lặp theo ID thông điệp nên gửi lại cũng không chạy hai lần.
+  "407": Hàng đợi bền vững và giới hạn tốc độ toàn cụm
+  "408": Đưa tác vụ nặng vào hàng đợi bền vững để xử lý bất đồng bộ. Giới hạn tốc độ áp dụng cộng gộp trên toàn bộ instance, bảo vệ ERP phía sau và API bên thứ ba trong giờ cao điểm.
+  "409": Coding agent đọc kỹ năng vòng đời và bộ lập lịch để dùng engine trạng thái, cron scheduler và broker tích hợp sẵn thay vì tự viết bộ đếm giờ và logic thử lại.
+  "410": Nếu đơn hàng chưa thanh toán sau 7 ngày kể từ lúc giao, nhắc nhân viên bán hàng lúc 9 giờ sáng mỗi ngày làm việc; sau 30 ngày thì chuyển lên trưởng phòng tài chính. Đồng thời đồng bộ đơn hàng mới sang ERP lúc 2 giờ 30 sáng mỗi đêm, chỉ chạy một lần trên toàn bộ instance.
+  "411": "server/providers/erp-sync.ts  { cron: '30 2 * * *', tz: 'America/Chicago' }"
+  "412": "9 kiểm thử đạt: nhắc nhân viên bán hàng vào ngày thứ 7, trưởng phòng tài chính tiếp quản vào ngày thứ 30"
+  "413": Triển khai cụm
+  "414": Mọi năng lực tích hợp đều là plugin TypeScript chuẩn nằm ngay trong kho mã của bạn. Bật đúng thứ bạn cần, tách mã nguồn một trang hoặc một API route khi yêu cầu khác biệt, và tiếp tục nâng cấp toàn bộ phần còn lại.
+  "415": Plugin
+  "416": Tách một trang
+  "417": Mọi thứ đều là plugin
+  "418": Hơn 30 năng lực doanh nghiệp được đóng gói thành plugin mô-đun bật theo nhu cầu.
+  "419": Plugin nghiệp vụ dùng chung
+  "420": Đóng gói logic nghiệp vụ dùng chung một lần và ghim phiên bản độc lập cho từng dự án.
+  "421": Tách mã nguồn chi tiết
+  "422": Sao chép một trang hoặc một API route vào ứng dụng trong khi phần còn lại vẫn nâng cấp được.
+  "423": TypeScript toàn ngăn xếp
+  "424": Cấu trúc chuẩn với React, Hono, OpenAPI, migration và Vitest dùng ngay.
+  "425": Đa ngôn ngữ tích hợp sẵn
+  "426": Hơn 11 ngôn ngữ tích hợp sẵn, hỗ trợ ghi đè từng khóa chuỗi ngay trong ứng dụng.
+  "427": Chế độ xem bảng đã lưu
+  "428": Bố cục cột cá nhân song song với cấu hình mặc định của nhóm do quản trị viên đặt.
+  "429": CLI cho ứng dụng
+  "430": Plugin tự động đăng ký lệnh; ứng dụng có thể thêm các lệnh nghiệp vụ riêng.
+  "431": Kỹ năng đồng bộ theo phiên bản
+  "432": Tự động đồng bộ khi cài và nâng cấp để coding agent luôn khớp đúng phiên bản của bạn.
+  "433": Khung kiểm thử cô lập
+  "434": Khởi chạy một instance ứng dụng thật trên cơ sở dữ liệu tách biệt cho mỗi bộ kiểm thử.
+  "435": Plugin dạng mã nguồn, tái lập đồng nhất mọi môi trường
+  "436": Một lệnh duy nhất cài gói, nối đăng ký phía client lẫn server và thêm plugin phụ thuộc ngay vào kho mã. Thay đổi đi qua quy trình review Git nên mọi môi trường build ra ứng dụng giống hệt nhau.
+  "437": Tách đúng một đơn vị, tiếp tục nâng cấp phần còn lại
+  "438": Chạy <code>plugin eject</code> để sao chép một trang hoặc một API route vào ứng dụng cho việc tùy biến, trong khi phần còn lại vẫn do plugin quản lý. Sau khi nâng cấp, <code>--status</code> cho biết bản sao nào có thay đổi từ bản gốc.
+  "439": Đóng gói logic dùng chung để tái sử dụng giữa các dự án
+  "440": Gom bảng dữ liệu, route, trang, bản dịch và kiểm thử vào một plugin duy nhất. Tái sử dụng các module đã kiểm chứng cho nhiều ứng dụng nội bộ hoặc dự án khách hàng, mỗi dự án ghim phiên bản riêng.
+  "441": Kỹ năng đồng bộ theo phiên bản và CLI ứng dụng
+  "442": Mỗi plugin đi kèm một Agent Skill khớp phiên bản, tự đồng bộ vào dự án khi cài đặt và nâng cấp. CLI ứng dụng gom toàn bộ lệnh của plugin để lập trình viên và coding agent dùng chung một bộ công cụ.
+  "443": Đa ngôn ngữ dùng ngay
+  "444": Tích hợp sẵn hơn 11 ngôn ngữ. Văn bản của plugin dùng khóa dịch chuẩn nên bạn có thể ghi đè ngay trong ứng dụng mà không cần sửa mã plugin.
+  "445": Coding agent đọc kỹ năng của plugin trước, chỉ tách đúng trang và route cần tùy biến, rồi chạy kiểm thử để bảo đảm xác thực và phân quyền vẫn nguyên vẹn.
+  "446": Thêm cột Mã nhân viên vào danh sách người dùng và bắt buộc nhập khi gửi lời mời. Giữ nguyên phần còn lại của quản lý người dùng theo plugin chính thức để nâng cấp gọn gàng.
+  "447": 2 route ghi đè trả về 401 khi truy cập ẩn danh; 25 đơn vị còn lại vẫn nâng cấp cùng plugin
+  "448": Tái sử dụng năng lực nền móng
+  "449": Mở rộng trên một nền móng duy nhất, từ nhiều cổng trong một ứng dụng đến không gian làm việc đa ứng dụng kèm SSO nền tảng, lưu trữ tập trung và đa khách thuê với instance độc lập.
+  "450": Cổng nghiệp vụ
+  "451": Chạy nhiều cổng bên trong một ứng dụng, mỗi cổng có menu và trang chủ riêng.
+  "452": Kiểm soát truy cập cổng
+  "453": Phân quyền vào cổng, truy cập trang và thao tác nghiệp vụ theo từng vai trò.
+  "454": Không gian làm việc My Apps
+  "455": Một điểm khởi chạy chung cho cả ứng dụng NocoBase được lưu trữ lẫn hệ thống ngoài.
+  "456": Nhà cung cấp danh tính OIDC
+  "457": Ứng dụng chính đóng vai trò OIDC IdP, cấp thông tin client riêng cho từng ứng dụng con.
+  "458": SSO nền tảng
+  "459": Đăng nhập một lần cho mọi ứng dụng trong khi từng ứng dụng vẫn tự quản lý phân quyền.
+  "460": Lưu trữ ứng dụng tập trung
+  "461": Quản lý bản build, instance đang chạy và lịch sử phát hành trên một bảng điều khiển.
+  "462": Node daemon
+  "463": Cài daemon gọn nhẹ lên bất kỳ máy chủ nào để đưa vào hệ thống lưu trữ tập trung.
+  "464": Bật tắt theo nhu cầu
+  "465": Instance nhàn rỗi tự dừng và tự thức dậy khi có yêu cầu tiếp theo.
+  "466": Nền tảng đa khách thuê
+  "467": Cấp phát ứng dụng, cơ sở dữ liệu, kho tệp và URL độc lập cho từng khách hàng.
+  "468": Nhiều cổng ngay trong một ứng dụng
+  "469": Vận hành Vận hành thiết bị, Kho phụ tùng và Dịch vụ hiện trường như các cổng riêng trong một ứng dụng. Mỗi cổng có menu, trang chủ và phân quyền riêng nhưng dùng chung tài khoản, dữ liệu và bản phát hành.
+  "470": Không gian cổng
+  "471": Phân quyền cổng
+  "472": Giữ đơn hàng, kho vận và tài chính ở các kho mã tách biệt với cơ sở dữ liệu và nhịp phát hành riêng. Người dùng đăng nhập một lần, chuyển ứng dụng từ My Apps hoặc thanh tiêu đề và tuân theo quyền riêng của từng ứng dụng.
+  "473": My Apps
+  "474": Chuyển ứng dụng và vai trò cục bộ
+  "475": Lưu trữ tập trung với runtime bật tắt theo nhu cầu
+  "476": Quản lý bản build, instance và nhật ký triển khai ngay từ ứng dụng chính. Kết nối máy chủ từ xa bằng cách cài node daemon, để các ứng dụng nhàn rỗi tự dừng cho đến lượt truy cập kế tiếp.
+  "477": Đa khách thuê với instance chuyên biệt
+  "478": "Xây dựng cho SaaS và bàn giao đa khách hàng: cấp phát instance, cơ sở dữ liệu, kho tệp và tên miền tách biệt cho từng khách hàng chỉ trong vài phút. Tầng điều khiển chỉ lưu thông tin cấp phát, giấy phép và trạng thái hoạt động."
+  "479": Cấp phát khách thuê
+  "480": Nâng cấp hàng loạt
+  "481": Coding agent đọc kỹ năng đa cổng và triển khai để khởi tạo cổng, nối phân quyền và triển khai lên môi trường đích.
+  "482": Thêm cổng Kho phụ tùng vào hệ thống quản lý thiết bị của chúng tôi gồm các trang Tổng quan, Phụ tùng và Kho bãi. Cấp quyền truy cập cho quản lý phụ tùng, yêu cầu quyền riêng cho thao tác điều chuyển kho và triển khai lên staging.
+  "483": "Đã triển khai cổng Kho phụ tùng: quản lý phụ tùng vào được, vai trò thiếu quyền điều chuyển nhận mã 403"
+  "484": Cổng, ứng dụng và khách thuê
+  "485": Đa cổng
+  "486": Đa ứng dụng
+  "487": Đa khách thuê
+  "488": Nhật ký kiểm toán bất biến cho mọi thao tác ghi, xoay vòng khóa có phiên bản, nâng cấp tự rollback khi lỗi và trọn bộ tính sẵn sàng cao Redis để mở rộng cụm mà không cần viết lại.
+  "489": Nhật ký kiểm toán cấp yêu cầu
+  "490": Tự động ghi mọi thao tác ghi vào cơ sở dữ liệu ở chế độ chỉ thêm và bất biến.
+  "491": Che dữ liệu nhạy cảm trước khi ghi
+  "492": Mật khẩu, token và khóa bí mật được ẩn trước khi lưu xuống ổ cứng.
+  "493": Tìm kiếm và xuất dữ liệu
+  "494": Lọc theo người thao tác, bản ghi, IP hoặc mã yêu cầu và xuất ra Excel.
+  "495": Quản trị thời hạn lưu giữ
+  "496": Quy tắc lưu giữ chỉ cho phép con người chỉnh sửa và bộ phận vận hành có thể khóa chống thay đổi.
+  "497": Vòng khóa mã hóa
+  "498": Hỗ trợ khóa chính nhiều phiên bản kèm lệnh mã hóa lại toàn bộ khóa bí mật chỉ với một câu lệnh.
+  "499": Nâng cấp an toàn
+  "500": Tự động sao lưu, chạy migration và kiểm tra sức khỏe, rollback tức thì nếu lỗi.
+  "501": Máy chủ ứng dụng Docker
+  "502": Mỗi ứng dụng chạy trong container cô lập, hỗ trợ bật tắt theo nhu cầu.
+  "503": Kiểm tra sẵn sàng cụm
+  "504": Quét các lỗi cấu hình đa instance và đưa ra đoạn cấu hình sửa sẵn có thể sao chép.
+  "505": Bộ tính sẵn sàng cao Redis
+  "506": Dùng chung bộ nhớ đệm, khóa, lịch chạy, hàng đợi, Pub/Sub thời gian thực và ID node.
+  "507": Kiểm toán tự động ở tầng yêu cầu
+  "508": Kiểm toán chạy ngay ở tầng yêu cầu, tự động ghi nhận tạo mới, cập nhật, xóa, đăng nhập và thay đổi phân quyền hay cấu hình. Bạn thấy rõ ai thực hiện, nhân danh ai và trường nào thay đổi mà không phải lặp lại code ghi log ở từng tính năng.
+  "509": Thiết kế chỉ ghi thêm, không thể sửa xóa
+  "510": Không có giao diện hay API nào để sửa hoặc xóa mục kiểm toán. Bản ghi chỉ bị gỡ qua tác vụ dọn dẹp theo thời hạn lưu giữ, còn thiết lập lưu giữ chỉ dành cho con người và có thể được vận hành khóa lại.
+  "511": Vòng khóa tập trung và xoay vòng bằng một lệnh
+  "512": Khóa bí mật SSO, API key model và thông tin hộp thư dùng chung một vòng khóa có phiên bản, bản mã gắn chặt với đúng dòng dữ liệu của nó. Thêm khóa chính mới và mã hóa lại toàn bộ chỉ bằng một lệnh.
+  "513": Tự động rollback khi nâng cấp thất bại
+  "514": Phiên bản hiện tại vẫn phục vụ liên tục trong lúc nâng cấp diễn ra. Nếu sao lưu, migration hoặc kiểm tra sức khỏe thất bại ở bất kỳ bước nào, hệ thống tự chuyển về bản cũ và khôi phục cơ sở dữ liệu.
+  "515": Kiểm tra sẵn sàng cụm và tính sẵn sàng cao Redis
+  "516": Trước khi mở rộng nhiều instance, bước kiểm tra sẵn sàng sẽ cảnh báo các cấu hình gây lỗi trên cụm như SQLite, ổ đĩa cục bộ, khóa trong tiến trình hay trùng ID node, kèm cấu hình sửa sẵn. Cắm các bộ chuyển đổi Redis HA để chạy đa instance mà không phải viết lại logic nghiệp vụ.
+  "517": Cụm đa instance
+  "518": Coding agent đọc kỹ năng kiểm toán và sẵn sàng cụm, dùng describeAudit để gắn nhãn hành động nghiệp vụ và che các trường nhạy cảm.
+  "519": "Bổ sung metadata kiểm toán cho khách hàng và đơn hàng: ghi nhận thay đổi hạn mức tín dụng, hủy đơn hàng và hoàn tiền; che số điện thoại, số CCCD/CMND của khách và khóa bí mật thanh toán trước khi ghi nhật ký."
+  "520": Đã kiểm toán 3 hành động; số điện thoại, số CCCD/CMND và khóa bí mật thanh toán được che thành ******
+  "521": Nhật ký kiểm toán
+  "522": Cấu hình và xoay vòng khóa
+  "523": Danh tính &amp; Phân quyền
+  "524": Quy trình &amp; Cộng tác
+  "525": Dữ liệu &amp; Tệp tin
+  "526": AI
+  "527": Phát triển &amp; Mở rộng
+  "528": Đa ứng dụng &amp; Vận hành
+  "529": Chức danh và nhật ký thay đổi
+  "530": Nhật ký kiểm toán
+  "531": Nhật ký kiểm toán bất biến ở cấp yêu cầu, tự động che dữ liệu nhạy cảm và tùy chỉnh được thời hạn lưu giữ.
+  "532": Tự động ghi lại mọi thao tác ghi
+  "533": Đối chiếu trước và sau, che dữ liệu nhạy cảm
+  "534": Tìm theo người thao tác, bản ghi hoặc yêu cầu
+  "535": Xuất Excel và chính sách lưu giữ
+  "536": Vòng đời bản ghi
+  "537": Khai báo trạng thái, bước chuyển và quy trình con trong mã nguồn; nền móng lo phần kiểm tra, quá hạn và thử lại.
+  "538": Máy trạng thái và rẽ nhánh có điều kiện
+  "539": Nhắc quá hạn, chuyển giao và tự động đóng
+  "540": Quy trình cha và quy trình con
+  "541": Định nghĩa có phiên bản và lịch sử chuyển bước
+  "542": Một trung tâm thông báo thống nhất, gửi trong ứng dụng hoặc qua email, SMS, Feishu và DingTalk theo tùy chọn của từng người.
+  "543": Mẫu tin đa ngôn ngữ và nhật ký gửi
+  "544": Email
+  "545": Hộp thư cá nhân và hộp thư nhóm ngay trong ứng dụng, chuỗi email gắn với khách hàng và đơn hàng.
+  "546": Gmail, Outlook, WeCom và IMAP
+  "547": Chuỗi email gắn với khách hàng và đơn hàng
+  "548": Agent soạn nháp, con người gửi
+  "549": Lưu trữ tệp tin
+  "550": Lưu trữ cục bộ và đối tượng, phân quyền theo bản ghi, xem trước trên trình duyệt và trích xuất văn bản cục bộ.
+  "551": In theo mẫu
+  "552": Điền dữ liệu nghiệp vụ vào mẫu Word, Excel và PowerPoint để tạo hợp đồng, phiếu xác nhận và bảng đối chiếu công nợ.
+  "553": Mẫu Word, Excel và PowerPoint
+  "554": Dòng chi tiết, hình ảnh và mã QR
+  "555": Định dạng Office gốc hoặc PDF
+  "556": Xuất từng bản hoặc hàng loạt
+  "557": Agent nghiệp vụ
+  "558": Kết nối model đám mây và cục bộ, chạy agent nghiệp vụ ngay trong ứng dụng, luôn trong phạm vi quyền của người dùng.
+  "559": Kho tri thức
+  "560": Kho tri thức có phiên bản cho cả con người và agent, chỉnh sửa được xét duyệt và tìm kiếm theo đúng phân quyền.
+  "561": Không gian, thư mục và quyền tài liệu
+  "562": Lịch sử phiên bản và xét duyệt chỉnh sửa
+  "563": Tìm kiếm toàn văn và ngữ nghĩa
+  "564": Agent trả lời kèm trích dẫn
+  "565": Plugin &amp; Tách mã nguồn
+  "566": Theo dõi thay đổi từ bản gốc sau khi tách
+  "567": Bật tắt plugin và quản lý phụ thuộc
+  "568": Mã nguồn sẵn sàng cho agent
+  "570": Kỹ năng phát triển đồng bộ theo phiên bản
+  "571": TypeScript toàn ngăn xếp và hợp đồng API
+  "572": CLI ứng dụng và đa ngôn ngữ
+  "573": Kiểm thử trên cơ sở dữ liệu cô lập
+  "574": Tác vụ &amp; Truyền tin
+  "575": Tác vụ định kỳ, hàng đợi bền vững và truyền tin theo giao dịch bảo đảm tin cậy trên nhiều instance.
+  "576": Hàng đợi bền vững
+  "577": Outbox/inbox và RabbitMQ
+  "578": Đa cổng &amp; Đa ứng dụng
+  "579": Ứng dụng đa cổng, không gian làm việc đa ứng dụng kèm SSO nền tảng và lưu trữ tập trung.
+  "580": Không gian làm việc đa ứng dụng
+  "581": Đa khách thuê
+  "582": Ứng dụng, cơ sở dữ liệu và URL riêng cho từng khách hàng; cấp phát, cấp phép và nâng cấp tập trung.
+  "583": Instance riêng cho từng khách hàng
+  "584": Cấp phát theo trình hướng dẫn
+  "585": Giấy phép, số người dùng và thời hạn
+  "586": Nâng cấp theo đợt, tự động khôi phục
+  "587": Triển khai &amp; Nâng cấp
+  "588": Cài đặt, nâng cấp và rollback chuẩn hóa, tự động chuyển về bản trước khi có lỗi.
+  "589": Container bật tắt theo nhu cầu
+  "590": Lịch sử phát hành và bản build
+  "591": Vòng khóa mã hóa và xoay vòng khóa
+  "592": Tính sẵn sàng cao
+  "593": Kiểm tra sẵn sàng cụm và trọn bộ adapter Redis, mở rộng cụm mà không phải sửa mã nghiệp vụ.
+  "594": Kiểm tra sẵn sàng cụm trước khi vận hành
+  "595": Dùng chung bộ nhớ đệm, khóa và lịch chạy
+  "596": Dùng chung hàng đợi và tin thời gian thực
+  "597": Tự động cấp ID node
+  "598": Tài khoản &amp; bảo mật
+  "599": Chức danh
+  "600": Một danh mục chức danh chung; mỗi người có thể giữ chức danh khác nhau ở từng phòng ban.
+  "601": Chọn quản lý trực tiếp
+  "602": Mọi thay đổi đều được ghi lại
+  "603": "Mọi thay đổi về phòng ban, thành viên, trưởng bộ phận và tuyến báo cáo đều được ghi lại: ai sửa gì, vào lúc nào. Có thể tìm kiếm và xuất tệp."
+  "604": Mọi thao tác ghi đều tự động lưu vết và không thể sửa đổi, nên bạn luôn biết ai đã thay đổi gì, vào lúc nào.
+  "605": Người thao tác và người được đại diện
+  "606": Biết ai đã thực hiện, và agent hay API key thao tác thay cho ai.
+  "607": Trước và sau
+  "608": Giá trị cũ và mới đặt cạnh nhau cho từng trường đã thay đổi.
+  "609": Truy vết theo người hoặc bản ghi
+  "610": Tìm theo người thao tác, bản ghi, IP hoặc mã yêu cầu và xem mọi thay đổi do cùng một yêu cầu tạo ra. Xuất kết quả ra Excel để phục vụ kiểm toán nội bộ và rà soát tuân thủ.
+  "611": Việc chờ duyệt ở một nơi, agent tiền kiểm trước
+  "612": Yêu cầu chờ duyệt, đã gửi, đã hoàn tất và được CC đều nằm trong một trung tâm phê duyệt. Agent nghiệp vụ kiểm tra rủi ro và đính kèm nhận xét trước; con người là người quyết định.
+  "613": Chi tiết phê duyệt
+  "614": Khai báo mọi trạng thái, bước chuyển và quy trình con trong mã nguồn. Quy tắc nhất quán ở mọi nơi, từng bước đều được ghi lại.
+  "615": Kiểm tra trước khi chuyển bước
+  "616": Kiểm tra ai được phép thao tác, còn thiếu thông tin gì và nêu rõ lý do ngay từ đầu.
+  "617": Kích hoạt theo thời gian
+  "618": Tự động nhắc, chuyển giao hoặc đóng bản ghi bị tồn đọng quá lâu.
+  "619": Hành động sau khi commit
+  "620": Chỉ thông báo và đồng bộ sau khi thay đổi đã được commit, tự động thử lại nếu lỗi.
+  "621": Định nghĩa có phiên bản
+  "622": Bản ghi đang xử lý vẫn chạy hết theo phiên bản ban đầu.
+  "623": Lịch sử chuyển bước
+  "624": Xem ai đã chuyển bản ghi, lúc nào và sang trạng thái nào.
+  "625": Quá hạn chưa xử lý, quy trình tự chạy tiếp
+  "626": Nhắc nhân viên bán hàng khi đơn chưa thanh toán sau 7 ngày giao hàng, rồi chuyển cho tài chính khi đến 30 ngày. Quy tắc thời gian nằm ngay trong cùng định nghĩa quy trình, không cần script riêng.
+  "627": Coding agent đọc hướng dẫn về vòng đời bản ghi và dùng engine trạng thái có sẵn thay vì tự viết kiểm tra trạng thái và bộ đếm giờ.
+  "628": Nếu đơn hàng chưa thanh toán sau 7 ngày kể từ lúc giao, nhắc nhân viên bán hàng lúc 9 giờ sáng mỗi ngày làm việc; sau 30 ngày thì chuyển lên trưởng phòng tài chính.
+  "629": Điều phối quy trình
+  "630": Sự kiện nghiệp vụ đến với từng người theo kênh và ngôn ngữ họ chọn, mỗi lượt gửi đều được ghi lại.
+  "631": Mẫu tin đa ngôn ngữ
+  "632": Mỗi loại thông báo một mẫu, nội dung tạo theo ngôn ngữ người nhận.
+  "633": Gửi một lần, đến mọi kênh
+  "634": Kênh và mẫu tin được cấu hình trong trang quản trị. Mã nguồn chỉ việc gửi thông báo, nên đổi nhà cung cấp hay thêm kênh đều không phải sửa mã.
+  "635": Kênh gửi
+  "636": Mẫu tin
+  "637": Coding agent đọc kỹ năng thông báo và gọi notify() khi có sự kiện nghiệp vụ, không phải tích hợp từng kênh một.
+  "638": Khi đơn hàng xuất kho, thông báo cho nhân viên bán hàng phụ trách theo tùy chọn kênh của họ. Mỗi lần xuất kho chỉ thông báo một lần, dù sự kiện lặp lại.
+  "639": Nhúng hộp thư cá nhân và hộp thư nhóm ngay trong ứng dụng, email với khách hàng nằm ngay cạnh đơn hàng liên quan.
+  "640": Gắn với bản ghi
+  "641": Tìm chuỗi email theo tên miền khách hàng và hiển thị trên trang đơn hàng và khách hàng.
+  "642": Agent soạn thư trả lời
+  "643": Agent soạn nháp từ dữ liệu đơn hàng và tồn kho; chủ hộp thư kiểm tra rồi gửi.
+  "644": Thư đã gửi
+  "645": Agent soạn nháp, con người gửi
+  "646": Khi có thư đến, agent nghiệp vụ tra cứu đơn hàng, tồn kho, ngày giao rồi soạn sẵn bản nháp. Bạn chỉ cần kiểm tra và gửi.
+  "647": Coding agent đọc kỹ năng email để tích hợp MailClient, tuyệt đối không tự kết nối hộp thư hay gửi email thật khi chưa được phép.
+  "648": Khi đơn hàng xuất kho, gửi email xác nhận giao hàng cho đầu mối khách hàng. Hiển thị chuỗi email với khách hàng đó trên trang chi tiết đơn hàng.
+  "649": "7 kiểm thử đạt: thử lại sau lỗi timeout vẫn chỉ gửi một email xác nhận"
+  "650": Cơ sở dữ liệu ngoài
+  "651": Lưu trữ hợp đồng, hóa đơn và tệp đính kèm trên ổ đĩa cục bộ, S3 hoặc OSS, kèm kiểm soát truy cập theo bản ghi, xem trước trên trình duyệt và trích xuất văn bản ngay trên máy chủ của bạn.
+  "652": Coding agent đọc kỹ năng lưu trữ tệp để thiết lập kho tệp chuẩn và route tải xuống có kiểm tra phân quyền.
+  "653": Thêm tệp đính kèm hợp đồng vào trang đơn hàng, lưu trên ổ contracts và chỉ cho người có quyền xem đơn hàng tải xuống.
+  "654": "8 kiểm thử đạt: người dùng không có quyền xem đơn hàng nhận mã 403 khi tải tệp đính kèm"
+  "655": Thiết kế mẫu trong Word, Excel hoặc PowerPoint, điền dữ liệu nghiệp vụ và nhận ngay hợp đồng, phiếu xác nhận, bảng đối chiếu công nợ hoàn chỉnh.
+  "656": Mẫu Office
+  "657": Dùng tệp Word, Excel hoặc PowerPoint mà nhân viên nghiệp vụ tự chỉnh sửa được.
+  "658": Tự động lặp dòng chi tiết
+  "659": Bản ghi có bao nhiêu dòng chi tiết, bảng sinh ra bấy nhiêu dòng.
+  "660": Hình ảnh và mã QR
+  "661": Chèn con dấu, ảnh sản phẩm và mã QR theo dữ liệu.
+  "662": Định dạng gốc hoặc PDF
+  "663": Xuất tệp Office để chỉnh sửa tiếp, hoặc PDF để gửi ngay cho khách hàng.
+  "664": Từng bản hoặc hàng loạt
+  "665": Chọn nhiều bản ghi và tạo toàn bộ chứng từ trong một lần.
+  "666": Tuân theo phân quyền
+  "667": Mỗi người chỉ in được dữ liệu mình có quyền xem.
+  "668": Mẫu Word
+  "669": Chứng từ hoàn chỉnh
+  "670": Tạo cả loạt chỉ trong một lần
+  "671": Cuối tháng, chọn các đơn hàng trong tháng và tạo bảng đối chiếu công nợ cho mọi khách hàng trong một lượt, không phải sao chép thủ công.
+  "672": Xử lý ngay trên máy chủ của bạn
+  "673": Mẫu, dữ liệu và tệp tạo ra đều được xử lý trong hạ tầng của bạn, không qua dịch vụ chuyển đổi bên thứ ba. Mỗi lần in đều kiểm tra phân quyền.
+  "674": Coding agent đọc kỹ năng in theo mẫu để lấy dữ liệu, kiểm tra phân quyền và tạo tệp đúng chuẩn.
+  "675": Thêm nút “Tải phiếu xác nhận đơn hàng” vào trang đơn hàng, điền mẫu Word của chúng tôi ra tệp PDF, mỗi mặt hàng một dòng.
+  "676": "6 kiểm thử đạt: người dùng không có quyền xem đơn hàng nhận mã 403 khi in"
+  "677": Tích hợp sẵn nhà cung cấp model và agent nghiệp vụ. Agent xử lý công việc thường ngày trong phạm vi quyền người dùng và tạm dừng xin xác nhận ở các thao tác then chốt.
+  "678": Quy định, tài liệu sản phẩm và quy tắc nghiệp vụ nằm ở một nơi cho cả con người và agent. Agent đề xuất chỉnh sửa; con người phê duyệt.
+  "679": Không gian và thư mục
+  "680": Chia không gian theo phòng ban hoặc chủ đề, bài viết và tệp nằm chung một cây thư mục.
+  "681": Lịch sử phiên bản
+  "682": Mỗi lần lưu là một phiên bản để đối chiếu hoặc xem lại.
+  "683": Kết hợp từ khóa và ngữ nghĩa để tìm đến đúng đoạn văn.
+  "684": Đề xuất và xét duyệt
+  "685": Agent và người đọc đề xuất thay đổi; người phụ trách quyết định.
+  "686": Phân quyền không gian và tài liệu
+  "687": Cấp riêng từng quyền xem, đề xuất, chỉnh sửa và quản lý.
+  "688": Tìm được nội dung trong tệp
+  "689": Tự động trích xuất văn bản từ tệp PDF và Office tải lên.
+  "690": Xét duyệt chỉnh sửa
+  "691": Câu trả lời dẫn thẳng về nguồn
+  "692": Agent nghiệp vụ tra cứu kho tri thức trước khi trả lời và trích dẫn rõ tài liệu, đoạn văn. Kết quả chỉ gồm những gì người hỏi được phép đọc.
+  "693": Phân quyền theo không gian và tài liệu
+  "694": Quy chế tài chính chỉ phòng tài chính xem được, còn hướng dẫn sản phẩm mở cho mọi người. Quyền kế thừa từ không gian xuống thư mục và tài liệu, có thể chỉnh riêng ở nơi cần.
+  "695": Coding agent đọc kỹ năng phát triển ứng dụng để khai báo không gian, quy tắc truy cập và tìm kiếm, không phải tự dựng chỉ mục hay bộ lọc phân quyền.
+  "696": Tạo không gian Tài liệu sản phẩm cho mọi người đọc và bộ phận hậu mãi chỉnh sửa. Trên trang phiếu dịch vụ, liệt kê các hướng dẫn theo đúng model thiết bị.
+  "697": "8 kiểm thử đạt: kết quả tìm kiếm chỉ gồm tài liệu người dùng được phép đọc"
+  "698": Điểm mở rộng
+  "699": Thay đổi hành vi qua tùy chọn plugin và giao diện dịch vụ, không cần tách mã nguồn.
+  "700": Theo dõi bản đã tách
+  "701": Sau khi nâng cấp, biết ngay bản tách nào có thay đổi từ bản gốc.
+  "702": Tự động thêm phần phụ thuộc
+  "703": Bật một plugin sẽ đăng ký luôn những plugin mà nó phụ thuộc.
+  "704": Theo dõi thay đổi từ bản gốc
+  "705": Cấu trúc dự án nhất quán, hợp đồng API rõ ràng và kỹ năng đồng bộ theo phiên bản, để Claude Code, Codex và các công cụ khác bắt tay vào việc ngay.
+  "706": Đổi người, đổi model, kiến trúc vẫn thống nhất
+  "707": Trang, API, migration và kiểm thử đều có vị trí cố định, quy tắc nằm ngay trong kho mã. Dù người hay model nào tiếp nhận, cách xây dựng vẫn như nhau.
+  "708": Kiểm thử xong mới đến tay bạn
+  "709": Mỗi bộ kiểm thử khởi chạy một ứng dụng thật trên cơ sở dữ liệu riêng, để agent tự xác minh đăng nhập, phân quyền và quy tắc nghiệp vụ trước khi bàn giao.
+  "710": Chỉ cần mô tả nhu cầu nghiệp vụ. Coding agent đọc AGENTS.md và các kỹ năng liên quan, rồi viết mã và kiểm thử theo quy ước của dự án.
+  "711": "Xây dựng phiếu công việc cho thiết bị: tự tạo phiếu khi khách báo hỏng, kỹ sư dịch vụ chỉ thấy phiếu của mình và thông báo cho người phụ trách khách hàng khi đóng phiếu."
+  "712": "11 kiểm thử đạt: kỹ sư chỉ thấy phiếu công việc của mình"
+  "713": Agent cục bộ
+  "714": Cấu trúc dự án
+  "715": Tác vụ định kỳ, hàng đợi bền vững và truyền tin theo giao dịch luôn nhất quán qua các lần khởi động lại và trên cụm máy chủ.
+  "716": Coding agent đọc kỹ năng bộ lập lịch để dùng cron, hàng đợi và broker tích hợp sẵn thay vì tự viết bộ đếm giờ và logic thử lại.
+  "717": Đồng bộ đơn hàng mới sang ERP lúc 2 giờ 30 sáng mỗi đêm, chỉ chạy một lần trên toàn bộ instance. Lỗi thì thử lại, ba lần liên tiếp thất bại thì báo cho bộ phận IT.
+  "718": "7 kiểm thử đạt: hai instance cùng đến giờ, tác vụ chỉ chạy một lần"
+  "719": Bắt đầu với các cổng theo vai trò trong một ứng dụng, tách thành nhiều ứng dụng khi hệ thống lớn dần, và vẫn chỉ cần đăng nhập một lần cho tất cả.
+  "720": Mỗi khách hàng có ứng dụng, cơ sở dữ liệu và URL riêng; cấp phát, gia hạn và nâng cấp đều quản lý tại một nơi.
+  "721": Instance riêng biệt
+  "722": Mỗi khách hàng chạy độc lập, không dùng chung tiến trình.
+  "723": Cách ly dữ liệu vật lý
+  "724": Cơ sở dữ liệu và tệp tách riêng; nền tảng không lưu dữ liệu nghiệp vụ của khách thuê.
+  "725": Chọn phiên bản, node và cổng; triển khai và cấu hình đăng nhập hoàn toàn tự động.
+  "726": Giấy phép và thời hạn
+  "727": Đặt cổng, số người dùng và thời hạn cho từng khách thuê; hết hạn sẽ chuyển sang chỉ đọc.
+  "728": Nâng cấp theo đợt
+  "729": Sao lưu, nâng cấp và kiểm tra lần lượt từng khách thuê; lỗi ở đâu chỉ khôi phục ở đó.
+  "730": Giám sát vận hành
+  "731": Theo dõi dung lượng node, trạng thái instance và các khách thuê sắp hết hạn.
+  "732": Chi tiết khách thuê
+  "733": Một khách nâng cấp lỗi, khách khác không ảnh hưởng
+  "734": "Nâng cấp chạy lần lượt từng khách thuê: sao lưu, migration, kiểm tra. Nếu một bên lỗi, chỉ bên đó được khôi phục, còn lại vẫn hoạt động bình thường."
+  "735": Bạn quản lý nền tảng, khách hàng tự quản lý ứng dụng
+  "736": Phía nền tảng lo cấp phát, cấp phép và giám sát. Bên trong từng khách thuê, quản trị viên của chính khách hàng thiết lập vai trò, quy trình và dữ liệu.
+  "737": Coding agent đọc hướng dẫn đa khách thuê, đóng gói ứng dụng thành phiên bản cho khách thuê và phát hành sau khi kiểm thử đạt.
+  "738": Phát hành hệ thống quản lý thiết bị bản v2.4.0. Nâng cấp khách thuê thử nghiệm của East China Chemicals trước, kiểm tra đạt thì nâng cấp các khách thuê còn lại theo từng đợt.
+  "739": Khách thuê thử nghiệm hoạt động tốt; 7 khách thuê còn lại đã vào kế hoạch nâng cấp, chờ bạn xác nhận
+  "740": Cài đặt, nâng cấp và rollback chuẩn hóa trên máy chủ của bạn. Mỗi lần nâng cấp đều sao lưu trước và tự chuyển về bản cũ nếu bất kỳ bước nào lỗi.
+  "741": Kiểm tra cấu hình
+  "742": Kiểm tra mọi thiết lập trước khi khởi động và liệt kê hết lỗi trong một lần.
+  "743": Mọi bản phát hành đều được lưu, sẵn sàng rollback
+  "744": Bản build, thời gian triển khai và người thực hiện đều được ghi lại. Có vấn đề, chỉ cần chọn một phiên bản trước và chuyển về.
+  "745": Lịch sử phát hành
+  "746": Bản build
+  "747": Coding agent đọc kỹ năng triển khai để build, kiểm tra và phát hành bằng cùng một CLI. Thao tác trên môi trường production phải chờ bạn phê duyệt.
+  "748": Nâng cấp hệ thống quản lý đơn hàng lên 2.4.0. Sao lưu cơ sở dữ liệu, kiểm chứng trên staging rồi mới nâng cấp production.
+  "749": Staging đã lên 2.4.0 và hoạt động tốt; chờ bạn xác nhận nâng cấp production
+  "751": Cắm Redis và mở rộng từ một instance thành cụm mà không phải viết lại mã nghiệp vụ. Bước kiểm tra sẵn sàng phát hiện vấn đề trước khi vận hành.
+  "752": Bộ nhớ đệm dùng chung
+  "753": Mọi instance đọc và ghi cùng một bộ nhớ đệm.
+  "754": Khóa phân tán
+  "755": Loại trừ lẫn nhau giữa các instance, tự động gia hạn.
+  "756": Tác vụ chỉ chạy một lần
+  "757": Mỗi chu kỳ, lịch chỉ kích hoạt trên một instance.
+  "758": Hàng đợi dùng chung
+  "759": Instance nào rảnh sẽ nhận việc, và tiếp quản nếu instance khác dừng.
+  "760": Thời gian thực xuyên instance
+  "761": Người dùng trên các instance khác nhau nhận cập nhật cùng lúc.
+  "762": Mỗi instance nhận một ID duy nhất, nên khóa chính không bao giờ trùng.
+  "763": Không âm thầm hạ cấp
+  "764": Khi Redis không khả dụng, ứng dụng từ chối khởi động thay vì lặng lẽ quay về chế độ đơn máy.
+  "765": Kiểm tra trước, mở rộng sau
+  "766": Trước khi mở rộng nhiều instance, bước kiểm tra sẵn sàng sẽ cảnh báo các cấu hình gây lỗi trên cụm như SQLite, ổ đĩa cục bộ, khóa trong tiến trình hay trùng ID node, kèm cấu hình sửa sẵn.
+  "767": Đổi cấu hình, không đổi mã nguồn
+  "768": Bộ nhớ đệm, khóa, tác vụ, hàng đợi và thời gian thực đều có adapter Redis riêng. Chuyển backend trong cấu hình, mã nghiệp vụ giữ nguyên.
+  "769": Mất một instance, công việc vẫn tiếp tục
+  "770": Yêu cầu tự chuyển sang instance còn hoạt động, tác vụ dang dở được instance khác chạy tiếp. Phát hành lần lượt từng instance, không cần dừng hệ thống.
+  "771": Coding agent đọc kỹ năng sẵn sàng cụm, chạy kiểm tra và bổ sung cấu hình Redis theo kết quả.
+  "772": Mở rộng hệ thống đơn hàng lên hai instance. Tìm những chỗ chỉ chạy được trên một máy, sửa cấu hình và xác minh tác vụ định kỳ không chạy hai lần.
+  "773": Kiểm tra sẵn sàng đạt 9 / 9; hai instance cùng chạy, mỗi lịch chỉ thực thi một lần mỗi chu kỳ
+  "774": Không âm thầm hạ cấp
+  "775": Người duyệt và biểu quyết
+  "776": Quyền trường theo từng bước
+  "777": Mức sử dụng và chi phí
+  "778": Ổ đĩa cục bộ, MinIO, Amazon S3, Cloudflare R2 và nhiều loại khác
+  "779": Lưu hợp đồng, hóa đơn và tệp đính kèm trên ổ đĩa cục bộ hoặc kho lưu trữ đối tượng như MinIO và Amazon S3, với kiểm soát truy cập theo bản ghi, xem trước trên trình duyệt và trích xuất văn bản ngay trên máy chủ của bạn.
+  "780": Dùng song song ổ đĩa cục bộ, MinIO, Amazon S3, Cloudflare R2 và các kho tương thích S3 khác.
+  "781": Kết hợp ổ đĩa cục bộ và lưu trữ đối tượng
+  "782": Giữ tệp hằng ngày trên ổ đĩa cục bộ, hợp đồng trong MinIO tự quản và hóa đơn trong Amazon S3, tất cả trong một ứng dụng. Khi đổi ổ mặc định, tệp mới được lưu vào đó còn tệp cũ vẫn truy cập được.
+  "783": Cấu trúc dự án thống nhất
+  "784": Trang, API, migration và kiểm thử đều có vị trí cố định, quy ước ghi trong AGENTS.md.

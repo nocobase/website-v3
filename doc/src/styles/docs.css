@@ -34,6 +34,11 @@ html { scroll-padding-top: calc(var(--nav-h) + 20px); }
 @container doc-page (min-width: 1001px) and (max-width: 1100px) {
   .nav .right a.plain:has(> svg) { justify-content: center; width: 36px; padding: 0; gap: 0; font-size: 0; }
 }
+/* Just above the mobile menu: narrower tabs, starting at the same place. */
+@container doc-page (min-width: 1001px) and (max-width: 1060px) {
+  .nav .in > .menu { left: 310px; }
+  .nav .in > .menu > .mi > :is(a, button) { padding-inline: 8px; }
+}
 @container doc-page (max-width: 1000px) {
   .search-btn { min-width: 0; width: 40px; height: 40px; padding: 0; justify-content: center; margin-right: 0; }
   .search-btn .search-text, .search-btn kbd { display: none; }
@@ -677,6 +682,16 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
   .ver .dd { left: 16px; right: 16px; top: 60px; min-width: 0; }
   .nav .right .doc-chat-trigger { display: flex; justify-content: center; width: 36px; padding: 0; }
   .nav .doc-chat-trigger span { display: none; }
+}
+/* Phones: tighter gaps, so the logo and every button fit; below 355px the logo is smaller, in proportion. */
+@container doc-page (max-width: 480px) {
+  .nav .in { gap: 10px; }
+  .nav .in > .ver { margin-left: -4px; }
+  .nav .right { gap: 0; }
+  .nav .right .search-btn { margin-right: 0; }
+}
+@container doc-page (max-width: 355px) {
+  .nav .logo img { height: 17px; }
 }
 @container doc-page (max-width: 900px) {
   .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

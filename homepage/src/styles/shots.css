@@ -1,0 +1,55 @@
+/* Screens of the product; see scripts/figs/shots.mjs. */
+.shot {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 34px -26px var(--shadow);
+}
+.shot-window {
+  aspect-ratio: 16 / 10;
+}
+.shot > div {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+/* The page keeps the product's own size; the figure scales the clip to its width. */
+.shot iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--vw) * 1px);
+  height: calc(var(--vh) * 1px);
+  max-width: none;
+  border: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: scale(tan(atan2(100cqw, var(--w) * 1px))) translate(calc(var(--x) * -1px), calc(var(--y) * -1px));
+}
+/* A phone screen on its own: the top of the device, centered. */
+.shot-device {
+  background: #f1f4f9;
+}
+.shot-device > div {
+  inset: 9% 0 0;
+  box-sizing: content-box;
+  width: min(44%, 330px);
+  margin-inline: auto;
+  border: 7px solid #1a1d24;
+  border-bottom: 0;
+  border-radius: 30px 30px 0 0;
+  background: #fff;
+}
+@media (max-width: 720px) {
+  .shot {
+    border-radius: 9px;
+  }
+  .shot-device > div {
+    border-width: 5px;
+    border-radius: 20px 20px 0 0;
+  }
+}

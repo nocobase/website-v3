@@ -1,0 +1,1982 @@
+{
+ "aiagents": {
+  "zh": "aiagents.zh.2e379742.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "业务 Agent 列表：各有职责和模型",
+   "en": "Business agents, each with its own job and model"
+  },
+  "en": "aiagents.en.5ddbd2cf.html"
+ },
+ "aimodels": {
+  "zh": "aimodels.zh.52fd7f26.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "云端模型和内网 Ollama 统一管理",
+   "en": "Cloud models and an on-prem Ollama in one place"
+  },
+  "en": "aimodels.en.a0fd28ad.html"
+ },
+ "aipanel": {
+  "zh": "aipanel.zh.cc9950bf.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "在审批页旁向审批助理提问，补货申请等人确认后才发出",
+   "en": "Ask the approval agent beside the record; its restock request waits for a person"
+  },
+  "en": "aipanel.en.e29d7ff8.html"
+ },
+ "aireview": {
+  "zh": "aireview.zh.5e2848b3.html",
+  "view": [
+   1400,
+   672
+  ],
+  "clip": [
+   495,
+   60,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "发送邮件前暂停，由请求人确认内容",
+   "en": "The agent pauses before sending an email and asks for confirmation"
+  },
+  "en": "aireview.en.2523966a.html"
+ },
+ "airunners": {
+  "zh": "airunners.zh.7411524b.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "运行环境：机房服务器和个人电脑",
+   "en": "Runtimes: servers and personal laptops"
+  },
+  "en": "airunners.en.a9a3c61b.html"
+ },
+ "airuns": {
+  "zh": "airuns.zh.aca32531.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "每个 Agent 的运行次数、Token 用量和费用",
+   "en": "Runs, tokens, and cost for every agent"
+  },
+  "en": "airuns.en.81ff7f2d.html"
+ },
+ "aiscope": {
+  "zh": "aiscope.zh.49106ccf.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "审批助理的操作权限：只勾选它需要的",
+   "en": "The approval agent’s permissions: only what it needs"
+  },
+  "en": "aiscope.en.bb36c66f.html"
+ },
+ "apprask": {
+  "zh": "apprask.zh.29f6d816.html",
+  "view": [
+   1155,
+   660
+  ],
+  "clip": [
+   255,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "让 Agent 修改审批流程",
+   "en": "Changing a flow with the agent"
+  },
+  "en": "apprask.en.d632ffd8.html"
+ },
+ "apprcenter": {
+  "zh": "apprcenter.zh.5cd78914.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "审批中心的待处理列表",
+   "en": "Pending requests in the approval center"
+  },
+  "en": "apprcenter.en.b8e0128f.html"
+ },
+ "apprdelegate": {
+  "zh": "apprdelegate.zh.7511d66d.html",
+  "view": [
+   1155,
+   1200
+  ],
+  "clip": [
+   243,
+   217,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "委托与待办交接",
+   "en": "Delegation and handover"
+  },
+  "en": "apprdelegate.en.ec8c6dbd.html"
+ },
+ "apprdoc": {
+  "zh": "apprdoc.zh.46510a9b.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "处理一张审批单",
+   "en": "Handling a request"
+  },
+  "en": "apprdoc.en.661e7df7.html"
+ },
+ "apprevents": {
+  "zh": "apprevents.zh.ad61b41f.html",
+  "view": [
+   1155,
+   1300
+  ],
+  "clip": [
+   243,
+   186,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "审批事件与外部数据源",
+   "en": "Approval events writing to an external system"
+  },
+  "en": "apprevents.en.c07f5a4e.html"
+ },
+ "apprflow": {
+  "zh": "apprflow.zh.63b87045.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "在线设计的审批流程",
+   "en": "An approval flow in the visual designer"
+  },
+  "en": "apprflow.en.5625de95.html"
+ },
+ "apprnode": {
+  "zh": "apprnode.zh.7fb5e363.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   255,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "审批人与表决规则",
+   "en": "Approvers and voting rules"
+  },
+  "en": "apprnode.en.4b9d0a48.html"
+ },
+ "apprrelease": {
+  "zh": "apprrelease.zh.916e0e94.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   128,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "启用前对比版本差异",
+   "en": "Comparing versions before enabling one"
+  },
+  "en": "apprrelease.en.0844fcbb.html"
+ },
+ "apprsim": {
+  "zh": "apprsim.zh.6b3f07e4.html",
+  "view": [
+   1155,
+   1000
+  ],
+  "clip": [
+   128,
+   80,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "模拟提交，查看审批路径",
+   "en": "Simulating a submission"
+  },
+  "en": "apprsim.en.fa738843.html"
+ },
+ "apprstep": {
+  "zh": "apprstep.zh.37b92f79.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   255,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "节点的字段权限",
+   "en": "Field access of one step"
+  },
+  "en": "apprstep.en.b075685d.html"
+ },
+ "auditdetail": {
+  "zh": "auditdetail.zh.d716b173.html",
+  "view": [
+   1155,
+   900
+  ],
+  "clip": [
+   255,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "一条日志的字段变更",
+   "en": "Field changes in one record"
+  },
+  "en": "auditdetail.en.a7764b8a.html"
+ },
+ "auditexport": {
+  "zh": "auditexport.zh.9fa18798.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "按条件筛选并导出",
+   "en": "Filtering and exporting"
+  },
+  "en": "auditexport.en.25c6a8a5.html"
+ },
+ "auditlogs": {
+  "zh": "auditlogs.zh.4d1197b5.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "审计日志列表",
+   "en": "Audit log"
+  },
+  "en": "auditlogs.en.f10dd775.html"
+ },
+ "auditsettings": {
+  "zh": "auditsettings.zh.209f839e.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "日志保留设置",
+   "en": "Retention settings"
+  },
+  "en": "auditsettings.en.374d5b27.html"
+ },
+ "authcli": {
+  "zh": "authcli.zh.8b7319b0.html",
+  "view": [
+   900,
+   600
+  ],
+  "clip": [
+   0,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "在浏览器中确认命令行登录",
+   "en": "Approving a CLI sign-in in the browser"
+  },
+  "en": "authcli.en.0333520b.html"
+ },
+ "authdevices": {
+  "zh": "authdevices.zh.d83ac4bc.html",
+  "view": [
+   1155,
+   1100
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "我的登录设备与通行密钥",
+   "en": "My signed-in devices and passkeys"
+  },
+  "en": "authdevices.en.8af5a6a1.html"
+ },
+ "authkeys": {
+  "zh": "authkeys.zh.57dab338.html",
+  "view": [
+   1155,
+   1600
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "创建个人 API 密钥并勾选权限",
+   "en": "Creating a personal API key and picking its permissions"
+  },
+  "en": "authkeys.en.f6307394.html"
+ },
+ "authldap": {
+  "zh": "authldap.zh.3df17bf7.html",
+  "view": [
+   1155,
+   1500
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "LDAP / Active Directory 设置与连接测试",
+   "en": "LDAP / Active Directory settings and connection test"
+  },
+  "en": "authldap.en.c74c656c.html"
+ },
+ "authmethods": {
+  "zh": "authmethods.zh.0735e360.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "系统设置里的登录方式",
+   "en": "Sign-in methods in system settings"
+  },
+  "en": "authmethods.en.ba4c1b5f.html"
+ },
+ "authsso": {
+  "zh": "authsso.zh.0bfd4713.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "接入企业 SSO",
+   "en": "Setting up enterprise SSO"
+  },
+  "en": "authsso.en.1ad3d62d.html"
+ },
+ "authusers": {
+  "zh": "authusers.zh.114f58ca.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "用户列表",
+   "en": "User list"
+  },
+  "en": "authusers.en.8c464e25.html"
+ },
+ "authverify": {
+  "zh": "authverify.zh.30a1da42.html",
+  "view": [
+   1155,
+   660
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "导出客户名单前的二次验证",
+   "en": "Step-up verification before exporting the customer list"
+  },
+  "en": "authverify.en.5f26a255.html"
+ },
+ "dbconnections": {
+  "zh": "dbconnections.zh.92b671ae.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "一个应用同时连接 main、erp 和 crm 三个数据库",
+   "en": "One app connected to three databases: main, erp, and crm"
+  },
+  "en": "dbconnections.en.9967cb4e.html"
+ },
+ "dbexplorer": {
+  "zh": "dbexplorer.zh.1a83a217.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "数据库浏览器：订单表的逻辑字段、类型和引用",
+   "en": "Database explorer: the orders table’s fields, types, and references"
+  },
+  "en": "dbexplorer.en.fff6c207.html"
+ },
+ "dbexternal": {
+  "zh": "dbexternal.zh.fb5527e1.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "ERP 的表由外部管理，应用只读写数据、不改结构",
+   "en": "ERP tables are managed externally: rows only, no schema changes"
+  },
+  "en": "dbexternal.en.e144c700.html"
+ },
+ "dbphysical": {
+  "zh": "dbphysical.zh.0ab48f55.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   150,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "物理结构：列、索引和外键",
+   "en": "Physical schema: columns, indexes, and foreign keys"
+  },
+  "en": "dbphysical.en.ee6eddb1.html"
+ },
+ "deployartifacts": {
+  "zh": "deployartifacts.zh.07c8fbe9.html",
+  "view": [
+   900,
+   600
+  ],
+  "clip": [
+   0,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "构建产物的版本",
+   "en": "Versions of a build artifact"
+  },
+  "en": "deployartifacts.en.66fd5ae1.html"
+ },
+ "deployhistory": {
+  "zh": "deployhistory.zh.8fec3866.html",
+  "view": [
+   900,
+   700
+  ],
+  "clip": [
+   0,
+   8,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "部署历史：失败的升级已还原",
+   "en": "Deployment history: a failed upgrade was restored"
+  },
+  "en": "deployhistory.en.6a41aea7.html"
+ },
+ "deployinstances": {
+  "zh": "deployinstances.zh.20378d23.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "应用实例：版本与运行状态",
+   "en": "Application instances: version and runtime status"
+  },
+  "en": "deployinstances.en.82b660ca.html"
+ },
+ "filecheck": {
+  "zh": "filecheck.zh.1b3ca554.html",
+  "view": [
+   1160,
+   860
+  ],
+  "clip": [
+   244,
+   188,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "存储检查：写入、读回、生成链接、删除逐步实测",
+   "en": "A disk check: write, read back, link, and delete, step by step"
+  },
+  "en": "filecheck.en.9fa5c094.html"
+ },
+ "filedisks": {
+  "zh": "filedisks.zh.0e128503.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "本地磁盘、S3 和阿里云 OSS 在同一应用并存",
+   "en": "Local disk, S3, and Alibaba Cloud OSS side by side in one app"
+  },
+  "en": "filedisks.en.bacc6a15.html"
+ },
+ "fileextract": {
+  "zh": "fileextract.zh.ee2fc71a.html",
+  "view": [
+   1440,
+   860
+  ],
+  "clip": [
+   517,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "PDF 手册提取出的文字，供搜索和 Agent 读取",
+   "en": "Text extracted from a PDF manual, ready for search and agents"
+  },
+  "en": "fileextract.en.06c91348.html"
+ },
+ "filepreview": {
+  "zh": "filepreview.zh.f377d8d5.html",
+  "view": [
+   1160,
+   1100
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "Word 合同直接在浏览器里预览",
+   "en": "A Word contract previewed right in the browser"
+  },
+  "en": "filepreview.en.9dee7d04.html"
+ },
+ "filerecord": {
+  "zh": "filerecord.zh.394cd01a.html",
+  "view": [
+   1160,
+   800
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "订单上的合同附件，只有能看订单的人才能下载",
+   "en": "Contract files on an order, downloadable only by people who can view it"
+  },
+  "en": "filerecord.en.386cc2d9.html"
+ },
+ "flowchildren": {
+  "zh": "flowchildren.zh.3864902d.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "生产、质检、物流并行推进，全部完成后才发货",
+   "en": "Production, QA, and logistics run in parallel; shipping waits for all three"
+  },
+  "en": "flowchildren.en.6d55d3a9.html"
+ },
+ "flowhistory": {
+  "zh": "flowhistory.zh.dd0c428c.html",
+  "view": [
+   900,
+   600
+  ],
+  "clip": [
+   0,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "一张订单从草稿到回款的完整流转记录",
+   "en": "One order’s full history, from draft to paid"
+  },
+  "en": "flowhistory.en.6ea7aff4.html"
+ },
+ "flowmap": {
+  "zh": "flowmap.zh.5efe5b3d.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "销售订单的状态、流转条件和超时规则",
+   "en": "A sales order’s states, transitions, and overdue rules"
+  },
+  "en": "flowmap.en.08043c8f.html"
+ },
+ "hafix": {
+  "zh": "hafix.zh.c6f3ab97.html",
+  "view": [
+   1160,
+   900
+  ],
+  "clip": [
+   244,
+   280,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "检查项给出可直接复制的修复配置",
+   "en": "Each finding comes with a configuration you can copy"
+  },
+  "en": "hafix.en.9a9030ed.html"
+ },
+ "haready": {
+  "zh": "haready.zh.733807fa.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "集群就绪检查：11 项通过，1 项建议确认",
+   "en": "Cluster readiness: 11 checks passed, one to confirm"
+  },
+  "en": "haready.en.c83b7fc6.html"
+ },
+ "jobqueue": {
+  "zh": "jobqueue.zh.35498ae5.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "后台队列：排队、执行中和失败的任务数",
+   "en": "Background queues: waiting, active, and failed jobs"
+  },
+  "en": "jobqueue.en.81b6b010.html"
+ },
+ "jobruns": {
+  "zh": "jobruns.zh.33e834c6.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "执行记录：耗时、触发方式，失败后重跑成功",
+   "en": "Run history: duration and trigger; a failed run succeeds after a rerun"
+  },
+  "en": "jobruns.en.4dc62a48.html"
+ },
+ "jobschedules": {
+  "zh": "jobschedules.zh.dec5d0ce.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "定时任务：对账、提醒、同步，何时运行一目了然",
+   "en": "Scheduled jobs: statements, reminders, and syncs, with their next run"
+  },
+  "en": "jobschedules.en.8a379c1b.html"
+ },
+ "jobtask": {
+  "zh": "jobtask.zh.ab8b155e.html",
+  "view": [
+   1160,
+   870
+  ],
+  "clip": [
+   244,
+   158,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "单个任务：运行规则、并发策略和最近执行",
+   "en": "One job: its schedule, overlap rule, and recent runs"
+  },
+  "en": "jobtask.en.15bf8447.html"
+ },
+ "knowledgehome": {
+  "zh": "knowledgehome.zh.5b2f2676.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "知识库：制度、产品手册和客服资料分空间管理",
+   "en": "Knowledge base: policies, product manuals, and service guides in separate spaces"
+  },
+  "en": "knowledgehome.en.0dcb973e.html"
+ },
+ "knowledgereview": {
+  "zh": "knowledgereview.zh.373b7b7a.html",
+  "view": [
+   1440,
+   860
+  ],
+  "clip": [
+   517,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "审批助理提议修改制度，等人审阅后生效",
+   "en": "An agent proposes a policy change; a person reviews it first"
+  },
+  "en": "knowledgereview.en.601c7df9.html"
+ },
+ "knowledgesearch": {
+  "zh": "knowledgesearch.zh.df37ab21.html",
+  "view": [
+   1440,
+   860
+  ],
+  "clip": [
+   517,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "跨空间搜索，结果直达对应章节",
+   "en": "Search across spaces, down to the section"
+  },
+  "en": "knowledgesearch.en.50c3e9ff.html"
+ },
+ "knowledgespace": {
+  "zh": "knowledgespace.zh.34802a1a.html",
+  "view": [
+   1440,
+   860
+  ],
+  "clip": [
+   270,
+   116,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "按部门、角色和成员设置谁能阅读、提议和编辑",
+   "en": "Set who can read, propose, or edit by department, role, or person"
+  },
+  "en": "knowledgespace.en.3dfceacb.html"
+ },
+ "knowledgeversions": {
+  "zh": "knowledgeversions.zh.96d4d92c.html",
+  "view": [
+   1440,
+   860
+  ],
+  "clip": [
+   517,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "历史版本对比：谁在什么时候改了哪一条",
+   "en": "Version history: who changed which rule, and when"
+  },
+  "en": "knowledgeversions.en.d57425d7.html"
+ },
+ "maildraft": {
+  "zh": "maildraft.zh.fbe07713.html",
+  "view": [
+   1520,
+   1000
+  ],
+  "clip": [
+   583,
+   176,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "销售助理写好回复草稿，等本人核对后发送",
+   "en": "The sales agent drafted a reply; the owner reviews it and sends"
+  },
+  "en": "maildraft.en.e0e3adfa.html"
+ },
+ "mailinbox": {
+  "zh": "mailinbox.zh.ac3360cd.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "邮箱：左侧收件箱，右侧是客户往来会话",
+   "en": "Mail: the inbox on the left, a customer thread on the right"
+  },
+  "en": "mailinbox.en.d219ca7a.html"
+ },
+ "mailorder": {
+  "zh": "mailorder.zh.49b39b2e.html",
+  "view": [
+   1280,
+   600
+  ],
+  "clip": [
+   380,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "订单详情里直接看到和客户的往来邮件",
+   "en": "Customer threads right inside the order"
+  },
+  "en": "mailorder.en.cf5bf9bd.html"
+ },
+ "mailsend": {
+  "zh": "mailsend.zh.c0f3554e.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "发送记录：定时、单发和群发",
+   "en": "Sends: scheduled, single, and bulk"
+  },
+  "en": "mailsend.en.dbab7022.html"
+ },
+ "mailsync": {
+  "zh": "mailsync.zh.36518848.html",
+  "view": [
+   1160,
+   860
+  ],
+  "clip": [
+   244,
+   150,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "同步日志：中断后从断点继续，不重不漏",
+   "en": "Sync log: an interrupted run resumes where it stopped"
+  },
+  "en": "mailsync.en.e20a1666.html"
+ },
+ "mailteam": {
+  "zh": "mailteam.zh.7840a70e.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "团队邮箱：主管只读查看全组和客户的往来",
+   "en": "Team mailboxes: leads read the whole team’s customer mail"
+  },
+  "en": "mailteam.en.ea3677aa.html"
+ },
+ "multiapps": {
+  "zh": "multiapps.zh.8da94ea4.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "我的应用：托管应用与外部系统集中在一处",
+   "en": "My Apps: hosted apps and external systems in one place"
+  },
+  "en": "multiapps.en.38d4f63d.html"
+ },
+ "multinodes": {
+  "zh": "multinodes.zh.87796ff4.html",
+  "view": [
+   900,
+   600
+  ],
+  "clip": [
+   0,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "运行节点与守护进程状态",
+   "en": "Runtime nodes and daemon status"
+  },
+  "en": "multinodes.en.207b19cf.html"
+ },
+ "multiportal": {
+  "zh": "multiportal.zh.872bd425.html",
+  "view": [
+   900,
+   600
+  ],
+  "clip": [
+   0,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "备件库存门户与门户切换",
+   "en": "Spare Parts portal with the portal switcher open"
+  },
+  "en": "multiportal.en.2dd04257.html"
+ },
+ "multirole": {
+  "zh": "multirole.zh.28f376af.html",
+  "view": [
+   900,
+   900
+  ],
+  "clip": [
+   0,
+   262,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "按角色授权门户、页面与业务操作",
+   "en": "Portal, page and operation access per role"
+  },
+  "en": "multirole.en.e7fb8d9c.html"
+ },
+ "multisso": {
+  "zh": "multisso.zh.a1d0df9d.html",
+  "view": [
+   900,
+   600
+  ],
+  "clip": [
+   0,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "应用切换：角色仍由各应用自己管理",
+   "en": "App switcher: roles stay with each app"
+  },
+  "en": "multisso.en.fef330a4.html"
+ },
+ "notifychannels": {
+  "zh": "notifychannels.zh.4fbca8f0.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "通知渠道：站内信、浏览器推送、邮件、群机器人和短信",
+   "en": "Channels: inbox, web push, email, chat groups, and SMS"
+  },
+  "en": "notifychannels.en.0ab53a5e.html"
+ },
+ "notifyinbox": {
+  "zh": "notifyinbox.zh.d3421460.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "站内信：订单审批、付款、发货和库存提醒集中在一处",
+   "en": "The inbox: approvals, payments, shipments, and stock alerts in one place"
+  },
+  "en": "notifyinbox.en.06456744.html"
+ },
+ "notifylogs": {
+  "zh": "notifylogs.zh.a2924adc.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "发送记录：短信超时失败，可查看原因并重试",
+   "en": "The delivery log: an SMS timed out and can be retried"
+  },
+  "en": "notifylogs.en.95c2248a.html"
+ },
+ "notifyprefs": {
+  "zh": "notifyprefs.zh.ccf8e980.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "个人接收偏好：每类通知选渠道，关键通知必收",
+   "en": "Personal preferences: pick channels per notification; required ones stay on"
+  },
+  "en": "notifyprefs.en.bbcaf774.html"
+ },
+ "notifytemplates": {
+  "zh": "notifytemplates.zh.23ee9941.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   260,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "编辑通知模板，按渠道和语言预览",
+   "en": "Editing a notification template, by channel and language"
+  },
+  "en": "notifytemplates.en.2e349312.html"
+ },
+ "orgchart": {
+  "zh": "orgchart.zh.ff000f68.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "组织架构图",
+   "en": "Org chart"
+  },
+  "en": "orgchart.en.3c044d1e.html"
+ },
+ "orgimport": {
+  "zh": "orgimport.zh.71d290b4.html",
+  "view": [
+   1155,
+   600
+  ],
+  "clip": [
+   255,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "从 Excel 导入前的预检结果",
+   "en": "Checks before an Excel import"
+  },
+  "en": "orgimport.en.642d665b.html"
+ },
+ "orglog": {
+  "zh": "orglog.zh.9e9e598a.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "组织变更记录",
+   "en": "Organization change log"
+  },
+  "en": "orglog.en.c43151cf.html"
+ },
+ "orgloop": {
+  "zh": "orgloop.zh.5c1d9f5c.html",
+  "view": [
+   1155,
+   640
+  ],
+  "clip": [
+   128,
+   20,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "选择直属上级时拦截循环汇报",
+   "en": "Loop check when choosing a direct manager"
+  },
+  "en": "orgloop.en.2abf4591.html"
+ },
+ "orgmembers": {
+  "zh": "orgmembers.zh.6e254d38.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "部门与成员",
+   "en": "Departments and members"
+  },
+  "en": "orgmembers.en.a3c2150b.html"
+ },
+ "orgreport": {
+  "zh": "orgreport.zh.4dbe0de5.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "汇报关系：实线与虚线",
+   "en": "Reporting lines, solid and dashed"
+  },
+  "en": "orgreport.en.ea9659e7.html"
+ },
+ "permagents": {
+  "zh": "permagents.zh.4f83d726.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "业务 Agent 的权限范围",
+   "en": "Permission scope of an agent"
+  },
+  "en": "permagents.en.0c4eb5ad.html"
+ },
+ "permcheck": {
+  "zh": "permcheck.zh.90cc1d6c.html",
+  "view": [
+   1155,
+   1500
+  ],
+  "clip": [
+   243,
+   470,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "逐层检查一项权限",
+   "en": "Checking one permission layer by layer"
+  },
+  "en": "permcheck.en.6287340d.html"
+ },
+ "permfields": {
+  "zh": "permfields.zh.c599f9b2.html",
+  "view": [
+   1155,
+   640
+  ],
+  "clip": [
+   128,
+   20,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "「订单 · 编辑」的字段权限",
+   "en": "Field permissions of \"Orders · Edit\""
+  },
+  "en": "permfields.en.8df36829.html"
+ },
+ "permops": {
+  "zh": "permops.zh.0f3cddee.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "角色的业务操作权限",
+   "en": "Business operations of a role"
+  },
+  "en": "permops.en.7325fece.html"
+ },
+ "permreview": {
+  "zh": "permreview.zh.c709cd5f.html",
+  "view": [
+   1155,
+   800
+  ],
+  "clip": [
+   243,
+   58,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "保存前检查权限变更",
+   "en": "Reviewing permission changes before saving"
+  },
+  "en": "permreview.en.b3aef932.html"
+ },
+ "permrows": {
+  "zh": "permrows.zh.28785393.html",
+  "view": [
+   1155,
+   1000
+  ],
+  "clip": [
+   243,
+   212,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "「订单 · 查看」的数据范围",
+   "en": "Record scope of \"Orders · View\""
+  },
+  "en": "permrows.en.b0974406.html"
+ },
+ "permrules": {
+  "zh": "permrules.zh.3837af19.html",
+  "view": [
+   1155,
+   1100
+  ],
+  "clip": [
+   243,
+   219,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "默认访问范围",
+   "en": "Default access"
+  },
+  "en": "permrules.en.e8c06ebb.html"
+ },
+ "permshare": {
+  "zh": "permshare.zh.ffbb5ac3.html",
+  "view": [
+   1155,
+   1000
+  ],
+  "clip": [
+   255,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "共享规则",
+   "en": "A sharing rule"
+  },
+  "en": "permshare.en.d6369e9e.html"
+ },
+ "plugcommands": {
+  "zh": "plugcommands.zh.7325dddc.html",
+  "view": [
+   970,
+   780
+  ],
+  "clip": [
+   58,
+   60,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "启用一个插件只需一条命令",
+   "en": "One command enables a plugin"
+  },
+  "en": "plugcommands.en.3da5aac6.html"
+ },
+ "pluglist": {
+  "zh": "pluglist.zh.452a8e0c.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "插件：内置能力以插件提供，按需启用",
+   "en": "Plugins: built-in capabilities, enabled as you need them"
+  },
+  "en": "pluglist.en.8a3b39b6.html"
+ },
+ "pluglocale": {
+  "zh": "pluglocale.zh.f6df28db.html",
+  "view": [
+   1160,
+   780
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "同一个页面切换到日语，插件文案一并翻译",
+   "en": "The same page in Japanese, plugin text included"
+  },
+  "en": "pluglocale.en.c9b5fb64.html"
+ },
+ "poster": {
+  "zh": "poster.zh.91c27a86.html",
+  "view": [
+   1440,
+   810
+  ],
+  "clip": [
+   0,
+   0,
+   1440,
+   810
+  ],
+  "alt": {
+   "zh": "Coding Agent 和它搭建的销售看板",
+   "en": "A coding agent beside the sales dashboard it built"
+  },
+  "en": "poster.en.50060393.html"
+ },
+ "printlist": {
+  "zh": "printlist.zh.fce84f51.html",
+  "view": [
+   1160,
+   800
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "勾选多张订单，一次生成全部对账单",
+   "en": "Select several orders and print every statement at once"
+  },
+  "en": "printlist.en.1c5269b0.html"
+ },
+ "printmenu": {
+  "zh": "printmenu.zh.e3dedbd6.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "在订单上选择模板，直接打印或导出",
+   "en": "Pick a template on the order, then print or export"
+  },
+  "en": "printmenu.en.0223f03d.html"
+ },
+ "printresult": {
+  "zh": "printresult.zh.c6aa25dc.html",
+  "view": [
+   1160,
+   1100
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "用同一模板生成的订单确认单",
+   "en": "The order confirmation generated from that template"
+  },
+  "en": "printresult.en.c4961fd4.html"
+ },
+ "printtemplate": {
+  "zh": "printtemplate.zh.428d6ef4.html",
+  "view": [
+   1160,
+   1100
+  ],
+  "clip": [
+   244,
+   72,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "在 Word 里做模板，花括号里是订单字段",
+   "en": "A Word template with order fields in curly braces"
+  },
+  "en": "printtemplate.en.c8c89b76.html"
+ },
+ "studioaccept": {
+  "zh": "studioaccept.zh.85904161.html",
+  "view": [
+   1130,
+   860
+  ],
+  "clip": [
+   230,
+   56,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "待验收的任务：交付报告、验收标准和测试环境",
+   "en": "An issue awaiting acceptance: delivery report, criteria and preview"
+  },
+  "en": "studioaccept.en.6132039d.html"
+ },
+ "studiodirectory": {
+  "zh": "studiodirectory.zh.32926108.html",
+  "view": [
+   1130,
+   860
+  ],
+  "clip": [
+   230,
+   56,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "企业应用目录：负责人、版本、质量和运行环境",
+   "en": "App directory: owner, version, quality and environment"
+  },
+  "en": "studiodirectory.en.fdae4c49.html"
+ },
+ "studioefficiency": {
+  "zh": "studioefficiency.zh.bc846a0e.html",
+  "view": [
+   1130,
+   860
+  ],
+  "clip": [
+   230,
+   247,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "交付效率：完成任务、Agent 耗时、人工等待和成功率",
+   "en": "Delivery efficiency: issues completed, agent time, waiting and success rate"
+  },
+  "en": "studioefficiency.en.ac34ef1e.html"
+ },
+ "studioknowledge": {
+  "zh": "studioknowledge.zh.52a0ae48.html",
+  "view": [
+   1130,
+   900
+  ],
+  "clip": [
+   230,
+   268,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "知识库：业务规则供人和 Agent 共同查阅",
+   "en": "Knowledge base: business rules for people and agents"
+  },
+  "en": "studioknowledge.en.fb7d8e2f.html"
+ },
+ "studiomemory": {
+  "zh": "studiomemory.zh.c2387f6c.html",
+  "view": [
+   1130,
+   900
+  ],
+  "clip": [
+   230,
+   228,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "项目记忆：验收和修复中学到的经验",
+   "en": "Project memory: lessons from acceptance and fixes"
+  },
+  "en": "studiomemory.en.59732988.html"
+ },
+ "studiomobile": {
+  "zh": "studiomobile.zh.40d22f41.html",
+  "view": [
+   390,
+   780
+  ],
+  "clip": [
+   0,
+   0,
+   390,
+   780
+  ],
+  "alt": {
+   "zh": "在手机上验收任务",
+   "en": "Accepting an issue on a phone"
+  },
+  "en": "studiomobile.en.7d8e9eb4.html"
+ },
+ "studioquality": {
+  "zh": "studioquality.zh.c7a5011a.html",
+  "view": [
+   1130,
+   1500
+  ],
+  "clip": [
+   230,
+   526,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "质量模块：五个维度的检测结果和跟进任务",
+   "en": "Quality: results in five dimensions and follow-up issues"
+  },
+  "en": "studioquality.en.6cacff6a.html"
+ },
+ "studioqueue": {
+  "zh": "studioqueue.zh.9e554686.html",
+  "view": [
+   1130,
+   860
+  ],
+  "clip": [
+   230,
+   56,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "Agent 队列：Claude Code、Codex 和 OpenCode 并行推进任务",
+   "en": "Agent queue: Claude Code, Codex and OpenCode working in parallel"
+  },
+  "en": "studioqueue.en.7918c45c.html"
+ },
+ "studiorelease": {
+  "zh": "studiorelease.zh.e5678fd7.html",
+  "view": [
+   1130,
+   860
+  ],
+  "clip": [
+   230,
+   236,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "发布：从预览、测试到生产的版本和待发布任务",
+   "en": "Releases: versions from preview to production and issues waiting to ship"
+  },
+  "en": "studiorelease.en.ea0140c7.html"
+ },
+ "studiorequest": {
+  "zh": "studiorequest.zh.11648d2c.html",
+  "view": [
+   1394,
+   1300
+  ],
+  "clip": [
+   494,
+   56,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "用日常语言提需求，Agent 追问后整理成任务和验收标准",
+   "en": "Describe a need in plain words; the agent asks, then drafts an issue with acceptance criteria"
+  },
+  "en": "studiorequest.en.e0a69182.html"
+ },
+ "studiosession": {
+  "zh": "studiosession.zh.44892bd0.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "我的会话：和 Agent 讨论需求，任务进展就在旁边",
+   "en": "My sessions: discuss a request with an agent, with its issues alongside"
+  },
+  "en": "studiosession.en.cf06e2b1.html"
+ },
+ "studioskills": {
+  "zh": "studioskills.zh.35693a24.html",
+  "view": [
+   1130,
+   860
+  ],
+  "clip": [
+   230,
+   56,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "技能：团队规范，每次开工自动带上",
+   "en": "Skills: team standards loaded on every run"
+  },
+  "en": "studioskills.en.4f3ec55c.html"
+ },
+ "studioworkflow": {
+  "zh": "studioworkflow.zh.530c946b.html",
+  "view": [
+   1130,
+   1000
+  ],
+  "clip": [
+   230,
+   232,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "执行流程：轻量、标准和多角色流程",
+   "en": "Workflows: lightweight, standard and multi-role"
+  },
+  "en": "studioworkflow.en.16a99193.html"
+ },
+ "tenantcreate": {
+  "zh": "tenantcreate.zh.e418c60b.html",
+  "view": [
+   900,
+   600
+  ],
+  "clip": [
+   0,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "新租户已开通：独立实例、单点登录、许可证与管理员依次就绪",
+   "en": "A new tenant provisioned: dedicated instance, sign-on, license and administrators"
+  },
+  "en": "tenantcreate.en.9d639761.html"
+ },
+ "tenantdetail": {
+  "zh": "tenantdetail.zh.b6f202cc.html",
+  "view": [
+   900,
+   600
+  ],
+  "clip": [
+   0,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "租户详情：独立的域名、实例、数据库与存储",
+   "en": "Tenant detail: its own domain, instance, database and storage"
+  },
+  "en": "tenantdetail.en.46833a04.html"
+ },
+ "tenantlist": {
+  "zh": "tenantlist.zh.6549963c.html",
+  "view": [
+   1280,
+   800
+  ],
+  "clip": [
+   0,
+   0,
+   1280,
+   800
+  ],
+  "alt": {
+   "zh": "租户管理：每个客户的套餐、节点、门户、版本与状态",
+   "en": "Tenants: plan, node, portals, version and status of each customer"
+  },
+  "en": "tenantlist.en.a59cd408.html"
+ },
+ "tenantupgrade": {
+  "zh": "tenantupgrade.zh.c18d1d44.html",
+  "view": [
+   900,
+   600
+  ],
+  "clip": [
+   0,
+   0,
+   900,
+   600
+  ],
+  "alt": {
+   "zh": "分批升级：先备份，失败的租户自动还原",
+   "en": "Upgrading in batches: backed up first, a failed tenant is restored"
+  },
+  "en": "tenantupgrade.en.a92c95d3.html"
+ }
+}

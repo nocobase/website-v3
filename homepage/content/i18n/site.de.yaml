@@ -11,6 +11,7 @@ notes: |-
   purchase request = Bestellanforderung；PO = Bestellung；joiner = neue Mitarbeitende；leaver = ausscheidende Mitarbeitende；
   joiners & leavers = Ein- und Austritte；skills = Skills
 strings:
+  "017": Docs
   "033": Mit einem Agenten-Team mehr Kundenprojekte umsetzen
   "036": Alle Lösungen
   "046": Partnerschaften, Produktfragen und Support
@@ -97,3 +98,47 @@ strings:
   "128": IT-Asset-Management. Agenten kümmern sich um Geräte, Beschaffung und Lizenzen
   "129": Content und Wachstum. Agenten betreuen Ihre Inhalte
   "130": Support-Tickets. Agenten sortieren, recherchieren und entwerfen Antworten
+  "131": Das Open-Source-Fundament für Unternehmenssoftware mit KI
+  "132": Identität und Zusammenarbeit
+  "133": Authentifizierung
+  "134": Rollen und Rechte
+  "135": Organisation
+  "136": Freigaben
+  "137": E-Mail und Benachrichtigungen
+  "138": Daten, KI und Automatisierung
+  "139": Datenbank
+  "140": Speicher und Dateien
+  "141": KI und Agenten
+  "142": Automatisierung und Jobs
+  "143": Architektur, Erweiterungen und Betrieb
+  "144": Plugins und Erweiterbarkeit
+  "145": Mehrere Apps und Mandanten
+  "146": Audit und Hochverfügbarkeit
+  "147": Alle Funktionen
+  "148": Das Open-Source-Fundament für Unternehmenssoftware mit KI.
+  "149": Schnellstart · NocoBase
+  "150": Vertriebs-CRM mit Agenten, die jeden Lead und jeden Deal nachverfolgen
+  "151": IT-Asset-Management mit Agenten für Geräte, Beschaffung und Lizenzen
+  "152": Agentengestützte Abläufe für Content und Wachstum
+  "153": Support-Desk mit Agenten, die Tickets vorsortieren, prüfen und Antworten entwerfen
+  "154": Funktionen
+  "155": Identität &amp; Zugriff
+  "156": Audit-Logs
+  "157": Workflow &amp; Zusammenarbeit
+  "158": Datensatz-Lebenszyklen
+  "160": E-Mail
+  "161": Daten &amp; Dateien
+  "162": Dateispeicher
+  "163": Vorlagendruck
+  "164": KI
+  "165": Fach-Agenten
+  "166": Wissensdatenbank
+  "167": Entwicklung &amp; Erweiterung
+  "168": Plugins &amp; Eject
+  "169": Agentenfreundliche Codebasis
+  "170": Jobs &amp; Messaging
+  "171": Multi-App &amp; Betrieb
+  "172": Multi-Portal &amp; Multi-App
+  "173": Mandantenfähigkeit
+  "174": Deployment &amp; Upgrades
+  "175": Hochverfügbarkeit

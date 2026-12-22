@@ -5,7 +5,7 @@ notes: |-
   business systems = hệ thống nghiệp vụ；open source = mã nguồn mở；self-hosted = tự triển khai；at a glance = rõ ràng trong nháy mắt
   页面用语：partner = đối tác；consultant = tư vấn viên；channel distribution = phân phối；My issues 等产品界面名称照英文
 title: Chương trình đối tác NocoBase — Bàn giao nhiều dự án khách hàng hơn với đội agent
-description: "Trở thành đối tác NocoBase: hoa hồng phân phối 15%–40%, doanh thu dịch vụ 100% thuộc về bạn. Dựa trên Core, Studio và Solution, tư vấn viên tập trung vào nhu cầu khách hàng, việc phát triển giao cho đội agent, nhiều dự án chạy cùng lúc."
+description: "Trở thành đối tác NocoBase: hoa hồng phân phối 15%–40% tích lũy trọn đời, doanh thu dịch vụ 100% thuộc về bạn. Trên nền móng mã nguồn mở NocoBase, kết hợp Studio và ứng dụng mã nguồn mở, đội agent triển khai song song nhiều dự án khách hàng."
 strings:
   "000": Chương trình đối tác
   "001": AI đã thay đổi cách bàn giao phần mềm. <span class="m">Hãy biến nó thành công việc kinh doanh của bạn.</span>
@@ -14,18 +14,18 @@ strings:
   "004": Tìm đối tác
   "005": Hoa hồng phân phối
   "006": Cách tích lũy
-  "007": Tích lũy trọn đời, chỉ tăng không giảm
+  "007": Trọn đời, chỉ tăng không giảm
   "008": Doanh thu dịch vụ
   "009": 100% thuộc về bạn
   "010": Code bàn giao
-  "011": Thuộc về khách hàng, bảo trì lâu dài
+  "011": Của khách hàng, dễ bảo trì
   "012": Bàn giao trong thời đại AI
   "013": "Quy mô dự án không còn phụ thuộc vào số người, "
   "014": mà vào năng lực phán đoán nghiệp vụ của bạn.
   "015": AI khiến việc viết code trở nên rẻ. Điều khách hàng thực sự sẵn sàng trả tiền là chuyên gia hiểu nghiệp vụ, cùng một hệ thống vận hành ổn định sau khi lên production và tiếp tục phát triển lâu dài. Đó chính là giá trị cốt lõi mà đối tác mang lại.
-  "016": Mô hình bàn giao truyền thống
+  "016": Bàn giao truyền thống
   "017": Mở rộng bằng cách thêm người
-  "018": Bàn giao trên NocoBase 3
+  "018": Với NocoBase 3
   "019": Mở rộng bằng năng lực phán đoán nghiệp vụ
   "020": Năng lực bàn giao
   "021": Số dự án bị giới hạn bởi quy mô đội lập trình
@@ -92,7 +92,7 @@ strings:
   "083": Mang theo yêu cầu thực tế tham gia đào tạo thực chiến, nắm vững cách điều phối agent, nghiệm thu bản xem trước và phát hành có kiểm soát trong Studio.
   "084": Hỗ trợ bán hàng
   "085": Cung cấp tài liệu tiền bán hàng, case study, phân tích đối thủ và môi trường demo; dự án trọng điểm có hỗ trợ và demo chung từ hãng.
-  "086": Hỗ trợ kỹ thuật từ hãng
+  "086": Hỗ trợ kỹ thuật
   "087": Mở kênh hỗ trợ riêng, đối tác hạng cao được ưu tiên phản hồi; nhận trước phiên bản Core mới, ghi chú cập nhật và gói kỹ năng đi kèm.
   "088": Giới thiệu khách hàng
   "089": Phân phối khách hàng tiềm năng chính xác theo khu vực, ngành, ngôn ngữ và loại dịch vụ, bàn giao cho khách hệ thống nghiệp vụ xây trên NocoBase.
@@ -108,7 +108,7 @@ strings:
   "099": Chủ yếu là tài liệu công khai
   "100": Chương trình đào tạo và chứng nhận riêng
   "101": Hoa hồng
-  "102": Kích hoạt quyền lợi hoa hồng sau khi bán giấy phép thương mại đầu tiên
+  "102": Kích hoạt sau khi bán giấy phép thương mại đầu tiên
   "103": Xếp hạng theo doanh số tích lũy trọn đời, từ 15%, tối đa 40%, chỉ tăng không giảm
   "104": Chứng nhận đối tác
   "105": Có mặt trong danh bạ đối tác
@@ -188,3 +188,83 @@ strings:
   "179": Thông tin khác bạn muốn đội ngũ đối tác biết
   "180": Với 25K sao trên GitHub, NocoBase đang phục vụ nhiều doanh nghiệp, cơ quan chính phủ và trường đại học trên toàn cầu — nay cùng bước sang thời đại AI.
   "181": NocoCRM, NocoITAM, NocoReach, NocoSupport đều mã nguồn mở, tùy biến theo nhu cầu khách hàng trên nền có sẵn, nhanh hơn nhiều so với làm từ đầu.
+  "182": AI thay đổi cách bàn giao phần mềm.
+  "183": Cơ hội kinh doanh cho bạn.
+  "184": Trước đây, nhận được bao nhiêu dự án tùy vào số lập trình viên. Nay với NocoBase, tư vấn viên tập trung vào yêu cầu, giải pháp và nghiệm thu, còn phát triển, kiểm thử và triển khai giao cho đội agent, nhiều dự án chạy song song. Kinh nghiệm ngành và quan hệ khách hàng chính là lợi thế cốt lõi của bạn.
+  "185": Bàn giao trong thời đại AI
+  "186": Nhận thêm dự án mà không cần tuyển thêm.
+  "187": Viết code ngày càng rẻ. Khách hàng trả tiền cho người hiểu nghiệp vụ, và cho một hệ thống đáng tin cậy, dễ thay đổi sau khi vận hành.
+  "188": Số dự án bị giới hạn bởi nhân lực phát triển
+  "189": Đội agent triển khai song song nhiều dự án, 24/7
+  "190": Báo giá theo ngày công, lợi nhuận bị bó buộc vào giờ làm
+  "191": Định giá theo module và kết quả, biên lợi nhuận cao hơn
+  "192": Sản phẩm bàn giao
+  "193": Cấu hình hộp đen hoặc code riêng lẻ, người khác khó tiếp nhận
+  "194": Mã nguồn trên nền móng chuẩn, dễ rà soát và nâng cấp
+  "195": Nằm trong đầu vài nhân viên lâu năm
+  "196": Đúc kết thành kỹ năng và kho tri thức, dùng ngay cho khách hàng sau
+  "197": Sau khi vận hành
+  "198": Chạy theo sự cố, khó thu phí bảo trì
+  "199": Agent lo nâng cấp và cải tiến, thành dịch vụ bảo trì hằng năm
+  "200": Bàn giao nhanh và ổn định hơn. Khách hàng yên tâm hơn.
+  "201": Nhiều dự án khách hàng cùng lúc
+  "202": Mỗi khách hàng có repository và bản xem trước riêng để góp ý và nghiệm thu trực tiếp. Mọi thay đổi đều qua kiểm thử tự động và review chéo giữa các model trước.
+  "203": Bắt đầu từ những gì có sẵn
+  "204": Hơn 30 tính năng dùng được ngay như xác thực, phân quyền, phê duyệt, cùng các ứng dụng mã nguồn mở như NocoCRM, NocoITAM có thể chỉnh sửa trực tiếp. Agent chỉ viết phần nghiệp vụ riêng của khách hàng.
+  "205": Bàn giao trọn vẹn
+  "206": Đội kỹ thuật của khách hàng có thể rà soát từng dòng mã nguồn. Quyền sở hữu rõ ràng, không bị khóa vào nhà cung cấp, nên dễ ký hợp đồng hơn.
+  "207": Tự triển khai và mã nguồn mở
+  "208": Hỗ trợ mạng nội bộ và model cục bộ, đáp ứng yêu cầu tuân thủ khắt khe. 25K sao trên GitHub, được nhiều doanh nghiệp, tổ chức và trường đại học trên thế giới sử dụng.
+  "209": Hình thức hợp tác
+  "210": Bốn hình thức hợp tác, tự do kết hợp.
+  "211": Phân phối
+  "212": Bán giấy phép thương mại NocoBase và nhận hoa hồng bậc thang theo doanh số tích lũy.
+  "213": Hoa hồng 15%–40%, chỉ tăng không giảm
+  "214": "Trả một lần, dùng vĩnh viễn, không giới hạn người dùng: khách hàng dễ mua"
+  "215": Có sẵn tài liệu bán hàng, môi trường demo và bảng so sánh đối thủ
+  "216": Dịch vụ triển khai
+  "217": Dùng Studio và đội agent để triển khai, tùy biến, tích hợp và đào tạo cho khách hàng.
+  "218": Doanh thu dịch vụ 100% thuộc về bạn
+  "219": Tự định giá theo dự án, theo module hoặc bảo trì hằng năm
+  "220": Thăng hạng theo số dự án đã vận hành; hạng cao được ưu tiên giới thiệu khách hàng
+  "221": Giải pháp ngành
+  "222": Đóng gói kinh nghiệm ngành thành giải pháp chuyên sâu, có sẵn agent nghiệp vụ riêng.
+  "223": Quyền sở hữu trí tuệ thuộc về bạn
+  "224": Phát triển một lần, bán cho nhiều khách hàng cùng ngành
+  "225": Được lên danh mục chính thức, cùng ra mắt và quảng bá
+  "226": Hệ sinh thái công nghệ
+  "227": Kết nối model, công cụ agent, hạ tầng đám mây hoặc connector với NocoBase.
+  "228": Dùng sớm các bản xem trước
+  "229": Phát hành kỹ năng, connector và thành phần UI cho lập trình viên và agent
+  "230": Cùng xây dựng giải pháp, tài liệu kỹ thuật và dự án tiêu biểu
+  "231": Cấp bậc và hỗ trợ
+  "232": Bắt đầu miễn phí. Càng gắn bó, càng được hỗ trợ nhiều.
+  "233": Ký kết miễn phí là có thể bắt đầu phân phối. Khi có giấy phép Professional, bạn có thể đăng ký trở thành đối tác chính thức.
+  "234": Đăng ký miễn phí, ký thỏa thuận phân phối
+  "235": Có giấy phép Professional, ký thỏa thuận đối tác
+  "236": 15%–40%, chỉ tăng không giảm
+  "237": Hỗ trợ bán hàng
+  "238": Tài liệu bán hàng, câu chuyện khách hàng, phân tích đối thủ và môi trường demo
+  "239": Có thể yêu cầu đội ngũ của hãng demo cho dự án trọng điểm
+  "240": Đào tạo
+  "241": Tài liệu công khai
+  "242": Đào tạo thực chiến riêng
+  "243": Kênh hỗ trợ riêng
+  "244": Giới thiệu khách hàng
+  "245": Hãng giới thiệu khách hàng tiềm năng
+  "246": Thương hiệu và tiếp thị
+  "247": Chứng nhận chính thức, có tên trong danh bạ đối tác
+  "248": Câu hỏi thường gặp
+  "249": Không cần tăng nhân lực phát triển. Tư vấn viên dẫn dắt yêu cầu và nghiệm thu trong Studio; nên có ít nhất một người phụ trách kỹ thuật để kiểm soát môi trường, tích hợp và phát hành.
+  "250": Có. Nhiều đối tác vừa phân phối giấy phép, vừa triển khai và bảo trì hằng năm; đối tác chuyên sâu một ngành còn xây dựng giải pháp ngành của riêng mình.
+  "251": Bạn hoặc khách hàng mua trực tiếp từ nhà cung cấp, NocoBase không cộng thêm phí. Hỗ trợ Claude Code, Codex, OpenCode và mọi model đám mây hoặc cục bộ.
+  "252": Đăng ký tham gia
+  "253": Bốn bước đến dự án đầu tiên.
+  "254": Giới thiệu đội ngũ, khu vực và hình thức hợp tác bạn muốn.
+  "255": Trao đổi và ký kết
+  "256": Cùng xác định khách hàng mục tiêu và kế hoạch năm đầu, rồi ký thỏa thuận.
+  "257": Đào tạo thực chiến
+  "258": Đưa một yêu cầu thực tế đến khi phát hành trong Studio.
+  "259": Bán hàng và bàn giao
+  "260": Phân phối giấy phép và thực hiện dự án khách hàng.
+  "261": "Hoặc gửi email trực tiếp đến "

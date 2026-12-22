@@ -4,8 +4,8 @@ notes: |-
   agent = agent；agent team = đội agent；coding agent = coding agent；business logic = logic nghiệp vụ；
   business systems = hệ thống nghiệp vụ；open source = mã nguồn mở；self-hosted = tự triển khai；at a glance = rõ ràng trong nháy mắt
   页面用语：issue = nhiệm vụ；coordinator agent = agent điều phối；sign-off = nghiệm thu；My sessions 等产品界面名称照英文
-title: NocoBase Studio — Agent tự thúc đẩy công việc. Đội ngũ làm chủ toàn cục.
-description: NocoBase Studio là không gian làm việc của NocoBase. Kết nối Claude Code, Codex và OpenCode trên nhiều thiết bị thành một đội agent 24/7 tự động phát triển, kiểm thử và review theo quy trình, trong khi con người định hướng và ra quyết định từ máy tính hoặc điện thoại.
+title: NocoBase Studio · Mọi phòng ban đều có thể phát triển phần mềm đáng tin cậy với AI.
+description: NocoBase Studio là nền tảng phát triển và bàn giao ứng dụng AI cấp doanh nghiệp, triển khai tập trung cùng nền móng NocoBase. Bộ phận IT thiết lập môi trường, phân quyền, tiêu chuẩn chất lượng và chính sách phát hành một lần để quá trình phát triển và triển khai hằng ngày vận hành tự động.
 strings:
   "000": Agent tự thúc đẩy công việc. <span class="m">Đội ngũ làm chủ toàn cục.</span>
   "002": Dùng thử trực tuyến
@@ -157,3 +157,468 @@ strings:
   "168": Community miễn phí
   "169": Gồm nhiệm vụ, đội agent, runtimes, hai quy trình tích hợp sẵn (rút gọn &amp; tiêu chuẩn) với kỹ năng cố định, kiểm tra CI &amp; review chéo giữa các model, nghiệm thu bản xem trước, kho tri thức/bộ nhớ dự án, phê duyệt trên điện thoại và phân quyền vai trò.
   "170": Hoặc bắt đầu trực tiếp với NocoBase Core
+  "173": Xem quy trình phát hành
+  "174": Triển khai tập trung
+  "175": Phòng ban đề xuất và trực tiếp nghiệm thu
+  "176": Đội CNTT thiết lập danh tính, mẫu, dữ liệu và chính sách phát hành. Trên điện thoại hoặc máy tính, quản lý bán hàng yêu cầu bộ phận tài chính duyệt đơn trên 100.000 USD.
+  "177": Trong môi trường thử nghiệm, đơn 100.000 USD đi theo quy trình cũ còn đơn 128.000 USD chuyển sang tài chính. Nếu chưa đúng, quản lý gửi lại để sửa.
+  "178": Nhiều dự án chạy song song suốt ngày đêm
+  "179": Quy trình duyệt, liên kết email và nhắc giao hàng được phát triển đồng thời. Claude Code, Codex và OpenCode làm việc trên các nhánh và môi trường riêng, chỉ thông báo khi cần quyết định.
+  "180": Kế hoạch chất lượng và kiểm thử hồi quy
+  "181": Nghiệm thu trước và tiếp tục kiểm tra sau khi phát hành
+  "182": Thay đổi nhỏ đi theo quy trình gọn. Quyền và phê duyệt được kiểm thử tự động và đánh giá chéo bằng mô hình từ các nhà cung cấp khác nhau. Bộ phận nghiệp vụ kiểm tra luồng, kỹ thuật kiểm tra cách triển khai. Sau phê duyệt, hệ thống tự triển khai và có thể quay lui.
+  "183": Đưa ngưỡng giá trị và quyền vào kế hoạch. Kiểm tra chức năng, quyền, hiệu suất, chất lượng mã và bảo mật hằng ngày, trước khi phát hành hoặc theo yêu cầu. Lỗi tự tạo nhiệm vụ xử lý.
+  "184": Phân tích
+  "185": Thời gian và chi phí dành cho việc gì?
+  "186": So sánh thời gian Agent làm việc, thời gian chờ con người và tỷ lệ làm lại. Xem số token và chi phí ước tính theo đơn giá mô hình cho từng dự án, người hoặc môi trường.
+  "187": Kinh nghiệm ở lại với nhóm khi đổi người hoặc mô hình
+  "188": Studio là tùy chọn. Giữ nguyên kho mã, mã nguồn và kiểm thử. Ứng dụng đã phát hành vẫn chạy độc lập khi ngừng dùng Studio.
+  "189": Dùng miễn phí dự án, nhiệm vụ, cộng tác với Agent, kiểm thử, đánh giá và nghiệm thu.
+  "190": Bổ sung quy trình nhiều vai trò, nghiệm thu nghiệp vụ và kỹ thuật, duyệt triển khai và kiểm soát chi phí.
+  "191": Bổ sung kế hoạch chất lượng, kiểm thử hồi quy tự động trước phát hành và quản lý phát hành qua nhiều môi trường.
+  "192": Các phòng ban gửi yêu cầu, nghiệm thu và tự động triển khai
+  "193": Bộ phận CNTT thiết lập môi trường và chính sách phát hành. Người dùng gửi yêu cầu từ máy tính hoặc điện thoại, dùng thử và nghiệm thu để hệ thống tự triển khai.
+  "194": Kiểm tra trước khi phát hành và kiểm thử liên tục sau đó
+  "195": Sau kiểm thử tự động và đánh giá chéo giữa các mô hình, nhóm nghiệp vụ và kỹ thuật nghiệm thu riêng. Kế hoạch chất lượng liên tục kiểm tra các tình huống chính và tạo nhiệm vụ khi có lỗi.
+  "196": Studio phân công theo thế mạnh của Claude Code, Codex và OpenCode trên nhiều thiết bị. Mỗi nhiệm vụ có nhánh và môi trường kiểm thử riêng.
+  "197": Kỹ năng lưu chuẩn phát triển, kho kiến thức lưu quy tắc nghiệp vụ. Kinh nghiệm nghiệm thu và sửa lỗi được lưu trong kho mã để Agent dùng cho lần sau.
+  "198": Bộ phận nghiệp vụ đề xuất và nghiệm thu thay đổi
+  "199": CNTT thiết lập môi trường, quyền và chính sách phát hành. Người dùng thử bản xem trước, yêu cầu chỉnh sửa hoặc nghiệm thu. Thay đổi đã duyệt được triển khai tự động theo chính sách.
+  "200": Kiểm thử lại quy trình chính sau mỗi thay đổi
+  "201": Sau kiểm thử tự động và đánh giá chéo giữa các mô hình, phụ trách nghiệp vụ và kỹ thuật nghiệm thu. Mô-đun chất lượng kiểm tra lại hằng ngày hoặc mỗi lần phát hành và tạo nhiệm vụ khi có lỗi.
+  "202": Kiểm soát toàn quy trình và mô-đun chất lượng riêng
+  "203": Quy trình chuẩn của Studio gồm đánh giá phương án, lập trình, đánh giá chéo giữa các mô hình và kiểm tra CI. Người phụ trách phát triển hợp nhất mã sau khi bên yêu cầu nghiệm thu.
+  "204": Mô-đun chất lượng kiểm tra chức năng, quyền, bảo mật, hiệu năng, chất lượng mã và trải nghiệm người dùng hằng ngày, khi phát hành hoặc theo yêu cầu.
+  "205": Xem quy trình chuẩn
+  "206": Tích lũy tiêu chuẩn, kiến thức và kinh nghiệm cho tổ chức
+  "207": Kỹ năng lưu chuẩn phát triển, kho kiến thức lưu quy tắc nghiệp vụ và bộ nhớ dự án lưu kinh nghiệm nghiệm thu và sửa lỗi. Thành viên và mô hình mới có thể tiếp tục công việc.
+  "208": Bộ phận nghiệp vụ yêu cầu và nghiệm thu thay đổi. Studio tự động triển khai.
+  "209": Kiểm tra quy trình nghiệp vụ chính trước khi phát hành
+  "210": Studio có thể tự động kiểm thử lại các tình huống nghiệp vụ chính trước mỗi lần phát hành. Nhóm có thể xem những kiểm thử không đạt và theo dõi tiến độ sửa lỗi.
+  "211": Trong quy trình chuẩn, một mô hình AI khác rà soát mã và các bài kiểm thử tự động được chạy trước khi bàn giao. Agent sửa lỗi và kiểm thử lại, giúp giảm công việc kiểm tra thủ công.
+  "212": Kết quả kiểm thử
+  "213": Quy trình chuẩn
+  "214": Nhiệm vụ của tôi
+  "215": Phát triển
+  "216": Nhiệm vụ
+  "217": Chất lượng
+  "218": Dự án
+  "219": Phát hành
+  "220": Môi trường được lưu trữ
+  "221": Hiệu quả bàn giao
+  "222": Mức sử dụng
+  "223": Quản lý Agent
+  "224": Môi trường
+  "225": Cài đặt
+  "226": Phiên tìm kiếm
+  "227": Tất cả
+  "228": Cần tôi
+  "229": Đang chạy
+  "230": Hôm nay
+  "231": Duyệt đơn và giao hàng
+  "232": Đang chờ bạn
+  "233": Phân tích thu tiền
+  "234": Cảnh báo tồn kho
+  "235": Đối soát đại lý
+  "236": Báo giá nhà cung cấp
+  "237": Hỗ trợ sau bán hàng
+  "238": Quyền của đội bán hàng
+  "239": Nhập đơn mua
+  "240": Mẫu báo giá
+  "241": Quét mã xuất kho
+  "242": Đã lưu trữ
+  "243": Đơn hàng
+  "244": Chờ nghiệm thu
+  "245": Đơn trên 100.000 ¥ cần phòng tài chính duyệt sau quản lý. Duyệt xong thì báo kho.
+  "246": Tính cả thuế không? Khi gửi lại có cần kiểm tra lại số tiền không?
+  "247": Đầu vào
+  "248": Đầu ra
+  "249": Tính cả thuế. Đúng 100.000 ¥ thì không cần duyệt thêm. Dùng số tiền mới nhất.
+  "250": Đã chạy 1 lệnh
+  "251": Quy tắc đã sẵn sàng trong bản xem trước. Hãy thử hai đơn này.
+  "252": Tổng sau thuế
+  "253": Quy trình duyệt
+  "254": Trưởng phòng bán hàng
+  "255": Tài chính
+  "256": Đang kiểm thử song song thông báo kho và gửi lại đơn.
+  "257": Đặt câu hỏi hoặc mô tả việc cần làm…
+  "258": Gửi
+  "259": xuống dòng
+  "260": Liên kết nhiệm vụ
+  "261": Duyệt tài chính đơn lớn
+  "262": Báo kho sau khi duyệt
+  "263": Kiểm thử gửi lại
+  "264": Xuất lịch sử duyệt theo tháng
+  "265": Backlog
+  "266": Hiện tổng sau thuế
+  "267": Đã hoàn thành
+  "268": Phiên
+  "269": Mô hình
+  "270": Dự án
+  "271": Bắt đầu
+  "272": Đã lưu đệm
+  "273": Chi phí
+  "274": Theo dõi
+  "275": Hỏi Agent
+  "276": Hiện tại
+  "277": Đã xác nhận yêu cầu
+  "278": Đã bắt đầu
+  "279": Agent thực hiện
+  "280": Chờ hợp nhất
+  "281": Cần bạn
+  "282": Hãy thử trong bản xem trước theo tiêu chí nghiệm thu. Báo cáo bàn giao ở bên dưới.
+  "283": Chấp nhận
+  "284": Trả lại
+  "285": Người yêu cầu
+  "286": Lin Yue
+  "287": Người phụ trách
+  "288": Chen Zhou
+  "289": Quy trình
+  "290": Đơn giản
+  "291": Thuộc tính khác
+  "292": Hoạt động
+  "293": Mô tả
+  "294": Mã và bản xem trước
+  "295": Lượt chạy
+  "296": Cuộc trò chuyện
+  "297": bản ghi hệ thống
+  "298": đã thay đổi trạng thái
+  "299": Thử đơn 100.000 ¥ và 128.000 ¥. Chỉ đơn thứ hai cần phòng tài chính duyệt.
+  "300": Nếu gửi lại, hệ thống có dùng số tiền mới không?
+  "301": Wang Min
+  "302": Tôi sẽ thêm kiểm thử giảm từ 128.000 ¥ xuống 90.000 ¥.
+  "303": Bình luận PM-5
+  "304": Ghi chú
+  "305": Kiểm soát chất lượng từ phát triển đến vận hành
+  "306": Chọn quy trình theo rủi ro. Thay đổi hệ thống trọng yếu được kiểm thử tự động và đánh giá chéo giữa các mô hình trước khi phụ trách nghiệp vụ và kỹ thuật nghiệm thu.
+  "307": Kiểm tra chức năng, quyền, bảo mật, hiệu năng, chất lượng mã và trải nghiệm người dùng theo lịch hoặc khi cần. Studio tạo nhiệm vụ để theo dõi tiến độ sửa lỗi và xu hướng chất lượng.
+  "308": Chạy kiểm thử
+  "309": Tổng quan
+  "310": Nhiệm vụ kiểm thử
+  "311": Kịch bản cốt lõi
+  "312": Việc theo dõi
+  "313": Chỉ số
+  "314": ngày
+  "315": Vấn đề đang mở
+  "316": Kỳ trước
+  "317": Vấn đề mới
+  "318": Vấn đề đã đóng
+  "319": Hằng ngày
+  "320": Tùy chỉnh
+  "321": Mở tác vụ kiểm thử
+  "322": Chức năng
+  "323": Có vấn đề
+  "324": Kết quả
+  "325": Thất bại
+  "326": Chưa xác minh
+  "327": Kiểm thử tự động
+  "328": Xem chi tiết
+  "329": Quyền
+  "330": Thành công
+  "331": Vượt quyền
+  "332": Bảo mật
+  "333": Lỗ hổng phụ thuộc
+  "334": Phụ thuộc
+  "335": Cao
+  "336": Hiệu năng
+  "337": Rủi ro hiệu năng
+  "338": Chất lượng mã
+  "339": Vấn đề chất lượng mã
+  "340": Trải nghiệm người dùng
+  "341": Quy trình
+  "342": Quy trình mới
+  "343": Kiểm thử chất lượng
+  "344": Xác nhận yêu cầu
+  "345": Người phụ trách bắt đầu
+  "346": Tích hợp sẵn · chỉ đọc
+  "347": Lập kế hoạch
+  "348": Lập trình
+  "349": Đánh giá chéo
+  "350": Kiểm tra CI
+  "351": Bàn giao
+  "352": Đề xuất phương án khi cần, triển khai, đánh giá bởi một mô hình khác và CI trước khi bàn giao.
+  "353": Nghiệm thu bàn giao
+  "354": Đã merge xong
+  "355": Khi người yêu cầu trả lại bàn giao, người phụ trách tiếp tục theo cùng quy trình.
+  "356": Nhiệm vụ mới
+  "357": Tìm nhiệm vụ…
+  "358": Tất cả dự án
+  "359": Bất kỳ chủ sở hữu nào
+  "360": Mọi người thực hiện
+  "361": Đã xếp hàng
+  "362": Đang chờ
+  "363": Trực tuyến
+  "364": T
+  "365": Kiểm thử
+  "366": Đang làm việc
+  "367": Hiện tại
+  "368": Kiểm thử gửi lại
+  "369": Tiếp theo
+  "370": Lập lịch đối soát
+  "371": Sau khi chạy xong rồi
+  "372": Vì sao phải chờ
+  "373": Thêm người nhận CC
+  "374": Đồng bộ kết quả
+  "375": I
+  "376": Tích hợp
+  "377": Kiểm tra xuất trùng
+  "378": Trả hàng theo lô
+  "379": Kho mặc định
+  "380": Xuất cảnh báo
+  "381": D
+  "382": Thu tiền theo vùng
+  "383": Gộp khách trùng
+  "384": Sửa quy tắc phân bổ
+  "385": Sửa mẫu báo giá
+  "386": Agent ghi lại kinh nghiệm và đọc lại trước khi bắt đầu việc mới.
+  "387": Kho mã
+  "388": Tìm trong bộ nhớ
+  "389": Phản hồi
+  "390": Tham khảo
+  "391": Ngưỡng sau thuế
+  "392": Tài chính chỉ duyệt khi vượt 100.000 ¥.
+  "393": Tính lại khi gửi lại
+  "394": Chọn quy trình theo số tiền mới.
+  "395": Quyền xuất
+  "396": Lọc chi tiết và tổng theo phòng ban.
+  "397": Kiểm thử ngưỡng
+  "398": Kiểm tra tại ngưỡng và chênh lệch ±0,01.
+  "399": Ngày xuất kho
+  "400": Đối soát theo ngày xuất, chia lô theo tháng.
+  "401": Đồng bộ ERP
+  "402": Trùng mã bên ngoài thì chỉ cập nhật trạng thái.
+  "403": Môi trường chạy
+  "404": Người yêu cầu
+  "405": C
+  "406": L
+  "407": W
+  "408": Số lần kiểm thử
+  "409": Tìm hiểu thêm
+  "410": Bộ phận CNTT thiết lập môi trường, quyền, mẫu và chính sách phát hành một lần. Các phòng ban gửi yêu cầu và nghiệm thu trong bản xem trước. Sau đó ứng dụng tự động triển khai theo chính sách và được quản lý trong danh mục doanh nghiệp.
+  "411": Đảm bảo chất lượng xuyên suốt
+  "412": Studio tích hợp nhiều quy trình. Thay đổi hệ thống cốt lõi phải qua kiểm thử tự động và đánh giá chéo giữa các mô hình trước khi người phụ trách nghiệp vụ và kỹ thuật nghiệm thu.
+  "413": Mô-đun chất lượng liên tục kiểm tra chức năng, quyền, hiệu năng, chất lượng mã và bảo mật. Khi phát hiện vấn đề, Studio tự động tạo và theo dõi nhiệm vụ sửa lỗi.
+  "414": Chạy song song nhiều dự án và nhiệm vụ 24/7
+  "415": Studio phân việc theo thế mạnh cho Claude Code, Codex và OpenCode trên nhiều máy. Mỗi nhiệm vụ có nhánh và môi trường thử nghiệm riêng. Gửi yêu cầu, xem trước và quyết định từ máy tính hoặc điện thoại.
+  "416": Chia sẻ tiêu chuẩn, tri thức và bộ nhớ dự án
+  "417": Giám sát chất lượng
+  "418": Triển khai toàn doanh nghiệp, tự phục vụ và tự động phát hành
+  "419": Bộ phận CNTT thiết lập môi trường, quyền, mẫu và chính sách phát hành một lần. Bộ phận nghiệp vụ mô tả nhu cầu bằng ngôn ngữ của mình, thử trong môi trường kiểm thử và phát hành ngay khi nghiệm thu đạt.
+  "420": Gửi yêu cầu từ máy tính hoặc điện thoại và trả lời câu hỏi của agent
+  "421": Thay đổi đã nghiệm thu và nằm trong chính sách được tự động triển khai
+  "422": Ứng dụng đang chạy được vận hành từ một danh mục chung của doanh nghiệp
+  "423": Bảng điều khiển hiển thị tiến độ, thời gian chu kỳ, tỷ lệ làm lại và chi phí mô hình
+  "424": Gửi yêu cầu
+  "425": Danh mục ứng dụng
+  "426": Cuộc trò chuyện mới
+  "427": Đánh dấu đỏ khách hàng quá hạn hơn 30 ngày trên bảng thu tiền và nhắc nhân viên bán hàng phụ trách vào mỗi thứ Hai.
+  "428": "Có hai điều cần hỏi trước khi bắt đầu:"
+  "429": Tính quá hạn từ ngày đến hạn hóa đơn hay ngày giao hàng?
+  "430": Khách đã trả một phần có còn tính là quá hạn không?
+  "431": Tính từ ngày đến hạn. Còn dư nợ là tính.
+  "432": "Đã rõ. Đây là nhiệm vụ, bạn sẵn sàng thì bắt đầu:"
+  "433": Đánh dấu khách quá hạn 30 ngày và nhắc hằng tuần
+  "434": Emily Carter
+  "435": Quy trình chuẩn
+  "436": Tiêu chí nghiệm thu
+  "437": Khách quá hạn 31 ngày và còn dư nợ được đánh dấu đỏ
+  "438": Khách quá hạn đúng 30 ngày không bị đánh dấu
+  "439": Nhân viên bán hàng phụ trách được nhắc lúc 9:00 mỗi thứ Hai
+  "440": Tài liệu
+  "441": Quy chế quản lý công nợ phải thu (kho kiến thức)
+  "442": Bắt đầu 1 nhiệm vụ
+  "443": Để sau
+  "444": Mô tả việc bạn muốn làm
+  "445": Nhập thủ công
+  "446": Laura Price
+  "447": Mọi ứng dụng phát hành qua Studio, đăng ký và vận hành tại một nơi.
+  "448": Tất cả phòng ban
+  "449": Tất cả trạng thái
+  "450": Tất cả môi trường
+  "451": Tìm ứng dụng…
+  "452": Đang chạy
+  "453": Chờ phát hành
+  "454": Đã ngừng
+  "455": Ứng dụng
+  "456": Phòng ban
+  "457": Phiên bản
+  "458": Kinh doanh
+  "459": Production
+  "460": Bàn giao
+  "461": Mở ứng dụng
+  "462": Lịch sử triển khai
+  "463": Ngừng dùng
+  "464": Vận hành
+  "465": Sarah Mitchell
+  "466": 1 nhiệm vụ đang mở
+  "467": Đang kiểm thử phát hành
+  "468": Staging
+  "469": Báo giá cũ
+  "470": Khôi phục
+  "471": Tốc độ bàn giao, thời gian Agent, thời gian chờ người, số lượt chạy và làm lại.
+  "472": 7 ngày qua
+  "473": 30 ngày qua
+  "474": 90 ngày qua
+  "475": Mọi môi trường chạy
+  "476": Nhiệm vụ hoàn thành
+  "477": so với kỳ trước
+  "478": Agent 81%
+  "479": Trung vị thời gian Agent
+  "480": 34 phút
+  "481": Chờ 4,6 giờ · Chu kỳ 1,1 ngày
+  "482": Lượt chạy / nhiệm vụ
+  "483": Agent điều phối 0,4
+  "484": Tỷ lệ chạy thành công
+  "485": +2,3 điểm
+  "486": Làm lại 8,1%
+  "487": Tải Agent
+  "488": Hàng đợi P50 1,2 phút · P90 6,5 phút
+  "489": Đầy tải
+  "490": MacBook Pro (Laura Price)
+  "491": Chờ phản hồi
+  "492": Chi phí mô hình
+  "493": 298 lượt chạy · US$6,90 / nhiệm vụ
+  "494": Khác
+  "495": Chi tiết hiệu quả bàn giao và vận hành
+  "496": Theo dự án
+  "497": Theo môi trường chạy
+  "498": Theo khoảng thời gian
+  "499": Thời gian Agent
+  "500": Chu kỳ
+  "501": Làm lại
+  "502": 31 phút
+  "503": 0,9 ngày
+  "504": 38 phút
+  "505": 1,2 ngày
+  "506": 36 phút
+  "507": 1,0 ngày
+  "508": 42 phút
+  "509": 1,6 ngày
+  "510": 29 phút
+  "511": 0,8 ngày
+  "512": Thay đổi nhỏ đi theo quy trình gọn nhẹ, hệ thống cốt lõi đi theo quy trình đầy đủ. Mọi thay đổi đều qua kiểm thử tự động và đánh giá chéo giữa các mô hình trước khi đến tay con người.
+  "513": Quy trình gọn nhẹ, tiêu chuẩn và đa vai trò, hoặc quy trình của riêng bạn
+  "514": Mô hình của nhà cung cấp khác đánh giá; không mô hình nào tự đánh giá mã của mình
+  "515": Phụ trách nghiệp vụ và phụ trách kỹ thuật nghiệm thu riêng
+  "516": Mô-đun chất lượng liên tục kiểm tra và tạo nhiệm vụ khắc phục
+  "517": Đặt làm mặc định của dự án
+  "518": "Cách nhiệm vụ trong dự án này đi từ lúc bắt đầu đến khi merge: các bước của con người quanh quy trình AI và các kỹ năng được nạp ở mỗi lần chạy."
+  "519": Rút gọn
+  "520": Mặc định
+  "521": Đa vai trò
+  "522": Sửa lỗi
+  "523": Kiểm thử chất lượng
+  "524": Thay đổi nhỏ, phạm vi rõ ràng
+  "525": Lập trình và bàn giao
+  "526": "VD: Đổi tên trường"
+  "527": Quy tắc nghiệp vụ hoặc nhiều phần của ứng dụng
+  "528": Nghiệp vụ xác nhận và nghiệm thu
+  "529": AI thực hiện (Quy trình chuẩn)
+  "530": Bị trả lại thì tiếp tục theo quy trình cũ
+  "531": Mỗi nhiệm vụ có thể chuyển sang quy trình khác, áp dụng từ lần chạy tiếp theo.
+  "533": Bộ nhớ
+  "534": Thành viên
+  "535": Studio lưu trữ
+  "536": 3 khả dụng
+  "537": "Mới nhất #142 Duyệt tài chính đơn lớn"
+  "538": 1 môi trường
+  "539": Hướng dẫn triển khai
+  "540": Phát hành
+  "541": Kho mã
+  "542": 4 đang chờ
+  "543": Cách phát hành
+  "544": Máy chủ của bạn
+  "545": Tự động triển khai theo chính sách
+  "546": Ghi nhận triển khai
+  "547": Bản xem trước
+  "548": Nhiệm vụ
+  "549": Vị trí
+  "550": Cập nhật
+  "551": Trên staging
+  "552": 2 giờ trước
+  "553": 5 giờ trước
+  "554": Chưa triển khai
+  "555": Hôm qua
+  "556": 2 ngày trước
+  "557": Studio điều phối Claude Code, Codex, OpenCode và các công cụ lập trình khác trên nhiều máy, phân công thiết kế, lập trình, kiểm thử và đánh giá theo thế mạnh.
+  "558": Mỗi nhiệm vụ có nhánh, không gian làm việc và môi trường kiểm thử riêng
+  "559": Khi một môi trường chạy mất kết nối, công việc được chuyển sang nơi khác
+  "560": Các quyết định được gửi đến bạn trên máy tính và điện thoại
+  "561": Hàng đợi Agent
+  "562": Di động
+  "563": bây giờ
+  "564": "Chờ bạn nghiệm thu: Duyệt tài chính đơn lớn"
+  "565": PM–5 · Đơn hàng — Bản xem trước đã sẵn sàng. Hãy thử hai đơn.
+  "566": Cài đặt tài khoản › Thông báo
+  "567": Âm thanh
+  "568": Thông báo trên máy tính
+  "569": Thông báo đẩy
+  "570": Đã đăng ký trên thiết bị này · iPhone
+  "571": Hộp thư đến
+  "572": Cần quyết định
+  "574": Việc của người yêu cầu
+  "575": Chờ Laura Price
+  "576": Cần bạn
+  "577": Gửi đơn 100.000 ¥ và 128.000 ¥ trong bản xem trước. Chỉ đơn thứ hai cần tài chính duyệt.
+  "579": E
+  "580": đã hỏi bạn
+  "581": Quá hạn có tính từ ngày đến hạn hóa đơn không?
+  "582": Trả lời
+  "583": Cách làm việc của đội ngũ ở lại với công ty, nên bất kỳ thành viên hay mô hình nào cũng có thể tiếp quản suôn sẻ.
+  "584": "Kỹ năng: quy chuẩn và tiêu chí đánh giá, được nạp ở mỗi lần chạy"
+  "585": "Kho kiến thức: quy tắc nghiệp vụ cho cả con người và agent"
+  "586": "Bộ nhớ dự án: kinh nghiệm từ nghiệm thu và sửa lỗi, lưu cùng mã nguồn"
+  "587": Nhập
+  "588": Kỹ năng mới
+  "589": "Hướng dẫn và tệp tái sử dụng: quy trình, kỹ năng thường được nạp ở mỗi lần chạy và kỹ năng do plugin quản lý."
+  "590": Kỹ năng thường
+  "591": Do plugin quản lý
+  "592": Tên
+  "593": Mục đích
+  "594": Tích hợp sẵn
+  "595": "Quy trình chuẩn của một nhiệm vụ: lập phương án, lập trình, đánh giá và bàn giao."
+  "596": 3 ngày trước
+  "597": Thường
+  "598": Thay đổi về phê duyệt phải bao gồm ngưỡng số tiền và gửi lại.
+  "599": Quy chuẩn giao diện danh sách, biểu mẫu và di động.
+  "600": 5 ngày trước
+  "601": "Quy ước đồng bộ ERP: mã bên ngoài, thử lại và tính lũy đẳng."
+  "602": 1 tuần trước
+  "603": "Cách làm từng bước: thiết kế, kiểm chứng, xử lý lỗi CI, đánh giá và bàn giao."
+  "604": "Cách review pull request: lỗi, bảo mật, thiết kế và kiểm thử, kèm phân loại mức độ."
+  "605": "Cách viết phương án: đề xuất thiết kế ngắn gọn trước khi bắt tay làm."
+  "606": Người có quyền chỉnh sửa có thể sửa trực tiếp kiến thức. Người khác có thể yêu cầu thay đổi trong một nhiệm vụ.
+  "607": Tìm kiến thức
+  "608": Bối cảnh quản lý đơn hàng
+  "609": Ghi chú tích hợp ERP
+  "610": Yêu cầu và nghiệm thu
+  "611": Quy tắc duyệt đơn hàng
+  "612": Danh sách nghiệm thu đơn lớn
+  "613": Ghi chú bàn giao
+  "614": Hệ thống
+  "615": Quy chế phê duyệt mua hàng và tài chính
+  "616": Quy chế quản lý công nợ phải thu
+  "617": Thuật ngữ sản phẩm và mẫu mã
+  "618": Hiện mục đã lưu trữ
+  "619": 6 tài liệu · Trưởng dự án và thành viên được cấp quyền có thể chỉnh sửa
+  "620": Mới cập nhật
+  "621": Lâu chưa xác minh
+  "622": Chưa xác minh
+  "623": Agent chỉ đọc những gì người yêu cầu được phép đọc, và mỗi trích dẫn đều mở văn bản trích xuất với các dòng liên quan được tô sáng.
+  "624": Tự triển khai, áp dụng theo nhịp của bạn
+  "625": Chạy trên máy chủ của bạn
+  "626": Mã nguồn, dữ liệu và khóa mô hình nằm trong doanh nghiệp, do IT quản lý.
+  "627": Giữ nguyên kho mã và công cụ
+  "628": Kết nối kho Git và CI sẵn có, dùng Claude Code, Codex và các công cụ lập trình khác.
+  "629": Ngừng dùng cũng không ảnh hưởng
+  "630": Ứng dụng là dự án NocoBase thông thường. Phát triển, triển khai và vận hành mà không cần Studio.
+  "631": "Hai câu hỏi trước khi bắt đầu: quá hạn tính từ ngày đến hạn hóa đơn hay ngày giao hàng? Khách đã thanh toán một phần có còn tính không?"
+  "632": Bắt đầu thực hiện
+  "633": Hãy kiểm tra tiêu chí nghiệm thu trong môi trường xem trước.
+  "634": Cài đặt Studio
+  "635": Bộ phận IT thiết lập môi trường, phân quyền, mẫu dự án và chính sách phát hành một lần. Bộ phận nghiệp vụ mô tả nhu cầu bằng ngôn ngữ tự nhiên, kiểm thử trên bản xem trước trực tiếp và tự động triển khai sau khi nghiệm thu.
+  "636": Thay đổi nhỏ đi theo quy trình gọn nhẹ; hệ thống cốt lõi đi qua review đa vai trò. Mọi thay đổi đều qua kiểm thử tự động và review chéo giữa các model trước khi đến tay con người, kèm kiểm tra chất lượng liên tục.
+  "637": Điều phối Claude Code, Codex và OpenCode trên máy chủ lẫn máy tính cá nhân. Mỗi nhiệm vụ chạy trong nhánh và môi trường kiểm thử tách biệt, không ảnh hưởng đến các nhiệm vụ khác.
+  "638": Chuyển quy chuẩn của đội thành kỹ năng, lưu quy tắc nghiệp vụ trong kho tri thức và ghi lại kinh nghiệm vào bộ nhớ dự án. Bất kỳ thành viên hay model nào cũng có thể tiếp quản trơn tru.
+  "639": Tự triển khai, hoàn toàn tùy chọn
+  "640": Studio là tùy chọn. Bạn vẫn dùng nguyên kho mã NocoBase, mã nguồn và bộ kiểm thử sẵn có. Ngay cả khi tắt Studio, mọi ứng dụng đã triển khai vẫn vận hành độc lập.

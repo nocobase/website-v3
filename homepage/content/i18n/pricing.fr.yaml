@@ -5,7 +5,7 @@ notes: |-
   self-hosted = auto-hébergé；make the call = trancher；at a glance = en un coup d’œil；people = les humains
   页面用语：版本名 Community、Professional、Enterprise 不译；价格用美元（8 000 $ US，不换行空格）；信创数据库只在中文版列出
 title: Éditions et tarifs — NocoBase 3
-description: Core et toutes les applications Solution sont gratuits et open source, et l’édition Community de Studio est gratuite à utiliser (avec deux workflows intégrés). Professional coûte 8 000 $ US en paiement unique, avec gouvernance d’équipe, workflows personnalisés et 1 an de mises à jour et de support. Enterprise est proposé sur devis.
+description: NocoBase et toutes les applications Solution sont gratuits et open source, et l’édition Community de Studio est gratuite à utiliser (avec deux workflows intégrés). Professional coûte 8 000 $ US en paiement unique, avec gouvernance d’équipe, workflows personnalisés et 1 an de mises à jour et de support. Enterprise est proposé sur devis.
 strings:
   "001": Commencez gratuitement. <span class="m">Achetez une fois, utilisez pour toujours.</span>
   "002": Open source

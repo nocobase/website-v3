@@ -23,8 +23,8 @@ const JA = {
   'On this page': '目次',
   'Keep reading': '関連記事',
   'Build reliable business systems with AI.': 'AI で信頼できる業務システムを構築する。',
-  'Start with open-source NocoBase Core, or bring a real requirement and work with us.': 'オープンソースの NocoBase Core から始めるか、実際の要件を持ち込んで私たちと一緒に取り組みましょう。',
-  'Explore NocoBase Core': 'NocoBase Core の詳細',
+  'Start with open-source NocoBase, or bring a real requirement and work with us.': 'オープンソースの NocoBase から始めるか、実際の要件を持ち込んで私たちと一緒に取り組みましょう。',
+  'Explore NocoBase': 'NocoBase の詳細',
   'Book a Pilot': '実地検証を予約',
   'Teams worldwide <span class="m">build core business systems on NocoBase.</span>': '世界中のチームが <span class="m">NocoBase で基幹業務システムを構築しています。</span>',
   'From energy, manufacturing, and healthcare to government and universities—why they chose NocoBase, and how they built, launched, and keep improving their systems.': 'エネルギー、製造、医療から行政、大学まで。NocoBase を選んだ理由と、システムを構築・稼働させ、改善し続ける方法を紹介します。',
@@ -201,8 +201,8 @@ function generate(posts, stories, site) {
     <div class="bgrid">${related.map(card).join('')}</div>
   </section>
   <div class="band">
-    <div><h2>${T('用 AI 构建可靠的业务系统。', 'Build reliable business systems with AI.')}</h2><p>${T('从开源的 NocoBase Core 开始，或带一个真实需求和我们一起实践。', 'Start with open-source NocoBase Core, or bring a real requirement and work with us.')}</p></div>
-    <div class="cta"><a class="btn btn-pri" href="core.html">${T('了解 NocoBase Core', 'Explore NocoBase Core')}<i data-lucide="arrow-right"></i></a><a class="btn btn-sec" href="contact.html#contact">${T('预约实战验证', 'Book a Pilot')}</a></div>
+    <div><h2>${T('用 AI 构建可靠的业务系统。', 'Build reliable business systems with AI.')}</h2><p>${T('从开源的 NocoBase 开始，或带一个真实需求和我们一起实践。', 'Start with open-source NocoBase, or bring a real requirement and work with us.')}</p></div>
+    <div class="cta"><a class="btn btn-pri" href="index.html">${T('了解 NocoBase', 'Explore NocoBase')}<i data-lucide="arrow-right"></i></a><a class="btn btn-sec" href="contact.html#contact">${T('预约实战验证', 'Book a Pilot')}</a></div>
   </div>
 </div>`;
     build('blog/' + slug, 'blog', c.title + ' — NocoBase', e.title + ' — NocoBase', c.desc.replaceAll('\n', ' '), e.desc.replaceAll('\n', ' '), body, posts[slug].draft, e.image);

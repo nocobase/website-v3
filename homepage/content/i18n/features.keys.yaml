@@ -1,0 +1,3241 @@
+meta:
+  title:
+    zh: 全部特性 · NocoBase
+    en: All features · NocoBase
+  description:
+    zh: 30 多项经过验证的企业级通用能力，开箱即用。开发者和 Coding Agent 直接调用，专注写业务代码。
+    en: 30+ proven enterprise capabilities built into the foundation. Developers and coding agents call them directly and focus on business logic.
+items:
+  "000":
+    en: All features
+    zh: 全部特性
+    where: features
+  "001":
+    en: 30+ proven enterprise capabilities built into the foundation. Developers and coding agents call them directly and focus on business logic.
+    zh: 30 多项经过验证的企业级通用能力，开箱即用。开发者和 Coding Agent 直接调用，专注写业务代码。
+    where: features
+  "002":
+    en: Identity &amp; Collaboration
+    zh: 身份与业务协同
+    where: features
+    unused: true
+  "003":
+    en: Data, AI &amp; Automation
+    zh: 数据、AI 与自动化
+    where: features
+    unused: true
+  "004":
+    en: Architecture, Extensibility &amp; Operations
+    zh: 架构、扩展与企业级运维
+    where: features
+    unused: true
+  "005":
+    en: Authentication
+    zh: 认证与登录
+    where: features
+  "006":
+    en: User management, enterprise SSO, LDAP, 2FA, passkeys, and API keys out of the box.
+    zh: 开箱即用的用户管理、企业 SSO、LDAP、两步验证与 API 密钥。
+    where: features
+  "007":
+    en: Users, invitations, and sessions
+    zh: 用户、邀请与会话管理
+    where: features
+  "008":
+    en: Enterprise SSO, OIDC, social, and LDAP
+    zh: 企业 SSO、OIDC、社交登录与 LDAP
+    where: features
+  "009":
+    en: 2FA, passkeys, and step-up verification
+    zh: 两步验证、通行密钥与二次验证
+    where: features
+  "010":
+    en: CLI device login and API keys
+    zh: CLI 设备登录与 API 密钥
+    where: features
+  "011":
+    en: Permissions
+    zh: 角色与精细权限
+    where: features
+  "012":
+    en: Page, action, row-level, and field permissions enforced uniformly across people, API keys, and agents.
+    zh: 页面、操作、行级数据与字段权限，人、API 密钥和 Agent 共用同一套规则。
+    where: features
+  "013":
+    en: Page and action RBAC
+    zh: 页面与业务操作权限（RBAC）
+    where: features
+  "014":
+    en: Row-level scopes and field permissions
+    zh: 行级数据范围与字段权限
+    where: features
+  "015":
+    en: Default, sharing, and restriction rules
+    zh: 默认访问、共享与限制规则
+    where: features
+  "016":
+    en: Pre-save review and permission checks
+    zh: 变更前审查与权限检查
+    where: features
+  "017":
+    en: Organization
+    zh: 组织架构
+    where: features
+  "018":
+    en: A shared department directory and reporting structure used across forms, permissions, and approvals.
+    zh: 企业统一的部门目录与汇报关系，表单、权限和审批直接引用。
+    where: features
+  "019":
+    en: Departments, members, and concurrent roles
+    zh: 部门目录、成员与兼任
+    where: features
+  "020":
+    en: Direct managers with loop prevention
+    zh: 直属上级与汇报闭环校验
+    where: features
+  "021":
+    en: Org charts, reporting charts, and Excel import
+    zh: 架构图、汇报关系图与 Excel 导入
+    where: features
+  "022":
+    en: Reorg plans, version diffs, and change logs
+    zh: 组织调整方案、版本对比与变更日志
+    where: features
+    unused: true
+  "023":
+    en: Approvals
+    zh: 审批
+    where: features
+  "024":
+    en: A versioned approval engine with a visual designer, Git delivery, delegation, and agent pre-review.
+    zh: 可视化设计、版本化发布的审批引擎，支持委托交接、外部数据与 Agent 预审。
+    where: features
+  "025":
+    en: Visual designer and flows as code
+    zh: 在线设计器与代码化交付
+    where: features
+  "026":
+    en: Approval center, delegation, and handover
+    zh: 独立审批中心、委托与交接
+    where: features
+  "027":
+    en: Branching, voting, and dry-run simulation
+    zh: 条件分支、会签、投票与模拟提交
+    where: features
+  "028":
+    en: External data and agent pre-review
+    zh: 外部数据源与 Agent 预审
+    where: features
+  "029":
+    en: Mail &amp; Notifications
+    zh: 邮件与通知
+    where: features
+    unused: true
+  "030":
+    en: Built-in personal and team mailboxes, a unified notification center, and multi-channel delivery.
+    zh: 内置个人与团队邮箱、统一通知中心，以及邮件、短信、IM 等多渠道投递。
+    where: features
+    unused: true
+  "031":
+    en: Personal and team mailboxes
+    zh: 个人邮箱与团队邮箱
+    where: features
+  "032":
+    en: Notification center and preferences
+    zh: 统一通知中心与接收偏好
+    where: features
+  "033":
+    en: Email, SMS, Feishu, and DingTalk
+    zh: 邮件、短信、飞书与钉钉投递
+    where: features
+  "034":
+    en: In-app inbox, Web Push, and realtime updates
+    zh: 站内信、Web Push 与实时推送
+    where: features
+  "035":
+    en: Database
+    zh: 数据库
+    where: features
+  "036":
+    en: One data layer and versioned migrations across 8 databases, plus safe connections to existing external databases.
+    zh: 统一数据访问层与版本化迁移，支持 8 种数据库，可直接接入已有外部库。
+    where: features
+  "037":
+    en: Unified data layer and multi-connection
+    zh: 统一数据访问层与多数据库连接
+    where: features
+  "038":
+    en: Versioned migrations and rollbacks
+    zh: 版本化迁移与回滚
+    where: features
+  "039":
+    en: 8 databases, including Dameng, KingbaseES, OceanBase
+    zh: 8 种数据库，含达梦、人大金仓、OceanBase
+    where: features
+  "040":
+    en: Read-only explorer, backups, and restores
+    zh: 只读数据库浏览器与备份恢复
+    where: features
+  "041":
+    en: Storage &amp; Files
+    zh: 文件与文档
+    where: features
+    unused: true
+  "042":
+    en: Local and object storage, record-level access control, browser previews, local text extraction, and Office printing.
+    zh: 本地与对象存储、记录级文件权限、在线预览、本地文本提取与 Office 模板打印。
+    where: features
+    unused: true
+  "043":
+    en: Local disk, S3, and Alibaba Cloud OSS
+    zh: 本地磁盘、S3 与阿里云 OSS
+    where: features
+    unused: true
+  "044":
+    en: Record-level access and signed downloads
+    zh: 记录级文件权限与安全下载
+    where: features
+  "045":
+    en: In-browser previews and local extraction
+    zh: 浏览器在线预览与本地文本提取
+    where: features
+    unused: true
+  "046":
+    en: Word, Excel, and PowerPoint printing
+    zh: Word、Excel、PPT 模板打印
+    where: features
+    unused: true
+  "047":
+    en: AI &amp; Agents
+    zh: 内建 AI 与业务 Agent
+    where: features
+    unused: true
+  "048":
+    en: Unified model providers, business agents, run logs, and a versioned knowledge base, always within user permissions.
+    zh: 统一模型接入、业务 Agent、运行记录与版本化知识库，权限不越过人。
+    where: features
+    unused: true
+  "049":
+    en: Cloud and local model providers
+    zh: 云端与本地大模型统一接入
+    where: features
+  "050":
+    en: Business agents, sessions, and run logs
+    zh: 业务 Agent、上下文会话与运行记录
+    where: features
+  "051":
+    en: Inherited permissions and human sign-off
+    zh: 权限继承与关键操作人工确认
+    where: features
+  "052":
+    en: Agent Runner, ACP Bridge, and knowledge base
+    zh: Agent Runner、ACP Bridge 与知识库
+    where: features
+    unused: true
+  "053":
+    en: Automation &amp; Jobs
+    zh: 自动化与后台任务
+    where: features
+    unused: true
+  "054":
+    en: Declarative record lifecycles, scheduled jobs, persistent queues, and transactional messaging for multi-instance reliability.
+    zh: 声明式记录生命周期、定时任务、持久化队列与事务性消息，多实例下不重不漏。
+    where: features
+    unused: true
+  "055":
+    en: Declarative lifecycles and child processes
+    zh: 声明式记录生命周期与子流程
+    where: features
+    unused: true
+  "056":
+    en: Scheduled jobs, history, and retries
+    zh: 定时任务、执行记录与重跑
+    where: features
+  "057":
+    en: Persistent queues, outbox/inbox, and RabbitMQ
+    zh: 持久化队列、事务消息与 RabbitMQ
+    where: features
+    unused: true
+  "058":
+    en: Distributed locks and global rate limits
+    zh: 分布式并发锁与全局限流
+    where: features
+  "059":
+    en: Plugins &amp; Extensibility
+    zh: 插件化架构与局部扩展
+    where: features
+    unused: true
+  "060":
+    en: Modular plugin architecture with per-page or per-API source ejection and cross-project reuse.
+    zh: 全模块插件化架构，支持按页面或接口局部接管源码，共用业务可跨项目复用。
+    where: features
+  "061":
+    en: Modular plugins reused across projects
+    zh: 全模块插件化与跨项目复用
+    where: features
+  "062":
+    en: Granular ejection per page or API
+    zh: 按页面或接口局部接管（eject）
+    where: features
+  "063":
+    en: Full-stack TypeScript, i18n, and app CLI
+    zh: TypeScript 全栈工程、多语言与应用 CLI
+    where: features
+    unused: true
+  "064":
+    en: Version-synced skills and isolated tests
+    zh: 随版本同步的 Skills 与隔离测试
+    where: features
+    unused: true
+  "065":
+    en: Multi-App &amp; Multi-Tenant
+    zh: 多门户、多应用与多租户
+    where: features
+    unused: true
+  "066":
+    en: Multi-portal apps, a multi-app workspace with platform SSO, central hosting, and out-of-the-box multi-tenancy.
+    zh: 单应用多门户、多应用工作台与平台单点登录、集中托管，以及开箱即用的多租户平台。
+    where: features
+    unused: true
+  "067":
+    en: Isolated business portals in one app
+    zh: 单应用多门户隔离与切换
+    where: features
+  "068":
+    en: Multi-app workspace and platform SSO
+    zh: 多应用统一入口与平台单点登录
+    where: features
+  "069":
+    en: Central hosting and runtime nodes
+    zh: 集中应用托管与远程节点
+    where: features
+  "070":
+    en: Isolated-instance multi-tenant platform
+    zh: 每客户独立实例的多租户平台
+    where: features
+    unused: true
+  "071":
+    en: Audit &amp; High Availability
+    zh: 审计与集群高可用
+    where: features
+    unused: true
+  "072":
+    en: Immutable request-level audit logs, key rotation, auto-rollback upgrades, and full Redis high availability.
+    zh: 不可篡改的请求级审计日志、密钥轮换、自动回滚升级，以及全套 Redis 集群高可用扩展。
+    where: features
+    unused: true
+  "073":
+    en: Database audit logs, redaction, and export
+    zh: 数据库级审计日志与脱敏导出
+    where: features
+    unused: true
+  "074":
+    en: Retention policies and encryption key ring
+    zh: 保留周期治理与加密密钥环
+    where: features
+    unused: true
+  "075":
+    en: Standardized upgrades with auto-rollback
+    zh: 标准化安装、升级与自动回滚
+    where: features
+  "076":
+    en: Cluster readiness and Redis HA stack
+    zh: 集群就绪检查与 Redis 多实例高可用
+    where: features
+    unused: true
+  "077":
+    en: Complete user authentication for business software, from passwords and enterprise SSO to LDAP, passkeys, and API keys.
+    zh: 完整的用户认证与账号安全体系，覆盖密码、企业 SSO、LDAP、通行密钥和 API 密钥。
+    where: features/authentication
+  "078":
+    en: Install with an agent
+    zh: 用 Agent 安装
+    where: features/authentication
+  "079":
+    en: Read the docs
+    zh: 阅读文档
+    where: features/authentication
+  "080":
+    en: Users and invitations
+    zh: 用户与邀请
+    where: features/authentication
+  "081":
+    en: Invite members in batches by email and manage accounts and sessions.
+    zh: 按邮箱批量邀请成员，统一管理账号与会话。
+    where: features/authentication
+  "082":
+    en: Password sign-in
+    zh: 账号密码
+    where: features/authentication
+  "083":
+    en: Configurable password rules, self-registration, and email recovery.
+    zh: 内置密码规则、自助注册与邮件找回。
+    where: features/authentication
+  "084":
+    en: SSO and social login
+    zh: 企业 SSO 与社交登录
+    where: features/authentication
+  "085":
+    en: OIDC support with presets for Google, GitHub, Microsoft, and enterprise IdPs.
+    zh: 支持 OIDC，内置飞书、钉钉、企业微信等预设。
+    where: features/authentication
+  "086":
+    en: LDAP / Active Directory
+    zh: LDAP / Active Directory
+    where: features/authentication
+  "087":
+    en: Connect your corporate directory, map groups to roles, and test inline.
+    zh: 对接企业目录并映射角色，支持后台实测连接。
+    where: features/authentication
+  "088":
+    en: Two-factor auth
+    zh: 两步验证
+    where: features/authentication
+  "089":
+    en: TOTP authenticator apps with one-time backup codes.
+    zh: 支持主流验证器应用，提供一次性备用码。
+    where: features/authentication
+  "090":
+    en: Passkeys
+    zh: 通行密钥
+    where: features/authentication
+  "091":
+    en: WebAuthn sign-in with fingerprint, face ID, or security keys.
+    zh: 支持指纹、面容和硬件安全密钥登录。
+    where: features/authentication
+  "092":
+    en: CLI device login
+    zh: CLI 设备登录
+    where: features/authentication
+  "093":
+    en: OAuth device flow for terminals, approved in the browser.
+    zh: 终端发起授权，在浏览器中确认登录。
+    where: features/authentication
+  "094":
+    en: System and personal API keys
+    zh: 系统与个人 API 密钥
+    where: features/authentication
+  "095":
+    en: Personal keys stay within user rights; system keys run durable integrations.
+    zh: 个人密钥不越过本人权限，系统密钥用于长期集成。
+    where: features/authentication
+  "096":
+    en: Step-up verification
+    zh: 敏感操作二次验证
+    where: features/authentication
+  "097":
+    en: Require fresh verification before exports, deletions, or risky actions.
+    zh: 导出、停用等高危操作前要求再次验证。
+    where: features/authentication
+  "098":
+    en: Connect your existing company directory
+    zh: 直接对接公司现有账号
+    where: features/authentication
+  "099":
+    en: Connect Okta, Microsoft Entra ID, or any OIDC provider through a guided setup, or sync Active Directory over LDAP with groups mapped directly to roles.
+    zh: 按向导接入飞书、钉钉、企业微信或任意 OIDC 服务商，也可以对接 LDAP / Active Directory，将目录组直接映射为系统角色。
+    where: features/authentication
+  "100":
+    en: Enterprise SSO
+    zh: 企业 SSO
+    where: features/authentication
+  "101":
+    en: LDAP connection test
+    zh: LDAP 测试连接
+    where: features/authentication
+    unused: true
+  "102":
+    en: User and session management
+    zh: 账号与会话管理
+    where: features/authentication
+  "103":
+    en: Admins can disable accounts and revoke active sessions immediately. Members can also view their signed-in devices and sign out a lost laptop or phone themselves.
+    zh: 管理员可以随时停用离职账号、强制撤销会话；成员也能在个人设置里查看已登录设备，远程退出丢失的手机或电脑。
+    where: features/authentication
+  "104":
+    en: Account & security
+    zh: 账号与安全
+    where: features/authentication
+    unused: true
+  "105":
+    en: API keys and CLI sign-in
+    zh: API 密钥与命令行登录
+    where: features/authentication
+  "106":
+    en: Personal keys only grant a subset of what the user already holds. Long-running integrations like ERP sync use system keys that keep working if someone leaves, and CLI tools sign in via browser-approved device flow.
+    zh: 个人密钥只能从本人已有权限中勾选，不会越权；ERP 同步等长期集成使用独立的系统密钥，人员离职也不中断。命令行工具支持浏览器确认的设备登录。
+    where: features/authentication
+  "107":
+    en: API keys
+    zh: API 密钥
+    where: features/authentication
+  "108":
+    en: Command line sign-in
+    zh: 命令行登录
+    where: features/authentication
+  "109":
+    en: Step-up verification for sensitive actions
+    zh: 敏感操作二次验证
+    where: features/authentication
+  "110":
+    en: Require an SMS code or passkey check before sensitive actions like exporting customer data or disabling a tenant. Each check applies to that single action only.
+    zh: 导出客户名单、停用租户等高危操作，可要求先通过短信验证码或通行密钥确认。每次验证仅对当前这一次操作生效。
+    where: features/authentication
+  "111":
+    en: Built for agents
+    zh: Agent 友好
+    where: features/authentication
+  "112":
+    en: Use it with your coding agent
+    zh: 交给 Coding Agent
+    where: features/authentication
+  "113":
+    en: Your coding agent reads the authentication skills to wire up sign-in and step-up checks the standard way, keeping all secrets in environment variables.
+    zh: Coding Agent 读取认证插件的 Skill，按标准方式接入登录和二次验证，所有密钥都通过环境变量管理。
+    where: features/authentication
+  "114":
+    en: Let everyone sign in with Active Directory and assign the Sales-East group to the Sales Rep role. Require an SMS code before anyone exports the customer list.
+    zh: 让大家用公司的 AD 账号登录，Sales-East 组的人自动分配销售代表角色。导出客户名单前需要短信二次验证。
+    where: features/authentication
+  "115":
+    en: config check passed; all 7 LDAP connection steps passed
+    zh: config check 通过；LDAP 测试连接 7 步全部通过
+    where: features/authentication
+  "116":
+    en: Manual
+    zh: 使用手册
+    where: features/authentication
+  "117":
+    en: Users
+    zh: 用户
+    where: features/authentication
+  "118":
+    en: Related features
+    zh: 相关特性
+    where: features/authentication
+  "119":
+    en: Server-enforced access control from pages and actions down to individual rows and fields, shared by people, API keys, and agents.
+    zh: 从页面入口到每一行数据、每一个字段，用一套服务端权限体系管住人、API 密钥和业务 Agent。
+    where: features/permissions
+  "120":
+    en: Page access
+    zh: 页面权限
+    where: features/permissions
+  "121":
+    en: Unauthorized pages stay out of navigation and direct URLs are blocked.
+    zh: 未授权页面不显示在菜单中，直接访问链接也会被拦截。
+    where: features/permissions
+  "122":
+    en: Operation permissions
+    zh: 操作权限
+    where: features/permissions
+  "123":
+    en: Granular view, create, edit, approve, and export grants per module.
+    zh: 按业务模块细分查看、新建、编辑、审批与导出权限。
+    where: features/permissions
+  "124":
+    en: Row-level data scopes
+    zh: 行级数据范围
+    where: features/permissions
+  "125":
+    en: Scope rows by owner, department, sub-departments, or custom filters.
+    zh: 支持本人、本部门、本部门及下级或自定义筛选条件。
+    where: features/permissions
+  "126":
+    en: Field permissions
+    zh: 字段权限
+    where: features/permissions
+  "127":
+    en: Set readable and writable fields independently per operation.
+    zh: 针对每个操作单独控制可读和可写的字段。
+    where: features/permissions
+  "128":
+    en: Default access
+    zh: 默认访问
+    where: features/permissions
+  "129":
+    en: Baseline data scope applied to new roles with no manual setup.
+    zh: 新角色自动具备基础数据范围，无需从零配置。
+    where: features/permissions
+  "130":
+    en: Sharing rules
+    zh: 共享规则
+    where: features/permissions
+  "131":
+    en: Share matching records with specific people or roles.
+    zh: 按条件将指定记录共享给特定人员或角色。
+    where: features/permissions
+  "132":
+    en: Restriction rules
+    zh: 限制规则
+    where: features/permissions
+  "133":
+    en: Hard access ceilings that override any role grant or sharing rule.
+    zh: 划定硬性访问上限，优先级高于角色和共享规则。
+    where: features/permissions
+  "134":
+    en: Permission check
+    zh: 权限检查
+    where: features/permissions
+  "135":
+    en: Trace layer by layer why a user or key can or cannot perform an action.
+    zh: 逐层追踪某人能否执行某项操作，并直接给出原因。
+    where: features/permissions
+  "136":
+    en: Unified boundaries
+    zh: 统一权限边界
+    where: features/permissions
+  "137":
+    en: One policy engine for people, keys, and agents, with human-only guards.
+    zh: 人、密钥和 Agent 遵守同一套规则；仅限人工的操作对程序关闭。
+    where: features/permissions
+  "138":
+    en: On the same orders table, reps see their own orders, managers see their department, and branch leads see the whole region. Filters run inside the database query, so the UI, API, exports, and agents always return the same records.
+    zh: 同一张订单表，销售只能看自己的订单，主管看本部门，分公司负责人看整个区域。条件直接下推到数据库查询，页面、API、导出和 Agent 看到的结果完全一致。
+    where: features/permissions
+  "139":
+    en: Row-level scopes
+    zh: 行级数据范围
+    where: features/permissions
+  "140":
+    en: Row access combines three layers. Default access and sharing rules widen visibility where needed, while restriction rules set a hard ceiling that always wins.
+    zh: 数据范围由三层规则叠加决定：默认访问和共享规则按需放宽可见范围，限制规则划定硬性上限，且始终优先。
+    where: features/permissions
+  "141":
+    en: Sharing rule
+    zh: 共享规则
+    where: features/permissions
+  "142":
+    en: Review permission changes before saving
+    zh: 保存前核对权限变更
+    where: features/permissions
+  "143":
+    en: Before saving role edits, review every grant, removal, and scope change in a clear diff, with high-risk permissions flagged separately.
+    zh: 修改角色配置时，保存前会逐条列出新增、移除和范围变动，高危权限单独提醒，避免误操作放开数据。
+    where: features/permissions
+  "144":
+    en: Debug access in one place
+    zh: 在线排查权限结果
+    where: features/permissions
+  "145":
+    en: Pick any user or API key, choose a resource and action, and trace exactly why access is allowed or denied, along with the records they can reach.
+    zh: 选定一名用户或一把 API 密钥，再指定对象和操作，系统逐层说明放行或拦截的原因，并列出最终可访问的记录。
+    where: features/permissions
+  "146":
+    en: One boundary for people, keys, and agents
+    zh: 人、密钥和 Agent 共用一套边界
+    where: features/permissions
+  "147":
+    en: Personal keys stay within their owner’s rights, system keys carry their own permission set, and online agents inherit the active user’s permissions. Actions marked human-only remain closed to keys and agents.
+    zh: 个人密钥不会超过持有人权限，系统密钥绑定独立权限集，在线 Agent 默认继承当前用户的权限。标记为「仅限人工」的操作，对密钥和 Agent 一律关闭。
+    where: features/permissions
+  "148":
+    en: Your coding agent reads the authorization skill and declares resources, actions, and row scopes the standard way, with no hand-rolled permission middleware.
+    zh: Coding Agent 读取权限插件的 Skill，按标准方式声明资源、操作和数据范围，不用手写鉴权中间件。
+    where: features/permissions
+  "149":
+    en: Sales reps can view and edit only their own customers and orders; sales managers see all orders in their department and below. Voiding an order must be confirmed by a person in the browser.
+    zh: 销售代表只能查看和编辑自己的客户和订单，销售经理看本部门及下级的全部订单。「作废订单」只允许人工在网页上确认。
+    where: features/permissions
+  "150":
+    en: "authorization check: 0 issues; sales rep sees only their 3 orders"
+    zh: 权限检查 0 个问题；销售代表仅可见本人名下的 3 张订单
+    where: features/permissions
+  "151":
+    en: Roles & permissions
+    zh: 角色与权限
+    where: features/permissions
+  "152":
+    en: Online Agents
+    zh: 在线 Agent
+    where: features/permissions
+  "153":
+    en: Maintain one company directory for departments and reporting lines, wired directly into forms, data permissions, and approval routing.
+    zh: 维护一份标准的部门目录和汇报关系，业务表单、数据权限与审批找人自动同步。
+    where: features/organization
+  "154":
+    en: Department directory
+    zh: 部门目录
+    where: features/organization
+  "155":
+    en: Unlimited nesting with one or more heads per department.
+    zh: 支持任意层级，每个部门可设置一位或多位负责人。
+    where: features/organization
+  "156":
+    en: Primary and concurrent roles
+    zh: 主部门与兼任
+    where: features/organization
+  "157":
+    en: Assign members across departments with separate titles and lead roles.
+    zh: 成员可兼任多个部门，分别记录职位和负责人身份。
+    where: features/organization
+  "158":
+    en: Direct managers
+    zh: 直属上级
+    where: features/organization
+  "159":
+    en: Define dotted-line reporting on top of the department hierarchy.
+    zh: 在部门汇报线之外，补充指定跨部门直属上级。
+    where: features/organization
+  "160":
+    en: Loop prevention
+    zh: 汇报闭环校验
+    where: features/organization
+  "161":
+    en: Automatically prevents circular reporting chains when picking managers.
+    zh: 自动校验汇报链路，防止形成循环汇报。
+    where: features/organization
+  "162":
+    en: Excel bulk import
+    zh: Excel 批量导入
+    where: features/organization
+  "163":
+    en: Validate the entire sheet up front and apply all changes atomically.
+    zh: 整表预校验通过后一次生效，不产生脏数据。
+    where: features/organization
+  "164":
+    en: Org and reporting charts
+    zh: 架构图与汇报关系图
+    where: features/organization
+  "165":
+    en: Focus on any branch and export charts as images.
+    zh: 支持按分支聚焦查看，并导出图片。
+    where: features/organization
+  "166":
+    en: Reorganization plans
+    zh: 组织调整方案
+    where: features/organization
+    unused: true
+  "167":
+    en: Draft structural changes, run checks, and schedule a go-live date.
+    zh: 在草稿中预演架构调整，校验通过后按指定日期生效。
+    where: features/organization
+    unused: true
+  "168":
+    en: Version history and diff
+    zh: 版本历史与对比
+    where: features/organization
+    unused: true
+  "169":
+    en: Inspect any past version read-only and diff changes on the chart.
+    zh: 任意历史版本均可只读回看，并在图上对比差异。
+    where: features/organization
+    unused: true
+  "170":
+    en: Change log and export
+    zh: 变更日志与导出
+    where: features/organization
+  "171":
+    en: Plain-language log of every change, searchable and exportable.
+    zh: 每次组织变动生成清晰记录，支持检索与导出。
+    where: features/organization
+  "172":
+    en: Maintain once, use everywhere
+    zh: 一处维护，全局生效
+    where: features/organization
+  "173":
+    en: Order departments, "my department and below" scopes, and "department head" approval routing all read from one directory. Move someone once and every rule stays in sync.
+    zh: 订单的所属部门、权限里的「本部门及下级」、审批里的「部门负责人」，全部读取同一份目录。人员调岗改一次，所有关联规则自动生效。
+    where: features/organization
+  "174":
+    en: Departments and members
+    zh: 部门与成员
+    where: features/organization
+  "175":
+    en: Excel import
+    zh: Excel 导入
+    where: features/organization
+  "176":
+    en: Department and matrix reporting
+    zh: 实线与虚线汇报，一目了然
+    where: features/organization
+  "177":
+    en: Solid lines follow departments and dashed lines track direct managers, with loop checks built in. Approvals walk up this same reporting graph.
+    zh: 实线代表部门归属，虚线代表直属上级，设置上级时自动拦截循环汇报。审批按汇报线逐级找人时，直接沿用这张关系图。
+    where: features/organization
+  "178":
+    en: Reporting chart
+    zh: 汇报关系图
+    where: features/organization
+  "179":
+    en: Pick a direct superior
+    zh: 选择直属上级
+    where: features/organization
+    unused: true
+  "180":
+    en: Plan reorganizations before they go live
+    zh: 先做调整方案，到点统一生效
+    where: features/organization
+    unused: true
+  "181":
+    en: Draft reorganizations while day-to-day edits keep merging in. Run integrity checks, schedule a go-live date, and roll back as a whole if needed.
+    zh: 面对季度或年度架构调整，可以在草稿里拆分部门、调整人员，期间日常变动照常合入。校验通过后按计划日期生效，必要时可整版回滚。
+    where: features/organization
+    unused: true
+  "182":
+    en: Version history and visual diffs
+    zh: 历史版本可回看、可对比
+    where: features/organization
+    unused: true
+  "183":
+    en: Every organizational change saves a version. Open any past snapshot read-only, compare it against today on the chart, or export the full change log.
+    zh: 每次组织调整都会保存一个独立版本。你可以随时只读回看历史架构、在图上与当前版本比对差异，或导出完整的变更记录。
+    where: features/organization
+    unused: true
+  "184":
+    en: Compare versions
+    zh: 版本对比
+    where: features/organization
+    unused: true
+  "185":
+    en: Change log
+    zh: 变更记录
+    where: features/organization
+    unused: true
+  "186":
+    en: Your coding agent reads the department skill to wire department fields, data scopes, and manager routing the standard way.
+    zh: Coding Agent 读取部门插件的 Skill，按标准方式关联部门字段、数据范围和审批找人。
+    where: features/organization
+  "187":
+    en: Add a department field to orders, defaulting to the creator’s primary department. Sales managers see only their department’s orders, and orders over $500k go to the department head, then their direct manager.
+    zh: 给订单加上所属部门，默认取下单人的主部门。销售经理只看本部门订单；超过 50 万的订单先由部门负责人审批，再转直属上级。
+    where: features/organization
+  "188":
+    en: "12 tests passed: sales manager sees only their department’s orders"
+    zh: 12 项测试通过：销售经理仅可见本部门订单
+    where: features/organization
+  "189":
+    en: Org chart and reporting
+    zh: 组织架构与汇报关系
+    where: features/organization
+  "190":
+    en: Design approval flows visually, edit them with an agent, or ship them from Git, with strict versioning so open requests stay untouched.
+    zh: 在线拖拽设计流程，也可以交给 Agent 编排或随代码仓库交付；版本严格隔离，在途单据不受影响。
+    where: features/approvals
+  "191":
+    en: Flow designer
+    zh: 流程设计器
+    where: features/approvals
+    unused: true
+  "192":
+    en: Approval center
+    zh: 独立审批中心
+    where: features/approvals
+  "193":
+    en: Definitions and engine
+    zh: 审批定义与引擎
+    where: features/approvals
+  "194":
+    en: Form schemas lock per version, with routing and access enforced server-side.
+    zh: 表单字段随版本冻结，流转与权限全部在服务端执行。
+    where: features/approvals
+  "195":
+    en: Visual flow designer
+    zh: 在线流程设计器
+    where: features/approvals
+  "196":
+    en: Switch between canvas, step list, event hooks, and flow code.
+    zh: 支持流程图、节点列表、事件钩子与代码视图切换。
+    where: features/approvals
+  "197":
+    en: Git-based delivery
+    zh: 随仓库交付
+    where: features/approvals
+  "198":
+    en: Store flows as code in Git, run automated tests, and activate manually.
+    zh: 审批定义是标准代码目录，测试通过后由人启用。
+    where: features/approvals
+  "199":
+    en: Branching and voting
+    zh: 条件分支与表决
+    where: features/approvals
+  "200":
+    en: Route by form values with unanimous, percentage, or headcount voting.
+    zh: 按字段值自动分流，支持会签、按比例或按人数通过。
+    where: features/approvals
+  "201":
+    en: Custom step UI
+    zh: 自定义节点界面
+    where: features/approvals
+  "202":
+    en: Render a custom React page at any step when a standard form isn’t enough.
+    zh: 任意审批节点都可替换成自己开发的 React 页面。
+    where: features/approvals
+  "203":
+    en: External data sources
+    zh: 外部数据源
+    where: features/approvals
+  "204":
+    en: Approve records in external ERP tables and write results back.
+    zh: 直接对 ERP 等外部数据库记录发起审批并写回状态。
+    where: features/approvals
+  "205":
+    en: One place for pending tasks, submitted requests, history, and CC’d items.
+    zh: 集中处理我的待办、已发起、已办结和抄送单据。
+    where: features/approvals
+  "206":
+    en: Delegation and handover
+    zh: 委托与交接
+    where: features/approvals
+  "207":
+    en: Delegate approvals while away and bulk-transfer open tasks on offboarding.
+    zh: 休假期间自动委托审批，人员异动时批量交接待办。
+    where: features/approvals
+  "208":
+    en: Agent pre-review
+    zh: Agent 预审
+    where: features/approvals
+  "209":
+    en: Business agents check context and flag risks first; people decide.
+    zh: 业务 Agent 提前核查风险并附意见，决定仍由人做。
+    where: features/approvals
+  "210":
+    en: Design on the canvas, or edit with an agent
+    zh: 在线设计，或直接让 Agent 帮你改
+    where: features/approvals
+  "211":
+    en: Drag steps and configure rules visually, or tell the agent what to change in plain language. It updates the flow and saves a draft for your review.
+    zh: 在画布上拖节点、配规则，也可以直接用自然语言告诉 Agent 要改什么。它在画布上改好后保存为草稿，等你核对确认。
+    where: features/approvals
+  "212":
+    en: Versioned flows that protect open requests
+    zh: 版本隔离，在途单据不受改版影响
+    where: features/approvals
+  "213":
+    en: Every release is immutable, so open requests stay on the version they started with. Simulate new paths, review the diff, and activate manually when ready.
+    zh: 每次发布都是独立版本，已提交的单据固定走提交时的流程。新版上线前先做模拟提交和差异对比，确认无误后再由人手动启用。
+    where: features/approvals
+  "214":
+    en: Simulate
+    zh: 模拟提交
+    where: features/approvals
+  "215":
+    en: Review before activation
+    zh: 启用前核对
+    where: features/approvals
+  "216":
+    en: Flexible routing, voting, and step permissions
+    zh: 灵活的选人规则与节点权限
+    where: features/approvals
+  "217":
+    en: Resolve reviewers from your org directory and reporting lines with flexible voting rules. Field access is enforced on the server at every step, and any step can mount a custom page.
+    zh: 审批人按组织架构和汇报线动态查找，支持会签与按比例表决。每个节点的字段权限由服务端校验，需要复杂交互时可接入自定义页面。
+    where: features/approvals
+  "218":
+    en: Node list
+    zh: 节点列表
+    where: features/approvals
+    unused: true
+  "219":
+    en: Custom step page
+    zh: 自定义节点界面
+    where: features/approvals
+    unused: true
+  "220":
+    en: Connect external systems and write results back
+    zh: 连接外部系统，结果自动写回
+    where: features/approvals
+  "221":
+    en: Run approvals directly on records in external databases. Check credit limits before submission and write the final status back to your ERP automatically.
+    zh: 直接对外部数据库里的订单发起审批：提交前通过事件校验信用额度，审批通过后自动把最新状态写回 ERP。
+    where: features/approvals
+  "222":
+    en: Delegation and task handover
+    zh: 委托代理与批量交接
+    where: features/approvals
+  "223":
+    en: Set a delegate before time off so incoming tasks route automatically. When someone leaves or changes roles, admins transfer their open tasks in bulk so nothing stalls.
+    zh: 审批人休假前设置好委托规则，期间待办自动转给代理人；员工离职或调岗时，管理员可一键批量交接所有在途任务，流程不会卡住。
+    where: features/approvals
+  "224":
+    en: Your coding agent reads the approvals skills, writes flows as repository files, and tests every branch with JSON test cases.
+    zh: Coding Agent 读取审批插件的 Skill，把流程写成标准代码文件，并用 JSON 测试用例验证每条分支。
+    where: features/approvals
+  "225":
+    en: Update large-order approval so discounts over 15% go to Finance for price review with a 60% vote threshold before reaching the general manager. Once approved, set the ERP order status to In production.
+    zh: 给大额订单审批加一条规则：折扣超过 15% 时先由财务中心复核，60% 同意才通过，再交总经理审批。通过后把 ERP 里的订单状态更新为生产中。
+    where: features/approvals
+  "226":
+    en: 6 cases passed; V3 candidate is ready to review and activate in the designer
+    zh: 6 个用例全部通过；V3 候选版本已生成，可在设计器中核对并启用
+    where: features/approvals
+  "227":
+    en: Embed personal and team mailboxes inside your app, paired with a unified notification center across email, SMS, IM, and push.
+    zh: 把个人与团队邮箱直接接入业务页面，并通过统一通知中心按成员偏好送达提醒。
+    where: features/mail
+    unused: true
+  "228":
+    en: Mailboxes
+    zh: 邮箱
+    where: features/mail
+    unused: true
+  "229":
+    en: Inbox and push
+    zh: 站内信与推送
+    where: features/mail
+    unused: true
+  "230":
+    en: Personal mailboxes
+    zh: 个人邮箱
+    where: features/mail
+  "231":
+    en: Connect Gmail, Microsoft 365, or any IMAP/SMTP server.
+    zh: 支持 Gmail、Microsoft 365 及任意 IMAP/SMTP 邮箱。
+    where: features/mail
+  "232":
+    en: Team mailboxes
+    zh: 团队邮箱
+    where: features/mail
+  "233":
+    en: View team-wide threads by customer domain, read-only for leads.
+    zh: 按客户域名汇总全组往来邮件，主管只读查看。
+    where: features/mail
+  "234":
+    en: Resumable sync
+    zh: 断点续传同步
+    where: features/mail
+  "235":
+    en: Checkpointed sync resumes where it stopped after restarts.
+    zh: 同步进度随检查点保存，重启后自动续传。
+    where: features/mail
+  "236":
+    en: Reliable sending
+    zh: 幂等与定时发信
+    where: features/mail
+  "237":
+    en: Server-side scheduled sends with idempotent retries that never send twice.
+    zh: 支持服务端定时发信，网络重试不会重复发出。
+    where: features/mail
+  "238":
+    en: Notification center
+    zh: 统一通知中心
+    where: features/mail
+  "239":
+    en: Manage templates, delivery channels, and logs in one place.
+    zh: 集中管理通知模板、发送渠道和完整投递记录。
+    where: features/mail
+  "240":
+    en: User preferences
+    zh: 个人接收偏好
+    where: features/mail
+  "241":
+    en: Users pick channels per notification; required alerts stay locked on.
+    zh: 成员按通知类型自选渠道，关键通知支持锁定必收。
+    where: features/mail
+  "242":
+    en: Multi-channel delivery
+    zh: 多渠道投递
+    where: features/mail
+  "243":
+    en: Deliver via SMTP/Resend email, SMS, Feishu, and DingTalk.
+    zh: 覆盖 SMTP / Resend 邮件、短信、飞书与钉钉。
+    where: features/mail
+  "244":
+    en: Inbox and Web Push
+    zh: 站内信与 Web Push
+    where: features/mail
+  "245":
+    en: Desktop and mobile browser push, with direct links to act on approvals.
+    zh: 支持桌面和手机浏览器推送，审批消息可直达处理。
+    where: features/mail
+  "246":
+    en: Realtime WebSockets
+    zh: WebSocket 实时推送
+    where: features/mail
+  "247":
+    en: Live inbox updates and unread counts over WebSockets, no polling.
+    zh: 新消息和未读数即时刷新，无需轮询。
+    where: features/mail
+  "248":
+    en: Customer threads right on the record
+    zh: 客户往来邮件，直接关联业务记录
+    where: features/mail
+  "249":
+    en: Order and customer pages list threads by domain and highlight messages tied to that record. Team leads can read the team’s customer history directly, read-only.
+    zh: 在客户或订单详情页，自动按域名汇总相关邮件并标注本单往来。主管可通过团队邮箱只读查看全组沟通记录，不用翻聊天记录找上下文。
+    where: features/mail
+  "250":
+    en: Mail on the order
+    zh: 订单上的往来邮件
+    where: features/mail
+  "251":
+    en: Resumable sync and idempotent sending
+    zh: 断点续传同步，重试不重发
+    where: features/mail
+  "252":
+    en: Each synced page commits alongside its checkpoint, so restarts resume cleanly without gaps. Outgoing mail carries an idempotency key so retrying after a timeout never sends twice.
+    zh: 拉取邮件时每页都与检查点一起落库，服务重启后从断点继续，不重不漏。每封外发邮件携带唯一请求号，超时重试也只会发出一封。
+    where: features/mail
+  "253":
+    en: Sync logs
+    zh: 同步日志
+    where: features/mail
+  "254":
+    en: Idempotent sending
+    zh: 幂等发送
+    where: features/mail
+    unused: true
+  "255":
+    en: Delivered on each user’s terms
+    zh: 按个人偏好和语言投递通知
+    where: features/mail
+  "256":
+    en: When a business event fires, each recipient receives the alert in their preferred language and on the channels they chose, while critical alerts stay locked on.
+    zh: 业务事件触发通知后，系统按每位收件人设置的渠道和语言自动渲染发送；需要强制触达的告警可锁定为不可关闭。
+    where: features/mail
+  "257":
+    en: Full delivery logs and safe retries
+    zh: 每条投递都有迹可循
+    where: features/mail
+  "258":
+    en: Every recipient and channel gets its own log entry. Addresses are masked in the UI yet searchable in full, and failed deliveries can be retried with a recorded reason.
+    zh: 发送记录按收件人和渠道逐条留痕，地址默认脱敏展示但支持完整检索；投递失败时可查看原因并记录理由后重试。
+    where: features/mail
+  "259":
+    en: Your coding agent reads the mail and notification skills to call notify() and MailClient, and never connects a mailbox or sends live email without permission.
+    zh: Coding Agent 读取邮件和通知的 Skill，直接调用 notify() 和 MailClient 接入业务，未经授权不会连接邮箱或发送真实邮件。
+    where: features/mail
+    unused: true
+  "260":
+    en: When an order ships, notify the sales owner using their channel preferences and email the customer contact. Show email threads with that customer on the order detail page.
+    zh: 订单发货时，按销售负责人自己的接收偏好发通知，并给客户联系人发一封发货确认邮件。订单详情页里展示和这家客户的往来邮件。
+    where: features/mail
+    unused: true
+  "261":
+    en: "9 tests passed: duplicate ship events still notify once"
+    zh: 9 项测试通过：同一发货事件触发两次，只通知一次
+    where: features/mail
+  "262":
+    en: Mailboxes overview
+    zh: 邮箱概览
+    where: features/mail
+  "263":
+    en: Notifications
+    zh: 通知
+    where: features/mail
+  "264":
+    en: One data layer across 8 databases, from SQLite and Postgres to Oracle and Dameng. Evolve app tables with migrations and attach existing databases untouched.
+    zh: 支持 PostgreSQL、MySQL、Oracle 及达梦、人大金仓、OceanBase 等 8 种数据库；自建表用迁移演进，已有外部库直接接入不改结构。
+    where: features/database
+  "265":
+    en: Eight database engines
+    zh: 8 种主流与国产数据库
+    where: features/database
+  "266":
+    en: SQLite, PostgreSQL, MySQL, SQL Server, Oracle, Dameng, KingbaseES, and OceanBase.
+    zh: SQLite、PostgreSQL、MySQL、SQL Server、Oracle，以及达梦、人大金仓、OceanBase。
+    where: features/database
+  "267":
+    en: Unified data layer
+    zh: 统一数据访问层
+    where: features/database
+  "268":
+    en: One API for repositories, queries, and transactions across every engine.
+    zh: 一套 Repository、查询与事务写法，跨数据库通用。
+    where: features/database
+  "269":
+    en: External databases
+    zh: 安全接入外部库
+    where: features/database
+  "270":
+    en: Read and write rows in external DBs while blocking DDL and migrations.
+    zh: 外部连接只读写数据，禁止建表、改结构和执行迁移。
+    where: features/database
+  "271":
+    en: Versioned migrations
+    zh: 版本化迁移
+    where: features/database
+  "272":
+    en: Schema changes committed in Git, reversible or explicitly marked irreversible.
+    zh: 表结构变更随代码提交，支持回滚或显式声明不可逆。
+    where: features/database
+  "273":
+    en: Locks and checksums
+    zh: 迁移锁与校验和
+    where: features/database
+  "274":
+    en: Locks prevent concurrent runs; checksums catch edited history.
+    zh: 同一时刻只跑一份，篡改历史迁移自动报错。
+    where: features/database
+  "275":
+    en: Read-only explorer
+    zh: 只读数据库浏览器
+    where: features/database
+  "276":
+    en: Inspect logical models next to physical columns, keys, and indexes.
+    zh: 逻辑字段与物理列、外键、索引对照查看。
+    where: features/database
+  "277":
+    en: Isolated credentials
+    zh: 连接凭据隔离
+    where: features/database
+  "278":
+    en: Hosts, usernames, and passwords never reach the browser or API.
+    zh: 主机、账号和密码绝不暴露给前端页面或公开接口。
+    where: features/database
+  "279":
+    en: Atomic backups
+    zh: 完整归档备份
+    where: features/database
+  "280":
+    en: Bundle managed databases and files into one SHA-256 verified archive.
+    zh: 受管数据库和文件打包为同一份 SHA-256 校验归档。
+    where: features/database
+  "281":
+    en: Reversible restores
+    zh: 可回退恢复
+    where: features/database
+  "282":
+    en: Snapshots current state first, rejects incompatible archives, and rolls back on failure.
+    zh: 恢复前自动快照现状，不兼容归档直接拒绝，失败自动回退。
+    where: features/database
+  "283":
+    en: Connect existing ERP and CRM databases safely
+    zh: 直接接入 ERP、CRM，不改一张表
+    where: features/database
+  "284":
+    en: Attach as many databases as your app needs. Externally managed connections read and write rows while blocking DDL and migrations completely.
+    zh: 一个应用可同时连接多个数据库。标记为外部管理的连接仅允许读写记录，任何建表、改字段或迁移操作都会被直接拒绝。
+    where: features/database
+  "285":
+    en: Connections
+    zh: 数据库连接
+    where: features/database
+  "286":
+    en: Applying migrations
+    zh: 应用迁移
+    where: features/database
+    unused: true
+  "287":
+    en: Versioned migrations across every environment
+    zh: 从本地到生产，跑同一套迁移
+    where: features/database
+  "288":
+    en: Schema changes live as migration files in Git. Every environment tracks its own ledger and applies only pending migrations on release.
+    zh: 所有表结构变更写成迁移文件随代码提交。开发、预发和生产环境各自记录已执行清单，发布时自动补跑增量迁移。
+    where: features/database
+  "289":
+    en: Logical models and physical schemas together
+    zh: 逻辑模型与物理表结构一目了然
+    where: features/database
+  "290":
+    en: Inspect your app’s fields and relations right beside the actual columns, foreign keys, indexes, and constraints, read-only and refreshable anytime.
+    zh: 内置只读数据库浏览器，同时展示应用定义的字段、关联与库里真实的列、外键、索引和约束。表结构变化后，点击刷新即可同步查看。
+    where: features/database
+  "291":
+    en: Eight databases, one codebase
+    zh: 一套业务代码，适配八种数据库
+    where: features/database
+  "292":
+    en: All eight supported engines sit behind the same data access layer. Switching databases for a customer or compliance requirement is a config change, not a rewrite.
+    zh: 八种数据库均由统一数据访问层屏蔽方言差异。交付不同客户或切换信创环境时，只需调整配置，无需重写业务代码。
+    where: features/database
+  "293":
+    en: Atomic backups and safe restores
+    zh: 完整备份与可回退恢复
+    where: features/database
+  "294":
+    en: Backups bundle every managed database and file store into one verified archive. If any step fails, nothing is written. Restores snapshot your current state first and roll back cleanly on error.
+    zh: 备份将所有受管数据库和文件写入同一份校验归档，任意一项导出失败即中止。恢复前自动保存现状，出错即回退，不留半成品。
+    where: features/database
+  "295":
+    en: Backups
+    zh: 备份
+    where: features/database
+    unused: true
+  "296":
+    en: Restore
+    zh: 还原
+    where: features/database
+    unused: true
+  "297":
+    en: Your coding agent reads the nocobase-db skill to follow migration conventions, write rollbacks, and respect schema boundaries on external databases.
+    zh: Coding Agent 读取 nocobase-db 技能，清楚迁移目录规范、回滚写法，以及外部数据库禁止改结构的边界。
+    where: features/database
+  "298":
+    en: "Create contracts and payments tables with payments linked to contracts and an index on contract and payment date. Then attach the ERP Oracle database as erp: data read/write only, no schema changes."
+    zh: 新建合同和回款记录两张表，回款关联合同，按合同和回款日期建索引。再把 ERP 的 Oracle 库接进来，命名为 erp，只读写数据，不允许改表结构。
+    where: features/database
+  "299":
+    en: "main: 2 migrations applied; erp skipped (managed externally)"
+    zh: main 已应用 2 条迁移；erp 已跳过（由外部管理）
+    where: features/database
+  "300":
+    en: Upgrade
+    zh: 版本升级
+    where: features/database
+  "301":
+    en: Store contracts, invoices, and attachments on local disk, S3, or OSS, with record-level access control, browser previews, local text extraction, and Office printing.
+    zh: 合同、发票和附件按需存入本地、S3 或 OSS；权限跟随业务记录校验，预览、文本提取与模板打印全在自有服务器完成。
+    where: features/storage
+    unused: true
+  "302":
+    en: Uploads and attachments
+    zh: 上传与附件
+    where: features/storage
+  "303":
+    en: Attach files to any table with progress, retries, and cancellation.
+    zh: 任意业务表均可挂载附件，内置进度、重试与取消。
+    where: features/storage
+  "304":
+    en: Multiple storage disks
+    zh: 多磁盘存储
+    where: features/storage
+  "305":
+    en: Use local disk, S3-compatible buckets, and Alibaba Cloud OSS side by side.
+    zh: 同时接入本地磁盘、S3 兼容存储与阿里云 OSS。
+    where: features/storage
+    unused: true
+  "306":
+    en: Record-level ACLs
+    zh: 记录级文件权限
+    where: features/storage
+  "307":
+    en: Verify record permissions before download and issue short-lived signed URLs.
+    zh: 下载前校验所属业务记录权限，采用短时效签名链接。
+    where: features/storage
+  "308":
+    en: Live disk checks
+    zh: 存储连通性测试
+    where: features/storage
+  "309":
+    en: "Four-step live check: write, read back, signed URL, and delete."
+    zh: 后台四步实测写入、读回、签名链接与删除。
+    where: features/storage
+  "310":
+    en: In-browser previews
+    zh: 浏览器在线预览
+    where: features/storage
+  "311":
+    en: Preview images, PDFs, media, Word, Excel, and PowerPoint in the browser.
+    zh: 原生预览图片、PDF、音视频以及 Word、Excel、PPT。
+    where: features/storage
+  "312":
+    en: Local text extraction
+    zh: 本地文本提取
+    where: features/storage
+  "313":
+    en: Extract document text in isolated workers on your server, with no external APIs.
+    zh: 在自有服务器的隔离进程中提取文档文本，不传外部服务。
+    where: features/storage
+  "314":
+    en: Office template printing
+    zh: Office 模板打印
+    where: features/storage
+    unused: true
+  "315":
+    en: Fill Word, Excel, or PowerPoint templates from records into native files or PDFs.
+    zh: 用业务数据填充 Word、Excel、PPT 模板，输出原文件或 PDF。
+    where: features/storage
+    unused: true
+  "316":
+    en: Transactional cleanup
+    zh: 随业务事务清理
+    where: features/storage
+  "317":
+    en: Failed business writes automatically remove uploaded files.
+    zh: 业务写入失败时自动清理已上传文件，不留孤儿附件。
+    where: features/storage
+  "318":
+    en: Included in backups
+    zh: 统一纳入备份
+    where: features/storage
+  "319":
+    en: Managed files and databases share one verified backup archive.
+    zh: 受管文件与数据库打包在同一份校验归档中。
+    where: features/storage
+  "320":
+    en: Access tied to the business record
+    zh: 文件权限跟随业务记录
+    where: features/storage
+  "321":
+    en: Sensitive attachments download only through their parent record’s route. Every request checks whether the caller can view that record, so forwarded links never bypass permissions.
+    zh: 合同等敏感附件只能经由所属业务接口下载。每次请求都会先校验当前用户能否查看该订单，链接被转发也无法越权打开。
+    where: features/storage
+  "322":
+    en: Order attachments
+    zh: 订单附件
+    where: features/storage
+    unused: true
+  "323":
+    en: Features
+    zh: 使用方
+    where: features/storage
+    unused: true
+  "324":
+    en: Mix local disk, S3, and OSS freely
+    zh: 按业务灵活配置多个存储磁盘
+    where: features/storage
+    unused: true
+  "325":
+    en: Keep everyday files on local disk, contracts in S3, and invoices in Alibaba Cloud OSS within one app. Switching the default disk routes new uploads there while older files stay readable.
+    zh: 日常附件存本地，合同存 S3，发票存阿里云 OSS，可以在同一应用里并存。切换默认磁盘后，新文件写入新盘，历史文件照常访问。
+    where: features/storage
+    unused: true
+  "326":
+    en: Preview Office documents safely in the browser
+    zh: 在浏览器里安全预览 Office 文档
+    where: features/storage
+  "327":
+    en: Word, Excel, and PowerPoint files render directly in the browser without third-party viewer services. Script-capable formats like HTML and SVG are never rendered inline.
+    zh: Word、Excel、PowerPoint 直接在浏览器本地渲染，无需上传第三方预览服务；HTML、SVG 等可执行脚本的文件默认禁止内联渲染。
+    where: features/storage
+  "328":
+    en: Isolated, on-server text extraction
+    zh: 文档文本在本地隔离提取
+    where: features/storage
+  "329":
+    en: PDF and Office documents are parsed into Markdown inside isolated local workers for knowledge search and agents, keeping every file on your own infrastructure.
+    zh: PDF 与 Office 文档在独立的隔离进程中提取为 Markdown，供知识库检索和业务 Agent 引用，全程不离开企业服务器。
+    where: features/storage
+  "330":
+    en: Print documents from Office templates
+    zh: 直接用 Office 模板生成业务单据
+    where: features/storage
+  "331":
+    en: Design confirmations, contracts, and statements right in Word, Excel, or PowerPoint, then fill them from single or multiple records as native files or PDFs.
+    zh: 将合同、确认单和对账单直接做成 Word、Excel 或 PPT 模板，填入单条或多条业务记录即可输出原格式文档或 PDF。
+    where: features/storage
+  "332":
+    en: Template printing
+    zh: 模板打印
+    where: features/storage
+    unused: true
+  "333":
+    en: Print templates
+    zh: 打印模板
+    where: features/storage
+    unused: true
+  "334":
+    en: Your coding agent reads the file storage and template-printing skills to wire standard file repositories and permission-checked download routes.
+    zh: Coding Agent 读取文件存储和模板打印的 Skill，按标准方式注册文件仓库与受保护下载路由，不会写出绕过权限的公开接口。
+    where: features/storage
+    unused: true
+  "335":
+    en: Add contract attachments to the order page stored on the contracts disk, downloadable only by users who can view the order. Add a “Download order confirmation” button that fills our Word template into a PDF.
+    zh: 给订单详情加上合同附件，存到 contracts 磁盘，只有能看这张订单的人才能下载。再加一个「下载订单确认单」按钮，用我们的 Word 模板生成 PDF。
+    where: features/storage
+    unused: true
+  "336":
+    en: "14 tests passed: users without order access receive 403 on attachments"
+    zh: 14 项测试通过：无权查看订单的用户下载附件返回 403
+    where: features/storage
+    unused: true
+  "337":
+    en: File storage
+    zh: 文件存储
+    where: features/storage
+  "338":
+    en: Knowledge base
+    zh: 知识库
+    where: features/storage
+  "339":
+    en: Built-in model providers, business agents, and a versioned knowledge base. Agents handle routine work within user permissions and pause for approval on key actions.
+    zh: 在业务系统里内建模型服务、业务 Agent 和版本化知识库；Agent 替人处理日常事务，权限不超过使用者，关键操作先由人确认。
+    where: features/agents
+    unused: true
+  "340":
+    en: Unified model services
+    zh: 统一模型服务
+    where: features/agents
+  "341":
+    en: Configure chat, embedding, and rerank models, cloud or local, in one place.
+    zh: 对话、向量和重排序模型集中配置，云端与本地自由切换。
+    where: features/agents
+  "342":
+    en: Business agents
+    zh: 业务 Agent
+    where: features/agents
+  "343":
+    en: Configure each agent with its own skills, model, and allowed tools.
+    zh: 按场景独立配置技能、模型与允许调用的工具范围。
+    where: features/agents
+  "344":
+    en: Context-aware sessions
+    zh: 上下文会话
+    where: features/agents
+  "345":
+    en: Open beside any screen with the active record automatically attached.
+    zh: 在任意业务页面侧栏打开，自动带入当前记录上下文。
+    where: features/agents
+  "346":
+    en: Scheduled and triggered runs
+    zh: 定时与事件调度
+    where: features/agents
+  "347":
+    en: Run on schedules or business events and write results back to records.
+    zh: 按计划或业务事件自动运行，结果直接写回对应字段。
+    where: features/agents
+  "348":
+    en: Run logs and metering
+    zh: 运行记录与用量
+    where: features/agents
+  "349":
+    en: Inspect full transcripts, prompts, token counts, and costs for every run.
+    zh: 完整留存执行步骤、提示词、Token 用量与费用明细。
+    where: features/agents
+  "350":
+    en: User-bounded permissions
+    zh: 权限不超过人
+    where: features/agents
+  "351":
+    en: Effective access is the intersection of agent scope and user rights.
+    zh: 实际权限取 Agent 范围与当前使用者权限的交集。
+    where: features/agents
+  "352":
+    en: Human confirmation
+    zh: 关键操作人工确认
+    where: features/agents
+  "353":
+    en: Sensitive tools pause before running and wait for the requester’s sign-off.
+    zh: 发邮件、改数据等敏感工具执行前暂停，等请求人确认。
+    where: features/agents
+  "354":
+    en: Agent Runner and ACP Bridge
+    zh: Agent Runner 与 ACP Bridge
+    where: features/agents
+  "355":
+    en: Connect coding agent runtimes on remote servers or local laptops.
+    zh: 接入服务器或个人电脑上的 Coding Agent 运行环境。
+    where: features/agents
+  "356":
+    en: Versioned knowledge base
+    zh: 版本化知识库
+    where: features/agents
+    unused: true
+  "357":
+    en: Spaces, search, citations, and review; agents read and propose edits, never overwrite.
+    zh: 按空间管理文档、检索引用与版本审阅，Agent 仅可提议修改。
+    where: features/agents
+    unused: true
+  "358":
+    en: Put business agents to work on routine tasks
+    zh: 把高频日常工作交给业务 Agent
+    where: features/agents
+  "359":
+    en: A sales agent drafts customer replies, an approval agent pre-reviews orders, and an analytics agent prepares the 8 a.m. briefing. Every run records its full transcript, duration, and token cost.
+    zh: 销售助理帮业务员起草客户回复，审批助理提前核查订单风险，经营分析每天早晨自动汇总日报。每次运行的完整过程、耗时和费用都清晰可查。
+    where: features/agents
+  "360":
+    en: Agents
+    zh: Agent 列表
+    where: features/agents
+  "361":
+    en: Execution log
+    zh: 执行记录
+    where: features/agents
+    unused: true
+  "362":
+    en: Strict permission boundaries
+    zh: 严格继承权限，绝不越权
+    where: features/agents
+  "363":
+    en: An agent can only reach what both its own scope and the active user’s permissions allow. When a regional manager calls an agent, it sees only that region’s records.
+    zh: Agent 能访问什么数据，永远是自身工具范围与当前使用者权限的交集。区域经理调用审批助理时，Agent 同样只能看到该区域内的订单。
+    where: features/agents
+  "364":
+    en: Human confirmation on sensitive actions
+    zh: 关键操作执行前先由人确认
+    where: features/agents
+  "365":
+    en: Tools marked for confirmation pause before running and show the exact action to the requester. Once approved, they re-check the latest data before executing, and final decisions always stay with people.
+    zh: 需要确认的工具会在执行前暂停，向请求人展示具体内容；批准后重新校验最新数据再执行。审批通过与否等关键决定始终由人做出。
+    where: features/agents
+  "366":
+    en: Bring your own models and runtimes
+    zh: 模型自由选择，运行环境自主部署
+    where: features/agents
+  "367":
+    en: Manage cloud LLMs and on-prem Ollama side by side, routing sensitive work like contract review strictly to local models. Run coding agents on your own servers or team laptops.
+    zh: 云端大模型和内网 Ollama 可在同一后台统一管理，涉密合同审阅可指定只走本地模型。Coding Agent 可部署在自有服务器或员工电脑上按需调度。
+    where: features/agents
+  "368":
+    en: Model services
+    zh: 模型服务
+    where: features/agents
+  "369":
+    en: Runtimes
+    zh: 运行环境
+    where: features/agents
+  "370":
+    en: Versioned knowledge base with review
+    zh: 带版本与审阅机制的知识库
+    where: features/agents
+  "371":
+    en: Organize policies and docs into spaces where every save creates a version. Agents search and cite documents freely, while edits go through a review proposal before publishing.
+    zh: 企业制度和业务资料分空间存放，每次保存自动生成新版本。业务 Agent 可以检索并引用文档，但改动只能提交修改提议，经人审阅后生效。
+    where: features/agents
+  "372":
+    en: Your coding agent reads the agents skill to register business agents, context subjects, tools, and confirmation rules through standard extension points.
+    zh: Coding Agent 读取 Agent 插件的 Skill，通过标准扩展点注册业务 Agent、上下文对象、工具及人工确认规则。
+    where: features/agents
+  "373":
+    en: Have the Approval Agent pre-review every order approval by checking customer payments, stock, and delivery dates and attaching its notes. It can email customers for missing documents, but the requester must confirm each email first.
+    zh: 让审批助理预审每一张订单审批：核查客户回款、库存和交期，把意见附在审批单上。需要补材料时它可以给客户发邮件，但每封必须由申请人确认后才能发出。
+    where: features/agents
+  "374":
+    en: "9 tests passed: no email goes out before the requester confirms"
+    zh: 9 项测试通过：邮件在申请人确认前不会发出
+    where: features/agents
+  "375":
+    en: Agents overview
+    zh: Agent 概览
+    where: features/agents
+  "376":
+    en: Manage state transitions with declarative lifecycles, backed by scheduled jobs, persistent queues, and transactional messaging that stay consistent across restarts and clusters.
+    zh: 用声明式生命周期管好业务状态流转，配合定时任务、持久化队列和事务性消息，确保崩溃或多实例下依然不重不漏。
+    where: features/automation
+    unused: true
+  "377":
+    en: Order lifecycle
+    zh: 订单生命周期
+    where: features/automation
+    unused: true
+  "378":
+    en: Schedules
+    zh: 定时任务
+    where: features/automation
+  "379":
+    en: Record lifecycles
+    zh: 记录生命周期
+    where: features/automation
+  "380":
+    en: Declare states, transitions, and guards directly in code.
+    zh: 用代码声明状态、流转规则与前置校验。
+    where: features/automation
+  "381":
+    en: Conditional branching
+    zh: 条件分支
+    where: features/automation
+  "382":
+    en: Route workflows dynamically based on record fields.
+    zh: 按金额、类型等业务字段进入不同处理路径。
+    where: features/automation
+  "383":
+    en: Child processes
+    zh: 子流程协同
+    where: features/automation
+  "384":
+    en: Spawn parallel child flows and settle the parent by policy.
+    zh: 拆分并行子流程，按设定策略汇总推进。
+    where: features/automation
+  "385":
+    en: Scheduled jobs
+    zh: 定时任务
+    where: features/automation
+  "386":
+    en: Timezone-aware cron jobs guaranteed to fire once across a cluster.
+    zh: 支持时区配置，集群多实例下保证单次执行。
+    where: features/automation
+  "387":
+    en: Run history and retries
+    zh: 执行记录与重跑
+    where: features/automation
+  "388":
+    en: Inspect trigger, duration, and errors for every run, with one-click retry.
+    zh: 记录触发来源、耗时与报错，失败任务一键重跑。
+    where: features/automation
+  "389":
+    en: Persistent job queue
+    zh: 持久化任务队列
+    where: features/automation
+  "390":
+    en: Delays, priorities, and retries that survive restarts.
+    zh: 支持延迟、优先级与自动重试，服务重启不丢任务。
+    where: features/automation
+  "391":
+    en: Transactional messaging
+    zh: 事务性消息
+    where: features/automation
+  "392":
+    en: Outbox/inbox delivery guarantees publish-after-commit and deduped handling.
+    zh: Outbox / Inbox 保证提交后才发、重复投递只处理一次。
+    where: features/automation
+  "393":
+    en: RabbitMQ integration
+    zh: RabbitMQ 集成
+    where: features/automation
+  "394":
+    en: Publisher confirms, automatic reconnects, and dead-letter queues.
+    zh: 内置发布确认、断线重连与死信队列支持。
+    where: features/automation
+  "395":
+    en: Locks and rate limits
+    zh: 并发锁与限流
+    where: features/automation
+  "396":
+    en: Distributed named locks and cluster-wide rate limiting.
+    zh: 跨实例的命名并发锁与全局请求限速。
+    where: features/automation
+  "397":
+    en: Declarative lifecycles with safe transitions
+    zh: 声明式记录生命周期，防并发冲突
+    where: features/automation
+  "398":
+    en: Every stage and valid transition is declared in code, with state stored directly on the record. Even if two users act at the same instant, only one transition succeeds and every step is logged.
+    zh: 订单的每个阶段和允许的流转都声明在代码里，状态直接存在记录本身。即使两人同时操作同一张单据，也只会合法流转一次，每步变更自动留痕。
+    where: features/automation
+  "399":
+    en: Branching and child process coordination
+    zh: 条件分支与子流程协同
+    where: features/automation
+  "400":
+    en: "Split complex orders into parallel child flows like production, QA, and shipping. Declare how the parent settles: when all finish, any one finishes, or at least N complete."
+    zh: 复杂单据可按条件拆分出生产、质检、物流等并行子流程，在定义里明确父流程的汇总规则：全部完成、任一完成或达到指定数量后再往下推进。
+    where: features/automation
+  "401":
+    en: Cluster-safe scheduled jobs
+    zh: 多实例下也只执行一次的定时任务
+    where: features/automation
+  "402":
+    en: When multiple servers hit the same schedule, distributed locking runs the job on one instance and skips the rest. Review every run’s status and duration, and retry failures in one click.
+    zh: 集群里多台服务器同时到点时，分布式锁确保只有一个实例真正执行，其余自动跳过。后台清晰展示每次运行的耗时与状态，失败任务可直接重跑。
+    where: features/automation
+  "403":
+    en: Run history
+    zh: 执行记录
+    where: features/automation
+  "404":
+    en: Task details
+    zh: 任务详情
+    where: features/automation
+  "405":
+    en: Transactional outbox and inbox messaging
+    zh: 事务性消息，不丢也不重
+    where: features/automation
+  "406":
+    en: Events write inside the same database transaction as the record and publish only after commit, rolling back together on failure. Consumers deduplicate by message ID so redeliveries never run twice.
+    zh: 业务事件与订单数据在同一数据库事务中写入，提交成功后再发出；若保存失败则一并回滚。消费端按消息 ID 自动去重，避免重复建单。
+    where: features/automation
+  "407":
+    en: Persistent queues and global rate limits
+    zh: 持久化队列与全局限流
+    where: features/automation
+  "408":
+    en: Move heavy work into a persistent queue for async execution. Rate limits apply across all instances combined, protecting downstream ERPs and third-party APIs during peak traffic.
+    zh: 同步外部系统、批量生成文档等耗时任务进入持久化队列异步执行。限流按整个集群合计生效，业务高峰也不会冲垮下游 ERP 或第三方接口。
+    where: features/automation
+  "409":
+    en: Your coding agent reads the lifecycle and scheduler skills to use the built-in state engine, cron scheduler, and broker instead of hand-rolling timers and retries.
+    zh: Coding Agent 读取生命周期与调度器的 Skill，直接复用底座的流转引擎、定时任务和消息代理，不用手写定时器和重试逻辑。
+    where: features/automation
+    unused: true
+  "410":
+    en: If an order is unpaid 7 days after shipment, remind the sales rep every weekday at 9 a.m.; after 30 days, escalate to the finance manager. Also sync new orders to the ERP at 2:30 a.m. nightly, running once across all instances.
+    zh: 订单发货后 7 天未回款，每个工作日上午 9 点提醒对应销售；逾期 30 天转交财务经理跟进。另外每晚 2 点半将新订单同步到 ERP，集群多实例下只同步一次。
+    where: features/automation
+    unused: true
+  "411":
+    en: "server/providers/erp-sync.ts  { cron: '30 2 * * *', tz: 'America/Chicago' }"
+    zh: "server/providers/erp-sync.ts  { cron: '30 2 * * *', tz: 'Asia/Shanghai' }"
+    where: features/automation
+  "412":
+    en: "9 tests passed: sales rep reminded on day 7, finance manager takes over on day 30"
+    zh: 9 项测试通过：第 7 天提醒负责销售，第 30 天转交财务经理
+    where: features/automation
+  "413":
+    en: Cluster deployment
+    zh: 集群部署
+    where: features/automation
+  "414":
+    en: Every built-in capability is a standard TypeScript plugin in your repo. Enable what you need, eject a single page or API route when requirements diverge, and keep upgrading everything else.
+    zh: 所有内置能力都是可组合的源码插件：标准功能按需启用，需要定制时只接管单个页面或接口，其余部分继续随官方升级。
+    where: features/plugins
+  "415":
+    en: Plugins
+    zh: 插件
+    where: features/plugins
+  "416":
+    en: Eject one page
+    zh: 接管一个页面
+    where: features/plugins
+  "417":
+    en: Everything is a plugin
+    zh: 全模块插件化
+    where: features/plugins
+  "418":
+    en: 30+ enterprise capabilities packaged as modular plugins enabled on demand.
+    zh: 30 多项企业级能力均以插件提供，按需注册启用。
+    where: features/plugins
+  "419":
+    en: Shared business plugins
+    zh: 跨项目业务插件
+    where: features/plugins
+  "420":
+    en: Package shared domain logic once and pin versions independently per project.
+    zh: 把通用业务封装为内部插件，各项目锁定版本独立升级。
+    where: features/plugins
+  "421":
+    en: Granular ejection
+    zh: 局部接管（eject）
+    where: features/plugins
+  "422":
+    en: Copy one page or API route into your app while the rest stays upgradeable.
+    zh: 按单个页面或接口接管源码，不影响插件其他部分升级。
+    where: features/plugins
+  "423":
+    en: Full-stack TypeScript
+    zh: TypeScript 全栈工程
+    where: features/plugins
+  "424":
+    en: Standard React, Hono, OpenAPI, migrations, and Vitest out of the box.
+    zh: 标准 React、Hono、OpenAPI、迁移与测试工程结构。
+    where: features/plugins
+  "425":
+    en: Built-in i18n
+    zh: 内置多语言
+    where: features/plugins
+  "426":
+    en: 11+ built-in locales, with key-level string overrides right inside your app.
+    zh: 支持 11 种以上语言，可在应用内按翻译键覆盖任意文案。
+    where: features/plugins
+  "427":
+    en: Saved table views
+    zh: 可保存的表格视图
+    where: features/plugins
+    unused: true
+  "428":
+    en: Personal column layouts alongside admin-defined team defaults.
+    zh: 成员自定义列表列配置，管理员可设为团队默认视图。
+    where: features/plugins
+    unused: true
+  "429":
+    en: Application CLI
+    zh: 应用专属 CLI
+    where: features/plugins
+  "430":
+    en: Plugins register commands automatically; your app adds its own business commands.
+    zh: 插件自动注册子命令，应用也可扩展自己的业务命令。
+    where: features/plugins
+  "431":
+    en: Version-synced skills
+    zh: 随版本同步的 Skills
+    where: features/plugins
+  "432":
+    en: Synced on install and upgrade so coding agents match your exact version.
+    zh: 安装升级时自动同步，Agent 始终读取当前版本规范。
+    where: features/plugins
+  "433":
+    en: Isolated test harness
+    zh: 隔离测试框架
+    where: features/plugins
+  "434":
+    en: Boot a real app instance on an isolated database per test suite.
+    zh: 每个用例独立启动真实应用与数据库，测试互不干扰。
+    where: features/plugins
+  "435":
+    en: Plugins as code, reproducible everywhere
+    zh: 插件即代码，环境完全一致
+    where: features/plugins
+  "436":
+    en: One command installs the package, wires client and server registrations, and adds prerequisites directly to your repo. Changes go through Git review so every environment builds identically.
+    zh: 启用插件只需一条命令，依赖包、前后端注册与前置插件一次写进代码仓库。改动走正常的 Git 评审，各环境构建出完全一致的应用。
+    where: features/plugins
+  "437":
+    en: Eject one unit, keep upgrading the rest
+    zh: 只接管要改的一处，其余继续升级
+    where: features/plugins
+  "438":
+    en: Run <code>plugin eject</code> to copy a single page or API route into your app for customization while the rest stays managed. After upgrading, <code>--status</code> shows which copies have upstream changes.
+    zh: 执行 <code>plugin eject</code> 将单个页面或接口复制到应用源码里定制，插件其余功能仍随官方升级。升级后运行 <code>--status</code>，就能查看哪些接管副本的上游有变更。
+    where: features/plugins
+  "439":
+    en: Package shared logic for reuse across projects
+    zh: 把共用业务封装成插件，跨项目复用
+    where: features/plugins
+  "440":
+    en: Bundle tables, routes, pages, translations, and tests into a single plugin. Reuse proven modules across internal apps or client deliveries, with each project pinning its own version.
+    zh: 数据表、接口、页面、多语言和自动化测试都可以打包成独立插件。在多个内部系统或客户项目间复用核心能力，各项目锁定自己的版本节奏。
+    where: features/plugins
+  "441":
+    en: Version-synced skills and app CLI
+    zh: 随版本同步的 Skills 与应用 CLI
+    where: features/plugins
+  "442":
+    en: Every plugin ships a version-matched Agent Skill that syncs into your project on install and upgrade. The app CLI gathers plugin commands so developers and coding agents use the exact same toolchain.
+    zh: 每个插件自带与当前版本匹配的 Agent Skill，安装或升级时自动同步到项目里。应用 CLI 自动汇总所有插件命令，开发者和 Coding Agent 用同一套接口操作项目。
+    where: features/plugins
+  "443":
+    en: Built-in localization
+    zh: 开箱即用的多语言
+    where: features/plugins
+  "444":
+    en: 11+ built-in locales out of the box. Plugin copy uses translation keys you can override in your app without touching plugin code.
+    zh: 内置 11 种以上语言。插件界面文案走统一翻译键，在应用里覆写即可调整措辞，不必改动插件源码。
+    where: features/plugins
+  "445":
+    en: Your coding agent reads the plugin’s skill first, ejects only the page and route it needs to customize, and runs tests to verify auth and permissions stay intact.
+    zh: Coding Agent 先读取对应插件的 Skill，仅接管需要改动的页面和接口，并用自动化测试守住登录和权限边界。
+    where: features/plugins
+  "446":
+    en: Add an Employee No. column to the user list and make it required on invitations. Keep the rest of user management on the official plugin so upgrades stay clean.
+    zh: 给用户列表加一列「工号」，邀请新同事时设为必填。用户管理的其余部分继续沿用官方插件，方便后续升级。
+    where: features/plugins
+  "447":
+    en: 2 overridden routes return 401 anonymously; the other 25 units still upgrade with the plugin
+    zh: 2 个接管的接口匿名访问返回 401，其余 25 个单元仍随插件升级
+    where: features/plugins
+  "448":
+    en: Reuse built-in capabilities
+    zh: 复用底座能力
+    where: features/plugins
+  "449":
+    en: Scale on one foundation, from multiple portals inside a single app to a multi-app workspace with platform SSO, central hosting, and isolated-instance multi-tenancy.
+    zh: 从单应用内的多业务门户，到跨应用单点登录、集中托管，再到每家客户独立实例的多租户平台，都在同一套底座上完成。
+    where: features/multi-app
+    unused: true
+  "450":
+    en: Business portals
+    zh: 多业务门户
+    where: features/multi-app
+  "451":
+    en: Run multiple portals inside one app, each with its own menu and home.
+    zh: 一个应用内拆分多个独立门户，各有专属菜单与首页。
+    where: features/multi-app
+  "452":
+    en: Portal access control
+    zh: 门户分级授权
+    where: features/multi-app
+  "453":
+    en: Control portal entry, page access, and business operations per role.
+    zh: 按角色分别控制门户入口、页面访问与业务操作。
+    where: features/multi-app
+  "454":
+    en: My Apps workspace
+    zh: 多应用工作台
+    where: features/multi-app
+  "455":
+    en: One launcher for both hosted NocoBase apps and external systems.
+    zh: 托管应用与外部系统集中展示，一键切换。
+    where: features/multi-app
+  "456":
+    en: OIDC identity provider
+    zh: OIDC 身份提供方
+    where: features/multi-app
+  "457":
+    en: The main app acts as an OIDC IdP, issuing dedicated clients per child app.
+    zh: 主应用作为统一 IdP，为每个子应用签发独立客户端凭据。
+    where: features/multi-app
+  "458":
+    en: Platform SSO
+    zh: 平台单点登录
+    where: features/multi-app
+  "459":
+    en: Sign in once across apps while each app manages its own permissions.
+    zh: 全平台一次登录，各子应用仍独立管理自己的角色与权限。
+    where: features/multi-app
+  "460":
+    en: Central app hosting
+    zh: 集中应用托管
+    where: features/multi-app
+  "461":
+    en: Manage build artifacts, running instances, and release history in one console.
+    zh: 在一处统一管理构建产物、运行实例与部署记录。
+    where: features/multi-app
+  "462":
+    en: Node daemon
+    zh: 节点守护进程
+    where: features/multi-app
+  "463":
+    en: Install the lightweight daemon on any server to bring it under central hosting.
+    zh: 在远程服务器安装轻量守护进程，即可接入统一调度。
+    where: features/multi-app
+  "464":
+    en: On-demand scaling
+    zh: 按需启停
+    where: features/multi-app
+  "465":
+    en: Idle instances stop automatically and wake up on the next request.
+    zh: 低频或测试实例空闲时自动休眠，有访问时自动唤醒。
+    where: features/multi-app
+  "466":
+    en: Multi-tenant platform
+    zh: 多租户平台
+    where: features/multi-app
+    unused: true
+  "467":
+    en: Provision an isolated app instance, database, files, and URL for every customer.
+    zh: 开箱即用，为每家客户开通独立的应用实例、数据库与域名。
+    where: features/multi-app
+    unused: true
+  "468":
+    en: Multiple portals inside one app
+    zh: 单应用按角色拆分多门户
+    where: features/multi-app
+  "469":
+    en: Run Equipment Ops, Spare Parts, and Field Service as separate portals inside one app. Each has its own menus, home page, and role grants while sharing accounts, data, and releases.
+    zh: 设备运维、备件库存和售后服务可作为同一应用里的三个独立门户运行，各自拥有菜单、首页与权限，底层共享账号、数据与发布版本。
+    where: features/multi-app
+  "470":
+    en: Portal workspace
+    zh: 门户工作区
+    where: features/multi-app
+  "471":
+    en: Portal access
+    zh: 门户授权
+    where: features/multi-app
+  "472":
+    en: Keep orders, warehouse, and finance in separate codebases with their own databases and release cycles. Users sign in once, switch apps from My Apps or the header, and follow each app’s own permissions.
+    zh: 订单、仓储、财务等系统各自保持独立代码库、数据库与发版节奏。员工一次登录后即可从「我的应用」或顶栏随时切换，权限边界仍由各应用独立管控。
+    where: features/multi-app
+  "473":
+    en: My Apps
+    zh: 我的应用
+    where: features/multi-app
+    unused: true
+  "474":
+    en: App switcher and local roles
+    zh: 应用切换与本地权限
+    where: features/multi-app
+    unused: true
+  "475":
+    en: Central hosting with on-demand runtime
+    zh: 集中托管，按需启停实例
+    where: features/multi-app
+  "476":
+    en: Manage builds, instances, and deployment logs from the main app. Attach remote servers by installing the node daemon, and let idle apps stop automatically until the next visit.
+    zh: 构建产物、实例状态与发布记录集中在主应用管理。远程服务器装上节点守护进程即可接入，空闲实例按策略自动停止，有访问时自动拉起。
+    where: features/multi-app
+  "477":
+    en: Dedicated-instance multi-tenancy
+    zh: 开箱即用的多租户平台
+    where: features/multi-app
+  "478":
+    en: "Built for SaaS and multi-client delivery: provision an isolated instance, database, file store, and domain per customer in minutes. The control plane keeps only provisioning, licensing, and health data."
+    zh: 面向 SaaS 或多客户交付，一分钟即可为新客户开通独立实例、数据库、文件存储和访问地址。平台侧只保存开通、授权与监控信息，租户数据彻底物理隔离。
+    where: features/multi-app
+  "479":
+    en: Provision a tenant
+    zh: 开通租户
+    where: features/multi-app
+  "480":
+    en: Batch upgrade
+    zh: 批量升级
+    where: features/multi-app
+    unused: true
+  "481":
+    en: Your coding agent reads the multi-portal and deployment skills to scaffold portals, wire permissions, and deploy to target environments.
+    zh: Coding Agent 读取多门户和部署的 Skill，按标准脚手架创建门户、配置权限并部署到目标环境。
+    where: features/multi-app
+  "482":
+    en: Add a Spare Parts portal to our equipment cloud with Overview, Parts, and Warehouses pages. Grant access to parts managers, require a separate permission for stock transfers, and deploy to staging.
+    zh: 在远山设备云里新增一个「备件库存」门户，包含概览、备件清单和仓库三个页面。备件管理员可进入该门户，库存调拨需要单独授权。完成后部署到测试环境。
+    where: features/multi-app
+  "483":
+    en: "Spare Parts portal deployed: parts managers can enter, and roles without the transfer grant get 403"
+    zh: 备件库存门户已部署：备件管理员可进入，缺少调拨权限的角色调用接口返回 403
+    where: features/multi-app
+  "484":
+    en: Portals, apps and tenants
+    zh: 门户、应用与租户
+    where: features/multi-app
+  "485":
+    en: Multi-portal
+    zh: 多门户
+    where: features/multi-app
+  "486":
+    en: Multi-app
+    zh: 多应用
+    where: features/multi-app
+  "487":
+    en: Multi-tenancy
+    zh: 多租户
+    where: features/multi-app
+  "488":
+    en: Immutable audit logs for every write, versioned key rotation, upgrades that roll back automatically on failure, and a full Redis HA stack for scaling out without a rewrite.
+    zh: 每一次写入都有据可查、不可篡改；配合密钥轮换、失败自动回滚与全套 Redis 高可用扩展，单实例应用无需重写即可扩成集群。
+    where: features/audit
+    unused: true
+  "489":
+    en: Request-level audit log
+    zh: 请求级审计日志
+    where: features/audit
+  "490":
+    en: Automatically logs every write to your database, append-only and immutable.
+    zh: 自动记录每次写入到应用数据库，全程不可修改。
+    where: features/audit
+  "491":
+    en: Pre-write redaction
+    zh: 写入前脱敏
+    where: features/audit
+  "492":
+    en: Passwords, tokens, and secrets are masked before hitting storage.
+    zh: 密码、令牌和业务密钥在落库前自动打码。
+    where: features/audit
+  "493":
+    en: Search and export
+    zh: 检索与导出
+    where: features/audit
+  "494":
+    en: Filter by actor, record, IP, or request ID and export to Excel.
+    zh: 按操作人、记录、IP 或请求 ID 查找并导出 Excel。
+    where: features/audit
+  "495":
+    en: Retention governance
+    zh: 保留周期治理
+    where: features/audit
+  "496":
+    en: Human-only retention rules that operations can lock against changes.
+    zh: 保留期限仅限人工配置，支持由运维锁定策略。
+    where: features/audit
+  "497":
+    en: Encryption key ring
+    zh: 加密密钥环
+    where: features/audit
+  "498":
+    en: Versioned master keys with one-command re-encryption across secrets.
+    zh: 支持多版本主密钥，一条命令完成全量密文轮换。
+    where: features/audit
+  "499":
+    en: Safe upgrades
+    zh: 标准化升级与回滚
+    where: features/audit
+  "500":
+    en: Automated backup, migration, and health checks with instant rollback on failure.
+    zh: 自动执行备份、迁移与健康检查，失败即回滚。
+    where: features/audit
+  "501":
+    en: Docker app host
+    zh: Docker 运行宿主
+    where: features/audit
+  "502":
+    en: Isolated container per app with on-demand start and stop.
+    zh: 每个应用独立容器运行，支持按需启停。
+    where: features/audit
+  "503":
+    en: Cluster readiness
+    zh: 集群就绪检查
+    where: features/audit
+  "504":
+    en: Scans for multi-instance pitfalls and gives copy-ready config fixes.
+    zh: 逐项排查多实例隐患，并给出可直接复制的修复配置。
+    where: features/audit
+  "505":
+    en: Redis HA stack
+    zh: Redis 高可用扩展
+    where: features/audit
+    unused: true
+  "506":
+    en: Shared cache, locks, schedules, queues, realtime Pub/Sub, and node IDs.
+    zh: 覆盖缓存、并发锁、定时任务、队列、实时消息与节点 ID。
+    where: features/audit
+    unused: true
+  "507":
+    en: Automatic request-layer auditing
+    zh: 请求层自动审计，覆盖全部关键写入
+    where: features/audit
+  "508":
+    en: Auditing runs at the request layer, automatically capturing creates, updates, deletes, sign-ins, and permission or config changes. You see who acted, on whose behalf, and what changed, with no per-feature boilerplate.
+    zh: 审计在请求层统一拦截，业务增删改、登录、权限与配置变更自动记入日志。谁执行的、代理谁执行、改了哪些字段都一目了然，无需在每个模块里重复埋点。
+    where: features/audit
+  "509":
+    en: Append-only by design
+    zh: 只读可查，不可修改、不可删除
+    where: features/audit
+  "510":
+    en: There is no UI or API to edit or delete audit entries. Records leave only through scheduled retention cleanup, and retention settings are human-only and lockable by ops.
+    zh: 审计日志不提供任何编辑或删除入口，只有设定的保留期限到期后才由清理任务自动移除。保留策略仅允许人工修改，并可由运维锁定。
+    where: features/audit
+  "511":
+    en: Central key ring and one-command rotation
+    zh: 加密密钥环与一键轮换
+    where: features/audit
+  "512":
+    en: SSO secrets, model API keys, and mailbox credentials share one versioned key ring, with ciphertext bound to its own row. Add a new master key and re-encrypt everything in one command.
+    zh: 单点登录密钥、模型凭据和邮箱密码均由同一密钥环加密，且密文与所在数据行绑定。加入新版本主密钥后，一条命令即可完成全量重新加密。
+    where: features/audit
+  "513":
+    en: Automatic rollback on failed upgrades
+    zh: 升级失败自动回滚
+    where: features/audit
+  "514":
+    en: Your current release keeps serving while an upgrade runs. If the backup, migrations, or health checks fail at any step, the system switches back and restores the database automatically.
+    zh: 升级期间旧版本继续正常对外服务。如果备份、数据库迁移或健康检查任一步失败，系统自动切回上一版本并还原数据库，不中断业务。
+    where: features/audit
+  "515":
+    en: Cluster readiness checks and Redis HA
+    zh: 集群就绪检查与多实例高可用
+    where: features/audit
+    unused: true
+  "516":
+    en: Before scaling out, readiness checks flag configs that break across instances, like SQLite, local disks, in-process locks, or duplicate node IDs, with ready-to-paste fixes. Plug in the Redis HA adapters to run across instances without rewriting business code.
+    zh: 扩成多实例前，就绪检查会自动排查 SQLite、本地磁盘、进程内缓存与锁、重复节点 ID 等隐患，并附上修复配置。接入全套 Redis 适配器后，单实例应用无需重写即可扩展为高可用集群。
+    where: features/audit
+    unused: true
+  "517":
+    en: Multi-instance cluster
+    zh: 多实例集群
+    where: features/audit
+    unused: true
+  "518":
+    en: Your coding agent reads the audit and cluster-readiness skills and uses describeAudit to label business actions and redact sensitive fields.
+    zh: Coding Agent 读取审计和集群就绪的 Skill，用 describeAudit 声明业务动作和需要脱敏的敏感字段。
+    where: features/audit
+  "519":
+    en: "Add audit metadata for customers and orders: record credit limit changes, voided orders, and refunds, and redact customer phone numbers, ID numbers, and payment secrets before logging."
+    zh: 给客户和订单补齐审计：调整信用额度、作废订单和发起退款都要留痕；客户手机号、身份证号和支付密钥不能写入日志。
+    where: features/audit
+  "520":
+    en: 3 actions audited; phone numbers, ID numbers, and payment secrets are redacted as ******
+    zh: 3 个操作已进入审计日志；手机号、身份证号和支付密钥均脱敏为 ******
+    where: features/audit
+  "521":
+    en: Audit logs
+    zh: 审计日志
+    where: features/audit
+  "522":
+    en: Configuration and key rotation
+    zh: 应用配置与密钥轮换
+    where: features/audit
+  "523":
+    en: Identity &amp; Access
+    zh: 身份与权限
+    where: features
+  "524":
+    en: Workflow &amp; Collaboration
+    zh: 流程与协作
+    where: features
+  "525":
+    en: Data &amp; Files
+    zh: 数据与文件
+    where: features
+  "526":
+    en: AI
+    zh: AI
+    where: features
+  "527":
+    en: Development &amp; Extensibility
+    zh: 开发与扩展
+    where: features
+  "528":
+    en: Multi-App &amp; Operations
+    zh: 多应用与运维
+    where: features
+  "529":
+    en: Job titles and change logs
+    zh: 职位管理与变更日志
+    where: features
+  "530":
+    en: Audit Logs
+    zh: 审计日志
+    where: features
+  "531":
+    en: Immutable, request-level audit logs with automatic redaction and configurable retention.
+    zh: 请求级审计日志，不可篡改，自动脱敏，保留周期可配置。
+    where: features
+  "532":
+    en: Every write logged automatically
+    zh: 写操作自动记录
+    where: features
+  "533":
+    en: Before-and-after diffs with redaction
+    zh: 变更前后对比与敏感信息脱敏
+    where: features
+  "534":
+    en: Search by actor, record, or request
+    zh: 按操作人、记录与请求检索
+    where: features
+  "535":
+    en: Excel export and retention policies
+    zh: Excel 导出与保留周期
+    where: features
+  "536":
+    en: Record Lifecycles
+    zh: 业务流转
+    where: features
+  "537":
+    en: Declare states, transitions, and child processes in code; the foundation handles validation, timeouts, and retries.
+    zh: 用代码声明单据的状态、流转条件与子流程，校验、超时和重试由底座处理。
+    where: features
+  "538":
+    en: State machines and conditional routes
+    zh: 状态机与条件分支
+    where: features
+  "539":
+    en: Timed reminders, handoffs, and auto-close
+    zh: 超时提醒、转交与自动关闭
+    where: features
+  "540":
+    en: Parent and child processes
+    zh: 父子流程协同
+    where: features
+  "541":
+    en: Versioned definitions and history
+    zh: 流程版本与流转记录
+    where: features
+  "542":
+    en: One notification center, delivered in-app or by email, SMS, Feishu, and DingTalk to suit each person.
+    zh: 统一通知中心，按每个人的偏好送达站内信、邮件、短信、飞书与钉钉。
+    where: features
+  "543":
+    en: Localized templates and delivery logs
+    zh: 多语言模板与投递记录
+    where: features
+  "544":
+    en: Mail
+    zh: 邮箱
+    where: features
+  "545":
+    en: Personal and team mailboxes inside your app, with threads linked to customers and orders.
+    zh: 个人与团队邮箱直接接入业务页面，往来邮件关联到客户和订单。
+    where: features
+  "546":
+    en: Gmail, Outlook, WeCom, and IMAP
+    zh: Gmail、Outlook、企业微信与 IMAP
+    where: features
+  "547":
+    en: Threads linked to customers and orders
+    zh: 邮件关联客户与订单
+    where: features
+  "548":
+    en: Agent drafts, people send
+    zh: Agent 起草、本人发送
+    where: features
+  "549":
+    en: File Storage
+    zh: 文件存储
+    where: features
+  "550":
+    en: Local and object storage, record-level access control, browser previews, and local text extraction.
+    zh: 本地与对象存储、记录级文件权限、在线预览与本地文本提取。
+    where: features
+  "551":
+    en: Template Printing
+    zh: 模板打印
+    where: features
+  "552":
+    en: Fill Word, Excel, and PowerPoint templates with business data to produce contracts, confirmations, and statements.
+    zh: 用 Word、Excel、PPT 模板填入业务数据，直接生成合同、确认单和对账单。
+    where: features
+  "553":
+    en: Word, Excel, and PowerPoint templates
+    zh: Word、Excel、PPT 模板
+    where: features
+  "554":
+    en: Line items, images, and QR codes
+    zh: 明细行、图片与二维码
+    where: features
+  "555":
+    en: Native Office files or PDF
+    zh: Office 原格式或 PDF
+    where: features
+  "556":
+    en: Single and batch output
+    zh: 单条与批量生成
+    where: features
+  "557":
+    en: Business Agents
+    zh: 业务 Agent
+    where: features
+  "558":
+    en: Connect cloud and local models and run business agents inside your app, always within user permissions.
+    zh: 统一接入云端与本地大模型，在应用里运行业务 Agent，权限不越过人。
+    where: features
+  "559":
+    en: Knowledge Base
+    zh: 知识库
+    where: features
+  "560":
+    en: A versioned knowledge base for people and agents, with reviewed edits and permission-aware search.
+    zh: 人和 Agent 共用的版本化知识库，修改先审阅，检索按权限过滤。
+    where: features
+  "561":
+    en: Spaces, folders, and document access
+    zh: 空间、目录与文档权限
+    where: features
+  "562":
+    en: Version history and reviewed edits
+    zh: 版本历史与修改审阅
+    where: features
+  "563":
+    en: Full-text and semantic search
+    zh: 全文与语义检索
+    where: features
+  "564":
+    en: Agent answers with citations
+    zh: 业务 Agent 引用原文作答
+    where: features
+  "565":
+    en: Plugins &amp; Eject
+    zh: 插件与局部接管
+    where: features
+  "566":
+    en: Track upstream changes after ejecting
+    zh: 接管后跟进上游变更
+    where: features
+  "567":
+    en: Plugin switches and dependencies
+    zh: 插件启停与依赖管理
+    where: features
+  "568":
+    en: Agent-Ready Codebase
+    zh: Agent 友好的工程
+    where: features
+  "569":
+    en: A consistent project layout, clear conventions, and built-in skills keep the architecture aligned across people and models.
+    zh: 统一的项目结构、开发规范和技能，换人、换模型，架构依然一致。
+    where: features
+  "570":
+    en: Version-synced development skills
+    zh: 随版本同步的开发技能
+    where: features
+  "571":
+    en: Full-stack TypeScript and API contracts
+    zh: TypeScript 全栈与接口契约
+    where: features
+  "572":
+    en: App CLI and localization
+    zh: 应用 CLI 与多语言
+    where: features
+  "573":
+    en: Tests on isolated databases
+    zh: 独立数据库的隔离测试
+    where: features
+  "574":
+    en: Jobs &amp; Messaging
+    zh: 后台任务与消息
+    where: features
+  "575":
+    en: Scheduled jobs, persistent queues, and transactional messaging for multi-instance reliability.
+    zh: 定时任务、持久化队列与事务性消息，多实例下不重不漏。
+    where: features
+  "576":
+    en: Persistent queues
+    zh: 持久化队列
+    where: features
+  "577":
+    en: Outbox/inbox and RabbitMQ
+    zh: 事务消息与 RabbitMQ
+    where: features
+  "578":
+    en: Multi-Portal &amp; Multi-App
+    zh: 多门户与多应用
+    where: features
+  "579":
+    en: Multi-portal apps, a multi-app workspace with platform SSO, and central hosting.
+    zh: 单应用多门户、多应用工作台与平台单点登录，集中托管。
+    where: features
+  "580":
+    en: Multi-app workspace
+    zh: 多应用工作台
+    where: features
+  "581":
+    en: Multi-Tenancy
+    zh: 多租户
+    where: features
+  "582":
+    en: A dedicated app, database, and URL for every customer, provisioned, licensed, and upgraded centrally.
+    zh: 每家客户独立的应用、数据库和访问地址，统一开通、授权和升级。
+    where: features
+  "583":
+    en: Dedicated instance per customer
+    zh: 每客户独立实例
+    where: features
+  "584":
+    en: Guided provisioning
+    zh: 向导式开通
+    where: features
+  "585":
+    en: Licenses, user limits, and expiry
+    zh: 授权、用户数与到期管理
+    where: features
+  "586":
+    en: Staged upgrades with auto-restore
+    zh: 分批升级与自动还原
+    where: features
+  "587":
+    en: Deployment &amp; Upgrades
+    zh: 部署与升级
+    where: features
+  "588":
+    en: Standardized installs, upgrades, and rollbacks that switch back automatically on failure.
+    zh: 标准化安装、升级与回滚，失败自动切回上一版本。
+    where: features
+  "589":
+    en: On-demand containers
+    zh: 容器按需启停
+    where: features
+  "590":
+    en: Release history and artifacts
+    zh: 发布记录与构建产物
+    where: features
+  "591":
+    en: Encryption key ring and rotation
+    zh: 加密密钥环与轮换
+    where: features
+  "592":
+    en: High Availability
+    zh: 集群高可用
+    where: features
+  "593":
+    en: Cluster readiness checks and a full set of Redis adapters, so you scale out without touching business code.
+    zh: 集群就绪检查，加上全套 Redis 多实例扩展，扩容不用改业务代码。
+    where: features
+  "594":
+    en: Pre-launch cluster readiness checks
+    zh: 上线前集群就绪检查
+    where: features
+  "595":
+    en: Shared cache, locks, and scheduling
+    zh: 共享缓存、锁与任务调度
+    where: features
+  "596":
+    en: Shared queues and realtime messages
+    zh: 共享队列与实时消息
+    where: features
+  "597":
+    en: Automatic node IDs
+    zh: 节点 ID 自动分配
+    where: features
+  "598":
+    en: Account &amp; security
+    zh: 账号与安全
+    where: features/authentication
+  "599":
+    en: Job titles
+    zh: 职位管理
+    where: features/organization
+  "600":
+    en: One list of titles, with a different title per department if needed.
+    zh: 统一维护职位名称，成员在不同部门可担任不同职位。
+    where: features/organization
+  "601":
+    en: Pick a direct manager
+    zh: 选择直属上级
+    where: features/organization
+  "602":
+    en: A record of every change
+    zh: 每次变动都有记录
+    where: features/organization
+  "603":
+    en: Every change to departments, members, heads, and reporting lines is logged with who changed what and when. Search it or export it.
+    zh: 部门、成员、负责人和汇报关系的每次变动都自动记入日志，谁在什么时候改了什么写得清清楚楚，可检索，也可导出。
+    where: features/organization
+  "604":
+    en: Every write is logged automatically and can’t be altered, so you always know who changed what, and when.
+    zh: 每一次写入都自动留痕、不可篡改。谁在什么时候改了什么，随时查得到。
+    where: features/audit
+  "605":
+    en: Actor and delegate
+    zh: 操作人与代理人
+    where: features/audit
+  "606":
+    en: See who acted, and on whose behalf an agent or key did.
+    zh: 记录谁执行，也记录 Agent 或密钥代谁执行。
+    where: features/audit
+  "607":
+    en: Before and after
+    zh: 变更前后对比
+    where: features/audit
+  "608":
+    en: Old and new values side by side for every changed field.
+    zh: 改动的字段逐项列出原值与新值。
+    where: features/audit
+  "609":
+    en: Trace any person or record
+    zh: 按人、按记录查清来龙去脉
+    where: features/audit
+  "610":
+    en: Search by actor, record, IP, or request ID, and see everything a single request changed. Export the results to Excel for audits and compliance reviews.
+    zh: 按操作人、业务记录、IP 或请求 ID 检索，同一次请求带来的改动可以一起查看。结果可导出 Excel，方便内审和合规检查。
+    where: features/audit
+  "611":
+    en: One inbox, pre-reviewed by agents
+    zh: 待办集中处理，Agent 先看一遍
+    where: features/approvals
+  "612":
+    en: Pending, submitted, finished, and CC’d requests live in one approval center. Business agents check for risks and attach their notes first; people decide.
+    zh: 待处理、已发起、已办结和抄送的单据都在审批中心。业务 Agent 提前核查风险并附上意见，是否通过仍由人决定。
+    where: features/approvals
+  "613":
+    en: Request details
+    zh: 审批详情
+    where: features/approvals
+  "614":
+    en: Declare every state, transition, and child process in code. The rules hold everywhere, and every step is logged.
+    zh: 用代码声明单据的每个状态、流转条件和子流程，规则处处一致，每一步都有记录。
+    where: features/lifecycles
+  "615":
+    en: Guards and validation
+    zh: 流转校验
+    where: features/lifecycles
+  "616":
+    en: Check who may act and what’s missing, and say why up front.
+    zh: 谁能推进、缺什么信息，流转前就给出原因。
+    where: features/lifecycles
+  "617":
+    en: Time triggers
+    zh: 超时触发
+    where: features/lifecycles
+  "618":
+    en: Remind, reassign, or close records that sit too long.
+    zh: 停留过久时自动提醒、转交或关闭。
+    where: features/lifecycles
+  "619":
+    en: Effects after commit
+    zh: 提交后动作
+    where: features/lifecycles
+  "620":
+    en: Notify and sync only after the change commits, with retries.
+    zh: 状态提交成功后再通知、同步，失败自动重试。
+    where: features/lifecycles
+  "621":
+    en: Versioned definitions
+    zh: 定义随版本走
+    where: features/lifecycles
+  "622":
+    en: Records in flight finish on the version they started with.
+    zh: 改了流程，在途单据仍按原版本走完。
+    where: features/lifecycles
+  "623":
+    en: Transition history
+    zh: 流转记录
+    where: features/lifecycles
+  "624":
+    en: See who moved a record, when, and to which state.
+    zh: 谁在何时推进到哪一步，全部可查。
+    where: features/lifecycles
+  "625":
+    en: Overdue records move themselves
+    zh: 到时间没处理，流程自己往下走
+    where: features/lifecycles
+  "626":
+    en: Remind the sales rep when an order is unpaid 7 days after shipping, then hand it to finance at 30. Time rules live in the same definition, with no separate scripts.
+    zh: 发货 7 天未回款就提醒销售，满 30 天转交财务经理。时间条件写在同一份流程定义里，不用另写定时脚本。
+    where: features/lifecycles
+  "627":
+    en: Your coding agent reads the lifecycle guide and builds on the state engine instead of hand-rolling status checks and timers.
+    zh: Coding Agent 读取记录生命周期的开发规范，直接复用底座的流转引擎，不用手写状态判断和定时检查。
+    where: features/lifecycles
+  "628":
+    en: If an order is unpaid 7 days after shipment, remind the sales rep every weekday at 9 a.m.; after 30 days, escalate to the finance manager.
+    zh: 订单发货后 7 天未回款，每个工作日上午 9 点提醒对应销售；满 30 天转交财务经理跟进。
+    where: features/lifecycles
+  "629":
+    en: Lifecycle coordination
+    zh: 流程协调器
+    where: features/lifecycles
+    unused: true
+  "630":
+    en: Business events reach each person on the channels and in the language they choose, with a record of every delivery.
+    zh: 业务事件发生时，按每个人选的渠道和语言送达，每条投递都有记录。
+    where: features/notifications
+  "631":
+    en: Localized templates
+    zh: 多语言模板
+    where: features/notifications
+  "632":
+    en: One template per notification, rendered in each recipient’s language.
+    zh: 每种通知一份模板，按收件人的语言生成内容。
+    where: features/notifications
+  "633":
+    en: Send once, reach every channel
+    zh: 一次发送，多渠道送达
+    where: features/notifications
+  "634":
+    en: Channels and templates are set up in the admin. Your code just sends a notification, so switching providers or adding a channel needs no code change.
+    zh: 渠道和模板都在后台配置，业务代码只管发通知。换服务商、加渠道，都不用改代码。
+    where: features/notifications
+  "635":
+    en: Channels
+    zh: 发送渠道
+    where: features/notifications
+  "636":
+    en: Templates
+    zh: 通知模板
+    where: features/notifications
+  "637":
+    en: Your coding agent reads the notification skill and calls notify() on business events instead of integrating each channel.
+    zh: Coding Agent 读取通知的 Skill，直接调用 notify() 接入业务事件，不用逐个对接渠道。
+    where: features/notifications
+  "638":
+    en: When an order ships, notify the sales owner using their channel preferences. Never notify twice for the same shipment.
+    zh: 订单发货时，按销售负责人自己的接收偏好发通知。同一次发货重复触发也只通知一次。
+    where: features/notifications
+  "639":
+    en: Embed personal and team mailboxes inside your app, with customer threads right beside the orders they’re about.
+    zh: 把个人与团队邮箱直接接入业务页面，客户往来邮件就在订单和客户旁边。
+    where: features/mail
+  "640":
+    en: Linked to records
+    zh: 关联业务记录
+    where: features/mail
+  "641":
+    en: Match threads by customer domain and show them on orders and accounts.
+    zh: 按客户域名匹配往来邮件，显示在订单和客户页。
+    where: features/mail
+  "642":
+    en: Agent-drafted replies
+    zh: Agent 起草回复
+    where: features/mail
+  "643":
+    en: Agents draft from orders and stock; the mailbox owner reviews and sends.
+    zh: 业务 Agent 结合订单与库存起草，由本人核对发出。
+    where: features/mail
+  "644":
+    en: Sent mail
+    zh: 发送记录
+    where: features/mail
+  "645":
+    en: Agents draft, people send
+    zh: Agent 写好草稿，人来确认发送
+    where: features/mail
+  "646":
+    en: When a message arrives, a business agent looks up the order, stock, and delivery dates and prepares a draft. Check it and send.
+    zh: 新邮件到了，业务 Agent 先查好订单、库存和交期，把回复写成草稿。核对无误，点一下就能发出。
+    where: features/mail
+  "647":
+    en: Your coding agent reads the mail skill to wire up MailClient, and never connects a mailbox or sends live email without permission.
+    zh: Coding Agent 读取邮件的 Skill，用 MailClient 接入业务，未经授权不会连接邮箱或发送真实邮件。
+    where: features/mail
+  "648":
+    en: When an order ships, email a shipping confirmation to the customer contact. Show email threads with that customer on the order detail page.
+    zh: 订单发货后，给客户联系人发一封发货确认邮件。订单详情页里展示和这家客户的往来邮件。
+    where: features/mail
+  "649":
+    en: "7 tests passed: a retry after a timeout still sends one confirmation"
+    zh: 7 项测试通过：超时重试也只发出一封确认邮件
+    where: features/mail
+  "650":
+    en: External database
+    zh: 外部数据库
+    where: features/database
+  "651":
+    en: Store contracts, invoices, and attachments on local disk, S3, or OSS, with record-level access control, browser previews, and on-server text extraction.
+    zh: 合同、发票和附件按需存入本地、S3 或 OSS；权限跟随业务记录校验，预览与文本提取全在自有服务器完成。
+    where: features/storage
+    unused: true
+  "652":
+    en: Your coding agent reads the file storage skill to wire standard file repositories and permission-checked download routes.
+    zh: Coding Agent 读取文件存储的 Skill，按标准方式注册文件仓库与受保护下载路由，不会写出绕过权限的公开接口。
+    where: features/storage
+  "653":
+    en: Add contract attachments to the order page, stored on the contracts disk and downloadable only by users who can view the order.
+    zh: 给订单详情加上合同附件，存到 contracts 磁盘，只有能看这张订单的人才能下载。
+    where: features/storage
+  "654":
+    en: "8 tests passed: users without order access receive 403 on attachments"
+    zh: 8 项测试通过：无权查看订单的用户下载附件返回 403
+    where: features/storage
+  "655":
+    en: Design templates in Word, Excel, or PowerPoint, fill them with business data, and get finished contracts, confirmations, and statements.
+    zh: 用 Word、Excel、PPT 做模板，填入业务数据，直接生成合同、确认单和对账单。
+    where: features/printing
+  "656":
+    en: Office templates
+    zh: Office 模板
+    where: features/printing
+  "657":
+    en: Use Word, Excel, or PowerPoint files that business users can edit themselves.
+    zh: Word、Excel、PPT 都能当模板，业务人员自己就能改版式。
+    where: features/printing
+  "658":
+    en: Repeating rows
+    zh: 明细自动展开
+    where: features/printing
+  "659":
+    en: Line items expand into as many table rows as the record has.
+    zh: 订单有几行明细，表格就生成几行。
+    where: features/printing
+  "660":
+    en: Images and QR codes
+    zh: 图片与二维码
+    where: features/printing
+  "661":
+    en: Place seals, product photos, and QR codes from data.
+    zh: 公司印章、产品图和二维码按数据填入。
+    where: features/printing
+  "662":
+    en: Native files or PDF
+    zh: 原格式或 PDF
+    where: features/printing
+  "663":
+    en: Export an editable Office file, or a PDF ready for the customer.
+    zh: 继续编辑就导出 Office 原格式，发给客户就导出 PDF。
+    where: features/printing
+  "664":
+    en: Single or batch
+    zh: 单条与批量
+    where: features/printing
+  "665":
+    en: Select several records and generate every document at once.
+    zh: 勾选多条记录，一次生成全部单据。
+    where: features/printing
+  "666":
+    en: Follows permissions
+    zh: 权限跟随记录
+    where: features/printing
+  "667":
+    en: People can only print the data they’re allowed to see.
+    zh: 只能打印自己有权查看的数据。
+    where: features/printing
+  "668":
+    en: Word template
+    zh: Word 模板
+    where: features/printing
+  "669":
+    en: Finished document
+    zh: 生成结果
+    where: features/printing
+  "670":
+    en: Generate a whole batch at once
+    zh: 一次勾选，批量生成
+    where: features/printing
+  "671":
+    en: At month-end, select the month’s orders and generate every customer’s statement in one go, with no copy and paste.
+    zh: 月底对账时勾选整月订单，每家客户的对账单一次生成，不用逐张复制粘贴。
+    where: features/printing
+  "672":
+    en: Rendered on your own servers
+    zh: 敏感数据不离开自己的服务器
+    where: features/printing
+  "673":
+    en: Templates, data, and generated files are processed on your own infrastructure, never by a third-party converter. Permissions are checked on every print.
+    zh: 模板、业务数据和生成的文件都在企业自己的服务器上处理，不上传第三方转换服务。每次打印都先校验权限。
+    where: features/printing
+  "674":
+    en: Your coding agent reads the template-printing skill to load data, check permissions, and render files the standard way.
+    zh: Coding Agent 读取模板打印的 Skill，按标准方式取数、校验权限并生成文件。
+    where: features/printing
+  "675":
+    en: Add a “Download order confirmation” button to the order page that fills our Word template into a PDF, with one row per line item.
+    zh: 在订单详情加一个「下载订单确认单」按钮，用我们的 Word 模板生成 PDF，明细有几行就打几行。
+    where: features/printing
+  "676":
+    en: "6 tests passed: users without order access receive 403 on print"
+    zh: 6 项测试通过：无权查看订单的用户打印返回 403
+    where: features/printing
+  "677":
+    en: Built-in model providers and business agents. Agents handle routine work within user permissions and pause for approval on key actions.
+    zh: 在业务系统里内建模型服务与业务 Agent；Agent 替人处理日常事务，权限不超过使用者，关键操作先由人确认。
+    where: features/agents
+  "678":
+    en: Keep policies, product docs, and business rules in one place for people and agents. Agents propose edits; people approve them.
+    zh: 制度、产品资料和业务规则集中存放，人和 Agent 查的是同一份；Agent 只能提议修改，经人审阅后生效。
+    where: features/knowledge
+  "679":
+    en: Spaces and folders
+    zh: 空间与目录
+    where: features/knowledge
+  "680":
+    en: Separate spaces by team or topic, with articles and files in one tree.
+    zh: 按部门或主题分空间，文档和文件放在同一棵目录里。
+    where: features/knowledge
+  "681":
+    en: Version history
+    zh: 版本历史
+    where: features/knowledge
+  "682":
+    en: Every save is a version you can compare or revisit.
+    zh: 每次保存都是新版本，随时对比或回看。
+    where: features/knowledge
+  "683":
+    en: Combine keywords and meaning to land on the exact passage.
+    zh: 关键词和语义一起查，定位到具体段落。
+    where: features/knowledge
+  "684":
+    en: Proposals and review
+    zh: 提议与审阅
+    where: features/knowledge
+  "685":
+    en: Agents and readers suggest changes; owners decide.
+    zh: 没有编辑权的人和 Agent 提交修改，由负责人决定。
+    where: features/knowledge
+  "686":
+    en: Space and document access
+    zh: 空间与文档权限
+    where: features/knowledge
+  "687":
+    en: Grant read, propose, edit, and manage separately.
+    zh: 查看、提议、编辑和管理分级授权。
+    where: features/knowledge
+  "688":
+    en: Searchable files
+    zh: 文件正文可检索
+    where: features/knowledge
+  "689":
+    en: Text is extracted from uploaded PDFs and Office files automatically.
+    zh: 上传的 PDF 和 Office 文档自动提取正文。
+    where: features/knowledge
+  "690":
+    en: Review an edit
+    zh: 修改审阅
+    where: features/knowledge
+  "691":
+    en: Answers that link back to the source
+    zh: 每个答案都能点回原文
+    where: features/knowledge
+  "692":
+    en: Business agents search the knowledge base before answering and cite the document and passage. Results only include what the person asking may read.
+    zh: 业务 Agent 回答问题时先查知识库，并附上引用的文档和段落。谁来问，就只能查到谁有权看的内容。
+    where: features/knowledge
+  "693":
+    en: Access by space and document
+    zh: 谁能看、谁能改，按空间和文档设
+    where: features/knowledge
+  "694":
+    en: Keep finance policies to finance and open product manuals to everyone. Access flows from spaces to folders and documents, with overrides where you need them.
+    zh: 财务制度只给财务看，产品手册全员可读。权限从空间继承到目录和文档，需要时可单独调整。
+    where: features/knowledge
+  "695":
+    en: Your coding agent reads the app development skill to declare spaces, access rules, and search, with no index or permission filter to build.
+    zh: Coding Agent 读取应用开发的 Skill，声明空间、授权规则和检索入口，不用自己搭索引和权限过滤。
+    where: features/knowledge
+  "696":
+    en: Create a Product Docs space that everyone can read and the service team can edit. On the service ticket page, list manuals for the machine model.
+    zh: 建一个「产品资料」空间，全员可读，售后部可以编辑。售后工单页上根据设备型号自动列出相关手册。
+    where: features/knowledge
+  "697":
+    en: "8 tests passed: search returns only documents the user may read"
+    zh: 8 项测试通过：检索结果只包含当前用户有权查看的文档
+    where: features/knowledge
+  "698":
+    en: Extension points
+    zh: 扩展点
+    where: features/plugins
+  "699":
+    en: Change behavior through plugin options and service tokens, no eject needed.
+    zh: 插件选项和服务接口就能改行为，不必接管源码。
+    where: features/plugins
+  "700":
+    en: Eject tracking
+    zh: 接管状态追踪
+    where: features/plugins
+  "701":
+    en: After an upgrade, see which ejected copies changed upstream.
+    zh: 升级后列出哪些接管副本的上游有改动。
+    where: features/plugins
+  "702":
+    en: Prerequisites included
+    zh: 依赖自动补齐
+    where: features/plugins
+  "703":
+    en: Enabling a plugin registers whatever it depends on.
+    zh: 启用插件时，需要的前置插件一并注册。
+    where: features/plugins
+  "704":
+    en: Track upstream changes
+    zh: 跟进上游变更
+    where: features/plugins
+  "705":
+    en: A consistent project layout, clear API contracts, and version-synced skills, so Claude Code, Codex, and other tools can start building right away.
+    zh: 统一的项目结构、接口契约和随版本同步的开发技能，让 Claude Code、Codex 等工具进入项目就能直接开工。
+    where: features/agent-ready
+  "706":
+    en: One architecture across people and models
+    zh: 换人、换模型，架构依然一致
+    where: features/agent-ready
+  "707":
+    en: Pages, APIs, migrations, and tests each have a fixed place, and the rules live in the repo. Whoever picks it up next, person or model, builds the same way.
+    zh: 页面、接口、迁移和测试都有固定位置，规则写在仓库里。不同的人、不同的模型接手，写出来的都是同一套结构。
+    where: features/agent-ready
+  "708":
+    en: Tested before it reaches you
+    zh: 测试通过，再交到你手里
+    where: features/agent-ready
+  "709":
+    en: Every suite boots a real app on its own database, so agents verify sign-in, permissions, and business rules before handing work back.
+    zh: 每组用例都启动一个真实应用和独立数据库。Agent 写完代码，先自己验证登录、权限和业务规则。
+    where: features/agent-ready
+  "710":
+    en: Just describe the business need. Your coding agent reads AGENTS.md and the matching skills, then writes code and tests by the project’s conventions.
+    zh: 直接说业务需求。Coding Agent 会先读 AGENTS.md 和对应的 Skill，按项目规范写代码、补测试。
+    where: features/agent-ready
+  "711":
+    en: "Build equipment work orders: create one when a customer reports a fault, let service engineers see only their own, and notify the account manager on close."
+    zh: 做一个设备工单功能：客户报修后自动建单，售后工程师只能看到自己负责的工单，关闭工单时通知客户经理。
+    where: features/agent-ready
+  "712":
+    en: "11 tests passed: engineers see only their own work orders"
+    zh: 11 项测试通过：工程师只能看到自己负责的工单
+    where: features/agent-ready
+  "713":
+    en: Local agents
+    zh: 使用本地 Agent
+    where: features/agent-ready
+  "714":
+    en: Project structure
+    zh: 项目结构
+    where: features/agent-ready
+    unused: true
+  "715":
+    en: Scheduled jobs, persistent queues, and transactional messaging that stay consistent across restarts and clusters.
+    zh: 定时任务、持久化队列和事务性消息开箱即用，服务重启或多实例运行，依然不重不漏。
+    where: features/jobs
+  "716":
+    en: Your coding agent reads the scheduler skill to use the built-in cron, queue, and broker instead of hand-rolling timers and retries.
+    zh: Coding Agent 读取调度器的 Skill，直接复用底座的定时任务、队列和消息代理，不用手写定时器和重试逻辑。
+    where: features/jobs
+  "717":
+    en: Sync new orders to the ERP at 2:30 a.m. nightly, running once across all instances. Retry failures, and alert IT after three in a row.
+    zh: 每晚 2 点半将新订单同步到 ERP，集群多实例下只同步一次。失败自动重试，连续三次失败通知信息部。
+    where: features/jobs
+  "718":
+    en: "7 tests passed: two instances fire together, the job runs once"
+    zh: 7 项测试通过：两个实例同时到点，只执行一次
+    where: features/jobs
+  "719":
+    en: Start with role-based portals inside one app, split into separate apps as you grow, and keep a single sign-in across all of them.
+    zh: 先在一个应用里按角色拆分门户，系统多了再拆成多个应用；员工一次登录，随时切换。
+    where: features/multi-app
+  "720":
+    en: Give every customer their own app, database, and URL, and handle provisioning, renewals, and upgrades from one place.
+    zh: 给每家客户一套独立的应用、数据库和访问地址，开通、续期和升级都在一处完成。
+    where: features/multi-tenant
+  "721":
+    en: Dedicated instances
+    zh: 独立应用实例
+    where: features/multi-tenant
+  "722":
+    en: Every customer runs separately, with no shared process.
+    zh: 每家客户单独运行，互不影响。
+    where: features/multi-tenant
+  "723":
+    en: Physical data isolation
+    zh: 数据物理隔离
+    where: features/multi-tenant
+  "724":
+    en: Separate databases and files; the platform never holds tenant data.
+    zh: 数据库和文件各存各的，平台不保存租户业务数据。
+    where: features/multi-tenant
+  "725":
+    en: Pick a version, node, and portals; deployment and sign-in are automatic.
+    zh: 选版本、节点和门户，自动完成部署与登录配置。
+    where: features/multi-tenant
+  "726":
+    en: Licenses and expiry
+    zh: 授权与到期
+    where: features/multi-tenant
+  "727":
+    en: Set portals, user limits, and expiry per tenant; expired tenants go read-only.
+    zh: 按租户控制门户、用户数和有效期，到期转为只读。
+    where: features/multi-tenant
+  "728":
+    en: Staged upgrades
+    zh: 分批升级
+    where: features/multi-tenant
+  "729":
+    en: Back up, upgrade, and check one tenant at a time; a failure restores only that one.
+    zh: 逐个租户备份、升级、检查，失败只还原这一家。
+    where: features/multi-tenant
+  "730":
+    en: Operations monitoring
+    zh: 运维监控
+    where: features/multi-tenant
+  "731":
+    en: Watch node capacity, instance health, and upcoming expiries.
+    zh: 节点容量、实例状态和即将到期的租户集中查看。
+    where: features/multi-tenant
+  "732":
+    en: Tenant details
+    zh: 租户详情
+    where: features/multi-tenant
+  "733":
+    en: One failed upgrade never spreads
+    zh: 一家升级失败，不影响其他客户
+    where: features/multi-tenant
+  "734":
+    en: "Upgrades run tenant by tenant: back up, migrate, check. If one fails, only that tenant is restored while everyone else keeps working."
+    zh: 升级按租户依次进行，每家先备份，再迁移和检查。哪家没通过就自动还原哪家，其他客户照常使用。
+    where: features/multi-tenant
+  "735":
+    en: You run the platform, they run their app
+    zh: 平台管开通，客户管自己的业务
+    where: features/multi-tenant
+  "736":
+    en: The platform covers provisioning, licensing, and monitoring. Inside each tenant, the customer’s own admins set roles, flows, and data.
+    zh: 平台侧只负责开通、授权和监控。进到租户里，角色、流程和数据都由客户自己的管理员设置。
+    where: features/multi-tenant
+  "737":
+    en: Your coding agent reads the multi-tenant guide, packages your app as a tenant version, and publishes it once tests pass.
+    zh: Coding Agent 读取多租户的开发规范，把业务做成租户应用版本，测试通过后再发布给客户。
+    where: features/multi-tenant
+  "738":
+    en: Publish the equipment cloud as v2.4.0. Upgrade East China Chemicals’ test tenant first, then roll out to the rest in batches once checks pass.
+    zh: 把设备云发布成 v2.4.0，先给「华东化工」的测试租户升级，检查通过后再给其他租户分批升级。
+    where: features/multi-tenant
+  "739":
+    en: Test tenant healthy; 7 more tenants are queued and waiting for your go-ahead
+    zh: 测试租户健康检查通过；其余 7 个租户已加入升级计划，等待确认
+    where: features/multi-tenant
+  "740":
+    en: Standardized installs, upgrades, and rollbacks on your own servers. Every upgrade backs up first and switches back if any step fails.
+    zh: 标准化的安装、升级与回滚，部署在自己的服务器上。升级前自动备份，任何一步失败都自动切回上一版本。
+    where: features/deployment
+  "741":
+    en: Configuration checks
+    zh: 统一配置检查
+    where: features/deployment
+  "742":
+    en: Validate every setting before startup and list all problems at once.
+    zh: 启动前校验全部配置，缺项和错误一次列清。
+    where: features/deployment
+  "743":
+    en: Every release on record, ready to roll back
+    zh: 每次发布都有记录，随时退回
+    where: features/deployment
+  "744":
+    en: Artifacts, deploy times, and operators are all on record. If something looks wrong, pick an earlier version and switch back.
+    zh: 构建产物、部署时间和操作人都留有记录。发现问题，选一个历史版本就能切回去。
+    where: features/deployment
+  "745":
+    en: Release history
+    zh: 发布记录
+    where: features/deployment
+  "746":
+    en: Artifacts
+    zh: 构建产物
+    where: features/deployment
+  "747":
+    en: Your coding agent reads the deployment skill to build, check, and release with one CLI. Production steps wait for your approval.
+    zh: Coding Agent 读取部署的 Skill，用同一套命令构建、检查并发布，生产环境的操作先由人确认。
+    where: features/deployment
+  "748":
+    en: Upgrade order management to 2.4.0. Back up the database, verify on staging, then upgrade production.
+    zh: 把订单管理升级到 2.4.0。先备份数据库，在测试环境跑通后再升级生产。
+    where: features/deployment
+  "749":
+    en: Staging is on 2.4.0 and healthy; waiting for your go-ahead on production
+    zh: 测试环境已升级到 2.4.0，健康检查通过，等待确认升级生产
+    where: features/deployment
+  "750":
+    en: Deployment
+    zh: 部署
+    where: features/deployment
+  "751":
+    en: Plug in Redis and scale one instance into a cluster without rewriting business code. Readiness checks catch problems before you go live.
+    zh: 接入 Redis，单实例应用无需重写业务代码即可扩成集群；上线前自动检查隐患。
+    where: features/high-availability
+  "752":
+    en: Shared cache
+    zh: 共享缓存
+    where: features/high-availability
+  "753":
+    en: Every instance reads and writes the same cache.
+    zh: 所有实例读写同一份缓存。
+    where: features/high-availability
+  "754":
+    en: Distributed locks
+    zh: 分布式锁
+    where: features/high-availability
+  "755":
+    en: Mutual exclusion across instances, renewed automatically.
+    zh: 跨实例互斥，自动续期。
+    where: features/high-availability
+  "756":
+    en: Jobs that run once
+    zh: 任务只跑一次
+    where: features/high-availability
+  "757":
+    en: Each schedule fires on one instance per period.
+    zh: 定时任务每个周期只由一个实例执行。
+    where: features/high-availability
+  "758":
+    en: Shared queues
+    zh: 共享队列
+    where: features/high-availability
+  "759":
+    en: Any free instance picks up work and takes over if another exits.
+    zh: 任务由空闲实例领取，实例退出后自动接续。
+    where: features/high-availability
+  "760":
+    en: Cross-instance realtime
+    zh: 跨实例实时消息
+    where: features/high-availability
+  "761":
+    en: People on different instances get updates together.
+    zh: 连在不同实例上的人同时收到更新。
+    where: features/high-availability
+  "762":
+    en: Each instance claims a unique ID, so keys never collide.
+    zh: 每个实例领取唯一编号，主键不会冲突。
+    where: features/high-availability
+  "763":
+    en: Fails closed
+    zh: 故障时不降级
+    where: features/high-availability
+    unused: true
+  "764":
+    en: If Redis is unavailable the app refuses to start, never falling back silently.
+    zh: Redis 不可用时拒绝启动，不会悄悄退回单机模式。
+    where: features/high-availability
+  "765":
+    en: Check first, then scale
+    zh: 先检查，再扩容
+    where: features/high-availability
+  "766":
+    en: Before scaling out, readiness checks flag configs that break across instances, like SQLite, local disks, in-process locks, or duplicate node IDs, with ready-to-paste fixes.
+    zh: 扩成多实例前，就绪检查会自动排查 SQLite、本地磁盘、进程内缓存与锁、重复节点 ID 等隐患，并附上修复配置。
+    where: features/high-availability
+  "767":
+    en: Change config, not code
+    zh: 改配置，不改业务代码
+    where: features/high-availability
+  "768":
+    en: Cache, locks, jobs, queues, and realtime each have a Redis adapter. Switch backends in config and leave your business code alone.
+    zh: 缓存、锁、任务、队列和实时消息都有对应的 Redis 扩展。在配置里切换后端，业务代码一行不动。
+    where: features/high-availability
+  "769":
+    en: Lose an instance, keep working
+    zh: 一台停了，业务照常
+    where: features/high-availability
+  "770":
+    en: Traffic moves to healthy instances and unfinished jobs resume elsewhere. Release one instance at a time, with no downtime window.
+    zh: 请求自动转到健康的实例，未完成的任务由其他实例接着跑。发版时逐台更新，用户不用等停机窗口。
+    where: features/high-availability
+  "771":
+    en: Your coding agent reads the cluster-readiness skill, runs the checks, and fills in the Redis config they call for.
+    zh: Coding Agent 读取集群就绪的 Skill，先跑检查，再按结果补齐 Redis 配置。
+    where: features/high-availability
+  "772":
+    en: Scale the order system to two instances. Find anything that only works on one, fix the config, and verify scheduled jobs don’t run twice.
+    zh: 订单系统要扩成两个实例。检查还有哪些地方只适合单机运行，改好配置，并验证定时任务不会重复执行。
+    where: features/high-availability
+  "773":
+    en: Readiness 9 / 9 passed; with two instances up, each schedule runs once per period
+    zh: 就绪检查 9 / 9 通过；两个实例同时运行，定时任务每周期只执行一次
+    where: features/high-availability
+  "774":
+    en: No silent fallback
+    zh: 故障时不降级
+    where: features/high-availability
+  "775":
+    en: Approvers and voting
+    zh: 审批人与表决
+    where: features/approvals
+  "776":
+    en: Field access per step
+    zh: 节点字段权限
+    where: features/approvals
+  "777":
+    en: Usage and cost
+    zh: 用量与费用
+    where: features/agents
+  "778":
+    en: Local disk, MinIO, Amazon S3, Cloudflare R2, and more
+    zh: 本地磁盘、MinIO、Amazon S3、阿里云 OSS 等
+    where: features
+  "779":
+    en: Store contracts, invoices, and attachments on local disk or object storage such as MinIO and Amazon S3, with record-level access control, browser previews, and on-server text extraction.
+    zh: 合同、发票和附件按需存入本地磁盘或 MinIO、Amazon S3 等对象存储；权限跟随业务记录校验，预览与文本提取全在自有服务器完成。
+    where: features/storage
+  "780":
+    en: Use local disk, MinIO, Amazon S3, Cloudflare R2, and other S3-compatible storage side by side.
+    zh: 本地磁盘与 MinIO、Amazon S3、阿里云 OSS、腾讯云 COS 等可同时接入。
+    where: features/storage
+  "781":
+    en: Mix local disk and object storage freely
+    zh: 按业务灵活配置多个存储磁盘
+    where: features/storage
+  "782":
+    en: Keep everyday files on local disk, contracts in your own MinIO, and invoices in Amazon S3 within one app. Switching the default disk routes new uploads there while older files stay readable.
+    zh: 日常附件存本地，合同存自建 MinIO，发票存阿里云 OSS，可以在同一应用里并存。切换默认磁盘后，新文件写入新盘，历史文件照常访问。
+    where: features/storage
+  "783":
+    en: Consistent project layout
+    zh: 统一的项目结构
+    where: features/agent-ready
+  "784":
+    en: Pages, APIs, migrations, and tests each have a set place, with the rules in AGENTS.md.
+    zh: 页面、接口、迁移和测试各有固定位置，约定写在 AGENTS.md。
+    where: features/agent-ready

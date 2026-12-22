@@ -1,8 +1,9 @@
 // 官网的顶部导航和页脚：内容（中英双语的 T(中文, 英文)）和 Header.astro、Footer.astro 的参数。首页和所有子页面共用，只有这一份。
 // 其他语言的译文在 content/i18n/site.<语言>.yaml（键是这里的英文原文，pnpm i18n:extract 从这里抽取）。
 // 站内链接写成 core.html 这样的源文件名，生成页面时换成各语言的地址。
-import { githubStars } from '@nocobase/site-shared/config';
+import { headerStars } from './github-stats.mjs';
 import { hasChangelog } from './changelog.mjs';
+import { groups, topics } from './features.mjs';
 import { LANGS } from './config.mjs';
 import { docLinksFor } from './links.mjs';
 
@@ -19,16 +20,16 @@ export const ANALYTICS = { ga4: 'G-237XXSVYHE', clarity: 'y0qzc9z3xg' };
 
 // 短句取自《NocoBase 产品定义与标准表述》
 const APPS = [
-  ['crm', 'solution-crm.html', 'handshake', 'NocoCRM', T('销售 CRM，Agent 帮你跟进每一条线索和商机', 'Sales CRM. Agents follow up every lead and deal')],
-  ['itam', 'solution-itam.html', 'monitor-smartphone', 'NocoITAM', T('IT 资产管理，Agent 帮你管好设备、采购和授权', 'IT asset management. Agents look after devices, purchases and licences')],
-  ['reach', 'solution-reach.html', 'megaphone', 'NocoReach', T('内容与增长，Agent 帮你做内容运营', 'Content and growth. Agents run your content')],
-  ['support', 'solution-support.html', 'headset', 'NocoSupport', T('客户支持工单，Agent 帮你分诊、调查和起草回复', 'Support tickets. Agents triage, investigate and draft replies')],
+  ['crm', 'solution-crm.html', 'handshake', 'NocoCRM', T('销售 CRM，Agent 帮你跟进每一条线索和商机', 'Sales CRM with agents that follow up every lead and deal')],
+  ['itam', 'solution-itam.html', 'monitor-smartphone', 'NocoITAM', T('IT 资产管理，Agent 帮你管好设备、采购和授权', 'IT asset management with agents tracking devices, purchases, and licenses')],
+  ['reach', 'solution-reach.html', 'megaphone', 'NocoReach', T('内容与增长，Agent 帮你做内容运营', 'Content and growth workflows powered by agents')],
+  ['support', 'solution-support.html', 'headset', 'NocoSupport', T('客户支持工单，Agent 帮你分诊、调查和起草回复', 'Support desk with agents that triage, investigate, and draft replies')],
 ];
 
 // 站内链接 core.html#x 换成 lang 的地址；resolve(源文件名) 返回地址或 null。其他链接原样，简体中文、日文页面的文档站链接补 zh-CN/、ja-JP/（见 links.mjs 的 docLinksFor）。
 export function makeHref(resolve, lang) {
   return h => {
-    const m = /^([a-z][a-z0-9-]*)\.html(#.*)?$/.exec(h);
+    const m = /^((?:features\/)?[a-z][a-z0-9-]*)\.html(#.*)?$/.exec(h);
     if (m) return (resolve(m[1]) ?? h) + (m[2] || '');
     return docLinksFor(lang)(h);
   };
@@ -39,7 +40,7 @@ export function makeHref(resolve, lang) {
  * changelog：content/changelog/ 里有没有条目；有才把「更新日志」做成链接，没有时置灰（空的更新日志页不值得从导航点进去）。
  * 返回 { header, footer }，字符串字段里的 <t-zh>/<t-en> 由调用方一次处理完（见 site.mjs 的 localizeAll），href 是源文件名。
  */
-export function navSpec(active, { stars = githubStars(), changelog = hasChangelog() } = {}) {
+export function navSpec(active, { stars = headerStars(), changelog = hasChangelog() } = {}) {
   const on = k => k === active;
   const item = x => (x[5]
     ? { icon: x[2], title: x[3], desc: x[4], soon: 'Coming soon' }
@@ -50,12 +51,22 @@ export function navSpec(active, { stars = githubStars(), changelog = hasChangelo
     version: {
       label: '3', ariaLabel: 'NocoBase 3',
       items: [
-        { href: 'index.html', icon: 'check', title: 'NocoBase 3', tag: T('当前', 'Current'), kind: 'cur', desc: T('AI 时代的企业软件开发方式', 'The new way to build business software with AI') },
+        { href: 'index.html', icon: 'check', title: 'NocoBase 3', tag: T('当前', 'Current'), kind: 'cur', desc: T('用 AI 开发业务系统的开源底座', 'The open-source foundation for building business software with AI') },
         { href: NOCODE, icon: 'mouse-pointer-click', title: 'NocoBase 2', arrow: true, external: true, kind: 'ext', desc: T('AI + 无代码开发平台', 'AI + no-code development platform') },
       ],
     },
     menu: [
-      { label: T('底座', 'Core'), href: 'core.html', active: on('core') },
+      {
+        label: T('特性', 'Features'),
+        active: on('features') || active.startsWith('features/'),
+        groups: groups.map((title, index) => ({
+          title: T(...title),
+          items: topics.filter(t => t.group === index).map(t => ({
+            title: T(...t.title), href: t.href, icon: t.icon, active: on('features/' + t.id),
+          })),
+        })),
+        items: [{ href: 'features.html', icon: 'layout-grid', title: T('查看全部特性', 'All features'), active: on('features') }],
+      },
       { label: T('工作台', 'Studio'), href: 'studio.html', active: on('studio') },
       {
         label: T('应用', 'Apps'),
@@ -90,21 +101,24 @@ export function navSpec(active, { stars = githubStars(), changelog = hasChangelo
   const mItem = it => ({ href: it.href, label: it.title, small: it.tag && it.tag + (it.external ? ' ↗' : ''), external: it.external, active: it.active });
   header.mobile = [
     ...header.menu.map(m => m.items
-      ? { label: m.label, items: m.items.filter(it => it.href).map(mItem) }
+      ? { label: m.label, items: [
+        ...(m.groups ?? []).flatMap(g => [{ heading: true, label: g.title }, ...g.items.map(mItem)]),
+        ...m.items.filter(it => it.href).map(mItem),
+      ] }
       : { href: m.href, label: m.label, external: /^https?:/.test(m.href || ''), active: m.active }),
     { href: 'index.html#start', label: T('开始使用', 'Get Started') },
     { href: GITHUB, label: 'GitHub', small: stars, external: true },
   ];
   const footer = {
     logo: { src: LOGO, alt: 'NocoBase', width: 150, height: 22 },
-    tagline: T('AI 时代的企业软件开发方式。', 'The new way to build business software with AI.'),
+    tagline: T('用 AI 开发业务系统的开源底座。', 'The open-source foundation for building business software with AI.'),
     columns: [
       {
         title: T('产品', 'Products'),
         links: [
-          { href: 'core.html', label: T('应用底座（Core）', 'NocoBase Core') },
-          { href: 'studio.html', label: T('工作台（Studio）', 'NocoBase Studio') },
-          { href: 'solutions.html', label: T('开源应用', 'Open-Source Apps') },
+          { href: 'features.html', label: T('特性', 'Features') },
+          { href: 'studio.html', label: 'NocoBase Studio' },
+          { href: 'solutions.html', label: 'NocoBase Apps' },
           { href: NOCODE, label: T('NocoBase 2 无代码 ↗', 'NocoBase 2 No-code ↗'), external: true },
         ],
       },
@@ -121,10 +135,10 @@ export function navSpec(active, { stars = githubStars(), changelog = hasChangelo
 // 语言菜单的数据：urls 是语言代码 → 本页在该语言的地址（没有这种语言的页面给英文地址）
 export const languageList = (cur, urls) => LANGS.map(l => ({ code: l.code, name: l.name, html: l.html, url: urls[l.code], current: l.code === cur }));
 
-// Core 快速开始弹窗的文案（与导航页脚共用 site 译文组，所有 12 种语言自动本地化）
+// 快速开始弹窗的文案（与导航页脚共用 site 译文组，所有 12 种语言自动本地化）
 export function qsModalSpec() {
   return {
-    title: T('快速开始 · NocoBase Core', 'Quick Start · NocoBase Core'),
+    title: T('快速开始 · NocoBase', 'Quick Start · NocoBase'),
     desc: T('复制下面这段提示词，在空目录发给 Claude Code、Codex、Cursor 等 Coding Agent 即可。', 'Copy and send this prompt to Claude Code, Codex, Cursor, or any coding agent in an empty directory.'),
     close: T('关闭', 'Close'),
     prompt: T(

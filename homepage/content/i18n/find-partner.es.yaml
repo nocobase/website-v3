@@ -104,3 +104,60 @@ strings:
   "097": ¡Gracias! Recibimos tus requisitos y pronto te recomendaremos un partner.
   "098": El sistema que quieres, el problema que debe resolver y lo que usas hoy
   "099": Cuéntanos qué sistema quieres, tu presupuesto y tus plazos, y te recomendaremos un partner que encaje con tu región y los servicios que necesitas. También puedes escribir a partner@nocobase.com.
+  "100": Mapea tus procesos, elige el punto de partida adecuado en Solution o NocoBase y divide la entrega en hitos por fases.
+  "101": Tuyo. Tu lógica de negocio vive como código fuente limpio en tu repositorio, apoyada en los plugins de NocoBase, con el código, las skills, el conocimiento y las condiciones de soporte claramente definidos.
+  "102": Cuando quieras. Como el sistema se basa en NocoBase estándar, con las prácticas en skills y el contexto en la base de conocimiento, tu propio equipo u otro partner pueden tomar el relevo sin problemas.
+  "103": Encuentra tu partner ideal.
+  "104": Pon tu sistema en marcha.
+  "105": Los partners conocen NocoBase y también tu sector. Con sus equipos de agentes, definen, desarrollan, prueban y ponen en marcha el sistema contigo. El código y la base de conocimiento son tuyos.
+  "106": Cuándo recurrir a un partner
+  "107": Quieres crear con IA, pero tu equipo aún no está listo.
+  "108": Faltan desarrolladores
+  "109": No tienes desarrolladores propios o experiencia en entregas. Un equipo profesional dirige a los agentes y saca adelante el proyecto.
+  "110": Plazos ajustados
+  "111": El negocio no puede esperar. Parte de una app o una solución sectorial ya hecha y empieza a usarla en semanas.
+  "112": Integración o migración compleja
+  "113": Necesitas conectar el ERP, el chat corporativo o bases de datos existentes, o dejar atrás un sistema antiguo o NocoBase 2.
+  "114": Formar a tu propio equipo
+  "115": Aprende en un proyecto real a encargar trabajo a los agentes, validarlo y publicarlo.
+  "116": Cómo funciona
+  "117": El partner dirige a los agentes. Tú decides.
+  "118": El trabajo puede hacerse en tu propio Studio, o en el del partner y entregarse en tu repositorio. El avance, los bloqueos y las fechas de publicación están siempre a la vista.
+  "119": Describir
+  "120": Explicas el proceso y los problemas. El partner los convierte en un plan por fases.
+  "121": Acordar
+  "122": Confirmas las reglas de negocio, el alcance y los criterios de aceptación.
+  "123": Desarrollar
+  "124": Los agentes escriben y prueban el código. El partner responde de la calidad.
+  "125": Validar
+  "126": Lo pruebas en una vista previa y apruebas la publicación.
+  "127": Traspasar
+  "128": El código, las skills y el conocimiento quedan en tu repositorio. Mantenlo tú o sigue contando con el partner.
+  "129": Entornos, integración, migración y preparación de la publicación
+  "130": Registrar tus reglas de negocio en skills y en la base de conocimiento
+  "131": Qué hacen los partners
+  "132": De los requisitos al soporte, todo cubierto.
+  "133": Definición de requisitos
+  "134": Analizan tus procesos, deciden contigo si partir de una app ya hecha o desde la base, y dividen el trabajo en entregas.
+  "135": Desarrollo a medida
+  "136": Dirigen equipos de agentes en Studio para desarrollar y probar. Tú validas cada cambio en una vista previa.
+  "137": Integración
+  "138": Conectan ERP, CRM, SSO, chat corporativo y bases de datos externas, con los permisos controlados en el servidor.
+  "139": Migran desde hojas de cálculo, sistemas antiguos o NocoBase 2. Los scripts se verifican en la vista previa antes de la ejecución real.
+  "140": Soporte presencial
+  "141": Despliegan, resuelven incidencias y aclaran los requisitos con tus equipos en persona.
+  "142": Operación y formación
+  "143": Se encargan del despliegue, las copias de seguridad, las actualizaciones y los cambios continuos, o forman a tu equipo por el camino.
+  "144": Preguntas frecuentes
+  "145": ¿En qué se diferencia trabajar con un partner de trabajar directamente con NocoBase?
+  "146": "NocoBase ofrece el producto, las licencias comerciales y pilotos prácticos. Los partners se ocupan de la implementación en tu región y sector: desarrollo a medida, integraciones, migraciones y mantenimiento a largo plazo. En proyectos clave, ambos pueden trabajar juntos."
+  "147": Te buscamos partner
+  "148": Cuéntanos qué necesitas. Te sugerimos de 1 a 3 partners.
+  "149": "Seleccionamos por región, sector y alcance. Cuando hables con ellos, pregunta por tres cosas:"
+  "150": Experiencia en el sector
+  "151": ¿Tienen sistemas en producción en tu sector y pueden enseñarte uno?
+  "152": Forma de entrega
+  "153": ¿En qué Studio se trabajará y cómo se entregan el código y el conocimiento?
+  "154": Mantenimiento
+  "155": ¿Qué condiciones hay para la operación, las actualizaciones y los tiempos de respuesta tras la puesta en marcha?
+  "156": "También puedes escribirnos a "

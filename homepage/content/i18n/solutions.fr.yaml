@@ -5,7 +5,7 @@ notes: |-
   self-hosted = auto-hébergé；make the call = trancher；at a glance = en un coup d’œil；people = les humains
   正文用语：business guidance（泛指）= consignes métier；skills = skills；business agents = agents métier
 title: NocoBase Solution — Des applications métier open source, pilotées par l’IA et prêtes à l’emploi
-description: NocoBase Solution est une gamme d’applications métier pilotées par des agents et construites sur Core.
+description: NocoBase Solution est une gamme d’applications métier pilotées par des agents et construites sur NocoBase.
 strings:
   "000": Des applications métier open source. <span class="m">Pilotées par l’IA, prêtes à l’emploi.</span>
   "003": Sur vos propres serveurs
@@ -82,3 +82,11 @@ strings:
   "102": Support client
   "103": Découvrir NocoSupport
   "104": Un problème, une tâche. Chaque client concerné reçoit sa réponse.
+  "105": NocoBase Solution est une gamme d’applications métier pilotées par des agents et construites sur NocoBase. Les agents font l’essentiel du travail, les humains ne prennent que les décisions clés.
+  "106": "Chaque application repose sur NocoBase, son architecture cohérente et son socle fiable : vous pouvez donc la faire personnaliser par un agent de code."
+  "107": Les applications Solution sont construites sur NocoBase
+  "108": NocoBase et toutes les applications Solution sont gratuites, open source et prêtes pour la production.
+  "109": NocoBase, Solution et Studio tournent sur vos propres serveurs. Votre code et vos données vous appartiennent.
+  "110": Créez votre propre système sur NocoBase
+  "111": Les agents utilisent les briques prêtes à l’emploi de NocoBase et ne développent que ce qui est propre à votre activité.
+  "112": Découvrir NocoBase

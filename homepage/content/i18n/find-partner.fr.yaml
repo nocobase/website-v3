@@ -104,3 +104,60 @@ strings:
   "097": Merci ! Nous avons bien reçu votre demande et vous recommanderons bientôt un partenaire.
   "098": Le système souhaité, le problème à résoudre et ce que vous utilisez aujourd’hui
   "099": "Décrivez le système souhaité, votre budget et votre calendrier : nous vous recommanderons un partenaire adapté à votre région et aux services dont vous avez besoin. Vous pouvez aussi écrire à partner@nocobase.com."
+  "100": Cartographier vos processus, choisir le bon point de départ, Solution ou NocoBase, et découper la livraison en jalons.
+  "101": À vous. Votre logique métier est du code source propre dans votre dépôt, s’appuyant sur les plugins de NocoBase, avec code, skills, connaissances et conditions de support clairement définis.
+  "102": "À tout moment. Le système repose sur NocoBase standard, avec les pratiques dans les skills et le contexte dans la base de connaissances : votre équipe ou un autre partenaire peut reprendre sans difficulté."
+  "103": Trouvez le bon partenaire.
+  "104": Lancez votre système.
+  "105": Nos partenaires connaissent NocoBase et votre secteur. Avec leurs équipes d’agents, ils cadrent, développent, testent et lancent le système avec vous. Le code et la base de connaissances vous appartiennent.
+  "106": Quand faire appel à un partenaire
+  "107": Vous voulez créer avec l’IA, mais votre équipe n’est pas encore prête.
+  "108": Pas assez de développeurs
+  "109": Pas de développeurs en interne ou peu d’expérience de la livraison. Une équipe professionnelle dirige les agents et mène le projet à bien.
+  "110": Un délai serré
+  "111": L’activité ne peut pas attendre. Partez d’une application ou d’une solution sectorielle existante et lancez-vous en quelques semaines.
+  "112": Intégration ou migration complexe
+  "113": Vous devez connecter un ERP, une messagerie d’équipe ou des bases existantes, ou quitter un ancien système ou NocoBase 2.
+  "114": Former votre propre équipe
+  "115": Apprenez sur un projet réel à confier un travail aux agents, à le valider et à le mettre en production.
+  "116": Comment ça marche
+  "117": Le partenaire pilote les agents. Vous tranchez.
+  "118": Le travail se fait dans votre Studio, ou dans celui du partenaire avec livraison dans votre dépôt. Avancement, blocages et dates de mise en production restent visibles du début à la fin.
+  "119": Décrire
+  "120": Vous expliquez le processus et ses difficultés. Le partenaire en fait un plan par étapes.
+  "121": Valider le plan
+  "122": Vous confirmez les règles métier, le périmètre et les critères d’acceptation.
+  "123": Développer
+  "124": Les agents écrivent et testent le code. Le partenaire répond de la qualité.
+  "125": Recetter
+  "126": Vous l’essayez dans un aperçu en ligne et approuvez la mise en production.
+  "127": Transmettre
+  "128": Code, skills et connaissances sont dans votre dépôt. Assurez la maintenance vous-même ou gardez le partenaire à vos côtés.
+  "129": Environnements, intégration, migration et préparation des mises en production
+  "130": Consigner vos règles métier dans les skills et la base de connaissances
+  "131": Ce que font les partenaires
+  "132": Du cadrage au support, tout est couvert.
+  "133": Cadrage
+  "134": Clarifier vos processus, choisir entre une application existante et le socle seul, puis découper le travail en livraisons.
+  "135": Développement sur mesure
+  "136": Piloter des équipes d’agents dans Studio pour développer et tester. Vous validez chaque modification dans un aperçu en ligne.
+  "137": Intégration
+  "138": Connecter ERP, CRM, SSO, messagerie d’équipe et bases externes, avec des permissions contrôlées côté serveur.
+  "139": Migrer depuis des tableurs, d’anciens systèmes ou NocoBase 2. Les scripts sont vérifiés dans l’aperçu avant l’exécution réelle.
+  "140": Accompagnement sur site
+  "141": Déployer, dépanner et clarifier les besoins avec vos équipes, sur place.
+  "142": Exploitation et formation
+  "143": Assurer le déploiement, les sauvegardes, les mises à niveau et les évolutions, ou former votre équipe au fil du projet.
+  "144": Questions fréquentes
+  "145": Quelle différence entre passer par un partenaire et travailler directement avec NocoBase ?
+  "146": "NocoBase fournit le produit, les licences commerciales et des pilotes concrets. Les partenaires assurent la mise en œuvre dans votre région et votre secteur : développement sur mesure, intégrations, migrations et maintenance à long terme. Sur les projets clés, les deux peuvent intervenir ensemble."
+  "147": Mise en relation
+  "148": Décrivez votre besoin, trouvez 1 à 3 partenaires.
+  "149": "Nous sélectionnons selon la région, le secteur et le périmètre. Lors de vos échanges, posez trois questions :"
+  "150": Expérience du secteur
+  "151": Ont-ils des systèmes en production dans votre secteur, et peuvent-ils en montrer un ?
+  "152": Mode de livraison
+  "153": Dans quel Studio le travail se fera-t-il, et comment le code et les connaissances seront-ils transmis ?
+  "154": Maintenance
+  "155": Quelles conditions pour l’exploitation, les mises à niveau et les délais de réponse après le lancement ?
+  "156": "Vous pouvez aussi nous écrire à "

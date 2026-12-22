@@ -3,8 +3,8 @@ notes: |-
   术语：platform = nền tảng；foundation = nền móng（与 nền tảng 区分）；building blocks = khối chức năng；governance = quản trị；
   agent = agent；agent team = đội agent；coding agent = coding agent；business logic = logic nghiệp vụ；
   business systems = hệ thống nghiệp vụ；open source = mã nguồn mở；self-hosted = tự triển khai；at a glance = rõ ràng trong nháy mắt
-title: NocoBase 3 — Nền tảng mã nguồn mở cho hệ thống nghiệp vụ xây dựng bằng AI
-description: NocoBase là nền tảng mã nguồn mở giúp doanh nghiệp xây dựng và vận hành hệ thống nghiệp vụ bằng AI. Con người nêu yêu cầu và ra quyết định, agent viết code và thực thi, còn NocoBase đảm bảo hệ thống tin cậy và quy trình trong tầm kiểm soát.
+title: NocoBase 3 — Phát triển với AI. Dựa trên NocoBase.
+description: NocoBase là nền móng mã nguồn mở để xây dựng phần mềm doanh nghiệp bằng AI, tích hợp sẵn hơn 30 năng lực doanh nghiệp như xác thực, phân quyền, cơ cấu tổ chức và phê duyệt để coding agent bàn giao nhanh hơn và tin cậy hơn.
 strings:
   "000": Hiện tại
   "001": Nền tảng phát triển dành cho agent
@@ -356,3 +356,232 @@ strings:
   "351": Bổ sung quy trình đa vai trò và quy trình tùy chỉnh, phê duyệt triển khai, SSO doanh nghiệp, kiểm soát chi phí, kiểm thử hồi quy tự động kèm khắc phục khép kín, phát hành đa môi trường và cụm tính sẵn sàng cao.
   "352": Xem bảng giá
   "353": Xem video giới thiệu
+  "354": Phát triển với AI.
+  "355": Dựa trên NocoBase.
+  "356": Nền tảng mã nguồn mở để phát triển phần mềm doanh nghiệp với AI.
+  "357": Trợ lý lập trình có thể dùng hơn 30 tính năng tích hợp, bao gồm xác thực, phân quyền và phê duyệt.
+  "358": Sao chép lời nhắc
+  "359": Xem lời nhắc
+  "360": Xem trước video · Quản lý đơn hàng với NocoBase
+  "361": AI viết mã rất nhanh. Vì sao phải xây lại nền móng mỗi lần?
+  "362": Quyền truy cập có ngoại lệ
+  "363": Nhân viên chuyển phòng còn xem được đơn hàng cũ không? Quản trị viên có thể điều chỉnh vai trò và phạm vi dữ liệu.
+  "364": Nhóm và mô hình thay đổi
+  "365": Người hoặc tác nhân tiếp theo kế thừa cấu trúc dự án, hợp đồng API và kỹ năng theo phiên bản trong kho mã.
+  "366": Từ một nhóm đến cả công ty
+  "367": Thêm cổng cho nhân viên và đại lý, vẫn dùng chung đăng nhập khi tách ứng dụng.
+  "368": Viết logic nghiệp vụ với mô-đun tích hợp.
+  "369": Tất cả tính năng
+  "370": Xác thực
+  "371": Đăng nhập bằng tài khoản công ty và xác minh thao tác nhạy cảm.
+  "372": Cơ cấu tổ chức
+  "373": Dùng chung danh mục phòng ban và chức danh cho phân quyền và phê duyệt.
+  "374": Giới hạn trang, thao tác và bản ghi theo vai trò.
+  "375": Phê duyệt
+  "376": Chuyển đơn hàng đến trung tâm phê duyệt theo quy tắc.
+  "377": Cơ sở dữ liệu
+  "378": Xem cấu trúc ở chế độ chỉ đọc và quản lý thay đổi qua migration.
+  "379": AI và tác nhân
+  "380": Tác nhân soạn thư theo quyền của bạn và chờ xác nhận gửi.
+  "381": Mọi phòng ban đều có thể phát triển phần mềm đáng tin cậy với AI.
+  "382": Trong NocoBase Studio, bộ phận CNTT đặt môi trường, quyền và quy tắc phát hành. Các phòng ban yêu cầu và nghiệm thu, tác nhân phát triển, kiểm thử và triển khai.
+  "383": Bắt đầu với ứng dụng mã nguồn mở có sẵn.
+  "384": Tất cả ứng dụng mã nguồn mở
+  "385": Bán hàng và khách hàng
+  "386": Tài sản CNTT
+  "387": Yêu cầu hỗ trợ
+  "388": Nội dung và tăng trưởng
+  "389": Vì sao dùng NocoBase khi đã có Claude Code, Codex hoặc Cursor?
+  "390": Giữ công cụ và quy trình đánh giá hiện có. Xác thực, phân quyền và phê duyệt có sẵn giúp tác nhân tập trung vào nghiệp vụ.
+  "391": Khi nào nên dùng NocoBase?
+  "392": Có thể tự viết nguyên mẫu đơn giản. Mô-đun hữu ích khi cần phân quyền, phê duyệt nhiều bước hoặc bảo trì lâu dài.
+  "393": Studio có bắt buộc không?
+  "394": Không. Bạn có thể phát triển và triển khai độc lập, rồi kết nối kho mã và bài kiểm thử sau.
+  "395": Khác gì với NocoBase 2?
+  "396": Bản 2 tập trung vào cấu hình trực quan. Ở bản 3, con người và tác nhân trực tiếp bảo trì mã nguồn. Kiểm tra phụ thuộc trước khi chuyển đổi.
+  "397": Còn cần AI sau khi triển khai không?
+  "398": Ứng dụng chạy độc lập. Chỉ tính năng AI mới cần mô hình cục bộ hoặc đám mây.
+  "399": Kho mã của bạn. Hạ tầng của bạn.
+  "400": Bản cộng đồng miễn phí và mã nguồn mở. Tự lưu trữ và chọn mô hình, công cụ, lịch phát hành.
+  "401": So sánh phiên bản
+  "402": NocoBase là nền tảng mã nguồn mở để xây dựng phần mềm doanh nghiệp với AI.
+  "403": Hơn 30 tính năng như xác thực, phân quyền, cơ cấu tổ chức và phê duyệt giúp tác nhân lập trình tạo hệ thống đáng tin cậy nhanh hơn.
+  "404": Cài bằng tác nhân
+  "405": Xem tính năng
+  "406": AI viết mã rất nhanh. Vì sao phải xây lại nền móng mỗi lần?
+  "407": Khó xây dựng các chức năng chung từ đầu
+  "408": Xác thực, phân quyền, phê duyệt và tổ chức có nhiều ngoại lệ. Xây giao diện quản trị và kiểm tra lỗi tiềm ẩn tốn nhiều công sức.
+  "409": Kiến trúc thay đổi theo người và mô hình
+  "410": Các cách viết khác nhau khiến việc kiểm thử hồi quy, bàn giao và bảo trì khó hơn.
+  "411": Kiến trúc tạm thời khó mở rộng
+  "412": Khi phục vụ nhiều phòng ban, ứng dụng hoặc khách hàng, nhóm thường phải làm lại kiến trúc ban đầu.
+  "413": Hơn 30 tính năng doanh nghiệp sẵn dùng.
+  "414": NocoBase Studio là nền tảng phát triển và triển khai ứng dụng AI tập trung. Bộ phận CNTT thiết lập môi trường, quyền, tiêu chuẩn chất lượng và chính sách phát hành để tự động hóa công việc hằng ngày.
+  "415": Ứng dụng doanh nghiệp mã nguồn mở tích hợp AI, sẵn dùng.
+  "416": Vì sao dùng NocoBase khi đã có Claude Code, Codex hoặc Cursor?
+  "417": Giữ công cụ và quy trình đánh giá hiện có. Xác thực, phân quyền và phê duyệt có sẵn giúp tác nhân tập trung vào nghiệp vụ.
+  "418": Khi nào nên dùng NocoBase?
+  "419": Có thể tự viết nguyên mẫu đơn giản. Mô-đun hữu ích khi cần phân quyền, phê duyệt nhiều bước hoặc bảo trì lâu dài.
+  "420": NocoBase và Studio đảm bảo độ tin cậy ra sao?
+  "421": <strong>NocoBase</strong> — Các mô-đun xác thực, phân quyền và phê duyệt đã được kiểm tra dùng chung cấu trúc và hợp đồng API.
+  "422": <strong>NocoBase Studio</strong> — Kiểm thử tự động, đánh giá chéo mô hình, nghiệm thu kỹ thuật và nghiệp vụ cùng khả năng quay lui giúp kiểm soát phát hành.
+  "423": Studio có bắt buộc không?
+  "424": Không. Bạn có thể phát triển và triển khai độc lập, rồi kết nối kho mã và bài kiểm thử sau.
+  "425": Người không biết lập trình có thể tạo ứng dụng bằng ngôn ngữ tự nhiên không?
+  "426": Có. Tác nhân viết mã có thể kiểm tra. Với Studio, người dùng nêu yêu cầu và nghiệm thu, tác nhân kiểm thử và triển khai.
+  "427": Khác gì với NocoBase 2?
+  "428": Bản 2 tập trung vào cấu hình trực quan. Ở bản 3, con người và tác nhân trực tiếp bảo trì mã nguồn. Kiểm tra phụ thuộc trước khi chuyển đổi. <a href="https://nocode.docs.nocobase.com/">NocoBase 2 ↗</a>
+  "429": Đánh giá NocoBase với hệ thống hiện có như thế nào?
+  "430": Thực hiện cùng một mô-đun và một thay đổi theo hai cách. So sánh độ tin cậy, công bảo trì, thời gian và chi phí bàn giao.
+  "431": Bảo vệ dữ liệu ra sao? Có cần AI sau khi triển khai không?
+  "432": Mã nguồn và dữ liệu có thể lưu nội bộ. Nội dung gửi đi tùy dịch vụ. Có thể dùng mô hình cục bộ và chạy ứng dụng độc lập với AI phát triển.
+  "433": Miễn phí, mã nguồn mở và tự lưu trữ.
+  "434": Mã nguồn ở trong kho của bạn. Ứng dụng chạy độc lập với công cụ phát triển và Studio.
+  "435": Gồm bản phát hành trước
+  "436": Vào diễn đàn
+  "437": Xem demo
+  "438": Các tác nhân lập trình kết hợp những mô-đun đã được kiểm chứng. Sau khi triển khai, quản trị viên và nhân viên nghiệp vụ có thể điều chỉnh quy trình, quyền và cài đặt ngay trên giao diện.
+  "439": Kiến trúc nhất quán khi thay đổi nhóm hay mô hình.
+  "440": Cấu trúc dự án, tiêu chuẩn phát triển, hợp đồng API thống nhất và kỹ năng của tác nhân được đồng bộ theo phiên bản giúp hệ thống luôn ổn định, dễ rà soát và bảo trì qua nhiều lần thay đổi và bàn giao.
+  "441": Xem cấu trúc dự án
+  "442": Từ một ứng dụng đến nhiều ứng dụng và khách hàng.
+  "443": Nền tảng hỗ trợ nhiều cổng, nhiều ứng dụng, đa khách thuê và tính sẵn sàng cao. Lưu mã nguồn trong kho riêng, tùy chỉnh từng phần, triển khai độc lập và dùng lại các plugin đã được kiểm chứng trong dự án khác.
+  "444": Tìm hiểu về đa ứng dụng và đa khách thuê
+  "445": Đơn hàng
+  "446": Chờ nghiệm thu
+  "447": Theo dõi
+  "448": Hỏi Agent
+  "449": Duyệt tài chính đơn lớn
+  "450": Hiện tại
+  "451": Đã xác nhận yêu cầu
+  "452": Đã bắt đầu
+  "453": Agent thực hiện
+  "454": Chờ hợp nhất
+  "455": Cần bạn
+  "456": Hãy thử trong bản xem trước theo tiêu chí nghiệm thu. Báo cáo bàn giao ở bên dưới.
+  "457": Chấp nhận
+  "458": Trả lại
+  "460": Lin Yue
+  "461": Người phụ trách
+  "462": Chen Zhou
+  "463": Quy trình
+  "464": Đơn giản
+  "465": Thuộc tính khác
+  "466": Hoạt động
+  "467": Mô tả
+  "468": Mã và bản xem trước
+  "469": Lượt chạy
+  "470": Cuộc trò chuyện
+  "471": Tất cả
+  "472": bản ghi hệ thống
+  "473": đã thay đổi trạng thái
+  "474": Đang chạy
+  "475": Thử đơn 100.000 ¥ và 128.000 ¥. Chỉ đơn thứ hai cần phòng tài chính duyệt.
+  "476": Nếu gửi lại, hệ thống có dùng số tiền mới không?
+  "477": Wang Min
+  "478": Tôi sẽ thêm kiểm thử giảm từ 128.000 ¥ xuống 90.000 ¥.
+  "479": Bình luận PM-5
+  "480": Ghi chú
+  "481": Người yêu cầu
+  "482": C
+  "483": L
+  "484": W
+  "485": Phát video giới thiệu
+  "486": Thiết kế luồng phê duyệt theo quy tắc nghiệp vụ. Quản lý công việc, ủy quyền và bàn giao tại một nơi.
+  "487": Kết nối cơ sở dữ liệu hiện có để dùng lại dữ liệu nghiệp vụ mà không cần nhập lại hay đồng bộ thêm.
+  "488": Tác nhân tự động xử lý công việc trong phạm vi được cấp quyền và yêu cầu xác nhận với các thao tác quan trọng.
+  "489": Cấu trúc dự án, tiêu chuẩn và kỹ năng phát triển thống nhất giúp hệ thống luôn ổn định, dễ rà soát và bảo trì qua nhiều lần thay đổi và bàn giao.
+  "490": Đã xác nhận yêu cầu
+  "491": Đánh giá phương án
+  "492": Đã kiểm tra phạm vi và tiêu chí nghiệm thu
+  "493": Lập trình
+  "494": Đã cập nhật quy trình và thêm kiểm thử giá trị biên
+  "495": Rà soát chéo giữa các mô hình
+  "496": Đã kiểm tra và duyệt thay đổi
+  "497": Kiểm thử tự động
+  "498": Đạt cả 32 bài kiểm thử
+  "499": Triển khai bản xem trước
+  "500": Bản xem trước đã sẵn sàng
+  "501": Chờ bộ phận nghiệp vụ nghiệm thu
+  "502": Mở bản xem trước
+  "503": Xác nhận đơn hàng trên 100.000 ¥ được chuyển đến bộ phận tài chính để kiểm tra.
+  "504": Năng lực dùng chung phức tạp khó tự xây từ đầu
+  "505": Xác thực, phân quyền chi tiết, phê duyệt và cơ cấu tổ chức có rất nhiều trường hợp biên. Dùng AI xây từ đầu các năng lực này cùng giao diện quản trị của chúng rất khó, còn lỗ hổng ẩn thì khó kiểm chứng.
+  "506": NocoBase cung cấp sẵn các năng lực này, đã được kiểm chứng và dùng được ngay.
+  "507": Mỗi lập trình viên và mỗi mô hình viết mã theo cách riêng. Sau vài lượt thay đổi, cấu trúc bị lệch, hệ thống khó kiểm thử và khó bàn giao.
+  "508": Cấu trúc dự án, quy chuẩn và kỹ năng thống nhất định hướng mọi thay đổi.
+  "509": Kiến trúc chắp vá không theo kịp khi nghiệp vụ phát triển
+  "510": Khi một ứng dụng mở rộng ra nhiều phòng ban, nhiều ứng dụng hoặc nhiều khách hàng, kiến trúc chắp vá từ đầu hiếm khi phát triển tiếp được mà phải làm lại.
+  "511": Cổng thông tin, đa ứng dụng, đa khách thuê và cụm máy chủ đều được tích hợp sẵn.
+  "512": SSO doanh nghiệp, LDAP, passkey và API key, với phần cài đặt cho thấy rõ cấu hình nào thực sự có hiệu lực.
+  "513": Một danh mục phòng ban dùng chung cho phân quyền và phê duyệt, tuyến báo cáo chống vòng lặp, tái cơ cấu tổ chức có hiệu lực theo kế hoạch.
+  "514": Từ trang, thao tác đến từng dòng dữ liệu, con người, API key và agent đều tuân theo cùng một bộ quy tắc.
+  "515": Thiết kế quy trình trực quan và phát hành theo phiên bản. Yêu cầu đang xử lý vẫn giữ phiên bản cũ.
+  "516": Kết nối cơ sở dữ liệu sẵn có mà không thay đổi chúng, và phát triển bảng của riêng bạn bằng migration có phiên bản.
+  "517": Agent nghiệp vụ làm việc trong phạm vi quyền của người phụ trách và chờ bạn xác nhận ở các thao tác quan trọng.
+  "518": Thân thiện với agent
+  "519": Đổi người, đổi mô hình, kiến trúc vẫn thống nhất.
+  "520": Cấu trúc dự án, quy chuẩn phát triển và kỹ năng đồng bộ theo phiên bản giúp mọi coding agent viết mã theo cùng một cách.
+  "521": Dễ mở rộng
+  "522": Tùy chỉnh đúng phần bạn cần.
+  "523": Tiếp quản mã nguồn của một trang hoặc một API, phần còn lại vẫn nâng cấp theo phiên bản. Đóng gói logic dùng chung thành plugin để tái sử dụng giữa các dự án.
+  "524": Xem plugin và tiện ích mở rộng
+  "525": Sẵn sàng phát triển
+  "526": Cổng thông tin, đa ứng dụng, đa khách thuê và tính sẵn sàng cao được tích hợp sẵn, nên khi doanh nghiệp lớn lên, bạn không phải xây lại.
+  "527": Xem đa ứng dụng và đa khách thuê
+  "528": Hệ sinh thái mở
+  "529": Dùng cùng các công cụ bạn đã quen.
+  "530": Không bị khóa vào công cụ lập trình, mô hình hay cơ sở dữ liệu nào. Đổi bất cứ lúc nào bạn muốn.
+  "531": Mô hình
+  "532": Mô hình cục bộ qua Ollama
+  "533": Cơ sở dữ liệu
+  "534": Dameng
+  "535": KingbaseES
+  "536": Bộ phận nghiệp vụ tự đề xuất, nghiệm thu và phát hành ứng dụng của mình
+  "537": Kiểm thử tự động, rà soát chéo giữa các mô hình và nghiệm thu từ hai phía
+  "538": Các công cụ lập trình làm việc song song 24/7, mỗi công cụ trong môi trường riêng
+  "539": Tiêu chuẩn, tri thức và kinh nghiệm được lưu lại thành kỹ năng và bộ nhớ dự án
+  "540": Một danh bạ phòng ban dùng chung cho biểu mẫu, quyền và phê duyệt.
+  "541": Một cấu trúc dự án, một bộ quy ước và kỹ năng đồng bộ theo từng phiên bản.
+  "542": Tiếp quản một trang hoặc API, phần còn lại vẫn nâng cấp bình thường. Đóng gói nghiệp vụ dùng chung thành plugin để tái sử dụng.
+  "543": Phát triển mà không phải làm lại từ đầu.
+  "544": Đa cổng, đa ứng dụng, đa khách thuê và tính sẵn sàng cao được tích hợp sẵn.
+  "545": Không bị ràng buộc vào công cụ lập trình, mô hình hay cơ sở dữ liệu.
+  "546": "Độ tin cậy được bảo đảm ở hai lớp:"
+  "547": Coding agent gọi và điều phối các mô-đun đã kiểm chứng, tập trung vào nghiệp vụ.
+  "548": tổng cộng 20+
+  "549": và mọi mô hình tương thích OpenAI
+  "550": Một cấu trúc dự án, bộ quy ước và kỹ năng, nên kiến trúc vẫn nhất quán dù đổi người hay đổi mô hình.
+  "551": Tiếp quản một trang hoặc API, phần còn lại vẫn nâng cấp bình thường.
+  "552": Phát
+  "553": Tạm dừng
+  "554": Vị trí phát
+  "555": Tắt tiếng
+  "556": Bật tiếng
+  "557": Toàn màn hình
+  "558": Thoát toàn màn hình
+  "559": Xem demo
+  "560": Cách một doanh nghiệp năng lượng sạch hàng đầu thế giới xây dựng và phát triển các hệ thống nghiệp vụ cốt lõi trên một nền móng dùng chung.
+  "561": Xác thực, phân quyền chi tiết, phê duyệt và cơ cấu tổ chức chứa đầy trường hợp biên. Xây dựng đúng các năng lực này cùng giao diện quản trị bằng AI không hề dễ, còn các lỗ hổng tinh vi rất dễ bị bỏ sót.
+  "562": Mỗi lập trình viên và mỗi model viết code theo một kiểu. Sau vài vòng thay đổi, mã nguồn mất tính nhất quán, khó kiểm thử và khó bàn giao.
+  "563": Khi một ứng dụng mở rộng ra nhiều phòng ban, nhiều ứng dụng hay nhiều khách hàng, kiến trúc chắp vá hiếm khi đáp ứng được. Cuối cùng đội ngũ vẫn phải xây lại từ đầu.
+  "564": Coding agent xây dựng trực tiếp trên các module đã được kiểm chứng và tập trung vào logic nghiệp vụ của bạn.
+  "565": Quản lý người dùng, SSO doanh nghiệp, LDAP, 2FA, passkey và API key dùng được ngay.
+  "566": Danh mục phòng ban và sơ đồ báo cáo dùng chung cho biểu mẫu, phân quyền và phê duyệt.
+  "567": Phân quyền trang, thao tác, cấp dòng dữ liệu và cấp trường được áp dụng thống nhất cho con người, API key và agent.
+  "568": Engine phê duyệt có phiên bản kèm trình thiết kế trực quan, bàn giao qua Git, ủy quyền và tiền kiểm bởi agent.
+  "569": Một tầng dữ liệu thống nhất và migration có phiên bản cho 8 cơ sở dữ liệu, cùng kết nối an toàn tới cơ sở dữ liệu ngoài sẵn có.
+  "570": Quản lý tập trung nhà cung cấp model, agent nghiệp vụ, nhật ký chạy và kho tri thức có phiên bản, luôn trong phạm vi quyền của người dùng.
+  "571": Cấu trúc dự án nhất quán, quy ước rõ ràng và bộ kỹ năng tích hợp giữ kiến trúc đồng bộ dù thay đổi người hay model.
+  "572": Tiếp quản mã nguồn của một trang hoặc một API route để tùy biến, trong khi phần còn lại vẫn nâng cấp bình thường.
+  "573": Đa cổng, đa ứng dụng, đa khách thuê và tính sẵn sàng cao đều được tích hợp sẵn, giúp mở rộng quy mô mà không phải viết lại.
+  "574": Không bị ràng buộc vào công cụ lập trình, model hay cơ sở dữ liệu.
+  "575": và hơn 20 công cụ khác
+  "576": Ollama (cục bộ)
+  "577": và mọi API tương thích OpenAI
+  "578": Bộ phận nghiệp vụ tự gửi yêu cầu, nghiệm thu và phát hành ứng dụng
+  "579": Kiểm thử tự động, review chéo giữa các model, cùng nghiệm thu tách biệt từ phía nghiệp vụ và kỹ thuật
+  "580": Các công cụ lập trình chạy song song 24/7, mỗi công cụ trong một môi trường tách biệt
+  "581": Quy chuẩn, quy tắc và kinh nghiệm được lưu giữ trong kỹ năng, kho tri thức và bộ nhớ dự án
+  "582": Agent nghiệp vụ
+  "583": Kết nối model đám mây và cục bộ, chạy agent nghiệp vụ ngay trong ứng dụng, luôn trong phạm vi quyền của người dùng.

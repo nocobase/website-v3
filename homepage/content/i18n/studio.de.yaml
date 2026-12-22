@@ -4,8 +4,8 @@ notes: |-
   coding agent = Coding-Agent；business logic = Geschäftslogik；business systems = Geschäftssysteme；AI = KI；
   vibe coding = Vibe Coding；self-hosted = selbst gehostet；at a glance = auf einen Blick
   页面用语：issue = Aufgabe；coordinator agent = Koordinations-Agent；sign-off = Abnahme；My sessions 等产品界面名称照英文
-title: NocoBase Studio — Agenten treiben die Arbeit voran. Ihr Team behält die Kontrolle.
-description: NocoBase Studio ist der Arbeitsbereich für NocoBase. Verbinden Sie Claude Code, Codex und OpenCode auf Ihren Geräten zu einem rund um die Uhr arbeitenden Agenten-Team, das nach klaren Prozessen entwickelt, testet und prüft – während Menschen am Desktop oder mobil steuern und entscheiden.
+title: NocoBase Studio · Mit KI entwickelt jede Abteilung zuverlässige Unternehmenssoftware.
+description: NocoBase Studio ist eine zentral betriebene Plattform für KI-gestützte Entwicklung und Auslieferung. Die IT definiert Umgebungen, Rechte, Qualitäts- und Freigaberegeln für automatisierte Abläufe.
 strings:
   "000": Agenten treiben die Arbeit voran. <span class="m">Ihr Team behält die Kontrolle.</span>
   "002": Online testen
@@ -157,3 +157,468 @@ strings:
   "168": Community kostenlos
   "169": Enthält Aufgaben, Agenten-Teams, Runtimes, zwei integrierte Workflows (einfach &amp; Standard) mit festen Skills, CI-Prüfungen &amp; Cross-Model-Review, Vorschau-Abnahme, Wissensdatenbank/Projektgedächtnis, mobile Freigaben und Rollenberechtigungen.
   "170": Oder direkt mit NocoBase Core starten
+  "173": Ablauf ansehen
+  "174": Zentrale Bereitstellung
+  "175": Fachbereiche stellen Anfragen und prüfen das Ergebnis
+  "176": Die IT richtet Identitäten, Vorlagen, Datenzugriff und Freigaberegeln ein. Der Vertrieb bittet per Handy oder PC um eine Finanzprüfung für Aufträge über 100.000 Dollar.
+  "177": Im Testsystem bleibt bei 100.000 Dollar der bisherige Ablauf bestehen. Bei 128.000 Dollar muss die Finanzabteilung prüfen. Bei Abweichungen geht die Änderung zurück.
+  "178": Mehrere Projekte laufen rund um die Uhr parallel
+  "179": Freigaben, Kundenmails und Versandhinweise entstehen gleichzeitig. Claude Code, Codex und OpenCode arbeiten in getrennten Branches und Testumgebungen und melden sich, wenn eine Entscheidung ansteht.
+  "180": Qualitätspläne und Regressionstests
+  "181": Vor dem Start abnehmen und danach weiter prüfen
+  "182": Für kleine Änderungen reicht ein kurzer Ablauf. Bei Freigaben und Rechten folgen auf automatische Tests Gegenprüfungen mit Modellen anderer Anbieter. Der Fachbereich prüft den Ablauf, die Technik die Umsetzung. Nach Freigabe erfolgt die automatische Bereitstellung mit Rollback-Option.
+  "183": Grenzwerte und Zugriffsregeln gehören in den Qualitätsplan. Funktionen, Rechte, Leistung, Codequalität und Sicherheit werden täglich, vor Releases oder bei Bedarf geprüft. Fehler erzeugen Folgeaufgaben.
+  "184": Einblicke
+  "185": Wofür werden Zeit und Budget eingesetzt?
+  "186": Vergleichen Sie Agentenlaufzeit, Wartezeit auf Entscheidungen und Nacharbeit. Die Nutzung zeigt Tokens und geschätzte Kosten nach Modellpreis je Projekt, Person oder Laufzeitumgebung.
+  "187": Wissen bleibt im Team, auch wenn Menschen und Modelle wechseln
+  "188": Studio ist optional. Repository, Code und Tests bleiben erhalten. Bereits veröffentlichte Anwendungen laufen auch ohne Studio unabhängig weiter.
+  "189": Projekte, Aufgaben, Agentenzusammenarbeit, Tests, Reviews und Abnahme kostenlos nutzen.
+  "190": Ergänzt Abläufe mit mehreren Rollen, fachliche und technische Abnahme, Freigaben und Kostenkontrolle.
+  "191": Ergänzt Qualitätspläne, automatische Regressionstests vor Releases und umgebungsübergreifendes Release-Management.
+  "192": Fachbereiche beauftragen, testen und geben den Rollout frei
+  "193": Die IT legt Umgebungen und Richtlinien fest. Teams stellen Anfragen per PC oder Smartphone und testen selbst. Nach der Freigabe erfolgt die Bereitstellung automatisch.
+  "194": Vor dem Start prüfen und im Betrieb weiter testen
+  "195": Nach automatischen Tests und einer Prüfung durch ein zweites Modell nehmen Fachbereich und Technik die Änderung ab. Qualitätspläne prüfen Kernabläufe fortlaufend und legen bei Fehlern Folgeaufgaben an.
+  "196": Studio verteilt Aufgaben je nach Stärke auf Claude Code, Codex und OpenCode auf mehreren Geräten. Jede Aufgabe hat einen eigenen Branch und eine Testumgebung.
+  "197": Skills enthalten Entwicklungsstandards, die Wissensdatenbank die Geschäftsregeln. Erkenntnisse aus Abnahmen und Korrekturen bleiben im Repository für den nächsten Agenten verfügbar.
+  "198": Fachbereiche beauftragen und prüfen Änderungen
+  "199": Die IT konfiguriert Umgebungen, Rechte und Freigaberegeln. Teams testen in der Vorschau und fordern Korrekturen an oder geben die Änderung frei. Die Bereitstellung erfolgt automatisch nach den festgelegten Regeln.
+  "200": Kernabläufe bei jeder Änderung erneut testen
+  "201": Nach automatisierten Tests und einer Prüfung durch ein zweites Modell nehmen Fachbereich und Technik die Änderung ab. Das Qualitätsmodul testet zentrale Szenarien täglich oder vor jedem Release und erstellt bei Fehlern Folgeaufgaben.
+  "202": Durchgängige Prüfungen und ein eigenes Qualitätsmodul
+  "203": Der Standardablauf in Studio umfasst Planung, Umsetzung, die Prüfung durch ein anderes Modell und CI-Checks. Nach Abnahme durch den Auftraggeber führt die Entwicklungsleitung den Code zusammen.
+  "204": Das Qualitätsmodul prüft Funktionen, Rechte, Sicherheit, Leistung, Codequalität und Benutzererfahrung täglich, bei jeder Version oder nach Bedarf.
+  "205": Standardablauf ansehen
+  "206": Standards, Wissen und Erfahrung im Unternehmen bewahren
+  "207": Skills enthalten Entwicklungsstandards, die Wissensdatenbank die Geschäftsregeln und das Projektgedächtnis die Erfahrungen aus Abnahmen und Korrekturen. So können andere Personen und Modelle die Arbeit fortsetzen.
+  "208": Fachabteilungen beantragen Änderungen und nehmen sie ab. Studio übernimmt die Bereitstellung.
+  "209": Kritische Geschäftsprozesse vor dem Release prüfen
+  "210": Studio kann vor jedem Release wichtige Geschäftsszenarien erneut testen. Ihr Team sieht, welche Tests fehlgeschlagen sind und welche Probleme behoben wurden.
+  "211": Im Standardablauf prüft ein zweites KI-Modell den Code. Vor der Übergabe laufen automatische Tests. Der Agent behebt Fehler und wiederholt die Tests. Das spart manuelle Prüfungen.
+  "212": Testergebnisse
+  "213": Standardablauf
+  "214": Meine Aufgaben
+  "215": Entwicklung
+  "216": Aufgaben
+  "217": Qualität
+  "218": Projekte
+  "219": Releases
+  "220": Gehostete Umgebungen
+  "221": Liefereffizienz
+  "222": Verwendung
+  "223": Agent-Verwaltung
+  "224": Umgebung
+  "225": Einstellungen
+  "226": Suchsitzungen
+  "227": Alle
+  "228": Braucht mich
+  "229": Läuft
+  "230": Heute
+  "231": Auftragsfreigabe und Versand
+  "232": Wartet auf Sie
+  "233": Zahlungsanalyse
+  "234": Bestandswarnungen
+  "235": Händlerabrechnung
+  "236": Lieferangebote
+  "237": Serviceanfragen
+  "238": Vertriebsrechte
+  "239": Bestellimport
+  "240": Angebotsvorlagen
+  "241": Warenausgang
+  "242": Archiviert
+  "243": Aufträge
+  "244": Wartet auf Abnahme
+  "245": Ab einem Betrag über 100.000 ¥ muss nach der Vertriebsleitung auch die Finanzabteilung zustimmen. Informiere danach das Lager.
+  "246": Mit oder ohne Steuer? Soll ich den Betrag bei erneuter Vorlage neu prüfen?
+  "247": Eingabe
+  "248": Ausgabe
+  "249": Brutto. Bei genau 100.000 ¥ entfällt die Prüfung. Nimm immer den aktuellen Betrag.
+  "250": 1 Befehl ausgeführt
+  "251": Die Vorschau ist bereit. Testen Sie diese beiden Aufträge.
+  "252": Bruttobetrag
+  "253": Freigabeweg
+  "254": Vertriebsleitung
+  "255": Finanzen
+  "256": Regressionstests für Lagerbenachrichtigung und Wiedervorlage laufen parallel.
+  "257": Frage oder Aufgabe eingeben…
+  "258": Senden
+  "259": neue Zeile
+  "260": Aufgabe verknüpfen
+  "261": Finanzprüfung bei Großaufträgen
+  "262": Lager benachrichtigen
+  "263": Wiedervorlage testen
+  "264": Monatlicher Freigabeexport
+  "265": Backlog
+  "266": Bruttobeträge anzeigen
+  "267": Abgeschlossen
+  "268": Sitzung
+  "269": Modell
+  "270": Projekt
+  "271": Starten
+  "272": Zwischengespeichert
+  "273": Kosten
+  "274": Folgen
+  "275": Agent fragen
+  "276": Jetzt
+  "277": Anforderung bestätigt
+  "278": Gestartet
+  "279": Arbeit des Agents
+  "280": Merge ausstehend
+  "281": Benötigt Sie
+  "282": Prüfe sie in der Vorschau anhand der Abnahmekriterien. Der Lieferbericht steht unten.
+  "283": Abnehmen
+  "284": Zurückgeben
+  "285": Anforderer
+  "286": Lin Yue
+  "287": Verantwortlich
+  "288": Chen Zhou
+  "289": Arbeitsabläufe
+  "290": Einfach
+  "291": Weitere Eigenschaften
+  "292": Aktivität
+  "293": Beschreibung
+  "294": Code und Vorschauen
+  "295": Ausführungen
+  "296": Unterhaltung
+  "297": Systemeinträge
+  "298": hat den Status geändert
+  "299": Die Vorschau ist bereit. Testen Sie 100.000 ¥ und 128.000 ¥. Nur der zweite Auftrag braucht die Finanzfreigabe.
+  "300": Gilt nach der Rückgabe der geänderte Betrag?
+  "301": Wang Min
+  "302": Ich ergänze einen Regressionstest mit einer Änderung von 128.000 ¥ auf 90.000 ¥.
+  "303": Kommentar zu PM-5
+  "304": Notiz
+  "305": Qualität von der Entwicklung bis zum Betrieb sichern
+  "306": Das Risiko bestimmt den Ablauf. Bei kritischen Systemen folgen auf automatische Tests und die Prüfung durch verschiedene KI-Modelle die fachliche und technische Abnahme.
+  "307": Prüfen Sie Funktionen, Rechte, Sicherheit, Leistung, Codequalität und Bedienbarkeit regelmäßig oder nach Bedarf. Studio erstellt Folgeaufgaben und zeigt den Stand der Korrekturen und Qualitätstrends.
+  "308": Test ausführen
+  "309": Übersicht
+  "310": Testaufgaben
+  "311": Kernszenarien
+  "312": Folgeaufgaben
+  "313": Kennzahlen
+  "314": Tage
+  "315": Offene Probleme
+  "316": Vorperiode
+  "317": Neue Probleme
+  "318": Geschlossene Probleme
+  "319": Täglich
+  "320": Eigener
+  "321": Testaufgabe öffnen
+  "322": Funktional
+  "323": Hat Probleme
+  "324": Ergebnisse
+  "325": Fehlgeschlagen
+  "326": Nicht verifiziert
+  "327": Automatisierte Tests
+  "328": Details ansehen
+  "329": Berechtigungen
+  "330": Bestanden
+  "331": Rechteausweitung
+  "332": Sicherheit
+  "333": Abhängigkeitslücken
+  "334": Abhängigkeiten
+  "335": Hoch
+  "336": Leistung
+  "337": Leistungsrisiken
+  "338": Codequalität
+  "339": Codequalitätsprobleme
+  "340": Benutzererfahrung
+  "341": Arbeitsablauf
+  "342": Neuer Arbeitsablauf
+  "343": Qualitätstest
+  "344": Anforderung bestätigt
+  "345": Verantwortlicher startet
+  "346": Integriert · schreibgeschützt
+  "347": Planung
+  "348": Umsetzung
+  "349": Modellprüfung
+  "350": CI-Prüfung
+  "351": Übergabe
+  "352": Bei Bedarf ein Lösungsansatz, dann die Umsetzung, eine Prüfung durch ein anderes Modell und CI vor der Auslieferung.
+  "353": Abnahme der Lieferung
+  "354": Merge abgeschlossen
+  "355": Sendet der Anforderer eine Lieferung zurück, arbeitet der Verantwortliche im selben Arbeitsablauf weiter.
+  "356": Neue Aufgabe
+  "357": Aufgaben suchen…
+  "358": Alle Projekte
+  "359": Jeder Eigentümer
+  "360": Beliebiger Bearbeiter
+  "361": In der Warteschlange
+  "362": Wartend
+  "363": Online
+  "364": T
+  "365": Tests
+  "366": Arbeitet
+  "367": Jetzt
+  "368": Wiedervorlage testen
+  "369": Als Nächstes
+  "370": Abrechnung planen
+  "371": Nach dem Lauf schon drauf
+  "372": Warum es wartet
+  "373": Freigabe in Kopie
+  "374": Finanzfreigabe abgleichen
+  "375": I
+  "376": Integrationen
+  "377": Doppelte Lieferungen prüfen
+  "378": Retouren je Charge
+  "379": Standardlager setzen
+  "380": Warnungen exportieren
+  "381": D
+  "382": Zahlungen je Region
+  "383": Kunden zusammenführen
+  "384": Zuweisung anpassen
+  "385": Angebotslayout ändern
+  "386": Agenten speichern Erfahrungen und lesen sie vor dem nächsten Einsatz.
+  "387": Repository
+  "388": Gedächtniseinträge durchsuchen
+  "389": Feedback
+  "390": Referenz
+  "391": Bruttogrenze
+  "392": Finanzprüfung nur bei mehr als 100.000 ¥.
+  "393": Bei Wiedervorlage neu prüfen
+  "394": Die aktuelle Summe bestimmt den Freigabeweg.
+  "395": Exportrechte
+  "396": Details und Summen nach Abteilung filtern.
+  "397": Grenzwerte testen
+  "398": Grenze und Abweichungen um ±0,01 testen.
+  "399": Versandzeitpunkt
+  "400": Nach Versanddatum abrechnen und nach Monatschargen trennen.
+  "401": ERP-Auftragsabgleich
+  "402": Bei gleicher externer Auftragsnummer nur den Status ändern.
+  "403": Laufzeitumgebungen
+  "404": Anforderer
+  "405": C
+  "406": L
+  "407": W
+  "408": Testläufe
+  "409": Mehr erfahren
+  "410": Die IT legt Umgebungen, Rechte, Vorlagen und Freigaberegeln einmal fest. Fachabteilungen stellen Anfragen und prüfen das Ergebnis in der Vorschau. Nach der Abnahme werden Änderungen gemäß den Regeln automatisch bereitgestellt. Aktive Apps werden zentral im Unternehmenskatalog verwaltet.
+  "411": Durchgängige Qualitätssicherung
+  "412": Studio bietet mehrere integrierte Abläufe. Bei Kernsystemen folgen auf automatische Tests und die Prüfung durch verschiedene KI-Modelle die fachliche und technische Abnahme.
+  "413": Das Qualitätsmodul prüft laufend Funktionen, Rechte, Leistung, Codequalität und Sicherheit. Bei Problemen erstellt und verfolgt es automatisch Aufgaben zur Behebung.
+  "414": Projekte und Aufgaben rund um die Uhr parallel bearbeiten
+  "415": Studio verteilt Aufgaben nach Stärken auf Claude Code, Codex und OpenCode auf mehreren Rechnern. Jede Aufgabe hat einen eigenen Branch und eine eigene Testumgebung. Anfragen, Vorschau und Entscheidungen sind am Rechner und mobil möglich.
+  "416": Gemeinsame Standards, Wissen und Projektgedächtnis
+  "417": Qualitätsüberwachung
+  "418": Unternehmensweit bereitgestellt, mit Self-Service und automatischer Auslieferung
+  "419": Die IT legt Umgebungen, Rechte, Vorlagen und Freigaberegeln einmal fest. Fachbereiche beschreiben in ihren eigenen Worten, was sie brauchen, testen es in einer Testumgebung und veröffentlichen es, sobald sie es abgenommen haben.
+  "420": Anfragen am Desktop oder Smartphone stellen und Rückfragen des Agenten beantworten
+  "421": Abgenommene Änderungen innerhalb der Richtlinien gehen automatisch live
+  "422": Live-Apps laufen zentral im Unternehmenskatalog
+  "423": Dashboards zeigen Fortschritt, Durchlaufzeit, Nacharbeit und Modellkosten
+  "424": Anfrage
+  "425": App-Katalog
+  "426": Neue Unterhaltung
+  "427": Kunden mit mehr als 30 Tagen Zahlungsverzug auf dem Zahlungsboard rot markieren und den zuständigen Vertriebsmitarbeiter jeden Montag erinnern.
+  "428": "Zwei Fragen, bevor ich anfange:"
+  "429": Zählt der Verzug ab dem Fälligkeitsdatum der Rechnung oder ab dem Versanddatum?
+  "430": Zählen teilweise bezahlte Kunden trotzdem?
+  "431": Ab dem Fälligkeitsdatum. Jeder offene Restbetrag zählt.
+  "432": "Verstanden. Hier ist die Aufgabe. Starten Sie sie, wenn Sie bereit sind:"
+  "433": Kunden mit 30 Tagen Verzug markieren, wöchentlich erinnern
+  "434": Emily Carter
+  "435": Standard
+  "436": Abnahmekriterien
+  "437": Kunden 31 Tage nach Fälligkeit mit offenem Restbetrag werden rot markiert
+  "438": Kunden genau 30 Tage nach Fälligkeit werden nicht markiert
+  "439": Der zuständige Vertriebsmitarbeiter wird jeden Montag um 9:00 Uhr erinnert
+  "440": Unterlagen
+  "441": Richtlinie Forderungsmanagement (Wissensdatenbank)
+  "442": 1 Aufgabe starten
+  "443": Nicht jetzt
+  "444": Beschreiben Sie, was erledigt werden soll
+  "445": Manuell ausfüllen
+  "446": Laura Price
+  "447": Jede über Studio veröffentlichte App, zentral erfasst und betrieben.
+  "448": Alle Abteilungen
+  "449": Alle Status
+  "450": Alle Umgebungen
+  "451": Apps suchen…
+  "452": Live
+  "453": Ausstehend
+  "454": Stillgelegt
+  "455": App
+  "456": Abteilung
+  "457": Version
+  "458": Vertrieb
+  "459": Produktion
+  "460": Übergeben
+  "461": App öffnen
+  "462": Deployments
+  "463": Stilllegen
+  "464": Betrieb
+  "465": Sarah Mitchell
+  "466": 1 offene Aufgabe
+  "467": Release-Test läuft
+  "468": Staging
+  "469": Alte Angebote
+  "470": Wiederherstellen
+  "471": Liefertempo, Agentenzeit, Wartezeit auf Menschen, Läufe und Nacharbeit.
+  "472": Letzte 7 Tage
+  "473": Letzte 30 Tage
+  "474": Letzte 90 Tage
+  "475": Alle Laufzeitumgebungen
+  "476": Erledigte Aufgaben
+  "477": ggü. Vorperiode
+  "478": Agenten 81 %
+  "479": Agentenzeit (Median)
+  "480": 34 Min.
+  "481": Warten 4,6 Std. · Durchlauf 1,1 Tage
+  "482": Läufe pro Aufgabe
+  "483": Koordinations-Agent 0,4
+  "484": Erfolgsquote der Läufe
+  "485": +2,3 Pkt.
+  "486": Nacharbeit 8,1 %
+  "487": Agentenauslastung
+  "488": Warteschlange P50 1,2 Min. · P90 6,5 Min.
+  "489": Ausgelastet
+  "490": MacBook Pro (Laura Price)
+  "491": Wartet auf Antwort
+  "492": Modellkosten
+  "493": 298 Läufe · 6,90 US$ pro Aufgabe
+  "494": Sonstige
+  "495": Liefer- und Laufeffizienz
+  "496": Nach Projekt
+  "497": Nach Laufzeitumgebung
+  "498": Nach Zeitraum
+  "499": Agentenzeit
+  "500": Durchlauf
+  "501": Nacharbeit
+  "502": 31 Min.
+  "503": 0,9 Tage
+  "504": 38 Min.
+  "505": 1,2 Tage
+  "506": 36 Min.
+  "507": 1,0 Tage
+  "508": 42 Min.
+  "509": 1,6 Tage
+  "510": 29 Min.
+  "511": 0,8 Tage
+  "512": Kleine Änderungen nehmen einen schlanken Weg, Kernsysteme den vollständigen Prozess. Jede Änderung durchläuft automatisierte Tests und ein modellübergreifendes Review, bevor sie bei einem Menschen ankommt.
+  "513": Schlanke, Standard- und Mehrrollen-Abläufe oder Ihre eigenen
+  "514": Ein Modell eines anderen Anbieters prüft; kein Modell prüft seinen eigenen Code
+  "515": Fachliche und technische Verantwortliche nehmen getrennt ab
+  "516": Das Qualitätsmodul prüft laufend und legt Folgeaufgaben an
+  "517": Als Projektstandard festlegen
+  "518": "Wie Aufgaben in diesem Projekt vom Start bis zum Merge laufen: die menschlichen Schritte rund um den KI-Ablauf und die Skills, die bei jedem Lauf geladen werden."
+  "519": Schlank
+  "520": Vorgabe
+  "521": Mehrrollen
+  "522": Bugfix
+  "523": Qualitätstest
+  "524": Kleine, klar abgegrenzte Änderungen
+  "525": Umsetzen und übergeben
+  "526": z. B. Feld umbenennen
+  "527": Geschäftsregeln oder mehrere Teile der App
+  "528": Fachbereich bestätigt und nimmt ab
+  "529": Arbeit des Agents (Standard)
+  "530": Nach Rückgabe geht es im selben Ablauf weiter
+  "531": Jede Aufgabe kann zu einem anderen Ablauf wechseln. Die Änderung gilt ab ihrem nächsten Lauf.
+  "533": Gedächtnis
+  "534": Mitglieder
+  "535": Von Studio gehostet
+  "536": 3 verfügbar
+  "537": "Neueste #142 Finanzprüfung bei Großaufträgen"
+  "538": 1 Umgebung
+  "539": Deployment-Anleitung
+  "540": Release
+  "541": Code-Repository
+  "542": 4 ausstehend
+  "543": So veröffentlichen Sie
+  "544": Ihr Server
+  "545": Auto-Deployment per Richtlinie
+  "546": Deployment erfassen
+  "547": Vorschauen
+  "548": Aufgabe
+  "549": Ort
+  "550": Aktualisiert
+  "551": Im Staging
+  "552": vor 2 Stunden
+  "553": vor 5 Stunden
+  "554": Noch nicht bereitgestellt
+  "555": Gestern
+  "556": vor 2 Tagen
+  "557": Studio koordiniert Claude Code, Codex, OpenCode und weitere Coding-Tools über mehrere Rechner hinweg und verteilt Design, Entwicklung, Tests und Review nach Stärken.
+  "558": Jede Aufgabe erhält einen eigenen Branch, Arbeitsbereich und eine eigene Testumgebung
+  "559": Geht eine Laufzeitumgebung offline, übernimmt eine andere ihre Arbeit
+  "560": Entscheidungen erreichen Sie am Desktop und auf dem Smartphone
+  "561": Agent-Warteschlange
+  "562": Mobil
+  "563": jetzt
+  "564": "Bereit für Ihre Abnahme: Finanzprüfung bei Großaufträgen"
+  "565": PM–5 · Aufträge — Die Vorschau ist bereit. Testen Sie die beiden Aufträge.
+  "566": Kontoeinstellungen › Benachrichtigungen
+  "567": Ton
+  "568": Desktop-Benachrichtigungen
+  "569": Push-Benachrichtigungen
+  "570": Auf diesem Gerät abonniert · iPhone
+  "571": Posteingang
+  "572": Zu entscheiden
+  "574": Entscheidungen als Anforderer
+  "575": Wartet auf Laura Price
+  "576": Braucht Sie
+  "577": Reichen Sie in der Vorschau Aufträge über 100.000 ¥ und 128.000 ¥ ein. Nur der zweite sollte eine Finanzprüfung brauchen.
+  "579": E
+  "580": hat Sie gefragt
+  "581": Zählt der Verzug ab dem Fälligkeitsdatum der Rechnung?
+  "582": Antworten
+  "583": Die Arbeitsweise Ihres Teams bleibt im Unternehmen. So kann jedes Teammitglied und jedes Modell nahtlos übernehmen.
+  "584": "Skills: Standards und Prüfkriterien, bei jedem Lauf geladen"
+  "585": "Wissensdatenbank: Geschäftsregeln für Menschen und Agenten gleichermaßen"
+  "586": "Projektgedächtnis: Erkenntnisse aus Abnahmen und Korrekturen, direkt beim Code abgelegt"
+  "587": Importieren
+  "588": Neuer Skill
+  "589": "Wiederverwendbare Anweisungen und Dateien: Abläufe, allgemeine Skills für jeden Lauf und von Plugins verwaltete Skills."
+  "590": Allgemeine Skills
+  "591": Plugin-verwaltet
+  "592": Name
+  "593": Verwendung
+  "594": Integriert
+  "595": "Der Standardablauf einer Aufgabe: planen, umsetzen, prüfen und übergeben."
+  "596": vor 3 Tagen
+  "597": Allgemein
+  "598": Änderungen an Freigaben müssen Betragsgrenzen und Wiedervorlage abdecken.
+  "599": UI-Standards für Listen, Formulare und Mobilgeräte.
+  "600": vor 5 Tagen
+  "601": "ERP-Sync-Konventionen: externe IDs, Wiederholungen und Idempotenz."
+  "602": vor 1 Woche
+  "603": "So wird ein Schritt bearbeitet: entwerfen, verifizieren, CI-Fehler beheben, prüfen und übergeben."
+  "604": "So wird ein Pull Request geprüft: Fehler, Sicherheit, Design und Tests, mit gewichteten Befunden."
+  "605": "So wird ein Lösungsansatz geschrieben: ein kurzer Designvorschlag, bevor die Arbeit beginnt."
+  "606": Personen mit Bearbeitungsrechten können Wissen direkt bearbeiten. Andere können Änderungen in einer Aufgabe anfragen.
+  "607": Wissen durchsuchen
+  "608": Hintergrund Auftragsverwaltung
+  "609": Hinweise zur ERP-Anbindung
+  "610": Anforderungen und Abnahme
+  "611": Regeln für Auftragsfreigaben
+  "612": Abnahme-Checkliste für Großaufträge
+  "613": Übergabehinweise
+  "614": System
+  "615": Richtlinie für Einkaufs- und Finanzfreigaben
+  "616": Richtlinie Forderungsmanagement
+  "617": Glossar Produkte und Modelle
+  "618": Archivierte anzeigen
+  "619": 6 Dokumente · Bearbeitbar durch Projektleitung und berechtigte Mitglieder
+  "620": Kürzlich aktualisiert
+  "621": Länger nicht verifiziert
+  "622": Nicht geprüft
+  "623": Agenten lesen nur, was auch die anfordernde Person lesen darf, und jedes Zitat öffnet den extrahierten Text mit hervorgehobenen Zeilen.
+  "624": Selbst gehostet, im eigenen Tempo eingeführt
+  "625": Läuft auf Ihren Servern
+  "626": Code, Daten und Modellschlüssel bleiben im Unternehmen und werden von der IT verwaltet.
+  "627": Ihre Repositories und Tools bleiben
+  "628": Binden Sie Ihre Git-Repositories und CI an und nutzen Sie Claude Code, Codex und andere Coding-Tools.
+  "629": Nichts bricht, wenn Sie aufhören
+  "630": Apps sind normale NocoBase-Projekte. Entwickeln, deployen und betreiben Sie sie auch ohne Studio.
+  "631": "Zwei Fragen vorab: Zählt der Verzug ab Fälligkeit der Rechnung oder ab Versanddatum? Zählen teilweise bezahlte Kunden weiterhin?"
+  "632": Aufgabe starten
+  "633": Prüfen Sie die Abnahmekriterien in der Vorschau.
+  "634": Studio installieren
+  "635": Die IT richtet Umgebungen, Berechtigungen, Vorlagen und Release-Richtlinien einmalig ein. Fachbereiche beschreiben ihren Bedarf in Alltagssprache, testen Live-Vorschauen und lösen per Abnahme das automatische Deployment aus.
+  "636": Kleine Änderungen nehmen den schlanken Weg, Kernsysteme durchlaufen ein Mehrrollen-Review. Jede Änderung passiert automatisierte Tests und modellübergreifende Reviews, bevor sie bei Menschen landet – abgesichert durch laufende Qualitätsprüfungen.
+  "637": Steuern Sie Claude Code, Codex und OpenCode zentral über Server und Laptops hinweg. Jede Aufgabe läuft in einem eigenen isolierten Branch mit eigener Testumgebung, ohne andere zu stören.
+  "638": Machen Sie Teamstandards zu Skills, halten Sie Geschäftsregeln in einer Wissensdatenbank fest und speichern Sie Erfahrungen im Projektgedächtnis. Jedes Teammitglied und jedes Modell kann direkt übernehmen.
+  "639": Selbst gehostet und vollständig optional
+  "640": Studio ist optional. Nutzen Sie einfach Ihr bestehendes NocoBase-Repository samt Code und Tests weiter. Selbst wenn Sie Studio abschalten, läuft jede veröffentlichte App eigenständig weiter.

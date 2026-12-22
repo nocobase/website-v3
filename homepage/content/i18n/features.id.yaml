@@ -1,0 +1,791 @@
+notes: |-
+  Bahasa Indonesia（Anda）
+  术语：foundation = fondasi；building blocks = komponen dasar；governance = tata kelola；agent team = tim agen；
+  coding agent = agen coding；business logic = logika bisnis；business systems = sistem bisnis；vibe coding = vibe coding；
+  self-hosted = self-hosted；at a glance = terlihat sekilas；agent pre-review = pra-tinjau agen；step-up verification = verifikasi ulang
+title: Semua fitur · NocoBase
+description: 30+ kemampuan enterprise teruji yang tertanam di fondasi. Developer dan agen coding langsung memanggilnya dan fokus pada logika bisnis.
+strings:
+  "000": Semua fitur
+  "001": 30+ kemampuan enterprise teruji yang tertanam di fondasi. Developer dan agen coding langsung memanggilnya dan fokus pada logika bisnis.
+  "002": Identitas &amp; Kolaborasi
+  "003": Data, AI &amp; Otomatisasi
+  "004": Arsitektur, Ekstensi &amp; Operasional
+  "005": Autentikasi
+  "006": Manajemen pengguna, SSO perusahaan, LDAP, 2FA, passkey, dan kunci API siap pakai.
+  "007": Pengguna, undangan, dan sesi
+  "008": SSO perusahaan, OIDC, login sosial, dan LDAP
+  "009": 2FA, passkey, dan verifikasi ulang
+  "010": Login perangkat CLI dan kunci API
+  "011": Izin akses
+  "012": Izin halaman, aksi, tingkat baris, dan field yang ditegakkan seragam untuk manusia, kunci API, dan agen.
+  "013": RBAC halaman dan aksi
+  "014": Cakupan tingkat baris dan izin field
+  "015": Aturan akses default, berbagi, dan pembatasan
+  "016": Tinjauan sebelum simpan dan pemeriksaan izin
+  "017": Organisasi
+  "018": Direktori departemen dan struktur pelaporan bersama yang dipakai lintas formulir, izin akses, dan persetujuan.
+  "019": Departemen, anggota, dan peran rangkap
+  "020": Atasan langsung dengan pencegahan loop
+  "021": Bagan organisasi, bagan pelaporan, dan impor Excel
+  "022": Rencana reorganisasi, diff versi, dan log perubahan
+  "023": Persetujuan
+  "024": Mesin persetujuan berversi dengan desainer visual, pengiriman via Git, delegasi, dan pra-tinjau agen.
+  "025": Desainer visual dan alur sebagai kode
+  "026": Pusat persetujuan, delegasi, dan serah terima
+  "027": Percabangan, pemungutan suara, dan simulasi uji coba
+  "028": Data eksternal dan pra-tinjau agen
+  "029": Email &amp; Notifikasi
+  "030": Kotak surat pribadi dan tim bawaan, pusat notifikasi terpadu, serta pengiriman multi-kanal.
+  "031": Kotak surat pribadi dan tim
+  "032": Pusat notifikasi dan preferensi
+  "033": Email, SMS, Feishu, dan DingTalk
+  "034": Kotak masuk in-app, Web Push, dan pembaruan real-time
+  "035": Database
+  "036": Satu lapisan data dan migrasi berversi di 8 database, plus koneksi aman ke database eksternal yang sudah ada.
+  "037": Lapisan data terpadu dan multi-koneksi
+  "038": Migrasi berversi dan rollback
+  "039": 8 database, termasuk Dameng, KingbaseES, OceanBase
+  "040": Penjelajah baca-saja, backup, dan pemulihan
+  "041": Penyimpanan &amp; File
+  "042": Penyimpanan lokal dan objek, kontrol akses tingkat rekaman, pratinjau browser, ekstraksi teks lokal, dan pencetakan Office.
+  "043": Disk lokal, S3, dan Alibaba Cloud OSS
+  "044": Akses tingkat rekaman dan unduhan bertanda tangan
+  "045": Pratinjau di browser dan ekstraksi lokal
+  "046": Pencetakan Word, Excel, dan PowerPoint
+  "047": AI &amp; Agen
+  "048": Penyedia model terpadu, agen bisnis, log eksekusi, dan basis pengetahuan berversi, selalu dalam batas izin pengguna.
+  "049": Penyedia model cloud dan lokal
+  "050": Agen bisnis, sesi, dan log eksekusi
+  "051": Izin turunan dan persetujuan manusia
+  "052": Agent Runner, ACP Bridge, dan basis pengetahuan
+  "053": Otomatisasi &amp; Tugas
+  "054": Siklus hidup rekaman deklaratif, tugas terjadwal, antrean persisten, dan pesan transaksional untuk keandalan multi-instans.
+  "055": Siklus hidup deklaratif dan sub-proses
+  "056": Tugas terjadwal, riwayat, dan coba ulang
+  "057": Antrean persisten, outbox/inbox, dan RabbitMQ
+  "058": Kunci terdistribusi dan batas laju global
+  "059": Plugin &amp; Ekstensi
+  "060": Arsitektur plugin modular dengan pengambilan alih sumber per halaman atau per API dan penggunaan ulang lintas proyek.
+  "061": Plugin modular yang digunakan ulang lintas proyek
+  "062": Pengambilan alih terperinci per halaman atau API
+  "063": TypeScript full-stack, i18n, dan CLI aplikasi
+  "064": Skill tersinkron dengan versi dan pengujian terisolasi
+  "065": Multi-Aplikasi &amp; Multi-Tenant
+  "066": Aplikasi multi-portal, ruang kerja multi-aplikasi dengan SSO platform, hosting terpusat, dan multi-tenant siap pakai.
+  "067": Portal bisnis terisolasi dalam satu aplikasi
+  "068": Ruang kerja multi-aplikasi dan SSO platform
+  "069": Hosting terpusat dan node runtime
+  "070": Platform multi-tenant dengan instans terisolasi
+  "071": Audit &amp; Ketersediaan Tinggi
+  "072": Log audit tingkat permintaan yang tak dapat diubah, rotasi kunci, upgrade dengan rollback otomatis, dan tumpukan lengkap Redis HA.
+  "073": Log audit database, penyamaran data, dan ekspor
+  "074": Kebijakan retensi dan key ring enkripsi
+  "075": Upgrade terstandar dengan rollback otomatis
+  "076": Pemeriksaan kesiapan klaster dan tumpukan Redis HA
+  "077": Autentikasi pengguna lengkap untuk perangkat lunak bisnis, mulai dari kata sandi dan SSO perusahaan hingga LDAP, passkey, dan kunci API.
+  "078": Instal dengan agen
+  "079": Baca dokumentasi
+  "080": Pengguna dan undangan
+  "081": Undang anggota secara massal lewat email dan kelola akun beserta sesinya.
+  "082": Login kata sandi
+  "083": Aturan kata sandi yang dapat dikonfigurasi, pendaftaran mandiri, dan pemulihan lewat email.
+  "084": SSO dan login sosial
+  "085": Dukungan OIDC dengan preset untuk Google, GitHub, Microsoft, dan IdP perusahaan.
+  "086": LDAP / Active Directory
+  "087": Hubungkan direktori perusahaan Anda, petakan grup ke peran, dan uji langsung di tempat.
+  "088": Autentikasi dua faktor
+  "089": Aplikasi autentikator TOTP lengkap dengan kode cadangan sekali pakai.
+  "090": Passkey
+  "091": Login WebAuthn dengan sidik jari, pengenalan wajah, atau kunci keamanan.
+  "092": Login perangkat CLI
+  "093": Alur perangkat OAuth untuk terminal, disetujui langsung di browser.
+  "094": Kunci API sistem dan pribadi
+  "095": Kunci pribadi tetap dalam batas hak pengguna; kunci sistem menjalankan integrasi jangka panjang.
+  "096": Verifikasi ulang
+  "097": Wajibkan verifikasi baru sebelum ekspor, penghapusan, atau tindakan berisiko.
+  "098": Hubungkan direktori perusahaan Anda yang sudah ada
+  "099": Hubungkan Okta, Microsoft Entra ID, atau penyedia OIDC mana pun lewat panduan konfigurasi, atau sinkronkan Active Directory melalui LDAP dengan grup yang langsung dipetakan ke peran.
+  "100": SSO perusahaan
+  "101": Uji koneksi LDAP
+  "102": Manajemen pengguna dan sesi
+  "103": Admin dapat menonaktifkan akun dan mencabut sesi aktif seketika. Anggota juga dapat melihat perangkat yang sedang masuk dan mengeluarkan sendiri laptop atau ponsel yang hilang.
+  "104": Akun & keamanan
+  "105": Kunci API dan login CLI
+  "106": Kunci pribadi hanya memberikan sebagian dari hak yang sudah dimiliki pengguna. Integrasi jangka panjang seperti sinkronisasi ERP memakai kunci sistem yang tetap berjalan meski staf keluar, dan alat CLI masuk melalui alur perangkat yang disetujui di browser.
+  "107": Kunci API
+  "108": Login baris perintah
+  "109": Verifikasi ulang untuk tindakan sensitif
+  "110": Wajibkan kode SMS atau pemeriksaan passkey sebelum tindakan sensitif seperti mengekspor data pelanggan atau menonaktifkan tenant. Setiap verifikasi hanya berlaku untuk satu tindakan tersebut.
+  "111": Dirancang untuk agen
+  "112": Gunakan bersama agen coding Anda
+  "113": Agen coding Anda membaca skill autentikasi untuk menyambungkan login dan verifikasi ulang sesuai standar, sembari menjaga semua rahasia tetap di variabel lingkungan.
+  "114": Izinkan semua orang masuk dengan Active Directory dan tetapkan grup Sales-East ke peran Sales Rep. Wajibkan kode SMS sebelum siapa pun mengekspor daftar pelanggan.
+  "115": pemeriksaan konfigurasi lolos; semua 7 langkah uji koneksi LDAP berhasil
+  "116": Panduan
+  "117": Pengguna
+  "118": Fitur terkait
+  "119": Kontrol akses yang ditegakkan di server mulai dari halaman dan aksi hingga setiap baris dan field, dipakai bersama oleh manusia, kunci API, dan agen.
+  "120": Akses halaman
+  "121": Halaman yang tidak diizinkan disembunyikan dari navigasi dan URL langsung diblokir.
+  "122": Izin operasi
+  "123": Pemberian hak lihat, buat, edit, setujui, dan ekspor secara terperinci per modul.
+  "124": Cakupan data tingkat baris
+  "125": Batasi baris berdasarkan pemilik, departemen, sub-departemen, atau filter kustom.
+  "126": Izin field
+  "127": Atur field yang dapat dibaca dan ditulis secara terpisah untuk setiap operasi.
+  "128": Akses default
+  "129": Cakupan data dasar yang diterapkan otomatis ke peran baru tanpa pengaturan manual.
+  "130": Aturan berbagi
+  "131": Bagikan rekaman yang memenuhi kriteria kepada orang atau peran tertentu.
+  "132": Aturan pembatasan
+  "133": Batas akses keras yang selalu mengalahkan izin peran maupun aturan berbagi.
+  "134": Pemeriksaan izin
+  "135": Telusuri lapis demi lapis mengapa pengguna atau kunci bisa atau tidak bisa menjalankan suatu aksi.
+  "136": Batas terpadu
+  "137": Satu mesin kebijakan untuk manusia, kunci, dan agen, lengkap dengan penjaga khusus manusia.
+  "138": Di tabel pesanan yang sama, sales hanya melihat pesanannya sendiri, manajer melihat departemennya, dan kepala cabang melihat seluruh wilayah. Filter berjalan di dalam kueri database, sehingga UI, API, ekspor, dan agen selalu mengembalikan rekaman yang sama.
+  "139": Cakupan tingkat baris
+  "140": Akses baris menggabungkan tiga lapisan. Akses default dan aturan berbagi memperluas visibilitas saat diperlukan, sedangkan aturan pembatasan menetapkan batas keras yang selalu menang.
+  "141": Aturan berbagi
+  "142": Tinjau perubahan izin sebelum menyimpan
+  "143": Sebelum menyimpan perubahan peran, tinjau setiap penambahan, pencabutan, dan perubahan cakupan dalam diff yang jelas, dengan izin berisiko tinggi ditandai tersendiri.
+  "144": Debug akses di satu tempat
+  "145": Pilih pengguna atau kunci API mana saja, tentukan sumber daya dan aksinya, lalu telusuri persis mengapa akses diizinkan atau ditolak beserta rekaman yang dapat dijangkau.
+  "146": Satu batas untuk manusia, kunci, dan agen
+  "147": Kunci pribadi tetap dalam batas hak pemiliknya, kunci sistem membawa himpunan izinnya sendiri, dan agen online mewarisi izin pengguna aktif. Aksi yang ditandai khusus manusia tetap tertutup bagi kunci dan agen.
+  "148": Agen coding Anda membaca skill otorisasi dan mendeklarasikan sumber daya, aksi, serta cakupan baris sesuai standar, tanpa menulis middleware izin dari nol.
+  "149": Sales rep hanya boleh melihat dan mengedit pelanggan dan pesanannya sendiri; manajer penjualan melihat semua pesanan di departemennya dan di bawahnya. Pembatalan pesanan harus dikonfirmasi oleh manusia di browser.
+  "150": "pemeriksaan otorisasi: 0 masalah; sales rep hanya melihat 3 pesanannya sendiri"
+  "151": Peran & izin
+  "152": Agen Online
+  "153": Kelola satu direktori perusahaan untuk departemen dan jalur pelaporan, terhubung langsung ke formulir, izin data, dan perutean persetujuan.
+  "154": Direktori departemen
+  "155": Hierarki bertingkat tanpa batas dengan satu atau beberapa kepala per departemen.
+  "156": Peran utama dan rangkap
+  "157": Tempatkan anggota di beberapa departemen dengan jabatan dan peran pimpinan yang terpisah.
+  "158": Atasan langsung
+  "159": Tentukan pelaporan lintas departemen di atas hierarki departemen.
+  "160": Pencegahan loop
+  "161": Otomatis mencegah rantai pelaporan melingkar saat memilih atasan.
+  "162": Impor massal Excel
+  "163": Validasi seluruh lembar di awal dan terapkan semua perubahan secara atomik.
+  "164": Bagan organisasi dan pelaporan
+  "165": Fokus ke cabang mana saja dan ekspor bagan sebagai gambar.
+  "166": Rencana reorganisasi
+  "167": Susun draf perubahan struktur, jalankan pemeriksaan, dan jadwalkan tanggal berlaku.
+  "168": Riwayat versi dan diff
+  "169": Periksa versi lama mana pun secara baca-saja dan bandingkan perubahannya langsung di bagan.
+  "170": Log perubahan dan ekspor
+  "171": Catatan setiap perubahan dalam bahasa yang jelas, dapat dicari dan diekspor.
+  "172": Kelola sekali, pakai di mana saja
+  "173": Departemen pesanan, cakupan "departemen saya dan di bawahnya", serta perutean persetujuan "kepala departemen" semuanya membaca satu direktori yang sama. Pindahkan seseorang sekali dan semua aturan langsung tersinkron.
+  "174": Departemen dan anggota
+  "175": Impor Excel
+  "176": Pelaporan departemen dan matriks
+  "177": Garis penuh mengikuti departemen dan garis putus-putus melacak atasan langsung, dengan pemeriksaan loop bawaan. Persetujuan menelusuri grafik pelaporan yang sama.
+  "178": Bagan pelaporan
+  "179": Pilih atasan langsung
+  "180": Rencanakan reorganisasi sebelum berlaku
+  "181": Susun draf reorganisasi sementara pembaruan harian tetap masuk. Jalankan pemeriksaan integritas, jadwalkan tanggal berlaku, dan lakukan rollback menyeluruh jika diperlukan.
+  "182": Riwayat versi dan diff visual
+  "183": Setiap perubahan organisasi menyimpan satu versi. Buka snapshot lama mana pun secara baca-saja, bandingkan dengan kondisi hari ini di bagan, atau ekspor seluruh log perubahan.
+  "184": Bandingkan versi
+  "185": Log perubahan
+  "186": Agen coding Anda membaca skill departemen untuk menghubungkan field departemen, cakupan data, dan perutean atasan sesuai standar.
+  "187": Tambahkan field departemen ke pesanan, dengan nilai default departemen utama pembuatnya. Manajer penjualan hanya melihat pesanan departemennya, dan pesanan di atas $500k masuk ke kepala departemen, lalu ke atasan langsungnya.
+  "188": "12 tes lulus: manajer penjualan hanya melihat pesanan departemennya"
+  "189": Bagan organisasi dan pelaporan
+  "190": Rancang alur persetujuan secara visual, ubah bersama agen, atau kirim lewat Git, dengan versi yang ketat agar pengajuan yang sedang berjalan tetap aman.
+  "191": Desainer alur
+  "192": Pusat persetujuan
+  "193": Definisi dan mesin
+  "194": Skema formulir terkunci per versi, dengan perutean dan akses ditegakkan di server.
+  "195": Desainer alur visual
+  "196": Beralih antara kanvas, daftar langkah, hook peristiwa, dan kode alur.
+  "197": Pengiriman berbasis Git
+  "198": Simpan alur sebagai kode di Git, jalankan uji otomatis, lalu aktifkan secara manual.
+  "199": Percabangan dan pemungutan suara
+  "200": Rutekan berdasarkan nilai formulir dengan persetujuan bulat, persentase, atau jumlah suara.
+  "201": UI langkah kustom
+  "202": Tampilkan halaman React kustom di langkah mana pun saat formulir standar belum cukup.
+  "203": Sumber data eksternal
+  "204": Setujui rekaman di tabel ERP eksternal dan tulis hasilnya kembali.
+  "205": Satu tempat untuk tugas tertunda, pengajuan terkirim, riwayat, dan item CC.
+  "206": Delegasi dan serah terima
+  "207": Delegasikan persetujuan saat cuti dan pindahkan tugas terbuka secara massal saat offboarding.
+  "208": Pra-tinjau agen
+  "209": Agen bisnis memeriksa konteks dan menandai risiko lebih dulu; manusia tetap mengambil keputusan.
+  "210": Rancang di kanvas, atau ubah bersama agen
+  "211": Seret langkah dan atur aturan secara visual, atau beri tahu agen apa yang perlu diubah dengan bahasa sehari-hari. Agen memperbarui alur dan menyimpannya sebagai draf untuk Anda tinjau.
+  "212": Alur berversi yang melindungi pengajuan berjalan
+  "213": Setiap rilis bersifat permanen, sehingga pengajuan yang sedang berjalan tetap mengikuti versi saat dimulai. Simulasikan jalur baru, tinjau diff-nya, lalu aktifkan manual saat siap.
+  "214": Simulasi
+  "215": Tinjau sebelum aktivasi
+  "216": Perutean fleksibel, pemungutan suara, dan izin langkah
+  "217": Tentukan peninjau dari direktori organisasi dan jalur pelaporan dengan aturan suara yang fleksibel. Akses field ditegakkan di server di setiap langkah, dan langkah mana pun dapat memuat halaman kustom.
+  "218": Daftar node
+  "219": Halaman langkah kustom
+  "220": Hubungkan sistem eksternal dan tulis hasilnya kembali
+  "221": Jalankan persetujuan langsung pada rekaman di database eksternal. Periksa batas kredit sebelum pengajuan dan tulis status akhirnya kembali ke ERP Anda secara otomatis.
+  "222": Delegasi dan serah terima tugas
+  "223": Tetapkan delegasi sebelum cuti agar tugas masuk langsung dialihkan. Saat seseorang keluar atau pindah peran, admin memindahkan tugas terbukanya secara massal agar tidak ada yang macet.
+  "224": Agen coding Anda membaca skill persetujuan, menulis alur sebagai file repositori, dan menguji setiap cabang dengan kasus uji JSON.
+  "225": Perbarui persetujuan pesanan besar agar diskon di atas 15% masuk ke Keuangan untuk peninjauan harga dengan ambang suara 60% sebelum mencapai direktur utama. Setelah disetujui, ubah status pesanan ERP menjadi Dalam produksi.
+  "226": 6 kasus lulus; kandidat V3 siap ditinjau dan diaktifkan di desainer
+  "227": Sematkan kotak surat pribadi dan tim di dalam aplikasi Anda, dipadukan dengan pusat notifikasi terpadu lintas email, SMS, IM, dan push.
+  "228": Kotak surat
+  "229": Kotak masuk dan push
+  "230": Kotak surat pribadi
+  "231": Hubungkan Gmail, Microsoft 365, atau server IMAP/SMTP mana pun.
+  "232": Kotak surat tim
+  "233": Lihat utas seluruh tim berdasarkan domain pelanggan, baca-saja untuk pimpinan.
+  "234": Sinkronisasi dapat dilanjutkan
+  "235": Sinkronisasi dengan checkpoint melanjutkan tepat dari titik terakhir setelah restart.
+  "236": Pengiriman andal
+  "237": Pengiriman terjadwal di sisi server dengan coba ulang idempoten yang tak pernah mengirim dua kali.
+  "238": Pusat notifikasi
+  "239": Kelola templat, kanal pengiriman, dan log di satu tempat.
+  "240": Preferensi pengguna
+  "241": Pengguna memilih kanal per notifikasi; peringatan wajib tetap terkunci aktif.
+  "242": Pengiriman multi-kanal
+  "243": Kirim melalui email SMTP/Resend, SMS, Feishu, dan DingTalk.
+  "244": Kotak masuk dan Web Push
+  "245": Notifikasi push browser desktop dan ponsel, dengan tautan langsung untuk memproses persetujuan.
+  "246": WebSocket real-time
+  "247": Pembaruan kotak masuk dan jumlah belum dibaca langsung via WebSocket, tanpa polling.
+  "248": Utas pelanggan langsung di rekaman
+  "249": Halaman pesanan dan pelanggan menampilkan utas email per domain dan menyorot pesan yang terkait dengan rekaman tersebut. Pimpinan tim dapat membaca riwayat komunikasi pelanggan seluruh tim secara baca-saja.
+  "250": Email pada pesanan
+  "251": Sinkronisasi dapat dilanjutkan dan pengiriman idempoten
+  "252": Setiap halaman yang disinkronkan disimpan bersama checkpoint-nya, sehingga restart berlanjut rapi tanpa celah. Email keluar membawa kunci idempotensi agar coba ulang setelah timeout tidak pernah mengirim dua kali.
+  "253": Log sinkronisasi
+  "254": Pengiriman idempoten
+  "255": Dikirim sesuai preferensi tiap pengguna
+  "256": Saat peristiwa bisnis terpicu, setiap penerima mendapatkan peringatan dalam bahasa pilihan mereka dan lewat kanal yang dipilih, sementara peringatan kritis tetap terkunci aktif.
+  "257": Log pengiriman lengkap dan coba ulang aman
+  "258": Setiap penerima dan kanal dicatat dalam entri log tersendiri. Alamat disamarkan di UI tetapi tetap bisa dicari penuh, dan pengiriman gagal dapat dicoba ulang dengan alasan yang tercatat.
+  "259": Agen coding Anda membaca skill email dan notifikasi untuk memanggil notify() dan MailClient, serta tidak pernah menghubungkan kotak surat atau mengirim email nyata tanpa izin.
+  "260": Saat pesanan dikirim, beri tahu pemilik penjualan sesuai preferensi kanalnya dan kirim email ke kontak pelanggan. Tampilkan utas email bersama pelanggan tersebut di halaman detail pesanan.
+  "261": "9 tes lulus: peristiwa pengiriman duplikat tetap hanya mengirim notifikasi sekali"
+  "262": Ringkasan kotak surat
+  "263": Notifikasi
+  "264": Satu lapisan data di 8 database, dari SQLite dan PostgreSQL hingga Oracle dan Dameng. Kembangkan tabel aplikasi dengan migrasi dan sambungkan database yang ada tanpa mengubahnya.
+  "265": Delapan mesin database
+  "266": SQLite, PostgreSQL, MySQL, SQL Server, Oracle, Dameng, KingbaseES, dan OceanBase.
+  "267": Lapisan data terpadu
+  "268": Satu API untuk repositori, kueri, dan transaksi di semua mesin database.
+  "269": Database eksternal
+  "270": Baca dan tulis baris di database eksternal sambil memblokir DDL dan migrasi.
+  "271": Migrasi berversi
+  "272": Perubahan skema tersimpan di Git, dapat di-rollback atau ditandai eksplisit sebagai tidak dapat dibalik.
+  "273": Kunci dan checksum
+  "274": Kunci mencegah eksekusi bersamaan; checksum mendeteksi riwayat yang diubah.
+  "275": Penjelajah baca-saja
+  "276": Periksa model logis berdampingan dengan kolom fisik, kunci, dan indeks.
+  "277": Kredensial terisolasi
+  "278": Host, nama pengguna, dan kata sandi tidak pernah keluar ke browser atau API.
+  "279": Backup atomik
+  "280": Gabungkan database terkelola dan file ke dalam satu arsip terverifikasi SHA-256.
+  "281": Pemulihan dapat dibatalkan
+  "282": Membuat snapshot kondisi saat ini lebih dulu, menolak arsip tak kompatibel, dan rollback jika gagal.
+  "283": Hubungkan database ERP dan CRM yang ada dengan aman
+  "284": Hubungkan sebanyak mungkin database sesuai kebutuhan aplikasi Anda. Koneksi yang dikelola secara eksternal membaca dan menulis baris sembari memblokir DDL dan migrasi sepenuhnya.
+  "285": Koneksi
+  "286": Menerapkan migrasi
+  "287": Migrasi berversi di setiap lingkungan
+  "288": Perubahan skema tersimpan sebagai file migrasi di Git. Setiap lingkungan mencatat daftar migrasinya sendiri dan hanya menerapkan migrasi yang belum dijalankan saat rilis.
+  "289": Model logis dan skema fisik berdampingan
+  "290": Periksa field dan relasi aplikasi Anda tepat di sebelah kolom asli, foreign key, indeks, dan constraint, secara baca-saja dan dapat disegarkan kapan saja.
+  "291": Delapan database, satu basis kode
+  "292": Kedelapan mesin yang didukung berada di balik lapisan akses data yang sama. Berganti database demi kebutuhan pelanggan atau kepatuhan cukup lewat perubahan konfigurasi, bukan menulis ulang kode.
+  "293": Backup atomik dan pemulihan aman
+  "294": Backup menggabungkan setiap database terkelola dan penyimpanan file ke dalam satu arsip terverifikasi. Jika satu langkah gagal, tidak ada yang ditulis. Pemulihan membuat snapshot kondisi saat ini lebih dulu dan rollback bersih jika terjadi kesalahan.
+  "295": Backup
+  "296": Pemulihan
+  "297": Agen coding Anda membaca skill nocobase-db untuk mengikuti konvensi migrasi, menulis rollback, dan menghormati batas skema pada database eksternal.
+  "298": "Buat tabel contracts dan payments dengan payments tertaut ke contracts serta indeks pada kontrak dan tanggal pembayaran. Lalu sambungkan database Oracle ERP sebagai erp: hanya baca/tulis data, tanpa perubahan skema."
+  "299": "main: 2 migrasi diterapkan; erp dilewati (dikelola eksternal)"
+  "300": Upgrade
+  "301": Simpan kontrak, faktur, dan lampiran di disk lokal, S3, atau OSS, dengan kontrol akses tingkat rekaman, pratinjau browser, ekstraksi teks lokal, dan pencetakan Office.
+  "302": Unggahan dan lampiran
+  "303": Lampirkan file ke tabel mana saja dengan progres, coba ulang, dan pembatalan.
+  "304": Beberapa disk penyimpanan
+  "305": Gunakan disk lokal, bucket kompatibel S3, dan Alibaba Cloud OSS secara berdampingan.
+  "306": ACL tingkat rekaman
+  "307": Verifikasi izin rekaman sebelum unduhan dan terbitkan URL bertanda tangan berumur pendek.
+  "308": Pemeriksaan disk langsung
+  "309": "Uji langsung empat langkah: tulis, baca ulang, URL bertanda tangan, dan hapus."
+  "310": Pratinjau di browser
+  "311": Pratinjau gambar, PDF, media, Word, Excel, dan PowerPoint langsung di browser.
+  "312": Ekstraksi teks lokal
+  "313": Ekstrak teks dokumen di worker terisolasi pada server Anda, tanpa API eksternal.
+  "314": Pencetakan templat Office
+  "315": Isi templat Word, Excel, atau PowerPoint dari rekaman menjadi file asli atau PDF.
+  "316": Pembersihan transaksional
+  "317": Penulisan bisnis yang gagal otomatis menghapus file yang sudah terunggah.
+  "318": Tercakup dalam backup
+  "319": File terkelola dan database berbagi satu arsip backup terverifikasi.
+  "320": Akses terikat pada rekaman bisnis
+  "321": Lampiran sensitif hanya dapat diunduh melalui rute rekaman induknya. Setiap permintaan memeriksa apakah pemanggil boleh melihat rekaman tersebut, sehingga tautan yang diteruskan tidak bisa melewati izin.
+  "322": Lampiran pesanan
+  "323": Fitur
+  "324": Padukan disk lokal, S3, dan OSS dengan leluasa
+  "325": Simpan file harian di disk lokal, kontrak di S3, dan faktur di Alibaba Cloud OSS dalam satu aplikasi. Mengganti disk default mengarahkan unggahan baru ke sana sementara file lama tetap dapat dibaca.
+  "326": Pratinjau dokumen Office dengan aman di browser
+  "327": File Word, Excel, dan PowerPoint dirender langsung di browser tanpa layanan penampil pihak ketiga. Format yang dapat menjalankan skrip seperti HTML dan SVG tidak pernah dirender inline.
+  "328": Ekstraksi teks terisolasi di server sendiri
+  "329": Dokumen PDF dan Office diurai menjadi Markdown di dalam worker lokal terisolasi untuk pencarian pengetahuan dan agen, menjaga setiap file tetap di infrastruktur Anda sendiri.
+  "330": Cetak dokumen dari templat Office
+  "331": Rancang konfirmasi, kontrak, dan laporan langsung di Word, Excel, atau PowerPoint, lalu isi dari satu atau beberapa rekaman sebagai file asli atau PDF.
+  "332": Pencetakan templat
+  "333": Templat cetak
+  "334": Agen coding Anda membaca skill penyimpanan file dan pencetakan templat untuk menghubungkan repositori file standar serta rute unduhan yang diperiksa izinnya.
+  "335": Tambahkan lampiran kontrak ke halaman pesanan yang disimpan di disk contracts, hanya dapat diunduh oleh pengguna yang boleh melihat pesanan. Tambahkan tombol "Unduh konfirmasi pesanan" yang mengisi templat Word kami menjadi PDF.
+  "336": "14 tes lulus: pengguna tanpa akses pesanan menerima 403 pada lampiran"
+  "337": Penyimpanan file
+  "338": Basis pengetahuan
+  "339": Penyedia model bawaan, agen bisnis, dan basis pengetahuan berversi. Agen menangani pekerjaan rutin dalam batas izin pengguna dan berhenti meminta persetujuan untuk tindakan penting.
+  "340": Layanan model terpadu
+  "341": Konfigurasikan model chat, embedding, dan rerank, cloud maupun lokal, di satu tempat.
+  "342": Agen bisnis
+  "343": Konfigurasikan tiap agen dengan skill, model, dan daftar alat yang diizinkan sendiri.
+  "344": Sesi sadar konteks
+  "345": Buka di samping layar mana saja dengan rekaman aktif otomatis terlampir.
+  "346": Eksekusi terjadwal dan terpicu
+  "347": Jalankan sesuai jadwal atau peristiwa bisnis dan tulis hasilnya kembali ke rekaman.
+  "348": Log eksekusi dan pengukuran
+  "349": Periksa transkrip lengkap, prompt, jumlah token, dan biaya untuk setiap eksekusi.
+  "350": Izin dibatasi pengguna
+  "351": Akses efektif adalah irisan antara cakupan agen dan hak pengguna.
+  "352": Konfirmasi manusia
+  "353": Alat sensitif berhenti sebelum berjalan dan menunggu persetujuan peminta.
+  "354": Agent Runner dan ACP Bridge
+  "355": Hubungkan runtime agen coding di server jarak jauh atau laptop lokal.
+  "356": Basis pengetahuan berversi
+  "357": Ruang dokumen, pencarian, kutipan, dan tinjauan; agen membaca dan mengusulkan suntingan, tidak pernah menimpa langsung.
+  "358": Serahkan pekerjaan rutin kepada agen bisnis
+  "359": Agen penjualan menyusun balasan pelanggan, agen persetujuan melakukan pra-tinjau pesanan, dan agen analitik menyiapkan ringkasan pukul 08.00. Setiap eksekusi mencatat transkrip lengkap, durasi, dan biaya token.
+  "360": Agen
+  "361": Log eksekusi
+  "362": Batas izin yang ketat
+  "363": Agen hanya dapat menjangkau apa yang diizinkan oleh cakupannya sendiri sekaligus izin pengguna aktif. Saat manajer wilayah memanggil agen, agen tersebut hanya melihat rekaman wilayah itu.
+  "364": Konfirmasi manusia untuk tindakan sensitif
+  "365": Alat yang ditandai butuh konfirmasi akan berhenti sebelum berjalan dan menampilkan tindakan persisnya kepada peminta. Setelah disetujui, alat memeriksa ulang data terbaru sebelum dieksekusi, dan keputusan akhir selalu tetap di tangan manusia.
+  "366": Bawa model dan runtime Anda sendiri
+  "367": Kelola LLM cloud dan Ollama on-prem secara berdampingan, mengarahkan pekerjaan sensitif seperti tinjauan kontrak khusus ke model lokal. Jalankan agen coding di server Anda sendiri atau laptop tim.
+  "368": Layanan model
+  "369": Runtime
+  "370": Basis pengetahuan berversi dengan tinjauan
+  "371": Kelompokkan kebijakan dan dokumen ke dalam ruang di mana setiap penyimpanan membuat versi baru. Agen mencari dan mengutip dokumen secara bebas, sementara perubahan melewati usulan tinjauan sebelum dipublikasikan.
+  "372": Agen coding Anda membaca skill agen untuk mendaftarkan agen bisnis, subjek konteks, alat, dan aturan konfirmasi melalui titik ekstensi standar.
+  "373": Minta Agen Persetujuan melakukan pra-tinjau setiap persetujuan pesanan dengan memeriksa pembayaran pelanggan, stok, dan tanggal kirim lalu melampirkan catatannya. Agen boleh mengirim email ke pelanggan untuk dokumen yang kurang, tetapi peminta harus mengonfirmasi setiap email lebih dulu.
+  "374": "9 tes lulus: tidak ada email terkirim sebelum peminta mengonfirmasi"
+  "375": Ringkasan agen
+  "376": Kelola transisi status dengan siklus hidup deklaratif, didukung tugas terjadwal, antrean persisten, dan pesan transaksional yang tetap konsisten lintas restart dan klaster.
+  "377": Siklus hidup pesanan
+  "378": Jadwal
+  "379": Siklus hidup rekaman
+  "380": Deklarasikan status, transisi, dan penjaga langsung di dalam kode.
+  "381": Percabangan kondisional
+  "382": Rutekan alur kerja secara dinamis berdasarkan field rekaman.
+  "383": Sub-proses
+  "384": Jalankan sub-alur paralel dan selesaikan alur induk sesuai kebijakan.
+  "385": Tugas terjadwal
+  "386": Tugas cron sadar zona waktu yang dijamin berjalan satu kali di seluruh klaster.
+  "387": Riwayat eksekusi dan coba ulang
+  "388": Periksa pemicu, durasi, dan kesalahan untuk tiap eksekusi, dengan coba ulang satu klik.
+  "389": Antrean tugas persisten
+  "390": Penundaan, prioritas, dan coba ulang yang bertahan melewati restart.
+  "391": Pesan transaksional
+  "392": Pengiriman outbox/inbox menjamin publikasi setelah commit dan pemrosesan bebas duplikat.
+  "393": Integrasi RabbitMQ
+  "394": Konfirmasi publisher, sambung ulang otomatis, dan dead-letter queue.
+  "395": Kunci dan batas laju
+  "396": Kunci bernama terdistribusi dan pembatasan laju lintas klaster.
+  "397": Siklus hidup deklaratif dengan transisi aman
+  "398": Setiap tahap dan transisi yang sah dideklarasikan dalam kode, dengan status disimpan langsung di rekaman. Meski dua pengguna bertindak di saat bersamaan, hanya satu transisi yang berhasil dan setiap langkah tercatat.
+  "399": Percabangan dan koordinasi sub-proses
+  "400": "Pecah pesanan kompleks menjadi sub-alur paralel seperti produksi, QA, dan pengiriman. Deklarasikan cara alur induk selesai: saat semua selesai, salah satu selesai, atau minimal N selesai."
+  "401": Tugas terjadwal yang aman untuk klaster
+  "402": Saat beberapa server mencapai jadwal yang sama, penguncian terdistribusi menjalankan tugas di satu instans dan melewati sisanya. Tinjau status dan durasi tiap eksekusi, lalu coba ulang kegagalan dengan satu klik.
+  "403": Riwayat eksekusi
+  "404": Detail tugas
+  "405": Pesan outbox dan inbox transaksional
+  "406": Peristiwa ditulis dalam transaksi database yang sama dengan rekaman dan baru dipublikasikan setelah commit, ikut rollback jika gagal. Konsumen melakukan deduplikasi berdasarkan ID pesan sehingga pengiriman ulang tidak pernah dijalankan dua kali.
+  "407": Antrean persisten dan batas laju global
+  "408": Pindahkan pekerjaan berat ke antrean persisten untuk eksekusi asinkron. Batas laju berlaku gabungan di seluruh instans, melindungi ERP hilir dan API pihak ketiga saat lonjakan trafik.
+  "409": Agen coding Anda membaca skill siklus hidup dan penjadwal untuk memakai mesin status bawaan, penjadwal cron, dan broker alih-alih menulis timer dan coba ulang sendiri.
+  "410": Jika pesanan belum dibayar 7 hari setelah pengiriman, ingatkan sales rep setiap hari kerja pukul 09.00; setelah 30 hari, eskalasi ke manajer keuangan. Sinkronkan juga pesanan baru ke ERP tiap malam pukul 02.30, berjalan sekali di seluruh instans.
+  "411": "server/providers/erp-sync.ts  { cron: '30 2 * * *', tz: 'America/Chicago' }"
+  "412": "9 tes lulus: sales rep diingatkan pada hari ke-7, manajer keuangan mengambil alih pada hari ke-30"
+  "413": Deployment klaster
+  "414": Setiap kemampuan bawaan adalah plugin TypeScript standar di repositori Anda. Aktifkan yang dibutuhkan, ambil alih satu halaman atau rute API saat kebutuhan menyimpang, dan tetap upgrade sisanya.
+  "415": Plugin
+  "416": Ambil alih satu halaman
+  "417": Semuanya adalah plugin
+  "418": 30+ kemampuan enterprise dikemas sebagai plugin modular yang diaktifkan sesuai kebutuhan.
+  "419": Plugin bisnis bersama
+  "420": Kemas logika domain bersama sekali saja dan sematkan versi secara independen per proyek.
+  "421": Pengambilan alih terperinci
+  "422": Salin satu halaman atau rute API ke aplikasi Anda sementara sisanya tetap bisa di-upgrade.
+  "423": TypeScript full-stack
+  "424": React, Hono, OpenAPI, migrasi, dan Vitest standar siap pakai.
+  "425": i18n bawaan
+  "426": 11+ bahasa bawaan, dengan penimpaan teks per kunci langsung di dalam aplikasi Anda.
+  "427": Tampilan tabel tersimpan
+  "428": Tata letak kolom pribadi berdampingan dengan default tim yang ditentukan admin.
+  "429": CLI aplikasi
+  "430": Plugin mendaftarkan perintah secara otomatis; aplikasi Anda menambahkan perintah bisnisnya sendiri.
+  "431": Skill tersinkron dengan versi
+  "432": Tersinkron saat instalasi dan upgrade agar agen coding cocok persis dengan versi Anda.
+  "433": Kerangka uji terisolasi
+  "434": Jalankan instans aplikasi nyata di atas database terisolasi untuk setiap rangkaian uji.
+  "435": Plugin sebagai kode, identik di setiap lingkungan
+  "436": Satu perintah memasang paket, menyambungkan registrasi klien dan server, serta menambahkan prasyarat langsung ke repositori Anda. Perubahan melewati tinjauan Git sehingga setiap lingkungan menghasilkan build yang identik.
+  "437": Ambil alih satu unit, tetap upgrade sisanya
+  "438": Jalankan <code>plugin eject</code> untuk menyalin satu halaman atau rute API ke aplikasi Anda untuk dikustomisasi sementara sisanya tetap terkelola. Setelah upgrade, <code>--status</code> menunjukkan salinan mana yang memiliki perubahan upstream.
+  "439": Kemas logika bersama untuk dipakai ulang lintas proyek
+  "440": Kemas tabel, rute, halaman, terjemahan, dan pengujian ke dalam satu plugin. Gunakan ulang modul teruji lintas aplikasi internal atau proyek klien, dengan masing-masing proyek menyematkan versinya sendiri.
+  "441": Skill tersinkron dengan versi dan CLI aplikasi
+  "442": Setiap plugin menyertakan Agent Skill yang cocok dengan versinya dan tersinkron ke proyek saat instalasi maupun upgrade. CLI aplikasi menghimpun semua perintah plugin sehingga developer dan agen coding memakai rangkaian alat yang sama persis.
+  "443": Lokalisasi bawaan
+  "444": 11+ bahasa bawaan siap pakai. Teks plugin memakai kunci terjemahan yang dapat Anda timpa di aplikasi tanpa menyentuh kode plugin.
+  "445": Agen coding Anda membaca skill plugin lebih dulu, hanya mengambil alih halaman dan rute yang perlu dikustomisasi, lalu menjalankan pengujian untuk memastikan autentikasi dan izin tetap utuh.
+  "446": Tambahkan kolom No. Karyawan ke daftar pengguna dan jadikan wajib saat undangan. Biarkan sisa manajemen pengguna tetap memakai plugin resmi agar upgrade tetap bersih.
+  "447": 2 rute yang ditimpa mengembalikan 401 untuk akses anonim; 25 unit lainnya tetap ikut upgrade bersama plugin
+  "448": Gunakan ulang kemampuan bawaan
+  "449": Berkembang di atas satu fondasi, dari banyak portal dalam satu aplikasi hingga ruang kerja multi-aplikasi dengan SSO platform, hosting terpusat, dan multi-tenant dengan instans terisolasi.
+  "450": Portal bisnis
+  "451": Jalankan beberapa portal di dalam satu aplikasi, masing-masing dengan menu dan beranda sendiri.
+  "452": Kontrol akses portal
+  "453": Atur akses masuk portal, akses halaman, dan operasi bisnis per peran.
+  "454": Ruang kerja Aplikasi Saya
+  "455": Satu peluncur untuk aplikasi NocoBase terkelola maupun sistem eksternal.
+  "456": Penyedia identitas OIDC
+  "457": Aplikasi utama bertindak sebagai OIDC IdP, menerbitkan klien khusus untuk setiap aplikasi anak.
+  "458": SSO platform
+  "459": Masuk sekali untuk semua aplikasi sementara tiap aplikasi mengelola izinnya sendiri.
+  "460": Hosting aplikasi terpusat
+  "461": Kelola artefak build, instans berjalan, dan riwayat rilis dalam satu konsol.
+  "462": Daemon node
+  "463": Pasang daemon ringan di server mana pun untuk menggabungkannya ke hosting terpusat.
+  "464": Skala sesuai permintaan
+  "465": Instans yang menganggur berhenti otomatis dan menyala kembali saat permintaan berikutnya datang.
+  "466": Platform multi-tenant
+  "467": Sediakan instans aplikasi, database, file, dan URL terisolasi untuk setiap pelanggan.
+  "468": Banyak portal dalam satu aplikasi
+  "469": Jalankan Operasional Peralatan, Suku Cadang, dan Layanan Lapangan sebagai portal terpisah dalam satu aplikasi. Masing-masing punya menu, beranda, dan izin peran sendiri sembari berbagi akun, data, dan rilis.
+  "470": Ruang kerja portal
+  "471": Akses portal
+  "472": Pisahkan pesanan, gudang, dan keuangan di basis kode tersendiri dengan database dan siklus rilis masing-masing. Pengguna masuk sekali, berpindah aplikasi dari Aplikasi Saya atau header, dan mengikuti izin tiap aplikasi.
+  "473": Aplikasi Saya
+  "474": Pengalih aplikasi dan peran lokal
+  "475": Hosting terpusat dengan runtime sesuai permintaan
+  "476": Kelola build, instans, dan log deployment dari aplikasi utama. Hubungkan server jarak jauh dengan memasang daemon node, dan biarkan aplikasi yang menganggur berhenti otomatis hingga kunjungan berikutnya.
+  "477": Multi-tenant dengan instans khusus
+  "478": "Dirancang untuk SaaS dan pengiriman multi-klien: sediakan instans, database, penyimpanan file, dan domain terisolasi per pelanggan dalam hitungan menit. Control plane hanya menyimpan data provisi, lisensi, dan kesehatan."
+  "479": Sediakan tenant
+  "480": Upgrade massal
+  "481": Agen coding Anda membaca skill multi-portal dan deployment untuk membuat kerangka portal, menghubungkan izin, dan men-deploy ke lingkungan target.
+  "482": Tambahkan portal Suku Cadang ke cloud peralatan kami dengan halaman Ringkasan, Suku Cadang, dan Gudang. Beri akses ke manajer suku cadang, wajibkan izin terpisah untuk transfer stok, lalu deploy ke staging.
+  "483": "Portal Suku Cadang ter-deploy: manajer suku cadang dapat masuk, dan peran tanpa izin transfer mendapat 403"
+  "484": Portal, aplikasi, dan tenant
+  "485": Multi-portal
+  "486": Multi-aplikasi
+  "487": Multi-tenant
+  "488": Log audit tak dapat diubah untuk setiap penulisan, rotasi kunci berversi, upgrade yang otomatis rollback saat gagal, dan tumpukan lengkap Redis HA untuk ekspansi tanpa menulis ulang.
+  "489": Log audit tingkat permintaan
+  "490": Otomatis mencatat setiap penulisan ke database Anda, hanya-tambah dan tidak dapat diubah.
+  "491": Penyamaran sebelum tulis
+  "492": Kata sandi, token, dan rahasia disamarkan sebelum menyentuh penyimpanan.
+  "493": Pencarian dan ekspor
+  "494": Filter berdasarkan pelaku, rekaman, IP, atau ID permintaan lalu ekspor ke Excel.
+  "495": Tata kelola retensi
+  "496": Aturan retensi khusus manusia yang dapat dikunci oleh tim operasional terhadap perubahan.
+  "497": Key ring enkripsi
+  "498": Kunci utama berversi dengan enkripsi ulang satu perintah untuk seluruh rahasia.
+  "499": Upgrade aman
+  "500": Backup, migrasi, dan pemeriksaan kesehatan otomatis dengan rollback instan saat gagal.
+  "501": Host aplikasi Docker
+  "502": Kontainer terisolasi per aplikasi dengan mulai dan berhenti sesuai permintaan.
+  "503": Kesiapan klaster
+  "504": Memindai potensi masalah multi-instans dan memberikan perbaikan konfigurasi siap salin.
+  "505": Tumpukan Redis HA
+  "506": Cache bersama, kunci, jadwal, antrean, Pub/Sub real-time, dan ID node.
+  "507": Audit otomatis di lapisan permintaan
+  "508": Audit berjalan di lapisan permintaan, otomatis merekam pembuatan, pembaruan, penghapusan, login, serta perubahan izin atau konfigurasi. Anda melihat siapa yang bertindak, atas nama siapa, dan apa yang berubah, tanpa kode boilerplate di tiap fitur.
+  "509": Hanya-tambah secara rancangan
+  "510": Tidak ada UI atau API untuk mengedit atau menghapus entri audit. Rekaman hanya keluar lewat pembersihan retensi terjadwal, dan pengaturan retensi hanya boleh diubah manusia serta dapat dikunci oleh tim operasional.
+  "511": Key ring terpusat dan rotasi satu perintah
+  "512": Rahasia SSO, kunci API model, dan kredensial kotak surat berbagi satu key ring berversi, dengan ciphertext yang terikat pada barisnya sendiri. Tambahkan kunci utama baru dan enkripsi ulang semuanya dalam satu perintah.
+  "513": Rollback otomatis saat upgrade gagal
+  "514": Rilis saat ini tetap melayani selama upgrade berlangsung. Jika backup, migrasi, atau pemeriksaan kesehatan gagal di langkah mana pun, sistem otomatis kembali ke versi sebelumnya dan memulihkan database.
+  "515": Pemeriksaan kesiapan klaster dan Redis HA
+  "516": Sebelum menambah instans, pemeriksaan kesiapan menandai konfigurasi yang bermasalah di multi-instans—seperti SQLite, disk lokal, kunci dalam proses, atau ID node duplikat—lengkap dengan perbaikan siap tempel. Pasang adaptor Redis HA untuk berjalan di banyak instans tanpa menulis ulang kode bisnis.
+  "517": Klaster multi-instans
+  "518": Agen coding Anda membaca skill audit dan kesiapan klaster lalu menggunakan describeAudit untuk melabeli aksi bisnis dan menyamarkan field sensitif.
+  "519": "Tambahkan metadata audit untuk pelanggan dan pesanan: catat perubahan batas kredit, pembatalan pesanan, dan pengembalian dana, serta samarkan nomor telepon pelanggan, nomor identitas, dan rahasia pembayaran sebelum dicatat."
+  "520": 3 aksi diaudit; nomor telepon, nomor identitas, dan rahasia pembayaran disamarkan menjadi ******
+  "521": Log audit
+  "522": Konfigurasi dan rotasi kunci
+  "523": Identitas &amp; Akses
+  "524": Alur Kerja &amp; Kolaborasi
+  "525": Data &amp; File
+  "526": AI
+  "527": Pengembangan &amp; Ekstensi
+  "528": Multi-Aplikasi &amp; Operasional
+  "529": Jabatan dan log perubahan
+  "530": Log audit
+  "531": Log audit tingkat permintaan yang tidak dapat diubah, dengan penyamaran otomatis dan masa retensi yang dapat diatur.
+  "532": Setiap penulisan tercatat otomatis
+  "533": Diff sebelum dan sesudah dengan penyamaran
+  "534": Cari berdasarkan pelaku, rekaman, atau permintaan
+  "535": Ekspor Excel dan kebijakan retensi
+  "536": Siklus hidup rekaman
+  "537": Deklarasikan status, transisi, dan sub-proses dalam kode; validasi, batas waktu, dan coba ulang ditangani fondasi.
+  "538": State machine dan percabangan kondisional
+  "539": Pengingat waktu, pengalihan, dan penutupan otomatis
+  "540": Proses induk dan sub-proses
+  "541": Definisi berversi dan riwayat transisi
+  "542": Satu pusat notifikasi, dikirim in-app atau lewat email, SMS, Feishu, dan DingTalk sesuai preferensi tiap orang.
+  "543": Templat multibahasa dan log pengiriman
+  "544": Email
+  "545": Kotak surat pribadi dan tim di dalam aplikasi, dengan utas email yang tertaut ke pelanggan dan pesanan.
+  "546": Gmail, Outlook, WeCom, dan IMAP
+  "547": Utas email tertaut ke pelanggan dan pesanan
+  "548": Agen menyusun draf, manusia mengirim
+  "549": Penyimpanan file
+  "550": Penyimpanan lokal dan objek, kontrol akses tingkat rekaman, pratinjau browser, dan ekstraksi teks lokal.
+  "551": Pencetakan templat
+  "552": Isi templat Word, Excel, dan PowerPoint dengan data bisnis untuk menghasilkan kontrak, konfirmasi, dan rekap tagihan.
+  "553": Templat Word, Excel, dan PowerPoint
+  "554": Baris item, gambar, dan kode QR
+  "555": Format asli Office atau PDF
+  "556": Cetak satuan dan massal
+  "557": Agen bisnis
+  "558": Hubungkan model cloud dan lokal, lalu jalankan agen bisnis di dalam aplikasi, selalu dalam batas izin pengguna.
+  "559": Basis pengetahuan
+  "560": Basis pengetahuan berversi untuk manusia dan agen, dengan suntingan yang ditinjau dan pencarian sesuai izin.
+  "561": Ruang, folder, dan akses dokumen
+  "562": Riwayat versi dan tinjauan suntingan
+  "563": Pencarian teks lengkap dan semantik
+  "564": Jawaban agen disertai kutipan
+  "565": Plugin &amp; Ambil Alih
+  "566": Pantau perubahan upstream setelah ambil alih
+  "567": Aktivasi plugin dan dependensi
+  "568": Basis kode siap agen
+  "570": Skill pengembangan tersinkron dengan versi
+  "571": TypeScript full-stack dan kontrak API
+  "572": CLI aplikasi dan lokalisasi
+  "573": Pengujian di database terisolasi
+  "574": Tugas &amp; Pesan
+  "575": Tugas terjadwal, antrean persisten, dan pesan transaksional untuk keandalan multi-instans.
+  "576": Antrean persisten
+  "577": Outbox/inbox dan RabbitMQ
+  "578": Multi-Portal &amp; Multi-Aplikasi
+  "579": Aplikasi multi-portal, ruang kerja multi-aplikasi dengan SSO platform, dan hosting terpusat.
+  "580": Ruang kerja multi-aplikasi
+  "581": Multi-tenant
+  "582": Aplikasi, database, dan URL khusus untuk setiap pelanggan, dengan provisi, lisensi, dan upgrade yang terpusat.
+  "583": Instans khusus per pelanggan
+  "584": Provisi terpandu
+  "585": Lisensi, batas pengguna, dan masa berlaku
+  "586": Upgrade bertahap dengan pemulihan otomatis
+  "587": Deployment &amp; Upgrade
+  "588": Instalasi, upgrade, dan rollback terstandar yang otomatis kembali ke versi sebelumnya saat gagal.
+  "589": Kontainer sesuai permintaan
+  "590": Riwayat rilis dan artefak build
+  "591": Key ring enkripsi dan rotasi
+  "592": Ketersediaan tinggi
+  "593": Pemeriksaan kesiapan klaster dan adaptor Redis lengkap, sehingga Anda dapat menambah instans tanpa menyentuh kode bisnis.
+  "594": Pemeriksaan kesiapan klaster sebelum rilis
+  "595": Cache, kunci, dan penjadwalan bersama
+  "596": Antrean dan pesan real-time bersama
+  "597": ID node otomatis
+  "598": Akun &amp; keamanan
+  "599": Jabatan
+  "600": Satu daftar jabatan, dengan jabatan berbeda di tiap departemen bila perlu.
+  "601": Pilih atasan langsung
+  "602": Setiap perubahan tercatat
+  "603": Setiap perubahan departemen, anggota, kepala, dan jalur pelaporan dicatat lengkap dengan siapa mengubah apa dan kapan. Bisa dicari maupun diekspor.
+  "604": Setiap penulisan data tercatat otomatis dan tidak dapat diubah, sehingga Anda selalu tahu siapa mengubah apa dan kapan.
+  "605": Pelaku dan pihak yang diwakili
+  "606": Lihat siapa yang bertindak, dan atas nama siapa agen atau kunci bertindak.
+  "607": Sebelum dan sesudah
+  "608": Nilai lama dan baru berdampingan untuk setiap field yang berubah.
+  "609": Telusuri orang atau rekaman mana pun
+  "610": Cari berdasarkan pelaku, rekaman, IP, atau ID permintaan, dan lihat semua yang diubah oleh satu permintaan. Ekspor hasilnya ke Excel untuk audit dan pemeriksaan kepatuhan.
+  "611": Satu kotak masuk, sudah dipra-tinjau agen
+  "612": Pengajuan yang tertunda, terkirim, selesai, dan CC terkumpul di satu pusat persetujuan. Agen bisnis lebih dulu memeriksa risiko dan melampirkan catatan; manusia yang memutuskan.
+  "613": Detail pengajuan
+  "614": Deklarasikan setiap status, transisi, dan sub-proses dalam kode. Aturannya berlaku di mana saja, dan setiap langkah tercatat.
+  "615": Pemeriksaan transisi
+  "616": Periksa siapa yang boleh bertindak dan apa yang kurang, lengkap dengan alasannya sejak awal.
+  "617": Pemicu waktu
+  "618": Ingatkan, alihkan, atau tutup rekaman yang terlalu lama tertahan.
+  "619": Aksi setelah commit
+  "620": Notifikasi dan sinkronisasi berjalan hanya setelah perubahan tersimpan, dengan coba ulang.
+  "621": Definisi berversi
+  "622": Rekaman yang sedang berjalan selesai dengan versi saat dimulai.
+  "623": Riwayat transisi
+  "624": Lihat siapa memindahkan rekaman, kapan, dan ke status mana.
+  "625": Rekaman yang lewat waktu berjalan sendiri
+  "626": Ingatkan sales saat pesanan belum dibayar 7 hari setelah pengiriman, lalu serahkan ke bagian keuangan pada hari ke-30. Aturan waktu berada di definisi yang sama, tanpa skrip terpisah.
+  "627": Agen coding Anda membaca panduan siklus hidup dan memakai mesin status bawaan, alih-alih menulis pemeriksaan status dan timer sendiri.
+  "628": Jika pesanan belum dibayar 7 hari setelah pengiriman, ingatkan sales rep setiap hari kerja pukul 09.00; setelah 30 hari, eskalasi ke manajer keuangan.
+  "629": Koordinasi siklus hidup
+  "630": Peristiwa bisnis sampai ke setiap orang lewat kanal dan bahasa pilihannya, dengan catatan untuk setiap pengiriman.
+  "631": Templat multibahasa
+  "632": Satu templat per notifikasi, ditampilkan dalam bahasa tiap penerima.
+  "633": Kirim sekali, sampai di semua kanal
+  "634": Kanal dan templat diatur di panel admin. Kode Anda cukup mengirim notifikasi, jadi mengganti penyedia atau menambah kanal tidak perlu mengubah kode.
+  "635": Kanal
+  "636": Templat
+  "637": Agen coding Anda membaca skill notifikasi dan memanggil notify() pada peristiwa bisnis, tanpa mengintegrasikan kanal satu per satu.
+  "638": Saat pesanan dikirim, beri tahu sales penanggung jawab sesuai preferensi kanalnya. Jangan pernah mengirim notifikasi dua kali untuk pengiriman yang sama.
+  "639": Sematkan kotak surat pribadi dan tim di dalam aplikasi, dengan utas email pelanggan tepat di samping pesanan terkait.
+  "640": Tertaut ke rekaman
+  "641": Cocokkan utas berdasarkan domain pelanggan dan tampilkan di halaman pesanan dan pelanggan.
+  "642": Draf balasan dari agen
+  "643": Agen menyusun draf dari data pesanan dan stok; pemilik kotak surat meninjau dan mengirimnya.
+  "644": Email terkirim
+  "645": Agen menyusun draf, manusia mengirim
+  "646": Saat email masuk, agen bisnis memeriksa pesanan, stok, dan tanggal pengiriman, lalu menyiapkan draf. Anda tinggal memeriksa dan mengirim.
+  "647": Agen coding Anda membaca skill email untuk memakai MailClient, serta tidak pernah menghubungkan kotak surat atau mengirim email nyata tanpa izin.
+  "648": Saat pesanan dikirim, kirim email konfirmasi pengiriman ke kontak pelanggan. Tampilkan utas email bersama pelanggan tersebut di halaman detail pesanan.
+  "649": "7 tes lulus: coba ulang setelah timeout tetap hanya mengirim satu konfirmasi"
+  "650": Database eksternal
+  "651": Simpan kontrak, faktur, dan lampiran di disk lokal, S3, atau OSS, dengan kontrol akses tingkat rekaman, pratinjau browser, dan ekstraksi teks di server sendiri.
+  "652": Agen coding Anda membaca skill penyimpanan file untuk menghubungkan repositori file standar serta rute unduhan yang diperiksa izinnya.
+  "653": Tambahkan lampiran kontrak ke halaman pesanan, disimpan di disk contracts dan hanya dapat diunduh oleh pengguna yang boleh melihat pesanan tersebut.
+  "654": "8 tes lulus: pengguna tanpa akses pesanan menerima 403 pada lampiran"
+  "655": Rancang templat di Word, Excel, atau PowerPoint, isi dengan data bisnis, dan dapatkan kontrak, konfirmasi, serta rekap tagihan siap pakai.
+  "656": Templat Office
+  "657": Gunakan file Word, Excel, atau PowerPoint yang bisa diedit sendiri oleh pengguna bisnis.
+  "658": Baris berulang
+  "659": Tabel otomatis memuat baris sebanyak item pada rekaman.
+  "660": Gambar dan kode QR
+  "661": Tempatkan stempel, foto produk, dan kode QR dari data.
+  "662": Format asli atau PDF
+  "663": Ekspor file Office yang masih bisa diedit, atau PDF siap kirim ke pelanggan.
+  "664": Satuan atau massal
+  "665": Pilih beberapa rekaman dan buat semua dokumennya sekaligus.
+  "666": Mengikuti izin akses
+  "667": Pengguna hanya dapat mencetak data yang boleh mereka lihat.
+  "668": Templat Word
+  "669": Dokumen jadi
+  "670": Buat satu batch sekaligus
+  "671": Di akhir bulan, pilih pesanan bulan itu dan buat rekap tagihan semua pelanggan sekaligus, tanpa salin-tempel.
+  "672": Diproses di server Anda sendiri
+  "673": Templat, data, dan file hasil diproses di infrastruktur Anda sendiri, tanpa layanan konversi pihak ketiga. Izin diperiksa setiap kali mencetak.
+  "674": Agen coding Anda membaca skill pencetakan templat untuk memuat data, memeriksa izin, dan membuat file sesuai standar.
+  "675": Tambahkan tombol "Unduh konfirmasi pesanan" di halaman pesanan yang mengisi templat Word kami menjadi PDF, dengan satu baris untuk setiap item.
+  "676": "6 tes lulus: pengguna tanpa akses pesanan menerima 403 saat mencetak"
+  "677": Penyedia model dan agen bisnis bawaan. Agen menangani pekerjaan rutin dalam batas izin pengguna dan berhenti meminta persetujuan untuk tindakan penting.
+  "678": Simpan kebijakan, dokumen produk, dan aturan bisnis di satu tempat untuk manusia dan agen. Agen mengusulkan suntingan; manusia menyetujuinya.
+  "679": Ruang dan folder
+  "680": Pisahkan ruang per tim atau topik, dengan artikel dan file dalam satu pohon folder.
+  "681": Riwayat versi
+  "682": Setiap penyimpanan menjadi versi yang bisa dibandingkan atau dibuka lagi.
+  "683": Gabungkan kata kunci dan makna untuk menemukan bagian yang tepat.
+  "684": Usulan dan tinjauan
+  "685": Agen dan pembaca mengusulkan perubahan; penanggung jawab memutuskan.
+  "686": Akses ruang dan dokumen
+  "687": Beri hak baca, usul, edit, dan kelola secara terpisah.
+  "688": File yang dapat dicari
+  "689": Teks dari PDF dan file Office yang diunggah diekstrak otomatis.
+  "690": Tinjau suntingan
+  "691": Jawaban yang menaut ke sumbernya
+  "692": Agen bisnis mencari di basis pengetahuan sebelum menjawab serta mengutip dokumen dan bagiannya. Hasilnya hanya mencakup apa yang boleh dibaca si penanya.
+  "693": Akses per ruang dan dokumen
+  "694": Batasi kebijakan keuangan untuk tim keuangan dan buka panduan produk untuk semua. Akses diturunkan dari ruang ke folder dan dokumen, dan dapat diatur khusus bila perlu.
+  "695": Agen coding Anda membaca skill pengembangan aplikasi untuk mendeklarasikan ruang, aturan akses, dan pencarian, tanpa perlu membangun indeks atau filter izin.
+  "696": Buat ruang Dokumen Produk yang bisa dibaca semua orang dan diedit tim servis. Di halaman tiket servis, tampilkan daftar panduan untuk model mesin tersebut.
+  "697": "8 tes lulus: pencarian hanya menampilkan dokumen yang boleh dibaca pengguna"
+  "698": Titik ekstensi
+  "699": Ubah perilaku lewat opsi plugin dan antarmuka layanan, tanpa ambil alih kode.
+  "700": Pelacakan ambil alih
+  "701": Setelah upgrade, lihat salinan mana yang berubah di upstream.
+  "702": Prasyarat ikut terpasang
+  "703": Mengaktifkan plugin sekaligus mendaftarkan semua dependensinya.
+  "704": Pantau perubahan upstream
+  "705": Struktur proyek yang konsisten, kontrak API yang jelas, dan skill yang tersinkron dengan versi, sehingga Claude Code, Codex, dan alat lain bisa langsung bekerja.
+  "706": Satu arsitektur lintas orang dan model
+  "707": Halaman, API, migrasi, dan pengujian punya tempat tetap, dan aturannya tersimpan di repositori. Siapa pun yang melanjutkan, orang maupun model, membangun dengan cara yang sama.
+  "708": Lolos pengujian sebelum sampai ke Anda
+  "709": Setiap rangkaian uji menjalankan aplikasi nyata dengan database sendiri, sehingga agen memverifikasi login, izin, dan aturan bisnis sebelum menyerahkan hasilnya.
+  "710": Cukup jelaskan kebutuhan bisnisnya. Agen coding Anda membaca AGENTS.md dan skill yang sesuai, lalu menulis kode dan pengujian sesuai konvensi proyek.
+  "711": "Buat fitur work order peralatan: buat otomatis saat pelanggan melaporkan kerusakan, teknisi servis hanya melihat miliknya sendiri, dan beri tahu account manager saat ditutup."
+  "712": "11 tes lulus: teknisi hanya melihat work order miliknya sendiri"
+  "713": Agen lokal
+  "714": Struktur proyek
+  "715": Tugas terjadwal, antrean persisten, dan pesan transaksional yang tetap konsisten lintas restart dan klaster.
+  "716": Agen coding Anda membaca skill penjadwal untuk memakai cron, antrean, dan broker bawaan alih-alih menulis timer dan coba ulang sendiri.
+  "717": Sinkronkan pesanan baru ke ERP tiap malam pukul 02.30, berjalan sekali di seluruh instans. Coba ulang jika gagal, dan beri tahu TI setelah tiga kegagalan berturut-turut.
+  "718": "7 tes lulus: dua instans terpicu bersamaan, tugas hanya berjalan sekali"
+  "719": Mulai dengan portal per peran dalam satu aplikasi, pisahkan menjadi beberapa aplikasi seiring pertumbuhan, dan tetap cukup sekali login untuk semuanya.
+  "720": Beri setiap pelanggan aplikasi, database, dan URL sendiri, serta kelola provisi, perpanjangan, dan upgrade dari satu tempat.
+  "721": Instans khusus
+  "722": Setiap pelanggan berjalan terpisah, tanpa proses bersama.
+  "723": Isolasi data secara fisik
+  "724": Database dan file terpisah; platform tidak pernah menyimpan data bisnis tenant.
+  "725": Pilih versi, node, dan portal; deployment dan login diatur otomatis.
+  "726": Lisensi dan masa berlaku
+  "727": Atur portal, batas pengguna, dan masa berlaku per tenant; tenant yang kedaluwarsa menjadi baca-saja.
+  "728": Upgrade bertahap
+  "729": Backup, upgrade, dan periksa satu tenant demi satu; jika gagal, hanya tenant itu yang dipulihkan.
+  "730": Pemantauan operasional
+  "731": Pantau kapasitas node, kesehatan instans, dan tenant yang akan kedaluwarsa.
+  "732": Detail tenant
+  "733": Satu upgrade gagal tidak merembet ke yang lain
+  "734": "Upgrade berjalan per tenant: backup, migrasi, periksa. Jika satu gagal, hanya tenant itu yang dipulihkan sementara yang lain tetap bekerja."
+  "735": Anda mengelola platform, pelanggan mengelola aplikasinya
+  "736": Platform menangani provisi, lisensi, dan pemantauan. Di dalam setiap tenant, admin pelanggan sendiri yang mengatur peran, alur, dan data.
+  "737": Agen coding Anda membaca panduan multi-tenant, mengemas aplikasi sebagai versi tenant, dan merilisnya setelah pengujian lolos.
+  "738": Rilis cloud peralatan sebagai v2.4.0. Upgrade tenant uji East China Chemicals lebih dulu, lalu lanjutkan ke tenant lain secara bertahap setelah pemeriksaan lolos.
+  "739": Tenant uji sehat; 7 tenant lain sudah dalam antrean dan menunggu persetujuan Anda
+  "740": Instalasi, upgrade, dan rollback terstandar di server Anda sendiri. Setiap upgrade diawali backup dan otomatis kembali ke versi sebelumnya jika ada langkah yang gagal.
+  "741": Pemeriksaan konfigurasi
+  "742": Validasi semua pengaturan sebelum startup dan tampilkan seluruh masalah sekaligus.
+  "743": Setiap rilis tercatat, siap di-rollback
+  "744": Artefak, waktu deploy, dan pelaksananya semua tercatat. Jika ada yang tidak beres, pilih versi sebelumnya dan beralih kembali.
+  "745": Riwayat rilis
+  "746": Artefak build
+  "747": Agen coding Anda membaca skill deployment untuk build, memeriksa, dan merilis dengan satu CLI. Langkah di produksi menunggu persetujuan Anda.
+  "748": Upgrade manajemen pesanan ke 2.4.0. Backup database, verifikasi di staging, lalu upgrade produksi.
+  "749": Staging sudah di versi 2.4.0 dan sehat; menunggu persetujuan Anda untuk produksi
+  "751": Pasang Redis dan kembangkan satu instans menjadi klaster tanpa menulis ulang kode bisnis. Pemeriksaan kesiapan menemukan masalah sebelum rilis.
+  "752": Cache bersama
+  "753": Semua instans membaca dan menulis cache yang sama.
+  "754": Kunci terdistribusi
+  "755": Eksklusi mutual antar-instans, diperpanjang otomatis.
+  "756": Tugas yang berjalan sekali
+  "757": Setiap jadwal hanya dijalankan satu instans per periode.
+  "758": Antrean bersama
+  "759": Instans mana pun yang senggang mengambil tugas dan melanjutkannya bila instans lain berhenti.
+  "760": Real-time lintas instans
+  "761": Pengguna di instans berbeda menerima pembaruan bersamaan.
+  "762": Setiap instans mendapat ID unik, sehingga kunci data tidak pernah bentrok.
+  "763": Tidak turun mode diam-diam
+  "764": Jika Redis tidak tersedia, aplikasi menolak berjalan, bukan diam-diam kembali ke mode satu instans.
+  "765": Periksa dulu, baru tambah instans
+  "766": Sebelum menambah instans, pemeriksaan kesiapan menandai konfigurasi yang bermasalah di multi-instans, seperti SQLite, disk lokal, kunci dalam proses, atau ID node duplikat, lengkap dengan perbaikan siap tempel.
+  "767": Ubah konfigurasi, bukan kode
+  "768": Cache, kunci, tugas, antrean, dan real-time masing-masing punya adaptor Redis. Ganti backend lewat konfigurasi, kode bisnis tetap utuh.
+  "769": Satu instans mati, pekerjaan tetap jalan
+  "770": Trafik beralih ke instans yang sehat dan tugas yang belum selesai dilanjutkan di instans lain. Rilis satu instans demi satu, tanpa jendela downtime.
+  "771": Agen coding Anda membaca skill kesiapan klaster, menjalankan pemeriksaan, dan melengkapi konfigurasi Redis yang dibutuhkan.
+  "772": Kembangkan sistem pesanan menjadi dua instans. Temukan apa pun yang hanya berfungsi di satu instans, perbaiki konfigurasinya, dan pastikan tugas terjadwal tidak berjalan dua kali.
+  "773": Pemeriksaan kesiapan 9 / 9 lolos; dengan dua instans aktif, setiap jadwal berjalan sekali per periode
+  "774": Tanpa fallback diam-diam
+  "775": Pemberi persetujuan dan voting
+  "776": Akses field per langkah
+  "777": Pemakaian dan biaya
+  "778": Disk lokal, MinIO, Amazon S3, Cloudflare R2, dan lainnya
+  "779": Simpan kontrak, faktur, dan lampiran di disk lokal atau penyimpanan objek seperti MinIO dan Amazon S3, dengan kontrol akses per data, pratinjau di browser, dan ekstraksi teks di server sendiri.
+  "780": Gunakan disk lokal, MinIO, Amazon S3, Cloudflare R2, dan penyimpanan lain yang kompatibel dengan S3 secara berdampingan.
+  "781": Padukan disk lokal dan penyimpanan objek
+  "782": Simpan file harian di disk lokal, kontrak di MinIO milik sendiri, dan faktur di Amazon S3 dalam satu aplikasi. Saat disk default diganti, unggahan baru masuk ke sana dan file lama tetap dapat dibuka.
+  "783": Struktur proyek yang seragam
+  "784": Halaman, API, migrasi, dan pengujian punya tempatnya masing-masing, dengan aturan di AGENTS.md.

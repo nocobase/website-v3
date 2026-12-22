@@ -4,7 +4,7 @@ notes: |-
   agent = agent；agent team = đội agent；coding agent = coding agent；business logic = logic nghiệp vụ；
   business systems = hệ thống nghiệp vụ；open source = mã nguồn mở；self-hosted = tự triển khai；at a glance = rõ ràng trong nháy mắt
 title: NocoBase Solution — Ứng dụng nghiệp vụ mã nguồn mở, vận hành bằng AI, dùng được ngay
-description: NocoBase Solution là dòng ứng dụng nghiệp vụ do agent vận hành, xây dựng trên Core.
+description: NocoBase Solution là dòng ứng dụng nghiệp vụ do agent vận hành, xây dựng trên NocoBase.
 strings:
   "000": Ứng dụng nghiệp vụ mã nguồn mở. <span class="m">Vận hành bằng AI, dùng được ngay.</span>
   "003": Triển khai trên máy chủ của bạn
@@ -81,3 +81,11 @@ strings:
   "102": Hỗ trợ khách hàng
   "103": Tìm hiểu NocoSupport
   "104": Một vấn đề, một tác vụ. Khách hàng nào đã hỏi cũng nhận được phản hồi.
+  "105": NocoBase Solution là dòng ứng dụng nghiệp vụ do agent vận hành, xây dựng trên NocoBase. Agent đảm nhận phần lớn công việc, con người chỉ đưa ra các quyết định then chốt.
+  "106": Mọi ứng dụng đều xây dựng trên NocoBase, với kiến trúc thống nhất và nền móng đáng tin cậy, nên bạn có thể để coding agent tùy chỉnh theo nhu cầu.
+  "107": Ứng dụng Solution được xây dựng trên NocoBase
+  "108": NocoBase và mọi ứng dụng Solution đều miễn phí, mã nguồn mở và sẵn sàng cho production.
+  "109": NocoBase, Solution và Studio đều chạy trên máy chủ của bạn. Mã nguồn và dữ liệu thuộc về bạn.
+  "110": Xây hệ thống của riêng bạn trên NocoBase
+  "111": Agent dùng các khối chức năng có sẵn của NocoBase và chỉ xây phần đặc thù của doanh nghiệp bạn.
+  "112": Tìm hiểu NocoBase

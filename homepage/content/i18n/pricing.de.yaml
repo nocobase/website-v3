@@ -5,7 +5,7 @@ notes: |-
   vibe coding = Vibe Coding；self-hosted = selbst gehostet；at a glance = auf einen Blick
   页面用语：版本名 Community、Professional、Enterprise 不译；价格用美元（8.000 USD）；信创数据库只在中文版列出
 title: Editionen und Preise — NocoBase 3
-description: Core und alle Solution-Apps sind kostenlos und Open Source, und die Studio Community-Edition ist kostenlos nutzbar (mit zwei integrierten Workflows). Professional kostet einmalig 8.000 USD mit Team-Governance, benutzerdefinierten Workflows sowie 1 Jahr Upgrades und Support. Enterprise wird nach Bedarf angeboten.
+description: NocoBase und alle Solution-Apps sind kostenlos und Open Source, und die Studio Community-Edition ist kostenlos nutzbar (mit zwei integrierten Workflows). Professional kostet einmalig 8.000 USD mit Team-Governance, benutzerdefinierten Workflows sowie 1 Jahr Upgrades und Support. Enterprise wird nach Bedarf angeboten.
 strings:
   "001": Kostenlos starten. <span class="m">Einmal kaufen, für immer nutzen.</span>
   "002": Open Source

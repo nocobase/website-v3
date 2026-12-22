@@ -10,14 +10,17 @@ items:
     en: Find a Partner
     zh: 寻找伙伴
     where: phero
+    unused: true
   "001":
     en: Find the right partner <span class="m">to get your system built and running.</span>
     zh: 找到懂你行业的伙伴，<span class="m">把系统做出来、用起来。</span>
     where: phero
+    unused: true
   "002":
     en: NocoBase partners know NocoBase 3, Studio, and your industry inside out. Leading an agent team, they work with you to scope, build, verify, ship, and maintain your system. Every step is visible in Studio, and the resulting source code, Skills, and knowledge base are 100% yours.
     zh: NocoBase 合作伙伴既熟悉 NocoBase 3 与 Studio，也深耕你所在的行业。他们带着 Agent 团队与你一起完成需求梳理、系统开发、预览验收与上线运维。全流程在 Studio 中透明可见，交付的源码、Skills 与知识库完全归你。
     where: phero
+    unused: true
   "003":
     en: Submit Your Requirements
     zh: 提交需求
@@ -30,82 +33,102 @@ items:
     en: When a Partner Helps
     zh: 什么时候找伙伴
     where: sec
+    unused: true
   "006":
     en: "Ready to build with AI, "
     zh: 想用 AI 落地业务系统，
     where: sec
+    unused: true
   "007":
     en: but want an experienced hand to lead it.
     zh: 但团队还没准备好。
     where: sec
+    unused: true
   "008":
     en: Short on engineers
     zh: 缺少开发人手
     where: sec
+    unused: true
   "009":
     en: You lack in-house engineering bandwidth and want an experienced partner to lead an agent team to delivery.
     zh: 内部缺少研发或工程交付经验，需要专业团队带着 Agent 把项目稳妥落地。
     where: sec
+    unused: true
   "010":
     en: Tight timeline
     zh: 要求快速上线
     where: sec
+    unused: true
   "011":
     en: When the business can’t wait, start from a ready-made Solution or industry template and go live in weeks.
     zh: 业务等不起，希望基于现成的 Solutions 或行业模板起步，几周内投入使用。
     where: sec
+    unused: true
   "012":
     en: Complex integration &amp; migration
     zh: 涉及复杂集成与迁移
     where: sec
+    unused: true
   "013":
     en: Connect ERP, OA, SSO, or legacy databases, or migrate smoothly from NocoBase 2 or older systems.
     zh: 需要打通 ERP、OA、钉钉、飞书或存量数据库，或从旧系统、NocoBase 2 平滑迁移。
     where: sec
+    unused: true
   "014":
     en: Enable your own team
     zh: 希望培养自有团队
     where: sec
+    unused: true
   "015":
     en: Build the first release together so your team learns how to direct agents, verify previews, and ship on their own.
     zh: 边做边学，让内部团队掌握给 Agent 提需求、做验收和发版上线的能力。
     where: sec
+    unused: true
   "016":
     en: What Partners Do
     zh: 伙伴能做什么
     where: tint
+    unused: true
   "017":
     en: "From the first conversation "
     zh: 从第一次沟通，
     where: tint
+    unused: true
   "018":
     en: to every improvement after go-live.
     zh: 到上线后的每一次改进。
     where: tint
+    unused: true
   "019":
     en: Scoping &amp; architecture
     zh: 需求梳理与架构
     where: tint
+    unused: true
   "020":
     en: Map your workflows, choose the right starting point on Solutions or Core, and break delivery into phased milestones.
     zh: 理清业务流程，选定从现成 Solution 还是从 Core 起步，拆解为可分批上线的模块。
     where: tint
+    unused: true
   "021":
     en: System development
     zh: 定制开发
     where: tint
+    unused: true
   "022":
     en: Orchestrate agents in Studio with tests and review on every change, ready for your sign-off in live previews.
     zh: 在 Studio 中调度 Agent 团队开发，每次改动均经测试与评审，由你在预览环境验收。
     where: tint
+    unused: true
   "023":
     en: System integration
     zh: 系统集成
     where: tint
+    unused: true
   "024":
     en: Wire up ERP, CRM, OA, SSO, team chat, and external databases with server-enforced permissions.
     zh: 对接 ERP、CRM、OA、SSO、企微/飞书/钉钉与外部数据库，权限在服务端严格受控。
     where: tint
+    unused: true
   "025":
     en: Data migration
     zh: 数据迁移
@@ -114,78 +137,97 @@ items:
     en: Migrate from spreadsheets, legacy apps, or NocoBase 2, testing migration scripts against real data in preview first.
     zh: 从表格、旧系统或 NocoBase 2 迁移数据，迁移脚本先在真实数据预览环境中验证无误再执行。
     where: tint
+    unused: true
   "027":
     en: On-site service
     zh: 本地现场服务
     where: tint
+    unused: true
   "028":
     en: Local, in-person help with deployment, troubleshooting, and working through requirements with your business teams.
     zh: 在你所在的地区上门服务：部署、问题排查，以及和业务部门当面沟通需求。
     where: tint
+    unused: true
   "029":
     en: Operations &amp; evolution
     zh: 运维与持续迭代
     where: tint
+    unused: true
   "030":
     en: Handle self-hosted deployment, backups, upgrades, and troubleshooting, with agents in Studio driving ongoing improvements.
     zh: 负责私有化部署、备份、版本升级与故障排查，提供持续的支持和维护。
     where: tint
+    unused: true
   "031":
     en: How It Works
     zh: 怎样一起工作
     where: sec
+    unused: true
   "032":
     en: "Partners lead the agents. "
     zh: 伙伴带 Agent 团队干活，
     where: sec
+    unused: true
   "033":
     en: You make the business calls.
     zh: 业务决策由你拍板。
     where: sec
+    unused: true
   "034":
     en: Run the project in your own Studio, or have the partner build in theirs and deliver to your repo, with full visibility into progress, blockers, and releases.
     zh: 项目可直接在你的 Studio 中推进，或在伙伴的 Studio 中开发并交付至你的仓库。进度、卡点与上线时间全程透明。
     where: sec
+    unused: true
   "035":
     en: Describe the business
     zh: 描述业务
     where: sec
+    unused: true
   "036":
     en: You explain the process and pain points; the partner turns them into requirements and a phased plan.
     zh: 你讲清流程和痛点，伙伴整理成需求和分批计划。
     where: sec
+    unused: true
   "037":
     en: Agree the plan
     zh: 敲定方案
     where: sec
+    unused: true
   "038":
     en: You confirm business rules, scope, and acceptance criteria.
     zh: 业务规则、范围和验收标准由你确认。
     where: sec
+    unused: true
   "039":
     en: Build &amp; check
     zh: 开发与检查
     where: sec
+    unused: true
   "040":
     en: The agent team builds and tests; the partner owns quality.
     zh: Agent 团队开发和测试，伙伴把关质量。
     where: sec
+    unused: true
   "041":
     en: Accept in preview
     zh: 预览验收
     where: sec
+    unused: true
   "042":
     en: You walk through it in a preview and approve the release.
     zh: 你在预览环境里亲手走一遍，通过后批准上线。
     where: sec
+    unused: true
   "043":
     en: Hand over &amp; care
     zh: 交接与维护
     where: sec
+    unused: true
   "044":
     en: Source, Skills, and knowledge live in your repo; change it yourself or keep the partner on.
     zh: 源码、Skills 和知识库在你的仓库里；之后自己改，或继续请伙伴维护。
     where: sec
+    unused: true
   "045":
     en: The partner and agents handle
     zh: 伙伴和 Agent 团队负责
@@ -198,10 +240,12 @@ items:
     en: Environments, integrations, migrations, and release prep
     zh: 环境、集成、迁移和发布准备
     where: sec
+    unused: true
   "048":
     en: Writing business rules into Skills and knowledge
     zh: 把业务规则写进 Skills 和知识库
     where: sec
+    unused: true
   "049":
     en: You decide
     zh: 你决定
@@ -222,57 +266,69 @@ items:
     en: Choosing a Partner
     zh: 怎么选伙伴
     where: sec
+    unused: true
   "054":
     en: Submit your needs and we’ll recommend a match.
     zh: 提交需求后，我们按你的情况匹配推荐。
     where: sec
+    unused: true
   "055":
     en: "We’ll match you with 1–3 qualified partners based on your region, industry, and scope. When you talk, we suggest checking:"
     zh: 我们将根据你所在的地区、行业和服务需求，匹配 1–3 家合适的伙伴供你沟通比对。沟通时建议重点确认：
     where: sec
+    unused: true
   "056":
     en: "Experience: "
     zh: 行业经验：
     where: sec
+    unused: true
   "057":
     en: live projects in your industry and whether they can demo one
     zh: 同行业已上线案例，以及是否支持现场演示
     where: sec
+    unused: true
   "058":
     en: "Delivery: "
     zh: 交付方式：
     where: sec
+    unused: true
   "059":
     en: whose Studio it’s built in, and how source code, Skills, and knowledge are handed over
     zh: 在谁的 Studio 环境开发，源码、技能与知识库如何移交
     where: sec
+    unused: true
   "060":
     en: "After go-live: "
     zh: 后续维保：
     where: sec
+    unused: true
   "061":
     en: how ongoing operations, upgrades, and response SLAs are structured
     zh: 上线后的运维、版本升级与响应 SLA 怎么约定
     where: sec
+    unused: true
   "062":
     en: FAQ
     zh: 常见问题
     where: sec
+    unused: true
   "063":
     en: What’s the difference between working with a partner vs. NocoBase directly?
     zh: 找伙伴和直接找 NocoBase 官方有什么区别？
     where: sec
+    unused: true
   "064":
     en: NocoBase provides the platform, commercial licenses, and hands-on pilots. Partners provide end-to-end implementation in your region and industry, including custom builds, integrations, migrations, and long-term care. Both can team up when needed.
     zh: NocoBase 官方提供产品底座、商业授权，以及实战验证；伙伴则深入你所在的地区和行业，提供端到端的定制开发、系统集成、数据迁移与长期维保。重点项目也可由原厂与伙伴联合服务。
     where: sec
+    unused: true
   "065":
     en: How does pricing work?
     zh: 费用怎么算？
     where: sec
   "066":
     en: Partners quote implementation and maintenance by project, module, or annual retainer. NocoBase commercial licenses follow official pricing and can be purchased through your partner.
-    zh: 实施与维保服务由伙伴按项目、模块或年度维保报价；NocoBase 商业版授权按官网统一价格，可直接向伙伴一并采购。
+    zh: 实施和维保服务由伙伴按项目、模块或年度维保报价；NocoBase 商业版授权按官网统一价格，可直接向伙伴一并采购。
     where: sec
   "067":
     en: Who owns the delivered code?
@@ -282,6 +338,7 @@ items:
     en: You do. Your business logic lives as clean source code in your repository, powered by NocoBase Core plugins, with code, Skills, knowledge, and support terms clearly defined.
     zh: 完全归你。业务逻辑全部是你仓库里的干净源码，通用能力由 NocoBase Core 插件提供；合同中会明确约定源码、Skills、知识库及维保权责。
     where: sec
+    unused: true
   "069":
     en: Can we switch partners or bring maintenance in-house later?
     zh: 以后能换伙伴，或者转由内部团队维护吗？
@@ -290,10 +347,12 @@ items:
     en: Anytime. Because the system is built on standard NocoBase Core with practices in Skills and context in the knowledge base, your own team or another partner can take over smoothly.
     zh: 随时可以。系统构建在标准的 NocoBase Core 之上，开发规范沉淀在技能中，业务上下文保存在知识库里，任何团队接手都无需从零摸索。
     where: sec
+    unused: true
   "071":
     en: Submit your requirements
     zh: 提交你的需求
     where: req
+    unused: true
   "072":
     en: Tell us about the system you want, and we’ll recommend partners by region, industry, and the services you need.
     zh: 说说你想做的系统，我们会按地区、行业和需要的服务，为你推荐合适的伙伴。
@@ -418,4 +477,234 @@ items:
   "099":
     en: Tell us about the system you want, your budget and timeline, and we’ll recommend a partner that fits your region and the services you need. You can also email partner@nocobase.com.
     zh: 说说你想做的系统、预算和时间，我们会按地区和需要的服务，为你推荐合适的合作伙伴。也可以直接写邮件到 partner@nocobase.com。
+    where: req
+    unused: true
+  "100":
+    en: Map your workflows, choose the right starting point on Solutions or NocoBase, and break delivery into phased milestones.
+    zh: 理清业务流程，选定从现成 Solution 还是从 NocoBase 起步，拆解为可分批上线的模块。
+    where: tint
+    unused: true
+  "101":
+    en: You do. Your business logic lives as clean source code in your repository, powered by NocoBase plugins, with code, Skills, knowledge, and support terms clearly defined.
+    zh: 完全归你。业务逻辑全部是你仓库里的干净源码，通用能力由 NocoBase 插件提供；合同中会明确约定源码、技能、知识库和维保权责。
+    where: sec
+  "102":
+    en: Anytime. Because the system is built on standard NocoBase with practices in Skills and context in the knowledge base, your own team or another partner can take over smoothly.
+    zh: 随时可以。系统建在标准的 NocoBase 上，开发规范写在技能里，业务背景存在知识库里，换谁接手都不用从头摸索。
+    where: sec
+  "103":
+    en: Find the right partner.
+    zh: 找到懂你行业的伙伴
+    where: pt-intro
+  "104":
+    en: Get it built and running.
+    zh: 把系统做出来、用起来
+    where: pt-intro
+  "105":
+    en: NocoBase partners know the platform and your industry. With their agent teams, they scope, build, test, and launch with you. The code and knowledge base are yours to keep.
+    zh: 合作伙伴熟悉 NocoBase，也懂你的行业，带着 Agent 团队和你一起梳理需求、开发、验收和上线。源码和知识库都归你。
+    where: pt-intro
+  "106":
+    en: When to bring in a partner
+    zh: 什么时候找伙伴
+    where: when
+  "107":
+    en: You want to build with AI, but the team isn’t ready yet.
+    zh: 想用 AI，但团队还没准备好。
+    where: when
+  "108":
+    en: Not enough developers
+    zh: 缺少开发人手
+    where: when
+  "109":
+    en: No in-house developers or delivery experience. A professional team leads the agents and gets the project done.
+    zh: 内部没有研发，或者缺工程交付经验，需要专业团队带着 Agent 把项目落地。
+    where: when
+  "110":
+    en: A tight deadline
+    zh: 要求快速上线
+    where: when
+  "111":
+    en: The business can’t wait. Start from a ready-made app or industry solution and go live within weeks.
+    zh: 业务等不起，想从现成的应用或行业方案起步，几周内用起来。
+    where: when
+  "112":
+    en: Complex integration or migration
+    zh: 集成和迁移复杂
+    where: when
+  "113":
+    en: You need to connect ERP, team chat, or existing databases, or move off a legacy system or NocoBase 2.
+    zh: 要打通 ERP、OA、钉钉、飞书或已有数据库，或者从旧系统、NocoBase 2 迁过来。
+    where: when
+  "114":
+    en: Growing your own team
+    zh: 想培养自己的团队
+    where: when
+  "115":
+    en: Learn on a real project how to brief agents, accept their work, and release it.
+    zh: 边做边学，让内部团队学会给 Agent 提需求、做验收和发版上线。
+    where: when
+  "116":
+    en: How it works
+    zh: 怎样合作
+    where: how
+  "117":
+    en: Partners run the agents. You make the calls.
+    zh: 伙伴带 Agent 团队干活，你来拍板。
+    where: how
+  "118":
+    en: Work in your own Studio, or in the partner’s and have it delivered to your repository. Progress, blockers, and release dates stay visible throughout.
+    zh: 项目可以在你的 Studio 里推进，也可以在伙伴的 Studio 里开发，再交付到你的仓库。进度、卡点和上线时间全程可见。
+    where: how
+  "119":
+    en: Describe
+    zh: 描述业务
+    where: how
+  "120":
+    en: You explain the workflow and pain points. The partner turns them into a phased plan.
+    zh: 你讲流程和痛点，伙伴整理成分批计划。
+    where: how
+  "121":
+    en: Agree
+    zh: 敲定方案
+    where: how
+  "122":
+    en: You confirm the business rules, scope, and acceptance criteria.
+    zh: 业务规则、范围和验收标准由你确认。
+    where: how
+  "123":
+    en: Build
+    zh: 开发检查
+    where: how
+  "124":
+    en: Agents write and test the code. The partner answers for quality.
+    zh: Agent 编码和测试，伙伴把关质量。
+    where: how
+  "125":
+    en: Accept
+    zh: 预览验收
+    where: how
+  "126":
+    en: You try it in a live preview and approve the release.
+    zh: 你亲手试用，通过后批准上线。
+    where: how
+  "127":
+    en: Hand over
+    zh: 交接维护
+    where: how
+  "128":
+    en: Code, skills, and knowledge live in your repository. Maintain it yourself or keep the partner on.
+    zh: 源码、技能和知识库都在你的仓库里，之后自己改，或继续请伙伴维护。
+    where: how
+  "129":
+    en: Environments, integration, migration, and release prep
+    zh: 环境、集成、迁移和发布准备
+    where: how
+  "130":
+    en: Writing your business rules into skills and the knowledge base
+    zh: 把业务规则写进技能和知识库
+    where: how
+  "131":
+    en: What partners do
+    zh: 伙伴能做什么
+    where: services
+  "132":
+    en: From scoping to support, every step is covered.
+    zh: 从需求到运维，都有人负责。
+    where: services
+  "133":
+    en: Scoping
+    zh: 需求规划
+    where: services
+  "134":
+    en: Map your workflows, choose between a ready-made app and the bare foundation, and split the work into releases.
+    zh: 理清业务流程，决定从现成应用还是从底座起步，拆成可以分批上线的模块。
+    where: services
+  "135":
+    en: Custom development
+    zh: 定制开发
+    where: services
+  "136":
+    en: Lead agent teams in Studio to build and test. You accept every change in a live preview.
+    zh: 在 Studio 里带 Agent 团队开发和测试，每次改动都由你在预览环境验收。
+    where: services
+  "137":
+    en: Integration
+    zh: 系统集成
+    where: services
+  "138":
+    en: Connect ERP, CRM, SSO, team chat, and external databases, with permissions enforced on the server.
+    zh: 对接 ERP、OA、SSO、企业微信、飞书、钉钉和外部数据库，权限在服务端控制。
+    where: services
+  "139":
+    en: Move from spreadsheets, legacy systems, or NocoBase 2. Scripts are verified in preview before the real run.
+    zh: 从表格、旧系统或 NocoBase 2 迁移。脚本先在预览环境验证，再正式执行。
+    where: services
+  "140":
+    en: On-site support
+    zh: 本地支持
+    where: services
+  "141":
+    en: Deploy, troubleshoot, and work through requirements with your teams in person.
+    zh: 在你所在的地区上门部署、排查问题，和业务部门当面沟通需求。
+    where: services
+  "142":
+    en: Operations and training
+    zh: 运维带教
+    where: services
+  "143":
+    en: Run deployment, backups, upgrades, and ongoing changes, or train your own team along the way.
+    zh: 负责私有部署、备份、升级和持续迭代，也可以边做边带出你自己的团队。
+    where: services
+  "144":
+    en: Questions &amp; answers
+    zh: 常见问题
+    where: faq
+  "145":
+    en: How is working with a partner different from working with NocoBase directly?
+    zh: 找伙伴和直接找 NocoBase 官方有什么区别？
+    where: faq
+  "146":
+    en: NocoBase provides the product, commercial licenses, and hands-on pilots. Partners handle implementation in your region and industry, including custom builds, integrations, migrations, and long-term care. Both can team up when needed.
+    zh: NocoBase 官方提供产品、商业授权和实战验证；伙伴深入你所在的地区和行业，提供定制开发、系统集成、数据迁移和长期维保。重点项目也可由原厂和伙伴联合服务。
+    where: faq
+  "147":
+    en: Get matched
+    zh: 匹配推荐
+    where: req
+  "148":
+    en: Tell us what you need. We’ll suggest 1–3 partners.
+    zh: 提交需求，为你推荐 1–3 家伙伴。
+    where: req
+  "149":
+    en: "We match by region, industry, and scope. When you talk to them, ask about three things:"
+    zh: 我们按地区、行业和服务范围筛选。沟通时建议问清：
+    where: req
+  "150":
+    en: Industry experience
+    zh: 行业经验
+    where: req
+  "151":
+    en: Do they have live systems in your industry, and can they demo one?
+    zh: 有没有同行业的上线案例，能不能现场演示。
+    where: req
+  "152":
+    en: Delivery
+    zh: 交付方式
+    where: req
+  "153":
+    en: Whose Studio will the work run in, and how are code and knowledge handed over?
+    zh: 在谁的 Studio 里开发，源码和知识库怎么移交。
+    where: req
+  "154":
+    en: Ongoing care
+    zh: 后续维保
+    where: req
+  "155":
+    en: What are the terms for operations, upgrades, and response times after launch?
+    zh: 上线后的运维、升级和响应时间怎么约定。
+    where: req
+  "156":
+    en: "Or email us directly at "
+    zh: "也可以直接发邮件至 "
     where: req

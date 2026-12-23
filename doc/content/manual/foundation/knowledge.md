@@ -43,7 +43,7 @@ With [Business agents](business-agents.md) enabled, agents automatically look up
 
 **Agent guardrails**: Agents inherit the caller's exact space and node rights, never see restricted or archived docs, cannot download raw binaries, and are capped at reading and submitting change proposals (default max 3 per run)—never editing, archiving, changing permissions, or approving proposals directly.
 
-## Setting up spaces with your Coding Agent
+## Prompt examples
 
 ```prompt
 Enable the Knowledge base and add it to the main navigation.

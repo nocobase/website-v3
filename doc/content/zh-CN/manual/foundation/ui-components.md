@@ -42,7 +42,7 @@ metaDescription: "了解 NocoBase 3 官方 UI 组件库（NocoBase UI Library）
 2. **按需拉取官方业务区块**：遇到审批进度条、文件预览、Agent 队列等复杂区块时，通过官方 Registry 与 MCP 检索并将源码拉进项目，同时补齐多语言翻译与路由。
 3. **接入真实接口并自由定制**：UI 区块只负责前端展示与交互（前端隐藏按钮不能替代服务端鉴权），Coding Agent 会将其接到真实后端接口与[角色与权限](roles-and-permissions.md)上，并按要求调整源码细节。
 
-## 用 Coding Agent 定制界面
+## 提示词示例
 
 ```prompt
 请给「采购合同」详情页加上审批进度条、审批历史和底部附件上传预览区：优先复用项目已有组件和 NocoBase UI Library 里的审批与文件组件，接上我们现有的合同审批和文件存储接口，并适配浅色和深色主题。

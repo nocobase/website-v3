@@ -71,7 +71,7 @@ Under **Settings › Roles & permissions**, select a role, open the **Portals** 
 
 Portals ship and upgrade as part of the host application rather than versioning separately. When upgrading the application database, only **installed** portals run incremental migrations; uninstalled portals remain untouched. Keep the source and migrations of disabled or uninstalled portals intact so future checks and reinstalls succeed cleanly.
 
-## Add portals with Coding Agent
+## Prompt examples
 
 Describe your business workspace in plain language and let your Coding Agent scaffold the portal, pages, and permissions:
 

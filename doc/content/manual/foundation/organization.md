@@ -42,9 +42,11 @@ Enabling the Enterprise organization plugin keeps existing departments and permi
 - **Excel bulk import**: Pre-validates the entire workbook before applying changes atomically—errors prevent partial writes and provide an annotated error file.
 - **Change log & export**: Automatically records every department, member, head, title, reporting-line, and import change, searchable by operator, date, and type with export support.
 
-## Permissions and Coding Agent
+## Admin permissions
 
 Under [Roles & permissions](roles-and-permissions.md), `department.read` grants read-only viewing of departments, titles, and reporting chains; `department.manage` grants structure edits, direct superiors, bulk import, and change-log viewing/export.
+
+## Prompt examples
 
 Beyond editing in the UI or uploading Excel, hand your existing org chart, CSV/Excel roster, or HR directory to your coding agent to import directly or wire into approvals and permissions:
 

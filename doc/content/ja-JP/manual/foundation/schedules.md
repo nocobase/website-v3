@@ -35,9 +35,11 @@ metaDescription: 定期バッチ、重複実行防止、マスク済み履歴と
 - **トランザクション対応メッセージブローカー（Message Broker / RabbitMQ）**：Outbox / Inbox パターンにより DB コミット後の確実なイベント配信と重複排除を保証します。Enterprise 版は RabbitMQ 連携を備え、パブリッシュ確認・自動再接続・デッドレターキューに対応します。
 - **並行ロックとレート制限（Concurrency）**：自動延長付きの名前付き分散ロック（二重課金や競合防止）とクラスター全体のレート制限を共有 Redis バックエンドで提供します。
 
-## 権限と Coding Agent による追加
+## 管理権限
 
 [ロールと権限](roles-and-permissions.md)でページアクセス権と `scheduler.schedules` の **View** / **Manage**（停止・手動実行・再実行・保持設定、機密操作）を分離し、すべての管理操作は[監査ログ](audit-logs.md)に記録されます。
+
+## プロンプト例
 
 ```prompt
 毎日午前 2 時（Asia/Tokyo）に動く受注突合の定期タスクを追加してください：

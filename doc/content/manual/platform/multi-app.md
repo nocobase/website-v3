@@ -99,7 +99,7 @@ Under **Settings › Roles & permissions**, open a role's **Applications** tab t
 - Once signed in via SSO, what a member can view or edit inside a child app is governed solely by that child app's own **Roles & permissions** (as seen in the switcher screenshot above).
 - Every hosted child app retains a local recovery sign-in entry so its initial administrator can bootstrap roles or recover access if platform SSO is unavailable.
 
-## Roll out with Coding Agent
+## Prompt examples
 
 Ask your Coding Agent in plain language to package, upload, and stage rollouts from your child repository:
 

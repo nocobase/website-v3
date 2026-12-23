@@ -33,9 +33,11 @@ Under **Personal settings › Account & security** (`/main/me/security`), member
 
 ![Personal settings › Account & security showing password change and active signed-in devices](/assets/manual/foundation/authentication-security.webp)
 
-## Permissions and Coding Agent
+## Admin permissions
 
 Under [Roles & permissions](roles-and-permissions.md), authentication administration separates page access from `authentication.settings` **View** and **Configure** (sensitive); both require a browser login session and reject API keys.
+
+## Prompt examples
 
 ```prompt
 Add Feishu SSO sign-in to this app. Allow only members already invited in Users to link and sign in (do not auto-create accounts), and show a Feishu sign-in button on the login page.

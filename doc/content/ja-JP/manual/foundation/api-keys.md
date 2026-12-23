@@ -61,7 +61,7 @@ curl -H "x-api-key: <your-api-key>" https://your-app.example.com/api/swagger
 | `403 KEY_SCOPE` | キーに操作が付与されていないか所有者が権限喪失。[権限チェック](roles-and-permissions.md)で確認 |
 | `403 KEY_HUMAN_ONLY` | ブラウザー人間限定の高リスク操作。API キーからは実行不可 |
 
-## Coding Agent による設定
+## プロンプト例
 
 業務エンドポイントは既定でスコープ付き API キーを拒否し、認可ガードとデータ方針を紐付けたものだけを開放します。
 

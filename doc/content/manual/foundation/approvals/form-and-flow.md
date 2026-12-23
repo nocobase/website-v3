@@ -1,11 +1,21 @@
 ---
-title: Forms, flows & online AI builder
+title: Forms, flows & builders
 metaDescription: "Learn how to build approvals in NocoBase 3: online AI building, form fields and business-table snapshots, server-enforced step field permissions, conditional branches, dynamic routing preview, and five approval modes."
 ---
 
 NocoBase 3 Approvals combines self-contained forms, direct links to your business tables, and dynamic routing driven by form values and organization structure. With Pro, admins can configure everything visually or build and iterate directly with the **online AI builder**; Community provides a complete read-only admin inspector for reviewing Git-delivered flows and configuring people.
 
-## Build and edit with online AI (Pro)
+## Visual builder (Pro)
+
+Open any approval workflow under **System settings › Approvals** to configure forms and flows directly in the visual designer:
+
+![Settings › Approvals visual designer showing the flow canvas, discount branches, step configuration panel, and simulation controls](/assets/manual/foundation/approvals-designer.webp)
+
+- **Design forms**: Add fields, defaults, and validation rules under **Form fields**, or import fields from existing business tables and preview the start form.
+- **Build flows visually**: Add approval, task, conditional branch, and CC steps on the canvas, and configure assignees, voting modes, field permissions, notifications, and hooks in the side panel. Switch between **Flowchart, Step list, Events, and Code** views anytime.
+- **Test before release**: Edits stay in a draft version so you can preview matched approvers, run simulated submissions, and compare version diffs before activating.
+
+## Online AI builder (Pro)
 
 You do not have to wire every field and branch by hand. Once your app has an enabled chat model and [Business Agents](../business-agents.md), administrators can build or update approvals right inside the designer using plain language:
 

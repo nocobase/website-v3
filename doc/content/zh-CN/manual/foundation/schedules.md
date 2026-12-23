@@ -35,9 +35,11 @@ metaDescription: 了解 NocoBase 定时任务的核心能力：周期性业务�
 - **事务性消息代理（Message Broker / RabbitMQ）**：用于高可靠跨模块事件投递与外部系统集成，内置 Outbox / Inbox 模式保证数据库事务提交后才发消息且重复投递只处理一次；企业版提供 RabbitMQ 集成，内置发布确认、断线重连与死信队列支持。
 - **并发锁与限流（Concurrency）**：提供跨实例的命名互斥锁（自动续期，防止并发重复扣款或生成重复单据）与全局接口限速；集群部署下通过共享 Redis 后端承载。
 
-## 权限与 Coding Agent 接入
+## 后台权限
 
 在[角色与权限](roles-and-permissions.md)中，定时任务拆分为页面访问权与 `scheduler.schedules` 的 **查看**、**管理**（启停、立即执行、重跑、改保留策略，敏感操作），所有管理操作写入[审计日志](audit-logs.md)。
+
+## 提示词示例
 
 需要新增周期性业务任务时，直接告诉 Coding Agent 时间规则、业务逻辑与容错要求：
 

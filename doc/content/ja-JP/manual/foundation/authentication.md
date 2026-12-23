@@ -33,9 +33,11 @@ metaDescription: NocoBase が対応するログイン方式（パスワード、
 
 ![Personal settings › Account & security：パスワード変更とログイン済み端末の管理画面](/assets/manual/foundation/authentication-security.webp)
 
-## 権限と Coding Agent による導入
+## 管理権限
 
 [ロールと権限](roles-and-permissions.md)でページアクセス権と `authentication.settings` の **View / Configure**（機密操作）を分離しており、いずれもブラウザーセッション限定（API キー不可）です。
+
+## プロンプト例
 
 ```prompt
 このアプリに Feishu SSO ログインを追加してください。「ユーザー」で招待済みのメンバーだけが連携してログインできるようにし（自動アカウント作成は禁止）、ログイン画面に Feishu ログインボタンを表示してください。

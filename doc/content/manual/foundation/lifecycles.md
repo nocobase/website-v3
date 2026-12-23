@@ -25,7 +25,7 @@ NocoBase ships a single-record lifecycle engine in the open-source foundation, p
 - **Approvals**: Human review steps on a record (sequential, unanimous, any-one, delegation, CC); an approval can serve as one stage inside a lifecycle.
 - **Scheduled jobs**: Recurring batch maintenance or sync jobs (such as daily reconciliation); see [Scheduled jobs](schedules.md).
 
-## Set up with Coding Agent
+## Prompt examples
 
 Lifecycles do not use a fixed admin screen—your coding agent declares them in code via Skills and renders status indicators, available actions, and transition history directly on your business detail page:
 

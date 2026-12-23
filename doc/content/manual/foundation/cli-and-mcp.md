@@ -77,7 +77,7 @@ nocobase-app update
 - **Identical permission enforcement**: Running `list` as an admin vs. a specialist returns the exact same row scope they see in the browser; `humanOnly` and externally restricted actions never appear in the command tree and are rejected server-side.
 - **Script-friendly primitives**: `--json` returns a consistent envelope with standard exit codes (`0` ok, `1` runtime/server error, `2` usage error); idempotent write commands support `--operation-key <key>` and `--dry-run`.
 
-## Extend commands with Coding Agent
+## Prompt examples
 
 ```prompt
 Expose list, get, create, and update-notes operations for sales orders to the App CLI and MCP clients so the team can look up and log notes from their terminal or local AI tools.

@@ -42,7 +42,7 @@ You do not need to memorize component names or run install commands manually:
 2. **Pull official blocks on demand**: Searches the `@nocobase` registry via MCP when a feature needs blocks such as approval timelines, file previews, or an agent queue, then copies the source in and wires routes and translations.
 3. **Connect real APIs and customize freely**: UI blocks handle presentation and interaction only (hiding a button never replaces server authorization). Your Coding Agent wires them to real APIs and [roles and permissions](roles-and-permissions.md) and adapts the source to fit your workflow.
 
-## Customize UI with Coding Agent
+## Prompt examples
 
 ```prompt
 Add an approval progress bar, approval timeline, and file upload/preview section to the Purchase Contract detail page. Reuse existing app components and the approval/file blocks from NocoBase UI Library, wire them to our contract approval and file storage APIs, and support both light and dark themes.

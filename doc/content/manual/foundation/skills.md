@@ -11,7 +11,7 @@ metaDescription: "Manage versioned Agent Skills packages in NocoBase 3: understa
 
 ## How skills attach to business agents
 
-New administrators often look inside **System settings › AI › Agents** for a per-agent skill checklist. In NocoBase 3, **individual agent detail pages do not attach skills one by one**. Instead, skills attach by **scope** in two ways:
+In NocoBase 3, skills are not toggled one by one on each agent detail page. Instead, they apply by **scope** in two ways:
 
 1. **One-click Global attachment (applies to every online agent)**:
    Open any skill's detail page and turn on **Global attachment** under **Attachments** (saves immediately). From that moment on:
@@ -46,7 +46,7 @@ Skills follow the open **Agent Skills** directory standard and support both live
 - **[Skills](skills.md)**: Rules and procedures telling agents *how to work* (approval checklists, reply guardrails, output formats, helper scripts), read on demand according to scope and description.
 - **[Knowledge base](knowledge.md)**: Reference documentation for both *people and agents to search* within permissions (company policies, product manuals, PDF/Office files), retrieved and cited on demand.
 
-## Manage skills with Coding Agent
+## Prompt examples
 
 ```prompt
 Create a business skill named order-approval-check instructing our Approval Agent to verify, in order, whether the discount exceeds 15%, whether the customer has invoices overdue by more than 30 days, and whether inventory meets the delivery date, returning a structured Summary / Risks / Recommendation block and never approving or rejecting on the approver's behalf.

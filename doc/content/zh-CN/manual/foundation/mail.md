@@ -59,7 +59,7 @@ metaDescription: 在 NocoBase 中连接 Gmail、Microsoft 365 或任意 IMAP/SMT
 - **运行配置**：在线调整自动同期间隔（默认 `5` 分钟）、单批拉取数（默认 `100` 封）、日志保留天数（默认 `90` 天）与 **即时接收新邮件**（Gmail / Microsoft 365 需公网 HTTPS Webhook 与推送密钥）。多实例[集群部署](../operations/cluster/overview.md)下应配置共享 Redis 队列（`MAIL_JOBS`）。
 - **权限隔离**：[角色与权限](roles-and-permissions.md)将邮箱拆为 `mail.workspace`（使用 / 发送邮件）、`mail.team`（查看 / 处理）、`mail.admin`（查看 / 管理后台任务）与 `mail.settings`（修改服务商与运行配置，敏感操作）。后台运维权限与阅读跨成员正文权限完全隔离。
 
-## 用 Coding Agent 接入
+## 提示词示例
 
 ```prompt
 在客户和订单详情页增加「往来邮件」区块：按客户公司域名展示当前成员已同步的往来邮件，支持直接套用邮件模板带入订单号和客户名发信，并确保普通成员只能看到自己邮箱的邮件。

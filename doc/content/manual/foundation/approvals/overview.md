@@ -3,7 +3,7 @@ title: Overview
 metaDescription: "Overview of NocoBase 3 Approvals (Community and Pro): visual design, online AI building, Git delivery, approval center vs. admin management, edition boundaries, and core safety guarantees."
 ---
 
-NocoBase 3 includes built-in enterprise **Approvals**: self-contained forms linked to your business data, dynamic routing by organization structure and business rules, server-enforced per-step field permissions, and **immutable versioning**—changing an approval rule never disrupts requests already in progress.
+NocoBase 3 includes built-in enterprise **Approvals**: self-contained forms linked to your business data, dynamic routing by organization structure and business rules, server-enforced per-step field permissions, and versioned releases—publishing a new version does not affect requests already in progress.
 
 ![Settings › Approvals designer showing the active version, Ask Agent, Simulate submission, discount-based branches, and step reviewer configuration](/assets/manual/foundation/approvals-designer.webp)
 
@@ -41,6 +41,6 @@ Community ships the complete runtime engine, approval center, and read-only admi
 ## Guide map
 
 1. **[Approval center & daily tasks](participate.md)**: End-user and reviewer guide—the five views, handling actions, withdraw vs. cancel, transfers/add signers/reassignment, Agent pre-review, printing, and export.
-2. **[Forms, flows & online AI builder](form-and-flow.md)**: Admin builder guide—building with online AI, form design and business table snapshots, per-step field permissions, dynamic routing preview, and five approval modes.
+2. **[Forms, flows & builders](form-and-flow.md)**: Admin builder guide—building with online AI, form design and business table snapshots, per-step field permissions, dynamic routing preview, and five approval modes.
 3. **[Versioning, testing & release](versions-and-release.md)**: Release guide—version lifecycle, open-request isolation, simulation, automated tests, version diff, one-click rollback, and Git delivery collaboration.
 4. **[Notifications, hooks & operations](notifications-and-operations.md)**: Integration and ops guide—8 notification events and 3-tier overrides, pre-submit checks and reliable external writeback, personal delegation, bulk handover, approver replacement, and permissions/audit.

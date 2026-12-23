@@ -41,7 +41,7 @@ Open **System settings › File storage** (`/main/settings/file-storage`) for a 
 - **Deleting records keeps physical files by default**: Removing an attachment record deletes metadata only to prevent accidental data loss; explicit object cleanup is handled per feature when needed.
 - **Admin permissions**: Under [Roles & permissions](roles-and-permissions.md), viewing this screen requires **File storage** page access and **View**; running checks also requires **Check storage**.
 
-## Set up with Coding Agent
+## Prompt examples
 
 ```prompt
 Add an Alibaba Cloud OSS disk as the default storage in config.yml (using placeholder credentials and oss-cn-hangzhou), raise the per-file limit to 50 MB, and keep the existing local disk so old files stay accessible.

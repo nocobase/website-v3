@@ -35,9 +35,11 @@ Alongside recurring scheduled jobs, NocoBase provides three complementary backgr
 - **Transactional message broker (`Message Broker` / RabbitMQ)**: Deliver reliable cross-module events and external integrations with built-in Outbox / Inbox guarantees (published only after database commit, deduplicated on delivery). Enterprise includes RabbitMQ integration with publisher confirms, auto-reconnect, and dead-letter queues.
 - **Concurrency locks & rate limiting (`Concurrency`)**: Named distributed locks with automatic renewal (preventing duplicate charges or race conditions) and cluster-wide rate limits backed by shared Redis.
 
-## Permissions and Coding Agent
+## Admin permissions
 
 Under [Roles & permissions](roles-and-permissions.md), Schedules splits page access from `scheduler.schedules` **View** and **Manage** (pause, run now, rerun, retention—sensitive), with all management actions recorded in [Audit logs](audit-logs.md).
+
+## Prompt examples
 
 ```prompt
 Add a daily order reconciliation scheduled job running at 2:00 AM Asia/Shanghai:

@@ -57,7 +57,7 @@ When someone reports missing records—or when auditing an API key or a newly bu
 - **Check access**: Pick any member, system key, or personal key to inspect effective permissions and page/operation consistency (such as a page allowed without its view operation). Click **Why?** on any item to trace exact roles, data rules, or `humanOnly` blocks.
 - **Configuration health**: Scans for stale grants, unmounted resources, or untitled routes.
 
-## Declare permissions with Coding Agent
+## Prompt examples
 
 Pages without declared permissions default to system administrators only, row scopes compile into database queries, and `pnpm nocobase authorization check` statically catches missing guards:
 

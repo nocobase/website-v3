@@ -7,7 +7,7 @@ NocoSupport's deadlines follow the services customers buy. The service catalog r
 
 ## Service catalog
 
-Manage services in **System settings › Business configuration › Service catalog**. Each service has:
+Manage services in **System settings › Service catalog**. Each service has:
 
 | Setting | Description |
 | --- | --- |
@@ -27,7 +27,7 @@ A new installation has no services, and the first one you create becomes the def
 
 Changing the targets affects only tickets created afterwards; changing At risk applies at once to tickets that are not done.
 
-![The service catalog, listing three services with their working hours and the number of companies using each](/assets/apps/support/services.png)
+![The service catalog, listing three services with their working hours and the number of companies using each](/assets/apps/support/services.webp)
 
 ## The three targets
 
@@ -48,4 +48,4 @@ The two response targets keep counting while the ticket is paused (waiting on th
 
 When a ticket is at risk or overdue, the system notifies its owner (**SLA due soon**, **SLA overdue**). Overdue tickets can also be pushed to your team's chat group; see [Ticket push](ticket-push.md).
 
-Tickets that wait on the customer too long have their own reminder: when a ticket stays in Waiting on customer longer than the set number of days, its owner is reminded, and a few days later it is closed automatically; see [Workflows](workflows.md).
+Tickets that wait on the customer too long have their own reminder: when a ticket stays in Waiting on customer longer than the set number of days, its owner is reminded, and a few days later it is closed automatically; see [Ticket rules](ticket-rules.md).

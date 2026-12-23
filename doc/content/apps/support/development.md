@@ -19,7 +19,8 @@ General capabilities such as permissions, agents, the knowledge base, notificati
 | The knowledge plugin | The help center and internal spaces, and external documents |
 | The mail plugin | Sending and receiving through support mailboxes |
 | The notification plugins | The Inbox and ticket push |
-| The lifecycle library | The statuses and transitions of tickets, tasks and approvals, and the diagrams on the Workflow management page |
+| The lifecycle library | The statuses and transitions of tickets and tasks |
+| The approvals plugin | The approval flow, its records and its notifications |
 | Scheduled jobs | Mail checks, SLA reminders, tickets waiting on the customer, external document sync, weekly insights |
 | The file and i18n plugins | Attachments, and the 12 interface languages |
 | The demo mode plugin | Generating, resetting and write-protecting the data of the public demo site |
@@ -59,7 +60,8 @@ server/
   providers/support*.ts        Services and their lifecycle, and what connects to each plugin
   providers/support-agents/    The Agent's capabilities: triage, finding the same problem, investigation, summaries, drafts, auto-reply, translation, insights, the ticket assistant
   routes/support/              Business endpoints under /api; integration.ts is the API for customer systems
-  lifecycles/                  Status transition definitions for tickets, tasks and approvals
+  lifecycles/                  Status transition definitions for tickets and tasks
+approvals/support-request/     The approval flow: fields, steps, permissions and what happens after a decision
 ai/skills/                     SKILL.md of the built-in skills
 ai/evals/                      The eval set of each skill
 cli/commands/                  Commands the application owns: evaluations and demo replay

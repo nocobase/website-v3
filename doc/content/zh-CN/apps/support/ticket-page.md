@@ -5,7 +5,7 @@ description: 在 NocoSupport 的工单页上阅读时间线、回复客户、写
 
 打开一张工单，左边是工单列表，中间是时间线和回复框，右边是工单的属性和关联内容。窗口较窄时，右侧栏收起，点击顶栏的**详情**展开。
 
-![一张工单：中间是时间线和摘要，右侧是属性、客户、同类工单和 SLA](/assets/apps/support/zh-CN/ticket-page.png)
+![一张工单：中间是时间线和摘要，右侧是属性、客户、同类工单和 SLA](/assets/apps/support/zh-CN/ticket-page.webp)
 
 ## 时间线
 
@@ -44,8 +44,8 @@ description: 在 NocoSupport 的工单页上阅读时间线、回复客户、写
 | 属性 | 状态、优先级、标签、负责人、参与人、服务、SLA，以及合并进来的工单 |
 | 客户 | 公司、联系人和这张工单使用的服务。可以点击**选择服务**换一个服务；服务已过期时，SLA 仍按它计算 |
 | 同类工单 | [找同类工单](triage-and-grouping.md#找同类工单)找到的**在报同一件事的工单**和**可能相关**的工单 |
-| 任务 | 关联的任务和外部事项：新建任务、关联已有任务，或**从集成添加** GitHub、Linear、Jira、NocoBase Studio 上的事项；见[任务与审批](tasks-and-approvals.md) |
-| 审批 | 这张工单上的审批，可以**新建审批**，例如退款或延长服务期 |
+| 任务 | 关联的任务和外部事项：新建任务、关联已有任务，或**从集成添加** GitHub、Linear、Jira、NocoBase Studio 上的事项；见[任务与外部事项](tasks-and-approvals.md) |
+| 审批 | 这张工单上的审批，可以**新建审批**，例如退款或延长服务期，见[审批](approvals.md) |
 
 SLA 显示还剩多久或已超时多久，以及首次响应、下次响应和解决各自是否达成；见[服务与 SLA](services-and-sla.md)。
 

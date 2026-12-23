@@ -11,7 +11,7 @@ Open **Knowledge gaps** in the sidebar. **Open** lists the questions not yet fil
 
 After you write the answer into the knowledge base, click **Mark resolved**. If it was not filled in properly, you can **Reopen** it.
 
-![The Knowledge gaps page, listing open questions and the advice on what to add](/assets/apps/support/knowledge-gaps.png)
+![The Knowledge gaps page, listing open questions and the advice on what to add](/assets/apps/support/knowledge-gaps.webp)
 
 ## Advice on what to add
 

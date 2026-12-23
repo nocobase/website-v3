@@ -16,7 +16,7 @@ NocoSupport 面向客户是企业的公司：每张工单都属于一家公司�
 
 公司的详情页有**联系人**、**服务**、**工单**、**任务**和**附件**几个标签。
 
-![公司页面，包含这家公司的工单列表和公司资料](/assets/apps/support/zh-CN/company.png)
+![公司页面，包含这家公司的工单列表和公司资料](/assets/apps/support/zh-CN/company.webp)
 
 ## 联系人
 

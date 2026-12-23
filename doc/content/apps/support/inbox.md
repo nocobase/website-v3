@@ -1,27 +1,35 @@
 ---
-title: "Inbox"
-description: "What NocoSupport notifies you about in the Inbox: ticket assignments, new customer messages, SLA at risk and overdue, tasks and approvals, the Agent handing over to a person, and more, and how to choose the channels you receive notifications on."
+title: Inbox
+description: Read and handle the notifications NocoSupport sends you, see what you are notified about, and choose the channels you receive them on.
 ---
 
-The **Inbox** in the top bar collects the notifications sent to you; the number on the button is how many are unread. Select one to open the ticket, task or approval it is about.
+Changes that need your attention, such as a ticket assigned to you or an SLA about to be missed, reach you in the **Inbox**.
 
-![The Inbox, listing unread ticket reminders and approval notifications](/assets/apps/support/inbox.png)
+![The Inbox, with the list of notifications on the left and the ticket a notification is about on the right](/assets/apps/support/inbox.webp)
+
+## Read and handle notifications
+
+The Inbox button at the top right shows how many notifications are unread; click it for a quick look. On the full page, you can switch between **Unread** and **All**, filter by type, or click **Mark all as read**.
+
+Select a notification to see what it is about beside the list: for a ticket, its status, priority, company, owner, SLA and recent activity. **Open ticket** takes you to the ticket. You can mark a notification as unread again, or delete it. J and K move through the list, and Enter opens the notification.
 
 ## What you are notified about
 
-| Category | Notifications |
+| Type | You are notified when |
 | --- | --- |
-| Tickets | A ticket assigned to you; a new customer message on your ticket; a customer who has not replied for a long time; SLA due soon; SLA overdue; a task on your ticket completed; a reply not delivered |
-| Tasks | A task assigned to you; someone @mentions you in a task; a task can no longer read its linked issue |
-| Approvals | An approval waiting on you; an approval you started is decided; a new comment on an approval |
-| Agent | The Agent could not work; an automatic reply hands over to a person |
-| Channels and knowledge | A chat group waits to be bound; external document sync failed |
+| Tickets | a ticket is assigned to you; a customer writes on a ticket you own or take part in; a customer has not replied for days; an SLA target is due soon or overdue; a task on your ticket is completed; your reply could not be delivered |
+| Tasks | a task is assigned to you; someone @mentions you in a task; a task can no longer read its linked issue |
+| Approvals | an approval waits for your decision; an approval you requested is approved, rejected or returned |
+| Agent | the Agent could not work; the Agent hands a ticket over to a person |
+| Channels and documents | a chat group waits to be bound; external documents failed to sync |
 
-Ticket notifications go to the ticket's owner, so tickets without an owner should be assigned or claimed quickly. Unclaimed tickets can be pushed to your team's group as a reminder; see below.
+Except for new customer messages, ticket notifications go only to the ticket's owner, so assign or claim tickets without an owner quickly.
 
 ## Choose the channels you receive on
 
-The Inbox is always on. Each person can choose other channels for each kind of notification, such as email, in **Personal settings › Notifications** in the account menu at the top right. Which channels are available depends on what the administrator has set up in **System settings › Communications › Notifications**.
+Notifications always reach the Inbox. Once an administrator has set up other channels, such as email, each person can choose under **Personal settings › Notifications** which of them to use for each kind of notification.
+
+The channels, the notification templates and the delivery log are in **System settings › Notifications**.
 
 ## Push to your team's group
 

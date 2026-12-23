@@ -16,7 +16,7 @@ Each row of the company list shows the company's open tickets, colored by the mo
 
 A company's detail page has the tabs **Contacts**, **Services**, **Tickets**, **Tasks** and **Attachments**.
 
-![A company page with the company's ticket list and its details](/assets/apps/support/company.png)
+![A company page with the company's ticket list and its details](/assets/apps/support/company.webp)
 
 ## Contacts
 

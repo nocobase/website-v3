@@ -5,11 +5,11 @@ description: "NocoSupport's web form is a public page that needs no account: vis
 
 The **Web form** lets people without a portal account submit questions too: a public "contact support" page where visitors fill in **Name**, **Email**, **Company**, **Subject** and **How can we help?**, then submit. The form does not support attachments.
 
-![The public web form, with fields for name, email, company, subject and question](/assets/apps/support/web-form.png)
+![The public web form, with fields for name, email, company, subject and question](/assets/apps/support/web-form.webp)
 
 ## Open the form
 
-In the **Ticket channels** group of **System settings › Business configuration › Connections**, open **Web form**:
+In the **Ticket channels** group of **System settings › Connections**, open **Web form**:
 
 1. In **Form settings**, choose the **Mailbox that answers**. People who fill in the form can get replies only by email, so first [connect a support mailbox](mail.md#connect-a-support-mailbox).
 2. Turn on **Open the form**. The form is closed by default.

@@ -7,7 +7,7 @@ NocoSupport's Agent does the groundwork on tickets for your team: triage, findin
 
 The Agent is on by default, and so is every capability except [auto-reply](auto-reply.md). But a new installation has no model yet, and the Agent does not work until you choose one; the top of the page says **No AI model yet**. The same happens when the chosen model's service is disabled or removed: the Agent pauses, queues nothing and offers nothing, and the top of the page says **The chosen model is not available**. It resumes by itself once the service is enabled again or another model is chosen. While the Agent is off or has no available model, tickets, channels, SLA and everything else work as usual, only without the AI parts.
 
-![The Agent page, with the model, working language, background and each capability](/assets/apps/support/agents.png)
+![The Agent page, with the model, working language, background and each capability](/assets/apps/support/agents.webp)
 
 ## Basics
 

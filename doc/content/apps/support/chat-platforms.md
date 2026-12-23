@@ -7,7 +7,7 @@ Many business customers are used to reaching you in a shared chat group. Once yo
 
 ## Connect a platform
 
-In the **Ticket channels** group of **System settings › Business configuration › Connections**, choose a platform, follow the steps on the page to create an app or bot on the platform, then fill in its credentials and save. Each platform needs different credentials:
+In the **Ticket channels** group of **System settings › Connections**, choose a platform, follow the steps on the page to create an app or bot on the platform, then fill in its credentials and save. Each platform needs different credentials:
 
 | Platform | What you fill in |
 | --- | --- |
@@ -34,7 +34,7 @@ Once connected, the platform appears under **Support › Channels** in the sideb
 
 When someone speaks in a group, the system looks for a contact with that name at the company, and creates a new contact if none is found. The ticket is recorded under the person who actually asked.
 
-![The Lark / Feishu group list, showing the company each group is bound to and its tickets, with one group waiting to be bound](/assets/apps/support/channels-feishu.png)
+![The Lark / Feishu group list, showing the company each group is bound to and its tickets, with one group waiting to be bound](/assets/apps/support/channels-feishu.webp)
 
 ## Reply limits
 

@@ -9,7 +9,7 @@ The **Ticket assistant** is your conversation with the Agent on a ticket. Click 
 - Turn what we have found so far into a note.
 - Help me draft a GitHub issue that describes this bug.
 
-![The ticket assistant open on a ticket, with suggested questions](/assets/apps/support/ticket-assistant.png)
+![The ticket assistant open on a ticket, with suggested questions](/assets/apps/support/ticket-assistant.webp)
 
 ## What it can do
 

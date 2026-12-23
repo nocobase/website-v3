@@ -20,7 +20,7 @@ description: NocoSupport 的工单渠道总览：Connections 页面的分组，�
 
 ## 连接页面
 
-所有渠道都在 **系统设置 › 业务配置 › 连接**中设置，页面按用途分组：
+所有渠道都在 **系统设置 › 连接**中设置，页面按用途分组：
 
 | 分组 | 内容 |
 | --- | --- |
@@ -31,7 +31,7 @@ description: NocoSupport 的工单渠道总览：Connections 页面的分组，�
 
 点击一张卡片打开这个连接的页面：顶部是状态和启用开关，下面的标签依次是连接本身、它的各项功能（例如会话、通知）和运行记录。设置连接需要主管权限。
 
-![连接页面，列出客户工单中心、邮件、网页表单、各聊天平台和 API 接入](/assets/apps/support/zh-CN/connections.png)
+![连接页面，列出客户工单中心、邮件、网页表单、各聊天平台和 API 接入](/assets/apps/support/zh-CN/connections.webp)
 
 ## 侧栏中的渠道
 

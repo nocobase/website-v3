@@ -7,7 +7,7 @@ When a new ticket comes in, the Agent does three things in turn: **Ticket triage
 
 ## Ticket triage
 
-Ticket triage reads the ticket's title and content, picks suitable tags from those that already exist in **System settings › Business configuration › Tags**, and sets the priority. The priority brings the matching SLA targets with it.
+Ticket triage reads the ticket's title and content, picks suitable tags from those that already exist in **System settings › Tags**, and sets the priority. The priority brings the matching SLA targets with it.
 
 - Triage results take effect directly. The timeline gets a line starting with "Ticket triage" that gives the reason.
 - Triage does not overwrite tags and priorities a support agent changed by hand, and a value someone changed is not proposed again on that ticket.
@@ -35,7 +35,7 @@ Decisions people make are remembered: a ticket marked not the same problem is no
 
 Groups are visible to everyone who can see their tickets; each person sees only the tickets they may view. The top issues in [Insights](insights.md#top-issues) are counted by these groups too.
 
-![Similar tickets in a ticket's right pane, listing a possibly related ticket and the reason](/assets/apps/support/similar.png)
+![Similar tickets in a ticket's right pane, listing a possibly related ticket and the reason](/assets/apps/support/similar.webp)
 
 ## Acceptance
 

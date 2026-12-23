@@ -5,7 +5,7 @@ description: NocoSupport's ticket views, filters and sorting, the five ticket st
 
 Tickets are the center of NocoSupport: a question a customer sends from any channel becomes a ticket, and everything after it, the messages, notes, tasks and approvals, hangs on that ticket. To work on a ticket, see [Working on a ticket](ticket-page.md).
 
-![The ticket list with a ticket open on the right, its timeline showing triage changes, an investigation note and the summary](/assets/apps/support/tickets.png)
+![The ticket list with a ticket open on the right, its timeline showing triage changes, an investigation note and the summary](/assets/apps/support/tickets.webp)
 
 ## Ticket views
 
@@ -45,7 +45,7 @@ Statuses change mainly through these actions:
 - When a resolved ticket gets a customer reply within the reopening period, it reopens by itself.
 - When a ticket waits on the customer too long, the system first reminds the owner, then closes it by itself.
 
-The reopening period and the days before the reminder and before automatic closing are set in [Workflows](workflows.md). They are 7, 3 and 7 days by default.
+The reopening period and the days before the reminder and before automatic closing are set in [Ticket rules](ticket-rules.md). They are 7, 3 and 7 days by default.
 
 ## Priority
 
@@ -68,7 +68,7 @@ Support agents can work on every ticket, not only the ones they own.
 
 ## Auto-assignment
 
-A ticket created without an owner is assigned automatically by **System settings › Business configuration › Assignment rules**: enabled rules are checked in order, and the first rule that matches decides who gets it.
+A ticket created without an owner is assigned automatically by **System settings › Assignment rules**: enabled rules are checked in order, and the first rule that matches decides who gets it.
 
 - **Conditions**: service, tag, channel, priority, and the time when the rule applies (days of the week and hours, which can span midnight).
 - **Method**: one person, taking turns within a group, or whoever has the fewest open tickets.

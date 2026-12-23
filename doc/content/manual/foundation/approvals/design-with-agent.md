@@ -77,6 +77,7 @@ The online Agent works as you and never has more permission than you do.
 - Use a version, or enable or disable an approval.
 - Import an approval, or delete an approval or version.
 - View or handle requests other people submitted.
+- Carry out a task handover. When given the permission, it can only preview the to-dos to be handed over.
 
 Someone with permission does these. The Agent tells them which page to open.
 

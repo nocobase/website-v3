@@ -35,7 +35,7 @@ description: 承認のコマンドライン、config.yml の設定項目と環�
 | 配信記録 | `approvals deliveries list` |
 | 承認申請 | `approvals documents list`、`get`、`events list`、`terminate` |
 
-プロフェッショナル版で加わるコマンド。オンラインエージェントもこれらを使って作業します。
+プロフェッショナル版で加わるコマンドは次のとおりです。オンラインエージェントもこれらを使って作業しますが、`import`、`retry-external-sync`、`tasks list`、`handover` を実行できるのは人だけです。
 
 | グループ | コマンド |
 | --- | --- |
@@ -53,9 +53,9 @@ nocobase-app approvals versions get expense-claim 2 --json
 nocobase-app approvals versions env set expense-claim 2 --revision 0 --nodes '{"mgr":{"users":["<ユーザー ID>"]}}'
 ```
 
-`people list` には「Configure approval participants」または「Manage approvals」の権限が必要です。`versions env set` には「Configure approval participants」が必要で、現在のバージョンの担当者を変更する場合は「Manage approval flows」も必要です。`--revision` には `versions get` が返す `revision` を指定します。`--nodes` にはノードのキーごとにユーザー ID を書きます。`--file` で JSON ファイルから読み込むこともできます。
+`people list` には「Configure approval participants」の権限が必要です。コミュニティ版では「Manage approvals」でも使えます。`versions env set` には「Configure approval participants」が必要で、現在のバージョンの担当者を変更する場合は「Manage approval flows」も必要です。`--revision` には `versions get` が返す `revision` を指定します。`--nodes` にはノードのキーごとにユーザー ID を書きます。`--file` で JSON ファイルから読み込むこともできます。
 
-プロフェッショナル版では、インポート、バージョンの使用、承認の有効化、削除、承認申請の処理を行う API は、エージェントからの呼び出しを拒否します。ToDo の引き継ぎは例外です。コミュニティ版では、エージェントに該当する権限が付与され、代わりに作業する相手もその権限を持つ場合、バージョンの使用、承認の有効化、削除、終了ができますが、申請や承認申請の処理はできません。
+プロフェッショナル版では、リスクの高い承認操作は必ず人が実行します。インポート、バージョンの使用、承認の有効化と無効化、削除、承認申請の閲覧と処理を行う API は、エージェントからの呼び出しを拒否します。ToDo の引き継ぎも人が実行し、権限を付与されたエージェントにできるのは `preview-handover` によるプレビューだけです。コミュニティ版では、エージェントに該当する権限が付与され、代わりに作業する相手もその権限を持つ場合、バージョンの使用、承認の有効化、削除、終了ができますが、申請や承認申請の処理はできません。
 
 ## アプリと一緒にビルドしてインポートする
 
@@ -169,12 +169,12 @@ export default approvals;
 | | Manage approval flows（`manage`） | 承認の新規作成と設計、フックとカスタムページのコードの記述、テストの実行、バージョンのインポートと使用、承認の有効化と無効化。ロールエディターでは高リスクと表示され、システム管理者に相当する | エージェントに個別に付与する必要がある。付与後はバージョンを変更できるが、バージョンの使用と承認の有効化・無効化は人のみ |
 | | Configure approval participants（`configure`） | まだ申請されていないバージョンにこの環境のユーザーを指定する。定義をインポートでしか変更できない環境でも可能。現在のバージョンの担当者を変更するには「Manage approval flows」も必要 | 個別に付与すれば可 |
 | | Delete approval flows（`delete`） | 未使用で現在のバージョンではないバージョンを削除し、承認申請がない承認を削除する | 人のみ |
-| 承認（`approvalFlows.documents`） | View all approvals（`view`） | 承認管理の **Items** タブを開き、すべての承認申請とその詳細を閲覧する | — |
+| 承認（`approvalFlows.documents`） | View all approvals（`view`） | 承認管理の **Items** タブを開き、すべての承認申請とその詳細を閲覧する | 選択できるが、ToDo の引き継ぎのプレビューにのみ使われる。承認申請の閲覧は人のみ |
 | | Manage approvals（`manage`） | 承認申請を終了し、管理者に許可されたカスタム操作を実行する。プロフェッショナル版では、管理者としての転送、処理者の指定、外部同期の再試行もできる | 人のみ |
 
 「Follow current user (business operations only)」を選んだオンラインエージェントには承認管理の権限がまったくなく、閲覧も担当者の設定もできません。必要な権限はエージェントの「Custom scope」で 1 つずつ選びます。その場合も、現在のユーザー自身の権限を超えることはありません。[オンラインエージェントの権限と制限](../../../manual/foundation/approvals/design-with-agent.md#オンラインエージェントの権限と制限)を参照してください。
 
-プロフェッショナル版は、この 2 つの業務に ToDo の引き継ぎ（エージェントにも付与可能）や個人の承認委任の設定などの独自のアクションを追加します。「Manage approval flows」を持つユーザーやその代わりに操作するエージェントは、承認のトランザクション内でシステムレベルのデータベース権限で動作するフックを書けるため、この権限はシステム管理者にのみ付与します。デザイナーでロールによって処理者を選ぶとき、ロールの一覧は承認専用の API から取得されるため、追加の「ユーザーの閲覧」やロール設定の権限は不要です。
+プロフェッショナル版は、この 2 つの業務に ToDo の引き継ぎや個人の承認委任の設定などの独自のアクションを追加します。「Hand over tasks」と「View all approvals」の両方を付与されたエージェントも、引き継ぎのプレビューしかできず、実行は必ず人が行います。「Manage approval flows」を持つユーザーやその代わりに操作するエージェントは、承認のトランザクション内でシステムレベルのデータベース権限で動作するフックを書けるため、この権限はシステム管理者にのみ付与します。デザイナーでロールによって処理者を選ぶとき、ロールの一覧は承認専用の API から取得されるため、追加の「ユーザーの閲覧」やロール設定の権限は不要です。
 
 ## エラーコード
 

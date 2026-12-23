@@ -23,6 +23,8 @@ A lead also carries the [custom fields](custom-fields.md) an administrator has a
 | **Converted** | Converted into a company, a contact and an opportunity. Reached only by [converting the lead](#convert-a-lead). |
 | **Invalid** | No longer followed up, with an **Invalid reason**. |
 
+On the board, you can also change a lead's status by dragging its card to another column. On a touch screen, press and hold the card for a moment, then drag. With the keyboard, select the card with Tab, press Space to pick it up, use the left and right arrow keys to change columns, press Space again to drop it, or Esc to cancel. Moving a lead to Invalid asks for the reason, and you can only drag leads you are allowed to edit. A lead cannot be dragged into Converted.
+
 Record what happens with the customer as a comment or a completed task, and the [Lead follow-up](lead-follow-up.md) Agent suggests the next step from it.
 
 When you accept a follow-up's **Nurture** suggestion, a review task is scheduled with it: at the time the customer mentioned, or otherwise after the number of days in [Time limits](settings.md#time-limits) (90 by default). When it is due, the daily pass follows up on the lead again. Setting a lead to Nurturing by hand schedules no review.

@@ -192,9 +192,10 @@ export default defineDocsConfig({
   // The section tabs. A section's menu is the meta.json in its `dir`; Getting started includes the standalone docs home and getting-started/.
   sections: [
     { id: 'getting-started', showInNav: false, dir: 'getting-started', extra: ['index'], home: 'getting-started/what-is-nocobase', title: { en: 'Getting started', 'zh-CN': '开始', 'ja-JP': 'はじめに' } },
-    { id: 'manual', dir: 'manual', home: 'manual/index', title: { en: 'User Guide', 'zh-CN': '指南', 'ja-JP': 'ガイド' } },
+    { id: 'manual', dir: 'manual', home: 'manual/index', title: { en: 'User Manual', 'zh-CN': '使用手册', 'ja-JP': 'ユーザーマニュアル' } },
     { id: 'core', dir: 'core', home: 'core/index', title: { en: 'Develop', 'zh-CN': '开发', 'ja-JP': '開発' } },
     { id: 'develop', showInNav: false, dir: 'develop', home: 'develop/index', title: { en: 'Develop', 'zh-CN': '开发', 'ja-JP': '開発' } },
+    { id: 'guides', dir: 'guides', home: 'guides/build-reliable-enterprise-apps', title: { en: 'Best Practices', 'zh-CN': '最佳实践', 'ja-JP': 'ベストプラクティス' } },
     { id: 'studio', dir: 'studio', home: 'studio/index', title: { en: 'Studio', 'zh-CN': 'Studio', 'ja-JP': 'Studio' } },
     {
       id: 'apps',
@@ -212,7 +213,6 @@ export default defineDocsConfig({
         ],
       },
     },
-    { id: 'guides', dir: 'guides', home: 'guides/build-reliable-enterprise-apps', title: { en: 'Playbook', 'zh-CN': '实战', 'ja-JP': '実践ガイド' } },
     { id: 'faq', dir: 'faq', home: 'faq/index', title: { en: 'FAQ', 'zh-CN': 'FAQ', 'ja-JP': 'FAQ' } },
   ],
   nav: {

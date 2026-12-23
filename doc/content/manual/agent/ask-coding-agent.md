@@ -7,7 +7,7 @@ When building or maintaining a NocoBase application, **whenever you run into som
 
 Your repository already contains project conventions, Skills, source code, configuration, and runtime logs. Because the Coding Agent understands both your exact NocoBase version and the live state of your app, its answer matches your project directly instead of giving generic guesswork.
 
-## Four situations where asking first saves hours
+## When to ask first
 
 Use plain language—you do not need to memorize package names or CLI commands:
 
@@ -46,7 +46,7 @@ I want to replace the default left sidebar with a top navigation bar and switch 
 I placed our company roster in org-roster.csv at the project root. Inspect its columns and show me an import preview before writing to Departments and Users.
 ```
 
-## Three habits for accurate answers without unwanted edits
+## Three habits
 
 1. **Ask read-only first**: End exploratory or debugging questions with **"Answer / diagnose first—do not modify files"** so the agent inspects before changing anything.
 2. **Give three facts for bugs**: **which account you used + exact steps + error text or screenshot**. That usually pinpoints the issue in one turn.

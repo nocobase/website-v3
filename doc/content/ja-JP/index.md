@@ -7,7 +7,7 @@ description: NocoBase は、AI で業務システムを開発するためのオ�
 
 <section class="doc-home-card">
 
-## [ガイド](manual/index.md)
+## [ユーザーマニュアル](manual/index.md)
 
 アプリの起動、Coding Agent を使った業務開発、組み込み機能の設定、本番デプロイと運用を解説します。
 
@@ -23,17 +23,17 @@ description: NocoBase は、AI で業務システムを開発するためのオ�
 
 <section class="doc-home-card">
 
-## [NocoBase Studio](studio/index.md)
+## [ベストプラクティス](guides/build-reliable-enterprise-apps.md)
 
-企業全体で導入し、必要に応じて組み合わせる AI アプリ開発・デリバリープラットフォーム。
+業務モデリングや AI 協働開発から本番運用までの実践手法とケーススタディ。
 
 </section>
 
 <section class="doc-home-card">
 
-## [実践ガイド](guides/build-reliable-enterprise-apps.md)
+## [NocoBase Studio](studio/index.md)
 
-実際の業務シナリオに沿って、アプリ構築から本番稼働までを通して進めます。
+企業全体で導入し、必要に応じて組み合わせる AI アプリ開発・デリバリープラットフォーム。
 
 </section>
 

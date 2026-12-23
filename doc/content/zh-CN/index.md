@@ -7,7 +7,7 @@ description: NocoBase 是用 AI 开发业务系统的开源底座，内置认证
 
 <section class="doc-home-card">
 
-## [指南](manual/index.md)
+## [使用手册](manual/index.md)
 
 安装启动、用 Coding Agent 开发业务功能、配置内置企业能力与部署运维。
 
@@ -23,17 +23,17 @@ description: NocoBase 是用 AI 开发业务系统的开源底座，内置认证
 
 <section class="doc-home-card">
 
-## [NocoBase Studio](studio/index.md)
+## [最佳实践](guides/build-reliable-enterprise-apps.md)
 
-企业统一部署的 AI 应用开发与交付平台，按需选用。
+从业务建模、AI 协作开发到上线交付的实战方法与案例。
 
 </section>
 
 <section class="doc-home-card">
 
-## [实战](guides/build-reliable-enterprise-apps.md)
+## [NocoBase Studio](studio/index.md)
 
-跟随完整业务场景，从零做出并上线一套业务系统。
+企业统一部署的 AI 应用开发与交付平台，按需选用。
 
 </section>
 

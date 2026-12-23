@@ -7,7 +7,7 @@ description: NocoBase is the open-source foundation for building business softwa
 
 <section class="doc-home-card">
 
-## [User Guide](manual/index.md)
+## [User Manual](manual/index.md)
 
 Create and run an app, build business features with a coding agent, configure built-in capabilities, and deploy to production.
 
@@ -23,17 +23,17 @@ Project structure, server and client framework APIs, plugin development, and sou
 
 <section class="doc-home-card">
 
-## [NocoBase Studio](studio/index.md)
+## [Best Practices](guides/build-reliable-enterprise-apps.md)
 
-Enterprise AI app development and delivery platform deployed centrally alongside NocoBase, adopted on demand.
+Proven workflows and real-world walkthroughs from domain modeling and AI-assisted development to production delivery.
 
 </section>
 
 <section class="doc-home-card">
 
-## [Playbook](guides/build-reliable-enterprise-apps.md)
+## [NocoBase Studio](studio/index.md)
 
-Walk through a complete business scenario from first build to production delivery.
+Enterprise AI app development and delivery platform deployed centrally alongside NocoBase, adopted on demand.
 
 </section>
 

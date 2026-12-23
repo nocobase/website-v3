@@ -5,7 +5,7 @@ metaDescription: See how coding agents reuse NocoBase built-ins from plain busin
 
 When building on NocoBase, you do **not** need to memorize plugin names or mention database tables, APIs, or internal modules in your prompts. Describe what the business needs in plain language and your coding agent reuses the foundation automatically.
 
-## Describe the business—built-ins kick in automatically
+## Automatic reuse
 
 NocoBase ships with project conventions and Skills. Describe business rules normally and your coding agent wires them into the right foundation modules:
 
@@ -16,7 +16,7 @@ NocoBase ships with project conventions and Skills. Describe business rules norm
 | Upload, preview, and permission-check attachments on orders and contracts | [File storage](../foundation/file-storage.md) | Switch from local disk to S3 or OSS later via config without changing business code |
 | Check overdue orders every morning and alert owners | [Scheduled jobs](../foundation/schedules.md) | Admins see schedules, run history, manual triggers, retries, and pause toggles in one place |
 
-## Spot-check reuse in System settings
+## Spot-check reuse
 
 In normal development, coding agents wire into built-in capabilities automatically through Skills. Still, **occasional model hallucinations or long-context drift** can cause an agent to skip a built-in module and roll a simplified replacement. A quick glance at **System settings** during acceptance testing catches this without reading code:
 
@@ -41,7 +41,7 @@ The order approval reminder is not wired into the built-in Notifications center.
 
 Beyond default modules, NocoBase includes optional plugins such as Approvals, Knowledge Base, Template Printing, and Audit Logs. Mention the business need to your coding agent and it enables the right plugin for you; you can inspect enabled and available plugins anytime under [Plugins](../foundation/plugins.md).
 
-## When you need to adjust a built-in feature: local customization (Eject)
+## Local customization (Eject)
 
 Built-in capabilities work out of the box without capping customization. When a standard screen or API needs adjustment—such as adding an Employee ID column to the Users table—never edit `node_modules`. Ask your coding agent to customize just that unit:
 

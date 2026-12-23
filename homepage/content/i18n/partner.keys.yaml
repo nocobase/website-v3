@@ -1170,3 +1170,7 @@ items:
     en: "Or email us directly at "
     zh: "也可以直接发邮件至 "
     where: apply
+  "262":
+    en: NocoBase Partner Program
+    zh: NocoBase 合作伙伴计划
+    where: pt-intro

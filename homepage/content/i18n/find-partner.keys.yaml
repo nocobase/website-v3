@@ -708,3 +708,7 @@ items:
     en: "Or email us directly at "
     zh: "也可以直接发邮件至 "
     where: req
+  "157":
+    en: Find a NocoBase Partner
+    zh: 寻找 NocoBase 伙伴
+    where: pt-intro

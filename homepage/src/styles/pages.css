@@ -1,0 +1,103 @@
+/* Contact and pricing. Type sizes come from the tokens in product-detail.css, the same as the home, Studio and feature pages. */
+.ct h1, .ed-intro h1 { font-size: var(--nb-detail-size); font-weight: 500; letter-spacing: -.025em; line-height: 1.3; text-wrap: balance; }
+:is(.ct, .ed-intro) h1:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ---------- Contact: who to reach on the left, the form on the right ---------- */
+.ct { display: grid; grid-template-columns: minmax(0, .42fr) minmax(0, .58fr); gap: 6%; align-items: start; padding: 72px 0 96px; scroll-margin-top: 0; }
+.ct-lead { margin-top: 18px; max-width: 480px; font-size: var(--nb-body-size); line-height: 1.75; color: var(--ink-2); text-wrap: pretty; }
+.ct :is(.ct-lead, dd) a { color: var(--brand); }
+.ct :is(.ct-lead, dd) a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ct-list { margin: 36px 0 0; font-size: 14.5px; line-height: 1.75; }
+.ct-list > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.ct-list dt { color: var(--muted); }
+.ct-list dd { margin: 0; color: var(--ink-2); }
+.ct-list ul { display: grid; gap: 4px; }
+.ct-list .qr { display: block; width: 104px; height: 104px; margin-top: 10px; padding: 6px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
+
+/* .bookf is drawn for a dark ground; this form sits on a light card */
+.bookf.ct-form { min-width: 0; gap: 18px; padding: 30px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); }
+.ct-form .two { gap: 18px; }
+.ct-form :is(label, .opts legend) { font-size: 14px; color: var(--ink-2); }
+.ct-form :is(input, select, textarea) { border-color: var(--rule-2); background-color: var(--card); color: var(--ink); }
+.ct-form :is(input, select, textarea):focus { outline: 2px solid var(--brand); outline-offset: 0; }
+.ct-form select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23535b6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+.ct-form select:invalid { color: var(--muted); }
+.ct-form fieldset.opts label { border-color: var(--rule-2); background: none; color: var(--ink-2); cursor: pointer; }
+.ct-form fieldset.opts label:has(:checked) { border-color: var(--brand); color: var(--brand); }
+.ct-form .opts input { accent-color: var(--brand); }
+.ct-form .btn { height: 40px; padding-inline: 15px; font-size: 14px; gap: 7px; }
+.ct-form .form-msg { color: var(--ink-2); }
+.ct-form .form-msg[data-state="ok"] { color: var(--pass-ink); }
+.ct-form .form-msg[data-state="error"] { color: var(--risk-ink); }
+
+/* ---------- Pricing ---------- */
+.ed { padding-bottom: 96px; }
+.ed h2 { font-size: var(--nb-section-size); font-weight: 500; line-height: 1.36; letter-spacing: -.016em; text-wrap: balance; }
+.ed-intro { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5%; align-items: end; padding: 64px 0 44px; }
+.ed-intro > p { max-width: 500px; font-size: var(--nb-body-size); line-height: 1.75; color: var(--ink-2); text-wrap: pretty; }
+.ed-sec { padding-top: 108px; scroll-margin-top: -36px; }
+
+/* Three equal-weight edition cards: Community first, no highlighted paid plan */
+.ed-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.ed-card { display: flex; flex-direction: column; padding: 28px 26px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); }
+.ed-card h2 { font-size: 19px; font-weight: 500; line-height: 1.4; letter-spacing: -.012em; }
+.ed-for { margin-top: 8px; min-height: 48px; font-size: 14.5px; line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
+.ed-price { margin-top: 22px; }
+.ed-price strong { display: block; font-size: 28px; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ed-price span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.ed-cta { margin-top: 20px; }
+.ed-cta .btn { width: 100%; justify-content: center; height: 40px; padding-inline: 15px; font-size: 14px; gap: 7px; }
+.ed-list { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.ed-inc { font-size: 13px; font-weight: 500; color: var(--muted); }
+.ed-list ul { display: grid; gap: 11px; margin-top: 14px; }
+.ed-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.6; color: var(--ink); }
+.ed-list li svg.lucide { width: 15px; height: 15px; margin-top: 4px; color: var(--brand); }
+.ed-note { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 28px; margin-top: 22px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+
+/* Comparison: one line per capability, grouped like the feature index */
+.ed-tbl { width: 100%; border-collapse: collapse; }
+.ed-tbl :is(th, td) { padding: 12px 0; border-bottom: 1px solid var(--rule); text-align: start; vertical-align: top; font-weight: 400; }
+.ed-tbl thead th { position: sticky; top: var(--ed-top, 64px); z-index: 1; padding: 14px 0; border-bottom-color: var(--rule-2); background: var(--paper); vertical-align: bottom; font-size: 15px; font-weight: 500; }
+.ed-tbl :is(thead th, td):not(:first-child) { width: 12%; text-align: center; }
+.ed-tbl .g th { padding: 40px 0 12px; font-size: var(--nb-item-size); font-weight: 500; line-height: 1.5; }
+.ed-tbl tbody th[scope="row"] { font-size: 14.5px; line-height: 1.65; }
+.ed-tbl th > :is(a, b) { display: inline-block; vertical-align: top; width: 34%; padding-inline-end: 20px; font-weight: 400; color: var(--ink); }
+.ed-tbl th > a:hover { color: var(--brand); }
+.ed-tbl small { display: inline-block; vertical-align: top; width: 66%; padding-inline-end: 24px; font-size: 14px; line-height: 1.7; color: var(--muted); text-wrap: pretty; }
+.ed-tbl td svg.lucide { width: 17px; height: 17px; color: var(--brand); vertical-align: -3px; }
+.ed-tbl .no { color: var(--rule-2); }
+.ed-tbl .t { padding-inline: 6px; font-size: 14px; line-height: 1.65; color: var(--ink-2); text-wrap: balance; }
+
+.ed-faq { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
+.ed-acc { border-top: 1px solid var(--rule-2); }
+.ed-acc details { border-bottom: 1px solid var(--rule); }
+.ed-acc summary { display: flex; align-items: center; gap: 12px; padding: 18px 4px; list-style: none; font-size: 16px; font-weight: 500; line-height: 1.5; cursor: pointer; }
+.ed-acc summary::-webkit-details-marker { display: none; }
+.ed-acc summary::before { content: ""; flex: none; width: 1em; height: 1em; background: var(--brand); rotate: -90deg; transition: rotate .2s;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain; }
+.ed-acc details[open] > summary::before { rotate: 0deg; }
+.ed-acc p { max-width: 730px; padding: 0 4px 18px 32px; font-size: 14.5px; line-height: 1.75; color: var(--ink-2); }
+
+@media (max-width: 960px) {
+  .ed-plans { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ed-for { min-height: 0; }
+}
+@media (max-width: 850px) {
+  .ct { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 44px 0 12px; }
+  .bookf.ct-form { padding: 22px 18px; }
+  .ed { padding-bottom: 12px; }
+  .ed-intro { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 44px 0 32px; }
+  .ed-intro > p { max-width: 650px; }
+  .ed-sec { padding-top: 72px; scroll-margin-top: 0; }
+  .ed-faq { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .ed-tbl th > :is(a, b), .ed-tbl small { display: block; width: auto; }
+}
+@media (max-width: 600px) {
+  .ed-card { padding: 22px 18px; }
+  .ed-tbl :is(thead th, td):not(:first-child) { width: 58px; }
+  .ed-tbl thead th:not(:first-child) { font-size: 10.5px; letter-spacing: -.02em; }
+  .ed-tbl thead th:not(:first-child):lang(zh) { font-size: 13px; letter-spacing: 0; }
+  .ed-tbl small { padding-inline-end: 10px; font-size: 13px; }
+  .ed-tbl .t { padding: 14px 0 12px; font-size: 11.5px; letter-spacing: -.02em; overflow-wrap: break-word; hyphens: auto; }
+  .ed-tbl .t:lang(zh) { font-size: 12px; letter-spacing: 0; }
+}

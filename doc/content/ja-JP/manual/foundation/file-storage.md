@@ -53,7 +53,7 @@ config.yml に Alibaba Cloud OSS ディスクを既定ストレージとして�
 
 ## 関連ドキュメント
 
-- オブジェクトストレージ FAQ：[ファイルを Alibaba Cloud OSS や S3 に保存できますか？](../../faq/object-storage.md)
+- オブジェクトストレージ FAQ：[ファイルを Alibaba Cloud OSS や S3 に保存できますか？](../../guides/faq/object-storage.md)
 - 権限と監査：[ロールと権限](roles-and-permissions.md) · [監査ログ](audit-logs.md)
 - クラスターと設定：[クラスターデプロイ](../operations/cluster/overview.md) · [設定管理](../operations/configuration.md)
 - 開発者向けリファレンス：[開発 › ファイルストレージ](../../core/framework/file-storage.md) · [ファイル管理](../../core/using-plugins/data-and-files/file-management.md)

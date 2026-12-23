@@ -3,9 +3,9 @@ title: Continuous development and collaboration
 metaDescription: "Keep a NocoBase app reliable across iterations with coding agents: prototype in HTML first, verify in the browser, persist project rules, and run cross-model reviews."
 ---
 
-Building the first feature is only the beginning. Real business software goes through repeated rule changes, handoffs, and long-term maintenance. Following a simple working rhythm keeps the codebase consistent and avoids architecture drift.
+Building the first feature is only the beginning. Real business software goes through repeated rule changes, handoffs, and long-term maintenance. Following this workflow reduces rework, catches business and permission mismatches early, and keeps multi-session collaboration predictable.
 
-## Align on scope and prototype in HTML first
+## Align on scope and prototype in HTML
 
 Avoid packing an entire system into one prompt. Split work by business module and deliver one clear scope at a time:
 

@@ -41,7 +41,7 @@ description: NocoBase は、AI で業務システムを開発するためのオ�
 
 <div class="doc-home-faq">
 
-選定時の確認や、Vibe Coding・ローコード・NocoBase 2 との違いについては [FAQ](faq/index.md) をご覧ください。
+選定時の確認や、Vibe Coding・ローコード・NocoBase 2 との違いについては [FAQ](guides/faq/index.md) をご覧ください。
 
 </div>
 

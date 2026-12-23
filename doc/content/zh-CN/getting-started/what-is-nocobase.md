@@ -100,4 +100,4 @@ AI + NocoBase 正在改变业务系统的开发和使用方式，变化发生在
 - 从 Core 起步，直接搭配本地 Coding Agent 开发：[用 Core 开发第一个应用](develop-your-first-app.md)
 - 一条命令安装免费的 Studio 社区版并走完第一个需求：[安装并使用 Studio](collaborate-with-studio.md)
 - 跟随一个完整的 IT 资产管理项目实践：[基于 NocoBase 3 开发可靠的企业应用](../guides/build-reliable-enterprise-apps.md)
-- 对比 Vibe Coding、低代码平台或了解 NocoBase 2 与 3 的关系：[常见问题](../faq/index.md)
+- 对比 Vibe Coding、低代码平台或了解 NocoBase 2 与 3 的关系：[常见问题](../guides/faq/index.md)

@@ -213,7 +213,6 @@ export default defineDocsConfig({
         ],
       },
     },
-    { id: 'faq', dir: 'faq', home: 'faq/index', title: { en: 'FAQ', 'zh-CN': 'FAQ', 'ja-JP': 'FAQ' } },
   ],
   nav: {
     github: 'https://github.com/nocobase/nocobase',

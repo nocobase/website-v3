@@ -53,7 +53,7 @@ Add private attachment upload, list, and browser preview to the Contract detail 
 
 ## Related docs
 
-- Object storage FAQ: [Can files be stored in Alibaba Cloud OSS or S3?](../../faq/object-storage.md)
+- Object storage FAQ: [Can files be stored in Alibaba Cloud OSS or S3?](../../guides/faq/object-storage.md)
 - Permissions and audit trail: [Roles & permissions](roles-and-permissions.md) · [Audit logs](audit-logs.md)
 - Cluster & config: [Cluster deployment](../operations/cluster/overview.md) · [Configuration](../operations/configuration.md)
 - Developer references: [Develop › File storage](../../core/framework/file-storage.md) · [File management](../../core/using-plugins/data-and-files/file-management.md)

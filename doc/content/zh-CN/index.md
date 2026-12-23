@@ -41,7 +41,7 @@ description: NocoBase 是用 AI 开发业务系统的开源底座，内置认证
 
 <div class="doc-home-faq">
 
-评估选型，或了解 NocoBase 与 Vibe Coding、低代码、NocoBase 2 的区别？查看 [常见问题](faq/index.md)。
+评估选型，或了解 NocoBase 与 Vibe Coding、低代码、NocoBase 2 的区别？查看 [常见问题](guides/faq/index.md)。
 
 </div>
 

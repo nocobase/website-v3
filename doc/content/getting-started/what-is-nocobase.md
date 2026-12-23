@@ -100,4 +100,4 @@ AI + NocoBase is changing how business systems are built and used in four places
 - Start directly with Core and your local Coding Agent: [Build your first app with Core](develop-your-first-app.md)
 - Install the free Studio Community Edition with one command and walk through your first request: [Install and use Studio](collaborate-with-studio.md)
 - Follow a complete IT asset management project from start to finish: [Build reliable enterprise apps with NocoBase 3](../guides/build-reliable-enterprise-apps.md)
-- Compare NocoBase with vibe coding and low-code platforms, or learn how NocoBase 2 relates to NocoBase 3: [Frequently asked questions](../faq/index.md)
+- Compare NocoBase with vibe coding and low-code platforms, or learn how NocoBase 2 relates to NocoBase 3: [Frequently asked questions](../guides/faq/index.md)

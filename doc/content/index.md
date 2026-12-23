@@ -41,7 +41,7 @@ Enterprise AI app development and delivery platform deployed centrally alongside
 
 <div class="doc-home-faq">
 
-Evaluating NocoBase or comparing it with vibe coding, low-code platforms, or NocoBase 2? Read the [FAQ](faq/index.md).
+Evaluating NocoBase or comparing it with vibe coding, low-code platforms, or NocoBase 2? Read the [FAQ](guides/faq/index.md).
 
 </div>
 

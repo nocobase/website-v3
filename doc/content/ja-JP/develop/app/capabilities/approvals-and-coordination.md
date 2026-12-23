@@ -16,9 +16,12 @@ NocoBase 3 では、人による承認フローと親子プロセス協調を 3 
 
 ## リポジトリ管理型の承認フロー（`@nocobase/app-plugin-approvals`）
 
+> [!NOTE]
+> この節では開発者に必要な組み込みポイントだけを概説します。承認ディレクトリの各ファイル、操作、フック、フォームページ、コマンドラインについては[承認プラグインのリファレンス](../../../core/using-plugins/approvals/index.md)を、利用者と管理者向けの説明は[承認マニュアル](../../../manual/foundation/approvals/overview.md)を参照してください。
+
 ### Community 版の有効化と構成
 
-デフォルトテンプレートには `@nocobase/app-plugin-approvals` が事前導入されていますが未登録です。Server、Client、CLI へ登録し、`server/config/index.ts` に `defineApprovalsConfig()` を宣言して検証します。
+デフォルトテンプレートには `@nocobase/app-plugin-approvals` が事前導入されていますが未登録です。次のコマンドで Server、Client、CLI に登録すると、`server/config/approvals.ts` の作成と登録も行われます。その後、設定を検証します。
 
 ```bash
 pnpm nocobase plugin register approvals
@@ -39,24 +42,22 @@ pnpm nocobase db apply
 | `model.json` | フォームフィールドモデル（`relation` 参照を含む） |
 | `permissions.json` | ノードごとのフィールド権限マトリクス |
 | `env.json` | 環境別のユーザー割り当て（`start.users`、`nodes.<key>.users`） |
-| `hooks/*.ts` | メイン DB に対するトランザクションフック（`defineHook`、`defineApprovalFunction`） |
+| `hooks/*.ts` | メイン DB に対するトランザクションフック（`defineHook`） |
 | `locales/*.json` | 多言語の表示名とラベル |
 | `tests/**/*.test.json` | CLI で実行するオフラインテスト定義 |
 
 起動時インポートで候補バージョンを作成する前に、ローカルで検証とテストを実行します。
 
 ```bash
-pnpm nocobase approvals options --json
 pnpm nocobase approvals check approvals/<key> --offline --json
 pnpm nocobase approvals test approvals/<key> --json
-pnpm nocobase approvals versions list <key> --json
 ```
 
-起動時インポートは **候補バージョン** のみを作成します。人間の管理者が **システム設定 › 承認** で候補を確認し、**このバージョンを使用** で有効化して申請を受け付けます。Community 版は `onEmpty: "fail"` および全員並列または順次承認をサポートします。
+起動時インポートは **候補バージョン** のみを作成します。人間の管理者が **システム設定 › Approvals** で候補を確認し、**Use this version** で有効化して申請を受け付けます。Community 版は `onEmpty: "fail"` および全員並列または順次承認をサポートします。
 
 ## 商用増分拡張（`@nocobase/app-plugin-approvals-pro`）
 
-オンライン編集、高度なルーティング、代理承認、外部 DB 連携が必要な場合は、Server、Client、CLI に `approvals`、続けて `approvals-pro` を登録し、`server/config/index.ts` で Community の `defineApprovalsConfig()` の **代わりに** `@nocobase/app-plugin-approvals-pro/server` の `defineApprovalsProConfig()` を組み込みます。
+オンライン編集、高度なルーティング、代理承認、外部 DB 連携が必要な場合は、まずデザイナーのコードエディターが使う `@codemirror/*` と `@lezer/highlight` パッケージをインストールし（一覧は[手動でインストールして登録する](../../../core/using-plugins/approvals/index.md#手動でインストールして登録する)を参照）、Server、Client、CLI に `approvals`、続けて `approvals-pro` を登録し、`server/config/index.ts` で Community の `defineApprovalsConfig()` の **代わりに** `@nocobase/app-plugin-approvals-pro/server` の `defineApprovalsProConfig()` を組み込みます。
 
 - **オンラインデザイナーと CLI 同期**：オンラインで候補バージョンを作成および編集でき（`flows/manage` は承認トランザクション内でシステム権限の DB フックを記述できる高リスク権限のため、システム管理者のみに付与してください）、`nocobase approvals pull`、`push`（開発環境のみ）、`status`、`diff`、`simulate` で同期できます。
 - **高度なルーティングと担当者指定**：投票しきい値（`mode: "vote"`、`passPercentage`/`passCount`）、承認者重複排除（`settings.dedupe`）、動的環境スコープ（`envScope` と `env.<name>.json`）、担当者不在ポリシー（`onEmpty: "admin" | "autoApprove"`）、承認者追加（`addSigner: "next" | "back"`）、転送（`actions.transfer`、`actions.delegate`）。

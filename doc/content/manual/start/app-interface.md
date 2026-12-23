@@ -48,7 +48,7 @@ The table below lists built-in modules in menu order (items marked Optional or E
 | AI (collapsible submenu) | Configure **Agents**, **Model services**, **Runtimes**, **Skills**, **MCP**, and **Usage** | [Agents](../foundation/agents/overview.md) |
 | Notifications | Configure in-app and external notification channels, kinds, and delivery logs | [Notifications](../foundation/notifications.md) |
 | Mailboxes | Configure mail providers, sync policies, and administrator settings | [Mail](../foundation/mail/overview.md) |
-| Approvals (optional) | Manage approval workflow definitions, form versions, and routing rules | [Approval](../../core/using-plugins/collaboration/approval.md) |
+| Approvals (optional) | Manage approval workflow definitions, form versions, and routing rules | [Approval](../foundation/approvals/overview.md) |
 | Schedules | Inspect, toggle, and monitor scheduled jobs and run history | [Schedules](../foundation/schedules.md) |
 | File storage | Configure storage disks and policies for uploads and attachments | [File storage](../foundation/file-storage.md) |
 | Database | Browse tables, columns, indexes, and constraints read-only | [Database](../foundation/database.md) |

@@ -46,7 +46,7 @@ NocoBase 3 での業務システム構築・運用は、2 つの柱が噛み合�
 | --- | --- | --- |
 | **クイックスタート** | Node.js 24+ とツール準備、アプリ作成・起動、画面構成 | [環境と Agent の準備](start/prepare-environment.md) · [アプリの作成と起動](start/create-and-start.md) · [アプリ画面を知る](start/app-interface.md) |
 | **Agent を使う** | 3 層 Agent の役割分担、業務構築、基盤連携、オンライン協働、CLI、プロンプト集 | [概要](agent/overview.md) · [ローカル Agent](agent/local-agent.md) · [オンライン Agent](agent/online-agent.md) · [アプリ CLI](agent/app-cli.md) · [よく使うプロンプト](agent/prompts.md) |
-| **アプリ基盤** | システム設定に組み込まれた各機能の運用・設定方法 | [ユーザー](foundation/users.md) · [ロールと権限](foundation/roles-and-permissions.md) · [認証](foundation/authentication.md) · [API キー](foundation/api-keys.md) · [Agent](foundation/agents/overview.md) · [ナレッジベース](foundation/knowledge.md) |
+| **アプリ基盤** | システム設定に組み込まれた各機能の運用・設定方法 | [ユーザー](foundation/users.md) · [ロールと権限](foundation/roles-and-permissions.md) · [認証](foundation/authentication.md) · [API キー](foundation/api-keys.md) · [Agent](foundation/agents/overview.md) · [ナレッジベース](foundation/knowledge.md) · [承認](foundation/approvals/overview.md) |
 | **デプロイ・運用** | 設定管理、本番デプロイ、アップグレード、クラスター構成 | [設定管理](operations/configuration.md) · [デプロイ](operations/deployment/overview.md) · [アップグレード](operations/upgrade.md) · [クラスター](operations/cluster/overview.md) |
 | **プラットフォーム機能** | マルチポータル・マルチアプリ・マルチテナントなどの拡張アーキテクチャ | [概要](platform/overview.md)、[マルチポータル](platform/multi-portal.md)、[マルチアプリ](platform/multi-app.md)、[マルチテナント](platform/multi-tenant.md) |
 

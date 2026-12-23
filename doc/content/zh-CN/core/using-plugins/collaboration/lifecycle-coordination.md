@@ -6,7 +6,7 @@ minimumEdition: professional
 
 ## 提供的能力
 
-`@nocobase/app-plugin-lifecycle-coordination` 为基于 `@nocobase/lifecycle` 的[工作流](../../developing-apps/business-workflows.md)提供父子流程编排、结果汇聚、协作取消与中断恢复能力。它以纯服务端插件形式提供，不注册公开 HTTP 路由或前端页面，业务表、接口、权限和界面均由应用自行组合。安装前确认对应包的访问权限与使用授权，详见[管理插件](../../developing-apps/manage-plugins.md)。
+`@nocobase/app-plugin-lifecycle-coordination` 为基于 `@nocobase/lifecycle` 的[工作流](../../developing-apps/lifecycle.md)提供父子流程编排、结果汇聚、协作取消与中断恢复能力。它以纯服务端插件形式提供，不注册公开 HTTP 路由或前端页面，业务表、接口、权限和界面均由应用自行组合。安装前确认对应包的访问权限与使用授权，详见[管理插件](../../developing-apps/manage-plugins.md)。
 
 | 能力 | 插件提供什么 | 应用需要做什么 |
 | --- | --- | --- |
@@ -27,8 +27,8 @@ minimumEdition: professional
 
 以下相邻场景通常不需要引入流程协调器：
 
-- 单条业务记录的顺序流转、条件路由、守卫校验和自动处理：直接使用[工作流](../../developing-apps/business-workflows.md)。
-- 多人针对同一张单据进行会签、或签或顺序审批：使用[审批](approval.md)。只有当各分支本身是独立的多步骤子流程时，才引入流程协调器。
+- 单条业务记录的顺序流转、条件路由、守卫校验和自动处理：直接使用[工作流](../../developing-apps/lifecycle.md)。
+- 多人针对同一条记录进行会签、或签或顺序审批：使用[审批](../../../manual/foundation/approvals/overview.md)。只有当各分支本身是独立的多步骤子流程时，才引入流程协调器。
 - 普通的异步任务执行与失败重试：使用[后台任务](../../developing-apps/background-tasks.md)。
 
 每轮等待所启动的分支集合在进入时固定快照；运行时动态增删分支、跨数据库分布式事务、全局暂停以及强制中断正在运行的代码均不在本插件契约范围内。
@@ -166,7 +166,7 @@ coordinator.protect('procurement.v1', ['order', 'reject']);
 - **协作取消与幂等**：验证 `retain` 允许未完成子流程继续，`cancel` 能投递取消并在子流程进入取消终态后记录 `cancelled`；重复提交或重复上报结果不产生重复分支或重复结算。
 - **并发与中断恢复**：验证两个子流程并发完成时不会双结算；模拟提交后唤醒丢失、应用重启、父流程结算失败以及缺失策略版本，确认 `recover()` 在修复后能正确结算并保留可观察的错误信息。
 
-相关文档：[工作流](../../developing-apps/business-workflows.md)、[审批](approval.md)、[后台任务](../../developing-apps/background-tasks.md)、[事务与数据一致性](../../developing-apps/transactions-and-consistency.md)、[管理插件](../../developing-apps/manage-plugins.md)。
+相关文档：[工作流](../../developing-apps/lifecycle.md)、[审批](../../../manual/foundation/approvals/overview.md)、[后台任务](../../developing-apps/background-tasks.md)、[事务与数据一致性](../../developing-apps/transactions-and-consistency.md)、[管理插件](../../developing-apps/manage-plugins.md)。
 
 本篇按商业插件的公开导出、随包 Skill 与示例插件核对，截图采集自本地示例插件运行环境；包获取与使用以相应授权为准。
 

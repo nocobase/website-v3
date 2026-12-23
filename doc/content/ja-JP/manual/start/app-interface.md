@@ -48,7 +48,7 @@ metaDescription: デフォルトの NocoBase 3 アプリを構成する 4 つの
 | AI（折りたたみサブメニュー） | **Agents**、**Model services**、**Runtimes**、**Skills**、**MCP**、**Usage** の管理 | [エージェント](../foundation/agents/overview.md) |
 | Notifications | アプリ内通知およびメール・チャットボット等の外部通知チャネルと送信履歴の設定 | [通知](../foundation/notifications.md) |
 | Mailboxes | メールプロバイダー連携、同期ルール、管理者ポリシーの設定 | [メール](../foundation/mail/overview.md) |
-| Approvals（任意有効化） | 承認フロー定義、フォームバージョン、業務承認ルールの管理 | [承認](../../core/using-plugins/collaboration/approval.md) |
+| Approvals（任意有効化） | 承認フロー定義、フォームバージョン、業務承認ルールの管理 | [承認](../foundation/approvals/overview.md) |
 | Schedules | 定期ジョブの確認、有効化・停止、実行履歴の監視 | [スケジュール](../foundation/schedules.md) |
 | File storage | 添付ファイルやアップロード用ストレージディスクとポリシーの設定 | [ファイルストレージ](../foundation/file-storage.md) |
 | Database | データベースのテーブル、カラム、インデックス、制約の読み取り専用閲覧 | [データベース](../foundation/database.md) |

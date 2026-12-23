@@ -48,7 +48,7 @@ metaDescription: 快速了解默认 NocoBase 3 应用的四个区域：主菜单
 | AI（折叠子菜单） | 集中管理 **Agent**、**模型服务**、**运行环境**、**技能**、**MCP** 与 **用量** | [Agent](../foundation/agents/overview.md) |
 | 通知 | 配置站内信及邮件、群机器人等外部通知渠道与发送记录 | [通知](../foundation/notifications.md) |
 | 邮箱 | 配置邮箱服务接入、同步规则与管理员策略 | [邮箱](../foundation/mail/overview.md) |
-| 审批（按需启用） | 管理审批流程定义、表单版本与业务审批规则 | [审批](../../core/using-plugins/collaboration/approval.md) |
+| 审批（按需启用） | 管理审批流程定义、表单版本与业务审批规则 | [审批](../foundation/approvals/overview.md) |
 | 定时任务 | 查看、启停与监控周期性任务及其执行记录 | [定时任务](../foundation/schedules.md) |
 | 文件存储 | 管理附件与上传文件的存储磁盘及策略 | [文件存储](../foundation/file-storage.md) |
 | 数据库 | 只读浏览应用数据库的数据表、字段、索引与约束 | [数据库](../foundation/database.md) |

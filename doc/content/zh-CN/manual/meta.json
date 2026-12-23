@@ -118,6 +118,10 @@
           "path": "foundation/audit-logs"
         },
         {
+          "type": "folder",
+          "path": "foundation/approvals"
+        },
+        {
           "type": "page",
           "path": "foundation/plugins"
         }

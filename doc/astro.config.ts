@@ -17,6 +17,39 @@ import { getSite } from './src/lib/site.mjs';
 // DOCS_SITE_ORIGIN sets the site origin (docs.config.ts), DOCS_OUT_DIR the output directory (default doc/dist).
 const site = getSite();
 const { config } = site;
+// Approvals: the guide is in the User Guide under Application foundation (manual/foundation/approvals/) and the developer reference under Develop (core/using-plugins/approvals/).
+// Former URLs (core/using-plugins/collaboration/approval-flows/, .../approvals/ as linked from the plugin READMEs, and manual/collaboration/approval-flows/) and the retired Approvals and Task Center guides redirect there in every language.
+const APPROVAL_PAGE_TARGETS: Record<string, string> = {
+  '': 'manual/foundation/approvals/overview/',
+  'quickstart/': 'manual/foundation/approvals/quickstart/',
+  'design-with-agent/': 'manual/foundation/approvals/design-with-agent/',
+  'designer/': 'manual/foundation/approvals/designer/',
+  'versions/': 'manual/foundation/approvals/versions/',
+  'participate/': 'manual/foundation/approvals/participate/',
+  'manage/': 'manual/foundation/approvals/manage/',
+  'operations/': 'manual/foundation/approvals/overview/',
+  'faq/': 'manual/foundation/approvals/faq/',
+  'actions-and-extensions/': 'core/using-plugins/approvals/actions/',
+  'form-pages/': 'core/using-plugins/approvals/form-pages/',
+  'reference/': 'core/using-plugins/approvals/cli/',
+};
+const approvalRedirects = Object.fromEntries(
+  ['', '/zh-CN', '/ja-JP'].flatMap(lang => {
+    const from = `${lang}/core/using-plugins/collaboration`;
+    const overview = `${lang}/${APPROVAL_PAGE_TARGETS['']}`;
+    return [
+      // The folder URL, linked from the plugin READMEs, leads to its overview page.
+      [`${lang}/manual/foundation/approvals/`, overview],
+      [`${from}/approval/`, overview],
+      [`${from}/task-center/`, overview],
+      ...Object.entries(APPROVAL_PAGE_TARGETS).flatMap(([page, target]) => [
+        [`${from}/approval-flows/${page}`, `${lang}/${target}`],
+        [`${from}/approvals/${page}`, `${lang}/${target}`],
+        [`${lang}/manual/collaboration/approval-flows/${page}`, `${lang}/${target}`],
+      ]),
+    ];
+  }),
+);
 const noindex = [...site.pages.filter(p => p.placeholder).map(p => p.url), '/404.html'];
 
 export default defineConfig({
@@ -24,6 +57,10 @@ export default defineConfig({
   outDir: DIST,
   trailingSlash: 'always',
   redirects: {
+    ...approvalRedirects,
+    '/core/developing-apps/business-workflows/': '/core/developing-apps/lifecycle/',
+    '/zh-CN/core/developing-apps/business-workflows/': '/zh-CN/core/developing-apps/lifecycle/',
+    '/ja-JP/core/developing-apps/business-workflows/': '/ja-JP/core/developing-apps/lifecycle/',
     '/apps/support/workflows/': '/apps/support/ticket-rules/',
     '/zh-CN/apps/support/workflows/': '/zh-CN/apps/support/ticket-rules/',
     '/ja-JP/apps/support/workflows/': '/ja-JP/apps/support/ticket-rules/',

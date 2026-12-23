@@ -1,15 +1,15 @@
 ---
-title: Workflow
-description: Define workflow states, actions, conditions and versions, integrate effects, external results, timeouts, recovery and administrator controls for running instances, and display progress and history.
+title: State machine
+description: Define state machine states, actions, conditions and versions for business records, integrate effects, external results, timeouts, recovery and administrator controls for running instances, and display progress and history.
 ---
 
-A workflow uses a state machine to define the states of a business record, the allowed transitions and the conditions that trigger them. It suits long-running business processes that span multiple requests and involve human actions, automated processing or external systems. For example, an order can wait for a customer to pay, receive a payment callback and then wait for someone to confirm shipment. While waiting, only the current state needs to be stored; no task needs to keep running. `@nocobase/lifecycle` declares these rules in code, while the application supplies storage, APIs and pages.
+A state machine defines the states of a business record, the allowed transitions and the conditions that trigger them. It suits long-running business state transitions that span multiple requests and involve human actions, automated processing or external systems. For example, an order can wait for a customer to pay, receive a payment callback and then wait for someone to confirm shipment. While waiting, only the current state needs to be stored; no task needs to keep running. `@nocobase/lifecycle` declares these rules in code, while the application supplies storage, APIs and pages.
 
-The core integration below uses **Order payment** from the example project, while **Expense approval** and **Help desk** illustrate multi-version workflows and administrator controls for running instances. For multi-stage approvals, countersigning or added reviewers, see the [Approvals plugin](../../manual/foundation/approvals/overview.md).
+The core integration below uses **Order payment** from the example project, while **Expense approval** and **Help desk** illustrate multi-version state machines and administrator controls for running instances. For multi-stage approvals, countersigning or added reviewers, see the [Approvals plugin](../../manual/foundation/approvals/overview.md).
 
 ## States and transitions
 
-A **state** represents the record's current stage. A **transition** is a named change, such as starting payment, cancelling or shipping. The order's `status` is the workflow state, without a separate process-instance state. Transition history records the actor, time and state change; effect records preserve post-commit execution outcomes.
+A **state** represents the record's current stage. A **transition** is a named change, such as starting payment, cancelling or shipping. The order's `status` is the state machine state, without a separate process-instance state. Transition history records the actor, time and state change; effect records preserve post-commit execution outcomes.
 
 Use `defineLifecycle()` to declare the identity, initial state, allowed transitions and final states. This excerpt from `server/lifecycles/order.ts` omits parameter configuration and uses `orderTransitions` and `orderTriggers` to stand for its transitions and timeout rules. `OrderTypes` and `orderProblems` are the example's types and creation validator.
 
@@ -72,7 +72,7 @@ A declined payment enters `paymentFailed`, where the user can start payment agai
 
 Prepare tables for orders, transition history and effect runs. Alongside business fields, orders store `status`, `statusChangedAt`, `lifecycleVersion` and `lifecycleDefinition` for state, waiting deadlines, concurrency checks and the bound definition name. The package does not run migrations automatically. Follow the version's [storage requirements][storage] for fields and indexes; see [Data models and migrations](data-models-and-migrations.md) for application integration.
 
-A Provider assembles the shared runtime, store and executors; workflow rules stay in the definition. Here, `database` and `executors` come from the application's `databaseManagerToken` and `jobExecutorServiceToken`. `flowServices` implements the example's `FlowServices`, including the payment sandbox and simulated failures:
+A Provider assembles the shared runtime, store and executors; state machine rules stay in the definition. Here, `database` and `executors` come from the application's `databaseManagerToken` and `jobExecutorServiceToken`. `flowServices` implements the example's `FlowServices`, including the payment sandbox and simulated failures:
 
 ```ts
 import {
@@ -261,7 +261,7 @@ Register both versions on the same `LifecycleRuntime` across every application p
 
 Record routes address a process by `key` rather than version. Call `runtime.boundLifecycle(key, recordId)` (or `runtime.recordLifecycle(key, record)` if the record is already loaded, ensuring policy read fields and projections include `definitionField`) and pass that concrete definition name to `view()` and `fire()`. Description routes accept an optional `?definition=<name>` and default to `runtime.group(key).latest`.
 
-For list pages covering multiple versions on one table, call `runtime.groupStates(key)` to build state filters and labels from the union of all versions' states; `runtime.groups()` and `runtime.group(key)` aggregate the workflow catalog. A record's `view.lifecycle` and `view.definitionVersion` always reflect its own bound version, so actions, diagrams and history never drift to the latest definition.
+For list pages covering multiple versions on one table, call `runtime.groupStates(key)` to build state filters and labels from the union of all versions' states; `runtime.groups()` and `runtime.group(key)` aggregate the state machine catalog. A record's `view.lifecycle` and `view.definitionVersion` always reflect its own bound version, so actions, diagrams and history never drift to the latest definition.
 
 **Parameter configuration belongs to each concrete definition version.** When `parameterConfiguration` is declared, each version maintains its own parameter contract and configuration revisions independently; administrators can explicitly copy compatible values from an earlier version as unsaved inputs and save them after validation. `runtime.create()` freezes the effective parameters into an immutable instance snapshot in the creation transaction (including for drafts). All later execution reads only that snapshot; subsequent configuration edits affect only newly created records of that version and never recalculate existing deadlines.
 
@@ -399,9 +399,9 @@ The server filters or annotates `view.available` using the user's permissions. T
 
 Show the current stage, transition timeline and effect outcomes separately, including attempts, errors and pending continuations. The Hook polls by default to pick up external results. **Workflow management** in system settings consolidates grouped definition versions, execution lists and execution details while restricting retries, continuations and administrator controls.
 
-Reuse `LifecycleDiagram` from the template or UI Library with the definition, current state and actual history. The diagram is for inspection, not visual workflow design. Clicking it cannot bypass action endpoints to advance a record.
+Reuse `LifecycleDiagram` from the template or UI Library with the definition, current state and actual history. The diagram is for inspection, not visual state machine design. Clicking it cannot bypass action endpoints to advance a record.
 
-![Order payment workflow](https://static-docs.nocobase.com/20261108090920.png)
+![Order payment state machine](https://static-docs.nocobase.com/20261108090920.png)
 
 ## Example and verification
 

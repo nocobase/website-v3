@@ -25,8 +25,6 @@ Good fits:
 Cases that do not need one:
 
 - One person marks a record as confirmed: a status field on the business table is enough.
-- Nobody makes a decision along the way, and things simply run on a schedule or an event: use [workflows](../../../core/developing-apps/business-workflows.md).
-- One process waits for several independent child processes: use the [lifecycle coordinator](../../../core/using-plugins/collaboration/lifecycle-coordination.md).
 
 ## Community and Pro
 

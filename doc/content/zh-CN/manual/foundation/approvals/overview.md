@@ -25,8 +25,6 @@ description: 了解审批能解决什么问题、适用场景、社区版与专�
 不必用审批的情况：
 
 - 只是一个人把记录标为“已确认”：在业务表上加一个状态字段就够了。
-- 过程中没有人做判断，只按时间或事件自动执行：使用[工作流](../../../core/developing-apps/business-workflows.md)。
-- 一个流程要等待多个各自独立的子流程：使用[流程协调器](../../../core/using-plugins/collaboration/lifecycle-coordination.md)。
 
 ## 社区版与专业版
 

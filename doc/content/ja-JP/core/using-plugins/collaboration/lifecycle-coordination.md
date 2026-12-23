@@ -6,7 +6,7 @@ minimumEdition: professional
 
 ## 機能
 
-`@nocobase/app-plugin-lifecycle-coordination` はサーバー専用のプラグインで、`@nocobase/lifecycle` に基づく [ワークフロー](../../developing-apps/business-workflows.md) に親子プロセスの連携、結果の集約、協調キャンセル、永続的な復旧を追加します。公開 HTTP ルートやフロントエンド画面は提供しないため、業務テーブル、API、認可、UI はアプリ側で組み立てます。インストールの前に対象パッケージへのアクセス権とライセンスを確認してください。手順は [プラグインを管理する](../../developing-apps/manage-plugins.md) を参照してください。
+`@nocobase/app-plugin-lifecycle-coordination` はサーバー専用のプラグインで、`@nocobase/lifecycle` に基づく [ワークフロー](../../developing-apps/lifecycle.md) に親子プロセスの連携、結果の集約、協調キャンセル、永続的な復旧を追加します。公開 HTTP ルートやフロントエンド画面は提供しないため、業務テーブル、API、認可、UI はアプリ側で組み立てます。インストールの前に対象パッケージへのアクセス権とライセンスを確認してください。手順は [プラグインを管理する](../../developing-apps/manage-plugins.md) を参照してください。
 
 | 機能 | プラグインが提供するもの | アプリが担うこと |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ minimumEdition: professional
 
 次のような隣接する要件では、別の仕組みを優先します。
 
-- 1 つの業務レコード内での順次遷移、条件分岐、ガード、エフェクト：[ワークフロー](../../developing-apps/business-workflows.md) をそのまま使います。
+- 1 つの業務レコード内での順次遷移、条件分岐、ガード、エフェクト：[ワークフロー](../../developing-apps/lifecycle.md) をそのまま使います。
 - 1 つの申請に対して複数人が合議・承認するだけの場合：[承認](../../../manual/foundation/approvals/overview.md) を使います。各分岐が独立した多段階の子プロセスになるときだけライフサイクル連携を追加します。
 - 単発の非同期処理や再試行：[バックグラウンドタスク](../../developing-apps/background-tasks.md) を使います。
 
@@ -166,7 +166,7 @@ coordinator.protect('procurement.v1', ['order', 'reject']);
 - **協調キャンセルと冪等性**：`retain` と `cancel` の動作（`delivered` と終端 `cancelled` の区別を含む）および、重複リクエストや重複報告で子や結論が増えないことを確認する。
 - **並行処理と復旧**：子プロセスの同時完了で二重確定しないこと、コミット後通知の欠落、アプリ再起動、親確定の失敗、戦略バージョン欠落からの `recover()` 復旧とエラー可視化を確認する。
 
-関連：[ワークフロー](../../developing-apps/business-workflows.md)、[承認](../../../manual/foundation/approvals/overview.md)、[バックグラウンドタスク](../../developing-apps/background-tasks.md)、[トランザクションとデータ整合性](../../developing-apps/transactions-and-consistency.md)、[プラグインを管理する](../../developing-apps/manage-plugins.md)。
+関連：[ワークフロー](../../developing-apps/lifecycle.md)、[承認](../../../manual/foundation/approvals/overview.md)、[バックグラウンドタスク](../../developing-apps/background-tasks.md)、[トランザクションとデータ整合性](../../developing-apps/transactions-and-consistency.md)、[プラグインを管理する](../../developing-apps/manage-plugins.md)。
 
 このガイドは商用プラグインの公開エクスポート、同梱スキル、サンプルプラグインに基づいて確認し、スクリーンショットはローカルのサンプル実行環境で取得しました。パッケージの入手と利用はライセンスに従います。
 

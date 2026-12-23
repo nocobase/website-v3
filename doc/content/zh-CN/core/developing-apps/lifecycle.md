@@ -1,9 +1,9 @@
 ---
-title: 工作流
-description: 定义工作流的状态、操作、条件与版本，接入自动处理、外部结果、超时恢复和管理员处置在途流程，并展示进度与处理记录。
+title: 状态机
+description: 定义业务记录状态机的状态、操作、条件与版本，接入自动处理、外部结果、超时恢复和管理员处置在途记录，并展示进度与处理记录。
 ---
 
-工作流基于状态机定义业务记录的状态、允许的流转及其触发条件，适合需要跨越多次请求、持续较长时间，并由人员操作、自动处理或外部系统共同推进的业务流程。例如，订单可以等待用户付款、接收支付回调，再由人员确认发货；等待期间只需保存当前状态，无需持续占用运行中的任务。`@nocobase/lifecycle` 用代码声明这些规则，应用负责接入存储、业务接口和页面。
+状态机用于定义业务记录的状态、允许的流转及其触发条件，适合需要跨越多次请求、持续较长时间，并由人员操作、自动处理或外部系统共同推进的状态流转场景。例如，订单可以等待用户付款、接收支付回调，再由人员确认发货；等待期间只需保存当前状态，无需持续占用运行中的任务。`@nocobase/lifecycle` 用代码声明这些规则，应用负责接入存储、业务接口和页面。
 
 下面以示例项目的 **Order payment（订单支付）** 为主线说明基础接入，并结合 **Expense approval（费用报销）** 与 **Help desk（客服工单）** 介绍多版本演进和管理员处置在途流程。多级审批、会签和加签等人工审批需求见[审批插件](../../manual/foundation/approvals/overview.md)。
 
@@ -267,7 +267,7 @@ export const expenseV2Lifecycle = defineLifecycle<ExpenseV2Types>({
 
 在 **Workflow management** 中，同一 `key` 的多个版本在定义列表合并为一行，以最新版本的元数据和全版本执行总数展示；定义详情页顶部提供版本切换器，流程图、执行记录链接与右侧参数面板均随所选版本联动，并明确提示“最新版本仅指最大版本号，新记录仍可能从旧版本启动”。
 
-![工作流定义详情页的版本切换与分版本参数配置](/assets/core/developing-apps/business-workflows/workflow-version-detail.png)
+![状态机定义详情页的版本切换与分版本参数配置](/assets/core/developing-apps/business-workflows/workflow-version-detail.png)
 
 **版本下线与删除**需在确认没有在途依赖后进行：
 
@@ -401,7 +401,7 @@ const { view, busy, fire } = useOrderLifecycle('orders', orderId);
 
 流程图复用模板或 UI Library 的 `LifecycleDiagram`，传入定义、当前状态和实际历史。图形用于查看，不提供可视化流程设计；点击图形不能绕过操作接口推进流程。
 
-![订单支付工作流](https://static-docs.nocobase.com/20261108090920.png)
+![订单支付状态机](https://static-docs.nocobase.com/20261108090920.png)
 
 ## 示例与验证
 

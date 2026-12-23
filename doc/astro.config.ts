@@ -58,6 +58,9 @@ export default defineConfig({
   trailingSlash: 'always',
   redirects: {
     ...approvalRedirects,
+    '/core/developing-apps/business-workflows/': '/core/developing-apps/lifecycle/',
+    '/zh-CN/core/developing-apps/business-workflows/': '/zh-CN/core/developing-apps/lifecycle/',
+    '/ja-JP/core/developing-apps/business-workflows/': '/ja-JP/core/developing-apps/lifecycle/',
     '/apps/support/workflows/': '/apps/support/ticket-rules/',
     '/zh-CN/apps/support/workflows/': '/zh-CN/apps/support/ticket-rules/',
     '/ja-JP/apps/support/workflows/': '/ja-JP/apps/support/ticket-rules/',

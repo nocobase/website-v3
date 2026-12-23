@@ -49,10 +49,8 @@ pnpm nocobase db apply
 在启动应用导入候选版本前，先在本地完成检查与测试：
 
 ```bash
-pnpm nocobase approvals options --json
 pnpm nocobase approvals check approvals/<key> --offline --json
 pnpm nocobase approvals test approvals/<key> --json
-pnpm nocobase approvals versions list <key> --json
 ```
 
 启动导入只会生成 **候选版本**，需由管理员在 **系统设置 › 审批管理** 中审查后手动点击 **使用此版本** 并开启发起。社区版支持 `onEmpty: "fail"` 以及全员会签或依次审批。

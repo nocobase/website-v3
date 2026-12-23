@@ -49,16 +49,17 @@ export default defineHook<Values, 'afterEnd'>({
 | `node.<key>.beforeAct` | Intercepting | When a handler handles their own to-do, before changes are written |
 | `node.<key>.afterAct` | Post | After a to-do has been handled, including automatic approval, transfers, added signers and assigned handlers |
 | `node.<key>.afterLeave` | Post | When the node reaches a conclusion or is interrupted by a return, rejection, withdrawal or termination, once per round |
-| `afterEnd` | Post | When the request reaches a final status |
+| `afterEnd` | Post | When the request ends: approved, rejected, canceled or terminated |
 
 - `when` filters: `afterLeave` and `afterEnd` by result (`outcome`, such as `approved` or `rejected`), and `beforeAct` and `afterAct` by action (`action`, such as `return`). To run once only when the whole request is rejected, use `afterEnd` with `when: { outcome: ['rejected'] }`.
+- After the applicant withdraws, the request has not ended but waits for changes: the current node's `afterLeave` runs with `cancelled`, and `afterEnd` does not run. Resubmitting runs `beforeStart` and `afterStart` again. Only "Cancel request" ends it, and `afterEnd` then runs once with `withdrawn`. Release a budget or stock held on submission in `afterEnd`, for `rejected`, `withdrawn` and `terminated`; since `afterStart` can run several times, do not hold it twice.
 - **Intercepting** hooks can reject the action (`ctx.reject({ field, message })`), or compute and return fields that this step cannot edit; computed results can be used by later condition branches.
 - **Post** hooks work with business collections: read and write them with `ctx.db.repository(...)`, write request values back to a business collection with `ctx.writeBack(...)`, or call a registered [server function](#call-server-functions) with `ctx.fn(...)`.
 - Hooks cannot change the route, handlers or request status. Condition branch nodes have no hooks, and CC nodes have only `afterEnter` and `afterLeave`.
 
 ### Read and write business data
 
-Run `pnpm nocobase approvals data options --json` to see the connections, business collections and fields that hooks can read and write. `ctx.db.repository(<collection>)` provides `findOne`, `findMany`, `count` and `exists`; post hooks can also use `createOne`, `updateMany`, `upsertOne` and `deleteMany`, with `{ increment }` and `{ decrement }` for atomic increments and decrements. Bulk writes must have a filter, and the action fails when more than 200 rows match. The approval's own tables cannot be read or written.
+To see the connections, business collections and fields that hooks can read and write, run `approvals data options --json` in the application CLI with Pro; in Community, check the collection definitions in the application. `ctx.db.repository(<collection>)` provides `findOne`, `findMany`, `count` and `exists`; post hooks can also use `createOne`, `updateMany`, `upsertOne` and `deleteMany`, with `{ increment }` and `{ decrement }` for atomic increments and decrements. Bulk writes must have a filter, and the action fails when more than 200 rows match. The approval's own tables cannot be read or written.
 
 Hooks run in a server sandbox and cannot access the server or make network requests, but they run with system-level database permissions and can read and write any table other than the approval's own tables, including records the person acting cannot access. That is why writing hooks needs the "Manage approval flows" permission (`approvalFlows.flows/manage`), which should be granted only to system administrators.
 
@@ -85,7 +86,7 @@ Each write is attempted at most three times; the first retry waits one second, a
 2. An administrator with both "View all approvals" and "Manage approvals" clicks **Retry** on the original request. This retries only this request's failed sync; do not create another write-back task by hand, and do not delete receipts.
 3. When the request is denied or times out waiting for a lock, refresh and try again. A message that the retry was accepted only means it has started; check the receipt, affected rows and business records in the target database by the original sync ID, and confirm the activity shows it as completed.
 
-Administrators can view the automatic retry event `hook_outbox_retry` with `approvals documents events`; with auditing on, a manual retry is recorded as `approvalFlows.retryExternalSync`, with the operator, sync ID and result.
+Administrators can view the automatic retry event `hook_outbox_retry` with `approvals documents events list`; with auditing on, a manual retry is recorded as `approvalFlows.retryExternalSync`, with the operator, sync ID and result.
 
 #### Receipt cleanup
 

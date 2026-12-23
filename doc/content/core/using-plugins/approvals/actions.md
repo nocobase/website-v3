@@ -13,10 +13,10 @@ The server decides which buttons appear in the request details: only the actions
 | --- | --- | --- | --- |
 | Submit | Among the applicants, with the approval enabled | Applicants on the start node (`start.initiators`) | — |
 | Save draft, Delete draft | The approval allows drafts | `start.draft`, allowed by default | — |
-| Withdraw | The approval is in progress and the withdraw rule allows it | `settings.withdraw`: before the first node is handled (default), before the flow ends, never | Not needed |
+| Withdraw | The approval is in progress and the withdraw rule allows it | `settings.withdraw`: before the first node is handled (default), before the flow ends, never. A withdrawn request waits for changes; it has not ended | Not needed |
 | Remind (Pro) | The approval is in progress, once an hour per request | — | Not needed |
-| Resubmit | The request was returned to the applicant | The editable fields are decided by the field permissions in the "resubmit" column | Not needed |
-| Cancel request | The request was returned to the applicant | — | Not needed |
+| Resubmit | The request was withdrawn, or returned to the applicant | The editable fields are decided by the field permissions in the "resubmit" column | Not needed |
+| Cancel request | The request was withdrawn, or returned to the applicant. Canceling ends it; it can no longer be changed or submitted | — | Not needed |
 | Comment | Can view the request | — | Comment text required |
 
 ### Handler
@@ -48,7 +48,7 @@ CC recipients can view the request (fields are shown according to the CC node's 
 
 | Action | Permission needed | Comment |
 | --- | --- | --- |
-| Terminate | `approvalFlows.documents/manage`, with the request in progress or returned | Reason required |
+| Terminate | `approvalFlows.documents/manage`, with the request in progress or waiting to be revised (withdrawn or returned) | Reason required |
 | Custom actions that allow administrators | `approvalFlows.documents/view` and `approvalFlows.documents/manage` | As the action defines |
 | Transfer (administrator, Pro) | `approvalFlows.documents/manage` | Optional |
 | Assign handler (Pro) | `approvalFlows.documents/manage`, with the step having tasks waiting for a handler | Not needed |
@@ -203,7 +203,7 @@ registerApprovalActionButton({
 
 ### Enable it in an approval version
 
-Once registered, the action appears under `actionExtensions` in `approvals options --json`. In the approval's `flow.json`, turn it on in `actions.extensions` of the nodes it applies to, keeping the other action settings. The example's [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/approvals/expense-claim/flow.json) turns it on for finance review:
+Once it is registered, go to the approval's `flow.json` and turn it on in `actions.extensions` of the nodes it applies to, keeping the other action settings. With Pro, `approvals options --json` in the application CLI lists the registered actions (`actionExtensions`). The example's [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/approvals/expense-claim/flow.json) turns it on for finance review:
 
 ```json
 {

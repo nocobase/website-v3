@@ -64,7 +64,7 @@ pnpm nocobase plugin register approvals
 - `appMenu` で `hide('@nocobase/app-plugin-approvals:approvals')` を使うと、メインメニューの入口を非表示にできます。
 - `client/config/header-menu.ts` に `headerAction('approval-flows-todo')` を追加すると、ヘッダーに ToDo ボタンが表示されます。数字は未処理のタスク数です。
 
-承認管理は `/settings/approvals` にあります。**Flows** タブ（`/settings/approvals/flows`）とデザイナーには「View approval flows」、**Items** タブ（`/settings/approvals/items`）には「View all approvals」が必要です。
+承認管理は `/settings/approvals` にあり、ロールにこのページを開く権限が必要です。さらに、**Flows** タブ（`/settings/approvals/flows`）とデザイナーには「View approval flows」、**Items** タブ（`/settings/approvals/items`）には「View all approvals」が必要です。
 
 ## 拡張 API
 

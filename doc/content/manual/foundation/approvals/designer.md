@@ -81,22 +81,31 @@ The start node also decides what happens when no handler is found, or when the h
 
 ### Handlers
 
-On an approval or handling node, click **Add people** and choose one or more of these:
+On an approval or handling node, click **Add people** and choose one or more options. They come in three groups.
 
-- **Users with a role**: whoever holds the role at that moment handles it, so staff changes need no change to the flow.
-- **People in this environment**: choose them directly. This applies only to the current environment, so choose separately in test and production. To use roles or departments that differ between environments, choose **Scope in this environment**.
-- **Specific users**: also choose people directly, but they are saved in the approval's definition and exported with it. Use this when the approval stays in one environment.
-- **User field in the form**: the person the applicant picks in the form handles it.
-- **By department or superior**: members or heads of a department, or the applicant's superior. The departments plugin must be enabled, as it is by default.
+**Related to the applicant**
 
-  | Option | Who handles it |
-  | --- | --- |
-  | Department members | Members of the chosen departments, optionally including sub-departments |
-  | Department leaders | Heads of the chosen departments |
-  | Reference person's primary department leaders | Heads of the applicant's primary department |
-  | Reference person's superiors | The head at the level you set, counting up from the applicant's primary department |
+| Option | Who handles it |
+| --- | --- |
+| Superiors | The applicant's direct superior, or a superior N levels up |
+| Department leaders | Heads of the applicant's own department, or of a department N levels up |
+| Department members | Members of the applicant's own department, or of a department N levels up, optionally including sub-departments |
 
-  The "reference person" is the applicant. If there is no such person, the setting for "no handler found" applies.
+- For Department leaders, **When nobody leads it** decides whether to **Look further up** or **Treat as vacant**.
+- For Superiors, follow the **Department structure** or take **Direct superiors first**. The latter needs the direct superiors feature of the Enterprise edition.
+
+**Specific people**
+
+| Option | Who handles it |
+| --- | --- |
+| Users with a role | Whoever holds the role at that moment, so staff changes need no change to the flow |
+| Specific users | The people you choose. This applies only to the current environment; choose again after importing the flow into another one |
+| Leaders of specific departments | Heads of the chosen departments |
+| Members of specific departments | Members of the chosen departments, optionally including sub-departments |
+
+**From the form**: the person the applicant picks in a user field of the form handles it.
+
+Choosing by department or superior needs the departments plugin, which is enabled by default, and a primary department for the applicant. If there is no such person, the setting for "no handler found" applies.
 
 The Node list view can filter for nodes that still lack a handler, so you can fill them in one by one.
 

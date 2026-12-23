@@ -102,13 +102,21 @@ After using it, start another request to confirm it follows the new rules.
 The flow is released with the application, and handlers are chosen in each environment. For example, test accounts approve in the test environment, and the real manager approves in production.
 
 - **Prefer roles or departments**: when someone joins or changes jobs, adjusting the members of the role or department is enough, and the flow stays the same. Choosing by department currently has to be set in the Pro designer.
-- **When it must be a specific person**: someone with the "Configure approval participants" permission chooses them in that environment's designer (Pro).
+- **When it must be a specific person**: someone with the "Configure approval participants" permission chooses them in that environment's designer (Pro). In Community, see [People in several environments](../../../core/using-plugins/approvals/files.md#people-in-several-environments).
 - **Keep real people out of the repository**: put only test accounts there.
 
-A version that lacks a handler cannot be used. Before deploying, have the Agent check:
+A version that lacks a handler cannot be used. After deploying and before using the version, check in the target environment.
+
+Ask the online Agent in that environment's application (Pro):
 
 ```prompt
-Check the handlers of the equipment purchase approval in this environment. Is any step missing people, or matched to the wrong or a disabled account? List what I need to deal with.
+Check the candidate version of the equipment purchase approval. Is any step missing a handler, or matched to the wrong or a disabled account? List what I need to deal with.
+```
+
+Or have the local Agent sign in to that environment's [application CLI](../../agent/app-cli.md) and check:
+
+```prompt
+Sign in to production with the application CLI and check the handlers of the candidate version of the equipment purchase approval. Is any step missing people, or matched to the wrong or a disabled account? Only check, do not change anything, and list what I need to deal with.
 ```
 
 People already chosen online are kept; a release only fills in steps that are still empty. For the file format, see [People files](../../../core/using-plugins/approvals/files.md#people-files).

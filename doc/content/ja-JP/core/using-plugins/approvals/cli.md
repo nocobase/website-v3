@@ -7,38 +7,53 @@ description: 承認のコマンドライン、config.yml の設定項目と環�
 
 ### ローカルコマンド
 
-アプリリポジトリのルートディレクトリで `pnpm nocobase approvals <コマンド>` を実行します。これらのコマンドはローカルファイルと開発用データベースを読み書きし、ログインも承認の権限チェックも行わず、開発環境のアプリにしか書き込めません。`--json` を付けると構造化された結果を出力します。成功時は `result`、失敗時は `error.code` と `error.details` を読みます。プロフェッショナル版のコマンドを使うには、`cli/plugins.ts` に 2 つの承認プラグインを両方登録する必要があります。
+アプリリポジトリのルートディレクトリで `pnpm nocobase approvals <コマンド>` を実行します。これらのコマンドはローカルファイルと、ローカルのアプリが接続するデータベースを扱い、ログインも承認の権限チェックも行いません。デプロイ成果物に含まれるのは `check` だけで、ほかのコマンドはアプリのソースディレクトリでのみ使えます。`--json` を付けると構造化された結果を出力します。成功時は `result`、失敗時は `error.code` と `error.details` を読みます。プロフェッショナル版のコマンドを使うには、`cli/plugins.ts` に 2 つの承認プラグインを両方登録する必要があります。
 
-| コマンド | エディション | 機能 |
-| --- | --- | --- |
-| `info` | コミュニティ版 | アプリと承認ディレクトリの情報を表示する |
-| `options [--include-collections]` | コミュニティ版 | ロールとそのメンバー数、利用できるカスタム操作（`actionExtensions`）を列挙する。フィールドをインポートできる業務テーブルも併せて表示できる |
-| `data options` | コミュニティ版 | フックが読み書きできる業務テーブル、フィールド、操作を列挙する |
-| `people --q <名前>` | コミュニティ版 | 名前、ユーザー名、メールアドレスでユーザーを検索し、ユーザー ID を得る |
-| `check [dir]` | コミュニティ版 | 1 つの承認ディレクトリ、または承認ディレクトリ配下の各承認をチェックする。`--offline` はファイルだけをチェックし、`--env prod` は `env.prod.json` のユーザーをチェックし（プロフェッショナル版）、`--version <no>` は配信せずに保存済みのユーザー設定でチェックする。エラーがあると終了コードは 1 |
-| `test [dir]` | コミュニティ版 | 一時的な SQLite データベースで `tests/` のケースを実行する。`--only <id>`、`--tag <tag>` でケースを選ぶ。ケースが失敗すると終了コードは 1 |
-| `versions list <key>` | コミュニティ版 | バージョン、現在のバージョン、ステータス、申請されたことがあるか、revision を列挙する |
-| `versions env set <key> <no> --file <json>` | コミュニティ版 | まだ申請されていないバージョンのユーザー設定を設定する。最新の revision が必要 |
-| `build` | コミュニティ版 | ビルドフック: すべての承認をチェックして `dist/approvals/` にコピーし、`manifest.json` を生成する。CLI を登録すると `pnpm build` で自動的に実行される |
-| `verify <dir>` | コミュニティ版 | 展開したデプロイ成果物内の承認が、現在のチェックアウトおよびビルドマニフェストと一致するかを照合する |
-| `simulate <key> <no> --file <json>` | プロフェッショナル版 | 指定した申請者とフィールド値で経路、処理者、イベントを計算する。承認申請は作成しない |
-| `diff <key> <no>` | プロフェッショナル版 | 親バージョンと比較する。`--against <no>` で指定したバージョンと、`--dir <path>` でローカルディレクトリと比較する |
-| `pull <key>`、`status <key>`、`push <key>` | プロフェッショナル版 | ローカルディレクトリとバージョンを同期する。[ローカルとバージョンの同期](#ローカルとバージョンの同期)を参照 |
+| コマンド | エディション | 使える場所 | 機能 |
+| --- | --- | --- | --- |
+| `check [dir]` | コミュニティ版 | ソースディレクトリ、デプロイ成果物 | 1 つの承認ディレクトリ、または承認ディレクトリ配下の各承認をチェックする。インポートはしない。`--offline` はアプリを読み込まずにファイルだけをチェックし、`--env prod` は `env.prod.json` のユーザーをチェックし（プロフェッショナル版）、`--version <no>` はそのバージョンに保存済みのユーザー設定で 1 つの承認ディレクトリをチェックする。エラーがあると終了コードは 1 |
+| `test [dir]` | コミュニティ版 | ソースディレクトリ | 一時的な SQLite データベースで `tests/` のケースを実行する。`--only <id>`、`--tag <tag>` でケースを選ぶ。ケースが失敗すると終了コードは 1 |
+| `build` | コミュニティ版 | ソースディレクトリ | すべての承認をチェックして `dist/approvals/` にコピーし、`manifest.json` を生成する。CLI を登録すると `pnpm build` で自動的に実行される |
+| `verify <dir>` | コミュニティ版 | ソースディレクトリ | 展開したデプロイ成果物内の承認が、現在のチェックアウトおよびビルドマニフェストと一致するかを照合する |
+| `simulate <key> <no> --file <json>` | プロフェッショナル版 | ソースディレクトリ | 指定した申請者とフィールド値で経路、処理者、イベントを計算する。承認申請は作成しない |
+| `diff <key> <no>` | プロフェッショナル版 | ソースディレクトリ | 親バージョンと比較する。`--against <no>` で指定したバージョンと、`--dir <path>` でローカルディレクトリと比較する |
+| `pull <key>`、`status <key>`、`push <key>` | プロフェッショナル版 | ソースディレクトリ | ローカルディレクトリとバージョンを同期する。[ローカルとバージョンの同期](#ローカルとバージョンの同期)を参照 |
+
+バージョンの確認、ユーザーの検索と設定、バージョンの有効化などは実行中のアプリに対する操作なので、次のアプリ CLI コマンドを使います。
 
 ### アプリ CLI コマンド
 
-<span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span>
+実行中のアプリは、[アプリ CLI](../../../manual/agent/app-cli.md) を通じて `approvals …` コマンドを提供します。たとえば `nocobase-app approvals list` です。先に対象環境へログインしてください。コマンドはログインしたユーザーとして実行され、承認の権限を 1 つずつチェックします。`approvals --help` で現在のユーザーが使えるコマンドを、`<コマンド> --help` で引数を確認できます。
 
-プロフェッショナル版プラグインを登録すると、実行中のアプリが[アプリ CLI](../../../manual/agent/app-cli.md) を通じて `approvals …` コマンドを提供し、オンラインエージェントもこれらのコマンドを使います。呼び出したユーザーの身分で実行され、承認の権限を 1 つずつチェックします。`approvals --help` で現在の身分で使えるコマンドを確認できます。コミュニティ版だけの場合、これらのコマンドはありません。
+コミュニティ版とプロフェッショナル版の両方で使えるコマンド:
 
 | グループ | コマンド |
 | --- | --- |
-| 承認 | `approvals list`、`get`、`create`、`settings get`、`export`、`import` |
-| バージョン | `approvals versions list`、`get`、`create`、`copy`、`editor`、`edit`、`file get / put / delete`、`env set`、`ui` |
+| 承認 | `approvals list`、`get`、`settings update`、`delete` |
+| バージョン | `approvals versions list`、`get`、`enable`、`env set`、`delete` |
+| ユーザー | `approvals people list` |
+| 配信記録 | `approvals deliveries list` |
+| 承認申請 | `approvals documents list`、`get`、`events list`、`terminate` |
+
+プロフェッショナル版で加わるコマンド。オンラインエージェントもこれらを使って作業します。
+
+| グループ | コマンド |
+| --- | --- |
+| 承認 | `approvals create`、`export`、`import` |
+| バージョン | `approvals versions create`、`copy`、`editor`、`edit`、`file get / put / delete` |
 | チェックとテスト | `approvals check`、`simulate`、`diff`、`test run / get / cancel` |
-| 照会 | `approvals options`、`options fields`、`people`、`data options`、`functions list`、`fields`、`initiators` |
-| 配信記録 | `approvals deliveries list <key>` |
-| 承認申請 | `approvals documents list / get / events / retry-external-sync`、`tasks list / groups / counts`、`start-form`、`preview-path` |
+| 照会 | `approvals options`、`data options`、`functions list` |
+| 承認申請と ToDo | `approvals documents retry-external-sync`、`tasks list`、`preview-handover`、`handover` |
+
+たとえば、対象環境でユーザーを名前で検索し、バージョンのステップに担当者を指定します。
+
+```bash
+nocobase-app approvals people list --q mike
+nocobase-app approvals versions get expense-claim 2 --json
+nocobase-app approvals versions env set expense-claim 2 --revision 0 --nodes '{"mgr":{"users":["<ユーザー ID>"]}}'
+```
+
+`people list` には「Configure approval participants」または「Manage approvals」の権限が必要です。`versions env set` には「Configure approval participants」が必要で、現在のバージョンの担当者を変更する場合は「Manage approval flows」も必要です。`--revision` には `versions get` が返す `revision` を指定します。`--nodes` にはノードのキーごとにユーザー ID を書きます。`--file` で JSON ファイルから読み込むこともできます。
 
 プロフェッショナル版では、インポート、バージョンの使用、承認の有効化、削除、承認申請の処理を行う API は、エージェントからの呼び出しを拒否します。ToDo の引き継ぎは例外です。コミュニティ版では、エージェントに該当する権限が付与され、代わりに作業する相手もその権限を持つ場合、バージョンの使用、承認の有効化、削除、終了ができますが、申請や承認申請の処理はできません。
 
@@ -74,7 +89,7 @@ pnpm build
 
 配信によって作成された候補を削除することは、その配信を破棄することと同じです。同じパッケージで再起動しても再び作成されることはありません。取り戻したい場合は、内容またはユーザー設定が異なる定義を配信します。プロフェッショナル版では、この承認パッケージを明示的にインポートすることもできます。
 
-プロフェッショナル版では、バージョン履歴の Git deliveries でインポートの結果を確認します。コミュニティ版では起動ログで確認し、バージョンの出所は `pnpm nocobase approvals versions list <key> --json`（`origin.commit` と `hash`）で確認して、`dist/approvals/manifest.json` と照合できます。
+プロフェッショナル版では、バージョン履歴の Git deliveries でインポートの結果を確認します。コミュニティ版では起動ログで確認し、バージョンの出所はアプリ CLI の `approvals versions list <key> --json`（`origin.commit` と `hash`）で確認して、`dist/approvals/manifest.json` と照合できます。
 
 ## ローカルとバージョンの同期
 
@@ -146,16 +161,18 @@ export default approvals;
 
 ## 権限
 
-承認の権限は **システム設定 › Roles & permissions** で付与します。「システム設定」タブの「Approvals」の行に、「承認フロー」と「承認」の 2 つの業務の操作がまとめて表示されます。ロールが承認管理を開くには、「View approval flows」または「View all approvals」の少なくとも一方にチェックを入れる必要があります。承認センターに権限は不要で、ログインしているユーザーは誰でも開けますが、表示されるのは自分の承認申請と ToDo だけです。
+承認の権限は **システム設定 › Roles & permissions** で付与します。「システム設定」タブの「Approvals」の行に、ページと、「承認フロー」「承認」の 2 つの業務の操作がまとめて表示されます。ロールには「Approvals」ページを開く権限（`page:settings.approvals/access`）と、「View approval flows」または「View all approvals」の少なくとも一方が必要です。どちらか片方だけでは承認管理に入れません。承認センターに権限は不要で、ログインしているユーザーは誰でも開けますが、表示されるのは自分の承認申請と ToDo だけです。
 
 | 業務 | 画面上の名前（アクション） | できること | オンラインエージェントへの付与（プロフェッショナル版） |
 | --- | --- | --- | --- |
-| 承認フロー（`approvalFlows.flows`） | View approval flows（`view`） | 承認管理の **Flows** タブとデザイナー（コミュニティ版では読み取り専用ビュー）を開き、承認、バージョン、設定を閲覧する | 可 |
+| 承認フロー（`approvalFlows.flows`） | View approval flows（`view`） | 承認管理の **Flows** タブとデザイナー（コミュニティ版では読み取り専用ビュー）を開き、承認、バージョン、設定を閲覧する | 個別に付与すれば可 |
 | | Manage approval flows（`manage`） | 承認の新規作成と設計、フックとカスタムページのコードの記述、テストの実行、バージョンのインポートと使用、承認の有効化と無効化。ロールエディターでは高リスクと表示され、システム管理者に相当する | エージェントに個別に付与する必要がある。付与後はバージョンを変更できるが、バージョンの使用と承認の有効化・無効化は人のみ |
-| | Configure approval participants（`configure`） | まだ申請されていないバージョンにこの環境のユーザーを指定する。定義をインポートでしか変更できない環境でも可能 | 可 |
+| | Configure approval participants（`configure`） | まだ申請されていないバージョンにこの環境のユーザーを指定する。定義をインポートでしか変更できない環境でも可能。現在のバージョンの担当者を変更するには「Manage approval flows」も必要 | 個別に付与すれば可 |
 | | Delete approval flows（`delete`） | 未使用で現在のバージョンではないバージョンを削除し、承認申請がない承認を削除する | 人のみ |
 | 承認（`approvalFlows.documents`） | View all approvals（`view`） | 承認管理の **Items** タブを開き、すべての承認申請とその詳細を閲覧する | — |
 | | Manage approvals（`manage`） | 承認申請を終了し、管理者に許可されたカスタム操作を実行する。プロフェッショナル版では、管理者としての転送、処理者の指定、外部同期の再試行もできる | 人のみ |
+
+「Follow current user (business operations only)」を選んだオンラインエージェントには承認管理の権限がまったくなく、閲覧も担当者の設定もできません。必要な権限はエージェントの「Custom scope」で 1 つずつ選びます。その場合も、現在のユーザー自身の権限を超えることはありません。[オンラインエージェントの権限と制限](../../../manual/foundation/approvals/design-with-agent.md#オンラインエージェントの権限と制限)を参照してください。
 
 プロフェッショナル版は、この 2 つの業務に ToDo の引き継ぎ（エージェントにも付与可能）や個人の承認委任の設定などの独自のアクションを追加します。「Manage approval flows」を持つユーザーやその代わりに操作するエージェントは、承認のトランザクション内でシステムレベルのデータベース権限で動作するフックを書けるため、この権限はシステム管理者にのみ付与します。デザイナーでロールによって処理者を選ぶとき、ロールの一覧は承認専用の API から取得されるため、追加の「ユーザーの閲覧」やロール設定の権限は不要です。
 
@@ -167,7 +184,7 @@ export default approvals;
 | `NOT_PARTICIPANT` | この承認申請の申請者、処理者、CC 受信者のいずれでもなく、すべての承認申請を閲覧する権限もない |
 | `APPROVAL_DISABLED` | 承認が有効になっていない |
 | `ACTION_NOT_ALLOWED` | ノードでこの操作（却下、転送、追加署名）が有効になっていない |
-| `WITHDRAW_NOT_ALLOWED` | 取り下げのルールにより取り下げできない |
+| `WITHDRAW_NOT_ALLOWED` | 承認申請が進行中でないか、取り下げのルールにより取り下げできない |
 | `COMMENT_REQUIRED` | この操作には意見の入力が必須 |
 | `FIELD_NOT_WRITABLE` | 現在のステップで読み取り専用または非表示のフィールドを送信した |
 | `URGE_TOO_FREQUENT` | 1 時間以内にすでに催促している（プロフェッショナル版） |

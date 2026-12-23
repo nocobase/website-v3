@@ -14,15 +14,19 @@ description: 承認管理者がすべての承認と承認申請の進み具合�
 
 ## 必要な権限
 
-**システム設定 › Roles & permissions** の **System settings** タブで、Approvals の権限をロールに付与します。
+**システム設定 › Roles & permissions** の **System settings** タブで、ロールが「Approvals」ページを開けるようにし、必要な権限を選びます。「View approval flows」と「View all approvals」の少なくとも一方が必要です。ページだけ、または権限だけでは承認管理を開けません。
 
 | したいこと | 必要な権限 |
 | --- | --- |
 | 承認とバージョンを閲覧する | View approval flows |
-| フローの変更、バージョンの使用、承認の有効化 | Manage approval flows |
+| フローの変更、バージョンの使用、承認の有効化 | View approval flows、Manage approval flows |
+| まだ申請されていないバージョンに、この環境の処理者を選ぶ | View approval flows、Configure approval participants |
+| 使われていないバージョンや、承認申請のない承認を削除する | View approval flows、Delete approval flows |
 | すべての承認申請を閲覧する | View all approvals |
 | 終了、転送、処理者の指定、同期の再試行 | View all approvals、Manage approvals |
 | ToDo を引き継ぐ（プロフェッショナル版） | View all approvals、Hand over tasks |
+
+現在のバージョンの処理者を変更するには、「Manage approval flows」も必要です。
 
 「Manage approval flows」はシステム管理者に相当する権限です。システム管理者だけに付与してください。
 
@@ -57,7 +61,7 @@ description: 承認管理者がすべての承認と承認申請の進み具合�
 
 ## 承認申請を終了させる
 
-進行中または差し戻された承認申請を開き、**More actions › Terminate** をクリックして理由を入力します。承認申請はすぐに終了し、申請者に通知が届き、理由はアクティビティに残ります。
+進行中または修正待ちの承認申請を開き、**More actions › Terminate** をクリックして理由を入力します。承認申請はすぐに終了し、申請者に通知が届き、理由はアクティビティに残ります。
 
 ## ToDo を引き継ぐ
 

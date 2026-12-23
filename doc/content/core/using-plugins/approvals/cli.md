@@ -7,38 +7,53 @@ description: Approval command line, config.yml settings and environment variable
 
 ### Local commands
 
-Run `pnpm nocobase approvals <command>` in the application repository root. These commands read and write local files and the development database; they do not sign in or check approval permissions, and can only write to the development application. Add `--json` for structured output: on success read `result`, on failure read `error.code` and `error.details`. Pro commands need both approval plugins registered in `cli/plugins.ts`.
+Run `pnpm nocobase approvals <command>` in the application repository root. These commands work on local files and the database the local application connects to; they do not sign in or check approval permissions. A deployment contains only `check`; the other commands are available only in the application's source directory. Add `--json` for structured output: on success read `result`, on failure read `error.code` and `error.details`. Pro commands need both approval plugins registered in `cli/plugins.ts`.
 
-| Command | Edition | What it does |
-| --- | --- | --- |
-| `info` | Community | Shows information about the application and the approval directory |
-| `options [--include-collections]` | Community | Lists roles with member counts and available custom actions (`actionExtensions`), optionally with the business collections whose fields can be imported |
-| `data options` | Community | Lists the business collections, fields and operations hooks can read and write |
-| `people --q <name>` | Community | Finds users by name, username or email to get user IDs |
-| `check [dir]` | Community | Checks one approval directory, or every approval under the approval directory. `--offline` checks only the files, `--env prod` checks the people in `env.prod.json` (Pro), `--version <no>` checks against saved people without delivering. Exit code 1 on errors |
-| `test [dir]` | Community | Runs the test cases under `tests/` in a temporary SQLite database. `--only <id>` and `--tag <tag>` choose test cases. Exit code 1 when a test case fails |
-| `versions list <key>` | Community | Lists versions, the current version, status, whether it has had a request, and revision |
-| `versions env set <key> <no> --file <json>` | Community | Sets the people of a version that has not had a request; needs the latest revision |
-| `build` | Community | The build hook: checks all approvals, copies them to `dist/approvals/` and generates `manifest.json`. Runs automatically with `pnpm build` once the CLI is registered |
-| `verify <dir>` | Community | Confirms that the approvals in an unpacked deployment output match the current checkout and the build manifest |
-| `simulate <key> <no> --file <json>` | Pro | Computes the path, handlers and events for a given applicant and field values, without creating a request |
-| `diff <key> <no>` | Pro | Compares with the parent version; `--against <no>` compares with a given version, `--dir <path>` with a local directory |
-| `pull <key>`, `status <key>`, `push <key>` | Pro | Syncs a local directory with a version; see [Sync local files with a version](#sync-local-files-with-a-version) |
+| Command | Edition | Where it runs | What it does |
+| --- | --- | --- | --- |
+| `check [dir]` | Community | Source directory, deployment | Checks one approval directory, or every approval under the approval directory, without importing anything. `--offline` checks only the files, without loading the application; `--env prod` checks the people in `env.prod.json` (Pro); `--version <no>` checks one approval directory against the people saved in that version. Exit code 1 on errors |
+| `test [dir]` | Community | Source directory | Runs the test cases under `tests/` in a temporary SQLite database. `--only <id>` and `--tag <tag>` choose test cases. Exit code 1 when a test case fails |
+| `build` | Community | Source directory | Checks all approvals, copies them to `dist/approvals/` and generates `manifest.json`. Runs automatically with `pnpm build` once the CLI is registered |
+| `verify <dir>` | Community | Source directory | Confirms that the approvals in an unpacked deployment output match the current checkout and the build manifest |
+| `simulate <key> <no> --file <json>` | Pro | Source directory | Computes the path, handlers and events for a given applicant and field values, without creating a request |
+| `diff <key> <no>` | Pro | Source directory | Compares with the parent version; `--against <no>` compares with a given version, `--dir <path>` with a local directory |
+| `pull <key>`, `status <key>`, `push <key>` | Pro | Source directory | Syncs a local directory with a version; see [Sync local files with a version](#sync-local-files-with-a-version) |
+
+To view versions, find and set people, or enable a version, work on the running application with the application CLI commands below.
 
 ### Application CLI commands
 
-<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+The running application provides `approvals …` commands through the [application CLI](../../../manual/agent/app-cli.md), such as `nocobase-app approvals list`. Sign in to the target environment first; the commands run as the person signed in and check approval permissions one by one. `approvals --help` lists the commands available to you, and `<command> --help` shows the arguments.
 
-Once the Pro plugin is registered, the running application provides `approvals …` commands through the [application CLI](../../../manual/agent/app-cli.md), which the online Agent also uses. They run as the caller and check approval permissions one by one; run `approvals --help` to see the commands available to you. With Community alone, these commands do not exist.
+In both Community and Pro:
 
 | Group | Commands |
 | --- | --- |
-| Approvals | `approvals list`, `get`, `create`, `settings get`, `export`, `import` |
-| Versions | `approvals versions list`, `get`, `create`, `copy`, `editor`, `edit`, `file get / put / delete`, `env set`, `ui` |
+| Approvals | `approvals list`, `get`, `settings update`, `delete` |
+| Versions | `approvals versions list`, `get`, `enable`, `env set`, `delete` |
+| People | `approvals people list` |
+| Deliveries | `approvals deliveries list` |
+| Requests | `approvals documents list`, `get`, `events list`, `terminate` |
+
+Pro adds these commands, which the online Agent also works with:
+
+| Group | Commands |
+| --- | --- |
+| Approvals | `approvals create`, `export`, `import` |
+| Versions | `approvals versions create`, `copy`, `editor`, `edit`, `file get / put / delete` |
 | Checks and tests | `approvals check`, `simulate`, `diff`, `test run / get / cancel` |
-| Queries | `approvals options`, `options fields`, `people`, `data options`, `functions list`, `fields`, `initiators` |
-| Deliveries | `approvals deliveries list <key>` |
-| Requests | `approvals documents list / get / events / retry-external-sync`, `tasks list / groups / counts`, `start-form`, `preview-path` |
+| Queries | `approvals options`, `data options`, `functions list` |
+| Requests and to-dos | `approvals documents retry-external-sync`, `tasks list`, `preview-handover`, `handover` |
+
+For example, find a user by name in the target environment, then set the people of a version's steps:
+
+```bash
+nocobase-app approvals people list --q mike
+nocobase-app approvals versions get expense-claim 2 --json
+nocobase-app approvals versions env set expense-claim 2 --revision 0 --nodes '{"mgr":{"users":["<user ID>"]}}'
+```
+
+`people list` needs the "Configure approval participants" or "Manage approvals" permission. `versions env set` needs "Configure approval participants", and also "Manage approval flows" for the current version. For `--revision`, use the `revision` returned by `versions get`. `--nodes` takes user IDs by node key; `--file` reads them from a JSON file instead.
 
 With Pro, the APIs for importing, using versions, enabling approvals, deleting and handling requests reject calls from Agents; task handover is the exception. In Community, an Agent that was given these permissions, acting for someone who also has them, can use versions, enable approvals, delete and terminate, but cannot start or handle requests.
 
@@ -74,7 +89,7 @@ With import at startup on (`approvals.import.enabled`, on by default), the appli
 
 Deleting a candidate created by a delivery discards that delivery: restarting with the same package does not create it again. To get it back, deliver a definition with different content or people; with Pro you can also import the approval package explicitly.
 
-In Pro, read the import results under Git deliveries in the version history. In Community, read the startup log, and view a version's origin with `pnpm nocobase approvals versions list <key> --json` (`origin.commit` and `hash`), which you can compare with `dist/approvals/manifest.json`.
+In Pro, read the import results under Git deliveries in the version history. In Community, read the startup log, and view a version's origin with the application CLI command `approvals versions list <key> --json` (`origin.commit` and `hash`), which you can compare with `dist/approvals/manifest.json`.
 
 ## Sync local files with a version
 
@@ -146,16 +161,18 @@ Invalid values make the application fail to start; settings that do not take eff
 
 ## Permissions
 
-Approval permissions are granted in **System settings › Roles & permissions**: on the "System settings" tab, the "Approvals" row lists the actions of two resources, "Approval flows" and "Approvals". A role needs at least "View approval flows" or "View all approvals" to open approval management. The approval center needs no permission: everyone who is signed in can open it and sees only their own requests and to-dos.
+Approval permissions are granted in **System settings › Roles & permissions**: on the "System settings" tab, the "Approvals" row lists the page and the actions of two resources, "Approval flows" and "Approvals". A role needs access to the Approvals page (`page:settings.approvals/access`) and at least one of "View approval flows" and "View all approvals"; with only one of the two, it cannot get into approval management. The approval center needs no permission: everyone who is signed in can open it and sees only their own requests and to-dos.
 
 | Resource | Interface name (action) | What it allows | Grant to the online Agent (Pro) |
 | --- | --- | --- | --- |
-| Approval flows (`approvalFlows.flows`) | View approval flows (`view`) | Open the "Flows" tab of approval management and the designer (a read-only view in Community), and view approvals, versions and settings | Yes |
+| Approval flows (`approvalFlows.flows`) | View approval flows (`view`) | Open the "Flows" tab of approval management and the designer (a read-only view in Community), and view approvals, versions and settings | When selected explicitly |
 | | Manage approval flows (`manage`) | Create and design approvals, write hook and custom page code, run tests, import and use versions, enable and disable approvals. The role editor marks it as high risk; it is equivalent to system administrator | Must be selected for the Agent explicitly. It can then change versions; only people can use versions and enable or disable approvals |
-| | Configure approval participants (`configure`) | Assign this environment's people to versions that have not had a request, including in environments where definitions can only be changed by import | Yes |
+| | Configure approval participants (`configure`) | Assign this environment's people to versions that have not had a request, including in environments where definitions can only be changed by import; changing the people of the current version also needs "Manage approval flows" | When selected explicitly |
 | | Delete approval flows (`delete`) | Delete unused non-current versions, and approvals with no requests | People only |
 | Approvals (`approvalFlows.documents`) | View all approvals (`view`) | Open the "Items" tab of approval management and view all requests and their details | — |
 | | Manage approvals (`manage`) | Terminate requests and run custom actions that allow administrators; with Pro, also transfer (as administrator), assign handlers and retry external sync | People only |
+
+With "Follow current user (business operations only)", the online Agent has no approval management permission at all, so it cannot view approvals or configure people either. Select every permission it needs in the Agent's "Custom scope"; it still never exceeds what the current user can do. See [Online Agent permissions and limits](../../../manual/foundation/approvals/design-with-agent.md#online-agent-permissions-and-limits).
 
 Pro adds its own actions to these two resources, such as task handover (which an Agent can also be given), and personal approval delegation settings. Holders of "Manage approval flows", or Agents acting for them, can write hooks that run inside the approval transaction with system-level database permissions, so grant it only to system administrators. When choosing people by role in the designer, the role list comes from the approvals API, so no extra "View users" or role settings permission is needed.
 
@@ -167,7 +184,7 @@ Pro adds its own actions to these two resources, such as task handover (which an
 | `NOT_PARTICIPANT` | Not the applicant, a handler or a CC recipient of this request, and without permission to view all requests |
 | `APPROVAL_DISABLED` | The approval is not enabled |
 | `ACTION_NOT_ALLOWED` | The node does not have this action turned on (reject, transfer, add signer) |
-| `WITHDRAW_NOT_ALLOWED` | The withdraw rule does not allow withdrawing |
+| `WITHDRAW_NOT_ALLOWED` | The request is not in progress, or the withdraw rule does not allow withdrawing |
 | `COMMENT_REQUIRED` | This action requires a comment |
 | `FIELD_NOT_WRITABLE` | A field that is read-only or hidden in the current step was submitted |
 | `URGE_TOO_FREQUENT` | Already reminded within the last hour (Pro) |

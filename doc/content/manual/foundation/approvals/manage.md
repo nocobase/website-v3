@@ -14,15 +14,19 @@ Open it in **System settings › Approvals**. If you only handle your own approv
 
 ## Permissions you need
 
-On the System settings tab of **System settings › Roles & permissions**, grant the role the permissions under Approvals:
+On the System settings tab of **System settings › Roles & permissions**, let the role enter the Approvals page, then select the permissions it needs. Select at least one of "View approval flows" and "View all approvals"; with only the page, or only permissions, approval management cannot be opened.
 
 | What you want to do | Permission needed |
 | --- | --- |
 | View approvals and versions | View approval flows |
-| Change flows, use versions, enable approvals | Manage approval flows |
+| Change flows, use versions, enable approvals | View approval flows, Manage approval flows |
+| Choose this environment's handlers for a version that has not had a request | View approval flows, Configure approval participants |
+| Delete an unused version, or an approval with no requests | View approval flows, Delete approval flows |
 | View all requests | View all approvals |
 | Terminate, transfer, assign handlers, retry a sync | View all approvals, Manage approvals |
 | Hand over to-dos (Pro) | View all approvals, Hand over tasks |
+
+Changing the handlers of the current version also needs "Manage approval flows".
 
 "Manage approval flows" is equivalent to system administrator permission. Grant it only to system administrators.
 
@@ -57,7 +61,7 @@ When an approval result must be written to an external database and still fails 
 
 ## Terminate a request
 
-Open a request that is in progress or returned, click **More actions › Terminate** and enter a reason. The request ends immediately, the applicant is notified, and the reason stays in the activity.
+Open a request that is in progress or waiting to be revised, click **More actions › Terminate** and enter a reason. The request ends immediately, the applicant is notified, and the reason stays in the activity.
 
 ## Hand over to-dos
 

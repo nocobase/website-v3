@@ -49,16 +49,17 @@ export default defineHook<Values, 'afterEnd'>({
 | `node.<key>.beforeAct` | ブロック | 処理者が自分の ToDo を処理し、変更を書き込む前 |
 | `node.<key>.afterAct` | 事後 | ToDo の処理が 1 件完了した後。自動承認、転送、追加署名、処理者の指定も含む |
 | `node.<key>.afterLeave` | 事後 | ノードの結論が出たとき、または差し戻し、却下、取り下げ、終了で中断されたとき。ラウンドごとに 1 回 |
-| `afterEnd` | 事後 | 承認申請が最終状態になったとき |
+| `afterEnd` | 事後 | 承認申請が終わったとき。承認、却下、申請の取り消し、終了のいずれか |
 
 - `when` で絞り込みます。`afterLeave` と `afterEnd` は結果（`outcome`。例: `approved`、`rejected`）、`beforeAct` と `afterAct` は操作（`action`。例: `return`）で絞り込みます。承認申請全体が却下されたときに 1 回だけ実行したい場合は、`afterEnd` に `when: { outcome: ['rejected'] }` を指定します。
+- 申請者が取り下げても承認申請は終わらず、修正待ちになります。現在のノードの `afterLeave` が `cancelled` で実行され、`afterEnd` は実行されません。再申請すると `beforeStart` と `afterStart` がもう一度実行されます。「Cancel request」で申請を取り消したときに初めて終わり、`afterEnd` が `withdrawn` で 1 回実行されます。申請時に確保した予算や在庫は、`afterEnd` で `rejected`、`withdrawn`、`terminated` のときに解放してください。`afterStart` は複数回実行されることがあるため、二重に確保しないようにします。
 - **ブロック型**は、今回の操作を拒否したり（`ctx.reject({ field, message })`）、このステップで編集できないフィールドを計算して返したりできます。計算結果は後続の条件分岐で使えます。
 - **事後型**は業務テーブルとの連動に使います。`ctx.db.repository(...)` で業務テーブルを読み書きする、`ctx.writeBack(...)` で承認申請の値を業務テーブルに書き戻す、`ctx.fn(...)` で登録済みの[サーバー側の関数](#サーバー側の関数を呼び出す)を呼び出す、といったことができます。
 - フックはフローの進み方、処理者、承認申請のステータスを変更できません。条件分岐ノードにはフックがなく、CC ノードには `afterEnter` と `afterLeave` だけがあります。
 
 ### 業務データの読み書き
 
-`pnpm nocobase approvals data options --json` で、フックが読み書きできる接続、業務テーブル、フィールドを確認できます。`ctx.db.repository(<テーブル>)` は `findOne`、`findMany`、`count`、`exists` を提供します。事後型のフックでは `createOne`、`updateMany`、`upsertOne`、`deleteMany` も使え、`{ increment }`、`{ decrement }` でアトミックな増減ができます。一括書き込みには絞り込み条件が必須で、200 行を超えて一致すると操作は失敗します。承認専用のテーブルは読み書きできません。
+フックが読み書きできる接続、業務テーブル、フィールドは、プロフェッショナル版ではアプリ CLI の `approvals data options --json` で、コミュニティ版ではアプリのテーブル定義で確認します。`ctx.db.repository(<テーブル>)` は `findOne`、`findMany`、`count`、`exists` を提供します。事後型のフックでは `createOne`、`updateMany`、`upsertOne`、`deleteMany` も使え、`{ increment }`、`{ decrement }` でアトミックな増減ができます。一括書き込みには絞り込み条件が必須で、200 行を超えて一致すると操作は失敗します。承認専用のテーブルは読み書きできません。
 
 フックはサーバー側のサンドボックスで実行され、サーバーにアクセスしたりネットワークリクエストを送ったりはできません。ただし、システムレベルのデータベース権限で実行されるため、操作したユーザー自身がアクセスできないレコードも含め、承認専用テーブル以外の任意のテーブルを読み書きできます。そのため、フックを書くには「Manage approval flows」権限（`approvalFlows.flows/manage`）が必要で、この権限はシステム管理者にのみ付与します。
 
@@ -85,7 +86,7 @@ export default defineHook<Values, 'afterEnd'>({
 2. 「View all approvals」と「Manage approvals」の両方の権限を持つ管理者が、元の承認申請で **Retry** をクリックします。再試行されるのはこの承認申請で失敗した同期だけです。書き戻しタスクを手作業で作り直したり、受領記録を削除したりしないでください。
 3. リクエストが拒否された場合やロック待ちがタイムアウトした場合は、再読み込みしてから再試行します。受け付けられたという表示は再試行が始まったことを示すだけなので、元の同期番号で対象データベースの受領記録、影響行数、業務レコードを確認し、アクティビティに完了と表示されることを確かめます。
 
-管理者は `approvals documents events` で自動再試行のイベント `hook_outbox_retry` を確認できます。監査を有効にしている場合、手動再試行は `approvalFlows.retryExternalSync` として記録され、操作者、同期番号、結果が記載されます。
+管理者は `approvals documents events list` で自動再試行のイベント `hook_outbox_retry` を確認できます。監査を有効にしている場合、手動再試行は `approvalFlows.retryExternalSync` として記録され、操作者、同期番号、結果が記載されます。
 
 #### 受領記録のクリーンアップ
 

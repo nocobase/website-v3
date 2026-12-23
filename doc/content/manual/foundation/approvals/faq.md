@@ -23,9 +23,9 @@ The same applies when saving a draft; use **Retry original save**.
 
 The approval now uses a new version. Fill in anything new as prompted; old content listed in the message will not be submitted.
 
-### Where do I make changes after a request is returned?
+### Where do I make changes after a request is returned or withdrawn?
 
-Open it in Started by me, make the changes asked for and click **Resubmit**.
+Open it under To revise in Waiting for me, make your changes and click **Resubmit**. You can also find it in Started by me. If you no longer need it, click **Cancel request**.
 
 ### The remind button is unavailable
 
@@ -51,7 +51,7 @@ The request may not be in a status the template is available for, or you may not
 
 ### Approvals does not appear in System settings
 
-Ask a system administrator to grant your role at least one of "View approval flows" and "View all approvals". See [Permissions you need](manage.md#permissions-you-need).
+Ask a system administrator to let your role enter the Approvals page and to grant at least one of "View approval flows" and "View all approvals". Both the page and a view permission are needed. See [Permissions you need](manage.md#permissions-you-need).
 
 ### There is no New approval button in Community
 
@@ -59,7 +59,7 @@ In Community, a local Agent creates and changes approvals in the application rep
 
 ### How do I have the applicant's department head or superior approve?
 
-Under [Handlers](designer.md#handlers) in the Pro designer, choose "Reference person's primary department leaders" or "Reference person's superiors"; the reference person is the applicant. The applicant needs a primary department, and that department needs a head. If you do not see these options, check that the departments plugin is enabled.
+Under [Handlers](designer.md#handlers) in the Pro designer, choose "Department leaders" or "Superiors". Both start from the applicant's primary department, and you can go several levels up. The applicant needs a primary department; when a department has no head, you can have it look in the one above. If you do not see these options, check that the departments plugin is enabled.
 
 ### A table is missing when importing fields
 

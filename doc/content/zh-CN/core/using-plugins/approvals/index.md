@@ -64,7 +64,7 @@ pnpm nocobase plugin register approvals
 - 在 `appMenu` 里用 `hide('@nocobase/app-plugin-approvals:approvals')` 隐藏主菜单入口。
 - 在 `client/config/header-menu.ts` 里加上 `headerAction('approval-flows-todo')`，在页头显示待办按钮，数字是待处理的任务数。
 
-审批管理在 `/settings/approvals`：“流程”页签（`/settings/approvals/flows`）和设计器需要“查看审批流程”，“单据”页签（`/settings/approvals/items`）需要“查看全部审批”。
+审批管理在 `/settings/approvals`，角色要有打开这个页面的权限：“流程”页签（`/settings/approvals/flows`）和设计器需要“查看审批流程”，“单据”页签（`/settings/approvals/items`）需要“查看全部审批”。
 
 ## 扩展接口
 

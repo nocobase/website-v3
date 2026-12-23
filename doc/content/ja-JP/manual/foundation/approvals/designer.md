@@ -81,22 +81,31 @@ description: 承認デザイナーで基本情報、印刷テンプレート、�
 
 ### 処理者
 
-承認ノードまたは処理ノードで **Add people** をクリックし、次の方法から 1 つ以上を選びます。
+承認ノードまたは処理ノードで **Add people** をクリックし、1 つ以上の方法を選びます。選択肢は 3 つのグループに分かれています。
 
-- **Users with a role**: その時点でそのロールを持つ人が処理します。人が変わってもフローを変更する必要はありません。
-- **People in this environment**: 人を直接選びます。現在の環境だけで有効なので、テスト環境と本番環境でそれぞれ選びます。環境ごとにロールや部門が違う場合は **Scope in this environment** を使います。
-- **Specific users**: これも人を直接選びますが、承認の定義に保存され、承認と一緒にエクスポートされます。1 つの環境だけで使う承認に向いています。
-- **User field in the form**: 申請者がフォームで選んだ人が処理します。
-- **部門と上司**: 部門のメンバー、部門の責任者、申請者の上司が処理します。アプリで部門プラグインが有効になっている必要があります（デフォルトで有効）。
+**Related to the applicant**（申請者に関連）
 
-  | 選択肢 | 処理する人 |
-  | --- | --- |
-  | Department members | 選んだ部門のメンバー。下位部門も含められる |
-  | Department leaders | 選んだ部門の責任者 |
-  | Reference person's primary department leaders | 申請者の主所属部門の責任者 |
-  | Reference person's superiors | 申請者の主所属部門から上へ数えて、指定した階層の責任者 |
+| 選択肢 | 処理する人 |
+| --- | --- |
+| Superiors | 申請者の直接の上司、または N 階層上の上司 |
+| Department leaders | 申請者の所属部門、または N 階層上の部門の責任者 |
+| Department members | 申請者の所属部門、または N 階層上の部門のメンバー。下位部門も含められる |
 
-  「Reference person」は申請者のことです。該当する人がいない場合は、「処理者が見つからない場合」の設定に従います。
+- Department leaders では、**When nobody leads it** で、上の部門から探す（**Look further up**）か、不在として扱う（**Treat as vacant**）かを決めます。
+- Superiors では、部門の構成に従う（**Department structure**）か、直属の関係を優先する（**Direct superiors first**）かを選べます。後者にはエンタープライズ版の直属の上司の機能が必要です。
+
+**Specific people**（固定のメンバー）
+
+| 選択肢 | 処理する人 |
+| --- | --- |
+| Users with a role | その時点でそのロールを持つ人。人が変わってもフローを変更する必要はない |
+| Specific users | 直接選んだ人。現在の環境だけで有効で、別の環境にインポートした後は選び直す |
+| Leaders of specific departments | 選んだ部門の責任者 |
+| Members of specific departments | 選んだ部門のメンバー。下位部門も含められる |
+
+**From the form**（フォームから）: 申請者がフォームのユーザーフィールドで選んだ人が処理します。
+
+部門や上司で選ぶには、部門プラグインが有効で（デフォルトで有効）、申請者に主所属部門が設定されている必要があります。該当する人がいない場合は、「処理者が見つからない場合」の設定に従います。
 
 **Node list** ビューでは、処理者が決まっていないノードを絞り込み、1 つずつ設定できます。
 

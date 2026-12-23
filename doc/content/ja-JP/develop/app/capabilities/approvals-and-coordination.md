@@ -49,10 +49,8 @@ pnpm nocobase db apply
 起動時インポートで候補バージョンを作成する前に、ローカルで検証とテストを実行します。
 
 ```bash
-pnpm nocobase approvals options --json
 pnpm nocobase approvals check approvals/<key> --offline --json
 pnpm nocobase approvals test approvals/<key> --json
-pnpm nocobase approvals versions list <key> --json
 ```
 
 起動時インポートは **候補バージョン** のみを作成します。人間の管理者が **システム設定 › Approvals** で候補を確認し、**Use this version** で有効化して申請を受け付けます。Community 版は `onEmpty: "fail"` および全員並列または順次承認をサポートします。

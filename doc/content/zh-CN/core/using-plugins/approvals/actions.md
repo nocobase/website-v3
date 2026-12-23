@@ -13,10 +13,10 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 | --- | --- | --- | --- |
 | 提交 | 在发起人范围内，审批已启用 | 发起节点的发起人（`start.initiators`） | — |
 | 存草稿、删除草稿 | 审批允许存草稿 | `start.draft`，默认允许 | — |
-| 撤回 | 审批进行中，且符合撤回规则 | `settings.withdraw`：第一个节点处理前（默认）、流程结束前、不允许 | 不需要 |
+| 撤回 | 审批进行中，且符合撤回规则 | `settings.withdraw`：第一个节点处理前（默认）、流程结束前、不允许。撤回后审批单等待修改，没有结束 | 不需要 |
 | 催办（专业版） | 审批进行中，同一张审批单每小时一次 | — | 不需要 |
-| 重新提交 | 审批单被退回给申请人 | 可修改的字段由“退回修改”列的字段权限决定 | 不需要 |
-| 撤销申请 | 审批单被退回给申请人 | — | 不需要 |
+| 重新提交 | 审批单已撤回，或被退回给申请人 | 可修改的字段由“退回修改”列的字段权限决定 | 不需要 |
+| 撤销申请 | 审批单已撤回，或被退回给申请人；撤销后审批单结束，不能再修改或提交 | — | 不需要 |
 | 评论 | 能查看这张审批单 | — | 评论内容必填 |
 
 ### 处理人
@@ -48,7 +48,7 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 
 | 操作 | 需要的权限 | 意见 |
 | --- | --- | --- |
-| 终止 | `approvalFlows.documents/manage`，审批单进行中或退回修改 | 原因必填 |
+| 终止 | `approvalFlows.documents/manage`，审批单进行中或待修改（已撤回或被退回） | 原因必填 |
 | 允许管理员使用的自定义操作 | `approvalFlows.documents/view` 和 `approvalFlows.documents/manage` | 按操作的定义 |
 | 转交（管理员，专业版） | `approvalFlows.documents/manage` | 选填 |
 | 指定处理人（专业版） | `approvalFlows.documents/manage`，环节有待指定处理人的任务 | 不需要 |
@@ -203,7 +203,7 @@ registerApprovalActionButton({
 
 ### 在审批版本中开启
 
-注册后，操作出现在 `approvals options --json` 的 `actionExtensions` 里。在审批的 `flow.json` 中，给适用节点的 `actions.extensions` 开启它，保留其他操作配置。示例的 [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/approvals/expense-claim/flow.json) 在财务审批上开启：
+注册后，在审批的 `flow.json` 中，给适用节点的 `actions.extensions` 开启它，保留其他操作配置。专业版可以用应用 CLI 的 `approvals options --json` 查看已注册的操作（`actionExtensions`）。示例的 [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/approvals/expense-claim/flow.json) 在财务审批上开启：
 
 ```json
 {

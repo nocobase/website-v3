@@ -7,38 +7,53 @@ description: 审批的命令行、config.yml 配置项与环境变量、权限�
 
 ### 本地命令
 
-在应用仓库根目录运行 `pnpm nocobase approvals <命令>`。这些命令读写本地文件和开发数据库，不登录、不检查审批权限，只能写开发环境的应用。加 `--json` 输出结构化结果：成功时读 `result`，失败时读 `error.code` 和 `error.details`。专业版的命令需要在 `cli/plugins.ts` 里同时登记两个审批插件。
+在应用仓库根目录运行 `pnpm nocobase approvals <命令>`。这些命令处理本地文件和本地应用连接的数据库，不登录，也不检查审批权限。部署产物里只有 `check`，其余命令只能在应用源码目录里使用。加 `--json` 输出结构化结果：成功时读 `result`，失败时读 `error.code` 和 `error.details`。专业版的命令需要在 `cli/plugins.ts` 里同时登记两个审批插件。
 
-| 命令 | 版本 | 作用 |
-| --- | --- | --- |
-| `info` | 社区版 | 查看应用和审批目录的信息 |
-| `options [--include-collections]` | 社区版 | 列出角色及成员数、可用的自定义操作（`actionExtensions`），可附带可导入字段的业务表 |
-| `data options` | 社区版 | 列出钩子可以读写的业务表、字段和操作 |
-| `people --q <名字>` | 社区版 | 按名字、用户名或邮箱查找用户，得到用户 ID |
-| `check [dir]` | 社区版 | 检查一个审批目录，或审批目录下的每个审批。`--offline` 只检查文件，`--env prod` 检查 `env.prod.json` 的人员（专业版），`--version <no>` 按已保存的人员检查而不交付。有错误时退出码为 1 |
-| `test [dir]` | 社区版 | 在临时 SQLite 数据库里运行 `tests/` 下的用例。`--only <id>`、`--tag <tag>` 选择用例。用例失败时退出码为 1 |
-| `versions list <key>` | 社区版 | 列出版本、当前版本、状态、是否发起过审批单和 revision |
-| `versions env set <key> <no> --file <json>` | 社区版 | 给还没发起过审批单的版本设置人员，需带最新 revision |
-| `build` | 社区版 | 构建钩子：检查全部审批并复制到 `dist/approvals/`，生成 `manifest.json`。注册 CLI 后随 `pnpm build` 自动运行 |
-| `verify <dir>` | 社区版 | 核对解压后的部署产物里的审批与当前检出和构建清单是否一致 |
-| `simulate <key> <no> --file <json>` | 专业版 | 按给定的申请人和字段值计算路径、处理人和事件，不产生审批单 |
-| `diff <key> <no>` | 专业版 | 和父版本比较；`--against <no>` 和指定版本比较，`--dir <path>` 和本地目录比较 |
-| `pull <key>`、`status <key>`、`push <key>` | 专业版 | 本地目录与版本同步，见[本地与版本同步](#本地与版本同步) |
+| 命令 | 版本 | 在哪里可用 | 作用 |
+| --- | --- | --- | --- |
+| `check [dir]` | 社区版 | 源码目录、部署产物 | 检查一个审批目录，或审批目录下的每个审批，不会导入。`--offline` 不加载应用，只检查文件；`--env prod` 检查 `env.prod.json` 的人员（专业版）；`--version <no>` 按这个版本已保存的人员检查一个审批目录。有错误时退出码为 1 |
+| `test [dir]` | 社区版 | 源码目录 | 在临时 SQLite 数据库里运行 `tests/` 下的用例。`--only <id>`、`--tag <tag>` 选择用例。用例失败时退出码为 1 |
+| `build` | 社区版 | 源码目录 | 检查全部审批并复制到 `dist/approvals/`，生成 `manifest.json`。注册 CLI 后随 `pnpm build` 自动运行 |
+| `verify <dir>` | 社区版 | 源码目录 | 核对解压后的部署产物里的审批与当前检出和构建清单是否一致 |
+| `simulate <key> <no> --file <json>` | 专业版 | 源码目录 | 按给定的申请人和字段值计算路径、处理人和事件，不产生审批单 |
+| `diff <key> <no>` | 专业版 | 源码目录 | 和父版本比较；`--against <no>` 和指定版本比较，`--dir <path>` 和本地目录比较 |
+| `pull <key>`、`status <key>`、`push <key>` | 专业版 | 源码目录 | 本地目录与版本同步，见[本地与版本同步](#本地与版本同步) |
+
+查看版本、查找和设置人员、启用版本等操作针对运行中的应用，使用下面的应用 CLI 命令。
 
 ### 应用 CLI 命令
 
-<span class="edition-badge professional" title="适用于专业版和企业版">专业版+</span>
+运行中的应用通过[应用 CLI](../../../manual/agent/app-cli.md) 提供 `approvals …` 命令，例如 `nocobase-app approvals list`。先登录目标环境；命令以登录者的身份执行，逐个检查审批权限。`approvals --help` 列出当前身份可用的命令，`<命令> --help` 查看参数。
 
-注册专业版插件后，运行中的应用通过[应用 CLI](../../../manual/agent/app-cli.md) 提供 `approvals …` 命令，在线 Agent 也用这些命令。它们以调用者的身份执行，逐个检查审批权限，用 `approvals --help` 查看当前身份可用的命令。只有社区版时没有这些命令。
+社区版和专业版都有：
 
 | 分组 | 命令 |
 | --- | --- |
-| 审批 | `approvals list`、`get`、`create`、`settings get`、`export`、`import` |
-| 版本 | `approvals versions list`、`get`、`create`、`copy`、`editor`、`edit`、`file get / put / delete`、`env set`、`ui` |
+| 审批 | `approvals list`、`get`、`settings update`、`delete` |
+| 版本 | `approvals versions list`、`get`、`enable`、`env set`、`delete` |
+| 人员 | `approvals people list` |
+| 交付记录 | `approvals deliveries list` |
+| 审批单 | `approvals documents list`、`get`、`events list`、`terminate` |
+
+专业版增加的命令，在线 Agent 也用它们工作：
+
+| 分组 | 命令 |
+| --- | --- |
+| 审批 | `approvals create`、`export`、`import` |
+| 版本 | `approvals versions create`、`copy`、`editor`、`edit`、`file get / put / delete` |
 | 检查与测试 | `approvals check`、`simulate`、`diff`、`test run / get / cancel` |
-| 查询 | `approvals options`、`options fields`、`people`、`data options`、`functions list`、`fields`、`initiators` |
-| 交付记录 | `approvals deliveries list <key>` |
-| 审批单 | `approvals documents list / get / events / retry-external-sync`、`tasks list / groups / counts`、`start-form`、`preview-path` |
+| 查询 | `approvals options`、`data options`、`functions list` |
+| 审批单和待办 | `approvals documents retry-external-sync`、`tasks list`、`preview-handover`、`handover` |
+
+例如，在目标环境里按名字查找用户，再给一个版本的环节指定人员：
+
+```bash
+nocobase-app approvals people list --q mike
+nocobase-app approvals versions get expense-claim 2 --json
+nocobase-app approvals versions env set expense-claim 2 --revision 0 --nodes '{"mgr":{"users":["<用户 ID>"]}}'
+```
+
+`people list` 需要“配置审批人员”或“管理审批”权限。`versions env set` 需要“配置审批人员”，修改当前版本的人员时还需要“管理审批流程”；`--revision` 填 `versions get` 返回的 `revision`；`--nodes` 按节点 key 写用户 ID，也可以用 `--file` 从 JSON 文件读取。
 
 在专业版中，导入、使用版本、启用审批、删除和处理审批单的接口拒绝 Agent 调用，待办交接除外。在社区版中，Agent 被授予了相应权限、所代表的人也有这些权限时，可以使用版本、启用审批、删除和终止，但不能发起或处理审批单。
 
@@ -74,7 +89,7 @@ pnpm build
 
 删除一个交付生成的候选，等于放弃这次交付：同一个包重启也不会再生成它。需要找回时，交付一份内容或人员不同的定义；专业版也可以显式导入这个审批包。
 
-专业版在版本历史的“Git 交付记录”里查看导入结果。社区版看启动日志，版本来源用 `pnpm nocobase approvals versions list <key> --json` 查看（`origin.commit` 和 `hash`），可与 `dist/approvals/manifest.json` 对照。
+专业版在版本历史的“Git 交付记录”里查看导入结果。社区版看启动日志，版本来源用应用 CLI 的 `approvals versions list <key> --json` 查看（`origin.commit` 和 `hash`），可与 `dist/approvals/manifest.json` 对照。
 
 ## 本地与版本同步
 
@@ -146,16 +161,18 @@ export default approvals;
 
 ## 权限
 
-审批的权限在 **系统设置 › 角色与权限** 中授予：在“系统设置”页签里，“审批管理”一行同时列出“审批流程”和“审批”两项业务的操作。至少勾选“查看审批流程”或“查看全部审批”之一，角色才能打开审批管理。审批中心不需要授权，所有登录的人都能打开，只看到自己的审批单和待办。
+审批的权限在 **系统设置 › 角色与权限** 中授予：在“系统设置”页签里，“审批管理”一行同时列出页面，以及“审批流程”和“审批”两项业务的操作。角色要能打开“审批管理”页面（`page:settings.approvals/access`），并至少勾选“查看审批流程”或“查看全部审批”之一；只有其中一项时，进不了审批管理。审批中心不需要授权，所有登录的人都能打开，只看到自己的审批单和待办。
 
 | 业务 | 界面名称（动作） | 能做什么 | 授予在线 Agent（专业版） |
 | --- | --- | --- | --- |
-| 审批流程（`approvalFlows.flows`） | 查看审批流程（`view`） | 打开审批管理的“流程”页签和设计器（社区版为只读视图），查看审批、版本和设置 | 可以 |
+| 审批流程（`approvalFlows.flows`） | 查看审批流程（`view`） | 打开审批管理的“流程”页签和设计器（社区版为只读视图），查看审批、版本和设置 | 单独勾选后可以 |
 | | 管理审批流程（`manage`） | 新建和设计审批、编写钩子和自定义页面代码、运行测试、导入和使用版本、启停审批。角色编辑器把它标为高风险，相当于系统管理员 | 要为 Agent 单独勾选，之后它可以修改版本；使用版本和启停审批只能由人 |
-| | 配置审批人员（`configure`） | 给还没发起过审批单的版本指定本环境的人员，只能通过导入修改定义的环境也可以 | 可以 |
+| | 配置审批人员（`configure`） | 给还没发起过审批单的版本指定本环境的人员，只能通过导入修改定义的环境也可以；修改当前版本的人员还需要“管理审批流程” | 单独勾选后可以 |
 | | 删除审批流程（`delete`） | 删除没用过的非当前版本，删除没有审批单的审批 | 只能由人 |
 | 审批（`approvalFlows.documents`） | 查看全部审批（`view`） | 打开审批管理的“单据”页签，查看全部审批单和详情 | — |
 | | 管理审批（`manage`） | 终止审批单，执行允许管理员使用的自定义操作；专业版还可以转交（管理员）、指定处理人、重试外部同步 | 只能由人 |
+
+在线 Agent 选择“跟随当前用户（仅业务操作）”时，没有任何审批管理权限，查看和配置人员也不行。要用到的权限都在 Agent 的“自定义范围”里逐项勾选，并且不会超过当前用户自己的权限，见[在线 Agent 的权限与限制](../../../manual/foundation/approvals/design-with-agent.md#在线-agent-的权限与限制)。
 
 专业版会在这两项业务上增加自己的动作，例如待办交接（也可以授予 Agent），以及个人的审批委托设置。“管理审批流程”的持有人或代其操作的 Agent 可以写在审批事务里以系统级数据库权限运行的钩子，只授予系统管理员。在设计器里按角色选人时，角色列表来自审批自己的接口，不需要额外的“查看用户”或角色设置权限。
 
@@ -167,7 +184,7 @@ export default approvals;
 | `NOT_PARTICIPANT` | 不是这张审批单的申请人、处理人、抄送人，也没有查看全部审批单的权限 |
 | `APPROVAL_DISABLED` | 审批没有启用 |
 | `ACTION_NOT_ALLOWED` | 节点没有开启这个操作（拒绝、转交、加签） |
-| `WITHDRAW_NOT_ALLOWED` | 撤回规则不允许撤回 |
+| `WITHDRAW_NOT_ALLOWED` | 审批单不在进行中，或撤回规则不允许撤回 |
 | `COMMENT_REQUIRED` | 这个操作必须填写意见 |
 | `FIELD_NOT_WRITABLE` | 提交了当前环节只读或隐藏的字段 |
 | `URGE_TOO_FREQUENT` | 一小时内已经催办过（专业版） |

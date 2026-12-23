@@ -120,22 +120,43 @@ approvals/
 
 ### 部門と上司で選ぶ
 
-アプリで部門プラグインが有効な場合（デフォルトのアプリテンプレートでは有効）、処理者に次の 4 種類も使えます。
+アプリで部門プラグインが有効な場合（デフォルトのアプリテンプレートでは有効）、処理者を部門や上司でも選べます。
 
 | `type` | `params` | 処理する人 |
 | --- | --- | --- |
-| `department.members` | `{ "departmentIds": ["<部門 ID>"], "includeDescendants": true }` | 選んだ部門のメンバー。`includeDescendants` が `true` なら下位部門も含む |
-| `department.leaders` | `{ "departmentIds": ["<部門 ID>"] }` | 選んだ部門の責任者 |
-| `department.subjectLeaders` | `{}` | 申請者の主所属部門の責任者 |
-| `department.subjectSuperiors` | `{ "level": 2 }` | 申請者の N 階層上の上司。その階層だけが対象 |
+| `department.leaders` | `{ "from": "subject", "up": 0, "onVacant": "ascend" }` | 申請者の主所属部門の責任者 |
+| `department.leaders` | `{ "departmentIds": ["<部門 ID>"] }` | 指定した部門の責任者 |
+| `department.members` | `{ "from": "subject", "up": 0, "includeDescendants": true }` | 申請者の主所属部門のメンバー |
+| `department.members` | `{ "departmentIds": ["<部門 ID>"], "includeDescendants": true }` | 指定した部門のメンバー |
+| `department.subjectSuperiors` | `{ "level": 1, "type": "department" }` | 申請者の N 階層上の上司。その階層だけが対象 |
 
-上司の算出方法は[部門の上司の算出ルール](../departments/members.md#部門の上司の算出ルール)を参照してください。
+- `up` は申請者の主所属部門から上へ数えた階層数です。`0` は主所属部門そのもの、`1` は 1 つ上の部門です。
+- `onVacant` は、その部門に責任者がいないときの扱いを決めます。`ascend`（デフォルト）は 1 つ上の部門を順に探し、`stop` は処理者が見つからない場合として扱います。申請者自身がその部門の責任者の場合は、常に 1 つ上の部門の責任者が処理します。
+- `includeDescendants` が `true` なら下位部門も含みます。
+- `type` が `department` なら部門の構成に従って上司を探します。`direct` なら直属の上司を優先します。これにはエンタープライズ版の部門プラグインが必要で、ない場合は部門の構成に従います。
+- `department.subjectLeaders`（`params` は `{}`）は既存の設定との互換性のためだけに残されています。新しい承認では `department.leaders` を使ってください。
 
-`--offline` を付けない `approvals check` と実行中のアプリは、この 4 種類をすべて受け付けます。`check --offline`、`approvals test`、`approvals build`、`pnpm build` は部門プラグインを読み込まないため、処理者の `type` に `FEATURE_UNAVAILABLE` を報告し、ビルドは停止します。プロフェッショナル版を登録していても同じです。そのため、アプリリポジトリの `approvals/` から配信する承認では、処理者にロールか `env` を使ってください。部門や上司で選ぶ必要がある場合は、プロフェッショナル版で対象環境のデザイナーから設定します。部門 ID は環境ごとに異なるため、別の環境へそのまま写さないでください。
+たとえば、申請者の主所属部門の責任者が承認し、不在なら上の部門から探す場合は次のように書きます。
+
+```json
+{
+  "key": "mgr",
+  "type": "approve",
+  "name": "node.mgr",
+  "assignee": {
+    "type": "department.leaders",
+    "params": { "from": "subject", "up": 0, "onVacant": "ascend" }
+  }
+}
+```
+
+申請者に主所属部門がない、階層数が最上位を超える、最上位まで責任者がいない、のいずれかの場合は、処理者が見つからない場合の扱いになります。上司の算出方法は[部門の上司の算出ルール](../departments/members.md#部門の上司の算出ルール)を参照してください。
+
+`--offline` を付けない `approvals check` と実行中のアプリは、これらの種類をすべて受け付けます。`check --offline`、`approvals test`、`approvals build`、`pnpm build` は部門プラグインを読み込まないため、処理者の `type` に `FEATURE_UNAVAILABLE` を報告し、ビルドは停止します。プロフェッショナル版を登録していても同じです。そのため、アプリリポジトリの `approvals/` から配信する承認では、処理者にロールか `env` を使ってください。部門や上司で選ぶ必要がある場合は、プロフェッショナル版で対象環境のデザイナーから設定します。部門 ID は環境ごとに異なるため、別の環境へそのまま写さないでください。
 
 ## permissions.json
 
-各トップレベルのフィールドの、各列に対する権限は `hide`、`read`、`edit`、`req`（必須）のいずれかで、書かれていないものは `hide` です。列は `start`（申請）、`resubmit`（差し戻し後の修正）と、各承認・処理・CC ノードのキーです。CC の列は `hide` または `read` のみです。ノードを追加または名前変更するときは、その列も一緒に追加します。
+各トップレベルのフィールドの、各列に対する権限は `hide`、`read`、`edit`、`req`（必須）のいずれかで、書かれていないものは `hide` です。列は `start`（申請）、`resubmit`（差し戻しまたは取り下げ後の修正）と、各承認・処理・CC ノードのキーです。CC の列は `hide` または `read` のみです。ノードを追加または名前変更するときは、その列も一緒に追加します。
 
 ```json
 {
@@ -185,15 +206,15 @@ approvals/
 
 ### 複数環境のユーザー
 
-- コミュニティ版は `env.json` だけを読みます。開発やテスト用のユーザーを置くのに適しています。本番環境の処理者はロールで指定することをおすすめします。人の異動があってもロールのメンバーを調整するだけで済み、新しいバージョンを配信する必要がありません。どちらの版でも、開発環境では `pnpm nocobase approvals versions env set <key> <バージョン番号> --file <json>` でまだ申請されていないバージョンに担当者を指定できます。
+- コミュニティ版は `env.json` だけを読みます。開発やテスト用のユーザーを置くのに適しています。本番環境の処理者はロールで指定することをおすすめします。人の異動があってもロールのメンバーを調整するだけで済み、新しいバージョンを配信する必要がありません。どちらの版でも、対象環境の[アプリ CLI](cli.md#アプリ-cli-コマンド) にログインし、`approvals versions env set <key> <バージョン番号> --revision <revision> --file <json>` でまだ申請されていないバージョンに担当者を指定できます。
 - プロフェッショナル版では環境ごとにユーザーファイルを分けられます。`APPROVALS_ENV_FILE=prod`（または `config.yml` の `approvals.env.file: prod`）で `env.prod.json` を選びます。選択しない場合は `env.json` を読みます。選択したファイルが存在しない場合は担当者を一切提供せず、`env.json` にフォールバックすることもありません。
 - ビルド成果物にはすべての環境のファイルが含まれます。プロフェッショナル版では、開発以外のすべての環境で、対応するファイルがなくても `APPROVALS_ENV_FILE` を設定してください。設定しないと `env.json` が読まれ、同名の実在アカウントをテスト用ユーザーとみなしてタスクを割り当てるおそれがあります。
 - 実在のユーザーは Git に入れません。`env.json` にはテスト用の合成アカウントだけを置きます。本番環境の担当者は、その環境で「Configure approval participants」権限を持つユーザーが選びます。
 - インポート時、ユーザーファイルのユーザー名は対象環境のユーザー ID に変換されます。インポートログの `unknownUsers` には見つからなかったユーザー名、`missing` には担当者が欠けているステップが列挙されます。担当者が欠けているバージョンは使用できないため、先に補う必要があります。
 
-デプロイ前に環境ごとに担当者を確認します。
+デプロイ後、バージョンを使用する前に、環境ごとに担当者を確認します。
 
-1. `pnpm nocobase approvals people` と `pnpm nocobase approvals versions list <key> --json` で、ユーザー名と対象環境のユーザー ID を照合します。名前が同じであることを判断の根拠にしてはいけません。
+1. その環境のアプリ CLI にログインし、`approvals people list --q <名前>` と `approvals versions get <key> <バージョン番号> --json` でユーザー名とユーザー ID を照合します。名前が同じであることを判断の根拠にしてはいけません。
 2. インポートログを確認し、`unknownUsers` でスキップされたユーザー名を 1 つずつ調べます。`missing` が空でも、一部のユーザーしか一致していない可能性があります。
 3. `missing` に列挙されたステップに担当者を補います。フローが「指定ユーザー」のままリストを空にすると、そのバージョンは使用できなくなります。
 4. `check` が `ENV_UNUSED` を報告した場合は、示されたファイルとフィールドに従い、フローから参照されなくなったユーザーや範囲を削除します。たとえば、ステップをロールによる処理に変えた後に残ったリストです。
@@ -234,7 +255,7 @@ approvals/
 }
 ```
 
-**操作**（`action`。`as` で操作するユーザーを指定し、省略すると申請者）: `submit`、`save`、`resubmit`、`withdraw`、`cancel`、`terminate`、および ToDo に対する `approve`、`reject`、`complete`、`return`（`target` は `applicant` またはノードのキー）、`markRead`、`executeAction`（[カスタム操作](actions.md#カスタム操作をテストする)）。プロフェッショナル版では `transfer`、`assign`、`addSigners`、`opine` が加わります。操作に `expectError` を付けると失敗を期待することを示します。例: `{ "reason": "FIELD_NOT_WRITABLE", "field": "amount" }`。
+**操作**（`action`。`as` で操作するユーザーを指定し、省略すると申請者）: `submit`、`save`、`resubmit`、`withdraw`、`cancel`、`terminate`、および ToDo に対する `approve`、`reject`、`complete`、`return`（`target` は `applicant` またはノードのキー）、`markRead`、`executeAction`（[カスタム操作](actions.md#カスタム操作をテストする)）。プロフェッショナル版では `transfer`、`assign`、`addSigners`、`opine` が加わります。操作に `expectError` を付けると失敗を期待することを示します。例: `{ "reason": "FIELD_NOT_WRITABLE", "field": "amount" }`。`withdraw` の後、承認申請の `status` は `returned` になり、続けて `resubmit` か `cancel` ができます。`cancel` の後は `withdrawn` です。
 
 **アサーション**（`expect`）:
 

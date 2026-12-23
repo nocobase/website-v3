@@ -44,6 +44,17 @@
     }
   },
   {
+    "file": "/assets/manual/foundation/approvals/document-withdrawn.png",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "caption": {
+      "en": "A request the applicant withdrew: it is waiting to be revised, and can be changed and resubmitted, or canceled",
+      "zh-CN": "申请人撤回后的审批单，状态是待修改，可以修改后重新提交，也可以撤销申请",
+      "ja-JP": "申請者が取り下げた承認申請。修正待ちで、修正して再申請することも、申請を取り消すこともできる"
+    }
+  },
+  {
     "file": "/assets/manual/foundation/approvals/document-returned.png",
     "width": 2880,
     "height": 1800,

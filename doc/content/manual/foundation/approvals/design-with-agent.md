@@ -7,7 +7,7 @@ Once you explain what you need, an Agent can set up a complex approval quickly, 
 
 ```prompt
 Create an equipment purchase approval. Any employee can start one and fills in the item name, quantity, total amount, date needed and reason, and can attach quotes.
-The department head approves first, then finance. If the total is over 50,000, the general manager approves after finance.
+The department manager role approves first, then the finance role. If the total is over 50,000, the general manager role approves after finance.
 Finance can change the total amount; everyone else can only view.
 Once approved, copy the purchasing team, but do not show them the reason. If it is rejected, notify the applicant.
 ```
@@ -89,9 +89,15 @@ Someone with permission does these. The Agent tells them which page to open.
 | Images and similar files are attached | It cannot read or create them |
 | An operation takes long | Each step runs for at most 10 seconds, so split large changes into several requests |
 
-Changing a flow needs the "Manage approval flows" permission. Adjusting only people needs "Configure approval participants".
+Having the permission yourself is not enough; an administrator also has to give it to the Agent. With "Follow current user (business operations only)", the Agent has no approval management permission at all and cannot even view approvals. In the Agent's **Action permissions**, the administrator chooses **Custom scope** and selects what is needed:
 
-Having the permission yourself is not enough for the Agent to change flows. In the Agent's **Action permissions**, an administrator also has to choose **Custom scope** and select "Manage approval flows". "Follow current user (business operations only)" leaves out high-risk actions such as this one.
+| What the Agent should do | Permissions to select |
+| --- | --- |
+| View approvals and versions | View approval flows |
+| Create and change flows | View approval flows, Manage approval flows |
+| Adjust only handlers | View approval flows, Configure approval participants |
+
+You need the same permissions yourself; see [Permissions you need](manage.md#permissions-you-need).
 
 "Manage approval flows" is equivalent to system administrator permission: its holder, and an Agent acting for them, can make approvals read and write business data, so grant it only to system administrators.
 
@@ -104,10 +110,22 @@ These examples continue with the equipment purchase, from the first version to c
 Purchase requests are confirmed by email today, and you want the main steps running first.
 
 ```prompt
-Create an equipment purchase approval. The applicant fills in the item name, quantity, total amount, date needed and reason, and can attach quotes. The department head approves first, then finance. Once approved, copy the purchasing team.
+Create an equipment purchase approval. The applicant fills in the item name, quantity, total amount, date needed and reason, and can attach quotes. The department manager role approves first, then the finance role. Once approved, copy the purchasing team.
 ```
 
-You get an approval to review: the form has these fields, and the flow goes from the department head to finance, then copies purchasing.
+You get an approval to review: the form has these fields, and the flow goes from the department manager to finance, then copies purchasing.
+
+### Have the applicant's department head approve
+
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+The company has several departments, and each request should go to the head of the applicant's own department. Open the equipment purchase in the designer and tell the online Agent:
+
+```prompt
+Change the first step so that the head of the applicant's department approves. If that department has no head, keep looking in the department above.
+```
+
+The first step now finds the head from the applicant's primary department, so you do not need a flow per department. The departments plugin must be enabled and the applicant needs a primary department. For now this can only be set inside the application, not built with the application repository; approvals a local Agent writes should use roles.
 
 ### Add a step for large purchases
 
@@ -124,7 +142,7 @@ The flow gains an amount condition and a general manager approval. The Agent tes
 Quotes change often, and finance wants to correct the amount without returning the request.
 
 ```prompt
-Let finance change the total amount and add attachments when approving. The department head and general manager can only view. Do not show the reason to the purchasing team when they are copied.
+Let finance change the total amount and add attachments when approving. The department manager and general manager can only view. Do not show the reason to the purchasing team when they are copied.
 ```
 
 What each step can see and change is set as you asked. Everyone in the same step sees the same content; when different people need different content, the Agent suggests splitting it into two steps and asks you to confirm the order.
@@ -136,7 +154,7 @@ What each step can see and change is set as you asked. Everyone in the same step
 Someone still records the budget by hand after each approval, and it is easy to miss.
 
 ```prompt
-When a purchase is approved, deduct it from the requesting department's budget. Leave the budget alone if it is rejected or withdrawn.
+When a purchase is approved, deduct it from the requesting department's budget. Leave the budget alone if it is rejected or canceled.
 ```
 
 The budget is deducted automatically on approval. The Agent works out how to do it: it first checks whether the application has budget data it can write to. If something is missing, it finishes the rest and lists what a developer needs to prepare.
@@ -145,11 +163,19 @@ The budget is deducted automatically on approval. The Agent works out how to do 
 
 Nobody is set for the general manager step, so the version cannot be used.
 
+With the online Agent (Pro), open the version in the designer and ask:
+
 ```prompt
-Why can't the latest version of the equipment purchase approval be used yet? List what is missing. For local use, let the test account fiona handle the general manager approval for now.
+Why can't this version be used yet? List what is missing and where to fill in each item.
 ```
 
-You get a list of what is missing, and can run the flow locally with the test account. Only test accounts go in the repository; people in production are chosen in that environment. See [Handlers in each environment](versions.md#handlers-in-each-environment).
+With a local Agent, say in the application's source directory:
+
+```prompt
+Check the equipment purchase approval in the repository and tell me what is still missing before it can be used. For local use, let the test account fiona handle the general manager approval for now, then run the checks and tests again.
+```
+
+The online Agent looks at the version in the current environment; the local Agent looks at the files in the repository. Only test accounts go in the repository; people in production are chosen in that environment. See [Handlers in each environment](versions.md#handlers-in-each-environment).
 
 ## Review the Agent's work
 

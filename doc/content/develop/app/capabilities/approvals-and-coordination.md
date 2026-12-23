@@ -49,10 +49,8 @@ Each approval flow lives under `approvals/<key>/` in your repository:
 Validate and test locally before starting the app to import candidate versions:
 
 ```bash
-pnpm nocobase approvals options --json
 pnpm nocobase approvals check approvals/<key> --offline --json
 pnpm nocobase approvals test approvals/<key> --json
-pnpm nocobase approvals versions list <key> --json
 ```
 
 Startup imports create **candidate** versions only; a human administrator reviews the candidate in **System settings › Approvals**, activates it with **Use this version**, and enables submissions. Community supports `onEmpty: "fail"` and sequential or parallel all-approver steps.

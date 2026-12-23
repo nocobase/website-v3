@@ -49,16 +49,17 @@ export default defineHook<Values, 'afterEnd'>({
 | `node.<key>.beforeAct` | 拦截 | 处理人处理自己的待办、写入改动之前 |
 | `node.<key>.afterAct` | 后置 | 一条待办处理完成之后，包括自动同意、转交、加签和指定处理人 |
 | `node.<key>.afterLeave` | 后置 | 节点得出结论或被退回、拒绝、撤回、终止打断时，每轮一次 |
-| `afterEnd` | 后置 | 审批单进入最终状态时 |
+| `afterEnd` | 后置 | 审批单结束时：通过、拒绝、撤销申请或终止 |
 
 - `when` 用来过滤：`afterLeave` 和 `afterEnd` 按结果（`outcome`，例如 `approved`、`rejected`），`beforeAct` 和 `afterAct` 按操作（`action`，例如 `return`）。只想在整张审批单被拒绝时执行一次，用 `afterEnd` 加 `when: { outcome: ['rejected'] }`。
+- 申请人撤回后，审批单没有结束，而是等待修改：当前节点的 `afterLeave` 以 `cancelled` 运行，`afterEnd` 不运行；重新提交时再次运行 `beforeStart` 和 `afterStart`。申请人点“撤销申请”才算结束，这时 `afterEnd` 以 `withdrawn` 运行一次。提交时占用的预算或库存，在 `afterEnd` 里按 `rejected`、`withdrawn` 和 `terminated` 释放；`afterStart` 可能运行多次，不要重复占用。
 - **拦截型**可以拒绝本次操作（`ctx.reject({ field, message })`），或计算并返回本环节不可编辑的字段，计算结果可以参与后续条件分支。
 - **后置型**用于和业务表联动：用 `ctx.db.repository(...)` 读写业务表，用 `ctx.writeBack(...)` 把审批单的值写回业务表，或用 `ctx.fn(...)` 调用注册过的[服务端函数](#调用服务端函数)。
 - 钩子不能改变流程走向、处理人或审批单状态。条件分支节点没有钩子，抄送节点只有 `afterEnter` 和 `afterLeave`。
 
 ### 读写业务数据
 
-用 `pnpm nocobase approvals data options --json` 查看钩子可以读写的连接、业务表和字段。`ctx.db.repository(<表>)` 提供 `findOne`、`findMany`、`count`、`exists`；后置型钩子还可以用 `createOne`、`updateMany`、`upsertOne`、`deleteMany`，用 `{ increment }`、`{ decrement }` 做原子增减。批量写入必须带过滤条件，匹配超过 200 行时操作失败。审批自己的表不能读写。
+钩子可以读写的连接、业务表和字段，专业版用应用 CLI 的 `approvals data options --json` 查看，社区版对照应用里的数据表定义。`ctx.db.repository(<表>)` 提供 `findOne`、`findMany`、`count`、`exists`；后置型钩子还可以用 `createOne`、`updateMany`、`upsertOne`、`deleteMany`，用 `{ increment }`、`{ decrement }` 做原子增减。批量写入必须带过滤条件，匹配超过 200 行时操作失败。审批自己的表不能读写。
 
 钩子在服务端沙箱里运行，不能访问服务器或发网络请求，但它以系统级数据库权限执行，可以读写审批自有表以外的任意表，包括操作人自己无权访问的记录。所以编写钩子需要“管理审批流程”权限（`approvalFlows.flows/manage`），只授予系统管理员。
 
@@ -85,7 +86,7 @@ export default defineHook<Values, 'afterEnd'>({
 2. 由同时有“查看全部审批”和“管理审批”权限的管理员，在原审批单上点 **重试**。只会重试这张审批单失败的同步，不要手工再建一条写回任务，也不要删除回执。
 3. 请求被拒或等锁超时时，刷新后再试。提示已接受只代表重试已开始，要按原同步编号核对目标库里的回执、影响行数和业务记录，并确认动态里显示已完成。
 
-管理员可以用 `approvals documents events` 查看自动重试事件 `hook_outbox_retry`；开启审计后，手动重试记为 `approvalFlows.retryExternalSync`，写明操作人、同步编号和结果。
+管理员可以用 `approvals documents events list` 查看自动重试事件 `hook_outbox_retry`；开启审计后，手动重试记为 `approvalFlows.retryExternalSync`，写明操作人、同步编号和结果。
 
 #### 回执清理
 

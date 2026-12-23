@@ -30,6 +30,18 @@ The guide now leads with what readers want to do and leaves commands to the deve
 - Permissions of Agents: from the source of both plugins and the Agents plugin, and the README of Approvals Pro.
 - docs-examples-v3#19 is merged as `3123e46257239b0e93dac66ae5ea7091bddb4d24`. The 27 links to the example, 9 per language, are pinned to it.
 
+### Commands, people, permissions and withdrawal (2026-12-23)
+
+- Community source: nocobase/nocobase `v3` `1e2ef262c9`. A new application on a fresh SQLite database, run in development and from its `pnpm build` output.
+- Pro source: nocobase3-pro `develop` with the open pull requests nocobase3-pro#544 (`5f54a323`) and nocobase3-pro#560 (`ceb5c346`) merged locally. The Pro application CLI list follows the source of nocobase3-pro#554 (`892505c2`), which was not run.
+- Commands: compared with `pnpm nocobase approvals --help` in the source directory and in `dist/` (only `check`), in a Pro application, and with `nocobase-app approvals --help` from the CLI packed by the build, signed in to the Community application.
+- Equipment purchase with role handlers: `check --offline`, `check`, `test` (below, at and above 50,000), `approvals build` and `pnpm build` pass.
+- The same package with `department.leaders` (`from: "subject"`) or `department.subjectSuperiors` as the first handler: `check` passes, while `check --offline` and `test` report `FEATURE_UNAVAILABLE`. The `department.leaders` package also imports into the Pro application, and the options in `designer.md` match its **Add people** menu.
+- Permissions: a role with only the Approvals page, or only "View approval flows", gets Access denied; with both it opens the Flows tab.
+- Withdrawal: withdrawn and returned requests are under To revise in Waiting for me. In package tests, `withdraw` leaves the document `returned` and does not run `afterEnd`; `cancel` ends it and runs `afterEnd`.
+- Recaptured on the Community application: `center-pending`, `document-handler`, `document-returned`, `center-mine`, `center-cc`, `admin-items` and `return-dialog`; `document-withdrawn` is new. The package ran without its custom action, which the application did not register.
+- To recapture once the pull requests are merged: `designer-assignee` (#544) and `designer-print-template` (#560).
+
 ### Not verified
 
 - `agent-create-request` still shows "Enable a version to accept submissions", which now reads differently. It is a real conversation, so replacing it needs an environment with a model service.

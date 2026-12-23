@@ -120,22 +120,43 @@ Request fields are an ordered array `fields`. Each field has a `name` and a stor
 
 ### Choose people by department or superior
 
-When the application has the departments plugin enabled (the default application template enables it), handlers can also use these four types:
+When the application has the departments plugin enabled (the default application template enables it), handlers can also be chosen by department or superior:
 
 | `type` | `params` | Who handles it |
 | --- | --- | --- |
-| `department.members` | `{ "departmentIds": ["<department ID>"], "includeDescendants": true }` | Members of the chosen departments; `includeDescendants: true` includes sub-departments |
-| `department.leaders` | `{ "departmentIds": ["<department ID>"] }` | Heads of the chosen departments |
-| `department.subjectLeaders` | `{}` | Heads of the applicant's primary department |
-| `department.subjectSuperiors` | `{ "level": 2 }` | The applicant's Nth-level superiors, that level only |
+| `department.leaders` | `{ "from": "subject", "up": 0, "onVacant": "ascend" }` | Heads of the applicant's primary department |
+| `department.leaders` | `{ "departmentIds": ["<department ID>"] }` | Heads of specific departments |
+| `department.members` | `{ "from": "subject", "up": 0, "includeDescendants": true }` | Members of the applicant's primary department |
+| `department.members` | `{ "departmentIds": ["<department ID>"], "includeDescendants": true }` | Members of specific departments |
+| `department.subjectSuperiors` | `{ "level": 1, "type": "department" }` | The applicant's Nth-level superiors, that level only |
 
-For how superiors are worked out, see [How department superiors are resolved](../departments/members.md#how-department-superiors-are-resolved).
+- `up` counts departments upward from the applicant's primary department: `0` is the primary department itself, `1` the one above it.
+- `onVacant` decides what happens when that department has no head: `ascend` (default) keeps looking in the department above, and `stop` treats it as no handler found. When the applicant heads that department, the head of the one above always handles it.
+- `includeDescendants: true` includes sub-departments.
+- With `type` set to `department`, superiors follow the department structure. With `direct`, direct superiors come first; this needs the Enterprise departments plugin, and without it the department structure is used.
+- `department.subjectLeaders` (with `{}` as `params`) exists only for configurations that already use it. Use `department.leaders` in new approvals.
 
-`approvals check` without `--offline` and the running application accept all four types. `check --offline`, `approvals test`, `approvals build` and `pnpm build` do not load the departments plugin, so they report `FEATURE_UNAVAILABLE` on the handler's `type` and the build stops, with Pro registered too. For approvals delivered from `approvals/` in the application repository, use roles or `env` for handlers; to choose by department or superior, set it in the Pro designer of the target environment. Department IDs differ between environments, so do not copy them from one to another.
+For example, have the head of the applicant's primary department approve, looking further up when there is none:
+
+```json
+{
+  "key": "mgr",
+  "type": "approve",
+  "name": "node.mgr",
+  "assignee": {
+    "type": "department.leaders",
+    "params": { "from": "subject", "up": 0, "onVacant": "ascend" }
+  }
+}
+```
+
+If the applicant has no primary department, the level goes beyond the top department, or no department up to the top has a head, the rule for no handler found applies. For how superiors are worked out, see [How department superiors are resolved](../departments/members.md#how-department-superiors-are-resolved).
+
+`approvals check` without `--offline` and the running application accept all of these types. `check --offline`, `approvals test`, `approvals build` and `pnpm build` do not load the departments plugin, so they report `FEATURE_UNAVAILABLE` on the handler's `type` and the build stops, with Pro registered too. For approvals delivered from `approvals/` in the application repository, use roles or `env` for handlers; to choose by department or superior, set it in the Pro designer of the target environment. Department IDs differ between environments, so do not copy them from one to another.
 
 ## permissions.json
 
-Each top-level field has a permission in each column: `hide`, `read`, `edit` or `req` (required); anything not written is `hide`. The columns are `start` (starting), `resubmit` (resubmitting after a return) and the key of each approval, handling and CC node; CC columns can only be `hide` or `read`. When you add or rename a node, add its column too.
+Each top-level field has a permission in each column: `hide`, `read`, `edit` or `req` (required); anything not written is `hide`. The columns are `start` (starting), `resubmit` (resubmitting after a return or withdrawal) and the key of each approval, handling and CC node; CC columns can only be `hide` or `read`. When you add or rename a node, add its column too.
 
 ```json
 {
@@ -185,15 +206,15 @@ Each language has one flat text file; start with the application's default langu
 
 ### People in several environments
 
-- Community reads only `env.json`, which suits people for development and testing; for production handlers, we recommend assigning by role, so when people change you only adjust role members instead of delivering a new version. In both editions you can assign people to a version that has not had a request in the development environment with `pnpm nocobase approvals versions env set <key> <version> --file <json>`.
+- Community reads only `env.json`, which suits people for development and testing; for production handlers, we recommend assigning by role, so when people change you only adjust role members instead of delivering a new version. In both editions you can assign people to a version that has not had a request by signing in to the target environment with the [application CLI](cli.md#application-cli-commands) and running `approvals versions env set <key> <version> --revision <revision> --file <json>`.
 - Pro can use a different people file per environment: `APPROVALS_ENV_FILE=prod` (or `approvals.env.file: prod` in `config.yml`) selects `env.prod.json`; without a selection, `env.json` is read; when the selected file does not exist, no people are provided, and it does not fall back to `env.json`.
 - The build output includes every environment file. With Pro, set `APPROVALS_ENV_FILE` in every non-development environment, even if there is no matching file; otherwise `env.json` is read, and a real account with the same name as a test user may be assigned tasks.
 - Real people do not go into Git: `env.json` holds only synthetic test accounts. Production people are chosen in that environment by someone with the "Configure approval participants" permission.
 - On import, usernames in the people file are converted to user IDs in the target environment. The import log's `unknownUsers` lists usernames that were not found, and `missing` lists steps without people; a version missing people cannot be used until they are filled in.
 
-Before deploying, check people environment by environment:
+After deploying and before using the version, check people in each environment:
 
-1. Use `pnpm nocobase approvals people` and `pnpm nocobase approvals versions list <key> --json` to match usernames with user IDs in the target environment. A matching name is not proof.
+1. Sign in to that environment with the application CLI, and use `approvals people list --q <name>` and `approvals versions get <key> <version> --json` to match usernames with user IDs. A matching name is not proof.
 2. Read the import log and look into each skipped username in `unknownUsers`: even when `missing` is empty, only some people may have matched.
 3. Fill in people for the steps listed in `missing`. While a step is still set to named people, clearing its list makes the version unusable.
 4. When `check` reports `ENV_UNUSED`, remove the people or scopes the flow no longer references, at the file and field it points to, such as a list left over after a step switched to role-based handling.
@@ -234,7 +255,7 @@ Each `*.test.json` under `tests/` is a test case, whose id is its relative path 
 }
 ```
 
-**Actions** (`action`, with `as` for who acts; the applicant when omitted): `submit`, `save`, `resubmit`, `withdraw`, `cancel`, `terminate`, and on to-dos `approve`, `reject`, `complete`, `return` (`target` is `applicant` or a node key), `markRead` and `executeAction` ([custom actions](actions.md#test-a-custom-action)). Pro adds `transfer`, `assign`, `addSigners` and `opine`. Add `expectError` to an action to expect it to fail, for example `{ "reason": "FIELD_NOT_WRITABLE", "field": "amount" }`.
+**Actions** (`action`, with `as` for who acts; the applicant when omitted): `submit`, `save`, `resubmit`, `withdraw`, `cancel`, `terminate`, and on to-dos `approve`, `reject`, `complete`, `return` (`target` is `applicant` or a node key), `markRead` and `executeAction` ([custom actions](actions.md#test-a-custom-action)). Pro adds `transfer`, `assign`, `addSigners` and `opine`. Add `expectError` to an action to expect it to fail, for example `{ "reason": "FIELD_NOT_WRITABLE", "field": "amount" }`. After `withdraw`, the request's `status` is `returned`, and `resubmit` or `cancel` can follow; after `cancel` it is `withdrawn`.
 
 **Assertions** (`expect`):
 

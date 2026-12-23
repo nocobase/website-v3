@@ -120,22 +120,43 @@ approvals/
 
 ### 按部门和上级选人
 
-应用启用部门插件（默认应用模板已启用）后，处理人还可以用下面四种类型：
+应用启用部门插件（默认应用模板已启用）后，处理人还可以按部门和上级选：
 
 | `type` | `params` | 谁来处理 |
 | --- | --- | --- |
-| `department.members` | `{ "departmentIds": ["<部门 ID>"], "includeDescendants": true }` | 所选部门的成员，`includeDescendants` 为 `true` 时包含下级部门 |
-| `department.leaders` | `{ "departmentIds": ["<部门 ID>"] }` | 所选部门的负责人 |
-| `department.subjectLeaders` | `{}` | 申请人主部门的负责人 |
-| `department.subjectSuperiors` | `{ "level": 2 }` | 申请人的第 N 级上级，只取这一级 |
+| `department.leaders` | `{ "from": "subject", "up": 0, "onVacant": "ascend" }` | 申请人主部门的负责人 |
+| `department.leaders` | `{ "departmentIds": ["<部门 ID>"] }` | 指定部门的负责人 |
+| `department.members` | `{ "from": "subject", "up": 0, "includeDescendants": true }` | 申请人主部门的成员 |
+| `department.members` | `{ "departmentIds": ["<部门 ID>"], "includeDescendants": true }` | 指定部门的成员 |
+| `department.subjectSuperiors` | `{ "level": 1, "type": "department" }` | 申请人的第 N 级上级，只取这一级 |
 
-上级的计算规则见[部门上级的计算规则](../departments/members.md#部门上级的计算规则)。
+- `up` 是从申请人的主部门向上数的级数，`0` 是主部门本身，`1` 是上一级部门。
+- `onVacant` 决定那个部门没有负责人时怎么办：`ascend`（默认）继续向上一级部门找，`stop` 按找不到处理人处理。申请人自己就是那个部门的负责人时，总是由上一级部门的负责人处理。
+- `includeDescendants` 为 `true` 时包含下级部门。
+- `type` 为 `department` 时按部门关系找上级；为 `direct` 时优先按直属上级找，需要企业版部门插件，没有时按部门关系找。
+- `department.subjectLeaders`（`params` 为 `{}`）只用于兼容已有的配置，新的审批用 `department.leaders`。
 
-不带 `--offline` 的 `approvals check` 和运行中的应用都接受这四种类型。`check --offline`、`approvals test`、`approvals build` 和 `pnpm build` 不加载部门插件，会在处理人的 `type` 上报 `FEATURE_UNAVAILABLE`，构建随之停止，注册专业版也一样。所以放在应用仓库 `approvals/` 里交付的审批，处理人用角色或 `env`；需要按部门或上级选人时，用专业版在目标环境的设计器里设置。部门 ID 因环境而异，不要从一个环境抄到另一个环境。
+例如，由申请人主部门的负责人审批，空缺时向上一级部门找：
+
+```json
+{
+  "key": "mgr",
+  "type": "approve",
+  "name": "node.mgr",
+  "assignee": {
+    "type": "department.leaders",
+    "params": { "from": "subject", "up": 0, "onVacant": "ascend" }
+  }
+}
+```
+
+申请人没有主部门、向上的级数超出部门层级，或一直到最上级都没有负责人时，按找不到处理人处理。上级的计算规则见[部门上级的计算规则](../departments/members.md#部门上级的计算规则)。
+
+不带 `--offline` 的 `approvals check` 和运行中的应用都接受这些类型。`check --offline`、`approvals test`、`approvals build` 和 `pnpm build` 不加载部门插件，会在处理人的 `type` 上报 `FEATURE_UNAVAILABLE`，构建随之停止，注册专业版也一样。所以放在应用仓库 `approvals/` 里交付的审批，处理人用角色或 `env`；需要按部门或上级选人时，用专业版在目标环境的设计器里设置。部门 ID 因环境而异，不要从一个环境抄到另一个环境。
 
 ## permissions.json
 
-每个顶层字段在每一列上的权限为 `hide`、`read`、`edit` 或 `req`（必填），没写的是 `hide`。列为 `start`（发起）、`resubmit`（退回修改）和每个审批、办理、抄送节点的 key；抄送列只能是 `hide` 或 `read`。新增或改名节点时，同时加上它的列。
+每个顶层字段在每一列上的权限为 `hide`、`read`、`edit` 或 `req`（必填），没写的是 `hide`。列为 `start`（发起）、`resubmit`（退回或撤回后修改）和每个审批、办理、抄送节点的 key；抄送列只能是 `hide` 或 `read`。新增或改名节点时，同时加上它的列。
 
 ```json
 {
@@ -185,15 +206,15 @@ approvals/
 
 ### 多环境的人员
 
-- 社区版只读 `env.json`，适合放开发和测试用的人员；正式环境的处理人建议按角色指定，人员变动时调整角色成员即可，不用交付新版本。两个版本都可以在开发环境里用 `pnpm nocobase approvals versions env set <key> <版本号> --file <json>` 给还没发起过审批单的版本指定人员。
+- 社区版只读 `env.json`，适合放开发和测试用的人员；正式环境的处理人建议按角色指定，人员变动时调整角色成员即可，不用交付新版本。两个版本都可以登录目标环境的[应用 CLI](cli.md#应用-cli-命令)，用 `approvals versions env set <key> <版本号> --revision <revision> --file <json>` 给还没发起过审批单的版本指定人员。
 - 专业版可以按环境区分人员文件：用 `APPROVALS_ENV_FILE=prod`（或 `config.yml` 的 `approvals.env.file: prod`）选择 `env.prod.json`；没有选择时读 `env.json`；选中的文件不存在时不提供任何人员，也不会退回到 `env.json`。
 - 构建产物包含所有环境文件。专业版的每个非开发环境都要设置 `APPROVALS_ENV_FILE`，即使没有对应文件，否则会读 `env.json`，可能把同名的真实账号当成测试用户分配任务。
 - 真实人员不进 Git：`env.json` 只放测试用的合成账号。正式环境的人员在那个环境里由有“配置审批人员”权限的人选择。
 - 导入时人员文件里的用户名转换成目标环境的用户 ID。导入日志的 `unknownUsers` 列出找不到的用户名，`missing` 列出缺人员的环节；缺人员的版本不能使用，需要先补齐。
 
-部署前逐个环境核对人员：
+部署后、使用版本前，在每个环境里核对人员：
 
-1. 用 `pnpm nocobase approvals people` 和 `pnpm nocobase approvals versions list <key> --json` 对照用户名和目标环境里的用户 ID。同名不能作为判断依据。
+1. 登录那个环境的应用 CLI，用 `approvals people list --q <名字>` 和 `approvals versions get <key> <版本号> --json` 对照用户名和用户 ID。同名不能作为判断依据。
 2. 查看导入日志，逐一排查 `unknownUsers` 里被跳过的用户名：即使 `missing` 为空，也可能只匹配到了部分人员。
 3. 按 `missing` 列出的环节补人。流程仍是“指定人员”时，把名单清空会使版本无法使用。
 4. `check` 报 `ENV_UNUSED` 时，按指出的文件和字段删掉不再被流程引用的人员或范围，例如环节改成按角色处理后留下的名单。
@@ -234,7 +255,7 @@ approvals/
 }
 ```
 
-**操作**（`action`，用 `as` 指定由谁操作，省略时是申请人）：`submit`、`save`、`resubmit`、`withdraw`、`cancel`、`terminate`，以及对待办的 `approve`、`reject`、`complete`、`return`（`target` 为 `applicant` 或节点 key）、`markRead` 和 `executeAction`（[自定义操作](actions.md#测试自定义操作)）。专业版增加 `transfer`、`assign`、`addSigners` 和 `opine`。动作上加 `expectError` 表示预期失败，例如 `{ "reason": "FIELD_NOT_WRITABLE", "field": "amount" }`。
+**操作**（`action`，用 `as` 指定由谁操作，省略时是申请人）：`submit`、`save`、`resubmit`、`withdraw`、`cancel`、`terminate`，以及对待办的 `approve`、`reject`、`complete`、`return`（`target` 为 `applicant` 或节点 key）、`markRead` 和 `executeAction`（[自定义操作](actions.md#测试自定义操作)）。专业版增加 `transfer`、`assign`、`addSigners` 和 `opine`。动作上加 `expectError` 表示预期失败，例如 `{ "reason": "FIELD_NOT_WRITABLE", "field": "amount" }`。`withdraw` 之后审批单的 `status` 是 `returned`，接着可以 `resubmit` 或 `cancel`；`cancel` 之后是 `withdrawn`。
 
 **断言**（`expect`）：
 

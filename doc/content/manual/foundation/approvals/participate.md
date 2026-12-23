@@ -7,7 +7,7 @@ Click **Approvals** in the main menu to open the approval center. Everyone who i
 
 | List | What it contains |
 | --- | --- |
-| Waiting for me | Requests it is your turn to handle |
+| Waiting for me | Requests it is your turn to handle, and under To revise, requests you withdrew or that were returned to you |
 | Handled by me | Requests you approved, rejected, returned or completed |
 | Started by me | Requests and drafts of your own |
 | Copied to me | Requests copied to you |
@@ -31,10 +31,12 @@ Open the request in Started by me. The progress bar shows which step it is at an
 
 | What you want | What to do |
 | --- | --- |
-| Take the request back | Click **Withdraw**. If you cannot, hover over the button to see why |
+| Take the request back | Click **Withdraw**. Approvers no longer handle it, and it becomes "Withdrawn, to revise". If you cannot, hover over the button to see why |
 | Remind the handler (Pro) | Click **Remind**, at most once an hour |
-| Revise it after a return | Make the changes asked for and click **Resubmit**; the flow starts over |
-| Drop it after a return | Click **Cancel request** |
+| Revise it after withdrawing or a return | Open the same request under To revise in Waiting for me, make your changes and click **Resubmit**; the flow starts over |
+| Drop it for good | After withdrawing or a return, click **Cancel request**. The request ends and can no longer be changed or submitted |
+
+![A request the applicant withdrew: it is waiting to be revised, and can be changed and resubmitted, or canceled](/assets/manual/foundation/approvals/document-withdrawn.png)
 
 ![A returned request, with who returned it and their comment at the top](/assets/manual/foundation/approvals/document-returned.png)
 

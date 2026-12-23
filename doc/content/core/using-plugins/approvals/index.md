@@ -64,7 +64,7 @@ The approval center (`/approvals`) appears in the main menu by default, with the
 - In `appMenu`, hide the main menu entry with `hide('@nocobase/app-plugin-approvals:approvals')`.
 - In `client/config/header-menu.ts`, add `headerAction('approval-flows-todo')` to show a to-do button in the header; its number is the count of pending tasks.
 
-Approval management is at `/settings/approvals`: the "Flows" tab (`/settings/approvals/flows`) and the designer need "View approval flows", and the "Items" tab (`/settings/approvals/items`) needs "View all approvals".
+Approval management is at `/settings/approvals`, and the role needs access to that page. In addition, the "Flows" tab (`/settings/approvals/flows`) and the designer need "View approval flows", and the "Items" tab (`/settings/approvals/items`) needs "View all approvals".
 
 ## Extension APIs
 

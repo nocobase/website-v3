@@ -13,10 +13,10 @@ description: 申請者、処理者、追加署名者、CC 受信者、管理者�
 | --- | --- | --- | --- |
 | 送信 | 申請者の範囲に含まれ、承認が有効 | 申請ノードの申請者（`start.initiators`） | — |
 | 下書きの保存、下書きの削除 | 承認で下書きの保存が許可されている | `start.draft`。デフォルトで許可 | — |
-| 取り下げ | 承認が進行中で、取り下げのルールを満たす | `settings.withdraw`: 最初のノードが処理される前（デフォルト）、フローが終わる前、不可 | 不要 |
+| 取り下げ | 承認が進行中で、取り下げのルールを満たす | `settings.withdraw`: 最初のノードが処理される前（デフォルト）、フローが終わる前、不可。取り下げた承認申請は修正待ちになり、終わってはいない | 不要 |
 | 催促（プロフェッショナル版） | 承認が進行中。同じ承認申請につき 1 時間に 1 回 | — | 不要 |
-| 再申請 | 承認申請が申請者に差し戻された | 変更できるフィールドは「差し戻し後の修正」列のフィールド権限で決まる | 不要 |
-| 申請の取り消し | 承認申請が申請者に差し戻された | — | 不要 |
+| 再申請 | 承認申請が取り下げられた、または申請者に差し戻された | 変更できるフィールドは「差し戻し後の修正」列のフィールド権限で決まる | 不要 |
+| 申請の取り消し | 承認申請が取り下げられた、または申請者に差し戻された。取り消すと終了し、修正も送信もできなくなる | — | 不要 |
 | コメント | この承認申請を閲覧できる | — | コメント内容は必須 |
 
 ### 処理者
@@ -48,7 +48,7 @@ CC 受信者は承認申請を閲覧し（フィールドは CC ノードのフ�
 
 | 操作 | 必要な権限 | 意見 |
 | --- | --- | --- |
-| 終了 | `approvalFlows.documents/manage`。承認申請が進行中または差し戻し後の修正中 | 理由は必須 |
+| 終了 | `approvalFlows.documents/manage`。承認申請が進行中または修正待ち（取り下げまたは差し戻し） | 理由は必須 |
 | 管理者に許可されたカスタム操作 | `approvalFlows.documents/view` と `approvalFlows.documents/manage` | 操作の定義による |
 | 転送（管理者、プロフェッショナル版） | `approvalFlows.documents/manage` | 任意 |
 | 処理者の指定（プロフェッショナル版） | `approvalFlows.documents/manage`。ステップに処理者の指定待ちのタスクがある | 不要 |
@@ -203,7 +203,7 @@ registerApprovalActionButton({
 
 ### 承認のバージョンで有効にする
 
-登録すると、操作は `approvals options --json` の `actionExtensions` に表示されます。承認の `flow.json` で、対象のノードの `actions.extensions` で有効にし、ほかの操作の設定はそのまま残します。サンプルの [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/approvals/expense-claim/flow.json) では財務承認で有効にしています。
+登録したら、承認の `flow.json` で、対象のノードの `actions.extensions` で有効にし、ほかの操作の設定はそのまま残します。プロフェッショナル版では、アプリ CLI の `approvals options --json` で登録済みの操作（`actionExtensions`）を確認できます。サンプルの [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/approvals/expense-claim/flow.json) では財務承認で有効にしています。
 
 ```json
 {

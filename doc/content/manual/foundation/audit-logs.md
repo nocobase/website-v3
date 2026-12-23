@@ -36,7 +36,7 @@ Authentication, users, permissions, API keys, config changes, schedules, notific
 - **Separation of duties**: [Roles & permissions](roles-and-permissions.md) splits page access from **View logs**, **Export logs** (sensitive), and **Configure audit logs** (high risk, human browser session only).
 - **Cluster deployments**: Use `driver: database` (or external log shippers), a shared private S3/OSS bucket for exports, and a shared Redis job queue for export and daily cleanup tasks.
 
-## Prompt examples
+## Ask your Coding Agent to audit custom business actions
 
 ```prompt
 Add audit logging to Customers and Orders: record credit-limit updates, order cancellations, and refunds with actor, record number, and outcome so they are filterable in Audit logs. Skip plain list queries and never write customer phone numbers, ID numbers, or payment keys to logs.

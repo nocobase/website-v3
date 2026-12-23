@@ -39,7 +39,7 @@ metaDescription: 定期バッチ、重複実行防止、マスク済み履歴と
 
 [ロールと権限](roles-and-permissions.md)でページアクセス権と `scheduler.schedules` の **View** / **Manage**（停止・手動実行・再実行・保持設定、機密操作）を分離し、すべての管理操作は[監査ログ](audit-logs.md)に記録されます。
 
-## プロンプト例
+## 自然言語で Coding Agent にスケジュールタスクを追加させる
 
 ```prompt
 毎日午前 2 時（Asia/Tokyo）に動く受注突合の定期タスクを追加してください：

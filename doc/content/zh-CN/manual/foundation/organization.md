@@ -46,7 +46,7 @@ metaDescription: 在「系统设置 › 部门管理」中维护部门树、成�
 
 在[角色与权限](roles-and-permissions.md)中，`department.read` 允许只读查看组织、职位与汇报关系，`department.manage` 允许维护结构、设置直属上级、批量导入以及查看和导出变更记录。
 
-## 提示词示例
+## 用自然语言让 Coding Agent 导入或对接组织架构
 
 除了在界面手工维护或上传 Excel，你可以直接把已有的组织架构文档、CSV/Excel 名单交给 Coding Agent 导入，或让它对接现有 HR / 飞书 / 钉钉同步，并联动业务权限与审批：
 

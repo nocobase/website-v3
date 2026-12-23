@@ -33,7 +33,7 @@ Profile updates and role assignments save atomically in one transaction, and adm
 
 On first boot with an empty database, NocoBase creates the initial administrator from `users.initialAdmin` in `config.yml`; change the default password before going live.
 
-## Prompt examples
+## Ask your Coding Agent to reuse Users in business modules
 
 ```prompt
 Add an "Assignee" field to support tickets that reuses system users and lists only active members in the Support agent and Support lead roles. Also add two sample accounts in those roles for acceptance testing.

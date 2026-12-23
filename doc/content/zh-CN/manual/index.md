@@ -28,16 +28,9 @@ AI 写代码很快，但可靠的业务系统不能每次从零写起。
 | **界面与扩展** | [组件库](foundation/ui-components.md)、[页面与菜单](foundation/pages-and-menus.md)、[外观](foundation/appearance.md)、[插件](foundation/plugins.md)与局部接管 |
 | **部署与平台** | [应用配置](operations/configuration.md)、[生产部署](operations/deployment/overview.md)、[版本升级](operations/upgrade.md)、[集群部署](operations/cluster/overview.md)、[多门户 / 多应用 / 多租户](platform/overview.md) |
 
-## 手册结构
-
-- **快速开始**：按[创建并启动应用](start/create-and-start.md)跑起本地应用，通过[认识应用界面](start/app-interface.md)了解四个核心区域，再通过[开发第一个业务功能](start/first-feature.md)完成从提需求到验收的闭环；遇到问题可先参考[遇到问题直接问 Coding Agent](agent/ask-coding-agent.md)。
-- **用 AI 开发**：了解先做 HTML 原型、抽查内置能力复用、局部定制与跨模型评审的方法。
-- **内置能力**：按左侧分组查看身份权限、流程协作、数据文件、AI 与界面等内置能力的使用和配置。
-- **部署与平台**：参考[生产部署](operations/deployment/overview.md)完成单机或集群发布，需要多业务入口、多独立应用或多客户交付时查看[平台](platform/overview.md)。
-- **深入源码研发**：需要查阅框架 API、项目结构或编写插件时，前往[开发](../core/index.md)。
-
 ## 下一步
 
 - [创建并启动应用](start/create-and-start.md)
 - [认识应用界面](start/app-interface.md)
+- [开发文档](../core/index.md)（查阅框架 API、项目结构与插件开发）
 - [常见问题](../guides/faq/index.md)

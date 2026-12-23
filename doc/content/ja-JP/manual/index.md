@@ -28,16 +28,9 @@ NocoBase アプリを作成すると、以下の企業向けモジュールを�
 | **画面と拡張** | [UI コンポーネント](foundation/ui-components.md)、[ページとメニュー](foundation/pages-and-menus.md)、[外観](foundation/appearance.md)、[プラグイン](foundation/plugins.md)と部分カスタマイズ |
 | **運用とプラットフォーム** | [設定管理](operations/configuration.md)、[本番デプロイ](operations/deployment/overview.md)、[アップグレード](operations/upgrade.md)、[クラスター](operations/cluster/overview.md)、[マルチポータル／マルチアプリ／マルチテナント](platform/overview.md) |
 
-## マニュアルの構成
-
-- **クイックスタート**：[アプリの作成と起動](start/create-and-start.md)、[アプリ画面を知る](start/app-interface.md)、[最初の業務機能を開発する](start/first-feature.md)で一連の流れを確認し、疑問が出たら[困ったらまず Coding Agent に聞く](agent/ask-coding-agent.md)を活用できます。
-- **AI で開発する**：HTML プロトタイプ確認、組み込み機能の再利用チェック、部分カスタマイズ、クロスモデルレビューの方法をまとめています。
-- **組み込み機能**：左メニューから ID・権限、フロー・協働、データ、AI、画面の各機能について設定と境界を確認できます。
-- **運用とプラットフォーム**：[本番デプロイ](operations/deployment/overview.md)で単一サーバーやクラスター構成を進め、複数アプリや複数顧客への展開時は[プラットフォーム](platform/overview.md)を参照します。
-- **ソースコード開発**：フレームワーク API、プロジェクト構造、プラグイン開発は[開発](../core/index.md)を参照してください。
-
 ## 次のステップ
 
 - [アプリの作成と起動](start/create-and-start.md)
 - [アプリ画面を知る](start/app-interface.md)
+- [開発ドキュメント](../core/index.md)（フレームワーク API、プロジェクト構造、プラグイン開発）
 - [FAQ](../guides/faq/index.md)

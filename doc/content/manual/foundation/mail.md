@@ -59,7 +59,7 @@ Administrators configure providers, global sync parameters, and site-wide accoun
 - **Runtime configuration**: Tune automatic sync interval (default `5` min), batch size (default `100`), log retention (default `90` days), and **Real-time mail push** (requires public HTTPS webhook and secret for Gmail / Microsoft 365). Multi-instance [cluster deployments](../operations/cluster/overview.md) should use a shared Redis queue (`MAIL_JOBS`).
 - **Permission isolation**: [Roles & permissions](roles-and-permissions.md) separates `mail.workspace` (use / send), `mail.team` (view / process), `mail.admin` (view / manage jobs), and `mail.settings` (edit providers and runtime config—sensitive). Operational admin access is isolated from reading cross-member email content.
 
-## Prompt examples
+## Ask your Coding Agent to embed mail in business pages
 
 ```prompt
 Add a "Customer emails" section to Customer and Order detail pages showing the current member's synced threads matching the customer's company domain, with a button to compose using a template prefilled with order and customer fields. Keep other colleagues' mailboxes private.

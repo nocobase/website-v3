@@ -81,7 +81,7 @@ Whether an agent runs from the chat drawer, an inline button, a custom assistant
 2. **Row-level data scopes always apply**: Queries filter through the caller's exact data rules—a regional manager only sees orders in their region, and a support rep only sees assigned tickets.
 3. **Human confirmation and `humanOnly` guardrails**: Sensitive tools (such as sending emails, creating restock requests, or mutating key records) pause and wait for the requester's explicit approval. High-risk actions marked `humanOnly` (such as final approval decisions, closing tickets, or changing security settings) are blocked for every agent.
 
-## Prompt examples
+## Ask your Coding Agent to embed business agents
 
 Tell your Coding Agent exactly how and where you want AI to show up—no need to restrict yourself to the default side panel:
 

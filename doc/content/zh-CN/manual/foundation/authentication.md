@@ -37,7 +37,7 @@ metaDescription: 了解 NocoBase 支持的登录方式（账号密码、企业 S
 
 在[角色与权限](roles-and-permissions.md)中，身份认证后台拆分为页面访问权与 `authentication.settings` 的 **查看**、**配置**（敏感操作），二者均仅限浏览器登录会话，拒绝 API 密钥调用。
 
-## 提示词示例
+## 用自然语言让 Coding Agent 接入 SSO 或 2FA
 
 ```prompt
 给应用接入飞书单点登录，只允许已在「用户」中受邀的成员绑定使用，不要自动创建新账号，并在登录页展示飞书登录按钮。

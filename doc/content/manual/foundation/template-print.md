@@ -33,7 +33,7 @@ Keep two deployment requirements in mind:
 - **PDF conversion environment**: Exporting native Office formats (such as `.docx`) needs no extra system packages. Exporting **PDF** requires local conversion dependencies in your deployment environment (such as LibreOffice and required fonts); always test fonts and pagination on the target server.
 - **Server-side permission checks**: Download endpoints re-verify record and field access for the signed-in user so restricted data cannot be printed by bypassing the UI.
 
-## Prompt examples
+## Ask your Coding Agent to add template printing
 
 Place your Office template in the project repository and describe the workflow in plain language:
 

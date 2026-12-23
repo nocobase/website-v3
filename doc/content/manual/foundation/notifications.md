@@ -43,7 +43,7 @@ Under **System settings › Notifications › Channels**, add, edit, disable, an
 
 Under [Roles & permissions](roles-and-permissions.md), notification administration separates page access from **View**, **Manage** (test, retry, edit template copy—sensitive), and **Configure** (edit channels and runtime settings—sensitive).
 
-## Prompt examples
+## Ask your Coding Agent to wire up notifications
 
 ```prompt
 Add two notifications for purchase approvals:

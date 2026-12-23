@@ -43,7 +43,7 @@ metaDescription: NocoBase が対応する 5 つの通知チャネル（アプリ
 
 [ロールと権限](roles-and-permissions.md)では、ページアクセス権と **View**、**Manage**（テスト・再試行・文面編集、機密操作）、**Configure**（チャネルと実行設定の変更、機密操作）を分離して管理します。
 
-## プロンプト例
+## 自然言語で Coding Agent に業務通知を組み込ませる
 
 ```prompt
 購買承認に 2 つの通知を追加してください：

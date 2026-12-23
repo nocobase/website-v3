@@ -39,7 +39,7 @@ metaDescription: 了解 NocoBase 定时任务的核心能力：周期性业务�
 
 在[角色与权限](roles-and-permissions.md)中，定时任务拆分为页面访问权与 `scheduler.schedules` 的 **查看**、**管理**（启停、立即执行、重跑、改保留策略，敏感操作），所有管理操作写入[审计日志](audit-logs.md)。
 
-## 提示词示例
+## 用自然语言让 Coding Agent 添加定时任务
 
 需要新增周期性业务任务时，直接告诉 Coding Agent 时间规则、业务逻辑与容错要求：
 

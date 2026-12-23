@@ -37,7 +37,7 @@ Under **Personal settings › Account & security** (`/main/me/security`), member
 
 Under [Roles & permissions](roles-and-permissions.md), authentication administration separates page access from `authentication.settings` **View** and **Configure** (sensitive); both require a browser login session and reject API keys.
 
-## Prompt examples
+## Ask your Coding Agent to wire up SSO or 2FA
 
 ```prompt
 Add Feishu SSO sign-in to this app. Allow only members already invited in Users to link and sign in (do not auto-create accounts), and show a Feishu sign-in button on the login page.

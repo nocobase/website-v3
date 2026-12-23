@@ -46,7 +46,7 @@ Enabling the Enterprise organization plugin keeps existing departments and permi
 
 Under [Roles & permissions](roles-and-permissions.md), `department.read` grants read-only viewing of departments, titles, and reporting chains; `department.manage` grants structure edits, direct superiors, bulk import, and change-log viewing/export.
 
-## Prompt examples
+## Ask your Coding Agent to import or connect departments
 
 Beyond editing in the UI or uploading Excel, hand your existing org chart, CSV/Excel roster, or HR directory to your coding agent to import directly or wire into approvals and permissions:
 

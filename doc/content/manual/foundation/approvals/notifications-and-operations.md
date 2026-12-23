@@ -81,7 +81,7 @@ Under [Roles & permissions](../roles-and-permissions.md), approval admin access 
 
 With Enterprise [Audit logs](../audit-logs.md) enabled, admin terminations (with reasons), admin reassignments, bulk handovers, external sync retries, version creation/edits/activation/rollback/deletion, people updates, and package imports are all recorded automatically.
 
-## Prompt examples
+## Ask your Coding Agent to customize approvals
 
 When you want approvals deeply integrated with your business tables or external systems, describe your goal in plain business language to your Coding Agent:
 

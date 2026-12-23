@@ -39,7 +39,7 @@ Alongside recurring scheduled jobs, NocoBase provides three complementary backgr
 
 Under [Roles & permissions](roles-and-permissions.md), Schedules splits page access from `scheduler.schedules` **View** and **Manage** (pause, run now, rerun, retention—sensitive), with all management actions recorded in [Audit logs](audit-logs.md).
 
-## Prompt examples
+## Ask your Coding Agent to add a scheduled job
 
 ```prompt
 Add a daily order reconciliation scheduled job running at 2:00 AM Asia/Shanghai:

@@ -28,16 +28,9 @@ Every NocoBase app comes with these enterprise modules ready to reuse or enable 
 | **Interface & extensions** | [UI components](foundation/ui-components.md), [pages & menus](foundation/pages-and-menus.md), [appearance](foundation/appearance.md), [plugins](foundation/plugins.md), and granular source ejection |
 | **Operations & platform** | [Configuration](operations/configuration.md), [production deployment](operations/deployment/overview.md), [upgrades](operations/upgrade.md), [clustering](operations/cluster/overview.md), [multi-portal / multi-app / multi-tenant](platform/overview.md) |
 
-## Manual structure
-
-- **Quick start**: Follow [Create and start an application](start/create-and-start.md), tour the [application interface](start/app-interface.md), build your [first business feature](start/first-feature.md), and learn when to [ask your Coding Agent first](agent/ask-coding-agent.md).
-- **Developing with AI**: Learn how to prototype in HTML, spot-check built-in reuse, customize locally, and run cross-model reviews.
-- **Built-in capabilities**: Use the sidebar to configure identity, workflows, data, AI, and interface modules.
-- **Operations & platform**: Use [Deployment & Operations](operations/deployment/overview.md) for single-node or clustered deployments, and [Platform](platform/overview.md) when expanding to multi-portal, multi-app, or multi-tenant delivery.
-- **Source-level development**: Visit [Develop](../core/index.md) for framework APIs, project layout, and plugin authoring.
-
 ## Next steps
 
 - [Create and start an application](start/create-and-start.md)
 - [Application interface](start/app-interface.md)
+- [Develop](../core/index.md) (framework APIs, project layout, and plugin authoring)
 - [FAQ](../guides/faq/index.md)

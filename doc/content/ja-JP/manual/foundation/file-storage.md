@@ -41,7 +41,7 @@ metaDescription: NocoBase のファイルストレージの役割、対応スト
 - **レコード削除では物理ファイルを自動削除しない**：添付レコードの削除は既定でメタデータのみ削除します。物理削除が必要な場合は対象機能で明示実装します。
 - **管理画面の権限**：[ロールと権限](roles-and-permissions.md)で、閲覧には **File storage** 画面アクセス権と **View**、接続テスト実行には **Check storage** 権限が必要です。
 
-## プロンプト例
+## 自然言語で Coding Agent にストレージ設定と添付機能を追加させる
 
 ```prompt
 config.yml に Alibaba Cloud OSS ディスクを既定ストレージとして追加してください（仮の資格情報と oss-cn-hangzhou を使用）。1 ファイル上限を 50 MB にし、既存ファイルが読めるよう local ディスクは残してください。

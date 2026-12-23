@@ -46,7 +46,7 @@ metaDescription: 「System settings › Departments」で部署ツリー、主�
 
 [ロールと権限](roles-and-permissions.md)では、`department.read` で閲覧、`department.manage` で構成編集・直属上長設定・一括取込・変更履歴閲覧およびエクスポートを許可します。
 
-## プロンプト例
+## 自然言語で Coding Agent に組織構造を取り込ませる
 
 画面操作や Excel アップロードだけでなく、手元の CSV・Excel 名簿や外部 HR / チャット組織を Coding Agent に自然言語で取り込ませることもできます。
 

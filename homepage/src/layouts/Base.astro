@@ -11,8 +11,11 @@ import '../styles/product-detail.css';
 import '../styles/pages.css';
 import '../styles/partner.css';
 import '../styles/shots.css';
+import '../styles/app-views.css';
 import '../styles/card-views.css';
 import featureDemo from '../scripts/feature-views.js?raw';
+import solutionCss from '../styles/solution.css?raw';
+import solutionJs from '../scripts/solution.js?raw';
 import featureViews from '../styles/feature-views.css?url';
 import Analytics from '@nocobase/site-shared/Analytics.astro';
 import Footer from '@nocobase/site-shared/Footer.astro';
@@ -23,6 +26,7 @@ import { ANALYTICS } from '../lib/nav.mjs';
 const { page } = Astro.props;
 const { qsModal } = page;
 const hasFeatureViews = page.pageId.startsWith('features/');
+const isSolution = page.main.includes('sol-page');
 ---
 <!doctype html>
 <html lang={page.htmlLang}>
@@ -43,11 +47,13 @@ const hasFeatureViews = page.pageId.startsWith('features/');
 <link rel="apple-touch-icon" sizes="180x180" href="https://static-docs.nocobase.com/nocobase-apple-touch-icon.png">
 </head>
 <body data-page={page.pageId || undefined} class={page.band ? 'has-band' : undefined}>
+{isSolution && <style is:inline set:html={solutionCss}></style>}
 <Fragment set:html={page.style} />
 <Header {...page.header}>{page.mainId === 'top' ? <button type="button" slot="action" class="nav-cta" command="show-modal" commandfor="qsCoreModal" set:html={page.header.cta.label} /> : page.header.cta && <a slot="action" class="nav-cta" href={page.header.cta.href} set:html={page.header.cta.label} />}</Header>
 <main id={page.mainId}><Fragment set:html={page.main} /></main>
 <Footer {...page.footer} />
 {hasFeatureViews && <script is:inline set:html={featureDemo}></script>}
+{isSolution && <script is:inline set:html={solutionJs}></script>}
 <Fragment set:html={page.after} />
 <slot />
 <dialog id="qsCoreModal" class="qs-modal" closedby="any" aria-labelledby="qsCoreTitle">

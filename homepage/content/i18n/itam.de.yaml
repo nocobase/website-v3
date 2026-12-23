@@ -79,3 +79,48 @@ strings:
   "062": "Weisen Sie jedem Agenten ein Modell zu, und behalten Sie die Nutzung im Blick. Eigene Felder, Workflows oder Berichte nötig? Lassen Sie einen Coding-Agenten in Studio den Quellcode anpassen: in Professional enthalten, selbst gehostet und Ihr Eigentum."
   "063": NocoBase Apps
   "064": Dokumentation
+  "065": Agenten bleiben dran. IT-Assets <span class="sol-always">in Ordnung</span>
+  "066": Open-Source-IT-Asset-Management. Agenten prüfen Inventar und Bestellungen und statten neue Mitarbeitende aus. Sie entscheiden.
+  "067": In neuem Tab öffnen
+  "068": Agenten prüfen jeden Kauf und jede Aussonderung zuerst
+  "069": Sobald ein Antrag eingereicht ist, prüft der Freigabeassistent Lagerbestand und ungenutzte Geräte, vergleicht frühere Preise und ähnliche Anträge, gibt eine Empfehlung und entwirft den Kommentar. Ob Sie freigeben, entscheiden Sie.
+  "070": MDM synchronisiert jede Nacht, Abweichungen klären sich von selbst
+  "071": Verbinden Sie Microsoft Intune und Jamf Pro; abgeglichen wird per Seriennummer mit dem Inventar. Wo etwas nicht übereinstimmt, erstellt ein Agent einen Plan für die zuständige Person. Ausgeführt wird erst nach deren Bestätigung.
+  "072": Anderer Benutzer
+  "073": Geht an die Geräteverantwortlichen, wird nach Bestätigung aktualisiert.
+  "074": Nicht im Inventar
+  "075": Geht an das Asset-Management, wird nach Bestätigung erfasst.
+  "076": Unklare Fälle
+  "077": Bleiben mit Begründung einem Menschen überlassen.
+  "078": Am ersten Tag startklar, beim Austritt kommt alles zurück
+  "079": Jede Abteilung und Position hat ihre Standardausstattung, gefüllt aus Lager, freien Lizenzplätzen und laufenden Bestellungen. Beim Austritt werden Geräte, Zubehör und Lizenzplätze einzeln zurückgeholt, Datensätze übergeben und das Konto deaktiviert.
+  "080": Vier Agenten, und KI überall, wo Sie arbeiten
+  "081": Halten Sie Standardausstattung, Budgets und Freigaberegeln im Geschäftsleitfaden fest, und alle Agenten folgen ihm. KI hilft auch bei Bestellungen, Reparaturen und Berichten.
+  "082": Asset Steward
+  "083": Fragen Sie auf jeder Seite nach Geräten, Lizenzplätzen oder Kosten. Änderungen legt er als Plan vor, den Sie bestätigen.
+  "084": Freigabeassistent
+  "085": Analysiert Bestellungen und Aussonderungen beim Einreichen, empfiehlt eine Entscheidung und entwirft den Kommentar.
+  "086": MDM-Nachverfolgung
+  "087": Macht nach jeder Synchronisierung aus Abweichungen zwischen MDM und Inventar einen Plan.
+  "088": Formularerfassung
+  "089": Liest Angebote, Lieferscheine und Rechnungen und füllt Formulare für Bestellung, Wareneingang und Modell aus.
+  "090": Geräteauswahl für Neue
+  "091": Berücksichtigt Garantie, Reparaturen und Standort und begründet jede Wahl.
+  "092": Reparaturdiagnose
+  "093": Ermittelt Fehler und Reparaturweg, vergleicht mit dem Gerätewert und empfiehlt Reparatur oder Ersatz.
+  "094": Berichte verstehen
+  "095": Erklärt den aktuellen Bericht und die wahrscheinlichen Ursachen von Inventurdifferenzen.
+  "096": Vom Kauf bis zur Aussonderung ist jedes Asset dokumentiert
+  "097": Geräte, Zubehör, Verbrauchsmaterial, Komponenten und Softwarelizenzen stehen in einem Inventar. Sie werden vor Ablauf von Garantien und Abos gewarnt und sehen freie oder überbelegte Lizenzplätze vor der Verlängerung.
+  "098": Kauf
+  "099": Angebote und Entscheidungen bleiben abrufbar.
+  "100": Wareneingang
+  "101": Mit dem Lieferschein geprüft, dann erfasst.
+  "102": Zuweisung
+  "103": Klar ist, wer es hat und wo.
+  "104": Reparatur
+  "105": Alle Kosten stehen am Gerät.
+  "106": Aussonderung
+  "107": Daten gelöscht, Nachweis abgelegt.
+  "108": Open Source, selbst gehostet und frei anpassbar
+  "109": Holen Sie sich den Quellcode auf GitHub, betreiben Sie ihn auf Ihren eigenen Servern und binden Sie die KI-Modelle Ihrer Wahl an. Sie brauchen neue Felder, Abläufe oder Seiten? Lassen Sie einen Coding-Agent den Quellcode direkt ändern.

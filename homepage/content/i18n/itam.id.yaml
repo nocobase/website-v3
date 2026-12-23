@@ -77,3 +77,48 @@ strings:
   "062": "Tetapkan model per agen dan pantau pemakaiannya. Butuh field, alur kerja, atau laporan khusus? Minta agen coding mengubah kode sumbernya di Studio: termasuk dalam Professional, self-hosted, dan milik Anda."
   "063": Aplikasi NocoBase
   "064": Dokumentasi
+  "065": Agen yang urus. Aset TI <span class="sol-always">tetap rapi</span>
+  "066": Manajemen aset TI open source. Agen memeriksa daftar aset, meninjau pembelian, dan menyiapkan perlengkapan karyawan baru. Anda yang memutuskan.
+  "067": Buka di tab baru
+  "068": Agen lebih dulu meninjau setiap pembelian dan penghapusan
+  "069": Begitu permintaan diajukan, asisten persetujuan memeriksa stok dan perangkat tak terpakai, membandingkan harga lama dan permintaan serupa, lalu memberi rekomendasi dan menulis draf komentar. Disetujui atau tidak, Anda yang memutuskan.
+  "070": MDM disinkronkan tiap malam, selisihnya langsung tertata
+  "071": Hubungkan Microsoft Intune dan Jamf Pro, dicocokkan dengan daftar aset lewat nomor seri. Jika ada yang tidak cocok, agen menyusun rencana untuk penanggung jawabnya, dan tidak ada yang dijalankan sebelum dikonfirmasi.
+  "072": Pengguna berbeda
+  "073": Diteruskan ke penanggung jawab perangkat, diperbarui setelah konfirmasi.
+  "074": Belum ada di daftar
+  "075": Diteruskan ke manajer aset, didaftarkan setelah konfirmasi.
+  "076": Kasus yang belum jelas
+  "077": Diserahkan ke manusia, lengkap dengan alasannya.
+  "078": Karyawan baru siap sejak hari pertama, yang keluar mengembalikan semuanya
+  "079": Setiap departemen dan posisi punya perlengkapan standar, diisi dari stok, seat tak terpakai, dan pesanan yang sedang dikirim. Saat seseorang keluar, perangkat, aksesori, dan seat ditarik satu per satu, catatannya diserahterimakan, dan akunnya dinonaktifkan.
+  "080": Empat agen, dan AI di tempat Anda bekerja
+  "081": Tulis perlengkapan standar, anggaran, dan aturan persetujuan sebagai panduan bisnis, dan semua agen mengikutinya. AI juga membantu di pesanan pembelian, perbaikan, dan laporan.
+  "082": Penjaga Aset
+  "083": Tanyakan perangkat, seat, atau biaya dari halaman mana pun. Perubahan disusun sebagai rencana untuk Anda konfirmasi.
+  "084": Asisten persetujuan
+  "085": Menganalisis pembelian dan penghapusan saat diajukan, merekomendasikan keputusan, dan menulis draf komentar.
+  "086": Tindak lanjut MDM
+  "087": Setelah setiap sinkronisasi, menyusun selisih antara MDM dan daftar aset menjadi rencana.
+  "088": Pengisian formulir
+  "089": Membaca penawaran, surat jalan, dan faktur, lalu mengisi formulir pembelian, penerimaan, dan model.
+  "090": Memilih perangkat karyawan baru
+  "091": Mempertimbangkan garansi, riwayat perbaikan, dan lokasi, serta menjelaskan tiap pilihan.
+  "092": Diagnosis perbaikan
+  "093": Mencari kerusakan dan cara memperbaikinya, membandingkan nilai perangkat, lalu menyarankan perbaiki atau ganti.
+  "094": Membaca laporan
+  "095": Menjelaskan laporan yang sedang dibuka dan kemungkinan penyebab selisih stock opname.
+  "096": Dari pembelian hingga penghapusan, setiap aset tercatat
+  "097": Perangkat, aksesori, barang habis pakai, komponen, dan lisensi software ada dalam satu daftar. Anda diingatkan sebelum garansi dan langganan berakhir, dan melihat seat yang menganggur atau berlebih sebelum memperpanjang.
+  "098": Pembelian
+  "099": Penawaran dan keputusan tersimpan.
+  "100": Penerimaan
+  "101": Dicocokkan dengan surat jalan, lalu dicatat.
+  "102": Penugasan
+  "103": Jelas siapa pemakainya dan di mana.
+  "104": Perbaikan
+  "105": Setiap biaya tercatat di perangkat.
+  "106": Penghapusan
+  "107": Data dihapus, sertifikat disimpan.
+  "108": Open source, self-hosted, dan bebas Anda ubah
+  "109": Ambil kode sumbernya di GitHub, jalankan di server Anda sendiri, dan hubungkan model AI pilihan Anda. Perlu field, alur kerja, atau halaman baru? Minta agen coding mengubah kode sumbernya langsung.

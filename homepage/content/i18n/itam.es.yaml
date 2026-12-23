@@ -79,3 +79,48 @@ strings:
   "062": "Asigna modelos por agente y controla su uso. ¿Necesitas campos, flujos de trabajo o informes a medida? Pide a un agente de programación en Studio que modifique el código fuente: incluido en Professional, autoalojado y tuyo."
   "063": Apps de NocoBase
   "064": Documentación
+  "065": Agentes en acción. Activos de TI <span class="sol-always">en orden</span>
+  "066": Gestión de activos de TI de código abierto. Los agentes revisan el registro y las compras, y equipan a quienes se incorporan. Tú decides.
+  "067": Abrir en una pestaña nueva
+  "068": Los agentes revisan primero cada compra y cada baja
+  "069": En cuanto se envía una solicitud, el asistente de aprobación revisa el stock y los equipos sin uso, compara precios anteriores y solicitudes similares, recomienda una decisión y redacta el comentario. Aprobar o no es cosa tuya.
+  "070": El MDM se sincroniza cada noche y las discrepancias se ordenan solas
+  "071": Conecta Microsoft Intune y Jamf Pro, conciliados con el registro por número de serie. Donde no coinciden, un agente prepara un plan para la persona responsable, y nada se ejecuta hasta que lo confirme.
+  "072": Otro usuario
+  "073": Va al responsable del equipo y se actualiza al confirmar.
+  "074": No está en el registro
+  "075": Va al gestor de activos y se registra al confirmar.
+  "076": Casos dudosos
+  "077": Los decide una persona, con el motivo a la vista.
+  "078": Listos desde el primer día; al salir, se devuelve todo
+  "079": Cada departamento y puesto tiene su equipamiento estándar, que se completa con stock, puestos de licencia sin uso y pedidos en camino. Cuando alguien se va, se recuperan uno a uno equipos, accesorios y puestos de licencia, se traspasan sus registros y se desactiva su cuenta.
+  "080": Cuatro agentes, e IA donde trabajas
+  "081": Escribe tu equipamiento estándar, tus presupuestos y tus reglas de aprobación como pautas de negocio, y todos los agentes las siguen. La IA también ayuda en órdenes de compra, reparaciones e informes.
+  "082": Custodio de Activos
+  "083": Pregunta desde cualquier página por equipos, puestos o costes. Si hay cambios, los presenta como un plan que tú confirmas.
+  "084": Asistente de aprobación
+  "085": Analiza las compras y las bajas al enviarse, recomienda una decisión y redacta el comentario.
+  "086": Seguimiento de MDM
+  "087": Tras cada sincronización, convierte en un plan lo que no coincide entre el MDM y el registro.
+  "088": Captura de formularios
+  "089": Lee cotizaciones, albaranes y facturas, y rellena los formularios de compra, recepción y modelo.
+  "090": Equipos para nuevas incorporaciones
+  "091": Tiene en cuenta garantía, reparaciones y ubicación, y explica cada elección.
+  "092": Diagnóstico de reparaciones
+  "093": Identifica la avería y cómo repararla, la compara con el valor del equipo y sugiere reparar o sustituir.
+  "094": Lectura de informes
+  "095": Explica el informe que tienes delante y las causas probables de las diferencias en una auditoría.
+  "096": De la compra a la baja, cada activo queda registrado
+  "097": Equipos, accesorios, consumibles, componentes y licencias de software comparten un registro. Recibes avisos antes de que venzan garantías y suscripciones, y ves los puestos sin uso o de más antes de renovar.
+  "098": Compra
+  "099": Cotizaciones y decisiones, siempre a mano.
+  "100": Recepción
+  "101": Se coteja con el albarán y se registra.
+  "102": Asignación
+  "103": Siempre sabes quién lo tiene y dónde.
+  "104": Reparación
+  "105": Cada coste queda en el equipo.
+  "106": Baja
+  "107": Se borran los datos y se guarda el certificado.
+  "108": Código abierto, autoalojado y listo para adaptarlo
+  "109": Descarga el código en GitHub, ejecútalo en tus propios servidores y conecta los modelos de IA que elijas. ¿Necesitas nuevos campos, flujos o páginas? Pide a un agente de programación que cambie directamente el código fuente.

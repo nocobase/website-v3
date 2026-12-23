@@ -10,14 +10,17 @@ items:
     en: IT asset management
     zh: IT 资产台账与管理
     where: phero
+    unused: true
   "001":
     en: Agents on it. <span class="m">IT assets in order.</span>
     zh: Agent 主动跟进，<br><span class="m">IT 资产井井有条。</span>
     where: phero
+    unused: true
   "002":
     en: Traditional ITAM tools are ledgers kept by hand. In NocoITAM, agents sort out MDM differences, kit out new hires, and check stock and idle assets before every purchase. Every device, seat, and dollar is on record.
     zh: 传统资产系统靠人维护台账。在 NocoITAM 里，Agent 整理 MDM 差异、为新人配齐设备、采购前先查库存和闲置。每台设备、每个席位、每笔开支都有据可查。
     where: phero
+    unused: true
   "003":
     en: Try It Online
     zh: 在线体验
@@ -30,34 +33,42 @@ items:
     en: License
     zh: 授权
     where: phero
+    unused: true
   "006":
     en: Open source
     zh: 开源
     where: phero
+    unused: true
   "007":
     en: Built on
     zh: 基于
     where: phero
+    unused: true
   "008":
     en: Version
     zh: 当前版本
     where: phero
+    unused: true
   "009":
     en: Built-in agents
     zh: 内置 Agent
     where: phero
+    unused: true
   "010":
     en: MDM
     zh: MDM 对接
     where: phero
+    unused: true
   "011":
     en: AI models
     zh: AI 模型
     where: phero
+    unused: true
   "012":
     en: Your choice
     zh: 自选
     where: phero
+    unused: true
   "013":
     en: Try NocoITAM online
     zh: 在线体验 NocoITAM
@@ -66,186 +77,232 @@ items:
     en: You're signed in to a demo account. All the data is made up, so try anything.
     zh: 已用演示账号自动登录，数据都是虚构的，可以随意操作。
     where: tryDemo
+    unused: true
   "015":
     en: Open it in full in a new tab
     zh: 在新页面完整打开
     where: tryDemo
+    unused: true
   "016":
     en: Visible Value
     zh: 看得见的价值
     where: tint
+    unused: true
   "017":
     en: "Every dollar saved, "
     zh: 省下的每一笔钱，
     where: tint
+    unused: true
   "018":
     en: with a clear paper trail.
     zh: 都说得清来龙去脉。
     where: tint
+    unused: true
   "019":
     en: Agents never change records on their own. Every action is proposed by an agent and confirmed by its owner. You see not only how much was saved, but which purchase request or license seat it came from.
     zh: Agent 绝不擅自改账：每项建议都经负责人确认后才执行。省了多少钱、省在哪张采购单或哪个软件席位上，全都清清楚楚。
     where: tint
+    unused: true
   "020":
     en: Purchasing
     zh: 采购
     where: sec
+    unused: true
   "021":
     en: "Before every purchase, "
     zh: 每一笔采购前，
     where: sec
+    unused: true
   "022":
     en: check stock, idle assets, and past prices.
     zh: 先查库存、闲置与历史价格。
     where: sec
+    unused: true
   "023":
     en: As soon as a request is submitted, the approval assistant checks whether stock or idle assets can cover it, compares past unit prices and similar requests, flags missing details, and drafts a recommendation and comment.
     zh: 采购单一提交，审批助手自动算好细账：是否有库存或闲置可用、历史单价多少、同类申请往常怎么批、申请说明是否完整，并直接给出审批建议与批注草稿。
     where: sec
+    unused: true
   "024":
     en: The approval assistant offers far more than “approve” or “reject.”
     zh: 审批助手给出的，远不止“同意”或“驳回”。
     where: sec
+    unused: true
   "025":
     en: "“Approve with conditions: 3 matching monitors are in stock, so buy only the remaining 2.”"
     zh: “建议有条件同意：库存已有 3 台同型号显示器可领用，只需采购差额 2 台。”
     where: sec
+    unused: true
   "026":
     en: "“Reject: this printer is only 20 months old with no repair history. Repair before disposing.”"
     zh: “建议驳回：该打印机仅使用 20 个月且无维修记录，建议先报修而非直接报废。”
     where: sec
+    unused: true
   "027":
     en: "“Approve with conditions: none of this model in stock, but 3 alternatives are available. Confirm the budget and new-hire headcount first.”"
     zh: “建议有条件同意：同型号无库存，但在库有 3 台替代机型可用；请先确认本季预算与入职名单。”
     where: sec
+    unused: true
   "028":
     en: Joiners &amp; Leavers
     zh: 入职与离职
     where: sec
+    unused: true
   "029":
     en: "New hires are ready on day one. "
     zh: 新人首日即可开工，
     where: sec
+    unused: true
   "030":
     en: Leavers return every item.
     zh: 离职资产一件不落收回。
     where: sec
+    unused: true
   "031":
     en: Before day one, NocoITAM matches the new hire’s standard kit against stock and idle seats in a single batch. Confirm it, and draft a PO for any gaps in one click. When someone leaves, it tracks devices, accessories, seats, and off-system tasks like revoking accounts and rotating keys until everything is cleared.
     zh: 入职前，按岗位标准算好所需设备与软件席位，自动匹配库存与闲置，打包生成配置方案；你只需确认，缺口一键起草采购单。离职时反向核销，设备、配件、席位以及停用账号、轮换密钥等系统外事项逐一追踪，不漏一项。
     where: sec
+    unused: true
   "032":
     en: "After every MDM sync, "
     zh: MDM 每次同步后，
     where: sec
+    unused: true
   "033":
     en: discrepancies turn into an action plan.
     zh: 差异自动整理成处理方案。
     where: sec
+    unused: true
   "034":
     en: "After syncing with Intune or Jamf Pro, the agent sorts discrepancies with context: assignee mismatches go to device owners, unregistered devices go to asset admins, and edge cases like long-offline laptops are flagged for human review. Check and apply in one batch."
     zh: 与 Intune、Jamf Pro 同步后，Agent 自动归类差异并附上原因：使用人不符的派给设备负责人，未入账的新设备派给资产管理员；失联设备等疑难情况留给人判断。在收件箱勾选确认即可批量执行。
     where: sec
+    unused: true
   "035":
     en: No more weekly spreadsheet VLOOKUPs
     zh: 告别每周导出表格手工比对
     where: sec
+    unused: true
   "036":
     en: Every discrepancy has a clear owner and reason
     zh: 每处差异都有明确责任人与处理依据
     where: sec
+    unused: true
   "037":
     en: Every reconciliation is logged in the device history
     zh: 变更记录自动留存在设备时间线中
     where: sec
+    unused: true
   "038":
     en: Asset Register
     zh: 资产台账
     where: sec
+    unused: true
   "039":
     en: "Hardware, software, and supplies, "
     zh: 硬件、软件与耗材，
     where: sec
+    unused: true
   "040":
     en: all in one register.
     zh: 一本台账管清楚。
     where: sec
+    unused: true
   "041":
     en: Devices
     zh: 设备
     where: sec
+    unused: true
   "042":
     en: Full lifecycle tracking from stock to disposal, continuously reconciled with Intune and Jamf Pro.
     zh: 在用、库存、维修、借出、报废全周期流转留痕，并与 Intune、Jamf Pro 持续对账。
     where: sec
+    unused: true
   "043":
     en: Accessories, consumables &amp; components
     zh: 配件、耗材与组件
     where: sec
+    unused: true
   "044":
     en: Track quantities issued, returned, and in stock, with alerts below minimum; components go into devices and move with them.
     zh: 按数量管理领用、归还与库存，低于水位自动提醒；组件可装进设备，随设备一起流转。
     where: sec
+    unused: true
   "045":
     en: Software entitlements
     zh: 软件授权
     where: sec
+    unused: true
   "046":
     en: Track subscription and perpetual seats (compliant, idle, or over-allocated), with alerts before auto-renewal.
     zh: 清晰掌握订阅与永久授权的总席位、已分配、闲置与超量情况，自动续费前提前预警。
     where: sec
+    unused: true
   "047":
     en: Procurement, repairs, disposal &amp; audits
     zh: 采购、维修、报废与盘点
     where: sec
+    unused: true
   "048":
     en: Flags late deliveries, logs repair costs per device, and tracks audit discrepancies to resolution.
     zh: 全流程闭环：到货逾期自动提醒，维修费用归集到设备，盘点差异逐项跟进。
     where: sec
+    unused: true
   "049":
     en: Your Way
     zh: 按你的方式
     where: sec
+    unused: true
   "050":
     en: "Write down your kit standards and approval rules. "
     zh: 写下你们的配置标准与审批规则，
     where: sec
+    unused: true
   "051":
     en: Agents work by them.
     zh: Agent 照章执行。
     where: sec
+    unused: true
   "052":
     en: Business guidance
     zh: 业务指导
     where: sec
+    unused: true
   "053":
     en: Define your standard kits, budgets, and approval thresholds in plain text, read by every agent on every run.
     zh: 用自然语言写明公司概况、岗位标准配置、预算与审批红线，所有 Agent 每次运行都会读取遵循。
     where: sec
+    unused: true
   "054":
     en: Skills
     zh: 技能
     where: sec
+    unused: true
   "055":
     en: Built-in skills for approval review, catalog, device sync, and onboarding/offboarding are fully readable and customizable.
     zh: 内置采购审阅、型号建档、MDM 对账、入转离等技能，随时查看或按内部流程修改。
     where: sec
+    unused: true
   "056":
     en: Models &amp; code
     zh: 模型与源码
     where: sec
+    unused: true
   "057":
     en: "Assign models per agent and track usage. Need custom fields, workflows, or reports? Have a coding agent modify the source in Studio: open-source, self-hosted, and yours."
     zh: 按 Agent 指定模型并监控用量。需要改字段、流程或报表？在 Studio 里让 Coding Agent 直接改源码。开源、私有部署，代码归你。
     where: sec
+    unused: true
   "058":
     en: Less reconciling for IT, a clear view of every asset.
     zh: IT 少对账，资产始终清楚。
     where: sec
+    unused: true
   "059":
     en: Try NocoITAM online, or get the source on GitHub and run it yourself. Connect your MDM, import your assets, and let agents start reconciling.
     zh: 在线体验 NocoITAM，或到 GitHub 获取源码自行部署。连上 MDM、导入资产表，Agent 即刻开始对账。
     where: sec
+    unused: true
   "060":
     en: View Editions &amp; Pricing
     zh: 查看版本与价格
@@ -265,7 +322,188 @@ items:
     en: NocoBase Apps
     zh: NocoBase 应用
     where: phero
+    unused: true
   "064":
     en: Docs
     zh: 文档
     where: phero
+  "065":
+    en: Agents on it. IT assets <span class="sol-always">in order</span>
+    zh: Agent 主动跟进，IT 资产<span class="sol-always">井井有条</span>
+    where: ss-intro
+  "066":
+    en: Open-source IT asset management. Agents check the register, review purchases, and kit out new hires. You decide.
+    zh: 开源 IT 资产管理。Agent 核对台账、预审采购、配齐新人设备，你来做决定。
+    where: ss-intro
+  "067":
+    en: Open in a new tab
+    zh: 在新页面打开
+    where: tryDemo
+  "068":
+    en: Agents review every purchase and disposal first
+    zh: 采购和报废，Agent 先审一遍
+    where: purchases
+  "069":
+    en: The moment a request is submitted, the approval assistant checks stock and idle devices, compares past prices and similar requests, then makes a recommendation and drafts the comment. Whether to approve is up to you.
+    zh: 申请一提交，审批助手就去查库存和闲置、比历史单价、看同类申请以前怎么批，再给出建议，写好审批意见。批不批，由你决定。
+    where: purchases
+  "070":
+    en: MDM syncs every night, and differences sort themselves out
+    zh: MDM 每晚同步，差异自动理清
+    where: mdm
+  "071":
+    en: Connect Microsoft Intune and Jamf Pro, matched to the register by serial number. Where they disagree, an agent turns it into a plan for the person in charge, and nothing runs until they confirm.
+    zh: 接入 Microsoft Intune 和 Jamf Pro，按序列号和台账核对。对不上的地方，Agent 整理成处理方案，交给负责的人，确认后才执行。
+    where: mdm
+  "072":
+    en: A different user
+    zh: 使用人不一致
+    where: mdm
+  "073":
+    en: Goes to the device’s owner, updated once confirmed.
+    zh: 交给设备负责人，确认后更新。
+    where: mdm
+  "074":
+    en: Not on the register
+    zh: 台账里没有
+    where: mdm
+  "075":
+    en: Goes to the asset manager, added once confirmed.
+    zh: 交给资产经理，确认后登记。
+    where: mdm
+  "076":
+    en: Unclear cases
+    zh: 拿不准的
+    where: mdm
+  "077":
+    en: Left for a person to judge, with the reason.
+    zh: 写明理由，留给人来判断。
+    where: mdm
+  "078":
+    en: New hires ready on day one, leavers return everything
+    zh: 新人首日就能开工，离职一件不漏
+    where: people
+  "079":
+    en: Each department and position has its standard kit, filled from stock, idle seats, and orders on the way. When someone leaves, devices, accessories, and seats are collected one by one, their records are handed over, and their account is disabled.
+    zh: 按部门和岗位的标准配置，从库存、闲置席位和在途采购里给新人凑齐设备。有人离职时，设备、配件和席位逐项收回，负责的记录移交给同事，账号自动停用。
+    where: people
+  "080":
+    en: Four agents, and AI wherever you work
+    zh: 4 个 Agent，和随手可用的 AI
+    where: agents
+  "081":
+    en: Write your standard kits, budgets, and approval rules as business guidance, and every agent follows it. AI also helps on purchase orders, repairs, and reports.
+    zh: 把标准配置、预算和审批规则写进业务指导，所有 Agent 都会遵循。采购单、维修单和报表上，也都有 AI 帮忙。
+    where: agents
+  "082":
+    en: Asset Steward
+    zh: 资产管家
+    where: agents
+  "083":
+    en: Ask on any page about devices, seats, or costs. It lays out changes as a plan for you to confirm.
+    zh: 在任何页面都能对话：查设备、查席位、查费用。要改的内容先列成计划，由你确认。
+    where: agents
+  "084":
+    en: Approval assistant
+    zh: 审批助手
+    where: agents
+  "085":
+    en: Analyzes purchase orders and disposals on submission, recommends a decision, and drafts the comment.
+    zh: 采购单和报废单提交后先分析，给出建议并起草审批意见。
+    where: agents
+  "086":
+    en: MDM follow-up
+    zh: MDM 差异跟进
+    where: agents
+  "087":
+    en: After every sync, turns what disagrees between MDM and the register into a plan.
+    zh: 每次同步后，把 MDM 和台账对不上的地方整理成处理方案。
+    where: agents
+  "088":
+    en: Form capture
+    zh: 表单整理
+    where: agents
+  "089":
+    en: Reads quotes, delivery notes, and invoices, and fills in purchase, receiving, and model forms.
+    zh: 读取报价单、送货单和发票，填好采购、收货和型号表单。
+    where: agents
+  "090":
+    en: Picking devices for new hires
+    zh: 为新人挑选设备
+    where: agents
+  "091":
+    en: Weighs warranty, repair history, and location, and explains each pick.
+    zh: 结合保修、维修次数和办公位置来挑，并写明理由。
+    where: agents
+  "092":
+    en: Repair diagnosis
+    zh: 维修诊断
+    where: agents
+  "093":
+    en: Works out the fault and how to fix it, compares the device’s value, and suggests repair or replacement.
+    zh: 判断故障类型和维修方式，对比设备价值，建议修还是换。
+    where: agents
+  "094":
+    en: Report reading
+    zh: 报表解读
+    where: agents
+  "095":
+    en: Explains the report in front of you, and the likely causes of stocktake differences.
+    zh: 在对话里解读当前报表，也能分析盘点差异的原因。
+    where: agents
+  "096":
+    en: From purchase to disposal, every asset on record
+    zh: 从采购到报废，每件资产都有记录
+    where: lifecycle
+  "097":
+    en: Devices, accessories, consumables, components, and software entitlements share one register. You are warned before warranties and subscriptions end, and see idle or over-allocated seats before you renew.
+    zh: 设备、配件、耗材、组件和软件授权，都在一本台账里。保修和订阅到期前提醒，席位闲置或超量，续订前就能看到。
+    where: lifecycle
+  "098":
+    en: Purchase
+    zh: 采购
+    where: lifecycle
+  "099":
+    en: Quotes and decisions stay on file.
+    zh: 报价和审批都能回查。
+    where: lifecycle
+  "100":
+    en: Receiving
+    zh: 入库
+    where: lifecycle
+  "101":
+    en: Checked against the delivery note, then registered.
+    zh: 按送货单核对后入账。
+    where: lifecycle
+  "102":
+    en: Assignment
+    zh: 领用
+    where: lifecycle
+  "103":
+    en: Who has it and where is always clear.
+    zh: 谁在用、在哪都清楚。
+    where: lifecycle
+  "104":
+    en: Repair
+    zh: 维修
+    where: lifecycle
+  "105":
+    en: Every cost is logged on the device.
+    zh: 每次费用记在设备上。
+    where: lifecycle
+  "106":
+    en: Disposal
+    zh: 报废
+    where: lifecycle
+  "107":
+    en: Data is wiped and the certificate kept.
+    zh: 清除数据，留下凭证。
+    where: lifecycle
+  "108":
+    en: Open source, self-hosted, and yours to change
+    zh: 开源、私有部署，按你的业务来改
+    where: open-source
+  "109":
+    en: Get the source on GitHub, run it on your own servers, and connect the AI models you choose. Need new fields, workflows, or pages? Have a coding agent change the source code directly.
+    zh: 源码在 GitHub 上，部署到自己的服务器，接入自己选的 AI 模型。要加字段、调流程、做新页面，让 Coding Agent 直接改源码。
+    where: open-source

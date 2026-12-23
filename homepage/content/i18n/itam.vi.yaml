@@ -78,3 +78,48 @@ strings:
   "062": "Chỉ định model cho từng agent và theo dõi mức sử dụng. Cần trường, workflow hay báo cáo riêng? Hãy để coding agent sửa mã nguồn trong Studio: có trong bản Professional, tự triển khai và thuộc về bạn."
   "063": Ứng dụng NocoBase
   "064": Tài liệu
+  "065": Agent chủ động lo liệu. Tài sản CNTT <span class="sol-always">ngăn nắp</span>
+  "066": Quản lý tài sản CNTT mã nguồn mở. Agent đối soát sổ tài sản, xem trước đơn mua và chuẩn bị thiết bị cho nhân viên mới. Bạn quyết định.
+  "067": Mở trong tab mới
+  "068": Agent xem trước mọi đơn mua và thanh lý
+  "069": Ngay khi yêu cầu được gửi, trợ lý phê duyệt kiểm tra tồn kho và thiết bị nhàn rỗi, so sánh giá cũ và các yêu cầu tương tự, rồi đưa ra khuyến nghị và soạn sẵn ý kiến. Duyệt hay không là do bạn.
+  "070": MDM đồng bộ mỗi đêm, chênh lệch tự được sắp xếp
+  "071": Kết nối Microsoft Intune và Jamf Pro, đối chiếu với sổ tài sản theo số sê-ri. Chỗ nào không khớp, agent lập phương án cho người phụ trách, và chỉ thực hiện sau khi họ xác nhận.
+  "072": Khác người dùng
+  "073": Chuyển cho người phụ trách thiết bị, cập nhật sau khi xác nhận.
+  "074": Chưa có trong sổ
+  "075": Chuyển cho quản lý tài sản, ghi sổ sau khi xác nhận.
+  "076": Trường hợp chưa rõ
+  "077": Để con người đánh giá, kèm lý do.
+  "078": Nhân viên mới sẵn sàng ngay ngày đầu, người nghỉ việc trả đủ mọi thứ
+  "079": Mỗi phòng ban và vị trí có bộ thiết bị tiêu chuẩn, lấy từ tồn kho, suất bản quyền nhàn rỗi và đơn hàng đang về. Khi có người nghỉ việc, thiết bị, phụ kiện và suất bản quyền được thu hồi từng món, hồ sơ được bàn giao và tài khoản bị vô hiệu hóa.
+  "080": Bốn agent, và AI ở mọi nơi bạn làm việc
+  "081": Viết bộ thiết bị tiêu chuẩn, ngân sách và quy tắc phê duyệt vào hướng dẫn nghiệp vụ, mọi agent sẽ làm theo. AI còn hỗ trợ ở đơn mua hàng, sửa chữa và báo cáo.
+  "082": Quản gia Tài sản
+  "083": Hỏi về thiết bị, suất bản quyền hay chi phí ở bất kỳ trang nào. Mọi thay đổi được trình bày thành kế hoạch để bạn xác nhận.
+  "084": Trợ lý phê duyệt
+  "085": Phân tích đơn mua và thanh lý ngay khi gửi, khuyến nghị quyết định và soạn sẵn ý kiến.
+  "086": Theo dõi chênh lệch MDM
+  "087": Sau mỗi lần đồng bộ, biến những chỗ MDM và sổ tài sản không khớp thành phương án xử lý.
+  "088": Điền biểu mẫu
+  "089": Đọc báo giá, phiếu giao hàng và hóa đơn, rồi điền biểu mẫu mua hàng, nhận hàng và model.
+  "090": Chọn thiết bị cho người mới
+  "091": Cân nhắc bảo hành, lịch sử sửa chữa và địa điểm, kèm lý do cho từng lựa chọn.
+  "092": Chẩn đoán sửa chữa
+  "093": Xác định lỗi và cách sửa, so với giá trị thiết bị rồi gợi ý nên sửa hay thay.
+  "094": Đọc báo cáo
+  "095": Giải thích báo cáo đang mở và nguyên nhân có thể của chênh lệch kiểm kê.
+  "096": Từ mua sắm đến thanh lý, mọi tài sản đều có hồ sơ
+  "097": Thiết bị, phụ kiện, vật tư tiêu hao, linh kiện và bản quyền phần mềm nằm chung một sổ. Bạn được nhắc trước khi hết bảo hành và thuê bao, và thấy suất nhàn rỗi hoặc vượt mức trước khi gia hạn.
+  "098": Mua sắm
+  "099": Báo giá và quyết định luôn tra lại được.
+  "100": Nhập kho
+  "101": Đối chiếu phiếu giao rồi ghi sổ.
+  "102": Cấp phát
+  "103": Luôn rõ ai đang dùng và ở đâu.
+  "104": Sửa chữa
+  "105": Mọi chi phí ghi theo thiết bị.
+  "106": Thanh lý
+  "107": Xóa dữ liệu, lưu chứng nhận.
+  "108": Mã nguồn mở, tự triển khai và tùy ý chỉnh sửa
+  "109": Lấy mã nguồn trên GitHub, chạy trên máy chủ của bạn và kết nối các model AI bạn chọn. Cần thêm trường, quy trình hay trang mới? Hãy để coding agent sửa trực tiếp mã nguồn.

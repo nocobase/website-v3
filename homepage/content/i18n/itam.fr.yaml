@@ -76,3 +76,48 @@ strings:
   "062": "Choisissez un modèle par agent et suivez la consommation. Besoin de champs, workflows ou rapports sur mesure ? Demandez à un agent de code de modifier le code source dans Studio : inclus dans Professional, auto-hébergé, et à vous."
   "063": Applications NocoBase
   "064": Documentation
+  "065": Les agents s’en chargent. Votre parc IT <span class="sol-always">en ordre</span>
+  "066": Gestion du parc informatique open source. Les agents contrôlent le registre, examinent les achats et équipent les nouveaux arrivants. Vous décidez.
+  "067": Ouvrir dans un nouvel onglet
+  "068": Les agents examinent d’abord chaque achat et chaque mise au rebut
+  "069": Dès qu’une demande est soumise, l’assistant d’approbation vérifie le stock et les appareils inutilisés, compare les prix passés et les demandes similaires, puis recommande une décision et rédige le commentaire. Valider ou non, c’est vous qui décidez.
+  "070": Le MDM se synchronise chaque nuit, les écarts se démêlent seuls
+  "071": Connectez Microsoft Intune et Jamf Pro, rapprochés du registre par numéro de série. En cas d’écart, un agent prépare un plan pour la personne responsable, et rien ne s’exécute sans sa confirmation.
+  "072": Utilisateur différent
+  "073": Transmis au responsable de l’appareil, mis à jour après confirmation.
+  "074": Absent du registre
+  "075": Transmis au gestionnaire d’actifs, ajouté après confirmation.
+  "076": Cas incertains
+  "077": Laissés au jugement d’une personne, avec le motif.
+  "078": Prêts dès le premier jour, et tout est rendu au départ
+  "079": Chaque service et chaque poste a sa dotation standard, constituée à partir du stock, des licences inutilisées et des commandes en cours. Au départ d’un collaborateur, appareils, accessoires et licences sont récupérés un par un, ses dossiers sont transmis et son compte est désactivé.
+  "080": Quatre agents, et l’IA là où vous travaillez
+  "081": "Écrivez vos dotations standard, vos budgets et vos règles de validation dans les consignes métier : tous les agents les suivent. L’IA aide aussi sur les bons de commande, les réparations et les rapports."
+  "082": Intendant des actifs
+  "083": Interrogez-le depuis n’importe quelle page sur les appareils, les licences ou les coûts. Il présente les changements sous forme de plan à confirmer.
+  "084": Assistant d’approbation
+  "085": Analyse les achats et les mises au rebut dès leur soumission, recommande une décision et rédige le commentaire.
+  "086": Suivi des écarts MDM
+  "087": Après chaque synchronisation, transforme les écarts entre le MDM et le registre en plan d’action.
+  "088": Saisie de formulaires
+  "089": Lit les devis, bons de livraison et factures, et remplit les formulaires d’achat, de réception et de modèle.
+  "090": Appareils des nouveaux arrivants
+  "091": Tient compte de la garantie, des réparations et du lieu, et justifie chaque choix.
+  "092": Diagnostic de panne
+  "093": Identifie la panne et la réparation, compare avec la valeur de l’appareil et suggère de réparer ou de remplacer.
+  "094": Lecture des rapports
+  "095": Explique le rapport affiché et les causes probables des écarts d’inventaire.
+  "096": De l’achat à la mise au rebut, chaque actif est suivi
+  "097": Appareils, accessoires, consommables, composants et licences logicielles partagent un même registre. Vous êtes prévenu avant la fin des garanties et des abonnements, et voyez les licences inutilisées ou surallouées avant de renouveler.
+  "098": Achat
+  "099": Devis et décisions restent consultables.
+  "100": Réception
+  "101": Vérifié avec le bon de livraison, puis enregistré.
+  "102": Attribution
+  "103": Vous savez qui l’a, et où.
+  "104": Réparation
+  "105": Chaque coût est noté sur l’appareil.
+  "106": Mise au rebut
+  "107": Données effacées, certificat conservé.
+  "108": Open source, auto-hébergé et modifiable à volonté
+  "109": Récupérez le code source sur GitHub, exécutez-le sur vos propres serveurs et connectez les modèles d’IA de votre choix. Besoin de nouveaux champs, processus ou pages ? Demandez à un agent de code de modifier directement le code source.

@@ -29,13 +29,13 @@ The result is an **internal note** on the ticket's timeline, which the customer 
 
 The investigation only writes the note: it does not change the ticket or reply to the customer. To investigate again, click the **Investigation** icon next to the summary's title.
 
-![An investigation note written by the Agent on a ticket's timeline, with its conclusion and status and the work done](/assets/apps/support/tickets.png)
+![An investigation note written by the Agent on a ticket's timeline, with its conclusion and status and the work done](/assets/apps/support/tickets.webp)
 
 ## GitHub
 
 For the investigation to read GitHub, set up two things:
 
-1. Connect GitHub in **System settings › Business configuration › Connections**; see [Follow external issues](tasks-and-approvals.md#connect-a-platform).
+1. Connect GitHub in **System settings › Connections**; see [Follow external issues](tasks-and-approvals.md#connect-a-platform).
 2. Under **Agent reading** on the GitHub connection, set the **Repositories the agent may read**, up to 10. The token needs read-only access to Issues and Pull requests; to read code and releases, it also needs read-only access to Contents.
 
 The Agent reads only these repositories and sends only the search terms the model picks from the ticket. It never sends ticket content to GitHub, and never writes anything on GitHub. The [ticket assistant](ticket-assistant.md) reads GitHub through the same connection.

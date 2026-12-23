@@ -1,15 +1,13 @@
 // 首页 Solutions：六款应用各一张专属图，组合成 <template>，插到首页 Solutions 段里。
-// 已上线的 NocoCRM、NocoITAM、NocoReach、NocoSupport 取自各自内页（content/pages/solution-*.body.html，经 lib/pages.mjs 的 renderBilingual 展开）里最核心的图；还没上线的两款在这里直接画。
+// NocoCRM、NocoITAM、NocoSupport 的图内容在 home-sol-crm.html、home-sol-itam.html、home-sol-support.html；NocoReach 用 static-docs 上的图；还没上线的两款在这里直接画。
 // 首页按 880 宽排（和 Studio 段的图同一字号），图要和 Studio 段的图差不多高，放不下的内容在这里删减，内页不受影响。
 // 写进 content/pages/home.html 的 <!-- SOLTPL --> 标记之间（<template id="tpl-…">），同一批图也写成 content/pages/snips/sol*.html。
 // 用法（在 html 目录下）：node scripts/figs/home-sol.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CONTENT } from '../../src/lib/paths.mjs';
-import { renderBilingual } from '../../src/lib/pages.mjs';
 
 const here = join(CONTENT, 'pages');
-const rd = page => renderBilingual(page.slice(0, -'.html'.length));
 const T = (zh, en) => `<t-zh>${zh}</t-zh><t-en>${en}</t-en>`;
 
 // 同 Python 的 str.rfind(sub, start, end)：只找完整落在 s[start:end] 里的位置
@@ -33,15 +31,6 @@ function balanced(s, k) {
   }
 }
 
-// 内页「wow」段大图里 .sx-body 的内容（不含外层）
-function wow_body(page) {
-  const s = rd(page);
-  const i = s.indexOf('<section class="sec wow');
-  const sec = s.slice(i, s.indexOf('</section>', i));
-  const body = balanced(sec, sec.indexOf('<div class="sx-body">'));
-  return body.slice('<div class="sx-body">'.length, -'</div>'.length);
-}
-
 // 删掉时间线里这些时刻的行（每行是 <time> 所在的那个 div）
 function drop_tl(html, times) {
   for (const t of times) {
@@ -51,13 +40,6 @@ function drop_tl(html, times) {
     html = html.slice(0, j) + html.slice(j + row.length);
   }
   return html;
-}
-
-function section_fig(page, label, cls = '<div class="sx-body">') {
-  const s = rd(page);
-  const i = s.indexOf('class="label"><b><t-zh>' + label);
-  const sec = s.slice(rfind(s, '<section', 0, i), s.indexOf('</section>', i));
-  return balanced(sec, sec.indexOf(cls));
 }
 
 // NocoSupport's logo is not hosted on static-docs yet: its official lockup (the mark, "Noco" and "Support"), copied from the NocoSupport app's
@@ -88,7 +70,7 @@ const crm_roster = '<div class="sx-sec" style="color:var(--agent-ink)"><i data-l
     '<div style="display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 8px;align-items:center;padding:9px 10px;border:1px solid var(--rule);border-radius:9px">' +
     `<span class="ag" style="grid-row:span 2;width:24px;height:24px"><i data-lucide="${ic}"></i></span><b style="font-size:12px;font-weight:600;color:var(--agent-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${T(zh, en)}</b>` +
     `<span style="font-size:11.5px;color:var(--muted)">${T(`今天 ${n} 件`, `${n} today`)}</span></div>`).join('') + '</div>';
-const crm = win('handshake', 'CRM', 'Agents', 'Agents', drop_tl(wow_body('solution-crm.html'), ['08:30', '11:30', '18:20']),
+const crm = win('handshake', 'CRM', 'Agents', 'Agents', drop_tl(readFileSync(new URL('./home-sol-crm.html', import.meta.url), 'utf8'), ['08:30', '11:30', '18:20']),
   '<span class="tag violet"><span class="spin" style="width:10px;height:10px;border-width:1.5px"></span>' + T('7 个 Agent 在岗', '7 agents on duty') + '</span>');
 
 // NocoITAM：省下的每一笔钱，都说得清来龙去脉
@@ -103,7 +85,7 @@ const itam_ask = '<div class="sx-sec"><i data-lucide="user-check"></i>' + T('等
   ask('PO-000052', '设计部申请 3 台显示器', '3 monitors for Design', '库存有 2 台同型号，建议只买 1 台', '2 same-model units in stock; buy just 1', T('少花 ¥ 3,198', 'Saves ¥3,198')) +
   ask('Adobe CC', '5 个席位 90 天未登录', '5 seats unused for 90 days', '下月续订前回收，续订减少 5 个', 'Reclaim before next month’s renewal', T('少花 ¥ 6,450/年', 'Saves ¥6,450/yr')) +
   '</div>';
-const itam = win('monitor-smartphone', 'ITAM', '价值', 'Value', wow_body('solution-itam.html').replace(/<tr><td class="id">(DP-000003|PO-000045|Zoom Pro)<\/td>[\s\S]*?<\/tr>/g, '') + itam_ask,
+const itam = win('monitor-smartphone', 'ITAM', '价值', 'Value', readFileSync(new URL('./home-sol-itam.html', import.meta.url), 'utf8').trim().replace(/<tr><td class="id">(DP-000003|PO-000045|Zoom Pro)<\/td>[\s\S]*?<\/tr>/g, '') + itam_ask,
   '<span class="tag grey">' + T('本季度', 'This quarter') + '</span>');
 
 // NocoReach: the Insights page itself, as the Reach page shows it (on static-docs, shot by homepage/scripts/reach-shoot.mjs into assets/reach/ and uploaded; drawn by homepage/content/reach/figs.html with the
@@ -139,7 +121,7 @@ const SPIN = '<span class="spin" style="width:10px;height:10px;border-width:1.5p
 
 // NocoSupport: one ticket as its page's Investigate & Draft figure shows it (the agent's findings with sources, the draft waiting for a person),
 // and beside it what its Same Problem figure shows: the same problem from other companies, followed up as one task. In the product's blue (.support-theme).
-const sup_inv = section_fig('solution-support.html', '调查与起草');
+const sup_inv = readFileSync(new URL('./home-sol-support.html', import.meta.url), 'utf8');
 const sup_part = cls => balanced(sup_inv, sup_inv.indexOf(cls));
 const sup_row = (id, zh, en, ch) => `<div><b>${id}</b><span>${T(zh, en)}</span><small>${ch}</small></div>`;
 const sup_body = sup_part('<div class="sx-h">') +

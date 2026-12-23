@@ -127,3 +127,48 @@ strings:
   "112": Testen Sie NocoSupport online, oder holen Sie sich den Quellcode auf GitHub und betreiben Sie ihn selbst.
   "113": Intro ansehen
   "115": Dokumentation
+  "116": Das Ticketsystem für den Support, gemacht für <span class="sol-always">Menschen und Agenten</span>
+  "117": Open-Source-Kundensupport. Agenten sortieren, recherchieren und entwerfen eine Antwort, sobald Nachrichten eingehen. Sie entscheiden, was rausgeht.
+  "118": In neuem Tab öffnen
+  "119": Agenten klären die Lage, bevor jemand antwortet
+  "120": Sobald ein Ticket eingeht, prüft der Agent frühere Tickets, die Wissensdatenbank und zugehörige Aufgaben, notiert seine Ergebnisse mit Quellen und entwirft eine Antwort. Geht es um Kosten oder Verträge oder weiß er keine Antwort, übergibt er mit Begründung an Ihr Team.
+  "121": Kunden bekommen die Antwort dort, wo sie fragen
+  "122": Fragen aus allen Kanälen landen in einer Ticketliste, mit denselben Regeln für Triage und Fristen. Sie antworten im Ticket, und der Kunde liest es dort, wo er gefragt hat.
+  "123": Chats und Kanäle
+  "124": Slack, Teams, Discord, Lark, WhatsApp und WeChat.
+  "125": Aus E-Mails werden Tickets, Antworten bleiben im Verlauf.
+  "126": Portal, Formulare und API
+  "127": Kunden schreiben über das Portal, Ihre Website oder Ihr Produkt.
+  "129": Der Agent fasst Tickets zusammen, die dasselbe melden, und Sie legen nur eine Aufgabe an. Ist sie erledigt, werden alle Ticketverantwortlichen benachrichtigt und antworten ihren Kunden.
+  "130": Erst testen, dann direkt antworten lassen
+  "131": Im Test bestätigt Ihr Team jede automatische Antwort vor dem Versand. Erst wenn genug davon unverändert rausgehen, darf der Agent direkt antworten, und nur mit Quelle. Sinkt der Anteil, geht es von selbst zurück in den Test.
+  "132": Bei jedem Ticket packt ein Agent mit an
+  "133": Schalten Sie jede Fähigkeit einzeln ein oder aus und bearbeiten Sie den Skill, der die Arbeitsweise beschreibt. Vor einem Wechsel von Modell oder Skill zeigt eine Evaluierung, ob es besser oder schlechter wird.
+  "134": Ticket-Assistent
+  "135": "Fragen Sie direkt im Ticket: Hatte diese Firma das schon einmal? Er recherchiert, schreibt Notizen und entwirft Aufgaben."
+  "136": Ticket-Einordnung
+  "137": Vergibt Tags und Priorität für jedes neue Ticket und begründet sie.
+  "138": Ticket-Zusammenfassung
+  "139": "Zwei Sätze: was der Kunde will, auf wen gewartet wird und was ansteht."
+  "140": Antwortentwürfe
+  "141": Schreibt aus Wissensdatenbank und Recherche und nennt die verwendeten Artikel.
+  "142": Sie schreiben in Ihrer Sprache, der Kunde liest in seiner.
+  "143": Wissenslücken
+  "144": Hält fest, was unbeantwortet blieb, und schlägt vor, wo und was zu ergänzen ist.
+  "145": Wochenauswertung
+  "146": Fasst zusammen, was Kunden fragen, und nennt Kunden mit plötzlich mehr Tickets.
+  "147": Von der Anfrage bis zur Lösung geht nichts verloren
+  "148": Leistungen und Enddaten jeder Firma sind hinterlegt. Für jedes Ticket gelten die Fristen der passenden Leistung, und Verantwortliche werden rechtzeitig vor Ablauf gewarnt.
+  "149": Anfrage
+  "150": Geht an die richtige Person.
+  "151": SLA
+  "152": Fristen nach gebuchter Leistung.
+  "153": Teamarbeit
+  "154": Aufgaben in Jira und GitHub.
+  "155": Freigabe
+  "156": Erstattung und Rabatt erst nach Freigabe.
+  "157": Gelöst
+  "158": Die Antwort bleibt fürs nächste Mal.
+  "159": Open Source, selbst gehostet und frei anpassbar
+  "160": Holen Sie sich den Quellcode auf GitHub, betreiben Sie ihn auf Ihren eigenen Servern und binden Sie die KI-Modelle Ihrer Wahl an. Sie brauchen neue Felder, Abläufe oder Seiten? Lassen Sie einen Coding-Agent den Quellcode direkt ändern.
+  "161": Ein Problem, eine Aufgabe, alle Kunden informiert

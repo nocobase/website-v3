@@ -17,7 +17,7 @@ The home page also shows the company's **Support services** and the dates they a
 
 Customers see simpler statuses than your team does: **In progress**, **Waiting for you**, **Resolved** and **Closed**; see [Statuses](tickets.md#statuses). Internal notes, owners and SLA are not shown to customers.
 
-![The customer portal, where a customer sees their tickets, the services they bought and ticket counts](/assets/apps/support/portal.png)
+![The customer portal, where a customer sees their tickets, the services they bought and ticket counts](/assets/apps/support/portal.webp)
 
 ## Give contacts sign-in
 
@@ -33,7 +33,7 @@ A team member's account that opens `/portal` sees "This page is for customers", 
 
 ## Turning it on and off
 
-On the **Customer portal** card in **System settings › Business configuration › Connections**, **Turn on the support portal** controls the whole portal, and is on by default. You can also set the mapping for [Priority by impact](tickets.md#priority) under **Manage** on the card.
+On the **Customer portal** card in **System settings › Connections**, **Turn on the support portal** controls the whole portal, and is on by default. You can also set the mapping for [Priority by impact](tickets.md#priority) under **Manage** on the card.
 
 ## Help center
 

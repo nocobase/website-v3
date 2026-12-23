@@ -7,7 +7,7 @@ description: 把客服邮箱接入 NocoSupport：支持 Gmail、Microsoft 365 �
 
 ## 接入客服邮箱
 
-在 **系统设置 › 业务配置 › 连接**的**工单渠道**中打开**邮件**，添加客服邮箱：
+在 **系统设置 › 连接**的**工单渠道**中打开**邮件**，添加客服邮箱：
 
 - **Gmail** 或 **Microsoft 365**：按页面提示授权。
 - **IMAP/SMTP**：填写 IMAP 和 SMTP 服务器、端口、是否全程使用 TLS，以及用户名和密码。**已发送副本**选择由邮箱服务器保存还是由 NocoSupport 保存：客户回信要靠已发送的邮件对应到工单，服务器不保存通过 SMTP 发出的邮件时，选由 NocoSupport 保存。
@@ -48,7 +48,7 @@ description: 把客服邮箱接入 NocoSupport：支持 Gmail、Microsoft 365 �
 
 处理时出错的邮件，每次检查新邮件时会自动重试，也可以点击**重试**。
 
-![待处理的邮件，每封邮件写明为什么没有成为工单](/assets/apps/support/zh-CN/pending-mail.png)
+![待处理的邮件，每封邮件写明为什么没有成为工单](/assets/apps/support/zh-CN/pending-mail.webp)
 
 ## 回复
 

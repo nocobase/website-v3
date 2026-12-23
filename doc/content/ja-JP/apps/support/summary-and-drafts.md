@@ -13,7 +13,7 @@ description: NocoSupport のチケットの要約は、顧客が何を求めて�
 
 要約は [Agent の作業言語](agents.md#基本) で書かれ、あなたの言語に翻訳できます。
 
-![履歴の一番下にあるチケットの要約。顧客が何を求めているかと次のステップが書かれている](/assets/apps/support/ja-JP/ticket-page.png)
+![履歴の一番下にあるチケットの要約。顧客が何を求めているかと次のステップが書かれている](/assets/apps/support/ja-JP/ticket-page.webp)
 
 ## 返信の下書き
 

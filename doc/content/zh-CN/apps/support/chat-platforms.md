@@ -7,7 +7,7 @@ description: 在 NocoSupport 中接入 Slack、Discord、Microsoft Teams、飞�
 
 ## 接入平台
 
-在 **系统设置 › 业务配置 › 连接**的**工单渠道**中选择平台，按页面上的步骤在平台上创建应用或机器人，把凭据填进来并保存。每个平台的凭据不同：
+在 **系统设置 › 连接**的**工单渠道**中选择平台，按页面上的步骤在平台上创建应用或机器人，把凭据填进来并保存。每个平台的凭据不同：
 
 | 平台 | 需要填写 |
 | --- | --- |
@@ -34,7 +34,7 @@ description: 在 NocoSupport 中接入 Slack、Discord、Microsoft Teams、飞�
 
 在群里说话的人，系统按名字在这家公司的联系人中查找，找不到就新建一位联系人，工单记在实际提问的人名下。
 
-![飞书 / Lark 群列表，显示每个群绑定的公司和工单数，一个群等待绑定](/assets/apps/support/zh-CN/channels-feishu.png)
+![飞书 / Lark 群列表，显示每个群绑定的公司和工单数，一个群等待绑定](/assets/apps/support/zh-CN/channels-feishu.webp)
 
 ## 回复的限制
 

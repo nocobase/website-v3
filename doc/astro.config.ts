@@ -58,6 +58,9 @@ export default defineConfig({
   trailingSlash: 'always',
   redirects: {
     ...approvalRedirects,
+    '/apps/support/workflows/': '/apps/support/ticket-rules/',
+    '/zh-CN/apps/support/workflows/': '/zh-CN/apps/support/ticket-rules/',
+    '/ja-JP/apps/support/workflows/': '/ja-JP/apps/support/ticket-rules/',
     '/studio/configure/workload/': '/studio/use/my-tasks/#agent-queue',
     '/studio/project/progress/': '/studio/project/settings/#project-overview',
     '/studio/use/sessions/': '/studio/join/runner-agent/',

@@ -11,7 +11,7 @@ description: NocoSupport 记下 Agent 起草回复时知识库答不上来的问
 
 把答案写进知识库后，点击**标为已解决**；补得不对，可以**放回未解决**。
 
-![知识缺口页面，列出未解决的问题和补充建议](/assets/apps/support/zh-CN/knowledge-gaps.png)
+![知识缺口页面，列出未解决的问题和补充建议](/assets/apps/support/zh-CN/knowledge-gaps.webp)
 
 ## 补充建议
 

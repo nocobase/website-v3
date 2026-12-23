@@ -20,7 +20,7 @@ Choose the **Period** (last 7, 30 or 90 days) and the **Granularity** (by day or
 | **Breakdown** | Tickets created in the period, split by company, service level, tag, channel, priority or owner, up to 10 items |
 | **Past SLA** | Tickets not yet done that are past their SLA, earliest due first |
 
-![The Insights report, showing the key figures, ticket volume, response and resolution times, and when tickets come in](/assets/apps/support/insights.png)
+![The Insights report, showing the key figures, ticket volume, response and resolution times, and when tickets come in](/assets/apps/support/insights.webp)
 
 ## Top issues
 

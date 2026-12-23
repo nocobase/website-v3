@@ -20,7 +20,7 @@ Support agents can also enter tickets by hand, for example to record a phone cal
 
 ## The Connections page
 
-Every channel is set up in **System settings › Business configuration › Connections**. The page is grouped by purpose:
+Every channel is set up in **System settings › Connections**. The page is grouped by purpose:
 
 | Group | What it holds |
 | --- | --- |
@@ -31,7 +31,7 @@ Every channel is set up in **System settings › Business configuration › Conn
 
 Click a card to open that connection's page: the status and the enable switch are at the top, and the tabs below are the connection itself, each of its features (such as chats and notifications), and its runs. Setting up connections needs supervisor permissions.
 
-![The Connections page, listing the customer portal, email, the web form, each chat platform and API access](/assets/apps/support/connections.png)
+![The Connections page, listing the customer portal, email, the web form, each chat platform and API access](/assets/apps/support/connections.webp)
 
 ## Channels in the sidebar
 

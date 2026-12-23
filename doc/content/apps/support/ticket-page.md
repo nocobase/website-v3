@@ -5,7 +5,7 @@ description: On a NocoSupport ticket page, read the timeline, reply to the custo
 
 When you open a ticket, the ticket list is on the left, the timeline and reply box are in the middle, and the ticket's properties and related items are on the right. In a narrow window the right pane is collapsed; click **Details** in the top bar to open it.
 
-![A ticket: the timeline and summary in the middle, and the properties, customer, similar tickets and SLA on the right](/assets/apps/support/ticket-page.png)
+![A ticket: the timeline and summary in the middle, and the properties, customer, similar tickets and SLA on the right](/assets/apps/support/ticket-page.webp)
 
 ## Timeline
 
@@ -44,8 +44,8 @@ Some channels limit sending. For example, after the 24-hour window WhatsApp allo
 | Properties | Status, priority, tags, owner, participants, service, SLA, and any tickets merged into this one |
 | Customer | The company, the contact and the service this ticket uses. Click **Choose service** to use another service; when the service has expired, the SLA still follows it |
 | Similar tickets | **The tickets that report it** and **Possibly related** tickets found by [Find the same problem](triage-and-grouping.md#find-the-same-problem) |
-| Tasks | Linked tasks and external issues: create a task, link an existing task, or add an item on GitHub, Linear, Jira or NocoBase Studio **From an integration**; see [Tasks and approvals](tasks-and-approvals.md) |
-| Approvals | The approvals on this ticket. You can create a **New approval**, for example for a refund or a service extension |
+| Tasks | Linked tasks and external issues: create a task, link an existing task, or add an item on GitHub, Linear, Jira or NocoBase Studio **From an integration**; see [Tasks and external issues](tasks-and-approvals.md) |
+| Approvals | The approvals on this ticket. You can create a **New approval**, for example for a refund or a service extension; see [Approvals](approvals.md) |
 
 The SLA shows how much time is left or how long it is overdue, and whether the first response, next response and resolution were each met; see [Services and SLA](services-and-sla.md).
 

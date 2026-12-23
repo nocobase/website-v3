@@ -3,7 +3,7 @@ title: 数据模型
 description: NocoSupport 的主要数据表：客户与服务、工单与时间线、任务与审批、渠道、Agent 与知识，以及它们之间的关系。
 ---
 
-NocoSupport 的数据表都在应用的主数据库中，由 `database/main/migrations/` 中的迁移创建。下面按业务列出主要的表；完整的字段可以在 **系统设置 › Database Explorer** 中只读浏览，或在 `database/main/collections/` 中查看生成的定义。
+NocoSupport 的数据表都在应用的主数据库中，由 `database/main/migrations/` 中的迁移创建。下面按业务列出主要的表；完整的字段可以在 **系统设置 › 数据库** 中只读浏览，或在 `database/main/collections/` 中查看生成的定义。
 
 ## 客户与服务
 
@@ -35,7 +35,7 @@ NocoSupport 的数据表都在应用的主数据库中，由 `database/main/migr
 | `tasks`、`taskEntries` | 任务和任务的评论、活动 |
 | `ticketTaskLinks` | 任务和工单的关联 |
 | `issueLinks` | 任务跟随的外部事项，以及最近一次读到的内容 |
-| `approvals`、`approvalItems`、`approvalComments`、`approvalActivities` | 审批、审批事项、评论和活动 |
+| `approvalFlowDocuments`、`approvalFlowTasks`、`approvalFlowEvents` | 审批、由谁处理，以及处理经过，属于审批插件 |
 
 ## 渠道
 
@@ -45,7 +45,8 @@ NocoSupport 的数据表都在应用的主数据库中，由 `database/main/migr
 | `supportFormRequests` | 网页表单的请求 |
 | `supportApiClients`、`supportWebhookDeliveries` | API 接入和 Webhook 的投递记录 |
 | `support<平台>Connections` | 各平台连接上 NocoSupport 自己的设置，例如 `supportGithubConnections` |
-| `supportIm*` | 聊天平台的群、会话、消息和待发的回复 |
+| `messaging*` | 聊天平台的群、会话、消息和待发的回复 |
+| `supportImPeople`、`supportImChatContacts` | 聊天中的人对应哪位联系人 |
 | `channelNotificationRules` | 工单推送的规则 |
 
 ## Agent 与知识

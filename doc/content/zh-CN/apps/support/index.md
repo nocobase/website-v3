@@ -31,11 +31,11 @@ Agent 只读你允许它读的资料。写给客户的内容，除了达标后�
 
 - **工单**：[工单列表与状态](tickets.md)、[处理工单](ticket-page.md)，按服务计算的 [SLA](services-and-sla.md)，以及自动分配。
 - **客户**：[公司与联系人](customers.md)、他们购买的服务，以及供客户提交和跟进工单的[客户工单中心](customer-portal.md)。
-- **协作**：[任务与审批](tasks-and-approvals.md)，[跟随 GitHub、Linear、Jira 和 NocoBase Studio 上的事项](tasks-and-approvals.md#跟随外部事项)，以及[站内信](inbox.md)。
+- **协作**：[任务](tasks-and-approvals.md)，[审批](approvals.md)，[跟随 GitHub、Linear、Jira 和 NocoBase Studio 上的事项](tasks-and-approvals.md#跟随外部事项)，以及[站内信](inbox.md)。
 - **知识**：[知识库](knowledge.md)、[知识缺口](knowledge-gaps.md)和[洞察](insights.md)。
 - **AI 与 Agent**：[Agent 页面](agents.md)，以及[分诊与同类工单](triage-and-grouping.md)、[调查工单](investigation.md)、[摘要与起草回复](summary-and-drafts.md)、[自动回复](auto-reply.md)、[工单助手](ticket-assistant.md)、[多语言翻译](translation.md)和[评测](evaluations.md)。
 - **沟通渠道**：[邮件](mail.md)、[网页表单](web-form.md)、[Slack、Discord、Teams、飞书、WhatsApp 和微信客服](chat-platforms.md)、[API 接入](api.md)，以及把新工单和超时工单推送到团队群的[工单推送](ticket-push.md)；概览见[渠道与群绑定](channels.md)。
-- **管理**：[角色与权限](roles-and-permissions.md)、[业务配置](settings.md)、[工作流](workflows.md)和[演示数据](demo-data.md)。
+- **管理**：[角色与权限](roles-and-permissions.md)、[业务配置](settings.md)、[工单规则](ticket-rules.md)和[演示数据](demo-data.md)。
 
 在任何页面按 ⌘K（Windows 上按 Ctrl+K）可以按编号、标题或名称搜索工单、任务、审批、公司和联系人。
 

@@ -18,7 +18,7 @@ Open an evaluation to see the result of each round of each case, and **Against t
 
 When the model is not available (a problem with its configuration, key or quota), the evaluation is marked **Unverified** and has no score.
 
-![The Evaluations page, with each skill's latest pass rate and past evaluations](/assets/apps/support/evaluations.png)
+![The Evaluations page, with each skill's latest pass rate and past evaluations](/assets/apps/support/evaluations.webp)
 
 ## Run evaluations
 

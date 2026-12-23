@@ -5,7 +5,7 @@ description: NocoSupport 的知识库：给客户看的帮助中心、读入的�
 
 知识库是团队和 Agent 共用的资料：客服查找答案，Agent 起草回复和自动回复时引用它，客户在帮助中心自助查阅。在侧栏打开**知识库**，页面上方有三个标签：**帮助中心**、**外部文档**和**内部**。
 
-![知识库的帮助中心标签，显示最近更新和近期未核实的文章](/assets/apps/support/zh-CN/knowledge.png)
+![知识库的帮助中心标签，显示最近更新和近期未核实的文章](/assets/apps/support/zh-CN/knowledge.webp)
 
 | 标签 | 放什么 | 谁能看到 | Agent 怎么用 |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ description: NocoSupport 的知识库：给客户看的帮助中心、读入的�
 
 回复和自动回复引用帮助文章时，会在末尾加上“参考：”和文章链接。链接用的是[访问地址](deploy-from-source.md#上线前的配置) `app.publicOrigin`，所以正式使用时要设置它。
 
-![公开的帮助中心，左侧是文章目录，中间是搜索框](/assets/apps/support/zh-CN/help-center.png)
+![公开的帮助中心，左侧是文章目录，中间是搜索框](/assets/apps/support/zh-CN/help-center.webp)
 
 ## 外部文档
 

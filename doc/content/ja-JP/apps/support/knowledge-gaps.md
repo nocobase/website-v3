@@ -11,7 +11,7 @@ description: NocoSupport は、Agent が返信を下書きするときにナレ�
 
 回答をナレッジベースに書いたら、**解決済みにする** をクリックします。補った内容が正しくなかった場合は、**再オープン** で未解決に戻せます。
 
-![ナレッジギャップのページ。未解決の質問と追記の提案を表示](/assets/apps/support/ja-JP/knowledge-gaps.png)
+![ナレッジギャップのページ。未解決の質問と追記の提案を表示](/assets/apps/support/ja-JP/knowledge-gaps.webp)
 
 ## 追記の提案
 

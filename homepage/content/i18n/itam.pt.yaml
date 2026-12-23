@@ -77,3 +77,48 @@ strings:
   "062": "Defina o modelo de cada agente e acompanhe o uso. Precisa de campos, workflows ou relatórios personalizados? Peça a um agente de código no Studio para alterar o código-fonte: incluído no Professional, auto-hospedado e seu."
   "063": Apps da NocoBase
   "064": Documentação
+  "065": Agentes em ação. Ativos de TI <span class="sol-always">em ordem</span>
+  "066": Gestão de ativos de TI open source. Os agentes conferem o cadastro, analisam as compras e equipam quem chega. Você decide.
+  "067": Abrir em uma nova aba
+  "068": Os agentes analisam primeiro cada compra e cada descarte
+  "069": Assim que uma solicitação é enviada, o assistente de aprovação verifica o estoque e os dispositivos ociosos, compara preços anteriores e solicitações parecidas, recomenda uma decisão e redige o parecer. Aprovar ou não é com você.
+  "070": O MDM sincroniza toda noite e as divergências se resolvem em um plano
+  "071": Conecte o Microsoft Intune e o Jamf Pro, conciliados com o cadastro pelo número de série. Onde não batem, um agente monta um plano para a pessoa responsável, e nada é executado até ela confirmar.
+  "072": Outro usuário
+  "073": Vai para o responsável pelo dispositivo e é atualizado após a confirmação.
+  "074": Fora do cadastro
+  "075": Vai para o gestor de ativos e é cadastrado após a confirmação.
+  "076": Casos incertos
+  "077": Ficam para uma pessoa avaliar, com o motivo.
+  "078": Prontos no primeiro dia; na saída, tudo é devolvido
+  "079": Cada departamento e cargo tem seu kit padrão, montado com estoque, licenças ociosas e pedidos a caminho. Quando alguém sai, dispositivos, acessórios e licenças são recolhidos um a um, os registros são repassados e a conta é desativada.
+  "080": Quatro agentes, e IA onde você trabalha
+  "081": Escreva seus kits padrão, orçamentos e regras de aprovação como regras de negócio, e todos os agentes seguem. A IA também ajuda em pedidos de compra, reparos e relatórios.
+  "082": Guardião de Ativos
+  "083": Pergunte em qualquer página sobre dispositivos, licenças ou custos. As mudanças viram um plano para você confirmar.
+  "084": Assistente de aprovação
+  "085": Analisa compras e descartes assim que são enviados, recomenda uma decisão e redige o parecer.
+  "086": Acompanhamento do MDM
+  "087": Após cada sincronização, transforma em plano o que diverge entre o MDM e o cadastro.
+  "088": Captura de formulários
+  "089": Lê propostas, notas de entrega e faturas, e preenche os formulários de compra, recebimento e modelo.
+  "090": Dispositivos para quem chega
+  "091": Considera garantia, reparos e local, e explica cada escolha.
+  "092": Diagnóstico de reparo
+  "093": Identifica o defeito e como consertar, compara com o valor do dispositivo e sugere reparar ou trocar.
+  "094": Leitura de relatórios
+  "095": Explica o relatório na tela e as causas prováveis das diferenças de inventário.
+  "096": Da compra ao descarte, cada ativo fica registrado
+  "097": Dispositivos, acessórios, consumíveis, componentes e licenças de software em um só cadastro. Você é avisado antes do fim de garantias e assinaturas, e vê licenças ociosas ou em excesso antes de renovar.
+  "098": Compra
+  "099": Propostas e decisões ficam registradas.
+  "100": Recebimento
+  "101": Conferido com a nota de entrega e cadastrado.
+  "102": Atribuição
+  "103": Sempre claro quem usa e onde está.
+  "104": Reparo
+  "105": Cada custo fica no dispositivo.
+  "106": Descarte
+  "107": Dados apagados, certificado guardado.
+  "108": Código aberto, auto-hospedado e livre para adaptar
+  "109": Obtenha o código-fonte no GitHub, execute-o nos seus próprios servidores e conecte os modelos de IA que escolher. Precisa de novos campos, fluxos ou páginas? Peça a um agente de código para alterar diretamente o código-fonte.

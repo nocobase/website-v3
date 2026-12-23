@@ -29,13 +29,13 @@ description: NocoSupport 的调查工单在客服打开工单之前查好资料�
 
 调查只写备注，不改工单、不回复客户。想重新调查，点击摘要标题旁的**调查**图标。
 
-![工单时间线上 Agent 写的调查备注，包括结论与状态和已做的工作](/assets/apps/support/zh-CN/tickets.png)
+![工单时间线上 Agent 写的调查备注，包括结论与状态和已做的工作](/assets/apps/support/zh-CN/tickets.webp)
 
 ## GitHub
 
 调查读取 GitHub 需要两步设置：
 
-1. 在 **系统设置 › 业务配置 › 连接**中连接 GitHub，见[跟随外部事项](tasks-and-approvals.md#连接平台)。
+1. 在 **系统设置 › 连接**中连接 GitHub，见[跟随外部事项](tasks-and-approvals.md#连接平台)。
 2. 在 GitHub 连接的 **Agent 读取**中设置 **Agent 可读的仓库**，最多 10 个。令牌需要 Issues 和 Pull requests 的只读权限；要读代码和发布，还要 Contents 的只读权限。
 
 Agent 只读这些仓库，只发出模型从工单中选出的搜索词，不会把工单内容发给 GitHub，也不会在 GitHub 上写任何东西。[工单助手](ticket-assistant.md)也用同一个连接读取 GitHub。

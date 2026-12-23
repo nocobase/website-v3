@@ -11,7 +11,7 @@ The Opportunity follow-up agent reads everything on an opportunity: its fields, 
 
 | Trigger | Description |
 | --- | --- |
-| **An opportunity is opened** | A new opportunity is created |
+| **An opportunity is opened** | An opportunity is created, on its own or by converting a lead |
 | **The daily check** | Stalled opportunities, opportunities whose expected close date is near or past, paused opportunities due to resume, and opportunities whose company has news |
 | **A task is completed** | A task on the opportunity is completed |
 | **Its approvals are decided** | All the approvals submitted together have been decided |

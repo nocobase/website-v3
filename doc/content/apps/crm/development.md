@@ -75,7 +75,7 @@ These directories follow the common structure of a NocoBase 3 application; see [
 | `pnpm nocobase db apply` | Runs pending migrations and seeds without a restart |
 | `pnpm nocobase --help` | Lists all other commands |
 
-For everyday changes, check only the affected files, for example `pnpm exec vitest run tests/logic/crm.test.ts`. `pnpm check` runs every check and the build, which suits the time before a release.
+For everyday changes, check only the affected files, for example `pnpm exec vitest run tests/logic/crm/records.test.ts`. `pnpm check` runs every check and the build, which suits the time before a release.
 
 ## Run the tests on PostgreSQL or MySQL
 
@@ -86,7 +86,7 @@ The tests run on SQLite, and the repository's CI also runs them on PostgreSQL 16
 | `postgres` | `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE` | A schema of its own |
 | `mysql` | `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_ADMIN_USER`, `MYSQL_ADMIN_PASSWORD` | A database of its own |
 
-For example, `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm.test.ts`.
+For example, `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm/records.test.ts`.
 
 ## API document and API keys
 

@@ -3,7 +3,7 @@ title: Task preparation
 description: The Task preparation agent helps salespeople prepare for a call, meeting or visit, and organises the task result when they complete it.
 ---
 
-The Task preparation agent helps salespeople prepare for tasks such as calls, meetings or visits. It reads the lead, opportunity or company linked to the task: its tasks, comments, people and emails. It does not search the web.
+The Task preparation agent helps salespeople prepare for tasks such as calls, meetings or visits. It reads the lead, opportunity or company linked to the task: its tasks, comments, people, emails and WhatsApp messages. It does not search the web.
 
 ![A task with the Task preparation agent's preparation card](/assets/apps/crm/task-preparation.webp)
 

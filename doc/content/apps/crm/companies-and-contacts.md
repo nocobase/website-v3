@@ -3,7 +3,7 @@ title: Companies and contacts
 description: Manage your customers' companies and people in NocoCRM, and keep track of the news the Agents find about them on the web.
 ---
 
-A company is an organisation you sell to; a contact is a person you deal with there. An opportunity belongs to a company, and its contacts are all people at that company.
+A company is an organisation you do business with, such as a customer, a prospect or a partner; a contact is a person you deal with there. An opportunity belongs to a company, and its contacts are all people at that company.
 
 If the built-in fields are not enough, an administrator can add [custom fields](custom-fields.md) to companies and contacts.
 

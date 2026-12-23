@@ -53,7 +53,7 @@ The model must answer within 8 minutes, or the run counts as failed. Models that
 
 Four agents search the web: Company signals checks company news, Form capture fills in a new company, and Lead follow-up and Opportunity follow-up look up the record's company before following up. Each agent searches with its own model, and the search usage is recorded under that agent's name. The [Sales Expert](assistant.md#ask-and-look-things-up) also searches in a conversation where you turn on **Search the web**, with the model chosen there.
 
-Web search works only when the model service is OpenAI, Anthropic, Google, DeepSeek or Ollama Cloud, using the provider's official address. Searches with other providers' models fail.
+Web search works only when the model service is OpenAI, Anthropic, Google, DeepSeek, Alibaba Cloud (Qwen) or Ollama Cloud, using the provider's official address. Searches with other providers' models fail.
 
 ## Business guidance
 

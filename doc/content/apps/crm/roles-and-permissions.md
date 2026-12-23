@@ -30,7 +30,7 @@ People cannot sign up on their own. A person who still owns, has created or need
 
 ## Change a role's permissions
 
-Open **System settings › Roles & permissions** and select a role. **Page access** sets which pages it can open. **Business operations** sets what it can do with **Leads**, **Opportunities**, **Companies**, **Contacts**, **Tasks** and **Approvals**: **View**, **Create**, **Edit** and **Delete**, each with **All Records** or **Records I Own** (Delete can also be **Records I Created**). **Sales capabilities**, also there, holds the four capabilities listed in the table above.
+Open **System settings › Roles & permissions** and select a role. **Page access** sets which pages it can open. **Business operations** sets what it can do with **Leads**, **Opportunities**, **Companies**, **Contacts**, **Tasks** and **Approvals**: **View**, **Create**, **Edit** and **Delete**. **View**, **Edit** and **Delete** can each be set to **All Records**, **Records I Own** or **Records I Created**. **Sales capabilities**, also there, holds the four capabilities listed in the table above.
 
 Changes take effect at once.
 

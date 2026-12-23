@@ -43,7 +43,7 @@ The approval standards are guidance for the Agents, not enforced rules: nothing 
 - **Approval steps and approvers**: the flow is defined in `approvals/deal/` and run by the Approvals plugin. After you change it, the new version arrives as a candidate that an administrator activates in **System settings › Approvals**; requests in progress finish on the version they started with.
 - **Approval statuses and transitions**: in `server/providers/crm/approvals.ts`, joined to the flow in `approval-flow.ts`.
 - **Approval topics**: change the topic options in `schema.ts`, the text in `client/locales/crm/`, and each language's topic names (`topicNames`) in `server/locales/crm-ai/texts/`.
-- **The default sales permission sets**: defined in `crmPermissionSet` in `resources.ts`. The seed writes them once on first installation, and later starts never rewrite them. When you add an object or action, also add it to the options of the role settings page (`client/pages/settings/permission-workspace.ts`).
+- **The default sales permission sets**: defined in `crmPermissionSet` in `resources.ts`. The seed writes them once on first installation, and later starts never rewrite them. An object or action you add appears on the role settings page once it is registered in `resources.ts`.
 - **After changing permissions, run** `pnpm exec vitest run tests/logic/authorization-assignment-safety.test.ts`. Do not grant business permissions to every signed-in user, and do not broaden the built-in member role.
 
 For more, see [Roles and permissions](roles-and-permissions.md) and [Approvals](approvals.md).

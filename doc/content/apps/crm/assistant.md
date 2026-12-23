@@ -30,7 +30,7 @@ Add attachments with the paperclip. The Sales Expert sees the content of images,
 
 The Sales Expert answers in the language you ask in. It works from what is in the CRM. To let it search the web too, turn on **Search the web** (the globe button) in the message box; the button works only with a model that can search, see [Web search](agents.md#web-search).
 
-To keep a company's recent news in the CRM, ask the Sales Expert to check the company for signals. Once you confirm its plan, the [Company signals](company-signals.md) agent searches in the background and the result comes back to the conversation.
+To keep a company's recent news in the CRM, ask the Sales Expert to check the company for signals. There is no plan to confirm; you only need permission to edit the company. The [Company signals](company-signals.md) agent searches in the background, and the result comes back to the conversation and is kept on the company page.
 
 When a question asks for a judgement on a lead, opportunity, approval or task, such as "Should we keep pursuing this opportunity?", the Sales Expert hands it to the work agent responsible for that record and shows that agent's card in the conversation.
 

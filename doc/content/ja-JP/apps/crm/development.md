@@ -75,7 +75,7 @@ tests/                      ロジックテスト、コンポーネントテス�
 | `pnpm nocobase db apply` | 再起動せずに、未実行のマイグレーションとシードデータを実行します |
 | `pnpm nocobase --help` | ほかのすべてのコマンドを一覧表示します |
 
-日常の変更では、影響を受けるファイルだけをチェックすれば十分です。たとえば `pnpm exec vitest run tests/logic/crm.test.ts` を実行します。`pnpm check` はすべてのチェックとビルドを実行するので、リリース前に使うのに向いています。
+日常の変更では、影響を受けるファイルだけをチェックすれば十分です。たとえば `pnpm exec vitest run tests/logic/crm/records.test.ts` を実行します。`pnpm check` はすべてのチェックとビルドを実行するので、リリース前に使うのに向いています。
 
 ## PostgreSQL または MySQL でテストを実行する
 
@@ -86,7 +86,7 @@ tests/                      ロジックテスト、コンポーネントテス�
 | `postgres` | `PGHOST`、`PGPORT`、`PGUSER`、`PGPASSWORD`、`PGDATABASE` | それぞれ専用のスキーマ |
 | `mysql` | `MYSQL_HOST`、`MYSQL_PORT`、`MYSQL_ADMIN_USER`、`MYSQL_ADMIN_PASSWORD` | それぞれ専用のデータベース |
 
-たとえば `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm.test.ts` です。
+たとえば `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm/records.test.ts` です。
 
 ## API ドキュメントと API キー
 

@@ -3,7 +3,7 @@ title: 开始使用
 description: "开始使用 NocoCRM：在线体验，用 Docker 或从源码安装，然后为团队做好准备。"
 ---
 
-不想安装，只想先看看，可以打开[在线体验](https://solutions-cn.nocobase.com/crm/)：自动登录演示账号，数据都是虚构的，不能修改。要自己运行 NocoCRM，按下面的方式安装。NocoCRM 是开源的 NocoBase 3 应用，代码在 [GitHub](https://github.com/nocobase/NocoCRM) 上。
+如果不想安装，只想先体验一下，可以打开[在线体验](https://solutions-cn.nocobase.com/crm/)：页面会自动登录演示账号，数据都是虚构的，只能查看。要自己运行 NocoCRM，按下面的方式安装。NocoCRM 是开源的 NocoBase 3 应用，代码在 [GitHub](https://github.com/nocobase/NocoCRM) 上。
 
 ## 安装
 
@@ -15,7 +15,7 @@ description: "开始使用 NocoCRM：在线体验，用 Docker 或从源码安�
 curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-nococrm/install.sh | sh -s -- --lang zh-CN
 ```
 
-想先试用，改用下面这条，带上演示数据：一个虚拟的销售团队，有客户、商机、任务和审批，见[演示数据](demo-data.md)。演示数据不能移除，所以不要用这个系统做正式的工作。
+想先试用，改用下面这条，带上演示数据：一个虚拟的销售团队，有客户、商机、任务和审批，见[演示数据](demo-data.md)。演示数据不能移除，请不要把带演示数据的系统用于正式业务。
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-nococrm/install.sh | sh -s -- --lang zh-CN --sample-data

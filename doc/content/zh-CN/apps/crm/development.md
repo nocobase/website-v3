@@ -29,7 +29,7 @@ NocoCRM 是一个完整的 NocoBase 3 应用：它由 NocoBase 应用模板生�
 
 推荐让 Claude Code、Codex 这类编程 Agent 来改代码。仓库根目录的 `AGENTS.md` 是写给它们的开发指南：代码放在哪里、迁移怎么写、接口和权限有哪些规则、改完要做哪些检查。`.agents/rules/crm-*.md` 按主题记录了 CRM 自己的约定，例如记录页、审批、Agent 和权限；`pnpm install` 还会把 NocoBase 3 的开发技能同步到 `.agents/skills/`。
 
-交给 Agent 的需求说清楚业务目标即可，例如「给商机加一个合同编号字段，列表和详情页都要显示」。Agent 会按这些指南找到要改的位置。
+交给 Agent 的需求说清楚业务目标即可，例如“给商机加一个合同编号字段，列表和详情页都要显示”。Agent 会按这些指南找到要改的位置。
 
 ## 代码结构
 
@@ -75,7 +75,7 @@ tests/                      逻辑测试、组件测试和浏览器测试
 | `pnpm nocobase db apply` | 不重启，执行待处理的迁移和种子数据 |
 | `pnpm nocobase --help` | 列出其他所有命令 |
 
-日常改动只需检查受影响的文件，例如 `pnpm exec vitest run tests/logic/crm.test.ts`；`pnpm check` 会跑全部检查和构建，适合发布前使用。
+日常改动只需检查受影响的文件，例如 `pnpm exec vitest run tests/logic/crm/records.test.ts`；`pnpm check` 会跑全部检查和构建，适合发布前使用。
 
 ## 在 PostgreSQL 或 MySQL 上运行测试
 
@@ -86,7 +86,7 @@ tests/                      逻辑测试、组件测试和浏览器测试
 | `postgres` | `PGHOST`、`PGPORT`、`PGUSER`、`PGPASSWORD`、`PGDATABASE` | 各自的 schema |
 | `mysql` | `MYSQL_HOST`、`MYSQL_PORT`、`MYSQL_ADMIN_USER`、`MYSQL_ADMIN_PASSWORD` | 各自的数据库 |
 
-例如 `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm.test.ts`。
+例如 `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm/records.test.ts`。
 
 ## 接口文档与 API 密钥
 

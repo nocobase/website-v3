@@ -177,4 +177,4 @@ pnpm check
 - Packaging and deploying new releases to production: [Production deployment](deployment/overview.md)
 - Enabling, repairing, or updating individual plugins: [Plugins](../foundation/plugins.md)
 - Checking `config.yml` before and after upgrades: [Application configuration](configuration.md)
-- Deep dive on production builds and template upgrades: [Build and template upgrade](../../develop/app/engineering/build-and-upgrade.md)
+- Developer reference for template and package upgrades: [Develop › Upgrade NocoBase](../../core/developing-apps/upgrade-nocobase-core.md)

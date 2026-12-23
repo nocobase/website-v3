@@ -177,4 +177,4 @@ pnpm check
 - 新バージョンのビルドと本番反映：[本番デプロイ](deployment/overview.md)
 - 個別プラグインの有効化・修復・更新：[プラグイン](../foundation/plugins.md)
 - アップグレード前後の `config.yml` 確認：[アプリ設定](configuration.md)
-- 本番ビルド構成とテンプレート更新の詳細：[本番ビルドとテンプレートアップグレード](../../develop/app/engineering/build-and-upgrade.md)
+- 開発者向けアップグレードリファレンス：[開発 › NocoBase のアップグレード](../../core/developing-apps/upgrade-nocobase-core.md)

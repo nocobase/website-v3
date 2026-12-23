@@ -330,4 +330,4 @@ curl --fail https://apps.example.com/main/api/healthz
 - 传统服务器上的多实例部署：[PM2 集群与 Docker Compose 多实例](pm2-and-docker.md)
 - 配置分层、环境变量与主密钥管理：[应用配置](../configuration.md)
 - 反向代理、HTTPS 与 WebSocket 转发：[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)
-- 源码级分布式插件适配与扩展参考：[开发 › 集群与分布式后端适配](../../../develop/app/engineering/cluster-adaptation.md)
+- 面向开发者的 Kubernetes 部署参考：[开发 › 使用 Kubernetes 部署](../../../core/deployment/deploy-with-kubernetes.md)

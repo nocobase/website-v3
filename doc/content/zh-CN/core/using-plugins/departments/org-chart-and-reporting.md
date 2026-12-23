@@ -12,7 +12,7 @@ minimumEdition: enterprise
 - **依赖社区版**：社区版 `@nocobase/app-plugin-department` 必须已注册并启用。企业版模板以默认模板为基础，用它创建的应用已包含社区版；已有应用或自定义应用缺少社区版时，要先接入。社区版的页面、数据范围、查询服务、组件和接口见[部门与成员](members.md)，本文只写企业版增加的部分。
 - **权限不变**：企业版不新增权限资源、动作、数据范围或人员范围类型。组织架构、汇报关系和冲突列表属于 `department.read`；导入、直属上级、重新对账和变更记录（列表与导出）属于 `department.manage`。
 - **用户与系统用户**：与社区版相同，「用户」指代表具体某个人的账号，服务账号、系统 API Key 等称为系统用户，定义见[部门与成员](members.md#适用版本与前置条件)。
-- **界面操作**：管理员的操作步骤见[组织架构与汇报关系用户指南](../../../manual/foundation/departments/org-chart-and-reporting.md)。
+- **界面操作**：管理员的操作步骤见[组织架构用户指南](../../../manual/foundation/organization.md)。
 
 ### 企业版如何扩展社区版
 
@@ -186,7 +186,7 @@ GET /api/departmentPro/directSuperiors/conflicts?page=1&pageSize=20
 
 ### 读取和导出变更记录
 
-**目标与前提**：需要按操作人、日期或类型查部门目录的改动，或由 Agent 只读核对某次调整。调用方有 `department.manage`。界面操作见[查看变更记录](../../../manual/foundation/departments/org-chart-and-reporting.md#查看变更记录)。
+**目标与前提**：需要按操作人、日期或类型查部门目录的改动，或由 Agent 只读核对某次调整。调用方有 `department.manage`。界面操作见[组织架构](../../../manual/foundation/organization.md)。
 
 ```prompt
 帮我查一下 12 月 17 日到 18 日职位有哪些改动、是谁改的。

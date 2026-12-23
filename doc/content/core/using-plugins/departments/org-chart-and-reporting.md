@@ -12,7 +12,7 @@ minimumEdition: enterprise
 - **Depends on the Community edition**: the Community edition `@nocobase/app-plugin-department` must be registered and enabled. The Enterprise template builds on the default template, so apps created from it already include the Community edition; an existing or custom app that is missing it must add it first. Its pages, data scopes, query service, components and APIs are covered in [Departments and members](members.md); this article only covers what the Enterprise edition adds.
 - **Permissions unchanged**: the Enterprise edition adds no permission resources, actions, data scopes or people-scope types. The org chart, reporting relationships and the conflict list fall under `department.read`; import, direct superiors, revalidation and the change log (list and export) fall under `department.manage`.
 - **Users and system users**: as in the Community edition, a "user" is an account that represents a specific person; service accounts, system API keys and similar are called system users. See the definition in [Departments and members](members.md#editions-and-prerequisites).
-- **UI operations**: for the administrator's steps, see the [Org chart and reporting user guide](../../../manual/foundation/departments/org-chart-and-reporting.md).
+- **UI operations**: for the administrator's steps, see the [Organization user guide](../../../manual/foundation/organization.md).
 
 ### How the Enterprise edition extends the Community edition
 
@@ -186,7 +186,7 @@ Each item in the returned list has a `kind`:
 
 ### Read and export the change log
 
-**Goal and prerequisites**: you need to look up changes to the department directory by operator, date or type, or have an Agent verify a particular change read-only. The caller has `department.manage`. For the UI, see [View the change log](../../../manual/foundation/departments/org-chart-and-reporting.md#view-the-change-log).
+**Goal and prerequisites**: you need to look up changes to the department directory by operator, date or type, or have an Agent verify a particular change read-only. The caller has `department.manage`. For the UI, see [Organization](../../../manual/foundation/organization.md).
 
 ```prompt
 What job title changes were made between December 17 and 18, and who made them?

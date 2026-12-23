@@ -177,4 +177,4 @@ pnpm check
 - 打包并发布新版本到生产服务器：[生产部署](deployment/overview.md)
 - 单独启用、修复或更新单个插件：[插件](../foundation/plugins.md)
 - 核对升级前后的 `config.yml` 与配置校验：[应用配置](configuration.md)
-- 生产构建产物与进阶模板升级细节：[生产构建与模板升级](../../develop/app/engineering/build-and-upgrade.md)
+- 面向开发者的 NocoBase 版本升级参考：[开发 › 升级 NocoBase 版本](../../core/developing-apps/upgrade-nocobase-core.md)

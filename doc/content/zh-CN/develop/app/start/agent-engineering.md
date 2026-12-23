@@ -118,5 +118,5 @@ Agent 汇报完成并通过自动检查后，你花几分钟做最终确认：
 ## 下一步
 
 - 亲手对照一条完整代码链路：[开发第一个功能](build-a-feature.md)
-- 查看使用指南中的完整实机界面验收示例：[用本地 Agent 搭建应用](../../../manual/agent/local-agent.md) · [常用提示词](../../../manual/agent/prompts.md)
+- 查看使用指南中的完整实机界面验收示例：[用本地 Agent 搭建应用](../../../manual/start/first-feature.md) · [常用提示词](../../../manual/agent/prompts.md)
 - 把开发好的业务能力进一步开放给外部工具和在线 Agent：[应用 CLI](../ai-and-cli/app-cli.md) · [MCP 服务](../ai-and-cli/mcp.md) · [在线 Agent](../ai-and-cli/online-agent.md)

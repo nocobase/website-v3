@@ -118,5 +118,5 @@ Agent から完了とチェック通過の報告を受けたら、数分かけ�
 ## 次のステップ
 
 - 一気通貫の実装手順を自分で追う：[最初の機能を開発する](build-a-feature.md)
-- ガイド側の実機画面による検収例を見る：[ローカルエージェントでアプリを構築する](../../../manual/agent/local-agent.md)、[よく使うプロンプト](../../../manual/agent/prompts.md)
+- ガイド側の実機画面による検収例を見る：[ローカルエージェントでアプリを構築する](../../../manual/start/first-feature.md)、[よく使うプロンプト](../../../manual/agent/prompts.md)
 - 構築した業務機能を外部ツールやオンライン Agent へ公開する：[アプリ CLI クライアントの提供](../ai-and-cli/app-cli.md)、[MCP サービス連携](../ai-and-cli/mcp.md)、[オンライン Agent 連携](../ai-and-cli/online-agent.md)

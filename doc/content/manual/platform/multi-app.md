@@ -1,154 +1,116 @@
 ---
 title: Multi-app
-metaDescription: "Split independent business systems with Enterprise multi-app: prepare main and child apps, manage build artifacts, runtime nodes, and instances under Application hosting, connect external apps, and enforce clear SSO and permission boundaries."
+metaDescription: "Split independent business systems with NocoBase Enterprise Multi-app: central build artifacts, runtime nodes, on-demand instances, external app SSO, My Apps and header switcher, and clear permission boundaries."
 minimumEdition: enterprise
 ---
 
-When distinct business systems (such as customer, order, and warehouse management) need separate teams, independent codebases, isolated databases and configurations, and independent release schedules—while giving employees one platform sign-in and a unified launcher—use **Multi-app**.
+Use **Multi-app** when systems such as CRM, warehouse execution, and finance need separate teams, independent databases and configurations, and their own release cadences—while employees still sign in once with a single platform account and switch effortlessly between apps.
 
-## What is Multi-app
+## Roles and core concepts
 
-In a multi-app architecture, the **Main application** serves as the platform control plane, providing user accounts, platform single sign-on (SSO), the **My Apps** launcher, managed application hosting, and external application admission. Each **child application** is a completely independent NocoBase 3 app with its own repository, database, configuration, and versions.
+Multi-app pairs one **Main app** with any number of independent **child apps** and **external applications**:
 
-::figure architecture-style+architecture-apps | The platform app and business apps run independently and connect through centralized authentication.
+::figure architecture-style+architecture-apps | The main app handles accounts, SSO, and hosting; each child app runs independently with its own database.
 
-### Core concepts and relationships
-
-| Concept | Role and responsibility |
+| Concept | Responsibility |
 | --- | --- |
-| **Main application** | Platform control plane and unified entry point providing accounts, platform SSO, **My Apps** (`/my-apps`), and **System settings › Application hosting** |
-| **Child application** | Independently developed business project with its own code, plugins, database schema, and versions (and optionally its own [Multi-portal](multi-portal.md) setup) |
-| **Build artifacts and versions** | Deployment archives (`dist.tar.gz`) built from a child project and uploaded to Main as immutable versions under an application package |
-| **Runtime nodes** | Host processes that run managed instances, supporting the built-in **Local Host** node as well as **remote nodes** connected through `nocobase-daemon` |
-| **Application instances** | Concrete deployments created from a specific version and runtime node, each with its own database, configuration, secrets, and URL path (one version can power multiple instances) |
-| **External applications** | Standalone NocoBase apps, OIDC-capable third-party systems, or regular websites hosted elsewhere that register an entry card and optional platform SSO with Main |
+| **Main app** | Control plane and unified entry point: platform accounts, OIDC platform SSO, **My Apps**, and **Settings › Application hosting** |
+| **Hosted child app** | Independently developed Enterprise app with its own codebase, database, config, and versions (can also enable [Multi-portal](multi-portal.md) internally) |
+| **Build artifacts & versions** | Immutable uploaded build archives; one version can be deployed into multiple isolated instances |
+| **Runtime nodes** | Servers running hosted instances—the built-in **Local Host** plus **remote nodes** attached via the lightweight node daemon |
+| **External applications** | Standalone NocoBase apps, OIDC-capable third-party tools, or ordinary web apps hosted elsewhere and registered for unified entry and optional platform SSO |
 
-A typical managed delivery flow follows **develop & build child app → upload artifact & publish version → create instance on a runtime node → grant role access & launch from My Apps**. Uploading a version never creates or upgrades existing instances automatically.
+The standard hosting lifecycle is: **upload an immutable build artifact → create an isolated instance on a runtime node → grant role access → open from My Apps with single sign-in**. Uploading a new version never modifies running instances automatically.
 
-## Prepare Main and child applications
+> Multi-app is an Enterprise capability (obtain commercial licensing via NocoBase Customer Portal). Ask your Coding Agent to initialize a Main app, child app, or enable Multi-app on an existing Enterprise project. Before production rollout, finalize a stable public origin and forward both the Main path and child mount paths (including WebSocket) through your [reverse proxy](../operations/deployment/reverse-proxy.md).
 
-Main and child applications are **independently created Enterprise projects** that do not embed each other's source code. Start by [configuring commercial registry access](../../core/developing-apps/overview.md).
+## Hosting child applications
 
-- **Create a Main application** (or run `pnpm app:enable multi-app --apply` in an existing Enterprise app):
+Administrators manage **Build artifacts, Application instances, External applications, Runtime nodes, and Deployment records** under **Settings › Application hosting**.
 
-  ```bash
-  pnpm create @nocobase/app@beta platform --template=multi-app --template-tag=beta
-  cd platform
-  pnpm nocobase config init
-  pnpm nocobase config check
-  ```
+### 1. Build artifacts and immutable versions
 
-- **Create a child application** (or run `pnpm app:enable sub-app --apply` in an existing Enterprise app):
+Under **Application hosting › Build artifacts**, upload child archives directly in the console or push them automatically from CI / the deploy CLI:
 
-  ```bash
-  pnpm create @nocobase/app@beta customer-app --template=sub-app --template-tag=beta
-  cd customer-app
-  pnpm nocobase config init
-  pnpm nocobase config check
-  ```
+![Settings › Application hosting › Build artifacts listing packages, latest version, version count, instance count, and Upload build artifact](/assets/manual/platform/multi-app-build-artifacts.webp)
 
-To combine multi-portal with either Main or a child app, run `pnpm app:enable multi-portal --apply` after enabling `multi-app` or `sub-app`.
+- Published versions are immutable; inspect each version's target OS, CPU architecture, Node.js requirement, and declared variables.
+- Deprecate older versions to block new instances or upgrades onto them (without affecting running instances), restore them if needed, or delete versions once no instance or history references them.
 
-Before going live, set a stable public origin (`app.publicOrigin`, scheme, host, and port only, without `/main`) in Main's `config.yml`, and configure your reverse proxy to forward both Main's base path and all child instance mount paths with WebSocket support (see [Reverse proxy and HTTPS](../operations/deployment/reverse-proxy.md)).
+### 2. Instances: hot config updates, on-demand sleep, and safe removal
 
-## Host child applications
+When creating an instance under **Application instances**, pick the package, version, and node, and assign an **isolated database** (SQLite for quick trials; dedicated PostgreSQL or MySQL databases per instance in production). After the first deploy completes, **record the initial administrator password** from the instance detail notice (once acknowledged, Main no longer retains it).
 
-Authorized administrators open **System settings › Application hosting** to work across five management pages: **Build artifacts**, **Application instances**, **External applications**, **Runtime nodes**, and **Deployment records**.
+Routine lifecycle operations run directly from the instance detail page:
 
-### Upload build artifacts and manage versions
+- **Start, stop, restart & on-demand scaling**: Stopping preserves all data and configuration. Idle or low-traffic instances can stop automatically to reclaim memory and wake up on the next visit.
+- **Zero-restart config updates**: Preview how configuration edits apply before saving—dynamic config changes hot-apply to the running instance **without a restart**, while environment or startup changes prompt for backup confirmation and redeploy cleanly.
+- **Controlled upgrades, backups & migration**: Upgrade instances to newer versions on your own schedule, run full backups or restores when database tools are available on the node, or migrate instances between online nodes.
+- **Safe deletion**: Deleting an instance removes runtime resources while **keeping persistent data** by default; wiping local data requires explicitly checking the cleanup option and retyping the instance ID.
 
-Under **System settings › Application hosting › Build artifacts**, publish immutable versions in either of two ways:
+### 3. Local and remote nodes, approvals, and logs
 
-- **Deployment CLI (recommended)**: run `pnpm nocobase deploy init` and authorize in the browser (`pnpm nocobase deploy auth`) from the child project root, then run `pnpm nocobase deploy artifact upload --build --yes` to build, validate, and upload in one step.
-- **UI upload**: build `storage/exports/dist.tar.gz` with `pnpm build --tar`, then upload the archive from **Build artifacts**.
+Under **Application hosting › Runtime nodes**, monitor every node's readiness, listen address, active instance count, and memory load:
 
-Inspect each version's details to verify target OS, CPU architecture, Node.js requirements, bundled database drivers, and declared configuration variables. Published versions are immutable; older versions can be **deprecated** (blocking new deployments or upgrades while keeping running instances online), **restored**, or deleted once no instance references them.
+![Application hosting › Runtime nodes showing Local Host and multiple remote production and staging nodes with live load, instance count, and Add remote node](/assets/manual/platform/multi-app-runtime-nodes.webp)
 
-![Build artifacts list under Application hosting showing the Customer Hub package, latest version, version count, and instance count](/assets/manual/platform/multi-app-build-artifacts.webp)
+- **Local Host**: Starts automatically alongside the Main app for out-of-the-box hosting.
+- **Remote nodes**: Click **Add remote node** and follow the wizard to install the lightweight daemon on additional Linux servers; browser traffic continues routing through Main's unified entry point.
+- **Node policies & deployment approvals**: Toggle whether a node accepts new deploys, configure memory-pressure reclamation, or enable **deployment approval**—requiring a **second** authorized administrator to approve creates, upgrades, config edits, and deletes (initiators cannot self-approve).
+- **Two distinct log streams**: Check **Deployment records / deployment logs** for unpacking, migration, and activation issues (interrupted deploys can resume from the record); check the instance's **Runtime logs** for application errors.
 
-### Create and operate application instances
+## Attaching external applications
 
-Open **System settings › Application hosting › Application instances** and create a new instance (or launch creation directly from a published version):
+Systems running independently on other servers do not need to be migrated into hosting—register them under **Application hosting › External applications**:
 
-1. Select the package, version, and an available runtime node, then set a display name and unique instance ID (the ID shapes the public path and cannot use Main's reserved `main`).
-2. Configure an **isolated database** for the instance (SQLite works for evaluation; use dedicated PostgreSQL or MySQL databases in production), instance parameters, and platform SSO.
-3. Wait for deployment to succeed, then **view and safely store the generated initial administrator credentials** from the instance detail prompt (Main stops storing the password after confirmation).
+![Application hosting › External applications showing BI Analytics via Platform SSO and Partner Portal via Own sign-in](/assets/manual/platform/multi-app-external-apps.webp)
 
-![Application instances list under Application hosting showing the running Customer Hub instance and its active version](/assets/manual/platform/multi-app-instances.webp)
-
-From the instance detail view, operators manage the full lifecycle:
-
-- **Start, stop, and restart**: stopping preserves business data and platform entry configuration so the instance can start again later.
-- **Update configuration (with live reload support)**: preview changes to `config.yml` or environment variables before applying. When every changed path supports live reload, Main publishes the new configuration to the running instance **without restarting**; changes to environment variables or bootstrap settings prompt for backup confirmation and redeploy cleanly.
-- **Upgrade versions**: after publishing a new version, select it in the instance actions, review configuration and database compatibility, confirm backups, and upgrade.
-- **Backup and restore**: when the node has the required database client tools, run complete instance backups, restore from history, or migrate an instance between online nodes.
-- **Delete instances**: deletion removes runtime resources while **preserving persistent data by default**; local data is purged only when explicitly selected and confirmed with the instance ID.
-
-### Manage local and remote runtime nodes
-
-Open **System settings › Application hosting › Runtime nodes** to inspect every node's status, listen address, live memory load, and active instance count.
-
-![Application hosting sidebar menu and Runtime nodes page showing a ready Local Host node and the Add remote node button](/assets/manual/platform/multi-app-runtime-nodes.webp)
-
-- **Local Host**: configured in Main's `config.yml` and started automatically alongside Main for immediate single-host hosting.
-- **Remote nodes**: when a single server runs short on capacity or workloads need server isolation, click **Add remote node** and follow the wizard to install and register `nocobase-daemon` on another Linux server. End users still access instances through Main's public URL.
-- **Node policies**: on a node's Configuration tab, operators can pause or resume new deployments, require deployment approval, choose the default target node, and configure automatic Host restart under sustained memory pressure.
-
-### Handle deployment approvals and inspect logs
-
-When a node enables **deployment approval** (`approvalRequired`), create, upgrade, configure, and delete requests pause in **Awaiting approval** until **another** authorized administrator reviews the target version, configuration diff, and impact and approves it (requestors cannot self-approve).
-
-When troubleshooting, use the two log views according to the stage:
-
-- **Deployment records and deployment logs** (**Application hosting › Deployment records** or an instance's **Deployment history**): tracks unpacking, config publication, migration, and activation steps, and lets you recover interrupted operations from the original record.
-- **Runtime logs** (**Logs** inside instance details): streams the child application process's own stdout and stderr output for investigating runtime errors.
-
-## Connect external applications
-
-Existing business applications hosted on their own servers do not need to move into Main's runtime hosting. Register them under **System settings › Application hosting › External applications**:
-
-| Mode | When to use | What the platform provides |
+| Sign-in method | Best fit | What the platform provides |
 | --- | --- | --- |
-| **Application-owned sign-in (link)** | Plain websites, third-party SaaS, or apps not ready for SSO changes | Displays an entry card in **My Apps**; users sign in with the target app's own flow |
-| **Platform SSO** | Standalone NocoBase apps with `@nocobase/app-plugin-platform-sso`, or OIDC-capable third-party systems | Issues a dedicated `clientId` and `clientSecret` (shown once upon enrollment) for unified sign-in |
+| **Own sign-in (link)** | Web apps, third-party SaaS, or tools keeping their own login | Entry card in **My Apps** opening the target URL |
+| **Platform SSO** | Standalone NocoBase apps or OIDC-capable third-party systems | Dedicated OIDC client credentials (secret shown once on issue) for single sign-in |
 
-Disabling an external entry hides its card and blocks new SSO logins without affecting the target server or its data; detaching immediately revokes its platform SSO credentials and removes all role access grants.
+Disabling an external entry hides its card and blocks new SSO logins without touching the external system; detaching revokes its SSO client and clears all role grants.
 
-![External applications list under Application hosting showing the attached Partner Portal entry, address, sign-in method, and status](/assets/manual/platform/multi-app-external-apps.webp)
+## My Apps, header switcher, and permission boundaries
 
-## Single sign-on, access grants, and permission boundaries
+### Unified launcher and seamless switching
 
-### Launch and switch from My Apps
+Members open **My Apps** from the main sidebar to launch every hosted child app and external application granted to them:
 
-After signing in, members open **My Apps** (`/my-apps`; legacy `/multi-app/workbench` redirects here) in the main sidebar to see all managed instances and external applications granted to them.
+![My Apps workspace presenting hosted child apps and external applications with Hosted/External and Platform sign-in/Own sign-in badges](/assets/manual/platform/multi-app-my-apps.webp)
 
-![My Apps page listing cards for the attached Partner Portal external application and the hosted Customer Hub instance](/assets/manual/platform/multi-app-my-apps.webp)
+Inside any child app connected via Platform SSO, click the top-right **App switcher** to jump directly to another authorized app or return to **My Apps** without re-entering credentials:
 
-Inside any managed child app or Platform SSO-enabled NocoBase app, the header **application switcher** lets users switch directly between authorized apps or return to Main without entering credentials again.
+![Header application switcher inside a hosted child app jumping between authorized apps while the child app maintains its own independent users and roles](/assets/manual/platform/multi-app-child-switcher.webp)
 
-![Inside the hosted Customer Hub child application signed in via platform SSO, with the header application switcher open to jump to other apps or return to My Apps](/assets/manual/platform/multi-app-child-switcher.webp)
+### Role application grants and independent entry/SSO switches
 
-### Grant applications to roles and API keys
+Under **Settings › Roles & permissions**, open a role's **Applications** tab to toggle access per hosted instance or external application:
 
-Open **System settings › Roles & permissions**, select a role, and open the **Applications** tab to toggle access per application (covering both managed instances and external apps).
+![Roles & permissions › Applications tab toggling role access for hosted instances and external applications](/assets/manual/platform/multi-app-role-applications.webp)
 
-- Ordinary roles receive **no application access by default**; administrators must grant each application explicitly.
-- Scoped [API keys](../foundation/api-keys.md) can likewise only be granted applications that the key creator is authorized to access.
-- On each instance or external application's **Platform access** card, **Platform entry** and **Platform SSO** are independent toggles: turning off entry hides platform access, while turning off SSO keeps the URL reachable via local sign-in.
+- New ordinary roles receive zero application access by default; scoped [API keys](../foundation/api-keys.md) can only pick from applications their creator is permitted to enter.
+- On each instance or external application's platform access card, **Platform entry** and **Platform SSO** are independent switches: disabling entry hides access, while disabling SSO keeps credentials intact and falls back to the child app's local login.
 
-![Applications tab in Roles & permissions allowing administrators to toggle role access per hosted instance or external application](/assets/manual/platform/multi-app-role-applications.webp)
+### Security boundary: unified sign-in ≠ child permissions
 
-### Platform identity vs. child business permissions
+- **Platform SSO proves identity only—it never grants business or admin permissions inside child apps.** A Main administrator does not automatically become a child administrator.
+- Once signed in via SSO, what a member can view or edit inside a child app is governed solely by that child app's own **Roles & permissions** (as seen in the switcher screenshot above).
+- Every hosted child app retains a local recovery sign-in entry so its initial administrator can bootstrap roles or recover access if platform SSO is unavailable.
 
-Keep the security boundary clear: **platform SSO proves who the user is, not what they can do inside a child application**.
+## Ship and roll out child apps with your Coding Agent
 
-- Main administrators do **not** automatically become child administrators, and Main roles are never synced into child apps.
-- What pages, actions, and records a signed-in user can access inside a child app is governed exclusively by that child app's own **Roles & permissions**.
-- Every managed child keeps a local recovery sign-in URL (`<child-url>/login?auth=local`) so its initial administrator can configure business roles or maintain the app if platform SSO is unavailable.
+Ask your Coding Agent in plain language to package, upload, and stage rollouts from your child repository:
 
-## Further reading
+```prompt
+Build and upload our "Warehouse Ops" child app to our Main platform, update the staging instance on our test node first, and confirm it starts cleanly before telling me how to roll out to production.
+```
 
-- Full walkthrough for setting up Main and deploying your first child app: [Core › Multi-app quickstart](../../core/architecture/multi-app/quickstart.md)
-- Child development, `deploy.yml`, and CI/Agent deployment workflows: [Core › Develop and deploy child apps](../../core/architecture/multi-app/development.md)
-- Main configuration, artifact storage (local, S3, OSS), and backup boundaries: [Core › Configure Main and runtime nodes](../../core/architecture/multi-app/nodes.md)
-- Artifact lifecycle, instance operations, external integration, and SSO troubleshooting: [Core › Manage build artifacts](../../core/architecture/multi-app/artifacts.md), [Core › Manage application instances](../../core/architecture/multi-app/management.md), [Core › Connect existing apps](../../core/architecture/multi-app/external-apps.md), [Core › Single sign-on and permissions](../../core/architecture/multi-app/single-sign-on.md)
+## Related docs
+
+- Compare Multi-portal, Multi-app, and Multi-tenant: [Platform overview](overview.md)
+- Split workspaces inside one app: [Multi-portal](multi-portal.md)
+- Dedicated-instance SaaS delivery: [Multi-tenant](multi-tenant/overview.md)
+- Proxy paths and WebSocket forwarding: [Reverse proxy & HTTPS](../operations/deployment/reverse-proxy.md)
+- Role and key access control: [Roles & permissions](../foundation/roles-and-permissions.md) · [API keys](../foundation/api-keys.md)

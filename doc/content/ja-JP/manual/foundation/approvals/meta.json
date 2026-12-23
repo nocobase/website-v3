@@ -1,0 +1,25 @@
+{
+  "title": "承認",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview"
+    },
+    {
+      "type": "page",
+      "path": "participate"
+    },
+    {
+      "type": "page",
+      "path": "form-and-flow"
+    },
+    {
+      "type": "page",
+      "path": "versions-and-release"
+    },
+    {
+      "type": "page",
+      "path": "notifications-and-operations"
+    }
+  ]
+}

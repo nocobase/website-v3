@@ -1,63 +1,40 @@
 ---
-title: NocoBase 3 とは
-metaDescription: ガイドの視点から NocoBase 3 の全体像を解説します。標準搭載のアプリ基盤、3 層の Agent 協働モデル、およびクイックスタート・アプリ基盤・デプロイ運用・プラットフォーム機能の構成を案内します。
+title: NocoBase とは
+metaDescription: NocoBase は AI で業務システムを開発するためのオープンソース基盤です。認証、権限、組織構造、承認など 30 以上の企業向け共通機能を備え、Coding Agent による開発をより速く、より確実なものにします。
 ---
 
-NocoBase 3 は、AI 時代に企業向け業務システムを構築・運用するためのオープンソースプラットフォームです。**人が要件とルールを決め、最終判断を行い、Agent が業務コードの実装と日常業務の支援を担い、アプリ基盤が安定した共通機能と安全境界を支えます**。
+NocoBase は、AI で業務システムを開発するためのオープンソース基盤です。認証、権限、組織構造、承認など 30 以上の企業向け共通機能を標準搭載し、Coding Agent が業務ロジックの実装に専念できるようにすることで、より速く信頼性の高いシステム構築を実現します。
 
-すべてをゼロから手書きする開発とも、独自ランタイム上で画面をドラッグ＆ドロップするノーコードツールとも異なり、NocoBase 3 で構築するのは**標準的で独立稼働する業務アプリケーション**です。TypeScript / React / Node.js のソースコードとデータはすべて自社で保有しつつ、権限・認証・データベース・ファイル・通知・AI 制御といった共通基盤を毎回ゼロから作り直す必要がありません。
+## なぜ NocoBase から始めるのか
 
-## 基本の仕組み：アプリ基盤 + 3 層の Agent
+AI は高速にコードを書けますが、信頼できる業務システムを毎回ゼロから作り直す必要はありません。
 
-NocoBase 3 での業務システム構築・運用は、2 つの柱が噛み合って機能します。
+- **検証済みの共通機能がすぐ使える**：認証、きめ細かな権限、組織構造、承認、ファイル、通知、監査ログといった高リスクな基盤機能と管理画面を標準で備えています。プロジェクトごとに AI へ再実装させる必要がなく、稼働後も管理者が画面から直接設定を変更できます。
+- **統一された規約でアーキテクチャの崩れを防ぐ**：標準のディレクトリ構成、API 規約、開発 Skills を同梱し、担当者・コーディングツール・モデルが変わっても一貫した構造を保てます。
+- **自社管理と将来への拡張性**：業務ソースコードは自社リポジトリに残り、特定のツール・モデル・データベースに縛られません。標準機能はページや API 単位で個別カスタマイズ（`eject`）でき、デプロイ後は独立稼働します。業務拡大時にはマルチポータル、マルチアプリ、マルチテナント、高可用性クラスターへ拡張できます。
 
-### 1. すぐに使えるアプリ基盤
+## 標準搭載の主な機能
 
-新しいアプリを作成するだけで、業務システムに共通する基盤機能が最初から揃っており、NocoBase 側で継続的に保守・アップデートされます。
+NocoBase アプリを作成すると、以下の企業向けモジュールをそのまま利用・有効化できます。
 
-- **アカウントと権限**：ユーザー、ページ／操作／行レベルデータ範囲を含むロール権限、多様なログイン認証、最小権限 API キー、監査ログ
-- **業務共通モジュール**：複数データベース対応とデータベースブラウザー、ローカル／S3 ファイルストレージ、スケジュール実行、アプリ内および外部通知、メールボックス、プラグイン管理
-- **組み込み AI 基盤**：モデルサービス連携、ランタイム管理、オンライン Agent、バージョン管理付きスキル（Skills）、権限連動ナレッジベース、利用量集計
-- **統一された開発規約**：標準ディレクトリ構造、`AGENTS.md`、開発用 Skills を同梱し、担当者・モデル・コーディングツールが変わっても一貫した保守しやすいアーキテクチャを維持します
-
-### 2. 3 層の Agent 協働
-
-アプリの構築から日常運用、外部自動化まで、人と Agent は**同一のロール権限・行レベルデータ規則**のもとで 3 層に分かれて協働します（詳細は[Agent を使う › 概要](agent/overview.md)を参照）。
-
-| 層 | 解決する課題 | 主な使い方 |
-| --- | --- | --- |
-| **[ローカル Agent でアプリを構築](agent/local-agent.md)** | ソースコード上で業務機能を構築・改善する | Codex、Claude Code、Antigravity、DeepSeek Harness、OpenCode などでテーブル・画面・API を作成し、[組み込み基盤を再利用](agent/built-in-capabilities.md)してテストを実行 |
-| **[オンライン Agent](agent/online-agent.md)** | 稼働中アプリの中で日常業務を支援する | チャットパネルや詳細画面から Chat Agent / Coding Agent と協働し、データ照会、フォーム下書き作成、原因調査、チーム規約に沿った返信作成を実行 |
-| **[アプリ CLI](agent/app-cli.md)** | 端末・CI・外部 Agent から稼働中アプリを安全に操作する | アカウントメニューから専用 CLI と同梱 Skill を導入し、ログインユーザーまたはスコープ付き API キーの権限で業務コマンドを実行 |
-
-画面操作・オンライン Agent・アプリ CLI のいずれを経由しても、バックエンドでは同じ認証・ロール権限・行レベルルールが適用されます。リスクの高い操作には `humanOnly` を指定し、必ず画面上で人が直接確認するよう制限できます。
-
-## 対象読者と始め方
-
-- **初めて試す・個人で素早く立ち上げる**：[環境と Agent の準備](start/prepare-environment.md)から始め、数分で[アプリを作成して起動](start/create-and-start.md)し、[アプリ画面の構成](start/app-interface.md)を確認したうえで最初の業務モジュールを作成します。
-- **構築した業務に AI 協働を組み込む**：[Agent を使う](agent/overview.md)を読み、[基盤機能の再利用方法](agent/built-in-capabilities.md)や[オンライン Agent](agent/online-agent.md)・[アプリ CLI](agent/app-cli.md)の活用へ進みます。
-- **システム管理者・運用担当者**：[アプリ基盤](foundation/users.md)でアカウント・権限・認証・AI・ストレージを管理し、[デプロイ・運用](operations/deployment/overview.md)や[プラットフォーム機能](platform/overview.md)で本番運用・拡張を行います。
+| 領域 | 主な機能 |
+| --- | --- |
+| **ID と権限** | [ユーザー](foundation/users.md)、[組織構造](foundation/organization.md)、[ロールと権限](foundation/roles-and-permissions.md)（画面・操作・行レベル・フィールド権限）、[認証](foundation/authentication.md)（SSO / LDAP / 2FA / パスキー）、[API キー](foundation/api-keys.md)、[監査ログ](foundation/audit-logs.md) |
+| **フローと協働** | [承認](../core/using-plugins/collaboration/approval.md)、[レコードライフサイクル](foundation/lifecycles.md)、[通知](foundation/notifications.md)、[メール](foundation/mail.md)、[スケジュール実行](foundation/schedules.md) |
+| **データとファイル** | [データベース](foundation/database.md)（8 種類の DB と外部 DB 接続、マイグレーション、読み取り専用ブラウザー）、[ファイルストレージ](foundation/file-storage.md)（ローカル・S3/OSS、プレビュー）、[テンプレート印刷](foundation/template-print.md) |
+| **組み込み AI** | [業務エージェント](foundation/business-agents.md)（ユーザー権限継承・重要操作の人間確認）、[ナレッジベース](foundation/knowledge.md)、[アプリ CLI と MCP](foundation/cli-and-mcp.md) |
+| **画面と拡張** | [ページとメニュー](foundation/pages-and-menus.md)、[外観](foundation/appearance.md)、[プラグイン](foundation/plugins.md)と部分カスタマイズ |
+| **運用とマルチアプリ** | [設定管理](operations/configuration.md)、[本番デプロイ](operations/deployment/overview.md)、[アップグレード](operations/upgrade.md)、[クラスター](operations/cluster/overview.md)、[マルチポータル／マルチアプリ／マルチテナント](platform/overview.md) |
 
 ## 本ガイドの構成
 
-左メニューは「立ち上げ → Agent 活用 → アプリ基盤の設定 → デプロイ運用 → 企業向けプラットフォーム機能」の順で構成されています。
-
-| セクション | 主な内容 | 代表ページ |
-| --- | --- | --- |
-| **クイックスタート** | Node.js 24+ とツール準備、アプリ作成・起動、画面構成 | [環境と Agent の準備](start/prepare-environment.md) · [アプリの作成と起動](start/create-and-start.md) · [アプリ画面を知る](start/app-interface.md) |
-| **Agent を使う** | 3 層 Agent の役割分担、業務構築、基盤連携、オンライン協働、CLI、プロンプト集 | [概要](agent/overview.md) · [ローカル Agent](agent/local-agent.md) · [オンライン Agent](agent/online-agent.md) · [アプリ CLI](agent/app-cli.md) · [よく使うプロンプト](agent/prompts.md) |
-| **アプリ基盤** | システム設定に組み込まれた各機能の運用・設定方法 | [ユーザー](foundation/users.md) · [ロールと権限](foundation/roles-and-permissions.md) · [認証](foundation/authentication.md) · [API キー](foundation/api-keys.md) · [Agent](foundation/agents/overview.md) · [ナレッジベース](foundation/knowledge.md) |
-| **デプロイ・運用** | 設定管理、本番デプロイ、アップグレード、クラスター構成 | [設定管理](operations/configuration.md) · [デプロイ](operations/deployment/overview.md) · [アップグレード](operations/upgrade.md) · [クラスター](operations/cluster/overview.md) |
-| **プラットフォーム機能** | マルチポータル・マルチアプリ・マルチテナントなどの拡張アーキテクチャ | [概要](platform/overview.md)、[マルチポータル](platform/multi-portal.md)、[マルチアプリ](platform/multi-app.md)、[マルチテナント](platform/multi-tenant.md) |
-
-## ガイドと「開発」「Studio」の役割分担
-
-- **ガイド（本セクション）**：アプリ利用者・構築担当者・管理者向け。Agent を使った構築と業務運用、組み込み基盤の設定、デプロイ運用を扱います。
-- **[開発](../core/index.md)**：ソースコードやプラグイン拡張を深く扱う開発者向け。プロジェクト構造、サーバー／クライアントフレームワーク API、プラグイン開発、技術リファレンスを解説します。
-- **[Studio](../studio/index.md)**：複数人・複数プロジェクト向けの Agent 開発ワークベンチ。Agent チームの編成、レビューワークフロー、品質ゲート、コスト管理を担います。個人や小規模チームは本ガイドから単独で始められ、公開後のアプリは Studio に依存せず独立稼働します。
+- **初めて使う**：[アプリの作成と起動](start/create-and-start.md)でローカル環境を立ち上げ、[アプリ画面を知る](start/app-interface.md)で 4 つの画面領域を確認し、[最初の業務機能を開発する](start/first-feature.md)で要件伝達から検収までを体験します。
+- **組み込み機能の設定**：左メニューから権限、通知、メール、AI、ファイルストレージ、データベース、スケジュール実行などの設定方法を参照できます。
+- **本番運用と拡張**：[デプロイ・運用](operations/deployment/overview.md)で本番稼働やクラスター構成を進め、複数アプリや複数顧客への展開時は[プラットフォーム機能](platform/overview.md)を参照します。
+- **ソースコード開発へ進む**：フレームワーク API、プロジェクト構造、プラグイン開発は[開発ドキュメント](../core/index.md)を参照してください。
 
 ## 次のステップ
 
-- ローカル環境とコーディングツールを整える：[環境と Agent の準備](start/prepare-environment.md)
-- NocoBase 3 アプリを作成して起動する：[アプリの作成と起動](start/create-and-start.md)
-- Vibe Coding・ノーコード・NocoBase 2 との違いを確認する：[FAQ](../faq/index.md)
+- [アプリの作成と起動](start/create-and-start.md)
+- [アプリ画面を知る](start/app-interface.md)
+- [FAQ](../faq/index.md)

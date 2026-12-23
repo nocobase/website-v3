@@ -44,7 +44,7 @@ export default defineDocsConfig({
         notFound: { title: 'Page not found', lead: 'The page you are looking for does not exist or has moved.', back: 'Back to the documentation home' },
         untranslated: 'This page has not been written in {current} yet. Read the <a href="{href}">{language} version</a>.',
         unwritten: 'This page has not been written yet.',
-        version: { current: 'Current', currentDesc: 'The development platform for agents', v2Desc: 'AI + no-code development platform' },
+        version: { current: 'Current', currentDesc: 'The open-source foundation for building business software with AI', v2Desc: 'AI + no-code development platform' },
         search: {
           label: 'Search the docs',
           placeholder: 'Search',
@@ -57,11 +57,11 @@ export default defineDocsConfig({
           shortcut: 'Ctrl K',
         },
         footer: {
-          tagline: 'AI + NocoBase. Build reliable business systems.',
+          tagline: 'The open-source foundation for building business software with AI.',
           copyright: '© 2020-2026 NocoBase. All rights reserved.',
           columns: [
-            { title: 'Products', links: [{ label: 'NocoBase Core', href: 'core/' }, { label: 'NocoBase Studio', href: 'studio/' }, { label: 'NocoBase Solution', href: 'solutions/' }, { label: 'NocoBase 2 No-code ↗', href: 'https://nocode.nocobase.com/', external: true }] },
-            { title: 'Pricing & License', links: [{ label: 'Editions & Pricing', href: 'pricing/' }, { label: 'NocoBase 2.x ↗', href: 'https://nocode.nocobase.com/', external: true }] },
+            { title: 'Products', links: [{ label: 'Features', href: 'features/' }, { label: 'NocoBase Studio', href: 'studio/' }, { label: 'NocoBase Apps', href: 'solutions/' }, { label: 'NocoBase 2 No-code ↗', href: 'https://nocode.nocobase.com/', external: true }] },
+            { title: 'Pricing & License', links: [{ label: 'Editions & Pricing', href: 'pricing/' }, { label: 'License', href: 'license/' }, { label: 'NocoBase 2.x ↗', href: 'https://nocode.nocobase.com/', external: true }] },
             { title: 'Partners', links: [{ label: 'Partner Program', href: 'partner/' }, { label: 'Find a Partner', href: 'find-partner/' }, { label: 'Customers', href: 'customers/' }] },
             { title: 'Resources', links: [{ label: 'Blog', href: 'blog/' }, { label: 'Community', href: 'https://forum.nocobase.com/', external: true }] },
             { title: 'Connect', links: [{ label: 'Contact Us', href: 'contact/' }, { label: 'Forum', href: 'https://forum.nocobase.com/', external: true }, { label: 'GitHub', href: 'https://github.com/nocobase/nocobase', external: true }] },
@@ -103,7 +103,7 @@ export default defineDocsConfig({
         notFound: { title: '页面不存在', lead: '你要找的页面不存在，或者已经移动到别的地址。', back: '回到文档首页' },
         untranslated: '这一页还没有{current}版本，请阅读<a href="{href}">{language}版本</a>。',
         unwritten: '这一页还没有写好。',
-        version: { current: '当前', currentDesc: '面向 Agent 的开发平台', v2Desc: 'AI + 无代码开发平台' },
+        version: { current: '当前', currentDesc: '用 AI 开发业务系统的开源底座', v2Desc: 'AI + 无代码开发平台' },
         search: {
           label: '搜索文档',
           placeholder: '搜索',
@@ -116,11 +116,11 @@ export default defineDocsConfig({
           shortcut: 'Ctrl K',
         },
         footer: {
-          tagline: 'AI + NocoBase，构建可靠的业务系统。',
+          tagline: '用 AI 开发业务系统的开源底座。',
           copyright: '© 2020-2026 NocoBase. All rights reserved.',
           columns: [
-            { title: '产品', links: [{ label: 'NocoBase Core', href: 'core/' }, { label: 'NocoBase Studio', href: 'studio/' }, { label: 'NocoBase Solution', href: 'solutions/' }, { label: 'NocoBase 2 无代码 ↗', href: 'https://nocode.nocobase.com/', external: true }] },
-            { title: '定价与许可', links: [{ label: '版本与价格', href: 'pricing/' }, { label: 'NocoBase 2.x ↗', href: 'https://nocode.nocobase.com/', external: true }] },
+            { title: '产品', links: [{ label: '特性', href: 'features/' }, { label: 'NocoBase Studio', href: 'studio/' }, { label: 'NocoBase Apps', href: 'solutions/' }, { label: 'NocoBase 2 无代码 ↗', href: 'https://nocode.nocobase.com/', external: true }] },
+            { title: '定价与许可', links: [{ label: '版本与价格', href: 'pricing/' }, { label: '许可协议', href: 'license/' }, { label: 'NocoBase 2.x ↗', href: 'https://nocode.nocobase.com/', external: true }] },
             { title: '伙伴', links: [{ label: '合作伙伴计划', href: 'partner/' }, { label: '寻找 NocoBase 伙伴', href: 'find-partner/' }, { label: '客户案例', href: 'customers/' }] },
             { title: '资源', links: [{ label: '博客', href: 'blog/' }, { label: '社区论坛', href: 'https://forum.nocobase.com/', external: true }] },
             { title: '联系', links: [{ label: '联系我们', href: 'contact/' }, { label: '社区论坛', href: 'https://forum.nocobase.com/', external: true }, { label: 'GitHub', href: 'https://github.com/nocobase/nocobase', external: true }] },
@@ -163,7 +163,7 @@ export default defineDocsConfig({
         notFound: { title: 'ページが見つかりません', lead: 'お探しのページは存在しないか、移動した可能性があります。', back: 'ドキュメントのホームに戻る' },
         untranslated: 'このページの{current}版はまだありません。<a href="{href}">{language}版</a>をご覧ください。',
         unwritten: 'このページはまだ執筆されていません。',
-        version: { current: '現行版', currentDesc: 'エージェントのための開発プラットフォーム', v2Desc: 'AI + ノーコード開発プラットフォーム' },
+        version: { current: '現行版', currentDesc: 'AI で業務システムを開発するためのオープンソース基盤', v2Desc: 'AI + ノーコード開発プラットフォーム' },
         search: {
           label: 'ドキュメントを検索',
           placeholder: '検索',
@@ -176,11 +176,11 @@ export default defineDocsConfig({
           shortcut: 'Ctrl K',
         },
         footer: {
-          tagline: 'AI + NocoBase。信頼できる業務システムを構築。',
+          tagline: 'AI で業務システムを開発するためのオープンソース基盤。',
           copyright: '© 2020-2026 NocoBase. 無断転載を禁じます。',
           columns: [
-            { title: '製品', links: [{ label: 'NocoBase Core', href: 'core/' }, { label: 'NocoBase Studio', href: 'studio/' }, { label: 'NocoBase Solution', href: 'solutions/' }, { label: 'NocoBase 2 ノーコード ↗', href: 'https://nocode.nocobase.com/', external: true }] },
-            { title: '料金とライセンス', links: [{ label: 'エディションと料金', href: 'pricing/' }, { label: 'NocoBase 2.x ↗', href: 'https://nocode.nocobase.com/', external: true }] },
+            { title: '製品', links: [{ label: '機能', href: 'features/' }, { label: 'NocoBase Studio', href: 'studio/' }, { label: 'NocoBase Apps', href: 'solutions/' }, { label: 'NocoBase 2 ノーコード ↗', href: 'https://nocode.nocobase.com/', external: true }] },
+            { title: '料金とライセンス', links: [{ label: 'エディションと料金', href: 'pricing/' }, { label: 'ライセンス', href: 'license/' }, { label: 'NocoBase 2.x ↗', href: 'https://nocode.nocobase.com/', external: true }] },
             { title: 'パートナー', links: [{ label: 'パートナープログラム', href: 'partner/' }, { label: 'パートナーを探す', href: 'find-partner/' }, { label: '導入事例', href: 'customers/' }] },
             { title: 'リソース', links: [{ label: 'ブログ', href: 'blog/' }, { label: 'コミュニティ', href: 'https://forum.nocobase.com/', external: true }] },
             { title: 'つながる', links: [{ label: 'お問い合わせ', href: 'contact/' }, { label: 'フォーラム', href: 'https://forum.nocobase.com/', external: true }, { label: 'GitHub', href: 'https://github.com/nocobase/nocobase', external: true }] },

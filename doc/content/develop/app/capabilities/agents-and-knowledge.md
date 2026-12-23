@@ -8,7 +8,7 @@ NocoBase 3 delivers AI capabilities and team documentation through two complemen
 - **`@nocobase/app-plugin-agents`** provides Chat Agents (backed by Model APIs), machine Coding Agents (connected via Runners), business Skills, tool registration, an optional MCP Server (`/api/mcp`), and usage management.
 - **`@nocobase/app-plugin-knowledge`** provides scoped document spaces, folders, versioned Markdown articles, file attachments, change proposals with diff review, full-text search, and optional semantic indexing. Basic knowledge management works independently of Agents and semantic models.
 
-For administrator setup in **System settings › AI** and **Knowledge**, see [Agents](../../../manual/foundation/agents/overview.md) and [Knowledge base](../../../manual/foundation/knowledge.md).
+For administrator setup in **System settings › AI** and **Knowledge**, see [Agents](../../../manual/foundation/business-agents.md) and [Knowledge base](../../../manual/foundation/knowledge.md).
 
 ## Agents integration (`@nocobase/app-plugin-agents`)
 

@@ -330,4 +330,4 @@ curl --fail https://apps.example.com/main/api/healthz
 - 従来サーバーでのマルチプロセス / コンテナ構成：[PM2 クラスターと Docker Compose 複数インスタンス](pm2-and-docker.md)
 - 設定階層、環境変数、マスターキー管理：[アプリ設定](../configuration.md)
 - リバースプロキシ、HTTPS、WebSocket 透過：[リバースプロキシと HTTPS](../deployment/reverse-proxy.md)
-- ソースコードレベルの分散プラグイン登録・設定と拡張：[開発 › クラスターと分散バックエンド適応](../../../develop/app/engineering/cluster-adaptation.md)
+- 開発者向け Kubernetes デプロイリファレンス：[開発 › Kubernetes でデプロイ](../../../core/deployment/deploy-with-kubernetes.md)

@@ -1,81 +1,86 @@
 ---
-title: Create and start an app
-metaDescription: Create a NocoBase 3 application with a Coding Agent or the CLI, initialize configuration, and sign in locally.
+title: Create and start an application
+metaDescription: Install Node.js 24+, pnpm, Git, and any coding agent, then create and launch your first NocoBase app locally in minutes.
 ---
 
-## Before you begin
+The steps below create a local NocoBase app using the default Community template and SQLite. To use PostgreSQL, MySQL, or another database, simply tell your coding agent; for Professional or Enterprise editions, sign in to the **NocoBase Customer Portal** first to obtain your license credentials.
 
-- Node.js 24+, pnpm 11.11+, and Git installed; if you want an Agent to create the app for you, have at least one local Coding Agent installed and signed in (see [Prepare environment and Agent](prepare-environment.md)).
-- On Windows, install and open WSL (Ubuntu) first. **Run every command and Coding Agent session below inside WSL** rather than mixing native Windows and WSL environments.
+## Prerequisites
 
-The steps below start with the default Community template and SQLite, so no separate database server is required. To use PostgreSQL, MySQL, or another database, see [Create an app with a different database](../../core/developing-apps/database-configuration.md). To use the Professional or Enterprise template, [configure the commercial package registry](../../core/developing-apps/overview.md#configure-the-commercial-package-registry) first.
+You need **Node.js 24+**, **pnpm 11.11+**, **Git**, and any signed-in **coding agent**. Run all commands in a Unix-like shell.
+
+### Windows (WSL)
+
+NocoBase does not support developing directly in Windows PowerShell or cmd. Install WSL from an administrator PowerShell window, restart when prompted, and open **Ubuntu**. Keep all tools, commands, repositories, and coding agent sessions inside WSL:
+
+```powershell
+wsl --install
+```
+
+### Node.js, pnpm, and Git
+
+Install Node.js 24 with [nvm](https://github.com/nvm-sh/nvm) or [fnm](https://github.com/Schniz/fnm), then install pnpm:
+
+```bash
+nvm install 24
+npm install -g pnpm@11.11
+```
+
+Install Git (`git --version` on macOS, or `sudo apt install git` on Linux / WSL) and set your author identity:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+### Coding agent
+
+Use any coding agent you already work with—Claude Code, Codex, OpenCode, Cursor, and others. NocoBase does not lock you into a specific tool or model; every agent reads the project's `AGENTS.md` and Skills automatically.
 
 ## Create and start
 
-Choose either option below, then continue to [First sign-in and check](#first-sign-in-and-check).
+Choose either method below.
 
-### Use a Coding Agent (recommended)
+### With a coding agent (recommended)
 
-1. **Install the app-creation Skill** (first time only)
+Open your coding agent in an empty directory and send this prompt (optionally install the global creation skill first with `npx skills@latest add nocobase/skills-v3 --skill nocobase-create-app -g`):
 
-   Run the command below in your terminal and select your Coding Agent when prompted:
+```prompt
+Read https://docs.nocobase.com/manual/start/create-and-start/ and create a local NocoBase 3 app in this directory using the default template and SQLite. Start it and share the local URL and initial sign-in credentials.
+```
 
-   ```bash
-   npx skills@latest add nocobase/skills-v3 --skill nocobase-create-app -g
-   ```
+The agent checks your environment, scaffolds the project, initializes configuration, starts the server, and returns the local URL and sign-in details.
 
-   If your Coding Agent is already open, restart it so the new Skill takes effect.
+### With the CLI
 
-2. **Send the prompt to create and start the app**
+Run these commands in the parent directory for your project:
 
-   Open your Coding Agent in the directory where you keep projects and send:
+```bash
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
+cd my-app
+pnpm nocobase config init --dialect sqlite
+pnpm nocobase config check
+pnpm dev
+```
 
-   ```prompt
-   Create a NocoBase 3 app in the my-app directory using SQLite.
-   When it is running, tell me the URL and login account.
-   ```
+- While NocoBase 3 is in beta, `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` applies only to this command so pnpm can install newly published releases. Pass `--template pro` or `--template enterprise` for commercial templates.
+- `config init` creates `config.yml` and your encryption key (excluded from Git); `config check` validates the setup; `pnpm dev` starts the dev server and prints the local URL.
 
-   The Agent checks your environment, creates the project, initializes configuration, starts the app, and returns the URL and default login credentials.
+## First sign-in
 
-### Use the CLI
+Open the printed URL in your browser (default `http://127.0.0.1:13000/main/`—**keep the trailing `/main/`**) and sign in with the initial administrator account:
 
-1. **Create the project and install dependencies**
+- Username: `nocobase`
+- Password: `admin123`
 
-   In the directory where you keep projects, run:
+![Default application home screen after first sign-in](/assets/manual/start/home.webp)
 
-   ```bash
-   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
-   ```
+> [!TIP] Before sharing or deploying
+> Change the default administrator password in Personal settings before exposing the app to others, and keep `secrets.keys` in `config.yml` safe.
 
-   NocoBase 3 is currently in beta. `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` applies to this command only and lets pnpm install newly published versions. Add `--template pro` or `--template enterprise` to use the Professional or Enterprise template.
-
-2. **Initialize configuration and start**
-
-   ```bash
-   cd my-app
-   pnpm nocobase config init --dialect sqlite
-   pnpm nocobase config check
-   pnpm dev
-   ```
-
-   - `config init`: generates local `config.yml` and application keys.
-   - `config check`: validates configuration the same way startup does and prints fixes if anything is wrong.
-   - `pnpm dev`: starts the development server and prints the `Local:` URL (keep this terminal running; closing it stops the app).
-
-## First sign-in and check
-
-Open the application URL in your browser (for example `http://127.0.0.1:13000/main/`, **keeping the trailing `/main/` path**) and sign in as the default administrator: username `nocobase`, password `admin123`.
-
-![Default application home page after first sign-in](/assets/manual/start/home.webp)
-
-Two reminders after signing in:
-
-- Change the default administrator password in personal settings before sharing the app with a team or exposing it to users.
-- `config.yml` holds database settings and `secrets.keys` application keys; it is ignored by Git and should be kept safe. For the full directory layout, see [Project structure](../../core/developing-apps/project-structure.md).
-
-**Done when**: you can sign in as the default administrator and see the application home page and left navigation menu.
+**Done when**: You sign in successfully and see the home page and left navigation bar.
 
 ## Next steps
 
-- Tour the default interface and built-in capabilities: [Understand the app interface](app-interface.md)
-- Start building your first business feature in plain language: [Build apps with a local Agent](../agent/local-agent.md)
+- Tour the four areas of the application UI: [Application interface](app-interface.md)
+- Build your first business feature with a coding agent: [Build your first business feature](first-feature.md)

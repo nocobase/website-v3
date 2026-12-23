@@ -118,5 +118,5 @@ For database changes, configuration updates, or plugin registration changes, ask
 ## Next steps
 
 - Trace a complete code walkthrough yourself: [Build your first feature](build-a-feature.md)
-- See end-to-end live UI acceptance examples in the User Guide: [Build apps with a local Agent](../../../manual/agent/local-agent.md), [Common prompts](../../../manual/agent/prompts.md)
+- See end-to-end live UI acceptance examples in the User Guide: [Build apps with a local Agent](../../../manual/start/first-feature.md), [Common prompts](../../../manual/agent/prompts.md)
 - Expose your finished business capabilities to external tools and Online Agents: [Application CLI client](../ai-and-cli/app-cli.md), [MCP integration](../ai-and-cli/mcp.md), [Online Agent integration](../ai-and-cli/online-agent.md)

@@ -5,7 +5,7 @@ metaDescription: Expose NocoBase 3 business APIs as MCP tools over stateless Str
 
 `@nocobase/app-plugin-agents` includes a stateless Streamable HTTP MCP Server at `<APP_BASE_PATH>/api/mcp`. Instead of registering one MCP tool per HTTP route, it exposes three meta-tools (`list_modules`, `list_actions`, and `invoke_action`) derived from the application's documented OpenAPI routes and CLI command catalog. Every invocation is dispatched internally as an ordinary HTTP request carrying the caller's API key, so route middleware, business permissions, and row-level policies run identically to direct API calls.
 
-For administrator toggles and user setup in **System settings › AI › MCP**, see [App CLI and MCP](../../../manual/foundation/agents/cli-and-mcp.md). For terminal automation, file uploads, and bundled coding-agent Skills, see [Application CLI client](app-cli.md).
+For administrator toggles and user setup in **System settings › AI › MCP**, see [App CLI and MCP](../../../manual/foundation/cli-and-mcp.md). For terminal automation, file uploads, and bundled coding-agent Skills, see [Application CLI client](app-cli.md).
 
 ## Enable and configure the MCP Server
 

@@ -56,9 +56,9 @@ config:
 | [認証](../foundation/authentication.md)（`/settings/authentication`） | メール／パスワード登録・ログイン切替、パスワード再設定、OAuth / SSO / LDAP 認証器 | 主要項目は即時、基盤項目は再起動後 |
 | [API キー](../foundation/api-keys.md)（`/settings/api-keys`） | 個人キーの最大／既定有効期限、「自分と同じ権限」許可、未使用時の自動無効化日数 | 即時反映 |
 | [通知](../foundation/notifications.md)（`/settings/notifications`） | アプリ内通知、メールチャネル・送信サービス、Webhook、SMS、ブラウザプッシュ | 即時反映 |
-| [メール](../foundation/mail/overview.md)（`/settings/mail`） | メールプロバイダー（OAuth / IMAP / SMTP）、自動同期間隔・バッチ設定 | 即時反映 |
-| [スケジュール](../foundation/schedules.md)（`/settings/schedules`） | 実行履歴の保持日数、スケジュールごとの最大保持件数 | 即時反映（バックエンド変更は再起動後） |
-| [AI › MCP](../foundation/agents/cli-and-mcp.md)（`/settings/mcp`） | アプリの MCP サーバー公開スイッチ、リクエスト制限、公開ツールの範囲 | 即時反映 |
+| [メール](../foundation/mail.md)（`/settings/mail`） | メールプロバイダー（OAuth / IMAP / SMTP）、自動同期間隔・バッチ設定 | 即時反映 |
+| [スケジュール](../foundation/schedules.md)（`/settings/automation/schedules`） | 実行履歴の保持日数、スケジュールごとの最大保持件数 | 即時反映（バックエンド変更は再起動後） |
+| [CLI と MCP](../foundation/cli-and-mcp.md)（`/settings/mcp`） | アプリの MCP サーバー公開スイッチ、リクエスト制限、公開ツールの範囲 | 即時反映 |
 | [監査ログ](../foundation/audit-logs.md)（`/settings/system/audit-logs`、Enterprise） | 監査ログの保持日数 | 即時反映 |
 
 専用画面がない一部の変更可能項目（`logging.level` や `concurrency.default` など）も `pnpm nocobase config set` でオンライン変更できます。オンラインで変更した値は、画面の **既定に戻す** または `pnpm nocobase config unset <パス>` でストア上書きを解除し下位レイヤーへ戻せます（**空文字を書き込んで消去しようとしないでください**）。
@@ -71,7 +71,7 @@ config:
 
 ### 4 層の設定元と 3 種類の権限
 
-設定は**左から右へ（優先度の低い順）**マージされ、右側が左側を上書きします。
+設定は**左から右へ**（優先度の低い順）マージされ、右側が左側を上書きします。
 
 1. **コード内の config（`server/config/*.ts`）**：出荷時の既定値と 3 種類の権限を定義します（運用側で制限を強めることはできますが、緩めることはできません）。
    - **起動項目（`bootstrap`）**：DB 接続前に確定が必要な基盤設定（`database`・`secrets`・`server`・`config`・`snowflake`）。**オンライン変更は常に不可**。

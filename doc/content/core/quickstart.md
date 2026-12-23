@@ -7,11 +7,11 @@ Create a NocoBase Core application and run it locally with a Coding Agent or the
 
 ## Prepare the environment
 
-- Node.js 24 or later, and pnpm 11 (see [Prepare the development environment](../manual/start/prepare-environment.md)).
+- Node.js 24 or later, and pnpm 11 (see [Prepare the development environment](../manual/start/create-and-start.md)).
 - To let a Coding Agent create and develop the app, at least one local Coding Agent installed and signed in, such as Claude Code, Codex, or Cursor.
 
 > [!WARNING] Windows users must use WSL
-> NocoBase 3 does not support installing or developing directly in Windows PowerShell or cmd. First install and open WSL (Ubuntu) by following [Prepare the development environment](../manual/start/prepare-environment.md). **Every step below—installing Node.js and pnpm, installing the Skill, running commands, and opening your Coding Agent (for Cursor, connect to WSL first)—must be done inside WSL.** Do not mix native Windows and WSL environments.
+> NocoBase 3 does not support installing or developing directly in Windows PowerShell or cmd. First install and open WSL (Ubuntu) by following [Prepare the development environment](../manual/start/create-and-start.md). **Every step below—installing Node.js and pnpm, installing the Skill, running commands, and opening your Coding Agent (for Cursor, connect to WSL first)—must be done inside WSL.** Do not mix native Windows and WSL environments.
 
 The examples below use SQLite, which requires no separate database server. To use PostgreSQL, MySQL, SQL Server, Oracle, or a commercial database, see [Create an app with a different database](developing-apps/database-configuration.md). To install commercial plugins or database drivers, [configure the commercial package registry](developing-apps/overview.md#configure-the-commercial-package-registry) first.
 

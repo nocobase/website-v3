@@ -23,17 +23,15 @@ metaDescription: "面向企业版多实例与高可用运维：使用集群就�
 
 ### 查看就绪总览与分级检查项
 
-![集群就绪检查主界面，顶部展示检查进度与三张环境快照卡片，下方按必须处理、建议确认和已通过列出阻断项及调整入口](/assets/manual/operations/cluster-readiness-overview.webp)
+![集群就绪检查主界面，标注就绪结论与检查进度、共享服务/配置同步/ID 生成快照以及分级阻断项与修复配置指引](/assets/manual/operations/cluster-readiness-overview-zh.webp)
 
-- **就绪结论与进度条**：页面顶部汇总当前是否满足集群条件（尚不满足、基本满足有项需确认、已满足），并给出 **必须处理**、**建议确认** 与 **已通过** 数量，点击数字或筛选标签即可过滤检查列表。
-- **全面覆盖阻断项**：内置检查项涵盖主数据库与辅助连接是否为 SQLite、文件表与默认磁盘是否落在本地磁盘、核心共享服务（缓存、并发锁、后台任务、队列、实时消息及启用时的消息代理）是否仍仅限本机（包含业务代码按名称显式选用的后端）、Snowflake `workerId` 是否仍为手动模式、是否缺少 `secrets.keys` 或 `app.publicOrigin`，以及动态配置同步与漂移问题。
-- **插件自动扩展检查**：已安装的其他企业版插件也会把各自的集群约束注册到这里。例如启用[审计日志](../../foundation/audit-logs.md)时，若审计导出落在本地文件系统磁盘会提示为 **必须处理**，若使用本地 `file` 传输会提示为 **建议确认**；展开任一待处理项即可看到调整说明与可复制的 `config.yml` 片段。
+1. **就绪结论与检查进度**：页面顶部汇总当前是否满足集群条件（尚不满足、基本满足有项需确认、已满足），并给出 **必须处理**、**建议确认** 与 **已通过** 数量，点击数字或筛选标签即可过滤检查列表。
+2. **环境快照卡片**：汇总共享服务、配置同步与 ID 生成三块核心运行态，点开抽屉即可查看明细和修复配置。
+3. **分级阻断项与修复指引**：内置检查涵盖主数据库与辅助连接是否为 SQLite、文件表与默认磁盘是否落在本地磁盘、核心共享服务是否仍仅限本机、Snowflake `workerId` 是否为手动模式、是否缺少 `secrets.keys` 或 `app.publicOrigin`，以及动态配置同步与漂移问题；其他已安装的企业版插件（如[审计日志](../../foundation/audit-logs.md)）也会自动注册各自检查项，展开即可复制 `config.yml` 修复片段。
 
 ### 检查共享服务明细、配置同步与 ID 生成
 
-总览下方的三张 **环境快照** 卡片汇总了集群最核心的三块运行态，并可一键打开明细抽屉：
-
-![核心共享服务明细抽屉，展开展示缓存等服务的当前适配器、用途、对应企业版插件包名与可复制的 config.yml 切换片段](/assets/manual/operations/cluster-readiness-services.webp)
+![核心共享服务明细抽屉，展开展示缓存服务的当前适配器、用途、对应企业版插件包名与可复制的 config.yml 切换片段](/assets/manual/operations/cluster-readiness-services-zh.webp)
 
 - **共享服务明细**：点开抽屉查看 Caching、Concurrency、Jobs、Queue、Realtime（以及启用时的 Message Broker）各自当前使用的后端、配置来源、用途与对应的企业版插件包名，并直接复制 `config.yml` 切换片段。
 - **配置存储与同步详情**：查看当前 `config.store.type`、`config.notifier.adapter`、最新配置修订号以及在线实例状态（是否有节点修订落后、应用报错或部署配置与环境变量不一致）。
@@ -69,7 +67,7 @@ metaDescription: "面向企业版多实例与高可用运维：使用集群就�
 | **Message Broker（消息代理）** | 事务内业务事件发布、外部系统集成 | `@nocobase/app-plugin-message-broker-rabbitmq` | 保留开源 `@nocobase/app-plugin-message-broker`，启动时校验交换机与队列是否存在 |
 | **Snowflake ID 自动分配** | 多实例并发生成数值型主键 ID | `@nocobase/app-plugin-snowflake-worker` | 通过默认服务端数据库自动分配 `0` 至 `31` 共 32 个 `workerId`，需保持各节点 NTP 时钟同步 |
 
-上述插件的注册顺序、完整 `config.yml` 契约与 `server/config/snowflake.ts` 替换细节，详见[开发 › 集群与分布式后端适配](../../../develop/app/engineering/cluster-adaptation.md)。
+上述插件的注册顺序与完整 `config.yml` 配置细节，详见[开发 › 多实例部署](../../../core/deployment/multi-instance-deployment.md)。
 
 ### 运行时配置同步与多节点一致性
 
@@ -139,4 +137,4 @@ database:
 - 在容器编排平台部署、滚动升级与 Helm 化：[Kubernetes 与 Helm 部署](kubernetes.md)
 - 理解 `config.yml` 分层、运行时配置库与密钥轮换：[应用配置](../configuration.md)
 - 单机部署基础与反向代理 HTTPS 配置：[生产部署](../deployment/overview.md)、[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)
-- 源码级分布式插件注册、完整后端配置与扩展 API：[开发 › 集群与分布式后端适配](../../../develop/app/engineering/cluster-adaptation.md)
+- 源码级多实例部署与分布式插件配置参考：[开发 › 多实例部署](../../../core/deployment/multi-instance-deployment.md)

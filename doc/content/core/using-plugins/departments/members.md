@@ -13,7 +13,7 @@ description: Integrate the Community edition Departments plugin, place its pages
 - **Users and system users**: in this article, a "user" is an account that represents a specific person, including requests that person makes with their own personal API key. Identities that do not represent a specific person, such as service accounts and system API keys, are called system users: they cannot join departments, have no memberships and never get records through department scopes.
 - **Enterprise edition**: data import, the org chart, reporting line management (direct superiors and the reporting chart) and the change log are provided by `@nocobase/app-plugin-department-pro`. For the import API, see [Import departments and members through the API](#import-departments-and-members-through-the-api-enterprise) in this article; for the rest, see [Org chart and reporting](org-chart-and-reporting.md).
 
-For what administrators and users do in the interface, see the [Departments and members user guide](../../../manual/foundation/departments/members.md).
+For what administrators and users do in the interface, see the [Organization user guide](../../../manual/foundation/organization.md).
 
 ### What the plugin provides and what your app does
 
@@ -407,7 +407,7 @@ The list shows every page and API unit. After a takeover, the copy in your app r
 
 ### Import departments and members through the API (Enterprise)
 
-Data import is provided by the Enterprise plugin `@nocobase/app-plugin-department-pro`, with APIs under `/api/departmentPro`; see [Org chart and reporting](org-chart-and-reporting.md#editions-and-prerequisites) to enable it. For importing in the interface, see [Data import](../../../manual/foundation/departments/org-chart-and-reporting.md#data-import); the import APIs' operationIds and error codes are listed under [API and error handling in Org chart and reporting](org-chart-and-reporting.md#api-and-error-handling).
+Data import is provided by the Enterprise plugin `@nocobase/app-plugin-department-pro`, with APIs under `/api/departmentPro`; see [Org chart and reporting](org-chart-and-reporting.md#editions-and-prerequisites) to enable it. For importing in the interface, see [Organization](../../../manual/foundation/organization.md); the import APIs' operationIds and error codes are listed under [API and error handling in Org chart and reporting](org-chart-and-reporting.md#api-and-error-handling).
 
 **Goal and prerequisites**: the HR system syncs newly formed departments and people every month. The accounts already exist in user management; the caller holds `department.manage` and can use a restricted API key granted only that action.
 

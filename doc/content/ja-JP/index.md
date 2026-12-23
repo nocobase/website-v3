@@ -1,6 +1,6 @@
 ---
 title: NocoBase 3 ドキュメント
-description: NocoBase は、企業が AI で業務システムを開発・運用するためのオープンソースプラットフォームです。人が要件を定義して意思決定を行い、エージェントがコードを書いて実行し、NocoBase がシステムの信頼性とプロセスの統制を支えます。
+description: NocoBase は、AI で業務システムを開発するためのオープンソース基盤です。認証、権限、組織構造、承認など 30 以上の企業向け共通機能を備え、Coding Agent による開発をより速く、より確実なものにします。
 ---
 
 <div class="doc-home-modules">
@@ -9,7 +9,7 @@ description: NocoBase は、企業が AI で業務システムを開発・運用
 
 ## [ガイド](manual/index.md)
 
-アプリ画面の構成、組み込み機能、システム設定、エージェントの使い方を解説します。
+アプリの起動、Coding Agent を使った業務開発、組み込み機能の設定、本番デプロイと運用を解説します。
 
 </section>
 
@@ -17,15 +17,15 @@ description: NocoBase は、企業が AI で業務システムを開発・運用
 
 ## [開発](core/index.md)
 
-エージェントは業務開発に専念、基盤はもう整っています。30 以上の共通機能と統一された規約を備え、単体で始めて独立して稼働できます。
+プロジェクト構造、フロントエンド／バックエンド API、プラグイン開発、個別カスタマイズのリファレンス。
 
 </section>
 
 <section class="doc-home-card">
 
-## [Studio](studio/index.md)
+## [NocoBase Studio](studio/index.md)
 
-エージェントが自律的に推進し、チームが全体を掌握します。
+企業全体で導入し、必要に応じて組み合わせる AI アプリ開発・デリバリープラットフォーム。
 
 </section>
 
@@ -33,25 +33,23 @@ description: NocoBase は、企業が AI で業務システムを開発・運用
 
 ## [実践ガイド](guides/build-reliable-enterprise-apps.md)
 
-実践ガイドに沿って、自分のアプリを構築します。
-
-</section>
-
-<section class="doc-home-card">
-
-## [FAQ](faq/index.md)
-
-導入や利用にあたっての疑問にお答えします。
+実際の業務シナリオに沿って、アプリ構築から本番稼働までを通して進めます。
 
 </section>
 
 </div>
 
+<div class="doc-home-faq">
+
+選定時の確認や、Vibe Coding・ローコード・NocoBase 2 との違いについては [FAQ](faq/index.md) をご覧ください。
+
+</div>
+
 <section class="doc-home-apps">
 
-## アプリ
+## NocoBase Apps
 
-NocoBase で作られたオープンソースの業務アプリ。すぐに使えて、必要に応じてカスタマイズも可能。
+NocoBase を基盤としたオープンソース業務アプリ。そのまま使えて、Coding Agent でいつでもカスタマイズできます。
 
 <div class="doc-home-modules">
 
@@ -59,7 +57,7 @@ NocoBase で作られたオープンソースの業務アプリ。すぐに使�
 
 ### [NocoCRM](apps/crm/index.md)
 
-営業 CRM。エージェントがリードと商談をフォローします。
+営業 CRM。業務エージェントがリードと商談をフォローします。
 
 </section>
 
@@ -67,7 +65,7 @@ NocoBase で作られたオープンソースの業務アプリ。すぐに使�
 
 ### [NocoITAM](apps/itam/index.md)
 
-IT 資産管理。エージェントがデバイス、調達、ライセンスの管理を支援します。
+IT 資産管理。業務エージェントがデバイス、調達、ライセンスを管理します。
 
 </section>
 
@@ -75,15 +73,7 @@ IT 資産管理。エージェントがデバイス、調達、ライセンス�
 
 ### [NocoSupport](apps/support/index.md)
 
-サポートチケット。エージェントがトリアージ、調査、返信の下書きを担当します。
-
-</section>
-
-<section class="doc-home-card doc-home-card-empty">
-
-### NocoReach
-
-コンテンツとグロース。エージェントがコンテンツ運用を支援します。ドキュメントは近日公開。
+サポートチケット。業務エージェントがトリアージ、調査、返信下書きを担当します。
 
 </section>
 

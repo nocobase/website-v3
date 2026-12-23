@@ -7,7 +7,7 @@ Each person connects their own mailbox. Once it is connected, NocoCRM shows the 
 
 ## Connect your mailbox
 
-The common mail services are built in and connect by IMAP/SMTP: Gmail, Yahoo, iCloud, Zoho, Fastmail, Tencent Exmail, Alibaba Mail and QQ Mail. To connect another mail service, or to sign in with a Google or Microsoft account, an administrator selects **Add Provider** on the **Providers** tab of **System settings › Mailboxes**. Signing in with a Google or Microsoft account also needs an OAuth client registered with Google or Microsoft first, whose redirect URL is the application's address followed by `/mail/oauth/callback`, such as `https://crm.example.com/main/mail/oauth/callback`.
+Before anyone can connect a mailbox, an administrator selects **Add Provider** on the **Providers** tab of **System settings › Mailboxes** and either enters the IMAP/SMTP servers of a mail service or sets up signing in with a Google or Microsoft account. Signing in with a Google or Microsoft account also needs an OAuth client registered with Google or Microsoft first, whose redirect URL is the application's address followed by `/mail/oauth/callback`, such as `https://crm.example.com/main/mail/oauth/callback`.
 
 To connect:
 

@@ -7,7 +7,7 @@ description: 把你的邮箱连接到 NocoCRM，在每个客户的记录上查�
 
 ## 连接你的邮箱
 
-系统内置了常用的邮件服务，通过 IMAP/SMTP 连接：Gmail、Yahoo、iCloud、Zoho、Fastmail、腾讯企业邮、阿里企业邮和 QQ 邮箱。要连接其他邮件服务，或者用 Google、Microsoft 账号登录，需要管理员在**系统设置 › 邮箱**的**服务商**标签页中**添加服务商**。用 Google 或 Microsoft 账号登录还需要先在 Google 或 Microsoft 注册一个 OAuth 客户端，回调地址是应用地址加上 `/mail/oauth/callback`，例如 `https://crm.example.com/main/mail/oauth/callback`。
+连接邮箱之前，需要管理员先在**系统设置 › 邮箱**的**服务商**标签页中**添加服务商**：可以填写邮件服务的 IMAP/SMTP 服务器地址，也可以设置用 Google 或 Microsoft 账号登录。用 Google 或 Microsoft 账号登录还需要先在 Google 或 Microsoft 注册一个 OAuth 客户端，回调地址是应用地址加上 `/mail/oauth/callback`，例如 `https://crm.example.com/main/mail/oauth/callback`。
 
 连接步骤：
 

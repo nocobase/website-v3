@@ -61,7 +61,7 @@ If port 13000 is taken, another port is used. With the demo data, you can also s
 
 Asset Steward and the background Agents need a model service; nothing else does. A new installation has none, so first add a model service with its key in **System settings › AI › Model services**, such as DeepSeek, OpenAI, Claude, Gemini or Qwen.
 
-Asset Steward, the background Agents and the AI helpers across the app use the system's default chat model, until you choose another model for one of them on its page in **Agent team › Agents**. Web search needs a model that can search, such as DeepSeek, OpenAI, Claude, Gemini or Qwen on the provider's official address; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
+Asset Steward, the background Agents and the AI helpers across the app use the system's default chat model, until you choose another model for one of them on its page in **Agents**. Web search needs a model that can search, such as DeepSeek, OpenAI, Claude, Gemini or Qwen on the provider's official address; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
 
 ## Before using it for real
 
@@ -69,20 +69,20 @@ A system for real use runs on a server with a new database and no demo data. Wha
 
 ### Describe your business
 
-1. In **System settings › Asset management settings › General**, set the currency, the time zone and the AI working language, and adjust the numbering rules and reminder thresholds if you need to. In **Flows** in the same settings, set who may approve purchase orders and disposals; by default it is the IT Asset Manager. See [Business settings](settings.md).
-2. In **Agent team › Agents**, click **Business guidance** and write down your company's rules: its size and offices, the standard kit for each role, replacement cycles, budgets, and what needs approval. Asset Steward and every Agent work by it; see [Business guidance](agents.md#business-guidance).
+1. In **System settings › Business settings**, set the currency, the time zone, the AI working language, and who may approve purchase orders and disposals, by default the IT Asset Manager. Adjust the reminder thresholds and numbering rules if you need to. See [Business settings](settings.md).
+2. In **System settings › AI › Business guidance**, write down your company's rules: its size and offices, the standard kit for each role, replacement cycles, budgets, and what needs approval. Asset Steward and every Agent work by it; see [Business guidance](agents.md#business-guidance).
 3. In **Reference data**, complete the categories, models, vendors, locations and departments, and set the onboarding kits for departments and positions; see [Reference data](master-data.md) and [People, joiners and leavers](people.md#onboarding-kits-and-preparing-joiners).
 
 ### Add members
 
-NocoITAM has no self-registration. In **System settings › Users**, create accounts or send invitations for the IT team, and give them the **IT Asset Manager** or **IT Support** role; see [Roles and permissions](roles-and-permissions.md). Employees do not need accounts; they are recorded as people in **Reference data › People**.
+Self-registration is off by default. In **System settings › Users**, create accounts or send invitations for the IT team, and give them the **IT Asset Manager** or **IT Support** role; see [Roles and permissions](roles-and-permissions.md). Employees do not need accounts; they are recorded as people in **Reference data › People**.
 
 ### Connect device management platforms
 
-If you manage computers and phones with Microsoft Intune or Jamf Pro, connect them in **System settings › Asset management settings › MDM**. Once connected, the system syncs the device list every night and matches it with the register by serial number, and devices that disagree appear in **MDM review**; see [Connect Intune and Jamf](device-sync.md).
+If you manage computers and phones with Microsoft Intune or Jamf Pro, connect them in **System settings › Business settings › MDM**. Once connected, the system syncs the device list every night and matches it with the register by serial number, and devices that disagree appear in **MDM review**; see [Connect Intune and Jamf](device-sync.md).
 
 ### Import data
 
 To bring in your existing register, [import CSV files](import-and-export.md) in each list. Related records are entered by name, so import the reference data first, such as locations, departments, people and models, and then devices, stock and entitlements.
 
-People whose hire date is more than 30 days before they are entered are recorded as existing employees and do not go through onboarding. Once your assets are in, risks such as expiry dates, over-allocation and low stock appear in **Needs attention** on the [To-dos](workbench-and-reports.md) page.
+People whose hire date is more than 30 days before they are entered are recorded as existing employees and do not go through onboarding. Once your assets are in, risks such as expiry dates, over-allocation and low stock appear in **Needs attention** on the [Workbench](workbench-and-reports.md#needs-attention).

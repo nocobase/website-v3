@@ -3,7 +3,7 @@ title: MDM difference follow-up
 description: After each sync from MDM, MDM difference follow-up turns the places where the register and MDM disagree into a plan, for the people responsible to confirm and carry out.
 ---
 
-The [MDM review](device-sync.md#mdm-review) lists the devices on which the register and MDM disagree, and MDM difference follow-up works out for you, device by device, how to handle each one. Devices whose user in MDM differs from the register go to the device's owner; records that are only in MDM and not on the register, and devices with no owner, go to the IT Asset Managers. Every item comes with a reason, and anything it is unsure of is left for a person to judge. It uses the `device-sync` skill and follows the [business guidance](agents.md#business-guidance). Its model, skills and instructions are set on its page in **Agent team › Agents**; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
+The [MDM review](device-sync.md#mdm-review) lists the devices on which the register and MDM disagree, and MDM difference follow-up works out for you, device by device, how to handle each one. Devices whose user in MDM differs from the register go to the device's owner; records that are only in MDM and not on the register, and devices with no owner, go to the IT Asset Managers. Every item comes with a reason, and anything it is unsure of is left for a person to judge. It uses the `device-sync` skill and follows the [business guidance](agents.md#business-guidance). Its model, skills and instructions are set on its page in **Agents**; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
 
 **When it runs**: after every complete sync from MDM (the **After an MDM sync** trigger, which covers the nightly sync at 01:30 and clicking **Sync now**); for the switches, see [Automatic triggers](agents.md#automatic-triggers). It does not run when a sync stops part way. You can also start it by hand at any time: when a tab of the MDM review has no follow-up card yet, click **MDM difference follow-up** next to the tab's description; when there is a card, click **Run again** on it. A run you start by hand sorts things out for you only; if you are an IT Asset Manager, it also sorts out again the shared part for all the IT Asset Managers.
 
@@ -12,9 +12,9 @@ The [MDM review](device-sync.md#mdm-review) lists the devices on which the regis
 - **Your devices**: differences on the devices you own.
 - **For the asset managers**: records only in MDM and devices with no owner. Each IT Asset Manager gets their own copy.
 
-![A follow-up plan on the MDM review](/assets/apps/itam/mdm-review-plan.png)
+![A follow-up plan on the MDM review](/assets/apps/itam/mdm-review-plan.webp)
 
-Each plan is one item in your inbox; open it, and the matching tab of the MDM review appears beside it. In the MDM review's list, the rows a plan covers carry a ✨ mark. Hover over it to see "Asset Steward suggests: …" and the reason, and the suggested operation becomes a button on that row.
+Each plan is one item in [To decide](inbox.md#to-decide); open it, and the matching tab of the MDM review appears beside it. In the MDM review's list, the rows a plan covers carry a ✨ mark. Hover over it to see "Asset Steward suggests: …" and the reason, and the suggested operation becomes a button on that row.
 
 Steps in a plan that can be carried out directly:
 
@@ -31,7 +31,7 @@ Anything that needs checking first, has to be handled in MDM (such as enrolling 
 **Handle a plan**:
 
 1. Check each step; click **Show details** to see its parameters, and untick the steps you do not want to carry out.
-2. Click **Carry out N steps**, and the ticked steps are carried out as you, with your permissions. Or click **Decline** to set the plan aside as **Not now**.
+2. Click **Carry out N steps**, and the ticked steps are carried out as you, with your permissions. Or click **Not now** to set the plan aside.
 3. Handle the remaining items as **For a person to handle** describes.
 
 You can also skip the plan and act directly on the rows of the MDM review. Once an item disappears from the list, the matching step in the plan is marked **Settled** and is no longer carried out; when every item is handled, the plan closes itself as **All settled**. A step you unticked earlier can be ticked again and carried out on the same card, as long as its device is still in the list.

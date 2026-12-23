@@ -23,6 +23,6 @@ Describe the fault first, then select **Repair diagnosis**: Asset Steward tidies
 
 **Complete the repair.** When the device is back, select **Complete repair**, record the result (Repaired, Unrepairable, Replaced or Cancelled), the cost and notes, and choose where the device goes afterwards: back to its status before the repair (its previous user, borrower or stock), or to pending disposal. You can upload the repair report or invoice, and AI fills in the result, cost and notes; it warns you if the document is about a different device.
 
-The repair's owner completes it. When the owner is away or has left, IT Asset Managers and administrators can complete it too. Repairs in progress appear in the **In repair** column on the [To-dos](workbench-and-reports.md#to-dos) page, and show how many days they are overdue once past the expected return date.
+The repair's owner completes it. When the owner is away or has left, IT Asset Managers and administrators can complete it too. Repairs in progress appear in the **In repair** column on the [Workbench](workbench-and-reports.md#workbench) page, and show how many days they are overdue once past the expected return date.
 
 A repair created by mistake can be deleted, and the device goes back to its status before the repair; only IT Asset Managers and administrators may delete repairs. Repair records are summarised in **Repairs** in [Reports](workbench-and-reports.md#reports), with failure rates by model and performance by vendor.

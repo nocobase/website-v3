@@ -16,8 +16,10 @@ General capabilities such as permissions, agents, notifications and scheduled ta
 | Authentication, users and API keys | Sign-in, the IT team's accounts and personal API keys |
 | Authorization (permission sets, record access rules) | The two business roles, record and field permissions, page grants, and the role settings page |
 | Agents plugin | Asset Steward, conversations, skills, model services, usage, and the commands NocoITAM gives agents |
-| Notification plugins | In-app notifications and the inbox |
-| Lifecycle library | The statuses and transitions of devices, purchase orders, repairs, audits and disposals, and the flowcharts on the Flows settings page |
+| Approvals plugin | Approvals of purchase orders and disposals, and the page that manages approvals |
+| Notification plugins | The inbox, other notification channels and the notification settings |
+| Table settings plugin | Each person's own columns, sort and default filter on the main lists |
+| Lifecycle library | The statuses and transitions of devices, purchase orders, repairs, audits and disposals |
 | Scheduled tasks | The nightly MDM sync, employment status update, daily maintenance and monthly depreciation |
 | File and i18n plugins | Attachments, model pictures, the documents the AI reads, and the 12 interface languages |
 | Database Explorer | Read-only browsing of the application's tables |
@@ -35,7 +37,7 @@ NocoITAM's own code lives mainly here:
 ```text
 client/
   routes.ts                    Routes and menus of all pages
-  pages/itam/                  Pages: To-dos, list and detail pages of each record type, reports, Agents, business guidance, settings
+  pages/itam/                  Pages: Workbench, To decide, list and detail pages of each record type, reports, Agents, business guidance, settings
   components/itam/             NocoITAM components: page header, data table, detail page, forms, AI cards and more
   components/ui/               shadcn/ui primitives, added only with the CLI
   lib/itam/                    API calls, field metadata, formatting and more
@@ -48,6 +50,7 @@ server/
   routes/itam/                 /api/itam/* APIs; http.ts holds the shared authentication and error handling
   routes/itam/agent-commands.ts  The itam commands agents call (/api/assistant/*)
   lifecycles/                  Status transition definitions of devices, purchase orders, repairs, audits and disposals
+approvals/                     Approval flows of purchase orders and disposals
 ai/skills/                     SKILL.md of the seven built-in method skills
 database/main/migrations/      Database migrations
 database/main/seeds/           Initial data: settings, categories, models, software products, locations, departments, onboarding kits and the two roles

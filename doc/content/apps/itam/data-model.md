@@ -47,7 +47,7 @@ General conventions:
 | --- | --- | --- |
 | `purchaseOrders` | Purchase orders | `orderNo`, `reason`, `ownerId` (owner), `departmentId`, `vendorId`, `neededBy`, `expectedAt`; `status`: `draft` draft, `pendingApproval` pending approval, `approved` approved, `rejected` rejected, `ordered` ordered, `partiallyReceived` partly received, `completed` completed, `cancelled` cancelled; cost field `estimatedTotal` |
 | `purchaseOrderLines`, `purchaseReceipts` | Purchase lines and each delivery | For lines, `itemType`, `modelId` or `softwareProductId`, `quantity`, `receivedQuantity`, cost field `unitPrice`; the devices, stock or entitlements a delivery creates |
-| `approvals` | Approvals of purchase orders and disposals | `subjectType`, `subjectId`, `amount`, `approverIds`, `status`: `pending`, `approved`, `rejected`, `withdrawn`; `comment` |
+| `approvals` | Approvals of purchase orders and disposals. The Approvals plugin runs them, and each result is written to this table as well | `subjectType`, `subjectId`, `amount`, `approverIds`, `status`: `pending`, `approved`, `rejected`, `withdrawn`; `comment` |
 | `repairs` | Repairs | `repairNo`, `deviceId`, `method`, `vendorId`, `faultCategory`, `faultDescription`, `result`: `inProgress`, `repaired`, `unrepairable`, `replaced`, `cancelled`, `scrapped`; the quote and the repair-or-replace suggestion; cost fields `cost`, `quoteAmount` |
 | `auditTasks`, `auditItems` | Audit tasks and the result for each device | For tasks, `scope`, `executorIds`, `status`; for items, the location, user and status on the register and as found, `result` and `resolution` |
 | `disposals`, `disposalDevices` | Disposals and the devices in them | `disposalNo`, `method`, `reason`, `status`: `draft`, `pendingApproval`, `approved`, `rejected`, `executed`; recipient, data wiping method; cost fields `bookValueTotal`, `proceeds`, `expenses` |
@@ -60,13 +60,13 @@ General conventions:
 | `changeLogs` | Field-level changes: old and new values |
 | `allocations` | Every period of an assignment, loan, transfer or return |
 | `attachmentLinks`, `itamFiles` | Links between attachments and records, and file information; the file content is kept in storage by the File plugin |
-| `reminders` | The "Needs attention" reminders on To-dos, recalculated by the daily maintenance |
+| `reminders` | The "Needs attention" reminders on the Workbench, recalculated by the daily maintenance |
 
 **Other tables**
 
 | Table | Content |
 | --- | --- |
-| `itamSettings` | Settings as key-value pairs: the asset management settings, the business guidance, the agents' switches |
+| `itamSettings` | Settings as key-value pairs: the business settings, the business guidance, the agents' switches |
 | `numberSequences` | The current sequence of each kind of number |
 | `managedDevices`, `deviceSyncRuns` | Device records reported by MDM platforms (linked to register devices), and each sync |
 | `deviceSyncConnections`, `deviceSyncDismissals`, `deviceSyncExemptions` | MDM connections saved on the page (secrets encrypted), ignored differences, and devices not to be managed |
@@ -75,7 +75,7 @@ General conventions:
 | `receiptRuns`, `onboardingRuns` | Each reading for receiving from delivery notes, and each run choosing equipment for a joiner |
 | `demoRecords` | Records created by the demo data, used to delete them when it is cleared |
 
-Users, roles, conversations, skills, model services, notifications, scheduled tasks and lifecycle transitions are stored and managed by NocoBase plugins and are not in the tables above.
+Users, roles, conversations, skills, model services, approval flows, notifications, table settings, scheduled tasks and lifecycle transitions are stored and managed by NocoBase plugins and are not in the tables above.
 
 ## Change the data model
 
@@ -105,4 +105,4 @@ For how to write migrations, see [Create tables and initialize data](../../core/
 
 **Change statuses and transitions**: the lifecycles are defined in `server/lifecycles/`. Existing records refer to version 1 of a definition, so do not change it; to change statuses, transitions or conditions, add a new version and have new records use it.
 
-**Add a table**: write a migration that creates the table, write a service in `server/providers/itam/` to read and write it, and add APIs in `server/routes/itam/` that do their own sign-in and permission checks. When it is a new kind of business object, also add it to `collections.ts`, to the operations the role settings page can grant (`client/pages/settings/permission-workspace.ts`), and to every language file. Changes like this touch many places, so we recommend handing them to a coding agent and having it follow an existing kind of object as the model, using `AGENTS.md` to find everything that needs adding.
+**Add a table**: write a migration that creates the table, write a service in `server/providers/itam/` to read and write it, and add APIs in `server/routes/itam/` that do their own sign-in and permission checks. When it is a new kind of business object, also add it to `collections.ts`, from which the role settings page lists the operations it can grant, and to every language file. Changes like this touch many places, so we recommend handing them to a coding agent and having it follow an existing kind of object as the model, using `AGENTS.md` to find everything that needs adding.

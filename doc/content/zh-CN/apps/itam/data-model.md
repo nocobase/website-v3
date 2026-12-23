@@ -45,9 +45,9 @@ description: NocoITAM 的数据表、主要字段和取值，记录之间如何�
 
 | 表 | 内容 | 主要字段 |
 | --- | --- | --- |
-| `purchaseOrders` | 采购单 | `orderNo`、`reason`、`ownerId` 负责人、`departmentId`、`vendorId`、`neededBy`、`expectedAt`；`status`：`draft` 草稿、`pendingApproval` 审批中、`approved` 已批准、`rejected` 已拒绝、`ordered` 已下单、`partiallyReceived` 部分到货、`completed` 已完成、`cancelled` 已取消；成本字段 `estimatedTotal` |
+| `purchaseOrders` | 采购单 | `orderNo`、`reason`、`ownerId` 负责人、`departmentId`、`vendorId`、`neededBy`、`expectedAt`；`status`：`draft` 草稿、`pendingApproval` 审批中、`approved` 已通过、`rejected` 已驳回、`ordered` 已下单、`partiallyReceived` 部分到货、`completed` 已完成、`cancelled` 已取消；成本字段 `estimatedTotal` |
 | `purchaseOrderLines`、`purchaseReceipts` | 采购明细和每次到货 | 明细的 `itemType`、`modelId` 或 `softwareProductId`、`quantity`、`receivedQuantity`、成本字段 `unitPrice`；到货生成的设备、库存或授权 |
-| `approvals` | 采购单和报废单的审批 | `subjectType`、`subjectId`、`amount`、`approverIds`、`status`：`pending`、`approved`、`rejected`、`withdrawn`；`comment` |
+| `approvals` | 采购单和报废单的审批。审批由审批插件运行，结果同时写入这张表 | `subjectType`、`subjectId`、`amount`、`approverIds`、`status`：`pending`、`approved`、`rejected`、`withdrawn`；`comment` |
 | `repairs` | 维修单 | `repairNo`、`deviceId`、`method`、`vendorId`、`faultCategory`、`faultDescription`、`result`：`inProgress`、`repaired`、`unrepairable`、`replaced`、`cancelled`、`scrapped`；报价和修还是换的建议；成本字段 `cost`、`quoteAmount` |
 | `auditTasks`、`auditItems` | 盘点任务和每台设备的盘点结果 | 任务的 `scope`、`executorIds`、`status`；明细的账面与实际位置、使用人和状态，`result` 与 `resolution` |
 | `disposals`、`disposalDevices` | 报废单和其中的设备 | `disposalNo`、`method`、`reason`、`status`：`draft`、`pendingApproval`、`approved`、`rejected`、`executed`；接收方、数据清除方式；成本字段 `bookValueTotal`、`proceeds`、`expenses` |
@@ -60,13 +60,13 @@ description: NocoITAM 的数据表、主要字段和取值，记录之间如何�
 | `changeLogs` | 字段级的变更：旧值和新值 |
 | `allocations` | 分配、借出、调拨、归还的每个期间 |
 | `attachmentLinks`、`itamFiles` | 附件与记录的关联，以及文件信息；文件内容由文件插件保存在存储中 |
-| `reminders` | 待办中“需要关注”的提醒，由每日维护重新计算 |
+| `reminders` | 工作台中“需要关注”的提醒，由每日维护重新计算 |
 
 **其他数据表**
 
 | 表 | 内容 |
 | --- | --- |
-| `itamSettings` | 键值形式的设置：资产管理设置的各项、业务指导、Agent 开关 |
+| `itamSettings` | 键值形式的设置：业务设置的各项、业务指导、Agent 开关 |
 | `numberSequences` | 各类编号的当前序号 |
 | `managedDevices`、`deviceSyncRuns` | MDM 平台上报的设备记录（关联到台账设备），以及每次同步 |
 | `deviceSyncConnections`、`deviceSyncDismissals`、`deviceSyncExemptions` | 在页面上保存的 MDM 连接（密钥加密），忽略的差异，以及不需要纳管的设备 |
@@ -75,7 +75,7 @@ description: NocoITAM 的数据表、主要字段和取值，记录之间如何�
 | `receiptRuns`、`onboardingRuns` | 按送货单入库的每次读取，以及为新人挑选设备的每次运行 |
 | `demoRecords` | 演示数据创建的记录，清除时据此删除 |
 
-用户、角色、对话、技能、模型服务、通知、定时任务和生命周期流转的数据由 NocoBase 插件保存和管理，不在上表中。
+用户、角色、对话、技能、模型服务、审批流程、通知、表格设置、定时任务和生命周期流转的数据由 NocoBase 插件保存和管理，不在上表中。
 
 ## 修改数据模型
 
@@ -105,4 +105,4 @@ description: NocoITAM 的数据表、主要字段和取值，记录之间如何�
 
 **改状态和流转**：生命周期定义在 `server/lifecycles/` 中。已有记录引用了第 1 版定义，所以不要修改它；要改状态、流转或条件，新增一个版本，让新记录使用它。
 
-**加一张表**：写迁移建表，在 `server/providers/itam/` 中写服务负责读写，在 `server/routes/itam/` 中加接口并自己做登录和权限检查。是一类新的业务对象时，还要把它加到 `collections.ts`、角色设置页可授权的操作中（`client/pages/settings/permission-workspace.ts`）和各语言文件中。这类改动涉及面较广，建议交给编程 Agent，让它以现有的某类对象为样板，按 `AGENTS.md` 找出所有要补的地方。
+**加一张表**：写迁移建表，在 `server/providers/itam/` 中写服务负责读写，在 `server/routes/itam/` 中加接口并自己做登录和权限检查。是一类新的业务对象时，还要把它加到 `collections.ts` 和各语言文件中，角色设置页据此列出可授权的操作。这类改动涉及面较广，建议交给编程 Agent，让它以现有的某类对象为样板，按 `AGENTS.md` 找出所有要补的地方。

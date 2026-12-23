@@ -1,22 +1,32 @@
 ---
 title: Business settings
-description: "NocoITAM's business settings for administrators: currency, time zone, AI working language, reminder thresholds, numbering rules, approvers and scheduled tasks."
+description: "NocoITAM's business settings for administrators: currency, time zone, AI working language, approvers, reminder thresholds and numbering rules, and where to find the other settings."
 ---
 
-NocoITAM's business settings are under **Business configuration** on the **System settings** home page: **Asset management settings** has three tabs, **General**, **MDM** and **Flows**. By default, IT Asset Managers and IT Support can both view and change them.
+**System settings › Business settings** adapts NocoITAM to the way your company works; changes apply to everyone. The gear button at the top right opens System settings. Business settings has four tabs, **General**, **Reminder thresholds**, **Numbering rules** and **MDM**. By default, IT Asset Managers and IT Support can both view and change them.
 
-**General › General**
+## General
+
+![The General tab of Business settings](/assets/apps/itam/settings.webp)
 
 | Setting | What it does |
 | --- | --- |
 | **Currency** | The default currency of new records, as a currency code such as `CNY` or `USD` |
 | **Time zone** | Scheduled tasks run in this time zone, and the AI uses it to tell today's date; enter a time zone name such as `Asia/Shanghai` |
 | **Date format** | How dates are displayed, such as `YYYY-MM-DD` |
-| **AI working language** | The language of what the AI writes in the background: Follow the system default, 中文（简体） or English. See [Models, skills and instructions](agents.md#models-skills-and-instructions) |
+| **AI working language** | The language of what the AI writes in the background: Follow the system default, 中文（简体） or English. See [AI working language](agents.md#ai-working-language) |
 
 The initial values depend on the system's default language: CNY and Shanghai time for Chinese, US dollars and US Eastern time for other languages.
 
-**General › Reminder thresholds**: the days and ratios that the reminders and figures on [To-dos](workbench-and-reports.md) use.
+### Who may approve
+
+**Who may approve purchases** and **Who may approve disposals** decide which approvers a requester can choose when submitting for approval. Choose by **Roles**, by **People**, or both, and meeting either is enough; with neither chosen, everyone with the approval permission can be chosen. The default is IT Asset Manager.
+
+The card lists the approvers who can be chosen now. An approver must be active and hold the approval permission. A change affects only requests created afterwards; existing requests, drafts included, keep the range from when they were created.
+
+## Reminder thresholds
+
+The days and ratios that the reminders and figures on the [Workbench](workbench-and-reports.md#needs-attention) use:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -30,30 +40,33 @@ The initial values depend on the system's default language: CNY and Shanghai tim
 | **Days to ready a joiner’s device** | 3 | The days needed after a device is returned or delivered to wipe it, install the system and label it; onboarding uses this to judge whether there is enough time |
 | **Purchase lead time (days)** | 7 | The days from ordering to delivery; the latest order date for an onboarding gap is worked back from this |
 
-**General › Numbering rules**: the **Prefix**, **Width** and **Start** of device numbers, purchase order numbers, disposal numbers and repair numbers. The default prefixes are `DE-`, `PO-`, `DP-` and `RP-`, with 6 digits starting from 1, such as `DE-000001`.
+## Numbering rules
 
-**General › AI assistant**
+Set the **Prefix**, **Width** and **Start** of device, purchase order, disposal and repair numbers. The default prefixes are `DE-`, `PO-`, `DP-` and `RP-`, with 6 digits starting from 1, such as `DE-000001`.
 
-| Setting | Default | What it does |
-| --- | --- | --- |
-| **Onboarding suggestions** | On | The onboarding owner can click **Choose** on a joiner's **Onboarding** card, and Asset Steward chooses devices, accessories and entitlements from stock and explains why. When it is off, preparation can only be done in a conversation. |
+Start is the minimum for the next number; lowering it does not restart the sequence.
 
-**MDM**: connect Intune and Jamf Pro and set the review rules; see [Connect Intune and Jamf](device-sync.md).
+## MDM
 
-**Flows**: one tab each for purchases, repairs, stocktakes, disposals and devices, with a flowchart of every step from start to finish. The flows are defined by the system and can only be viewed here, and who may take each step is also enforced by the system.
+Connect Intune and Jamf Pro and set the review rules; see [Connect Intune and Jamf](device-sync.md).
 
-The purchase and disposal tabs also have **Who may approve**: by **Roles**, by **People**, or both, and meeting either is enough; with neither chosen, everyone with the approval permission can be chosen. The default is IT Asset Manager. When submitting for approval, the requester chooses the approver from this range, and the approver must be active and hold the approval permission. A change affects only requests created afterwards; existing requests, drafts included, keep the range from when they were created.
+## Where to find the other settings
 
-The agents' switches, models, skills and instructions, the **Ask box at the bottom of pages** switch and how receiving from delivery notes is doing are on the [Agents page](agents.md#the-agents-page), not in these settings.
+| What you want to set | Where |
+| --- | --- |
+| Members, roles and permissions | **Users** and **Roles & permissions** in System settings; see [Roles and permissions](roles-and-permissions.md) |
+| Model services, skills, business guidance and usage | **AI** in System settings; see [Agents](agents.md) |
+| The agents' switches, models, skills and instructions, and the **Ask box at the bottom of pages** | The [Agents page](agents.md#the-agents-page) in the menu |
+| Notification channels, templates and the sending log | **Notifications** in System settings; see [Inbox](inbox.md#inbox) |
+| Switching approvals off, or unblocking a stuck request | **Approvals** in System settings; see [Approval for purchase orders](purchases.md#manage-approvals) |
+| Theme, logo and interface style | **Appearance** in System settings |
+| Seeing how scheduled tasks ran | **Schedules** in System settings |
 
-**Related items elsewhere in System settings**
-
-- **System settings › Notifications**: the templates and send log of the in-app notifications NocoITAM sends.
-- **System settings › Schedules**: NocoITAM has four tasks that run every night. They need no configuration, and you can see the result of every run here.
+NocoITAM has four business tasks that run on a schedule and need no configuration:
 
 | Task | When | What it does |
 | --- | --- | --- |
 | **Device sync** | Every day at 01:30 | Pulls the device list from the connected MDM platforms and links register devices by serial number |
 | **People employment status update** | Every day at 01:50 | Joiners whose start date has come become active; people whose leave date has come are marked as left |
-| **Asset daily maintenance** | Every day at 02:00 | Rolls the expiry dates of auto-renewing subscriptions forward, releases lapsed reservations, and recalculates the "Needs attention" reminders on To-dos |
+| **Asset daily maintenance** | Every day at 02:00 | Rolls the expiry dates of auto-renewing subscriptions forward, releases lapsed reservations and sends notifications of overdue loans |
 | **Asset monthly depreciation** | 03:00 on the 1st of every month | Recalculates each device's book value and accumulated depreciation by its depreciation method |

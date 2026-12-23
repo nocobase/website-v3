@@ -35,7 +35,7 @@ When the demo data is added, if the business time zone is still at its initial v
 
 ## Demo accounts
 
-The administrator account's username is `nocobase` and its password is `admin123`. When installed with Docker, the administrator is `admin`, with the password the installer shows at the end. In the demo data, this account is also an IT Asset Manager who owns some of the purchases, repairs, disposals and audits, so its To-dos page has work in it too.
+The administrator account's username is `nocobase` and its password is `admin123`. When installed with Docker, the administrator is `admin`, with the password the installer shows at the end. In the demo data, this account is also an IT Asset Manager who owns some of the purchases, repairs, disposals and audits, so its Workbench has work in it too.
 
 The demo data also creates the following IT accounts. Each account's password is its username followed by `123`.
 

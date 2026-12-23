@@ -1,18 +1,18 @@
-/* Partner & Find a Partner pages — aligned with the homepage & Studio type scale and restrained hairline layout. */
+/* Partner & Find a Partner pages — subpage type scale from product-detail.css (same as Studio) and restrained hairline layout. */
 .pt-page { padding-bottom: 96px; }
 .pt-page h1, .pt-page h2, .pt-page h3 { font-weight: 500; color: var(--ink); }
 .pt-page h2 { font-size: var(--nb-section-size); line-height: 1.36; letter-spacing: -.016em; text-wrap: balance; }
 .pt-page h2:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
 .pt-page h3 { font-size: var(--nb-item-size); line-height: 1.45; }
 
-/* Intro (matches .nb-intro on homepage: title left, 2-line pitch right, actions under title) */
-.pt-intro { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5%; align-items: center; padding: clamp(76px, 9vw, 138px) 0 62px; }
-.pt-intro h1 { font-size: clamp(36px, 3.55vw, 48px); letter-spacing: -.033em; font-weight: 450; line-height: 1.12; }
-:lang(zh) .pt-intro h1 { font-size: clamp(34px, 3.32vw, 44px); font-weight: 500; line-height: 1.24; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere; }
+/* Intro (matches .ss-intro on Studio: one size below the homepage title; pitch right, actions under title) */
+.pt-intro { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5%; align-items: center; padding: 72px 0 50px; }
+.pt-intro b { color: var(--brand); font-size: 14px; font-weight: 550; }
+.pt-intro h1 { margin-top: 10px; font-size: var(--nb-detail-size); letter-spacing: -.025em; line-height: 1.3; }
+:lang(zh) .pt-intro h1 { word-break: keep-all; overflow-wrap: anywhere; }
 .pt-intro h1 span { display: block; text-wrap: balance; }
 .pt-intro h1 span + span { color: var(--brand); }
 .pt-pitch { max-width: 480px; font-size: var(--nb-body-size); color: var(--ink-2); line-height: 1.7; text-wrap: pretty; }
-@media (max-height: 900px) and (min-width: 851px) { .pt-intro { padding-block: clamp(40px, calc(44vh - 266px), 9vw) clamp(32px, calc(13vh - 55px), 62px); } }
 .pt-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .pt-actions .btn, .pt-form .btn { font-size: 14px; height: 40px; gap: 7px; padding-inline: 15px; }
 
@@ -175,8 +175,6 @@ ol.pt-side li p { grid-column: 2; }
 @media (max-width: 850px) {
   .pt-page { padding-bottom: 12px; }
   .pt-intro { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 52px 0 36px; }
-  .pt-intro h1 { font-size: clamp(28px, 8.6vw, 42px); }
-  :lang(zh) .pt-intro h1 { font-size: clamp(27px, 8vw, 38px); }
   .pt-pitch { max-width: 600px; }
   .pt-actions { margin-top: 0; }
   .pt-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }

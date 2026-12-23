@@ -60,7 +60,7 @@ CC 受信者は承認申請を閲覧し（フィールドは CC ノードのフ�
 
 ## カスタム承認操作を追加する
 
-組み込みの操作で足りない場合は、コードで独自の操作を登録できます。コミュニティ版とプロフェッショナル版の両方で使えます。経費精算を例にします。財務承認のとき、財務担当は承認申請全体を差し戻さずに、先に承認したマネージャーに確認したいとします。サンプルアプリ [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim) はコミュニティ版のアプリで、npm で公開されている `@nocobase/app-plugin-approvals` だけに依存し、このために 2 つの操作を登録しています。
+組み込みの操作で足りない場合は、コードで独自の操作を登録できます。コミュニティ版とプロフェッショナル版の両方で使えます。経費精算を例にします。財務承認のとき、財務担当は承認申請全体を差し戻さずに、先に承認したマネージャーに確認したいとします。サンプルアプリ [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim) はコミュニティ版のアプリで、npm で公開されている `@nocobase/app-plugin-approvals` だけに依存し、このために 2 つの操作を登録しています。
 
 - **Request info**（補足説明の依頼、`expense.requestInfo`）: 財務承認で処理待ちの処理者が、タスクカードの **More** から、このラウンドで前のステップをすでに処理した人を選び、質問を書きます。
 - **Answer request**（依頼に回答、`expense.answerInfo`）: 質問された人が承認申請のヘッダーから質問ごとに 1 回回答します。質問した人のタスクがまだ処理待ちであることが条件です。「Request info」とスイッチを共有します。
@@ -71,11 +71,11 @@ CC 受信者は承認申請を閲覧し（フィールドは CC ノードのフ�
 
 ![マネージャーが回答すると、質問と回答が財務のステップのアクティビティに表示される](/assets/manual/foundation/approvals/custom-action-activity.webp)
 
-カスタム操作は 3 つの部分で構成されます。サーバー側で操作のロジックを登録し、クライアント側でボタンを登録し、承認のバージョンでノードに対して有効にします。サンプルアプリの実行手順は [README](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/README.MD) を参照してください。
+カスタム操作は 3 つの部分で構成されます。サーバー側で操作のロジックを登録し、クライアント側でボタンを登録し、承認のバージョンでノードに対して有効にします。サンプルアプリの実行手順は [README](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/README.MD) を参照してください。
 
 ### サーバー側で操作を登録する
 
-アプリまたはプラグインのサーバー側 Provider の `boot()` で通知イベントと操作を登録します。以下はサンプルの [`server/providers/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/server/providers/expense-feedback.ts) からの抜粋で、「Request info」とその通知イベントだけを残しています。
+アプリまたはプラグインのサーバー側 Provider の `boot()` で通知イベントと操作を登録します。以下はサンプルの [`server/providers/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/server/providers/expense-feedback.ts) からの抜粋で、「Request info」とその通知イベントだけを残しています。
 
 ```ts
 import type { Application } from '@nocobase/app-server/application';
@@ -178,7 +178,7 @@ export default class ExpenseFeedbackProvider extends ServiceProvider<Application
 
 ### クライアント側でボタンを登録する
 
-クライアントの起動時に、サーバー側と同じ `key` で `registerApprovalActionButton` を呼び出します。サンプルは [`client/approvals/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/client/approvals/expense-feedback.ts) で 2 つのボタンを登録し、`client/service-provider.ts` のクライアント Provider が `register()` でそれを呼び出します。
+クライアントの起動時に、サーバー側と同じ `key` で `registerApprovalActionButton` を呼び出します。サンプルは [`client/approvals/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/client/approvals/expense-feedback.ts) で 2 つのボタンを登録し、`client/service-provider.ts` のクライアント Provider が `register()` でそれを呼び出します。
 
 ```ts
 import { registerApprovalActionButton } from '@nocobase/app-plugin-approvals/client';
@@ -199,11 +199,11 @@ registerApprovalActionButton({
 });
 ```
 
-`position` は `task`（タスクカード上）、`taskMore`（タスクカードの More メニュー内）、`header`（詳細ページのヘッダー）のいずれかです。`form` を渡さない場合は既定のコメント入力欄が使われ、`comment` が送信されます。`available` が返す選択肢は自動では表示されません。質問する相手の選択などの入力が必要な場合は、カスタムの `form` コンポーネントを渡します。このコンポーネントは、閲覧できる承認申請、使える操作（`choices` を含む）、現在の入力、`onChange` を受け取ります。サンプルの [`expense-feedback-forms.tsx`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/client/approvals/expense-feedback-forms.tsx) は選択肢をラジオボタンの一覧で表示し、承認申請の各ステップのタスクから名前を取り出します。`activity` を使うと、この操作のアクティビティでの表示をカスタマイズできます。サンプルでは「Asked Mike Brown」と表示します。ページや API を上書きする必要はありません。
+`position` は `task`（タスクカード上）、`taskMore`（タスクカードの More メニュー内）、`header`（詳細ページのヘッダー）のいずれかです。`form` を渡さない場合は既定のコメント入力欄が使われ、`comment` が送信されます。`available` が返す選択肢は自動では表示されません。質問する相手の選択などの入力が必要な場合は、カスタムの `form` コンポーネントを渡します。このコンポーネントは、閲覧できる承認申請、使える操作（`choices` を含む）、現在の入力、`onChange` を受け取ります。サンプルの [`expense-feedback-forms.tsx`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/client/approvals/expense-feedback-forms.tsx) は選択肢をラジオボタンの一覧で表示し、承認申請の各ステップのタスクから名前を取り出します。`activity` を使うと、この操作のアクティビティでの表示をカスタマイズできます。サンプルでは「Asked Mike Brown」と表示します。ページや API を上書きする必要はありません。
 
 ### 承認のバージョンで有効にする
 
-登録すると、操作は `approvals options --json` の `actionExtensions` に表示されます。承認の `flow.json` で、対象のノードの `actions.extensions` で有効にし、ほかの操作の設定はそのまま残します。サンプルの [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/approvals/expense-claim/flow.json) では財務承認で有効にしています。
+登録すると、操作は `approvals options --json` の `actionExtensions` に表示されます。承認の `flow.json` で、対象のノードの `actions.extensions` で有効にし、ほかの操作の設定はそのまま残します。サンプルの [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/approvals/expense-claim/flow.json) では財務承認で有効にしています。
 
 ```json
 {
@@ -224,7 +224,7 @@ registerApprovalActionButton({
 
 ### カスタム操作をテストする
 
-テストケースでは `executeAction` ステップで操作を呼び出します。`as` はテスト用ユーザーの別名で、`node` でその人の処理待ちタスクを選びます（`document` が対象の場合は省略）。入力では `{ "$user": "mike" }` でテスト用ユーザーを、`{ "$event": "request" }` で前のステップが `saveAs` で保存したアクティビティを参照できます。サンプルの [`request-info.test.json`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/approvals/expense-claim/tests/route/request-info.test.json):
+テストケースでは `executeAction` ステップで操作を呼び出します。`as` はテスト用ユーザーの別名で、`node` でその人の処理待ちタスクを選びます（`document` が対象の場合は省略）。入力では `{ "$user": "mike" }` でテスト用ユーザーを、`{ "$event": "request" }` で前のステップが `saveAs` で保存したアクティビティを参照できます。サンプルの [`request-info.test.json`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/approvals/expense-claim/tests/route/request-info.test.json):
 
 ```json
 {

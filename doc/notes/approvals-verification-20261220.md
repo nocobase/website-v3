@@ -24,10 +24,17 @@ The guide now leads with what readers want to do and leaves commands to the deve
 - Printing from the browser, the downloaded Word file, the Full process signatures and the activity entry for printing: described from the source of nocobase3-pro#532.
 - The prompts for installing Pro and for merging an exported package were not run with an Agent.
 
+### Wording change and example links (2026-12-23)
+
+- nocobase#12457 is merged as `38723593c1b`. Its Pro counterpart nocobase3-pro#542 (`3339900b7`) and the printing change nocobase3-pro#532 (`f147d886e`) are not, and nocobase3-pro `develop` (`400df0c41`) still points to nocobase `9015f4c37d1`, without the new wording. No Pro screen could be recaptured from merged code.
+- The images were compared with every English text the two wording changes replace. `admin-flows`, `version-history` and `agent-reply` show none of them and stay. `designer-assignee` ("Add condition") and `agent-create-request` ("Enable a version to accept submissions") do, so they move to the recapture list.
+- `form-pages.md` now says a version is used, not enabled, and that startup checks each approval's current version (`checkInterfaces` in the Pro designer service).
+- docs-examples-v3#19 is merged as `3123e46257239b0e93dac66ae5ea7091bddb4d24`. The 27 links to the example, 9 per language, are pinned to it. Every target exists there with the expected type and opens on GitHub without signing in; none has an anchor. Between `15566c5` and this commit only the example's README and `scripts/capture-pro.cjs` changed, so the code excerpts still match.
+
 ### To recapture or check again
 
-- Recapture `use-version`, `enable-version`, `git-deliveries` and `agent-review-changes` once the version wording change (nocobase#12457, nocobase3-pro#542) is merged. They still show "Enable" for a version, "Not enabled yet" or "Frozen".
-- Check `agent-create-request`, `agent-reply`, `admin-flows` and `designer-assignee` against the same change.
+- Recapture `use-version`, `enable-version`, `git-deliveries`, `agent-review-changes`, `designer-assignee` and `agent-create-request` once nocobase3-pro#542 is merged and Pro includes nocobase#12457. `agent-create-request` is a real conversation, so it needs an environment with a model service.
+- Compare the names of the ways to choose people in `designer.md` with the interface at the same time.
 - Check `designer-basic`, `designer-print`, `designer-print-template`, `print-dialog`, `print-word`, `task-more-menu` and the printing text once nocobase3-pro#532 is merged.
 
 ## Next release (2026-12-22)
@@ -84,10 +91,6 @@ All 27 images were recaptured from these two applications with the example's scr
 - Community using an older version with hooks and no build record: written from the source, the package README and the locale message.
 - The online Agent beyond its entry point: no model service was available.
 - Installing the next release from a registry.
-
-### Links to replace after docs-examples-v3#19 is merged
-
-The links pinned to `15566c541867c015ed1d24ad805983caf76b686f` in each language's `manual/foundation/approvals/quickstart.md`, `core/using-plugins/approvals/actions.md` and `core/using-plugins/approvals/form-pages.md` move to a checked commit on `main`.
 
 ## Sources (published packages)
 

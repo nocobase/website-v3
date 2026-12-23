@@ -10,7 +10,7 @@ description: 向 Agent 描述带审批的业务需求，生成一个费用报销
 - 一个 NocoBase 3 应用和它的源码目录，以及可以在这个目录里工作的 Agent（如 Claude Code、Codex）。
 - 应用里的几个账号：员工、经理、财务和应付会计各一个，以及一个管理员。
 
-做完后的结果和示例应用 [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim) 相同，可以直接对照。
+做完后的结果和示例应用 [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim) 相同，可以直接对照。
 
 ## 向 Agent 描述需求
 

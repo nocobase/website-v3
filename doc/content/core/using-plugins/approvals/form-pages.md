@@ -382,7 +382,7 @@ Take `react-number-format` for thousands separators in the claim amount. An appl
 Afterwards:
 
 - After a package is upgraded and the application restarted, the pages are compiled again with the new version.
-- When a package still in use is removed from the list, the enabled versions that use it are marked as having a broken interface at the startup check and fall back to the generated form; approval management tells administrators, and approvals continue.
+- When a package still in use is removed from the list, the current versions that use it are marked as having a broken interface at the startup check and fall back to the generated form; approval management tells administrators, and approvals continue.
 - A package's React is the application's too, so packages with React components can usually be listed directly. Packages that must share one instance with the application (reading its providers, theme or global state, such as `next-themes` or `sonner`) cannot be added this way.
 
 ### Use shadcn components
@@ -401,7 +401,7 @@ There are two ways to add a component the application lacks:
 | Way | Suits | Takes effect |
 | --- | --- | --- |
 | Install it in the application | The application uses it too, or several approvals need it | With the application's build and deployment, for every approval |
-| Put it in the approval package | Only this approval needs it and the application code should stay as it is | Saved and enabled with the approval's version, without rebuilding the application |
+| Put it in the approval package | Only this approval needs it and the application code should stay as it is | Saved and used with the approval's version, without rebuilding the application |
 
 **Install it in the application** from the application root:
 
@@ -433,8 +433,8 @@ Compiling looks for the application's component first, then the one in the appro
 - **Preview**: open the step's interface in the designer: the start and resubmit forms on the **Form fields** tab, other steps on the **Interface** tab of the node settings under **Flow design**. Switch between desktop and phone widths and fill in sample data; the preview uses the saved version's build and the current field permissions.
 - **Checks**: a page that does not compile reports `UI_COMPILE` and an unlisted package `UI_IMPORT`, both with file and line. Check with `pnpm nocobase approvals check approvals/<key>` in the application repository, or `approvals check <key> <version>` on a running application; a version with these errors cannot be enabled.
 - **Runtime errors**: when a page fails to load or render, the generated form is used with a notice, and the approval continues with its buttons and comment box intact. So check in the preview that the custom layout actually appears.
-- **Versions**: pages go with versions. A request always uses the pages of the version locked when it started; enabling a new version affects only requests started afterwards.
-- **Application upgrades**: after the application is rebuilt, startup checks the enabled versions again. A version whose page needs a component that is gone and still does not compile is marked as having a broken interface, falls back to the generated form, and approval management tells administrators.
+- **Versions**: pages go with versions. A request always uses the pages of the version locked when it started; using a new version affects only requests started afterwards.
+- **Application upgrades**: after the application is rebuilt, startup checks the current versions again. A version whose page needs a component that is gone and still does not compile is marked as having a broken interface, falls back to the generated form, and approval management tells administrators.
 
 ## Known limits
 
@@ -445,7 +445,7 @@ Compiling looks for the application's component first, then the one in the appro
 
 ## Complete example: an expense claim
 
-The expense claim goes to the department manager (`mgr`), then the general manager (`gm`) when the amount is over 5,000, then a finance countersign (`fin`). Its fields are `title`, `expenseType`, `amount`, `occurredOn`, `description` and `financeNote`. To show several steps sharing a layout, it adds a general manager step to the expense claim from the [Quick start](../../../manual/foundation/approvals/quickstart.md), with a different amount threshold; form pages are a Pro feature, so the Community [example application](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim) does not contain these files.
+The expense claim goes to the department manager (`mgr`), then the general manager (`gm`) when the amount is over 5,000, then a finance countersign (`fin`). Its fields are `title`, `expenseType`, `amount`, `occurredOn`, `description` and `financeNote`. To show several steps sharing a layout, it adds a general manager step to the expense claim from the [Quick start](../../../manual/foundation/approvals/quickstart.md), with a different amount threshold; form pages are a Pro feature, so the Community [example application](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim) does not contain these files.
 
 ```text
 approvals/expense-claim/

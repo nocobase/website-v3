@@ -10,7 +10,7 @@ Before you start, prepare:
 - A NocoBase 3 application and its source directory, plus an Agent that can work in that directory, such as Claude Code or Codex.
 - Accounts in the application: an employee, a manager, a finance reviewer, an accounts payable clerk and an administrator.
 
-The result matches the example application [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim), so you can compare as you go.
+The result matches the example application [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim), so you can compare as you go.
 
 ## Describe what you need to the Agent
 

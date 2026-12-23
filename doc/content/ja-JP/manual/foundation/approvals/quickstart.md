@@ -10,7 +10,7 @@ description: 承認の要望をエージェントに伝えて経費精算の承�
 - NocoBase 3 のアプリとそのソースディレクトリ、およびそのディレクトリで作業できるエージェント（Claude Code、Codex など）。
 - アプリのアカウント: 従業員、マネージャー、財務、買掛金担当を 1 人ずつと、管理者 1 人。
 
-完成した結果はサンプルアプリ [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim) と同じなので、見比べながら進められます。
+完成した結果はサンプルアプリ [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim) と同じなので、見比べながら進められます。
 
 ## エージェントに要望を伝える
 

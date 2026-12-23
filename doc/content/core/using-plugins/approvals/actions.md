@@ -60,7 +60,7 @@ What happens when no handler is found is decided by `settings.onEmpty`: Communit
 
 ## Add a custom approval action
 
-When the built-in actions are not enough, you can register your own actions in code, in both Community and Pro. Take an expense claim: during finance review, finance wants to ask the manager who approved earlier, without returning the whole claim. The example application [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim) is a Community application that depends only on `@nocobase/app-plugin-approvals` as published on npm. It registers two actions for this:
+When the built-in actions are not enough, you can register your own actions in code, in both Community and Pro. Take an expense claim: during finance review, finance wants to ask the manager who approved earlier, without returning the whole claim. The example application [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim) is a Community application that depends only on `@nocobase/app-plugin-approvals` as published on npm. It registers two actions for this:
 
 - **Request info** (`expense.requestInfo`): a handler with a pending task at finance review opens **More** on the task card, chooses someone who already handled an earlier step in this round and writes a question.
 - **Answer request** (`expense.answerInfo`): the person asked answers from the request header, once per question, while the asker's task is still pending. It shares a switch with "Request info".
@@ -71,11 +71,11 @@ The question and answer appear in the request's activity, visible to everyone wh
 
 ![After the manager answers, the exchange appears in the activity of the finance step](/assets/manual/foundation/approvals/custom-action-activity.webp)
 
-A custom action has three parts: the action's logic registered on the server, the button registered on the client, and the switch that an approval version turns on for a node. To run the example application, follow its [README](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/README.MD).
+A custom action has three parts: the action's logic registered on the server, the button registered on the client, and the switch that an approval version turns on for a node. To run the example application, follow its [README](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/README.MD).
 
 ### Register the action on the server
 
-Register the notice event and the action in `boot()` of a server Provider in your application or plugin. The code below is taken from the example's [`server/providers/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/server/providers/expense-feedback.ts) and keeps only "Request info" and its notice event:
+Register the notice event and the action in `boot()` of a server Provider in your application or plugin. The code below is taken from the example's [`server/providers/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/server/providers/expense-feedback.ts) and keeps only "Request info" and its notice event:
 
 ```ts
 import type { Application } from '@nocobase/app-server/application';
@@ -178,7 +178,7 @@ The register functions return an unregister function. The example registers in t
 
 ### Register the button on the client
 
-Call `registerApprovalActionButton` when the client starts, with the same `key` as on the server. The example registers the two buttons in [`client/approvals/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/client/approvals/expense-feedback.ts), called by the client Provider in `client/service-provider.ts` during `register()`:
+Call `registerApprovalActionButton` when the client starts, with the same `key` as on the server. The example registers the two buttons in [`client/approvals/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/client/approvals/expense-feedback.ts), called by the client Provider in `client/service-provider.ts` during `register()`:
 
 ```ts
 import { registerApprovalActionButton } from '@nocobase/app-plugin-approvals/client';
@@ -199,11 +199,11 @@ registerApprovalActionButton({
 });
 ```
 
-`position` is `task` (on the task card), `taskMore` (in the task card's More menu) or `header` (in the request header). Without `form`, the default comment box is used and submits `comment`. The choices returned by `available` are not shown automatically; when the action needs input such as whom to ask, pass a custom `form` component. It receives the visible request, the available action (with `choices`), the current input and `onChange`. The example's [`expense-feedback-forms.tsx`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/client/approvals/expense-feedback-forms.tsx) shows the choices as a radio list and takes the names from the tasks of the request's steps. Use `activity` to customize how the action appears in the activity; the example writes "Asked Mike Brown". No page or API needs to be overridden.
+`position` is `task` (on the task card), `taskMore` (in the task card's More menu) or `header` (in the request header). Without `form`, the default comment box is used and submits `comment`. The choices returned by `available` are not shown automatically; when the action needs input such as whom to ask, pass a custom `form` component. It receives the visible request, the available action (with `choices`), the current input and `onChange`. The example's [`expense-feedback-forms.tsx`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/client/approvals/expense-feedback-forms.tsx) shows the choices as a radio list and takes the names from the tasks of the request's steps. Use `activity` to customize how the action appears in the activity; the example writes "Asked Mike Brown". No page or API needs to be overridden.
 
 ### Enable it in an approval version
 
-Once registered, the action appears under `actionExtensions` in `approvals options --json`. In the approval's `flow.json`, turn it on in `actions.extensions` of the nodes it applies to, keeping the other action settings. The example's [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/approvals/expense-claim/flow.json) turns it on for finance review:
+Once registered, the action appears under `actionExtensions` in `approvals options --json`. In the approval's `flow.json`, turn it on in `actions.extensions` of the nodes it applies to, keeping the other action settings. The example's [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/approvals/expense-claim/flow.json) turns it on for finance review:
 
 ```json
 {
@@ -224,7 +224,7 @@ The offline check (`approvals check --offline`) only checks the file structure; 
 
 ### Test a custom action
 
-In a test case, call the action with an `executeAction` step: `as` is the test person's alias and `node` picks that person's pending task (leave it out for a `document` target). In the input, `{ "$user": "mike" }` refers to a test person and `{ "$event": "request" }` to an activity entry saved by an earlier step with `saveAs`. The example's [`request-info.test.json`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/approvals/expense-claim/tests/route/request-info.test.json):
+In a test case, call the action with an `executeAction` step: `as` is the test person's alias and `node` picks that person's pending task (leave it out for a `document` target). In the input, `{ "$user": "mike" }` refers to a test person and `{ "$event": "request" }` to an activity entry saved by an earlier step with `saveAs`. The example's [`request-info.test.json`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/approvals/expense-claim/tests/route/request-info.test.json):
 
 ```json
 {

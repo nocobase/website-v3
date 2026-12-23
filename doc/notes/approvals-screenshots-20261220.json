@@ -81,12 +81,12 @@
     "width": 2880,
     "height": 1800,
     "interfaceLanguage": "en-US",
-    "recheck": "after the version wording change is merged",
     "caption": {
       "en": "The Flows tab of approval management, listing each approval's category, current version and status",
       "zh-CN": "审批管理的“流程”页签，列出各审批的分类、当前版本和启用状态",
       "ja-JP": "承認管理の「Flows」タブ。各承認のカテゴリー、現在のバージョン、有効状態が一覧表示されている"
-    }
+    },
+    "checked": "texts unchanged by nocobase#12457 (38723593c1b)"
   },
   {
     "file": "/assets/manual/foundation/approvals/admin-items.png",
@@ -119,12 +119,12 @@
     "interfaceLanguage": "en-US",
     "edition": "professional",
     "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recheck": "after the version wording change is merged",
     "caption": {
       "en": "Settings of the manager review node: handlers, approval method and available actions",
       "zh-CN": "经理审批节点的设置：处理人、审批方式和可用操作",
       "ja-JP": "マネージャー承認ノードの設定。処理者、承認方式、利用できる操作"
-    }
+    },
+    "recapture": "after nocobase3-pro#542 is merged and Pro includes nocobase#12457"
   },
   {
     "file": "/assets/manual/foundation/approvals/designer-permissions.webp",
@@ -174,7 +174,8 @@
       "en": "Version history: V2 is a draft waiting to be used, with actions to use or delete it, and V1 is the current version",
       "zh-CN": "版本历史：V2 是待使用的草稿，行菜单里有使用版本和删除版本两项，V1 是当前版本",
       "ja-JP": "バージョン履歴。V2 は使用待ちの下書きで、行メニューに使用と削除がある。V1 が現在のバージョン"
-    }
+    },
+    "checked": "texts unchanged by nocobase#12457 (38723593c1b)"
   },
   {
     "file": "/assets/manual/foundation/approvals/designer-actions.webp",
@@ -196,7 +197,7 @@
     "interfaceLanguage": "en-US",
     "edition": "professional",
     "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recapture": "after the version wording change is merged",
+    "recapture": "after nocobase3-pro#542 is merged and Pro includes nocobase#12457",
     "caption": {
       "en": "The Pro confirmation dialog when V1 is used for the first time, with Also enable this approval flow checked",
       "zh-CN": "专业版第一次使用 V1 的确认弹窗，勾选了“同时启用此审批流程”",
@@ -210,7 +211,7 @@
     "interfaceLanguage": "en-US",
     "edition": "professional",
     "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recapture": "after the version wording change is merged",
+    "recapture": "after nocobase3-pro#542 is merged and Pro includes nocobase#12457",
     "caption": {
       "en": "The Pro confirmation dialog after clicking Use this version, with the test result and a summary of changes from the current version",
       "zh-CN": "专业版点“使用此版本”后的确认弹窗：测试结果和与当前版本相比的变更摘要",
@@ -224,7 +225,7 @@
     "interfaceLanguage": "en-US",
     "edition": "professional",
     "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recapture": "after the version wording change is merged",
+    "recapture": "after nocobase3-pro#542 is merged and Pro includes nocobase#12457",
     "caption": {
       "en": "Version history with Git deliveries expanded: two imports at startup, V2 not used yet, and the current V1 below",
       "zh-CN": "版本历史：展开的 Git 交付记录列出两次启动导入，V2 尚未使用，下方是当前的 V1",
@@ -339,12 +340,12 @@
     "interfaceLanguage": "en-US",
     "edition": "professional",
     "source": "preview commit f147d88",
-    "recheck": "after the version wording change is merged",
     "caption": {
       "en": "Asking the online Agent in approval management to create an equipment purchase approval; the panel lists what it can and cannot do",
       "zh-CN": "在审批管理里向在线 Agent 提出新建设备采购审批的需求，面板上列出它能做和不能做的事",
       "ja-JP": "承認管理でオンラインエージェントに設備購買の承認の新規作成を依頼した画面。パネルにはできることとできないことが表示されている"
-    }
+    },
+    "recapture": "after nocobase3-pro#542 is merged and Pro includes nocobase#12457"
   },
   {
     "file": "/assets/manual/foundation/approvals/agent-designer-request.webp",
@@ -366,12 +367,12 @@
     "interfaceLanguage": "en-US",
     "edition": "professional",
     "source": "preview commit f147d88",
-    "recheck": "after the version wording change is merged",
     "caption": {
       "en": "The Agent's reply with the check result, trial results for two amounts and things you may want to adjust",
       "zh-CN": "Agent 回复中的检查结论、两种金额的试算结果，以及可以继续调整的内容",
       "ja-JP": "エージェントの返信。チェックの結果、2 つの金額での試算結果、調整できる内容が表示されている"
-    }
+    },
+    "checked": "texts unchanged by nocobase#12457 (38723593c1b) and nocobase3-pro#542 (3339900b7)"
   },
   {
     "file": "/assets/manual/foundation/approvals/agent-review-changes.webp",
@@ -380,7 +381,7 @@
     "interfaceLanguage": "en-US",
     "edition": "professional",
     "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recapture": "after the version wording change is merged",
+    "recapture": "after nocobase3-pro#542 is merged and Pro includes nocobase#12457",
     "caption": {
       "en": "The confirmation dialog before using V2, with the test conclusion, change summary and data access marked",
       "zh-CN": "使用 V2 前的确认弹窗，标出了测试结论、变更摘要和数据访问三处",

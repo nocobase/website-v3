@@ -60,7 +60,7 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 
 ## 添加自定义审批操作
 
-内置操作不够用时，可以用代码注册自己的操作，社区版和专业版都支持。以费用报销为例：财务审批时想先问问之前审批过的经理，但不想退回整张审批单。示例应用 [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim) 是一个社区版应用，只依赖 npm 上公开发布的 `@nocobase/app-plugin-approvals`，为此注册了两个操作：
+内置操作不够用时，可以用代码注册自己的操作，社区版和专业版都支持。以费用报销为例：财务审批时想先问问之前审批过的经理，但不想退回整张审批单。示例应用 [approvals-expense-claim](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim) 是一个社区版应用，只依赖 npm 上公开发布的 `@nocobase/app-plugin-approvals`，为此注册了两个操作：
 
 - **请求补充说明**（`expense.requestInfo`）：财务审批环节待处理的处理人，在任务卡片的“更多”里选择本轮之前环节已经处理过的人，填写问题。
 - **回复补充说明**（`expense.answerInfo`）：被问到的人在审批单页头回复，前提是提问人的任务仍待处理，每个问题回复一次。它和“请求补充说明”共用一个开关。
@@ -71,11 +71,11 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 
 ![经理回复后，问答显示在财务这一步的动态里](/assets/manual/foundation/approvals/custom-action-activity.webp)
 
-一个自定义操作由三部分组成：服务端注册操作的逻辑，客户端注册按钮，审批版本在节点上开启它。运行示例应用的步骤见它的 [README](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/README.MD)。
+一个自定义操作由三部分组成：服务端注册操作的逻辑，客户端注册按钮，审批版本在节点上开启它。运行示例应用的步骤见它的 [README](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/README.MD)。
 
 ### 在服务端注册操作
 
-在应用或插件的服务端 Provider 的 `boot()` 中注册通知事件和操作。下面摘自示例的 [`server/providers/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/server/providers/expense-feedback.ts)，只保留“请求补充说明”和它的通知事件：
+在应用或插件的服务端 Provider 的 `boot()` 中注册通知事件和操作。下面摘自示例的 [`server/providers/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/server/providers/expense-feedback.ts)，只保留“请求补充说明”和它的通知事件：
 
 ```ts
 import type { Application } from '@nocobase/app-server/application';
@@ -178,7 +178,7 @@ export default class ExpenseFeedbackProvider extends ServiceProvider<Application
 
 ### 在客户端注册按钮
 
-在客户端启动时调用 `registerApprovalActionButton`，`key` 与服务端相同。示例在 [`client/approvals/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/client/approvals/expense-feedback.ts) 里注册两个按钮，由 `client/service-provider.ts` 的客户端 Provider 在 `register()` 中调用：
+在客户端启动时调用 `registerApprovalActionButton`，`key` 与服务端相同。示例在 [`client/approvals/expense-feedback.ts`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/client/approvals/expense-feedback.ts) 里注册两个按钮，由 `client/service-provider.ts` 的客户端 Provider 在 `register()` 中调用：
 
 ```ts
 import { registerApprovalActionButton } from '@nocobase/app-plugin-approvals/client';
@@ -199,11 +199,11 @@ registerApprovalActionButton({
 });
 ```
 
-`position` 可以是 `task`（任务卡片上）、`taskMore`（任务卡片的更多操作里）或 `header`（详情页头）。不传 `form` 时使用默认的意见输入框，提交 `comment`。`available` 返回的可选项不会自动显示，需要选择提问对象等输入时，传入自定义 `form` 组件：它收到可见的审批单、可用操作（含 `choices`）、当前输入和 `onChange`。示例的 [`expense-feedback-forms.tsx`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/client/approvals/expense-feedback-forms.tsx) 用单选列表显示可选项，并从审批单的环节任务里取出人名。用 `activity` 自定义这条操作在动态里的显示，例如示例写出“Asked Mike Brown”。不需要覆盖页面或接口。
+`position` 可以是 `task`（任务卡片上）、`taskMore`（任务卡片的更多操作里）或 `header`（详情页头）。不传 `form` 时使用默认的意见输入框，提交 `comment`。`available` 返回的可选项不会自动显示，需要选择提问对象等输入时，传入自定义 `form` 组件：它收到可见的审批单、可用操作（含 `choices`）、当前输入和 `onChange`。示例的 [`expense-feedback-forms.tsx`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/client/approvals/expense-feedback-forms.tsx) 用单选列表显示可选项，并从审批单的环节任务里取出人名。用 `activity` 自定义这条操作在动态里的显示，例如示例写出“Asked Mike Brown”。不需要覆盖页面或接口。
 
 ### 在审批版本中开启
 
-注册后，操作出现在 `approvals options --json` 的 `actionExtensions` 里。在审批的 `flow.json` 中，给适用节点的 `actions.extensions` 开启它，保留其他操作配置。示例的 [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/approvals/expense-claim/flow.json) 在财务审批上开启：
+注册后，操作出现在 `approvals options --json` 的 `actionExtensions` 里。在审批的 `flow.json` 中，给适用节点的 `actions.extensions` 开启它，保留其他操作配置。示例的 [`flow.json`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/approvals/expense-claim/flow.json) 在财务审批上开启：
 
 ```json
 {
@@ -224,7 +224,7 @@ registerApprovalActionButton({
 
 ### 测试自定义操作
 
-在测试用例里用 `executeAction` 步骤调用操作，`as` 是测试人员别名，`node` 选这个人的待办（`document` 目标省略）。输入里可以用 `{ "$user": "mike" }` 引用测试人员，用 `{ "$event": "request" }` 引用前面步骤用 `saveAs` 保存的动态。示例的 [`request-info.test.json`](https://github.com/nocobase/docs-examples-v3/blob/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim/approvals/expense-claim/tests/route/request-info.test.json)：
+在测试用例里用 `executeAction` 步骤调用操作，`as` 是测试人员别名，`node` 选这个人的待办（`document` 目标省略）。输入里可以用 `{ "$user": "mike" }` 引用测试人员，用 `{ "$event": "request" }` 引用前面步骤用 `saveAs` 保存的动态。示例的 [`request-info.test.json`](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/approvals/expense-claim/tests/route/request-info.test.json)：
 
 ```json
 {

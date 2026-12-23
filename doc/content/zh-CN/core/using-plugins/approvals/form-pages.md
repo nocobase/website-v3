@@ -382,7 +382,7 @@ export default function Start() {
 之后：
 
 - 升级包的版本并重启后，页面按新版本重新编译。
-- 从清单里删掉一个还在用的包，用到它的已启用版本会在启动检查时标为“界面失效”，改用默认表单，审批管理里提示管理员，审批照常进行。
+- 从清单里删掉一个还在用的包，用到它的当前版本会在启动检查时标为“界面失效”，改用默认表单，审批管理里提示管理员，审批照常进行。
 - 包里的 React 也用应用那一份，所以带 React 组件的包一般可以直接登记。需要和应用共用同一个实例的包（读取应用的 Provider、主题或全局状态，如 `next-themes`、`sonner`）不能这样添加。
 
 ### 使用 shadcn 组件
@@ -401,7 +401,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '#components/ui/tabs';
 | 方式 | 适合 | 生效 |
 | --- | --- | --- |
 | 装进应用 | 应用自己也会用，或多个审批都要用 | 随应用构建和部署，所有审批都能用 |
-| 放进审批包 | 只有这个审批用，不想改应用代码 | 随审批版本保存和启用，不需要重新构建应用 |
+| 放进审批包 | 只有这个审批用，不想改应用代码 | 随审批版本保存和使用，不需要重新构建应用 |
 
 **装进应用**：在应用根目录执行：
 
@@ -433,8 +433,8 @@ approvals versions file put <key> <版本号> components/ui/progress.tsx --revis
 - **预览**：在设计器里打开这一步的界面：发起和退回修改在 **表单字段** 页签，其他环节在 **流程设计** 的节点设置 **界面** 页签。可以切换电脑和手机宽度、填入示例数据；预览用保存后的版本编译结果和当前的字段权限。
 - **检查**：页面编译失败报 `UI_COMPILE`，导入了未登记的包报 `UI_IMPORT`，都带文件和行号。在应用仓库里用 `pnpm nocobase approvals check approvals/<key>` 检查，在运行中的应用里用 `approvals check <key> <版本号>`；有这类错误的版本不能启用。
 - **运行时出错**：页面加载失败或渲染出错时，改用默认表单并提示，审批照常进行，按钮和意见框不受影响。所以预览时要确认自定义布局真的显示出来了。
-- **版本**：页面跟着版本走。审批单一直用发起时锁定的版本的页面，启用新版本只影响之后发起的审批单。
-- **应用升级**：应用重新构建后，启动时会重新检查已启用的版本；页面用到的组件没了、重新编译仍失败的版本标为“界面失效”，改用默认表单，并在审批管理里提示管理员。
+- **版本**：页面跟着版本走。审批单一直用发起时锁定的版本的页面，使用新版本只影响之后发起的审批单。
+- **应用升级**：应用重新构建后，启动时会重新检查各审批的当前版本；页面用到的组件没了、重新编译仍失败的版本标为“界面失效”，改用默认表单，并在审批管理里提示管理员。
 
 ## 已知限制
 
@@ -445,7 +445,7 @@ approvals versions file put <key> <版本号> components/ui/progress.tsx --revis
 
 ## 完整示例：报销审批
 
-报销审批的流程是部门经理（`mgr`）→ 金额超过 5000 时总经理（`gm`）→ 财务会签（`fin`）；字段有 `title`、`expenseType`、`amount`、`occurredOn`、`description` 和 `financeNote`。为了演示几个环节共用布局，这里在[快速开始](../../../manual/foundation/approvals/quickstart.md)的报销审批上加了总经理环节，金额门槛也不同；表单页是专业版功能，社区版的[示例应用](https://github.com/nocobase/docs-examples-v3/tree/15566c541867c015ed1d24ad805983caf76b686f/apps/approvals-expense-claim)里没有这些文件。
+报销审批的流程是部门经理（`mgr`）→ 金额超过 5000 时总经理（`gm`）→ 财务会签（`fin`）；字段有 `title`、`expenseType`、`amount`、`occurredOn`、`description` 和 `financeNote`。为了演示几个环节共用布局，这里在[快速开始](../../../manual/foundation/approvals/quickstart.md)的报销审批上加了总经理环节，金额门槛也不同；表单页是专业版功能，社区版的[示例应用](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim)里没有这些文件。
 
 ```text
 approvals/expense-claim/

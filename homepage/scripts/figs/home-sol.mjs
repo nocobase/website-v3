@@ -88,7 +88,7 @@ const itam_ask = '<div class="sx-sec"><i data-lucide="user-check"></i>' + T('等
 const itam = win('monitor-smartphone', 'ITAM', '价值', 'Value', readFileSync(new URL('./home-sol-itam.html', import.meta.url), 'utf8').trim().replace(/<tr><td class="id">(DP-000003|PO-000045|Zoom Pro)<\/td>[\s\S]*?<\/tr>/g, '') + itam_ask,
   '<span class="tag grey">' + T('本季度', 'This quarter') + '</span>');
 
-// NocoReach: the Insights page itself, as the Reach page shows it (on static-docs, shot by homepage/scripts/reach-shoot.mjs into assets/reach/ and uploaded; drawn by homepage/content/reach/figs.html with the
+// NocoReach: the Insights page itself (on static-docs, shot by homepage/scripts/reach-shoot.mjs and uploaded; drawn by homepage/content/reach/figs.html with the
 // product's own stylesheet and the Acme example of the NocoReach film); today's daily analysis and the decisions it asks for
 const reach = '<div class="sx solo" style="padding:0;overflow:hidden">' +
   T('<img src="https://static-docs.nocobase.com/insights-zh.webp" alt="NocoReach 洞察页" width="1280" height="720" style="display:block;width:100%;height:auto">',

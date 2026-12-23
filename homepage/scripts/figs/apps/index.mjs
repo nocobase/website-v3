@@ -4,6 +4,7 @@
 import { views as crm } from './crm.mjs';
 import { views as itam } from './itam.mjs';
 import { views as support } from './support.mjs';
+import { views as reach } from './reach.mjs';
 import de from './text/de.json' with { type: 'json' };
 import es from './text/es.json' with { type: 'json' };
 import fr from './text/fr.json' with { type: 'json' };
@@ -15,7 +16,9 @@ import ru from './text/ru.json' with { type: 'json' };
 import vi from './text/vi.json' with { type: 'json' };
 import zhTW from './text/zh-TW.json' with { type: 'json' };
 
-export const views = { ...crm, ...itam, ...support };
+export const views = { ...crm, ...itam, ...support, ...reach };
+// The NocoReach page exists in Chinese and English only, so its screens have no text in the other languages.
+export const bilingual = Object.keys(reach);
 export const texts = { de, es, fr, id, ja, ko, pt, ru, vi, 'zh-TW': zhTW };
 
 const attr = (x) => x.replace(/&/g, '&amp;').replace(/"/g, '&quot;');

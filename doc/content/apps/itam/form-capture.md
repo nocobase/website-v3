@@ -9,7 +9,7 @@ You can paste the material, or upload or drop in files, several at a time. The A
 
 ## Where it is used
 
-On form capture's page in **Agent team › Agents**, **Where it is used** lists the forms it fills, by group. Each group has its own switch, and all of them are on by default:
+On form capture's page in **Agents**, **Where it is used** lists the forms it fills, by group. Each group has its own switch, and all of them are on by default:
 
 | Group | Forms |
 | --- | --- |
@@ -19,9 +19,9 @@ On form capture's page in **Agent team › Agents**, **Where it is used** lists 
 | **Repairs** | Logging a repair, its report and its quote |
 | **Disposals** | Logging a disposal and its certificate |
 
-![Form capture's page, with the form groups on the right](/assets/apps/itam/form-capture-settings.png)
+![Form capture's page, with the form groups on the right](/assets/apps/itam/form-capture.webp)
 
-When a group is switched off, its forms no longer offer the AI, and you fill them in yourself. Switching form capture off on its card turns off every group. Changing the switches needs permission to change the asset management settings.
+When a group is switched off, its forms no longer offer the AI, and you fill them in yourself. Switching form capture off on its card turns off every group. Changing the switches needs permission to change the business settings.
 
 ## AI organise
 
@@ -34,7 +34,7 @@ When a model is available, the dialogs below open on **AI organise** by default;
 | **Manufacturer** | The manufacturer's name | Website, support URL, support phone and email |
 | **Category** | The category's name, optionally with a sentence on what it is for | Parent category, rules, default values and extended fields |
 
-![AI organise when creating a purchase order](/assets/apps/itam/purchase-ai-organise.png)
+![AI organise when creating a purchase order](/assets/apps/itam/purchase-ai-organise.webp)
 
 Once it is filled in, check the form:
 
@@ -67,7 +67,7 @@ While it reads, rules check the AI's result and list the problems under **Delive
 
 When you have checked everything, click **Receive N items**; only then is anything written to the register. Closing the dialog discards this reading. The receipt in the history notes which delivery note it was based on.
 
-How the AI reads delivery notes is written in the `delivery-matching` skill. For administrators, the **Receiving from delivery notes** card on form capture's page in **Agent team › Agents** shows its boundary and how it is doing:
+How the AI reads delivery notes is written in the `delivery-matching` skill. For administrators, the **Receiving from delivery notes** card on form capture's page in **Agents** shows its boundary and how it is doing:
 
 | Action | Who does it |
 | --- | --- |

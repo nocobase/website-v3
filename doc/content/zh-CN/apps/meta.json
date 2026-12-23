@@ -254,6 +254,10 @@
         },
         {
           "type": "page",
+          "path": "itam/onboarding-suggestions"
+        },
+        {
+          "type": "page",
           "path": "itam/form-capture"
         }
       ]

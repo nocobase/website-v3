@@ -47,7 +47,7 @@ description: NocoITAM のテーブル、主なフィールドと値、レコー�
 | --- | --- | --- |
 | `purchaseOrders` | 発注書 | `orderNo`、`reason`、`ownerId` 担当者、`departmentId`、`vendorId`、`neededBy`、`expectedAt`。`status`：`draft` 下書き、`pendingApproval` 承認待ち、`approved` 承認済み、`rejected` 却下、`ordered` 発注済み、`partiallyReceived` 一部入荷、`completed` 完了、`cancelled` キャンセル。コストのフィールド `estimatedTotal` |
 | `purchaseOrderLines`、`purchaseReceipts` | 発注明細と入荷ごとの記録 | 明細の `itemType`、`modelId` または `softwareProductId`、`quantity`、`receivedQuantity`、コストのフィールド `unitPrice`。入荷で作成されたデバイス、在庫、利用権 |
-| `approvals` | 発注書と廃棄の承認 | `subjectType`、`subjectId`、`amount`、`approverIds`、`status`：`pending`、`approved`、`rejected`、`withdrawn`。`comment` |
+| `approvals` | 発注書と廃棄の承認。Approvals プラグインが実行し、結果はこのテーブルにも書き込まれます | `subjectType`、`subjectId`、`amount`、`approverIds`、`status`：`pending`、`approved`、`rejected`、`withdrawn`。`comment` |
 | `repairs` | 修理 | `repairNo`、`deviceId`、`method`、`vendorId`、`faultCategory`、`faultDescription`、`result`：`inProgress`、`repaired`、`unrepairable`、`replaced`、`cancelled`、`scrapped`。見積と、修理か交換かの提案。コストのフィールド `cost`、`quoteAmount` |
 | `auditTasks`、`auditItems` | 棚卸タスクと、デバイスごとの棚卸結果 | タスクの `scope`、`executorIds`、`status`。明細の帳簿上と実際の場所、使用者、ステータス、`result` と `resolution` |
 | `disposals`、`disposalDevices` | 廃棄と、そこに含まれるデバイス | `disposalNo`、`method`、`reason`、`status`：`draft`、`pendingApproval`、`approved`、`rejected`、`executed`。引き取り先、データ消去の方法。コストのフィールド `bookValueTotal`、`proceeds`、`expenses` |
@@ -60,13 +60,13 @@ description: NocoITAM のテーブル、主なフィールドと値、レコー�
 | `changeLogs` | フィールド単位の変更：変更前と変更後の値 |
 | `allocations` | 割り当て、貸出、移管、返却の各期間 |
 | `attachmentLinks`、`itamFiles` | 添付ファイルとレコードの関連、ファイルの情報。ファイルの中身はファイルプラグインがストレージに保存します |
-| `reminders` | ToDo の「要注意」の通知。毎日のメンテナンスで再計算されます |
+| `reminders` | ワークベンチの「要注意」の通知。毎日のメンテナンスで再計算されます |
 
 **その他のテーブル**
 
 | テーブル | 内容 |
 | --- | --- |
-| `itamSettings` | キーと値の形式の設定：資産管理の設定の各項目、業務ガイド、Agent のスイッチ |
+| `itamSettings` | キーと値の形式の設定：業務設定の各項目、業務ガイド、Agent のスイッチ |
 | `numberSequences` | 各種の番号の現在の連番 |
 | `managedDevices`、`deviceSyncRuns` | MDM プラットフォームが報告したデバイスのレコード（台帳のデバイスに紐付け）と、同期ごとの記録 |
 | `deviceSyncConnections`、`deviceSyncDismissals`、`deviceSyncExemptions` | ページで保存した MDM の接続（シークレットは暗号化）、無視した差異、管理対象外にしたデバイス |
@@ -75,7 +75,7 @@ description: NocoITAM のテーブル、主なフィールドと値、レコー�
 | `receiptRuns`、`onboardingRuns` | 納品書から入荷の各読み取りと、入社者のデバイス選びの各実行 |
 | `demoRecords` | デモデータが作成したレコード。消去するときはこれをもとに削除します |
 
-ユーザー、ロール、会話、スキル、モデルサービス、通知、スケジュールタスク、ライフサイクルの遷移のデータは NocoBase のプラグインが保存・管理しており、上の表には含まれません。
+ユーザー、ロール、会話、スキル、モデルサービス、承認フロー、通知、テーブル設定、スケジュールタスク、ライフサイクルの遷移のデータは NocoBase のプラグインが保存・管理しており、上の表には含まれません。
 
 ## データモデルを変更する
 
@@ -105,4 +105,4 @@ description: NocoITAM のテーブル、主なフィールドと値、レコー�
 
 **ステータスと遷移を変更する**：ライフサイクルは `server/lifecycles/` で定義されています。既存のレコードは第 1 版の定義を参照しているため、それは変更しないでください。ステータス、遷移、条件を変えるには新しいバージョンを追加し、新しいレコードでそれを使うようにします。
 
-**テーブルを追加する**：マイグレーションでテーブルを作成し、`server/providers/itam/` に読み書きを担うサービスを書き、`server/routes/itam/` に API を追加して、ログインと権限のチェックを自分で行います。新しい種類の業務オブジェクトであれば、`collections.ts`、ロールの設定ページで付与できる操作（`client/pages/settings/permission-workspace.ts`）、各言語ファイルにも追加します。この種の変更は影響範囲が広いため、コーディングエージェントに任せることをおすすめします。既存のオブジェクトの 1 つをお手本にして、`AGENTS.md` に従って追加が必要な場所をすべて洗い出させます。
+**テーブルを追加する**：マイグレーションでテーブルを作成し、`server/providers/itam/` に読み書きを担うサービスを書き、`server/routes/itam/` に API を追加して、ログインと権限のチェックを自分で行います。新しい種類の業務オブジェクトであれば、`collections.ts` と各言語ファイルにも追加します。ロールの設定ページには、`collections.ts` をもとに付与できる操作が並びます。この種の変更は影響範囲が広いため、コーディングエージェントに任せることをおすすめします。既存のオブジェクトの 1 つをお手本にして、`AGENTS.md` に従って追加が必要な場所をすべて洗い出させます。

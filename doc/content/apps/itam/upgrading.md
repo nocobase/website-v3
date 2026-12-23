@@ -62,13 +62,15 @@ To make later merges smoother:
 - **Give your migrations their own file names**: the timestamp in the file name must differ from upstream's, and the name should show that you added it, to avoid name clashes.
 - **Checksum warnings**: upstream occasionally revises a migration that has already been released. If a checksum mismatch is reported on start after upgrading, run `pnpm nocobase db repair` in a terminal.
 - **Flows are frozen by version**: if you added a flow version for devices, purchase orders, repairs, audits or disposals and upstream added one too, compare the two definitions by hand when merging.
+- **New versions of approval flows are turned on by hand**: when upstream has updated a flow in `approvals/`, an administrator turns on the new version in **System settings › Approvals** after the upgrade.
 - **Deleted or renamed fields**: the application cannot start when a saved role grant refers to a field that does not exist, so such changes must come with a migration that updates the grants.
 
 **Customisations saved in the database**
 
 These adjustments are saved in the database. They need no merging when you upgrade and are kept as they are:
 
-- Asset management settings: the general settings, MDM connections and review rules, and the range of approvers;
+- Business settings: the general settings, the range of approvers, the reminder thresholds, the numbering rules, and the MDM connections and review rules;
+- Each person's table settings, and the default table settings for everyone;
 - Roles and permissions, and users;
 - Business guidance, the agents' switches, models, skills and instructions set on the Agents page, and model services;
 - Reference data such as the categories' extended fields and the onboarding kits;

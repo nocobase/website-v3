@@ -7,17 +7,17 @@ description: Ask Asset Steward about your asset register, and have it turn the c
 
 Ways to open Asset Steward:
 
-- **Header**: the ✨ button at the top right, or ⌘J, opens the conversation panel on the right. On phones, this is the only way in.
-- **Ask box**: most pages have an ask box at the bottom ("Ask anything…"); click it to see suggested questions for the current page. Ask on a record's page, and Asset Steward knows you mean that record. The ask box does not appear on To-dos, the conversation pages or in System settings. Administrators can switch **Ask box at the bottom of pages** off for everyone on Asset Steward's page; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
+- **Header**: the conversation button at the top right, or ⌘J, opens the conversation panel on the right. On phones, this is the only way in.
+- **Ask box**: most pages have an ask box at the bottom ("Ask anything…"); click it to see suggested questions for the current page. Ask on a record's page, and Asset Steward knows you mean that record. The ask box does not appear on the Workbench, the conversation pages or in System settings. Administrators can switch **Ask box at the bottom of pages** off for everyone on Asset Steward's page; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
 - **Global search**: press ⌘K (Ctrl+K on Windows) and switch to **Ask AI**; Asset Steward's answer appears right in the search box. The question is saved as a conversation like any other; **Keep asking** continues it in the panel.
 
-![The conversation panel, opened on the Agents page](/assets/apps/itam/chat-panel.png)
+![The conversation panel, opened on the Agents page](/assets/apps/itam/chat-panel.webp)
 
-![Asset Steward's answer in the global search](/assets/apps/itam/global-search-ai.png)
+![Asset Steward's answer in the global search](/assets/apps/itam/global-search-ai.webp)
 
-From the panel you can open the conversations page, where you can view and archive conversations. An empty conversation greets you as Asset Steward. Conversations answer with the models chosen on Asset Steward's page and start on its **Default model**; the chat itself has no model picker. See [Models, skills and instructions](agents.md#models-skills-and-instructions).
+From the panel you can open the conversations page, where you can view and archive conversations. An empty conversation greets you as Asset Steward. A new conversation starts on the **Default model** set on Asset Steward's page, and you can switch to another available model in the conversation. See [Models, skills and instructions](agents.md#models-skills-and-instructions).
 
-When no model is available, the ✨ button is shown as unavailable, with a hint to check **System settings › AI › Model services**. When an administrator switches Asset Steward off on the [Agents page](agents.md#the-agents-page), the ask box, the ✨ button and the AI shortcuts on pages are hidden, and no new conversation can be started. On the online demo site you cannot start new conversations, but you can read the sample conversations that come with it.
+When no model is available, the conversation button is shown as unavailable, with a hint to check **System settings › AI › Model services**. When an administrator switches Asset Steward off on the [Agents page](agents.md#the-agents-page), the ask box, the conversation button and the AI shortcuts on pages are hidden, and no new conversation can be started. On the online demo site you cannot start new conversations, but you can read the sample conversations that come with it.
 
 ## Ask about your assets
 
@@ -60,7 +60,7 @@ Submitting for approval, approving, ordering, cancelling, executing a disposal a
 
 ## AI on the pages
 
-Some work comes with documents or needs judgement, so the AI does it right on the page: it fills in the form, and you check it and save. These entry points appear as blue text with ✨ or as a separate tab, and only when a model is available and you have the matching permission. The **AI organise**, **Parse a document**, **Receive from delivery note**, **Refine**, diagnosis and **Record quote** entry points belong to [form capture](form-capture.md), which administrators can switch off by form group.
+Some work comes with documents or needs judgement, so the AI does it right on the page: it fills in the form, and you check it and save. These entry points appear as text buttons with ✨ or as a separate tab, and only when a model is available and you have the matching permission. The **AI organise**, **Parse a document**, **Receive from delivery note**, **Refine**, diagnosis and **Record quote** entry points belong to [form capture](form-capture.md), which administrators can switch off by form group.
 
 | Where | Entry point | What the AI does |
 | --- | --- | --- |
@@ -75,9 +75,9 @@ Some work comes with documents or needs judgement, so the AI does it right on th
 | Completing a repair | **AI organise** | Reads the repair report or invoice and fills in the result, the cost and what was done. |
 | New disposal | **Disposal diagnosis** | Fills in the reason, method and data wiping, and points out devices that should not be disposed of. See [Disposals](disposals.md). |
 | Executing a disposal | **AI organise** | Reads the recycling or data destruction certificate and fills in the recipient, date, amount and wiping method. |
-| The **Onboarding** card on a person's page | **Choose** | When the onboarding owner clicks it, Asset Steward chooses devices, accessories and entitlements from stock for the joiner and explains why. See [People](people.md#onboarding-kits-and-preparing-joiners). |
+| The **Onboarding** card on a person's page | **Choose** | Chooses devices, accessories and entitlements from stock for the joiner and explains why. See [Onboarding suggestions](onboarding-suggestions.md). |
 | MDM review | **MDM difference follow-up** | Turns the differences into a plan for handling them. See [MDM difference follow-up](mdm-follow-up.md). |
-| Reports | **Interpret this report** | Interprets the current report in a conversation. See [To-dos and reports](workbench-and-reports.md). |
+| Reports | **Interpret this report** | Interprets the current report in a conversation. See [Workbench and reports](workbench-and-reports.md#reports). |
 | Audit items | **Explain the differences** | Groups the differences by likely cause in a conversation and suggests how to handle them. See [Audits](audits.md). |
 
-Values the AI is unsure of are marked **Check**. Nothing is written until you save; once saved, these changes are marked **AI suggested** in the record's history. Choosing equipment for joiners can be switched off with **Onboarding suggestions** under **AI assistant** in **System settings › Asset management settings › General**.
+Values the AI is unsure of are marked **Check**. Nothing is written until you save; once saved, these changes are marked **AI suggested** in the record's history. Choosing equipment for joiners can be switched off with **Onboarding suggestions** on the [Agents page](agents.md#the-agents-page).

@@ -1,23 +1,40 @@
 ---
-title: Inbox
-description: "Handle the AI suggestions the background Agents prepare for you in NocoITAM's Inbox, and read notifications about approvals, request results, overdue loans and comment mentions."
+title: To decide and Inbox
+description: Handle the background Agents' suggestions in To decide, and read notifications about approvals, overdue loans and comment mentions in the NocoITAM Inbox.
 ---
 
-The **Inbox** gathers the AI suggestions waiting for your decision and the notifications sent to you. The number beside **Inbox** in the menu is the total of AI suggestions waiting for you and unread notifications.
+What the background Agents have worked out waits for you in **To decide**. Changes you should know about reach you as notifications in the **Inbox**.
 
-## AI suggestions
+## To decide
 
-Suggestions the background Agents have prepared for you, including the [Approval assistant](approval-review.md)'s reviews of the requests you are to approve, and the plans prepared by [MDM difference follow-up](mdm-follow-up.md). This view appears only when there are AI suggestions, and then it opens by default.
+The number next to **To decide** in the menu is how many suggestions are waiting for you.
 
-Select one and handle it on the right:
+![The To decide page, with the list of suggestions on the left and a plan on the MDM review open on the right](/assets/apps/itam/decisions.webp)
 
-- **Approval suggestions**: approve or reject directly with the drafted comment. **Dismiss** sets the suggestion aside and the request keeps waiting for your approval; **Revise** lets you write what you want, and the approval assistant redoes the suggestion your way.
-- **MDM plans**: tick the steps to carry out and click **Carry out**, or **Decline** the whole plan.
+**Not handled** lists:
 
-If you do nothing, nothing changes.
+- the [Approval assistant](approval-review.md)'s suggestions on purchase orders and disposals waiting for your approval;
+- the plans [MDM difference follow-up](mdm-follow-up.md) has prepared for you.
 
-## Notifications
+Select one, and its request or the MDM review opens on the right, where you handle it:
 
-You are notified when someone asks for your approval, your request has a result, an audit task starts, a device you own is overdue from a loan, a leaver holds assets you own, or someone @mentions you or replies to you in a comment.
+- **Approval suggestions**: **Approve** or **Reject** with the drafted comment. **Dismiss** sets the suggestion aside and the request keeps waiting for your approval; **Revise** lets you write what you want, and the approval assistant redoes the suggestion your way.
+- **MDM plans**: tick the steps to carry out and click **Carry out**, or choose **Not now** to set the whole plan aside.
 
-Select one to open the record it is about on the right; a comment notification goes straight to that comment.
+If you do nothing, nothing changes. **Handled** lists the suggestions settled in the last 30 days; older ones are on their records.
+
+## Inbox
+
+The inbox button at the top right shows how many notifications are unread; click it for a quick look. On the full page you can switch between **Unread** and **All**. Select a notification and open its record from the link.
+
+You are notified when:
+
+- a purchase order or disposal waits for your approval, or a request you own is decided;
+- an audit you are to carry out starts;
+- a device you own is overdue from a loan;
+- a leaver holds assets you own;
+- someone @mentions you in a comment, or replies in a discussion you took part in.
+
+### Other ways to be notified
+
+Notifications always reach the inbox. Once an administrator has set up other channels, such as browser push, each person can choose under **Personal settings › Notifications** which of them to use as well. The channels, the notification templates and the sending log are in **System settings › Notifications**.

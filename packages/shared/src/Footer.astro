@@ -1,16 +1,28 @@
 ---
+import { BRAND_ICONS, iconViewBox } from './brand-icons.mjs';
+
 // 页脚：官网和文档站共用。样式在 styles/shell.css。文字是调用方已经按页面语言处理好的 HTML 片段，地址也已经是最终地址。
 /** 没有 href 的是置灰的未上线项，显示成不可点击的文字 */
 export interface FooterLink { href?: string; label: string; external?: boolean }
 export interface FooterColumn { title: string; links: FooterLink[] }
+/** 社交媒体图标：有 href 的是链接；有 qr 的是按钮，悬停或聚焦时弹出二维码。name 是纯文本，用作无障碍名称 */
+export interface FooterSocial { icon: keyof typeof BRAND_ICONS; name: string; href?: string; qr?: { src: string; note: string } }
 export interface Props {
   logo: { src: string; alt: string; width: number; height: number };
   tagline: string;
   columns: FooterColumn[];
+  /** 短句下面的一排社交媒体图标，不传就不显示 */
+  social?: FooterSocial[];
   /** 底部版权行（HTML） */
   copyright: string;
 }
-const { logo, tagline, columns, copyright } = Astro.props as Props;
+const { logo, tagline, columns, social = [], copyright } = Astro.props as Props;
 ---
-<footer><div class="container"><div class="fgrid"><div><img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height}><p class="tag-line" set:html={tagline}></p></div>{columns.map(c => (
+<footer><div class="container"><div class="fgrid"><div><img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height}><p class="tag-line" set:html={tagline}></p>{social.length > 0 && (
+<div class="social">{social.map(s => {
+  const icon = <svg viewBox={iconViewBox(s.icon)} fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d={BRAND_ICONS[s.icon]}></path></svg>;
+  return s.qr
+    ? <div class="social-qr"><button type="button" aria-label={s.name}>{icon}</button><div class="social-pop"><img src={s.qr.src} alt={s.qr.note} width="132" height="132" loading="lazy"><span>{s.qr.note}</span></div></div>
+    : <a href={s.href} target="_blank" rel="noopener" aria-label={s.name} title={s.name}>{icon}</a>;
+})}</div>)}</div>{columns.map(c => (
 <div><h4 set:html={c.title}></h4><ul>{c.links.map(l => (<li>{l.href ? <a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined} set:html={l.label}></a> : <span class="soon" aria-disabled="true" set:html={l.label}></span>}</li>))}</ul></div>))}</div><div class="fbot"><span set:html={copyright}></span></div></div></footer>

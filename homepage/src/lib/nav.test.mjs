@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'vitest';
 import { headerStars } from './github-stats.mjs';
 import { ALL } from './config.mjs';
-import { collectText, languageList, makeHref, navSpec, qsModalSpec } from './nav.mjs';
+import { collectText, languageList, makeHref, navSpec, qsModalSpec, socialLinks } from './nav.mjs';
 import { localizeQsModal } from './site.mjs';
 
 const resolve = name => ({ index: '/', core: '/core/', 'solution-crm': '/solution-crm/' })[name] ?? null;
@@ -87,4 +87,8 @@ test('quick-start modal fields are localized as plain text without <t-zh>/<t-en>
   assert.equal(localizeQsModal('zh').title, '快速开始 · NocoBase');
   assert.equal(localizeQsModal('en').title, 'Quick Start · NocoBase');
   assert.equal(localizeQsModal('ja').title, 'クイックスタート · NocoBase');
+});
+
+test('the footer shows the overseas social accounts in every language, after the Chinese ones on Simplified Chinese pages', () => {
+  for (const lang of ALL) assert.deepEqual(socialLinks(lang).map(s => s.icon), lang === 'zh' ? ['wechat', 'xiaohongshu', 'x', 'youtube', 'linkedin'] : ['x', 'youtube', 'linkedin'], lang);
 });

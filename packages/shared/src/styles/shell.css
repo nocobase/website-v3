@@ -50,6 +50,16 @@ footer { margin-top: 160px; border-top: 1px solid var(--rule); padding-block: 56
 .fgrid { display: grid; grid-template-columns: 1.6fr repeat(5, minmax(0, 1fr)); gap: 32px; }
 .fgrid img { height: 22px; width: auto; display: block; }
 .fgrid .tag-line { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: 240px; }
+.social { display: flex; flex-wrap: wrap; gap: 4px; margin: 14px 0 0 -9px; }
+.social a, .social button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+.social a:hover, .social button:hover, .social-qr:focus-within button { color: var(--ink); background: var(--paper-2); }
+.social svg { width: 20px; height: 20px; }
+/* 二维码弹层：在图标上方，下面留一段透明区域，鼠标移过去时不会消失 */
+.social-qr { position: relative; }
+.social-pop { position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 10; display: grid; justify-items: center; gap: 6px; padding: 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 18px 40px -18px var(--shadow); font-size: 13px; color: var(--ink-2); white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0.15s; }
+.social-pop::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; }
+.social-qr:hover .social-pop, .social-qr:focus-within .social-pop { opacity: 1; visibility: visible; }
+.fgrid .social-pop img { width: 132px; height: 132px; max-width: none; }
 .fgrid h4 { font-size: 13px; font-weight: 500; color: var(--muted); }
 .fgrid ul { margin-top: 12px; display: grid; gap: 8px; font-size: 14px; }
 .fgrid a:hover { color: var(--brand); }

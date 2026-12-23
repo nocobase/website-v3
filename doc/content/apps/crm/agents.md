@@ -7,7 +7,7 @@ NocoCRM has one agent you talk to, the [Sales Expert](assistant.md), and six age
 
 Open **AI › Agents** in the menu. The Sales Expert is under **Ask**, and the six work agents are under **Works in the background**. Each agent has a card that shows whether it is on, how many runs are in progress, its runs and acceptance rate over the last 30 days, and when it last ran. Form capture works only while you create a record, so its card has none of these numbers.
 
-![The Agents page, with a card for the Sales Expert and each work agent](/assets/apps/crm/agent-work.png)
+![The Agents page, with a card for the Sales Expert and each work agent](/assets/apps/crm/agent-work.webp)
 
 | Agent | What it does |
 | --- | --- |
@@ -28,7 +28,7 @@ Whatever the switches say, you can run an agent by hand at any time: on a record
 
 ## Handle suggestions
 
-A suggestion appears as a card in the record's timeline and waits in the owner's [inbox](inbox.md).
+A suggestion appears as a card in the record's timeline and waits in the owner's [To decide](inbox.md) page.
 
 - The accept button says what will happen, such as **Accept and plan the contact** or **Accept and advance**. **Accept all** first lists every action it will take. Before you accept, you can change the name, time, owner and description of a planned task.
 - **Ignore** sets the suggestion aside.
@@ -41,7 +41,7 @@ A change you accept is recorded on the record as an AI proposal you confirmed. A
 
 By default, administrators change these under **Settings** on an agent's page:
 
-- **Model**: the agent uses the model chosen here. With none chosen, it uses the first model in the model services. On the Sales Expert's page, you choose instead which models can be used in conversations and which one new conversations use by default; with none chosen, every model can be used. The Sales Expert's page also lets you switch off the [ask box at the bottom of pages](assistant.md) for everyone.
+- **Model**: the agent uses the model chosen here. With none chosen, it uses the first model in the model services. On the Sales Expert's page, you choose instead which models can be used in conversations and which one new conversations use by default; see [Choose the conversation models](assistant.md#choose-the-conversation-models).
 - **Skills**: the skills every run follows. You can pick several from the skill library. The agent's own skills are picked by default; with none picked, the agent works from its instructions alone.
 - **Instructions**: what the agent follows first on every run. Changed instructions can be put back with **Restore the default**.
 
@@ -51,25 +51,27 @@ The model must answer within 8 minutes, or the run counts as failed. Models that
 
 ### Web search
 
-Four agents search the web: Company signals checks company news, Form capture fills in a new company, and Lead follow-up and Opportunity follow-up look up the record's company before following up. Each agent searches with its own model, and the search usage is recorded under that agent's name.
+Four agents search the web: Company signals checks company news, Form capture fills in a new company, and Lead follow-up and Opportunity follow-up look up the record's company before following up. Each agent searches with its own model, and the search usage is recorded under that agent's name. The [Sales Expert](assistant.md#ask-and-look-things-up) also searches in a conversation where you turn on **Search the web**, with the model chosen there.
 
-Web search works only when the model service is OpenAI, Anthropic, Google, DeepSeek or Ollama Cloud, using the provider's official address. Searches with other providers' models fail.
+Web search works only when the model service is OpenAI, Anthropic, Google, DeepSeek, Alibaba Cloud (Qwen) or Ollama Cloud, using the provider's official address. Searches with other providers' models fail.
 
 ## Business guidance
 
 Business guidance describes how your company sells: what you offer, at what price, when to follow up and when approval is needed. Every agent except Company signals starts from it.
 
-Open **AI › Agents** and click **Business guidance** at the top right. It is written in Markdown. The built-in guidance is a template:
+![The Business guidance page](/assets/apps/crm/guidance.webp)
+
+Open **System settings › AI › Business guidance** and click **Edit**; **Business guidance** at the top right of the **AI › Agents** page leads there too. It is written in Markdown. The built-in guidance is a template:
 
 - **Company profile**: your company name, products and services, editions and prices, target customers and typical decision makers. The AI never quotes a customer a price that is not written here.
-- **Follow-up and approvals**: how soon to contact a new lead, when a lead or opportunity counts as stalled, when to check the expected close date, and when to suggest requesting an approval. The days follow [Reminders](settings.md#reminders).
+- **Follow-up and approvals**: how soon to contact a new lead, when a lead or opportunity counts as stalled, when to check the expected close date, and when to suggest requesting an approval. The days follow [Time limits](settings.md#time-limits).
 - **Record boundaries**: what the AI must not guess or promise, and that every change waits for a person to confirm it.
 
 **Restore the default** brings back the template, and what you wrote cannot be recovered. By default only administrators can edit the business guidance.
 
 ## AI working language
 
-Choose it in [General](settings.md#defaults), from any of the 12 languages the interface supports. The background agents write their cards, approval analyses, AI-organised replies and task titles in it, so the whole team's AI records read the same. Until you write your own business guidance, the built-in guidance follows this language too. The Sales Expert answers in the language you speak to it.
+Choose it in [Business settings](settings.md#defaults), from any of the 12 languages the interface supports. The background agents write their cards, approval analyses, AI-organised replies and task titles in it, so the whole team's AI records read the same. Until you write your own business guidance, the built-in guidance follows this language too. The Sales Expert answers in the language you speak to it.
 
 ## Skills
 

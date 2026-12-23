@@ -122,6 +122,10 @@
         },
         {
           "type": "page",
+          "path": "crm/custom-fields"
+        },
+        {
+          "type": "page",
           "path": "crm/import-and-export"
         },
         {
@@ -247,6 +251,10 @@
         {
           "type": "page",
           "path": "itam/mdm-follow-up"
+        },
+        {
+          "type": "page",
+          "path": "itam/onboarding-suggestions"
         },
         {
           "type": "page",

@@ -17,21 +17,17 @@ const JA = {
   'All': 'すべて',
   'Customer stories': '導入事例',
   'Customer Stories': '導入事例',
-  'Product thinking, engineering practice, <span class="m">and real customer stories.</span>': 'プロダクトの考え方、エンジニアリングの実践、<span class="m">そしてお客様の実例。</span>',
-  'How to build business systems with AI, what’s new in NocoBase, and how teams in every industry build on it.': 'AI で業務システムを構築する方法、NocoBase の最新情報、そしてさまざまな業界のチームが NocoBase でシステムを構築する方法を紹介します。',
+  'Building business software with AI, product updates, and engineering practice.': 'AI による業務システム開発の方法、製品の最新情報、エンジニアリングの実践を紹介します。',
   'Read the post': '記事を読む',
   'On this page': '目次',
   'Keep reading': '関連記事',
-  'Build reliable business systems with AI.': 'AI で信頼できる業務システムを構築する。',
-  'Start with open-source NocoBase, or bring a real requirement and work with us.': 'オープンソースの NocoBase から始めるか、実際の要件を持ち込んで私たちと一緒に取り組みましょう。',
+  'Build with AI. Build on NocoBase.': 'AI で業務システムを開発するなら、NocoBase から。',
   'Explore NocoBase': 'NocoBase の詳細',
   'Book a Pilot': '実地検証を予約',
-  'Teams worldwide <span class="m">build core business systems on NocoBase.</span>': '世界中のチームが <span class="m">NocoBase で基幹業務システムを構築しています。</span>',
-  'From energy, manufacturing, and healthcare to government and universities—why they chose NocoBase, and how they built, launched, and keep improving their systems.': 'エネルギー、製造、医療から行政、大学まで。NocoBase を選んだ理由と、システムを構築・稼働させ、改善し続ける方法を紹介します。',
+  'How teams across industries build core business systems on NocoBase.': 'さまざまな業界のチームが NocoBase で基幹業務システムを構築した事例を紹介します。',
   'Customer Story · Sungrow': '導入事例 · Sungrow',
   'Read the story': '事例を読む',
   'The next story could be yours.': '次の事例は、あなたのチームかもしれません。',
-  'Bring one real requirement and turn it into a system you’ll use for years.': '実際の要件を 1 つ持ち込み、長く使い続けられるシステムに仕上げましょう。',
   'See Solutions': 'ソリューションを見る',
   'More customer stories': 'その他の導入事例',
   'All customer stories': 'すべての導入事例',
@@ -151,9 +147,8 @@ function generate(posts, stories, site) {
     `<button type="button" data-f="${x.replaceAll(' ', '_')}">${T(esc(z), esc(x))}</button>`).join('') + `<a class="to-cs" href="customers.html">${T('客户案例', 'Customer stories')}<i data-lucide="arrow-right"></i></a>`;
   const listing = `<section class="phero">
   <div class="container">
-    <p class="label"><b>${T('博客', 'Blog')}</b></p>
-    <h1>${T('产品思考、工程实践，<span class="m">与客户的真实故事。</span>', 'Product thinking, engineering practice, <span class="m">and real customer stories.</span>')}</h1>
-    <p class="lede">${T('关于用 AI 构建业务系统的方法、NocoBase 的版本更新，以及各行业团队怎样用 NocoBase 搭建自己的系统。', 'How to build business systems with AI, what’s new in NocoBase, and how teams in every industry build on it.')}</p>
+    <h1>${T('博客', 'Blog')}</h1>
+    <p class="lede">${T('用 AI 开发业务系统的方法、产品动态与工程实践。', 'Building business software with AI, product updates, and engineering practice.')}</p>
   </div>
 </section>
 <section class="sec tight" style="padding-top:56px">
@@ -200,8 +195,8 @@ function generate(posts, stories, site) {
     <h2>${T('继续阅读', 'Keep reading')}</h2>
     <div class="bgrid">${related.map(card).join('')}</div>
   </section>
-  <div class="band">
-    <div><h2>${T('用 AI 构建可靠的业务系统。', 'Build reliable business systems with AI.')}</h2><p>${T('从开源的 NocoBase 开始，或带一个真实需求和我们一起实践。', 'Start with open-source NocoBase, or bring a real requirement and work with us.')}</p></div>
+  <div class="post-end">
+    <h2>${T('用 AI 开发业务系统，从 NocoBase 开始。', 'Build with AI. Build on NocoBase.')}</h2>
     <div class="cta"><a class="btn btn-pri" href="index.html">${T('了解 NocoBase', 'Explore NocoBase')}<i data-lucide="arrow-right"></i></a><a class="btn btn-sec" href="contact.html#contact">${T('预约实战验证', 'Book a Pilot')}</a></div>
   </div>
 </div>`;
@@ -217,21 +212,20 @@ function generate(posts, stories, site) {
   const cfeat = corder[0], se = stories[cfeat].en, sc = stories[cfeat].cn;
   const clist = `<section class="phero">
   <div class="container">
-    <p class="label"><b>${T('客户案例', 'Customer Stories')}</b></p>
-    <h1>${T('全球各行业团队，<br><span class="m">用 NocoBase 构建核心业务系统。</span>', 'Teams worldwide <span class="m">build core business systems on NocoBase.</span>')}</h1>
-    <p class="lede">${T('从新能源、制造、医疗到政府与高校，看他们为什么选择 NocoBase，怎样搭建、上线并持续改进自己的系统。', 'From energy, manufacturing, and healthcare to government and universities—why they chose NocoBase, and how they built, launched, and keep improving their systems.')}</p>
+    <h1>${T('客户案例', 'Customer Stories')}</h1>
+    <p class="lede">${T('看各行业团队怎样用 NocoBase 构建核心业务系统。', 'How teams across industries build core business systems on NocoBase.')}</p>
     <div class="cs-logos">${logos}</div>
   </div>
 </section>
 <section class="sec tight" style="padding-top:56px">
   <div class="container">
-    <a class="bfeat" href="customers/${cfeat}.html"><span class="cv">${cover(se.image)}</span><span class="tx"><p class="label" style="margin:0"><b>${T('客户故事', 'Customer Story')}</b></p><h2>${T(esc(sc.title), esc(se.title))}</h2><p>${T(esc(sc.desc), esc(se.desc))}</p><span class="link">${T('阅读故事', 'Read the story')}<i data-lucide="arrow-right"></i></span></span></a>
+    <a class="bfeat" href="customers/${cfeat}.html"><span class="cv">${cover(se.image)}</span><span class="tx"><h2>${T(esc(sc.title), esc(se.title))}</h2><p>${T(esc(sc.desc), esc(se.desc))}</p><span class="link">${T('阅读故事', 'Read the story')}<i data-lucide="arrow-right"></i></span></span></a>
     <div class="bgrid">${corder.slice(1).map(card).join('')}</div>
   </div>
 </section>
 <div class="container">
-  <div class="band">
-    <div><h2>${T('下一个故事，可以是你的。', 'The next story could be yours.')}</h2><p>${T('带一个真实需求，和我们一起把它做成可以长期使用的系统。', 'Bring one real requirement and turn it into a system you’ll use for years.')}</p></div>
+  <div class="post-end">
+    <h2>${T('下一个故事，可以是你的。', 'The next story could be yours.')}</h2>
     <div class="cta"><a class="btn btn-pri" href="contact.html#contact">${T('预约实战验证', 'Book a Pilot')}<i data-lucide="arrow-right"></i></a><a class="btn btn-sec" href="solutions.html">${T('查看解决方案', 'See Solutions')}</a></div>
   </div>
 </div>`;
@@ -260,8 +254,8 @@ function generate(posts, stories, site) {
     <h2>${T('更多客户案例', 'More customer stories')}</h2>
     <div class="bgrid">${related.map(card).join('')}</div>
   </section>
-  <div class="band">
-    <div><h2>${T('下一个故事，可以是你的。', 'The next story could be yours.')}</h2><p>${T('带一个真实需求，和我们一起把它做成可以长期使用的系统。', 'Bring one real requirement and turn it into a system you’ll use for years.')}</p></div>
+  <div class="post-end">
+    <h2>${T('下一个故事，可以是你的。', 'The next story could be yours.')}</h2>
     <div class="cta"><a class="btn btn-pri" href="contact.html#contact">${T('预约实战验证', 'Book a Pilot')}<i data-lucide="arrow-right"></i></a><a class="btn btn-sec" href="customers.html">${T('全部客户案例', 'All customer stories')}</a></div>
   </div>
 </div>`;

@@ -61,13 +61,13 @@ To make later merges smoother:
 - **Do not edit upstream's migrations**: a merged migration is history, and editing it causes a checksum mismatch.
 - **Give your migrations their own file names**: use timestamps that differ from upstream's, and names that show they are yours, to avoid name clashes.
 - **Checksum warnings**: upstream occasionally revises a published migration, for example for PostgreSQL or MySQL compatibility. If startup reports a checksum mismatch after an upgrade, run `pnpm nocobase db repair` in a terminal; add `--dry-run` first to see what it would change.
-- **Approval processes are frozen by version**: if you changed approval statuses or transitions (a version 2 definition) and upstream has also added a process version, compare the two definitions by hand when you merge.
+- **The approval flow**: if you changed `approvals/deal/` and upstream changed it too, compare the two flows by hand when you merge. After the upgrade, an administrator activates the new version in **System settings › Approvals**.
 
 ## Customisations stored in the database
 
 The following adjustments are stored in the database. They need no merging when you upgrade and are kept as they are:
 
-- business configuration in System settings, approver rules, roles and permission sets;
+- the business settings, custom fields, roles and permission sets in System settings;
 - business guidance, and the background Agents' models, instructions and switches;
 - skills changed in the interface.
 

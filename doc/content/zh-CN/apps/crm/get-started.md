@@ -3,7 +3,7 @@ title: 开始使用
 description: "开始使用 NocoCRM：在线体验，用 Docker 或从源码安装，然后为团队做好准备。"
 ---
 
-不想安装，只想先看看，可以打开[在线体验](https://solutions-cn.nocobase.com/crm/)：自动登录演示账号，数据都是虚构的，不能修改。要自己运行 NocoCRM，按下面的方式安装。NocoCRM 是开源的 NocoBase 3 应用，代码在 [GitHub](https://github.com/nocobase/NocoCRM) 上。
+如果不想安装，只想先体验一下，可以打开[在线体验](https://solutions-cn.nocobase.com/crm/)：页面会自动登录演示账号，数据都是虚构的，只能查看。要自己运行 NocoCRM，按下面的方式安装。NocoCRM 是开源的 NocoBase 3 应用，代码在 [GitHub](https://github.com/nocobase/NocoCRM) 上。
 
 ## 安装
 
@@ -15,7 +15,7 @@ description: "开始使用 NocoCRM：在线体验，用 Docker 或从源码安�
 curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-nococrm/install.sh | sh -s -- --lang zh-CN
 ```
 
-想先试用，改用下面这条，带上演示数据：一个虚拟的销售团队，有客户、商机、任务和审批，见[演示数据](demo-data.md)。演示数据不能移除，所以不要用这个系统做正式的工作。
+想先试用，改用下面这条，带上演示数据：一个虚拟的销售团队，有客户、商机、任务和审批，见[演示数据](demo-data.md)。演示数据不能移除，请不要把带演示数据的系统用于正式业务。
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nocobase/NocoCRM/main/scripts/get-nococrm/install.sh | sh -s -- --lang zh-CN --sample-data
@@ -60,9 +60,12 @@ APP_DEFAULT_LOCALE=zh-CN APP_SAMPLE_DATA=true pnpm dev
 
 NocoCRM 的 AI 功能需要模型服务。新安装的系统里还没有，要先在**系统设置 › AI › 模型服务**中添加。
 
-![模型服务页面，其中有 DeepSeek 服务](/assets/apps/crm/zh-CN/models.png)
+![模型服务页面，其中有 DeepSeek 服务](/assets/apps/crm/zh-CN/models.webp)
 
-然后打开 **AI › Agents**，在每个 Agent 页面的**设置**中选择它使用的模型；没有选择时，使用模型服务中的第一个模型。
+然后打开 **AI › Agents**：
+
+- 在**销售专家**的**设置**中选择**可用模型**，至少选一个，否则无法开始对话；
+- 后台 Agent 没有选择模型时，使用模型服务中的第一个模型。要换用其他模型，在各 Agent 页面的**设置**中选择。
 
 ## 正式使用前的准备
 
@@ -70,19 +73,20 @@ NocoCRM 的 AI 功能需要模型服务。新安装的系统里还没有，要�
 
 ### 描述你的业务
 
-1. 在**系统设置 › 通用**中设置币种、业务时区和 AI 工作语言，并按需调整提醒天数；见[业务配置](settings.md#通用)。
-2. 在 **AI › Agents** 页面右上角的**业务指导**中填写公司定位：你卖什么、有哪些版本和价格、目标客户是谁。没有写在这里的价格，Agent 不会报给客户；见[业务指导](agents.md#业务指导)。
+1. 在**系统设置 › 业务设置**中设置币种、业务时区和 AI 工作语言，并按需调整提醒和停滞的天数；见[业务设置](settings.md)。
+2. 在**系统设置 › AI › 业务指导**中填写公司定位：你卖什么、有哪些版本和价格、目标客户是谁。没有写在这里的价格，Agent 不会报给客户；见[业务指导](agents.md#业务指导)。
+3. 需要记录 NocoCRM 没有的客户信息时，添加[自定义字段](custom-fields.md)。
 
 ### 添加成员
 
-在**系统设置 › 用户**中新建或邀请成员，并分配**销售人员**或**销售经理**角色；见[角色与权限](roles-and-permissions.md#添加成员并分配角色)。
+在**系统设置 › 用户**中新建或邀请成员，并分配**销售人员**或**销售经理**角色。商机的审批由销售经理处理，至少要有一位；见[角色与权限](roles-and-permissions.md#添加成员并分配角色)。
 
 ### 连接邮箱
 
-每位成员在**沟通 › 邮件**中连接自己的邮箱。连接后，与客户的往来邮件会显示在相关记录上，Agent 跟进时也会读取；见[邮件](mail.md)。
+每位成员在**沟通 › 邮箱**中连接自己的邮箱。连接后，与客户的往来邮件会显示在相关记录上，Agent 跟进时也会读取；见[邮件](mail.md)。
 
 ### 导入数据
 
 要迁入已有客户，[导入 CSV 文件](import-and-export.md)，包括线索、公司、联系人和商机。
 
-成员开始创建线索、记录工作后，[线索跟进](lead-follow-up.md)和[商机跟进](opportunity-follow-up.md)的建议就会陆续出现在[收件箱](inbox.md)中。
+成员开始创建线索、记录工作后，[线索跟进](lead-follow-up.md)和[商机跟进](opportunity-follow-up.md)的建议就会陆续出现在[待决定](inbox.md)中。

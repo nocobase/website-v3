@@ -50,7 +50,7 @@ The **Renewal date** is the day the current cycle ends, and **Auto-renews** deci
 - When it is on, the provider charges you automatically on the renewal date, and once that date has passed, the system moves it on by one cycle.
 - When it is off, the subscription ends on the renewal date. If someone still holds a seat after it ends, "Subscriptions ended but still holding seats" is shown.
 
-**Needs attention** on the [To-dos](workbench-and-reports.md#needs-attention) page warns in advance about three kinds of expiry, each needing something different:
+**Needs attention** on the [Workbench](workbench-and-reports.md#needs-attention) warns in advance about three kinds of expiry, each needing something different:
 
 | Reminder | What to do |
 | --- | --- |
@@ -58,7 +58,7 @@ The **Renewal date** is the day the current cycle ends, and **Auto-renews** deci
 | **Subscriptions ending within N days** | Auto-renewal is off, so it stops on that date. If you want to keep using it, renew now |
 | **Perpetual maintenance ending within N days** | The licence itself does not expire; what stops is support and updates |
 
-Before a renewal, the reminder card also shows the seats in use and the seats still held by leavers, to help you decide how many to renew. How many days ahead you are warned is set in the reminder thresholds in **System settings › Asset management settings › General**.
+Before a renewal, the reminder card also shows the seats in use and the seats still held by leavers, to help you decide how many to renew. How many days ahead you are warned is set in the [reminder thresholds](settings.md#reminder-thresholds).
 
 ## Compliance checks
 

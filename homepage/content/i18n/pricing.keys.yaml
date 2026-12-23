@@ -3,8 +3,8 @@ meta:
     zh: 版本与价格 — NocoBase 3
     en: Editions &amp; Pricing — NocoBase 3
   description:
-    zh: Core 与全部 Solution 开源免费，Studio 社区版免费使用（含工作台基础功能与两种内置工作流程）；专业版 5 万元一次买断，含多角色与自定义流程、部署审批、企业 SSO、成本控制与 1 年支持；企业版按需报价。
-    en: Core and all Solution apps are free and open source, and Studio Community Edition is free to use (with two built-in workflows). Professional is $8,000 one-time with team governance, custom workflows, and 1 year of upgrades and support. Enterprise is quoted to your needs.
+    zh: NocoBase 社区版开源免费，可直接用于生产和商业交付；专业版与企业版一次买断、永久授权，按需升级。
+    en: NocoBase Community is free, open source, and ready for production. Professional and Enterprise offer one-time perpetual licenses when you need enterprise capabilities and support.
 items:
   "000":
     en: Editions &amp; Pricing
@@ -14,6 +14,7 @@ items:
     en: Start free. <span class="m">Buy once, use forever.</span>
     zh: 免费起步，<span class="m">一次买断，永久使用。</span>
     where: phero
+    unused: true
   "002":
     en: Open source
     zh: 开源免费
@@ -26,7 +27,7 @@ items:
     unused: true
   "004":
     en: Free
-    zh: 社区版免费
+    zh: 免费
     where: tight
   "005":
     en: Get Started
@@ -76,18 +77,22 @@ items:
     en: one-time
     zh: 一次买断
     where: tight
+    unused: true
   "015":
     en: Perpetual license · 1 year of upgrades and support
     zh: 永久授权 · 含 1 年升级与技术支持
     where: tight
+    unused: true
   "016":
     en: Contact Us to Buy
     zh: 联系购买
     where: tight
+    unused: true
   "017":
     en: "Everything in Community, plus:"
     zh: 包含社区版全部内容，另增：
     where: tight
+    unused: true
   "018":
     en: NocoBase Studio, with an agent team that builds for you
     zh: NocoBase Studio，调度 Agent 团队开发
@@ -141,6 +146,7 @@ items:
     en: "Everything in Professional, plus:"
     zh: 包含专业版全部内容，另增：
     where: tight
+    unused: true
   "029":
     en: Multi-environment release, and change windows and freezes
     zh: 跨环境发布、变更窗口与冻结期
@@ -170,6 +176,7 @@ items:
     en: 3 days of deployment, training, and implementation
     zh: 3 天服务：部署、培训与实施
     where: tight
+    unused: true
   "035":
     en: You choose your own servers, models, and coding agents, and pay their providers directly.
     zh: 服务器、大模型和 Coding Agent 由你自选，直接向服务商付费。
@@ -184,6 +191,7 @@ items:
     en: What each edition includes
     zh: 各版本包含什么
     where: tint
+    unused: true
   "038":
     en: The open-source application foundation
     zh: 开源应用底座
@@ -193,58 +201,71 @@ items:
     en: Sign-in and SSO
     zh: 登录与单点登录
     where: tint
+    unused: true
   "040":
     en: Password, social accounts, OIDC
     zh: 账号密码、社交账号、OIDC
     where: tint
+    unused: true
   "041":
     en: Users and organization
     zh: 用户与组织
     where: tint
+    unused: true
   "042":
     en: Users, departments, and reporting lines
     zh: 用户、部门与上下级
     where: tint
+    unused: true
   "043":
     en: Permissions
-    zh: 权限
+    zh: 角色与精细权限
     where: tint
   "044":
     en: Role-based access to pages, actions, and data, with the same rules for people and agents
     zh: 按角色授权页面、操作和数据范围，人和 Agent 用同一套规则
     where: tint
+    unused: true
   "045":
     en: Databases
     zh: 数据库
     where: tint
+    unused: true
   "046":
     en: External data sources
     zh: 外部数据源
     where: tint
+    unused: true
   "047":
     en: Connect existing databases
     zh: 接入已有数据库
     where: tint
+    unused: true
   "048":
     en: File storage
     zh: 文件存储
     where: tint
+    unused: true
   "049":
     en: Local or S3-compatible
     zh: 本地或 S3 兼容存储
     where: tint
+    unused: true
   "050":
     en: Workflows and scheduled jobs
     zh: 工作流与定时任务
     where: tint
+    unused: true
   "051":
     en: Basic approvals
     zh: 基础审批
     where: tint
+    unused: true
   "052":
     en: Single approver, with history
     zh: 单人审批，保留处理记录
     where: tint
+    unused: true
   "053":
     en: Notifications
     zh: 通知
@@ -253,26 +274,32 @@ items:
     en: In-app, email, Feishu, DingTalk
     zh: 站内信、邮件、飞书、钉钉
     where: tint
+    unused: true
   "055":
     en: Email
     zh: 邮箱
     where: tint
+    unused: true
   "056":
     en: Send and receive email from records
     zh: 在业务记录里收发邮件
     where: tint
+    unused: true
   "057":
     en: Models
     zh: 模型接入
     where: tint
+    unused: true
   "058":
     en: Cloud or local
     zh: 云端或本地模型
     where: tint
+    unused: true
   "059":
     en: Business agents
     zh: 业务 Agent
     where: tint
+    unused: true
   "060":
     en: Query data within the user’s permissions, act after confirmation
     zh: 按用户权限查询数据，确认后执行操作
@@ -282,42 +309,52 @@ items:
     en: AI knowledge base
     zh: AI 知识库
     where: tint
+    unused: true
   "062":
     en: Permission-aware and versioned, with cited answers
     zh: 按权限访问，有版本，回答注明来源
     where: tint
+    unused: true
   "063":
     en: Source-code development
     zh: 源码开发
     where: tint
+    unused: true
   "064":
     en: One project structure, development standards, and skills for any coding agent
     zh: 统一的项目结构、开发规范和开发技能，任意编码工具可用
     where: tint
+    unused: true
   "065":
     en: Interface
     zh: 界面
     where: tint
+    unused: true
   "066":
     en: Languages, themes, business components
     zh: 多语言、主题、业务组件
     where: tint
+    unused: true
   "067":
     en: Template printing
     zh: 模板打印
     where: tint
+    unused: true
   "068":
     en: Basic activity history
     zh: 基础操作记录
     where: tint
+    unused: true
   "069":
     en: Workflow, approval, and agent actions on record
     zh: 流程、审批和 Agent 的操作都有记录
     where: tint
+    unused: true
   "070":
     en: Deploy and upgrade
     zh: 部署与升级
     where: tint
+    unused: true
   "071":
     en: Deploy, upgrade, and roll back
     zh: 部署、升级和回滚
@@ -327,18 +364,22 @@ items:
     en: Enterprise SSO
     zh: 企业 SSO
     where: tint
+    unused: true
   "073":
     en: SAML 2.0, LDAP, WeCom, Feishu, DingTalk
     zh: SAML 2.0、LDAP，企业微信、飞书、钉钉登录
     where: tint
+    unused: true
   "074":
     en: Advanced approvals
     zh: 高级审批
     where: tint
+    unused: true
   "075":
     en: Conditional routing, joint sign-off, add signers, delegate, send back
     zh: 多级条件路由、会签或签、加签转交、退回撤回
     where: tint
+    unused: true
   "076":
     en: Regional databases
     zh: 信创数据库
@@ -353,26 +394,32 @@ items:
     en: Clustering and high availability
     zh: 集群与高可用
     where: tint
+    unused: true
   "079":
     en: Multi-tenant architecture
     zh: 多租户架构
     where: tint
+    unused: true
   "080":
     en: Audit logs
     zh: 审计日志
     where: tint
+    unused: true
   "081":
     en: A complete record of every action
     zh: 完整操作记录
     where: tint
+    unused: true
   "082":
     en: Air-gapped delivery
     zh: 离线交付
     where: tint
+    unused: true
   "083":
     en: For networks with no internet access
     zh: 纯内网环境部署
     where: tint
+    unused: true
   "084":
     en: The governance platform for people and agents building software together
     zh: 人与 Agent 协同开发的治理平台
@@ -392,6 +439,7 @@ items:
     en: Agent team
     zh: Agent 团队
     where: tint
+    unused: true
   "088":
     en: A coordinator agent assigns work to agents connected from any machine
     zh: 调度 Agent 分派任务，多台机器上的 Agent 统一接入
@@ -401,6 +449,7 @@ items:
     en: Runtimes
     zh: 运行环境
     where: tint
+    unused: true
   "090":
     en: Where agents run, working on issues in parallel
     zh: Agent 的运行环境，多个任务并行推进
@@ -410,6 +459,7 @@ items:
     en: Skills, knowledge base, and project memory
     zh: 技能、知识库和项目记忆
     where: tint
+    unused: true
   "092":
     en: Testing and sign-off
     zh: 测试与验收
@@ -434,6 +484,7 @@ items:
     en: Run history and usage
     zh: 运行记录与用量
     where: tint
+    unused: true
   "097":
     en: Every run on record, with usage and cost at a glance
     zh: 每次运行都有记录，用量和费用一目了然
@@ -473,6 +524,7 @@ items:
     en: Cost controls
     zh: 成本控制
     where: tint
+    unused: true
   "105":
     en: Budgets per project, member, or agent, with work paused and you notified when one runs out
     zh: 按项目、成员、Agent 设预算，超出就暂停并通知
@@ -612,6 +664,7 @@ items:
     en: Growth
     zh: 内容与增长
     where: tint
+    unused: true
   "133":
     en: Projects
     zh: 项目协作
@@ -621,6 +674,7 @@ items:
     en: IT asset management
     zh: IT 资产台账与管理
     where: tint
+    unused: true
   "135":
     en: Support
     zh: 客户服务
@@ -654,10 +708,12 @@ items:
     en: Docs and community
     zh: 文档与社区
     where: tint
+    unused: true
   "142":
     en: Upgrades
     zh: 版本升级
     where: tint
+    unused: true
   "143":
     en: New releases after purchase
     zh: 购买后发布的新版本
@@ -667,6 +723,7 @@ items:
     en: 1 year
     zh: 1 年
     where: tint
+    unused: true
   "145":
     en: Technical support
     zh: 技术支持
@@ -675,6 +732,7 @@ items:
     en: 1 year, priority
     zh: 1 年，优先支持
     where: tint
+    unused: true
   "147":
     en: First response time
     zh: 首次响应时间
@@ -691,10 +749,12 @@ items:
     en: Onboarding
     zh: 实施服务
     where: tint
+    unused: true
   "151":
     en: From the NocoBase team
     zh: 由 NocoBase 团队提供
     where: tint
+    unused: true
   "152":
     en: One deployment
     zh: 一次部署
@@ -703,10 +763,12 @@ items:
     en: "3 days: deployment, training, and implementation"
     zh: 3 天：部署、培训、实施
     where: tint
+    unused: true
   "154":
     en: FAQ
     zh: 常见问题
     where: sec
+    unused: true
   "155":
     en: How do I choose between Professional and Enterprise?
     zh: 专业版和企业版如何选择？
@@ -735,6 +797,7 @@ items:
     en: How long does a commercial license last?
     zh: 商业版授权的有效期是多久？
     where: sec
+    unused: true
   "161":
     en: It never expires. Commercial editions are a one-time purchase with no annual fees.
     zh: 永久有效。商业版一次付费，没有年费，已购版本可以一直使用。
@@ -748,10 +811,12 @@ items:
     en: Everything keeps running. For new releases and support, you can buy upgrades and support separately, and you don’t have to renew every year.
     zh: 系统照常运行。想继续获得新版本和技术支持，可以单独购买升级和支持服务，且无需连续购买。
     where: sec
+    unused: true
   "164":
     en: Are the commercial editions self-hosted?
     zh: 商业版是否私有部署？
     where: sec
+    unused: true
   "165":
     en: Yes. Studio, your agents, and your apps all run on your own servers. Once released, your apps run on their own, and day-to-day business requests never go through Studio.
     zh: 是的。Studio、Agent 和业务应用都部署在你自己的服务器上。业务应用发布后独立运行，日常业务请求不经过 Studio。
@@ -780,6 +845,7 @@ items:
     en: Not sure which edition fits?
     zh: 拿不准选哪个版本？
     where: sec
+    unused: true
   "171":
     en: Tell us about your team and what you want to build. We’ll help you think it through and design the right setup.
     zh: 告诉我们你的团队背景和业务场景，我们帮你分析和设计。
@@ -789,14 +855,17 @@ items:
     en: Contact Us
     zh: 联系我们
     where: sec
+    unused: true
   "173":
     en: Start Free
     zh: 免费开始使用
     where: sec
+    unused: true
   "174":
     en: Advanced approvals and enterprise SSO
     zh: 高级审批、信创数据库、企业 SSO
     where: tight
+    unused: true
   "175":
     en: Every Solution app, such as NocoCRM, NocoITAM, and NocoReach, with its business agents
     zh: NocoCRM、NocoITAM、NocoReach 等全部 Solution 应用及其业务 Agent
@@ -811,10 +880,12 @@ items:
     en: Can I build apps for my clients with Professional or Enterprise?
     zh: 可以用专业版或企业版为客户开发应用吗？
     where: sec
+    unused: true
   "178":
     en: Yes. You can sell the apps you build with Professional or Enterprise to any number of clients, with no extra fees to NocoBase. You can’t redistribute Professional or Enterprise itself to companies that don’t hold a license.
     zh: 可以。你基于专业版或企业版开发的业务应用，可以出售给任意数量的客户，无需向 NocoBase 支付额外费用。但不能把专业版或企业版本身分发给未获授权的公司。
     where: sec
+    unused: true
   "179":
     en: Can I deploy Studio for my clients?
     zh: 可以把 Studio 部署给客户使用吗？
@@ -870,6 +941,7 @@ items:
     en: Mission-critical
     zh: 关键业务
     where: tight
+    unused: true
   "191":
     en: For critical systems that need high availability and air-gapped delivery, with quality, approval, and cost controls over development.
     zh: 关键业务系统需要高可用和内网交付，开发过程需要质量、审批和成本管控。
@@ -929,7 +1001,6 @@ items:
     en: Quality plans
     zh: 质量计划
     where: tint
-    unused: true
   "203":
     en: Quality checks per project, with 8 built-in testing methods
     zh: 按项目把关质量，内置 8 种测试方式
@@ -964,6 +1035,7 @@ items:
     en: Multi-app architecture
     zh: 多应用架构
     where: tint
+    unused: true
   "210":
     en: An agent team that moves many projects forward at once
     zh: 调度 Agent 团队，同时推进多个项目
@@ -1008,10 +1080,12 @@ items:
     en: Get Started Free
     zh: 免费开始使用
     where: tight
+    unused: true
   "219":
     en: Projects, issues, agent team, and multi-device runtimes
     zh: 项目与任务、Agent 团队与多设备运行环境
     where: tight
+    unused: true
   "220":
     en: Automated tests, cross-model review, preview sign-off, and rollback
     zh: 自动测试、跨模型交叉评审、验收上线与回滚
@@ -1021,6 +1095,7 @@ items:
     en: Skills, knowledge base, project memory, and mobile decisions
     zh: 技能、知识库、项目记忆与在手机上做决策
     where: tight
+    unused: true
   "222":
     en: Run history, usage &amp; cost logs, and role permissions with OIDC
     zh: 运行记录与用量、成员权限（支持 OIDC 登录）
@@ -1045,10 +1120,12 @@ items:
     en: For teams
     zh: 团队推荐
     where: tight
+    unused: true
   "227":
     en: For a team shipping and governing business systems continuously with AI.
     zh: 适合一个团队用 AI 持续开发、把关和交付业务系统。
     where: tight
+    unused: true
   "228":
     en: "Multi-role workflows: tech approval before dev, dual business &amp; tech sign-off"
     zh: 多角色流程：业务提需求、技术审批开发，业务与技术双重验收
@@ -1058,30 +1135,37 @@ items:
     en: Deployment approvals for protected environments and rollbacks
     zh: 部署审批：受保护环境的部署和回滚须经审批人批准
     where: tight
+    unused: true
   "230":
     en: "Enterprise SSO: SAML 2.0, LDAP, WeCom, Feishu, and DingTalk"
     zh: 企业 SSO：SAML 2.0、LDAP，企业微信、飞书、钉钉登录
     where: tight
+    unused: true
   "231":
     en: "Cost controls: budgets per project, member, or agent with auto-pause"
     zh: 成本控制：按项目、成员、Agent 设预算，超出即暂停
     where: tight
+    unused: true
   "232":
     en: 1 year of upgrades and support (first response within 12&nbsp;hours)
     zh: 1 年升级与技术支持（首次响应不超过 12 小时）
     where: tight
+    unused: true
   "233":
     en: One deployment service by the NocoBase team
     zh: 一次部署服务，由 NocoBase 团队完成
     where: tight
+    unused: true
   "234":
     en: For multi-team delivery and critical systems needing quality plans, release controls, and HA.
     zh: 适合多个团队协作和关键业务，强化质量体系、发布管控与高可用。
     where: tight
+    unused: true
   "235":
     en: Custom quote · one-time perpetual license
     zh: 按需报价 · 一次买断、永久授权
     where: tight
+    unused: true
   "236":
     en: "Quality plans per project: white-box &amp; black-box checks across features, permissions, security, performance, and code"
     zh: 质量计划：按项目把关，白盒与黑盒覆盖功能、权限、安全、性能与代码质量
@@ -1096,26 +1180,32 @@ items:
     en: Cross-environment promotion from staging to production with release windows and freeze periods
     zh: 跨环境发布：预发布验证过的版本原样上生产，规定上线窗口与冻结期
     where: tight
+    unused: true
   "239":
     en: Clustering and high availability, multi-tenant, multi-app, and multi-portal architecture
     zh: 集群与高可用、多租户架构、多应用架构、多门户架构
     where: tight
+    unused: true
   "240":
     en: Complete audit logs and air-gapped offline delivery
     zh: 完整审计日志、纯内网离线交付
     where: tight
+    unused: true
   "241":
     en: Priority support with a first response within 4&nbsp;hours
     zh: 优先支持，首次响应不超过 4 小时
     where: tight
+    unused: true
   "242":
     en: Studio and your business apps self-host on your own servers, including air-gapped networks. You choose your own servers, models, and coding tools and pay their providers directly.
     zh: 工作台与业务系统均私有部署在企业自己的服务器上，支持纯内网。服务器、大模型和编码工具由企业自选，直接向服务商付费。
     where: tight
+    unused: true
   "243":
     en: Feature matrix
     zh: 功能明细
     where: compare
+    unused: true
   "244":
     en: Community includes Studio basics and the full open-source foundation. Professional adds team governance. Enterprise adds release quality, cross-environment promotions, and high availability.
     zh: 社区版开箱即得工作台基础功能与完整应用底座；专业版补齐团队协作与治理；企业版面向多团队与关键业务的质量、发布和高可用。
@@ -1125,26 +1215,32 @@ items:
     en: Workbench — team development and governance with coding agents
     zh: 工作台 — 人与 Agent 协同开发与把关
     where: compare
+    unused: true
   "246":
     en: Projects and issues
     zh: 项目与任务
     where: compare
+    unused: true
   "247":
     en: Describe needs in sessions, agents break them into issues, and progress stays visible across projects
     zh: 在会话里提需求，Agent 拆成任务，多个项目的进展集中查看
     where: compare
+    unused: true
   "248":
     en: Coordinator agent assigns work to Claude Code, Codex, and other agents across your machines
     zh: 调度 Agent 分派任务，多台机器上的 Claude Code、Codex 等 Agent 统一接入
     where: compare
+    unused: true
   "249":
     en: Connect personal computers and team servers to run multiple issues in parallel
     zh: 个人电脑和团队服务器都能接入，多个任务并行推进
     where: compare
+    unused: true
   "250":
     en: Tests and review
     zh: 测试与评审
     where: compare
+    unused: true
   "251":
     en: Every issue runs tests and CI checks, plus cross-model code review from a different vendor
     zh: 每个任务自带测试和 CI 检查，不同模型交叉评审
@@ -1154,39 +1250,46 @@ items:
     en: Sign-off and release
     zh: 验收与上线
     where: compare
+    unused: true
   "253":
     en: Deliveries include an acceptance report and test environment; owner signs off to ship, with instant rollback
     zh: 交付附验收报告和测试环境，负责人验收后上线，出了问题回滚到上一个版本
     where: compare
+    unused: true
   "254":
     en: Continuously capture team methods, business material, and project lessons
     zh: 持续沉淀工作方法和项目资料
     where: compare
+    unused: true
   "255":
     en: Decide on mobile
     zh: 在手机上做决策
     where: compare
+    unused: true
   "256":
     en: Add to your phone’s home screen to submit requests, answer questions, and sign off anywhere
     zh: 添加到手机主屏幕，随时随地提需求、回答提问、验收
     where: compare
+    unused: true
   "257":
     en: Every run is logged with transparent token usage and cost visibility
     zh: 每次运行都有记录，用量和费用随时看得到
     where: compare
+    unused: true
   "258":
     en: Members and permissions
     zh: 成员与权限
     where: compare
+    unused: true
   "259":
     en: Password or OIDC login with role-based permissions; agents never exceed their requester’s access
     zh: 账号密码或 OIDC 登录，按角色设定权限；Agent 的权限不超过发起它的人
     where: compare
+    unused: true
   "260":
     en: Multi-role workflows
     zh: 多角色流程
     where: compare
-    unused: true
   "261":
     en: Business users submit needs, tech leads approve before development, with dual business and technical sign-off
     zh: 业务人员提需求，技术负责人审批后才进入开发，交付后业务、技术双重验收
@@ -1200,14 +1303,17 @@ items:
     en: Deployments and rollbacks to protected environments require an approver
     zh: 向受保护的环境部署和回滚，须经审批人批准
     where: compare
+    unused: true
   "264":
     en: SAML 2.0, LDAP, WeCom, Feishu, and DingTalk sign-in for Studio
     zh: SAML 2.0、LDAP，企业微信、飞书、钉钉登录工作台
     where: compare
+    unused: true
   "265":
     en: Set budgets per project, member, or agent and pause automatically when reached
     zh: 按项目、成员、Agent 设预算，超出就暂停
     where: compare
+    unused: true
   "266":
     en: Project-level white-box and black-box testing across features, permissions, security, performance, and code quality
     zh: 按项目把关质量，白盒、黑盒测试覆盖功能、权限、安全、性能和代码质量
@@ -1227,30 +1333,37 @@ items:
     en: Cross-environment promotion
     zh: 跨环境发布
     where: compare
+    unused: true
   "270":
     en: Promote verified staging builds unchanged to production with release windows and freeze periods
     zh: 预发布验证过的版本原样上生产，规定上线窗口和冻结期
     where: compare
+    unused: true
   "271":
     en: Foundation — ready-made building blocks and one architecture
     zh: 应用底座 — 现成基础能力与统一架构
     where: compare
+    unused: true
   "272":
     en: Handle routine work within granted permissions and confirm key actions
     zh: 按授权范围处理日常事务，关键操作请求人确认
     where: compare
+    unused: true
   "273":
     en: Generate contracts, quotes, and documents from Office templates
     zh: 按 Office 模板生成合同、报价单等文档
     where: compare
+    unused: true
   "274":
     en: Standalone runtime with CLI deploy, upgrade, and rollback
     zh: 应用发布后独立运行，支持命令行部署、升级和回滚
     where: compare
+    unused: true
   "275":
     en: Multi-portal architecture
     zh: 多门户架构
     where: compare
+    unused: true
   "276":
     en: Open-source business apps — ready out of the box and customizable in Studio
     zh: 开源业务应用 — 开箱即用，可在工作台继续定制
@@ -1260,10 +1373,12 @@ items:
     en: Sales CRM
     zh: 销售管理
     where: compare
+    unused: true
   "278":
     en: More open-source apps
     zh: 更多开源应用
     where: compare
+    unused: true
   "279":
     en: Support, Projects, HR, and more coming soon
     zh: 客户服务、项目协作、人事管理等持续推出
@@ -1288,10 +1403,12 @@ items:
     en: Licensing &amp; purchasing FAQ
     zh: 购买与授权说明
     where: faq
+    unused: true
   "284":
     en: How do I choose between Community, Professional, and Enterprise?
     zh: 社区版、专业版和企业版如何选择？
     where: faq
+    unused: true
   "285":
     en: "Individuals and small teams can start free with Community: it already includes Studio’s core features, every Core building block, and all open-source apps."
     zh: 个人和小团队可以直接从社区版起步：开源免费，已经包含工作台（Studio）的基础功能、应用底座（Core）的全部基础能力和全部开源应用。
@@ -1316,14 +1433,17 @@ items:
     en: It never expires. Commercial editions are a one-time purchase with no annual fees and no per-seat charges.
     zh: 永久有效。商业版一次付费，没有年费，也不按席位收费，已购版本可以一直使用。
     where: faq
+    unused: true
   "290":
     en: Yes. Studio, your agents, and your apps all run on your own servers, including air-gapped networks. Once released, apps run on their own without Studio in the request path.
     zh: 是的。工作台、Agent 和业务应用都部署在你自己的服务器上，支持纯内网。业务应用发布后独立运行，日常业务请求不经过工作台。
     where: faq
+    unused: true
   "291":
     en: Do I need to buy Studio separately?
     zh: Studio 需要单独购买吗？
     where: faq
+    unused: true
   "292":
     en: No. Studio Community Edition is already free and open source in Community. Team governance and enterprise quality/release features are included directly in Professional and Enterprise.
     zh: 不需要。Studio 社区版已经开源免费包含在社区版里，个人和小团队可以直接部署使用；多角色流程、部署审批、企业 SSO、成本控制，以及质量计划、回归测试和跨环境发布等进阶功能，分别包含在专业版和企业版中。
@@ -1333,6 +1453,7 @@ items:
     en: Can I deploy commercial Studio for my clients?
     zh: 可以把商业版 Studio 部署给客户使用吗？
     where: faq
+    unused: true
   "294":
     en: No. Commercial Studio (Pro/Enterprise) may only be used by the licensed company. You can deliver the business apps you build to clients or have them self-host the open-source Community Edition.
     zh: 不能。商业版（专业版、企业版）Studio 仅限获得授权的公司使用。你可以把用 Studio 开发的业务应用交付给客户，或让客户自行部署开源社区版，但商业版 Studio 本身不能分发给未获授权的公司。
@@ -1342,6 +1463,7 @@ items:
     en: Tell us about your team and what you want to build. We’ll help you choose the right edition and deployment setup.
     zh: 告诉我们你的团队规模和业务场景，我们帮你评估版本与部署方案。
     where: faq
+    unused: true
   "296":
     en: Two built-in workflows (fast &amp; standard dev) with pinned skills
     zh: 两种内置工作流程（快速与标准开发）与常驻技能
@@ -1356,22 +1478,26 @@ items:
     en: "Multi-role &amp; custom workflows: tech approval before dev, dual sign-off, custom steps and ownership"
     zh: 多角色与自定义流程：技术审批开发、业务与技术双重验收，自定义步骤与权责
     where: tight
+    unused: true
   "299":
     en: "Quality management: customizable standards with proven tools across features, smoke checks, permissions, security, performance, code quality, and UX"
     zh: 质量管理：按项目配置标准与规则，调用成熟工具实测功能、冒烟、权限、安全、性能、代码质量和 UX
     where: tight
+    unused: true
   "300":
     en: "Automated regression &amp; closed-loop fixes: core scenarios with daily, release, project, and custom runs that file follow-up issues and retest"
     zh: 自动回归与问题闭环：维护核心场景，每日/发布/项目/自定义测试，问题自动登记为跟进任务修复并复测
     where: tight
+    unused: true
   "301":
     en: Built-in workflows
-    zh: 内置工作流程
+    zh: 内置流程
     where: compare
   "302":
     en: Includes fast and standard development workflows with pinned skills loaded automatically
     zh: 包含精简流程和标准流程，常驻技能每次运行自动加载
     where: compare
+    unused: true
   "303":
     en: Every issue runs CI checks plus independent read-only cross-model review
     zh: 每个任务自带 CI 检查和独立只读跨模型评审
@@ -1381,26 +1507,32 @@ items:
     en: Multi-role and custom workflows
     zh: 多角色流程与自定义流程
     where: compare
+    unused: true
   "305":
     en: Business requests, tech lead approval before development, dual sign-off, and custom workflow steps and ownership rules
     zh: 业务人员提需求，技术负责人审批后进入开发，交付后业务、技术双重验收；支持按企业制度自定义流程与权责规则
     where: compare
+    unused: true
   "306":
     en: Quality management
     zh: 质量管理
     where: compare
+    unused: true
   "307":
     en: Project-level standards and rules using proven tools across features, smoke checks, permissions, security, performance, code quality, and UX
     zh: 按项目配置质量标准与测试规则，调用成熟工具实测功能、冒烟、权限、安全、性能、代码质量和 UX，自动生成报告
     where: compare
+    unused: true
   "308":
     en: Automated regression and closed-loop fixes
     zh: 自动回归与问题闭环
     where: compare
+    unused: true
   "309":
     en: Core business scenarios with daily, release, project, and custom runs that file follow-up issues and retest after fixes
     zh: 维护核心业务场景，支持每日、发布、项目和自定义测试，发现的问题自动登记为跟进任务，修复后再复测
     where: compare
+    unused: true
   "310":
     en: "Individuals and small teams can start free with Community: it already includes Studio’s core features (with two built-in workflows), every Core building block, and all open-source apps."
     zh: 个人和小团队可以直接从社区版起步：开源免费，已经包含工作台（Studio）的基础功能（含两种内置工作流程）、应用底座（Core）的全部基础能力和全部开源应用。
@@ -1410,10 +1542,12 @@ items:
     en: "Choose Professional when a team needs governance: it adds multi-role workflows with dual sign-off and custom workflows, deployment approvals, enterprise SSO, cost controls, advanced approvals, one deployment service, and 12-hour response support."
     zh: 一个团队需要规范分工与治理，选专业版：增加多角色流程（业务与技术双重验收）与自定义流程、部署审批、企业 SSO、成本控制，以及高级审批、信创数据库与一次部署服务，技术支持首次响应不超过 12&nbsp;小时。
     where: faq
+    unused: true
   "312":
     en: "Choose Enterprise for multi-team delivery and mission-critical systems: it adds quality management, automated regression with closed-loop fixes, cross-environment promotions, HA clustering, multi-tenant/multi-app/multi-portal architecture, audit logs, air-gapped delivery, 3 days of onboarding, and 4-hour priority support."
     zh: 多团队协作或关键业务系统，选企业版：增加质量管理、自动回归与问题闭环、跨环境发布，以及集群高可用、多租户、多应用、多门户、审计日志和离线交付，包含 3 天部署、培训和实施服务，优先支持首次响应不超过 4&nbsp;小时。
     where: faq
+    unused: true
   "313":
     en: No. Studio Community Edition is already free and open source in Community. Team governance, custom workflows, and enterprise quality/release features are included directly in Professional and Enterprise.
     zh: 不需要。Studio 社区版已经开源免费包含在社区版里，个人和小团队可以直接部署使用；多角色与自定义流程、部署审批、企业 SSO、成本控制，以及质量管理、自动回归与问题闭环和跨环境发布等进阶功能，分别包含在专业版和企业版中。
@@ -1423,10 +1557,12 @@ items:
     en: Automated checks, cross-model review, sign-off, and rollback
     zh: 自动检查、不同模型交叉评审、验收上线与回滚
     where: tight
+    unused: true
   "315":
     en: Every issue runs automated checks plus read-only cross-model review
     zh: 每个任务自带自动检查和不同模型交叉评审（只读审查）
     where: compare
+    unused: true
   "316":
     en: All 30+ Core building blocks, standards, and dev skills
     zh: Core 全部 30 多项基础能力、统一规范与开发技能
@@ -1436,75 +1572,743 @@ items:
     en: Core and all open-source apps are free and open source, and Studio Community Edition is free to use. Start directly with Core or deploy Studio; commercial editions are a one-time perpetual license self-hosted on your own servers.
     zh: 应用底座（Core）和全部开源应用开源免费，工作台（Studio）社区版免费使用，可从 Core 独立起步或直接部署 Studio；商业版一次买断、永久授权，全部私有部署在企业自己的服务器上。
     where: phero
+    unused: true
   "318":
     en: For individuals and small teams—start directly with Core or deploy Studio.
     zh: 适合个人和小团队，可从 Core 独立起步，也可直接部署 Studio。
     where: tight
+    unused: true
   "319":
     en: Core &amp; Solutions open source · Studio Community free · production ready
     zh: Core 与 Solution 开源免费 · Studio 社区版免费 · 可用于生产
     where: tight
+    unused: true
   "320":
     en: All 30+ Core building blocks, standards, and dev skills (start standalone)
     zh: Core 全部 30 多项基础能力、统一规范与开发技能（可独立起步）
     where: tight
+    unused: true
   "321":
     en: Two built-in workflows (simple &amp; standard) with resident skills
     zh: 两种内置工作流程（精简与标准流程）与常驻技能
     where: tight
+    unused: true
   "322":
     en: Run history, usage &amp; cost logs, OIDC permissions, and community support
     zh: 运行记录与用量、成员权限（支持 OIDC 登录）与社区支持
     where: tight
+    unused: true
   "323":
     en: Community includes the full open-source foundation and Studio basics—start with Core or Studio. Professional adds team governance. Enterprise adds release quality, cross-environment promotions, and high availability.
     zh: 社区版开箱即得完整应用底座与工作台基础功能，可从 Core 起步或直接部署 Studio；专业版补齐团队协作与治理；企业版面向多团队与关键业务的质量、发布和高可用。
     where: compare
+    unused: true
   "324":
     en: Open-source business apps — ready out of the box and customizable with coding tools or Studio
     zh: 开源业务应用 — 开箱即用，可用编码工具或在工作台继续定制
     where: compare
+    unused: true
   "325":
     en: Customize and release for your business
     zh: 按企业业务二次开发与发布
     where: compare
+    unused: true
   "326":
     en: Customize with your coding tools or agents in Studio
     zh: 直接用编码工具或在 Studio 中让 Agent 继续定制
     where: compare
+    unused: true
   "327":
     en: Free updates for Community; 1 year of commercial releases for Pro &amp; Enterprise
     zh: 社区版免费获取更新；商业版含购买后 1 年新版本
     where: compare
+    unused: true
   "328":
     en: Free updates
     zh: 免费更新
     where: compare
+    unused: true
   "329":
     en: "Individuals and small teams can start free: every Core building block and all open-source apps are free and open source, and Studio Community Edition is free to use (with two built-in workflows)—start directly with Core or deploy Studio."
     zh: 个人和小团队可以直接免费起步：应用底座（Core）的全部基础能力和全部开源应用开源免费，工作台（Studio）社区版免费使用（含两种内置工作流程），可从 Core 独立起步或直接部署 Studio。
     where: faq
+    unused: true
   "330":
     en: Yes. Community includes all of Core, Studio’s core features, and every open-source app, free for production and client delivery.
     zh: 可以。社区版包含完整的 Core 底座、工作台（Studio）的基础功能和所有开源应用，可以直接用于生产环境和商业交付。
     where: faq
+    unused: true
   "331":
     en: No. Studio Community Edition is already free to use in Community. Team governance, custom workflows, and enterprise quality/release features are included directly in Professional and Enterprise.
     zh: 不需要。Studio 社区版已经免费包含在社区版里，个人和小团队可以直接部署使用；多角色与自定义流程、部署审批、企业 SSO、成本控制，以及质量管理、自动回归与问题闭环和跨环境发布等进阶功能，分别包含在专业版和企业版中。
     where: faq
+    unused: true
   "332":
     en: No. Commercial Studio (Pro/Enterprise) may only be used by the licensed company. You can deliver the business apps you build to clients or have them self-host Studio Community Edition.
     zh: 不能。商业版（专业版、企业版）Studio 仅限获得授权的公司使用。你可以把用 Studio 开发的业务应用交付给客户，或让客户自行部署 Studio 社区版，但商业版 Studio 本身不能分发给未获授权的公司。
     where: faq
+    unused: true
   "333":
     en: All open-source business apps (NocoCRM, NocoITAM, NocoReach, NocoSupport, and more)
     zh: 全部开源业务应用（NocoCRM、NocoITAM、NocoReach、NocoSupport 等）
     where: tight
+    unused: true
   "334":
     en: Customer support
     zh: 客户支持
     where: compare
+    unused: true
   "335":
     en: Projects, HR, and more coming soon
     zh: 项目协作、人事管理等持续推出
     where: compare
+    unused: true
+  "336":
+    en: For most teams, Community is all you need.
+    zh: 大多数团队，用社区版就够了。
+    where: ed-intro
+    unused: true
+  "337":
+    en: Free for production and client work. Consider Professional or Enterprise when you have enterprise needs.
+    zh: 免费，可直接用于生产和商业交付。有企业级需求时，再考虑专业版或企业版。
+    where: ed-intro
+    unused: true
+  "338":
+    en: Install with an agent
+    zh: 用 Agent 安装
+    where: ed-intro
+    unused: true
+  "339":
+    en: Compare editions
+    zh: 版本对比
+    where: ed-intro
+  "340":
+    en: A complete product, free to use.
+    zh: 一套完整的产品，免费使用。
+    where: community
+    unused: true
+  "341":
+    en: Authentication
+    zh: 认证与登录
+    where: community
+  "342":
+    en: Organization
+    zh: 组织架构
+    where: community
+  "343":
+    en: Approvals
+    zh: 审批
+    where: community
+  "344":
+    en: Record Lifecycles
+    zh: 业务流转
+    where: community
+  "345":
+    en: Mail
+    zh: 邮箱
+    where: community
+  "346":
+    en: Database
+    zh: 数据库
+    where: community
+  "347":
+    en: File Storage
+    zh: 文件存储
+    where: community
+  "348":
+    en: Template Printing
+    zh: 模板打印
+    where: community
+  "349":
+    en: Business Agents
+    zh: 业务 Agent
+    where: community
+  "350":
+    en: Knowledge Base
+    zh: 知识库
+    where: community
+  "351":
+    en: Agent-Ready Codebase
+    zh: Agent 友好的工程
+    where: community
+  "352":
+    en: Plugins &amp; Eject
+    zh: 插件与局部接管
+    where: community
+  "353":
+    en: Jobs &amp; Messaging
+    zh: 后台任务与消息
+    where: community
+  "354":
+    en: Deployment &amp; Upgrades
+    zh: 部署与升级
+    where: community
+  "355":
+    en: Tasks and agent teams
+    zh: 任务与 Agent 团队
+    where: community
+  "356":
+    en: Tests and reviews
+    zh: 测试与评审
+    where: community
+  "357":
+    en: Acceptance and release
+    zh: 验收与上线
+    where: community
+  "358":
+    en: Skills, knowledge, and project memory
+    zh: 技能、知识库与项目记忆
+    where: community
+  "359":
+    en: When you have enterprise needs
+    zh: 有企业级需求时
+    where: commercial
+    unused: true
+  "360":
+    en: "For teams continuously delivering production systems. Adds to Community:"
+    zh: 适合团队持续交付正式业务系统。在社区版基础上增加：
+    where: commercial
+    unused: true
+  "361":
+    en: Visual approval designer, delegation, and handover
+    zh: 审批在线设计器、委托与交接
+    where: commercial
+    unused: true
+  "362":
+    en: Lifecycle branches and sub-flows
+    zh: 流转分支与子流程
+    where: commercial
+  "363":
+    en: Dameng, KingbaseES, and OceanBase databases
+    zh: 达梦、人大金仓、OceanBase 数据库
+    where: commercial
+    unused: true
+  "364":
+    en: Studio multi-role workflows, deployment approvals, and cost controls
+    zh: Studio 多角色流程、部署审批、成本控制
+    where: commercial
+    unused: true
+  "365":
+    en: One deployment service and a first response within 12 hours
+    zh: 一次部署服务，12 小时内首次响应
+    where: commercial
+    unused: true
+  "366":
+    en: Custom quote
+    zh: 按需报价
+    where: commercial
+  "367":
+    en: "For multi-team work, critical systems, and multi-customer delivery. Adds to Professional:"
+    zh: 适合多团队协作、关键系统与多客户交付。在专业版基础上增加：
+    where: commercial
+    unused: true
+  "368":
+    en: Reporting lines and org charts
+    zh: 汇报关系与架构图
+    where: commercial
+  "369":
+    en: Multi-portal, multi-app, and multi-tenancy
+    zh: 多门户、多应用与多租户
+    where: commercial
+    unused: true
+  "370":
+    en: Audit logs and high availability
+    zh: 审计日志与集群高可用
+    where: commercial
+    unused: true
+  "371":
+    en: Studio quality plans, release regression, and cross-environment releases
+    zh: Studio 质量计划、发版自动回归、跨环境发布
+    where: commercial
+    unused: true
+  "372":
+    en: 3 days of deployment, training, and implementation, and a first response within 4 hours
+    zh: 3 天部署、培训与实施，4 小时内首次响应
+    where: commercial
+    unused: true
+  "373":
+    en: One-time purchase with a perpetual license, including 1 year of upgrades and support.
+    zh: 一次买断，永久授权，含 1 年升级与技术支持。
+    where: commercial
+    unused: true
+  "374":
+    en: Identity &amp; Access
+    zh: 身份与权限
+    where: compare
+  "375":
+    en: Enterprise SSO, social login, LDAP, 2FA, and API keys
+    zh: 企业 SSO、社交登录、LDAP、两步验证、API 密钥
+    where: compare
+    unused: true
+  "376":
+    en: Page, action, row-level, and field permissions
+    zh: 页面、操作、行级数据和字段权限
+    where: compare
+  "377":
+    en: Departments, members, concurrent roles, and job titles
+    zh: 部门、成员、兼任与职位
+    where: compare
+  "378":
+    en: Direct managers, org charts, Excel import, and change logs
+    zh: 直属上级、组织架构图、Excel 导入、变更记录
+    where: compare
+  "379":
+    en: Audit Logs
+    zh: 审计日志
+    where: compare
+  "380":
+    en: Search, before-and-after diffs, export, and retention
+    zh: 在线查询、变更对比、导出与保留周期
+    where: compare
+  "381":
+    en: Workflow &amp; Collaboration
+    zh: 流程与协作
+    where: compare
+  "382":
+    en: Flows as code, branching, all-or-any sign-off, send-back, and an approval center
+    zh: 代码化定义、条件分支、会签与或签、退回、审批中心
+    where: compare
+  "383":
+    en: Approvals Pro
+    zh: 审批专业版
+    where: compare
+  "384":
+    en: Visual designer, voting, added approvers, transfer, delegation, external data, and online agents
+    zh: 在线设计器、投票、加签转交、委托交接、外部数据、在线 Agent
+    where: compare
+  "385":
+    en: States, transitions, timeouts, and history
+    zh: 状态、流转条件、超时处理与流转记录
+    where: compare
+  "386":
+    en: Conditional routes with parent and child processes
+    zh: 条件分支、父子流程协同
+    where: compare
+  "387":
+    en: In-app, email, SMS, Feishu, DingTalk, and Web Push
+    zh: 站内信、邮件、短信、飞书、钉钉、Web Push
+    where: compare
+    unused: true
+  "388":
+    en: Personal and team mailboxes, linked to your records
+    zh: 个人与团队邮箱，邮件关联业务记录
+    where: compare
+  "389":
+    en: Data &amp; Files
+    zh: 数据与文件
+    where: compare
+  "390":
+    en: PostgreSQL, MySQL, SQL Server, Oracle, and SQLite
+    zh: PostgreSQL、MySQL、SQL Server、Oracle、SQLite
+    where: compare
+  "391":
+    en: More databases
+    zh: 国产数据库
+    where: compare
+  "392":
+    en: Dameng, KingbaseES, and OceanBase
+    zh: 达梦、人大金仓、OceanBase
+    where: compare
+  "393":
+    en: Local and object storage, previews, and record-level access
+    zh: 本地与对象存储、在线预览、记录级权限
+    where: compare
+  "394":
+    en: Word, Excel, and PowerPoint templates
+    zh: Word、Excel、PPT 模板
+    where: compare
+  "395":
+    en: Cloud and local models, inherited permissions, and human sign-off
+    zh: 云端与本地模型、权限继承、关键操作人工确认
+    where: compare
+  "396":
+    en: Versions and reviews, full-text and semantic search, and citations
+    zh: 版本与审阅、全文与语义检索、引用原文
+    where: compare
+  "397":
+    en: Development &amp; Extensibility
+    zh: 开发与扩展
+    where: compare
+  "398":
+    en: One project structure, conventions, skills, and a CLI
+    zh: 统一的项目结构、开发规范、技能与 CLI
+    where: compare
+  "399":
+    en: Take over source code per page or API
+    zh: 按页面或接口接管源码
+    where: compare
+  "400":
+    en: Scheduled jobs, persistent queues, and transactional messaging
+    zh: 定时任务、持久化队列、事务消息
+    where: compare
+  "401":
+    en: Multi-App &amp; Operations
+    zh: 多应用与运维
+    where: compare
+  "402":
+    en: Standardized installs, upgrades, and rollbacks
+    zh: 标准化安装、升级与回滚
+    where: compare
+  "403":
+    en: Multi-Portal &amp; Multi-App
+    zh: 多门户与多应用
+    where: compare
+  "404":
+    en: Multi-app workspace, platform SSO, and app hosting
+    zh: 多应用工作台、平台单点登录、应用托管
+    where: compare
+  "405":
+    en: Multi-Tenancy
+    zh: 多租户
+    where: compare
+  "406":
+    en: A dedicated app and database for every customer
+    zh: 每家客户独立的应用与数据库
+    where: compare
+  "407":
+    en: High Availability
+    zh: 集群高可用
+    where: compare
+  "408":
+    en: Readiness checks, with Redis and RabbitMQ adapters
+    zh: 就绪检查、Redis 与 RabbitMQ 扩展
+    where: compare
+  "409":
+    en: Parallel work across machines, with a branch and test environment per task
+    zh: 多台设备并行推进，每个任务有独立分支和测试环境
+    where: compare
+  "410":
+    en: A light workflow and a standard one
+    zh: 精简流程与标准流程
+    where: compare
+  "411":
+    en: Automated tests and cross-model reviews
+    zh: 自动测试，不同模型交叉评审
+    where: compare
+  "412":
+    en: Acceptance reports, releases, and rollbacks
+    zh: 验收报告、上线与回滚
+    where: compare
+  "413":
+    en: Technical plan review, separate business and technical acceptance, and custom workflows
+    zh: 技术审方案，业务与技术双重验收，可自定义流程
+    where: compare
+  "414":
+    en: Deployments and rollbacks to protected environments need approval
+    zh: 受保护环境的部署和回滚须经批准
+    where: compare
+  "415":
+    en: Budgets per project, member, or agent
+    zh: 按项目、成员、Agent 设预算
+    where: compare
+    unused: true
+  "416":
+    en: Enterprise SSO for Studio
+    zh: Studio 企业 SSO
+    where: compare
+    unused: true
+  "417":
+    en: SAML 2.0, LDAP, WeCom, Feishu, and DingTalk
+    zh: SAML 2.0、LDAP、企业微信、飞书、钉钉
+    where: compare
+    unused: true
+  "418":
+    en: Functionality, permissions, performance, code quality, and security
+    zh: 功能、权限、性能、代码质量与安全
+    where: compare
+  "419":
+    en: Automated release regression
+    zh: 发版自动回归
+    where: compare
+  "420":
+    en: Core scenarios tested automatically, with issues filed, fixed, and retested
+    zh: 核心场景自动测试，问题登记、修复并复测
+    where: compare
+  "421":
+    en: Cross-environment releases
+    zh: 跨环境发布
+    where: compare
+  "422":
+    en: Promote verified builds unchanged, with release windows and freezes
+    zh: 验证过的版本原样上生产，可设上线窗口与冻结期
+    where: compare
+  "423":
+    en: All open-source apps
+    zh: 全部开源应用
+    where: compare
+  "424":
+    en: NocoCRM, NocoITAM, NocoSupport, and NocoReach
+    zh: NocoCRM、NocoITAM、NocoSupport、NocoReach
+    where: compare
+  "425":
+    en: Questions &amp; answers
+    zh: 常见问题
+    where: faq
+  "426":
+    en: Yes. Community is free for production and client delivery.
+    zh: 可以。生产环境和商业交付都可以直接使用，不收费。
+    where: faq
+    unused: true
+  "427":
+    en: Can I move from Community to a commercial edition later?
+    zh: 以后可以从社区版转到商业版吗？
+    where: faq
+    unused: true
+  "428":
+    en: Yes. Your existing app converts in place and keeps its code and data.
+    zh: 可以。现有应用直接转换，业务代码和数据都保留。
+    where: faq
+    unused: true
+  "429":
+    en: Your license never expires and everything keeps running. For new releases and support, you can buy upgrades and support separately, and you don’t have to renew every year.
+    zh: 授权永久有效，系统照常运行。想继续获得新版本和技术支持，可以单独购买，且无需连续购买。
+    where: faq
+    unused: true
+  "430":
+    en: Can I build apps for clients with a commercial edition?
+    zh: 可以用商业版为客户开发应用吗？
+    where: faq
+  "431":
+    en: Yes. You can sell the apps you build to any number of clients, with no extra fees to NocoBase. The commercial editions themselves, including commercial Studio, may only be used by the licensed company and can’t be redistributed.
+    zh: 可以。你开发的业务应用可以出售给任意数量的客户，无需向 NocoBase 支付额外费用。商业版本身（包括商业版 Studio）只限获得授权的公司使用，不能分发给其他公司。
+    where: faq
+  "432":
+    en: LDAP sign-in, plus Feishu, DingTalk, and WeCom sign-in and notifications
+    zh: LDAP 登录，飞书、钉钉、企业微信登录与通知
+    where: commercial
+    unused: true
+  "433":
+    en: OIDC single sign-on, social login, 2FA, passkeys, and API keys
+    zh: OIDC 单点登录、社交登录、两步验证、通行密钥、API 密钥
+    where: compare
+  "434":
+    en: LDAP sign-in
+    zh: LDAP 登录
+    where: compare
+    unused: true
+  "435":
+    en: LDAP and Active Directory, with groups mapped to roles
+    zh: LDAP 与 Active Directory，目录组映射角色
+    where: compare
+    unused: true
+  "436":
+    en: Feishu, DingTalk, and WeCom
+    zh: 飞书、钉钉、企业微信
+    where: compare
+    unused: true
+  "437":
+    en: Ready-made sign-in and notifications, set up in the interface
+    zh: 登录与通知开箱即用，在界面中配置
+    where: compare
+  "438":
+    en: In-app, email, SMS, group bots, and Web Push
+    zh: 站内信、邮件、短信、群机器人、Web Push
+    where: compare
+  "439":
+    en: Enterprise sign-in for Studio
+    zh: Studio 企业登录
+    where: compare
+  "440":
+    en: LDAP, Feishu, DingTalk, and WeCom
+    zh: LDAP、飞书、钉钉、企业微信
+    where: compare
+  "441":
+    en: Community
+    zh: 社区
+    where: compare
+    k: support
+  "442":
+    en: 3 days of deployment, training, and setup
+    zh: 3 天部署、培训与实施
+    where: compare
+    unused: true
+  "443":
+    en: Deployment, training, and implementation by the NocoBase team
+    zh: 由 NocoBase 团队部署、培训与实施
+    where: compare
+    unused: true
+  "444":
+    en: 3 days
+    zh: 3 天
+    where: compare
+  "445":
+    en: LDAP / Active Directory, plus Feishu, DingTalk, and WeCom integration
+    zh: LDAP / Active Directory，飞书、钉钉、企业微信集成
+    where: commercial
+  "446":
+    en: Studio multi-role workflows and deployment approvals
+    zh: Studio 多角色流程、部署审批
+    where: commercial
+    unused: true
+  "447":
+    en: Sign in with company directory accounts, with groups mapped to roles
+    zh: 用公司目录账号登录，目录组映射角色
+    where: compare
+  "448":
+    en: Feishu, DingTalk, and WeCom integration
+    zh: 飞书、钉钉、企微集成
+    where: compare
+  "449":
+    en: Private tickets
+    zh: 私有工单
+    where: compare
+  "450":
+    en: Private tickets, IM, and phone
+    zh: 私有工单、IM、电话
+    where: compare
+  "451":
+    en: Implementation and training
+    zh: 实施和培训
+    where: compare
+  "452":
+    en: By the NocoBase team or partners
+    zh: 由 NocoBase 团队或合作伙伴提供
+    where: compare
+  "453":
+    en: Free for production. One-time commercial licenses.
+    zh: 社区版免费用于生产，商业版一次买断。
+    where: ed-intro
+  "454":
+    en: Community includes the full open-source foundation, all open-source apps, and core Studio features—free for internal systems and client delivery. Upgrade only when you need enterprise integrations, team governance, high availability, or official support.
+    zh: 社区版包含完整的开源底座、全部开源应用和 Studio 基础功能，内部系统和客户交付均可免费使用。需要企业集成、多团队治理、集群高可用或官方支持时，再按需升级。
+    where: ed-intro
+  "455":
+    en: Complete and ready for production—enough for most business systems.
+    zh: 完整可用，大多数业务系统都可以直接基于社区版开发和上线。
+    where: editions
+  "456":
+    en: Free forever · No user or app limits
+    zh: 永久免费 · 不限人数与应用数
+    where: editions
+  "457":
+    en: Get started free
+    zh: 免费开始使用
+    where: editions
+  "458":
+    en: Includes
+    zh: 包含核心能力
+    where: editions
+  "459":
+    en: Auth &amp; OIDC, permissions, organization, approvals, and lifecycles
+    zh: 认证与 OIDC、精细权限、组织架构、审批与业务流转
+    where: editions
+  "460":
+    en: Major databases, file storage, template printing, notifications, and mail
+    zh: 主流数据库、文件存储、模板打印、通知与邮箱
+    where: editions
+  "461":
+    en: Business agents, knowledge base, agent-ready codebase, and plugin eject
+    zh: 业务 Agent、知识库、统一工程规范与插件局部接管
+    where: editions
+  "462":
+    en: All open-source apps (NocoCRM, NocoITAM, NocoSupport, NocoReach)
+    zh: 全部开源应用（NocoCRM、NocoITAM、NocoSupport、NocoReach）
+    where: editions
+  "463":
+    en: "Core Studio: parallel agents, built-in workflows, tests, and cross-model reviews"
+    zh: Studio 基础功能：多设备并行、内置流程、自动测试与跨模型评审
+    where: editions
+  "464":
+    en: Documentation and community forum
+    zh: 完整文档与社区论坛支持
+    where: editions
+  "465":
+    en: For teams that need visual approvals, enterprise sign-in, and official support.
+    zh: 适合需要可视化审批、企业账号集成与官方支持的团队。
+    where: editions
+  "466":
+    en: One-time perpetual license · 1 year of upgrades &amp; support
+    zh: 一次买断，永久授权 · 含 1 年升级与支持
+    where: editions
+  "467":
+    en: Everything in Community, plus
+    zh: 包含社区版全部功能，另增
+    where: editions
+  "468":
+    en: "Approvals Pro: visual designer, voting, transfers, and delegation"
+    zh: 审批专业版：在线设计器、投票、加签转交与委托交接
+    where: editions
+  "469":
+    en: Lifecycle conditional branches and parent-child sub-flows
+    zh: 业务流转条件分支与父子流程协同
+    where: editions
+  "470":
+    en: "More databases: Dameng, KingbaseES, and OceanBase"
+    zh: 国产数据库：达梦、人大金仓、OceanBase
+    where: editions
+  "471":
+    en: Studio multi-role workflows, deployment approvals, and enterprise sign-in
+    zh: Studio 多角色流程、部署审批与企业登录
+    where: editions
+  "472":
+    en: One deployment service and private ticket support (12-hour first response)
+    zh: 一次部署服务，私有工单支持（12 小时内首次响应）
+    where: editions
+  "473":
+    en: For multi-team delivery, critical systems, and multi-customer platforms.
+    zh: 适合多团队协作、关键业务系统与面向多客户的交付。
+    where: editions
+  "474":
+    en: Everything in Professional, plus
+    zh: 包含专业版全部功能，另增
+    where: editions
+  "475":
+    en: Reporting lines and org charts, with Excel import and change logs
+    zh: 汇报关系与组织架构图，支持 Excel 导入与变更记录
+    where: editions
+  "476":
+    en: Audit logs with before-and-after diffs, export, and retention
+    zh: 数据库级审计日志、变更对比与保留周期管理
+    where: editions
+  "477":
+    en: Multi-portal, multi-app workspace, and multi-tenancy
+    zh: 多门户、多应用工作台与多租户架构
+    where: editions
+  "478":
+    en: High availability clustering (readiness checks, Redis, and RabbitMQ)
+    zh: 集群高可用扩展（就绪检查、Redis 与 RabbitMQ）
+    where: editions
+  "479":
+    en: Studio quality plans, automated release regression, and cross-environment releases
+    zh: Studio 质量计划、发版自动回归与跨环境发布
+    where: editions
+  "480":
+    en: 3 days of deployment, training, and implementation; priority support (4-hour response)
+    zh: 3 天部署、培训与实施，优先支持（4 小时内首次响应）
+    where: editions
+  "481":
+    en: All editions run on your own servers, including air-gapped networks. Commercial licenses have no per-seat or per-app fees, and you choose your own models and coding tools.
+    zh: 所有版本均部署在你自己的服务器上，支持纯内网。商业版不按席位或应用数收费，模型与编码工具由团队自选。
+    where: editions
+  "482":
+    en: Full edition comparison
+    zh: 查看完整版本对比
+    where: editions
+  "483":
+    en: Capture team standards, business rules, and project lessons
+    zh: 沉淀团队规范、业务规则与项目经验
+    where: compare
+  "484":
+    en: Yes. You can use Community for internal production systems and client delivery with no user or app limits, free of charge.
+    zh: 可以。社区版可直接用于企业内部生产系统和客户商业交付，没有人数和应用数量限制，也不收费。
+    where: faq
+  "485":
+    en: Can I upgrade from Community to a commercial edition later?
+    zh: 以后可以从社区版升级到商业版吗？
+    where: faq
+  "486":
+    en: Yes. You can upgrade an existing project to Professional or Enterprise in place—all your code and production data stay intact.
+    zh: 可以。已有项目可直接升级到专业版或企业版，业务代码和生产数据全部保留，不需要重新搭建。
+    where: faq
+  "487":
+    en: Do commercial editions charge per user or per app?
+    zh: 商业版按人数或应用数收费吗？
+    where: faq
+  "488":
+    en: No. Commercial editions have no per-seat fees and no limit on the apps you build. Both Professional and Enterprise are one-time perpetual licenses with no annual subscription.
+    zh: 不按席位收费，也不限制开发的应用数量。专业版和企业版都是一次买断、永久授权，没有年费。
+    where: faq
+  "489":
+    en: Your license never expires and everything keeps running. When you want new releases and support again, you can renew upgrades and support separately—you don’t have to renew every year.
+    zh: 授权永久有效，已部署的系统照常运行。想继续获取后续新版本和官方技术支持，可以按需单独续购，不需要连续购买。
+    where: faq

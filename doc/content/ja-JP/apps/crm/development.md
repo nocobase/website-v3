@@ -18,8 +18,8 @@ NocoCRM は完全な NocoBase 3 アプリです。NocoBase のアプリテンプ
 | 認証、ユーザー、API キー | ログイン、ユーザーアカウント、個人の API キー |
 | 認可（権限セット、レコードのアクセスルール） | 3 つのロール、各レコードの閲覧・編集できる範囲、ページの付与、ロールの設定ページ |
 | Agents プラグイン | Agent、会話、スキル、モデルサービス、使用量、CRM が Agent に提供するコマンド |
-| 通知プラグイン | アプリ内通知 |
-| ライフサイクルライブラリ | 承認のステータスと遷移、遷移ごとに実行される処理、承認者のルール、承認プロセスの設定ページのフロー図 |
+| 通知プラグイン | 受信箱、ほかの通知チャネル、送信ログ |
+| Approvals プラグイン | 商談の承認の申請と取り下げ、承認タスクと通知、システム設定の承認管理 |
 | スケジュールタスク | 毎日のチェック、タスク準備、会社のシグナルのチェック |
 | メールプラグイン | 各メンバーのメールボックス：同期、閲覧、作成、送信 |
 | ファイルと多言語のプラグイン | 添付ファイルとそのプレビュー、12 のインターフェース言語 |
@@ -38,17 +38,17 @@ CRM 独自のコードは主に次の場所にあります。
 ```text
 client/
   routes.ts                 すべての業務ページのルートとメニュー
-  pages/                    ページ：ワークスペース、各レコードの一覧と詳細、レポート、Agents、業務ガイダンス、メール、WhatsApp、設定
+  pages/                    ページ：ワークスペース、各レコードの一覧と詳細、判断待ち、レポート、Agents、WhatsApp、設定
   components/crm/           CRM のコンポーネント：レコードフォーム、タイムライン、AI カード、インポートとエクスポート、レポートのグラフなど
   components/ui/            shadcn/ui の基本コンポーネント。コマンドラインでのみ追加する
   locales/crm/              CRM の画面の文言。index.ts は英語と中国語、ほかの 10 言語はそれぞれ 1 ファイル
 server/
   providers/crm/            CRM の業務の中核：CrmService、フィールド定義、権限、コンバート、統合、バックグラウンド AI、レポート、通知
   providers/crm-agents/     CRM を Agents プラグインにつなぐ部分：営業エキスパート、バックグラウンドの Agent、スキル、会話のルール
-  lifecycles/approvals.ts   承認のステートマシン
   routes/                   HTTP API
   config/                   各プラグインの設定
   locales/crm-ai/texts/     AI が書く文章。12 言語でそれぞれ 1 ファイル
+approvals/deal/             商談の承認フローの定義
 ai/skills/                  6 つの組み込みメソッドスキルの SKILL.md
 database/main/migrations/   データベースのマイグレーション
 database/main/seeds/        初期データ：2 つの営業用権限セット
@@ -75,18 +75,18 @@ tests/                      ロジックテスト、コンポーネントテス�
 | `pnpm nocobase db apply` | 再起動せずに、未実行のマイグレーションとシードデータを実行します |
 | `pnpm nocobase --help` | ほかのすべてのコマンドを一覧表示します |
 
-日常の変更では、影響を受けるファイルだけをチェックすれば十分です。たとえば `pnpm exec vitest run tests/logic/crm.test.ts` を実行します。`pnpm check` はすべてのチェックとビルドを実行するので、リリース前に使うのに向いています。
+日常の変更では、影響を受けるファイルだけをチェックすれば十分です。たとえば `pnpm exec vitest run tests/logic/crm/records.test.ts` を実行します。`pnpm check` はすべてのチェックとビルドを実行するので、リリース前に使うのに向いています。
 
 ## PostgreSQL または MySQL でテストを実行する
 
-テストは SQLite で実行されます。データベースのテストを PostgreSQL または MySQL のサーバーで実行するには、`NOCOBASE_TEST_DB_DIALECT` を設定します。
+テストは SQLite で実行され、リポジトリの CI では PostgreSQL 16 でも実行されます。データベースのテストを PostgreSQL または MySQL のサーバーで実行するには、`NOCOBASE_TEST_DB_DIALECT` を設定します。
 
 | 値 | 接続情報の読み取り元 | 各テストの実行先 |
 | --- | --- | --- |
 | `postgres` | `PGHOST`、`PGPORT`、`PGUSER`、`PGPASSWORD`、`PGDATABASE` | それぞれ専用のスキーマ |
 | `mysql` | `MYSQL_HOST`、`MYSQL_PORT`、`MYSQL_ADMIN_USER`、`MYSQL_ADMIN_PASSWORD` | それぞれ専用のデータベース |
 
-たとえば `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm.test.ts` です。
+たとえば `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm/records.test.ts` です。
 
 ## API ドキュメントと API キー
 

@@ -30,7 +30,8 @@ The existing reports are calculated in `server/providers/crm/reports.ts`, `stati
 
 | What to change | Where |
 | --- | --- |
-| Who can approve | **System settings › Approval process**: set approvers by role or by named members; the default is sales managers. Each approval keeps the rules in force when it was created |
+| Who can approve | **System settings › Users**: give members the **Sales manager** role; everyone who has it is an approver |
+| Fields on companies and contacts | **System settings › Custom fields**; see [Custom fields](custom-fields.md) |
 | Each person's roles | **System settings › Users** |
 | What each role can do | **System settings › Roles & permissions**: viewing, creating, editing and deleting each kind of record, and the record scope; capabilities such as assigning, approving, exporting and sending WhatsApp; and page grants |
 | When approval is needed | **System settings › AI › Skills**: change the approval standards in the two skills `opportunity-follow-up` and `approval-review`, and keep them the same. Opportunity follow-up uses them to decide which terms need approval, and Approval review uses them for its recommendation |
@@ -39,9 +40,10 @@ The approval standards are guidance for the Agents, not enforced rules: nothing 
 
 **What needs code changes**
 
-- **Approval statuses and transitions**: in `server/lifecycles/approvals.ts`. Version 1 of the process is frozen, because existing approvals refer to it. To change statuses, transitions or validation conditions, add a version 2 definition and have new approvals use it.
+- **Approval steps and approvers**: the flow is defined in `approvals/deal/` and run by the Approvals plugin. After you change it, the new version arrives as a candidate that an administrator activates in **System settings › Approvals**; requests in progress finish on the version they started with.
+- **Approval statuses and transitions**: in `server/providers/crm/approvals.ts`, joined to the flow in `approval-flow.ts`.
 - **Approval topics**: change the topic options in `schema.ts`, the text in `client/locales/crm/`, and each language's topic names (`topicNames`) in `server/locales/crm-ai/texts/`.
-- **The default sales permission sets**: defined in `crmPermissionSet` in `resources.ts`. The seed writes them once on first installation, and later starts never rewrite them. When you add an object or action, also add it to the options of the role settings page (`client/pages/settings/permission-workspace.ts`).
+- **The default sales permission sets**: defined in `crmPermissionSet` in `resources.ts`. The seed writes them once on first installation, and later starts never rewrite them. An object or action you add appears on the role settings page once it is registered in `resources.ts`.
 - **After changing permissions, run** `pnpm exec vitest run tests/logic/authorization-assignment-safety.test.ts`. Do not grant business permissions to every signed-in user, and do not broaden the built-in member role.
 
 For more, see [Roles and permissions](roles-and-permissions.md) and [Approvals](approvals.md).
@@ -57,8 +59,9 @@ NocoCRM has seven Agents: the Sales Expert in conversations, and six background 
 | The content of the method skills | **System settings › AI › Skills**; changes take effect at once |
 | A background Agent's model, skills and instructions | **AI › Agents**: open the Agent and change them in **Settings** |
 | When a background Agent runs automatically | Each Agent's switches in **AI › Agents** |
-| Company introduction, product prices, follow-up pace | **AI › Agents › Business guidance**; conversations and background runs all follow it, except Company signals |
-| The AI working language | **System settings › General** |
+| Company introduction, product prices, follow-up pace | **System settings › AI › Business guidance**; conversations and background runs all follow it, except Company signals |
+| The AI working language | **System settings › Business settings** |
+| Which models conversations can use | **Available models** on the Sales Expert in **AI › Agents** |
 | Model services | **System settings › AI › Model services** |
 
 A built-in skill you have changed is no longer updated when NocoCRM is upgraded. A skill you have not changed is updated to the new content when the new version starts.

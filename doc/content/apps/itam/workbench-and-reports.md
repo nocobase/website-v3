@@ -1,11 +1,13 @@
 ---
-title: To-dos and reports
-description: "See the risks that need attention and the team's pending work on NocoITAM's To-dos page, view asset, cost, software compliance and operations data in the reports."
+title: Workbench and reports
+description: "See the risks that need attention and the team's pending work on the NocoITAM Workbench, and view asset, cost, software compliance and operations data in the reports."
 ---
 
-## To-dos
+## Workbench
 
-**To-dos** is the first page you see after signing in, and answers "what needs doing now". [Needs attention](#needs-attention) is at the top of the page, with columns by type of work below it:
+The **Workbench** is the first page you see after signing in, and answers "what needs doing now". [Needs attention](#needs-attention) is at the top of the page, with your to-dos below it in columns by type of work:
+
+![The Workbench, with Needs attention at the top and to-dos in columns by type below](/assets/apps/itam/workbench.webp)
 
 | Column | Contents |
 | --- | --- |
@@ -24,7 +26,7 @@ The **All / Mine** switch on the page sets whose to-dos are shown; the default i
 - Joiners in Staff changes show only those you are onboarding owner for.
 - Leaver handovers and overdue loans are the whole team's business, so everyone sees all of them, and the cards mark the parts you own.
 
-Select **All** to see the whole team's to-dos, for example to take over a colleague's work while they are on leave. You can switch between board and list views. A card opens its record, and leaves the To-dos page by itself once it has been dealt with. The number beside **To-dos** in the menu is the total of your own to-dos.
+Select **All** to see the whole team's to-dos, for example to take over a colleague's work while they are on leave. The row of figures above the columns shows how many each holds; click one to jump to that column. You can switch between board and list views. A card opens its record, and leaves the Workbench by itself once it has been dealt with. The number beside **Workbench** in the menu is the total of your own to-dos.
 
 ## Needs attention
 
@@ -45,7 +47,7 @@ Select **All** to see the whole team's to-dos, for example to take over a collea
 | **Accessories / Consumables / Components below minimum** | The quantity available is below the minimum stock, counted separately for each kind |
 | **Joiner items past their last order day** | Items to buy before a joiner starts that are past their last day to order |
 
-The days and ratios in the rules are set in the reminder thresholds in **System settings › Asset management settings › General**; see [Business settings](settings.md).
+The days and ratios in the rules are set under **Reminder thresholds** in the [business settings](settings.md#reminder-thresholds).
 
 ## Reports
 

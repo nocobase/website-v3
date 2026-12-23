@@ -17,7 +17,7 @@ import { ALL, BY_CODE, LANGS, LEADS_ENDPOINT, ORIGIN, ZH_EN } from './config.mjs
 import { Lingo, localize, unescape } from './html.mjs';
 import * as i18n from './i18n.mjs';
 import * as links from './links.mjs';
-import { collectText, languageList, makeHref, navSpec, qsModalSpec } from './nav.mjs';
+import { collectText, languageList, makeHref, navSpec, qsModalSpec, socialLinks } from './nav.mjs';
 import { headerStars } from './github-stats.mjs';
 import { featurePages } from './feature-pages.mjs';
 import { readHome, readPage } from './pages.mjs';
@@ -183,6 +183,7 @@ export function renderPage(page, lang) {
   const { header, footer } = navSpec(m.page);
   localizeAll(header, lang);
   localizeAll(footer, lang);
+  footer.social = socialLinks(lang);
   const href = makeHref(resolve, lang);
   mapHrefs(header, href);
   mapHrefs(footer, href);

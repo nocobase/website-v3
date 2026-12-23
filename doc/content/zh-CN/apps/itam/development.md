@@ -16,8 +16,10 @@ NocoITAM 是一个完整的 NocoBase 3 应用：它由 NocoBase 应用模板生�
 | 认证、用户和 API 密钥 | 登录、IT 团队的账号和个人 API 密钥 |
 | 授权（权限集、记录访问规则） | 两个业务角色、记录和字段权限、页面授权，以及角色设置页 |
 | Agents 插件 | 资产管家、对话、技能、模型服务、用量，以及 NocoITAM 提供给 Agent 的命令 |
-| 通知插件 | 站内通知和收件箱 |
-| 生命周期库 | 设备、采购单、维修单、盘点和报废单的状态与流转，以及流程设置页上的流程图 |
+| 审批插件 | 采购单和报废单的审批，以及审批管理页面 |
+| 通知插件 | 站内信、其他通知渠道和通知设置 |
+| 表格设置插件 | 主要列表上每个人自己的列、排序和默认筛选 |
+| 生命周期库 | 设备、采购单、维修单、盘点和报废单的状态与流转 |
 | 定时任务 | 每晚的 MDM 同步、在职状态更新、每日维护和每月折旧 |
 | 文件和多语言插件 | 附件、型号图片、AI 读取的单据，以及 12 种界面语言 |
 | 数据库浏览器 | 只读浏览应用中的数据表 |
@@ -35,7 +37,7 @@ NocoITAM 自己的代码主要在下面这些位置：
 ```text
 client/
   routes.ts                    所有页面的路由和菜单
-  pages/itam/                  页面：待办、各类记录的列表和详情、报表、Agents、业务指导、设置
+  pages/itam/                  页面：工作台、待决定、各类记录的列表和详情、报表、Agents、业务指导、设置
   components/itam/             NocoITAM 的组件：页头、数据表格、详情页、表单、AI 卡片等
   components/ui/               shadcn/ui 基础组件，只用命令行添加
   lib/itam/                    接口调用、字段元数据、格式化等
@@ -48,6 +50,7 @@ server/
   routes/itam/                 /api/itam/* 接口；http.ts 是共用的鉴权和错误处理
   routes/itam/agent-commands.ts  Agent 调用的 itam 命令（/api/assistant/*）
   lifecycles/                  设备、采购单、维修单、盘点和报废单的状态流转定义
+approvals/                     采购单和报废单的审批流程
 ai/skills/                     七个内置方法技能的 SKILL.md
 database/main/migrations/      数据库迁移
 database/main/seeds/           初始数据：设置、分类、型号、软件产品、位置、部门、入职配置和两个角色

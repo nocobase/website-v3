@@ -3,7 +3,7 @@ notes: |-
   用語：构建 = 打造；底座 = 基礎平台（標語用「地基已經打好」）；审批 = 簽核；私有部署 = 地端部署；项目 = 專案；
   代码 = 程式碼；数据 = 資料；文件 = 檔案；服务器 = 伺服器；视频 = 影片；默认 = 預設；支持 = 支援；Agent、Vibe Coding 不譯
 title: 聯絡我們 — NocoBase
-description: 需要產品諮詢和商業服務諮詢，都可以透過信箱或表單聯絡 NocoBase。
+description: 產品和商業服務諮詢，可以透過表單或電子郵件聯絡 NocoBase。
 strings:
   "001": 聯絡我們，<span class="m">聊聊你想做的系統。</span>
   "002": 需要產品諮詢和商業服務諮詢，都可以與我們聯絡。使用中遇到的技術問題，歡迎到<a href="https://forum.nocobase.com/" target="_blank" rel="noopener">社群論壇</a>交流。
@@ -47,3 +47,7 @@ strings:
   "041": 選擇國家或地區
   "042": 我們是分布在多個國家的遠端團隊，辦公室位於：
   "043": 東京都北區赤羽 1-55-8 501
+  "044": 聊聊你想做的系統。
+  "045": 產品和商業服務諮詢，請填寫表單或直接來信。技術問題請到<a href="https://forum.nocobase.com/" target="_blank" rel="noopener">社群論壇</a>交流。
+  "046": 新加坡
+  "047": 日本

@@ -60,9 +60,12 @@ If port 13000 is taken, another port is used. With the demo data, you can also s
 
 NocoCRM's AI features need a model service. A new installation has none, so first add one in **System settings › AI › Model services**.
 
-![The Model services page with a DeepSeek service](/assets/apps/crm/models.png)
+![The Model services page with a DeepSeek service](/assets/apps/crm/models.webp)
 
-Then open **AI › Agents**, and in **Settings** on each Agent's page choose the model it uses. If you choose none, it uses the first model in the model services.
+Then open **AI › Agents**:
+
+- In the **Sales Expert**'s **Settings**, choose the **Available models**. At least one is needed, or no one can start a conversation.
+- A background Agent with no model chosen uses the first model in the model services. To use another, choose it in **Settings** on that Agent's page.
 
 ## Before using it for real
 
@@ -70,19 +73,20 @@ A system for real use runs on a server with a new database and no demo data. Wha
 
 ### Describe your business
 
-1. In **System settings › General**, set the currency, the business time zone and the AI working language, and adjust the reminder days if you need to; see [Settings](settings.md#general).
-2. On the **AI › Agents** page, open **Business guidance** at the top right and describe your company: what you sell, which editions and prices you have, and who your target customers are. The Agents never quote a customer a price that is not written here; see [Business guidance](agents.md#business-guidance).
+1. In **System settings › Business settings**, set the currency, the business time zone and the AI working language, and adjust the days behind reminders and stalled records if you need to; see [Business settings](settings.md).
+2. In **System settings › AI › Business guidance**, describe your company: what you sell, which editions and prices you have, and who your target customers are. The Agents never quote a customer a price that is not written here; see [Business guidance](agents.md#business-guidance).
+3. To record customer details NocoCRM has no field for, add [custom fields](custom-fields.md).
 
 ### Add members
 
-In **System settings › Users**, create or invite members and give them the **Salesperson** or **Sales manager** role; see [Roles and permissions](roles-and-permissions.md#add-members-and-assign-roles).
+In **System settings › Users**, create or invite members and give them the **Salesperson** or **Sales manager** role. Sales managers decide the approvals, so you need at least one; see [Roles and permissions](roles-and-permissions.md#add-members-and-assign-roles).
 
 ### Connect mailboxes
 
-Each member connects their own mailbox in **Communication › Mail**. Once connected, the emails exchanged with customers appear on the records they concern, and the Agents read them when they follow up; see [Mail](mail.md).
+Each member connects their own mailbox in **Communication › Mailboxes**. Once connected, the emails exchanged with customers appear on the records they concern, and the Agents read them when they follow up; see [Mail](mail.md).
 
 ### Import data
 
 To bring in your existing customers, [import CSV files](import-and-export.md) of leads, companies, contacts and opportunities.
 
-Once members start creating leads and recording their work, suggestions from [Lead follow-up](lead-follow-up.md) and [Opportunity follow-up](opportunity-follow-up.md) begin to appear in the [Inbox](inbox.md).
+Once members start creating leads and recording their work, suggestions from [Lead follow-up](lead-follow-up.md) and [Opportunity follow-up](opportunity-follow-up.md) begin to appear in [To decide](inbox.md).

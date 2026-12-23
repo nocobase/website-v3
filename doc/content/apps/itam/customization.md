@@ -11,15 +11,16 @@ Many adjustments can be made in the interface without changing code. When code d
 | --- | --- |
 | A few more things to record about one kind of asset | **Reference data › Categories**: edit the category's **Extended fields** |
 | Standard equipment for new employees | **Reference data › Departments**: the **Onboarding kits** of each department and position |
-| Number formats, reminder days, currency and time zone | **System settings › Asset management settings › General**; see [Business settings](settings.md) |
-| Who may approve purchase orders and disposals | **System settings › Asset management settings › Flows** |
-| MDM connections and review rules | **System settings › Asset management settings › MDM**; see [Connect Intune and Jamf](device-sync.md) |
+| Number formats, reminder days, currency and time zone | **System settings › Business settings**; see [Business settings](settings.md) |
+| Who may approve purchase orders and disposals | **System settings › Business settings › General**; see [Who may approve](settings.md#who-may-approve) |
+| MDM connections and review rules | **System settings › Business settings › MDM**; see [Connect Intune and Jamf](device-sync.md) |
 | Each person's roles, and what each role can do | **System settings › Users** and **System settings › Roles & permissions**; see [Roles and permissions](roles-and-permissions.md) |
-| Company rules, standard equipment, budgets and replacement cycles | **Business guidance** on **Agent team › Agents**, which every agent follows |
-| How the AI works | **System settings › AI › Skills**, and each agent's skills and instructions on its page in **Agent team › Agents**; changes apply immediately |
-| When the background agents run on their own, and which forms offer AI organise | The switches in **Agent team › Agents** |
-| Which model is used | Each agent's page in **Agent team › Agents**; by default the system's default chat model from **System settings › AI › Model services** |
-| The language the AI writes in | **AI working language** in **System settings › Asset management settings › General** |
+| Company rules, standard equipment, budgets and replacement cycles | **System settings › AI › Business guidance**, which every agent follows |
+| How the AI works | **System settings › AI › Skills**, and each agent's skills and instructions on its page in **Agents**; changes apply immediately |
+| When the background agents run on their own, and which forms offer AI organise | The switches in **Agents** |
+| Which model is used | Each agent's page in **Agents**; by default the system's default chat model from **System settings › AI › Model services** |
+| The language the AI writes in | **AI working language** in **System settings › Business settings › General** |
+| The columns, sort and filter a list opens with | **Table settings** on the list; see [Table settings](devices.md#table-settings) |
 
 A built-in skill you have changed is no longer updated by upgrades; unchanged ones are updated to the new content when the new version starts.
 
@@ -38,8 +39,9 @@ A built-in skill you have changed is no longer updated by upgrades; unchanged on
 
 **Adjust permissions and flows**
 
-- **A new business operation**: add it to the `actions` of the table in `server/providers/itam/collections.ts`, and also to the list on the role settings page (`client/pages/settings/permission-workspace.ts`) and to the text of the grant titles; otherwise no one can grant it.
+- **A new business operation**: add it to the `actions` of the table in `server/providers/itam/collections.ts`, and add the text of its grant title. The role settings page lists the operations it can grant from this.
 - **Statuses and transitions**: defined in `server/lifecycles/`. Existing records refer to version 1 of a definition; to change statuses, transitions or conditions, add a new version rather than changing version 1.
+- **Approval flows**: the approvals of purchase orders and disposals run on the Approvals plugin, with the flows defined in `approvals/purchase-order` and `approvals/disposal`. The keys of the flows and the names of the functions they use are saved with every approval, so do not rename them. An administrator has to turn on a new version of a flow in **System settings › Approvals**.
 - **The two business roles' default permissions**: the seed data writes them once, at the first installation, and later starts do not rewrite them. After changing permissions, run `pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts`. Do not grant business permissions to every signed-in user, and do not broaden the built-in Member role.
 
 **Change the agents**
@@ -52,6 +54,6 @@ A built-in skill you have changed is no longer updated by upgrades; unchanged on
 | AI organise, diagnoses and reading documents | `server/providers/itam/ai-reading.ts` |
 | The operations a plan can contain | `server/providers/itam/ai-writes.ts` and `server/routes/itam/ai-records.ts` |
 
-The approval assistant and MDM difference follow-up each have a set of evaluation cases (`server/providers/itam/evals/`). Before you change a skill or instructions, or switch models, call `POST /api/itam/ai/evals/approval-review` or `POST /api/itam/ai/evals/device-sync` with an account that has the asset management settings permission. It runs every case with the current default chat model and returns how many passed and the problems in each case.
+The approval assistant and MDM difference follow-up each have a set of evaluation cases (`server/providers/itam/evals/`). Before you change a skill or instructions, or switch models, call `POST /api/itam/ai/evals/approval-review` or `POST /api/itam/ai/evals/device-sync` with an account that has the business settings permission. It runs every case with the current default chat model and returns how many passed and the problems in each case.
 
-However you change it, whatever an agent writes goes through a plan or a suggestion and runs only after a person confirms it; an agent also sees exactly the data the current user sees. For more, see [Agent team](agents.md).
+However you change it, whatever an agent writes goes through a plan or a suggestion and runs only after a person confirms it; an agent also sees exactly the data the current user sees. For more, see [Agents](agents.md).

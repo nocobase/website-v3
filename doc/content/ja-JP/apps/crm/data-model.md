@@ -11,6 +11,7 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 - **関連**：レコード同士は id フィールドで関連付けます。データベースに外部キー制約はなく、関連の整合性は `CrmService` が保証します。
 - **フィールド定義**：`schema.ts` に書きます。フォーム、一覧、検証、API ドキュメント、インポートとエクスポートは、すべてここから生成されます。
 - **選択肢**：これも `schema.ts` に書き、画面からは追加も削除もできません。表示名は `client/locales/crm/` にあります。商談のフェーズ、承認事項、承認のステータス、商談の連絡先の役割の名前は、AI 用に別のものが `server/locales/crm-ai/texts/` にあります。
+- **カスタム項目**：管理者が画面で会社と連絡先に追加する項目です。定義は `crmSettings` の `customFields` 行に、値は JSON としてレコードの `customFields` フィールドに保存され、マイグレーションは不要です。[カスタム項目](custom-fields.md) を参照してください。
 - **データベース**：既定では SQLite を使い、PostgreSQL と MySQL にも対応しています。データベース上のテーブル名と列名はアンダースコア区切りで、たとえば `crm_leads`、`owner_id` です。
 
 ## レコード同士の関係
@@ -37,6 +38,8 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 | `message`、`attachments` | 元のメッセージと添付ファイル |
 | `source` | ソース |
 | `status`、`invalidReason` | ステータス：`新規`、`対応中`、`ナーチャリング中`、`コンバート済み`、`無効`。ステータスが `無効` のときは無効の理由が必須です |
+| `pooledAt` | リードプールに入った日時。`ownerId` が空のリードはプールにあります |
+| `customFields` | 会社と連絡先の両方のカスタム項目の値。コンバート時にそれぞれへ引き継がれます |
 | `convertedAt`、`convertedCompanyId`、`convertedContactId`、`convertedOpportunityId` | リードをコンバートした日時と、コンバートで作成された会社、連絡先、商談の ID |
 
 ### 会社
@@ -50,6 +53,7 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 | `source` | ソース |
 | `status`、`churnReason` | ステータス：`見込み客`、`有望`、`顧客`、`休眠`、`解約済み`。ステータスが `解約済み` のときは解約理由が必須です。リードのコンバートで作成された会社は `有望` になり、会社の商談が受注すると `顧客` に変わります |
 | `attachments` | 添付ファイル |
+| `customFields` | カスタム項目の値 |
 | `signalsWatched`、`signalsCheckedAt` | 会社のシグナルをウォッチしているかどうかと、最後にチェックした日時 |
 
 ### 連絡先
@@ -60,6 +64,7 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 | --- | --- |
 | `name`、`phone`、`email`、`linkedin`、`jobTitle`、`gender` | 連絡先の氏名、電話番号、メールアドレス、LinkedIn、役職、性別 |
 | `companyId`、`employed`、`primary` | 所属する会社、在籍しているかどうか、その会社の主要連絡先かどうか |
+| `customFields` | カスタム項目の値 |
 | `source` | ソース |
 
 ### 商談
@@ -99,10 +104,10 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 | `name` | 承認のタイトル |
 | `opportunityId` | 対象の商談 |
 | `topic`、`description`、`attachments` | 承認事項、申請内容、添付ファイル。承認事項：`割引`、`支払条件`、`契約条件`、`取引上の確約`、`その他` |
-| `approverId` | 承認者 |
+| `approverId` | 判断した承認者。承認待ちの間は空で、誰を待っているかは Approvals プラグインの未処理タスクで決まります |
 | `status` | ステータス：`下書き`、`承認待ち`、`承認済み`、`却下`、`取り下げ` |
 | `decisionComment`、`submittedAt`、`decidedAt`、`statusChangedAt` | 承認コメント、申請日時、決定日時、ステータスが最後に変わった日時 |
-| `lifecycleVersion`、`lifecycleDefinition` | この承認が使うプロセスのバージョン |
+| `lifecycleVersion`、`lifecycleDefinition` | 以前のリリースが残したプロセスのバージョン。現在は使いません |
 
 ### 共通フィールド
 
@@ -111,7 +116,7 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 | フィールド | 説明 |
 | --- | --- |
 | `id` | 主キー。36 文字の UUID 文字列で、自動採番の数値ではありません |
-| `ownerId` | 担当者 |
+| `ownerId` | 担当者。空にできるのはリードだけです |
 | `createdById`、`createdAt`、`updatedAt` | 作成者、作成日時、更新日時 |
 
 ### 共通の選択肢
@@ -129,7 +134,7 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 | --- | --- |
 | `crmHistory` | タイムライン：フィールドの変更、コメントと返信、AI の提案カードとそのステータス、メールのスレッド、WhatsApp の会話、会社のシグナル |
 | `crmFiles`、`crmFileUploads` | 添付ファイルの情報とアップロードした人。ファイルの中身は NocoBase のファイルプラグインがストレージに保存します。レコードは `attachments` で id によってこれらのファイルを参照し、7 日間参照されていないファイルは毎日未明に削除されます |
-| `crmSettings` | キーと値の形式の設定。`business` 行には一般ページのすべての設定、業務ガイダンス、ページ下部の質問ボックスのオン・オフが入ります。ほかに Agent のオン・オフ、バックグラウンドの Agent のモデルと指示、WhatsApp のアプリシークレットなどがあります |
+| `crmSettings` | キーと値の形式の設定。`business` 行には業務設定と業務ガイダンス、`customFields` 行にはカスタム項目の定義が入ります。ほかに Agent のオン・オフ、バックグラウンドの Agent のモデルと指示、WhatsApp のアプリシークレットなどがあります |
 | `crmUserPreferences` | 各ユーザーが最後に NocoCRM を使ったときの画面の言語。ページを開くと自動で記録されます。本人が不在のときにシステムが本人としてレコードを処理する際に使います |
 | `crmPlans`、`crmPlanRows` | Agent が提案し、人の確認を待つ変更プランと、その中の各操作 |
 | `crmAiWatches` | 会話の中で Agent に開始させたフォローアップ、承認の提案、タスク準備を、完了するまでここに記録します。完了すると結果をその会話に送り返し、この行を削除します |
@@ -154,7 +159,7 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 
 ### フィールドを追加する
 
-商談に「契約番号」`contractNo` を追加する場合を例にします。
+会社や連絡先に項目を追加するだけなら、まず [カスタム項目](custom-fields.md) で足りるかを確認してください。コードは不要です。コードに書く場合は、商談に「契約番号」`contractNo` を追加する場合を例にします。
 
 1. **マイグレーションを書く**：`database/main/migrations/` に新しいファイルを作ります。ファイル名は既存の形式にならい、たとえば `202612010001_crm_opportunity_contract_no.ts` とします。`up` では `builder.alterCollection('crmOpportunities', ...)` でフィールドを追加し、`down` ではそれを削除します。そのうえでマイグレーションを実行します。
 2. **フィールド定義を追加する**：`server/providers/crm/schema.ts` の `definitions.opportunities.fields` にこのフィールドを追加し、型、必須かどうか、選択肢を書きます。一覧に表示する場合は `columns` にも追加します。ここまでで、サーバーでの検証、API ドキュメント、新規作成と編集のフォーム、一覧の列、インポートとエクスポートがすべて対応します。
@@ -162,7 +167,7 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 4. **詳細ページ**：レコード詳細の情報欄は手作業でレイアウトしています。`client/pages/crm-entity-detail.tsx` の商談の情報グループにこのフィールドを追加します。フィールドのアイコンは `client/components/crm/field-icons.tsx` にあります。
 5. **文言**：`client/locales/crm/index.ts` の `fields` に `contractNo: ['Contract no.', '合同编号']` を追加し、ほかの 10 言語のファイルにもそれぞれ 1 件追加します。
 6. **AI**（任意）：フォーム整理と商談のフォローアップは、決まったリストにあるフィールドだけを入力します。AI にこのフィールドを認識・更新させるには、`opportunity-capture.ts` と `opportunity-evaluation.ts` のフィールドリストに追加します。リードのコンバートも、リストにあるフィールドだけをコピーします。`conversion.ts` を参照してください。
-7. **テスト**：API は `tests/logic/crm.test.ts`、フォームと詳細ページは `tests/components/crm-form.test.tsx` を参考にします。
+7. **テスト**：API は `tests/logic/crm/records.test.ts`、フォームと詳細ページは `tests/components/crm-form.test.tsx` を参考にします。
 
 権限は変更不要です。営業ロールの商談に対する権限はすべてのフィールドを対象としているため、新しいフィールドも自動で含まれます。
 
@@ -188,7 +193,7 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 2. `schema.ts` で `Entity` 型と `definitions` に追加します。API、API ドキュメント、フォーム、一覧、インポートとエクスポート、権限のリソースは、すべてここの定義から生成されます。
 3. `server/routes/schemas/records.ts` の `objectNames` に、その英語名とパスパラメーターを追加します。
 4. `client/routes.ts` のレコードページの一覧に、そのオブジェクトとアイコンを追加します。詳細ページの情報欄は `client/pages/crm-entity-detail.tsx` で手作業でレイアウトします。
-5. ロールの設定ページのオブジェクト一覧（`client/pages/settings/permission-workspace.ts`）に追加します。そのページは `resources.ts` の `crmPages` に追加し、既存のシステムでは管理者が **システム設定 › Roles & permissions** で付与する必要もあります。
+5. ロールの設定ページのオブジェクト一覧には自動で表示されます。そのページは `server/providers/crm/resources.ts` の `crmPages` に追加し、既存のシステムでは管理者が **システム設定 › Roles & permissions** で付与する必要もあります。
 6. 12 言語のファイルに、その名前、フィールド、選択肢を追加します。
 
-グローバル検索、タイムライン、営業エキスパート、受信トレイなどの機能にも 6 種類のオブジェクトの一覧があります。コーディングエージェントに任せ、既存のオブジェクト（たとえば承認）をお手本にして、追加が必要な箇所をすべて洗い出させることをおすすめします。
+グローバル検索、タイムライン、営業エキスパート、判断待ちなどの機能にも 6 種類のオブジェクトの一覧があります。コーディングエージェントに任せ、既存のオブジェクト（たとえば承認）をお手本にして、追加が必要な箇所をすべて洗い出させることをおすすめします。

@@ -3,8 +3,8 @@ meta:
     zh: 联系我们 — NocoBase
     en: Contact Us — NocoBase
   description:
-    zh: 需要产品咨询和商业服务咨询，都可以通过邮箱、微信或表单联系 NocoBase。
-    en: Reach NocoBase by email or through the form for sales, and commercial services.
+    zh: 产品和商业服务咨询，可以通过表单、邮箱或微信联系 NocoBase。
+    en: Reach NocoBase through the form or by email for product and commercial inquiries.
 items:
   "000":
     en: Contact Us
@@ -14,26 +14,31 @@ items:
     en: Contact us. <span class="m">Tell us what you want to build.</span>
     zh: 联系我们，<span class="m">聊聊你想做的系统。</span>
     where: phero
+    unused: true
   "002":
     en: For sales, and commercial services, reach us here. For technical questions, the <a href="https://forum.nocobase.com/" target="_blank" rel="noopener">community forum</a> is the best place to ask.
     zh: 需要产品咨询和商业服务咨询，都可以与我们联系。使用中遇到的技术问题，欢迎到<a href="https://forum.nocobase.com/" target="_blank" rel="noopener">社区论坛</a>交流。
     where: phero
+    unused: true
   "003":
     en: Get in touch
     zh: 和我们聊聊
     where: contact
+    unused: true
   "004":
     en: Fill in the form and we’ll get back to you soon, or write to us directly.
     zh: 填写右侧表单，我们会尽快联系你；也可以直接写信或加微信。
     where: contact
+    unused: true
   "005":
     en: Email
-    zh: 通过邮箱联系
+    zh: 邮箱
     where: contact
   "006":
     en: Where we are
     zh: 我们在哪里
     where: contact
+    unused: true
   "007":
     en: Your name
     zh: 姓名
@@ -198,7 +203,24 @@ items:
     en: "We are a remote team across several countries, with offices in:"
     zh: ""
     where: contact
+    unused: true
   "043":
     en: 501, 1-55-8 Akabane, Kita-ku, Tokyo, Japan
-    zh: ""
+    zh: 東京都北区赤羽 1-55-8 501
+    where: contact
+  "044":
+    en: Tell us what you want to build.
+    zh: 聊聊你想做的系统。
+    where: contact
+  "045":
+    en: For product and commercial inquiries, fill in the form or email us. For technical questions, ask in the <a href="https://forum.nocobase.com/" target="_blank" rel="noopener">community forum</a>.
+    zh: 产品和商业服务咨询，请填写表单或直接写信。技术问题请到<a href="https://forum.nocobase.com/" target="_blank" rel="noopener">社区论坛</a>交流。
+    where: contact
+  "046":
+    en: Singapore
+    zh: 新加坡
+    where: contact
+  "047":
+    en: Japan
+    zh: 日本
     where: contact

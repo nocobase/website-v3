@@ -11,13 +11,13 @@ NocoCRM 的每个版本都在仓库中打了标签，格式为 `v1.0.0-beta.N`�
 
 ## 用 Docker 安装的升级
 
-如果你是用 Docker 安装的 NocoCRM，并且没有改过它的代码，见「用 Docker 部署」中的[升级](docker.md#升级)。
+如果你是用 Docker 安装的 NocoCRM，并且没有改过它的代码，见“用 Docker 部署”中的[升级](docker.md#升级)。
 
 ## 升级 NocoBase 底座
 
 NocoCRM 的每个版本都基于一个 NocoBase 应用模板版本，记在 `package.json` 的 `nocobase.defaultTemplateVersion` 中，和 NocoCRM 自己的版本号是两回事。合并上游的新版本，底座就一起升级了，这是推荐的方式。
 
-如果急需某个新版本 NocoBase 的修复，而上游还没有升级，可以自己先升级，方法见[升级 NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md)，交给编程 Agent 时说「升级 NocoBase」即可。之后再合并上游时：
+如果急需某个新版本 NocoBase 的修复，而上游还没有升级，可以自己先升级，方法见[升级 NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md)，交给编程 Agent 时说“升级 NocoBase”即可。之后再合并上游时：
 
 - `package.json`、`pnpm-lock.yaml` 和框架代码（`client/routing/`、`client/layouts/` 等）可能冲突。依赖版本和 `defaultTemplateVersion` 取两边较高的一方，锁文件用 `pnpm install` 重新生成。
 - 升级后除了通用的检查，还要确认 Agent、邮件、审批和通知正常，并运行 `pnpm exec vitest run tests/logic/authorization-assignment-safety.test.ts`。
@@ -61,13 +61,13 @@ NocoCRM 的每个版本都基于一个 NocoBase 应用模板版本，记在 `pac
 - **不要修改上游的迁移**：已经合并的迁移是历史记录，修改它会导致校验和不一致。
 - **你的迁移用自己的文件名**：文件名中的时间戳要和上游的不同，名称也要能看出是你加的，避免同名冲突。
 - **校验和警告**：上游偶尔会修订已经发布的迁移，例如为了兼容 PostgreSQL 或 MySQL。升级后如果启动时提示 checksum mismatch，在终端中运行 `pnpm nocobase db repair`；可以先加 `--dry-run` 查看会改动什么。
-- **审批流程按版本冻结**：如果你改过审批的状态或流转（第 2 版定义），而上游也新增了流程版本，合并时要人工比对两个定义。
+- **审批流程**：如果你改过 `approvals/deal/`，而上游也改了它，合并时要人工比对两边的流程。升级后，新版本要由管理员在**系统设置 › 审批管理**中启用。
 
 ## 保存在数据库中的定制
 
 下面这些调整保存在数据库中，升级时不需要合并，会原样保留：
 
-- 系统设置中的业务配置、审批人规则、角色和权限集；
+- 系统设置中的业务设置、自定义字段、角色和权限集；
 - 业务指导、后台 Agent 的模型、指令和开关；
 - 在界面中修改过的技能。
 

@@ -18,8 +18,8 @@ NocoCRM 是一个完整的 NocoBase 3 应用：它由 NocoBase 应用模板生�
 | 认证、用户和 API 密钥 | 登录、用户账号和个人 API 密钥 |
 | 授权（权限集、记录访问规则） | 三个角色、每条记录的可见和可编辑范围、页面授权，以及角色设置页 |
 | Agents 插件 | Agent、对话、技能、模型服务、用量，以及 CRM 提供给 Agent 的命令 |
-| 通知插件 | 站内通知 |
-| 生命周期库 | 审批的状态和流转、每次流转触发的动作、审批人规则，以及审批流程设置页上的流程图 |
+| 通知插件 | 站内信、其他通知渠道和发送记录 |
+| 审批插件 | 商机审批的提交、撤回、审批任务和通知，以及系统设置中的审批管理 |
 | 定时任务 | 每日巡检、任务准备和公司信号检查 |
 | 邮件插件 | 每位成员的邮箱：同步、阅读、撰写和发送 |
 | 文件和多语言插件 | 附件及其预览、12 种界面语言 |
@@ -29,7 +29,7 @@ NocoCRM 是一个完整的 NocoBase 3 应用：它由 NocoBase 应用模板生�
 
 推荐让 Claude Code、Codex 这类编程 Agent 来改代码。仓库根目录的 `AGENTS.md` 是写给它们的开发指南：代码放在哪里、迁移怎么写、接口和权限有哪些规则、改完要做哪些检查。`.agents/rules/crm-*.md` 按主题记录了 CRM 自己的约定，例如记录页、审批、Agent 和权限；`pnpm install` 还会把 NocoBase 3 的开发技能同步到 `.agents/skills/`。
 
-交给 Agent 的需求说清楚业务目标即可，例如「给商机加一个合同编号字段，列表和详情页都要显示」。Agent 会按这些指南找到要改的位置。
+交给 Agent 的需求说清楚业务目标即可，例如“给商机加一个合同编号字段，列表和详情页都要显示”。Agent 会按这些指南找到要改的位置。
 
 ## 代码结构
 
@@ -38,17 +38,17 @@ CRM 自己的代码主要在下面这些位置：
 ```text
 client/
   routes.ts                 所有业务页面的路由和菜单
-  pages/                    页面：工作台、各类记录的列表和详情、报表、Agents、业务指导、邮件、WhatsApp、设置
+  pages/                    页面：工作台、各类记录的列表和详情、待决定、报表、Agents、WhatsApp、设置
   components/crm/           CRM 的组件：记录表单、动态、AI 卡片、导入导出、报表图表等
   components/ui/            shadcn/ui 基础组件，只用命令行添加
   locales/crm/              CRM 的界面文案，index.ts 是英文和中文，其余 10 种语言各一个文件
 server/
   providers/crm/            CRM 的业务核心：CrmService、字段定义、权限、转化、合并、后台 AI、报表、通知
   providers/crm-agents/     CRM 接入 Agents 插件的部分：销售专家、后台 Agent、技能、对话规则
-  lifecycles/approvals.ts   审批的状态机
   routes/                   HTTP 接口
   config/                   各插件的配置
   locales/crm-ai/texts/     AI 写出的文字，12 种语言各一个文件
+approvals/deal/             商机审批的流程定义
 ai/skills/                  六个内置方法技能的 SKILL.md
 database/main/migrations/   数据库迁移
 database/main/seeds/        初始数据：两个销售权限集
@@ -75,18 +75,18 @@ tests/                      逻辑测试、组件测试和浏览器测试
 | `pnpm nocobase db apply` | 不重启，执行待处理的迁移和种子数据 |
 | `pnpm nocobase --help` | 列出其他所有命令 |
 
-日常改动只需检查受影响的文件，例如 `pnpm exec vitest run tests/logic/crm.test.ts`；`pnpm check` 会跑全部检查和构建，适合发布前使用。
+日常改动只需检查受影响的文件，例如 `pnpm exec vitest run tests/logic/crm/records.test.ts`；`pnpm check` 会跑全部检查和构建，适合发布前使用。
 
 ## 在 PostgreSQL 或 MySQL 上运行测试
 
-测试默认在 SQLite 上运行。要在 PostgreSQL 或 MySQL 服务器上运行数据库测试，设置 `NOCOBASE_TEST_DB_DIALECT`：
+测试默认在 SQLite 上运行，仓库的 CI 还会在 PostgreSQL 16 上运行一遍。要在 PostgreSQL 或 MySQL 服务器上运行数据库测试，设置 `NOCOBASE_TEST_DB_DIALECT`：
 
 | 取值 | 连接信息读取自 | 每个测试运行在 |
 | --- | --- | --- |
 | `postgres` | `PGHOST`、`PGPORT`、`PGUSER`、`PGPASSWORD`、`PGDATABASE` | 各自的 schema |
 | `mysql` | `MYSQL_HOST`、`MYSQL_PORT`、`MYSQL_ADMIN_USER`、`MYSQL_ADMIN_PASSWORD` | 各自的数据库 |
 
-例如 `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm.test.ts`。
+例如 `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm/records.test.ts`。
 
 ## 接口文档与 API 密钥
 

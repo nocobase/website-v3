@@ -18,8 +18,8 @@ General capabilities such as permissions, agents, mail, notifications and schedu
 | Authentication, users and API keys | Sign-in, user accounts and personal API keys |
 | Authorization (permission sets, record access rules) | The three roles, what each person can see and edit on every record, page grants, and the role settings page |
 | Agents plugin | Agents, conversations, skills, model services, usage, and the commands the CRM gives agents |
-| Notification plugins | In-app notifications |
-| Lifecycle library | Approval states and transitions, the actions each transition triggers, approver rules, and the flow chart on the approval process settings page |
+| Notification plugins | The inbox, other notification channels and the sending log |
+| Approvals plugin | Submitting and withdrawing deal approvals, the approval tasks and their notifications, and the Approvals page in System settings |
 | Scheduled tasks | The daily check, task preparation and the company signals check |
 | Mail plugin | Each member's mailbox: syncing, reading, writing and sending |
 | File and i18n plugins | Attachments and their previews, and the 12 interface languages |
@@ -38,17 +38,17 @@ The CRM's own code lives mainly here:
 ```text
 client/
   routes.ts                 Routes and menus of all business pages
-  pages/                    Pages: the workspace, list and detail pages of each record type, reports, Agents, business guidance, mail, WhatsApp, settings
+  pages/                    Pages: the workspace, list and detail pages of each record type, To decide, reports, Agents, WhatsApp, settings
   components/crm/           CRM components: record forms, timeline, AI cards, import and export, report charts and more
   components/ui/            shadcn/ui primitives, added only with the CLI
   locales/crm/              The CRM's interface text: index.ts holds English and Chinese, and each of the other 10 languages has its own file
 server/
   providers/crm/            The CRM's business core: CrmService, field definitions, permissions, conversion, merging, background AI, reports, notifications
   providers/crm-agents/     How the CRM plugs into the Agents plugin: the Sales Expert, background agents, skills, conversation rules
-  lifecycles/approvals.ts   The approval state machine
   routes/                   HTTP APIs
   config/                   Plugin configuration
   locales/crm-ai/texts/     Text the AI writes, one file for each of the 12 languages
+approvals/deal/             The flow of the deal approval
 ai/skills/                  SKILL.md of the six built-in method skills
 database/main/migrations/   Database migrations
 database/main/seeds/        Initial data: the two sales permission sets
@@ -75,18 +75,18 @@ These directories follow the common structure of a NocoBase 3 application; see [
 | `pnpm nocobase db apply` | Runs pending migrations and seeds without a restart |
 | `pnpm nocobase --help` | Lists all other commands |
 
-For everyday changes, check only the affected files, for example `pnpm exec vitest run tests/logic/crm.test.ts`. `pnpm check` runs every check and the build, which suits the time before a release.
+For everyday changes, check only the affected files, for example `pnpm exec vitest run tests/logic/crm/records.test.ts`. `pnpm check` runs every check and the build, which suits the time before a release.
 
 ## Run the tests on PostgreSQL or MySQL
 
-The tests run on SQLite. To run the database tests on a PostgreSQL or MySQL server, set `NOCOBASE_TEST_DB_DIALECT`:
+The tests run on SQLite, and the repository's CI also runs them on PostgreSQL 16. To run the database tests on a PostgreSQL or MySQL server, set `NOCOBASE_TEST_DB_DIALECT`:
 
 | Value | Connection read from | Each test runs in |
 | --- | --- | --- |
 | `postgres` | `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE` | A schema of its own |
 | `mysql` | `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_ADMIN_USER`, `MYSQL_ADMIN_PASSWORD` | A database of its own |
 
-For example, `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm.test.ts`.
+For example, `NOCOBASE_TEST_DB_DIALECT=postgres pnpm exec vitest run tests/logic/crm/records.test.ts`.
 
 ## API document and API keys
 

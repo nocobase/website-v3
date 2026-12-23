@@ -7,28 +7,29 @@ description: See what needs attention on the NocoCRM Overview, and the pipeline,
 
 The **Overview** is the first page you see. It has a box for asking the [Sales Expert](assistant.md) a question, with up to three suggested questions drawn from your data, and your **Recent conversations** with it.
 
-![The Overview, with the ask box, Recent conversations and Needs attention](/assets/apps/crm/overview.png)
+![The Overview, with the ask box, Recent conversations and Needs attention](/assets/apps/crm/overview.webp)
 
 **Needs attention** counts what has fallen behind among the records you can see:
 
 | Card | What it counts |
 | --- | --- |
-| **New leads** | New leads not contacted in time |
-| **Stalled leads** | Leads not contacted for longer than the stalled threshold |
+| **New leads** | New leads no one has followed up yet |
+| **Lead pool** | Leads without an owner, for anyone to [claim](leads.md#the-lead-pool) |
+| **Stalled leads** | Leads with no contact for longer than the stall threshold and nothing planned |
 | **Quiet companies** | Companies not contacted for longer than the inactivity threshold |
-| **Stalled opportunities** | Opportunities not contacted for longer than the stalled threshold |
+| **Stalled opportunities** | Opportunities with no contact for longer than the stall threshold and nothing planned |
 | **Closing soon** / **Past close date** | Opportunities whose expected close date is near or past |
 | **No contacts** | Companies with no contacts at all |
 | **No contact details** | Contacts with neither a phone number nor an email address |
 | **To submit** | Your approval drafts and withdrawn requests |
 
-A card turns amber when it has a count. The thresholds are in [General](settings.md#reminders).
+Click a card to open its records. Change the numbers of days in [Time limits](settings.md#time-limits).
 
 ## Reports
 
-**Reports** sums up the numbers, for your own records (**Mine**) or the whole team's (**Team**).
+**Reports** sums up the numbers, for your own records (**Mine**) or the whole team's (**All**).
 
-![Reports, showing the key figures, sales performance and the opportunity funnel](/assets/apps/crm/reports.png)
+![Reports, showing the key figures, sales performance and the opportunity funnel](/assets/apps/crm/reports.webp)
 
 | Section | Contents |
 | --- | --- |

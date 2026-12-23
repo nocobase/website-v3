@@ -1,30 +1,41 @@
 ---
-title: Inbox
-description: The NocoCRM Inbox gathers the AI suggestions waiting for your decision and your notifications.
+title: To decide and Inbox
+description: Handle the Agents' suggestions in To decide, and read the notifications that concern you in the NocoCRM Inbox.
 ---
 
-In the **Inbox** you handle the suggestions the Agents make and find out what has happened to your records. The number next to it in the menu is the suggestions waiting for you plus your unread notifications.
+What the Agents have worked out in the background waits for you in **To decide**. Changes that concern you reach you as notifications in the **Inbox**.
 
-![The Inbox showing AI suggestions, with an opportunity follow-up open on the right](/assets/apps/crm/inbox-suggestions.png)
+## To decide
 
-## AI suggestions
+The number next to **To decide** in the menu is how many suggestions are waiting for you.
 
-**AI suggestions** lists the cards waiting for you: [Lead follow-up](lead-follow-up.md) and [Opportunity follow-up](opportunity-follow-up.md) on records you own, [Approval review](approval-review.md) on requests you need to decide, and [Task preparation](task-preparation.md) for tasks you own. Suggestions waiting for you come first; **Handled** holds the suggestions already decided, each marked with its outcome: accepted, ignored, or replaced by a newer suggestion.
+![The To decide page, with the list of suggestions on the left and an opportunity follow-up open on the right](/assets/apps/crm/decisions.webp)
 
-Select a suggestion and it opens beside the list, with the timeline of its record. You handle it the same way as on the record; see [Handling suggestions](agents.md#handle-suggestions). **Open full page** opens the record.
+**Not handled** lists:
 
-## Notifications
+- [Lead follow-up](lead-follow-up.md) and [Opportunity follow-up](opportunity-follow-up.md) suggestions on records you own;
+- [Approval review](approval-review.md) recommendations on requests waiting for your decision;
+- [Task preparation](task-preparation.md) for tasks you own.
 
-**Notifications** lists what NocoCRM tells you:
+Select a suggestion and it opens beside the list, with the timeline of its record. You handle it the same way as on the record; see [Handle suggestions](agents.md#handle-suggestions). **Open full page** opens the record.
 
-- a record was assigned to you;
-- you were added to or removed from a task, or a task was rescheduled, cancelled or is about to start;
-- someone mentioned you in a comment, or replied in a thread you took part in;
-- news was found about a company you own or a company you have an open opportunity with;
-- someone requested your approval or withdrew a request, or your request was approved or rejected.
+**Handled** lists the suggestions settled in the last 90 days, marked as accepted or ignored. Older ones are on their records' timelines.
 
-You can filter notifications by category: **Records**, **Tasks**, **Comments**, **Company signals** and **Approvals**. Notifications use the language you chose in your personal settings.
+## Inbox
 
-Selecting a notification opens its record; for a mention or a reply, the page scrolls to that comment.
+The inbox button at the top right shows how many notifications are unread; click it for a quick look. On the full page you can switch between **Unread** and **All**, filter by type, or select **Mark all as read**. J and K move through the list, and Enter opens a notification.
 
-An administrator can choose which kinds of notifications NocoCRM sends in [General](settings.md#in-app-notifications).
+You are notified when:
+
+- a record is assigned to you;
+- you are added to or removed from a task, or a task is rescheduled, cancelled or about to start;
+- someone mentions you in a comment, or replies in a discussion you took part in;
+- there is news about a company you own or have an open opportunity with;
+- a request waits for your approval, an applicant withdraws one, or your own request is decided;
+- your lead returns to the lead pool tomorrow, or has gone back to it.
+
+You are not notified of what you did yourself. Selecting a notification opens its record; for a mention or a reply, the page scrolls to that comment.
+
+### Other ways to be notified
+
+Notifications always reach the inbox. Once an administrator has set up other channels, such as browser push, each person can choose under **Personal settings › Notifications** which of them to use as well. The channels, the notification templates and the sending log are in **System settings › Notifications**.

@@ -3,9 +3,9 @@ title: Approval review
 description: The Approval review agent checks approval requests against the approval standards and writes a recommendation and a draft decision comment for the approver.
 ---
 
-When someone submits an approval request, the Approval review agent analyses it against your approval standards and writes a recommendation for the approver. Only the approver can see it: not the applicant, and not administrators. It also waits in the approver's [inbox](inbox.md).
+When someone submits an approval request, the Approval review agent analyses it against your approval standards and writes a recommendation for the approver. Only the approvers the request went to can see it: not the applicant, and not an administrator who is not an approver. It also waits in their [To decide](inbox.md) page.
 
-![An approval request with an Approval review card for the approver](/assets/apps/crm/approval-detail.png)
+![An approval request with an Approval review card for the approver](/assets/apps/crm/approval-detail.webp)
 
 ## When it runs
 

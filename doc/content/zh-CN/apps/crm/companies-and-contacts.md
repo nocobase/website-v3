@@ -5,6 +5,8 @@ description: 在 NocoCRM 中管理客户的公司和人员，并关注 Agent 在
 
 公司是你销售的对象组织；联系人是你在那里打交道的人。商机属于某家公司，商机的联系人都是这家公司的人。
 
+NocoCRM 自带的字段不够用时，管理员可以给公司和联系人添加[自定义字段](custom-fields.md)。
+
 ## 公司
 
 | 状态 | 含义 |
@@ -17,7 +19,7 @@ description: 在 NocoCRM 中管理客户的公司和人员，并关注 Agent 在
 
 新建公司时只输入名称，表单整理 Agent 就会联网补全其余信息；见[表单整理](form-capture.md#新建公司)。公司的**邮件**和 **WhatsApp** 标签页也包含它的联系人的对话。
 
-![公司页面，包含公司介绍、动态和详情，其中有信号卡片](/assets/apps/crm/zh-CN/company-detail.png)
+![公司页面，包含公司介绍、动态和详情，其中有信号卡片](/assets/apps/crm/zh-CN/company-detail.webp)
 
 ### 公司信号
 
@@ -27,6 +29,6 @@ description: 在 NocoCRM 中管理客户的公司和人员，并关注 Agent 在
 
 联系人没有状态，用**在职**和**主要联系人**两个标记区分。联系人详情中的**所属公司**卡片可以直接修改公司信息。
 
-![联系人列表](/assets/apps/crm/zh-CN/contacts.png)
+![联系人列表](/assets/apps/crm/zh-CN/contacts.webp)
 
 联系人仍在原公司的商机上时，不能更换所属公司，需要先把这个联系人从这些商机中移除。

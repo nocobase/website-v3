@@ -122,6 +122,10 @@
         },
         {
           "type": "page",
+          "path": "crm/custom-fields"
+        },
+        {
+          "type": "page",
           "path": "crm/import-and-export"
         },
         {

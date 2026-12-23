@@ -10,6 +10,7 @@ This page describes NocoCRM's tables, fields, the relations between records, and
 - **Tables**: each of the six business objects has its own table: `crmLeads`, `crmCompanies`, `crmContacts`, `crmOpportunities`, `crmTasks`, `crmApprovals`.
 - **Relations**: records refer to each other through id fields. The database has no foreign key constraints; `CrmService` keeps the relations intact.
 - **Field definitions**: live in `schema.ts`. Forms, lists, validation, the API document and import and export are all generated from them.
+- **Custom fields**: fields an administrator adds to companies and contacts in the interface. Their definitions are in the `customFields` row of `crmSettings`, their values are JSON in the `customFields` field of the record, and they need no migration; see [Custom fields](custom-fields.md).
 - **Options**: also live in `schema.ts` and cannot be added or removed in the interface; their display names are in `client/locales/crm/`. The AI has its own copy of the names of opportunity stages, approval topics, approval statuses and opportunity contact roles, in `server/locales/crm-ai/texts/`.
 - **Database**: SQLite by default; PostgreSQL and MySQL are also supported. Table and column names in the database use underscores, for example `crm_leads` and `owner_id`.
 
@@ -37,6 +38,8 @@ Leads (`crmLeads`) hold unconfirmed potential deals or potential customers.
 | `message`, `attachments` | The original message and files |
 | `source` | Source |
 | `status`, `invalidReason` | Status: `New`, `Working`, `Nurturing`, `Converted`, `Invalid`; an invalid reason is required when the status is `Invalid` |
+| `pooledAt` | When the lead went to the lead pool; a lead with an empty `ownerId` is in the pool |
+| `customFields` | Values of both the company and the contact custom fields, each passed on when the lead is converted |
 | `convertedAt`, `convertedCompanyId`, `convertedContactId`, `convertedOpportunityId` | When the lead was converted, and the IDs of the company, contact and opportunity it was converted into |
 
 ### Companies
@@ -50,6 +53,7 @@ Companies (`crmCompanies`) hold the organisations or businesses you have a busin
 | `source` | Source |
 | `status`, `churnReason` | Status: `Prospect`, `Qualified`, `Customer`, `Inactive`, `Churned`; a churn reason is required when the status is `Churned`. A company converted from a lead is `Qualified`, and becomes `Customer` when one of its opportunities is won |
 | `attachments` | Files |
+| `customFields` | Values of the custom fields |
 | `signalsWatched`, `signalsCheckedAt` | Whether company signals are watched, and when they were last checked |
 
 ### Contacts
@@ -60,6 +64,7 @@ Contacts (`crmContacts`) hold the people at customer companies.
 | --- | --- |
 | `name`, `phone`, `email`, `linkedin`, `jobTitle`, `gender` | The contact's name, phone, email, LinkedIn, job title and gender |
 | `companyId`, `employed`, `primary` | The company, whether the person still works there, and whether they are the company's primary contact |
+| `customFields` | Values of the custom fields |
 | `source` | Source |
 
 ### Opportunities
@@ -99,10 +104,10 @@ Approvals (`crmApprovals`) hold approval requests for an opportunity.
 | `name` | Approval title |
 | `opportunityId` | The opportunity |
 | `topic`, `description`, `attachments` | Topic, request details and files; topics: `Discount`, `Payment terms`, `Contract terms`, `Commitment`, `Other` |
-| `approverId` | Approver |
+| `approverId` | Who decided; empty while the request waits, when the Approvals plugin's pending tasks say whom it waits on |
 | `status` | Status: `Draft`, `Pending approval`, `Approved`, `Rejected`, `Withdrawn` |
 | `decisionComment`, `submittedAt`, `decidedAt`, `statusChangedAt` | The decision comment, submission time, decision time, and when the status last changed |
-| `lifecycleVersion`, `lifecycleDefinition` | The process version this approval uses |
+| `lifecycleVersion`, `lifecycleDefinition` | The process version left by earlier releases; no longer used |
 
 ### Common fields
 
@@ -111,7 +116,7 @@ All six objects have the following fields, which the tables above leave out. Eve
 | Field | Description |
 | --- | --- |
 | `id` | Primary key: a 36-character UUID string, not an auto-increment number |
-| `ownerId` | Owner |
+| `ownerId` | Owner; only a lead can have none |
 | `createdById`, `createdAt`, `updatedAt` | Creator, creation time and update time |
 
 ### Shared options
@@ -129,7 +134,7 @@ Besides the six business objects, NocoCRM has the tables below. Their names all 
 | --- | --- |
 | `crmHistory` | The timeline: field changes, comments and replies, AI suggestion cards and their status, mail threads, WhatsApp conversations, company signals |
 | `crmFiles`, `crmFileUploads` | Attachment file information and who uploaded it. The NocoBase File plugin stores the file contents on a storage drive; records refer to these files by id in `attachments`, and files no record has referred to for 7 days are cleaned up early every morning |
-| `crmSettings` | Settings as key-value rows: the `business` row holds all settings of the General page, the business guidance and the switch for the ask box at the bottom of pages; other rows hold the agent switches, the background agents' models and instructions, the WhatsApp app secret and so on |
+| `crmSettings` | Settings as key-value rows: the `business` row holds the business settings and the business guidance, and the `customFields` row the custom field definitions; other rows hold the agent switches, the background agents' models and instructions, the WhatsApp app secret and so on |
 | `crmUserPreferences` | The interface language each person last used NocoCRM in, recorded automatically when they open a page; the system uses it when it handles records on that person's behalf while they are away |
 | `crmPlans`, `crmPlanRows` | Change plans that an agent proposes and a person confirms, and each step in them |
 | `crmAiWatches` | Follow-ups, approval suggestions or task preparations that a conversation asked an agent to start are recorded here until they finish; the result is then sent back to that conversation and the row is deleted |
@@ -154,7 +159,7 @@ For how to write migrations, see [Create tables and initialize data](../../core/
 
 ### Add a field
 
-Take adding a "Contract no." field `contractNo` to opportunities as an example:
+To add a field to companies or contacts, first check whether a [custom field](custom-fields.md) is enough; it needs no code. When the field belongs in the code, take adding a "Contract no." field `contractNo` to opportunities as an example:
 
 1. **Write the migration**: create a file in `database/main/migrations/`, following the existing file name format, for example `202612010001_crm_opportunity_contract_no.ts`. In `up`, add the field with `builder.alterCollection('crmOpportunities', ...)`; in `down`, remove it. Then run the migration.
 2. **Add the field definition**: add the field to `definitions.opportunities.fields` in `server/providers/crm/schema.ts`, with its type, whether it is required, and its options; to show it in the list, also add it to `columns`. Once this is done, server validation, the API document, the create and edit forms, the list columns and import and export all include it.
@@ -191,4 +196,4 @@ First decide what the table is:
 5. Add it to the object list of the role settings page (`client/pages/settings/permission-workspace.ts`). Its pages go into `crmPages` in `resources.ts`, and on an existing system an administrator also needs to grant them in **System settings › Roles & permissions**.
 6. Add its name, fields and options to the 12 language files.
 
-Global search, the timeline, the Sales Expert, the inbox and other features also keep lists of the six objects. We recommend handing this to a coding agent and having it use an existing object (approvals, for example) as the model to find every place that needs adding to.
+Global search, the timeline, the Sales Expert, To decide and other features also keep lists of the six objects. We recommend handing this to a coding agent and having it use an existing object (approvals, for example) as the model to find every place that needs adding to.

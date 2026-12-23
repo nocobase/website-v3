@@ -131,3 +131,48 @@ strings:
   "112": Coba NocoSupport online, atau ambil kode sumbernya di GitHub dan jalankan sendiri.
   "113": Tonton pengantar
   "115": Dokumentasi
+  "116": Sistem tiket dukungan untuk <span class="sol-always">manusia dan agen</span>
+  "117": Dukungan pelanggan open source. Begitu pesan masuk, agen memilah, mencari informasi, dan menulis draf balasan. Anda yang memutuskan apa yang dikirim.
+  "118": Buka di tab baru
+  "119": Agen mencari tahu dulu sebelum ada yang membalas
+  "120": Begitu tiket masuk, agen memeriksa tiket lama, basis pengetahuan, dan tugas terkait, mencatat temuannya beserta sumber, lalu menulis draf balasan. Hal yang menyangkut biaya atau kontrak, atau yang tidak bisa dijawab, diteruskan ke tim Anda dengan alasannya.
+  "121": Pelanggan mendapat jawaban di tempat mereka bertanya
+  "122": Pertanyaan dari semua saluran masuk ke satu daftar tiket, dengan aturan pemilahan dan tenggat yang sama. Anda membalas di tiket, pelanggan melihatnya di tempat mereka bertanya.
+  "123": Chat dan channel
+  "124": Slack, Teams, Discord, Lark, WhatsApp, dan WeChat.
+  "125": Email menjadi tiket, dan balasan tetap di utas yang sama.
+  "126": Portal, formulir, dan API
+  "127": Pelanggan mengirim lewat portal, situs, atau produk Anda.
+  "129": Agen mengelompokkan tiket yang melaporkan hal yang sama, jadi Anda cukup membuat satu tugas. Setelah selesai, penanggung jawab tiap tiket diberi tahu dan membalas pelanggannya.
+  "130": Uji coba dulu, baru balas langsung
+  "131": Saat uji coba, tim Anda mengonfirmasi setiap balasan otomatis sebelum dikirim. Agen baru boleh membalas langsung bila cukup banyak balasan terkirim tanpa diubah, dan hanya jika ada sumbernya. Jika angkanya turun, mode uji coba kembali dengan sendirinya.
+  "132": Agen ikut membantu di setiap tiket
+  "133": Setiap kemampuan bisa dinyalakan atau dimatikan, dan skill yang menjelaskan cara kerjanya bisa diubah. Sebelum mengganti model atau skill, jalankan evaluasi untuk melihat hasilnya membaik atau memburuk.
+  "134": Asisten tiket
+  "135": "Tanyakan langsung di tiket: apakah perusahaan ini pernah mengalaminya? Ia mencari informasi, menulis catatan, dan menyusun draf tugas."
+  "136": Triase tiket
+  "137": Memberi tag dan prioritas pada setiap tiket baru, beserta alasannya.
+  "138": Ringkasan tiket
+  "139": "Dua kalimat: apa yang diinginkan pelanggan, siapa yang ditunggu, dan langkah berikutnya."
+  "140": Draf balasan
+  "141": Menulis dari basis pengetahuan dan temuannya, serta mencantumkan artikel yang dipakai.
+  "142": Anda menulis dalam bahasa Anda, pelanggan membaca dalam bahasanya.
+  "143": Celah pengetahuan
+  "144": Mencatat yang belum bisa dijawab, lalu menyarankan di mana dan apa yang perlu ditulis.
+  "145": Wawasan mingguan
+  "146": Merangkum pertanyaan pelanggan dan menandai yang tiketnya tiba-tiba melonjak.
+  "147": Dari permintaan sampai selesai, tidak ada yang terlewat
+  "148": Layanan setiap perusahaan dan tanggal berakhirnya tercatat. Tenggat tiket mengikuti layanannya, dan penanggung jawab diingatkan sebelum waktunya habis.
+  "149": Permintaan
+  "150": Diberikan ke orang yang tepat.
+  "151": SLA
+  "152": Tenggat sesuai layanan yang dibeli.
+  "153": Kerja sama
+  "154": Tugas terhubung ke Jira dan GitHub.
+  "155": Persetujuan
+  "156": Refund dan diskon disetujui dulu.
+  "157": Selesai
+  "158": Jawabannya disimpan untuk nanti.
+  "159": Open source, self-hosted, dan bebas Anda ubah
+  "160": Ambil kode sumbernya di GitHub, jalankan di server Anda sendiri, dan hubungkan model AI pilihan Anda. Perlu field, alur kerja, atau halaman baru? Minta agen coding mengubah kode sumbernya langsung.
+  "161": Satu masalah, satu tugas, semua pelanggan dikabari

@@ -125,3 +125,58 @@ strings:
   "109": Theo dõi trạng thái, ngành, quy mô và nguồn, với hồ sơ công khai của công ty được Form capture Agent tự động bổ sung.
   "110": Ứng dụng NocoBase
   "111": Tài liệu
+  "112": Đội ngũ bán hàng của bạn nay có thêm một đội agent <span class="sol-always">24/7</span>
+  "113": CRM bán hàng mã nguồn mở. Agent theo dõi khách hàng tiềm năng, soạn câu trả lời và chuẩn bị cuộc họp. Bạn quyết định.
+  "114": Agent theo sát từng khách hàng tiềm năng và cơ hội
+  "115": "Khách hàng tiềm năng mới, thư trả lời của khách, một tác vụ hoàn thành: agent đọc toàn bộ ngữ cảnh, soạn email, đối chiếu điều khoản và đề xuất bước tiếp theo kèm lý do. Dữ liệu chỉ thay đổi khi bạn chấp nhận."
+  "116": Email và WhatsApp trên cùng một dòng thời gian khách hàng
+  "117": Kết nối hộp thư Gmail, Microsoft 365 hoặc IMAP của riêng bạn cùng số WhatsApp Business. Tin nhắn được gắn với đúng khách hàng và cơ hội, agent soạn sẵn câu trả lời, và thư được gửi từ tài khoản của bạn sau khi bạn xác nhận.
+  "118": Dòng thời gian
+  "119": WhatsApp
+  "120": Bước vào mỗi cuộc trao đổi với sự chuẩn bị kỹ
+  "121": Mỗi sáng, agent tìm trên web tin gọi vốn, tuyển dụng, thay đổi lãnh đạo và rủi ro của các khách hàng, kèm nguồn. Đến ngày họp, các ý chính, câu hỏi và người tham dự đã sẵn sàng. Dán danh thiếp, đoạn chat hoặc email để biến thành khách hàng tiềm năng.
+  "122": Tín hiệu công ty
+  "123": Chuẩn bị tác vụ
+  "124": Nhập liệu thông minh
+  "125": "Phê duyệt không còn ách tắc: số liệu đã tính xong"
+  "126": Khi một khoản chiết khấu, thời hạn thanh toán hay điều khoản được gửi lên, agent so sánh với tiêu chuẩn của bạn và các phê duyệt trước đây, tính phần chênh lệch, liệt kê rủi ro và soạn sẵn ý kiến. Quyết định thuộc về người phê duyệt.
+  "127": Agent làm việc theo quy tắc của bạn
+  "128": Viết giá bán, giới hạn chiết khấu và nhịp theo dõi khách hàng thành hướng dẫn nghiệp vụ, mọi agent sẽ làm theo. Xem mỗi agent chạy bao nhiêu lần, bạn chấp nhận bao nhiêu đề xuất, và tắt bất kỳ agent nào.
+  "129": Agent
+  "130": Hướng dẫn nghiệp vụ
+  "131": Từ khách hàng tiềm năng đến chốt đơn, mọi bước đều được ghi lại
+  "132": Quản lý khách hàng tiềm năng, cơ hội, công ty, liên hệ, tác vụ và phê duyệt ở một nơi. Đưa cơ hội qua từng giai đoạn, xem giá trị pipeline, tỷ lệ chuyển đổi và lý do thất bại trong báo cáo cập nhật theo thời gian thực.
+  "133": Bảng pipeline
+  "134": Mã nguồn mở, tự triển khai và tùy ý chỉnh sửa
+  "135": Lấy mã nguồn trên GitHub, chạy trên máy chủ của bạn và kết nối các model AI bạn chọn. Cần thêm trường, quy trình hay trang mới? Hãy để coding agent sửa trực tiếp mã nguồn.
+  "136": Mở trong tab mới
+  "137": 7 agent tích hợp sẵn
+  "138": Tự chọn mô hình AI
+  "139": Xây dựng trên NocoBase
+  "140": Tin nhắn, tác vụ và phê duyệt, theo thứ tự thời gian.
+  "141": Agent soạn sẵn câu trả lời; bạn xác nhận rồi gửi.
+  "142": Cuộc trò chuyện được gắn với đúng khách hàng và cơ hội.
+  "143": "Tin mới về khách hàng, cuộc họp hôm nay, một khoản giảm giá cần duyệt: agent chuẩn bị sẵn tất cả, kèm nguồn, ý chính, câu hỏi và số liệu đã tính. Dán danh thiếp, đoạn chat hoặc email để chuyển thành khách hàng tiềm năng."
+  "144": Bảy agent, mỗi agent một nhiệm vụ
+  "145": Sales Expert
+  "146": "Hỏi được ở mọi trang: tra cứu khách hàng, xem tiến độ, chuẩn bị theo dõi. Mọi thay đổi đều được liệt kê để bạn xác nhận."
+  "147": Theo dõi khách hàng tiềm năng
+  "148": Xếp hạng khách hàng tiềm năng, gợi ý nên theo tiếp, nuôi dưỡng, chuyển đổi hay loại bỏ, và soạn sẵn email.
+  "149": Theo dõi cơ hội
+  "150": Kiểm tra giai đoạn và điều khoản, chỉ ra rủi ro và phần còn thiếu, gợi ý tiến tới, tiếp tục, tạm dừng hoặc đánh dấu thất bại.
+  "151": Hỗ trợ phê duyệt
+  "152": Tính chênh lệch so với tiêu chuẩn của bạn, đối chiếu các lần duyệt trước, liệt kê rủi ro và soạn sẵn ý kiến.
+  "153": Trước cuộc họp, cuộc gọi hoặc chuyến thăm, chuẩn bị mục tiêu, ý chính, câu hỏi và người tham dự.
+  "154": Mỗi sáng tìm trên web tin gọi vốn, tuyển dụng, thay đổi lãnh đạo và rủi ro, kèm nguồn.
+  "155": Điền biểu mẫu
+  "156": Chuyển email, đoạn chat, danh thiếp hoặc bảng tính thành khách hàng tiềm năng và cơ hội, bổ sung thông tin công ty từ web.
+  "157": Khách hàng tiềm năng xuất hiện
+  "158": Lưu lại nguồn, nhu cầu và xếp hạng của agent.
+  "159": Trở thành cơ hội
+  "160": Công ty, liên hệ và cơ hội được tạo cùng lúc.
+  "161": Trao đổi tiến triển
+  "162": Email, chat WhatsApp và tác vụ đều nằm trên dòng thời gian.
+  "163": Báo giá được duyệt
+  "164": Giảm giá, điều khoản và ý kiến phê duyệt đều tra lại được.
+  "165": Chốt đơn
+  "166": Số tiền được đưa vào báo cáo; nếu thất bại, lý do cũng được ghi lại.

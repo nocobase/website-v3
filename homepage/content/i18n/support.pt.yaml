@@ -127,3 +127,48 @@ strings:
   "112": Experimente o NocoSupport online ou baixe o código-fonte no GitHub e rode por conta própria.
   "113": Ver a apresentação
   "115": Documentação
+  "116": O sistema de tickets de suporte feito para <span class="sol-always">pessoas e agentes</span>
+  "117": Suporte ao cliente open source. Os agentes fazem a triagem, pesquisam e redigem uma resposta assim que a mensagem chega. Você decide o que é enviado.
+  "118": Abrir em uma nova aba
+  "119": Os agentes investigam antes de alguém responder
+  "120": Assim que um ticket chega, o agente consulta tickets anteriores, a base de conhecimento e as tarefas relacionadas, anota o que encontrou com as fontes e redige uma resposta. O que envolve custos ou contratos, ou o que ele não sabe responder, vai para a sua equipe com o motivo.
+  "121": O cliente recebe a resposta onde perguntou
+  "122": As perguntas de todos os canais chegam a uma única lista de tickets, com as mesmas regras de triagem e prazo. Você responde no ticket e o cliente vê onde perguntou.
+  "123": Chats e canais
+  "124": Slack, Teams, Discord, Lark, WhatsApp e WeChat.
+  "125": E-mails viram tickets, e as respostas ficam no mesmo fio.
+  "126": Portal, formulários e API
+  "127": Os clientes escrevem pelo portal, pelo seu site ou pelo seu produto.
+  "129": O agente agrupa os tickets que relatam a mesma coisa, e você cria só uma tarefa. Quando ela termina, o responsável por cada ticket é avisado e responde ao seu cliente.
+  "130": Primeiro em teste, depois resposta direta
+  "131": Em teste, sua equipe confirma cada resposta automática antes do envio. Só quando um número suficiente sai sem mudanças o agente pode responder direto, e só com uma fonte. Se a proporção cair, ele volta sozinho para o teste.
+  "132": Um agente dá uma mão em cada ticket
+  "133": Ligue ou desligue cada capacidade e edite a skill que descreve como ela trabalha. Antes de trocar de modelo ou mudar uma skill, rode uma avaliação para ver se melhora ou piora.
+  "134": Assistente do ticket
+  "135": "Pergunte no próprio ticket: essa empresa já passou por isso? Ele pesquisa, escreve notas e prepara tarefas."
+  "136": Triagem de tickets
+  "137": Marca e prioriza cada ticket novo, e explica por quê.
+  "138": Resumo do ticket
+  "139": "Duas frases: o que o cliente quer, quem se espera e o próximo passo."
+  "140": Rascunhos de resposta
+  "141": Escreve com base na base de conhecimento e no que investigou, e lista os artigos usados.
+  "142": Você escreve no seu idioma, e o cliente lê no dele.
+  "143": Lacunas de conhecimento
+  "144": Registra o que não soube responder e sugere onde acrescentar e o que escrever.
+  "145": Análise semanal
+  "146": Resume o que os clientes perguntam e aponta quem teve um salto de tickets.
+  "147": Da solicitação à solução, nada fica para trás
+  "148": Os serviços de cada empresa e as datas de término ficam registrados. Cada ticket segue os prazos do seu serviço, e o responsável é avisado antes do vencimento.
+  "149": Solicitação
+  "150": Atribuída à pessoa certa.
+  "151": SLA
+  "152": Prazos do serviço contratado.
+  "153": Colaboração
+  "154": Tarefas no Jira e no GitHub.
+  "155": Aprovação
+  "156": Reembolso e desconto só com aprovação.
+  "157": Resolvido
+  "158": A resposta fica para a próxima vez.
+  "159": Código aberto, auto-hospedado e livre para adaptar
+  "160": Obtenha o código-fonte no GitHub, execute-o nos seus próprios servidores e conecte os modelos de IA que escolher. Precisa de novos campos, fluxos ou páginas? Peça a um agente de código para alterar diretamente o código-fonte.
+  "161": Um problema, uma tarefa e todos os clientes avisados

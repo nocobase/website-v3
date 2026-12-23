@@ -127,3 +127,48 @@ strings:
   "112": Prueba NocoSupport en línea, o descarga el código fuente en GitHub y ejecútalo tú mismo.
   "113": Ver el video
   "115": Documentación
+  "116": El sistema de tickets de soporte para <span class="sol-always">personas y agentes</span>
+  "117": Soporte al cliente de código abierto. Los agentes clasifican, investigan y redactan una respuesta en cuanto llega un mensaje. Tú decides qué se envía.
+  "118": Abrir en una pestaña nueva
+  "119": Los agentes investigan antes de que nadie responda
+  "120": En cuanto llega un ticket, el agente revisa tickets anteriores, la base de conocimiento y las tareas relacionadas, anota lo que encontró con sus fuentes y redacta una respuesta. Lo que afecta a costes o contratos, o lo que no sabe responder, pasa a tu equipo con el motivo.
+  "121": Los clientes reciben respuesta donde preguntan
+  "122": Las preguntas de todos los canales llegan a una sola lista de tickets, con las mismas reglas de clasificación y plazos. Tú respondes en el ticket y el cliente lo ve donde preguntó.
+  "123": Chats y canales
+  "124": Slack, Teams, Discord, Lark, WhatsApp y WeChat.
+  "125": Los correos se convierten en tickets y la respuesta sigue en el mismo hilo.
+  "126": Portal, formularios y API
+  "127": Los clientes escriben desde el portal, tu sitio web o tu producto.
+  "129": El agente agrupa los tickets que informan de lo mismo, así que solo creas una tarea. Cuando termina, se avisa al responsable de cada ticket, que responde a su cliente.
+  "130": Primero en prueba, después respuesta directa
+  "131": En prueba, tu equipo confirma cada respuesta automática antes de enviarla. Solo cuando suficientes salen sin cambios puede el agente responder directamente, y solo si tiene una fuente. Si la proporción baja, vuelve solo al modo de prueba.
+  "132": Un agente echa una mano en cada ticket
+  "133": Activa o desactiva cada capacidad y edita la skill que describe cómo trabaja. Antes de cambiar de modelo o de skill, haz una evaluación para ver si mejora o empeora.
+  "134": Asistente del ticket
+  "135": "Pregunta en el propio ticket: ¿le ha pasado antes a esta empresa? Busca información, escribe notas y prepara tareas."
+  "136": Clasificación de tickets
+  "137": Etiqueta y prioriza cada ticket nuevo, y explica por qué.
+  "138": Resumen del ticket
+  "139": "Dos frases: qué quiere el cliente, a quién se espera y qué sigue."
+  "140": Borradores de respuesta
+  "141": Escribe a partir de la base de conocimiento y lo investigado, y cita los artículos usados.
+  "142": Escribes en tu idioma y cada cliente lee en el suyo.
+  "143": Lagunas de conocimiento
+  "144": Anota lo que no supo responder y sugiere dónde añadirlo y qué escribir.
+  "145": Análisis semanal
+  "146": Resume qué preguntan los clientes y señala a quienes de pronto abren más tickets.
+  "147": De la solicitud a la solución, nada se queda en el aire
+  "148": Los servicios de cada empresa y sus fechas de fin quedan registrados. Cada ticket sigue los plazos de su servicio, y se avisa al responsable antes de que venza.
+  "149": Solicitud
+  "150": Asignada a la persona adecuada.
+  "151": SLA
+  "152": Plazos según el servicio contratado.
+  "153": Colaboración
+  "154": Tareas en Jira y GitHub.
+  "155": Aprobación
+  "156": Reembolsos y descuentos, aprobados antes.
+  "157": Resuelto
+  "158": La respuesta queda para la próxima vez.
+  "159": Código abierto, autoalojado y listo para adaptarlo
+  "160": Descarga el código en GitHub, ejecútalo en tus propios servidores y conecta los modelos de IA que elijas. ¿Necesitas nuevos campos, flujos o páginas? Pide a un agente de programación que cambie directamente el código fuente.
+  "161": Un problema, una tarea y todos los clientes avisados

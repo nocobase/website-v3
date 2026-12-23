@@ -129,3 +129,48 @@ strings:
   "112": Dùng thử NocoSupport trực tuyến, hoặc lấy mã nguồn trên GitHub và tự triển khai.
   "113": Xem giới thiệu
   "115": Tài liệu
+  "116": Hệ thống ticket hỗ trợ khách hàng cho <span class="sol-always">con người và agent</span>
+  "117": Hỗ trợ khách hàng mã nguồn mở. Tin nhắn vừa đến, agent phân loại, tra cứu và soạn sẵn phản hồi. Gửi gì là do bạn quyết định.
+  "118": Mở trong tab mới
+  "119": Agent tìm hiểu rõ trước khi có người trả lời
+  "120": Ngay khi có ticket, agent xem các ticket cũ, kho tri thức và tác vụ liên quan, ghi lại kết quả kèm nguồn rồi soạn phản hồi. Việc liên quan đến chi phí, hợp đồng hoặc chưa trả lời được sẽ chuyển cho đội của bạn kèm lý do.
+  "121": Khách hỏi ở đâu, nhận câu trả lời ở đó
+  "122": Câu hỏi từ mọi kênh về chung một danh sách ticket, phân loại và tính thời hạn theo cùng quy tắc. Bạn trả lời trong ticket, khách nhận được ngay nơi họ đã hỏi.
+  "123": Nhóm chat và kênh
+  "124": Slack, Teams, Discord, Lark, WhatsApp và WeChat.
+  "125": Email thành ticket, phản hồi vẫn nằm trong cùng chuỗi thư.
+  "126": Cổng, biểu mẫu và API
+  "127": Khách gửi qua cổng khách hàng, website hoặc sản phẩm của bạn.
+  "129": Agent gom các ticket báo cùng một việc, nên bạn chỉ cần tạo một tác vụ. Khi xong, người phụ trách từng ticket được báo và trả lời khách của mình.
+  "130": Chạy thử trước, đạt rồi mới trả lời trực tiếp
+  "131": Khi chạy thử, đội của bạn xác nhận từng phản hồi tự động trước khi gửi. Chỉ khi đủ nhiều phản hồi được gửi nguyên văn, agent mới được trả lời trực tiếp, và chỉ khi có nguồn. Nếu tỷ lệ giảm, hệ thống tự quay về chạy thử.
+  "132": Ticket nào cũng có agent hỗ trợ
+  "133": Bật hoặc tắt từng khả năng, và sửa kỹ năng mô tả cách làm việc. Trước khi đổi model hay kỹ năng, hãy chạy đánh giá để xem tốt lên hay kém đi.
+  "134": Trợ lý ticket
+  "135": "Hỏi ngay trên ticket: công ty này đã gặp việc này chưa? Trợ lý tra cứu, viết ghi chú và soạn tác vụ."
+  "136": Phân loại ticket
+  "137": Gắn nhãn, đặt mức ưu tiên cho từng ticket mới và nêu lý do.
+  "138": Tóm tắt ticket
+  "139": "Hai câu: khách muốn gì, đang chờ ai và bước tiếp theo."
+  "140": Soạn nháp trả lời
+  "141": Viết dựa trên kho tri thức và kết quả tra cứu, kèm các bài viết đã dùng.
+  "142": Bạn viết bằng tiếng của mình, khách đọc bằng tiếng của họ.
+  "143": Lỗ hổng tri thức
+  "144": Ghi lại câu chưa trả lời được, gợi ý nên bổ sung ở đâu và viết gì.
+  "145": Phân tích hằng tuần
+  "146": Tổng hợp khách đang hỏi gì và báo những khách có ticket tăng đột ngột.
+  "147": Từ yêu cầu đến giải quyết, không việc nào bị bỏ sót
+  "148": Dịch vụ của từng công ty và ngày hết hạn đều được ghi lại. Ticket tính thời hạn theo dịch vụ tương ứng, người phụ trách được nhắc trước khi hết giờ.
+  "149": Yêu cầu
+  "150": Giao cho đúng người.
+  "151": SLA
+  "152": Thời hạn theo dịch vụ đã mua.
+  "153": Phối hợp
+  "154": Tác vụ nối với Jira, GitHub.
+  "155": Phê duyệt
+  "156": Hoàn tiền, giảm giá cần duyệt.
+  "157": Giải quyết
+  "158": Câu trả lời giữ lại cho lần sau.
+  "159": Mã nguồn mở, tự triển khai và tùy ý chỉnh sửa
+  "160": Lấy mã nguồn trên GitHub, chạy trên máy chủ của bạn và kết nối các model AI bạn chọn. Cần thêm trường, quy trình hay trang mới? Hãy để coding agent sửa trực tiếp mã nguồn.
+  "161": Một vấn đề, một tác vụ, khách nào cũng được báo

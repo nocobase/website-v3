@@ -1,5 +1,6 @@
 import { renderDrawn } from '../../scripts/figs/features/product.mjs';
 import { fillShots } from '../../scripts/figs/shots.mjs';
+import { fillViews } from '../../scripts/figs/apps/index.mjs';
 // 官网的页面：收集所有页面（首页、子页面、博客、客户案例、更新日志）和它们的语言，按语言生成每个页面要渲染的内容（标题、描述、处理好语言的正文、导航页脚的参数、head 里的 canonical 和 hreflang）。
 // Astro 的页面（content/pages/）用 getPaths() 列出地址，用 renderPage() 取内容，再交给 layouts/Base.astro 输出。
 //
@@ -204,7 +205,7 @@ export function renderPage(page, lang) {
     band: /class="(?:[^"]*\s)?band(?:\s[^"]*)?"/.test(page.main),
     mainId: page.kind === 'home' ? 'top' : undefined,
     style: page.style,
-    main: fillShots(renderDrawn(finish(main), lang), lang),
+    main: fillViews(fillShots(renderDrawn(finish(main), lang), lang), lang),
     after: deferInlineScripts(finish(page.after)),
     header, footer, qsModal,
     stars: headerStars(),

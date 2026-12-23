@@ -5,7 +5,7 @@ description: Track opportunities through their stages in NocoCRM, with the amoun
 
 An opportunity is a confirmed sales opportunity: a company has a clear need and is talking with you about a specific deal. Move it through the stages until it is won or lost. You can create an opportunity directly, or when you [convert a lead](leads.md#convert-a-lead).
 
-![The opportunities board, with a column for each stage](/assets/apps/crm/opportunities.png)
+![The opportunities board, with a column for each stage](/assets/apps/crm/opportunities.webp)
 
 ## Stages
 
@@ -31,7 +31,7 @@ Marking an opportunity lost needs a lost reason; pausing it needs a pause reason
 
 An opportunity's contacts come from the company it belongs to. Each one is marked with their role in the decision: Decision maker, Champion, Evaluator, Influencer, End user, Blocker or Other.
 
-![An opportunity's page, with the follow-up card, tabs and details](/assets/apps/crm/opportunity-detail.png)
+![An opportunity's page, with the follow-up card, tabs and details](/assets/apps/crm/opportunity-detail.webp)
 
 ## Approvals
 
@@ -39,4 +39,4 @@ When the customer asks for a discount, payment terms or other conditions beyond 
 
 ## Close date reminders
 
-Opportunities whose expected close date is near or past appear on the [Overview](overview-and-reports.md#overview), and the daily pass follows them up. How many days count as near is set in [General](settings.md#reminders) (7 by default).
+Opportunities whose expected close date is near or past appear on the [Overview](overview-and-reports.md#overview), and the daily pass follows them up. How many days count as near is set in [Time limits](settings.md#time-limits) (7 by default).

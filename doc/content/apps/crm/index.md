@@ -25,15 +25,15 @@ NocoCRM is an **open-source sales CRM** built on NocoBase 3. It manages leads, o
 | Watch customer companies for funding, hiring, executive changes and risks | Decide whether to follow up on the news |
 | Answer questions and propose changes in a conversation | Confirm the changes |
 
-Suggestions wait for you in the [Inbox](inbox.md) and on the record's timeline. What the Agents know about your company comes from the [business guidance](agents.md#business-guidance) your administrator writes.
+Suggestions wait for you in [To decide](inbox.md) and on the record's timeline. What the Agents know about your company comes from the [business guidance](agents.md#business-guidance) your administrator writes.
 
 ## What NocoCRM covers
 
-- **Sales records**: [leads](leads.md) with duplicate detection, merging and conversion; [opportunities](opportunities.md) that move through stages; [companies and contacts](companies-and-contacts.md) with news found on the web; [tasks](tasks.md) with reminders; and [approvals](approvals.md) for discounts and terms.
+- **Sales records**: [leads](leads.md) with duplicate detection, merging, conversion and a shared pool; [opportunities](opportunities.md) that move through stages; [companies and contacts](companies-and-contacts.md) with news found on the web; [tasks](tasks.md) with reminders; and [approvals](approvals.md) for discounts and terms.
 - **Overview and reports**: what needs your attention today, the pipeline, forecasts and team performance; see [Overview and reports](overview-and-reports.md).
 - **AI and Agents**: [managing Agents](agents.md), [chatting with the Sales Expert](assistant.md), and six background Agents: [Lead follow-up](lead-follow-up.md), [Opportunity follow-up](opportunity-follow-up.md), [Approval review](approval-review.md), [Task preparation](task-preparation.md), [Company signals](company-signals.md) and [Form capture](form-capture.md).
 - **Channels**: your [mail](mail.md) and [WhatsApp](whatsapp.md) conversations, shown on the records they concern.
-- **Administration**: [roles and permissions](roles-and-permissions.md), [settings](settings.md), [import and export](import-and-export.md) and [demo data](demo-data.md).
+- **Administration**: [roles and permissions](roles-and-permissions.md), [business settings](settings.md), [custom fields](custom-fields.md), [import and export](import-and-export.md) and [demo data](demo-data.md).
 
 NocoCRM runs on your own server and uses the AI model you choose. It is a NocoBase application, so you can change it like any other NocoBase application, in [Studio](../../studio/index.md) or with a coding agent; see [Development overview](development.md).
 

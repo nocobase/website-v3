@@ -22,14 +22,14 @@ The demo data's language follows the system's default language: a system whose d
 
 The dataset includes:
 
-- 27 companies, 64 opportunities and 40 leads, with their contacts, tasks, approvals, timelines and comments;
+- about 30 companies, over 60 opportunities and over 40 leads (a few of them in the lead pool), with their contacts, tasks, approvals, timelines and comments;
 - about 100 mail conversations in demo mailboxes, which never send mail outside the demo;
-- two demo WhatsApp numbers and 30 conversations;
-- a month of agent runs, and suggestions waiting in the inbox;
-- a month of in-app notifications;
+- two demo WhatsApp numbers and nearly 60 conversations;
+- a month of agent runs, and suggestions waiting in To decide;
+- a set of custom fields on companies and contacts, filled in but turned off, so they appear once you turn them on;
 - four completed conversations with the Sales Expert.
 
-Adding the demo data also sets the currency, time zone, AI working language and business guidance, but only those still at their defaults.
+Adding the demo data also sets the currency, time zone, AI working language and business guidance, but only those still at their defaults. It also turns on **Stalled leads return to the lead pool**.
 
 ## Demo accounts
 

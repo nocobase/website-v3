@@ -5,7 +5,7 @@ description: The Task preparation agent helps salespeople prepare for a call, me
 
 The Task preparation agent helps salespeople prepare for tasks such as calls, meetings or visits. It reads the lead, opportunity or company linked to the task: its tasks, comments, people and emails. It does not search the web.
 
-![A task with the Task preparation agent's preparation card](/assets/apps/crm/task-preparation.png)
+![A task with the Task preparation agent's preparation card](/assets/apps/crm/task-preparation.webp)
 
 ## When it runs
 
@@ -13,7 +13,7 @@ With **The daily check** on, it prepares each morning for that day's tasks that 
 
 ## Preparation card
 
-The preparation card holds **Points to cover**, **To ask**, **People**, **To bring**, **Risks** and the company's recent news. Only the task's owner and participants can see it. It also waits in the owner's [inbox](inbox.md).
+The preparation card holds **Points to cover**, **To ask**, **People**, **To bring**, **Risks** and the company's recent news. Only the task's owner and participants can see it. It also waits in the owner's [To decide](inbox.md) page.
 
 It changes nothing until you click **Write into the task**. The points to cover and what to bring go under “To prepare” in the task description, and the questions under “To ask”. What you wrote yourself stays as it is.
 

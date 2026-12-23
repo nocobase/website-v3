@@ -5,20 +5,22 @@ description: Connect your WhatsApp Business numbers to NocoCRM, link conversatio
 
 NocoCRM receives the messages sent to your WhatsApp Business numbers, links each conversation to a lead or a contact, and lets your team reply within WhatsApp's 24-hour window. The agents also read these conversations when they follow up.
 
-![The WhatsApp page showing conversations awaiting a reply](/assets/apps/crm/whatsapp.png)
+![The WhatsApp page showing conversations awaiting a reply](/assets/apps/crm/whatsapp.webp)
 
 ## Connect a number
 
 An administrator connects numbers through a Meta app:
 
-1. Open **Communication › WhatsApp** and select **Manage WhatsApp connection**.
-2. Enter the Meta app's **App secret**.
-3. Under **Numbers**, select **Add number**, enter the **Phone number ID**, **WhatsApp Business Account ID** and **Access token**, and choose the **Connection mode**:
+1. Open **System settings › WhatsApp**.
+2. On the **Setup** tab, enter the Meta app's **App secret** and save it.
+3. On the **Numbers** tab, select **Add number**, enter the **Phone number ID**, **WhatsApp Business Account ID** and **Access token**, and choose the **Connection mode**:
    - **Coexistence** (recommended): the number stays in the WhatsApp Business app on the phone. Replies sent from the app are synced to the CRM, and earlier chats are imported once.
    - **Cloud API only**: the number can no longer be used in the phone app.
-4. Under **Webhook**, copy the **Callback URL** and **Verify token** into the Meta app and subscribe to `messages`. For a coexistence number, also subscribe to `smb_message_echoes` and `history`.
+4. Back on **Setup**, under **Webhook**, copy the **Callback URL** and **Verify token** into the Meta app and subscribe to `messages`. For a coexistence number, also subscribe to `smb_message_echoes` and `history`.
 
-You can connect several numbers. **Check** shows a number's quality rating and messaging limit; **Processing** shows the latest deliveries and lets you retry failed ones. A number that has conversations cannot be removed.
+You can connect several numbers. The list shows each number's quality rating, messaging limit and last delivery, and **Check** tests its connection. **Processing** on the **Setup** tab shows whether deliveries are being processed and lets you retry failed ones. A number that has conversations cannot be removed.
+
+![The WhatsApp page in System settings, listing the connected numbers](/assets/apps/crm/whatsapp-settings.webp)
 
 ## Link conversations to records
 
@@ -38,9 +40,9 @@ Until someone replies, the conversation shows **Awaiting reply** and the number 
 
 ## WhatsApp on a record
 
-The **WhatsApp** tab of a lead, contact, company or opportunity shows its conversations, one person's at a time. **Open conversation** opens the conversation to reply. Each conversation adds a line to the timeline and counts as contact with the customer.
+The **WhatsApp** tab of a lead, contact, company or opportunity shows its conversations, and the number on the tab counts the messages. When there are several contacts, switch between them at the top. **Open conversation** opens the conversation to reply. Each conversation adds a line to the timeline and counts as contact with the customer.
 
-![A company's WhatsApp tab showing a contact's conversation](/assets/apps/crm/company-whatsapp.png)
+![A company's WhatsApp tab showing a contact's conversation](/assets/apps/crm/company-whatsapp.webp)
 
 30 minutes after the customer's last message, the lead and the customer's open opportunities are followed up; see [Lead follow-up](lead-follow-up.md) and [Opportunity follow-up](opportunity-follow-up.md). Follow-ups read up to 30 messages from the last 180 days.
 

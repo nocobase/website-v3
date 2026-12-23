@@ -5,6 +5,8 @@ description: Manage your customers' companies and people in NocoCRM, and keep tr
 
 A company is an organisation you sell to; a contact is a person you deal with there. An opportunity belongs to a company, and its contacts are all people at that company.
 
+If the built-in fields are not enough, an administrator can add [custom fields](custom-fields.md) to companies and contacts.
+
 ## Companies
 
 | Status | Meaning |
@@ -17,7 +19,7 @@ A company is an organisation you sell to; a contact is a person you deal with th
 
 When you create a company, enter only its name and the Form capture Agent completes the rest from the web; see [Form capture](form-capture.md#new-company). A company's **Mail** and **WhatsApp** tabs also include its contacts' conversations.
 
-![A company's page, with its introduction, timeline and details, including the Signals card](/assets/apps/crm/company-detail.png)
+![A company's page, with its introduction, timeline and details, including the Signals card](/assets/apps/crm/company-detail.webp)
 
 ### Company signals
 
@@ -27,6 +29,6 @@ The **Signals** card on a company shows the recent funding, hiring, executive ch
 
 Contacts have no status; two flags tell them apart: **Employed** and **Primary contact**. The **Company** card on a contact lets you edit the company's details directly.
 
-![The contact list](/assets/apps/crm/contacts.png)
+![The contact list](/assets/apps/crm/contacts.webp)
 
 While a contact is still on opportunities of their current company, you cannot change their company; remove the contact from those opportunities first.

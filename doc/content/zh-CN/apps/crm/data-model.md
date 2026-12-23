@@ -10,6 +10,7 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 - **表**：六类业务对象各一张表：`crmLeads`、`crmCompanies`、`crmContacts`、`crmOpportunities`、`crmTasks`、`crmApprovals`。
 - **关联**：记录之间用 id 字段关联，数据库里没有外键约束，由 `CrmService` 保证关联完整。
 - **字段定义**：写在 `schema.ts` 中，表单、列表、校验、接口文档和导入导出都由它生成。
+- **自定义字段**：管理员在界面中给公司和联系人添加的字段，定义存在 `crmSettings` 的 `customFields` 行中，值以 JSON 存在记录的 `customFields` 字段中，不需要迁移；见[自定义字段](custom-fields.md)。
 - **选项**：也写在 `schema.ts` 中，界面上不能增删；显示名称在 `client/locales/crm/` 中。商机阶段、审批主题、审批状态和商机联系人角色的名称，AI 另有一份，在 `server/locales/crm-ai/texts/` 中。
 - **数据库**：默认使用 SQLite，也支持 PostgreSQL 和 MySQL。数据库中的表名和列名是下划线形式，例如 `crm_leads`、`owner_id`。
 
@@ -37,6 +38,8 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 | `message`、`attachments` | 原始需求和附件 |
 | `source` | 来源 |
 | `status`、`invalidReason` | 状态：`新线索`、`跟进中`、`培育中`、`已转化`、`无效`；状态为 `无效` 时必填无效原因 |
+| `pooledAt` | 进入公海的时间；`ownerId` 为空的线索在公海里 |
+| `customFields` | 公司和联系人两组自定义字段的值，转化时分别带到公司和联系人上 |
 | `convertedAt`、`convertedCompanyId`、`convertedContactId`、`convertedOpportunityId` | 线索转化的时间，以及转化出的公司、联系人和商机的 ID |
 
 ### 公司
@@ -50,6 +53,7 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 | `source` | 来源 |
 | `status`、`churnReason` | 状态：`潜在客户`、`已确认意向`、`成交客户`、`休眠客户`、`流失客户`；状态为 `流失客户` 时必填流失原因。线索转化出的公司为 `已确认意向`，公司有商机赢单时会变为 `成交客户` |
 | `attachments` | 附件 |
+| `customFields` | 自定义字段的值 |
 | `signalsWatched`、`signalsCheckedAt` | 是否关注公司信号，以及最近一次检查时间 |
 
 ### 联系人
@@ -60,6 +64,7 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 | --- | --- |
 | `name`、`phone`、`email`、`linkedin`、`jobTitle`、`gender` | 联系人的姓名、电话、邮箱、LinkedIn、职位和性别 |
 | `companyId`、`employed`、`primary` | 所属公司、是否在职、是否为该公司的主要联系人 |
+| `customFields` | 自定义字段的值 |
 | `source` | 来源 |
 
 ### 商机
@@ -99,10 +104,10 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 | `name` | 审批标题 |
 | `opportunityId` | 所属商机 |
 | `topic`、`description`、`attachments` | 主题、申请说明和附件；主题：`折扣`、`付款条款`、`合同条款`、`商务承诺`、`其他` |
-| `approverId` | 审批人 |
+| `approverId` | 做出决定的审批人；等待审批时为空，等谁审批由审批插件的待办任务决定 |
 | `status` | 状态：`草稿`、`审批中`、`已通过`、`已拒绝`、`已撤回` |
 | `decisionComment`、`submittedAt`、`decidedAt`、`statusChangedAt` | 审批意见、提交时间、审批时间，以及状态最近一次变化的时间 |
-| `lifecycleVersion`、`lifecycleDefinition` | 这条审批使用的流程版本 |
+| `lifecycleVersion`、`lifecycleDefinition` | 早期版本留下的流程版本，不再使用 |
 
 ### 公共字段
 
@@ -111,7 +116,7 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 | 字段 | 说明 |
 | --- | --- |
 | `id` | 主键，36 位的 UUID 字符串，不是自增数字 |
-| `ownerId` | 负责人 |
+| `ownerId` | 负责人；只有线索可以为空 |
 | `createdById`、`createdAt`、`updatedAt` | 创建人、创建时间和更新时间 |
 
 ### 共用的选项
@@ -129,7 +134,7 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 | --- | --- |
 | `crmHistory` | 动态：字段变更、评论和回复、AI 建议卡片及其状态、邮件会话、WhatsApp 会话、公司信号 |
 | `crmFiles`、`crmFileUploads` | 附件的文件信息及上传者；文件内容由 NocoBase 文件插件存到存储盘上；记录在 `attachments` 中按 id 引用这些文件，7 天未被引用的文件每天凌晨清理 |
-| `crmSettings` | 键值形式的设置：`business` 行是通用页的全部设置、业务指导和页面底部提问框的开关，另有 Agent 开关、后台 Agent 的模型和指令、WhatsApp 应用密钥等 |
+| `crmSettings` | 键值形式的设置：`business` 行是业务设置和业务指导，`customFields` 行是自定义字段的定义，另有 Agent 开关、后台 Agent 的模型和指令、WhatsApp 应用密钥等 |
 | `crmUserPreferences` | 每个人最近一次使用 NocoCRM 时的界面语言，打开页面时自动记录；系统在这个人不在时、以他的身份处理记录时使用 |
 | `crmPlans`、`crmPlanRows` | Agent 提出、等人确认的改动计划及其中每一步操作 |
 | `crmAiWatches` | 对话里让 Agent 启动的跟进、审批建议或任务准备，在完成前记在这里；完成后把结果发回这段对话，并删除这一行 |
@@ -154,7 +159,7 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 
 ### 加一个字段
 
-以给商机加一个「合同编号」`contractNo` 为例：
+只是给公司或联系人加一个字段时，先看[自定义字段](custom-fields.md)能不能满足，不用改代码。需要写进代码时，以给商机加一个「合同编号」`contractNo` 为例：
 
 1. **写迁移**：在 `database/main/migrations/` 中新建文件，文件名沿用已有的格式，例如 `202612010001_crm_opportunity_contract_no.ts`。在 `up` 中用 `builder.alterCollection('crmOpportunities', ...)` 加字段，在 `down` 中删除它，然后执行迁移。
 2. **加字段定义**：在 `server/providers/crm/schema.ts` 的 `definitions.opportunities.fields` 中加上这个字段，写明类型、是否必填和选项；需要在列表中显示，再加到 `columns`。这一步做完，服务端校验、接口文档、新建和编辑表单、列表列和导入导出就都有了。
@@ -191,4 +196,4 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 5. 在角色设置页的对象列表中加上它（`client/pages/settings/permission-workspace.ts`）。它的页面要加到 `resources.ts` 的 `crmPages` 中，已有系统还需要管理员在**系统设置 › 角色与权限**中授权。
 6. 在 12 种语言文件中加上它的名称、字段和选项。
 
-全局搜索、动态、销售专家、收件箱等功能里也有六类对象的列表。建议交给编程 Agent，让它以现有的某类对象（例如审批）为样板，找出所有要补的地方。
+全局搜索、动态、销售专家、待决定等功能里也有六类对象的列表。建议交给编程 Agent，让它以现有的某类对象（例如审批）为样板，找出所有要补的地方。

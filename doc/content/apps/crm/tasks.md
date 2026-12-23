@@ -5,13 +5,13 @@ description: Schedule calls, meetings and other work in NocoCRM, see it as a lis
 
 A task is something a team member has to do: a call, a meeting, a demo, a quote. A task can be linked to a lead, a company or an opportunity, and you record the result when it is done.
 
-![The task list, grouped into Overdue, Today, and Tomorrow and later](/assets/apps/crm/tasks.png)
+![The task list, grouped into Overdue, Today, and Tomorrow and later](/assets/apps/crm/tasks.webp)
 
 ## Schedule a task
 
 A task created on a record's **Tasks** tab is linked to that record. A task linked to an opportunity also appears on the opportunity's company. A task cannot be linked to a lead and to a company or opportunity at the same time. **Participants** are the colleagues taking part, not people on the customer's side.
 
-A task with a time reminds its owner and participants before it starts, 30 minutes ahead by default; an administrator can change or turn this off in **System settings › General** (see [Reminders](settings.md#reminders)). A task with a date alone is not reminded of. A task is overdue once its time has passed, in the business time zone.
+A task with a time reminds its owner and participants before it starts, 30 minutes ahead by default; an administrator can change this in [Time limits](settings.md#time-limits). A task with a date alone is not reminded of. A task is overdue once its time has passed, in the business time zone.
 
 ## Complete a task
 

@@ -91,7 +91,7 @@ description: 承認デザイナーで基本情報、印刷テンプレート、�
 | Department leaders | 申請者の所属部門、または N 階層上の部門の責任者 |
 | Department members | 申請者の所属部門、または N 階層上の部門のメンバー。下位部門も含められる |
 
-- Department leaders では、**When nobody leads it** で、上の部門から探す（**Look further up**）か、不在として扱う（**Treat as vacant**）かを決めます。
+- Department leaders では、**When nobody leads it** で、上の部門から探す（**Look further up**）か、不在として扱う（**Treat as vacant**）かを決めます。申請者自身がその部門の責任者の場合は、1 つ上の部門の責任者が処理します。
 - Superiors では、部門の構成に従う（**Department structure**）か、直属の関係を優先する（**Direct superiors first**）かを選べます。後者にはエンタープライズ版の直属の上司の機能が必要です。
 
 **Specific people**（固定のメンバー）
@@ -107,9 +107,11 @@ description: 承認デザイナーで基本情報、印刷テンプレート、�
 
 部門や上司で選ぶには、部門プラグインが有効で（デフォルトで有効）、申請者に主所属部門が設定されている必要があります。該当する人がいない場合は、「処理者が見つからない場合」の設定に従います。
 
+選び終えたら **Preview users** をクリックし、**Preview as if started by** で申請者を選びます。その人が申請した場合に誰が処理するかと、どのように見つかったかを確認できます。
+
 **Node list** ビューでは、処理者が決まっていないノードを絞り込み、1 つずつ設定できます。
 
-![マネージャー承認ノードの設定。処理者、承認方式、利用できる操作](/assets/manual/foundation/approvals/designer-assignee.webp)
+![マネージャー承認ノードの設定。開いた「Add people」メニューに選択肢が 3 つのグループで並び、隣に「Preview users」がある](/assets/manual/foundation/approvals/designer-assignee.webp)
 
 > [!NOTE]
 > 部門や上司で処理者を選ぶ承認はデザイナーで管理してください。今のところアプリリポジトリと一緒にはビルドできません。理由は[部門と上司で選ぶ](../../../core/using-plugins/approvals/files.md#部門と上司で選ぶ)を参照してください。

@@ -31,7 +31,7 @@ Open the request in Started by me. The progress bar shows which step it is at an
 
 | What you want | What to do |
 | --- | --- |
-| Take the request back | Click **Withdraw**. Approvers no longer handle it, and it becomes "Withdrawn, to revise". If you cannot, hover over the button to see why |
+| Take the request back | Click **Withdraw**. Approvers no longer handle it, and it becomes "Withdrawn". If you cannot, hover over the button to see why |
 | Remind the handler (Pro) | Click **Remind**, at most once an hour |
 | Revise it after withdrawing or a return | Open the same request under To revise in Waiting for me, make your changes and click **Resubmit**; the flow starts over |
 | Drop it for good | After withdrawing or a return, click **Cancel request**. The request ends and can no longer be changed or submitted |

@@ -53,9 +53,9 @@ nocobase-app approvals versions get expense-claim 2 --json
 nocobase-app approvals versions env set expense-claim 2 --revision 0 --nodes '{"mgr":{"users":["<ユーザー ID>"]}}'
 ```
 
-`people list` には「Configure approval participants」の権限が必要です。コミュニティ版では「Manage approvals」でも使えます。`versions env set` には「Configure approval participants」が必要で、現在のバージョンの担当者を変更する場合は「Manage approval flows」も必要です。`--revision` には `versions get` が返す `revision` を指定します。`--nodes` にはノードのキーごとにユーザー ID を書きます。`--file` で JSON ファイルから読み込むこともできます。
+`people list` には「Configure approval participants」または「Manage approvals」の権限が必要です。プロフェッショナル版では「Hand over tasks」でも使えます。`versions env set` には「Configure approval participants」が必要で、現在のバージョンの担当者を変更する場合は「Manage approval flows」も必要です。`--revision` には `versions get` が返す `revision` を指定します。`--nodes` にはノードのキーごとにユーザー ID を書きます。`--file` で JSON ファイルから読み込むこともできます。
 
-プロフェッショナル版では、リスクの高い承認操作は必ず人が実行します。インポート、バージョンの使用、承認の有効化と無効化、削除、承認申請の閲覧と処理を行う API は、エージェントからの呼び出しを拒否します。ToDo の引き継ぎも人が実行し、権限を付与されたエージェントにできるのは `preview-handover` によるプレビューだけです。コミュニティ版では、エージェントに該当する権限が付与され、代わりに作業する相手もその権限を持つ場合、バージョンの使用、承認の有効化、削除、終了ができますが、申請や承認申請の処理はできません。
+プロフェッショナル版では、リスクの高い承認操作は必ず人が実行します。インポート、バージョンの使用、承認の有効化と無効化、削除、承認申請の閲覧と処理を行う API は、エージェントからの呼び出しを拒否します。ToDo の引き継ぎも人が実行し、権限を付与されたエージェントにできるのは、`people list` でのユーザーの検索と `preview-handover` によるプレビューだけです。コミュニティ版では、エージェントに該当する権限が付与され、代わりに作業する相手もその権限を持つ場合、バージョンの使用、承認の有効化、削除、終了ができますが、申請や承認申請の処理はできません。
 
 ## アプリと一緒にビルドしてインポートする
 
@@ -174,7 +174,7 @@ export default approvals;
 
 「Follow current user (business operations only)」を選んだオンラインエージェントには承認管理の権限がまったくなく、閲覧も担当者の設定もできません。必要な権限はエージェントの「Custom scope」で 1 つずつ選びます。その場合も、現在のユーザー自身の権限を超えることはありません。[オンラインエージェントの権限と制限](../../../manual/foundation/approvals/design-with-agent.md#オンラインエージェントの権限と制限)を参照してください。
 
-プロフェッショナル版は、この 2 つの業務に ToDo の引き継ぎや個人の承認委任の設定などの独自のアクションを追加します。「Hand over tasks」と「View all approvals」の両方を付与されたエージェントも、引き継ぎのプレビューしかできず、実行は必ず人が行います。「Manage approval flows」を持つユーザーやその代わりに操作するエージェントは、承認のトランザクション内でシステムレベルのデータベース権限で動作するフックを書けるため、この権限はシステム管理者にのみ付与します。デザイナーでロールによって処理者を選ぶとき、ロールの一覧は承認専用の API から取得されるため、追加の「ユーザーの閲覧」やロール設定の権限は不要です。
+プロフェッショナル版は、この 2 つの業務に ToDo の引き継ぎや個人の承認委任の設定などの独自のアクションを追加します。「Hand over tasks」と「View all approvals」の両方を付与されたエージェントも、ユーザーの検索と引き継ぎのプレビューしかできず、実行は必ず人が行います。「Manage approval flows」を持つユーザーやその代わりに操作するエージェントは、承認のトランザクション内でシステムレベルのデータベース権限で動作するフックを書けるため、この権限はシステム管理者にのみ付与します。デザイナーでロールによって処理者を選ぶとき、ロールの一覧は承認専用の API から取得されるため、追加の「ユーザーの閲覧」やロール設定の権限は不要です。
 
 ## エラーコード
 

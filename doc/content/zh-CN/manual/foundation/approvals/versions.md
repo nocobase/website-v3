@@ -89,7 +89,7 @@ description: 了解审批的版本如何工作、怎样使用和回到某个版�
 
 在 **版本历史** 里展开 **Git 交付记录**，可以看到每次部署的时间、提交号、生成的版本和结果；没有生成版本时会说明原因。
 
-![版本历史：展开的 Git 交付记录列出启动时导入的 V1、V2，以及一次因内容没有变化而跳过的导入；V2 尚未使用，下方是当前的 V1](/assets/manual/foundation/approvals/git-deliveries.webp)
+![版本历史：展开的 Git 交付记录列出启动时导入的 V1 和 V2；V2 尚未使用，下方是当前的 V1](/assets/manual/foundation/approvals/git-deliveries.webp)
 
 点候选旁的 **与当前版本比较**，核对流程、处理人和数据访问的变化：
 

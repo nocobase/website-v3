@@ -91,7 +91,7 @@ On an approval or handling node, click **Add people** and choose one or more opt
 | Department leaders | Heads of the applicant's own department, or of a department N levels up |
 | Department members | Members of the applicant's own department, or of a department N levels up, optionally including sub-departments |
 
-- For Department leaders, **When nobody leads it** decides whether to **Look further up** or **Treat as vacant**.
+- For Department leaders, **When nobody leads it** decides whether to **Look further up** or **Treat as vacant**. If the applicant leads the department, the head of the department above handles the request.
 - For Superiors, follow the **Department structure** or take **Direct superiors first**. The latter needs the direct superiors feature of the Enterprise edition.
 
 **Specific people**
@@ -107,9 +107,11 @@ On an approval or handling node, click **Add people** and choose one or more opt
 
 Choosing by department or superior needs the departments plugin, which is enabled by default, and a primary department for the applicant. If there is no such person, the setting for "no handler found" applies.
 
+Once you have chosen, click **Preview users** and pick a person under Preview as if started by. You see who would handle that person's request and how they were found.
+
 The Node list view can filter for nodes that still lack a handler, so you can fill them in one by one.
 
-![Settings of the manager review node: handlers, approval method and available actions](/assets/manual/foundation/approvals/designer-assignee.webp)
+![Settings of the manager review node: the open Add people menu with its three groups of options, next to Preview users](/assets/manual/foundation/approvals/designer-assignee.webp)
 
 > [!NOTE]
 > Keep approvals that choose people by department or superior in the designer. They cannot be built with the application repository yet; see [Choose people by department or superior](../../../core/using-plugins/approvals/files.md#choose-people-by-department-or-superior).

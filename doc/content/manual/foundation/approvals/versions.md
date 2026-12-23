@@ -89,7 +89,7 @@ Deleting a candidate that came from a deployment means giving up that delivery; 
 
 Expand **Git deliveries** in **Version history** to see the time, commit, resulting version and outcome of each deployment. If no version was created, it says why.
 
-![Version history with Git deliveries expanded: the imports of V1 and V2 at startup and one skipped because nothing changed, V2 not used yet, and the current V1 below](/assets/manual/foundation/approvals/git-deliveries.webp)
+![Version history with Git deliveries expanded: the imports of V1 and V2 at startup, V2 not used yet, and the current V1 below](/assets/manual/foundation/approvals/git-deliveries.webp)
 
 Click **Compare with current** beside a candidate to review changes to the flow, handlers and data access:
 

@@ -31,12 +31,12 @@ description: 承認センターで承認を申請し、下書きを保存し、�
 
 | したいこと | 方法 |
 | --- | --- |
-| 申請を取り下げる | **Withdraw** をクリックする。承認者は処理しなくなり、ステータスは「Withdrawn, to revise」（取り下げ、修正待ち）になる。使えない場合は、ボタンにマウスを合わせると理由が表示される |
+| 申請を取り下げる | **Withdraw** をクリックする。承認者は処理しなくなり、ステータスは「Withdrawn」（取り下げ）になる。使えない場合は、ボタンにマウスを合わせると理由が表示される |
 | 処理者に催促する（プロフェッショナル版） | **Remind** をクリックする。1 時間に 1 回まで |
 | 取り下げや差し戻しの後に修正する | **Waiting for me** の **To revise** で同じ承認申請を開き、修正して **Resubmit** をクリックする。フローは最初から始まる |
 | 申請をやめる | 取り下げや差し戻しの後に **Cancel request** をクリックする。承認申請は終了し、修正も送信もできなくなる |
 
-![申請者が取り下げた承認申請。修正待ちで、修正して再申請することも、申請を取り消すこともできる](/assets/manual/foundation/approvals/document-withdrawn.png)
+![申請者が取り下げた承認申請。ステータスは「Withdrawn」で、修正して再申請することも、申請を取り消すこともできる](/assets/manual/foundation/approvals/document-withdrawn.png)
 
 ![差し戻された承認申請。ページ上部に差し戻した人と意見が表示されている](/assets/manual/foundation/approvals/document-returned.png)
 

@@ -53,9 +53,9 @@ nocobase-app approvals versions get expense-claim 2 --json
 nocobase-app approvals versions env set expense-claim 2 --revision 0 --nodes '{"mgr":{"users":["<user ID>"]}}'
 ```
 
-`people list` needs the "Configure approval participants" permission; in Community, "Manage approvals" also works. `versions env set` needs "Configure approval participants", and also "Manage approval flows" for the current version. For `--revision`, use the `revision` returned by `versions get`. `--nodes` takes user IDs by node key; `--file` reads them from a JSON file instead.
+`people list` needs either "Configure approval participants" or "Manage approvals"; in Pro, "Hand over tasks" also works. `versions env set` needs "Configure approval participants", and also "Manage approval flows" for the current version. For `--revision`, use the `revision` returned by `versions get`. `--nodes` takes user IDs by node key; `--file` reads them from a JSON file instead.
 
-With Pro, high-risk approval actions must be carried out by a person: the APIs for importing, using versions, enabling or disabling approvals, deleting, and viewing or handling requests reject calls from Agents. Task handover is also carried out by a person; an Agent that was given the permission can only preview it with `preview-handover`. In Community, an Agent that was given these permissions, acting for someone who also has them, can use versions, enable approvals, delete and terminate, but cannot start or handle requests.
+With Pro, high-risk approval actions must be carried out by a person: the APIs for importing, using versions, enabling or disabling approvals, deleting, and viewing or handling requests reject calls from Agents. Task handover is also carried out by a person; an Agent that was given the permission can only look up people with `people list` and preview it with `preview-handover`. In Community, an Agent that was given these permissions, acting for someone who also has them, can use versions, enable approvals, delete and terminate, but cannot start or handle requests.
 
 ## Build and import with the application
 
@@ -174,7 +174,7 @@ Approval permissions are granted in **System settings › Roles & permissions**:
 
 With "Follow current user (business operations only)", the online Agent has no approval management permission at all, so it cannot view approvals or configure people either. Select every permission it needs in the Agent's "Custom scope"; it still never exceeds what the current user can do. See [Online Agent permissions and limits](../../../manual/foundation/approvals/design-with-agent.md#online-agent-permissions-and-limits).
 
-Pro adds its own actions to these two resources, such as task handover, and personal approval delegation settings. An Agent given both "Hand over tasks" and "View all approvals" can only preview a handover; a person must carry it out. Holders of "Manage approval flows", or Agents acting for them, can write hooks that run inside the approval transaction with system-level database permissions, so grant it only to system administrators. When choosing people by role in the designer, the role list comes from the approvals API, so no extra "View users" or role settings permission is needed.
+Pro adds its own actions to these two resources, such as task handover, and personal approval delegation settings. An Agent given both "Hand over tasks" and "View all approvals" can only look up people and preview a handover; a person must carry it out. Holders of "Manage approval flows", or Agents acting for them, can write hooks that run inside the approval transaction with system-level database permissions, so grant it only to system administrators. When choosing people by role in the designer, the role list comes from the approvals API, so no extra "View users" or role settings permission is needed.
 
 ## Error codes
 

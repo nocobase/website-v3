@@ -42,15 +42,26 @@ The guide now leads with what readers want to do and leaves commands to the deve
 - Permissions: a role with only the Approvals page, or only "View approval flows", gets Access denied; with both it opens the Flows tab.
 - Withdrawal: withdrawn and returned requests are under To revise in Waiting for me. In package tests, `withdraw` leaves the document `returned` and does not run `afterEnd`; `cancel` ends it and runs `afterEnd`.
 - Recaptured on the Community application: `center-pending`, `document-handler`, `document-returned`, `center-mine`, `center-cc`, `admin-items` and `return-dialog`; `document-withdrawn` is new. The package ran without its custom action, which the application did not register.
-- To recapture once the pull requests are merged: `designer-assignee` (#544) and `designer-print-template` (#560).
+
+The next section replaces what this one says about `people list` in Pro and about the wording of a withdrawn request.
+
+### Merged Pro and Community changes (2026-12-23)
+
+- Pro source: nocobase3-pro `develop` `37f40d602`, which contains nocobase3-pro#544, #554, #560 and #564, with submodule nocobase/nocobase `c84ea534e`, which contains nocobase#12508. Community source: `c84ea534e`. Each application was new, on a fresh SQLite database, with the example package from docs-examples-v3 `3123e46`.
+- Pro application commands, from the CLI packed in that application: an API key with every approval permission lists the same 38 commands as `cli.md`. `people list` works with "Configure approval participants", "Manage approvals" or "Hand over tasks", each tried with its own key, and is refused with only "View approval flows".
+- Agents in Pro: `tests/server/agents.test.ts` and `tests/server/management-env.test.ts` pass. An Agent with "View all approvals" and "Hand over tasks" can look up people and preview a handover; executing it and using a version return `AGENT_NOT_ALLOWED`.
+- Withdrawal in Pro: a request was withdrawn, changed, resubmitted, withdrawn again and canceled. The statuses read "Withdrawn" and "Canceled", the approver has no action while it is withdrawn, and the Standard document prints "Withdrawn".
+- **Preview users** was tried with an applicant who leads a department: the head of the department above is found, and the reason is shown.
+- Recaptured in the Pro application: `designer-assignee`, `designer-actions`, `designer-basic`, `designer-flow`, `designer-print`, `designer-print-template`, `git-deliveries`, `compare-versions`, `use-version`, `enable-version` and `agent-review-*` (the numbered frames were added afterwards).
+- Recaptured in the Community application: `center-pending`, `center-mine`, `center-cc`, `start-form`, `document-handler`, `document-returned`, `document-withdrawn`, `return-dialog`, `admin-flows`, `admin-items` and `version-history`.
 
 ### Not verified
 
-- `agent-create-request` still shows "Enable a version to accept submissions", which now reads differently. It is a real conversation, so replacing it needs an environment with a model service.
+- `agent-create-request` still shows "Enable a version to accept submissions"; the application now shows "Enable the approval to accept submissions". It is a real conversation, so replacing it needs an environment with a model service.
 - Granting an Agent "Manage approval flows" and a new conversation with it: no Agent or model service was available.
 - Printing on paper or from Safari, and opening the downloaded file in Word.
 - The prompts for installing Pro and for merging an exported package were not run with an Agent.
-- Installing Approvals Pro from the registry: its latest release, `3.0.0-beta.1`, contains neither change.
+- Installing Approvals Pro from the registry: its latest release, `3.0.0-beta.1`, contains none of these changes.
 
 Times in the downloaded Word file use the server's time zone, while the page and the Standard document use the reader's. This is how the plugin behaves at this commit; the guide does not mention it.
 

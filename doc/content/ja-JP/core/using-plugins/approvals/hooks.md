@@ -8,7 +8,7 @@ description: 承認の各タイミングでフックを使って検証、計算�
 フックは承認ディレクトリの `hooks/<タイミング>.ts` に書き、タイミングごとに 1 ファイルとし、`@nocobase/app-plugin-approvals/hooks` からインポートした `defineHook(...)` をデフォルトエクスポートします。フックは現在の操作のデータベーストランザクション内で実行され、失敗すると操作全体がロールバックされ、エラーが操作したユーザーに返されます。
 
 > [!NOTE]
-> コミュニティ版は、アプリのリポジトリと一緒に納品されたフックをインポートして実行しますが、フックを書くための機能はありません。イベントエディターはなく、コミュニティ版の Skill にもフックの書き方は含まれていません。エージェントにフックを書かせたり変更させたりするには、プロフェッショナル版の Skill（`nocobase-app-plugin-approvals-pro`）が必要です。外部データベースに書き込むフックもプロフェッショナル版だけで使えます。
+> コミュニティ版は、アプリのリポジトリと一緒に納品されたフックをインポートして実行しますが、フックを書くための機能はありません。イベントエディターはなく、コミュニティ版の Skill にもフックの書き方は含まれていません。エージェントにフックを書かせたり変更させたりするには、プロフェッショナル版の Skill（`nocobase-app-plugin-approvals-pro`）が必要です。外部データベースへの書き込みと、コミット後の外部サービスの呼び出し（`ctx.enqueue`）もプロフェッショナル版だけで使えます。
 
 次のフックは、経費精算が承認された後、財務の照合用に申請者の精算記録を 1 件書き込みます。
 
@@ -54,7 +54,7 @@ export default defineHook<Values, 'afterEnd'>({
 - `when` で絞り込みます。`afterLeave` と `afterEnd` は結果（`outcome`。例: `approved`、`rejected`）、`beforeAct` と `afterAct` は操作（`action`。例: `return`）で絞り込みます。承認申請全体が却下されたときに 1 回だけ実行したい場合は、`afterEnd` に `when: { outcome: ['rejected'] }` を指定します。
 - 申請者が取り下げても承認申請は終わらず、修正待ちになります。現在のノードの `afterLeave` が `cancelled` で実行され、`afterEnd` は実行されません。再申請すると `beforeStart` と `afterStart` がもう一度実行されます。「Cancel request」で申請を取り消したときに初めて終わり、`afterEnd` が `withdrawn` で 1 回実行されます。申請時に確保した予算や在庫は、`afterEnd` で `rejected`、`withdrawn`、`terminated` のときに解放してください。`afterStart` は複数回実行されることがあるため、二重に確保しないようにします。
 - **ブロック型**は、今回の操作を拒否したり（`ctx.reject({ field, message })`）、このステップで編集できないフィールドを計算して返したりできます。計算結果は後続の条件分岐で使えます。
-- **事後型**は業務テーブルとの連動に使います。`ctx.db.repository(...)` で業務テーブルを読み書きする、`ctx.writeBack(...)` で承認申請の値を業務テーブルに書き戻す、`ctx.fn(...)` で登録済みの[サーバー側の関数](#サーバー側の関数を呼び出す)を呼び出す、といったことができます。
+- **事後型**は業務テーブルとの連動に使います。`ctx.db.repository(...)` で業務テーブルを読み書きする、`ctx.writeBack(...)` で承認申請の値を業務テーブルに書き戻す、`ctx.fn(...)` で登録済みの[サーバー側の関数](#サーバー側の関数を呼び出す)を呼び出す、といったことができます。ほかのシステムに通知したり呼び出したりする場合は、[外部サービスを呼び出す](#外部サービスを呼び出す)を参照してください。
 - フックはフローの進み方、処理者、承認申請のステータスを変更できません。条件分岐ノードにはフックがなく、CC ノードには `afterEnter` と `afterLeave` だけがあります。
 
 ### 業務データの読み書き
@@ -63,7 +63,7 @@ export default defineHook<Values, 'afterEnd'>({
 
 フックはサーバー側のサンドボックスで実行され、サーバーにアクセスしたりネットワークリクエストを送ったりはできません。ただし、システムレベルのデータベース権限で実行されるため、操作したユーザー自身がアクセスできないレコードも含め、承認専用テーブル以外の任意のテーブルを読み書きできます。そのため、フックを書くには「Manage approval flows」権限（`approvalFlows.flows/manage`）が必要で、この権限はシステム管理者にのみ付与します。
 
-外部データベースへの書き込みは[データベースをまたぐ書き戻し](#データベースをまたぐ書き戻し)を参照してください。
+外部データベースへの書き込みは[データベースをまたぐ書き戻し](#データベースをまたぐ書き戻し)を、外部サービスの API の呼び出しは[外部サービスを呼び出す](#外部サービスを呼び出す)を参照してください。
 
 ### データベースをまたぐ書き戻し
 
@@ -80,10 +80,10 @@ export default defineHook<Values, 'afterEnd'>({
 
 #### 自動再試行と手動再試行
 
-各書き込みは最大 3 回試行されます。最初の再試行は 1 秒待ち、以降は毎回待ち時間が倍になります。それでも失敗した場合、承認申請の詳細のアクティビティに **External sync failed** と、同期番号、接続、対象テーブルが表示されます。
+各書き込みは最大 3 回試行されます。最初の再試行は 1 秒待ち、以降は毎回待ち時間が倍になります。それでも失敗した場合、承認申請の詳細のアクティビティに **External sync failed** と接続名が表示されます。管理者は `approvals documents events list <承認申請 ID> --json` で対象テーブルと同期番号（`retryId`）を確認できます。
 
 1. まず対象データベースの接続と権限を復旧します。
-2. 「View all approvals」と「Manage approvals」の両方の権限を持つ管理者が、元の承認申請で **Retry** をクリックします。再試行されるのはこの承認申請で失敗した同期だけです。書き戻しタスクを手作業で作り直したり、受領記録を削除したりしないでください。
+2. 「View all approvals」と「Manage approvals」の両方の権限を持つ管理者が、元の承認申請で **Retry external sync** をクリックすると、新たに 3 回試行できます。再試行されるのはこの承認申請で失敗した同期だけです。書き戻しタスクを手作業で作り直したり、受領記録を削除したりしないでください。
 3. リクエストが拒否された場合やロック待ちがタイムアウトした場合は、再読み込みしてから再試行します。受け付けられたという表示は再試行が始まったことを示すだけなので、元の同期番号で対象データベースの受領記録、影響行数、業務レコードを確認し、アクティビティに完了と表示されることを確かめます。
 
 管理者は `approvals documents events list` で自動再試行のイベント `hook_outbox_retry` を確認できます。監査を有効にしている場合、手動再試行は `approvalFlows.retryExternalSync` として記録され、操作者、同期番号、結果が記載されます。
@@ -155,6 +155,220 @@ export default defineHook<Values, 'beforeStart'>({
 - 登録は `register()` で行います。ビルドはこの段階までしか実行しないため、`boot()` で登録するとビルドが `HOOKS_UNKNOWN_FUNCTION` を報告します。
 - `check --offline` はアプリを読み込まず、関数の戻り値の型がわからないため、戻り値を使うフックは `HOOKS_TYPE` になります。このような承認は、`--offline` を付けない `approvals check` か `approvals build` でチェックします。関数の引数や戻り値の型を変更したら再ビルドしてください。
 - `approvals test` は実際の関数を実行しません。戻り値を `tests/fixtures/functions.json` に、たとえば `{ "expense.limitFor": { "result": { "limit": 5000 } } }` のように書き、呼び出しは `calls` アサーションで確認します。
+
+### 外部サービスを呼び出す
+
+#### 呼び出し方を選ぶ
+
+まずデータの書き込み先を決め、次に外部サービスが使えないときに承認を進めてよいかを決めます。要件に書かれていない場合は、「このサービスが止まったら、承認も止めますか、進めますか。進める場合、メッセージは失われてもよいですか」と確認します。
+
+| 業務の要件 | 書き方 | 失敗したとき | エディション |
+| --- | --- | --- | --- |
+| アプリのメインデータベースの業務テーブルに書き込む | `ctx.db.repository(...)` | 承認と一緒にロールバックされる | コミュニティ版 |
+| 外部データベースに書き込む | `ctx.db.connection(...).outbox(...)`。[データベースをまたぐ書き戻し](#データベースをまたぐ書き戻し)を参照 | 承認はコミット済みで、自動で再試行される | プロフェッショナル版 |
+| 外部サービスが成功しないと承認を進められない | `ctx.fn(...)` | 今回の操作がロールバックされ、操作したユーザーにエラーが表示される | コミュニティ版 |
+| 承認は先に進めてよいが、メッセージは失えない | `ctx.enqueue(...)` | 承認はコミット済みで、自動で再試行され、その後は人が再試行する | プロフェッショナル版 |
+| メッセージは失われてもよい | `ctx.enqueue(..., { optional: true })` | 承認はコミット済みで、失敗の記録だけが残る | プロフェッショナル版 |
+
+承認を先に進めてよい場合は `ctx.enqueue` を優先します。遅いサービスが操作したユーザーを待たせることがなく、フックの実行時間も消費しません。
+
+コミュニティ版では、`ctx.enqueue` があるとチェックが `FEATURE_UNAVAILABLE` を報告し、承認パッケージはインポートされません。コミュニティ版の `ctx.fn` の関数では、`run` の第 1 引数の `afterCommit(...)` でコミット後の処理を登録できます。ただし再試行されず、アプリの終了時に失われることがあるため、失えないメッセージの送信には使わないでください。
+
+#### 関数を登録して呼び出す
+
+`delivery` で、関数がどの呼び出しに対応するかを宣言します。`'sync'`（デフォルト、`ctx.fn` のみ）、`'async'`（`ctx.enqueue` のみ）、`'both'` のいずれかです。次の Provider は、予算の確保、経費の記録、チャットへの投稿を行う 3 つの関数を登録します。
+
+```ts
+// server/providers/finance-service.ts
+import {
+  approvalFunctionsToken,
+  defineApprovalFunction,
+} from '@nocobase/app-plugin-approvals/server';
+import type { Application } from '@nocobase/app-server/application';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { z } from 'zod';
+
+const claim = z.object({ documentId: z.string(), amount: z.number() });
+
+async function post(
+  path: string,
+  body: unknown,
+  key: string,
+  signal: AbortSignal,
+): Promise<null> {
+  const response = await fetch(new URL(path, process.env.FINANCE_URL), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'idempotency-key': key },
+    body: JSON.stringify(body),
+    signal,
+  });
+  if (!response.ok)
+    throw Object.assign(new Error('The service refused the request.'), {
+      status: response.status,
+    });
+  return null;
+}
+
+export default class FinanceServiceProvider extends ServiceProvider<Application> {
+  readonly name = 'app/finance-service';
+
+  override register(): void {
+    const functions = this.app.container.resolve(approvalFunctionsToken);
+    functions.register(
+      defineApprovalFunction({
+        name: 'finance.reserveBudget',
+        title: 'Reserve budget',
+        readOnly: false,
+        timeoutMs: 1500,
+        args: claim,
+        result: z.null(),
+        run: ({ idempotencyKey, signal }, args) =>
+          post('/reservations', args, idempotencyKey, signal),
+      }),
+    );
+    functions.register(
+      defineApprovalFunction({
+        name: 'finance.recordClaim',
+        title: 'Record the claim',
+        delivery: 'async',
+        readOnly: false,
+        args: claim,
+        result: z.null(),
+        run: ({ idempotencyKey, signal }, args) =>
+          post(
+            '/claims',
+            args,
+            idempotencyKey,
+            AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
+          ),
+      }),
+    );
+    functions.register(
+      defineApprovalFunction({
+        name: 'chat.announce',
+        title: 'Announce in the group chat',
+        delivery: 'async',
+        readOnly: false,
+        timeoutMs: 3000,
+        args: z.object({ text: z.string() }),
+        result: z.null(),
+        run: ({ idempotencyKey, signal }, args) =>
+          post('/messages', args, idempotencyKey, signal),
+      }),
+    );
+  }
+}
+```
+
+`FinanceServiceProvider` を `server/providers/index.ts` のリストに追加し、`FINANCE_URL` にサービスのアドレスを設定してから、経費精算が承認されたときに呼び出します。
+
+```ts
+// approvals/expense-claim/hooks/afterEnd.ts
+import { defineHook } from '@nocobase/app-plugin-approvals/hooks';
+import type { Values } from '../approval-env';
+
+export default defineHook<Values, 'afterEnd'>({
+  id: 'settle-claim',
+  title: 'hook.settle.title',
+  description: 'hook.settle.description',
+  kind: 'function',
+  when: { outcome: ['approved'] },
+  async run(ctx) {
+    const claim = {
+      documentId: ctx.document.id,
+      amount: Number(ctx.values.amount),
+    };
+    // 予算を確保できなければ、承認は成立しない。
+    await ctx.fn('finance.reserveBudget', claim);
+    // 記録は遅れてもよいが、失われてはいけない。
+    await ctx.enqueue('finance.recordClaim', claim);
+    // このメッセージは失われてもかまわない。
+    await ctx.enqueue(
+      'chat.announce',
+      { text: `${ctx.values.title}: approved` },
+      { optional: true },
+    );
+  },
+});
+```
+
+`hook.settle.title` と `hook.settle.description` は `locales/` の言語ファイルに追加します。コミュニティ版では 2 か所の `ctx.enqueue` を削除します。
+
+- `ctx.enqueue` は事後型のフックでだけ使えます。承認のトランザクション内で呼び出しを登録し、コミット後に送信します。トランザクションがロールバックされると、登録も取り消されます。
+- 引数に使えるのは通常の JSON の値だけです。`undefined`、`NaN`、循環参照は使えません。秘密情報も入れないでください。引数が正しくない場合や登録に失敗した場合は、`optional: true` を付けていても今回の操作がロールバックされます。
+- コミット後に実行される関数では `db`、`transaction`、`setRefKey`、`afterCommit` を使えません。データベースを使うときは `container` から新しい接続を取得します。`'both'` の関数は、第 1 引数の `delivery` でどちらの呼び出しかを区別します。
+
+テストは実際のサービスにアクセスしません。各関数の戻り値を `tests/fixtures/functions.json` に書きます。
+
+```json
+{
+  "finance.reserveBudget": { "result": null },
+  "finance.recordClaim": { "result": null },
+  "chat.announce": { "result": null }
+}
+```
+
+呼び出しの順序と引数は `calls` アサーションで確認します。
+
+```json
+{
+  "title": "An approved claim is settled",
+  "steps": [
+    {
+      "action": "submit",
+      "values": {
+        "title": "Client dinner",
+        "expenseType": "meals",
+        "amount": 320,
+        "expenseDate": "2026-12-18"
+      }
+    },
+    { "action": "approve", "as": "mike" },
+    {
+      "expect": "calls",
+      "calls": [
+        { "name": "finance.reserveBudget", "args": { "amount": 320 } },
+        { "name": "finance.recordClaim", "args": { "amount": 320 } },
+        { "name": "chat.announce", "args": { "text": "Client dinner: approved" } }
+      ]
+    }
+  ]
+}
+```
+
+サービスが使えない場合をテストするには、戻り値を `{ "error": "Unavailable" }` に置き換え、`approve` のステップに `"expectError": { "reason": "HOOK_FAILED" }` を追加します。自動再試行と重複の処理は、実行中のアプリで確認します。
+
+#### タイムアウト
+
+| 範囲 | 制限 |
+| --- | --- |
+| 1 回の承認操作で実行されるすべてのフック | `ctx.fn` の呼び出しも含めて合計 3 秒。承認や差し戻しなどの操作では、複数のフックが実行されることがある |
+| 関数の `timeoutMs` | 1 から 3000 までの整数（ミリ秒）。`ctx.fn` では残りの 3 秒は延長されない。`ctx.enqueue` では 1 回の試行ごとの制限になる |
+| フックによる外部データベースの読み取り（プロフェッショナル版） | 1 回につき 1 秒 |
+
+`signal` をリクエストに渡すと、タイムアウト時にリクエストが実際に中止されます。コミット後に実行される関数は、この 3 秒を消費しません。`timeoutMs` を設定しない場合、デフォルトのタイムアウトはありません。3 秒を超える時間が必要なサービスでは、上の `finance.recordClaim` のように自分で設定してください。5 分を超えると配信が中断したとみなされ、もう一度送信されることがあるため、5 分未満にします。
+
+#### 失敗と再試行
+
+**`ctx.fn` が失敗またはタイムアウトした場合**: 今回の操作は `HOOK_FAILED` でロールバックされ、操作したユーザーに「The approval's business logic failed. Please try again.」と表示されます。ToDo は残ります。フックで `try/catch` を使ってエラーを捕捉しても、承認は進みません。失敗してもよい呼び出しには `ctx.enqueue` を使います。承認がロールバックされても、外部サービスで完了した処理は取り消されません。
+
+**`ctx.enqueue` が失敗した場合**（プロフェッショナル版）: 承認は通常どおり完了します。
+
+- 1 回の呼び出しにつき最大 3 回試行されます。最初の再試行は 1 秒、2 回目は 2 秒待ちます。
+- 3 回とも失敗すると、承認申請のアクティビティに「External sync failed」と関数名が表示されます。サービスの復旧後、「View all approvals」と「Manage approvals」の両方の権限を持つ人が **Retry external sync** をクリックするか、`approvals documents retry-external-sync <承認申請 ID> <同期番号>` を実行します。同期番号は `approvals documents events list <承認申請 ID> --json` の `retryId` です。手動で再試行するたびに、新たに 3 回試行できます。エージェントは再試行できません。
+- `optional: true` を付けた呼び出しは 1 回だけ試行されます。失敗すると同じく「External sync failed」と表示されますが、再試行ボタンはなく、対応も不要です。
+
+![承認申請のアクティビティ。3 回失敗した finance.recordClaim には「Retry external sync」があり、失われてもよい chat.announce には失敗の記録だけが残っている](/assets/manual/foundation/approvals/external-sync-failed.webp)
+
+失敗のログに記録されるのは、関数名、何回目の試行か、HTTP ステータス、一般的なネットワークエラーコードだけで、サービスの応答内容は記録されません。HTTP ステータスは、スローするエラーに `status` がある場合にだけ記録されます。
+
+#### 重複処理を防ぐ
+
+処理は完了したのに応答が途中で失われた場合など、外部サービスが同じメッセージを複数回受け取ることがあります。`idempotencyKey` をリクエストと一緒に送ります。受け取る側は、このキーと業務の結果を同じトランザクションで保存し、同じキーを受け取ったら前回の結果をそのまま返す必要があります。
+
+- **`ctx.enqueue`**: 呼び出しごとに固有のキーを持ち、自動再試行でも手動再試行でも変わりません。
+- **`ctx.fn`**: 処理者が同じ ToDo をもう一度操作しても、キーは変わりません。同じフック内の複数の `ctx.fn` は 1 つのキーを共有します。行ごとに呼び出す場合は、引数に行番号を含め、受け取る側で「キーと行番号」によって重複を判定します。
+- **申請時の `ctx.fn`**: `afterStart` で失敗すると、新しい承認申請は保存されておらず、次に申請したときにキーが変わることがあります。この場合は、請求書番号などの業務番号で重複を判定します。
 
 ### データアクセスのレビュー
 

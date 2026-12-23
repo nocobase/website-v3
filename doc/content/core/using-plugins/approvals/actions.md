@@ -53,7 +53,7 @@ CC recipients can view the request (fields are shown according to the CC node's 
 | Transfer (administrator, Pro) | `approvalFlows.documents/manage` | Optional |
 | Assign handler (Pro) | `approvalFlows.documents/manage`, with the step having tasks waiting for a handler | Not needed |
 | Remind (Pro) | `approvalFlows.documents/manage`, without the rate limit | Not needed |
-| Retry external sync (Pro) | `approvalFlows.documents/manage`, when an external write registered by a hook failed | Not needed |
+| Retry external sync (Pro) | `approvalFlows.documents/manage`, when an external write or service call registered by a hook failed | Not needed |
 | Task handover (Pro) | `approvalFlows.documents/view` and `handover` | Not needed |
 
 What happens when no handler is found is decided by `settings.onEmpty`: Community has only `fail` (the action fails and rolls back); Pro also has `admin` (sent to an administrator to assign, Pro's default) and `autoApprove` (approved automatically). Whether a handler who is also the applicant handles it normally or it is approved automatically is decided by `settings.onApplicant`, in both editions. With approval deduplication on (`settings.dedupe`, Pro), the same person is approved automatically in later steps using their earlier opinion.

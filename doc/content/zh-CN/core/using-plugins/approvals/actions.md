@@ -53,7 +53,7 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 | 转交（管理员，专业版） | `approvalFlows.documents/manage` | 选填 |
 | 指定处理人（专业版） | `approvalFlows.documents/manage`，环节有待指定处理人的任务 | 不需要 |
 | 催办（专业版） | `approvalFlows.documents/manage`，不受频率限制 | 不需要 |
-| 重试外部同步（专业版） | `approvalFlows.documents/manage`，钩子登记的外部写入失败 | 不需要 |
+| 重试外部同步（专业版） | `approvalFlows.documents/manage`，钩子登记的外部写入或外部服务调用失败 | 不需要 |
 | 待办交接（专业版） | `approvalFlows.documents/view` 和 `handover` | 不需要 |
 
 找不到处理人时怎么办由 `settings.onEmpty` 决定：社区版只有 `fail`（本次操作失败并回滚）；专业版还有 `admin`（转给管理员指定，专业版的默认值）和 `autoApprove`（自动通过）。处理人是申请人本人时照常处理还是自动通过，由 `settings.onApplicant` 决定，两版都有。开启审批合并（`settings.dedupe`，专业版）后，同一个人在后续环节会沿用之前的意见自动通过。

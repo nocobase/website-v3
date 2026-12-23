@@ -8,7 +8,7 @@ description: Use hooks to validate, compute, and read and write business data at
 Hooks are written in `hooks/<moment>.ts` in the approval directory, one file per moment, each default-exporting a `defineHook(...)` imported from `@nocobase/app-plugin-approvals/hooks`. A hook runs inside the database transaction of the current action; when it fails, the whole action rolls back and the error is returned to the person acting.
 
 > [!NOTE]
-> Community imports and runs the hooks delivered with the application repository, but offers no way to author them: there is no event editor, and the Community Skill has no hook-writing guidance. To have an Agent write or change hooks, you need the Pro Skill (`nocobase-app-plugin-approvals-pro`); hooks that write to external databases are Pro only as well.
+> Community imports and runs the hooks delivered with the application repository, but offers no way to author them: there is no event editor, and the Community Skill has no hook-writing guidance. To have an Agent write or change hooks, you need the Pro Skill (`nocobase-app-plugin-approvals-pro`); writing to external databases and calling external services after the commit (`ctx.enqueue`) are Pro only as well.
 
 The following hook writes an expense record for the applicant after an expense claim is approved, for finance reconciliation:
 
@@ -54,7 +54,7 @@ export default defineHook<Values, 'afterEnd'>({
 - `when` filters: `afterLeave` and `afterEnd` by result (`outcome`, such as `approved` or `rejected`), and `beforeAct` and `afterAct` by action (`action`, such as `return`). To run once only when the whole request is rejected, use `afterEnd` with `when: { outcome: ['rejected'] }`.
 - After the applicant withdraws, the request has not ended but waits for changes: the current node's `afterLeave` runs with `cancelled`, and `afterEnd` does not run. Resubmitting runs `beforeStart` and `afterStart` again. Only "Cancel request" ends it, and `afterEnd` then runs once with `withdrawn`. Release a budget or stock held on submission in `afterEnd`, for `rejected`, `withdrawn` and `terminated`; since `afterStart` can run several times, do not hold it twice.
 - **Intercepting** hooks can reject the action (`ctx.reject({ field, message })`), or compute and return fields that this step cannot edit; computed results can be used by later condition branches.
-- **Post** hooks work with business collections: read and write them with `ctx.db.repository(...)`, write request values back to a business collection with `ctx.writeBack(...)`, or call a registered [server function](#call-server-functions) with `ctx.fn(...)`.
+- **Post** hooks work with business collections: read and write them with `ctx.db.repository(...)`, write request values back to a business collection with `ctx.writeBack(...)`, or call a registered [server function](#call-server-functions) with `ctx.fn(...)`. To notify or call another system, see [Call external services](#call-external-services).
 - Hooks cannot change the route, handlers or request status. Condition branch nodes have no hooks, and CC nodes have only `afterEnter` and `afterLeave`.
 
 ### Read and write business data
@@ -63,7 +63,7 @@ To see the connections, business collections and fields that hooks can read and 
 
 Hooks run in a server sandbox and cannot access the server or make network requests, but they run with system-level database permissions and can read and write any table other than the approval's own tables, including records the person acting cannot access. That is why writing hooks needs the "Manage approval flows" permission (`approvalFlows.flows/manage`), which should be granted only to system administrators.
 
-To write to external databases, see [Cross-database writes](#cross-database-writes).
+To write to external databases, see [Cross-database writes](#cross-database-writes). To call the API of an external service, see [Call external services](#call-external-services).
 
 ### Cross-database writes
 
@@ -80,10 +80,10 @@ Hooks can write data to an external database (an external data source) at moment
 
 #### Automatic and manual retries
 
-Each write is attempted at most three times; the first retry waits one second, and each later one doubles. If it still fails, the request's activity shows "External sync failed" with the sync ID, connection and target table.
+Each write is attempted at most three times; the first retry waits one second, and each later one doubles. If it still fails, the request's activity shows "External sync failed" with the connection name. Administrators can find the target table and the sync ID (`retryId`) with `approvals documents events list <request ID> --json`.
 
 1. Restore the target database's connection and permissions first.
-2. An administrator with both "View all approvals" and "Manage approvals" clicks **Retry** on the original request. This retries only this request's failed sync; do not create another write-back task by hand, and do not delete receipts.
+2. An administrator with both "View all approvals" and "Manage approvals" clicks **Retry external sync** on the original request, which gives three new attempts. This retries only this request's failed sync; do not create another write-back task by hand, and do not delete receipts.
 3. When the request is denied or times out waiting for a lock, refresh and try again. A message that the retry was accepted only means it has started; check the receipt, affected rows and business records in the target database by the original sync ID, and confirm the activity shows it as completed.
 
 Administrators can view the automatic retry event `hook_outbox_retry` with `approvals documents events list`; with auditing on, a manual retry is recorded as `approvalFlows.retryExternalSync`, with the operator, sync ID and result.
@@ -155,6 +155,220 @@ Add `hook.limit.title` and `hook.limit.description` to the language files in `lo
 - Register in `register()`: the build runs only up to this step, so with registration in `boot()` it reports `HOOKS_UNKNOWN_FUNCTION`.
 - `check --offline` does not load the application and does not know a function's return type, so hooks that use the result report `HOOKS_TYPE`. Check these approvals with `approvals check` without `--offline`, or with `approvals build`. Rebuild after changing a function's arguments or return type.
 - `approvals test` does not run the real function. Provide its result in `tests/fixtures/functions.json`, for example `{ "expense.limitFor": { "result": { "limit": 5000 } } }`, and verify the calls with the `calls` assertion.
+
+### Call external services
+
+#### Choose how to call
+
+First decide where the data goes, then whether the approval may proceed while the external service is down. If the requirement does not say, ask: "If this service is down, should the approval stop or go on? If it goes on, may the message be lost?"
+
+| Requirement | Use | On failure | Edition |
+| --- | --- | --- | --- |
+| Write a business collection in the application's main database | `ctx.db.repository(...)` | Rolls back with the approval | Community |
+| Write to an external database | `ctx.db.connection(...).outbox(...)`; see [Cross-database writes](#cross-database-writes) | The approval is committed; retried automatically | Pro |
+| The external service must succeed before the approval goes on | `ctx.fn(...)` | The action rolls back and the person acting sees an error | Community |
+| The approval may go on first, but the message must not be lost | `ctx.enqueue(...)` | The approval is committed; retried automatically, then by a person | Pro |
+| The message may be lost | `ctx.enqueue(..., { optional: true })` | The approval is committed; only a failure record remains | Pro |
+
+When the approval may go on first, prefer `ctx.enqueue`: a slow service does not hold up the person acting or use up the hooks' execution time.
+
+In Community, the check reports `FEATURE_UNAVAILABLE` for `ctx.enqueue`, and the approval package is not imported. In Community, a function called with `ctx.fn` can register work to run after the commit with `afterCommit(...)` from the first argument of `run`. That work is not retried and can be lost when the application exits, so do not use it for messages that must not be lost.
+
+#### Register and call the functions
+
+`delivery` declares which calls a function supports: `'sync'` (the default, `ctx.fn` only), `'async'` (`ctx.enqueue` only) or `'both'`. This provider registers three functions, which reserve budget, record the claim and post a chat message:
+
+```ts
+// server/providers/finance-service.ts
+import {
+  approvalFunctionsToken,
+  defineApprovalFunction,
+} from '@nocobase/app-plugin-approvals/server';
+import type { Application } from '@nocobase/app-server/application';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { z } from 'zod';
+
+const claim = z.object({ documentId: z.string(), amount: z.number() });
+
+async function post(
+  path: string,
+  body: unknown,
+  key: string,
+  signal: AbortSignal,
+): Promise<null> {
+  const response = await fetch(new URL(path, process.env.FINANCE_URL), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'idempotency-key': key },
+    body: JSON.stringify(body),
+    signal,
+  });
+  if (!response.ok)
+    throw Object.assign(new Error('The service refused the request.'), {
+      status: response.status,
+    });
+  return null;
+}
+
+export default class FinanceServiceProvider extends ServiceProvider<Application> {
+  readonly name = 'app/finance-service';
+
+  override register(): void {
+    const functions = this.app.container.resolve(approvalFunctionsToken);
+    functions.register(
+      defineApprovalFunction({
+        name: 'finance.reserveBudget',
+        title: 'Reserve budget',
+        readOnly: false,
+        timeoutMs: 1500,
+        args: claim,
+        result: z.null(),
+        run: ({ idempotencyKey, signal }, args) =>
+          post('/reservations', args, idempotencyKey, signal),
+      }),
+    );
+    functions.register(
+      defineApprovalFunction({
+        name: 'finance.recordClaim',
+        title: 'Record the claim',
+        delivery: 'async',
+        readOnly: false,
+        args: claim,
+        result: z.null(),
+        run: ({ idempotencyKey, signal }, args) =>
+          post(
+            '/claims',
+            args,
+            idempotencyKey,
+            AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
+          ),
+      }),
+    );
+    functions.register(
+      defineApprovalFunction({
+        name: 'chat.announce',
+        title: 'Announce in the group chat',
+        delivery: 'async',
+        readOnly: false,
+        timeoutMs: 3000,
+        args: z.object({ text: z.string() }),
+        result: z.null(),
+        run: ({ idempotencyKey, signal }, args) =>
+          post('/messages', args, idempotencyKey, signal),
+      }),
+    );
+  }
+}
+```
+
+Add `FinanceServiceProvider` to the list in `server/providers/index.ts`, set `FINANCE_URL` to the service address, then call the functions when a claim is approved:
+
+```ts
+// approvals/expense-claim/hooks/afterEnd.ts
+import { defineHook } from '@nocobase/app-plugin-approvals/hooks';
+import type { Values } from '../approval-env';
+
+export default defineHook<Values, 'afterEnd'>({
+  id: 'settle-claim',
+  title: 'hook.settle.title',
+  description: 'hook.settle.description',
+  kind: 'function',
+  when: { outcome: ['approved'] },
+  async run(ctx) {
+    const claim = {
+      documentId: ctx.document.id,
+      amount: Number(ctx.values.amount),
+    };
+    // The approval must not pass without the budget.
+    await ctx.fn('finance.reserveBudget', claim);
+    // The record can arrive later, but must not be lost.
+    await ctx.enqueue('finance.recordClaim', claim);
+    // Nobody minds if this message is lost.
+    await ctx.enqueue(
+      'chat.announce',
+      { text: `${ctx.values.title}: approved` },
+      { optional: true },
+    );
+  },
+});
+```
+
+Add `hook.settle.title` and `hook.settle.description` to the language files in `locales/`. In Community, remove both `ctx.enqueue` calls.
+
+- `ctx.enqueue` works only in post hooks. It records the call in the approval's transaction and sends it after the commit. If the transaction rolls back, the call is dropped too.
+- Arguments must be plain JSON values, without `undefined`, `NaN` or circular references. Do not put secrets in them. If the arguments are invalid or the call cannot be recorded, the action rolls back, even with `optional: true`.
+- A function that runs after the commit has no `db`, `transaction`, `setRefKey` or `afterCommit`. To use a database, get a new connection from `container`. A `'both'` function can tell the two calls apart by `delivery` in its first argument.
+
+Tests do not reach the real services. Give each function's result in `tests/fixtures/functions.json`:
+
+```json
+{
+  "finance.reserveBudget": { "result": null },
+  "finance.recordClaim": { "result": null },
+  "chat.announce": { "result": null }
+}
+```
+
+Then check the order and arguments of the calls with `calls`:
+
+```json
+{
+  "title": "An approved claim is settled",
+  "steps": [
+    {
+      "action": "submit",
+      "values": {
+        "title": "Client dinner",
+        "expenseType": "meals",
+        "amount": 320,
+        "expenseDate": "2026-12-18"
+      }
+    },
+    { "action": "approve", "as": "mike" },
+    {
+      "expect": "calls",
+      "calls": [
+        { "name": "finance.reserveBudget", "args": { "amount": 320 } },
+        { "name": "finance.recordClaim", "args": { "amount": 320 } },
+        { "name": "chat.announce", "args": { "text": "Client dinner: approved" } }
+      ]
+    }
+  ]
+}
+```
+
+To test an unavailable service, replace the result with `{ "error": "Unavailable" }` and add `"expectError": { "reason": "HOOK_FAILED" }` to the `approve` step. Check automatic retries and duplicate handling in a running application.
+
+#### Timeouts
+
+| Scope | Limit |
+| --- | --- |
+| All hooks in one approval action | Share 3 seconds, including their `ctx.fn` calls. An action such as approving or returning can trigger several hooks |
+| `timeoutMs` of a function | An integer from 1 to 3000, in milliseconds. With `ctx.fn` it does not extend what is left of the 3 seconds; with `ctx.enqueue` it limits each attempt |
+| A hook reading an external database (Pro) | 1 second per read |
+
+Pass `signal` to the request, so that it is really canceled on a timeout. Functions that run after the commit do not use the 3 seconds. They have no default timeout when `timeoutMs` is not set, so for a service that needs more than 3 seconds, set your own as `finance.recordClaim` does above. Keep it under 5 minutes: after that the delivery counts as interrupted and may be sent again.
+
+#### Failures and retries
+
+**`ctx.fn` fails or times out**: the action rolls back with `HOOK_FAILED`, the person acting sees "The approval's business logic failed. Please try again.", and the to-do stays. Catching the error with `try/catch` in the hook does not let the approval go on; use `ctx.enqueue` for calls that may fail. Rolling back the approval does not undo what the external service has already done.
+
+**`ctx.enqueue` fails** (Pro): the approval completes as usual.
+
+- Each call is attempted at most three times. The first retry waits 1 second and the second waits 2 seconds.
+- After three failures, the request's activity shows "External sync failed" with the function name. Once the service is back, a person with both "View all approvals" and "Manage approvals" clicks **Retry external sync**, or runs `approvals documents retry-external-sync <request ID> <sync ID>`. The sync ID is the `retryId` in `approvals documents events list <request ID> --json`. Each manual retry gives three new attempts. Agents cannot retry.
+- A call with `optional: true` is attempted once. A failure also shows "External sync failed", but there is no retry button and nothing to do.
+
+![Activity of a request: finance.recordClaim failed three times and offers Retry external sync; chat.announce, which may be lost, only leaves a failure record](/assets/manual/foundation/approvals/external-sync-failed.webp)
+
+The failure log contains only the function name, the attempt number, the HTTP status and common network error codes, not the service's response. The HTTP status is logged only when the error you throw has a `status`.
+
+#### Prevent duplicate processing
+
+An external service can receive the same message more than once, for example when it finished the work but its response was lost. Send `idempotencyKey` with the request. The service must save the key and the business result in one transaction, and return the earlier result when it receives the same key again.
+
+- **`ctx.enqueue`**: each call has its own key, which stays the same for automatic and manual retries.
+- **`ctx.fn`**: the key stays the same when a handler acts on the same to-do again. All `ctx.fn` calls in one hook share a key, so when you call once per row, include the row number in the arguments and have the service deduplicate by key and row number.
+- **`ctx.fn` on submission**: when it fails in `afterStart`, a new request has not been saved, and the key can change on the next submission. Deduplicate by a business number instead, such as the invoice number.
 
 ### Review data access
 

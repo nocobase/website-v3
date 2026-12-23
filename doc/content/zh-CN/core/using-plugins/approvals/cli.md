@@ -183,16 +183,16 @@ export default approvals;
 | `NOT_INITIATOR` | 不在当前版本的发起人范围内 |
 | `NOT_PARTICIPANT` | 不是这张审批单的申请人、处理人、抄送人，也没有查看全部审批单的权限 |
 | `APPROVAL_DISABLED` | 审批没有启用 |
-| `ACTION_NOT_ALLOWED` | 节点没有开启这个操作（拒绝、转交、加签） |
+| `ACTION_NOT_ALLOWED` | 节点没有开启这个操作（拒绝、转交、加签），或要重试的外部同步不是失败状态、允许丢失 |
 | `WITHDRAW_NOT_ALLOWED` | 审批单不在进行中，或撤回规则不允许撤回 |
 | `COMMENT_REQUIRED` | 这个操作必须填写意见 |
 | `FIELD_NOT_WRITABLE` | 提交了当前环节只读或隐藏的字段 |
 | `URGE_TOO_FREQUENT` | 一小时内已经催办过（专业版） |
 | `DOCUMENT_CHANGED` | 审批单已被别人处理或修改，刷新后再操作 |
 | `NO_ASSIGNEE` | 某一步找不到处理人，且审批设置为 `onEmpty: "fail"`（社区版只有这一种），本次操作回滚；给这个环节补人后重试 |
-| `FEATURE_UNAVAILABLE` | 用到了当前注册的插件没有提供的文件、字段或选项；离线检查和构建时，[按部门和上级选人](files.md#按部门和上级选人)也报这个错误。按报出的文件、行列和 JSON 指针检查拼写，或注册专业版插件 |
+| `FEATURE_UNAVAILABLE` | 用到了当前注册的插件没有提供的文件、字段或选项；离线检查和构建时，[按部门和上级选人](files.md#按部门和上级选人)也报这个错误。按报出的文件、行列和 JSON 指针检查拼写，或注册专业版插件。钩子里的 `ctx.enqueue` 也需要专业版，见[调用外部服务](hooks.md#调用外部服务) |
 | `HOOK_REJECTED` | 拦截型钩子拒绝了这次操作，按返回的字段提示修改 |
-| `HOOK_FAILED` | 钩子编译或执行失败，查看诊断和日志 |
+| `HOOK_FAILED` | 钩子编译或执行失败，或 `ctx.fn` 调用的函数失败、超时，本次操作已回滚；查看诊断和日志，恢复服务后再操作 |
 | `DRAFT_CHANGED` | 版本的 revision 已过期，重新读取并合并后再保存 |
 | `VERSION_ACTIVE` | 已启用审批的当前版本不能由 Agent 直接修改：复制为新版本、切换版本或停用审批 |
 | `VERSION_FROZEN` | 版本已经发起过审批单，不能再改定义或人员；交付新版本，或（专业版）复制后修改副本 |
@@ -201,12 +201,15 @@ export default approvals;
 | `DRAFT_HAS_ERRORS` | 版本有检查错误，不能模拟或使用 |
 | `LOCALE_KEY_MISSING` | `flow.json` 等文件引用的文案 key 在默认语言里不存在，审批包不会导入；补上这个 key |
 | `HOOKS_SHAPE`、`HOOKS_METADATA_REQUIRED`、`HOOKS_DUPLICATE_ID`、`HOOKS_WHEN_INVALID` | 钩子文件的位置、导出、`id`/`title`/`description`/`kind` 或 `when` 不符合要求，按报出的文件修改 |
+| `HOOKS_TYPE` | 钩子的类型检查没有通过。提示 `Invalid delivery mode` 时，函数的 `delivery` 和调用方式不一致；提示 `Only post hooks can enqueue functions` 时，把 `ctx.enqueue` 移到后置型钩子 |
+| `HOOKS_UNKNOWN_FUNCTION` | 钩子调用的函数没有注册，或没有在 `register()` 里注册 |
+| `HOOKS_FUNCTION_NOT_READONLY` | 拦截型钩子调用了会写数据的函数 |
 | `HOOKS_DATA_NOT_ALLOWED` | 钩子访问了不允许的连接、表或字段，审批自己的表不能读写 |
 | `CODE_NOT_ALLOWED` | 没有“管理审批流程”权限却修改了页面或钩子 |
 | `AGENT_NOT_ALLOWED` | 这个操作只能由人做，或应用关闭了 Agent 写入 |
 | `PERMISSION_DENIED` | 缺少需要的审批权限 |
 | `KEY_EXISTS` | 新建审批的 key 已被使用 |
-| `APPROVAL_BUSY` | 这个审批正在导入或切换版本，稍后重试 |
+| `APPROVAL_BUSY` | 这个审批正在导入或切换版本，或同一条外部同步正在重试；稍后再试 |
 | `UI_COMPILE`、`UI_IMPORT` | 自定义页面编译失败，或导入了未在 `ui.packages` 中列出的包 |
 | `INVALID_PACKAGE` | 上传的审批包不是可读的 ZIP、路径不安全或缺少审批目录 |
 

@@ -53,7 +53,7 @@ CC 受信者は承認申請を閲覧し（フィールドは CC ノードのフ�
 | 転送（管理者、プロフェッショナル版） | `approvalFlows.documents/manage` | 任意 |
 | 処理者の指定（プロフェッショナル版） | `approvalFlows.documents/manage`。ステップに処理者の指定待ちのタスクがある | 不要 |
 | 催促（プロフェッショナル版） | `approvalFlows.documents/manage`。頻度制限を受けない | 不要 |
-| 外部同期の再試行（プロフェッショナル版） | `approvalFlows.documents/manage`。フックが登録した外部書き込みが失敗した | 不要 |
+| 外部同期の再試行（プロフェッショナル版） | `approvalFlows.documents/manage`。フックが登録した外部書き込みまたは外部サービスの呼び出しが失敗した | 不要 |
 | ToDo の引き継ぎ（プロフェッショナル版） | `approvalFlows.documents/view` と `handover` | 不要 |
 
 処理者が見つからない場合の動作は `settings.onEmpty` で決まります。コミュニティ版には `fail`（今回の操作が失敗してロールバックされる）しかありません。プロフェッショナル版には `admin`（管理者による指定に回す。プロフェッショナル版のデフォルト）と `autoApprove`（自動承認）もあります。処理者が申請者本人の場合に通常どおり処理するか自動承認するかは `settings.onApplicant` で決まり、両方の版にあります。承認の統合（`settings.dedupe`、プロフェッショナル版）を有効にすると、同じユーザーは後続のステップで以前の意見を引き継いで自動承認されます。

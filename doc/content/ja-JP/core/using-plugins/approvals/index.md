@@ -73,7 +73,7 @@ pnpm nocobase plugin register approvals
 | `@nocobase/app-plugin-approvals/hooks` | `defineHook` | 承認ディレクトリの `hooks/*.ts` でフックを宣言する。[フックと通知イベント](hooks.md)を参照 |
 | `@nocobase/app-plugin-approvals/server` | `registerApprovalAction` | カスタム承認操作を登録する。[承認操作](actions.md#カスタム承認操作を追加する)を参照 |
 | | `registerApprovalNoticeEvent` | カスタム通知イベントを登録する。[カスタム通知イベント](hooks.md#カスタム通知イベント)を参照 |
-| | `defineApprovalFunction`、`approvalFunctionsToken` | フックから呼び出せるサーバー側の関数を定義して登録する。[サーバー側の関数を呼び出す](hooks.md#サーバー側の関数を呼び出す)を参照 |
+| | `defineApprovalFunction`、`approvalFunctionsToken` | フックから呼び出せるサーバー側の関数を定義して登録する。[サーバー側の関数を呼び出す](hooks.md#サーバー側の関数を呼び出す)と[外部サービスを呼び出す](hooks.md#外部サービスを呼び出す)を参照 |
 | | `defineApprovalsConfig` | `server/config/approvals.ts` で `approvals` 設定セクションを定義する。プラグインの登録時に自動生成される。[設定項目と環境変数](cli.md#設定項目と環境変数)を参照 |
 | `@nocobase/app-plugin-approvals/client` | `registerApprovalActionButton` | カスタム操作のボタンを登録する |
 | | `ApprovalTaskBoxView`、`useTaskCounts` | 拡張ページで承認センターのリストと件数を再利用する |
@@ -85,7 +85,7 @@ pnpm nocobase plugin register approvals
 | ページ | 内容 |
 | --- | --- |
 | [承認ディレクトリのファイル](files.md) | `approvals/<key>/` の各ファイルの形式とテストケース |
-| [フックと通知イベント](hooks.md) | フックのタイミングと書き方、業務データの読み書き、組み込みの通知イベント、カスタム通知イベント |
+| [フックと通知イベント](hooks.md) | フックのタイミングと書き方、業務データの読み書き、外部サービスの呼び出し、組み込みの通知イベント、カスタム通知イベント |
 | [承認操作](actions.md) | 立場ごとに使える組み込みの操作と設定項目、カスタム承認操作の追加とテスト |
 | [カスタムフォームページ](form-pages.md) | プロフェッショナル版: `steps/*.tsx` でステップのフォームページを書く |
 | [コマンドラインと設定](cli.md) | ローカルコマンドとアプリ CLI コマンド、`config.yml` の設定項目、権限、エラーコード |

@@ -55,6 +55,18 @@ The next section replaces what this one says about `people list` in Pro and abou
 - Recaptured in the Pro application: `designer-assignee`, `designer-actions`, `designer-basic`, `designer-flow`, `designer-print`, `designer-print-template`, `git-deliveries`, `compare-versions`, `use-version`, `enable-version` and `agent-review-*` (the numbered frames were added afterwards).
 - Recaptured in the Community application: `center-pending`, `center-mine`, `center-cc`, `start-form`, `document-handler`, `document-returned`, `document-withdrawn`, `return-dialog`, `admin-flows`, `admin-items` and `version-history`.
 
+### External services (2026-12-23)
+
+- Pro source: nocobase3-pro `develop` `37f40d602` (contains nocobase3-pro#533). Community source: nocobase/nocobase `v3` `8e25633ea43` (contains nocobase#12414). The provider, hook, fixture and case in `core/using-plugins/approvals/hooks.md` were added to the example package as printed; only the comments in the hook are translated.
+- Pro: `approvals check --offline`, `approvals check`, `approvals test` (5 of 5) and `approvals build` pass.
+- `ctx.fn` on an `async` function and `ctx.enqueue` on a `sync` one report `HOOKS_TYPE`; `ctx.enqueue` in `beforeStart` reports `HOOKS_TYPE` and `HOOKS_FUNCTION_NOT_READONLY`. A failing `ctx.fn` gives `HOOK_FAILED` and keeps the to-do, with or without `try/catch`.
+- Community: `ctx.enqueue` reports `FEATURE_UNAVAILABLE` offline and online; the hook with only `ctx.fn` passes the checks and its cases.
+- Running Pro application against a local mock service: one failure was retried after about 1 second with the same key; an optional call was tried once; with the service down there were three attempts (about 1 and 2 seconds apart), and **Retry external sync** appeared for the administrator but not for the applicant. The manual retry used the same key. A slow and a refusing `ctx.fn` left the request running, and approving again sent the same key.
+- `approvals documents retry-external-sync` works with "View all approvals" and "Manage approvals"; repeating it returns `ACTION_NOT_ALLOWED`.
+- From the source and the plugin's tests, not tried: the 5-minute interruption, a new key after a failed submission, and the refusal of Agents.
+- Not covered: a real external service, several application instances with Redis, and databases other than SQLite.
+- `external-sync-failed` was captured in this application.
+
 ### Not verified
 
 - `agent-create-request` still shows "Enable a version to accept submissions"; the application now shows "Enable the approval to accept submissions". It is a real conversation, so replacing it needs an environment with a model service.

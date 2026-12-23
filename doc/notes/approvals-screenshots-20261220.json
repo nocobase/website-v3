@@ -492,5 +492,18 @@
       "zh-CN": "“打印”设置：标准单据和一份只在通过后可用的 Word 模板",
       "ja-JP": "「Print」の設定。Standard document と、承認後だけ使える Word テンプレートが並んでいる"
     }
+  },
+  {
+    "file": "/assets/manual/foundation/approvals/external-sync-failed.webp",
+    "width": 2880,
+    "height": 1800,
+    "interfaceLanguage": "en-US",
+    "edition": "professional",
+    "source": "nocobase3-pro 37f40d602 with docs-examples-v3 3123e46 plus the finance service example from hooks.md",
+    "caption": {
+      "en": "Activity of a request: finance.recordClaim failed three times and offers Retry external sync; chat.announce, which may be lost, only leaves a failure record",
+      "zh-CN": "审批单的动态：finance.recordClaim 三次失败后可以点 Retry external sync（重试外部同步）；允许丢失的 chat.announce 只留下失败记录",
+      "ja-JP": "承認申請のアクティビティ。3 回失敗した finance.recordClaim には「Retry external sync」があり、失われてもよい chat.announce には失敗の記録だけが残っている"
+    }
   }
 ]

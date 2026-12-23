@@ -57,7 +57,9 @@ Then add members to the role, or change the step's handler, so it does not happe
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-When an approval result must be written to an external database and still fails after several attempts, the request's activity shows "External sync failed". Have the person who maintains the external database restore it, then click **Retry** in the request and confirm that the activity shows it completed.
+When an approval result must be sent to an external system and still fails after several attempts, the request's activity shows "External sync failed". The approval itself is not affected. Have the person who maintains the external system restore it, then click **Retry external sync** in the request and confirm that the activity shows "External sync complete".
+
+If you have the "Manage approvals" permission but do not see this button, the message is allowed to be lost and needs no action.
 
 ## Terminate a request
 

@@ -183,16 +183,16 @@ Pro adds its own actions to these two resources, such as task handover, and pers
 | `NOT_INITIATOR` | Not among the current version's applicants |
 | `NOT_PARTICIPANT` | Not the applicant, a handler or a CC recipient of this request, and without permission to view all requests |
 | `APPROVAL_DISABLED` | The approval is not enabled |
-| `ACTION_NOT_ALLOWED` | The node does not have this action turned on (reject, transfer, add signer) |
+| `ACTION_NOT_ALLOWED` | The node does not have this action turned on (reject, transfer, add signer), or the external sync to retry has not failed or may be lost |
 | `WITHDRAW_NOT_ALLOWED` | The request is not in progress, or the withdraw rule does not allow withdrawing |
 | `COMMENT_REQUIRED` | This action requires a comment |
 | `FIELD_NOT_WRITABLE` | A field that is read-only or hidden in the current step was submitted |
 | `URGE_TOO_FREQUENT` | Already reminded within the last hour (Pro) |
 | `DOCUMENT_CHANGED` | The request has been handled or changed by someone else; refresh and try again |
 | `NO_ASSIGNEE` | A step found no handler and the approval is set to `onEmpty: "fail"` (the only option in Community), so the action rolls back; add people to the step and retry |
-| `FEATURE_UNAVAILABLE` | Uses a file, field or option the currently registered plugins do not provide. The offline check and the build also report it for [people chosen by department or superior](files.md#choose-people-by-department-or-superior). Check the spelling at the reported file, line and column, and JSON pointer, or register the Pro plugin |
+| `FEATURE_UNAVAILABLE` | Uses a file, field or option the currently registered plugins do not provide. The offline check and the build also report it for [people chosen by department or superior](files.md#choose-people-by-department-or-superior). Check the spelling at the reported file, line and column, and JSON pointer, or register the Pro plugin. `ctx.enqueue` in a hook also needs Pro; see [Call external services](hooks.md#call-external-services) |
 | `HOOK_REJECTED` | An intercepting hook rejected the action; make changes according to the returned field hints |
-| `HOOK_FAILED` | A hook failed to compile or run; read the diagnostics and logs |
+| `HOOK_FAILED` | A hook failed to compile or run, or a function called with `ctx.fn` failed or timed out, and the action rolled back; read the diagnostics and logs, and act again once the service is back |
 | `DRAFT_CHANGED` | The version's revision is out of date; read it again and merge before saving |
 | `VERSION_ACTIVE` | An Agent cannot change the current version of an enabled approval directly: copy it as a new version, switch versions or disable the approval |
 | `VERSION_FROZEN` | The version has had a request, and its definition and people can no longer be changed; deliver a new version, or (Pro) copy it and change the copy |
@@ -201,12 +201,15 @@ Pro adds its own actions to these two resources, such as task handover, and pers
 | `DRAFT_HAS_ERRORS` | The version has check errors and cannot be simulated or used |
 | `LOCALE_KEY_MISSING` | A text key referenced by `flow.json` or another file does not exist in the default language, so the approval package is not imported; add the key |
 | `HOOKS_SHAPE`, `HOOKS_METADATA_REQUIRED`, `HOOKS_DUPLICATE_ID`, `HOOKS_WHEN_INVALID` | A hook file's location, export, `id`/`title`/`description`/`kind` or `when` does not meet the requirements; fix the reported file |
+| `HOOKS_TYPE` | A hook failed the type check. With `Invalid delivery mode`, the function's `delivery` does not match how it is called; with `Only post hooks can enqueue functions`, move `ctx.enqueue` to a post hook |
+| `HOOKS_UNKNOWN_FUNCTION` | The function a hook calls is not registered, or not registered in `register()` |
+| `HOOKS_FUNCTION_NOT_READONLY` | An intercepting hook called a function that writes data |
 | `HOOKS_DATA_NOT_ALLOWED` | A hook accessed a connection, table or field that is not allowed; the approval's own tables cannot be read or written |
 | `CODE_NOT_ALLOWED` | Pages or hooks were changed without the "Manage approval flows" permission |
 | `AGENT_NOT_ALLOWED` | Only a person can do this, or the application has turned off Agent writes |
 | `PERMISSION_DENIED` | Missing a required approval permission |
 | `KEY_EXISTS` | The new approval's key is already in use |
-| `APPROVAL_BUSY` | This approval is being imported or switching versions; try again later |
+| `APPROVAL_BUSY` | This approval is being imported or switching versions, or the same external sync is being retried; try again later |
 | `UI_COMPILE`, `UI_IMPORT` | A custom page failed to compile, or imported a package not listed in `ui.packages` |
 | `INVALID_PACKAGE` | The uploaded approval package is not a readable ZIP, has an unsafe path or lacks an approval directory |
 

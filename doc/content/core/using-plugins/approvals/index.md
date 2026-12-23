@@ -73,7 +73,7 @@ Approval management is at `/settings/approvals`, and the role needs access to th
 | `@nocobase/app-plugin-approvals/hooks` | `defineHook` | Declare hooks in `hooks/*.ts` of an approval directory; see [Hooks and notification events](hooks.md) |
 | `@nocobase/app-plugin-approvals/server` | `registerApprovalAction` | Register a custom approval action; see [Approval actions](actions.md#add-a-custom-approval-action) |
 | | `registerApprovalNoticeEvent` | Register a custom notification event; see [Custom notification events](hooks.md#custom-notification-events) |
-| | `defineApprovalFunction`, `approvalFunctionsToken` | Define and register server functions that hooks can call; see [Call server functions](hooks.md#call-server-functions) |
+| | `defineApprovalFunction`, `approvalFunctionsToken` | Define and register server functions that hooks can call; see [Call server functions](hooks.md#call-server-functions) and [Call external services](hooks.md#call-external-services) |
 | | `defineApprovalsConfig` | Define the `approvals` configuration section in `server/config/approvals.ts`, generated when you register the plugin; see [Configuration and environment variables](cli.md#configuration-and-environment-variables) |
 | `@nocobase/app-plugin-approvals/client` | `registerApprovalActionButton` | Register a custom action's button |
 | | `ApprovalTaskBoxView`, `useTaskCounts` | Reuse the approval center's lists and counts in extension pages |
@@ -85,7 +85,7 @@ Register extensions in your plugin's Provider. The registration functions for bu
 | Page | Contents |
 | --- | --- |
 | [Approval directory files](files.md) | The format of each file in `approvals/<key>/`, and test cases |
-| [Hooks and notification events](hooks.md) | When hooks run and how to write them, reading and writing business data, built-in notification events, custom notification events |
+| [Hooks and notification events](hooks.md) | When hooks run and how to write them, reading and writing business data, calling external services, built-in notification events, custom notification events |
 | [Approval actions](actions.md) | Built-in actions and settings for each role, adding and testing custom approval actions |
 | [Custom form pages](form-pages.md) | Pro: write form pages for steps with `steps/*.tsx` |
 | [Command line and configuration](cli.md) | Local commands and application CLI commands, `config.yml` settings, permissions, error codes |

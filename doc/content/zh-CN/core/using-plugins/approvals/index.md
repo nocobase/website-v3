@@ -73,7 +73,7 @@ pnpm nocobase plugin register approvals
 | `@nocobase/app-plugin-approvals/hooks` | `defineHook` | 在审批目录的 `hooks/*.ts` 里声明钩子，见[钩子与通知事件](hooks.md) |
 | `@nocobase/app-plugin-approvals/server` | `registerApprovalAction` | 注册自定义审批操作，见[审批操作](actions.md#添加自定义审批操作) |
 | | `registerApprovalNoticeEvent` | 注册自定义通知事件，见[自定义通知事件](hooks.md#自定义通知事件) |
-| | `defineApprovalFunction`、`approvalFunctionsToken` | 定义并注册钩子可以调用的服务端函数，见[调用服务端函数](hooks.md#调用服务端函数) |
+| | `defineApprovalFunction`、`approvalFunctionsToken` | 定义并注册钩子可以调用的服务端函数，见[调用服务端函数](hooks.md#调用服务端函数)和[调用外部服务](hooks.md#调用外部服务) |
 | | `defineApprovalsConfig` | 在 `server/config/approvals.ts` 里定义 `approvals` 配置段，注册插件时自动生成，见[配置项与环境变量](cli.md#配置项与环境变量) |
 | `@nocobase/app-plugin-approvals/client` | `registerApprovalActionButton` | 注册自定义操作的按钮 |
 | | `ApprovalTaskBoxView`、`useTaskCounts` | 在扩展页面里复用审批中心的列表和计数 |
@@ -85,7 +85,7 @@ pnpm nocobase plugin register approvals
 | 页面 | 内容 |
 | --- | --- |
 | [审批目录文件](files.md) | `approvals/<key>/` 中各文件的格式和测试用例 |
-| [钩子与通知事件](hooks.md) | 钩子的时机和写法、读写业务数据、内置通知事件、自定义通知事件 |
+| [钩子与通知事件](hooks.md) | 钩子的时机和写法、读写业务数据、调用外部服务、内置通知事件、自定义通知事件 |
 | [审批操作](actions.md) | 各身份可用的内置操作和配置项，添加和测试自定义审批操作 |
 | [自定义表单页](form-pages.md) | 专业版：用 `steps/*.tsx` 为环节编写表单页 |
 | [命令行与配置](cli.md) | 本地命令和应用 CLI 命令、`config.yml` 配置项、权限、错误码 |

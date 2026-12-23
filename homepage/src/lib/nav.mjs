@@ -1,6 +1,7 @@
 // 官网的顶部导航和页脚：内容（中英双语的 T(中文, 英文)）和 Header.astro、Footer.astro 的参数。首页和所有子页面共用，只有这一份。
 // 其他语言的译文在 content/i18n/site.<语言>.yaml（键是这里的英文原文，pnpm i18n:extract 从这里抽取）。
 // 站内链接写成 core.html 这样的源文件名，生成页面时换成各语言的地址。
+import { X_HANDLE } from '@nocobase/site-shared/config';
 import { headerStars } from './github-stats.mjs';
 import { hasChangelog } from './changelog.mjs';
 import { groups, topics } from './features.mjs';
@@ -14,6 +15,18 @@ const NOCODE = 'https://nocode.nocobase.com/';
 const GITHUB = 'https://github.com/nocobase/nocobase';
 const FORUM = 'https://forum.nocobase.com/';
 const LOGO = 'https://static-docs.nocobase.com/logo-nocobase.png';
+
+// 页脚的社交媒体：所有语言都有海外平台，简体中文页面在前面另加国内平台（繁体中文不加）。公众号没有网页主页，用二维码。
+const SOCIAL_CN = [
+  { icon: 'wechat', name: '微信公众号', qr: { src: '/social/wechat-official-account.jpg', note: '微信扫码关注公众号' } },
+  { icon: 'xiaohongshu', name: '小红书', href: 'https://www.xiaohongshu.com/user/profile/58f5fa1f82ec39290ac5d78e' },
+];
+const SOCIAL_GLOBAL = [
+  { icon: 'x', name: 'X', href: `https://x.com/${X_HANDLE.slice(1)}` },
+  { icon: 'youtube', name: 'YouTube', href: 'https://www.youtube.com/@nocobase' },
+  { icon: 'linkedin', name: 'LinkedIn', href: 'https://www.linkedin.com/company/nocobase' },
+];
+export const socialLinks = lang => structuredClone(lang === 'zh' ? [...SOCIAL_CN, ...SOCIAL_GLOBAL] : SOCIAL_GLOBAL);
 
 // 访问统计：Google Analytics 4、Microsoft Clarity，编号和旧官网 nocode.nocobase.com 的相同，数据进同一个账号，报表里按「主机名」区分新旧官网。文档站在自己的配置里写自己的编号。
 export const ANALYTICS = { ga4: 'G-237XXSVYHE', clarity: 'y0qzc9z3xg' };

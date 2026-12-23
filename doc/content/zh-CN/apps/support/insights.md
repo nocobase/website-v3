@@ -20,7 +20,7 @@ description: NocoSupport 的洞察页：工单量、响应和解决时长、SLA 
 | **分维度** | 期间新建的工单按公司、服务等级、标签、渠道、优先级或负责人分开看，最多列 10 项 |
 | **SLA 已超时** | 还没结束、已经超过 SLA 的工单，最早到期的在前 |
 
-![洞察的报表，显示关键数字、工单量、响应和解决时长，以及新建工单的时段](/assets/apps/support/zh-CN/insights.png)
+![洞察的报表，显示关键数字、工单量、响应和解决时长，以及新建工单的时段](/assets/apps/support/zh-CN/insights.webp)
 
 ## 热门问题
 

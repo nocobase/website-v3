@@ -9,7 +9,7 @@ description: 在 NocoSupport 的工单上向工单助手提问：查知识库、
 - 把目前的排查进展整理成一条备注。
 - 帮我起草一个 GitHub Issue，描述这个缺陷。
 
-![在工单上打开的工单助手，附有建议的提问](/assets/apps/support/zh-CN/ticket-assistant.png)
+![在工单上打开的工单助手，附有建议的提问](/assets/apps/support/zh-CN/ticket-assistant.webp)
 
 ## 它能做什么
 

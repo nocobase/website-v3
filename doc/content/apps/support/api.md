@@ -7,11 +7,11 @@ Some customers want to submit tickets from their own systems, for example by add
 
 ## Create an access
 
-In the **Ticket channels** group of **System settings › Business configuration › Connections**, open **API access**, click to add one, fill in the name of the other system, and choose the company it belongs to. After you save, the key is shown **only this once**; give it to the other system's developers to store safely. After that, the list shows only the first few characters of the key and when it was last used.
+In the **Ticket channels** group of **System settings › Connections**, open **API access**, click to add one, fill in the name of the other system, and choose the company it belongs to. After you save, the key is shown **only this once**; give it to the other system's developers to store safely. After that, the list shows only the first few characters of the key and when it was last used.
 
 Each access belongs to one company and can reach only the tickets that company created through the API. It cannot reach tickets from the portal, email or entered by staff, or any staff feature. When the company is set to inactive, its accesses stop working.
 
-![The API access page, listing the accesses of two customer systems and the priority each impact maps to](/assets/apps/support/api-access.png)
+![The API access page, listing the accesses of two customer systems and the priority each impact maps to](/assets/apps/support/api-access.webp)
 
 ## Endpoints
 

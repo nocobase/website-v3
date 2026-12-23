@@ -7,7 +7,7 @@ Once your support mailbox (for example `support@example.com`) is connected to No
 
 ## Connect a support mailbox
 
-In the **Ticket channels** group of **System settings › Business configuration › Connections**, open **Email** and add your support mailbox:
+In the **Ticket channels** group of **System settings › Connections**, open **Email** and add your support mailbox:
 
 - **Gmail** or **Microsoft 365**: authorize it as the page guides you.
 - **IMAP/SMTP**: fill in the IMAP and SMTP servers and ports, whether to use TLS throughout, and the username and password. For **Sent copies**, choose whether the mail server or NocoSupport keeps them: customer replies are matched to tickets through the sent emails, so if the server does not keep emails sent through SMTP, choose NocoSupport.
@@ -48,7 +48,7 @@ Select an email to:
 
 Emails that hit an error while being handled are retried automatically each time new mail is checked, and you can also click **Retry**.
 
-![Waiting mail, each email saying why it did not become a ticket](/assets/apps/support/pending-mail.png)
+![Waiting mail, each email saying why it did not become a ticket](/assets/apps/support/pending-mail.webp)
 
 ## Replies
 

@@ -31,7 +31,7 @@ description: NocoSupport 的自动回复在客户来信时回复知识库能回�
 
 试运行时，Agent 准备的回复以**自动回复 · 试运行**的卡片出现在工单上，客服可以采用并发送、编辑后发送或驳回，和[起草回复](summary-and-drafts.md#起草回复)一样。卡片还会说明：如果已经开启了直接发送，这一条是会自动发出，还是因为没有资料依据、已经向客户问过一次等原因留给人处理。
 
-![回复框上方是自动回复试运行准备的回复，附有参考的帮助中心文章](/assets/apps/support/zh-CN/reply-draft.png)
+![回复框上方是自动回复试运行准备的回复，附有参考的帮助中心文章](/assets/apps/support/zh-CN/reply-draft.webp)
 
 ## 开启直接发送
 

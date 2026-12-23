@@ -18,7 +18,7 @@ description: NocoSupport 用固定的评测集检查 Agent 每项技能在真实
 
 模型不可用（配置、密钥或额度有问题）时，评测标为**未验证**，没有分数。
 
-![评测页面，每个技能的最新通过率和历次评测记录](/assets/apps/support/zh-CN/evaluations.png)
+![评测页面，每个技能的最新通过率和历次评测记录](/assets/apps/support/zh-CN/evaluations.webp)
 
 ## 运行评测
 

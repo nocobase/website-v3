@@ -18,7 +18,7 @@ description: NocoSupport は固定の評価セットを使って、Agent の各�
 
 モデルが使えない場合（設定、キー、利用枠の問題）、評価は **未検証** とされ、スコアは付きません。
 
-![評価ページ。各スキルの最新の合格率とこれまでの評価の記録](/assets/apps/support/ja-JP/evaluations.png)
+![評価ページ。各スキルの最新の合格率とこれまでの評価の記録](/assets/apps/support/ja-JP/evaluations.webp)
 
 ## 評価を実行する
 

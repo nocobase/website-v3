@@ -31,11 +31,11 @@ The Agent reads only what you allow it to read. Nothing written for a customer i
 
 - **Tickets**: [tickets and statuses](tickets.md), [working on a ticket](ticket-page.md), [SLA](services-and-sla.md) that follows each service, and auto-assignment.
 - **Customers**: [companies and contacts](customers.md), the services they bought, and the [customer portal](customer-portal.md) where customers submit and follow their tickets.
-- **Collaboration**: [tasks and approvals](tasks-and-approvals.md), [following issues on GitHub, Linear, Jira and NocoBase Studio](tasks-and-approvals.md#follow-external-issues), and the [Inbox](inbox.md).
+- **Collaboration**: [tasks](tasks-and-approvals.md), [approvals](approvals.md), [following issues on GitHub, Linear, Jira and NocoBase Studio](tasks-and-approvals.md#follow-external-issues), and the [Inbox](inbox.md).
 - **Knowledge**: the [knowledge base](knowledge.md), [knowledge gaps](knowledge-gaps.md) and [insights](insights.md).
 - **AI and the Agent**: the [Agent page](agents.md), with [triage and similar tickets](triage-and-grouping.md), [ticket investigation](investigation.md), [summaries and reply drafts](summary-and-drafts.md), [auto-reply](auto-reply.md), the [ticket assistant](ticket-assistant.md), [translation](translation.md) and [evaluations](evaluations.md).
 - **Channels**: [email](mail.md), the [web form](web-form.md), [Slack, Discord, Teams, Lark / Feishu, WhatsApp and WeChat customer service](chat-platforms.md), [API access](api.md), and [ticket push](ticket-push.md), which posts new and overdue tickets to your team's chat groups. For an overview, see [Channels and group binding](channels.md).
-- **Administration**: [roles and permissions](roles-and-permissions.md), [business configuration](settings.md), [workflows](workflows.md) and [demo data](demo-data.md).
+- **Administration**: [roles and permissions](roles-and-permissions.md), [business configuration](settings.md), [ticket rules](ticket-rules.md) and [demo data](demo-data.md).
 
 On any page, press ⌘K (Ctrl+K on Windows) to search tickets, tasks, approvals, companies and contacts by number, title or name.
 

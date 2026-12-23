@@ -63,12 +63,15 @@ To make future merges easier:
 - **Checksum warnings**: upstream occasionally revises a migration that was already released. If after an upgrade the start reports a checksum mismatch, run `pnpm nocobase db repair` in a terminal.
 - **Deleted or renamed fields**: when saved role grants refer to a field that no longer exists, the application cannot start, so changes like this must come with a migration that updates the grants.
 
+- **Approvals from v1.0.0-beta.96 or earlier**: approvals now run on the NocoBase approvals plugin. The upgrade deletes the old approval records and does not convert them, so back up the database and export any you need to keep first.
+
 **Customizations saved in the database**
 
 The following adjustments are saved in the database. They need no merging when you upgrade and are kept as they are:
 
 - The service catalog, tags, assignment rules and ticket push rules;
-- Workflow parameters, such as the reopening period and approvers;
+- Ticket rules, such as the reopening period;
+- The name, logo and other settings in Appearance;
 - Each channel's connection and settings, including acknowledgements you changed;
 - Roles and permissions, and users;
 - The settings on the Agent page: switches, model, working language, background and the level of each capability, plus model services;

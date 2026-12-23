@@ -118,13 +118,12 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "edition": "professional",
-    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
     "caption": {
       "en": "Settings of the manager review node: handlers, approval method and available actions",
       "zh-CN": "经理审批节点的设置：处理人、审批方式和可用操作",
       "ja-JP": "マネージャー承認ノードの設定。処理者、承認方式、利用できる操作"
-    },
-    "recapture": "after nocobase3-pro#542 is merged and Pro includes nocobase#12457"
+    }
   },
   {
     "file": "/assets/manual/foundation/approvals/designer-permissions.webp",
@@ -196,8 +195,7 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "edition": "professional",
-    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recapture": "after nocobase3-pro#542 is merged and Pro includes nocobase#12457",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
     "caption": {
       "en": "The Pro confirmation dialog when V1 is used for the first time, with Also enable this approval flow checked",
       "zh-CN": "专业版第一次使用 V1 的确认弹窗，勾选了“同时启用此审批流程”",
@@ -210,8 +208,7 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "edition": "professional",
-    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recapture": "after nocobase3-pro#542 is merged and Pro includes nocobase#12457",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
     "caption": {
       "en": "The Pro confirmation dialog after clicking Use this version, with the test result and a summary of changes from the current version",
       "zh-CN": "专业版点“使用此版本”后的确认弹窗：测试结果和与当前版本相比的变更摘要",
@@ -224,12 +221,11 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "edition": "professional",
-    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recapture": "after nocobase3-pro#542 is merged and Pro includes nocobase#12457",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
     "caption": {
-      "en": "Version history with Git deliveries expanded: two imports at startup, V2 not used yet, and the current V1 below",
-      "zh-CN": "版本历史：展开的 Git 交付记录列出两次启动导入，V2 尚未使用，下方是当前的 V1",
-      "ja-JP": "バージョン履歴。展開した Git deliveries に起動時のインポートが 2 件あり、V2 は未使用、下が現在の V1"
+      "en": "Version history with Git deliveries expanded: the imports of V1 and V2 at startup and one skipped because nothing changed, V2 not used yet, and the current V1 below",
+      "zh-CN": "版本历史：展开的 Git 交付记录列出启动时导入的 V1、V2，以及一次因内容没有变化而跳过的导入；V2 尚未使用，下方是当前的 V1",
+      "ja-JP": "バージョン履歴。展開した Git deliveries に起動時の V1 と V2 のインポートと、変更がなくスキップされた 1 件があり、V2 は未使用、下が現在の V1"
     }
   },
   {
@@ -251,8 +247,7 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "edition": "professional",
-    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recheck": "after nocobase3-pro#532 is merged",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
     "caption": {
       "en": "The Pro task card: the More menu holds Transfer, Add signer and the example's custom action Request info",
       "zh-CN": "专业版的任务卡片：更多菜单里有转交、加签，以及示例应用添加的自定义操作 Request info（请求补充说明）",
@@ -345,7 +340,7 @@
       "zh-CN": "在审批管理里向在线 Agent 提出新建设备采购审批的需求，面板上列出它能做和不能做的事",
       "ja-JP": "承認管理でオンラインエージェントに設備購買の承認の新規作成を依頼した画面。パネルにはできることとできないことが表示されている"
     },
-    "recapture": "after nocobase3-pro#542 is merged and Pro includes nocobase#12457"
+    "recapture": "needs an environment with a model service; still shows the wording replaced by nocobase#12457"
   },
   {
     "file": "/assets/manual/foundation/approvals/agent-designer-request.webp",
@@ -380,8 +375,7 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "edition": "professional",
-    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recapture": "after nocobase3-pro#542 is merged and Pro includes nocobase#12457",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
     "caption": {
       "en": "The confirmation dialog before using V2, with the test conclusion, change summary and data access marked",
       "zh-CN": "使用 V2 前的确认弹窗，标出了测试结论、变更摘要和数据访问三处",
@@ -420,8 +414,7 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "edition": "professional",
-    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recheck": "after nocobase3-pro#532 is merged",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
     "caption": {
       "en": "The Basic information tab, with the start entry and request display",
       "zh-CN": "“基本信息”页签：发起入口和审批单展示",
@@ -434,8 +427,7 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "edition": "professional",
-    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recheck": "after nocobase3-pro#532 is merged",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
     "caption": {
       "en": "Adding a Word template: recognized variables, available request statuses and who can print",
       "zh-CN": "添加 Word 模板：已识别的变量、可用的单据状态和可以打印的人",
@@ -448,8 +440,7 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "edition": "professional",
-    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recheck": "after nocobase3-pro#532 is merged",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
     "caption": {
       "en": "Print preview of the Standard document, with templates and contents on the left and the preview on the right",
       "zh-CN": "标准单据的打印预览：左侧选择模板和打印内容，右侧是预览",
@@ -462,8 +453,7 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "edition": "professional",
-    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recheck": "after nocobase3-pro#532 is merged",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
     "caption": {
       "en": "Preview of a Word template; the filled-in Word file can be downloaded",
       "zh-CN": "Word 模板的预览，可以下载填好内容的 Word 文件",
@@ -476,8 +466,7 @@
     "height": 1800,
     "interfaceLanguage": "en-US",
     "edition": "professional",
-    "source": "nocobase3-pro f147d886e with docs-examples-v3 5d8a124",
-    "recheck": "after nocobase3-pro#532 is merged",
+    "source": "nocobase3-pro 9d622ec5f with docs-examples-v3 3123e46",
     "caption": {
       "en": "The Print settings, with the Standard document and a Word template available only after approval",
       "zh-CN": "“打印”设置：标准单据和一份只在通过后可用的 Word 模板",

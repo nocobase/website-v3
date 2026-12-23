@@ -36,9 +36,9 @@ Every approval has a built-in Standard document that prints without any setup. T
 ![The Print settings, with the Standard document and a Word template available only after approval](/assets/manual/foundation/approvals/designer-print.webp)
 
 1. Under Print, click **Add Word template** and download the sample template.
-2. Adjust the layout in Word and place variables where the content should appear. Copy the available variables from the **Variables** panel.
+2. Adjust the layout in Word and place variables where the content should appear. Under **Available variables**, search for one and click it to copy.
 3. Upload the `.docx` file and check the variables it recognized. Unknown ones are listed.
-4. Choose which request statuses it is available for and who can print it, then save.
+4. Choose which request statuses it is available for and who can print it, then click **Done**.
 
 ![Adding a Word template: recognized variables, available request statuses and who can print](/assets/manual/foundation/approvals/designer-print-template.webp)
 
@@ -81,11 +81,12 @@ The start node also decides what happens when no handler is found, or when the h
 
 ### Handlers
 
-Approval and handling nodes can choose people in these ways:
+On an approval or handling node, click **Add people** and choose one or more of these:
 
-- **By role**: whoever holds the role at that moment handles it, so staff changes need no change to the flow.
-- **Specific people**: choose them directly. This applies only to the current environment, so choose separately in test and production.
-- **From the form**: the person the applicant picks in the form handles it.
+- **Users with a role**: whoever holds the role at that moment handles it, so staff changes need no change to the flow.
+- **People in this environment**: choose them directly. This applies only to the current environment, so choose separately in test and production. To use roles or departments that differ between environments, choose **Scope in this environment**.
+- **Specific users**: also choose people directly, but they are saved in the approval's definition and exported with it. Use this when the approval stays in one environment.
+- **User field in the form**: the person the applicant picks in the form handles it.
 - **By department or superior**: members or heads of a department, or the applicant's superior. The departments plugin must be enabled, as it is by default.
 
   | Option | Who handles it |

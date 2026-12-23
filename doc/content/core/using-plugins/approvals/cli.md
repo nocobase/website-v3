@@ -40,7 +40,7 @@ Once the Pro plugin is registered, the running application provides `approvals �
 | Deliveries | `approvals deliveries list <key>` |
 | Requests | `approvals documents list / get / events / retry-external-sync`, `tasks list / groups / counts`, `start-form`, `preview-path` |
 
-The APIs for importing, using versions, enabling approvals, deleting and handling requests reject calls from Agents.
+With Pro, the APIs for importing, using versions, enabling approvals, deleting and handling requests reject calls from Agents; task handover is the exception. In Community, an Agent that was given these permissions, acting for someone who also has them, can use versions, enable approvals, delete and terminate, but cannot start or handle requests.
 
 ## Build and import with the application
 
@@ -148,16 +148,16 @@ Invalid values make the application fail to start; settings that do not take eff
 
 Approval permissions are granted in **System settings › Roles & permissions**: on the "System settings" tab, the "Approvals" row lists the actions of two resources, "Approval flows" and "Approvals". A role needs at least "View approval flows" or "View all approvals" to open approval management. The approval center needs no permission: everyone who is signed in can open it and sees only their own requests and to-dos.
 
-| Resource | Interface name (action) | What it allows | Grant to the online Agent |
+| Resource | Interface name (action) | What it allows | Grant to the online Agent (Pro) |
 | --- | --- | --- | --- |
 | Approval flows (`approvalFlows.flows`) | View approval flows (`view`) | Open the "Flows" tab of approval management and the designer (a read-only view in Community), and view approvals, versions and settings | Yes |
-| | Manage approval flows (`manage`) | Create and design approvals, write hook and custom page code, run tests, import and use versions, enable and disable approvals. The role editor marks it as high risk; it is equivalent to system administrator | Can change candidate versions; only people can use versions and enable or disable approvals |
+| | Manage approval flows (`manage`) | Create and design approvals, write hook and custom page code, run tests, import and use versions, enable and disable approvals. The role editor marks it as high risk; it is equivalent to system administrator | Must be selected for the Agent explicitly. It can then change versions; only people can use versions and enable or disable approvals |
 | | Configure approval participants (`configure`) | Assign this environment's people to versions that have not had a request, including in environments where definitions can only be changed by import | Yes |
 | | Delete approval flows (`delete`) | Delete unused non-current versions, and approvals with no requests | People only |
 | Approvals (`approvalFlows.documents`) | View all approvals (`view`) | Open the "Items" tab of approval management and view all requests and their details | — |
 | | Manage approvals (`manage`) | Terminate requests and run custom actions that allow administrators; with Pro, also transfer (as administrator), assign handlers and retry external sync | People only |
 
-Pro adds its own actions to these two resources, such as task handover, and personal approval delegation settings. Holders of "Manage approval flows", or Agents acting for them, can write hooks that run inside the approval transaction with system-level database permissions, so grant it only to system administrators. When choosing people by role in the designer, the role list comes from the approvals API, so no extra "View users" or role settings permission is needed.
+Pro adds its own actions to these two resources, such as task handover (which an Agent can also be given), and personal approval delegation settings. Holders of "Manage approval flows", or Agents acting for them, can write hooks that run inside the approval transaction with system-level database permissions, so grant it only to system administrators. When choosing people by role in the designer, the role list comes from the approvals API, so no extra "View users" or role settings permission is needed.
 
 ## Error codes
 

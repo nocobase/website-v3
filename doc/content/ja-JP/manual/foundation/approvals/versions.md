@@ -89,7 +89,7 @@ description: 承認のバージョンのしくみ、バージョンの使用と�
 
 **Version history** で **Git deliveries** を展開すると、デプロイごとの時刻、コミット番号、作成されたバージョン、結果を確認できます。バージョンができなかった場合は理由が表示されます。
 
-![バージョン履歴。展開した Git deliveries に起動時のインポートが 2 件あり、V2 は未使用、下が現在の V1](/assets/manual/foundation/approvals/git-deliveries.webp)
+![バージョン履歴。展開した Git deliveries に起動時の V1 と V2 のインポートと、変更がなくスキップされた 1 件があり、V2 は未使用、下が現在の V1](/assets/manual/foundation/approvals/git-deliveries.webp)
 
 候補の横にある **Compare with current** をクリックし、フロー、処理者、データアクセスの変化を確認します。
 

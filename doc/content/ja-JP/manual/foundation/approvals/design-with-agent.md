@@ -89,7 +89,11 @@ description: 承認の要望を具体的に伝え、ローカルエージェン�
 | 画像などのファイルを添付した | 読み取りも作成もできない |
 | 1 回の処理に時間がかかる | 1 ステップは最長 10 秒。大きな変更は何回かに分けて頼む |
 
-フローの変更には「Manage approval flows」、担当者だけの調整には「Configure approval participants」の権限が必要です。「Manage approval flows」はシステム管理者に相当します。この権限を持つ人と、その代わりに作業するエージェントは、承認に業務データを読み書きさせられるため、システム管理者だけに付与してください。
+フローの変更には「Manage approval flows」、担当者だけの調整には「Configure approval participants」の権限が必要です。
+
+エージェントにフローを変更させるには、あなたに権限があるだけでは足りません。管理者がそのエージェントの **Action permissions** で **Custom scope** を選び、「Manage approval flows」にチェックを入れる必要があります。「Follow current user (business operations only)」には、このような高リスクの操作は含まれません。
+
+「Manage approval flows」はシステム管理者に相当します。この権限を持つ人と、その代わりに作業するエージェントは、承認に業務データを読み書きさせられるため、システム管理者だけに付与してください。
 
 ## 場面別のプロンプト
 

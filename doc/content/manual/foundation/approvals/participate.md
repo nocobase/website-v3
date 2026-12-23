@@ -117,11 +117,13 @@ When you have read one, click **Mark as read**. Opening it does not change its r
 Open a submitted request and click **Print** in the header:
 
 1. Choose a template. You can preview and print the **Standard document** directly. For a Word template, preview it, click **Download Word** and print it from Word.
-2. With the Standard document, choose what to print: form contents, attachments, approval signatures and comments.
-3. Approval signatures come in two forms:
-   - **Signatures of each step**: who approved each step, and when, in the latest submission.
-   - **Full process**: also includes returns, transfers and earlier submissions.
+2. With the Standard document, choose what to print: form contents, attachments, approval results and comments.
+3. Approval results come in two forms:
+   - **Results of each step**: the result, comment, handler and time of each step in the latest submission. If the request was returned before, a line below the table says so.
+   - **Full process**: every submission, including returns and transfers.
 4. Click **Print**. To save a PDF, choose "Save as PDF" in the browser's print window.
+
+On a phone, choose the template and contents first, then tap **Preview**. **Back to options** keeps your choices.
 
 ![Print preview of the Standard document, with templates and contents on the left and the preview on the right](/assets/manual/foundation/approvals/print-dialog.webp)
 

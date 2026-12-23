@@ -89,7 +89,11 @@ Someone with permission does these. The Agent tells them which page to open.
 | Images and similar files are attached | It cannot read or create them |
 | An operation takes long | Each step runs for at most 10 seconds, so split large changes into several requests |
 
-Changing a flow needs the "Manage approval flows" permission. Adjusting only people needs "Configure approval participants". "Manage approval flows" is equivalent to system administrator permission: its holder, and an Agent acting for them, can make approvals read and write business data, so grant it only to system administrators.
+Changing a flow needs the "Manage approval flows" permission. Adjusting only people needs "Configure approval participants".
+
+Having the permission yourself is not enough for the Agent to change flows. In the Agent's **Action permissions**, an administrator also has to choose **Custom scope** and select "Manage approval flows". "Follow current user (business operations only)" leaves out high-risk actions such as this one.
+
+"Manage approval flows" is equivalent to system administrator permission: its holder, and an Agent acting for them, can make approvals read and write business data, so grant it only to system administrators.
 
 ## Scenarios and prompts
 

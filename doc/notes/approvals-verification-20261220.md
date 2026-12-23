@@ -1,4 +1,4 @@
-# Approvals guide verification (2026-12-20, updated 2026-12-22)
+# Approvals guide verification (2026-12-20, updated 2026-12-23)
 
 The guide describes the next plugin release. The sections "Guide restructure" and "Next release" are the current record; the sections after it record the earlier runs on the published packages, and their screenshots have been replaced.
 
@@ -8,7 +8,7 @@ The guide now leads with what readers want to do and leaves commands to the deve
 
 ### Sources
 
-- nocobase/nocobase3-pro `f147d886e` (the head of nocobase3-pro#532, not merged; submodule nocobase/nocobase `9015f4c37d1`), running the example package from docs-examples-v3 `5d8a124` on a fresh SQLite database.
+- nocobase/nocobase3-pro `f147d886e` (the head of nocobase3-pro#532 before it was merged; submodule nocobase/nocobase `9015f4c37d1`), running the example package from docs-examples-v3 `5d8a124` on a fresh SQLite database.
 - `agent-create-request`, `agent-designer-request` and `agent-reply` show a real conversation on the preview of commit `f147d88`. `agent-reply` keeps the top 1195 of 1800 pixel rows, because the end of the reply contains an internal preview address. Nothing in the pictures was changed.
 - `agent-review-*` show the expense claim example, not the result of that conversation. The numbered frames were added afterwards. The change summary contains a few Chinese texts because the example's zh-CN locale file is part of the change.
 
@@ -19,23 +19,26 @@ The guide now leads with what readers want to do and leaves commands to the deve
 - Word template: the sample was downloaded from the designer and uploaded again, 29 variables were recognized, and availability was limited to approved requests.
 - **Print** on an approved request: the Standard document and the Word template both show a preview.
 
+### Merged printing and version wording (2026-12-23)
+
+- Source: nocobase3-pro `develop` `9d622ec5f`, which contains nocobase3-pro#532 (`625a8e1c2`) and nocobase3-pro#542 (`add797514`), with submodule nocobase/nocobase `c13feb09862`, which contains nocobase#12457 (`38723593c1b`). A new application on a fresh SQLite database ran the example package from docs-examples-v3 `3123e46`.
+- Recaptured there: `use-version`, `enable-version`, `git-deliveries`, `agent-review-changes`, `designer-assignee`, `designer-basic`, `designer-print`, `designer-print-template`, `print-dialog`, `print-word` and `task-more-menu`.
+- Printing was tried on a request that had been returned, resubmitted and approved. Chromium printed the Standard document to PDF with **Results of each step** and with **Full process**; the second lists both submissions. The PDF contains only the document.
+- **Download Word** gives a valid `.docx` file with every variable filled in. Both prints and the download appear in the request's history.
+- On a phone-sized screen, the options come first; **Preview** shows the document and **Back to options** keeps the choices.
+- The ways to choose people in `designer.md` were compared with the **Add people** menu on an editable version.
+- Permissions of Agents: from the source of both plugins and the Agents plugin, and the README of Approvals Pro.
+- docs-examples-v3#19 is merged as `3123e46257239b0e93dac66ae5ea7091bddb4d24`. The 27 links to the example, 9 per language, are pinned to it.
+
 ### Not verified
 
-- Printing from the browser, the downloaded Word file, the Full process signatures and the activity entry for printing: described from the source of nocobase3-pro#532.
+- `agent-create-request` still shows "Enable a version to accept submissions", which now reads differently. It is a real conversation, so replacing it needs an environment with a model service.
+- Granting an Agent "Manage approval flows" and a new conversation with it: no Agent or model service was available.
+- Printing on paper or from Safari, and opening the downloaded file in Word.
 - The prompts for installing Pro and for merging an exported package were not run with an Agent.
+- Installing Approvals Pro from the registry: its latest release, `3.0.0-beta.1`, contains neither change.
 
-### Wording change and example links (2026-12-23)
-
-- nocobase#12457 is merged as `38723593c1b`. Its Pro counterpart nocobase3-pro#542 (`3339900b7`) and the printing change nocobase3-pro#532 (`f147d886e`) are not, and nocobase3-pro `develop` (`400df0c41`) still points to nocobase `9015f4c37d1`, without the new wording. No Pro screen could be recaptured from merged code.
-- The images were compared with every English text the two wording changes replace. `admin-flows`, `version-history` and `agent-reply` show none of them and stay. `designer-assignee` ("Add condition") and `agent-create-request` ("Enable a version to accept submissions") do, so they move to the recapture list.
-- `form-pages.md` now says a version is used, not enabled, and that startup checks each approval's current version (`checkInterfaces` in the Pro designer service).
-- docs-examples-v3#19 is merged as `3123e46257239b0e93dac66ae5ea7091bddb4d24`. The 27 links to the example, 9 per language, are pinned to it. Every target exists there with the expected type and opens on GitHub without signing in; none has an anchor. Between `15566c5` and this commit only the example's README and `scripts/capture-pro.cjs` changed, so the code excerpts still match.
-
-### To recapture or check again
-
-- Recapture `use-version`, `enable-version`, `git-deliveries`, `agent-review-changes`, `designer-assignee` and `agent-create-request` once nocobase3-pro#542 is merged and Pro includes nocobase#12457. `agent-create-request` is a real conversation, so it needs an environment with a model service.
-- Compare the names of the ways to choose people in `designer.md` with the interface at the same time.
-- Check `designer-basic`, `designer-print`, `designer-print-template`, `print-dialog`, `print-word`, `task-more-menu` and the printing text once nocobase3-pro#532 is merged.
+Times in the downloaded Word file use the server's time zone, while the page and the Standard document use the reader's. This is how the plugin behaves at this commit; the guide does not mention it.
 
 ## Next release (2026-12-22)
 

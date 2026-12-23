@@ -27,8 +27,6 @@ The [Opportunity follow-up](opportunity-follow-up.md#opportunity-card) Agent sug
 
 Marking an opportunity lost needs a lost reason; pausing it needs a pause reason, and you can add an expected resume date. Winning an opportunity sets its company's status to **Customer**.
 
-On the board, you can also change the stage by dragging an opportunity's card to another column. It works with a mouse, a touch screen and the keyboard, as on the [leads board](leads.md#follow-up-on-a-lead). Moving a card to Lost or Paused asks for the reason.
-
 ## Contacts and their roles
 
 An opportunity's contacts come from the company it belongs to. Each one is marked with their role in the decision: Decision maker, Champion, Evaluator, Influencer, End user, Blocker or Other.

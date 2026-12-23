@@ -18,7 +18,7 @@ A lead also carries the [custom fields](custom-fields.md) an administrator has a
 | Status | Meaning |
 | --- | --- |
 | **New** | No one has contacted them yet. |
-| **Working** | Being contacted. A lead becomes Working on its own when a task on it is completed, someone comments on it, or emails are exchanged; scheduling a task does not count. |
+| **Working** | Being contacted. A lead becomes Working on its own when a task on it is completed, someone comments on it, or emails or WhatsApp messages are exchanged; scheduling a task does not count. |
 | **Nurturing** | No need for now; check back later. |
 | **Converted** | Converted into a company, a contact and an opportunity. Reached only by [converting the lead](#convert-a-lead). |
 | **Invalid** | No longer followed up, with an **Invalid reason**. |

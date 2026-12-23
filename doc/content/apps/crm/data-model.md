@@ -167,7 +167,7 @@ To add a field to companies or contacts, first check whether a [custom field](cu
 4. **Detail page**: the details section of a record's page is laid out by hand. Add the field to the opportunity's details group in `client/pages/crm-entity-detail.tsx`; field icons are in `client/components/crm/field-icons.tsx`.
 5. **Text**: add `contractNo: ['Contract no.', '合同编号']` to `fields` in `client/locales/crm/index.ts`, then add an entry to each of the other 10 language files.
 6. **AI** (optional): form capture and opportunity follow-up only fill the fields in fixed lists. For the AI to recognise or update this field, add it to the field lists in `opportunity-capture.ts` and `opportunity-evaluation.ts`. Lead conversion likewise copies only the listed fields; see `conversion.ts`.
-7. **Tests**: for the API, see `tests/logic/crm.test.ts`; for the form and detail page, see `tests/components/crm-form.test.tsx`.
+7. **Tests**: for the API, see `tests/logic/crm/records.test.ts`; for the form and detail page, see `tests/components/crm-form.test.tsx`.
 
 Permissions need no change: the sales roles' grants on opportunities cover all fields, so the new field is included automatically.
 
@@ -193,7 +193,7 @@ First decide what the table is:
 2. Add it to the `Entity` type and to `definitions` in `schema.ts`. The API, the API document, forms, lists, import and export, and the permission resource are all generated from these definitions.
 3. Add its English name and path parameter to `objectNames` in `server/routes/schemas/records.ts`.
 4. Add it and its icon to the list of record pages in `client/routes.ts`; the details section of its detail page is laid out by hand in `client/pages/crm-entity-detail.tsx`.
-5. Add it to the object list of the role settings page (`client/pages/settings/permission-workspace.ts`). Its pages go into `crmPages` in `resources.ts`, and on an existing system an administrator also needs to grant them in **System settings › Roles & permissions**.
+5. It appears in the object list of the role settings page automatically. Its pages go into `crmPages` in `server/providers/crm/resources.ts`, and on an existing system an administrator also needs to grant them in **System settings › Roles & permissions**.
 6. Add its name, fields and options to the 12 language files.
 
 Global search, the timeline, the Sales Expert, To decide and other features also keep lists of the six objects. We recommend handing this to a coding agent and having it use an existing object (approvals, for example) as the model to find every place that needs adding to.

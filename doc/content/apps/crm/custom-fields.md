@@ -28,7 +28,7 @@ Drag fields to reorder them, or use **Move up** and **Move down** in the field's
 | Lists | Filter by single choice fields; custom fields are not shown as columns |
 | Search | Find records by what the fields contain |
 | [Import and export](import-and-export.md) | One column per field; separate several choices with commas or semicolons |
-| AI | Opportunity follow-up and Task preparation read them, and the [Sales Expert](assistant.md) can propose filling them in from what you tell it |
+| AI | Lead follow-up, Opportunity follow-up, Approval review and Task preparation read them, and the [Sales Expert](assistant.md) can propose filling them in from what you tell it |
 
 Who can see and edit custom fields follows the record they are on; they have no permissions of their own.
 
@@ -37,4 +37,4 @@ Who can see and edit custom fields follows the record they are on; they have no 
 - **Turn off**: the field is hidden everywhere. Its values are kept, and turning it on again brings them back.
 - **Delete**: the field and its values on every record are cleared for good. The confirmation tells you how many records hold a value.
 
-To add a field to leads, opportunities or other records, or to use types such as formulas and relations, change the code; see [Data model](data-model.md#changing-the-data-model).
+Custom fields can be added only to companies and contacts, and leads carry them automatically. To add a field to opportunities, tasks or other records, or to use types such as formulas and relations, change the code; see [Data model](data-model.md#changing-the-data-model).

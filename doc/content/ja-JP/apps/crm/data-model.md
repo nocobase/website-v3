@@ -167,7 +167,7 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 4. **詳細ページ**：レコード詳細の情報欄は手作業でレイアウトしています。`client/pages/crm-entity-detail.tsx` の商談の情報グループにこのフィールドを追加します。フィールドのアイコンは `client/components/crm/field-icons.tsx` にあります。
 5. **文言**：`client/locales/crm/index.ts` の `fields` に `contractNo: ['Contract no.', '合同编号']` を追加し、ほかの 10 言語のファイルにもそれぞれ 1 件追加します。
 6. **AI**（任意）：フォーム整理と商談のフォローアップは、決まったリストにあるフィールドだけを入力します。AI にこのフィールドを認識・更新させるには、`opportunity-capture.ts` と `opportunity-evaluation.ts` のフィールドリストに追加します。リードのコンバートも、リストにあるフィールドだけをコピーします。`conversion.ts` を参照してください。
-7. **テスト**：API は `tests/logic/crm.test.ts`、フォームと詳細ページは `tests/components/crm-form.test.tsx` を参考にします。
+7. **テスト**：API は `tests/logic/crm/records.test.ts`、フォームと詳細ページは `tests/components/crm-form.test.tsx` を参考にします。
 
 権限は変更不要です。営業ロールの商談に対する権限はすべてのフィールドを対象としているため、新しいフィールドも自動で含まれます。
 
@@ -193,7 +193,7 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 2. `schema.ts` で `Entity` 型と `definitions` に追加します。API、API ドキュメント、フォーム、一覧、インポートとエクスポート、権限のリソースは、すべてここの定義から生成されます。
 3. `server/routes/schemas/records.ts` の `objectNames` に、その英語名とパスパラメーターを追加します。
 4. `client/routes.ts` のレコードページの一覧に、そのオブジェクトとアイコンを追加します。詳細ページの情報欄は `client/pages/crm-entity-detail.tsx` で手作業でレイアウトします。
-5. ロールの設定ページのオブジェクト一覧（`client/pages/settings/permission-workspace.ts`）に追加します。そのページは `resources.ts` の `crmPages` に追加し、既存のシステムでは管理者が **システム設定 › Roles & permissions** で付与する必要もあります。
+5. ロールの設定ページのオブジェクト一覧には自動で表示されます。そのページは `server/providers/crm/resources.ts` の `crmPages` に追加し、既存のシステムでは管理者が **システム設定 › Roles & permissions** で付与する必要もあります。
 6. 12 言語のファイルに、その名前、フィールド、選択肢を追加します。
 
 グローバル検索、タイムライン、営業エキスパート、判断待ちなどの機能にも 6 種類のオブジェクトの一覧があります。コーディングエージェントに任せ、既存のオブジェクト（たとえば承認）をお手本にして、追加が必要な箇所をすべて洗い出させることをおすすめします。

@@ -15,7 +15,7 @@ The Lead follow-up agent reads everything on a lead: its fields, tasks, comments
 | **The daily check** | New leads not contacted in time, stalled leads, and nurturing leads due for review |
 | **A task is completed** | A task on the lead is completed |
 | **The customer writes** | The customer's email is synced to the lead's timeline, or 30 minutes pass after the customer's last WhatsApp message |
-| **The company changes** | The lead's company has new information |
+| **The company changes** | Someone changes the lead's company name or website |
 | **Leads are merged** | Duplicate leads have been merged |
 
 The days come from [Time limits](settings.md#time-limits). Leads in the [lead pool](leads.md#the-lead-pool) are not followed up until someone claims them. To start a follow-up yourself, click **Run Lead follow-up** at the top of the lead. For the switches and the daily check's rules, see [Managing the agents](agents.md#automatic-triggers).

@@ -43,7 +43,7 @@ description: NocoCRM にページやレポートを追加する、承認と権�
 - **承認の手順と承認者**：フローは `approvals/deal/` で定義され、Approvals プラグインが実行します。変更すると新しいバージョンが候補として現れ、管理者が **システム設定 › 承認管理** で有効にします。進行中の申請は、元のバージョンのまま最後まで進みます。
 - **承認のステータスと遷移**：`server/providers/crm/approvals.ts` にあり、フローとのつなぎは `approval-flow.ts` にあります。
 - **承認のトピック**：`schema.ts` のトピックの選択肢、`client/locales/crm/` の文言、`server/locales/crm-ai/texts/` にある各言語のトピック名（`topicNames`）を変更します。
-- **既定の営業権限セット**：`resources.ts` の `crmPermissionSet` で定義され、初回インストール時にシードデータが一度だけ書き込みます。その後の起動では書き換えられません。オブジェクトや操作を追加する場合は、ロール設定ページの選択肢（`client/pages/settings/permission-workspace.ts`）にも追加します。
+- **既定の営業権限セット**：`resources.ts` の `crmPermissionSet` で定義され、初回インストール時にシードデータが一度だけ書き込みます。その後の起動では書き換えられません。追加したオブジェクトや操作は、`resources.ts` に登録するとロール設定ページに自動で表示されます。
 - **権限を変更したら実行する**：`pnpm exec vitest run tests/logic/authorization-assignment-safety.test.ts`。業務の権限をすべてのログインユーザーに付与したり、組み込みの member ロールを広げたりしないでください。
 
 詳しくは [ロールと権限](roles-and-permissions.md) と [承認](approvals.md) を参照してください。

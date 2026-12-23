@@ -13,7 +13,7 @@ The **Signals** card in the company's particulars shows the latest signal, and *
 
 ![A company page with its introduction, timeline and particulars, including the Signals card](/assets/apps/crm/company-detail.webp)
 
-A new signal is written to the company's timeline and notified to the company's owner and the owners of its open opportunities. Signals never change the company's fields. Except for hiring, a new signal makes the next day's [Opportunity follow-up](opportunity-follow-up.md) look at the company's open opportunities.
+A new signal is written to the company's timeline and notified to the company's owner and the owners of its open opportunities. Signals never change the company's fields. When **The daily check** is on for [Opportunity follow-up](opportunity-follow-up.md), a new signal other than hiring makes the next check follow up the company's open opportunities.
 
 ## When it checks
 

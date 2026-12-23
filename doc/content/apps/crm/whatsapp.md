@@ -18,7 +18,7 @@ An administrator connects numbers through a Meta app:
    - **Cloud API only**: the number can no longer be used in the phone app.
 4. Back on **Setup**, under **Webhook**, copy the **Callback URL** and **Verify token** into the Meta app and subscribe to `messages`. For a coexistence number, also subscribe to `smb_message_echoes` and `history`.
 
-You can connect several numbers. The list shows each number's quality rating, messaging limit and last delivery, and **Check** tests its connection. **Processing** on the **Setup** tab shows whether deliveries are being processed and lets you retry failed ones. A number that has conversations cannot be removed.
+You can connect several numbers. The list shows each number's quality rating, messaging limit and last delivery, and **Check** tests its connection. **Processing** on the **Setup** tab shows whether deliveries are being processed and lets you retry failed ones. A number that has conversations cannot be removed. If it is only a test number, an administrator can first choose **Delete conversation** in each conversation's menu and then remove the number. A deleted conversation cannot be recovered, so do not do this with real customer conversations.
 
 ![The WhatsApp page in System settings, listing the connected numbers](/assets/apps/crm/whatsapp-settings.webp)
 

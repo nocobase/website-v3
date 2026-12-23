@@ -21,7 +21,7 @@ Cancelling a task notifies its participants. A completed or cancelled task can b
 
 ## What counts as contact
 
-A completed task, a comment or an exchange of emails counts as contact with the customer: a new lead becomes Working, and the days since last contact on leads, opportunities and companies start counting again. Scheduling a task does not count. Record a call or meeting that has already happened as a comment or a completed task.
+A completed task, a comment, or an exchange of emails or WhatsApp messages counts as contact with the customer: a new lead becomes Working, and the days since last contact on leads, opportunities and companies start counting again. Scheduling a task does not count. Record a call or meeting that has already happened as a comment or a completed task.
 
 ## Let AI help you prepare
 

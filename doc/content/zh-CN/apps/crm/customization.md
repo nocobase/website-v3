@@ -43,7 +43,7 @@ description: 给 NocoCRM 加页面和报表、调整审批与权限、修改 Age
 - **审批的步骤和审批人**：流程定义在 `approvals/deal/` 中，由 Approvals 插件运行。修改后，新版本会作为候选版本出现，由管理员在**系统设置 › 审批管理**中启用；进行中的申请仍按原来的版本走完。
 - **审批的状态和流转**：在 `server/providers/crm/approvals.ts` 中，它和流程的衔接在 `approval-flow.ts` 中。
 - **审批主题**：改 `schema.ts` 中的主题选项、`client/locales/crm/` 中的文案，以及 `server/locales/crm-ai/texts/` 中各语言的主题名称（`topicNames`）。
-- **默认的销售权限集**：定义在 `resources.ts` 的 `crmPermissionSet` 中，由种子数据在首次安装时写入一次，之后启动不会改写。新增对象或操作时，还要加到角色设置页的选项中（`client/pages/settings/permission-workspace.ts`）。
+- **默认的销售权限集**：定义在 `resources.ts` 的 `crmPermissionSet` 中，由种子数据在首次安装时写入一次，之后启动不会改写。新增的对象或操作在 `resources.ts` 中注册后，会自动出现在角色设置页。
 - **改完权限要运行** `pnpm exec vitest run tests/logic/authorization-assignment-safety.test.ts`。不要把业务权限授予所有登录用户，也不要扩大内置的 member 角色。
 
 更多见[角色与权限](roles-and-permissions.md)和[审批](approvals.md)。

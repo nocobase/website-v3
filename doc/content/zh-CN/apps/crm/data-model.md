@@ -159,7 +159,7 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 
 ### 加一个字段
 
-只是给公司或联系人加一个字段时，先看[自定义字段](custom-fields.md)能不能满足，不用改代码。需要写进代码时，以给商机加一个「合同编号」`contractNo` 为例：
+只是给公司或联系人加一个字段时，先看[自定义字段](custom-fields.md)能不能满足，不用改代码。需要写进代码时，以给商机加一个“合同编号”`contractNo` 为例：
 
 1. **写迁移**：在 `database/main/migrations/` 中新建文件，文件名沿用已有的格式，例如 `202612010001_crm_opportunity_contract_no.ts`。在 `up` 中用 `builder.alterCollection('crmOpportunities', ...)` 加字段，在 `down` 中删除它，然后执行迁移。
 2. **加字段定义**：在 `server/providers/crm/schema.ts` 的 `definitions.opportunities.fields` 中加上这个字段，写明类型、是否必填和选项；需要在列表中显示，再加到 `columns`。这一步做完，服务端校验、接口文档、新建和编辑表单、列表列和导入导出就都有了。
@@ -167,7 +167,7 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 4. **详情页**：记录详情的信息区是手动排版的。在 `client/pages/crm-entity-detail.tsx` 商机的信息分组中加上这个字段；字段图标在 `client/components/crm/field-icons.tsx` 中。
 5. **文案**：在 `client/locales/crm/index.ts` 的 `fields` 中加 `contractNo: ['Contract no.', '合同编号']`，再在其余 10 种语言的文件中各加一条。
 6. **AI**（可选）：表单整理和商机跟进只填写固定列表中的字段。想让 AI 识别或更新这个字段，要把它加到 `opportunity-capture.ts` 和 `opportunity-evaluation.ts` 的字段列表中。线索转化也只复制列出的字段，见 `conversion.ts`。
-7. **测试**：接口参考 `tests/logic/crm.test.ts`，表单和详情页参考 `tests/components/crm-form.test.tsx`。
+7. **测试**：接口参考 `tests/logic/crm/records.test.ts`，表单和详情页参考 `tests/components/crm-form.test.tsx`。
 
 权限不用改：销售角色对商机的授权覆盖所有字段，新字段自动包含在内。
 
@@ -193,7 +193,7 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 2. 在 `schema.ts` 中把它加进 `Entity` 类型和 `definitions`。接口、接口文档、表单、列表、导入导出和权限资源都按这里的定义生成。
 3. 在 `server/routes/schemas/records.ts` 的 `objectNames` 中加上它的英文名称和路径参数。
 4. 在 `client/routes.ts` 的记录页面列表中加上它和它的图标；详情页的信息区在 `client/pages/crm-entity-detail.tsx` 中手动排版。
-5. 在角色设置页的对象列表中加上它（`client/pages/settings/permission-workspace.ts`）。它的页面要加到 `resources.ts` 的 `crmPages` 中，已有系统还需要管理员在**系统设置 › 角色与权限**中授权。
+5. 它会自动出现在角色设置页的对象列表中。它的页面要加到 `server/providers/crm/resources.ts` 的 `crmPages` 中，已有系统还需要管理员在**系统设置 › 角色与权限**中授权。
 6. 在 12 种语言文件中加上它的名称、字段和选项。
 
 全局搜索、动态、销售专家、待决定等功能里也有六类对象的列表。建议交给编程 Agent，让它以现有的某类对象（例如审批）为样板，找出所有要补的地方。

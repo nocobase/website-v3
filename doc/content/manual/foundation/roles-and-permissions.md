@@ -7,7 +7,7 @@ metaDescription: Understand NocoBase's unified authorization model—page access
 
 - **Admin entry**: **System settings › Roles & permissions** (`/main/settings/roles`)
 
-## One permission model for roles, API keys, and business agents
+## Unified permission model
 
 | Principal | Permission source | Page access | Row-level data scope | `humanOnly` actions |
 | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ metaDescription: Understand NocoBase's unified authorization model—page access
 
 High-risk operations such as editing roles, managing API keys, deleting users, or voiding critical orders are marked **`humanOnly`** so only signed-in humans in a browser can execute them—never API keys or business agents.
 
-## Configure roles and the four permission dimensions
+## Roles and permission dimensions
 
 ![System settings › Roles & permissions: 1 top-level tabs, 2 role list, 3 four permission dimensions, 4 business operations and row-level scopes](/assets/manual/foundation/roles-editor.webp)
 
@@ -34,7 +34,7 @@ Match each area in the screenshot above:
    - **Row-level scopes**: Pick row scopes directly on each operation—out of the box: **All records, Records I own, Records I created, My departments, My departments and subdepartments, Custom filter, Specific records**, or link an action to view scope (**Same as view**). In the screenshot for `sales_rep`, Orders and Customers are scoped to **Records I own**, Edit links to **Same as view**, and **Approve** is marked **Sensitive** and left unchecked.
    - **Field-level permissions**: Control **readable and writable fields independently per operation** (view, create, edit, export)—for example, hiding `costPrice` and `margin` when sales reps view orders, or allowing edits only to notes while locking final price. Field rules are stripped or blocked on the server so the UI, API, exports, and agents stay identical.
 
-## Refine row visibility with Data rules
+## Data rules
 
 When role scopes alone cannot express baseline access, condition-based or record-specific cross-team sharing, or strict ceilings, switch to **Data rules**:
 
@@ -48,7 +48,7 @@ Prerequisite: **Data rules never grant an action**—a user must already hold th
 - **Sharing rules (condition-based or specific-record sharing)**: Share records matching a **filter condition** (such as all East-region orders over `$500k` shared continuously with the enterprise director) or **specific records** (such as three key orders shared with the after-sales lead during month-end delivery) with chosen users or roles without exposing the whole table (cannot share "All records").
 - **Restriction rules (hard ceiling, highest priority)**: For example, interns assigned to a Sales role must never see archived or confidential contracts—add a restriction rule **specifying what remains allowed** (such as `status ≠ archived`); anything outside is denied by the server, overriding every role and sharing rule.
 
-## Diagnose and verify with Permission check
+## Permission check
 
 When someone reports missing records—or when auditing an API key or a newly built module—open **Permission check** (system administrators only):
 
@@ -57,7 +57,7 @@ When someone reports missing records—or when auditing an API key or a newly bu
 - **Check access**: Pick any member, system key, or personal key to inspect effective permissions and page/operation consistency (such as a page allowed without its view operation). Click **Why?** on any item to trace exact roles, data rules, or `humanOnly` blocks.
 - **Configuration health**: Scans for stale grants, unmounted resources, or untitled routes.
 
-## Ask your coding agent to declare business permissions
+## Declare permissions with Coding Agent
 
 Pages without declared permissions default to system administrators only, row scopes compile into database queries, and `pnpm nocobase authorization check` statically catches missing guards:
 

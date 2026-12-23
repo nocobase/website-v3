@@ -49,7 +49,7 @@ Click any card to enter that portal's dedicated workspace:
 - The sidebar automatically hides pages the member is not allowed to open. If every permitted page requires a specific record parameter, the portal opens a helpful landing view pointing members to their record links.
 - The top-right keeps the app's shared notifications, mail, Business Agent, and personal settings controls.
 
-## Three-tier portal permissions for roles and API keys
+## Portal permissions
 
 Portals reuse the app's existing [Roles & permissions](../foundation/roles-and-permissions.md)—no separate accounts are needed. Newly installed portals are **visible only to system administrators by default** until granted explicitly.
 
@@ -71,7 +71,7 @@ Under **Settings › Roles & permissions**, select a role, open the **Portals** 
 
 Portals ship and upgrade as part of the host application rather than versioning separately. When upgrading the application database, only **installed** portals run incremental migrations; uninstalled portals remain untouched. Keep the source and migrations of disabled or uninstalled portals intact so future checks and reinstalls succeed cleanly.
 
-## Build and extend portals with your Coding Agent
+## Add portals with Coding Agent
 
 Describe your business workspace in plain language and let your Coding Agent scaffold the portal, pages, and permissions:
 

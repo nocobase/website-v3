@@ -10,7 +10,7 @@ minimumEdition: enterprise
 
 ## Open-source file audit vs. Enterprise console
 
-The open-source core (`@nocobase/audit`) and Enterprise plugin (`@nocobase/app-plugin-audit`) share the same collection and redaction engine and can be configured alone or together under `audit.transports` in `config.yml`:
+The open-source file audit and Enterprise audit console share the same collection and redaction engine and can be configured alone or together under `audit.transports` in `config.yml`:
 
 | Capability | Open-source template | Enterprise plugin |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ The open-source core (`@nocobase/audit`) and Enterprise plugin (`@nocobase/app-p
 | **UI & export** | None—ship files to external log collectors | Search/filter console, detail drawer, background Excel export, online retention |
 
 > [!NOTE]
-> No audit events are recorded until `audit.transports` is configured. The Enterprise console requires `@nocobase/app-plugin-audit`, its migration, and a `driver: database` transport.
+> No audit events are recorded until `audit.transports` is configured. The Enterprise console requires enabling the Audit Logs plugin, running its migration, and configuring a `driver: database` transport.
 
 Authentication, users, permissions, API keys, config changes, schedules, notifications, mail, approvals, files, agent runs, audit exports, and standard data mutations are audited automatically (plain read queries are excluded). Events distinguish four actor types (**User, API key, Agent run, Anonymous**) and three outcomes (**Succeeded, Failed, Denied**) using non-blocking delivery so audit errors never stall business traffic.
 
@@ -36,7 +36,7 @@ Authentication, users, permissions, API keys, config changes, schedules, notific
 - **Separation of duties**: [Roles & permissions](roles-and-permissions.md) splits page access from **View logs**, **Export logs** (sensitive), and **Configure audit logs** (high risk, human browser session only).
 - **Cluster deployments**: Use `driver: database` (or external log shippers), a shared private S3/OSS bucket for exports, and a shared Redis job queue for export and daily cleanup tasks.
 
-## Ask your coding agent to audit custom business actions
+## Set up with Coding Agent
 
 ```prompt
 Add audit logging to Customers and Orders: record credit-limit updates, order cancellations, and refunds with actor, record number, and outcome so they are filterable in Audit logs. Skip plain list queries and never write customer phone numbers, ID numbers, or payment keys to logs.

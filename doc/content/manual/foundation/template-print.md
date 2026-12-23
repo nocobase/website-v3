@@ -18,7 +18,7 @@ metaDescription: Design Word, Excel, or PowerPoint templates and generate permis
 
 ## In-app workflow and rendered output
 
-`@nocobase/app-plugin-template-print` provides the development Skill and implementation contract rather than a blank admin screen—your coding agent wires template selectors, authorization checks, data assembly, and print history straight into your business pages.
+Template printing does not use a separate blank admin screen—your coding agent follows project Skills to wire template selectors, authorization checks, data assembly, and print history directly into your business pages.
 
 For example, on an Order detail page, clicking **Print** lets users pick **Order confirmation (PDF)**, **Purchase agreement (Word)**, **Delivery note (PDF)**, **Customer statement (Excel)**, or **Delivery plan (PPT)**, with past outputs recorded in **Print history**:
 
@@ -33,7 +33,7 @@ Keep two deployment requirements in mind:
 - **PDF conversion environment**: Exporting native Office formats (such as `.docx`) needs no extra system packages. Exporting **PDF** requires local conversion dependencies in your deployment environment (such as LibreOffice and required fonts); always test fonts and pagination on the target server.
 - **Server-side permission checks**: Download endpoints re-verify record and field access for the signed-in user so restricted data cannot be printed by bypassing the UI.
 
-## Ask your coding agent to add template printing
+## Set up with Coding Agent
 
 Place your Office template in the project repository and describe the workflow in plain language:
 

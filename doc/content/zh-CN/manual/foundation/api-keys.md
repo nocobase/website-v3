@@ -61,7 +61,7 @@ curl -H "x-api-key: <your-api-key>" https://your-app.example.com/api/swagger
 | `403 KEY_SCOPE` | 密钥未勾选该动作或持有者失去该权限；用[权限检查](roles-and-permissions.md)核对 |
 | `403 KEY_HUMAN_ONLY` | 仅限人工网页确认的高危操作，不可由密钥调用 |
 
-## 用自然语言让 Coding Agent 开放接口给 API 密钥
+## 用 Coding Agent 接入
 
 业务接口默认拒绝作用域 API 密钥，避免未鉴权的接口被脚本误调。需要开放外部调用时直接说明边界：
 

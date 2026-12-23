@@ -33,7 +33,7 @@ Navigation automatically syncs with [Roles & permissions](roles-and-permissions.
 - Unauthorized entries hide automatically from menus, top bar, and breadcrumbs, empty groups collapse, and direct URLs are blocked.
 - **Important boundary**: Hiding a menu entry does not revoke permissions, and page access only guards opening the screen—API reads, writes, and row scopes are enforced independently by business operation permissions.
 
-## Ask your coding agent to adjust pages, menus, or layout
+## Customize with Coding Agent
 
 ```prompt
 Place Customers and Orders inside a collapsible "Sales" submenu in the main menu, and add an "Order numbering rules" page under System settings. Allow Sales roles to open Customers and Orders, and keep numbering rules admin-only.

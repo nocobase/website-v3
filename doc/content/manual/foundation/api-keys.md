@@ -61,7 +61,7 @@ curl -H "x-api-key: <your-api-key>" https://your-app.example.com/api/swagger
 | `403 KEY_SCOPE` | Action not granted to the key or lost by the user—inspect via [Permission check](roles-and-permissions.md) |
 | `403 KEY_HUMAN_ONLY` | High-risk action restricted to browser sessions—cannot be called with any API key |
 
-## Ask your coding agent to expose endpoints to API keys
+## Set up with Coding Agent
 
 Business endpoints reject scoped API keys by default until explicitly wired with guards and data policies:
 

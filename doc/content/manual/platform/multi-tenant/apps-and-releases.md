@@ -6,7 +6,7 @@ minimumEdition: enterprise
 
 Product and release managers run one cohesive delivery loop on the Multi-tenant Platform: **upload a tenant app version → curate its portal catalog and bundles → verify on test tenants → release to production tenants → upgrade existing tenants safely in batches**.
 
-## 1. Upload versions and manage Testing vs. Released states
+## 1. Upload and manage versions
 
 Build the tenant app archive in its own repository targeting the destination node's OS, CPU architecture, and Node.js version (bumping the version on every change), then publish it under **Apps & versions**:
 
@@ -36,7 +36,7 @@ Releasing a version **never** forces automatic upgrades on existing customers—
 
 ![Batch tenant upgrade progress screen displaying succeeded, failed-and-restored, in-progress, and queued tenants with timings plus AI Diagnose, Retry, and Rollback actions](/assets/manual/platform/multi-tenant-upgrade.webp)
 
-## 4. Safety rails: automatic backup, restore, and 30-day rollback
+## 4. Automatic backup and rollback
 
 - **Three steps per tenant**: Each tenant runs **automatic backup of database and files → deploy new version and run migrations → health check** sequentially. Only that single tenant pauses briefly; every other customer stays online.
 - **Automatic restore on failure + AI diagnosis**: If an upgrade or health check fails, the platform restores that tenant automatically from its pre-upgrade backup. Click **Diagnose** for an AI summary of the failure logs, fix the root cause, and click **Retry**.

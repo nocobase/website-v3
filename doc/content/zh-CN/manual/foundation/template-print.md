@@ -18,7 +18,7 @@ metaDescription: 了解 NocoBase 的模板打印能力：用 Word、Excel、PPT 
 
 ## 业务界面与成品效果
 
-NocoBase 的模板打印插件（`@nocobase/app-plugin-template-print`）提供开发 Skill 与参考规范，没有单独的空白后台菜单——Coding Agent 会直接把模板选择按钮、权限校验、数据装配和打印记录做进你的业务页面。
+模板打印模块没有单独的空白后台菜单，而是由 Coding Agent 按项目 Skill 直接把模板选择按钮、权限校验、数据装配和打印记录做进你的业务页面。
 
 例如在销售订单详情页，成员点击右上角 **打印** 即可按需选择 **订单确认单（PDF）、设备采购合同（Word）、发货单、客户对账单（Excel）或项目交付方案（PPT）**，并可在页面下方回看历史打印记录：
 
@@ -33,7 +33,7 @@ NocoBase 的模板打印插件（`@nocobase/app-plugin-template-print`）提供�
 - **PDF 转换依赖环境**：导出 Office 原格式（如 `.docx`）无需额外系统组件；如需导出 **PDF**，需在部署环境中配置本地文档转换依赖（如 LibreOffice 及所需中文字体），并在目标服务器实测字体与分页效果。
 - **权限严格生效**：用户只能打印自己有权查看的记录与字段，接口会按当前登录身份重新校验权限，避免绕过前端越权下载。
 
-## 用自然语言让 Coding Agent 接入模板打印
+## 用 Coding Agent 接入
 
 把做好的 Office 模板放进项目目录，直接告诉 Coding Agent 业务场景即可：
 

@@ -10,7 +10,7 @@ minimumEdition: enterprise
 
 ## 开源文件审计与企业版管理台
 
-开源核心库（`@nocobase/audit`）与企业版插件（`@nocobase/app-plugin-audit`）共用同一套采集与脱敏引擎，可在 `config.yml` 的 `audit.transports` 中单独或同时启用：
+开源文件审计与企业版审计管理台共用同一套采集与脱敏引擎，可在 `config.yml` 的 `audit.transports` 中单独或同时启用：
 
 | 能力 | 开源默认模板 | 企业版插件 |
 | --- | --- | --- |
@@ -18,11 +18,11 @@ minimumEdition: enterprise
 | **界面与导出** | 无界面，对接外部日志采集或归档 | 提供查询筛选、详情抽屉、后台 Excel 导出与在线保留期管理 |
 
 > [!NOTE]
-> 未在 `config.yml` 中配置 `audit.transports` 时不会采集审计事件。启用企业版管理台需注册 `@nocobase/app-plugin-audit`、执行迁移并配置 `driver: database`。
+> 未在 `config.yml` 中配置 `audit.transports` 时不会采集审计事件。启用企业版管理台需启用审计日志插件、执行迁移并配置 `driver: database`。
 
 登录认证、用户、权限、API 密钥、配置变更、定时任务、通知、邮箱、审批、文件、Agent 运行、审计导出以及标准数据写入接口均已自动纳入审计（普通查询接口默认不记）。记录清晰区分 **用户、API 密钥、Agent 运行、匿名** 四类主体和 **成功、失败、被拒绝** 三类结果，并采用非阻塞投递避免审计故障拖慢业务。
 
-## 查询、详情脱敏与 Excel 导出
+## 查询、脱敏与导出
 
 ![系统设置 › 审计日志：按时间、动作、资源、主体类型与结果组合筛选操作轨迹](/assets/manual/foundation/audit-logs-list-zh.webp)
 
@@ -36,7 +36,7 @@ minimumEdition: enterprise
 - **职责分离权限**：在[角色与权限](roles-and-permissions.md)中拆分为页面访问权与 **查看日志**、**导出日志**（敏感）、**配置审计日志**（高危、仅限人工浏览器会话）三项动作。
 - **多实例集群要求**：集群部署应使用 `driver: database`（或外部采集器汇总节点文件），为导出配置共享私有 S3 / OSS 存储桶，并启用共享 Redis 任务队列以保障导出与定时清理可靠运行。
 
-## 用自然语言让 Coding Agent 补齐自定义业务审计
+## 用 Coding Agent 接入
 
 ```prompt
 给客户和订单管理补齐审计日志：修改客户信用额度、作废订单和发起退款都要记入审计日志，能按动作筛选并看到操作人、单据编号和结果；普通列表查询不记，且客户手机号、身份证号和支付密钥不能写入日志。

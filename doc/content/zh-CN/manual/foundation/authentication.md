@@ -33,7 +33,7 @@ metaDescription: 了解 NocoBase 支持的登录方式（账号密码、企业 S
 
 ![个人设置 › 账号与安全：修改密码、管理已登录设备并一键下线其他会话](/assets/manual/foundation/authentication-security-zh.webp)
 
-## 权限与 Coding Agent 接入 SSO / 2FA
+## 权限与 Coding Agent 接入
 
 在[角色与权限](roles-and-permissions.md)中，身份认证后台拆分为页面访问权与 `authentication.settings` 的 **查看**、**配置**（敏感操作），二者均仅限浏览器登录会话，拒绝 API 密钥调用。
 

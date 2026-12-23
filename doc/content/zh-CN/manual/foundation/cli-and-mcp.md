@@ -3,7 +3,7 @@ title: CLI 与 MCP
 metaDescription: "把运行中的 NocoBase 3 应用安全开放给 Claude Code、Cursor、Codex、OpenCode 与 CI 脚本：对比应用 CLI 与 MCP Server，掌握 MCP 开关、只读模式与模块管控，以及应用 CLI 安装、动态命令发现和权限边界。"
 ---
 
-除了在浏览器里使用内置的[业务 Agent](business-agents.md)，团队还可以把运行中的 NocoBase 3 应用直接接入本机 AI 工具（Claude Code、Cursor、Codex、OpenCode 等）或自动化脚本。应用提供两种互补通道：**MCP Server**（零安装快速接入）和 **应用 CLI**（终端批处理、带文件传输与自带业务 Skill），两者均严格执行当前账号的[角色与权限](roles-and-permissions.md)与行级数据规则，标记为 `humanOnly` 或 `cliRoute(false)` 的敏感接口绝不会暴露。
+除了在浏览器里使用内置的[业务 Agent](business-agents.md)，团队还可以把运行中的 NocoBase 3 应用直接接入本机 AI 工具（Claude Code、Cursor、Codex、OpenCode 等）或自动化脚本。应用提供两种互补通道：**MCP Server**（零安装快速接入）和 **应用 CLI**（终端批处理、带文件传输与自带业务 Skill），两者均严格执行当前账号的[角色与权限](roles-and-permissions.md)与行级数据规则，标记为仅限人工确认（`humanOnly`）或禁止外部调用的敏感接口不会暴露。
 
 - **MCP 后台管理**：**系统设置 › AI › MCP**（`/main/settings/mcp`）
 - **成员接入入口**：点击右上角头像，在账号菜单中选择 **在 MCP 客户端中使用** 或 **在 agent 中使用 `<应用名>`**
@@ -74,10 +74,10 @@ nocobase-app profile list
 nocobase-app update
 ```
 
-- **权限完全一致**：管理员与普通专员运行同一条 `list` 命令，返回的数据范围与浏览器页面完全一致；标记为 `humanOnly` 或 `cliRoute(false)` 的敏感动作不会出现在命令树中，直接请求接口也会被拒绝。
+- **权限完全一致**：管理员与普通专员运行同一条 `list` 命令，返回的数据范围与浏览器页面完全一致；标记为仅限人工确认（`humanOnly`）或禁止外部调用的敏感动作不会出现在命令树中，直接请求接口也会被拒绝。
 - **脚本安全选项**：支持 `--json` 统一信封格式和标准退出码（`0` 成功、`1` 运行错误、`2` 参数错误）；支持幂等键的写命令可用 `--operation-key <key>` 防重放，也可用 `--dry-run` 试运行。
 
-## 用自然语言让 Coding Agent 扩展业务命令
+## 用 Coding Agent 扩展命令
 
 新增业务模块后，直接告诉 Coding Agent 哪些业务操作应开放给外部 CLI/MCP、哪些必须留给人工确认：
 

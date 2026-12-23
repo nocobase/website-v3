@@ -3,7 +3,7 @@ title: Knowledge base
 metaDescription: "Store team policies, manuals, and files in NocoBase 3 Knowledge base: multi-space organization and inheritance, versioned Markdown, automatic file text extraction, change proposals and review, full-text and optional semantic search, and three-tier permissions."
 ---
 
-NocoBase 3 ships with a standalone **Knowledge base** plugin (`@nocobase/app-plugin-knowledge`) so teams and business agents read from the same up-to-date policies, SOPs, and product manuals. It **does not require AI or Agent modules**—you can run it purely as an internal documentation hub. When paired with [Business agents](business-agents.md), agents automatically search and cite documents within the active user's permissions and submit change proposals for human review instead of editing directly.
+NocoBase 3 ships with a standalone **Knowledge base** module so teams and business agents read from the same up-to-date policies, SOPs, and product manuals. It **does not require AI or Agent modules**—you can run it purely as an internal documentation hub. When paired with [Business agents](business-agents.md), agents automatically search and cite documents within the active user's permissions and submit change proposals for human review instead of editing directly.
 
 - **Availability**: Pre-installed in default and Enterprise templates (disabled by default); enable via [Plugins](plugins.md) or ask your Coding Agent.
 - **Default entry**: **Knowledge** in the main menu (`/main/knowledge`), or embedded inside project and business pages.

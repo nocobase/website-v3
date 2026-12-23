@@ -116,7 +116,7 @@ Passing `config check`, `/api/healthz`, and `/settings/distributed` does not pro
 | **ID generation and config sync** | Concurrent inserts on A and B have no ID collisions; online settings saved on A take effect on B within the sync interval |
 | **Failover** | Stopping one instance keeps requests and sessions working seamlessly on the surviving instance |
 
-## Using natural language to plan and run rollout with an Agent
+## Deploy with Coding Agent
 
 Before modifying code or scaling out, ask your local development Agent to perform a read-only audit using the bundled Cluster readiness Skill:
 

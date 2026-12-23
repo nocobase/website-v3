@@ -33,7 +33,7 @@ Under **Personal settings › Account & security** (`/main/me/security`), member
 
 ![Personal settings › Account & security showing password change and active signed-in devices](/assets/manual/foundation/authentication-security.webp)
 
-## Permissions and wiring SSO / 2FA with your coding agent
+## Permissions and Coding Agent
 
 Under [Roles & permissions](roles-and-permissions.md), authentication administration separates page access from `authentication.settings` **View** and **Configure** (sensitive); both require a browser login session and reject API keys.
 

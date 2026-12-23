@@ -45,7 +45,7 @@ Open **Version history**, select a candidate version, and click **Compare with c
 - **Delete unused versions and empty flows**: Candidate versions with zero requests and flows with zero submitted records can be deleted cleanly in both Community and Pro; versions tied to historical records are protected permanently for audit integrity.
 - **Import and export flow packages (Pro)**: Export any flow as a package directly from the admin console or upload a package into another environment (imported packages always land as candidate versions awaiting activation).
 
-## Working with Git-based delivery (Community & Pro)
+## Git-based delivery
 
 For teams following structured dev → staging → production workflows, approval definitions can also live right inside the application repository for Git versioning, code review, and CI testing:
 

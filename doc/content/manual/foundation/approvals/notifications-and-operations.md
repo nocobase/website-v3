@@ -44,7 +44,7 @@ Real approvals rarely stop at "form approved"—they check budgets or inventory 
 - **Reliable external database writeback (Pro)**: When updating external ERP or finance databases, writeback instructions are recorded atomically alongside the approval outcome and delivered asynchronously with deduplication. If the external database is temporarily unreachable, the approval still succeeds—administrators can inspect the error on the request timeline and click **Retry external sync**.
 - **Pre-activation data impact review**: Before activating a candidate version, the console lists every internal and external table read or written by its hooks so administrators can review the blast radius.
 
-## Ongoing operations: delegation, handover, and approver replacement (Pro)
+## Delegation, handover, and replacement (Pro)
 
 ### Personal approval delegation
 
@@ -81,7 +81,7 @@ Under [Roles & permissions](../roles-and-permissions.md), approval admin access 
 
 With Enterprise [Audit logs](../audit-logs.md) enabled, admin terminations (with reasons), admin reassignments, bulk handovers, external sync retries, version creation/edits/activation/rollback/deletion, people updates, and package imports are all recorded automatically.
 
-## Customize approvals with your Coding Agent
+## Customize with Coding Agent
 
 When you want approvals deeply integrated with your business tables or external systems, describe your goal in plain business language to your Coding Agent:
 

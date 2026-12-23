@@ -3,7 +3,7 @@ title: CLI and MCP
 metaDescription: "Connect running NocoBase 3 apps safely to Claude Code, Cursor, Codex, OpenCode, and CI scripts: compare App CLI vs. MCP Server, configure MCP toggles, read-only mode, and module access, and install the dynamic App CLI."
 ---
 
-Beyond the in-app [Business agents](business-agents.md), teams can connect a running NocoBase 3 application directly to local AI clients (Claude Code, Cursor, Codex, OpenCode) and terminal automation. Two complementary channels are built in: **MCP Server** for zero-install client access and **App CLI** for terminal scripting, file transfers, and bundled app skills. Both enforce the caller's exact [roles and permissions](roles-and-permissions.md) and row-level scopes, and never expose actions marked `humanOnly` or `cliRoute(false)`.
+Beyond the in-app [Business agents](business-agents.md), teams can connect a running NocoBase 3 application directly to local AI clients (Claude Code, Cursor, Codex, OpenCode) and terminal automation. Two complementary channels are built in: **MCP Server** for zero-install client access and **App CLI** for terminal scripting, file transfers, and bundled app skills. Both enforce the caller's exact [roles and permissions](roles-and-permissions.md) and row-level scopes, and never expose actions marked `humanOnly` or restricted from external calls.
 
 - **MCP administration**: **System settings › AI › MCP** (`/main/settings/mcp`)
 - **Member setup**: Open the top-right account menu and pick **Use in MCP client** or **Use `<App>` in agent**
@@ -74,10 +74,10 @@ nocobase-app profile list
 nocobase-app update
 ```
 
-- **Identical permission enforcement**: Running `list` as an admin vs. a specialist returns the exact same row scope they see in the browser; `humanOnly` and `cliRoute(false)` endpoints never appear in the manifest and are rejected server-side.
+- **Identical permission enforcement**: Running `list` as an admin vs. a specialist returns the exact same row scope they see in the browser; `humanOnly` and externally restricted actions never appear in the command tree and are rejected server-side.
 - **Script-friendly primitives**: `--json` returns a consistent envelope with standard exit codes (`0` ok, `1` runtime/server error, `2` usage error); idempotent write commands support `--operation-key <key>` and `--dry-run`.
 
-## Exposing new business commands with your Coding Agent
+## Extend commands with Coding Agent
 
 ```prompt
 Expose list, get, create, and update-notes operations for sales orders to the App CLI and MCP clients so the team can look up and log notes from their terminal or local AI tools.

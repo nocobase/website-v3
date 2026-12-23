@@ -27,9 +27,9 @@ metaDescription: 「System settings › Departments」で部署ツリー、主�
 - **データ範囲**：業務テーブルに所属部門フィールド（`departmentId`）があると、[ロールと権限](roles-and-permissions.md)で **My departments** / **My departments and subdepartments** を選択できます。
 - **部門長・上長の探索**：申請者の主所属の部門長を探索し、未設定の場合は部署ツリーを上位へ辿って最も近い部門長を返します。
 
-## エンタープライズ版：組織図・レポートライン・一括取込・変更履歴
+## エンタープライズ拡張機能
 
-`@nocobase/app-plugin-department-pro` を有効化すると、既存の部署や権限設定を変えずに 4 つの機能が追加されます。
+エンタープライズ組織プラグインを有効化すると、既存の部署や権限設定を変えずに 4 つの機能が追加されます。
 
 - **組織図**：組織全体をツリー表示し、部門長不在の部署をハイライト。特定部署へのフォーカス表示と白背景の PNG / SVG 画像出力に対応します。
 
@@ -42,7 +42,7 @@ metaDescription: 「System settings › Departments」で部署ツリー、主�
 - **Excel 一括インポート**：部署とメンバーの Excel を事前検証し、エラーがあれば書き込みを止めて注釈付きファイルを返却。問題がなければ一括で適用します。
 - **変更履歴とエクスポート**：部署・メンバー・部門長・職位・レポートライン・一括取込のすべての変更を記録し、操作者・日付・種別で絞り込んでエクスポートできます。
 
-## 権限と Coding Agent での連携
+## 権限と Coding Agent 連携
 
 [ロールと権限](roles-and-permissions.md)では、`department.read` で閲覧、`department.manage` で構成編集・直属上長設定・一括取込・変更履歴閲覧およびエクスポートを許可します。
 

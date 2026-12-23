@@ -51,7 +51,7 @@ NocoBase 3 draws a clear line between pulling a request back to edit and ending 
 - **Admin reassignment**: A document administrator changes the assignee of an open task directly. Unlike a personal transfer, **admin reassignment does not take away the applicant's pre-action withdrawal window**, and both the timeline and audit log clearly record who reassigned whose task to whom.
 - **Candidate restrictions**: When a step restricts eligible candidates, transfers, added signers, admin reassignments, and bulk handovers all enforce that list on the server.
 
-## Business Agent pre-review, printing, and export (Pro)
+## Pre-review, printing, and export (Pro)
 
 - **Business Agent pre-review**: Paired with [Business Agents](../business-agents.md), an approval assistant can automatically inspect linked orders, customer credit, payment history, or stock levels—or respond when a reviewer asks—and post risk findings as a pre-review note on the timeline (shown above). Regardless of the note, **approving, rejecting, returning, withdrawing, canceling, and transferring always require a human**.
 - **Print approval record**: Any submitted request (excluding drafts) can be printed from **More actions** in the top-right corner with all rounds and timeline events included. Use the built-in layout or bind custom Word / PDF templates via [Template printing](../template-print.md), matching templates by request status (for example, pending-revision requests omit a completion timestamp and stay distinct from canceled ones).

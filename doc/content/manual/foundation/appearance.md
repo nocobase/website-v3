@@ -26,7 +26,7 @@ metaDescription: White-label your NocoBase app with your own brand name, logos, 
 
 Every online override supports one-click **Reset to default** back to `config.yml` or built-in defaults, and concurrent edits prompt before overwriting. Read-only fields indicate view-only permissions, disabled database config store, environment-variable / `config.locked` locks, or shorthand syntax in `config.yml` (such as a single-line `logo: /logo.svg`).
 
-## Ask your coding agent to customize brand colors, layouts, or themes
+## Customize with Coding Agent
 
 When you want to **change the brand primary color, adjust typography or border radius, reshape the default layout, or add a custom theme preset**, tell your coding agent directly:
 

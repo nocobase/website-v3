@@ -10,7 +10,7 @@ metaDescription: NocoBase で Gmail・Microsoft 365・任意の IMAP/SMTP 業務
 - **個人メール設定**：**Mail settings**（`/main/mailboxes/accounts`）
 - **管理者設定**：**System settings › Mailboxes**（`/main/settings/mail`）
 
-## 主な機能一覧
+## 主な機能
 
 | 機能 | 内容 |
 | --- | --- |
@@ -59,7 +59,7 @@ metaDescription: NocoBase で Gmail・Microsoft 365・任意の IMAP/SMTP 業務
 - **実行設定**：自動同期間隔（既定 `5` 分）、バッチサイズ（既定 `100` 件）、ログ保持日数（既定 `90` 日）、**リアルタイム受信**（Gmail / Microsoft 365 は公開 HTTPS Webhook とシークレットが必要）を調整します。複数インスタンスの[クラスター構成](../operations/cluster/overview.md)では共有 Redis キュー（`MAIL_JOBS`）を設定します。
 - **権限分離**：[ロールと権限](roles-and-permissions.md)で `mail.workspace`（利用・送信）、`mail.team`（閲覧・処理）、`mail.admin`（監視・ジョブ操作）、`mail.settings`（プロバイダーと実行設定変更、機密操作）を分離し、運用管理者が他人のメール本文を読めない構造になっています。
 
-## Coding Agent で業務ページへメールを組み込む
+## Coding Agent による組み込み
 
 ```prompt
 顧客詳細と受注詳細に「顧客メール」セクションを追加し、現在のメンバーが同期済みのうち顧客ドメインに一致するメールを表示してください。注文番号と顧客名を差し込むテンプレートからそのまま送信でき、他メンバーのメールは非公開のままにしてください。

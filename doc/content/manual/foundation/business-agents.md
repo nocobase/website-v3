@@ -10,7 +10,7 @@ Three properties set them apart from standalone chat tools: they **understand li
 - **Default entry**: Click the top-right chat icon (or press `⌘J` / `Ctrl+J`) from any page to slide open the side panel; expand to `/main/chat` for **My chats**; manage personal defaults under **Personal settings › Agent** (`/main/me/agent`).
 - **Admin management**: **System settings › AI › Agents** (`/main/settings/agents`).
 
-## Far beyond a top-right chat drawer: compose agents anywhere
+## Ways to embed business agents
 
 The top-right side panel is only the **default out-of-the-box entry**, not the only way to use business agents. When building features with your Coding Agent, you can embed business agents into any workflow or UI form factor:
 
@@ -37,7 +37,7 @@ Expanding to `/main/chat` preserves unsent drafts, up to 10 attachments, and pag
 
 ![Full-screen My chats workspace with conversation filters on the left and the active conversation stream and model controls on the right](/assets/manual/foundation/agents/chat-workspace.webp)
 
-## Two built-in agent types and their two foundations
+## Chat Agent and Coding Agent
 
 NocoBase 3 provides two online agent types—**Chat Agent** and **Coding Agent**—backed by two parallel foundations, **[Model services](models.md)** and **[Runtimes](runtimes.md)**. Enable either one or run both side by side:
 
@@ -48,7 +48,7 @@ NocoBase 3 provides two online agent types—**Chat Agent** and **Coding Agent**
 
 Both share the same security guardrails, [Skills](skills.md), [Knowledge base](knowledge.md), and [Usage and pricing](usage.md) tracking.
 
-## Getting started in three steps
+## Setup and configuration
 
 ### 1. Connect a foundation
 
@@ -73,7 +73,7 @@ Manage all Chat Agents and Coding Agents under **System settings › AI › Agen
 - **Connect team documentation ([Knowledge base](knowledge.md))**: Store policies, handbooks, and PDF/Office files in Knowledge base so agents automatically search and cite authoritative passages within the caller's permissions without editing source docs directly.
 - **Personal preferences**: Every signed-in member can open **Personal settings › Agent** (`/main/me/agent`) to choose their personal default agent, reasoning effort, and runtime preference, and inspect their own 30-day usage.
 
-## Three non-negotiable security boundaries
+## Security boundaries
 
 Whether an agent runs from the chat drawer, an inline button, a custom assistant widget, or a background workflow, the server enforces three hard boundaries on every run:
 
@@ -81,7 +81,7 @@ Whether an agent runs from the chat drawer, an inline button, a custom assistant
 2. **Row-level data scopes always apply**: Queries filter through the caller's exact data rules—a regional manager only sees orders in their region, and a support rep only sees assigned tickets.
 3. **Human confirmation and `humanOnly` guardrails**: Sensitive tools (such as sending emails, creating restock requests, or mutating key records) pause and wait for the requester's explicit approval. High-risk actions marked `humanOnly` (such as final approval decisions, closing tickets, or changing security settings) are blocked for every agent.
 
-## Composing business agents with your Coding Agent
+## Set up with Coding Agent
 
 Tell your Coding Agent exactly how and where you want AI to show up—no need to restrict yourself to the default side panel:
 

@@ -46,7 +46,7 @@ Skills follow the open **Agent Skills** directory standard and support both live
 - **[Skills](skills.md)**: Rules and procedures telling agents *how to work* (approval checklists, reply guardrails, output formats, helper scripts), read on demand according to scope and description.
 - **[Knowledge base](knowledge.md)**: Reference documentation for both *people and agents to search* within permissions (company policies, product manuals, PDF/Office files), retrieved and cited on demand.
 
-## Creating and binding a skill with your Coding Agent
+## Manage skills with Coding Agent
 
 ```prompt
 Create a business skill named order-approval-check instructing our Approval Agent to verify, in order, whether the discount exceeds 15%, whether the customer has invoices overdue by more than 30 days, and whether inventory meets the delivery date, returning a structured Summary / Risks / Recommendation block and never approving or rejecting on the approver's behalf.

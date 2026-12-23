@@ -39,7 +39,7 @@ Under **System settings › Notifications › Channels**, add, edit, disable, an
 
 ![Inbox workspace with Pending and Unread filters on the left and message details on the right](/assets/manual/foundation/notifications-inbox.webp)
 
-## Permissions and wiring notifications with your coding agent
+## Permissions and Coding Agent
 
 Under [Roles & permissions](roles-and-permissions.md), notification administration separates page access from **View**, **Manage** (test, retry, edit template copy—sensitive), and **Configure** (edit channels and runtime settings—sensitive).
 

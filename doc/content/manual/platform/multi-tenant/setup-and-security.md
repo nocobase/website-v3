@@ -45,7 +45,7 @@ Open **System settings › Login & security** to enforce organization-wide secur
 - **Lockout & idle timeout**: Defaults to locking an account for **30 minutes** after **5 consecutive failed logins** (across both username and email sign-in; admins can unlock early). Setting an **idle timeout (hours)** revokes inactive sessions across all browser tabs.
 - **Console IP allowlist**: Leave blank to allow all addresses, or enter comma-separated IPv4/IPv6 addresses or CIDR ranges (always include your own current address).
 
-## Team accounts, preset roles, and tenant-scope access
+## Team accounts and roles
 
 Manage provider staff under **Accounts** (supporting CSV bulk import and temporary account expiry dates; disabling an offboarded member immediately revokes access to both the platform and all tenants), and assign responsibilities under **Roles & permissions**.
 

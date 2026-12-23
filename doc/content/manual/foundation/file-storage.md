@@ -23,7 +23,7 @@ Declare disks under `drive` in `config.yml` (or via environment variables), then
 - **Record-level permission isolation**: NocoBase intentionally has no global file browser dumping attachments from every module into one folder. Any business table can attach files (with built-in upload progress, retry, and cancel), and downloads verify record permissions using short-lived signed URLs. Failed business writes automatically clean up uploaded files to prevent orphans, and managed files are included in unified backup archives.
 - **Built-in browser preview & local text extraction**: Common images, PDF, plain text / Markdown, audio/video, and **DOCX, XLSX, PPTX** render directly in the browser—even for private authenticated files (legacy `.doc/.xls/.ppt` fall back to external preview for public links only; HTML, SVG, and XML never render inline for security). Document text from PDFs and Office files can also be extracted locally inside an isolated server process (never sent to external services) for [Knowledge base](knowledge.md) and business search.
 
-## Inspect disks and run connectivity checks in System settings
+## Disk inspection and checks
 
 Open **System settings › File storage** (`/main/settings/file-storage`) for a read-only view of configured disks and registered features (showing only redacted location summaries, never raw secrets):
 
@@ -41,7 +41,7 @@ Open **System settings › File storage** (`/main/settings/file-storage`) for a 
 - **Deleting records keeps physical files by default**: Removing an attachment record deletes metadata only to prevent accidental data loss; explicit object cleanup is handled per feature when needed.
 - **Admin permissions**: Under [Roles & permissions](roles-and-permissions.md), viewing this screen requires **File storage** page access and **View**; running checks also requires **Check storage**.
 
-## Ask your coding agent to configure storage or add attachments
+## Set up with Coding Agent
 
 ```prompt
 Add an Alibaba Cloud OSS disk as the default storage in config.yml (using placeholder credentials and oss-cn-hangzhou), raise the per-file limit to 50 MB, and keep the existing local disk so old files stay accessible.

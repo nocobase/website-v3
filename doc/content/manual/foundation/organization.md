@@ -27,9 +27,9 @@ Members come from [Users](users.md) (service accounts and system API keys cannot
 - **Data scopes**: Any business table with an owning-department column (`departmentId`) automatically unlocks **My departments** and **My departments and subdepartments** in [Roles & permissions](roles-and-permissions.md).
 - **Finding heads & superiors**: Approval and workflow routing resolves the requester's primary department head, walking up the tree to the nearest ancestor with a head if none is set directly.
 
-## Enterprise: org chart, reporting lines, import, and change logs
+## Enterprise capabilities
 
-Enabling `@nocobase/app-plugin-department-pro` keeps existing departments and permissions intact while adding four capabilities:
+Enabling the Enterprise organization plugin keeps existing departments and permissions intact while adding four capabilities:
 
 - **Org chart**: Interactive top-down visualization flagging departments with **No head**, with branch focus and clean light-background PNG/SVG export.
 
@@ -42,7 +42,7 @@ Enabling `@nocobase/app-plugin-department-pro` keeps existing departments and pe
 - **Excel bulk import**: Pre-validates the entire workbook before applying changes atomically—errors prevent partial writes and provide an annotated error file.
 - **Change log & export**: Automatically records every department, member, head, title, reporting-line, and import change, searchable by operator, date, and type with export support.
 
-## Permissions and coding agent collaboration
+## Permissions and Coding Agent
 
 Under [Roles & permissions](roles-and-permissions.md), `department.read` grants read-only viewing of departments, titles, and reporting chains; `department.manage` grants structure edits, direct superiors, bulk import, and change-log viewing/export.
 

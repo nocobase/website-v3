@@ -13,9 +13,9 @@ metaDescription: Learn what NocoBase Scheduled jobs provide—recurring business
 - **Read-only by default**: Built-in cleanup and maintenance jobs cannot be paused or triggered accidentally. Only when a business job explicitly opts in and the admin holds **Manage** permission are controls shown:
   - **Enable / disable**: Pausing persists across restarts and deployments without aborting an active run;
   - **Run now**: Triggers an immediate manual run logged in [Audit logs](audit-logs.md) without shifting the schedule or consuming run limits.
-- **Overlap protection & multi-instance clusters**: Defaults to **skip if the previous run is still active**. Local dev uses the `memory` backend; multi-node clusters switch to a shared Redis backend (`@nocobase/app-plugin-jobs-redis`) so each cycle runs on only one instance (keep external writes and billing idempotent in business code).
+- **Overlap protection & multi-instance clusters**: Defaults to **skip if the previous run is still active**. Local dev uses the `memory` backend; multi-node clusters switch to a shared Redis backend so each cycle runs on only one instance (keep external writes and billing idempotent in business code).
 
-## Monitor tasks and troubleshoot runs in System settings
+## Monitoring and run history
 
 Inspect business and system maintenance jobs, triggers, next run times, and latest outcomes under **Tasks** (failures highlight at the top):
 
@@ -27,15 +27,15 @@ Switch to **Run history** to filter executions across tasks by status (**Succeed
 
 Under **Runtime configuration**, inspect the scheduler backend, active business queue health (waiting, active, delayed, failed counts across approvals, notifications, mail, and audit), and adjust history retention online (default **90 days** and **1,000 runs per task**, prioritizing failed and interrupted records).
 
-## Beyond schedules: queues, message broker, and concurrency locks
+## Queues, message broker, and locks
 
 Alongside recurring scheduled jobs, NocoBase provides three complementary background execution primitives on the same foundation (wired into code by your coding agent as needed):
 
-- **Persistent job queues (`Queue`)**: Run on-demand async workloads (bulk imports, exports, report generation) with delays, priorities, automatic retries, and restart durability; clusters switch to shared Redis (`@nocobase/app-plugin-queue-redis`).
-- **Transactional message broker (`Message Broker` / RabbitMQ)**: Deliver reliable cross-module events and external integrations with built-in Outbox / Inbox guarantees (published only after database commit, deduplicated on delivery). Enterprise includes RabbitMQ integration (`@nocobase/app-plugin-message-broker-rabbitmq`) with publisher confirms, auto-reconnect, and dead-letter queues.
-- **Concurrency locks & rate limiting (`Concurrency`)**: Named distributed locks with automatic renewal (preventing duplicate charges or race conditions) and cluster-wide rate limits via `@nocobase/app-plugin-concurrency-redis`.
+- **Persistent job queues (`Queue`)**: Run on-demand async workloads (bulk imports, exports, report generation) with delays, priorities, automatic retries, and restart durability; clusters switch to a shared Redis queue backend.
+- **Transactional message broker (`Message Broker` / RabbitMQ)**: Deliver reliable cross-module events and external integrations with built-in Outbox / Inbox guarantees (published only after database commit, deduplicated on delivery). Enterprise includes RabbitMQ integration with publisher confirms, auto-reconnect, and dead-letter queues.
+- **Concurrency locks & rate limiting (`Concurrency`)**: Named distributed locks with automatic renewal (preventing duplicate charges or race conditions) and cluster-wide rate limits backed by shared Redis.
 
-## Permissions and coding agent collaboration
+## Permissions and Coding Agent
 
 Under [Roles & permissions](roles-and-permissions.md), Schedules splits page access from `scheduler.schedules` **View** and **Manage** (pause, run now, rerun, retention—sensitive), with all management actions recorded in [Audit logs](audit-logs.md).
 

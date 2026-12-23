@@ -39,7 +39,7 @@ metaDescription: 了解 NocoBase 支持的 5 类通知渠道（站内信、邮�
 
 ![站内信工作台：左侧筛选待处理与未读消息，右侧阅读详情并直达业务单据](/assets/manual/foundation/notifications-inbox-zh.webp)
 
-## 权限与 Coding Agent 接入通知
+## 权限与 Coding Agent 接入
 
 在[角色与权限](roles-and-permissions.md)中，通知后台拆分为页面访问权与 **查看**、**管理**（发测试、重试投递、改文案，敏感操作）、**配置**（改渠道与运行参数，敏感操作）三项动作。
 

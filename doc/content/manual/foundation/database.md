@@ -21,7 +21,7 @@ An application can connect to multiple databases at once, each configured with o
 
 **External** defines schema ownership, not data read-only access; whether business code can read or write rows still depends on database user privileges and app permissions.
 
-## Model tables, migrate, and connect external databases with your coding agent
+## Manage databases with Coding Agent
 
 Table creation, column changes, and indexes live as versioned migrations in your repository—reviewed in Git, tested, and deployed cleanly rather than edited live in the browser. Migrations run with a **migration lock** (only one runs at a time) and **checksum verification** (tampered history is rejected automatically). You can also package managed databases and files into a single **SHA-256 verified backup archive**—restores snapshot the current state first, reject incompatible archives, and roll back automatically on failure:
 

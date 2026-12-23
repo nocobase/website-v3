@@ -26,7 +26,7 @@ metaDescription: 了解如何把 NocoBase 应用替换为企业自有品牌、Lo
 
 凡在线保存过的字段均支持单项 **恢复默认** 回退到 `config.yml` 或内置默认值，多人同时保存时会提示冲突并保留草稿。若某项显示只读，通常是当前角色仅有 **查看** 权限、在线配置库已关闭、被环境变量或 `config.locked` 锁定，或 `config.yml` 中使用了单行简写（如 `logo: /logo.svg`）。
 
-## 让 Coding Agent 定制品牌主色、布局或专属主题
+## 用 Coding Agent 定制
 
 如果想进一步**更换全站品牌主色、调整字体圆角、改动默认页面布局或新增专属主题预设**，直接告诉 Coding Agent 即可：
 

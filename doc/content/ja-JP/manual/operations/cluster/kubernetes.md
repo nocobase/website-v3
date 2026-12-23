@@ -36,7 +36,7 @@ my-app-k8s/
 
 以下は Namespace `my-app`、イメージ `registry.example.com/team/my-app:1`、URL `https://apps.example.com/main/` の例です。`<…>` は実環境の値へ置き換えてください。
 
-## 自然言語で Agent にマニフェスト作成とデプロイを依頼する
+## Coding Agent によるデプロイ
 
 ローカルの開発 Agent がリポジトリと対象クラスターの `kubectl` にアクセスできる場合は、まず構成確認とマニフェスト生成を依頼してレビューします（パスワード、鍵、レジストリトークンはプロンプトへ書かず、ローカルファイルや既存 Secret から渡します）。
 

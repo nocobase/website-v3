@@ -42,7 +42,7 @@ NocoBase 3 应用由 **包依赖** 和 **复制到项目里的模板源码**（�
 
 ## 使用 Agent 升级（推荐）
 
-应用自带的升级指引位于 `.agents/skills/nocobase-app-upgrade/SKILL.md`（安装依赖时自动同步；如果缺失，先执行 `pnpm nocobase skills sync`）。直接让本地 Coding Agent 先读 Skill、给出详细计划，你确认后再由它执行合并与验证。
+应用自带升级 Skill（`.agents/skills/nocobase-app-upgrade/SKILL.md`；若缺失可先执行 `pnpm nocobase skills sync`）。直接让本地 Coding Agent 先读 Skill、给出升级计划，确认后再由它执行合并与验证。
 
 ### 升级到新版 NocoBase
 

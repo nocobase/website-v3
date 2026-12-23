@@ -3,7 +3,7 @@ title: CLI と MCP
 metaDescription: "稼働中の NocoBase 3 アプリを Claude Code、Cursor、Codex、OpenCode や CI スクリプトへ安全に接続：アプリ CLI と MCP Server の比較、MCP スイッチ・読み取り専用モード・モジュール制御、動的アプリ CLI の導入と権限境界。"
 ---
 
-ブラウザー内の[業務エージェント](business-agents.md)に加えて、稼働中の NocoBase 3 アプリをローカルの AI ツール（Claude Code、Cursor、Codex、OpenCode など）や自動化スクリプトへ直接接続できます。ローカルインストール不要の **MCP Server** と、ファイル送受信や同梱スキルに対応する **アプリ CLI** の 2 経路を備え、いずれも呼び出し元の[ロールと権限](roles-and-permissions.md)と行レベル範囲を厳格に強制し、`humanOnly` や `cliRoute(false)` 指定の機密操作は一切公開しません。
+ブラウザー内の[業務エージェント](business-agents.md)に加えて、稼働中の NocoBase 3 アプリをローカルの AI ツール（Claude Code、Cursor、Codex、OpenCode など）や自動化スクリプトへ直接接続できます。ローカルインストール不要の **MCP Server** と、ファイル送受信や同梱スキルに対応する **アプリ CLI** の 2 経路を備え、いずれも呼び出し元の[ロールと権限](roles-and-permissions.md)と行レベル範囲を厳格に強制し、`humanOnly` 指定や外部呼び出し制限付きの機密操作は公開しません。
 
 - **MCP 管理画面**：**システム設定 › AI › MCP**（`/main/settings/mcp`）
 - **メンバー接続入口**：右上アカウントメニューの **MCP クライアントで使用** または **エージェントで `<アプリ名>` を使用**
@@ -74,10 +74,10 @@ nocobase-app profile list
 nocobase-app update
 ```
 
-- **画面と同一の権限判定**：管理者と担当者が同じ `list` を実行しても、返却範囲はブラウザー画面と完全一致します。`humanOnly` や `cliRoute(false)` 指定の操作は一覧に現れず、直接呼び出しても拒否されます。
+- **画面と同一の権限判定**：管理者と担当者が同じ `list` を実行しても、返却範囲はブラウザー画面と完全一致します。`humanOnly` 指定や外部呼び出し制限付きの操作は一覧に現れず、直接呼び出しても拒否されます。
 - **自動化向けオプション**：`--json` の統一エンベロープと標準終了コード（`0` 成功、`1` 実行エラー、`2` 引数エラー）に加え、冪等キー `--operation-key <key>` や `--dry-run` をサポートします。
 
-## 自然言語で Coding Agent に業務コマンド公開を依頼する
+## Coding Agent によるコマンド拡張
 
 ```prompt
 受注モジュールの一覧・詳細・新規作成・メモ更新をアプリ CLI と MCP クライアントへ公開し、端末やローカル AI ツールから照会・記録できるようにしてください。

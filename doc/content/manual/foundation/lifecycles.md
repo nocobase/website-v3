@@ -9,6 +9,8 @@ metaDescription: Declare record state machines, transition guards, conditional b
 
 NocoBase ships a single-record lifecycle engine in the open-source foundation, plus parallel child-process coordination starting in Professional:
 
+![Sales order detail drawer showing record lifecycle transition history from Draft through In approval and Approved to Shipped, with actor, timestamp, and note at every step](/assets/manual/foundation/lifecycle-order-detail.webp)
+
 | Capability | What it provides |
 | --- | --- |
 | **State machine & concurrency guards** | Declare stages, valid transitions, and pre-checks (who can act and what fields are required). Concurrent actions on the same record allow only one valid transition |
@@ -23,7 +25,7 @@ NocoBase ships a single-record lifecycle engine in the open-source foundation, p
 - **Approvals**: Human review steps on a record (sequential, unanimous, any-one, delegation, CC); an approval can serve as one stage inside a lifecycle.
 - **Scheduled jobs**: Recurring batch maintenance or sync jobs (such as daily reconciliation); see [Scheduled jobs](schedules.md).
 
-## Ask your coding agent to add a lifecycle
+## Set up with Coding Agent
 
 Lifecycles do not use a fixed admin screen—your coding agent declares them in code via Skills and renders status indicators, available actions, and transition history directly on your business detail page:
 

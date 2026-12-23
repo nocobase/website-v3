@@ -36,7 +36,7 @@ my-app-k8s/
 
 Examples below use namespace `my-app`, image `registry.example.com/team/my-app:1`, and URL `https://apps.example.com/main/`. Replace angle-bracket `<…>` placeholders with real values.
 
-## Using natural language to generate and run deployment with an Agent
+## Deploy with Coding Agent
 
 If your local Agent has access to the application repository and `kubectl` access to the cluster, start by having it inspect the project and generate manifests for review (supply passwords, keys, and registry tokens via local files or existing cluster Secrets rather than in the prompt):
 

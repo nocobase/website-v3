@@ -42,7 +42,7 @@ Check the `nocobase` block in your root `package.json`:
 
 ## Upgrade with an Agent (recommended)
 
-Your project includes the built-in upgrade workflow at `.agents/skills/nocobase-app-upgrade/SKILL.md` (synchronized on install; if missing, run `pnpm nocobase skills sync`). Ask your local Coding Agent to produce a plan first, review it, and let the Agent apply and verify the merge.
+Your project includes the upgrade Skill at `.agents/skills/nocobase-app-upgrade/SKILL.md` (if missing, run `pnpm nocobase skills sync`). Ask your local Coding Agent to produce a plan first, review it, and let the Agent apply and verify the merge.
 
 ### Upgrading to a newer NocoBase version
 

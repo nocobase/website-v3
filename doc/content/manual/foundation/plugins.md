@@ -19,7 +19,7 @@ Three safeguards apply when changing plugins:
 - **Historical data is preserved**: Disabling or removing a plugin never drops existing database tables or records automatically.
 - **Production is read-only**: Deployed artifacts do not include source files. Always change plugins in the source repository, commit, and redeploy.
 
-## Customizing plugins: extension points, partial eject, and internal plugins
+## Extensions and partial eject
 
 When a built-in plugin needs business-specific behavior, progress from lightest to deepest:
 
@@ -27,7 +27,7 @@ When a built-in plugin needs business-specific behavior, progress from lightest 
 - **Partial source eject (`plugin eject`)**: To customize a single plugin page or route (such as adding company-specific columns to the Users screen), eject only that unit into your project while the rest of the plugin keeps upgrading normally. After upgrades, `pnpm nocobase plugin eject --status` lists any ejected units whose upstream changed.
 - **Cross-project internal plugins**: Package shared domain modules (like a common contracts engine or ERP connector) as internal plugins so each project pins and upgrades versions independently.
 
-## Inspect status and commands in System settings
+## View status in System settings
 
 Open **System settings › Plugins** (`/main/settings/plugins`) to audit every enabled, preinstalled, or misconfigured plugin and copy ready-to-run register, repair, update, or disable commands (commercial plugins show **Professional** or **Enterprise** badges, and items needing attention float to the top):
 

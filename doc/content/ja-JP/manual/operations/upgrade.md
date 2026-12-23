@@ -42,7 +42,7 @@ NocoBase 3 のアプリは**パッケージ依存**と**リポジトリへ展開
 
 ## Agent でアップグレードする（推奨）
 
-プロジェクトには `.agents/skills/nocobase-app-upgrade/SKILL.md` が同梱されています（依存インストール時に自動同期。見当たらない場合は `pnpm nocobase skills sync` を実行）。ローカルの Coding Agent にまず計画を作らせ、確認してから実行してもらうのが最も確実です。
+プロジェクトにはアップグレード Skill（`.agents/skills/nocobase-app-upgrade/SKILL.md`、見当たらない場合は `pnpm nocobase skills sync` を実行）が含まれています。ローカルの Coding Agent にまず計画を作らせ、確認してから実行してもらうのが確実です。
 
 ### 新しい NocoBase バージョンへの更新
 

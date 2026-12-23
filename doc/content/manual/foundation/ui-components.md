@@ -3,56 +3,58 @@ title: UI component library
 metaDescription: "Understand the NocoBase UI Library and how it relates to the default template: shadcn-registry source components and business blocks that Coding Agents automatically discover, install, compose, and customize."
 ---
 
-The **[NocoBase UI Library](https://ui.nocobase.com/)** provides enterprise-ready frontend components and business blocks distributed through a **shadcn Registry**. Rather than locking you into opaque npm packages, installing an item copies **readable, editable React source files** straight into your app—so your Coding Agent can compose pages quickly and customize every interaction freely.
+The **[NocoBase UI Library](https://ui.nocobase.com/)** provides open-source React components and business blocks for enterprise applications, distributed through a **shadcn Registry**. Instead of locking you into opaque packages, installing a component copies **readable, editable source code** straight into your app so your Coding Agent can assemble pages quickly and customize every detail freely.
 
-- **Live preview**: Browse **[ui.nocobase.com](https://ui.nocobase.com/)** to inspect every component and business block across desktop, tablet, and mobile viewports in both light and dark themes.
+- **Live preview**: Browse **[ui.nocobase.com](https://ui.nocobase.com/)** to test every component and business block across desktop, tablet, and mobile viewports in light and dark themes.
 
-![NocoBase UI Library preview showing business component categories (Agents, Approval, Authentication, Authorization, Data Table) on the left, live component canvas, and copyable shadcn install command and viewport switches on top](/assets/manual/foundation/ui-library-overview.webp)
+![NocoBase UI Library preview showing business component categories on the left, live component canvas, and copyable install command and viewport switches on top](/assets/manual/foundation/ui-library-overview.webp)
 
-## How it relates to the default template
+## Relation to the default template
 
-The default layout introduced in [App interface](../start/app-interface.md) and [Pages and menus](pages-and-menus.md) is **built directly on top of this UI library**. Every project created from the default template already ships with:
+The default layout introduced in [Application interface](../start/app-interface.md) and [Pages and menus](pages-and-menus.md) is assembled directly from this library. Every new app ships with:
 
-- **App shell and page scaffolds**: The four-region `AppLayout` plus ready-to-use `PageContainer`, `PageHeader`, `DataTable`, `RouteDialog`, `RouteDrawer`, and `RouteChildPage` components in `client/components/`.
-- **Pre-installed business blocks**: Authentication forms and split sign-in layout, device approval, and file upload/list/preview controls in `client/extensions/`.
-- **Primitives and theme tokens**: Standard shadcn UI primitives (`client/components/ui/`) wired to light/dark CSS variables controlled by [Appearance](appearance.md).
-- **Pre-configured registry and MCP**: `components.json` already points `@nocobase` to `https://ui.nocobase.com/r/{name}.json`, paired with project Skills and the shadcn MCP server so your Coding Agent can search and install blocks out of the box.
+- **App shell and page scaffolds**: The four-region shell (main menu, top menu, system settings, personal settings) plus page containers, headers, data tables, dialogs, drawers, and child pages.
+- **Common business blocks**: Sign-in forms, split login layouts, device approval, and file upload, list, and preview controls.
+- **Primitives and theme tokens**: Standard shadcn UI primitives connected to light and dark theme variables controlled by [Appearance](appearance.md).
+- **Pre-configured registry and MCP**: The official `@nocobase` registry, Skills, and shadcn MCP server are ready out of the box so your Coding Agent can search and install additional blocks automatically.
 
-Because every shell, scaffold, and block lives as **editable source code inside your repository**, the default template is simply a productive starting point—ask your Coding Agent anytime to adjust styling, switch to top navigation, or rebuild screens from your own HTML prototype.
+![Sales orders page assembled with the default template and NocoBase UI components, combining navigation, filters, data table, status badges, and actions](/assets/manual/start/first-feature-orders.webp)
 
-## What is in the library
+Because the shell, scaffolds, and blocks live as standard source files in your repository, the default layout is only a starting point—ask your Coding Agent anytime to adjust styling, switch to top navigation, or rebuild screens from an HTML prototype.
 
-Beyond standard shadcn primitives, [NocoBase UI Library](https://ui.nocobase.com/) provides higher-level business components and blocks across core enterprise scenarios:
+## Included components and blocks
+
+Beyond standard shadcn primitives, [NocoBase UI Library](https://ui.nocobase.com/) provides higher-level business components across core enterprise scenarios:
 
 | Category | Representative items | Typical uses |
 | --- | --- | --- |
-| **Page scaffolds & data display** | `PageContainer`, `PageHeader`, `DataTable`, `RouteDialog`, `RouteDrawer`, Record Link | Consistent list views, filter bars, modal/drawer editors, and detail pages |
-| **Business Agent UI** | `Agent Chat`, `Agent Queue`, `Agent Run History`, `Agent Composer`, `Agent Picker` | Embed chat panels, live agent queues, run history, or custom prompts into any workspace |
-| **Approvals & lifecycles** | `Approval UI` (progress, timeline, action bar), `Lifecycle` status bars | Display approval stages, transition history, and action bars on business records |
-| **Auth & authorization** | Auth forms, auth methods, centered/split sign-in layouts, device approval, Permission Editor, Role List | Customize sign-in flows or embed role and permission matrices into domain modules |
-| **Files, inbox & task center** | File upload & preview, in-app Inbox, notification delivery logs, Task Center | Attach document previews to orders/contracts or surface alerts and async jobs anywhere |
+| **Page scaffolds & data display** | Page container, page header, data table, route dialog, route drawer, record link | Consistent list views, filter bars, drawer/modal editors, and detail pages |
+| **Business Agent UI** | Agent chat, agent queue, run history, composer, agent picker | Embed chat panels, live agent queues, run history, or custom inputs into workspaces |
+| **Approvals & lifecycles** | Approval progress, timeline, action bar, lifecycle status bars | Display approval stages, transition history, and action bars on business records |
+| **Auth & authorization** | Sign-in forms, auth methods, centered/split login layouts, device approval, permission editor, role list | Customize sign-in flows or reuse role and permission screens in domain modules |
+| **Files, inbox & task center** | File upload & preview, in-app inbox, notification logs, task center | Attach document previews to contracts or surface alerts and async jobs anywhere |
 
-## How your Coding Agent composes components
+## How your Coding Agent uses them
 
-You do not need to memorize component names or run CLI commands by hand—your Coding Agent follows a clean three-step workflow:
+You do not need to memorize component names or run install commands manually:
 
-1. **Reuse what is already in the app**: It checks `client/components/` first so tables, headers, dialogs, and themes stay consistent across every screen.
-2. **Pull official blocks on demand**: When a feature needs specialized blocks (such as approval timelines, file previews, or an agent queue), it searches the `@nocobase` registry via MCP, copies the source into `client/components/` or `client/extensions/nocobase-<name>/`, and wires up translations and routes.
-3. **Connect real data and customize freely**: UI blocks handle presentation and interaction only (for example, `Approval UI` does not replace a backend approval engine, and hiding a button never replaces server authorization). Your Coding Agent wires them to real APIs and [roles and permissions](roles-and-permissions.md) and adapts the source to match your exact workflow.
+1. **Reuse existing app components first**: Keeps tables, headers, dialogs, and light/dark themes consistent across screens.
+2. **Pull official blocks on demand**: Searches the `@nocobase` registry via MCP when a feature needs blocks such as approval timelines, file previews, or an agent queue, then copies the source in and wires routes and translations.
+3. **Connect real APIs and customize freely**: UI blocks handle presentation and interaction only (hiding a button never replaces server authorization). Your Coding Agent wires them to real APIs and [roles and permissions](roles-and-permissions.md) and adapts the source to fit your workflow.
 
-## Asking your Coding Agent to compose or customize UI
+## Customize UI with Coding Agent
 
 ```prompt
 Add an approval progress bar, approval timeline, and file upload/preview section to the Purchase Contract detail page. Reuse existing app components and the approval/file blocks from NocoBase UI Library, wire them to our contract approval and file storage APIs, and support both light and dark themes.
 ```
 
 ```prompt
-I prefer a denser operations-table style: tighten the default DataTable row height, make headers sticky, and add a consistent top filter bar across list pages. Update the Orders page first so I can review the look.
+I prefer a denser table layout: tighten the default list row height, make headers sticky, and add a consistent top filter bar across list pages. Update the Orders page first so I can review it.
 ```
 
 ## Related documentation
 
 - Four-region default shell and menu organization: [Pages and menus](pages-and-menus.md)
 - Live branding, default theme, and sidebar styles: [Appearance](appearance.md)
-- Prototype screens in HTML before implementation: [Build with AI › Workflow](../agent/workflow.md)
+- Prototype screens in HTML before implementation: [Continuous development](../agent/workflow.md)
 - Developer reference for component conventions and layouts: [Develop › UI components and interactions](../../core/developing-apps/pages-and-interactions.md) · [Develop › Page layouts](../../core/developing-apps/page-layouts.md)

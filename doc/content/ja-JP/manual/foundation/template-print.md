@@ -18,7 +18,7 @@ metaDescription: Word・Excel・PowerPoint のテンプレートに業務デー�
 
 ## 業務画面での操作と出力イメージ
 
-`@nocobase/app-plugin-template-print` は開発用 Skill と実装ガイドを提供し、空の汎用管理画面は作りません。Coding Agent がテンプレート選択メニュー、権限チェック、データ取得、印刷履歴を業務ページへ直接組み込みます。
+テンプレート印刷は空の専用管理画面を持たず、Coding Agent がプロジェクトの Skill に従ってテンプレート選択、権限チェック、データ取得、印刷履歴を業務ページへ直接組み込みます。
 
 たとえば受注詳細画面では、右上の **Print** から **Order confirmation（PDF）・Purchase agreement（Word）・Delivery note（PDF）・Customer statement（Excel）・Delivery plan（PPT）** を選んで出力でき、下部に印刷履歴も残ります。
 
@@ -33,7 +33,7 @@ metaDescription: Word・Excel・PowerPoint のテンプレートに業務デー�
 - **PDF 変換環境**：Office 元形式（`.docx` など）の出力には追加パッケージ不要ですが、**PDF** を出力する場合はデプロイ環境へ変換ツール（LibreOffice や日本語フォント等）を用意し、実環境でフォントと改ページを確認します。
 - **サーバー側での権限検証**：ダウンロード API はログインユーザーのレコード・フィールド権限を再検証し、画面を迂回した不正出力を防ぎます。
 
-## Coding Agent に自然言語で依頼する
+## Coding Agent による導入
 
 作成した Office テンプレートをプロジェクトへ配置し、業務要件を伝えます。
 

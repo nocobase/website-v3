@@ -39,7 +39,7 @@ metaDescription: NocoBase が対応する 5 つの通知チャネル（アプリ
 
 ![受信箱ワークスペース：左で未処理・未読を絞り込み、右で本文確認と業務ページへの移動を実行](/assets/manual/foundation/notifications-inbox.webp)
 
-## 権限と Coding Agent での通知追加
+## 権限と Coding Agent による導入
 
 [ロールと権限](roles-and-permissions.md)では、ページアクセス権と **View**、**Manage**（テスト・再試行・文面編集、機密操作）、**Configure**（チャネルと実行設定の変更、機密操作）を分離して管理します。
 

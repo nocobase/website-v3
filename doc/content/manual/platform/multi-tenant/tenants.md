@@ -8,7 +8,7 @@ Once app versions and portal bundles are ready, operations and customer-success 
 
 ![Tenants list separating Live and Test tenants with quick filters for Private, Needs attention, Expiring in 30 days, Upgradable, and Disabled alongside user quotas, licensed portals, versions, and expiry countdowns](/assets/manual/platform/multi-tenant-list.webp)
 
-## Provisioning new tenants (Live, Test, and Private)
+## Provisioning new tenants
 
 First create at least one platform account for the customer's tenant administrator under **Accounts** (**leave the platform role empty**—platform roles only control provider console access and are not needed for tenant SSO). Then click **New tenant** and follow the four-step wizard:
 
@@ -28,7 +28,7 @@ Once ready, the customer administrator visits the tenant URL, clicks **Sign in w
 - **Test-tenant safeguards**: Test tenants are excluded from production metrics and support **outbound isolation** (automatically blocking real emails, SMS, IM messages, and external webhooks so tests never spam real customers) and **automatic deletion on expiry**. From any live tenant's **More › New test tenant** menu, support can also spin up a matching-config test tenant to reproduce issues without copying customer data.
 - **Private deployment offline delivery**: Selecting **Private deployment** skips hosting and marks the tenant **Self-hosted**. Download the signed **offline license file** and environment file from **Delivery & versions**, hand them to the customer with the app package, and record delivery. The customer imports the license inside their tenant app after first start; later renewals or add-on modules simply import a re-issued license file.
 
-## Day-to-day management: live license updates, renewals, and usage
+## License updates and renewals
 
 Click any tenant to open its seven-tab detail view (**Overview, Tenant admins, License & portals, Sign-in, Instance & version / Delivery & versions, Backup & restore, and Activity log**):
 

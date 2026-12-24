@@ -7,7 +7,7 @@ description: NocoBase is the open-source foundation for building business softwa
 
 <section class="doc-home-card">
 
-## [User Manual](manual/index.md)
+## [Manual](manual/index.md)
 
 Create and run an app, build business features with a coding agent, configure built-in capabilities, and deploy to production.
 

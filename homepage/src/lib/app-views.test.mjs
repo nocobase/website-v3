@@ -3,7 +3,7 @@ import { fillViews, placeViews, texts, view, views } from '../../scripts/figs/ap
 import { readPage } from './pages.mjs';
 
 test('every drawn app screen is used and renders', () => {
-  const main = ['crm', 'itam', 'support'].map((app) => readPage(`solution-${app}`).main).join('');
+  const main = ['crm', 'itam', 'support', 'reach'].map((app) => readPage(`solution-${app}`).main).join('');
   const placed = [...main.matchAll(/data-app-view="(\w+):(\w+)"/g)].map((m) => m[1]);
   expect([...placed].sort()).toEqual(Object.keys(views).sort());
   for (const lang of ['zh', 'en', 'zh-TW', 'fr']) {

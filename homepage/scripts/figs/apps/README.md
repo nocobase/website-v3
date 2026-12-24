@@ -10,7 +10,7 @@ The solution pages show the apps as HTML drawn for the size a figure has on the 
 | `slip` | 640×368 | One card, to be laid over another |
 
 - `ui.mjs`: the small parts the screens share (buttons, tags, lists, timeline entries).
-- `crm.mjs`, `itam.mjs`, `support.mjs`: the NocoCRM, NocoITAM and NocoSupport screens. Another app gets a file of its own, added to `views` in `index.mjs`.
+- `crm.mjs`, `itam.mjs`, `support.mjs`, `reach.mjs`: the NocoCRM, NocoITAM, NocoSupport and NocoReach screens. Another app gets a file of its own, added to `views` in `index.mjs`.
 - `text/<lang>.json`: the text in the other ten languages.
 - `src/styles/app-views.css`: their styles; the class names start with `av-`.
 

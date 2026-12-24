@@ -120,3 +120,10 @@ strings:
   "107": 清除資料，留下憑證。
   "108": 開源、地端部署，照你的業務來改
   "109": 原始碼在 GitHub 上，部署到自己的伺服器，串接自己選的 AI 模型。要加欄位、調流程、做新頁面，讓 Coding Agent 直接改原始碼。
+  "110": 和其他 ITAM 系統比較
+  "111": ServiceNow ITAM vs. NocoITAM：企業級與開源 IT 資產管理系統比較
+  "112": 從資產管理流程、AI Agent、部署方式和使用成本等面向，比較 ServiceNow ITAM 與開源系統 NocoITAM。
+  "113": Snipe-IT vs. NocoITAM：兩款開源 IT 資產管理系統的功能與 AI 比較
+  "114": 從採購簽核、MDM 同步、員工到職離職、軟體授權及 AI Agent 等面向，比較兩款開源 IT 資產管理系統 Snipe-IT 與 NocoITAM。
+  "115": InvGate vs. NocoITAM：商業 IT 資產管理平台與開源 Agent 資產管理的比較
+  "116": 比較 InvGate 與 NocoITAM 的資產探索、採購簽核、MDM 串接、到職離職管理、AI 能力，以及價格與部署方式。

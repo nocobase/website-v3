@@ -19,26 +19,30 @@ NocoBase 多租户采用**一租户一应用**模型：租户应用本身是一�
 
 ## 项目搭建、挂载路径与 `app.publicOrigin` 规范
 
-### 基于企业版 `sub-app` 能力初始化
+### 基于企业版 `tenant` 能力初始化
 
-使用已取得权限的 `sub-app` 模板创建项目，或在现有企业版应用中启用 `sub-app` 能力：
+使用已取得权限的 `tenant` 模板创建项目，或在现有企业版应用中启用 `tenant` 能力：
 
 ```bash
-# 方式一：直接基于 sub-app 模板创建项目
-pnpm create @nocobase/app@beta my-tenant-app --template sub-app --template-tag beta
+# 方式一：直接基于 tenant 模板创建项目
+pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
 cd my-tenant-app
 pnpm nocobase config init
 pnpm nocobase config check
 
-# 方式二：在已有企业版项目中启用 sub-app 能力
-pnpm app:enable sub-app
-pnpm app:enable sub-app --apply
+# 方式二：在已有企业版项目中启用 tenant 能力
+pnpm app:enable tenant
+pnpm app:enable tenant --apply
 pnpm install
 pnpm nocobase config init
 pnpm nocobase config check
 ```
 
-如果需要在租户应用内按模块售卖门户，在启用 `sub-app` **之后**再启用 `multi-portal`（`pnpm app:enable multi-portal --apply`）。
+使用方式二前，先将应用升级到包含 `tenant` 的企业版模板版本。如果预览提示冲突，先合并冲突，再执行 `--apply`。
+
+`tenant` 已包含 `sub-app` 的平台登录能力，并会同步平台下发的租户许可证。它已声明 `NOCOBASE_TENANT_ID` 和许可证相关变量，不要再按下文自行声明；应用中原有的 `NOCOBASE_TENANT_ID` 声明也要删除，否则应用会因重复声明而无法启动。
+
+如果需要在租户应用内按模块售卖门户，在启用 `tenant` **之后**再启用 `multi-portal`（`pnpm app:enable multi-portal --apply`）。
 
 ### 保持路由、静态资源与回调地址可重定位
 

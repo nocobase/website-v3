@@ -19,26 +19,30 @@ NocoBase のマルチテナントは**テナントごとに独立したアプリ
 
 ## プロジェクト構成、マウントパス、`app.publicOrigin` の衛生管理
 
-### Enterprise の `sub-app` 機能から初期化する
+### Enterprise の `tenant` 機能から初期化する
 
-取得権限のある商用レジストリーから `sub-app` テンプレートで新規作成するか、既存の Enterprise アプリで `sub-app` 機能を有効化します。
+利用権限を取得済みの `tenant` テンプレートでプロジェクトを作成するか、既存の Enterprise アプリで `tenant` 機能を有効化します。
 
 ```bash
-# 方法 1：sub-app テンプレートから新規作成
-pnpm create @nocobase/app@beta my-tenant-app --template sub-app --template-tag beta
+# 方法 1：tenant テンプレートから直接プロジェクトを作成
+pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
 cd my-tenant-app
 pnpm nocobase config init
 pnpm nocobase config check
 
-# 方法 2：既存の Enterprise プロジェクトで sub-app を有効化
-pnpm app:enable sub-app
-pnpm app:enable sub-app --apply
+# 方法 2：既存の Enterprise プロジェクトで tenant を有効化
+pnpm app:enable tenant
+pnpm app:enable tenant --apply
 pnpm install
 pnpm nocobase config init
 pnpm nocobase config check
 ```
 
-顧客ごとにライセンス可能な業務ポータルを組み込む場合は、`sub-app` を有効化した**あとで** `multi-portal` を有効化します（`pnpm app:enable multi-portal --apply`）。
+方法 2 を使う前に、`tenant` を含む Enterprise テンプレートのバージョンへアプリをアップグレードしてください。プレビューで競合が表示された場合は、競合をマージしてから `--apply` を実行します。
+
+`tenant` には `sub-app` のプラットフォームログイン機能が含まれており、プラットフォームが発行するテナントライセンスも同期します。`NOCOBASE_TENANT_ID` とライセンス関連の変数は宣言済みのため、後述の手順に従って改めて宣言しないでください。アプリに既存の `NOCOBASE_TENANT_ID` の宣言がある場合も削除してください。削除しないと、宣言の重複によりアプリを起動できません。
+
+テナントアプリ内でポータルをモジュール単位で販売する場合は、`tenant` を有効化した**あとで** `multi-portal` を有効化します（`pnpm app:enable multi-portal --apply`）。
 
 ### ルート、静的資産、コールバックを再配置可能に保つ
 

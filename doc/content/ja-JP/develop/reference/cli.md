@@ -132,7 +132,7 @@ pnpm nocobase collections doctor
 - **`--dry-run` で事前確認:** `db apply`、`db rollback`、`db redo`、`db reset`、`db repair` は `--dry-run` に対応しており、何も変更せず（未作成の SQLite ファイルも作らず）`result.plan` を返します。
 - **非対話環境の安全確認（`--force`）:** `db reset`、`db rollback`、`db redo`、`db repair` は非対話シェルで `--force` なしに実行すると拒否され（`error.code: FORCE_REQUIRED`、終了コード `2`）、`error.details.plan` に実行予定内容を示します。`db reset` は管理対象テーブルをすべて削除するため、重要なデータベースに安易に `--force` を付けないでください。
 - **ロック解除:** マイグレーションロックが残っている場合は `DATABASE_LOCKED` となり、`lockedBy`、`heartbeatAt`、`expired` が報告されます。他の実行プロセスが存在しないことを確認できた場合のみ `db unlock --force` を使用してください。
-- **サンプルデータ:** `db sample` は開発環境で未適用のサンプルシード（`sample: true`）と `sampleDataToken` 登録を実行します。本番デプロイでは実行が拒否されます。詳細は [マイグレーションとシード](../app/database/migrations-and-seeds.md) を参照してください。
+- **サンプルデータ:** `db sample` は開発環境で未適用のサンプルシード（`sample: true`）と `sampleDataToken` 登録を実行します。本番デプロイでは実行が拒否されます。詳細は [マイグレーションとシード](../app/database/migrations.md) を参照してください。
 
 ## OpenAPI、認可、ロケールのチェック
 
@@ -146,7 +146,7 @@ pnpm nocobase locales check
 
 - **`openapi check` / `openapi export`:** 一時的な SQLite データベースとプロセス内のキュー、ジョブ、リアルタイムバックエンドでアプリをオフライン起動し、各ルートの `describeRoute()`、スキーマ、`$ref` 解決、組み込みエージェントの読み取り規約（`runToken` または `'x-agent-read-opt-out'`）を検証、あるいは OpenAPI 3.1 JSON を出力します。`--all` でプラグインとフレームワークルートも含めて検査し、`--verbose` で stderr にログを出力します。稼働中サーバーの `/api/swagger` と比較する際は `APP_SERVER_PORT` と `APP_BASE_PATH` を揃えてください。
 - **`authorization check`:** アプリを起動せずにアプリおよびプラグインのソースを静的解析し、認可サーフェスの混在、ページやリソースの紐付け漏れ、翻訳ラベルや権限付与の不整合を検出します。動的な振る舞いは引き続き実行時テストで検証します。
-- **`locales check`:** クライアントとサーバーで宣言された言語設定が一致しているか検証します。詳細は [テストと品質チェック](../app/engineering/testing-and-checks.md) を参照してください。
+- **`locales check`:** クライアントとサーバーで宣言された言語設定が一致しているか検証します。詳細は [テストと品質チェック](../app/testing.md) を参照してください。
 
 ## プラグイン、`plugin eject`、パッケージ、Skills
 
@@ -163,13 +163,13 @@ pnpm nocobase skills sync --dry-run
 ```
 
 - プリインストール済みの任意プラグインは `devDependencies` に配置され、Agent Skills を提供します。`plugin register` で有効化、`plugin unregister` で開発用依存と Skills を残したまま登録解除、`plugin remove` でパッケージと同期済み Skills をあわせて削除します。
-- **`plugin eject`:** 短いプラグイン名（`users` など）を受け付け、プラグインコードを実行せずに動作します。`--list`、`<package> <unit...>`、`--remove`、`--status`、`--merged`、`--check`、`--sync` の各モードがあり、`--dry-run` で事前確認できます。取り込んだファイルは `client/overrides/` と `server/overrides/` に置かれ、`index.ts` が自動生成されます。詳細は [プラグイン管理](../app/capabilities/plugin-management.md) と [プラグインの eject](../app/capabilities/plugin-eject.md) を参照してください。
+- **`plugin eject`:** 短いプラグイン名（`users` など）を受け付け、プラグインコードを実行せずに動作します。`--list`、`<package> <unit...>`、`--remove`、`--status`、`--merged`、`--check`、`--sync` の各モードがあり、`--dry-run` で事前確認できます。取り込んだファイルは `client/overrides/` と `server/overrides/` に置かれ、`index.ts` が自動生成されます。詳細は [プラグイン管理](../plugins/delivery/build-and-publish.md) と [プラグインの eject](../plugins/delivery/source-customization.md) を参照してください。
 - **`skills sync`:** インストール済みパッケージから `.agents/skills/`（および `.claude/skills/`）を再生成します。同期されたコピーは直接編集せず、元のパッケージ側を更新して再同期してください。詳細は [プラグイン Skills](../plugins/delivery/plugin-skills.md) を参照してください。
 
 ## アプリ固有コマンドとブランド業務 CLI
 
-- **アプリ固有コマンド（`app` トピック）:** `cli/commands/` 配下のファイルがそのまま `pnpm nocobase app ...` にマップされます（例: `cli/commands/orders/sync.ts` → `pnpm nocobase app orders sync`）。プラグインのコマンドはスコープと `app-plugin-` 接頭辞を除いたトピック名で登録されます。詳細は [コマンド開発](../app/ai-and-cli/commands.md) と [CLI 拡張](../plugins/delivery/cli-extensions.md) を参照してください。
-- **ブランド業務 CLI（`nocobase.cli`）:** `package.json` の `nocobase.cli` で設定し、`@nocobase/app-cli-client` によって動作します。利用者や外部コーディングエージェントがブラウザーのデバイス認可でサインインし、`GET /api/cli/manifest` が公開する業務コマンドを実行できます。ローカル確認には `pnpm nocobase cli link`、配布アーカイブ作成には `pnpm nocobase cli build --universal`（または `--runner`）を使います。詳細は [アプリ CLI クライアント](../app/ai-and-cli/app-cli.md) を参照してください。
+- **アプリ固有コマンド（`app` トピック）:** `cli/commands/` 配下のファイルがそのまま `pnpm nocobase app ...` にマップされます（例: `cli/commands/orders/sync.ts` → `pnpm nocobase app orders sync`）。プラグインのコマンドはスコープと `app-plugin-` 接頭辞を除いたトピック名で登録されます。詳細は [コマンド開発](../app/cli/app-commands.md) と [CLI 拡張](../plugins/extensions/cli.md) を参照してください。
+- **ブランド業務 CLI（`nocobase.cli`）:** `package.json` の `nocobase.cli` で設定し、`@nocobase/app-cli-client` によって動作します。利用者や外部コーディングエージェントがブラウザーのデバイス認可でサインインし、`GET /api/cli/manifest` が公開する業務コマンドを実行できます。ローカル確認には `pnpm nocobase cli link`、配布アーカイブ作成には `pnpm nocobase cli build --universal`（または `--runner`）を使います。詳細は [アプリ CLI クライアント](../app/cli/app-cli.md) を参照してください。
 
 ## JSON 出力、終了コード、自動化
 

@@ -1,9 +1,9 @@
 ---
-title: Core packages and official plugins
+title: Core packages and plugins
 metaDescription: "Complete index of NocoBase 3 runtimes, core libraries, open-source and commercial database dialects, agent/CLI tools, templates, Community/Professional/Enterprise official plugins with their pluginPolicy, and deprecated plugins."
 ---
 
-This page indexes NocoBase 3's runtimes, libraries, database dialects, tooling, application templates and official plugins across the open-source and commercial repositories. It is a capability directory rather than a mandatory dependency list; each application's `package.json` and `pnpm-lock.yaml` determine what is installed. See [API reference and HTTP conventions](api-and-http-conventions.md) for public interfaces and [Plugin management](../app/capabilities/plugin-management.md) for enabling, disabling and updating plugins.
+This page indexes NocoBase 3's runtimes, libraries, database dialects, tooling, application templates and official plugins across the open-source and commercial repositories. It is a capability directory rather than a mandatory dependency list; each application's `package.json` and `pnpm-lock.yaml` determine what is installed. See [API reference and HTTP conventions](http-api.md) for public interfaces and [Plugin management](../plugins/delivery/build-and-publish.md) for enabling, disabling and updating plugins.
 
 ## Editions and plugin policies
 
@@ -71,7 +71,7 @@ Import only from package roots or public subpaths declared in `package.json`, ne
 
 ## Database dialects
 
-`@nocobase/db` integrates with databases through eight official dialect packages — five open-source and three commercial. Dialects are database adapters loaded when configured (not application plugins). See [Database configuration and compatibility](../app/database/database-configuration-and-compatibility.md).
+`@nocobase/db` integrates with databases through eight official dialect packages — five open-source and three commercial. Dialects are database adapters loaded when configured (not application plugins). See [Database configuration and compatibility](../app/database/connections-and-dialects.md).
 
 | Package | Database | Edition | Notes |
 | --- | --- | --- | --- |
@@ -186,4 +186,4 @@ The following plugins carry `nocobase.pluginPolicy: "deprecated"`. Existing appl
 
 - Packages are versioned independently; a package's major version alone does not indicate NocoBase 2 vs 3. Always reproduce installations from `pnpm-lock.yaml`, and check peer dependencies together during upgrades.
 - Create a new application with `pnpm create @nocobase/app@beta` (`@nocobase/create-app`) and a new plugin with `pnpm create @nocobase/plugin@beta` (`@nocobase/create-plugin`).
-- See [CLI reference](cli.md) for `plugin register`, `plugin unregister`, `plugin remove`, `plugin update`, `plugin inspect` and `plugin eject`, and [Cluster adaptation](../app/engineering/cluster-adaptation.md) for combining Redis, RabbitMQ, Snowflake Worker and Cluster Readiness in multi-instance deployments.
+- See [CLI reference](cli.md) for `plugin register`, `plugin unregister`, `plugin remove`, `plugin update`, `plugin inspect` and `plugin eject`, and [Cluster adaptation](../app/deployment.md) for combining Redis, RabbitMQ, Snowflake Worker and Cluster Readiness in multi-instance deployments.

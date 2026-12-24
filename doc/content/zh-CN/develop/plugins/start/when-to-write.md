@@ -1,5 +1,5 @@
 ---
-title: 什么时候写插件
+title: 何时开发插件
 description: 为了代码复用，或通过模块化方便安装和维护，都可以把功能组织为插件。
 ---
 
@@ -13,7 +13,7 @@ description: 为了代码复用，或通过模块化方便安装和维护，都�
 
 这样，修复问题或增加功能时，可以集中维护插件，再由各应用按需要升级。插件负责提供稳定的公开接口，App 负责自己的业务组合与配置。
 
-复用已有能力时，先检查是否已有合适的插件，见[管理插件](../../app/capabilities/plugin-management.md)。只有现有能力不能满足需求时，才需要开发自己的实现。
+复用已有能力时，先检查是否已有合适的插件，见[管理插件](../delivery/build-and-publish.md)。只有现有能力不能满足需求时，才需要开发自己的实现。
 
 ## 2. 模块化组织代码
 
@@ -49,6 +49,6 @@ my-app/
 
 插件是组织功能的一种方式。简单的页面或业务逻辑可以直接写在 App 中；仅通过 `import` 复用的函数、类型和工具，可以使用普通模块或共享包。当希望把一项功能作为可接入、可维护的整体，或提供给多个应用使用时，就可以考虑插件。
 
-下一步阅读[创建插件](create-and-structure.md)，使用 `@nocobase/create-plugin` 生成骨架；理解[插件结构](create-and-structure.md)后，再跟随[编写第一个插件](write-your-first-plugin.md)完成实现、注册和验证。
+下一步阅读[创建插件](create-and-structure.md)，使用 `@nocobase/create-plugin` 生成骨架；理解[插件结构](create-and-structure.md)后，再跟随[编写第一个插件](first-plugin.md)完成实现、注册和验证。
 
 需要跨 App 共享并独立管理版本时，继续阅读[构建与发布](../delivery/build-and-publish.md)。仅在当前 App 中使用时，无需发布。

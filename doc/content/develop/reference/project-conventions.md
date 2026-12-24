@@ -1,5 +1,5 @@
 ---
-title: Project directory conventions
+title: Project conventions
 metaDescription: "Look up NocoBase 3 application and plugin directory layouts, client/server overrides, menu configs, ai/ and shared/ folders, .agents rules and skills, #components/* subpath imports, .js ESM extensions, and dependencies vs devDependencies rules."
 ---
 
@@ -98,7 +98,7 @@ Create optional directories (`shared/`, `server/services/`, `cli/commands/`, `pa
   - `client/config/app-menu.ts` exports `appMenu` (custom main sidebar layout using `item`, `group`, `divider`, `hide`, `remaining` — can compose business pages, optional plugin pages and promoted System settings pages) and `sidebarMenus` (independent route sidebars or `false` to keep a module inside the main sidebar). Leave `undefined` to use default route-driven navigation.
   - `client/config/settings-menu.ts` exports `systemSettingsMenu` and `personalSettingsMenu` to customize System settings and Personal settings navigation.
 - **Server composition:** `server/runtime.ts` wires configuration, plugins, providers and routes; `server/app.ts` calls `createAppFromRuntime(runtime)` and `startApplicationInScope` manages startup and shutdown. `server/standalone.ts` runs the Node listener while `server/embedded.ts` lets a host mount the same runtime. `runtime.paths`, config context `paths`, and `app.paths` share a single resolved `AppPaths` instance (`paths.storage(...)`, `paths.database(...)`). Queue consumers and background jobs are registered explicitly in a `ServiceProvider`, not discovered from a folder.
-- **Plugin overrides (`client/overrides/` and `server/overrides/`):** Created and checked with `pnpm nocobase plugin eject`. Each ejected copy carries a header tracking the upstream plugin version and hash; `index.ts` in both folders is generated. See [Plugin eject](../app/capabilities/plugin-eject.md).
+- **Plugin overrides (`client/overrides/` and `server/overrides/`):** Created and checked with `pnpm nocobase plugin eject`. Each ejected copy carries a header tracking the upstream plugin version and hash; `index.ts` in both folders is generated. See [Plugin eject](../plugins/delivery/source-customization.md).
 - **Business code vs template scaffolding:** `client/routing/`, `client/layouts/`, `client/theme/`, server entry files, build scripts and tsconfigs belong to the application and may be changed when built-in options cannot express a requirement. Comment why a scaffolding change was needed and record it in `.agents/rules/` so future template upgrades can reconcile it cleanly.
 
 ## Imports, `.js` ESM extensions and `dependencies` vs `devDependencies`
@@ -151,7 +151,7 @@ Database assets are grouped per connection under `database/<connection>/`:
 - `metadata/`: optional committed metadata JSON (`<name>.json`) adding titles, descriptions and relations for external databases.
 - `collections/`: generated inspection cache (`collection.json`, `metadata.json`, `schema.json`, `_manifest.json`). Gitignored, never hand-edited, automatically refreshed by `db apply` / `pnpm dev` or regenerated via `pnpm nocobase collections generate`.
 
-Plugin database assets live in the plugin's `database/migrations/` and `database/seeds/`. See [Plugin database and migrations](../plugins/server/database-and-migrations.md).
+Plugin database assets live in the plugin's `database/migrations/` and `database/seeds/`. See [Plugin database and migrations](../plugins/extensions/database.md).
 
 ## Local plugins and internal workspace packages
 

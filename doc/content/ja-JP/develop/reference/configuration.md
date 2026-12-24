@@ -3,7 +3,7 @@ title: 設定リファレンス
 metaDescription: "NocoBase 3 の 5 層設定上書き優先順位、ランタイムデータベースストアと config.locked、secrets.keys、app.publicOrigin、外観とナビゲーション設定項目、環境変数マッピング、カスタム defineAppConfig セクションをまとめたリファレンスです。"
 ---
 
-アプリの設定は、アプリ本体と登録済みプラグインが協調して定義します。このページでは、既定テンプレートにおける 5 層の設定モデル、主要セクション、外観とナビゲーション設定、環境変数、カスタム検証ルールをまとめています。インストール済みアプリの完全なメタデータは `pnpm nocobase config manifest --json` と `pnpm nocobase config variables --json` で確認できます。運用手順は [設定とシークレット管理](../app/engineering/configuration-and-secrets.md) を参照してください。
+アプリの設定は、アプリ本体と登録済みプラグインが協調して定義します。このページでは、既定テンプレートにおける 5 層の設定モデル、主要セクション、外観とナビゲーション設定、環境変数、カスタム検証ルールをまとめています。インストール済みアプリの完全なメタデータは `pnpm nocobase config manifest --json` と `pnpm nocobase config variables --json` で確認できます。運用手順は [設定とシークレット管理](../app/configuration.md) を参照してください。
 
 ## 5 層の上書き優先順位
 
@@ -119,7 +119,7 @@ client:
 
 ## データベース設定
 
-接続設定は `database.connections.<name>` に置き、`database.default` で既定接続（`main`）を指定します。SQLite は `filename`、ネットワーク型データベースは `host`、`port`、`database`、`username`、`password` と各データベース固有の TLS やプール設定を使用します。詳細は [データベース設定と互換性](../app/database/database-configuration-and-compatibility.md) を参照してください。
+接続設定は `database.connections.<name>` に置き、`database.default` で既定接続（`main`）を指定します。SQLite は `filename`、ネットワーク型データベースは `host`、`port`、`database`、`username`、`password` と各データベース固有の TLS やプール設定を使用します。詳細は [データベース設定と互換性](../app/database/connections-and-dialects.md) を参照してください。
 
 - `schemaManagement: managed` はフレームワークによるマイグレーション管理を許可します。`external` はスキーマ変更を抑止しますが、業務データの読み書き制御は引き続き認可ポリシーで管理します。
 - SQLite はテンプレート互換の `database` 表記も受け付け、両方が存在すると `database` が優先されます。古い `database` 値が `DB_FILENAME` を覆い隠さないよう表記を統一してください。

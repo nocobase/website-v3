@@ -219,6 +219,6 @@ pnpm dev
 
 ## 下一步
 
-- 跟着完整示例走通一条从建表到页面、CLI/MCP 与测试的业务链路：[开发第一个功能](build-a-feature.md)
-- 对照生产常见踩坑点与安全红线：[最佳实践](best-practices.md)
-- 了解如何用好 `AGENTS.md`、实时契约与门禁和 Agent 协同：[Agent 协作开发](agent-engineering.md)
+- 跟着完整示例走通一条从建表到页面、CLI/MCP 与测试的业务链路：[开发第一个功能](first-feature.md)
+- 对照生产常见踩坑点与安全红线：[最佳实践](project-structure.md)
+- 了解如何用好 `AGENTS.md`、实时契约与门禁和 Agent 协同：[Agent 协作开发](project-structure.md)

@@ -1,5 +1,5 @@
 ---
-title: 项目目录与文件约定
+title: 工程约定
 metaDescription: 查阅 NocoBase 3 应用与插件目录结构、client/overrides 与 server/overrides 接管目录、菜单配置、ai/ 与 shared/、.agents 规则与 Skills、#components/* 子路径导入、.js ESM 扩展名及 dependencies 与 devDependencies 划分规则。
 ---
 
@@ -98,7 +98,7 @@ my-app/
   - `client/config/app-menu.ts` 导出 `appMenu`（使用 `item`、`group`、`divider`、`hide`、`remaining` 自由编排主侧栏，可将业务页面、插件可选页面与系统设置页组合在一起）以及 `sidebarMenus`（配置独立子侧栏，或设为 `false` 保持模块在主侧栏内展开）。保留为 `undefined` 时使用基于路由的默认导航。
   - `client/config/settings-menu.ts` 导出 `systemSettingsMenu` 与 `personalSettingsMenu`，用于定制系统设置和个人设置菜单。
 - **服务端组装：** `server/runtime.ts` 组装配置、插件、提供者与路由；`server/app.ts` 调用 `createAppFromRuntime(runtime)`，由 `startApplicationInScope` 负责启动与优雅关闭。`server/standalone.ts` 负责独立监听，`server/embedded.ts` 供宿主嵌入挂载。`runtime.paths`、配置上下文 `paths` 与 `app.paths` 共享同一个 `AppPaths` 对象（`paths.storage(...)`、`paths.database(...)`）。队列消费者和后台任务需在 `ServiceProvider` 中显式注册，不按目录自动扫描。
-- **插件接管（`client/overrides/` 与 `server/overrides/`）：** 通过 `pnpm nocobase plugin eject` 生成与校验；每个接管文件顶部记录来源版本与哈希，两个目录下的 `index.ts` 均为自动生成。见[插件接管](../app/capabilities/plugin-eject.md)。
+- **插件接管（`client/overrides/` 与 `server/overrides/`）：** 通过 `pnpm nocobase plugin eject` 生成与校验；每个接管文件顶部记录来源版本与哈希，两个目录下的 `index.ts` 均为自动生成。见[插件接管](../plugins/delivery/source-customization.md)。
 - **业务代码与模板脚手架边界：** `client/routing/`、`client/layouts/`、`client/theme/`、服务端入口、构建脚本与 tsconfig 仍属于应用源码，可在内置机制确无法满足需求时修改；修改时应注释说明原因，并将约定同步记录到 `.agents/rules/`，以便后续模板升级合并。
 
 ## 导入规则、`.js` ESM 扩展名与依赖划分
@@ -151,7 +151,7 @@ my-app/
 - `metadata/`：可选，外部数据库手工编写并提交的 `<name>.json` 元数据（标题、描述与关系）。
 - `collections/`：自动生成的检查缓存（`collection.json`、`metadata.json`、`schema.json`、`_manifest.json`），不提交 Git，不手工编辑，由 `db apply` / `pnpm dev` 自动刷新或通过 `pnpm nocobase collections generate` 重新生成。
 
-插件的数据库资源位于插件自身的 `database/migrations/` 与 `database/seeds/`。见[插件数据库与迁移](../plugins/server/database-and-migrations.md)。
+插件的数据库资源位于插件自身的 `database/migrations/` 与 `database/seeds/`。见[插件数据库与迁移](../plugins/extensions/database.md)。
 
 ## 本地插件与内部工作区包
 

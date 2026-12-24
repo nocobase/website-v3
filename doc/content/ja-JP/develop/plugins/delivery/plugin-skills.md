@@ -1,5 +1,5 @@
 ---
-title: プラグイン Skill と開発ガイド
+title: プラグイン Skills
 metaDescription: アプリのエージェント向けに skills/ でプラグイン Skill を作成、同期、検証し、プラグインルートの AGENTS.md でソース保守規約を管理する方法を解説します。
 ---
 
@@ -18,7 +18,7 @@ NocoBase 3 のプラグインには、対象と目的が異なる 2 種類のエ
 
 アプリのエージェントがプラグインの API 呼び出し、公開コンポーネントや Hook の組み立て、`ServiceToken` の利用、CLI 実行、設定診断を頻繁に行う場合は Skill を用意します。特殊な統合手順のない単純な 1 ページプラグインに、ディレクトリを埋める目的だけで Skill を足す必要はありません。
 
-新規プラグインでは `--with skills`（`pnpm create @nocobase/plugin@beta <name> --with skills`）で下書きを生成し、登録前にすべて検証済みの実装内容へ書き換えます。既存プラグイン（[CLI 拡張](cli-extensions.md) の `notice-cli` など）では再生成せず `skills/` を直接追加します。
+新規プラグインでは `--with skills`（`pnpm create @nocobase/plugin@beta <name> --with skills`）で下書きを生成し、登録前にすべて検証済みの実装内容へ書き換えます。既存プラグイン（[CLI 拡張](../extensions/cli.md) の `notice-cli` など）では再生成せず `skills/` を直接追加します。
 
 ```text
 packages/app-plugin-notice-cli/
@@ -93,7 +93,7 @@ This capability does not store, publish or send notices. Those actions need a se
 
 紛らわしい統合条件も明示します。公開 Client コンポーネントをインポートするだけでは `client/plugins.ts` へ登録する理由にはならず、`./client` が実際の Client プラグインファクトリーを提供する場合のみ登録します。また Server 利用側には同じ文字列で作り直さず元の `ServiceToken` をインポートするよう案内します。
 
-UI Library（`shadcn add`）で配布する編集可能 UI ソース資産と組み合わせる場合は、項目名、依存関係、必要なバックエンドやルートと翻訳の前提に加え、インストール済みソースはアプリが保守しプラグイン更新で上書きされない点を記載します。詳細は [コンポーネント、スタイル、テーマトークン](../client/components-and-tokens.md) を参照してください。
+UI Library（`shadcn add`）で配布する編集可能 UI ソース資産と組み合わせる場合は、項目名、依存関係、必要なバックエンドやルートと翻訳の前提に加え、インストール済みソースはアプリが保守しプラグイン更新で上書きされない点を記載します。詳細は [コンポーネント、スタイル、テーマトークン](../extensions/client.md) を参照してください。
 
 ### プラグイン Skill を同期して検証する
 
@@ -195,4 +195,4 @@ Expect `ok: true`, `result.text: "Hello"`, and `result.length: 5`.
 
 実際の保守タスクで `AGENTS.md` を検証し、記載パスが存在すること、コマンドが現在の `package.json` スクリプトと一致していること（NocoBase ソースリポジトリ専用の検査スクリプトを通常アプリのプラグインへ持ち込まないこと）、プラグイン単位の確認と対象アプリでの確認が区別されていることを確かめます。
 
-一時的なデバッグ記録や古い手順は削除し、公開契約の変更に合わせて `AGENTS.md`、`README.md`、テスト、`skills/` を一体で更新してください。詳細は [プラグインの作成とディレクトリ構成](../start/create-and-structure.md)、[マニフェストと公開エントリ](../start/manifest-and-exports.md)、[テストと検証](testing-and-verification.md)、[テストとチェック](../../app/engineering/testing-and-checks.md)、[ビルドと公開](build-and-publish.md) を参照してください。
+一時的なデバッグ記録や古い手順は削除し、公開契約の変更に合わせて `AGENTS.md`、`README.md`、テスト、`skills/` を一体で更新してください。詳細は [プラグインの作成とディレクトリ構成](../start/create-and-structure.md)、[マニフェストと公開エントリ](../start/create-and-structure.md)、[テストと検証](testing.md)、[テストとチェック](../../app/testing.md)、[ビルドと公開](build-and-publish.md) を参照してください。

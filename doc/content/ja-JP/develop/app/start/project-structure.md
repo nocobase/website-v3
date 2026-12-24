@@ -219,6 +219,6 @@ pnpm dev
 
 ## 次のステップ
 
-- テーブル作成から画面、CLI と MCP、テストまで一気通貫のサンプルを追う：[最初の機能を開発する](build-a-feature.md)
-- 本番運用でつまずきやすいポイントと安全ラインを確認する：[ベストプラクティス](best-practices.md)
-- `AGENTS.md`、ライブ契約チェック、品質ゲートを活かした協働手法を学ぶ：[Agent との協働開発](agent-engineering.md)
+- テーブル作成から画面、CLI と MCP、テストまで一気通貫のサンプルを追う：[最初の機能を開発する](first-feature.md)
+- 本番運用でつまずきやすいポイントと安全ラインを確認する：[ベストプラクティス](project-structure.md)
+- `AGENTS.md`、ライブ契約チェック、品質ゲートを活かした協働手法を学ぶ：[Agent との協働開発](project-structure.md)

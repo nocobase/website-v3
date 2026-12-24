@@ -1,9 +1,9 @@
 ---
-title: 核心包与官方插件索引
+title: 核心包与插件索引
 metaDescription: 完整索引 NocoBase 3 应用运行时、核心库、开源与商业数据库方言、Agent 与 CLI 工具、模板、社区版/专业版/企业版官方插件及其 pluginPolicy 安装策略与已废弃插件替代方案。
 ---
 
-本页索引 NocoBase 3 开源仓库与商业仓库中的运行时、核心库、数据库方言、开发与部署工具、应用模板及官方插件。本索引用于按能力查找对应包，并非每个应用都必须安装全部包；具体依赖以应用的 `package.json` 与 `pnpm-lock.yaml` 为准。公开接口见[API 参考与 HTTP API 规范](api-and-http-conventions.md)，插件启用、升级与卸载见[插件管理](../app/capabilities/plugin-management.md)。
+本页索引 NocoBase 3 开源仓库与商业仓库中的运行时、核心库、数据库方言、开发与部署工具、应用模板及官方插件。本索引用于按能力查找对应包，并非每个应用都必须安装全部包；具体依赖以应用的 `package.json` 与 `pnpm-lock.yaml` 为准。公开接口见[API 参考与 HTTP API 规范](http-api.md)，插件启用、升级与卸载见[插件管理](../plugins/delivery/build-and-publish.md)。
 
 ## 版本级别与插件安装策略
 
@@ -71,7 +71,7 @@ metaDescription: 完整索引 NocoBase 3 应用运行时、核心库、开源与
 
 ## 数据库方言
 
-`@nocobase/db` 通过八个官方方言包支持不同数据库（五个开源、三个商业）。方言是按配置加载的数据库适配器，不属于应用插件。详见[数据库配置与版本兼容性](../app/database/database-configuration-and-compatibility.md)。
+`@nocobase/db` 通过八个官方方言包支持不同数据库（五个开源、三个商业）。方言是按配置加载的数据库适配器，不属于应用插件。详见[数据库配置与版本兼容性](../app/database/connections-and-dialects.md)。
 
 | 包名 | 数据库 | 版本 | 说明 |
 | --- | --- | --- | --- |
@@ -186,4 +186,4 @@ metaDescription: 完整索引 NocoBase 3 应用运行时、核心库、开源与
 
 - 各包独立维护版本号，主版本号不代表 NocoBase 2 或 3。请始终通过 `pnpm-lock.yaml` 复现依赖，升级时一并核对模板、运行时、插件对等依赖与数据库方言。
 - 创建新应用使用 `pnpm create @nocobase/app@beta`（`@nocobase/create-app`），创建新插件使用 `pnpm create @nocobase/plugin@beta`（`@nocobase/create-plugin`）。
-- 插件注册、注销、卸载、更新、检查与接管命令见[命令行参考](cli.md)；在多实例集群中组合使用 Redis、RabbitMQ、Snowflake Worker 与集群就绪检查见[集群适配](../app/engineering/cluster-adaptation.md)。
+- 插件注册、注销、卸载、更新、检查与接管命令见[命令行参考](cli.md)；在多实例集群中组合使用 Redis、RabbitMQ、Snowflake Worker 与集群就绪检查见[集群适配](../app/deployment.md)。

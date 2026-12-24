@@ -1,5 +1,5 @@
 ---
-title: ビルドと公開
+title: ビルド、登録、公開
 metaDescription: ローカルの NocoBase 3 プラグインをアプリと一緒にビルド配布する方法、および peerDependencies、tarball、nocobase.ejectable ソース同梱、プライベートおよび商用レジストリー公開ルールを解説します。
 ---
 
@@ -7,7 +7,7 @@ metaDescription: ローカルの NocoBase 3 プラグインをアプリと一緒
 
 複数アプリや複数チームで同じプラグインを共有し、バージョン選択やアップグレード時期を個別に管理したい場合にレジストリーへ公開します。公開後もソースは元のアプリの workspace（`workspace:*`）に残したまま保守でき、他アプリから公開バージョンをインストールできます。
 
-編集可能な UI ソースとの境界にも注意してください。プラグインは実行時サービス、API、保守し続けるコンポーネントを公開します。編集可能な UI ソース資産は UI Library（`shadcn add` で配布）に属し、プラグイン配下に `registry/` ディレクトリは置きません。プラグインは `registry.config.json`、`nocobase.registry.items`、`public/r` を公開しません。詳細は [コンポーネント、スタイル、テーマトークン](../client/components-and-tokens.md) を参照してください。
+編集可能な UI ソースとの境界にも注意してください。プラグインは実行時サービス、API、保守し続けるコンポーネントを公開します。編集可能な UI ソース資産は UI Library（`shadcn add` で配布）に属し、プラグイン配下に `registry/` ディレクトリは置きません。プラグインは `registry.config.json`、`nocobase.registry.items`、`public/r` を公開しません。詳細は [コンポーネント、スタイル、テーマトークン](../extensions/client.md) を参照してください。
 
 ## ローカルビルドとアプリ同梱での配布
 
@@ -43,11 +43,11 @@ pnpm build
 - **`database/` ソースはイジェクト対応プラグインであっても常に tarball から除外します。** マイグレーションとシードは `baseDir` からの相対パスで解決されるため、公開パッケージには `dist/database/` 配下のコンパイル済みファイルと `.manifest.json` のみを収録します。
 - `CHANGELOG.md` はリポジトリでのみ管理し、`files` には含めません。
 
-検証ツール（`validateEjectableManifest()`、`pnpm plugins:check`、`pnpm peers:check`、`pnpm pack:check`）の詳細は [イジェクト可能なページと API ルート](ejectable-units.md) と [テストと検証](testing-and-verification.md) を参照してください。
+検証ツール（`validateEjectableManifest()`、`pnpm plugins:check`、`pnpm peers:check`、`pnpm pack:check`）の詳細は [イジェクト可能なページと API ルート](source-customization.md) と [テストと検証](testing.md) を参照してください。
 
 ## プライベート npm レジストリーへ公開する
 
-[最初のプラグインを書く](../start/write-your-first-plugin.md) のお知らせプラグインを例に、`@my-company/app-plugin-announcements@0.1.0` をプライベートレジストリーへ公開し、別アプリへインストールします。
+[最初のプラグインを書く](../start/first-plugin.md) のお知らせプラグインを例に、`@my-company/app-plugin-announcements@0.1.0` をプライベートレジストリーへ公開し、別アプリへインストールします。
 
 ### エージェントを使う場合
 
@@ -177,7 +177,7 @@ pnpm dev
 pnpm build
 ```
 
-以降のリリースでは `version` を上げて変更履歴を更新し、新しい不変バージョンを公開します（既存バージョンは上書きしません）。利用側アプリは `pnpm nocobase plugin update` で更新したあと再ビルドと再デプロイを行います（[プラグイン管理](../../app/capabilities/plugin-management.md)）。
+以降のリリースでは `version` を上げて変更履歴を更新し、新しい不変バージョンを公開します（既存バージョンは上書きしません）。利用側アプリは `pnpm nocobase plugin update` で更新したあと再ビルドと再デプロイを行います（[プラグイン管理](build-and-publish.md)）。
 
 ## 商用プライベートレジストリーへの公開
 
@@ -186,4 +186,4 @@ NocoBase の商用プラグイン（`nocobase.edition` が `"pro"` または `"e
 - **専用の認証情報**：商用レジストリーへの公開には専用の商用トークン（CI の `PRO_NPM_TOKEN` など）を使い、公開 npm 用の認証情報を流用しません。トークンは `.npmrc` やリポジトリへコミットしないでください。
 - **公開アーティファクトへの漏洩防止**：商用リリースを扱う CI ワークフローでは、商用ソースツリー、パッケージ tarball、リリース候補ツリーを公開アーティファクトとしてアップロードしてはなりません。
 - **利用側アプリの設定**：利用側アプリは `https://pkg-v3.nocobase.com/` に対してスコープまたはコマンド単位の認証を設定し、ホストランタイムと peer 範囲に適合する商用プラグインやデータベースドライバーを `pnpm nocobase plugin register` と `pnpm install` で取得します。
-- **エディションとマニフェスト整合性**：公開前に `nocobase.edition`、`nocobase.pluginPolicy`、`pnpm plugins:check`、`pnpm peers:check`、`pnpm pack:check` を通し、すべての `workspace:^` peer 範囲が対象フレームワークのリリースラインへ解決されていることを確認します（[マニフェストと公開エントリ](../start/manifest-and-exports.md)）。
+- **エディションとマニフェスト整合性**：公開前に `nocobase.edition`、`nocobase.pluginPolicy`、`pnpm plugins:check`、`pnpm peers:check`、`pnpm pack:check` を通し、すべての `workspace:^` peer 範囲が対象フレームワークのリリースラインへ解決されていることを確認します（[マニフェストと公開エントリ](../start/create-and-structure.md)）。

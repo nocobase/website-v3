@@ -3,23 +3,35 @@
   "pages": [
     {
       "type": "page",
-      "path": "migrations-and-seeds"
+      "path": "migrations"
     },
     {
       "type": "page",
-      "path": "querying-and-repositories"
+      "path": "seeds"
     },
     {
       "type": "page",
-      "path": "transactions-and-concurrency"
+      "path": "repositories"
     },
     {
       "type": "page",
-      "path": "multiple-and-existing-databases"
+      "path": "query"
     },
     {
       "type": "page",
-      "path": "database-configuration-and-compatibility"
+      "path": "transactions"
+    },
+    {
+      "type": "page",
+      "path": "events"
+    },
+    {
+      "type": "page",
+      "path": "connections-and-dialects"
+    },
+    {
+      "type": "page",
+      "path": "external-databases"
     }
   ]
 }

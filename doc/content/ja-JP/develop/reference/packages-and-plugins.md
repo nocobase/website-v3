@@ -1,9 +1,9 @@
 ---
-title: コアパッケージと公式プラグイン一覧
+title: コアパッケージとプラグイン一覧
 metaDescription: "NocoBase 3 のランタイム、コアライブラリ、オープンソースおよび商用のデータベース方言、エージェントと CLI ツール、テンプレート、Community、Professional、Enterprise 向け公式プラグインと pluginPolicy、非推奨プラグインを網羅した一覧です。"
 ---
 
-このページでは、オープンソースリポジトリと商用リポジトリに含まれる NocoBase 3 のランタイム、コアライブラリ、データベース方言、開発およびデプロイツール、アプリテンプレート、公式プラグインを一覧しています。すべてのアプリが全パッケージを導入する必要はなく、実際の依存関係は各アプリの `package.json` と `pnpm-lock.yaml` によって決まります。公開インターフェースは [API リファレンスと HTTP 規約](api-and-http-conventions.md)、プラグインの有効化や更新は [プラグイン管理](../app/capabilities/plugin-management.md) を参照してください。
+このページでは、オープンソースリポジトリと商用リポジトリに含まれる NocoBase 3 のランタイム、コアライブラリ、データベース方言、開発およびデプロイツール、アプリテンプレート、公式プラグインを一覧しています。すべてのアプリが全パッケージを導入する必要はなく、実際の依存関係は各アプリの `package.json` と `pnpm-lock.yaml` によって決まります。公開インターフェースは [API リファレンスと HTTP 規約](http-api.md)、プラグインの有効化や更新は [プラグイン管理](../plugins/delivery/build-and-publish.md) を参照してください。
 
 ## エディションとプラグインポリシー
 
@@ -71,7 +71,7 @@ metaDescription: "NocoBase 3 のランタイム、コアライブラリ、オー
 
 ## データベース方言
 
-`@nocobase/db` はオープンソース 5 種、商用 3 種の計 8 つの公式方言パッケージで各データベースに接続します。方言は設定に応じて読み込まれるデータベースアダプターであり、アプリプラグインではありません。詳細は [データベース設定と互換性](../app/database/database-configuration-and-compatibility.md) を参照してください。
+`@nocobase/db` はオープンソース 5 種、商用 3 種の計 8 つの公式方言パッケージで各データベースに接続します。方言は設定に応じて読み込まれるデータベースアダプターであり、アプリプラグインではありません。詳細は [データベース設定と互換性](../app/database/connections-and-dialects.md) を参照してください。
 
 | パッケージ | データベース | エディション | 備考 |
 | --- | --- | --- | --- |
@@ -186,4 +186,4 @@ metaDescription: "NocoBase 3 のランタイム、コアライブラリ、オー
 
 - 各パッケージは独立したバージョン番号を持ち、メジャーバージョンだけでは NocoBase 2 と 3 を判別できません。依存の再現には `pnpm-lock.yaml` を使い、アップグレード時はテンプレート、ランタイム、プラグインのピア依存、データベース方言をあわせて確認してください。
 - 新規アプリ作成には `pnpm create @nocobase/app@beta`（`@nocobase/create-app`）、新規プラグイン作成には `pnpm create @nocobase/plugin@beta`（`@nocobase/create-plugin`）を使用します。
-- `plugin register`、`plugin unregister`、`plugin remove`、`plugin update`、`plugin inspect`、`plugin eject` の詳細は [CLI リファレンス](cli.md)、マルチインスタンス構成での Redis、RabbitMQ、Snowflake Worker、Cluster Readiness の組み合わせは [クラスター対応](../app/engineering/cluster-adaptation.md) を参照してください。
+- `plugin register`、`plugin unregister`、`plugin remove`、`plugin update`、`plugin inspect`、`plugin eject` の詳細は [CLI リファレンス](cli.md)、マルチインスタンス構成での Redis、RabbitMQ、Snowflake Worker、Cluster Readiness の組み合わせは [クラスター対応](../app/deployment.md) を参照してください。

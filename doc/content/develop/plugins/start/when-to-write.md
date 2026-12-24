@@ -13,7 +13,7 @@ For example, several business applications may use the same SMS provider. A plug
 
 Fixes and improvements can then be maintained in one place, with each application upgrading when appropriate. The plugin provides stable public interfaces; the App handles its own business composition and configuration.
 
-Before implementing shared functionality, check whether an existing plugin meets the requirement. See [Manage plugins](../../app/capabilities/plugin-management.md). Develop your own implementation when the available capabilities do not fit.
+Before implementing shared functionality, check whether an existing plugin meets the requirement. See [Manage plugins](../delivery/build-and-publish.md). Develop your own implementation when the available capabilities do not fit.
 
 ## 2. Modular code organization
 
@@ -49,6 +49,6 @@ The feature determines the plugin's size. It may provide a single CLI command or
 
 Plugins are one way to organize features. Simple pages or business logic can live directly in the App. Functions, types and utilities reused only through imports can use ordinary modules or shared packages. Consider a plugin when you want to integrate and maintain a feature as a unit, or make it available to several applications.
 
-Continue with [Create a plugin](create-and-structure.md) to generate a scaffold using `@nocobase/create-plugin`. After understanding [Plugin structure](create-and-structure.md), follow [Write your first plugin](write-your-first-plugin.md) to implement, register and verify it.
+Continue with [Create a plugin](create-and-structure.md) to generate a scaffold using `@nocobase/create-plugin`. After understanding [Plugin structure](create-and-structure.md), follow [Write your first plugin](first-plugin.md) to implement, register and verify it.
 
 For sharing across Apps with independently managed versions, continue with [Build and publish](../delivery/build-and-publish.md). Publication is unnecessary when using the plugin only in the current App.

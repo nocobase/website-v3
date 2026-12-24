@@ -1,5 +1,5 @@
 ---
-title: 构建与发布
+title: 构建、注册与发布
 metaDescription: 随 App 一体化构建交付本地 NocoBase 3 插件，或按严格的 peerDependencies、tarball 打包与 nocobase.ejectable 规则发布至团队私有源与商业源。
 ---
 
@@ -7,7 +7,7 @@ metaDescription: 随 App 一体化构建交付本地 NocoBase 3 插件，或按�
 
 当多个 App 或团队需要共享同一插件、并独立选择版本与升级节奏时，再将插件发布到 npm 源。发布后，源码仍可保留在原 App 的工作区中继续通过 `workspace:*` 维护，而其他 App 安装发布版本。
 
-注意与可编辑 UI 源码的边界：插件负责分发运行时服务、API 与持续维护的组件；可编辑的 UI 源码资产属于 UI Library（通过 `shadcn add` 分发），不放在插件自有的 `registry/` 目录中，插件也不发布 `registry.config.json`、`nocobase.registry.items` 或 `public/r` 产物。详见[组件、样式与主题 Token](../client/components-and-tokens.md)。
+注意与可编辑 UI 源码的边界：插件负责分发运行时服务、API 与持续维护的组件；可编辑的 UI 源码资产属于 UI Library（通过 `shadcn add` 分发），不放在插件自有的 `registry/` 目录中，插件也不发布 `registry.config.json`、`nocobase.registry.items` 或 `public/r` 产物。详见[组件、样式与主题 Token](../extensions/client.md)。
 
 ## 本地构建与随应用交付
 
@@ -43,11 +43,11 @@ pnpm build
 - **`database/` 源码任何时候都必须排除在 tarball 之外**，即使对可弹出插件也不例外。迁移与种子按 `baseDir` 相对路径加载，发布包只能携带 `dist/database/` 中编译后的迁移、种子和 `.manifest.json`。
 - `CHANGELOG.md` 保留在源码仓库中，不写入 `files`，避免发布包体积不断膨胀。
 
-完整校验规则见[可弹出页面与接口](ejectable-units.md)和[测试与验证](testing-and-verification.md)（`validateEjectableManifest()`、`pnpm plugins:check`、`pnpm peers:check`、`pnpm pack:check`）。
+完整校验规则见[可弹出页面与接口](source-customization.md)和[测试与验证](testing.md)（`validateEjectableManifest()`、`pnpm plugins:check`、`pnpm peers:check`、`pnpm pack:check`）。
 
 ## 发布到团队私有 npm 源
 
-下面继续以[编写第一个插件](../start/write-your-first-plugin.md)中的公告栏插件为例，将其以 `@my-company/app-plugin-announcements@0.1.0` 发布到私有源，并在另一个 App 中安装使用。
+下面继续以[编写第一个插件](../start/first-plugin.md)中的公告栏插件为例，将其以 `@my-company/app-plugin-announcements@0.1.0` 发布到私有源，并在另一个 App 中安装使用。
 
 ### 使用 Agent
 
@@ -177,7 +177,7 @@ pnpm dev
 pnpm build
 ```
 
-发布后续版本时递增 `version`、更新变更记录并发布新版本，绝不覆盖已发布版本。消费方通过 `pnpm nocobase plugin update` 升级后重新构建部署应用，详见[插件管理](../../app/capabilities/plugin-management.md)。
+发布后续版本时递增 `version`、更新变更记录并发布新版本，绝不覆盖已发布版本。消费方通过 `pnpm nocobase plugin update` 升级后重新构建部署应用，详见[插件管理](build-and-publish.md)。
 
 ## 发布到商业私有源
 
@@ -186,4 +186,4 @@ NocoBase 商业插件（`nocobase.edition` 设为 `"pro"` 或 `"enterprise"`）�
 - **独立凭据**：商业源发布使用专用商业凭据（例如 CI 中的 `PRO_NPM_TOKEN`），不得隐式复用公共 npm 凭据，也不得将令牌写入仓库内的 `.npmrc` 或源码。
 - **禁止泄露商业产物**：执行商业发布的 CI 工作流绝不能将商业源码树、插件 tarball 或发布候选树作为公开构建产物上传。
 - **使用方配置**：消费端 App 为 `https://pkg-v3.nocobase.com/` 配置作用域或命令级凭据后，`pnpm nocobase plugin register` 与 `pnpm install` 即可拉取授权范围内、且与宿主运行时及 peer 版本兼容的商业插件和数据库驱动。
-- **版本线与清单校验**：发布商业插件前务必核对 `nocobase.edition`、`nocobase.pluginPolicy`，通过 `pnpm plugins:check`、`pnpm peers:check` 与 `pnpm pack:check`，并确认所有 `workspace:^` peer 范围均解析到目标框架发布线。详见[插件清单与公开入口](../start/manifest-and-exports.md)。
+- **版本线与清单校验**：发布商业插件前务必核对 `nocobase.edition`、`nocobase.pluginPolicy`，通过 `pnpm plugins:check`、`pnpm peers:check` 与 `pnpm pack:check`，并确认所有 `workspace:^` peer 范围均解析到目标框架发布线。详见[插件清单与公开入口](../start/create-and-structure.md)。

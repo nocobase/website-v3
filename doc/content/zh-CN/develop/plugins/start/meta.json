@@ -1,5 +1,5 @@
 {
-  "title": "起步与规范",
+  "title": "起步",
   "pages": [
     {
       "type": "page",
@@ -11,11 +11,7 @@
     },
     {
       "type": "page",
-      "path": "manifest-and-exports"
-    },
-    {
-      "type": "page",
-      "path": "write-your-first-plugin"
+      "path": "first-plugin"
     }
   ]
 }

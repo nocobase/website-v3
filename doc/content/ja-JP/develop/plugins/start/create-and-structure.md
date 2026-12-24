@@ -1,5 +1,5 @@
 ---
-title: プラグインの作成とディレクトリ構成
+title: 作成とパッケージ構成
 metaDescription: 既存の NocoBase 3 アプリで @nocobase/create-plugin を使ってローカルプラグインを作成し、機能の選択、ディレクトリ構成、実行時エントリの接続方法を理解します。
 ---
 
@@ -9,7 +9,7 @@ Coding Agent に作成を依頼することも、自分で `pnpm create @nocobas
 
 ## エージェントでプラグインを作成する
 
-プラグイン開発のガイダンスはアプリの `@nocobase/app-skills` に同梱され、`.agents/skills/nocobase-app-plugin-development/SKILL.md` に同期されます。グローバルインストールは不要です。ファイルが見つからない場合は、インストール済みのパッケージにその Skill が含まれているかを確認してください。含まれている場合は `pnpm nocobase skills sync` を実行し、含まれていない場合はフレームワークパッケージを単体更新せず [ビルドとアップグレード](../../app/engineering/build-and-upgrade.md) に従って互換性のあるリリースへ更新します。
+プラグイン開発のガイダンスはアプリの `@nocobase/app-skills` に同梱され、`.agents/skills/nocobase-app-plugin-development/SKILL.md` に同期されます。グローバルインストールは不要です。ファイルが見つからない場合は、インストール済みのパッケージにその Skill が含まれているかを確認してください。含まれている場合は `pnpm nocobase skills sync` を実行し、含まれていない場合はフレームワークパッケージを単体更新せず [ビルドとアップグレード](../../app/build.md) に従って互換性のあるリリースへ更新します。
 
 アプリのディレクトリでエージェントを開き、プラグイン名と目的を伝えます。
 
@@ -183,7 +183,7 @@ pnpm create @nocobase/plugin@beta @my-company/app-plugin-audit-tools --with cli
 
 ## アプリ内でのプラグインの配置
 
-お知らせを読み取るページと API を提供するお知らせプラグイン（実装手順は [最初のプラグインを書く](write-your-first-plugin.md) を参照）を例にすると、実装と登録後の主なファイル配置は次のようになります。
+お知らせを読み取るページと API を提供するお知らせプラグイン（実装手順は [最初のプラグインを書く](first-plugin.md) を参照）を例にすると、実装と登録後の主なファイル配置は次のようになります。
 
 ```text
 my-app/
@@ -304,7 +304,7 @@ packages/app-plugin-demo-full/
 
 ## エントリがアプリに接続される流れ
 
-実装モジュール、プラグイン宣言、公開エクスポート、アプリの構成ルートは役割が分かれています。宣言とエクスポート契約の詳細は [マニフェストと公開エントリ](manifest-and-exports.md) を参照してください。
+実装モジュール、プラグイン宣言、公開エクスポート、アプリの構成ルートは役割が分かれています。宣言とエクスポート契約の詳細は [マニフェストと公開エントリ](create-and-structure.md) を参照してください。
 
 | 場所 | 役割 |
 | --- | --- |
@@ -363,7 +363,7 @@ CLI：   cli/info.ts → cli/index.ts → package.json ./cli → アプリの cl
 
 `client/components/` はプラグインが保守するコンポーネントを置き、`client/pages/` には `client/routes.ts` から遅延読み込みする業務ページを配置します。Client コードを持つプラグインには shadcn 設定とスタイル入口として `components.json` と `client/styles.css` が含まれます。`#components/*` のようなパッケージ内エイリアスはプラグイン自身の `package.json` で定義し、アプリの非公開エイリアスから独立させます。
 
-アプリもプラグインも shadcn プリミティブを使ってコンポーネントを作成し、モジュール化された画面を組む際はまず [NocoBase UI Library](https://ui.nocobase.com/) を確認します。アプリへインストールしたソースはアプリが所有し、プラグインへインストールしたソースはプラグインが所有します。プラグインの公開エクスポート経由で使われるコンポーネントはプラグイン側が保守し続け、shadcn UI Registry で編集可能なソースアセットを配布する場合は `packages/` 配下の独立した Registry パッケージで管理します。詳細は [コンポーネント、スタイル、テーマトークン](../client/components-and-tokens.md) を参照してください。
+アプリもプラグインも shadcn プリミティブを使ってコンポーネントを作成し、モジュール化された画面を組む際はまず [NocoBase UI Library](https://ui.nocobase.com/) を確認します。アプリへインストールしたソースはアプリが所有し、プラグインへインストールしたソースはプラグインが所有します。プラグインの公開エクスポート経由で使われるコンポーネントはプラグイン側が保守し続け、shadcn UI Registry で編集可能なソースアセットを配布する場合は `packages/` 配下の独立した Registry パッケージで管理します。詳細は [コンポーネント、スタイル、テーマトークン](../extensions/client.md) を参照してください。
 
 ### AGENTS.md と skills/
 
@@ -406,7 +406,7 @@ pnpm build
 
 ## 次のステップ
 
-- [最初のプラグインを書く](write-your-first-plugin.md) に従って、フルスタックのお知らせプラグインの実装、テスト、登録、検証を行います。
-- [マニフェストと公開エントリ](manifest-and-exports.md) で、パッケージメタデータ、宣言、公開エクスポート契約、プラグイン間連携を確認します。
-- アプリでのインストール、更新、無効化、削除は [プラグイン管理](../../app/capabilities/plugin-management.md) を参照してください。
+- [最初のプラグインを書く](first-plugin.md) に従って、フルスタックのお知らせプラグインの実装、テスト、登録、検証を行います。
+- [マニフェストと公開エントリ](create-and-structure.md) で、パッケージメタデータ、宣言、公開エクスポート契約、プラグイン間連携を確認します。
+- アプリでのインストール、更新、無効化、削除は [プラグイン管理](../delivery/build-and-publish.md) を参照してください。
 - 複数アプリ間で独立したバージョン管理のもと配布する場合は [ビルドと公開](../delivery/build-and-publish.md) に進んでください。

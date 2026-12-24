@@ -163,7 +163,7 @@ Then connect the preset in three places:
    export type ThemePresetId = (typeof themePresets)[number]['id'];
    ```
 
-3. Extend the application locale files while preserving existing translations (never edit `client/locales/system/`). The English entry is below; extend `systemZhCN.appearance` in `zh-CN.ts` the same way. See [Client localization](localization.md):
+3. Extend the application locale files while preserving existing translations (never edit `client/locales/system/`). The English entry is below; extend `systemZhCN.appearance` in `zh-CN.ts` the same way. See [Client localization](i18n.md):
 
    ```ts
    // client/locales/en-US.ts: a field in the enUS object

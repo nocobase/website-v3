@@ -1,5 +1,5 @@
 ---
-title: プロジェクト構成とファイル規約
+title: プロジェクト規約
 metaDescription: "NocoBase 3 のアプリとプラグインのディレクトリ構造、client/overrides と server/overrides、メニュー設定、ai/ と shared/、.agents のルールと Skills、#components/* サブパスインポート、.js ESM 拡張子、dependencies と devDependencies の使い分けをまとめています。"
 ---
 
@@ -98,7 +98,7 @@ my-app/
   - `client/config/app-menu.ts` は `appMenu`（`item`、`group`、`divider`、`hide`、`remaining` でメインサイドバーを構成し、業務ページ、任意のプラグインページ、昇格させたシステム設定ページを混在可能）と `sidebarMenus`（独立サイドバーの構成、または `false` でメインサイドバー内へ残す指定）をエクスポートします。`undefined` のままにするとルート宣言に基づく既定ナビゲーションが使われます。
   - `client/config/settings-menu.ts` はシステム設定と個人設定のメニュー構成（`systemSettingsMenu`、`personalSettingsMenu`）を定義します。
 - **サーバーの組み立て:** `server/runtime.ts` が設定、プラグイン、プロバイダー、ルートを統合し、`server/app.ts` が `createAppFromRuntime(runtime)` を呼び出し、`startApplicationInScope` が起動と終了を管理します。`server/standalone.ts` は単体サーバー起動、`server/embedded.ts` はホストへの組み込みマウントを担います。`runtime.paths`、設定コンテキストの `paths`、`app.paths` は単一の `AppPaths` オブジェクトを共有します（`paths.storage(...)`、`paths.database(...)`）。キューコンシューマーとバックグラウンドジョブはディレクトリ自動検出ではなく `ServiceProvider` で明示的に登録します。
-- **プラグインの上書き（`client/overrides/`、`server/overrides/`）:** `pnpm nocobase plugin eject` で生成および検証します。取り込んだファイル先頭には上流プラグインのバージョンとハッシュが記録され、両ディレクトリの `index.ts` は自動生成されます。詳細は [プラグインの eject](../app/capabilities/plugin-eject.md) を参照してください。
+- **プラグインの上書き（`client/overrides/`、`server/overrides/`）:** `pnpm nocobase plugin eject` で生成および検証します。取り込んだファイル先頭には上流プラグインのバージョンとハッシュが記録され、両ディレクトリの `index.ts` は自動生成されます。詳細は [プラグインの eject](../plugins/delivery/source-customization.md) を参照してください。
 - **業務コードとテンプレート骨格の境界:** `client/routing/`、`client/layouts/`、`client/theme/`、サーバー入口、ビルドスクリプト、tsconfig もアプリ所有のソースですが、テンプレート更新時に統合対象となります。標準の仕組みで表現できないために変更する場合は、理由をコメントに残し、`.agents/rules/` にアプリ固有ルールとして記録してください。
 
 ## インポート規約、`.js` ESM 拡張子、`dependencies` と `devDependencies`
@@ -151,7 +151,7 @@ Vite は `client/` を `dist/client` にバンドルする一方、`dist/server`
 - `metadata/`: 外部データベース向けにタイトル、説明、リレーションを手動定義し Git 管理する `<name>.json`（任意）。
 - `collections/`: 解決済みモデルの検査キャッシュ（`collection.json`, `metadata.json`, `schema.json`, `_manifest.json`）。Git 管理外で手動編集は不可。`db apply` や `pnpm dev` で自動更新され、`pnpm nocobase collections generate` でも再生成できます。
 
-プラグインのデータベースリソースはプラグイン内の `database/migrations/` と `database/seeds/` に置きます。詳細は [プラグインのデータベースとマイグレーション](../plugins/server/database-and-migrations.md) を参照してください。
+プラグインのデータベースリソースはプラグイン内の `database/migrations/` と `database/seeds/` に置きます。詳細は [プラグインのデータベースとマイグレーション](../plugins/extensions/database.md) を参照してください。
 
 ## ローカルプラグインと内部ワークスペースパッケージ
 

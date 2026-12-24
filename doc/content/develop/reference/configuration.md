@@ -3,7 +3,7 @@ title: Configuration reference
 metaDescription: "Reference for NocoBase 3's 5-layer configuration override precedence, runtime database store and config.locked, secrets.keys, app.publicOrigin, appearance and navigation keys, environment variables, and custom defineAppConfig sections."
 ---
 
-Applications and registered plugins declare configuration together. This page documents the 5-layer configuration model, core sections, appearance and navigation settings, environment variables and validation rules of the default template. Inspect an installed application's complete metadata with `pnpm nocobase config manifest --json` and `pnpm nocobase config variables --json`. For operational workflows, see [Configuration and secrets](../app/engineering/configuration-and-secrets.md).
+Applications and registered plugins declare configuration together. This page documents the 5-layer configuration model, core sections, appearance and navigation settings, environment variables and validation rules of the default template. Inspect an installed application's complete metadata with `pnpm nocobase config manifest --json` and `pnpm nocobase config variables --json`. For operational workflows, see [Configuration and secrets](../app/configuration.md).
 
 ## 5-layer override precedence
 
@@ -119,7 +119,7 @@ Saved user preferences (color scheme, theme and language) always take precedence
 
 ## Database configuration
 
-Connections live under `database.connections.<name>` with `database.default` naming the default connection (`main`). SQLite uses `filename`; network dialects use `host`, `port`, `database`, `username`, `password` and dialect-specific TLS/pool options. See [Database configuration and compatibility](../app/database/database-configuration-and-compatibility.md).
+Connections live under `database.connections.<name>` with `database.default` naming the default connection (`main`). SQLite uses `filename`; network dialects use `host`, `port`, `database`, `username`, `password` and dialect-specific TLS/pool options. See [Database configuration and compatibility](../app/database/connections-and-dialects.md).
 
 - `schemaManagement: managed` allows NocoBase migrations to manage schema; `external` prevents framework schema modifications (business read/write permissions are still governed by authorization policies).
 - For SQLite, if both `database` and `filename` are present, `database` takes precedence; keep one spelling consistent so a stale `database` field does not shadow `DB_FILENAME`.

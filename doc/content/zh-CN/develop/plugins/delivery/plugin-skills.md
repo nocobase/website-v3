@@ -1,5 +1,5 @@
 ---
-title: 插件 Skill 与开发指引
+title: 插件 Skills
 metaDescription: 在 skills/ 中为应用 Agent 编写并同步插件使用 Skill，同时在插件根目录的 AGENTS.md 中维护源码级的开发与验证约定。
 ---
 
@@ -18,7 +18,7 @@ metaDescription: 在 skills/ 中为应用 Agent 编写并同步插件使用 Skil
 
 当应用 Agent 需要频繁调用插件 API、组合公开组件或 Hook、解析 `ServiceToken`、执行 CLI 命令或排查配置时，应提供插件 Skill。只包含普通单一页面、无需额外接入流程的插件不必为凑目录而写 Skill。
 
-新建插件时可用 `--with skills` 生成草稿（`pnpm create @nocobase/plugin@beta <name> --with skills`），注册前必须将草稿替换为经验证的真实能力；已有插件（如[命令行扩展](cli-extensions.md)中的 `notice-cli`）直接添加 `skills/` 目录即可，无需重新生成：
+新建插件时可用 `--with skills` 生成草稿（`pnpm create @nocobase/plugin@beta <name> --with skills`），注册前必须将草稿替换为经验证的真实能力；已有插件（如[命令行扩展](../extensions/cli.md)中的 `notice-cli`）直接添加 `skills/` 目录即可，无需重新生成：
 
 ```text
 packages/app-plugin-notice-cli/
@@ -93,7 +93,7 @@ This capability does not store, publish or send notices. Those actions need a se
 
 对容易误判的边界务必直白说明：例如仅导入公开的 Client 组件并不意味着要把插件加入 `client/plugins.ts`（只有提供 `./client` 工厂声明时才注册）；服务端调用方必须从公开入口导入原始 `ServiceToken`，不可用同名字符串重建。
 
-如果配套提供通过 UI Library（`shadcn add`）分发的源码资产，应在 Skill 中写明资产标识、依赖项、所需后端与路由/翻译前提，并强调安装到应用中的 UI 源码由应用维护，升级插件包不会自动覆盖它。详见[组件、样式与主题 Token](../client/components-and-tokens.md)。
+如果配套提供通过 UI Library（`shadcn add`）分发的源码资产，应在 Skill 中写明资产标识、依赖项、所需后端与路由/翻译前提，并强调安装到应用中的 UI 源码由应用维护，升级插件包不会自动覆盖它。详见[组件、样式与主题 Token](../extensions/client.md)。
 
 ### 同步与验证插件 Skill
 
@@ -195,4 +195,4 @@ Expect `ok: true`, `result.text: "Hello"`, and `result.length: 5`.
 
 通过一次真实维护任务检验 `AGENTS.md`：核对列出的路径均存在、命令与当前 `package.json` 脚本一致（不要把仅适用于 NocoBase 源码仓库的检查脚本抄进普通 App 插件的 `AGENTS.md`），并清楚区分插件内部检查与目标应用验收。
 
-及时清理临时排错记录和过期步骤，在公开契约变化时同步更新 `AGENTS.md`、`README.md`、测试与 `skills/`。相关参考见[创建插件与目录结构](../start/create-and-structure.md)、[插件清单与公开入口](../start/manifest-and-exports.md)、[测试与验证](testing-and-verification.md)、[测试与检查](../../app/engineering/testing-and-checks.md)和[构建与发布](build-and-publish.md)。
+及时清理临时排错记录和过期步骤，在公开契约变化时同步更新 `AGENTS.md`、`README.md`、测试与 `skills/`。相关参考见[创建插件与目录结构](../start/create-and-structure.md)、[插件清单与公开入口](../start/create-and-structure.md)、[测试与验证](testing.md)、[测试与检查](../../app/testing.md)和[构建与发布](build-and-publish.md)。

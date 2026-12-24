@@ -26,15 +26,23 @@
         },
         {
           "type": "folder",
-          "path": "app/ai-and-cli"
+          "path": "app/cli"
         },
         {
-          "type": "folder",
-          "path": "app/engineering"
+          "type": "page",
+          "path": "app/configuration"
         },
         {
-          "type": "folder",
-          "path": "app/capabilities"
+          "type": "page",
+          "path": "app/testing"
+        },
+        {
+          "type": "page",
+          "path": "app/build"
+        },
+        {
+          "type": "page",
+          "path": "app/deployment"
         }
       ]
     },
@@ -48,11 +56,7 @@
         },
         {
           "type": "folder",
-          "path": "plugins/client"
-        },
-        {
-          "type": "folder",
-          "path": "plugins/server"
+          "path": "plugins/extensions"
         },
         {
           "type": "folder",
@@ -62,24 +66,28 @@
     },
     {
       "type": "group",
-      "title": "开发多应用",
+      "title": "开发门户",
       "minimumEdition": "enterprise",
       "pages": [
         {
           "type": "page",
-          "path": "multi-app/overview"
+          "path": "portal/create-and-register"
         },
         {
-          "type": "folder",
-          "path": "multi-app/multi-portal"
+          "type": "page",
+          "path": "portal/pages-and-layout"
         },
         {
-          "type": "folder",
-          "path": "multi-app/apps"
+          "type": "page",
+          "path": "portal/api-and-client"
         },
         {
-          "type": "folder",
-          "path": "multi-app/multi-tenant"
+          "type": "page",
+          "path": "portal/permissions-and-isolation"
+        },
+        {
+          "type": "page",
+          "path": "portal/lifecycle-and-host"
         }
       ]
     },

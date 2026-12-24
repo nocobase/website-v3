@@ -1,5 +1,5 @@
 ---
-title: Building and publishing
+title: Build, registration, and publishing
 metaDescription: Build local NocoBase 3 plugins with an App or publish them to private and commercial npm registries with strict peerDependencies, tarball hygiene, and nocobase.ejectable packaging rules.
 ---
 
@@ -7,7 +7,7 @@ metaDescription: Build local NocoBase 3 plugins with an App or publish them to p
 
 Publish a plugin when multiple Apps or teams share it and want to manage versions and upgrades independently. After publishing, the source can stay in the original App's workspace (`workspace:*`) while other Apps install published versions.
 
-Note the boundary with editable UI source: plugins publish runtime services, APIs, and maintained components. Editable UI source assets belong in the UI Library (distributed via `shadcn add`), never in a plugin-owned `registry/` directory; plugins do not publish `registry.config.json`, `nocobase.registry.items`, or `public/r` artifacts. See [Components, styles, and theme tokens](../client/components-and-tokens.md).
+Note the boundary with editable UI source: plugins publish runtime services, APIs, and maintained components. Editable UI source assets belong in the UI Library (distributed via `shadcn add`), never in a plugin-owned `registry/` directory; plugins do not publish `registry.config.json`, `nocobase.registry.items`, or `public/r` artifacts. See [Components, styles, and theme tokens](../extensions/client.md).
 
 ## Local build and App-bundled delivery
 
@@ -43,11 +43,11 @@ Why this distinction matters:
 - **`database/` source must ALWAYS stay out of tarballs**, even for ejectable plugins. Migrations and seeds resolve by path relative to `baseDir`, so published packages must ship only compiled migrations, seeds, and `.manifest.json` files inside `dist/database/`.
 - Keep `CHANGELOG.md` in the repository rather than inside `files` so tarballs stay lean.
 
-See [Ejectable pages and API routes](ejectable-units.md) and [Testing and verification](testing-and-verification.md) for `validateEjectableManifest()`, `pnpm plugins:check`, `pnpm peers:check`, and `pnpm pack:check`.
+See [Ejectable pages and API routes](source-customization.md) and [Testing and verification](testing.md) for `validateEjectableManifest()`, `pnpm plugins:check`, `pnpm peers:check`, and `pnpm pack:check`.
 
 ## Publish to a private npm registry
 
-This walkthrough continues the announcements plugin from [Write your first plugin](../start/write-your-first-plugin.md), publishing it as `@my-company/app-plugin-announcements@0.1.0` to a private registry and installing it in a second App.
+This walkthrough continues the announcements plugin from [Write your first plugin](../start/first-plugin.md), publishing it as `@my-company/app-plugin-announcements@0.1.0` to a private registry and installing it in a second App.
 
 ### Use an agent
 
@@ -177,7 +177,7 @@ pnpm dev
 pnpm build
 ```
 
-For subsequent releases, bump `version`, update the changelog, and publish a new immutable version (never overwrite an existing version). Consumers upgrade with `pnpm nocobase plugin update` and rebuild/redeploy their Apps; see [Plugin management](../../app/capabilities/plugin-management.md).
+For subsequent releases, bump `version`, update the changelog, and publish a new immutable version (never overwrite an existing version). Consumers upgrade with `pnpm nocobase plugin update` and rebuild/redeploy their Apps; see [Plugin management](build-and-publish.md).
 
 ## Publishing to the commercial registry
 
@@ -186,4 +186,4 @@ Commercial NocoBase plugins (with `nocobase.edition` set to `"pro"` or `"enterpr
 - **Dedicated credentials**: authenticate commercial registry publishing using a dedicated commercial token (such as `PRO_NPM_TOKEN` in CI) rather than reusing public npm credentials. Never commit tokens to `.npmrc` or repository files.
 - **No public artifact leaks**: CI workflows publishing commercial packages must never upload commercial source trees, package tarballs, or release-candidate trees as public workflow artifacts.
 - **Consumer configuration**: consuming Apps configure scoped or command-local credentials for `https://pkg-v3.nocobase.com/` so `pnpm nocobase plugin register` and `pnpm install` resolve authorized commercial plugins and database drivers compatible with the App's host runtime and peer ranges.
-- **Edition and manifest alignment**: before releasing a commercial package, verify `nocobase.edition`, `nocobase.pluginPolicy`, `pnpm plugins:check`, `pnpm peers:check`, and `pnpm pack:check`, and confirm all `workspace:^` peer ranges resolve against the matching framework release line. See [Manifest and public exports](../start/manifest-and-exports.md).
+- **Edition and manifest alignment**: before releasing a commercial package, verify `nocobase.edition`, `nocobase.pluginPolicy`, `pnpm plugins:check`, `pnpm peers:check`, and `pnpm pack:check`, and confirm all `workspace:^` peer ranges resolve against the matching framework release line. See [Manifest and public exports](../start/create-and-structure.md).

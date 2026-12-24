@@ -3,35 +3,75 @@
   "pages": [
     {
       "type": "page",
-      "path": "routes-and-apis"
+      "path": "services-and-container"
     },
     {
       "type": "page",
-      "path": "validation-and-errors"
+      "path": "routes"
     },
     {
       "type": "page",
-      "path": "services-and-providers"
+      "path": "authentication"
     },
     {
       "type": "page",
-      "path": "auth-permissions-and-data-scopes"
+      "path": "authorization"
     },
     {
       "type": "page",
-      "path": "workflows-and-lifecycle"
+      "path": "jobs"
     },
     {
       "type": "page",
-      "path": "background-tasks-and-queues"
+      "path": "queues"
     },
     {
       "type": "page",
-      "path": "realtime-and-messaging"
+      "path": "message-broker"
     },
     {
       "type": "page",
-      "path": "localization"
+      "path": "concurrency"
+    },
+    {
+      "type": "page",
+      "path": "state-machine"
+    },
+    {
+      "type": "page",
+      "path": "cache"
+    },
+    {
+      "type": "page",
+      "path": "realtime"
+    },
+    {
+      "type": "page",
+      "path": "logging"
+    },
+    {
+      "type": "page",
+      "path": "i18n"
+    },
+    {
+      "type": "page",
+      "path": "id-generator"
+    },
+    {
+      "type": "page",
+      "path": "file-storage"
+    },
+    {
+      "type": "page",
+      "path": "notifications"
+    },
+    {
+      "type": "page",
+      "path": "scheduler"
+    },
+    {
+      "type": "page",
+      "path": "audit-logs"
     }
   ]
 }

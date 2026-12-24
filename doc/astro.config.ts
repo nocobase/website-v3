@@ -52,7 +52,8 @@ const approvalRedirects = Object.fromEntries(
     ];
   }),
 );
-const noindex = [...site.pages.filter(p => p.placeholder).map(p => p.url), '/404.html'];
+// Temporary SEO guard: keep /develop/ out of sitemaps while /core/ is still published and /develop/ is being rewritten.
+const noindex = [...site.pages.filter(p => p.placeholder || p.section === 'develop').map(p => p.url), '/404.html'];
 
 export default defineConfig({
   site: config.site.origin,

@@ -219,6 +219,6 @@ Client code is fully bundled by Vite at build time, whereas **server, database, 
 
 ## Next steps
 
-- Walk through an end-to-end feature from migration to UI, CLI/MCP, and tests: [Build your first feature](build-a-feature.md)
-- Review common production pitfalls and engineering guardrails: [Best practices](best-practices.md)
-- Learn how to combine `AGENTS.md`, live contracts, and quality gates with a Coding Agent: [Collaborating with Agents](agent-engineering.md)
+- Walk through an end-to-end feature from migration to UI, CLI/MCP, and tests: [Build your first feature](first-feature.md)
+- Review common production pitfalls and engineering guardrails: [Best practices](project-structure.md)
+- Learn how to combine `AGENTS.md`, live contracts, and quality gates with a Coding Agent: [Collaborating with Agents](project-structure.md)

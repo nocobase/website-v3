@@ -1,5 +1,5 @@
 ---
-title: Creating a plugin and structure
+title: Creating a plugin and package structure
 metaDescription: Generate a local NocoBase 3 plugin with @nocobase/create-plugin, select explicit capabilities, understand the directory layout, and connect runtime entries to an App.
 ---
 
@@ -9,7 +9,7 @@ You can ask a Coding Agent to create the plugin, or run `pnpm create @nocobase/p
 
 ## Create a plugin with an agent
 
-Plugin development guidance ships with the App's `@nocobase/app-skills` and synchronizes to `.agents/skills/nocobase-app-plugin-development/SKILL.md`, with no global installation required. If the file is missing, check whether the installed package contains the Skill. If it does, run `pnpm nocobase skills sync`; otherwise follow [Build and upgrade](../../app/engineering/build-and-upgrade.md) to move to a compatible release instead of updating a single framework package in isolation.
+Plugin development guidance ships with the App's `@nocobase/app-skills` and synchronizes to `.agents/skills/nocobase-app-plugin-development/SKILL.md`, with no global installation required. If the file is missing, check whether the installed package contains the Skill. If it does, run `pnpm nocobase skills sync`; otherwise follow [Build and upgrade](../../app/build.md) to move to a compatible release instead of updating a single framework package in isolation.
 
 Open your agent in the application directory and describe the plugin's name and purpose:
 
@@ -183,7 +183,7 @@ The directory remains `packages/app-plugin-audit-tools/`, while registration use
 
 ## Where a plugin lives in an App
 
-Consider an announcements plugin that provides a page and an API for reading announcements (implemented in [Write your first plugin](write-your-first-plugin.md)). After implementation and registration, its main files sit inside the App like this:
+Consider an announcements plugin that provides a page and an API for reading announcements (implemented in [Write your first plugin](first-plugin.md)). After implementation and registration, its main files sit inside the App like this:
 
 ```text
 my-app/
@@ -304,7 +304,7 @@ Creating `client/pages/` does not register routes automatically; wire pages thro
 
 ## How entries connect to the App
 
-Implementation modules, plugin declarations, public exports, and App composition roots have distinct roles. See [Manifest and public exports](manifest-and-exports.md) for full declaration and export contract rules.
+Implementation modules, plugin declarations, public exports, and App composition roots have distinct roles. See [Manifest and public exports](create-and-structure.md) for full declaration and export contract rules.
 
 | Location | Responsibility |
 | --- | --- |
@@ -363,7 +363,7 @@ Keep the generated `baseDir` calculation and build script that emits `.manifest.
 
 `client/components/` holds plugin-maintained components, while `client/pages/` holds lazy business page modules connected via `client/routes.ts`. Plugins with Client code include `components.json` and `client/styles.css` for shadcn configuration and styles. Package-local aliases such as `#components/*` are defined in the plugin's own `package.json` and stay independent of private App aliases.
 
-Apps and plugins write frontend components using shadcn primitives and consult the [NocoBase UI Library](https://ui.nocobase.com/) first for modular components and blocks. Source installed into an App belongs to that App; source installed into a plugin belongs to that plugin. Components exposed through a plugin's public export remain maintained by the plugin, while editable UI source assets distributed through shadcn UI Registry live in an independent Registry package under `packages/`. See [Components, styles, and theme tokens](../client/components-and-tokens.md).
+Apps and plugins write frontend components using shadcn primitives and consult the [NocoBase UI Library](https://ui.nocobase.com/) first for modular components and blocks. Source installed into an App belongs to that App; source installed into a plugin belongs to that plugin. Components exposed through a plugin's public export remain maintained by the plugin, while editable UI source assets distributed through shadcn UI Registry live in an independent Registry package under `packages/`. See [Components, styles, and theme tokens](../extensions/client.md).
 
 ### AGENTS.md and skills/
 
@@ -406,7 +406,7 @@ The App build compiles local packages in dependency order and collects required 
 
 ## Next steps
 
-- Follow [Write your first plugin](write-your-first-plugin.md) to build, test, register, and verify a full-stack announcements plugin.
-- Continue with [Manifest and public exports](manifest-and-exports.md) for package metadata, declarations, export contracts, and inter-plugin calls.
-- See [Plugin management](../../app/capabilities/plugin-management.md) for installing, updating, disabling, and removing plugins in an App.
+- Follow [Write your first plugin](first-plugin.md) to build, test, register, and verify a full-stack announcements plugin.
+- Continue with [Manifest and public exports](create-and-structure.md) for package metadata, declarations, export contracts, and inter-plugin calls.
+- See [Plugin management](../delivery/build-and-publish.md) for installing, updating, disabling, and removing plugins in an App.
 - Continue with [Building and publishing](../delivery/build-and-publish.md) when you need to share a plugin across multiple Apps with independent versions.

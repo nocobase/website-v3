@@ -163,7 +163,7 @@ metaDescription: 使用语义主题变量编写 NocoBase 3 界面，理解 compa
    export type ThemePresetId = (typeof themePresets)[number]['id'];
    ```
 
-3. 在应用语言文件中扩展预设名称，保留已有翻译（不要修改 `client/locales/system/`）。英文如下，中文文件在 `zh-CN.ts` 中以相同方式扩展 `systemZhCN.appearance`；详见[客户端多语言](localization.md)：
+3. 在应用语言文件中扩展预设名称，保留已有翻译（不要修改 `client/locales/system/`）。英文如下，中文文件在 `zh-CN.ts` 中以相同方式扩展 `systemZhCN.appearance`；详见[客户端多语言](i18n.md)：
 
    ```ts
    // client/locales/en-US.ts，enUS 对象中的字段

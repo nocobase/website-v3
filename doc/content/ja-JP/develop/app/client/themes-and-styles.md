@@ -163,7 +163,7 @@ metaDescription: NocoBase 3 のセマンティックトークンによるスタ�
    export type ThemePresetId = (typeof themePresets)[number]['id'];
    ```
 
-3. 既存の翻訳を残したまま、アプリのロケールファイルを拡張します（`client/locales/system/` は編集しません）。英語のエントリーを下に示します。ほかのロケールでも同じように `appearance.themes` を拡張します。[クライアント多言語対応](localization.md) を参照してください。
+3. 既存の翻訳を残したまま、アプリのロケールファイルを拡張します（`client/locales/system/` は編集しません）。英語のエントリーを下に示します。ほかのロケールでも同じように `appearance.themes` を拡張します。[クライアント多言語対応](i18n.md) を参照してください。
 
    ```ts
    // client/locales/en-US.ts: a field in the enUS object

@@ -1,5 +1,5 @@
 ---
-title: 创建插件与目录结构
+title: 创建与包结构
 metaDescription: 在已有 NocoBase 3 应用中使用 @nocobase/create-plugin 生成本地插件骨架、选择能力、理解目录职责，并将运行时入口接入 App。
 ---
 
@@ -9,7 +9,7 @@ metaDescription: 在已有 NocoBase 3 应用中使用 @nocobase/create-plugin �
 
 ## 使用 Agent 创建插件
 
-插件开发指引随 App 的 `@nocobase/app-skills` 提供，并同步到 `.agents/skills/nocobase-app-plugin-development/SKILL.md`，无需全局安装。若文件缺失，先检查已安装的包是否包含该 Skill：包含时运行 `pnpm nocobase skills sync`，否则按[构建与升级](../../app/engineering/build-and-upgrade.md)升级到兼容版本，不要单独更新某一个框架包。
+插件开发指引随 App 的 `@nocobase/app-skills` 提供，并同步到 `.agents/skills/nocobase-app-plugin-development/SKILL.md`，无需全局安装。若文件缺失，先检查已安装的包是否包含该 Skill：包含时运行 `pnpm nocobase skills sync`，否则按[构建与升级](../../app/build.md)升级到兼容版本，不要单独更新某一个框架包。
 
 在应用目录中打开 Agent，说明插件的名称和用途即可：
 
@@ -183,7 +183,7 @@ pnpm create @nocobase/plugin@beta @my-company/app-plugin-audit-tools --with cli
 
 ## 插件在 App 中的位置
 
-以公告栏插件为例（完整实现见[编写第一个插件](write-your-first-plugin.md)），它提供一个公告页面和一个读取公告的接口。实现并注册到 App 后的主要文件分布如下：
+以公告栏插件为例（完整实现见[编写第一个插件](first-plugin.md)），它提供一个公告页面和一个读取公告的接口。实现并注册到 App 后的主要文件分布如下：
 
 ```text
 my-app/
@@ -304,7 +304,7 @@ packages/app-plugin-demo-full/
 
 ## 入口如何接入 App
 
-实现模块、插件声明、公开导出和应用组合根各自承担不同职责；完整的声明与导出契约见[插件清单与公开入口](manifest-and-exports.md)。
+实现模块、插件声明、公开导出和应用组合根各自承担不同职责；完整的声明与导出契约见[插件清单与公开入口](create-and-structure.md)。
 
 | 位置 | 职责 |
 | --- | --- |
@@ -363,7 +363,7 @@ packages/app-plugin-demo-full/
 
 `client/components/` 存放插件维护的组件，`client/pages/` 按需存放通过 `client/routes.ts` 接入的懒加载页面。带客户端代码的插件包含 `components.json` 和 `client/styles.css` 以配置 shadcn 与样式入口。`#components/*` 等包内别名在插件自己的 `package.json` 中定义，不依赖 App 的私有别名。
 
-应用与插件都使用 shadcn 基础组件，并优先参考 [NocoBase UI Library](https://ui.nocobase.com/) 中的组件和区块。安装到 App 的源码由 App 维护，安装到插件的源码由插件维护。通过插件公开导出提供的组件仍由插件持续维护；若要通过 shadcn UI Registry 分发可编辑的 UI 源码资产，应放在 `packages/` 下独立的 Registry 包中维护。详见[组件、样式与主题 Token](../client/components-and-tokens.md)。
+应用与插件都使用 shadcn 基础组件，并优先参考 [NocoBase UI Library](https://ui.nocobase.com/) 中的组件和区块。安装到 App 的源码由 App 维护，安装到插件的源码由插件维护。通过插件公开导出提供的组件仍由插件持续维护；若要通过 shadcn UI Registry 分发可编辑的 UI 源码资产，应放在 `packages/` 下独立的 Registry 包中维护。详见[组件、样式与主题 Token](../extensions/client.md)。
 
 ### AGENTS.md 与 skills/
 
@@ -406,7 +406,7 @@ pnpm build
 
 ## 下一步
 
-- 跟随[编写第一个插件](write-your-first-plugin.md)完成全栈公告插件的实现、测试、注册和验证。
-- 继续阅读[插件清单与公开入口](manifest-and-exports.md)，掌握包元数据、扩展声明、公开导出契约与跨插件协作。
-- 日常安装、升级、禁用和移除插件见[插件管理](../../app/capabilities/plugin-management.md)。
+- 跟随[编写第一个插件](first-plugin.md)完成全栈公告插件的实现、测试、注册和验证。
+- 继续阅读[插件清单与公开入口](create-and-structure.md)，掌握包元数据、扩展声明、公开导出契约与跨插件协作。
+- 日常安装、升级、禁用和移除插件见[插件管理](../delivery/build-and-publish.md)。
 - 需要跨多个应用独立管理版本并分发时，阅读[构建与发布](../delivery/build-and-publish.md)。

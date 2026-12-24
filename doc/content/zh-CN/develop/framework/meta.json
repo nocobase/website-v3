@@ -1,33 +1,25 @@
 {
-  "title": "框架原理",
+  "title": "框架机制",
   "pages": [
     {
       "type": "page",
-      "path": "overview-and-runtime"
+      "path": "startup-lifecycle"
     },
     {
       "type": "page",
-      "path": "service-container"
+      "path": "dependency-injection"
     },
     {
       "type": "page",
-      "path": "http-and-repository-routes"
+      "path": "plugin-assembly"
     },
     {
       "type": "page",
-      "path": "database-engine"
+      "path": "configuration-loading"
     },
     {
       "type": "page",
-      "path": "background-queues-and-workers"
-    },
-    {
-      "type": "page",
-      "path": "realtime-and-websocket"
-    },
-    {
-      "type": "page",
-      "path": "support-utilities"
+      "path": "app-host"
     }
   ]
 }

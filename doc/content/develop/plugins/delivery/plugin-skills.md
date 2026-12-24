@@ -1,5 +1,5 @@
 ---
-title: Plugin Skills and development guidance
+title: Plugin Skills
 metaDescription: Author plugin-owned Skills in skills/ for App Agents consuming public capabilities, synchronize and verify them, and maintain source-level development conventions in AGENTS.md.
 ---
 
@@ -18,7 +18,7 @@ Plugin Skills do not implement features or register Client, Server, or CLI runti
 
 Add a Plugin Skill when application Agents regularly call the plugin's APIs, compose its public components or hooks, consume its `ServiceToken`s, invoke its CLI commands, or diagnose its configuration. A simple single-page plugin with no special integration steps does not need a Skill just to fill a directory.
 
-For a new plugin, scaffold a draft with `--with skills` (`pnpm create @nocobase/plugin@beta <name> --with skills`) and replace every placeholder with verified behavior before registering the plugin. For an existing plugin (such as `notice-cli` from [CLI extensions](cli-extensions.md)), add `skills/` directly without rerunning the generator:
+For a new plugin, scaffold a draft with `--with skills` (`pnpm create @nocobase/plugin@beta <name> --with skills`) and replace every placeholder with verified behavior before registering the plugin. For an existing plugin (such as `notice-cli` from [CLI extensions](../extensions/cli.md)), add `skills/` directly without rerunning the generator:
 
 ```text
 packages/app-plugin-notice-cli/
@@ -93,7 +93,7 @@ Make ownership and public contract boundaries explicit in every Skill:
 
 Spell out subtle composition boundaries explicitly: importing a public Client component does not justify adding the package to `client/plugins.ts` unless `./client` actually exports a Client plugin factory, and Server consumers must import the owner-created `ServiceToken` rather than recreating one with the same string.
 
-When a feature also involves editable UI source assets distributed through the UI Library (`shadcn add`), document the asset identifier, dependencies, public plugin prerequisites (routes, locales, backend plugins), and the fact that installed UI source is owned by the App and is not overwritten when upgrading the plugin package. See [Components, styles, and theme tokens](../client/components-and-tokens.md).
+When a feature also involves editable UI source assets distributed through the UI Library (`shadcn add`), document the asset identifier, dependencies, public plugin prerequisites (routes, locales, backend plugins), and the fact that installed UI source is owned by the App and is not overwritten when upgrading the plugin package. See [Components, styles, and theme tokens](../extensions/client.md).
 
 ### Synchronize and verify Plugin Skills
 
@@ -195,4 +195,4 @@ Expect `ok: true`, `result.text: "Hello"`, and `result.length: 5`.
 
 Test `AGENTS.md` with a real maintenance task to verify that every listed path exists, every command matches actual `package.json` scripts (never copy NocoBase source-repository-only scripts into an ordinary App plugin's `AGENTS.md`), and plugin-level checks are clearly separated from target App acceptance.
 
-Remove temporary debugging history and obsolete steps as the plugin evolves, keeping `AGENTS.md`, `README.md`, tests, and `skills/` synchronized whenever public contracts change. See [Creating a plugin and structure](../start/create-and-structure.md), [Manifest and public exports](../start/manifest-and-exports.md), [Testing and verification](testing-and-verification.md), [Testing and checks](../../app/engineering/testing-and-checks.md), and [Building and publishing](build-and-publish.md).
+Remove temporary debugging history and obsolete steps as the plugin evolves, keeping `AGENTS.md`, `README.md`, tests, and `skills/` synchronized whenever public contracts change. See [Creating a plugin and structure](../start/create-and-structure.md), [Manifest and public exports](../start/create-and-structure.md), [Testing and verification](testing.md), [Testing and checks](../../app/testing.md), and [Building and publishing](build-and-publish.md).

@@ -1,17 +1,9 @@
 {
-  "title": "高度な仕組みと公開",
+  "title": "カスタマイズと配信",
   "pages": [
     {
       "type": "page",
-      "path": "configuration-and-settings"
-    },
-    {
-      "type": "page",
-      "path": "cli-extensions"
-    },
-    {
-      "type": "page",
-      "path": "ejectable-units"
+      "path": "source-customization"
     },
     {
       "type": "page",
@@ -19,7 +11,7 @@
     },
     {
       "type": "page",
-      "path": "testing-and-verification"
+      "path": "testing"
     },
     {
       "type": "page",

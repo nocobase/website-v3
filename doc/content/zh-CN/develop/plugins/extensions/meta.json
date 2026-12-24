@@ -1,0 +1,29 @@
+{
+  "title": "扩展能力",
+  "pages": [
+    {
+      "type": "page",
+      "path": "database"
+    },
+    {
+      "type": "page",
+      "path": "server"
+    },
+    {
+      "type": "page",
+      "path": "client"
+    },
+    {
+      "type": "page",
+      "path": "configuration"
+    },
+    {
+      "type": "page",
+      "path": "i18n"
+    },
+    {
+      "type": "page",
+      "path": "cli"
+    }
+  ]
+}

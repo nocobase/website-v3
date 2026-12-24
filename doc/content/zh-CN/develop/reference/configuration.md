@@ -3,7 +3,7 @@ title: 配置项参考
 metaDescription: 查阅 NocoBase 3 的五层配置覆盖优先级、运行时数据库配置存储与 config.locked 锁定机制、secrets.keys、app.publicOrigin、外观与导航配置项、环境变量映射以及自定义 defineAppConfig 分区规则。
 ---
 
-应用配置由应用自身与已注册插件共同定义。本页说明默认模板的五层配置合并模型、核心配置分区、外观与导航项、环境变量映射及自定义校验规则。已安装应用的完整元数据可通过 `pnpm nocobase config manifest --json` 与 `pnpm nocobase config variables --json` 查询。开发与运维流程见[配置与密钥管理](../app/engineering/configuration-and-secrets.md)。
+应用配置由应用自身与已注册插件共同定义。本页说明默认模板的五层配置合并模型、核心配置分区、外观与导航项、环境变量映射及自定义校验规则。已安装应用的完整元数据可通过 `pnpm nocobase config manifest --json` 与 `pnpm nocobase config variables --json` 查询。开发与运维流程见[配置与密钥管理](../app/configuration.md)。
 
 ## 五层覆盖优先级
 
@@ -119,7 +119,7 @@ client:
 
 ## 数据库配置
 
-数据库连接定义在 `database.connections.<name>`，`database.default` 指定默认连接（`main`）。SQLite 使用 `filename`，网络数据库使用 `host`、`port`、`database`、`username`、`password` 及各自方言的 TLS/连接池选项。见[数据库配置与版本兼容性](../app/database/database-configuration-and-compatibility.md)。
+数据库连接定义在 `database.connections.<name>`，`database.default` 指定默认连接（`main`）。SQLite 使用 `filename`，网络数据库使用 `host`、`port`、`database`、`username`、`password` 及各自方言的 TLS/连接池选项。见[数据库配置与版本兼容性](../app/database/connections-and-dialects.md)。
 
 - `schemaManagement: managed` 允许框架迁移管理表结构；`external` 禁止框架修改外部数据库结构（业务读写仍受授权策略控制）。
 - SQLite 同时兼容 `database` 写法，且两者共存时 `database` 优先；修改文件路径时请统一使用同一字段名，避免旧 `database` 值覆盖 `DB_FILENAME`。

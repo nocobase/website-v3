@@ -48,7 +48,7 @@
 /* The sections under the demo: space between them and one rule, before the last; the heading on the left and its text on the right, and a different kind of figure each time. */
 main { overflow-x: clip; }
 .sol-open, .sol-page .ss-row, .sol-page .ss-strip { position: relative; padding: 88px 0; border: 0; scroll-margin-top: 64px; }
-.sol-page .ss-strip { margin-top: 16px; padding-top: 88px; }
+.sol-page .ss-strip { margin-top: 16px; padding: 88px 0 0; }
 .sol-page .ss-strip::before { content: ''; position: absolute; top: 0; left: calc(50% - 50vw); width: 100vw; height: 1px; background: var(--rule); }
 /* Three in one block, parted by thin lines. */
 .sol-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--rule); border-radius: 14px; background: var(--rule); }
@@ -129,7 +129,7 @@ main { overflow-x: clip; }
 @media (max-width: 767px) { .sol-reads { margin-top: 24px; } }
 @media (max-width: 850px) {
   .sol-open, .sol-page .ss-row, .sol-page .ss-strip { padding: 48px 0; }
-  .sol-page .ss-strip { margin-top: 16px; padding-top: 48px; }
+  .sol-page .ss-strip { margin-top: 16px; padding: 48px 0 0; }
   .sol-head, .sol-three { grid-template-columns: minmax(0, 1fr); }
   .sol-head { margin-bottom: 24px; }
 }

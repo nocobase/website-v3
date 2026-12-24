@@ -913,11 +913,11 @@ html:has(.img-zoom[open]) { overflow: hidden; }
 .post-more { margin-top: 104px; padding-top: 32px; border-top: 1px solid var(--rule-2); }
 .post-more h2 { font-size: var(--nb-section-size); font-weight: 500; line-height: 1.36; letter-spacing: -0.016em; margin-bottom: 28px; }
 /* 列表和文章的收尾：一条细线、一句话、两个入口 */
-.post-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; margin-top: 96px; padding-block: 56px 96px; border-top: 1px solid var(--rule); }
+.post-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; margin-top: 96px; padding-block: 56px 0; border-top: 1px solid var(--rule); }
 .post-end h2 { font-size: var(--nb-section-size); font-weight: 500; line-height: 1.36; letter-spacing: -0.016em; text-wrap: balance; }
 .post-end .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .post-end .btn { height: 40px; padding-inline: 15px; font-size: 14px; gap: 7px; }
-@media (max-width: 850px) { .post-end { margin-top: 64px; padding-block: 44px 12px; } }
+@media (max-width: 850px) { .post-end { margin-top: 64px; padding-block: 44px 0; } }
 /* ======================= 解决方案界面示意（HTML 绘制） ======================= */
 .sx { display: grid; grid-template-columns: 200px minmax(0, 1fr); background: var(--card); border: 1px solid var(--rule-2); border-radius: 12px; overflow: hidden; font-size: 13px; line-height: 1.5; color: var(--ink); text-align: left; box-shadow: 0 1px 2px oklch(0.25 0.05 266 / 0.05), 0 12px 28px -14px oklch(0.25 0.06 266 / 0.2); }
 /* 与首页一致：阴影同“台面”一节的 .win, .sx */
@@ -2627,7 +2627,7 @@ dialog.qs-modal[open] { animation: pop 0.2s ease-out both; }
 .nb-feature h3 svg:last-child { margin-left:auto; color:var(--muted); width:16px; height:16px; }
 .nb-feature:hover h3 { color:var(--brand); }
 .nb-feature p, .nb-reasons p { font-size:15px; line-height:1.7; color:var(--ink-2); margin-top:12px; }
-.nb-feature-page { padding-block:76px 110px; }
+.nb-feature-page { padding-block:76px 0; }
 .nb-feature-page section { margin-top:72px; }
 .nb-feature-page h1 { font-size:clamp(32px,4vw,48px); font-weight:600; line-height:1.2; letter-spacing:-.025em; }
 .nb-feature-page h2 { font-size:24px; font-weight:600; }
@@ -2642,7 +2642,7 @@ dialog.qs-modal[open] { animation: pop 0.2s ease-out both; }
 }
 @media (max-width:840px) {
   .nb-reasons { grid-template-columns:minmax(0,1fr); }
-  .nb-feature-page { padding-block:42px 80px; }
+  .nb-feature-page { padding-block:42px 0; }
   .nb-feature { padding:18px; }
 }
 @media (max-width:720px) {

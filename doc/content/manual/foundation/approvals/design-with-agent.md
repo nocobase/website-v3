@@ -1,9 +1,9 @@
 ---
 title: Design with an Agent
-description: Learn why approvals are orchestrated through Agents, how to choose a local or online Agent, describe requirements, orchestrate and review results, configure online Agent permissions, and use common prompts.
+description: Learn why we recommend using an Agent first to orchestrate approvals, how to choose a local or online Agent, describe requirements, orchestrate and review results, configure online Agent permissions, and use common prompts.
 ---
 
-In NocoBase 3, approvals are designed and orchestrated primarily through **Agents**. Community relies entirely on a local Agent working in the application repository; Pro adds the [flow designer](designer.md) for visual inspection and targeted adjustments.
+In NocoBase 3, we recommend using an **Agent** first to design and orchestrate approvals. In Community, a local Agent works in the application repository; Pro adds the [flow designer](designer.md) for visual inspection and targeted adjustments.
 
 Orchestrating approvals with an Agent brings four key advantages:
 

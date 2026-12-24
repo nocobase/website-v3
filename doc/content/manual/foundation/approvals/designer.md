@@ -4,7 +4,7 @@ minimumEdition: professional
 description: Set up forms, flow nodes, handlers, field permissions and notifications in the approval designer, check and simulate before going live, and learn what to leave to an Agent.
 ---
 
-While approvals are primarily built and orchestrated by an Agent, the flow designer complements it with visual inspection and fast, targeted adjustments:
+We recommend using an Agent first to build approvals and write complex logic. The flow designer complements it with visual inspection and fast, targeted adjustments:
 
 - **Inspect the full picture at a glance**: verify routing branches, field permission matrices and event hooks directly through the flow diagram and structured views.
 - **Make deterministic local tweaks faster**: renaming an approval, swapping a handler, tweaking a single field permission, editing notification copy or uploading a Word print template is often faster and more predictable in the UI than through chat.

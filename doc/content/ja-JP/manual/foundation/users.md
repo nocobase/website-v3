@@ -10,7 +10,7 @@ metaDescription: 「System settings › Users」でメンバーアカウント�
 
 ## メンバーの追加とロール割り当て
 
-![System settings › Users：メンバー一覧、状態、割り当てロール、新規作成・招待ボタンを表示](https://static-docs.nocobase.com/v3/manual/foundation/users-list.webp)
+![System settings › Users：メンバー一覧、状態、割り当てロール、新規作成・招待ボタンを表示](https://static-docs.nocobase.com/v3/manual/foundation/users-list-v2.webp)
 
 メンバーの追加方法は 2 通りあります。
 

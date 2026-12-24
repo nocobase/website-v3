@@ -5,7 +5,7 @@ metaDescription: "Day-to-day guide to NocoBase 3 Approval center: the five works
 
 Every signed-in member can open **Approvals** from the main sidebar by default—no extra page permission is required. The workspace automatically scopes every list to the signed-in user so people only see requests they started, need to act on, already handled, or were copied on.
 
-![Approval center Waiting for me view with the dedicated sidebar on the left and pending request cards with summary fields on the right](https://static-docs.nocobase.com/v3/manual/foundation/approvals-center.webp)
+![Approval center Waiting for me view with the dedicated sidebar on the left and pending request cards with summary fields on the right](https://static-docs.nocobase.com/v3/manual/foundation/approvals-center-v2.webp)
 
 ## Dedicated workspace and five views
 

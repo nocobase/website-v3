@@ -9,7 +9,7 @@ Once approvals are live, day-to-day reliability comes down to three things: deli
 
 Approvals builds directly on your app's [Notifications](../notifications.md) channels (in-app inbox, email, browser push, and connected external providers). Open the **Notifications** tab on any flow to manage all 8 built-in events in one place:
 
-![Flow Notifications tab listing all 8 built-in approval events, recipients, delivery channel toggles, and template source](https://static-docs.nocobase.com/v3/manual/foundation/approvals-notifications.webp)
+![Flow Notifications tab listing all 8 built-in approval events, recipients, delivery channel toggles, and template source](https://static-docs.nocobase.com/v3/manual/foundation/approvals-notifications-v2.webp)
 
 ### Eight built-in notification events
 
@@ -50,7 +50,7 @@ Real approvals rarely stop at "form approved"—they check budgets or inventory 
 
 Before heading out on leave or travel, any member can open **Approval delegation** in the approval center sidebar to set up automatic coverage without involving an admin:
 
-![Approval delegation page under the approval center sidebar with My delegations, Covering for others, and Delegated approvals tabs](https://static-docs.nocobase.com/v3/manual/foundation/approvals-delegations.webp)
+![Approval delegation page under the approval center sidebar with My delegations, Covering for others, and Delegated approvals tabs](https://static-docs.nocobase.com/v3/manual/foundation/approvals-delegations-v2.webp)
 
 - **My delegations**: Set start/end times (in your timezone), delegate, and applicable flows; edit, end early, or cancel upcoming rules anytime. **Only tasks arriving during the active window are delegated**—tasks already in your inbox stay yours, and steps that forbid delegation remain personal.
 - **Covering for others**: See which colleagues delegated approvals to you and for what dates.

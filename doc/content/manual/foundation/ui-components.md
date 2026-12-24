@@ -18,7 +18,7 @@ The default layout introduced in [Application interface](../start/app-interface.
 - **Primitives and theme tokens**: Standard shadcn UI primitives connected to light and dark theme variables controlled by [Appearance](appearance.md).
 - **Pre-configured registry and MCP**: The official `@nocobase` registry, Skills, and shadcn MCP server are ready out of the box so your Coding Agent can search and install additional blocks automatically.
 
-![Sales orders page assembled with the default template and NocoBase UI components, combining navigation, filters, data table, status badges, and actions](https://static-docs.nocobase.com/v3/manual/start/first-feature-orders.webp)
+![Sales orders page assembled with the default template and NocoBase UI components, combining navigation, filters, data table, status badges, and actions](https://static-docs.nocobase.com/v3/manual/start/first-feature-orders-v2.webp)
 
 Because the shell, scaffolds, and blocks live as standard source files in your repository, the default layout is only a starting point—ask your Coding Agent anytime to adjust styling, switch to top navigation, or rebuild screens from an HTML prototype.
 

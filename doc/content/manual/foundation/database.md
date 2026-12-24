@@ -39,11 +39,11 @@ Open **System settings › Database** (`/main/settings/database-explorer`), pick
 
 - **Logical definition (default)**: Shows NocoBase's parsed model—logical and physical table names, field types and attributes (primary key, length, precision, defaults, unique, enums), relations, logical indexes, and view SQL.
 
-![Logical definition view for the orders table showing primary key, unique constraint, defaults, and field types](https://static-docs.nocobase.com/v3/manual/start/first-feature-db.webp)
+![Logical definition view for the orders table showing primary key, unique constraint, defaults, and field types](https://static-docs.nocobase.com/v3/manual/start/first-feature-db-v2.webp)
 
 - **Physical structure (on demand)**: Queries the underlying database directly on switch to show real **physical columns**, **foreign keys** (with `ON DELETE` / `ON UPDATE` rules), **physical indexes**, and constraints.
 
-![Physical structure view for the orders table showing native columns, indexes, and constraints](https://static-docs.nocobase.com/v3/manual/foundation/database-physical.webp)
+![Physical structure view for the orders table showing native columns, indexes, and constraints](https://static-docs.nocobase.com/v3/manual/foundation/database-physical-v2.webp)
 
 ## Security and permission boundaries
 

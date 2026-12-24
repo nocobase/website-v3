@@ -33,11 +33,11 @@ Always verify in the browser instead of relying only on the agent's summary:
 
 1. Refresh the app and open **Orders** from the left menu. Verify the table, status tabs, search, branch filter, and **New order** flow.
 
-![Orders page mounted in the main menu with status tabs, search, branch filter, and New order action](https://static-docs.nocobase.com/v3/manual/start/first-feature-orders.webp)
+![Orders page mounted in the main menu with status tabs, search, branch filter, and New order action](https://static-docs.nocobase.com/v3/manual/start/first-feature-orders-v2.webp)
 
 2. Open **System settings › Database**, select the `orders` table, and confirm the primary key, unique order number, defaults (`draft`, `0`), and field types match the plan.
 
-![Inspecting the orders table logical definition, primary key, unique index, and defaults in Database explorer](https://static-docs.nocobase.com/v3/manual/start/first-feature-db.webp)
+![Inspecting the orders table logical definition, primary key, unique index, and defaults in Database explorer](https://static-docs.nocobase.com/v3/manual/start/first-feature-db-v2.webp)
 
 ### Check roles and row-level data scopes
 
@@ -46,7 +46,7 @@ Open **System settings › Roles & permissions** and select the sales rep role (
 - Under **Page access**, confirm **Orders** is allowed and admin settings stay off.
 - Under **Business operations**, verify **Orders › View** is scoped to **Records I Own**, **Edit** follows **Same as view**, and **Approve** is marked **Sensitive** and unchecked.
 
-![Verifying Orders operations and Records I Own scope for the sales_rep role under Business operations](https://static-docs.nocobase.com/v3/manual/start/first-feature-roles.webp)
+![Verifying Orders operations and Records I Own scope for the sales_rep role under Business operations](https://static-docs.nocobase.com/v3/manual/start/first-feature-roles-v2.webp)
 
 Sign in with a real sales rep account to confirm **System settings** is hidden, only their own orders appear, and they cannot approve or open someone else's order.
 

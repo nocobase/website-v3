@@ -21,13 +21,13 @@ metaDescription: Learn which 5 notification channels NocoBase supports (in-app, 
 
 Under **System settings › Notifications › Channels**, add, edit, disable, and test channels online (test messages are recorded in **Delivery logs**). Channels declared in `config.yml` can be overridden in the UI and restored anytime; environment-variable fields are read-only.
 
-![System settings › Notifications › Channels showing built-in inbox and web push health and delivery counts](https://static-docs.nocobase.com/v3/manual/foundation/notifications-channels.webp)
+![System settings › Notifications › Channels showing built-in inbox and web push health and delivery counts](https://static-docs.nocobase.com/v3/manual/foundation/notifications-channels-v2.webp)
 
 ## Templates, delivery logs, and runtime configuration
 
 - **Notification templates**: Lists business-registered templates, channel policies (required, on by default, off by default, or sender-chosen), and 7-day volume. Customizable templates let admins edit titles and bodies per language with variable insertion and live preview.
 
-![System settings › Notifications › Notification templates grouped by category with channel policies](https://static-docs.nocobase.com/v3/manual/agent/verify-notifications.webp)
+![System settings › Notifications › Notification templates grouped by category with channel policies](https://static-docs.nocobase.com/v3/manual/agent/verify-notifications-v2.webp)
 
 - **Delivery logs**: Filter per-delivery attempts by status (failed, retrying, unknown, pending, accepted), channel, and time range. Failed deliveries can be retried with a reason; for **unknown** outcomes, check the destination channel first before resending.
 - **Runtime configuration**: Adjust retry attempts (default `1`), retry interval (default `5` s), per-user rate limits, and Web Push VAPID keys, and inspect the active job queue backend.
@@ -37,7 +37,7 @@ Under **System settings › Notifications › Channels**, add, edit, disable, an
 - **Personal settings (`/main/me/notifications`)**: Members toggle optional channels per notification category (required items stay locked) and subscribe browser push devices over HTTPS (on iOS/iPadOS, add the app to the Home Screen in Safari first).
 - **Inbox (`/main/inbox`)**: Filter by **Pending**, **Unread**, or **All**, mark read, jump to linked records, or trigger inline actions registered by plugins (such as approving or rejecting a request).
 
-![Inbox workspace with Pending and Unread filters on the left and message details on the right](https://static-docs.nocobase.com/v3/manual/foundation/notifications-inbox.webp)
+![Inbox workspace with Pending and Unread filters on the left and message details on the right](https://static-docs.nocobase.com/v3/manual/foundation/notifications-inbox-v2.webp)
 
 ## Admin permissions
 

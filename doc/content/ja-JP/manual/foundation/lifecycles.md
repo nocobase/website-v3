@@ -9,7 +9,7 @@ metaDescription: NocoBase で業務レコードの状態遷移、遷移前チェ
 
 オープンソース基盤の単一レコード向けエンジンに加え、プロフェッショナル版以降では並列子プロセス連携を利用できます。
 
-![販売注文詳細ドロワーに表示されるレコードライフサイクルの遷移履歴。下書きから承認待ち・承認済み・出荷済みまでの担当者、日時、コメントを記録](https://static-docs.nocobase.com/v3/manual/foundation/lifecycle-order-detail.webp)
+![販売注文詳細ドロワーに表示されるレコードライフサイクルの遷移履歴。下書きから承認待ち・承認済み・出荷済みまでの担当者、日時、コメントを記録](https://static-docs.nocobase.com/v3/manual/foundation/lifecycle-order-detail-v2.webp)
 
 | 機能 | 概要 |
 | --- | --- |

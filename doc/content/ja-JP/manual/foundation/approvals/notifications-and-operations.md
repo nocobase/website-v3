@@ -9,7 +9,7 @@ metaDescription: "NocoBase 3 承認の運用ガイド：8 種の通知イベン�
 
 承認通知はアプリ共通の[通知](../notifications.md)基盤（アプリ内通知、メール、ブラウザー通知、外部連携チャネル）をそのまま利用します。各フローの **通知** タブで 8 種の組み込みイベントを一元管理できます。
 
-![フロー詳細 › 通知タブ：8 種の組み込み承認イベントの受信者、各チャネルのオン／オフ、本文ソースを一覧表示](https://static-docs.nocobase.com/v3/manual/foundation/approvals-notifications.webp)
+![フロー詳細 › 通知タブ：8 種の組み込み承認イベントの受信者、各チャネルのオン／オフ、本文ソースを一覧表示](https://static-docs.nocobase.com/v3/manual/foundation/approvals-notifications-v2.webp)
 
 ### 8 種の組み込み通知イベント
 
@@ -50,7 +50,7 @@ metaDescription: "NocoBase 3 承認の運用ガイド：8 種の通知イベン�
 
 休暇や出張の前に、メンバー自身が承認センターの **承認委任** から代理設定を行えます。
 
-![承認委任画面：自分の委任・代理中・委任済み申請の 3 タブで有効中・予定・終了済みルールを管理](https://static-docs.nocobase.com/v3/manual/foundation/approvals-delegations.webp)
+![承認委任画面：自分の委任・代理中・委任済み申請の 3 タブで有効中・予定・終了済みルールを管理](https://static-docs.nocobase.com/v3/manual/foundation/approvals-delegations-v2.webp)
 
 - **自分の委任**：本人のタイムゾーンで期間・代理人・対象フローを設定でき、変更や早期終了も自由です。**委任期間中に新規到着したタスクのみが対象**で、開始前から溜まっていたタスクや委任禁止ステップは対象外です。
 - **代理中**：他メンバーから自分に委任されている範囲と期間を確認します。

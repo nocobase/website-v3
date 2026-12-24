@@ -62,7 +62,7 @@ minimumEdition: enterprise
 
 3. **業務操作**：ポータル内のリソース操作（閲覧・作成・編集・削除など）とデータ範囲を設定します。ページを開放して対応する閲覧操作が漏れている場合は画面が自動警告します。
 
-![ロールと権限 › ポータル › 業務操作：在庫ポータル内のモジュール別アクション権限を設定](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-role-operations.webp)
+![ロールと権限 › ポータル › 業務操作：在庫ポータル内のモジュール別アクション権限を設定](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-role-operations-v2.webp)
 
 - **管理権限との分離**：ポータルのインストール・無効化・アンインストール権限はシステム設定権限側に分離され、対話的なユーザーセッションでのみ実行できます。
 - **API キーへのポータル付与**：制限付き[API キー](../foundation/api-keys.md)にはポータルの**総スイッチ**と**業務操作**のみ付与できます（ページアクセスや管理権限は不可）。作成者本人の権限を超えられず、毎リクエスト時にポータル稼働状態と作成者権限を再検証します。

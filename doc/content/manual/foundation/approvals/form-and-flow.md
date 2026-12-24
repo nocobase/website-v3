@@ -33,7 +33,7 @@ You do not have to wire every field and branch by hand. Once your app has an ena
 
 Form schemas lock per approval version so historical requests always display the exact fields that existed when they were submitted:
 
-![Approval Form fields tab showing field list and start-form preview toggle, Add field, Import from business table, and Complete with Agent](https://static-docs.nocobase.com/v3/manual/foundation/approvals-form.webp)
+![Approval Form fields tab showing field list and start-form preview toggle, Add field, Import from business table, and Complete with Agent](https://static-docs.nocobase.com/v3/manual/foundation/approvals-form-v2.webp)
 
 ### Field types, dynamic defaults, and validation
 

@@ -33,7 +33,7 @@ NocoBase 3 の承認は、独立フォーム設計、既存業務テーブルと
 
 フォーム構造はバージョン単位で固定されるため、過去の申請を後から開いても提出当時の項目構成そのままに表示されます。
 
-![承認フォーム項目タブ：項目一覧と申請フォームプレビュー切替、項目追加、業務テーブルからの取り込み、Agent で補完の各入口](https://static-docs.nocobase.com/v3/manual/foundation/approvals-form.webp)
+![承認フォーム項目タブ：項目一覧と申請フォームプレビュー切替、項目追加、業務テーブルからの取り込み、Agent で補完の各入口](https://static-docs.nocobase.com/v3/manual/foundation/approvals-form-v2.webp)
 
 ### フィールド種別・動的既定値・検証
 

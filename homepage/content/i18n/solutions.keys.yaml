@@ -1,15 +1,16 @@
 meta:
   title:
-    zh: NocoBase Solution — 开源业务应用，AI 驱动，开箱即用
-    en: NocoBase Solution — Open-source business apps, AI-driven and ready out of the box
+    zh: NocoBase Apps — 开源业务应用，AI 驱动，开箱即用
+    en: NocoBase Apps — Open-source business apps, AI-driven and ready out of the box
   description:
-    zh: NocoBase Solution 是由 Agent 驱动的、基于 NocoBase 构建的一系列企业业务应用，Agent 做大部分执行工作，人只做关键决策。
-    en: NocoBase Solution is a line of agent-driven business apps built on NocoBase.
+    zh: NocoBase Apps 是基于 NocoBase 底座构建的开源企业业务应用。业务 Agent 主动承担日常执行，关键决策由人来做；部署即用，也可随时用 Coding Agent 按需定制。
+    en: NocoBase Apps are open-source business apps built on NocoBase. Business agents handle routine work while people make the key decisions—ready out of the box and customizable anytime with coding agents.
 items:
   "000":
     en: Open-source business apps. <span class="m">AI-driven, ready out of the box.</span>
     zh: 开源业务应用，<span class="m">AI 驱动，开箱即用。</span>
     where: phero
+    unused: true
   "001":
     en: NocoBase Solution is a line of agent-driven business apps built on Core. Agents do most of the work, and people make only the key decisions.
     zh: NocoBase Solution 是由 Agent 驱动的、基于 Core 构建的一系列企业业务应用，Agent 做大部分执行工作，人只做关键决策。
@@ -19,22 +20,27 @@ items:
     en: Free and open source
     zh: 开源免费
     where: phero
+    unused: true
   "003":
     en: Runs on your own servers
     zh: 部署在企业自己的服务器上
     where: phero
+    unused: true
   "004":
     en: Works with the model of your choice
     zh: 模型自由选择
     where: phero
+    unused: true
   "005":
     en: Sales CRM · Beta
     zh: 销售管理 · Beta
     where: phero
+    unused: true
   "006":
     en: Agents handled 37 routine tasks today. Only 6 needed your decision.
     zh: Agent 处理了 37 项日常工作，需要你拍板的只有 6 件。
     where: phero
+    unused: true
   "007":
     en: Explore NocoCRM
     zh: 了解 NocoCRM
@@ -43,10 +49,12 @@ items:
     en: IT Asset Management · Beta
     zh: IT 资产台账与管理 · Beta
     where: phero
+    unused: true
   "009":
     en: Every saving comes with a paper trail.
     zh: 省下的每一笔钱，都说得清来龙去脉。
     where: phero
+    unused: true
   "010":
     en: Explore NocoITAM
     zh: 了解 NocoITAM
@@ -79,98 +87,122 @@ items:
     en: Projects · Soon
     zh: 项目协作 · 即将推出
     where: phero
+    unused: true
   "017":
     en: Agents drive the plan and flag delays before they land.
     zh: 目标交给 Agent 拆解推进，延期风险提前冒出来。
     where: phero
+    unused: true
   "018":
     en: HR Ops · Soon
     zh: 人事管理 · 即将推出
     where: phero
+    unused: true
   "019":
     en: Everything is ready the day before a new hire starts.
     zh: 新人入职前一天，一切已经就绪。
     where: phero
+    unused: true
   "020":
     en: Business agents
     zh: 业务 Agent
     where: agents
+    unused: true
   "021":
     en: Agents <span class="m">take the initiative.</span>
     zh: Agent <span class="m">主动工作。</span>
     where: agents
+    unused: true
   "022":
     en: Traditional business software depends on people to record data, route work, and handle every step by hand. In NocoBase Solution, each app comes with built-in business agents that follow your rules and proactively take on most of the work, such as checking refunds and handling tickets.
     zh: 传统业务软件靠人来记录、流转和操作。在 Solution 里，每个应用中内置很多业务 Agent，它们会按照规则主动承担大部分执行工作，比如核查退款、处理工单。
     where: agents
+    unused: true
   "023":
     en: Every agent spells out its job, when it works, and how.
     zh: 每个 Agent 管什么、什么时候工作、按什么方法做，都写得清清楚楚。
     where: agents
+    unused: true
   "024":
     en: "Starts when something happens: "
     zh: 事情发生就开始工作：
     where: agents
+    unused: true
   "025":
     en: a new lead, a customer email, or a finished task sets the right agent to work, and agents can also run on a schedule.
     zh: 新线索进来、客户来信、任务完成时，对应的 Agent 自动开始工作，也可以按时间定期运行。
     where: agents
+    unused: true
   "026":
     en: "Follows your rules: "
     zh: 按你的规则做事：
     where: agents
+    unused: true
   "027":
     en: business guidance sets out your context and standards, skills set out the method, and the next run follows any change you make.
     zh: 业务指导写明企业的背景和口径，技能写明做事的方法，改了以后，Agent 下次运行就照新的做。
     where: agents
+    unused: true
   "028":
     en: "Keeps a record: "
     zh: 做了什么都有记录：
     where: agents
+    unused: true
   "029":
     en: how often each agent ran, and what was accepted or ignored, is all on record.
     zh: 每个 Agent 运行了多少次、哪些被采纳、哪些被忽略，都记录在案。
     where: agents
+    unused: true
   "030":
     en: Who does what
     zh: 人与 Agent 的分工
     where: decisions
+    unused: true
   "031":
     en: People own <span class="m">the key decisions.</span>
     zh: 人负责<span class="m">关键决策。</span>
     where: decisions
+    unused: true
   "032":
     en: Agents show the evidence behind their work, and key decisions are always made by a person. Each agent inherits the permissions of the person it works for, so data stays secure.
     zh: Agent 的工作成果会附上依据，关键决策必须由人来做。Agent 继承负责人的权限，保证数据安全。
     where: decisions
+    unused: true
   "033":
     en: App
     zh: 应用
     where: decisions
+    unused: true
   "034":
     en: Business agents handle
     zh: 业务 Agent 负责
     where: decisions
+    unused: true
   "035":
     en: People decide
     zh: 人来拍板
     where: decisions
+    unused: true
   "036":
     en: Keep customer records and conversations up to date, research leads and companies, suggest next steps, and pre-check quotes
     zh: 整理客户与沟通记录、调研线索与公司、建议商机下一步、预审报价
     where: decisions
+    unused: true
   "037":
     en: Discounts, quotes, and contract terms
     zh: 折扣、报价与合同承诺
     where: decisions
+    unused: true
   "038":
     en: Reconcile asset records with MDM, prepare onboarding and offboarding kits, and pre-review purchase and disposal requests
     zh: 核对资产台账与 MDM、准备入职和离职的配发方案、初审采购与报废申请
     where: decisions
+    unused: true
   "039":
     en: Purchases, disposals, and major asset changes
     zh: 采购、报废与重要资产变更
     where: decisions
+    unused: true
   "040":
     en: Analyze the data every day, find growth opportunities with evidence, and open pull requests with the changes
     zh: 每天分析数据、找出增长机会并附上依据，在仓库里改好代码提 PR
@@ -180,66 +212,82 @@ items:
     en: Which opportunities to take, brand review, and release
     zh: 采纳哪些机会、品牌把关与上线
     where: decisions
+    unused: true
   "042":
     en: Soon
     zh: 即将推出
     where: decisions
+    unused: true
   "043":
     en: Triage and route tickets, search the knowledge base, and draft replies
     zh: 工单分类分派、检索知识库、起草回复
     where: decisions
+    unused: true
   "044":
     en: Refunds, escalations, and exceptions
     zh: 退款、投诉升级与特例处理
     where: decisions
+    unused: true
   "045":
     en: Run research and drafting tasks, track progress, and flag risks
     zh: 执行调研与文档任务、跟进进度、汇总风险
     where: decisions
+    unused: true
   "046":
     en: Goals, priorities, and sign-off
     zh: 目标、优先级与成果验收
     where: decisions
+    unused: true
   "047":
     en: Prepare onboarding, keep employee records, and answer policy questions
     zh: 准备入职事项、整理员工档案、解答制度提问
     where: decisions
+    unused: true
   "048":
     en: Hiring, pay, and HR exceptions
     zh: 录用、定薪与人事特批
     where: decisions
+    unused: true
   "049":
     en: Evidence attached
     zh: 附上依据
     where: decisions
+    unused: true
   "050":
     en: "Everything an agent hands over says where it came from: which email, which record, which document."
     zh: Agent 交上来的每个结果都写明依据：来自哪封邮件、哪条记录、哪份资料。
     where: decisions
+    unused: true
   "051":
     en: A person decides
     zh: 关键决策由人做
     where: decisions
+    unused: true
   "052":
     en: For decisions like discounts, purchases, and refunds, the agent prepares the options and reasons, and the person responsible makes the call.
     zh: 折扣、采购、退款这类决定，Agent 只准备好方案和理由，由负责人拍板。
     where: decisions
+    unused: true
   "053":
     en: The owner’s permissions
     zh: 继承负责人的权限
     where: decisions
+    unused: true
   "054":
     en: An agent can see and change only what the person it works for can, never more.
     zh: Agent 能看到、能改动的数据，和它所服务的负责人一致，不会越权。
     where: decisions
+    unused: true
   "055":
     en: Customize
     zh: 定制
     where: customize
+    unused: true
   "056":
     en: Easy <span class="m">to customize.</span>
     zh: 方便<span class="m">定制开发。</span>
     where: customize
+    unused: true
   "057":
     en: Every app is built on NocoBase Core, with its consistent architecture and reliable foundation, so you can have a coding agent customize it.
     zh: 基于 NocoBase Core 开发，具备统一的架构和可靠的底座，可以让 Coding Agent 对它们进行定制开发。
@@ -249,26 +297,32 @@ items:
     en: Deploy and run
     zh: 部署即用
     where: customize
+    unused: true
   "059":
     en: Each app deploys on its own. Add your business guidance, connect a model, and the business agents get to work.
     zh: 每款应用都可以独立部署。写好业务指导、接上模型，业务 Agent 就开始工作。
     where: customize
+    unused: true
   "060":
     en: Change skills, rules, and code
     zh: 改技能、规则和代码
     where: customize
+    unused: true
   "061":
     en: When the method changes, edit a skill. When workflows or fields change, have a coding agent change the source.
     zh: 做法变了，改技能；流程和字段变了，让 Coding Agent 改源码。
     where: customize
+    unused: true
   "062":
     en: Take official updates when you choose
     zh: 按需合入官方更新
     where: customize
+    unused: true
   "063":
     en: The customized source is yours. Merge the official updates you want into your own repository after checking them.
     zh: 定制后的源码归企业所有，需要的官方更新，验证后合入自己的仓库。
     where: customize
+    unused: true
   "064":
     en: Solution apps are built on NocoBase Core
     zh: Solution 建在 NocoBase Core 上
@@ -278,18 +332,22 @@ items:
     en: "Customize as a team of people and agents: NocoBase Studio"
     zh: 团队和 Agent 一起定制：NocoBase Studio
     where: customize
+    unused: true
   "066":
     en: Open source and self-hosting
     zh: 开源与私有部署
     where: open
+    unused: true
   "067":
     en: Free, open source, <span class="m">ready to use.</span>
     zh: 开源免费，<span class="m">开箱即用。</span>
     where: open
+    unused: true
   "068":
     en: Every Solution app is free and open source, runs on your own servers, and works with the model of your choice.
     zh: 所有 Solution 均开源免费，部署在企业自己的服务器上，模型自由选择。
     where: open
+    unused: true
   "069":
     en: Core and every Solution app are free, open source, and ready for production.
     zh: Core 和所有 Solution 开源免费，可以直接用于生产。
@@ -299,6 +357,7 @@ items:
     en: Self-hosted
     zh: 私有部署
     where: open
+    unused: true
   "071":
     en: Core, Solution, and Studio all run on your own servers. Your code and data belong to you.
     zh: Core、Solution 和 Studio 都部署在企业自己的服务器上，代码和数据归企业所有。
@@ -308,34 +367,42 @@ items:
     en: Your choice of models and agents
     zh: 模型与 Agent 自由选择
     where: open
+    unused: true
   "073":
     en: No vendor lock-in. Works with Claude Code, Codex, and other coding tools, and with a wide range of models.
     zh: 不绑定厂商，支持 Claude Code、Codex 等编码工具和各类大模型。
     where: open
+    unused: true
   "074":
     en: Get started
     zh: 开始使用
     where: start
+    unused: true
   "075":
     en: Choose your starting point.
     zh: 选择适合你们团队的起点。
     where: start
+    unused: true
   "076":
     en: Free &amp; Open Source
     zh: 开源免费
     where: start
+    unused: true
   "077":
     en: Install a ready-made business app
     zh: 安装现成的业务应用
     where: start
+    unused: true
   "078":
     en: Use it as it is, or have a coding agent tailor it to your business.
     zh: 可以直接安装使用，也可以让 Coding Agent 根据自己的业务需求定制。
     where: start
+    unused: true
   "079":
     en: Browse the Apps
     zh: 浏览应用
     where: start
+    unused: true
   "080":
     en: Build your own system on Core
     zh: 用 Core 开发自己的系统
@@ -360,14 +427,17 @@ items:
     en: Lead an agent team
     zh: 带领 Agent 团队开发
     where: start
+    unused: true
   "085":
     en: Agents keep the work moving. Your team stays in control.
     zh: Agent 自主推进，团队掌控全局。
     where: start
+    unused: true
   "086":
     en: Explore Studio
     zh: 了解 Studio
     where: start
+    unused: true
   "087":
     en: NocoCRM and more, free and open source
     zh: NocoCRM 等应用开源免费
@@ -427,22 +497,27 @@ items:
     en: Growth · Beta
     zh: 内容与增长 · Beta
     where: phero
+    unused: true
   "099":
     en: AI finds growth opportunities. Agents put them into action.
     zh: AI 找出增长机会，交给 Agent 执行。
     where: phero
+    unused: true
   "100":
     en: Analyze the data every day, find what is worth doing with the evidence, then change pages, write articles and draft community replies
     zh: 每天分析数据、找出值得做的事并附上依据，修改页面、撰写文章、起草社区回复
     where: decisions
+    unused: true
   "101":
     en: Free Community Edition
     zh: 社区版免费
     where: start
+    unused: true
   "102":
     en: Customer support
     zh: 客户支持
     where: phero
+    unused: true
   "103":
     en: Explore NocoSupport
     zh: 了解 NocoSupport
@@ -451,35 +526,156 @@ items:
     en: One problem, one task. Every customer who asked hears back.
     zh: 同一个问题只跟进一次，问过的客户一个不落。
     where: phero
+    unused: true
   "105":
     en: NocoBase Solution is a line of agent-driven business apps built on NocoBase. Agents do most of the work, and people make only the key decisions.
     zh: NocoBase Solution 是由 Agent 驱动的、基于 NocoBase 构建的一系列企业业务应用，Agent 做大部分执行工作，人只做关键决策。
     where: phero
+    unused: true
   "106":
     en: Every app is built on NocoBase, with its consistent architecture and reliable foundation, so you can have a coding agent customize it.
     zh: 基于 NocoBase 开发，具备统一的架构和可靠的底座，可以让 Coding Agent 对它们进行定制开发。
     where: customize
+    unused: true
   "107":
     en: Solution apps are built on NocoBase
     zh: Solution 建在 NocoBase 上
     where: customize
+    unused: true
   "108":
     en: NocoBase and every Solution app are free, open source, and ready for production.
     zh: NocoBase 和所有 Solution 开源免费，可以直接用于生产。
     where: open
+    unused: true
   "109":
     en: NocoBase, Solution, and Studio all run on your own servers. Your code and data belong to you.
     zh: NocoBase、Solution 和 Studio 都部署在企业自己的服务器上，代码和数据归企业所有。
     where: open
+    unused: true
   "110":
     en: Build your own system on NocoBase
     zh: 用 NocoBase 开发自己的系统
     where: start
+    unused: true
   "111":
     en: Agents use NocoBase’s ready-made building blocks and build only what is specific to your business.
     zh: Agent 使用 NocoBase 的现成能力，只开发企业自己的业务部分。
     where: start
+    unused: true
   "112":
     en: Explore NocoBase
     zh: 了解 NocoBase
     where: start
+    unused: true
+  "113":
+    en: Open-source business apps. AI-driven, ready out of the box.
+    zh: 开源业务应用，AI 驱动，开箱即用。
+    where: ss-intro
+  "114":
+    en: Open-source business apps built on NocoBase. Business agents handle routine work while people make the key decisions—ready to deploy out of the box and customizable anytime with coding agents.
+    zh: 基于 NocoBase 底座构建的开源企业应用。业务 Agent 主动承担日常执行，关键决策由人来做；部署即可使用，也能随时用 Coding Agent 直接改源码定制。
+    where: ss-intro
+  "115":
+    en: Sales CRM
+    zh: 销售与客户管理
+    where: apps
+  "116":
+    en: Open-source sales CRM with seven built-in agents that follow up leads and deals, unify email and WhatsApp, and prep meetings—while you own quotes and terms.
+    zh: 开源销售 CRM，内置 7 个销售 Agent。自动跟进线索与商机、汇聚邮件与 WhatsApp、备好会议和客户情报；报价、折扣与合同条款由你拍板。
+    where: apps
+  "117":
+    en: Try online
+    zh: 在线体验
+    where: apps
+  "118":
+    en: Docs
+    zh: 文档
+    where: apps
+  "119":
+    en: IT Asset Management
+    zh: IT 资产管理
+    where: apps
+  "120":
+    en: Open-source IT asset management for devices, accessories, and licenses. Agents review purchases, reconcile MDM nightly, and prep onboarding kits while IT decides.
+    zh: 开源 IT 资产管理，覆盖设备、配件、耗材与软件授权。Agent 预审采购和报废、每晚核对 MDM 差异、备好入离职清单；采购与重大变更由你决定。
+    where: apps
+  "121":
+    en: Customer Support
+    zh: 客户支持与工单
+    where: apps
+  "122":
+    en: Open-source B2B support desk across email, chat, and portal. Agents triage, investigate, group duplicate issues, and draft replies while your team handles escalations and exceptions.
+    zh: 开源 B2B 客户支持工单系统，汇集多渠道消息。Agent 自动分诊、查资料、归并同类问题并起草回复；涉及费用、合同或特例转交客服处理。
+    where: apps
+  "123":
+    en: Content &amp; Growth
+    zh: 内容与增长
+    where: apps
+  "124":
+    en: Open-source AI growth operations across 20+ data sources. Finds high-impact opportunities daily with evidence, hands execution to agents after your sign-off, and tracks impact.
+    zh: 开源 AI 增长运营平台，接入网站、搜索、AI 搜索、社区与竞品等 20+ 数据源。每天找出值得做的事并附依据，确认后交给 Agent 执行与复盘。
+    where: apps
+  "125":
+    en: Agents do the legwork. People make the key calls.
+    zh: 业务 Agent 主动工作，关键决策由人来做
+    where: agents
+  "126":
+    en: Traditional software waits on people to enter, route, and chase every step. NocoBase Apps ship with role-focused business agents that run on events, attach evidence to every recommendation, stay within user permissions, and leave key calls to people.
+    zh: 传统业务软件靠人手工录入、流转和跟进。NocoBase Apps 内置专注具体岗位的业务 Agent：事件发生即自动运行，每条建议写明依据和出处，权限绝不超过负责人；折扣、采购、退款与对外发送等关键决定始终由人拍板。
+    where: agents
+  "127":
+    en: Agents
+    zh: 后台 Agent
+    where: agents
+  "128":
+    en: Guidance
+    zh: 业务指导
+    where: agents
+  "129":
+    en: Sign-off
+    zh: 人工确认
+    where: agents
+  "130":
+    en: Built on NocoBase. Ready out of the box, easy to customize.
+    zh: 构建在 NocoBase 底座之上，按你的业务随时定制
+    where: foundation
+  "131":
+    en: Every app shares NocoBase’s 30+ enterprise capabilities and consistent codebase conventions. Deploy as is, or let Claude Code, Codex, or Cursor customize fields, workflows, and pages directly in source—ejecting only what changes while the rest keeps upgrading.
+    zh: 每款应用都与 NocoBase 共享 30 多项企业级通用能力和统一工程规范。装上即可投入生产；业务变化时，用 Claude Code、Codex、Cursor 等任意 Coding Agent 直接修改源码，或按页面与接口局部接管，其余部分照常升级。
+    where: foundation
+  "132":
+    en: Capabilities
+    zh: 内置能力
+    where: foundation
+  "133":
+    en: Models
+    zh: 模型服务
+    where: foundation
+  "134":
+    en: Permissions
+    zh: 精细权限
+    where: foundation
+  "135":
+    en: Explore all features
+    zh: 查看全部底座特性
+    where: foundation
+  "136":
+    en: Free, open source, self-hosted—or build your own on NocoBase
+    zh: 开源免费、私有部署，也可以从底座构建自己的应用
+    where: open-source
+  "137":
+    en: All NocoBase Apps are free and open source in Community Edition, self-hosted on your own servers or air-gapped networks with no lock-in to models, databases, or coding tools. Need something else? Build your own business app directly on NocoBase.
+    zh: 所有 NocoBase Apps 均在社区版中免费提供，部署在企业自己的服务器或纯内网中，源码与数据归企业所有，不绑定大模型、数据库和编码工具。如果现有应用尚未覆盖你的场景，可以直接用 NocoBase 底座快速构建专属业务系统。
+    where: open-source
+  "138":
+    en: Build your own with an agent
+    zh: 用 Agent 创建自己的应用
+    where: open-source
+  "139":
+    en: All features
+    zh: 查看全部特性
+    where: open-source
+  "140":
+    en: Editions &amp; Pricing
+    zh: 版本与价格
+    where: open-source

@@ -3,8 +3,8 @@ notes: |-
   术语：platform = nền tảng；foundation = nền móng（与 nền tảng 区分）；building blocks = khối chức năng；governance = quản trị；
   agent = agent；agent team = đội agent；coding agent = coding agent；business logic = logic nghiệp vụ；
   business systems = hệ thống nghiệp vụ；open source = mã nguồn mở；self-hosted = tự triển khai；at a glance = rõ ràng trong nháy mắt
-title: NocoBase Solution — Ứng dụng nghiệp vụ mã nguồn mở, vận hành bằng AI, dùng được ngay
-description: NocoBase Solution là dòng ứng dụng nghiệp vụ do agent vận hành, xây dựng trên NocoBase.
+title: NocoBase Apps — Ứng dụng nghiệp vụ mã nguồn mở, vận hành bằng AI, dùng được ngay
+description: NocoBase Apps là các ứng dụng nghiệp vụ mã nguồn mở xây dựng trên nền móng NocoBase. Agent nghiệp vụ đảm nhận công việc hằng ngày, còn con người giữ quyết định then chốt — dùng được ngay và dễ dàng tùy chỉnh bất cứ lúc nào bằng coding agent.
 strings:
   "000": Ứng dụng nghiệp vụ mã nguồn mở. <span class="m">Vận hành bằng AI, dùng được ngay.</span>
   "003": Triển khai trên máy chủ của bạn
@@ -89,3 +89,31 @@ strings:
   "110": Xây hệ thống của riêng bạn trên NocoBase
   "111": Agent dùng các khối chức năng có sẵn của NocoBase và chỉ xây phần đặc thù của doanh nghiệp bạn.
   "112": Tìm hiểu NocoBase
+  "113": Ứng dụng doanh nghiệp mã nguồn mở tích hợp AI, sẵn dùng.
+  "114": Các ứng dụng nghiệp vụ mã nguồn mở xây dựng trên nền móng NocoBase. Agent nghiệp vụ chủ động xử lý công việc hằng ngày, còn con người quyết định các điểm then chốt — triển khai dùng ngay và tùy chỉnh mã nguồn bất cứ lúc nào bằng coding agent.
+  "115": CRM bán hàng
+  "116": CRM bán hàng mã nguồn mở tích hợp sẵn 7 agent giúp theo dõi khách tiềm năng và cơ hội, gom email cùng WhatsApp và chuẩn bị cuộc họp — còn báo giá và điều khoản do bạn quyết định.
+  "117": Dùng thử trực tuyến
+  "118": Tài liệu
+  "119": Quản lý tài sản CNTT
+  "120": Quản lý tài sản CNTT mã nguồn mở cho thiết bị, phụ kiện và bản quyền phần mềm. Agent rà soát đề xuất mua sắm, đối chiếu MDM hằng đêm và chuẩn bị bộ thiết bị nhân sự mới, còn quyết định thuộc về bộ phận CNTT.
+  "121": Hỗ trợ khách hàng
+  "122": Hệ thống ticket hỗ trợ B2B mã nguồn mở gom tin nhắn từ email, chat và cổng khách hàng. Agent tự phân loại, tra cứu, gộp các yêu cầu trùng nhau và soạn sẵn phản hồi; các ca ngoại lệ hay leo thang chuyển cho đội ngũ xử lý.
+  "123": Nội dung &amp; tăng trưởng
+  "124": Nền tảng vận hành tăng trưởng AI mã nguồn mở kết nối hơn 20 nguồn dữ liệu. Mỗi ngày phát hiện cơ hội kèm căn cứ rõ ràng, giao agent thực thi sau khi bạn duyệt và theo dõi hiệu quả.
+  "125": Agent lo việc thực thi. Con người nắm quyết định then chốt.
+  "126": "Phần mềm truyền thống luôn chờ con người nhập liệu, chuyển bước và đôn đốc từng việc. NocoBase Apps tích hợp sẵn các agent nghiệp vụ theo vai trò: tự chạy khi có sự kiện, đính kèm căn cứ cho từng đề xuất, tuân thủ đúng quyền hạn người phụ trách và giữ mọi quyết định quan trọng cho con người."
+  "127": Agent
+  "128": Hướng dẫn
+  "129": Xác nhận
+  "130": Xây dựng trên nền móng NocoBase. Sẵn dùng và dễ dàng tùy chỉnh.
+  "131": Mỗi ứng dụng đều dùng chung hơn 30 năng lực doanh nghiệp và quy chuẩn mã nguồn thống nhất của NocoBase. Triển khai dùng ngay, hoặc để Claude Code, Codex hay Cursor sửa trực tiếp trường dữ liệu, quy trình và giao diện trong mã nguồn — chỉ tách riêng phần cần đổi trong khi phần còn lại vẫn nâng cấp bình thường.
+  "132": Năng lực
+  "133": Mô hình
+  "134": Phân quyền
+  "135": Khám phá tất cả tính năng
+  "136": Miễn phí, mã nguồn mở, tự triển khai — hoặc tự xây ứng dụng trên NocoBase
+  "137": Mọi ứng dụng NocoBase Apps đều miễn phí và mã nguồn mở trong bản Community, tự triển khai trên máy chủ riêng hoặc mạng nội bộ mà không bị khóa chặt vào mô hình AI, cơ sở dữ liệu hay công cụ lập trình nào. Cần kịch bản khác? Hãy xây dựng ứng dụng nghiệp vụ riêng trực tiếp trên nền móng NocoBase.
+  "138": Tự tạo ứng dụng với agent
+  "139": Tất cả tính năng
+  "140": Phiên bản &amp; bảng giá

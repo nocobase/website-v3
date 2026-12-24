@@ -23,16 +23,16 @@ You can start an upgrade from a version's **Tenants** tab (for one or several te
 
 Open the tenant's details and click **Upgrade to vX** beside the version in **Overview**, or click **Upgrade** next to a newer version in **Instance & version**. If the tenant cannot upgrade yet, the sheet explains why and what to fix first.
 
-In the upgrade sheet, review the selected tenants, **Before upgrading** checks, and **Update notes**, then click **Start upgrade**. Tenants upgrade one after another while you follow progress—and retry failed ones—directly in the sheet without leaving the page. Closing the sheet does not stop a running upgrade; its progress and results stay in **Upgrade records**.
+In the upgrade sheet, review the selected tenants, **Before upgrading** checks, and **Changelog**, then click **Start upgrade**. Tenants upgrade one after another while you follow progress—and retry failed ones—directly in the sheet without leaving the page. Closing the sheet does not stop a running upgrade; its progress and results stay in **Upgrade records**.
 
-![The upgrade sheet: selected tenants, pre-upgrade checks, update notes, and Start upgrade.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-sheet.png)
+![The upgrade sheet: selected tenants, pre-upgrade checks, the changelog, and Start upgrade.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-sheet.png)
 
 > [!NOTE]
 > Staged upgrade plans are no longer offered for new upgrades. Any open plan created earlier stays visible on the version page until it is closed.
 
 ## Backups before the upgrade
 
-Tenants on remote nodes, or on databases other than SQLite, PostgreSQL and MySQL, cannot currently be backed up by the platform: they are not backed up automatically before an upgrade, and a failed upgrade is not restored automatically. Before upgrading them, back them up yourself and [register an external backup](backups.md#tenants-you-back-up-yourself) in the **Backup & restore** tab of the tenant details.
+For databases other than SQLite, PostgreSQL, KingbaseES, and MySQL, the platform cannot automatically back up a tenant before upgrading or restore it after a failed upgrade. Before upgrading, back up the tenant yourself and [register an external backup](backups.md#tenants-you-back-up-yourself) in the **Backup & restore** tab of the tenant details.
 
 In the upgrade sheet, **Before upgrading** lists the tenants you back up yourself. For those without an external backup registered since their latest upgrade, you must confirm that you want to upgrade without an external backup before the upgrade can start.
 

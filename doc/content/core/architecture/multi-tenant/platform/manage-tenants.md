@@ -34,7 +34,7 @@ The common actions are at the top right of the details: **Enter tenant (read-onl
 
 ## Edit basic information
 
-When a customer changes its name or contact, click **Edit** on the basic information card in the **Overview** tab to change the customer name, short name, tags, contact, phone and note. The customer name must not duplicate another tenant's. The instance, address and license are not affected; the application cannot be changed after provisioning. Tenants still being provisioned cannot be edited.
+When a customer changes its name or contact, click **Edit** on the basic information card in the **Overview** tab to change the customer name, short name, contact, phone, email and note. The customer name must not duplicate another tenant's. The instance, address and license are not affected; the application cannot be changed after provisioning. Tenants still being provisioned cannot be edited.
 
 ## View resources and usage
 
@@ -104,7 +104,7 @@ Each tenant keeps at least one administrator. The customer's ordinary employees 
 
 ## Backup & restore
 
-Platform-hosted tenants are backed up automatically every day, and also before every upgrade and restore. In the **Backup & restore** tab you can adjust this tenant's backup policy, back up now and restore. Tenants on remote nodes or on other databases currently need to be backed up by you and register the external backups. See [Backup and recovery](backups.md#tenant-backups) for the details.
+For hosted tenants using SQLite, PostgreSQL, KingbaseES, or MySQL, the platform backs up data daily by default and before upgrades and restores. Use **Backup & restore** to adjust the schedule, back up now, or restore a backup. For other databases, make and register your own backups. See [Backup and recovery](backups.md#tenant-backups) for the details.
 
 ## Troubleshooting
 

@@ -57,7 +57,7 @@ tar -xOzf storage/exports/dist.tar.gz dist/variables.json
 | 項目 | 入力内容 |
 | --- | --- |
 | Name | 誰がどこで使うかがわかる名前。例：「経理アプリ CI」 |
-| May push | **Specific applications** を選択します。**All applications** を選ぶと、まだプラットフォームにない新しいアプリもプッシュできます |
+| May push | **Chosen applications** を選択します。**All applications** を選ぶと、まだプラットフォームにない新しいアプリもプッシュできます |
 | Expires | キーの期限が切れるとプッシュは失敗します。ローテーションするか新しく作成してください |
 
 ![New key：名前を入力し、プッシュできるアプリと有効期限を選択します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-api-key-create.png)

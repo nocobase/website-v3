@@ -57,7 +57,7 @@ On the platform, open **System settings → API keys** and click **New key**:
 | Field | What to enter |
 | --- | --- |
 | Name | Who uses it and where, such as "Finance app CI" |
-| May push | Choose **Specific applications**; with **All applications**, the key can also push new applications that are not on the platform yet |
+| May push | Choose **Chosen applications**; with **All applications**, the key can also push new applications that are not on the platform yet |
 | Expires | Pushes fail once the key expires; rotate it or create a new one |
 
 ![New API key: enter a name, then choose the applications it may push and when it expires.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-api-key-create.png)

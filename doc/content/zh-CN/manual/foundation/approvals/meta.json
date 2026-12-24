@@ -7,19 +7,31 @@
     },
     {
       "type": "page",
-      "path": "participate"
+      "path": "quickstart"
     },
     {
       "type": "page",
-      "path": "form-and-flow"
+      "path": "design-with-agent"
     },
     {
       "type": "page",
-      "path": "versions-and-release"
+      "path": "designer"
     },
     {
       "type": "page",
-      "path": "notifications-and-operations"
+      "path": "versions"
+    },
+    {
+      "type": "page",
+      "path": "center"
+    },
+    {
+      "type": "page",
+      "path": "manage"
+    },
+    {
+      "type": "page",
+      "path": "faq"
     }
   ]
 }

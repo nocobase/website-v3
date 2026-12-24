@@ -88,8 +88,9 @@ export default {
   related: ['organization', 'lifecycles', 'notifications'],
   manual: [
     ['foundation/approvals/overview', '审批概览', 'Approvals overview'],
-    ['foundation/approvals/form-and-flow', '表单、流程与 AI 搭建', 'Forms, flows & AI builder'],
-    ['foundation/approvals/versions-and-release', '版本控制与发布', 'Versioning & release'],
-    ['foundation/approvals/notifications-and-operations', '通知、联动与运维', 'Notifications & operations'],
+    ['foundation/approvals/designer', '流程设计器', 'Flow designer'],
+    ['foundation/approvals/versions', '版本与发布', 'Versions and releases'],
+    ['foundation/approvals/center', '审批中心', 'Approval center'],
+    ['foundation/approvals/manage', '审批管理', 'Approval management'],
   ],
 };

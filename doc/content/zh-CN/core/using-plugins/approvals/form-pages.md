@@ -6,7 +6,7 @@ description: 用 steps/*.tsx 为审批的某个环节编写表单页：何时需
 
 每个环节的表单默认按字段权限自动生成，不需要写代码。自定义表单页由专业版提供：默认表单满足不了时，给这个环节写一个表单页：一个 React 组件，只负责字段怎么摆放、怎么显示。表单状态、操作按钮、审批意见和提交仍由审批插件处理，能看和能写哪些字段仍由字段权限决定。
 
-页面可以交给 Agent 写（在设计器里点 **让 Agent 定制界面**，或在应用仓库里让 Coding Agent 修改，见[用 Agent 创建和调整流程](../../../manual/foundation/approvals/form-and-flow.md)），也可以由开发者在应用仓库的审批目录里直接编写。编写和保存页面代码需要“管理审批流程”权限（`approvalFlows.flows` 的 `manage`）。设计器里的代码只能查看，不能直接编辑。
+页面可以交给 Agent 写（在设计器里点 **让 Agent 定制界面**，或在应用仓库里让 Coding Agent 修改，见[用 Agent 设计流程](../../../manual/foundation/approvals/design-with-agent.md)），也可以由开发者在应用仓库的审批目录里直接编写。编写和保存页面代码需要“管理审批流程”权限（`approvalFlows.flows` 的 `manage`）。设计器里的代码只能查看，不能直接编辑。
 
 ## 准备
 
@@ -445,7 +445,7 @@ approvals versions file put <key> <版本号> components/ui/progress.tsx --revis
 
 ## 完整示例：报销审批
 
-报销审批的流程是部门经理（`mgr`）→ 金额超过 5000 时总经理（`gm`）→ 财务会签（`fin`）；字段有 `title`、`expenseType`、`amount`、`occurredOn`、`description` 和 `financeNote`。为了演示几个环节共用布局，这里在[快速开始](../../../manual/foundation/approvals/overview.md)的报销审批上加了总经理环节，金额门槛也不同；表单页是专业版功能，社区版的[示例应用](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim)里没有这些文件。
+报销审批的流程是部门经理（`mgr`）→ 金额超过 5000 时总经理（`gm`）→ 财务会签（`fin`）；字段有 `title`、`expenseType`、`amount`、`occurredOn`、`description` 和 `financeNote`。为了演示几个环节共用布局，这里在[快速开始](../../../manual/foundation/approvals/quickstart.md)的报销审批上加了总经理环节，金额门槛也不同；表单页是专业版功能，社区版的[示例应用](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim)里没有这些文件。
 
 ```text
 approvals/expense-claim/

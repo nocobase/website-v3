@@ -107,7 +107,7 @@ The sync commands need the commands of both approval plugins registered in `cli/
 
 When both sides have changed, `push` and `pull` report a conflict: back up your local changes, pull the online version into another directory to compare and merge, then bind again with `pull --version <no> --bind`, and check and test. `push` and `pull` do not write people files.
 
-For an approval changed in production, export its package from the designer and merge it into the repository; see [Bring online changes back to the repository](../../../manual/foundation/approvals/versions-and-release.md).
+For an approval changed in production, export its package from the designer and merge it into the repository; see [Sync online changes](../../../manual/foundation/approvals/versions.md#sync-online-changes).
 
 ## Configuration and environment variables
 
@@ -172,7 +172,7 @@ Approval permissions are granted in **System settings › Roles & permissions**:
 | Approvals (`approvalFlows.documents`) | View all approvals (`view`) | Open the "Items" tab of approval management and view all requests and their details | Can be selected, but only for previewing task handovers; only people can view requests |
 | | Manage approvals (`manage`) | Terminate requests and run custom actions that allow administrators; with Pro, also transfer (as administrator), assign handlers and retry external sync | People only |
 
-With "Follow current user (business operations only)", the online Agent has no approval management permission at all, so it cannot view approvals or configure people either. Select every permission it needs in the Agent's "Custom scope"; it still never exceeds what the current user can do. See [Online Agent permissions and limits](../../../manual/foundation/approvals/form-and-flow.md).
+With "Follow current user (business operations only)", the online Agent has no approval management permission at all, so it cannot view approvals or configure people either. Select every permission it needs in the Agent's "Custom scope"; it still never exceeds what the current user can do. See [Online Agent permissions and limits](../../../manual/foundation/approvals/design-with-agent.md#permissions-and-limits).
 
 Pro adds its own actions to these two resources, such as task handover, and personal approval delegation settings. An Agent given both "Hand over tasks" and "View all approvals" can only look up people and preview a handover; a person must carry it out. Holders of "Manage approval flows", or Agents acting for them, can write hooks that run inside the approval transaction with system-level database permissions, so grant it only to system administrators. When choosing people by role in the designer, the role list comes from the approvals API, so no extra "View users" or role settings permission is needed.
 

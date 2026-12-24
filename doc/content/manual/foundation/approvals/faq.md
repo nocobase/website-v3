@@ -1,0 +1,82 @@
+---
+title: FAQ
+description: Common questions from applicants, handlers and approval administrators, and what to do.
+---
+
+## Applicants and handlers
+
+### An approval is missing from Start an approval
+
+It is not enabled yet, or you are not among the people who can start it. Contact an approval administrator.
+
+### The network dropped while I was submitting. Should I start again?
+
+Do not start again, and do not close the page:
+
+1. Click **Check status**. If a number is found, the request was submitted.
+2. If it was not submitted, click **Retry original submission**.
+3. If you still cannot tell, ask an approval administrator to check.
+
+The same applies when saving a draft; use **Retry original save**.
+
+### A draft says the approval has been updated
+
+The approval now uses a new version. Fill in anything new as prompted; old content listed in the message will not be submitted.
+
+### If a linked business record changes later, do past requests change too?
+
+No. When you submit, the request saves the content of the selected record at that moment, and handlers see this snapshot. Changing the business record afterwards does not change requests already submitted.
+
+### Why can't I withdraw a request?
+
+The approval may not allow it, or someone has already handled the request; transferring and adding a signer also count. Hover over the button to see why. For the rules, see [Withdraw or cancel](center.md#withdraw-or-cancel).
+
+### The remind button is unavailable
+
+Reminders come with Pro. A request can be reminded only once an hour, and not after it has ended.
+
+### It says the request has changed
+
+Someone else handled it first. Refresh and try again; the comment you entered is kept.
+
+### Why did someone else handle a request that was mine?
+
+You may have set up a delegation, or an administrator may have transferred this step or handed over your tasks. The request's activity shows which.
+
+### Our company's template is missing when I print
+
+The request may not be in a status the template is available for, or you may not be among the people who can print it. Ask an approval administrator to check the [print settings](designer.md#basic-information) in the designer.
+
+## Approval administrators
+
+### Approvals does not appear in System settings
+
+Your role needs both the Approvals page and at least one view permission. See [Permissions](manage.md#permissions).
+
+### There is no New approval button in Community
+
+In Community, a [local Agent](design-with-agent.md#local-agent) creates and changes approvals in the application repository. To do it inside the application, [install Pro](quickstart.md#install-pro-optional).
+
+### Departments and superiors are missing when I choose handlers
+
+These options come with Pro and also need the departments plugin. See [Handler rules](designer.md#handler-rules).
+
+### A table is missing when importing fields
+
+Ask a developer to register the table, and make sure you have permission to read it. System tables such as users and files cannot be imported.
+
+### Why can't I change this version?
+
+It has had a request, so the change has to go into a new version. See [Version states](versions.md#version-states).
+
+### I released a new version. Why do new requests still follow the old one?
+
+A release only creates a candidate version. Review it and click **Use this version**, and requests started from then on follow it. See [Switch and roll back](versions.md#switch-and-roll-back).
+
+### How do I check which business data a version reads or writes before using it?
+
+The Pro confirmation dialog lists data access that was added or removed. If something is shown as an asterisk, ask a developer exactly which data it covers.
+
+### After a handover, the original person still receives new approvals
+
+A [task handover](manage.md#task-handover) moves only existing tasks. Adjust the person's roles, and if a flow names them directly, [replace them](designer.md#replace-a-person) as well.

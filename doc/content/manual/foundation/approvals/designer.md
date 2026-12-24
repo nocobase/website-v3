@@ -52,7 +52,7 @@ In the flow diagram, click **＋** between steps to add a node, and click a node
 | Copy | Keep people informed |
 
 - Branches are checked from left to right, and the first match is taken. If none matches, the default branch is taken.
-- The start node also sets drafts, withdrawal and merging repeated approvals, and what happens when no handler is found or the handler is the applicant.
+- The start node also sets drafts, withdrawal and merging repeated approvals, and what happens when a handler is vacant (**When no assignee is found** in the interface) or is the applicant.
 
 ### Handler rules
 
@@ -130,10 +130,12 @@ Use **Insert variable** to insert the request title, step name or comment. The p
 
 ## Events and code views
 
-Flow design has two more views for checking an approval:
+Flow design has two more views for checking an approval. Only the Pro designer has them; Community has just a read-only diagram and node list.
+
+The source in both views is read-only, so leave changes to event hooks and code logic to the online or a local Agent. Only `flow.json` can be adjusted, in the node panel on the right.
 
 - **Events**: lists what the approval does automatically at each moment and which tables it reads or writes. Turn on **Defined only** to hide the moments that are not used. To change something, click **Ask the Agent to change it**.
-- **Code**: shows every file of the approval, with search and the differences from the current version. The source cannot be edited directly; when `flow.json` is open, you can change the matching node's settings beside it.
+- **Code**: shows every file of the approval, with search and the differences from the current version. When `flow.json` is open, the matching node's settings appear on the right.
 
 ![The Events view, listing automatic actions by moment, with their triggers and the tables they read or write](https://static-docs.nocobase.com/v3/manual/foundation/approvals-events.webp)
 

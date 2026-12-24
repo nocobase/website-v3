@@ -3,7 +3,9 @@ title: 用 Agent 设计流程
 description: 用本地 Agent 或在线 Agent 创建和修改审批，核对结果，了解在线 Agent 的权限与限制，并参考常用提示词。
 ---
 
-把需求讲清楚，Agent 就能配好包含多个条件和角色的审批，不用逐个节点设置。描述时说清这几点：
+审批流程可以交给 Agent 来设计：你用自然语言说明业务规则，它生成表单、流程和权限，并把检查和测试的结果交给你核对。包含多个条件和角色的审批，也不用逐个节点设置。
+
+描述需求时，说清这几点：
 
 - **谁发起**：所有人，还是某些角色。
 - **谁审批**：每一步由谁处理，一人同意即可还是都要同意。
@@ -22,9 +24,17 @@ description: 用本地 Agent 或在线 Agent 创建和修改审批，核对结�
 
 ## 本地 Agent
 
-在应用源码目录里直接描述需求。Agent 用插件自带的审批 Skill 编写审批，把你的每条规则写成测试并运行。改动和其他代码一起提交，不会直接影响任何环境，发布过程见[Git 交付](versions.md#git-交付)。
+本地 Agent 在应用源码目录里工作，适合和应用一起开发、发布到多个环境的审批：
 
-流程用代码定义，除了预置的节点，还可以让 Agent 编写[自定义表单页](../../../core/using-plugins/approvals/form-pages.md)（专业版）和[自定义审批操作](../../../core/using-plugins/approvals/actions.md)。
+1. **描述需求**：在应用源码目录里，用自然语言告诉 Agent 业务规则。
+2. **生成并测试**：Agent 生成或修改审批，自动检查，并把你的每条规则写成测试运行。遇到有歧义的地方，它会先问你。
+3. **预览或评审**：在本地应用里查看表单和流程，或在拉取请求里评审差异。
+4. **交付并启用**：合并后随 [Git 交付](versions.md#git-交付)到目标环境，由人核对后启用。
+
+除了表单、流程、处理人和字段权限，本地 Agent 还可以编写：
+
+- [自定义审批操作](../../../core/using-plugins/approvals/actions.md)。
+- 专业版的[业务联动钩子](../../../core/using-plugins/approvals/hooks.md)和[自定义表单页](../../../core/using-plugins/approvals/form-pages.md)。
 
 ### 验收结果
 
@@ -48,6 +58,7 @@ description: 用本地 Agent 或在线 Agent 创建和修改审批，核对结�
 - **新建审批**：在审批管理的“流程”页签里点 **和 Agent 说需求**。
 - **修改审批**：在设计器里点 **问 Agent**，它知道你正在看哪个审批、哪个版本。
 - **补全字段**：在“表单字段”里点 **Agent 补全**，为已有字段补上各语言的名称、选项文字和显示样式。
+- **定制和联动**：可以编写[业务联动钩子](../../../core/using-plugins/approvals/hooks.md)和[自定义表单页](../../../core/using-plugins/approvals/form-pages.md)，也可以打开应用已有的自定义操作。新增自定义操作要由本地 Agent 完成。
 
 ![在审批管理里向在线 Agent 提出新建设备采购审批的需求，面板上列出它能做和不能做的事](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request.webp)
 
@@ -147,13 +158,15 @@ description: 用本地 Agent 或在线 Agent 创建和修改审批，核对结�
 
 ### 通过后更新业务数据
 
+<span class="edition-badge professional" title="适用于专业版和企业版">专业版+</span>
+
 审批通过后还要人工登记预算，容易漏。
 
 ```prompt
 采购审批通过后，扣减申请部门的预算；拒绝或撤销申请时不要动预算。
 ```
 
-审批通过时自动扣减预算。应用里缺少预算数据时，Agent 会列出需要开发者准备什么。
+审批通过时自动扣减预算。应用里缺少预算数据时，Agent 会列出需要开发者准备什么。可用的时机和读写范围见[钩子与通知事件](../../../core/using-plugins/approvals/hooks.md)。
 
 ### 查清为什么不能使用
 

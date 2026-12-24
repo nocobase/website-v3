@@ -1,13 +1,15 @@
 ---
 title: Versions and releases
-description: Learn the states of an approval version, enable an approval, switch, roll back and delete versions, deliver with Git to each environment, and bring online changes back to the repository.
+description: Learn what an approval version is, enable an approval, verify before going live, switch, roll back and delete versions, deliver with Git to each environment, and sync online changes.
 ---
 
-Changing an approval does not disrupt requests in progress. Changes go into a new version, a person reviews it and chooses to use it, and requests already started finish under their original rules.
+NocoBase 3 packages the form fields, node permissions, flow diagram, handler rules, notification overrides and business data hooks of each approval into one independent version.
+
+When you change an approval, the changes go into a new version that does not affect the one in use, and a person reviews it and chooses to use it. Requests already started finish under their original version.
 
 ## Version states
 
-Each version contains the complete fields, flow, field permissions, interface and notifications.
+An approval can have several versions:
 
 | Version | Meaning |
 | --- | --- |
@@ -30,6 +32,21 @@ Once a version has had a request, it can no longer be changed. Requests in progr
 - Disabling an approval only stops new requests. Requests in progress continue to the end.
 
 ![The Pro confirmation dialog when V1 is used for the first time, with Also enable this approval flow checked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/enable-version.webp)
+
+## Verify before going live
+
+Before you use a new version, confirm that it does what you need:
+
+- **Community**: have a local Agent check the approval and run the automated tests, then review the diff and test results it reports.
+- **Pro**: complete these three steps in the designer.
+
+1. **Simulate**: enter typical data to see which steps it goes through and who handles them. No request is created.
+2. **Run the tests**: open **More actions › Test results**, click **Run tests** and confirm that nothing failed.
+3. **Compare**: in **Version history**, click **Compare with current** beside the new version to review changes to the flow, handlers and data access.
+
+![Comparing V2 with V1: changes listed by nodes, settings, texts and files](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions.webp)
+
+When everything is right, click **Use this version**.
 
 ## Switch and roll back
 
@@ -61,16 +78,22 @@ After it is released again, use the version in the version history.
 
 ## Git delivery
 
-Approvals live in the same repository as the rest of the application and are released with it:
+Approvals live in the same repository as the rest of the application and are released with it. Both editions work this way:
 
 1. **Change**: a local Agent changes the approval, then checks and tests it.
 2. **Merge**: you review the diff and test results, then commit and merge.
 3. **Deploy**: when the application starts, a changed approval becomes a candidate version, and a brand-new one becomes V1.
 4. **Use**: a person reviews it in the target environment, then uses the candidate version or enables the new approval.
 
-Deploying never changes the version in use, and an unchanged approval creates no new version. For the commands and import rules, see [Build and import with the application](../../../core/using-plugins/approvals/cli.md#build-and-import-with-the-application).
+Delivery follows three rules:
 
-### View deliveries and differences
+- **Everything arrives as a candidate**: deploying only creates candidate versions and never changes the version in use. An unchanged approval creates no new version.
+- **Handlers are separate in each environment**: the flow is released with the code, and handlers are set in each environment.
+- **Online changes come back first**: sync an approval changed in the designer to the repository before the next release.
+
+For the commands and import rules, see [Build and import with the application](../../../core/using-plugins/approvals/cli.md#build-and-import-with-the-application).
+
+### View deliveries
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
@@ -78,11 +101,7 @@ Expand **Git deliveries** in **Version history** to see the time, commit and res
 
 ![Version history with Git deliveries expanded: the imports of V1 and V2 at startup, V2 not used yet, and the current V1 below](https://static-docs.nocobase.com/v3/manual/foundation/approvals/git-deliveries.webp)
 
-Click **Compare with current** beside a candidate to review changes to the flow, handlers and data access:
-
-![Comparing V2 with V1: changes listed by nodes, settings, texts and files](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions.webp)
-
-## Handlers in several environments
+### Handlers in several environments
 
 The flow is released with the application, and handlers are chosen in each environment. For example, test accounts approve in the test environment, and the real manager approves in production.
 
@@ -98,13 +117,16 @@ Check the candidate version of the equipment purchase approval. Is any step miss
 
 People already chosen online are kept; a release only fills in steps that are still empty. For the file format, see [People files](../../../core/using-plugins/approvals/files.md#people-files).
 
-## Sync online changes
+### Sync online changes
 
-<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+The two editions sync differently:
+
+- **Community**: approvals are only released with the code build and imported as candidate versions at startup. There is no designer and there are no `pull` or `push` commands, so all changes are made in the repository.
+- **Pro**: export an approval package (ZIP) from production and merge it into the repository, or use `pull` and `push` to sync between the local repository and your local development database.
 
 Changes made in the designer are not written back to the repository automatically. Using the candidate from the next release as it is would undo them, so bring them back to the repository first.
 
-### From production
+**From production** (Pro)
 
 1. In production, open the current version and click **More actions › Export package** to download a ZIP file.
 2. Put the file in the application's source directory and tell a local Agent:
@@ -115,9 +137,9 @@ Changes made in the designer are not written back to the repository automaticall
 
 3. Review the diff, merge and release, then use the new candidate version in production.
 
-Do not connect a development environment to the production database in order to merge.
+Connecting a development environment directly to the production database in order to merge is not recommended.
 
-### From a local application
+**From your local development database** (Pro)
 
 If you changed the flow in the designer of your local application, tell a local Agent:
 
@@ -125,4 +147,4 @@ If you changed the flow in the designer of your local application, tell a local 
 I changed the expense claim approval in the designer of my local application. Sync the current version back to the repository without losing the changes already there.
 ```
 
-If both sides changed, the Agent lists the conflicts and you decide which to keep. For the commands, see [Sync local files with a version](../../../core/using-plugins/approvals/cli.md#sync-local-files-with-a-version).
+The Agent uses `pull` to bring the version into the repository. In the other direction, `push` writes changes in the repository to your local development database. If both sides changed, the Agent lists the conflicts and you decide which to keep. For the commands, see [Sync local files with a version](../../../core/using-plugins/approvals/cli.md#sync-local-files-with-a-version).

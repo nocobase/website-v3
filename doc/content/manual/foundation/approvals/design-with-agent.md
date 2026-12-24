@@ -3,7 +3,9 @@ title: Design with an Agent
 description: Create and change approvals with a local or online Agent, review the result, learn the online Agent's permissions and limits, and find useful prompts.
 ---
 
-Once you explain what you need, an Agent can set up an approval with several conditions and roles, without you configuring it node by node. Cover these points:
+You can leave the design of an approval to an Agent: describe your business rules in plain language, and it creates the form, flow and permissions, then gives you the check and test results to review. Even an approval with several conditions and roles needs no node-by-node setup.
+
+When you describe what you need, cover these points:
 
 - **Who starts it**: everyone, or certain roles.
 - **Who approves**: who handles each step, and whether one approval is enough or everyone must agree.
@@ -22,9 +24,17 @@ The Agent fills in what you leave out by common practice and lists it in its rep
 
 ## Local Agent
 
-Describe what you need in the application's source directory. The Agent writes the approval with the approval Skills that come with the plugin, turns each of your rules into a test and runs the tests. Its changes are committed with the rest of your code and do not affect any environment directly. For releasing them, see [Git delivery](versions.md#git-delivery).
+A local Agent works in the application's source directory. It suits approvals that are developed with the application and released to several environments:
 
-Flows are defined in code. Beyond the preset nodes, the Agent can also write [custom form pages](../../../core/using-plugins/approvals/form-pages.md) (Pro) and [custom approval actions](../../../core/using-plugins/approvals/actions.md).
+1. **Describe what you need**: in the application's source directory, tell the Agent your business rules in plain language.
+2. **Create and test**: the Agent creates or changes the approval, checks it, and turns each of your rules into a test that it runs. When something is ambiguous, it asks you first.
+3. **Preview or review**: look at the form and flow in your local application, or review the diff in the pull request.
+4. **Deliver and enable**: once merged, the approval reaches the target environment through [Git delivery](versions.md#git-delivery), where a person reviews and enables it.
+
+Besides forms, flows, handlers and field permissions, a local Agent can write:
+
+- [Custom approval actions](../../../core/using-plugins/approvals/actions.md).
+- [Business data hooks](../../../core/using-plugins/approvals/hooks.md) and [custom form pages](../../../core/using-plugins/approvals/form-pages.md), with Pro.
 
 ### Review the result
 
@@ -48,6 +58,7 @@ List this change in words I can follow, and for each of my requirements, tell me
 - **Create an approval**: click **Describe it to the Agent** on the Flows tab of approval management.
 - **Change an approval**: click **Ask Agent** in the designer. It knows which approval and version you are viewing.
 - **Complete the fields**: click **Complete with Agent** under Form fields to fill in names in each language, option texts and display styles for existing fields.
+- **Customize and link data**: it can write [business data hooks](../../../core/using-plugins/approvals/hooks.md) and [custom form pages](../../../core/using-plugins/approvals/form-pages.md), and turn on custom actions the application already has. New custom actions are written by a local Agent.
 
 ![Asking the online Agent in approval management to create an equipment purchase approval; the panel lists what it can and cannot do](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request.webp)
 
@@ -147,13 +158,15 @@ What each step can see and change is set as you asked. Everyone in the same step
 
 ### Update business data after approval
 
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
 Someone still records the budget by hand after each approval, and it is easy to miss.
 
 ```prompt
 When a purchase is approved, deduct it from the requesting department's budget. Leave the budget alone if it is rejected or canceled.
 ```
 
-The budget is deducted automatically on approval. If the application has no budget data yet, the Agent lists what a developer needs to prepare.
+The budget is deducted automatically on approval. If the application has no budget data yet, the Agent lists what a developer needs to prepare. For the available moments and what hooks can read and write, see [Hooks and notification events](../../../core/using-plugins/approvals/hooks.md).
 
 ### Find out why a version cannot be used
 

@@ -40,7 +40,7 @@ When a handler is unavailable, open the request, click **Transfer (administrator
 
 ### Assign a handler
 
-The two editions behave differently when no handler is found:
+The two editions behave differently when a handler is vacant:
 
 - **Pro**: by default, the request waits at that step and appears under Needs an assignee. Open it and click **Assign**.
 - **Community**: submitting or handling fails with a message. Add a handler, then try again.

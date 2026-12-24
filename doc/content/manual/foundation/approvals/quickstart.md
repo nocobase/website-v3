@@ -67,3 +67,11 @@ Install the Pro Approvals plugin for me.
 ```
 
 After the restart, Pro is active when **New approval** appears in **System settings › Approvals**. Existing approvals and requests are kept.
+
+### Try Pro
+
+Use the expense claim approval you just created:
+
+1. Open the expense claim approval in **System settings › Approvals** to enter the designer.
+2. Click **Simulate**, choose the employee as the submitter and enter 1500 as the amount. The path should include the finance review. Change the amount to 800, and it should go through the manager only. Simulating does not create a request.
+3. If a [model service](design-with-agent.md#online-agent) is set up, click **Ask Agent** and say "Change the finance review threshold to 1,500 dollars". This version already has a request, so the change is saved in a new version for you to review before using it.

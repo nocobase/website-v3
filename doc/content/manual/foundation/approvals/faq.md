@@ -9,16 +9,6 @@ description: Common questions from applicants, handlers and approval administrat
 
 It is not enabled yet, or you are not among the people who can start it. Contact an approval administrator.
 
-### The network dropped while I was submitting. Should I start again?
-
-Do not start again, and do not close the page:
-
-1. Click **Check status**. If a number is found, the request was submitted.
-2. If it was not submitted, click **Retry original submission**.
-3. If you still cannot tell, ask an approval administrator to check.
-
-The same applies when saving a draft; use **Retry original save**.
-
 ### A draft says the approval has been updated
 
 The approval now uses a new version. Fill in anything new as prompted; old content listed in the message will not be submitted.
@@ -69,9 +59,15 @@ Ask a developer to register the table, and make sure you have permission to read
 
 It has had a request, so the change has to go into a new version. See [Version states](versions.md#version-states).
 
-### I released a new version. Why do new requests still follow the old one?
+### I deployed or imported a new version. Why do new requests still follow the old one?
 
-A release only creates a candidate version. Review it and click **Use this version**, and requests started from then on follow it. See [Switch and roll back](versions.md#switch-and-roll-back).
+After a new version reaches the environment, a person still has to switch to it. Three actions each do one thing:
+
+- **Deploying code / importing an approval package**: only creates a candidate version and does not affect the version in use. Importing a package needs Pro.
+- **Use this version**: a person switches the version in effect, and requests started from then on follow it.
+- **Enable the approval**: lets people start requests. It does not switch versions.
+
+Review the candidate version and click **Use this version**. See [Switch and roll back](versions.md#switch-and-roll-back).
 
 ### How do I check which business data a version reads or writes before using it?
 

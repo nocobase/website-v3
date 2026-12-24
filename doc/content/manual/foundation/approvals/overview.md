@@ -3,9 +3,9 @@ title: Overview
 description: Learn what approvals are for and how they run, how Community and Pro differ, how to get started, and what to read for your role.
 ---
 
-NocoBase 3 includes built-in enterprise **approvals**. Each approval has its own form and can work with business data. Requests are routed by organization structure and business conditions, and the server enforces the field permissions of every step. Flows are versioned, so releasing a new version does not disrupt requests in progress.
+NocoBase 3 includes built-in enterprise approvals. Each approval has its own form and can work with business data. Requests are routed by organization structure and business conditions, and the server enforces the field permissions of every step. Flows are versioned, so releasing a new version does not disrupt requests in progress.
 
-Configuring multi-branch conditions, role permissions and data links node by node is slow and error-prone. NocoBase 3 pairs approvals with **Agent orchestration**: describe business rules in plain language, and an Agent generates the form, flow, field permissions and automated tests for an administrator to review and enable.
+Configuring multi-branch conditions, role permissions and data links node by node is slow and error-prone. NocoBase 3 pairs approvals with Agent orchestration: describe business rules in plain language, and an Agent generates the form, flow, field permissions and automated tests for an administrator to review and enable.
 
 ![The approval designer, with the current version, a flow that branches by discount, and the settings for approvers and the approval method](https://static-docs.nocobase.com/v3/manual/foundation/approvals-designer.webp)
 

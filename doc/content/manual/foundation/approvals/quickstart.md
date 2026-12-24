@@ -82,7 +82,7 @@ Continue with the expense claim approval created above to try Pro's visual desig
 
 ### Add Pro capabilities with the online Agent
 
-The online Agent needs a chat model. First [add a service and enable a chat model](../models.md#setup-and-operational-essentials) in **System settings › AI › Model services**, then use the online Agent directly in the browser to add Pro capabilities to the existing approval:
+The online Agent needs a chat model. First [add a service and enable a chat model](../models.md#setup-and-operational-essentials) in **System settings › AI › Model services**. A new Agent has no approval management permission by default, so an administrator also needs to open it in **System settings › AI › Agents**, choose **Custom scope** under **Action permissions**, and select "View approval flows" and "Manage approval flows"; see [Online Agent permissions and limits](design-with-agent.md#online-agent-permissions-and-limits). Then use the online Agent directly in the browser to add Pro capabilities to the existing approval:
 
 1. In the expense claim designer, click **Ask Agent** and send:
 

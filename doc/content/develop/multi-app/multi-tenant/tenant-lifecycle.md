@@ -44,7 +44,7 @@ Basic information has two sections, **Application & deployment** and **Customer 
 For platform-hosted tenants, choose the **Database type** under **Application & deployment**. You cannot change it after provisioning.
 
 - **SQLite** is the default. Its data is kept in the platform's `storage/`, and nothing else needs preparing.
-- Prepare the external database before provisioning. The platform does not create or drop databases. With PostgreSQL or KingbaseES, tenants can share a database. Create a separate schema for each tenant in advance and give each tenant its own account with access only to its schema.
+- Prepare the external database before provisioning. The platform does not create or drop databases. With PostgreSQL or KingbaseES, tenants can share a database. Create a separate schema for each tenant in advance and give each tenant its own account with access only to its schema. For MySQL and all other external database types, create a separate empty database for each tenant in advance. Tenants cannot share it.
 - Choose a database type whose driver is included in the version package. Enter the host, port, database name, username, and password. For PostgreSQL and KingbaseES, specify the tenant’s schema. Select **Use SSL** if needed, then click **Test connection** to verify that the deployment node can connect.
 - Platform backups support SQLite, PostgreSQL, KingbaseES, and MySQL. For all except SQLite, install the corresponding backup tools on the deployment node. For other database types, make your own regular and pre-upgrade backups. See [Tenants you back up yourself](backups-alerts-and-ops.md#tenants-you-back-up-yourself).
 

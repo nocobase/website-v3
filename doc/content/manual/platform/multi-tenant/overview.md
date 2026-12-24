@@ -39,9 +39,11 @@ Mix and match **platform-hosted** and **customer self-hosted** delivery across c
 
 ::figure multi-tenant-deployment | Platform-hosted tenants run on local or remote nodes behind the platform address; self-hosted tenants run on the customer's own server.
 
-- **Platform-hosted · Local node**: Built into the platform container so you can provision tenants immediately with automated daily backups and automatic rollback on failed upgrades.
+- **Platform-hosted · Local node**: The built-in node lets you provision tenants as soon as the platform is deployed.
 - **Platform-hosted · Remote nodes**: Attach additional Linux servers as tenant count grows or when specific customers require dedicated hardware—customers still visit the unified platform domain.
 - **Customer self-hosted (private deployment)**: For customers requiring everything on-premises, register the tenant in the platform and export signed **offline license** and environment files; renewals and add-on portals only require issuing an updated license file.
+
+[Tenant backups](operations.md) follow the same rules on local and remote nodes. The platform backs up hosted tenants using SQLite, PostgreSQL, KingbaseES, or MySQL daily by default. Back up other databases yourself.
 
 ## Three permission boundaries & built-in AI assistant
 

@@ -240,7 +240,7 @@ On remote nodes, this row shows only overall disk usage with **Per-tenant usage 
 
 Use **Node information** to check the application service state, entry probe, data directory, and backup tools:
 
-- **Platform backup**: local nodes show **All tools present** or the first missing backup tool; see [Tenant backups](backups-alerts-and-ops.md#tenant-backups). Remote nodes show **Not supported** and require [backing up tenants yourself](backups-alerts-and-ops.md#tenants-you-back-up-yourself).
+- **Platform backup** shows the PostgreSQL and MySQL tool checks for local and remote nodes. It shows **All tools present** or the first missing tool. Hover over the warning for the full list. A dash (—) means no result is available yet. Check KingbaseES tools separately. See [Tenant backups](backups-alerts-and-ops.md#tenant-backups).
 - **Remote connection**: remote nodes include an extra **Remote connection** section to check the management connection, internal/public entry reachability, and `nocobase-daemon` version; see [Check that the node works](remote-nodes.md#check-that-the-node-works).
 
 To change the listening address, port, or data directory, edit the configuration file noted under **Configuration**, apply the restart, then click **Check again** to re-probe immediately:

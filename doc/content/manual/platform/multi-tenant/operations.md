@@ -47,8 +47,8 @@ Protects the control plane's tenant inventory, licenses, accounts, and settings 
 
 | Tenant type | Backup behavior | Operational notes |
 | --- | --- | --- |
-| **Local node hosted tenants** (SQLite / PostgreSQL / MySQL) | Automated daily backup at `03:00` (30-day retention), plus automatic pre-upgrade and pre-restore backups | Requires matching database client tools on the node (`pg_dump` / `mysqldump`—missing tools are flagged right in the Deployment nodes table); customize schedule/retention or restore in one click under the tenant's **Backup & restore** tab |
-| **Remote nodes / external databases** | Not backed up automatically by the platform, and failed upgrades do not auto-restore | Maintain backups externally and click **Record external backup** on the tenant's **Backup & restore** tab before upgrades |
+| **Hosted tenants on local or remote nodes** (SQLite / PostgreSQL / KingbaseES / MySQL) | Daily backups at 03:00 with 30-day retention by default, plus backups before upgrades and restores. Failed upgrades trigger automatic restore. | Install the database tools on the node unless you use SQLite. KingbaseES requires `sys_dump`, `sys_restore`, and `ksql`. Use **Backup & restore** to adjust the schedule and retention or restore a backup. |
+| **Hosted tenants using other databases** | No automatic backup or automatic restore after a failed upgrade | Manage your own backups. Before each upgrade, select **Register external backup** under **Backup & restore**. |
 | **Private deployment tenants** | Managed by the customer on their own servers | Not stored on the platform |
 
 ## Root-cause grouped alerts and silences

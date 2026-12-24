@@ -38,6 +38,8 @@ Releasing a version **never** forces automatic upgrades on existing customers—
 
 ## 4. Automatic backup and rollback
 
+The automatic backup, restore, and rollback steps below apply to hosted tenants using SQLite, PostgreSQL, KingbaseES, or MySQL on local or remote nodes. For other databases, make and [register an external backup](operations.md) before upgrading and restore it yourself if the upgrade fails.
+
 - **Three steps per tenant**: Each tenant runs **automatic backup of database and files → deploy new version and run migrations → health check** sequentially. Only that single tenant pauses briefly; every other customer stays online.
 - **Automatic restore on failure + AI diagnosis**: If an upgrade or health check fails, the platform restores that tenant automatically from its pre-upgrade backup. Click **Diagnose** for an AI summary of the failure logs, fix the root cause, and click **Retry**.
 - **30-day post-upgrade rollback**: If an issue surfaces after a successful upgrade, initiate **Rollback** from **Upgrade records** within 30 days (the platform backs up current state first and asks you to confirm that data written after the upgrade will be overwritten).

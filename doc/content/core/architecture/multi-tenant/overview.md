@@ -40,9 +40,11 @@ Different customers' data lives in their own instances' databases and is invisib
 
 ::figure multi-tenant-deployment | Platform-hosted tenants run on the local node or on remote nodes and are all reached through the platform address; self-hosted tenants run on the customer's own server.
 
-- **Local node**: the server the platform runs on includes a local node, `Local Host`, so you can provision tenants as soon as the platform is deployed. The platform backs up its tenants every day.
-- **Remote nodes**: when you have more tenants, the local node runs short of resources, or you want to put some customers on a separate server, connect more servers; you can connect several. Click **Connect remote node** on the platform, then run the generated install command on the server to install `nocobase-daemon`, and the node is connected; see [Connect remote nodes](platform/remote-nodes.md#connect-the-node) for the steps. Customers still use the platform address, and the platform forwards requests to the node a tenant runs on; every node's state and resources are shown in the Operations monitor. Tenants on remote nodes currently need to be [backed up by you](platform/backups.md#tenants-you-back-up-yourself).
+- **Local node**: the server the platform runs on includes a local node, `Local Host`, so you can provision tenants as soon as the platform is deployed.
+- **Remote nodes**: when you have more tenants, the local node runs short of resources, or you want to put some customers on a separate server, connect more servers; you can connect several. Click **Connect remote node** on the platform, then run the generated install command on the server to install `nocobase-daemon`, and the node is connected; see [Connect remote nodes](platform/remote-nodes.md#connect-the-node) for the steps. Customers still use the platform address, and the platform forwards requests to the node a tenant runs on; every node's state and resources are shown in the Operations monitor.
 - **Self-hosted**: the tenant application runs on the customer's own server and is operated by the customer. The platform only delivers the installer and an offline license.
+
+[Tenant backups](platform/backups.md) follow the same rules on local and remote nodes. The platform backs up hosted tenants using SQLite, PostgreSQL, KingbaseES, or MySQL daily by default. Back up other databases yourself.
 
 When creating a tenant, you choose its deployment node; the default node is selected, and nodes in maintenance, disconnected or short of resources cannot be chosen. For node states, resources and maintenance, see [Manage deployment nodes and instances](platform/nodes.md); for connecting a node, see [Connect remote nodes](platform/remote-nodes.md).
 

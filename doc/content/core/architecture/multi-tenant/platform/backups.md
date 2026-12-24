@@ -3,14 +3,14 @@ title: Backup and recovery
 metaDescription: See which data the platform backs up automatically, set the platform time zone and the platform's own daily backups, adjust tenant backup policies and restores, and register external backups for tenants you currently back up yourself.
 ---
 
-The platform has two kinds of backups: **platform backups** keep the platform's own data, such as tenant records, licenses, accounts and settings; **tenant backups** keep each hosted tenant's database and uploaded files. They are set up separately and do not contain each other.
+The platform has two kinds of backups: **platform backups** keep the platform's own data, such as tenant records, licenses, accounts and settings; **tenant backups** keep each supported tenant’s database and uploaded files. They are set up separately and do not contain each other.
 
 ## Which tenants the platform backs up
 
 | Tenant | How it is backed up |
 | --- | --- |
-| Hosted tenants on the local node using SQLite, PostgreSQL or MySQL | Backed up by the platform automatically: once a day, before every upgrade and restore, and restored automatically when an upgrade fails |
-| Hosted tenants on remote nodes, or using other databases | Currently backed up by you, with an external backup registered before each upgrade; see [Tenants you back up yourself](#tenants-you-back-up-yourself) |
+| Hosted tenants using SQLite, PostgreSQL, KingbaseES, or MySQL on local or remote nodes | The platform backs up tenants daily by default and before upgrades and restores. It automatically restores the pre-upgrade backup if an upgrade fails. |
+| Hosted tenants using other databases | Back up the tenant yourself and register an external backup before each upgrade. See [Tenants you back up yourself](#tenants-you-back-up-yourself) |
 | Self-hosted tenants | Backed up by the customer on their own server |
 
 ## Confirm the platform time zone
@@ -37,7 +37,7 @@ A platform backup is restored with the platform stopped: follow the steps under 
 
 ### Backup policy
 
-By default, hosted tenants are backed up automatically every day at 03:00 (platform time zone) and backups are kept for 30 days; a backup is also taken before every upgrade and restore. A backup contains the database and uploaded files.
+For supported databases, the platform backs up the tenant’s database and uploaded files daily at 03:00 (platform time zone) by default and keeps backups for 30 days. It also takes a backup before each upgrade and restore.
 
 When a tenant needs a different time or retention, click **Adjust policy** in the **Backup & restore** tab of its details and change the backup time and retention (1 to 365 days). This only affects that tenant; after shortening the retention, backups that are now too old are cleaned up immediately. You can later choose to use the platform policy again.
 
@@ -55,18 +55,19 @@ While an upgrade, backup or restore is running for the tenant, new backups and r
 
 ### Prepare the backup tools
 
-For tenants on PostgreSQL or MySQL, the deployment node needs the matching command-line tools, otherwise the backup fails:
+Install the following tools on the local or remote node running the tenant. Missing tools can cause backups or restores to fail. SQLite needs no additional tools.
 
 | Database | Tools needed |
 | --- | --- |
 | PostgreSQL | `pg_dump`, `pg_restore`, `psql` |
+| KingbaseES | `sys_dump`, `sys_restore`, `ksql` |
 | MySQL | `mysqldump`, `mysql` |
 
-The local node's details in the Operations monitor show which tools it is missing, and the database step of creating a tenant also warns about them.
+Check the **Platform backup** column under **Operations monitor → Deployment nodes** for PostgreSQL and MySQL tools. Verify the KingbaseES tools separately on the node.
 
 ## Tenants you back up yourself
 
-The platform cannot currently back up tenants that run on remote nodes or use databases other than SQLite, PostgreSQL and MySQL: they have no daily backup, are not backed up before upgrades, and are not restored automatically when an upgrade fails. Such tenants are marked as not backed up by the platform in the **Backup & restore** tab and when creating a tenant.
+For hosted tenants using databases other than SQLite, PostgreSQL, KingbaseES, and MySQL, the platform skips daily and pre-upgrade backups and cannot restore the tenant automatically after a failed upgrade. The creation wizard and the **Backup & restore** tab indicate when you need to make your own backups.
 
 Back them up your own way on the node or the database service, and **register an external backup** before every upgrade, so the platform and your team know the upgrade has a backup to fall back on:
 

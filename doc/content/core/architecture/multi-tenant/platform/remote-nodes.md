@@ -18,7 +18,7 @@ The example below has the provider add a server named `lab-node-01`. Its interna
 When the platform uses HTTPS, the node verifies the platform's certificate. A platform that is only reachable over HTTP for now can still be connected, but the connection token and management traffic travel in plain text, so do this only on a trusted internal network.
 
 > [!NOTE]
-> The platform does not currently back up tenants on remote nodes. Plan how to back them up before connecting the node, and register an external backup on the platform before each upgrade; see [Tenants you back up yourself](backups.md#tenants-you-back-up-yourself).
+> Before accepting tenants on a remote node, install the [backup tools](backups.md) for their database type. SQLite needs no additional tools.
 
 ## Connect the node
 
@@ -106,7 +106,7 @@ When everything is fine, click **Exit maintenance** at the top. The node then st
 
 ## Provision tenants on the remote node
 
-When creating a tenant, choose `lab-node-01` in the **Deployment node** drop-down; for the other fields, see [Provision tenants](create-tenants.md). Remote nodes are marked "Not backed up by the platform" in the drop-down.
+When creating a tenant, choose `lab-node-01` in the **Deployment node** drop-down; for the other fields, see [Provision tenants](create-tenants.md).
 
 Only versions built for the chosen node's platform can be selected. After provisioning, the tenant's instance runs on `lab-node-01`, its address stays under the platform domain, and the platform forwards requests to the node.
 

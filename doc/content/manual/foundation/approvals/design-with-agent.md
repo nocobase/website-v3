@@ -21,7 +21,7 @@ Both options share the same underlying approval definition format. Choose based 
 | Workspace | Application source directory (e.g., Claude Code, Codex) | Admin interface in the browser |
 | Target modified | Approval source files in the Git repository | Approval version in the running environment |
 | How changes take effect | Committed, built and delivered via [Git delivery](versions.md#git-delivery), then enabled manually | Reviewed in the designer, then activated via **Use this version** |
-| Capabilities | Forms, flows, permissions, tests and custom actions; Pro adds business data hooks and custom form pages | Forms, flows, permissions, tests, field completion, business data hooks and custom form pages; can enable existing custom actions |
+| Extensions | Custom actions; hooks and form pages (Pro) | Hooks, form pages, field completion |
 | Prerequisites | Application source directory and a Coding Agent | [Install Pro](quickstart.md#install-pro-optional) and enable a chat model in **System settings › AI › Model services** |
 | Edition | Community and Pro | Pro |
 
@@ -46,7 +46,7 @@ Details left unspecified are filled in by common practice and listed in the Agen
 A local Agent operates inside the application's source directory in four stages:
 
 1. **State the requirement**: describe the approval to create or modify in plain language inside the source directory.
-2. **Generate and test**: using the plugin's bundled approval Skills, the Agent writes or updates the approval files, runs validation checks and turns each business rule into an automated test. It asks before assuming when rules are ambiguous.
+2. **Generate and test**: the Agent writes or updates the approval files, runs validation checks and turns each business rule into an automated test. It asks before assuming when rules are ambiguous.
 3. **Preview and review**: inspect the form and flow in the local application, then verify two things in the Agent's reply and pull request:
    - **Diff**: changes stay scoped to the target approval, with accurate fields, steps, conditions and handlers. Pay special attention to newly added business data reads or writes.
    - **Test results**: every business rule has a corresponding test case and all tests pass.
@@ -94,7 +94,7 @@ Confirm to activate if everything is accurate; otherwise cancel and continue ref
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-The online Agent acts on behalf of the current user and never exceeds that user's permissions. In addition to the user's own permissions, an administrator must select **Custom scope** under the Agent's **Action permissions** and grant the required permissions:
+The online Agent acts on your behalf and never exceeds your permissions. In addition to your own permissions, an administrator must select **Custom scope** under the Agent's **Action permissions** and grant the required permissions:
 
 | Intended action | Permissions to select |
 | --- | --- |

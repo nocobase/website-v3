@@ -7,7 +7,7 @@ description: Common questions from applicants, handlers and approval administrat
 
 ### An approval is missing from Start an approval
 
-The approval is not enabled yet, or the current user is not in the allowed starter scope. Contact an approval administrator.
+The approval is not enabled yet, or you are not in the allowed starter scope. Contact an approval administrator.
 
 ### A draft says the approval has been updated
 
@@ -29,13 +29,13 @@ Reminders come with Pro. A request can be reminded only once an hour, and not af
 
 Someone else handled it first. Refresh and try again; the comment you entered is kept.
 
-### Why did someone else handle a request assigned to another user?
+### Why did someone else handle a request assigned to me?
 
-A delegation may have been set up, or an administrator may have transferred this step or handed over pending tasks. The request's activity log shows the exact action.
+You may have set up a delegation, or an administrator may have transferred this step or handed over your pending tasks. The request's activity log shows the exact action.
 
 ### A company print template is missing
 
-The request may not be in a status allowed by the template, or the current user is outside the permitted print scope. Ask an approval administrator to check the [print settings](designer.md#basic-information) in the designer.
+The request may not be in a status allowed by the template, or you are outside the permitted print scope. Ask an approval administrator to check the [print settings](designer.md#basic-information) in the designer.
 
 ## Approval administrators
 
@@ -53,7 +53,7 @@ These options come with Pro and also need the departments plugin. See [Handler r
 
 ### A table is missing when importing fields
 
-Ask a developer to register the table, and confirm the current user has read permission on it. System tables such as users and files cannot be imported.
+Ask a developer to register the table, and confirm that you have read permission on it. System tables such as users and files cannot be imported.
 
 ### Why can't I change this version?
 

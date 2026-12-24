@@ -29,7 +29,7 @@ If one person only marks a record as confirmed, a status field on the business t
 
 ## Community and Pro
 
-The default application template includes Community approvals. Teams can start with Community to run core approval workflows and upgrade smoothly to Pro when they need the visual designer, online Agent or advanced collaboration features. Both editions share the same approval engine and data format, so existing approvals and requests stay intact.
+The default application template includes Community approvals. Pro builds on it with the visual designer, online Agent and advanced collaboration features. Both editions share the same approval engine and data format, so upgrading is smooth and keeps existing approvals and requests intact.
 
 | Capability | Community | Added by Pro |
 | --- | --- | --- |

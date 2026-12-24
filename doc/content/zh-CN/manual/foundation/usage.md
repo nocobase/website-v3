@@ -8,7 +8,7 @@ metaDescription: "在 NocoBase 3 中统一统计 Chat Agent、Coding Agent 与�
 - **团队总账入口**：**系统设置 › AI › 用量**（`/main/settings/usage`，含 **用量** 与 **价格** 两个页签）
 - **个人用量入口**：普通成员无需后台权限，直接在 **个人设置 › Agent**（`/main/me/agent`）即可查看自己近 30 天的个人用量。
 
-![系统设置 › AI › 用量看板，展示日期与多维筛选、运行轮次、Token 与缓存命中率指标卡、每日趋势柱状图与按 Agent 汇总表](/assets/manual/foundation/ai-usage-zh.webp)
+![系统设置 › AI › 用量看板，展示日期与多维筛选、运行轮次、Token 与缓存命中率指标卡、每日趋势柱状图与按 Agent 汇总表](https://static-docs.nocobase.com/v3/manual/foundation/ai-usage-zh.webp)
 
 ## 多维用量统计与报表导出
 

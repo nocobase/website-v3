@@ -34,7 +34,7 @@ Once connected, the platform appears under **Support › Channels** in the sideb
 
 When someone speaks in a group, the system looks for a contact with that name at the company, and creates a new contact if none is found. The ticket is recorded under the person who actually asked.
 
-![The Lark / Feishu group list, showing the company each group is bound to and its tickets, with one group waiting to be bound](/assets/apps/support/channels-feishu.webp)
+![The Lark / Feishu group list, showing the company each group is bound to and its tickets, with one group waiting to be bound](https://static-docs.nocobase.com/v3/apps/support/channels-feishu.webp)
 
 ## Reply limits
 

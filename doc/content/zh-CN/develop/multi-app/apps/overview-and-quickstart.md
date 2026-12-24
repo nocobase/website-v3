@@ -59,9 +59,9 @@ metaDescription: 了解多应用架构中的主应用、子应用、实例、构
 
 部署管理权限与子应用业务权限分别控制。没有管理权限的用户不需要访问这些页面。
 
-![工作台提供当前平台用户可访问的应用入口。](/assets/core/multi-app/hd-workbench.png)
+![工作台提供当前平台用户可访问的应用入口。](https://static-docs.nocobase.com/v3/core/multi-app/hd-workbench.png)
 
-![系统设置中的部署管理分组集中提供实例、构建产物、运行节点和部署记录入口。](/assets/core/multi-app/hd-deployment-settings.png)
+![系统设置中的部署管理分组集中提供实例、构建产物、运行节点和部署记录入口。](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-settings.png)
 
 ## 快速开始
 
@@ -117,7 +117,7 @@ APP_SERVER_HOST=0.0.0.0 APP_SERVER_PORT=13230 pnpm dev
 
 如果节点不可用，先检查 `13231` 是否被占用、节点目录是否可写以及主应用日志。浏览器访问主应用端口，不访问节点内部端口。
 
-![创建第一个实例前，确认 local 运行节点已就绪。](/assets/core/multi-app/hd-runtime-nodes.png)
+![创建第一个实例前，确认 local 运行节点已就绪。](https://static-docs.nocobase.com/v3/core/multi-app/hd-runtime-nodes.png)
 
 ### 第二步：创建子应用
 
@@ -146,7 +146,7 @@ APP_SERVER_HOST=0.0.0.0 APP_SERVER_PORT=13240 pnpm dev
 
 主应用与子应用的数据库和配置相互独立。确认本地应用正常后，可以停止子应用开发进程；后续部署的实例不依赖它。
 
-![子应用项目在本地独立运行，使用自己的管理员账号登录。](/assets/core/multi-app/hd-child-local-home.png)
+![子应用项目在本地独立运行，使用自己的管理员账号登录。](https://static-docs.nocobase.com/v3/core/multi-app/hd-child-local-home.png)
 
 ### 第三步：配置子应用的部署管理
 
@@ -165,7 +165,7 @@ pnpm nocobase deploy doctor
 
 默认配置为新实例生成管理员，并启用平台 SSO。检查 `deploy.yml` 的目标地址、实例标识和节点，再继续。
 
-![批准项目 CLI 授权后，返回终端继续部署。](/assets/core/multi-app/hd-cli-authorization.png)
+![批准项目 CLI 授权后，返回终端继续部署。](https://static-docs.nocobase.com/v3/core/multi-app/hd-cli-authorization.png)
 
 ### 第四步：构建并部署子应用
 
@@ -187,13 +187,13 @@ pnpm nocobase deploy instance status dev
 
 若节点要求审批，操作会停在等待审批状态，由另一位有权限的管理员在主应用审批。等待部署完成后，在**应用实例**确认 `quickstart-child` 运行中，并核对实际版本和访问地址。
 
-![部署完成的实例处于运行中状态，并已启用平台 SSO。](/assets/core/multi-app/hd-instance-overview.png)
+![部署完成的实例处于运行中状态，并已启用平台 SSO。](https://static-docs.nocobase.com/v3/core/multi-app/hd-instance-overview.png)
 
 ### 第五步：进入子应用，验证登录与业务权限
 
 在实例详情的初始管理员提示中选择**查看并保存**，将凭据保存到安全位置，再确认已保存。确认后主应用不再保留该密码，CLI 也不能读取它。
 
-![确认前先安全保存生成的管理员凭据，截图中的密码保持隐藏。](/assets/core/multi-app/hd-save-initial-admin.png)
+![确认前先安全保存生成的管理员凭据，截图中的密码保持隐藏。](https://static-docs.nocobase.com/v3/core/multi-app/hd-save-initial-admin.png)
 
 从工作台或实例详情选择**打开应用**。此示例的地址是 `http://192.168.1.10:13230/quickstart-child/`。确认以下结果：
 
@@ -202,7 +202,7 @@ pnpm nocobase deploy instance status dev
 3. 使用普通平台用户检查业务页面和操作权限。成功登录不应让用户自动获得子应用管理权限。
 4. 访问子应用的 `/login?auth=local`，确认保存的本地管理员仍可用于维护，再在子应用中配置需要的业务角色。
 
-![打开应用切换器，可以返回平台工作台。](/assets/core/multi-app/hd-application-switcher.png)
+![打开应用切换器，可以返回平台工作台。](https://static-docs.nocobase.com/v3/core/multi-app/hd-application-switcher.png)
 
 如果出现 `SSO_REDIRECT_NOT_ALLOWED`，检查第一步的 HTTP origin 是否与实际访问地址完全一致；修改主应用配置后重启，再根据原部署记录重试。其他登录问题见[平台 SSO 与统一身份权限](platform-sso.md)。
 

@@ -5,7 +5,7 @@ description: "NocoSupport's knowledge base: the help center for customers, exter
 
 The knowledge base is shared by your team and the Agent: support agents look up answers in it, the Agent cites it in reply drafts and automatic replies, and customers help themselves in the help center. Open **Knowledge** in the sidebar. The page has three tabs at the top: **Help center**, **External documents** and **Internal**.
 
-![The Help center tab of the knowledge base, showing recently updated articles and articles not checked lately](/assets/apps/support/knowledge.webp)
+![The Help center tab of the knowledge base, showing recently updated articles and articles not checked lately](https://static-docs.nocobase.com/v3/apps/support/knowledge.webp)
 
 | Tab | What goes in it | Who can see it | How the Agent uses it |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ The help center's content is the articles in the **Help center** space. In the a
 
 When a reply or automatic reply cites a help article, it ends with "Reference:" and the article's link. The link uses the [public address](deploy-from-source.md#configure-before-going-live) `app.publicOrigin`, so set it for real use.
 
-![The public help center, with the article folders on the left and the search box in the middle](/assets/apps/support/help-center.webp)
+![The public help center, with the article folders on the left and the search box in the middle](https://static-docs.nocobase.com/v3/apps/support/help-center.webp)
 
 ## External documents
 

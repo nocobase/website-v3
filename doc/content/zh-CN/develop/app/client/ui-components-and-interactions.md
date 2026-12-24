@@ -60,7 +60,7 @@ import { Input } from '#components/ui/input';
 
 打开示例的 **Product catalog**，搜索商品或从行菜单选择 **Edit**。[查看目录页源码](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/catalog.tsx)。
 
-![商品目录复用页面标题、表格、搜索框和行操作菜单](/assets/core/developing-apps/pages-and-interactions/catalog.png)
+![商品目录复用页面标题、表格、搜索框和行操作菜单](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/catalog.png)
 
 ## 使用 NocoBase UI Library
 
@@ -124,7 +124,7 @@ import {
 
 打开 **Review block**，可以看到商品资料已提交、内容评审正在进行。[查看区块组合源码](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/review.tsx)。
 
-![进度、历史和操作栏组合成商品评审界面](/assets/core/developing-apps/pages-and-interactions/review-block.png)
+![进度、历史和操作栏组合成商品评审界面](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/review-block.png)
 
 ### 管理 shadcn 依赖与源码位置
 
@@ -176,11 +176,11 @@ Registry 安装的是源码及其声明的依赖，不会自动完成业务接�
 
 点击 **Add review note**，空内容不能提交。填写备注后提交，历史区域出现新备注，操作表单关闭。这里的延迟用于观察执行状态，真实应用应在回调中调用业务接口，并处理失败。
 
-![评审备注表单及必填校验](/assets/core/developing-apps/pages-and-interactions/review-note.png)
+![评审备注表单及必填校验](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/review-note.png)
 
 先点击 **Refuse the next note** 再提交，可以复现 `run` 返回 `false`：页面解释失败原因，输入仍然保留，再次提交即可成功。不要把异常直接丢给区块而不提供可见反馈。真实数据请求与刷新方式见[数据请求、表单与状态管理](data-requests-and-forms.md)。
 
-![操作被拒绝后保留表单和已填写的备注](/assets/core/developing-apps/pages-and-interactions/review-refused.png)
+![操作被拒绝后保留表单和已填写的备注](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/review-refused.png)
 
 ### 使用 RouteDialog 子路由弹窗与关闭保护
 
@@ -205,7 +205,7 @@ Registry 安装的是源码及其声明的依赖，不会自动完成业务接�
 
 点击 **Arc desk lamp** 打开编辑弹窗，直接访问同一 URL 也能打开。路由声明与嵌套方式详见[页面、路由与导航](pages-routes-and-navigation.md)。[查看编辑页源码](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/edit.tsx)。
 
-![通过商品子路由打开编辑弹窗](/assets/core/developing-apps/pages-and-interactions/edit-product.png)
+![通过商品子路由打开编辑弹窗](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/edit-product.png)
 
 `useRouteOverlay()` 必须在 `RouteDialog` 的后代组件中调用，例如传入 `footer` 的组件。它的 `close()` 先执行 `beforeClose`，允许后再以 `replace` 返回父路由；默认保留查询参数。不要在返回 `RouteDialog` 的页面组件本身调用这个 Hook。
 
@@ -248,7 +248,7 @@ useNavigationGuard(guard);
 
 上面的片段只展示连接位置；可运行实现见[关闭保护源码](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/use-editor-leave.tsx)。保存时同步更新状态与 ref，成功后先解除保护再关闭，避免刚保存就被旧的提交状态拦住。
 
-![放弃修改前的确认框叠加在编辑弹窗上](/assets/core/developing-apps/pages-and-interactions/discard-changes.png)
+![放弃修改前的确认框叠加在编辑弹窗上](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/discard-changes.png)
 
 三种离开途径需要分别处理：
 
@@ -260,7 +260,7 @@ useNavigationGuard(guard);
 
 勾选 **Simulate save failure** 后保存，弹窗保持打开，输入不丢失；取消勾选即可重试。示例的“保存”只更新当前页面会话，不写数据库。
 
-![保存失败后保留弹窗和输入](/assets/core/developing-apps/pages-and-interactions/save-failure.png)
+![保存失败后保留弹窗和输入](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/save-failure.png)
 
 ### 接入区块需要的应用上下文
 
@@ -296,7 +296,7 @@ useNavigationGuard(guard);
 
 在 **Review block** 提交备注后，可以看到映射后的姓名、头像和 UTC 时间。[查看应用注册](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/react-providers.ts)、[查看语言资源](https://github.com/nocobase/docs-examples-v3/tree/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/locales)。
 
-![共享上下文为评审进度和更新后的历史提供姓名、头像和日期格式](/assets/core/developing-apps/pages-and-interactions/review-updated.png)
+![共享上下文为评审进度和更新后的历史提供姓名、头像和日期格式](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/review-updated.png)
 
 ## 定制与维护组件
 
@@ -333,7 +333,7 @@ export function StockBadge({ stock }: { stock: number }) {
 
 打开 **Component variants**，三张商品卡片分别显示有货、库存不足和缺货；目录表格复用同一个组件。[查看库存标签源码](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/components/stock-badge.tsx)、[查看卡片示例](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/customize.tsx)。
 
-![同一库存标签组件在三种业务状态下的表现](/assets/core/developing-apps/pages-and-interactions/stock-variants.png)
+![同一库存标签组件在三种业务状态下的表现](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/stock-variants.png)
 
 使用 `bg-muted`、`text-muted-foreground` 等语义 token，主题调整遵循应用的 `client/theme/` 约定。需要修改复制来的区块源码时，把业务适配尽量留在外层组件，并记录必须保留的改动；不要直接改写基础按钮来满足某一页的需要。
 

@@ -25,17 +25,17 @@ metaDescription: "了解 NocoBase 3 应用内置的业务 Agent：如何作为�
 
 比如在团队邮箱里，收到客户询问交期的来信后，销售助理直接结合订单与库存数据在来信下方起草好回复，标出 **等你确认**——业务员根本不用打开右侧聊天抽屉，看一眼修改后就能发送：
 
-![邮件详情页内嵌业务 Agent 能力：销售助理结合订单与库存数据在客户来信下方直接起草回复草稿并等待销售确认，无需打开聊天窗口](/assets/manual/foundation/ai-maildraft-zh.webp)
+![邮件详情页内嵌业务 Agent 能力：销售助理结合订单与库存数据在客户来信下方直接起草回复草稿并等待销售确认，无需打开聊天窗口](https://static-docs.nocobase.com/v3/manual/foundation/ai-maildraft-zh.webp)
 
 ### 例二：在业务单据旁打开侧栏预审并触发人工确认
 
 在订单审批等复杂场景下，点击页头 **问 Agent** 唤起侧滑面板（宽屏自动并排停靠，可拖拽调宽），审批助理自动带上当前审批单核查折扣、客户信用和库存，并在需要发起补货等写操作前弹出 **等待你确认** 卡片：
 
-![订单审批详情页与右侧业务 Agent 协作面板，展示审批助理核查折扣、信用额度与库存后给出的风险结论，以及需要人工点击允许才会执行的补货确认卡片](/assets/manual/foundation/ai-panel-context-zh.webp)
+![订单审批详情页与右侧业务 Agent 协作面板，展示审批助理核查折扣、信用额度与库存后给出的风险结论，以及需要人工点击允许才会执行的补货确认卡片](https://static-docs.nocobase.com/v3/manual/foundation/ai-panel-context-zh.webp)
 
 点击全屏按钮切到 `/main/chat` 时，未发送草稿、附件（最多 10 个）和页面上下文都会无损带入；支持联网搜索的官方模型可在输入栏一键开关（隔离检索，不外泄业务数据）；已完成的对话还可生成 **只读快照** 分享给应用内指定成员并随时撤销。
 
-![我的对话全屏工作区，展示按 Agent 与状态筛选的会话列表、审批助理对话流与底部模型和推理强度切换](/assets/manual/foundation/ai-chat-zh.webp)
+![我的对话全屏工作区，展示按 Agent 与状态筛选的会话列表、审批助理对话流与底部模型和推理强度切换](https://static-docs.nocobase.com/v3/manual/foundation/ai-chat-zh.webp)
 
 ## Chat Agent 与 Coding Agent
 
@@ -59,7 +59,7 @@ NocoBase 3 的业务 Agent 分为 **Chat Agent** 和 **Coding Agent** 两类，�
 
 在 **系统设置 › AI › Agent** 中集中管理所有 Chat Agent 和 Coding Agent：
 
-![系统设置 › AI › Agent 页面，标注团队默认 Agent、类型与状态筛选以及业务 Agent 列表](/assets/manual/foundation/ai-agents-zh.webp)
+![系统设置 › AI › Agent 页面，标注团队默认 Agent、类型与状态筛选以及业务 Agent 列表](https://static-docs.nocobase.com/v3/manual/foundation/ai-agents-zh.webp)
 
 1. **团队默认 Agent**：成员未设个人偏好时的新建对话默认入口；只有已启用且对「所有成员」开放的 Agent 可设为团队默认（不设时自动取首个可用 Chat Agent）。
 2. **类型与状态筛选**：按 Chat / Coding 类型与已启用 / 已停用快速定位；停用后不再出现在新建对话列表，历史对话保留，随时可重新启用。

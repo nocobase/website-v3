@@ -67,9 +67,9 @@ CC 受信者は承認申請を閲覧し（フィールドは CC ノードのフ�
 
 質問と回答は承認申請のアクティビティに表示され、承認申請を閲覧できる人全員に見えます。双方にアプリ内通知が 1 件ずつ届きます。この 2 つの操作は追加の閲覧権限を与えず、票として数えられず、処理者を変えず、承認の結論にも影響しません。
 
-![財務担当が Request info ダイアログでマネージャーを選び、質問を入力する](/assets/manual/foundation/approvals/custom-action-dialog.webp)
+![財務担当が Request info ダイアログでマネージャーを選び、質問を入力する](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-dialog.webp)
 
-![マネージャーが回答すると、質問と回答が財務のステップのアクティビティに表示される](/assets/manual/foundation/approvals/custom-action-activity.webp)
+![マネージャーが回答すると、質問と回答が財務のステップのアクティビティに表示される](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-activity.webp)
 
 カスタム操作は 3 つの部分で構成されます。サーバー側で操作のロジックを登録し、クライアント側でボタンを登録し、承認のバージョンでノードに対して有効にします。サンプルアプリの実行手順は [README](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/README.MD) を参照してください。
 

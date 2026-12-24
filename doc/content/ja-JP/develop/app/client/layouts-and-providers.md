@@ -41,7 +41,7 @@ import { PageHeader } from '#components/page-header';
 
 サインインし、サイドバーから **Product catalog** を開きます。**Long heading** をクリックすると、操作の領域と並んだ見出しの折り返しを確認できます。狭い画面では、操作が見出しの下に移ります。
 
-![カタログの見出し、操作の領域、2 列のコンテンツ](/assets/core/developing-apps/page-layouts/catalog.png)
+![カタログの見出し、操作の領域、2 列のコンテンツ](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/catalog.png)
 
 [ページの組み立てを見る][catalog] · [レイアウトコンポーネントを見る][frame]
 
@@ -63,7 +63,7 @@ import { PageHeader } from '#components/page-header';
 
 **Search products** に `lamp` と入力すると照明の製品が、存在しない名前を入力すると一致なしの状態が表示されます。ウィンドウを狭めると、フィルターがテーブルの上に来るはずです。
 
-![狭い画面では一覧の上にフィルターがあり、テーブルの中で横スクロールします](/assets/core/developing-apps/page-layouts/mobile.png)
+![狭い画面では一覧の上にフィルターがあり、テーブルの中で横スクロールします](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/mobile.png)
 
 [レイアウトコンポーネントを見る][frame]。ページ固有のフレームはそのページのディレクトリに置き、複数のページで実際に共有するようになったら `client/components/` に移します。
 
@@ -138,7 +138,7 @@ import { Button } from '#components/ui/button';
 
 デスクトップでは、ヘッダーの切り替えでナビゲーションがアイコンだけに折りたたまれ、再読み込みしてもその設定が保たれます。モバイルでは、同じ入口でナビゲーションのパネルが開き、その開閉状態はデスクトップの折りたたみとは独立しています。ページで 2 つ目のサイドバーの状態を持たないでください。
 
-![モバイルでは、ヘッダーのボタンでアプリのナビゲーションが開きます](/assets/core/developing-apps/page-layouts/mobile-navigation.png)
+![モバイルでは、ヘッダーのボタンでアプリのナビゲーションが開きます](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/mobile-navigation.png)
 
 [アプリのシェルを見る][shell] · [サイドバーのコンポーネントを見る][sidebar]
 
@@ -157,7 +157,7 @@ import { Outlet } from 'react-router';
 
 `overview.tsx` は製品の情報を、`handling.tsx` は取り扱いの注意事項をレンダリングします。どちらも別の `PageContainer` や主見出しは作りません。一覧から **Details** を開くと **Overview** に入り、続いて **Handling notes** を選びます。URL と内容の両方が変わります。直接のリンクや再読み込みでも、そのセクションにとどまります。
 
-![インラインの内容は、詳細ページの見出し、タブ、コンテナを共有します](/assets/core/developing-apps/page-layouts/inline-tabs.png)
+![インラインの内容は、詳細ページの見出し、タブ、コンテナを共有します](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/inline-tabs.png)
 
 [親の詳細ページを見る][detail] · [インラインのセクションを見る][handling]。既定のセクションへのリダイレクトと子ルートの登録については [ページ、ルート、ナビゲーション](pages-routes-and-navigation.md) で扱います。
 
@@ -189,7 +189,7 @@ import { RouteDialog } from '#components/route-dialog';
 </RouteDialog>
 ```
 
-![ルートのダイアログに表示される製品の簡潔な情報](/assets/core/developing-apps/page-layouts/dialog.png)
+![ルートのダイアログに表示される製品の簡潔な情報](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/dialog.png)
 
 製品名をクリックすると、長い内容のドロワーが開きます。
 
@@ -205,7 +205,7 @@ import { RouteDrawer } from '#components/route-drawer';
 </RouteDrawer>
 ```
 
-![ドロワーの内容は、固定の見出しとフッターの間でスクロールします](/assets/core/developing-apps/page-layouts/drawer.png)
+![ドロワーの内容は、固定の見出しとフッターの間でスクロールします](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/drawer.png)
 
 ダイアログとドロワーは、独自の余白、スクロールする本体、固定のフッターを提供します。その中に `PageContainer` をネストしないでください。ボタンは直接 `footer` に渡します。閉じるコンポーネントは、オーバーレイの中から `useRouteOverlay()` を呼び出します。
 
@@ -235,7 +235,7 @@ import { RouteChildPage } from '#components/route-child-page';
 </RouteChildPage>
 ```
 
-![覆う形の子ページはコンテンツ領域を占め、ナビゲーションは使えるままです](/assets/core/developing-apps/page-layouts/child-page.png)
+![覆う形の子ページはコンテンツ領域を占め、ナビゲーションは使えるままです](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/child-page.png)
 
 覆う形のページはモーダルではなく、Esc では閉じません。この例では **Back to catalog** を使います。十分なパンくずリストの戻り先があるページでは、重複した戻るリンクを追加せず、それを使ってもかまいません。
 
@@ -279,7 +279,7 @@ import { RouteChildPage } from '#components/route-child-page';
 
 その `PageContainer` は `className="mx-auto max-w-3xl pt-24"` を使い、コンテンツの幅を制限して上部の操作のための余白を確保します。サインインしたユーザーもゲストもガイドを開けます。**Open product catalog** は、未認証の訪問者をサインインに送ります。
 
-![単独のガイドは、アプリのサイドバーなしでページのコンテナを再利用します](/assets/core/developing-apps/page-layouts/standalone.png)
+![単独のガイドは、アプリのサイドバーなしでページのコンテナを再利用します](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/standalone.png)
 
 `auth` はアクセスの条件を記述するものです。サイドバーを消すために保護されたページを公開にすると、だれが入れるかが変わってしまいます。別の認証済みのシェルが必要な場合は、認証、セッションの準備、認可を保ったまま、アプリのルートの組み立てをカスタマイズします。任意の `layout` フィールドで、その組み込みが成り立つわけではありません。
 

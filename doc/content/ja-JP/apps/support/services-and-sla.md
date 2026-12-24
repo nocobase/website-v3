@@ -27,7 +27,7 @@ NocoSupport の目標は、顧客が購入したサービスに基づいて計�
 
 目標の変更は、その後に作成されたチケットにだけ適用されます。リスクありのしきい値の変更は、未完了のチケットにすぐ適用されます。
 
-![サービスカタログ。3 つのサービスと、それぞれの営業時間と利用している会社の数を表示](/assets/apps/support/ja-JP/services.webp)
+![サービスカタログ。3 つのサービスと、それぞれの営業時間と利用している会社の数を表示](https://static-docs.nocobase.com/v3/apps/support/ja-JP/services.webp)
 
 ## 3 つの目標
 

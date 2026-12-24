@@ -35,7 +35,7 @@ description: NocoSupport 的工单分诊为新工单加标签、设优先级；�
 
 同类分组对所有能看到这些工单的人可见；每个人只看到自己有权查看的工单。[洞察](insights.md#热门问题)中的热门问题也按这些分组统计。
 
-![工单右侧栏的同类工单，列出一张可能相关的工单及其理由](/assets/apps/support/zh-CN/similar.webp)
+![工单右侧栏的同类工单，列出一张可能相关的工单及其理由](https://static-docs.nocobase.com/v3/apps/support/zh-CN/similar.webp)
 
 ## 接受率
 

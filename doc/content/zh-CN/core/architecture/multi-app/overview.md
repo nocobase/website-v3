@@ -54,9 +54,9 @@ title: 概述
 
 部署管理权限与子应用业务权限分别控制。没有管理权限的用户不需要访问这些页面。
 
-![工作台提供当前平台用户可访问的应用入口。](/assets/core/multi-app/hd-workbench.png)
+![工作台提供当前平台用户可访问的应用入口。](https://static-docs.nocobase.com/v3/core/multi-app/hd-workbench.png)
 
-![系统设置中的部署管理分组集中提供实例、构建产物、运行节点和部署记录入口。](/assets/core/multi-app/hd-deployment-settings.png)
+![系统设置中的部署管理分组集中提供实例、构建产物、运行节点和部署记录入口。](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-settings.png)
 
 ## 使用前提
 

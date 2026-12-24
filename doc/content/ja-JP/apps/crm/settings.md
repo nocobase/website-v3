@@ -7,7 +7,7 @@ description: 管理者向けの NocoCRM の業務設定です。通貨、タイ�
 
 ## 既定値
 
-![業務設定の既定値タブ](/assets/apps/crm/ja-JP/settings.webp)
+![業務設定の既定値タブ](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/settings.webp)
 
 | 設定 | 役割 |
 | --- | --- |

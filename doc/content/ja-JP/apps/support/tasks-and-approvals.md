@@ -19,7 +19,7 @@ description: チケットのうち同僚に任せる作業をタスクにし、G
 
 既定では、サポート担当者はタスクを作成でき、自分が担当または作成したタスクを処理できます。スーパーバイザーはすべてのタスクを処理・削除できます。
 
-![タスク一覧。自分が担当するタスクと、その期限、関連チケット](/assets/apps/support/ja-JP/tasks.webp)
+![タスク一覧。自分が担当するタスクと、その期限、関連チケット](https://static-docs.nocobase.com/v3/apps/support/ja-JP/tasks.webp)
 
 ## 外部の項目をフォローする
 

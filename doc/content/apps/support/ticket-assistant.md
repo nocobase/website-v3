@@ -9,7 +9,7 @@ The **Ticket assistant** is your conversation with the Agent on a ticket. Click 
 - Turn what we have found so far into a note.
 - Help me draft a GitHub issue that describes this bug.
 
-![The ticket assistant open on a ticket, with suggested questions](/assets/apps/support/ticket-assistant.webp)
+![The ticket assistant open on a ticket, with suggested questions](https://static-docs.nocobase.com/v3/apps/support/ticket-assistant.webp)
 
 ## What it can do
 

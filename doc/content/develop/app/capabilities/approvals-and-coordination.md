@@ -118,7 +118,7 @@ coordinator.protect('procurement.v1', ['order', 'reject']);
 }
 ```
 
-![Procurement coordination execution diagram and branch progress in the example host UI](/assets/core/lifecycle-coordination/coordination-execution.png)
+![Procurement coordination execution diagram and branch progress in the example host UI](https://static-docs.nocobase.com/v3/core/lifecycle-coordination/coordination-execution.png)
 
 Key runtime contracts:
 

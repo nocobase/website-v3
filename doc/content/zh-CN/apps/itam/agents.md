@@ -19,7 +19,7 @@ NocoITAM 有一个可以对话的 Agent [资产管家](assistant.md)，还有四
 
 打开菜单中的 **Agents**。资产管家在**对话**下，其他四个在**后台工作**下，每个 Agent 一张卡片。
 
-![Agents 页面，资产管家和后台工作的 Agent 各一张卡片](/assets/apps/itam/zh-CN/agents.webp)
+![Agents 页面，资产管家和后台工作的 Agent 各一张卡片](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/agents.webp)
 
 每张卡片显示 Agent 的开关和状态：**已启用**；**仅手动**，即 Agent 已开启但所有自动触发都已关闭；或**已关闭**。后台 Agent 的卡片还显示近 30 天的运行次数和上次运行的时间，提出建议等人处理的还显示采纳率；表单整理的卡片则显示它在哪些表单中使用。点击卡片进入这个 Agent 自己的页面，在那里设置它并查看运行记录。
 
@@ -88,7 +88,7 @@ NocoITAM 有一个可以对话的 Agent [资产管家](assistant.md)，还有四
 
 技能和指令改过之后，可以**恢复默认**。
 
-![审批助手的页面](/assets/apps/itam/zh-CN/approval-assistant.webp)
+![审批助手的页面](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/approval-assistant.webp)
 
 ### 联网搜索
 
@@ -122,7 +122,7 @@ NocoITAM 有一个可以对话的 Agent [资产管家](assistant.md)，还有四
 
 业务指导说明你们公司的规则：公司是谁、标准配置、预算、更换周期、什么情况要审批。资产管家每次对话都会读它，后台 Agent 也按它工作。
 
-![业务指导页面](/assets/apps/itam/zh-CN/guidance.webp)
+![业务指导页面](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/guidance.webp)
 
 打开**系统设置 › AI › 业务指导**，点击**编辑**；**Agents** 页面右上角的**业务指导**也通往这里。内容使用 Markdown 格式，保存后从下一次对话和下一次运行起生效；留空则不提供业务指导。
 

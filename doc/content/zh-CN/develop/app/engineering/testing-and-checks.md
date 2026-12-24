@@ -225,11 +225,11 @@ pnpm test --project client tests/client/product-form.test.tsx
 
 源码：[完整客户端测试](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/client/product-form.test.tsx)。
 
-![创建商品草稿后的页面。](/assets/core/testing-acceptance/testing-products-draft.png)
+![创建商品草稿后的页面。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-draft.png)
 
-![保存失败时保留输入并提示重试。](/assets/core/testing-acceptance/testing-products-failure.png)
+![保存失败时保留输入并提示重试。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-failure.png)
 
-![请求等待中，按钮禁用。](/assets/core/testing-acceptance/testing-products-pending.png)
+![请求等待中，按钮禁用。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-pending.png)
 
 ### CLI 测试：`bindTestAppCommand` 与 `runAppCommand`
 
@@ -293,9 +293,9 @@ await page.reload();
 await expect(row).toContainText('Published');
 ```
 
-![发布后刷新，商品仍为 Published。](/assets/core/testing-acceptance/testing-products-published.png)
+![发布后刷新，商品仍为 Published。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-published.png)
 
-![只读账号可以查看商品，没有创建和发布操作。](/assets/core/testing-acceptance/testing-products-viewer.png)
+![只读账号可以查看商品，没有创建和发布操作。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-viewer.png)
 
 源码：[完整浏览器测试](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/playwright/products.test.ts)。另见 [Playwright 报告](https://playwright.dev/docs/test-reporters)与 [Trace Viewer](https://playwright.dev/docs/trace-viewer-intro)。
 

@@ -48,7 +48,7 @@ description: サポート用メールボックスを NocoSupport に接続しま
 
 処理中にエラーになったメールは、新しいメールを確認するたびに自動で再試行されます。**再試行** をクリックすることもできます。
 
-![確認待ちのメール。メールごとにチケットにならなかった理由を表示](/assets/apps/support/ja-JP/pending-mail.webp)
+![確認待ちのメール。メールごとにチケットにならなかった理由を表示](https://static-docs.nocobase.com/v3/apps/support/ja-JP/pending-mail.webp)
 
 ## 返信
 

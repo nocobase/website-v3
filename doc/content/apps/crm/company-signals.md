@@ -11,7 +11,7 @@ The Company signals agent finds a company's **Funding**, **Hiring**, **Executive
 
 The **Signals** card in the company's particulars shows the latest signal, and **All signals** opens the full list. **Dismiss** a signal that does not matter, and it will not come back.
 
-![A company page with its introduction, timeline and particulars, including the Signals card](/assets/apps/crm/company-detail.webp)
+![A company page with its introduction, timeline and particulars, including the Signals card](https://static-docs.nocobase.com/v3/apps/crm/company-detail.webp)
 
 A new signal is written to the company's timeline and notified to the company's owner and the owners of its open opportunities. Signals never change the company's fields. When **The daily check** is on for [Opportunity follow-up](opportunity-follow-up.md), a new signal other than hiring makes the next check follow up the company's open opportunities.
 

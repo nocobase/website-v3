@@ -7,7 +7,7 @@ The **[NocoBase UI Library](https://ui.nocobase.com/)** provides open-source Rea
 
 - **Live preview**: Browse **[ui.nocobase.com](https://ui.nocobase.com/)** to test every component and business block across desktop, tablet, and mobile viewports in light and dark themes.
 
-![NocoBase UI Library preview showing business component categories on the left, live component canvas, and copyable install command and viewport switches on top](/assets/manual/foundation/ui-library-overview.webp)
+![NocoBase UI Library preview showing business component categories on the left, live component canvas, and copyable install command and viewport switches on top](https://static-docs.nocobase.com/v3/manual/foundation/ui-library-overview.webp)
 
 ## Relation to the default template
 
@@ -18,7 +18,7 @@ The default layout introduced in [Application interface](../start/app-interface.
 - **Primitives and theme tokens**: Standard shadcn UI primitives connected to light and dark theme variables controlled by [Appearance](appearance.md).
 - **Pre-configured registry and MCP**: The official `@nocobase` registry, Skills, and shadcn MCP server are ready out of the box so your Coding Agent can search and install additional blocks automatically.
 
-![Sales orders page assembled with the default template and NocoBase UI components, combining navigation, filters, data table, status badges, and actions](/assets/manual/start/first-feature-orders.webp)
+![Sales orders page assembled with the default template and NocoBase UI components, combining navigation, filters, data table, status badges, and actions](https://static-docs.nocobase.com/v3/manual/start/first-feature-orders.webp)
 
 Because the shell, scaffolds, and blocks live as standard source files in your repository, the default layout is only a starting point—ask your Coding Agent anytime to adjust styling, switch to top navigation, or rebuild screens from an HTML prototype.
 

@@ -108,7 +108,7 @@ const resource = defineCompositeResource('customerAccess', (r) =>
 
 Source: [Complete permission declarations][permissions]. Sign in as a read-only sales user: Customers shows the list without create or edit controls.
 
-![A read-only sales user sees their own customers without create or edit controls](/assets/core/developing-apps/authentication-and-permissions/customers-readonly.png)
+![A read-only sales user sees their own customers without create or edit controls](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers-readonly.png)
 
 ### Combine permissions across collections
 
@@ -244,7 +244,7 @@ const total = await repository.count({ filter });
 
 With separate records for Alice and Bob, each sees only their own customers, and totals exclude the other user's records. Never fetch all records and filter them in the browser.
 
-![A sales user views their own customers with search and pagination](/assets/core/developing-apps/authentication-and-permissions/customers.png)
+![A sales user views their own customers with search and pagination](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers.png)
 
 Source: [list service][service], [record-access declaration][permissions].
 
@@ -258,7 +258,7 @@ const result = await transaction.repository('accessCustomers')
   .createOne({ values: { ...values, id: randomUUID(), ownerId } });
 ```
 
-![Creating a customer without client-supplied ownership or internal notes](/assets/core/developing-apps/authentication-and-permissions/customer-create.png)
+![Creating a customer without client-supplied ownership or internal notes](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-create.png)
 
 Updates apply the policy to both lookup and write:
 
@@ -271,7 +271,7 @@ const result = await transaction.repository('accessCustomers')
 
 The strict input schema rejects extra fields such as `ownerId` and `internalNote`, and Repository independently restricts writable fields. Source: [Create and update service][service], [customer form][customer-form].
 
-![The customer form allows changes to name, email and notes only](/assets/core/developing-apps/authentication-and-permissions/customer-edit.png)
+![The customer form allows changes to name, email and notes only](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-edit.png)
 
 ### Check access to associated records
 
@@ -296,7 +296,7 @@ Bind the policy again whenever obtaining a Repository from a transaction: a tran
 
 Source: [Assignment service][service], [transaction integration][routes]. See [Server-side services and providers](services-and-providers.md).
 
-![Changing an order's customer checks access to both records](/assets/core/developing-apps/authentication-and-permissions/order-customer.png)
+![Changing an order's customer checks access to both records](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/order-customer.png)
 
 ## Scoped API keys, `humanOnly`, and built-in Agent access
 
@@ -376,7 +376,7 @@ const role = definePermissionSet('customer-reader')
 
 Seeds initialize roles once; restarting does not overwrite administrator changes. Source: [role seed][roles].
 
-![The role editor configures business operations and their record scopes separately](/assets/core/developing-apps/authentication-and-permissions/permissions.png)
+![The role editor configures business operations and their record scopes separately](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/permissions.png)
 
 ### Separate page access from endpoint access
 

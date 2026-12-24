@@ -26,7 +26,7 @@ metaDescription: 在 NocoBase 中连接 Gmail、Microsoft 365 或任意 IMAP/SMT
 
 管理员配好邮件服务商、成员在 **邮箱设置** 连接个人工作邮箱后，即可在 **邮箱** 工作区统一处理日常邮件：
 
-![邮箱工作区：1 写邮件与多账号切换、2 团队邮箱与设置入口、3 关键词与 @域名 精确筛选、4 会话往来与快捷回复](/assets/manual/foundation/mail-workspace-zh.webp)
+![邮箱工作区：1 写邮件与多账号切换、2 团队邮箱与设置入口、3 关键词与 @域名 精确筛选、4 会话往来与快捷回复](https://static-docs.nocobase.com/v3/manual/foundation/mail-workspace-zh.webp)
 
 1. **写邮件与多账号切换**：汇总全部已连接账号的收件箱与文件夹，写信时切换发件账号与别名、自动存本地草稿、套用签名与业务模板，或按需使用 **定时发送** 与 **分别发送**。
 2. **团队邮箱与设置入口**：按角色权限直达 **团队邮箱**、**邮箱设置**（账号连接、签名、模板、标签、发送与同步活动）与 **邮箱管理**，切换页面时正在撰写的邮件状态不断开。
@@ -53,7 +53,7 @@ metaDescription: 在 NocoBase 中连接 Gmail、Microsoft 365 或任意 IMAP/SMT
 
 管理员在 **系统设置 › 邮箱**（`/main/settings/mail`）管理邮件服务商、全局运行参数及全站账号与同步/发送日志。**后台页面仅展示连接状态与运行元数据，不展示任何邮件主题、正文或密钥明文**。
 
-![系统设置 › 邮箱：管理 Gmail、Microsoft 365 与 IMAP/SMTP 服务商、全站账号状态与同步发送日志](/assets/manual/foundation/mail-settings-zh.webp)
+![系统设置 › 邮箱：管理 Gmail、Microsoft 365 与 IMAP/SMTP 服务商、全站账号状态与同步发送日志](https://static-docs.nocobase.com/v3/manual/foundation/mail-settings-zh.webp)
 
 - **配置服务商**：支持在线添加 **Gmail / Google Workspace**（OAuth + 可选 Pub/Sub 推送）、**Microsoft 365**（Entra OAuth + 租户配置）与 **IMAP / SMTP**（TLS 校验与已发送副本保存策略），凭据由应用主密钥加密存库；也可在 `config.yml` 中声明。
 - **运行配置**：在线调整自动同期间隔（默认 `5` 分钟）、单批拉取数（默认 `100` 封）、日志保留天数（默认 `90` 天）与 **即时接收新邮件**（Gmail / Microsoft 365 需公网 HTTPS Webhook 与推送密钥）。多实例[集群部署](../operations/cluster/overview.md)下应配置共享 Redis 队列（`MAIL_JOBS`）。

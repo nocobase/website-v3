@@ -11,7 +11,7 @@ In the **Ticket channels** group of **System settings › Connections**, open **
 
 Each access belongs to one company and can reach only the tickets that company created through the API. It cannot reach tickets from the portal, email or entered by staff, or any staff feature. When the company is set to inactive, its accesses stop working.
 
-![The API access page, listing the accesses of two customer systems and the priority each impact maps to](/assets/apps/support/api-access.webp)
+![The API access page, listing the accesses of two customer systems and the priority each impact maps to](https://static-docs.nocobase.com/v3/apps/support/api-access.webp)
 
 ## Endpoints
 

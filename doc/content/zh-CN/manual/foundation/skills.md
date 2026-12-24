@@ -7,7 +7,7 @@ metaDescription: "在 NocoBase 3 技能工作台集中维护符合 Agent Skills 
 
 - **管理入口**：**系统设置 › AI › 技能**（`/main/settings/skills`）
 
-![系统设置 › AI › 技能列表页，展示业务技能名称、描述、全局挂载标记、文件数量、版本号与更新时间](/assets/manual/foundation/ai-skills-zh.webp)
+![系统设置 › AI › 技能列表页，展示业务技能名称、描述、全局挂载标记、文件数量、版本号与更新时间](https://static-docs.nocobase.com/v3/manual/foundation/ai-skills-zh.webp)
 
 ## 技能如何挂载给业务 Agent
 

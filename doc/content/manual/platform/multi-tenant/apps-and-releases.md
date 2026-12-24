@@ -13,7 +13,7 @@ Build the tenant app archive in its own repository targeting the destination nod
 - **Manual upload**: Click **Upload version package**, select the archive, and add release notes—the platform reads the app name, version, and declared portals automatically.
 - **Automated CI push**: Create an upload-only key under **System settings › API keys** (scoped to specific apps or all apps with an optional expiry date) so your CI pipeline pushes each new build automatically without duplicate registration on retries.
 
-![Apps & versions page selecting an application at the top, filtering All/Testing/Released/Disabled versions on the left, and reviewing eligible tenants, portals, changelog, and batch upgrade controls on the right](/assets/manual/platform/multi-tenant-versions.webp)
+![Apps & versions page selecting an application at the top, filtering All/Testing/Released/Disabled versions on the left, and reviewing eligible tenants, portals, changelog, and batch upgrade controls on the right](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-versions.webp)
 
 - **Testing → Released safety gate**: Newly uploaded versions start in **Testing**—they can only provision or upgrade **test tenants** and never touch live customers. Once verified, click **Release to production tenants** (optionally using the built-in AI to draft customer-facing release notes) to mark it **Released**.
 - **App catalog maintenance**: Edit an app's public display name, icon, and industry category, or disable retired apps without disturbing existing tenants.
@@ -22,7 +22,7 @@ Build the tenant app archive in its own repository targeting the destination nod
 
 Portals declared in uploaded version packages automatically populate **Portal catalog**, grouped by application:
 
-![Portal catalog grouped by application showing each portal's first-seen version, active tenant count, external-portal filter, and Common combinations tab](/assets/manual/platform/multi-tenant-portals.webp)
+![Portal catalog grouped by application showing each portal's first-seen version, active tenant count, external-portal filter, and Common combinations tab](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-portals.webp)
 
 - **Customer-facing metadata**: Customize each portal's display name, icon, and description, and see which version introduced it and how many tenants currently use it (tenant admins can also rename portals locally for their own teams).
 - **Common combinations (commercial bundles)**: Switch to **Common combinations** to save frequently sold bundles of portals, default internal/external user caps, and default license terms (such as *Starter*, *Growth*, and *Enterprise*). Operations staff can apply a bundle in one click when provisioning or upselling customers.
@@ -34,7 +34,7 @@ Releasing a version **never** forces automatic upgrades on existing customers—
 - **Batch upgrades from a version**: Open **Apps & versions**, pick the target version, and view its **Tenants** tab—customers are grouped automatically into **Upgradable, Cannot upgrade yet (with exact reasons and fix links), In use, and Private**. Select a batch, click **Upgrade selected tenants**, review **pre-upgrade checks** (including AI upgrade impact assessment and missing-portal warnings) plus the update notice, and start sequential rollout.
 - **Single-tenant upgrades**: Start the same safe upgrade flow from an individual tenant's **Overview** or **Instance & version** tab. Closing the progress drawer never interrupts background execution.
 
-![Batch tenant upgrade progress screen displaying succeeded, failed-and-restored, in-progress, and queued tenants with timings plus AI Diagnose, Retry, and Rollback actions](/assets/manual/platform/multi-tenant-upgrade.webp)
+![Batch tenant upgrade progress screen displaying succeeded, failed-and-restored, in-progress, and queued tenants with timings plus AI Diagnose, Retry, and Rollback actions](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-upgrade.webp)
 
 ## 4. Automatic backup and rollback
 

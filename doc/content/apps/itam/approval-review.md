@@ -25,7 +25,7 @@ The **suggestion card** appears in [To decide](inbox.md#to-decide) and under **W
 | **Basis and details** | Collapsed by default. Holds the **Basis**, **What could serve instead** from stock or idle devices, **Earlier requests of the kind**, **Risks** and **To add** |
 | **Decision comment** | The drafted comment, which you can edit directly |
 
-![The approval assistant's suggestion in To decide](/assets/apps/itam/approval-suggestion.webp)
+![The approval assistant's suggestion in To decide](https://static-docs.nocobase.com/v3/apps/itam/approval-suggestion.webp)
 
 The card's button follows the recommendation: **Approve** when it recommends approving, with or without conditions, and **Reject** when it recommends rejecting or asking for more. Clicking it makes the decision with the decision comment. Rejecting needs a comment. There is no "returned for more information" status, so when more material is needed, the comment says what to add, and the requester changes the request and submits it again.
 

@@ -10,7 +10,7 @@ metaDescription: 在「系统设置 › 用户」中管理成员账号、发送�
 
 ## 添加成员与分配角色
 
-![系统设置 › 用户：查看成员账号、状态、所属角色以及新建与邀请入口](/assets/manual/foundation/users-list-zh.webp)
+![系统设置 › 用户：查看成员账号、状态、所属角色以及新建与邀请入口](https://static-docs.nocobase.com/v3/manual/foundation/users-list-zh.webp)
 
 添加成员有两种方式：
 

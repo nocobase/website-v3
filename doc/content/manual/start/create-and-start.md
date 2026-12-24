@@ -73,7 +73,7 @@ Open the printed URL in your browser (default `http://127.0.0.1:13000/main/`—*
 - Username: `nocobase`
 - Password: `admin123`
 
-![Default application home screen after first sign-in](/assets/manual/start/home.webp)
+![Default application home screen after first sign-in](https://static-docs.nocobase.com/v3/manual/start/home.webp)
 
 > [!TIP] Before sharing or deploying
 > Change the default administrator password in Personal settings before exposing the app to others, and keep `secrets.keys` in `config.yml` safe.

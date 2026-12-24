@@ -19,7 +19,7 @@ metaDescription: 管理服务商团队在平台端的账号和角色，限定每
 
 没有平台角色的账号不能进入平台端。只作为租户管理员登录租户应用的客户账号，不需要分配平台角色；列表的「管理的租户」列会显示它负责哪些租户。
 
-![账号列表：服务商的超级管理员，以及一位没有平台角色、只做租户管理员的客户账号。](/assets/core/multi-tenant/platform-accounts.png)
+![账号列表：服务商的超级管理员，以及一位没有平台角色、只做租户管理员的客户账号。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-accounts.png)
 
 点击行上的**编辑**打开账号详情修改；解锁、重置密码、重置两步验证、停用和启用在行末的**⋯**菜单中，账号详情的右上角也有这些操作。人员离开团队时，停用其账号即可阻止登录平台和任何租户。
 
@@ -49,7 +49,7 @@ metaDescription: 管理服务商团队在平台端的账号和角色，限定每
 
 例如，负责北风实验室的客服用“客服”角色，租户范围选**指定租户**，再勾选北风实验室。
 
-![“客服”角色：上方是菜单与操作，下方是可运维的租户范围。](/assets/core/multi-tenant/platform-role-scope.png)
+![“客服”角色：上方是菜单与操作，下方是可运维的租户范围。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-role-scope.png)
 
 在**按人查权限**页签，可以查看某个人最终拥有哪些权限。
 
@@ -60,7 +60,7 @@ metaDescription: 管理服务商团队在平台端的账号和角色，限定每
 - **平台总览**：每天的简报和待办事项，例如开通失败、实例离线、即将到期的租户，以及新建租户、批量升级的快捷入口。
 - **日志**：登录日志和操作日志，保留 180 天。可以用一句话描述要找的记录来筛选，也可以导出。
 
-![平台总览：今日简报、待办事项和常用操作入口。](/assets/core/multi-tenant/platform-dashboard.png)
+![平台总览：今日简报、待办事项和常用操作入口。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-dashboard.png)
 
 ## 平台设置
 

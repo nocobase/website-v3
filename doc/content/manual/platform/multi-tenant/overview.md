@@ -9,7 +9,7 @@ When an ISV or enterprise IT team needs to deliver the same business application
 > [!NOTE] A dedicated, out-of-the-box operations platform
 > Unlike Multi-portal and Multi-app enabled inside a business app, the **Multi-tenant Platform** is a standalone enterprise control plane (deployed via container image + License Key) built for provider operations, release, SRE, and support teams.
 
-![Multi-tenant Platform overview dashboard displaying total tenants, running count, provisioning issues, 30-day expiries, active users, categorized to-dos, 12-week active user chart, and deployment nodes](/assets/manual/platform/multi-tenant-overview.webp)
+![Multi-tenant Platform overview dashboard displaying total tenants, running count, provisioning issues, 30-day expiries, active users, categorized to-dos, 12-week active user chart, and deployment nodes](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-overview.webp)
 
 ## One tenant, one app + multi-portal licensing
 

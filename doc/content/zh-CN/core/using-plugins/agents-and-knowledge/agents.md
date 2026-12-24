@@ -57,9 +57,9 @@ description: "给应用加入 AI 对话、业务 Skills 和机器上的编程助
 
 点击 **Fetch models**，从当前账号可用的模型中选择 `chat` 模型；`embedding` 和 `rerank` 不能用于对话。执行 **Test connection**，成功后保存。重新打开已有服务时，密钥字段留空会保留原密钥。服务参数说明见 [DeepSeek 官方文档](https://api-docs.deepseek.com/en/)。
 
-![DeepSeek 配置与连接测试成功状态](/assets/core/agents/model-configuration.png)
+![DeepSeek 配置与连接测试成功状态](https://static-docs.nocobase.com/v3/core/agents/model-configuration.png)
 
-![保存并启用后的模型服务](/assets/core/agents/models.png)
+![保存并启用后的模型服务](https://static-docs.nocobase.com/v3/core/agents/models.png)
 
 点击页头的 **Agent chat**，选择模型，试着发一条消息：
 
@@ -67,7 +67,7 @@ description: "给应用加入 AI 对话、业务 Skills 和机器上的编程助
 帮我用一句英文介绍这个功能：在应用里和 AI 聊天，下次打开还能接着聊。
 ```
 
-![业务页面旁的聊天面板与模型回复](/assets/core/agents/chat.png)
+![业务页面旁的聊天面板与模型回复](https://static-docs.nocobase.com/v3/core/agents/chat.png)
 
 **完成的标志**：收到回复，通过 **Conversations** 重新打开后，历史消息仍在。
 
@@ -87,7 +87,7 @@ description: "给应用加入 AI 对话、业务 Skills 和机器上的编程助
 2. 在页面中查看 `SKILL.md` 和支持文件 `references/style.md`。
 3. 点击页头文件图标 **Draft release notes**，打开使用该 Skill 的会话。
 
-![Skills 页面中的发布说明规范和支持文件](/assets/core/agents/skill.png)
+![Skills 页面中的发布说明规范和支持文件](https://static-docs.nocobase.com/v3/core/agents/skill.png)
 
 入口默认选用已启用服务中的第一个 `chat` 模型，发送前可以切换。每次点击都会新建会话；继续已有草稿时，从 **Conversations** 打开。普通 **Agent chat** 不会自动使用这个 Skill。
 
@@ -99,7 +99,7 @@ description: "给应用加入 AI 对话、业务 Skills 和机器上的编程助
 
 这里的变更和测试数是写作素材，请换成自己项目的实际结果；Agent 整理文字并不等于它运行了测试。
 
-![读取 Skill 后生成的发布说明](/assets/core/agents/skill-chat.png)
+![读取 Skill 后生成的发布说明](https://static-docs.nocobase.com/v3/core/agents/skill-chat.png)
 
 **完成的标志**：草稿符合团队格式，只包含提供的事实，并且实际工具记录能证明读取了 Skill 和支持文件。
 
@@ -143,9 +143,9 @@ pnpm nocobase cli build --runner --universal
 4. 在 **Machine agents** 添加并启用一个可用的工具与模型组合。机器在线不代表这里已有启用的 Agent。
 5. 打开 **Agent chat → Switch to runner agents**，选择刚启用的 Agent。
 
-![创建机器连接时选择用途和编码工具](/assets/core/agents/runner-connection.png)
+![创建机器连接时选择用途和编码工具](https://static-docs.nocobase.com/v3/core/agents/runner-connection.png)
 
-![已连接并识别 Codex 的个人 Runner](/assets/core/agents/runner-online.png)
+![已连接并识别 Codex 的个人 Runner](https://static-docs.nocobase.com/v3/core/agents/runner-online.png)
 
 机器 Agent 使用编码工具自己的模型凭据，与 **Models** 中的密钥分开管理。无法开始任务时，检查工具登录、模型可用性、Agent 启用状态、执行槽位和本地策略。
 
@@ -155,7 +155,7 @@ pnpm nocobase cli build --runner --universal
 你现在在哪个工作目录？里面有哪些文件？只查看，不要修改。
 ```
 
-![机器 Agent 的实际命令与执行结果](/assets/core/agents/runner-chat.png)
+![机器 Agent 的实际命令与执行结果](https://static-docs.nocobase.com/v3/core/agents/runner-chat.png)
 
 **完成的标志**：记录中有实际执行的命令、工作目录和输出，运行状态为 `completed`。
 

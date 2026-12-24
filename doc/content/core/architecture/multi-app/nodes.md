@@ -136,9 +136,9 @@ Open **System settings → Deployment management → Runtime nodes** to inspect 
 
 Before deployment, check availability and compatibility with the version's OS, architecture, libc, Node.js and database drivers. For failures, inspect Main and node logs. Refreshing status checks the node; it does not start a failed process.
 
-![The local runtime node is ready before the first instance is created.](/assets/core/multi-app/hd-runtime-nodes.png)
+![The local runtime node is ready before the first instance is created.](https://static-docs.nocobase.com/v3/core/multi-app/hd-runtime-nodes.png)
 
-![Node details show the driver, address and runtime status.](/assets/core/multi-app/hd-runtime-node-detail.png)
+![Node details show the driver, address and runtime status.](https://static-docs.nocobase.com/v3/core/multi-app/hd-runtime-node-detail.png)
 
 ### Disable a runtime node
 

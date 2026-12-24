@@ -5,7 +5,7 @@ description: 商談のフォローアップ Agent は、商談を確認して次
 
 商談のフォローアップ Agent は、商談のすべての内容（フィールド、会社、連絡先、タスク、コメント、承認、メール、WhatsApp メッセージ）を読み取り、次のステップを提案します。その会社の過去 30 日間の [会社のシグナル](company-signals.md) も読み取ります。自分の判断で何かを変更することはありません。提案はカードとして商談のタイムラインに表示され、担当者の [判断待ち](inbox.md) で対応を待ちます。
 
-![推奨、条件、次のステップを含む商談のフォローアップのカード](/assets/apps/crm/ja-JP/opportunity-detail.webp)
+![推奨、条件、次のステップを含む商談のフォローアップのカード](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/opportunity-detail.webp)
 
 ## 実行のタイミング
 

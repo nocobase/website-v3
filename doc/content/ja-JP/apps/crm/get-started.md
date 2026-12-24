@@ -60,7 +60,7 @@ APP_SAMPLE_DATA=true pnpm dev
 
 NocoCRM の AI 機能にはモデルサービスが必要です。新しくインストールしたシステムにはまだないため、まず **システム設定 › AI › モデル** で追加します。
 
-![DeepSeek のサービスがあるモデルサービスのページ](/assets/apps/crm/ja-JP/models.webp)
+![DeepSeek のサービスがあるモデルサービスのページ](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/models.webp)
 
 次に **AI › Agents** を開きます。
 

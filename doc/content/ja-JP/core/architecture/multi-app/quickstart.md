@@ -54,7 +54,7 @@ APP_SERVER_HOST=0.0.0.0 APP_SERVER_PORT=13230 pnpm dev
 
 利用できない場合は `13231` の競合、保存先の書き込み権限、Main のログを確認します。ブラウザーにはノード内部ポートではなく Main のポートを使います。
 
-![最初のインスタンスを作る前に、local 実行ノードが利用可能であることを確認します。](/assets/core/multi-app/hd-runtime-nodes.png)
+![最初のインスタンスを作る前に、local 実行ノードが利用可能であることを確認します。](https://static-docs.nocobase.com/v3/core/multi-app/hd-runtime-nodes.png)
 
 ## ステップ 2：子アプリを作成する
 
@@ -83,7 +83,7 @@ APP_SERVER_HOST=0.0.0.0 APP_SERVER_PORT=13240 pnpm dev
 
 Main と子アプリのデータベース・設定は独立しています。確認後、子アプリの開発プロセスは停止できます。配置するインスタンスはこのプロセスに依存しません。
 
-![子アプリをローカルで起動し、専用の管理者アカウントでログインします。](/assets/core/multi-app/hd-child-local-home.png)
+![子アプリをローカルで起動し、専用の管理者アカウントでログインします。](https://static-docs.nocobase.com/v3/core/multi-app/hd-child-local-home.png)
 
 ## ステップ 3：子アプリのデプロイ管理を設定する
 
@@ -102,7 +102,7 @@ pnpm nocobase deploy doctor
 
 既定ではインスタンス管理者を生成し、プラットフォーム SSO を有効にします。続行前に `deploy.yml` の接続先、ID、ノードを確認します。
 
-![プロジェクト CLI の認可を承認してから、ターミナルに戻ります。](/assets/core/multi-app/hd-cli-authorization.png)
+![プロジェクト CLI の認可を承認してから、ターミナルに戻ります。](https://static-docs.nocobase.com/v3/core/multi-app/hd-cli-authorization.png)
 
 ## ステップ 4：子アプリをビルドしてデプロイする
 
@@ -122,13 +122,13 @@ pnpm nocobase deploy instance status dev
 
 承認が必要なノードでは、別の権限を持つ管理者が Main で承認します。完了後、**Application instances** で実際のバージョン、実行状態、URL を確認します。
 
-![デプロイしたインスタンスが稼働し、プラットフォーム SSO が有効になっています。](/assets/core/multi-app/hd-instance-overview.png)
+![デプロイしたインスタンスが稼働し、プラットフォーム SSO が有効になっています。](https://static-docs.nocobase.com/v3/core/multi-app/hd-instance-overview.png)
 
 ## ステップ 5：ログインと業務権限を確認する
 
 インスタンス詳細で **View and save** を選び、初期管理者の資格情報を安全に保存してから保存済みと確認します。その後 Main はパスワードを保持しません。CLI からも取得できません。
 
-![生成された管理者の資格情報を保存してから確認します。画像ではパスワードを非表示にしています。](/assets/core/multi-app/hd-save-initial-admin.png)
+![生成された管理者の資格情報を保存してから確認します。画像ではパスワードを非表示にしています。](https://static-docs.nocobase.com/v3/core/multi-app/hd-save-initial-admin.png)
 
 **Open application** で `http://192.168.1.10:13230/quickstart-child/` を開き、次を確認します。
 
@@ -137,7 +137,7 @@ pnpm nocobase deploy instance status dev
 3. 一般ユーザーが許可された業務操作だけを実行でき、管理権限を自動取得しない。
 4. 子アプリの `/login?auth=local` で保存したローカル管理者が使える。必要な業務ロールは子アプリで設定する。
 
-![アプリ切り替えメニューからプラットフォームのワークベンチへ戻れます。](/assets/core/multi-app/hd-application-switcher.png)
+![アプリ切り替えメニューからプラットフォームのワークベンチへ戻れます。](https://static-docs.nocobase.com/v3/core/multi-app/hd-application-switcher.png)
 
 `SSO_REDIRECT_NOT_ALLOWED` は、最初に設定した HTTP origin と実際の URL を照合します。Main の設定変更後は再起動し、元の操作記録から再試行してください。詳しくは [SSO と業務権限](single-sign-on.md)を参照してください。
 

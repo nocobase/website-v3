@@ -73,7 +73,7 @@ pnpm dev
 - 用户名：`nocobase`
 - 密码：`admin123`
 
-![首次登录后的默认应用首页](/assets/manual/start/home-zh.webp)
+![首次登录后的默认应用首页](https://static-docs.nocobase.com/v3/manual/start/home-zh.webp)
 
 > [!TIP] 上线前提醒
 > 对团队开放或部署到服务器前，请及时在个人设置中修改默认管理员密码，并妥善保管本地 `config.yml` 中的 `secrets.keys`。

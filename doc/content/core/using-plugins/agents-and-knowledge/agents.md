@@ -57,9 +57,9 @@ After the pages are integrated, add a service in **Models → Add service**. The
 
 Click **Fetch models** and select a `chat` model available to your account; `embedding` and `rerank` models cannot be used for conversations. Run **Test connection**, then save after it succeeds. When reopening a service, leaving the key field empty retains its saved key. See the [DeepSeek documentation](https://api-docs.deepseek.com/en/) for service settings.
 
-![DeepSeek configuration with a successful connection test](/assets/core/agents/model-configuration.png)
+![DeepSeek configuration with a successful connection test](https://static-docs.nocobase.com/v3/core/agents/model-configuration.png)
 
-![Saved and enabled model service](/assets/core/agents/models.png)
+![Saved and enabled model service](https://static-docs.nocobase.com/v3/core/agents/models.png)
 
 Click **Agent chat** in the header, select the model and try a message:
 
@@ -67,7 +67,7 @@ Click **Agent chat** in the header, select the model and try a message:
 Write a one-sentence introduction to this feature: chat with AI in the app and continue the conversation when you return.
 ```
 
-![Chat beside a business page with a model reply](/assets/core/agents/chat.png)
+![Chat beside a business page with a model reply](https://static-docs.nocobase.com/v3/core/agents/chat.png)
 
 **Done when**: you receive a reply and can still read the history after reopening the conversation through **Conversations**.
 
@@ -87,7 +87,7 @@ The example's `release-notes` Skill reads its style guide, then produces Summary
 2. Inspect `SKILL.md` and the supporting `references/style.md` file in the page.
 3. Click the header file icon, **Draft release notes**, to open a conversation using the Skill.
 
-![Release-note rules and supporting files in Skills](/assets/core/agents/skill.png)
+![Release-note rules and supporting files in Skills](https://static-docs.nocobase.com/v3/core/agents/skill.png)
 
 The entry selects the first `chat` model from enabled services; you can switch before sending. Each click creates a new conversation. Use **Conversations** to continue an existing draft. The ordinary **Agent chat** entry does not select this Skill automatically.
 
@@ -99,7 +99,7 @@ Write English release notes using our team's rules. We added model configuration
 
 These changes and test counts are writing material; replace them with your project's actual results. Organizing the text does not mean the Agent ran the tests.
 
-![Release notes generated after reading the Skill](/assets/core/agents/skill-chat.png)
+![Release notes generated after reading the Skill](https://static-docs.nocobase.com/v3/core/agents/skill-chat.png)
 
 **Done when**: the draft follows the team's format, includes only supplied facts, and actual tool records confirm that the Skill and supporting file were read.
 
@@ -143,9 +143,9 @@ Without a Runner distribution, connection-page installation returns 404. Without
 4. Add and enable an available tool/model combination in **Machine agents**. An online machine does not mean an Agent is enabled.
 5. Open **Agent chat → Switch to runner agents** and select the Agent.
 
-![Choosing a connection's purpose and coding tools](/assets/core/agents/runner-connection.png)
+![Choosing a connection's purpose and coding tools](https://static-docs.nocobase.com/v3/core/agents/runner-connection.png)
 
-![Connected personal Runner with Codex detected](/assets/core/agents/runner-online.png)
+![Connected personal Runner with Codex detected](https://static-docs.nocobase.com/v3/core/agents/runner-online.png)
 
 Machine Agents use the coding tool's model credentials, separately from keys in **Models**. If a task cannot start, check tool sign-in, model availability, Agent enablement, execution slots and local policy.
 
@@ -155,7 +155,7 @@ First ask about the workspace:
 What working directory are you in, and what files are there? Just look; don't change anything.
 ```
 
-![Actual commands and results from the machine Agent](/assets/core/agents/runner-chat.png)
+![Actual commands and results from the machine Agent](https://static-docs.nocobase.com/v3/core/agents/runner-chat.png)
 
 **Done when**: the record contains executed commands, the working directory and output, and the run is `completed`.
 

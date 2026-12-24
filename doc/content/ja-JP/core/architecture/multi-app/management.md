@@ -10,7 +10,7 @@ title: アプリインスタンスの管理
 
 必須項目と互換性を確認して送信します。承認対象なら承認後に進みます。操作完了と正常な実行状態を確認してから実際にアクセスします。
 
-![バージョン、実行ノード、データベースを選び、作成前にアクセス URL を確認します。](/assets/core/multi-app/hd-create-instance.png)
+![バージョン、実行ノード、データベースを選び、作成前にアクセス URL を確認します。](https://static-docs.nocobase.com/v3/core/multi-app/hd-create-instance.png)
 
 ## 状態を確認してアプリを開く
 
@@ -18,7 +18,7 @@ title: アプリインスタンスの管理
 
 実行中はログインや業務機能の正常性を保証しません。初回、更新後、ログイン設定変更後は実際の画面を確認します。
 
-![インスタンス一覧で実行状態と現在のバージョンを確認します。](/assets/core/multi-app/hd-application-instances.png)
+![インスタンス一覧で実行状態と現在のバージョンを確認します。](https://static-docs.nocobase.com/v3/core/multi-app/hd-application-instances.png)
 
 ## 初期管理者を保存する
 
@@ -26,7 +26,7 @@ title: アプリインスタンスの管理
 
 初期管理者は初期化時のみ作成されます。初期設定の変更で既存パスワードはリセットされません。以後は子アプリのアカウント回復機能を使います。
 
-![生成された管理者の資格情報を保存してから確認します。画像ではパスワードを非表示にしています。](/assets/core/multi-app/hd-save-initial-admin.png)
+![生成された管理者の資格情報を保存してから確認します。画像ではパスワードを非表示にしています。](https://static-docs.nocobase.com/v3/core/multi-app/hd-save-initial-admin.png)
 
 ## 名前と設定を変更する
 
@@ -36,7 +36,7 @@ title: アプリインスタンスの管理
 
 変更内容とバックアップを確認して適用します。再起動が伴う場合は操作記録と実際の設定を確認してください。
 
-![Configuration で実行条件と現在有効なインスタンス設定を確認します。](/assets/core/multi-app/hd-instance-configuration.png)
+![Configuration で実行条件と現在有効なインスタンス設定を確認します。](https://static-docs.nocobase.com/v3/core/multi-app/hd-instance-configuration.png)
 
 ## 起動・停止・再起動する
 
@@ -62,11 +62,11 @@ title: アプリインスタンスの管理
 
 調査にはインスタンス ID、操作 ID、時刻、エラーコードを記録します。保持期間やサイズ制限でログがない場合も、操作未実行とは限りません。
 
-![Deployment records に各インスタンスの操作結果が集まります。](/assets/core/multi-app/hd-deployment-records.png)
+![Deployment records に各インスタンスの操作結果が集まります。](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-records.png)
 
-![デプロイログで展開、起動、有効化、完了の各段階を確認します。](/assets/core/multi-app/hd-deployment-logs.png)
+![デプロイログで展開、起動、有効化、完了の各段階を確認します。](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-logs.png)
 
-![実行ログでアプリの出力を確認し、問題を調べます。](/assets/core/multi-app/hd-runtime-logs.png)
+![実行ログでアプリの出力を確認し、問題を調べます。](https://static-docs.nocobase.com/v3/core/multi-app/hd-runtime-logs.png)
 
 ## 失敗を調べて中断した操作を回復する
 

@@ -25,7 +25,7 @@ minimumEdition: enterprise
 
 登录后进入 **系统设置**，界面分为 **基本信息、登录与安全、消息通知、备份、AI 与模型、API 密钥、授权、更多设置** 八个页签：
 
-![多租户平台系统设置 › 基本信息：查看平台访问地址与变更一键同步入口、配置平台品牌全称/简称/Logo/主色、客服联系方式及平台时区](/assets/manual/platform/multi-tenant-settings-zh.webp)
+![多租户平台系统设置 › 基本信息：查看平台访问地址与变更一键同步入口、配置平台品牌全称/简称/Logo/主色、客服联系方式及平台时区](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-settings-zh.webp)
 
 上线前务必依次确认以下四项：
 
@@ -38,7 +38,7 @@ minimumEdition: enterprise
 
 进入 **系统设置 › 登录与安全**，统一加固平台控制台的账号与会话安全（保存后对后续请求即时生效）：
 
-![多租户平台系统设置 › 登录与安全：配置两步验证状态、密码复杂度与有效期、连续失败锁定、会话空闲超时与控制台 IP 白名单](/assets/manual/platform/multi-tenant-security-zh.webp)
+![多租户平台系统设置 › 登录与安全：配置两步验证状态、密码复杂度与有效期、连续失败锁定、会话空闲超时与控制台 IP 白名单](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-security-zh.webp)
 
 - **两步验证（TOTP）**：团队成员可在个人设置中开启两步验证，管理员可在账号页按需为遗失设备的成员重置。
 - **密码规则与定期过期**：设定最短长度与必须包含的字符类型（大写/小写/数字/符号）；配置**有效期**（天）后，密码到期时登录会强制要求修改密码后才能继续操作（填 `0` 表示永不过期）。

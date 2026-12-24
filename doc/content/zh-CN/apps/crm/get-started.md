@@ -60,7 +60,7 @@ APP_DEFAULT_LOCALE=zh-CN APP_SAMPLE_DATA=true pnpm dev
 
 NocoCRM 的 AI 功能需要模型服务。新安装的系统里还没有，要先在**系统设置 › AI › 模型服务**中添加。
 
-![模型服务页面，其中有 DeepSeek 服务](/assets/apps/crm/zh-CN/models.webp)
+![模型服务页面，其中有 DeepSeek 服务](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/models.webp)
 
 然后打开 **AI › Agents**：
 

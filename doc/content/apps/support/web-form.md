@@ -5,7 +5,7 @@ description: "NocoSupport's web form is a public page that needs no account: vis
 
 The **Web form** lets people without a portal account submit questions too: a public "contact support" page where visitors fill in **Name**, **Email**, **Company**, **Subject** and **How can we help?**, then submit. The form does not support attachments.
 
-![The public web form, with fields for name, email, company, subject and question](/assets/apps/support/web-form.webp)
+![The public web form, with fields for name, email, company, subject and question](https://static-docs.nocobase.com/v3/apps/support/web-form.webp)
 
 ## Open the form
 

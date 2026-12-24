@@ -5,7 +5,7 @@ description: The Lead follow-up agent reviews leads and suggests the next step. 
 
 The Lead follow-up agent reads everything on a lead: its fields, tasks, comments, emails, WhatsApp messages and related records. Then it suggests the next step. It never changes anything on its own. The suggestion appears as a card in the lead's timeline and waits in the owner's [To decide](inbox.md) page.
 
-![A Lead follow-up card waiting for a decision in a lead's timeline](/assets/apps/crm/lead-detail.webp)
+![A Lead follow-up card waiting for a decision in a lead's timeline](https://static-docs.nocobase.com/v3/apps/crm/lead-detail.webp)
 
 ## When it runs
 

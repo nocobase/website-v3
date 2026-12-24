@@ -5,10 +5,10 @@ description: NocoITAM は NocoBase 3 で開発されたオープンソースの 
 
 <figure class="crm-banner itam-banner">
 <div class="cb-text">
-<img src="/assets/apps/itam/nocoitam-logo.svg" alt="NocoITAM" width="152" height="22">
+<img src="https://static-docs.nocobase.com/v3/apps/itam/nocoitam-logo.svg" alt="NocoITAM" width="152" height="22">
 <p><span>エージェントが先回りし、</span><span>IT 資産は<b>いつも整然と</b></span></p>
 </div>
-<img class="cb-art" src="/assets/apps/itam/nocoitam-banner.svg" alt="" width="640" height="340">
+<img class="cb-art" src="https://static-docs.nocobase.com/v3/apps/itam/nocoitam-banner.svg" alt="" width="640" height="340">
 </figure>
 
 NocoITAM は NocoBase 3 で開発された**オープンソースの IT 資産管理システム**です。デバイス、アクセサリ、消耗品、部品、ソフトウェアの利用権を 1 つの台帳で管理し、調達、入荷、割り当て、貸出、修理、棚卸、廃棄までをカバーします。どのレコードにも完全な履歴が残ります。

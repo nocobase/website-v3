@@ -31,7 +31,7 @@ const customer = response.data;
 
 **Customer directory** で **Alpine Goods** をクリックします。ドロワーは `GET customerRecord/:id` で保存されたレコードを読み取ります。この例ではサーバーでこのエンドポイントを実装しています。クライアントから呼び出しても、エンドポイントは生成されません。
 
-![API が返した顧客の詳細](/assets/core/developing-apps/data-requests-and-state/detail.png)
+![API が返した顧客の詳細](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/detail.png)
 
 出典：[詳細ページ](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/detail.tsx)、[業務のエンドポイント](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/server/routes/customers.ts)。一般的なリクエストのオプションについては [HTTP ルートと Repository ルート](../../framework/http-and-repository-routes.md) を参照してください。
 
@@ -53,7 +53,7 @@ Repository のクライアントは、`request()` で使う `response.data` で�
 
 詳細のドロワーで **Edit customer** をクリックし、連絡先を変えて保存します。実際のリクエストは `POST customers/updateOne` です。作成と削除には `createOne` と `deleteOne` を使い、それぞれその論理的な送信のキーを付けます。認証、業務上の権限、許可するフィールド、入力の検証は、引き続きサーバーの責任です。
 
-![顧客の編集ダイアログ](/assets/core/developing-apps/data-requests-and-state/edit.png)
+![顧客の編集ダイアログ](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/edit.png)
 
 出典：[リクエストと書き込みのヘルパー](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/api.ts)。サーバーでの登録については [HTTP ルートと Repository ルート](../../framework/http-and-repository-routes.md) を参照してください。
 
@@ -74,7 +74,7 @@ const request = useListData<CustomerList>(`customerList?${query}`, { active });
 
 一覧を開くと `GET customerList` を読み取ります。**Refresh** は現在の照会を読み直します。レコードはデータベースから来るため、保存した変更はページを再読み込みしても残ります。`reload()` が影響するのはこのフックのインスタンスだけで、ほかのページを更新したり、共有の照会のキャッシュを提供したりはしません。
 
-![ページネーション付きの顧客一覧](/assets/core/developing-apps/data-requests-and-state/list.png)
+![ページネーション付きの顧客一覧](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/list.png)
 
 出典：[一覧のフック](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/use-customer-list.ts)、[useListData](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/hooks/use-list-data.ts)。
 
@@ -100,7 +100,7 @@ setParams((old) => {
 /customers?q=Al&status=active&pageSize=5&sort=name&order=desc
 ```
 
-![検索とステータスで絞り込み、URL で並べ替えた顧客](/assets/core/developing-apps/data-requests-and-state/query.png)
+![検索とステータスで絞り込み、URL で並べ替えた顧客](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/query.png)
 
 出典：[URL と一覧のパラメーター](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/use-customer-list.ts)、[テーブルの URL の状態](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/hooks/use-table-url-state.ts)。
 
@@ -135,13 +135,13 @@ setParams((old) => {
 
 **Request demonstrations** を展開し、**Slow response (1.6 seconds)** を選ぶと読み込み中の状態が見られます。レコードが表示されたら **Refresh** をクリックすると、更新中も既存の行が残る様子が見られます。
 
-![遅い一覧のリクエストを読み込んでいる状態](/assets/core/developing-apps/data-requests-and-state/loading.png)
+![遅い一覧のリクエストを読み込んでいる状態](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/loading.png)
 
-![同じ照会を更新している間も行を表示したままにする](/assets/core/developing-apps/data-requests-and-state/refreshing.png)
+![同じ照会を更新している間も行を表示したままにする](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/refreshing.png)
 
 `NoSuchCustomer` を検索すると、一致するレコードが 0 件の成功レスポンスが返ります。
 
-![一致する結果がない、成功した検索](/assets/core/developing-apps/data-requests-and-state/empty.png)
+![一致する結果がない、成功した検索](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/empty.png)
 
 出典：[一覧の状態の対応付け](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/index.tsx)。デモ用の制御には、最後に説明するとおり、起動時に `CUSTOMER_DEMO_FAULTS=1` が必要です。
 
@@ -157,13 +157,13 @@ setParams((old) => {
 
 **Read failure** を選ぶと、サーバーがデモ用の 503 を返します。**Retry** で読み取りを通常に戻します。同じ照会の更新が失敗した場合、フックは既存の結果をエラーとともに残します。401、403、404 では古い結果をクリアし、ページはセッションの終了、アクセスの拒否、レコードが利用できないことを説明します。
 
-![再試行の操作がある読み取りの失敗](/assets/core/developing-apps/data-requests-and-state/read-error.png)
+![再試行の操作がある読み取りの失敗](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/read-error.png)
 
 `ApiClientError.status`、`reason`、`domain` を翻訳されたアプリのメッセージに対応付け、ネットワークの例外は別に扱います。サーバーの開発者向けの `error.message` をそのまま表示しないでください。トラブルシューティングに必要な場合は、`requestId` を記録します。
 
 権限のデモでは、組み込みの **Users** と **Permission management** を使います。一般ユーザーに **Customer viewer** を割り当て、そのユーザーで一覧を開きます。管理者として、ページへのアクセスは残したまま顧客の閲覧の操作を取り消し、そのユーザーのセッションで **Refresh** をクリックします。古いレコードは消え、API を直接読み取っても 403 が返るはずです。編集者は **Customer editor** を使います。どちらのロールも、すべてのユーザーに自動では割り当てられません。
 
-![業務上の閲覧の付与が取り消されたあと、古い顧客データをクリアする](/assets/core/developing-apps/data-requests-and-state/permission.png)
+![業務上の閲覧の付与が取り消されたあと、古い顧客データをクリアする](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/permission.png)
 
 出典：[エラーの対応付け](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/api.ts)、[サーバーの認可](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/server/routes/customers.ts)、[権限のブラウザーテスト](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/tests/playwright/customers.test.ts)。ページへのアクセスとデータの操作は別々に付与されます。ボタンを隠しても、エンドポイントは保護されません。
 
@@ -208,7 +208,7 @@ const submit = async () => {
 
 作成または編集のダイアログで **Submission demonstrations** を展開し、**Slow submission (1.6 seconds)** を選びます。保存中に繰り返し送信を試みます。ページは送信中のままで、データベースが受け取る書き込みは 1 回だけのはずです。
 
-![遅い送信の間、フィールドと保存の操作がロックされます](/assets/core/developing-apps/data-requests-and-state/submitting.png)
+![遅い送信の間、フィールドと保存の操作がロックされます](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/submitting.png)
 
 出典：[エディターと送信のコントローラー](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/edit.tsx)、[テンプレートの送信の Provider](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/server/providers/submission.ts)。
 
@@ -216,11 +216,11 @@ const submit = async () => {
 
 新しい顧客を入力し、**Reject before saving** を選んで保存します。エンドポイントは保存の前に書き込みを明示的に拒否して操作キーを解放するため、入力は残ったまま修正して再送信できます。**Normal submission** に戻して編集し、もう一度送信します。
 
-![書き込みが拒否されたあとも下書きを残す](/assets/core/developing-apps/data-requests-and-state/draft.png)
+![書き込みが拒否されたあとも下書きを残す](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/draft.png)
 
 **Lose response after saving** では、実際の書き込みと受付記録をコミットしてから 503 を返し、クライアントが確実な結果を受け取れない状況を再現します。`submitting` は終わりますが、`pending` は true のままです。元のフィールドはそのままにして **Retry original submission** をクリックすると、元のキーと入力で結果を復旧します。`pending` が true の間に別の入力へ変えて送信しようとすると、重複作成を防ぐため `PendingSubmissionError` が送出されます。
 
-![結果が不明な状態と、元の送信を復旧する操作](/assets/core/developing-apps/data-requests-and-state/uncertain.png)
+![結果が不明な状態と、元の送信を復旧する操作](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/uncertain.png)
 
 `pending` は「リクエストが実行中」という意味ではありません。ネットワークの失敗、タイムアウト（`SubmissionTimeoutError`）、あいまいな 5xx エラーでは未解決の操作が残ることがあります。失敗のレスポンスだけでは、何も保存されなかったことの証明にはなりません。セッションストレージに保存されるのは操作キーとリクエストの SHA-256 ダイジェストだけで、パスワードやフォーム本文は保存されません。ページを再読み込みすると、コントローラーはキーとダイジェストを復旧できますが、**フォームの下書きは復元しません**。`submission.acknowledgeOutcome('committed' | 'not-committed')` は、権威ある業務データの読み取りや明示的な突合で結果を確認できたあとにのみ呼び出し、汎用エラーハンドラーの中では呼ばないでください。
 
@@ -241,7 +241,7 @@ const submit = async () => {
 
 詳細のドロワーで連絡先を編集して保存します。エディターが閉じ、ドロワーが最新のフィールドを読み取ります。ドロワーを閉じると、保たれた照会で一覧が再開します。作成、削除、並べ替えのフィールドの変更では、位置や件数が変わることがあります。照会を読み直せば、1 行の置き換えより広い範囲に対応できます。
 
-![保存後に更新された顧客の詳細](/assets/core/developing-apps/data-requests-and-state/saved-detail.png)
+![保存後に更新された顧客の詳細](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/saved-detail.png)
 
 保存と更新は別々に扱います。書き込みは成功したのにその後の読み取りが失敗した場合は、書き込みの再送信を求めるのではなく、読み取りのフィードバックと更新の操作を提供します。出典：[親の更新の操作](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/detail.tsx)、[保存の完了](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/edit.tsx)。
 
@@ -262,9 +262,9 @@ const table = useTableUrlState({
 
 共通の接頭辞を持つ名前で 6 人の顧客を作成し、その接頭辞で検索して 1 ページあたり 5 行にし、2 ページ目の唯一のレコードを削除します。一覧は検索、ステータス、並べ替えを保ったまま 1 ページ目に戻るはずです。自動テストは、自分専用の 6 件のレコードを作成して片付けます。
 
-![現在のページのレコードの削除を確認する](/assets/core/developing-apps/data-requests-and-state/delete.png)
+![現在のページのレコードの削除を確認する](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/delete.png)
 
-![照会を保ったまま有効なページに戻る](/assets/core/developing-apps/data-requests-and-state/corrected-page.png)
+![照会を保ったまま有効なページに戻る](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/corrected-page.png)
 
 出典：[削除](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/delete.tsx)、[件数とページの補正](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/use-customer-list.ts)。
 

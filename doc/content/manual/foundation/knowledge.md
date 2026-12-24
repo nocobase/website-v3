@@ -10,7 +10,7 @@ NocoBase 3 ships with a standalone **Knowledge base** module so teams and busine
 
 ## Workspace layout and spaces
 
-![Knowledge base workspace with callouts for search and pending review queue, multi-space tree with restricted lock, and versioned Markdown document with verified status](/assets/manual/foundation/knowledge-workspace-annotated.webp)
+![Knowledge base workspace with callouts for search and pending review queue, multi-space tree with restricted lock, and versioned Markdown document with verified status](https://static-docs.nocobase.com/v3/manual/foundation/knowledge-workspace-annotated.webp)
 
 1. **Search and pending review queue**: Press `⌘K` / `Ctrl+K` for instant cross-space search; editors triage incoming member and agent proposals from **Pending review**.
 2. **Multi-space tree and inheritance**: Organize content into company, department, project, or customer spaces with folders, Markdown articles, and uploaded files (up to 4 levels deep). A business space can **inherit** a shared company space so policies appear read-only in its tree and search results with zero duplication; restricted nodes display a lock icon.
@@ -21,7 +21,7 @@ NocoBase 3 ships with a standalone **Knowledge base** module so teams and busine
 - **Managed uploads with automatic text extraction**: Drag and drop files (stored via [File storage](file-storage.md), default `100 MiB` limit) and background workers automatically extract searchable text from **PDF, DOCX/DOC, XLSX/XLS/XLSM, CSV, PPTX, TXT, MD, and JSON**. Images and scanned PDFs are stored as-is without OCR for authorized preview and download.
 - **Propose first, publish after review**: Readers with propose access—or agents acting on their behalf—can submit **new document**, **edit/replace**, or **still valid** proposals with rationale. Editors inspect inline or split diffs and **Accept** (creating a new version) or **Reject**; if the document changed in the meantime, a drift warning prevents overwriting newer edits.
 
-![Knowledge base proposal review screen showing highlighted line diffs, inline/split toggle, and reject or accept controls](/assets/manual/foundation/knowledge-proposal.webp)
+![Knowledge base proposal review screen showing highlighted line diffs, inline/split toggle, and reject or accept controls](https://static-docs.nocobase.com/v3/manual/foundation/knowledge-proposal.webp)
 
 ## Full-text search and optional semantic indexing
 

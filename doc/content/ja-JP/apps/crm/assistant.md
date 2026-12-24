@@ -5,7 +5,7 @@ description: NocoCRM の営業エキスパートにレコードについて質�
 
 **営業エキスパート** は、NocoCRM で対話できる Agent です。顧客や営業についての質問に答え、変更を提案してあなたの確認を求めます。CRM を読み取る権限は、あなたとまったく同じです。
 
-![レコードの横に開いた営業エキスパートのパネル](/assets/apps/crm/ja-JP/assistant-panel.webp)
+![レコードの横に開いた営業エキスパートのパネル](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/assistant-panel.webp)
 
 ## 営業エキスパートを開く
 
@@ -16,7 +16,7 @@ description: NocoCRM の営業エキスパートにレコードについて質�
 
 パネルでは、新しい会話を始める、過去の会話を見る、全画面で開く、といった操作ができます。すべての会話は **自分の会話** ページにあり、ホームの **すべて表示** から移動できます。そこで検索、絞り込み、アーカイブができます。
 
-![自分の会話のページ。値引き交渉について話している会話](/assets/apps/crm/ja-JP/conversation.webp)
+![自分の会話のページ。値引き交渉について話している会話](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/conversation.webp)
 
 ## 質問と照会
 

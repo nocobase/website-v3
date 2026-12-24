@@ -10,7 +10,7 @@ As hosted tenants grow, infrastructure engineers use **Operations monitor** and 
 
 Open **Operations monitor › Deployment nodes** to see every local and remote node's status, hosted instance count, live CPU/memory/disk usage, and database backup tool readiness:
 
-![Operations monitor › Deployment nodes showing the four tabs (Deployment nodes, Instances, Alerts, Pending approvals), node status, live resource metrics, and backup tool checks](/assets/manual/platform/multi-tenant-nodes.webp)
+![Operations monitor › Deployment nodes showing the four tabs (Deployment nodes, Instances, Alerts, Pending approvals), node status, live resource metrics, and backup tool checks](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-nodes.webp)
 
 ### Adding remote nodes
 
@@ -55,7 +55,7 @@ Protects the control plane's tenant inventory, licenses, accounts, and settings 
 
 The platform inspects nodes, instances, resources, license sync, and backups every minute, surfacing issues under **Operations monitor › Alerts**. Related symptoms automatically group by **root cause**—a single offline node raises one grouped incident instead of flooding operators with dozens of individual tenant alerts:
 
-![Operations monitor › Alerts showing root-cause grouped summaries and detailed alert list on the left, and recipients, escalation, default thresholds, and active silences on the right](/assets/manual/platform/multi-tenant-alerts.webp)
+![Operations monitor › Alerts showing root-cause grouped summaries and detailed alert list on the left, and recipients, escalation, default thresholds, and active silences on the right](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-alerts.webp)
 
 ### Core alert rules and default thresholds
 

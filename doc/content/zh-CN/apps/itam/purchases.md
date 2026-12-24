@@ -5,7 +5,7 @@ description: 在 NocoITAM 中创建采购单并提交审批，下单后按实际
 
 采购单记录要买什么、为什么买、买给哪个部门，从提交审批一直跟到货物入库。**采购**列表默认是按状态分列的看板，也可以切换为表格。
 
-![采购列表的看板](/assets/apps/itam/zh-CN/purchases.webp)
+![采购列表的看板](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/purchases.webp)
 
 ## 采购单
 

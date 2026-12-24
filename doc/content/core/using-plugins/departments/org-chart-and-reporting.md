@@ -150,7 +150,7 @@ GET /api/departmentPro/users/u_1042/reportingChain
 - No data scope filtering is applied; a nonexistent account returns 404.
 - You can also call it from the command line or with Run credentials. With Run credentials, the result is the intersection of the actions granted to the Agent and the initiating person's own permissions; if either lacks `department.read`, the call is refused (403).
 
-![Alice Wood's reporting chart: the toolbar "3 levels up · 3 people · 2 dashed lines" corresponds to the stats returned by the API](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
+![Alice Wood's reporting chart: the toolbar "3 levels up · 3 people · 2 dashed lines" corresponds to the stats returned by the API](https://static-docs.nocobase.com/v3/manual/foundation/departments-pro/13-reporting-chart.png)
 
 **Done when**: the returned `stats` match the numbers on the page's toolbar, and `nodes` contains every card in the chart.
 

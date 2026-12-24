@@ -25,7 +25,7 @@ metaDescription: "把运行中的 NocoBase 3 应用安全开放给 Claude Code�
 
 在 **系统设置 › AI › MCP** 中，管理员可以集中控制 MCP 开关、只读保护和开放模块范围：
 
-![系统设置 › AI › MCP 访问配置页，标注总开关与只读模式、Streamable HTTP 端点与接入指引以及按模块开放与动作核对](/assets/manual/foundation/ai-mcp-zh.webp)
+![系统设置 › AI › MCP 访问配置页，标注总开关与只读模式、Streamable HTTP 端点与接入指引以及按模块开放与动作核对](https://static-docs.nocobase.com/v3/manual/foundation/ai-mcp-zh.webp)
 
 1. **总开关与只读模式**：MCP 默认关闭（关闭时 `/main/api/mcp` 返回 `404`），建议先勾好允许的模块再打开总开关；开启 **仅允许只读操作** 后，所有写动作自动屏蔽，适合初期试点或数据分析接入。
 2. **Streamable HTTP 端点与接入指引**：端点通过三个内置元工具（`list_modules`、`list_actions`、`invoke_action`）动态暴露业务能力。点击 **接入指引**（或成员从右上角账号菜单进入）可复制端点地址，并直接获取 **Claude Code、Cursor、Codex、OpenCode** 配置片段与通用接入提示词。

@@ -5,7 +5,7 @@ description: 在 NocoCRM 中不写代码，给公司和联系人增加自己的�
 
 公司和联系人自带的字段不够用时，管理员可以自己添加，不用改代码，例如客户等级、招标公告链接或首次接触日期。
 
-![自定义字段页面，列出公司的自定义字段](/assets/apps/crm/zh-CN/custom-fields.webp)
+![自定义字段页面，列出公司的自定义字段](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/custom-fields.webp)
 
 ## 添加字段
 

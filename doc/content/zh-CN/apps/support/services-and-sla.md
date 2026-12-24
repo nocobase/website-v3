@@ -27,7 +27,7 @@ NocoSupport 的时限按客户购买的服务计算：服务目录记下每项�
 
 改动时限只影响之后新建的工单；改动快超时对未结束的工单立即生效。
 
-![服务目录，列出三项服务及其工作时间和使用的公司数](/assets/apps/support/zh-CN/services.webp)
+![服务目录，列出三项服务及其工作时间和使用的公司数](https://static-docs.nocobase.com/v3/apps/support/zh-CN/services.webp)
 
 ## 三项时限
 

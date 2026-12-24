@@ -28,7 +28,7 @@ metaDescription: Operations monitor から別のサーバーをリモートノ�
 
 ### ノードの設定を入力する
 
-![ステップ 1：ノード名、待ち受けアドレス、ポート、アドレスを入力します。](/assets/core/multi-tenant/remote-node-wizard-prepare.png)
+![ステップ 1：ノード名、待ち受けアドレス、ポート、アドレスを入力します。](https://static-docs.nocobase.com/v3/core/multi-tenant/remote-node-wizard-prepare.png)
 
 | 項目 | 入力内容 |
 | --- | --- |
@@ -71,7 +71,7 @@ Daemon started.
 - **アプリケーションサービスの起動に失敗した場合**：案内どおりノードで `nocobase-daemon logs` を実行して原因を確認し、対処後に `nocobase-daemon` を再起動します。
 - **プラットフォームが入口に到達できない場合**：接続済みでもテナントを実行できない警告が表示されます。[トラブルシューティング](#トラブルシューティング)に沿ってアドレス、ポート、ファイアウォールを確認してください。
 
-![ステップ 2：インストールコマンド、接続状態の検出、および「After connecting」の選択。](/assets/core/multi-tenant/remote-node-wizard-connected.png)
+![ステップ 2：インストールコマンド、接続状態の検出、および「After connecting」の選択。](https://static-docs.nocobase.com/v3/core/multi-tenant/remote-node-wizard-connected.png)
 
 接続すると、**After connecting** に 2 つの選択肢が表示され、既定では **Take new tenants now** が選ばれています。
 
@@ -86,7 +86,7 @@ Daemon started.
 
 ノードの一覧で `lab-node-01` をクリックして詳細を開きます。リモートノードの詳細には、ローカルノードにはない **Remote connection** の区分があります。
 
-![リモートノード詳細の Remote connection 欄、メンテナンス状態、および上部の操作。](/assets/core/multi-tenant/platform-remote-node-detail.png)
+![リモートノード詳細の Remote connection 欄、メンテナンス状態、および上部の操作。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-remote-node-detail.png)
 
 **Remote connection** では次の項目を確認します。
 

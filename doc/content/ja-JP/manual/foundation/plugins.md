@@ -31,7 +31,7 @@ NocoBase の組み込み機能と商用拡張（承認、ナレッジベース�
 
 **System settings › Plugins**（`/main/settings/plugins`）では、有効済み・プリインストール済み未有効・要対応のプラグイン一覧を確認し、登録・修復・更新・無効化コマンドをコピーできます（商用プラグインには **Professional** / **Enterprise** バッジが付き、要対応項目が先頭に表示されます）。
 
-![System settings › Plugins 一覧：有効・未有効・要対応の状態を表示](/assets/manual/foundation/plugins-overview.webp)
+![System settings › Plugins 一覧：有効・未有効・要対応の状態を表示](https://static-docs.nocobase.com/v3/manual/foundation/plugins-overview.webp)
 
 | 状態 | 意味 |
 | --- | --- |

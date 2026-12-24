@@ -39,7 +39,7 @@ export default [appRoutes, appendedRoutes, projectRoutes, systemSettingsRoutes];
 
 サンプルのホームページから **Project list** を開くと、登録されたページとそのナビゲーションの項目が表示されます。その `authz` はプロジェクトへのアクセスを求めており、サンプルの管理者はそれを持っています。
 
-![デフォルトエクスポートのコンポーネントとナビゲーションの項目を持つ静的なプロジェクトのページ](/assets/core/developing-apps/pages-routes-and-navigation/projects.png)
+![デフォルトエクスポートのコンポーネントとナビゲーションの項目を持つ静的なプロジェクトのページ](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/projects.png)
 
 [ソースを見る][routes]
 
@@ -59,7 +59,7 @@ componentLoader: () =>
 
 ローダーはルートのパラメーターを受け取らず、データを取得する関数でもありません。パラメーターはコンポーネントの中で読み取り、データの取得については [データのリクエストと状態管理](data-requests-and-state.md) を参照してください。ローダーから JSX 要素を直接返さないでください。
 
-![名前付きのエクスポートで読み込まれた単独のプロジェクトのページ](/assets/core/developing-apps/pages-routes-and-navigation/standalone.png)
+![名前付きのエクスポートで読み込まれた単独のプロジェクトのページ](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/standalone.png)
 
 [ソースを見る][workspace]
 
@@ -91,7 +91,7 @@ const project = projects.find((item) => item.id === projectId);
 
 パラメーターの値は文字列で、子は親のパラメーターも読み取れます。`/projects/p100` は Harbor launch に解決され、`/projects/missing` はレコードがないことを示すメッセージを表示します。ルートの照合はテンプレートが担い、レコードの検索とレコードがない場合の処理はページが実装します。
 
-![不明なプロジェクトでは、レコードがないことを示すメッセージが表示されます](/assets/core/developing-apps/pages-routes-and-navigation/missing.png)
+![不明なプロジェクトでは、レコードがないことを示すメッセージが表示されます](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/missing.png)
 
 [ソースを見る][detail]
 
@@ -123,7 +123,7 @@ const query = search.get('q') ?? '';
 
 `RecordLink` は React Router の [`Link`](https://reactrouter.com/api/components/Link) を包んだものです。相対パスの `p100` は一覧のパスに付け加えられます。クエリーは明示的に渡してください。ネストしても自動では保たれません。一覧は `q` でフィクスチャーを絞り込みます。`setSearch(next, { replace: true })` は、編集のたびに履歴のエントリーが作られるのを防ぎます。
 
-![q のクエリーが一覧を絞り込み、詳細のリンクにも含まれます](/assets/core/developing-apps/pages-routes-and-navigation/filtered.png)
+![q のクエリーが一覧を絞り込み、詳細のリンクにも含まれます](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/filtered.png)
 
 [ソースを見る][list]
 
@@ -208,8 +208,8 @@ if (matchPath({ path: parent.pathname, end: true }, location.pathname)) {
 
 `Navigate replace` は、余分な親のエントリーを履歴に追加しないようにします。`end: true` は、Owners に直接アクセスしたときに Summary にリダイレクトされるのを防ぎます。`NavLink` は有効なタブを示し、`Outlet` がその内容をレンダリングします。両方の子は、レポートのページの認可を引き継ぎます。
 
-![親のレポートのアドレスでは、既定で Summary が開きます](/assets/core/developing-apps/pages-routes-and-navigation/summary.png)
-![Owners を直接開くと、そのタブと親のナビゲーションが保たれます](/assets/core/developing-apps/pages-routes-and-navigation/owners.png)
+![親のレポートのアドレスでは、既定で Summary が開きます](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/summary.png)
+![Owners を直接開くと、そのタブと親のナビゲーションが保たれます](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/owners.png)
 
 [ソースを見る][reports]
 
@@ -234,7 +234,7 @@ export default function ProjectWorkspace() {
 
 ワークスペースは、引き続き一覧の Outlet を通してレンダリングされます。その見出しとパンくずリストにはプロジェクト名を使います。その設定については [静的と動的なパンくずリスト](#静的と動的なパンくずリスト) を参照してください。
 
-![RouteChildPage は、アプリのナビゲーションを残したまま一覧の内容を覆います](/assets/core/developing-apps/pages-routes-and-navigation/workspace.png)
+![RouteChildPage は、アプリのナビゲーションを残したまま一覧の内容を覆います](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/workspace.png)
 
 [ソースを見る][workspace]
 
@@ -257,7 +257,7 @@ const { listSearch } = useOutletContext<{ listSearch: string }>();
 
 プロジェクトを選ぶと、絞り込んだ一覧の上にドロワーが開きます。`/projects/p100?q=Harbor` を開いたり再読み込みしたりすると、このページの状態が復元されます。
 
-![詳細のドロワーの後ろに、絞り込んだ一覧が残ります](/assets/core/developing-apps/pages-routes-and-navigation/drawer.png)
+![詳細のドロワーの後ろに、絞り込んだ一覧が残ります](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/drawer.png)
 
 **Prepare launch checklist** を選ぶと、`/projects/p100/tasks/t200?q=Harbor` が開きます。[task.tsx][task] は自分のパラメーターと親のパラメーターを読み取り、`RouteDialog` をレンダリングします。
 
@@ -272,7 +272,7 @@ const { projectId, taskId } = useParams();
 
 2 つ目の `Outlet` は詳細のドロワーの中に置きます。これがタスクのダイアログをレンダリングします。**Back to project** は内側のダイアログだけを閉じます。続いてドロワーを閉じると一覧に戻ります。
 
-![プロジェクトのドロワーの上のタスクのダイアログは、両方のパスのパラメーターを読み取ります](/assets/core/developing-apps/pages-routes-and-navigation/task.png)
+![プロジェクトのドロワーの上のタスクのダイアログは、両方のパスのパラメーターを読み取ります](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/task.png)
 
 [詳細のソースを見る][detail] · [タスクのソースを見る][task]
 
@@ -282,8 +282,8 @@ const { projectId, taskId } = useParams();
 
 `/projects?q=Harbor` から下書きのダイアログを試します。**New draft** で `/projects/new?q=Harbor` が開きます。名前を入力して **Preview draft** を選び、続いて **Finish preview** を選ぶと、検索を保ったまま `/projects?q=Harbor` に戻ります。これらの操作でプロジェクトは作成されません。
 
-![静的な new の子ルートで下書きのフォームが開きます](/assets/core/developing-apps/pages-routes-and-navigation/draft.png)
-![ダイアログを閉じる操作がある下書きのプレビュー](/assets/core/developing-apps/pages-routes-and-navigation/draft-preview.png)
+![静的な new の子ルートで下書きのフォームが開きます](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/draft.png)
+![ダイアログを閉じる操作がある下書きのプレビュー](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/draft-preview.png)
 
 [フォームの全体][draft] では、ダイアログ内にレンダリングされるコンポーネントの中で `useRouteOverlay()` から `close()` を取得します。
 
@@ -345,7 +345,7 @@ useEffect(() => () => pendingDecisionRef.current?.resolve(false), []);
 
 実装の全体では、再読み込みやサイトから離れる場合の `beforeunload` も扱っています。その確認の文言はブラウザー独自のもので、アプリのナビゲーションのガードはその代わりにはなりません。
 
-![非同期のナビゲーションのガードが、破棄するかどうかの判断を待ちます](/assets/core/developing-apps/pages-routes-and-navigation/guard.png)
+![非同期のナビゲーションのガードが、破棄するかどうかの判断を待ちます](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/guard.png)
 
 [ソースを見る][draft]
 
@@ -394,7 +394,7 @@ Reports は、`/reports` の接頭辞を持つ **Insights** グループを使�
 
 `title` はテキストまたは翻訳キーで、`icon` は Lucide のアイコンなどの React コンポーネントです。文字列や JSX 要素ではありません。`order` は有限の数値で、既定は `0` です。兄弟は昇順に並びます。グループの見出しにはアイコンは表示されません。ネストしたタスクでも Project list が選択されたままです。認可によって、アクセスできないページと空のグループは隠されます。
 
-![パスのないグループと接頭辞付きのグループ。Insights の下に追加のページがあります](/assets/core/developing-apps/pages-routes-and-navigation/navigation.png)
+![パスのないグループと接頭辞付きのグループ。Insights の下に追加のページがあります](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/navigation.png)
 
 [ソースを見る][routes]
 
@@ -444,9 +444,9 @@ usePageBreadcrumb(
 | `guest` | サインアウトした状態で `/welcome` を開く | ゲスト向けのウェルカムページを表示する。サインインした訪問者はほかへリダイレクトされる |
 | `optional` | サインインしていてもいなくても `/public-projects` を開く | どちらの身元でも単独のレイアウトを開ける |
 
-![required のルートは、サインアウトした訪問者をログインページに送ります](/assets/core/developing-apps/pages-routes-and-navigation/login.png)
-![guest のルートは、サインイン前にウェルカムページを表示します](/assets/core/developing-apps/pages-routes-and-navigation/guest.png)
-![optional のルートはサインインなしで使え、単独のレイアウトを使います](/assets/core/developing-apps/pages-routes-and-navigation/public.png)
+![required のルートは、サインアウトした訪問者をログインページに送ります](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/login.png)
+![guest のルートは、サインイン前にウェルカムページを表示します](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/guest.png)
+![optional のルートはサインインなしで使え、単独のレイアウトを使います](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/public.png)
 
 ルートのルートは既定で `required` です。子孫は `auth` を引き継ぎ、ほかの値に変えることはできません。認証だけでは、ページへのアクセスは付与されません。
 
@@ -476,13 +476,13 @@ usePageBreadcrumb(
 - Reports は `skip` によって使えるが、サインインは引き続き必要。
 - 管理者のメニューは隠され、`/admin-notes/child` は拒否される。子の `skip` で、親の `unrestricted` の要件を回避することはできない。
 
-![プロジェクトの閲覧者は、下書きや管理者の操作なしで一覧を使えます](/assets/core/developing-apps/pages-routes-and-navigation/viewer.png)
-![プロジェクトへのアクセスだけでは、新しい下書きは開けません](/assets/core/developing-apps/pages-routes-and-navigation/draft-denied.png)
-![skip の子で、unrestricted の親を回避することはできません](/assets/core/developing-apps/pages-routes-and-navigation/admin-denied.png)
+![プロジェクトの閲覧者は、下書きや管理者の操作なしで一覧を使えます](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/viewer.png)
+![プロジェクトへのアクセスだけでは、新しい下書きは開けません](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/draft-denied.png)
+![skip の子で、unrestricted の親を回避することはできません](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/admin-denied.png)
 
 管理者は **Administrator notes → Open child page** を開けます。`unrestricted` は、サインインしたすべてのユーザーではなく、制限のないアクセスを持つ身元を意味します。
 
-![制限のないアカウントは、管理者の親と子を開けます](/assets/core/developing-apps/pages-routes-and-navigation/admin.png)
+![制限のないアカウントは、管理者の親と子を開けます](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/admin.png)
 
 引き継ぐ祖先のページがない場合、`authz` を省略すると、`required` では `unrestricted`、`guest` と `optional` では `skip` が既定になります。各ツリーの最初のページでは明示的に宣言してください。純粋なグループでは `authz` を宣言できません。
 
@@ -511,7 +511,7 @@ export const appendedRoutes = defineAppRoutes([
 
 [client/routes.ts][collection] では、接続先があとで宣言されてもよいことを示すため、意図的に `appendedRoutes` を `projectRoutes` より先にまとめています。大きなアプリでは、提供内容を別々のファイルに置き、フラットな配列にまとめます。
 
-![同じパッケージの別の提供内容が Insights の下に表示されます](/assets/core/developing-apps/pages-routes-and-navigation/exports.png)
+![同じパッケージの別の提供内容が Insights の下に表示されます](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/exports.png)
 
 [reporting-plugin.ts][plugin] は、このアプリに置いたクライアントの提供内容のファクトリーです。`@example/project-reporting` はプラグインの名前空間を示すもので、インストールする別の npm パッケージではありません。パッケージをまたいで接続するには `package:group` を使います。
 
@@ -529,7 +529,7 @@ export const appendedRoutes = defineAppRoutes([
 
 このエントリーをアプリの `reportsGroup` に接続すると、`/reports/snapshot` になります。ルートと翻訳の名前空間は引き続きプラグインに属し、プラグインが両方のロケールを登録します。出荷時の設定では [コンポーネントの上書き](#ページのコンポーネントを置き換える) が有効です。下の元のページを見るには、`client/route-overrides.ts` の上書きの配列を一時的に空にし、そのあと元に戻します。
 
-![コンポーネントの上書きを一時的に外して撮影した、元のレポートの提供内容](/assets/core/developing-apps/pages-routes-and-navigation/plugin-original.png)
+![コンポーネントの上書きを一時的に外して撮影した、元のレポートの提供内容](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/plugin-original.png)
 
 `parent` は提供内容のルートのエントリーでだけ使え、ページではなくグループを指す必要があります。接続先がない、循環している、既存の `children` の中で `parent` を使っている、といった場合は検証に失敗します。ページの子は `children` で追加します。兄弟は `navigation.order` で並び、値が同じ場合は既存の子が先に、続いて追加された提供内容が登録順に並びます。
 
@@ -562,7 +562,7 @@ reportingPlugin({ enabled: true }),
 
 `routes(options)` は、1 つの提供内容またはフラットな配列を返す同期の登録関数です。React の状態や現在のユーザーが変わっても、再び実行されることはありません。提供内容の無効化を試すには、`enabled` を `false` に変え、存在しないルートを指さないよう [コンポーネントの上書き](#ページのコンポーネントを置き換える) の配列を `[]` にします。終わったら両方を元に戻します。分離したテストでも、このオプションを確認しています。
 
-![レポートの提供内容を無効にすると、Insights から Reporting snapshot がなくなります](/assets/core/developing-apps/pages-routes-and-navigation/plugin-disabled.png)
+![レポートの提供内容を無効にすると、Insights から Reporting snapshot がなくなります](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/plugin-disabled.png)
 
 [ソースを見る][plugin]
 
@@ -592,7 +592,7 @@ const appRuntime = defineAppRuntime({
 
 ランタイムは `route-overrides.ts` を自動では見つけないため、明示的に `defineAppRuntime()` に渡します。上書きでは、パス、認可、ナビゲーション、所有するパッケージ、子が保たれます。コンポーネントは、引き続き元のパッケージの翻訳の名前空間で実行されます。`componentEntry` はソースの入口を記録し、`componentLoader` がコンポーネントを読み込みます。
 
-![カスタマイズしたレポートのコンポーネントは、元のメニューの項目と URL を保ちます](/assets/core/developing-apps/pages-routes-and-navigation/plugin-custom.png)
+![カスタマイズしたレポートのコンポーネントは、元のメニューの項目と URL を保ちます](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/plugin-custom.png)
 
 元のコンポーネントを見るには、一時的に空の上書きの配列を使い、そのあと元に戻します。対象はグループではなく、登録されたページである必要があり、各 ID の上書きは 1 回だけです。ページを置き換えるために、重複したパスを登録しないでください。
 
@@ -616,12 +616,12 @@ const appRuntime = defineAppRuntime({
 }
 ```
 
-![ルートのコンポーネントを読み込んでいる間のテンプレートの読み込み中の状態](/assets/core/developing-apps/pages-routes-and-navigation/loading.png)
-![コンポーネントの読み込み後のページの内容](/assets/core/developing-apps/pages-routes-and-navigation/loaded.png)
+![ルートのコンポーネントを読み込んでいる間のテンプレートの読み込み中の状態](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/loading.png)
+![コンポーネントの読み込み後のページの内容](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/loaded.png)
 
 **Try a page error** で `/route-status/error` が開きます。そのコンポーネントは、[ClientRoute][client-route] のエラーの画面を示すために、わざと例外を投げます。本番のページにこの意図的な例外を残さないでください。コンポーネントやネットワークの問題を直したら再読み込みします。ローダーの Promise が reject された場合も、同じエラーの画面になります。
 
-![コンポーネントの例外では、エラーの画面と再試行の操作が表示されます](/assets/core/developing-apps/pages-routes-and-navigation/error.png)
+![コンポーネントの例外では、エラーの画面と再試行の操作が表示されます](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/error.png)
 
 [ローダーのソースを見る][routes] · [テンプレートのエラー処理のソースを見る][client-route]
 
@@ -629,7 +629,7 @@ const appRuntime = defineAppRuntime({
 
 **Try an unknown address** で、登録されていない `/unknown-example` が開きます。現在の [app-router.tsx][app-router] は、それをホームページにリダイレクトします。このフォールバックはアプリのテンプレートに属し、`defineAppRoutes()` は `path: '*'` を受け付けません。
 
-![テンプレートは、不明なアドレスをサンプルのホームページにリダイレクトします](/assets/core/developing-apps/pages-routes-and-navigation/unknown.png)
+![テンプレートは、不明なアドレスをサンプルのホームページにリダイレクトします](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/unknown.png)
 
 [ソースを見る][app-router]
 
@@ -685,7 +685,7 @@ SQLite は、この例のデモと検証の環境です。別のデータベー�
 
 ホームページには、各デモへのリンクがあります。プロジェクトとタスクは公開の架空のフィクスチャーです。**New draft** はルーティングとフォームの状態を示すもので、業務レコードは保存しません。ユーザー、ロール、認証には、アプリの実際の SQLite のデータベースを使います。
 
-![サンプルのホームページには、各ルーティングのデモへのリンクがあります](/assets/core/developing-apps/pages-routes-and-navigation/home.png)
+![サンプルのホームページには、各ルーティングのデモへのリンクがあります](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/home.png)
 
 ### サンプルを検証する
 

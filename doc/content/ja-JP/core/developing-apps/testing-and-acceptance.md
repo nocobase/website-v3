@@ -313,11 +313,11 @@ pnpm test --project client tests/client/product-form.test.tsx
 
 [テスト全体とヘルパー関数](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/client/product-form.test.tsx)。
 
-![商品の下書きを作成した後の画面。](/assets/core/testing-acceptance/testing-products-draft.png)
+![商品の下書きを作成した後の画面。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-draft.png)
 
-![保存に失敗しても入力を保持し、再試行を案内する。](/assets/core/testing-acceptance/testing-products-failure.png)
+![保存に失敗しても入力を保持し、再試行を案内する。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-failure.png)
 
-![リクエストの待機中はボタンが無効になる。](/assets/core/testing-acceptance/testing-products-pending.png)
+![リクエストの待機中はボタンが無効になる。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-pending.png)
 
 ### cli：アプリケーションコマンド
 
@@ -446,11 +446,11 @@ await page.reload();
 await expect(row).toContainText('Published');
 ```
 
-![公開後に再読み込みしても Published のままになる。](/assets/core/testing-acceptance/testing-products-published.png)
+![公開後に再読み込みしても Published のままになる。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-published.png)
 
 読み取り専用アカウントには作成・公開の操作が表示されず、作成 API を直接呼んでも `403` になります。別のケースでは失敗と遅延を注入して、入力保持、再試行、送信中の状態を確認します。画面の状態は [client テスト](#clientコンポーネントの操作と状態)を参照してください。
 
-![読み取り専用アカウントは商品を閲覧できるが、作成・公開はできない。](/assets/core/testing-acceptance/testing-products-viewer.png)
+![読み取り専用アカウントは商品を閲覧できるが、作成・公開はできない。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-viewer.png)
 
 作成した商品は確認用に保持されるため、専用のテストインスタンスで実行してください。[ブラウザーテスト全体](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/playwright/products.test.ts)。
 

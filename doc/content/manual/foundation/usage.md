@@ -8,7 +8,7 @@ metaDescription: "Track team-wide AI consumption across Chat Agents, Coding Agen
 - **Team ledger**: **System settings › AI › Usage** (`/main/settings/usage`, with **Usage** and **Prices** tabs)
 - **Personal usage**: Regular members do not need admin permissions—they can view their own 30-day usage directly under **Personal settings › Agent** (`/main/me/agent`).
 
-![System settings › AI › Usage dashboard showing date and multi-dimensional filters, estimated cost and cache hit rate KPIs, daily trend chart, and per-agent breakdown](/assets/manual/foundation/agents/usage-dashboard.webp)
+![System settings › AI › Usage dashboard showing date and multi-dimensional filters, estimated cost and cache hit rate KPIs, daily trend chart, and per-agent breakdown](https://static-docs.nocobase.com/v3/manual/foundation/agents/usage-dashboard.webp)
 
 ## Multi-dimensional analytics and exports
 

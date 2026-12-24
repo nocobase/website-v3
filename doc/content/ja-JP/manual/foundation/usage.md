@@ -8,7 +8,7 @@ metaDescription: "NocoBase 3 で Chat Agent・Coding Agent・ナレッジベー�
 - **チーム全体台帳**：**システム設定 › AI › 利用量**（`/main/settings/usage`、**利用量** と **料金** の 2 タブ構成）
 - **個人利用量**：一般メンバーは管理権限なしで **個人設定 › Agent**（`/main/me/agent`）から自分の直近 30 日間の利用量を確認できます。
 
-![システム設定 › AI › 利用量ダッシュボード：期間・多次元フィルター、推定コストとキャッシュヒット率 KPI、日別推移グラフ、Agent 別集計表を表示](/assets/manual/foundation/agents/usage-dashboard.webp)
+![システム設定 › AI › 利用量ダッシュボード：期間・多次元フィルター、推定コストとキャッシュヒット率 KPI、日別推移グラフ、Agent 別集計表を表示](https://static-docs.nocobase.com/v3/manual/foundation/agents/usage-dashboard.webp)
 
 ## 多次元集計とレポート出力
 

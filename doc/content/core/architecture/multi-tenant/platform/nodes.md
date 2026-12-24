@@ -11,7 +11,7 @@ Nodes and instances are managed in the **Operations monitor**: the **Deployment 
 
 Open the **Operations monitor**. The **Deployment nodes** tab lists every node.
 
-![The Deployment nodes tab of the operations monitor: counts of nodes, nodes needing attention and hosted tenants at the top, each node's state and resources below.](/assets/core/multi-tenant/platform-ops-nodes.png)
+![The Deployment nodes tab of the operations monitor: counts of nodes, nodes needing attention and hosted tenants at the top, each node's state and resources below.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-nodes.png)
 
 - **Top summary cards**: total nodes, nodes needing attention, and hosted tenants and instances.
 - **Node list**: one row per node with state, instances, CPU, memory and disk, refreshed every minute. Filter by state, search by name or address, or sort by **Problems first** to bring nodes needing attention to the top. **Enter maintenance** is at the end of each row.
@@ -32,7 +32,7 @@ Below the state, the list shows the reason and duration, such as "Node offline �
 
 Click a node's name in the **Deployment nodes** list to open its details. At the top right you can **Set as default node**, **Enter maintenance**, or **Exit maintenance**; for remote nodes, the **⋯** menu also provides **Reconnect** and **Revoke credential**.
 
-![The details of Local Host: resource trend and capacity, instances on this node, collapsible node disk usage, and node information, with Enter maintenance at the top right.](/assets/core/multi-tenant/platform-node-detail.png)
+![The details of Local Host: resource trend and capacity, instances on this node, collapsible node disk usage, and node information, with Enter maintenance at the top right.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-node-detail.png)
 
 ### Resource trend and capacity
 
@@ -44,7 +44,7 @@ Click a node's name in the **Deployment nodes** list to open its details. At the
 
 While disk usage is healthy (below 85% with no open disk alert), **Node disk usage** stays collapsed to a one-line summary; click **Show top 5** to expand it. When disk usage is tight or a disk alert is open, it expands automatically so you can spot which tenants take the most space.
 
-![Node disk usage expanded automatically when disk is tight: top 5 hosted tenants ranked by local disk usage and 30-day growth.](/assets/core/multi-tenant/platform-node-disk-top5.png)
+![Node disk usage expanded automatically when disk is tight: top 5 hosted tenants ranked by local disk usage and 30-day growth.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-node-disk-top5.png)
 
 The table counts only data stored on the node itself (uploaded files and, when SQLite is used, the SQLite database), ordered largest first. Tenants on a separate PostgreSQL or MySQL server carry an **External** badge and are excluded from the ranking because their database does not use the node's disk. Click **View all by disk** to open the **Instances** tab sorted the same way.
 
@@ -131,7 +131,7 @@ For resource shortages during provisioning, see [When provisioning fails](create
 
 Use the **Instances** tab in the **Operations monitor** to browse, filter and operate all hosted instances, investigate offline or failed instances, and free memory when a node is full.
 
-![The Instances tab of the operations monitor, showing only Local Host's instances: node and state filters at the top, and the actions column fixed at the right of each row.](/assets/core/multi-tenant/platform-ops-instances.png)
+![The Instances tab of the operations monitor, showing only Local Host's instances: node and state filters at the top, and the actions column fixed at the right of each row.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-instances.png)
 
 ### View and filter instances
 
@@ -173,7 +173,7 @@ An instance cannot be stopped while an upgrade, backup or restore is in progress
 
 When a node lacks memory or has reached its running limit, clicking **Start** on a stopped instance or **Restart** on a failed instance in the **Instances** tab opens a dialog listing running instances on that node.
 
-![The dialog "Node Local Host has too little memory to start": the instances running on the node, each with Stop, and the start button.](/assets/core/multi-tenant/platform-ops-make-room.png)
+![The dialog "Node Local Host has too little memory to start": the instances running on the node, each with Stop, and the start button.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-make-room.png)
 
 1. Click **Stop** beside an unneeded instance, then **Confirm stop**. The row shows **Stopping…** (or **Waiting for approval** when approval is required) and disappears once stopped. Instances busy with another operation cannot be stopped.
 2. Click **Start “tenant name”**. The platform re-checks node capacity before starting so newly stopped instances are counted.

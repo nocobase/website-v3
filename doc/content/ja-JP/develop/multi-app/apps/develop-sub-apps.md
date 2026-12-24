@@ -25,7 +25,7 @@ APP_SERVER_HOST=0.0.0.0 APP_SERVER_PORT=13240 pnpm dev
 
 プラットフォーム資格情報がなければローカルログインを使います。配置済みインスタンスの SSO 秘密情報をソースや設定例へコピーしないでください。
 
-![子アプリをローカルで起動し、専用の管理者アカウントでログインします。](/assets/core/multi-app/hd-child-local-home.png)
+![子アプリをローカルで起動し、専用の管理者アカウントでログインします。](https://static-docs.nocobase.com/v3/core/multi-app/hd-child-local-home.png)
 
 ## デプロイ設定を初期化する
 
@@ -48,7 +48,7 @@ pnpm nocobase deploy doctor
 
 `doctor` は Node.js、設定、Main への接続、認可、ノード、既存アーカイブを確認します。未ビルドなら接続と認可の問題を先に解決し、ビルド後に再確認します。
 
-![プロジェクト CLI の認可を承認してから、ターミナルに戻ります。](/assets/core/multi-app/hd-cli-authorization.png)
+![プロジェクト CLI の認可を承認してから、ターミナルに戻ります。](https://static-docs.nocobase.com/v3/core/multi-app/hd-cli-authorization.png)
 
 ## ノードとインスタンスを指定する
 
@@ -103,7 +103,7 @@ pnpm nocobase deploy instance create dev --plan <planId> --yes --wait
 
 実行後は `instance status dev` と実際のアプリでログイン・業務機能を確認します。承認待ちや結果不明は成功ではありません。
 
-![デプロイ記録でインスタンス、バージョン、ノード、完了した操作を確認します。](/assets/core/multi-app/hd-deployment-detail.png)
+![デプロイ記録でインスタンス、バージョン、ノード、完了した操作を確認します。](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-detail.png)
 
 ## バージョン更新と設定同期
 

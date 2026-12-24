@@ -27,12 +27,12 @@ metaDescription: 了解 NocoBase 文件存储支持的本地磁盘、S3 兼容�
 
 打开 **系统设置 › 文件存储**（`/main/settings/file-storage`），管理员可以只读巡检当前已配置的存储磁盘和正在使用存储的业务功能（页面仅显示脱敏位置摘要，不暴露密钥明文）：
 
-![系统设置 › 文件存储的存储页签：查看已配置的存储磁盘、可见性、单文件上限与连通性检查入口](/assets/manual/foundation/file-storage-disks-zh.webp)
+![系统设置 › 文件存储的存储页签：查看已配置的存储磁盘、可见性、单文件上限与连通性检查入口](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-disks-zh.webp)
 
 - **存储与连通性检查**：查看各磁盘的可见性、单文件上限、使用方数量与配置来源；点击 **检查** 或 **检查全部磁盘**，服务端会在 `nocobase-check/` 目录内依次执行「写入测试文件 → 读回校验 → 生成下载链接 → 清理测试文件」四步实测，不触碰任何业务文件，检查记录写入[审计日志](audit-logs.md)。
 - **使用方盘点**：切换到 **使用方** 页签，可一目了然核对哪些插件和业务模块登记了文件表、写入哪个磁盘、走私有鉴权还是公开链接，以及当前文件数与总大小。
 
-![系统设置 › 文件存储的使用方页签：盘点各业务模块的文件表、目标磁盘与下载权限](/assets/manual/agent/verify-file-storage-zh.webp)
+![系统设置 › 文件存储的使用方页签：盘点各业务模块的文件表、目标磁盘与下载权限](https://static-docs.nocobase.com/v3/manual/agent/verify-file-storage-zh.webp)
 
 ## 日常运维边界
 

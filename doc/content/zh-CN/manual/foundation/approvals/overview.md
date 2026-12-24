@@ -5,7 +5,7 @@ metaDescription: "了解 NocoBase 3 审批体系（社区版与专业版）：�
 
 NocoBase 3 内置企业级**审批**能力：支持自带表单并与业务数据联动、按组织架构与业务条件动态流转、各节点字段权限在服务端强校验，流程按版本管理，发布新版本后，正在进行中的审批单会继续按原版本走完，互不影响。
 
-![系统设置 › 审批管理流程设计器：展示当前生效版本、问 Agent、模拟提交、按折扣率分流的画布以及审批人与表决规则配置](/assets/manual/foundation/approvals-designer-zh.webp)
+![系统设置 › 审批管理流程设计器：展示当前生效版本、问 Agent、模拟提交、按折扣率分流的画布以及审批人与表决规则配置](https://static-docs.nocobase.com/v3/manual/foundation/approvals-designer-zh.webp)
 
 ## 三种搭建与交付方式
 

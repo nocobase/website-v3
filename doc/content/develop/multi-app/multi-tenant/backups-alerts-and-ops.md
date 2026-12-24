@@ -27,7 +27,7 @@ The platform time zone is first taken from the server. When the server uses UTC,
 
 Platform backups are set up in **System settings → Backup**. They back up the platform's database and files, but not version packages or the data of tenant applications.
 
-![Platform backup settings: the daily backup time, retention and storage location, with recent backups below.](/assets/core/multi-tenant/platform-settings-backup.png)
+![Platform backup settings: the daily backup time, retention and storage location, with recent backups below.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-settings-backup.png)
 
 1. Operations lists the storage locations allowed for backups in `platformBackup.disks` in the platform's `config.yml` (names of private disks under `drive.disks`). Until then, the settings page offers no storage location.
 2. Turn on **Back up the platform every day**, choose the backup time, the retention (1 to 365 days), and the storage location, then save. Choose a time early in the morning, outside working hours.
@@ -45,7 +45,7 @@ By default, hosted tenants are backed up automatically every day at 03:00 (platf
 
 When a tenant needs a different time or retention, click **Adjust policy** in the **Backup & restore** tab of its details and change the backup time and retention (1 to 365 days). This only affects that tenant; after shortening the retention, backups that are now too old are cleaned up immediately. You can later choose to use the platform policy again.
 
-![The Backup & restore tab: backup policy, backup list and recent operations.](/assets/core/multi-tenant/platform-tenant-backup.png)
+![The Backup & restore tab: backup policy, backup list and recent operations.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-backup.png)
 
 **Back up now and restore**
 
@@ -87,7 +87,7 @@ Every minute the platform checks instances, nodes, resources, licenses, and back
 
 ### View and handle alerts
 
-![The Alerts tab: today's summary and the alert list on the left, alert settings and silences on the right.](/assets/core/multi-tenant/platform-ops-alerts.png)
+![The Alerts tab: today's summary and the alert list on the left, alert settings and silences on the right.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-alerts.png)
 
 **Today** at the top left summarizes the day's alerts and groups those with the same cause into one event, for example "Today's 6 alerts are actually 1 event": when a node is unavailable, the offline alerts of its instances are grouped under the node alert instead of notifying once per instance.
 
@@ -118,7 +118,7 @@ The list below can be filtered by level, type, and status:
 
 The card on the right of the **Alerts** tab shows the current alert recipients, escalation, and thresholds. Click **Edit** on the card to open the alert settings:
 
-![Alert settings: recipients, notifying again when unhandled, alert rules and silences.](/assets/core/multi-tenant/platform-alert-settings.png)
+![Alert settings: recipients, notifying again when unhandled, alert rules and silences.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-alert-settings.png)
 
 - **Alert recipients**: choose the platform users who receive alerts. New alerts arrive as in-app messages; when an email rule is configured in notifications, an email is sent as well. Without recipients, alerts are only recorded in the list.
 - **Notify again when unhandled**: when turned on, a critical alert that nobody handles within the set time (30 minutes by default) is sent to the chosen owner.
@@ -156,7 +156,7 @@ For many people at once, **Import** a CSV file; download the template first.
 
 Accounts without a platform role cannot enter the platform. Customer accounts that only sign in to tenant applications as tenant administrators do not need a platform role; the **Administered tenants** column of the list shows which tenants each one is responsible for.
 
-![The account list: the provider's super administrator and a customer account without a platform role that only acts as a tenant administrator.](/assets/core/multi-tenant/platform-accounts.png)
+![The account list: the provider's super administrator and a customer account without a platform role that only acts as a tenant administrator.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-accounts.png)
 
 Click **Edit** on a row to open the account details. Unlock, reset password, reset two-step verification, disable, and enable are in the **⋯** menu at the end of the row, and also at the top right of the account details. When someone leaves the team, disable their account to stop them from signing in to the platform and every tenant.
 
@@ -186,7 +186,7 @@ A role has two parts:
 
 For example, the support person responsible for Northwind Research Lab gets the **Customer support** role with **Specific tenants** as the scope, and Northwind Research Lab selected.
 
-![The Customer support role: menus and operations at the top, the tenants it may operate on below.](/assets/core/multi-tenant/platform-role-scope.png)
+![The Customer support role: menus and operations at the top, the tenants it may operate on below.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-role-scope.png)
 
 The **Check by person** tab shows the permissions a person ends up with.
 
@@ -197,7 +197,7 @@ A role's tenant range applies to every tenant operation: opening a tenant outsid
 - **Platform overview**: a daily briefing and to-dos, such as failed provisioning, offline instances, and tenants about to expire, plus shortcuts to create tenants and run batch upgrades.
 - **Logs**: sign-in and operation logs, kept for 180 days. You can filter by describing the record you want in a sentence, and export the results.
 
-![Platform overview: today's briefing, to-dos and shortcuts.](/assets/core/multi-tenant/platform-dashboard.png)
+![Platform overview: today's briefing, to-dos and shortcuts.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-dashboard.png)
 
 ### Platform settings
 

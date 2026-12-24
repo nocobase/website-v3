@@ -22,7 +22,7 @@ Your credentials are kept only on the server. Mailboxes sync every minute.
 
 **Communication › Mailboxes** is a complete mailbox, with folders, search, drafts, signatures, templates and labels. The number beside it in the menu is your unread mail.
 
-![The mailbox page showing the inbox of a connected account](/assets/apps/crm/mail.webp)
+![The mailbox page showing the inbox of a connected account](https://static-docs.nocobase.com/v3/apps/crm/mail.webp)
 
 ## Mail on a record
 
@@ -32,7 +32,7 @@ The **Mail** tab of a lead, contact, company or opportunity lists the mail you e
 - a company: mail with its contacts, and mail with addresses at its website's domain (except the domains of public mail services);
 - an opportunity: mail with its contacts; when the opportunity has no contacts, mail with its company's contacts.
 
-![An opportunity's Mail tab showing the mail exchanged with its contacts](/assets/apps/crm/deal-mail.webp)
+![An opportunity's Mail tab showing the mail exchanged with its contacts](https://static-docs.nocobase.com/v3/apps/crm/deal-mail.webp)
 
 After your own mail, the tab also lists the record's mail held in colleagues' mailboxes, as summaries only: only the mailbox's owner can open them. Exchanges also appear on the record's timeline, and each exchange of mail counts as contact with the customer.
 

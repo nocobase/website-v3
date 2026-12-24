@@ -298,7 +298,7 @@ if (filter === false) {
 - The generated condition always applies to the `departmentId` field and is meant for your own collections in the main database.
 - It returns `false` for system users; if reading department data fails, it throws instead of falling back to all records.
 
-![DepartmentFilterTree to the left of the contract list, with Quality Assurance selected and Include sub-departments turned off; the list shows only that department's one contract](/assets/manual/foundation/departments/19-contract-filter-tree.png)
+![DepartmentFilterTree to the left of the contract list, with Quality Assurance selected and Include sub-departments turned off; the list shows only that department's one contract](https://static-docs.nocobase.com/v3/manual/foundation/departments/19-contract-filter-tree.png)
 
 **Done when**: selecting QA with **Include sub-departments** turned off lists only QA's contracts; for the same user, the contracts returned with `scope: 'mineAndBelow'` match what the role returns with **My departments and subdepartments**; and a user with no membership gets an empty list.
 
@@ -372,9 +372,9 @@ Put department and member management right in the HR workspace so people don't h
 | `DepartmentName` | `id`, `mode?: 'name' \| 'path'` | Show a department's name or path by id; deleted departments are marked as deleted; requests in the same render cycle are batched |
 | `useMyDepartments()` | Returns `{ data, loading }` | The current user's departments, primary first |
 
-![The people picker on the department management page (`data='management'`): browse by Everyone, Unassigned and the department tree; people passed in disabledUserIds are greyed out with the reason (here, Already in this department); the selected people are summarized at the bottom](/assets/manual/foundation/departments/10-choose-people.png)
+![The people picker on the department management page (`data='management'`): browse by Everyone, Unassigned and the department tree; people passed in disabledUserIds are greyed out with the reason (here, Already in this department); the selected people are summarized at the bottom](https://static-docs.nocobase.com/v3/manual/foundation/departments/10-choose-people.png)
 
-![The default business people picker (`data='business'`) in the contract form, "Choose reviewers": on the left, Everyone without counts and the department tree, with no Unassigned; at the top right, Select all 20; Alex Chen and Daniel Kim are checked](/assets/manual/foundation/departments/20-business-people-picker.png)
+![The default business people picker (`data='business'`) in the contract form, "Choose reviewers": on the left, Everyone without counts and the department tree, with no Unassigned; at the top right, Select all 20; Alex Chen and Daniel Kim are checked](https://static-docs.nocobase.com/v3/manual/foundation/departments/20-business-people-picker.png)
 
 **Embedded pages**: `DepartmentMembersPage` and `DepartmentJobTitlesPage` take no props. They check `department.read` / `manage` internally and show a no-access state when the user lacks permission.
 
@@ -472,7 +472,7 @@ The import never returns the `REPORTING_CYCLE` error of ordinary saves (`metadat
 
 Each item in `issues` is `{ sheet, row, column, value, code, params }`, and `code` includes `REQUIRED`, `USER_NOT_FOUND`, `USER_NOT_ELIGIBLE`, `PATH_INVALID`, `PATH_DUPLICATED`, `PARENT_NOT_FOUND`, `DEPARTMENT_NOT_FOUND`, `DUPLICATE_ROW`, `KIND_INVALID`, `MULTIPLE_PRIMARY`, `JOB_TITLE_NAME_INVALID`, `JOB_TITLE_DISABLED`, `HEAD_INVALID`, `DATE_INVALID`, `PARENT_ROW_INVALID` and `REPORTING_CYCLE`. The error table in the interface maps one-to-one to these fields:
 
-![The error table in the import panel: the Sheet, Row, Column, Content and Problem columns correspond to the issues fields returned by the validate API](/assets/manual/foundation/departments-pro/03-import-errors.png)
+![The error table in the import panel: the Sheet, Row, Column, Content and Problem columns correspond to the issues fields returned by the validate API](https://static-docs.nocobase.com/v3/manual/foundation/departments-pro/03-import-errors.png)
 
 **Done when**: with problems, the validate API returns `valid: false` and the problem list, and the data is unchanged; after the fixes, running the import adds the new departments to the department tree, and `summary` matches the validation.
 

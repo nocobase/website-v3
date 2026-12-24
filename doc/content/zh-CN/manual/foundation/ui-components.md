@@ -7,7 +7,7 @@ metaDescription: "了解 NocoBase 3 官方 UI 组件库（NocoBase UI Library）
 
 - **在线预览**：访问 **[ui.nocobase.com](https://ui.nocobase.com/)**，可在桌面、平板、手机视口及浅/深色主题下直接交互体验每个组件与业务区块。
 
-![NocoBase UI Library 在线组件库预览，左侧列出 Agents、审批、认证、权限、数据表格等业务组件分类，顶部提供安装命令与多端视口切换](/assets/manual/foundation/ui-library-overview.webp)
+![NocoBase UI Library 在线组件库预览，左侧列出 Agents、审批、认证、权限、数据表格等业务组件分类，顶部提供安装命令与多端视口切换](https://static-docs.nocobase.com/v3/manual/foundation/ui-library-overview.webp)
 
 ## 与默认模板的关系
 
@@ -18,7 +18,7 @@ metaDescription: "了解 NocoBase 3 官方 UI 组件库（NocoBase UI Library）
 - **基础组件与主题变量**：完整的 shadcn 基础组件（按钮、输入框、表单、对话框等）以及与[外观](appearance.md)联动的浅/深色主题变量。
 - **预置组件源与 MCP**：模板已配置好官方 `@nocobase` 组件源、Skills 与 shadcn MCP 服务，Coding Agent 开箱即可检索并安装更多业务区块。
 
-![默认模板与 UI 组件库组装出的销售订单业务页面，统一承载导航、筛选栏、数据表格、状态标签与操作入口](/assets/manual/start/first-feature-orders-zh.webp)
+![默认模板与 UI 组件库组装出的销售订单业务页面，统一承载导航、筛选栏、数据表格、状态标签与操作入口](https://static-docs.nocobase.com/v3/manual/start/first-feature-orders-zh.webp)
 
 由于外框、骨架和业务区块都以标准源码保存在项目中，默认布局只是起步形态——需要修改样式、改用顶部导航或按 HTML 原型重做页面时，直接告诉 Coding Agent 即可。
 

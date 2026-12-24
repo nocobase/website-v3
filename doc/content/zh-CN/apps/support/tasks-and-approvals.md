@@ -19,7 +19,7 @@ description: 把工单上需要同事完成的事交给任务，并让任务跟�
 
 默认情况下，客服可以新建任务，并处理自己负责或创建的任务；主管可以处理和删除所有任务。
 
-![任务列表，显示我负责的任务及其截止时间和关联工单](/assets/apps/support/zh-CN/tasks.webp)
+![任务列表，显示我负责的任务及其截止时间和关联工单](https://static-docs.nocobase.com/v3/apps/support/zh-CN/tasks.webp)
 
 ## 跟随外部事项
 

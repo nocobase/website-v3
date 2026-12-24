@@ -5,7 +5,7 @@ description: NocoSupport's ticket views, filters and sorting, the five ticket st
 
 Tickets are the center of NocoSupport: a question a customer sends from any channel becomes a ticket, and everything after it, the messages, notes, tasks and approvals, hangs on that ticket. To work on a ticket, see [Working on a ticket](ticket-page.md).
 
-![The ticket list with a ticket open on the right, its timeline showing triage changes, an investigation note and the summary](/assets/apps/support/tickets.webp)
+![The ticket list with a ticket open on the right, its timeline showing triage changes, an investigation note and the summary](https://static-docs.nocobase.com/v3/apps/support/tickets.webp)
 
 ## Ticket views
 

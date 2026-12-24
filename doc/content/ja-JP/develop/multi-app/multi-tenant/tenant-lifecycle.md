@@ -20,7 +20,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 
 たとえば、Northwind Research Lab の管理者 Lena Park に、ユーザー名 `northwind_admin` のアカウントを作成します。
 
-![New account：氏名、メールアドレス、ユーザー名を入力し、プラットフォームのロールは空のままにします。](/assets/core/multi-tenant/platform-account-create.png)
+![New account：氏名、メールアドレス、ユーザー名を入力し、プラットフォームのロールは空のままにします。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-account-create.png)
 
 ### テナントを作成する
 
@@ -30,7 +30,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 
 基本情報は **Application & deployment**、**Customer information**、および（プラットフォームでホストする場合）**Database** のカードに分かれています。
 
-![ステップ 1：基本情報。](/assets/core/multi-tenant/platform-tenant-basic.png)
+![ステップ 1：基本情報。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-basic.png)
 
 | 項目 | 入力内容 |
 | --- | --- |
@@ -48,7 +48,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 - 外部データベースには空のデータベースを事前に作成しておきます。プラットフォームはデータベースを作成も削除もせず、2 つのテナントで 1 つのデータベースを共有することもできません。
 - プラットフォームのバックアップは SQLite、PostgreSQL、MySQL のみに対応しており、PostgreSQL と MySQL ではデプロイノードに対応するバックアップツールも必要です。不足している場合はページに表示されます。それ以外のデータベースでは、日常のバックアップもアップグレード前のバックアップも各自で行う必要があります。[自分でバックアップするテナント](backups-alerts-and-ops.md#自分でバックアップするテナント)を参照してください。
 
-![PostgreSQL を選択したときのデータベース接続フォーム。](/assets/core/multi-tenant/platform-tenant-database.png)
+![PostgreSQL を選択したときのデータベース接続フォーム。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-database.png)
 
 **デプロイノードを選ぶ**
 
@@ -69,7 +69,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 | Isolated from the outside | 既定でオンです。オンのままにすることをおすすめします。テストテナントは実在の人に SMS、メール、Feishu、WeCom の通知を送らず、連携する外部システムを呼び出さず、定期的なリマインダーもすべて止めます。選んだバージョンが対応している必要があり、セルフホストのテナントではオンにできません |
 | Delete when expired | 一時的に試すだけで残さない場合にオンにします。期限切れ時にテナントがインスタンスとデータごと削除され、元に戻せません。オフの場合は期限切れ後に **Expired** となり、データは残ります |
 
-![用途を Test にすると表示される独立したテストテナント設定カードと折りたたまれた顧客情報。](/assets/core/multi-tenant/platform-tenant-test-options.png)
+![用途を Test にすると表示される独立したテストテナント設定カードと折りたたまれた顧客情報。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-test-options.png)
 
 本番テナントの設定をもとにテストテナントを作る場合は、そのテナントの詳細から作成できます。[本番テナントからテストテナントを作成する](#本番テナントからテストテナントを作成する)を参照してください。
 
@@ -79,7 +79,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 
 よく一緒に販売するポータルは、事前に[よく使う組み合わせを設定](publish-versions.md#よく使う組み合わせを設定する)しておきます。**Apply a common combination** で組み合わせを選ぶと、ポータルとユーザー数がまとめて入力され、その後も調整できます。組み合わせのうち、バージョンに含まれないポータルは選択されません。
 
-![ステップ 2：ポータルを選択し、ライセンスを設定します。](/assets/core/multi-tenant/platform-tenant-portals.png)
+![ステップ 2：ポータルを選択し、ライセンスを設定します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-portals.png)
 
 同じステップでライセンスを設定します。
 
@@ -97,7 +97,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 2. ドロップダウンでテナント管理者にするプラットフォームアカウントを選択し、**Add administrator** をクリックします。1 人以上が必要で、複数人を指定できます。
 3. 一覧には操作中の自分のプラットフォームアカウント（**You** と表示）が既定で含まれます。この顧客を担当しない場合は **Remove** をクリックします。
 
-![ステップ 3：プラットフォームサインインをオンにし、テナント管理者を設定します。](/assets/core/multi-tenant/platform-tenant-create-admins.png)
+![ステップ 3：プラットフォームサインインをオンにし、テナント管理者を設定します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-create-admins.png)
 
 **ステップ 4：確認**
 
@@ -115,7 +115,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 
 すべて完了すると、ページ上部に **Provisioning complete** と表示され、テナントの状態は **Running**、ライセンスは適用済みになります。ローカルノードでは、1 つのテナントの開通に約 1 分かかります。
 
-![開通完了後のテナント詳細。5 つのステップがすべて完了し、インスタンスが稼働し、ライセンスが適用されています。](/assets/core/multi-tenant/platform-tenant-provisioned.png)
+![開通完了後のテナント詳細。5 つのステップがすべて完了し、インスタンスが稼働し、ライセンスが適用されています。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-provisioned.png)
 
 **License & portals** タブで選択したポータルがすべて利用可能になっていることを確認してから、アクセス URL をテナント管理者に伝えます。
 
@@ -133,11 +133,11 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 
 開通完了の通知にある **Open app**、またはテナント詳細の **Basic information** にあるアクセスアドレスをクリックすると、テナントアプリのサインインページが開きます。プラットフォームサインインがオンのテナントでは、ページ下部に **Sign in with platform account** が表示されます。
 
-![テナントアプリのサインインページ。](/assets/core/multi-tenant/tenant-sign-in.png)
+![テナントアプリのサインインページ。](https://static-docs.nocobase.com/v3/core/multi-tenant/tenant-sign-in.png)
 
 テナント管理者がこれをクリックし、プラットフォームのサインインページで自分のプラットフォームアカウントとパスワードを入力すると、テナントアプリのワークベンチに戻ります。この方法で初めてサインインしたとき、自動的にテナントアプリの管理者になります。
 
-![テナント管理者の初回サインイン後のワークベンチ。ライセンスされたポータル、ライセンスの残り日数、ユーザー数が表示されます。](/assets/core/multi-tenant/tenant-workbench.png)
+![テナント管理者の初回サインイン後のワークベンチ。ライセンスされたポータル、ライセンスの残り日数、ユーザー数が表示されます。](https://static-docs.nocobase.com/v3/core/multi-tenant/tenant-workbench.png)
 
 以降、従業員のアカウント、ロール、ポータルの権限はテナント管理者がテナントアプリで管理し、プラットフォームは関与しません。
 
@@ -166,7 +166,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 
 テナント詳細の **Provisioning progress** に、失敗したステップと原因が表示されます。**Deployment log** をクリックするとデプロイのログ全体を確認でき、プラットフォームアシスタントを設定している場合は **Diagnose** で失敗の原因を分析させることもできます。原因を取り除いてから **Retry from the failed step** をクリックすると、プラットフォームは失敗したステップから再開し、作成済みのインスタンスをそのまま使います。インスタンスが重複して作成されることも、データが削除されることもありません。
 
-![開通に失敗したテナント。Provisioning progress に失敗したステップと原因が表示され、その下に Retry from the failed step、Diagnose、Deployment log があります。](/assets/core/multi-tenant/platform-tenant-failed.png)
+![開通に失敗したテナント。Provisioning progress に失敗したステップと原因が表示され、その下に Retry from the failed step、Diagnose、Deployment log があります。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-failed.png)
 
 インスタンスの作成前にデータベース接続で失敗した場合は、**Change database connection** で接続情報とパスワードを入力し直してから、開通を再試行できます。
 
@@ -194,7 +194,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 
 プラットフォームのアシスタントを設定している場合は、テナントを選択して **Write renewal reminders** をクリックすると、アシスタントがテナントごとにリマインダーを下書きします。受信者を確認してから送信します。
 
-![テナント詳細の概要。基本情報、ライセンスの概要、インスタンスの状態。](/assets/core/multi-tenant/platform-tenant-overview.png)
+![テナント詳細の概要。基本情報、ライセンスの概要、インスタンスの状態。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-overview.png)
 
 詳細ページの右上によく使う操作があります：**Enter tenant (read-only)**、**Renew**、**Suspend tenant**、そして **More** の中の **New test tenant**。**Overview** では **License summary** に **Tenant administrator** と **Initial administrator** が別々の行で表示され、**Instance** では新しいリリースがある場合にバージョンの横に **Upgrade to vX** が表示されます。下の各タブで次の内容を管理します。
 
@@ -228,7 +228,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 - **選択を解除**すると、アクセス権が取り消されます。ポータルはアンインストールされず、データは保持されます。再度選択すれば元に戻ります。
 - **Apply a common combination**：[よく使う組み合わせ](publish-versions.md#よく使う組み合わせを設定する)を選ぶと、ポータルとユーザー数が組み合わせの設定に置き換わります。確定する前に、追加されるポータルと取り消されるポータルが一覧表示されます。
 
-![Adjust portals：ライセンスするポータルを選択し、変更内容を確認してから発行します。](/assets/core/multi-tenant/platform-tenant-adjust-portals.png)
+![Adjust portals：ライセンスするポータルを選択し、変更内容を確認してから発行します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-adjust-portals.png)
 
 確認したら **Issue and deliver** をクリックします。選択できるのは、テナントの現在のバージョンに含まれるポータルだけです。新しいポータルが上位のバージョンにある場合は、先に[テナントをアップグレード](#テナントのアップグレード)してください。
 
@@ -242,7 +242,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 
 詳細ページの右上または **License & portals** タブで **Renew** をクリックし、新しい有効期限を選択して（**+1 year** などのショートカットも使えます）、**Renew and issue license** をクリックします。
 
-![更新のダイアログ。新しい有効期限を選択します。](/assets/core/multi-tenant/platform-tenant-renew.png)
+![更新のダイアログ。新しい有効期限を選択します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-renew.png)
 
 ライセンスの期限が切れてもサインインは禁止されませんが、テナントは読み取り専用になります。従業員はデータを閲覧できますが、追加や変更はできません。ポータルとデータは保持され、更新すると通常どおり使えるようになります。
 
@@ -258,7 +258,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 
 反映を確認するには、**License & portals** タブを開き、**Issued** と **applied** の後のリビジョン番号（r3 など）を比べます。同じであれば、テナントは最新のライセンスを使っています。いつまでも異なる場合は、まずインスタンスが稼働しているかを確認してください。
 
-![テナント詳細の License & portals タブ。上が現在のライセンス、下がポータルのライセンスです。](/assets/core/multi-tenant/platform-tenant-license.png)
+![テナント詳細の License & portals タブ。上が現在のライセンス、下がポータルのライセンスです。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-license.png)
 
 インスタンスが一時的にプラットフォームに接続できない場合、テナントは前回のライセンスで最長 1 時間動作し続けます。7 日以上同期していない場合は「ライセンス未同期」の[アラート](backups-alerts-and-ops.md#アラートと通知の設定)が発生します。
 
@@ -268,7 +268,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 
 **Tenant administrators** タブで、プラットフォームアカウントから追加する人を選んで **Add administrator** をクリックし、最後に **Save administrators** をクリックします。
 
-![Tenant administrators タブ。](/assets/core/multi-tenant/platform-tenant-admins.png)
+![Tenant administrators タブ。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-admins.png)
 
 - 新しい管理者は、プラットフォームアカウントで初めてテナントアプリにサインインしたときに、テナントアプリの管理者ロールを自動で取得します。
 - 管理者を削除すると、約 30 秒以内にプラットフォームはそのアカウントの管理者ロールを取り消し、プラットフォームサインインを無効にします。顧客がテナントアプリでこのアカウントに別途割り当てたロールには影響しません。
@@ -313,7 +313,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 1. **Apps & versions** を開き、対象バージョンを選択して **Tenants** タブに切り替えます。テナントは件数付きの 4 つのビューに分かれます：**Upgradable**、**Cannot upgrade yet**（停止中・オフラインなどの理由と対処へのリンクを表示。解消すると自動で **Upgradable** に移動します）、**In use**、**Self-hosted**。削除済みのテナントは一覧に含まれません。
 2. **Upgradable** でアップグレードするテナントを選択し、**Upgrade selected tenants** をクリックしてアップグレードシートを開きます。
 
-![バージョン詳細の Tenants タブ。Upgradable・Cannot upgrade yet・In use ビューとアップグレード対象の選択。](/assets/core/multi-tenant/platform-upgrade-tenants.png)
+![バージョン詳細の Tenants タブ。Upgradable・Cannot upgrade yet・In use ビューとアップグレード対象の選択。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-tenants.png)
 
 **テナント詳細から個別にアップグレードする**
 
@@ -321,7 +321,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 
 アップグレードシートで対象テナント、**Before upgrading** の確認事項、**Update notes** を確認し、**Start upgrade** をクリックします。テナントは順番に 1 つずつアップグレードされ、ページを離れずにシート内で進行状況の確認や失敗時の再試行ができます。シートを閉じても実行中のアップグレードは止まらず、進行状況と結果は **Upgrade records** に残ります。
 
-![アップグレードシート：対象テナント、アップグレード前の確認事項、更新内容を確認して開始します。](/assets/core/multi-tenant/platform-upgrade-sheet.png)
+![アップグレードシート：対象テナント、アップグレード前の確認事項、更新内容を確認して開始します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-sheet.png)
 
 > [!NOTE]
 > 新規のアップグレードでは段階的なアップグレード計画は提供されなくなりました。以前に作成された未完了の計画は、閉じるまでバージョン詳細に表示されます。
@@ -342,7 +342,7 @@ metaDescription: 本番・テスト・セルフホストのテナントを開通
 
 進行状況はアップグレードシートだけでなく、**Apps & versions** の **Upgrade records** タブでも確認でき、テナントごとの結果、所要時間、詳細ログ、ロールバックの入口が表示されます。
 
-![Upgrade records：各テナントの結果、所要時間、ログとロールバックの入口。](/assets/core/multi-tenant/platform-upgrade-record.png)
+![Upgrade records：各テナントの結果、所要時間、ログとロールバックの入口。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-record.png)
 
 - **アップグレードの失敗**：プラットフォームはアップグレード前のバックアップでテナントを元のバージョンとデータに復元します。他のテナントには影響しません。自分でバックアップするテナントは自動で復元されないため、外部バックアップから復元してください。原因に対処してから、アップグレードシートまたは **Upgrade records** で **Retry** をクリックするか、**Retry N failed tenants** でまとめて再試行します。
 - **復元の失敗**：インスタンスを確認してから **Retry restore** をクリックします。同じアップグレード前のバックアップを使うため、そのバックアップ以降に書き込まれたデータは失われます。

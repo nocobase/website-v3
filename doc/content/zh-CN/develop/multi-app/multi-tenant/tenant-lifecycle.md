@@ -20,7 +20,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 
 例如，为北风实验室的管理员 Lena Park 创建用户名为 `northwind_admin` 的账号。
 
-![新建账号：填写姓名、邮箱和用户名，平台角色留空即可。](/assets/core/multi-tenant/platform-account-create.png)
+![新建账号：填写姓名、邮箱和用户名，平台角色留空即可。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-account-create.png)
 
 ### 新建租户
 
@@ -30,7 +30,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 
 基本信息分为**应用与部署**、**客户信息**和**数据库**（平台托管时）几个卡片分区。
 
-![第一步：基本信息。](/assets/core/multi-tenant/platform-tenant-basic.png)
+![第一步：基本信息。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-basic.png)
 
 | 字段 | 怎么填 |
 | --- | --- |
@@ -48,7 +48,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 - 外部数据库需要提前建好空库。平台不会创建或删除数据库，两个租户也不能共用同一个库。
 - 平台备份只支持 SQLite、PostgreSQL 和 MySQL，PostgreSQL 和 MySQL 还需要部署节点安装对应的备份工具，缺少时页面会提示。选择其他数据库时，日常备份和升级前的备份都需要自行完成，见[需要自行备份的租户](backups-alerts-and-ops.md#需要自行备份的租户)。
 
-![选择 PostgreSQL 时的数据库连接表单。](/assets/core/multi-tenant/platform-tenant-database.png)
+![选择 PostgreSQL 时的数据库连接表单。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-database.png)
 
 **选择部署节点**
 
@@ -69,7 +69,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 | 对外隔离 | 默认开启，建议保持。开启后，测试租户不会给真实的人发短信、邮件、飞书或企业微信通知，不调用对接的外部系统，定时提醒也全部停用。需要所选版本支持；私有部署的租户不能开启 |
 | 到期后自动删除 | 只是临时试一下、用完就不要的，开启它：到期时租户连同实例和数据一起删除，不能恢复。关闭时，到期后租户变为「已过期」，数据保留 |
 
-![用途选为「测试」后，基本信息里出现的独立测试租户设置卡片及折叠后的客户信息。](/assets/core/multi-tenant/platform-tenant-test-options.png)
+![用途选为「测试」后，基本信息里出现的独立测试租户设置卡片及折叠后的客户信息。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-test-options.png)
 
 要按某个正式租户的配置开一个测试租户，可以从那个租户的详情里直接新建，见[从正式租户新建测试租户](#从正式租户新建测试租户)。
 
@@ -79,7 +79,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 
 经常一起售卖的几个门户，可以提前[配置常用组合](publish-versions.md#配置常用组合)。在**按常用组合带出**中选择组合，门户和用户数会按组合填好，仍可以再调整。组合中有当前版本不包含的门户时，只勾选版本里有的。
 
-![第二步：勾选门户并设置授权。](/assets/core/multi-tenant/platform-tenant-portals.png)
+![第二步：勾选门户并设置授权。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-portals.png)
 
 在同一步设置授权：
 
@@ -97,7 +97,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 2. 在下拉框中选择要做租户管理员的平台账号，点击**添加管理员**。至少一人，可以多人。
 3. 名单里默认有当前操作的平台账号（界面上标注「你」），不负责管理这个客户时，点击**移除**。
 
-![第三步：开启平台登录，设置租户管理员。](/assets/core/multi-tenant/platform-tenant-create-admins.png)
+![第三步：开启平台登录，设置租户管理员。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-create-admins.png)
 
 **第四步：确认开通**
 
@@ -115,7 +115,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 
 全部完成后，页面顶部显示“开通完成”，租户状态为**运行中**，许可证显示为已生效。在本地节点上开通一个租户大约需要 1 分钟。
 
-![开通完成后的租户详情：五个步骤都已完成，实例运行中，许可证已生效。](/assets/core/multi-tenant/platform-tenant-provisioned.png)
+![开通完成后的租户详情：五个步骤都已完成，实例运行中，许可证已生效。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-provisioned.png)
 
 在**授权与门户**页签确认所选门户都显示为可用，再把访问地址告诉租户管理员。
 
@@ -133,11 +133,11 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 
 点击开通完成提示中的**进入应用**，或租户详情「基本信息」中的访问地址，进入租户应用的登录页。开启了平台登录的租户，登录页下方会有**使用平台账号登录**。
 
-![租户应用的登录页。](/assets/core/multi-tenant/tenant-sign-in.png)
+![租户应用的登录页。](https://static-docs.nocobase.com/v3/core/multi-tenant/tenant-sign-in.png)
 
 租户管理员点击它，在平台登录页输入自己的平台账号和密码，就会回到租户应用的工作台。第一次这样登录时，会自动成为租户应用的管理员。
 
-![租户管理员第一次登录后看到的工作台：已授权的门户、授权剩余天数和用户数。](/assets/core/multi-tenant/tenant-workbench.png)
+![租户管理员第一次登录后看到的工作台：已授权的门户、授权剩余天数和用户数。](https://static-docs.nocobase.com/v3/core/multi-tenant/tenant-workbench.png)
 
 之后，员工账号、角色和门户权限都由租户管理员在租户应用里管理，平台端不再参与。
 
@@ -166,7 +166,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 
 租户详情的「开通进度」会标出失败的步骤和原因。点击**部署日志**查看这次部署的完整日志；配置了平台助手时，还可以点击**诊断**，让助手分析失败原因。排除原因后点击**从失败步骤重试**：平台会从失败的步骤继续，沿用已经创建的实例，不会重复创建，也不会删除数据。
 
-![开通失败的租户：开通进度标出失败的步骤和原因，下方是从失败步骤重试、诊断和部署日志。](/assets/core/multi-tenant/platform-tenant-failed.png)
+![开通失败的租户：开通进度标出失败的步骤和原因，下方是从失败步骤重试、诊断和部署日志。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-failed.png)
 
 如果在创建实例之前就因数据库连接失败，可以先点击**修改数据库连接**，重新填写连接信息和密码，再重试开通。
 
@@ -194,7 +194,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 
 配置了平台助手时，可以勾选租户后点击**写续期提醒**，由助手按租户起草提醒，核对收件人后发送。
 
-![租户详情的概览：基本信息、授权概况和实例状态。](/assets/core/multi-tenant/platform-tenant-overview.png)
+![租户详情的概览：基本信息、授权概况和实例状态。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-overview.png)
 
 详情页右上角是常用操作：**进入租户排查**、**续期**、**停用租户**，以及**更多**中的**新建测试租户**。在**概览**中，「授权概况」把**租户管理员**和**初始管理员**分行展示，「实例」卡片的版本旁在有新版本时会直接提供**升级到 vX**入口。下方各页签分别管理：
 
@@ -228,7 +228,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 - **取消勾选**：收回访问权限。门户不会被卸载，数据保留，以后重新勾选即可恢复。
 - **按常用组合带出**：选择一个[常用组合](publish-versions.md#配置常用组合)，门户和用户数替换为组合的设置。确认前会列出将新增和将取消的门户。
 
-![调整门户：勾选要授权的门户，确认变化后签发。](/assets/core/multi-tenant/platform-tenant-adjust-portals.png)
+![调整门户：勾选要授权的门户，确认变化后签发。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-adjust-portals.png)
 
 确认后点击**签发并下发**。只能勾选租户当前版本包含的门户；新门户在更高版本里时，先[升级租户](#升级租户)。
 
@@ -242,7 +242,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 
 在租户详情右上角或**授权与门户**页签点击**续期**，选择新的到期日（也可以直接点“+1 年”等快捷按钮），点击**续期并签发许可证**。
 
-![续期对话框：选择新的到期日。](/assets/core/multi-tenant/platform-tenant-renew.png)
+![续期对话框：选择新的到期日。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-renew.png)
 
 授权到期后，租户不会被禁止登录，但会变为只读：员工可以查看数据，不能新增或修改，门户和数据都保留。续期后恢复正常。
 
@@ -258,7 +258,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 
 要确认是否已经生效，打开**授权与门户**页签，对比「已签发」和「实例已生效」后面的版本号（如 r3）。两个一样，说明租户已经用上最新的授权；一直不一样，先检查实例是否在运行。
 
-![租户详情的「授权与门户」页签，上方是当前许可证，下方是门户授权。](/assets/core/multi-tenant/platform-tenant-license.png)
+![租户详情的「授权与门户」页签，上方是当前许可证，下方是门户授权。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-license.png)
 
 实例暂时连不上平台时，租户会继续按上一次的授权工作，最长一小时。超过 7 天没有同步时，会生成「许可证未同步」[告警](backups-alerts-and-ops.md#配置告警与通知)。
 
@@ -268,7 +268,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 
 在**租户管理员**页签，从平台账号中选择要添加的人，点击**添加管理员**，最后点击**保存管理员**。
 
-![「租户管理员」页签。](/assets/core/multi-tenant/platform-tenant-admins.png)
+![「租户管理员」页签。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-admins.png)
 
 - 新管理员第一次用平台账号登录租户应用时，自动获得租户应用的管理员角色。
 - 移除一名管理员后，约 30 秒内平台会收回这个账号的管理员角色，并让它的平台登录失效。客户在租户应用里另外分配给这个账号的角色不受影响。
@@ -313,7 +313,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 1. 打开**应用与版本**，选中目标版本，切换到**租户**页签。页面按租户与该版本的关系分为四个带计数视图：**可升级**、**暂不能升级**（标出原因，如实例已手动停止或离线，并给出处理入口；处理好后会自动移到「可升级」）、**已在用**和**私有化**；已删除的租户不列出。
 2. 在「可升级」中勾选要升级的租户，点击**升级所选租户**打开升级抽屉。
 
-![版本详情的「租户」页签：按可升级、暂不能升级、已在用分类展示租户并勾选升级。](/assets/core/multi-tenant/platform-upgrade-tenants.png)
+![版本详情的「租户」页签：按可升级、暂不能升级、已在用分类展示租户并勾选升级。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-tenants.png)
 
 **从租户详情升级单个租户**
 
@@ -321,7 +321,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 
 在升级抽屉中核对目标租户、**升级前检查**和**更新说明**后，点击**开始升级**。平台会按顺序逐个升级，你可以不离开当前页面直接在抽屉里跟踪每个租户的进度并重试失败项；关闭抽屉也不会中断升级，进度和结果都保留在**升级记录**中。
 
-![升级抽屉：核对升级租户、升级前检查与更新说明后开始升级。](/assets/core/multi-tenant/platform-upgrade-sheet.png)
+![升级抽屉：核对升级租户、升级前检查与更新说明后开始升级。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-sheet.png)
 
 > [!NOTE]
 > 新的升级不再提供「分批升级计划」；此前已创建且尚未结束的分批计划仍会在版本详情中保留，直到手动关闭。
@@ -342,7 +342,7 @@ metaDescription: 为客户开通正式、测试和私有部署租户，维护租
 
 除了在升级抽屉里实时查看，也可以在**应用与版本**的「升级记录」页签查看每次升级的进度、耗时、每个租户的结果、完整日志和回滚入口。
 
-![升级记录：每个租户的结果、耗时，以及日志和回滚入口。](/assets/core/multi-tenant/platform-upgrade-record.png)
+![升级记录：每个租户的结果、耗时，以及日志和回滚入口。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-record.png)
 
 - **升级失败**：平台会用升级前的备份把租户还原到原版本和数据，其他租户不受影响。目前需要自行备份的租户不会自动还原，需要用外部备份恢复。处理完原因后，可直接在升级抽屉或升级记录中点击**重试**（也可以用**重试失败的 N 个租户**一次重试）。
 - **还原失败**：检查实例后点击**重试还原**，仍使用升级前的同一份备份，备份之后写入的数据会丢失。

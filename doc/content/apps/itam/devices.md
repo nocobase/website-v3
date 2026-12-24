@@ -35,7 +35,7 @@ When Intune or Jamf is connected, the device's page also shows what the platform
 
 ## The device list
 
-![The device list](/assets/apps/itam/devices.webp)
+![The device list](https://static-docs.nocobase.com/v3/apps/itam/devices.webp)
 
 In the list's toolbar you can switch between board and table, use **Filters**, and import and export; see [Import and export](import-and-export.md). Click a column header to sort.
 

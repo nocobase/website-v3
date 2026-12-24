@@ -5,7 +5,7 @@ description: NocoITAM で発注書を作成して承認を申請し、発注後�
 
 発注書には、何を、なぜ、どの部署のために買うのかを記録し、承認の申請から品物の入荷までを追跡します。**調達** 一覧の既定の表示はステータスごとの列に分かれたボードで、テーブルに切り替えることもできます。
 
-![調達一覧のボード](/assets/apps/itam/ja-JP/purchases.webp)
+![調達一覧のボード](https://static-docs.nocobase.com/v3/apps/itam/ja-JP/purchases.webp)
 
 ## 発注書
 

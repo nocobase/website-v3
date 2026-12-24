@@ -5,7 +5,7 @@ description: Set when a ticket waiting on the customer is closed by itself, and 
 
 Two things happen to tickets by themselves: one that waits on the customer too long is closed, and a finished one reopens when the customer replies soon enough. Set the number of days for both in **System settings › Ticket rules**. By default only supervisors can open it.
 
-![The Ticket rules page, with the settings for waiting for the customer and for reopening](/assets/apps/support/ticket-rules.webp)
+![The Ticket rules page, with the settings for waiting for the customer and for reopening](https://static-docs.nocobase.com/v3/apps/support/ticket-rules.webp)
 
 ## Waiting for the customer
 

@@ -67,9 +67,9 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 
 问题和回复会显示在审批单动态里，能查看审批单的人都能看到；双方各收到一条站内通知。这两个操作不授予额外的查看权限、不计票、不改变处理人，也不影响审批结论。
 
-![财务在“请求补充说明”弹窗里选择经理并填写问题](/assets/manual/foundation/approvals/custom-action-dialog.webp)
+![财务在“请求补充说明”弹窗里选择经理并填写问题](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-dialog.webp)
 
-![经理回复后，问答显示在财务这一步的动态里](/assets/manual/foundation/approvals/custom-action-activity.webp)
+![经理回复后，问答显示在财务这一步的动态里](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-activity.webp)
 
 一个自定义操作由三部分组成：服务端注册操作的逻辑，客户端注册按钮，审批版本在节点上开启它。运行示例应用的步骤见它的 [README](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/README.MD)。
 

@@ -11,7 +11,7 @@ doc/
 │   └── ja-JP/       Japanese (served under /ja-JP/), with the same pages and menus
 ├── figures/         Figure fragments (HTML), referenced from content with ::figure name | caption; figures/en/ and figures/ja-JP/ hold localized versions
 ├── plugins/         remark and rehype plugins (figures, callouts, links, code blocks, tables, images)
-├── public/assets/   Files copied as they are (the Core screenshots and downloads, at /assets/core/...)
+├── public/assets/   Files copied as they are (downloads, at /assets/core/downloads/...). Pages load their images from https://static-docs.nocobase.com/v3/<section>/... instead: upload a new image before referencing it, and give a retaken one a new name
 ├── src/             The Astro app: pages/, layouts/, components/, lib/ (menus, config, checks), scripts/, styles/, integrations/
 ├── scripts/         The preview server and the v2 redirect prefix check
 ├── notes/           Tutorial verification, Skill review records, and unpublished drafts (not published)

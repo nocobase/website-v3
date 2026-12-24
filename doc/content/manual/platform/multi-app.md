@@ -32,7 +32,7 @@ Administrators manage **Build artifacts, Application instances, External applica
 
 Under **Application hosting › Build artifacts**, upload child archives directly in the console or push them automatically from CI / the deploy CLI:
 
-![Settings › Application hosting › Build artifacts listing packages, latest version, version count, instance count, and Upload build artifact](/assets/manual/platform/multi-app-build-artifacts.webp)
+![Settings › Application hosting › Build artifacts listing packages, latest version, version count, instance count, and Upload build artifact](https://static-docs.nocobase.com/v3/manual/platform/multi-app-build-artifacts.webp)
 
 - Published versions are immutable; inspect each version's target OS, CPU architecture, Node.js requirement, and declared variables.
 - Deprecate older versions to block new instances or upgrades onto them (without affecting running instances), restore them if needed, or delete versions once no instance or history references them.
@@ -52,7 +52,7 @@ Routine lifecycle operations run directly from the instance detail page:
 
 Under **Application hosting › Runtime nodes**, monitor every node's readiness, listen address, active instance count, and memory load:
 
-![Application hosting › Runtime nodes showing Local Host and multiple remote production and staging nodes with live load, instance count, and Add remote node](/assets/manual/platform/multi-app-runtime-nodes.webp)
+![Application hosting › Runtime nodes showing Local Host and multiple remote production and staging nodes with live load, instance count, and Add remote node](https://static-docs.nocobase.com/v3/manual/platform/multi-app-runtime-nodes.webp)
 
 - **Local Host**: Starts automatically alongside the Main app for out-of-the-box hosting.
 - **Remote nodes**: Click **Add remote node** and follow the wizard to install the lightweight daemon on additional Linux servers; browser traffic continues routing through Main's unified entry point.
@@ -63,7 +63,7 @@ Under **Application hosting › Runtime nodes**, monitor every node's readiness,
 
 Systems running independently on other servers do not need to be migrated into hosting—register them under **Application hosting › External applications**:
 
-![Application hosting › External applications showing BI Analytics via Platform SSO and Partner Portal via Own sign-in](/assets/manual/platform/multi-app-external-apps.webp)
+![Application hosting › External applications showing BI Analytics via Platform SSO and Partner Portal via Own sign-in](https://static-docs.nocobase.com/v3/manual/platform/multi-app-external-apps.webp)
 
 | Sign-in method | Best fit | What the platform provides |
 | --- | --- | --- |
@@ -78,17 +78,17 @@ Disabling an external entry hides its card and blocks new SSO logins without tou
 
 Members open **My Apps** from the main sidebar to launch every hosted child app and external application granted to them:
 
-![My Apps workspace presenting hosted child apps and external applications with Hosted/External and Platform sign-in/Own sign-in badges](/assets/manual/platform/multi-app-my-apps.webp)
+![My Apps workspace presenting hosted child apps and external applications with Hosted/External and Platform sign-in/Own sign-in badges](https://static-docs.nocobase.com/v3/manual/platform/multi-app-my-apps.webp)
 
 Inside any child app connected via Platform SSO, click the top-right **App switcher** to jump directly to another authorized app or return to **My Apps** without re-entering credentials:
 
-![Header application switcher inside a hosted child app jumping between authorized apps while the child app maintains its own independent users and roles](/assets/manual/platform/multi-app-child-switcher.webp)
+![Header application switcher inside a hosted child app jumping between authorized apps while the child app maintains its own independent users and roles](https://static-docs.nocobase.com/v3/manual/platform/multi-app-child-switcher.webp)
 
 ### Role application grants and independent entry/SSO switches
 
 Under **Settings › Roles & permissions**, open a role's **Applications** tab to toggle access per hosted instance or external application:
 
-![Roles & permissions › Applications tab toggling role access for hosted instances and external applications](/assets/manual/platform/multi-app-role-applications.webp)
+![Roles & permissions › Applications tab toggling role access for hosted instances and external applications](https://static-docs.nocobase.com/v3/manual/platform/multi-app-role-applications.webp)
 
 - New ordinary roles receive zero application access by default; scoped [API keys](../foundation/api-keys.md) can only pick from applications their creator is permitted to enter.
 - On each instance or external application's platform access card, **Platform entry** and **Platform SSO** are independent switches: disabling entry hides access, while disabling SSO keeps credentials intact and falls back to the child app's local login.

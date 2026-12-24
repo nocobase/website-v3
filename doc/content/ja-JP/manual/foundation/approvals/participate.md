@@ -5,7 +5,7 @@ metaDescription: "NocoBase 3 承認センターの日常操作ガイド：5 つ�
 
 ログイン済みの全メンバーは、管理者の個別許可なしでメインメニューの **承認** から承認センターを開けます。一覧は現在のログインユーザーに合わせて自動フィルタリングされ、自分に関係する申請・タスク・CC だけが表示されます。
 
-![承認センターの自分の承認待ち画面：左に承認専用サイドバー、右に承認種別フィルターと要点サマリー付きタスクカード](/assets/manual/foundation/approvals-center.webp)
+![承認センターの自分の承認待ち画面：左に承認専用サイドバー、右に承認種別フィルターと要点サマリー付きタスクカード](https://static-docs.nocobase.com/v3/manual/foundation/approvals-center.webp)
 
 ## 専用ワークスペースと 5 つのビュー
 
@@ -24,7 +24,7 @@ metaDescription: "NocoBase 3 承認センターの日常操作ガイド：5 つ�
 
 申請を開くと、ステップ進捗バー、現在のステップで編集可能なフォーム項目、判断操作エリア、完全なタイムラインが 1 画面にまとまります。
 
-![承認詳細画面：ステップ進捗バー、左のコメントと承認／却下操作、右タイムラインに添えられたビジネス Agent の事前審査コメント](/assets/manual/foundation/approvals-doc.webp)
+![承認詳細画面：ステップ進捗バー、左のコメントと承認／却下操作、右タイムラインに添えられたビジネス Agent の事前審査コメント](https://static-docs.nocobase.com/v3/manual/foundation/approvals-doc.webp)
 
 ### 基本アクション
 

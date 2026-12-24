@@ -5,7 +5,7 @@ description: On a NocoSupport ticket page, read the timeline, reply to the custo
 
 When you open a ticket, the ticket list is on the left, the timeline and reply box are in the middle, and the ticket's properties and related items are on the right. In a narrow window the right pane is collapsed; click **Details** in the top bar to open it.
 
-![A ticket: the timeline and summary in the middle, and the properties, customer, similar tickets and SLA on the right](/assets/apps/support/ticket-page.webp)
+![A ticket: the timeline and summary in the middle, and the properties, customer, similar tickets and SLA on the right](https://static-docs.nocobase.com/v3/apps/support/ticket-page.webp)
 
 ## Timeline
 

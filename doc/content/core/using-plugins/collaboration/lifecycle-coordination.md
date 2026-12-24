@@ -47,7 +47,7 @@ Add parallel department reviews to purchase requests: submitting a request alway
 
 The plugin itself ships no UI. The screenshot below is from the companion example plugin mounted in a host application, showing a purchase request waiting in parallel review where Legal has succeeded and Finance is still in review.
 
-![Procurement coordination execution diagram and branch progress in the example host UI](/assets/core/lifecycle-coordination/coordination-execution.png)
+![Procurement coordination execution diagram and branch progress in the example host UI](https://static-docs.nocobase.com/v3/core/lifecycle-coordination/coordination-execution.png)
 
 ### Example: Nested child processes and cooperative cancellation
 

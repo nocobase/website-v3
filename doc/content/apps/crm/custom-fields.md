@@ -5,7 +5,7 @@ description: Add your own fields to companies and contacts in NocoCRM without wr
 
 When the built-in fields of companies and contacts are not enough, an administrator can add more without changing any code: an account tier, a link to a tender notice, the date of first contact.
 
-![The Custom fields page, listing the custom fields of companies](/assets/apps/crm/custom-fields.webp)
+![The Custom fields page, listing the custom fields of companies](https://static-docs.nocobase.com/v3/apps/crm/custom-fields.webp)
 
 ## Add a field
 

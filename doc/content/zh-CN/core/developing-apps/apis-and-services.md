@@ -98,7 +98,7 @@ export default defineRootRoutes<Application>((app) => {
 
 打开 `<应用入口>/catalog`，初始数据中应只显示 **Canvas Backpack** 和 **Desk Lamp**，尚未发布的 **Travel Mug** 不出现。目录页最多显示 50 件商品。
 
-![服务端返回的商品目录，仅显示两件已发布商品，并提供应用、API 文档和 CSV 下载入口](/assets/core/developing-apps/apis-and-services/catalog-web.png)
+![服务端返回的商品目录，仅显示两件已发布商品，并提供应用、API 文档和 CSV 下载入口](https://static-docs.nocobase.com/v3/core/developing-apps/apis-and-services/catalog-web.png)
 
 查看源码：[Web 路由](https://github.com/nocobase/docs-examples-v3/blob/0639e6a2a6cba857bf967757083e9f8d7aa6b9fe/apps/product-catalog/server/routes/catalog-web.ts)、[公开读取策略与查询服务](https://github.com/nocobase/docs-examples-v3/blob/0639e6a2a6cba857bf967757083e9f8d7aa6b9fe/apps/product-catalog/server/providers/catalog-service.ts)。
 
@@ -393,7 +393,7 @@ Repository 接口根据集合和已开放操作生成描述。Web 路由不在 A
 
 展开 **Products** 中的操作，点击 **Try it out**，填写参数和请求体，再点击 **Execute**。创建和发布操作还需要前面说明的 `Idempotency-Key`。成功创建后，复制响应中的商品 ID，用于详情查询和发布。
 
-![交互 API 文档中的 Products 分组，包含列表、创建、详情与发布接口](/assets/core/developing-apps/apis-and-services/catalog-api.png)
+![交互 API 文档中的 Products 分组，包含列表、创建、详情与发布接口](https://static-docs.nocobase.com/v3/core/developing-apps/apis-and-services/catalog-api.png)
 
 ## 验证路由与接口
 

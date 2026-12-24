@@ -7,7 +7,7 @@ NocoCRM has one agent you talk to, the [Sales Expert](assistant.md), and six age
 
 Open **AI › Agents** in the menu. The Sales Expert is under **Ask**, and the six work agents are under **Works in the background**. Each agent has a card that shows whether it is on, how many runs are in progress, its runs and acceptance rate over the last 30 days, and when it last ran. Form capture works only while you create a record, so its card has none of these numbers.
 
-![The Agents page, with a card for the Sales Expert and each work agent](/assets/apps/crm/agent-work.webp)
+![The Agents page, with a card for the Sales Expert and each work agent](https://static-docs.nocobase.com/v3/apps/crm/agent-work.webp)
 
 | Agent | What it does |
 | --- | --- |
@@ -59,7 +59,7 @@ Web search works only when the model service is OpenAI, Anthropic, Google, DeepS
 
 Business guidance describes how your company sells: what you offer, at what price, when to follow up and when approval is needed. Every agent except Company signals starts from it.
 
-![The Business guidance page](/assets/apps/crm/guidance.webp)
+![The Business guidance page](https://static-docs.nocobase.com/v3/apps/crm/guidance.webp)
 
 Open **System settings › AI › Business guidance** and click **Edit**; **Business guidance** at the top right of the **AI › Agents** page leads there too. It is written in Markdown. The built-in guidance is a template:
 

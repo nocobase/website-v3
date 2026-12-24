@@ -15,7 +15,7 @@ metaDescription: 了解 NocoBase 支持的登录方式（账号密码、企业 S
 | **默认内置** | **账号密码**（邮箱或用户名）、**命令行登录**（供[应用 CLI](cli-and-mcp.md) 在 `/device` 批准）、**[API 密钥](api-keys.md)** | 开箱即用 |
 | **按需接入** | **企业 SSO**（飞书、钉钉、企业微信、Okta、Microsoft Entra ID 等 OIDC / SAML）、**LDAP / Active Directory**（支持角色映射与后台测试连接）、**社交账号**（Google、GitHub、Microsoft）、**两步验证（2FA）**（主流验证器应用 + 一次性备用码）、**通行密钥（Passkey）**（指纹、面容与硬件安全密钥） | 告知 Coding Agent 接入配置或代码并重新部署（2FA 与通行密钥需执行迁移） |
 
-![系统设置 › 身份认证：1 登录方式与安全策略页签、2 默认内置与按需接入方式、3 登录页实际展示入口](/assets/manual/foundation/authentication-methods-zh.webp)
+![系统设置 › 身份认证：1 登录方式与安全策略页签、2 默认内置与按需接入方式、3 登录页实际展示入口](https://static-docs.nocobase.com/v3/manual/foundation/authentication-methods-zh.webp)
 
 1. **登录方式与安全策略页签**：在 **登录方式** 查看启用状态，在 **注册 / 密码与找回 / 会话与安全** 在线调整策略（被环境变量或部署锁定的项为只读）。
 2. **默认内置与按需接入方式**：逐行标明配置来源与状态；按需接入的方式可直接点击 **如何开启 / 添加提供方** 获取提示词交给 Coding Agent。
@@ -31,7 +31,7 @@ metaDescription: 了解 NocoBase 支持的登录方式（账号密码、企业 S
 
 成员在 **个人设置 › 账号与安全**（`/main/me/security`）中自助修改密码（可选同时退出其他设备）、查看全部活跃的浏览器与命令行会话并按设备下线，或在接入 SSO / 社交登录后绑定与解绑第三方账号。
 
-![个人设置 › 账号与安全：修改密码、管理已登录设备并一键下线其他会话](/assets/manual/foundation/authentication-security-zh.webp)
+![个人设置 › 账号与安全：修改密码、管理已登录设备并一键下线其他会话](https://static-docs.nocobase.com/v3/manual/foundation/authentication-security-zh.webp)
 
 ## 后台权限
 

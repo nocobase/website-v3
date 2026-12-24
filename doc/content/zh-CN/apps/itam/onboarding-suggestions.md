@@ -12,7 +12,7 @@ description: 入职建议从库存中为新人挑选设备、配件和授权，�
 3. 完成后，卡片上方显示一段总结，每一项旁边写明理由。
 4. 逐项**预留**、**分配**，不满意的选择**更换**，也可以**全部执行**。
 
-![新人的入职配备卡片，每一项写明了挑选的理由](/assets/apps/itam/zh-CN/onboarding-suggestions.webp)
+![新人的入职配备卡片，每一项写明了挑选的理由](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/onboarding-suggestions.webp)
 
 库存有变化时，点击**重新挑选**，新的结果会替换原来的；已经预留的不会变。
 

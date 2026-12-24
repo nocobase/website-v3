@@ -5,7 +5,7 @@ metaDescription: NocoBase は AI で業務システムを開発するための�
 
 NocoBase は、AI で業務システムを開発するためのオープンソース基盤です。認証、権限、組織構造、承認など 30 以上の企業向け共通機能を標準搭載し、Coding Agent が業務ロジックの実装に専念できるようにすることで、より速く信頼性の高いシステム構築を実現します。
 
-![NocoBase のシステム設定画面。左メニューに組み込みの企業向け機能が並び、右側でロール・操作・行レベルデータ範囲を設定できる](/assets/manual/start/first-feature-roles.webp)
+![左側で Coding Agent がプロジェクトにテーブルとページを作成し、右側に NocoBase 上で構築された売上ダッシュボードが表示されている](https://static-docs.nocobase.com/v3/manual/start/agent-builds-app.webp)
 
 ## なぜ NocoBase から始めるのか
 

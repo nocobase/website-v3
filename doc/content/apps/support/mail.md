@@ -48,7 +48,7 @@ Select an email to:
 
 Emails that hit an error while being handled are retried automatically each time new mail is checked, and you can also click **Retry**.
 
-![Waiting mail, each email saying why it did not become a ticket](/assets/apps/support/pending-mail.webp)
+![Waiting mail, each email saying why it did not become a ticket](https://static-docs.nocobase.com/v3/apps/support/pending-mail.webp)
 
 ## Replies
 

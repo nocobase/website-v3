@@ -39,11 +39,11 @@ NocoBase 官方支持 8 种数据库方言，本地开发默认使用 SQLite 开
 
 - **逻辑定义（默认）**：展示 NocoBase 解析后的模型结构，包括逻辑名与物理表名、字段类型与属性（主键、长度、精度、默认值、唯一、枚举）、关系引用、逻辑索引及视图 SQL 定义。
 
-![系统设置 › 数据库的逻辑定义视图：核对 orders 表的主键、唯一约束、默认值与字段类型](/assets/manual/start/first-feature-db-zh.webp)
+![系统设置 › 数据库的逻辑定义视图：核对 orders 表的主键、唯一约束、默认值与字段类型](https://static-docs.nocobase.com/v3/manual/start/first-feature-db-zh.webp)
 
 - **物理结构（按需读取）**：切换时向底层数据库发起完整物理检查，展示真实落地的 **物理列**、**物理外键**（含 `ON DELETE` / `ON UPDATE` 级联动作）、**物理索引**（含唯一、部分索引及有效性）与约束。
 
-![系统设置 › 数据库的物理结构视图：核对 orders 表的真实物理列、索引与约束](/assets/manual/foundation/database-physical-zh.webp)
+![系统设置 › 数据库的物理结构视图：核对 orders 表的真实物理列、索引与约束](https://static-docs.nocobase.com/v3/manual/foundation/database-physical-zh.webp)
 
 ## 安全与权限边界
 

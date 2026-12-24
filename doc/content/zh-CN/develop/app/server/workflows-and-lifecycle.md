@@ -267,7 +267,7 @@ export const expenseV2Lifecycle = defineLifecycle<ExpenseV2Types>({
 
 在 **Workflow management** 中，同一 `key` 的多个版本在定义列表合并为一行，以最新版本的元数据和全版本执行总数展示；定义详情页顶部提供版本切换器，流程图、执行记录链接与右侧参数面板均随所选版本联动，并明确提示“最新版本仅指最大版本号，新记录仍可能从旧版本启动”。
 
-![工作流定义详情页的版本切换与分版本参数配置](/assets/core/developing-apps/business-workflows/workflow-version-detail.png)
+![工作流定义详情页的版本切换与分版本参数配置](https://static-docs.nocobase.com/v3/core/developing-apps/business-workflows/workflow-version-detail.png)
 
 **版本下线与删除**需在确认没有在途依赖后进行：
 
@@ -372,9 +372,9 @@ return context.json({ data });
 
 界面根据 `managementDetails` 返回的 `actions` 和 `targets` 渲染处置弹窗，要求管理员填写原因并在重置或重启前展示目标状态与影响范围。提交后刷新记录详情、可用业务按钮与管理历史；绘制当前轮次流程图时，可依据 `RecordView.roundStartedVersion` 筛选本轮流转，同时保留完整历史供审计查看。
 
-![工单详情页中的管理员处置弹窗](/assets/core/developing-apps/business-workflows/workflow-management-dialog.png)
+![工单详情页中的管理员处置弹窗](https://static-docs.nocobase.com/v3/core/developing-apps/business-workflows/workflow-management-dialog.png)
 
-![挂起后展示暂停提示与管理操作历史](/assets/core/developing-apps/business-workflows/workflow-management-suspended.png)
+![挂起后展示暂停提示与管理操作历史](https://static-docs.nocobase.com/v3/core/developing-apps/business-workflows/workflow-management-suspended.png)
 
 ## 进度与处理记录
 

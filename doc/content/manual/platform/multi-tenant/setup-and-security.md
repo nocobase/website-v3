@@ -25,7 +25,7 @@ Initialize configuration and start the platform via Docker Compose following you
 
 Open **System settings** to configure **Basic info, Login & security, Notifications, Backup, AI & models, API keys, License, and More settings**:
 
-![Multi-tenant Platform System settings › Basic info showing platform URL sync, white-label brand name/logo/color, support contact, and platform timezone](/assets/manual/platform/multi-tenant-settings.webp)
+![Multi-tenant Platform System settings › Basic info showing platform URL sync, white-label brand name/logo/color, support contact, and platform timezone](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-settings.webp)
 
 Complete these four checks before onboarding customers:
 
@@ -38,7 +38,7 @@ Complete these four checks before onboarding customers:
 
 Open **System settings › Login & security** to enforce organization-wide security controls for the provider console (changes take effect immediately on subsequent requests):
 
-![Multi-tenant Platform System settings › Login & security showing 2FA status, password rules and expiry, lockout and idle session timeout, and IP allowlist](/assets/manual/platform/multi-tenant-security.webp)
+![Multi-tenant Platform System settings › Login & security showing 2FA status, password rules and expiry, lockout and idle session timeout, and IP allowlist](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-security.webp)
 
 - **Two-factor authentication (TOTP)**: Members enable 2FA in Personal settings; administrators can reset lost devices from Accounts.
 - **Password rules & expiry**: Require minimum length and character classes (uppercase, lowercase, digits, symbols). Setting a **validity period (days)** forces users to update expired passwords before resuming work (`0` disables expiry).

@@ -10,7 +10,7 @@ metaDescription: Manage member accounts, send invitations, assign roles, reset p
 
 ## Add members and assign roles
 
-![System settings › Users listing member accounts, status, assigned roles, and New user / Invite actions](/assets/manual/foundation/users-list.webp)
+![System settings › Users listing member accounts, status, assigned roles, and New user / Invite actions](https://static-docs.nocobase.com/v3/manual/foundation/users-list.webp)
 
 Two ways to add members:
 

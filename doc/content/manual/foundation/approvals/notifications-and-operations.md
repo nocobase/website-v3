@@ -9,7 +9,7 @@ Once approvals are live, day-to-day reliability comes down to three things: deli
 
 Approvals builds directly on your app's [Notifications](../notifications.md) channels (in-app inbox, email, browser push, and connected external providers). Open the **Notifications** tab on any flow to manage all 8 built-in events in one place:
 
-![Flow Notifications tab listing all 8 built-in approval events, recipients, delivery channel toggles, and template source](/assets/manual/foundation/approvals-notifications.webp)
+![Flow Notifications tab listing all 8 built-in approval events, recipients, delivery channel toggles, and template source](https://static-docs.nocobase.com/v3/manual/foundation/approvals-notifications.webp)
 
 ### Eight built-in notification events
 
@@ -36,7 +36,7 @@ Approvals builds directly on your app's [Notifications](../notifications.md) cha
 
 Real approvals rarely stop at "form approved"—they check budgets or inventory before submission and update orders or external ERPs afterward. Built-in **event hooks** cover submission, step transitions, and final completion (Pro adds the online **Events** view inside the designer; Community runs hooks shipped from Git):
 
-![Flow designer Events view listing hooks by lifecycle stage, trigger conditions, affected external tables, and hook logic](/assets/manual/foundation/approvals-events.webp)
+![Flow designer Events view listing hooks by lifecycle stage, trigger conditions, affected external tables, and hook logic](https://static-docs.nocobase.com/v3/manual/foundation/approvals-events.webp)
 
 - **Pre-submit validation (including resubmission)**: Validate business prerequisites the moment someone submits or resubmits—for example confirming an ERP order exists, leave balance is sufficient, or budget is within limit—and block submission with field-level error messages when checks fail.
 - **Quota reservation and release**: Ideal for leave balances, budgets, or stock holds—reserve the amount after submission, keep the reservation intact if the applicant **withdraws** to edit or is **returned**, update the difference on resubmission, and release it only when the request finally ends as **canceled, rejected, or terminated**.
@@ -50,7 +50,7 @@ Real approvals rarely stop at "form approved"—they check budgets or inventory 
 
 Before heading out on leave or travel, any member can open **Approval delegation** in the approval center sidebar to set up automatic coverage without involving an admin:
 
-![Approval delegation page under the approval center sidebar with My delegations, Covering for others, and Delegated approvals tabs](/assets/manual/foundation/approvals-delegations.webp)
+![Approval delegation page under the approval center sidebar with My delegations, Covering for others, and Delegated approvals tabs](https://static-docs.nocobase.com/v3/manual/foundation/approvals-delegations.webp)
 
 - **My delegations**: Set start/end times (in your timezone), delegate, and applicable flows; edit, end early, or cancel upcoming rules anytime. **Only tasks arriving during the active window are delegated**—tasks already in your inbox stay yours, and steps that forbid delegation remain personal.
 - **Covering for others**: See which colleagues delegated approvals to you and for what dates.
@@ -60,7 +60,7 @@ Before heading out on leave or travel, any member can open **Approval delegation
 
 When someone leaves or switches roles, administrators use **Task handover** under Approval management to move all open tasks smoothly to a successor:
 
-![Task handover screen selecting outgoing user, successor, and optional flow scope, warning about active delegations and previewing main tasks to transfer](/assets/manual/foundation/approvals-delegate.webp)
+![Task handover screen selecting outgoing user, successor, and optional flow scope, warning about active delegations and previewing main tasks to transfer](https://static-docs.nocobase.com/v3/manual/foundation/approvals-delegate.webp)
 
 - **Preview before transferring**: Lists all main tasks and added-signer tasks that will move, alongside any **skipped tasks and exact reasons** (such as step candidate restrictions or the successor already holding a seat). If the outgoing user still has active or upcoming delegations, the screen flags them first.
 - **Batched transfer and CC boundary**: Transfers up to the **200 oldest** open tasks per run and can be repeated until clear. **CC records stay with the original user** and are never transferred.

@@ -7,7 +7,7 @@ description: See what needs attention on the NocoCRM Overview, and the pipeline,
 
 The **Overview** is the first page you see. It has a box for asking the [Sales Expert](assistant.md) a question, with up to three suggested questions drawn from your data, and your **Recent conversations** with it.
 
-![The Overview, with the ask box, Recent conversations and Needs attention](/assets/apps/crm/overview.webp)
+![The Overview, with the ask box, Recent conversations and Needs attention](https://static-docs.nocobase.com/v3/apps/crm/overview.webp)
 
 **Needs attention** counts what has fallen behind among the records you can see:
 
@@ -29,7 +29,7 @@ Click a card to open its records. Change the numbers of days in [Time limits](se
 
 **Reports** sums up the numbers, for your own records (**Mine**) or the whole team's (**All**).
 
-![Reports, showing the key figures, sales performance and the opportunity funnel](/assets/apps/crm/reports.webp)
+![Reports, showing the key figures, sales performance and the opportunity funnel](https://static-docs.nocobase.com/v3/apps/crm/reports.webp)
 
 | Section | Contents |
 | --- | --- |

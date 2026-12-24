@@ -10,7 +10,7 @@ If your team only uses LLM-backed [Chat Agents](business-agents.md), you do not 
 - **Admin management**: **System settings › AI › Runtimes** (`/main/settings/runtimes`)
 - **Personal runtimes**: Any signed-in member can connect their own personal workstation directly under **Personal settings › Agent** (`/main/me/agent`) with no admin rights.
 
-![System settings › AI › Runtimes list showing shared servers and personal workstations with online status, active concurrency, signed-in coding tools, sharing scope, and runtime version](/assets/manual/foundation/ai-runtimes.webp)
+![System settings › AI › Runtimes list showing shared servers and personal workstations with online status, active concurrency, signed-in coding tools, sharing scope, and runtime version](https://static-docs.nocobase.com/v3/manual/foundation/ai-runtimes.webp)
 
 ## Supported coding tools and scopes
 

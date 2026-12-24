@@ -19,7 +19,7 @@ description: NocoCRM で顧客の会社と人を管理し、Agent が Web で見
 
 会社を新規作成するときは、名前を入力するだけで、フォーム整理 Agent が残りの情報を Web で補完します。[フォーム整理](form-capture.md#新規会社) を参照してください。会社の **メール** タブと **WhatsApp** タブには、その会社の連絡先との会話も含まれます。
 
-![会社紹介、タイムライン、詳細があり、シグナルカードを含む会社のページ](/assets/apps/crm/ja-JP/company-detail.webp)
+![会社紹介、タイムライン、詳細があり、シグナルカードを含む会社のページ](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/company-detail.webp)
 
 ### 会社のシグナル
 
@@ -29,6 +29,6 @@ description: NocoCRM で顧客の会社と人を管理し、Agent が Web で見
 
 連絡先にはステータスがなく、**在籍** と **主要連絡先** の 2 つのフラグで区別します。連絡先詳細の **会社** カードで、会社の情報を直接編集できます。
 
-![連絡先の一覧](/assets/apps/crm/ja-JP/contacts.webp)
+![連絡先の一覧](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/contacts.webp)
 
 連絡先が元の会社の商談にまだ含まれている間は、所属する会社を変更できません。先にその商談から連絡先を外してください。

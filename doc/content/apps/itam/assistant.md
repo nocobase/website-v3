@@ -11,9 +11,9 @@ Ways to open Asset Steward:
 - **Ask box**: most pages have an ask box at the bottom ("Ask anything…"); click it to see suggested questions for the current page. Ask on a record's page, and Asset Steward knows you mean that record. The ask box does not appear on the Workbench, the conversation pages or in System settings. Administrators can switch **Ask box at the bottom of pages** off for everyone on Asset Steward's page; see [Models, skills and instructions](agents.md#models-skills-and-instructions).
 - **Global search**: press ⌘K (Ctrl+K on Windows) and switch to **Ask AI**; Asset Steward's answer appears right in the search box. The question is saved as a conversation like any other; **Keep asking** continues it in the panel.
 
-![The conversation panel, opened on the Agents page](/assets/apps/itam/chat-panel.webp)
+![The conversation panel, opened on the Agents page](https://static-docs.nocobase.com/v3/apps/itam/chat-panel.webp)
 
-![Asset Steward's answer in the global search](/assets/apps/itam/global-search-ai.webp)
+![Asset Steward's answer in the global search](https://static-docs.nocobase.com/v3/apps/itam/global-search-ai.webp)
 
 From the panel you can open the conversations page, where you can view and archive conversations. An empty conversation greets you as Asset Steward. A new conversation starts on the **Default model** set on Asset Steward's page, and you can switch to another available model in the conversation. See [Models, skills and instructions](agents.md#models-skills-and-instructions).
 

@@ -5,7 +5,7 @@ description: 线索跟进 Agent 查看线索并建议下一步，也负责提出
 
 线索跟进 Agent 会读取一条线索的全部内容：字段、任务、评论、邮件、WhatsApp 消息和相关记录，然后建议下一步。它不会自行修改任何内容；建议以卡片的形式出现在线索的动态中，并在负责人的[待决定](inbox.md)中等待处理。
 
-![线索动态中一张等待决定的线索跟进卡片](/assets/apps/crm/zh-CN/lead-detail.webp)
+![线索动态中一张等待决定的线索跟进卡片](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/lead-detail.webp)
 
 ## 何时运行
 

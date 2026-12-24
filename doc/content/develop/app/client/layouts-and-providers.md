@@ -41,7 +41,7 @@ import { PageHeader } from '#components/page-header';
 
 Sign in and open **Product catalog** from the sidebar. Click **Long heading** to inspect wrapping alongside the action area. On narrow screens, actions move below the heading.
 
-![Catalog heading, action area and two-column content](/assets/core/developing-apps/page-layouts/catalog.png)
+![Catalog heading, action area and two-column content](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/catalog.png)
 
 [View page composition][catalog] · [View the layout component][frame]
 
@@ -63,7 +63,7 @@ At the `lg` breakpoint and above, the filter column is `14rem` wide and the list
 
 Enter `lamp` in **Search products** to show lighting products, or an unknown name for the no-match state. Narrow the window: filters should sit above the table.
 
-![Filters above the list on a narrow screen, with horizontal scrolling inside the table](/assets/core/developing-apps/page-layouts/mobile.png)
+![Filters above the list on a narrow screen, with horizontal scrolling inside the table](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/mobile.png)
 
 [View the layout component][frame]. Keep a page-specific frame in its page directory; move it to `client/components/` when multiple pages actually share it.
 
@@ -138,7 +138,7 @@ Reuse `AppSidebarProvider`, `AppSidebar` and `AppSidebarToggle` for the template
 
 On desktop, the header toggle collapses navigation to icons; a reload retains that preference. On mobile, the same entry opens a navigation panel whose open state is independent of desktop collapse. Avoid keeping a second sidebar state in the page.
 
-![The header button opens application navigation on mobile](/assets/core/developing-apps/page-layouts/mobile-navigation.png)
+![The header button opens application navigation on mobile](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/mobile-navigation.png)
 
 [View the application shell][shell] · [View sidebar components][sidebar]
 
@@ -157,7 +157,7 @@ import { Outlet } from 'react-router';
 
 `overview.tsx` renders product information; `handling.tsx` adds handling notes. Neither creates another `PageContainer` or primary heading. Open **Details** from the list to enter **Overview**, then select **Handling notes**. Both the URL and content change. A direct link or reload stays on that section.
 
-![Inline content shares the detail page's heading, tabs and container](/assets/core/developing-apps/page-layouts/inline-tabs.png)
+![Inline content shares the detail page's heading, tabs and container](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/inline-tabs.png)
 
 [View the parent detail page][detail] · [View the inline section][handling]. Default-section redirects and child route registration are covered in [Pages, routes and navigation](pages-routes-and-navigation.md).
 
@@ -189,7 +189,7 @@ import { RouteDialog } from '#components/route-dialog';
 </RouteDialog>
 ```
 
-![Compact product information in a route dialog](/assets/core/developing-apps/page-layouts/dialog.png)
+![Compact product information in a route dialog](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/dialog.png)
 
 Clicking a product name opens a drawer with longer content:
 
@@ -205,7 +205,7 @@ import { RouteDrawer } from '#components/route-drawer';
 </RouteDrawer>
 ```
 
-![Drawer content scrolls between a fixed heading and footer](/assets/core/developing-apps/page-layouts/drawer.png)
+![Drawer content scrolls between a fixed heading and footer](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/drawer.png)
 
 Dialogs and drawers supply their own padding, scrolling body and fixed footer. Do not nest a `PageContainer` inside them. Pass buttons directly to `footer`; the close component calls `useRouteOverlay()` from inside the overlay:
 
@@ -235,7 +235,7 @@ import { RouteChildPage } from '#components/route-child-page';
 </RouteChildPage>
 ```
 
-![A covering child page occupies the content region while navigation remains available](/assets/core/developing-apps/page-layouts/child-page.png)
+![A covering child page occupies the content region while navigation remains available](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/child-page.png)
 
 The covering page is non-modal and does not close with Esc. This example uses **Back to catalog**. A page with an adequate breadcrumb return path can keep that instead of adding a duplicate back link.
 
@@ -279,7 +279,7 @@ The template's `AppRouter` selects layouts by `auth`: `required` pages use `AppL
 
 Its `PageContainer` uses `className="mx-auto max-w-3xl pt-24"` to constrain content width and leave room for the top controls. Signed-in users and guests can open the guide. **Open product catalog** sends an unauthenticated visitor to sign-in.
 
-![The standalone guide reuses a page container without the application sidebar](/assets/core/developing-apps/page-layouts/standalone.png)
+![The standalone guide reuses a page container without the application sidebar](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/standalone.png)
 
 `auth` describes access conditions: making a protected page public to remove its sidebar changes who can enter it. For a different authenticated shell, customize the application's route composition while preserving authentication, session preparation and authorization. An arbitrary `layout` field does not establish that integration.
 

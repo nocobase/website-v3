@@ -70,7 +70,7 @@ metaDescription: 使用语义主题变量编写 NocoBase 3 界面，理解 compa
 
 在示例页选择 **Light → Compact**，可看到面板、表格和状态标签；再选择 **Dark**，相同组件便使用深色变量。
 
-![紧凑预设下的商品列表与语义颜色](/assets/core/themes-and-styles/compact-light.png)
+![紧凑预设下的商品列表与语义颜色](https://static-docs.nocobase.com/v3/core/themes-and-styles/compact-light.png)
 
 ### 间距、圆角与字体
 
@@ -85,7 +85,7 @@ metaDescription: 使用语义主题变量编写 NocoBase 3 界面，理解 compa
 
 选择 **Spacious**，商品表格与面板间距会增大，颜色保持一致。选择 **Brand**，还可以看到衬线标题与更大的圆角，效果见[注册自定义主题预设](#注册自定义主题预设)。
 
-![宽松预设下的商品列表](/assets/core/themes-and-styles/default-light.png)
+![宽松预设下的商品列表](https://static-docs.nocobase.com/v3/core/themes-and-styles/default-light.png)
 
 ## 定制主题预设
 
@@ -183,9 +183,9 @@ metaDescription: 使用语义主题变量编写 NocoBase 3 界面，理解 compa
 
 在商品页选择 **Brand**，再分别选择 **Light** 和 **Dark**，按钮主色、标题字体和圆角一起变化。
 
-![品牌预设的浅色模式](/assets/core/themes-and-styles/brand-light.png)
+![品牌预设的浅色模式](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-light.png)
 
-![品牌预设的深色模式](/assets/core/themes-and-styles/brand-dark.png)
+![品牌预设的深色模式](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-dark.png)
 
 ## 运行时读取与切换外观
 
@@ -228,9 +228,9 @@ const { mode, resolvedMode, preset, setMode, setPreset } = useAppTheme();
 
 业务组件不要自行读写存储 key（`nocobase:<scope>:theme:color-scheme`、`nocobase:<scope>:theme:preset`）或修改 `<html>` 属性，也不要再用本地状态保存第二份外观选择。
 
-![系统模式下显示实际应用的浅色外观](/assets/core/themes-and-styles/system-light.png)
+![系统模式下显示实际应用的浅色外观](https://static-docs.nocobase.com/v3/core/themes-and-styles/system-light.png)
 
-![外观面板显示品牌预设和深色缩略图](/assets/core/themes-and-styles/appearance-preview.png)
+![外观面板显示品牌预设和深色缩略图](https://static-docs.nocobase.com/v3/core/themes-and-styles/appearance-preview.png)
 
 [查看示例应用中的外观切换组件源码](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/pages/products/appearance-controls.tsx)
 
@@ -268,7 +268,7 @@ client:
 
 用新的无痕窗口打开商品页，应看到 **Dark** 和 **Brand** 选中。这是默认值生效，不代表用户已经保存过选择。
 
-![未保存偏好的浏览器使用配置中的品牌深色默认值](/assets/core/themes-and-styles/configured-defaults.png)
+![未保存偏好的浏览器使用配置中的品牌深色默认值](https://static-docs.nocobase.com/v3/core/themes-and-styles/configured-defaults.png)
 
 恢复示例初始配置：
 
@@ -294,9 +294,9 @@ pnpm nocobase config set client.app.defaultColorScheme=system client.app.default
 
 商品页中点击 **Arc desk lamp**，清空商品名称，将价格填为 `-1`，点击 **Save**。弹窗应保留输入并显示两处错误，焦点回到商品名称。修正后保存，列表更新；刷新后恢复示例数据。按 Escape 取消时，焦点回到打开弹窗的商品链接。
 
-![浅色品牌预设中的表单错误与焦点](/assets/core/themes-and-styles/brand-error-light.png)
+![浅色品牌预设中的表单错误与焦点](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-error-light.png)
 
-![深色品牌预设中的表单错误与焦点](/assets/core/themes-and-styles/brand-error-dark.png)
+![深色品牌预设中的表单错误与焦点](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-error-dark.png)
 
 窄屏下外观控制区上下排列，宽表格在自身区域内横向滚动，不应撑宽整个页面。
 

@@ -31,7 +31,7 @@ Every channel is set up in **System settings › Connections**. The page is grou
 
 Click a card to open that connection's page: the status and the enable switch are at the top, and the tabs below are the connection itself, each of its features (such as chats and notifications), and its runs. Setting up connections needs supervisor permissions.
 
-![The Connections page, listing the customer portal, email, the web form, each chat platform and API access](/assets/apps/support/connections.webp)
+![The Connections page, listing the customer portal, email, the web form, each chat platform and API access](https://static-docs.nocobase.com/v3/apps/support/connections.webp)
 
 ## Channels in the sidebar
 

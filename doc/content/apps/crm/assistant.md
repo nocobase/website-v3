@@ -5,7 +5,7 @@ description: Ask NocoCRM's Sales Expert about your records, have it draft and pl
 
 The **Sales Expert** is the agent you talk to in NocoCRM. It answers questions about your customers and sales, and proposes changes for you to confirm. It reads the CRM with exactly your permissions.
 
-![The Sales Expert's panel open beside a record](/assets/apps/crm/assistant-panel.webp)
+![The Sales Expert's panel open beside a record](https://static-docs.nocobase.com/v3/apps/crm/assistant-panel.webp)
 
 ## Open the Sales Expert
 
@@ -16,7 +16,7 @@ The **Sales Expert** is the agent you talk to in NocoCRM. It answers questions a
 
 In the panel you can start a new conversation, look through earlier ones, or open it full screen. All your conversations are on the **My conversations** page, which you reach from **View all** on the Overview; there you can search, filter and archive them.
 
-![The My conversations page, with a conversation about negotiating a discount](/assets/apps/crm/conversation.webp)
+![The My conversations page, with a conversation about negotiating a discount](https://static-docs.nocobase.com/v3/apps/crm/conversation.webp)
 
 ## Ask and look things up
 

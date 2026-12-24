@@ -11,7 +11,7 @@ metaDescription: 在运维监控中查看部署节点的状态、详情和资源
 
 打开**运维监控**，「部署节点」页签列出所有节点。
 
-![运维监控的「部署节点」页签：顶部是节点、需处理和托管租户的统计，下方是每个节点的状态和资源。](/assets/core/multi-tenant/platform-ops-nodes.png)
+![运维监控的「部署节点」页签：顶部是节点、需处理和托管租户的统计，下方是每个节点的状态和资源。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-nodes.png)
 
 - **顶部卡片**：汇总节点总数、需要处理的节点数，以及托管的租户数和实例数。
 - **节点列表**：每个节点一行，显示状态、实例、CPU、内存和磁盘，每分钟更新。支持按状态筛选、按名称或地址搜索；排序选择**有问题的排前面**时，需要处理的节点会置顶。行末可直接**进入维护**。
@@ -32,7 +32,7 @@ metaDescription: 在运维监控中查看部署节点的状态、详情和资源
 
 在「部署节点」列表中点击节点名称打开详情。右上角可以**设为默认节点**、**进入维护**或**退出维护**；远程节点在**⋯**菜单中还可以**重新接入**或**撤销凭据**。
 
-![Local Host 的节点详情：资源趋势与容量、节点上的实例、可折叠的节点磁盘占用和节点信息，右上角是「进入维护」。](/assets/core/multi-tenant/platform-node-detail.png)
+![Local Host 的节点详情：资源趋势与容量、节点上的实例、可折叠的节点磁盘占用和节点信息，右上角是「进入维护」。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-node-detail.png)
 
 ### 资源趋势与容量
 
@@ -44,7 +44,7 @@ metaDescription: 在运维监控中查看部署节点的状态、详情和资源
 
 磁盘健康（低于 85% 且无磁盘告警）时，「节点磁盘占用」默认收起为一行摘要，点击**查看占用前 5** 展开；磁盘紧张或出现磁盘告警时自动展开，方便快速定位占盘最多的租户。
 
-![磁盘紧张时自动展开的「节点磁盘占用」：按本机磁盘从大到小列出前 5 个租户，以及近 30 天增长。](/assets/core/multi-tenant/platform-node-disk-top5.png)
+![磁盘紧张时自动展开的「节点磁盘占用」：按本机磁盘从大到小列出前 5 个租户，以及近 30 天增长。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-node-disk-top5.png)
 
 表格只统计存放在节点本机的数据（上传文件，以及使用 SQLite 时的数据库），按合计从大到小排列。使用独立 PostgreSQL / MySQL 的租户标注「外部」，外部数据库不占节点磁盘、不计入排序。点击**按占用查看全部**会在「实例」页签按同样口径查看全部租户。
 
@@ -131,7 +131,7 @@ metaDescription: 在运维监控中查看部署节点的状态、详情和资源
 
 在**运维监控**的「实例」页签，可以查看、筛选和操作所有托管实例，排查离线或异常，以及在节点内存不足时腾出空间。
 
-![运维监控的「实例」页签：只看 Local Host 的实例，上方是节点和状态筛选，每行最右边是固定的操作列。](/assets/core/multi-tenant/platform-ops-instances.png)
+![运维监控的「实例」页签：只看 Local Host 的实例，上方是节点和状态筛选，每行最右边是固定的操作列。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-instances.png)
 
 ### 查看与筛选实例
 
@@ -173,7 +173,7 @@ metaDescription: 在运维监控中查看部署节点的状态、详情和资源
 
 节点内存不足或已达运行上限时，在「实例」页签点击已停止实例的**启动**或异常实例的**重启**，会打开对话框并列出该节点上正在运行的实例。
 
-![「节点 Local Host 内存不足，无法启动」对话框：列出节点上运行中的实例，每个后面有「停止」，底部是启动按钮。](/assets/core/multi-tenant/platform-ops-make-room.png)
+![「节点 Local Host 内存不足，无法启动」对话框：列出节点上运行中的实例，每个后面有「停止」，底部是启动按钮。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-make-room.png)
 
 1. 在不需要的实例后点击**停止**，再点击**确认停止**。该行显示「停止中…」（需要审批的节点显示「等待审批」），停止完成后从列表移除。正在执行其他操作的实例不能停止。
 2. 点击**启动「租户名」**。启动前平台会重新检查节点资源，刚停止的实例会计入释放空间。

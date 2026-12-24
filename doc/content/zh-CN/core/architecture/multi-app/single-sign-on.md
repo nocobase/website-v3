@@ -8,7 +8,7 @@ title: 统一登录与业务权限
 
 主应用管理员不会自动成为子应用管理员。不要通过同名、同邮箱或主应用角色直接授予子应用最高权限。
 
-![普通平台用户可以通过 SSO 进入子应用首页，但不会因此获得管理入口。](/assets/core/multi-app/hd-child-sso-home.png)
+![普通平台用户可以通过 SSO 进入子应用首页，但不会因此获得管理入口。](https://static-docs.nocobase.com/v3/core/multi-app/hd-child-sso-home.png)
 
 ## 托管实例的自动登录接入
 
@@ -35,7 +35,7 @@ title: 统一登录与业务权限
 
 这些配置由平台生成，不能在卡片中编辑。不要将一个实例的凭据复制给另一个实例，也不要把 secret 放入前端配置、源码或截图。
 
-![平台入口与 SSO 分别控制，签发的凭据仍由平台管理。](/assets/core/multi-app/hd-platform-access.png)
+![平台入口与 SSO 分别控制，签发的凭据仍由平台管理。](https://static-docs.nocobase.com/v3/core/multi-app/hd-platform-access.png)
 
 ## 配置子应用业务权限
 
@@ -51,7 +51,7 @@ title: 统一登录与业务权限
 
 保留本地登录供平台登录异常时恢复。保存初始凭据的方法见[管理应用实例](management.md#保存初始管理员账号)。退出子应用后若立即自动进入，应检查登录页的退出处理是否保留 `signedOut=1`，避免被现有平台会话自动登录。
 
-![子应用保留本地账号登录，同时提供平台登录入口。](/assets/core/multi-app/hd-child-local-login.png)
+![子应用保留本地账号登录，同时提供平台登录入口。](https://static-docs.nocobase.com/v3/core/multi-app/hd-child-local-login.png)
 
 ## 验证登录、应用切换与权限
 
@@ -63,7 +63,7 @@ title: 统一登录与业务权限
 4. 本地管理员仍可通过本地登录维护；本地账号不应获得伪造的平台应用列表。
 5. 停用平台用户或入口后，新的登录和后续访问检查受到限制。
 
-![打开应用切换器，可以返回平台工作台。](/assets/core/multi-app/hd-application-switcher.png)
+![打开应用切换器，可以返回平台工作台。](https://static-docs.nocobase.com/v3/core/multi-app/hd-application-switcher.png)
 
 ## 排查回调地址与登录失败
 

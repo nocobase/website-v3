@@ -11,7 +11,7 @@ metaDescription: 在门户管理中安装、进入和卸载门户，查看操作
 
 门户管理操作的是应用中已经包含的门户代码，不会从 npm 下载新门户。需要新增门户时，先按[快速开始](quickstart.md#生成第一个门户)生成并注册，再重启开发服务；生产环境需要重新构建和部署。
 
-![门户管理列表，展示门户名称、说明、安装状态与操作入口](/assets/core/multi-portal/manage/list.png)
+![门户管理列表，展示门户名称、说明、安装状态与操作入口](https://static-docs.nocobase.com/v3/core/multi-portal/manage/list.png)
 
 每行右侧的 **…** 菜单提供操作，内容随门户状态变化：
 
@@ -32,7 +32,7 @@ metaDescription: 在门户管理中安装、进入和卸载门户，查看操作
 
 安装后，管理员可以从我的门户进入。其他成员要等管理员在角色中开放门户和页面后才能看到，见[门户权限](access.md)。
 
-![已安装门户的操作菜单](/assets/core/multi-portal/manage/actions.png)
+![已安装门户的操作菜单](https://static-docs.nocobase.com/v3/core/multi-portal/manage/actions.png)
 
 ## 卸载与重新安装
 
@@ -40,7 +40,7 @@ metaDescription: 在门户管理中安装、进入和卸载门户，查看操作
 2. 阅读确认提示后点击 **卸载**；点击 **取消** 可以保留当前状态。
 3. 等待状态变为 **未安装**。
 
-![卸载门户确认框，提示保留数据和配置](/assets/core/multi-portal/manage/uninstall.png)
+![卸载门户确认框，提示保留数据和配置](https://static-docs.nocobase.com/v3/core/multi-portal/manage/uninstall.png)
 
 卸载会关闭门户入口并停止门户的运行资源，**保留业务数据、配置和数据库任务的执行历史**，不会删除源码或数据库。成员再打开门户地址时，会看到门户未安装的提示。另一个已安装的门户依赖它时，系统会阻止卸载，需要先卸载依赖它的门户。
 

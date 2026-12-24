@@ -20,7 +20,7 @@ pnpm nocobase deploy artifact upload --build --yes
 
 公開だけではインスタンスは作成・更新されません。変更したコードは新しいバージョンにし、旧成果物を削除して同じ番号で置き換えないでください。
 
-![アップロードした child-app パッケージに、公開済みバージョンと関連インスタンス数が表示されます。](/assets/core/multi-app/hd-build-artifacts.png)
+![アップロードした child-app パッケージに、公開済みバージョンと関連インスタンス数が表示されます。](https://static-docs.nocobase.com/v3/core/multi-app/hd-build-artifacts.png)
 
 ## ビルド情報と設定項目を確認する
 
@@ -28,7 +28,7 @@ pnpm nocobase deploy artifact upload --build --yes
 
 不足するドライバーやプラグインは子アプリに追加・登録して再ビルドします。インスタンス設定の変更では依存パッケージを追加できません。DB、アップロード、秘密情報、インスタンスの `config.yml` は成果物に含めません。
 
-![バージョン詳細でビルドの互換情報と関連インスタンスを確認します。](/assets/core/multi-app/hd-artifact-version.png)
+![バージョン詳細でビルドの互換情報と関連インスタンスを確認します。](https://static-docs.nocobase.com/v3/core/multi-app/hd-artifact-version.png)
 
 ## 同じバージョンから複数インスタンスを作る
 
@@ -36,7 +36,7 @@ pnpm nocobase deploy artifact upload --build --yes
 
 同じコードを再ビルドせず繰り返し配置できます。手順は[アプリインスタンスの管理](management.md)を参照してください。
 
-![バージョン、実行ノード、データベースを選び、作成前にアクセス URL を確認します。](/assets/core/multi-app/hd-create-instance.png)
+![バージョン、実行ノード、データベースを選び、作成前にアクセス URL を確認します。](https://static-docs.nocobase.com/v3/core/multi-app/hd-create-instance.png)
 
 ## 関連するインスタンスを確認する
 

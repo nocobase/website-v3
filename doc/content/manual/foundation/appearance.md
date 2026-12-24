@@ -9,7 +9,7 @@ metaDescription: White-label your NocoBase app with your own brand name, logos, 
 
 ## Brand assets and site-wide defaults
 
-![System settings › Appearance: 1 app name and default language, 2 logos, favicon and watermark, 3 live preview](/assets/manual/foundation/appearance-settings.webp)
+![System settings › Appearance: 1 app name and default language, 2 logos, favicon and watermark, 3 live preview](https://static-docs.nocobase.com/v3/manual/foundation/appearance-settings.webp)
 
 1. **App name & default language**: App name appears in browser tabs, the sign-in screen, and the sidebar header; default language sets the initial language for new visitors and members who have not set a personal preference.
 2. **Logos, favicon & watermark**: Upload light/dark expanded and collapsed logos as needed (omitted variants fall back automatically); **configuring a custom logo automatically hides the NocoBase promo panel on the sign-in page**. Replace the favicon and watermark too (up to 2 MB on the default [File storage](file-storage.md) disk, or `public/` paths / HTTPS URLs).

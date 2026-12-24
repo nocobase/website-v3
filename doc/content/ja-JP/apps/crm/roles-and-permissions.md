@@ -26,7 +26,7 @@ NocoCRM で何を閲覧し、何を操作できるかは、その人のロール
 
 利用者が自分で登録することはできません。CRM のレコードをまだ担当している人、作成したことがある人、承認する必要がある人は削除できないため、代わりに無効にしてください。
 
-![ユーザーのページ。デモチームのメンバーとそのロールを表示](/assets/apps/crm/ja-JP/users.webp)
+![ユーザーのページ。デモチームのメンバーとそのロールを表示](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/users.webp)
 
 ## ロールの権限を変更する
 
@@ -34,7 +34,7 @@ NocoCRM で何を閲覧し、何を操作できるかは、その人のロール
 
 変更はすぐに反映されます。
 
-![Roles & permissions のページ。営業担当ロールを選択](/assets/apps/crm/ja-JP/roles.webp)
+![Roles & permissions のページ。営業担当ロールを選択](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/roles.webp)
 
 **Permission check** で、ある人が何をできるか、その理由を確認できます。
 

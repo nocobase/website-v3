@@ -16,7 +16,7 @@ metaDescription: 顧客のテナント管理者アカウントを用意し、プ
 
 たとえば、Northwind Research Lab の管理者 Lena Park に、ユーザー名 `northwind_admin` のアカウントを作成します。
 
-![New account：氏名、メールアドレス、ユーザー名を入力し、プラットフォームのロールは空のままにします。](/assets/core/multi-tenant/platform-account-create.png)
+![New account：氏名、メールアドレス、ユーザー名を入力し、プラットフォームのロールは空のままにします。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-account-create.png)
 
 ## テナントを作成する
 
@@ -26,7 +26,7 @@ metaDescription: 顧客のテナント管理者アカウントを用意し、プ
 
 基本情報は **Application & deployment**、**Customer information**、および（プラットフォームでホストする場合）**Database** のカードに分かれています。
 
-![ステップ 1：基本情報。](/assets/core/multi-tenant/platform-tenant-basic.png)
+![ステップ 1：基本情報。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-basic.png)
 
 | 項目 | 入力内容 |
 | --- | --- |
@@ -44,7 +44,7 @@ metaDescription: 顧客のテナント管理者アカウントを用意し、プ
 - 外部データベースには空のデータベースを事前に作成しておきます。プラットフォームはデータベースを作成も削除もせず、2 つのテナントで 1 つのデータベースを共有することもできません。
 - プラットフォームのバックアップは SQLite、PostgreSQL、MySQL のみに対応しており、PostgreSQL と MySQL ではデプロイノードに対応するバックアップツールも必要です。不足している場合はページに表示されます。それ以外のデータベースでは、日常のバックアップもアップグレード前のバックアップも各自で行う必要があります。[自分でバックアップするテナント](backups.md#自分でバックアップするテナント)を参照してください。
 
-![PostgreSQL を選択したときのデータベース接続フォーム。](/assets/core/multi-tenant/platform-tenant-database.png)
+![PostgreSQL を選択したときのデータベース接続フォーム。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-database.png)
 
 ### デプロイノードを選ぶ
 
@@ -65,7 +65,7 @@ metaDescription: 顧客のテナント管理者アカウントを用意し、プ
 | Isolated from the outside | 既定でオンです。オンのままにすることをおすすめします。テストテナントは実在の人に SMS、メール、Feishu、WeCom の通知を送らず、連携する外部システムを呼び出さず、定期的なリマインダーもすべて止めます。選んだバージョンが対応している必要があり、セルフホストのテナントではオンにできません |
 | Delete when expired | 一時的に試すだけで残さない場合にオンにします。期限切れ時にテナントがインスタンスとデータごと削除され、元に戻せません。オフの場合は期限切れ後に **Expired** となり、データは残ります |
 
-![用途を Test にすると表示される独立したテストテナント設定カードと折りたたまれた顧客情報。](/assets/core/multi-tenant/platform-tenant-test-options.png)
+![用途を Test にすると表示される独立したテストテナント設定カードと折りたたまれた顧客情報。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-test-options.png)
 
 本番テナントの設定をもとにテストテナントを作る場合は、そのテナントの詳細から作成できます。[本番テナントからテストテナントを作成する](#本番テナントからテストテナントを作成する)を参照してください。
 
@@ -75,7 +75,7 @@ metaDescription: 顧客のテナント管理者アカウントを用意し、プ
 
 よく一緒に販売するポータルは、事前に[よく使う組み合わせを設定](publish-versions.md#よく使う組み合わせを設定する)しておきます。**Apply a common combination** で組み合わせを選ぶと、ポータルとユーザー数がまとめて入力され、その後も調整できます。組み合わせのうち、バージョンに含まれないポータルは選択されません。
 
-![ステップ 2：ポータルを選択し、ライセンスを設定します。](/assets/core/multi-tenant/platform-tenant-portals.png)
+![ステップ 2：ポータルを選択し、ライセンスを設定します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-portals.png)
 
 同じステップでライセンスを設定します。
 
@@ -93,7 +93,7 @@ metaDescription: 顧客のテナント管理者アカウントを用意し、プ
 2. ドロップダウンでテナント管理者にするプラットフォームアカウントを選択し、**Add administrator** をクリックします。1 人以上が必要で、複数人を指定できます。
 3. 一覧には操作中の自分のプラットフォームアカウント（**You** と表示）が既定で含まれます。この顧客を担当しない場合は **Remove** をクリックします。
 
-![ステップ 3：プラットフォームサインインをオンにし、テナント管理者を設定します。](/assets/core/multi-tenant/platform-tenant-create-admins.png)
+![ステップ 3：プラットフォームサインインをオンにし、テナント管理者を設定します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-create-admins.png)
 
 ### Confirm
 
@@ -111,7 +111,7 @@ metaDescription: 顧客のテナント管理者アカウントを用意し、プ
 
 すべて完了すると、ページ上部に **Provisioning complete** と表示され、テナントの状態は **Running**、ライセンスは適用済みになります。ローカルノードでは、1 つのテナントの開通に約 1 分かかります。
 
-![開通完了後のテナント詳細。5 つのステップがすべて完了し、インスタンスが稼働し、ライセンスが適用されています。](/assets/core/multi-tenant/platform-tenant-provisioned.png)
+![開通完了後のテナント詳細。5 つのステップがすべて完了し、インスタンスが稼働し、ライセンスが適用されています。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-provisioned.png)
 
 **License & portals** タブで選択したポータルがすべて利用可能になっていることを確認してから、アクセス URL をテナント管理者に伝えます。
 
@@ -131,11 +131,11 @@ metaDescription: 顧客のテナント管理者アカウントを用意し、プ
 
 開通完了の通知にある **Open app**、またはテナント詳細の **Basic information** にあるアクセスアドレスをクリックすると、テナントアプリのサインインページが開きます。プラットフォームサインインがオンのテナントでは、ページ下部に **Sign in with platform account** が表示されます。
 
-![テナントアプリのサインインページ。](/assets/core/multi-tenant/tenant-sign-in.png)
+![テナントアプリのサインインページ。](https://static-docs.nocobase.com/v3/core/multi-tenant/tenant-sign-in.png)
 
 テナント管理者がこれをクリックし、プラットフォームのサインインページで自分のプラットフォームアカウントとパスワードを入力すると、テナントアプリのワークベンチに戻ります。この方法で初めてサインインしたとき、自動的にテナントアプリの管理者になります。
 
-![テナント管理者の初回サインイン後のワークベンチ。ライセンスされたポータル、ライセンスの残り日数、ユーザー数が表示されます。](/assets/core/multi-tenant/tenant-workbench.png)
+![テナント管理者の初回サインイン後のワークベンチ。ライセンスされたポータル、ライセンスの残り日数、ユーザー数が表示されます。](https://static-docs.nocobase.com/v3/core/multi-tenant/tenant-workbench.png)
 
 以降、従業員のアカウント、ロール、ポータルの権限はテナント管理者がテナントアプリで管理し、プラットフォームは関与しません。
 
@@ -164,7 +164,7 @@ metaDescription: 顧客のテナント管理者アカウントを用意し、プ
 
 テナント詳細の **Provisioning progress** に、失敗したステップと原因が表示されます。**Deployment log** をクリックするとデプロイのログ全体を確認でき、プラットフォームアシスタントを設定している場合は **Diagnose** で失敗の原因を分析させることもできます。原因を取り除いてから **Retry from the failed step** をクリックすると、プラットフォームは失敗したステップから再開し、作成済みのインスタンスをそのまま使います。インスタンスが重複して作成されることも、データが削除されることもありません。
 
-![開通に失敗したテナント。Provisioning progress に失敗したステップと原因が表示され、その下に Retry from the failed step、Diagnose、Deployment log があります。](/assets/core/multi-tenant/platform-tenant-failed.png)
+![開通に失敗したテナント。Provisioning progress に失敗したステップと原因が表示され、その下に Retry from the failed step、Diagnose、Deployment log があります。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-failed.png)
 
 インスタンスの作成前にデータベース接続で失敗した場合は、**Change database connection** で接続情報とパスワードを入力し直してから、開通を再試行できます。
 

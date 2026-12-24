@@ -12,7 +12,7 @@ metaDescription: 「System settings › Departments」で部署ツリー、主�
 
 部署に所属するメンバーは[ユーザー](users.md)から選びます（サービスアカウントやシステム API キーは所属できません）。
 
-![System settings › Departments：1 機能タブ（エンタープライズ含む）、2 多階層部署ツリー、3 メンバー所属と職位、4 Excel 取込とメンバー追加](/assets/manual/foundation/departments-members.webp)
+![System settings › Departments：1 機能タブ（エンタープライズ含む）、2 多階層部署ツリー、3 メンバー所属と職位、4 Excel 取込とメンバー追加](https://static-docs.nocobase.com/v3/manual/foundation/departments-members.webp)
 
 1. **機能タブ**：基本版は **Departments & members**・**Job titles**、エンタープライズ版はさらに **Org chart**・**Reporting**・**Change log** が加わります。
 2. **多階層部署ツリー**：階層無制限・複数の最上位部署に対応（名前に `/` は使用不可）。配下を含む重複除去済みの人数を表示し、未所属メンバーもすぐ絞り込めます。削除時はメンバーと既存伝票の移管先を指定できます。
@@ -33,11 +33,11 @@ metaDescription: 「System settings › Departments」で部署ツリー、主�
 
 - **組織図**：組織全体をツリー表示し、部門長不在の部署をハイライト。特定部署へのフォーカス表示と白背景の PNG / SVG 画像出力に対応します。
 
-![エンタープライズ版の組織図：部署・部門長・在籍人数を可視化し、ブランチ集中表示や PNG / SVG 出力に対応](/assets/manual/foundation/departments-org-chart.webp)
+![エンタープライズ版の組織図：部署・部門長・在籍人数を可視化し、ブランチ集中表示や PNG / SVG 出力に対応](https://static-docs.nocobase.com/v3/manual/foundation/departments-org-chart.webp)
 
 - **レポートラインと直属上長**：主所属から自動計算される**部門上長（実線）**に加え、部門横断の**直属上長（破線）**を最大 10 名まで指定できます。すべての変更で**循環レポートを自動検知・拒否**し、**Reporting** タブで個人の上方向チェーン全体を確認できます。
 
-![レポート関係図：実線で部門上長、破線で部門横断の直属上長を可視化](/assets/manual/foundation/departments-reporting.webp)
+![レポート関係図：実線で部門上長、破線で部門横断の直属上長を可視化](https://static-docs.nocobase.com/v3/manual/foundation/departments-reporting.webp)
 
 - **Excel 一括インポート**：部署とメンバーの Excel を事前検証し、エラーがあれば書き込みを止めて注釈付きファイルを返却。問題がなければ一括で適用します。
 - **変更履歴とエクスポート**：部署・メンバー・部門長・職位・レポートライン・一括取込のすべての変更を記録し、操作者・日付・種別で絞り込んでエクスポートできます。

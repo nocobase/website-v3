@@ -20,7 +20,7 @@ The first upload creates the application package. Alternatively, run `pnpm build
 
 Uploading neither creates instances nor upgrades existing ones. Give changed code a new version. Do not delete and replace old content to reuse a version number.
 
-![The uploaded child-app package contains a published version and its instance count.](/assets/core/multi-app/hd-build-artifacts.png)
+![The uploaded child-app package contains a published version and its instance count.](https://static-docs.nocobase.com/v3/core/multi-app/hd-build-artifacts.png)
 
 ## Inspect build platforms, runtime requirements and configuration
 
@@ -30,7 +30,7 @@ The runtime node must match the OS, CPU architecture, libc and runtime requireme
 
 Archives distribute code and runtime dependencies, not a particular instance's database, uploads, secrets or `config.yml`.
 
-![Version details show build compatibility and associated application instances.](/assets/core/multi-app/hd-artifact-version.png)
+![Version details show build compatibility and associated application instances.](https://static-docs.nocobase.com/v3/core/multi-app/hd-artifact-version.png)
 
 ## Create several instances from one version
 
@@ -38,7 +38,7 @@ Choose **Create application instance** from a version or package's more menu. Gi
 
 Publish once and deploy several times without rebuilding identical code. See [Manage application instances](management.md) for creation details.
 
-![Choose a version, runtime node and database, then review the access address before creating an instance.](/assets/core/multi-app/hd-create-instance.png)
+![Choose a version, runtime node and database, then review the access address before creating an instance.](https://static-docs.nocobase.com/v3/core/multi-app/hd-create-instance.png)
 
 ## View instances associated with a version
 

@@ -24,7 +24,7 @@ metaDescription: "全面了解 NocoBase 3 审批的版本控制与发布机制�
 
 点击设计器右上角 **模拟提交**，任选一位模拟发起人并填入测试金额、折扣率等表单值，无需创建真实审批单、也不会锁定草稿版本，立刻就能演练出单据会命中哪条条件分支、经过哪些节点、每个节点具体路由给哪几位审批人：
 
-![模拟提交对话框：选择模拟发起人并填入测试折扣率与订单金额，不落库即可一键演练完整审批路径与各节点命中的审批人](/assets/manual/foundation/approvals-sim-zh.webp)
+![模拟提交对话框：选择模拟发起人并填入测试折扣率与订单金额，不落库即可一键演练完整审批路径与各节点命中的审批人](https://static-docs.nocobase.com/v3/manual/foundation/approvals-sim-zh.webp)
 
 ### 2. 在线运行自动化测试
 
@@ -34,7 +34,7 @@ metaDescription: "全面了解 NocoBase 3 审批的版本控制与发布机制�
 
 打开 **版本历史**，选中待启用候选版本并点击 **与当前版本对比**，系统会把新旧两版在节点增删、分支条件、表决方式、字段权限、人员绑定与联动脚本上的全部变动集中列出来，方便上线前做最终复核：
 
-![版本差异对比弹窗：清晰列出 V3 候选版本相对 V2 生效版本在节点、字段权限、表决方式、源码文件与审批人员上的全部变动](/assets/manual/foundation/approvals-release-zh.webp)
+![版本差异对比弹窗：清晰列出 V3 候选版本相对 V2 生效版本在节点、字段权限、表决方式、源码文件与审批人员上的全部变动](https://static-docs.nocobase.com/v3/manual/foundation/approvals-release-zh.webp)
 
 ## 启用、复制、回滚与包导入导出
 

@@ -5,7 +5,7 @@ description: 返金、値引き、サービス延長などを顧客に約束す�
 
 返金や値引きなど、自分では決められないことを顧客から求められたら、約束する前に承認を申請します。スーパーバイザーが判断し、結果はチケットに記録されます。
 
-![承認一覧。判断待ちの申請が並ぶ](/assets/apps/support/ja-JP/approvals.webp)
+![承認一覧。判断待ちの申請が並ぶ](https://static-docs.nocobase.com/v3/apps/support/ja-JP/approvals.webp)
 
 ## 承認を申請する
 

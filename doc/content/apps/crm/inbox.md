@@ -9,7 +9,7 @@ What the Agents have worked out in the background waits for you in **To decide**
 
 The number next to **To decide** in the menu is how many suggestions are waiting for you.
 
-![The To decide page, with the list of suggestions on the left and an opportunity follow-up open on the right](/assets/apps/crm/decisions.webp)
+![The To decide page, with the list of suggestions on the left and an opportunity follow-up open on the right](https://static-docs.nocobase.com/v3/apps/crm/decisions.webp)
 
 **Not handled** lists:
 

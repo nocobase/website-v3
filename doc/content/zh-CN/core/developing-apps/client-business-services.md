@@ -186,11 +186,11 @@ async function submit(event: FormEvent) {
 
 打开示例的 `/service-products`，点击商品行的 **Edit**，修改名称后点击 **Save changes**。列表应显示新名称，两个 **Successful changes** 计数同时增加。
 
-![保存后商品列表和两个变更计数同步更新](/assets/core/client-services/saved.png)
+![保存后商品列表和两个变更计数同步更新](https://static-docs.nocobase.com/v3/core/client-services/saved.png)
 
 将 **Response mode** 改为 **Fail** 再保存，页面显示失败提示并保留草稿，列表和计数不变。
 
-![请求失败后保留编辑草稿和原有计数](/assets/core/client-services/failed.png)
+![请求失败后保留编辑草稿和原有计数](https://static-docs.nocobase.com/v3/core/client-services/failed.png)
 
 [查看完整编辑组件](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/pages/service-products/editor.tsx)
 
@@ -220,11 +220,11 @@ useEffect(() => {
 
 选择 **Slow (3 seconds)** 后保存，可以看到禁用的输入、**Saving…** 和 **Cancel request**。点击取消，客户端停止等待，计数不增加。
 
-![等待慢响应时可以取消请求](/assets/core/client-services/pending.png)
+![等待慢响应时可以取消请求](https://static-docs.nocobase.com/v3/core/client-services/pending.png)
 
 取消请求不保证服务端撤销修改。此示例特意先更新内存记录，再延迟返回响应：取消后点击 **Refresh list**，仍可看到服务端已保存的新名称。真实业务需要撤销时，应另外设计服务端操作。
 
-![取消后刷新列表，仍能看到服务端已经保存的名称](/assets/core/client-services/cancelled.png)
+![取消后刷新列表，仍能看到服务端已经保存的名称](https://static-docs.nocobase.com/v3/core/client-services/cancelled.png)
 
 [查看请求取消与卸载清理](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/pages/service-products/editor.tsx)
 
@@ -321,7 +321,7 @@ this.app.container.resolveIfCreated(productsServiceToken)?.dispose();
 
 点击 **Hide second view** 卸载第二个计数组件，再保存商品，第一个计数仍应更新。点击 **Show second view** 后，新挂载的组件会读取最新快照，不必等待下一次保存。
 
-![卸载第二个视图后，第一个计数继续更新](/assets/core/client-services/unmounted.png)
+![卸载第二个视图后，第一个计数继续更新](https://static-docs.nocobase.com/v3/core/client-services/unmounted.png)
 
 若服务自己创建连接、定时器或后台请求，也应由服务负责关闭或取消。完整容器契约和生命周期顺序见[服务容器与 Token](../framework/services/container.md)及 [ServiceProvider 与服务生命周期](../extension-development/service-provider.md)。
 

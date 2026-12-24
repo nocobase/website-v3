@@ -5,7 +5,7 @@ description: Create and follow up on leads in NocoCRM, from New to Working, Nurt
 
 A lead is a sales opportunity that has not been verified yet. Follow it up until you convert it into a company, a contact and an opportunity, or decide it is invalid or should be nurtured.
 
-![The leads board, with New, Working, Nurturing and Converted columns](/assets/apps/crm/leads.webp)
+![The leads board, with New, Working, Nurturing and Converted columns](https://static-docs.nocobase.com/v3/apps/crm/leads.webp)
 
 ## Create a lead
 
@@ -31,7 +31,7 @@ When you accept a follow-up's **Nurture** suggestion, a review task is scheduled
 
 Leads without an owner are in the lead pool, where anyone in sales can claim them. Select **Pool** above the lead list to see only these.
 
-![The Pool tab of the lead list, where every lead can be claimed](/assets/apps/crm/lead-pool.webp)
+![The Pool tab of the lead list, where every lead can be claimed](https://static-docs.nocobase.com/v3/apps/crm/lead-pool.webp)
 
 - **Claim**: click **Claim** in the list or on the lead, and it is yours. There is no limit on how many. You can edit and follow up on a lead once you have claimed it.
 - **Release to pool**: give up a lead you cannot follow with **Release to pool** and say why; the reason is recorded on the timeline. Someone with the **Assign records to others** permission can release anyone's lead, and its former owner is notified. Converted and invalid leads cannot be released.
@@ -55,6 +55,6 @@ When you create a lead by organising with AI and a lead for the same person alre
 
 A lead needs an owner to be converted, so claim a pooled lead first. When you are sure there is a real opportunity, choose **Convert** on the lead. The company, contact and opportunity can each be created new or linked to an existing record: NocoCRM matches a company by name or website domain, and a contact by email, phone or the same name, and links the match by default when there is only one. Linking an existing record fills only its empty fields, unless you tick the fields to overwrite.
 
-![The lead conversion dialog, with its company and contact sections](/assets/apps/crm/lead-convert.webp)
+![The lead conversion dialog, with its company and contact sections](https://static-docs.nocobase.com/v3/apps/crm/lead-convert.webp)
 
 A new company starts as **Qualified**, and a new opportunity starts at **Qualification**. A converted lead becomes read-only, and its tasks move to the company and the opportunity.

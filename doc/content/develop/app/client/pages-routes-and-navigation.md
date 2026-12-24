@@ -39,7 +39,7 @@ export default [appRoutes, appendedRoutes, projectRoutes, systemSettingsRoutes];
 
 Open **Project list** from the example home page to see the registered page and its navigation entry. Its `authz` requires project access, which the example administrator has.
 
-![A static project page with a default component export and navigation entry](/assets/core/developing-apps/pages-routes-and-navigation/projects.png)
+![A static project page with a default component export and navigation entry](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/projects.png)
 
 [View source][routes]
 
@@ -59,7 +59,7 @@ Select **Open as a full page** in the project drawer to see this named export at
 
 A loader receives no route parameters and is not a data fetching function. Read parameters inside the component, and see [data requests, forms, and state](data-requests-and-forms.md) for fetching data. Do not return a JSX element directly from the loader.
 
-![The standalone project page loaded through a named export](/assets/core/developing-apps/pages-routes-and-navigation/standalone.png)
+![The standalone project page loaded through a named export](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/standalone.png)
 
 [View source][workspace]
 
@@ -91,7 +91,7 @@ const project = projects.find((item) => item.id === projectId);
 
 Parameter values are strings, and children can read parent parameters. `/projects/p100` resolves Harbor launch; `/projects/missing` displays a missing-record message. The template handles route matching; the page implements record lookup and missing-record handling.
 
-![An unknown project displays a missing-record message](/assets/core/developing-apps/pages-routes-and-navigation/missing.png)
+![An unknown project displays a missing-record message](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/missing.png)
 
 [View source][detail]
 
@@ -123,7 +123,7 @@ const query = search.get('q') ?? '';
 
 `RecordLink` wraps React Router's [`Link`](https://reactrouter.com/api/components/Link). Relative `p100` extends the list path. Pass the query explicitly: nesting does not preserve it automatically. The list filters its fixtures by `q`; `setSearch(next, { replace: true })` avoids creating a history entry for each edit.
 
-![The q query filters the list and is included in detail links](/assets/core/developing-apps/pages-routes-and-navigation/filtered.png)
+![The q query filters the list and is included in detail links](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/filtered.png)
 
 [View source][list]
 
@@ -208,8 +208,8 @@ if (matchPath({ path: parent.pathname, end: true }, location.pathname)) {
 
 `Navigate replace` avoids adding a redundant parent entry to history. `end: true` prevents a direct visit to Owners from being redirected to Summary. `NavLink` identifies the active tab; `Outlet` renders its content. Both children inherit the report page's authorization.
 
-![The parent report address opens Summary by default](/assets/core/developing-apps/pages-routes-and-navigation/summary.png)
-![Opening Owners directly preserves that tab and its parent navigation](/assets/core/developing-apps/pages-routes-and-navigation/owners.png)
+![The parent report address opens Summary by default](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/summary.png)
+![Opening Owners directly preserves that tab and its parent navigation](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/owners.png)
 
 [View source][reports]
 
@@ -235,7 +235,7 @@ export default function ProjectWorkspace() {
 
 The workspace still renders through the list's outlet. Its heading and breadcrumb use the project name; see [static and dynamic breadcrumbs](#static-and-dynamic-breadcrumbs) for that configuration.
 
-![RouteChildPage covers the list content while keeping application navigation](/assets/core/developing-apps/pages-routes-and-navigation/workspace.png)
+![RouteChildPage covers the list content while keeping application navigation](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/workspace.png)
 
 [View source][workspace]
 
@@ -258,7 +258,7 @@ const { listSearch } = useOutletContext<{ listSearch: string }>();
 
 Selecting a project opens the drawer over the filtered list. Opening or refreshing `/projects/p100?q=Harbor` restores this page state.
 
-![The detail drawer keeps the filtered list behind it](/assets/core/developing-apps/pages-routes-and-navigation/drawer.png)
+![The detail drawer keeps the filtered list behind it](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/drawer.png)
 
 Select **Prepare launch checklist** to open `/projects/p100/tasks/t200?q=Harbor`. [task.tsx][task] reads its own parameter and the parent parameter, then renders `RouteDialog`:
 
@@ -273,7 +273,7 @@ const { projectId, taskId } = useParams();
 
 Keep the second `Outlet` inside the detail drawer: it renders the task dialog. **Back to project** closes only the inner dialog. Closing the drawer then returns to the list. Declare `presentation: { kind: 'dialog' | 'drawer', title: '<translation key>' }` on overlay routes so the panel opens immediately while the chunk and permission check resolve; see [UI components and interactions](ui-components-and-interactions.md) for details.
 
-![A task dialog above the project drawer reads both path parameters](/assets/core/developing-apps/pages-routes-and-navigation/task.png)
+![A task dialog above the project drawer reads both path parameters](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/task.png)
 
 [View detail source][detail], [View task source][task]
 
@@ -283,8 +283,8 @@ Keep the second `Outlet` inside the detail drawer: it renders the task dialog. *
 
 Try the draft dialog from `/projects?q=Harbor`: **New draft** opens `/projects/new?q=Harbor`. Enter a name and select **Preview draft**, then **Finish preview** to return to `/projects?q=Harbor` with the search preserved. These actions do not create a project.
 
-![The static new child route opens a draft form](/assets/core/developing-apps/pages-routes-and-navigation/draft.png)
-![Draft preview with the action that closes the dialog](/assets/core/developing-apps/pages-routes-and-navigation/draft-preview.png)
+![The static new child route opens a draft form](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/draft.png)
+![Draft preview with the action that closes the dialog](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/draft-preview.png)
 
 The [complete form][draft] gets `close()` from `useRouteOverlay()` inside a component rendered in the dialog:
 
@@ -346,7 +346,7 @@ While confirmation is open, overlapping requests share one Promise so a single c
 
 The full implementation also handles `beforeunload` for reloads and leaving the site. The browser supplies that native confirmation text; application navigation guards do not replace it.
 
-![An asynchronous navigation guard waits for the discard decision](/assets/core/developing-apps/pages-routes-and-navigation/guard.png)
+![An asynchronous navigation guard waits for the discard decision](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/guard.png)
 
 [View source][draft]
 
@@ -395,7 +395,7 @@ The child's `path: '/'` lands at the group address `/reports`. The group itself 
 
 `title` is text or a translation key; `icon` is a React component such as a Lucide icon, not a string or JSX element. `order` is a finite number, defaults to `0`, and sorts siblings in ascending order. Group headings do not show icons. A nested task keeps Project list selected. Authorization hides inaccessible pages and empty groups.
 
-![Pathless and prefixed groups, with additional pages under Insights](/assets/core/developing-apps/pages-routes-and-navigation/navigation.png)
+![Pathless and prefixed groups, with additional pages under Insights](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/navigation.png)
 
 [View source][routes]
 
@@ -674,9 +674,9 @@ The [route definitions][routes] demonstrate all three `auth` values in separate 
 | `guest` | Open `/welcome` while signed out | Shows the guest welcome page; signed-in visitors are redirected away |
 | `optional` | Open `/public-projects` signed in or out | Both identities can open the standalone layout |
 
-![A required route sends a signed-out visitor to the login page](/assets/core/developing-apps/pages-routes-and-navigation/login.png)
-![A guest route displays its welcome page before sign-in](/assets/core/developing-apps/pages-routes-and-navigation/guest.png)
-![An optional route is available without signing in and uses a standalone layout](/assets/core/developing-apps/pages-routes-and-navigation/public.png)
+![A required route sends a signed-out visitor to the login page](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/login.png)
+![A guest route displays its welcome page before sign-in](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/guest.png)
+![An optional route is available without signing in and uses a standalone layout](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/public.png)
 
 Root routes default to `required`. Descendants inherit `auth` and cannot change it to another value. Authentication alone does not grant page access.
 
@@ -706,13 +706,13 @@ In **System settings → Permission management → Roles and permissions**, crea
 - Reports remain available through `skip`, while still requiring sign-in.
 - The administrator menu is hidden and `/admin-notes/child` is denied. The child's `skip` cannot bypass its parent's `unrestricted` requirement.
 
-![A project viewer can use the list without draft or administrator controls](/assets/core/developing-apps/pages-routes-and-navigation/viewer.png)
-![Project access alone is insufficient to open a new draft](/assets/core/developing-apps/pages-routes-and-navigation/draft-denied.png)
-![A child with skip cannot bypass an unrestricted parent](/assets/core/developing-apps/pages-routes-and-navigation/admin-denied.png)
+![A project viewer can use the list without draft or administrator controls](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/viewer.png)
+![Project access alone is insufficient to open a new draft](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/draft-denied.png)
+![A child with skip cannot bypass an unrestricted parent](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/admin-denied.png)
 
 An administrator can open **Administrator notes → Open child page**. `unrestricted` means an identity with unrestricted access, not every signed-in user.
 
-![An unrestricted account can open the administrator parent and child](/assets/core/developing-apps/pages-routes-and-navigation/admin.png)
+![An unrestricted account can open the administrator parent and child](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/admin.png)
 
 With no ancestor page to inherit from, an omitted `authz` defaults to `unrestricted` for `required`, or `skip` for `guest` and `optional`. Declare it explicitly on the first page of each tree (or use the `pageAccess()` and `actionAccess()` helpers from `@nocobase/app-client/plugins`). Pure groups cannot declare `authz`.
 
@@ -741,7 +741,7 @@ export const appendedRoutes = defineAppRoutes([
 
 [client/routes.ts][collection] deliberately collects `appendedRoutes` before `projectRoutes`, showing that the target may be declared later. In a larger application, place contributions in separate files and collect them in a flat array.
 
-![A separate same-package contribution appears under Insights](/assets/core/developing-apps/pages-routes-and-navigation/exports.png)
+![A separate same-package contribution appears under Insights](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/exports.png)
 
 [reporting-plugin.ts][plugin] is a client contribution factory kept in this app. `@example/project-reporting` demonstrates a plugin namespace; it is not a separate npm package to install. Use `package:group` to attach across packages:
 
@@ -759,7 +759,7 @@ export const appendedRoutes = defineAppRoutes([
 
 Attaching this entry to the app's `reportsGroup` produces `/reports/snapshot`. The route and translation namespace still belong to the plugin, which registers both locales. The shipped configuration enables a [component override](#replace-page-components). Temporarily clear the override array in `client/route-overrides.ts` to see the original page below, then restore it.
 
-![The original reporting contribution, captured with the component override temporarily cleared](/assets/core/developing-apps/pages-routes-and-navigation/plugin-original.png)
+![The original reporting contribution, captured with the component override temporarily cleared](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/plugin-original.png)
 
 `parent` is allowed only on contribution root entries and must target a group, not a page. Missing targets, cycles, and `parent` inside existing `children` fail validation. Add page children through `children`. Siblings sort by `navigation.order`; equal values keep existing children first, then appended contributions in registration order.
 
@@ -792,7 +792,7 @@ reportingPlugin({ enabled: true }),
 
 `routes(options)` is a synchronous registration function returning one contribution or a flat array. It does not run again when React state or the current user changes. To try disabling the contribution, change `enabled` to `false` and clear the [component override](#replace-page-components) array to `[]` so it does not target an absent route. Restore both afterward. An isolated test also covers this option.
 
-![Disabling the reporting contribution removes Reporting snapshot from Insights](/assets/core/developing-apps/pages-routes-and-navigation/plugin-disabled.png)
+![Disabling the reporting contribution removes Reporting snapshot from Insights](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/plugin-disabled.png)
 
 [View source][plugin]
 
@@ -822,7 +822,7 @@ const appRuntime = defineAppRuntime({
 
 The runtime does not discover `route-overrides.ts` automatically: pass it explicitly to `defineAppRuntime()`. An override preserves the path, authorization, navigation, owning package, and children. The component still runs under the original package's translation namespace. `componentEntry` records the source entry; `componentLoader` loads the component.
 
-![The custom reporting component keeps its original menu entry and URL](/assets/core/developing-apps/pages-routes-and-navigation/plugin-custom.png)
+![The custom reporting component keeps its original menu entry and URL](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/plugin-custom.png)
 
 Temporarily use an empty override array to see the original component, then restore it. Targets must be registered pages, not groups; each ID may be overridden only once. Do not register a duplicate path to replace a page.
 
@@ -846,12 +846,12 @@ Temporarily use an empty override array to see the original component, then rest
 }
 ```
 
-![The template loading state while the route component loads](/assets/core/developing-apps/pages-routes-and-navigation/loading.png)
-![Page content after the component loads](/assets/core/developing-apps/pages-routes-and-navigation/loaded.png)
+![The template loading state while the route component loads](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/loading.png)
+![Page content after the component loads](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/loaded.png)
 
 **Try a page error** opens `/route-status/error`. Its component deliberately throws to demonstrate the [ClientRoute][client-route] error interface. Do not keep this intentional exception in a production page. Reload after fixing the component or network problem. A rejected loader Promise reaches the same error interface.
 
-![A component exception displays the error interface and retry action](/assets/core/developing-apps/pages-routes-and-navigation/error.png)
+![A component exception displays the error interface and retry action](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/error.png)
 
 [View loader source][routes], [View template error handling source][client-route]
 
@@ -859,7 +859,7 @@ Temporarily use an empty override array to see the original component, then rest
 
 **Try an unknown address** opens the unregistered `/unknown-example`. The current [app-router.tsx][app-router] redirects it to the home page. This fallback belongs to the application template; `defineAppRoutes()` does not accept `path: '*'`.
 
-![The template redirects an unknown address to the example home page](/assets/core/developing-apps/pages-routes-and-navigation/unknown.png)
+![The template redirects an unknown address to the example home page](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/unknown.png)
 
 [View source][app-router]
 
@@ -918,7 +918,7 @@ SQLite is the demonstration and verification environment for this example. It ne
 
 The home page links to each demo. Projects and tasks are public fictional fixtures. **New draft** demonstrates routing and form state without saving business records. Users, roles, and authentication use the app's real SQLite database.
 
-![The example home page links to each routing demo](/assets/core/developing-apps/pages-routes-and-navigation/home.png)
+![The example home page links to each routing demo](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/home.png)
 
 ### Verify the example
 

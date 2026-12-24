@@ -39,7 +39,7 @@ pnpm check:portal-archive storage/exports/dist.tar.gz
 3. 需要时填写**版本备注**，例如“实验室演示版”。选择版本时会显示这段备注，部署和升级记录仍使用版本号。
 4. 点击**上传**。
 
-![上传版本包对话框，已选择 dist.tar.gz 并填写版本备注。](/assets/core/multi-tenant/platform-version-upload.png)
+![上传版本包对话框，已选择 dist.tar.gz 并填写版本备注。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-version-upload.png)
 
 上传 100 MB 左右的版本包通常需要一两分钟。第一次上传某个应用时，页面上方会多出这个应用的卡片，名称取自版本包中的应用显示名。
 
@@ -57,7 +57,7 @@ pnpm check:portal-archive storage/exports/dist.tar.gz
 | 可推送的应用 | 选择**指定应用**；选择**全部应用**时，还可以推送平台上还没有的新应用 |
 | 有效期 | 密钥到期后推送会失败，需要轮换或新建 |
 
-![新建 API 密钥：填写名称，选择可推送的应用和有效期。](/assets/core/multi-tenant/platform-api-key-create.png)
+![新建 API 密钥：填写名称，选择可推送的应用和有效期。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-api-key-create.png)
 
 创建后密钥只显示一次。复制后保存到 CI 的密钥变量，例如 `NB_PLATFORM_API_KEY`，不要写进代码仓库。这个密钥只能上传所选应用的新版本，不能发布版本，也不能访问平台的其他功能。在密钥列表中可以轮换、编辑、停用或删除密钥；轮换后旧密钥立即失效，记得同步更新 CI 里的变量。
 
@@ -74,7 +74,7 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
   --data-binary @storage/exports/dist.tar.gz
 ```
 
-![「接入说明」对话框中的推送命令和说明。](/assets/core/multi-tenant/platform-api-key-guide.png)
+![「接入说明」对话框中的推送命令和说明。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-api-key-guide.png)
 
 `Idempotency-Key` 每次推送生成一个新值，网络中断后用同一个值重试不会重复上传。推送失败时命令以非零状态退出，CI 任务会显示失败。
 
@@ -98,7 +98,7 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
 
 不再售卖的应用，可以在同一个菜单中选择**停用应用**：停用后不能再用它新建租户，已有租户照常运行和升级。停用的应用会移到页面右上角的**已停用**里，可以随时恢复。
 
-![编辑应用：修改显示名称、图标和行业。](/assets/core/multi-tenant/platform-app-edit.png)
+![编辑应用：修改显示名称、图标和行业。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-app-edit.png)
 
 ## 整理门户目录
 
@@ -108,7 +108,7 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
 
 在**门户**页签找到门户，点击**编辑展示信息**，可以修改名称、图标和简介。所有租户看到的都是这里的设置；租户管理员还可以在自己的租户应用里，给门户起一个本单位使用的显示名称。
 
-![门户目录：按应用列出门户，以及从哪个版本开始提供、有几个租户开通。](/assets/core/multi-tenant/platform-portal-catalog.png)
+![门户目录：按应用列出门户，以及从哪个版本开始提供、有几个租户开通。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-portal-catalog.png)
 
 ### 配置常用组合
 
@@ -119,7 +119,7 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
 3. 填写内部用户数（至少 1），按需填写外部用户数和默认期限。
 4. 勾选组合包含的门户，点击**保存**。
 
-![新建常用组合：选择应用，填写名称、用户数和默认期限，勾选门户。](/assets/core/multi-tenant/platform-portal-combo.png)
+![新建常用组合：选择应用，填写名称、用户数和默认期限，勾选门户。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-portal-combo.png)
 
 新建租户和调整门户时，选择**按常用组合带出**，门户和用户数会按组合一次填好，仍可以再修改。
 
@@ -137,11 +137,11 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
 
 新版本先用测试租户验证：可以新建一个用途为“测试”的租户，或在某个正式租户的详情中选择**更多 → 新建测试租户**，按它的版本、门户和用户数开一个测试租户，见[新建测试租户](tenant-lifecycle.md)。确认无误后，在版本详情中点击**发布给正式租户**，填写**给租户的更新说明**（选填，也可以点击**写更新说明**让助手起草）。租户管理员会在升级时看到这段说明。
 
-![发布版本对话框。发布只是让正式租户可以升级到这个版本，不会升级任何租户。](/assets/core/multi-tenant/platform-version-release.png)
+![发布版本对话框。发布只是让正式租户可以升级到这个版本，不会升级任何租户。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-version-release.png)
 
 发布后，版本状态变为**正式**。
 
-![已发布的版本：左侧是版本列表，右侧是版本详情。](/assets/core/multi-tenant/platform-version-released.png)
+![已发布的版本：左侧是版本列表，右侧是版本详情。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-version-released.png)
 
 版本详情有四个页签：
 

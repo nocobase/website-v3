@@ -26,7 +26,7 @@ metaDescription: NocoBase で Gmail・Microsoft 365・任意の IMAP/SMTP 業務
 
 管理者がメールプロバイダーを設定し、メンバーが **Mail settings** でアカウントを接続すると、複数メールボックスをまとめて操作できます。
 
-![メールワークスペース：1 作成とアカウント切替、2 チームメールと設定入口、3 検索と @ドメイン 絞り込み、4 スレッド本文と返信](/assets/manual/foundation/mail-workspace.webp)
+![メールワークスペース：1 作成とアカウント切替、2 チームメールと設定入口、3 検索と @ドメイン 絞り込み、4 スレッド本文と返信](https://static-docs.nocobase.com/v3/manual/foundation/mail-workspace.webp)
 
 1. **作成とアカウント切替**：接続済み全アカウントのフォルダーを集約し、送信元・エイリアス切替、ローカル自動下書き、署名・テンプレート適用、**予約送信**、**個別送信**を利用できます。
 2. **チームメールと設定入口**：権限に応じて **Team mailboxes**、**Mail settings**（アカウント・署名・テンプレート・ラベル・アクティビティ）、**Mail management** へ作成中のメールを維持したまま移動できます。
@@ -53,7 +53,7 @@ metaDescription: NocoBase で Gmail・Microsoft 365・任意の IMAP/SMTP 業務
 
 管理者は **System settings › Mailboxes**（`/main/settings/mail`）でプロバイダー、グローバル同期設定、サイト全体のアカウント状態と同期・送信ログを管理します。**管理画面には接続状態とメタデータのみ表示され、メールの件名・本文・秘密鍵の平文は一切表示されません。**
 
-![System settings › Mailboxes：構成済みプロバイダー、状態、接続アカウント数を表示](/assets/manual/foundation/mail-settings.webp)
+![System settings › Mailboxes：構成済みプロバイダー、状態、接続アカウント数を表示](https://static-docs.nocobase.com/v3/manual/foundation/mail-settings.webp)
 
 - **プロバイダー設定**：**Gmail / Google Workspace**（OAuth + 任意 Pub/Sub）、**Microsoft 365**（Entra OAuth + テナント）、**IMAP / SMTP**（TLS 検証・送信済み控え設定）をオンラインで登録（`secrets.keys` で暗号化保存）または `config.yml` で宣言できます。
 - **実行設定**：自動同期間隔（既定 `5` 分）、バッチサイズ（既定 `100` 件）、ログ保持日数（既定 `90` 日）、**リアルタイム受信**（Gmail / Microsoft 365 は公開 HTTPS Webhook とシークレットが必要）を調整します。複数インスタンスの[クラスター構成](../operations/cluster/overview.md)では共有 Redis キュー（`MAIL_JOBS`）を設定します。

@@ -60,7 +60,7 @@ If port 13000 is taken, another port is used. With the demo data, you can also s
 
 NocoCRM's AI features need a model service. A new installation has none, so first add one in **System settings › AI › Model services**.
 
-![The Model services page with a DeepSeek service](/assets/apps/crm/models.webp)
+![The Model services page with a DeepSeek service](https://static-docs.nocobase.com/v3/apps/crm/models.webp)
 
 Then open **AI › Agents**:
 

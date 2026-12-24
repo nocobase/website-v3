@@ -27,9 +27,9 @@ metaDescription: 了解 NocoBase 如何在你只描述业务需求时让 Coding 
 | **文件附件** | **文件存储 › 使用方** 中自动出现该业务的文件表、存储盘与鉴权方式 | 直接把文件写进本地裸目录，文件存储页里看不到 |
 | **定时巡检** | **定时任务** 中出现对应计划、运行记录与启停开关 | 后台悄悄跑了进程内定时器，管理员看不见也停不掉 |
 
-![系统设置 › 通知 › 通知模板中自动登记的业务通知模板](/assets/manual/agent/verify-notifications-zh.webp)
+![系统设置 › 通知 › 通知模板中自动登记的业务通知模板](https://static-docs.nocobase.com/v3/manual/agent/verify-notifications-zh.webp)
 
-![系统设置 › 文件存储 › 使用方中自动登记的业务附件表、存储盘与鉴权策略](/assets/manual/agent/verify-file-storage-zh.webp)
+![系统设置 › 文件存储 › 使用方中自动登记的业务附件表、存储盘与鉴权策略](https://static-docs.nocobase.com/v3/manual/agent/verify-file-storage-zh.webp)
 
 如果遇到功能能跑但在系统设置里管不到的情况，直接用自然语言让 Coding Agent 改接内置能力即可：
 

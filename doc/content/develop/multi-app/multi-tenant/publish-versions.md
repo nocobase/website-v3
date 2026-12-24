@@ -39,7 +39,7 @@ There are two ways: an administrator **uploads it manually** in the interface, o
 3. Optionally enter a **Version note**, such as "Lab demo". The note is shown when choosing a version; deployment and upgrade records still use the version number.
 4. Click **Upload**.
 
-![The Upload version package dialog with dist.tar.gz selected and a version note entered.](/assets/core/multi-tenant/platform-version-upload.png)
+![The Upload version package dialog with dist.tar.gz selected and a version note entered.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-version-upload.png)
 
 A package of about 100 MB usually takes a minute or two to upload. The first time an application is uploaded, a card for it appears at the top of the page, named after the application's display name in the package.
 
@@ -57,7 +57,7 @@ On the platform, open **System settings → API keys** and click **New key**:
 | May push | Choose **Specific applications**; with **All applications**, the key can also push new applications that are not on the platform yet |
 | Expires | Pushes fail once the key expires; rotate it or create a new one |
 
-![New API key: enter a name, then choose the applications it may push and when it expires.](/assets/core/multi-tenant/platform-api-key-create.png)
+![New API key: enter a name, then choose the applications it may push and when it expires.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-api-key-create.png)
 
 The key is shown only once after it is created. Copy it into a CI secret variable such as `NB_PLATFORM_API_KEY`, never into the code repository. The key can only upload new versions of the chosen applications; it cannot release versions or reach any other platform function. In the key list you can rotate, edit, disable or delete keys; rotating invalidates the old key at once, so update the CI variable too.
 
@@ -74,7 +74,7 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
   --data-binary @storage/exports/dist.tar.gz
 ```
 
-![The push command and notes in the How to push dialog.](/assets/core/multi-tenant/platform-api-key-guide.png)
+![The push command and notes in the How to push dialog.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-api-key-guide.png)
 
 Generate a new `Idempotency-Key` for each push; retrying with the same value after a network interruption does not upload twice. When a push fails, the command exits with a non-zero status and the CI job shows as failed.
 
@@ -98,7 +98,7 @@ The package name comes from the version package and identifies the application o
 
 For an application that is no longer sold, choose **Disable application** in the same menu: new tenants can no longer be created with it, while existing tenants keep running and upgrading. Disabled applications move under **Disabled** at the top right of the page and can be restored at any time.
 
-![Edit application: change the display name, icon and industry.](/assets/core/multi-tenant/platform-app-edit.png)
+![Edit application: change the display name, icon and industry.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-app-edit.png)
 
 ## Organize the portal catalog
 
@@ -108,7 +108,7 @@ Portals are registered in the **Portal catalog** from version packages and canno
 
 Find the portal in the **Portals** tab and click **Edit display information** to change its name, icon and description. Every tenant sees these settings; tenant administrators can also give a portal a display name for their own organization in their tenant application.
 
-![Portal catalog: portals by application, the version each first appeared in, and how many tenants have it.](/assets/core/multi-tenant/platform-portal-catalog.png)
+![Portal catalog: portals by application, the version each first appeared in, and how many tenants have it.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-portal-catalog.png)
 
 ### Set up common combinations
 
@@ -119,7 +119,7 @@ In the **Common combinations** tab, click **New combination**:
 3. Enter the internal users (at least 1), and optionally the external users and the default term.
 4. Select the portals the combination includes and click **Save**.
 
-![New common combination: choose the application, enter the name, user counts and default term, and select portals.](/assets/core/multi-tenant/platform-portal-combo.png)
+![New common combination: choose the application, enter the name, user counts and default term, and select portals.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-portal-combo.png)
 
 When creating a tenant or adjusting its portals, choose the combination in **Apply a common combination** to fill in its portals and user counts at once; you can still change them.
 
@@ -137,11 +137,11 @@ A version has one of these statuses:
 
 Test a new version with test tenants first: create a tenant whose purpose is **Test**, or choose **More → New test tenant** in a production tenant's details to create a test tenant with its version, portals and user limits; see [Create a test tenant from a production tenant](tenant-lifecycle.md). Once it works, click **Release to production tenants** in the version details and optionally enter **Update notes for tenants** (or click **Write release notes** to let the assistant draft them). Tenant administrators see these notes when they upgrade.
 
-![The release dialog. Releasing only lets production tenants upgrade to this version; it does not upgrade any tenant.](/assets/core/multi-tenant/platform-version-release.png)
+![The release dialog. Releasing only lets production tenants upgrade to this version; it does not upgrade any tenant.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-version-release.png)
 
 After the release, the version's status changes to **Released**.
 
-![A released version: the version list on the left and the version details on the right.](/assets/core/multi-tenant/platform-version-released.png)
+![A released version: the version list on the left and the version details on the right.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-version-released.png)
 
 The version details have four tabs:
 

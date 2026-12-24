@@ -25,7 +25,7 @@ APP_SERVER_HOST=0.0.0.0 APP_SERVER_PORT=13240 pnpm dev
 
 Without platform credentials, the child uses local login. Do not copy a hosted instance's SSO secret into source or sample configuration as an integration shortcut.
 
-![The child project runs locally with its own administrator account.](/assets/core/multi-app/hd-child-local-home.png)
+![The child project runs locally with its own administrator account.](https://static-docs.nocobase.com/v3/core/multi-app/hd-child-local-home.png)
 
 ## Initialize deployment configuration
 
@@ -50,7 +50,7 @@ Approve browser authorization with a platform account permitted to deploy. Sessi
 
 `doctor` checks Node.js, configuration, Main connectivity, authorization, runtime nodes and an existing archive. For a new project, resolve connectivity and authorization first, then build and check again.
 
-![Approve the project CLI authorization, then return to the terminal.](/assets/core/multi-app/hd-cli-authorization.png)
+![Approve the project CLI authorization, then return to the terminal.](https://static-docs.nocobase.com/v3/core/multi-app/hd-cli-authorization.png)
 
 ## Configure target nodes and instances
 
@@ -105,7 +105,7 @@ Replace `<planId>` with the first command's output. Plans are read-only and show
 
 After deployment, run `instance status dev`, then verify login and business functionality at the real address. Pending approval, an unknown outcome or a process still starting is not success.
 
-![The deployment record identifies the instance, version, node and completed operation.](/assets/core/multi-app/hd-deployment-detail.png)
+![The deployment record identifies the instance, version, node and completed operation.](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-detail.png)
 
 ## Update versions and synchronize configuration
 

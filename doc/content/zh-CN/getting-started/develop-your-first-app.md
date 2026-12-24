@@ -76,7 +76,7 @@ metaDescription: "创建并启动 NocoBase 应用，以客户管理为例演示�
 
 地址末尾带有应用路径（如 `/main/`），打开时不要漏掉。登录后进入首页，可以看到应用自带的基础能力以及需求示例：
 
-![刚创建的应用首页，还没有业务功能。](/assets/core/tutorials/getting-started/home.png)
+![刚创建的应用首页，还没有业务功能。](https://static-docs.nocobase.com/v3/core/tutorials/getting-started/home.png)
 
 ## 提出第一个业务需求
 
@@ -100,7 +100,7 @@ metaDescription: "创建并启动 NocoBase 应用，以客户管理为例演示�
 
 以上面的客户管理为例，打开应用地址后，侧边栏会出现 **Customers**。在这里可以新建客户、指定负责销售和下次跟进日期、更新状态，也可以搜索和筛选：
 
-![示例应用中的客户列表，包含状态、负责销售、下次跟进日期和分页。](/assets/core/tutorials/crm/customer-list-en.png)
+![示例应用中的客户列表，包含状态、负责销售、下次跟进日期和分页。](https://static-docs.nocobase.com/v3/core/tutorials/crm/customer-list-en.png)
 
 Coding Agent 会一并启用用户管理和权限管理。以示例中的“销售”角色为例，按下面的步骤验证权限范围：
 

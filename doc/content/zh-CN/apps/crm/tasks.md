@@ -5,7 +5,7 @@ description: 在 NocoCRM 中安排电话、会议等工作，以列表或日历�
 
 任务是团队成员要去做的一件事：一通电话、一次会议、一场演示、一份报价。任务可以关联一条线索、一家公司或一个商机，完成时记下结果。
 
-![任务列表，按已逾期、今天、明天及以后分组](/assets/apps/crm/zh-CN/tasks.webp)
+![任务列表，按已逾期、今天、明天及以后分组](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/tasks.webp)
 
 ## 安排任务
 

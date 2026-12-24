@@ -7,7 +7,7 @@ description: 在 NocoITAM 的工作台中查看需要关注的风险和团队的
 
 **工作台**是你登录后看到的第一个页面，回答“现在要做什么”。页面顶部是[需要关注](#需要关注)，下面是待办，按工作类型分列：
 
-![工作台，上方是需要关注，下方是按类型分列的待办](/assets/apps/itam/zh-CN/workbench.webp)
+![工作台，上方是需要关注，下方是按类型分列的待办](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/workbench.webp)
 
 | 列 | 内容 |
 | --- | --- |

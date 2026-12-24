@@ -31,7 +31,7 @@ Once a support agent has replied on a ticket in person, that ticket gets no more
 
 On trial, the reply the Agent prepares appears on the ticket as an **Automatic reply · On trial** card. A support agent can use and send it, edit it and send it, or reject it, as with [reply drafts](summary-and-drafts.md#draft-a-reply). The card also says whether, if sending directly were on, this reply would have been sent automatically, or left for a person for a reason such as having no backing material or the customer having been asked once already.
 
-![A reply prepared by auto-reply on trial above the reply box, with the help center article it refers to](/assets/apps/support/reply-draft.webp)
+![A reply prepared by auto-reply on trial above the reply box, with the help center article it refers to](https://static-docs.nocobase.com/v3/apps/support/reply-draft.webp)
 
 ## Turn on sending directly
 

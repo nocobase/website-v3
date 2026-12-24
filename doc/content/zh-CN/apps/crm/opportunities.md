@@ -5,7 +5,7 @@ description: 在 NocoCRM 中按阶段跟踪商机，记录金额、预计成交�
 
 商机是已经确认的销售机会：一家公司有明确的需求，正在和你谈一笔具体的生意。按阶段推进，直到赢单或输单。商机可以直接新建，也可以在[转化线索](leads.md#转化线索)时创建。
 
-![商机看板，每个阶段一列](/assets/apps/crm/zh-CN/opportunities.webp)
+![商机看板，每个阶段一列](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/opportunities.webp)
 
 ## 阶段
 
@@ -31,7 +31,7 @@ description: 在 NocoCRM 中按阶段跟踪商机，记录金额、预计成交�
 
 商机的联系人来自它所属的公司，每人标明自己在决策中的角色：决策、推动、评估、影响、使用、阻碍或其他。
 
-![商机页面，包含跟进卡片、标签页和详情](/assets/apps/crm/zh-CN/opportunity-detail.webp)
+![商机页面，包含跟进卡片、标签页和详情](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/opportunity-detail.webp)
 
 ## 审批
 

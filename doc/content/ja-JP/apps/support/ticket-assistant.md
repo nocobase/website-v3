@@ -9,7 +9,7 @@ description: NocoSupport のチケットでチケットアシスタントに質�
 - これまでの調査の進み具合を 1 つのメモにまとめてください。
 - このバグを説明する GitHub Issue を下書きしてください。
 
-![チケットで開いたチケットアシスタント。質問の候補が表示されている](/assets/apps/support/ja-JP/ticket-assistant.webp)
+![チケットで開いたチケットアシスタント。質問の候補が表示されている](https://static-docs.nocobase.com/v3/apps/support/ja-JP/ticket-assistant.webp)
 
 ## できること
 

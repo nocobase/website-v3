@@ -67,9 +67,9 @@ When the built-in actions are not enough, you can register your own actions in c
 
 The question and answer appear in the request's activity, visible to everyone who can see the request, and each side gets an inbox notification. The two actions grant no extra viewing permission, cast no vote, change no handler and do not affect the outcome.
 
-![Finance chooses the manager and writes a question in the Request info dialog](/assets/manual/foundation/approvals/custom-action-dialog.webp)
+![Finance chooses the manager and writes a question in the Request info dialog](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-dialog.webp)
 
-![After the manager answers, the exchange appears in the activity of the finance step](/assets/manual/foundation/approvals/custom-action-activity.webp)
+![After the manager answers, the exchange appears in the activity of the finance step](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-activity.webp)
 
 A custom action has three parts: the action's logic registered on the server, the button registered on the client, and the switch that an approval version turns on for a node. To run the example application, follow its [README](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/README.MD).
 

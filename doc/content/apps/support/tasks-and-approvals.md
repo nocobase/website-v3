@@ -19,7 +19,7 @@ When a task is done, a line is added to the timeline of each linked ticket, and 
 
 By default, support agents can create tasks and work on tasks they own or created; supervisors can work on and delete every task.
 
-![The task list, showing my tasks with their due times and linked tickets](/assets/apps/support/tasks.webp)
+![The task list, showing my tasks with their due times and linked tickets](https://static-docs.nocobase.com/v3/apps/support/tasks.webp)
 
 ## Follow external issues
 

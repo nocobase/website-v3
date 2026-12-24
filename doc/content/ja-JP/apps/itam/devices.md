@@ -35,7 +35,7 @@ Intune や Jamf に接続している場合は、プラットフォームから�
 
 ## デバイス一覧
 
-![デバイス一覧](/assets/apps/itam/ja-JP/devices.webp)
+![デバイス一覧](https://static-docs.nocobase.com/v3/apps/itam/ja-JP/devices.webp)
 
 一覧のツールバーでは、ボードと表の切り替え、条件での **絞り込み**、インポートとエクスポートができます。[インポートとエクスポート](import-and-export.md) を参照してください。列の見出しをクリックすると並べ替えられます。
 

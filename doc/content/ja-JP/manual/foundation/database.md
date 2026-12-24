@@ -39,11 +39,11 @@ NocoBase は特定のデータベース製品に縛られません。オープ�
 
 - **論理定義（既定）**：NocoBase が解釈した論理名・物理テーブル名、フィールド型と属性（主キー・長さ・精度・既定値・一意・列挙）、リレーション、論理インデックス、ビュー SQL を表示します。
 
-![orders テーブルの論理定義ビュー：主キー、一意制約、既定値、フィールド型を確認](/assets/manual/start/first-feature-db.webp)
+![orders テーブルの論理定義ビュー：主キー、一意制約、既定値、フィールド型を確認](https://static-docs.nocobase.com/v3/manual/start/first-feature-db.webp)
 
 - **物理構造（オンデマンド取得）**：切替時に実データベースへ直接問い合わせ、実際の**物理列**、**物理外部キー**（`ON DELETE` / `ON UPDATE` 含む）、**物理インデックス**、制約を表示します。
 
-![orders テーブルの物理構造ビュー：実データベースの物理列、インデックス、制約を確認](/assets/manual/foundation/database-physical.webp)
+![orders テーブルの物理構造ビュー：実データベースの物理列、インデックス、制約を確認](https://static-docs.nocobase.com/v3/manual/foundation/database-physical.webp)
 
 ## セキュリティと権限境界
 

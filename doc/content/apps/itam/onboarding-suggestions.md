@@ -12,7 +12,7 @@ A joiner's Onboarding card first lists what stock can offer by rule, looking onl
 3. When it is done, a summary appears at the top of the card, with a reason beside each item.
 4. **Reserve** or **Assign** item by item, **Change** anything you are not happy with, or use **Do all**.
 
-![A joiner's Onboarding card, with the reason for each pick](/assets/apps/itam/onboarding-suggestions.webp)
+![A joiner's Onboarding card, with the reason for each pick](https://static-docs.nocobase.com/v3/apps/itam/onboarding-suggestions.webp)
 
 When stock changes, click **Choose again**. The new picks replace the old ones; what is already reserved stays.
 

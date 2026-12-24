@@ -5,7 +5,7 @@ description: Request approval for discounts, payment terms and other conditions 
 
 When a customer asks for something beyond your standards, such as a bigger discount or longer payment terms, request approval before you promise it. The approver decides with the help of a review the AI prepares.
 
-![The To approve tab of the approval list](/assets/apps/crm/approvals.webp)
+![The To approve tab of the approval list](https://static-docs.nocobase.com/v3/apps/crm/approvals.webp)
 
 ## Request approval
 

@@ -15,7 +15,7 @@ description: 把 NocoSupport 的新工单、SLA 已超时和无人认领的工�
 
 推送的消息带有工单的标题和关键信息，以及打开这张工单的按钮。
 
-![工单推送规则，把 SLA 已超时、新工单和无人认领推送到 Slack 频道](/assets/apps/support/zh-CN/ticket-push.webp)
+![工单推送规则，把 SLA 已超时、新工单和无人认领推送到 Slack 频道](https://static-docs.nocobase.com/v3/apps/support/zh-CN/ticket-push.webp)
 
 ## 准备机器人
 

@@ -7,7 +7,7 @@ Administrators set NocoCRM's company-wide business rules in **System settings â€
 
 ## Defaults
 
-![The Defaults tab of Business settings](/assets/apps/crm/settings.webp)
+![The Defaults tab of Business settings](https://static-docs.nocobase.com/v3/apps/crm/settings.webp)
 
 | Setting | What it does |
 | --- | --- |

@@ -7,7 +7,7 @@ metaDescription: "Connect 9 built-in cloud and local LLM providers plus OpenAI-c
 
 - **Admin management**: **System settings › AI › Model services** (`/main/settings/models`)
 
-![System settings › AI › Model services list showing OpenAI, Anthropic, Google Gemini, DeepSeek, on-prem Ollama, and OpenAI-compatible vLLM entries with active model counts and status](/assets/manual/foundation/ai-models.webp)
+![System settings › AI › Model services list showing OpenAI, Anthropic, Google Gemini, DeepSeek, on-prem Ollama, and OpenAI-compatible vLLM entries with active model counts and status](https://static-docs.nocobase.com/v3/manual/foundation/ai-models.webp)
 
 ## Supported providers and model types
 

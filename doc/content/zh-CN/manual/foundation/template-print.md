@@ -22,11 +22,11 @@ metaDescription: 了解 NocoBase 的模板打印能力：用 Word、Excel、PPT 
 
 例如在销售订单详情页，成员点击右上角 **打印** 即可按需选择 **订单确认单（PDF）、设备采购合同（Word）、发货单、客户对账单（Excel）或项目交付方案（PPT）**，并可在页面下方回看历史打印记录：
 
-![订单详情页上的模板打印入口：右上角按模板选择输出 PDF、Word、Excel 或 PPT，底部留存历史打印记录](/assets/manual/foundation/template-print-order-zh.webp)
+![订单详情页上的模板打印入口：右上角按模板选择输出 PDF、Word、Excel 或 PPT，底部留存历史打印记录](https://static-docs.nocobase.com/v3/manual/foundation/template-print-order-zh.webp)
 
 选择模板后，系统在自有服务器上按当前订单数据自动展开产品明细行、汇总金额并填入客户与签章区域，即可在线预览并下载 Word 原格式或正式 PDF：
 
-![由 Word 模板自动生成的订单确认单成品效果：明细行自动展开、汇总订单总额，支持下载 Word 或导出 PDF](/assets/manual/foundation/template-print-pdf-zh.webp)
+![由 Word 模板自动生成的订单确认单成品效果：明细行自动展开、汇总订单总额，支持下载 Word 或导出 PDF](https://static-docs.nocobase.com/v3/manual/foundation/template-print-pdf-zh.webp)
 
 部署与验收时注意两点边界：
 

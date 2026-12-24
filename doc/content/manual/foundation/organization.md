@@ -12,7 +12,7 @@ metaDescription: Maintain your department tree, primary and concurrent membershi
 
 Members come from [Users](users.md) (service accounts and system API keys cannot join departments):
 
-![System settings › Departments: 1 tabs including Enterprise views, 2 multi-level department tree, 3 members and job titles, 4 Excel import and add members](/assets/manual/foundation/departments-members.webp)
+![System settings › Departments: 1 tabs including Enterprise views, 2 multi-level department tree, 3 members and job titles, 4 Excel import and add members](https://static-docs.nocobase.com/v3/manual/foundation/departments-members.webp)
 
 1. **Tabs**: Community includes **Departments & members** and **Job titles**; Enterprise adds **Org chart**, **Reporting**, and **Change log**.
 2. **Department tree**: Unlimited nesting and multiple top-level departments (names cannot contain `/`). Each node shows deduplicated headcount including subdepartments, with a quick filter for unassigned users. Deleting a department guides reassignment of members and historical records.
@@ -33,11 +33,11 @@ Enabling the Enterprise organization plugin keeps existing departments and permi
 
 - **Org chart**: Interactive top-down visualization flagging departments with **No head**, with branch focus and clean light-background PNG/SVG export.
 
-![Enterprise Org chart visualizing departments, heads, and active headcount with branch focus and PNG/SVG export](/assets/manual/foundation/departments-org-chart.webp)
+![Enterprise Org chart visualizing departments, heads, and active headcount with branch focus and PNG/SVG export](https://static-docs.nocobase.com/v3/manual/foundation/departments-org-chart.webp)
 
 - **Reporting lines & direct superiors**: Alongside auto-derived **department superiors (solid lines)**, assign up to 10 **direct superiors (dashed lines)** for matrix or cross-department reporting. Every edit **blocks circular reporting loops** with the full chain shown; inspect any person's full upward chain under **Reporting**.
 
-![Reporting chart showing solid lines for department superiors and dashed lines for cross-department direct superiors](/assets/manual/foundation/departments-reporting.webp)
+![Reporting chart showing solid lines for department superiors and dashed lines for cross-department direct superiors](https://static-docs.nocobase.com/v3/manual/foundation/departments-reporting.webp)
 
 - **Excel bulk import**: Pre-validates the entire workbook before applying changes atomically—errors prevent partial writes and provide an annotated error file.
 - **Change log & export**: Automatically records every department, member, head, title, reporting-line, and import change, searchable by operator, date, and type with export support.

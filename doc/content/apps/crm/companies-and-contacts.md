@@ -19,7 +19,7 @@ If the built-in fields are not enough, an administrator can add [custom fields](
 
 When you create a company, enter only its name and the Form capture Agent completes the rest from the web; see [Form capture](form-capture.md#new-company). A company's **Mail** and **WhatsApp** tabs also include its contacts' conversations.
 
-![A company's page, with its introduction, timeline and details, including the Signals card](/assets/apps/crm/company-detail.webp)
+![A company's page, with its introduction, timeline and details, including the Signals card](https://static-docs.nocobase.com/v3/apps/crm/company-detail.webp)
 
 ### Company signals
 
@@ -29,6 +29,6 @@ The **Signals** card on a company shows the recent funding, hiring, executive ch
 
 Contacts have no status; two flags tell them apart: **Employed** and **Primary contact**. The **Company** card on a contact lets you edit the company's details directly.
 
-![The contact list](/assets/apps/crm/contacts.webp)
+![The contact list](https://static-docs.nocobase.com/v3/apps/crm/contacts.webp)
 
 While a contact is still on opportunities of their current company, you cannot change their company; remove the contact from those opportunities first.

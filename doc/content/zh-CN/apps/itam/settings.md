@@ -7,7 +7,7 @@ description: NocoITAM 面向管理员的业务设置：币种、时区、AI 工�
 
 ## 基本设置
 
-![业务设置的基本设置标签页](/assets/apps/itam/zh-CN/settings.webp)
+![业务设置的基本设置标签页](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/settings.webp)
 
 | 设置 | 作用 |
 | --- | --- |

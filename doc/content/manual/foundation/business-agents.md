@@ -25,17 +25,17 @@ The top-right side panel is only the **default out-of-the-box entry**, not the o
 
 In Team Mail, when a customer asks about delivery dates, the Sales Agent checks orders and warehouse schedules and writes a reply draft directly under the email, marked **Waiting for you**—the rep never opens a chat sidebar and simply reviews and sends:
 
-![Embedded Business Agent inside a Mail thread: Sales Agent drafts a delivery reply using order and stock data and marks it Waiting for you without opening a chat drawer](/assets/manual/foundation/ai-maildraft.webp)
+![Embedded Business Agent inside a Mail thread: Sales Agent drafts a delivery reply using order and stock data and marks it Waiting for you without opening a chat drawer](https://static-docs.nocobase.com/v3/manual/foundation/ai-maildraft.webp)
 
 ### Example 2: Side-panel pre-review with inline confirmation
 
 For deeper interactive review, click **Ask Agent** on an order approval page to open the docked side panel. The Approval Agent automatically inspects the order, customer credit, and inventory, and pauses on a **Waiting for your confirmation** card before taking write actions such as creating a restock request:
 
-![Order approval detail page with the side-panel Approval Agent reviewing discount, customer credit, and inventory, and pausing on an inline confirmation card before creating a restock request](/assets/manual/foundation/ai-panel-context.webp)
+![Order approval detail page with the side-panel Approval Agent reviewing discount, customer credit, and inventory, and pausing on an inline confirmation card before creating a restock request](https://static-docs.nocobase.com/v3/manual/foundation/ai-panel-context.webp)
 
 Expanding to `/main/chat` preserves unsent drafts, up to 10 attachments, and page context intact. Supported official models offer one-click isolated web search (business data never leaves to search engines), and completed turns can be shared as revocable **read-only snapshots** with signed-in teammates.
 
-![Full-screen My chats workspace with conversation filters on the left and the active conversation stream and model controls on the right](/assets/manual/foundation/agents/chat-workspace.webp)
+![Full-screen My chats workspace with conversation filters on the left and the active conversation stream and model controls on the right](https://static-docs.nocobase.com/v3/manual/foundation/agents/chat-workspace.webp)
 
 ## Chat Agent and Coding Agent
 
@@ -59,7 +59,7 @@ Both share the same security guardrails, [Skills](skills.md), [Knowledge base](k
 
 Manage all Chat Agents and Coding Agents under **System settings › AI › Agents**:
 
-![System settings › AI › Agents page with callouts for team default agent, type and status filters, and the Chat and Coding Agent list](/assets/manual/foundation/ai-agents.webp)
+![System settings › AI › Agents page with callouts for team default agent, type and status filters, and the Chat and Coding Agent list](https://static-docs.nocobase.com/v3/manual/foundation/ai-agents.webp)
 
 1. **Team default Agent**: Used for new chats when a member has not set a personal default. Only an enabled agent open to all members can be chosen (when unset, the first available Chat Agent is used).
 2. **Type & status filters**: Filter by Chat / Coding type and Enabled / Disabled state. Disabling hides an agent from new chats while keeping history intact and allowing instant re-enable.

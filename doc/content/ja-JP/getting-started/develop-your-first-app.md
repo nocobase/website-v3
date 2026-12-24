@@ -76,7 +76,7 @@ NocoBase アプリを作成・起動し、Coding Agent に自然言語で要件�
 
 末尾のアプリパス（`/main/` など）まで含めて開いてください。サインインするとホーム画面が表示され、標準機能と要件例を確認できます。
 
-![作成直後のアプリのホーム画面。まだ業務機能は追加されていません。](/assets/core/tutorials/getting-started/home.png)
+![作成直後のアプリのホーム画面。まだ業務機能は追加されていません。](https://static-docs.nocobase.com/v3/core/tutorials/getting-started/home.png)
 
 ## 最初の業務要件を伝える
 
@@ -100,7 +100,7 @@ NocoBase アプリを作成・起動し、Coding Agent に自然言語で要件�
 
 上記の顧客管理の例に沿って進めた場合、アプリのアドレスを開くとサイドバーに **Customers** が追加されています。顧客の登録、担当営業と次回フォロー日の設定、ステータス更新、検索・絞り込みを試せます。
 
-![サンプルアプリの顧客一覧。ステータス、担当営業、次回フォロー日、ページネーションを備えています。](/assets/core/tutorials/crm/customer-list-en.png)
+![サンプルアプリの顧客一覧。ステータス、担当営業、次回フォロー日、ページネーションを備えています。](https://static-docs.nocobase.com/v3/core/tutorials/crm/customer-list-en.png)
 
 ユーザー管理と権限管理も合わせて有効になります。例の中の営業担当者ロールを使って、権限の範囲を確認します。
 

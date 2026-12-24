@@ -33,11 +33,11 @@ Agent の完了報告だけで判断せず、ブラウザーで次の 3 点を�
 
 1. アプリを再読み込みし、左メニューの **Orders** を開いて一覧、ステータスタブ、検索、支社フィルター、**New order** が動作することを確認します。
 
-![左メニューに自動追加された Orders ページ。ステータスタブ、検索、支社フィルター、新規作成に対応](/assets/manual/start/first-feature-orders.webp)
+![左メニューに自動追加された Orders ページ。ステータスタブ、検索、支社フィルター、新規作成に対応](https://static-docs.nocobase.com/v3/manual/start/first-feature-orders.webp)
 
 2. **System settings › Database** を開き、`orders` テーブルの主キー、注文番号の一意制約、既定値（`draft`、`0`）、各フィールド型が設計通りか確認します。
 
-![System settings › Database で orders テーブルの論理定義、主キー、一意制約、既定値を確認](/assets/manual/start/first-feature-db.webp)
+![System settings › Database で orders テーブルの論理定義、主キー、一意制約、既定値を確認](https://static-docs.nocobase.com/v3/manual/start/first-feature-db.webp)
 
 ### ロール権限と行レベルデータ範囲の確認
 
@@ -46,7 +46,7 @@ Agent の完了報告だけで判断せず、ブラウザーで次の 3 点を�
 - **Page access** で **Orders** が許可され、管理設定が閉じていることを確認します。
 - **Business operations** で **Orders** の **View** が **Records I Own**、**Edit** が **Same as view** になっており、**Approve** に **Sensitive** が付いて未チェックであることを確認します。
 
-![Roles & permissions の Business operations タブで営業担当ロールの受注権限と本人データ範囲を確認](/assets/manual/start/first-feature-roles.webp)
+![Roles & permissions の Business operations タブで営業担当ロールの受注権限と本人データ範囲を確認](https://static-docs.nocobase.com/v3/manual/start/first-feature-roles.webp)
 
 最後に実際の営業担当アカウントでログインし、**System settings** が表示されないこと、自分の注文だけが見えること、承認や他人の注文へのアクセスができないことを確かめます。
 

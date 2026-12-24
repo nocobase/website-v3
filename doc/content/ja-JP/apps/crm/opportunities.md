@@ -5,7 +5,7 @@ description: NocoCRM で商談をステージごとに追跡し、金額、完�
 
 商談は、すでに確認された営業機会です。ある会社に明確な需要があり、具体的な取引について話し合っている状態です。受注または失注になるまで、ステージごとに進めます。商談は直接新規作成することも、[リードをコンバート](leads.md#リードをコンバートする) するときに作成することもできます。
 
-![ステージごとに列がある商談のボード](/assets/apps/crm/ja-JP/opportunities.webp)
+![ステージごとに列がある商談のボード](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/opportunities.webp)
 
 ## ステージ
 
@@ -31,7 +31,7 @@ description: NocoCRM で商談をステージごとに追跡し、金額、完�
 
 商談の連絡先は、商談が属する会社の人から選びます。各人には意思決定での役割（意思決定者、推進者、評価者、影響者、エンドユーザー、反対者、その他）を設定します。
 
-![フォローアップカード、タブ、詳細がある商談のページ](/assets/apps/crm/ja-JP/opportunity-detail.webp)
+![フォローアップカード、タブ、詳細がある商談のページ](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/opportunity-detail.webp)
 
 ## 承認
 

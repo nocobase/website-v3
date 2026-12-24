@@ -19,7 +19,7 @@ On form capture's page in **Agents**, **Where it is used** lists the forms it fi
 | **Repairs** | Logging a repair, its report and its quote |
 | **Disposals** | Logging a disposal and its certificate |
 
-![Form capture's page, with the form groups on the right](/assets/apps/itam/form-capture.webp)
+![Form capture's page, with the form groups on the right](https://static-docs.nocobase.com/v3/apps/itam/form-capture.webp)
 
 When a group is switched off, its forms no longer offer the AI, and you fill them in yourself. Switching form capture off on its card turns off every group. Changing the switches needs permission to change the business settings.
 
@@ -34,7 +34,7 @@ When a model is available, the dialogs below open on **AI organise** by default;
 | **Manufacturer** | The manufacturer's name | Website, support URL, support phone and email |
 | **Category** | The category's name, optionally with a sentence on what it is for | Parent category, rules, default values and extended fields |
 
-![AI organise when creating a purchase order](/assets/apps/itam/purchase-ai-organise.webp)
+![AI organise when creating a purchase order](https://static-docs.nocobase.com/v3/apps/itam/purchase-ai-organise.webp)
 
 Once it is filled in, check the form:
 

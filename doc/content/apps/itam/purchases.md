@@ -5,7 +5,7 @@ description: "Create purchase orders in NocoITAM and submit them for approval, t
 
 A purchase order records what to buy, why, and for which department, and follows it from approval until the goods are received. The **Purchases** list is a board with a column for each status by default, and you can switch it to a table.
 
-![The board of the Purchases list](/assets/apps/itam/purchases.webp)
+![The board of the Purchases list](https://static-docs.nocobase.com/v3/apps/itam/purchases.webp)
 
 ## Purchase orders
 

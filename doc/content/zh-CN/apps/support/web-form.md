@@ -5,7 +5,7 @@ description: NocoSupport 的网页表单是不用账号的公开页面：访客�
 
 **网页表单**让没有工单中心账号的人也能提交问题：一个公开的“联系客服”页面，访客填写**姓名**、**邮箱**、**公司**、**主题**和**需要什么帮助？**后提交。表单不支持上传附件。
 
-![公开的网页表单，填写姓名、邮箱、公司、主题和问题](/assets/apps/support/zh-CN/web-form.webp)
+![公开的网页表单，填写姓名、邮箱、公司、主题和问题](https://static-docs.nocobase.com/v3/apps/support/zh-CN/web-form.webp)
 
 ## 开放表单
 

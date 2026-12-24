@@ -57,9 +57,9 @@ description: "アプリに AI チャット、業務のスキル、マシン上�
 
 **Fetch models** をクリックし、自分のアカウントで利用できる `chat` のモデルを選びます。`embedding` と `rerank` のモデルは会話には使えません。**Test connection** を実行し、成功したら保存します。サービスを開き直したとき、キーのフィールドを空にしておくと、保存済みのキーが保たれます。サービスの設定については [DeepSeek のドキュメント](https://api-docs.deepseek.com/en/) を参照してください。
 
-![接続のテストに成功した DeepSeek の設定](/assets/core/agents/model-configuration.png)
+![接続のテストに成功した DeepSeek の設定](https://static-docs.nocobase.com/v3/core/agents/model-configuration.png)
 
-![保存して有効にしたモデルサービス](/assets/core/agents/models.png)
+![保存して有効にしたモデルサービス](https://static-docs.nocobase.com/v3/core/agents/models.png)
 
 ヘッダーの **Agent chat** をクリックし、モデルを選んでメッセージを試します。
 
@@ -67,7 +67,7 @@ description: "アプリに AI チャット、業務のスキル、マシン上�
 この機能の紹介を一文で書いてください：アプリの中で AI とチャットし、戻ってきたときに会話を続けられる。
 ```
 
-![業務のページの横のチャットと、モデルの返信](/assets/core/agents/chat.png)
+![業務のページの横のチャットと、モデルの返信](https://static-docs.nocobase.com/v3/core/agents/chat.png)
 
 **完了の条件**：返信が届き、**Conversations** から会話を開き直しても履歴を読めること。
 
@@ -87,7 +87,7 @@ description: "アプリに AI チャット、業務のスキル、マシン上�
 2. ページで、`SKILL.md` と補助ファイルの `references/style.md` を確認します。
 3. ヘッダーのファイルのアイコン **Draft release notes** をクリックし、このスキルを使う会話を開きます。
 
-![Skills のリリースノートのルールと補助ファイル](/assets/core/agents/skill.png)
+![Skills のリリースノートのルールと補助ファイル](https://static-docs.nocobase.com/v3/core/agents/skill.png)
 
 この入口は、有効なサービスから最初の `chat` のモデルを選びます。送信の前に切り替えることもできます。クリックするたびに新しい会話が作られます。既存の下書きを続けるには **Conversations** を使います。通常の **Agent chat** の入口では、このスキルは自動では選ばれません。
 
@@ -99,7 +99,7 @@ description: "アプリに AI チャット、業務のスキル、マシン上�
 
 これらの変更点とテストの件数は文章の材料です。プロジェクトの実際の結果に置き換えてください。文章をまとめることは、エージェントがテストを実行したことを意味しません。
 
-![スキルを読んだあとに生成されたリリースノート](/assets/core/agents/skill-chat.png)
+![スキルを読んだあとに生成されたリリースノート](https://static-docs.nocobase.com/v3/core/agents/skill-chat.png)
 
 **完了の条件**：下書きがチームの形式に従い、提供した事実だけを含み、実際のツールの記録でスキルと補助ファイルが読まれたことを確認できること。
 
@@ -143,9 +143,9 @@ Runner の配布物がないと、接続のページからのインストール�
 4. **Machine agents** で、利用できるツールとモデルの組み合わせを追加して有効にします。マシンがオンラインでも、エージェントが有効になっているわけではありません。
 5. **Agent chat → Switch to runner agents** を開き、エージェントを選びます。
 
-![接続の目的とコーディングツールを選ぶ](/assets/core/agents/runner-connection.png)
+![接続の目的とコーディングツールを選ぶ](https://static-docs.nocobase.com/v3/core/agents/runner-connection.png)
 
-![Codex が検出された、接続済みの個人用の Runner](/assets/core/agents/runner-online.png)
+![Codex が検出された、接続済みの個人用の Runner](https://static-docs.nocobase.com/v3/core/agents/runner-online.png)
 
 マシン上のエージェントは、**Models** のキーとは別に、コーディングツールのモデルの認証情報を使います。タスクが始まらない場合は、ツールのサインイン、モデルが利用できるか、エージェントの有効化、実行の枠、ローカルの方針を確認してください。
 
@@ -155,7 +155,7 @@ Runner の配布物がないと、接続のページからのインストール�
 今どの作業ディレクトリにいて、どんなファイルがありますか？見るだけで、何も変更しないでください。
 ```
 
-![マシン上のエージェントが実行した実際のコマンドと結果](/assets/core/agents/runner-chat.png)
+![マシン上のエージェントが実行した実際のコマンドと結果](https://static-docs.nocobase.com/v3/core/agents/runner-chat.png)
 
 **完了の条件**：記録に実行したコマンド、作業ディレクトリ、出力が含まれ、実行が `completed` になっていること。
 

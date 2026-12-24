@@ -13,7 +13,7 @@ The ticket summary shows at the bottom of the timeline, above the reply box. In 
 
 The summary is written in the [Agent working language](agents.md#basics), and can be translated into your language.
 
-![The ticket summary at the bottom of the timeline, saying what the customer wants and the next step](/assets/apps/support/ticket-page.webp)
+![The ticket summary at the bottom of the timeline, saying what the customer wants and the next step](https://static-docs.nocobase.com/v3/apps/support/ticket-page.webp)
 
 ## Draft a reply
 

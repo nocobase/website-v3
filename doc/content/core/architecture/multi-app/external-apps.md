@@ -13,7 +13,7 @@ Existing applications continue running on their original servers. Main manages a
 
 Under **System settings → Deployment management → Application instances → External connections**, add a name, access URL and login mode. For SSO, obtain the real callback URL and permission to configure the target application.
 
-![External application login adds a link without configuring platform SSO.](/assets/core/multi-app/hd-connect-external-application.png)
+![External application login adds a link without configuring platform SSO.](https://static-docs.nocobase.com/v3/core/multi-app/hd-connect-external-application.png)
 
 ## Connect an independently deployed NocoBase application
 
@@ -59,7 +59,7 @@ Manage platform entry and SSO switches from external application details. Disabl
 
 Before changing a URL or callback, check whether the current interface supports editing it. If not, arrange a new enrollment and update the target configuration together. Do not directly edit database records.
 
-![The connected application keeps its own deployment and login responsibilities.](/assets/core/multi-app/hd-external-application.png)
+![The connected application keeps its own deployment and login responsibilities.](https://static-docs.nocobase.com/v3/core/multi-app/hd-external-application.png)
 
 ## Disable and detach access
 

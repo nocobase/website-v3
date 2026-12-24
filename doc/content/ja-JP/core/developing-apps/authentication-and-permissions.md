@@ -87,7 +87,7 @@ const resource = defineCompositeResource('customerAccess', (r) =>
 
 出典：[権限の宣言の全体][permissions]。閲覧専用の営業ユーザーとしてサインインすると、Customers には作成や編集の操作がない一覧が表示されます。
 
-![閲覧専用の営業ユーザーには、作成や編集の操作なしで自分の顧客が表示されます](/assets/core/developing-apps/authentication-and-permissions/customers-readonly.png)
+![閲覧専用の営業ユーザーには、作成や編集の操作なしで自分の顧客が表示されます](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers-readonly.png)
 
 ### コレクションをまたいで権限を組み合わせる
 
@@ -222,7 +222,7 @@ const total = await repository.count({ filter });
 
 ここでは型と並べ替えは省略しています。[一覧のサービス][service] と [レコードアクセスの宣言][permissions] を参照してください。Alice と Bob が別々のレコードを持つ場合、それぞれに自分の顧客だけが表示され、件数にもほかのユーザーのレコードは含まれません。すべてのレコードを取得してブラウザーで絞り込まないでください。
 
-![営業ユーザーが、検索とページネーション付きで自分の顧客を閲覧します](/assets/core/developing-apps/authentication-and-permissions/customers.png)
+![営業ユーザーが、検索とページネーション付きで自分の顧客を閲覧します](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers.png)
 
 ### 作成と更新でフィールドを制限する
 
@@ -236,7 +236,7 @@ const result = await transaction.repository('accessCustomers')
 
 Customers で **New customer** を選び、名前とメールアドレスを入力して保存します。新しいレコードが現在のユーザーの一覧に表示されるはずです。
 
-![クライアントが指定する担当者や内部メモなしで顧客を作成します](/assets/core/developing-apps/authentication-and-permissions/customer-create.png)
+![クライアントが指定する担当者や内部メモなしで顧客を作成します](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-create.png)
 
 更新では、検索と書き込みの両方にポリシーを適用します。
 
@@ -253,7 +253,7 @@ const result = await transaction.repository('accessCustomers')
 
 出典：[作成と更新のサービス][service]、[顧客のフォーム][customer-form]。
 
-![顧客のフォームでは、名前、メールアドレス、メモだけを変更できます](/assets/core/developing-apps/authentication-and-permissions/customer-edit.png)
+![顧客のフォームでは、名前、メールアドレス、メモだけを変更できます](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-edit.png)
 
 ### 関連するレコードへのアクセスを確認する
 
@@ -280,7 +280,7 @@ await orders.updateOne({ filter: { id }, values: { customerId } });
 
 出典：[割り当てのサービス][service]、[トランザクションの組み込み][routes]。サービスの再利用と、コレクションをまたぐトランザクションについては [サーバー側のサービス](server-business-services.md) を参照してください。
 
-![注文の顧客を変更するときは、両方のレコードへのアクセスを確認します](/assets/core/developing-apps/authentication-and-permissions/order-customer.png)
+![注文の顧客を変更するときは、両方のレコードへのアクセスを確認します](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/order-customer.png)
 
 ## ロールとページへのアクセスを設定する
 
@@ -306,7 +306,7 @@ const role = definePermissionSet('customer-reader')
 
 これは宣言の抜粋です。[ロールのシード][roles] には、ページへのアクセス、ほかの操作、保存が含まれます。設定を初期化するのは一度だけで、再起動しても管理者の変更は上書きされません。シードを編集しても、既存のデータベースのロールは更新されません。
 
-![ロールエディターでは、業務操作とそのレコードの範囲を別々に設定します](/assets/core/developing-apps/authentication-and-permissions/permissions.png)
+![ロールエディターでは、業務操作とそのレコードの範囲を別々に設定します](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/permissions.png)
 
 ### ページへのアクセスとエンドポイントへのアクセスを分ける
 

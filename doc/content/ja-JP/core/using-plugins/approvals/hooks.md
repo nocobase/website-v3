@@ -358,7 +358,7 @@ export default defineHook<Values, 'afterEnd'>({
 - 3 回とも失敗すると、承認申請のアクティビティに「External sync failed」と関数名が表示されます。サービスの復旧後、「View all approvals」と「Manage approvals」の両方の権限を持つ人が **Retry external sync** をクリックするか、`approvals documents retry-external-sync <承認申請 ID> <同期番号>` を実行します。同期番号は `approvals documents events list <承認申請 ID> --json` の `retryId` です。手動で再試行するたびに、新たに 3 回試行できます。エージェントは再試行できません。
 - `optional: true` を付けた呼び出しは 1 回だけ試行されます。失敗すると同じく「External sync failed」と表示されますが、再試行ボタンはなく、対応も不要です。
 
-![承認申請のアクティビティ。3 回失敗した finance.recordClaim には「Retry external sync」があり、失われてもよい chat.announce には失敗の記録だけが残っている](/assets/manual/foundation/approvals/external-sync-failed.webp)
+![承認申請のアクティビティ。3 回失敗した finance.recordClaim には「Retry external sync」があり、失われてもよい chat.announce には失敗の記録だけが残っている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/external-sync-failed.webp)
 
 失敗のログに記録されるのは、関数名、何回目の試行か、HTTP ステータス、一般的なネットワークエラーコードだけで、サービスの応答内容は記録されません。HTTP ステータスは、スローするエラーに `status` がある場合にだけ記録されます。
 

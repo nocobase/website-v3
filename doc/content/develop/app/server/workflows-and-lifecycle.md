@@ -267,7 +267,7 @@ For list pages covering multiple versions on one table, call `runtime.groupState
 
 In **Workflow management**, versions of the same `key` appear as one row in the catalog (described by the latest version with execution counts across all versions). The definition detail header provides a version switch that updates the diagram, execution link and version-scoped parameter panel together, while clarifying that "latest" means the largest version number rather than the version new records necessarily start with.
 
-![Version switcher and version-scoped parameter settings in Workflow management](/assets/core/developing-apps/business-workflows/workflow-version-detail.png)
+![Version switcher and version-scoped parameter settings in Workflow management](https://static-docs.nocobase.com/v3/core/developing-apps/business-workflows/workflow-version-detail.png)
 
 When **retiring or deleting** a version:
 
@@ -372,9 +372,9 @@ Every command requires a nonblank `reason`, the opaque `expectedVersion` from `m
 
 Render available actions and target states in the UI from `managementDetails`, require a reason and display the target state and consequences before reset or restart. Refresh the record, business actions and management history after success. When showing current-round progress in a diagram, filter transitions with `RecordView.roundStartedVersion` while keeping the full history available for inspection.
 
-![Manage lifecycle dialog on a support ticket detail page](/assets/core/developing-apps/business-workflows/workflow-management-dialog.png)
+![Manage lifecycle dialog on a support ticket detail page](https://static-docs.nocobase.com/v3/core/developing-apps/business-workflows/workflow-management-dialog.png)
 
-![Suspended ticket displaying pause notice and management history](/assets/core/developing-apps/business-workflows/workflow-management-suspended.png)
+![Suspended ticket displaying pause notice and management history](https://static-docs.nocobase.com/v3/core/developing-apps/business-workflows/workflow-management-suspended.png)
 
 ## Progress and history
 

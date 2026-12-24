@@ -17,7 +17,7 @@ metaDescription: バージョン詳細またはテナント詳細から既存テ
 1. **Apps & versions** を開き、対象バージョンを選択して **Tenants** タブに切り替えます。テナントは件数付きの 4 つのビューに分かれます：**Upgradable**、**Cannot upgrade yet**（停止中・オフラインなどの理由と対処へのリンクを表示。解消すると自動で **Upgradable** に移動します）、**In use**、**Self-hosted**。削除済みのテナントは一覧に含まれません。
 2. **Upgradable** でアップグレードするテナントを選択し、**Upgrade selected tenants** をクリックしてアップグレードシートを開きます。
 
-![バージョン詳細の Tenants タブ。Upgradable・Cannot upgrade yet・In use ビューとアップグレード対象の選択。](/assets/core/multi-tenant/platform-upgrade-tenants.png)
+![バージョン詳細の Tenants タブ。Upgradable・Cannot upgrade yet・In use ビューとアップグレード対象の選択。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-tenants.png)
 
 ### テナント詳細から個別にアップグレードする
 
@@ -25,7 +25,7 @@ metaDescription: バージョン詳細またはテナント詳細から既存テ
 
 アップグレードシートで対象テナント、**Before upgrading** の確認事項、**Update notes** を確認し、**Start upgrade** をクリックします。テナントは順番に 1 つずつアップグレードされ、ページを離れずにシート内で進行状況の確認や失敗時の再試行ができます。シートを閉じても実行中のアップグレードは止まらず、進行状況と結果は **Upgrade records** に残ります。
 
-![アップグレードシート：対象テナント、アップグレード前の確認事項、更新内容を確認して開始します。](/assets/core/multi-tenant/platform-upgrade-sheet.png)
+![アップグレードシート：対象テナント、アップグレード前の確認事項、更新内容を確認して開始します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-sheet.png)
 
 > [!NOTE]
 > 新規のアップグレードでは段階的なアップグレード計画は提供されなくなりました。以前に作成された未完了の計画は、閉じるまでバージョン詳細に表示されます。
@@ -46,7 +46,7 @@ metaDescription: バージョン詳細またはテナント詳細から既存テ
 
 進行状況はアップグレードシートだけでなく、**Apps & versions** の **Upgrade records** タブでも確認でき、テナントごとの結果、所要時間、詳細ログ、ロールバックの入口が表示されます。
 
-![Upgrade records：各テナントの結果、所要時間、ログとロールバックの入口。](/assets/core/multi-tenant/platform-upgrade-record.png)
+![Upgrade records：各テナントの結果、所要時間、ログとロールバックの入口。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-record.png)
 
 ## 失敗とロールバック
 

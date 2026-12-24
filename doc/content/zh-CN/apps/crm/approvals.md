@@ -5,7 +5,7 @@ description: 为商机上的折扣、付款条款等条件申请审批，并处�
 
 当客户提出的要求超出你们的标准，比如更大的折扣或更长的付款期限，在承诺之前先申请审批。审批人参考 AI 准备的建议做出决定。
 
-![审批列表的待我审批标签页](/assets/apps/crm/zh-CN/approvals.webp)
+![审批列表的待我审批标签页](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/approvals.webp)
 
 ## 申请审批
 

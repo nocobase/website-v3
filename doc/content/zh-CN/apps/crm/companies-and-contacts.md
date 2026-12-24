@@ -19,7 +19,7 @@ NocoCRM 自带的字段不够用时，管理员可以给公司和联系人添加
 
 新建公司时只输入名称，表单整理 Agent 就会联网补全其余信息；见[表单整理](form-capture.md#新建公司)。公司的**邮件**和 **WhatsApp** 标签页也包含这家公司联系人的往来记录。
 
-![公司页面，包含公司介绍、动态和详情，其中有信号卡片](/assets/apps/crm/zh-CN/company-detail.webp)
+![公司页面，包含公司介绍、动态和详情，其中有信号卡片](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/company-detail.webp)
 
 ### 公司信号
 
@@ -29,6 +29,6 @@ NocoCRM 自带的字段不够用时，管理员可以给公司和联系人添加
 
 联系人没有状态，用**在职**和**主要联系人**两个标记区分。联系人详情中的**所属公司**卡片可以直接修改公司信息。
 
-![联系人列表](/assets/apps/crm/zh-CN/contacts.webp)
+![联系人列表](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/contacts.webp)
 
 联系人仍在原公司的商机上时，不能更换所属公司，需要先把这个联系人从这些商机中移除。

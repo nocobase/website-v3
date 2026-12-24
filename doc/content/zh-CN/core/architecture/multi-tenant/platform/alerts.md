@@ -7,7 +7,7 @@ metaDescription: 查看和处理运维告警，了解每类告警的默认阈值
 
 ## 查看和处理告警
 
-![「告警」页签：左侧是今天的概况和告警列表，右侧是告警设置和静默。](/assets/core/multi-tenant/platform-ops-alerts.png)
+![「告警」页签：左侧是今天的概况和告警列表，右侧是告警设置和静默。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-alerts.png)
 
 左上方的「今天」汇总当天的告警，并把同一原因引起的告警归并成一件事，例如“今天的 6 条告警，其实是 1 件事”：一个节点不可用时，其上实例的离线告警会归并到节点告警下，不会每个实例各通知一次。
 
@@ -38,7 +38,7 @@ metaDescription: 查看和处理运维告警，了解每类告警的默认阈值
 
 「告警」页签右侧的卡片显示当前的告警通知人、告警升级和阈值。点击卡片上的**编辑**打开告警设置：
 
-![告警设置：通知人、无人处理时再通知、告警规则和静默。](/assets/core/multi-tenant/platform-alert-settings.png)
+![告警设置：通知人、无人处理时再通知、告警规则和静默。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-alert-settings.png)
 
 - **通知**：选择接收告警的平台用户。新告警通过站内信通知；在消息通知中配置了邮件规则时，同时发送邮件。没有通知人时，告警只记录在列表中。
 - **无人处理时再通知**：开启后，严重告警超过设定时间（默认 30 分钟）没人处理，通知选定的负责人。

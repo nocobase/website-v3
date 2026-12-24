@@ -35,7 +35,7 @@ Decisions people make are remembered: a ticket marked not the same problem is no
 
 Groups are visible to everyone who can see their tickets; each person sees only the tickets they may view. The top issues in [Insights](insights.md#top-issues) are counted by these groups too.
 
-![Similar tickets in a ticket's right pane, listing a possibly related ticket and the reason](/assets/apps/support/similar.webp)
+![Similar tickets in a ticket's right pane, listing a possibly related ticket and the reason](https://static-docs.nocobase.com/v3/apps/support/similar.webp)
 
 ## Acceptance
 

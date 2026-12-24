@@ -5,7 +5,7 @@ metaDescription: "掌握 NocoBase 3 审批中心的日常办理：五大视图�
 
 所有已登录成员默认即可从主菜单进入 **审批**，无需管理员单独授权页面访问。系统会自动按当前身份过滤，每人只看到自己发起、待办、已办和抄送给自己的审批单。
 
-![审批中心待我处理界面：左侧为审批独立工作区侧边栏，右侧展示按审批类型筛选的待办卡片与关键业务摘要](/assets/manual/foundation/approvals-center-zh.webp)
+![审批中心待我处理界面：左侧为审批独立工作区侧边栏，右侧展示按审批类型筛选的待办卡片与关键业务摘要](https://static-docs.nocobase.com/v3/manual/foundation/approvals-center-zh.webp)
 
 ## 独立工作区与五大视图
 
@@ -24,7 +24,7 @@ metaDescription: "掌握 NocoBase 3 审批中心的日常办理：五大视图�
 
 打开任意审批单，页面集中展示当前进度条、当前节点可编辑的表单内容、处理操作区以及完整的流转时间线：
 
-![审批单详情页：展示多步进度条、处理意见与操作按钮，以及右侧时间线中业务 Agent 提前核查风险后附上的预审意见](/assets/manual/foundation/approvals-doc-zh.webp)
+![审批单详情页：展示多步进度条、处理意见与操作按钮，以及右侧时间线中业务 Agent 提前核查风险后附上的预审意见](https://static-docs.nocobase.com/v3/manual/foundation/approvals-doc-zh.webp)
 
 ### 核心处理动作
 

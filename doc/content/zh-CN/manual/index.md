@@ -5,7 +5,7 @@ metaDescription: NocoBase 是用 AI 开发业务系统的开源底座，内置�
 
 NocoBase 是用 AI 开发业务系统的开源底座。内置认证、权限、组织架构、审批等 30 多项企业级通用能力，让 Coding Agent 直接专注业务源码，交付更快、系统更可靠。
 
-![NocoBase 系统设置中心：左侧集中呈现内置企业级能力菜单，右侧展示角色与权限的页面、操作与行级数据范围配置](/assets/manual/start/first-feature-roles-zh.webp)
+![左侧 Coding Agent 在项目中创建数据表和页面，右侧是它基于 NocoBase 搭建的经营看板](https://static-docs.nocobase.com/v3/manual/start/agent-builds-app-zh.webp)
 
 ## 为什么从 NocoBase 开始
 

@@ -313,11 +313,11 @@ pnpm test --project client tests/client/product-form.test.tsx
 
 [完整测试与辅助函数](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/client/product-form.test.tsx)。
 
-![创建商品草稿后的页面。](/assets/core/testing-acceptance/testing-products-draft.png)
+![创建商品草稿后的页面。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-draft.png)
 
-![保存失败时保留输入并提示重试。](/assets/core/testing-acceptance/testing-products-failure.png)
+![保存失败时保留输入并提示重试。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-failure.png)
 
-![请求等待中，按钮禁用。](/assets/core/testing-acceptance/testing-products-pending.png)
+![请求等待中，按钮禁用。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-pending.png)
 
 ### cli：应用命令
 
@@ -446,11 +446,11 @@ await page.reload();
 await expect(row).toContainText('Published');
 ```
 
-![发布后刷新，商品仍为 Published。](/assets/core/testing-acceptance/testing-products-published.png)
+![发布后刷新，商品仍为 Published。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-published.png)
 
 只读账号看不到创建和发布操作，直接请求创建接口也返回 `403`。另一用例注入失败和延迟，验证输入保留、重试与提交中状态，页面效果见[client 测试](#client组件交互与状态)。
 
-![只读账号可以查看商品，没有创建和发布操作。](/assets/core/testing-acceptance/testing-products-viewer.png)
+![只读账号可以查看商品，没有创建和发布操作。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-viewer.png)
 
 测试保留创建的商品供检查，应在专门的测试实例运行。[完整浏览器测试](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/playwright/products.test.ts)。
 

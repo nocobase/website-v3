@@ -31,7 +31,7 @@ NocoBase 的内置能力与商业扩展（如审批、知识库、模板打印�
 
 打开 **系统设置 › 插件**（`/main/settings/plugins`），可以盘点当前应用已启用、预装未启用以及存在装配告警的全部插件，并一键复制对应的注册、修复、更新或停用命令（商业版插件会标注 **Professional** 或 **Enterprise**，有问题的插件自动置顶）：
 
-![系统设置 › 插件列表：展示已启用、预装未启用与装配状态](/assets/manual/foundation/plugins-overview-zh.webp)
+![系统设置 › 插件列表：展示已启用、预装未启用与装配状态](https://static-docs.nocobase.com/v3/manual/foundation/plugins-overview-zh.webp)
 
 | 状态 | 含义 |
 | --- | --- |

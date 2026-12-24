@@ -73,7 +73,7 @@ pnpm dev
 - ユーザー名：`nocobase`
 - パスワード：`admin123`
 
-![初回ログイン後の標準アプリホーム画面](/assets/manual/start/home.webp)
+![初回ログイン後の標準アプリホーム画面](https://static-docs.nocobase.com/v3/manual/start/home.webp)
 
 > [!TIP] 共有・公開前の注意
 > チームへ共有する前やサーバーへデプロイする前に、個人設定から初期管理者パスワードを変更し、`config.yml` 内の `secrets.keys` を安全に保管してください。

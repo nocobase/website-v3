@@ -11,7 +11,7 @@ description: 让客户自己的系统通过 NocoSupport 的 API 建工单、以�
 
 每个接入只属于一家公司，只能访问这家公司通过 API 创建的工单，不能访问工单中心、邮件或客服录入的工单，也不能访问任何员工功能。公司停用后，它的接入随之失效。
 
-![API 接入页面，列出两个客户系统的接入，以及影响范围对应的优先级](/assets/apps/support/zh-CN/api-access.webp)
+![API 接入页面，列出两个客户系统的接入，以及影响范围对应的优先级](https://static-docs.nocobase.com/v3/apps/support/zh-CN/api-access.webp)
 
 ## 接口
 

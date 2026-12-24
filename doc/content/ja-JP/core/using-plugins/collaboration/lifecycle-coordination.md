@@ -47,7 +47,7 @@ minimumEdition: professional
 
 プラグイン自体は UI を持ちません。以下のスクリーンショットは付属のサンプルプラグインをホストアプリに組み込んだ購買連携の詳細画面で、法務レビューが実行成功し、財務レビューが進行中で、親の購買申請が待機している状態を示しています。
 
-![サンプルアプリにおける購買連携の実行図と分岐の進捗](/assets/core/lifecycle-coordination/coordination-execution.png)
+![サンプルアプリにおける購買連携の実行図と分岐の進捗](https://static-docs.nocobase.com/v3/core/lifecycle-coordination/coordination-execution.png)
 
 ### 例：多階層の親子プロセスと協調キャンセル
 

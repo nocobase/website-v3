@@ -19,7 +19,7 @@ metaDescription: 画面アクセス、業務操作、行レベルデータ範囲
 
 ## ロールと 4 つの権限軸
 
-![System settings › Roles & permissions：1 上部 3 タブ、2 ロール一覧、3 4 つの権限軸、4 業務操作と行レベルデータ範囲](/assets/manual/foundation/roles-editor.webp)
+![System settings › Roles & permissions：1 上部 3 タブ、2 ロール一覧、3 4 つの権限軸、4 業務操作と行レベルデータ範囲](https://static-docs.nocobase.com/v3/manual/foundation/roles-editor.webp)
 
 図中の番号に沿って構成を確認できます。
 
@@ -42,7 +42,7 @@ metaDescription: 画面アクセス、業務操作、行レベルデータ範囲
 
 前提：**データルール単体で操作権は付与されません**。対象操作（例：`Orders › View`）を保持している必要があります。
 
-![System settings › Roles & permissions の Data rules タブ：Default access・Sharing rules・Restriction rules を管理](/assets/manual/foundation/roles-data-rules.webp)
+![System settings › Roles & permissions の Data rules タブ：Default access・Sharing rules・Restriction rules を管理](https://static-docs.nocobase.com/v3/manual/foundation/roles-data-rules.webp)
 
 - **Default access（基礎行の補完）**：例として「受注閲覧権を持つ全員が自分の担当受注を見られる」「公開お知らせを全員が読める」を 1 回で設定します。和集合のため「All records」にすると個別ロールで狭められません。
 - **Sharing rules（条件指定・個別レコードの横断共有）**：**フィルター条件**（例：東日本エリアの大型受注をエンタープライズ責任者へ常時共有）または**特定レコード指定**（例：月末納品の重要受注 3 件をアフターサービス責任者へ一時共有）で対象ユーザー・ロールへ公開し、不要になれば削除して即回収できます（全件共有は不可）。
@@ -52,7 +52,7 @@ metaDescription: 画面アクセス、業務操作、行レベルデータ範囲
 
 システム管理者向けの **Permission check** タブで、実効権限を即座に診断できます。
 
-![System settings › Roles & permissions の Permission check タブ：メンバーや API キーの実効権限と画面・操作整合性を診断](/assets/manual/foundation/roles-permission-check.webp)
+![System settings › Roles & permissions の Permission check タブ：メンバーや API キーの実効権限と画面・操作整合性を診断](https://static-docs.nocobase.com/v3/manual/foundation/roles-permission-check.webp)
 
 - **Check access**：任意のメンバー、システムキー、個人キーを選び、画面と業務操作の整合性を確認。**Why?** からどのロール・データルール・`humanOnly` が効いているか追跡できます。
 - **Configuration health**：失効した過去権限、未登録リソース、タイトル欠落ルートを一括検出します。

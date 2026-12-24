@@ -150,7 +150,7 @@ GET /api/departmentPro/users/u_1042/reportingChain
 - 不做数据范围过滤；账号不存在时返回 404。
 - 也可以用命令行或 Run 凭证调用。Run 凭证的结果取 Agent 被授予的动作与发起者本人权限的交集，任一方缺少 `department.read` 时被拒（403）。
 
-![Alice Wood 的汇报关系图：工具条「3 levels up · 3 people · 2 dashed lines」对应接口返回的 stats](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
+![Alice Wood 的汇报关系图：工具条「3 levels up · 3 people · 2 dashed lines」对应接口返回的 stats](https://static-docs.nocobase.com/v3/manual/foundation/departments-pro/13-reporting-chart.png)
 
 **完成的标志**：返回的 `stats` 与页面工具条的数字一致，`nodes` 包含图中的每张卡片。
 

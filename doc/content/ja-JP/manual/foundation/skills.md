@@ -7,7 +7,7 @@ metaDescription: "NocoBase 3 のスキルワークベンチで Agent Skills 形�
 
 - **管理者画面**：**システム設定 › AI › スキル**（`/main/settings/skills`）
 
-![システム設定 › AI › スキル一覧：スキル名、説明、グローバル適用バッジ、ファイル数、バージョン、更新日時を表示](/assets/manual/foundation/agents/skills-list.webp)
+![システム設定 › AI › スキル一覧：スキル名、説明、グローバル適用バッジ、ファイル数、バージョン、更新日時を表示](https://static-docs.nocobase.com/v3/manual/foundation/agents/skills-list.webp)
 
 ## スキルを業務エージェントへ適用する仕組み
 

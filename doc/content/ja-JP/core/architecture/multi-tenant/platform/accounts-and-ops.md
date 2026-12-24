@@ -19,7 +19,7 @@ metaDescription: プラットフォームでサービス提供者のチームの
 
 プラットフォームのロールがないアカウントはプラットフォームに入れません。テナント管理者としてテナントアプリにサインインするだけの顧客のアカウントには、プラットフォームのロールは不要です。一覧の **Administered tenants** 列に、そのアカウントが担当するテナントが表示されます。
 
-![アカウント一覧。サービス提供者のスーパー管理者と、プラットフォームのロールを持たずテナント管理者だけを務める顧客のアカウント。](/assets/core/multi-tenant/platform-accounts.png)
+![アカウント一覧。サービス提供者のスーパー管理者と、プラットフォームのロールを持たずテナント管理者だけを務める顧客のアカウント。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-accounts.png)
 
 行の **Edit** をクリックするとアカウントの詳細が開きます。ロック解除、パスワードのリセット、2 段階認証のリセット、無効化、有効化は行末の **⋯** メニューにあり、アカウント詳細の右上にもあります。メンバーがチームを離れたときは、アカウントを無効化すればプラットフォームにもどのテナントにもサインインできなくなります。
 
@@ -49,7 +49,7 @@ metaDescription: プラットフォームでサービス提供者のチームの
 
 たとえば、Northwind Research Lab を担当するサポート担当者には **Customer support** ロールを割り当て、範囲を **Specific tenants** にして Northwind Research Lab を選択します。
 
-![Customer support ロール。上が Menus and operations、下が操作できるテナントの範囲。](/assets/core/multi-tenant/platform-role-scope.png)
+![Customer support ロール。上が Menus and operations、下が操作できるテナントの範囲。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-role-scope.png)
 
 **Check by person** タブでは、ある人が最終的に持つ権限を確認できます。
 
@@ -60,7 +60,7 @@ metaDescription: プラットフォームでサービス提供者のチームの
 - **Platform overview**：毎日のブリーフィングと対応事項（開通の失敗、オフラインのインスタンス、期限が近いテナントなど）、およびテナントの作成や一括アップグレードへのショートカット。
 - **Logs**：サインインログと操作ログで、180 日間保持されます。探したい記録を 1 文で説明して絞り込んだり、エクスポートしたりできます。
 
-![Platform overview：今日のブリーフィング、対応事項、よく使う操作の入口。](/assets/core/multi-tenant/platform-dashboard.png)
+![Platform overview：今日のブリーフィング、対応事項、よく使う操作の入口。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-dashboard.png)
 
 ## プラットフォームの設定
 

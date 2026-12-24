@@ -7,7 +7,7 @@ Every minute the platform checks instances, nodes, resources, licenses and backu
 
 ## View and handle alerts
 
-![The Alerts tab: today's summary and the alert list on the left, alert settings and silences on the right.](/assets/core/multi-tenant/platform-ops-alerts.png)
+![The Alerts tab: today's summary and the alert list on the left, alert settings and silences on the right.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-alerts.png)
 
 **Today** at the top left summarizes the day's alerts and groups those with the same cause into one event, for example "Today's 6 alerts are actually 1 event": when a node is unavailable, the offline alerts of its instances are grouped under the node alert instead of notifying once per instance.
 
@@ -38,7 +38,7 @@ The list below can be filtered by level, type and status:
 
 The card on the right of the **Alerts** tab shows the current alert recipients, escalation and thresholds. Click **Edit** on the card to open the alert settings:
 
-![Alert settings: recipients, notifying again when unhandled, alert rules and silences.](/assets/core/multi-tenant/platform-alert-settings.png)
+![Alert settings: recipients, notifying again when unhandled, alert rules and silences.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-alert-settings.png)
 
 - **Alert recipients**: choose the platform users who receive alerts. New alerts arrive as in-app messages; when an email rule is configured in notifications, an email is sent as well. Without recipients, alerts are only recorded in the list.
 - **Notify again when unhandled**: when turned on, a critical alert that nobody handles within the set time (30 minutes by default) is sent to the chosen owner.

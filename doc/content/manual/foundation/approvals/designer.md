@@ -4,9 +4,15 @@ minimumEdition: professional
 description: Set up forms, flow nodes, handlers, field permissions and notifications in the approval designer, check and simulate before going live, and learn what to leave to an Agent.
 ---
 
-Change an approval directly in the designer: replace a handler, add a step, or adjust which fields a step can edit. The designer comes with Pro; see [Install Pro](quickstart.md#install-pro-optional).
+While approvals are primarily built and orchestrated by an Agent, the flow designer complements it with visual inspection and fast, targeted adjustments:
 
-On the Flows tab of **System settings › Approvals**, click an approval to open the designer, or click **New approval** to start from scratch. Changes are saved automatically to the version shown in the header. Editing needs a computer; on a phone you can only view.
+- **Inspect the full picture at a glance**: verify routing branches, field permission matrices and event hooks directly through the flow diagram and structured views.
+- **Make deterministic local tweaks faster**: renaming an approval, swapping a handler, tweaking a single field permission, editing notification copy or uploading a Word print template is often faster and more predictable in the UI than through chat.
+- **Preview and dry-run immediately**: preview resolved handlers for any applicant, simulate submission paths and run automated tests before going live.
+
+The flow designer is provided by Pro; see [Install Pro](quickstart.md#install-pro-optional).
+
+On the Flows tab of **System settings › Approvals**, click an approval to open the designer, or click **New approval** to start from scratch. Changes are saved automatically to the version shown in the header. Editing requires a desktop browser; mobile browsers are view-only.
 
 ## When you can make changes
 

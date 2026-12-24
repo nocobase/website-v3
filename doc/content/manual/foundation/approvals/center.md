@@ -3,15 +3,15 @@ title: Approval center
 description: Start approvals, follow progress, withdraw or cancel requests, handle tasks, set up delegation, view copies, and print and export requests in the approval center.
 ---
 
-Click **Approvals** in the main menu to open the approval center. Everyone who is signed in can use it, and each person sees only the requests that involve them. The number on the menu is how many are waiting for you.
+Click **Approvals** in the main menu to open the approval center. Every signed-in user has access and sees only requests related to them. The badge on the menu shows the number of pending tasks.
 
 | List | What it contains |
 | --- | --- |
-| Waiting for me | Requests to handle or revise |
-| Started by me | Your requests and drafts |
-| Handled by me | Requests you have handled |
-| Copied to me | Requests copied to you |
-| Approval delegation (Pro) | Delegations by you and to you |
+| Waiting for me | Requests awaiting handling or revision by the current user |
+| Started by me | Requests and drafts submitted by the current user |
+| Handled by me | Requests handled by the current user |
+| Copied to me | Requests copied to the current user |
+| Approval delegation (Pro) | Delegations created by or assigned to the current user |
 
 ## Start an approval
 
@@ -30,7 +30,7 @@ Open the request in Started by me. The progress bar shows which step it is at an
 - **Remind the handler** (Pro): click **Remind**, at most once an hour for each request.
 - **Revise a returned request**: open it under To revise in Waiting for me, make your changes and click **Resubmit**. The flow starts over.
 
-You are notified when a request is approved, rejected or returned.
+The applicant is notified when a request is approved, rejected or returned.
 
 ![A returned request, with who returned it and their comment at the top](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-returned.png)
 
@@ -57,17 +57,25 @@ You are notified when a request is approved, rejected or returned.
 
 ![A request opened by the manager, with a comment box and the Approve, Reject and Return buttons on the task card](https://static-docs.nocobase.com/v3/manual/foundation/approvals/document-handler.png)
 
-Which actions you can use depends on the approval's settings:
+Available actions depend on the node type and flow settings:
+
+**Approval node actions**
 
 | Action | Result |
 | --- | --- |
-| Approve | Moves on, or waits for others |
+| Approve | Moves on, or waits for other approvers |
 | Reject | Ends the request |
-| Return | Back to the applicant or an earlier step |
-| Complete | Moves on once filled in |
-| Comment | Leaves a message only |
+| Return | Sends the request back to the applicant or an earlier step |
 
-When voting by ratio or count, a rejection counts as one vote against and does not end the request right away. The application may also offer [custom actions](../../../core/using-plugins/approvals/actions.md), such as Request info in the screenshot below, which asks an earlier reviewer a question.
+When voting by ratio or count, a rejection counts as one vote against and does not end the request immediately. The application may also offer [custom actions](../../../core/using-plugins/approvals/actions.md), such as Request info in the screenshot below, which asks an earlier reviewer a question.
+
+**Handling node action**
+
+A handling node is for filling in information or completing a task rather than voting to approve or reject. Once the required fields are completed, click **Complete** to advance the request to the next step.
+
+**General action**
+
+**Comment** can be used at any stage to leave a message without affecting flow routing.
 
 ### Transfer and add signers
 
@@ -78,7 +86,7 @@ Both actions are under **More** on the task card:
 - **Transfer**: have someone else handle this step. Choose who takes over and explain why.
 - **Add signer**: have someone handle it with you, or give an opinion first. Choose who to add and say what they should confirm.
 
-When someone asks for your opinion, choose **Agree** or **Disagree** and explain. The original handler makes the decision.
+When added as a signer for an opinion, choose **Agree** or **Disagree** and explain; the original handler makes the final decision.
 
 ![The Pro task card: the More menu holds Transfer, Add signer and the example's custom action Request info](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu.webp)
 
@@ -92,29 +100,29 @@ Before you travel or take leave, you can have someone else handle the approvals 
 
 Click **New delegation**, choose the delegate and the start and end dates, and save. Both days are included.
 
-- Only approvals that arrive during the period go to the delegate. Those already waiting for you stay with you.
-- Steps that do not allow delegation still need you.
-- Delegation goes one level only: approvals delegated to you are not passed on to your own delegate.
+- Only approvals arriving during the active period go to the delegate; those already assigned remain with the original handler.
+- Steps that disallow delegation still require the original handler.
+- Delegation applies one level only: approvals delegated by another user are not forwarded to a second delegate.
 - You can edit or cancel a delegation that has not started. For one already in effect, use **Change end date** or **End now**.
 
 ![New delegation: choose the delegate, dates and time zone, with a preview of the period below](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegation-new.webp)
 
 ### Delegated to me
 
-This tab lists the delegations other people have given you. Their requests also appear in Waiting for me, and you handle them like your own. The activity shows on whose behalf you acted.
+Lists delegations assigned to the current user by others. Delegated requests also appear in Waiting for me and are handled in the same way, with the activity log recording on whose behalf the action was taken.
 
 ### Delegated approvals and recall
 
-Delegated approvals lists the requests your delegate handles, and you can check their progress at any time. When the delegation ends, requests the delegate has not handled do not come back automatically:
+Delegated approvals lists requests handled by a delegate so the delegator can track progress at any time. When a delegation ends, requests the delegate has not yet handled do not return automatically:
 
-- **You recall them**: click **Recall** in Delegated approvals to handle them yourself.
-- **The delegate gives them back**: the delegate clicks **Give back** under **More** on the task card.
+- **Recalled by the delegator**: click **Recall** in Delegated approvals to take them back.
+- **Returned by the delegate**: the delegate clicks **Give back** under **More** on the task card.
 
-If the delegate's account is disabled, the requests they had not handled show "Needs an assignee", and you are notified. In Delegated approvals, click **Choose an assignee** and pick yourself or someone else to continue.
+If a delegate's account is disabled, unhandled requests show "Needs an assignee" and the delegator is notified. In Delegated approvals, click **Choose an assignee** to assign them back or to someone else.
 
 ## Copies
 
-Requests copied to you are for your information and need no action. Open them in Copied to me; you can also comment. When you have read one, click **Mark as read**; opening it does not change its read status.
+Copied requests are for information only and require no approval action. Open them in Copied to me to view or comment. Click **Mark as read** after reading; simply opening a request does not mark it as read.
 
 ![The Copied to me list, with requests under the Unread and Read tabs](https://static-docs.nocobase.com/v3/manual/foundation/approvals/center-cc.png)
 

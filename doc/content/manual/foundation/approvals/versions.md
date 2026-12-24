@@ -5,17 +5,17 @@ description: Learn what an approval version is, enable an approval, verify befor
 
 NocoBase 3 packages the form fields, node permissions, flow diagram, handler rules, notification overrides and business data hooks of each approval into one independent version.
 
-When you change an approval, the changes go into a new version that does not affect the one in use, and a person reviews it and chooses to use it. Requests already started finish under their original version.
+When an approval is modified, changes go into a new version without affecting the active one, and an administrator reviews and chooses to activate it. Requests already started finish under their original version.
 
 ## Version states
 
 An approval can have several versions:
 
-| Version | Meaning |
+| State | Meaning |
 | --- | --- |
-| Current version | New requests follow it; only one |
-| Candidate version | Ready but not used yet |
-| Previously used version | Can be used again |
+| Current | New requests follow this version; only one is active at a time |
+| Candidate | Ready, not yet activated as the current version |
+| Used | Has had requests; cannot be edited, can still be reused |
 
 Once a version has had a request, it can no longer be changed. Requests in progress finish under their rules, and the rules of finished requests can still be looked up. When you need a change:
 
@@ -81,7 +81,7 @@ After it is released again, use the version in the version history.
 Approvals live in the same repository as the rest of the application and are released with it. Both editions work this way:
 
 1. **Change**: a local Agent changes the approval, then checks and tests it.
-2. **Merge**: you review the diff and test results, then commit and merge.
+2. **Merge**: review the diff and test results, then commit and merge.
 3. **Deploy**: when the application starts, a changed approval becomes a candidate version, and a brand-new one becomes V1.
 4. **Use**: a person reviews it in the target environment, then uses the candidate version or enables the new approval.
 
@@ -119,17 +119,14 @@ People already chosen online are kept; a release only fills in steps that are st
 
 ### Sync online changes
 
-The two editions sync differently:
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-- **Community**: approvals are only released with the code build and imported as candidate versions at startup. There is no designer and there are no `pull` or `push` commands, so all changes are made in the repository.
-- **Pro**: export an approval package (ZIP) from production and merge it into the repository, or use `pull` and `push` to sync between the local repository and your local development database.
+Changes made in the designer are not written back to the repository automatically. Using the candidate from the next release as it is would overwrite online changes, so bring them back to the repository first.
 
-Changes made in the designer are not written back to the repository automatically. Using the candidate from the next release as it is would undo them, so bring them back to the repository first.
-
-**From production** (Pro)
+**From production**
 
 1. In production, open the current version and click **More actions › Export package** to download a ZIP file.
-2. Put the file in the application's source directory and tell a local Agent:
+2. Put the file in the application's source directory and send a local Agent:
 
    ```prompt
    This is the expense claim approval exported from production. Compare it with the version in the repository and merge in the online changes, without bringing in any real people. Then check it and run the tests, and tell me where the two differed and how you resolved any conflicts.
@@ -139,12 +136,12 @@ Changes made in the designer are not written back to the repository automaticall
 
 Connecting a development environment directly to the production database in order to merge is not recommended.
 
-**From your local development database** (Pro)
+**From a local development database**
 
-If you changed the flow in the designer of your local application, tell a local Agent:
+When a flow has been edited in the local application's designer, tell a local Agent:
 
 ```prompt
 I changed the expense claim approval in the designer of my local application. Sync the current version back to the repository without losing the changes already there.
 ```
 
-The Agent uses `pull` to bring the version into the repository. In the other direction, `push` writes changes in the repository to your local development database. If both sides changed, the Agent lists the conflicts and you decide which to keep. For the commands, see [Sync local files with a version](../../../core/using-plugins/approvals/cli.md#sync-local-files-with-a-version).
+The Agent uses `pull` to bring the version into the repository. In the other direction, `push` writes repository changes back to the local development database. If both sides changed, the Agent lists the conflicts for a developer to decide which to keep. For the commands, see [Sync local files with a version](../../../core/using-plugins/approvals/cli.md#sync-local-files-with-a-version).

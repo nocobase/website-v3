@@ -7,7 +7,7 @@ description: Common questions from applicants, handlers and approval administrat
 
 ### An approval is missing from Start an approval
 
-It is not enabled yet, or you are not among the people who can start it. Contact an approval administrator.
+The approval is not enabled yet, or the current user is not in the allowed starter scope. Contact an approval administrator.
 
 ### A draft says the approval has been updated
 
@@ -29,13 +29,13 @@ Reminders come with Pro. A request can be reminded only once an hour, and not af
 
 Someone else handled it first. Refresh and try again; the comment you entered is kept.
 
-### Why did someone else handle a request that was mine?
+### Why did someone else handle a request assigned to another user?
 
-You may have set up a delegation, or an administrator may have transferred this step or handed over your tasks. The request's activity shows which.
+A delegation may have been set up, or an administrator may have transferred this step or handed over pending tasks. The request's activity log shows the exact action.
 
-### Our company's template is missing when I print
+### A company print template is missing
 
-The request may not be in a status the template is available for, or you may not be among the people who can print it. Ask an approval administrator to check the [print settings](designer.md#basic-information) in the designer.
+The request may not be in a status allowed by the template, or the current user is outside the permitted print scope. Ask an approval administrator to check the [print settings](designer.md#basic-information) in the designer.
 
 ## Approval administrators
 
@@ -45,7 +45,7 @@ Your role needs both the Approvals page and at least one view permission. See [P
 
 ### There is no New approval button in Community
 
-In Community, a [local Agent](design-with-agent.md#local-agent) creates and changes approvals in the application repository. To do it inside the application, [install Pro](quickstart.md#install-pro-optional).
+In Community, a [local Agent](design-with-agent.md#local-orchestration-and-review) creates and changes approvals in the application repository. To do it inside the application, [install Pro](quickstart.md#install-pro-optional).
 
 ### Departments and superiors are missing when I choose handlers
 
@@ -53,7 +53,7 @@ These options come with Pro and also need the departments plugin. See [Handler r
 
 ### A table is missing when importing fields
 
-Ask a developer to register the table, and make sure you have permission to read it. System tables such as users and files cannot be imported.
+Ask a developer to register the table, and confirm the current user has read permission on it. System tables such as users and files cannot be imported.
 
 ### Why can't I change this version?
 

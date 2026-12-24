@@ -3,9 +3,9 @@ title: Overview
 description: Learn what approvals are for and how they run, how Community and Pro differ, how to get started, and what to read for your role.
 ---
 
-NocoBase 3 includes built-in enterprise **approvals**. Each approval has its own form and can work with business data. Requests are routed by organization structure and business conditions, and the server enforces the field permissions of every step. Flows are versioned, so after you release a new version, requests in progress still finish under their original one.
+NocoBase 3 includes built-in enterprise **approvals**. Each approval has its own form and can work with business data. Requests are routed by organization structure and business conditions, and the server enforces the field permissions of every step. Flows are versioned, so releasing a new version does not disrupt requests in progress.
 
-Approvals are designed for working with Agents, and **Agent orchestration** is the main way to use them: describe your business rules in plain language, let an Agent build, check and test the flow, then review and enable it yourself.
+Configuring multi-branch conditions, role permissions and data links node by node is slow and error-prone. NocoBase 3 pairs approvals with **Agent orchestration**: describe business rules in plain language, and an Agent generates the form, flow, field permissions and automated tests for an administrator to review and enable.
 
 ![The approval designer, with the current version, a flow that branches by discount, and the settings for approvers and the approval method](https://static-docs.nocobase.com/v3/manual/foundation/approvals-designer.webp)
 
@@ -22,14 +22,14 @@ If one person only marks a record as confirmed, a status field on the business t
 
 ## How approvals work
 
-- **Agent orchestration**: you only describe the business need in plain language. A local or online Agent designs the form, flow, handlers and permissions, and checks and tests them before handing the result to you.
+- **Agent orchestration**: describe business requirements in plain language, and a local or online Agent designs the form, flow, handlers and field permissions, then runs checks and tests before handing the result over for review.
 - **Versions do not change once used**: after a version has had a request, it can no longer be edited, and changes go into a new version. Requests already started finish under their original rules.
 - **Business data can be linked**: request data is stored separately, so no business table is needed first. When needed, hooks read or write business data on submission, approval, cancellation and at other moments. Writing hooks and syncing with external systems need Pro; Community only runs hooks that are delivered with the code repository and work on local business tables.
 - **People make the decisions**: an Agent can create, change and test approvals. Enabling an approval, using a new version, and approving or rejecting a request are always done by a person.
 
 ## Community and Pro
 
-The default application template includes Community approvals, and Pro extends them. Both editions use the same approval engine and data format, so the upgrade is smooth and keeps your existing approvals and requests.
+The default application template includes Community approvals. Teams can start with Community to run core approval workflows and upgrade smoothly to Pro when they need the visual designer, online Agent or advanced collaboration features. Both editions share the same approval engine and data format, so existing approvals and requests stay intact.
 
 | Capability | Community | Added by Pro |
 | --- | --- | --- |

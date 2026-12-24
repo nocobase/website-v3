@@ -183,6 +183,29 @@ div.av-seg > span { flex: 1; }
 .av-verdict { display: flex; align-items: center; gap: 16px; line-height: 1.5; }
 .av-big { font-size: 38px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: var(--av-pri); }
 
+/* A page change to review: how a search engine lists the page, before and after */
+.av-review { display: grid; grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.12fr) auto; gap: 18px; height: 100%; padding: 28px 32px 26px; background: #fff; font-size: 14px; }
+.av-review > .av-line:first-child { gap: 14px; line-height: 1.5; }
+.av-review > .av-line:first-child b { font-size: 16px; }
+.av-listing { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 22px; border: 1px solid var(--av-line); border-radius: 12px; }
+.av-listing.av-after { border-color: #dbe5fd; background: #f8faff; }
+.av-entryof { display: grid; gap: 3px; }
+.av-url { font-size: 12.5px; }
+.av-found-title { color: #3a3d46; font-size: 18px; font-weight: 500; line-height: 1.45; }
+.av-after .av-found-title { color: var(--av-pri); }
+.av-listing mark { border-radius: 4px; background: #e2ebfe; color: inherit; box-shadow: 0 0 0 2px #e2ebfe; }
+
+/* The same page's clicks before and after a change went live */
+.av-impact { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 32px 36px 30px; background: #fff; font-size: 14px; }
+.av-impact > .av-line { gap: 18px; }
+.av-impact > .av-line b { font-size: 15px; }
+.av-columns { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); gap: 16px; height: 290px; border-bottom: 1px solid var(--av-line); }
+.av-days { display: grid; grid-template-columns: repeat(28, minmax(0, 1fr)); align-items: end; gap: 4px; height: 100%; }
+.av-days i { border-radius: 3px 3px 0 0; background: #eceef3; }
+.av-days.av-after i { background: #c3d4fc; }
+.av-launch { position: relative; border-inline-start: 1px dashed #a9befa; }
+.av-launch .av-hint { position: absolute; top: 0; inset-inline-end: 10px; color: var(--av-pri); white-space: nowrap; }
+
 /* One detail of a screen, drawn as a picture: bars stand for its text */
 .av-canvas > .av-bit { height: 100%; padding: 26px 34px 0; }
 .av-barline { display: block; flex: none; height: 8px; border-radius: 4px; background: #eceef3; }
@@ -230,6 +253,13 @@ div.av-seg > span { flex: 1; }
 .av-sheetform > .av-btn { justify-self: end; }
 .av-field { display: grid; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--av-line); border-radius: 8px; }
 .av-field.av-tall { align-content: center; gap: 8px; height: 50px; }
+.av-group .av-bubble.av-wide { width: 76%; }
+.av-group .av-line:has(.av-wide) { align-items: flex-start; }
+.av-canvas > .av-crowd { display: grid; align-content: center; gap: 14px; padding-top: 0; }
+.av-crowd .av-line { gap: 12px; }
+.av-post { display: grid; flex: 1; align-items: center; height: 44px; padding: 0 16px; border: 1px solid var(--av-line); border-radius: 12px; background: #fff; }
+.av-post.av-same { border-color: #dbe5fd; background: #f8faff; }
+.av-post.av-same .av-barline { background: #d3dffc; }
 .av-refs { display: flex; gap: 10px; padding-top: 14px; border-top: 1px solid var(--av-line); }
 .av-tick { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e9f5ee; color: #2f8a5f; }
 .av-tick svg { width: 12px; height: 12px; stroke-width: 3; }

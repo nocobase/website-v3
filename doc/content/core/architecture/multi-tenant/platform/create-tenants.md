@@ -91,7 +91,7 @@ Enterprise `tenant` syncs licenses online for platform-hosted tenants. All peopl
 
 Choose who at the customer manages the tenant application:
 
-1. Check that **Platform sign-in (SSO)** is on. It is on by default for platform-hosted tenants; the tenant application's sign-in page then shows **Sign in with platform account**, so tenant administrators can enter with their platform accounts.
+1. Check that **Platform sign-in (SSO)** is on so tenant administrators can use their platform accounts. It is on by default for platform-hosted tenants.
 2. Choose the platform account of a tenant administrator in the drop-down and click **Add administrator**. At least one is required, and you can add several.
 3. The list includes your own platform account by default (marked **You**). If you do not manage this customer, click **Remove**.
 
@@ -131,11 +131,13 @@ Common statuses in the tenant list:
 
 ## Check that tenant administrators can sign in
 
-Click **Open app** in the provisioning-complete notice, or the address under **Basic information** in the tenant details, to open the tenant application's sign-in page. For tenants with platform sign-in turned on, the page shows **Sign in with platform account** at the bottom.
+Click **Open app** in the provisioning notice or open the URL under **Basic information** in the tenant details. With platform sign-in enabled, opening the tenant URL while signed out of the app starts platform authentication automatically. An existing platform session may take you straight back to the app. Choosing local sign-in, signing out or encountering a sign-in error prevents automatic redirection on that login page.
+
+Employees without a platform account can append `/login?auth=local` to the tenant app URL and sign in with a local account created by the tenant administrator. Keep the tenant path, for example `/acme/login?auth=local`.
 
 ![The tenant application's sign-in page.](https://static-docs.nocobase.com/v3/core/multi-tenant/tenant-sign-in.png)
 
-The tenant administrator clicks it, enters their platform username and password on the platform's sign-in page, and returns to the tenant application's workbench. On this first sign-in, they automatically become an administrator of the tenant application.
+On first sign-in with the designated platform account, the tenant administrator returns to the tenant workspace and automatically receives administrator access.
 
 ![The workbench a tenant administrator sees after the first sign-in: licensed portals, days left on the license and number of users.](https://static-docs.nocobase.com/v3/core/multi-tenant/tenant-workbench.png)
 

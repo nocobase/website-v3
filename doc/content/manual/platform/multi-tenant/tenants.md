@@ -22,7 +22,11 @@ First create at least one platform account for the customer's tenant administrat
 
 ![Completed tenant provisioning screen showing all 5 automated steps with timings, basic info, running instance, and dedicated PostgreSQL database](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-create.webp)
 
-Once ready, the customer administrator visits the tenant URL, clicks **Sign in with platform account**, and lands directly as the tenant administrator to manage their own staff accounts and business roles inside the tenant app.
+With platform sign-in enabled, opening the tenant URL while signed out of the app starts platform authentication automatically. An existing platform session may take you straight back to the app. Choosing local sign-in, signing out or encountering a sign-in error prevents automatic redirection on that login page.
+
+On first sign-in with the designated platform account, the tenant administrator returns to the tenant workspace and automatically receives administrator access.
+
+Employees without a platform account can append `/login?auth=local` to the tenant app URL and sign in with a local account created by the tenant administrator. Keep the tenant path, for example `/acme/login?auth=local`.
 
 - **Resume failed provisions cleanly**: If any step fails (such as a wrong database password or insufficient node memory), inspect **Deployment log** or click **Diagnose**, resolve the cause, and click **Retry from failed step**—existing resources are reused without duplicating instances or losing data.
 - **Test-tenant safeguards**: Test tenants are excluded from production metrics and support **outbound isolation** (automatically blocking real emails, SMS, IM messages, and external webhooks so tests never spam real customers) and **automatic deletion on expiry**. From any live tenant's **More › New test tenant** menu, support can also spin up a matching-config test tenant to reproduce issues without copying customer data.

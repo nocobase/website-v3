@@ -9,14 +9,14 @@ Use the Enterprise `tenant` capability to package an app for [platform-hosted te
 
 ### Choose whether to include portals
 
-Configure npm access to the Enterprise registry. These examples use the beta channel. If a preset is missing, check that both the CLI and Enterprise template versions support `tenant`. Run just one command. For individually licensed modules, use the second command and [add portals](../multi-portal/quickstart-and-setup.md).
+Configure npm access to the Enterprise registry. These examples use the beta channel. If a preset is missing, check that both the CLI and Enterprise template versions support `tenant`. Run just one command. For individually licensed modules, use the second command and [add portals](../multi-portal/quickstart-and-setup.md). By default, pnpm 11 may skip a recent release and install an older CLI without `tenant` support. `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` removes the minimum release age for that command only.
 
 ```bash
-pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
 ```
 
 ```bash
-pnpm create @nocobase/app@beta my-tenant-app --template tenant+multi-portal --template-tag beta
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-tenant-app --template tenant+multi-portal --template-tag beta
 ```
 
 Initialize the project and open the `Local:` URL printed at startup. This example uses SQLite. Select the driver for your deployment database when preparing the release. Leave tenant binding variables unset for standalone development. After signing in locally, skip to the integration checks.
@@ -60,7 +60,8 @@ Point `--from` to the unpacked root containing `package.json`, `presets/base.jso
 
 1. Reproduce the existing capabilities in both copies. For existing portals run `node scripts/app-capability.mjs multi-portal --apply` in each. For existing `sub-app` support run `node scripts/app-capability.mjs sub-app --apply` in each. Add nothing new yet.
 2. Follow the project's `nocobase-app-upgrade` guide to merge the new reference and your app using the old reference as their common base. For existing portals, preview conflicts from the app root with `node "$NEW/scripts/app-capability.mjs" multi-portal --app "$PWD" --from "$OLD"`. Merge base sources, scripts, presets, configuration, plugins and tooling dependencies. Preserve the app name and version, database drivers, workspace, custom portals and business migrations.
-3. Run `pnpm install`, `pnpm nocobase config check` and `pnpm dev` in the app root. Check portals and records against a database copy. Verify that `nocobase.defaultTemplateVersion` matches the new reference and the capability list is unchanged. Compare base files and dependencies too. Only your customizations should differ. Stop the dev server and back up this state.
+3. **Align dependencies in every portal before installing.** Check `dependencies`, `peerDependencies` and `devDependencies` in each `packages/app-portal-*/package.json`. Match each `@nocobase/*` dependency to the version of that same package in the upgraded app’s root `package.json`. Versions vary by package. Updating only the root can install two copies of `@nocobase/app-plugin-multi-portal` and prevent startup with `Service "@nocobase/app-plugin-multi-portal/service" is not registered`.
+4. Run `pnpm install` in the app root. If you have portals, run `pnpm -r list @nocobase/app-plugin-multi-portal --depth 0` and confirm that the app and all portals list the same version. Then run `pnpm nocobase config check` and `pnpm dev`. Check portals and records against a database copy. Verify that `nocobase.defaultTemplateVersion` matches the new reference and the capability list is unchanged. Compare base files and dependencies too. Only your customizations should differ. Stop the dev server and back up this state.
 
 ### Remove duplicate tenant settings
 
@@ -101,7 +102,9 @@ pnpm app:enable tenant --from "$NEW"
 ### Sub-app, mount path and platform sign-in
 
 - In `package.json`, `nocobase.capabilities` includes `sub-app` and `tenant`, plus `multi-portal` for portals. Check `server/config/platform.ts`, client and server `platform-sso` registrations and `withTenantAuth(withPlatformAuth(...))` in `server/config/auth.ts`. Preserve the callbacks for both `isolated` and `email` account linking.
-- Keep `/main` out of route and asset paths. Build server callbacks with the runtime `app.publicOrigin` and `app.publicBasePath`. Enable platform sign-in on a test tenant and sign in with your platform account. You should return to that tenant's workspace.
+- Keep `/main` out of route and asset paths. Build server callbacks with the runtime `app.publicOrigin` and `app.publicBasePath`.
+- With platform sign-in enabled, opening the tenant URL while signed out of the app starts platform authentication automatically. An existing platform session may take you straight back to the app. Choosing local sign-in, signing out or encountering a sign-in error prevents automatic redirection on that login page.
+- Employees without a platform account can append `/login?auth=local` to the tenant app URL and sign in with a local account created by the tenant administrator. Keep the tenant path, for example `/acme/login?auth=local`.
 
 ### License sync and portal access
 

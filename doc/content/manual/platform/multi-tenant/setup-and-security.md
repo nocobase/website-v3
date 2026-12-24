@@ -30,7 +30,7 @@ Open **System settings** to configure **Basic info, Login & security, Notificati
 Complete these four checks before onboarding customers:
 
 1. **Activate your License Key** (**License** tab): Enter the delivered License Key and confirm it shows active.
-2. **Configure white-label branding & support email** (**Basic info** tab): Set the platform's full name, short name, logo (image upload or short mark), and accent color—these carry through to the console, browser titles, and each tenant's "Sign in with platform account" screen. Entering a **support email** enables automatic license-expiry alerts.
+2. **Configure white-label branding & support email** (**Basic info** tab): Set the platform's full name, short name, logo (image upload or short mark), and accent color—these carry through to the console, browser titles, and the platform sign-in screen for tenant apps. Entering a **support email** enables automatic license-expiry alerts.
 3. **Set the platform timezone** (**Basic info** tab): License expiry dates, test-tenant lifespans, renewal reminders, daily briefings, and all scheduled backups follow the platform timezone. Set it to your business timezone (for example `Asia/Shanghai` or `America/New_York`) so overnight backups never run at peak business hours.
 4. **One-click platform URL sync**: If the platform's public address ever changes, Basic info automatically detects tenants still referencing the old address and provides **Update all** to repair SSO callbacks in one click.
 

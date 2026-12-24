@@ -9,14 +9,14 @@ Enterprise の `tenant` を使うと、ライセンス同期のコードを書�
 
 ### ポータルの有無を選ぶ
 
-Enterprise パッケージを取得できるよう npm レジストリを設定します。以下は beta 版の例です。プリセットが見つからない場合は、作成ツールと Enterprise テンプレートの両方が `tenant` に対応しているか確認してください。実行するのはどちらか一方です。モジュールごとに利用を許可する場合は、2 つ目を実行して[ポータルを追加](../multi-portal/quickstart-and-setup.md)します。
+Enterprise パッケージを取得できるよう npm レジストリを設定します。以下は beta 版の例です。プリセットが見つからない場合は、作成ツールと Enterprise テンプレートの両方が `tenant` に対応しているか確認してください。実行するのはどちらか一方です。モジュールごとに利用を許可する場合は、2 つ目を実行して[ポータルを追加](../multi-portal/quickstart-and-setup.md)します。pnpm 11 の既定の設定では、公開直後のバージョンが除外され、`tenant` 未対応の古い作成ツールが入ることがあります。`PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` はそのコマンドに限り、公開からの経過時間の制限を解除します。
 
 ```bash
-pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
 ```
 
 ```bash
-pnpm create @nocobase/app@beta my-tenant-app --template tenant+multi-portal --template-tag beta
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-tenant-app --template tenant+multi-portal --template-tag beta
 ```
 
 ローカル設定を初期化し、起動時に表示される `Local:` の URL を開きます。例では SQLite を使います。デプロイ先のデータベースに合わせてドライバーを選んでください。単独で開発するときはテナントの紐付け変数を設定しません。ローカルでサインインできたら、連携の確認に進みます。
@@ -60,7 +60,8 @@ cp -R new new-ref
 
 1. 両方のコピーで元の機能を再現します。マルチポータルを使用中ならそれぞれで `node scripts/app-capability.mjs multi-portal --apply` を、`sub-app` も使用中なら `node scripts/app-capability.mjs sub-app --apply` も実行します。新しい機能はまだ追加しません。
 2. プロジェクトの `nocobase-app-upgrade` に従い、旧版の比較用プロジェクトを共通の基点として、新版と既存アプリを 3 方向マージします。マルチポータルを使用中ならアプリのルートで `node "$NEW/scripts/app-capability.mjs" multi-portal --app "$PWD" --from "$OLD"` を実行して競合を確認できます。ベースのソース、スクリプト、プリセット、設定、プラグイン、開発ツールの依存関係を統合し、アプリ名とバージョン、DB ドライバー、ワークスペース、独自ポータル、業務用マイグレーションを残します。
-3. アプリのルートで `pnpm install`、`pnpm nocobase config check`、`pnpm dev` を順に実行し、DB のコピーでポータルと業務データを確認します。`nocobase.defaultTemplateVersion` が新版と一致し、元の機能一覧が変わっていないことを確認します。基本ファイルと依存関係も比較し、差分が独自の変更だけになったら開発サーバーを停止してバックアップします。
+3. **インストール前に各ポータルの依存バージョンをそろえます。** すべての `packages/app-portal-*/package.json` で `dependencies`、`peerDependencies`、`devDependencies` を確認します。各 `@nocobase/*` のバージョンを、更新後のアプリのルートにある `package.json` の同名パッケージに合わせます。バージョンはパッケージごとに異なります。ルートだけを更新すると `@nocobase/app-plugin-multi-portal` の新旧 2 つが入り、起動時に `Service "@nocobase/app-plugin-multi-portal/service" is not registered` が出ることがあります。
+4. アプリのルートで `pnpm install` を実行します。ポータルがある場合は `pnpm -r list @nocobase/app-plugin-multi-portal --depth 0` でアプリと全ポータルが同じバージョンを使っていることを確認します。続いて `pnpm nocobase config check`、`pnpm dev` を実行し、DB のコピーでポータルと業務データを確認します。`nocobase.defaultTemplateVersion` が新版と一致し、元の機能一覧が変わっていないことを確認します。基本ファイルと依存関係も比較し、差分が独自の変更だけになったら開発サーバーを停止してバックアップします。
 
 ### テナント設定の重複を解消する
 
@@ -101,7 +102,9 @@ pnpm app:enable tenant --from "$NEW"
 ### 子アプリ、マウントパス、プラットフォームサインイン
 
 - `package.json` の `nocobase.capabilities` に `sub-app` と `tenant` があり、ポータルを使う場合は `multi-portal` もあることを確認します。`server/config/platform.ts`、クライアントとサーバーの `platform-sso` 登録、`server/config/auth.ts` の `withTenantAuth(withPlatformAuth(...))` を確認し、`isolated` と `email` の両方のアカウント連携用コールバックを残します。
-- ルートやリソースのパスに `/main` を固定せず、サーバーのコールバックには実行時の `app.publicOrigin` と `app.publicBasePath` を使います。テストテナントでプラットフォームサインインを有効にし、プラットフォームアカウントでサインインして同じテナントのワークスペースに戻ることを確認します。
+- ルートやリソースのパスに `/main` を固定せず、サーバーのコールバックには実行時の `app.publicOrigin` と `app.publicBasePath` を使います。
+- プラットフォームサインインが有効な場合、アプリに未ログインの状態でテナントの URL を開くと、自動でプラットフォーム認証に進みます。プラットフォームにサインイン済みなら、そのままアプリに戻ることがあります。ローカルログインを選んだ場合、サインアウト直後、認証エラー時には自動転送されません。
+- プラットフォームアカウントのない従業員は、テナントアプリの URL の末尾に `/login?auth=local` を付け、テナント管理者が作成したローカルアカウントでサインインします。`/acme/login?auth=local` のようにテナントのパスを残してください。
 
 ### ライセンス同期とポータルの利用許可
 

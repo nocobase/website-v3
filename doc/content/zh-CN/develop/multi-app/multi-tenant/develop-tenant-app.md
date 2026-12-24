@@ -9,14 +9,14 @@ metaDescription: 用企业版 tenant 能力新建或升级租户应用，验证�
 
 ### 单应用与多门户
 
-先配置有权下载企业版包的 npm 源。以下以 beta 渠道为例，创建工具和企业版模板都要选择支持 `tenant` 的版本。若提示缺少预设，检查所选版本。以下两条命令只执行一条。需要按模块授权时选第二条，再按[多门户指南](../multi-portal/quickstart-and-setup.md)添加门户。
+先配置有权下载企业版包的 npm 源。以下以 beta 渠道为例，创建工具和企业版模板都要选择支持 `tenant` 的版本。若提示缺少预设，检查所选版本。以下两条命令只执行一条。需要按模块授权时选第二条，再按[多门户指南](../multi-portal/quickstart-and-setup.md)添加门户。pnpm 11 默认可能跳过刚发布的版本，装到不支持 `tenant` 的旧版创建工具。下面的 `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` 只对当次命令取消发布时间限制。
 
 ```bash
-pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
 ```
 
 ```bash
-pnpm create @nocobase/app@beta my-tenant-app --template tenant+multi-portal --template-tag beta
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-tenant-app --template tenant+multi-portal --template-tag beta
 ```
 
 在项目目录初始化本地配置并启动。示例使用 SQLite，部署时按实际数据库选择驱动。打开终端打印的 `Local:` 地址。独立开发时不设置租户绑定变量，本地登录成功后即可检查接入结果。
@@ -60,7 +60,8 @@ cp -R new new-ref
 
 1. 在两份对照项目中分别还原原能力。例如，已有多门户就分别执行 `node scripts/app-capability.mjs multi-portal --apply`。已有 `sub-app` 也分别执行 `node scripts/app-capability.mjs sub-app --apply`。此时不新增能力。
 2. 以旧对照项目为共同基线，按项目的 `nocobase-app-upgrade` 指南将新对照项目与现有应用三方合并。已有多门户的应用可先在应用根目录运行 `node "$NEW/scripts/app-capability.mjs" multi-portal --app "$PWD" --from "$OLD"` 预览能力冲突。合并基础源码、脚本、预设、配置、插件与工具依赖，保留应用名称和版本、数据库驱动、工作区、自建门户及业务迁移。
-3. 在应用根目录依次运行 `pnpm install`、`pnpm nocobase config check`、`pnpm dev`，用原库副本验证门户和业务记录。确认 `nocobase.defaultTemplateVersion` 与新版对照一致、原能力列表未变，并逐项对比基础文件和依赖，差异应只剩业务定制。停止开发服务，保存这一阶段的备份。
+3. **安装前对齐每个门户的依赖版本。** 逐个检查 `packages/app-portal-*/package.json` 中的 `dependencies`、`peerDependencies` 和 `devDependencies`。把每个 `@nocobase/*` 依赖的版本改成升级后应用根目录 `package.json` 中同名包的版本。各包版本可能不同。只改根目录会导致新旧两份 `@nocobase/app-plugin-multi-portal` 并存，启动时报 `Service "@nocobase/app-plugin-multi-portal/service" is not registered`。
+4. 在应用根目录运行 `pnpm install`。有门户时，用 `pnpm -r list @nocobase/app-plugin-multi-portal --depth 0` 确认应用和每个门户显示同一版本，再运行 `pnpm nocobase config check`、`pnpm dev`，用原库副本验证门户和业务记录。确认 `nocobase.defaultTemplateVersion` 与新版对照一致、原能力列表未变，并逐项对比基础文件和依赖，差异应只剩业务定制。停止开发服务，保存这一阶段的备份。
 
 ### 清理重复的租户配置
 
@@ -101,7 +102,9 @@ pnpm app:enable tenant --from "$NEW"
 ### 子应用、挂载路径与平台登录
 
 - `package.json` 的 `nocobase.capabilities` 包含 `sub-app` 和 `tenant`。有门户时还包含 `multi-portal`。检查 `server/config/platform.ts`、客户端和服务端的 `platform-sso` 注册，以及 `server/config/auth.ts` 中的 `withTenantAuth(withPlatformAuth(...))`。保留 `isolated` 和 `email` 两种账号关联模式所需的登录回调。
-- 路由和资源路径不写死 `/main`。服务端回调使用运行时的 `app.publicOrigin` 和 `app.publicBasePath`。在开启平台登录的测试租户中，点击**使用平台账号登录**，应返回同一租户的工作台。
+- 路由和资源路径不写死 `/main`。服务端回调使用运行时的 `app.publicOrigin` 和 `app.publicBasePath`。
+- 开启平台登录后，未登录用户打开租户地址会自动跳转到平台认证。已有平台会话时，可能直接返回租户应用。指定本地登录、刚退出或登录报错时不会自动跳转。
+- 没有平台账号的员工可在租户应用的访问地址后加 `/login?auth=local`，用租户管理员创建的本地账号登录。保留地址中的租户路径，例如 `/acme/login?auth=local`。
 
 ### 许可证同步与门户授权
 

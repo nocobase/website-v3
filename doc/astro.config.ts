@@ -21,19 +21,25 @@ const { config } = site;
 // Former URLs (core/using-plugins/collaboration/approval-flows/, .../approvals/ as linked from the plugin READMEs, and manual/collaboration/approval-flows/) and the retired Approvals and Task Center guides redirect there in every language.
 const APPROVAL_PAGE_TARGETS: Record<string, string> = {
   '': 'manual/foundation/approvals/overview/',
-  'quickstart/': 'manual/foundation/approvals/overview/',
-  'design-with-agent/': 'manual/foundation/approvals/form-and-flow/',
-  'designer/': 'manual/foundation/approvals/form-and-flow/',
-  'versions/': 'manual/foundation/approvals/versions-and-release/',
-  'participate/': 'manual/foundation/approvals/participate/',
-  'manage/': 'manual/foundation/approvals/notifications-and-operations/',
-  'operations/': 'manual/foundation/approvals/notifications-and-operations/',
-  'faq/': 'manual/foundation/approvals/overview/',
+  'quickstart/': 'manual/foundation/approvals/quickstart/',
+  'design-with-agent/': 'manual/foundation/approvals/design-with-agent/',
+  'designer/': 'manual/foundation/approvals/designer/',
+  'versions/': 'manual/foundation/approvals/versions/',
+  'participate/': 'manual/foundation/approvals/center/',
+  'manage/': 'manual/foundation/approvals/manage/',
+  'operations/': 'manual/foundation/approvals/manage/',
+  'faq/': 'manual/foundation/approvals/faq/',
   'actions-and-extensions/': 'core/using-plugins/approvals/actions/',
   'form-pages/': 'core/using-plugins/approvals/form-pages/',
   'reference/': 'core/using-plugins/approvals/cli/',
 };
-const LEGACY_MANUAL_APPROVAL_SLUGS = ['quickstart/', 'design-with-agent/', 'designer/', 'versions/', 'manage/', 'faq/'] as const;
+// Pages of the guide that were renamed or merged in place.
+const RENAMED_MANUAL_APPROVAL_PAGES: Record<string, string> = {
+  'form-and-flow/': 'designer/',
+  'versions-and-release/': 'versions/',
+  'notifications-and-operations/': 'manage/',
+  'participate/': 'center/',
+};
 const approvalRedirects = Object.fromEntries(
   ['', '/zh-CN', '/ja-JP'].flatMap(lang => {
     const from = `${lang}/core/using-plugins/collaboration`;
@@ -41,7 +47,7 @@ const approvalRedirects = Object.fromEntries(
     return [
       // The folder URL, linked from the plugin READMEs, leads to its overview page.
       [`${lang}/manual/foundation/approvals/`, overview],
-      ...LEGACY_MANUAL_APPROVAL_SLUGS.map(slug => [`${lang}/manual/foundation/approvals/${slug}`, `${lang}/${APPROVAL_PAGE_TARGETS[slug]}`]),
+      ...Object.entries(RENAMED_MANUAL_APPROVAL_PAGES).map(([page, target]) => [`${lang}/manual/foundation/approvals/${page}`, `${lang}/manual/foundation/approvals/${target}`]),
       [`${from}/approval/`, overview],
       [`${from}/task-center/`, overview],
       ...Object.entries(APPROVAL_PAGE_TARGETS).flatMap(([page, target]) => [

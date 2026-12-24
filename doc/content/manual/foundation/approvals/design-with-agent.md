@@ -1,0 +1,132 @@
+---
+title: Design with an Agent
+description: Learn why we recommend using an Agent first to orchestrate approvals, how to choose a local or online Agent, describe requirements, orchestrate and review results, configure online Agent permissions, and use common prompts.
+---
+
+In NocoBase 3, we recommend using an **Agent** first to design and orchestrate approvals. In Community, a local Agent works in the application repository; Pro adds the [flow designer](designer.md) for visual inspection and targeted adjustments.
+
+Orchestrating approvals with an Agent brings four key advantages:
+
+- **Understands business semantics directly**: describe roles, multi-condition branches and field permissions in plain language to generate the entire flow without configuring it node by node. Omitted details are filled in by common practice, and ambiguities are clarified before changes are applied.
+- **Generates and runs automated tests**: every business rule is turned into an automated test case and executed, verifying branch boundaries and permissions before release so existing rules are not broken.
+- **Supports code-level extensions and custom frontends**: beyond preset forms and nodes, Agents can write [business data hooks](../../../core/using-plugins/approvals/hooks.md) (Pro), [custom approval actions](../../../core/using-plugins/approvals/actions.md) and freely customized [custom form pages](../../../core/using-plugins/approvals/form-pages.md) (Pro).
+- **Auditable changes with human sign-off**: every change produces a clear diff, test summary and data access report, while enabling or switching versions always requires human confirmation.
+
+## Choose local or online Agent
+
+Both options share the same underlying approval definition format. Choose based on workflow and edition:
+
+| Dimension | Local Agent | Online Agent (Pro+) |
+| --- | --- | --- |
+| Workspace | Application source directory (e.g., Claude Code, Codex) | Admin interface in the browser |
+| Target modified | Approval source files in the Git repository | Approval version in the running environment |
+| How changes take effect | Committed, built and delivered via [Git delivery](versions.md#git-delivery), then enabled manually | Reviewed in the designer, then activated via **Use this version** |
+| Extensions | Custom actions; hooks and form pages (Pro) | Hooks, form pages, field completion |
+| Prerequisites | Application source directory and a Coding Agent | [Install Pro](quickstart.md#install-pro-optional) and enable a chat model in **System settings › AI › Model services** |
+| Edition | Community and Pro | Pro |
+
+Use a **local Agent** when approvals are developed alongside application code, reviewed in pull requests, delivered across multiple environments or need new custom approval actions. Use the **online Agent** when administrators want to create, iterate or complete field labels directly in a running environment.
+
+## Describe requirements
+
+Whether working with a local or online Agent, covering five points up front prevents rework:
+
+- **Who starts it**: everyone, or specific roles.
+- **Who approves**: who handles each step, and whether one approval suffices or everyone must agree.
+- **Conditions**: which steps apply by amount, type or department, with explicit boundaries (such as whether "over 50,000" includes 50,000).
+- **Field visibility and editability**: which fields each step can view, edit or must not see.
+- **Post-completion actions**: who is copied or notified, and whether business data should be updated.
+
+Details left unspecified are filled in by common practice and listed in the Agent's reply. When no matching role exists or several people share a name, the Agent asks for clarification first.
+
+## Orchestrate and review
+
+### Local orchestration and review
+
+A local Agent operates inside the application's source directory in four stages:
+
+1. **State the requirement**: describe the approval to create or modify in plain language inside the source directory.
+2. **Generate and test**: the Agent writes or updates the approval files, runs validation checks and turns each business rule into an automated test. It asks before assuming when rules are ambiguous.
+3. **Preview and review**: inspect the form and flow in the local application, then verify two things in the Agent's reply and pull request:
+   - **Diff**: changes stay scoped to the target approval, with accurate fields, steps, conditions and handlers. Pay special attention to newly added business data reads or writes.
+   - **Test results**: every business rule has a corresponding test case and all tests pass.
+4. **Deliver and enable**: merge the changes and ship them via [Git delivery](versions.md#git-delivery), then have an administrator review and enable the version in the target environment.
+
+If the code diff is hard to read directly, ask the Agent to summarize it:
+
+```prompt
+List this change in plain business terms, and for each of my requirements, tell me which test covers it and what the result was.
+```
+
+### Online orchestration and review
+
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+The online Agent is available from three entry points in the admin interface:
+
+- **Create an approval**: click **Describe it to the Agent** on the Flows tab of approval management.
+- **Change an approval**: click **Ask Agent** in the designer; it automatically knows which approval and version are open.
+- **Complete fields**: click **Complete with Agent** under Form fields to fill in localized labels, option texts and display styles for existing fields.
+
+![Asking the online Agent in approval management to create an equipment purchase approval; the panel lists what it can and cannot do](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request.webp)
+
+After completing the change, the Agent reports what was updated, whether checks passed and how typical sample data routes through the flow:
+
+![The Agent's reply with the check result, trial results for two amounts and things that can be adjusted further](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply.webp)
+
+Then review the result in the designer in three steps (the screenshots show raising the finance threshold from 1,000 to 1,500 dollars and allowing finance to add signers):
+
+1. **Check the version and flow**: confirm the version number matches the Agent's reply (①), the condition and amount match the requirement (②) and review each step marked `Changed` (③).
+
+   ![A V2 draft in the designer, with the version number, amount condition and finance review marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version.webp)
+
+2. **Check the test results**: open **More actions › Test results**, click **Run tests**, and confirm no test failed (①) and every rule is covered (②).
+
+   ![The test results dialog, with the number passed and the list of cases marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests.webp)
+
+3. **Check the change summary**: click **Use this version** and verify the test results (①), changes from the current version (②) and business data read or written (③) before confirming.
+
+   ![The confirmation dialog before using V2, with the test results, change summary and data access marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes.webp)
+
+Confirm to activate if everything is accurate; otherwise cancel and continue refining with the Agent.
+
+## Online Agent permissions and limits
+
+<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
+
+The online Agent acts on your behalf and never exceeds your permissions. In addition to your own permissions, an administrator must select **Custom scope** under the Agent's **Action permissions** and grant the required permissions:
+
+| Intended action | Permissions to select |
+| --- | --- |
+| View approvals and versions | View approval flows |
+| Create and modify flows | View approval flows, Manage approval flows |
+| Adjust handlers only | View approval flows, Configure approval participants |
+
+> [!NOTE]
+> With "Follow current user (business operations only)", the Agent has no approval management permission at all and cannot even view approvals. "Manage approval flows" is equivalent to system administrator permission and should be granted only to system administrators.
+
+The following high-risk actions can only be performed by a person; the Agent provides links to the relevant page:
+
+- Using a version, or enabling and disabling an approval.
+- Importing an approval, or deleting an approval or version.
+- Viewing or handling requests submitted by others, or executing a task handover.
+
+Online editing also has the following limits:
+
+- Before changing the version currently in use, the Agent asks whether to copy it as a new version, switch to another version or disable the approval first.
+- A version that has already received a request cannot be edited; copy it and edit the copy.
+- Images and similar binary files cannot be read or generated.
+- Each operation runs for at most 10 seconds; split large changes into multiple requests.
+
+## Common prompts reference
+
+The examples below use an equipment purchase approval. When using the online Agent, open the target approval in the designer before sending follow-up prompts.
+
+| Scenario | Example prompt | Expected result and notes |
+| --- | --- | --- |
+| Create an approval | Create an equipment purchase approval. The applicant fills in the item name, quantity, total amount, date needed and reason, and can attach quotes. The department manager role approves first, then the finance role. Once approved, copy the purchasing team. | Generates a complete approval with form fields, two sequential approval steps, a copy step and baseline tests. |
+| Add a step for large amounts | For purchases over 50,000 in total, add a general manager approval after finance. Keep 50,000 or less as it is. | Adds an amount branch and general manager approval step, with boundary tests below, equal to and above 50,000. |
+| Approve by department head (Pro) | Change the first step so that the head of the applicant's department approves. If that department has no head, keep looking in the department above. | Resolves the head from the applicant's primary department and walks up if vacant. Currently configured in-app via the online Agent; requires the departments plugin. |
+| Set field permissions | Let finance change the total amount and add attachments when approving. The department manager and general manager can only view. Do not show the reason to the purchasing team when they are copied. | Sets hidden, read-only and editable permissions per step. Everyone in the same step shares identical visibility; the Agent suggests splitting steps when views differ. |
+| Update business data after approval (Pro) | When a purchase is approved, deduct it from the requesting department's budget. Leave the budget alone if it is rejected or canceled. | Generates a business data hook to deduct the budget on approval, or lists developer prerequisites if the budget table is missing. See [Hooks and notification events](../../../core/using-plugins/approvals/hooks.md). |
+| Diagnose why a version cannot be used | Why can't this version of the equipment purchase approval be used yet? List what is missing and where to fill in each item. | The online Agent inspects the current environment's version; the local Agent checks repository files. For missing handlers, see [Handlers in several environments](versions.md#handlers-in-several-environments). |

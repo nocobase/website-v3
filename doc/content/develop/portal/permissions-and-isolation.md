@@ -1,81 +1,137 @@
 ---
 title: Permissions and isolation
-metaDescription: Grant roles access to portals and pages, declare page permissions, and protect business APIs and scoped API keys.
+metaDescription: "Build multi-portal permissions on NocoBase 3 unified authorization: portalAccess master switch, portalSurface isolation, definePortalRoutes page access, server data policies, and API key and Agent boundaries."
 ---
 
-Portals share the application's sign-in and roles. Administrators grant portal and page access to roles. Developers declare page permissions in code and enforce business permissions on the server.
+Multi-portal reuses the application's accounts, roles, and unified authorization engine. On top of the application's **page access × action permissions** model, each portal adds a single **master switch** and isolates its operations onto a dedicated authorization `surface`. See [Authorization](../app/server/authorization.md) and [Authentication and authorization](../app/client/auth.md) for the core model.
 
-## Two levels of access
+## Permission boundaries and the master switch
 
-Members need both levels of access to open a page:
+Portal access is governed across five layers:
 
-1. **Portal access** controls entry. When disabled, the portal disappears from My portals and the switcher, and its direct URL denies access.
-2. **Page access** controls which pages a member can open. Navigation shows only permitted pages. A direct link to a restricted page shows an access-denied message.
+| Boundary | Mechanism | Responsibility |
+| --- | --- | --- |
+| **Portal administration** | `pageAccess('settings.portals')` and `multiPortal.management` (`read`, `install`, `uninstall`) | Controls viewing, installing (`risk: 'sensitive'`), and uninstalling (`risk: 'high'`) portals under **System settings › Portals** |
+| **Portal master switch** | `portalAccess(portalId)` | Hides the portal and blocks all pages and business operations when disabled—for people, API keys, and Agents alike |
+| **Portal page access** | `pageAccess('<key>')` inside `definePortalRoutes` | Controls navigation and URL entry in the browser (inherently `humanOnly`; never held by keys or Agents) |
+| **Portal operations** | `authz.resources.define({ surface: portalSurface(portalId), ... })` | Controls portal UI buttons and backend endpoints |
+| **Row-level data policy** | `c.var.authz.policy(action)` → `.withPolicy(policy)` | Enforces permitted records and fields even when multiple portals share a database or service |
 
-My portals and the switcher list installed portals for which the member has portal access and can open at least one page. Enabling portal access alone leaves the portal inaccessible. Selecting a card takes the member to an entry they can open.
+When `portalCenterService.register(...)` registers a portal, Multi-portal automatically registers its authorization surface `portalSurface(portalId)` (`portal:<portalId>`) and enforces the master switch in four places—portal authors write no custom switch checks:
 
-Page permissions control the interface. APIs that read or write data must also check business actions and data scope. See [Protect business APIs](#protect-business-apis).
+1. **Portal root route** (`/portals/<key>`): Rejects disabled portals, missing master switches, or callers with no accessible page inside the portal.
+2. **My portals list** (`GET /api/portalCenter/myPortals`): Returns only installed, enabled portals for which the caller holds the master switch and at least one accessible page.
+3. **API dispatcher** (`/api/portals/<key>/*`): Verifies authentication, installation/enabled state, and `portalAccess(portalId)` before reaching portal route handlers.
+4. **Surface `beforeAuthorize` hook**: Checks entitlement, installation/enabled state, and `portalAccess(portalId)` before any action check on that surface—across HTTP routes, API keys, Agents, jobs, and `snapshot()`. A disabled portal is refused even to unrestricted administrators.
 
-Installing and uninstalling require separate management permissions. See [Manage portals](lifecycle-and-host.md).
+## Declaring shared constants and server resources
 
-## Grant a role access to a portal
+Declare the portal master switch, surface, and operations in `shared/access.ts` using `@nocobase/authorization/core` and `@nocobase/app-plugin-multi-portal/shared`:
 
-As an administrator, open **System settings → Permission management → Roles and permissions**, edit the role and open the **Portals** tab. It lists the application's portals and their pages.
+```ts
+import { actionAccess } from '@nocobase/authorization/core';
+import {
+  portalAccess,
+  portalSurface,
+} from '@nocobase/app-plugin-multi-portal/shared';
+import manifest from '../package.json' with { type: 'json' };
 
-### Enable portal access
+export const PORTAL_ID = manifest.name;
+export const INVENTORY_PORTAL = portalAccess(PORTAL_ID);
+export const INVENTORY_SURFACE = portalSurface(PORTAL_ID);
 
-Select the checkbox next to the portal name. The count beside it shows how many page grants are open, for example **Open 2/3**.
+export const MATERIALS_VIEW = actionAccess('inventory.materials', 'view');
+export const MATERIALS_CREATE = actionAccess('inventory.materials', 'create');
+```
 
-Clearing the checkbox disables the page controls but preserves their selections. Enable it again to restore them.
+Register the portal and its business resources in `Provider.boot()`, setting `surface: INVENTORY_SURFACE` and qualified portal page IDs (`portal:<portalId>/<key>`) in `usedOn`:
 
-### Grant access to selected pages or all pages
+```ts
+portals.register({ ...portalFromPackage(manifest), defaultInstalled: false });
 
-Select the pages under the portal. Their labels come from the [portal routes](pages-and-layout.md#define-page-routes). Pages that share a grant appear as one option and open together.
+authz.resources.define({
+  id: 'inventory.materials',
+  surface: INVENTORY_SURFACE,
+  title: { key: 'operations.materials', ns: PORTAL_ID },
+  collection: 'invMaterials',
+  recordAccess: ['allRecords', 'customFilter'],
+  usedOn: [`portal:${PORTAL_ID}/materials`],
+  actions: {
+    view: { title: { key: 'actions.view', ns: PORTAL_ID }, agentDefault: true },
+    create: { title: { key: 'actions.create', ns: PORTAL_ID }, requires: ['view'] },
+  },
+});
+```
 
-**All pages** covers the portal's pages, including pages added later. Selecting it disables individual controls and preserves their selections. Clear **All pages** to restore the individual settings.
+Under **Roles and permissions › Multi-portal**, the editor automatically renders a portal switcher, the portal master switch, and two sub-tabs: **Page access** (per-page entries plus **All pages**) and **Business operations** (matching the main app table). Turning off the master switch preserves existing selections while blocking access.
 
-New pages stay closed by default until explicitly granted, unless **All pages** is selected.
+## Declaring portal routes
 
-Save and reopen the role to confirm the settings persisted.
+Declare client routes with `definePortalRoutes` and standard `pageAccess('<key>')` / `actionAccess(...)` checks—no legacy portal-only route syntax or wrapper components are needed:
 
-### Verify access with member accounts
+```ts
+import { pageAccess } from '@nocobase/authorization/core';
+import { definePortalRoutes } from '@nocobase/app-plugin-multi-portal/client';
+import { MATERIALS_CREATE } from '../shared/access.js';
 
-Sign in with an ordinary member account holding the role in a separate browser session. An unrestricted administrator cannot demonstrate the restrictions. If the member has multiple roles, account for grants from all of them.
+export default definePortalRoutes([
+  {
+    name: 'materials',
+    path: 'materials',
+    authz: pageAccess('materials'),
+    navigation: { title: 'nav.materials' },
+    componentLoader: () => import('./pages/materials/index.js'),
+    children: [
+      {
+        name: 'materialDetail',
+        path: ':id',
+        componentLoader: () => import('./pages/materials/detail.js'),
+      },
+      {
+        name: 'materialCreate',
+        path: 'create',
+        authz: MATERIALS_CREATE,
+        componentLoader: () => import('./pages/materials/create.js'),
+      },
+    ],
+  },
+]);
+```
 
-For example, grant a role access to Overview and Materials in Inventory and leave Stock unchecked.
+- `definePortalRoutes` compiles `pageAccess('<key>')` into `[pageAccess('portal:<portalId>/<key>'), portalAllPagesAccess(portalId)]`, supporting both per-page grants and **All pages**.
+- Detail children omit `authz` to inherit parent access; action children reuse `actionAccess(...)`; pages accessible to anyone inside the portal may set `authz: 'skip'` (still gated by the master switch).
+- Inside components, use `useCan(MATERIALS_CREATE)` for buttons and `usePortalApi()` to call `/api/portals/<key>/*`.
 
-| Check | Expected result |
-| --- | --- |
-| Look for Inventory in My portals | Visible |
-| Look for Stock in the sidebar | Hidden |
-| Open `/main/portals/inventory/stock` directly | Access denied |
-| Disable portal access and open `/main/portals/inventory` | Access denied. Inventory disappears from My portals. |
+## Protecting portal APIs and isolating data
 
-Replace `/main` if your application uses another base path. Members without any portal grants see a message in My portals that no portals are available.
+Hidden navigation never replaces server enforcement. Once the `/api/portals/<key>/*` dispatcher verifies authentication, installation, and the master switch, portal route handlers enforce operations and row scopes exactly like main-app routes:
 
-If every permitted page needs a record ID, such as `materials/:id`, opening the portal from My portals shows a message directing the member to a record link.
+```ts
+router.get(
+  '/materials',
+  authz.guard(MATERIALS_VIEW),
+  async (c) => {
+    const policy = await c.var.authz.policy(MATERIALS_VIEW);
+    const repo = db.repository('invMaterials').withPolicy(policy);
+    const [rows, total] = await Promise.all([repo.findMany({ limit: 100 }), repo.count()]);
+    return c.json({ data: rows, meta: { total } });
+  },
+);
+```
 
-## Declare page permissions
+Server endpoints never check `type: 'page'`. Portal administration routes (install, enable/disable, configuration) must use dedicated `surface: 'settings'` resources separate from portal business APIs.
 
-The [portal routes](pages-and-layout.md#page-permissions) generate page grants automatically:
+## API keys and in-app Agents
 
-- Each top-level page has a grant keyed by `name`. Its label comes from `navigation.title`, falling back to `breadcrumb.title`.
-- Pages with the same `group` share a grant.
-- Child pages inherit the parent grant by default. Set `access: 'own'` to give a child its own grant. Opening a child also requires access to every ancestor. A child grant can stay selected while its parent is closed, but the child cannot open.
-- A page with `authz: 'skip'` opens for anyone who can enter the portal and has no checkbox on the **Portals** tab.
+- **No page permissions**: Page access (`page:*`) applies only to people in browsers; API key and Agent editors omit the portal **Page access** sub-tab automatically.
+- **Master switch + action required**: Scoped API keys and in-app Agents calling portal APIs must hold both `portalAccess(portalId)` and the target operation grant, intersected with the holder or invoking person's permissions and row scopes.
+- **Explicit risky grants**: `risk: 'sensitive'` and `risk: 'high'` operations are never preselected by templates or select-all. Portal installation and uninstallation are governed separately by `multiPortal.management` and are never implied by `portalAccess`.
 
-Changing a published page's name or `group` changes the grant key, so existing role selections no longer match. To rename a page, keep the former key as its `group`. Changing `nocobase.portal.key` changes the portal URL without invalidating grants.
+## Verification checklist
 
-## Protect business APIs
+Verify with an ordinary business role (never root):
 
-Hiding pages and navigation does not enforce server permissions. Before a request reaches an endpoint under `/api/portals/<key>`, multi-portal checks that the caller is authenticated (`401` otherwise), the portal is installed (`404`) and the caller has portal access (`403`). Page grants do not participate in endpoint checks.
-
-The endpoint must then enforce the required business action and data scope. To configure business actions alongside pages on the **Portals** tab, see [Define portal APIs](pages-and-layout.md#define-portal-apis).
-
-Generic table CRUD endpoints (`/api/<table>`) use table permissions and bypass the portal checks. Test endpoints directly with an unprivileged account and verify that restricted operations, records and fields are inaccessible.
-
-## Portal grants for API keys
-
-A scoped API key can have portal and page grants within its owner's permissions. Each request checks the owner's current permissions, so revoking a grant from the owner immediately limits the key. Portal business APIs apply the same checks as for a signed-in user.
-
-Portal management APIs require a user session and reject API keys.
+1. With `portalAccess` disabled, the portal disappears from My portals and direct requests to `/portals/<key>` and `/api/portals/<key>/*` are refused; re-enabling restores previous page selections.
+2. With `portalAccess` enabled but zero pages granted, opening `/portals/<key>` is refused.
+3. With page access granted but no business action, the page opens while API requests return `403`; with action access only, APIs respect row policies while the page remains inaccessible.
+4. After disabling or uninstalling the portal, every request—including from root and existing API keys—is immediately denied.

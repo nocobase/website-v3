@@ -1,81 +1,97 @@
 ---
 title: 認可
-metaDescription: NocoBase 3 のエンドポイント認証、業務操作宣言、行レベル Repository ポリシー、scopedKeys、humanOnly、組み込みエージェントの runToken 制御、authorization check を解説します。
+metaDescription: NocoBase 3 の統一認可アーキテクチャを解説します。ページ権限と操作権限の 2 軸モデル、authz.resources.define の 3 段階登録、authz.guard と RepositoryPolicy、4 層データルール、API キー・Agent とリスク区分、検証まで網羅します。
 ---
 
-Customer Access の例では、営業担当者が自分の顧客を管理し、自分の注文にひも付く顧客を変更します。閲覧専用の営業ユーザーはレコードの閲覧のみ可能です。アプリは実際の認証、認可、データベースストレージを使い、既定テンプレートの shadcn コンポーネントとユーザーやロールの管理機能を利用します。アプリ全体は [サンプルのソースとセットアップ](#サンプルのソースとセットアップ) を参照してください。
+NocoBase 3 の認可はコアパッケージ `@nocobase/authorization` と標準プラグイン `@nocobase/app-plugin-authorization` で構成されます。フロントエンドは**ページ権限**でメニューと URL 遷移を制御し、サーバーは**操作権限**で API・UI ボタン・行／フィールドレベルのデータアクセスを一貫して制御します。ログイン認証とユーザー管理は[認証](authentication.md)を参照してください。
 
-## 認証、操作権限、データ範囲の役割
+## コアモデルと主体ごとの境界
 
-認証は呼び出し元を特定します。操作権限はその主体が業務操作を実行できるかを判定し、データポリシーはその操作でアクセスできるレコードとフィールドを制限します。
+### ページ権限と操作権限
 
-| チェック | 組み込み方式 | 拒否時の結果 |
-| --- | --- | --- |
-| 認証 | `authenticationToken` の `auth.required()` | 未認証リクエストは `401` |
-| 操作権限 | `authz.guard(check)` または `c.get('authz').authorize(...)` | 操作権限がなければ `403` |
-| レコードとフィールドの範囲 | 判定結果の `RepositoryPolicy` を Repository に結び付ける | 範囲外レコードにはアクセス不可、未宣言フィールドは読み書き不可 |
+プラットフォーム全体は、同型パッケージ `@nocobase/authorization/core` のヘルパーで生成する 2 つの概念に集約されます。
 
-ページ権限やボタン表示は利用可能な機能を案内するためのものです。エンドポイントはこれらのチェックを独立して強制する必要があります。ボタンを隠しても直接リクエストは防げません。
+- **ページ権限（`pageAccess(pageId)`）**：`{ resource: { type: 'page', id }, action: 'access' }` を生成し、**ブラウザ上の人**がメニューを見て画面 URL を開けるかを制御します。ページ権限は本質的に `humanOnly` であり、API キーやアプリ内 Agent が保持・検証することはありません。
+- **操作権限（`actionAccess(resourceId, action)`）**：`{ resource: { type: 'resource', id }, action }` を生成し、業務操作・システム設定・拡張領域の操作を単一の仕組みで統一管理します（旧来の `settings` や `composite` のような分断型は使いません）。
 
-## エンドポイントを認証する
+すべてのバックエンドリソースは `authz.resources.define(...)` に 1 度登録し、次の 3 つの直交属性で違いを表します。
 
-### サインインを必須にし、現在のユーザーを読み取る
+1. **所属領域（`surface`）**：省略時は `'app'`（メインアプリの業務操作）。システム設定は `'settings'`、独立コンテナプラグインは `authz.surfaces.register(...)` で登録した独自領域（マルチポータルの `portalSurface(portalId)` など）を指定します。
+2. **データ紐づけ（`collection` / `collections`）**：未指定なら純粋なオン／オフ操作、単一テーブル指定なら行レベル範囲を自動有効化、複数テーブルのスロット指定ならクロスコレクションやフィールド／リレーション単位の制御を行います。
+3. **リスク区分（`risk`）**：`'sensitive'` と `'high'` で影響の大きい操作を明示し、エディタの自動選択除外、確認ダイアログ、Agent への継承可否を制御します。
 
-既定テンプレートはすでに認証プラグインを登録しています。アプリのルートで `authenticationToken` を解決し、業務パスに `auth.required()` をマウントして `c.get('auth')` から検証済みセッションを読み取ります。顧客作成時はクライアント指定ではなくセッションから `ownerId` を設定します。
+### 呼び出し主体ごとの権限交差
+
+操作カタログは 1 つだけで、主体ごとの実効権限は交差で絞り込まれます。
+
+| 主体 | ページ権限（`page`） | `risk: 'sensitive'` | `risk: 'high'` | その他の操作権限 | 行レベルデータ範囲 |
+| --- | --- | --- | --- | --- | --- |
+| **人（ロール）** | 設定可 | 設定可（全選択・テンプレート除外） | 設定可（要確認） | 設定可 | 4 層データルール |
+| **個人 API キー** | 保持不可 | 本人と同一なら継承／カスタムは明示選択可 | 本人と同一なら継承／カスタムは確認付きで選択可 | 所有者ロールとの交差 | 所有者の範囲を継承し、レコード指定でさらに絞り込み可 |
+| **システム API キー** | 保持不可 | 明示選択可（個人依存スコープは不可） | 確認付きで明示選択可 | 明示的に付与された集合 | サービス主体として評価し、レコード指定で絞り込み可 |
+| **アプリ内 Agent** | 保持不可 | 明示選択で利用可 | 本人追従時は除外／明示付与で利用可 | 対話中の人 ∩ Agent 許可集合（∩ 呼び出しキー） | 対話中の人の行範囲を動的に継承 |
+
+> [!NOTE]
+> ブラウザのデバイス認証（`/device`）でサインインした CLI は本人のセッションを持つため「人」として評価されます。外部ツールが API キーで呼び出す場合は API キーのルールが適用されます。
+
+## リソースと業務操作の宣言
+
+### 共有権限識別子
+
+副作用のない共有モジュール `shared/access.ts` にページと操作の定数をまとめ、`client/`、`server/`、`database/seeds/` から共通参照します。
 
 ```ts
-import { authenticationToken } from '@nocobase/app-plugin-authentication';
+import { actionAccess, pageAccess } from '@nocobase/authorization/core';
 
-const auth = app.container.resolve(authenticationToken);
-// required() の後ろのハンドラー内:
-const ownerId = c.get('auth')!.user.id;
+export const ORDERS_PAGE = pageAccess('sales.orders');
+export const ORDERS_VIEW = actionAccess('orders', 'view');
+export const ORDERS_CREATE = actionAccess('orders', 'create');
+export const ORDERS_EDIT = actionAccess('orders', 'edit');
+export const ORDERS_APPROVE = actionAccess('orders', 'approve');
 ```
 
-匿名の `GET /api/customers` は `401` を返します。サインイン済みでも閲覧権限が必要です。ログイン方式やセッション設定は業務エンドポイントとは別に `server/config/auth.ts` で管理します。
+ID は URL・翻訳ラベル・コンポーネント名から独立させて安定維持します。永続化済み ID を改名する場合は既存付与データのマイグレーションが必要です。
 
-出典：[業務のルート][routes]、[認証の設定][auth-config]。
+### 3 段階のリソース登録
 
-### 認証と認可ミドルウェアをマウントする
+サーバーの `ServiceProvider.boot()` で `authorizationToken` を解決し、要件に応じて 3 段階のいずれかで `authz.resources.define(...)` を呼び出します（同一リソース内で `collection` と `collections` / `scopes` は混在させません）。
 
-ルートファクトリーはアプリインスタンスを受け取ります。認証の後ろに `authz.middleware()` をマウントし、リクエスト単位の認可コンテキストを作成します。`AuthEnv & AuthorizationEnv` で Hono コンテキスト変数を型付けします。
+**1. テーブルなしのスイッチ操作**：設定変更やインデックス再構築など、行範囲を持たない操作向けです。
 
 ```ts
-import { Hono } from 'hono';
-import type { AuthEnv } from '@nocobase/app-plugin-authentication';
-import {
-  authorizationToken,
-  type AuthorizationEnv,
-} from '@nocobase/app-plugin-authorization/server';
+import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
 
-const router = new Hono<AuthEnv & AuthorizationEnv>();
-const authz = app.container.resolve(authorizationToken);
-for (const path of ['/customers', '/customers/*', '/orders', '/orders/*']) {
-  router.use(path, auth.required(), authz.middleware());
-}
+const authz = this.app.container.resolve(authorizationToken);
+const label = (key: string) => ({ key, ns: 'my-app' });
+
+authz.resources.define({
+  id: 'search.index',
+  surface: 'settings',
+  title: label('search.title'),
+  usedOn: ['settings.search'],
+  actions: {
+    read: { title: label('search.read'), defaultFor: ['settings.search'] },
+    rebuild: { title: label('search.rebuild'), requires: ['read'], risk: 'sensitive' },
+  },
+});
 ```
 
-ミドルウェアは対象モジュールのパスだけに限定し、サインインなど他エンドポイントへ影響させないでください。ユーザーや認可判定をモジュール変数に保持せず、`describeRoute()` の `security` はドキュメント宣言であって認証ミドルウェアの代わりではない点にも注意します。
-
-出典：[ルートと登録][routes]。ルートの種類と登録は [HTTP ルートと API](routes.md) を参照してください。
-
-## 業務操作を宣言する
-
-### リソースカタログとデータベース機能を登録する
-
-現在の NocoBase 3 アプリでは、`Provider.boot()` で `authz.resources.define()` を使って業務リソースや設定リソースを登録し、`shared/access.ts` に `@nocobase/authorization/core` の `pageAccess(pageId)` と `actionAccess(resourceId, action)` の定数を共有します。
+**2. 単一テーブル自動紐づけ（業務の約 8 割）**：`collection` を指定するだけでデータベース登録と行レベル範囲が有効になります。標準のマッピングは `view` / `read` → `read`、`create` → `create`、`delete` → `delete`、`edit` および独自ドメイン動詞 → `update` です（必要時は `on` で上書きします）。
 
 ```ts
 authz.resources.define({
   id: 'orders',
   title: label('orders.title'),
-  collection: 'orders',
   usedOn: ['sales.orders'],
+  collection: 'orders',
+  recordAccess: ['recordsIOwn', 'allRecords', 'customFilter'],
   actions: {
-    view: { title: label('orders.view'), defaultFor: ['sales.orders'] },
+    view: { title: label('orders.view'), defaultFor: ['sales.orders'], agentDefault: true },
     create: { title: label('orders.create'), requires: ['view'] },
     edit: { title: label('orders.edit'), requires: ['view'] },
     approve: {
       title: label('orders.approve'),
+      requires: ['view'],
       on: 'update',
       risk: 'sensitive',
     },
@@ -83,333 +99,268 @@ authz.resources.define({
 });
 ```
 
-既定の `surface` は `'app'` です。管理設定には `'settings'`、ポータル固有リソースには `portalSurface(id)` を使います。`defineRepositoryApiRoutes` で公開する標準 CRUD には、`authz.database.authorizeRepository({ repository, resource, actions })` で型付きの業務操作を直接結び付けられます。
-
-Customer Access の例では、`defineDatabasePermission()` でフィールド単位のデータベース機能を宣言し、`defineCompositeResource()` で割り当て可能な業務操作にまとめています。
+**3. 複数テーブルの名前付きスロット（クロスコレクション／フィールド・リレーション制御）**：`collections` でスロット名を定義し、各操作の `scopes` で `slot`、`on`、`fields`、`relations` を明示します。API キーのレコード単位制限を使う場合は主スロットを `objectSlot` に指定します。
 
 ```ts
-import { defineDatabasePermission } from '@nocobase/app-plugin-authorization/server';
-import { defineCompositeResource } from '@nocobase/authorization/core';
+authz.resources.define({
+  id: 'sales.quotes',
+  title: label('quotes.title'),
+  usedOn: ['sales.quotes'],
+  collections: { quote: 'quotes', project: 'projects' },
+  objectSlot: 'quote',
+  actions: {
+    submit: {
+      title: label('quotes.submit'),
+      scopes: [
+        { slot: 'quote', on: 'update', fields: ['status'] },
+        { slot: 'project', on: 'read', fields: ['id', 'region'] },
+      ],
+    },
+  },
+});
+```
 
-const customers = defineDatabasePermission((p) =>
-  p.collection('accessCustomers')
-    .read(['id', 'name', 'email', 'notes', 'ownerId']),
+### 所属領域・関連ページ・リスク区分
+
+- **`surface`**：省略時は `'app'`、管理機能は `'settings'`、拡張コンテナは `portalSurface(id)` などの登録済み領域を使います。
+- **`usedOn`**：エディタ上でカードを該当ページに紐づけ、ページ有効化時の閲覧操作未付与チェックに利用します（自動付与は行いません）。表示上のグループ化だけが目的の場合は `{ page: 'settings.apiKeys', linkPage: false }` を使います。
+- **`requires` と `defaultFor`**：`requires` は同一リソース内の前提操作（非循環）、`defaultFor` はロール画面でページを有効化した際に合わせて提案する閲覧操作を示します。
+- **`risk` と `humanOnly`**：`humanOnly` はページ権限（`page:*`）専用です。危険・機密な操作には `risk: 'sensitive'` または `risk: 'high'` を使い、一括選択やテンプレートから除外しつつ、必要な API キーや Agent へ名前指定で付与できるようにします。
+- **`agentDefault`**：アプリ内 Agent が既定で継承してよい通常の業務操作にのみ `true` を設定します。
+
+### 標準アクション命名規約
+
+- **ページ入口（`page`）**：常に `access`。
+- **一覧・テーブル型リソース**（業務モジュール、ポータル、`users` や `authorization.roles` など一覧型システム設定）：`view`、`create`、`edit`、`delete` とキャメルケースのドメイン動詞（`approve`、`assignRole`、`resetPassword` など）。
+- **単一設定・スイッチ型システム設定**：`read`、`manage` と必要な独立運用動詞（`export`、`rebuild`、`install` など）。
+
+## ルートでの認可とデータポリシー
+
+### ガードとコンテキストメソッド
+
+Hono ルートでは認証ミドルウェアの直後、かつ **`describeRoute()` と `apiValidator()` より前**に `authz.guard(check)` を配置し、権限不足のリクエストを入力検証前に `403` で拒否します。
+
+- 単一チェック：`authz.guard(ORDERS_VIEW)`
+- 配列指定は **OR**（いずれか一致で通過）：`authz.guard([ORDERS_VIEW, ORDERS_APPROVE])`。**AND** が必要な場合はガードを続けて配置します。
+- `authz.guard()` を使わないハンドラでは、認証の後に `authz.middleware()` を入れてから `c.var.authz` を参照します。
+
+ハンドラ内では `const ctx = c.var.authz`（バックグラウンドジョブでは `authz.for(identity)`）を使用します。
+
+| メソッド | 用途 |
+| --- | --- |
+| `ctx.can(check)` | 機能単位の可否（真偽値）。単一レコードのアクセス可否判定には使わない |
+| `ctx.require(check)` | テーブルなし操作の強制検証。拒否時は `AuthorizationDeniedError`（`403`）を送出 |
+| `ctx.policy(check)` | 単一テーブル用 `RepositoryPolicy` を生成（更新系では `read` 範囲も自動で揃え、キーのレコード制限も統合） |
+| `ctx.policies(check)` | スロット名キーの `{ [slot]: RepositoryPolicy }` を返す（複数テーブル向け） |
+| `ctx.snapshot()` | ブラウザ向け権限スナップショット。サーバー側の行ポリシーとして実行してはならない |
+
+### 単一テーブル・複数テーブルへのポリシー適用
+
+認可レイヤーは `RepositoryPolicy` のみを返し、業務コードが `db.repository()` またはトランザクション内の `tx.repository()` へ `.withPolicy(policy)` で適用します。ポリシーをリクエスト間でキャッシュしたり、拒否を握りつぶして未制限の Repository へフォールバックしたりしてはいけません。
+
+単一テーブルの更新例（一覧取得では `findMany()` と `count()` の両方に同じポリシーを適用します）。
+
+```ts
+router.use('/orders', auth.required({ scopedKeys: true }));
+router.use('/orders/*', auth.required({ scopedKeys: true }));
+
+router.post(
+  '/orders/:id/approve',
+  authz.guard(ORDERS_APPROVE),
+  describeRoute({ /* ... */ }),
+  apiValidator('json', ApproveBody),
+  async (c) => {
+    const policy = await c.var.authz.policy(ORDERS_APPROVE);
+    const orderId = c.req.param('id');
+
+    const record = await db.transaction(async (tx) => {
+      const orders = tx.repository<OrderRow>('orders').withPolicy(policy);
+      const current = await orders.findOne({ filter: { id: orderId } });
+      if (!current) {
+        throw new ApiError({ status: 'NOT_FOUND', reason: 'ORDER_NOT_FOUND', message: 'Order not found.' });
+      }
+      const { record: updated } = await orders.updateOne({
+        filter: { id: orderId, status: 'pending' },
+        values: { status: 'approved' },
+      });
+      return updated;
+    });
+
+    return c.json({ data: record });
+  },
 );
+```
 
-// accessResource からの抜粋（タイトルと他の操作を省略）
-const resource = defineCompositeResource('customerAccess', (r) =>
-  r.action('editCustomer', (a) =>
-    a.grant('customers', customers.update(['name', 'email', 'notes'])),
+複数テーブルの操作は `c.var.authz.policies(check)` をスロット名で分割代入し、同一トランザクション内の各 Repository へ個別に適用します。
+
+```ts
+const { quote, project } = await c.var.authz.policies(QUOTES_SUBMIT);
+await db.transaction(async (tx) => {
+  const quotes = tx.repository<QuoteRow>('quotes').withPolicy(quote);
+  const projects = tx.repository<ProjectRow>('projects').withPolicy(project);
+  const draft = await quotes.findOne({ filter: { id: quoteId, status: 'draft' } });
+  if (!draft) throw quoteNotFound();
+  const parent = await projects.findOne({ filter: { id: draft.projectId } });
+  if (!parent) throw projectNotFound();
+  await quotes.updateOne({ filter: { id: draft.id, status: 'draft' }, values: { status: 'submitted' } });
+});
+```
+
+トランザクションから取得する Repository には毎回 `.withPolicy(...)` を付け直します。範囲外レコードと存在しないレコードは同じ `404` として返し、べき等リプレイ時にも必ず最新の権限で再検証します。
+
+### 汎用 Repository ルートの保護
+
+`defineRepositoryApiRoutes` で単一テーブルの標準 CRUD を公開する場合は、認証後に `authz.database.authorizeRepository(...)` を配置し、ルート自体の静的ポリシーも維持します。
+
+```ts
+routes.use('*', auth.required({ scopedKeys: true }));
+routes.use(
+  '*',
+  authz.database.authorizeRepository({
+    repository: 'orders',
+    resource: ORDERS_VIEW.resource,
+    actions: {
+      findMany: 'view',
+      findOne: 'view',
+      count: 'view',
+      createOne: 'create',
+    },
+  }),
+);
+routes.route('/', await orderRoutes.createRouter(app));
+```
+
+システムテーブルやセキュリティ関連テーブルは汎用 Repository CRUD へ公開しないでください。
+
+### 7 種類のバックエンド入口の分離境界
+
+バックエンド API は `type: 'page'` を一切検証せず、**システム設定管理 API（`surface: 'settings'`）と業務 API（`surface: 'app'` やポータル）は HTTP パス・スキーマ・権限識別子を共有しません**（内部サービスのみ再利用します）。
+
+| 入口の種類 | 認証要件 | 認可の適用方法 |
+| --- | --- | --- |
+| **公開 / Webhook** | セッション不要 | 署名またはワンタイムトークンを検証し、暗黙のユーザー状態を読まない |
+| **個人セルフサービス（`/api/me/*`）** | `auth.required()`（高機密なアカウント操作は `requireSignInSession()`） | ログインユーザー ID で厳密に分離し、ポリシー対象操作は操作権限も検証 |
+| **システム設定管理 API** | 自動化を許す場合 `auth.required({ scopedKeys: true })` | 専用の `surface: 'settings'` リソース + `authz.guard(...)` + `risk` 区分 |
+| **業務操作 API** | `auth.required({ scopedKeys: true })` | `authz.guard(...)` + `ctx.policy()` / `ctx.policies()` を Repository に適用 |
+| **汎用テーブル CRUD** | `auth.required({ scopedKeys: true })` | `authz.database.authorizeRepository(...)` |
+| **マルチポータル業務 API** | ポータルディスパッチャで共通認証 | インストール・有効状態・ポータル総スイッチ + `portalSurface(id)` の操作とポリシー（[権限と分離](../../portal/permissions-and-isolation.md)） |
+| **バックグラウンドジョブ / キュー** | HTTP セッションなし | システム保守は直接実行、ユーザー代理処理は `authz.for(identity)` でポリシー解決 |
+
+## 行レベルデータ範囲とデータルール
+
+### 4 層ルールの合成式
+
+テーブル紐づけ操作が付与されている場合、実効的なアクセス対象行は次の式で決まります。
+
+```text
+実効対象行 = (デフォルトアクセス ∪ ロール範囲 ∪ 共有ルール) ∩ 制限ルール ∩ キーのレコード制限
+```
+
+- デフォルトアクセス・ロール範囲・共有ルールは**和集合**で広がるため、広いデフォルトアクセス（`allRecords` など）を個別ロールの狭い範囲で打ち消すことはできません。
+- 制限ルールと API キーのレコード制限は**積集合**で絞り込みます。
+- 正の範囲が 1 つもない場合は全件フォールバックせず拒否（`NO_RECORD_ACCESS`）または 0 件になり、データルール単体で未付与の操作権限を補うこともありません。
+
+### 組み込みスコープとカスタム範囲
+
+組み込みスコープには `allRecords`、`recordsIOwn`（既定は `ownerId`）、`recordsICreated`（既定は `createdById`）、`customFilter` があります。
+
+部署や親レコード所属に基づくカスタム条件は、`Provider.boot()` で `defineRecordAccess` により登録します。ログインユーザーに依存するリゾルバには**必ず `.personal()` を付け**、個人を持たないシステム API キーが正の行範囲を得ないようにします。
+
+```ts
+import { defineRecordAccess } from '@nocobase/authorization/core';
+import { condition } from '@nocobase/app-plugin-authorization/server';
+
+authz.recordAccess.define(
+  defineRecordAccess('sales.myDepartment', (access) =>
+    access
+      .title({ key: 'scopes.myDepartment', ns: 'my-app' })
+      .personal()
+      .collections('orders')
+      .resolver(async ({ principal }) => {
+        if (principal.type !== 'user') return false;
+        const deptIds = await departmentsFor(principal.id);
+        return deptIds.length ? condition('departmentId', '$in', deptIds) : false;
+      }),
   ),
 );
 ```
 
-`read()` が出力フィールドを、`create()` と `update()` が入力フィールドを制限します。読み取り宣言から `internalNote` を、更新宣言から `ownerId` を除外しているため、営業ユーザーは内部メモの閲覧や担当者の改ざんができません。
+本人担当と自部署の和集合を作る場合は `@nocobase/app-plugin-authorization/server` の `anyScope([condition('ownerId', '$eq', principal.id), condition('departmentId', '$in', deptIds)])` を使用します。
 
-出典：[権限の宣言の全体][permissions]。閲覧専用の営業ユーザーでサインインすると、Customers には作成や編集ボタンのない一覧が表示されます。
+### オプションのデータルールプラグイン
 
-![閲覧専用の営業ユーザーには、作成や編集の操作なしで自分の顧客が表示されます](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers-readonly.png)
+デフォルトアクセス・共有ルール・制限ルールは別プラグインで提供されるため、利用前に登録とマイグレーションを確認してください。
 
-### コレクションをまたいで権限を組み合わせる
+- `@nocobase/app-plugin-authz-default-access`：操作保持者向けの基準アクセス範囲。
+- `@nocobase/app-plugin-authz-sharing-rules`：特定のユーザー・チーム・部署への追加共有。
+- `@nocobase/app-plugin-authz-restriction-rules`：機密レコード除外などの強制的な積集合制限。
 
-注文の顧客変更には、編集可能な注文と選択可能な顧客の両方へのアクセスが必要です。`assignCustomer` は 1 つの操作に両方の機能を宣言します。
+## API キーとアプリ内 Agent
 
-```ts
-const orders = defineDatabasePermission((p) =>
-  p.collection('accessOrders').read(['id', 'number', 'customerId', 'ownerId']),
-);
+### スコープ付きキーとレコード単位の絞り込み
 
-// 同じ customerAccess リソース内:
-.action('assignCustomer', (a) =>
-  a.grant('orders', orders.update(['customerId']))
-    .grant('customers', customers),
-)
-```
+- **ルートでの許可**：スコープ付き API キーや Agent の実行トークンを受け入れるルートには `auth.required({ scopedKeys: true })` を明示します。ブラウザ認証手順や個人セキュリティ設定は `@nocobase/app-plugin-api-keys/server` の `requireSignInSession()` を使用します。
+- **レコード選択制限**：API キー画面で対象レコードを絞り込めるようにする場合は、`authz.credentials.objectSources.add(...)` を登録し、`await authz.for(identity).policy(ORDERS_VIEW)` で発行者自身の可視範囲に絞った最小の ID とラベルのみを返します。複数テーブルのリソースでは `objectSlot` の宣言が必須です。
 
-`orders` と `customers` はロール設定で使う範囲キーです（`authz.resources.define()` の複数テーブル宣言では `collections` と `scopes` のスロットに対応）。一方、`conditions.database` のポリシーはコレクション名 `accessOrders` と `accessCustomers` をキーにします。両者を混同したり、`assignCustomer` の顧客範囲に `viewCustomers` の判定を流用したりしないでください。
+### アプリ内 Agent の許可と読み取りオプトアウト
 
-注文行の **Change customer** は、通常の顧客一覧ではなく `assignCustomer` で保護された `/api/orders/customerOptions` から候補を取得します。
-
-出典：[権限の宣言][permissions]、[顧客の選択ページ][assignment]。
-
-### 操作と権限エディターの入口を登録する
-
-Provider の `boot()` でコレクション、リソース、ワークスペースセクションを登録し、Provider を `server/providers/index.ts` に追加します。`CustomerAccessProvider` は業務サービスと所有レコード方針も登録します。
-
-```ts
-const authz = this.app.container.resolve(authorizationToken);
-authz.database.collections.add({ name: 'accessCustomers', title: title('customers') });
-authz.database.collections.add({ name: 'accessOrders', title: title('orders') });
-const resource = authz.compositeResources.define(accessResource);
-authz.ui.sections.add({
-  name: 'customer-access', title: title('title'), parent: 'business',
-});
-authz.ui.place(resource, { section: 'customer-access' });
-```
-
-コレクションは明示登録が必要です。複合ワークスペースでは `client/pages/settings/permission-workspace.ts` に操作を並べます。
-
-```ts
-{
-  type: 'composite',
-  id: 'customerAccess',
-  actions: ['viewCustomers', 'createCustomer', 'editCustomer', 'viewOrders', 'assignCustomer'],
-  scopeTitles: {
-    accessCustomers: { key: 'access.customers' },
-    accessOrders: { key: 'access.orders' },
-  },
-  hiddenActionScopes: { createCustomer: ['customers'] },
-}
-```
-
-`hiddenActionScopes` は表示調整のみで保存済み付与は変えません。`client/routes.ts` にテンプレートの `settingsRoutes` を登録すると、管理者は 3 タブ構成のロールエディター（**ページアクセス**、**業務操作**、**システム設定**）を利用できます。
-
-出典：[Provider][provider]、[権限エディターの設定][workspace]、[ページの登録][client-routes]。
-
-## エンドポイントで操作権限を確認する
-
-### 認可判定を取得してルートを保護する
-
-`authz.resources.define()` を使うルートでは、認証ミドルウェア直後かつ `describeRoute()` と `apiValidator()` の前に `authz.guard(check)` を置き、ハンドラー内で `await c.var.authz.policy(check)`（単一テーブル）、`await c.var.authz.policies(check)`（複数スロット）、または `await c.var.authz.require(check)`（テーブル非依存スイッチ）を呼び出します。
-
-`defineCompositeResource` では `c.get('authz').authorize(...)` で完全な判定を取得します。
-
-```ts
-const decision = await c.get('authz').authorize({
-  resource: { type: 'composite', id: 'customerAccess' },
-  action: 'assignCustomer',
-});
-const database = decision.conditions?.database;
-```
-
-`authorize()` は `permit`、`deny`、または条件付きの `conditional` を返します。条件付き判定はデータベースポリシーに適用する必要があり、UI 可視性チェック用の `can()` はデータポリシーを提供しません。
-
-### 拒否判定とポリシー欠落を拒否する
-
-```ts
-if (
-  decision.effect === 'deny' ||
-  !database?.accessOrders?.read ||
-  !database?.accessCustomers?.read
-) {
-  throw new ApiError({
-    status: 'PERMISSION_DENIED',
-    reason: 'CUSTOMER_ACCESS_DENIED',
-    domain: 'customer-access',
-    message: 'This operation is not allowed.',
-  });
-}
-```
-
-注文と顧客のポリシーを別々にサービスへ渡し、Repository で読み書き能力と範囲を強制します。ポリシー欠落時に無制限クエリーへフォールバックしてはいけません。常に操作権限チェックを入力検証より先に実行し、冪等リプレイを含むすべてのリクエストで現在の権限を再評価します。ユーザー代理のバックグラウンドジョブでも `authz.for(identity)` で同じポリシーを適用してください。
-
-出典：[authorizeAccess()][authorize]、[ルートの全体][routes]。詳細は [リクエスト検証とエラー処理](routes.md) を参照してください。
-
-## データベースアクセスにポリシーを適用する
-
-### 行レベル範囲の計算式とカスタムレコードアクセス方針
-
-業務操作が付与された後、有効な行範囲は次の式で評価されます。
-
-`(既定アクセス ∪ ロール選択 ∪ 共有ルール) ∩ 制限ルール ∩ キー制限`
-
-広い既定アクセスは狭いロール選択だけでは絞り込めません。組み込み範囲には `allRecords`、`recordsIOwn`、`recordsICreated`、対応箇所での `customFilter` があります。再利用可能な方針は `defineRecordAccess()` で定義し、ユーザー主体に依存する範囲には `.personal()` を付けて主体なし API キーにレコードが開かれないようにします。
-
-```ts
-import { defineRecordAccess } from '@nocobase/authorization/core';
-import { buildFilter } from '@nocobase/repository-input';
-
-const ownedRecords = defineRecordAccess('customerAccess.owned', (r) =>
-  r.title(title('owned'))
-    .collections('accessCustomers', 'accessOrders')
-    .personal()
-    .resolver(({ principal }) =>
-      principal.type === 'user'
-        ? buildFilter((f) => f.string('ownerId').eq(principal.id))
-        : false,
-    ),
-);
-// Provider.boot() で登録:
-authz.recordAccess.define(ownedRecords);
-```
-
-解決された `RepositoryPolicy` は、同じ検索フィルターとともに一覧と件数の両方に結び付けます。
-
-```ts
-const repository = connection.repository('accessCustomers').withPolicy(policy);
-const filter = (f) => f.string('name').includes(q, { mode: 'insensitive' });
-const data = await repository.findMany({ filter, limit: pageSize, offset: (page - 1) * pageSize });
-const total = await repository.count({ filter });
-```
-
-Alice と Bob が別々のレコードを持つ場合、各自の顧客だけが表示され件数も一致します。全件取得してブラウザーで絞り込んではいけません。
-
-![営業ユーザーが、検索とページネーション付きで自分の顧客を閲覧します](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers.png)
-
-出典：[一覧のサービス][service]、[レコードアクセスの宣言][permissions]。
-
-### 作成と更新でフィールドを制限する
-
-作成エンドポイントは `name`、`email`、`notes` だけを受け取り、サービスが ID を採番し認証済みユーザーから `ownerId` を設定します。
-
-```ts
-const result = await transaction.repository('accessCustomers')
-  .withPolicy(policy)
-  .createOne({ values: { ...values, id: randomUUID(), ownerId } });
-```
-
-![クライアントが指定する担当者や内部メモなしで顧客を作成します](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-create.png)
-
-更新でも検索と書き込みの両方にポリシーを適用します。
-
-```ts
-await this.get(policy, id, transaction);
-const result = await transaction.repository('accessCustomers')
-  .withPolicy(policy)
-  .updateOne({ filter: { id }, values: { ...values } });
-```
-
-厳格な入力スキーマが余分な `ownerId` や `internalNote` を拒否し、Repository もデータ層で独立して書き込みフィールドを制限します。出典：[作成と更新のサービス][service]、[顧客のフォーム][customer-form]。
-
-![顧客のフォームでは、名前、メールアドレス、メモだけを変更できます](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-edit.png)
-
-### 関連レコードへのアクセスを確認する
-
-割り当てサービスは同じトランザクション内で注文と移動先顧客の両方を確認してから `customerId` を更新します。
-
-```ts
-const orders = transaction.repository('accessOrders').withPolicy(policies.orders);
-await this.getOrder(policies.orders, id, transaction);
-const customer = await transaction.repository('accessCustomers')
-  .withPolicy(policies.customers)
-  .findOne({ filter: { id: customerId } });
-if (!customer) {
-  throw new ApiError({
-    status: 'INVALID_ARGUMENT', reason: 'CUSTOMER_UNAVAILABLE',
-    domain: 'customer-access', message: 'The selected customer is unavailable.',
-  });
-}
-await orders.updateOne({ filter: { id }, values: { customerId } });
-```
-
-トランザクションから Repository を取得するたびに必ずポリシーを再バインドしてください（外側のポリシーは引き継がれません）。存在しない注文も範囲外の注文も同じ `404` を返し、存在しない顧客や選択不可の顧客は同じ `400 CUSTOMER_UNAVAILABLE` を返して元の関連を維持します。
-
-出典：[割り当てのサービス][service]、[トランザクションの組み込み][routes]。[サーバーサービスとプロバイダー](services-and-container.md) も参照してください。
-
-![注文の顧客を変更するときは、両方のレコードへのアクセスを確認します](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/order-customer.png)
-
-## スコープ付き API キー、`humanOnly`、組み込みエージェントアクセス
-
-自動化用の認証情報（スコープ付き API キーおよび組み込みエージェントの実行トークン）には明示的なオプトイン境界を適用し、機密ルートへの意図しないアクセスを防ぎます。
-
-### スコープ付きキーと `humanOnly` フラグ
-
-- **スコープ付きキーの明示許可**：スコープ付き API キーやエージェント実行トークンの対象とするルートにのみ `auth.required({ scopedKeys: true })` を指定します。セッション専用や機密管理ルートでは `auth.required({ scopedKeys: false })` または既定の非スコープ設定を保ちます。
-- **`humanOnly` による対話操作の保護**：アカウント作成、ロール割り当て、認証情報変更などの機密操作には多言語の `humanOnly` 理由を付与します。`humanOnly` が付いた操作は「自分と同じ」キーを含むすべての API キーと組み込みエージェントを拒否し、人間のサインインセッションのみを許可します。
-- **オブジェクト単位のキー制限**：オブジェクト制限に対応するリソースでは、`objectSources` の選択肢と件数を発行者権限で絞り込み、複数テーブル操作では `objectSlot` を指定します。
-
-### `runToken` によるエージェント読み取り許可と明示的オプトアウト
-
-業務機能を開発するときは、組み込みエージェントがアプリ CLI 経由で業務データを参照できるよう、一覧と詳細の `GET` エンドポイントに既定で読み取り専用アクセスを付与します。
+業務一覧・詳細の `GET` ルートは、`describeRoute()` の `security` に `{ runToken: [] }` を追加し、既存の `{ cookieAuth: [] }` と `{ apiKeyAuth: [] }` も併記してアプリ内 Agent の読み取りを許可します。
 
 ```ts
 router.get(
   '/orders',
-  auth.required({ scopedKeys: true }),
-  authz.middleware(),
-  authz.guard(actionAccess('orders', 'view')),
+  authz.guard(ORDERS_VIEW),
   describeRoute({
     tags: ['Orders'],
-    summary: 'List orders',
     operationId: 'listOrders',
+    summary: 'List orders',
     security: [{ cookieAuth: [] }, { apiKeyAuth: [] }, { runToken: [] }],
-    ...cliRoute({ command: 'orders list', action: 'orders/view' }),
     responses: { 200: listResponse(OrderSchema), ...apiErrorResponses },
   }),
   listOrders,
 );
 ```
 
-エージェント向け認証では次のルールを守ります。
+- 意図的に Agent へ公開しないアプリ固有の `GET` ルート（`hide: true` を含む）は、`describeRoute()` に空でない `'x-agent-read-opt-out': '<理由>'` を記述します（`pnpm nocobase openapi check` が検査します）。
+- 書き込みルートは既定で `{ runToken: [] }` を含めません。リスクの高い操作を Agent に許可する場合は `risk: 'high'` を宣言し、Agent 設定で明示的に選択します。
 
-- **既存認証スキームの維持**：操作レベルの `security` はドキュメント既定値を置き換えるため、`{ runToken: [] }` と併せて `{ cookieAuth: [] }` と `{ apiKeyAuth: [] }` も必ず列挙します。
-- **呼び出しユーザーの範囲と権限の積集合**：エージェントは起動ユーザーの行範囲を用い、操作権限は呼び出し元権限、任意キー制限、エージェント許可操作の積集合で判定されます。設定リソースは既定オフとし、`agentDefault` は適切な業務操作に限定します。
-- **書き込みは既定で閉じる**：作成、更新、削除、状態遷移ルートには明示要件がない限り `{ runToken: [] }` を含めません。未対応ルートへのエージェント呼び出しは認証情報判定段階で `403 CREDENTIAL_NOT_ACCEPTED` になります。
-- **`'x-agent-read-opt-out'` の明示**：アプリ固有の `GET` ルート（`hide: true` の非公開 `GET` を含む）を意図的にエージェントへ閉じるときは、そのルートの `describeRoute()` に空でない `'x-agent-read-opt-out': '<理由>'` を明記します。`pnpm nocobase openapi check` が全アプリ `GET` ルートの宣言を検査します。
+## ロール初期化と高度な拡張
 
-## ロール、ページアクセス、安全な割り当てを設定する
+### ロール定義と安全な割り当て
 
-### 操作、パラメーター付きフィルター、レコード範囲を割り当てる
-
-初回初期化では編集可能な 2 つのロール（**Sales representative** と **Read-only sales**）が作成されますが、一般ユーザーには自動割り当てされません。管理者が **システム設定 → 権限管理 → ロールと権限** で編集し、**ユーザー管理** で明示的に割り当てます（API では `PUT /api/users/:userId/roleScopes/app` または `UsersClient.replaceRoleScope()`）。業務権限セットを `authenticated:*` やプラットフォームの `member` ロールに既定付与してはいけません。デモアカウントは本番シードではなくオプトインの `sampleDataToken` 登録に分離します。
-
-`definePermissionSet()` でパラメーター付き `customFilter` をシードするときは `.root` ノードを渡します。
+初期ロールは `@nocobase/authorization/permission-sets` の `definePermissionSet()` で定義し、`database/main/seeds/` で未作成時のみ挿入して管理者の画面変更を保持します。
 
 ```ts
-import { actionAccess, selection } from '@nocobase/authorization/core';
+import { actionAccess, pageAccess, selection } from '@nocobase/authorization/core';
 import { definePermissionSet } from '@nocobase/authorization/permission-sets';
 import { buildFilter } from '@nocobase/repository-input';
 
-const north = selection.recordAccess('customFilter', {
-  filter: buildFilter((f) => f.string('region').eq('north')).root,
+const northOnly = selection.recordAccess('customFilter', {
+  filter: buildFilter((f) => f.string('branch').eq('north')).root,
 });
 
-const regionalReader = definePermissionSet('north-reader')
-  .title('Northern region reader')
-  .grant(actionAccess('orders', 'view'), { scope: north })
+const northManager = definePermissionSet('north-sales-manager')
+  .title('North sales manager')
+  .grant(pageAccess('sales.orders'))
+  .grant(actionAccess('orders', 'view'), { scope: northOnly })
+  .grant(actionAccess('orders', 'approve'), { scope: northOnly })
   .build();
 ```
 
-Customer Access のシードでは、`definePermissionSet()` で複合リソースの範囲を指定しています。
+運用上の重要な制約は次のとおりです。
 
-```ts
-import { definePermissionSet } from '@nocobase/authorization/permission-sets';
-import { selection } from '@nocobase/authorization/core';
+- **全ユーザーへの暗黙付与を禁止**：業務ロールを `authenticated:*` に割り当てたり、標準 `member` ロールへ業務操作を追加したりしないでください。ユーザー管理または `authz.permissionSets.assign(...)` で明示的に割り当てます。
+- **リビジョン付き更新**：`authz.permissionSets.update(key, input, expectedRevision)` や `PATCH /api/authorization/permissionSets/:key` では `expectedRevision` を渡し、`409 PERMISSION_SET_CONFLICT` 時は再読み込みしてマージします。
+- **保護ロールとトランザクション連携**：`root` などの組み込みロールは `authz.permissionSets.protect(...)` で保護されます。ユーザー無効化や削除時は同一トランザクション内で `authz.permissionSets.withTransaction(tx)` を使い、`assertSubjectRemovable(subject)` と `notifyAssignmentsChanged(subject)` を実行します。
 
-const role = definePermissionSet('customer-reader')
-  .title(title('reader'))
-  .grant(accessResource.reference().grant({
-    viewCustomers: { customers: selection.recordAccess('customerAccess.owned') },
-  }))
-  .build();
-```
+### 認可主体とカスタム領域の拡張
 
-シードは初回のみ実行され、再起動時に管理者の変更を上書きしません。出典：[ロールのシード][roles]。
+- **カスタム認可主体（チーム／部署）**：`Provider.boot()` で `authz.subjects.add('org.team', { resolveFor, filterActive, administration })` を登録し、終了時に返却された解除関数を呼び出します。所属変更時はトランザクション内で `notifyAssignmentsChanged({ type: 'user', id })` を呼んでクライアントキャッシュを更新します。
+- **カスタム領域（`surface`）**：独立コンテナ向けリソースを定義する前に `authz.surfaces.register({ id, agentDefaultVisible, beforeAuthorize })` を登録します。`beforeAuthorize` は `authorize`、`can`、`policy`、`policies`、`snapshot` のすべてに一貫して適用されます。
 
-![ロールエディターでは、業務操作とそのレコードの範囲を別々に設定します](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/permissions.png)
+## 静的チェックと実行時検証
 
-### ページアクセスとエンドポイントアクセスを分ける
-
-`client/routes.ts` ではモジュールごとに 1 つのページ認可（`pageAccess(...)` または `{ resource: { type: 'page', id }, action: 'access' }`）を宣言し、子ルートへ継承させます。全メンバー向けや公開ページには `'skip'` を使い、`'unrestricted'` は特権診断ページに限定します。
-
-```ts
-{
-  name: 'accessCustomers',
-  path: '/customers',
-  auth: 'required',
-  authz: { resource: { type: 'page', id: 'customerAccess.customers' }, action: 'access' },
-  componentLoader: () => import('./pages/access/list.js'),
-}
-```
-
-ボタンは `useCan()` で業務操作を確認し、判定中や失敗時は利用不可にします。
-
-```tsx
-import { useCan } from '@nocobase/app-plugin-authorization/client';
-
-const { can } = useCan({
-  resource: { type: 'composite', id: 'customerAccess' },
-  action: 'createCustomer',
-});
-```
-
-ページ権限だけでは API は `403` のまま、操作権限だけではページを開けません。出典：[ページの登録][client-routes]、[一覧の操作][list]。詳細は [ページ、ルート、ナビゲーション](../client/pages-and-menus.md) を参照してください。
-
-## 静的チェックと一般ユーザーで検証する
-
-### `authorization check` と割り当て安全性テストを実行する
-
-リソース定義、ルートガード、ロールシードを変更したら、静的チェックと安全性テストを実行します。
+リソース宣言、ガード、ロールシードを変更したら、組み込みチェックと割り当て安全テストを実行します。
 
 ```bash
 pnpm nocobase authorization check
@@ -417,60 +368,7 @@ pnpm nocobase openapi check
 pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts
 ```
 
-`pnpm nocobase authorization check` はリソース登録、ガード、ラベル、ポリシー結び付けを検証します。`authorization-assignment-safety.test.ts` は分離データベース上で実アプリを起動し、業務権限が `authenticated:*` や `member` に漏れていないことを確認します。
+- `pnpm nocobase authorization check` はページルート、リソース宣言、多言語ラベル、ガードの整合性を静的に検証します。
+- `authorization-assignment-safety.test.ts` は分離データベース上で実アプリを起動し、`authenticated:*` や `member` への業務権限漏れがないことを確認します。
 
-### 一般アカウントで範囲、フィールド、キー、取り消しをテストする
-
-静的チェックだけでは実行時の有効権限を証明できません。一般アカウント（Alice を Sales representative、Bob を Read-only sales）で次を検証します。
-
-| 操作 | 期待される結果 |
-| --- | --- |
-| 匿名での顧客 API リクエスト | `401` |
-| 業務ロールなし、またはページ権限のみ | 顧客 API が `403` を返す |
-| 閲覧専用ユーザーの一覧取得 | 自分のレコードと一致する件数のみ |
-| 閲覧専用ユーザーによる作成、編集、割り当て変更 | `403` |
-| 営業ユーザーによる他ユーザー顧客の読み取りや編集 | 存在しないレコードと同じ `404` |
-| エージェントによる非 `runToken` 書き込み呼び出し | `403 CREDENTIAL_NOT_ACCEPTED` |
-| API キーやエージェントによる `humanOnly` 呼び出し | 拒否（`403`） |
-
-さらに、`internalNote` がレスポンスに含まれないこと、`ownerId` や `internalNote` の送信が失敗して保存値が変わらないこと、`assignCustomer` の片側の範囲を空にすると変更が拒否されること、権限取り消し後に旧セッションでも冪等リプレイでも即座に拒否されることを確認します。[テストと品質チェック](../testing.md) も参照してください。
-
-## サンプルのソースとセットアップ
-
-[完全な Customer Access アプリ][source] には権限宣言、ルート、UI ワークスペース設定、ロールシード、[エンドポイントテスト][tests]、[ブラウザーテスト][browser-tests] が含まれます（詳細は [README][readme] を参照）。
-
-```bash
-git clone https://github.com/nocobase/docs-examples-v3.git
-cd docs-examples-v3
-git checkout 5c9b1dcae021f4e4ae94416e783e3e84a71a1781
-cd apps/customer-access
-npm pkg set packageManager=pnpm@11.11.0
-pnpm install --frozen-lockfile
-pnpm nocobase config init --dialect sqlite
-pnpm nocobase config check
-pnpm dev
-```
-
-管理者が Users で一般ユーザーを作成してロールを割り当てたら、サンプルレコードを追加します。
-
-```bash
-pnpm nocobase app sample-customers --email alice@example.test --dry-run
-pnpm nocobase app sample-customers --email alice@example.test
-```
-
-[source]: https://github.com/nocobase/docs-examples-v3/tree/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access
-[routes]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/server/routes/customer-access.ts
-[auth-config]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/server/config/auth.ts
-[permissions]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/server/access/permissions.ts
-[authorize]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/server/access/authorize.ts
-[provider]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/server/providers/customer-access.ts
-[service]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/server/providers/customer-access-service.ts
-[workspace]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/client/pages/settings/permission-workspace.ts
-[client-routes]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/client/routes.ts
-[assignment]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/client/pages/access/assignment.tsx
-[customer-form]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/client/pages/access/customer-form.tsx
-[roles]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/database/main/seeds/202610310001_customer_access_roles.ts
-[list]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/client/pages/access/list.tsx
-[tests]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/tests/server/customer-access.test.ts
-[browser-tests]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/tests/playwright/customer-access.test.ts
-[readme]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/README.md
+実行時テストは必ず**通常の業務アカウント**（root 以外）で行い、未ログインの `401`、ページ権限のみでの API `403`、範囲外と未存在の統一 `404`、API キー・Agent での未許可および高リスク操作拒否、権限剥奪後の即時無効化を確認してください。フロントエンド側の制御は[認証と認可](../client/auth.md)、テスト手法は[テスト](../testing.md)を参照してください。

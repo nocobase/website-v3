@@ -7,7 +7,7 @@ metaDescription: NocoBase アプリの 4 つの領域（メインメニューと
 
 ## 4 つの領域
 
-![NocoBase アプリの 4 つの領域：1 メインメニューとホーム、2 上部バー、3 システム設定、4 個人設定](https://static-docs.nocobase.com/v3/manual/start/interface-regions.webp)
+![NocoBase アプリの 4 つの領域：1 メインメニューとホーム、2 上部バー、3 システム設定、4 個人設定](https://static-docs.nocobase.com/v3/manual/start/interface-regions-v2.webp)
 
 1. **メインメニューとホーム**（`/main/`）：全メンバー向け。ホーム、業務ページ、組み込みワークスペース（承認・メール・ナレッジベースなど）が集まり、後から追加した業務ページもロール権限付きで自動配置されます。
 2. **上部バー**：全メンバー向け。受信箱通知、業務エージェントのチャットパネル（`⌘J` / `Ctrl+J`）、承認センターなどプラグインや業務モジュールが追加する横断ショートカットが集まります。
@@ -22,19 +22,19 @@ metaDescription: NocoBase アプリの 4 つの領域（メインメニューと
 - **業務エージェントパネル**：AI アイコン（または `⌘J` / `Ctrl+J`）で右側にパネルを開き、自分の権限範囲内でデータ照会や業務補助を依頼できます。
 - **拡張ショートカット**：承認センターなど高頻度の入口を業務ニーズに応じて追加できます（詳細は[ページとメニュー](../foundation/pages-and-menus.md)）。
 
-![上部バーから受信箱通知の確認と右側業務エージェントパネルの展開を行う画面](https://static-docs.nocobase.com/v3/manual/start/agent-panel.webp)
+![上部バーから受信箱通知の確認と右側業務エージェントパネルの展開を行う画面](https://static-docs.nocobase.com/v3/manual/start/agent-panel-v2.webp)
 
 ## システム設定
 
 `/main/settings` は管理者用のコントロールセンターです。現在のアカウントに権限のあるモジュールだけが表示され、ユーザー、権限、通知、メール、ストレージ、データベース、AI、外観、プラグインの設定を集約して行えます。
 
-![システム設定画面](https://static-docs.nocobase.com/v3/manual/start/system-settings.webp)
+![システム設定画面](https://static-docs.nocobase.com/v3/manual/start/system-settings-v2.webp)
 
 ## 個人設定
 
 右上のアカウントメニューから **個人設定**（`/main/me`）を開くと、本人のデータのみを対象に、アカウントセキュリティ、サイト既定を上書きする言語・テーマ、エージェント設定、プッシュ通知デバイス、個人 API キーを管理できます。
 
-![個人設定画面](https://static-docs.nocobase.com/v3/manual/start/personal-settings.webp)
+![個人設定画面](https://static-docs.nocobase.com/v3/manual/start/personal-settings-v2.webp)
 
 ## 次のステップ
 

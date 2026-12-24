@@ -62,7 +62,7 @@ Under **Settings › Roles & permissions**, select a role, open the **Portals** 
 
 3. **Business operations**: Controls server-declared resource actions (view, create, edit, delete, etc.) and data scopes inside the portal. If a role is granted a page without the matching view action, the UI flags the gap so you can fix it cleanly.
 
-![Roles & permissions › Portals › Business operations showing resource actions inside the Inventory portal](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-role-operations.webp)
+![Roles & permissions › Portals › Business operations showing resource actions inside the Inventory portal](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-role-operations-v2.webp)
 
 - **Admin vs. business access**: Permissions to install, disable, or uninstall portals live under the role's System settings permissions and are restricted to interactive user sessions.
 - **API key portal grants**: Scoped [API keys](../foundation/api-keys.md) can be granted a portal's **master switch** and **business operations** (never page access or portal management). A key never exceeds its creator's permissions and is checked live on every request against both portal status and creator grants.

@@ -15,7 +15,7 @@ metaDescription: NocoBase が対応するログイン方式（パスワード、
 | **標準組み込み** | **ID / メール + パスワード**、**CLI デバイスログイン**（[アプリ CLI](cli-and-mcp.md) 用に `/device` で承認）、**[API キー](api-keys.md)** | そのまま利用可能 |
 | **必要に応じ追加** | **企業 SSO**（Feishu、DingTalk、WeCom、Okta、Microsoft Entra ID などの OIDC / SAML）、**LDAP / Active Directory**（ロールマッピングと管理画面での接続テスト対応）、**ソーシャルログイン**（Google、GitHub、Microsoft）、**二要素認証（2FA）**（主要認証アプリ + ワンタイムリカバリーコード）、**パスキー（Passkey）**（指紋・顔認証・ハードウェアセキュリティキー） | Coding Agent へ設定・コード追加を依頼し再デプロイ（2FA・パスキーはマイグレーションも実行） |
 
-![System settings › Authentication：1 方式・ポリシーのタブ、2 標準・追加方式の一覧、3 ログイン画面の表示構成](https://static-docs.nocobase.com/v3/manual/foundation/authentication-methods.webp)
+![System settings › Authentication：1 方式・ポリシーのタブ、2 標準・追加方式の一覧、3 ログイン画面の表示構成](https://static-docs.nocobase.com/v3/manual/foundation/authentication-methods-v2.webp)
 
 1. **方式・ポリシーのタブ**：**Sign-in methods** で各方式の状態を確認し、**Registration / Password & recovery / Sessions & security** でポリシーをオンライン変更します（環境変数やデプロイ設定で固定された項目は読み取り専用）。
 2. **標準・追加方式の一覧**：各方式の設定元と状態を表示。追加方式は **How to enable / Add provider** から Coding Agent 向けプロンプトをそのままコピーできます。
@@ -31,7 +31,7 @@ metaDescription: NocoBase が対応するログイン方式（パスワード、
 
 **Personal settings › Account & security**（`/main/me/security`）では、パスワード変更（他端末同時サインアウト可）、稼働中のブラウザー／CLI セッション確認と個別サインアウト、SSO やソーシャルアカウントの紐付け解除を行えます。
 
-![Personal settings › Account & security：パスワード変更とログイン済み端末の管理画面](https://static-docs.nocobase.com/v3/manual/foundation/authentication-security.webp)
+![Personal settings › Account & security：パスワード変更とログイン済み端末の管理画面](https://static-docs.nocobase.com/v3/manual/foundation/authentication-security-v2.webp)
 
 ## 管理権限
 

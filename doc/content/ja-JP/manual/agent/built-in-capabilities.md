@@ -27,9 +27,9 @@ NocoBase にはプロジェクト規約と Skills が同梱されています。
 | **添付ファイル** | **File storage › Features** にファイルテーブル・保存先・権限方式が自動表示される | 任意のローカルフォルダーへ直接保存し、ファイルストレージ一覧に出ない |
 | **定期処理** | **Schedules** にスケジュール・履歴・有効スイッチが表示される | プロセス内タイマーで動かし、管理画面から確認・停止できない |
 
-![System settings › Notifications › Notification templates に自動登録された業務通知テンプレート](https://static-docs.nocobase.com/v3/manual/agent/verify-notifications.webp)
+![System settings › Notifications › Notification templates に自動登録された業務通知テンプレート](https://static-docs.nocobase.com/v3/manual/agent/verify-notifications-v2.webp)
 
-![System settings › File storage › Features に自動登録された添付ファイルテーブルと権限ポリシー](https://static-docs.nocobase.com/v3/manual/agent/verify-file-storage.webp)
+![System settings › File storage › Features に自動登録された添付ファイルテーブルと権限ポリシー](https://static-docs.nocobase.com/v3/manual/agent/verify-file-storage-v2.webp)
 
 画面上は動いていてもシステム設定から管理できない場合は、自然な言葉で差し戻してください。
 

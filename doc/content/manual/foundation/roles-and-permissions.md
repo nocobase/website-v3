@@ -19,7 +19,7 @@ High-risk operations such as editing roles, managing API keys, deleting users, o
 
 ## Roles and permission dimensions
 
-![System settings › Roles & permissions: 1 top-level tabs, 2 role list, 3 four permission dimensions, 4 business operations and row-level scopes](https://static-docs.nocobase.com/v3/manual/foundation/roles-editor.webp)
+![System settings › Roles & permissions: 1 top-level tabs, 2 role list, 3 four permission dimensions, 4 business operations and row-level scopes](https://static-docs.nocobase.com/v3/manual/foundation/roles-editor-v2.webp)
 
 Match each area in the screenshot above:
 
@@ -42,7 +42,7 @@ When role scopes alone cannot express baseline access, condition-based or record
 
 Prerequisite: **Data rules never grant an action**—a user must already hold the operation (such as `Orders › View`).
 
-![System settings › Roles & permissions › Data rules showing Default access, Sharing rules, and Restriction rules](https://static-docs.nocobase.com/v3/manual/foundation/roles-data-rules.webp)
+![System settings › Roles & permissions › Data rules showing Default access, Sharing rules, and Restriction rules](https://static-docs.nocobase.com/v3/manual/foundation/roles-data-rules-v2.webp)
 
 - **Default access (baseline rows)**: For example, anyone holding `Orders › View` can see their own orders, or everyone can read published announcements—configured once instead of per role. Because it unions with role scopes, setting it to "All records" cannot be narrowed by a role alone.
 - **Sharing rules (condition-based or specific-record sharing)**: Share records matching a **filter condition** (such as all East-region orders over `$500k` shared continuously with the enterprise director) or **specific records** (such as three key orders shared with the after-sales lead during month-end delivery) with chosen users or roles without exposing the whole table (cannot share "All records").
@@ -52,7 +52,7 @@ Prerequisite: **Data rules never grant an action**—a user must already hold th
 
 When someone reports missing records—or when auditing an API key or a newly built module—open **Permission check** (system administrators only):
 
-![System settings › Roles & permissions › Permission check inspecting effective access and page/operation consistency](https://static-docs.nocobase.com/v3/manual/foundation/roles-permission-check.webp)
+![System settings › Roles & permissions › Permission check inspecting effective access and page/operation consistency](https://static-docs.nocobase.com/v3/manual/foundation/roles-permission-check-v2.webp)
 
 - **Check access**: Pick any member, system key, or personal key to inspect effective permissions and page/operation consistency (such as a page allowed without its view operation). Click **Why?** on any item to trace exact roles, data rules, or `humanOnly` blocks.
 - **Configuration health**: Scans for stale grants, unmounted resources, or untitled routes.

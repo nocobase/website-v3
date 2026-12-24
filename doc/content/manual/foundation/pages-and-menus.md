@@ -15,7 +15,7 @@ Both built-in plugins and custom business pages plug into the same four areas:
 - **Standard business pages**: Modules like Customers, Orders, or Dashboards mount in the **Main menu**; companion rule screens go into **System settings**; cross-page actions go into the **Top bar**; self-service options go into **Personal settings**.
 - **Dedicated workspace sidebars for complex modules**: Rich modules such as **Approvals** or **Mailboxes** can take one slot in the main menu and switch the left sidebar into a dedicated workspace navigation upon entry—keeping the main menu clean without nested dual sidebars.
 
-![Approvals dedicated workspace sidebar replacing the main sidebar with module-specific views and badge counts](https://static-docs.nocobase.com/v3/manual/foundation/pages-and-menus-workspace.webp)
+![Approvals dedicated workspace sidebar replacing the main sidebar with module-specific views and badge counts](https://static-docs.nocobase.com/v3/manual/foundation/pages-and-menus-workspace-v2.webp)
 
 ## Composing menus freely
 

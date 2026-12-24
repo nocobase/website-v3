@@ -60,9 +60,10 @@
 /* The app's intro video: its cover until clicked, then it plays in place. Each of the site's languages has its own cut and cover, named by the language's code. */
 (function () {
   var video = document.querySelector('#introVideo video'), play = document.getElementById('introPlay');
-  var cuts = ['en', 'es', 'fr', 'de', 'pt', 'ru', 'id', 'vi', 'zh', 'zh-TW', 'ja', 'ko'];
+  var page = document.querySelector('.sol-page');
+  var cuts = (page.dataset.videoLangs || 'en es fr de pt ru id vi zh zh-TW ja ko').split(' ');
   var lang = cuts.indexOf(window.__lang) >= 0 ? window.__lang : 'en';
-  var file = 'https://static-docs.nocobase.com/noco' + document.querySelector('.sol-page').dataset.app + '-intro-' + lang;
+  var file = 'https://static-docs.nocobase.com/noco' + page.dataset.app + '-intro-' + lang;
   video.poster = file + '.jpg';
   video.src = file + '.mp4';
   play.addEventListener('click', function () {

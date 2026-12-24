@@ -46,7 +46,7 @@
   html.nav-locked { overflow: hidden; }
 }
 /* 页脚 */
-footer { margin-top: 160px; border-top: 1px solid var(--rule); padding-block: 56px 40px; }
+footer { margin-top: 96px; border-top: 1px solid var(--rule); padding-block: 56px 40px; }
 .fgrid { display: grid; grid-template-columns: 1.6fr repeat(5, minmax(0, 1fr)); gap: 32px; }
 .fgrid img { height: 22px; width: auto; display: block; }
 .fgrid .tag-line { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: 240px; }
@@ -66,7 +66,7 @@ footer { margin-top: 160px; border-top: 1px solid var(--rule); padding-block: 56
 .fgrid .soon { color: var(--muted); opacity: 0.6; cursor: default; }
 .fbot { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--muted); }
 .fbot span:first-child { margin-right: auto; }
-@media (max-width: 900px) { .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fgrid > div:first-child { grid-column: 1 / -1; } footer { margin-top: 104px; } }
+@media (max-width: 900px) { .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fgrid > div:first-child { grid-column: 1 / -1; } footer { margin-top: 72px; } }
 .nav .right button.plain { border: 0; background: none; cursor: pointer; }
 .dd a.on, .mnav a.on { color: var(--brand); }
 .mi > a.on { color: var(--ink); background: var(--paper-2); }

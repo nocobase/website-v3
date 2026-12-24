@@ -27,12 +27,12 @@ Declare disks under `drive` in `config.yml` (or via environment variables), then
 
 Open **System settings › File storage** (`/main/settings/file-storage`) for a read-only view of configured disks and registered features (showing only redacted location summaries, never raw secrets):
 
-![System settings › File storage showing configured disks, visibility, size limit, feature count, and Check action](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-disks.webp)
+![System settings › File storage showing configured disks, visibility, size limit, feature count, and Check action](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-disks-v2.webp)
 
 - **Storage & connectivity checks**: Inspect each disk's visibility, per-file size limit, usage count, and config source. Click **Check** or **Check all disks** to run a four-step verification inside `nocobase-check/` (write temp file → read back and verify → generate download URL → delete temp file) without touching business files; every check is logged in [Audit logs](audit-logs.md).
 - **Registered features**: Switch to **Features** to audit which plugins and modules own file tables, which disk they write to, whether downloads require authentication or use public links, and total file counts/sizes.
 
-![System settings › File storage › Features listing registered attachment tables, target disks, and access policies](https://static-docs.nocobase.com/v3/manual/agent/verify-file-storage.webp)
+![System settings › File storage › Features listing registered attachment tables, target disks, and access policies](https://static-docs.nocobase.com/v3/manual/agent/verify-file-storage-v2.webp)
 
 ## Operational boundaries
 

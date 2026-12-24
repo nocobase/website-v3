@@ -21,13 +21,13 @@ metaDescription: NocoBase が対応する 5 つの通知チャネル（アプリ
 
 **System settings › Notifications › Channels** でチャネルの追加・編集・停止・テストを行えます（テスト送信は **Delivery logs** に記録）。`config.yml` 定義のチャネルも画面で上書き・復元でき、環境変数由来の項目は読み取り専用です。
 
-![System settings › Notifications の Channels タブ：組み込み受信箱やブラウザー通知の状態と配信数を表示](https://static-docs.nocobase.com/v3/manual/foundation/notifications-channels.webp)
+![System settings › Notifications の Channels タブ：組み込み受信箱やブラウザー通知の状態と配信数を表示](https://static-docs.nocobase.com/v3/manual/foundation/notifications-channels-v2.webp)
 
 ## テンプレート・配信履歴・実行設定
 
 - **Notification templates**：業務側で登録されたテンプレート、チャネル方針（必須・既定オン・既定オフ・送信側選択）、直近 7 日の送信数を確認できます。編集可能なテンプレートは言語ごとに件名・本文・変数を調整してプレビューできます。
 
-![System settings › Notifications の Notification templates タブ：カテゴリ別のテンプレートとチャネル方針を表示](https://static-docs.nocobase.com/v3/manual/agent/verify-notifications.webp)
+![System settings › Notifications の Notification templates タブ：カテゴリ別のテンプレートとチャネル方針を表示](https://static-docs.nocobase.com/v3/manual/agent/verify-notifications-v2.webp)
 
 - **Delivery logs**：ステータス（失敗・再試行中・結果不明・待機中・受理済み）、チャネル、期間で配信単位の明細を確認します。失敗は理由を添えて再試行でき、**結果不明** は宛先チャネルを確認してから再送判断します。
 - **Runtime configuration**：再試行回数（既定 `1` 回）、再試行間隔（既定 `5` 秒）、ユーザー単位のレート制限、Web Push の VAPID 設定を調整し、現在のキューバックエンドを確認します。
@@ -37,7 +37,7 @@ metaDescription: NocoBase が対応する 5 つの通知チャネル（アプリ
 - **個人設定（`/main/me/notifications`）**：カテゴリごとに任意チャネルのオン／オフを切り替え（必須通知は固定）、HTTPS 環境でブラウザー通知デバイスを登録・管理します（iOS / iPadOS は Safari でホーム画面に追加してから有効化）。
 - **受信箱（`/main/inbox`）**：**Pending** / **Unread** / **All** で整理し、既読化、対象レコードへの移動、承認・却下などのインライン操作を行えます。
 
-![受信箱ワークスペース：左で未処理・未読を絞り込み、右で本文確認と業務ページへの移動を実行](https://static-docs.nocobase.com/v3/manual/foundation/notifications-inbox.webp)
+![受信箱ワークスペース：左で未処理・未読を絞り込み、右で本文確認と業務ページへの移動を実行](https://static-docs.nocobase.com/v3/manual/foundation/notifications-inbox-v2.webp)
 
 ## 管理権限
 

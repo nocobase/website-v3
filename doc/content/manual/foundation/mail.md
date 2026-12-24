@@ -26,7 +26,7 @@ metaDescription: Connect Gmail, Microsoft 365, or any IMAP/SMTP mailbox in NocoB
 
 Once an administrator configures a mail provider and a member connects an account under **Mail settings**, they manage everyday email in one unified workspace:
 
-![Mail workspace: 1 compose and account switcher, 2 team mail and settings entries, 3 search and @domain filter, 4 thread detail and quick reply](https://static-docs.nocobase.com/v3/manual/foundation/mail-workspace.webp)
+![Mail workspace: 1 compose and account switcher, 2 team mail and settings entries, 3 search and @domain filter, 4 thread detail and quick reply](https://static-docs.nocobase.com/v3/manual/foundation/mail-workspace-v2.webp)
 
 1. **Compose & account switcher**: Aggregate inboxes and folders across connected accounts; switch accounts or aliases, auto-save local drafts, apply signatures and templates, and trigger **Scheduled send** or **Send separately**.
 2. **Team mail & settings entries**: Jump to **Team mailboxes**, **Mail settings** (accounts, signatures, templates, labels, activity), and **Mail management** according to permissions without losing an open compose draft.
@@ -53,7 +53,7 @@ Under **Mail settings** (`/main/mailboxes/accounts`), members manage their own a
 
 Administrators configure providers, global sync parameters, and site-wide account/sync/send logs under **System settings › Mailboxes** (`/main/settings/mail`). **Admin screens show connection health and metadata only—never email subjects, bodies, or raw secrets.**
 
-![System settings › Mailboxes showing configured providers, status, and connected account counts](https://static-docs.nocobase.com/v3/manual/foundation/mail-settings.webp)
+![System settings › Mailboxes showing configured providers, status, and connected account counts](https://static-docs.nocobase.com/v3/manual/foundation/mail-settings-v2.webp)
 
 - **Mail providers**: Add **Gmail / Google Workspace** (OAuth + optional Pub/Sub push), **Microsoft 365** (Entra OAuth + tenant), or **IMAP / SMTP** (TLS verification and sent-copy handling). Credentials are encrypted with `secrets.keys`, or declared in `config.yml`.
 - **Runtime configuration**: Tune automatic sync interval (default `5` min), batch size (default `100`), log retention (default `90` days), and **Real-time mail push** (requires public HTTPS webhook and secret for Gmail / Microsoft 365). Multi-instance [cluster deployments](../operations/cluster/overview.md) should use a shared Redis queue (`MAIL_JOBS`).

@@ -1,5 +1,4 @@
 /* Partner & Find a Partner pages — subpage type scale from product-detail.css (same as Studio) and restrained hairline layout. */
-.pt-page { padding-bottom: 96px; }
 .pt-page h1, .pt-page h2, .pt-page h3 { font-weight: 500; color: var(--ink); }
 .pt-page h2 { font-size: var(--nb-section-size); line-height: 1.36; letter-spacing: -.016em; text-wrap: balance; }
 .pt-page h2:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
@@ -173,7 +172,6 @@ ol.pt-side li p { grid-column: 2; }
   .pt-models .pt-item:nth-child(n+3) { margin-top: 36px; }
 }
 @media (max-width: 850px) {
-  .pt-page { padding-bottom: 12px; }
   .pt-intro { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 52px 0 36px; }
   .pt-pitch { max-width: 600px; }
   .pt-actions { margin-top: 0; }

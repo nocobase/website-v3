@@ -3,8 +3,8 @@ notes: |-
   术语：foundation = base；building blocks = componentes básicos；governance = governança；agent team = equipe de agentes；
   coding agent = agente de código；business logic = lógica de negócio；business systems = sistemas de negócio；
   vibe coding = vibe coding；self-hosted = auto-hospedado；make the call = dar a palavra final / decidir；at a glance = à vista
-title: NocoBase Solution — Apps de negócio open source, movidos por IA e prontos para usar
-description: O NocoBase Solution é uma linha de apps de negócio movidos por agentes e construídos sobre o NocoBase.
+title: NocoBase Apps — Apps de negócio open source, movidos por IA e prontos para usar
+description: Os NocoBase Apps são aplicativos empresariais de código aberto construídos sobre a base NocoBase. Agentes de negócio cuidam da rotina enquanto pessoas tomam as decisões-chave — prontos para usar e personalizáveis a qualquer momento com agentes de código.
 strings:
   "000": Apps de negócio open source. <span class="m">Movidos por IA, prontos para usar.</span>
   "003": Roda nos seus próprios servidores
@@ -89,3 +89,31 @@ strings:
   "110": Crie seu próprio sistema sobre o NocoBase
   "111": Os agentes usam os componentes básicos prontos do NocoBase e criam só o que é específico do seu negócio.
   "112": Conheça o NocoBase
+  "113": Aplicativos empresariais de código aberto com IA, prontos para uso.
+  "114": Aplicativos empresariais de código aberto construídos sobre a base NocoBase. Agentes de negócio cuidam das tarefas do dia a dia enquanto as pessoas dão a palavra final — prontos para implantar e personalizáveis a qualquer momento com agentes de código.
+  "115": CRM de vendas
+  "116": CRM de vendas open source com sete agentes integrados que acompanham leads e negócios, unificam e-mail e WhatsApp e preparam reuniões — você decide propostas e condições.
+  "117": Experimente online
+  "118": Docs
+  "119": Gestão de ativos de TI
+  "120": Gestão de ativos de TI open source para equipamentos, acessórios e licenças. Os agentes revisam compras, reconciliam o MDM toda noite e montam kits de integração enquanto a TI decide.
+  "121": Suporte ao cliente
+  "122": Central de suporte B2B open source para e-mail, chat e portal. Os agentes fazem triagem, investigam, agrupam chamados duplicados e redigem respostas enquanto sua equipe cuida de escalonamentos e exceções.
+  "123": Conteúdo e crescimento
+  "124": Plataforma open source de operações de crescimento com IA a partir de mais de 20 fontes de dados. Encontra oportunidades diárias com evidências, entrega a execução aos agentes após sua aprovação e acompanha o impacto.
+  "125": Os agentes fazem o trabalho pesado. As pessoas tomam as decisões-chave.
+  "126": O software tradicional depende de pessoas para registrar, encaminhar e cobrar cada etapa. Os NocoBase Apps trazem agentes de negócio especializados que rodam por evento, anexam evidências a cada recomendação, respeitam as permissões do usuário e deixam as decisões críticas com pessoas.
+  "127": Agentes
+  "128": Diretrizes
+  "129": Aprovação
+  "130": Construídos sobre o NocoBase. Prontos para usar, fáceis de personalizar.
+  "131": Cada app compartilha mais de 30 recursos corporativos e convenções consistentes do NocoBase. Implante pronto ou peça ao Claude Code, Codex ou Cursor para adaptar campos, fluxos e páginas direto no código-fonte — assumindo apenas o que muda enquanto o restante continua atualizando.
+  "132": Recursos
+  "133": Modelos
+  "134": Permissões
+  "135": Ver todas as funcionalidades
+  "136": Gratuito, open source, auto-hospedado — ou crie seu próprio app no NocoBase
+  "137": Todos os NocoBase Apps são gratuitos e open source na edição Community, auto-hospedados nos seus servidores ou em redes isoladas, sem aprisionamento a modelos, bancos de dados ou ferramentas de código. Precisa de outra solução? Crie seu próprio app empresarial diretamente sobre o NocoBase.
+  "138": Criar seu app com um agente
+  "139": Todas as funcionalidades
+  "140": Edições e preços

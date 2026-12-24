@@ -1,148 +1,117 @@
 ---
 title: 解剖第一个业务功能
-metaDescription: 以客户管理（customers）模块为例，从零走通 NocoBase 3 一条完整业务链路：数据库迁移与示例数据、权限资源与服务端接口、前端页面与多语言、应用 CLI 与 MCP 暴露，以及测试与契约检查。
+metaDescription: 沿着销售订单（orders）模块拆解 NocoBase 3 应用的全栈代码骨架：数据表迁移、统一权限声明与行级范围、服务端路由与站内信通知、前端页面与按钮显隐，以及多语言与测试验证。
 ---
 
-本教程以 **客户管理（`customers`）** 模块为例，串联 NocoBase 3 应用开发的完整闭环：建表迁移 → 注册权限与服务端接口 → 搭建前端页面与多语言 → 暴露给应用 CLI 与 MCP → 编写测试并通过全套门禁检查。
+在[开发第一个业务功能](../../../manual/start/first-feature.md)中，你用自然语言让 Coding Agent 做出了一套**销售订单**（`orders`）功能，并在界面完成了数据表、角色权限与站内信验收。本篇打开代码库，按「数据 → 权限 → 接口与通知 → 页面 → 测试」拆解它背后的全栈骨架，看清各层如何协同工作。
 
-## 准备工作
+## 功能全景与文件落点
 
-- 已按[创建并启动应用](../../../manual/start/create-and-start.md)创建一个本地 NocoBase 3 应用并完成 `pnpm nocobase config init`。
-- 已熟悉应用目录边界与注册入口（见[项目结构](project-structure.md)）。
-- 示例涉及的所有新建文件与登记点如下，便于对照：
+对照[项目结构](project-structure.md)中的注册约定，销售订单功能落在以下业务文件，并通过显式入口接入应用：
 
-| 层次 | 新建文件 | 登记入口 |
-| --- | --- | --- |
-| 数据库 | `database/main/migrations/202612180001_create_customers.ts`<br>`database/main/seeds/202612180001_customers_sample.ts` | 自动加载 |
-| 共享常量 | `shared/access.ts` | 前后端共同导入 |
-| 服务端 | `server/providers/customers.ts`<br>`server/routes/customers.ts` | `server/providers/index.ts`<br>`server/routes/index.ts` |
-| 前端 | `client/pages/customers/index.tsx`<br>`client/pages/customers/create-dialog.tsx` | `client/routes.ts` |
-| 多语言 | 更新 `client/locales/{en-US,zh-CN}.ts`<br>更新 `server/locales/{en-US,zh-CN}.ts` | 已在 `locales/index.ts` 注册 |
-| 测试 | `tests/database/customers-migration.test.ts`<br>`tests/server/customers.test.ts`<br>`tests/client/customers-page.test.tsx` | Vitest 自动发现 |
+| 层次 | 业务文件 | 接入入口 | 职责 |
+| --- | --- | --- | --- |
+| **数据库** | `database/main/migrations/202612180001_create_orders.ts` | `pnpm nocobase db apply` 自动加载 | 定义 `orders` 表结构、默认值、唯一约束与索引 |
+| **共享权限标识** | `shared/access.ts` | 前后端共同导入 | 统一声明 `pageAccess` 与 `actionAccess` 常量 |
+| **权限资源** | `server/providers/orders.ts` | `server/providers/index.ts` | 用 `authz.resources.define` 注册操作、行级范围与风险级别 |
+| **服务端接口** | `server/routes/orders.ts` | `server/routes/index.ts` | 守卫鉴权、校验入参、绑定数据策略、审批提交后发站内信 |
+| **前端页面** | `client/pages/orders/index.tsx` | `client/routes.ts` | 挂载侧栏菜单、请求接口、按权限控制按钮显隐 |
+| **多语言与测试** | `client/locales/{en-US,zh-CN}.ts`、`tests/server/orders.test.ts` | 模板自动加载 / `pnpm test` | 维护界面文案；用真实数据库验证角色范围与审批通知 |
 
-## 1. 创建数据表迁移与示例数据
+一条审批请求的完整链路如下：
 
-数据表结构一律通过迁移维护，并在迁移中声明业务唯一键约束，避免仅靠应用层“先查后插”产生并发脏数据。
+```text
+浏览器点击「审批」（client/pages/orders）
+  → POST /api/orders/:id/approve（server/routes/orders.ts）
+  → auth.required({ scopedKeys: true }) + authz.guard(ORDERS_APPROVE)
+  → apiValidator('json', ApproveBody) 校验入参
+  → c.var.authz.policy(ORDERS_APPROVE) 生成单表 RepositoryPolicy
+  → db.transaction() 内通过 tx.repository('orders').withPolicy(policy) 更新状态
+  → tx.afterCommit() 调用 notificationServiceToken 发送站内信
+```
 
-### 编写表结构迁移
+## 数据表与约束
 
-新建 `database/main/migrations/202612180001_create_customers.ts`，确保 `name` 与文件名一致并补齐可回滚的 `down()`：
+使用手册中在 **系统设置 › 数据库** 核对到的 `orders` 表，来源于 `database/main/migrations/202612180001_create_orders.ts`。在 NocoBase 3 中，表结构一律通过不可变迁移的 `builder` 声明，不维护独立于迁移的 Model 文件：
 
 ```ts
 import { defineMigration } from '@nocobase/db';
 
 export default defineMigration({
-  name: '202612180001_create_customers',
+  name: '202612180001_create_orders',
   async up({ builder }) {
-    await builder.createCollection('customers', (collection) => {
+    await builder.createCollection('orders', (collection) => {
       collection.string('id', { length: 64 }).primary().notNull();
-      collection.string('code', { length: 32 }).notNull();
-      collection.string('name', { length: 100 }).notNull();
-      collection.string('status', { length: 16 }).notNull().defaultTo('active');
-      collection.string('email', { length: 120 }).nullable();
-      collection.string('ownerId', { length: 64 }).nullable();
-      collection.unique('code');
-      collection.index('status');
+      collection.string('orderNo', { length: 32 }).notNull();
+      collection.string('customerName', { length: 120 }).notNull();
+      collection.decimal('amount', { precision: 12, scale: 2 }).notNull();
+      collection.decimal('discount', { precision: 5, scale: 2 }).notNull().defaultTo(0);
+      collection.string('status', { length: 24 }).notNull().defaultTo('draft');
+      collection.string('ownerId', { length: 64 }).notNull();
+      collection.string('branch', { length: 64 }).notNull();
+      collection.date('orderDate').notNull();
+      collection.unique('orderNo');
+      collection.index(['status', 'branch']);
+      collection.index('ownerId');
     });
   },
   async down({ builder }) {
-    await builder.dropCollection('customers');
+    await builder.dropCollection('orders');
   },
 });
 ```
 
-执行迁移使表结构生效：
+这里有三个关键设计点：
 
-```bash
-pnpm nocobase db apply
-```
+- **约束下沉到数据库**：`orderNo` 的唯一性、`status` 默认 `'draft'` 与 `discount` 默认 `0` 直接写在迁移里，并发写入不会产生脏数据。
+- **逻辑名与物理名解耦**：代码全程使用小驼峰逻辑名（如 `orderNo`、`ownerId`），底层由方言自动映射为物理列名。
+- **为行级权限预留归属字段**：`ownerId` 保存负责销售的用户 ID，后续可直接复用内置的「本人拥有的记录」行级范围（`recordsIOwn`），无需手写自定义解析器。
 
-### 添加可选示例数据
+执行 `pnpm nocobase db apply` 后，迁移会在物理库建表并自动刷新 `database/main/collections/orders/` 缓存快照。详细规则见[建表与迁移](../database/migrations.md)。
 
-新建 `database/main/seeds/202612180001_customers_sample.ts`，使用 `sample: true` 标记为仅开发/演示按需导入的示例数据，并通过固定 ID 和 `exists()` 保持幂等（不要覆盖用户已编辑的记录）：
+## 权限资源与数据范围
 
-```ts
-import { defineSeed } from '@nocobase/db';
-
-const SAMPLE_CUSTOMERS = [
-  {
-    id: '00000000-0000-4000-8000-000000000101',
-    code: 'C-1001',
-    name: 'Acme Corp',
-    status: 'active',
-    email: 'ops@acme.example',
-  },
-  {
-    id: '00000000-0000-4000-8000-000000000102',
-    code: 'C-1002',
-    name: 'Northwind Traders',
-    status: 'lead',
-    email: 'sales@northwind.example',
-  },
-] as const;
-
-export default defineSeed({
-  name: '202612180001_customers_sample',
-  sample: true,
-  async run(task) {
-    const customers = task.repository('customers');
-    for (const item of SAMPLE_CUSTOMERS) {
-      if (await customers.exists({ filter: { id: item.id } })) continue;
-      await customers.createOne({ values: { ...item, ownerId: null } });
-    }
-  },
-});
-```
-
-在本地导入示例数据：
-
-```bash
-pnpm nocobase db sample
-```
-
-> [!NOTE]
-> 生产环境不会运行 `sample: true` 的种子；系统运行必需的初始化数据应写在普通种子（不设 `sample: true`）中。更多迁移规则见[数据库迁移](../database/migrations.md)。
-
-## 2. 注册权限资源与服务端接口
-
-先在 `shared/access.ts` 统一声明页面与业务操作权限标识，让前端路由、按钮显隐、服务端权限目录与路由守卫共享同一份定义：
+先在 `shared/access.ts` 声明页面与操作权限标识，供前后端共用：
 
 ```ts
 import { actionAccess, pageAccess } from '@nocobase/authorization/core';
 
-export const CUSTOMERS_PAGE = pageAccess('customers');
-export const CUSTOMERS_VIEW = actionAccess('customers', 'view');
-export const CUSTOMERS_CREATE = actionAccess('customers', 'create');
+export const ORDERS_PAGE = pageAccess('sales.orders');
+export const ORDERS_VIEW = actionAccess('orders', 'view');
+export const ORDERS_CREATE = actionAccess('orders', 'create');
+export const ORDERS_EDIT = actionAccess('orders', 'edit');
+export const ORDERS_APPROVE = actionAccess('orders', 'approve');
 ```
 
-### 在 ServiceProvider 中声明权限资源
-
-新建 `server/providers/customers.ts`，在 `boot()` 阶段将 `customers` 注册到权限目录。注册后，管理员即可在 **系统设置 › 角色与权限** 中为角色勾选页面访问与业务操作，并配置行级数据范围：
+随后在 `server/providers/orders.ts` 的 `boot()` 中调用 `authz.resources.define(...)` 注册为单一事实源，使用手册里 **系统设置 › 角色与权限 › 业务操作** 中的订单卡片、行级范围和「敏感操作」标记全部由这里驱动：
 
 ```ts
 import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
 import type { Application } from '@nocobase/app-server/application';
 import { ServiceProvider } from '@nocobase/service-provider';
-import manifest from '../../package.json' with { type: 'json' };
 
-export default class CustomersProvider extends ServiceProvider<Application> {
-  public readonly name = 'app/customers';
+const label = (key: string) => ({ key, ns: 'my-app' });
 
-  public override async boot(): Promise<void> {
-    const ns = manifest.name;
-    this.app.container.resolve(authorizationToken).resources.define({
-      id: 'customers',
-      title: { ns, key: 'customers.title' },
-      collection: 'customers',
-      usedOn: ['customers'],
+export default class OrdersProvider extends ServiceProvider<Application> {
+  readonly name = 'app.orders';
+
+  override async boot(): Promise<void> {
+    const authz = this.app.container.resolve(authorizationToken);
+    authz.resources.define({
+      id: 'orders',
+      title: label('orders.title'),
+      usedOn: ['sales.orders'],
+      collection: 'orders',
+      recordAccess: ['recordsIOwn', 'allRecords', 'customFilter'],
       actions: {
-        view: {
-          title: { ns, key: 'customers.actions.view' },
-          defaultFor: ['customers'],
-        },
-        create: {
-          title: { ns, key: 'customers.actions.create' },
+        view: { title: label('orders.view'), defaultFor: ['sales.orders'], agentDefault: true },
+        create: { title: label('orders.create'), requires: ['view'] },
+        edit: { title: label('orders.edit'), requires: ['view'] },
+        approve: {
+          title: label('orders.approve'),
           requires: ['view'],
+          on: 'update',
+          risk: 'sensitive',
         },
       },
     });
@@ -150,752 +119,223 @@ export default class CustomersProvider extends ServiceProvider<Application> {
 }
 ```
 
-在 `server/providers/index.ts` 的导出数组末尾追加 `CustomersProvider`（保留模板自带的 `SubmissionProvider` 等条目）：
+把 `OrdersProvider` 追加到 `server/providers/index.ts` 的导出数组后，系统就具备了完整的权限约束：
+
+- **自动行级范围**：声明 `collection: 'orders'` 后，系统自动绑定数据库表；角色管理界面即可为销售代表选择 `recordsIOwn`（仅本人负责），为销售经理选择 `allRecords`（全部订单）。
+- **敏感操作隔离**：审批操作 `approve` 显式声明 `on: 'update'` 与 `risk: 'sensitive'`，在界面显示敏感操作标记，不会被全选或一键模板自动勾选。
+- **页面与操作联动提示**：`usedOn` 与 `defaultFor` 让角色编辑器在勾选订单页面时自动建议基础查看权限，同时底层依然保持页面权限与操作权限完全分离。
+
+详细用法见[授权](../server/authorization.md)。
+
+## 服务端接口与通知闭环
+
+`server/routes/orders.ts` 使用 `defineApiRoutes()` 注册 `/api/orders` 下的业务接口，再追加到 `server/routes/index.ts`。下面保留列表查询与审批通知两段核心逻辑：
 
 ```ts
-import CustomersProvider from './customers.js';
-
-const serviceProviders: readonly ApplicationServiceProviderConstructor[] = [
-  SubmissionProvider,
-  ConversationSharingProvider,
-  CustomersProvider,
-];
-```
-
-如果某个敏感操作只允许自然人在界面执行（拒绝 API 密钥与在线 Agent 调用），可在对应操作上补充 `humanOnly: { ns, key: '...' }`。
-
-### 编写服务端路由与行级数据策略
-
-新建 `server/routes/customers.ts`。注意三点契约：
-
-- 每条路由自行声明 `auth.required(...)` 与 `authz.guard(...)`，顺序位于 `describeRoute(...)` 和 `apiValidator(...)` 之前；
-- 列表查询和总数统计必须都绑定 `repository('customers').withPolicy(policy)`，让行级数据范围与字段限制真实生效；
-- 路由路径不写 `/api` 与部署前缀 `/main`，由 `defineApiRoutes` 自动挂载到 `/api/customers`。
-
-```ts
-import { randomUUID } from 'node:crypto';
-import {
-  authenticationToken,
-  type AuthEnv,
-} from '@nocobase/app-plugin-authentication';
-import {
-  authorizationToken,
-  type AuthorizationEnv,
-} from '@nocobase/app-plugin-authorization/server';
+import { authenticationToken, type AuthEnv } from '@nocobase/app-plugin-authentication';
+import { authorizationToken, type AuthorizationEnv } from '@nocobase/app-plugin-authorization/server';
+import { notificationServiceToken } from '@nocobase/app-plugin-notification/server';
 import type { Application } from '@nocobase/app-server/application';
 import {
   ApiError,
   apiErrorHandler,
   apiErrorResponses,
   apiValidator,
-  cliRoute,
   dataResponse,
   defineApiRoutes,
   describeRoute,
-  executeIdempotentMutation,
   listResponse,
-  type AppRouteContribution,
+  type AppApiRouteContribution,
 } from '@nocobase/app-server/router';
-import {
-  databaseManagerToken,
-  isUniqueConstraintViolation,
-  type FilterBuilder,
-} from '@nocobase/db';
+import { databaseManagerToken, type FilterBuilder } from '@nocobase/db';
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { CUSTOMERS_CREATE, CUSTOMERS_VIEW } from '../../shared/access.js';
+import { ORDERS_APPROVE, ORDERS_VIEW } from '../../shared/access.js';
 
-const CustomerStatus = z.enum(['lead', 'active', 'inactive']);
-const CustomerSchema = z.object({
-  id: z.string(),
-  code: z.string(),
-  name: z.string(),
-  status: CustomerStatus,
-  email: z.string().nullable(),
-  ownerId: z.string().nullable(),
-});
 const ListQuery = z.object({
+  status: z.enum(['draft', 'pending', 'approved', 'shipped', 'completed']).optional(),
+  branch: z.string().trim().max(64).optional(),
   q: z.string().trim().max(100).optional(),
-  status: CustomerStatus.optional(),
-});
-const CreateInput = z.strictObject({
-  code: z.string().trim().min(1).max(32),
-  name: z.string().trim().min(1).max(100),
-  status: CustomerStatus.optional(),
-  email: z.string().trim().email().max(120).nullable().optional(),
-});
-const IdempotencyHeader = z.object({
-  'idempotency-key': z.string().min(1),
 });
 
-const agentReadSecurity = [
-  { cookieAuth: [] },
-  { apiKeyAuth: [] },
-  { runToken: [] },
-];
+const ApproveBody = z.strictObject({
+  decision: z.enum(['approved', 'draft']),
+});
 
-export const customerRoutes: AppRouteContribution<Application> =
-  defineApiRoutes((app) => {
-    const router = new Hono<AuthEnv & AuthorizationEnv>();
-    router.onError(apiErrorHandler);
+export const orderRoutes: AppApiRouteContribution<Application> = defineApiRoutes((app) => {
+  const router = new Hono<AuthEnv & AuthorizationEnv>();
+  router.onError(apiErrorHandler);
 
-    const database = app.container.resolve(databaseManagerToken);
-    const connection = database.connection();
-    const auth = app.container.resolve(authenticationToken);
-    const authz = app.container.resolve(authorizationToken);
+  const db = app.container.resolve(databaseManagerToken);
+  const auth = app.container.resolve(authenticationToken);
+  const authz = app.container.resolve(authorizationToken);
+  const notification = app.container.resolve(notificationServiceToken);
 
-    router.get(
-      '/',
-      auth.required({ scopedKeys: true }),
-      authz.guard(CUSTOMERS_VIEW),
-      describeRoute({
-        tags: ['Customers'],
-        operationId: 'customersList',
-        summary: 'List customers',
-        description: 'Requires customers/view.',
-        security: agentReadSecurity,
-        ...cliRoute({
-          command: 'customers list',
-          action: 'customers/view',
-        }),
-        responses: { 200: listResponse(CustomerSchema), ...apiErrorResponses },
-      }),
-      apiValidator('query', ListQuery),
-      async (c) => {
-        const { q, status } = c.req.valid('query');
-        const policy = await c.var.authz.policy(CUSTOMERS_VIEW);
-        const repo = connection.repository('customers').withPolicy(policy);
-        const filter =
-          q || status
-            ? {
-                filter: (f: FilterBuilder) =>
-                  f.and([
-                    ...(q ? [f.string('name').includes(q)] : []),
-                    ...(status ? [f.string('status').eq(status)] : []),
-                  ]),
-              }
-            : {};
-        const [rows, total] = await Promise.all([
-          repo.findMany({ ...filter, limit: 100 }),
-          repo.count(filter),
-        ]);
-        return c.json({ data: rows, meta: { total } });
-      },
-    );
+  // 认证中间件只作用在当前模块路径，不挂通配符 '*'
+  router.use('/orders', auth.required({ scopedKeys: true }));
+  router.use('/orders/*', auth.required({ scopedKeys: true }));
 
-    router.post(
-      '/',
-      auth.required({ scopedKeys: true }),
-      authz.guard(CUSTOMERS_CREATE),
-      describeRoute({
-        tags: ['Customers'],
-        operationId: 'customersCreate',
-        summary: 'Create a customer',
-        description: 'Requires customers/create and an Idempotency-Key header.',
-        security: agentReadSecurity,
-        ...cliRoute({
-          command: 'customers create',
-          action: 'customers/create',
-        }),
-        responses: { 200: dataResponse(CustomerSchema), ...apiErrorResponses },
-      }),
-      apiValidator('header', IdempotencyHeader),
-      apiValidator('json', CreateInput),
-      async (c) => {
-        const input = c.req.valid('json');
-        const userId = c.get('auth')!.user.id;
-        try {
-          const result = await executeIdempotentMutation({
-            connection,
-            key: c.req.header('idempotency-key')!,
-            principal: `${app.appName}:${userId}`,
-            operation: 'customers/create',
-            input,
-            authorize: async () => {
-              await c.var.authz.require(CUSTOMERS_CREATE);
-            },
-            authorizeReplay: async () => {
-              await c.var.authz.require(CUSTOMERS_CREATE);
-            },
-            execute: async (tx) => {
-              const policy = await c.var.authz.policy(CUSTOMERS_CREATE);
-              const created = await tx
-                .repository('customers')
-                .withPolicy(policy)
-                .createOne({
-                  values: {
-                    id: randomUUID(),
-                    code: input.code,
-                    name: input.name,
-                    status: input.status ?? 'active',
-                    email: input.email ?? null,
-                    ownerId: userId,
-                  },
-                });
-              return created.record;
-            },
+  router.get(
+    '/orders',
+    authz.guard(ORDERS_VIEW),
+    describeRoute({
+      tags: ['Orders'],
+      operationId: 'listOrders',
+      summary: 'List sales orders',
+      security: [{ cookieAuth: [] }, { apiKeyAuth: [] }, { runToken: [] }],
+      responses: { 200: listResponse(z.record(z.string(), z.unknown())), ...apiErrorResponses },
+    }),
+    apiValidator('query', ListQuery),
+    async (c) => {
+      const policy = await c.var.authz.policy(ORDERS_VIEW);
+      const { status, branch, q } = c.req.valid('query');
+      const repo = db.repository('orders').withPolicy(policy);
+      const filter = {
+        filter: (f: FilterBuilder) =>
+          f.and([
+            ...(status ? [f.string('status').eq(status)] : []),
+            ...(branch ? [f.string('branch').eq(branch)] : []),
+            ...(q ? [f.or([f.string('orderNo').includes(q), f.string('customerName').includes(q)])] : []),
+          ]),
+      };
+      const [rows, total] = await Promise.all([
+        repo.findMany({ ...filter, limit: 100 }),
+        repo.count(filter),
+      ]);
+      return c.json({ data: rows, meta: { total } });
+    },
+  );
+
+  router.post(
+    '/orders/:id/approve',
+    authz.guard(ORDERS_APPROVE),
+    describeRoute({
+      tags: ['Orders'],
+      operationId: 'approveOrder',
+      summary: 'Approve or return a sales order',
+      responses: { 200: dataResponse(z.record(z.string(), z.unknown())), ...apiErrorResponses },
+    }),
+    apiValidator('json', ApproveBody),
+    async (c) => {
+      const policy = await c.var.authz.policy(ORDERS_APPROVE);
+      const id = c.req.param('id');
+      const { decision: nextStatus } = c.req.valid('json');
+
+      const updated = await db.transaction(async (tx) => {
+        const repo = tx.repository('orders').withPolicy(policy);
+        const current = await repo.findOne({ filter: { id } });
+        if (!current) {
+          throw new ApiError({ status: 'NOT_FOUND', reason: 'ORDER_NOT_FOUND', message: 'Order not found.' });
+        }
+        if (current.status !== 'pending') {
+          throw new ApiError({
+            status: 'FAILED_PRECONDITION',
+            reason: 'ORDER_NOT_PENDING',
+            message: 'Only pending orders can be approved.',
           });
-          c.header('Idempotency-Replayed', String(result.replayed));
-          return c.json({ data: result.data });
-        } catch (error) {
-          if (isUniqueConstraintViolation(error)) {
-            throw new ApiError({
-              status: 'ALREADY_EXISTS',
-              reason: 'CUSTOMER_CODE_TAKEN',
-              domain: 'customers',
-              message: 'A customer with this code already exists.',
-              cause: error,
-            });
-          }
-          throw error;
         }
-      },
-    );
+        const { record } = await repo.updateOne({
+          filter: { id, status: 'pending' },
+          values: { status: nextStatus },
+        });
 
-    return new Hono().route('/customers', router);
-  });
-```
-
-### 接入幂等写入与标准错误
-
-上面的 `POST /customers` 展示了 NocoBase 3 写接口的两条标准约定：
-
-- **幂等写入**：通过 `executeIdempotentMutation` 绑定调用方 `Idempotency-Key`、`principal` 与输入摘要，网络超时重试时直接重放首次结果并标记 `Idempotency-Replayed: true`，不会产生重复客户。
-- **标准错误**：在事务外部捕获 `isUniqueConstraintViolation(error)`，抛出标准 `ApiError`（`status: 'ALREADY_EXISTS'`、`reason: 'CUSTOMER_CODE_TAKEN'`），由 `apiErrorHandler` 自动映射为 HTTP 409；前端根据 `error.reason` 展示对应多语言提示。
-
-最后在 `server/routes/index.ts` 的导出数组末尾追加 `customerRoutes`（保留模板自带的 `manifest`）：
-
-```ts
-import { customerRoutes } from './customers.js';
-
-const routes: readonly AppRouteContribution<Application>[] = [
-  manifest,
-  customerRoutes,
-];
-```
-
-## 3. 创建前端页面、导航与多语言
-
-前端页面与导航菜单均由路由声明驱动，不需要修改应用壳或侧边栏源码。
-
-### 注册页面路由与访问权限
-
-在 `client/routes.ts` 的 `defineAppRoutes([...])` 末尾追加客户模块路由与新建弹窗子路由（保留原有首页和认证路由不动）：
-
-```ts
-import { Building2 } from 'lucide-react';
-import { CUSTOMERS_PAGE } from '../shared/access.js';
-
-// 追加到 defineAppRoutes([...]) 中：
-{
-  name: 'customers',
-  path: '/customers',
-  auth: 'required',
-  authz: CUSTOMERS_PAGE,
-  navigation: { title: 'navigation.customers', icon: Building2 },
-  componentLoader: () => import('./pages/customers/index.js'),
-  children: [
-    {
-      name: 'customers-new',
-      path: 'new',
-      presentation: { kind: 'dialog', title: 'customers.create.title' },
-      componentLoader: () => import('./pages/customers/create-dialog.js'),
-    },
-  ],
-},
-```
-
-> [!NOTE]
-> `componentLoader` 中的相对路径必须使用 `.js` 后缀（ESM 解析规则），路径内部不要手写 `/main` 基路径。
-
-### 复用组件构建列表与表单
-
-新建列表页 `client/pages/customers/index.tsx`，复用 `#components/page-container`、`#components/page-header`、`#components/data-table` 与 `useCan`：
-
-```tsx
-import { listStateShowsData, resolveListState } from '@nocobase/app-client';
-import { useCan } from '@nocobase/app-plugin-authorization/client';
-import { useTranslation } from '@nocobase/i18n/client';
-import type { ColumnDef } from '@tanstack/react-table';
-import { PlusIcon } from 'lucide-react';
-import { useMemo, type ReactElement } from 'react';
-import { Link, Outlet, useLocation } from 'react-router';
-import { DataTable } from '#components/data-table';
-import { PageContainer } from '#components/page-container';
-import { PageHeader } from '#components/page-header';
-import { Button } from '#components/ui/button';
-import { useListData } from '#hooks/use-list-data';
-import { CUSTOMERS_CREATE } from '../../../shared/access.js';
-
-export interface Customer {
-  readonly id: string;
-  readonly code: string;
-  readonly name: string;
-  readonly status: 'lead' | 'active' | 'inactive';
-  readonly email: string | null;
-}
-
-export const CUSTOMERS_SCOPE = 'customers:list';
-
-export default function CustomersPage(): ReactElement {
-  const { t } = useTranslation();
-  const location = useLocation();
-  const { can: canCreate } = useCan(CUSTOMERS_CREATE);
-  const request = useListData<{ data: Customer[]; meta: { total: number } }>(
-    'customers',
-    { keepPreviousData: true, scopes: [CUSTOMERS_SCOPE] },
-  );
-
-  const listState = resolveListState(
-    {
-      data: request.data,
-      error: request.error,
-      isPending: request.loading && !request.data,
-    },
-    request.data?.data.length ?? 0,
-    false,
-  );
-  const rows = listStateShowsData(listState) ? request.data?.data : undefined;
-
-  const columns = useMemo<ColumnDef<Customer>[]>(
-    () => [
-      { accessorKey: 'code', header: t('customers.fields.code') },
-      { accessorKey: 'name', header: t('customers.fields.name') },
-      { accessorKey: 'status', header: t('customers.fields.status') },
-      {
-        accessorKey: 'email',
-        header: t('customers.fields.email'),
-        cell: ({ row }) => row.original.email ?? '—',
-      },
-    ],
-    [t],
-  );
-
-  return (
-    <PageContainer>
-      <PageHeader
-        title={t('customers.title')}
-        description={t('customers.description')}
-        actions={
-          canCreate ? (
-            <Button
-              nativeButton={false}
-              render={<Link to={{ pathname: 'new', search: location.search }} />}
-            >
-              <PlusIcon data-icon='inline-start' />
-              {t('customers.create.action')}
-            </Button>
-          ) : undefined
-        }
-      />
-      <DataTable
-        columns={columns}
-        data={rows ?? []}
-        listState={listState}
-        onRetry={request.reload}
-      />
-      <Outlet />
-    </PageContainer>
-  );
-}
-```
-
-新建子路由弹窗 `client/pages/customers/create-dialog.tsx`，使用 `RouteDialog`、`FeedbackForm`、`PendingButton` 与 `useSubmission`（自动管理 `Idempotency-Key` 并在重试时复用同一个键）：
-
-```tsx
-import {
-  useApiClient,
-  useSubmission,
-  useToaster,
-} from '@nocobase/app-client';
-import { useAuthentication } from '@nocobase/app-plugin-authentication/client';
-import { useTranslation } from '@nocobase/i18n/client';
-import { useId, useState, type ReactElement } from 'react';
-import { useForm } from 'react-hook-form';
-import { useLocation, useNavigate } from 'react-router';
-import { FeedbackForm } from '#components/feedback-form';
-import { PendingButton } from '#components/pending-button';
-import { RouteDialog } from '#components/route-dialog';
-import { useRouteOverlay } from '#components/use-route-overlay';
-import { Button } from '#components/ui/button';
-import { Field, FieldGroup, FieldLabel } from '#components/ui/field';
-import { Input } from '#components/ui/input';
-import { announceDataChange } from '#hooks/use-data-changes';
-import { CUSTOMERS_SCOPE, type Customer } from './index.js';
-
-interface CustomerFormValues {
-  code: string;
-  name: string;
-  email: string;
-}
-
-const INITIAL_VALUES: CustomerFormValues = { code: '', name: '', email: '' };
-
-export default function CreateCustomerDialog(): ReactElement {
-  const { t } = useTranslation();
-  const api = useApiClient();
-  const toaster = useToaster();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { close } = useRouteOverlay();
-  const { session } = useAuthentication();
-  const formId = useId();
-  const submission = useSubmission({
-    scope: `${session?.user.id}:customers:new`,
-  });
-  const form = useForm<CustomerFormValues>({ defaultValues: INITIAL_VALUES });
-  const [error, setError] = useState<unknown>();
-
-  const handleSubmit = async () => {
-    setError(undefined);
-    try {
-      const result = await submission.run(
-        form.getValues(),
-        async (key, signal, values) =>
-          api.request<{ data: Customer }>({
-            path: 'customers',
-            method: 'POST',
-            headers: { 'Idempotency-Key': key },
-            signal,
-            json: {
-              code: values.code.trim(),
-              name: values.name.trim(),
-              email: values.email.trim() || null,
+        // 站内信放在 afterCommit 中发送，避免事务回滚仍发出误通知
+        tx.afterCommit(() =>
+          notification.send({
+            idempotencyKey: `order-approval:${id}:${nextStatus}`,
+            source: { type: 'sales.order', referenceId: id },
+            messages: {
+              inbox: {
+                to: String(current.ownerId),
+                title: `Order ${current.orderNo} ${nextStatus}`,
+                body: `Order ${current.orderNo} status changed to ${nextStatus}.`,
+                target: { type: 'route', path: `/orders/${id}` },
+              },
             },
           }),
-      );
-      if (!result) return;
-      announceDataChange({ scopes: [CUSTOMERS_SCOPE] });
-      toaster.show({
-        type: 'success',
-        title: t('customers.create.success', { name: result.data.name }),
+        );
+        return record;
       });
-      await navigate({ pathname: '..', search: location.search });
-    } catch (failure) {
-      setError(failure);
-    }
-  };
 
-  return (
-    <RouteDialog
-      title={t('customers.create.title')}
-      className='sm:max-w-lg'
-      footer={
-        <>
-          <Button
-            variant='outline'
-            disabled={submission.submitting}
-            onClick={() => void close()}
-          >
-            {t('actions.cancel')}
-          </Button>
-          <PendingButton
-            type='submit'
-            form={formId}
-            busy={submission.submitting}
-            pendingLabel={t('customers.create.saving')}
-            disabled={!session}
-          >
-            {t('customers.create.submit')}
-          </PendingButton>
-        </>
-      }
-    >
-      <FeedbackForm
-        id={formId}
-        values={form.getValues}
-        savedValues={INITIAL_VALUES}
-        error={error}
-        onSubmit={(event) => {
-          event.preventDefault();
-          void handleSubmit();
-        }}
-      >
-        <FieldGroup>
-          <Field>
-            <FieldLabel htmlFor={`${formId}-code`}>
-              {t('customers.fields.code')}
-            </FieldLabel>
-            <Input id={`${formId}-code`} required {...form.register('code')} />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor={`${formId}-name`}>
-              {t('customers.fields.name')}
-            </FieldLabel>
-            <Input id={`${formId}-name`} required {...form.register('name')} />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor={`${formId}-email`}>
-              {t('customers.fields.email')}
-            </FieldLabel>
-            <Input id={`${formId}-email`} type='email' {...form.register('email')} />
-          </Field>
-        </FieldGroup>
-      </FeedbackForm>
-    </RouteDialog>
+      return c.json({ data: updated });
+    },
   );
+
+  return router;
+});
+```
+
+这段代码体现了 NocoBase 3 服务端开发的四条核心约定：
+
+1. **容器解析一次、复用全程**：`db`、`auth`、`authz`、`notification` 在路由工厂初始化时从 `app.container` 解析，不在每个请求里重复解析。
+2. **先鉴权、再校验**：`authz.guard(...)` 挂在 `describeRoute()` 与 `apiValidator()` 之前，无权请求直接返回 `403`；处理器内通过 `c.var.authz.policy(...)` 取出 `RepositoryPolicy`，列表与 `count()` 共用同一份策略。
+3. **写操作校验状态前置条件**：`updateOne` 的 `filter` 带上 `status: 'pending'`，防止并发重复审批。
+4. **副作用延后到 `afterCommit`**：站内信通过 `notificationServiceToken` 投递到内置 `inbox` 通道，使用 `idempotencyKey` 防重，并附带不含部署前缀的 `target.path` 供前端点击直达。
+
+更多细节见[HTTP 路由与接口](../server/routes.md)、[Repository 读写](../database/repositories.md)、[事务与后置回调](../database/transactions.md)与[通知](../server/notifications.md)。
+
+## 前端页面、菜单与权限显隐
+
+前端只需要两步就能把页面挂进应用外壳并接通权限控制。
+
+第一步，在 `client/routes.ts` 的 `defineAppRoutes([...])` 中追加订单路由，直接复用 `shared/access.ts` 中的 `ORDERS_PAGE`：
+
+```ts
+import { ORDERS_PAGE } from '../shared/access.js';
+
+{
+  name: 'orders',
+  path: '/orders',
+  auth: 'required',
+  authz: ORDERS_PAGE,
+  navigation: { title: 'navigation.orders', icon: ShoppingCart },
+  componentLoader: () => import('./pages/orders/index.js'),
 }
 ```
 
-### 补齐多语言文案
+- `navigation` 决定左侧主菜单的标题和图标；
+- `authz: ORDERS_PAGE` 让前端路由守卫自动裁剪菜单，并将该页面纳入 **角色与权限 › 页面访问**；
+- `path` 不写部署前缀 `/main`，运行时会自动补齐。
 
-分别更新以下 4 个语言文件（不要修改 `client/locales/system/`）：
+第二步，在 `client/pages/orders/index.tsx` 中通过 `useApiClient()` 调接口，通过 `useCan()` 控制操作按钮显隐：
 
-- **`client/locales/en-US.ts`**（`zh-CN.ts` 同步补充对应中文）：扩展 `navigation` 时**先展开 `...systemEnUS.navigation`**（直接覆盖会丢失系统默认菜单项），再新增 `customers` 分组：
+```tsx
+import { useApiClient } from '@nocobase/app-client';
+import { useCan } from '@nocobase/app-plugin-authorization/client';
+import { ORDERS_APPROVE, ORDERS_CREATE } from '../../shared/access.js';
 
-  ```ts
-  const enUS = {
-    ...systemEnUS,
-    ...fileUi,
-    navigation: {
-      ...systemEnUS.navigation,
-      customers: 'Customers',
-    },
-    customers: {
-      title: 'Customers',
-      description: 'Manage customer accounts and contact details.',
-      fields: {
-        code: 'Code',
-        name: 'Name',
-        status: 'Status',
-        email: 'Email',
-      },
-      create: {
-        action: 'New customer',
-        title: 'Create customer',
-        submit: 'Create',
-        saving: 'Creating...',
-        success: 'Created {{name}}',
-      },
-    },
-  };
-  ```
+const api = useApiClient();
+const canCreate = useCan(ORDERS_CREATE);
+const canApprove = useCan(ORDERS_APPROVE);
 
-- **`server/locales/en-US.ts`**（`zh-CN.ts` 同步补充对应中文）：补充权限目录引用的文案键。其余服务端语种受 `AppServerResource` 类型约束，漏键会在 `pnpm typecheck` 阶段直接报错：
-
-  ```ts
-  const enUS = {
-    customers: {
-      title: 'Customers',
-      actions: {
-        view: 'View customers',
-        create: 'Create customers',
-      },
-    },
-  };
-  ```
-
-## 4. 暴露给应用 CLI 与 MCP
-
-在 NocoBase 3 中，**应用 CLI 与 MCP 服务器共享同一套路由元数据**，无需为两者各自再写一套适配层。
-
-### 声明 CLI 命令元数据
-
-回顾第 2 步 `server/routes/customers.ts` 的两个路由，我们已经加入了三处声明：
-
-1. `auth.required({ scopedKeys: true })`：允许使用受限 API 密钥调用（默认 `false` 仅允许浏览器会话）；
-2. `security: [{ cookieAuth: [] }, { apiKeyAuth: [] }, { runToken: [] }]`：允许浏览器会话、API 密钥和在线 Agent 运行令牌；
-3. `...cliRoute({ command: 'customers list', action: 'customers/view' })`：将路由注册到 `/api/cli/manifest` 清单与 `/api/mcp` 工具目录。
-
-如果某条路由不希望被应用 CLI 或 MCP 暴露，在 `describeRoute` 中展开 `...cliRoute(false)`，或将对应权限操作标记为 `humanOnly` 即可自动排除。
-
-### 通过 CLI 与 MCP 验证调用
-
-启动开发服务后，可以通过两条路径直接验证：
-
-- **验证应用 CLI**：
-  1. 确认 `GET /main/api/cli/manifest` 返回的 `commands` 中包含 `customers:list` 与 `customers:create`；
-  2. 如果 `package.json` 已配置 `nocobase.cli`，运行 `pnpm nocobase cli link` 并在登录或配置受限 API 密钥后执行 `<bin> customers list --json`，检查返回与当前用户角色、行级数据范围一致。
-- **验证 MCP**：
-  1. 在系统设置或配置中开启 `agents.mcp`；
-  2. 为具有 `customers/view` 和 `agents.mcpClient/use` 权限的账号创建受限 API 密钥；
-  3. 外部 MCP 客户端连接应用 `/main/api/mcp` 后，即可自动发现并调用 `customers list` / `customers create`，且全程受同一套权限与行级策略约束。
-
-详细配置见[应用 CLI](../cli/app-cli.md) 与 [MCP 服务](../cli/app-cli.md)。
-
-## 5. 编写测试并运行完整校验
-
-不要把“页面能打开”等同于功能正确。新功能需要补齐迁移、接口权限与前端页面三层测试。
-
-### 迁移、接口与页面测试
-
-1. **迁移升降级测试**（`tests/database/customers-migration.test.ts`）：使用 `@nocobase/app-testing/server` 的 `describeMigration` 验证 `up()` 建表与 `down()` 清理：
-
-   ```ts
-   import path from 'node:path';
-   import { describeMigration } from '@nocobase/app-testing/server';
-
-   describeMigration('202612180001_create_customers', {
-     sources: [
-       {
-         packageName: 'customers-test',
-         directory: path.resolve(
-           import.meta.dirname,
-           '../../database/main/migrations',
-         ),
-       },
-     ],
-     up: async ({ expectCollection }) => {
-       await expectCollection('customers').toHaveField('code', {
-         type: 'string',
-         nullable: false,
-       });
-       await expectCollection('customers').toHaveField('status', {
-         type: 'string',
-         nullable: false,
-       });
-     },
-     down: async ({ expectCollection }) => {
-       await expectCollection('customers').not.toExist();
-     },
-   });
-   ```
-
-2. **接口与权限矩阵测试**（`tests/server/customers.test.ts`）：使用 `createAppTest` 启动隔离数据库实例，至少覆盖匿名 `401`、仅有页面权限无操作权限 `403`、仅 `view` 权限可读不可写、重复 `code` 返回 `409 ALREADY_EXISTS`、`Idempotency-Key` 重放，以及 `/cli/manifest` 中可见命令：
-
-   ```ts
-   import { randomUUID } from 'node:crypto';
-   import {
-     DEFAULT_ADMIN_CREDENTIALS,
-     signIn,
-   } from '@nocobase/app-plugin-authentication/testing';
-   import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
-   import { pageAccess } from '@nocobase/authorization/core';
-   import { definePermissionSet } from '@nocobase/authorization/permission-sets';
-   import { createAppTest } from '@nocobase/app-testing/server';
-   import { expect } from 'vitest';
-   import { createStandaloneServer } from '../../server/standalone.js';
-
-   const test = createAppTest({
-     createServer: createStandaloneServer,
-     connections: ['main'],
-     config: {
-       app: { publicOrigin: 'http://localhost' },
-       auth: {
-         secret: 'test-auth-secret-at-least-32-characters',
-         trustedOrigins: ['http://localhost'],
-         emailAndPassword: { disableSignUp: false },
-       },
-     },
-   });
-
-   test('enforces customers permissions, uniqueness and idempotency', async ({
-     app,
-     testApp,
-     request,
-   }) => {
-     expect((await request('/customers')).status).toBe(401);
-
-     // 仅有页面访问权限而无操作权限时，调用业务接口必须返回 403
-     const member = {
-       email: 'sales-member@example.test',
-       password: 'test-member-password',
-       name: 'Sales Member',
-     };
-     await request('/auth/sign-up/email', {
-       method: 'POST',
-       headers: {
-         'content-type': 'application/json',
-         origin: 'http://localhost',
-       },
-       body: JSON.stringify(member),
-     });
-     const memberSession = await signIn(testApp, member);
-     const sets = app.container.resolve(authorizationToken).permissionSets;
-     const pageOnly = definePermissionSet('customers-page-only')
-       .grant(pageAccess('customers'))
-       .build();
-     await sets.create(pageOnly);
-     await sets.assign({
-       permissionSet: pageOnly.key,
-       subject: { type: 'user', id: memberSession.user.id },
-     });
-     expect((await memberSession.fetch('/customers')).status).toBe(403);
-
-     const admin = await signIn(testApp, DEFAULT_ADMIN_CREDENTIALS);
-     const key = `${Date.now()}.${randomUUID()}`;
-     const payload = { code: 'C-2001', name: 'Contoso Ltd' };
-
-     const first = await admin.fetch('/customers', {
-       method: 'POST',
-       headers: {
-         'content-type': 'application/json',
-         origin: 'http://localhost',
-         'Idempotency-Key': key,
-       },
-       body: JSON.stringify(payload),
-     });
-     expect(first.status).toBe(200);
-
-     // 相同 Idempotency-Key 重试返回首次结果，不触发唯一键冲突
-     const replay = await admin.fetch('/customers', {
-       method: 'POST',
-       headers: {
-         'content-type': 'application/json',
-         origin: 'http://localhost',
-         'Idempotency-Key': key,
-       },
-       body: JSON.stringify(payload),
-     });
-     expect(replay.status).toBe(200);
-     expect(replay.headers.get('Idempotency-Replayed')).toBe('true');
-
-     // 新 Key 使用重复 code 返回 409
-     const duplicate = await admin.fetch('/customers', {
-       method: 'POST',
-       headers: {
-         'content-type': 'application/json',
-         origin: 'http://localhost',
-         'Idempotency-Key': `${Date.now()}.${randomUUID()}`,
-       },
-       body: JSON.stringify(payload),
-     });
-     expect(duplicate.status).toBe(409);
-
-     // 验证 cli/manifest 已自动收录声明的命令
-     const manifest = await admin.fetch('/cli/manifest');
-     expect(await manifest.json()).toMatchObject({
-       data: {
-         commands: expect.arrayContaining([
-           expect.objectContaining({
-             id: 'customers:list',
-             action: 'customers/view',
-           }),
-         ]),
-       },
-     });
-   });
-   ```
-
-3. **前端页面测试**（`tests/client/customers-page.test.tsx`）：参考模板自带的 `tests/client/page-harness.test.tsx`，使用 `@nocobase/app-testing/client` 的 `renderWithApp` 与 `answerApi`，验证有/无 `customers/create` 权限时新建按钮的显隐、列表渲染与报错重试。
-
-同时，在模板自带的 `tests/client/client-routes.test.ts` 中补上新增页面路由对应的权限声明。
-
-### 运行静态与契约检查
-
-在项目根目录依次运行专题校验与全量门禁：
-
-```bash
-pnpm nocobase authorization check
-pnpm nocobase openapi check
-pnpm nocobase locales check
-pnpm check
+// 请求路径相对 /api，无需硬编码 /main/api
+const list = await api.get<{ data: OrderRow[]; meta: { total: number } }>('orders', {
+  params: { status, branch, q },
+});
+await api.post(`orders/${order.id}/approve`, { decision: 'approved' });
 ```
 
-`pnpm check` 会串行执行依赖检查（`check:packages`）、OpenAPI 校验、Oxlint + UI 规范检查（`lint`）、格式检查、类型检查、全部 Vitest 测试（含模板内置的 `authorization-assignment-safety.test.ts` 安全守卫）与生产构建。
+`useCan()` 在加载中或失败时默认返回 `can: false`（fail-closed），确保销售代表界面不露出审批按钮；前端隐藏只是体验层控制，真正的安全防线仍由服务端接口的 `authz.guard()` 与 `withPolicy()` 兜底。详细写法见[页面与菜单](../client/pages-and-menus.md)、[客户端认证与授权](../client/auth.md)与[接口请求](../client/api-requests.md)。
 
-## 结果验证
+## 多语言与验证测试
 
-启动开发服务 `pnpm dev` 并打开应用（如 `http://127.0.0.1:13000/main/`）：
+- **多语言文案**：菜单标题（`navigation.orders`）、资源操作标题与状态文案写在 `client/locales/en-US.ts` 与 `client/locales/zh-CN.ts`（不改 `client/locales/system/`）。
+- **测试重点**：在 `tests/server/orders.test.ts` 中使用真实测试数据库，分别用**销售代表**与**销售经理**两个普通账号（而非 root 管理员）覆盖四类场景：未登录返回 `401`、销售代表只看到本人订单且调审批接口返回 `403`、销售经理审批后状态变为 `approved` 且生成站内信、重复审批已通过的订单返回 `400 FAILED_PRECONDITION`。
+- **日常校验命令**：
+  ```bash
+  pnpm nocobase db apply              # 应用迁移并刷新 collections 缓存
+  pnpm nocobase authorization check   # 静态校验页面、资源与守卫声明
+  pnpm nocobase openapi check         # 校验路由 describeRoute 与 Schema 声明
+  pnpm test tests/server/orders.test.ts
+  pnpm check                          # 提交前运行完整门禁
+  ```
 
-1. 使用管理员登录后，左侧导航栏出现 **Customers** 入口，进入后可见示例客户 `Acme Corp` 与 `Northwind Traders`。
-2. 点击新建打开 `/customers/new` 弹窗，提交新客户后列表自动刷新；使用重复 `code` 提交时返回错误提示而非 500。
-3. 打开 **系统设置 › 角色与权限**，可在业务操作中看到 **Customers**（`view` / `create`）及其数据范围配置；将普通用户授予不同角色后，页面入口、按钮显隐与接口返回均符合预期。
-
-**完成的标志**：上述界面与权限验证全部通过，且 `pnpm nocobase authorization check`、`pnpm nocobase locales check` 与 `pnpm check` 均以退出码 `0` 通过。
+完整测试辅助工具见[测试与检查](../testing.md)。
 
 ## 下一步
 
-- 系统掌握避坑红线与工程约定：[最佳实践](project-structure.md)
-- 了解如何让 Coding Agent 稳定遵循这些契约：[Agent 协作开发](project-structure.md)
-- 深入单项能力：查阅[数据库迁移](../database/migrations.md)、[服务端路由](../server/routes.md)、[权限接入](../server/authorization.md)
+看清一条完整功能的前后端脉络后，按需深入各层专题：
+
+- 数据建模与读写：[建表与迁移](../database/migrations.md) · [Repository 读写](../database/repositories.md)
+- 服务端架构：[服务与容器](../server/services-and-container.md) · [HTTP 路由与接口](../server/routes.md) · [授权](../server/authorization.md)
+- 前端开发：[页面与菜单](../client/pages-and-menus.md) · [认证与授权](../client/auth.md) · [接口请求](../client/api-requests.md)

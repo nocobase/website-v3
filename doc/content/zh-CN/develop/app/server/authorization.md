@@ -1,81 +1,97 @@
 ---
 title: 授权
-metaDescription: 为 NocoBase 3 接口接入登录认证、声明业务操作与行级 Repository 策略，配置 scopedKeys、humanOnly、内置 Agent 的 runToken 与退出声明，并用 authorization check 验证。
+metaDescription: 掌握 NocoBase 3 统一权限架构：页面权限与操作权限二维模型、authz.resources.define 三档注册、authz.guard 与 RepositoryPolicy 数据策略、四层数据规则、API 密钥与应用内 Agent 风险分级，以及静态检查与验证。
 ---
 
-Customer Access 示例中，销售可以维护自己负责的客户，并为自己的订单更换客户；只读销售只能查看。接口使用真实的认证、授权和数据库，页面沿用默认模板的 shadcn 组件与用户、角色管理。完整源码和启动步骤见[示例源码与运行](#示例源码与运行)。
+NocoBase 3 的权限体系由内核包 `@nocobase/authorization` 与预装插件 `@nocobase/app-plugin-authorization` 共同提供：前端用**页面权限**控制菜单与 URL 访问，服务端用**操作权限**统一控制接口、按钮与行级/字段级数据范围。身份认证与账号管理见[认证](authentication.md)。
 
-## 认证、操作权限与数据范围的职责
+## 核心模型与身份边界
 
-认证确认调用者的身份，操作权限决定能否执行业务操作，数据策略决定这次操作能访问哪些记录、读写哪些字段。
+### 页面权限与操作权限
 
-| 检查 | 接入方式 | 拒绝时的结果 |
-| --- | --- | --- |
-| 身份认证 | `authenticationToken` 的 `auth.required()` | 未登录返回 `401` |
-| 操作权限 | `authz.guard(check)` 或 `c.get('authz').authorize(...)` | 无操作权限返回 `403` |
-| 记录与字段范围 | 把决策中的 `RepositoryPolicy` 绑定到 Repository | 范围外记录不可访问，未声明的字段不可读写 |
+整个平台收敛为两个基础概念，均由同构包 `@nocobase/authorization/core` 导出辅助函数构造：
 
-页面权限和按钮可见性帮助用户找到可用功能。接口仍需独立执行上述检查；隐藏按钮不能阻止直接请求。
+- **页面权限（`pageAccess(pageId)`）**：生成 `{ resource: { type: 'page', id }, action: 'access' }`，只控制**人在浏览器中**能否看到菜单、打开页面 URL。页面权限天然为 `humanOnly`，API 密钥与应用内 Agent 永远不持有、也不校验页面权限。
+- **操作权限（`actionAccess(resourceId, action)`）**：生成 `{ resource: { type: 'resource', id }, action }`，统一覆盖业务操作、系统设置管理和扩展区域操作，不再区分旧版的 `settings`、`composite` 或插件私有 `type`。
 
-## 在接口中接入认证
+所有服务端资源通过单一事实源 `authz.resources.define(...)` 注册，用三个正交属性描述差异：
 
-### 要求登录与获取当前用户
+1. **归属区域（`surface`）**：默认为 `'app'`（主应用业务），系统设置使用 `'settings'`，独立容器插件可通过 `authz.surfaces.register(...)` 注册自定义区域（如多门户的 `portalSurface(portalId)`）。
+2. **数据绑定（`collection` / `collections`）**：不绑定为纯布尔开关；单表绑定自动启用行级范围；多表槽位支持跨表复合策略与字段/关联细控。
+3. **风险分级（`risk`）**：`'sensitive'` 与 `'high'` 标记高敏或高危操作，用于约束角色、API 密钥与 Agent 的默认勾选和二次确认行为。
 
-默认模板已经注册认证插件。在应用路由中解析 `authenticationToken`，将 `auth.required()` 挂载到业务路径，然后从 `c.get('auth')` 取得已验证的会话。创建客户时，使用会话的用户 ID 写入 `ownerId`，不接受客户端指定所有者。
+### 三类身份的权限交集
+
+底层操作目录只有一份，三类调用身份按权限交集逐层收窄：
+
+| 身份 | 页面权限（`page`） | `risk: 'sensitive'` | `risk: 'high'` | 其余操作权限 | 行级数据范围 |
+| --- | --- | --- | --- | --- | --- |
+| **人（角色）** | 可配 | 可配（全选/模板不自动勾） | 可配（需确认） | 可配 | 四层数据规则 |
+| **个人 API 密钥** | 不可持有 | 与我一致时继承；自定义时可按名勾选 | 与我一致时继承；自定义时按名勾选并确认 | 与持有者角色取交集 | 沿用持有者，可按记录再收窄 |
+| **系统 API 密钥** | 不可持有 | 可按名勾选（不含个人相对范围） | 可按名勾选并确认 | 显式勾选集合 | 按服务身份计算，可按记录收窄 |
+| **应用内 Agent** | 不可持有 | 按名勾选后可用 | 跟随用户时排除；按名授予后可用 | 当前对话人 ∩ Agent 允许集（叠加调用密钥） | 动态沿用当前对话人的行级范围 |
+
+> [!NOTE]
+> 通过 `/device` 浏览器授权登录的 CLI 拿到的是本人的用户会话，按「人」鉴权；外部工具持 API 密钥调用则按 API 密钥鉴权。
+
+## 声明资源与业务操作
+
+### 共享权限标识
+
+先在无副作用的共享文件 `shared/access.ts` 中集中声明页面与操作常量，供 `client/`、`server/` 与 `database/seeds/` 共同导入，避免魔法字符串漂移：
 
 ```ts
-import { authenticationToken } from '@nocobase/app-plugin-authentication';
+import { actionAccess, pageAccess } from '@nocobase/authorization/core';
 
-const auth = app.container.resolve(authenticationToken);
-// 在 required() 之后的请求处理器中：
-const ownerId = c.get('auth')!.user.id;
+export const ORDERS_PAGE = pageAccess('sales.orders');
+export const ORDERS_VIEW = actionAccess('orders', 'view');
+export const ORDERS_CREATE = actionAccess('orders', 'create');
+export const ORDERS_EDIT = actionAccess('orders', 'edit');
+export const ORDERS_APPROVE = actionAccess('orders', 'approve');
 ```
 
-未登录请求 `GET /api/customers` 返回 `401`；登录后还需要取得查看客户的操作权限。登录方式和会话配置属于 `server/config/auth.ts`，与业务接口分离。
+权限 ID 应保持稳定，不随 URL、显示文案或组件名变化；一旦持久化到角色授权中，改名需要同步写数据迁移。
 
-查看源码：[业务路由][routes]、[认证配置][auth-config]。
+### 三档资源注册
 
-### 挂载认证与授权中间件
+在服务端 `ServiceProvider.boot()` 中解析 `authorizationToken`，按业务复杂度选择三档之一调用 `authz.resources.define(...)`（不要在同一资源上混用 `collection` 与 `collections` / `scopes`）：
 
-路由工厂接收应用实例。`authz.middleware()` 在认证之后为当前请求建立授权上下文；`AuthEnv & AuthorizationEnv` 为 Hono 的上下文变量提供类型。
+**1. 纯布尔开关（无数据表）**：适用于系统配置、索引重建等无需行级范围的操作。
 
 ```ts
-import { Hono } from 'hono';
-import type { AuthEnv } from '@nocobase/app-plugin-authentication';
-import {
-  authorizationToken,
-  type AuthorizationEnv,
-} from '@nocobase/app-plugin-authorization/server';
+import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
 
-const router = new Hono<AuthEnv & AuthorizationEnv>();
-const authz = app.container.resolve(authorizationToken);
-for (const path of ['/customers', '/customers/*', '/orders', '/orders/*']) {
-  router.use(path, auth.required(), authz.middleware());
-}
+const authz = this.app.container.resolve(authorizationToken);
+const label = (key: string) => ({ key, ns: 'my-app' });
+
+authz.resources.define({
+  id: 'search.index',
+  surface: 'settings',
+  title: label('search.title'),
+  usedOn: ['settings.search'],
+  actions: {
+    read: { title: label('search.read'), defaultFor: ['settings.search'] },
+    rebuild: { title: label('search.rebuild'), requires: ['read'], risk: 'sensitive' },
+  },
+});
 ```
 
-中间件仅覆盖本模块的路径，避免影响登录等其他入口。每个请求使用自己的授权上下文，不把用户或决策保存在模块变量中。`describeRoute()` 中的 `security` 仅用于文档声明凭证，不代替认证中间件。
-
-查看源码：[路由及注册入口][routes]。路由类型与注册方式见[HTTP 路由与接口](routes.md)。
-
-## 声明业务操作
-
-### 注册资源目录与数据库访问能力
-
-现代 NocoBase 3 应用在 `Provider.boot()` 中通过 `authz.resources.define()` 注册业务和设置资源，并在 `shared/access.ts` 中共享来自 `@nocobase/authorization/core` 的 `pageAccess(pageId)` 与 `actionAccess(resourceId, action)` 常量：
+**2. 单表自动绑定（80% 业务场景）**：填写 `collection` 后自动注册数据库表并启用行级范围。动词默认映射为：`view`/`read` → `read`、`create` → `create`、`delete` → `delete`、`edit` 与其他领域动词 → `update`（可用 `on` 覆盖）。
 
 ```ts
 authz.resources.define({
   id: 'orders',
   title: label('orders.title'),
-  collection: 'orders',
   usedOn: ['sales.orders'],
+  collection: 'orders',
+  recordAccess: ['recordsIOwn', 'allRecords', 'customFilter'],
   actions: {
-    view: { title: label('orders.view'), defaultFor: ['sales.orders'] },
+    view: { title: label('orders.view'), defaultFor: ['sales.orders'], agentDefault: true },
     create: { title: label('orders.create'), requires: ['view'] },
     edit: { title: label('orders.edit'), requires: ['view'] },
     approve: {
       title: label('orders.approve'),
+      requires: ['view'],
       on: 'update',
       risk: 'sensitive',
     },
@@ -83,333 +99,268 @@ authz.resources.define({
 });
 ```
 
-默认 `surface` 为 `'app'`，管理设置资源使用 `'settings'`，门户自有资源使用 `portalSurface(id)`。对于 `defineRepositoryApiRoutes` 暴露的标准数据接口，可通过 `authz.database.authorizeRepository({ repository, resource, actions })` 直接把仓储方法绑定到业务操作。
-
-在 Customer Access 示例中，`defineDatabasePermission()` 声明字段级数据访问能力，`defineCompositeResource()` 将它们组合成可授权的业务操作：
+**3. 多表命名槽位（跨表或字段/关联细控）**：用 `collections` 定义槽位映射，每个动作通过 `scopes` 显式声明槽位、数据库操作、`fields` 与 `relations`，并用 `objectSlot` 指明 API 密钥按对象限权时对应的主槽位。
 
 ```ts
-import { defineDatabasePermission } from '@nocobase/app-plugin-authorization/server';
-import { defineCompositeResource } from '@nocobase/authorization/core';
+authz.resources.define({
+  id: 'sales.quotes',
+  title: label('quotes.title'),
+  usedOn: ['sales.quotes'],
+  collections: { quote: 'quotes', project: 'projects' },
+  objectSlot: 'quote',
+  actions: {
+    submit: {
+      title: label('quotes.submit'),
+      scopes: [
+        { slot: 'quote', on: 'update', fields: ['status'] },
+        { slot: 'project', on: 'read', fields: ['id', 'region'] },
+      ],
+    },
+  },
+});
+```
 
-const customers = defineDatabasePermission((p) =>
-  p.collection('accessCustomers')
-    .read(['id', 'name', 'email', 'notes', 'ownerId']),
+### 归属区域、关联页面与风险分级
+
+- **`surface`**：省略时为 `'app'`；系统设置填 `'settings'`；门户等扩展容器使用对应扩展区域（如 `portalSurface(id)`）。
+- **`usedOn`**：将操作卡片关联到对应页面 ID，用于编辑器排布与「开了页面却没勾基础查看」的防呆提示（不会自动授权）。仅借位合卡的策略资源可写 `{ page: 'settings.apiKeys', linkPage: false }`，避免误报未开页。
+- **`requires` 与 `defaultFor`**：`requires` 声明同资源内动作前置依赖（不得成环）；`defaultFor` 声明在界面勾选某页面时联动建议的默认查看动作。
+- **`risk` 与 `humanOnly`**：`humanOnly` 仅保留给页面权限（`page:*`）；危险或敏感操作应使用 `risk: 'sensitive'` 或 `risk: 'high'`，避免全选和模板误勾，同时保留按名显式授权给 API 密钥或 Agent 的能力。
+- **`agentDefault`**：标记为 `true` 时，应用内 Agent 默认可继承该业务动作（仅限合适且非高危的常规业务操作）。
+
+### 标准动作命名约定
+
+- **页面入口（`page`）**：固定为 `access`。
+- **列表 / 数据表型资源**（主应用、门户及列表型系统设置，如 `users`、`authorization.roles`）：统一使用 `view`、`create`、`edit`、`delete` 及小驼峰领域动词（如 `approve`、`assignRole`、`resetPassword`）。
+- **非列表配置 / 开关型系统设置**：统一使用 `read`、`manage` 及必要的独立运维动词（如 `export`、`rebuild`、`install`）。
+
+## 接口鉴权与数据策略
+
+### 路由守卫与上下文方法
+
+在 Hono 路由上先挂载认证中间件，再挂载 `authz.guard(check)`，且**必须放在 `describeRoute()` 与 `apiValidator()` 之前**，确保无权请求在输入校验前直接返回 `403`。
+
+- 传单个权限标识：`authz.guard(ORDERS_VIEW)`。
+- 传数组表示 OR（满足任一即可）：`authz.guard([ORDERS_VIEW, ORDERS_APPROVE])`；需要 AND 时连续挂载多个 `authz.guard(...)`。
+- 若处理器不使用 `authz.guard()`，需显式挂载 `authz.middleware()` 后再读取 `c.var.authz`。
+
+处理器内通过 `const ctx = c.var.authz`（后台任务中通过 `authz.for(identity)`）执行鉴权：
+
+| 方法 | 用途 |
+| --- | --- |
+| `ctx.can(check)` | 检查功能是否可用（布尔值），不能用来判断单条记录是否在范围内 |
+| `ctx.require(check)` | 强制校验无表开关操作，未通过抛出 `AuthorizationDeniedError`（`403`） |
+| `ctx.policy(check)` | 生成单表 `RepositoryPolicy`（写操作自动把 `read` 对齐到当前动作范围，并折入密钥对象限制） |
+| `ctx.policies(check)` | 按槽位名返回 `{ [slot]: RepositoryPolicy }`，用于多表操作 |
+| `ctx.snapshot()` | 生成前端权限快照，绝不能当作服务端行级策略执行 |
+
+### 单表与多表数据策略绑定
+
+授权层只产出 `RepositoryPolicy`，由业务代码将其绑定到 `db.repository()` 或事务连接 `tx.repository()`。切勿把策略缓存跨请求复用，也不要在捕获权限拒绝后回退到未绑定策略的 Repository。
+
+单表审批示例（列表查询与 `count()` 同样须共用同一份 `withPolicy(policy)`）：
+
+```ts
+router.use('/orders', auth.required({ scopedKeys: true }));
+router.use('/orders/*', auth.required({ scopedKeys: true }));
+
+router.post(
+  '/orders/:id/approve',
+  authz.guard(ORDERS_APPROVE),
+  describeRoute({ /* ... */ }),
+  apiValidator('json', ApproveBody),
+  async (c) => {
+    const policy = await c.var.authz.policy(ORDERS_APPROVE);
+    const orderId = c.req.param('id');
+
+    const record = await db.transaction(async (tx) => {
+      const orders = tx.repository<OrderRow>('orders').withPolicy(policy);
+      const current = await orders.findOne({ filter: { id: orderId } });
+      if (!current) {
+        throw new ApiError({ status: 'NOT_FOUND', reason: 'ORDER_NOT_FOUND', message: 'Order not found.' });
+      }
+      const { record: updated } = await orders.updateOne({
+        filter: { id: orderId, status: 'pending' },
+        values: { status: 'approved' },
+      });
+      return updated;
+    });
+
+    return c.json({ data: record });
+  },
 );
+```
 
-// 摘录自 accessResource，省略标题与其他操作。
-const resource = defineCompositeResource('customerAccess', (r) =>
-  r.action('editCustomer', (a) =>
-    a.grant('customers', customers.update(['name', 'email', 'notes'])),
+多表复合操作使用 `c.var.authz.policies(check)` 按槽位名解构，并在同一事务内分别绑定到对应表：
+
+```ts
+const { quote, project } = await c.var.authz.policies(QUOTES_SUBMIT);
+await db.transaction(async (tx) => {
+  const quotes = tx.repository<QuoteRow>('quotes').withPolicy(quote);
+  const projects = tx.repository<ProjectRow>('projects').withPolicy(project);
+  const draft = await quotes.findOne({ filter: { id: quoteId, status: 'draft' } });
+  if (!draft) throw quoteNotFound();
+  const parent = await projects.findOne({ filter: { id: draft.projectId } });
+  if (!parent) throw projectNotFound();
+  await quotes.updateOne({ filter: { id: draft.id, status: 'draft' }, values: { status: 'submitted' } });
+});
+```
+
+事务内每次获取 Repository 都必须重新 `.withPolicy(...)`；对于范围外记录，返回统一的 `404`（不泄露记录是否存在）。幂等重放请求也必须重新执行当前权限检查。
+
+### 通用 Repository 接口授权
+
+若使用 `defineRepositoryApiRoutes` 暴露单表标准 CRUD，通过 `authz.database.authorizeRepository(...)` 将各 CRUD 方法映射到已注册资源的动作，并继续保留路由自身的静态限制策略：
+
+```ts
+routes.use('*', auth.required({ scopedKeys: true }));
+routes.use(
+  '*',
+  authz.database.authorizeRepository({
+    repository: 'orders',
+    resource: ORDERS_VIEW.resource,
+    actions: {
+      findMany: 'view',
+      findOne: 'view',
+      count: 'view',
+      createOne: 'create',
+    },
+  }),
+);
+routes.route('/', await orderRoutes.createRouter(app));
+```
+
+系统表与安全表不要暴露到通用 Repository CRUD 路由。
+
+### 七类后端入口的隔离边界
+
+后端接口永远不校验 `type: 'page'`，且**系统设置管理面接口（`surface: 'settings'`）与业务面接口（`surface: 'app'` / 门户）不得共享 HTTP 路径、Schema 或权限标识**（仅可复用内部 Service）：
+
+| 入口类型 | 认证与会话要求 | 授权方式 |
+| --- | --- | --- |
+| **公开 / Webhook** | 无需登录 | 校验签名或一次性令牌，不读取隐式会话 |
+| **个人自助（`/api/me/*`）** | `auth.required()`；高敏账号操作加 `requireSignInSession()` | 严格按当前登录用户 ID 隔离；受策略控制的个人动作再验操作权 |
+| **系统设置管理面** | 按需启用 `auth.required({ scopedKeys: true })` | 独立 `surface: 'settings'` 资源 + `authz.guard(...)` + `risk` 分级 |
+| **业务操作接口** | `auth.required({ scopedKeys: true })` | `authz.guard(...)` + `ctx.policy()` / `ctx.policies()` 绑定 Repository |
+| **通用表 CRUD** | `auth.required({ scopedKeys: true })` | `authz.database.authorizeRepository(...)` |
+| **多门户业务接口** | 门户分发器统一认证 | 自动校验安装启用与门户总开关，再验 `portalSurface(id)` 资源与策略，见[门户权限与隔离](../../portal/permissions-and-isolation.md) |
+| **后台任务 / 队列** | 无 HTTP 会话 | 系统维护任务直跑；代用户执行时显式调用 `authz.for(identity)` 计算策略 |
+
+## 行级数据范围与数据规则
+
+### 四层规则叠加公式
+
+当角色持有某项带数据表的操作权限后，最终可访问的记录集合按如下公式计算：
+
+```text
+有效记录 = (默认访问 ∪ 角色范围 ∪ 共享规则) ∩ 限制规则 ∩ 密钥对象限制
+```
+
+- 默认访问、角色范围和共享规则都是**并集扩张**；因此宽泛的默认访问（例如 `allRecords`）无法靠缩小单个角色的范围来收窄。
+- 限制规则与 API 密钥的对象限制是**交集收窄**。
+- 没有任何正向范围时不会退化为全部记录，而是拒绝（`NO_RECORD_ACCESS`）或返回空集合；数据规则本身也不能凭空授予缺失的操作权限。
+
+### 内置与自定义记录范围
+
+内置记录范围包括 `allRecords`、`recordsIOwn`（默认按 `ownerId`）、`recordsICreated`（默认按 `createdById`）和 `customFilter`。
+
+当业务需要按部门、区域或父记录归属筛选时，在 `Provider.boot()` 中用 `defineRecordAccess` 注册自定义策略。依赖「当前用户身份」的解析器**必须调用 `.personal()`**，防止无用户主体的系统 API 密钥误获正向行范围：
+
+```ts
+import { defineRecordAccess } from '@nocobase/authorization/core';
+import { condition } from '@nocobase/app-plugin-authorization/server';
+
+authz.recordAccess.define(
+  defineRecordAccess('sales.myDepartment', (access) =>
+    access
+      .title({ key: 'scopes.myDepartment', ns: 'my-app' })
+      .personal()
+      .collections('orders')
+      .resolver(async ({ principal }) => {
+        if (principal.type !== 'user') return false;
+        const deptIds = await departmentsFor(principal.id);
+        return deptIds.length ? condition('departmentId', '$in', deptIds) : false;
+      }),
   ),
 );
 ```
 
-`read()` 限制返回字段，`create()` 和 `update()` 限制写入字段。`internalNote` 不在读取声明中，`ownerId` 不在更新声明中，销售既看不到内部备注，也无法通过篡改请求更换负责人。
+若需要同时覆盖「本人负责」和「本部门」，可使用 `@nocobase/app-plugin-authorization/server` 导出的 `anyScope([condition('ownerId', '$eq', principal.id), condition('departmentId', '$in', deptIds)])`。
 
-查看源码：[完整权限声明][permissions]。以只读销售登录 Customers，只能查看列表，不显示新建和编辑入口。
+### 接入可选数据规则插件
 
-![只读销售查看自己负责的客户，没有新建和编辑操作](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers-readonly.png)
+默认访问、共享规则与限制规则由三个独立插件提供，使用前需确认对应插件已注册并执行迁移：
 
-### 组合多个集合的权限
+- `@nocobase/app-plugin-authz-default-access`：为拥有该操作的角色设置基线默认访问范围。
+- `@nocobase/app-plugin-authz-sharing-rules`：向指定协作者、团队或部门额外共享记录。
+- `@nocobase/app-plugin-authz-restriction-rules`：施加必须满足的硬性交集限制（如保密记录隔离）。
 
-为订单更换客户时，必须同时有权修改订单和选择目标客户。`assignCustomer` 在一个操作中声明两组数据能力：
+## API 密钥与应用内 Agent
 
-```ts
-const orders = defineDatabasePermission((p) =>
-  p.collection('accessOrders').read(['id', 'number', 'customerId', 'ownerId']),
-);
+### 作用域密钥与对象级限权
 
-// 在同一个 customerAccess 资源中：
-.action('assignCustomer', (a) =>
-  a.grant('orders', orders.update(['customerId']))
-    .grant('customers', customers),
-)
-```
+- **路由开启**：允许作用域 API 密钥或 Agent 调用的接口须显式传入 `auth.required({ scopedKeys: true })`。浏览器协议步骤或个人安全设置接口继续使用 `@nocobase/app-plugin-api-keys/server` 的 `requireSignInSession()`。
+- **按对象限权**：需要支持在 API 密钥编辑器中按具体记录收窄范围时，通过 `authz.credentials.objectSources.add(...)` 注册记录选择器，并用 `await authz.for(identity).policy(ORDERS_VIEW)` 按签发者身份过滤候选项与总数，只返回最小 ID 与展示名称。多表资源须声明 `objectSlot`，否则在启用对象限权时会 fail-closed 拒绝。
 
-`orders` 和 `customers` 是角色配置中使用的范围键（在 `authz.resources.define()` 中对应多表 `collections` 与 `scopes` 的策略槽位）；授权结果 `conditions.database` 则以集合名 `accessOrders`、`accessCustomers` 为键。不要把二者混用，也不要拿 `viewCustomers` 的结果代替 `assignCustomer` 中的客户范围。
+### 应用内 Agent 准入与只读声明
 
-在 Orders 的行菜单选择 **Change customer**，候选列表调用受 `assignCustomer` 保护的 `/api/orders/customerOptions`，按该操作的客户范围分页查询。
-
-查看源码：[权限声明][permissions]、[关联选择页面][assignment]。
-
-### 注册业务操作与权限编辑器入口
-
-在 Provider 的 `boot()` 中注册集合、资源和权限分组，再把 Provider 加入 `server/providers/index.ts`。`CustomerAccessProvider` 还注册业务服务和“我负责的记录”策略。
-
-```ts
-const authz = this.app.container.resolve(authorizationToken);
-authz.database.collections.add({ name: 'accessCustomers', title: title('customers') });
-authz.database.collections.add({ name: 'accessOrders', title: title('orders') });
-const resource = authz.compositeResources.define(accessResource);
-authz.ui.sections.add({
-  name: 'customer-access', title: title('title'), parent: 'business',
-});
-authz.ui.place(resource, { section: 'customer-access' });
-```
-
-集合必须显式注册，数据库建表不等于自动参与授权。在复合工作区中，于 `client/pages/settings/permission-workspace.ts` 选入这些操作：
-
-```ts
-{
-  type: 'composite',
-  id: 'customerAccess',
-  actions: ['viewCustomers', 'createCustomer', 'editCustomer', 'viewOrders', 'assignCustomer'],
-  scopeTitles: {
-    accessCustomers: { key: 'access.customers' },
-    accessOrders: { key: 'access.orders' },
-  },
-  hiddenActionScopes: { createCustomer: ['customers'] },
-}
-```
-
-`hiddenActionScopes` 仅影响编辑器展示，不改变已存储的授权。在 `client/routes.ts` 注册模板准备好的 `settingsRoutes`，管理员即可在三标签页角色编辑器（**页面访问**、**业务操作**与**系统设置**）中管理权限。
-
-查看源码：[Provider][provider]、[权限编辑器配置][workspace]、[页面注册][client-routes]。
-
-## 在接口中检查操作权限
-
-### 获取授权决策与路由守卫
-
-对于通过 `authz.resources.define()` 注册的资源，在路由的认证中间件之后、`describeRoute()` 与 `apiValidator()` 之前挂载 `authz.guard(check)`，处理器内使用 `await c.var.authz.policy(check)`（单表）、`await c.var.authz.policies(check)`（多表槽位）或 `await c.var.authz.require(check)`（无数据表开关）获取策略。
-
-使用 `defineCompositeResource` 时，通过 `c.get('authz').authorize(...)` 获取完整决策：
-
-```ts
-const decision = await c.get('authz').authorize({
-  resource: { type: 'composite', id: 'customerAccess' },
-  action: 'assignCustomer',
-});
-const database = decision.conditions?.database;
-```
-
-`authorize()` 返回 `permit`、`deny` 或带条件的 `conditional`。带条件的允许必须落实到数据库策略；`can()` 仅用于前端可见性判断，不提供数据库策略。
-
-### 处理拒绝与缺失的数据策略
-
-```ts
-if (
-  decision.effect === 'deny' ||
-  !database?.accessOrders?.read ||
-  !database?.accessCustomers?.read
-) {
-  throw new ApiError({
-    status: 'PERMISSION_DENIED',
-    reason: 'CUSTOMER_ACCESS_DENIED',
-    domain: 'customer-access',
-    message: 'This operation is not allowed.',
-  });
-}
-```
-
-检查通过后将订单与客户策略分别传给服务，由 Repository 继续强制执行实际读写能力和范围。缺少策略时绝不回退到无策略查询。始终在输入校验之前检查操作权限，并对包括幂等重放在内的每次请求重新校验当前权限。代表用户执行的后台任务应通过 `authz.for(identity)` 解析并执行相同策略。
-
-查看源码：[authorizeAccess()][authorize]、[业务路由][routes]。输入与错误规范见[请求校验与错误处理](routes.md)。
-
-## 将权限策略用于数据访问
-
-### 行级数据范围公式与自定义范围策略
-
-在授予某项业务操作后，最终可访问的行范围按以下规则计算：
-
-`(默认访问 ∪ 角色范围 ∪ 共享规则) ∩ 限制规则 ∩ 密钥范围限制`
-
-宽泛的默认访问规则无法仅靠较小的角色范围收窄。内置范围包含 `allRecords`、`recordsIOwn`、`recordsICreated` 及受支持场景下的 `customFilter`。使用 `defineRecordAccess()` 定义可复用范围，并对依赖主体身份的策略标记 `.personal()`，确保无主体 API Key 不会借此获得任何行数据：
-
-```ts
-import { defineRecordAccess } from '@nocobase/authorization/core';
-import { buildFilter } from '@nocobase/repository-input';
-
-const ownedRecords = defineRecordAccess('customerAccess.owned', (r) =>
-  r.title(title('owned'))
-    .collections('accessCustomers', 'accessOrders')
-    .personal()
-    .resolver(({ principal }) =>
-      principal.type === 'user'
-        ? buildFilter((f) => f.string('ownerId').eq(principal.id))
-        : false,
-    ),
-);
-// 在 Provider.boot() 中注册：
-authz.recordAccess.define(ownedRecords);
-```
-
-将解析出的 `RepositoryPolicy` 同时绑定到列表查询和总数统计，且共用同一筛选条件：
-
-```ts
-const repository = connection.repository('accessCustomers').withPolicy(policy);
-const filter = (f) => f.string('name').includes(q, { mode: 'insensitive' });
-const data = await repository.findMany({ filter, limit: pageSize, offset: (page - 1) * pageSize });
-const total = await repository.count({ filter });
-```
-
-Alice 和 Bob 各自只能看到自己的客户，分页总数也不会包含他人的记录。切勿读取全量数据再到浏览器端过滤。
-
-![销售查看自己负责的客户，列表支持搜索和分页](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers.png)
-
-查看源码：[列表服务][service]、[范围声明][permissions]。
-
-### 限制创建和更新的字段
-
-创建客户接口只接受 `name`、`email` 和 `notes`，由服务生成 ID 并从会话写入 `ownerId`：
-
-```ts
-const result = await transaction.repository('accessCustomers')
-  .withPolicy(policy)
-  .createOne({ values: { ...values, id: randomUUID(), ownerId } });
-```
-
-![创建客户时不提供负责人或内部备注字段](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-create.png)
-
-更新操作对查找和写入同时绑定策略：
-
-```ts
-await this.get(policy, id, transaction);
-const result = await transaction.repository('accessCustomers')
-  .withPolicy(policy)
-  .updateOne({ filter: { id }, values: { ...values } });
-```
-
-严格输入 Schema 拒绝多余的 `ownerId` 和 `internalNote`，Repository 在数据访问层再次收紧可写字段。查看源码：[创建与更新服务][service]、[客户表单][customer-form]。
-
-![客户编辑表单只允许修改名称、邮箱和备注](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-edit.png)
-
-### 检查关联记录的数据范围
-
-更换客户服务在同一事务中同时检查订单和目标客户，再更新 `customerId`：
-
-```ts
-const orders = transaction.repository('accessOrders').withPolicy(policies.orders);
-await this.getOrder(policies.orders, id, transaction);
-const customer = await transaction.repository('accessCustomers')
-  .withPolicy(policies.customers)
-  .findOne({ filter: { id: customerId } });
-if (!customer) {
-  throw new ApiError({
-    status: 'INVALID_ARGUMENT', reason: 'CUSTOMER_UNAVAILABLE',
-    domain: 'customer-access', message: 'The selected customer is unavailable.',
-  });
-}
-await orders.updateOne({ filter: { id }, values: { customerId } });
-```
-
-每次从事务获取 Repository 时必须重新绑定策略，事务不会继承外部 Repository 的策略。订单不存在与越界统一返回 `404`；客户不存在与不可选统一返回 `400 CUSTOMER_UNAVAILABLE`，并保持原关联不变。
-
-查看源码：[关联服务][service]、[事务接入][routes]。多集合事务与服务复用见[服务端服务与提供者](services-and-container.md)。
-
-![为订单选择允许访问的客户，保存时同时检查两边的数据范围](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/order-customer.png)
-
-## 作用域 API Key、`humanOnly` 与内置 Agent 权限
-
-自动化凭证（作用域 API Key 与内置 Agent 运行令牌）遵循显式准入边界，防止敏感接口被非预期调用。
-
-### 作用域 API Key 与 `humanOnly` 标记
-
-- **显式开启作用域密钥**：仅在允许作用域 API Key 或 Agent 运行令牌调用的路由上设置 `auth.required({ scopedKeys: true })`。仅限会话或高敏感管理路由保持 `auth.required({ scopedKeys: false })` 或默认非作用域限制。
-- **使用 `humanOnly` 保护人工操作**：为敏感操作（如创建账号、分配角色、修改凭证）配置多语言的 `humanOnly` 原因。带有 `humanOnly` 的操作会拒绝所有 API Key（包括“与我相同”权限的密钥）和内置 Agent，只接受实时人工登录会话。
-- **按对象限权的密钥**：资源支持对象级密钥限制时，需按签发者身份过滤 `objectSources` 选择器与计数，并为多表操作配置 `objectSlot`。
-
-### 为内置 Agent 开放只读 `runToken` 或显式退出
-
-开发业务功能时，默认应允许内置 Agent 通过应用 CLI 只读访问业务列表和详情 `GET` 接口：
+业务列表与详情 `GET` 接口默认应对应用内 Agent 开放只读访问：在 `describeRoute()` 的 `security` 中加入 `{ runToken: [] }`，并同时保留 `{ cookieAuth: [] }` 与 `{ apiKeyAuth: [] }`（路由级 `security` 会覆盖全局默认声明）：
 
 ```ts
 router.get(
   '/orders',
-  auth.required({ scopedKeys: true }),
-  authz.middleware(),
-  authz.guard(actionAccess('orders', 'view')),
+  authz.guard(ORDERS_VIEW),
   describeRoute({
     tags: ['Orders'],
-    summary: 'List orders',
     operationId: 'listOrders',
+    summary: 'List orders',
     security: [{ cookieAuth: [] }, { apiKeyAuth: [] }, { runToken: [] }],
-    ...cliRoute({ command: 'orders list', action: 'orders/view' }),
     responses: { 200: listResponse(OrderSchema), ...apiErrorResponses },
   }),
   listOrders,
 );
 ```
 
-配置 Agent 凭证时需遵循以下规则：
+- 若某个应用自有 `GET` 接口（含 `hide: true`）有意不向 Agent 开放，必须在 `describeRoute()` 中填写非空的 `'x-agent-read-opt-out': '<原因>'`，`pnpm nocobase openapi check` 会强制核查。
+- 写接口默认不加 `{ runToken: [] }`；对 Agent 显式开放高危操作时，需在资源上标记 `risk: 'high'` 并在 Agent 权限中按名勾选。
 
-- **保留既有认证方案**：路由级 `security` 会覆盖文档默认声明，因此加入 `{ runToken: [] }` 时必须同时保留 `{ cookieAuth: [] }` 和 `{ apiKeyAuth: [] }`。
-- **沿用调用者行范围与权限交集**：Agent 执行时使用发起用户的行级范围，操作权限取调用者权限、可选密钥限制与 Agent 已启用操作的交集。设置类资源默认关闭，仅对合适的业务操作启用 `agentDefault`。
-- **写操作默认对 Agent 关闭**：创建、更新、删除与状态流转路由默认不加入 `{ runToken: [] }`；Agent 调用未开放接口会在凭证准入阶段直接返回 `403 CREDENTIAL_NOT_ACCEPTED`。
-- **显式声明 `'x-agent-read-opt-out'`**：若某个应用自有 `GET` 接口（包括带有 `hide: true` 的隐藏 `GET` 接口）有意不对 Agent 开放，必须在其 `describeRoute()` 中填写非空的 `'x-agent-read-opt-out': '<原因>'`。`pnpm nocobase openapi check` 会逐个校验应用自有 `GET` 接口是否声明了 `runToken` 或退出原因。
+## 角色初始化与高级扩展
 
-## 配置角色、页面访问与安全分配
+### 角色定义与安全分配
 
-### 分配业务操作、参数化过滤与记录范围
-
-首次初始化创建两个可编辑角色（**Sales representative** 和 **Read-only sales**），且不自动分配给普通用户。管理员在 **系统设置 → 权限管理 → 角色与权限** 中编辑业务操作与数据范围，再在 **用户管理** 中显式分配角色（通过 `PUT /api/users/:userId/roleScopes/app` 或 `UsersClient.replaceRoleScope()`）。严禁把业务权限集默认授予 `authenticated:*` 或写入平台 `member` 角色；演示账号应放在按需启用的 `sampleDataToken` 注册中。
-
-使用 `definePermissionSet()` 初始化角色。为 `customFilter` 传递参数化过滤条件时，必须传入 `.root` 节点：
+使用 `@nocobase/authorization/permission-sets` 的 `definePermissionSet()` 在初始化 Seed 中构造默认可编辑角色，并在 `database/main/seeds/` 中检查不存在时再写入（重启不覆盖管理员的界面修改）：
 
 ```ts
-import { actionAccess, selection } from '@nocobase/authorization/core';
+import { actionAccess, pageAccess, selection } from '@nocobase/authorization/core';
 import { definePermissionSet } from '@nocobase/authorization/permission-sets';
 import { buildFilter } from '@nocobase/repository-input';
 
-const north = selection.recordAccess('customFilter', {
-  filter: buildFilter((f) => f.string('region').eq('north')).root,
+const northOnly = selection.recordAccess('customFilter', {
+  filter: buildFilter((f) => f.string('branch').eq('north')).root,
 });
 
-const regionalReader = definePermissionSet('north-reader')
-  .title('Northern region reader')
-  .grant(actionAccess('orders', 'view'), { scope: north })
+const northManager = definePermissionSet('north-sales-manager')
+  .title('North sales manager')
+  .grant(pageAccess('sales.orders'))
+  .grant(actionAccess('orders', 'view'), { scope: northOnly })
+  .grant(actionAccess('orders', 'approve'), { scope: northOnly })
   .build();
 ```
 
-Customer Access 示例中，通过 `definePermissionSet()` 绑定复合资源的记录范围：
+安全边界与运行时维护约定：
 
-```ts
-import { definePermissionSet } from '@nocobase/authorization/permission-sets';
-import { selection } from '@nocobase/authorization/core';
+- **禁止默认放宽全员权限**：不要把业务角色授予 `authenticated:*`，也不要把业务操作塞进平台默认 `member` 角色；通过用户管理界面或 `authz.permissionSets.assign(...)` 显式分配给具体账号或主体。
+- **并发修改带修订号**：运行时调用 `authz.permissionSets.update(key, input, expectedRevision)` 或 `PATCH /api/authorization/permissionSets/:key` 需携带 `expectedRevision`，遇到 `409 PERMISSION_SET_CONFLICT` 时重新读取再合并，不要盲目覆盖。
+- **受保护角色与事务联动**：系统内置 `root` 等角色受 `authz.permissionSets.protect(...)` 保护（确保至少保留一名活跃管理员）。禁用或删除账号时，在同一数据库事务中通过 `authz.permissionSets.withTransaction(tx)` 调用 `assertSubjectRemovable(subject)` 与 `notifyAssignmentsChanged(subject)`。
 
-const role = definePermissionSet('customer-reader')
-  .title(title('reader'))
-  .grant(accessResource.reference().grant({
-    viewCustomers: { customers: selection.recordAccess('customerAccess.owned') },
-  }))
-  .build();
-```
+### 扩展授权主体与自定义区域
 
-Seed 仅初始化一次，重启不会覆盖管理员修改。查看源码：[角色 seed][roles]。
+- **自定义授权主体（团队 / 部门）**：在 `Provider.boot()` 调用 `authz.subjects.add('org.team', { resolveFor, filterActive, administration })`，返回卸载函数并在关闭时释放。成员关系变更后，在事务内调用 `authz.permissionSets.withTransaction(tx).notifyAssignmentsChanged({ type: 'user', id })` 通知对应客户端刷新权限快照。
+- **自定义区域（`surface`）**：独立子系统容器可在声明资源前调用 `authz.surfaces.register({ id, agentDefaultVisible, beforeAuthorize })`。`beforeAuthorize` 会统一拦截 `authorize`、`can`、`policy`、`policies` 与 `snapshot` 全链路，适合实现多门户等外层总开关。
 
-![角色编辑器分别配置业务操作与记录范围](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/permissions.png)
+## 静态检查与运行时验证
 
-### 区分页面权限与接口权限
-
-在 `client/routes.ts` 中为每个业务模块声明页面授权（使用 `pageAccess(...)` 或 `{ resource: { type: 'page', id }, action: 'access' }`），子路由自动继承。全员可见或公开页面使用 `'skip'`，`'unrestricted'` 仅保留给高权限诊断页。
-
-```ts
-{
-  name: 'accessCustomers',
-  path: '/customers',
-  auth: 'required',
-  authz: { resource: { type: 'page', id: 'customerAccess.customers' }, action: 'access' },
-  componentLoader: () => import('./pages/access/list.js'),
-}
-```
-
-使用 `useCan()` 控制按钮显示，检查中或失败时保持隐藏或不可用：
-
-```tsx
-import { useCan } from '@nocobase/app-plugin-authorization/client';
-
-const { can } = useCan({
-  resource: { type: 'composite', id: 'customerAccess' },
-  action: 'createCustomer',
-});
-```
-
-仅有页面权限时接口仍返回 `403`；仅有业务操作权限时用户不能打开受保护页面。查看源码：[页面注册][client-routes]、[列表按钮][list]。另见[页面、路由与导航](../client/pages-and-menus.md)。
-
-## 静态检查与普通用户验证
-
-### 运行 `authorization check` 与分配安全测试
-
-修改资源声明、路由守卫或角色 Seed 后，运行内置检查和模板安全测试：
+改动权限声明、路由守卫或角色 Seed 后，运行内置静态检查与模板分配安全测试：
 
 ```bash
 pnpm nocobase authorization check
@@ -417,60 +368,7 @@ pnpm nocobase openapi check
 pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts
 ```
 
-`pnpm nocobase authorization check` 校验资源注册、路由守卫、多语言标签与策略绑定；`authorization-assignment-safety.test.ts` 在隔离数据库上启动真实应用，防止业务权限意外挂到全局 `authenticated:*` 或 `member` 默认角色上。
+- `pnpm nocobase authorization check` 静态扫描页面路由、资源声明、多语言标签与守卫绑定是否一致。
+- `authorization-assignment-safety.test.ts` 启动真实应用并核查 `authenticated:*` 与内置 `member` 角色未被意外赋予业务权限。
 
-### 用普通账号验证范围、字段、密钥与撤销
-
-静态检查无法替代运行时验证。使用普通账号（如 Alice 为 Sales representative，Bob 为 Read-only sales）验证以下场景：
-
-| 操作 | 预期结果 |
-| --- | --- |
-| 未登录请求客户接口 | `401` |
-| 无业务角色或仅有页面权限 | 客户接口返回 `403` |
-| 只读销售查看列表 | 仅返回自己负责的记录及匹配总数 |
-| 只读销售请求创建、修改或更换客户 | `403` |
-| 销售读取或修改其他用户的客户 | 与不存在的记录同样返回 `404` |
-| Agent 调用未声明 `runToken` 的写接口 | `403 CREDENTIAL_NOT_ACCEPTED` |
-| API Key 或 Agent 调用 `humanOnly` 接口 | 被拒绝（`403`） |
-
-同时确认响应不含 `internalNote`、提交 `ownerId` 或 `internalNote` 报错且原值不变、单独清空 `assignCustomer` 任一侧范围均会拦截更换操作，以及撤销权限后旧会话和幂等重试均立即失效。详见[测试与质量门禁](../testing.md)。
-
-## 示例源码与运行
-
-[Customer Access 完整源码][source]包含完整权限声明、路由、权限工作区配置、角色 Seed 以及[接口测试][tests]与[浏览器测试][browser-tests]（详见 [README][readme]）。
-
-```bash
-git clone https://github.com/nocobase/docs-examples-v3.git
-cd docs-examples-v3
-git checkout 5c9b1dcae021f4e4ae94416e783e3e84a71a1781
-cd apps/customer-access
-npm pkg set packageManager=pnpm@11.11.0
-pnpm install --frozen-lockfile
-pnpm nocobase config init --dialect sqlite
-pnpm nocobase config check
-pnpm dev
-```
-
-管理员通过 Users 创建普通用户并分配角色后，可为指定用户注入演示数据：
-
-```bash
-pnpm nocobase app sample-customers --email alice@example.test --dry-run
-pnpm nocobase app sample-customers --email alice@example.test
-```
-
-[source]: https://github.com/nocobase/docs-examples-v3/tree/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access
-[routes]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/server/routes/customer-access.ts
-[auth-config]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/server/config/auth.ts
-[permissions]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/server/access/permissions.ts
-[authorize]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/server/access/authorize.ts
-[provider]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/server/providers/customer-access.ts
-[service]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/server/providers/customer-access-service.ts
-[workspace]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/client/pages/settings/permission-workspace.ts
-[client-routes]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/client/routes.ts
-[assignment]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/client/pages/access/assignment.tsx
-[customer-form]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/client/pages/access/customer-form.tsx
-[roles]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/database/main/seeds/202610310001_customer_access_roles.ts
-[list]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/client/pages/access/list.tsx
-[tests]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/tests/server/customer-access.test.ts
-[browser-tests]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/tests/playwright/customer-access.test.ts
-[readme]: https://github.com/nocobase/docs-examples-v3/blob/5c9b1dcae021f4e4ae94416e783e3e84a71a1781/apps/customer-access/README.md
+运行时测试应使用**普通业务账号**（而非 root 管理员）覆盖：未登录返回 `401`、仅有页面权调接口返回 `403`、行级范围外记录与不存在记录同样返回 `404`、API 密钥与 Agent 无法调用未授权或高危操作，以及撤销权限后立即生效。前端页面守卫与按钮显隐见[客户端认证与授权](../client/auth.md)，测试框架用法见[测试与检查](../testing.md)。

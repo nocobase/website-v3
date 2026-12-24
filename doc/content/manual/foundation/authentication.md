@@ -15,7 +15,7 @@ metaDescription: Learn which sign-in methods NocoBase supports (password, Enterp
 | **Built-in** | **Email/username & password**, **CLI device login** (browser approval at `/device` for the [app CLI](cli-and-mcp.md)), **[API keys](api-keys.md)** | Ready out of the box |
 | **On-demand** | **Enterprise SSO** (Feishu, DingTalk, WeCom, Okta, Microsoft Entra ID, and other OIDC / SAML providers), **LDAP / Active Directory** (role mapping and built-in connection test), **Social login** (Google, GitHub, Microsoft), **Two-factor authentication (2FA)** (authenticator apps + one-time recovery codes), **Passkeys** (fingerprint, face, and hardware security keys) | Ask your coding agent to add config/code and redeploy (2FA and passkeys also run migrations) |
 
-![System settings › Authentication: 1 methods and policy tabs, 2 built-in and on-demand methods, 3 active login page summary](https://static-docs.nocobase.com/v3/manual/foundation/authentication-methods.webp)
+![System settings › Authentication: 1 methods and policy tabs, 2 built-in and on-demand methods, 3 active login page summary](https://static-docs.nocobase.com/v3/manual/foundation/authentication-methods-v2.webp)
 
 1. **Methods & policy tabs**: Review sign-in status under **Sign-in methods**, and adjust **Registration**, **Password & recovery**, and **Sessions & security** online (items locked by environment variables or deployment config appear read-only).
 2. **Built-in & on-demand methods**: Shows each method's status and source; click **How to enable** or **Add provider** to copy a pre-filled prompt for your coding agent.
@@ -31,7 +31,7 @@ metaDescription: Learn which sign-in methods NocoBase supports (password, Enterp
 
 Under **Personal settings › Account & security** (`/main/me/security`), members change their password (optionally signing out other devices), inspect and revoke active browser or CLI sessions, and link or unlink SSO/social accounts when enabled.
 
-![Personal settings › Account & security showing password change and active signed-in devices](https://static-docs.nocobase.com/v3/manual/foundation/authentication-security.webp)
+![Personal settings › Account & security showing password change and active signed-in devices](https://static-docs.nocobase.com/v3/manual/foundation/authentication-security-v2.webp)
 
 ## Admin permissions
 

@@ -19,11 +19,11 @@ metaDescription: Learn what NocoBase Scheduled jobs provide—recurring business
 
 Inspect business and system maintenance jobs, triggers, next run times, and latest outcomes under **Tasks** (failures highlight at the top):
 
-![System settings › Schedules showing business and maintenance tasks, triggers, next run times, and status](https://static-docs.nocobase.com/v3/manual/foundation/schedules-tasks.webp)
+![System settings › Schedules showing business and maintenance tasks, triggers, next run times, and status](https://static-docs.nocobase.com/v3/manual/foundation/schedules-tasks-v2.webp)
 
 Switch to **Run history** to filter executions across tasks by status (**Succeeded / Failed / Skipped / Interrupted / Queued / Running**), trigger source, and time window, inspect sanitized JSON summaries (auto-redacting keys like `password`, `token`, `secret`, `key`), and trigger **Rerun** on permitted failed or interrupted runs while keeping the original failed entry for audit:
 
-![Schedules Run history tab listing scheduled time, task, source, status, duration, and details](https://static-docs.nocobase.com/v3/manual/foundation/schedules-runs.webp)
+![Schedules Run history tab listing scheduled time, task, source, status, duration, and details](https://static-docs.nocobase.com/v3/manual/foundation/schedules-runs-v2.webp)
 
 Under **Runtime configuration**, inspect the scheduler backend, active business queue health (waiting, active, delayed, failed counts across approvals, notifications, mail, and audit), and adjust history retention online (default **90 days** and **1,000 runs per task**, prioritizing failed and interrupted records).
 

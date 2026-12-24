@@ -32,13 +32,13 @@ Every signed-in user can view and revoke their own keys; creating and rotating r
 
 Administrators manage site-wide system keys under **System settings › API keys** and audit or revoke risky/idle member keys under **Review member keys** (without exposing plaintext).
 
-![System settings › API keys managing integration system keys, owners, and change history](https://static-docs.nocobase.com/v3/manual/foundation/api-keys-system.webp)
+![System settings › API keys managing integration system keys, owners, and change history](https://static-docs.nocobase.com/v3/manual/foundation/api-keys-system-v2.webp)
 
 ### Global key rules
 
 Under **Key rules**, enforce organization-wide baselines for newly created or rotated keys (read-only if locked by environment variables or `config.locked`):
 
-![System settings › API keys › Key rules configuring permission scope policy, max/default expiry, and idle auto-disable](https://static-docs.nocobase.com/v3/manual/foundation/api-keys-rules.webp)
+![System settings › API keys › Key rules configuring permission scope policy, max/default expiry, and idle auto-disable](https://static-docs.nocobase.com/v3/manual/foundation/api-keys-rules-v2.webp)
 
 - Disallow "Same permissions as me" personal keys by default so scopes must be picked explicitly;
 - Cap maximum and default personal key lifetime (default `90` days);

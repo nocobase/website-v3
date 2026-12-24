@@ -32,13 +32,13 @@ metaDescription: NocoBase の個人 API キーとシステムキーの使い分�
 
 管理者は **System settings › API keys** でシステムキーを一元管理し、**Review member keys** タブで高リスクまたは長期未使用の個人キーを一覧・即時失効できます（平文は非表示）。
 
-![System settings › API keys：外部連携向けシステムキー、責任者、変更履歴を管理](https://static-docs.nocobase.com/v3/manual/foundation/api-keys-system.webp)
+![System settings › API keys：外部連携向けシステムキー、責任者、変更履歴を管理](https://static-docs.nocobase.com/v3/manual/foundation/api-keys-system-v2.webp)
 
 ### 全体キー規則
 
 **Key rules** タブで新規作成・ローテーション時の全社ベースラインを設定します（環境変数や `config.locked` で固定されている場合は読み取り専用）。
 
-![System settings › API keys の Key rules タブ：権限範囲制限、最大／既定有効期限、未使用自動停止を設定](https://static-docs.nocobase.com/v3/manual/foundation/api-keys-rules.webp)
+![System settings › API keys の Key rules タブ：権限範囲制限、最大／既定有効期限、未使用自動停止を設定](https://static-docs.nocobase.com/v3/manual/foundation/api-keys-rules-v2.webp)
 
 - 既定では「自分と同じ権限」の個人キー作成を禁止し、個別選択を必須化
 - 個人キーの最大・既定有効期限（既定 `90` 日）を制限

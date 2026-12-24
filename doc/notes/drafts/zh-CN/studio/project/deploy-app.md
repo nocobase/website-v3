@@ -64,7 +64,7 @@ pnpm build --target linux-x64 --node-version 24 --tar
 
 在 Studio 中打开刚创建的应用，进入 **部署 → 上传版本**，选择开发机上的 `storage/exports/dist.tar.gz`。
 
-![Studio 上传版本弹窗，已选择 dist.tar.gz，提交字段可选](/assets/core/tutorials/deployment/studio-upload.png)
+![Studio 上传版本弹窗，已选择 dist.tar.gz，提交字段可选](https://static-docs.nocobase.com/v3/core/tutorials/deployment/studio-upload.png)
 
 “提交”可以填写构建对应的真实 Git 提交；没有对应提交时留空。上传成功后，版本列表会显示版本号、制品类型、校验摘要和大小。此时还没有部署运行。
 
@@ -97,7 +97,7 @@ nb-studio --profile tutorial app env set tasks-tutorial APP_SAMPLE_DATA false
 
 回到 **部署** 页，点击目标版本右侧的 **部署**。等待“部署记录”中的状态变为“成功”，再查看应用运行状态和日志。若环境要求审批，先提交部署请求并等待有权限的人批准；上传完成或请求已提交都不代表部署成功。
 
-![Studio 教程应用的版本与部署记录，部署状态为成功](/assets/core/tutorials/deployment/studio-release.png)
+![Studio 教程应用的版本与部署记录，部署状态为成功](https://static-docs.nocobase.com/v3/core/tutorials/deployment/studio-release.png)
 
 在未受保护的环境，也可以用已上传的 Release ID 发起部署：
 

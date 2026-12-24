@@ -9,7 +9,7 @@ metaDescription: アプリの自社ブランド化（アプリ名・ロゴ・既
 
 ## ブランド素材とサイト既定設定
 
-![System settings › Appearance：1 アプリ名と既定言語、2 ロゴ・Favicon・透かし、3 ライブプレビュー](https://static-docs.nocobase.com/v3/manual/foundation/appearance-settings.webp)
+![System settings › Appearance：1 アプリ名と既定言語、2 ロゴ・Favicon・透かし、3 ライブプレビュー](https://static-docs.nocobase.com/v3/manual/foundation/appearance-settings-v2.webp)
 
 1. **アプリ名と既定言語**：ブラウザーのタブ・ログイン画面・サイドバー上部に表示される名称と、未設定メンバー向けの既定言語を設定します。
 2. **ロゴ・Favicon・透かし**：ライト／ダークの展開・折りたたみロゴを必要に応じて登録でき（未設定は自動フォールバック）、**独自ロゴを設定するとログイン画面右側の NocoBase 紹介パネルが自動で非表示になります**。Favicon や透かしも差し替え可能（最大 2 MB、既定の[ファイルストレージ](file-storage.md)へ公開保存、または `public/` パス／HTTPS URL 指定）。

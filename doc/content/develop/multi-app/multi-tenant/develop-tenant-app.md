@@ -19,26 +19,30 @@ Compared with a single-purpose child app deployed through `pnpm nocobase deploy`
 
 ## Project setup, mount paths, and `app.publicOrigin` hygiene
 
-### Initialize from Enterprise `sub-app` capabilities
+### Initialize from the Enterprise `tenant` capability
 
-Create a new tenant application from the `sub-app` template (or enable the capability in an existing Enterprise application):
+Create a project from the `tenant` template you are authorized to use, or enable the `tenant` capability in an existing Enterprise application:
 
 ```bash
-# Option 1: create a fresh sub-app project from your authorized commercial registry
-pnpm create @nocobase/app@beta my-tenant-app --template sub-app --template-tag beta
+# Option 1: create a project directly from the tenant template
+pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
 cd my-tenant-app
 pnpm nocobase config init
 pnpm nocobase config check
 
-# Option 2: enable sub-app inside an existing Enterprise project
-pnpm app:enable sub-app
-pnpm app:enable sub-app --apply
+# Option 2: enable tenant in an existing Enterprise project
+pnpm app:enable tenant
+pnpm app:enable tenant --apply
 pnpm install
 pnpm nocobase config init
 pnpm nocobase config check
 ```
 
-To add modular licensable portals to the same project, enable `multi-portal` **after** `sub-app` (`pnpm app:enable multi-portal --apply`).
+Before using option 2, upgrade the application to an Enterprise template version that includes `tenant`. If the preview reports conflicts, merge them before running `--apply`.
+
+`tenant` includes the platform sign-in capability of `sub-app` and also syncs the tenant license issued by the platform. It already declares `NOCOBASE_TENANT_ID` and the license-related variables, so do not declare them yourself as described below. Also remove any existing `NOCOBASE_TENANT_ID` declaration from the application; otherwise the duplicate declaration prevents the application from starting.
+
+To sell portals as separate modules inside the tenant app, enable `multi-portal` **after** `tenant` (`pnpm app:enable multi-portal --apply`).
 
 ### Keep paths, assets, and callbacks relocatable
 

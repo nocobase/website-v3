@@ -103,4 +103,4 @@ metaDescription: "全面了解 NocoBase 3 审批的通知体系与三层覆盖�
 - [组织架构](../organization.md)：为按部门、部门负责人和汇报线动态选人提供组织数据。
 - [业务流转](../lifecycles.md)：了解「自由业务状态流转」与「正式版本化审批」的适用边界。
 - [模板打印](../template-print.md)：为审批单绑定自定义 Word / PDF 打印模板。
-- [审批扩展开发指南](../../../core/using-plugins/collaboration/approval.md)：查看审批目录结构、自定义节点页面开发、事件钩子接口与 CLI 命令。
+- [审批扩展开发指南](../../../core/using-plugins/approvals/index.md)：查看审批目录结构、自定义节点页面开发、事件钩子接口与 CLI 命令。

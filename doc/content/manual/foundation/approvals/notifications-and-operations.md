@@ -103,4 +103,4 @@ Add business sync and notifications to "Large Order Approval":
 - [Organization](../organization.md): Maintain departments, managers, and reporting lines for dynamic approval routing.
 - [Business lifecycles](../lifecycles.md): Understand when to use lightweight status transitions vs. formal versioned approvals.
 - [Template printing](../template-print.md): Bind custom Word / PDF templates for printing approval records.
-- [Approvals extension development](../../../core/using-plugins/collaboration/approval.md): Repository structure, custom step pages, hook APIs, and CLI reference.
+- [Approvals extension development](../../../core/using-plugins/approvals/index.md): Repository structure, custom step pages, hook APIs, and CLI reference.

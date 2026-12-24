@@ -17,6 +17,41 @@ import { getSite } from './src/lib/site.mjs';
 // DOCS_SITE_ORIGIN sets the site origin (docs.config.ts), DOCS_OUT_DIR the output directory (default doc/dist).
 const site = getSite();
 const { config } = site;
+// Approvals: the guide is in the User Guide under Application foundation (manual/foundation/approvals/) and the developer reference under Develop (core/using-plugins/approvals/).
+// Former URLs (core/using-plugins/collaboration/approval-flows/, .../approvals/ as linked from the plugin READMEs, and manual/collaboration/approval-flows/) and the retired Approvals and Task Center guides redirect there in every language.
+const APPROVAL_PAGE_TARGETS: Record<string, string> = {
+  '': 'manual/foundation/approvals/overview/',
+  'quickstart/': 'manual/foundation/approvals/overview/',
+  'design-with-agent/': 'manual/foundation/approvals/form-and-flow/',
+  'designer/': 'manual/foundation/approvals/form-and-flow/',
+  'versions/': 'manual/foundation/approvals/versions-and-release/',
+  'participate/': 'manual/foundation/approvals/participate/',
+  'manage/': 'manual/foundation/approvals/notifications-and-operations/',
+  'operations/': 'manual/foundation/approvals/notifications-and-operations/',
+  'faq/': 'manual/foundation/approvals/overview/',
+  'actions-and-extensions/': 'core/using-plugins/approvals/actions/',
+  'form-pages/': 'core/using-plugins/approvals/form-pages/',
+  'reference/': 'core/using-plugins/approvals/cli/',
+};
+const LEGACY_MANUAL_APPROVAL_SLUGS = ['quickstart/', 'design-with-agent/', 'designer/', 'versions/', 'manage/', 'faq/'] as const;
+const approvalRedirects = Object.fromEntries(
+  ['', '/zh-CN', '/ja-JP'].flatMap(lang => {
+    const from = `${lang}/core/using-plugins/collaboration`;
+    const overview = `${lang}/${APPROVAL_PAGE_TARGETS['']}`;
+    return [
+      // The folder URL, linked from the plugin READMEs, leads to its overview page.
+      [`${lang}/manual/foundation/approvals/`, overview],
+      ...LEGACY_MANUAL_APPROVAL_SLUGS.map(slug => [`${lang}/manual/foundation/approvals/${slug}`, `${lang}/${APPROVAL_PAGE_TARGETS[slug]}`]),
+      [`${from}/approval/`, overview],
+      [`${from}/task-center/`, overview],
+      ...Object.entries(APPROVAL_PAGE_TARGETS).flatMap(([page, target]) => [
+        [`${from}/approval-flows/${page}`, `${lang}/${target}`],
+        [`${from}/approvals/${page}`, `${lang}/${target}`],
+        [`${lang}/manual/collaboration/approval-flows/${page}`, `${lang}/${target}`],
+      ]),
+    ];
+  }),
+);
 const noindex = [...site.pages.filter(p => p.placeholder).map(p => p.url), '/404.html'];
 
 export default defineConfig({
@@ -24,6 +59,10 @@ export default defineConfig({
   outDir: DIST,
   trailingSlash: 'always',
   redirects: {
+    ...approvalRedirects,
+    '/core/developing-apps/business-workflows/': '/core/developing-apps/lifecycle/',
+    '/zh-CN/core/developing-apps/business-workflows/': '/zh-CN/core/developing-apps/lifecycle/',
+    '/ja-JP/core/developing-apps/business-workflows/': '/ja-JP/core/developing-apps/lifecycle/',
     // Merged top-level FAQ into Best Practices (guides/faq)
     '/faq/': '/guides/faq/',
     '/faq/backup-and-migration/': '/guides/faq/backup-and-migration/',
@@ -316,9 +355,6 @@ export default defineConfig({
     '/ja-JP/manual/platform/multi-tenant/deploy-and-nodes/': '/ja-JP/manual/platform/multi-tenant/setup-and-security/',
     '/ja-JP/manual/platform/multi-tenant/tenants-and-releases/': '/ja-JP/manual/platform/multi-tenant/tenants/',
     '/ja-JP/manual/platform/multi-tenant/upgrade-backup-ops/': '/ja-JP/manual/platform/multi-tenant/operations/',
-    '/manual/foundation/approvals/': '/manual/foundation/approvals/overview/',
-    '/zh-CN/manual/foundation/approvals/': '/zh-CN/manual/foundation/approvals/overview/',
-    '/ja-JP/manual/foundation/approvals/': '/ja-JP/manual/foundation/approvals/overview/',
   },
   build: { format: 'directory', assets: '_astro', inlineStylesheets: 'never' },
   vite: {

@@ -1,0 +1,29 @@
+{
+  "title": "承認",
+  "pages": [
+    {
+      "type": "page",
+      "path": "index"
+    },
+    {
+      "type": "page",
+      "path": "files"
+    },
+    {
+      "type": "page",
+      "path": "hooks"
+    },
+    {
+      "type": "page",
+      "path": "actions"
+    },
+    {
+      "type": "page",
+      "path": "form-pages"
+    },
+    {
+      "type": "page",
+      "path": "cli"
+    }
+  ]
+}

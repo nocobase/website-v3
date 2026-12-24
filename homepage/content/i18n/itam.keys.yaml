@@ -507,3 +507,31 @@ items:
     en: Get the source on GitHub, run it on your own servers, and connect the AI models you choose. Need new fields, workflows, or pages? Have a coding agent change the source code directly.
     zh: 源码在 GitHub 上，部署到自己的服务器，接入自己选的 AI 模型。要加字段、调流程、做新页面，让 Coding Agent 直接改源码。
     where: open-source
+  "110":
+    en: NocoITAM compared
+    zh: 和其他 ITAM 系统对比
+    where: compare
+  "111":
+    en: "ServiceNow ITAM vs. NocoITAM: Enterprise vs. Open-Source IT Asset Management"
+    zh: ServiceNow ITAM vs. NocoITAM：企业级与开源 IT 资产管理系统对比
+    where: compare
+  "112":
+    en: Compare ServiceNow ITAM and NocoITAM on core features, business workflows, AI capabilities, customization, and costs.
+    zh: 从资产管理流程、AI Agent、部署方式和使用成本等维度，对比 ServiceNow ITAM 与开源系统 NocoITAM。
+    where: compare
+  "113":
+    en: "Snipe-IT vs. NocoITAM: Open-Source IT Asset Management Comparison"
+    zh: Snipe-IT vs. NocoITAM：两款开源 IT 资产管理系统的功能与 AI 对比
+    where: compare
+  "114":
+    en: Compare Snipe-IT and NocoITAM across IT asset management, procurement, MDM sync, employee onboarding, and AI agents.
+    zh: 从采购审批、MDM 同步、员工入离职、软件授权及 AI Agent 等维度，对比两款开源 IT 资产管理系统 Snipe-IT 与 NocoITAM。
+    where: compare
+  "115":
+    en: "InvGate vs NocoITAM: IT Asset Management Features, AI, and Pricing Compared"
+    zh: InvGate vs. NocoITAM：商业 IT 资产管理平台与开源 Agent 资产管理的对比
+    where: compare
+  "116":
+    en: Compare InvGate and NocoITAM on asset discovery, procurement, MDM integration, onboarding, AI capabilities, pricing, and deployment.
+    zh: 对比 InvGate 与 NocoITAM 的资产发现、采购审批、MDM 对接、入退职管理、AI 能力及价格与部署方式。
+    where: compare

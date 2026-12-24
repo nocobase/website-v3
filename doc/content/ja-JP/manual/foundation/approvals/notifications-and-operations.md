@@ -103,4 +103,4 @@ metaDescription: "NocoBase 3 承認の運用ガイド：8 種の通知イベン�
 - [組織構造](../organization.md)：部門・部門長・上長ラインによる動的承認者選任の基盤データ。
 - [業務ライフサイクル](../lifecycles.md)：軽量な状態遷移と厳格なバージョン管理付き承認の使い分け。
 - [テンプレート印刷](../template-print.md)：承認申請書にカスタム Word / PDF 印刷テンプレートを紐付ける。
-- [承認拡張開発ガイド](../../../core/using-plugins/collaboration/approval.md)：ディレクトリ構造、カスタムステップ画面開発、イベントフック API、CLI リファレンス。
+- [承認拡張開発ガイド](../../../core/using-plugins/approvals/index.md)：ディレクトリ構造、カスタムステップ画面開発、イベントフック API、CLI リファレンス。

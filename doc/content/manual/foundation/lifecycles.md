@@ -47,4 +47,4 @@ Advance the purchase order once both succeed; if either fails or the order is wi
 
 - Recurring background jobs and queues: [Scheduled jobs](schedules.md)
 - Multi-channel alerts on transitions: [Notifications](notifications.md)
-- Developer references: [Develop › Business workflows](../../core/developing-apps/business-workflows.md) · [Lifecycle coordination](../../core/using-plugins/collaboration/lifecycle-coordination.md)
+- Developer references: [Develop › Business workflows](../../core/developing-apps/lifecycle.md) · [Lifecycle coordination](../../core/using-plugins/collaboration/lifecycle-coordination.md)

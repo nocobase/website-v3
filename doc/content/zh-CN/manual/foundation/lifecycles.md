@@ -47,4 +47,4 @@ NocoBase 的业务流转分为基础流转引擎（开源内置）与父子流�
 
 - 周期性后台任务与队列运维：[定时任务](schedules.md)
 - 在状态流转后触发多渠道提醒：[通知](notifications.md)
-- 面向开发者的状态机与流程协调参考：[开发 › 业务流转](../../core/developing-apps/business-workflows.md) · [流程协调器](../../core/using-plugins/collaboration/lifecycle-coordination.md)
+- 面向开发者的状态机与流程协调参考：[开发 › 业务流转](../../core/developing-apps/lifecycle.md) · [流程协调器](../../core/using-plugins/collaboration/lifecycle-coordination.md)

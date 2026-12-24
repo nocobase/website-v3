@@ -15,33 +15,11 @@ Create and run an app, build business features with a coding agent, configure bu
 
 <section class="doc-home-card">
 
-## [Develop](core/index.md)
-
-Project structure, server and client framework APIs, plugin development, and source-level customization.
-
-</section>
-
-<section class="doc-home-card">
-
-## [Best Practices](guides/build-reliable-enterprise-apps.md)
-
-Proven workflows and real-world walkthroughs from domain modeling and AI-assisted development to production delivery.
-
-</section>
-
-<section class="doc-home-card">
-
 ## [NocoBase Studio](studio/index.md)
 
 Enterprise AI app development and delivery platform deployed centrally alongside NocoBase, adopted on demand.
 
 </section>
-
-</div>
-
-<div class="doc-home-faq">
-
-Evaluating NocoBase or comparing it with vibe coding, low-code platforms, or NocoBase 2? Read the [FAQ](guides/faq/index.md).
 
 </div>
 

@@ -9,7 +9,7 @@ Use the topics below to find the plugins you need. For shared installation, regi
 
 ## Find plugins by function
 
-This section covers 24 plugins. Related features are grouped by topic, while other plugins have individual entries.
+This section covers 23 plugins. Related features are grouped by topic, while other plugins have individual entries.
 
 | Feature | Usage guides | Main uses |
 | --- | --- | --- |
@@ -21,8 +21,7 @@ This section covers 24 plugins. Related features are grouped by topic, while oth
 | Mailboxes | [Mailboxes](notifications/mail.md) | Connect personal work mailboxes, synchronize, send and receive mail, and view team mailboxes |
 | Agents | [Agents](agents-and-knowledge/agents.md) | Configure a model API or connect an Agent on a machine for conversations and task execution |
 | Knowledge base | [Knowledge base](agents-and-knowledge/knowledge.md) | Manage document spaces, versions, search and change reviews |
-| Approvals | [Approvals](collaboration/approval.md) | Configure approval policies and handle outcomes |
-| Task Center | [Task Center](collaboration/task-center.md) | Aggregate personal tasks across business sources with a default page, header count and query APIs |
+| Approvals | [Approvals overview](../../manual/foundation/approvals/overview.md) | Design versioned approval flows, and start and handle approval requests in the approval center |
 | Lifecycle Coordination | [Lifecycle Coordination](collaboration/lifecycle-coordination.md) | Coordinate parent lifecycles waiting on independent child processes with aggregation, cancellation and recovery |
 | Scheduled tasks | [Scheduled tasks](automation/scheduler.md) | Declare schedules, inspect execution records and enable or disable tasks |
 | Template printing | [Template printing](automation/template-print.md) | Use Skills to implement DOCX and PDF template printing |
@@ -38,7 +37,7 @@ Paths such as `/client` and `/server` in each guide refer to that package's publ
 
 ## Read a plugin's usage guide
 
-Each plugin guide follows four chapters:
+Except for Approvals, each plugin guide follows four chapters:
 
 1. **Capabilities**: the problem, supplied pages, components, APIs, services or Skills, and application responsibilities.
 2. **Scenarios and examples**: a business need, development prompts for a Coding Agent, usage steps and completion criteria.
@@ -49,7 +48,7 @@ Development prompts target a Coding Agent working in the current application dir
 
 Plugins provide different kinds of capabilities. Template printing supplies implementation guidance, while User management, Knowledge base and Application foundation include registrable pages. Each guide explains ownership of pages, data and business logic.
 
-These guides were checked against source on 2026-10-28, using main-repository revision [`015404ecd`](https://github.com/nocobase/nocobase/tree/015404ecd0dbed33cc46831f73907329c577d375/packages/plugins) and the commercial approval plugin's public contracts. [Agents](agents-and-knowledge/agents.md) has a separately verified application baseline, screenshots and source download. Installed versions may differ. Verification steps describe checks for the consuming application; they do not claim that every plugin integration was executed while writing these guides.
+These guides were checked against source on 2026-10-28, using main-repository revision [`015404ecd`](https://github.com/nocobase/nocobase/tree/015404ecd0dbed33cc46831f73907329c577d375/packages/plugins). The Approvals guides were checked against the Approvals plugin's implementation, bundled documentation and Skill, and are split into several pages. [Agents](agents-and-knowledge/agents.md) has a separately verified application baseline, screenshots and source download. Installed versions may differ. Verification steps describe checks for the consuming application; they do not claim that every plugin integration was executed while writing these guides.
 
 ## Related documentation
 

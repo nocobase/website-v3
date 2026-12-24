@@ -47,4 +47,4 @@ metaDescription: NocoBase で業務レコードの状態遷移、遷移前チェ
 
 - 定期バッチとキュー運用：[スケジュール実行](schedules.md)
 - 状態変化時の多チャネル通知：[通知](notifications.md)
-- 開発者向けリファレンス：[開発 › 業務ワークフロー](../../core/developing-apps/business-workflows.md) · [ライフサイクル連携](../../core/using-plugins/collaboration/lifecycle-coordination.md)
+- 開発者向けリファレンス：[開発 › 業務ワークフロー](../../core/developing-apps/lifecycle.md) · [ライフサイクル連携](../../core/using-plugins/collaboration/lifecycle-coordination.md)

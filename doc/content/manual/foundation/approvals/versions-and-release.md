@@ -53,4 +53,4 @@ For teams following structured dev → staging → production workflows, approva
 - **Environment-isolated assignees**: Environment-specific people bindings stay separated so staging or test users never carry over into production approvals.
 - **Two-way sync (Pro)**: Developers can pull, diff, and push draft versions between the local Git repository and the online designer.
 
-> For repository layout, offline validation and test commands, and CLI sync details, see the developer guide on [Approvals extension development](../../../core/using-plugins/collaboration/approval.md).
+> For repository layout, offline validation and test commands, and CLI sync details, see the developer guide on [Approvals extension development](../../../core/using-plugins/approvals/index.md).

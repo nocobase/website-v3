@@ -86,30 +86,6 @@ if (document.querySelector('form[data-partner-form]')) import('./partner-forms.j
   }
   document.addEventListener('mouseover', function (e) { var m = e.target.closest && e.target.closest('.cx-mod'); if (m) coreHot(m); else if (e.target.closest && !e.target.closest('.cx')) coreHot(null); });
   document.addEventListener('focusin', function (e) { var m = e.target.closest && e.target.closest('.cx-mod'); coreHot(m || null); });
-  /* 竖排标签（Solution 页的应用列表）：左侧选一项，右侧换成它的图；各图叠在同一格里，切换时页面高度不变 */
-  document.querySelectorAll('.vtabs').forEach(function (box) {
-    var tabs = [].slice.call(box.querySelectorAll('.apptab'));
-    function show(i, focus) {
-      tabs.forEach(function (b, j) {
-        var on = j === i;
-        b.parentNode.classList.toggle('on', on);
-        b.setAttribute('aria-selected', String(on));
-        b.tabIndex = on ? 0 : -1;
-        if (on && focus) b.focus();
-        var pane = document.getElementById(b.getAttribute('aria-controls'));
-        pane.classList.toggle('on', on);
-        pane.setAttribute('aria-hidden', String(!on));
-      });
-    }
-    box.addEventListener('click', function (e) { var b = e.target.closest('.apptab'); if (b) show(tabs.indexOf(b)); });
-    box.addEventListener('keydown', function (e) {
-      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      var b = e.target.closest && e.target.closest('.apptab');
-      if (!d || !b) return;
-      e.preventDefault();
-      show((tabs.indexOf(b) + d + tabs.length) % tabs.length, true);
-    });
-  });
   /* 博客和客户案例正文里的图：点一下在全屏的 dialog 里放大看，点任意处或按 Esc 关闭；带链接的图照常跳转 */
   var zoom;
   document.addEventListener('click', function (e) {

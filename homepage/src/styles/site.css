@@ -2554,54 +2554,12 @@ html:is([lang="en"],[lang="es-ES"],[lang="fr-FR"],[lang="de-DE"],[lang="pt-BR"],
 .db-now p.nx { margin-top: 5px; padding-top: 8px; border-top: 1px dashed var(--rule); font-size: 12px; color: var(--ink-2); }
 .db-me .st-av { width: 18px; height: 18px; font-size: 9px; }
 
-/* ---- Solution：应用列表（左侧应用，右侧这款应用的图；首页 Solution 段同款，图叠放在同一格里，切换时页面不跳） ---- */
-.vtabs { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; }
-.vtabs .apptabs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0; }
-.vtabs .appit { border-left: 2px solid var(--rule-2); }
-.vtabs .appit.on { border-left-color: var(--brand); background: var(--card); }
-.vtabs .apptab, .vtabs .apptab[aria-selected="true"] { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; padding: 13px 16px; border: 0; border-radius: 0; box-shadow: none; background: none; text-align: left; cursor: pointer; color: var(--ink-2); font: inherit; }
-.vtabs .apptab:hover { color: var(--ink); }
-.vtabs .apptab:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-.vtabs .apptab svg.lucide { width: 18px; height: 18px; color: var(--muted); }
-.vtabs .apptab .nm { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; min-width: 0; }
-.vtabs .apptab b { display: inline; font-size: 17px; line-height: 1.5; font-weight: 600; }
-.vtabs .apptab .u { display: inline; font-size: 14px; color: var(--muted); }
-.vtabs .appit.on .apptab { color: var(--ink); padding-bottom: 4px; }
-.vtabs .appit.on .apptab svg.lucide { color: var(--brand); }
-.vtabs .appd { display: none; padding: 0 16px 15px 48px; }
-.vtabs .appit.on .appd { display: block; }
-.vtabs .appd p { font-size: 15px; line-height: 1.75; color: var(--ink-2); text-wrap: pretty; }
-.vtabs .appd .link { margin-top: 6px; }
-.vtab-panes { display: grid; }
-.vtab-pane { grid-area: 1 / 1; visibility: hidden; }
-.vtab-pane.on { visibility: visible; }
-@media (max-width: 1000px) { .vtabs { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
-
 /* ---- 小节里的小标题和说明（Studio「有理有据做决策」里的检查流程） ---- */
 .subhead { margin-top: 68px; }
 .subhead h3 { font-size: 21px; line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
 .subhead p { max-width: 680px; margin-top: 8px; font-size: 15px; line-height: 1.75; color: var(--ink-2); }
 .subhead + .steps { margin-top: 32px; }
 .sec-head.wide { max-width: 1000px; }
-.vtabs > *, .vtab-pane { min-width: 0; }
-.phero .vtabs { margin-top: 64px; }
-.phero .vtabs .sheet { margin-top: 0; }
-@media (max-width: 900px) { .phero .vtabs { margin-top: 40px; } }
-/* NocoITAM 的图用它自己的绿色（与首页 index.html 里的 .itam-theme 一致） */
-.itam-theme { --agent: #047857; --agent-ink: #065f46; --agent-tint: #ecfdf5; --brand: #047857; --brand-hover: #065f46; --brand-tint: #ecfdf5; }
-.itam-theme .sg.on { border-color: #a7f3d0; }
-/* NocoSupport's figures take its blue, as on its own page; .sp-grp (ticket rows) and .sp-src (an investigation's sources) are drawn on its page and in the Solution overview. */
-.support-theme { --agent: #002ad1; --agent-ink: #0021a8; --agent-tint: #eef2ff; --brand: #002ad1; --brand-hover: #0021a8; --brand-tint: #eef2ff; }
-.support-theme .sg.on { border-color: #c7d2fe; }
-.sp-grp { display: grid; gap: 8px; }
-.sp-grp > div { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; font-size: 12.5px; }
-.sp-grp b { font-family: var(--f-mono); font-size: 12px; font-weight: 500; }
-.sp-grp small { color: var(--muted); }
-.sp-src { display: grid; gap: 6px; margin-top: 10px; }
-.sp-src div { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2); }
-.sp-src svg.lucide { width: 14px; height: 14px; flex: none; color: var(--muted); }
-.sp-src b { font-weight: 500; color: var(--ink); }
-.sp-src .no { color: var(--muted); }
 /* /PRODUCT-PAGES */
 
 /* ---- Core 快速开始弹窗（点击「快速开始 / 开发第一个应用」打开） ---- */

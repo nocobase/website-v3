@@ -34,6 +34,8 @@ pnpm dev
 
 ### バックアップと新旧テンプレートの取得
 
+以下の旧版パッケージの取得手順は `nocobase.templatePackage` が `@nocobase/app-template-enterprise` の場合に使います。`@nocobase/app-template-sub-app` などの旧シナリオテンプレートを使っている場合は、先に `nocobase-app-upgrade` のシナリオ移行手順に従って Enterprise に移行します。`--from` には元のシナリオパッケージと同じバージョンを展開したディレクトリを指定します。旧版の Enterprise パッケージでは代用できません。
+
 ソースをコミットし、データベース、アップロードファイル、設定をバックアップします。`package.json` の `nocobase.templatePackage`、`nocobase.defaultTemplateVersion`、`nocobase.capabilities` を確認します。元の Enterprise パッケージのバージョンは作成時の記録やリリース情報で特定します。ベーステンプレートのバージョンと異なる場合があります。アプリ自体の `version` は使いません。
 
 アプリ外の空のディレクトリで、`OLD_VERSION` に元のパッケージのバージョンを、`NEW_VERSION` に `tenant` 対応の公開済みバージョンを設定します。以降は同じシェルで実行します。取得できない場合はレジストリの権限を確認し、旧版を新版で代用しないでください。
@@ -132,6 +134,7 @@ pnpm app:enable tenant --from "$NEW"
 ```bash
 pnpm build --target linux-x64 --node-version 24 --tar
 tar -tzf storage/exports/dist.tar.gz
+tar -xOzf storage/exports/dist.tar.gz dist/variables.json
 ```
 
 1. `dist/variables.json` の紐付け変数の宣言を確認し、ローカル設定や秘密情報を含めずに `storage/exports/dist.tar.gz` を[アップロード](publish-versions.md)します。
@@ -140,9 +143,11 @@ tar -tzf storage/exports/dist.tar.gz
 
 ## ステップ 4 のライセンス同期タイムアウトを調べる
 
+ホスト型テナントの新規作成時に「このバージョンはテナントのライセンス同期に対応していません。次の変数が宣言されていません。」と変数名が表示される場合、ステップ 4 に進めません。このページの手順で `tenant` を有効にし、再ビルドして新しいバージョンをアップロードし、その版を選んで開通してください。
+
 ライセンス発行とポータルのインストール時に、初回の同期結果が約 3 分届かないと `LICENSE_SYNC_TIMEOUT` が発生します。開通の進捗とデプロイログを確認し、次にテナントインスタンスのログを調べます。
 
 - **同期履歴がない場合**は、インスタンスの稼働とデプロイした版の `tenant` を確認します。プラットフォームから `NOCOBASE_TENANT_ID`、`NOCOBASE_INSTANCE_ID`、`NOCOBASE_LICENSE_PUBLIC_KEY`、`NOCOBASE_LICENSE_REFRESH_URL`、`NOCOBASE_LICENSE_REFRESH_SECRET` が渡されているか、値を出力せずに確認します。機能がなければ新版をビルドしてアップロードし、その版でテストテナントを開通します。
-- **同期エラー**。`LICENSE_NETWORK_FAILED` や `LICENSE_REFRESH_TIMEOUT` ではノードから見たプラットフォームのアドレス、DNS、プロキシ、ファイアウォールを確認します。`LICENSE_SIGNATURE` は署名公開鍵、`LICENSE_ISSUER` は発行者（`NOCOBASE_LICENSE_ISSUER`）、`LICENSE_IDENTITY` はテナントとインスタンスの紐付けを確認します。検証に失敗しても現在の有効なライセンスは保持されます。
-- **版が一致してもポータルが使えない場合**は、ポータルパッケージ、依存関係、登録を確認し、修正後にプラットフォームからインストールを再試行します。既存インスタンスの接続や設定を修正した場合は失敗したステップから再試行します。
+- **同期エラー**。`LICENSE_NETWORK_FAILED` や `LICENSE_REFRESH_TIMEOUT` ではノードから見たプラットフォームのアドレス、DNS、プロキシ、ファイアウォールを確認します。`LICENSE_SIGNATURE` は署名公開鍵、`LICENSE_ISSUER` は発行者（`NOCOBASE_LICENSE_ISSUER`）、`LICENSE_IDENTITY` はテナントとインスタンスの紐付けを確認します。検証に失敗しても現在の有効なライセンスは保持されます。`LICENSE_HTTP_<ステータスコード>` が記録された場合は、ゲートウェイが同期リクエストを許可しているか、このインスタンスに発行された認証情報が有効かを確認します。認証情報の値は出力しないでください。
+- **版が一致してもポータルが使えない場合**は、ポータルパッケージ、依存関係、登録を確認します。不足があれば補って再ビルドし、新しいバージョンをアップロードしてその版でテストテナントを開通します。再試行では元のパッケージが使われます。パッケージが完全で一時的にインストールに失敗した場合は、プラットフォームから再試行できます。既存インスタンスの接続や設定を修正した場合は、失敗したステップから再試行します。
 - **前任者に管理者権限が残る場合**。`TENANT_ADMIN_REVOCATION_DEFERRED` は他に有効な管理者がいないことを示します。ライセンスは適用されますが、後任者が初めてサインインするまで前任者の権限が残ります。後任者のサインイン後に前任者の自動付与分が取り消されたことを確認します。

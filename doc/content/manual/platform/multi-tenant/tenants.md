@@ -16,7 +16,7 @@ First create at least one platform account for the customer's tenant administrat
    - Choose purpose (**Live** / **Test**) and deployment mode (**Platform-hosted** / **Private deployment**);
    - Pick the application and version (live tenants only accept Released versions; test tenants can use Testing versions);
    - For hosted tenants, choose a deployment node (healthy nodes with sufficient free memory are recommended; unhealthy nodes are disabled with reasons) and configure the tenant's **isolated database** (SQLite works for trials; pre-create a dedicated empty PostgreSQL or MySQL database per customer in production and test connectivity).
-2. **Portals & license**: Select purchased portals (or apply a **Common combination** in one click), set internal and external user caps (external cap appears when external portals are selected), and choose the license expiry date.
+2. **Portals & license**: Select purchased portals (or apply a **Common combination** in one click), set internal and external user caps (external cap appears when external portals are selected), and choose the license expiry date. Enterprise `tenant` treats all people as internal users, so the external limit does not apply.
 3. **Sign-in & tenant administrators**: Keep **Platform sign-in (SSO)** enabled and select the customer's tenant admin account(s) (remove yourself if you are not managing that customer's app).
 4. **Review & provision**: Hosted tenants automatically run **Save tenant & entitlements → Deploy isolated instance → Configure SSO → Issue license & install portals → Set admin & verify** (typically ~1 minute on a local node):
 
@@ -26,7 +26,7 @@ Once ready, the customer administrator visits the tenant URL, clicks **Sign in w
 
 - **Resume failed provisions cleanly**: If any step fails (such as a wrong database password or insufficient node memory), inspect **Deployment log** or click **Diagnose**, resolve the cause, and click **Retry from failed step**—existing resources are reused without duplicating instances or losing data.
 - **Test-tenant safeguards**: Test tenants are excluded from production metrics and support **outbound isolation** (automatically blocking real emails, SMS, IM messages, and external webhooks so tests never spam real customers) and **automatic deletion on expiry**. From any live tenant's **More › New test tenant** menu, support can also spin up a matching-config test tenant to reproduce issues without copying customer data.
-- **Private deployment offline delivery**: Selecting **Private deployment** skips hosting and marks the tenant **Self-hosted**. Download the signed **offline license file** and environment file from **Delivery & versions**, hand them to the customer with the app package, and record delivery. The customer imports the license inside their tenant app after first start; later renewals or add-on modules simply import a re-issued license file.
+- **Private deployment offline delivery**: Selecting **Private deployment** skips hosting and marks the tenant **Self-hosted**. Download the signed **offline license file** and environment file from **Delivery & versions**, hand them to the customer with the app package, and record delivery. The customer imports the license inside their tenant app after first start; later renewals or add-on modules simply import a re-issued license file. Enterprise `tenant` provides online sync. Offline import requires separate app support.
 
 ## License updates and renewals
 
@@ -34,7 +34,7 @@ Click any tenant to open its seven-tab detail view (**Overview, Tenant admins, L
 
 ![Tenant detail overview showing customer info, running app instance, and 30/90-day database size, file storage, and 7-day active user trends](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-detail.webp)
 
-- **30-second live updates (no restart)**: Adding or removing portals, adjusting user caps, or clicking **Renew** under **License & portals** syncs to hosted tenants automatically within roughly **30 seconds** (verify by comparing Issued vs. Applied revision). Unchecking a portal revokes access only—**it never deletes customer business data**.
+- **30-second live updates (no restart)**: Adding or removing portals, adjusting user caps, or clicking **Renew** under **License & portals** syncs to hosted tenants automatically within roughly **30 seconds** (verify by comparing Issued vs. Applied revision). Unchecking a portal revokes access to its pages and APIs while preserving **customer business data**.
 - **Automatic read-only protection on expiry**: When a license expires, the tenant switches to **read-only mode** (data stays readable while writes pause) until renewed. Use the **Expiring in 30 days** filter on the list to track 7-day active users and prior outreach notes.
 - **Contract reference tracking**: Record a **contract number** and note whenever adjusting licenses or renewing so financial and compliance audits stay traceable in the **Activity log**.
 - **Usage & activity trends**: Hosted tenant overviews chart 30/90-day database growth, file storage, and 7-day active users to spot adoption and capacity needs early.

@@ -34,6 +34,8 @@ pnpm dev
 
 ### 备份与获取新旧模板
 
+以下旧包下载步骤适用于 `nocobase.templatePackage` 为 `@nocobase/app-template-enterprise` 的项目。若原项目使用 `@nocobase/app-template-sub-app` 等旧场景模板，先按 `nocobase-app-upgrade` 的场景模板迁移指引，用原版本场景包的解包目录作为 `--from` 基线迁移到企业版。不要用企业版旧包代替原场景包。
+
 提交源码，备份数据库、上传文件和配置。核对 `package.json` 中的 `nocobase.templatePackage`、`nocobase.defaultTemplateVersion` 和 `nocobase.capabilities`。根据创建或发布记录确认原企业版包版本，它可能与基础模板版本不同，不能用应用自己的 `version` 代替。
 
 在应用外的空目录中，把 `OLD_VERSION` 设为原包版本，`NEW_VERSION` 设为已发布且含 `tenant` 的目标版本。以下命令在同一终端运行。下载失败时先恢复企业源权限，不要拿新版替代旧版。
@@ -132,6 +134,7 @@ pnpm app:enable tenant --from "$NEW"
 ```bash
 pnpm build --target linux-x64 --node-version 24 --tar
 tar -tzf storage/exports/dist.tar.gz
+tar -xOzf storage/exports/dist.tar.gz dist/variables.json
 ```
 
 1. 核对 `dist/variables.json` 含租户绑定变量声明，归档不含本机配置和密钥。按[发布租户应用版本](publish-versions.md)上传 `storage/exports/dist.tar.gz`。
@@ -140,9 +143,11 @@ tar -tzf storage/exports/dist.tar.gz
 
 ## 排查第 4 步许可证同步超时
 
+新建托管租户时，如果平台提示“该版本未接入租户许可证同步，缺少以下变量声明：”并列出变量，开通会在第 4 步之前被拦下。按本页启用 `tenant`，重新构建并上传新版本，选择新版本开通。
+
 签发许可证并安装门户时，平台等待约 3 分钟仍未收到首次同步结果会报 `LICENSE_SYNC_TIMEOUT`。先看开通进度和部署日志，再查租户实例日志。
 
 - **没有同步记录**。确认实例在运行，部署的版本确实含 `tenant`。核对 `NOCOBASE_TENANT_ID`、`NOCOBASE_INSTANCE_ID`、`NOCOBASE_LICENSE_PUBLIC_KEY`、`NOCOBASE_LICENSE_REFRESH_URL`、`NOCOBASE_LICENSE_REFRESH_SECRET` 是否由平台完整注入。只检查是否存在，不打印值。旧包缺能力时重新构建并上传新版本，用新版本开通测试租户。
-- **同步报错**。出现 `LICENSE_NETWORK_FAILED` 或 `LICENSE_REFRESH_TIMEOUT` 时，从实例所在节点检查平台地址、DNS、代理和防火墙。`LICENSE_SIGNATURE`、`LICENSE_ISSUER`、`LICENSE_IDENTITY` 分别提示核对签名公钥、发行方（`NOCOBASE_LICENSE_ISSUER`）以及租户与实例绑定。校验失败的许可证不会覆盖当前有效版本。
-- **版本一致但门户未就绪**。检查门户包、依赖和注册是否齐全。修复后在平台重试安装。原实例的连接或配置问题解决后，选择**从失败步骤重试**。
+- **同步报错**。出现 `LICENSE_NETWORK_FAILED` 或 `LICENSE_REFRESH_TIMEOUT` 时，从实例所在节点检查平台地址、DNS、代理和防火墙。`LICENSE_SIGNATURE`、`LICENSE_ISSUER`、`LICENSE_IDENTITY` 分别提示核对签名公钥、发行方（`NOCOBASE_LICENSE_ISSUER`）以及租户与实例绑定。校验失败的许可证不会覆盖当前有效版本。若日志显示 `LICENSE_HTTP_<状态码>`，检查网关是否放行同步请求，并核对平台为该实例下发的凭据是否有效。不要输出凭据内容。
+- **版本一致但门户未就绪**。核对门户包、依赖和注册。缺包或漏注册时，补齐后重新构建并上传新版本，用新版本开通测试租户。重试仍使用原包。若原包完整，只是安装临时失败，可在平台重试安装。原实例的连接或配置问题解决后，选择**从失败步骤重试**。
 - **原管理员仍有权限**。`TENANT_ADMIN_REVOCATION_DEFERRED` 表示暂无其他在用的管理员。许可证仍会生效，原管理员暂时保留权限。请新管理员首次登录，再确认原管理员的自动授权已收回。

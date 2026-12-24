@@ -275,7 +275,7 @@ In the **Tenant administrators** tab, choose the person from the platform accoun
 ![The Tenant administrators tab.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-admins.png)
 
 - Administrators receive access at first platform sign-in or on the next sync if they have signed in previously.
-- Removing a designation revokes automatic grants on sync and preserves manual grants. If no other administrator is active, the previous administrator retains access until the successor first signs in.
+- Saving the removal revokes platform sign-in access granted by the designation. Without another access grant, the account can no longer sign in to this tenant through the platform. On sync, the app revokes the automatic administrator grant and keeps manual grants. If no other administrator is active, the previous administrator retains the in-app role until the successor first signs in.
 - Check sign-in and administrator status in **Tenant application**.
 
 Each tenant keeps at least one administrator. The customer's ordinary employees are not added here; tenant administrators create them in **Organization and users** in the tenant application.

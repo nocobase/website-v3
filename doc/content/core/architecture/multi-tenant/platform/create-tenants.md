@@ -85,6 +85,8 @@ Set the license in the same step:
 | External user limit | How many outside people can join through external portals; they do not count toward the internal limit. Shown only when an external portal is selected |
 | Valid through (UTC) | One year from today by default. After expiry the customer can view data but not change it; the data is kept |
 
+Enterprise `tenant` syncs licenses online for platform-hosted tenants. All people count as internal users and the external limit does not apply. Self-hosted offline import requires separate app support.
+
 ### Sign-in & administrators
 
 Choose who at the customer manages the tenant application:
@@ -159,6 +161,8 @@ To check a new version or reproduce a problem without affecting the customer, op
 - Test tenants are listed in the **Test tenants** tab of the tenant list and are not counted in the production statistics; versions in testing can only be used by test tenants.
 
 ## When provisioning fails
+
+For a timeout at step 4, see [Developing and adapting tenant apps](../../../../develop/multi-app/multi-tenant/develop-tenant-app.md).
 
 While provisioning is still queued or in progress, you can click **Cancel provisioning**: the queued deployment is cancelled and the tenant is marked as failed (cancelled). You can then retry provisioning or delete the tenant.
 

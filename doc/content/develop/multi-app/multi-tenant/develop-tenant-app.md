@@ -34,6 +34,8 @@ pnpm dev
 
 ### Back up the app and fetch both templates
 
+The download steps below assume `nocobase.templatePackage` is `@nocobase/app-template-enterprise`. For a retired scenario template such as `@nocobase/app-template-sub-app`, first follow the scenario migration in `nocobase-app-upgrade`. Use the unpacked directory of the exact original scenario package release as the `--from` baseline when migrating to Enterprise. An older Enterprise package cannot replace it.
+
 Commit your code and back up the database, uploads and configuration. Check `nocobase.templatePackage`, `nocobase.defaultTemplateVersion` and `nocobase.capabilities` in `package.json`. Identify the original Enterprise package release from creation or release records. It can differ from the base template version. The app's own `version` is unrelated.
 
 In an empty directory outside the app, set `OLD_VERSION` to the original package release and `NEW_VERSION` to a published release with `tenant`. Use the same shell throughout. If access fails, restore registry access before continuing. Never substitute a newer release for the original.
@@ -132,6 +134,7 @@ Match the deployment node. This example targets Linux x64 and Node.js 24.
 ```bash
 pnpm build --target linux-x64 --node-version 24 --tar
 tar -tzf storage/exports/dist.tar.gz
+tar -xOzf storage/exports/dist.tar.gz dist/variables.json
 ```
 
 1. Check the binding declarations in `dist/variables.json` and exclude local settings and secrets from the archive. [Upload the release](publish-versions.md) from `storage/exports/dist.tar.gz`.
@@ -140,9 +143,11 @@ tar -tzf storage/exports/dist.tar.gz
 
 ## Troubleshoot license sync timeouts at step 4
 
+If the platform shows “This version lacks tenant license sync integration. Missing declarations:” followed by variable names when you create a hosted tenant, provisioning stops before step 4. Enable `tenant` as described above, rebuild, upload a new version and select it for provisioning.
+
 During license issuance and portal installation, `LICENSE_SYNC_TIMEOUT` means the platform waited about three minutes for the first sync. Check provisioning progress and deployment logs, then the tenant instance logs.
 
 - **No sync attempts.** Check that the instance is running and its release includes `tenant`. Confirm the platform supplied `NOCOBASE_TENANT_ID`, `NOCOBASE_INSTANCE_ID`, `NOCOBASE_LICENSE_PUBLIC_KEY`, `NOCOBASE_LICENSE_REFRESH_URL` and `NOCOBASE_LICENSE_REFRESH_SECRET`. Check presence only. Never log values. If support is missing, build and upload a new version and provision a test tenant with it.
-- **Sync errors.** For `LICENSE_NETWORK_FAILED` or `LICENSE_REFRESH_TIMEOUT`, check the platform address, DNS, proxy and firewall from the instance node. For `LICENSE_SIGNATURE`, `LICENSE_ISSUER` or `LICENSE_IDENTITY`, check the signing public key, issuer (`NOCOBASE_LICENSE_ISSUER`) or tenant and instance binding respectively. Rejected licenses leave the current valid license intact.
-- **Matching revisions but portals still pending.** Check portal packages, dependencies and registrations. Retry installation from the platform after fixing the cause. For connection or configuration fixes on the existing instance, retry provisioning from the failed step.
+- **Sync errors.** For `LICENSE_NETWORK_FAILED` or `LICENSE_REFRESH_TIMEOUT`, check the platform address, DNS, proxy and firewall from the instance node. For `LICENSE_SIGNATURE`, `LICENSE_ISSUER` or `LICENSE_IDENTITY`, check the signing public key, issuer (`NOCOBASE_LICENSE_ISSUER`) or tenant and instance binding respectively. Rejected licenses leave the current valid license intact. For `LICENSE_HTTP_<status>`, check whether the gateway allows sync requests and whether the credentials issued for this instance are valid. Never print the credentials.
+- **Matching revisions but portals still pending.** Check portal packages, dependencies and registrations. If anything is missing, add it, rebuild, upload a new version and provision a test tenant with that version. Retries reuse the original archive. For a temporary installation failure with a complete archive, retry installation on the platform. After correcting connectivity or configuration on the existing instance, retry provisioning from the failed step.
 - **Previous administrator still has access.** `TENANT_ADMIN_REVOCATION_DEFERRED` means there is no other active administrator. The license still applies. The previous administrator retains access until the successor signs in for the first time. Then verify that the automatic grant was revoked.

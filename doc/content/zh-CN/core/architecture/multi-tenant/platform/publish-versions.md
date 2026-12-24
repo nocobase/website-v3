@@ -15,14 +15,17 @@ metaDescription: 把租户应用的版本包手动上传或由 CI 推送到平�
 
 ## 准备版本包
 
+先按[租户应用开发与适配](../../../../develop/multi-app/multi-tenant/develop-tenant-app.md)启用 `tenant`。仅启用 `sub-app` 或声明租户 ID 无法同步许可证。下方最后一条命令可直接查看归档中的变量声明。
+
 版本包由开发人员在租户应用的项目根目录构建。构建的目标平台要与部署节点所在的机器一致，例如部署节点是 Linux x64、Node.js 24：
 
 ```bash
 pnpm build --target linux-x64 --node-version 24 --tar
-pnpm check:portal-archive storage/exports/dist.tar.gz
+tar -tzf storage/exports/dist.tar.gz
+tar -xOzf storage/exports/dist.tar.gz dist/variables.json
 ```
 
-生成的 `storage/exports/dist.tar.gz` 就是版本包。`check:portal-archive` 检查其中的门户是否完整，失败时不要上传。每次内容有变化都要提升 `package.json` 中的版本号。[远程节点](remote-nodes.md)的操作系统、CPU 架构或 Node.js 版本与本地节点不同时，开通到这个节点的租户只能选择按它的环境构建的版本。
+上传前核对 `storage/exports/dist.tar.gz` 中的门户和依赖。如果项目定义了 `check:portal-archive`，再运行 `pnpm check:portal-archive storage/exports/dist.tar.gz`，检查通过后再上传。每次内容有变化都要提升 `package.json` 中的版本号。[远程节点](remote-nodes.md)的操作系统、CPU 架构或 Node.js 版本与本地节点不同时，开通到这个节点的租户只能选择按它的环境构建的版本。
 
 ## 把版本包传到平台端
 
@@ -83,7 +86,7 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
 手动上传时对话框会说明原因，CI 推送时原因在命令输出中。常见情况：
 
 - 同一个版本号已经传过不同内容。重新构建后内容变了，需要使用新的版本号；原样重传同一个文件不会重复登记。
-- 版本包没有声明租户标识 `NOCOBASE_TENANT_ID`，提示“该版本未声明 NOCOBASE_TENANT_ID，无法作为租户开通”。这说明它不是按租户应用构建的，需要开发人员检查。
+- 版本包未声明 `NOCOBASE_TENANT_ID` 或缺少许可证同步变量时，无法新建托管租户。请开发人员启用 `tenant` 后重新打包并上传新版本。
 - CI 推送时密钥已停用或过期，或者推送的应用不在密钥允许的范围内。
 
 ## 修改应用名称和图标

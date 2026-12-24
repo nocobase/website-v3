@@ -62,7 +62,7 @@ Portal licenses decide only which portals the tenant can use. Which employees ca
 
 ### Edit user limits
 
-In the **License & portals** tab, click **Edit user limits** to change the internal and external user limits. Leave a limit empty for no limit, or enter 0 to stop new users from being added. Once a limit is reached, tenant administrators cannot add more users of that type; existing users are not affected.
+In the **License & portals** tab, click **Edit user limits** to change the internal and external user limits. Leave a limit empty for no limit, or enter 0 to stop new users from being added. Once a limit is reached, tenant administrators cannot add more users of that type; existing users are not affected. With `tenant`, first platform sign-in uses a seat if it creates a person. Service accounts and the local administrator recorded at initialization are exempt.
 
 ### Renew
 
@@ -96,9 +96,9 @@ In the **Tenant administrators** tab, choose the person from the platform accoun
 
 ![The Tenant administrators tab.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-admins.png)
 
-- A new administrator automatically gets the administrator role in the tenant application the first time they sign in to it with their platform account.
-- After an administrator is removed, the platform withdraws that account's administrator role and ends its platform sign-in within about 30 seconds. Other roles the customer gave this account in the tenant application are not affected.
-- The **Tenant application** column shows whether each person has signed in to the tenant application yet.
+- Administrators receive access at first platform sign-in or on the next sync if they have signed in previously.
+- Saving the removal revokes platform sign-in access granted by the designation. Without another access grant, the account can no longer sign in to this tenant through the platform. On sync, the app revokes the automatic administrator grant and keeps manual grants. If no other administrator is active, the previous administrator retains the in-app role until the successor first signs in.
+- Check sign-in and administrator status in **Tenant application**.
 
 Each tenant keeps at least one administrator. The customer's ordinary employees are not added here; tenant administrators create them in **Organization and users** in the tenant application.
 

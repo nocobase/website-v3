@@ -15,13 +15,14 @@ metaDescription: テナントアプリのバージョンパッケージを手動
 
 ## バージョンパッケージの準備
 
-ビルド前に[テナント機能を有効化](develop-tenant-app.md)します。`sub-app` 単独やテナント ID の宣言だけではライセンスは同期されません。
+ビルド前に[テナント機能を有効化](develop-tenant-app.md)します。`sub-app` 単独やテナント ID の宣言だけではライセンスは同期されません。最後のコマンドでアーカイブ内の変数宣言を確認できます。
 
 バージョンパッケージは、開発者がテナントアプリのプロジェクトのルートディレクトリでビルドします。ビルドのターゲットはデプロイノードが稼働するマシンに合わせます。たとえばデプロイノードが Linux x64、Node.js 24 の場合は次のとおりです。
 
 ```bash
 pnpm build --target linux-x64 --node-version 24 --tar
 tar -tzf storage/exports/dist.tar.gz
+tar -xOzf storage/exports/dist.tar.gz dist/variables.json
 ```
 
 `storage/exports/dist.tar.gz` のポータルと依存関係を確認します。プロジェクトに `check:portal-archive` があれば `pnpm check:portal-archive storage/exports/dist.tar.gz` を実行し、問題を解消してからアップロードします。内容を変更するたびに `package.json` のバージョン番号を上げます。[リモートノード](remote-nodes.md)の OS、CPU アーキテクチャ、Node.js のバージョンがローカルノードと異なる場合、そのノードに開通するテナントは、その環境向けにビルドしたバージョンしか選べません。
@@ -85,7 +86,7 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
 手動アップロードではダイアログに、CI からのプッシュではコマンドの出力に原因が表示されます。よくあるケースは次のとおりです。
 
 - 同じバージョン番号で異なる内容がすでにアップロードされている。再ビルドで内容が変わった場合は新しいバージョン番号が必要です。同じファイルをそのまま再アップロードしても二重には登録されません。
-- パッケージがテナント識別子 `NOCOBASE_TENANT_ID` を宣言しておらず、このバージョンはテナントとして開通できないと表示される。テナントアプリとしてビルドされていないため、開発者による確認が必要です。
+- パッケージに `NOCOBASE_TENANT_ID` やライセンス同期に必要な変数の宣言がない場合、ホスト型テナントを新規作成できません。`tenant` を有効にして再ビルドし、新しいバージョンをアップロードしてください。
 - CI からのプッシュで、キーが無効化または期限切れになっている、あるいはプッシュしたアプリがキーで許可された範囲外である。
 
 ## アプリ名とアイコンの変更

@@ -793,3 +793,23 @@ items:
     en: The amount goes into reports; a lost deal keeps its reason.
     zh: 输赢和金额都进报表。
     where: pipeline
+  "167":
+    en: NocoCRM compared
+    zh: 和其他 CRM 对比
+    where: compare
+  "168":
+    en: "Twenty vs. NocoCRM: Open-Source AI CRM Comparison"
+    zh: Twenty vs. NocoCRM：开源 AI CRM 功能、自动化与定价对比
+    where: compare
+  "169":
+    en: Compare Twenty and NocoCRM across AI agents, sales automation, customization, self-hosting, and pricing.
+    zh: 从 AI Agent、销售自动化、使用体验、定制化和定价等维度，对比 Twenty 与 NocoCRM 两款开源 AI CRM。
+    where: compare
+  "170":
+    en: "Clarify vs NocoCRM: AI CRM Features, Automation, and Pricing Compared"
+    zh: Clarify vs. NocoCRM：开箱即用的云端省心，还是完全掌控的私有部署？
+    where: compare
+  "171":
+    en: Compare Clarify and NocoCRM across AI sales agents, automation, integrations, data security, customization, and pricing.
+    zh: 对比云端 AI CRM Clarify 与开源、自托管 AI CRM NocoCRM，从 AI Agent、销售流程、集成、数据安全、定制化和价格六个维度分析两款产品的差异。
+    where: compare

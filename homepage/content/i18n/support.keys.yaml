@@ -765,3 +765,15 @@ items:
     en: One problem, one task, every customer told
     zh: 同一个问题只跟进一次，客户一个不落
     where: same-problem
+  "162":
+    en: NocoSupport compared
+    zh: 和其他客服系统对比
+    where: compare
+  "163":
+    en: "Chatwoot vs. NocoSupport: Open-Source Customer Support Software Compared"
+    zh: Chatwoot vs. NocoSupport：两款开源客服系统的功能与使用成本对比
+    where: compare
+  "164":
+    en: Compare Chatwoot and NocoSupport across omnichannel support, ticketing, SLAs, AI agents, and self-hosting costs.
+    zh: 从多渠道客服、工单管理、SLA、AI Agent 和使用成本等方面，对比 Chatwoot 与 NocoSupport 两款开源客服系统。
+    where: compare

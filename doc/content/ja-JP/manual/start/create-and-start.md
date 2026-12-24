@@ -1,81 +1,86 @@
 ---
-title: アプリを作成して起動する
-metaDescription: Coding Agent またはコマンドラインで NocoBase 3 アプリを作成し、初期設定を行ってローカルで起動・サインインします。
+title: アプリの作成と起動
+metaDescription: Node.js 24+、pnpm、Git と任意の Coding Agent を用意し、数分で最初の NocoBase アプリを作成・起動します。
 ---
 
-## はじめる前に
+以下では、コミュニティ版の標準テンプレートと SQLite を使ってローカルに NocoBase アプリを起動します。PostgreSQL や MySQL など別のデータベースを使う場合は Coding Agent にそのまま伝えてください。プロフェッショナル版やエンタープライズ版を使う場合は、先に **NocoBase Customer Portal** にログインして商用ライセンスを取得してください。
 
-- Node.js 24 以降、pnpm 11.11 以降、Git がインストール済みであること。エージェントに作成を任せる場合は、サインイン済みのローカル Coding Agent も 1 つ以上用意してください（詳しくは[環境とエージェントを準備する](prepare-environment.md)を参照）。
-- Windows では先に WSL（Ubuntu）をインストールして開き、**以降のコマンド実行と Coding Agent の操作はすべて WSL 内で完結させてください**。Windows 側と WSL 側を混在させないでください。
+## 環境要件
 
-以下の手順では、データベースサーバーを別途用意せずに済むようコミュニティ版テンプレートと SQLite で起動します。PostgreSQL や MySQL など別のデータベースを使う場合は[異なるデータベースでアプリを作成する](../../core/developing-apps/database-configuration.md)を、プロフェッショナル版やエンタープライズ版のテンプレートを使う場合は先に[商用パッケージの認証済みレジストリーを設定する](../../core/developing-apps/overview.md#商用パッケージの認証済みレジストリーを設定する)を参照してください。
+**Node.js 24+**、**pnpm 11.11+**、**Git**、およびサインイン済みの **Coding Agent** が必要です。コマンドはすべて Unix 系シェルで実行します。
+
+### Windows（WSL）
+
+Windows の PowerShell や cmd 上での直接開発には対応していません。管理者権限の PowerShell で WSL をインストールして再起動後、**Ubuntu** を開き、以降の環境構築・コマンド実行・Coding Agent 操作はすべて WSL 内で完結させてください。
+
+```powershell
+wsl --install
+```
+
+### Node.js・pnpm・Git
+
+[nvm](https://github.com/nvm-sh/nvm) または [fnm](https://github.com/Schniz/fnm) で Node.js 24 を入れ、pnpm をインストールします。
+
+```bash
+nvm install 24
+npm install -g pnpm@11.11
+```
+
+Git をインストールし（macOS は `git --version`、Linux / WSL は `sudo apt install git`）、署名を設定します。
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+### Coding Agent
+
+Claude Code、Codex、OpenCode、Cursor など、普段使っている Coding Agent をそのまま利用できます。NocoBase は特定のツールやモデルに縛られず、各ツールがプロジェクト内の `AGENTS.md` と Skills を自動で読み込みます。
 
 ## 作成と起動
 
-以下のいずれかの方法でアプリを作成・起動し、[初回サインインと確認](#初回サインインと確認)へ進みます。
+次のいずれかの方法でアプリを作成・起動します。
 
 ### Coding Agent を使う（推奨）
 
-1. **アプリ作成用の Skill をインストールする**（初回のみ）
+空のディレクトリで Coding Agent を開き、次のプロンプトを送ります（必要に応じて先に `npx skills@latest add nocobase/skills-v3 --skill nocobase-create-app -g` で作成用 Skill を導入することもできます）。
 
-   ターミナルで次を実行し、案内に従って使用する Coding Agent を選びます。
+```prompt
+https://docs.nocobase.com/ja-JP/manual/start/create-and-start/ を読み、このディレクトリにローカル開発用の NocoBase 3 アプリ（標準テンプレート・SQLite）を作成して起動してください。完了したらアクセス URL と初期ログイン情報を教えてください。
+```
 
-   ```bash
-   npx skills@latest add nocobase/skills-v3 --skill nocobase-create-app -g
-   ```
-
-   Coding Agent をすでに開いている場合は、インストール後に再起動して反映させてください。
-
-2. **プロンプトを送って作成・起動する**
-
-   プロジェクトを置くディレクトリで Coding Agent を開き、次を送ります。
-
-   ```prompt
-   my-app ディレクトリに SQLite を使う NocoBase 3 アプリを作成してください。
-   起動したらアクセス先 URL とログインアカウントを教えてください。
-   ```
-
-   エージェントが環境を確認し、プロジェクトの作成、設定の初期化、起動まで行い、アクセス先 URL と既定のログインアカウントを案内します。
+Agent が環境確認、プロジェクト作成、初期設定、起動までを行い、アクセス URL とログイン情報を返します。
 
 ### コマンドラインを使う
 
-1. **プロジェクトを作成して依存パッケージをインストールする**
+プロジェクトを置くディレクトリで順に実行します。
 
-   プロジェクトを置くディレクトリで次を実行します。
+```bash
+PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
+cd my-app
+pnpm nocobase config init --dialect sqlite
+pnpm nocobase config check
+pnpm dev
+```
 
-   ```bash
-   PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
-   ```
+- beta 期間中は公開直後のバージョンを許可するため `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` を付けて実行します。商用テンプレートを使う場合は `--template pro` または `--template enterprise` を指定してください。
+- `config init` で `config.yml` と暗号化キーを生成し（Git 管理外）、`config check` で設定を検証したうえで `pnpm dev` で開発サーバーを起動します。
 
-   NocoBase 3 は現在 beta 版です。`PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` は今回の実行に限り、公開されたばかりのバージョンをインストールできるようにするための指定です。プロフェッショナル版またはエンタープライズ版のテンプレートを使う場合は、`--template pro` または `--template enterprise` を追加してください。
+## 初回ログインと確認
 
-2. **設定を初期化して起動する**
+ブラウザーで表示された URL（既定は `http://127.0.0.1:13000/main/`、**末尾の `/main/` を含めて入力**）を開き、初期管理者でログインします。
 
-   ```bash
-   cd my-app
-   pnpm nocobase config init --dialect sqlite
-   pnpm nocobase config check
-   pnpm dev
-   ```
+- ユーザー名：`nocobase`
+- パスワード：`admin123`
 
-   - `config init`：ローカル設定 `config.yml` とアプリ用キーを生成します。
-   - `config check`：起動時と同じ規則で設定を確認し、問題があれば修正のヒントを表示します。
-   - `pnpm dev`：開発サーバーを起動し、ターミナルに `Local:` のアドレスを出力します（このターミナルを閉じるとアプリが停止します）。
+![初回ログイン後の標準アプリホーム画面](/assets/manual/start/home.webp)
 
-## 初回サインインと確認
+> [!TIP] 共有・公開前の注意
+> チームへ共有する前やサーバーへデプロイする前に、個人設定から初期管理者パスワードを変更し、`config.yml` 内の `secrets.keys` を安全に保管してください。
 
-ブラウザーでアプリのアドレス（例：`http://127.0.0.1:13000/main/`、**末尾の `/main/` を省略しないこと**）を開き、既定の管理者（ユーザー名 `nocobase`、パスワード `admin123`）でサインインします。
-
-![初回サインイン後に表示されるデフォルトアプリのホーム画面](/assets/manual/start/home.webp)
-
-サインイン後の注意点：
-
-- チームで利用したり外部公開したりする前に、個人設定から既定の管理者パスワードを変更してください。
-- `config.yml` にはデータベース接続設定と `secrets.keys` アプリ用キーが含まれ、`.gitignore` により Git にはコミットされません。安全に保管してください。ディレクトリ全体の構成は[プロジェクト構成](../../core/developing-apps/project-structure.md)を参照してください。
-
-**完了の条件**：既定の管理者でサインインでき、アプリのホーム画面と左側のナビゲーションメニューが表示されること。
+**完了の目安**：初期管理者でログインでき、ホーム画面と左メニューが表示されること。
 
 ## 次のステップ
 
-- デフォルトアプリの画面構成と組み込み機能を確認する：[アプリ画面の構成](app-interface.md)
-- ローカルエージェントに自然言語で最初の業務機能を作らせる：[ローカルエージェントでアプリを構築する](../agent/local-agent.md)
+- アプリ画面の 4 つの領域を確認する：[アプリ画面を知る](app-interface.md)
+- Coding Agent で最初の業務機能を作る：[最初の業務機能を開発する](first-feature.md)

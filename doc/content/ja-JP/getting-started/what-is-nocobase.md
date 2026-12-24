@@ -100,4 +100,4 @@ AI + NocoBase は、業務システムの開発から日々の運用まで、次
 - Core から単体で始め、ローカルの Coding Agent で開発する：[Core で最初のアプリを開発する](develop-your-first-app.md)
 - 1 つのコマンドで無料の Studio コミュニティ版をインストールし、最初の要件を一通り試す：[Studio をインストールして使う](collaborate-with-studio.md)
 - IT 資産管理を題材に、本格的な開発から運用までを通して実践する：[NocoBase 3 で信頼できるエンタープライズアプリを構築する](../guides/build-reliable-enterprise-apps.md)
-- Vibe Coding やローコードプラットフォームとの違い、NocoBase 2 と 3 の関係を確認する：[よくある質問](../faq/index.md)
+- Vibe Coding やローコードプラットフォームとの違い、NocoBase 2 と 3 の関係を確認する：[よくある質問](../guides/faq/index.md)

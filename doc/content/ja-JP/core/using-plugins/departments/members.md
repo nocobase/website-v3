@@ -13,7 +13,7 @@ description: コミュニティ版の部門プラグインを組み込みます�
 - **ユーザーとシステムユーザー**：本記事の「ユーザー」は特定の個人を表すアカウントを指し、その人が自分の個人 API Key で送るリクエストも含みます。サービスアカウントやシステム API Key など、特定の個人を表さない ID をシステムユーザーと呼びます。システムユーザーは部門に参加できず、所属を持たず、部門範囲によってレコードを得ることもありません。
 - **エンタープライズ版**：データインポート、組織図、レポートライン管理（直属の上司、レポート関係図）、変更履歴は `@nocobase/app-plugin-department-pro` が提供します。インポート API は本記事の[API で部門とメンバーをインポートする](#api-で部門とメンバーをインポートするエンタープライズ版)、それ以外は[組織図とレポート関係](org-chart-and-reporting.md)を参照してください。
 
-管理者と利用者の画面操作は[部門とメンバーのユーザーガイド](../../../manual/foundation/departments/members.md)を参照してください。
+管理者と利用者の画面操作は[組織構造ユーザーガイド](../../../manual/foundation/organization.md)を参照してください。
 
 ### プラグインが提供するものとアプリが行うこと
 
@@ -407,7 +407,7 @@ pnpm nocobase plugin eject department --list
 
 ### API で部門とメンバーをインポートする（エンタープライズ版）
 
-データインポートはエンタープライズ版プラグイン `@nocobase/app-plugin-department-pro` が提供し、API は `/api/departmentPro` 配下にあります。有効化の方法は[組織図とレポート関係](org-chart-and-reporting.md#対応エディションと前提条件)を参照してください。画面でのインポート操作は[データインポート](../../../manual/foundation/departments/org-chart-and-reporting.md#データインポート)を、インポート API の operationId とエラーコードは[組織図とレポート関係の API とエラー処理](org-chart-and-reporting.md#api-とエラー処理)を参照してください。
+データインポートはエンタープライズ版プラグイン `@nocobase/app-plugin-department-pro` が提供し、API は `/api/departmentPro` 配下にあります。有効化の方法は[組織図とレポート関係](org-chart-and-reporting.md#対応エディションと前提条件)を参照してください。画面でのインポート操作は[組織構造](../../../manual/foundation/organization.md)を、インポート API の operationId とエラーコードは[組織図とレポート関係の API とエラー処理](org-chart-and-reporting.md#api-とエラー処理)を参照してください。
 
 **目的と前提**：人事システムから毎月、新設された部門と人員を同期します。アカウントはユーザー管理で作成済みです。呼び出し側は `department.manage` を持ち、この操作だけを付与した制限付き API Key を使えます。
 

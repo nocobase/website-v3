@@ -23,7 +23,7 @@ To view versions, find and set people, or enable a version, work on the running 
 
 ### Application CLI commands
 
-The running application provides `approvals …` commands through the [application CLI](../../../manual/agent/app-cli.md), such as `nocobase-app approvals list`. Sign in to the target environment first; the commands run as the person signed in and check approval permissions one by one. `approvals --help` lists the commands available to you, and `<command> --help` shows the arguments.
+The running application provides `approvals …` commands through the [application CLI](../../../manual/foundation/cli-and-mcp.md), such as `nocobase-app approvals list`. Sign in to the target environment first; the commands run as the person signed in and check approval permissions one by one. `approvals --help` lists the commands available to you, and `<command> --help` shows the arguments.
 
 In both Community and Pro:
 
@@ -107,7 +107,7 @@ The sync commands need the commands of both approval plugins registered in `cli/
 
 When both sides have changed, `push` and `pull` report a conflict: back up your local changes, pull the online version into another directory to compare and merge, then bind again with `pull --version <no> --bind`, and check and test. `push` and `pull` do not write people files.
 
-For an approval changed in production, export its package from the designer and merge it into the repository; see [Bring online changes back to the repository](../../../manual/foundation/approvals/versions.md#bring-online-changes-back-to-the-repository).
+For an approval changed in production, export its package from the designer and merge it into the repository; see [Bring online changes back to the repository](../../../manual/foundation/approvals/versions-and-release.md).
 
 ## Configuration and environment variables
 
@@ -172,7 +172,7 @@ Approval permissions are granted in **System settings › Roles & permissions**:
 | Approvals (`approvalFlows.documents`) | View all approvals (`view`) | Open the "Items" tab of approval management and view all requests and their details | Can be selected, but only for previewing task handovers; only people can view requests |
 | | Manage approvals (`manage`) | Terminate requests and run custom actions that allow administrators; with Pro, also transfer (as administrator), assign handlers and retry external sync | People only |
 
-With "Follow current user (business operations only)", the online Agent has no approval management permission at all, so it cannot view approvals or configure people either. Select every permission it needs in the Agent's "Custom scope"; it still never exceeds what the current user can do. See [Online Agent permissions and limits](../../../manual/foundation/approvals/design-with-agent.md#online-agent-permissions-and-limits).
+With "Follow current user (business operations only)", the online Agent has no approval management permission at all, so it cannot view approvals or configure people either. Select every permission it needs in the Agent's "Custom scope"; it still never exceeds what the current user can do. See [Online Agent permissions and limits](../../../manual/foundation/approvals/form-and-flow.md).
 
 Pro adds its own actions to these two resources, such as task handover, and personal approval delegation settings. An Agent given both "Hand over tasks" and "View all approvals" can only look up people and preview a handover; a person must carry it out. Holders of "Manage approval flows", or Agents acting for them, can write hooks that run inside the approval transaction with system-level database permissions, so grant it only to system administrators. When choosing people by role in the designer, the role list comes from the approvals API, so no extra "View users" or role settings permission is needed.
 

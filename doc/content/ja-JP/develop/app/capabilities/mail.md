@@ -5,7 +5,7 @@ metaDescription: NocoBase 3 アプリで @nocobase/app-plugin-mail、/mailboxes 
 
 `@nocobase/app-plugin-mail` は個人およびチームのメールボックス（Gmail、Microsoft 365、IMAP/SMTP）を NocoBase 3 アプリに接続し、OAuth と資格情報の暗号化保管、増分同期、閲覧、作成、下書き、添付ファイル、ラベル、署名、送信履歴管理を提供します。システム通知には[通知と配信チャネル](notifications.md)を使い、接続済みメールボックスでの送受信や同期が必要な場合にメールプラグインを利用します。
 
-**メール** ワークスペース（`/mailboxes`、`/mailboxes/team`、`/mailboxes/accounts`）と **システム設定 › コミュニケーション › メールボックス**（`/settings/mail`）の操作手順は[メール管理](../../../manual/foundation/mail/overview.md)を参照してください。
+**メール** ワークスペース（`/mailboxes`、`/mailboxes/team`、`/mailboxes/accounts`）と **システム設定 › コミュニケーション › メールボックス**（`/settings/mail`）の操作手順は[メール管理](../../../manual/foundation/mail.md)を参照してください。
 
 ## 設定と標準ワークスペースルート
 

@@ -12,7 +12,7 @@ metaDescription: "查看文档站全貌，按应用开发、Studio 协作、完�
 | [Core 手册](../core/index.md) | Core 介绍、开发应用、内置能力与插件、开发插件、框架原理、多应用架构、部署与运维、参考 | 按正在开发或维护的功能查阅 |
 | [Studio 手册](../studio/index.md) | 安装配置、成员接入、任务开发、项目管理、Agent 管理、质量管理、发布管理、系统管理、参考 | 按当前任务与操作查阅 |
 | [实战](../guides/build-reliable-enterprise-apps.md) | 用 Core 开发完整应用、通过 Studio 团队协作、最佳实践 | 希望跟随一个完整项目逐步实践时阅读 |
-| [FAQ](../faq/index.md) | 与 Vibe Coding 和低代码的区别、V2 与 V3 关系、技术栈、开发集成与部署维护 | 选型对比或遇到常见疑问时查阅 |
+| [FAQ](../guides/faq/index.md) | 与 Vibe Coding 和低代码的区别、V2 与 V3 关系、技术栈、开发集成与部署维护 | 选型对比或遇到常见疑问时查阅 |
 
 ## 完成首次上手
 

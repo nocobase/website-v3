@@ -1,47 +1,23 @@
 ---
-title: NocoBase 3 documentation
-description: NocoBase is the open-source platform for enterprises to build and run business systems with AI. People define needs and make decisions; agents write code and execute; NocoBase keeps systems reliable and the process under control.
+title: NocoBase 3 Docs
+description: NocoBase is the open-source foundation for building business software with AI, with 30+ built-in enterprise capabilities including authentication, permissions, organization management, and approvals so coding agents ship faster and more reliably.
 ---
 
 <div class="doc-home-modules">
 
 <section class="doc-home-card">
 
-## [User Guide](manual/index.md)
+## [User Manual](manual/index.md)
 
-Learn the application interface, built-in features, configuration, and how to work with Agents.
-
-</section>
-
-<section class="doc-home-card">
-
-## [Develop](core/index.md)
-
-Let agents focus on your business logic. The foundation is ready. Start on your own with 30+ building blocks and consistent development standards, and run systems independently.
+Create and run an app, build business features with a coding agent, configure built-in capabilities, and deploy to production.
 
 </section>
 
 <section class="doc-home-card">
 
-## [Studio](studio/index.md)
+## [NocoBase Studio](studio/index.md)
 
-Agents keep the work moving. Your team stays in control.
-
-</section>
-
-<section class="doc-home-card">
-
-## [Playbook](guides/build-reliable-enterprise-apps.md)
-
-Follow practical guides to build your application.
-
-</section>
-
-<section class="doc-home-card">
-
-## [FAQ](faq/index.md)
-
-Find answers to questions about using NocoBase.
+Enterprise AI app development and delivery platform deployed centrally alongside NocoBase, adopted on demand.
 
 </section>
 
@@ -49,9 +25,9 @@ Find answers to questions about using NocoBase.
 
 <section class="doc-home-apps">
 
-## Apps
+## NocoBase Apps
 
-Open-source business apps built on NocoBase. Ready to use out of the box, and open to customization.
+Open-source business apps built on NocoBase—ready out of the box and customizable anytime with coding agents.
 
 <div class="doc-home-modules">
 
@@ -59,7 +35,7 @@ Open-source business apps built on NocoBase. Ready to use out of the box, and op
 
 ### [NocoCRM](apps/crm/index.md)
 
-Sales CRM. Agents follow up every lead and deal.
+Sales CRM with business agents following up leads and deals.
 
 </section>
 
@@ -67,7 +43,7 @@ Sales CRM. Agents follow up every lead and deal.
 
 ### [NocoITAM](apps/itam/index.md)
 
-IT asset management. Agents look after devices, purchases and licences.
+IT asset management with business agents tracking devices, purchases, and licenses.
 
 </section>
 
@@ -75,15 +51,7 @@ IT asset management. Agents look after devices, purchases and licences.
 
 ### [NocoSupport](apps/support/index.md)
 
-Support tickets. Agents triage, investigate and draft replies.
-
-</section>
-
-<section class="doc-home-card doc-home-card-empty">
-
-### NocoReach
-
-Content and growth. Agents run your content. Documentation coming soon.
+Support desk with business agents triaging, investigating, and drafting replies.
 
 </section>
 

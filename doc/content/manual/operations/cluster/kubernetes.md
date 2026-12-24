@@ -36,7 +36,7 @@ my-app-k8s/
 
 Examples below use namespace `my-app`, image `registry.example.com/team/my-app:1`, and URL `https://apps.example.com/main/`. Replace angle-bracket `<…>` placeholders with real values.
 
-## Using natural language to generate and run deployment with an Agent
+## Deploy with Coding Agent
 
 If your local Agent has access to the application repository and `kubectl` access to the cluster, start by having it inspect the project and generate manifests for review (supply passwords, keys, and registry tokens via local files or existing cluster Secrets rather than in the prompt):
 
@@ -330,4 +330,4 @@ When reusing this deployment across staging, pre-production, and production, wra
 - Multi-instance hosting on traditional Linux servers: [PM2 cluster and Docker Compose](pm2-and-docker.md)
 - Configuration layers, environment variables, and master keys: [Application configuration](../configuration.md)
 - Reverse proxy headers, HTTPS, and WebSockets: [Reverse proxy and HTTPS](../deployment/reverse-proxy.md)
-- Code-level distributed backend registration and extensions: [Develop › Cluster and distributed backend adaptation](../../../develop/app/engineering/cluster-adaptation.md)
+- Developer Kubernetes reference: [Develop › Deploy with Kubernetes](../../../core/deployment/deploy-with-kubernetes.md)

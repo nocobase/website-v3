@@ -1,136 +1,58 @@
 ---
-title: Start and handle approvals
-description: Start approvals, save drafts, follow progress, handle to-dos, set up delegation, view copies and print requests in the approval center.
+title: Approval center & daily tasks
+metaDescription: "Day-to-day guide to NocoBase 3 Approval center: the five workspace views, manual CC read state, all actions, withdraw vs. cancel, transfer/add signer/admin reassignment, Agent pre-review, and print/export."
 ---
 
-Click **Approvals** in the main menu to open the approval center. Everyone who is signed in can use it, and each person sees only the requests they started, handled or were copied on. The number on the menu is how many are waiting for you.
+Every signed-in member can open **Approvals** from the main sidebar by default—no extra page permission is required. The workspace automatically scopes every list to the signed-in user so people only see requests they started, need to act on, already handled, or were copied on.
 
-| List | What it contains |
-| --- | --- |
-| Waiting for me | Requests it is your turn to handle, and under To revise, requests you withdrew or that were returned to you |
-| Handled by me | Requests you approved, rejected, returned or completed |
-| Started by me | Requests and drafts of your own |
-| Copied to me | Requests copied to you |
-| Approval delegation (Pro) | Your delegations, and the requests your delegate handles |
+![Approval center Waiting for me view with the dedicated sidebar on the left and pending request cards with summary fields on the right](/assets/manual/foundation/approvals-center.webp)
 
-![The Started by me list, showing the applicant's requests and their status](/assets/manual/foundation/approvals/center-mine.png)
+## Dedicated workspace and five views
 
-## Start
+Opening **Approvals** switches the sidebar to a focused approval navigation covering all daily tasks:
 
-1. Click **Start an approval** and search for the approval or find it by category.
-2. Fill in the form. The panel beside it shows which steps the request will go through and who handles them.
-3. Click **Submit**.
+- **+ Start approval**: Lists all active approvals the current user is allowed to submit, grouped by category. When a flow allows drafts, you can save halfway and resume later.
+- **Waiting for me**: Groups pending tasks by approval type with live counts. Each card surfaces the applicant, current step, and key summary fields (such as order amount, discount rate, and customer) so reviewers can prioritize at a glance.
+- **Started by me**: Organizes your own requests across **All, In progress, Drafts, and Finished**, highlighting returned or withdrawn requests waiting for revision and resubmission.
+- **Handled by me**: History of every request you approved, completed, or transferred, along with its final outcome.
+- **Copied to me**: Filter by All, Unread, or Read. **Only the copied recipient manually marks an item read or unread**—simply opening a link to inspect a request never clears the unread badge, and you can toggle read state even after the request finishes.
 
-![The start form, with the steps this request will go through on the right](/assets/manual/foundation/approvals/start-form.png)
+> [!TIP] Top-bar pending badge
+> Alongside the main sidebar badge, you can ask your Coding Agent to enable the optional top-bar approval button, which shows the combined count of your pending tasks and any vacant delegation seats.
 
-Not finished yet? Click **Save draft**, then continue or delete it later in Started by me.
+## Request detail and all actions
 
-## Follow up
+Opening any request brings together the multi-step progress bar, the form fields editable at your step, action controls, and the full activity timeline:
 
-Open the request in Started by me. The progress bar shows which step it is at and who it is waiting for, and Activity on the right shows each person's comment and time.
+![Approval detail page showing the step progress bar, comment and decision controls on the left, and the Agent pre-review note on the right timeline](/assets/manual/foundation/approvals-doc.webp)
 
-| What you want | What to do |
-| --- | --- |
-| Take the request back | Click **Withdraw**. Approvers no longer handle it, and it becomes "Withdrawn". If you cannot, hover over the button to see why |
-| Remind the handler (Pro) | Click **Remind**, at most once an hour |
-| Revise it after withdrawing or a return | Open the same request under To revise in Waiting for me, make your changes and click **Resubmit**; the flow starts over |
-| Drop it for good | After withdrawing or a return, click **Cancel request**. The request ends and can no longer be changed or submitted |
+### Core actions
 
-![A request the applicant withdrew: it is waiting to be revised, and can be changed and resubmitted, or canceled](/assets/manual/foundation/approvals/document-withdrawn.png)
+| Action | Who uses it | Behavior & rules |
+| --- | --- | --- |
+| **Approve / Reject** | Approval step assignees | Core voting actions (admins can configure per step whether comments are required and whether rejection is allowed). Final outcomes display as **Approved / Rejected** |
+| **Complete** | Handle step assignees | For non-voting execution steps such as finance payout, receiving goods, or contract stamping—completing moves the flow forward |
+| **Return** | Approval or handle assignees | Requires a reason; routes back to the **applicant**, **previous step**, or **any previously visited step** based on flow settings |
+| **Comment** | Participants | Posts a public note on the timeline without changing flow state |
+| **Remind** (Pro) | Applicant / Admin | Sends a reminder notification to all current pending assignees |
+| **Terminate** | Document administrator | Force-closes an in-progress or pending-revision request (requires a reason and writes an audit log entry) |
 
-![A returned request, with who returned it and their comment at the top](/assets/manual/foundation/approvals/document-returned.png)
+### Withdraw vs. Cancel
 
-You are notified when a request is approved, rejected or returned.
+NocoBase 3 draws a clear line between pulling a request back to edit and ending it for good:
 
-## Handle
+- **Withdraw**: Returns an in-progress request to the applicant's **To revise** state—**the request is not closed**. The applicant can edit fields and resubmit (controlled by flow policy: by default allowed before the first step acts, or configurable to allow anytime before completion or disable entirely). If event hooks reserved leave balance or inventory on submission, withdrawing keeps that hold in place and adjusts it on resubmission.
+- **Cancel**: **Permanently ends** the request as **Canceled**. It can no longer be edited or resubmitted, and any reserved balance or stock is released immediately.
 
-1. Open the request in Waiting for me and check the content.
-2. Enter your **Approval comment**.
-3. Choose an action, then click **Next item** to continue.
+### Transfer, add signer, and admin reassignment (Pro)
 
-![A request opened by the manager, with a comment box and the Approve, Reject and Return buttons on the task card](/assets/manual/foundation/approvals/document-handler.png)
+- **Transfer**: The current assignee hands their main task to a colleague (can be disabled per step). Once transferred, someone has acted on the task, so the applicant can no longer use pre-action withdrawal.
+- **Add signer (before / after)**: Temporarily bring in a colleague to review **before** you decide (control returns to you once they finish) or **after** your approval before moving to the next step.
+- **Admin reassignment**: A document administrator changes the assignee of an open task directly. Unlike a personal transfer, **admin reassignment does not take away the applicant's pre-action withdrawal window**, and both the timeline and audit log clearly record who reassigned whose task to whom.
+- **Candidate restrictions**: When a step restricts eligible candidates, transfers, added signers, admin reassignments, and bulk handovers all enforce that list on the server.
 
-Which actions you can use depends on the approval's settings:
+## Pre-review, printing, and export (Pro)
 
-| Action | Result |
-| --- | --- |
-| Approve | Moves to the next step; when several people approve together, it waits for the others as the rules require |
-| Reject | Ends the request; when voting by ratio or count, it counts as one vote against |
-| Return | Goes back to the applicant or an earlier step for changes |
-| Complete | Moves on once you have filled in what is asked |
-| Transfer (Pro) | Someone else handles this step |
-| Add signer (Pro) | Someone else handles it with you, or gives an opinion first |
-| Comment | Leaves a message without affecting the flow |
-
-When returning, choose who it goes back to:
-
-![The return dialog, where you can return to the applicant or the manager review step and enter a comment](/assets/manual/foundation/approvals/return-dialog.png)
-
-Transfer and Add signer are under **More**:
-
-![The Pro task card: the More menu holds Transfer, Add signer and the example's custom action Request info](/assets/manual/foundation/approvals/task-more-menu.webp)
-
-- **Transfer**: choose who takes over and explain why.
-
-  ![The Transfer dialog: choose who takes over and add a note](/assets/manual/foundation/approvals/transfer-dialog.webp)
-
-- **Add signer**: choose who to add and say what they should confirm.
-
-  ![The Add signer dialog: choose the signer and enter a comment](/assets/manual/foundation/approvals/add-signer-dialog.webp)
-
-- **When someone asks for your opinion**: choose **Agree** or **Disagree** and explain. The original handler makes the decision.
-
-The application may also offer [custom actions](../../../core/using-plugins/approvals/actions.md), such as Request info in the screenshot, which asks an earlier reviewer a question.
-
-## Delegation
-
-<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
-
-Before you travel or take leave, let someone else handle your approvals:
-
-1. In the approval center sidebar, click **Approval delegation**, then **New delegation**.
-2. Choose the delegate and the start and end dates; both days are included.
-3. Save.
-
-![New delegation: choose the delegate, dates and time zone, with a preview of the period below](/assets/manual/foundation/approvals/delegation-new.webp)
-
-Once it takes effect:
-
-- Approvals that arrive during this period go to the delegate, and the activity shows they acted on your behalf.
-- Approvals already waiting for you stay with you.
-- Steps that do not allow delegation still need you.
-
-Edit or cancel it in My delegations, and see what your delegate handles in Delegated approvals:
-
-![My delegations on the Approval delegation page: one upcoming delegation that can be edited or canceled](/assets/manual/foundation/approvals/delegations.webp)
-
-## Copies
-
-Requests copied to you are for your information and need no action. Open them in Copied to me; you can also comment.
-
-When you have read one, click **Mark as read**. Opening it does not change its read status.
-
-![The Copied to me list, with requests under the Unread and Read tabs](/assets/manual/foundation/approvals/center-cc.png)
-
-## Print
-
-<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
-
-Open a submitted request and click **Print** in the header:
-
-1. Choose a template. You can preview and print the **Standard document** directly. For a Word template, preview it, click **Download Word** and print it from Word.
-2. With the Standard document, choose what to print: form contents, attachments, approval results and comments.
-3. Approval results come in two forms:
-   - **Results of each step**: the result, comment, handler and time of each step in the latest submission. If the request was returned before, a line below the table says so.
-   - **Full process**: every submission, including returns and transfers.
-4. Click **Print**. To save a PDF, choose "Save as PDF" in the browser's print window.
-
-On a phone, choose the template and contents first, then tap **Preview**. **Back to options** keeps your choices.
-
-![Print preview of the Standard document, with templates and contents on the left and the preview on the right](/assets/manual/foundation/approvals/print-dialog.webp)
-
-![Preview of a Word template; the filled-in Word file can be downloaded](/assets/manual/foundation/approvals/print-word.webp)
-
-If a template is missing, the request may not be in a status it is available for, or you may not be among the people who can print it. Approval administrators set up templates in the designer; see [Print templates](designer.md#print-templates).
-
-To work with the approval history in a spreadsheet, click **More actions › Export approval record (CSV)**.
+- **Business Agent pre-review**: Paired with [Business Agents](../business-agents.md), an approval assistant can automatically inspect linked orders, customer credit, payment history, or stock levels—or respond when a reviewer asks—and post risk findings as a pre-review note on the timeline (shown above). Regardless of the note, **approving, rejecting, returning, withdrawing, canceling, and transferring always require a human**.
+- **Print approval record**: Any submitted request (excluding drafts) can be printed from **More actions** in the top-right corner with all rounds and timeline events included. Use the built-in layout or bind custom Word / PDF templates via [Template printing](../template-print.md), matching templates by request status (for example, pending-revision requests omit a completion timestamp and stay distinct from canceled ones).
+- **Export activity log (CSV)**: Export the complete multi-round approval history as CSV from **More actions** for archiving and compliance.

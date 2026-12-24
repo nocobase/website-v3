@@ -23,11 +23,11 @@ Enterprise applications preinstall and enable **Cluster readiness** (`@nocobase/
 
 ### Readiness summary and leveled checks
 
-![Cluster readiness overview showing check progress, three environment snapshot cards, and filterable Must fix, To confirm, and Passed checks with fix links](/assets/manual/operations/cluster-readiness-overview.webp)
+![Cluster readiness overview with callouts for readiness verdict and progress, shared services/sync/ID snapshots, and severity-filtered checks with config fixes](/assets/manual/operations/cluster-readiness-overview-annotated.webp)
 
-- **Overall verdict and progress**: Summarizes whether the application is ready, mostly ready with items to confirm, or blocked, alongside counts for **Must fix**, **To confirm**, and **Passed**. Click any counter or filter tab to filter the check list.
-- **Comprehensive built-in checks**: Audits whether the main database or secondary connections use SQLite, whether file collections or the default disk store files on the local host, whether core shared services (Caching, Concurrency locks, Background jobs, Queue, Realtime messages, and Message broker when active—including backends selected explicitly by name) remain instance-local, whether Snowflake `workerId` is still manual, whether `secrets.keys` or `app.publicOrigin` is missing, and whether runtime configuration sync shows lagging or diverged nodes.
-- **Plugin-contributed checks**: Other installed Enterprise plugins register their own cluster rules here. For example, [Audit logs](../../foundation/audit-logs.md) flags a local filesystem export disk as **Must fix** and a local `file` audit transport as **To confirm**. Expanding any pending check shows guidance and a copyable `config.yml` snippet.
+1. **Readiness verdict and progress**: Summarizes whether the application is ready, mostly ready with items to confirm, or blocked, alongside counts for **Must fix**, **To confirm**, and **Passed**.
+2. **Environment snapshot cards**: Surface shared services, configuration sync, and ID generation state at a glance with one-click detail drawers.
+3. **Severity-filtered checks and config fixes**: Audits SQLite connections, local disks, local-only shared services, manual Snowflake `workerId`, missing `secrets.keys` or `app.publicOrigin`, and runtime sync drift. Other Enterprise plugins (such as [Audit logs](../../foundation/audit-logs.md)) register their own rules here, and expanding any check yields a copyable `config.yml` snippet.
 
 ### Shared services drawer, configuration sync, and ID generation
 
@@ -69,7 +69,7 @@ Install and register plugins in the **application source repository** and rebuil
 | **Message Broker** | Transactional domain events, external messaging | `@nocobase/app-plugin-message-broker-rabbitmq` | Keep open-source `@nocobase/app-plugin-message-broker`; verifies pre-created exchanges and queues at startup |
 | **Automatic Snowflake worker IDs** | Numeric primary keys across replicas | `@nocobase/app-plugin-snowflake-worker` | Allocates 32 `workerId` slots (`0`–`31`) via the default server database; keep NTP clocks synchronized |
 
-For plugin registration ordering, full `config.yml` schemas, and `server/config/snowflake.ts` setup, see [Develop › Cluster and distributed backend adaptation](../../../develop/app/engineering/cluster-adaptation.md).
+For plugin registration ordering and full `config.yml` schemas, see [Develop › Multi-instance deployment](../../../core/deployment/multi-instance-deployment.md).
 
 ### Runtime configuration sync and node consistency
 
@@ -116,7 +116,7 @@ Passing `config check`, `/api/healthz`, and `/settings/distributed` does not pro
 | **ID generation and config sync** | Concurrent inserts on A and B have no ID collisions; online settings saved on A take effect on B within the sync interval |
 | **Failover** | Stopping one instance keeps requests and sessions working seamlessly on the surviving instance |
 
-## Using natural language to plan and run rollout with an Agent
+## Deploy with Coding Agent
 
 Before modifying code or scaling out, ask your local development Agent to perform a read-only audit using the bundled Cluster readiness Skill:
 
@@ -139,4 +139,4 @@ Install and register the required Enterprise distributed plugins, disable auto-m
 - Deploy, roll out, and package Helm charts on Kubernetes: [Kubernetes and Helm deployment](kubernetes.md)
 - Layered configuration, runtime store, and `secrets.keys` rotation: [Application configuration](../configuration.md)
 - Single-instance deployment basics and reverse proxy HTTPS: [Production deployment](../deployment/overview.md), [Reverse proxy and HTTPS](../deployment/reverse-proxy.md)
-- Code-level distributed plugin registration, backend schemas, and extension APIs: [Develop › Cluster and distributed backend adaptation](../../../develop/app/engineering/cluster-adaptation.md)
+- Code-level multi-instance and distributed plugin reference: [Develop › Multi-instance deployment](../../../core/deployment/multi-instance-deployment.md)

@@ -18,7 +18,7 @@ description: 面向应用开发者的审批参考：插件包与注册、审批�
 
 ## 手动安装与注册
 
-通常让 Agent 完成，见[快速开始](../../../manual/foundation/approvals/quickstart.md)。要自己执行时按下面的步骤。
+通常让 Agent 完成，见[快速开始](../../../manual/foundation/approvals/overview.md)。要自己执行时按下面的步骤。
 
 默认应用模板已经带上社区版审批包，但不会自动启用。在应用根目录执行：
 

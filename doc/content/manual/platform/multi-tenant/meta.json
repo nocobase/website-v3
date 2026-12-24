@@ -1,0 +1,25 @@
+{
+  "title": "Multi-tenant",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview"
+    },
+    {
+      "type": "page",
+      "path": "setup-and-security"
+    },
+    {
+      "type": "page",
+      "path": "apps-and-releases"
+    },
+    {
+      "type": "page",
+      "path": "tenants"
+    },
+    {
+      "type": "page",
+      "path": "operations"
+    }
+  ]
+}

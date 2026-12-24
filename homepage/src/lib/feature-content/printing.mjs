@@ -57,5 +57,7 @@ export default {
     ],
   },
   related: ['storage', 'approvals', 'mail'],
-  manual: [],
+  manual: [
+    ['foundation/template-print', '模板打印', 'Template printing'],
+  ],
 };

@@ -1,63 +1,36 @@
 ---
-title: What is NocoBase 3
-metaDescription: Understand NocoBase 3 from the User Guide perspective—its ready-to-use application foundation, three-layer Agent workflow, and a roadmap across Getting Started, Built-in Foundation, Operations, and Platform capabilities.
+title: What is NocoBase
+metaDescription: NocoBase is the open-source foundation for building business software with AI, with 30+ built-in enterprise capabilities including authentication, permissions, organization management, and approvals so coding agents ship faster and more reliably.
 ---
 
-NocoBase 3 is an open-source platform for building and running enterprise business systems with AI: **people define requirements, set rules, and review outcomes; agents write business code and assist with daily operations; the application foundation provides reliable shared capabilities and security boundaries**.
+NocoBase is the open-source foundation for building business software with AI. With 30+ built-in enterprise capabilities—including authentication, permissions, organization management, and approvals—coding agents focus directly on your business code, shipping faster and more reliably.
 
-Unlike coding every subsystem from scratch or dragging widgets inside a proprietary no-code runtime, a NocoBase 3 project produces a **standard, standalone business application**—TypeScript, React, and Node.js source code and data that you fully own—without asking AI to reinvent authentication, permissions, database tooling, file storage, notifications, or AI orchestration on every project.
+![NocoBase System settings showing the full built-in capability menu on the left and fine-grained roles, actions, and row-level scopes on the right](/assets/manual/start/first-feature-roles.webp)
 
-## How NocoBase 3 works: Foundation + Three Agent Layers
+## Why start on NocoBase
 
-Building and running an application with NocoBase 3 rests on two pillars working together:
+AI writes code fast, but reliable business software should not be built from scratch every time.
 
-### 1. A ready-to-use application foundation
+- **Proven capabilities out of the box**: High-risk modules such as authentication, fine-grained permissions, organization structure, approvals, files, notifications, and audit logs ship ready to use with management UIs, so AI never has to reinvent them per project and admins can adjust rules without touching code.
+- **Consistent standards that prevent drift**: Every project includes a standard layout, clear API contracts, and Skills, keeping architecture aligned across developers, coding tools, and models.
+- **Full ownership and room to grow**: Business code stays in your repository with no lock-in to coding tools, models, or databases. Standard features can be customized locally per page or API (`eject`), apps run independently once deployed, and the same foundation scales to multi-portal, multi-app, multi-tenancy, and high availability.
 
-Every newly created application ships with enterprise essentials maintained and upgraded by NocoBase:
+## Core capabilities
 
-- **Accounts & access control**: users, roles with page/operation/row-level data scopes, multiple authentication providers, least-privilege API keys, and audit logs;
-- **Core operational building blocks**: multi-database support and database explorer, local and S3 file storage, scheduled jobs, in-app and multi-channel notifications, mailboxes, and plugin management;
-- **Built-in AI infrastructure**: model services, agent runtimes, Online Agents, versioned Skills, permission-aware Knowledge bases, and usage tracking;
-- **Consistent engineering conventions**: standard project layout, `AGENTS.md` rules, and development Skills so different people, models, and coding tools stay aligned on one maintainable architecture.
+Every NocoBase app comes with these enterprise modules ready to reuse or enable on demand:
 
-### 2. Three layers of Agent collaboration
-
-Across building, daily operations, and external automation, people and agents collaborate across three layers sharing **one unified authentication, role, and row-level permission model** (see [Using Agents › Overview](agent/overview.md)):
-
-| Layer | What it solves | How you use it |
-| --- | --- | --- |
-| **[Build apps with a local agent](agent/local-agent.md)** | Develop and iterate on business features in the codebase | Use Codex, Claude Code, Antigravity, DeepSeek Harness, or OpenCode to create tables, pages, and APIs, [reuse built-in capabilities](agent/built-in-capabilities.md), and run tests |
-| **[Online Agent](agent/online-agent.md)** | Help team members with daily business work inside the running app | Work with Chat Agents and Coding Agents from the side panel or record pages to query data, draft forms, triage issues, and follow team Skills |
-| **[Application CLI](agent/app-cli.md)** | Let terminals, CI, and external agents act on the running app safely | Connect the branded CLI and bundled Skill from the account menu to invoke permission-filtered business commands as your user or a scoped API key |
-
-Whether a human clicks in the UI, collaborates with an Online Agent, or runs an Application CLI command, the server enforces the same role and row-level rules, and high-risk actions can be marked `humanOnly` so they always require direct human confirmation in the UI.
-
-## Who this guide is for & where to start
-
-- **Trying NocoBase 3 for the first time or building solo**: start with [Prepare environment & agent](start/prepare-environment.md), [create and launch your app](start/create-and-start.md), tour the [application interface](start/app-interface.md), and build your first module with a local agent.
-- **Adding AI collaboration to an existing app**: read [Using Agents](agent/overview.md) to learn how to [reuse built-in capabilities](agent/built-in-capabilities.md) and enable [Online Agents](agent/online-agent.md) and the [Application CLI](agent/app-cli.md).
-- **Administrators & operations teams**: configure built-in modules under [Application Foundation](foundation/users.md), deploy and scale with [Deployment & Operations](operations/deployment/overview.md), or adopt [Platform Capabilities](platform/overview.md).
-
-## How this guide is organized
-
-The sidebar follows the full lifecycle from first launch to production scale:
-
-| Section | What it covers | Key entry points |
-| --- | --- | --- |
-| **Quick Start** | Environment & coding tool setup, creating and running an app, interface tour | [Prepare environment & agent](start/prepare-environment.md) · [Create and start](start/create-and-start.md) · [App interface](start/app-interface.md) |
-| **Using Agents** | Three-layer agent workflow, building features, wiring capabilities, Online Agents, CLI, prompts | [Overview](agent/overview.md) · [Local agent](agent/local-agent.md) · [Online Agent](agent/online-agent.md) · [Application CLI](agent/app-cli.md) · [Common prompts](agent/prompts.md) |
-| **Application Foundation** | Configuring built-in System settings modules | [Users](foundation/users.md) · [Roles & permissions](foundation/roles-and-permissions.md) · [Authentication](foundation/authentication.md) · [API keys](foundation/api-keys.md) · [Agents](foundation/agents/overview.md) · [Knowledge](foundation/knowledge.md) · [Approvals](foundation/approvals/overview.md) |
-| **Deployment & Operations** | Configuration, production deployment, upgrades, and clustering | [Configuration](operations/configuration.md) · [Deployment](operations/deployment/overview.md) · [Upgrade](operations/upgrade.md) · [Cluster](operations/cluster/overview.md) |
-| **Platform Capabilities** | Enterprise architecture for multi-portal, multi-app, and multi-tenant scenarios | [Overview](platform/overview.md), [Multi-portal](platform/multi-portal.md), [Multi-app](platform/multi-app.md), [Multi-tenant](platform/multi-tenant.md) |
-
-## How User Guide relates to Develop and Studio
-
-- **User Guide (this section)**: for app builders, operators, and administrators—focuses on working with agents, configuring built-in capabilities, and deploying applications.
-- **[Develop](../core/index.md)**: for developers working deep in source code and extensions—covers architecture, server/client framework APIs, plugin authoring, and technical references.
-- **[Studio](../studio/index.md)**: a collaborative agent workbench for multi-person, multi-project teams—manages agent teams, review workflows, quality gates, and spend governance. Individuals and small teams can start independently with this guide, and deployed applications always run independently of Studio.
+| Area | Capabilities |
+| --- | --- |
+| **Identity & access** | [Users](foundation/users.md), [organization structure](foundation/organization.md), [roles & permissions](foundation/roles-and-permissions.md) (page, action, row-level, and field access), [authentication](foundation/authentication.md) (SSO, LDAP, 2FA, passkeys), [API keys](foundation/api-keys.md), [audit logs](foundation/audit-logs.md) |
+| **Workflow & collaboration** | [Approvals](foundation/approvals/overview.md), [record lifecycles](foundation/lifecycles.md), [notifications](foundation/notifications.md), [mail](foundation/mail.md), [scheduled jobs](foundation/schedules.md) |
+| **Data & files** | [Database](foundation/database.md) (8 databases, external connections, versioned migrations, read-only explorer), [file storage](foundation/file-storage.md) (local and S3/OSS, browser preview), [template printing](foundation/template-print.md) |
+| **AI** | [Business agents](foundation/business-agents.md) (inherited user permissions and human sign-off), [models](foundation/models.md), [runtimes](foundation/runtimes.md), [skills](foundation/skills.md), [knowledge base](foundation/knowledge.md), [usage](foundation/usage.md), [app CLI & MCP](foundation/cli-and-mcp.md) |
+| **Interface & extensions** | [UI components](foundation/ui-components.md), [pages & menus](foundation/pages-and-menus.md), [appearance](foundation/appearance.md), [plugins](foundation/plugins.md), and granular source ejection |
+| **Operations & platform** | [Configuration](operations/configuration.md), [production deployment](operations/deployment/overview.md), [upgrades](operations/upgrade.md), [clustering](operations/cluster/overview.md), [multi-portal / multi-app / multi-tenant](platform/overview.md) |
 
 ## Next steps
 
-- Set up Node.js 24+ and your local coding agent: [Prepare environment & agent](start/prepare-environment.md)
-- Create and launch a running NocoBase 3 app: [Create and start an application](start/create-and-start.md)
-- Compare NocoBase 3 with Vibe Coding, no-code platforms, or NocoBase 2: [FAQ](../faq/index.md)
+- [Create and start an application](start/create-and-start.md)
+- [Application interface](start/app-interface.md)
+- [Develop](../core/index.md) (framework APIs, project layout, and plugin authoring)
+- [FAQ](../guides/faq/index.md)

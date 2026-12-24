@@ -5,7 +5,7 @@ metaDescription: "@nocobase/app-plugin-agents のステートレス Streamable H
 
 `@nocobase/app-plugin-agents` は、`<APP_BASE_PATH>/api/mcp` にステートレスな Streamable HTTP 形式の MCP サーバーを備えています。HTTP ルートごとに個別の MCP ツールを並べるのではなく、アプリの OpenAPI ドキュメントと CLI コマンドカタログから導出した 3 つのメタツール（`list_modules`、`list_actions`、`invoke_action`）を提供します。各実行は呼び出し元の API キーを引き継いだ通常の内部 HTTP リクエストとしてディスパッチされるため、ルートミドルウェア、業務権限、行レベルポリシーが直接 API を呼ぶ場合とまったく同じに適用されます。
 
-管理画面（**システム設定 › AI › MCP**）での有効化や運用手順は [アプリ CLI と MCP](../../../manual/foundation/agents/cli-and-mcp.md) を参照してください。ターミナル自動化、ファイル送受信、同梱スキル配布が必要な場合は [アプリ CLI クライアントの提供](app-cli.md) を利用します。
+管理画面（**システム設定 › AI › MCP**）での有効化や運用手順は [アプリ CLI と MCP](../../../manual/foundation/cli-and-mcp.md) を参照してください。ターミナル自動化、ファイル送受信、同梱スキル配布が必要な場合は [アプリ CLI クライアントの提供](app-cli.md) を利用します。
 
 ## MCP サーバーを有効化して設定する
 

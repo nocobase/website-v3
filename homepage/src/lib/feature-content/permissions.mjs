@@ -81,6 +81,6 @@ export default {
   manual: [
     ['foundation/roles-and-permissions', '角色与权限', 'Roles & permissions'],
     ['foundation/api-keys', 'API 密钥', 'API keys'],
-    ['agent/online-agent', '在线 Agent', 'Online Agents'],
+    ['foundation/business-agents', '业务 Agent', 'Business agents'],
   ],
 };

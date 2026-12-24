@@ -36,7 +36,7 @@ my-app-k8s/
 
 以下は Namespace `my-app`、イメージ `registry.example.com/team/my-app:1`、URL `https://apps.example.com/main/` の例です。`<…>` は実環境の値へ置き換えてください。
 
-## 自然言語で Agent にマニフェスト作成とデプロイを依頼する
+## Coding Agent によるデプロイ
 
 ローカルの開発 Agent がリポジトリと対象クラスターの `kubectl` にアクセスできる場合は、まず構成確認とマニフェスト生成を依頼してレビューします（パスワード、鍵、レジストリトークンはプロンプトへ書かず、ローカルファイルや既存 Secret から渡します）。
 
@@ -330,4 +330,4 @@ curl --fail https://apps.example.com/main/api/healthz
 - 従来サーバーでのマルチプロセス / コンテナ構成：[PM2 クラスターと Docker Compose 複数インスタンス](pm2-and-docker.md)
 - 設定階層、環境変数、マスターキー管理：[アプリ設定](../configuration.md)
 - リバースプロキシ、HTTPS、WebSocket 透過：[リバースプロキシと HTTPS](../deployment/reverse-proxy.md)
-- ソースコードレベルの分散プラグイン登録・設定と拡張：[開発 › クラスターと分散バックエンド適応](../../../develop/app/engineering/cluster-adaptation.md)
+- 開発者向け Kubernetes デプロイリファレンス：[開発 › Kubernetes でデプロイ](../../../core/deployment/deploy-with-kubernetes.md)

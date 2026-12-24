@@ -5,7 +5,7 @@ metaDescription: Integrate @nocobase/app-plugin-mail, its /mailboxes workspace s
 
 `@nocobase/app-plugin-mail` connects personal and team mailboxes (Gmail, Microsoft 365, and IMAP/SMTP) to a NocoBase 3 application, managing OAuth/credential storage, incremental synchronization, reading, composing, drafts, attachments, labels, signatures, and delivery tracking. Use [Notifications and delivery channels](notifications.md) for system alerts; use Mail when users read or send through connected mailboxes.
 
-For administrator and end-user configuration in **Mail** (`/mailboxes`, `/mailboxes/team`, `/mailboxes/accounts`) and **System settings › Communications › Mailboxes** (`/settings/mail`), see [Mail](../../../manual/foundation/mail/overview.md).
+For administrator and end-user configuration in **Mail** (`/mailboxes`, `/mailboxes/team`, `/mailboxes/accounts`) and **System settings › Communications › Mailboxes** (`/settings/mail`), see [Mail](../../../manual/foundation/mail.md).
 
 ## Configuration and built-in workspace routes
 

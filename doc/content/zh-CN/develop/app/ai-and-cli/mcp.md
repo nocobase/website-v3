@@ -5,7 +5,7 @@ metaDescription: 通过 @nocobase/app-plugin-agents 在 /api/mcp 以无状态 St
 
 `@nocobase/app-plugin-agents` 在 `<APP_BASE_PATH>/api/mcp` 内置了一个无状态 Streamable HTTP MCP Server。它不会为每个接口单独注册一个工具，而是基于应用的 OpenAPI 文档与 CLI 命令目录，统一提供三个元工具（`list_modules`、`list_actions`、`invoke_action`）。每次工具调用都会携带调用者的 API Key 在应用内部作为普通 HTTP 请求派发，因此路由中间件、业务权限和行级数据规则与直接调用接口完全一致。
 
-后台开关配置与用户接入引导见[应用 CLI 与 MCP](../../../manual/foundation/agents/cli-and-mcp.md)。若需要终端脚本自动化、文件上传下载或向本地编码 Agent 分发应用技能，见[为应用提供 CLI 客户端](app-cli.md)。
+后台开关配置与用户接入引导见[应用 CLI 与 MCP](../../../manual/foundation/cli-and-mcp.md)。若需要终端脚本自动化、文件上传下载或向本地编码 Agent 分发应用技能，见[为应用提供 CLI 客户端](app-cli.md)。
 
 ## 启用与配置 MCP 服务
 

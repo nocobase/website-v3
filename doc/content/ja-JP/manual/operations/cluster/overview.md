@@ -23,11 +23,11 @@ Enterprise アプリには **クラスター準備状況**（`@nocobase/app-plug
 
 ### 準備状況サマリーと重要度別チェック項目
 
-![クラスター準備状況のメイン画面。上部にチェック進捗と 3 枚の環境スナップショットカード、下部に「対応必須」「要確認」「合格」で絞り込めるチェック項目と対処ガイドを表示](/assets/manual/operations/cluster-readiness-overview.webp)
+![クラスター準備状況画面：総合判定と進捗、共有サービス・設定同期・ID 生成スナップショット、重要度別チェック項目と修正ガイドを番号付きで表示](/assets/manual/operations/cluster-readiness-overview-annotated.webp)
 
-- **総合判定と進捗バー**：クラスター要件を満たしているか（未達、一部要確認、準備完了）と、**対応必須**・**要確認**・**合格** の件数を表示し、件数やタブからチェック一覧を絞り込めます。
-- **組み込み診断の網羅範囲**：メインデータベースおよび補助接続での SQLite 利用、ファイルコレクションと既定ディスクのローカル保存、コア共有サービス（キャッシュ、並行ロック、バックグラウンドジョブ、キュー、リアルタイム通知、有効時のメッセージブローカーおよび名前指定バックエンド）のローカル残存、Snowflake `workerId` の手動設定、`secrets.keys` や `app.publicOrigin` の未設定、動的設定ストアの同期遅延や設定ドリフトを自動検出します。
-- **他プラグインによる拡張チェック**：インストール済みの他 Enterprise プラグインも独自のクラスター要件を登録します。たとえば[監査ログ](../../foundation/audit-logs.md)を有効化している場合、エクスポート先がローカルディスクなら **対応必須**、ローカルの `file` 出力なら **要確認** として表示されます。各項目を展開すると修正手順とコピー可能な `config.yml` 例を確認できます。
+1. **総合判定と進捗バー**：クラスター要件を満たしているか（未達、一部要確認、準備完了）と **対応必須**・**要確認**・**合格** の件数を一覧表示します。
+2. **環境スナップショットカード**：共有サービス、設定同期、ID 生成の 3 領域をひと目で確認でき、詳細ドロワーへ直行できます。
+3. **重要度別チェック項目と修正ガイド**：SQLite 利用、ローカルディスク、プロセスローカルの共有サービス、手動 `workerId`、`secrets.keys` / `app.publicOrigin` 未設定、設定同期ドリフトを自動検出し、[監査ログ](../../foundation/audit-logs.md)など他 Enterprise プラグインの制約も統合します。各項目を展開するとコピー可能な `config.yml` 例を確認できます。
 
 ### 共有サービス詳細、設定同期、ID 生成の確認
 
@@ -69,7 +69,7 @@ Enterprise アプリには **クラスター準備状況**（`@nocobase/app-plug
 | **Message Broker（メッセージブローカー）** | トランザクション内ドメインイベント、外部システム連携 | `@nocobase/app-plugin-message-broker-rabbitmq` | `@nocobase/app-plugin-message-broker` を残したまま併用。起動時に Exchange と Queue の存在を検証 |
 | **Snowflake ID 自動割り当て** | 複数インスタンスでの数値主キー生成 | `@nocobase/app-plugin-snowflake-worker` | 既定のサーバー DB で `0`〜`31` の 32 枠を自動割り当て。全ノードで NTP 時刻同期を維持 |
 
-登録順序、詳細な `config.yml` 定義、`server/config/snowflake.ts` の差し替え手順は[開発 › クラスターと分散バックエンド適応](../../../develop/app/engineering/cluster-adaptation.md)を参照してください。
+登録順序と詳細な `config.yml` 定義は[開発 › マルチインスタンスデプロイ](../../../core/deployment/multi-instance-deployment.md)を参照してください。
 
 ### 動的設定の同期とノード間の一貫性
 
@@ -116,7 +116,7 @@ database:
 | **ID 生成と設定同期** | A・B 同時作成で ID 衝突が起きず、A でオンライン変更した設定が同期間隔内に B へ反映される |
 | **フェイルオーバー** | 片方のインスタンスを停止してもロードバランサーが稼働中インスタンスへ切り替え、業務とセッションが継続する |
 
-## 自然言語で Agent にクラスター適応とデプロイを依頼する
+## Coding Agent によるデプロイ
 
 コード変更や増設の前に、ローカルの開発 Agent にクラスター準備 Skill を使った読み取り専用診断を依頼できます。
 
@@ -139,4 +139,4 @@ database:
 - コンテナ基盤での展開、ローリング更新、Helm 化：[Kubernetes と Helm デプロイ](kubernetes.md)
 - `config.yml` の階層構造、動的設定ストア、鍵ローテーション：[アプリ設定](../configuration.md)
 - 単機デプロイの基礎と HTTPS リバースプロキシ：[本番デプロイ](../deployment/overview.md)、[リバースプロキシと HTTPS](../deployment/reverse-proxy.md)
-- ソースコードレベルの分散プラグイン登録・設定契約・拡張 API：[開発 › クラスターと分散バックエンド適応](../../../develop/app/engineering/cluster-adaptation.md)
+- ソースコードレベルのマルチインスタンスと分散プラグイン参照：[開発 › マルチインスタンスデプロイ](../../../core/deployment/multi-instance-deployment.md)

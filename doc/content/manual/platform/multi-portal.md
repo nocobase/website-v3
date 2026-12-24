@@ -1,155 +1,89 @@
 ---
 title: Multi-portal
-metaDescription: "Organize multiple business portals inside an Enterprise application: enable multi-portal via template or capability toggle, add and install portals, switch from My portals, and configure three-layer portal permissions for roles and API keys."
+metaDescription: "Organize multiple business portals inside one NocoBase Enterprise app: capability boundaries, portal lifecycle and safe uninstall, My portals switcher, 3-tier role and API key permissions, and Coding Agent prompts."
 minimumEdition: enterprise
 ---
 
-When a single NocoBase 3 application serves several distinct business lines (such as inventory, orders, and asset management) and each needs its own branding, navigation, and landing page while sharing one user directory, runtime, and release cadence, use **Multi-portal**.
+Use **Multi-portal** when one NocoBase 3 application serves multiple business lines—such as Inventory, Orders, and Assets—and each needs its own brand, home page, and navigation while continuing to share one user directory, runtime, and release schedule.
 
-## What is Multi-portal
+## Capability boundaries
 
-A portal is an **independent business entry point inside the same application**. When a user enters a portal, the interface switches to that portal's own layout, logo, and sidebar navigation while preserving shared application header actions such as notifications, Online Agents, and the account menu.
+Entering a portal switches the frame to that portal's own layout, logo, and navigation menu while keeping the application's shared top-right actions (inbox, Business Agent, and account menu):
 
-::figure architecture-style+architecture-portals | Multiple business portals run inside one application and share authentication and runtime.
+::figure architecture-style+architecture-portals | Multiple business portals run inside one app, sharing authentication and runtime.
 
-Keep the scope of a portal clear:
+- **Shared identity and releases**: All portals share users, roles, configuration, and runtime, and build, deploy, and upgrade together with the application.
+- **Not a tenant boundary**: Portals organize business workspaces inside one app; data access stays controlled by role permissions and data scopes (your app can still connect to multiple [databases](../foundation/database.md)). When you need separate codebases, databases, and release schedules, use [Multi-app](multi-app.md) or [Multi-tenant](multi-tenant/overview.md).
 
-- **Shared sign-in and releases**: all portals share one set of users, roles, configuration, and runtime, and are built, deployed, and upgraded together with the application.
-- **Not a tenant or app boundary**: data access across portals is still enforced by role permissions and data scopes; an app can attach multiple database connections rather than storing every portal's tables in one database. When business areas need independent releases, isolated databases, and separate operational lifecycles, use [Multi-app](multi-app.md) or [Multi-tenancy](multi-tenant.md).
+## Enabling Multi-portal and managing lifecycle
 
-## Create or enable Multi-portal
+Multi-portal is an Enterprise capability (obtain commercial licensing via NocoBase Customer Portal). Start a new project from the Multi-portal template, or ask your Coding Agent inside an existing Enterprise app to enable Multi-portal and scaffold the business portals you need.
 
-Multi-portal is an Enterprise capability; the template, plugin, and portal generator come from the commercial registry. Before starting, prepare Node.js 24+, pnpm 11, and [configure commercial registry access](../../core/developing-apps/overview.md).
+**Settings › Portals** manages every portal registered in the application's source code (portals are bundled with your app rather than downloaded dynamically from an external store):
 
-### Create a new multi-portal application
+![Settings › Portals list filtering All, Enabled, Disabled, and Not installed portals, showing Inventory and Orders enabled and Assets not installed](/assets/manual/platform/multi-portal-settings.webp)
 
-Specify the `multi-portal` template alias when creating a project, or ask a local coding agent in the parent directory:
+Use each row's action menu to manage a portal's lifecycle:
 
-```bash
-pnpm create @nocobase/app@beta my-portals --template=multi-portal --template-tag=beta
-cd my-portals
-pnpm nocobase config init
-pnpm nocobase config check
-pnpm dev
-```
-
-Or ask your local agent directly:
-
-```prompt
-Create a NocoBase 3 multi-portal application for local development in the my-portals directory.
-Confirm the database and access URL with me first, and share the URL and initial admin account once it is running.
-```
-
-### Enable in an existing Enterprise application
-
-If you already have an Enterprise application (`@nocobase/app-template-enterprise`), preview and enable the `multi-portal` capability in the project root without recreating the project:
-
-```bash
-pnpm app:enable multi-portal
-pnpm app:enable multi-portal --apply
-pnpm install
-pnpm nocobase config check
-```
-
-Enabling only registers the multi-portal plugin and adds the portal generator dependency; it leaves existing layouts, routes, and business code untouched. Community applications must [upgrade to Enterprise](../operations/upgrade.md) first. After restarting the app, **My portals** (`/portals`) appears in the sidebar and **Portals** (`/settings/portals`) appears under System settings.
-
-## Add and manage portals
-
-**System settings › Portals** manages portals **already bundled in the application source**; it does not download packages from an online store. To add a portal, generate and register its package first, then install and enable it in the UI.
-
-### Add a portal with an Agent or the generator
-
-Ask a local agent in the application root to generate a portal and build its pages and endpoints:
-
-```prompt
-Add an Inventory portal to this application with the title "Inventory",
-description "Manage stock levels, warehouses, and replenishment.", and the Warehouse icon.
-Start with three pages: Overview, Materials, and Warehouses.
-```
-
-Or run the portal generator manually:
-
-```bash
-pnpm create @nocobase/portal@beta inventory \
-  --title 'en-US=Inventory' --title 'zh-CN=库存管理' \
-  --description 'en-US=Manage stock levels, warehouses, and replenishment.' \
-  --description 'zh-CN=管理物料库存、仓库与补货单。' \
-  --icon Warehouse
-```
-
-The generator creates a portal package under `packages/app-portal-inventory/`, installs dependencies, and registers it on both the client and server. Title, description, icon, tone, and URL key (`nocobase.portal.key`) live in that package's `package.json`. Keep `key` unchanged after release so saved links and portal API paths stay valid.
-
-### Install, enable, disable, and uninstall portals
-
-After restarting the dev server (or rebuilding and deploying in production), the new portal appears under **System settings › Portals** with status **Not installed**.
-
-![Portals page under System settings showing enabled and uninstalled portals with status filters and actions](/assets/manual/platform/multi-portal-settings.webp)
-
-Use the **…** menu on each row to manage its lifecycle:
-
-| Status | Available actions | Behavior |
+| Status | Available actions | Behavior & guarantees |
 | --- | --- | --- |
-| **Not installed** | Install | Checks portal dependencies, runs database migrations and seeds, and enables entry once finished |
-| **Enabled** | Enter, Disable, Uninstall | **Disable** immediately blocks access for all users, API keys, and agents while preserving data and grants so you can re-enable later |
-| **Disabled** | Enable, Uninstall | Restores entry immediately with existing role and API key grants intact |
-| **Failed** | Retry | After fixing missing dependencies or database issues, resumes using recorded database task history |
+| **Not installed** | Install | Checks dependencies and runs initialization database tasks, then enables the portal automatically |
+| **Enabled** | Open, Disable, Uninstall | **Disabling** immediately blocks access for all members, API keys, and Agents while preserving data and role grants for instant re-enabling |
+| **Disabled** | Enable, Uninstall | Restores entry with all previous role and API key grants intact |
+| **Failed** | Retry | Resumes recovery from the failed step once dependency or database issues are fixed |
 
-> [!NOTE]
-> **Uninstalling a portal** closes its entry point and stops portal-owned resources while **retaining business data, configuration, and migration history**; it never deletes source code or database tables. If another installed portal depends on it, uninstall is blocked until the dependent portal is uninstalled first. You can reinstall at any time to resume.
+> [!NOTE] Uninstalling preserves business data
+> **Uninstalling a portal** closes its entry point and stops runtime resources while **preserving all business data, configuration, and migration history** so it can be reinstalled later. If another installed portal depends on it, the platform blocks uninstallation until dependent portals are removed first.
 
-## Enter and switch from My portals
+## Opening and switching from My portals
 
-Signed-in users open **My portals** (`/portals`; legacy `/workbench` redirects here) from the main sidebar to see cards for every running portal they are allowed to access. Administrators with management permissions also see a **Portals** shortcut in the top-right corner.
+Signed-in members open **My portals** from the main sidebar to see cards for every enabled portal they are allowed to access; administrators also get a top-right **Portals** shortcut to the management page:
 
-![My portals page showing cards for all enabled portals accessible to the current user](/assets/manual/platform/multi-portal-my-portals.webp)
+![My portals page showing cards for the enabled Inventory and Orders portals the signed-in member can enter](/assets/manual/platform/multi-portal-my-portals.webp)
 
-Select any card to enter that portal's dedicated workspace:
+Click any card to enter that portal's dedicated workspace:
 
-![Inventory portal workspace with its own brand, portal switcher, sidebar navigation, and shared application header actions](/assets/manual/platform/multi-portal-workspace.webp)
+![Inventory portal workspace with its own logo, portal switcher, permitted sidebar pages, and shared application header controls](/assets/manual/platform/multi-portal-workspace.webp)
 
-- The top-left area displays the portal's own logo and **portal switcher**, letting users jump directly to other authorized portals or return to **My portals**.
-- The sidebar lists only the pages granted to the current user inside that portal.
-- The top-right header retains shared application controls such as notifications, Online Agents, and the account menu.
+- The top-left displays the portal's own brand and **portal switcher**, letting members jump directly between authorized portals or return to **My portals**.
+- The sidebar automatically hides pages the member is not allowed to open. If every permitted page requires a specific record parameter, the portal opens a helpful landing view pointing members to their record links.
+- The top-right keeps the app's shared notifications, mail, Business Agent, and personal settings controls.
 
-## Configure portal permissions for roles and API keys
+## Portal permissions
 
-Portals share the application's users and roles. Newly installed portals are visible only to system administrators by default; ordinary members require explicit grants under [Roles & permissions](../foundation/roles-and-permissions.md).
+Portals reuse the app's existing [Roles & permissions](../foundation/roles-and-permissions.md)—no separate accounts are needed. Newly installed portals are **visible only to system administrators by default** until granted explicitly.
 
-### Portal master switch, page access, and business operations
+Under **Settings › Roles & permissions**, select a role, open the **Portals** tab, and pick a portal at the top to configure its **master switch plus two sub-tabs**:
 
-Open **System settings › Roles & permissions**, select a role, and switch to the **Portals** tab. The top bar lists all registered portals with their current status (uninstalled or disabled portals appear with status labels, keep existing grants, and cannot be opened until running).
+1. **Master switch**: Controls whether the role can enter this portal at all. Turning it off hides the portal from **My portals** and the switcher and blocks every page and API route while **preserving saved checkbox selections** if you re-enable it later.
+2. **Page access**: Controls which pages the role can open. Check individual pages or toggle **All pages** (automatically covering future pages added to this portal). Turning on the master switch without granting at least one page still denies entry.
 
-For each running portal, permissions are structured as **one master switch plus two sub-tabs**:
+![Roles & permissions › Portals › Page access showing portal selector pills, the Inventory master switch, All pages, and individual page checkboxes](/assets/manual/platform/multi-portal-role-pages.webp)
 
-1. **Master switch**: turns access to the portal on or off for the role. When off, the portal disappears from **My portals** and the switcher, and every page and business endpoint is denied; previous page and operation selections are preserved and restored when switched back on.
-2. **Page access**: controls which portal pages the role can open. Select pages individually or choose **All pages** (which also covers pages added later). Turning on the master switch without granting at least one page still denies entry to the portal.
+3. **Business operations**: Controls server-declared resource actions (view, create, edit, delete, etc.) and data scopes inside the portal. If a role is granted a page without the matching view action, the UI flags the gap so you can fix it cleanly.
 
-![Roles & permissions Portals tab showing portal selector pills, the Inventory master switch, and Page access checkboxes](/assets/manual/platform/multi-portal-role-pages.webp)
+![Roles & permissions › Portals › Business operations showing resource actions inside the Inventory portal](/assets/manual/platform/multi-portal-role-operations.webp)
 
-3. **Business operations**: controls server-declared business actions (such as View, Create, Edit, Delete, and Approve) and their record scopes. If a business page is opened without its matching View action, the UI flags the gap and provides a one-click **Turn on View** shortcut.
+- **Admin vs. business access**: Permissions to install, disable, or uninstall portals live under the role's System settings permissions and are restricted to interactive user sessions.
+- **API key portal grants**: Scoped [API keys](../foundation/api-keys.md) can be granted a portal's **master switch** and **business operations** (never page access or portal management). A key never exceeds its creator's permissions and is checked live on every request against both portal status and creator grants.
 
-![Roles & permissions Portals tab switched to Business operations, listing module actions and page-operation linkage warnings](/assets/manual/platform/multi-portal-role-operations.webp)
+## Building and upgrading with the app
 
-> [!NOTE]
-> Portal **management permissions** (viewing the catalog, installing, enabling/disabling, and uninstalling) belong to System settings permissions, separate from business access, and require a human user session.
+Portals ship and upgrade as part of the host application rather than versioning separately. When upgrading the application database, only **installed** portals run incremental migrations; uninstalled portals remain untouched. Keep the source and migrations of disabled or uninstalled portals intact so future checks and reinstalls succeed cleanly.
 
-### Portal grants for API keys
+## Ask your Coding Agent to add and extend portals
 
-When creating a scoped [API key](../foundation/api-keys.md) for scripts, CI, or external agents, you can grant the **portal master switch** and **Business operations** (page access and portal management are reserved for human users).
+Describe your business workspace in plain language and let your Coding Agent scaffold the portal, pages, and permissions:
 
-An API key can never receive more portal permissions than its creator holds, and every call is checked live: disabling or uninstalling the portal, or revoking the creator's access, restricts the key immediately.
+```prompt
+Enable Multi-portal in this Enterprise app and add an "Inventory" portal:
+- Include Overview, Materials, and Warehouses pages using our app's standard table and drawer patterns;
+- Separate "View materials", "Create stock-in", and "Manage warehouses" operations so warehouse clerks can view and record stock-in while finance has read-only access.
+```
 
-## Upgrade and deploy with the application
+## Related docs
 
-Portal code ships as packages inside the application repository rather than as independently versioned artifacts:
-
-- **Deployment archives**: running `pnpm build --tar` bundles all registered portals into the application release archive.
-- **Database upgrades**: application startup or `pnpm nocobase db apply` runs pending migrations and seeds only for **installed** portals; uninstalled portals are never auto-installed.
-- **Keep migration history**: even when a portal is disabled or uninstalled, keep its migration and seed source files so validation and future reinstallation work reliably.
-
-## Further reading
-
-- Build portal pages, customize layouts, and author portal business APIs: [Core › Develop portals](../../core/architecture/multi-portal/develop.md)
-- Page authorization declarations and server API enforcement details: [Core › Portal access](../../core/architecture/multi-portal/access.md)
-- Failure recovery and full portal lifecycle management: [Core › Manage portals](../../core/architecture/multi-portal/manage.md)
-- Legacy multi-portal migration and full API reference: [Core › Enable in an existing app](../../core/architecture/multi-portal/enable-in-existing-app.md), [Core › Portal reference](../../core/architecture/multi-portal/reference.md)
+- Compare Multi-portal, Multi-app, and Multi-tenant: [Platform overview](overview.md)
+- Split independent apps or customer instances: [Multi-app](multi-app.md) · [Multi-tenant](multi-tenant/overview.md)
+- Configure role grants and API keys: [Roles & permissions](../foundation/roles-and-permissions.md) · [API keys](../foundation/api-keys.md)
+- Portal development reference: [Developing apps overview](../../core/developing-apps/overview.md)

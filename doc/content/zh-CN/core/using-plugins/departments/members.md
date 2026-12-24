@@ -13,7 +13,7 @@ description: 接入社区版部门插件：放置部门页面，给业务表加 
 - **用户与系统用户**：本文的「用户」指代表具体某个人的账号，包括他通过本人的个人 API Key 发起的请求。服务账号、系统 API Key 等不代表具体某个人的身份称为系统用户：它们不能加入部门，没有任职，也不会通过部门范围获得记录。
 - **企业版**：数据导入、组织架构图、汇报线管理（直属上级、汇报关系图）和变更记录由 `@nocobase/app-plugin-department-pro` 提供。数据导入接口见本文[通过接口导入部门和成员](#通过接口导入部门和成员企业版)，其余见[组织架构与汇报关系](org-chart-and-reporting.md)。
 
-管理员和使用者的界面操作见[部门与成员用户指南](../../../manual/foundation/departments/members.md)。
+管理员和使用者的界面操作见[组织架构用户指南](../../../manual/foundation/organization.md)。
 
 ### 插件提供什么，应用需要做什么
 
@@ -407,7 +407,7 @@ pnpm nocobase plugin eject department --list
 
 ### 通过接口导入部门和成员（企业版）
 
-数据导入由企业版插件 `@nocobase/app-plugin-department-pro` 提供，接口在 `/api/departmentPro` 下，启用方法见[组织架构与汇报关系](org-chart-and-reporting.md#适用版本与前置条件)。界面上的导入操作见[数据导入](../../../manual/foundation/departments/org-chart-and-reporting.md#数据导入)，导入接口的 operationId 和错误码列在[组织架构与汇报关系的接口与错误处理](org-chart-and-reporting.md#接口与错误处理)中。
+数据导入由企业版插件 `@nocobase/app-plugin-department-pro` 提供，接口在 `/api/departmentPro` 下，启用方法见[组织架构与汇报关系](org-chart-and-reporting.md#适用版本与前置条件)。界面上的导入操作见[组织架构](../../../manual/foundation/organization.md)，导入接口的 operationId 和错误码列在[组织架构与汇报关系的接口与错误处理](org-chart-and-reporting.md#接口与错误处理)中。
 
 **目标与前提**：人事系统每月把新组建的部门和人员同步过来。账号已在用户管理中创建；调用方持有 `department.manage`，可以用只授予这个动作的受限 API Key。
 

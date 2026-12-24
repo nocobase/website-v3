@@ -6,7 +6,7 @@ description: Write a form page for an approval step with steps/*.tsx — when yo
 
 Each step's form is generated from the field permissions by default, with no code. Custom form pages come with Pro: when the generated form is not enough, write a form page for the step: a React component that only decides how the fields are laid out and shown. The approval plugin still handles the form state, the action buttons, comments and submission, and the field permissions still decide what can be seen and written.
 
-An Agent can write the page for you (click **Customize the interface with the Agent** in the designer, or ask a Coding Agent in the application repository; see [Create and adjust flows with an Agent](../../../manual/foundation/approvals/design-with-agent.md)), or a developer can write it directly in the approval's directory in the application repository. Writing and saving page code needs the "Manage approval flows" permission (`manage` on `approvalFlows.flows`). Code in the designer can be read but not edited there.
+An Agent can write the page for you (click **Customize the interface with the Agent** in the designer, or ask a Coding Agent in the application repository; see [Create and adjust flows with an Agent](../../../manual/foundation/approvals/form-and-flow.md)), or a developer can write it directly in the approval's directory in the application repository. Writing and saving page code needs the "Manage approval flows" permission (`manage` on `approvalFlows.flows`). Code in the designer can be read but not edited there.
 
 ## Setup
 
@@ -445,7 +445,7 @@ Compiling looks for the application's component first, then the one in the appro
 
 ## Complete example: an expense claim
 
-The expense claim goes to the department manager (`mgr`), then the general manager (`gm`) when the amount is over 5,000, then a finance countersign (`fin`). Its fields are `title`, `expenseType`, `amount`, `occurredOn`, `description` and `financeNote`. To show several steps sharing a layout, it adds a general manager step to the expense claim from the [Quick start](../../../manual/foundation/approvals/quickstart.md), with a different amount threshold; form pages are a Pro feature, so the Community [example application](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim) does not contain these files.
+The expense claim goes to the department manager (`mgr`), then the general manager (`gm`) when the amount is over 5,000, then a finance countersign (`fin`). Its fields are `title`, `expenseType`, `amount`, `occurredOn`, `description` and `financeNote`. To show several steps sharing a layout, it adds a general manager step to the expense claim from the [Quick start](../../../manual/foundation/approvals/overview.md), with a different amount threshold; form pages are a Pro feature, so the Community [example application](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim) does not contain these files.
 
 ```text
 approvals/expense-claim/

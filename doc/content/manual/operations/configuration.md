@@ -56,9 +56,9 @@ With the store enabled, each feature manages its own writable settings inside it
 | [Authentication](../foundation/authentication.md) (`/settings/authentication`) | Email/password sign-up and sign-in toggles, password reset, OAuth / SSO / LDAP authenticators | Common options live; lower-level options on restart |
 | [API keys](../foundation/api-keys.md) (`/settings/api-keys`) | Personal key max/default expiry, "same permissions as me" toggle, idle auto-disable days | Live |
 | [Notifications](../foundation/notifications.md) (`/settings/notifications`) | In-app inbox, email channels & mailers, webhooks, SMS, and web-push channels | Live |
-| [Mailboxes](../foundation/mail/overview.md) (`/settings/mail`) | Mail providers (OAuth / IMAP / SMTP), sync interval, and batch settings | Live |
-| [Schedules](../foundation/schedules.md) (`/settings/schedules`) | Run history retention days and max occurrences per schedule | Live (backend change requires restart) |
-| [AI › MCP](../foundation/agents/cli-and-mcp.md) (`/settings/mcp`) | Exposing the app as an MCP server, request limits, and allowed tools | Live |
+| [Mailboxes](../foundation/mail.md) (`/settings/mail`) | Mail providers (OAuth / IMAP / SMTP), sync interval, and batch settings | Live |
+| [Schedules](../foundation/schedules.md) (`/settings/automation/schedules`) | Run history retention days and max occurrences per schedule | Live (backend change requires restart) |
+| [CLI and MCP](../foundation/cli-and-mcp.md) (`/settings/mcp`) | Exposing the app as an MCP server, request limits, and allowed tools | Live |
 | [Audit logs](../foundation/audit-logs.md) (`/settings/system/audit-logs`, Enterprise) | Audit log retention days | Live |
 
 A few writable settings without a dedicated page (such as `logging.level` or `concurrency.default`) can also be updated online with `pnpm nocobase config set`. Any online override can be reverted at any time via **Reset to default** in the UI or `pnpm nocobase config unset <path>`—**do not try to clear an override by saving an empty string**.

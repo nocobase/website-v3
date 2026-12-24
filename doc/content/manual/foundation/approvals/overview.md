@@ -1,65 +1,46 @@
 ---
 title: Overview
-description: Learn what approvals solve, when to use them, what Community and Pro offer, how to get started, and what to read for your role.
+metaDescription: "Overview of NocoBase 3 Approvals (Community and Pro): visual design, online AI building, Git delivery, approval center vs. admin management, edition boundaries, and core safety guarantees."
 ---
 
-An approval passes a piece of work to the right people in agreed steps. An employee submits a request, the system finds the handler by your rules, every comment and time is recorded, and the people concerned are notified at the end. Leave, expenses, purchases, contracts and seal use can all work this way.
+NocoBase 3 includes built-in enterprise **Approvals**: self-contained forms linked to your business data, dynamic routing by organization structure and business rules, server-enforced per-step field permissions, and versioned releases—publishing a new version does not affect requests already in progress.
 
-It solves problems like these:
+![Settings › Approvals designer showing the active version, Ask Agent, Simulate submission, discount-based branches, and step reviewer configuration](/assets/manual/foundation/approvals-designer.webp)
 
-- Requests are scattered across chats and email, and nobody knows which step they are at or who they are waiting for.
-- The rules live in people's heads, such as who approves which amount and who steps in when someone is away.
-- Afterwards, nobody can say who approved or rejected something, when and why.
+## Three ways to build and ship approvals
 
-![The approval center's Waiting for me list, with expense claims waiting for the current handler](/assets/manual/foundation/approvals/center-pending.png)
+Different roles can build approvals the way they work best, all on top of the same engine and data model:
 
-## When to use approvals
+- **Visual designer (Pro)**: Configure form fields, drag approval, task, branch, and CC steps, and set field permissions, assignees, and notifications directly in the admin console.
+- **Online AI builder (Pro)**: Describe what you need in plain language inside the browser—the approvals assistant builds or edits forms, branches, permissions, and notifications into a candidate draft for you to review and activate.
+- **Coding Agent & Git delivery (Community & Pro)**: Keep approval definitions alongside your application source code so your Coding Agent can author flows, external integrations, and automated tests for Git review and deployment.
 
-Good fits:
+## Two entry points
 
-- One or more people confirm in steps, and their comments and times must be kept.
-- The rules depend on conditions, such as adding a finance review above a certain amount or having several people sign off.
-- Each step sees or changes different content. For example, finance can correct the amount while the department manager only views it.
-- The result should update business data, such as deducting a budget once a purchase is approved.
+- **Approval center (available to all signed-in members)**: Open **Approvals** from the main sidebar to switch into the dedicated approval workspace—start requests, handle pending tasks, track submissions and drafts, review history, check CC'd items, and manage **Approval delegation** (Pro).
+- **Approval management (administrators)**: Open **Settings › Approvals** to manage **Flows** (inspect or design forms, flows, notifications, version history, and Git deliveries) and **Documents** (view all requests, handle unassigned queues, reassign tasks, terminate requests, and run bulk handovers).
 
-Cases that do not need one:
+## Community vs. Pro capabilities
 
-- One person marks a record as confirmed: a status field on the business table is enough.
+Community ships the complete runtime engine, approval center, and read-only admin inspector; Pro adds the visual designer, online AI builder, advanced routing and voting, external writeback, and delegation/handover on the exact same data:
 
-## Community and Pro
-
-The default application template already includes Community approvals; enable them to start. Pro builds on them with a designer, an online Agent and more ways to handle requests. To install it, see [Install Pro](quickstart.md#install-pro).
-
-| Capability | Community | Added by Pro |
+| Area | Community (open source) | Pro (commercial extension) |
 | --- | --- | --- |
-| Building | A local Agent writes and tests approvals in the application repository | Designer, in-app online Agent, simulated submissions |
-| Flow | Approval, handling, condition branches, copies; any one, everyone or in sequence | Voting by ratio or count, merging repeated approvals |
-| Handlers | Roles, specific people, the applicant | Departments and superiors, people chosen in the form; pass to an administrator or approve automatically when nobody is found |
-| Starting and handling | Drafts, withdraw, approve, reject, return, comment, copies | Reminders, transfers, added signers, delegation, [printing](participate.md#print), approval record export (CSV) |
-| Administration | View all requests, terminate, version history | Copy and compare versions, import and export, assign handlers, task handover |
-| Notifications | Application-wide texts | Separate settings for each approval and each node |
+| **Approval center & handling** | Start requests, drafts, pending tasks, started by me, handled by me, CC'd to me (manual read/unread), approve/reject/complete/return/withdraw/cancel/comment, admin terminate | Adds personal **transfer**, pre/post **add signer**, **admin reassignment**, reminders, **business Agent pre-review**, **printing** (standard or custom templates), and **CSV export** |
+| **Forms & flow building** | Git-based delivery and startup import; full **read-only flow viewer** (basic info, form preview, flowchart, step list, notifications, documents, version switching, people assignment, deleting unused versions/flows) | Adds **visual designer** (form editor, import from business tables, canvas/list/events/code views), **online AI builder** (form completion & Ask Agent), and online package import/export |
+| **Routing, voting & rules** | Named people, roles, applicant (with optional self-auto-approve); any-one, unanimous, sequential; return to applicant, previous step, or any visited step; block on empty assignee | Adds dynamic routing by org structure, reporting line, or form fields, **live assignee preview with match reasons**, **percentage/headcount voting**, consecutive deduplication, **per-step candidate restrictions**, and admin queue or auto-approve on empty assignee |
+| **Versioning & testing** | Immutable version isolation, version history, activation/rollback, pause new submissions, delete unused versions and empty flows | Adds **copy version**, **simulate submission**, **in-app automated test runner**, and **version diff** |
+| **Notifications, hooks & ops** | Per-step field permissions, 8 app-wide notification templates; runtime execution of Git-delivered hooks | Adds flow/step notification overrides, online event hook management, **reliable external database writeback with retry**, **custom step pages**, **personal delegation**, **bulk task handover**, and **bulk approver replacement** |
 
-### What makes approvals different
+## Three core safety guarantees
 
-- **Each approval has its own request**: you define its fields and validation, and its data is stored separately, so no business table is needed first.
-- **It can work with business data**: when needed, it reads or writes business data on submission, at the end and at other moments, such as deducting annual leave once a request is approved.
-- **It runs by version**: changing a flow does not affect requests in progress. They finish under the rules they started with.
+- **Open requests stay isolated**: The moment a version receives its first real submission, it locks permanently. Every future edit goes into a new version so open requests finish on the exact form and flow they started with.
+- **People activate every release**: Online AI edits, uploaded packages, and Git imports all land as candidate drafts—never silently replacing production. An authorized administrator reviews the changes and clicks **Use this version** to go live.
+- **Agents advise; people decide**: Business agents can inspect related orders, customer credit, or inventory and post pre-review notes on the timeline, but starting, approving, rejecting, withdrawing, canceling, and transferring always require a real person.
 
-## Getting started
+## Guide map
 
-1. **Describe what you need**: tell the Agent who starts the request, who approves it and on what conditions. It enables the plugin and creates the approval. See [Quick start](quickstart.md).
-2. **Adjust the flow**: keep [asking the Agent for changes](design-with-agent.md), or with Pro, change it directly in the [designer](designer.md).
-3. **Review the result**: check that the flow, handlers and test conclusions match what you asked for. See [Review the Agent's work](design-with-agent.md#review-the-agents-work).
-4. **Enable the approval**: someone with permission enables it so that others can start it. See [Versions and delivery](versions.md).
-5. **Start and handle requests**: applicants start in the approval center, and handlers work from Waiting for me. See [Start and handle approvals](participate.md).
-
-## Reading by role
-
-| Your role | Suggested reading |
-| --- | --- |
-| New to approvals | [Quick start](quickstart.md) |
-| Flow designer | [Create and adjust flows with an Agent](design-with-agent.md), [Adjust flows in the designer](designer.md) (Pro) |
-| Release owner | [Versions and delivery](versions.md) |
-| Applicants, handlers and copied people | [Start and handle approvals](participate.md), [FAQ](faq.md) |
-| Approval administrator | [Approval management](manage.md), [FAQ](faq.md) |
-| Application developer | [Approvals developer reference](../../../core/using-plugins/approvals/index.md) |
+1. **[Approval center & daily tasks](participate.md)**: End-user and reviewer guide—the five views, handling actions, withdraw vs. cancel, transfers/add signers/reassignment, Agent pre-review, printing, and export.
+2. **[Forms, flows & builders](form-and-flow.md)**: Admin builder guide—building with online AI, form design and business table snapshots, per-step field permissions, dynamic routing preview, and five approval modes.
+3. **[Versioning, testing & release](versions-and-release.md)**: Release guide—version lifecycle, open-request isolation, simulation, automated tests, version diff, one-click rollback, and Git delivery collaboration.
+4. **[Notifications, hooks & operations](notifications-and-operations.md)**: Integration and ops guide—8 notification events and 3-tier overrides, pre-submit checks and reliable external writeback, personal delegation, bulk handover, approver replacement, and permissions/audit.

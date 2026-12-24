@@ -1,47 +1,23 @@
 ---
 title: NocoBase 3 文档
-description: NocoBase 是企业用 AI 开发和运行业务系统的开源平台。人提需求、做决策；Agent 写代码、做执行；NocoBase 确保系统可靠、过程可控。
+description: NocoBase 是用 AI 开发业务系统的开源底座，内置认证、权限、组织架构、审批等 30 多项企业级通用能力，让 Coding Agent 交付更快、系统更可靠。
 ---
 
 <div class="doc-home-modules">
 
 <section class="doc-home-card">
 
-## [指南](manual/index.md)
+## [使用手册](manual/index.md)
 
-了解产品界面、核心功能、系统配置与 Agent 使用方法。
-
-</section>
-
-<section class="doc-home-card">
-
-## [开发](core/index.md)
-
-让 Agent 专心写业务，底座已经就绪。提供 30 多项基础能力与统一规范，可独立起步、独立运行。
+安装启动、用 Coding Agent 开发业务功能、配置内置企业能力与部署运维。
 
 </section>
 
 <section class="doc-home-card">
 
-## [Studio](studio/index.md)
+## [NocoBase Studio](studio/index.md)
 
-Agent 自主推进，团队掌控全局。
-
-</section>
-
-<section class="doc-home-card">
-
-## [实战](guides/build-reliable-enterprise-apps.md)
-
-跟随实践指南，构建自己的应用。
-
-</section>
-
-<section class="doc-home-card">
-
-## [FAQ](faq/index.md)
-
-解答使用中的疑问。
+企业统一部署的 AI 应用开发与交付平台，按需选用。
 
 </section>
 
@@ -49,9 +25,9 @@ Agent 自主推进，团队掌控全局。
 
 <section class="doc-home-apps">
 
-## 应用
+## NocoBase Apps
 
-基于 NocoBase 的开源业务应用，开箱即用，也能按需二次开发。
+基于 NocoBase 构建的开源业务应用，开箱即用，也可随时用 Coding Agent 继续定制。
 
 <div class="doc-home-modules">
 
@@ -59,7 +35,7 @@ Agent 自主推进，团队掌控全局。
 
 ### [NocoCRM](apps/crm/index.md)
 
-销售 CRM，Agent 帮你跟进每一条线索和商机。
+销售 CRM，业务 Agent 帮你跟进每一条线索和商机。
 
 </section>
 
@@ -67,7 +43,7 @@ Agent 自主推进，团队掌控全局。
 
 ### [NocoITAM](apps/itam/index.md)
 
-IT 资产管理，Agent 帮你管好设备、采购和授权。
+IT 资产管理，业务 Agent 帮你管好设备、采购和授权。
 
 </section>
 
@@ -75,15 +51,7 @@ IT 资产管理，Agent 帮你管好设备、采购和授权。
 
 ### [NocoSupport](apps/support/index.md)
 
-客户支持工单，Agent 帮你分诊、调查和起草回复。
-
-</section>
-
-<section class="doc-home-card doc-home-card-empty">
-
-### NocoReach
-
-内容与增长，Agent 帮你做内容运营。文档即将推出。
+客户支持工单，业务 Agent 帮你分诊、调查和起草回复。
 
 </section>
 

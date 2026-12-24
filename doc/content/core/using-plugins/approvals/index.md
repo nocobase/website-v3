@@ -18,7 +18,7 @@ The Approvals plugin shares no tables, routes or global names with the deprecate
 
 ## Install and register manually
 
-Usually an Agent does this; see [Quick start](../../../manual/foundation/approvals/quickstart.md). Follow these steps to do it yourself.
+Usually an Agent does this; see [Quick start](../../../manual/foundation/approvals/overview.md). Follow these steps to do it yourself.
 
 The default application template already includes the Community approvals package, but does not enable it automatically. From the application root, run:
 

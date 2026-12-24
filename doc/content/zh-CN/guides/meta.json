@@ -81,6 +81,10 @@
           "path": "optimize-studio-runtimes"
         }
       ]
+    },
+    {
+      "type": "folder",
+      "path": "faq"
     }
   ]
 }

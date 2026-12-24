@@ -56,9 +56,9 @@ config:
 | [身份认证](../foundation/authentication.md)（`/settings/authentication`） | 账号密码注册与登录开关、密码重置、OAuth / SSO / LDAP 等认证方式 | 常用项即时生效，底层项需重启 |
 | [API 密钥](../foundation/api-keys.md)（`/settings/api-keys`） | 个人密钥最长/默认有效期、是否允许「与本人权限相同」、闲置自动停用天数 | 即时生效 |
 | [通知](../foundation/notifications.md)（`/settings/notifications`） | 站内信、邮件通道与发件服务、Webhook、短信、浏览器推送渠道 | 即时生效 |
-| [邮箱](../foundation/mail/overview.md)（`/settings/mail`） | 邮箱服务商（OAuth / IMAP / SMTP）、同步间隔与批次等设置 | 即时生效 |
-| [定时任务](../foundation/schedules.md)（`/settings/schedules`） | 执行历史保留天数、单任务最大保留记录数等 | 即时生效（后端切换需重启） |
-| [AI › MCP](../foundation/agents/cli-and-mcp.md)（`/settings/mcp`） | 应用作为 MCP 服务的开关、请求限制与允许暴露的工具 | 即时生效 |
+| [邮箱](../foundation/mail.md)（`/settings/mail`） | 邮箱服务商（OAuth / IMAP / SMTP）、同步间隔与批次等设置 | 即时生效 |
+| [定时任务](../foundation/schedules.md)（`/settings/automation/schedules`） | 执行历史保留天数、单任务最大保留记录数等 | 即时生效（后端切换需重启） |
+| [CLI 与 MCP](../foundation/cli-and-mcp.md)（`/settings/mcp`） | 应用作为 MCP 服务的开关、请求限制与允许暴露的工具 | 即时生效 |
 | [审计日志](../foundation/audit-logs.md)（`/settings/system/audit-logs`，企业版） | 审计日志保留天数 | 即时生效 |
 
 另外，少数未做独立页面的可写项（例如日志级别 `logging.level`、并发默认设置 `concurrency.default`）也可以直接用 `pnpm nocobase config set` 在线修改。任何在线修改过的项，都可以随时在对应页面点击 **恢复默认**，或用 `pnpm nocobase config unset <路径>` 清除 Store 覆盖并自动回退到下层值（**不要通过写入空字符串来清空**）。
@@ -71,7 +71,7 @@ config:
 
 ### 四层配置来源与三类权限
 
-配置按**从左到右（优先级由低到高）**逐层合并，后一层覆盖前一层：
+配置按**从左到右**（优先级由低到高）逐层合并，后一层覆盖前一层：
 
 1. **代码里的 config（`server/config/*.ts`）**：定义出厂默认值，并预先划定三类权限（运维只能进一步收紧，不能放宽）：
    - **启动项（`bootstrap`）**：启动连库前必须就绪的基础参数（如 `database`、`secrets`、`server`、`config`、`snowflake`），**永远不能在线修改**；

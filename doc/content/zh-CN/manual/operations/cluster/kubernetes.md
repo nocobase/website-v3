@@ -36,7 +36,7 @@ my-app-k8s/
 
 下文以命名空间 `my-app`、镜像 `registry.example.com/team/my-app:1`、访问地址 `https://apps.example.com/main/` 为例，部署时将尖括号 `<…>` 替换为实际值。
 
-## 用自然语言让 Agent 生成与执行部署
+## 用 Coding Agent 部署
 
 如果你的本地开发 Agent 可访问应用仓库并具备目标集群的 `kubectl` 权限，可以先让它检查项目并生成清单供审核（密码、密钥与镜像仓库令牌通过本地文件或集群已有 Secret 提供，不要写进提示词）：
 
@@ -125,7 +125,7 @@ kubectl apply -f files-pvc.yml
 kubectl -n my-app get pvc my-app-files
 ```
 
-## 数据库更新 Job、Deployment 与 Ingress
+## 迁移 Job、Deployment 与 Ingress
 
 ### 使用独立 Job 执行数据库迁移
 
@@ -330,4 +330,4 @@ curl --fail https://apps.example.com/main/api/healthz
 - 传统服务器上的多实例部署：[PM2 集群与 Docker Compose 多实例](pm2-and-docker.md)
 - 配置分层、环境变量与主密钥管理：[应用配置](../configuration.md)
 - 反向代理、HTTPS 与 WebSocket 转发：[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)
-- 源码级分布式插件适配与扩展参考：[开发 › 集群与分布式后端适配](../../../develop/app/engineering/cluster-adaptation.md)
+- 面向开发者的 Kubernetes 部署参考：[开发 › 使用 Kubernetes 部署](../../../core/deployment/deploy-with-kubernetes.md)

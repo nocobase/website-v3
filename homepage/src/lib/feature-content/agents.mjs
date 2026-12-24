@@ -70,8 +70,10 @@ export default {
   },
   related: ['knowledge', 'permissions', 'approvals'],
   manual: [
-    ['foundation/agents/overview', 'Agent 概览', 'Agents overview'],
-    ['foundation/agents/models', '模型服务', 'Model services'],
-    ['foundation/agents/runtimes', '运行环境', 'Runtimes'],
+    ['foundation/business-agents', '业务 Agent', 'Business agents'],
+    ['foundation/models', '模型服务', 'Model services'],
+    ['foundation/runtimes', '运行环境', 'Runtimes'],
+    ['foundation/skills', '技能', 'Skills'],
+    ['foundation/usage', '用量与价格', 'Usage and pricing'],
   ],
 };

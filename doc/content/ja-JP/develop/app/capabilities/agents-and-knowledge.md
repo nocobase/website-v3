@@ -33,9 +33,9 @@ pnpm nocobase db apply
 | Chat Agent（`native`） | モデル API（`agentId: 'online'` または個別 Chat Agent） | チャットパネルは Chat Agent を通じてのみ応答します。API やスクリプトでモデルサービスを登録する場合は `POST /api/agents/chatAgents` または `addChatAgents: true` を併用し、`chatRoles` で利用可能ロールを制御します |
 | マシン Coding Agent（`runner`） | 接続済みマシン上の Codex、Claude Code、選択した ACP カタログツール | `pnpm nocobase cli build --universal` と `pnpm nocobase cli build --runner --universal` で配布アーカイブを `storage/runners/dist` へ生成し、`server/config/agents.ts` の `cli.name` を `package.json` の `nocobase.cli.bin` と一致させます |
 
-![業務ページの横に開いたチャットとモデルの応答](/assets/core/agents/chat.png)
+![業務ページの横に開いたチャットとモデルの応答](https://static-docs.nocobase.com/v3/core/agents/chat.png)
 
-![マシン上の Agent が実行したコマンドと出力結果](/assets/core/agents/runner-chat.png)
+![マシン上の Agent が実行したコマンドと出力結果](https://static-docs.nocobase.com/v3/core/agents/runner-chat.png)
 
 ### サーバー拡張ポイント（`agentsToken`）
 
@@ -79,7 +79,7 @@ agents.onlineAgent.configurator.registerOnlineAgentScope(
 }
 ```
 
-![Skill を読み込んで生成されたリリースノート案](/assets/core/agents/skill-chat.png)
+![Skill を読み込んで生成されたリリースノート案](https://static-docs.nocobase.com/v3/core/agents/skill-chat.png)
 
 スコープはツールや Skill を選ぶ仕組みであり、業務権限をバイパスするものではありません。Agent が実行する業務ツールや CLI コマンドには、呼び出しユーザー権限、API キースコープ、Agent 許可操作の積集合が適用されます。
 

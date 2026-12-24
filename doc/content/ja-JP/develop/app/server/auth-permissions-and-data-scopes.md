@@ -108,7 +108,7 @@ const resource = defineCompositeResource('customerAccess', (r) =>
 
 出典：[権限の宣言の全体][permissions]。閲覧専用の営業ユーザーでサインインすると、Customers には作成や編集ボタンのない一覧が表示されます。
 
-![閲覧専用の営業ユーザーには、作成や編集の操作なしで自分の顧客が表示されます](/assets/core/developing-apps/authentication-and-permissions/customers-readonly.png)
+![閲覧専用の営業ユーザーには、作成や編集の操作なしで自分の顧客が表示されます](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers-readonly.png)
 
 ### コレクションをまたいで権限を組み合わせる
 
@@ -244,7 +244,7 @@ const total = await repository.count({ filter });
 
 Alice と Bob が別々のレコードを持つ場合、各自の顧客だけが表示され件数も一致します。全件取得してブラウザーで絞り込んではいけません。
 
-![営業ユーザーが、検索とページネーション付きで自分の顧客を閲覧します](/assets/core/developing-apps/authentication-and-permissions/customers.png)
+![営業ユーザーが、検索とページネーション付きで自分の顧客を閲覧します](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers.png)
 
 出典：[一覧のサービス][service]、[レコードアクセスの宣言][permissions]。
 
@@ -258,7 +258,7 @@ const result = await transaction.repository('accessCustomers')
   .createOne({ values: { ...values, id: randomUUID(), ownerId } });
 ```
 
-![クライアントが指定する担当者や内部メモなしで顧客を作成します](/assets/core/developing-apps/authentication-and-permissions/customer-create.png)
+![クライアントが指定する担当者や内部メモなしで顧客を作成します](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-create.png)
 
 更新でも検索と書き込みの両方にポリシーを適用します。
 
@@ -271,7 +271,7 @@ const result = await transaction.repository('accessCustomers')
 
 厳格な入力スキーマが余分な `ownerId` や `internalNote` を拒否し、Repository もデータ層で独立して書き込みフィールドを制限します。出典：[作成と更新のサービス][service]、[顧客のフォーム][customer-form]。
 
-![顧客のフォームでは、名前、メールアドレス、メモだけを変更できます](/assets/core/developing-apps/authentication-and-permissions/customer-edit.png)
+![顧客のフォームでは、名前、メールアドレス、メモだけを変更できます](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-edit.png)
 
 ### 関連レコードへのアクセスを確認する
 
@@ -296,7 +296,7 @@ await orders.updateOne({ filter: { id }, values: { customerId } });
 
 出典：[割り当てのサービス][service]、[トランザクションの組み込み][routes]。[サーバーサービスとプロバイダー](services-and-providers.md) も参照してください。
 
-![注文の顧客を変更するときは、両方のレコードへのアクセスを確認します](/assets/core/developing-apps/authentication-and-permissions/order-customer.png)
+![注文の顧客を変更するときは、両方のレコードへのアクセスを確認します](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/order-customer.png)
 
 ## スコープ付き API キー、`humanOnly`、組み込みエージェントアクセス
 
@@ -376,7 +376,7 @@ const role = definePermissionSet('customer-reader')
 
 シードは初回のみ実行され、再起動時に管理者の変更を上書きしません。出典：[ロールのシード][roles]。
 
-![ロールエディターでは、業務操作とそのレコードの範囲を別々に設定します](/assets/core/developing-apps/authentication-and-permissions/permissions.png)
+![ロールエディターでは、業務操作とそのレコードの範囲を別々に設定します](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/permissions.png)
 
 ### ページアクセスとエンドポイントアクセスを分ける
 

@@ -150,7 +150,7 @@ GET /api/departmentPro/users/u_1042/reportingChain
 - データ範囲による絞り込みは行いません。アカウントが存在しない場合は 404 を返します。
 - コマンドラインや Run 認証情報でも呼び出せます。Run 認証情報の場合、結果はエージェントに付与されたアクションと依頼者本人の権限の共通部分になり、どちらかに `department.read` がなければ拒否されます（403）。
 
-![Alice Wood のレポート関係図：ツールバーの「3 levels up · 3 people · 2 dashed lines」が API の返す stats に対応](/assets/manual/foundation/departments-pro/13-reporting-chart.png)
+![Alice Wood のレポート関係図：ツールバーの「3 levels up · 3 people · 2 dashed lines」が API の返す stats に対応](https://static-docs.nocobase.com/v3/manual/foundation/departments-pro/13-reporting-chart.png)
 
 **完了の条件**：返された `stats` がページのツールバーの数値と一致し、`nodes` に図のすべてのカードが含まれています。
 

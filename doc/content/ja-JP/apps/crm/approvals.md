@@ -5,7 +5,7 @@ description: 商談での値引き、支払条件などの条件について承�
 
 顧客が自社の標準を超える要求（大きな値引きや長い支払期間など）をしてきたら、約束する前に承認を申請します。承認者は、AI が用意したレビューを参考に判断します。
 
-![承認の一覧の承認待ちタブ](/assets/apps/crm/ja-JP/approvals.webp)
+![承認の一覧の承認待ちタブ](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/approvals.webp)
 
 ## 承認を申請する
 

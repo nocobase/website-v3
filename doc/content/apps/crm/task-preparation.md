@@ -5,7 +5,7 @@ description: The Task preparation agent helps salespeople prepare for a call, me
 
 The Task preparation agent helps salespeople prepare for tasks such as calls, meetings or visits. It reads the lead, opportunity or company linked to the task: its tasks, comments, people, emails and WhatsApp messages. It does not search the web.
 
-![A task with the Task preparation agent's preparation card](/assets/apps/crm/task-preparation.webp)
+![A task with the Task preparation agent's preparation card](https://static-docs.nocobase.com/v3/apps/crm/task-preparation.webp)
 
 ## When it runs
 

@@ -26,7 +26,7 @@ description: NocoCRM 自带的角色、各角色能看到和能做的事，以�
 
 系统不支持自行注册。如果一个人仍负责、创建过或需要审批 CRM 记录，就不能删除，请改为禁用。
 
-![用户页面，显示演示团队成员及其角色](/assets/apps/crm/zh-CN/users.webp)
+![用户页面，显示演示团队成员及其角色](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/users.webp)
 
 ## 修改角色的权限
 
@@ -34,7 +34,7 @@ description: NocoCRM 自带的角色、各角色能看到和能做的事，以�
 
 修改立即生效。
 
-![角色与权限页面，选中了销售人员角色](/assets/apps/crm/zh-CN/roles.webp)
+![角色与权限页面，选中了销售人员角色](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/roles.webp)
 
 **权限检查**可以查看某个人能做什么以及原因。
 

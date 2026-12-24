@@ -225,11 +225,11 @@ pnpm test --project client tests/client/product-form.test.tsx
 
 Source: [Complete client tests](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/client/product-form.test.tsx).
 
-![The page after creating a product draft.](/assets/core/testing-acceptance/testing-products-draft.png)
+![The page after creating a product draft.](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-draft.png)
 
-![A failed save retains input and offers a retry.](/assets/core/testing-acceptance/testing-products-failure.png)
+![A failed save retains input and offers a retry.](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-failure.png)
 
-![The button is disabled while the request is pending.](/assets/core/testing-acceptance/testing-products-pending.png)
+![The button is disabled while the request is pending.](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-pending.png)
 
 ### CLI tests: `bindTestAppCommand` and `runAppCommand`
 
@@ -293,9 +293,9 @@ await page.reload();
 await expect(row).toContainText('Published');
 ```
 
-![The product remains Published after reloading.](/assets/core/testing-acceptance/testing-products-published.png)
+![The product remains Published after reloading.](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-published.png)
 
-![The read-only account can view products but cannot create or publish them.](/assets/core/testing-acceptance/testing-products-viewer.png)
+![The read-only account can view products but cannot create or publish them.](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-viewer.png)
 
 Source: [Complete browser tests](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/playwright/products.test.ts). See [Playwright reporters](https://playwright.dev/docs/test-reporters) and [Trace Viewer](https://playwright.dev/docs/trace-viewer-intro).
 

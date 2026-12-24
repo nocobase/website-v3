@@ -126,7 +126,7 @@ docker compose -p multi-tenant up -d --wait --wait-timeout 180
 
 `<アクセス URL>/main/` を開き、`nocobase` と設定したパスワードでサインインします。初回サインイン時のテナント一覧は空で、サンプルのテナントやアカウントは作成されません。下図はテナントを 1 つ開通した後の **Tenants** ページです。
 
-![プラットフォームの Tenants ページ。左側に Operations と Administration の 2 つのメニューグループがあります。](/assets/core/multi-tenant/platform-tenants.png)
+![プラットフォームの Tenants ページ。左側に Operations と Administration の 2 つのメニューグループがあります。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenants.png)
 
 左側のメニューは **Operations** と **Administration** の 2 つのグループに分かれています。
 
@@ -197,7 +197,7 @@ URL にはプラットフォームのパスを含めます（例：`https://tena
 
 **Operations monitor** を開くと、**Deployment nodes** タブにすべてのノードが表示されます。
 
-![Operations monitor の Deployment nodes タブ。上部にノード、対応が必要なノード、ホストしているテナントの数、下に各ノードの状態とリソース。](/assets/core/multi-tenant/platform-ops-nodes.png)
+![Operations monitor の Deployment nodes タブ。上部にノード、対応が必要なノード、ホストしているテナントの数、下に各ノードの状態とリソース。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-nodes.png)
 
 - **上部のカード**：ノード総数、対応が必要なノード数、ホスト中のテナント数とインスタンス数をまとめて表示します。
 - **ノード一覧**：ノードごとに 1 行で状態、インスタンス、CPU、メモリ、ディスクを表示し、1 分ごとに更新されます。状態での絞り込みや名前・アドレスでの検索ができ、並び順を **Problems first** にすると対応が必要なノードが先頭に表示されます。行末から **Enter maintenance** を実行できます。
@@ -218,7 +218,7 @@ URL にはプラットフォームのパスを含めます（例：`https://tena
 
 **Deployment nodes** 一覧でノード名をクリックすると詳細が開きます。右上で **Set as default node**、**Enter maintenance**、**Exit maintenance** を実行できます。リモートノードでは **⋯** メニューから **Reconnect** や **Revoke credential** も行えます。
 
-![Local Host の詳細。リソースの推移と容量、ノード上のインスタンス、折りたたみ式のノードディスク使用量、ノード情報。右上に Enter maintenance。](/assets/core/multi-tenant/platform-node-detail.png)
+![Local Host の詳細。リソースの推移と容量、ノード上のインスタンス、折りたたみ式のノードディスク使用量、ノード情報。右上に Enter maintenance。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-node-detail.png)
 
 **リソースの推移と容量**
 
@@ -230,7 +230,7 @@ URL にはプラットフォームのパスを含めます（例：`https://tena
 
 ディスクに余裕があるとき（85% 未満かつディスクアラートなし）は、**Node disk usage** は既定で 1 行のサマリーに折りたたまれ、**Show top 5** をクリックすると展開されます。ディスクが逼迫しているかアラートが出ているときは自動で展開され、容量を最も使っているテナントをすぐ確認できます。
 
-![ディスク逼迫時に自動展開された Node disk usage。ローカルディスク使用量の大きい上位 5 テナントと直近 30 日の増加量。](/assets/core/multi-tenant/platform-node-disk-top5.png)
+![ディスク逼迫時に自動展開された Node disk usage。ローカルディスク使用量の大きい上位 5 テナントと直近 30 日の増加量。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-node-disk-top5.png)
 
 表にはノードのローカルディスクに保存されるデータ（アップロードファイル、および SQLite 利用時のデータベース）のみを集計し、合計が大きい順に並べます。別サーバー上の PostgreSQL / MySQL を使うテナントには **External** が付き、ノードのディスクを消費しないため順位には含まれません。**View all by disk** をクリックすると同じ並び順で **Instances** タブが開きます。
 
@@ -317,7 +317,7 @@ URL にはプラットフォームのパスを含めます（例：`https://tena
 
 **Operations monitor** の **Instances** タブでは、すべてのホストインスタンスの確認・絞り込み・操作、オフラインや異常の調査、メモリ不足時の空き確保を行えます。
 
-![Operations monitor の Instances タブ。Local Host のインスタンスだけを表示し、上部にノードと状態の絞り込み、各行の右端に固定された操作列。](/assets/core/multi-tenant/platform-ops-instances.png)
+![Operations monitor の Instances タブ。Local Host のインスタンスだけを表示し、上部にノードと状態の絞り込み、各行の右端に固定された操作列。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-instances.png)
 
 - **ノードで絞り込む**：**Deployment nodes** タブでノードのインスタンス数をクリックするか、ノード詳細で **View all N instances**、**View all by disk**、または **View instances (N)** をクリックすると、そのノードのインスタンスだけを表示した **Instances** タブが開きます。上部の状態フィルター横のノードリストから別ノードや **All nodes** に切り替えられます（各項目にローカル／リモートとインスタンス数を表示）。単一ノードを選択中は横の **View node details** から詳細を開け、閉じると元のインスタンス一覧に戻ります。
 - **状態で絞り込む**：状態タブに各状態の件数が表示されます。作成中や削除中のインスタンスは **All** にのみ表示されます。
@@ -357,7 +357,7 @@ URL にはプラットフォームのパスを含めます（例：`https://tena
 
 ノードのメモリ不足や稼働上限到達時に、**Instances** タブで停止中インスタンスの **Start** または異常インスタンスの **Restart** をクリックすると、そのノードで稼働中のインスタンス一覧ダイアログが開きます。
 
-![「Node Local Host has too little memory to start」ダイアログ。ノードで稼働中のインスタンスとそれぞれの Stop、下部の起動ボタン。](/assets/core/multi-tenant/platform-ops-make-room.png)
+![「Node Local Host has too little memory to start」ダイアログ。ノードで稼働中のインスタンスとそれぞれの Stop、下部の起動ボタン。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-make-room.png)
 
 1. 不要なインスタンス横の **Stop** → **Confirm stop** をクリックします。行は **Stopping…**（承認が必要なノードでは **Waiting for approval**）となり、停止完了後に一覧から消えます。別操作を実行中のインスタンスは停止できません。
 2. **Start “テナント名”** をクリックします。起動前にノード容量が再チェックされ、停止直後の空きも反映されます。

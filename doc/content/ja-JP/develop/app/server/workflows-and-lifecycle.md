@@ -267,7 +267,7 @@ export const expenseV2Lifecycle = defineLifecycle<ExpenseV2Types>({
 
 **Workflow management** では、同じ `key` の複数バージョンが定義一覧で 1 行にまとまり、最新バージョンのメタデータと全バージョン合計の実行件数を表示します。定義詳細のヘッダーにはバージョン切り替えがあり、ワークフロー図、実行履歴リンク、右側のパラメーター設定が選択したバージョンに連動します。また、最新表示は最大バージョン番号を示すものであり、新規レコードが必ずそのバージョンで開始されるわけではないことが明示されます。
 
-![ワークフロー定義詳細でのバージョン切り替えとバージョン別パラメーター設定](/assets/core/developing-apps/business-workflows/workflow-version-detail.png)
+![ワークフロー定義詳細でのバージョン切り替えとバージョン別パラメーター設定](https://static-docs.nocobase.com/v3/core/developing-apps/business-workflows/workflow-version-detail.png)
 
 バージョンの**廃止と削除**では次を守ります。
 
@@ -372,9 +372,9 @@ return context.json({ data });
 
 UI では `managementDetails` の `actions` と `targets` に基づいて操作ダイアログを表示し、理由の入力を必須にするとともに、リセットや再開始の前に遷移先と影響範囲を明示します。成功後はレコード詳細、利用可能な業務アクション、管理履歴を再読み込みします。図に現在ラウンドの進捗だけを表示したい場合は `RecordView.roundStartedVersion` で遷移を絞り込みつつ、全履歴も参照できる状態を保ちます。
 
-![チケット詳細画面の管理者操作ダイアログ](/assets/core/developing-apps/business-workflows/workflow-management-dialog.png)
+![チケット詳細画面の管理者操作ダイアログ](https://static-docs.nocobase.com/v3/core/developing-apps/business-workflows/workflow-management-dialog.png)
 
-![一時停止後の保留通知と管理操作履歴](/assets/core/developing-apps/business-workflows/workflow-management-suspended.png)
+![一時停止後の保留通知と管理操作履歴](https://static-docs.nocobase.com/v3/core/developing-apps/business-workflows/workflow-management-suspended.png)
 
 ## 進捗と処理履歴
 

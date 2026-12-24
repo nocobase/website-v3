@@ -35,7 +35,7 @@ description: 在 NocoITAM 中逐台管理电脑、显示器、手机等设备：
 
 ## 设备列表
 
-![设备列表](/assets/apps/itam/zh-CN/devices.webp)
+![设备列表](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/devices.webp)
 
 列表工具栏上可以切换看板和表格、按条件**筛选**，以及导入和导出，见[导入与导出](import-and-export.md)。点击列标题可以排序。
 

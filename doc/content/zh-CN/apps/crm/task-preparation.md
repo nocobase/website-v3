@@ -5,7 +5,7 @@ description: 任务准备 Agent 帮销售为电话、会议或拜访做准备，
 
 任务准备 Agent 帮销售为电话、会议或拜访等任务做准备。它会读取任务关联的线索、商机或公司：其任务、评论、人员、邮件和 WhatsApp 消息。它不联网搜索。
 
-![一个任务，附有任务准备 Agent 的准备卡片](/assets/apps/crm/zh-CN/task-preparation.webp)
+![一个任务，附有任务准备 Agent 的准备卡片](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/task-preparation.webp)
 
 ## 何时运行
 

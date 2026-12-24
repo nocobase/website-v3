@@ -6,7 +6,7 @@ minimumEdition: enterprise
 
 Once app versions and portal bundles are ready, operations and customer-success teams manage every customer's full lifecycle—from onboarding and mid-term upsells to troubleshooting and offboarding—under **Tenants**.
 
-![Tenants list separating Live and Test tenants with quick filters for Private, Needs attention, Expiring in 30 days, Upgradable, and Disabled alongside user quotas, licensed portals, versions, and expiry countdowns](/assets/manual/platform/multi-tenant-list.webp)
+![Tenants list separating Live and Test tenants with quick filters for Private, Needs attention, Expiring in 30 days, Upgradable, and Disabled alongside user quotas, licensed portals, versions, and expiry countdowns](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-list.webp)
 
 ## Provisioning new tenants
 
@@ -20,7 +20,7 @@ First create at least one platform account for the customer's tenant administrat
 3. **Sign-in & tenant administrators**: Keep **Platform sign-in (SSO)** enabled and select the customer's tenant admin account(s) (remove yourself if you are not managing that customer's app).
 4. **Review & provision**: Hosted tenants automatically run **Save tenant & entitlements → Deploy isolated instance → Configure SSO → Issue license & install portals → Set admin & verify** (typically ~1 minute on a local node):
 
-![Completed tenant provisioning screen showing all 5 automated steps with timings, basic info, running instance, and dedicated PostgreSQL database](/assets/manual/platform/multi-tenant-create.webp)
+![Completed tenant provisioning screen showing all 5 automated steps with timings, basic info, running instance, and dedicated PostgreSQL database](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-create.webp)
 
 Once ready, the customer administrator visits the tenant URL, clicks **Sign in with platform account**, and lands directly as the tenant administrator to manage their own staff accounts and business roles inside the tenant app.
 
@@ -32,7 +32,7 @@ Once ready, the customer administrator visits the tenant URL, clicks **Sign in w
 
 Click any tenant to open its seven-tab detail view (**Overview, Tenant admins, License & portals, Sign-in, Instance & version / Delivery & versions, Backup & restore, and Activity log**):
 
-![Tenant detail overview showing customer info, running app instance, and 30/90-day database size, file storage, and 7-day active user trends](/assets/manual/platform/multi-tenant-detail.webp)
+![Tenant detail overview showing customer info, running app instance, and 30/90-day database size, file storage, and 7-day active user trends](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-detail.webp)
 
 - **30-second live updates (no restart)**: Adding or removing portals, adjusting user caps, or clicking **Renew** under **License & portals** syncs to hosted tenants automatically within roughly **30 seconds** (verify by comparing Issued vs. Applied revision). Unchecking a portal revokes access only—**it never deletes customer business data**.
 - **Automatic read-only protection on expiry**: When a license expires, the tenant switches to **read-only mode** (data stays readable while writes pause) until renewed. Use the **Expiring in 30 days** filter on the list to track 7-day active users and prior outreach notes.

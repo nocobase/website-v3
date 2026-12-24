@@ -18,7 +18,7 @@ Open an evaluation to see the result of each round of each case, and **Against t
 
 When the model is not available (a problem with its configuration, key or quota), the evaluation is marked **Unverified** and has no score.
 
-![The Evaluations page, with each skill's latest pass rate and past evaluations](/assets/apps/support/evaluations.webp)
+![The Evaluations page, with each skill's latest pass rate and past evaluations](https://static-docs.nocobase.com/v3/apps/support/evaluations.webp)
 
 ## Run evaluations
 

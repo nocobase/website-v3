@@ -5,10 +5,10 @@ description: NocoSupport 是基于 NocoBase 3 开发的开源客户支持工单�
 
 <figure class="crm-banner support-banner">
 <div class="cb-text">
-<img src="/assets/apps/support/nocosupport-logo.svg" alt="NocoSupport" width="167" height="22">
+<img src="https://static-docs.nocobase.com/v3/apps/support/nocosupport-logo.svg" alt="NocoSupport" width="167" height="22">
 <p><span><b>人和 Agent</b> 协作的</span><span>客户支持工单系统</span></p>
 </div>
-<img class="cb-art" src="/assets/apps/support/nocosupport-banner.svg" alt="" width="640" height="340">
+<img class="cb-art" src="https://static-docs.nocobase.com/v3/apps/support/nocosupport-banner.svg" alt="" width="640" height="340">
 </figure>
 
 NocoSupport 是基于 NocoBase 3 开发的**开源客户支持工单系统**，面向客户是企业的公司。工单来自邮件、客户工单中心、网页表单、客户自己的系统，以及客户本来就在用的聊天软件；每张工单按客户购买的服务计算时限，回复从哪个渠道来就回到哪个渠道去。

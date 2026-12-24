@@ -102,7 +102,7 @@ export default defineRootRoutes<Application>((app) => {
 
 `publicProductPolicy` allows only specified fields of products with `published: true` and denies writes. The server defines the public scope independently of any browser filter. Open `<application entry>/catalog`: initial data shows **Canvas Backpack** and **Desk Lamp** while keeping the unpublished **Travel Mug** hidden.
 
-![The server-rendered catalog shows two published products and links to the application, API documentation and CSV download](/assets/core/developing-apps/apis-and-services/catalog-web.png)
+![The server-rendered catalog shows two published products and links to the application, API documentation and CSV download](https://static-docs.nocobase.com/v3/core/developing-apps/apis-and-services/catalog-web.png)
 
 Source: [Web routes](https://github.com/nocobase/docs-examples-v3/blob/0639e6a2a6cba857bf967757083e9f8d7aa6b9fe/apps/product-catalog/server/routes/catalog-web.ts), [Public read policy and query service](https://github.com/nocobase/docs-examples-v3/blob/0639e6a2a6cba857bf967757083e9f8d7aa6b9fe/apps/product-catalog/server/providers/catalog-service.ts).
 
@@ -388,7 +388,7 @@ Repository endpoints generate OpenAPI operations automatically from their collec
 
 Sign in and open `<application entry>/api/swagger/docs#/Products` to test routes interactively, or fetch `<application entry>/api/swagger` with a session cookie or `x-api-key` header. Unauthenticated requests return `401 API_DOCS_UNAUTHENTICATED`; documentation is never public.
 
-![The Products group in the interactive API documentation includes list, create, detail and publish operations](/assets/core/developing-apps/apis-and-services/catalog-api.png)
+![The Products group in the interactive API documentation includes list, create, detail and publish operations](https://static-docs.nocobase.com/v3/core/developing-apps/apis-and-services/catalog-api.png)
 
 After adding or modifying routes, validate and inspect the generated OpenAPI 3.1 document from the CLI:
 

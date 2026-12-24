@@ -13,7 +13,7 @@ description: NocoSupport 的工单摘要用两句话说明客户要什么、在�
 
 摘要用 [Agent 工作语言](agents.md#基础)书写，可以译成你的语言。
 
-![时间线底部的工单摘要，写明客户要什么和下一步](/assets/apps/support/zh-CN/ticket-page.webp)
+![时间线底部的工单摘要，写明客户要什么和下一步](https://static-docs.nocobase.com/v3/apps/support/zh-CN/ticket-page.webp)
 
 ## 起草回复
 

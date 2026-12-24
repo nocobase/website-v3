@@ -21,13 +21,13 @@ metaDescription: 了解 NocoBase 支持的 5 类通知渠道（站内信、邮�
 
 在 **系统设置 › 通知 › 渠道** 中可在线新增、编辑、启停与测试各渠道（测试消息会写入 **发送记录** 便于验收）；定义在 `config.yml` 中的渠道可在页面覆盖并随时还原，由环境变量注入的字段为只读。
 
-![系统设置 › 通知的渠道页签：展示站内信、浏览器推送等渠道的运行状态与近 24 小时投递情况](/assets/manual/foundation/notifications-channels-zh.webp)
+![系统设置 › 通知的渠道页签：展示站内信、浏览器推送等渠道的运行状态与近 24 小时投递情况](https://static-docs.nocobase.com/v3/manual/foundation/notifications-channels-zh.webp)
 
 ## 通知模板、发送记录与运行配置
 
 - **通知模板**：按业务分类列出已注册模板、渠道策略（必发、默认开、默认关或由发送方选择）与近 7 天发送量；支持自定义文案的模板可按语言编辑标题与正文、插入变量并实时预览。
 
-![系统设置 › 通知的通知模板页签：按分类查看各业务模板与渠道策略](/assets/manual/agent/verify-notifications-zh.webp)
+![系统设置 › 通知的通知模板页签：按分类查看各业务模板与渠道策略](https://static-docs.nocobase.com/v3/manual/agent/verify-notifications-zh.webp)
 
 - **发送记录**：按状态（失败、重试中、结果未知、等待中、已受理）、渠道与时间排查单条投递明细；失败投递可填写原因后重试，**结果未知** 需先到目标渠道核实再决定是否重发。
 - **运行配置**：在线调整重试次数（默认 `1` 次）、重试间隔（默认 `5` 秒）、单人调用频率限制与浏览器推送 VAPID 参数，并查看当前生效的任务队列后端。
@@ -37,7 +37,7 @@ metaDescription: 了解 NocoBase 支持的 5 类通知渠道（站内信、邮�
 - **个人设置（`/main/me/notifications`）**：成员可按通知分类开关自选渠道（必收项不可关闭），并在 HTTPS 环境下开启或管理浏览器推送设备（iPhone / iPad 需先在 Safari 中添加到主屏幕再开启）。
 - **站内信（`/main/inbox`）**：按 **待处理**、**未读**、**全部** 集中处理通知，支持标为已读、跳转关联单据，以及业务模块提供的快捷操作（如审批通过或驳回）。
 
-![站内信工作台：左侧筛选待处理与未读消息，右侧阅读详情并直达业务单据](/assets/manual/foundation/notifications-inbox-zh.webp)
+![站内信工作台：左侧筛选待处理与未读消息，右侧阅读详情并直达业务单据](https://static-docs.nocobase.com/v3/manual/foundation/notifications-inbox-zh.webp)
 
 ## 后台权限
 

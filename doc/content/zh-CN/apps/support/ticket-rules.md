@@ -5,7 +5,7 @@ description: 设置工单等客户多久没回复会自动关闭，以及结束�
 
 工单有两种情况会自动变化：等客户太久，会自动关闭；结束后不久客户又回复，会重新打开。两者的天数都在 **系统设置 › 工单规则**中设置，默认只有主管可以打开这个页面。
 
-![工单规则页面，包含等客户超时和重新打开两组设置](/assets/apps/support/zh-CN/ticket-rules.webp)
+![工单规则页面，包含等客户超时和重新打开两组设置](https://static-docs.nocobase.com/v3/apps/support/zh-CN/ticket-rules.webp)
 
 ## 等客户超时
 

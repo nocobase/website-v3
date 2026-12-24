@@ -19,7 +19,7 @@ Beyond these, AI also does some work for you directly on pages, such as repair d
 
 Open **Agents** in the menu. Asset Steward is under **Ask** and the other four are under **Works in the background**, a card each.
 
-![The Agents page, with a card for Asset Steward and each background agent](/assets/apps/itam/agents.webp)
+![The Agents page, with a card for Asset Steward and each background agent](https://static-docs.nocobase.com/v3/apps/itam/agents.webp)
 
 Each card shows the agent's switch and its state: **On**, **Manual only** when the agent is on but all its automatic triggers are off, or **Off**. A background agent's card also shows its runs over the last 30 days and when it last ran, with the acceptance rate for the agents whose suggestions wait for a decision; form capture's card shows the forms it is used in instead. Click a card to open the agent's own page, where it is set up and its runs are listed.
 
@@ -88,7 +88,7 @@ Each background agent's page has a **Settings** card. Changes apply once you cli
 
 **Restore the default** brings back the original skills or instructions.
 
-![The approval assistant's page](/assets/apps/itam/approval-assistant.webp)
+![The approval assistant's page](https://static-docs.nocobase.com/v3/apps/itam/approval-assistant.webp)
 
 ### Web search
 
@@ -122,7 +122,7 @@ What the background work writes (repair diagnoses, disposal diagnoses, AI organi
 
 Business guidance describes your company's rules: who your company is, standard equipment, budgets, replacement cycles and what needs approval. Asset Steward reads it in every conversation, and the background agents work by it too.
 
-![The business guidance page](/assets/apps/itam/guidance.webp)
+![The business guidance page](https://static-docs.nocobase.com/v3/apps/itam/guidance.webp)
 
 Open **System settings › AI › Business guidance** and click **Edit**; **Business guidance** at the top right of the **Agents** page leads here too. Write it in Markdown. Once saved, it applies from the next conversation and the next run. Leave it empty for none.
 

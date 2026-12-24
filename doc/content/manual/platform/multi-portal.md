@@ -21,7 +21,7 @@ Multi-portal is an Enterprise capability (obtain commercial licensing via NocoBa
 
 **Settings › Portals** manages every portal registered in the application's source code (portals are bundled with your app rather than downloaded dynamically from an external store):
 
-![Settings › Portals list filtering All, Enabled, Disabled, and Not installed portals, showing Inventory and Orders enabled and Assets not installed](/assets/manual/platform/multi-portal-settings.webp)
+![Settings › Portals list filtering All, Enabled, Disabled, and Not installed portals, showing Inventory and Orders enabled and Assets not installed](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-settings.webp)
 
 Use each row's action menu to manage a portal's lifecycle:
 
@@ -39,11 +39,11 @@ Use each row's action menu to manage a portal's lifecycle:
 
 Signed-in members open **My portals** from the main sidebar to see cards for every enabled portal they are allowed to access; administrators also get a top-right **Portals** shortcut to the management page:
 
-![My portals page showing cards for the enabled Inventory and Orders portals the signed-in member can enter](/assets/manual/platform/multi-portal-my-portals.webp)
+![My portals page showing cards for the enabled Inventory and Orders portals the signed-in member can enter](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-my-portals.webp)
 
 Click any card to enter that portal's dedicated workspace:
 
-![Inventory portal workspace with its own logo, portal switcher, permitted sidebar pages, and shared application header controls](/assets/manual/platform/multi-portal-workspace.webp)
+![Inventory portal workspace with its own logo, portal switcher, permitted sidebar pages, and shared application header controls](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-workspace.webp)
 
 - The top-left displays the portal's own brand and **portal switcher**, letting members jump directly between authorized portals or return to **My portals**.
 - The sidebar automatically hides pages the member is not allowed to open. If every permitted page requires a specific record parameter, the portal opens a helpful landing view pointing members to their record links.
@@ -58,11 +58,11 @@ Under **Settings › Roles & permissions**, select a role, open the **Portals** 
 1. **Master switch**: Controls whether the role can enter this portal at all. Turning it off hides the portal from **My portals** and the switcher and blocks every page and API route while **preserving saved checkbox selections** if you re-enable it later.
 2. **Page access**: Controls which pages the role can open. Check individual pages or toggle **All pages** (automatically covering future pages added to this portal). Turning on the master switch without granting at least one page still denies entry.
 
-![Roles & permissions › Portals › Page access showing portal selector pills, the Inventory master switch, All pages, and individual page checkboxes](/assets/manual/platform/multi-portal-role-pages.webp)
+![Roles & permissions › Portals › Page access showing portal selector pills, the Inventory master switch, All pages, and individual page checkboxes](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-role-pages.webp)
 
 3. **Business operations**: Controls server-declared resource actions (view, create, edit, delete, etc.) and data scopes inside the portal. If a role is granted a page without the matching view action, the UI flags the gap so you can fix it cleanly.
 
-![Roles & permissions › Portals › Business operations showing resource actions inside the Inventory portal](/assets/manual/platform/multi-portal-role-operations.webp)
+![Roles & permissions › Portals › Business operations showing resource actions inside the Inventory portal](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-role-operations.webp)
 
 - **Admin vs. business access**: Permissions to install, disable, or uninstall portals live under the role's System settings permissions and are restricted to interactive user sessions.
 - **API key portal grants**: Scoped [API keys](../foundation/api-keys.md) can be granted a portal's **master switch** and **business operations** (never page access or portal management). A key never exceeds its creator's permissions and is checked live on every request against both portal status and creator grants.

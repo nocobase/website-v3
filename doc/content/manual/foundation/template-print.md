@@ -22,11 +22,11 @@ Template printing does not use a separate blank admin screen—your coding agent
 
 For example, on an Order detail page, clicking **Print** lets users pick **Order confirmation (PDF)**, **Purchase agreement (Word)**, **Delivery note (PDF)**, **Customer statement (Excel)**, or **Delivery plan (PPT)**, with past outputs recorded in **Print history**:
 
-![Template printing menu on an Order detail page showing PDF, Word, Excel, and PPT templates plus Print history](/assets/manual/foundation/template-print-order.webp)
+![Template printing menu on an Order detail page showing PDF, Word, Excel, and PPT templates plus Print history](https://static-docs.nocobase.com/v3/manual/foundation/template-print-order.webp)
 
 After choosing a template, the server fills order fields, expands every line item row, totals the order, and populates the signature/seal section—ready to preview, download as editable Word, or export as PDF:
 
-![Order confirmation generated from a Word template with expanded line items, order total, and Download Word / Export PDF actions](/assets/manual/foundation/template-print-pdf.webp)
+![Order confirmation generated from a Word template with expanded line items, order total, and Download Word / Export PDF actions](https://static-docs.nocobase.com/v3/manual/foundation/template-print-pdf.webp)
 
 Keep two deployment requirements in mind:
 

@@ -5,7 +5,7 @@ description: Ask a supervisor to approve a refund, a discount, a service extensi
 
 When a customer asks for something you cannot decide yourself, such as a refund or a discount, request approval before you promise it. A supervisor decides, and the result is recorded on the ticket.
 
-![The approval list, showing the requests waiting for a decision](/assets/apps/support/approvals.webp)
+![The approval list, showing the requests waiting for a decision](https://static-docs.nocobase.com/v3/apps/support/approvals.webp)
 
 ## Request approval
 

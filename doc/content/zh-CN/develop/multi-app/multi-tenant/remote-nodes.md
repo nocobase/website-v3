@@ -28,7 +28,7 @@ metaDescription: 在运维监控中把另一台服务器接入平台作为远程
 
 ### 填写节点配置
 
-![第一步：填写节点名称、监听地址、端口和访问地址。](/assets/core/multi-tenant/remote-node-wizard-prepare.png)
+![第一步：填写节点名称、监听地址、端口和访问地址。](https://static-docs.nocobase.com/v3/core/multi-tenant/remote-node-wizard-prepare.png)
 
 | 字段 | 怎么填 |
 | --- | --- |
@@ -71,7 +71,7 @@ Daemon started.
 - **应用服务启动失败**：按提示在节点上运行 `nocobase-daemon logs` 排查原因，处理后重启 `nocobase-daemon`。
 - **平台访问不到入口**：向导提示“已接入，但平台访问不到入口，暂时不能在这里运行租户”，按[排查问题](#排查问题)检查地址、端口和防火墙。
 
-![第二步：安装命令、接入状态检测和「接入后」接收新租户的选项。](/assets/core/multi-tenant/remote-node-wizard-connected.png)
+![第二步：安装命令、接入状态检测和「接入后」接收新租户的选项。](https://static-docs.nocobase.com/v3/core/multi-tenant/remote-node-wizard-connected.png)
 
 接入成功后，向导在「接入后」中提供两个选项，默认选**立即接收新租户**：
 
@@ -86,7 +86,7 @@ Daemon started.
 
 在节点列表中点击 `lab-node-01`，打开节点详情。远程节点的详情比本地节点多一块「远程连接」，方便核对连接与入口状态。
 
-![远程节点详情中的「远程连接」区块、维护状态与顶部操作。](/assets/core/multi-tenant/platform-remote-node-detail.png)
+![远程节点详情中的「远程连接」区块、维护状态与顶部操作。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-remote-node-detail.png)
 
 「远程连接」中重点看这几项：
 

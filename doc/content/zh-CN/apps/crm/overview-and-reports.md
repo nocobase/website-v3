@@ -7,7 +7,7 @@ description: 在 NocoCRM 工作台查看需要关注的事项，在报表中查�
 
 **工作台**是你看到的第一个页面。页面上有一个向[销售专家](assistant.md)提问的对话框，附带最多三个根据你的数据生成的推荐问题，还有你与它**最近的对话**。
 
-![工作台，包含提问框、最近的对话和需要关注](/assets/apps/crm/zh-CN/overview.webp)
+![工作台，包含提问框、最近的对话和需要关注](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/overview.webp)
 
 **需要关注**统计在你可查看的记录中，哪些事情落后了：
 
@@ -29,7 +29,7 @@ description: 在 NocoCRM 工作台查看需要关注的事项，在报表中查�
 
 **报表**汇总各项数据，可查看你自己的记录（**我的**）或整个团队的记录（**全部**）。
 
-![报表，显示关键数字、销售表现和商机漏斗](/assets/apps/crm/zh-CN/reports.webp)
+![报表，显示关键数字、销售表现和商机漏斗](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/reports.webp)
 
 | 板块 | 内容 |
 | --- | --- |

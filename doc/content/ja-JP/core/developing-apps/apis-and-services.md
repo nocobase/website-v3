@@ -98,7 +98,7 @@ export default defineRootRoutes<Application>((app) => {
 
 `<アプリの入口>/catalog` を開きます。初期データでは **Canvas Backpack** と **Desk Lamp** が表示され、未公開の **Travel Mug** は表示されないはずです。ページには最大 50 件の製品が表示されます。
 
-![サーバーでレンダリングしたカタログ。公開済みの 2 つの製品と、アプリ、API ドキュメント、CSV ダウンロードへのリンクが表示されます](/assets/core/developing-apps/apis-and-services/catalog-web.png)
+![サーバーでレンダリングしたカタログ。公開済みの 2 つの製品と、アプリ、API ドキュメント、CSV ダウンロードへのリンクが表示されます](https://static-docs.nocobase.com/v3/core/developing-apps/apis-and-services/catalog-web.png)
 
 出典：[Web ルート](https://github.com/nocobase/docs-examples-v3/blob/0639e6a2a6cba857bf967757083e9f8d7aa6b9fe/apps/product-catalog/server/routes/catalog-web.ts)、[公開の読み取りポリシーと照会のサービス](https://github.com/nocobase/docs-examples-v3/blob/0639e6a2a6cba857bf967757083e9f8d7aa6b9fe/apps/product-catalog/server/providers/catalog-service.ts)。
 
@@ -393,7 +393,7 @@ Repository のエンドポイントは、そのコレクションと有効な操
 
 **Products** の下の操作を展開し、**Try it out** をクリックして、パラメーターとボディを入力し、**Execute** をクリックします。作成と公開には、前述の `Idempotency-Key` も必要です。詳細と公開のリクエストには、作成のレスポンスから新しい製品の ID をコピーして使います。
 
-![対話型の API ドキュメントの Products グループには、一覧、作成、詳細、公開の操作があります](/assets/core/developing-apps/apis-and-services/catalog-api.png)
+![対話型の API ドキュメントの Products グループには、一覧、作成、詳細、公開の操作があります](https://static-docs.nocobase.com/v3/core/developing-apps/apis-and-services/catalog-api.png)
 
 ## ルートと API を検証する
 

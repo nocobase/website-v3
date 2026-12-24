@@ -5,7 +5,7 @@ description: 把你的 WhatsApp Business 号码连接到 NocoCRM，将对话关�
 
 NocoCRM 接收你的 WhatsApp Business 号码收到的消息，把每个对话关联到一条线索或一个联系人，并让你的团队在 WhatsApp 的 24 小时窗口内回复。Agent 在跟进时也会读取这些对话。
 
-![WhatsApp 页面，显示等待回复的对话](/assets/apps/crm/zh-CN/whatsapp.webp)
+![WhatsApp 页面，显示等待回复的对话](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/whatsapp.webp)
 
 ## 连接号码
 
@@ -20,7 +20,7 @@ NocoCRM 接收你的 WhatsApp Business 号码收到的消息，把每个对话�
 
 你可以连接多个号码。号码列表显示每个号码的质量评级、发送上限和最近一次推送，**检查**可以测试连接是否正常。**接入配置**中的**处理情况**显示推送是否处理正常，并可重试失败的推送。已有对话的号码不能移除。如果只是测试号码，管理员可以先在对话的菜单中选择**删除对话**，再移除号码。删除后不能恢复，正式的客户对话不要这样处理。
 
-![系统设置中的 WhatsApp 页面，列出已接入的号码](/assets/apps/crm/zh-CN/whatsapp-settings.webp)
+![系统设置中的 WhatsApp 页面，列出已接入的号码](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/whatsapp-settings.webp)
 
 ## 将对话关联到记录
 
@@ -42,7 +42,7 @@ NocoCRM 接收你的 WhatsApp Business 号码收到的消息，把每个对话�
 
 线索、联系人、公司或商机的 **WhatsApp** 标签页显示其对话，标签上的数字是消息条数。有多位联系人时，在上方切换要看谁的对话。**打开对话**可以打开对话进行回复。每一段对话会在动态中记一行，一次对话也算作与客户的一次联系。
 
-![公司的 WhatsApp 标签页，显示一位联系人的对话](/assets/apps/crm/zh-CN/company-whatsapp.webp)
+![公司的 WhatsApp 标签页，显示一位联系人的对话](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/company-whatsapp.webp)
 
 客户最后一条消息 30 分钟后，系统会跟进该线索和该客户进行中的商机，见[线索跟进](lead-follow-up.md)和[商机跟进](opportunity-follow-up.md)。跟进读取最近 180 天的消息，最多 30 条。
 

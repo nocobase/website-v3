@@ -5,7 +5,7 @@ description: NocoSupport から届く通知の確認と処理、通知される�
 
 チケットの割り当てや SLA の期限の接近など、あなたの対応が必要な変化は **受信箱** に届きます。
 
-![受信箱。左に通知の一覧、右に通知の対象のチケット](/assets/apps/support/ja-JP/inbox.webp)
+![受信箱。左に通知の一覧、右に通知の対象のチケット](https://static-docs.nocobase.com/v3/apps/support/ja-JP/inbox.webp)
 
 ## 通知を確認して処理する
 

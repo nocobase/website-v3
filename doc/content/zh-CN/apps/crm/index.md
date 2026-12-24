@@ -5,10 +5,10 @@ description: NocoCRM 是基于 NocoBase 3 开发的开源销售 CRM，管理线�
 
 <figure class="crm-banner">
 <div class="cb-text">
-<img src="/assets/apps/crm/nococrm-logo.svg" alt="NocoCRM" width="149" height="22">
+<img src="https://static-docs.nocobase.com/v3/apps/crm/nococrm-logo.svg" alt="NocoCRM" width="149" height="22">
 <p>给你的销售，<span>配一支 <b>7×24</b> 的 Agent 团队</span></p>
 </div>
-<img class="cb-art" src="/assets/apps/crm/nococrm-banner.svg" alt="" width="640" height="340">
+<img class="cb-art" src="https://static-docs.nocobase.com/v3/apps/crm/nococrm-banner.svg" alt="" width="640" height="340">
 </figure>
 
 NocoCRM 是基于 NocoBase 3 开发的**开源销售 CRM**。它管理线索、商机、公司、联系人、任务和审批，并配备多个 Agent 帮助销售人员跟进客户、准备沟通和发现机会。NocoCRM 可以直接投入使用，也可以按需二次开发。

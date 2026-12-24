@@ -32,7 +32,7 @@ minimumEdition: enterprise
 
 **ビルド成果物** では管理画面からの手動アップロードまたは CI / CLI からの自動登録に対応します。
 
-![アプリホスティング › ビルド成果物：各パッケージの最新バージョン、バージョン数、インスタンス数、アップロード入口を表示](/assets/manual/platform/multi-app-build-artifacts.webp)
+![アプリホスティング › ビルド成果物：各パッケージの最新バージョン、バージョン数、インスタンス数、アップロード入口を表示](https://static-docs.nocobase.com/v3/manual/platform/multi-app-build-artifacts.webp)
 
 - 公開済みバージョンは上書き不可で、対象 OS・CPU アーキテクチャ・Node.js 要件・設定変数を一覧確認できます。
 - 古いバージョンは**非推奨化**（新規作成やアップグレード先から除外、稼働中インスタンスへ影響なし）・復元・未参照時の削除が可能です。
@@ -50,7 +50,7 @@ minimumEdition: enterprise
 
 **実行ノード** で全ノードの稼働状態、アドレス、稼働インスタンス数、リアルタイム負荷を監視します。
 
-![アプリホスティング › 実行ノード：ローカルノードと複数リモートノードの稼働状態・負荷・インスタンス数およびリモートノード追加入口を表示](/assets/manual/platform/multi-app-runtime-nodes.webp)
+![アプリホスティング › 実行ノード：ローカルノードと複数リモートノードの稼働状態・負荷・インスタンス数およびリモートノード追加入口を表示](https://static-docs.nocobase.com/v3/manual/platform/multi-app-runtime-nodes.webp)
 
 - **ローカルノード**：メインアプリと同時にすぐ利用できます。
 - **リモートノード追加**：リソース分散や物理分離が必要なとき、ウィザードで追加の Linux サーバーにデーモンを導入して接続します（ブラウザー通信はメイン入口が引き続き中継）。
@@ -61,7 +61,7 @@ minimumEdition: enterprise
 
 既存サーバーで稼働中のシステムは移行せず **アプリホスティング › 外部アプリ** から統合入口へ組み込めます。
 
-![アプリホスティング › 外部アプリ：プラットフォーム SSO 連携の BI Analytics と独自ログインの Partner Portal を一覧管理](/assets/manual/platform/multi-app-external-apps.webp)
+![アプリホスティング › 外部アプリ：プラットフォーム SSO 連携の BI Analytics と独自ログインの Partner Portal を一覧管理](https://static-docs.nocobase.com/v3/manual/platform/multi-app-external-apps.webp)
 
 | ログイン方式 | 適した対象 | プラットフォームの提供内容 |
 | --- | --- | --- |
@@ -76,17 +76,17 @@ minimumEdition: enterprise
 
 メンバーは左メニューの **マイアプリ** から許可されたホスト子アプリと外部アプリを一覧起動できます。
 
-![マイアプリ画面：ホスト子アプリと外部アプリをカード一覧で表示し、ホスト／外部・プラットフォームログイン／独自ログインを明示](/assets/manual/platform/multi-app-my-apps.webp)
+![マイアプリ画面：ホスト子アプリと外部アプリをカード一覧で表示し、ホスト／外部・プラットフォームログイン／独自ログインを明示](https://static-docs.nocobase.com/v3/manual/platform/multi-app-my-apps.webp)
 
 プラットフォーム SSO で入った子アプリでは、右上の **アプリ切替器** から他アプリや **マイアプリ** へ再ログインなしで移動できます。
 
-![子アプリ内のヘッダーアプリ切替器：他アプリへ即座に移動できる一方、子アプリ内のユーザーとロールは完全に独立管理](/assets/manual/platform/multi-app-child-switcher.webp)
+![子アプリ内のヘッダーアプリ切替器：他アプリへ即座に移動できる一方、子アプリ内のユーザーとロールは完全に独立管理](https://static-docs.nocobase.com/v3/manual/platform/multi-app-child-switcher.webp)
 
 ### ロールのアプリ付与と独立した 2 つのスイッチ
 
 **システム設定 › ロールと権限** の **アプリ** タブで、ホストインスタンスと外部アプリごとに利用可否を切り替えます。
 
-![ロールと権限 › アプリタブ：ロール単位でホストインスタンスと外部アプリへの入場権限を個別切替](/assets/manual/platform/multi-app-role-applications.webp)
+![ロールと権限 › アプリタブ：ロール単位でホストインスタンスと外部アプリへの入場権限を個別切替](https://static-docs.nocobase.com/v3/manual/platform/multi-app-role-applications.webp)
 
 - 新規の一般ロールは既定でどのアプリにも入場できず、明示的な許可が必要です。制限付き[API キー](../foundation/api-keys.md)も作成者本人が入場できるアプリ範囲内でのみ選択できます。
 - 各アプリのプラットフォームアクセス設定には **プラットフォーム入口** と **プラットフォーム SSO** の独立した 2 スイッチがあり、SSO だけオフにしても資格情報を保持したまま子アプリ独自ログインへ切り替えられます。

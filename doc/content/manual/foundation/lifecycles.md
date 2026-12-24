@@ -9,7 +9,7 @@ metaDescription: Declare record state machines, transition guards, conditional b
 
 NocoBase ships a single-record lifecycle engine in the open-source foundation, plus parallel child-process coordination starting in Professional:
 
-![Sales order detail drawer showing record lifecycle transition history from Draft through In approval and Approved to Shipped, with actor, timestamp, and note at every step](/assets/manual/foundation/lifecycle-order-detail.webp)
+![Sales order detail drawer showing record lifecycle transition history from Draft through In approval and Approved to Shipped, with actor, timestamp, and note at every step](https://static-docs.nocobase.com/v3/manual/foundation/lifecycle-order-detail.webp)
 
 | Capability | What it provides |
 | --- | --- |

@@ -23,7 +23,7 @@ The platform time zone is first taken from the server. When the server uses UTC,
 
 Platform backups are set up in **System settings → Backup**. They back up the platform's database and files, but not version packages or the data of tenant applications.
 
-![Platform backup settings: the daily backup time, retention and storage location, with recent backups below.](/assets/core/multi-tenant/platform-settings-backup.png)
+![Platform backup settings: the daily backup time, retention and storage location, with recent backups below.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-settings-backup.png)
 
 1. Operations lists the storage locations allowed for backups in `platformBackup.disks` in the platform's `config.yml` (names of private disks under `drive.disks`). Until then, the settings page offers no storage location.
 2. Turn on **Back up the platform every day**, choose the backup time, the retention (1 to 365 days) and the storage location, then save. Choose a time early in the morning, outside working hours.
@@ -41,7 +41,7 @@ By default, hosted tenants are backed up automatically every day at 03:00 (platf
 
 When a tenant needs a different time or retention, click **Adjust policy** in the **Backup & restore** tab of its details and change the backup time and retention (1 to 365 days). This only affects that tenant; after shortening the retention, backups that are now too old are cleaned up immediately. You can later choose to use the platform policy again.
 
-![The Backup & restore tab: backup policy, backup list and recent operations.](/assets/core/multi-tenant/platform-tenant-backup.png)
+![The Backup & restore tab: backup policy, backup list and recent operations.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-backup.png)
 
 ### Back up now and restore
 

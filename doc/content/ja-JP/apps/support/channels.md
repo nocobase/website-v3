@@ -31,7 +31,7 @@ description: NocoSupport のチケットのチャネルの概要として、Conn
 
 カードをクリックすると、その接続のページが開きます。上部にはステータスと有効化のスイッチがあり、その下のタブには順に、接続そのもの、その各機能（会話、通知など）、実行記録が並びます。接続の設定にはスーパーバイザーの権限が必要です。
 
-![接続ページ。顧客ポータル、メール、Web フォーム、各チャットプラットフォーム、API アクセスが並ぶ](/assets/apps/support/ja-JP/connections.webp)
+![接続ページ。顧客ポータル、メール、Web フォーム、各チャットプラットフォーム、API アクセスが並ぶ](https://static-docs.nocobase.com/v3/apps/support/ja-JP/connections.webp)
 
 ## サイドバーのチャネル
 

@@ -122,7 +122,7 @@ docker compose -p multi-tenant up -d --wait --wait-timeout 180
 
 `<アクセス URL>/main/` を開き、`nocobase` と設定したパスワードでサインインします。初回サインイン時のテナント一覧は空で、サンプルのテナントやアカウントは作成されません。下図はテナントを 1 つ開通した後の **Tenants** ページです。
 
-![プラットフォームの Tenants ページ。左側に Operations と Administration の 2 つのメニューグループがあります。](/assets/core/multi-tenant/platform-tenants.png)
+![プラットフォームの Tenants ページ。左側に Operations と Administration の 2 つのメニューグループがあります。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenants.png)
 
 左側のメニューは **Operations** と **Administration** の 2 つのグループに分かれています。
 

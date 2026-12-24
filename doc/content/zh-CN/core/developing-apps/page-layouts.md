@@ -41,7 +41,7 @@ import { PageHeader } from '#components/page-header';
 
 登录示例后，从侧边栏打开 **Product catalog**。点击 **Long heading**，观察长标题换行和右侧操作区；窄屏时操作区排到标题下方。
 
-![商品目录的页面标题、操作区与两栏内容](/assets/core/developing-apps/page-layouts/catalog.png)
+![商品目录的页面标题、操作区与两栏内容](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/catalog.png)
 
 [查看页面组合源码][catalog] · [查看布局组件][frame]
 
@@ -63,7 +63,7 @@ import { PageHeader } from '#components/page-header';
 
 在 **Search products** 输入 `lamp`，列表只保留灯具；输入不存在的名称，显示无匹配结果。缩窄窗口后，筛选区应在表格上方。
 
-![窄屏时筛选区位于列表上方，表格在自身区域横向滚动](/assets/core/developing-apps/page-layouts/mobile.png)
+![窄屏时筛选区位于列表上方，表格在自身区域横向滚动](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/mobile.png)
 
 [查看布局组件][frame]。页面专用的布局组件留在页面目录，多页实际共用时再移到 `client/components/`。
 
@@ -138,7 +138,7 @@ import { Button } from '#components/ui/button';
 
 宽屏点击顶部的侧边栏按钮，菜单收起为图标；刷新后保留桌面折叠偏好。窄屏时同一入口打开导航面板，其开关状态独立于桌面折叠偏好。不要为页面再维护一份侧边栏状态。
 
-![移动端通过顶部按钮打开应用导航](/assets/core/developing-apps/page-layouts/mobile-navigation.png)
+![移动端通过顶部按钮打开应用导航](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/mobile-navigation.png)
 
 [查看应用外框][shell] · [查看侧边栏组件][sidebar]
 
@@ -157,7 +157,7 @@ import { Outlet } from 'react-router';
 
 `overview.tsx` 渲染商品信息，`handling.tsx` 渲染商品信息及搬运说明；两者都不再创建 `PageContainer` 或主标题。打开列表中的 **Details**，默认进入 **Overview**；切换 **Handling notes** 后，地址和内容一起改变，直接打开该地址或刷新仍停留在此栏目。
 
-![内联子路由复用详情页的标题、页签与页面容器](/assets/core/developing-apps/page-layouts/inline-tabs.png)
+![内联子路由复用详情页的标题、页签与页面容器](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/inline-tabs.png)
 
 [查看详情页][detail] · [查看内联栏目][handling]。默认栏目跳转和子路由声明见[页面、路由与导航](pages-routes-and-navigation.md)。
 
@@ -189,7 +189,7 @@ import { RouteDialog } from '#components/route-dialog';
 </RouteDialog>
 ```
 
-![简短商品信息在路由弹窗中显示](/assets/core/developing-apps/page-layouts/dialog.png)
+![简短商品信息在路由弹窗中显示](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/dialog.png)
 
 点击商品名称则打开抽屉，放入更长的商品说明：
 
@@ -205,7 +205,7 @@ import { RouteDrawer } from '#components/route-drawer';
 </RouteDrawer>
 ```
 
-![抽屉保留标题和底部操作，长说明在内容区内滚动](/assets/core/developing-apps/page-layouts/drawer.png)
+![抽屉保留标题和底部操作，长说明在内容区内滚动](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/drawer.png)
 
 弹窗和抽屉自带内容内边距、滚动区与固定底部操作区，内部不再嵌套 `PageContainer`，`footer` 中直接传入按钮。关闭按钮组件在覆盖组件内部调用 `useRouteOverlay()`：
 
@@ -235,7 +235,7 @@ import { RouteChildPage } from '#components/route-child-page';
 </RouteChildPage>
 ```
 
-![覆盖式子页面占据内容区，应用导航保持可用](/assets/core/developing-apps/page-layouts/child-page.png)
+![覆盖式子页面占据内容区，应用导航保持可用](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/child-page.png)
 
 覆盖页不是模态弹窗，不以 Esc 关闭；示例使用 **Back to catalog** 返回。已有明确面包屑返回入口的页面可沿用面包屑，无需重复增加返回按钮。
 
@@ -279,7 +279,7 @@ import { RouteChildPage } from '#components/route-child-page';
 
 页面复用 `PageContainer`，通过 `className="mx-auto max-w-3xl pt-24"` 限制内容宽度并为顶部控件留出空间。无论是否登录，都能打开指南；点击 **Open product catalog** 时，未登录的访客会进入登录页。
 
-![独立指南页复用页面容器，不显示应用侧边栏](/assets/core/developing-apps/page-layouts/standalone.png)
+![独立指南页复用页面容器，不显示应用侧边栏](https://static-docs.nocobase.com/v3/core/developing-apps/page-layouts/standalone.png)
 
 `auth` 表达访问条件，不能为了移除侧边栏而把受保护页面改为公开。需要为登录后的页面更换外框时，定制应用的路由组合，并保留认证、会话准备与页面授权；模板没有自动生效的任意 `layout` 字段。
 

@@ -9,7 +9,7 @@ metaDescription: 了解如何把 NocoBase 应用替换为企业自有品牌、Lo
 
 ## 品牌素材与默认体验
 
-![系统设置 › 外观：1 应用名称与默认语言、2 自定义 Logo 图标与水印、3 右侧实时预览](/assets/manual/foundation/appearance-settings-zh.webp)
+![系统设置 › 外观：1 应用名称与默认语言、2 自定义 Logo 图标与水印、3 右侧实时预览](https://static-docs.nocobase.com/v3/manual/foundation/appearance-settings-zh.webp)
 
 1. **应用名称与默认语言**：应用名称显示在浏览器标签页、登录页与侧栏顶部；默认语言决定新访客或未手动切换语言成员的初始语言。
 2. **自定义 Logo、图标与水印**：支持浅/深色展开图与折叠图标（按需上传，未填项自动回退）；**配置自定义 Logo 后，登录页右侧的 NocoBase 宣传栏会自动隐藏**。可同时替换 Favicon 和水印（图片上限 2 MB，保存在默认[文件存储](file-storage.md)磁盘供未登录页加载，也可填 `public/` 路径或 HTTPS 链接）。

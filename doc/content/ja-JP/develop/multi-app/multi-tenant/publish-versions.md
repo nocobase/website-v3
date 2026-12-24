@@ -39,7 +39,7 @@ pnpm check:portal-archive storage/exports/dist.tar.gz
 3. 必要に応じて **Version note**（例：「ラボのデモ版」）を入力します。このメモはバージョンを選ぶときに表示されます。デプロイとアップグレードの記録ではバージョン番号が使われます。
 4. **Upload** をクリックします。
 
-![Upload version package ダイアログ。dist.tar.gz を選択し、バージョンメモを入力した状態。](/assets/core/multi-tenant/platform-version-upload.png)
+![Upload version package ダイアログ。dist.tar.gz を選択し、バージョンメモを入力した状態。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-version-upload.png)
 
 100 MB 程度のパッケージのアップロードには通常 1～2 分かかります。あるアプリを初めてアップロードすると、ページ上部にそのアプリのカードが追加されます。名前はパッケージ内のアプリの表示名です。
 
@@ -57,7 +57,7 @@ pnpm check:portal-archive storage/exports/dist.tar.gz
 | May push | **Specific applications** を選択します。**All applications** を選ぶと、まだプラットフォームにない新しいアプリもプッシュできます |
 | Expires | キーの期限が切れるとプッシュは失敗します。ローテーションするか新しく作成してください |
 
-![New key：名前を入力し、プッシュできるアプリと有効期限を選択します。](/assets/core/multi-tenant/platform-api-key-create.png)
+![New key：名前を入力し、プッシュできるアプリと有効期限を選択します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-api-key-create.png)
 
 キーは作成後に一度だけ表示されます。コピーして CI のシークレット変数（例：`NB_PLATFORM_API_KEY`）に保存し、コードリポジトリには書き込まないでください。このキーは選択したアプリの新しいバージョンをアップロードできるだけで、バージョンのリリースやプラットフォームの他の機能にはアクセスできません。キーの一覧では、ローテーション、編集、無効化、削除ができます。ローテーションすると古いキーはすぐに無効になるため、CI の変数も更新してください。
 
@@ -74,7 +74,7 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
   --data-binary @storage/exports/dist.tar.gz
 ```
 
-![How to push ダイアログのプッシュコマンドと説明。](/assets/core/multi-tenant/platform-api-key-guide.png)
+![How to push ダイアログのプッシュコマンドと説明。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-api-key-guide.png)
 
 `Idempotency-Key` はプッシュごとに新しい値を生成します。ネットワークが切断された後に同じ値で再試行しても、二重にアップロードされることはありません。プッシュに失敗するとコマンドは 0 以外のステータスで終了し、CI ジョブは失敗と表示されます。
 
@@ -98,7 +98,7 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
 
 販売を終了したアプリは、同じメニューの **Disable application** で無効化できます。無効化すると、そのアプリで新しいテナントを作成できなくなりますが、既存のテナントはそのまま稼働し、アップグレードもできます。無効化したアプリはページ右上の **Disabled** に移動し、いつでも復元できます。
 
-![Edit application：表示名、アイコン、業種を変更します。](/assets/core/multi-tenant/platform-app-edit.png)
+![Edit application：表示名、アイコン、業種を変更します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-app-edit.png)
 
 ## ポータルカタログの整理
 
@@ -108,7 +108,7 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
 
 **Portals** タブでポータルを探し、**Edit display information** をクリックすると、名前、アイコン、説明を変更できます。すべてのテナントにここでの設定が表示されます。テナント管理者は、自分のテナントアプリで自組織向けの表示名をポータルに付けることもできます。
 
-![Portal catalog：アプリごとのポータル一覧と、提供開始バージョン、開通しているテナント数。](/assets/core/multi-tenant/platform-portal-catalog.png)
+![Portal catalog：アプリごとのポータル一覧と、提供開始バージョン、開通しているテナント数。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-portal-catalog.png)
 
 ### よく使う組み合わせを設定する
 
@@ -119,7 +119,7 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
 3. 内部ユーザー数（1 以上）を入力し、必要に応じて外部ユーザー数と既定の期間を入力します。
 4. 組み合わせに含めるポータルを選択し、**Save** をクリックします。
 
-![New common combination：アプリを選択し、名前、ユーザー数、既定の期間を入力してポータルを選択します。](/assets/core/multi-tenant/platform-portal-combo.png)
+![New common combination：アプリを選択し、名前、ユーザー数、既定の期間を入力してポータルを選択します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-portal-combo.png)
 
 テナントの作成時やポータルの調整時に **Apply a common combination** で組み合わせを選ぶと、ポータルとユーザー数がまとめて入力されます。その後も変更できます。
 
@@ -137,11 +137,11 @@ curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/a
 
 新しいバージョンはまずテストテナントで検証します。用途が **Test** のテナントを新しく作成するか、本番テナントの詳細で **More → New test tenant** を選んで、そのテナントのバージョン、ポータル、ユーザー数でテストテナントを作成します。詳しくは[本番テナントからテストテナントを作成する](tenant-lifecycle.md)を参照してください。問題がなければ、バージョン詳細で **Release to production tenants** をクリックし、**Update notes for tenants** を入力します（任意。**Write release notes** でアシスタントに下書きさせることもできます）。テナント管理者はアップグレード時にこの説明を確認できます。
 
-![リリースのダイアログ。リリースは本番テナントがこのバージョンにアップグレードできるようにするだけで、テナントはアップグレードされません。](/assets/core/multi-tenant/platform-version-release.png)
+![リリースのダイアログ。リリースは本番テナントがこのバージョンにアップグレードできるようにするだけで、テナントはアップグレードされません。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-version-release.png)
 
 リリース後、バージョンの状態は **Released** になります。
 
-![リリース済みのバージョン。左側がバージョン一覧、右側がバージョン詳細です。](/assets/core/multi-tenant/platform-version-released.png)
+![リリース済みのバージョン。左側がバージョン一覧、右側がバージョン詳細です。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-version-released.png)
 
 バージョン詳細には 4 つのタブがあります。
 

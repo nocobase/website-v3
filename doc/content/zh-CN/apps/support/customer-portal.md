@@ -17,7 +17,7 @@ description: NocoSupport 的客户工单中心：客户在网上提交、跟进�
 
 客户看到的状态比团队的简单：**处理中**、**等待你回复**、**已解决**和**已关闭**；见[状态](tickets.md#状态)。内部备注、负责人和 SLA 都不显示给客户。
 
-![客户工单中心，客户看到自己的工单、购买的服务和工单统计](/assets/apps/support/zh-CN/portal.webp)
+![客户工单中心，客户看到自己的工单、购买的服务和工单统计](https://static-docs.nocobase.com/v3/apps/support/zh-CN/portal.webp)
 
 ## 为联系人开通登录
 

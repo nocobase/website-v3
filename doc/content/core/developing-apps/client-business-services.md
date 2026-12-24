@@ -186,11 +186,11 @@ The complete form validates the name, disables inputs and saving while pending, 
 
 Open `/service-products`, click **Edit** on a product row, change its name and click **Save changes**. The list shows the new name and both **Successful changes** counters increase.
 
-![The product list and both counters update after saving](/assets/core/client-services/saved.png)
+![The product list and both counters update after saving](https://static-docs.nocobase.com/v3/core/client-services/saved.png)
 
 Set **Response mode** to **Fail** and save again. The error message appears, the draft remains, and neither the list nor the counters change.
 
-![A failed request preserves the draft and existing counters](/assets/core/client-services/failed.png)
+![A failed request preserves the draft and existing counters](https://static-docs.nocobase.com/v3/core/client-services/failed.png)
 
 [View the complete editor](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/pages/service-products/editor.tsx)
 
@@ -220,11 +220,11 @@ useEffect(() => {
 
 Select **Slow (3 seconds)** and save. Inputs become disabled, and **Saving…** and **Cancel request** appear. Cancelling stops the client from waiting without increasing its counter.
 
-![A pending response can be cancelled](/assets/core/client-services/pending.png)
+![A pending response can be cancelled](https://static-docs.nocobase.com/v3/core/client-services/pending.png)
 
 Cancellation does not guarantee that the server undoes a mutation. This example deliberately updates the in-memory record before delaying the response. After cancelling, click **Refresh list**: the server's saved name still appears. Undoing a business change requires a separate server operation.
 
-![Refreshing after cancellation reveals the name already saved by the server](/assets/core/client-services/cancelled.png)
+![Refreshing after cancellation reveals the name already saved by the server](https://static-docs.nocobase.com/v3/core/client-services/cancelled.png)
 
 [View cancellation and unmount cleanup](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/pages/service-products/editor.tsx)
 
@@ -321,7 +321,7 @@ this.app.container.resolveIfCreated(productsServiceToken)?.dispose();
 
 Click **Hide second view** to unmount the second counter, then save a product. The first counter still updates. Clicking **Show second view** mounts a new component that immediately reads the current snapshot without waiting for another save.
 
-![The remaining counter updates after the second view unmounts](/assets/core/client-services/unmounted.png)
+![The remaining counter updates after the second view unmounts](https://static-docs.nocobase.com/v3/core/client-services/unmounted.png)
 
 If a service creates connections, timers or background requests, it must close or cancel them too. See [Service container](../framework/services/container.md) and [ServiceProvider and service lifecycle](../extension-development/service-provider.md) for container contracts and lifecycle ordering.
 

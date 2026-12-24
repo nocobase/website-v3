@@ -102,7 +102,7 @@ export default defineRootRoutes<Application>((app) => {
 
 `publicProductPolicy` は `published: true` の製品と指定フィールドのみ読み取りを許可し、書き込みを拒否します。`<アプリの入口>/catalog` を開くと **Canvas Backpack** と **Desk Lamp** が表示され、未公開の **Travel Mug** は表示されません。
 
-![サーバーでレンダリングしたカタログ。公開済みの 2 つの製品と、アプリ、API ドキュメント、CSV ダウンロードへのリンクが表示されます](/assets/core/developing-apps/apis-and-services/catalog-web.png)
+![サーバーでレンダリングしたカタログ。公開済みの 2 つの製品と、アプリ、API ドキュメント、CSV ダウンロードへのリンクが表示されます](https://static-docs.nocobase.com/v3/core/developing-apps/apis-and-services/catalog-web.png)
 
 出典：[Web ルート](https://github.com/nocobase/docs-examples-v3/blob/0639e6a2a6cba857bf967757083e9f8d7aa6b9fe/apps/product-catalog/server/routes/catalog-web.ts)、[公開の読み取りポリシーと照会のサービス](https://github.com/nocobase/docs-examples-v3/blob/0639e6a2a6cba857bf967757083e9f8d7aa6b9fe/apps/product-catalog/server/providers/catalog-service.ts)。
 
@@ -388,7 +388,7 @@ Repository データ API はコレクション、有効操作、ポリシーか�
 
 サインイン後に `<アプリの入口>/api/swagger/docs#/Products` を開くと対話型 UI で実行でき、`<アプリの入口>/api/swagger` ではセッション Cookie または `x-api-key` ヘッダーで JSON ドキュメントを取得できます。未認証リクエストは `401 API_DOCS_UNAUTHENTICATED` となり、ドキュメントは一般公開されません。
 
-![対話型の API ドキュメントの Products グループには、一覧、作成、詳細、公開の操作があります](/assets/core/developing-apps/apis-and-services/catalog-api.png)
+![対話型の API ドキュメントの Products グループには、一覧、作成、詳細、公開の操作があります](https://static-docs.nocobase.com/v3/core/developing-apps/apis-and-services/catalog-api.png)
 
 ルートを追加または変更したら、CLI で OpenAPI 3.1 ドキュメントを検証および出力します。
 

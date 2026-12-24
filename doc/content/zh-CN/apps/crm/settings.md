@@ -7,7 +7,7 @@ description: NocoCRM 面向管理员的业务设置：币种、时区、AI 工�
 
 ## 默认值
 
-![业务设置的默认值标签页](/assets/apps/crm/zh-CN/settings.webp)
+![业务设置的默认值标签页](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/settings.webp)
 
 | 设置 | 作用 |
 | --- | --- |

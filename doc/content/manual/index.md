@@ -5,7 +5,7 @@ metaDescription: NocoBase is the open-source foundation for building business so
 
 NocoBase is the open-source foundation for building business software with AI. With 30+ built-in enterprise capabilities—including authentication, permissions, organization management, and approvals—coding agents focus directly on your business code, shipping faster and more reliably.
 
-![NocoBase System settings showing the full built-in capability menu on the left and fine-grained roles, actions, and row-level scopes on the right](/assets/manual/start/first-feature-roles.webp)
+![A coding agent creates tables and pages in the project on the left; the sales dashboard it built runs on NocoBase on the right](https://static-docs.nocobase.com/v3/manual/start/agent-builds-app.webp)
 
 ## Why start on NocoBase
 

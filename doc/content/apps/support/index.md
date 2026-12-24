@@ -5,10 +5,10 @@ description: NocoSupport is an open-source customer support ticket system built 
 
 <figure class="crm-banner support-banner">
 <div class="cb-text">
-<img src="/assets/apps/support/nocosupport-logo.svg" alt="NocoSupport" width="167" height="22">
+<img src="https://static-docs.nocobase.com/v3/apps/support/nocosupport-logo.svg" alt="NocoSupport" width="167" height="22">
 <p><span>The support ticketing system</span><span><b>built for humans and agents</b></span></p>
 </div>
-<img class="cb-art" src="/assets/apps/support/nocosupport-banner.svg" alt="" width="640" height="340">
+<img class="cb-art" src="https://static-docs.nocobase.com/v3/apps/support/nocosupport-banner.svg" alt="" width="640" height="340">
 </figure>
 
 NocoSupport is an **open-source customer support ticket system** built on NocoBase 3, for companies whose customers are businesses. Tickets come from email, the customer portal, the web form, your customers' own systems, and the chat apps your customers already use. Each ticket's deadlines follow the service the customer bought, and a reply goes back through the channel the ticket came from.

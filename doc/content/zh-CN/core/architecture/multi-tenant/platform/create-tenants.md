@@ -16,7 +16,7 @@ metaDescription: 为客户准备租户管理员账号，在平台端新建正式
 
 例如，为北风实验室的管理员 Lena Park 创建用户名为 `northwind_admin` 的账号。
 
-![新建账号：填写姓名、邮箱和用户名，平台角色留空即可。](/assets/core/multi-tenant/platform-account-create.png)
+![新建账号：填写姓名、邮箱和用户名，平台角色留空即可。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-account-create.png)
 
 ## 新建租户
 
@@ -26,7 +26,7 @@ metaDescription: 为客户准备租户管理员账号，在平台端新建正式
 
 基本信息分为**应用与部署**、**客户信息**和**数据库**（平台托管时）几个卡片分区。
 
-![第一步：基本信息。](/assets/core/multi-tenant/platform-tenant-basic.png)
+![第一步：基本信息。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-basic.png)
 
 | 字段 | 怎么填 |
 | --- | --- |
@@ -44,7 +44,7 @@ metaDescription: 为客户准备租户管理员账号，在平台端新建正式
 - 外部数据库需要提前建好空库。平台不会创建或删除数据库，两个租户也不能共用同一个库。
 - 平台备份只支持 SQLite、PostgreSQL 和 MySQL，PostgreSQL 和 MySQL 还需要部署节点安装对应的备份工具，缺少时页面会提示。选择其他数据库时，日常备份和升级前的备份都需要自行完成，见[需要自行备份的租户](backups.md#需要自行备份的租户)。
 
-![选择 PostgreSQL 时的数据库连接表单。](/assets/core/multi-tenant/platform-tenant-database.png)
+![选择 PostgreSQL 时的数据库连接表单。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-database.png)
 
 ### 选择部署节点
 
@@ -65,7 +65,7 @@ metaDescription: 为客户准备租户管理员账号，在平台端新建正式
 | 对外隔离 | 默认开启，建议保持。开启后，测试租户不会给真实的人发短信、邮件、飞书或企业微信通知，不调用对接的外部系统，定时提醒也全部停用。需要所选版本支持；私有部署的租户不能开启 |
 | 到期后自动删除 | 只是临时试一下、用完就不要的，开启它：到期时租户连同实例和数据一起删除，不能恢复。关闭时，到期后租户变为「已过期」，数据保留 |
 
-![用途选为「测试」后，基本信息里出现的独立测试租户设置卡片及折叠后的客户信息。](/assets/core/multi-tenant/platform-tenant-test-options.png)
+![用途选为「测试」后，基本信息里出现的独立测试租户设置卡片及折叠后的客户信息。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-test-options.png)
 
 要按某个正式租户的配置开一个测试租户，可以从那个租户的详情里直接新建，见[新建测试租户](#新建测试租户)。
 
@@ -75,7 +75,7 @@ metaDescription: 为客户准备租户管理员账号，在平台端新建正式
 
 经常一起售卖的几个门户，可以提前[配置常用组合](publish-versions.md#配置常用组合)。在**按常用组合带出**中选择组合，门户和用户数会按组合填好，仍可以再调整。组合中有当前版本不包含的门户时，只勾选版本里有的。
 
-![第二步：勾选门户并设置授权。](/assets/core/multi-tenant/platform-tenant-portals.png)
+![第二步：勾选门户并设置授权。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-portals.png)
 
 在同一步设置授权：
 
@@ -93,7 +93,7 @@ metaDescription: 为客户准备租户管理员账号，在平台端新建正式
 2. 在下拉框中选择要做租户管理员的平台账号，点击**添加管理员**。至少一人，可以多人。
 3. 名单里默认有当前操作的平台账号（界面上标注「你」），不负责管理这个客户时，点击**移除**。
 
-![第三步：开启平台登录，设置租户管理员。](/assets/core/multi-tenant/platform-tenant-create-admins.png)
+![第三步：开启平台登录，设置租户管理员。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-create-admins.png)
 
 ### 确认开通
 
@@ -111,7 +111,7 @@ metaDescription: 为客户准备租户管理员账号，在平台端新建正式
 
 全部完成后，页面顶部显示“开通完成”，租户状态为**运行中**，许可证显示为已生效。在本地节点上开通一个租户大约需要 1 分钟。
 
-![开通完成后的租户详情：五个步骤都已完成，实例运行中，许可证已生效。](/assets/core/multi-tenant/platform-tenant-provisioned.png)
+![开通完成后的租户详情：五个步骤都已完成，实例运行中，许可证已生效。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-provisioned.png)
 
 在**授权与门户**页签确认所选门户都显示为可用，再把访问地址告诉租户管理员。
 
@@ -131,11 +131,11 @@ metaDescription: 为客户准备租户管理员账号，在平台端新建正式
 
 点击开通完成提示中的**进入应用**，或租户详情「基本信息」中的访问地址，进入租户应用的登录页。开启了平台登录的租户，登录页下方会有**使用平台账号登录**。
 
-![租户应用的登录页。](/assets/core/multi-tenant/tenant-sign-in.png)
+![租户应用的登录页。](https://static-docs.nocobase.com/v3/core/multi-tenant/tenant-sign-in.png)
 
 租户管理员点击它，在平台登录页输入自己的平台账号和密码，就会回到租户应用的工作台。第一次这样登录时，会自动成为租户应用的管理员。
 
-![租户管理员第一次登录后看到的工作台：已授权的门户、授权剩余天数和用户数。](/assets/core/multi-tenant/tenant-workbench.png)
+![租户管理员第一次登录后看到的工作台：已授权的门户、授权剩余天数和用户数。](https://static-docs.nocobase.com/v3/core/multi-tenant/tenant-workbench.png)
 
 之后，员工账号、角色和门户权限都由租户管理员在租户应用里管理，平台端不再参与。
 
@@ -164,7 +164,7 @@ metaDescription: 为客户准备租户管理员账号，在平台端新建正式
 
 租户详情的「开通进度」会标出失败的步骤和原因。点击**部署日志**查看这次部署的完整日志；配置了平台助手时，还可以点击**诊断**，让助手分析失败原因。排除原因后点击**从失败步骤重试**：平台会从失败的步骤继续，沿用已经创建的实例，不会重复创建，也不会删除数据。
 
-![开通失败的租户：开通进度标出失败的步骤和原因，下方是从失败步骤重试、诊断和部署日志。](/assets/core/multi-tenant/platform-tenant-failed.png)
+![开通失败的租户：开通进度标出失败的步骤和原因，下方是从失败步骤重试、诊断和部署日志。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-failed.png)
 
 如果在创建实例之前就因数据库连接失败，可以先点击**修改数据库连接**，重新填写连接信息和密码，再重试开通。
 

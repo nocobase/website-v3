@@ -87,7 +87,7 @@ Developers define field capabilities. Administrators select business operations 
 
 Source: [Complete permission declarations][permissions]. Sign in as a read-only sales user: Customers shows the list without create or edit controls.
 
-![A read-only sales user sees their own customers without create or edit controls](/assets/core/developing-apps/authentication-and-permissions/customers-readonly.png)
+![A read-only sales user sees their own customers without create or edit controls](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers-readonly.png)
 
 ### Combine permissions across collections
 
@@ -222,7 +222,7 @@ const total = await repository.count({ filter });
 
 Types and sorting are omitted here; see the [list service][service] and [record-access declaration][permissions]. With separate records for Alice and Bob, each sees only their own customers, and totals exclude the other user's records. Do not fetch all records and filter them in the browser.
 
-![A sales user views their own customers with search and pagination](/assets/core/developing-apps/authentication-and-permissions/customers.png)
+![A sales user views their own customers with search and pagination](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers.png)
 
 ### Restrict fields on create and update
 
@@ -236,7 +236,7 @@ const result = await transaction.repository('accessCustomers')
 
 Choose **New customer** in Customers, enter a name and email, and save. The new record should appear in the current user's list.
 
-![Creating a customer without client-supplied ownership or internal notes](/assets/core/developing-apps/authentication-and-permissions/customer-create.png)
+![Creating a customer without client-supplied ownership or internal notes](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-create.png)
 
 Updates apply the policy to both the lookup and write:
 
@@ -253,7 +253,7 @@ Choose **Edit customer**, change the notes and save. Reloading should preserve t
 
 Source: [Create and update service][service], [customer form][customer-form].
 
-![The customer form allows changes to name, email and notes only](/assets/core/developing-apps/authentication-and-permissions/customer-edit.png)
+![The customer form allows changes to name, email and notes only](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-edit.png)
 
 ### Check access to associated records
 
@@ -280,7 +280,7 @@ A missing or inaccessible order returns the same `404`. A missing or unselectabl
 
 Source: [Assignment service][service], [transaction integration][routes]. See [Server-side services](server-business-services.md) for service reuse and transactions across collections.
 
-![Changing an order's customer checks access to both records](/assets/core/developing-apps/authentication-and-permissions/order-customer.png)
+![Changing an order's customer checks access to both records](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/order-customer.png)
 
 ## Configure roles and page access
 
@@ -306,7 +306,7 @@ const role = definePermissionSet('customer-reader')
 
 This is a declaration excerpt. The [role seed][roles] includes page access, other operations and persistence. It initializes configuration once; restarting does not overwrite administrator changes. Editing the seed does not update roles in an existing database.
 
-![The role editor configures business operations and their record scopes separately](/assets/core/developing-apps/authentication-and-permissions/permissions.png)
+![The role editor configures business operations and their record scopes separately](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/permissions.png)
 
 ### Separate page access from endpoint access
 

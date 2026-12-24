@@ -118,7 +118,7 @@ coordinator.protect('procurement.v1', ['order', 'reject']);
 }
 ```
 
-![サンプルホスト画面における購買並列レビューの実行図と各分岐の進捗](/assets/core/lifecycle-coordination/coordination-execution.png)
+![サンプルホスト画面における購買並列レビューの実行図と各分岐の進捗](https://static-docs.nocobase.com/v3/core/lifecycle-coordination/coordination-execution.png)
 
 主な実行メカニズム：
 

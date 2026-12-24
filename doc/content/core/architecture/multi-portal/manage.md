@@ -11,7 +11,7 @@ The list shows registered portals, descriptions and installation status. Search 
 
 Portal management operates on code already included in the application. To add a new portal, [generate and register it](quickstart.md#generate-your-first-portal) and restart the development server. In production, rebuild and deploy the application. The management page does not download portals from npm.
 
-![Portal management with names, descriptions, installation status and row actions](/assets/core/multi-portal/manage/list.png)
+![Portal management with names, descriptions, installation status and row actions](https://static-docs.nocobase.com/v3/core/multi-portal/manage/list.png)
 
 The **…** menu on each row offers actions according to the portal's status.
 
@@ -32,7 +32,7 @@ New portals start uninstalled. Configure the required database connections and d
 
 Once installed, administrators can open it from My portals. Other members see it after an administrator grants their role access to the portal and its pages. See [Portal permissions](access.md).
 
-![Actions for an installed portal](/assets/core/multi-portal/manage/actions.png)
+![Actions for an installed portal](https://static-docs.nocobase.com/v3/core/multi-portal/manage/actions.png)
 
 ## Uninstall and reinstall a portal
 
@@ -40,7 +40,7 @@ Once installed, administrators can open it from My portals. Other members see it
 2. Read the confirmation message and select **Uninstall**, or select **Cancel** to leave the portal installed.
 3. Wait for the status to change to **Not installed**.
 
-![Uninstall confirmation explaining that data and configuration are retained](/assets/core/multi-portal/manage/uninstall.png)
+![Uninstall confirmation explaining that data and configuration are retained](https://static-docs.nocobase.com/v3/core/multi-portal/manage/uninstall.png)
 
 Uninstalling closes entry and stops the portal's runtime resources. **Business data, configuration and database task history are retained**, along with the source and database. Opening the portal URL shows a message that the portal is not installed. If another installed portal depends on this one, uninstall the dependent portal first.
 

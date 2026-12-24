@@ -48,7 +48,7 @@ description: 把客服邮箱接入 NocoSupport：支持 Gmail、Microsoft 365 �
 
 处理时出错的邮件，每次检查新邮件时会自动重试，也可以点击**重试**。
 
-![待处理的邮件，每封邮件写明为什么没有成为工单](/assets/apps/support/zh-CN/pending-mail.webp)
+![待处理的邮件，每封邮件写明为什么没有成为工单](https://static-docs.nocobase.com/v3/apps/support/zh-CN/pending-mail.webp)
 
 ## 回复
 

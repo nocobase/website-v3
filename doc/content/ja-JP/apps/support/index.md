@@ -5,10 +5,10 @@ description: NocoSupport は NocoBase 3 で開発されたオープンソース�
 
 <figure class="crm-banner support-banner">
 <div class="cb-text">
-<img src="/assets/apps/support/nocosupport-logo.svg" alt="NocoSupport" width="167" height="22">
+<img src="https://static-docs.nocobase.com/v3/apps/support/nocosupport-logo.svg" alt="NocoSupport" width="167" height="22">
 <p><span><b>人とエージェント</b>が協働する</span><span>サポートチケットシステム</span></p>
 </div>
-<img class="cb-art" src="/assets/apps/support/nocosupport-banner.svg" alt="" width="640" height="340">
+<img class="cb-art" src="https://static-docs.nocobase.com/v3/apps/support/nocosupport-banner.svg" alt="" width="640" height="340">
 </figure>
 
 NocoSupport は NocoBase 3 で開発された**オープンソースの顧客サポートのチケットシステム**で、顧客が企業である会社向けです。チケットはメール、顧客ポータル、Web フォーム、顧客自身のシステム、そして顧客がもともと使っているチャットツールから届きます。チケットごとに、顧客が購入したサービスに基づいて目標時間を計算し、返信は届いたチャネルにそのまま返します。

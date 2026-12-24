@@ -13,7 +13,7 @@ title: 接入已有应用
 
 在**系统设置 → 部署管理 → 应用实例 → 外部接入**添加应用，填写名称、访问地址和登录方式。采用 SSO 时，准备实际回调地址和配置目标应用的权限。
 
-![选择应用自行登录，只添加访问链接，不配置平台 SSO。](/assets/core/multi-app/hd-connect-external-application.png)
+![选择应用自行登录，只添加访问链接，不配置平台 SSO。](https://static-docs.nocobase.com/v3/core/multi-app/hd-connect-external-application.png)
 
 ## 接入独立部署的 NocoBase 应用
 
@@ -59,7 +59,7 @@ title: 接入已有应用
 
 需要更改目标 URL 或回调时，先检查当前界面是否支持该变更；没有编辑入口时安排重新接入，并同步目标系统配置，不直接修改数据库中的登记记录。
 
-![外部接入应用的部署维护和登录仍由原应用负责。](/assets/core/multi-app/hd-external-application.png)
+![外部接入应用的部署维护和登录仍由原应用负责。](https://static-docs.nocobase.com/v3/core/multi-app/hd-external-application.png)
 
 ## 停用与解除接入
 

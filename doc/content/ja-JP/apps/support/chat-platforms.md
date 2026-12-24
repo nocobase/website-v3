@@ -34,7 +34,7 @@ description: NocoSupport で Slack、Discord、Microsoft Teams、Feishu / Lark�
 
 グループで発言した人は、その会社の連絡先の中から名前で検索され、見つからなければ新しい連絡先が作成されます。チケットは実際に問い合わせた人の名前で記録されます。
 
-![Feishu / Lark のグループ一覧。各グループが紐付いた会社とチケット数、紐付け待ちのグループ 1 つを表示](/assets/apps/support/ja-JP/channels-feishu.webp)
+![Feishu / Lark のグループ一覧。各グループが紐付いた会社とチケット数、紐付け待ちのグループ 1 つを表示](https://static-docs.nocobase.com/v3/apps/support/ja-JP/channels-feishu.webp)
 
 ## 返信の制限
 

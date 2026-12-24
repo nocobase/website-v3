@@ -15,7 +15,7 @@ description: Push NocoSupport's new tickets, tickets past their SLA and unclaime
 
 The pushed message carries the ticket's title and key details, and a button that opens the ticket.
 
-![Ticket push rules, pushing SLA breached, new ticket and unassigned events to a Slack channel](/assets/apps/support/ticket-push.webp)
+![Ticket push rules, pushing SLA breached, new ticket and unassigned events to a Slack channel](https://static-docs.nocobase.com/v3/apps/support/ticket-push.webp)
 
 ## Prepare a bot
 

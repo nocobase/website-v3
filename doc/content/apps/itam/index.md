@@ -5,10 +5,10 @@ description: NocoITAM is an open-source IT asset management system built on Noco
 
 <figure class="crm-banner itam-banner">
 <div class="cb-text">
-<img src="/assets/apps/itam/nocoitam-logo.svg" alt="NocoITAM" width="152" height="22">
+<img src="https://static-docs.nocobase.com/v3/apps/itam/nocoitam-logo.svg" alt="NocoITAM" width="152" height="22">
 <p><span>Agents on it.</span> <span>IT assets <b>in order</b>.</span></p>
 </div>
-<img class="cb-art" src="/assets/apps/itam/nocoitam-banner.svg" alt="" width="640" height="340">
+<img class="cb-art" src="https://static-docs.nocobase.com/v3/apps/itam/nocoitam-banner.svg" alt="" width="640" height="340">
 </figure>
 
 NocoITAM is an **open-source IT asset management system** built on NocoBase 3. It keeps devices, accessories, consumables, components and software entitlements in one register, covering purchasing, receiving, assignment, loans, repairs, audits and disposal, and every record keeps its full history.

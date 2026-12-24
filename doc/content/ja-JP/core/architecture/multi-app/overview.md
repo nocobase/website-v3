@@ -54,9 +54,9 @@ Main テンプレートはシェル、システム設定、プラグイン構成
 
 デプロイ管理権限と子アプリの業務権限は別です。
 
-![ワークベンチから、ログイン中のユーザーが利用できるアプリを開きます。](/assets/core/multi-app/hd-workbench.png)
+![ワークベンチから、ログイン中のユーザーが利用できるアプリを開きます。](https://static-docs.nocobase.com/v3/core/multi-app/hd-workbench.png)
 
-![System settings の Deployment management に、インスタンス、成果物、実行ノード、デプロイ記録がまとまっています。](/assets/core/multi-app/hd-deployment-settings.png)
+![System settings の Deployment management に、インスタンス、成果物、実行ノード、デプロイ記録がまとまっています。](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-settings.png)
 
 ## 前提条件
 

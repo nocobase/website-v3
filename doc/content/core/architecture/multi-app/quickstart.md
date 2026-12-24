@@ -54,7 +54,7 @@ Open `http://192.168.1.10:13230/main/` and sign in as the initial administrator.
 
 If unavailable, check for a port conflict on `13231`, a writable node directory and errors in Main's log. Browsers use Main's port, not the node's internal port.
 
-![The local runtime node is ready before the first instance is created.](/assets/core/multi-app/hd-runtime-nodes.png)
+![The local runtime node is ready before the first instance is created.](https://static-docs.nocobase.com/v3/core/multi-app/hd-runtime-nodes.png)
 
 ## Step 2: Create the child application
 
@@ -83,7 +83,7 @@ Open the application entry printed by the child terminal. Sign in using its own 
 
 Main and the child have separate databases and configuration. You can stop the child's development process after checking it. The hosted instance will not depend on that process.
 
-![The child project runs locally with its own administrator account.](/assets/core/multi-app/hd-child-local-home.png)
+![The child project runs locally with its own administrator account.](https://static-docs.nocobase.com/v3/core/multi-app/hd-child-local-home.png)
 
 ## Step 3: Configure the child's deployment management
 
@@ -102,7 +102,7 @@ pnpm nocobase deploy doctor
 
 The default configuration generates an administrator for the new instance and enables platform SSO. Check the server, instance ID and node in `deploy.yml` before proceeding.
 
-![Approve the project CLI authorization, then return to the terminal.](/assets/core/multi-app/hd-cli-authorization.png)
+![Approve the project CLI authorization, then return to the terminal.](https://static-docs.nocobase.com/v3/core/multi-app/hd-cli-authorization.png)
 
 ## Step 4: Build and deploy the child
 
@@ -124,13 +124,13 @@ pnpm nocobase deploy instance status dev
 
 If the node requires approval, another authorized administrator must approve the operation in Main. After completion, check that `quickstart-child` is running under **Application instances**, with the expected version and access address.
 
-![The deployed instance is running with platform SSO enabled.](/assets/core/multi-app/hd-instance-overview.png)
+![The deployed instance is running with platform SSO enabled.](https://static-docs.nocobase.com/v3/core/multi-app/hd-instance-overview.png)
 
 ## Step 5: Enter the child and verify login and permissions
 
 In the instance's initial administrator notice, select **View and save**. Store the credentials securely before confirming. Main no longer retains that password after confirmation; the CLI cannot read it either.
 
-![Save the generated administrator credentials before confirming. The password is masked here.](/assets/core/multi-app/hd-save-initial-admin.png)
+![Save the generated administrator credentials before confirming. The password is masked here.](https://static-docs.nocobase.com/v3/core/multi-app/hd-save-initial-admin.png)
 
 Select **Open application** from the workbench or instance detail. This example uses `http://192.168.1.10:13230/quickstart-child/`. Verify:
 
@@ -139,7 +139,7 @@ Select **Open application** from the workbench or instance detail. This example 
 3. Use an ordinary platform user to test business pages and operations. Successful login must not grant child administration rights automatically.
 4. Open the child's `/login?auth=local` and confirm that its saved local administrator still works. Configure business roles inside the child.
 
-![Open the application switcher to return to the platform workbench.](/assets/core/multi-app/hd-application-switcher.png)
+![Open the application switcher to return to the platform workbench.](https://static-docs.nocobase.com/v3/core/multi-app/hd-application-switcher.png)
 
 For `SSO_REDIRECT_NOT_ALLOWED`, compare the HTTP origin configured in step 1 with the actual access address. Restart Main after editing it, then retry through the original deployment record. See [Single sign-on and business permissions](single-sign-on.md) for other login failures.
 

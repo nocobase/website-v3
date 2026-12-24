@@ -20,7 +20,7 @@ Open **Accounts**, click **New account**, and enter the name, email, username, a
 
 For example, create an account with the username `northwind_admin` for Lena Park, the administrator of Northwind Research Lab.
 
-![New account: enter the name, email and username, and leave the platform role empty.](/assets/core/multi-tenant/platform-account-create.png)
+![New account: enter the name, email and username, and leave the platform role empty.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-account-create.png)
 
 ### Create the tenant
 
@@ -30,7 +30,7 @@ Open **Tenants** and click **New tenant**. The wizard has four steps.
 
 Basic information is grouped into **Application & deployment**, **Customer information**, and (for platform-hosted tenants) **Database**.
 
-![Step 1: basic information.](/assets/core/multi-tenant/platform-tenant-basic.png)
+![Step 1: basic information.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-basic.png)
 
 | Field | What to enter |
 | --- | --- |
@@ -48,7 +48,7 @@ Platform-hosted tenants also need a **Database**, whose type cannot change after
 - Create an empty database for an external database in advance. The platform does not create or drop databases, and two tenants cannot share one database.
 - Platform backups support only SQLite, PostgreSQL, and MySQL, and PostgreSQL and MySQL also need the matching backup tools on the deployment node; the page warns when they are missing. With any other database, back it up yourself, both routinely and before upgrades; see [Tenants you back up yourself](backups-alerts-and-ops.md#tenants-you-back-up-yourself).
 
-![The database connection form with PostgreSQL selected.](/assets/core/multi-tenant/platform-tenant-database.png)
+![The database connection form with PostgreSQL selected.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-database.png)
 
 **Choose a deployment node**
 
@@ -69,7 +69,7 @@ Test tenants are for checking new versions and reproducing customer problems int
 | Isolated from the outside | On by default; keep it on. The test tenant then sends no text messages, emails, Feishu, or WeCom notifications to real people, calls no connected external systems, and turns off all scheduled reminders. The chosen version must support it; self-hosted tenants cannot turn it on |
 | Delete when expired | Turn it on for a short-lived trial you will not keep: when it expires, the tenant is deleted together with its instance and data and cannot be restored. When off, the tenant becomes **Expired** and its data stays |
 
-![The standalone Test tenant settings card and collapsed customer details shown when the purpose is Test.](/assets/core/multi-tenant/platform-tenant-test-options.png)
+![The standalone Test tenant settings card and collapsed customer details shown when the purpose is Test.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-test-options.png)
 
 To create a test tenant from a production tenant's setup, start from that tenant's details; see [Create a test tenant from a production tenant](#create-a-test-tenant-from-a-production-tenant).
 
@@ -79,7 +79,7 @@ Select the portals the customer has bought. The list contains every portal in th
 
 For portals that are often sold together, [set up a common combination](publish-versions.md#set-up-common-combinations) in advance. Choose it in **Apply a common combination** to fill in its portals and user counts, which you can still adjust. Portals of the combination that the version does not contain are left out.
 
-![Step 2: select portals and set the license.](/assets/core/multi-tenant/platform-tenant-portals.png)
+![Step 2: select portals and set the license.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-portals.png)
 
 Set the license in the same step:
 
@@ -97,7 +97,7 @@ Choose who at the customer manages the tenant application:
 2. Choose the platform account of a tenant administrator in the drop-down and click **Add administrator**. At least one is required, and you can add several.
 3. The list includes your own platform account by default (marked **You**). If you do not manage this customer, click **Remove**.
 
-![Step 3: turn on platform sign-in and set the tenant administrators.](/assets/core/multi-tenant/platform-tenant-create-admins.png)
+![Step 3: turn on platform sign-in and set the tenant administrators.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-create-admins.png)
 
 **Step 4: Confirm**
 
@@ -115,7 +115,7 @@ After submitting, the tenant details open. A platform-hosted tenant goes through
 
 When all steps finish, the top of the page shows **Provisioning complete**, the tenant is **Running**, and the license is applied. On the local node, provisioning a tenant takes about one minute.
 
-![Tenant details after provisioning: all five steps done, the instance running and the license applied.](/assets/core/multi-tenant/platform-tenant-provisioned.png)
+![Tenant details after provisioning: all five steps done, the instance running and the license applied.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-provisioned.png)
 
 In the **License & portals** tab, check that the chosen portals show as available, then send the address to the tenant administrators.
 
@@ -133,11 +133,11 @@ Common statuses in the tenant list:
 
 Click **Open app** in the provisioning-complete notice, or the address under **Basic information** in the tenant details, to open the tenant application's sign-in page. For tenants with platform sign-in turned on, the page shows **Sign in with platform account** at the bottom.
 
-![The tenant application's sign-in page.](/assets/core/multi-tenant/tenant-sign-in.png)
+![The tenant application's sign-in page.](https://static-docs.nocobase.com/v3/core/multi-tenant/tenant-sign-in.png)
 
 The tenant administrator clicks it, enters their platform username and password on the platform's sign-in page, and returns to the tenant application's workbench. On this first sign-in, they automatically become an administrator of the tenant application.
 
-![The workbench a tenant administrator sees after the first sign-in: licensed portals, days left on the license and number of users.](/assets/core/multi-tenant/tenant-workbench.png)
+![The workbench a tenant administrator sees after the first sign-in: licensed portals, days left on the license and number of users.](https://static-docs.nocobase.com/v3/core/multi-tenant/tenant-workbench.png)
 
 From then on, employee accounts, roles, and portal permissions are managed by the tenant administrators in the tenant application; the platform is no longer involved.
 
@@ -166,7 +166,7 @@ While provisioning is still queued or in progress, you can click **Cancel provis
 
 **Provisioning progress** in the tenant details marks the failed step and the reason. Click **Deployment log** to read the full log of the deployment; when the platform assistant is configured, you can also click **Diagnose** to have it analyse the failure. After fixing the cause, click **Retry from the failed step**: the platform continues from the failed step and reuses the instance already created, without creating another one or deleting data.
 
-![A tenant whose provisioning failed: Provisioning progress marks the failed step and the reason, with Retry from the failed step, Diagnose and Deployment log below.](/assets/core/multi-tenant/platform-tenant-failed.png)
+![A tenant whose provisioning failed: Provisioning progress marks the failed step and the reason, with Retry from the failed step, Diagnose and Deployment log below.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-failed.png)
 
 If the database connection failed before the instance was created, click **Change database connection**, enter the connection details and password again, then retry.
 
@@ -194,7 +194,7 @@ With the **Expiring in 30 days** filter, the list adds two columns to help plan 
 
 When the platform assistant is configured, select tenants and click **Write renewal reminders** to have the assistant draft a reminder for each tenant, then check the recipients and send.
 
-![The tenant details overview: basic information, license summary and instance status.](/assets/core/multi-tenant/platform-tenant-overview.png)
+![The tenant details overview: basic information, license summary and instance status.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-overview.png)
 
 The common actions are at the top right of the details: **Enter tenant (read-only)**, **Renew**, **Suspend tenant**, and **New test tenant** under **More**. In **Overview**, **License summary** lists **Tenant administrator** and **Initial administrator** separately, and **Instance** shows an **Upgrade to vX** entry beside the version when a newer release is available. The tabs below manage:
 
@@ -228,7 +228,7 @@ In the **License & portals** tab, click **Adjust portals**:
 - **Clear** a portal to withdraw access. The portal is not uninstalled and its data is kept; select it again to restore access.
 - **Apply a common combination**: choose a [common combination](publish-versions.md#set-up-common-combinations) to replace the portals and user counts with its settings. Before you confirm, the portals to be added and withdrawn are listed.
 
-![Adjust portals: select the portals to license, review the changes, then issue.](/assets/core/multi-tenant/platform-tenant-adjust-portals.png)
+![Adjust portals: select the portals to license, review the changes, then issue.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-adjust-portals.png)
 
 Confirm, then click **Issue and deliver**. Only portals in the tenant's current version can be selected; if a new portal is in a later version, [upgrade the tenant](#upgrade-tenants) first.
 
@@ -242,7 +242,7 @@ In the **License & portals** tab, click **Edit user limits** to change the inter
 
 Click **Renew** at the top right of the details or in the **License & portals** tab, choose the new expiry date (or use a shortcut such as **+1 year**), then click **Renew and issue license**.
 
-![The renew dialog: choose the new expiry date.](/assets/core/multi-tenant/platform-tenant-renew.png)
+![The renew dialog: choose the new expiry date.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-renew.png)
 
 An expired tenant can still sign in but becomes read-only: employees can view data but not add or change it, and portals and data are kept. Renewing restores normal use.
 
@@ -258,7 +258,7 @@ After you change portals, the expiry date, user limits, or tenant administrators
 
 To check, open the **License & portals** tab and compare the revision numbers (such as r3) after **Issued** and **applied**. When they match, the tenant is using the latest license; if they keep differing, first check that the instance is running.
 
-![The tenant's License & portals tab: the current license at the top and portal licenses below.](/assets/core/multi-tenant/platform-tenant-license.png)
+![The tenant's License & portals tab: the current license at the top and portal licenses below.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-license.png)
 
 If an instance temporarily cannot reach the platform, the tenant keeps working with its last license for up to one hour. After more than 7 days without synchronizing, a **License not synchronized** [alert](backups-alerts-and-ops.md#alerts-and-notifications) is raised.
 
@@ -268,7 +268,7 @@ Self-hosted tenants do not synchronize automatically. After each change, downloa
 
 In the **Tenant administrators** tab, choose the person from the platform accounts, click **Add administrator**, then click **Save administrators**.
 
-![The Tenant administrators tab.](/assets/core/multi-tenant/platform-tenant-admins.png)
+![The Tenant administrators tab.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-admins.png)
 
 - A new administrator automatically gets the administrator role in the tenant application the first time they sign in to it with their platform account.
 - After an administrator is removed, the platform withdraws that account's administrator role and ends its platform sign-in within about 30 seconds. Other roles the customer gave this account in the tenant application are not affected.
@@ -313,7 +313,7 @@ You can start an upgrade from a version's **Tenants** tab (for one or several te
 1. Open **Apps & versions**, select the target version, and switch to the **Tenants** tab. Tenants are grouped into four views with counts: **Upgradable**, **Cannot upgrade yet** (showing why—such as a stopped or offline instance—and a link to fix it; once fixed, the tenant moves to **Upgradable** automatically), **In use**, and **Self-hosted**. Deleted tenants are not listed.
 2. Select the tenants you want to upgrade in **Upgradable** and click **Upgrade selected tenants**.
 
-![The Tenants tab of a version: Upgradable, Cannot upgrade yet and In use views with selection for upgrading.](/assets/core/multi-tenant/platform-upgrade-tenants.png)
+![The Tenants tab of a version: Upgradable, Cannot upgrade yet and In use views with selection for upgrading.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-tenants.png)
 
 **Upgrade a single tenant from its details**
 
@@ -321,7 +321,7 @@ Open the tenant's details and click **Upgrade to vX** beside the version in **Ov
 
 In the upgrade sheet, review the selected tenants, **Before upgrading** checks, and **Update notes**, then click **Start upgrade**. Tenants upgrade one after another while you follow progress—and retry failed ones—directly in the sheet without leaving the page. Closing the sheet does not stop a running upgrade; its progress and results stay in **Upgrade records**.
 
-![The upgrade sheet: selected tenants, pre-upgrade checks, update notes, and Start upgrade.](/assets/core/multi-tenant/platform-upgrade-sheet.png)
+![The upgrade sheet: selected tenants, pre-upgrade checks, update notes, and Start upgrade.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-sheet.png)
 
 > [!NOTE]
 > Staged upgrade plans are no longer offered for new upgrades. Any open plan created earlier stays visible on the version page until it is closed.
@@ -342,7 +342,7 @@ Each tenant goes through three steps, and the tenant application pauses briefly 
 
 You can follow progress in the upgrade sheet or in the **Upgrade records** tab of **Apps & versions**, which shows each upgrade's progress, duration, and result for each tenant, along with the full logs and rollback entries.
 
-![Upgrade records: each tenant's result and duration, with the logs and rollback entries.](/assets/core/multi-tenant/platform-upgrade-record.png)
+![Upgrade records: each tenant's result and duration, with the logs and rollback entries.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-record.png)
 
 - **Upgrade failed**: the platform restores the tenant to its original version and data from the pre-upgrade backup; other tenants are not affected. Tenants you back up yourself are not restored automatically; restore them from your external backup. After fixing the cause, click **Retry** right in the upgrade sheet or in **Upgrade records** (or use **Retry N failed tenants** to retry them together).
 - **Restore failed**: check the instance, then click **Retry restore**. It uses the same pre-upgrade backup, so data written after that backup is lost.

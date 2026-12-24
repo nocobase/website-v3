@@ -10,7 +10,7 @@ metaDescription: "连接服务器、虚拟机或本机的 nocobase-runner 运行
 - **管理员入口**：**系统设置 › AI › 运行环境**（`/main/settings/runtimes`）
 - **个人节点入口**：任何已登录成员均可直接在 **个人设置 › Agent**（`/main/me/agent`）接入自己的个人电脑，无需管理员权限。
 
-![系统设置 › AI › 运行环境列表页，展示共享机房服务器与个人电脑的在线状态、并发占用、已登录编码工具、共享范围与版本状态](/assets/manual/foundation/ai-runtimes-zh.webp)
+![系统设置 › AI › 运行环境列表页，展示共享机房服务器与个人电脑的在线状态、并发占用、已登录编码工具、共享范围与版本状态](https://static-docs.nocobase.com/v3/manual/foundation/ai-runtimes-zh.webp)
 
 ## 支持的编码工具与节点范围
 

@@ -27,9 +27,9 @@ In normal development, coding agents wire into built-in capabilities automatical
 | **Attachments** | Entry appears under **File storage › Features** with disk and access policy | Writes files directly to an untracked folder outside File storage |
 | **Scheduled tasks** | Job appears under **Schedules** with cron rule, run history, and enable toggle | Uses an in-process timer invisible to administrators |
 
-![Business notification templates registered automatically under System settings › Notifications › Notification templates](/assets/manual/agent/verify-notifications.webp)
+![Business notification templates registered automatically under System settings › Notifications › Notification templates](https://static-docs.nocobase.com/v3/manual/agent/verify-notifications.webp)
 
-![Attachment tables, storage disks, and access policies registered under System settings › File storage › Features](/assets/manual/agent/verify-file-storage.webp)
+![Attachment tables, storage disks, and access policies registered under System settings › File storage › Features](https://static-docs.nocobase.com/v3/manual/agent/verify-file-storage.webp)
 
 If a feature works on the surface but is missing from System settings, send it back in plain language:
 

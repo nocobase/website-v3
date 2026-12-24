@@ -18,7 +18,7 @@ metaDescription: 在平台端的租户详情中修改基本信息、调整门户
 
 ## 租户详情一览
 
-![租户详情的概览：基本信息、授权概况和实例状态。](/assets/core/multi-tenant/platform-tenant-overview.png)
+![租户详情的概览：基本信息、授权概况和实例状态。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-overview.png)
 
 详情页右上角是常用操作：**进入租户排查**、**续期**、**停用租户**，以及**更多**中的**新建测试租户**。在**概览**中，「授权概况」把**租户管理员**和**初始管理员**分行展示，「实例」卡片的版本旁在有新版本时会直接提供**升级到 vX**入口。下方各页签分别管理：
 
@@ -54,7 +54,7 @@ metaDescription: 在平台端的租户详情中修改基本信息、调整门户
 - **取消勾选**：收回访问权限。门户不会被卸载，数据保留，以后重新勾选即可恢复。
 - **按常用组合带出**：选择一个[常用组合](publish-versions.md#配置常用组合)，门户和用户数替换为组合的设置。确认前会列出将新增和将取消的门户。
 
-![调整门户：勾选要授权的门户，确认变化后签发。](/assets/core/multi-tenant/platform-tenant-adjust-portals.png)
+![调整门户：勾选要授权的门户，确认变化后签发。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-adjust-portals.png)
 
 确认后点击**签发并下发**。只能勾选租户当前版本包含的门户；新门户在更高版本里时，先[升级租户](upgrade.md)。
 
@@ -68,7 +68,7 @@ metaDescription: 在平台端的租户详情中修改基本信息、调整门户
 
 在租户详情右上角或**授权与门户**页签点击**续期**，选择新的到期日（也可以直接点“+1 年”等快捷按钮），点击**续期并签发许可证**。
 
-![续期对话框：选择新的到期日。](/assets/core/multi-tenant/platform-tenant-renew.png)
+![续期对话框：选择新的到期日。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-renew.png)
 
 授权到期后，租户不会被禁止登录，但会变为只读：员工可以查看数据，不能新增或修改，门户和数据都保留。续期后恢复正常。
 
@@ -84,7 +84,7 @@ metaDescription: 在平台端的租户详情中修改基本信息、调整门户
 
 要确认是否已经生效，打开**授权与门户**页签，对比「已签发」和「实例已生效」后面的版本号（如 r3）。两个一样，说明租户已经用上最新的授权；一直不一样，先检查实例是否在运行。
 
-![租户详情的「授权与门户」页签，上方是当前许可证，下方是门户授权。](/assets/core/multi-tenant/platform-tenant-license.png)
+![租户详情的「授权与门户」页签，上方是当前许可证，下方是门户授权。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-license.png)
 
 实例暂时连不上平台时，租户会继续按上一次的授权工作，最长一小时。超过 7 天没有同步时，会生成「许可证未同步」[告警](alerts.md)。
 
@@ -94,7 +94,7 @@ metaDescription: 在平台端的租户详情中修改基本信息、调整门户
 
 在**租户管理员**页签，从平台账号中选择要添加的人，点击**添加管理员**，最后点击**保存管理员**。
 
-![「租户管理员」页签。](/assets/core/multi-tenant/platform-tenant-admins.png)
+![「租户管理员」页签。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-admins.png)
 
 - 新管理员第一次用平台账号登录租户应用时，自动获得租户应用的管理员角色。
 - 移除一名管理员后，约 30 秒内平台会收回这个账号的管理员角色，并让它的平台登录失效。客户在租户应用里另外分配给这个账号的角色不受影响。

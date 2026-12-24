@@ -7,7 +7,7 @@ NocoCRM には、対話できる Agent の [営業エキスパート](assistant.
 
 メニューの **AI › Agents** を開くと、**対話** の下に営業エキスパート、**バックグラウンドで動く** の下に 6 つの Agent が並びます。Agent ごとにカードがあり、有効かどうか、実行中の件数、過去 30 日間の実行回数と採用率、最後に実行した時刻が表示されます。フォーム整理は新規作成のときにだけ動くため、カードにこれらの数字は表示されません。
 
-![Agents ページ。営業エキスパートと各 Agent のカード](/assets/apps/crm/ja-JP/agent-work.webp)
+![Agents ページ。営業エキスパートと各 Agent のカード](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/agent-work.webp)
 
 | Agent | 役割 |
 | --- | --- |
@@ -59,7 +59,7 @@ Web 検索ができるのは、モデルサービスが OpenAI、Anthropic、Goo
 
 業務ガイダンスには、自社の売り方を書きます。何を提供し、価格はいくらか、いつフォローアップするか、いつ承認が必要か、といった内容です。会社のシグナルを除くすべての Agent が、これを出発点にします。
 
-![業務ガイダンスのページ](/assets/apps/crm/ja-JP/guidance.webp)
+![業務ガイダンスのページ](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/guidance.webp)
 
 **システム設定 › AI › 業務ガイダンス** を開き、**編集** をクリックします。**AI › Agents** ページ右上の **業務ガイダンス** からも開けます。内容は Markdown で書きます。組み込みの業務ガイダンスはテンプレートです。
 

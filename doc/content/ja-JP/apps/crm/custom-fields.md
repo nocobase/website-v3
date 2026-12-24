@@ -5,7 +5,7 @@ description: NocoCRM でコードを書かずに会社と連絡先へ独自の�
 
 会社と連絡先の標準の項目で足りないときは、管理者がコードを変更せずに項目を追加できます。たとえば、顧客ランク、入札公告のリンク、最初に接触した日などです。
 
-![カスタム項目のページ。会社のカスタム項目を一覧表示](/assets/apps/crm/ja-JP/custom-fields.webp)
+![カスタム項目のページ。会社のカスタム項目を一覧表示](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/custom-fields.webp)
 
 ## 項目を追加する
 

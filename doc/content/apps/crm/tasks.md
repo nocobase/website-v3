@@ -5,7 +5,7 @@ description: Schedule calls, meetings and other work in NocoCRM, see it as a lis
 
 A task is something a team member has to do: a call, a meeting, a demo, a quote. A task can be linked to a lead, a company or an opportunity, and you record the result when it is done.
 
-![The task list, grouped into Overdue, Today, and Tomorrow and later](/assets/apps/crm/tasks.webp)
+![The task list, grouped into Overdue, Today, and Tomorrow and later](https://static-docs.nocobase.com/v3/apps/crm/tasks.webp)
 
 ## Schedule a task
 

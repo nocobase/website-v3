@@ -166,7 +166,7 @@ Retention is measured from each file's last modification time. Expired archives 
 
 When JSON request and response bodies are captured, sensitive fields such as passwords and tokens are replaced with `******` before logs are written. You can add rules for business fields too. The detail below shows masked identity numbers and phone numbers alongside unchanged ordinary fields.
 
-![Audit detail with sensitive fields masked and ordinary values preserved](/assets/core/audit-logs/redacted-detail.png)
+![Audit detail with sensitive fields masked and ordinary values preserved](https://static-docs.nocobase.com/v3/core/audit-logs/redacted-detail.png)
 
 ### Route-level configuration: `describeAudit`
 
@@ -208,13 +208,13 @@ Open **System settings → Audit logs**, then the **Logs** tab. Records appear n
 
 Choose a time range, then use **More filters** to narrow the list by action, outcome or actor type. If you know a record ID, user ID, IP address or request ID, use the search box to locate it.
 
-![Audit log list showing filters, affected objects and outcomes](/assets/core/audit-logs/list.png)
+![Audit log list showing filters, affected objects and outcomes](https://static-docs.nocobase.com/v3/core/audit-logs/list.png)
 
 ### View operation details
 
 Click a record to open its details, including the actor's identity, affected records, result and request ID. When investigating an issue, share the request ID with your support team to help locate the same request.
 
-![Audit log details showing the actor, affected record and result](/assets/core/audit-logs/detail.png)
+![Audit log details showing the actor, affected record and result](https://static-docs.nocobase.com/v3/core/audit-logs/detail.png)
 
 Request and response content appears only when collection is allowed and the content was captured. **Not stored for this record** means that this log has no corresponding body content, not that the entire operation went unrecorded.
 

@@ -12,7 +12,7 @@ The [MDM review](device-sync.md#mdm-review) lists the devices on which the regis
 - **Your devices**: differences on the devices you own.
 - **For the asset managers**: records only in MDM and devices with no owner. Each IT Asset Manager gets their own copy.
 
-![A follow-up plan on the MDM review](/assets/apps/itam/mdm-review-plan.webp)
+![A follow-up plan on the MDM review](https://static-docs.nocobase.com/v3/apps/itam/mdm-review-plan.webp)
 
 Each plan is one item in [To decide](inbox.md#to-decide); open it, and the matching tab of the MDM review appears beside it. In the MDM review's list, the rows a plan covers carry a ✨ mark. Hover over it to see "Asset Steward suggests: …" and the reason, and the suggested operation becomes a button on that row.
 

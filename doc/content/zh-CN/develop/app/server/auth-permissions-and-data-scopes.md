@@ -108,7 +108,7 @@ const resource = defineCompositeResource('customerAccess', (r) =>
 
 查看源码：[完整权限声明][permissions]。以只读销售登录 Customers，只能查看列表，不显示新建和编辑入口。
 
-![只读销售查看自己负责的客户，没有新建和编辑操作](/assets/core/developing-apps/authentication-and-permissions/customers-readonly.png)
+![只读销售查看自己负责的客户，没有新建和编辑操作](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers-readonly.png)
 
 ### 组合多个集合的权限
 
@@ -244,7 +244,7 @@ const total = await repository.count({ filter });
 
 Alice 和 Bob 各自只能看到自己的客户，分页总数也不会包含他人的记录。切勿读取全量数据再到浏览器端过滤。
 
-![销售查看自己负责的客户，列表支持搜索和分页](/assets/core/developing-apps/authentication-and-permissions/customers.png)
+![销售查看自己负责的客户，列表支持搜索和分页](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers.png)
 
 查看源码：[列表服务][service]、[范围声明][permissions]。
 
@@ -258,7 +258,7 @@ const result = await transaction.repository('accessCustomers')
   .createOne({ values: { ...values, id: randomUUID(), ownerId } });
 ```
 
-![创建客户时不提供负责人或内部备注字段](/assets/core/developing-apps/authentication-and-permissions/customer-create.png)
+![创建客户时不提供负责人或内部备注字段](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-create.png)
 
 更新操作对查找和写入同时绑定策略：
 
@@ -271,7 +271,7 @@ const result = await transaction.repository('accessCustomers')
 
 严格输入 Schema 拒绝多余的 `ownerId` 和 `internalNote`，Repository 在数据访问层再次收紧可写字段。查看源码：[创建与更新服务][service]、[客户表单][customer-form]。
 
-![客户编辑表单只允许修改名称、邮箱和备注](/assets/core/developing-apps/authentication-and-permissions/customer-edit.png)
+![客户编辑表单只允许修改名称、邮箱和备注](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-edit.png)
 
 ### 检查关联记录的数据范围
 
@@ -296,7 +296,7 @@ await orders.updateOne({ filter: { id }, values: { customerId } });
 
 查看源码：[关联服务][service]、[事务接入][routes]。多集合事务与服务复用见[服务端服务与提供者](services-and-providers.md)。
 
-![为订单选择允许访问的客户，保存时同时检查两边的数据范围](/assets/core/developing-apps/authentication-and-permissions/order-customer.png)
+![为订单选择允许访问的客户，保存时同时检查两边的数据范围](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/order-customer.png)
 
 ## 作用域 API Key、`humanOnly` 与内置 Agent 权限
 
@@ -376,7 +376,7 @@ const role = definePermissionSet('customer-reader')
 
 Seed 仅初始化一次，重启不会覆盖管理员修改。查看源码：[角色 seed][roles]。
 
-![角色编辑器分别配置业务操作与记录范围](/assets/core/developing-apps/authentication-and-permissions/permissions.png)
+![角色编辑器分别配置业务操作与记录范围](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/permissions.png)
 
 ### 区分页面权限与接口权限
 

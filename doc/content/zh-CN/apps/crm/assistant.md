@@ -5,7 +5,7 @@ description: 向 NocoCRM 的销售专家询问你的记录，让它起草和规�
 
 **销售专家**是 NocoCRM 中可以对话的 Agent。它回答关于客户和销售的问题，并提出改动供你确认。它读取 CRM 的权限与你完全相同。
 
-![在记录旁边打开的销售专家面板](/assets/apps/crm/zh-CN/assistant-panel.webp)
+![在记录旁边打开的销售专家面板](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/assistant-panel.webp)
 
 ## 打开销售专家
 
@@ -16,7 +16,7 @@ description: 向 NocoCRM 的销售专家询问你的记录，让它起草和规�
 
 在面板中可以开始新对话、查看对话历史，或全屏打开。所有对话都在**我的对话**页面中，从工作台的**查看全部**进入，可以搜索、筛选和归档。
 
-![我的对话页面，正在讨论折扣谈判](/assets/apps/crm/zh-CN/conversation.webp)
+![我的对话页面，正在讨论折扣谈判](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/conversation.webp)
 
 ## 提问和查询
 

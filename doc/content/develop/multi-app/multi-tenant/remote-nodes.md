@@ -28,7 +28,7 @@ The wizard has two steps: fill in the node configuration, then run the generated
 
 ### Fill in the node configuration
 
-![Step 1: enter the node name, listening address, port and addresses.](/assets/core/multi-tenant/remote-node-wizard-prepare.png)
+![Step 1: enter the node name, listening address, port and addresses.](https://static-docs.nocobase.com/v3/core/multi-tenant/remote-node-wizard-prepare.png)
 
 | Field | What to enter |
 | --- | --- |
@@ -71,7 +71,7 @@ Back in the browser, the wizard detects the node automatically, steps through re
 - **Application service failed to start**: run `nocobase-daemon logs` on the server as prompted, fix the cause, and restart `nocobase-daemon`.
 - **Platform cannot reach any entry**: the wizard warns that no tenant can run on the node yet; check the addresses, port and firewall in [Troubleshooting](#troubleshooting).
 
-![Step 2: install command, connection status badges and After connecting options.](/assets/core/multi-tenant/remote-node-wizard-connected.png)
+![Step 2: install command, connection status badges and After connecting options.](https://static-docs.nocobase.com/v3/core/multi-tenant/remote-node-wizard-connected.png)
 
 Once connected, **After connecting** offers two choices, with **Take new tenants now** selected by default:
 
@@ -86,7 +86,7 @@ Once connected, **After connecting** offers two choices, with **Take new tenants
 
 Click `lab-node-01` in the node list to open its details. A remote node's details have an extra **Remote connection** section compared with the local node.
 
-![Remote connection section, maintenance state and header actions in a remote node's details.](/assets/core/multi-tenant/platform-remote-node-detail.png)
+![Remote connection section, maintenance state and header actions in a remote node's details.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-remote-node-detail.png)
 
 Check these items in **Remote connection**:
 

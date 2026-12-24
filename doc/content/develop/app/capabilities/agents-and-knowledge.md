@@ -33,9 +33,9 @@ Configure `secrets.keys` / `SECRETS_KEYS` before storing model service API keys 
 | Chat Agents (`native`) | Model API (`agentId: 'online'` or specific Chat Agent) | The chat panel answers only through Chat Agents; when provisioning model services by script/API, also create Chat Agents (`POST /api/agents/chatAgents` or `addChatAgents: true`). Restrict access via `chatRoles` |
 | Machine Coding Agents (`runner`) | Connected computer or server running Codex, Claude Code, or selected ACP catalog tools | Build served tarballs via `pnpm nocobase cli build --universal` and `pnpm nocobase cli build --runner --universal` (output in `storage/runners/dist`, declared in `server/config/agents.ts` with `cli.name` matching `package.json` `nocobase.cli.bin`) |
 
-![Chat beside a business page with a model reply](/assets/core/agents/chat.png)
+![Chat beside a business page with a model reply](https://static-docs.nocobase.com/v3/core/agents/chat.png)
 
-![Actual commands and results from the machine Agent](/assets/core/agents/runner-chat.png)
+![Actual commands and results from the machine Agent](https://static-docs.nocobase.com/v3/core/agents/runner-chat.png)
 
 ### Extend Agents on the server (`agentsToken`)
 
@@ -79,7 +79,7 @@ Start a conversation in that scope via `POST /api/agents/conversations`:
 }
 ```
 
-![Release notes generated after reading the Skill](/assets/core/agents/skill-chat.png)
+![Release notes generated after reading the Skill](https://static-docs.nocobase.com/v3/core/agents/skill-chat.png)
 
 A scope selects capabilities; it never bypasses business authorization. Every business tool or CLI command invoked by an Agent executes with the intersection of the invoking user's permissions, any API key scope, and the Agent's allowed actions.
 

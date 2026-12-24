@@ -18,7 +18,7 @@ metaDescription: プラットフォームのテナント詳細で、基本情報
 
 ## テナント詳細の概要
 
-![テナント詳細の概要。基本情報、ライセンスの概要、インスタンスの状態。](/assets/core/multi-tenant/platform-tenant-overview.png)
+![テナント詳細の概要。基本情報、ライセンスの概要、インスタンスの状態。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-overview.png)
 
 詳細ページの右上によく使う操作があります：**Enter tenant (read-only)**、**Renew**、**Suspend tenant**、そして **More** の中の **New test tenant**。**Overview** では **License summary** に **Tenant administrator** と **Initial administrator** が別々の行で表示され、**Instance** では新しいリリースがある場合にバージョンの横に **Upgrade to vX** が表示されます。下の各タブで次の内容を管理します。
 
@@ -54,7 +54,7 @@ metaDescription: プラットフォームのテナント詳細で、基本情報
 - **選択を解除**すると、アクセス権が取り消されます。ポータルはアンインストールされず、データは保持されます。再度選択すれば元に戻ります。
 - **Apply a common combination**：[よく使う組み合わせ](publish-versions.md#よく使う組み合わせを設定する)を選ぶと、ポータルとユーザー数が組み合わせの設定に置き換わります。確定する前に、追加されるポータルと取り消されるポータルが一覧表示されます。
 
-![Adjust portals：ライセンスするポータルを選択し、変更内容を確認してから発行します。](/assets/core/multi-tenant/platform-tenant-adjust-portals.png)
+![Adjust portals：ライセンスするポータルを選択し、変更内容を確認してから発行します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-adjust-portals.png)
 
 確認したら **Issue and deliver** をクリックします。選択できるのは、テナントの現在のバージョンに含まれるポータルだけです。新しいポータルが上位のバージョンにある場合は、先に[テナントをアップグレード](upgrade.md)してください。
 
@@ -68,7 +68,7 @@ metaDescription: プラットフォームのテナント詳細で、基本情報
 
 詳細ページの右上または **License & portals** タブで **Renew** をクリックし、新しい有効期限を選択して（**+1 year** などのショートカットも使えます）、**Renew and issue license** をクリックします。
 
-![更新のダイアログ。新しい有効期限を選択します。](/assets/core/multi-tenant/platform-tenant-renew.png)
+![更新のダイアログ。新しい有効期限を選択します。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-renew.png)
 
 ライセンスの期限が切れてもサインインは禁止されませんが、テナントは読み取り専用になります。従業員はデータを閲覧できますが、追加や変更はできません。ポータルとデータは保持され、更新すると通常どおり使えるようになります。
 
@@ -84,7 +84,7 @@ metaDescription: プラットフォームのテナント詳細で、基本情報
 
 反映を確認するには、**License & portals** タブを開き、**Issued** と **applied** の後のリビジョン番号（r3 など）を比べます。同じであれば、テナントは最新のライセンスを使っています。いつまでも異なる場合は、まずインスタンスが稼働しているかを確認してください。
 
-![テナント詳細の License & portals タブ。上が現在のライセンス、下がポータルのライセンスです。](/assets/core/multi-tenant/platform-tenant-license.png)
+![テナント詳細の License & portals タブ。上が現在のライセンス、下がポータルのライセンスです。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-license.png)
 
 インスタンスが一時的にプラットフォームに接続できない場合、テナントは前回のライセンスで最長 1 時間動作し続けます。7 日以上同期していない場合は「ライセンス未同期」の[アラート](alerts.md)が発生します。
 
@@ -94,7 +94,7 @@ metaDescription: プラットフォームのテナント詳細で、基本情報
 
 **Tenant administrators** タブで、プラットフォームアカウントから追加する人を選んで **Add administrator** をクリックし、最後に **Save administrators** をクリックします。
 
-![Tenant administrators タブ。](/assets/core/multi-tenant/platform-tenant-admins.png)
+![Tenant administrators タブ。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-admins.png)
 
 - 新しい管理者は、プラットフォームアカウントで初めてテナントアプリにサインインしたときに、テナントアプリの管理者ロールを自動で取得します。
 - 管理者を削除すると、約 30 秒以内にプラットフォームはそのアカウントの管理者ロールを取り消し、プラットフォームサインインを無効にします。顧客がテナントアプリでこのアカウントに別途割り当てたロールには影響しません。

@@ -60,7 +60,7 @@ import { Input } from '#components/ui/input';
 
 Open **Product catalog**, search for a product, or choose **Edit** from a row menu. [View the catalog source](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/catalog.tsx).
 
-![Product catalog composed from the existing header, table, search input, and row menu](/assets/core/developing-apps/pages-and-interactions/catalog.png)
+![Product catalog composed from the existing header, table, search input, and row menu](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/catalog.png)
 
 ## Use the NocoBase UI Library
 
@@ -124,7 +124,7 @@ import {
 
 Open **Review block** to see submitted product information and a content review in progress. [View the block composition](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/review.tsx).
 
-![Progress, history, and actions composed into a product review page](/assets/core/developing-apps/pages-and-interactions/review-block.png)
+![Progress, history, and actions composed into a product review page](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/review-block.png)
 
 ### Manage shadcn dependencies and source locations
 
@@ -176,11 +176,11 @@ The example's **Add review note** action uses the following configuration. See t
 
 Click **Add review note**. An empty note cannot be submitted. Submitting text adds it to history and closes the action form. The delay makes the running state observable; a real application should call its business API and handle failure in this callback.
 
-![Review note form and required-field validation](/assets/core/developing-apps/pages-and-interactions/review-note.png)
+![Review note form and required-field validation](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/review-note.png)
 
 Click **Refuse the next note** before submitting to exercise `run` returning `false`: the page explains the failure and preserves the input. Submit again to succeed. Handle exceptions with visible feedback instead of leaving them to the block. See [Data requests, forms, and state](data-requests-and-forms.md) for real requests and refresh behavior.
 
-![A refused action keeps the note and its form open](/assets/core/developing-apps/pages-and-interactions/review-refused.png)
+![A refused action keeps the note and its form open](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/review-refused.png)
 
 ### Use RouteDialog sub-route modals and close guards
 
@@ -205,7 +205,7 @@ Keep one stable `RouteDialog` or `RouteDrawer` as the root of the child route pa
 
 Click **Arc desk lamp** to open the editor. The same URL also opens it directly. See [Pages, routes, and navigation](pages-routes-and-navigation.md) for route declarations and nesting. [View the editor source](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/edit.tsx).
 
-![The product child route opens an edit dialog](/assets/core/developing-apps/pages-and-interactions/edit-product.png)
+![The product child route opens an edit dialog](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/edit-product.png)
 
 Call `useRouteOverlay()` in a descendant of `RouteDialog`, such as a component passed to `footer`. Its `close()` calls `beforeClose` and, when allowed, returns to the parent route with `replace`, preserving query parameters by default. Do not call this Hook in the page component that returns `RouteDialog` itself.
 
@@ -248,7 +248,7 @@ useNavigationGuard(guard);
 
 This excerpt shows the integration points; the [close guard source](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/use-editor-leave.tsx) contains the runnable implementation. Update state and refs together during submission. On success, release the guard before closing so stale submission state cannot block a completed save.
 
-![An unsaved-change confirmation layered over the editor](/assets/core/developing-apps/pages-and-interactions/discard-changes.png)
+![An unsaved-change confirmation layered over the editor](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/discard-changes.png)
 
 Handle these three ways of leaving separately:
 
@@ -260,7 +260,7 @@ Handle these three ways of leaving separately:
 
 Check **Simulate save failure** and save: the editor remains open and retains the input. Uncheck it to retry. Saving in this example updates only the current page session, not a database.
 
-![A failed save preserves the dialog and input](/assets/core/developing-apps/pages-and-interactions/save-failure.png)
+![A failed save preserves the dialog and input](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/save-failure.png)
 
 ### Supply application context for a block
 
@@ -296,7 +296,7 @@ Also merge the block's locale resources into the matching application locale fil
 
 After submitting a note in **Review block**, inspect the resolved names, avatars, and UTC dates. [View application registration](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/react-providers.ts), [View locale resources](https://github.com/nocobase/docs-examples-v3/tree/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/locales).
 
-![Shared context supplies names, avatars, and formatted dates to progress and updated history](/assets/core/developing-apps/pages-and-interactions/review-updated.png)
+![Shared context supplies names, avatars, and formatted dates to progress and updated history](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/review-updated.png)
 
 ## Customize and maintain components
 
@@ -333,7 +333,7 @@ export function StockBadge({ stock }: { stock: number }) {
 
 Open **Component variants**. Three cards show in-stock, low-stock, and out-of-stock products; the catalog table uses the same component. [View StockBadge](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/components/stock-badge.tsx), [View the card example](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/customize.tsx).
 
-![The same stock badge component represents three business states](/assets/core/developing-apps/pages-and-interactions/stock-variants.png)
+![The same stock badge component represents three business states](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/stock-variants.png)
 
 Use semantic tokens such as `bg-muted` and `text-muted-foreground`, and follow the application's `client/theme/` conventions for theme changes. When changing copied block source, keep business adaptations in outer components where possible and record modifications that must survive updates. Do not rewrite a primitive button for one page's needs.
 

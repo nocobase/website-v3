@@ -25,7 +25,7 @@ APP_SERVER_HOST=0.0.0.0 APP_SERVER_PORT=13240 pnpm dev
 
 未配置平台凭据时，子应用使用本地登录。不要把某个已部署实例的 SSO 密钥复制进源码或本地示例配置来代替集成。
 
-![子应用项目在本地独立运行，使用自己的管理员账号登录。](/assets/core/multi-app/hd-child-local-home.png)
+![子应用项目在本地独立运行，使用自己的管理员账号登录。](https://static-docs.nocobase.com/v3/core/multi-app/hd-child-local-home.png)
 
 ## 初始化部署配置
 
@@ -50,7 +50,7 @@ pnpm nocobase deploy doctor
 
 `doctor` 检查 Node.js、配置、主应用连接、授权、运行节点和已有归档。尚未构建的项目应先解决连接和授权问题，再构建并重新检查。
 
-![批准项目 CLI 授权后，返回终端继续部署。](/assets/core/multi-app/hd-cli-authorization.png)
+![批准项目 CLI 授权后，返回终端继续部署。](https://static-docs.nocobase.com/v3/core/multi-app/hd-cli-authorization.png)
 
 ## 配置目标节点与应用实例
 
@@ -105,7 +105,7 @@ pnpm nocobase deploy instance create dev --plan <planId> --yes --wait
 
 部署结束后执行 `instance status dev`，并在真实访问地址验证登录和业务功能。等待审批、请求结果未知或进程仍在启动都不等于部署成功。
 
-![部署记录展示实例、版本、运行节点和已完成的操作。](/assets/core/multi-app/hd-deployment-detail.png)
+![部署记录展示实例、版本、运行节点和已完成的操作。](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-detail.png)
 
 ## 更新版本与同步配置
 

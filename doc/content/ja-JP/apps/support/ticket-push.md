@@ -15,7 +15,7 @@ description: NocoSupport の新しいチケット、SLA 違反、未割り当て
 
 プッシュされるメッセージには、チケットのタイトルと主要な情報、そのチケットを開くボタンが含まれます。
 
-![チケットのプッシュのルール。SLA 違反、新しいチケット、未割り当てを Slack のチャンネルにプッシュする](/assets/apps/support/ja-JP/ticket-push.webp)
+![チケットのプッシュのルール。SLA 違反、新しいチケット、未割り当てを Slack のチャンネルにプッシュする](https://static-docs.nocobase.com/v3/apps/support/ja-JP/ticket-push.webp)
 
 ## ボットを準備する
 

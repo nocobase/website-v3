@@ -21,7 +21,7 @@ minimumEdition: enterprise
 
 **系统设置 › 门户** 用于管理当前应用源码中已注册的全部门户（不会从外部在线下载新门户）：
 
-![系统设置 › 门户列表：按全部、已启用、已停用、未安装筛选门户，展示库存管理、订单管理（已启用）与资产管理（未安装）](/assets/manual/platform/multi-portal-settings-zh.webp)
+![系统设置 › 门户列表：按全部、已启用、已停用、未安装筛选门户，展示库存管理、订单管理（已启用）与资产管理（未安装）](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-settings-zh.webp)
 
 通过每行右侧的操作菜单可控制门户生命周期：
 
@@ -39,11 +39,11 @@ minimumEdition: enterprise
 
 成员登录后点击左侧主菜单的 **我的门户**，集中看到自己获授权的全部运行中门户卡片；有管理权限的管理员可直接点击右上角 **门户** 进入管理页：
 
-![我的门户页面：展示当前成员有权进入的库存管理与订单管理门户卡片，右上角提供管理员快捷入口](/assets/manual/platform/multi-portal-my-portals-zh.webp)
+![我的门户页面：展示当前成员有权进入的库存管理与订单管理门户卡片，右上角提供管理员快捷入口](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-my-portals-zh.webp)
 
 点击任一卡片即进入该门户的独立工作区：
 
-![库存管理门户独立工作区：左上角为专属品牌与门户切换器，左侧仅展示该成员有权打开的门户页面，右上角保留应用共享操作](/assets/manual/platform/multi-portal-workspace-zh.webp)
+![库存管理门户独立工作区：左上角为专属品牌与门户切换器，左侧仅展示该成员有权打开的门户页面，右上角保留应用共享操作](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-workspace-zh.webp)
 
 - 左上角展示当前门户的品牌标识与 **门户切换器**，可在有权访问的多个门户间一键切换，或返回 **我的门户**。
 - 左侧导航自动隐藏当前成员无权打开的页面；当用户拥有的全部页面都需要从具体记录链接进入时，门户会展示清晰的引导页。
@@ -58,11 +58,11 @@ minimumEdition: enterprise
 1. **门户总开关**：控制该角色能否进入该门户。关闭后，门户从成员的 **我的门户** 与切换器中消失，所有页面与接口均拒绝访问；**原有勾选会被保留**，重新打开后自动恢复。
 2. **页面访问**：控制能打开哪些门户页面。支持逐页勾选，也可勾选 **全部页面**（自动覆盖该门户后续新增的所有页面）。仅开总开关而未勾选任何页面时，成员仍无法进入该门户。
 
-![角色与权限 › 多门户 › 页面访问：顶部切换门户，下方配置库存管理门户总开关、全部页面与具体页面权限](/assets/manual/platform/multi-portal-role-pages-zh.webp)
+![角色与权限 › 多门户 › 页面访问：顶部切换门户，下方配置库存管理门户总开关、全部页面与具体页面权限](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-role-pages-zh.webp)
 
 3. **业务操作**：控制门户内各项业务资源的查看、新建、编辑、删除等操作及数据范围。若开放了某个页面却漏开对应的查看操作，界面会自动发出联动告警，方便一键补齐。
 
-![角色与权限 › 多门户 › 业务操作：按模块勾选门户内的业务动作并配置数据范围](/assets/manual/platform/multi-portal-role-operations-zh.webp)
+![角色与权限 › 多门户 › 业务操作：按模块勾选门户内的业务动作并配置数据范围](https://static-docs.nocobase.com/v3/manual/platform/multi-portal-role-operations-zh.webp)
 
 - **管理权限与业务权限分离**：安装、停用、卸载门户的权限位于角色的系统设置权限中，仅允许真人会话执行，与门户内的业务权限互不干扰。
 - **API 密钥门户授权**：创建受限[API 密钥](../foundation/api-keys.md)时，可按门户授予 **门户总开关** 与 **业务操作**（不含页面访问与门户管理权限）。密钥权限不能超出创建者本人权限，且每次调用实时校验门户启停与创建者权限状态。

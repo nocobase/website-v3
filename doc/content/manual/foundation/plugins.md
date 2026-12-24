@@ -31,7 +31,7 @@ When a built-in plugin needs business-specific behavior, progress from lightest 
 
 Open **System settings › Plugins** (`/main/settings/plugins`) to audit every enabled, preinstalled, or misconfigured plugin and copy ready-to-run register, repair, update, or disable commands (commercial plugins show **Professional** or **Enterprise** badges, and items needing attention float to the top):
 
-![System settings › Plugins showing enabled, preinstalled, and attention states](/assets/manual/foundation/plugins-overview.webp)
+![System settings › Plugins showing enabled, preinstalled, and attention states](https://static-docs.nocobase.com/v3/manual/foundation/plugins-overview.webp)
 
 | Status | Meaning |
 | --- | --- |

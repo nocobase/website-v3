@@ -61,7 +61,7 @@ description: セマンティックなスタイルでコンポーネントを作�
 
 **Light → Compact** を選び、パネル、テーブル、ステータスのバッジを確認します。続いて **Dark** を選ぶと、同じコンポーネントがダークのトークンを使います。
 
-![Compact プリセットでの製品一覧とセマンティックな色](/assets/core/themes-and-styles/compact-light.png)
+![Compact プリセットでの製品一覧とセマンティックな色](https://static-docs.nocobase.com/v3/core/themes-and-styles/compact-light.png)
 
 ### 間隔、角の丸み、フォント
 
@@ -76,7 +76,7 @@ description: セマンティックなスタイルでコンポーネントを作�
 
 **Spacious** を選ぶと、色はそのままでテーブルとパネルの間隔が広がります。**Brand** では、セリフ体の見出しと大きな角の丸みも示しています。[ブランドのプリセットを追加する](#ブランドのプリセットを追加する) を参照してください。
 
-![Spacious プリセットでの製品一覧](/assets/core/themes-and-styles/default-light.png)
+![Spacious プリセットでの製品一覧](https://static-docs.nocobase.com/v3/core/themes-and-styles/default-light.png)
 
 ## テーマのプリセットをカスタマイズする
 
@@ -167,9 +167,9 @@ description: セマンティックなスタイルでコンポーネントを作�
 
 見た目のパネルには、新しいプリセットが自動で表示されます。**Brand** を選んでから **Light** と **Dark** を選ぶと、主要な色、見出しのフォント、角の丸みが一緒に変わる様子が見られます。
 
-![ライトモードの Brand プリセット](/assets/core/themes-and-styles/brand-light.png)
+![ライトモードの Brand プリセット](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-light.png)
 
-![ダークモードの Brand プリセット](/assets/core/themes-and-styles/brand-dark.png)
+![ダークモードの Brand プリセット](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-dark.png)
 
 ## 見た目を読み取って変更する
 
@@ -200,7 +200,7 @@ const { theme, resolvedTheme, setTheme } = useTheme();
 
 **System** を選びます。ページの **Applied mode** は `resolvedTheme` を読み取ります。オペレーティングシステムの見た目を変えると、**System** が選択されたまま、適用されるモードが追従します。システムモードで実際の色を判定するのに、`theme === 'dark'` を使わないでください。
 
-![システムモードで、ライトの見た目が適用されている状態](/assets/core/themes-and-styles/system-light.png)
+![システムモードで、ライトの見た目が適用されている状態](https://static-docs.nocobase.com/v3/core/themes-and-styles/system-light.png)
 
 [カラーモードのコンポーネントを見る](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/pages/products/appearance-controls.tsx)
 
@@ -232,7 +232,7 @@ const { preset, setPreset } = useThemePreset();
 
 製品のページでプリセットを選び、右上の **Appearance** を開きます。対応するオプションとサムネイルが選択されています。そこでプリセットを変えると、ページのボタンも更新されます。再読み込みしたり、同じアプリを別のタブで開いたりしても、選択は保たれます。
 
-![Brand とそのダークのサムネイルが表示された見た目のパネル](/assets/core/themes-and-styles/appearance-preview.png)
+![Brand とそのダークのサムネイルが表示された見た目のパネル](https://static-docs.nocobase.com/v3/core/themes-and-styles/appearance-preview.png)
 
 [プリセットのコンポーネントを見る](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/pages/products/appearance-controls.tsx)
 
@@ -259,7 +259,7 @@ client:
 
 新しいプライベートウィンドウで製品のページを開きます。**Dark** と **Brand** が選択されているはずです。これはユーザーの明示的な設定を保存せずに、既定値を適用するものです。
 
-![設定したダークの Brand の既定値を使う新しいブラウザー](/assets/core/themes-and-styles/configured-defaults.png)
+![設定したダークの Brand の既定値を使う新しいブラウザー](https://static-docs.nocobase.com/v3/core/themes-and-styles/configured-defaults.png)
 
 この例の初期設定に戻します。
 
@@ -285,9 +285,9 @@ pnpm nocobase config set client.app.defaultColorScheme=system client.app.default
 
 **Arc desk lamp** を選び、製品名を消して、価格に `-1` を入力し、**Save** を選びます。ダイアログは入力を保ち、2 つのエラーを表示して、名前のフィールドにフォーカスを移すはずです。修正して保存すると一覧が更新され、再読み込みするとデモのデータに戻ります。Escape でキャンセルすると、ダイアログを開いた製品のリンクにフォーカスが戻ります。
 
-![ライトの Brand プリセットでの検証エラーとフォーカス](/assets/core/themes-and-styles/brand-error-light.png)
+![ライトの Brand プリセットでの検証エラーとフォーカス](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-error-light.png)
 
-![ダークの Brand プリセットでの検証エラーとフォーカス](/assets/core/themes-and-styles/brand-error-dark.png)
+![ダークの Brand プリセットでの検証エラーとフォーカス](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-error-dark.png)
 
 狭い画面では、見た目の操作が縦に並びます。幅の広いテーブルは、ページ全体を広げるのではなく、自分の領域の中でスクロールします。
 

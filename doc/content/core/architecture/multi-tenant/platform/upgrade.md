@@ -17,7 +17,7 @@ You can start an upgrade from a version's **Tenants** tab (for one or several te
 1. Open **Apps & versions**, select the target version, and switch to the **Tenants** tab. Tenants are grouped into four views with counts: **Upgradable**, **Cannot upgrade yet** (showing why—such as a stopped or offline instance—and a link to fix it; once fixed, the tenant moves to **Upgradable** automatically), **In use**, and **Self-hosted**. Deleted tenants are not listed.
 2. Select the tenants you want to upgrade in **Upgradable** and click **Upgrade selected tenants**.
 
-![The Tenants tab of a version: Upgradable, Cannot upgrade yet and In use views with selection for upgrading.](/assets/core/multi-tenant/platform-upgrade-tenants.png)
+![The Tenants tab of a version: Upgradable, Cannot upgrade yet and In use views with selection for upgrading.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-tenants.png)
 
 ### Upgrade a single tenant from its details
 
@@ -25,7 +25,7 @@ Open the tenant's details and click **Upgrade to vX** beside the version in **Ov
 
 In the upgrade sheet, review the selected tenants, **Before upgrading** checks, and **Update notes**, then click **Start upgrade**. Tenants upgrade one after another while you follow progress—and retry failed ones—directly in the sheet without leaving the page. Closing the sheet does not stop a running upgrade; its progress and results stay in **Upgrade records**.
 
-![The upgrade sheet: selected tenants, pre-upgrade checks, update notes, and Start upgrade.](/assets/core/multi-tenant/platform-upgrade-sheet.png)
+![The upgrade sheet: selected tenants, pre-upgrade checks, update notes, and Start upgrade.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-sheet.png)
 
 > [!NOTE]
 > Staged upgrade plans are no longer offered for new upgrades. Any open plan created earlier stays visible on the version page until it is closed.
@@ -46,7 +46,7 @@ Each tenant goes through three steps, and the tenant application pauses briefly 
 
 You can follow progress in the upgrade sheet or in the **Upgrade records** tab of **Apps & versions**, which shows each upgrade's progress, duration and result for each tenant, along with the full logs and rollback entries.
 
-![Upgrade records: each tenant's result and duration, with the logs and rollback entries.](/assets/core/multi-tenant/platform-upgrade-record.png)
+![Upgrade records: each tenant's result and duration, with the logs and rollback entries.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-record.png)
 
 ## Failures and rollbacks
 

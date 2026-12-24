@@ -27,12 +27,12 @@ metaDescription: NocoBase のファイルストレージの役割、対応スト
 
 **System settings › File storage**（`/main/settings/file-storage`）は、構成済みディスクと利用機能を読み取り専用で点検する画面です（秘密鍵の平文は表示せず、マスク済み概要のみ表示）。
 
-![System settings › File storage：ディスク一覧、公開範囲、サイズ上限、利用機能数、Check ボタンを表示](/assets/manual/foundation/file-storage-disks.webp)
+![System settings › File storage：ディスク一覧、公開範囲、サイズ上限、利用機能数、Check ボタンを表示](https://static-docs.nocobase.com/v3/manual/foundation/file-storage-disks.webp)
 
 - **ディスクと接続テスト**：各ディスクの公開範囲、1 ファイル上限、利用機能数、設定元を確認できます。**Check** / **Check all disks** を押すと業務ファイルに触れず `nocobase-check/` 配下で「一時ファイル書込 → 読戻検証 → ダウンロード URL 生成 → 一時ファイル削除」の 4 ステップを実行し、[監査ログ](audit-logs.md)に記録します。
 - **利用機能の棚卸し**：**Features** タブで、どのプラグインや業務モジュールがどのディスクへ保存しているか、認証必須か公開リンクか、ファイル数・合計容量を一覧できます。
 
-![System settings › File storage › Features：登録済み添付テーブル、保存先ディスク、アクセス方針を一覧表示](/assets/manual/agent/verify-file-storage.webp)
+![System settings › File storage › Features：登録済み添付テーブル、保存先ディスク、アクセス方針を一覧表示](https://static-docs.nocobase.com/v3/manual/agent/verify-file-storage.webp)
 
 ## 運用の境界
 

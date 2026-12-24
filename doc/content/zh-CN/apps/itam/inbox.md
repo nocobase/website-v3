@@ -9,7 +9,7 @@ description: 在 NocoITAM 的待决定中处理后台 Agent 的建议，在站�
 
 菜单中**待决定**旁边的数字，是等你处理的建议数。
 
-![待决定页面，左侧是建议列表，右侧打开了 MDM 核对上的处理方案](/assets/apps/itam/zh-CN/decisions.webp)
+![待决定页面，左侧是建议列表，右侧打开了 MDM 核对上的处理方案](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/decisions.webp)
 
 **未处理**列出：
 

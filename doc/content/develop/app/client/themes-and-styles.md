@@ -70,7 +70,7 @@ Reuse existing buttons, inputs, and dialogs, which already handle hover, focus, 
 
 Select **Light → Compact** to inspect panels, the table, and status badges. Then select **Dark**: the same components use the dark tokens.
 
-![Product list and semantic colors in the Compact preset](/assets/core/themes-and-styles/compact-light.png)
+![Product list and semantic colors in the Compact preset](https://static-docs.nocobase.com/v3/core/themes-and-styles/compact-light.png)
 
 ### Spacing, radii, and fonts
 
@@ -85,7 +85,7 @@ Dimensions also use theme utilities. Above, `p-6` reads `--spacing`, `rounded-lg
 
 Select **Spacious** to increase table and panel spacing while keeping the same colors. **Brand** also demonstrates serif headings and larger corners; see [Register a custom preset](#register-a-custom-preset).
 
-![Product list in the Spacious preset](/assets/core/themes-and-styles/default-light.png)
+![Product list in the Spacious preset](https://static-docs.nocobase.com/v3/core/themes-and-styles/default-light.png)
 
 ## Customize theme presets
 
@@ -183,9 +183,9 @@ The [stylesheet entry](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7
 
 Select **Brand**, then **Light** and **Dark**, to see the primary color, heading font, and radii change together.
 
-![Brand preset in light mode](/assets/core/themes-and-styles/brand-light.png)
+![Brand preset in light mode](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-light.png)
 
-![Brand preset in dark mode](/assets/core/themes-and-styles/brand-dark.png)
+![Brand preset in dark mode](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-dark.png)
 
 ## Read and change appearance at runtime
 
@@ -228,9 +228,9 @@ Use `resolvedMode` (or `resolvedTheme` from `next-themes`'s `useTheme()` when on
 
 Business components should never manipulate storage keys (`nocobase:<scope>:theme:color-scheme`, `nocobase:<scope>:theme:preset`) or `<html>` attributes directly, or keep a second copy of the appearance choice in local state.
 
-![System mode with the applied light appearance](/assets/core/themes-and-styles/system-light.png)
+![System mode with the applied light appearance](https://static-docs.nocobase.com/v3/core/themes-and-styles/system-light.png)
 
-![Appearance panel showing Brand and its dark thumbnail](/assets/core/themes-and-styles/appearance-preview.png)
+![Appearance panel showing Brand and its dark thumbnail](https://static-docs.nocobase.com/v3/core/themes-and-styles/appearance-preview.png)
 
 [View the appearance controls source in the example app](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/pages/products/appearance-controls.tsx)
 
@@ -268,7 +268,7 @@ Do not replace `client.app.defaultColorScheme` or `client.app.defaultTheme` with
 
 Open the product page in a fresh private window. **Dark** and **Brand** should be selected without saving an explicit user preference.
 
-![A fresh browser using the configured dark Brand defaults](/assets/core/themes-and-styles/configured-defaults.png)
+![A fresh browser using the configured dark Brand defaults](https://static-docs.nocobase.com/v3/core/themes-and-styles/configured-defaults.png)
 
 Restore the example's initial configuration:
 
@@ -294,9 +294,9 @@ After editing a preset, inspect actual pages in light mode, dark mode, and narro
 
 Select **Arc desk lamp**, clear the product name, enter `-1` as the price, and select **Save**. The dialog should retain the inputs, show both errors, and focus the name field. Correcting and saving updates the list; reloading restores the demonstration data. Escape cancels and returns focus to the product link that opened the dialog.
 
-![Validation errors and focus in the light Brand preset](/assets/core/themes-and-styles/brand-error-light.png)
+![Validation errors and focus in the light Brand preset](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-error-light.png)
 
-![Validation errors and focus in the dark Brand preset](/assets/core/themes-and-styles/brand-error-dark.png)
+![Validation errors and focus in the dark Brand preset](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-error-dark.png)
 
 On narrow screens, the appearance controls stack vertically. The wide table scrolls within its own region rather than widening the whole page.
 

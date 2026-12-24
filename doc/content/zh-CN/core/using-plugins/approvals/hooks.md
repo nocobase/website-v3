@@ -358,7 +358,7 @@ export default defineHook<Values, 'afterEnd'>({
 - 三次都失败后，审批单的动态里显示“外部同步失败”和函数名。恢复服务后，由同时有“查看全部审批”和“管理审批”权限的人点 **重试外部同步**，或执行 `approvals documents retry-external-sync <审批单 ID> <同步编号>`。同步编号是 `approvals documents events list <审批单 ID> --json` 里的 `retryId`。每次手动重试重新获得三次机会，Agent 不能执行。
 - 加了 `optional: true` 的调用只尝试一次，失败后同样显示“外部同步失败”，但没有重试按钮，也不需要处理。
 
-![审批单的动态：finance.recordClaim 三次失败后可以点 Retry external sync（重试外部同步）；允许丢失的 chat.announce 只留下失败记录](/assets/manual/foundation/approvals/external-sync-failed.webp)
+![审批单的动态：finance.recordClaim 三次失败后可以点 Retry external sync（重试外部同步）；允许丢失的 chat.announce 只留下失败记录](https://static-docs.nocobase.com/v3/manual/foundation/approvals/external-sync-failed.webp)
 
 失败日志只记录函数名、第几次尝试、HTTP 状态码和常见的网络错误码，不记录服务返回的内容。让抛出的错误带上 `status`，日志里才有 HTTP 状态码。
 

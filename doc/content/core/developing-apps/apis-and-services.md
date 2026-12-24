@@ -98,7 +98,7 @@ export default defineRootRoutes<Application>((app) => {
 
 Open `<application entry>/catalog`. The initial data should show **Canvas Backpack** and **Desk Lamp**, while the unpublished **Travel Mug** stays hidden. The page displays up to 50 products.
 
-![The server-rendered catalog shows two published products and links to the application, API documentation and CSV download](/assets/core/developing-apps/apis-and-services/catalog-web.png)
+![The server-rendered catalog shows two published products and links to the application, API documentation and CSV download](https://static-docs.nocobase.com/v3/core/developing-apps/apis-and-services/catalog-web.png)
 
 Source: [Web routes](https://github.com/nocobase/docs-examples-v3/blob/0639e6a2a6cba857bf967757083e9f8d7aa6b9fe/apps/product-catalog/server/routes/catalog-web.ts), [Public read policy and query service](https://github.com/nocobase/docs-examples-v3/blob/0639e6a2a6cba857bf967757083e9f8d7aa6b9fe/apps/product-catalog/server/providers/catalog-service.ts).
 
@@ -393,7 +393,7 @@ Sign in, then open `<application entry>/api/swagger/docs#/Products` to reach the
 
 Expand an operation under **Products**, click **Try it out**, enter its parameters and body, then click **Execute**. Creation and publication also need the `Idempotency-Key` described earlier. Copy the new product ID from the creation response for detail and publication requests.
 
-![The Products group in the interactive API documentation includes list, create, detail and publish operations](/assets/core/developing-apps/apis-and-services/catalog-api.png)
+![The Products group in the interactive API documentation includes list, create, detail and publish operations](https://static-docs.nocobase.com/v3/core/developing-apps/apis-and-services/catalog-api.png)
 
 ## Verify routes and APIs
 

@@ -5,7 +5,7 @@ description: 答应客户退款、折扣、延长服务期等例外之前，先�
 
 客户提出退款、折扣这类你不能自己决定的要求时，先发起审批，再答应客户。主管决定后，结果会记在工单上。
 
-![审批列表，显示等待处理的申请](/assets/apps/support/zh-CN/approvals.webp)
+![审批列表，显示等待处理的申请](https://static-docs.nocobase.com/v3/apps/support/zh-CN/approvals.webp)
 
 ## 发起审批
 

@@ -7,7 +7,7 @@ metaDescription: "Manage versioned Agent Skills packages in NocoBase 3: understa
 
 - **Admin management**: **System settings › AI › Skills** (`/main/settings/skills`)
 
-![System settings › AI › Skills list displaying skill names, descriptions, global attachment badges, file counts, versions, and timestamps](/assets/manual/foundation/agents/skills-list.webp)
+![System settings › AI › Skills list displaying skill names, descriptions, global attachment badges, file counts, versions, and timestamps](https://static-docs.nocobase.com/v3/manual/foundation/agents/skills-list.webp)
 
 ## How skills attach to business agents
 

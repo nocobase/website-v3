@@ -118,7 +118,7 @@ coordinator.protect('procurement.v1', ['order', 'reject']);
 }
 ```
 
-![示例宿主界面中展示的采购并行协调执行图与各分支状态](/assets/core/lifecycle-coordination/coordination-execution.png)
+![示例宿主界面中展示的采购并行协调执行图与各分支状态](https://static-docs.nocobase.com/v3/core/lifecycle-coordination/coordination-execution.png)
 
 核心运行机制：
 

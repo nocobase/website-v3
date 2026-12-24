@@ -93,15 +93,15 @@ audit:
 - **`driver: file`**（`@nocobase/audit` 標準、商用プラグイン不要）：UTC 日付とサイズでローテーションする JSON Lines ファイルを出力します（既定 `maxFileSizeMB: 50`、`retentionDays: 180`）。複数インスタンスでは出力ディレクトリまたは接頭辞を分けてください。
 - **機密情報のマスキング**：本文記録時はパスワードやトークンが自動で `******` に置換されます。`captureBody: true` は本当に必要なルートのみ有効化し（先に全体の `captureBody: false` を外す）、ルート単位の `redact: { fields, paths }` とアプリ全体の `audit.redact` を組み合わせて保護します。
 
-![機密フィールドがマスクされ通常項目が保持された監査ログ詳細](/assets/core/audit-logs/redacted-detail.png)
+![機密フィールドがマスクされ通常項目が保持された監査ログ詳細](https://static-docs.nocobase.com/v3/core/audit-logs/redacted-detail.png)
 
 ### 権限、エクスポート、カスタマイズ（Enterprise 版 `@nocobase/app-plugin-audit`）
 
 Enterprise ライセンスを確認のうえ `@nocobase/app-plugin-audit/client` と `@nocobase/app-plugin-audit/server` を登録してマイグレーションを適用すると、**システム設定 › 監査ログ** が有効になります。
 
-![フィルター、対象オブジェクト、結果を表示する監査ログ一覧](/assets/core/audit-logs/list.png)
+![フィルター、対象オブジェクト、結果を表示する監査ログ一覧](https://static-docs.nocobase.com/v3/core/audit-logs/list.png)
 
-![実行者、影響レコード、結果、リクエスト ID を表示する監査ログ詳細](/assets/core/audit-logs/detail.png)
+![実行者、影響レコード、結果、リクエスト ID を表示する監査ログ詳細](https://static-docs.nocobase.com/v3/core/audit-logs/detail.png)
 
 - **認可**：ページ権限は `pageAccess('settings.auditLogs')`、操作権限は `actionAccess('audit.logs', 'read' | 'manage' | 'export')` です。保持期間を変更する `manage` は人間専用（`humanOnly`）で API キーを拒否し、更新時には空でない設定 `revision` が必須です。エクスポートファイルは要求者本人のみダウンロードできます（有効期限 24 時間、Excel には本文を含みません）。
 - **イジェクト可能な画面と API**：`pnpm nocobase plugin eject audit --list` で `auditLogs`、`auditLogsList`、`auditLogDetail`、`auditLogsSettings`、`auditExportDownload` および 8 つの `/api/audit*` ルートをカスタマイズできます。`@nocobase/app-plugin-audit/client/page-kit` と `@nocobase/app-plugin-audit/server/route-kit` を再利用し、スキーマ拡張時は日付範囲検証を保つ `safeExtend()` を使ってください。

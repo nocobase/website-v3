@@ -8,7 +8,7 @@ SSO は本人確認を行い、子アプリでの操作権限は決めません�
 
 Main の管理者も子アプリの管理者には自動でなりません。同名、同メールアドレス、Main のロールだけで管理権限を付けないでください。
 
-![一般のプラットフォームユーザーは SSO で子アプリのホームを開けますが、管理メニューは付与されません。](/assets/core/multi-app/hd-child-sso-home.png)
+![一般のプラットフォームユーザーは SSO で子アプリのホームを開けますが、管理メニューは付与されません。](https://static-docs.nocobase.com/v3/core/multi-app/hd-child-sso-home.png)
 
 ## ホスト型インスタンスの自動ログイン接続
 
@@ -30,7 +30,7 @@ client ID や secret の手動コピーは不要です。他のアプリは先�
 
 カードでは編集できません。他のインスタンスにコピーしたり、secret をフロントエンド、ソース、画像に含めたりしないでください。
 
-![プラットフォーム入口と SSO は個別に切り替えます。発行済みの資格情報はプラットフォームが管理します。](/assets/core/multi-app/hd-platform-access.png)
+![プラットフォーム入口と SSO は個別に切り替えます。発行済みの資格情報はプラットフォームが管理します。](https://static-docs.nocobase.com/v3/core/multi-app/hd-platform-access.png)
 
 ## 子アプリの業務権限を設定する
 
@@ -46,7 +46,7 @@ client ID や secret の手動コピーは不要です。他のアプリは先�
 
 [初期管理者の保存](management.md#初期管理者を保存する)を済ませ、SSO 障害時にも使えるようにします。ログアウト直後に再ログインされるなら、ログイン処理が `signedOut=1` を保持することを確認します。
 
-![子アプリではプラットフォームログインとローカルアカウントのログインを併用できます。](/assets/core/multi-app/hd-child-local-login.png)
+![子アプリではプラットフォームログインとローカルアカウントのログインを併用できます。](https://static-docs.nocobase.com/v3/core/multi-app/hd-child-local-login.png)
 
 ## ログイン・切り替え・権限を検証する
 
@@ -56,7 +56,7 @@ client ID や secret の手動コピーは不要です。他のアプリは先�
 4. ローカル管理者の復旧ログインを確認します。ローカルユーザーに架空のプラットフォーム一覧を返さないでください。
 5. プラットフォームユーザーや入口の無効化が、新規ログインと後続のアクセス確認に反映されることを確認します。
 
-![アプリ切り替えメニューからプラットフォームのワークベンチへ戻れます。](/assets/core/multi-app/hd-application-switcher.png)
+![アプリ切り替えメニューからプラットフォームのワークベンチへ戻れます。](https://static-docs.nocobase.com/v3/core/multi-app/hd-application-switcher.png)
 
 ## コールバックとログイン障害を調べる
 

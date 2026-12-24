@@ -16,7 +16,7 @@ NocoSupport の顧客は企業です。どのチケットも 1 つの会社と�
 
 会社の詳細ページには、**連絡先**、**サービス**、**チケット**、**タスク**、**添付ファイル** のタブがあります。
 
-![会社ページ。この会社のチケット一覧と会社の情報](/assets/apps/support/ja-JP/company.webp)
+![会社ページ。この会社のチケット一覧と会社の情報](https://static-docs.nocobase.com/v3/apps/support/ja-JP/company.webp)
 
 ## 連絡先
 

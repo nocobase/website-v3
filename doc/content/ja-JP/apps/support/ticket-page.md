@@ -5,7 +5,7 @@ description: NocoSupport のチケットページで、履歴を読み、顧客�
 
 チケットを開くと、左にチケット一覧、中央に履歴と返信欄、右にチケットの属性と関連する内容が表示されます。ウィンドウが狭いときは右サイドバーが折りたたまれるので、トップバーの **詳細** をクリックして展開します。
 
-![1 件のチケット。中央に履歴と要約、右側に属性、顧客、類似チケット、SLA](/assets/apps/support/ja-JP/ticket-page.webp)
+![1 件のチケット。中央に履歴と要約、右側に属性、顧客、類似チケット、SLA](https://static-docs.nocobase.com/v3/apps/support/ja-JP/ticket-page.webp)
 
 ## 履歴
 

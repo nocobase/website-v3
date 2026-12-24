@@ -18,7 +18,7 @@ When the platform assistant is configured, select tenants and click **Write rene
 
 ## Tenant details at a glance
 
-![The tenant details overview: basic information, license summary and instance status.](/assets/core/multi-tenant/platform-tenant-overview.png)
+![The tenant details overview: basic information, license summary and instance status.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-overview.png)
 
 The common actions are at the top right of the details: **Enter tenant (read-only)**, **Renew**, **Suspend tenant**, and **New test tenant** under **More**. In **Overview**, **License summary** lists **Tenant administrator** and **Initial administrator** separately, and **Instance** shows an **Upgrade to vX** entry beside the version when a newer release is available. The tabs below manage:
 
@@ -54,7 +54,7 @@ In the **License & portals** tab, click **Adjust portals**:
 - **Clear** a portal to withdraw access. The portal is not uninstalled and its data is kept; select it again to restore access.
 - **Apply a common combination**: choose a [common combination](publish-versions.md#set-up-common-combinations) to replace the portals and user counts with its settings. Before you confirm, the portals to be added and withdrawn are listed.
 
-![Adjust portals: select the portals to license, review the changes, then issue.](/assets/core/multi-tenant/platform-tenant-adjust-portals.png)
+![Adjust portals: select the portals to license, review the changes, then issue.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-adjust-portals.png)
 
 Confirm, then click **Issue and deliver**. Only portals in the tenant's current version can be selected; if a new portal is in a later version, [upgrade the tenant](upgrade.md) first.
 
@@ -68,7 +68,7 @@ In the **License & portals** tab, click **Edit user limits** to change the inter
 
 Click **Renew** at the top right of the details or in the **License & portals** tab, choose the new expiry date (or use a shortcut such as **+1 year**), then click **Renew and issue license**.
 
-![The renew dialog: choose the new expiry date.](/assets/core/multi-tenant/platform-tenant-renew.png)
+![The renew dialog: choose the new expiry date.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-renew.png)
 
 An expired tenant can still sign in but becomes read-only: employees can view data but not add or change it, and portals and data are kept. Renewing restores normal use.
 
@@ -84,7 +84,7 @@ After you change portals, the expiry date, user limits or tenant administrators 
 
 To check, open the **License & portals** tab and compare the revision numbers (such as r3) after **Issued** and **applied**. When they match, the tenant is using the latest license; if they keep differing, first check that the instance is running.
 
-![The tenant's License & portals tab: the current license at the top and portal licenses below.](/assets/core/multi-tenant/platform-tenant-license.png)
+![The tenant's License & portals tab: the current license at the top and portal licenses below.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-license.png)
 
 If an instance temporarily cannot reach the platform, the tenant keeps working with its last license for up to one hour. After more than 7 days without synchronizing, a **License not synchronized** [alert](alerts.md) is raised.
 
@@ -94,7 +94,7 @@ Self-hosted tenants do not synchronize automatically. After each change, downloa
 
 In the **Tenant administrators** tab, choose the person from the platform accounts, click **Add administrator**, then click **Save administrators**.
 
-![The Tenant administrators tab.](/assets/core/multi-tenant/platform-tenant-admins.png)
+![The Tenant administrators tab.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-admins.png)
 
 - A new administrator automatically gets the administrator role in the tenant application the first time they sign in to it with their platform account.
 - After an administrator is removed, the platform withdraws that account's administrator role and ends its platform sign-in within about 30 seconds. Other roles the customer gave this account in the tenant application are not affected.

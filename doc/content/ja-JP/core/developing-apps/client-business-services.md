@@ -186,11 +186,11 @@ async function submit(event: FormEvent) {
 
 `/service-products` を開き、製品の行の **Edit** をクリックして名前を変え、**Save changes** をクリックします。一覧に新しい名前が表示され、2 つの **Successful changes** のカウンターが増えます。
 
-![保存後、製品一覧と 2 つのカウンターが更新されます](/assets/core/client-services/saved.png)
+![保存後、製品一覧と 2 つのカウンターが更新されます](https://static-docs.nocobase.com/v3/core/client-services/saved.png)
 
 **Response mode** を **Fail** にして、もう一度保存します。エラーメッセージが表示され、下書きは残り、一覧もカウンターも変わりません。
 
-![失敗したリクエストでは、下書きと既存のカウンターが保たれます](/assets/core/client-services/failed.png)
+![失敗したリクエストでは、下書きと既存のカウンターが保たれます](https://static-docs.nocobase.com/v3/core/client-services/failed.png)
 
 [エディターの全体を見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/pages/service-products/editor.tsx)
 
@@ -220,11 +220,11 @@ useEffect(() => {
 
 **Slow (3 seconds)** を選んで保存します。入力が無効になり、**Saving…** と **Cancel request** が表示されます。キャンセルするとクライアントは待つのをやめ、カウンターは増えません。
 
-![保留中のレスポンスはキャンセルできます](/assets/core/client-services/pending.png)
+![保留中のレスポンスはキャンセルできます](https://static-docs.nocobase.com/v3/core/client-services/pending.png)
 
 キャンセルしても、サーバーが変更を取り消すとは限りません。この例では、レスポンスを遅らせる前に、わざとメモリ上のレコードを更新しています。キャンセルしたあとに **Refresh list** をクリックすると、サーバーに保存された名前が表示されます。業務上の変更を取り消すには、別のサーバーの操作が必要です。
 
-![キャンセル後に再読み込みすると、サーバーにすでに保存された名前が表示されます](/assets/core/client-services/cancelled.png)
+![キャンセル後に再読み込みすると、サーバーにすでに保存された名前が表示されます](https://static-docs.nocobase.com/v3/core/client-services/cancelled.png)
 
 [キャンセルとアンマウント時の後片付けを見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/pages/service-products/editor.tsx)
 
@@ -321,7 +321,7 @@ this.app.container.resolveIfCreated(productsServiceToken)?.dispose();
 
 **Hide second view** をクリックして 2 つ目のカウンターをアンマウントしてから、製品を保存します。1 つ目のカウンターは引き続き更新されます。**Show second view** をクリックすると、新しいコンポーネントがマウントされ、次の保存を待たずにすぐに現在のスナップショットを読み取ります。
 
-![2 つ目のビューをアンマウントしたあとも、残ったカウンターは更新されます](/assets/core/client-services/unmounted.png)
+![2 つ目のビューをアンマウントしたあとも、残ったカウンターは更新されます](https://static-docs.nocobase.com/v3/core/client-services/unmounted.png)
 
 サービスが接続、タイマー、バックグラウンドのリクエストを作成する場合は、それらも閉じるかキャンセルする必要があります。コンテナの取り決めとライフサイクルの順序については、[サービスコンテナ](../framework/services/container.md) と [ServiceProvider とサービスのライフサイクル](../extension-development/service-provider.md) を参照してください。
 

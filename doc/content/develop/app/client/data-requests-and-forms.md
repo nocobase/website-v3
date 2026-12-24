@@ -31,7 +31,7 @@ const customer = response.data;
 
 In **Customer directory**, click **Alpine Goods**. The drawer reads the stored record through `GET customerRecord/:id`. The example implements this endpoint on the server; calling it from the client does not generate it.
 
-![Customer details returned by the API](/assets/core/developing-apps/data-requests-and-state/detail.png)
+![Customer details returned by the API](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/detail.png)
 
 Source: [detail page](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/detail.tsx), [business endpoints](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/server/routes/customers.ts). For general request options, see [HTTP routes and repository routes](../../framework/http-and-repository-routes.md).
 
@@ -53,7 +53,7 @@ The Repository client returns a processed result with the record in `result.reco
 
 Click **Edit customer** in the detail drawer, change the contact, and save. The actual request is `POST customers/updateOne`. Creation and deletion use `createOne` and `deleteOne`, each with the key for that logical submission. Authentication, business permissions, allowed fields, and input validation remain server responsibilities.
 
-![Customer edit dialog](/assets/core/developing-apps/data-requests-and-state/edit.png)
+![Customer edit dialog](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/edit.png)
 
 Source: [request and write helpers](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/api.ts). See [HTTP routes and repository routes](../../framework/http-and-repository-routes.md) for server registration.
 
@@ -74,7 +74,7 @@ const request = useListData<CustomerList>(`customerList?${query}`, { active });
 
 Opening the list reads `GET customerList`. **Refresh** reads the current query again. Records come from the database, and saved changes survive a page reload. `reload()` affects this hook instance only; it does not refresh other pages or provide a shared query cache.
 
-![Customer directory with pagination](/assets/core/developing-apps/data-requests-and-state/list.png)
+![Customer directory with pagination](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/list.png)
 
 Source: [list hook](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/use-customer-list.ts), [useListData](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/hooks/use-list-data.ts).
 
@@ -100,7 +100,7 @@ Search for `Al`, select **Active**, then change the page size and sorting. An ad
 /customers?q=Al&status=active&pageSize=5&sort=name&order=desc
 ```
 
-![Customers filtered by search and status, with URL sorting](/assets/core/developing-apps/data-requests-and-state/query.png)
+![Customers filtered by search and status, with URL sorting](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/query.png)
 
 Source: [URL and list parameters](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/use-customer-list.ts), [table URL state](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/hooks/use-table-url-state.ts).
 
@@ -135,13 +135,13 @@ Resolve the request snapshot with `resolveListState(snapshot, rowCount, filtered
 
 Expand **Request demonstrations** and select **Slow response (1.6 seconds)** to see loading. Once records appear, click **Refresh** to see existing rows retained during a refresh.
 
-![Loading a slow list request](/assets/core/developing-apps/data-requests-and-state/loading.png)
+![Loading a slow list request](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/loading.png)
 
-![Keeping rows visible while refreshing the same query](/assets/core/developing-apps/data-requests-and-state/refreshing.png)
+![Keeping rows visible while refreshing the same query](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/refreshing.png)
 
 Search for `NoSuchCustomer` to get a successful response with zero matching records:
 
-![Successful search with no matching results](/assets/core/developing-apps/data-requests-and-state/empty.png)
+![Successful search with no matching results](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/empty.png)
 
 Source: [list state mapping](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/index.tsx). Demonstration controls require `CUSTOMER_DEMO_FAULTS=1` at startup, as described at the end.
 
@@ -157,13 +157,13 @@ Source: [request lifecycle](https://github.com/nocobase/docs-examples-v3/blob/0d
 
 Select **Read failure** to make the server return a demonstration 503. **Retry** switches reads back to normal. For a failed refresh of the same query, the hook retains the existing result with an error. A 401, 403, or 404 clears the old result instead; the page explains an ended session, denied access, or unavailable record.
 
-![Read failure with a retry action](/assets/core/developing-apps/data-requests-and-state/read-error.png)
+![Read failure with a retry action](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/read-error.png)
 
 Map `ApiClientError.status`, `reason`, and `domain` to translated application messages, and handle network exceptions separately. Do not display the server's developer-oriented `error.message` directly. Record `requestId` when needed for troubleshooting.
 
 The permission demonstration uses native **Users** and **Permission management**. Assign **Customer viewer** to an ordinary user and open the list as that user. As an administrator, keep page access but revoke the customer's view action; then click **Refresh** in the user's session. Old records should disappear and direct API reads should return 403. Editors use **Customer editor**. Neither role is assigned automatically to all users.
 
-![Clearing old customer data after the business view grant is revoked](/assets/core/developing-apps/data-requests-and-state/permission.png)
+![Clearing old customer data after the business view grant is revoked](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/permission.png)
 
 Source: [error mapping](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/api.ts), [server authorization](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/server/routes/customers.ts), [permission browser test](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/tests/playwright/customers.test.ts). Page access and data operations have separate grants; hiding a button does not secure an endpoint.
 
@@ -208,7 +208,7 @@ Key rules of the submission contract:
 
 In a create or edit dialog, expand **Submission demonstrations** and select **Slow submission (1.6 seconds)**. Trigger submission repeatedly while saving. The page should remain busy and the database should receive only one corresponding write.
 
-![Fields and save action locked during a slow submission](/assets/core/developing-apps/data-requests-and-state/submitting.png)
+![Fields and save action locked during a slow submission](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/submitting.png)
 
 Source: [editor and submission controller](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/edit.tsx), [template submission provider](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/server/providers/submission.ts).
 
@@ -216,11 +216,11 @@ Source: [editor and submission controller](https://github.com/nocobase/docs-exam
 
 Fill in a new customer, choose **Reject before saving**, and save. The endpoint explicitly rejects the write before persistence, releasing the operation key so you can edit and resubmit. Fields keep their values; switch back to **Normal submission** to edit and submit again.
 
-![Preserving a draft after a rejected write](/assets/core/developing-apps/data-requests-and-state/draft.png)
+![Preserving a draft after a rejected write](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/draft.png)
 
 With **Lose response after saving**, the example commits the real write and receipt, then returns 503 to simulate a client receiving no reliable result. `submitting` ends, but `pending` remains true. Keep the original fields and click **Retry original submission** to recover the result with the original key and input. While `pending` is true, attempting to submit a modified snapshot throws `PendingSubmissionError` rather than silently creating a duplicate record.
 
-![An unknown outcome with an action to recover the original submission](/assets/core/developing-apps/data-requests-and-state/uncertain.png)
+![An unknown outcome with an action to recover the original submission](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/uncertain.png)
 
 `pending` does not mean "a request is running." Network failures, timeouts (`SubmissionTimeoutError`), and ambiguous 5xx server errors leave an unresolved operation; a failed response alone does not prove that nothing was saved. Only the operation key and SHA-256 request digest are stored in session storage (never passwords or full form values). After reloading the page, the controller restores the key and digest from session storage, **but does not restore the form draft**. Call `submission.acknowledgeOutcome('committed' | 'not-committed')` only after an authoritative business read or explicit reconciliation confirms what happened, never inside a generic error handler.
 
@@ -241,7 +241,7 @@ Once the editor receives a successful save result, it calls the parent's refresh
 
 Edit the contact from the detail drawer and save. The editor closes and the drawer reads the latest fields. Closing the drawer resumes the list with its preserved query. Creating, deleting, or changing a sort field can change positions and totals; rereading the query covers more than replacing one row.
 
-![Customer details refreshed after saving](/assets/core/developing-apps/data-requests-and-state/saved-detail.png)
+![Customer details refreshed after saving](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/saved-detail.png)
 
 Treat saving and refreshing separately. If the write succeeds but the subsequent read fails, offer read feedback and a refresh action without asking the reader to resubmit the write. Source: [parent refresh action](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/detail.tsx), [save completion](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/edit.tsx).
 
@@ -262,9 +262,9 @@ const table = useTableUrlState({
 
 Create six customers with a shared name prefix, search for that prefix, use five rows per page, and delete the only record on page two. The list should return to page one while preserving search, status, and sorting. The automated test creates and cleans up its own six records.
 
-![Confirming deletion of the current page's record](/assets/core/developing-apps/data-requests-and-state/delete.png)
+![Confirming deletion of the current page's record](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/delete.png)
 
-![Returning to a valid page while preserving the query](/assets/core/developing-apps/data-requests-and-state/corrected-page.png)
+![Returning to a valid page while preserving the query](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/corrected-page.png)
 
 Source: [deletion](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/delete.tsx), [total and page correction](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/use-customer-list.ts).
 

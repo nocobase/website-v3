@@ -45,7 +45,7 @@ import { Input } from '#components/ui/input';
 
 **Product catalog** を開き、製品を検索するか、行のメニューから **Edit** を選びます。[カタログのソースを見る](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/catalog.tsx)。
 
-![既存のヘッダー、テーブル、検索の入力欄、行のメニューで組み立てた製品カタログ](/assets/core/developing-apps/pages-and-interactions/catalog.png)
+![既存のヘッダー、テーブル、検索の入力欄、行のメニューで組み立てた製品カタログ](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/catalog.png)
 
 ## NocoBase UI Library を使う
 
@@ -108,7 +108,7 @@ import {
 
 **Review block** を開くと、提出された製品の情報と、進行中の内容のレビューが表示されます。[ブロックの組み立てを見る](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/review.tsx)。
 
-![進捗、履歴、操作を組み合わせた製品レビューのページ](/assets/core/developing-apps/pages-and-interactions/review-block.png)
+![進捗、履歴、操作を組み合わせた製品レビューのページ](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/review-block.png)
 
 ### 依存関係とソースの場所を確認する
 
@@ -153,11 +153,11 @@ shadcn CLI は、新しいフロントエンドの依存関係を `dependencies`
 
 **Add review note** をクリックします。空のメモは送信できません。テキストを送信すると履歴に追加され、操作のフォームが閉じます。遅延は実行中の状態を観察しやすくするためのものです。実際のアプリでは、このコールバックで業務 API を呼び出し、失敗を処理すべきです。
 
-![レビューのメモのフォームと、必須フィールドの検証](/assets/core/developing-apps/pages-and-interactions/review-note.png)
+![レビューのメモのフォームと、必須フィールドの検証](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/review-note.png)
 
 送信の前に **Refuse the next note** をクリックすると、`run` が `false` を返す場合を試せます。ページは失敗を説明し、入力を保ちます。もう一度送信すると成功します。例外はブロックに任せず、目に見えるフィードバックで処理してください。実際のリクエストと更新の動作については [データのリクエストと状態管理](data-requests-and-state.md) を参照してください。
 
-![拒否された操作では、メモとそのフォームが開いたまま残ります](/assets/core/developing-apps/pages-and-interactions/review-refused.png)
+![拒否された操作では、メモとそのフォームが開いたまま残ります](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/review-refused.png)
 
 ### ルートのダイアログと、閉じるときのガードを使う
 
@@ -179,7 +179,7 @@ shadcn CLI は、新しいフロントエンドの依存関係を `dependencies`
 
 **Arc desk lamp** をクリックするとエディターが開きます。同じ URL で直接開くこともできます。ルートの宣言とネストについては [ページ、ルート、ナビゲーション](pages-routes-and-navigation.md) を参照してください。[エディターのソースを見る](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/edit.tsx)。
 
-![製品の子ルートで編集のダイアログが開きます](/assets/core/developing-apps/pages-and-interactions/edit-product.png)
+![製品の子ルートで編集のダイアログが開きます](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/edit-product.png)
 
 `useRouteOverlay()` は、`footer` に渡すコンポーネントなど、`RouteDialog` の子孫で呼び出します。その `close()` は `beforeClose` を呼び出し、許可されれば親のルートに戻ります。既定ではクエリーのパラメーターを保ちます。`RouteDialog` 自体を返すページのコンポーネントで、このフックを呼び出さないでください。
 
@@ -222,7 +222,7 @@ useNavigationGuard(guard);
 
 この抜粋は組み込みのポイントを示すもので、実行できる実装は [閉じるときのガードのソース](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/use-editor-leave.tsx) にあります。送信中は、状態と ref を一緒に更新します。成功したら、閉じる前にガードを解除し、古い送信の状態が完了した保存を妨げないようにします。
 
-![エディターの上に重なる、保存していない変更の確認](/assets/core/developing-apps/pages-and-interactions/discard-changes.png)
+![エディターの上に重なる、保存していない変更の確認](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/discard-changes.png)
 
 離れる方法は 3 つあり、それぞれ別に扱います。
 
@@ -234,7 +234,7 @@ useNavigationGuard(guard);
 
 **Simulate save failure** にチェックを入れて保存すると、エディターは開いたままで入力も残ります。チェックを外して再試行します。この例での保存は、データベースではなく現在のページのセッションだけを更新します。
 
-![保存に失敗しても、ダイアログと入力が残ります](/assets/core/developing-apps/pages-and-interactions/save-failure.png)
+![保存に失敗しても、ダイアログと入力が残ります](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/save-failure.png)
 
 ### ブロックにアプリのコンテキストを提供する
 
@@ -270,7 +270,7 @@ useNavigationGuard(guard);
 
 **Review block** でメモを送信したら、解決された名前、アバター、UTC の日付を確認します。[アプリでの登録を見る](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/react-providers.ts) · [ロケールリソースを見る](https://github.com/nocobase/docs-examples-v3/tree/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/locales)。
 
-![共有のコンテキストが、進捗と更新された履歴に名前、アバター、書式化された日付を提供します](/assets/core/developing-apps/pages-and-interactions/review-updated.png)
+![共有のコンテキストが、進捗と更新された履歴に名前、アバター、書式化された日付を提供します](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/review-updated.png)
 
 ## コンポーネントをカスタマイズして保守する
 
@@ -307,7 +307,7 @@ export function StockBadge({ stock }: { stock: number }) {
 
 **Component variants** を開きます。3 枚のカードに、在庫あり、在庫少、在庫切れの製品が表示され、カタログのテーブルも同じコンポーネントを使っています。[StockBadge を見る](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/components/stock-badge.tsx) · [カードの例を見る](https://github.com/nocobase/docs-examples-v3/blob/c8670ab1f784d76c4fef61936bdc3462fe1c1d89/apps/ui-components/client/pages/ui-components/customize.tsx)。
 
-![同じ在庫のバッジのコンポーネントで 3 つの業務上の状態を表します](/assets/core/developing-apps/pages-and-interactions/stock-variants.png)
+![同じ在庫のバッジのコンポーネントで 3 つの業務上の状態を表します](https://static-docs.nocobase.com/v3/core/developing-apps/pages-and-interactions/stock-variants.png)
 
 `bg-muted` や `text-muted-foreground` などのセマンティックなトークンを使い、テーマの変更はアプリの `client/theme/` の慣習に従います。コピーしたブロックのソースを変更する場合は、業務への合わせ込みはできるだけ外側のコンポーネントに置き、更新後も残すべき変更は記録しておきます。1 つのページのニーズのために、プリミティブのボタンを書き直さないでください。
 

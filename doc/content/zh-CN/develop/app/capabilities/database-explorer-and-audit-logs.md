@@ -93,15 +93,15 @@ audit:
 - **`driver: file`**（`@nocobase/audit` 内置，无需商业插件）：按 UTC 日期与文件体积轮转 JSON Lines 归档，独立配置 `maxFileSizeMB`（默认 `50`）与 `retentionDays`（默认 `180`）；多实例部署需使用独立输出目录或前缀。
 - **敏感数据脱敏**：捕获请求体与响应体时，内置规则会将密码、令牌替换为 `******`。仅对确实需要正文的路由开启 `captureBody: true`（需先移除全局 `captureBody: false`），并可叠加路由级 `redact: { fields, paths }` 与应用级 `audit.redact`。
 
-![审计详情中已对敏感字段做脱敏处理同时保留普通业务字段](/assets/core/audit-logs/redacted-detail.png)
+![审计详情中已对敏感字段做脱敏处理同时保留普通业务字段](https://static-docs.nocobase.com/v3/core/audit-logs/redacted-detail.png)
 
 ### 权限、导出与弹出定制（企业版 `@nocobase/app-plugin-audit`）
 
 确认具备企业版授权后，安装注册 `@nocobase/app-plugin-audit/client` 与 `@nocobase/app-plugin-audit/server` 并执行迁移，即可启用 **系统设置 › 审计日志**：
 
-![审计日志列表展示筛选条件、受影响对象与操作结果](/assets/core/audit-logs/list.png)
+![审计日志列表展示筛选条件、受影响对象与操作结果](https://static-docs.nocobase.com/v3/core/audit-logs/list.png)
 
-![审计日志详情展示操作者、受影响记录、结果与请求 ID](/assets/core/audit-logs/detail.png)
+![审计日志详情展示操作者、受影响记录、结果与请求 ID](https://static-docs.nocobase.com/v3/core/audit-logs/detail.png)
 
 - **权限控制**：页面权限为 `pageAccess('settings.auditLogs')`，操作权限为 `actionAccess('audit.logs', 'read' | 'manage' | 'export')`。其中 `manage`（保留期配置）为仅限人工会话（`humanOnly`），拒绝 API 密钥，保存保留期必须携带非空配置 `revision`。导出文件仅限发起人下载（链接 24 小时有效，Excel 不含请求和响应正文）。
 - **弹出页面与接口**：运行 `pnpm nocobase plugin eject audit --list` 可弹出 `auditLogs`、`auditLogsList`、`auditLogDetail`、`auditLogsSettings`、`auditExportDownload` 及 8 个 `/api/audit*` 路由单元，基于 `@nocobase/app-plugin-audit/client/page-kit` 与 `@nocobase/app-plugin-audit/server/route-kit` 定制（扩展筛选 Schema 时使用 `safeExtend()` 保留日期范围校验）。

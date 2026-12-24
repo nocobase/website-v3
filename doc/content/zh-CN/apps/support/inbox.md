@@ -5,7 +5,7 @@ description: 查看和处理 NocoSupport 发给你的通知，了解会收到哪
 
 工单分给你、SLA 快超时等需要你留意的变化，会发到**站内信**。
 
-![站内信，左侧是通知列表，右侧是通知对应的工单](/assets/apps/support/zh-CN/inbox.webp)
+![站内信，左侧是通知列表，右侧是通知对应的工单](https://static-docs.nocobase.com/v3/apps/support/zh-CN/inbox.webp)
 
 ## 查看和处理通知
 

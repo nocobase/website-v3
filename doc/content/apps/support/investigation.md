@@ -29,7 +29,7 @@ The result is an **internal note** on the ticket's timeline, which the customer 
 
 The investigation only writes the note: it does not change the ticket or reply to the customer. To investigate again, click the **Investigation** icon next to the summary's title.
 
-![An investigation note written by the Agent on a ticket's timeline, with its conclusion and status and the work done](/assets/apps/support/tickets.webp)
+![An investigation note written by the Agent on a ticket's timeline, with its conclusion and status and the work done](https://static-docs.nocobase.com/v3/apps/support/tickets.webp)
 
 ## GitHub
 

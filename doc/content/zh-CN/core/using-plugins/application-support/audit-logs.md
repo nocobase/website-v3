@@ -166,7 +166,7 @@ audit:
 
 采集 JSON 请求和响应正文时，密码、令牌等敏感字段会在写入日志前替换为 `******`，业务字段也可以配置脱敏规则。下图中，身份号码、手机号等已被遮盖，普通字段仍然可见。
 
-![审计日志详情中，敏感字段显示为星号，普通字段保留原值](/assets/core/audit-logs/redacted-detail.png)
+![审计日志详情中，敏感字段显示为星号，普通字段保留原值](https://static-docs.nocobase.com/v3/core/audit-logs/redacted-detail.png)
 
 ### 路由级配置：`describeAudit`
 
@@ -208,13 +208,13 @@ audit:
 
 先选择时间范围，再通过 **更多筛选** 按动作、结果或主体类型缩小范围。已知记录 ID、用户 ID、IP 或请求 ID 时，可以使用搜索框定位。
 
-![审计日志列表中的筛选条件、操作对象和执行结果](/assets/core/audit-logs/list.png)
+![审计日志列表中的筛选条件、操作对象和执行结果](https://static-docs.nocobase.com/v3/core/audit-logs/list.png)
 
 ### 查看操作详情
 
 点击一条记录打开详情，可查看操作人的身份、涉及的记录、执行结果及请求 ID。遇到问题时，可以把请求 ID 提供给维护人员，帮助定位同一次请求。
 
-![审计日志详情中的操作人、涉及的记录和执行结果](/assets/core/audit-logs/detail.png)
+![审计日志详情中的操作人、涉及的记录和执行结果](https://static-docs.nocobase.com/v3/core/audit-logs/detail.png)
 
 请求和响应内容只有在配置允许且实际采集到时才会显示。提示未保存内容，表示这条日志没有保存相应正文，不代表整个操作未被记录。
 

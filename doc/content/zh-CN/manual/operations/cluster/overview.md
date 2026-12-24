@@ -23,7 +23,7 @@ metaDescription: "面向企业版多实例与高可用运维：使用集群就�
 
 ### 查看就绪总览与分级检查项
 
-![集群就绪检查主界面，标注就绪结论与检查进度、共享服务/配置同步/ID 生成快照以及分级阻断项与修复配置指引](/assets/manual/operations/cluster-readiness-overview-zh.webp)
+![集群就绪检查主界面，标注就绪结论与检查进度、共享服务/配置同步/ID 生成快照以及分级阻断项与修复配置指引](https://static-docs.nocobase.com/v3/manual/operations/cluster-readiness-overview-zh.webp)
 
 1. **就绪结论与检查进度**：页面顶部汇总当前是否满足集群条件（尚不满足、基本满足有项需确认、已满足），并给出 **必须处理**、**建议确认** 与 **已通过** 数量，点击数字或筛选标签即可过滤检查列表。
 2. **环境快照卡片**：汇总共享服务、配置同步与 ID 生成三块核心运行态，点开抽屉即可查看明细和修复配置。
@@ -31,7 +31,7 @@ metaDescription: "面向企业版多实例与高可用运维：使用集群就�
 
 ### 检查共享服务明细、配置同步与 ID 生成
 
-![核心共享服务明细抽屉，展开展示缓存服务的当前适配器、用途、对应企业版插件包名与可复制的 config.yml 切换片段](/assets/manual/operations/cluster-readiness-services-zh.webp)
+![核心共享服务明细抽屉，展开展示缓存服务的当前适配器、用途、对应企业版插件包名与可复制的 config.yml 切换片段](https://static-docs.nocobase.com/v3/manual/operations/cluster-readiness-services-zh.webp)
 
 - **共享服务明细**：点开抽屉查看 Caching、Concurrency、Jobs、Queue、Realtime（以及启用时的 Message Broker）各自当前使用的后端、配置来源、用途与对应的企业版插件包名，并直接复制 `config.yml` 切换片段。
 - **配置存储与同步详情**：查看当前 `config.store.type`、`config.notifier.adapter`、最新配置修订号以及在线实例状态（是否有节点修订落后、应用报错或部署配置与环境变量不一致）。

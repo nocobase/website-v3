@@ -5,7 +5,7 @@ description: Track opportunities through their stages in NocoCRM, with the amoun
 
 An opportunity is a confirmed sales opportunity: a company has a clear need and is talking with you about a specific deal. Move it through the stages until it is won or lost. You can create an opportunity directly, or when you [convert a lead](leads.md#convert-a-lead).
 
-![The opportunities board, with a column for each stage](/assets/apps/crm/opportunities.webp)
+![The opportunities board, with a column for each stage](https://static-docs.nocobase.com/v3/apps/crm/opportunities.webp)
 
 ## Stages
 
@@ -31,7 +31,7 @@ Marking an opportunity lost needs a lost reason; pausing it needs a pause reason
 
 An opportunity's contacts come from the company it belongs to. Each one is marked with their role in the decision: Decision maker, Champion, Evaluator, Influencer, End user, Blocker or Other.
 
-![An opportunity's page, with the follow-up card, tabs and details](/assets/apps/crm/opportunity-detail.webp)
+![An opportunity's page, with the follow-up card, tabs and details](https://static-docs.nocobase.com/v3/apps/crm/opportunity-detail.webp)
 
 ## Approvals
 

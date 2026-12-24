@@ -9,7 +9,7 @@ minimumEdition: enterprise
 > [!NOTE] 开箱即用的独立运营与运维平台
 > 与在企业版业务应用里直接开启的多门户、多应用不同，**多租户平台端**是一套面向服务商运营、发版、运维与客服团队的独立企业级控制台（以容器镜像与授权 License 独立部署），而不是业务应用里的单个设置页。
 
-![多租户平台总览驾驶舱：顶部展示租户总数、运行中、开通异常、30 天内到期与活跃用户指标，下方按类别汇总待处理事项、近 12 周活跃趋势与部署节点状态](/assets/manual/platform/multi-tenant-overview-zh.webp)
+![多租户平台总览驾驶舱：顶部展示租户总数、运行中、开通异常、30 天内到期与活跃用户指标，下方按类别汇总待处理事项、近 12 周活跃趋势与部署节点状态](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-overview-zh.webp)
 
 ## 一租户一应用与多门户
 

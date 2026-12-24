@@ -29,7 +29,7 @@ description: NocoSupport のチケットの調査は、サポート担当者が�
 
 調査はメモを書くだけで、チケットを変更したり顧客に返信したりはしません。もう一度調査するには、要約のタイトルの横にある **調査** アイコンをクリックします。
 
-![チケットの履歴に Agent が書いた調査メモ。結論とステータス、実施した作業が含まれる](/assets/apps/support/ja-JP/tickets.webp)
+![チケットの履歴に Agent が書いた調査メモ。結論とステータス、実施した作業が含まれる](https://static-docs.nocobase.com/v3/apps/support/ja-JP/tickets.webp)
 
 ## GitHub
 

@@ -27,7 +27,7 @@ metaDescription: プラットフォームとテナントのバックアップ・
 
 プラットフォームのバックアップは **System settings → Backup** で設定します。プラットフォームのデータベースとファイルをバックアップし、バージョンパッケージやテナントアプリのデータは含みません。
 
-![プラットフォームのバックアップ設定。毎日のバックアップの時刻、保持期間、保存先と、その下に最近のバックアップ。](/assets/core/multi-tenant/platform-settings-backup.png)
+![プラットフォームのバックアップ設定。毎日のバックアップの時刻、保持期間、保存先と、その下に最近のバックアップ。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-settings-backup.png)
 
 1. 運用担当者が、プラットフォームの `config.yml` の `platformBackup.disks` に、バックアップの保存を許可する保存先（`drive.disks` のプライベートディスク名）を列挙します。列挙するまで、設定ページで選べる保存先はありません。
 2. **Back up the platform every day** をオンにし、バックアップの時刻、保持期間（1〜365 日）、保存先を選んで保存します。業務時間外の早朝がおすすめです。
@@ -45,7 +45,7 @@ metaDescription: プラットフォームとテナントのバックアップ・
 
 テナントごとに時刻や保持期間を変えたい場合は、テナント詳細の **Backup & restore** タブで **Adjust policy** をクリックし、バックアップの時刻と保持期間（1〜365 日）を変更します。この設定はそのテナントだけに適用されます。保持期間を短くすると、期間を過ぎたバックアップはすぐに削除されます。あとでプラットフォームの共通ポリシーに戻すこともできます。
 
-![Backup & restore タブ。バックアップのポリシー、バックアップの一覧、最近の操作。](/assets/core/multi-tenant/platform-tenant-backup.png)
+![Backup & restore タブ。バックアップのポリシー、バックアップの一覧、最近の操作。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-backup.png)
 
 **今すぐバックアップと復元**
 
@@ -87,7 +87,7 @@ Operations monitor のローカルノードの詳細に、不足しているツ�
 
 ### アラートを確認して対応する
 
-![Alerts タブ。左に今日の概要とアラートの一覧、右にアラート設定とサイレンス。](/assets/core/multi-tenant/platform-ops-alerts.png)
+![Alerts タブ。左に今日の概要とアラートの一覧、右にアラート設定とサイレンス。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-ops-alerts.png)
 
 左上の **Today** には当日のアラートがまとめられ、同じ原因によるアラートは 1 つの出来事にまとめられます（例：「今日の 6 件のアラートは、実際には 1 件の出来事です」）。ノードが利用不可になった場合、そのインスタンスのオフラインのアラートはノードのアラートにまとめられ、インスタンスごとに通知されることはありません。
 
@@ -118,7 +118,7 @@ Operations monitor のローカルノードの詳細に、不足しているツ�
 
 **Alerts** タブの右側のカードには、現在のアラートの受信者、エスカレーション、しきい値が表示されます。カードの **Edit** をクリックすると、アラート設定が開きます。
 
-![アラート設定。受信者、未対応時の再通知、アラートのルール、サイレンス。](/assets/core/multi-tenant/platform-alert-settings.png)
+![アラート設定。受信者、未対応時の再通知、アラートのルール、サイレンス。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-alert-settings.png)
 
 - **通知**：アラートを受け取るプラットフォームユーザーを選びます。新しいアラートはアプリ内メッセージで届き、通知設定でメールのルールを構成している場合はメールも送られます。受信者がいない場合、アラートは一覧に記録されるだけです。
 - **未対応時の再通知**：オンにすると、重大なアラートが設定した時間（既定は 30 分）内に対応されない場合に、選んだ担当者に通知します。
@@ -156,7 +156,7 @@ Operations monitor のローカルノードの詳細に、不足しているツ�
 
 プラットフォームのロールがないアカウントはプラットフォームに入れません。テナント管理者としてテナントアプリにサインインするだけの顧客のアカウントには、プラットフォームのロールは不要です。一覧の **Administered tenants** 列に、そのアカウントが担当するテナントが表示されます。
 
-![アカウント一覧。サービス提供者のスーパー管理者と、プラットフォームのロールを持たずテナント管理者だけを務める顧客のアカウント。](/assets/core/multi-tenant/platform-accounts.png)
+![アカウント一覧。サービス提供者のスーパー管理者と、プラットフォームのロールを持たずテナント管理者だけを務める顧客のアカウント。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-accounts.png)
 
 行の **Edit** をクリックするとアカウントの詳細が開きます。ロック解除、パスワードのリセット、2 段階認証のリセット、無効化、有効化は行末の **⋯** メニューにあり、アカウント詳細の右上にもあります。メンバーがチームを離れたときは、アカウントを無効化すればプラットフォームにもどのテナントにもサインインできなくなります。
 
@@ -186,7 +186,7 @@ Operations monitor のローカルノードの詳細に、不足しているツ�
 
 たとえば、Northwind Research Lab を担当するサポート担当者には **Customer support** ロールを割り当て、範囲を **Specific tenants** にして Northwind Research Lab を選択します。
 
-![Customer support ロール。上が Menus and operations、下が操作できるテナントの範囲。](/assets/core/multi-tenant/platform-role-scope.png)
+![Customer support ロール。上が Menus and operations、下が操作できるテナントの範囲。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-role-scope.png)
 
 **Check by person** タブでは、ある人が最終的に持つ権限を確認できます。
 
@@ -197,7 +197,7 @@ Operations monitor のローカルノードの詳細に、不足しているツ�
 - **Platform overview**：毎日のブリーフィングと対応事項（開通の失敗、オフラインのインスタンス、期限が近いテナントなど）、およびテナントの作成や一括アップグレードへのショートカット。
 - **Logs**：サインインログと操作ログで、180 日間保持されます。探したい記録を 1 文で説明して絞り込んだり、エクスポートしたりできます。
 
-![Platform overview：今日のブリーフィング、対応事項、よく使う操作の入口。](/assets/core/multi-tenant/platform-dashboard.png)
+![Platform overview：今日のブリーフィング、対応事項、よく使う操作の入口。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-dashboard.png)
 
 ### プラットフォームの設定
 

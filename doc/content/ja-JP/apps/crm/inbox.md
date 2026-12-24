@@ -9,7 +9,7 @@ Agent がバックグラウンドで行った作業の成果は **判断待ち**
 
 メニューの **判断待ち** の横の数字は、対応を待っている提案の数です。
 
-![判断待ちのページ。左に提案の一覧、右に商談のフォローアップを表示](/assets/apps/crm/ja-JP/decisions.webp)
+![判断待ちのページ。左に提案の一覧、右に商談のフォローアップを表示](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/decisions.webp)
 
 **未対応** には次のものが並びます。
 

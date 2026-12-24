@@ -122,7 +122,7 @@ docker compose -p multi-tenant up -d --wait --wait-timeout 180
 
 打开 `<访问地址>/main/`，用 `nocobase` 和刚才设置的密码登录。第一次登录时，租户列表为空，系统不会创建示例租户或账号。下图是开通了一个租户之后的租户管理页。
 
-![平台端的租户管理页，左侧是运营和管理两组菜单。](/assets/core/multi-tenant/platform-tenants.png)
+![平台端的租户管理页，左侧是运营和管理两组菜单。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenants.png)
 
 左侧菜单分「运营」和「管理」两组：
 

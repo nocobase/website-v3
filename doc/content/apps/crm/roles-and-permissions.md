@@ -26,7 +26,7 @@ Whatever the role, Approval review's analysis is shown only to the approvers the
 
 People cannot sign up on their own. A person who still owns, has created or needs to approve CRM records cannot be deleted; disable them instead.
 
-![The Users page showing the demo team and their roles](/assets/apps/crm/users.webp)
+![The Users page showing the demo team and their roles](https://static-docs.nocobase.com/v3/apps/crm/users.webp)
 
 ## Change a role's permissions
 
@@ -34,7 +34,7 @@ Open **System settings › Roles & permissions** and select a role. **Page acces
 
 Changes take effect at once.
 
-![The Roles & permissions page with the Salesperson role selected](/assets/apps/crm/roles.webp)
+![The Roles & permissions page with the Salesperson role selected](https://static-docs.nocobase.com/v3/apps/crm/roles.webp)
 
 **Permission check** shows what a person can do and why.
 

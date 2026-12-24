@@ -7,7 +7,7 @@ description: "NocoITAM's business settings for administrators: currency, time zo
 
 ## General
 
-![The General tab of Business settings](/assets/apps/itam/settings.webp)
+![The General tab of Business settings](https://static-docs.nocobase.com/v3/apps/itam/settings.webp)
 
 | Setting | What it does |
 | --- | --- |

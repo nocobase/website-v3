@@ -27,7 +27,7 @@ A new installation has no services, and the first one you create becomes the def
 
 Changing the targets affects only tickets created afterwards; changing At risk applies at once to tickets that are not done.
 
-![The service catalog, listing three services with their working hours and the number of companies using each](/assets/apps/support/services.webp)
+![The service catalog, listing three services with their working hours and the number of companies using each](https://static-docs.nocobase.com/v3/apps/support/services.webp)
 
 ## The three targets
 

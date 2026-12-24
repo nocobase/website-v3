@@ -33,9 +33,9 @@ pnpm nocobase db apply
 | 对话 Agent（`native`） | 模型 API（`agentId: 'online'` 或具体对话 Agent） | 对话面板仅通过对话 Agent 回复；脚本或 API 创建模型服务时需同步调用 `POST /api/agents/chatAgents` 或传 `addChatAgents: true`。通过 `chatRoles` 限制可用角色 |
 | 机器编程 Agent（`runner`） | 已连接主机上运行的 Codex、Claude Code 或选定的 ACP 目录工具 | 运行 `pnpm nocobase cli build --universal` 与 `pnpm nocobase cli build --runner --universal` 构建分发包（输出至 `storage/runners/dist`，并在 `server/config/agents.ts` 中对齐 `cli.name` 与 `package.json` 的 `nocobase.cli.bin`） |
 
-![业务页面旁展开 AI 对话并收到模型回复](/assets/core/agents/chat.png)
+![业务页面旁展开 AI 对话并收到模型回复](https://static-docs.nocobase.com/v3/core/agents/chat.png)
 
-![机器上的 Agent 返回实际执行的命令与结果](/assets/core/agents/runner-chat.png)
+![机器上的 Agent 返回实际执行的命令与结果](https://static-docs.nocobase.com/v3/core/agents/runner-chat.png)
 
 ### 通过 `agentsToken` 扩展服务端能力
 
@@ -79,7 +79,7 @@ agents.onlineAgent.configurator.registerOnlineAgentScope(
 }
 ```
 
-![Agent 读取 Skill 后生成的发布说明草稿](/assets/core/agents/skill-chat.png)
+![Agent 读取 Skill 后生成的发布说明草稿](https://static-docs.nocobase.com/v3/core/agents/skill-chat.png)
 
 作用域只负责选择工具和 Skill，不会绕过业务授权。Agent 调用的任何业务工具或 CLI 命令都会受限于“调用者权限 ∩ 密钥范围 ∩ Agent 允许动作”的交集。
 

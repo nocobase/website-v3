@@ -7,7 +7,7 @@ metaDescription: "在 NocoBase 3 中集中接入 9 类云端与本地大模型�
 
 - **管理入口**：**系统设置 › AI › 模型服务**（`/main/settings/models`）
 
-![系统设置 › AI › 模型服务列表页，展示 DeepSeek、通义千问、Kimi、内网 Ollama 与 OpenAI 兼容网关等服务及已启用的对话、向量与重排序模型数量](/assets/manual/foundation/ai-models-zh.webp)
+![系统设置 › AI › 模型服务列表页，展示 DeepSeek、通义千问、Kimi、内网 Ollama 与 OpenAI 兼容网关等服务及已启用的对话、向量与重排序模型数量](https://static-docs.nocobase.com/v3/manual/foundation/ai-models-zh.webp)
 
 ## 支持的服务商与三类模型
 

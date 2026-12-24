@@ -5,10 +5,10 @@ description: NocoCRM は NocoBase 3 で開発されたオープンソースの�
 
 <figure class="crm-banner">
 <div class="cb-text">
-<img src="/assets/apps/crm/nococrm-logo.svg" alt="NocoCRM" width="149" height="22">
+<img src="https://static-docs.nocobase.com/v3/apps/crm/nococrm-logo.svg" alt="NocoCRM" width="149" height="22">
 <p>営業チームに、<span><b>24 時間</b>働くエージェントチームを</span></p>
 </div>
-<img class="cb-art" src="/assets/apps/crm/nococrm-banner.svg" alt="" width="640" height="340">
+<img class="cb-art" src="https://static-docs.nocobase.com/v3/apps/crm/nococrm-banner.svg" alt="" width="640" height="340">
 </figure>
 
 NocoCRM は NocoBase 3 で開発された**オープンソースの営業 CRM** です。リード、商談、会社、連絡先、タスク、承認を管理し、複数の Agent が営業担当者による顧客フォロー、商談の準備、機会の発見を支援します。NocoCRM はそのまま使うことも、必要に応じて拡張開発することもできます。

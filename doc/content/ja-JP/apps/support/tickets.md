@@ -5,7 +5,7 @@ description: NocoSupport のチケットのビュー、絞り込みと並べ替�
 
 チケットは NocoSupport の中心です。顧客がどのチャネルから送った問い合わせも 1 件のチケットになり、その後のやり取り、内部メモ、タスク、承認はすべてそのチケットに紐づきます。チケットの対応方法は [チケットの対応](ticket-page.md) を参照してください。
 
-![チケット一覧。右側に 1 件のチケットが開かれ、履歴にトリアージによる変更、調査メモ、要約がある](/assets/apps/support/ja-JP/tickets.webp)
+![チケット一覧。右側に 1 件のチケットが開かれ、履歴にトリアージによる変更、調査メモ、要約がある](https://static-docs.nocobase.com/v3/apps/support/ja-JP/tickets.webp)
 
 ## チケットのビュー
 

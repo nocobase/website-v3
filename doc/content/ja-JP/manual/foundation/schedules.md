@@ -19,11 +19,11 @@ metaDescription: 定期バッチ、重複実行防止、マスク済み履歴と
 
 **Tasks** タブで業務タスクと保守タスクのスケジュール・次回予定・直近結果を確認します（失敗があると上部に通知バー表示）。
 
-![System settings › Schedules：業務タスクと保守タスクのスケジュール、次回予定、直近状態を表示](/assets/manual/foundation/schedules-tasks.webp)
+![System settings › Schedules：業務タスクと保守タスクのスケジュール、次回予定、直近状態を表示](https://static-docs.nocobase.com/v3/manual/foundation/schedules-tasks.webp)
 
 **Run history** タブでステータス（**Succeeded / Failed / Skipped / Interrupted / Queued / Running**）・トリガー元・期間ごとに履歴を確認でき、機密キー（`password`、`token`、`secret`、`key` 等）が自動マスクされた詳細や、許可された失敗／中断履歴の **Rerun**（元の失敗履歴は監査用に保持）を実行できます。
 
-![Schedules の Run history タブ：予定時刻、タスク、トリガー元、状態、所要時間を一覧表示](/assets/manual/foundation/schedules-runs.webp)
+![Schedules の Run history タブ：予定時刻、タスク、トリガー元、状態、所要時間を一覧表示](https://static-docs.nocobase.com/v3/manual/foundation/schedules-runs.webp)
 
 **Runtime configuration** タブではスケジューラーバックエンド、各業務キュー（承認・通知・メール・監査など）の待機／実行／失敗件数を確認し、履歴保持設定（既定 **90 日**・**タスクあたり 1,000 件**、失敗・中断を優先保持）をオンライン調整できます。
 

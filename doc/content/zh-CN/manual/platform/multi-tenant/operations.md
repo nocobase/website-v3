@@ -10,7 +10,7 @@ minimumEdition: enterprise
 
 打开 **运维监控 › 部署节点**，一眼掌握本地节点与所有远程节点的运行状态、托管实例数、实时 CPU / 内存 / 磁盘占用以及数据库备份工具就绪状态：
 
-![运维监控 › 部署节点：展示部署节点、实例、告警与待审批四页签，列出本地节点、维护中节点与远程节点的实时资源占用、托管实例数和平台备份依赖检查](/assets/manual/platform/multi-tenant-nodes-zh.webp)
+![运维监控 › 部署节点：展示部署节点、实例、告警与待审批四页签，列出本地节点、维护中节点与远程节点的实时资源占用、托管实例数和平台备份依赖检查](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-nodes-zh.webp)
 
 ### 接入远程节点
 
@@ -55,7 +55,7 @@ minimumEdition: enterprise
 
 平台每分钟巡检所有节点、实例、资源、许可证同步与备份健康，在 **运维监控 › 告警** 集中展示，并自动按**根因归并**——例如单台节点离线时归并为一条根因事件，不会把该节点上几十家租户刷屏轰炸运维：
 
-![运维监控 › 告警：左侧展示按根因归并的今日告警摘要与告警明细列表，右侧集中配置告警通知人、告警升级、默认阈值与生效中的静默规则](/assets/manual/platform/multi-tenant-alerts-zh.webp)
+![运维监控 › 告警：左侧展示按根因归并的今日告警摘要与告警明细列表，右侧集中配置告警通知人、告警升级、默认阈值与生效中的静默规则](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-alerts-zh.webp)
 
 ### 核心告警项与默认阈值
 

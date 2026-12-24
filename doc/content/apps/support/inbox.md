@@ -5,7 +5,7 @@ description: Read and handle the notifications NocoSupport sends you, see what y
 
 Changes that need your attention, such as a ticket assigned to you or an SLA about to be missed, reach you in the **Inbox**.
 
-![The Inbox, with the list of notifications on the left and the ticket a notification is about on the right](/assets/apps/support/inbox.webp)
+![The Inbox, with the list of notifications on the left and the ticket a notification is about on the right](https://static-docs.nocobase.com/v3/apps/support/inbox.webp)
 
 ## Read and handle notifications
 

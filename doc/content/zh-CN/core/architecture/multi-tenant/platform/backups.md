@@ -23,7 +23,7 @@ metaDescription: 了解哪些数据由平台自动备份，设置平台时区和
 
 平台备份在**系统设置 → 备份**中设置，备份平台的数据库和文件，不包含版本包，也不包含租户应用的数据。
 
-![平台备份设置：每日备份的时间、保留天数和存储位置，下方是最近的备份。](/assets/core/multi-tenant/platform-settings-backup.png)
+![平台备份设置：每日备份的时间、保留天数和存储位置，下方是最近的备份。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-settings-backup.png)
 
 1. 运维在平台的 `config.yml` 中，用 `platformBackup.disks` 列出允许存放备份的存储位置（`drive.disks` 中的私有磁盘名称）。没有列出时，设置页没有可选的存储位置。
 2. 开启**每天自动备份平台**，选择备份时间、保留天数（1 到 365 天）和存储位置，然后保存。建议选凌晨，避开工作时段。
@@ -41,7 +41,7 @@ metaDescription: 了解哪些数据由平台自动备份，设置平台时区和
 
 某个租户需要不同的时间或保留天数时，在租户详情的**备份与还原**页签点击**调整策略**，修改备份时间和保留天数（1 到 365 天）。这个设置只影响这个租户；缩短保留天数后，已超期的备份会立即清理。以后可以选择**使用平台统一策略**改回默认。
 
-![「备份与还原」页签：备份策略、备份列表和最近的操作。](/assets/core/multi-tenant/platform-tenant-backup.png)
+![「备份与还原」页签：备份策略、备份列表和最近的操作。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-backup.png)
 
 ### 立即备份和还原
 

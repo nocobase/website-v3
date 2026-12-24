@@ -25,7 +25,7 @@ pnpm nocobase deploy artifact upload --build --yes
 
 上传不会创建实例，也不会升级已有实例。版本已存在时，为修改后的代码使用新版本号；不要删除并覆盖旧内容来复用版本号。
 
-![上传后的 child-app 应用包展示已发布版本及关联实例数量。](/assets/core/multi-app/hd-build-artifacts.png)
+![上传后的 child-app 应用包展示已发布版本及关联实例数量。](https://static-docs.nocobase.com/v3/core/multi-app/hd-build-artifacts.png)
 
 ### 查看构建平台、运行要求与配置项
 
@@ -35,7 +35,7 @@ pnpm nocobase deploy artifact upload --build --yes
 
 归档用于分发代码和运行依赖，不用于分发某个实例的数据库、上传文件、密钥或 `config.yml`。
 
-![版本详情展示构建兼容信息及关联的应用实例。](/assets/core/multi-app/hd-artifact-version.png)
+![版本详情展示构建兼容信息及关联的应用实例。](https://static-docs.nocobase.com/v3/core/multi-app/hd-artifact-version.png)
 
 ### 从同一版本创建多个实例
 
@@ -63,7 +63,7 @@ pnpm nocobase deploy artifact upload --build --yes
 
 检查运行要求与必填配置后提交。平台会创建部署记录；要求审批的节点先等待审批，其余按部署阶段执行。只有部署完成并且运行状态正常后，才验证实际访问。
 
-![选择版本、运行节点和数据库后，在提交前核对实例访问地址。](/assets/core/multi-app/hd-create-instance.png)
+![选择版本、运行节点和数据库后，在提交前核对实例访问地址。](https://static-docs.nocobase.com/v3/core/multi-app/hd-create-instance.png)
 
 ### 查看运行状态与进入应用
 
@@ -71,7 +71,7 @@ pnpm nocobase deploy artifact upload --build --yes
 
 “运行中”说明进程状态，不证明登录和业务功能正常。首次部署、升级及登录配置变更后都应访问真实页面检查。
 
-![实例列表展示运行状态与当前版本。](/assets/core/multi-app/hd-application-instances.png)
+![实例列表展示运行状态与当前版本。](https://static-docs.nocobase.com/v3/core/multi-app/hd-application-instances.png)
 
 ### 保存初始管理员账号
 
@@ -79,7 +79,7 @@ pnpm nocobase deploy artifact upload --build --yes
 
 初始管理员只在初始化时创建。修改初始化配置不会重置已有账号密码。需要维护时使用子应用本地登录及其账号恢复机制。
 
-![确认前先安全保存生成的管理员凭据，截图中的密码保持隐藏。](/assets/core/multi-app/hd-save-initial-admin.png)
+![确认前先安全保存生成的管理员凭据，截图中的密码保持隐藏。](https://static-docs.nocobase.com/v3/core/multi-app/hd-save-initial-admin.png)
 
 ### 修改名称与实例配置
 
@@ -89,7 +89,7 @@ pnpm nocobase deploy artifact upload --build --yes
 
 配置应用前检查变化并完成备份确认。操作可能重启实例，提交后查看部署记录与实际生效配置。
 
-![配置页展示运行环境及当前生效的实例设置。](/assets/core/multi-app/hd-instance-configuration.png)
+![配置页展示运行环境及当前生效的实例设置。](https://static-docs.nocobase.com/v3/core/multi-app/hd-instance-configuration.png)
 
 ### 启动、停止与重启
 
@@ -115,11 +115,11 @@ pnpm nocobase deploy artifact upload --build --yes
 
 排查时记录实例标识、操作标识、发生时间与错误代码。日志可能受大小和保留策略限制，没有日志不代表操作没有执行。
 
-![部署记录汇总各应用实例的操作结果。](/assets/core/multi-app/hd-deployment-records.png)
+![部署记录汇总各应用实例的操作结果。](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-records.png)
 
-![部署日志展示解包、激活及操作成功等阶段。](/assets/core/multi-app/hd-deployment-logs.png)
+![部署日志展示解包、激活及操作成功等阶段。](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-logs.png)
 
-![运行日志展示应用自身的输出，供排查运行问题。](/assets/core/multi-app/hd-runtime-logs.png)
+![运行日志展示应用自身的输出，供排查运行问题。](https://static-docs.nocobase.com/v3/core/multi-app/hd-runtime-logs.png)
 
 ### 排查失败与恢复中断操作
 

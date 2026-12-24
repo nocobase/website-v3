@@ -29,7 +29,7 @@ description: NocoSupport 的调查工单在客服打开工单之前查好资料�
 
 调查只写备注，不改工单、不回复客户。想重新调查，点击摘要标题旁的**调查**图标。
 
-![工单时间线上 Agent 写的调查备注，包括结论与状态和已做的工作](/assets/apps/support/zh-CN/tickets.webp)
+![工单时间线上 Agent 写的调查备注，包括结论与状态和已做的工作](https://static-docs.nocobase.com/v3/apps/support/zh-CN/tickets.webp)
 
 ## GitHub
 

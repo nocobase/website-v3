@@ -298,7 +298,7 @@ if (filter === false) {
 - 生成される条件は常に `departmentId` フィールドに適用され、自分のメインデータベースのテーブルに使います。
 - システムユーザーには `false` を返します。部門データの読み取りに失敗した場合はエラーを投げ、すべてのレコードにフォールバックすることはありません。
 
-![契約一覧の左側にある DepartmentFilterTree で Quality Assurance を選び、Include sub-departments をオフにした状態。一覧にはこの部門の契約 1 件だけが残っています](/assets/manual/foundation/departments/19-contract-filter-tree.png)
+![契約一覧の左側にある DepartmentFilterTree で Quality Assurance を選び、Include sub-departments をオフにした状態。一覧にはこの部門の契約 1 件だけが残っています](https://static-docs.nocobase.com/v3/manual/foundation/departments/19-contract-filter-tree.png)
 
 **完了の条件**：QA を選んで **Include sub-departments** をオフにすると QA の契約だけが一覧に出ます。同じユーザーで `scope: 'mineAndBelow'` を使って得た契約が、ロールで **My departments and subdepartments** を選んだときと一致します。所属のないユーザーが一覧を呼び出すと空の一覧が返ります。
 
@@ -372,9 +372,9 @@ const superiors = await departments.superiorsOf([submitterId], { levels: 1, conn
 | `DepartmentName` | `id`、`mode?: 'name' \| 'path'` | id から部門名またはパスを表示。削除済みの部門には削除済みの表示が付きます。同じレンダリングサイクル内のリクエストはまとめられます |
 | `useMyDepartments()` | `{ data, loading }` を返す | 現在のユーザーの部門。主部門が先頭 |
 
-![部門管理ページの人選択ダイアログ（`data='management'`）。Everyone、Unassigned、部門ツリーから探せます。disabledUserIds で渡した人はグレー表示になり理由（ここでは Already in this department）が示され、下部に選択した人がまとめて表示されます](/assets/manual/foundation/departments/10-choose-people.png)
+![部門管理ページの人選択ダイアログ（`data='management'`）。Everyone、Unassigned、部門ツリーから探せます。disabledUserIds で渡した人はグレー表示になり理由（ここでは Already in this department）が示され、下部に選択した人がまとめて表示されます](https://static-docs.nocobase.com/v3/manual/foundation/departments/10-choose-people.png)
 
-![契約フォームの既定の業務用人選択ダイアログ（`data='business'`）「Choose reviewers」。左側には人数のない Everyone と部門ツリーがあり、Unassigned はありません。右上に Select all 20 があり、Alex Chen と Daniel Kim にチェックが入っています](/assets/manual/foundation/departments/20-business-people-picker.png)
+![契約フォームの既定の業務用人選択ダイアログ（`data='business'`）「Choose reviewers」。左側には人数のない Everyone と部門ツリーがあり、Unassigned はありません。右上に Select all 20 があり、Alex Chen と Daniel Kim にチェックが入っています](https://static-docs.nocobase.com/v3/manual/foundation/departments/20-business-people-picker.png)
 
 **埋め込みページ**：`DepartmentMembersPage` と `DepartmentJobTitlesPage` はパラメーターを取りません。コンポーネント内部で `department.read` / `manage` をチェックし、権限がない場合は権限なしの状態を表示します。
 
@@ -472,7 +472,7 @@ x-api-key: <制限付き API Key>
 
 `issues` の各項目は `{ sheet, row, column, value, code, params }` で、`code` には `REQUIRED`、`USER_NOT_FOUND`、`USER_NOT_ELIGIBLE`、`PATH_INVALID`、`PATH_DUPLICATED`、`PARENT_NOT_FOUND`、`DEPARTMENT_NOT_FOUND`、`DUPLICATE_ROW`、`KIND_INVALID`、`MULTIPLE_PRIMARY`、`JOB_TITLE_NAME_INVALID`、`JOB_TITLE_DISABLED`、`HEAD_INVALID`、`DATE_INVALID`、`PARENT_ROW_INVALID`、`REPORTING_CYCLE` があります。画面のエラー表はこれらのフィールドと 1 対 1 で対応します。
 
-![インポートパネルのエラー表。Sheet、Row、Column、Content、Problem の各列が、検証 API が返す issues のフィールドに対応しています](/assets/manual/foundation/departments-pro/03-import-errors.png)
+![インポートパネルのエラー表。Sheet、Row、Column、Content、Problem の各列が、検証 API が返す issues のフィールドに対応しています](https://static-docs.nocobase.com/v3/manual/foundation/departments-pro/03-import-errors.png)
 
 **完了の条件**：問題がある場合、検証 API は `valid: false` と問題の一覧を返し、データは変わりません。修正後にインポートを実行すると部門ツリーに新しい部門が表示され、`summary` は検証時と一致します。
 

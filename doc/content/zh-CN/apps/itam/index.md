@@ -5,10 +5,10 @@ description: NocoITAM 是基于 NocoBase 3 开发的开源 IT 资产管理系统
 
 <figure class="crm-banner itam-banner">
 <div class="cb-text">
-<img src="/assets/apps/itam/nocoitam-logo.svg" alt="NocoITAM" width="152" height="22">
+<img src="https://static-docs.nocobase.com/v3/apps/itam/nocoitam-logo.svg" alt="NocoITAM" width="152" height="22">
 <p><span>Agent 主动跟进，</span><span>IT 资产<b>井井有条</b></span></p>
 </div>
-<img class="cb-art" src="/assets/apps/itam/nocoitam-banner.svg" alt="" width="640" height="340">
+<img class="cb-art" src="https://static-docs.nocobase.com/v3/apps/itam/nocoitam-banner.svg" alt="" width="640" height="340">
 </figure>
 
 NocoITAM 是基于 NocoBase 3 开发的**开源 IT 资产管理系统**。它把设备、配件、耗材、组件和软件授权记在一本台账里，覆盖采购、到货入库、分配、借用、维修、盘点和报废，每条记录都保留完整历史。

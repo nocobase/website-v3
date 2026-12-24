@@ -5,7 +5,7 @@ description: WhatsApp Business の番号を NocoCRM に接続し、会話をリ�
 
 NocoCRM は WhatsApp Business の番号に届いたメッセージを受信し、各会話をリードまたは連絡先に関連付けます。チームは WhatsApp の 24 時間枠内に返信できます。Agent もフォローアップのときにこれらの会話を読みます。
 
-![WhatsApp のページ。返信待ちの会話を表示](/assets/apps/crm/ja-JP/whatsapp.webp)
+![WhatsApp のページ。返信待ちの会話を表示](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/whatsapp.webp)
 
 ## 番号を接続する
 
@@ -20,7 +20,7 @@ NocoCRM は WhatsApp Business の番号に届いたメッセージを受信し�
 
 複数の番号を接続できます。一覧には番号ごとの品質評価、メッセージの上限、最終配信が表示され、**確認** で接続をテストできます。**接続設定** タブの **処理状況** では、配信が正しく処理されているかを確認し、失敗した配信を再試行できます。会話がある番号は削除できません。テスト用の番号であれば、管理者が先に各会話のメニューで **会話を削除** を選び、そのあとで番号を削除できます。削除した会話は元に戻せないため、実際の顧客との会話には使わないでください。
 
-![システム設定の WhatsApp ページ。接続済みの番号を一覧表示](/assets/apps/crm/ja-JP/whatsapp-settings.webp)
+![システム設定の WhatsApp ページ。接続済みの番号を一覧表示](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/whatsapp-settings.webp)
 
 ## 会話をレコードに関連付ける
 
@@ -42,7 +42,7 @@ NocoCRM は WhatsApp Business の番号に届いたメッセージを受信し�
 
 リード、連絡先、会社、商談の **WhatsApp** タブには、その会話が表示されます。タブの数字はメッセージの件数です。連絡先が複数いる場合は、上部で切り替えます。**会話を開く** で会話を開いて返信できます。会話ごとにタイムラインに 1 行が記録され、1 回の会話は顧客との 1 回の接触として数えられます。
 
-![会社の WhatsApp タブ。連絡先 1 人との会話を表示](/assets/apps/crm/ja-JP/company-whatsapp.webp)
+![会社の WhatsApp タブ。連絡先 1 人との会話を表示](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/company-whatsapp.webp)
 
 顧客の最後のメッセージから 30 分後に、そのリードと、その顧客の進行中の商談がフォローアップされます。[リードのフォローアップ](lead-follow-up.md) と [商談のフォローアップ](opportunity-follow-up.md) を参照してください。フォローアップは直近 180 日間のメッセージを最大 30 件読みます。
 

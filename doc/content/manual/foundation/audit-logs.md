@@ -24,7 +24,7 @@ Authentication, users, permissions, API keys, config changes, schedules, notific
 
 ## Search, redacted snapshots, and Excel export
 
-![System settings › Audit logs filtering operations by time range, action, resource, actor type, and outcome](/assets/manual/foundation/audit-logs-list.webp)
+![System settings › Audit logs filtering operations by time range, action, resource, actor type, and outcome](https://static-docs.nocobase.com/v3/manual/foundation/audit-logs-list.webp)
 
 - **Filtering, before/after diff & request correlation**: Filter by time window, action, resource, outcome, actor type (recording both **actor and delegate** when an agent or API key acts on someone's behalf), user ID, IP, or request ID (up to `10,000` rows browsable in the list; narrow filters or export for older history). Open any row to inspect affected tables, keys, and **field-level before/after diffs**, and jump to every event sharing the same `requestId`.
 - **Automatic redaction**: Request/response bodies are off by default; when enabled, passwords, tokens, secrets, JWTs, and webhook credentials are redacted to `******` before storage (truncated past `16 KB`).

@@ -10,7 +10,7 @@ title: 既存外部アプリの連携
 
 **System settings → Deployment management → Application instances → External connections** で名前、URL、方式を登録します。SSO では実際のコールバック URL と対象システムの設定権限が必要です。
 
-![External application login を選ぶと、プラットフォーム SSO を設定せずにリンクを追加できます。](/assets/core/multi-app/hd-connect-external-application.png)
+![External application login を選ぶと、プラットフォーム SSO を設定せずにリンクを追加できます。](https://static-docs.nocobase.com/v3/core/multi-app/hd-connect-external-application.png)
 
 ## 独立した NocoBase アプリを接続する
 
@@ -56,7 +56,7 @@ Main への登録成功だけでは対象の設定完了を証明しません。
 
 URL やコールバックの編集が現行画面にない場合は、再接続と対象設定の変更を調整します。DB 記録を直接書き換えないでください。
 
-![接続したアプリのデプロイとログインは、引き続き接続先が管理します。](/assets/core/multi-app/hd-external-application.png)
+![接続したアプリのデプロイとログインは、引き続き接続先が管理します。](https://static-docs.nocobase.com/v3/core/multi-app/hd-external-application.png)
 
 ## 無効化と接続解除
 

@@ -24,7 +24,7 @@ minimumEdition: enterprise
 
 ## 検索・自動マスク・Excel エクスポート
 
-![System settings › Audit logs：期間・アクション・リソース・主体種別・結果で操作履歴を絞り込み](/assets/manual/foundation/audit-logs-list.webp)
+![System settings › Audit logs：期間・アクション・リソース・主体種別・結果で操作履歴を絞り込み](https://static-docs.nocobase.com/v3/manual/foundation/audit-logs-list.webp)
 
 - **複合検索・変更前後差分・同一リクエスト追跡**：期間・アクション・リソース・結果・主体種別（本人操作か Agent / API キーによる**代理操作**かも記録）・ユーザー ID・IP・リクエスト ID で絞り込み可能（画面閲覧上限は `10,000` 件、それ以前は条件を絞るかエクスポート）。詳細では対象テーブル・主キーと**フィールド単位の変更前後値**を確認でき、同一 `requestId` の全イベントをまとめて追跡できます。
 - **自動マスク済みスナップショット**：リクエスト／レスポンス本文は既定オフ。有効時もパスワード・トークン・秘密鍵・JWT・Webhook 認証情報を保存前に自動で `******` へマスクします（`16 KB` 超過時は切り詰め）。

@@ -23,7 +23,7 @@ metaDescription: プラットフォームが自動でバックアップするデ
 
 プラットフォームのバックアップは **System settings → Backup** で設定します。プラットフォームのデータベースとファイルをバックアップし、バージョンパッケージやテナントアプリのデータは含みません。
 
-![プラットフォームのバックアップ設定。毎日のバックアップの時刻、保持期間、保存先と、その下に最近のバックアップ。](/assets/core/multi-tenant/platform-settings-backup.png)
+![プラットフォームのバックアップ設定。毎日のバックアップの時刻、保持期間、保存先と、その下に最近のバックアップ。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-settings-backup.png)
 
 1. 運用担当者が、プラットフォームの `config.yml` の `platformBackup.disks` に、バックアップの保存を許可する保存先（`drive.disks` のプライベートディスク名）を列挙します。列挙するまで、設定ページで選べる保存先はありません。
 2. **Back up the platform every day** をオンにし、バックアップの時刻、保持期間（1〜365 日）、保存先を選んで保存します。業務時間外の早朝がおすすめです。
@@ -41,7 +41,7 @@ metaDescription: プラットフォームが自動でバックアップするデ
 
 テナントごとに時刻や保持期間を変えたい場合は、テナント詳細の **Backup & restore** タブで **Adjust policy** をクリックし、バックアップの時刻と保持期間（1〜365 日）を変更します。この設定はそのテナントだけに適用されます。保持期間を短くすると、期間を過ぎたバックアップはすぐに削除されます。あとでプラットフォームの共通ポリシーに戻すこともできます。
 
-![Backup & restore タブ。バックアップのポリシー、バックアップの一覧、最近の操作。](/assets/core/multi-tenant/platform-tenant-backup.png)
+![Backup & restore タブ。バックアップのポリシー、バックアップの一覧、最近の操作。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-backup.png)
 
 ### 今すぐバックアップと復元
 

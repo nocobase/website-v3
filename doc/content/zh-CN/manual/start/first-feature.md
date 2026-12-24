@@ -33,11 +33,11 @@ metaDescription: 用自然语言让 Coding Agent 在 NocoBase 应用中开发销
 
 1. 刷新应用，在左侧主菜单进入销售订单页面，确认列表展示、状态筛选、搜索、分公司筛选与新建订单流程正常可用。
 
-![左侧主菜单自动挂载销售订单页面，支持状态页签、搜索、分公司筛选与新建订单](/assets/manual/start/first-feature-orders-zh.webp)
+![左侧主菜单自动挂载销售订单页面，支持状态页签、搜索、分公司筛选与新建订单](https://static-docs.nocobase.com/v3/manual/start/first-feature-orders-zh.webp)
 
 2. 打开 **系统设置 › 数据库**，选中 `orders` 表，核对主键、订单号唯一约束、默认值（如状态默认为 `draft`、折扣默认为 `0`）与字段类型是否与方案一致。
 
-![在系统设置 › 数据库中核对 orders 表的逻辑定义、主键、唯一索引与默认值](/assets/manual/start/first-feature-db-zh.webp)
+![在系统设置 › 数据库中核对 orders 表的逻辑定义、主键、唯一索引与默认值](https://static-docs.nocobase.com/v3/manual/start/first-feature-db-zh.webp)
 
 ### 核对角色权限与行级数据范围
 
@@ -46,7 +46,7 @@ metaDescription: 用自然语言让 Coding Agent 在 NocoBase 应用中开发销
 - 在 **页面访问** 中确认已放行订单页面，未授权的系统设置页保持关闭；
 - 在 **业务操作** 中核对订单的 **查看** 范围为 **本人负责的记录**、**编辑** 跟随查看范围，且 **审批** 带有 **敏感操作** 标记并保持未勾选。
 
-![在角色与权限的业务操作页签中核对销售代表的订单权限与本人记录范围](/assets/manual/start/first-feature-roles-zh.webp)
+![在角色与权限的业务操作页签中核对销售代表的订单权限与本人记录范围](https://static-docs.nocobase.com/v3/manual/start/first-feature-roles-zh.webp)
 
 最后用一名销售代表账号实际登录验证：确认看不到 **系统设置**，订单列表只返回他本人负责的记录，且无法审批或越权访问他人订单。
 

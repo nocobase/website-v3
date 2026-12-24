@@ -17,7 +17,7 @@ metaDescription: 从版本详情或租户详情把已有租户升级到新版本
 1. 打开**应用与版本**，选中目标版本，切换到**租户**页签。页面按租户与该版本的关系分为四个带计数视图：**可升级**、**暂不能升级**（标出原因，如实例已手动停止或离线，并给出处理入口；处理好后会自动移到「可升级」）、**已在用**和**私有化**；已删除的租户不列出。
 2. 在「可升级」中勾选要升级的租户，点击**升级所选租户**打开升级抽屉。
 
-![版本详情的「租户」页签：按可升级、暂不能升级、已在用分类展示租户并勾选升级。](/assets/core/multi-tenant/platform-upgrade-tenants.png)
+![版本详情的「租户」页签：按可升级、暂不能升级、已在用分类展示租户并勾选升级。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-tenants.png)
 
 ### 从租户详情升级单个租户
 
@@ -25,7 +25,7 @@ metaDescription: 从版本详情或租户详情把已有租户升级到新版本
 
 在升级抽屉中核对目标租户、**升级前检查**和**更新说明**后，点击**开始升级**。平台会按顺序逐个升级，你可以不离开当前页面直接在抽屉里跟踪每个租户的进度并重试失败项；关闭抽屉也不会中断升级，进度和结果都保留在**升级记录**中。
 
-![升级抽屉：核对升级租户、升级前检查与更新说明后开始升级。](/assets/core/multi-tenant/platform-upgrade-sheet.png)
+![升级抽屉：核对升级租户、升级前检查与更新说明后开始升级。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-sheet.png)
 
 > [!NOTE]
 > 新的升级不再提供「分批升级计划」；此前已创建且尚未结束的分批计划仍会在版本详情中保留，直到手动关闭。
@@ -46,7 +46,7 @@ metaDescription: 从版本详情或租户详情把已有租户升级到新版本
 
 除了在升级抽屉里实时查看，也可以在**应用与版本**的「升级记录」页签查看每次升级的进度、耗时、每个租户的结果、完整日志和回滚入口。
 
-![升级记录：每个租户的结果、耗时，以及日志和回滚入口。](/assets/core/multi-tenant/platform-upgrade-record.png)
+![升级记录：每个租户的结果、耗时，以及日志和回滚入口。](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-upgrade-record.png)
 
 ## 失败与回滚
 

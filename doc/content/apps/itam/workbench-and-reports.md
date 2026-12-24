@@ -7,7 +7,7 @@ description: "See the risks that need attention and the team's pending work on t
 
 The **Workbench** is the first page you see after signing in, and answers "what needs doing now". [Needs attention](#needs-attention) is at the top of the page, with your to-dos below it in columns by type of work:
 
-![The Workbench, with Needs attention at the top and to-dos in columns by type below](/assets/apps/itam/workbench.webp)
+![The Workbench, with Needs attention at the top and to-dos in columns by type below](https://static-docs.nocobase.com/v3/apps/itam/workbench.webp)
 
 | Column | Contents |
 | --- | --- |

@@ -25,7 +25,7 @@ Beyond the in-app [Business agents](business-agents.md), teams can connect a run
 
 Configure the global switch, read-only protection, and module allowlist under **System settings › AI › MCP**:
 
-![System settings › AI › MCP access page with callouts for master switch and read-only mode, MCP endpoint and setup guide, and module access with action previews](/assets/manual/foundation/ai-mcp.webp)
+![System settings › AI › MCP access page with callouts for master switch and read-only mode, MCP endpoint and setup guide, and module access with action previews](https://static-docs.nocobase.com/v3/manual/foundation/ai-mcp.webp)
 
 1. **Master switch & read-only mode**: Off by default (`/main/api/mcp` returns `404` while disabled)—pick your allowed modules first, then enable. Turning on **Read-only operations only** blocks all write actions server-side, ideal for analytics or initial rollout.
 2. **MCP endpoint & setup guide**: Exposes three dynamic meta-tools (`list_modules`, `list_actions`, `invoke_action`) over stateless Streamable HTTP. Click **Setup guide** (or open from the account menu) to copy the endpoint and ready-made snippets for **Claude Code, Cursor, Codex, OpenCode**, or a universal agent prompt.

@@ -5,7 +5,7 @@ description: NocoSupport 的工单视图、筛选和排序，五个工单状态�
 
 工单是 NocoSupport 的中心：客户从任何渠道发来的问题都成为一张工单，之后的往来、备注、任务和审批都挂在它上面。处理一张工单见[处理工单](ticket-page.md)。
 
-![工单列表，右侧打开了一张工单，时间线上有分诊的改动、调查备注和摘要](/assets/apps/support/zh-CN/tickets.webp)
+![工单列表，右侧打开了一张工单，时间线上有分诊的改动、调查备注和摘要](https://static-docs.nocobase.com/v3/apps/support/zh-CN/tickets.webp)
 
 ## 工单视图
 

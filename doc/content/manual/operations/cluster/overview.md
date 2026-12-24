@@ -23,7 +23,7 @@ Enterprise applications preinstall and enable **Cluster readiness** (`@nocobase/
 
 ### Readiness summary and leveled checks
 
-![Cluster readiness overview with callouts for readiness verdict and progress, shared services/sync/ID snapshots, and severity-filtered checks with config fixes](/assets/manual/operations/cluster-readiness-overview-annotated.webp)
+![Cluster readiness overview with callouts for readiness verdict and progress, shared services/sync/ID snapshots, and severity-filtered checks with config fixes](https://static-docs.nocobase.com/v3/manual/operations/cluster-readiness-overview-annotated.webp)
 
 1. **Readiness verdict and progress**: Summarizes whether the application is ready, mostly ready with items to confirm, or blocked, alongside counts for **Must fix**, **To confirm**, and **Passed**.
 2. **Environment snapshot cards**: Surface shared services, configuration sync, and ID generation state at a glance with one-click detail drawers.
@@ -33,7 +33,7 @@ Enterprise applications preinstall and enable **Cluster readiness** (`@nocobase/
 
 Three **Environment snapshot** cards below the summary highlight core runtime state and open detailed drawers:
 
-![Core shared services drawer expanded on Caching, showing its active adapter, usage, required Enterprise Redis plugin, and a copyable config.yml snippet](/assets/manual/operations/cluster-readiness-services.webp)
+![Core shared services drawer expanded on Caching, showing its active adapter, usage, required Enterprise Redis plugin, and a copyable config.yml snippet](https://static-docs.nocobase.com/v3/manual/operations/cluster-readiness-services.webp)
 
 - **Shared services details**: Opens a side sheet listing Caching, Concurrency locks, Background jobs, Queue, Realtime messages (and Message broker when active) with each active adapter, configuration source, usage, required Enterprise package, and a copyable `config.yml` switch snippet.
 - **Configuration sync details**: Displays `config.store.type`, `config.notifier.adapter`, current configuration revision, and online node health (lagging revisions, error counts, or deployment/environment layer divergence).

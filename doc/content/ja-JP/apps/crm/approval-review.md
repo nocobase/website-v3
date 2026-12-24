@@ -5,7 +5,7 @@ description: 承認レビュー Agent は、承認申請を承認基準に照ら
 
 承認申請が提出されると、承認レビュー Agent はそれを承認基準に照らして分析し、承認者のための推奨を書きます。推奨を見られるのは申請を受け取った承認者だけで、申請者にも、承認者でない管理者にも表示されません。推奨は承認者の [判断待ち](inbox.md) でも対応を待ちます。
 
-![承認者向けの承認レビューのカードが付いた承認申請](/assets/apps/crm/ja-JP/approval-detail.webp)
+![承認者向けの承認レビューのカードが付いた承認申請](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/approval-detail.webp)
 
 ## 実行のタイミング
 

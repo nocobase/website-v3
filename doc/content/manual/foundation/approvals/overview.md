@@ -5,7 +5,7 @@ metaDescription: "Overview of NocoBase 3 Approvals (Community and Pro): visual d
 
 NocoBase 3 includes built-in enterprise **Approvals**: self-contained forms linked to your business data, dynamic routing by organization structure and business rules, server-enforced per-step field permissions, and versioned releases—publishing a new version does not affect requests already in progress.
 
-![Settings › Approvals designer showing the active version, Ask Agent, Simulate submission, discount-based branches, and step reviewer configuration](/assets/manual/foundation/approvals-designer.webp)
+![Settings › Approvals designer showing the active version, Ask Agent, Simulate submission, discount-based branches, and step reviewer configuration](https://static-docs.nocobase.com/v3/manual/foundation/approvals-designer.webp)
 
 ## Three ways to build and ship approvals
 

@@ -39,7 +39,7 @@ export default [appRoutes, appendedRoutes, projectRoutes, systemSettingsRoutes];
 
 在示例首页打开 **Project list**，可以看到已注册的页面和菜单入口。页面中的 `authz` 要求项目访问权限，示例管理员拥有这一权限。
 
-![项目列表：静态页面、默认组件导出与菜单入口](/assets/core/developing-apps/pages-routes-and-navigation/projects.png)
+![项目列表：静态页面、默认组件导出与菜单入口](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/projects.png)
 
 [查看源码][routes]
 
@@ -59,7 +59,7 @@ componentLoader: () =>
 
 加载器不接收路由参数，也不是数据请求函数。参数在组件中读取，数据请求见[数据请求与状态管理](data-requests-and-state.md)；不要直接从加载器返回 JSX 元素。
 
-![通过命名导出加载的独立项目页面](/assets/core/developing-apps/pages-routes-and-navigation/standalone.png)
+![通过命名导出加载的独立项目页面](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/standalone.png)
 
 [查看源码][workspace]
 
@@ -91,7 +91,7 @@ const project = projects.find((item) => item.id === projectId);
 
 参数值是字符串，子页面也可以读取父级参数。打开 `/projects/p100` 会找到 Harbor launch；打开 `/projects/missing` 则显示记录不存在的提示。模板负责路由匹配，记录查找和缺失记录提示由页面实现。
 
-![未知项目显示明确的缺失记录提示](/assets/core/developing-apps/pages-routes-and-navigation/missing.png)
+![未知项目显示明确的缺失记录提示](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/missing.png)
 
 [查看源码][detail]
 
@@ -123,7 +123,7 @@ const query = search.get('q') ?? '';
 
 `RecordLink` 封装 React Router 的 [`Link`](https://reactrouter.com/api/components/Link)。这里的相对路径 `p100` 追加到列表路径；查询参数需要显式传递，不会因父子路由自动保留。列表用 `q` 过滤演示记录；`setSearch(next, { replace: true })` 避免每次输入都增加一条浏览器历史。
 
-![查询参数 q 控制列表搜索，详情链接保留当前条件](/assets/core/developing-apps/pages-routes-and-navigation/filtered.png)
+![查询参数 q 控制列表搜索，详情链接保留当前条件](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/filtered.png)
 
 [查看源码][list]
 
@@ -208,8 +208,8 @@ if (matchPath({ path: parent.pathname, end: true }, location.pathname)) {
 
 `Navigate replace` 不额外保留一次父页面历史；`end: true` 避免直接打开 Owners 时又被跳回 Summary。页签由 `NavLink` 提供当前项状态，`Outlet` 显示选中的内容。两个子页面继承报表页面的权限。
 
-![父地址默认进入 Summary 页签](/assets/core/developing-apps/pages-routes-and-navigation/summary.png)
-![直接访问 Owners 保留该页签，父页面导航仍然显示](/assets/core/developing-apps/pages-routes-and-navigation/owners.png)
+![父地址默认进入 Summary 页签](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/summary.png)
+![直接访问 Owners 保留该页签，父页面导航仍然显示](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/owners.png)
 
 [查看源码][reports]
 
@@ -234,7 +234,7 @@ export default function ProjectWorkspace() {
 
 这个工作区仍通过列表的 `Outlet` 渲染。标题和面包屑中的项目名称来自记录，面包屑配置见[静态与动态面包屑](#静态与动态面包屑)。
 
-![RouteChildPage 覆盖列表内容，保留应用导航](/assets/core/developing-apps/pages-routes-and-navigation/workspace.png)
+![RouteChildPage 覆盖列表内容，保留应用导航](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/workspace.png)
 
 [查看源码][workspace]
 
@@ -257,7 +257,7 @@ const { listSearch } = useOutletContext<{ listSearch: string }>();
 
 从筛选后的列表点击项目，会在列表上打开抽屉。直接访问或刷新 `/projects/p100?q=Harbor` 也能恢复这个页面状态。
 
-![项目详情抽屉保留后方的筛选列表](/assets/core/developing-apps/pages-routes-and-navigation/drawer.png)
+![项目详情抽屉保留后方的筛选列表](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/drawer.png)
 
 点击抽屉中的 **Prepare launch checklist**，进入 `/projects/p100/tasks/t200?q=Harbor`。[task.tsx][task] 同时读取父级和自身的参数，再用 `RouteDialog` 显示任务：
 
@@ -272,7 +272,7 @@ const { projectId, taskId } = useParams();
 
 详情抽屉里的第二个 `Outlet` 用来渲染任务弹窗，不能省略。点击 **Back to project** 仅关闭最内层弹窗，仍停留在项目抽屉；再次关闭抽屉才回到列表。
 
-![任务弹窗叠加在项目抽屉上，两个路径参数同时生效](/assets/core/developing-apps/pages-routes-and-navigation/task.png)
+![任务弹窗叠加在项目抽屉上，两个路径参数同时生效](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/task.png)
 
 [查看详情源码][detail] · [查看任务源码][task]
 
@@ -282,8 +282,8 @@ const { projectId, taskId } = useParams();
 
 以草稿弹窗为例：从 `/projects?q=Harbor` 点击 **New draft**，进入 `/projects/new?q=Harbor`。输入名称并点击 **Preview draft** 后看到预览；点击 **Finish preview** 返回 `/projects?q=Harbor`，搜索条件保持不变。这些操作不会创建项目。
 
-![静态 new 子路由打开草稿表单](/assets/core/developing-apps/pages-routes-and-navigation/draft.png)
-![草稿预览及完成后关闭的操作](/assets/core/developing-apps/pages-routes-and-navigation/draft-preview.png)
+![静态 new 子路由打开草稿表单](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/draft.png)
+![草稿预览及完成后关闭的操作](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/draft-preview.png)
 
 [完整表单][draft]通过 `useRouteOverlay()` 获得 `close()`，由弹窗内部的按钮调用：
 
@@ -345,7 +345,7 @@ useEffect(() => () => pendingDecisionRef.current?.resolve(false), []);
 
 完整实现还在 `beforeunload` 中处理刷新和离开站点，由浏览器显示原生提示；应用不能控制那段提示文字。这个能力应与导航守卫分开处理。
 
-![异步导航守卫等待用户选择保留或丢弃草稿](/assets/core/developing-apps/pages-routes-and-navigation/guard.png)
+![异步导航守卫等待用户选择保留或丢弃草稿](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/guard.png)
 
 [查看源码][draft]
 
@@ -394,7 +394,7 @@ useEffect(() => () => pendingDecisionRef.current?.resolve(false), []);
 
 `title` 是标题或翻译 key；`icon` 传入 Lucide 等 React 图标组件，不能传字符串或 JSX；`order` 是有限数值，默认 `0`，同级从小到大排序。分组标题不显示图标。打开嵌套任务时，侧边栏仍选中 Project list；不可访问的页面及空分组按权限隐藏。
 
-![无路径分组与带前缀分组，以及追加到 Insights 下的页面](/assets/core/developing-apps/pages-routes-and-navigation/navigation.png)
+![无路径分组与带前缀分组，以及追加到 Insights 下的页面](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/navigation.png)
 
 [查看源码][routes]
 
@@ -444,9 +444,9 @@ usePageBreadcrumb(
 | `guest` | 在未登录窗口打开 `/welcome` | 显示访客欢迎页；已登录访问者被引导离开 |
 | `optional` | 在登录或未登录窗口打开 `/public-projects` | 两种身份均可打开，使用独立布局 |
 
-![required 路由将未登录访问者带到登录页](/assets/core/developing-apps/pages-routes-and-navigation/login.png)
-![guest 路由在未登录时显示欢迎页](/assets/core/developing-apps/pages-routes-and-navigation/guest.png)
-![optional 路由可在未登录时访问，使用独立布局](/assets/core/developing-apps/pages-routes-and-navigation/public.png)
+![required 路由将未登录访问者带到登录页](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/login.png)
+![guest 路由在未登录时显示欢迎页](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/guest.png)
+![optional 路由可在未登录时访问，使用独立布局](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/public.png)
 
 最外层省略 `auth` 时默认 `required`，子层继承且不能改变为另一种值。`auth` 只处理登录要求，不授予页面权限。
 
@@ -476,13 +476,13 @@ usePageBreadcrumb(
 - 可以打开报表，因为它使用 `skip`，但仍需满足 `auth: 'required'`。
 - 看不到管理员菜单，直接访问 `/admin-notes/child` 仍被拒绝。虽然子页面写了 `skip`，父页面的 `unrestricted` 检查不会被绕过。
 
-![只具有项目访问权限的用户：列表可用，新建和管理员入口隐藏](/assets/core/developing-apps/pages-routes-and-navigation/viewer.png)
-![已有项目访问权限仍不足以打开新建草稿](/assets/core/developing-apps/pages-routes-and-navigation/draft-denied.png)
-![子页面的 skip 不能绕过父页面的 unrestricted 检查](/assets/core/developing-apps/pages-routes-and-navigation/admin-denied.png)
+![只具有项目访问权限的用户：列表可用，新建和管理员入口隐藏](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/viewer.png)
+![已有项目访问权限仍不足以打开新建草稿](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/draft-denied.png)
+![子页面的 skip 不能绕过父页面的 unrestricted 检查](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/admin-denied.png)
 
 使用管理员账号打开 **Administrator notes → Open child page** 可以看到父子页面。`unrestricted` 表示只允许具有无限制权限的身份，并非所有已登录用户。
 
-![具有无限制权限的账号可以进入管理员父子页面](/assets/core/developing-apps/pages-routes-and-navigation/admin.png)
+![具有无限制权限的账号可以进入管理员父子页面](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/admin.png)
 
 没有祖先页面可继承且省略 `authz` 时，`required` 页面默认 `unrestricted`，`guest` 和 `optional` 默认 `skip`。因此，每棵页面树的首个页面应显式声明权限。纯分组不能声明 `authz`。
 
@@ -511,7 +511,7 @@ export const appendedRoutes = defineAppRoutes([
 
 [client/routes.ts][collection] 故意先收集 `appendedRoutes`、后收集 `projectRoutes`，演示目标分组可以后声明。真实项目可以将这些声明放在不同文件，再汇总为一层数组。
 
-![同包贡献追加的页面出现在 Insights 分组中](/assets/core/developing-apps/pages-routes-and-navigation/exports.png)
+![同包贡献追加的页面出现在 Insights 分组中](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/exports.png)
 
 [reporting-plugin.ts][plugin] 是保存在应用中的客户端贡献工厂，用 `@example/project-reporting` 演示插件命名空间，不是需要另行安装的 npm 包。跨包挂载使用 `包名:分组名`：
 
@@ -529,7 +529,7 @@ export const appendedRoutes = defineAppRoutes([
 
 这个条目挂载到应用的 `reportsGroup` 后，地址为 `/reports/snapshot`，路由和翻译命名空间仍属于插件。示例为该命名空间注册了两种语言资源。默认配置启用了[组件覆盖](#替换页面组件)；临时将 `client/route-overrides.ts` 中的覆盖数组改为 `[]`，即可看到图中的原始页面，查看后恢复。
 
-![插件提供的原始报表快照页面；截图时暂时清空组件覆盖配置](/assets/core/developing-apps/pages-routes-and-navigation/plugin-original.png)
+![插件提供的原始报表快照页面；截图时暂时清空组件覆盖配置](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/plugin-original.png)
 
 `parent` 只能出现在贡献的根条目，目标必须是分组，不能是页面。目标不存在、循环引用，或把它写进已有 `children` 都会报错。页面子路由应使用 `children`。同级按 `navigation.order` 排序，同值时保留原子项，再按贡献顺序追加。
 
@@ -562,7 +562,7 @@ reportingPlugin({ enabled: true }),
 
 `routes(options)` 是注册阶段同步函数，可返回一个贡献或一层贡献数组；它不会随着 React 状态或登录用户变化重新生成。禁用时返回空定义。体验关闭状态时，将 `enabled` 改为 `false`，同时将[组件覆盖](#替换页面组件)中的覆盖数组改为 `[]`，避免覆盖不存在的路由；验证后恢复两处配置。隔离测试也覆盖这个开关。
 
-![禁用报表贡献后，Insights 中不再显示 Reporting snapshot](/assets/core/developing-apps/pages-routes-and-navigation/plugin-disabled.png)
+![禁用报表贡献后，Insights 中不再显示 Reporting snapshot](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/plugin-disabled.png)
 
 [查看源码][plugin]
 
@@ -592,7 +592,7 @@ const appRuntime = defineAppRuntime({
 
 `route-overrides.ts` 不会被自动发现，必须显式传给 `defineAppRuntime()`。覆盖保留原来的路径、权限、菜单、所属包及子路由；组件仍在原包的翻译命名空间下运行。`componentEntry` 记录组件源码入口，`componentLoader` 实际加载组件。
 
-![应用覆盖后的报表快照：菜单和地址不变，正文来自自定义组件](/assets/core/developing-apps/pages-routes-and-navigation/plugin-custom.png)
+![应用覆盖后的报表快照：菜单和地址不变，正文来自自定义组件](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/plugin-custom.png)
 
 暂时将覆盖数组改为 `[]` 可查看原组件，恢复后再次看到自定义内容。目标必须是已注册页面，不能是分组，也不能重复覆盖同一 ID。不要重新注册相同路径来替换组件。
 
@@ -616,12 +616,12 @@ const appRuntime = defineAppRuntime({
 }
 ```
 
-![组件加载期间显示模板的加载状态](/assets/core/developing-apps/pages-routes-and-navigation/loading.png)
-![组件加载成功后显示页面内容](/assets/core/developing-apps/pages-routes-and-navigation/loaded.png)
+![组件加载期间显示模板的加载状态](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/loading.png)
+![组件加载成功后显示页面内容](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/loaded.png)
 
 **Try a page error** 打开 `/route-status/error`，对应组件故意抛出异常，触发 [ClientRoute][client-route] 的错误界面。生产页面不应保留这种演示异常；修复组件或网络问题后重新加载。加载器的 Promise 拒绝也会进入同一错误界面。
 
-![页面组件抛出异常时，模板显示错误和重载入口](/assets/core/developing-apps/pages-routes-and-navigation/error.png)
+![页面组件抛出异常时，模板显示错误和重载入口](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/error.png)
 
 [查看加载器源码][routes] · [查看模板错误处理源码][client-route]
 
@@ -629,7 +629,7 @@ const appRuntime = defineAppRuntime({
 
 **Try an unknown address** 打开未注册的 `/unknown-example`，当前模板的 [app-router.tsx][app-router] 会重定向到首页。这是应用模板的兜底行为，不能在 `defineAppRoutes()` 中增加 `path: '*'`。
 
-![未知地址被模板重定向到示例首页](/assets/core/developing-apps/pages-routes-and-navigation/unknown.png)
+![未知地址被模板重定向到示例首页](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/unknown.png)
 
 [查看源码][app-router]
 
@@ -685,7 +685,7 @@ SQLite 是本例的演示和验证选择，不需要额外数据库服务，并�
 
 首页提供各个 Demo 的入口。项目和任务是公开的虚构数据；“新建草稿”只演示路由与表单状态，不保存业务记录。用户、角色和登录使用应用真实的 SQLite 数据库。
 
-![示例首页提供各个路由 Demo 的入口](/assets/core/developing-apps/pages-routes-and-navigation/home.png)
+![示例首页提供各个路由 Demo 的入口](https://static-docs.nocobase.com/v3/core/developing-apps/pages-routes-and-navigation/home.png)
 
 ### 示例验证
 

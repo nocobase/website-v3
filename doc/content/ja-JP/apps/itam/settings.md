@@ -7,7 +7,7 @@ description: 管理者向けの NocoITAM の業務設定：通貨、タイムゾ
 
 ## 一般
 
-![業務設定の一般タブ](/assets/apps/itam/ja-JP/settings.webp)
+![業務設定の一般タブ](https://static-docs.nocobase.com/v3/apps/itam/ja-JP/settings.webp)
 
 | 設定 | 役割 |
 | --- | --- |

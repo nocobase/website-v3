@@ -7,7 +7,7 @@ metaDescription: "NocoBase 3 で 9 種のクラウド・ローカル LLM プロ�
 
 - **管理者画面**：**システム設定 › AI › モデルサービス**（`/main/settings/models`）
 
-![システム設定 › AI › モデルサービス一覧：OpenAI、Anthropic、Google Gemini、DeepSeek、社内 Ollama、OpenAI 互換 vLLM のモデル構成と有効状態を表示](/assets/manual/foundation/ai-models.webp)
+![システム設定 › AI › モデルサービス一覧：OpenAI、Anthropic、Google Gemini、DeepSeek、社内 Ollama、OpenAI 互換 vLLM のモデル構成と有効状態を表示](https://static-docs.nocobase.com/v3/manual/foundation/ai-models.webp)
 
 ## 対応プロバイダーと 3 種類のモデル
 

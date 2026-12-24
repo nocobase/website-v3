@@ -17,7 +17,7 @@ The home page also shows the company's **Support services** and the dates they a
 
 Customers see simpler statuses than your team does: **In progress**, **Waiting for you**, **Resolved** and **Closed**; see [Statuses](tickets.md#statuses). Internal notes, owners and SLA are not shown to customers.
 
-![The customer portal, where a customer sees their tickets, the services they bought and ticket counts](/assets/apps/support/portal.webp)
+![The customer portal, where a customer sees their tickets, the services they bought and ticket counts](https://static-docs.nocobase.com/v3/apps/support/portal.webp)
 
 ## Give contacts sign-in
 

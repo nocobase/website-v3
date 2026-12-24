@@ -10,7 +10,7 @@ metaDescription: "サーバー・VM・ローカル端末の nocobase-runner を�
 - **管理者画面**：**システム設定 › AI › ランタイム**（`/main/settings/runtimes`）
 - **個人ランタイム**：ログイン済みメンバーは管理権限なしで **個人設定 › Agent**（`/main/me/agent`）から自分の端末を接続できます。
 
-![システム設定 › AI › ランタイム一覧：共有サーバーと個人端末の稼働状態、同時実行数、ログイン済みコーディングツール、共有範囲、バージョンを表示](/assets/manual/foundation/ai-runtimes.webp)
+![システム設定 › AI › ランタイム一覧：共有サーバーと個人端末の稼働状態、同時実行数、ログイン済みコーディングツール、共有範囲、バージョンを表示](https://static-docs.nocobase.com/v3/manual/foundation/ai-runtimes.webp)
 
 ## 対応ツールと利用範囲
 

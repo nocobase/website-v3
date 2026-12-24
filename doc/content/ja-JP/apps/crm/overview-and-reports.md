@@ -7,7 +7,7 @@ description: NocoCRM のホームで対応が必要なことを確認し、レ�
 
 **ホーム** は最初に表示されるページです。[営業エキスパート](assistant.md) に質問する入力欄と、あなたのデータから生成された最大 3 つのおすすめの質問、そしてエキスパートとの **最近の会話** があります。
 
-![質問の入力欄、最近の会話、要注意があるホーム](/assets/apps/crm/ja-JP/overview.webp)
+![質問の入力欄、最近の会話、要注意があるホーム](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/overview.webp)
 
 **要注意** は、あなたが閲覧できるレコードのうち、対応が遅れているものを集計します。
 
@@ -29,7 +29,7 @@ description: NocoCRM のホームで対応が必要なことを確認し、レ�
 
 **レポート** は各種の数値を集計します。自分のレコード（**自分**）とチーム全体のレコード（**すべて**）を切り替えて確認できます。
 
-![主要指標、営業実績、商談ファネルが表示されたレポート](/assets/apps/crm/ja-JP/reports.webp)
+![主要指標、営業実績、商談ファネルが表示されたレポート](https://static-docs.nocobase.com/v3/apps/crm/ja-JP/reports.webp)
 
 | セクション | 内容 |
 | --- | --- |

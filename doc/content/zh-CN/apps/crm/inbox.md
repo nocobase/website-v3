@@ -9,7 +9,7 @@ Agent 在后台做完的工作，在**待决定**中等你处理；与你有关�
 
 菜单中**待决定**旁边的数字，是等你处理的建议数。
 
-![待决定页面，左侧是建议列表，右侧打开了一条商机跟进](/assets/apps/crm/zh-CN/decisions.webp)
+![待决定页面，左侧是建议列表，右侧打开了一条商机跟进](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/decisions.webp)
 
 **未处理**列出：
 

@@ -10,7 +10,7 @@ NocoBase 3 内置独立的 **知识库** 模块，把企业制度、操作手册
 
 ## 工作区与多空间
 
-![知识库工作区主界面，标注搜索与待审阅队列、多空间目录与受限锁、Markdown 正文与版本已核实标记](/assets/manual/foundation/knowledge-workspace-annotated-zh.webp)
+![知识库工作区主界面，标注搜索与待审阅队列、多空间目录与受限锁、Markdown 正文与版本已核实标记](https://static-docs.nocobase.com/v3/manual/foundation/knowledge-workspace-annotated-zh.webp)
 
 1. **快捷搜索与待审阅队列**：按 `⌘K` / `Ctrl+K` 跨空间全文检索；编辑者直接从 **待审阅** 处理成员或 Agent 提交的变更提议。
 2. **多空间与空间继承**：按公司、部门、项目或客户划分独立空间，支持文件夹、Markdown 文档与上传文件（最多 4 层）。业务空间可声明**继承**公司公共空间，公共文档以只读方式一并展示并参与检索，避免多处复制维护；收窄权限的节点会显示锁图标。
@@ -21,7 +21,7 @@ NocoBase 3 内置独立的 **知识库** 模块，把企业制度、操作手册
 - **文件托管与自动文本提取**：直接拖拽上传资料（通过[文件存储](file-storage.md)托管，默认单文件上限 `100 MiB`），后台自动提取 **PDF、DOCX/DOC、XLSX/XLS/XLSM、CSV、PPTX、TXT、MD、JSON** 正文供搜索和 Agent 读取；图片和纯扫描件不做 OCR，按原样保存供有权限成员预览或下载。
 - **先提议、再审阅**：无编辑权的成员或代表其工作的 Agent 可提交 **新建文档**、**修改正文/替换文件** 或 **确认内容仍有效** 三类提议并说明理由。编辑者可在差异视图中核对改动后 **接受**（自动生成新版本）或 **拒绝**；若原文档在期间已被他人修改，系统会提示版本已漂移，避免误覆盖最新正文。
 
-![知识库变更提议审阅界面，展示增删行差异对比与底部意见、拒绝、接受操作栏](/assets/manual/foundation/knowledge-proposal-zh.webp)
+![知识库变更提议审阅界面，展示增删行差异对比与底部意见、拒绝、接受操作栏](https://static-docs.nocobase.com/v3/manual/foundation/knowledge-proposal-zh.webp)
 
 ## 全文检索与语义索引
 

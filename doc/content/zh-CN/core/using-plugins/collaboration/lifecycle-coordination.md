@@ -47,7 +47,7 @@ minimumEdition: professional
 
 插件本身不提供界面；下面截图来自配套示例插件在宿主应用中组合的采购协同详情页，展示“法务审核已完成执行、财务审核仍在进行、主采购单处于等待汇聚状态”的执行轨迹图与轮次信息。
 
-![示例应用中的采购协同执行轨迹图与分支状态](/assets/core/lifecycle-coordination/coordination-execution.png)
+![示例应用中的采购协同执行轨迹图与分支状态](https://static-docs.nocobase.com/v3/core/lifecycle-coordination/coordination-execution.png)
 
 ### 示例：多级父子流程与撤回取消
 

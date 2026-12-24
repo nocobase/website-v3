@@ -7,7 +7,7 @@ metaDescription: "NocoBase UI Library と既定テンプレートの関係を解
 
 - **オンラインプレビュー**：**[ui.nocobase.com](https://ui.nocobase.com/)** でデスクトップ・タブレット・モバイル幅やライト／ダークテーマを切り替えながら全コンポーネントを操作確認できます。
 
-![NocoBase UI Library プレビュー画面：左側に業務コンポーネント分類、上部にインストールコマンドとマルチデバイス切替を表示](/assets/manual/foundation/ui-library-overview.webp)
+![NocoBase UI Library プレビュー画面：左側に業務コンポーネント分類、上部にインストールコマンドとマルチデバイス切替を表示](https://static-docs.nocobase.com/v3/manual/foundation/ui-library-overview.webp)
 
 ## 既定テンプレートとの関係
 
@@ -18,7 +18,7 @@ metaDescription: "NocoBase UI Library と既定テンプレートの関係を解
 - **基本部品とテーマ変数**：shadcn 基本コンポーネントと、[外観](appearance.md)に連動するライト／ダークテーマ変数。
 - **設定済み Registry と MCP**：公式 `@nocobase` Registry、Skills、shadcn MCP サーバーが設定済みのため、Coding Agent がそのまま追加ブロックを検索・導入できます。
 
-![既定テンプレートと NocoBase UI コンポーネントで組み立てた販売注文ページ。ナビゲーション、フィルター、テーブル、ステータスバッジを統合](/assets/manual/start/first-feature-orders.webp)
+![既定テンプレートと NocoBase UI コンポーネントで組み立てた販売注文ページ。ナビゲーション、フィルター、テーブル、ステータスバッジを統合](https://static-docs.nocobase.com/v3/manual/start/first-feature-orders.webp)
 
 外枠も部品もすべて自プロジェクト内のソースコードなので、既定レイアウトに縛られることはありません。上段ナビへの変更や HTML プロトタイプからの再構築も Coding Agent に依頼できます。
 

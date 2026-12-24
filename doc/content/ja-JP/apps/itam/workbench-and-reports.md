@@ -7,7 +7,7 @@ description: NocoITAM のワークベンチで注意すべきリスクとチー�
 
 **ワークベンチ** はログイン後に最初に表示されるページで、「今何をすべきか」に答えます。ページの上部には [要注意](#要注意) があり、その下に ToDo が作業の種類ごとの列で並びます。
 
-![ワークベンチ。上に要注意、下に種類ごとの列に分かれた ToDo](/assets/apps/itam/ja-JP/workbench.webp)
+![ワークベンチ。上に要注意、下に種類ごとの列に分かれた ToDo](https://static-docs.nocobase.com/v3/apps/itam/ja-JP/workbench.webp)
 
 | 列 | 内容 |
 | --- | --- |

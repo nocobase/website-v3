@@ -11,7 +11,7 @@ description: 公司信号 Agent 每天联网查看客户公司的新动态，记
 
 公司详情中的**信号**卡片显示最新的信号，**查看全部**打开完整列表。不相关的信号可以**忽略**，忽略后不会再出现。
 
-![公司页面，包含公司介绍、动态和详情，其中有信号卡片](/assets/apps/crm/zh-CN/company-detail.webp)
+![公司页面，包含公司介绍、动态和详情，其中有信号卡片](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/company-detail.webp)
 
 新信号会写进公司的动态，并通知公司负责人及其进行中商机的负责人。信号不会修改公司的字段。[商机跟进](opportunity-follow-up.md)开启**每日巡检**后，除扩张招聘外，新信号会让下一次巡检跟进这家公司进行中的商机。
 

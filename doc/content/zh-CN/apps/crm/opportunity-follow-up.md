@@ -5,7 +5,7 @@ description: 商机跟进 Agent 查看商机并建议下一步，核对条款并
 
 商机跟进 Agent 会读取一个商机的全部内容：字段、公司、联系人、任务、评论、审批、邮件和 WhatsApp 消息，然后建议下一步。它还会读取该公司近 30 天的[公司信号](company-signals.md)。它不会自行修改任何内容；建议以卡片的形式出现在商机的动态中，并在负责人的[待决定](inbox.md)中等待处理。
 
-![一张商机跟进卡片，包含建议、条款和下一步](/assets/apps/crm/zh-CN/opportunity-detail.webp)
+![一张商机跟进卡片，包含建议、条款和下一步](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/opportunity-detail.webp)
 
 ## 何时运行
 

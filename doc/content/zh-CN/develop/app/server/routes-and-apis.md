@@ -102,7 +102,7 @@ export default defineRootRoutes<Application>((app) => {
 
 `publicProductPolicy` 仅允许读取 `published: true` 的商品及指定字段，并禁止写入。访问 `<应用入口>/catalog`，初始数据中仅显示 **Canvas Backpack** 和 **Desk Lamp**，未发布的 **Travel Mug** 保持隐藏。
 
-![服务端返回的商品目录，仅显示两件已发布商品，并提供应用、API 文档和 CSV 下载入口](/assets/core/developing-apps/apis-and-services/catalog-web.png)
+![服务端返回的商品目录，仅显示两件已发布商品，并提供应用、API 文档和 CSV 下载入口](https://static-docs.nocobase.com/v3/core/developing-apps/apis-and-services/catalog-web.png)
 
 查看源码：[Web 路由](https://github.com/nocobase/docs-examples-v3/blob/0639e6a2a6cba857bf967757083e9f8d7aa6b9fe/apps/product-catalog/server/routes/catalog-web.ts)、[公开读取策略与查询服务](https://github.com/nocobase/docs-examples-v3/blob/0639e6a2a6cba857bf967757083e9f8d7aa6b9fe/apps/product-catalog/server/providers/catalog-service.ts)。
 
@@ -388,7 +388,7 @@ Repository 数据接口会根据集合定义、开放操作和策略自动生成
 
 登录应用后访问 `<应用入口>/api/swagger/docs#/Products` 可直接调试接口；JSON 文档位于 `<应用入口>/api/swagger`，需携带有效登录会话或 `x-api-key` 请求头，未认证请求返回 `401 API_DOCS_UNAUTHENTICATED`，文档不会对匿名公开。
 
-![交互 API 文档中的 Products 分组，包含列表、创建、详情与发布接口](/assets/core/developing-apps/apis-and-services/catalog-api.png)
+![交互 API 文档中的 Products 分组，包含列表、创建、详情与发布接口](https://static-docs.nocobase.com/v3/core/developing-apps/apis-and-services/catalog-api.png)
 
 新增或修改路由后，通过命令行校验和导出 OpenAPI 3.1 文档：
 

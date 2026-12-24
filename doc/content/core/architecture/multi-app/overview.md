@@ -54,9 +54,9 @@ Users enter applications from the **Workbench**. Administrators with the relevan
 
 Deployment management and child business permissions are separate. Users do not need management access to use their applications.
 
-![The workbench opens applications available to the signed-in platform user.](/assets/core/multi-app/hd-workbench.png)
+![The workbench opens applications available to the signed-in platform user.](https://static-docs.nocobase.com/v3/core/multi-app/hd-workbench.png)
 
-![Deployment management is grouped under System settings.](/assets/core/multi-app/hd-deployment-settings.png)
+![Deployment management is grouped under System settings.](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-settings.png)
 
 ## Prerequisites
 

@@ -9,7 +9,7 @@ What the background Agents have worked out waits for you in **To decide**. Chang
 
 The number next to **To decide** in the menu is how many suggestions are waiting for you.
 
-![The To decide page, with the list of suggestions on the left and a plan on the MDM review open on the right](/assets/apps/itam/decisions.webp)
+![The To decide page, with the list of suggestions on the left and a plan on the MDM review open on the right](https://static-docs.nocobase.com/v3/apps/itam/decisions.webp)
 
 **Not handled** lists:
 

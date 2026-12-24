@@ -32,13 +32,13 @@ metaDescription: 了解 NocoBase 个人 API 密钥与系统密钥的适用场景
 
 管理员在 **系统设置 › API 密钥** 中管理全站系统密钥，并可在 **成员密钥审查** 中巡检或一键撤销成员的高风险与闲置个人密钥（不暴露明文）。
 
-![系统设置 › API 密钥：统一管理面向外部集成的系统密钥、负责人与变更轨迹](/assets/manual/foundation/api-keys-system-zh.webp)
+![系统设置 › API 密钥：统一管理面向外部集成的系统密钥、负责人与变更轨迹](https://static-docs.nocobase.com/v3/manual/foundation/api-keys-system-zh.webp)
 
 ### 全局密钥规则
 
 在 **密钥规则** 页签统一设定安全基线（仅对之后新建或轮换的密钥生效；若被环境变量或运维锁固定则显示只读）：
 
-![系统设置 › API 密钥的密钥规则页签：配置权限范围限制、最长与默认有效期及闲置自动停用](/assets/manual/foundation/api-keys-rules-zh.webp)
+![系统设置 › API 密钥的密钥规则页签：配置权限范围限制、最长与默认有效期及闲置自动停用](https://static-docs.nocobase.com/v3/manual/foundation/api-keys-rules-zh.webp)
 
 - 默认禁止创建「拥有本人全部权限」的个人密钥，强制逐项勾选；
 - 限制个人密钥最长有效期与默认有效期（默认 `90` 天）；

@@ -93,15 +93,15 @@ audit:
 - **`driver: file`** (`@nocobase/audit`, no commercial plugin needed): writes rotating UTC-dated JSON Lines files with independent `maxFileSizeMB` (default `50`) and `retentionDays` (default `180`). Multi-instance deployments must use separate output paths or prefixes.
 - **Sensitive data redaction**: Built-in redaction masks passwords and tokens with `******`. Enable `captureBody: true` only on routes that genuinely need body capture (remove global `captureBody: false` first), and layer route-level `redact: { fields, paths }` alongside application-level `audit.redact`.
 
-![Audit detail with sensitive fields masked and ordinary values preserved](/assets/core/audit-logs/redacted-detail.png)
+![Audit detail with sensitive fields masked and ordinary values preserved](https://static-docs.nocobase.com/v3/core/audit-logs/redacted-detail.png)
 
 ### Permissions, exports, and customization (Enterprise `@nocobase/app-plugin-audit`)
 
 Install and register `@nocobase/app-plugin-audit/client` and `@nocobase/app-plugin-audit/server` and run migrations to enable **System settings › Audit logs**:
 
-![Audit log list showing filters, affected objects and outcomes](/assets/core/audit-logs/list.png)
+![Audit log list showing filters, affected objects and outcomes](https://static-docs.nocobase.com/v3/core/audit-logs/list.png)
 
-![Audit log details showing the actor, affected record and result](/assets/core/audit-logs/detail.png)
+![Audit log details showing the actor, affected record and result](https://static-docs.nocobase.com/v3/core/audit-logs/detail.png)
 
 - **Authorization**: Page access is `pageAccess('settings.auditLogs')`; actions are `actionAccess('audit.logs', 'read' | 'manage' | 'export')`. `manage` (retention settings) is `humanOnly` and refuses API keys; updating retention requires a non-empty config `revision`. Only the requesting user can download a completed export (24-hour link; Excel exports exclude request/response bodies).
 - **Ejectable pages and routes**: Run `pnpm nocobase plugin eject audit --list` to customize `auditLogs`, `auditLogsList`, `auditLogDetail`, `auditLogsSettings`, `auditExportDownload`, or any of the eight `/api/audit*` route units. Reuse `@nocobase/app-plugin-audit/client/page-kit` and `@nocobase/app-plugin-audit/server/route-kit` (preserving date-range checks via `safeExtend()`).

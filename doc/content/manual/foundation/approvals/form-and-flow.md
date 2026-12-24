@@ -9,7 +9,7 @@ NocoBase 3 Approvals combines self-contained forms, direct links to your busines
 
 Open any approval workflow under **System settings › Approvals** to configure forms and flows directly in the visual designer:
 
-![Settings › Approvals visual designer showing the flow canvas, discount branches, step configuration panel, and simulation controls](/assets/manual/foundation/approvals-designer.webp)
+![Settings › Approvals visual designer showing the flow canvas, discount branches, step configuration panel, and simulation controls](https://static-docs.nocobase.com/v3/manual/foundation/approvals-designer.webp)
 
 - **Design forms**: Add fields, defaults, and validation rules under **Form fields**, or import fields from existing business tables and preview the start form.
 - **Build flows visually**: Add approval, task, conditional branch, and CC steps on the canvas, and configure assignees, voting modes, field permissions, notifications, and hooks in the side panel. Switch between **Flowchart, Step list, Events, and Code** views anytime.
@@ -19,7 +19,7 @@ Open any approval workflow under **System settings › Approvals** to configure 
 
 You do not have to wire every field and branch by hand. Once your app has an enabled chat model and [Business Agents](../business-agents.md), administrators can build or update approvals right inside the designer using plain language:
 
-![Ask Agent inside the approval flow designer: describing a rule that routes discounts over 15% to Finance for a 60% vote; the assistant updates the flow and field permissions into a candidate draft for admin review](/assets/manual/foundation/approvals-ask.webp)
+![Ask Agent inside the approval flow designer: describing a rule that routes discounts over 15% to Finance for a 60% vote; the assistant updates the flow and field permissions into a candidate draft for admin review](https://static-docs.nocobase.com/v3/manual/foundation/approvals-ask.webp)
 
 - **Complete form with Agent**: On a new approval's Form fields page, describe what information applicants should submit, which fields are required, and what defaults to prefill—the Agent generates or completes the full set of fields and validations.
 - **Ask Agent in the flow designer**: Click **Ask Agent** in the top-right corner to create a workflow from scratch or adjust existing logic—for example, *"Add a branch for discounts over 15% that routes to Finance for a 60% vote, lets Finance edit the discount rate with a required note, and then goes to the general manager."* The Agent updates the canvas, field permissions, and notification settings directly.
@@ -33,7 +33,7 @@ You do not have to wire every field and branch by hand. Once your app has an ena
 
 Form schemas lock per approval version so historical requests always display the exact fields that existed when they were submitted:
 
-![Approval Form fields tab showing field list and start-form preview toggle, Add field, Import from business table, and Complete with Agent](/assets/manual/foundation/approvals-form.webp)
+![Approval Form fields tab showing field list and start-form preview toggle, Add field, Import from business table, and Complete with Agent](https://static-docs.nocobase.com/v3/manual/foundation/approvals-form.webp)
 
 ### Field types, dynamic defaults, and validation
 
@@ -53,7 +53,7 @@ Form schemas lock per approval version so historical requests always display the
 
 Click any step in the flow (including Start, Resubmit, and CC) to set per-field visibility and editability, with bulk presets or one-click copy from another step:
 
-![Step field permissions matrix configuring Hide, Read, Edit, and Required per field with bulk set and copy-from-step controls](/assets/manual/foundation/approvals-step.webp)
+![Step field permissions matrix configuring Hide, Read, Edit, and Required per field with bulk set and copy-from-step controls](https://static-docs.nocobase.com/v3/manual/foundation/approvals-step.webp)
 
 - **Four levels**: **Hide** (field data is omitted from responses), **Read**, **Edit**, and **Required** (CC steps support Hide and Read).
 - **Enforced on the server**: Hidden and read-only rules are checked server-side on every request, blocking tampered submissions; unlisted fields stay hidden by default.
@@ -66,7 +66,7 @@ Auto-generated forms cover most workflows (and you can freely reorder start-form
 
 The flow designer lets you switch between **Flowchart, Step list, Events, and Code** views (Community provides read-only Flowchart and Step list views), while the right panel configures step routing, voting, and actions:
 
-![Approval step configuration panel for organization and role routing rules, percentage voting, allowed actions, and empty-assignee policy](/assets/manual/foundation/approvals-node.webp)
+![Approval step configuration panel for organization and role routing rules, percentage voting, allowed actions, and empty-assignee policy](https://static-docs.nocobase.com/v3/manual/foundation/approvals-node.webp)
 
 ### Four step types and branching
 

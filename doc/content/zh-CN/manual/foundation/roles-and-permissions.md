@@ -19,7 +19,7 @@ metaDescription: 了解 NocoBase 统一权限体系：页面访问、业务操�
 
 ## 角色与权限维度
 
-![系统设置 › 角色与权限：1 顶部三大功能页签、2 角色列表、3 四个权限维度、4 业务操作与行级数据范围](/assets/manual/foundation/roles-editor-zh.webp)
+![系统设置 › 角色与权限：1 顶部三大功能页签、2 角色列表、3 四个权限维度、4 业务操作与行级数据范围](https://static-docs.nocobase.com/v3/manual/foundation/roles-editor-zh.webp)
 
 对照上图标注，快速理解配置结构：
 
@@ -42,7 +42,7 @@ metaDescription: 了解 NocoBase 统一权限体系：页面访问、业务操�
 
 前提：**数据规则不会凭空赋予操作权**，成员必须先拥有对应操作权（如「订单 › 查看」）。
 
-![系统设置 › 角色与权限的数据规则页签：配置默认访问、共享规则与限制规则](/assets/manual/foundation/roles-data-rules-zh.webp)
+![系统设置 › 角色与权限的数据规则页签：配置默认访问、共享规则与限制规则](https://static-docs.nocobase.com/v3/manual/foundation/roles-data-rules-zh.webp)
 
 用常见业务场景对照三类规则：
 
@@ -54,7 +54,7 @@ metaDescription: 了解 NocoBase 统一权限体系：页面访问、业务操�
 
 成员反馈「看不到某条记录」，或想核对 API 密钥与新业务模块的授权是否正确，切到 **权限检查** 页签（仅系统管理员可见）：
 
-![系统设置 › 角色与权限的权限检查页签：一键核对成员或密钥的实际生效权限与页面操作一致性](/assets/manual/foundation/roles-permission-check-zh.webp)
+![系统设置 › 角色与权限的权限检查页签：一键核对成员或密钥的实际生效权限与页面操作一致性](https://static-docs.nocobase.com/v3/manual/foundation/roles-permission-check-zh.webp)
 
 - **检查权限**：任选成员、系统密钥或个人密钥，查看服务端真实生效权限及「页面与操作」是否一致（例如页面开了但没开查看操作，打开会为空），点击 **为什么？** 可逐层追踪哪个角色、数据规则或 `humanOnly` 规则决定了结果。
 - **配置健康检查**：扫描全站是否存在失效授权、未挂载资源或缺少标题的页面。

@@ -122,7 +122,7 @@ The first command checks the configuration and the database connection; the seco
 
 Open `<address>/main/` and sign in with `nocobase` and the password you set. On the first sign-in the tenant list is empty; the system does not create sample tenants or accounts. The screenshot below shows the **Tenants** page after one tenant has been provisioned.
 
-![The platform's Tenants page, with the Operations and Administration menu groups on the left.](/assets/core/multi-tenant/platform-tenants.png)
+![The platform's Tenants page, with the Operations and Administration menu groups on the left.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenants.png)
 
 The left menu has two groups, **Operations** and **Administration**:
 

@@ -22,11 +22,11 @@ metaDescription: Word・Excel・PowerPoint のテンプレートに業務デー�
 
 たとえば受注詳細画面では、右上の **Print** から **Order confirmation（PDF）・Purchase agreement（Word）・Delivery note（PDF）・Customer statement（Excel）・Delivery plan（PPT）** を選んで出力でき、下部に印刷履歴も残ります。
 
-![受注詳細画面のテンプレート印刷メニュー：PDF・Word・Excel・PPT テンプレート選択と下部の印刷履歴を表示](/assets/manual/foundation/template-print-order.webp)
+![受注詳細画面のテンプレート印刷メニュー：PDF・Word・Excel・PPT テンプレート選択と下部の印刷履歴を表示](https://static-docs.nocobase.com/v3/manual/foundation/template-print-order.webp)
 
 テンプレートを選ぶと自社サーバー上で受注情報と明細行が自動展開され、合計金額と署名・押印欄まで差し込まれた状態でプレビュー・Word ダウンロード・PDF エクスポートが可能です。
 
-![Word テンプレートから生成された注文請書の出力プレビュー：明細自動展開・合計金額と Word／PDF 出力ボタンを表示](/assets/manual/foundation/template-print-pdf.webp)
+![Word テンプレートから生成された注文請書の出力プレビュー：明細自動展開・合計金額と Word／PDF 出力ボタンを表示](https://static-docs.nocobase.com/v3/manual/foundation/template-print-pdf.webp)
 
 運用時は次の 2 点を確認してください。
 

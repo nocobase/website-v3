@@ -32,7 +32,7 @@ minimumEdition: enterprise
 
 进入 **应用托管 › 构建产物**，支持在界面直接上传子应用构建归档，或通过部署命令行 / CI 自动构建并上传：
 
-![应用托管 › 构建产物：查看各应用包的最新版本、版本总数、运行实例数与上传时间，右上角支持上传构建产物](/assets/manual/platform/multi-app-build-artifacts-zh.webp)
+![应用托管 › 构建产物：查看各应用包的最新版本、版本总数、运行实例数与上传时间，右上角支持上传构建产物](https://static-docs.nocobase.com/v3/manual/platform/multi-app-build-artifacts-zh.webp)
 
 - 版本一旦发布即不可覆盖；上传后可查看目标操作系统、CPU 架构、Node.js 版本要求与声明的配置项。
 - 旧版本支持 **弃用**（禁止新建或升级到该版本，不影响已在运行的实例）或 **恢复**；无实例及历史记录引用时可删除。
@@ -52,7 +52,7 @@ minimumEdition: enterprise
 
 进入 **应用托管 › 运行节点** 查看各节点状态、监听地址、活跃实例数与实时内存负载：
 
-![应用托管 › 运行节点：集中展示本机节点与多台远程生产/测试节点的就绪状态、地址、活跃负载与实例数，右上角可添加远程节点](/assets/manual/platform/multi-app-runtime-nodes-zh.webp)
+![应用托管 › 运行节点：集中展示本机节点与多台远程生产/测试节点的就绪状态、地址、活跃负载与实例数，右上角可添加远程节点](https://static-docs.nocobase.com/v3/manual/platform/multi-app-runtime-nodes-zh.webp)
 
 - **本机节点（Local Host）**：随主应用开箱启动，可直接部署实例。
 - **添加远程节点**：单机内存吃紧或需要物理隔离负载时，点击 **添加远程节点**，按向导在目标 Linux 服务器安装并注册节点守护进程即可纳入调度（浏览器访问流量仍由主应用统一入口转发）。
@@ -63,7 +63,7 @@ minimumEdition: enterprise
 
 已在其他服务器稳定运行的系统无需迁移到主应用托管，直接在 **应用托管 › 外部应用** 登记接入即可纳入统一入口：
 
-![应用托管 › 外部应用：集中管理已接入的外部应用，清晰展示访问地址、登录方式（平台 SSO 或自有登录）与当前状态](/assets/manual/platform/multi-app-external-apps-zh.webp)
+![应用托管 › 外部应用：集中管理已接入的外部应用，清晰展示访问地址、登录方式（平台 SSO 或自有登录）与当前状态](https://static-docs.nocobase.com/v3/manual/platform/multi-app-external-apps-zh.webp)
 
 | 接入方式 | 适用场景 | 平台提供什么 |
 | --- | --- | --- |
@@ -78,17 +78,17 @@ minimumEdition: enterprise
 
 普通成员登录后在左侧菜单打开 **我的应用**，集中进入所有获授权的托管子应用与外部应用：
 
-![我的应用工作台：以卡片集中呈现当前成员获授权的全部托管子应用与外部应用，并标明托管/外部与平台登录/自有登录方式](/assets/manual/platform/multi-app-my-apps-zh.webp)
+![我的应用工作台：以卡片集中呈现当前成员获授权的全部托管子应用与外部应用，并标明托管/外部与平台登录/自有登录方式](https://static-docs.nocobase.com/v3/manual/platform/multi-app-my-apps-zh.webp)
 
 进入接入了平台 SSO 的子应用后，点击右上角的 **切换应用** 按钮即可在已授权应用间直接跳转或返回 **我的应用**，全程无需重复输入密码：
 
-![子应用顶部应用切换器：在仓储管理子应用中打开顶部切换器直接跳转其他已授权应用，后台用户与角色仍由子应用完全独立维护](/assets/manual/platform/multi-app-child-switcher-zh.webp)
+![子应用顶部应用切换器：在仓储管理子应用中打开顶部切换器直接跳转其他已授权应用，后台用户与角色仍由子应用完全独立维护](https://static-docs.nocobase.com/v3/manual/platform/multi-app-child-switcher-zh.webp)
 
 ### 角色应用准入与两个独立开关
 
 打开 **系统设置 › 角色与权限**，在角色的 **多应用** 页签逐项开关可访问的托管实例与外部应用：
 
-![角色与权限 › 多应用：为角色逐项开关托管实例与外部应用的访问准入](/assets/manual/platform/multi-app-role-applications-zh.webp)
+![角色与权限 › 多应用：为角色逐项开关托管实例与外部应用的访问准入](https://static-docs.nocobase.com/v3/manual/platform/multi-app-role-applications-zh.webp)
 
 - 新建的普通角色默认不具备任何应用的访问权限，需由管理员显式开启；受限[API 密钥](../foundation/api-keys.md)也只能在创建者本人有权访问的应用范围内勾选。
 - 每个托管实例或外部应用的平台访问配置都提供 **平台入口** 与 **平台 SSO** 两个独立开关：关闭入口会隐藏访问；仅关闭 SSO 时保留凭据与配置，成员打开后改走子应用本地登录。

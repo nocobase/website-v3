@@ -9,7 +9,7 @@ metaDescription: 了解 NocoBase 的业务流转能力：用代码声明单据�
 
 NocoBase 的业务流转分为基础流转引擎（开源内置）与父子流程协同（专业版起）两层：
 
-![销售订单详情抽屉中的业务流转记录，按时间顺序展示草稿、审批中、已审批到已发货的每一步状态变更、操作人与说明](/assets/manual/foundation/lifecycle-order-detail-zh.webp)
+![销售订单详情抽屉中的业务流转记录，按时间顺序展示草稿、审批中、已审批到已发货的每一步状态变更、操作人与说明](https://static-docs.nocobase.com/v3/manual/foundation/lifecycle-order-detail-zh.webp)
 
 | 能力 | 说明 |
 | --- | --- |

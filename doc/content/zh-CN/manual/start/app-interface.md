@@ -7,7 +7,7 @@ metaDescription: 快速了解 NocoBase 应用的四个核心区域：主菜单�
 
 ## 界面的四个区域
 
-![NocoBase 应用的四个核心区域：1 主菜单与首页、2 顶部菜单、3 系统设置、4 个人设置](/assets/manual/start/interface-regions-zh.webp)
+![NocoBase 应用的四个核心区域：1 主菜单与首页、2 顶部菜单、3 系统设置、4 个人设置](https://static-docs.nocobase.com/v3/manual/start/interface-regions-zh.webp)
 
 1. **主菜单与首页**（`/main/`）：面向所有成员，承载首页、业务页面与内置工作区（如审批、邮箱、知识库）。后续开发的业务页面会自动挂入这里，并按角色权限控制可见性。
 2. **顶部菜单**：面向所有成员，承载跨页面随时可用的快捷入口，包括站内信通知、业务 Agent 对话面板（快捷键 `⌘J` / `Ctrl+J`），以及审批中心或其他插件与业务按需挂入的快捷按钮。
@@ -22,19 +22,19 @@ metaDescription: 快速了解 NocoBase 应用的四个核心区域：主菜单�
 - **业务 Agent 对话面板**：点击 AI 图标（或按 `⌘J` / `Ctrl+J`）在右侧滑出对话面板，在当前账号权限范围内查数、提问或协助处理业务；
 - **扩展快捷入口**：审批中心或其他业务模块也可按需把高频入口挂到顶部菜单（详见[页面与菜单](../foundation/pages-and-menus.md)）。
 
-![通过顶部菜单随时查看站内信通知并展开右侧业务 Agent 对话面板](/assets/manual/start/agent-panel-zh.webp)
+![通过顶部菜单随时查看站内信通知并展开右侧业务 Agent 对话面板](https://static-docs.nocobase.com/v3/manual/start/agent-panel-zh.webp)
 
 ## 系统设置
 
 `/main/settings` 是管理员的控制中心，按当前账号权限显示可管理的内置模块，所有用户、权限、通知、邮箱、存储、数据库、AI、外观和插件配置都在这里集中完成。
 
-![系统设置界面](/assets/manual/start/system-settings-zh.webp)
+![系统设置界面](https://static-docs.nocobase.com/v3/manual/start/system-settings-zh.webp)
 
 ## 个人设置
 
 通过右上角账号菜单进入 **个人设置**（`/main/me`），成员只读写本人数据，可独立覆盖全站默认语言和主题，并管理账号安全、Agent 偏好、通知推送设备与个人 API 密钥。
 
-![个人设置界面](/assets/manual/start/personal-settings-zh.webp)
+![个人设置界面](https://static-docs.nocobase.com/v3/manual/start/personal-settings-zh.webp)
 
 ## 下一步
 

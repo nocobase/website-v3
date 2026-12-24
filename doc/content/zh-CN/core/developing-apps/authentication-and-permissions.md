@@ -87,7 +87,7 @@ const resource = defineCompositeResource('customerAccess', (r) =>
 
 查看源码：[完整权限声明][permissions]。以只读销售登录 Customers，只能查看列表，不显示新建和编辑入口。
 
-![只读销售查看自己负责的客户，没有新建和编辑操作](/assets/core/developing-apps/authentication-and-permissions/customers-readonly.png)
+![只读销售查看自己负责的客户，没有新建和编辑操作](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers-readonly.png)
 
 ### 组合多个集合的权限
 
@@ -222,7 +222,7 @@ const total = await repository.count({ filter });
 
 片段省略类型和排序，完整实现见[列表服务][service]与[范围声明][permissions]。示例为 Alice、Bob 分别准备记录时，两人各自只能看到自己的客户；分页总数不包含另一人的记录。不能先读取全部数据，再在前端过滤。
 
-![销售查看自己负责的客户，列表支持搜索和分页](/assets/core/developing-apps/authentication-and-permissions/customers.png)
+![销售查看自己负责的客户，列表支持搜索和分页](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customers.png)
 
 ### 限制创建和更新的字段
 
@@ -236,7 +236,7 @@ const result = await transaction.repository('accessCustomers')
 
 在 Customers 点击 **New customer**，填写名称和邮箱后保存，新记录应出现在当前用户的列表中。
 
-![创建客户时不提供负责人或内部备注字段](/assets/core/developing-apps/authentication-and-permissions/customer-create.png)
+![创建客户时不提供负责人或内部备注字段](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-create.png)
 
 更新时，同样使用策略约束查找与写入：
 
@@ -253,7 +253,7 @@ const result = await transaction.repository('accessCustomers')
 
 查看源码：[创建与更新服务][service]、[客户表单][customer-form]。
 
-![客户编辑表单只允许修改名称、邮箱和备注](/assets/core/developing-apps/authentication-and-permissions/customer-edit.png)
+![客户编辑表单只允许修改名称、邮箱和备注](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/customer-edit.png)
 
 ### 检查关联记录的数据范围
 
@@ -280,7 +280,7 @@ await orders.updateOne({ filter: { id }, values: { customerId } });
 
 查看源码：[关联服务][service]、[事务接入][routes]。多集合事务与服务复用见[服务端服务](server-business-services.md)。
 
-![为订单选择允许访问的客户，保存时同时检查两边的数据范围](/assets/core/developing-apps/authentication-and-permissions/order-customer.png)
+![为订单选择允许访问的客户，保存时同时检查两边的数据范围](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/order-customer.png)
 
 ## 配置角色与页面访问
 
@@ -306,7 +306,7 @@ const role = definePermissionSet('customer-reader')
 
 这是声明片段；[角色 seed][roles]包含页面授权、其他操作和实际持久化。Seed 仅初始化一次，之后管理员保存的配置不会在重启时被覆盖。已有数据库不会因为修改 seed 而自动更新角色。
 
-![角色编辑器分别配置业务操作与记录范围](/assets/core/developing-apps/authentication-and-permissions/permissions.png)
+![角色编辑器分别配置业务操作与记录范围](https://static-docs.nocobase.com/v3/core/developing-apps/authentication-and-permissions/permissions.png)
 
 ### 区分页面权限与接口权限
 

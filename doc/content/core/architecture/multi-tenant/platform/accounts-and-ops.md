@@ -19,7 +19,7 @@ For many people at once, **Import** a CSV file; download the template first.
 
 Accounts without a platform role cannot enter the platform. Customer accounts that only sign in to tenant applications as tenant administrators do not need a platform role; the **Administered tenants** column of the list shows which tenants each one is responsible for.
 
-![The account list: the provider's super administrator and a customer account without a platform role that only acts as a tenant administrator.](/assets/core/multi-tenant/platform-accounts.png)
+![The account list: the provider's super administrator and a customer account without a platform role that only acts as a tenant administrator.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-accounts.png)
 
 Click **Edit** on a row to open the account details. Unlock, reset password, reset two-step verification, disable and enable are in the **⋯** menu at the end of the row, and also at the top right of the account details. When someone leaves the team, disable their account to stop them from signing in to the platform and every tenant.
 
@@ -49,7 +49,7 @@ A role has two parts:
 
 For example, the support person responsible for Northwind Research Lab gets the **Customer support** role with **Specific tenants** as the scope, and Northwind Research Lab selected.
 
-![The Customer support role: menus and operations at the top, the tenants it may operate on below.](/assets/core/multi-tenant/platform-role-scope.png)
+![The Customer support role: menus and operations at the top, the tenants it may operate on below.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-role-scope.png)
 
 The **Check by person** tab shows the permissions a person ends up with.
 
@@ -60,7 +60,7 @@ A role's tenant range applies to every tenant operation: opening a tenant outsid
 - **Platform overview**: a daily briefing and to-dos, such as failed provisioning, offline instances and tenants about to expire, plus shortcuts to create tenants and run batch upgrades.
 - **Logs**: sign-in and operation logs, kept for 180 days. You can filter by describing the record you want in a sentence, and export the results.
 
-![Platform overview: today's briefing, to-dos and shortcuts.](/assets/core/multi-tenant/platform-dashboard.png)
+![Platform overview: today's briefing, to-dos and shortcuts.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-dashboard.png)
 
 ## Platform settings
 

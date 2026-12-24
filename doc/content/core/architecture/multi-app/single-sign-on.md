@@ -8,7 +8,7 @@ Single sign-on establishes who the user is, not what they may do in a child. Ena
 
 Main administrators do not automatically become child administrators. Matching names, email addresses or Main roles must not directly grant child administrative access.
 
-![An ordinary platform user reaches the child home page without administrator navigation.](/assets/core/multi-app/hd-child-sso-home.png)
+![An ordinary platform user reaches the child home page without administrator navigation.](https://static-docs.nocobase.com/v3/core/multi-app/hd-child-sso-home.png)
 
 ## Automatic login integration for hosted instances
 
@@ -35,7 +35,7 @@ The **Platform-issued credentials** card shows the issuer, client ID, applicatio
 
 Main generates these settings; the card does not edit them. Do not copy credentials between instances or place a secret in client configuration, source or screenshots.
 
-![Platform entry and SSO switches are separate; issued credentials remain managed by the platform.](/assets/core/multi-app/hd-platform-access.png)
+![Platform entry and SSO switches are separate; issued credentials remain managed by the platform.](https://static-docs.nocobase.com/v3/core/multi-app/hd-platform-access.png)
 
 ## Configure child business permissions
 
@@ -51,7 +51,7 @@ Open `login?auth=local` below the child's entry path, for example `https://apps.
 
 Keep local login available for recovery from platform login failures. See [Save the initial administrator account](management.md#save-the-initial-administrator-account). If signing out immediately signs you in again, check that the login flow preserves `signedOut=1` to prevent automatic login from an active platform session.
 
-![The child local sign-in page remains available alongside platform login.](/assets/core/multi-app/hd-child-local-login.png)
+![The child local sign-in page remains available alongside platform login.](https://static-docs.nocobase.com/v3/core/multi-app/hd-child-local-login.png)
 
 ## Verify login, switching and permissions
 
@@ -63,7 +63,7 @@ Test with both an ordinary platform user and a local administrator:
 4. Confirm local administrator recovery works. A local account must not receive a fabricated platform application list.
 5. Disable a platform user or entry and confirm new logins and subsequent admission checks are restricted.
 
-![Open the application switcher to return to the platform workbench.](/assets/core/multi-app/hd-application-switcher.png)
+![Open the application switcher to return to the platform workbench.](https://static-docs.nocobase.com/v3/core/multi-app/hd-application-switcher.png)
 
 ## Troubleshoot callbacks and login failures
 

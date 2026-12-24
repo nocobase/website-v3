@@ -12,7 +12,7 @@ description: 每次从 MDM 同步后，MDM 差异跟进把台账和 MDM 对不�
 - **你负责的设备**：你作为负责人的设备上的差异。
 - **待资产管理员处理的差异**：只在 MDM 的记录和没有负责人的设备，每位 IT 资产经理各有一份。
 
-![MDM 核对页上的跟进计划](/assets/apps/itam/zh-CN/mdm-review-plan.webp)
+![MDM 核对页上的跟进计划](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/mdm-review-plan.webp)
 
 每份方案在你的[待决定](inbox.md#待决定)中是一条，打开后旁边显示 MDM 核对对应的页签。MDM 核对列表中，方案涉及的行带有 ✨ 标记，悬停可以看到“资产管家建议：…”和理由，建议的操作会成为这一行的按钮。
 

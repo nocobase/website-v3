@@ -5,7 +5,7 @@ description: 审批辅助 Agent 对照审批标准分析审批申请，为审批
 
 有人提交审批申请时，审批辅助 Agent 会对照你的审批标准进行分析，并为审批人写一份建议。只有收到这份申请的审批人能看到它：申请人看不到，不是审批人的管理员也看不到。它也会在审批人的[待决定](inbox.md)中等待处理。
 
-![一条审批申请，附有给审批人的审批辅助卡片](/assets/apps/crm/zh-CN/approval-detail.webp)
+![一条审批申请，附有给审批人的审批辅助卡片](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/approval-detail.webp)
 
 ## 何时运行
 

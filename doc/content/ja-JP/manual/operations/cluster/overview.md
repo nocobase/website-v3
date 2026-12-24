@@ -23,7 +23,7 @@ Enterprise アプリには **クラスター準備状況**（`@nocobase/app-plug
 
 ### 準備状況サマリーと重要度別チェック項目
 
-![クラスター準備状況画面：総合判定と進捗、共有サービス・設定同期・ID 生成スナップショット、重要度別チェック項目と修正ガイドを番号付きで表示](/assets/manual/operations/cluster-readiness-overview-annotated.webp)
+![クラスター準備状況画面：総合判定と進捗、共有サービス・設定同期・ID 生成スナップショット、重要度別チェック項目と修正ガイドを番号付きで表示](https://static-docs.nocobase.com/v3/manual/operations/cluster-readiness-overview-annotated.webp)
 
 1. **総合判定と進捗バー**：クラスター要件を満たしているか（未達、一部要確認、準備完了）と **対応必須**・**要確認**・**合格** の件数を一覧表示します。
 2. **環境スナップショットカード**：共有サービス、設定同期、ID 生成の 3 領域をひと目で確認でき、詳細ドロワーへ直行できます。
@@ -33,7 +33,7 @@ Enterprise アプリには **クラスター準備状況**（`@nocobase/app-plug
 
 サマリー直下の 3 枚の **環境スナップショット** カードから詳細ドロワーを開けます。
 
-![コア共有サービス詳細ドロワー。キャッシュを展開し、現在のアダプター、用途、対応する Enterprise Redis プラグイン名、コピー可能な config.yml 切り替え例を表示](/assets/manual/operations/cluster-readiness-services.webp)
+![コア共有サービス詳細ドロワー。キャッシュを展開し、現在のアダプター、用途、対応する Enterprise Redis プラグイン名、コピー可能な config.yml 切り替え例を表示](https://static-docs.nocobase.com/v3/manual/operations/cluster-readiness-services.webp)
 
 - **共有サービス詳細**：キャッシュ、並行ロック、バックグラウンドジョブ、キュー、リアルタイム通知（および利用時のメッセージブローカー）について、現在のバックエンド、設定元、用途、対応 Enterprise プラグインと `config.yml` 切り替え例を確認できます。
 - **設定ストアと同期詳細**：`config.store.type`、`config.notifier.adapter`、最新の設定リビジョン、オンラインインスタンスの状態（遅延ノード、エラー件数、デプロイ設定や環境変数の不一致）を確認できます。

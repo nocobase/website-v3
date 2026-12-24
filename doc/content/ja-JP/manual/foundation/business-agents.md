@@ -25,17 +25,17 @@ metaDescription: "NocoBase 3 の業務エージェントをチャットパネル
 
 チームメールに顧客から納期確認が届くと、営業アシスタントが受注・在庫データを確認してメール本文の直下に返信下書きを生成し、**確認待ち（Waiting for you）** として提示します。担当者はチャットパネルを開く必要がなく、そのまま内容を確認して送信できます。
 
-![メールスレッド内に直接組み込まれた業務エージェント：チャットパネルを開かずに受注・在庫データをもとに返信下書きを生成し、確認待ちとして表示](/assets/manual/foundation/ai-maildraft.webp)
+![メールスレッド内に直接組み込まれた業務エージェント：チャットパネルを開かずに受注・在庫データをもとに返信下書きを生成し、確認待ちとして表示](https://static-docs.nocobase.com/v3/manual/foundation/ai-maildraft.webp)
 
 ### 例 2：承認画面の横で事前確認し、人間確認カードで一時停止する
 
 受注承認のような対話的な確認が必要な場面では、ヘッダーの **Ask Agent** からサイドパネルを開きます。承認アシスタントが表示中の受注・顧客与信・在庫を自動チェックし、補充申請などの書き込み処理の前に **承認確認カード** を表示して一時停止します。
 
-![受注承認詳細画面と右側サイドパネルで連携する業務エージェント：割引率・顧客与信・在庫を確認してリスク所見を提示し、補充申請の実行前に人間確認カードで一時停止している様子](/assets/manual/foundation/ai-panel-context.webp)
+![受注承認詳細画面と右側サイドパネルで連携する業務エージェント：割引率・顧客与信・在庫を確認してリスク所見を提示し、補充申請の実行前に人間確認カードで一時停止している様子](https://static-docs.nocobase.com/v3/manual/foundation/ai-panel-context.webp)
 
 `/main/chat` 全画面へ切り替えても未送信下書き・最大 10 件の添付ファイル・画面コンテキストはそのまま引き継がれ、対応公式モデルの隔離 Web 検索や **閲覧専用スナップショット** 共有にも対応します。
 
-![マイチャット全画面ワークスペース：左側に検索・フィルター付き会話一覧、右側に会話ストリームとモデル切替バーを表示](/assets/manual/foundation/agents/chat-workspace.webp)
+![マイチャット全画面ワークスペース：左側に検索・フィルター付き会話一覧、右側に会話ストリームとモデル切替バーを表示](https://static-docs.nocobase.com/v3/manual/foundation/agents/chat-workspace.webp)
 
 ## Chat Agent と Coding Agent
 
@@ -59,7 +59,7 @@ NocoBase 3 の業務エージェントには **Chat Agent** と **Coding Agent**
 
 **システム設定 › AI › Agent** で全 Chat Agent / Coding Agent を一元管理します。
 
-![システム設定 › AI › Agent 画面：チームデフォルト Agent、種別・状態フィルター、Chat / Coding Agent 一覧を番号付きで表示](/assets/manual/foundation/ai-agents.webp)
+![システム設定 › AI › Agent 画面：チームデフォルト Agent、種別・状態フィルター、Chat / Coding Agent 一覧を番号付きで表示](https://static-docs.nocobase.com/v3/manual/foundation/ai-agents.webp)
 
 1. **チームデフォルト Agent**：個人デフォルト未設定のメンバーが新規チャットを開いた際に選ばれる既定 Agent。有効かつ「全メンバー」に公開されている Agent のみ指定できます（未設定時は利用可能な先頭の Chat Agent を使用）。
 2. **種別・状態フィルター**：Chat / Coding や有効・無効で絞り込みできます。無効化しても履歴は保持され、いつでも再有効化できます。

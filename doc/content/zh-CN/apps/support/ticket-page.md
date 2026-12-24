@@ -5,7 +5,7 @@ description: 在 NocoSupport 的工单页上阅读时间线、回复客户、写
 
 打开一张工单，左边是工单列表，中间是时间线和回复框，右边是工单的属性和关联内容。窗口较窄时，右侧栏收起，点击顶栏的**详情**展开。
 
-![一张工单：中间是时间线和摘要，右侧是属性、客户、同类工单和 SLA](/assets/apps/support/zh-CN/ticket-page.webp)
+![一张工单：中间是时间线和摘要，右侧是属性、客户、同类工单和 SLA](https://static-docs.nocobase.com/v3/apps/support/zh-CN/ticket-page.webp)
 
 ## 时间线
 

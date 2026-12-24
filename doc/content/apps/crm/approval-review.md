@@ -5,7 +5,7 @@ description: The Approval review agent checks approval requests against the appr
 
 When someone submits an approval request, the Approval review agent analyses it against your approval standards and writes a recommendation for the approver. Only the approvers the request went to can see it: not the applicant, and not an administrator who is not an approver. It also waits in their [To decide](inbox.md) page.
 
-![An approval request with an Approval review card for the approver](/assets/apps/crm/approval-detail.webp)
+![An approval request with an Approval review card for the approver](https://static-docs.nocobase.com/v3/apps/crm/approval-detail.webp)
 
 ## When it runs
 

@@ -11,9 +11,9 @@ description: 向资产管家查询资产台账，让它把要做的修改整理�
 - **提问框**：大多数页面底部有一个提问框（“问任何问题…”），点开后会列出针对当前页面的建议问题。在记录页面上提问，资产管家知道你问的是这条记录。工作台、对话页面和系统设置中不显示提问框；管理员可以在资产管家的页面上关闭**页面底部的 AI 对话框**，对所有人生效，见[模型、技能和指令](agents.md#模型技能和指令)。
 - **全局搜索**：按 ⌘K（Windows 上为 Ctrl+K），切换到**问 AI**，资产管家的回答直接显示在搜索框中。这个问题会和其他对话一样保存下来；点击**继续追问**在面板中接着聊。
 
-![在 Agents 页面打开的对话面板](/assets/apps/itam/zh-CN/chat-panel.webp)
+![在 Agents 页面打开的对话面板](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/chat-panel.webp)
 
-![全局搜索里资产管家的回答](/assets/apps/itam/zh-CN/global-search-ai.webp)
+![全局搜索里资产管家的回答](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/global-search-ai.webp)
 
 从面板可以打开对话页面，在那里查看和归档对话。空白的对话会以资产管家的身份向你打招呼。新对话从资产管家页面上设置的**默认模型**开始，可以在对话中切换到其他可用模型。见[模型、技能和指令](agents.md#模型技能和指令)。
 

@@ -7,7 +7,7 @@ NocoCRM 有一个可以对话的 Agent [销售专家](assistant.md)，还有六�
 
 打开菜单中的 **AI › Agents**，**对话**下是销售专家，**后台工作**下是六个工作 Agent。每个 Agent 一张卡片，显示它是否启用、正在运行的数量、近 30 天的运行次数和采纳率，以及上次运行的时间；表单整理只在你新建时工作，卡片上没有这些数字。
 
-![Agents 页面，销售专家和工作 Agent 各一张卡片](/assets/apps/crm/zh-CN/agent-work.webp)
+![Agents 页面，销售专家和工作 Agent 各一张卡片](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/agent-work.webp)
 
 | Agent | 做什么 |
 | --- | --- |
@@ -59,7 +59,7 @@ Agent 页面的**自动触发**下列出它的触发条件，每个条件都有�
 
 业务指导说明你的公司如何销售：你提供什么、价格多少、什么时候跟进、什么时候需要审批。除公司信号外，所有 Agent 都以它为出发点。
 
-![业务指导页面](/assets/apps/crm/zh-CN/guidance.webp)
+![业务指导页面](https://static-docs.nocobase.com/v3/apps/crm/zh-CN/guidance.webp)
 
 打开**系统设置 › AI › 业务指导**，点击**编辑**；**AI › Agents** 页面右上角的**业务指导**也通往这里。内容使用 Markdown 格式。内置的业务指导是一份模板：
 

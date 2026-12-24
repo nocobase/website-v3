@@ -25,7 +25,7 @@ metaDescription: "稼働中の NocoBase 3 アプリを Claude Code、Cursor、Co
 
 **システム設定 › AI › MCP** で全体スイッチ、読み取り専用保護、公開モジュール範囲を一元管理します。
 
-![システム設定 › AI › MCP アクセス設定画面：全体スイッチと読み取り専用モード、MCP エンドポイントと接続ガイド、モジュール開放とアクション確認を番号付きで表示](/assets/manual/foundation/ai-mcp.webp)
+![システム設定 › AI › MCP アクセス設定画面：全体スイッチと読み取り専用モード、MCP エンドポイントと接続ガイド、モジュール開放とアクション確認を番号付きで表示](https://static-docs.nocobase.com/v3/manual/foundation/ai-mcp.webp)
 
 1. **全体スイッチと読み取り専用モード**：既定は無効（無効時は `/main/api/mcp` が `404` を返却）のため、公開モジュールを選んでから有効化します。**読み取り専用操作のみ許可** をオンにすると書き込み系アクションがサーバー側で一括遮断され、試験導入やデータ分析連携に最適です。
 2. **MCP エンドポイントと接続ガイド**：ステートレスな Streamable HTTP 上で 3 つのメタツール（`list_modules`、`list_actions`、`invoke_action`）を提供します。**接続ガイド**（またはアカウントメニュー）から **Claude Code、Cursor、Codex、OpenCode** 向け設定と汎用プロンプトをコピーできます。

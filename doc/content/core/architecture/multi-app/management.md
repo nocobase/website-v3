@@ -10,7 +10,7 @@ Choose a package, version and available runtime node. Supply a display name and 
 
 Check runtime requirements and required settings before submitting. Main creates a deployment record. Nodes requiring approval wait first; others proceed through deployment phases. Verify the real application only after completion and a healthy runtime state.
 
-![Choose a version, runtime node and database, then review the access address before creating an instance.](/assets/core/multi-app/hd-create-instance.png)
+![Choose a version, runtime node and database, then review the access address before creating an instance.](https://static-docs.nocobase.com/v3/core/multi-app/hd-create-instance.png)
 
 ## Inspect runtime state and open the application
 
@@ -18,7 +18,7 @@ Instance details show the actual version, runtime node and address. **Open appli
 
 Running describes process state. It does not prove login or business functionality. Check real pages after first deployment, upgrades and login configuration changes.
 
-![The instance list shows the running state and current version.](/assets/core/multi-app/hd-application-instances.png)
+![The instance list shows the running state and current version.](https://static-docs.nocobase.com/v3/core/multi-app/hd-application-instances.png)
 
 ## Save the initial administrator account
 
@@ -26,7 +26,7 @@ When Main generates the initial administrator, the detail page offers **View and
 
 This account is created during initialization only. Editing initialization settings does not reset an existing password. Use the child's local login and account recovery mechanisms for later maintenance.
 
-![Save the generated administrator credentials before confirming. The password is masked here.](/assets/core/multi-app/hd-save-initial-admin.png)
+![Save the generated administrator credentials before confirming. The password is masked here.](https://static-docs.nocobase.com/v3/core/multi-app/hd-save-initial-admin.png)
 
 ## Change the name and instance configuration
 
@@ -36,7 +36,7 @@ The **Configuration** tab shows effective settings and provides editing. An inst
 
 Review changes and acknowledge a verified backup before applying configuration. The operation may restart the instance. Follow its deployment record and inspect effective settings afterward.
 
-![The Configuration tab shows the runtime and effective instance settings.](/assets/core/multi-app/hd-instance-configuration.png)
+![The Configuration tab shows the runtime and effective instance settings.](https://static-docs.nocobase.com/v3/core/multi-app/hd-instance-configuration.png)
 
 ## Start, stop and restart
 
@@ -62,11 +62,11 @@ An instance's **Deployment history** lists creation, configuration, upgrades and
 
 Record the instance ID, operation ID, time and error code when investigating. Size and retention limits can affect logs; missing logs do not prove an operation never ran.
 
-![Deployment records collect operations across application instances.](/assets/core/multi-app/hd-deployment-records.png)
+![Deployment records collect operations across application instances.](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-records.png)
 
-![Deployment logs show extraction, activation and successful completion.](/assets/core/multi-app/hd-deployment-logs.png)
+![Deployment logs show extraction, activation and successful completion.](https://static-docs.nocobase.com/v3/core/multi-app/hd-deployment-logs.png)
 
-![Runtime logs show application output for troubleshooting.](/assets/core/multi-app/hd-runtime-logs.png)
+![Runtime logs show application output for troubleshooting.](https://static-docs.nocobase.com/v3/core/multi-app/hd-runtime-logs.png)
 
 ## Investigate failures and recover interrupted operations
 

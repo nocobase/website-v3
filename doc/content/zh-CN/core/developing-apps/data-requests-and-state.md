@@ -31,7 +31,7 @@ const customer = response.data;
 
 在 **Customer directory** 点击 **Alpine Goods**，抽屉通过 `GET customerRecord/:id` 读取数据库中的记录。这个接口由示例服务端实现，不会因客户端调用自动生成。
 
-![客户详情抽屉显示接口返回的姓名、联系人、邮箱与状态](/assets/core/developing-apps/data-requests-and-state/detail.png)
+![客户详情抽屉显示接口返回的姓名、联系人、邮箱与状态](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/detail.png)
 
 查看源码：[详情页](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/detail.tsx)、[业务接口](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/server/routes/customers.ts)。通用请求选项见 [API Client](../framework/http/api-client.md)。
 
@@ -53,7 +53,7 @@ return result.record;
 
 在详情抽屉点击 **Edit customer**，修改联系人后保存；实际请求为 `POST customers/updateOne`。新建、删除分别使用 `createOne`、`deleteOne`，都传入同一次逻辑提交的操作键。认证、业务操作权限、字段范围和输入校验仍由服务端执行。
 
-![客户编辑弹窗](/assets/core/developing-apps/data-requests-and-state/edit.png)
+![客户编辑弹窗](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/edit.png)
 
 查看源码：[读取与写入封装](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/api.ts)。服务端注册方式见 [Repository 数据接口](../framework/http/repository-routes.md)。
 
@@ -74,7 +74,7 @@ const request = useListData<CustomerList>(`customerList?${query}`, { active });
 
 打开列表会读取 `GET customerList`；点击 **Refresh** 重新读取当前查询。数据确实来自数据库，刷新页面后已保存的记录仍然存在。`reload()` 只影响当前 Hook 实例，不会自动刷新其他页面或成为共享查询缓存。
 
-![客户目录列表与分页](/assets/core/developing-apps/data-requests-and-state/list.png)
+![客户目录列表与分页](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/list.png)
 
 查看源码：[列表 Hook](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/use-customer-list.ts)、[useListData](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/hooks/use-list-data.ts)。
 
@@ -100,7 +100,7 @@ setParams((old) => {
 /customers?q=Al&status=active&pageSize=5&sort=name&order=desc
 ```
 
-![按搜索词、状态和排序读取客户](/assets/core/developing-apps/data-requests-and-state/query.png)
+![按搜索词、状态和排序读取客户](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/query.png)
 
 查看源码：[URL 与列表参数](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/use-customer-list.ts)、[表格 URL 状态](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/hooks/use-table-url-state.ts)。
 
@@ -135,13 +135,13 @@ setParams((old) => {
 
 展开 **Request demonstrations**，选择 **Slow response (1.6 seconds)** 可观察加载；结果出现后点击 **Refresh**，可以看到保留数据的刷新状态。
 
-![慢请求中的列表加载状态](/assets/core/developing-apps/data-requests-and-state/loading.png)
+![慢请求中的列表加载状态](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/loading.png)
 
-![刷新同一查询时保留行并显示更新提示](/assets/core/developing-apps/data-requests-and-state/refreshing.png)
+![刷新同一查询时保留行并显示更新提示](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/refreshing.png)
 
 搜索 `NoSuchCustomer`，接口成功但返回零条记录：
 
-![搜索成功但没有匹配结果](/assets/core/developing-apps/data-requests-and-state/empty.png)
+![搜索成功但没有匹配结果](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/empty.png)
 
 查看源码：[列表状态映射](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/index.tsx)。演示开关需要启动时设置 `CUSTOMER_DEMO_FAULTS=1`，启用方式见文末。
 
@@ -157,13 +157,13 @@ setParams((old) => {
 
 选择 **Read failure**，服务端返回演示用的 503；点击 **Retry** 会切回正常读取。对于同一查询的刷新失败，Hook 保留已有结果并附带错误；401、403、404 则清除旧结果，页面分别解释会话结束、无权访问或记录不可用。
 
-![读取失败与重试入口](/assets/core/developing-apps/data-requests-and-state/read-error.png)
+![读取失败与重试入口](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/read-error.png)
 
 使用 `ApiClientError.status`、`reason`、`domain` 映射应用的翻译文案，网络异常另行处理。不要把服务端面向开发者的 `error.message` 直接展示给读者；需要排查时可记录 `requestId`。
 
 权限示例使用原生 **Users** 和 **Permission management**。给一个普通用户分配 **Customer viewer**，用该用户打开列表；管理员保留页面访问权限，撤销客户的查看操作，再由用户点击 **Refresh**。旧记录应消失，直接请求接口也返回 403。编辑员使用 **Customer editor**；角色不会自动分配给所有用户。
 
-![撤销业务查看权限后清除旧客户数据](/assets/core/developing-apps/data-requests-and-state/permission.png)
+![撤销业务查看权限后清除旧客户数据](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/permission.png)
 
 查看源码：[错误映射](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/api.ts)、[服务端授权](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/server/routes/customers.ts)、[权限浏览器测试](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/tests/playwright/customers.test.ts)。页面访问与数据操作是独立授权；界面隐藏按钮不能替代接口检查。
 
@@ -194,7 +194,7 @@ const saved = await submission.run(
 
 在新增或编辑弹窗展开 **Submission demonstrations**，选择 **Slow submission (1.6 seconds)**，保存期间连续触发提交。页面应停留在提交中，数据库只发生一次对应写入。
 
-![慢提交时锁定字段与保存操作](/assets/core/developing-apps/data-requests-and-state/submitting.png)
+![慢提交时锁定字段与保存操作](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/submitting.png)
 
 查看源码：[编辑与提交控制](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/edit.tsx)、[模板提交服务](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/server/providers/submission.ts)。自定义有副作用的业务接口需要显式接入回执事务，不能只加请求头就认为具备相同保障。
 
@@ -202,11 +202,11 @@ const saved = await submission.run(
 
 在新增弹窗填写客户资料，选择 **Reject before saving** 并保存。接口在写入前明确拒绝，字段保持原值；切回 **Normal submission** 后可以修改并重新提交。
 
-![写入被拒绝后保留表单草稿](/assets/core/developing-apps/data-requests-and-state/draft.png)
+![写入被拒绝后保留表单草稿](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/draft.png)
 
 选择 **Lose response after saving** 时，示例先完成真实写入和回执，再返回 503，模拟客户端拿不到可靠结果。此时 `submitting` 已结束，但 `pending` 仍为真：保持原字段，点击 **Retry original submission**，使用原操作键和输入恢复结果，不能换一个新键再新增一次。
 
-![结果未知时保留原提交并提供恢复入口](/assets/core/developing-apps/data-requests-and-state/uncertain.png)
+![结果未知时保留原提交并提供恢复入口](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/uncertain.png)
 
 `pending` 不等同于“正在请求”。网络失败、超时和结果不明的服务端错误都可能留下待确认操作；不要仅凭失败提示断言未写入。重新加载页面后，控制器可从当前标签的会话存储恢复操作键和输入摘要，**不会自动恢复表单草稿**。示例要求重新填写原值，输入不一致时拒绝开启新操作。
 
@@ -227,7 +227,7 @@ const saved = await submission.run(
 
 在详情抽屉编辑联系人并保存，编辑弹窗关闭，抽屉显示最新内容；关闭抽屉后，列表重新读取保留下来的查询。新增、删除或修改排序字段可能改变记录位置与总数，重新读取比只修改当前行更完整。
 
-![保存后详情抽屉重新读取客户资料](/assets/core/developing-apps/data-requests-and-state/saved-detail.png)
+![保存后详情抽屉重新读取客户资料](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/saved-detail.png)
 
 保存与刷新要分别处理：写入已经成功而后续读取失败时，显示读取失败和刷新入口，不要提示重新提交写操作。查看源码：[父级刷新动作](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/detail.tsx)、[保存完成后的处理](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/edit.tsx)。
 
@@ -248,9 +248,9 @@ const table = useTableUrlState({
 
 创建六条带相同名称前缀的客户，搜索这个前缀，每页显示五条，再删除第二页唯一的记录。列表应回到第一页，保留搜索、状态筛选和排序。自动化用例会准备并清理自己的六条记录。
 
-![删除当前页记录前的确认](/assets/core/developing-apps/data-requests-and-state/delete.png)
+![删除当前页记录前的确认](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/delete.png)
 
-![删除后校正到有效页码并保留筛选结果](/assets/core/developing-apps/data-requests-and-state/corrected-page.png)
+![删除后校正到有效页码并保留筛选结果](https://static-docs.nocobase.com/v3/core/developing-apps/data-requests-and-state/corrected-page.png)
 
 查看源码：[删除操作](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/delete.tsx)、[总数与页码校正](https://github.com/nocobase/docs-examples-v3/blob/0db1a6aade41a18757f5a709aacd2df695fcf7f8/apps/customer-directory/client/pages/customers/use-customer-list.ts)。
 

@@ -76,7 +76,7 @@ Open the application URL in your browser (for example `http://127.0.0.1:13000/ma
 
 Keep the application path at the end of the URL (such as `/main/`). After signing in, the home page lists built-in capabilities and example prompts:
 
-![Home page of a newly created application before any business features are added.](/assets/core/tutorials/getting-started/home.png)
+![Home page of a newly created application before any business features are added.](https://static-docs.nocobase.com/v3/core/tutorials/getting-started/home.png)
 
 ## Describe your first business requirement
 
@@ -100,7 +100,7 @@ When development finishes, the Coding Agent runs tests, checks each item in a br
 
 Following the customer management example above, open the application URL and **Customers** appears in the sidebar. You can create customers, assign sales reps and follow-up dates, update statuses, search, and filter:
 
-![Customer list in the example app, with status, assigned sales rep, next follow-up date, and pagination.](/assets/core/tutorials/crm/customer-list-en.png)
+![Customer list in the example app, with status, assigned sales rep, next follow-up date, and pagination.](https://static-docs.nocobase.com/v3/core/tutorials/crm/customer-list-en.png)
 
 The Coding Agent also enables user and permission management. Using the example's sales rep role, verify permission boundaries:
 

@@ -5,7 +5,7 @@ description: The Opportunity follow-up agent reviews opportunities and suggests 
 
 The Opportunity follow-up agent reads everything on an opportunity: its fields, company, contacts, tasks, comments, approvals, emails and WhatsApp messages. Then it suggests the next step. It also reads the company's [company signals](company-signals.md) from the last 30 days. It never changes anything on its own. The suggestion appears as a card in the opportunity's timeline and waits in the owner's [To decide](inbox.md) page.
 
-![An Opportunity follow-up card with a recommendation, terms and the next step](/assets/apps/crm/opportunity-detail.webp)
+![An Opportunity follow-up card with a recommendation, terms and the next step](https://static-docs.nocobase.com/v3/apps/crm/opportunity-detail.webp)
 
 ## When it runs
 

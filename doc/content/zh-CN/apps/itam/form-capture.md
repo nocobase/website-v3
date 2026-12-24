@@ -19,7 +19,7 @@ NocoITAM 的 AI 可以替你填表：把需求、报价单、送货单这类材�
 | **维修** | 维修登记、维修报告和维修报价 |
 | **报废** | 报废登记和处置证明 |
 
-![表单整理的页面，右侧是按表单组的开关](/assets/apps/itam/zh-CN/form-capture.webp)
+![表单整理的页面，右侧是按表单组的开关](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/form-capture.webp)
 
 关闭某一组后，这组表单不再提供 AI，由你自己填写。在卡片上关闭表单整理，所有组都会关闭。修改开关需要业务设置的修改权限。
 
@@ -34,7 +34,7 @@ NocoITAM 的 AI 可以替你填表：把需求、报价单、送货单这类材�
 | **制造商** | 制造商名称 | 官网、支持网址、支持电话和邮箱 |
 | **分类** | 分类名称，可加一句用途 | 上级分类、规则、默认值和扩展字段 |
 
-![新建采购单时的 AI 整理](/assets/apps/itam/zh-CN/purchase-ai-organise.webp)
+![新建采购单时的 AI 整理](https://static-docs.nocobase.com/v3/apps/itam/zh-CN/purchase-ai-organise.webp)
 
 填好后核对表单：
 

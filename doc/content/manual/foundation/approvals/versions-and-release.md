@@ -24,7 +24,7 @@ Before switching a new version live, administrators can verify every change safe
 
 Click **Simulate submission** in the top-right corner, pick a sample applicant, and fill in test values such as discount rate and order amount. Without creating a real request or locking the draft, the engine traces the exact branch taken, every step visited, and the exact people assigned at each step:
 
-![Simulate submission dialog: choose a test applicant and enter discount and order values to trace the full approval path and resolved assignees without creating a real record](/assets/manual/foundation/approvals-sim.webp)
+![Simulate submission dialog: choose a test applicant and enter discount and order values to trace the full approval path and resolved assignees without creating a real record](https://static-docs.nocobase.com/v3/manual/foundation/approvals-sim.webp)
 
 ### 2. Run automated tests in the designer
 
@@ -34,7 +34,7 @@ When an approval includes automated test cases (authored by developers or your C
 
 Open **Version history**, select a candidate version, and click **Compare with current version**. The diff dialog summarizes every change across steps, branch conditions, voting modes, field permissions, people assignments, and linked scripts before you sign off:
 
-![Version diff dialog comparing candidate V3 against active V2 across steps, field permissions, voting rules, source files, and assignees](/assets/manual/foundation/approvals-release.webp)
+![Version diff dialog comparing candidate V3 against active V2 across steps, field permissions, voting rules, source files, and assignees](https://static-docs.nocobase.com/v3/manual/foundation/approvals-release.webp)
 
 ## Activating, copying, rolling back, and package import/export
 

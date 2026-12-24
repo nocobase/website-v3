@@ -89,6 +89,8 @@ Set the license in the same step:
 | External user limit | How many outside people can join through external portals; they do not count toward the internal limit. Shown only when an external portal is selected |
 | Valid through (UTC) | One year from today by default. After expiry the customer can view data but not change it; the data is kept |
 
+Enterprise `tenant` syncs licenses online for platform-hosted tenants. All people count as internal users and the external limit does not apply. Self-hosted offline import requires separate app support.
+
 **Step 3: Sign-in and administrators**
 
 Choose who at the customer manages the tenant application:
@@ -161,6 +163,8 @@ To check a new version or reproduce a problem without affecting the customer, op
 - Test tenants are listed in the **Test tenants** tab of the tenant list and are not counted in the production statistics; versions in testing can only be used by test tenants.
 
 ### When provisioning fails
+
+For a timeout at step 4, see [Developing and adapting tenant apps](develop-tenant-app.md).
 
 While provisioning is still queued or in progress, you can click **Cancel provisioning**: the queued deployment is cancelled and the tenant is marked as failed (cancelled). You can then retry provisioning or delete the tenant.
 
@@ -236,7 +240,7 @@ Portal licenses decide only which portals the tenant can use. Which employees ca
 
 **Edit user limits**
 
-In the **License & portals** tab, click **Edit user limits** to change the internal and external user limits. Leave a limit empty for no limit, or enter 0 to stop new users from being added. Once a limit is reached, tenant administrators cannot add more users of that type; existing users are not affected.
+In the **License & portals** tab, click **Edit user limits** to change the internal and external user limits. Leave a limit empty for no limit, or enter 0 to stop new users from being added. Once a limit is reached, tenant administrators cannot add more users of that type; existing users are not affected. With `tenant`, first platform sign-in uses a seat if it creates a person. Service accounts and the local administrator recorded at initialization are exempt.
 
 **Renew**
 
@@ -270,9 +274,9 @@ In the **Tenant administrators** tab, choose the person from the platform accoun
 
 ![The Tenant administrators tab.](https://static-docs.nocobase.com/v3/core/multi-tenant/platform-tenant-admins.png)
 
-- A new administrator automatically gets the administrator role in the tenant application the first time they sign in to it with their platform account.
-- After an administrator is removed, the platform withdraws that account's administrator role and ends its platform sign-in within about 30 seconds. Other roles the customer gave this account in the tenant application are not affected.
-- The **Tenant application** column shows whether each person has signed in to the tenant application yet.
+- Administrators receive access at first platform sign-in or on the next sync if they have signed in previously.
+- Removing a designation revokes automatic grants on sync and preserves manual grants. If no other administrator is active, the previous administrator retains access until the successor first signs in.
+- Check sign-in and administrator status in **Tenant application**.
 
 Each tenant keeps at least one administrator. The customer's ordinary employees are not added here; tenant administrators create them in **Organization and users** in the tenant application.
 

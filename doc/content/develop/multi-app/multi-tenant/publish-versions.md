@@ -15,14 +15,16 @@ A released version can be used both to provision new tenants and to upgrade exis
 
 ## Prepare the version package
 
+[Enable tenant support](develop-tenant-app.md) before building. Neither `sub-app` alone nor a tenant ID declaration provides license sync.
+
 Developers build the version package in the root directory of the tenant application project. The target must match the machine the deployment node runs on, for example Linux x64 with Node.js 24:
 
 ```bash
 pnpm build --target linux-x64 --node-version 24 --tar
-pnpm check:portal-archive storage/exports/dist.tar.gz
+tar -tzf storage/exports/dist.tar.gz
 ```
 
-The resulting `storage/exports/dist.tar.gz` is the version package. `check:portal-archive` checks that its portals are complete; do not upload it if the check fails. Increase the version in `package.json` whenever the content changes. When a [remote node](remote-nodes.md) has a different operating system, CPU architecture or Node.js version from the local node, tenants on it can only use versions built for its environment.
+Check the portals and dependencies in `storage/exports/dist.tar.gz`. If the project defines `check:portal-archive`, run `pnpm check:portal-archive storage/exports/dist.tar.gz` and resolve any failures before uploading. Increase the version in `package.json` whenever the content changes. When a [remote node](remote-nodes.md) has a different operating system, CPU architecture or Node.js version from the local node, tenants on it can only use versions built for its environment.
 
 ## Send the version package to the platform
 

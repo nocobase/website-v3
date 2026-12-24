@@ -15,14 +15,16 @@ metaDescription: 把租户应用的版本包手动上传或由 CI 推送到平�
 
 ## 准备版本包
 
+先按[租户应用开发与适配](develop-tenant-app.md)启用 `tenant`。仅启用 `sub-app` 或声明租户 ID 无法同步许可证。
+
 版本包由开发人员在租户应用的项目根目录构建。构建的目标平台要与部署节点所在的机器一致，例如部署节点是 Linux x64、Node.js 24：
 
 ```bash
 pnpm build --target linux-x64 --node-version 24 --tar
-pnpm check:portal-archive storage/exports/dist.tar.gz
+tar -tzf storage/exports/dist.tar.gz
 ```
 
-生成的 `storage/exports/dist.tar.gz` 就是版本包。`check:portal-archive` 检查其中的门户是否完整，失败时不要上传。每次内容有变化都要提升 `package.json` 中的版本号。[远程节点](remote-nodes.md)的操作系统、CPU 架构或 Node.js 版本与本地节点不同时，开通到这个节点的租户只能选择按它的环境构建的版本。
+上传前核对 `storage/exports/dist.tar.gz` 中的门户和依赖。如果项目定义了 `check:portal-archive`，再运行 `pnpm check:portal-archive storage/exports/dist.tar.gz`，检查通过后再上传。每次内容有变化都要提升 `package.json` 中的版本号。[远程节点](remote-nodes.md)的操作系统、CPU 架构或 Node.js 版本与本地节点不同时，开通到这个节点的租户只能选择按它的环境构建的版本。
 
 ## 把版本包传到平台端
 

@@ -1,172 +1,148 @@
 ---
 title: テナントアプリの開発と対応
-metaDescription: テナントごとに独立アプリを稼働させる NocoBase マルチテナント基盤向けに、マウントパス非依存設計、Platform SSO、安全なマイグレーション、マルチポータル構成、リリースパッケージ作成を解説します。
+metaDescription: Enterprise の tenant 機能でテナントアプリを作成・更新し、サインイン、ポータル権限、ユーザー上限を確認して、ステップ 4 の同期エラーに対処します。
 ---
 
-NocoBase のマルチテナントは**テナントごとに独立したアプリを稼働させる（app-per-tenant）**モデルを採用しています。テナントアプリは 1 つの独立した NocoBase 3 アプリとしてビルドおよび配布され、顧客ごとに専用インスタンスが開通されます。開発や対応を始める前に [マルチテナントの概要](overview.md) と [子アプリの開発とパッケージング](../apps/develop-sub-apps.md) を確認してください。
+Enterprise の `tenant` を使うと、ライセンス同期のコードを書かずに[マルチテナントプラットフォーム](overview.md)でホストするアプリを作成できます。プラットフォームサインイン用の `sub-app` も自動で有効になります。`sub-app` 単独ではライセンスは同期されません。
 
-## テナントアプリとマルチテナントプラットフォームの関係
+## テナントアプリを新規作成する
 
-プラットフォーム側は `@nocobase/app-plugin-deployment`、`@nocobase/app-plugin-multi-app`、`@nocobase/app-plugin-identity-provider` を組み合わせてインスタンスとプラットフォーム認証を管理し、テナントアプリ側は `@nocobase/app-plugin-platform-sso`（および必要に応じて `@nocobase/app-plugin-multi-portal`）を統合します。
+### ポータルの有無を選ぶ
 
-| 層 | プラットフォーム側の責務 | 各テナントインスタンス側の責務 |
-| --- | --- | --- |
-| 認証と権限 | プラットフォームアカウント、テナント管理者割り当て、OIDC クライアント資格情報、SSO スイッチ | ローカルユーザーテーブル、セッション、業務ロール、ページと操作の権限、データ範囲、ローカル復旧管理者 |
-| 実行とデータ | バージョンパッケージ、デプロイノード、インスタンスライフサイクル、バックアップ、ポータルライセンス | 独立したデータベース、`storage/` ディレクトリ、実行時設定ストア、顧客の業務データすべて |
-| 配布 | 不変の `dist.tar.gz` 受け入れ、テストテナント検証、テナント単位のアップグレード実行 | アプリコード、データベースマイグレーション、シード、任意のモジュール式ポータルパッケージ |
-
-単一用途で `pnpm nocobase deploy` を使う一般的な子アプリ（[子アプリの開発とパッケージング](../apps/develop-sub-apps.md)）と比べ、テナントアプリは単一の不変リリースラインで多数の独立顧客インスタンスを支えます。そのためすべてのバージョンパッケージはマウントパス非依存であり、`NOCOBASE_TENANT_ID` を宣言し、アップグレード時に既存顧客データを壊さず、環境固有のシークレットやサンプルデータを含めないことが必須です。
-
-## プロジェクト構成、マウントパス、`app.publicOrigin` の衛生管理
-
-### Enterprise の `sub-app` 機能から初期化する
-
-取得権限のある商用レジストリーから `sub-app` テンプレートで新規作成するか、既存の Enterprise アプリで `sub-app` 機能を有効化します。
+Enterprise パッケージを取得できるよう npm レジストリを設定します。以下は beta 版の例です。プリセットが見つからない場合は、作成ツールと Enterprise テンプレートの両方が `tenant` に対応しているか確認してください。実行するのはどちらか一方です。モジュールごとに利用を許可する場合は、2 つ目を実行して[ポータルを追加](../multi-portal/quickstart-and-setup.md)します。
 
 ```bash
-# 方法 1：sub-app テンプレートから新規作成
-pnpm create @nocobase/app@beta my-tenant-app --template sub-app --template-tag beta
+pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
+```
+
+```bash
+pnpm create @nocobase/app@beta my-tenant-app --template tenant+multi-portal --template-tag beta
+```
+
+ローカル設定を初期化し、起動時に表示される `Local:` の URL を開きます。例では SQLite を使います。デプロイ先のデータベースに合わせてドライバーを選んでください。単独で開発するときはテナントの紐付け変数を設定しません。ローカルでサインインできたら、連携の確認に進みます。
+
+```bash
 cd my-tenant-app
-pnpm nocobase config init
+pnpm nocobase config init --dialect sqlite
 pnpm nocobase config check
+pnpm dev
+```
 
-# 方法 2：既存の Enterprise プロジェクトで sub-app を有効化
-pnpm app:enable sub-app
-pnpm app:enable sub-app --apply
+## 既存の Enterprise アプリに導入する
+
+**先にベーステンプレートを更新し、その後で機能を有効にします。** `app:enable` は機能に関係するファイルと依存関係、記録上のテンプレートバージョンを更新します。ベースのソースや他のプラグインは更新しません。`sub-app` を使用中でもベースを確認してください。対象バージョンへの更新が完了していれば、新版の比較用プロジェクトを用意し、設定の重複を確認して `tenant` を有効にします。
+
+### バックアップと新旧テンプレートの取得
+
+ソースをコミットし、データベース、アップロードファイル、設定をバックアップします。`package.json` の `nocobase.templatePackage`、`nocobase.defaultTemplateVersion`、`nocobase.capabilities` を確認します。元の Enterprise パッケージのバージョンは作成時の記録やリリース情報で特定します。ベーステンプレートのバージョンと異なる場合があります。アプリ自体の `version` は使いません。
+
+アプリ外の空のディレクトリで、`OLD_VERSION` に元のパッケージのバージョンを、`NEW_VERSION` に `tenant` 対応の公開済みバージョンを設定します。以降は同じシェルで実行します。取得できない場合はレジストリの権限を確認し、旧版を新版で代用しないでください。
+
+```bash
+mkdir old new
+npm pack "@nocobase/app-template-enterprise@${OLD_VERSION:?}" --ignore-scripts --pack-destination old
+npm pack "@nocobase/app-template-enterprise@${NEW_VERSION:?}" --ignore-scripts --pack-destination new
+tar -xzf old/*.tgz -C old --strip-components=1
+tar -xzf new/*.tgz -C new --strip-components=1
+OLD="$PWD/old"
+NEW="$PWD/new"
+cp -R old old-ref
+cp -R new new-ref
+```
+
+ベースの更新が完了している場合は `NEW` と `new-ref` だけを用意し、`new-ref` で既存の機能を再現します。
+
+`--from` には `package.json`、`presets/base.json`、`scripts/app-capability.mjs` がある展開先のルートを指定します。元のディレクトリは変更せず、`old-ref` と `new-ref` だけで比較用プロジェクトを作成します。
+
+### ベースの更新とバージョン・ファイルの確認
+
+1. 両方のコピーで元の機能を再現します。マルチポータルを使用中ならそれぞれで `node scripts/app-capability.mjs multi-portal --apply` を、`sub-app` も使用中なら `node scripts/app-capability.mjs sub-app --apply` も実行します。新しい機能はまだ追加しません。
+2. プロジェクトの `nocobase-app-upgrade` に従い、旧版の比較用プロジェクトを共通の基点として、新版と既存アプリを 3 方向マージします。マルチポータルを使用中ならアプリのルートで `node "$NEW/scripts/app-capability.mjs" multi-portal --app "$PWD" --from "$OLD"` を実行して競合を確認できます。ベースのソース、スクリプト、プリセット、設定、プラグイン、開発ツールの依存関係を統合し、アプリ名とバージョン、DB ドライバー、ワークスペース、独自ポータル、業務用マイグレーションを残します。
+3. アプリのルートで `pnpm install`、`pnpm nocobase config check`、`pnpm dev` を順に実行し、DB のコピーでポータルと業務データを確認します。`nocobase.defaultTemplateVersion` が新版と一致し、元の機能一覧が変わっていないことを確認します。基本ファイルと依存関係も比較し、差分が独自の変更だけになったら開発サーバーを停止してバックアップします。
+
+### テナント設定の重複を解消する
+
+アプリのルートで次のコマンドを実行するとファイル名だけが表示されます。`server/config/app.ts` などの `env` マッピング、ワークスペースのパッケージ、`.env`、`config.yml`、起動環境を確認します。
+
+```bash
+rg --hidden --no-ignore -l 'NOCOBASE_TENANT_ID|tenantId' -g '!node_modules' -g '!.git' -g '!storage' -g '!dist' .
+```
+
+独自に追加した `NOCOBASE_TENANT_ID` のマッピングを削除します。業務コードでは `tenant` 設定の `tenantId` を参照するか、別名の業務用設定を使います。DB の列やプラットフォームが渡す変数は残します。単独で起動するときはローカルの紐付け設定をすべて解除します。テナント ID だけ残っていても設定不足で起動できません。
+
+### テナント機能の有効化と競合の解消
+
+マルチポータルを追加する場合は、先に以下の手順の `tenant` を `multi-portal` に置き換え、比較用プロジェクトの作成から実行します。続いて `new-ref` で `node scripts/app-capability.mjs tenant --apply` を実行し、目的の構成を作ります。アプリのルートで変更をプレビューします。更新後の `--from` には同じバージョンの `NEW` を使います。
+
+```bash
+pnpm app:enable tenant --from "$NEW"
+```
+
+競合がなければ `pnpm app:enable tenant --from "$NEW" --apply` を実行します。競合があれば `new-ref` と照合して `conflicts` の各ファイルをマージし、削除予定のファイルへの参照が残っていないか確認します。`client/plugins.ts` と `server/plugins.ts` の独自ポータルのインポート、登録、関連する依存関係を残し、プラットフォームサインインを組み込みます。サーバーでは `multi-portal` の後に `tenant-license` を登録します。
+
+手動で統合した後も競合として表示されるファイルごとに `--keep` を指定します。上記の 2 ファイルだけが該当する場合は、次のコマンドで適用します。
+
+```bash
+pnpm app:enable tenant --from "$NEW" --keep client/plugins.ts --keep server/plugins.ts --apply
+```
+
+依存関係をインストールし、再度プレビューします。`conflicts`、`files`、`tool` がすべて空であることを確認し、DB のコピーで再起動してポータルと業務データを再確認します。
+
+```bash
 pnpm install
-pnpm nocobase config init
 pnpm nocobase config check
+pnpm app:enable tenant --from "$NEW"
 ```
 
-顧客ごとにライセンス可能な業務ポータルを組み込む場合は、`sub-app` を有効化した**あとで** `multi-portal` を有効化します（`pnpm app:enable multi-portal --apply`）。
+## 連携を確認する
 
-### ルート、静的資産、コールバックを再配置可能に保つ
+### 子アプリ、マウントパス、プラットフォームサインイン
 
-`pnpm build` は再配置可能な成果物を出力します。Vite は相対アセット URL（`./`、またはビルド時指定の `CDN_BASE_URL`）を生成し、サーバーはプラットフォームがインスタンス起動時に注入する `APP_BASE_PATH` と `APP_PUBLIC_ORIGIN` で配信します。
+- `package.json` の `nocobase.capabilities` に `sub-app` と `tenant` があり、ポータルを使う場合は `multi-portal` もあることを確認します。`server/config/platform.ts`、クライアントとサーバーの `platform-sso` 登録、`server/config/auth.ts` の `withTenantAuth(withPlatformAuth(...))` を確認し、`isolated` と `email` の両方のアカウント連携用コールバックを残します。
+- ルートやリソースのパスに `/main` を固定せず、サーバーのコールバックには実行時の `app.publicOrigin` と `app.publicBasePath` を使います。テストテナントでプラットフォームサインインを有効にし、プラットフォームアカウントでサインインして同じテナントのワークスペースに戻ることを確認します。
 
-同じアーカイブがどのテナント用パスプレフィックスでも動作するよう、クライアントとサーバー全体でパス設計を守ってください。
+### ライセンス同期とポータルの利用許可
 
-- **`/main`、テナントスラッグ、単一ホスト URL をハードコードしない**：ルート定義、リンク、API 呼び出し、リダイレクト、サーバー側コールバックのすべてで固定パスを避けます。
-- **クライアントのルートと URL**：ページルートはアプリルート相対（例：`/orders`、`/settings/storage`）で宣言し、HTTP 通信には `useApiClient()`（ポータル内は `usePortalApi()`）、実行時 URL には `@nocobase/app-client` の `resolveAppUrl()`、`public/` 配下の静的資産には `resolveAssetUrl()` を使います。
-- **サーバーの外部リンクとコールバック**：生の HTTP ヘッダーや固定の `/main` ではなく、`app.config.get('app.publicOrigin')`（`APP_PUBLIC_ORIGIN`）と `app.config.get('app.publicBasePath')`（`APP_BASE_PATH`）から組み立てます。
-- **クロスオリジン依存を避ける**：ブラウザー側でプラットフォームの Cookie に依存したり、プラットフォームドメインへ直接クロスオリジン API 呼び出しを行ったりしてはいけません。
+`nocobase.portalEntitlements` が `2` で、`server/config/index.ts` が `server/config/tenant.ts` を読み込み、サーバーに `@nocobase/app-plugin-tenant-license` が登録されていることを確認します。`server/app.ts` ではアプリのルートより前に `tenantLicenseMiddleware` を追加します。紐付け情報はデプロイ時にプラットフォームが渡します。
 
-### `NOCOBASE_TENANT_ID` と実行時変数の宣言
+起動時と通常 30 秒ごとに同期します。再起動や一時的な通信障害があっても、リース期間内は保存済みの有効なライセンスで動作します。契約満了後は読み取り専用になり、テナントの停止時やオンラインリース失効時は業務 API が利用できなくなります。
 
-`pnpm build` は各セクションの `env` マッピングを `dist/variables.json` に、設定ルールを `dist/config-manifest.json` に出力します。
+管理対象のポータルは同期時にインストールされます。アプリ内では手動でインストールやアンインストールはできません。書き込み可能な間はインストール済みポータルの有効・無効を切り替えられます。許可を取り消して同期すると、データは残りますが、画面と API の両方にアクセスできなくなります。従業員の業務権限はアプリのロールで管理します。
 
-- **`NOCOBASE_TENANT_ID` を宣言する**：ローカル開発を妨げないよう `required: false` 付きでサーバー設定の `env` にマッピングします。マルチテナントプラットフォームはアップロード時に `NOCOBASE_TENANT_ID` の宣言を確認し、未宣言のバージョンからのテナント開通を拒否します。実行時に `NOCOBASE_TENANT_ID` が設定されていると、バックアップ CLI は PostgreSQL のバックアップと復元を対象テナントのスキーマに限定します。
-- **シークレットと実行時データをソースとアーカイブから除外する**：`config.yml`、`.env`、`storage/`、稼働中インスタンスの認証情報をリポジトリや `dist.tar.gz` に入れないでください。`DB_*`、`SECRETS_KEYS`、`INITIAL_ADMIN_*`、`APP_PUBLIC_ORIGIN`、`APP_BASE_PATH`、`PLATFORM_*`、`NOCOBASE_TENANT_ID` は開通時にプラットフォームがインスタンスごとに注入します。
+### テナント管理者とローカルでの復旧
 
-## Platform SSO、テナント内権限、ローカル復旧
+指定された管理者はプラットフォームアカウントで初めてサインインすると、ユーザー、ロール、ポータルを管理できます。サインイン済みのメンバーを管理者に変更すると、再ログインせずに同期時に権限が付きます。判定には検証済みのプラットフォーム ID の紐付けとメンバーのロールだけを使い、ユーザー名やメールアドレスから推測しません。ローカル管理者を残し、テナントのベースパス配下の `/login?auth=local` で復旧用のサインインを確認します。
 
-### `@nocobase/app-plugin-platform-sso` を接続する
+プラットフォームで指定を解除すると、同期で自動付与分が取り消され、手動付与分は残ります。アプリで自動付与分を取り消した場合、指定が続く間はサインインや同期でも復活しません。指定を解除して同期した後に再指定すると再付与されます。発行者や署名公開鍵を変更しても履歴は残ります。
 
-テナントアプリに `@nocobase/app-plugin-platform-sso` の 3 要素が登録されていることを確認します（`sub-app` プリセットでは既定で設定済みです）。
+### 内部ユーザー数の上限
 
-1. **サーバーとクライアントのプラグイン登録**：`server/plugins.ts` に `@nocobase/app-plugin-platform-sso/server` を、`client/plugins.ts` に `@nocobase/app-plugin-platform-sso/client` の `platformSso()` を登録し、ヘッダーの `app-switcher` にスタイルが当たるようプラグインの `client` ディレクトリをアプリの Tailwind スキャン対象へ含めます。
-2. **プラットフォーム設定ファクトリー**：`server/config/index.ts` の `platform` セクションに `@nocobase/app-plugin-platform-sso/config` の `definePlatformConfig()` を登録します。`PLATFORM_URL` と `PLATFORM_SSO_*`（`ISSUER`、`IDENTITY_NAMESPACE`、`CLIENT_ID`、`CLIENT_SECRET`、`APP_ID`、`ACCOUNT_LINKING_MODE`）をマップし、安全なフィールド（`platform.url`、`platform.sso.enabled`、`platform.sso.providerId`、`platform.sso.appId`、`platform.sso.accountLinkingMode`）だけを公開してシークレットは一切送りません。
-3. **ネイティブ認証へのマージ**：`platformAuthOptions(runtime, { admitSubject })`（または `@nocobase/app-plugin-platform-sso/server/host-auth` の `withPlatformAuth(localAuth, (runtime) => ({ admitSubject, admitLinkTarget }))`）をネイティブ認証設定にマージします。Better Auth の OAuth Proxy プラグインはコールバック直接登録と競合するため削除してください。
+使用数の報告とサーバーの制限では、未削除の個人アカウント（`kind = person`、`deletedAt` が null）を数えます。サービスアカウントは対象外です。初期化は制限されません。空の DB で認証の初期化中に作成・記録された唯一の初期ローカル管理者は除外されます。既存ユーザーがいる DB で識別記録がなければ、管理者も数えます。ユーザー名やメールアドレスでは判定しません。すべての個人を内部ユーザーとして扱うため、外部ユーザーの上限は適用されません。
 
-アカウントリンクモードは既定の `isolated`（`PLATFORM_SSO_ACCOUNT_LINKING_MODE=isolated`）を維持します。`(providerId, accountId)` と合成アドレス `sso.invalid` で紐づけるため、プラットフォーム側のプロフィール変更でローカルユーザーが乗っ取られません。`email` モードを明示採用する場合は、`@nocobase/app-plugin-authentication/server` の `authTransactionConnection()` 経由で参照する `admitLinkTarget(userId, subject)` を実装し、管理者や復旧アカウントへの紐づけを拒否してください。プロフィール項目でプラットフォームユーザーを識別してはいけません。
+上限に達すると、同時追加やアカウント作成を伴う初回のプラットフォームサインインも含め、新規追加が拒否されます（`USER_LIMIT_REACHED`）。既存ユーザーは引き続き利用できます。個人アカウントを削除するか、上限を引き上げて同期してから再試行します。ログインメッセージを変更する場合も `client/app.ts` の `tenantFetch(runtime)` は残します。
 
-### プラットフォーム認証とテナント業務権限を分離する
+## 業務データの保持と移行
 
-Platform SSO が証明するのは「誰がサインインしたか」だけであり、テナント内の業務ロールは自動付与されません。
+実行済みのマイグレーションは変更せず、スキーマ変更には新しいマイグレーションを追加します。再初期化で顧客設定を上書きしたりサンプルデータを投入したりしないよう、空の DB と旧 DB のコピーで確認します。新規テナントのデータは独立しています。パッケージには元の業務 DB やアップロードファイルが含まれないため、データ移行には別途[バックアップと復元](backups-alerts-and-ops.md)を行います。
 
-- テナント管理者の付与はプラットフォーム側のテナント管理者設定で制御されます。顧客従業員のアカウント、業務ロール、ページ権限、操作権限、データ範囲はすべて各テナントのデータベース内で管理します。
-- すべての業務 API ルートにサーバー側の認証と `authz.guard(...)` や `authz.policy(...)` を個別に実装します。UI 上でメニューやボタンを隠すだけでは認可になりません。
-- メールアドレス、ユーザー名、プラットフォームロールの一致を根拠にテナント管理権限を与えてはいけません。
+## パッケージの作成・アップロードとテストテナントの開通
 
-### ローカル管理者による復旧と安全なサインアウトを維持する
-
-プラットフォームが一時到達不能になった場合や SSO を無効化した場合でも、テナントは復旧できる必要があります。
-
-- `<テナントベースパス>/login?auth=local` のローカルサインインを有効のまま保ち、テナントのローカル管理者が緊急ログインできるようにします。
-- ローカルサインアウト後は `@nocobase/app-plugin-platform-sso/client` の `platformSignOutPath`（`/login?signedOut=1`）へ遷移させ、有効なプラットフォームセッションによる自動再ログインループを防ぎます。
-- PKCE、ID トークン検証、HTTPS 証明書検証を弱めず、テナント側に非 HTTPS 許可スイッチを作らないでください（制御下の HTTP 許可はプラットフォーム側のみで設定します）。
-
-詳細なトラブルシューティングと上書き可能な SSO ルートは [プラットフォーム統一ログイン（Platform SSO）](../apps/platform-sso.md) を参照してください。
-
-## テナント単位のデータベースマイグレーションと安全なアップグレード
-
-1 つのバージョンパッケージで多数の独立した顧客データベースを順次アップグレードするため、すべての変更は**新規テナント開通**と**既存の全サポートバージョンからのアップグレード**の両方で安全に完了する必要があります。基本規約は [マイグレーションとシード](../../app/database/migrations-and-seeds.md) を参照してください。
-
-### 自動マイグレーションと前方互換のスキーマ進化
-
-- **`main` 接続の起動時自動実行を維持する**：既定の `main` 接続は `schemaManagement: 'managed'`、かつ `migrations.autoRun: true` と `seeds.autoRun: true` が既定値です。これによりプラットフォームは開通時とバージョンアップ時に未適用タスクを自動実行します。
-- **公開済みマイグレーションは不変とする**：一度アップロードしたバージョンに含まれるマイグレーションは、整形だけでも SHA-256 チェックサムが変わり既存テナントでチェックサム不整合を起こします。修正やデータ補完は必ず新しいタイムスタンプのマイグレーションを追加してください。
-- **破壊的変更は拡張と縮小（expand-and-contract）で行う**：既存列の改名や構造変更では、まず NULL 許容の新列を追加してデータを補完し、コード移行後の別リリースで制約強化や旧列削除を行います。アプリコードの差し戻しでは実行済みマイグレーションは戻らないため、ロールバックはアップグレード前バックアップの復元に依存します。
-- **マイグレーションを自己完結させる**：実行時のモデル定義や動的レジストリーをインポートせず、Collection Builder でスキーマ操作を明示記述します。
-
-### べき等なシードと本番環境からのサンプルデータ除外
-
-- **通常シードには動作必須のレコードのみ**：システム辞書や必須ルールなど不可欠な初期データだけを通常シードに置き、既存キーを確認してから挿入してテナント管理者の編集を上書きしないようにします。
-- **デモ用データは `sample: true` で分離する**：ローカル確認や営業デモ向けのサンプルシードには必ず `sample: true` を付けます。
-
-```ts
-import { defineSeed } from '@nocobase/db';
-
-export default defineSeed({
-  name: '202612010001_demo_records',
-  sample: true,
-  async run(context) {
-    // app.sampleData または APP_SAMPLE_DATA が true のときのみ実行
-  },
-});
-```
-
-本番環境とプラットフォーム管理テナントでは `app.sampleData`（`APP_SAMPLE_DATA`）を未設定または `false` に保ち、顧客環境へデモ行が入らないようにします。
-
-### データベースドライバー、スキーマ分離、バックアップ互換性
-
-- **対応ドライバーを `dependencies` に昇格する**：プラットフォームはバージョンパッケージに同梱されたドライバーからデータベース方言を選択できます（`GET /deployment/versions/{id}/setup`）。対応する公式ドライバーはビルド前に `devDependencies` から `dependencies` へ移してください（`pnpm build` がオフラインで検証します）。
-- **テナントスキーマ分離を守る**：PostgreSQL や KingbaseES で `NOCOBASE_TENANT_ID` を使う場合、テーブル、ビュー、パーティション、制約をすべて設定済みスキーマ内に収め、他スキーマへの参照を避けます。
-- **バックアップ機能を確認する**：PostgreSQL や KingbaseES の有効化、バックアップ、復元の前に App Host は `node dist/cli/index.js backup capabilities --json` を実行し、`schemaBackup: true` と `schemaRestore: true` を要求します。`@nocobase/app-cli`、`@nocobase/app-server`、`@nocobase/backup` は揃えて更新してください。
-
-## 任意：テナントアプリ内でのマルチポータル構成
-
-顧客ごとに業務モジュールを個別ライセンスしたい場合（例：設備管理と試薬管理を顧客ごとに選択）、`@nocobase/app-plugin-multi-portal` で各モジュールをポータルとして構成します。
-
-1. `sub-app` を有効化したプロジェクトで `pnpm app:enable multi-portal --apply` を実行し、各モジュールを `packages/app-portal-<name>/` として作成し、`package.json` に `nocobase.portal` メタデータを宣言します。
-2. サーバー側で `defaultInstalled: false` として登録し、ページは `definePortalRoutes()`、API は `/api/portals/<key>` 配下の `definePortalApiRoutes()` で定義し、`database: { connections: { main: {} } }` を使います。
-3. 別ポータルのテーブルやサービスに依存する場合は登録時に `dependencies` を明記し、すべてのポータルディレクトリをアプリの Tailwind スキャン対象へ含めます。
-4. すべてのポータルパッケージをアプリルートの実行時 `dependencies` に保ちます。インポート時に `@nocobase/app-plugin-deployment` が `nocobase.portal` を持つルート実行時依存を走査し（`artifact.portalPackages`）、プラットフォームの **Portal catalog** へ自動登録します。
-
-これにより、アプリを再ビルドせずにプラットフォーム側からポータルの表示情報編集、よく使う組み合わせの作成、テナントごとのポータル付与と取り消しを行えます。ポータル実装の詳細は [ポータルの開発](../multi-portal/develop-a-portal.md) を参照してください。
-
-## リリースアーカイブのパッケージングと公開
-
-内容を変更してビルドする前に `package.json` の `version` を上げます（ビルドメタデータなしの厳密な SemVer）。プラットフォーム上のバージョンは不変のため、同じバージョン番号で異なる内容を再アップロードすると失敗します。
-
-テナントアプリのルートで、デプロイノードの OS、CPU アーキテクチャ、libc、Node.js メジャーバージョンに合わせてビルドします（例：Linux x64、Node.js 24）。
+デプロイノードに合わせてビルドします。以下は Linux x64、Node.js 24 の例です。
 
 ```bash
 pnpm build --target linux-x64 --node-version 24 --tar
+tar -tzf storage/exports/dist.tar.gz
 ```
 
-プロジェクトにポータルアーカイブ検証スクリプト（`check:portal-archive` など）がある場合はアップロード前に実行します。
+1. `dist/variables.json` の紐付け変数の宣言を確認し、ローカル設定や秘密情報を含めずに `storage/exports/dist.tar.gz` を[アップロード](publish-versions.md)します。
+2. [テストテナントを開通](tenant-lifecycle.md)します。プラットフォームでのホストとアップロードしたバージョンを選択し、必要なポータルを許可します。管理者用の枠を確保し、プラットフォームサインインを有効にして管理者を指定します。
+3. 全 5 ステップが完了し、**License & portals** で発行済みと適用済みの版が一致し、選択したポータルが利用可能になったことを確認します。指定アカウントでサインインすると、アプリはプラットフォームの要求に応じて次回以降の同期で状態を報告します。**Tenant administrators** でサインインと管理者権限を確認します。
 
-```bash
-pnpm check:portal-archive storage/exports/dist.tar.gz
-```
+## ステップ 4 のライセンス同期タイムアウトを調べる
 
-生成される `storage/exports/dist.tar.gz` には `dist/`（本番 `dist/node_modules`、`dist/variables.json`、`dist/config-manifest.json` を含む）、`config.example.yml`、任意の Docker ファイルが含まれ、実行時設定、データベース、ストレージデータは含まれません。
+ライセンス発行とポータルのインストール時に、初回の同期結果が約 3 分届かないと `LICENSE_SYNC_TIMEOUT` が発生します。開通の進捗とデプロイログを確認し、次にテナントインスタンスのログを調べます。
 
-プラットフォームへの送信方法は 2 通りです。
-
-- **手動アップロード**：プラットフォームの **Apps & versions → Upload version package** から送信します。
-- **CI からの自動プッシュ**：**System settings → API keys** で対象アプリ向けのキーを発行し、`x-api-key` とタイムスタンプ付き UUID の `Idempotency-Key` を付けて `POST <プラットフォーム URL>/api/deployment/artifacts/import` へ送信します。
-
-送信直後のバージョンは **Testing** 状態になります。まず **Test** テナントを開通またはアップグレードして動作を確認し、問題なければ **Release to production tenants** で本番テナントへ公開します。アップロード手順、CI プッシュ例、ポータルカタログ管理、テナント展開は [テナントアプリバージョンの公開](publish-versions.md) と [テナントの開通、管理、アップグレード](tenant-lifecycle.md) を参照してください。一般的なビルドオプション（`CDN_BASE_URL` や `dist retarget` を含む）は [ビルド、デプロイ、アップグレード](../../app/engineering/build-and-upgrade.md) を参照してください。
-
-## リリース前のローカル検証チェックリスト
-
-新しいバージョンパッケージをプラットフォームへ送る前に、ローカルで次を確認します。
-
-1. **静的チェックとテスト**：`pnpm typecheck`、`pnpm lint`、`pnpm test`、`pnpm nocobase config check --no-connect`、`pnpm nocobase authorization check`（定義されていれば `pnpm openapi:check` も）を実行し、エラーがないことを確認します。
-2. **アーカイブとマニフェスト確認**：`pnpm build --target <プラットフォーム> --node-version 24 --tar` を実行し、`tar -tzf storage/exports/dist.tar.gz` に `.env`、`config.yml`、`storage/` が混入していないこと、`dist/variables.json` に `NOCOBASE_TENANT_ID` があること、`dist/package.json` の `dependencies` に必要なデータベースドライバーがあること、および PostgreSQL や KingbaseES 向けに `node dist/cli/index.js backup capabilities --json` が通ることを確認します。
-3. **マルチポータル確認（使用時）**：各ポータルが `nocobase.portal` を宣言し実行時 `dependencies` に含まれることを確認し、用意されていれば `pnpm check:portal-archive storage/exports/dist.tar.gz` を実行し、未インストールポータルの `/api/portals/<key>/*` が `404` を返すことを確認します。
-4. **既定以外のベースパス確認**：`/tenant-preview` などの既定以外の `APP_BASE_PATH` と `APP_PUBLIC_ORIGIN` でビルド済みサーバーを起動し、`GET <APP_BASE_PATH>/api/healthz` が `ok: true` を返し、画面表示、リロード、静的資産、API、WebSocket が `/main` 前提なしで動作することを確認します。
-5. **新規およびアップグレードのマイグレーション演習**：空データベースと前バージョンデータベースの複製双方で `pnpm nocobase db apply` を実行し、チェックサム不整合がないこと、顧客の既存設定やデータが保持されること、`APP_SAMPLE_DATA` 未設定時にデモデータが投入されないことを確認します。
-6. **認証と権限境界の確認**：`<APP_BASE_PATH>/login?auth=local` でのローカル復旧ログイン、`/login?signedOut=1` へのサインアウト（自動再ログインなし）、匿名 `401`、無権限 `403` を確認します。プラットフォームへアップロードしたあとは、本番リリース前に **Test** テナントで実際の Platform SSO ログイン、アプリ切替、ポータル認可を検証してください。
+- **同期履歴がない場合**は、インスタンスの稼働とデプロイした版の `tenant` を確認します。プラットフォームから `NOCOBASE_TENANT_ID`、`NOCOBASE_INSTANCE_ID`、`NOCOBASE_LICENSE_PUBLIC_KEY`、`NOCOBASE_LICENSE_REFRESH_URL`、`NOCOBASE_LICENSE_REFRESH_SECRET` が渡されているか、値を出力せずに確認します。機能がなければ新版をビルドしてアップロードし、その版でテストテナントを開通します。
+- **同期エラー**。`LICENSE_NETWORK_FAILED` や `LICENSE_REFRESH_TIMEOUT` ではノードから見たプラットフォームのアドレス、DNS、プロキシ、ファイアウォールを確認します。`LICENSE_SIGNATURE` は署名公開鍵、`LICENSE_ISSUER` は発行者（`NOCOBASE_LICENSE_ISSUER`）、`LICENSE_IDENTITY` はテナントとインスタンスの紐付けを確認します。検証に失敗しても現在の有効なライセンスは保持されます。
+- **版が一致してもポータルが使えない場合**は、ポータルパッケージ、依存関係、登録を確認し、修正後にプラットフォームからインストールを再試行します。既存インスタンスの接続や設定を修正した場合は失敗したステップから再試行します。
+- **前任者に管理者権限が残る場合**。`TENANT_ADMIN_REVOCATION_DEFERRED` は他に有効な管理者がいないことを示します。ライセンスは適用されますが、後任者が初めてサインインするまで前任者の権限が残ります。後任者のサインイン後に前任者の自動付与分が取り消されたことを確認します。

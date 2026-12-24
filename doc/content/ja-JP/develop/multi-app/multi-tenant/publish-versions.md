@@ -15,14 +15,16 @@ metaDescription: テナントアプリのバージョンパッケージを手動
 
 ## バージョンパッケージの準備
 
+ビルド前に[テナント機能を有効化](develop-tenant-app.md)します。`sub-app` 単独やテナント ID の宣言だけではライセンスは同期されません。
+
 バージョンパッケージは、開発者がテナントアプリのプロジェクトのルートディレクトリでビルドします。ビルドのターゲットはデプロイノードが稼働するマシンに合わせます。たとえばデプロイノードが Linux x64、Node.js 24 の場合は次のとおりです。
 
 ```bash
 pnpm build --target linux-x64 --node-version 24 --tar
-pnpm check:portal-archive storage/exports/dist.tar.gz
+tar -tzf storage/exports/dist.tar.gz
 ```
 
-生成された `storage/exports/dist.tar.gz` がバージョンパッケージです。`check:portal-archive` はポータルがそろっているかを確認します。失敗した場合はアップロードしないでください。内容を変更するたびに `package.json` のバージョン番号を上げます。[リモートノード](remote-nodes.md)の OS、CPU アーキテクチャ、Node.js のバージョンがローカルノードと異なる場合、そのノードに開通するテナントは、その環境向けにビルドしたバージョンしか選べません。
+`storage/exports/dist.tar.gz` のポータルと依存関係を確認します。プロジェクトに `check:portal-archive` があれば `pnpm check:portal-archive storage/exports/dist.tar.gz` を実行し、問題を解消してからアップロードします。内容を変更するたびに `package.json` のバージョン番号を上げます。[リモートノード](remote-nodes.md)の OS、CPU アーキテクチャ、Node.js のバージョンがローカルノードと異なる場合、そのノードに開通するテナントは、その環境向けにビルドしたバージョンしか選べません。
 
 ## バージョンパッケージをプラットフォームに送る
 

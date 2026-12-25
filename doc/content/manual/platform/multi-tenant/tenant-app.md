@@ -15,7 +15,7 @@ In an empty folder or an existing Enterprise app workspace, ask your Coding Agen
 
 ## Split sellable modules with Multi-portal
 
-To sell business modules per contract and enable add-ons live, ask your Coding Agent to enable [Multi-portal](../multi-portal.md) **after** enabling `tenant` and scaffold each module as a portal package (see [Multi-portal › Creating and developing portals](../multi-portal.md#creating-and-developing-portals) for package conventions and local preview). Follow three release rules for the Multi-tenant Platform:
+To sell business modules per contract and enable add-ons live, ask your Coding Agent to enable [Multi-portal](../multi-portal.md) **after** enabling `tenant` and add each module as a portal (see [Multi-portal](../multi-portal.md) for creating and developing portals). Follow three release rules for the Multi-tenant Platform:
 
 - **Uninstalled by default**: Keep `defaultInstalled: false` on server registration so the platform installs licensed portals automatically; uninstalled portals return `404` on `/api/portals/<key>`.
 - **Portal metadata, runtime dependencies & stable keys**: Declare `nocobase.portal` in each portal's `package.json` and list it in root runtime `dependencies` so imports populate the **Portal catalog** automatically; keep `nocobase.portal.key` unchanged after publishing.

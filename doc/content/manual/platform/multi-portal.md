@@ -15,34 +15,9 @@ Entering a portal switches the frame to that portal's own layout, logo, and navi
 - **Shared identity and releases**: All portals share users, roles, configuration, and runtime, and build, deploy, and upgrade together with the application.
 - **Not a tenant boundary**: Portals organize business workspaces inside one app; data access stays controlled by role permissions and data scopes (your app can still connect to multiple [databases](../foundation/database.md)). When you need separate codebases, databases, and release schedules, use [Multi-app](multi-app.md) or [Multi-tenant](multi-tenant/overview.md).
 
-## Creating and developing portals
+## Enabling Multi-portal and managing lifecycle
 
-Multi-portal is an Enterprise capability (obtain commercial licensing via NocoBase Customer Portal). Start from the `multi-portal` template, or ask your Coding Agent in an existing Enterprise app to enable Multi-portal and scaffold business portals (see the [prompt example](#ask-your-coding-agent-to-add-and-extend-portals) below), keeping four conventions in mind:
-
-- **Package layout & workflow**: Each portal is created as a local package under `packages/app-portal-<name>/` (`package.json` metadata, `client/` routes and `PortalLayout`, `server/` APIs and permissions, `database/main/` migrations and seeds) and registered automatically. Ask your Coding Agent to add pages, APIs, and permissions using the bundled plugin Skill.
-- **Routes & API conventions**: Page paths are relative to `/portals/<key>` (`<key>` defaults to the short package name), server APIs mount automatically under `/api/portals/<key>` and are called via `usePortalApi()`, and all page and operation grants sit behind the portal's master switch.
-- **Keep `key` stable after release**: Once published, keep `nocobase.portal.key` in `package.json` and page identifiers unchanged so saved links and role grants stay valid.
-- **Local install for preview**: Generated portals start uninstalled. Restart `pnpm dev`, click **Install** under **Settings › Portals**, and open the portal from **My portals**.
-
-<details>
-<summary>Manual CLI reference (click to expand)</summary>
-
-Without a Coding Agent, run the following from your Enterprise app root:
-
-```bash
-# Enable Multi-portal
-pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
-
-# Scaffold and register a business portal (add --dry-run --json to preview)
-pnpm create @nocobase/portal@beta inventory \
-  --title 'en-US=Inventory' --title 'zh-CN=库存管理' \
-  --description 'en-US=Manage materials, stock movements, and alerts' \
-  --icon Warehouse
-```
-
-</details>
-
-## Managing portal lifecycle
+Multi-portal is an Enterprise capability (obtain commercial licensing via NocoBase Customer Portal). Start a new project from the Multi-portal template, or ask your Coding Agent inside an existing Enterprise app to enable Multi-portal and scaffold the business portals you need.
 
 **Settings › Portals** manages every portal registered in the application's source code (portals are bundled with your app rather than downloaded dynamically from an external store):
 
@@ -111,3 +86,4 @@ Enable Multi-portal in this Enterprise app and add an "Inventory" portal:
 - Compare Multi-portal, Multi-app, and Multi-tenant: [Platform overview](overview.md)
 - Split independent apps or customer instances: [Multi-app](multi-app.md) · [Multi-tenant](multi-tenant/overview.md)
 - Configure role grants and API keys: [Roles & permissions](../foundation/roles-and-permissions.md) · [API keys](../foundation/api-keys.md)
+- Portal development reference: [Developing apps overview](../../core/developing-apps/overview.md)

@@ -15,7 +15,7 @@ minimumEdition: enterprise
 
 ## 用多门户拆分可售卖模块
 
-需要按客户合同勾选不同功能模块并支持在线增购时，让 Coding Agent 在启用 `tenant` **之后**再启用[多门户](../multi-portal.md)并创建各业务门户包（门户包结构与本地安装调试见[多门户 › 创建与开发门户](../multi-portal.md#创建与开发门户)）。面向多租户平台发布时需额外守住三条约束：
+需要按客户合同勾选不同功能模块并支持在线增购时，让 Coding Agent 在启用 `tenant` **之后**再启用[多门户](../multi-portal.md)并创建各业务门户（如何开发和扩展门户详见[多门户](../multi-portal.md)）。面向多租户平台发布时需额外守住三条约束：
 
 - **默认不安装**：可售卖门户在服务端注册时保持 `defaultInstalled: false`，由平台下发许可证自动安装；未安装门户的 `/api/portals/<key>` 接口自动返回 `404`。
 - **元数据、根依赖与稳定标识**：每个门户包在 `package.json` 声明 `nocobase.portal` 并列入根运行时 `dependencies`，版本导入时会自动同步到 **门户目录**；对外发布后不要修改 `nocobase.portal.key`。

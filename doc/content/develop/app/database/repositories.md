@@ -1,144 +1,203 @@
 ---
 title: Reading and writing with Repository
-description: Use Repositories for business records, relations, pagination, transactions and bulk operations, and decide when to use Query.
+metaDescription: "Read and write Collection records with @nocobase/db Repository: policy binding, filtering, cursor pagination, async iteration, aggregates, nested relation mutations, optimistic locking, and validation."
 ---
 
-Start data access with a Repository. It understands Collection fields and relations and supports reading, creating and changing business records. Query operates on tables and result sets, for reports and aggregations that Repository cannot express. Both require callers to establish identity and permissions first.
+**Repository** is the primary data-access API for application server code. It operates on resolved Collection metadata—handling logical field names, naming maps, all four relation kinds, optimistic locking, and row/field authorization policies automatically. Examples below use the `customers`, `orders`, `orderItems`, `tags`, and `orderTags` Collections defined in [Collections and fields](collections.md).
 
-The snippets run on the application server and use `tutorialProjects` and `tutorialTasks` from [historical project data setup](https://github.com/nocobase/website-v3/blob/e7f20aeea2f9e63d396cb99a4e3775902823f3cb/doc/content/core/developing-apps/data-models-and-migrations.md). The example application uses default template `1.0.0-beta.78`. This is a separate historical project example, not the current getting-started application with its `tasks` table. These are data-access excerpts; see the [historical project service source](https://github.com/nocobase/website-v3/blob/963e7d7570b6f4b0a4bb37ba48af54bff2f219e6/doc/content/core/developing-apps/server-business-services.md) for the service and [HTTP routes and APIs](../server/routes.md) for endpoint integration.
+## Getting a Repository and choosing the right layer
 
-## With an agent
-
-```text
-Please improve the existing project list queries so search, sorting and pagination stay consistent.
-
-Return only projects the current user may view, and count only those projects.
-Search by name and default to newest first. Keep a stable order when creation times match.
-Allow at most 100 records per page; reject negative page numbers and unrestricted full-list requests.
-
-When changing a task's project, check permissions for both the task and the target project.
-If any step fails, preserve the old assignment without partial saves.
-Use a real database to verify search, pagination, permission scopes and data after failure. Do not change existing user grants.
-```
-
-## Without an agent
-
-### Obtain a Repository
-
-Resolve the database once in the route factory, or inject it into a business service through its constructor:
+Resolve `databaseManagerToken` from the container in a route factory or business service and request a Repository by logical Collection name:
 
 ```ts
 import { databaseManagerToken } from '@nocobase/db';
 
-const database = app.container.resolve(databaseManagerToken);
+const db = container.resolve(databaseManagerToken);
+const orders = db.repository('orders');
+const analyticsOrders = db.connection('analytics').repository('orders');
 ```
 
-`database.repository('tutorialProjects')` uses the default connection and the Collection's logical name. Do not guess physical table names or expose the database service to the browser.
+Inside a transaction callback, always obtain Repositories from the callback's `connection.repository(...)` rather than the outer `db.repository(...)`.
 
-A Repository does not infer the current request's user. For external requests, obtain a `RepositoryPolicy` from authorization and bind record scopes and field permissions with `withPolicy()`. User-supplied filters may narrow that scope but are not evidence of authorization.
-
-### Filter, sort and paginate
-
-This function accepts validated pagination parameters and the current read policy. Place it in a business service; the endpoint first validates `page >= 1`, `1 <= pageSize <= 100` and search length:
-
-```ts
-import type {
-  DatabaseManager,
-  RepositoryFilter,
-  RepositoryPolicy,
-} from '@nocobase/db';
-
-export async function listProjects(
-  database: DatabaseManager,
-  policy: RepositoryPolicy,
-  input: { page: number; pageSize: number; q?: string },
-) {
-  const projects = database.repository('tutorialProjects').withPolicy(policy);
-  const filter: RepositoryFilter<Record<string, unknown>> = (f) =>
-    f.and(input.q ? [f.string('name').includes(input.q)] : []);
-
-  const data = await projects.findMany({
-    filter,
-    select: (s) => s.fields('id', 'name', 'createdAt'),
-    sort: (s) => [s.field('createdAt').desc(), s.field('id').desc()],
-    limit: input.pageSize,
-    offset: (input.page - 1) * input.pageSize,
-  });
-  const total = await projects.count({ filter });
-  return { data, meta: { page: input.page, pageSize: input.pageSize, total } };
-}
-```
-
-Rows and totals use the same Repository and filter. Filtering only rows leaks counts outside the allowed scope and creates invalid pages. The second sort field, `id`, makes equal timestamps deterministic; it does not mean UUIDs increase chronologically.
-
-The two pagination queries are not guaranteed to share one database snapshot. Concurrent changes can briefly affect the total and current page. Design snapshot consistency or cursor pagination separately when needed; downloading all data and slicing it in the browser is not a replacement for server pagination.
-
-### Read relations
-
-After a migration declares `tutorialTasks.project`, read the relation through the selector:
-
-```ts
-const task = await database
-  .repository('tutorialTasks')
-  .withPolicy(taskPolicy)
-  .findOne({
-    filter: { id: taskId },
-    select: (s) =>
-      s
-        .fields('id', 'title', 'projectId')
-        .include('project', (p) => p.fields('id', 'name')),
-  });
-```
-
-`taskPolicy` must allow the corresponding fields and relation read; `include()` is not authorization. If tasks and projects require separate operation scopes, bind and query each policy separately, as in project assignment. Reading a task does not imply access to every project.
-
-Select response fields explicitly. Prefer declared relations over handwritten joins that duplicate field mappings and relationship rules.
-
-### Create, update and delete
-
-| Need | Repository method | Behavior to account for |
-| --- | --- | --- |
-| Read one | `findOne()` | Returns the first match, possibly no record |
-| Create one | `createOne()` | Returns a mutation result; the record is `result.record` |
-| Update or delete one | `updateOne()`, `deleteOne()` | Requires exactly one record in scope |
-| Create several | `createMany()` | Does not support nested relation writes |
-| Bulk update or delete | `updateMany()`, `deleteMany()` | Requires an explicit scope; do not use `all: true` to bypass an empty-scope error |
-
-This service excerpt updates completion. `taskId` is validated and `updatePolicy` comes from authorization for that action:
-
-```ts
-const result = await database
-  .repository('tutorialTasks')
-  .withPolicy(updatePolicy)
-  .updateOne({
-    filter: { id: taskId },
-    values: { completed: true, updatedAt: new Date() },
-    select: (s) => s.fields('id', 'completed', 'updatedAt'),
-  });
-const savedTask = result.record;
-```
-
-Build `values` from an explicit field allowlist rather than passing the entire request body. Bulk operations still need validated input, policies, bounded sizes and a decision about all-or-nothing versus partial success. A method ending in `Many` does not make those decisions for you.
-
-### Multi-step writes and transactions
-
-Let a business service group operations that must succeed or fail together in one connection transaction. See [Transactions and data consistency](transactions.md) for implementation, rollback and external-delivery boundaries. Reads and writes must use the transaction connection rather than outside Repositories.
-
-## When to use Query
-
-| Situation | Start with |
+| Task | Recommended entry point |
 | --- | --- |
-| Collection records and declared relations | Repository |
-| Policies, field encoding or relation writes | Repository |
-| Report joins without relations, complex subqueries, paging grouped results | Query |
-| Set-based historical data transformations in migrations | Usually the migration context's Query, keeping the migration self-contained |
+| Business record CRUD, relation reads, nested relation writes | **Repository** |
+| Row/field authorization (`withPolicy`), optimistic locking, mutation events | **Repository** |
+| Ad-hoc reporting joins, subqueries, or set-based migration backfills | [Query](query.md) |
+| Creating or altering tables, indexes, and foreign keys | `CollectionBuilder` in [Migrations](migrations.md) |
 
-Runtime code uses `database.query()`; transaction callbacks use the `connection.query` property. Query does not read Collection relations or naming overrides and applies no automatic permission policy, optimistic locking or relation writes. It still uses connection-level naming conversion, so do not assume manually concatenated physical names always work.
+## Binding policies and write allowlists
 
-Query conditions take `where(field, operator, value)` and parameterize values. This is not Knex's API: do not copy `where(field, value)` or `whereIn()`. Updates and deletes require `where`; use `allowAllRows()` only for an explicitly intended whole-table operation.
+### Single-collection policy and writePolicy
 
-## Verify results
+Repositories **never infer the current caller or permissions automatically**. For external requests, obtain a `RepositoryPolicy` from the authorization layer and bind it with `withPolicy(policy)`:
 
-Use real test databases for filters, stable ordering, empty results, relations and bulk scopes; use the real application and ordinary users for authorization. Trigger a failure within a transaction and reread the database to confirm earlier writes were also rolled back. Mocking a Repository cannot establish its behavior.
+```ts
+const scopedOrders = db.repository('orders').withPolicy({
+  read: { scope: { customerId }, fields: ['id', 'orderNo', 'status', 'amount', 'version'] },
+  create: {
+    scope: { customerId },
+    defaults: { customerId },
+    fields: ['orderNo', 'amount'],
+  },
+  update: { scope: { customerId }, fields: ['status', 'amount'] },
+  delete: false,
+});
+```
 
-See the [historical project service source](https://github.com/nocobase/website-v3/blob/963e7d7570b6f4b0a4bb37ba48af54bff2f219e6/doc/content/core/developing-apps/server-business-services.md) for the complete project service and [Testing](../testing.md) for fixture selection.
+Key policy rules:
+
+- **All four operations are explicit**: `read`, `create`, `update`, and `delete` must all be declared (`true`, `false`, or a rule object with `scope`). `fields` and `relations` are allowlists; omitting them means an empty allowlist.
+- **No existence oracle**: rows outside `scope` behave identically to missing rows (`findOne` returns `null`, `updateOne`/`deleteOne` throw `RECORD_NOT_FOUND` / HTTP `404`).
+- **Post-write scope verification**: created or updated rows must still satisfy the operation's `scope`, or the transaction rolls back with `SCOPE_VIOLATION`. Explicitly requesting disallowed fields or relations throws `FIELD_READ_FORBIDDEN`, `FIELD_WRITE_FORBIDDEN`, or `RELATION_READ_FORBIDDEN` (HTTP `403`).
+- **Narrow-only derivation**: a `ScopedRepository` removes `withPolicy()` and exposes only `narrow(patch)` (intersection-only) and `explainPolicy()`.
+- **`writePolicy`**: for an extra one-off narrowing of writable fields, relation actions, or through payloads on internal writes, pass `writePolicy` on the write method options.
+
+See [Authorization](../server/authorization.md) for wiring policies with the authorization plugin.
+
+### Connection-level policies and restricted connections
+
+When a request touches multiple Collections or opens transactions, bind policies once on the connection:
+
+- **`connection.withPolicies(policies, principal)`**: returns a `ScopedDatabaseConnection` that propagates policies into its transactions while keeping raw connection access.
+- **`connection.restrict(policies, principal)`**: returns a `RestrictedDatabase` that denies access to every unlisted Collection—ideal when handing a database handle to isolated modules.
+
+## Querying records
+
+### Single-record and list reads
+
+| Method | Behavior and caveats |
+| --- | --- |
+| `findOne(options)` | Returns the first matching record or `null`; requires `filter` or a non-empty `sort` |
+| `findMany(options)` | Returns a lazy `RepositoryQuery<T>` supporting both `await` (array) and `for await` (streaming) |
+| `count(options?)` | Counts matching rows; always pair with the exact same `withPolicy` and `filter` used by `findMany` |
+| `exists(options?)` | Returns `boolean` indicating whether at least one matching row exists |
+
+### Filtering, field selection, and relation reads
+
+```ts
+const data = await scopedOrders.findMany({
+  filter: (f) =>
+    f.and([
+      f.string('status').eq('paid'),
+      q ? f.string('orderNo').includes(q) : undefined,
+    ].filter(Boolean)),
+  select: (s) =>
+    s
+      .fields('id', 'orderNo', 'amount', 'createdAt')
+      .include('customer', (c) => c.fields('id', 'name'))
+      .include('items', (items) =>
+        items
+          .fields('id', 'productId', 'quantity')
+          .sort((sort) => sort.field('id').asc())
+          .limit(20),
+      ),
+  sort: (s) => [s.field('createdAt').desc(), s.field('id').desc()],
+  limit: 20,
+  offset: 0,
+});
+```
+
+- `filter` accepts both plain equality objects (`{ status: 'paid' }`) and the typed callback DSL, with variable substitution via `context` (`f.variable('$minAmount')`).
+- Use `select` to project only the fields needed; `include()` remains bound by policy allowlists.
+- `distinct` selects a representative row per distinct key and composes cleanly with pagination.
+
+### Sorting, pagination, and async iteration
+
+- **Offset pagination (`limit` + `offset`)**: suited for standard admin pages; always append the primary key as a tie-breaker in `sort`.
+- **Cursor pagination (`cursor` + `direction`)**: exclusive sort-value boundary for deep pages and concurrent writes (mutually exclusive with `offset`):
+
+```ts
+const nextPage = await scopedOrders.findMany({
+  sort: (s) => [s.field('createdAt').desc(), s.field('id').desc()],
+  cursor: { createdAt: lastRow.createdAt, id: lastRow.id },
+  direction: 'forward', // 'backward' fetches the previous page while preserving sort order
+  limit: 20,
+});
+```
+
+Cursor queries require an explicit non-empty `sort` over non-nullable direct scalar fields ending with a complete primary or unique key, and `cursor` keys must match the final sort axes exactly.
+
+- **Async iteration**: there is no separate `stream()` method—iterate directly with `for await (const row of orders.findMany(...))`. A `RepositoryQuery` instance can be consumed only once (`QUERY_ALREADY_CONSUMED`), and queries created inside a transaction must be consumed before the transaction completes.
+
+## Aggregates and grouping
+
+Repositories provide built-in `aggregate()` and `groupBy()` without dropping down to SQL:
+
+```ts
+const summary = await scopedOrders.aggregate({
+  filter: { status: 'paid' },
+  aggregate: (a) => ({
+    orderCount: a.count(),
+    totalAmount: a.sum('amount'),
+    avgAmount: a.avg('amount'),
+    maxAmount: a.max('amount'),
+  }),
+});
+
+const byStatus = await scopedOrders.groupBy({
+  by: ['status'],
+  aggregate: (a) => ({
+    orderCount: a.count(),
+    totalAmount: a.sum('amount'),
+  }),
+  having: (f) => f.number('orderCount').gte(2),
+  sort: (s) => s.field('orderCount').desc(),
+});
+```
+
+- `count()` returns a safe JS `number`; `sum()`/`avg()` preserve exact strings for integer and `decimal` columns and return `number` for `float`/`double`. On empty ranges, `count` is `0` and other aggregates are `null`.
+- `groupBy()` scopes `having` and `sort` to `by` fields and aggregate aliases, and does not provide `limit`/`offset`/`cursor` (use [Query](query.md) when grouped results must be paginated).
+
+## Writing records and nested relations
+
+### Single and bulk write operations
+
+| Method | Key options | Return shape and guardrails |
+| --- | --- | --- |
+| `createOne` | `{ values, select?, meta? }` | Returns `{ record, createdTargets, version? }` |
+| `createMany` | `{ values: [...], select?, meta? }` | Returns `{ createdCount, records? }`; does not support nested relation writes |
+| `updateOne` | `{ filter, values, ifVersion?, select?, meta? }` | Requires matching exactly one row in scope; returns `{ record, version? }` |
+| `updateMany` | `{ filter, values, all?, select?, meta? }` | Returns `{ updatedCount, records? }`; rejects empty filter unless `all: true` is explicitly passed |
+| `upsertOne` | `{ filter, create, update, ifVersion?, select?, meta? }` | `filter` must match a complete PK/unique key, `create` must include those key values, `ifVersion` guards the update branch only; there is no `upsertMany` |
+| `deleteOne` | `{ filter, select?, meta? }` | Requires matching exactly one row; returns `{ deleted: true, record? }` (`record` included only when `select` is set) |
+| `deleteMany` | `{ filter, all?, select?, meta? }` | Returns `{ deletedCount, records? }`; rejects unfiltered deletes by default |
+
+### Nested relation writes
+
+Inside `createOne`, `updateOne`, and `upsertOne`, `values` can mutate declared relations (using JSON objects or callback builders) atomically within one transaction:
+
+```ts
+await db.repository('orders').updateOne({
+  filter: { id: orderId },
+  values: {
+    customer: { connect: { id: customerId } },
+    items: {
+      create: [{ productId: 101, quantity: 2 }],
+      delete: [{ id: removedItemId }],
+    },
+    tags: {
+      connect: [{ id: tagId, through: { note: 'VIP' } }],
+    },
+  },
+  select: (s) => s.fields('id', 'status'),
+});
+```
+
+Supported actions include `connect`, `disconnect`, `create`, `update`, `upsert`, `delete`, and `set`. Always restrict writable relation actions and nested fields via `RepositoryPolicy.relations` for external requests.
+
+### Optimistic locking, event metadata, and mutation validation
+
+- **Optimistic locking (`ifVersion`)**: on Collections declaring `optimisticLock('version')`, pass `ifVersion: currentVersion` to fail concurrent edits with `VERSION_CONFLICT` (HTTP `409`).
+- **Event metadata (`meta`)**: all 7 write methods accept `meta` created with `defineRepositoryEventMeta()` to pass caller context into [Data change events](events.md) listeners.
+- **Capability inspection and pre-validation**:
+  - `describeMutation({ operation: 'createOne' | 'updateOne' })` inspects relation cardinalities, allowed actions, and nesting limits.
+  - `validateMutation({ operation, filter?, values, ifVersion?, context? })` validates input shape and variable bindings without writing to the database (`{ valid, errors }`), complementing—not replacing—authorization and database constraints.
+
+## Verification
+
+Verify services against a real isolated test database rather than mocking Repositories:
+
+- Cover filtering, tie-breaker sorting, offset and cursor boundaries, empty sets, and `aggregate`/`groupBy` precision.
+- Bind a non-admin `RepositoryPolicy` and assert out-of-scope rows stay hidden, disallowed fields return `403`, and out-of-scope updates roll back with `SCOPE_VIOLATION`.
+- Verify rollback and version conflicts under multi-step and concurrent writes (see [Transactions](transactions.md) and [Testing](../testing.md)).

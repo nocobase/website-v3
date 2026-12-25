@@ -1,331 +1,192 @@
 ---
 title: テスト
-metaDescription: database、server、client、cli、project、playwright ディレクトリで NocoBase 3 テストを設計し、describeMigration、createAppTest、renderWithApp と pnpm check、check:packages、openapi check、authorization check、locales check を実行します。
+metaDescription: "NocoBase 3 の品質ゲート（pnpm check）、Vitest デュアル環境構成、pnpm dev のローカルデバッグ・プロキシモード、サーバー・マルチ方言 DB・フロントエンド・CLI・Playwright テストを網羅解説。"
 ---
 
-機能を実装したら、正常系、権限境界、エラー時の回復、さらにプロジェクト全体の契約を検証します。NocoBase 3 は階層化された自動テスト（`Vitest`、`@nocobase/app-testing`、`Playwright`）と組み込みの CLI 品質ゲート（`pnpm check`、`pnpm check:packages`、`openapi check`、`authorization check`、`locales check`）を組み合わせています。
+機能の実装後は、業務ロジック、権限境界、DB 方言互換性、プロジェクト契約をまとめて検証します。NocoBase 3 は静的ゲート（`pnpm check`）、CLI 診断コマンド、ローカルのホットリロード環境、`Vitest` / `@nocobase/app-testing` / `Playwright` による階層化テストを一貫した仕組みに統合しています。
 
-## テストディレクトリ構成と品質ゲート
+## 品質ゲートとテスト階層
 
-### テストディレクトリ構成（`tests/`）
-
-テストファイルは実行環境ごとに `tests/` 配下へ整理します（ソースファイルの横に `*.test.ts` を置いたり、ファイル単位で `@vitest-environment` を上書きしたりしないでください）。
+テストファイルは実行環境ごとに `tests/` 配下へ分類します。ソースコードの隣に `*.test.ts` を置いたり、ファイル先頭に `@vitest-environment` を書いたりしないでください。
 
 ```text
 tests/
-├── database/     # マイグレーション、シード、制約、トランザクション（Node）
-├── server/       # HTTP ルート、サービス、認証、権限、OpenAPI（Node）
-├── client/       # ページ、コンポーネント、クライアントサービス、多言語（jsdom）
-├── cli/          # アプリ CLI コマンド（Node）
-├── project/      # ルート設定、パッケージメタデータ、上書き、ビルド成果物検証（Node）
-├── fixtures/     # 共有テストデータとフィクスチャーアプリ（テストファイルなし）
-├── helpers/      # 共有テストヘルパー（テストファイルなし）
-├── setup/        # Vitest セットアップモジュール
-└── playwright/   # 実ブラウザーでの E2E テスト（Playwright）
+├── database/     # マイグレーション、シード、制約、トランザクションテスト（Node）
+├── server/       # HTTP ルート、サービス、認証・認可、OpenAPI テスト（Node）
+├── client/       # 画面、コンポーネント、クライアントサービス、翻訳網羅率、インプロセス結合テスト（application）
+├── cli/          # アプリ CLI コマンドテスト（Node）
+├── project/      # ルート設定、パッケージメタデータ、プラグイン上書き、ビルド成果物検証（Node）
+├── fixtures/     # 共通フィクスチャ（テストファイルは置かない）
+├── helpers/      # 共通ヘルパー（テストファイルは置かない）
+├── setup/        # Vitest 環境・初期化ファイル
+└── playwright/   # 実ブラウザ E2E テスト（Playwright）
 ```
 
-`vitest.config.ts` は Vitest を 2 つのプロジェクトに分け、React プリセットが jsdom で `tests/client/**/*.test.{ts,tsx}` を実行し、Node プリセットが `tests/{server,database,cli,project}/**/*.test.{ts,tsx}` を順次実行します。`playwright.config.ts` は稼働中アプリに対して `tests/playwright/` を別実行します。
+### pnpm check の全量検証と Vitest デュアル環境構成
 
-`tests/project/` は `config.example.yml` の整合性、プラグイン上書き、Tailwind ソース設定、内部ワークスペースパッケージ構成、ビルド成果物などアプリ全体の契約を守ります。
+コミットやリリース前には `pnpm check` を実行し、全ゲートを順に通過させます。
 
-### 組み込み品質ゲートとスクリプト
+```text
+pnpm check
+  = pnpm check:packages          # ./packages/** ワークスペースパッケージの check スクリプト検証
+  && pnpm nocobase openapi check # describeRoute、スキーマ、cliRoute 契約の検証
+  && pnpm lint                   # ESLint および scripts/lint-ui.mjs の UI 規約チェック
+  && pnpm format:check           # Prettier フォーマット検証
+  && pnpm typecheck              # クライアント・サーバー・テスト各 tsconfig の型チェック
+  && pnpm test                   # Vitest 全量テスト
+  && pnpm build                  # 本番ビルドとサーバー依存関係検証
+```
 
-既定テンプレートでは `package.json` と `pnpm nocobase` に品質ゲートが組み込まれています。
+なお、`pnpm nocobase authorization check` と `pnpm nocobase locales check` は `pnpm check` に含まれないため、権限や多言語ファイルを変更した際は個別に実行します。
 
-| コマンド | 検証内容 |
+ルートの `vitest.config.ts` はテストを 2 つの Vitest Project に分けています。
+
+| Project | 対象パス | 実行環境と並列方針 |
+| --- | --- | --- |
+| **`node`** | `tests/{server,database,cli,project}/**/*.test.{ts,tsx}` | Node 環境。テストファイルは既定で**並列実行**され、`@nocobase/app-testing` が各テストアプリに独立した一時ディレクトリとテスト DB を割り当てます |
+| **`client`** | `tests/client/**/*.test.{ts,tsx}` | カスタムの `./tests/setup/application-environment.ts`（`name: 'application'`、`viteEnvironment: 'ssr'`、`jsdom` 継承）と `setupFiles: ['./tests/setup/client-config.ts']`・`server.deps.inline` を使用し、モック検証と同一プロセス内の実サーバー結合テストの双方に対応します |
+
+### 診断用 CLI コマンドと隔離スクリーンショット検証
+
+自動テストと併せて、次の診断・画面検証コマンドが利用できます。
+
+| コマンド | 検証内容と注意点 |
 | --- | --- |
-| `pnpm check` | 一括ゲート：`pnpm check:packages && pnpm nocobase openapi check && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build` |
-| `pnpm check:packages` | `packages/**` 配下の全内部パッケージに空でない `check` スクリプトがあるか検証し `pnpm --filter './packages/**' check` を実行 |
-| `pnpm nocobase openapi check` | 一時 SQLite 上でアプリを起動し、`describeRoute()` 網羅、`$ref` スキーマ、CLI コマンド分類、組み込みエージェント読み取り宣言を検証（`--all` でプラグイン含む） |
-| `pnpm nocobase authorization check` | 認可リソース登録、ルートガード、多言語ラベル、ポリシー結び付けを静的検証 |
-| `pnpm nocobase locales check` | クライアントとサーバーで宣言された対応ロケールと翻訳リソースの整合性を検証 |
-| `pnpm lint` と `pnpm format:check` | `oxlint --disable-nested-config --type-aware --deny-warnings`、UI ルール検査（`scripts/lint-ui.mjs`）、Prettier を実行 |
-| `pnpm typecheck` | TypeScript 7 のインクリメンタルプロジェクト参照でルート、Node、サーバーを型チェック |
-| `pnpm test`、`pnpm test:watch`、`pnpm test:coverage` | Vitest 実行、ウォッチモード、カバレッジ計測 |
-| `pnpm test:e2e` | 起動済みテストインスタンスに対する Playwright テスト実行 |
+| `pnpm nocobase openapi check [--all \| --verbose \| --json]` | `describeRoute()`、名前付きスキーマ、`{ runToken: [] }` ルートの `cliRoute({ action })` を検証 |
+| `pnpm nocobase authorization check [--dir \| --json]` | ページ権限、リソース定義、プリセット、ルートガードの整合性を静的検査 |
+| `pnpm nocobase config check [--strict \| --connect \| --no-connect \| --json]` | 設定スキーマ、環境変数展開、任意の外部接続チェックを実施 |
+| `pnpm nocobase collections doctor [--connection \| --all \| --fix \| --json]` | 物理テーブルと `database/<conn>/collections/` メタデータキャッシュの差分診断と自動修復 |
+| `pnpm nocobase locales check [--json]` | `client/locales/` と `server/locales/` 配下の `*.ts` **ファイル名の一致のみ**を検査（翻訳キーの欠落は `tests/client/app-locale-coverage.test.ts` で検査） |
+| `pnpm nocobase plugin eject --status \| --check` | イジェクト済みユニット一覧とアップストリーム差分を確認 |
+| `pnpm nocobase commands --json` | 検出された全 CLI コマンドと提供元を出力 |
+| `pnpm nocobase screenshot` | 一時的な隔離開発アプリ（`NOCOBASE_DEV_ISOLATED=true`）を起動して画面撮影を実行。`--widths`、`--locales`、`--themes`、`--serve`、`--setup`、`--script`、`--sample-data`、`--guest` に対応 |
 
-開発中は影響範囲のテストに絞って実行し（`pnpm exec vitest run <対象ファイル>`）、境界をまたぐ変更やマージ前には `pnpm check`、`pnpm nocobase authorization check`、`pnpm nocobase locales check` を実行します。
+## ローカル開発サーバーとデバッグモード
 
-## テストツールと `@nocobase/app-testing` ヘルパー
+日常開発では `pnpm dev`（内部的に `pnpm nocobase dev`）でフルスタックのホットリロード環境を起動します。構造化ログの仕様は [ログ](server/logging.md) を参照してください。
 
-`@nocobase/app-testing` は実行環境に対応した 3 つのエントリーを提供します（`/database` や `/playwright` はなく、データベース系ヘルパーは `/server` から再エクスポートされます）。
+### フルスタックホットリロード、LAN Origin、リモートプロキシモード
 
-| エントリー | 主なヘルパー | 検証対象 |
-| --- | --- | --- |
-| `@nocobase/app-testing/server` | `createDatabaseTest()`、`createTestDatabase()`、`describeMigration()` | 分離データベース上のリポジトリ、制約、トランザクション、マイグレーションの `up` と `down` |
-| `@nocobase/app-testing/server` | `createAppTest()`、`createTestApp()` | プロセス内で実サーバーと分離データベースを起動し、認証、ルート、プロバイダーを検証 |
-| `@nocobase/app-testing/client` | `renderWithApp()`、`answerApi()` | 実際のクライアントランタイム、ルーティング、サービス、翻訳環境で React コンポーネントを検証 |
-| `@nocobase/app-testing/cli` | `bindAppCommand()`、`createTestAppConfig()`、`bindTestAppCommand()`、`runAppCommand()` | アプリ CLI の引数、JSON エンベロープ、ファイル出力、DB 連携コマンドを検証 |
+既定のフルスタックモードでは 3 つのプロセスが協調動作します。
 
-すべてのデータベース、サーバー、DB 連携 CLI ヘルパーは環境変数 `NOCOBASE_TEST_DB_DIALECT`（未設定時は SQLite）を参照します。テストコードで `@nocobase/db-*` を直接インポートしたり `PRAGMA` などのダイアレクト固有 SQL を書いたりしないでください。
+1. **Vite クライアント開発サーバー**（既定 `127.0.0.1:5173`）：HMR を提供し、`/api` と `/ws` をバックエンド入口へ転送します。
+2. **Hono コネクションプロキシ入口**（既定 `127.0.0.1:13000`）：ブラウザ向けのポートを固定しつつ、サーバー再起動中の接続をバッファリングします。
+3. **`tsx watch` サーバーワーカー**（内部ポート `14000`）：`server/` や `database/` の変更で自動再起動します。`APP_SHUTDOWN_TIMEOUT_MS=4000`（`tsx watch` の 5 秒 `SIGKILL` 未満）が既定設定され、安全にリソースを解放します。
 
-```bash
-NOCOBASE_TEST_DB_DIALECT=postgres pnpm test --project node tests/database/catalog-data.test.ts
-```
+主な挙動と環境変数は次のとおりです。
 
-## Vitest と `@nocobase/app-testing` でテストを書く
-
-以下のコード抜粋は商品管理テストサンプルからの引用です。全体構成は [サンプルのソースとセットアップ](#サンプルのソースとセットアップ) を参照してください。
-
-### データベーステスト：`createDatabaseTest` と `describeMigration`
-
-サーバー全体を起動せずにリポジトリ、制約、トランザクションを検証するには `createDatabaseTest()` を使います。既定の `isolation: 'schema'` ではケースごとにスキーマを初期化して指定マイグレーションとシードを適用します。
-
-```ts
-import path from 'node:path';
-import { createDatabaseTest } from '@nocobase/app-testing/server';
-import metadata from '../../package.json' with { type: 'json' };
-
-const test = createDatabaseTest({
-  migrations: [{
-    packageName: metadata.name,
-    directory: path.resolve(import.meta.dirname, '../../database/main/migrations'),
-  }],
-});
-
-test('rolls back every product write when the transaction fails', async ({
-  connection,
-}) => {
-  await expect(
-    connection.transaction(async (transaction) => {
-      await transaction.repository('catalogProducts').createOne({
-        values: {
-          id: 'rollback',
-          name: 'Uncommitted',
-          priceCents: 100,
-          published: false,
-        },
-      });
-      throw new Error('Simulated downstream failure');
-    }),
-  ).rejects.toThrow('Simulated downstream failure');
-  expect(await connection.repository('catalogProducts').count()).toBe(0);
-});
-```
-
-マイグレーションは `describeMigration()` で実際のデータベースに対して検証します。先行マイグレーション適用後に `up`、`down`、再度の `up` を実行し（`up` の検証は 2 回走ります）、`expectCollection()` でメタデータと物理テーブルの一致を確認します。
-
-```ts
-describeMigration('202610310001_create_catalog', {
-  sources: [
-    {
-      packageName: 'testing-acceptance',
-      directory: path.resolve(
-        import.meta.dirname,
-        '../../database/main/migrations',
-      ),
-    },
-  ],
-  up: async ({ expectCollection }) => {
-    await expectCollection('catalogProducts').toHaveField('published', {
-      nullable: false,
-    });
-  },
-  down: async ({ expectCollection }) => {
-    await expectCollection('catalogProducts').not.toExist();
-    await expectCollection('catalogCategories').not.toExist();
-  },
-});
-```
+- **単一インスタンスロック**：`storage/.dev-server.lock` で二重起動を防ぎます。意図的に 2 つ目を起動する場合は `NOCOBASE_DEV_ALLOW_MULTIPLE=true` を指定します。
+- **設定変更による再起動**：`.env` / `.env.local` の編集は Vite とサーバー双方を再起動し、`config.yml` / `package.json` / ロックファイルの編集はサーバーのみを再起動します。キャッシュ再同期は `NOCOBASE_COLLECTIONS_REFRESH` で制御します。
+- **LAN からのプレビューと Origin**：開発モードでは `localhost` と `127.0.0.1` が自動で `BETTER_AUTH_TRUSTED_ORIGINS` に追加されます。LAN 内の別端末からアクセスする場合は `APP_PUBLIC_ORIGIN` も明示しないと `403 INVALID_ORIGIN` になります。
 
 ```bash
-pnpm test --project node tests/database/catalog.test.ts tests/database/catalog-data.test.ts
-```
-
-出典：[データ操作テスト](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/database/catalog-data.test.ts) と [マイグレーションテスト](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/database/catalog.test.ts)。接続設定は [データベーステスト環境セットアップ](https://github.com/nocobase/nocobase/blob/6cc8acf0c9062e99c759ed0a9ca1d038c4145705/packages/app/app-skills/skills/nocobase-app-development/references/testing/database/repository.md) を参照してください。
-
-### サーバーテスト：`createAppTest`、権限、OpenAPI 検証
-
-`createAppTest()` は分離データベース付きで実サーバーをプロセス内起動し（既定は `main` を分離、複数接続は `connections` に列挙）、`request`、`testApp`、`app`、`connection` を提供します。既定ではファイル内で共有し、ケースごとに分離したい場合は `scope: 'test'` を指定します。
-
-```ts
-import { createAppTest } from '@nocobase/app-testing/server';
-import { DEFAULT_ADMIN_CREDENTIALS, signIn } from '@nocobase/app-plugin-authentication/testing';
-import { expect } from 'vitest';
-import { createStandaloneServer } from '../../server/standalone.js';
-
-const test = createAppTest({
-  createServer: createStandaloneServer,
-  server: { basePath: '/shop' },
-  config: {
-    app: { publicOrigin: 'http://localhost' },
-    auth: {
-      secret: 'catalog-test-secret-at-least-32-characters',
-      trustedOrigins: ['http://localhost'],
-      emailAndPassword: { disableSignUp: false },
-    },
-  },
-});
-
-test('creates a draft without duplicating retries', async ({ testApp, connection, request }) => {
-  expect((await request('/products')).status).toBe(401);
-  const admin = await signIn(testApp, DEFAULT_ADMIN_CREDENTIALS);
-  const values = { name: 'Catalog test lamp', priceCents: 3500 };
-  const operation = key();
-  const created = await admin.fetch('/products', post(values, operation));
-  expect(created.status).toBe(201);
-  const { data } = await created.json();
-  expect(data).toMatchObject({ ...values, published: false });
-  const repeated = await admin.fetch('/products', post(values, operation));
-  expect(repeated.headers.get('Idempotency-Replayed')).toBe('true');
-  expect(await connection.repository('catalogProducts').count({
-    filter: { name: values.name },
-  })).toBe(1);
-});
-```
-
-同じ起動済みアプリで `@nocobase/app-server/router` の `findUndeclaredApiRoutes` と `findApiDocumentSchemaProblems` を呼び、OpenAPI 宣言の欠落やスキーマ不整合がないことも検証できます。
-
-```ts
-import {
-  apiDocsToken,
-  findApiDocumentSchemaProblems,
-  findUndeclaredApiRoutes,
-} from '@nocobase/app-server/router';
-
-test('declares its routes in the API document', async ({ testApp }) => {
-  expect(findUndeclaredApiRoutes(testApp.application)).toEqual([]);
-  const document = await testApp.application.container
-    .resolve(apiDocsToken)
-    .getDocument();
-  expect(findApiDocumentSchemaProblems(document)).toEqual([]);
-});
-```
-
-テンプレートの `tests/server/authorization-assignment-safety.test.ts` は必ず残して実行し、意図しないワイルドカードや `member` への業務権限付与を防ぎます。匿名（`401`）、権限なし（`403`）、範囲制限あり、許可済みの各ユーザーで検証し、一覧や統計エンドポイントでは経過時間ではなくデータ件数に依存しないクエリー回数上限を検証してください。
-
-出典：[完全なサーバーテスト](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/server/catalog.test.ts)。
-
-### クライアントテスト：`renderWithApp` と `answerApi`
-
-`@nocobase/app-testing/client` の `renderWithApp()` は、実際のクライアントランタイム、ルーティング、サービス、実翻訳（`@nocobase/i18n/client` をモックすると誤ったキーや名前空間を見逃すためモックしない）のもとでコンポーネントを描画します。API 応答は `fetch: answerApi(handler)` で制御します。
-
-```tsx
-import { answerApi, renderWithApp } from '@nocobase/app-testing/client';
-
-const requests = vi.fn((call: ApiCall) =>
-  call.method === 'POST' && call.path === 'products'
-    ? respond()
-    : new Response(null, { status: 404 }),
-);
-
-await renderWithApp(<ProductForm onCreated={onCreated} />, {
-  namespace: metadata.name,
-  namespaces: { [metadata.name]: locales },
-  locale: 'en-US',
-  fetch: answerApi(requests),
-});
-```
-
-送信中の二重送信防止、成功時の更新とクリア、失敗時の入力保持と再試行を検証します。
-
-```bash
-pnpm test --project client tests/client/product-form.test.tsx
-```
-
-出典：[完全なクライアントテスト](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/client/product-form.test.tsx)。
-
-![商品の下書きを作成した後の画面。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-draft.png)
-
-![保存に失敗しても入力を保持し、再試行を案内する。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-failure.png)
-
-![リクエストの待機中はボタンが無効になる。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-pending.png)
-
-### CLI テスト：`bindTestAppCommand` と `runAppCommand`
-
-ファイルや引数のみのコマンドには `bindAppCommand()` と `runAppCommand()` を、データベースを使うコマンドには `createTestAppConfig()` と `bindTestAppCommand()` を使います（`finally` で必ず `config.dispose()` を呼び、`consoleLogStream: 'stderr'` でログが JSON の stdout に混ざるのを防ぎます）。
-
-```ts
-const Command = bindTestAppCommand(ExportProducts, {
-  rootDir, config, id: 'app:products:export', createApp,
-  loadRuntime: () => resolveStandaloneAppRuntime(runtime, {
-    rootDir,
-    configPath: config.path,
-    consoleLogStream: 'stderr',
-    env: { APP_STORAGE_DIR: path.join(config.directory, 'storage') },
-  }),
-});
-
-const run = await runAppCommand(Command, ['--output', file, '--json']);
-expect(run.exitCode ?? 0).toBe(0);
-expect(run.json()).toMatchObject({
-  ok: true,
-  result: { count: 1, written: true },
-});
-```
-
-```bash
-pnpm test --project node tests/cli/export.test.ts
-```
-
-出典：[完全なコマンドテスト](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/cli/export.test.ts)、[エクスポートコマンド実装](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/cli/commands/products/export.ts)、[ファイル操作コマンドの例](https://github.com/nocobase/nocobase/blob/6cc8acf0c9062e99c759ed0a9ca1d038c4145705/packages/app/app-skills/skills/nocobase-app-development/references/testing/cli/files.md)。
-
-## UI テストと受け入れ検証
-
-| 方法 | 適した用途 | 記録と成果物 |
-| --- | --- | --- |
-| Playwright | 安定した業務フローの反復回帰テスト | テストスペック、HTML レポート、失敗トレース |
-| Agent による自律検証 | 開発中の画面変更の即時確認、修正、再検証 | 訪問ページ、ロール、操作、修正と再確認の記録 |
-| 手動検証 | 使いやすさ、業務用語、実務観点での受け入れ判断 | ロール別シナリオ、期待結果と実測結果、フィードバック |
-
-### Playwright による自動ブラウザーテスト
-
-Playwright は起動済みの独立テストインスタンスに対して実ブラウザーを操作します（初回は `pnpm exec playwright install chromium` でブラウザーを導入します）。
-
-```bash
-APP_URL='http://<host>:13320/main' pnpm test:e2e tests/playwright/products.test.ts
-pnpm test:e2e --reporter=html --trace=retain-on-failure
-```
-
-ロール、ラベル、アクセシブル名で要素を取得し、`page.reload()` で永続化を検証します。
-
-```ts
-await page.getByLabel('Product name', { exact: true }).fill(name);
-await page.getByLabel('Price in cents', { exact: true }).fill('2400');
-await page.getByRole('button', { name: 'Create draft', exact: true }).click();
-await expect(page.getByText('Draft created.', { exact: true })).toBeVisible();
-await page.reload();
-const row = page.getByRole('row').filter({ hasText: name });
-await expect(row).toContainText('Draft');
-await row.getByRole('button', { name: 'Publish', exact: true }).click();
-await expect(row).toContainText('Published');
-await page.reload();
-await expect(row).toContainText('Published');
-```
-
-![公開後に再読み込みしても Published のままになる。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-published.png)
-
-![読み取り専用アカウントは商品を閲覧できるが、作成や公開はできない。](https://static-docs.nocobase.com/v3/core/testing-acceptance/testing-products-viewer.png)
-
-出典：[完全なブラウザーテスト](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/tests/playwright/products.test.ts)。[Playwright レポーター](https://playwright.dev/docs/test-reporters) と [Trace Viewer](https://playwright.dev/docs/trace-viewer-intro) も参照してください。
-
-### Agent 自律検証と手動受け入れ確認
-
-- **Agent による自律検証**：アプリ開発 Skill の [フロントエンドワークフロー](https://github.com/nocobase/nocobase/blob/139e754fd526313ec36b8a31c5f99ee45a06467f/packages/app/app-skills/skills/nocobase-app-development/references/frontend/ui-workflow.md) に沿って、変更した UI を実ブラウザーと実ロールで操作し、再読み込み後の永続化、コンソールエラー、ネットワーク、サーバーログを確認します。検証内容と未検証ブロッカーは明示的に報告します。
-- **手動受け入れ確認**：管理者だけでなく実業務ロールで一連のフローを通し、入力検証メッセージ、キャンセルや戻る操作、連打と遅延時の重複防止、失敗後の再試行、画面サイズとキーボード操作性を確認します。
-
-## テストを高速、独立、かつ信頼性高く保つ
-
-- **動作を証明できる最小レイヤーでテストする**：読み込み中、エラー、文言、ロケールやロールの組み合わせはコンポーネントテスト（`renderWithApp`）に任せ、Playwright は実ブラウザー遷移、フォーカス、ページをまたぐ永続化に集中させます。
-- **可能な限りマイグレーションを 1 回にまとめる**：多数のケースが同じスキーマを必要とする場合は `createTestDatabase()` に `template: true` を渡し、1 回マイグレーションしたテンプレートを複製します。
-- **実時間スリープを避ける**：設定可能な短い間隔、フェイクタイマー（`vi.useFakeTimers()`、Playwright の `page.clock`）、または制御された Promise で待機します。
-- **自動検証では厳格起動を有効にする**：自動化で `pnpm dev` や `pnpm start` を実行する際は `NOCOBASE_STRICT_STARTUP=true` を設定し、起動失敗がウォッチモードの裏に隠れず即座に非ゼロ終了するようにします。
-- **補助 Vite サーバーのキャッシュを分離する**：テストや補助ツールで別の Vite サーバーを起動する場合は専用の一時 `cacheDir` を指定して終了時に削除し、稼働中開発サーバーの `.vite` キャッシュを壊さないようにします。
-- **実装詳細ではなく振る舞いを検証する**：機能削除やリファクタリング時は不要になったテストを同時に整理し、削除済み項目のスタブ検証を残さないようにします。
-
-## サンプルのソースとセットアップ
-
-[商品管理サンプル App](https://github.com/nocobase/docs-examples-v3/tree/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance) には全 5 領域のテストとセットアップスクリプトが含まれます（詳細は [README](https://github.com/nocobase/docs-examples-v3/blob/3e886903c7965530dd6ca50c7840d6ae991f2799/apps/testing-acceptance/README.md) を参照）。
-
-```bash
-git clone https://github.com/nocobase/docs-examples-v3.git
-cd docs-examples-v3
-git checkout 3e886903c7965530dd6ca50c7840d6ae991f2799
-cd apps/testing-acceptance
-npm pkg set packageManager=pnpm@11.11.0
-pnpm install --frozen-lockfile
-pnpm run setup
+APP_VITE_DEV_HOST=0.0.0.0 \
+APP_SERVER_HOST=0.0.0.0 \
+APP_PUBLIC_ORIGIN=http://192.168.50.145:13000 \
+APP_VITE_HMR_HOST=192.168.50.145 \
 pnpm dev
 ```
 
-表示された URL から **Products** を開き、`storage/demo.json` の編集者または読み取り専用アカウントでサインインして確認します。
+- **リモートプロキシモード（`PROXY_TARGET_URL`）**：`PROXY_TARGET_URL=https://staging.example.com` を設定して `pnpm dev` を起動すると、ローカルサーバーとロックをスキップして `/api` と `/ws`（WebSocket を含む）をリモートへ中継します。`Origin`、`Referer`、Cookie の `Domain`/`Path` を自動書き換えし、リモート HTML の `#nocobase-runtime-config` も取り込みます。
+
+### 厳格起動、ポーリング監視、プロセスの安全な停止
+
+- **厳格起動（`NOCOBASE_STRICT_STARTUP=true`）**：`.env` 監視、`tsx watch`、コネクションプロキシ、設定・依存監視をすべて無効にし、起動エラー時に即座に `process.exit(1)` で終了します。CI のスモークテストに適しています。
+- **ポーリング監視（`CHOKIDAR_USEPOLLING=true` または `1`）**：コンテナのボリュームマウント等で `inotify` が効かない場合に**明示的に有効化**します（自動フォールバックはありません）。間隔は `CHOKIDAR_INTERVAL`（既定 `300` ms）で調整でき、有効化時は自動的に `AGENT_ANNOTATIONS_ENABLED='false'` が設定されます。
+- **安全なプロセス停止**：フォアグラウンドは `Ctrl+C`、バックグラウンドは正確な PID を確認したうえで `SIGTERM` を送ります。別ワークツリーの開発サーバーを巻き込むため、広範囲な `pkill -f` や `killall` は使用しないでください。
+
+## サーバー、データベース、マルチ方言テスト
+
+`@nocobase/app-testing/server` は `@nocobase/db-testing/vitest` を再エクスポートしているため、サーバーおよび DB テストはこの 1 パッケージから必要なヘルパーをすべて取得できます。
+
+### createAppTest と createDatabaseTest の活用
+
+- **`createAppTest()`**：ルート、認証、認可、コンテナ、DB を含む完全なアプリインスタンスをテストごとに分離して起動し、`fetch`、`database`、`expectCollection` などを注入します。`scope: 'test' | 'file'` でライフサイクルを選べます。
+
+```ts
+// tests/server/orders.test.ts
+import { createAppTest } from '@nocobase/app-testing/server';
+import { describe, expect } from 'vitest';
+import { createServer } from '../../server/app.js';
+
+const test = createAppTest({
+  rootDir: process.cwd(),
+  createServer,
+});
+
+describe('orders API', () => {
+  test('rejects anonymous requests with 401', async ({ fetch }) => {
+    const res = await fetch('/api/orders');
+    expect(res.status).toBe(401);
+  });
+});
+```
+
+- **`createDatabaseTest()`**：HTTP 層を起動せず DB や Repository のみを検証します。既定の `isolation: 'schema'` では各テスト前にクリーンな DB 上でマイグレーションとシードを再適用し、`test.concurrent` にも独立 DB を自動割り当てします。内部では `createTestDatabase({ template: true })` により SQLite テンプレートをキャッシュして高速化しています。
+
+### マイグレーション、シード、イジェクト済みルートのテスト
+
+- **マイグレーション検証**：`describeMigration()` と `verifyMigration()` で `up()` / `down()` とスキーマスナップショットを検証します（[テーブル作成とマイグレーション](database/migrations.md)）。
+- **テストデータセット**：`APP_TEST_DATA=quality` または `APP_TEST_DATA=perf` でフィクスチャデータ規模を切り替えられます（[シードデータ](database/seeds.md)）。
+- **イジェクト済みルートの回帰検証**：`nocobase plugin eject` で引き継いだ API ルートは `requestOverriddenApiRoutesAnonymously()` で未認証アクセス拒否を、`testEjectableRoutes()` で登録整合性を検証します（[ソースカスタマイズ](../plugins/delivery/source-customization.md)）。
+
+### マルチデータベース方言と機能ゲーティング
+
+`@nocobase/app-testing/server` / `@nocobase/db-testing` を使うテストは既定で SQLite 上で動作し、`NOCOBASE_TEST_DB_DIALECT`（`postgres`、`mysql`、`mariadb` など）と接続環境変数を設定するだけで実データベースへ切り替えられます。
+
+方言固有の機能に依存するテストは方言名を直接比較せず、`testDatabaseCapabilities()` と `test.skipIf(...)` でゲートします。
+
+```ts
+import { testDatabaseCapabilities } from '@nocobase/app-testing/server';
+
+const caps = testDatabaseCapabilities();
+test.skipIf(!caps.supportsReturning)('returns inserted columns via RETURNING', async () => {
+  // ...
+});
+```
+
+方言アダプター自体の保守には `@nocobase/db-testkit` も利用できます。詳細は [データベース接続と方言](database/connections-and-dialects.md) を参照してください。
+
+## クライアントコンポーネントと CLI コマンドのテスト
+
+### renderWithApp によるモックおよびインプロセス結合テスト
+
+`@nocobase/app-testing/client` の `renderWithApp()` と `answerApi()` は 2 つのモードをサポートします。
+
+1. **フロントエンド単体モック**：`fetch: answerApi(...)` で `/api/*` を差し替え、フォーム検証、`useCan()` 表示制御、`toasts()` を高速検証します。
+2. **インプロセス実サーバー結合テスト**：`application-environment.ts` 環境により、`createTestApp()` で作った実サーバーを `server: testApp` と `cookie` 付きで `renderWithApp()` に直接渡せるため、ブラウザや実ポートを開かずに React 画面から DB までの全経路を検証できます。
+
+```tsx
+// tests/client/orders-page.test.tsx
+import { answerApi, renderWithApp } from '@nocobase/app-testing/client';
+import { screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+
+describe('OrdersPage', () => {
+  it('loads orders and displays toast feedback', async () => {
+    const view = await renderWithApp({
+      initialPath: '/orders',
+      fetch: answerApi({
+        'GET /api/orders': () => ({ data: [], meta: { total: 0 } }),
+      }),
+    });
+
+    expect(await screen.findByText(/orders/i)).toBeTruthy();
+    expect(view.toasts()).toHaveLength(0);
+  });
+});
+```
+
+### bindTestAppCommand によるアプリコマンドのテスト
+
+CLI テストは `tests/cli/` に配置し、`@nocobase/app-testing/cli` の `createTestAppConfig()`、`bindTestAppCommand()`、`runAppCommand()` を使用します。`bindTestAppCommand()` が `configPath`、`storageDir`、`consoleLogStream: 'stderr'` を自動設定するため、手動で `loadRuntime()` を組む必要はありません。完全な実装例は [アプリコマンドの作成](cli/app-commands.md) を参照してください。
+
+## Playwright E2E テストとよくある落とし穴
+
+実ブラウザの E2E テストは `tests/playwright/*.test.ts` に配置し、ルートの `playwright.config.ts`（既定 `workers: 1`、`timeout: 120_000` ms）で実行します。ログイン遷移、ファイル入出力、WebSocket リアルタイム更新、画面リグレッションの検証に適しています。
+
+テスト運用上の主な落とし穴は次のとおりです。
+
+- **`passWithNoTests` による無音通過**：設定やコマンド引数で `--pass-with-no-tests` が有効な場合、ファイルパスの打ち間違いで 0 件一致になっても終了コード `0` で通過します。単体ファイル実行時は実行件数を必ず確認してください。
+- **最小構成ガード**：`tests/server/app-server.test.ts` は最小限のプラグイン構成でサーバーを起動し、`authorizationToken` などの任意サービスが無い状態でも落ちないかを検査します。任意トークンは常に `app.container.has(token)` で確認してください。
+- **プロジェクト契約テスト**：`tests/project/` が `config.example.yml`、プラグイン上書き、ビルド規約を検証します。設定スキーマやビルドスクリプトを変更したら `pnpm check` または `tests/project/` と [ビルド](build.md) チェックを実行してください。

@@ -1,71 +1,59 @@
 ---
 title: Database extensions
-description: Declare plugin migration and Seed directories, integrate with the application default connection, and verify builds, installation and upgrades.
+metaDescription: Declare default and named-connection migrations and seeds in NocoBase 3 plugins via defineServerPlugin, covering global name ordering, immutability, describeMigration tests, Repository exposure, and nocobase-db-manifests packaging.
 ---
 
-A plugin contributes migrations and Seeds through its Server declaration; the installing application executes them. This example adds an announcement category dictionary to `notice-data`. Modeling, Context and execution rules are shared with applications; see [Tables and fields](../../app/database/repositories.md), [Migrations](../../app/database/repositories.md) and [Seed data](../../app/database/repositories.md).
+Plugins contribute database migrations and seeds through `defineServerPlugin({ baseDir, database })`, which the host App applies on startup or via `pnpm nocobase db apply`. Core modeling, query, migration, and seeding APIs are covered in [Collections and fields](../../app/database/collections.md), [Database migrations](../../app/database/migrations.md), [Seeds and sample data](../../app/database/seeds.md), and [Repositories](../../app/database/repositories.md); this guide focuses on **plugin-specific declarations, multi-connection targeting, checksum manifests, and upgrade/uninstall boundaries**.
 
-## Create database resource directories
+## Declare database resources via `defineServerPlugin`
 
-For a new plugin, select the database capability from the App root:
+### Default connection and named `connections`
 
-```bash
-pnpm create @nocobase/plugin@beta notice-data --with database
-```
-
-For an existing plugin, add directories and declarations without recreating it. Plugin paths below are relative to `packages/app-plugin-notice-data/`:
-
-```text
-server/
-├── index.ts
-└── plugin.ts
-database/
-├── migrations/
-│   └── 202611040020_notice_data_create_categories.ts
-└── seeds/
-    └── 202611040020_notice_data_default_categories.ts
-```
-
-There is no `main/` level in a plugin's database directory. Generated `.ts.example` files are inactive drafts; write actual `.ts` files for the feature. Omit the Seed declaration if no initial records are needed.
-
-## Declare resource paths and connection ownership
-
-Declare resources in `server/plugin.ts`, preserving an existing plugin's other contributions:
+Scaffolding with `--with database` generates `database/migrations/`, `database/seeds/` (inactive `.ts.example` drafts until renamed to `.ts`), and the manifest build script. Plugin directories omit the App's `main/` subfolder and declare paths in `server/plugin.ts`:
 
 ```ts
+// server/plugin.ts
 import path from 'node:path';
-import { defineServerPlugin, type AppServerPlugin } from '@nocobase/app-server/plugins';
+import {
+  defineServerPlugin,
+  type AppServerPlugin,
+} from '@nocobase/app-server/plugins';
 
 const plugin: AppServerPlugin = defineServerPlugin({
   packageName: '@nocobase/app-plugin-notice-data',
   baseDir: path.resolve(import.meta.dirname, '..'),
   database: {
+    // Top-level migrations / seeds target the App's default connection (database.default, not guaranteed to be "main")
     migrations: './database/migrations',
     seeds: './database/seeds',
+    // Target named App connections when a plugin participates in secondary connections:
+    // connections: { analytics: { migrations: './database/analytics/migrations' } },
   },
 });
 
 export default plugin;
 ```
 
-Expose the entry from `server/index.ts`:
+- Top-level `migrations` and `seeds` always target `database.default`; omit `seeds` when no initial records are needed.
+- Use `database.connections` to target named App connections (empty entries default to `database/<connection>/{migrations,seeds}` relative to `baseDir`).
+
+### Source vs compiled `baseDir` resolution
+
+`baseDir` must be an absolute path, and resource paths must begin with `./` without parent traversal:
+- From source (`server/plugin.ts`), `baseDir` resolves to the plugin root (`database/migrations/`, `database/seeds/`).
+- From compiled output (`dist/server/plugin.js`), `baseDir` resolves to `dist/` (`dist/database/migrations/`, `dist/database/seeds/`), with **no fallback** between source and compiled copies.
+
+Directory existence, plugin declaration, App registration (`server/plugins.ts`), and task execution (`db apply`) are distinct steps; declaring database resources never opens CRUD routes or menus automatically.
+
+## Write immutable migrations and deterministic seeds
+
+### Cross-plugin ordering and immutability
 
 ```ts
-export { default } from './plugin.js';
-```
+// database/migrations/202611040020_notice_data_create_categories.ts
+import { defineMigration, type MigrationDefinition } from '@nocobase/db';
 
-`baseDir` must be absolute. Resource paths start with `./` and cannot traverse to a parent directory. This resolves to the plugin root in source and to `dist/` from `dist/server/plugin.js`, so compiled output must contain the matching database directories.
-
-Declared plugin migrations and Seeds contribute only to the application's default connection, selected by `database.default`; its name need not be `main`. The declaration cannot select another connection and does not create a separate database. Creating directories, declaring resources, registering the plugin and executing tasks are separate steps.
-
-## Write migrations and initial data
-
-Create the dictionary in `database/migrations/202611040020_notice_data_create_categories.ts`:
-
-```ts
-import { defineMigration } from '@nocobase/db';
-
-export default defineMigration({
+const migration: MigrationDefinition = defineMigration({
   name: '202611040020_notice_data_create_categories',
   async up({ builder }) {
     await builder.createCollection('noticeCategories', (c) => {
@@ -77,51 +65,33 @@ export default defineMigration({
     await builder.dropCollection('noticeCategories');
   },
 });
+
+export default migration;
 ```
 
-Include a plugin identifier in task names to avoid collisions with the application and other plugins. Sources on one connection are ordered globally by name, not grouped by plugin registration order. For dependencies on another plugin's schema, specify the prerequisite version and migration order rather than relying on registration order.
+Follow three strict rules for plugin migrations:
 
-Install the default category in `database/seeds/202611040020_notice_data_default_categories.ts`:
+- **Globally unique names and global ordering**: tasks from the App and every plugin on a connection are merged and **ordered globally by `name`** (`packageName` records provenance only and does not affect ordering or identity). Match the filename to the exported `name`, prefixed with timestamp and plugin identifier.
+- **Merged or released migrations are immutable**: checksums hash source text (SHA-256). Once merged or shipped in any release (beta included), never edit the file in place—even reformatting or comment changes alter the checksum. Always add a newer migration instead.
+- **Keep migrations self-contained**: never import live mutable schema definitions into historical migrations; use `CollectionBuilder` or wrap native DDL in `connection.notifySchemaChange()`.
 
-```ts
-import { defineSeed } from '@nocobase/db';
+### Required seeds vs optional sample data (`sample` / `sampleDataToken`)
 
-export default defineSeed({
-  name: '202611040020_notice_data_default_categories',
-  async run(context) {
-    const categories = context.repository('noticeCategories');
-    if (await categories.findOne({ filter: { code: 'general' } })) return;
-    await categories.createOne({ values: { code: 'general', title: 'General' } });
-  },
-});
-```
+- **Required seeds**: include only stable initial records required for the plugin to operate, using fixed IDs and idempotent replay logic that never overwrites administrator edits. Never create schema or repeatedly seed records inside `ServiceProvider` boot hooks.
+- **Optional sample data**: place demonstration data in separate `sample: true` seeds controlled by first-boot setup and `app.sampleData`. When sample generation must invoke other plugin services, register a plugin-namespaced generator on `sampleDataToken` during `ServiceProvider.boot()`.
 
-The application runs Seeds after migrations, producing `general` / `General` while preserving administrator edits to an existing category. Do not create these tables or repeatedly insert defaults from Provider startup.
+## Query in server code and expose Repositories over HTTP
 
-Use separate `sample: true` Seeds for optional fictional announcements, controlled by the host's fresh installation and `app.sampleData` setting. Ordinary Seeds do not recognize sample content automatically. If samples need other plugins' services, register a generator through `sampleDataToken` during Provider `boot()` so it runs once the application is ready, rather than writing records immediately in `boot()`. Include a plugin identifier in service names too. See [Optional samples](../../app/database/repositories.md) for execution conditions.
+- **Server queries**: resolve `databaseManagerToken` (`@nocobase/db`) and use `database.repository<T>(collection, connection?)` for logical collection metadata and table-prefix handling (`database.query()` bypasses collection metadata).
+- **HTTP exposure (`defineRepositoryApiRoutes`)**: exposes allowlisted actions at `POST /api/{name}/{action}` with two key boundaries:
+  - The exposure `name` must be a camelCase collection segment (`/^[a-z][a-zA-Z0-9]*$/`), **never** the plugin namespace.
+  - `defineRepositoryApiRoutes()` **installs no authentication or authorization**: attach `authenticationToken` and server-owned policies (`buildRepositoryPolicy()` or `authz.database.authorizeRepository`) explicitly; omitted policy nodes deny by default, and always bound `findMany.maxLimit`.
 
-Keep merged or released migrations and Seeds immutable; add new files for later changes. Put schema changes and historical backfills in migrations rather than repeatedly overwriting user records from a Seed.
+## Test installation, upgrades, and manifest delivery
 
-## Register the plugin and apply changes
+### Test with `describeMigration` and `createDatabaseTest`
 
-Once the local plugin is a resolvable workspace dependency, preview and register it from the App root:
-
-```bash
-pnpm nocobase plugin register @nocobase/app-plugin-notice-data --no-install --dry-run
-pnpm nocobase plugin register @nocobase/app-plugin-notice-data --no-install
-pnpm nocobase db apply --dry-run
-pnpm nocobase db apply
-```
-
-`--no-install` skips installation, not workspace dependency configuration. Check that the Server entry is included in `server/plugins.ts`; see [Plugin declarations and public entries](../start/create-and-structure.md).
-
-The database plan should include these migration and Seed names, plus any other pending application or plugin tasks. After the first run, `noticeCategories` should resolve and contain the default category. Repeating the command should skip successful history. `db apply` does not target this plugin alone.
-
-A database declaration exposes neither CRUD endpoints nor menus. Implement business APIs and permissions separately. See [Repository](../../app/database/repositories.md) for data access and [Routes and HTTP APIs](server.md) for integration.
-
-## Verify installation and upgrades
-
-Use real migration sources in the plugin's `tests/database/categories.test.ts`:
+Test migrations against a real database under `tests/database/` using `@nocobase/app-testing/server`:
 
 ```ts
 import { fileURLToPath } from 'node:url';
@@ -129,13 +99,19 @@ import { describeMigration } from '@nocobase/app-testing/server';
 import metadata from '../../package.json' with { type: 'json' };
 
 describeMigration('202611040020_notice_data_create_categories', {
-  sources: [{
-    packageName: metadata.name,
-    directory: fileURLToPath(new URL('../../database/migrations/', import.meta.url)),
-  }],
+  sources: [
+    {
+      packageName: metadata.name,
+      directory: fileURLToPath(
+        new URL('../../database/migrations/', import.meta.url),
+      ),
+    },
+  ],
   up: async ({ expectCollection }) => {
     await expectCollection('noticeCategories').toHaveField('code', {
-      type: 'string', nullable: false,
+      type: 'string',
+      nullable: false,
+      length: 32,
     });
   },
   down: async ({ expectCollection }) => {
@@ -144,29 +120,16 @@ describeMigration('202611040020_notice_data_create_categories', {
 });
 ```
 
-`describeMigration()` applies the migration, checks schema and metadata, rolls it back and reapplies it. Add business assertions that duplicate category codes are rejected. Seed tests should check first installation, preserved names and retries. When resources depend on another plugin's Collections, include prerequisite migration sources or use a complete App fixture.
+`describeMigration()` applies prerequisite migrations, runs `up()`, checks physical and logical schema consistency, rolls back `down()`, and reapplies. Include prerequisite plugin migration directories in `sources` when referencing their collections. Use `createDatabaseTest()` from the same entry for seed, repository, and HTTP integration tests.
 
-Run from the App root:
+### `nocobase-db-manifests`, packaging, and uninstall boundaries
 
-```bash
-pnpm --filter @nocobase/app-plugin-notice-data exec vitest run tests/database/categories.test.ts
-```
+- **Keep `nocobase-db-manifests` in the plugin build**: after TypeScript compiles, `nocobase-db-manifests` marks each compiled task and emits `.manifest.json` (`sourceChecksum` and `artifactChecksum`) so source and compiled tasks share one identity. Never hand-edit manifests; missing or mismatched manifests fail loading without falling back to source.
+- **Tarball boundaries**: ship `dist/database/` with its `.manifest.json` files and keep raw `database/` source out of published tarballs so it cannot shadow compiled output.
+- **Uninstalling never drops tables**: `plugin unregister` and `remove` preserve schema and data; `db rollback` rolls back App-wide batches across plugins and is not a plugin uninstall command.
 
-For an upgrade migration, prepare old-version records before checking the new data and constraints. See [Database tests](../../app/testing.md) for shared test tools.
+## Related documentation
 
-## Build and deliver database resources
-
-Keep the scaffold's compilation and `nocobase-db-manifests` steps, which generate manifests for compiled migrations and Seeds. Plugins generate their own manifests; the application must not regenerate installed dependencies' manifests. See [Checksums and compiled artifacts](../../app/database/repositories.md).
-
-From the App root, check the plugin and build the application:
-
-```bash
-pnpm --filter @nocobase/app-plugin-notice-data check
-pnpm build
-```
-
-Check that the published package includes `dist/database/migrations/`, any used `dist/database/seeds/`, and `.manifest.json` in each directory. In an isolated application, verify both empty installation and upgrades using compiled artifacts so `baseDir` is proven to resolve the resources. Passing workspace source tests does not prove the package contains everything.
-
-Unregistering a plugin does not delete its schema or data. Rollback follows application batch rules and can affect other plugins too; `db rollback` is not a plugin uninstall command. See [Build and publish](../delivery/build-and-publish.md) for delivery checks.
-
-See the [resource declaration types](https://github.com/nocobase/nocobase/blob/d04061ee252afbcc2f42cf1d69ab8888e72d604a/packages/app/app-server/src/plugins/types.ts), [scaffold declaration](https://github.com/nocobase/nocobase/blob/d04061ee252afbcc2f42cf1d69ab8888e72d604a/packages/tools/create-plugin/template/server/plugin.ts) and [scaffold tests](https://github.com/nocobase/nocobase/blob/d04061ee252afbcc2f42cf1d69ab8888e72d604a/packages/tools/create-plugin/template/tests/database/migrations.test.ts).
+- Core database guides: [Collections and fields](../../app/database/collections.md), [Database migrations](../../app/database/migrations.md), [Seeds and sample data](../../app/database/seeds.md), [Repositories](../../app/database/repositories.md)
+- Server plugin entry and route authorization: [Server extensions](server.md)
+- Structure, testing, and publishing: [Plugin structure](../start/plugin-structure.md), [Plugin testing](../delivery/testing.md), [Building and publishing](../delivery/build-and-publish.md)

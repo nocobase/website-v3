@@ -279,7 +279,7 @@ pnpm nocobase config check --connect
 pnpm dev
 ```
 
-既定の `pnpm nocobase config check` は SQLite 以外の接続を確認します。SQLite も含めるには `--connect`、ネットワーク接続せずに設定、シークレット、ドライバー依存関係だけを確認するには `--no-connect` を付けます。失敗時は非ゼロで終了し、`CONFIG_INVALID` とともに問題点と修正コマンド候補を表示します。この確認はマイグレーションを実行せず、起動後の動作確認の代わりにはなりません。
+既定の `pnpm nocobase config check` は SQLite 以外の接続を確認します。SQLite も含めるには `--connect`、ネットワーク接続せずに設定、シークレット、ドライバー依存関係だけを確認するには `--no-connect`、警告も失敗扱いにするには `--strict` を付けます。失敗時は非ゼロで終了し、`CONFIG_INVALID` とともに問題点と修正コマンド候補を表示します。この確認はマイグレーションを実行せず、起動後の動作確認の代わりにはなりません。
 
 初回起動時に未実行のマイグレーションと初期化が実行されます。ターミナルに `Local:` の URL が表示されたら、`/main/` などのアプリパスを含む完全なアドレスを開き、[サインインの手順](../../../getting-started/develop-your-first-app.md#アプリを作成して起動する) に従ってログインします。
 
@@ -309,11 +309,13 @@ pnpm dev
 | MariaDB | 10.11 |
 | Microsoft SQL Server | 2022 |
 | Oracle Database | Oracle Free 23 |
+| Dameng | DM8（`latest`） |
+| KingbaseES | V9R1C1B30（`v009r001c001b0030`） |
 | OceanBase CE | 4.4.2-lts |
 
 デプロイ先のバージョンはアプリが使用する機能要件も満たす必要があります。
 
-- **MySQL と MariaDB**：JSON フィルターは `JSON_OVERLAPS` を使うため MySQL 8.0.17 以降または MariaDB 10.9 以降が必要です。TEXT フィールドの既定値に使う式の構文には MySQL 8.0.13 以降または MariaDB 10.2.1 以降が必要です。[MySQL ドライバーの説明](https://github.com/nocobase/nocobase/blob/09646a97a60ce0758b3635454cb483cb3f1a57c3/packages/libs/db-mysql/README.md) を参照してください。
+- **MySQL と MariaDB**：JSON フィルターは `JSON_OVERLAPS` を使うため MySQL 8.0.17 以降または MariaDB 10.9 以降が必要です。TEXT フィールドの既定値に使う式の構文には MySQL 8.0.13 以降または MariaDB 10.2.1 以降が必要です（`@nocobase/db-mysql` ダイアレクトパッケージが実装します）。
 - **OceanBase**：OceanBase は MySQL の式構文を含め、TEXT 列および JSON 列の既定値を受け付けません。`oceanbase` ダイアレクトでは `CREATE TABLE` と `ALTER TABLE` のコンパイル時に JSON 列の既定値を警告付きで省略し、挿入時にランタイムが自動補完することもありません。挿入時に明示的に値を指定してください。既存データがあるテーブルへ `NOT NULL` 列を追加する場合は、まず NULL 許容で追加して既存行をバックフィルしてから `NOT NULL` 制約を適用します。
 - **SQLite とネイティブバイナリー**：ネイティブモジュールは Node.js バージョン、OS、CPU アーキテクチャと一致している必要があります。生成アプリは `pnpm-workspace.yaml` の `allowBuilds` で `better-sqlite3: false` を既定とし、Linux（glibc と musl）、macOS、Windows の x64 および arm64 で C++ ツールチェーンなしにプリビルドバイナリーを読み込みます。その他のプラットフォームでは C++ ツールチェーンを用意して `better-sqlite3: true` に変更し、クリーン再インストールしてください。`oracledb` のバイナリーが不足する場合は `allowBuilds` を確認し `pnpm rebuild oracledb` を実行します。
 

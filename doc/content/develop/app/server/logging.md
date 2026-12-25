@@ -1,15 +1,15 @@
 ---
 title: Logging
-metaDescription: Configure structured logging with @nocobase/logging (logging.level, APP_LOG_LEVEL, child loggers, request logs, and redaction), debug locally across pnpm dev modes (LAN access, app.publicOrigin 403 INVALID_ORIGIN, PROXY_TARGET_URL, NOCOBASE_STRICT_STARTUP), run diagnostic CLI commands, and stop processes safely.
+metaDescription: "Configure structured server logging in NocoBase 3 with @nocobase/logging and loggingToken, including live level updates, file rotation and permissions, HTTP request logging, and two-layer Pino + sanitizeLog redaction."
 ---
 
-NocoBase 3 applications use `@nocobase/logging` (built on Pino) for structured JSON Lines file logging and readable terminal output, pair `pnpm dev` with flexible local and remote debugging modes, and provide offline diagnostic CLI commands for configuration, routes, permissions, and plugins.
+NocoBase 3 wraps Pino in `@nocobase/logging`, wired by `LoggingProvider` in `@nocobase/app-server/logging` as the container singleton `loggingToken`. It handles structured JSON Lines log files, console formatting, HTTP request logging, and layered secret redaction.
 
-## Structured logging with `@nocobase/logging`
+## Core architecture and default config
 
-### Resolve loggers and derive child loggers
+### Resolving loggingToken and deriving child loggers
 
-In server code, resolve `loggingToken` from `@nocobase/app-server/logging`, obtain a named source logger with `getLogger(source)` (recorded in the `logger` field; omitting `source` defaults to `'system'`), and bind per-operation context with `.child(...)`:
+Resolve `loggingToken` from `@nocobase/app-server/logging`, call `getLogger(source)` to obtain a named source logger (recorded in the `logger` field; defaults to `'system'` when omitted), and derive request- or job-scoped child loggers with `.child(...)`:
 
 ```ts
 import { loggingToken } from '@nocobase/app-server/logging';
@@ -23,135 +23,104 @@ export default class OrdersProvider extends ServiceProvider {
     const logging = this.app.container.resolve(loggingToken);
     const ordersLog = logging.getLogger('orders');
 
-    ordersLog.info({ worker: 'orders' }, 'Orders provider initialized');
+    ordersLog.info({ stage: 'boot' }, 'Orders provider initialized');
 
-    // Inside a request handler or job, create a child logger carrying correlation fields:
-    // const reqLog = ordersLog.child({ requestId: getRequestId(context), orderId });
-    // reqLog.info({ total }, 'Order approved');
+    // Inside a route handler or job, attach correlation fields via child():
+    // const reqLog = ordersLog.child({ requestId: getRequestId(c), orderId });
+    // reqLog.info({ amountCents }, 'Order paid');
   }
 }
 ```
 
-### Configure levels, files, console output, and per-source routing
+During boot, `LoggingProvider` binds base fields (`service: 'app'`, `appId: app.appName`, plus any hosted runtime policy bindings), attaches `logging.getLogger('config')` to the config store, and flushes/closes streams during `shutdown()`.
 
-Default application settings live in `server/config/logging.ts` and can be customized in `config.yml` or overridden from the environment:
+### Levels, file rotation, console output, and live reload
+
+The default template declares logging options and validation rules in `server/config/logging.ts`:
 
 ```yaml
 logging:
   level: info
+  console:
+    enabled: true
+    pretty: true # defaults to NODE_ENV !== 'production'
   file:
     enabled: true
     name: app
     retentionDays: 7
     maxFileSizeMB: 10
     maxTotalSizeMB: 500
-  console:
-    enabled: true
-    pretty: false
-    color: false
   loggers:
     request:
       file:
         name: request
-    scheduler:
-      level: debug
-      file:
-        name: scheduler
 ```
 
-Key configuration behaviors:
+Key configuration rules:
 
-- **Log levels and live updates**: Built-in levels are `fatal`, `error`, `warn`, `info`, `debug`, `trace`, and `silent` (default `info`). Set `APP_LOG_LEVEL=debug` to override from the environment. In `server/config/logging.ts`, `logging.level` applies live (`apply: { '*': 'restart', level: 'live' }`), while file and console output changes require a restart.
-- **Persistent JSON Lines files**: Applications always write structured JSON Lines under `storage/logs/` (rotating on UTC date boundaries and `maxFileSizeMB`, capping individual records at `32 KiB`, and enforcing `retentionDays` and `maxTotalSizeMB` across all `.log` files in the directory). The default template routes the `request` source to `request.<UTC-date>.<part>.log` and every other source to `app.<UTC-date>.<part>.log`.
-- **Console output**: Enabled by default, with `console.pretty: true` in development and `false` (JSON) in production. Terminal color respects `console.color`, then `FORCE_COLOR` and `NO_COLOR`.
-- **Hosted and legacy limits**: Hosted applications obey the host's logging level, directory, and output policy (custom transports cannot bypass it). Avoid deprecated keys (`logging.default`, top-level `logging.pretty`, and `logging.file.maxSizeMB`; use `getLogger(name)`, `console.pretty`, and `file.maxTotalSizeMB` instead).
+- **Env override and live reload**: `APP_LOG_LEVEL` maps to `logging.level`. The config sets `apply: { '*': 'restart', level: 'live' }` with `liveMode: 'subscribe'` so updating `logging.level` takes effect **immediately** (unless a hosted multi-app runtime locks `runtimeLogging.level`). Changes to `console.*` or `file.*` require a restart.
+- **Supported levels**: built-in `loggerLevels` (`fatal`, `error`, `warn`, `info`, `debug`, `trace`, `silent`) plus any level declared in `logging.customLevels`.
+- **File toggle and directory**: in standalone apps, `logging.file.enabled` defaults to `true`, is writable, and can be set to `false` (and `file.directory` can be overridden). Only hosted `runtimeLogging` locks the directory to `storage/logs` and enforces host policy.
+- **Per-source routing and CLI streams**: `logging.loggers.<source>` routes individual sources (such as `request`) to dedicated file stems or levels. During CLI execution, `console.stream` switches to `stderr` automatically so `--json` stdout stays clean.
+- **Pretty console filtering**: when `console.pretty: true`, `INFO` logs from `logger === 'request'` omit verbose `req`, `res`, and `requestId` objects in console output while keeping them in JSON Lines files and showing them on `DEBUG`, `WARN`, and `ERROR`.
 
-See [Configuration and secrets](../configuration.md) and [Configuration reference](../../reference/configuration.md).
+### File permissions, size caps, and long-line truncation
 
-### HTTP request logging and sensitive field redaction
+`@nocobase/logging` enforces storage safety automatically:
 
-`requestLoggingMiddleware` logs every request under `/api` and `/api/*` (skipping `/api/healthz`) on the `request` logger with `requestId` matching the `x-request-id` response header:
+- **Naming and permissions**: log files write to `storage/logs/` as `<name>.<YYYY-MM-DD>.<000000>.log` (UTC date + 6-digit zero-padded sequence). Directories use mode `0o700`, files use `0o600`, and **symlink log directories are rejected**.
+- **Integer and size constraints**: `file.retentionDays`, `file.maxFileSizeMB`, and `file.maxTotalSizeMB` must be positive safe integers with `maxFileSizeMB <= maxTotalSizeMB`.
+- **Oversized line compaction**: entries exceeding `32 KiB` after serialization are compacted with `truncated: true` while preserving correlation fields (`requestId`, `logger`, `appId`, `workflowId`, etc.).
 
-- **Request start and input headers**: Logged at `DEBUG` (along with configuration loading and AI registration diagnostics). Set `APP_LOG_LEVEL=debug` or `logging.level: debug` when investigating headers or startup loading.
-- **Completion summaries**: `2xx`/`3xx` responses log at `INFO`, `4xx` at `WARN`, and `5xx` or uncaught errors at `ERROR`. Failed requests (`>= 400`) include selected safe headers (`x-role`, `x-locale`, `x-timezone`, `user-agent`, origin-only `referer`, and similar fields) and safe query parameters even at `INFO`.
-- **Built-in redaction**: `@nocobase/logging` redacts sensitive keys to `[REDACTED]` by default (`password`, `password_confirmation`, `token`, `accessToken`, `refreshToken`, `apiKey`, `secret`, `authorization`, `Authorization`, `cookie`, `Cookie`, plus `*.<key>`, `headers.*`, and `req.headers.*`), sanitizes serialized errors (`err`), and strips sensitive query or path parameters. Never log credentials intentionally; append custom sensitive paths to `logging.redact` if your domain introduces additional secret fields.
+## HTTP request logging and two-layer redaction
 
-## Local debugging modes
+### requestLoggingMiddleware scope and allowlists
 
-### Full-stack watch mode (`pnpm dev`)
+`@nocobase/app-server/logging` exports `requestLoggingMiddleware` and `requestLogger(options)`:
 
-In normal development, `pnpm dev` starts both the Hono server (default `APP_SERVER_PORT=13000`) and Vite (starting from `5173`), proxying Vite behind the Hono server. Always open the `Local:` URL printed by `pnpm dev` (including `APP_BASE_PATH`, default `/main`) rather than Vite's internal port or an assumed port, because occupied ports advance automatically.
+- **Scope**: skips non-`/api` paths and `/api/healthz`.
+- **Safe route path and caller hint**: logs the matched route pattern `safePath` (never the raw URL with potential secret query parameters), `caller` (`runner`, `agentRun`, `cli`, `mcp`, `apiKey`, `browser`, or `anonymous`), `res.status`, `res.contentLength`, and `durationMs`.
+- **Allowlisted params and headers**:
+  - `req.params` is redacted when rejected; `req.query` keeps only allowlisted keys (up to 20 keys, values ≤ 100 chars, matching pagination/short/ID rules) and drops disallowed query entries.
+  - On `DEBUG` request-start logs and `>= 400` completions, only allowlisted headers are logged: `x-role`, `x-hostname`, `x-timezone`, `x-locale`, `x-authenticator`, `x-data-source`, `x-request-source`, `referer` (origin only), and `user-agent`.
 
-Understand how reloads work during development:
+### Pino default redaction and non-disableable sanitizeLog
 
-- **`.env` and `.env.local` edits**: Restart the full development run after previous processes exit (explicit shell variables still take precedence).
-- **`config.yml` edits**: Restart only the local backend server.
-- **`package.json` and lockfile changes**: Wait for writes to settle before restarting once, avoiding half-installed `node_modules`.
-- **Seamless backend reload**: While the backend restarts on a private loopback port, the public entry port holds new connections for up to `30` seconds so client HMR keeps working. In-flight API calls or WebSocket connections are not replayed.
-- **Single server lock**: Only one `pnpm dev` runs per application root so duplicate servers do not collide on database migration locks. Pass `NOCOBASE_DEV_ALLOW_MULTIPLE=true` only when you deliberately need a second instance.
-- **Watcher and log flags**: If the host runs out of inotify watchers, `pnpm dev` falls back to polling (or set `CHOKIDAR_USEPOLLING=true` explicitly). Keep `dist/` excluded from Vite watching. `pnpm dev` sets `APP_SERVER_START_LOG=false` so the ready banner appears once.
+Server logging applies **two independent redaction layers**:
 
-### LAN debugging and `403 INVALID_ORIGIN` troubleshooting
+1. **Layer 1: Pino `defaultRedactPaths`**
+   - Top-level and single-level wildcard `*.<field>` paths cover exactly 7 fields: `password`, `password_confirmation`, `token`, `accessToken`, `refreshToken`, `apiKey`, and `secret`.
+   - Header paths are **exact paths** (not `headers.*` wildcards): `headers.authorization`, `headers.Authorization`, `headers.cookie`, `headers.Cookie`, `req.headers.authorization`, `req.headers.Authorization`, `req.headers.cookie`, and `req.headers.Cookie`.
+2. **Layer 2: Non-disableable `sanitizeLog()`**
+   - Runs inside both the `err` serializer and `serializeJournalEntry()` on every file and console write.
+   - Scrubs secret-like keys, PEM private keys, `Bearer` / `Basic` tokens, URL credentials, and common token prefixes (`sk-`, `ghp_`, `github_pat_`, `glpat-`, `xox*-`, `npm_`, `fg*_`).
+   - Setting `logging.redact: false` disables only Pino's Layer 1 `redact`; **`sanitizeLog()` always stays active**.
 
-`pnpm dev` binds both the application listener and Vite to `127.0.0.1` by default. To test from another device on a trusted LAN, expose both listeners and configure the trusted browser origin:
+## Programmatic control, custom transports, and testing
 
-```bash
-APP_VITE_DEV_HOST=0.0.0.0 \
-APP_SERVER_HOST=0.0.0.0 \
-APP_PUBLIC_ORIGIN=http://192.168.1.20:13000 \
-pnpm dev
+Additional APIs on `Logging` and `@nocobase/logging`:
+
+- `logging.setLevel(level, loggerName?)`: change the global or per-source log level at runtime.
+- `logging.flush()` / `logging.close()`: flush pending buffers and close output streams.
+- `createDiagnosticLogger()` and `readJournal()` (cursor pagination with a 5-minute TTL and 256 KiB read budget).
+- **Custom Pino `transport` caveat**: configuring `logging.transport` ignores `logging.file` and `logging.console` (printing a `stderr` warning), and hosted `runtimeLogging` strips custom `transport` entries completely.
+
+Verify redaction and logger behavior in unit tests using `createSilentLoggingConfig()`, `createLogging()`, and `sanitizeLog()`:
+
+```ts
+import { describe, expect, it } from 'vitest';
+import { sanitizeLog } from '@nocobase/logging';
+
+describe('log sanitization', () => {
+  it('scrubs bearer tokens and secret prefixes unconditionally', () => {
+    const sanitized = sanitizeLog({
+      headers: { authorization: 'Bearer secret-token-123' },
+      note: 'leaked key sk-live-abcdef123456',
+    });
+
+    const text = JSON.stringify(sanitized);
+    expect(text).not.toContain('secret-token-123');
+    expect(text).not.toContain('sk-live-abcdef123456');
+  });
+});
 ```
-
-Replace `192.168.1.20` and `13000` with your machine's LAN IP and the printed `Local:` port, and make sure the client device can also reach Vite's port for HMR.
-
-If sign-in or another state-changing request returns **`403 INVALID_ORIGIN`**:
-
-1. Check `app.publicOrigin` (or `APP_PUBLIC_ORIGIN`): it must match the exact `protocol://host:port` the browser opens, **without** the application base path (for example `http://192.168.1.20:13000`, not `http://192.168.1.20:13000/main`).
-2. Check whether `.env` or `.env.local` sets an older `APP_PUBLIC_ORIGIN`, because environment variables override `config.yml`.
-3. Verify with an actual sign-in `POST` sending the browser's `Origin` header—checking only `GET` pages or `/api/healthz` will not surface an origin mismatch. Always fix the origin setting rather than disabling origin checks.
-
-### Remote backend proxy mode (`PROXY_TARGET_URL`)
-
-To debug client code locally against a running remote backend without starting a local server or database:
-
-```bash
-PROXY_TARGET_URL=https://backend.example.com/main pnpm dev
-```
-
-- Include the remote application's mount path in `PROXY_TARGET_URL` and omit `/api`. Local `APP_BASE_PATH` and the remote mount path can differ (for example `APP_BASE_PATH=/local PROXY_TARGET_URL=http://127.0.0.1:13000/crm pnpm dev`).
-- Vite becomes the local entry (using `APP_SERVER_PORT`, default `5173`), proxies API and WebSocket traffic, and rewrites same-origin HTTP and WebSocket `Origin` and `Referer` headers to match the remote target.
-- To share this proxy-only Vite server on a LAN, set only `APP_VITE_DEV_HOST=0.0.0.0`. Remember that every request and write operates on the remote backend's live data and permissions.
-
-### Strict startup mode (`NOCOBASE_STRICT_STARTUP=true`)
-
-Run `NOCOBASE_STRICT_STARTUP=true pnpm dev` when diagnosing boot failures or running deterministic automated checks. Strict startup disables automatic restarts on `.env` and `config.yml` edits and bypasses the 30-second reload connection proxy so startup errors fail immediately.
-
-## Diagnostic CLI commands
-
-Run these commands from the application root to inspect configuration, routes, permissions, and plugin wiring without guessing:
-
-| Command | What it inspects |
-| --- | --- |
-| `pnpm nocobase config get <path> --explain` | Prints effective values and every layer (code default, deployment config, config store, environment variable) with secrets redacted |
-| `pnpm nocobase config manifest --section logging` | Shows declared configuration paths, types, and supported enum values for a section |
-| `pnpm nocobase commands --json` | Outputs the machine-readable catalog of built-in, `app`, and plugin CLI commands, arguments, flags, and dev-only status |
-| `pnpm nocobase openapi check` | Boots offline on temporary SQLite to check application route declarations, schemas, `cliRoute` grouping, and Agent `runToken` / `'x-agent-read-opt-out'` declarations (add `--all` for plugin/framework routes, `--verbose` for full app logs) |
-| `pnpm nocobase authorization check` | Statically checks page, action, and resource permission declarations, bindings, translations, and grants without starting the server |
-| `pnpm nocobase plugin inspect <plugin> --json` | Checks package installation, dependency placement, Client/Server/CLI registration order, and synchronized Skills without modifying files |
-
-Example debugging sequence:
-
-```bash
-pnpm nocobase config get logging.level app.publicOrigin --explain
-pnpm nocobase plugin inspect agents --json
-pnpm nocobase openapi check --verbose
-pnpm nocobase authorization check
-```
-
-See [Testing and checks](../testing.md) and [CLI reference](../../reference/cli.md).
-
-## Stop development processes safely
-
-- **Foreground server**: Press `Ctrl+C` in the terminal running `pnpm dev`.
-- **Background server**: Record the exact PID when launching it and send `SIGTERM` only to that PID. If you only know the listening port, find its listener PID and verify that the process's working directory belongs to this project before signaling it; if you cannot verify ownership, leave the process alone.
-- **Never use broad pattern kills**: Do not run `pkill -f`, `pgrep | kill`, `killall`, or name/path-matching kills. Development hosts and Runners often run other tasks and dev servers concurrently, and force-killing a server before graceful shutdown (`APP_SHUTDOWN_TIMEOUT_MS`) can leave behind an active database migration lock.

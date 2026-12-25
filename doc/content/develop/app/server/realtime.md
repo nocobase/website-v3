@@ -1,206 +1,335 @@
 ---
 title: Realtime
-metaDescription: Push live browser invalidations with @nocobase/realtime topics and useRealtimeRefresh, and publish transactional outbox events and idempotent inbox consumers with @nocobase/message-broker in NocoBase 3.
+metaDescription: "Push lightweight live invalidation signals over WebSocket with @nocobase/realtime and realtimeServiceToken in NocoBase 3, and scale broadcasts across instances with Enterprise Redis Pub/Sub and resync recovery."
 ---
 
-NocoBase 3 separates two distinct messaging needs in application code:
+`@nocobase/realtime` pushes lightweight, transient invalidation signals or replaceable snapshots over WebSocket so open browser pages refetch fresh data through authorized APIs.
 
-- **Live browser updates (`@nocobase/realtime`)**: Lightweight, transient invalidation signals pushed over WebSocket so open client pages refresh authorized views promptly.
-- **Transactional business events (`@nocobase/message-broker`)**: Durable, at-least-once domain events and asynchronous commands published atomically with database writes (transactional outbox) and consumed idempotently by independent subscribers (transactional inbox).
+When a workflow requires durable domain events bound atomically to a database transaction and idempotent consumption, use [Message broker](message-broker.md). For one-off background work or scheduled jobs, use [Background jobs](jobs.md) or [Queues](queues.md).
 
-For low-level WebSocket upgrades, reverse proxy rules, and protocol adapters, see [Realtime messaging and WebSocket](realtime.md).
+## Server architecture and messaging boundary
 
-## Choose between realtime, message-broker, jobs, and queue
+When `Application` is constructed without a custom `options.websocket`, the framework automatically wires three pieces:
 
-| Need | Recommended tool | Key semantics |
-| --- | --- | --- |
-| Refresh open browser pages when data changes | `@nocobase/realtime` | Transient WebSocket invalidation signals; no replay on disconnect; client refetches through authorized HTTP APIs |
-| Publish an event only if a database transaction commits | `@nocobase/message-broker` | `publish(message, { transaction })` writes to the outbox table inside the business transaction; relay delivers at least once |
-| Process each event once per independent subscriber | `@nocobase/message-broker` | Independent subscriptions settle messages separately; `inbox: true` records `(subscription, messageId)` inside the handler's transaction |
-| Run a single background task or recurring schedule | `@nocobase/jobs` | One `JobExecutor.addJob()` runs one Job class; no transactional outbox or job-ID deduplication |
-| Delayed, prioritized, rate-limited, or cancellable work | `@nocobase/queue` | Single queue job runs all registered handlers together; supports delay, priority, rate limit, and cancellation |
+1. Registers `RealtimeProvider` (providing `realtimeServiceToken` and `realtimeBrokerRegistryToken`, with the built-in `inMemory` broker as default).
+2. Registers the default WebSocket upgrade route at `/ws` and delegates live connections to `RealtimeService`.
+3. Registers `webSocketRegistryToken` (from `@nocobase/app-server/application`) so services and plugins can mount dedicated WebSocket handlers on custom paths.
 
-See [Background tasks and queues](jobs.md) and [Background queues and workers](jobs.md) when choosing jobs or queues.
+Passing a custom `options.websocket` to `Application` disables all three defaults so the application can manage upgrades and realtime transport itself.
 
-## Push live browser updates with `@nocobase/realtime`
+`@nocobase/realtime` is intentionally **server-to-client, best-effort, and non-persistent**:
 
-Applications share `realtimeServiceToken` from `@nocobase/app-server/realtime` on the server and reuse the client runtime's managed connection in React components.
+- Clients can only send subscribe and unsubscribe control frames; sending a `publish` frame from a client is rejected with `PUBLISH_FORBIDDEN`.
+- Publish small invalidation signals (such as record IDs or version numbers) rather than sensitive fields or full domain aggregates; clients refetch through authorized endpoints.
+- `subscriptionCount(topic)` counts **local subscribers in the current process only** and must never be used to skip publishing across a multi-instance cluster.
 
-### Declare topics and authorization boundaries
+## Declaring topics and authorization
 
-Declare each module's topic in a server Provider's `boot()` hook, keep the returned handle in the service or Provider, and call `handle.close()` during `shutdown()`. Avoid topic-name collisions across application modules and plugins, and never rely on undeclared topics (unknown topics are rejected).
+Resolve `realtimeServiceToken` from `@nocobase/app-server/realtime` and declare static topics or parameterized topic families during service startup. Clients cannot subscribe to undeclared topics.
+
+### defineTopic and topic naming rules
+
+Every topic name must match `/^[a-z][a-z0-9:-]{0,127}$/`: it starts with a lowercase ASCII letter, has at most 128 characters, and contains only lowercase letters, digits, colons `:`, and hyphens `-`. Uppercase letters (such as camelCase `orderDetails`) or underscores throw `INVALID_TOPIC`.
+
+`defineTopic(topic, options)` supports two audience modes:
+
+- `audience: 'public'`: broadcast topic whose handle exposes `publish(payload)` for all authorized subscribers on that topic.
+- `audience: 'user'`: per-user topic that requires an authenticated principal and exposes `publishFor(userId, payload)`, delivering only to connections owned by `userId`.
+
+```ts
+import type { ServiceProvider } from '@nocobase/service-provider';
+import {
+  realtimeServiceToken,
+  type RealtimePublicTopic,
+  type RealtimeUserTopic,
+} from '@nocobase/app-server/realtime';
+
+interface OrderListInvalidation {
+  readonly orderId: string;
+  readonly action: 'created' | 'updated' | 'paid';
+}
+
+interface InboxBadgePayload {
+  readonly unreadCount: number;
+}
+
+export class OrdersRealtimeProvider implements ServiceProvider {
+  public orderListTopic!: RealtimePublicTopic<OrderListInvalidation>;
+  public inboxBadgeTopic!: RealtimeUserTopic<InboxBadgePayload>;
+
+  public boot(container: { resolve: <T>(token: symbol) => T }): void {
+    const realtime = container.resolve(realtimeServiceToken);
+
+    this.orderListTopic = realtime.defineTopic<OrderListInvalidation, 'public'>(
+      'orders:list',
+      {
+        audience: 'public',
+        authenticated: true,
+        delivery: 'latest',
+      },
+    );
+
+    this.inboxBadgeTopic = realtime.defineTopic<InboxBadgePayload, 'user'>(
+      'notifications:inbox',
+      {
+        audience: 'user',
+        delivery: 'latest',
+      },
+    );
+  }
+
+  public shutdown(): void {
+    this.orderListTopic?.close();
+    this.inboxBadgeTopic?.close();
+  }
+}
+```
+
+### defineTopicFamily and resource-level authorization
+
+Use `defineTopicFamily(pattern, options)` for dynamic topics scoped by record ID or another identifier.
+
+- `defineTopicFamily` **only accepts `audience: 'public'`**; it cannot be used with `audience: 'user'`.
+- Placeholders such as `{paramName}` must occupy an entire colon-separated segment and cannot be segment `0` (`'orders:detail:{orderId}'` is valid; `'{domain}:list'` and `'orders:detail-{orderId}'` are rejected).
+- Runtime parameter values must match `/^[a-z0-9-]+$/`.
+- Overlapping topic or family patterns throw `TOPIC_ALREADY_REGISTERED`.
+
+Attach resource-level checks with `authorize({ principal, topic, params, signal })`. The callback runs **both on subscribe and before every protected delivery**: returning `false`, throwing an error, or timing out denies delivery and removes the subscription automatically.
 
 ```ts
 import { realtimeServiceToken } from '@nocobase/app-server/realtime';
-import type { ServiceResolver } from '@nocobase/service-provider';
 
-export function registerOrderInbox(container: ServiceResolver) {
-  const realtime = container.resolve(realtimeServiceToken);
-  return realtime.defineTopic<{ ids: string[]; changed: string[] }, 'user'>(
-    'orders:inbox',
-    { audience: 'user' },
-  );
-}
-```
-
-Choose the narrowest topic audience for the data boundary:
-
-- **`audience: 'user'`**: Delivers only to the named user via `topic.publishFor(userId, payload)`. Subscription identity comes strictly from the authenticated WebSocket session; clients cannot choose another user's inbox. Select `userId` from server-authorized recipients rather than trusting request fields.
-- **`audience: 'public'`**: Shared topic; pass `authenticated: true` when sign-in is required. Sign-in alone never authorizes arbitrary business records.
-- **`defineTopicFamily()` with `authorize()`**: Resource-scoped topics (for example per project or order) sharing the same HTTP access policy. Authorization runs on both subscription and delivery, so revoked permissions stop updates on already-open sockets immediately.
-
-### Publish signals after commit from routes or services
-
-Publish invalidations after the business transaction commits (for example inside `connection.afterCommit()` or right after `await database.transaction(...)`). Publication failure cannot undo committed database writes, and a publication receipt does not confirm browser delivery.
-
-Publish one signal per domain change carrying the affected IDs and changed fields (within the topic's authorization scope) instead of fanning the same change across multiple topics:
-
-```ts
-// Right: one signal on the domain topic
-await inbox.publishFor(ownerId, {
-  ids: [order.id],
-  changed: ['status'],
-});
-```
-
-Publishing the same change on `orders`, `orderDetails`, and `orderStats` simultaneously causes pages subscribed to several topics to multiply API reads. Keep payloads finite, acyclic JSON (no functions, connections, or raw `Date` instances).
-
-### Subscribe and refresh pages on the client
-
-In React pages and components, subscribe with `useRealtimeRefresh` from `@nocobase/app-client` so the page re-reads authoritative state through an authorized API:
-
-```tsx
-import { useRealtimeRefresh } from '@nocobase/app-client';
-
-export function OrderUpdates({
-  refresh,
-}: {
-  refresh: (signal: AbortSignal) => Promise<void>;
-}) {
-  useRealtimeRefresh('orders:inbox', refresh, { delayMs: 100 });
-  return null;
-}
-```
-
-`useRealtimeRefresh` triggers `refresh` after subscription readiness and on incoming events, coalesces bursts (`delayMs`), passes an `AbortSignal`, and unsubscribes on unmount. Disable inactive views with `enabled: false` or a `null` topic.
-
-Use `useRealtimeTopic()` when you need raw event payloads or explicit subscription state. A low-level `watch()` transitions to `subscribed` only after server acknowledgement, and `onReady` fires again after reconnect acknowledgement. Clear previous-account caches and reconnect on sign-in, sign-out, or identity changes.
-
-### Realtime delivery boundaries and multi-instance scaling
-
-- **Transient invalidations**: Realtime messages are not replayed across disconnects. Keep authoritative state in the database and HTTP APIs.
-- **Single-instance vs multi-instance**: The default `inMemory` broker delivers only inside one Node.js process (matching namespaces do not link separate processes). Multi-instance deployments require Redis Pub/Sub via `@nocobase/app-plugin-realtime-redis` with a shared namespace; see [Multi-instance and cluster adaptation](../deployment.md). Never skip publishing based on local subscriber count because subscribers may live on another instance.
-
-For WebSocket upgrade handling, `/ws` routing, reverse proxy headers, and custom adapters, see [Realtime messaging and WebSocket](realtime.md).
-
-## Publish and consume business events with `@nocobase/message-broker`
-
-When downstream work must stay consistent with a database transaction — or multiple subsystems need to react independently with retries and deduplication — use `@nocobase/message-broker`.
-
-### Application prerequisites and logical bindings
-
-Default templates already include:
-
-1. `MessageBrokerServiceProvider` in `server/app.ts`, exposing `messageBrokerServiceToken` from `@nocobase/app-server/message-broker`.
-2. `@nocobase/app-plugin-message-broker/server` in `server/plugins.ts`, which installs the outbox (`messageBrokerOutbox`) and inbox tables via migration and runs the outbox relay. Without it, transactional publish and `inbox: true` fail; run `pnpm nocobase db apply` after enabling it.
-3. `server/config/message-broker.ts` (wired in `server/config/index.ts`), defining `{ default, backends }` with an in-process `inMemory` backend for development and testing.
-
-Application code addresses only logical publisher and subscription names; configuration maps them to backends and physical resources:
-
-```ts
-// server/config/message-broker.ts, inside defineAppConfig({ defaults: () => (...) })
-{
-  default: 'memory',
-  backends: {
-    memory: {
-      adapter: 'inMemory',
-      subscriptions: {
-        orderShipments: { topic: 'orderEvents' },
-        customerOrderStats: { topic: 'orderEvents', maxAttempts: 5 },
-      },
-    },
-  },
-}
-```
-
-Each subscription binding supports `maxAttempts` (default 3 including the first attempt), `retryDelay` (ms, default 0), `concurrency` (default 1), and `ordered` (default `false`). Production brokers (such as the commercial RabbitMQ plugin `@nocobase/app-plugin-message-broker-rabbitmq`) require operators to pre-create physical exchanges, topics, and queues; startup verifies every bound resource and fails if any is missing.
-
-### Publish inside the business transaction (outbox)
-
-Pass `{ transaction }` on the default database connection to write the event to the outbox atomically with your business change:
-
-```ts
-import { messageBrokerServiceToken } from '@nocobase/app-server/message-broker';
-
-const broker = app.container.resolve(messageBrokerServiceToken);
-
-await database.transaction(async (transaction) => {
-  await transaction.repository('orders').createOne({ values: order });
-  await broker.publisher<OrderPlaced>('orderEvents').publish(
-    {
-      body: { orderId: order.id, customer: order.customer, total: order.total },
-      messageId: `order-placed:${order.id}`,
-      key: order.id,
-      type: 'order.placed',
-    },
-    { transaction },
-  );
-});
-```
-
-If the transaction rolls back, neither the order nor the outbox row is committed. Once committed, `publish` resolves with `{ deferred: true }`, and the outbox relay delivers the message with backoff retries. Keep stored bodies within 64 KB (publish a reference ID for larger payloads). Direct `publish(message)` without `{ transaction }` sends immediately and should be used only when no database change needs consistency.
-
-### Consume idempotently with the transactional inbox
-
-Register consumers in a server Provider's `boot()`, store the returned unregister function, and await it during `shutdown()`:
-
-```ts
-import type { DatabaseConnection } from '@nocobase/db';
-import { messageBrokerServiceToken } from '@nocobase/app-server/message-broker';
-
-public override boot(): Promise<void> {
-  const broker = this.app.container.resolve(messageBrokerServiceToken);
-  this.unregister = broker
-    .subscription<OrderPlaced>('orderShipments', {
-      schema: orderPlacedSchema,
-      inbox: true,
-    })
-    .consume((message, context) =>
-      shipments.create(message.body, context.transaction as DatabaseConnection),
+const orderDetailFamily = realtime.defineTopicFamily<
+  { orderId: string },
+  { version: number }
+>('orders:detail:{orderId}', {
+  audience: 'public',
+  authenticated: true,
+  delivery: 'latest',
+  async authorize({ principal, params, signal }) {
+    if (!principal) return false;
+    return orderAccessService.canReadOrder(
+      principal.userId,
+      params.orderId,
+      { signal },
     );
-  return Promise.resolve();
+  },
+});
+
+// Formats concrete topic name: 'orders:detail:ord-1001'
+const topicName = orderDetailFamily.topic({ orderId: 'ord-1001' });
+
+// Publish an invalidation signal to subscribers of that order
+await orderDetailFamily.publish({ orderId: 'ord-1001' }, { version: 4 });
+```
+
+### Delivery coalescing, payload rules, and closing handles
+
+Keep three runtime guarantees in mind when designing topics:
+
+- **`delivery: 'all' | 'latest'`**: defaults to `'all'`, delivering every event in order. Enable `delivery: 'latest'` for invalidations or replaceable snapshots so a queued undelivered event is overwritten by a newer one on slow sockets. Never enable `'latest'` for ordered logs or incremental deltas.
+- **Synchronous strict JSON check**: `publish()` and `publishFor()` validate payloads synchronously before the first `await`, even when zero subscribers are attached. Non-JSON values (`undefined`, `NaN`, `Infinity`, `Date` or class instances, cycles, sparse arrays) reject immediately with `INVALID_PAYLOAD`. If `parsePayload` is provided, it runs first. The protocol frame cap is `REALTIME_MAX_MESSAGE_BYTES` (`65,536` bytes, 64 KiB).
+- **Closing a handle**: calling `topic.close()` or `family.close()` unregisters the definition, notifies active subscribers with `unsubscribed`, and permanently prevents publishing through that handle (`TOPIC_CLOSED`).
+
+## Post-commit publishing and session control
+
+### Publishing invalidations after transaction commit
+
+Always publish realtime invalidations **after** the database transaction commits. Publishing inside the transaction lets browsers refetch stale uncommitted data or receive phantom refreshes when a transaction rolls back.
+
+Register the publish in `tx.afterCommit(...)` and catch broker or timeout errors inside the callback. `publish()` and `publishFor()` reject on broker failure or timeout and must not fail the business request. Note that `afterCommit()` only defers on a transaction connection, not on the root database connection.
+
+```ts
+import { databaseToken } from '@nocobase/app-server/database';
+
+await database.transaction(async (tx) => {
+  const updated = await tx.getRepository('orders').updateOne({
+    filterByTk: orderId,
+    values: { status: 'paid', version: currentVersion + 1 },
+  });
+
+  tx.afterCommit(async () => {
+    try {
+      await orderDetailFamily.publish(
+        { orderId: String(updated.id) },
+        { version: updated.version },
+      );
+      await orderListTopic.publish({
+        orderId: String(updated.id),
+        action: 'paid',
+      });
+    } catch (err) {
+      logger.error({ err, orderId }, 'Failed to publish realtime invalidation');
+    }
+  });
+});
+```
+
+### Disconnecting users and sessions proactively
+
+When a user is disabled, deleted, resets their password, or revokes a session, close active WebSocket connections immediately through `RealtimeService`:
+
+```ts
+const realtime = container.resolve(realtimeServiceToken);
+
+// Close all local sockets for the user and broadcast revocation via distributed brokers
+const localUserSockets = await realtime.disconnectUser(userId);
+
+// Close sockets belonging to one session only
+const localSessionSockets = await realtime.disconnectSession(sessionId);
+```
+
+- Built-in authentication and user management flows already invoke these methods when disabling or removing accounts and resetting passwords.
+- Matched local sockets close with WebSocket status code `1001`; the return value is always the count closed in the **current process**, while the Enterprise Redis broker fans out the control message to peer instances.
+- Call `realtime.diagnostics()` to inspect connection, subscription, authorization queue, coalescing, delivery counts, and `brokerState`, or `realtime.flush()` to wait for local delivery queues (never a remote browser acknowledgement).
+
+## WebSocket upgrade, proxies, and heartbeats
+
+### Upgrade path, Origin check, and reverse proxy setup
+
+The default realtime endpoint is `/ws` (`REALTIME_WEBSOCKET_PATH`):
+
+- **Plain HTTP requests receive 426**: a regular `GET /ws` without WebSocket upgrade headers responds with `426 Upgrade Required` and `Upgrade: websocket`.
+- **Same-origin enforcement**: whenever a handshake includes an `Origin` header, the server compares it against the request origin derived from `Host` and `X-Forwarded-Proto`; mismatches return `403`.
+- **Required proxy headers**: reverse proxies (Nginx, Caddy, cloud load balancers) forwarding `/ws` must enable HTTP/1.1 upgrades and forward `Host`, `Upgrade`, `Connection`, and `X-Forwarded-Proto`.
+
+```nginx
+location /ws {
+  proxy_pass http://127.0.0.1:13000;
+  proxy_http_version 1.1;
+  proxy_set_header Upgrade $http_upgrade;
+  proxy_set_header Connection "upgrade";
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-Proto $scheme;
+  proxy_read_timeout 3600s;
 }
 ```
 
-With `inbox: true`, the handler runs inside a database transaction that records `(subscription, messageId)` (retained for 7 days by default). Already-recorded messages are acknowledged without rerunning the handler. Follow these rules:
+### Native heartbeats, session revalidation, and custom WebSocket paths
 
-- Perform all handler database writes through `context.transaction` so business rows and inbox deduplication commit or roll back together.
-- Return normally to acknowledge, throw to retry up to `maxAttempts`, or return `retry({ delay })` or `reject(reason)` from `@nocobase/message-broker`. Schema validation failures (any Standard Schema such as Zod) and exhausted retries route to the backend's dead-letter handling.
-- Give external side effects (HTTP calls, email) their own idempotency key (such as `message.messageId`), because the inbox protects only database writes inside `context.transaction`.
-- Derive a deterministic `messageId` per business event (such as `order-status:<orderId>:<version>`) so retries keep the same ID while distinct versions are never dropped as duplicates. Carry a version field for state snapshots, and rely on `ordered: true` only with backends declaring `orderedByKey`.
+- **Native WebSocket heartbeats**: `@nocobase/app-websocket` sends native WebSocket `ping()` frames every `30,000` ms (`heartbeatIntervalMs`) to detect dead peers; no custom application heartbeat frame is needed.
+- **Principal resolution and credential boundary**: the default `realtimePrincipalResolverToken` calls `auth.getSession(..., { disableRefresh: true, disableCookieCache: true })` and explicitly excludes issued credentials (`!session.credential`), so Agent `runToken` or API key credentials do not act as browser realtime sessions.
+- **Periodic session revalidation**: every `sessionCheckIntervalMs` (default `30,000` ms), the server re-runs `validatePrincipal` to confirm the original `userId` and `sessionId` are still valid; expired or revoked sessions close with WebSocket code `1008`.
+- **Custom WebSocket paths**: resolve `webSocketRegistryToken` from `@nocobase/app-server/application` to attach custom protocols on paths other than `/ws`. For non-browser clients that omit the `Origin` header, custom paths require an `Authorization` header and reject missing credentials with `401`.
 
-### Combining message-broker with queues or jobs and multi-instance relays
+## Configuration, limits, and Enterprise Redis scaling
 
-When a broker consumer hands long-running work to `@nocobase/queue`, derive a valid job ID from `message.messageId` (for example `` `ship-${Buffer.from(message.messageId).toString('base64url')}` ``) to avoid duplicate enqueue while the job remains in queue history; for `@nocobase/jobs`, deduplicate at the target table or state check using `messageId`.
+### server/config/realtime.ts and connection limits
 
-In multi-instance deployments, every instance runs the outbox relay under the `message-broker:outbox` concurrency lock. Configure a shared concurrency backend such as Redis so only one instance relays a given batch at a time; otherwise stable `messageId` values and the inbox absorb duplicates. See [Transactions and concurrency](../database/transactions.md).
+The default template registers realtime configuration in `server/config/realtime.ts` via `defineRealtimeConfig()` (realtime does not read dedicated environment variables):
 
-## Verify and troubleshoot
+```ts
+import { defineRealtimeConfig } from '@nocobase/app-server/realtime';
 
-- **Integration testing**: Test with a real database (`createDatabaseTest` from `@nocobase/app-testing/server` including `@nocobase/app-plugin-message-broker` migrations) and an `inMemory` backend. Assert rollback leaves no delivery, failed handlers leave no partial writes and succeed on retry, repeated `messageId` values execute once, and `broker.describe()` reports expected backends, capabilities (`perMessageAck`, `delayedRetry`, `orderedByKey`, `deadLetter`), `outbox: true`, and `inbox: true`. Wait on database state with `vi.waitFor` rather than fixed sleeps.
-- **Common symptoms**:
+export default defineRealtimeConfig();
+```
 
-| Symptom | What to check |
-| --- | --- |
-| Transactional `publish` or `inbox: true` fails naming `@nocobase/app-plugin-message-broker` | Register `@nocobase/app-plugin-message-broker/server` in `server/plugins.ts` and run `pnpm nocobase db apply` |
-| Committed outbox message never arrives | Inspect `messageBrokerOutbox` rows where `sentAt` is null (`attempts`, `lastError`, `nextAttemptAt`) |
-| Message stops retrying | Check `maxAttempts`, explicit `reject()`, or dead letters (`inMemory.deadLetters(subscription)` in tests) |
-| Handler writes happen twice | Ensure `inbox: true`, all writes use `context.transaction`, and `messageId` is stable per event |
-| Realtime events not received on another instance | Configure `@nocobase/app-plugin-realtime-redis` with a shared namespace; `inMemory` is single-process only |
+Key options and defaults:
 
-## Reference links
+| Config path | Default | Description |
+| --- | --- | --- |
+| `realtime.namespace` | App name (`default`) | Logical namespace isolating broadcast channels across apps |
+| `realtime.broker.adapter` | `'inMemory'` when `broker` omitted | Broker adapter name; required whenever `broker` is present |
+| `realtime.broker.setupTimeoutMs` | `5000` | Broker initial connection timeout (ms) |
+| `realtime.authorizationTimeoutMs` | `5000` | Timeout per `authorize` callback (ms) |
+| `realtime.sessionCheckIntervalMs` | `30000` | Interval for revalidating authenticated sessions (ms) |
+| `realtime.limits.maxConnections` | `10000` | Maximum concurrent WebSocket connections per instance |
+| `realtime.limits.maxMessageBytes` | `65536` | Maximum bytes per frame (cannot exceed protocol limit 64 KiB) |
+| `realtime.limits.maxSubscriptionsPerConnection` | `64` | Maximum active subscriptions per connection |
+| `realtime.limits.maxBufferedBytesPerConnection` | `1048576` | Maximum socket send buffer per connection (1 MiB) |
+| `realtime.limits.maxPendingMessagesPerConnection` | `64` | Maximum queued messages per connection |
+| `realtime.limits.maxConcurrentAuthorizations` | `256` | Maximum concurrent `authorize` callbacks in flight |
+| `realtime.limits.maxPendingAuthorizations` | `2048` | Maximum requests waiting for an authorization slot |
+| `realtime.limits.maxRecentEventIds` | `10000` | Deduplication window size for recent event IDs |
 
-- [Realtime messaging and WebSocket](realtime.md)
-- [Realtime contracts and hooks](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/libs/realtime/README.md)
-- [Host WebSocket integration](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-server/src/realtime/websocket.ts)
-- [Host realtime service contract](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/app/app-server/src/realtime/types.ts)
+Two rules to keep in mind:
+
+1. **Legacy keys are rejected**: top-level `realtime.adapter`, `realtime.redis`, and `realtime.broker.namespace` fail configuration validation; use `realtime.broker.*` and `realtime.namespace`.
+2. **Timed-out callbacks still occupy slots**: if an `authorize` callback exceeds `authorizationTimeoutMs`, the subscribe or delivery attempt is immediately denied, but the underlying Promise continues holding its `maxConcurrentAuthorizations` slot until it settles. Always propagate `signal` to database or HTTP lookups inside `authorize`.
+
+### Enterprise Redis broadcast and resync recovery
+
+Single-instance deployments use the built-in `inMemory` broker. Horizontal scaling across multiple instances uses the Enterprise plugin `@nocobase/app-plugin-realtime-redis` (`edition: "enterprise"`, `pluginPolicy: "preinstall-only"`).
+
+Register the plugin in `server/plugins.ts` and configure `realtime.broker` in `config/config.yaml`:
+
+```ts
+// server/plugins.ts
+import realtimeRedisPlugin from '@nocobase/app-plugin-realtime-redis/server';
+
+export default [
+  // ...other plugins
+  realtimeRedisPlugin,
+];
+```
+
+```yaml
+realtime:
+  namespace: orders-prod
+  broker:
+    adapter: redis
+    setupTimeoutMs: 5000
+    connection:
+      host: 127.0.0.1
+      port: 6379
+      db: 0
+      password: ${REDIS_PASSWORD}
+      connectTimeout: 5000
+      commandTimeout: 5000
+```
+
+Redis broker constraints:
+
+- **Standalone Redis only**: supplying `connection.sentinels` or `connection.cluster` throws a `TypeError`.
+- **Safety flags cannot be overridden**: the broker enforces `lazyConnect: true`, `enableOfflineQueue: false`, `maxRetriesPerRequest: 0`, `autoResubscribe: false`, and `autoResendUnfulfilledCommands: false`. Conflicting values fail startup, and the service never falls back silently to `inMemory`.
+- **Channel isolation and envelope cap**: instances publish and subscribe on a single Pub/Sub channel `nocobase:realtime:${namespace}`. Because Redis `db` numbers do not isolate Pub/Sub channels, distinct environments sharing one Redis server must set distinct `realtime.namespace` values. The wire envelope limit is `128 KiB`.
+- **Reconnect and `resync` recovery**: after a Redis disconnect, re-establishing the subscription triggers `onRecovery()`, causing the server to emit `{ type: 'resync' }` to connected clients so they refresh state and re-fire `onReady` to cover any missed invalidations.
+
+## Client subscription entry and testing
+
+Client pages subscribe to server-declared topics via hooks such as `useRealtimeRefresh` from `@nocobase/app-client`, which automatically refetch on incoming signals and `resync` events. See [Realtime updates](../client/realtime.md) for client usage, debouncing, and recovery details.
+
+Server unit tests can exercise topic naming, authorization denial, `delivery: 'latest'` coalescing, `INVALID_PAYLOAD` rejection, and `disconnectUser` close codes directly with `createRealtimeService()` from `@nocobase/realtime/server` and an in-memory transport stub:
+
+```ts
+import { describe, expect, it, vi } from 'vitest';
+import { createRealtimeService } from '@nocobase/realtime/server';
+
+describe('orders realtime topic', () => {
+  it('enforces authorization and delivers latest payload', async () => {
+    const realtime = createRealtimeService({ namespace: 'test' });
+    await realtime.setup();
+
+    const sent: string[] = [];
+    const ws = {
+      readyState: 1,
+      send: (data: string) => sent.push(data),
+      close: vi.fn(),
+    };
+
+    const topic = realtime.defineTopic<{ version: number }, 'public'>(
+      'orders:list',
+      {
+        audience: 'public',
+        authenticated: true,
+        delivery: 'latest',
+        authorize: ({ principal }) => principal?.userId === 'u-1',
+      },
+    );
+
+    const conn = realtime.connect(ws, {
+      principal: { userId: 'u-1', sessionId: 's-1' },
+    });
+    await realtime.subscribe(conn, 'orders:list');
+
+    await topic.publish({ version: 1 });
+    await realtime.flush();
+
+    expect(sent.some((frame) => frame.includes('"version":1'))).toBe(true);
+    expect(await realtime.disconnectUser('u-1')).toBe(1);
+    expect(ws.close).toHaveBeenCalledWith(1001, expect.any(String));
+
+    await realtime.close();
+  });
+});
+```

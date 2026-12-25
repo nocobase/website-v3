@@ -1,310 +1,380 @@
 ---
-title: アプリ設定
-metaDescription: NocoBase 3 の 5 層設定優先順位、実行時ストアと config.locked、バージョン付き secrets.keys、config set --from-env や config get --explain、server/config/index.ts へのカスタム設定セクション追加を解説します。
+title: カスタム設定
+metaDescription: NocoBase 3 アプリで AppConfig と業務テーブルを使い分け、カスタム設定セクションの宣言、サーバー／クライアント／CLI での読み取り、writable ライブ更新、保護された設定 API の実装と検証方法を解説します。
 ---
 
-NocoBase 3 は、型付きのコード既定値（`client/config/` と `server/config/`）、デプロイ用 YAML（`config.yml`）、任意の実行時データベースストア（`@nocobase/app-plugin-config`）、明示マッピングされた環境変数、プロセス限定の実行時上書きを組み合わせて設定を解決します。このガイドでは、5 層の優先順位、シークレットとロック管理、CLI での診断と更新、およびカスタムセクション（`reports.pageSize`）の追加方法を説明します。
+NocoBase 3 アプリを開発していると、外部 API キー、レート上限、機能フラグ、承認ルール、採番テンプレート、マスタ辞書といった「設定系データ」を扱う場面が頻出します。このページでは、設定系データの適切な保存先選び、カスタム設定セクションの宣言と各ランタイムからの読み取り、および管理者向け実行時編集機能の実装方法を解説します。
 
-## 設定の置き場所と 5 層の優先順位
+デプロイ時の `config.yml` 設定のみ確認したい場合は[アプリ設定](../../manual/operations/configuration.md)、5 層マージとリコンサイルエンジンの内部動作は[設定読み込みの仕組み](../framework/configuration-loading.md)、既定テンプレートの組み込み設定一覧は[設定リファレンス](../reference/configuration.md)を参照してください。
 
-| 場所 | 役割 |
-| --- | --- |
-| `config.example.yml` | コミット用のサンプル。新しい環境で用意すべきキーとプレースホルダーを示す |
-| `config.yml` | 環境ごとのデプロイ設定（既定ファイルまたは `APP_CONFIG_FILE` で指定）。認証情報を含むため Git には入れない |
-| `client/config/` | クライアント既定値（`app.ts`、`api.ts`、`auth.ts`）とコードで構築するクライアントプラグイン |
-| `server/config/` | サーバー各セクションの既定値、環境変数対応、書き込み規則、検証、`public` 公開フィールド |
-| `client/config/index.ts` と `server/config/index.ts` | `defaultAppConfigs()` でセクション群を統合してランタイムへ渡す |
-| `server/config.ts` | `AppConfig` を生成し `config.yml`（または `APP_CONFIG_FILE`）を読み込む |
+## 保存先の選択：AppConfig か業務テーブルか
 
-`server/config.ts` がローダーで、`server/config/` に各セクション定義があります。既定テンプレートの `server/runtime.ts` と `client/runtime.ts` がすでに接続済みのため、通常は各セクションと `index.ts` を保守します。
+すべてのパラメーターを `AppConfig` に入れるべきではありません。実行時設定ストアは低頻度のアプリ全体設定向け（上限 `2000` エントリ、1 値 `64 KiB`）です。まず次の基準で切り分けてください。
 
-### 5 層の上書き優先順位
-
-サーバー設定は低い優先度から高い優先度へ次の 5 層でマージされます。
-
-```text
-1. defaults    （server/config/*.ts のコード既定値）
-2. deployment  （config.yml または APP_CONFIG_FILE、カスタムデプロイプロバイダー）
-3. store       （実行時設定ストア。例：@nocobase/app-plugin-config のデータベースストア）
-4. env         （各セクションの env で明示的に対応付けた環境変数）
-5. runtime     （起動前に config.overrideRuntimeValues() で指定するプロセス限定の上書き）
-```
-
-プレーンオブジェクトは再帰マージされ、配列とスカラー値は上位層で置き換わります。
-
-- **明示マッピングされた環境変数のみ有効**：セクションの `env` に定義された環境変数だけが効きます（例：`APP_SERVER_PORT` → `server.port`、`APP_LOG_LEVEL` → `logging.level`）。任意の変数名が自動で設定パスになることはありません。
-- **YAML 内の変数展開はなし**：`config.yml` の `${NAME}` はリテラル文字列として読まれ展開されません。`pnpm nocobase config check` でも警告が出ます。
-- **ブートストラップセクション**：`bootstrap: true` のセクション（`server`、`database`、`secrets`、`snowflake`、`config`）や `writable` 未指定のパスは実行時ストアに保存できず、`config.yml` か環境変数で設定します。
-- **環境変数による上書き（`lockedByEnv`）**：対応する環境変数が設定されている間は `config.yml` と `store` の両方を上書きし、設定は読み取り専用（`lockedByEnv`）になります。
-
-## シークレット（`secrets.keys`）と安全な CLI 書き込み
-
-### `secrets.keys` のマスターキー
-
-既定テンプレートの `server/config/secrets.ts` は `defineSecretsConfig()` を使い、コード既定値を持ちません。
-
-```ts
-// server/config/secrets.ts
-import type { AppConfigFactory } from '@nocobase/app-server/config';
-import {
-  defineSecretsConfig,
-  type SecretsConfig,
-} from '@nocobase/app-server/secrets';
-
-// 先頭を現行キーとするマスターキー一覧は config.yml または SECRETS_KEYS から供給します。
-const secrets: AppConfigFactory<SecretsConfig> = defineSecretsConfig();
-
-export default secrets;
-```
-
-`secrets.keys`（または環境変数 `SECRETS_KEYS`）はバージョン付きマスターキー配列（`version:key` 形式、現行キーを先頭に配置）を保持し、データベースや実行時設定ストアの機密値暗号化（AES-256-GCM）とモジュールキー導出に使われます。
-
-- 新規環境では `pnpm nocobase config init --dialect sqlite` を実行して `config.yml` と初期 `secrets.keys` を生成します。
-- 設定ソース（`config.yml` または `SECRETS_KEYS`）がないと `pnpm dev` は起動せず、`secrets.keys` がないと `pnpm start` は即座に終了します（`pnpm build` はシークレット不要です）。
-- アップグレード時も `secrets.keys` を維持し、複数インスタンス間では同一のキー一覧を共有します。キーをローテーションする際は、新しい `version:key` を先頭に追加しつつ古いキーも残して既存暗号文を復号できるようにします。
-
-### `config set --from-env` でシークレットを安全に書き込む
-
-パスワードやシークレットをコマンドライン引数や Git に直接書かず、`--from-env` で環境変数から書き込みます。
-
-```bash
-pnpm nocobase config set --from-env database.connections.main.password=DB_PASSWORD --json
-```
-
-機密項目へ既存の環境変数名を `--from-env` なしで渡すと、CLI が誤操作を防いで修正を促します（文字どおりその名前を値にしたい場合のみ `--literal` を付けます）。複数の機密値を含む一括変更は `secrets.keys` を用意したうえで `pnpm nocobase config set --stdin < patch.json` を使います。
-
-読み取り時の `pnpm nocobase config get` は機密値を `[redacted]` で伏せ、パスワード内蔵の接続 URL や同一シークレットの別コピーも自動でマスクします。
-
-## 実行時設定ストアと `config.locked`
-
-`@nocobase/app-plugin-config` が登録され既定データベース接続がある場合、実行時設定ストアは既定で `database` が有効です（無効化は `config.store.type: none` または `APP_CONFIG_STORE=none`）。システム設定画面や `--target store` で変更した書き込み可能設定がストアへ保存され、各稼働インスタンスへ反映されます（共有ノーティファイアーがあれば即時、なければ既定 30 秒の `config.sync.pollIntervalMs` 間隔でポーリング）。
-
-### `config.locked` で設定項目をロックする
-
-運用担当者は `config.yml` の `config.locked` にドット区切りパスやパターンを指定して、設定 UI や `--target store` からの変更を禁止できます。
-
-```yaml
-config:
-  store:
-    type: database
-  locked:
-    - logging.level
-    - audit.retentionDays
-    - apiKeys.personalMaxDays
-```
-
-CLI から配列を設定する場合は `--json-value` を使います。
-
-```bash
-pnpm nocobase config set --json-value 'config.locked=["logging.level","audit.retentionDays"]' --target file
-```
-
-ロック対象パスに既存のストア上書きが残っている場合は、先にロックを外してからストア値を更新またはリセットしてください。内部ストアテーブル（`configEntries`、`configMeta`、`configNodes`）を直接読み書きしてはいけません。
-
-### 対象レイヤーの明示と `config get --explain` による診断
-
-値を変更する前に `config get <path> --explain --json` で現在どの層が勝っているか、ストア書き込みが可能か、推奨ターゲットは何かを確認します。
-
-```bash
-pnpm nocobase config get logging.level --explain --json
-```
-
-`--explain --json` は有効な `source`（`defaults`、`deployment`、`store`、`env`、`runtime`）、`baseValue` と `baseSource`、上位層に隠されている場合の `storeValue` と `shadowedBy`、`status`（`default`、`customized`、`pendingRestart`、`lockedByEnv`、`readonly`）、`recommendedTarget`、`storeWritable`、`revisions.file`、`revisions.store` を返します。
-
-目的に応じて対象レイヤーを明示します。
-
-| 目的 | コマンド | 対象レイヤー |
+| データの特性 | 推奨される保存先 | 代表例 |
 | --- | --- | --- |
-| 全インスタンス共通のデプロイ基準値を変更する | `pnpm nocobase config set key=value --target file` | `deployment`（`config.yml`） |
-| 再デプロイなしで稼働中の書き込み可能設定を変える | `pnpm nocobase config set key=value --target store` | `store` |
-| 実行時の変更をデプロイ基準値へ戻す | `pnpm nocobase config unset key --target store` | `store` |
-| `config.yml` からキーまたはマップ全体を削除する | `pnpm nocobase config unset path --target file`（マップ全体は `--entry`） | `deployment` |
-| カスタマイズ一覧と各インスタンスの状態を見る | `pnpm nocobase config list --status customized` と `pnpm nocobase config status --json` | 有効値とクラスター状態 |
-| 環境間で実行時変更を移行する | `pnpm nocobase config store export --file overrides.json` と `config store import overrides.json` | `store` |
+| 環境ごとに変わり DB 接続前に必要、または運用担当者が `config.yml`／環境変数で管理 | **静的読み取り専用 `AppConfig`** | 外部サービス URL とタイムアウト、静的機能フラグ、固定 Webhook シークレット |
+| アプリ全体で単一の値、運用基準値を持ち管理者が時々オンライン変更して全ノードへ同期 | **書き込み可能 `AppConfig`（`writable`）** | お知らせページ件数、外部連携資格情報、通知しきい値、名前付き接続（`dynamicEntries`） |
+| 頻繁に増減し部署／ユーザー／案件単位で管理、結合検索や承認履歴が必要 | **業務データベーステーブル（`@nocobase/db`）** | マスタ辞書、承認フロー定義、料金プラン、出力テンプレート、チーム別ルール |
+| エンドユーザー個人の表示設定 | **ユーザー設定（`userPreferences`）** | 個人言語、配色モード、テーマプリセット、テーブル列設定 |
 
-既定の `--target auto` は書き込み可能かつ未ロックの項目をストアへ、ブートストラップ項目を `config.yml` へ振り分けます（両方が混ざるバッチは `CONFIG_MIXED_TARGET` で失敗するため、分割するか `--target file` を明示します）。`set` と `unset` は `--dry-run`、`--if-revision <rev>`（`REVISION_CONFLICT` 防止）、`--fail-on-shadowed`（環境変数に隠される場合に終了コード `2` と `CONFIG_SHADOWED`）に対応しています。反映状況は `takesEffect`（`now`、`restart`、`restartAll`、`shadowed`、`unchanged`）で確認してください。
+ページネーション検索、業務テーブルとの外部キー結合、あるいは数百件を超える拡張が見込まれるデータは、`AppConfig` ではなく通常の業務テーブルとして設計してください。
 
-## クライアントとサーバーの設定構成
+## 静的・デプロイ時設定
 
-### `config.yml` で既存設定を変更する
+管理画面から変更させないパラメーターは、読み取り専用の `AppConfig` セクションに定義します。`config.yml`・環境変数マッピング・起動前検証・自動マスキングが揃い、実行時の設定ドリフトも発生しません。
 
-データベース接続と `secrets.keys` を保持したまま `config.yml` にマージします。
+### カスタムセクションの宣言と登録
 
-```yaml
-client:
-  app:
-    title: My Reports
-
-i18n:
-  defaultLocale: zh-CN
-
-logging:
-  level: info
-```
-
-`client.app.title` は `client/config/app.ts` の既定値（`NocoBase`）を上書きし、`i18n.defaultLocale` はユーザー個人設定がない場合の既定言語を指定し（[クライアント多言語化](client/i18n.md) を参照）、`logging.level` はサーバーのログレベルを決めます（[サポートユーティリティ](../reference/service-tokens.md) を参照）。
-
-### クライアント設定（`client/config/`）
-
-既定テンプレートは `client/config/` に `app.ts`、`api.ts`、`auth.ts` の 3 セクションを持ち、`client/config/index.ts` の `defaultAppConfigs()` で統合します。
+`server/config/` にセクションファイルを作成し、`defineAppConfig()` で既定値・フィールド定義・環境変数マッピング・機密／公開ホワイトリスト・純粋な検証関数を宣言します。以下は `server/config/announcements.ts` の例です。
 
 ```ts
-// client/config/app.ts
-import { defineAppConfig, type AppConfigFactory } from '@nocobase/app-client';
-
-const app: AppConfigFactory<{ title: string }> = defineAppConfig(() => ({
-  title: 'NocoBase',
-}));
-
-export default app;
-```
-
-コード構築が必要なプラグインインスタンスやコールバックは TypeScript に残し、環境ごとに変わるシリアライズ可能な値は `config.yml` の `client:` で上書きします。クライアント ServiceProvider では `this.app.config.get<string>('app.title', 'NocoBase')`（React では `useClientApplication().config`）で `client.` 接頭辞なしに参照します。`client.api.baseURL` を外部 API 用に流用しないでください。
-
-### サーバー設定（`server/config/index.ts`）
-
-`server/config/` にはランタイムと各プラグインの設定セクション（`app.ts`、`api.ts`、`database.ts`、`secrets.ts`、`server.ts`、`session.ts`、`auth.ts`、`authorization.ts`、`api-keys.ts`、`users.ts`、`client.ts`、`i18n.ts`、`logging.ts`、`concurrency.ts`、`message-broker.ts`、`realtime.ts`、`jobs.ts`、`queue.ts`、`scheduler.ts`、`caching.ts`、`drive.ts`、`mailers.ts`、`mail.ts`、`notification.ts`、`push.ts`、`agents.ts`、`snowflake.ts`、`spa.ts`、および `defineAuditConfig()`）があり、`server/config/index.ts` の `defaultAppConfigs({ ... })` でまとめます。
-
-専用ファクトリー（`defineApiConfig()`、`defineAppDatabaseConfig()`、`defineAuthConfig()`、`defineSecretsConfig()`）があるモジュールはそれを優先し、アプリ独自セクションには `@nocobase/app-server/config` の `defineAppConfig()` を使います。
-
-| フィールド | 役割 |
-| --- | --- |
-| `defaults` | 静的既定値オブジェクト、またはランタイムのパスやコンテキストを受け取るファクトリー関数 |
-| `env` | セクション内フィールドへの環境変数対応付け、型、説明 |
-| `validate` | マージ後の最終値を検証し、`context.error()` でエラーを報告 |
-| `public` | `config.public.get()` でブラウザーへ公開してよい末端パス |
-
-ブラウザーはクライアント設定の `config.get('app.title')` と、サーバーの `public` 公開項目を読む `config.public.get('i18n.defaultLocale')` の 2 系統を使います。どちらもブラウザーへ送信されるため、データベースパスワード、セッションキー、メール認証情報は決して公開しないでください。
-
-## カスタム設定セクションを追加する
-
-検証付きの `reports.pageSize`（1 から 100 の整数、既定 `20`）を追加し、`REPORTS_PAGE_SIZE` とクライアント公開へ接続します。
-
-### 定義して `server/config/index.ts` に登録する
-
-`server/config/reports.ts` を作成します。
-
-```ts
-// server/config/reports.ts
 import {
   defineAppConfig,
+  envBoolean,
   envInteger,
-  type AppConfigFactory,
+  envString,
 } from '@nocobase/app-server/config';
 
-export interface ReportsConfig {
-  pageSize: number;
+export interface AnnouncementsConfig {
+  readonly enabled: boolean;
+  readonly pageSize: number;
+  readonly webhookSecret?: string;
 }
 
-const reports: AppConfigFactory<ReportsConfig> = defineAppConfig({
-  defaults: { pageSize: 20 },
+export default defineAppConfig<AnnouncementsConfig>({
+  defaults: {
+    enabled: true,
+    pageSize: 20,
+  },
+  fields: {
+    enabled: {
+      type: 'boolean',
+      description: 'Whether the announcements banner is enabled.',
+    },
+    pageSize: {
+      type: 'number',
+      description: 'Default announcements per page (1 to 100).',
+      examples: [10, 20, 50],
+    },
+    webhookSecret: {
+      type: 'string',
+      description: 'Shared secret for verifying outbound announcement webhooks.',
+    },
+  },
+  secret: ['webhookSecret'],
+  public: ['enabled', 'pageSize'],
   env: {
-    REPORTS_PAGE_SIZE: envInteger('pageSize', {
-      description: 'Default report page size, from 1 to 100.',
+    ANNOUNCEMENTS_ENABLED: envBoolean('enabled'),
+    ANNOUNCEMENTS_PAGE_SIZE: envInteger('pageSize'),
+    ANNOUNCEMENTS_WEBHOOK_SECRET: envString('webhookSecret', {
+      secret: true,
+      required: false,
     }),
   },
-  public: ['pageSize'],
   validate(value, context) {
-    const size = value.pageSize;
-    if (
-      typeof size !== 'number' ||
-      !Number.isInteger(size) ||
-      size < 1 ||
-      size > 100
-    ) {
-      context.error('pageSize', 'Must be an integer from 1 to 100.');
+    if (!Number.isInteger(value.pageSize) || value.pageSize < 1 || value.pageSize > 100) {
+      context.error('pageSize', 'Expected an integer between 1 and 100.');
     }
   },
 });
-
-export default reports;
 ```
 
-既存のセクションを保ったまま `server/config/index.ts` に 3 か所追加します。
-
-1. `import reports from './reports.js';` を追加する。
-2. 明示的な `AppConfigFactory<{ ... }>` 型に `reports: ReturnType<typeof reports>;` を追加する。
-3. `defaultAppConfigs({ ... })` の引数オブジェクトに `reports` を追加する。
-
-`config.example.yml` に既定値を記載し、各環境では `config.yml` で上書きします。
-
-```yaml
-reports:
-  pageSize: 30
-```
-
-### サーバーとクライアントで読み取る
-
-サーバー側では `config.get<number>('reports.pageSize')` をサービスヘルパーで参照します（HTTP 境界でのリクエスト検証も引き続き必要です。[リクエスト検証とエラー処理](server/routes.md) を参照）。
+続いて `server/config/index.ts` の `defaultAppConfigs({ ... })` に登録し、`config.example.yml` へコメント付きのサンプルキーを追記します（実際のシークレットは記載しないでください）。
 
 ```ts
-// server/services/report-options.ts
-import type { AppConfigAccessor } from '@nocobase/app-server/config';
+// server/config/index.ts（テンプレート既存の組み込みセクションはすべて維持）
+import { defaultAppConfigs } from '@nocobase/app-server/config';
+import announcements from './announcements.js';
+// ... 既存の組み込みインポート
 
-export function resolveReportPageSize(
-  config: AppConfigAccessor,
-  requested?: number,
-): number {
-  const size = requested ?? config.get<number>('reports.pageSize');
-  if (
-    typeof size !== 'number' ||
-    !Number.isInteger(size) ||
-    size < 1 ||
-    size > 100
-  ) {
-    throw new Error('Report page size must be an integer from 1 to 100.');
-  }
-  return size;
-}
+export default defaultAppConfigs({
+  // ... 既存の組み込みセクション
+  announcements,
+});
 ```
 
-クライアント側では `PublicAppConfig` を型拡張して `config.public.get()` で読み取ります。
+宣言時は次の 3 点を守ってください。
+
+- 同じパスを `public` と `secret` の両方に指定しないでください（起動検証でエラーになります）。
+- `validate()` は純粋関数に保ち、ネットワーク通信・DB 書き込み・エラー文への機密値埋め込みを行わないでください。
+- YAML 内に `${VAR}` を書かないでください。YAML は変数を展開しないため、必ず `env` オプションでマッピングを宣言します。
+
+### サーバー側での読み取り
+
+サーバーの `ServiceProvider`・業務サービス・ルートハンドラーでは `process.env` を直接読まず、常に `app.config.get<T>(path)` 経由でマージ済みの値を取得します。
 
 ```ts
-// client/types/public-config.d.ts
-import '@nocobase/app-client';
+import type { AnnouncementsConfig } from '../config/announcements.js';
 
+const pageSize = this.app.config.get<number>('announcements.pageSize') ?? 20;
+const announcements = this.app.config.get<AnnouncementsConfig>('announcements');
+```
+
+静的読み取り専用セクションは `register()` または `boot()` で参照できますが、後述の書き込み可能セクションは必ず `boot()` 以降またはリクエスト処理時に読み取ってください。
+
+### クライアント側での 2 系統読み取り
+
+ブラウザーへ渡される設定は、明確に分離された 2 つのチャネルから読み取ります。
+
+- **`app.config.get(path)`（アプリ UI 設定）**：`client/config/` の既定値（既定テンプレートには `auth`・`app`・`api`・`systemSettings`・`layout` の 5 セクションが含まれます。`app-menu.ts`・`settings-menu.ts`・`header-menu.ts`・`menu-icons.ts` はコードレベルのナビゲーション定義であり `config.yml` の管理対象外です）とサーバーの `server/config/client.ts` を統合して取得します。
+- **`app.config.public.get(path)`（サーバー公開設定）**：各サーバーセクションの `public` で明示公開されたパス（例：`announcements.enabled`・`announcements.pageSize`）およびランタイム付与の `i18n.defaultLocale`・`app.displayName`・`app.version` を取得します。
+
+まずクライアント側で `PublicAppConfig` を型拡張します（例：`client/config/public.ts`）。
+
+```ts
 declare module '@nocobase/app-client' {
   interface PublicAppConfig {
-    reports: { pageSize?: number };
+    announcements?: {
+      readonly enabled?: boolean;
+      readonly pageSize?: number;
+    };
+  }
+}
+
+export {};
+```
+
+コンポーネントやクライアントサービスでは用途に応じて使い分けます。
+
+```ts
+import { useClientApplication } from '@nocobase/app-client';
+
+export function useAnnouncementConfig() {
+  const app = useClientApplication();
+  const appTitle = app.config.get<string>('app.title');
+  const enabled = app.config.public.get('announcements.enabled') ?? true;
+  const pageSize = app.config.public.get('announcements.pageSize') ?? 20;
+  return { appTitle, enabled, pageSize };
+}
+```
+
+2 系統を混用しないでください。開発モードでは、サーバーの `public` キーを `app.config.get()` で読むと例外が投げられ、未宣言キーを `app.config.public.get()` で読むと警告が出力されます。詳細は[クライアントサービスとコンテナ](client/services-and-container.md)を参照してください。
+
+### カスタム CLI コマンドでの読み取り
+
+`cli/commands/` に独自コマンドを作る場合は `AppCommand` を継承し、`this.withApp()` を利用します（[アプリコマンドの作成](cli/app-commands.md)）。`withApp()` は**生成済み・未起動**の `app` を渡し、終了時・例外時ともに自動クリーンアップを行います。目的に応じて 3 段階の起動深度を選べます。
+
+| 起動深度 | 呼び出し方 | 取得できる範囲 |
+| --- | --- | --- |
+| **1. 静的設定のみ（最速）** | 直接 `app.config.get(...)` を呼ぶ | `defaults` + `deployment`（`config.yml`）+ `env`（DB 接続なし、`store` 上書きは**含まれない**） |
+| **2. サービス登録のみ** | 先に `app.registerProviders()` を呼ぶ | コンテナ登録サービスが利用可能（DB・`store` は未接続） |
+| **3. 実行時ストアを含む完全構成** | 先に `await app.start()` を呼ぶ | マイグレーション・`store` 接続・全ライフサイクル完了後の最終値 |
+
+```ts
+import { AppCommand } from '@nocobase/app-cli';
+
+export default class ShowAnnouncementsConfigCommand extends AppCommand {
+  static override description = 'Inspect effective announcements configuration';
+
+  override async run(): Promise<unknown> {
+    return this.withApp(async ({ app }) => {
+      // DB ストアの上書きを含む最終有効値が必要なときだけ start() を呼ぶ
+      await app.start();
+      const pageSize = app.config.get<number>('announcements.pageSize');
+      this.log(`announcements.pageSize = ${pageSize}`);
+      return { pageSize };
+    });
   }
 }
 ```
 
-```ts
-// client/hooks/use-report-page-size.ts
-import { useClientApplication } from '@nocobase/app-client';
+## 実行時に編集可能な設定
 
-export function useReportPageSize(): number | undefined {
-  return useClientApplication().config.public.get('reports.pageSize');
+再デプロイなしで管理者がオンライン編集でき、複数インスタンスへ自動同期したい項目は、`defineAppConfig()` に書き込みルールを宣言し、アプリ独自の設定 API と画面から操作します。
+
+### writable・反映モードと動的エントリの宣言
+
+`writable`・`apply`・`liveMode` を使って、実行時ストアへ保存できるリーフと反映方式を指定します。
+
+```ts
+export default defineAppConfig<AnnouncementsConfig>({
+  defaults: { enabled: true, pageSize: 20 },
+  fields: {
+    enabled: { type: 'boolean' },
+    pageSize: { type: 'number' },
+    webhookSecret: { type: 'string' },
+  },
+  secret: ['webhookSecret'],
+  public: ['enabled', 'pageSize'],
+  writable: ['enabled', 'pageSize', 'webhookSecret'],
+  // 単一指定（'live' | 'restart' | 'restart-all'）またはパス別指定：
+  // apply: { enabled: 'live', pageSize: 'live', webhookSecret: 'live' }
+  apply: 'live',
+  // 既定は 'read-on-use'（利用時に都度 app.config.get を読む）。
+  // メモリキャッシュや常駐接続を更新する必要がある場合は 'subscribe' を指定。
+  liveMode: 'read-on-use',
+  validate(value, context) {
+    if (!Number.isInteger(value.pageSize) || value.pageSize < 1 || value.pageSize > 100) {
+      context.error('pageSize', 'Expected an integer between 1 and 100.');
+    }
+  },
+});
+```
+
+- **`writable` にはリーフパスを指定**：オブジェクト全体に対して通常の `writable` を指定すると検証警告が出ます。
+- **動的な名前付きエントリ（複数の Webhook や外部連携など）**：`variants` と `dynamicEntries` を組み合わせ、必要に応じて `isolated: true` を有効にすると既存の破損エントリが起動や他エントリ編集を阻害しなくなります。
+- **`bootstrap: true` と `writable` は併用不可**：ブートストラップ設定は DB 接続前に使われるため常に読み取り専用です。
+
+### boot での読み取りと subscribe によるライブ更新
+
+実行時ストアはデータベースプロバイダーのマイグレーション後に接続されるため、次の原則を守ってください。
+
+1. **`ServiceProvider.register()` で書き込み可能セクションを読まない**：ストア接続前のため `CONFIG_READ_BEFORE_STORE` 警告が記録されます。
+2. リクエストごとに `app.config.get()` を呼ぶ処理は既定の `liveMode: 'read-on-use'` のままで最新値を得られます。
+3. クライアントインスタンスやキャッシュを常駐保持するサービスは `liveMode: 'subscribe'` とし、`boot()` で初期読み込みと購読を行い、`shutdown()` で解除します。
+
+```ts
+import { ServiceProvider } from '@nocobase/service-provider';
+import type { AnnouncementsConfig } from '../config/announcements.js';
+
+export class AnnouncementsProvider extends ServiceProvider {
+  private unsubscribe?: () => void;
+
+  override async boot(): Promise<void> {
+    const initial = this.app.config.get<AnnouncementsConfig>('announcements');
+    this.applyRuntimeConfig(initial);
+
+    this.unsubscribe = this.app.config.subscribe<AnnouncementsConfig>(
+      'announcements',
+      ({ current }) => {
+        this.applyRuntimeConfig(current);
+      },
+    );
+  }
+
+  override async shutdown(): Promise<void> {
+    this.unsubscribe?.();
+    this.unsubscribe = undefined;
+  }
+
+  private applyRuntimeConfig(_config: AnnouncementsConfig | undefined): void {
+    // メモリ内クライアントやキャッシュを更新。ここで app.config.reload() や update() は呼ばない
+  }
 }
 ```
 
-## 設定の検証と反映タイミング
+### 保護されたアプリ設定 API と画面の実装
 
-起動前にスキーマ、環境変数マッピング、整合性をオフライン検証します。
+NocoBase 3 には全設定を束ねる単一画面や汎用 `/api/config` エンドポイントはありません。管理画面から編集したいアプリ独自設定は、業務側の設定ルート（例：`/api/announcements/settings`）とシステム設定画面（`defineSystemSettingsRoutes`）で提供し、次の規約に従います。
+
+- **権限保護と OpenAPI 宣言**：`requirePermission` と `describeRoute` で読み書きルートを保護します（[ルート](server/routes.md)・[認可](server/authorization.md)）。
+- **読み取り時に `revision` とメタ情報を返す**：`app.config.items()` と `app.config.revisions().store` から、マスク済み `value`・`source`・`editable`・`readonlyReason`・`stored`・`baseValue` を返却します。
+- **書き込みは `planLeafPatch` + `commitNamedEntryChanges` を使用**：未変更値や `[redacted]` プレースホルダーを自動スキップし、`null` やデプロイ基準値と一致する値を `unset` へ変換して `CONFIG_STORE_EQUALS_BASE` を防ぎつつ、`expectedRevision` で楽観ロックを検証します。
+- **`app.config.toApiError()` でエラー変換**：`(await app.config.toApiError(error)) ?? error` を `apiErrorHandler` へ渡し、競合・ロック・検証エラーを標準 `ApiError` として返します。
+
+```ts
+import {
+  commitNamedEntryChanges,
+  planLeafPatch,
+} from '@nocobase/app-server/config';
+import { apiErrorHandler, ApiError } from '@nocobase/app-server/router';
+
+// 権限保護された PATCH /api/announcements/settings ハンドラー内：
+try {
+  const plan = planLeafPatch(app.config, 'announcements', {
+    enabled: body.enabled,
+    pageSize: body.pageSize,
+    webhookSecret: body.webhookSecret, // UI から '[redacted]' が返されても自動スキップ
+  });
+
+  const result = await commitNamedEntryChanges(app.config, plan, {
+    expectedRevision: body.revision,
+    actor: currentUser.id,
+    dryRun: body.dryRun,
+  });
+
+  return c.json({
+    revision: result.revision,
+    takesEffect: result.takesEffect,
+    hint: result.hint,
+    shadowed: result.shadowed,
+  });
+} catch (error) {
+  const mapped = (await app.config.toApiError?.(error)) ?? error;
+  return apiErrorHandler(c, mapped instanceof Error ? mapped : new ApiError({ status: 'INTERNAL', reason: 'INTERNAL_ERROR', message: 'Failed to update settings.' }));
+}
+```
+
+`apply: 'restart'` の項目を更新した場合は `result.takesEffect`（`'restart'` / `'restartAll'`）を見て運用者へ再起動を案内するか、オーケストレーター登録済みであれば `app.config.requestRestart({ scope: 'auto', reason, actor })` を呼び出します。
+
+### 動的名前付きエントリの編集と参照保護
+
+`integrations.webhooks.<name>` のような動的エントリ群を編集する場合は、手動で `ConfigChange` を組み立てず `@nocobase/app-server/config` の `namedEntryConfig()` と `findConfigReferences()` を使います。
+
+```ts
+import {
+  findConfigReferences,
+  namedEntryConfig,
+} from '@nocobase/app-server/config';
+
+const webhooks = namedEntryConfig(app.config, 'integrations.webhooks');
+
+// 1. 全エントリの編集可否・削除可否・再起動待ち状態を取得
+const entries = webhooks.inspect();
+
+// 2. 新規作成（全体書き込み）または差分更新（識別キー type の切替時は planCreate で全体置換）
+const createPlan = webhooks.planCreate('crm', { type: 'http', url: 'https://crm.example.com/hook', secret: '...' });
+await webhooks.commit(createPlan, { expectedRevision, actor: currentUser.id });
+
+// 3. 削除前に他セクションからの参照を確認（fields.<path>.references 宣言を走査）
+const refs = findConfigReferences(app.config, 'integrations.webhooks', 'crm');
+if (refs.length > 0) {
+  throw new ApiError({
+    status: 'FAILED_PRECONDITION',
+    reason: 'ENTRY_IN_USE',
+    message: `Referenced by: ${refs.map((ref) => ref.path).join(', ')}`,
+  });
+}
+
+const deletePlan = webhooks.planDelete('crm');
+if (!deletePlan.ok) {
+  // reason は 'notFound' | 'protected' | 'inDeployment' | 'readonly'
+  // config.yml や既定値にあるエントリはストアから削除できず、上書きリセットのみ可能
+  throw new ApiError({
+    status: 'FAILED_PRECONDITION',
+    reason: `CANNOT_DELETE_${deletePlan.reason.toUpperCase()}`,
+    message: `Cannot delete entry (${deletePlan.reason}).`,
+  });
+}
+await webhooks.commit(deletePlan, { expectedRevision, actor: currentUser.id });
+```
+
+## 開発時の検証とよくある落とし穴
+
+### 検証・プレビュー・環境変数一覧コマンド
+
+`server/config/*.ts` を追加・更新したら、次のコマンドで宣言整合性を検証してください。
 
 ```bash
-pnpm nocobase config env
-pnpm nocobase config manifest --section reports --json
+# 全セクション規約・config.yml・環境変数・DB 接続をまとめて検査
+pnpm nocobase config check --strict
+
+# アプリ全体の完全な設定メタデータ（セクション・型・書き込み可否・反映方式）を出力
+pnpm nocobase config manifest --json
+
+# 宣言済み環境変数一覧と未設定の必須項目を確認
+pnpm nocobase config env --missing-required
 pnpm nocobase config variables --json
-pnpm nocobase config check --no-connect
+
+# 単一パスの各層上書き値と最終反映元を確認
+pnpm nocobase config get announcements.pageSize --explain
 ```
 
-開発環境でファイル書き込み、環境変数上書き、検証エラーを確認します。
+`pnpm build` 実行時には `dist/config-manifest.json` と `dist/variables.json` が自動生成され、ローカルの `.env` や `config.yml` は成果物に含まれません。
 
-```bash
-pnpm nocobase config set reports.pageSize=30 --target file
-pnpm nocobase config get reports.pageSize --explain --json
-REPORTS_PAGE_SIZE=40 pnpm nocobase config check --no-connect --json
-REPORTS_PAGE_SIZE=0 pnpm nocobase config check --no-connect --json
-```
+### 落とし穴チェックリスト
 
-変更の反映方法はレイヤーと利用側によって異なります。
+- **`register()` で書き込み可能セクションを読む**：`CONFIG_READ_BEFORE_STORE` が発生し、ストア反映前の値を取得してしまいます。必ず `boot()` または利用時に読んでください。
+- **`apply: 'live'` + `liveMode: 'subscribe'` なのに `subscribe()` 未登録**：起動完了時に購読漏れ警告が出ます。リスナー不要なら既定の `liveMode: 'read-on-use'` を使います。
+- **既定値へ戻すのに空文字 `""` を書き込む**：空文字が `store` に残って `config.yml` を隠し続けます。必ず `{ op: 'unset', path }`（または `planLeafPatch` への `null` / 基準値渡し）で解除してください。
+- **`config.yml` や `.env` を Git へコミットする**：リポジトリにはプレースホルダー入りの `config.example.yml` のみをコミットします。
+- **業務コードから `process.env` を直接読む**：`config env`・`dist/variables.json`・マスキング・型検証をすり抜けてしまうため、必ず `defineAppConfig({ env })` で宣言して `app.config.get()` 経由で読み取ってください。
 
-- **実行時ストア書き込み（`--target store`）**：即時反映（`takesEffect: "now"`）、または再起動要否を `restart` や `restartAll` で通知します。
-- **`config.yml` や起動環境変数の編集**：`pnpm nocobase config check` を通してからアプリを再起動し、ブラウザーページを再読み込みします。
-- **`client/config/` や `server/config/` の TypeScript 編集**：開発時は `pnpm dev` で反映し、本番では再ビルドしてリリースします。
-- **初期化専用値とユーザー個人設定**：`users.initialAdmin` は空のユーザー表の初回初期化時のみ使われ、保存済みの言語やテーマの個人設定はアプリ既定値より優先されます。
+## 関連ドキュメント
 
-詳細は [設定リファレンス](../reference/configuration.md)、[CLI リファレンス](../reference/cli.md)、[マルチインスタンスとクラスター対応](deployment.md) を参照してください。テンプレート実装：[config.example.yml](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/config.example.yml)、[client/config/index.ts](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/client/config/index.ts)、[server/config/index.ts](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/server/config/index.ts)。
+- 運用向けの `config.yml` 設定とキーローテーション：[アプリ設定](../../manual/operations/configuration.md)
+- プラグインでの設定ファクトリ・自動配線・ストア移行：[設定拡張](../plugins/extensions/configuration.md)
+- 5 層読み込み・リコンサイルエンジン・暗号化・外部設定センター拡張：[設定読み込みの仕組み](../framework/configuration-loading.md)
+- 既定テンプレートの全セクション・環境変数・エラーコード：[設定リファレンス](../reference/configuration.md)
+- CLI オプション全体：[CLI リファレンス](../reference/cli.md)

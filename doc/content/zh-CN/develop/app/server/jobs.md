@@ -1,362 +1,286 @@
 ---
 title: 后台任务
-description: 在应用中定义和投递后台任务，配置定时执行、失败重试与关闭恢复，并选择合适的执行后端。
+metaDescription: "在 NocoBase 3 服务端使用 @nocobase/jobs 与 jobExecutorServiceToken 运行一次性后台任务和周期性定时任务：严格 backends 配置、JobExecutor、ScheduleExecutor、ScheduleJob.meta、triggerNow、工作线程与企业版 Redis 后端。"
 ---
 
-通过 `JobExecutor` 在后台生成报表，让业务入口先返回受理结果；通过 `ScheduleExecutor` 按固定间隔或每天指定时间触发。业务代码负责生成报表、处理重复执行和保存结果。
+`@nocobase/jobs` 与 `@nocobase/app-server/jobs` 是 NocoBase 3 默认的后台执行引擎，负责运行耗时异步任务（`JobExecutor`）和代码声明的周期性定时任务（`ScheduleExecutor`）。默认模板已在 `server/app.ts` 注册 `JobExecutorServiceProvider` 并在 `server/config/jobs.ts` 提供单进程 `memory` 配置。
 
-[订单报表示例](https://github.com/nocobase/docs-examples-v3/tree/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks)使用固定订单数据生成真实 CSV 文件。这是单独的服务端 App，通过命令运行，无需页面、数据库或商业插件。安装步骤见[示例源码与运行](#示例源码与运行)。
+## 执行方式选型
 
-## 选择执行方式
+| 需求 | 推荐方案 | 原因 |
+| --- | --- | --- |
+| 导出报表、批量生成、慢外部同步 | `JobExecutor`（本文） | 独立任务类、进度上报（`0..100`）、优雅停机中断恢复 |
+| 每日汇总、定时巡检、清理任务 | `ScheduleExecutor`（本文）+ [定时任务](scheduler.md) | 持久化 Cron/间隔规则；声明 `meta.visibility` 后自动接入管理页、跨实例防重入与历史记录 |
+| 需要延迟投递、优先级、自定义 `jobId` 去重、全局限速或主动取消任务 | [队列](queues.md)（`@nocobase/queue`） | 提供 `delay`、`priority`、`jobIdProducer`、`rateLimit`、`cancelJob` 与多处理器通道分发 |
+| 异步事件必须与数据库业务事务原子一致，或多个子系统独立幂等消费 | [消息代理](message-broker.md)（`@nocobase/message-broker`） | 事务发件箱（Outbox）+ 幂等收件箱（Inbox） |
 
-| 需求 | 使用方式 |
-| --- | --- |
-| 当前请求必须拿到业务结果 | 直接调用业务服务 |
-| 提交一次工作，允许稍后完成 | `Job` 与 `JobExecutor` |
-| 应用代码声明周期清理、汇总或同步 | `ScheduleExecutor` |
-| 管理员需要启停规则、查看执行记录 | [定时任务插件](scheduler.md) |
+## 配置执行后端
 
-通过 `@nocobase/app-server/jobs` 的 `jobExecutorServiceToken` 获取应用已有的服务。普通任务和周期调度使用 `jobs` 配置；需要延迟投递、优先级等消息处理能力时，参见使用独立配置的[任务队列](jobs.md)。
+### 默认模板配置与严格结构校验
 
-如果后台处理需要围绕订单等记录的阶段推进，并处理人员操作、外部结果和等待超时，参见[工作流](state-machine.md)。工作流复用应用的任务执行器，同时维护记录的流转规则与处理历史。
+`jobs` 配置段执行**严格顶层校验**：根节点只允许 `default` 与 `backends` 两个键；任何旧版顶层键（如 `jobs.memory`、`jobs.redis`）——即使未被选中——都会在启动校验时直接抛错。
 
-## 定义和投递后台任务
+默认模板的 `server/config/jobs.ts` 已通过 `validateAppJobsConfig` 声明单进程 `memory` 后端（`backends.*.connection.password` 与 `url` 自动标记为密钥；没有内置 `JOBS_*` 环境变量）：
 
-### 定义任务与参数
+```yaml
+jobs:
+  default: memory
+  backends:
+    memory:
+      adapter: memory
+      namespace: my-app
+      concurrency: 2
+      attempts: 3
+      persistence:
+        path: storage/jobs
+```
 
-在 `server/jobs/report-job.ts` 中定义任务。`jobs/` 只是应用自己的目录，不会自动扫描或注册：
+| 配置项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `adapter` | 必填 | `'memory'`（内置）或 `'redis'`（企业版插件） |
+| `namespace` | `appName` | 物理隔离命名空间；Redis 后端作为 BullMQ 前缀 |
+| `concurrency` | `1` | 单个执行器实例内的本地并发数（正整数，非集群全局上限） |
+| `attempts` | `1` | 普通失败最大执行次数（含首次尝试，正整数） |
+| `persistence.path` | `storage/jobs` | 仅 `memory` 使用的状态文件目录 |
+
+### 后端选择顺序与单进程 memory
+
+调用 `jobsService.getJobExecutor(scope, name?)` 或 `getScheduleExecutor(scope, name?)` 时按以下顺序解析后端：
+
+1. 显式传入的 `name`（若存在且不为 `'default'`，并在 `jobs.backends` 中声明）；
+2. `jobs.default`（若已配置但不在 `jobs.backends` 中则**直接抛错**）；
+3. 内置默认 `memory`（在非 `develop` / `development` 环境下会打印警告日志）。
+
+单进程 `memory` 将状态保留在内存中，仅在优雅关闭时落盘至 `storage/jobs/`（状态文件名由 `namespace` 与 `scope` 决定，与配置键名无关）。强制杀进程可能丢失未落盘任务或重放旧任务，且**禁止多进程共享同一状态目录**。同一进程内两个 `memory` 配置若指向同一个普通任务状态文件，会共用同一执行器，并在 `concurrency` 或 `attempts` 不一致时直接抛错。
+
+### 企业版 Redis 后端与多实例部署
+
+> [!NOTE]
+> Redis 执行后端由**企业版**插件 `@nocobase/app-plugin-jobs-redis`（`edition: "enterprise"`，`pluginPolicy: "preinstall-only"`）提供。社区版与专业版模板不含该插件；企业版模板仅预装在 `devDependencies` 中，启用前须显式注册到 `server/plugins.ts`。
+
+在每个生产者与消费者实例的 `server/plugins.ts` 中注册 `@nocobase/app-plugin-jobs-redis/server`，并在 `config.yml` 配置 `adapter: redis`：
+
+```yaml
+jobs:
+  default: redis
+  backends:
+    redis:
+      adapter: redis
+      namespace: my-app
+      concurrency: 4
+      attempts: 3
+      connection:
+        host: 127.0.0.1
+        port: 6379
+        db: 0
+      removeOnComplete:
+        count: 1000
+      removeOnFail:
+        age: 604800
+```
+
+- **不静默降级**：未注册 Redis 插件而选中 `adapter: redis` 时会抛出 `JobsBackendNotRegisteredError`，绝不会回退到 `memory`。
+- **Redis 运维要求**：必须开启持久化并配置 `maxmemory-policy noeviction`；不建议接入 Redis Cluster（若必须使用，需在 `namespace` 中加 `{hash-tag}`）。`removeOnComplete` 默认 `{ count: 1000 }`，`removeOnFail` 默认 `{ age: 604800 }`（7 天，单位秒）。
+
+## 一次性后台任务
+
+### 定义 Job 类与载荷校验
+
+继承 `@nocobase/jobs` 的 `Job<TPayload>`，声明类**自身**的静态 `jobName`（继承自父类的 `jobName` 会被拒绝；不可包含空白字符或 `:`；构造函数参数个数不超过 1）：
 
 ```ts
 import { Job, type JobExecutionContext } from '@nocobase/jobs';
 
-export interface ReportPayload {
-  readonly reportId: string;
-  readonly stepMs: number;
-  readonly failure: 'none' | 'first' | 'always';
+export interface ExportOrdersPayload {
+  reportId: string;
+  branch: string;
 }
 
-export type GenerateReport = (
-  payload: ReportPayload,
-  context: JobExecutionContext,
-) => Promise<void>;
-
-export function createReportJob(generateReport: GenerateReport) {
-  return class ReportJob extends Job<ReportPayload> {
-    static readonly jobName: string = 'reports.generate';
-
-    async execute(context: JobExecutionContext): Promise<void> {
-      context.signal.throwIfAborted();
-      await generateReport(this.payload, context);
-    }
-  };
-}
-```
-
-`reportId` 标识一份业务报表。`stepMs` 和 `failure` 是示例的慢执行、失败开关，实际业务不必提供这些参数。生成函数处理三条固定订单，每处理一条上报进度，最后写入文件。
-
-载荷只包含 JSON 数据，不要传函数、数据库连接、请求对象或 `Date`；日期可以转为 ISO 字符串。投递时执行器保存载荷快照，每次尝试都重新创建任务实例，实例字段不能用来保存重试次数或恢复进度。
-
-`createReportJob()` 是示例自己的工厂函数，用闭包绑定业务依赖，并非框架的注入 API。任务构造函数仍然只接收载荷。`jobName` 必须稳定，不能包含空白或冒号；所有消费进程都要注册对应任务类。
-
-[查看任务定义](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/jobs/report-job.ts) · [查看报表生成逻辑](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/generate.ts)
-
-### 在 Provider 中注册和启动
-
-在 `server/providers/reports.ts` 中，`register()` 把报表服务绑定到 `reportJobsToken`：
-
-```ts
-override register(): void {
-  this.app.container.singleton(reportJobsToken, () => new ReportJobs());
-}
-```
-
-`start()` 创建任务类并启动执行器。以下是启动部分的代码；完整 Provider 包含导入、字段声明和失败清理：
-
-```ts
-const executors = this.app.container.resolve(jobExecutorServiceToken);
-const reports = this.app.container.resolve(reportJobsToken);
-const config = this.app.config.get<ReportsConfig>('reports')!;
-const ReportJob = createReportJob((payload, context) =>
-  generateReport(this.app.paths.storage('reports'), payload, context),
-);
-
-this.jobs = executors.getJobExecutor('app.reports');
-this.schedules = executors.getScheduleExecutor('app.reports.schedule');
-this.unsubscribe = this.jobs.subscribe((event) => reports.record(event));
-
-this.jobs.registerJob(ReportJob);
-await this.jobs.setup({ consume: config.consume });
-reports.attach(this.jobs, ReportJob, this.schedules);
-if (config.schedule) await reports.schedule(config.schedule);
-await this.schedules.setup({ consume: config.consume });
-```
-
-`reports` 配置默认使用 `consume: true`。普通任务先注册，再 `setup()`，最后接受投递，以便处理之前留下的任务。仅负责投递的进程可以使用 `setup({ consume: false })`，首次 `setup()` 决定是否消费，后续调用不会切换模式。运行 `pnpm test` 中的投递端用例，可以观察任务在投递端关闭后由新的消费端执行；[查看该用例](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/tests/reports.test.ts)。
-
-`app.reports` 是执行器的业务范围（scope）。保持应用命名空间、scope 和任务类型名称稳定，避免升级后无法找到旧任务。
-
-接入默认模板应用时，把 `ReportsProvider` 追加到现有 `server/providers/index.ts` 数组，并添加它读取的 `reports` 配置。沿用模板已有的 Jobs 服务，保留 `SubmissionProvider` 等原有 Provider；模板 beta.85 已注册每小时清理过期回执的任务，无需重复添加。Provider 的通用用法见[服务端服务](services-and-container.md)。
-
-[查看完整 Provider](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/providers/reports.ts) · [查看示例应用入口](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/app.ts)
-
-### 投递任务与查看进度
-
-在 `server/reports/service.ts` 的 `ReportJobs.enqueue()` 中，先准备并校验载荷，再通过 `addJob()` 投递：
-
-```ts
-const payload: ReportPayload = {
-  reportId,
-  stepMs: 30,
-  failure: 'none',
-  ...options,
-};
-validatePayload(payload);
-if (!this.jobs || !this.ReportJob)
-  throw new Error('Report jobs are not ready.');
-return this.jobs.addJob(new this.ReportJob(payload));
-```
-
-`this.jobs` 和 `this.ReportJob` 由 Provider 在启动后通过 `attach()` 传入。命令在应用启动后解析此服务：
-
-```ts
-const reports = app.container.resolve(reportJobsToken);
-const receipt = await reports.enqueue('order-summary');
-console.log('Accepted:', receipt.jobId);
-```
-
-每次 `addJob()` 都会得到新的任务 ID；相同 `reportId` 不会让执行器自动去重。
-
-回执包含 `jobId`、`jobName` 和 `enqueuedAt`，只表示后端已经接收。HTTP 入口可以返回 `202` 和任务 ID，但必须自行检查身份、权限和输入。后台任务不继承浏览器请求身份；用户任务需要明确可信的操作者和执行时的权限范围。示例的本地命令由本机操作者执行，没有开放 HTTP 接口。
-
-运行 `pnpm demo manual`，命令先打印任务 ID，完成后显示 CSV 内容，文件位于命令打印目录下的 `storage/reports/order-summary.csv`：
-
-```csv
-orderId,customer,total
-ORD-1001,Cedar Books,120
-ORD-1002,Harbor Supply,75
-ORD-1003,Maple Market,210
-```
-
-[查看投递服务](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/service.ts) · [查看命令入口](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/scripts/demo.ts)
-
-业务函数通过执行上下文报告 0–100 的进度。示例处理每条订单后调用：
-
-```ts
-await context.reportProgress((index + 1) * 30);
-```
-
-文件写入完成后报告 `100`。Provider 在消费开始前订阅事件：
-
-```ts
-this.unsubscribe = this.jobs.subscribe((event) => reports.record(event));
-```
-
-`JobStart`、`JobProgress`、`JobEnd` 和 `JobError` 描述当前实例的一次执行尝试。使用 `jobId` 关联同一任务，用 `attempt` 区分执行次数。`JobError` 后仍可能重试，进度也会从头开始。
-
-`pnpm demo manual` 的事件输出如下：
-
-```text
-JobStart attempt=1
-JobProgress attempt=1 progress=30
-JobProgress attempt=1 progress=60
-JobProgress attempt=1 progress=90
-JobProgress attempt=1 progress=100
-JobEnd attempt=1
-```
-
-示例把事件保存在有长度限制的内存数组中，仅供命令观察；重启后数组清空。需要跨实例查询状态或展示历史时，应持久化业务记录，不能把事件数组或进度百分比当作持久结果。
-
-[查看进度上报](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/generate.ts) · [查看事件记录](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/service.ts)
-
-## 配置定时执行
-
-### 固定间隔
-
-`ScheduleExecutor.addJob()` 用稳定名称注册处理函数和规则。`server/reports/service.ts` 中的 `ReportJobs.schedule()` 如下，`scheduleName` 固定为 `order-summary`，参数类型 `ScheduleJobOption` 来自 `@nocobase/jobs`：
-
-```ts
-async schedule(options: ScheduleJobOption) {
-  if (!this.schedules) throw new Error('Report schedules are not ready.');
-  return this.schedules.addJob({
-    name: scheduleName,
-    options,
-    payload: {},
-    execute: async ({ scheduledAt, signal }) => {
-      signal.throwIfAborted();
-      await this.enqueue(`scheduled-${scheduledAt.getTime()}`);
-    },
-  });
-}
-```
-
-Provider 先声明规则，再调用定时执行器的 `setup()`；规则在启动消费前写入后端。`scheduledAt` 是计划触发时间，实际开始时间可能更晚。示例把它放进报表 ID，让同一计划时间的重复投递得到同一份业务结果。
-
-使用固定间隔时传入 `every`，单位为毫秒：
-
-```ts
-await reports.schedule({ every: 200, limit: 2 });
-```
-
-运行 `pnpm demo interval`，规则触发两次，生成两份报表后输出 `Completed reports: 2`。`limit` 限制计划触发次数，不是普通任务的重试次数。
-
-一次调度执行成功只说明报表已投递；报表仍可能在稍后失败。示例命令等待报表任务完成后才计数。短小的周期操作也可以在调度处理函数中直接调用业务服务，不必再投递任务。
-
-[查看规则与处理函数](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/service.ts)
-
-### Cron 与时区
-
-每天当地时间 02:00 生成报表，可使用：
-
-```ts
-await reports.schedule({ cron: '0 2 * * *', tz: 'Asia/Shanghai' });
-```
-
-时区应替换为业务使用的 IANA 时区；省略时默认为 UTC，不是服务器本地时区。Cron 支持五段或六段表达式，与 `every` 二选一。
-
-运行 `pnpm demo cron`，示例使用加速规则 `{ cron: '*/1 * * * * *', tz: 'UTC', limit: 2 }` 实际触发两次，便于观察。每日规则则由 `pnpm demo rules` 注册并显示下次执行时间，无需等待到次日。
-
-[查看两种 Cron 演示](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/scripts/demo.ts)
-
-### 更新和删除规则
-
-沿用相同规则名称再次调用 `addJob()` 就是更新。定义未变化时保留已有计划；更名会留下旧规则，需要显式迁移或删除。
-
-`ReportJobs` 的查询和删除方法调用执行器的公开 API，继续使用同一个 `scheduleName`：
-
-```ts
-async getSchedule() {
-  if (!this.schedules) throw new Error('Report schedules are not ready.');
-  return this.schedules.getJob(scheduleName);
-}
-
-async removeSchedule() {
-  if (!this.schedules) throw new Error('Report schedules are not ready.');
-  return this.schedules.removeJob(scheduleName);
-}
-```
-
-示例服务分别调用定时执行器的 `getJob('order-summary')` 和 `removeJob('order-summary')`。运行 `pnpm demo rules` 会创建间隔规则、更新为每日 Cron、显示 `nextRunAt`，再删除规则；删除回执为 `Job removed`，之后查询返回 `undefined`。
-
-`removeJob()` 删除规则和待触发计划，当前进程仍保留处理函数。应用退出应调用 `shutdown()`，不要在每次关闭时删除规则。重启时仍需注册处理函数，后端保存的规则不包含可执行代码。
-
-[查看规则管理方法](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/service.ts)
-
-## 处理失败与重复执行
-
-`attempts` 来自执行器选用的 `jobs` 配置，默认 `1`，包含首次执行。示例在 `server/config.ts` 中设置：
-
-```ts
-import type { AppJobsConfig } from '@nocobase/app-server/jobs';
-
-export const jobs: AppJobsConfig = {
-  default: 'memory',
-  memory: { adapter: 'memory', concurrency: 1, attempts: 3 },
-};
-```
-
-这允许普通失败最多执行三次。`concurrency` 是每个执行器工作实例的并发数，不是整个部署的全局限制。在默认模板中，应将对应值加入已有的 `server/config/jobs.ts` 或部署配置。
-
-投递时用示例参数触发首次失败：
-
-```ts
-await reports.enqueue('order-summary', { failure: 'first', stepMs: 30 });
-```
-
-生成函数读取 `context.attempt`，在第一次尝试处理完首条订单后抛错；`failure: 'always'` 则每次都抛错。
-
-- `pnpm demo retry`：第一次在 30% 进度处抛错，第二次重新生成并完成。
-- `pnpm demo failure`：每次都抛错，记录三次 `JobError`，不生成 CSV。命令验证这是预期结果后正常退出。
-
-`context.attempt` 统计实际开始执行的次数，包含中断恢复，不等同于已消耗的普通失败次数。
-
-[查看重试配置](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/config.ts) · [查看失败触发条件](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/generate.ts)
-
-重试、恢复和重复提交都可能再次执行业务，因此业务操作需要幂等：同一报表重复生成，也只保留一份结果。示例先写完整的临时文件，再通过硬链接原子创建目标 CSV；相同 `reportId` 的文件已存在时不覆盖。
-
-文件发布的完整实现见下方源码链接。数据库写入、扣库存或外部请求应使用各自的事务、唯一约束或幂等键。同一报表 ID 表示同一份数据快照，数据范围变化时应使用新的 ID。
-
-运行 `pnpm demo repeat`，两次投递得到不同任务 ID，但只保留一份未被覆盖的 CSV。业务数据写入和任务投递也不是同一个事务；不能遗漏的后续工作需要持久化待投递记录及恢复逻辑，见[服务端服务](services-and-container.md)。
-
-[查看完整文件发布逻辑](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/generate.ts)
-
-## 关闭执行器与恢复任务
-
-先停止周期触发，再停止接受业务投递，最后关闭普通任务执行器。事件订阅保留到任务关闭完成，避免丢失最后的中断事件：
-
-```ts
-override async shutdown(): Promise<void> {
-  try {
-    await this.schedules?.shutdown();
-  } finally {
-    this.app.container.resolve(reportJobsToken).stopAccepting();
-    try {
-      await this.jobs?.shutdown();
-    } finally {
-      this.unsubscribe?.();
-    }
+export class ExportOrdersJob extends Job<ExportOrdersPayload> {
+  static readonly jobName = 'export-orders';
+
+  async execute(context: JobExecutionContext): Promise<void> {
+    context.signal.throwIfAborted();
+    await context.reportProgress(30);
+    // 执行幂等导出逻辑
+    await context.reportProgress(100);
   }
 }
 ```
 
-`shutdown()` 向运行中的任务发出取消信号，并等待任务退出，不会强制终止业务代码。长任务应分批执行，检查 `signal`，并把它传给支持取消的操作。
+投递时框架对 `payload` 执行严格 JSON 深拷贝校验：拒绝 `undefined`、`NaN`/`Infinity`、`BigInt`、`Symbol`、函数、`Date` 或类实例、循环引用、稀疏数组与访问器属性。
 
-如果任务尚未完成，收到取消后调用 `signal.throwIfAborted()`，或在信号已取消时抛出 `JobInterruptedError`，可以让普通任务作为中断保留，等待下次执行，不消耗普通失败预算。业务函数正常返回仍被视为完成；不要在已提交完整业务结果后再声明中断。
+### 在 Provider 中注册、启动与投递
 
-示例使用可取消的等待模拟耗时操作。Node 定时器抛出的 `AbortError` 会转换为 `signal.reason`，使执行器识别为中断，而不是普通失败。
+在 `ServiceProvider` 中解析 `@nocobase/app-server/jobs` 的 `jobExecutorServiceToken`，按 `boot()` 注册任务类 → `start()` 启动消费 → `shutdown()` 优雅停止的顺序管理执行器：
 
-运行 `pnpm demo recovery`，命令在第一次进度事件后关闭应用，再用同一存储目录创建新应用。输出包含：
+```ts
+import type { Application } from '@nocobase/app-server/application';
+import { jobExecutorServiceToken } from '@nocobase/app-server/jobs';
+import type { JobExecutor } from '@nocobase/jobs';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { ExportOrdersJob } from '../jobs/export-orders.js';
 
-```text
-Interrupted during shutdown; reopening the same storage.
-JobEnd, attempt 2
+export default class ReportJobsProvider extends ServiceProvider<Application> {
+  readonly name = 'app/report-jobs';
+  private executor?: JobExecutor;
+
+  override async boot(): Promise<void> {
+    const jobs = this.app.container.resolve(jobExecutorServiceToken);
+    this.executor = jobs.getJobExecutor('app/reports');
+    this.executor.registerJob(ExportOrdersJob);
+  }
+
+  override async start(): Promise<void> {
+    // 仅投递不消费的节点可传 { consume: false }
+    await this.executor?.setup({ consume: true });
+  }
+
+  override async shutdown(): Promise<void> {
+    await this.executor?.shutdown();
+  }
+}
 ```
 
-相同任务 ID 会在第二次尝试中重新生成报表，进度从头开始。这验证正常关闭后的恢复，不代表强制杀进程或机器故障后也能恢复。
+- `scope` 命名不可含 `:`、`\`、空白、`.` 或 `..`，仅允许 `@scope/name` 形式的单个 `/`。
+- 调用 `const receipt = await executor.addJob(new ExportOrdersJob({ reportId, branch }))` 返回 `{ jobId, jobName, enqueuedAt }`。
 
-[查看关闭逻辑](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/providers/reports.ts) · [查看取消处理](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/generate.ts)
+### 进度上报与生命周期事件
 
-## 配置执行后端
+在 `execute(context)` 内调用 `await context.reportProgress(value)`（`0..100`）；在外部通过 `const off = executor.subscribe(listener)` 订阅本地事件：`JobStart`、`JobProgress`（含 `progress`）、`JobEnd` 与 `JobError`（`reason` 为 `'handler-not-registered' | 'execute-failed' | 'interrupted'`）。缺少已注册处理类时任务会直接失败而不再重试。
 
-### 单进程 memory
+## 定时任务执行器
 
-Jobs 核心内置 memory。未指定配置且没有 `jobs.default` 时，也会使用内置 memory；显式选择 `jobs.default: memory` 可以表明部署选择。
+### 使用 ScheduleExecutor 声明周期规则
 
-memory 在启动时读取状态，运行时保留在内存，正常关闭时写入 `storage/jobs/`。强制退出可能丢失新任务，也可能在下次启动时重放旧任务。多个进程不能共享它来分配工作，也不应同时写同一份状态文件。
+通过 `jobs.getScheduleExecutor(scope, name?)` 管理周期规则。每条规则必须且只能提供 `cron` 或 `every`（毫秒）之一：
 
-示例每次运行创建独立存储目录；只有恢复演示在关闭后重新使用同一目录。[查看配置与路径设置](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/app.ts)
+```ts
+import { APP_NS } from '@nocobase/i18n';
 
-### Redis 商业插件与多实例部署
+const schedule = jobs.getScheduleExecutor('app/reports');
 
-> [!NOTE]
-> Redis 执行后端由商业插件 `@nocobase/app-plugin-jobs-redis` 提供。基础任务、定时执行和本页的 memory 示例不需要该插件。
+await schedule.addJob({
+  name: 'daily-order-summary',
+  options: { cron: '0 2 * * *', tz: 'UTC' },
+  payload: { branch: 'all' },
+  meta: {
+    visibility: 'business',
+    title: { key: 'schedules.dailySummary.title', ns: APP_NS },
+    description: { key: 'schedules.dailySummary.description', ns: APP_NS },
+    overlap: 'skip',
+    pausable: true,
+    manualTrigger: true,
+  },
+  execute: async (context) => {
+    context.signal.throwIfAborted();
+    const count = await generateDailySummary(context.signal);
+    return { summarizedOrders: count };
+  },
+});
 
-使用 Redis 前，需要取得插件使用权限，在每个生产者和消费者中安装并注册其 Server 插件，再定义并选用包含 `adapter: redis` 的 Jobs 配置。连接和保留策略按所安装版本的插件说明配置。
-
-仅填写 `jobs.default: redis` 或连接地址不能完成接入。当前 Jobs 核心不内置 Redis；选中的实现没有注册时会抛出 `JobsBackendNotRegisteredError`，不会自动降级为 memory。旧应用升级时也要显式保留 `adapter: redis`，以及原有连接、命名空间和 scope。
-
-多实例消费和故障恢复需要在实际 Redis 部署中验证，不能用 memory 的结果代替。采用 Redis 后仍需保证业务幂等。后端接入契约见[对应版本的 Jobs 源码说明](https://github.com/nocobase/nocobase/blob/d04061ee252afbcc2f42cf1d69ab8888e72d604a/packages/libs/jobs/README.md)。
-
-## 示例源码与运行
-
-[完整示例与验证说明](https://github.com/nocobase/docs-examples-v3/tree/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks)。使用 Node.js 24、pnpm 11.11.0，依赖版本由锁文件固定：App Server `3.0.0-beta.5`、Jobs `1.0.0-beta.5`、ServiceProvider `0.0.2-beta.2`。
-
-```bash
-git clone https://github.com/nocobase/docs-examples-v3.git
-cd docs-examples-v3
-git checkout 3cfe5c53612d783d038a7b2a46c7b05fda1e1c26
-cd apps/background-tasks
-npm pkg set packageManager=pnpm@11.11.0
-pnpm install --frozen-lockfile
-pnpm demo manual
+await schedule.setup({ consume: true });
 ```
 
-文中的 `pnpm demo` 和检查命令都在 `apps/background-tasks` 目录运行。其他场景使用相应小节中的命令。每次命令都会输出独立的结果目录并正常关闭应用，无需启动 Web 服务。
+`ScheduleJobOption` 完整字段：
 
-```bash
-pnpm typecheck
-pnpm test
-pnpm build
-pnpm format:check
+| 字段 | 说明 |
+| --- | --- |
+| `cron` / `every` | 二选一：Cron 表达式或间隔毫秒数 |
+| `tz` | 时区（默认 `'UTC'`） |
+| `limit` | 最大计划触发次数（手动 `triggerNow` 不计入该上限） |
+| `startDate` / `endDate` | 生效时间窗；`startDate` 不可与 `immediately: true` 同用；`endDate <= Date.now()` 会移除已有规则且不写入新规则 |
+| `immediately` | 启动后是否立即执行一次 |
+
+注意：框架**禁止**在 `job` 或 `job.options` 中写入 `enabled`、`retry`、`retries`、`attempts`、`timeout`、`concurrency` 等键，违者直接抛错（应分别改用 `meta.pausable`、后端 `attempts`、`AbortSignal` 与 `meta.overlap`）。
+
+### 配合 meta 接入定时任务管理
+
+`ScheduleJobMeta` 控制任务是否接入 [定时任务](scheduler.md)（`@nocobase/app-plugin-scheduler`）的治理与管理界面（不允许传入未知键）：
+
+- `visibility`：`'internal'`（默认，不入管理页）、`'system'` 或 `'business'`（自动同步到 **系统设置 › 自动化 › 定时任务** 并记录运行历史）。
+- `overlap`：`'skip'`（默认，由 Scheduler 通过分布式数据库租约防重入）或 `'allow'`。
+- `pausable`（默认 `false`）与 `manualTrigger`（默认 `false`）：控制管理员能否在界面启停或手动运行。
+- `title` / `description`：纯字符串或多语言 `{ key, ns }` 标签。`execute` 可选返回 `Record<string, unknown>` 作为自动脱敏后的执行摘要。
+
+### 手动触发、查询与删除规则
+
+- `await schedule.triggerNow('daily-order-summary', { jobId?, payload? })`：立即触发一次（固定 `attempts: 1`；`memory` 后端要求执行器处于消费状态；Redis 后端在保留期内传入重复 `jobId` 会被 BullMQ 静默去重）。
+- `getJob(name)`、`listJob(start, end)`、`countJob()` 查询已注册规则；`removeJob(name)` 删除持久规则（应用关闭时只调 `shutdown()`，不要删规则；重启后仍须重新注册处理函数）。
+- 可通过 `schedule.subscribe(...)` 监听 `ScheduleStart`、`ScheduleEnd`、`ScheduleError`、`ScheduleSkipped`。
+
+## 失败重试、中断恢复与优雅关闭
+
+- **幂等是前提**：重试、停机恢复和重复提交都可能再次触发业务代码。数据库写入应配合唯一约束或幂等键，文件输出应先写临时文件再原子替换；业务写入与 `addJob()` 不在同一事务内，要求「提交后绝不丢任务」时请使用 [消息代理](message-broker.md) 的事务发件箱。
+- **区分普通失败与停机中断**：`context.attempt` 统计实际执行次数（含中断恢复）。应用关闭调用 `executor.shutdown()` 时会中止 `context.signal`：
+  - 普通任务在收到取消信号后调用 `context.signal.throwIfAborted()` 或抛出 `JobInterruptedError`（须在 `signal.aborted === true` 时），会被识别为 `'interrupted'` 并重新放回队列等待下次启动恢复，**不消耗 `attempts` 重试额度**；
+  - 若业务函数正常返回，则视为已完成，不要在提交业务结果后再抛中断。
+- **关闭顺序**：先关闭 `ScheduleExecutor`，再停止接受新的业务投递，最后关闭 `JobExecutor`（`JobExecutorServiceProvider.shutdown()` 会兜底关闭所有尚未关闭的执行器）。
+
+## 工作线程执行计算密集任务
+
+CPU 密集型计算（如大型文件解析、图像/压缩处理）不应阻塞主事件循环，可使用 `jobs.createWorker()`（配套 `@nocobase/jobs/worker`）将任务卸载到 Node.js Worker Thread：
+
+```ts
+// server/workers/build-report.ts（模块模式）
+import { WorkerJob } from '@nocobase/jobs/worker';
+
+export default class BuildReportWorker extends WorkerJob<{ rows: number }> {
+  static readonly jobName = 'build-report';
+
+  async execute(context) {
+    await context.reportProgress(50);
+    // 执行 CPU 密集型计算
+    await context.reportProgress(100);
+  }
+}
 ```
 
-示例使用真实 NocoBase Application，输出目录所在文件系统需要支持硬链接。`pnpm build` 编译 TypeScript，不生成部署归档。详细的用法、源码和检查对应关系见[示例 README](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/README.md)。
+```ts
+// 在 Provider 中注册工作线程任务
+const BuildReportJob = await jobs.createWorker<typeof BuildReportWorker>(
+  new URL('../workers/build-report.js', import.meta.url),
+  { abortTimeout: 5_000 },
+);
+executor.registerJob(BuildReportJob);
+```
+
+- 除模块模式（`WorkerJob` / `WorkerScheduleJob` + `createWorkerRpc` 双向 RPC）外，也支持原生模式 `jobs.createWorker(entry, { mode: 'native', type: 'job' | 'schedule', name, ... })`（若使用 `transferList`，`workerOptions` 必须写成按次返回的函数）。
+- `abortTimeout` 默认 `5000` 毫秒（`0` 表示取消时立即终止线程）；工作线程模块会在子线程重新加载，只应从宿主模块 `import type` 避免触发副作用。
+
+## 验证与测试
+
+单元测试可直接导入 `@nocobase/jobs/testing` 的 `createTestJobExecutorService()` 创建独立临时存储环境，无需启动完整应用，并用 `schedule.triggerNow()` 同步验证定时逻辑而不必等待真实时钟：
+
+```ts
+import { createTestJobExecutorService } from '@nocobase/jobs/testing';
+import { afterEach, expect, it } from 'vitest';
+
+let cleanup: (() => Promise<void>) | undefined;
+
+afterEach(async () => {
+  await cleanup?.();
+  cleanup = undefined;
+});
+
+it('runs job retries and schedule triggerNow', async () => {
+  const harness = await createTestJobExecutorService({ attempts: 2 });
+  cleanup = harness.cleanup;
+
+  const schedule = harness.service.getScheduleExecutor('test/reports');
+  let runs = 0;
+  await schedule.addJob({
+    name: 'ping',
+    options: { cron: '0 0 1 1 *', tz: 'UTC' },
+    payload: {},
+    execute: async () => {
+      runs += 1;
+    },
+  });
+  await schedule.setup({ consume: true });
+  await schedule.triggerNow('ping');
+  expect(runs).toBe(1);
+});
+```
+
+多实例竞争消费与故障恢复须在真实 Redis 环境下配合 `@nocobase/app-plugin-jobs-redis` 验证（见 [测试](../testing.md)）。

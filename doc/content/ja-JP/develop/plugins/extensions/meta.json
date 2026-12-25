@@ -3,27 +3,33 @@
   "pages": [
     {
       "type": "page",
-      "path": "database"
+      "path": "server",
+      "title": "サーバー"
     },
     {
       "type": "page",
-      "path": "server"
+      "path": "client",
+      "title": "クライアント"
     },
     {
       "type": "page",
-      "path": "client"
+      "path": "cli",
+      "title": "CLI"
     },
     {
       "type": "page",
-      "path": "configuration"
+      "path": "database",
+      "title": "データベース"
     },
     {
       "type": "page",
-      "path": "i18n"
+      "path": "configuration",
+      "title": "設定"
     },
     {
       "type": "page",
-      "path": "cli"
+      "path": "i18n",
+      "title": "多言語"
     }
   ]
 }

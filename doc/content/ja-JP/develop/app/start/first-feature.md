@@ -1,40 +1,41 @@
 ---
 title: 最初の業務機能を解剖する
-metaDescription: 販売注文（orders）モジュールを通して NocoBase 3 のフルスタック実装を解説します。マイグレーション、統一認可と行レベル範囲、サーバー API とアプリ内通知、画面とボタン制御、テストまで一連の構造を把握できます。
+metaDescription: "受注（orders）モジュールを例に NocoBase 3 アプリのフルスタック構造を解説。DB マイグレーション、リソース権限とレコードスコープ、OpenAPI と cliRoute を備えたルート、トランザクション内通知、フロントエンド連携と静的検証まで。"
 ---
 
-[最初の業務機能を開発する](../../../manual/start/first-feature.md)では、自然言語で Coding Agent に**販売注文**（`orders`）モジュールを実装させ、データテーブル・ロール権限・アプリ内通知を画面上で検証しました。本ページではその背後にあるコードを開き、「データ → 認可 → サーバー API と通知 → フロントエンド → テスト」の順に全体の仕組みを分解します。
+[最初の業務機能を開発する](../../../manual/start/first-feature.md) では、業務要件から**受注**（`orders`）モジュールを実装して画面で確認しました。本ページではアプリケーションのソースコードを開き、「データモデル、権限リソース、サーバー API と通知、フロントエンド UI、品質検証」の 5 層に分けて、`pnpm check` を通過する実装の組み立て方を解説します。
 
-## 全体構成とファイル配置
+## 機能範囲とファイル構成
 
-[プロジェクト構成](project-structure.md)の登録ルールに従い、販売注文モジュールは次の 6 箇所に配置され、明示的なエントリからアプリに組み込まれます。
+[プロジェクト構造](project-structure.md) の配置および登録ルールに沿って、受注機能は次のファイルに分かれます。
 
-| レイヤー | 業務ファイル | 登録エントリ | 役割 |
+| 層 | 業務ファイル | 登録エントリ | 役割 |
 | --- | --- | --- | --- |
-| **データベース** | `database/main/migrations/202612180001_create_orders.ts` | `pnpm nocobase db apply` で自動読み込み | `orders` テーブル、デフォルト値、一意制約、インデックスを定義 |
-| **共有権限識別子** | `shared/access.ts` | クライアント・サーバー双方からインポート | `pageAccess` と `actionAccess` 定数を一元定義 |
-| **権限リソース** | `server/providers/orders.ts` | `server/providers/index.ts` | `authz.resources.define` で操作・行範囲・リスク区分を登録 |
-| **サーバー API** | `server/routes/orders.ts` | `server/routes/index.ts` | ガード検証、入力チェック、データポリシー適用、コミット後の通知送信 |
-| **フロントエンド画面** | `client/pages/orders/index.tsx` | `client/routes.ts` | メニュー登録、API 呼び出し、`useCan` によるボタン表示制御 |
-| **多言語・テスト** | `client/locales/{en-US,zh-CN}.ts`、`tests/server/orders.test.ts` | テンプレート自動読み込み / `pnpm test` | UI 文言の管理、実データベースを使った権限範囲と通知の検証 |
+| **DB マイグレーション** | `database/main/migrations/202612180001_create_orders.ts` | `pnpm nocobase db apply` が自動読み込み | `orders` テーブルのカラム、デフォルト値、一意制約、インデックスを宣言 |
+| **共有権限識別子** | `shared/access.ts` | クライアント・サーバー双方から import | `pageAccess` と `actionAccess` 定数を一箇所で宣言 |
+| **サーバープロバイダー** | `server/providers/orders.ts` | `server/providers/index.ts` | `boot()` で権限リソースと承認通知種別を登録 |
+| **サーバールート** | `server/routes/orders.ts` | `server/routes/index.ts` | 認証・認可ガード、OpenAPI と `cliRoute` 宣言、トランザクション更新とコミット後通知 |
+| **クライアントルートと画面** | `client/pages/orders/index.tsx` | `client/routes.ts` | サイドバー登録、権限に応じたボタン制御、API 呼び出し、Toast 通知 |
+| **多言語とテスト** | `client/locales/{en-US,zh-CN}.ts`、`tests/server/orders.test.ts` | テンプレート自動読み込み、`pnpm test` | 画面・権限ラベルの翻訳と、非ルート権限アカウントでの結合テスト |
 
-承認リクエスト 1 件の実行フローは次のとおりです。
+承認リクエスト 1 件の処理フローは次のとおりです。
 
 ```text
-ブラウザで「承認」をクリック（client/pages/orders）
-  → POST /api/orders/:id/approve（server/routes/orders.ts）
-  → auth.required({ scopedKeys: true }) + authz.guard(ORDERS_APPROVE)
-  → apiValidator('json', ApproveBody) で入力を検証
-  → c.var.authz.policy(ORDERS_APPROVE) で単一テーブルの RepositoryPolicy を生成
-  → db.transaction() 内で tx.repository('orders').withPolicy(policy) により更新
-  → tx.afterCommit() で notificationServiceToken からアプリ内通知を送信
+ブラウザで「承認」をクリック（client/pages/orders/index.tsx）
+  -> POST /api/orders/:id/approve（server/routes/orders.ts）
+  -> auth.required({ scopedKeys: true }) + authz.guard(ORDERS_APPROVE)
+  -> apiValidator('json', ApproveBody) で入力を検証
+  -> c.var.authz.policy(ORDERS_APPROVE) で単一テーブルの RepositoryPolicy を取得
+  -> db.transaction() 内で tx.repository('orders').withPolicy(policy) により条件付き更新
+  -> tx.afterCommit() で notification.notify('orders.approved', ...) を非同期送信
 ```
 
-## テーブルと制約
+## データモデルとマイグレーション
 
-**システム設定 › データベース** で確認した `orders` テーブルは `database/main/migrations/202612180001_create_orders.ts` で定義されています。NocoBase 3 ではスキーマを常に不変マイグレーションの `builder` で宣言し、マイグレーションと別のモデルファイルは持ちません。
+NocoBase 3 では、`database/<connection>/migrations/` 配下の不変マイグレーションがスキーマ定義の唯一の真実源であり、マイグレーションとは別の Model ファイルは管理しません。
 
 ```ts
+// database/main/migrations/202612180001_create_orders.ts
 import { defineMigration } from '@nocobase/db';
 
 export default defineMigration({
@@ -61,19 +62,20 @@ export default defineMigration({
 });
 ```
 
-ポイントは 3 つあります。
+設計上のポイントは次の 3 点です。
 
-- **制約をデータベースに持たせる**：`orderNo` の一意制約、`status` のデフォルト `'draft'`、`discount` のデフォルト `0` をマイグレーションで宣言し、並行書き込みでの不整合を防ぎます。
-- **論理名と物理名の分離**：コード上は一貫してキャメルケースの論理名（`orderNo`、`ownerId`）を使い、物理カラム名への変換は方言アダプタに任せます。
-- **行レベル権限向けの所有者フィールド**：担当営業のユーザー ID を `ownerId` に保存することで、組み込みの `recordsIOwn` スコープをカスタムリゾルバなしで再利用できます。
+- **制約をデータベース側に持たせる**：`orderNo` の一意制約、`status` のデフォルト `'draft'`、`discount` のデフォルト `0` をマイグレーションで宣言し、並行書き込み時の不整合を防ぎます。
+- **論理名と物理名の分離**：コードでは常にキャメルケースの論理名（`orderNo`、`ownerId`）を使い、物理カラム名へのマッピングは方言レイヤーに任せます。
+- **行レベル権限用の所有者カラム**：担当営業のユーザー ID を `ownerId` に保持しておくことで、組み込みの `recordsIOwn` スコープをそのまま利用できます。
 
-`pnpm nocobase db apply` を実行すると物理テーブルが作成され、`database/main/collections/orders/` の参照キャッシュが自動更新されます。詳細は[テーブル作成とマイグレーション](../database/migrations.md)を参照してください。
+`pnpm nocobase db apply` を実行するとテーブルが作成され、`database/main/collections/` 配下のキャッシュも自動更新されます。詳細は [テーブル作成とマイグレーション](../database/migrations.md) を参照してください。
 
-## 権限リソースとデータ範囲
+## リソース権限とレコードスコープの宣言
 
-まず `shared/access.ts` にページ権限と操作権限の定数を定義し、クライアントとサーバーで共有します。
+まず `shared/access.ts` にページ権限とアクション権限の識別子を定義し、クライアントとサーバーで共通利用します。
 
 ```ts
+// shared/access.ts
 import { actionAccess, pageAccess } from '@nocobase/authorization/core';
 
 export const ORDERS_PAGE = pageAccess('sales.orders');
@@ -83,13 +85,16 @@ export const ORDERS_EDIT = actionAccess('orders', 'edit');
 export const ORDERS_APPROVE = actionAccess('orders', 'approve');
 ```
 
-次に `server/providers/orders.ts` の `boot()` で `authz.resources.define(...)` を呼び出し、単一の定義元として登録します。**システム設定 › ロールと権限 › 業務操作** に並ぶカード、行範囲オプション、機密操作バッジはすべてこの定義から生成されます。
+続いて `server/providers/orders.ts` の `boot()` で権限リソースとユーザー向け通知種別を登録し、`OrdersProvider` を `server/providers/index.ts` のエクスポート配列へ追加します。
 
 ```ts
+// server/providers/orders.ts
 import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
+import { notificationTemplateRegistryToken } from '@nocobase/app-plugin-notification/server';
 import type { Application } from '@nocobase/app-server/application';
 import { ServiceProvider } from '@nocobase/service-provider';
 
+// ns はルート package.json の name と一致させ、client/locales/{en-US,zh-CN}.ts に翻訳を用意する
 const label = (key: string) => ({ key, ns: 'my-app' });
 
 export default class OrdersProvider extends ServiceProvider<Application> {
@@ -104,35 +109,75 @@ export default class OrdersProvider extends ServiceProvider<Application> {
       collection: 'orders',
       recordAccess: ['recordsIOwn', 'allRecords', 'customFilter'],
       actions: {
-        view: { title: label('orders.view'), defaultFor: ['sales.orders'], agentDefault: true },
-        create: { title: label('orders.create'), requires: ['view'] },
-        edit: { title: label('orders.edit'), requires: ['view'] },
+        view: { title: label('orders.actions.view'), defaultFor: ['sales.orders'], agentDefault: true },
+        create: { title: label('orders.actions.create'), requires: ['view'] },
+        edit: { title: label('orders.actions.edit'), requires: ['view'] },
         approve: {
-          title: label('orders.approve'),
+          title: label('orders.actions.approve'),
           requires: ['view'],
           on: 'update',
           risk: 'sensitive',
         },
       },
     });
+
+    if (this.app.container.has(notificationTemplateRegistryToken)) {
+      const templates = this.app.container.resolve(notificationTemplateRegistryToken);
+      templates.register({
+        id: 'orders.approved',
+        contributor: 'my-app',
+        category: 'Orders',
+        name: 'Order approval result',
+        trigger: 'When a pending sales order is approved or returned',
+        recipients: 'The sales owner of the order',
+        businessRule: 'Sent after the order status update commits',
+        locales: ['en-US', 'zh-CN'],
+        languagePolicy: 'Uses each recipient preference, falling back to app default',
+        variables: [
+          { name: 'orderNo', description: 'Sales order number' },
+          { name: 'decision', description: 'Approval decision (approved or draft)' },
+        ],
+        channels: { 'in-app': 'required', email: 'on' },
+        content: ({ locale, data }) => {
+          const orderNo = String(data.orderNo ?? '');
+          const decision = String(data.decision ?? '');
+          if (locale === 'zh-CN') {
+            return {
+              title: `订单 ${orderNo} 审批结果更新`,
+              body: `订单 ${orderNo} 状态已变更为 ${decision}。`,
+            };
+          }
+          return {
+            title: `Order ${orderNo} ${decision}`,
+            body: `Order ${orderNo} status changed to ${decision}.`,
+          };
+        },
+        sample: { orderNo: 'SO-2026-0001', decision: 'approved' },
+      });
+    }
   }
 }
 ```
 
-`OrdersProvider` を `server/providers/index.ts` の配列に追加すると、次の仕組みが有効になります。
+権限リソース定義の主なルールは次のとおりです。
 
-- **行レベル範囲の自動連携**：`collection: 'orders'` を紐づけることで、ロール名をコードに書かずに管理画面から営業担当へ `recordsIOwn`、営業マネージャーへ `allRecords` を設定できます。
-- **機密操作の分離**：承認操作 `approve` に `on: 'update'` と `risk: 'sensitive'` を指定することで、一括選択やテンプレートから除外されます。
-- **ページと操作の補助リンク**：`usedOn` と `defaultFor` によりページ付与時に基本的な閲覧操作を提案しつつ、裏側ではページ権限と操作権限を厳密に分離します。
+- **名前空間とアクション文言の整合**：`ns` はルート `package.json` の `name` と一致させ、`client/locales/en-US.ts` と `client/locales/zh-CN.ts` にキーを追加します。アクション名は `View`、`Create`、`Edit`、`Approve` のように短い動詞に保ちます。
+- **行レベルスコープの自動連携**：`collection: 'orders'` を指定すると、**システム設定 › ロールと権限** で営業担当に `recordsIOwn`、営業マネージャーに `allRecords` を選択できるようになります。
+- **センシティブ操作の隔離**：`approve` に `on: 'update'` と `risk: 'sensitive'` を宣言すると、ロール編集画面にセンシティブ表示が付き、一括テンプレートで誤って付与されません。
 
-詳細は[認可](../server/authorization.md)を参照してください。
+詳細は [認可](../server/authorization.md) および [通知](../server/notifications.md) を参照してください。
 
-## サーバー API と通知フロー
+## サーバー API、OpenAPI、業務アクション
 
-`server/routes/orders.ts` で `defineApiRoutes()` を使って `/api/orders` 配下のルートを定義し、`server/routes/index.ts` に追加します。一覧取得と承認通知の骨格は次のとおりです。
+`server/routes/orders.ts` で `defineApiRoutes()` を使って `/api/orders` 配下のルートを定義し、`server/routes/index.ts` へ追加します。
+
+### 保護された一覧と承認ルートの宣言
+
+ルートごとに認証、認可、OpenAPI 記述、CLI マッピングを揃えます。特に `security` に `{ runToken: [] }` を含める場合、`...cliRoute({ action: '...' })` を併記しないと `pnpm nocobase openapi check` が失敗します。
 
 ```ts
-import { authenticationToken, type AuthEnv } from '@nocobase/app-plugin-authentication';
+// server/routes/orders.ts
+import { authenticationToken, type AuthEnv } from '@nocobase/app-plugin-authentication/server';
 import { authorizationToken, type AuthorizationEnv } from '@nocobase/app-plugin-authorization/server';
 import { notificationServiceToken } from '@nocobase/app-plugin-notification/server';
 import type { Application } from '@nocobase/app-server/application';
@@ -141,16 +186,31 @@ import {
   apiErrorHandler,
   apiErrorResponses,
   apiValidator,
+  cliRoute,
   dataResponse,
   defineApiRoutes,
   describeRoute,
   listResponse,
   type AppApiRouteContribution,
 } from '@nocobase/app-server/router';
-import { databaseManagerToken, type FilterBuilder } from '@nocobase/db';
+import { databaseManagerToken, isDatabaseError, type FilterBuilder } from '@nocobase/db';
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { ORDERS_APPROVE, ORDERS_VIEW } from '../../shared/access.js';
+
+const OrderSchema = z
+  .object({
+    id: z.string(),
+    orderNo: z.string(),
+    customerName: z.string(),
+    amount: z.union([z.number(), z.string()]),
+    discount: z.union([z.number(), z.string()]),
+    status: z.enum(['draft', 'pending', 'approved', 'shipped', 'completed']),
+    ownerId: z.string(),
+    branch: z.string(),
+    orderDate: z.string(),
+  })
+  .meta({ ref: 'Order' });
 
 const ListQuery = z.object({
   status: z.enum(['draft', 'pending', 'approved', 'shipped', 'completed']).optional(),
@@ -162,6 +222,8 @@ const ApproveBody = z.strictObject({
   decision: z.enum(['approved', 'draft']),
 });
 
+const ORDER_SECURITY = [{ cookieAuth: [] }, { apiKeyAuth: [] }, { runToken: [] }];
+
 export const orderRoutes: AppApiRouteContribution<Application> = defineApiRoutes((app) => {
   const router = new Hono<AuthEnv & AuthorizationEnv>();
   router.onError(apiErrorHandler);
@@ -171,7 +233,7 @@ export const orderRoutes: AppApiRouteContribution<Application> = defineApiRoutes
   const authz = app.container.resolve(authorizationToken);
   const notification = app.container.resolve(notificationServiceToken);
 
-  // 認証ミドルウェアはこのモジュールのパスに限定し '*' は使わない
+  // 認証ミドルウェアはワイルドカード '*' ではなく対象パスのみに適用
   router.use('/orders', auth.required({ scopedKeys: true }));
   router.use('/orders/*', auth.required({ scopedKeys: true }));
 
@@ -182,30 +244,43 @@ export const orderRoutes: AppApiRouteContribution<Application> = defineApiRoutes
       tags: ['Orders'],
       operationId: 'listOrders',
       summary: 'List sales orders',
-      security: [{ cookieAuth: [] }, { apiKeyAuth: [] }, { runToken: [] }],
-      responses: { 200: listResponse(z.record(z.string(), z.unknown())), ...apiErrorResponses },
+      security: ORDER_SECURITY,
+      ...cliRoute({ action: 'orders/view' }),
+      responses: { 200: listResponse(OrderSchema), ...apiErrorResponses },
     }),
     apiValidator('query', ListQuery),
     async (c) => {
       const policy = await c.var.authz.policy(ORDERS_VIEW);
       const { status, branch, q } = c.req.valid('query');
       const repo = db.repository('orders').withPolicy(policy);
-      const filter = {
+      const criteria = {
         filter: (f: FilterBuilder) =>
           f.and([
             ...(status ? [f.string('status').eq(status)] : []),
             ...(branch ? [f.string('branch').eq(branch)] : []),
-            ...(q ? [f.or([f.string('orderNo').includes(q), f.string('customerName').includes(q)])] : []),
+            ...(q
+              ? [f.or([f.string('orderNo').includes(q), f.string('customerName').includes(q)])]
+              : []),
           ]),
       };
       const [rows, total] = await Promise.all([
-        repo.findMany({ ...filter, limit: 100 }),
-        repo.count(filter),
+        repo.findMany({ ...criteria, limit: 100 }),
+        repo.count(criteria),
       ]);
       return c.json({ data: rows, meta: { total } });
     },
   );
+```
 
+- **認証モジュールは `@nocobase/app-plugin-authentication/server` から import**：サーバー側のエントリを明示します。
+- **レスポンススキーマに `.meta({ ref: 'Order' })` を付与**：OpenAPI に再利用可能なコンポーネントスキーマとして出力されます。
+- **サービスは初期化時に一度だけ解決**：`db`、`auth`、`authz`、`notification` をファクトリ内で解決し、`findMany()` と `count()` で同一の `policy` を共有します。
+
+### トランザクション更新、競合検証、通知送信
+
+承認アクションでは前提状態の検証、競合処理、コミット後通知を組み合わせます。`new ApiError(...)` には必須の `domain` を必ず渡し、条件付き `updateOne({ filter: { id, status: 'pending' } })` が競合により `RECORD_NOT_FOUND` を投げた場合は `404` ではなく `400 FAILED_PRECONDITION` へ変換します。
+
+```ts
   router.post(
     '/orders/:id/approve',
     authz.guard(ORDERS_APPROVE),
@@ -213,7 +288,9 @@ export const orderRoutes: AppApiRouteContribution<Application> = defineApiRoutes
       tags: ['Orders'],
       operationId: 'approveOrder',
       summary: 'Approve or return a sales order',
-      responses: { 200: dataResponse(z.record(z.string(), z.unknown())), ...apiErrorResponses },
+      security: ORDER_SECURITY,
+      ...cliRoute({ action: 'orders/approve', command: 'orders approve' }),
+      responses: { 200: dataResponse(OrderSchema), ...apiErrorResponses },
     }),
     apiValidator('json', ApproveBody),
     async (c) => {
@@ -225,33 +302,48 @@ export const orderRoutes: AppApiRouteContribution<Application> = defineApiRoutes
         const repo = tx.repository('orders').withPolicy(policy);
         const current = await repo.findOne({ filter: { id } });
         if (!current) {
-          throw new ApiError({ status: 'NOT_FOUND', reason: 'ORDER_NOT_FOUND', message: 'Order not found.' });
+          throw new ApiError({
+            status: 'NOT_FOUND',
+            domain: 'orders',
+            reason: 'ORDER_NOT_FOUND',
+            message: 'Order not found.',
+          });
         }
         if (current.status !== 'pending') {
           throw new ApiError({
             status: 'FAILED_PRECONDITION',
+            domain: 'orders',
             reason: 'ORDER_NOT_PENDING',
             message: 'Only pending orders can be approved.',
           });
         }
-        const { record } = await repo.updateOne({
-          filter: { id, status: 'pending' },
-          values: { status: nextStatus },
-        });
 
-        // ロールバック時の誤送信を防ぐため afterCommit で通知を送る
+        let record: Record<string, unknown>;
+        try {
+          ({ record } = await repo.updateOne({
+            filter: { id, status: 'pending' },
+            values: { status: nextStatus },
+          }));
+        } catch (error) {
+          if (isDatabaseError(error, 'RECORD_NOT_FOUND')) {
+            throw new ApiError({
+              status: 'FAILED_PRECONDITION',
+              domain: 'orders',
+              reason: 'ORDER_NOT_PENDING',
+              message: 'Order status changed before approval completed.',
+            });
+          }
+          throw error;
+        }
+
+        // ロールバック時の誤送信を防ぐため afterCommit で通知する
         tx.afterCommit(() =>
-          notification.send({
-            idempotencyKey: `order-approval:${id}:${nextStatus}`,
+          notification.notify('orders.approved', {
+            to: [String(current.ownerId)],
+            data: { orderNo: String(current.orderNo), decision: nextStatus },
+            target: { type: 'route', path: `/orders/${id}` },
             source: { type: 'sales.order', referenceId: id },
-            messages: {
-              inbox: {
-                to: String(current.ownerId),
-                title: `Order ${current.orderNo} ${nextStatus}`,
-                body: `Order ${current.orderNo} status changed to ${nextStatus}.`,
-                target: { type: 'route', path: `/orders/${id}` },
-              },
-            },
+            idempotencyKey: `order-approval:${id}:${nextStatus}`,
           }),
         );
         return record;
@@ -265,22 +357,19 @@ export const orderRoutes: AppApiRouteContribution<Application> = defineApiRoutes
 });
 ```
 
-この実装には NocoBase 3 サーバー開発の基本原則が 4 つ含まれています。
+低レベルの `notification.send()` ではなく `notification.notify('orders.approved', ...)` を使うことで、登録済みテンプレート、受信者の言語、通知設定が自動的に適用され、`idempotencyKey` により重複送信も防げます。詳細は [HTTP ルートと API](../server/routes.md)、[Repository による読み書き](../database/repositories.md)、[トランザクションとポストフック](../database/transactions.md) を参照してください。
 
-1. **サービスはファクトリ初期化時に 1 回解決する**：`db`、`auth`、`authz`、`notification` をリクエストごとではなくルートファクトリ内で取得します。
-2. **入力検証の前に認可ガードを置く**：`authz.guard(...)` を `describeRoute()` と `apiValidator()` より先に配置し、無権限リクエストを即座に `403` で弾きます。一覧と `count()` には同じ `withPolicy(policy)` を適用します。
-3. **更新条件に前提状態を含める**：`updateOne` の `filter` に `status: 'pending'` を入れ、並行実行による二重承認を防ぎます。
-4. **副作用は `afterCommit` へ逃がす**：`notificationServiceToken` 経由で `inbox` チャネルへ送信し、`idempotencyKey` で重複送信を防ぎ、デプロイプレフィックスなしの `target.path` を渡します。
+## クライアントのルート、ページ、権限連動 UI
 
-詳細は[ルート](../server/routes.md)、[Repository によるデータ読み書き](../database/repositories.md)、[トランザクション](../database/transactions.md)、[通知](../server/notifications.md)を参照してください。
+ページをアプリシェルへ組み込み、権限と連動させる手順は次の 2 段階です。
 
-## フロントエンド画面・メニューと権限表示
+### ルートとメニューエントリの登録
 
-フロントエンドの組み込みは 2 ステップです。
-
-まず `client/routes.ts` の `defineAppRoutes([...])` に `shared/access.ts` の `ORDERS_PAGE` を使ってルートを追加します。
+`client/routes.ts` の `defineAppRoutes([...])` に受注ルートを追加し、`shared/access.ts` の `ORDERS_PAGE` を指定します。
 
 ```ts
+// client/routes.ts
+import { ShoppingCart } from 'lucide-react';
 import { ORDERS_PAGE } from '../shared/access.js';
 
 {
@@ -293,49 +382,84 @@ import { ORDERS_PAGE } from '../shared/access.js';
 }
 ```
 
-- `navigation` でサイドバーのタイトルとアイコンを宣言します。
-- `authz: ORDERS_PAGE` によりメニューの自動出し分けと **ロールと権限 › ページアクセス** への登録が行われます。
-- `path` に `/main` のようなデプロイプレフィックスは書きません。
+- `path` にデプロイプレフィックス（`/main` など）は含めません。実行時に自動付与されます。
+- `authz: ORDERS_PAGE` により、サイドバー項目がユーザー権限に応じて絞り込まれ、**ロールと権限 › ページアクセス** にも自動登録されます。
 
-次に `client/pages/orders/index.tsx` で `useApiClient()` から API を呼び出し、`useCan()` でボタンの表示を制御します。
+### API 呼び出し、ボタンの表示制御、フィードバック通知
+
+`client/pages/orders/index.tsx` では `useApiClient()` でリクエストを送り、`useCan()` から `can` を取り出し、`useSubmission()` で二重送信を防ぎ、`useToaster()` で操作結果を通知します。
 
 ```tsx
-import { useApiClient } from '@nocobase/app-client';
+import { useApiClient, useSubmission, useToaster } from '@nocobase/app-client';
 import { useCan } from '@nocobase/app-plugin-authorization/client';
 import { ORDERS_APPROVE, ORDERS_CREATE } from '../../shared/access.js';
 
-const api = useApiClient();
-const canCreate = useCan(ORDERS_CREATE);
-const canApprove = useCan(ORDERS_APPROVE);
+interface OrderRow {
+  id: string;
+  orderNo: string;
+  customerName: string;
+  status: string;
+}
 
-// パスは /api からの相対指定（/main/api をハードコードしない）
-const list = await api.get<{ data: OrderRow[]; meta: { total: number } }>('orders', {
-  params: { status, branch, q },
+const api = useApiClient();
+const toaster = useToaster();
+const { can: canCreate } = useCan(ORDERS_CREATE);
+const { can: canApprove } = useCan(ORDERS_APPROVE);
+
+// ApiClient は api.request() を使用し、クエリ引数は query（params ではない）
+async function fetchOrders(filters: { status?: string; branch?: string; q?: string }, signal?: AbortSignal) {
+  return api.request<{ data: OrderRow[]; meta: { total: number } }>({
+    path: 'orders',
+    query: filters,
+    signal,
+  });
+}
+
+const approveSubmission = useSubmission(async (orderId: string) => {
+  await api.request({
+    method: 'POST',
+    path: `orders/${orderId}/approve`,
+    json: { decision: 'approved' },
+  });
 });
-await api.post(`orders/${order.id}/approve`, { decision: 'approved' });
+
+async function handleApprove(order: OrderRow) {
+  try {
+    await approveSubmission.run(order.id);
+    toaster.show({ type: 'success', title: `受注 ${order.orderNo} を承認しました` });
+  } catch (error) {
+    toaster.show({
+      type: 'error',
+      title: error instanceof Error ? error.message : '承認の送信に失敗しました',
+    });
+  }
+}
 ```
 
-`useCan()` は読み込み中や失敗時に `can: false`（フェイルクローズ）を返すため、営業担当に承認ボタンが一瞬表示されることもありません。UI 制御は体験のための仕組みであり、実際の保護はサーバーの `authz.guard()` と `withPolicy()` が担います。詳細は[ページとメニュー](../client/pages-and-menus.md)、[認証と認可](../client/auth.md)、[API リクエスト](../client/api-requests.md)を参照してください。
+よくある注意点は以下の 3 点です。
 
-## 多言語と検証テスト
+- **`ApiClient` に `.get()` や `.post()` は存在しません**：常に `api.request({ method, path, query, json, signal })` を使用し、パスは `/api` からの相対パスにします。
+- **`useCan()` の戻り値は `{ can, isPending, error, retry }` オブジェクトです**：真偽値として直接評価せず、`const { can: canApprove } = useCan(ORDERS_APPROVE)` のように分割代入します。読み込み中やエラー時は安全側（`can: false`）に倒れます。
+- **送信結果は必ず `useToaster()` で通知します**：独自バナーを新設したり、Toast に色付き枠線を付けたりしないでください。
 
-- **多言語文言**：メニュー名（`navigation.orders`）、リソース操作名、ステータス表示は `client/locales/en-US.ts` と `client/locales/zh-CN.ts` に記述します（`client/locales/system/` は編集しません）。
-- **テスト観点**：`tests/server/orders.test.ts` で実データベースと通常の**営業担当**・**営業マネージャー**アカウント（root 以外）を使い、未ログインの `401`、営業担当の自分の注文のみ表示と承認 `403`、営業マネージャーの承認とアプリ内通知生成、承認済み注文の再承認 `400 FAILED_PRECONDITION` を検証します。
+詳細は [ページとメニュー](../client/pages-and-menus.md)、[クライアント認証と認可](../client/auth.md)、[API リクエスト](../client/api-requests.md) を参照してください。
+
+## 静的チェックと自動テスト
+
+実装が終わったら、翻訳、結合テスト、静的検証を順に仕上げます。
+
+- **多言語リソース**：`client/locales/en-US.ts` と `client/locales/zh-CN.ts` に `navigation.orders` とリソース操作ラベルを追加し（`client/locales/system/` は編集しません）、`pnpm test tests/client/app-locale-coverage.test.ts` でキー網羅率を確認します。
+- **サーバー結合テスト**：`tests/server/orders.test.ts` で `@nocobase/app-testing/server` の `createAppTest` を使い、ルート管理者ではなく**営業担当**と**営業マネージャー**の通常アカウントで 4 ケース（未認証 `401`、営業担当のレコード隔離と承認 `403`、マネージャーの承認と通知生成、二重承認時の `400 FAILED_PRECONDITION`）を検証します。
+- **権限付与安全性テスト**：デフォルトテンプレート同梱の `tests/server/authorization-assignment-safety.test.ts` で新規リソースやプリセットの権限昇格リスクを検査します。
 - **検証コマンド**：
-  ```bash
-  pnpm nocobase db apply              # マイグレーション適用と collections キャッシュ更新
-  pnpm nocobase authorization check   # ページ・リソース・ガード宣言の静的チェック
-  pnpm nocobase openapi check         # describeRoute とスキーマ契約の検証
-  pnpm test tests/server/orders.test.ts
-  pnpm check                          # コミット前の全ゲートチェック
-  ```
 
-テストユーティリティの詳細は[テスト](../testing.md)を参照してください。
+```bash
+pnpm nocobase db apply              # マイグレーション適用と collections メタデータ更新
+pnpm nocobase authorization check   # ページ、リソース定義、ルートガードの整合性検証
+pnpm nocobase openapi check         # describeRoute、スキーマ、cliRoute 契約の検証
+pnpm lint                           # ESLint および scripts/lint-ui.mjs の UI 規約チェック
+pnpm test tests/server/orders.test.ts
+pnpm check                          # コミット前の全量ゲート
+```
 
-## 次のステップ
-
-全体の流れを押さえたら、各レイヤーのガイドへ進みます。
-
-- データベース：[テーブル作成とマイグレーション](../database/migrations.md) · [Repository によるデータ読み書き](../database/repositories.md)
-- サーバー：[サービスとコンテナ](../server/services-and-container.md) · [ルート](../server/routes.md) · [認可](../server/authorization.md)
-- クライアント：[ページとメニュー](../client/pages-and-menus.md) · [認証と認可](../client/auth.md) · [API リクエスト](../client/api-requests.md)
+テストヘルパーやローカル開発サーバーの詳細は [テスト](../testing.md) を参照してください。各層の深掘りには [サービスとコンテナ](../server/services-and-container.md)、[HTTP ルートと API](../server/routes.md)、[アプリ専用 CLI](../cli/app-cli.md) が役立ちます。

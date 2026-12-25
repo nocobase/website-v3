@@ -1,299 +1,236 @@
 ---
 title: 启动生命周期
-metaDescription: 了解 NocoBase 3 核心包职责，以及客户端、服务端与 CLI 运行时、启动生命周期、插件加载和 React Provider 的工作机制。
+metaDescription: 深入解析 NocoBase 3 服务端、客户端与 CLI 三端运行时的启动顺序、阶段屏障、路由装配、失败回滚与优雅关闭机制。
 ---
 
-本节介绍应用和插件共同使用的框架机制，以及 `@nocobase/*` 核心包的职责、使用方式和运行边界。需要实现页面、接口或插件时，可以从[开发应用](../index.md)和[开发插件](../plugins/start/when-to-write.md)开始，遇到具体机制再回到这里查阅。
+NocoBase 3 将应用按运行环境划分为服务端、客户端与 CLI 三个运行时，通过统一的阶段屏障推进服务注册、异步初始化、消费者启动与逆序释放。本文基于运行时源码说明三端各自的启动顺序、失败回滚机制、作用域清理以及宿主边界。
 
-## 架构与核心包
+## 三端运行时概览
 
-应用负责组装客户端、服务端和 CLI 运行时；插件通过公开入口提供扩展。两者使用相同的服务契约，但注册位置不同。
+三个运行时在进程模型、浏览器隔离与启动时机上各有边界，同时复用同一套容器与生命周期契约：
 
-| 想了解的问题 | 阅读入口 |
-| --- | --- |
-| 应用如何启动、插件如何参与运行以及 React 上下文如何接入页面树 | 本页（客户端、服务端、CLI、生命周期、插件加载与 React Provider） |
-| 业务服务如何注册、共享与释放 | [服务容器、Token 与依赖注入](dependency-injection.md) |
-| 如何声明和调用 HTTP 接口 | [HTTP 路由、中间件、Repository 路由与 API Client](../reference/http-api.md) |
-| 数据库连接、数据模型、查询与迁移如何工作 | [数据库引擎与查询语法](../app/database/repositories.md) |
+| 运行时 | 核心包与入口类 | 宿主环境 | 启动模式与职责 |
+| --- | --- | --- | --- |
+| 服务端 | `@nocobase/app-server`（`Application`） | Node.js 进程 | 完整执行配置校验、存储锁、数据库优先启动、配置存储挂载、路由注册与后台服务启动 |
+| 客户端 | `@nocobase/app-client`（`ClientApplication`） | 浏览器页面 | 解析 HTML 注入配置与客户端扩展，启动浏览器服务并冻结渲染配置，再挂载 React 根节点 |
+| CLI | `@nocobase/app-cli`（`AppCommand`） | 终端命令进程 | 定位应用根目录并组装命令树，仅在命令显式调用 `withApp()` 时按需创建服务端 `Application` |
 
-服务容器与依赖注入在前后端都适用。浏览器和服务端各有自己的容器、实例和生命周期；共享 Token 定义不会让两端共享内存对象，跨端调用仍通过 API。
+服务端与客户端均基于 `@nocobase/service-provider` 提供的 `ServiceContainer` 与 `ServiceProviderRegistry` 管理服务实例和阶段流转，但进程与浏览器边界严格隔离：两端各自维护独立的容器、实例和生命周期，共享类型或契约不会在网络两端共享内存对象。
 
-### 核心包
+如需分别深入其他框架机制，可查阅[依赖注入容器](dependency-injection.md)、[插件装配机制](plugin-assembly.md)、[配置加载机制](configuration-loading.md)与 [App Host 托管架构](app-host.md)。
 
-本节按功能组织，每篇说明对应包的机制与宿主接入方式：
+## 服务端启动与阶段顺序
 
-| 包 | 职责 | 阅读入口 |
-| --- | --- | --- |
-| `@nocobase/service-provider` | 服务容器、Token、依赖注入与 Provider 生命周期 | [服务容器、Token 与依赖注入](dependency-injection.md) |
-| `@nocobase/db` | 连接、数据模型、查询、事务与结构演进 | [数据库引擎与查询语法](../app/database/repositories.md) |
-| `@nocobase/caching` | 命名空间缓存、计数器与布隆过滤器 | [缓存、文件存储驱动、日志与 ID 生成](../reference/service-tokens.md) |
-| `@nocobase/drive` | 文件读写与存储驱动 | [缓存、文件存储驱动、日志与 ID 生成](../reference/service-tokens.md) |
-| `@nocobase/jobs` | 后台任务执行与周期调度 | [后台任务、消息队列与 Worker 线程](../app/server/jobs.md) |
-| `@nocobase/queue` | 任务排队、延迟、优先级与限流 | [后台任务、消息队列与 Worker 线程](../app/server/jobs.md) |
-| `@nocobase/message-broker` | 事务后发布事件、多订阅消费与外部系统消息 | [后台任务、消息队列与 Worker 线程](../app/server/jobs.md) |
-| `@nocobase/realtime` | 实时主题、发布与订阅 | [实时通信与 WebSocket](../app/server/realtime.md) |
-| `@nocobase/logging` | 结构化日志、输出与轮换 | [缓存、文件存储驱动、日志与 ID 生成](../reference/service-tokens.md) |
-| `@nocobase/snowflake` | 基于时间、Worker 和序列的 ID 生成 | [缓存、文件存储驱动、日志与 ID 生成](../reference/service-tokens.md) |
+服务端将“运行时装配”、“应用内部启动”与“网络端口监听”分为三层，使同一 `Application` 实例既可运行于独立进程，也可嵌入托管宿主、CLI 命令或无端口测试中。
 
-数据库专题按连接与方言、建模、读写、关联、事务、迁移和初始数据逐步展开。应用目录中怎么建表、初始化数据，见[迁移与初始数据](../app/database/migrations.md)；插件如何声明数据资源，见[数据库资源与迁移](../plugins/extensions/database.md)。
+### 运行时组装与内置 Provider
 
-### 在应用与插件中使用
-
-底层包定义能力，应用运行时负责把配置和实例接入宿主。大多数服务端服务通过公开 Token 从 `app.container` 取得；数据库的 Token 来自 `@nocobase/db`，缓存、文件、任务等的宿主 Token 来自相应的 `@nocobase/app-server/*` 入口。
-
-应用和插件都应复用宿主实例。业务服务可以通过构造函数接收依赖，Provider 负责解析和组装。插件管理自己注册的执行器、订阅和主题；数据库连接、队列服务等共享实例由宿主关闭。各篇示例会分别说明资源归属，完整接入位置见[服务容器、Token 与依赖注入](dependency-injection.md)。
-
-独立脚本或测试可以自行创建包实例，同时负责配置、启动和释放。标明“独立使用”的示例展示这种生命周期，不应直接复制到每个请求中。
-
-### 与插件功能的关系
-
-文件存储包提供磁盘和文件读写，文件插件在其上提供文件记录、上传与授权访问。Jobs 提供任务执行与调度，定时任务插件进一步提供管理页面与执行记录。实时通信传递变更消息，通知插件可以提供持久通知和个人收件箱。
-
-需要把现成功能接入业务时，查阅[插件管理](../plugins/delivery/build-and-publish.md)；需要编写底层逻辑或理解运行行为时，查阅本节。公开入口与参数索引见 [API 与 HTTP 约定](../reference/http-api.md)。
-
-## 客户端运行时
-
-客户端运行时把配置、服务、插件、路由与 React 扩展组合成一个浏览器应用。应用与插件都向同一套运行时提供声明，最终的页面布局与组件由应用决定。
-
-### 组装与渲染
+服务端应用按如下装配流水线进入启动阶段：
 
 ```text
-client/runtime.ts
-  → resolveAppRuntime()
-  → ClientApplication
+server/runtime.ts (defineAppRuntime)
+  → resolveAppRuntime(appRuntime, scope)
+  → createAppFromRuntime(runtime) / createApp(runtime)
+  → startApplicationInScope(scope, app)
   → app.start()
-  → AppClientRoot
-  → React Providers + routes
 ```
 
-`client/runtime.ts` 聚合应用自己的扩展及 `client/plugins.ts` 中的插件。`resolveAppRuntime()` 解析声明和页面中的公开配置；`ClientApplication` 持有配置、服务容器和生命周期。宿主等待 `app.start()` 成功后再渲染 `AppClientRoot`。
+1. `server/runtime.ts` 通过 `defineAppRuntime()` 声明配置工厂、默认配置、服务端插件、应用 `ServiceProvider`、路由、API 路由覆盖（`apiRouteOverrides`）与语言包。
+2. `resolveAppRuntime()` 解析路径、环境变量、部署配置文件、插件集合与配置规则，生成 `AppRuntimeContext`。
+3. `createAppFromRuntime()` 创建 `Application` 实例（透传 `config`、`mode`、`nodeEnv`、`strictStartup`、`paths`、`configurationFile`、`runtimeLogging`、`managedConfig` 与 `consoleLogStream`，并在宿主提供 `scope.restartOrchestrator` 时向容器绑定 `restartOrchestratorToken`）。随后应用的 `createApp(runtime)` 注册框架 Provider、HTTP 中间件、内置路由以及 `app.addRuntimeContributions(runtime)`。
+4. `startApplicationInScope(scope, app)` 先将 `app.shutdown()`（经 `onceAsync` 去重）注册为宿主作用域的清理器，再调用 `await app.start()`。
 
-启动所需的声明使用静态导入。页面组件、大型 SDK 和语言消息可放在延迟加载边界；不要在声明模块顶层启动连接或访问 DOM。
+在应用代码添加任何框架或业务 Provider 之前，`Application` 构造函数已自动向 `ServiceProviderRegistry` 注册以下内置 Provider：
 
-### 应用持有哪些资源
+| 内置 Provider | 注册条件 | 职责 |
+| --- | --- | --- |
+| `MailSenderFactoryProvider` | 始终注册 | 注册邮件发送器工厂服务 |
+| `ConfigStoreProvider` | 始终注册 | 管理运行时配置存储注册表与激活存储解析 |
+| `ConfigNotifierProvider` | 始终注册 | 管理跨实例配置变更通知适配器 |
+| `ConfigCapabilityProvider` | 始终注册 | 向 `app.config` 挂载错误映射与重启协调能力 |
+| `RouterProvider` | 始终注册 | 向容器注册根 Hono 路由器（`routerToken`） |
+| `RealtimeProvider` | 仅在使用默认 WebSocket 时注册 | 当构造选项未提供自定义 `websocket` 工厂时，注册默认实时通信服务 |
 
-| 资源 | 职责 |
-| --- | --- |
-| `app.config` | 已合并的浏览器公开配置 |
-| `app.services` / `app.container` | 应用级服务的解析与注册 |
-| `apiClientToken` | HTTP 客户端 |
-| `realtimeClientToken` | 实时连接与主题订阅 |
-| 路由声明 | 页面路径、加载方式、身份与访问约束 |
-| `reactProviders` | 包裹页面树的 React 上下文 |
+### startServiceProviders() 的七步执行时序
 
-这些资源属于当前浏览器应用实例。多个浏览器窗口、服务端以及另一个应用不会共享这个容器。
-
-### 修改应用时的入口
-
-新增页面先接入 `client/routes.ts`；新增可复用服务通过客户端 ServiceProvider 注册；树内上下文通过 React Provider 声明。模板已完成运行时连接时，通常只改对应聚合文件。
-
-`AppClientRoot` 自带浏览器路由。测试需要自选路由器时，可以在自己的 Router 下使用 `AppClientProviders`，或使用 `@nocobase/app-testing/client` 的应用渲染工具，避免嵌套两个 BrowserRouter。
-
-### 状态与释放
-
-服务值改变不会自动引起 React 重渲染。界面通过 state、Context 或订阅读取最新值。离开应用时，宿主卸载 React 根节点，并调用 `app.shutdown()` 释放 Provider 拥有的资源。
-
-客户端服务注册与页面路由见[服务容器、Token 与依赖注入](dependency-injection.md)和[页面、路由与导航](../app/client/pages-and-menus.md)。
-
-## 服务端运行时
-
-服务端运行时负责配置、资源路径、服务生命周期以及 HTTP 和 WebSocket 接入。它将业务应用与监听端口的宿主分开，使同一应用可以用于独立服务、命令或测试。
-
-### 运行时与应用实例
+首次调用 `app.start()` 时，`Application` 缓存 `startPromise` 并执行 `startServiceProviders()`，严格按以下七步推进：
 
 ```text
-server/runtime.ts + server/config/
-  → resolved runtime
-  → createApp(runtime)
-  → Application + ServiceProviders
+1. validateConfig({ storeIndependent })
+     ↓
+2. enterRunningApplication(paths)        [存在 drive 或 database 分区时获取共享存储锁]
+     ↓
+3. registerProviders()                   [registerAll() + 默认 WebSocket 实时路由注册]
+     ↓
+4. bootAll({ first: '@nocobase/app-server/database', afterFirst })
+     ├─ 首个 boot：database 连接并执行迁移
+     ├─ afterFirst：attachConfigStore() → registerLocales()
+     └─ 其余全部 registered 状态的 Provider 依次 boot()
+     ↓
+5. reportConfigWarnings() + reportQueueJobPlugins()
+     ↓
+6. registerRoutes()
+     ├─ httpMiddleware 挂载至根 Router
+     ├─ 构建 /api 子路由（requestId → noSniff → apiMiddleware → installApiLimits → apiErrorHandler）
+     ├─ 构造 API 路由、apiRouteOverrides、/swagger 与 /cli 路由，收集 forwardedApiRoutes
+     ├─ assertNoDuplicateApiRoutes() → planApiRouteOverrides() → apiNotFoundHandler
+     └─ 先挂载 /api，再挂载根级路由（如 SPA /*），最后 apiDocs.attach()
+     ↓
+7. startAll() → readyAll() → subscriptionIssues() → buildSampleData()
+```
+
+各阶段的具体行为与失败策略如下：
+
+| 步骤 | 执行动作 | 核心约束与边界 |
+| --- | --- | --- |
+| 1. 引导配置校验 | `validateConfig({ storeIndependent })` | 当配置支持 `attachStore` 时，仅校验不依赖存储的规则；存在 `error` 级问题即抛出 `AppConfigInvalidError` 阻断启动，警告保留至步骤 5 输出 |
+| 2. 获取存储锁 | `enterRunningApplication(paths)` | 通过 `config.raw()` 检查是否声明了 `drive` 或 `database` 分区（不触发可写配置早读）；若存在，则对 `.nocobase-backup/application.sqlite` 申请共享存储锁，正在执行备份恢复时立即抛出 `RESTORE_IN_PROGRESS` |
+| 3. 同步注册服务 | `registerProviders()` | 调用 `providerRegistry.registerAll()` 完成全部 Provider 的同步 `register()`；若使用默认 WebSocket 且容器已绑定 `routerToken`，随即调用 `registerRealtimeWebSocketRoutes(this.router)`。若配置不支持 `attachStore`，则在 `bootAll()` 前直接执行 `registerLocales()` |
+| 4. 分段异步启动 | `bootAll({ first, afterFirst })` | 先运行 `@nocobase/app-server/database` 的 `boot()` 建立连接并执行迁移；紧接着在 `afterFirst` 中依次执行 `attachConfigStore()`（挂载运行时存储并完成全量配置校验）与 `registerLocales()`（注册应用及插件语言加载器并锁定默认语言）；随后按注册顺序对所有其余 Provider 执行 `boot()` |
+| 5. 输出启动期告警 | `reportConfigWarnings()` 与 `reportQueueJobPlugins()` | 输出步骤 1 收集的配置警告，并对仍声明已废弃 `queue.jobs` 贡献的插件各输出一次弃用警告 |
+| 6. 路由装配与校验 | `registerRoutes()` | 在 `boot()` 之后、`start()` 之前运行路由工厂。先执行根 `httpMiddleware`，再构建统一 `/api` 路由器（依次安装 `requestIdMiddleware`、`noSniffMiddleware`、`apiMiddleware`、`installApiLimits` 与兜底 `apiErrorHandler`），汇总全部 API 路由、OpenAPI 文档路由（`/swagger`）、CLI 清单路由（`/cli`）以及运行期分发器声明的 `forwardedApiRoutes`。在任何路由实际挂载前执行 `assertNoDuplicateApiRoutes()` 防冲突和 `planApiRouteOverrides()` 就地替换覆盖路由，追加 `apiNotFoundHandler` 后先挂载 `/api` 再挂载根路由（避免 SPA `/*` 吞掉未知 API 路径），最后调用 `apiDocs.attach()` |
+| 7. 启动、就绪与示例数据 | `startAll()`、`readyAll()`、`subscriptionIssues()`、`buildSampleData()` | 依次执行全部 Provider 的 `start()` 与 `ready()`，检查声明了订阅热更新却缺少监听器的配置告警，最后通过 `sampleDataToken` 运行已注册的示例数据构建器。示例数据失败仅记录错误日志，不会中断启动，且保留重试资格，可随后执行 `nocobase db sample` 补跑 |
+
+### 请求入口与宿主监听边界
+
+`Application` 暴露 `app.fetch` 与 `app.websocket` 作为与具体运行宿主无关的请求边界。两者在分发请求前都会自动执行 `await this.start()`，然后分别转交 `this.router.fetch()` 或 WebSocket 处理器（自定义 `options.websocket` 工厂或 `createDefaultWebSocketHandler()`）。由于 `start()` 内部复用同一个 `startPromise`，并发到达的早期请求会等待同一次启动完成。
+
+`Application` 本身不打开任何 TCP 监听端口，也不注册操作系统信号监听。端口绑定、HTTP 服务器、WebSocket 升级与进程管理完全归宿主负责（例如独立运行的 `server/standalone.ts` 或托管平台使用的 `@nocobase/app-host`）。因此，Provider 的 `ready()` 仅表示应用内部阶段全部就绪，不代表外部端口已可访问。HTTP 路由规则见 [HTTP API 参考](../reference/http-api.md)，宿主托管与生产健康检查见 [App Host 托管架构](app-host.md)与[部署概览](../../manual/operations/deployment/overview.md)。
+
+## 客户端启动与渲染边界
+
+客户端运行时负责在浏览器中完成公开配置解析、客户端服务启动和渲染配置冻结，在所有启动阶段成功后才把控制权交给 React 渲染树。
+
+### 运行时解析与 ClientApplication 阶段
+
+客户端启动遵循以下顺序：
+
+```text
+client/runtime.ts (defineAppRuntime)
+  → resolveAppRuntime(appRuntime)
+  → createApp(runtime, createRenderConfig)
   → app.start()
-  → HTTP / WebSocket host
+      1. providerRegistry.registerAll()
+      2. providerRegistry.bootAll()
+      3. resolvedRenderConfig = Object.freeze(createRenderConfig(this))
+      4. runtime.validate?.(this)
+      5. providerRegistry.startAll()
+      6. providerRegistry.readyAll()
+  → root.render(<AppClientRoot app={app} />)
 ```
 
-`server/runtime.ts` 声明配置加载、插件、ServiceProvider、路由和语言资源；`server/app.ts` 的 `createApp(runtime)` 组装应用及框架服务。`Application` 持有 `config`、`paths`、`container` 和请求处理入口。
+1. **解析运行时**（`resolveAppRuntime()`）：从页面 DOM 读取 `<script id="nocobase-runtime-config" type="application/json">` 中的版本 1 负载（含 `config` 与可选 `public`，按 DOM 元素缓存避免重复解析），构造 `AppClientConfig` 与 `I18nRuntime`，合并应用与插件的 `serviceProviders`、`reactProviders`、`routes`、`headerActions`、`userMenuItems`，并应用 `excludedRouteIds` 与 `routeComponentOverrides`。
+2. **创建应用实例**（`createApp()` / `ClientApplication`）：`ClientApplication` 构造函数首先注册内置的 `CoreClientServiceProvider`（名称为 `@nocobase/app-client/core`），随后按顺序注册 `runtime.serviceProviders`：
+   - `register()`：向容器注册 `apiClientToken`（每次请求动态计算 `Accept-Language: i18n.getLocale()` 请求头，并支持测试注入进程内 `fetch`）以及 `realtimeClientToken`（按 `api.realtimeURL` 或 `${baseURL}/../ws` 解析连接地址）。
+   - `start()`：立即调用 `applyDocumentLocale()` 同步文档语言，并监听 `i18n` 的 `languageChanged` 事件保持同步。
+   - `shutdown()`：移除 `languageChanged` 监听，并通过 `container.resolveIfCreated(realtimeClientToken)?.close()` 仅在实时客户端已创建时关闭连接。
+3. **执行启动状态机**（`app.start()`）：`ClientApplication` 内部维护 `created`、`starting`、`started`、`failed`、`shutting-down` 与 `shutdown` 六种状态。启动时依次完成 `registerAll()`、`bootAll()`、冻结 `resolvedRenderConfig`、执行可选 `runtime.validate?.(this)`、`startAll()` 与 `readyAll()`，最后切入 `started`。在进入 `started` 之前访问 `app.renderConfig` 会直接抛出错误。若任一步骤抛错，状态切为 `failed` 并自动调用 `shutdownAfterFailure()` 回滚。
 
-`app.start()` 完成应用内部启动。真正的网络监听由宿主负责，所以 Provider 的 `ready()` 不等于端口已可访问。测试可通过应用的 `fetch` 边界发送请求，无需额外监听端口。
+### React 挂载边界与测试路由器
 
-### 注册业务能力
+入口文件（如 `client/index.tsx`）会等待 `await app.start()` 完成后再调用 `root.render(<AppClientRoot app={app} />)`；若启动失败，或启动完成后挂载阶段抛错，入口会清理已启动的应用并渲染错误页面。
 
-| 内容 | 接入位置 |
-| --- | --- |
-| 配置分区 | `server/config/` 与其聚合入口 |
-| 业务服务 | `server/providers/` 或插件 `serviceProviders` |
-| HTTP 接口 | 应用路由数组或插件 `routes` |
-| 数据资源 | `database/<connection>/` 或插件数据库声明 |
-| 插件 | `server/plugins.ts` |
-
-从现有容器解析数据库、日志、任务等框架服务。插件不应另建一个应用容器或复制宿主服务，避免连接、状态和关闭顺序分裂。
-
-### 请求与全局状态
-
-应用容器通常存活整个进程；用户身份和本次输入属于请求。不要把“当前用户”写入单例字段。路由验证身份后将必要参数传给业务服务，需要事务时显式传递事务连接。
-
-路径使用 `app.paths` 解析，避免依赖启动命令的工作目录。业务上传和 SQLite 文件等运行数据必须使用持久化位置，不能写入可替换的构建目录。
-
-### 故障与关闭
-
-在异步生命周期中建立、检查和释放资源。清理函数应允许部分初始化，仅关闭自己拥有的资源。严格启动策略、健康检查与进程管理属于宿主接入，需要与应用内部就绪状态一起检查。
-
-服务端服务与部署方式见[服务容器、Token 与依赖注入](dependency-injection.md)和[部署应用](../../manual/operations/deployment/overview.md)。
-
-## 命令行运行时
-
-`@nocobase/app-cli` 将框架命令、应用业务命令与插件命令组成一棵命令树。它根据应用清单识别源码工作区或部署产物，加载对应入口。
-
-### 如何定位应用
-
-源码入口从工作目录向上寻找应用 `package.json`。`nocobase.templateKind` 表示源码应用，构建后的 `nocobase.buildTarget` 表示部署产物。也可通过 `NOCOBASE_APP_ROOT` 指定目标；它不会改变当前工作目录。
-
-部署的 `dist/cli/index.js` 传入自己的位置，不需要全局安装 CLI 或 pnpm。使用实际构建产物中的入口，避免另一个项目的命令版本参与解析。
-
-```bash
-pnpm nocobase commands --json
-node dist/cli/index.js commands --json
-```
-
-### 业务命令的命名空间
-
-| 来源 | 声明 | 调用示例 |
-| --- | --- | --- |
-| 应用 | `cli/commands/orders/sync.ts` | `nocobase app orders sync` |
-| 插件 | `cli/plugins.ts` 注册的 CLI 贡献 | `nocobase orders info` |
-| 开发工具 | 插件 `devCommands`、开发钩子 | 只在源码环境保留 |
-
-插件 topic 通常来自去掉 scope 和 `app-plugin-` 的包名。不同包得到同一 topic 时会冲突，不能靠注册顺序覆盖。
-
-### 按需启动服务
-
-继承 `AppCommand` 的命令可用 `withApp()` 创建、使用并清理应用。读取配置或处理数据库迁移通常不需要启动所有后台消费者。只有业务依赖完整生命周期时才执行 `app.start()`。
-
-模块导入只应声明命令。不要在顶层连接数据库，否则连查看帮助和列命令也会产生副作用。开发构建钩子通过注册的 CLI 运行时汇总，不能绕过入口直接调用内部构建脚本。
-
-### 输出与交付
-
-面向程序的数据从命令返回值进入统一 JSON 的 `result`；进度写 stderr。调用方还需检查退出码、`ok`、`status` 和警告。源码新增命令后重新构建，才能进入部署产物。
-
-应用侧的命令编写与插件命令接入见[命令开发](../app/cli/app-commands.md)，插件命令声明见[命令行扩展](../plugins/extensions/cli.md)，完整内置参数见[命令行参考](../reference/cli.md)。通过 HTTP 调用业务接口的独立入口见[应用 CLI 客户端](../app/cli/app-cli.md)。
-
-## 应用启动与生命周期
-
-生命周期把服务声明、异步初始化、消费者启动和清理放在明确阶段。应用与插件共用这个顺序，因此可在使用依赖前知道它已经完成哪一阶段。
-
-### 阶段顺序
+`AppClientRoot` 与 `AppClientProviders` 的组件树层级如下：
 
 ```text
-Server: validate → register → locales → boot → routes → start → ready
-Client: register → boot → render configuration → validation → start → ready
-Shutdown: reverse Provider order
+AppClientRoot
+  └─ BrowserRouter (basename)
+       └─ AppClientProviders
+            └─ ClientApplicationContext.Provider (value={app})
+                 └─ NavigationGuardProvider
+                      └─ reactProviders (按声明顺序由外向内包裹)
+                           └─ RoutesQueryClientProvider (每次挂载独立的 QueryClient)
+                                └─ routes / children
 ```
 
-每阶段先遍历全部 Provider，再进入下一阶段，不是某个 Provider 一次执行完所有钩子。服务端还会在就绪阶段之后处理模板的示例数据逻辑；这不属于业务请求的事务。
+由于 `AppClientRoot` 自带 `BrowserRouter`，当测试需要自定义路由器（如 `MemoryRouter`）时，应直接在自建路由器下挂载 `AppClientProviders`（避免嵌套两个 `BrowserRouter`）。页面与导航声明见[页面与菜单](../app/client/pages-and-menus.md)，客户端测试渲染工具见[测试与验证](../plugins/delivery/testing.md)。
 
-| 钩子 | 合适的工作 |
-| --- | --- |
-| `register()` | 同步绑定实例或延迟工厂 |
-| `boot()` | 解析依赖、异步准备、登记处理器 |
-| `start()` | 开始监听、订阅或消费后台工作 |
-| `ready()` | 全部 Provider 已启动后的应用内部准备 |
-| `shutdown()` | 停止并等待自己拥有的资源 |
+## CLI 运行时与按需启动
 
-服务端路由工厂在 `boot()` 后、`start()` 前执行，可以解析服务，但不能假设消费者已经开始工作。客户端 React 树在应用启动成功之后由宿主渲染。
+`@nocobase/app-cli` 将内置命令、应用自定义命令与插件命令汇总为统一命令树，并根据运行位置决定可用命令集合，避免在不需要完整服务时产生启动开销。
 
-### 依赖与资源归属
+### 应用根目录识别与环境分流
 
-需要其他 Provider 的服务时，注册阶段只声明工厂，将解析放到适当阶段。一个 Provider 依赖另一个资源的启动顺序，必须在聚合入口明确安排，不能依赖文件名的偶然顺序。
+`runAppCli()` 按以下优先级定位目标应用根目录：
 
-关闭时使用 `resolveIfCreated()` 检查已创建实例，避免为了关闭服务而首次创建它。数据库等共享资源由其所有者关闭，消费方只释放自己的订阅、任务处理器或连接句柄。
+1. 入口显式传入的 `options.root`：构建生成的 `dist/cli/index.js` 会传入自身所在目录，实现自定位运行，无需全局安装 CLI 或依赖 `pnpm`。
+2. 环境变量 `NOCOBASE_APP_ROOT`：显式指定目标应用路径，同时保持当前进程工作目录不变，确保命令行参数中的相对路径仍按调用者的工作目录解析。
+3. 从 `process.cwd()` 向上逐级查找最近的 `package.json`。
 
-### 启动失败与验证
+根据定位到的 `package.json` 中的 `nocobase` 字段，CLI 将运行环境分为三类：
 
-清理需要容忍部分初始化，并可重复执行。关闭失败不能用空 `catch` 隐藏；记录原因，让宿主判断进程能否干净退出。业务代码应验证正常启动、依赖缺失、初始化失败和正在处理任务时关闭这几条路径。
-
-`ready()` 只表示应用内部阶段完成，外部端口、反向代理和数据库可用性还需相应健康检查。完整 Provider 示例见[服务容器、Token 与依赖注入](dependency-injection.md)。
-
-## 插件加载与扩展
-
-插件通过公开入口声明贡献，由目标应用显式组装。依赖安装、运行端注册和最终业务接入是三个需要分别确认的步骤。
-
-### 三个运行端独立注册
-
-| 运行端 | 插件入口 | 应用入口 |
+| 识别条件 | 位置类型（`AppLocationKind`） | 加载的命令范围 |
 | --- | --- | --- |
-| Client | `package/client` | `client/plugins.ts` |
-| Server | `package/server` | `server/plugins.ts` |
-| CLI | `package/cli` | `cli/plugins.ts` |
+| 存在 `nocobase.buildTarget` | `deployment`（部署产物 `dist/`） | 仅加载运行期命令（如 `backup`、`collections`、`config`、`db`、`info`、`locales`、`openapi`、`secrets`、`app` 及插件运行期 `commands`）；自动剔除全部开发主题与插件的 `devCommands` / `devRootCommand` |
+| 存在 `nocobase.templateKind` | `source`（源码工作区） | 同时加载运行期命令与开发期主题（`authorization`、`build`、`cli`、`dev`、`dist`、`package`、`plugin`、`screenshot`、`skills`、`start`）及插件开发命令 |
+| 两者均不存在 | `none`（非应用目录） | 剔除依赖应用上下文的主题，仅保留无需当前应用或通过参数显式指定目标的命令（如 `commands`） |
 
-插件按需提供入口；只分发 Skills 的包可能没有任何运行时入口。客户端注册不自动启用服务端，服务端注册也不会给页面安装组件。
+### AppCommand.withApp() 的按需初始化
 
-### 声明如何进入应用
+查看帮助（`--help`）、列出命令（`commands`）以及命令发现阶段都不会实例化服务端 `Application`，也不会建立数据库连接或网络连接。因此命令模块顶层只应声明命令元数据与参数，禁止在导入阶段产生数据库或网络副作用。
 
-`defineClientPlugin()`、`defineServerPlugin()` 和 `defineCliPlugin()` 描述贡献。目标应用导入插件工厂，将注册结果加入各端聚合声明。运行时解析这些贡献后，在相应阶段注册服务、构造路由、加载资源或挂载 React Provider。
+继承 `AppCommand` 的命令可通过以下两个边界按需访问应用：
 
-导入声明时不应该读业务数据、启动任务或建立连接。声明选项用于稳定的组装参数；部署凭据放在服务端配置，不能放入客户端插件选项。
+- `this.rootDir`：同步返回已定位的应用根目录，零初始化开销。
+- `this.withApp(async ({ app, env }) => ...)`：懒加载独立运行时并调用 `createApp(runtime)` 创建 `Application`，执行回调后无论成功还是抛错，都会依次执行 `app.shutdown()`（包含构造中途失败时遗留的半成品 `runtime.app`）和 `runtime.scope.destroy()`。
 
-### 依赖和扩展边界
+`withApp()` 交付给回调的是**已创建但尚未启动**的 `Application`：
 
-插件向其他插件公开服务接口和 Token，由消费者从公开导出使用。缺少依赖应在组装或启动阶段给出清楚错误，而不是深层相对导入另一个包的私有文件。
+- 仅读取配置或解析轻量服务的命令调用 `app.registerProviders()` 即可，必要时对已迁移数据库调用 `app.attachConfigStore()`。
+- 只有真正依赖完整生命周期和后台服务的命令才应调用 `await app.start()`。
+- 当回调已完成或已抛错时，后续清理阶段产生的异常会通过 `onCleanupFailure` 记录为警告，不会把已成功的命令改写为失败，也不会掩盖原始业务错误。
 
-页面替换可以使用客户端路由组件覆盖：替换页面加载器，保留插件定义的路径、身份与权限元数据。需要源码级自由组合的 UI 资产，通过独立 Registry 分发；它不自动注册运行时插件。
+应用命令编写与插件 CLI 扩展分别见[应用命令开发](../app/cli/app-commands.md)、[命令行扩展](../plugins/extensions/cli.md)与[命令行参考](../reference/cli.md)。
 
-### 验证接入
+## 失败回滚、作用域清理与优雅关闭
 
-检查三端实际注册、数据库资源是否执行、路由是否可访问，以及应用构建后的运行结果。`plugin inspect` 读取静态接入面，不能证明业务已工作；注册快照也只表示已声明的插件，不表示全部能力都被使用。
+当启动中途失败或宿主收到停止信号时，NocoBase 3 在 Provider 注册表、宿主作用域与应用实例三个层级协同完成清理，保证已分配资源按逆序安全释放。
 
-操作流程见[插件管理](../plugins/delivery/build-and-publish.md)，源码资产见[组件与 Token](../plugins/extensions/client.md)。
+### ServiceProviderRegistry.shutdownAfterFailure 的自动回滚
 
-## React Provider
+在 `ServiceProviderRegistry` 中，当 `bootAll()`（包括 `first` Provider、`afterFirst` 回调或其余 Provider）、`startAll()` 或 `readyAll()` 任一环节抛出异常时：
 
-React Provider 为页面树提供上下文，例如表单状态、主题或共享交互。它是接收 `children` 的 React 组件，和注册应用服务的 ServiceProvider 各有职责。
+1. 注册表将失败 Provider 与自身阶段标记为 `failed`。
+2. 立即调用 `shutdownAfterFailure(startupError)` 触发 `shutdown()`。
+3. `shutdown()` 按**注册的逆序**遍历全部 Provider，跳过仍处于 `new`（尚未初始化）或已处于 `shutdown` 状态的条目，仅对已参与启动的 Provider 调用 `shutdown()`。
+4. 如果回滚过程中又有 Provider 清理失败，注册表不会静默吞掉异常，而是抛出包含 `[startupError, shutdownError]` 的 `AggregateError`；如果回滚全部成功，则重新抛出原始 `startupError`。
 
-### 声明 Provider
+在客户端，`ClientApplication.startApplication()` 在 `try / catch` 中捕获包括 `registerAll()` 和 `createRenderConfig()` 在内的全部启动错误，并按同样规则调用 `shutdownAfterFailure()`，失败合并同样以 `AggregateError` 抛出。
 
-下面的模块可放在应用的 React Provider 聚合位置，或作为插件的 `reactProviders` 贡献：
+### AppScopeLifecycle 与宿主作用域销毁
 
-```tsx
-import { createContext, useState, type PropsWithChildren } from 'react';
-import { defineClientReactProviders } from '@nocobase/app-client/plugins';
+服务端宿主的取消信号与资源释放由 `AppScopeLifecycle` 统一管理。`destroy()` 经 `onceAsync` 去重，重复调用共享同一次销毁过程，具体按以下顺序执行：
 
-export const CompactContext = createContext({
-  compact: false,
-  setCompact: (_value: boolean) => {},
-});
-
-function CompactProvider({ children }: PropsWithChildren) {
-  const [compact, setCompact] = useState(false);
-  return <CompactContext.Provider value={{ compact, setCompact }}>
-    {children}
-  </CompactContext.Provider>;
-}
-
-export default defineClientReactProviders([
-  { name: 'orders.compact', layer: 'extension', component: CompactProvider },
-]);
+```text
+scope.destroy()
+  1. abortController.abort(abortReason)      通知所有监听 scope.signal 的任务取消
+  2. onBeforeDestroy 处理器（按注册正序执行）   收集错误，不因单个失败提前中断
+  3. registerDisposer 清理器（按注册逆序执行） 每个清理器经 onceAsync 去重并附带资源名报错
+  4. 汇总错误：单错直抛，多错抛出 AggregateError
 ```
 
-示例的偏好只存在当前 React 树内，刷新后恢复默认。若组件需要持久化，另行接入浏览器存储或服务端接口。
+一旦 `destroy()` 开始，再次调用 `onBeforeDestroy()` 或 `registerDisposer()` 会立即抛错。由于 `startApplicationInScope(scope, app)` 在调用 `app.start()` 之前就将 `app.shutdown()` 注册为 `application` 清理器，即使应用启动中途失败或被中断，宿主销毁作用域时仍会确保清理链路完整执行。
 
-### 排序与挂载时机
+### Application.shutdown() 与资源归属原则
 
-运行时按照 `layer` 和显式 `before` / `after` 关系从外到内排列 Provider。只有确实依赖另一个上下文时才声明顺序，名称应稳定且避免冲突。
+服务端 `Application.shutdown()` 同样通过 `shutdownPromise` 保证幂等，其内部执行顺序为：
 
-解析声明不会执行组件。宿主在应用启动后渲染 `AppClientRoot`，Provider 才挂载。Effect 的订阅必须返回清理函数，并能应对 React 开发环境中的重复挂载检查。
+1. `await this.startPromise?.catch(() => undefined)`：等待可能仍在进行中的启动过程收敛，避免关闭与启动并发竞争。
+2. `await this.providerRegistry.shutdown()`：按 Provider 注册逆序关闭所有已初始化的 Provider；若多个 Provider 关闭失败，汇总为 `AggregateError` 抛出。
+3. 在 `finally` 块中无条件释放 `this.releaseStorage`（存储共享锁），确保即使 Provider 关闭失败也不会遗留锁句柄。
 
-### 与服务容器配合
+编写 `ServiceProvider.shutdown()` 时必须遵守三条资源归属原则：
 
-应用服务的注册和生命周期放在 ServiceProvider；React Provider 可以通过应用上下文解析服务，再把可订阅状态适配给组件。不要在 React render 中新建共享连接，也不要认为 `useService()` 自动订阅服务对象的变化。
+- **使用 `resolveIfCreated()` 避免关闭期实例化**：延迟 `singleton` 可能在启动失败前从未被解析过，清理时应调用 `this.app.container.resolveIfCreated(token)`，绝不要用 `resolve()` 触发首次创建。
+- **只关闭自己拥有的资源**：释放本 Provider 创建的订阅、定时器、消费者循环或私有连接，不要关闭从容器取得的共享框架服务（如 `DatabaseManager` 或日志服务），这些共享实例由其所属 Provider 在逆序关闭阶段负责回收。
+- **容忍部分初始化且不吞错**：清理代码应允许部分字段尚未建立，但遇到真实关闭失败时应让错误正常向上冒泡，交由注册表与宿主决定退出状态。
 
-测试同时检查消费者是否拿到上下文、更新是否重渲染、卸载是否清理。已有应用应加入原聚合声明，不要绕过框架再创建一套不相连的页面树。
+## 相关文档
 
-进一步阅读[服务容器、Token 与依赖注入](dependency-injection.md)与[组件与 Token](../plugins/extensions/client.md)。
-
-## 接口与实现
-
-- [Client runtime、plugin composition 与 React Provider contract](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-client/README.md)
-- [Default client runtime declaration](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/templates/app-template-default/client/runtime.ts)
-- [Server Application 与 lifecycle](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-server/src/application/index.ts)
-- [Default server runtime declaration](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/templates/app-template-default/server/runtime.ts)
-- [Server plugin contracts](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-server/src/plugins/index.ts)
-- [CLI runtime 与 contributions](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-cli/README.md)
-- [Provider registry](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/libs/service-provider/src/registry.ts)
+- 容器状态机、Token 身份与 Provider 契约：[依赖注入容器](dependency-injection.md)
+- 插件三端声明、合并与扩展装配：[插件装配机制](plugin-assembly.md)
+- 五层配置合并、存储挂载与热更新机制：[配置加载机制](configuration-loading.md)
+- 多应用隔离、托管作用域与进程管理：[App Host 托管架构](app-host.md)
+- 核心包职责与默认模板插件清单：[包与插件参考](../reference/packages-and-plugins.md)
+- 框架内置服务 Token 索引：[服务 Token 参考](../reference/service-tokens.md)
+- 服务端默认配置项与环境变量：[配置项参考](../reference/configuration.md)

@@ -1,191 +1,199 @@
 ---
-title: ライフサイクルとホスト連携
-metaDescription: ポータルのインストール、アンインストール、状態確認と再試行、アプリと合わせた更新・デプロイ、および旧版マルチポータルからの移行手順を説明します。
+title: ライフサイクルとホスト
+metaDescription: "NocoBase 3 ポータルの 6 状態インストール状態マシンとライフサイクルロック、start(onStop) による常駐リソース解放、ホスト PortalPolicy とプログラム制御、plugin eject によるポータルセンター拡張を解説します。"
 ---
 
-**システム設定 → ポータル管理**でポータルのインストールや運用を行い、アプリと合わせて更新・デプロイする手順と、旧版マルチポータルのレイアウトやポータルパッケージを現行の形式へ移行する方法を説明します。
+ポータルはホストアプリと一緒にビルドおよびデプロイされ、インストール、アップグレード、有効化または無効化、アンインストールは実行中ビルドに登録済みのコードパッケージに対して機能します。管理画面での操作手順は[マルチポータル利用ガイド](../../manual/platform/multi-portal.md)を参照してください。このページでは開発者とホスト統合向けに、実行時の状態マシン、リソース解放、ホストポリシー（`PortalPolicy`）、ポータルセンターのソースカスタマイズを解説します。
 
-## ポータルの管理
+## インストール状態マシン、アクセス状態、ライフサイクルロック
 
-### ポータル管理を開く
+### 6 つのライフサイクル状態と独立した有効フラグ
 
-ポータルの管理権限を持つ管理者でログインし、**システム設定 → ポータル管理**を開きます。閲覧、インストール、アンインストールはそれぞれ別の管理権限で、ポータルに入る権限とも独立しています。
+登録済みポータルは 6 つのインストール状態を持ち、`installed` とは独立したアクセス制御フラグ `enabled` を併せて保持します。
 
-一覧には登録済みのポータル、説明、インストール状態が表示されます。名前や説明で検索したり、**すべて**、**インストール済み**、**未インストール**で絞り込んだりできます。
-
-ポータル管理が扱うのはアプリに含まれるコードです。新しいポータルはまず[生成して登録](create-and-register.md#最初のポータルを生成する)し、開発サーバーを再起動します。本番ではアプリを再ビルドしてデプロイしてください。管理画面から npm パッケージをダウンロードすることはありません。
-
-![名前、説明、インストール状態、操作メニューを表示したポータル管理画面](https://static-docs.nocobase.com/v3/core/multi-portal/manage/list.png)
-
-各行の **…** メニューで選べる操作は、ポータルの状態によって変わります。
-
-| ポータルの状態 | 操作 |
+| 状態 / フィールド | 意味と動作 |
 | --- | --- |
-| 未インストール | インストール |
-| インストール済み | 開く、アンインストール |
-| 失敗 | 再試行 |
-| インストール中、更新中、アンインストール中 | 完了するまで待つ |
+| `uninstalled` | 未インストールまたはアンインストール済み。画面入口も業務 API も利用不可 |
+| `installing` | インストール受理済み。依存確認、未実行マイグレーションとシードの適用、またはリソース起動を実行中 |
+| `installed` | インストール完了。ホストのライセンス許可と `enabled !== false` を満たせば権限のあるメンバーが利用可能 |
+| `upgrading` | インストール済みポータルがアプリ再起動時に新しいマイグレーションやシードを適用中 |
+| `uninstalling` | 登録済みランタイムリソースを停止し、ポータル入口を閉鎖中 |
+| `failed` | 直近のライフサイクル操作が失敗。ポータルは利用不可のまま `errorStep` を記録 |
+| `enabled`（アクセス状態） | `installed` と独立。無効化すると全入口と業務アクションを即時拒否しつつ、インストール状態、稼働中リソース、権限、業務データ、マイグレーション履歴を保持 |
 
-### ポータルをインストールして開く
+利用可能になるのは、インストールが完了し、有効化されており、かつホストのエンタイトルメントを満たすポータルだけです。未完了または失敗状態のポータルは有効化されません。
 
-1. 未インストールのポータルで **… → インストール**を選びます。
-2. 依存関係の確認、データベースタスクの実行、ポータルの起動が完了するまで待ちます。
-3. 状態が**インストール済み**になったら **… → 開く**を選びます。
+### インストール、アップグレード、アンインストールと失敗時の再試行
 
-生成直後のポータルは未インストールです。必要なデータベース接続とドライバーをアプリに設定し、依存先のポータルがある場合は先にインストールしてください。
+すべてのライフサイクル遷移は `portalCenterServiceToken` の `withLifecycleLock(...)` が取得する共有ロック内で直列実行されます。
 
-インストール後は管理者がマイポータルから開けます。他のメンバーには、管理者がロールにポータルとページの利用を許可すると表示されます。[アクセスと分離](permissions-and-isolation.md)を参照してください。
+- **インストール**：`dependencies` の前提ポータルがすべてインストール済みであることを検証し、宣言された全名前付き接続で未実行マイグレーションとシードを実行（[データベース拡張](extensions/database.md)）したうえで、`start(onStop)` を呼び出してリソースを起動します。
+- **再起動時のアップグレード**：アプリ再起動時、追加されたマイグレーションとシードは既に `installed` のポータルだけに適用され、受理済みで未完了だった操作も復旧されます。コード追加だけで未インストールポータルが自動インストールされることはありません。
+- **アンインストール**：登録済みの `onStop` コールバックを逆順で実行して常駐リソースを停止し、`installed` を `false` にして入口を閉じますが、**業務データ、設定レコード、DB タスク履歴はすべて保持**されます。パッケージ削除やスキーマのロールバックは行いません。依存側ポータルがインストール済みの場合、前提ポータルのアンインストールはブロックされます。
+- **失敗記録と安全な再試行**：途中で失敗すると `status` が `failed` になり、`errorStep` に失敗フェーズ（`dependencies`、`stop`、`database`、`start`）が記録されます。不足依存、DB 接続、タスクエラー、起動失敗を修正したあと、正規の再試行経路から実行すれば各接続の実行履歴をもとに途中から再開されます。**内部の `portal*` テーブルを手動編集したり、実行履歴やチェックサムを消去したりしないでください。**
 
-![インストール済みポータルの操作メニュー](https://static-docs.nocobase.com/v3/core/multi-portal/manage/actions.png)
+## `start(onStop)` で常駐ランタイムリソースを管理する
 
-### アンインストールと再インストール
+タイマー、購読、バックグラウンドリスナー、永続接続などの常駐リソースは、`portalCenterService.register(...)` の省略可能な `start(onStop)` コールバックで取得します。`register()` 内で直接バックグラウンド処理を開始してはいけません。
 
-1. インストール済みポータルの **…** メニューで**アンインストール**を選びます。
-2. 確認メッセージを読み、**アンインストール**を選びます。**キャンセル**を選ぶと現在の状態を維持します。
-3. 状態が**未インストール**になるまで待ちます。
+```ts
+// server/providers/portal-provider.ts
+import { ServiceProvider } from '@nocobase/service-provider';
+import type { AppPluginApplication } from '@nocobase/app-server/plugins';
+import { portalCenterServiceToken } from '@nocobase/app-plugin-multi-portal/server';
+import { portalFromPackage } from '@nocobase/app-plugin-multi-portal/shared';
+import manifest from '../../package.json' with { type: 'json' };
 
-![データと設定が保持されることを示すアンインストール確認画面](https://static-docs.nocobase.com/v3/core/multi-portal/manage/uninstall.png)
+export class PortalProvider extends ServiceProvider<AppPluginApplication> {
+  public readonly name = manifest.name;
 
-アンインストールすると入口が閉じ、実行中のリソースが停止します。**業務データ、設定、データベースタスクの実行履歴は保持され**、ソースやデータベースも残ります。URL を開くと未インストールの案内が表示されます。他のインストール済みポータルが依存している場合は、そのポータルを先にアンインストールしてください。
+  public override register(): void {
+    this.app.container.resolve(portalCenterServiceToken).register({
+      ...portalFromPackage(manifest),
+      defaultInstalled: false,
+      async start(onStop) {
+        let timer: ReturnType<typeof setInterval> | undefined;
+        let client: { close(): Promise<void> } | undefined;
 
-再び使うには **… → インストール**を選びます。アプリは実行履歴に基づいて未完了のタスクを処理し、既存データを引き継ぎます。
+        // 途中失敗でも確実に解放されるよう、リソース取得前に onStop を登録する
+        onStop(async () => {
+          if (timer) clearInterval(timer);
+          if (client) await client.close();
+        });
 
-### 状態を確認して失敗した操作を再試行する
-
-インストール、更新、アンインストール中のポータルは利用できません。状態が**失敗**の場合は、一覧の失敗段階とサーバーログを確認します。
-
-| 失敗した段階 | 確認事項 |
-| --- | --- |
-| 依存関係の確認に失敗 | 必要なポータルがインストール済みか。このポータルに依存するインストール済みポータルが残っていないか |
-| データベースの準備に失敗 | 接続、ドライバー、データベースアカウントの権限、マイグレーションや seed のエラー |
-| ポータルの起動または停止に失敗 | サービスのエラーと、リソースを起動・解放できるか |
-
-原因を解消して **… → 再試行**を選ぶと、接続ごとの実行履歴に基づいて元のインストールまたはアンインストールを再開します。複数接続では一部のみ完了することがあり、全体のロールバックは保証されません。回避策として状態や実行済みマイグレーションを書き換えたり、履歴を削除したりしないでください。
-
-ポータルが変更されたと表示されたら、再読み込みして最新状態を確認してから操作します。アプリの再起動時にも、開始済みで未完了の操作の復旧が試みられます。
-
-### アプリと合わせて更新・デプロイする
-
-ポータルコードはアプリと一緒にビルド、リリース、更新します。ポータル管理で個別にバージョンを選ぶ操作はありません。
-
-- **データベース更新**。インストール済みのポータルではアプリ起動時または `pnpm nocobase db apply` で新しいマイグレーションと seed が実行されます。未インストールのポータルはそのままです。起動時に実行する場合は対象接続のマイグレーションと seed の `autoRun` を有効にし、明示的な実行計画を使う場合は必要なタスクをすべて含めてください。
-- **デプロイアーカイブ**。`pnpm build --tar` でポータルをアプリと一緒にパッケージ化します。インポート時にパスやアイコンなどが検証され、不正な値はアップロードの段階で報告されます。
-- **ポータルの URL**。メンバーが保存したリンクを引き続き使えるよう、公開後は `nocobase.portal.key` を維持してください。
-- **過去のソース**。履歴の検証と再インストールに必要なため、アンインストール後もマイグレーションと seed のソースを残してください。
-
-リリース前にデータをバックアップし、更新手順を検証してください。詳しくは[ビルドとアップグレード](../app/build.md)を参照してください。
-
-## 旧版ポータルの移行
-
-### 移行が必要なポータルを確認する
-
-旧版ではアプリのレイアウトとルートがポータル用のシェルで置き換えられていました。各ポータルは `portal.ts` に情報を記述し、絶対パスのルートを使い、アプリのシェルでレイアウトを描画していました。移行期の版では `portal-routes.ts` をクライアントとサーバーで共有していました。現行版ではプラグインの独立したレイアウトを使い、ページは `client/routes.ts` に一度だけ宣言します。アプリ側で行うのはプラグインの登録だけです。
-
-次のいずれかに当てはまる場合は移行が必要です。
-
-- アプリに `client/layouts/portal-shell.tsx` がある、またはマイポータルがまだワークベンチ（`/workbench`）と表示される。
-- ポータルパッケージに `portal.ts` がある。
-- `client/routes.ts` に `/portals/<portal>/…` のような絶対パスがある。
-- パッケージに `portal-routes.ts` がある、`definePortalRoutes` に `components` を渡している、またはサーバーでの登録時に `routeManifest` を渡している。
-
-変更をコミットまたは退避して作業ツリーをクリーンにし、データベースをバックアップしてください。移行後も既存データは保持されます。
-
-### アプリを既定のレイアウトに戻す
-
-まずアプリ側を更新します。[既存アプリを最新の Enterprise に更新](create-and-register.md#既存のアプリでマルチポータルを有効にする)すると、マルチポータルが置き換えたファイルも復元されます。更新済みならこの節は省略できます。Enterprise 更新時には、新しいリリースの `node scripts/app-capability.mjs multi-portal --app . --from <previous-enterprise>` を個別に実行する方法もあります。他の機能の変更と合わせて同じファイルが復元されます。アプリの README の「Upgrade an application to a newer Enterprise version」を参照してください。
-
-マルチポータルプラグインだけを更新した場合は、付属の復元コマンドを使います。アプリのルートで変更内容をプレビューしてから適用します。
-
-```bash
-node node_modules/@nocobase/app-plugin-multi-portal/scripts/restore-default-layout.mjs
-node node_modules/@nocobase/app-plugin-multi-portal/scripts/restore-default-layout.mjs --apply
-pnpm install
-```
-
-コマンドはアプリの `presets/` を基に生成時の内容を特定し、完全に一致するファイルだけを復元します。
-
-- 翻訳 1 件や `README.MD`、`AGENTS.md` の 1 段落でも編集されていれば競合です。コマンドは対象と `presets/content/` 内の元ファイルのパスを表示し、何も書き込みません。編集内容を退避し、元の内容に戻して再実行してから、自分の変更を適用し直してください。
-- 対象ファイル自体がシンボリックリンクの場合や、リンクされたディレクトリ内にある場合も競合として扱われます。
-- `presets/` がない場合は、`--from <unpacked-enterprise-release>` でアプリの生成に使った Enterprise リリースの展開先を指定します。
-- マルチアプリも有効な場合、そのルートと開発ガイドは保持されます。
-
-復元後も `client/plugins.ts` と `server/plugins.ts` の登録を残し、アプリのチェックを実行します。
-
-### ポータルコードを移行する
-
-アプリ内の各ポータルで次の 4 つの手順を実行します。
-
-**ポータル情報を package.json に移す**
-
-`portal.ts` の情報をポータルパッケージの `package.json` に移します。
-
-```json
-{
-  "name": "@nocobase/app-portal-inventory",
-  "nocobase": {
-    "title": { "en-US": "Inventory", "zh-CN": "库存" },
-    "description": { "en-US": "Manage materials and stock", "zh-CN": "管理物料和库存" },
-    "portal": { "key": "inventory", "icon": "Warehouse", "tone": 1 }
+        client = await connectInventoryStream();
+        timer = setInterval(() => {
+          void syncStockSnapshots();
+        }, 60_000);
+      },
+    });
   }
 }
 ```
 
-- `nocobase.portal.locales` の名前と説明を `nocobase.title` と `nocobase.description` に移します。
-- 旧 URL の末尾が既定値（パッケージ名から `@nocobase/app-portal-` を除いた部分）と異なる場合は、その値を `nocobase.portal.key` に指定し、既存の URL を維持します。
-- `icon` と `tone` をコピーし、古い言語項目、`schemaVersion`、`modules` を削除します。
+- **リソース取得前に `onStop` を登録する**：`start()` 途中で例外が発生した場合、アンインストール時、およびサーバーのグレースフルシャットダウン時に、登録されたクリーンアップが後入れ先出し（LIFO）順で実行されます。
+- **`register()` に実行時副作用を置かない**：`register()` は未インストールを含む全ポータルの読み込み時に実行されます。`start(onStop)` に閉じ込めることで、インストール完了後にのみ開始し、アンインストール時に確実に停止できます。
 
-`portal.ts` の参照を更新します。サーバーでは `portalFromPackage(manifest)`、ページでは `usePortal()` を使います。`portal.ts`、`package.json` の `./portal` エクスポート、TypeScript 設定の個別参照を削除します。
+### マルチプロセス構成におけるロックとプロセス内リソースの境界
 
-実行済みの seed は変更しません。`portal.ts` をインポートする実行済み seed がある場合は、元のパスに互換ファイルを残します。新しい seed はマニフェストを直接読みます。
+- **プロセス間で共有される状態**：ライフサイクルロック（デフォルトデータベース上のロックテーブル）とインストール状態、マイグレーション履歴は同じデフォルト DB を共有する全プロセスで共有され、同時インストールや二重実行を防ぎます。
+- **プロセス単位のリソース境界**：`start(onStop)` が管理するのは、それが実行されたプロセス内のリソースだけです。複数レプリカや別ワーカープロセスで新規インストール済みポータルのプロセス内リスナーを有効にする必要がある場合は、ワーカーのデプロイや再起動フローと連携して起動を調整します。
 
-**definePortalRoutes に移行する**
+## ホストポリシー（`PortalPolicy`）とプログラムによるライフサイクル制御
 
-1. `client/routes.ts` で `definePortalRoutes({ manifest, layout, routes })` を使います。`/portals/<portal>` を除いて相対パスにし、各ページに `componentLoader`、メニューに表示するページには `navigation` も指定します。[ページルートを定義する](pages-and-layout.md#ページルートを定義する)を参照してください。
-2. `portal-routes.ts` があれば各ルートを `routes` に移します。`components` でページ名に対応させていたローダーを各ルートの `componentLoader` に移し、`portal-routes.ts` を削除します。
-3. サーバーでの登録は `register({ ...portalFromPackage(manifest), defaultInstalled: false })` のみにします。`routeManifest`、`modules`、`definePortalRouteManifest`、`@nocobase/app-plugin-multi-portal/shared/routes` のインポートを削除します。
-4. ページコンポーネントから外側の `<Layout>` を外し、ページの内容だけを描画します。
+サブスクリプション、ライセンス、課金状態などに応じてポータルの表示可否、インストール可否、管理操作可否をホスト側で制御したい場合は、`PortalPolicy` とプログラム用ライフサイクル API を使用します。
 
-既存ロールの権限を引き継ぐため、ルートの `name` または `group` の権限キーを維持します。
+### 読み取り専用の `PortalPolicy` を登録する
 
-- 以前 `module: 'reports'` を使っていたページや、名前と権限キーが異なるページでは、`group: 'reports'` のように以前のキーを `group` に指定します。
-- 個別に許可する子ページには `access: 'own'` を付けます。
-- 独自に設定していた `authz` は維持します。
+ホストアプリの `ServiceProvider.register()` 内（マルチポータルプラグインのサービス登録後、かつ DB タスク実行前）で `registerPolicy` を 1 回だけ呼び出します（重複登録はエラーになります。プロバイダー登録順は[サービスとコンテナ](../app/server/services-and-container.md)を参照）。
 
-**PortalLayout に移行する**
+```ts
+// ホストアプリの server/providers/portal-policy.ts
+import { ServiceProvider } from '@nocobase/service-provider';
+import type { AppPluginApplication } from '@nocobase/app-server/plugins';
+import {
+  portalCenterServiceToken,
+  type PortalPolicy,
+} from '@nocobase/app-plugin-multi-portal/server';
 
-`client/layout.tsx` で `@nocobase/app-plugin-multi-portal/client/layout` の `PortalLayout` を使います。
+const hostPortalPolicy: PortalPolicy = async ({ portal, connection }) => {
+  const state = await hostEntitlements.forPortal(connection, portal.id);
+  return {
+    entitled: state === 'active' || state === 'grace',
+    canInstall: state === 'active',
+    canManage: state === 'active',
+    canUninstall: state === 'active' && !isLockedByHost(portal.id),
+  };
+};
 
-```tsx
-<PortalLayout logo={<Logo title={title} />} switcher={<PortalSwitcher />} />
+export class HostPortalPolicyProvider extends ServiceProvider<AppPluginApplication> {
+  public readonly name = 'host-portal-policy';
+
+  public override register(): void {
+    this.app.container
+      .resolve(portalCenterServiceToken)
+      .registerPolicy(hostPortalPolicy);
+  }
+}
 ```
 
-メニューはルートの `navigation` から生成されるため、以前のメニュー配列は削除できます。複数ページで共通のラッパーはレイアウトに移します。言語ファイルにはページの文言だけを残し、ロゴにポータル名を表示するには `usePortalText()` を使います。その他のプロパティは[ナビゲーションとレイアウト](pages-and-layout.md#ナビゲーションとレイアウト)を参照してください。
+コールバックは**純粋な読み取り専用**に保ち、データベース起動フェーズでも動作するようにします。進行中のトランザクションと整合させるため、ホスト側の状態参照には必ず引数で渡された `connection` を使用してください。
 
-**リンクと API を更新する**
+| 判定フラグ | 既定値 | 効果 |
+| --- | --- | --- |
+| `entitled` | 必須 | 管理カタログおよびロールや API キー設定画面への表示可否を決定します。実際のメンバー利用にはインストール済み、`enabled !== false`、および権限付与も必要です |
+| `canInstall` | `entitled` と同じ | 管理 API、DB タスク、ホスト同期による**新規インストール**の許可を制御します（`entitled` が `true` のときのみ有効） |
+| `canManage` | `entitled` と同じ | インストール状態、有効または無効切替、ポータル設定への対話的な書き込みを制御します。対話的インストールには `canInstall` と `canManage` の両方が必要です |
+| `canUninstall` | 省略時は `canManage` に追従 | 明示的に `false` を返すと、他の管理更新が許可されていても対話的アンインストールを拒否します |
 
-- `/workbench` へのリンクを `/portals` に変更します。
-- `GET /api/portalCenter/workbench` の呼び出しを `GET /api/portalCenter/myPortals` に変更します。
-- `myPortals` はインストール済みでメンバーにアクセス権があるポータルを返します。`href`、`landing`、`modules` は含まれません。メンバー向けリンクには `useMyPortals()` が返す、その人が開ける `href` を使います。
-- `requireModule` を使っていた API は `requirePortalAccess` と業務操作の権限チェックに移行します。ページ権限だけで保護していた操作は、対象のロールと API キーに対応する業務操作を許可してから、API でその権限を確認します。
-- 既存の業務 API は元の URL のまま `requirePortalAccess` で確認できます。新しい API は[ポータル API を定義する](pages-and-layout.md#ポータル-api-を定義する)に従って `definePortalApiRoutes` で `/api/portals/<key>` 配下に追加します。既存 API を移す場合は呼び出し元の URL も更新してください。
+`PortalPolicy` を登録しない場合、アプリは既定のカタログとインストール動作を維持します。`/api/portals/<key>/*` ディスパッチャーやポータル認可サーフェスを含むすべてのサーバーエントリポイントが操作ごとにポリシーを再評価します（[権限と境界](permissions-and-isolation.md)および[サーバー拡張](extensions/server.md)）。
 
-### ロールの権限と動作を確認する
+### 猶予期間の読み取り専用制御と失効処理
 
-プラグイン更新時に `202611250001_portal_access_grants` が実行され、既存のページ権限を持つロールと API キーにポータルへのアクセス権が追加されます。従来のポータル全体への許可は維持され、キーの権限は所有者の範囲内です。**ロールと権限 → マルチポータル**で各ロールを確認します。
+契約満了前の「読み取り専用猶予期間」を適用する場合は、次の組み合わせを使います。
 
-- アクセスのスイッチと許可件数を移行前の設定と照合します。**x/y 件を許可**の分子は、上位ページの権限も考慮して少なくとも 1 ページを開ける権限項目数です。親が未許可の場合、個別に許可した子はチェックされたままですが、件数に含まれません。
-- 新しいページが意図せず許可されていないか確認します。
+- **猶予期間中**：`entitled: true`、`canInstall: false`、`canManage: false` を返します。権限を持つメンバーの閲覧と、ロール管理権限を持つ管理者による対象ポータルのロール編集は継続できます。新規インストールと対話的な管理変更は拒否されますが、既にインストール完了済みのポータルは再起動や `ensureInstalled` で復旧できます。あわせて、保護対象の業務書き込みコマンド（同等のバックグラウンド処理エントリを含む）のサーバー入口でホスト側の読み取り専用ルールを検証します。
+- **失効または取消後**：`entitled: false` を返します。ポータルは管理カタログとメンバー入口から即時に外れ、直接の業務 API 呼び出しも認可サーフェスとディスパッチャーで拒否されます。保存済みのロール権限と `enabled` 状態は保持されるため、更新後にライセンスを戻せばそのまま利用を再開できます。
 
-続いて各ポータルを確認します。
+### プログラムによるインストール同期、アクセス状態 API、初期 DB プリインストール
 
-- マイポータルと切り替えメニューから入れること、ナビゲーション、ヘッダーボタン、アカウントメニューが表示されることを確認します。
-- 旧 URL `/workbench` はマイポータルに転送され、ポータル自体は従来の URL で開けます。
-- 管理者、許可されたメンバー、権限のないメンバーでページと業務 API を確認し、移行前と比較します。
-- ポータルへのアクセスだけが許可され、開けるページがないメンバーは、ポータルに入れず、マイポータルにも表示されません。
+ホスト統合では次の 4 つの正規エントリを利用できます。
 
-最後にポータルとアプリのチェックを実行します。
+- **権限付与後のインストール同期**（`ensureInstalled`）：管理型ホストではポータルを `defaultInstalled: false` で登録します。ホスト側でライセンス付与をコミットしたあと、**トランザクションおよびライフサイクルロックの外側**から `await portals.ensureInstalled(portalId)` を呼び出します。内部で共有ライフサイクルロックを取得し、既にインストール済みならそのまま返し、未インストールなら資格検証、マイグレーション、シード、起動を実行します。戻り値の `status` と `errorStep` を確認し、原因解消後やロック競合時はそのまま再試行できます。
+- **プログラムからの有効または無効切替**（`setEnabled`）：`withLifecycleLock` を取得したうえで、DB トランザクション内から `portals.setEnabled(id, { enabled, revision }, tx, subject)` を呼び出します。
+
+```ts
+await portals.withLifecycleLock(() =>
+  connection.transaction((tx) =>
+    portals.setEnabled(
+      portalId,
+      { enabled: false, revision },
+      tx,
+      operatorUserId,
+    ),
+  ),
+);
+```
+
+- **アクセス状態管理 HTTP エンドポイント**：`PUT /api/portalCenter/portals/{id}/accessState`（`{id}` は `encodeURIComponent` でエンコード）に JSON ボディ `{ enabled, revision }` と `Idempotency-Key` ヘッダーを送ります。`multiPortal.management` の `install` アクションとホストの `canManage` 許可が必要です。冪等レシートはホストテンプレートが所有する `mutationReceipts` テーブルに保存されるため、そのマイグレーションを削除しないでください。無効化すると全メンバー、API キー、Agent のアクセスを遮断しつつ、インストール状態、稼働リソース、権限、業務データ、マイグレーション履歴を維持します。再同期しても保存済みの `enabled` 状態は上書きされません。
+- **スタンドアロン環境の新規 DB プリインストール**：新規データベースの初回初期化時に基本ポータル群をプリインストールしたい場合は、各ポータル定義を `defaultInstalled: false` のまま保ち、ホスト固有の初期化シード内で `seedPortalInstallation(context, portalId, true)` を呼び出します。既存 DB ではこの初期化シードは再実行されないため、将来のアップグレードで追加されたポータルは管理者が明示的にインストールするまで未インストールのまま保たれます（[シードとサンプルデータ](../app/database/seeds.md)）。
+
+## ポータルセンターのページと API をカスタマイズする（`plugin eject`）
+
+ホストアプリでポータルセンターの標準ページや管理エンドポイントを独自に調整したい場合は、`nocobase plugin eject` を使って必要なユニットだけを取り出し、残りの機能は `@nocobase/app-plugin-multi-portal` パッケージから継続取得できます（共通ルールは[ソースコードカスタマイズ](../plugins/delivery/source-customization.md)を参照）。
+
+まずマルチポータルプラグインが公開するイジェクト可能ユニットを確認します。
 
 ```bash
-pnpm --filter @nocobase/app-portal-inventory check
-pnpm build
+pnpm nocobase plugin eject multi-portal --list
+```
+
+クライアント側 3 ページ、サーバー側 5 オペレーションが宣言されています。
+
+| 対象 | イジェクト可能ユニットキー | 用途 |
+| --- | --- | --- |
+| クライアントページ | `myPortals` | メンバー向けのマイポータル一覧ページ |
+| クライアントページ | `workbenchRedirect` | 旧入口からマイポータルへの互換リダイレクトページ |
+| クライアントページ | `portalCatalog` | 管理者向けのシステム設定 › ポータル一覧ページ |
+| サーバー API | `portalsCatalogue` | 管理カタログ一覧の取得 |
+| サーバー API | `portalRoleModuleOptions` | ロールと API キー編集画面向けのポータル選択肢取得 |
+| サーバー API | `portalsListMyPortals` | ログイン中メンバーが利用可能な稼働中ポータル一覧の取得 |
+| サーバー API | `portalsInstallation` | ポータルのインストールまたはアンインストール |
+| サーバー API | `portalsUpdateAccessState` | ポータルの有効化または無効化 |
+
+たとえばマイポータル画面と対応 API を同時に取り出すには次を実行します。
+
+```bash
+pnpm nocobase plugin eject multi-portal myPortals portalsListMyPortals
+```
+
+取り出したファイルを編集する際は、アップグレード耐性を保つため次の 2 点を守ってください。
+
+- **内部実装を複製せず公開エクスポートを再利用する**：
+  - クライアントページでは `@nocobase/app-plugin-multi-portal/client/pages` の `MyPortalsView`、`useMyPortals`、`PortalCatalog`、`MY_PORTALS_PATH` を再利用します。
+  - サーバーエンドポイントでは `@nocobase/app-plugin-multi-portal/server/route-kit` の `portalCenterServiceToken`、`info`、`mutation`、`requirePermission`、`requestPortalLocale` およびスキーマ群（`ModuleOptionsQuery`、`PortalParams`、`enabledInput`、`installationInput`、`installationView`）を再利用します。
+- **公開契約を保ち整合性チェックを実行する**：ルートの HTTP メソッド、パス、`operationId`、認証と認可のガードを維持したまま編集し、完了後にチェックコマンドとテストを実行して検証します（[テスト](delivery/testing.md)）。
+
+```bash
+pnpm nocobase plugin eject --check
 ```

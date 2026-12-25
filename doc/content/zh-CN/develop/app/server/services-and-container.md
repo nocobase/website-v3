@@ -1,357 +1,293 @@
 ---
 title: 服务与容器
-description: 定义和注册可复用的服务，在 HTTP、应用命令和后台任务中调用，并处理权限策略、事务与生命周期。
+metaDescription: "在 NocoBase 3 服务端通过 ServiceToken、ServiceContainer 与 ServiceProvider 组织无状态业务服务，掌握应用真实启动与关闭阶段顺序、HTTP/CLI/后台任务入口调用方式，以及权限策略、事务和业务错误边界。"
 ---
 
-## 服务的职责
+服务端业务服务负责封装校验、数据读写、事务编排与领域规则，使 HTTP 路由、应用 CLI 命令与后台任务复用同一套实现。NocoBase 3 通过 `@nocobase/service-provider` 提供的轻量容器与生命周期注册表装配所有框架能力、插件服务与应用自定义服务。
 
-服务（Service）是封装可复用逻辑的类或对象，无需继承框架基类。例如，将订单确认和库存扣减放在订单服务中，HTTP 接口、应用命令和后台任务就能复用这些规则。简单查询或计算也可以保留为普通函数。
+## 服务职责与容器契约
 
-服务接收参数、执行业务操作并返回结果；调用入口负责认证、输入校验和响应格式；Provider 负责创建服务、注入依赖和管理资源。本例的服务通过参数取得当前用户的权限策略，不依赖 HTTP 请求上下文。
+### 服务设计边界与依赖注入
 
-示例 `order-services` 是一个仅含服务端的订单应用：确认订单时扣减库存，并在提交后记录日志。它使用真实认证、权限策略、数据库事务和任务执行器。源码和准备步骤见[示例源码与运行](#示例源码与运行)。
+把**可复用的业务规则**放进服务，把**传输层细节**留在入口：
 
-## 定义服务
+| 层级 | 负责什么 | 不负责什么 |
+| --- | --- | --- |
+| **入口层（路由 / CLI / 后台任务）** | 认证、解析请求参数或命令行选项、计算权限策略、格式化 HTTP 状态码或 CLI 输出 | 跨表业务校验、事务编排、直接操作数据库细节 |
+| **业务服务** | 读取与写入数据、校验领域状态、管理事务与 `afterCommit`、抛出带业务语义的领域错误 | 依赖 Hono `Context`、缓存单次请求状态、返回 HTTP `Response` |
 
-### 服务接口与实现
-
-在 `server/orders/service.ts` 中声明调用方需要的能力，再由 `DefaultOrderService` 实现：
-
-```ts
-export interface OrderService {
-  get(policy: RepositoryPolicy, orderId: string): Promise<OrderView>;
-  confirm(policies: ConfirmationPolicies, orderId: string): Promise<OrderView>;
-}
-```
-
-`get()` 读取一张可访问的订单，`confirm()` 确认订单并扣减库存。`RepositoryPolicy` 是数据库访问策略；`ConfirmationPolicies` 包含订单与商品各自的策略。两种方法都返回 `OrderView`，其中只有订单 ID、所有者、商品、数量和状态。完整类型与实现见[服务源码](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/service.ts)。
-
-`server/orders/` 是示例的目录约定，也可以使用 `server/services/`。这两个目录都不会被自动扫描，实际接入由导入和 Provider 列表决定。
-
-### 注入依赖与传入参数
-
-数据库和提交后的处理函数通过构造函数注入，订单 ID 和当前调用的权限策略通过方法传入。下面摘录构造函数和读取方法，`view()` 的字段转换见完整源码：
+服务类通过构造函数接收长期依赖（如 `DatabaseManager`、`Logging`），将每次调用变化的值（如当前操作者、权限策略 `RepositoryPolicy` 或外层事务连接）作为方法参数传入：
 
 ```ts
-export class DefaultOrderService implements OrderService {
+import type { DatabaseManager, RepositoryPolicy } from '@nocobase/db';
+
+export class OrderServiceError extends Error {
   constructor(
-    private readonly database: DatabaseManager,
-    private readonly onConfirmed: (order: OrderView) => void | Promise<void>,
-  ) {}
-
-  async get(policy: RepositoryPolicy, orderId: string): Promise<OrderView> {
-    const row = await this.database
-      .repository('orders')
-      .withPolicy(policy)
-      .findOne({ filter: { id: orderId } });
-    if (!row) throw new OrderError('ORDER_UNAVAILABLE');
-    return view(row);
+    readonly code: 'ORDER_NOT_FOUND' | 'ORDER_ALREADY_CONFIRMED',
+    message: string,
+  ) {
+    super(message);
+    this.name = 'OrderServiceError';
   }
-  // confirm() and view() are included in the complete source.
+}
+
+export class OrderService {
+  constructor(private readonly database: DatabaseManager) {}
+
+  async confirmOrder(
+    orderId: string,
+    actorId: string,
+    policy: RepositoryPolicy,
+  ) {
+    return this.database.transaction(async (tx) => {
+      const orders = tx.repository('orders').withPolicy(policy);
+      const order = await orders.findOne({ filter: { id: orderId } });
+      if (!order) {
+        throw new OrderServiceError('ORDER_NOT_FOUND', 'Order not found.');
+      }
+      if (order.status !== 'draft') {
+        throw new OrderServiceError(
+          'ORDER_ALREADY_CONFIRMED',
+          'Only draft orders can be confirmed.',
+        );
+      }
+      return orders.updateOne({
+        filter: { id: orderId },
+        values: { status: 'confirmed', confirmedBy: actorId },
+      });
+    });
+  }
 }
 ```
 
-同一个服务实例可以处理不同用户的请求，但每次调用使用各自的策略。运行示例后，以 Alice 读取自己的订单返回订单数据，读取 Bob 的订单则找不到可访问记录；对应验证在[服务集成测试](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/tests/orders.test.ts)。
+### ServiceToken 与容器方法
 
-## 注册服务
-
-### 定义服务 Token
-
-Token 是容器查找服务时使用的带类型标识。在 `server/providers/orders.ts` 中定义并导出它：
+使用 `createServiceToken<T>(name)` 创建强类型标识，在容器注册与解析时保持类型安全：
 
 ```ts
 import { createServiceToken } from '@nocobase/service-provider';
-import type { OrderService } from '../orders/service.js';
+import type { OrderService } from './order-service.js';
 
-export const orderServiceToken = createServiceToken<OrderService>(
-  'order-services/orders',
-);
+export const orderServiceToken =
+  createServiceToken<OrderService>('app/order-service');
 ```
 
-调用方导入同一个 Token。容器按对象身份匹配，重新调用 `createServiceToken()` 即使使用相同名称，也会得到另一个标识。
+`ServiceContainer` 提供 5 个核心方法，覆盖全部注册与解析场景：
 
-### 在 Provider 中注册服务
+| 方法 | 说明 |
+| --- | --- |
+| `instance(token, value)` | 注册已创建好的常量或实例对象，不做延迟构造 |
+| `singleton(token, factory)` | 注册惰性单例工厂（工厂必须**同步**，首次 `resolve` 时创建并缓存） |
+| `has(token)` | 判断该 Token 是否已在容器中注册 |
+| `resolve(token)` | 解析已注册服务；未注册或存在循环依赖时直接抛错 |
+| `resolveIfCreated(token)` | 仅返回已实例化的单例（或 `instance`），未创建时返回 `undefined` 而**不触发构造** |
 
-在同一文件中，通过 `register()` 将 Token 与服务的创建方式绑定。下面沿用上面的 `orderServiceToken`，省略权限初始化的 `boot()`；完整代码见 [OrdersProvider](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/providers/orders.ts)。
+容器的几个关键约束：
+
+- **按对象引用查找**：容器内部以 `token` 对象本身为 `Map` 键，而不是按 `name` 字符串查找；跨模块必须导入同一个 `token` 常量（不可重复 `createServiceToken('同名')`）。
+- **禁止覆盖与无请求作用域**：重复注册同一个 `token` 会直接抛错；容器不提供 `transient` 或请求级作用域，请求上下文一律通过方法参数传递。
+- **循环依赖与失败缓存**：出现循环依赖时抛出完整调用链；若 `singleton` 工厂抛错，该绑定会停留在失败状态并持续重抛缓存的异常，不会重复构造。
+
+## Provider 注册与应用装配
+
+### 编写 ServiceProvider
+
+继承 `ServiceProvider<Application>`，在同步的 `register()` 中登记服务，在异步生命周期钩子中执行初始化与清理：
 
 ```ts
 import type { Application } from '@nocobase/app-server/application';
-import { loggingToken } from '@nocobase/app-server/logging';
 import { databaseManagerToken } from '@nocobase/db';
 import { ServiceProvider } from '@nocobase/service-provider';
-import { DefaultOrderService } from '../orders/service.js';
+import { OrderService } from '../services/order-service.js';
+import { orderServiceToken } from '../services/tokens.js';
 
 export default class OrdersProvider extends ServiceProvider<Application> {
-  readonly name = 'order-services/orders';
+  readonly name = 'app/orders';
+
   override register(): void {
     this.app.container.singleton(
       orderServiceToken,
-      (resolver) =>
-        new DefaultOrderService(
-          resolver.resolve(databaseManagerToken),
-          (order) =>
-            resolver
-              .resolve(loggingToken)
-              .getLogger('orders')
-              .info({ orderId: order.id }, 'Order confirmed'),
-        ),
+      (container) => new OrderService(container.resolve(databaseManagerToken)),
     );
+  }
+
+  override async boot(): Promise<void> {
+    // 依赖数据库连接或配置存储的初始化放在 boot()
+  }
+
+  override async shutdown(): Promise<void> {
+    // 清理资源时使用 resolveIfCreated，避免在关闭阶段反向触发未创建服务的构造
+    const service = this.app.container.resolveIfCreated(orderServiceToken);
+    if (!service) return;
   }
 }
 ```
 
-`singleton()` 注册同步创建函数，首次获取服务时才执行，之后在同一个应用容器中复用实例。函数通过 `resolver.resolve()` 获取数据库和日志依赖，再传给服务；这里的日志回调由服务在事务提交后调用。
+- 每个 Provider 的 `name` 在同一应用中必须唯一，否则 `addServiceProvider()` 会抛错。
+- `app.addServiceProvider(ProviderClass, ...args)` 支持向构造函数传递额外参数；静态属性 `requiredConfigSections` 可声明该 Provider 依赖的配置段。
+- 如需挂载自定义非 `/ws` WebSocket 路径，可在默认 WebSocket 模式下解析 `@nocobase/app-server/application` 导出的 `webSocketRegistryToken`。
 
-异步初始化放在 Provider 的生命周期方法中，不在创建函数中返回 Promise。其他注册方式见[服务容器与依赖注入](../../framework/dependency-injection.md)。
+### 默认模板装配与加载顺序
 
-### 将 Provider 接入应用
+默认应用模板将服务端装配拆为三个清晰层级：
+
+1. **`server/app.ts`**：通过 `createAppFromRuntime(runtime)` 构造 `Application`。框架构造器先自动注册核心配置、路由、发信与默认实时通信 Provider；`app.ts` 接着注册 12 个基础框架 Provider（数据库、多语言、日志、缓存、ID 生成器、密钥、会话、文件驱动、队列、后台任务、消息代理与运行时模块）、HTTP 中间件、`/api/healthz`，再调用 `app.addRuntimeContributions(runtime)` 接入业务代码，最后挂载 SPA 兜底路由与 `AuditProvider`。
+2. **`server/runtime.ts`**：通过 `defineAppRuntime({ deploymentRootDir, createAppConfig, defaultConfigs, plugins, serviceProviders, routes, apiRouteOverrides, locales })` 汇总应用配置、插件、Provider、路由和服务端文案。
+3. **`server/providers/index.ts`**：导出应用自有 Provider 数组。默认模板已包含 `SubmissionProvider`、`ConversationSharingProvider` 与 `TestDataProvider`；新增业务 Provider 时追加到该数组，保留默认项：
 
 ```ts
-// server/providers/index.ts
+import type { ApplicationServiceProviderConstructor } from '@nocobase/app-server/application';
+import ConversationSharingProvider from './conversation-sharing.js';
 import OrdersProvider from './orders.js';
-import OrderJobsProvider from './order-jobs.js';
+import SubmissionProvider from './submission.js';
+import TestDataProvider from './test-data.js';
 
-export default [OrdersProvider, OrderJobsProvider];
+const serviceProviders: readonly ApplicationServiceProviderConstructor[] = [
+  SubmissionProvider,
+  ConversationSharingProvider,
+  TestDataProvider,
+  OrdersProvider,
+];
+
+export default serviceProviders;
 ```
 
-[server/runtime.ts](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/runtime.ts) 把这个数组传给 `defineAppRuntime({ serviceProviders, ... })`，应用组装时再加载它。仅创建 Provider 文件不会注册服务。
+`addRuntimeContributions()` 总是先注册 `plugins` 中的服务提供者，再注册应用自有的 `serviceProviders`，因此应用 Provider 在 `boot()` 和 `start()` 中可以安全解析官方插件导出的 Token。
 
-在已有默认模板应用中，向原列表追加自己的 Provider。保留模板已有的 `SubmissionProvider` 等配置；示例是单独组装的服务端应用，其完整列表不能替换默认模板的列表。
+## 应用生命周期与资源释放
 
-## 调用服务
+### 启动阶段顺序与路由挂载时机
 
-在应用已注册 Provider 后，通过应用容器获取服务。`server/routes/orders.ts` 导入同一个 Token，在 `defineApiRoutes()` 的回调中使用框架传入的 `app`：
+调用 `await app.start()`（或在首次 `app.fetch()` / WebSocket 升级触发惰性启动）时，应用按以下严格顺序推进：
+
+1. **配置预校验与实例锁**：先校验不依赖配置存储的规则（失败抛 `AppConfigInvalidError`），并在存在 `drive` 或 `database` 配置段时获取应用存储锁。
+2. **`register()`**：同步执行全部 Provider 的 `register()`，完成服务 Token 绑定并注册实时通信 `/ws` 路由。此时不要发起数据库查询或网络 I/O。
+3. **数据库优先启动与配置存储挂载**：优先执行 `DatabaseProvider.boot()`，随即挂载数据库配置存储（完成全量配置校验）并执行 `registerLocales()` 固化多语言资源，然后才运行其余所有 Provider 的 `boot()`。
+4. **挂载 HTTP 路由（`registerRoutes()`）**：在全部 `boot()` 之后、**`start()` 之前**执行。路由工厂可以安全解析在 `register()` 和 `boot()` 阶段准备好的服务，但**不能**假定 `start()` 才初始化的资源（如后台队列 `setup()`、并发锁管理器）在挂载路由时已经就绪——这类资源应在请求处理器运行时解析或使用。
+5. **`start()`**：启动后台执行器、队列消费、定时调度、并发锁后端等运行时工作组件。
+6. **`ready()`**：全部服务已就绪，适合执行依赖启动后状态的钩子（例如首次获取并发锁管理器或发出就绪信号）。
+7. **示例数据构建（`buildSampleData()`）**：在所有 Provider `ready()` 之后按需运行通过 `sampleDataToken` 注册的示例数据构建器。
+
+更多框架启动底层细节见 [启动生命周期](../../framework/startup-lifecycle.md) 与 [依赖注入](../../framework/dependency-injection.md)。
+
+### 优雅关闭与失败回滚
+
+- **倒序关闭**：`app.shutdown()` 按注册的**逆序**调用所有已进入过 `register()` 及后续阶段的 Provider 的 `shutdown()`（包括中途只完成了 `register()` 或 `boot()` 的 Provider）。
+- **启动失败自动回滚**：若 `boot()`、`start()` 或 `ready()` 任意一步抛错，注册表会自动对所有已触达的 Provider 倒序执行 `shutdown()`（关闭再抛错时合并为 `AggregateError`）；而 `register()` 阶段抛错不会触发 `shutdown()`。
+- **编写幂等的 `shutdown()`**：关闭代码必须容忍服务尚未初始化或被重复调用，一律通过 `container.resolveIfCreated(token)` 获取待释放资源，避免在停机时反向触发惰性工厂创建新连接。
+
+## 从不同入口调用服务
+
+### 从 HTTP 路由调用
+
+HTTP 路由负责认证、授权、参数校验、调用服务并把领域错误映射为标准 `ApiError`（路由完整规范见 [路由](routes.md) 与 [授权](authorization.md)）：
 
 ```ts
-import { orderServiceToken } from '../providers/orders.js';
+import type { Application } from '@nocobase/app-server/application';
+import {
+  authenticationToken,
+  credentialRouteSecurity,
+  type AuthEnv,
+} from '@nocobase/app-plugin-authentication/server';
+import {
+  authorizationToken,
+  type AuthorizationEnv,
+} from '@nocobase/app-plugin-authorization/server';
+import {
+  ApiError,
+  apiErrorResponses,
+  cliRoute,
+  dataResponse,
+  defineApiRoutes,
+  describeRoute,
+} from '@nocobase/app-server/router';
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { ORDERS_CONFIRM } from '../../shared/access.js';
+import { OrderServiceError } from '../services/order-service.js';
+import { orderServiceToken } from '../services/tokens.js';
 
-// Inside the defineApiRoutes() callback.
-const service = app.container.resolve(orderServiceToken);
-```
+export const orderRoutes = defineApiRoutes<Application>((app) => {
+  const auth = app.container.resolve(authenticationToken);
+  const authz = app.container.resolve(authorizationToken);
+  const orders = app.container.resolve(orderServiceToken);
+  const router = new Hono<AuthEnv & AuthorizationEnv>();
 
-同一个应用容器中的多次 `resolve()` 返回同一个订单服务实例。命令或独立工作进程会创建自己的应用与服务实例。
+  router.post(
+    '/orders/:id/confirm',
+    auth.required({ scopedKeys: true }),
+    authz.guard(ORDERS_CONFIRM),
+    describeRoute({
+      tags: ['Orders'],
+      operationId: 'confirmOrder',
+      summary: 'Confirm an order',
+      security: credentialRouteSecurity,
+      ...cliRoute({ action: 'orders/confirm' }),
+      responses: {
+        200: dataResponse(z.object({ id: z.string(), status: z.string() })),
+        ...apiErrorResponses,
+      },
+    }),
+    async (c) => {
+      const { user } = c.get('auth')!;
+      const policy = await c.var.authz.policy(ORDERS_CONFIRM);
+      try {
+        const result = await orders.confirmOrder(
+          c.req.param('id'),
+          user.id,
+          policy,
+        );
+        return c.json({ data: result });
+      } catch (error) {
+        if (error instanceof OrderServiceError) {
+          throw new ApiError({
+            status:
+              error.code === 'ORDER_NOT_FOUND'
+                ? 'NOT_FOUND'
+                : 'FAILED_PRECONDITION',
+            reason: error.code,
+            domain: 'orders',
+            message: error.message,
+          });
+        }
+        throw error;
+      }
+    },
+  );
 
-未注册的 Token、重复注册和循环依赖都会报错。单例创建函数抛错后，后续获取仍会抛出该错误，不会自动重试创建。
-
-### 从 HTTP 接口调用
-
-路由先完成认证、授权和输入校验，再调用服务。以下是[确认接口](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/routes/orders.ts)的处理部分；完整文件还包含 `auth.required()`、`authz.middleware()`、`apiValidator()` 与 API 文档声明：
-
-```ts
-const policies = await authorizeOrder(c.get('authz'), 'confirm');
-return c.json({
-  data: await service.confirm(policies, c.req.valid('param').id),
+  return router;
 });
 ```
-
-在运行中的示例上执行 `pnpm demo`，会登录普通用户并请求 `POST /main/api/orders/:id/confirm`。自己的订单确认成功后返回 `200` 和 `data.status: "confirmed"`；只读用户得到 `403`，访问其他人的订单得到 `404`。请求与预期响应见[演示脚本](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/scripts/demo.ts)。路由声明方式见[HTTP 路由与接口](routes.md)。
 
 ### 从应用命令调用
 
-命令通过 `AppCommand.withApp()` 使用应用，并在回调内显式启动所需生命周期。[确认命令](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/cli/commands/orders/confirm.ts)的核心调用如下，错误转换见完整源码：
+应用 CLI 命令（见 [应用命令](../cli/app-commands.md)）通过 `this.withApp()` 创建应用实例并在结束或抛错时自动执行 `shutdown()`。按命令实际需要选择启动级别：
+
+- 仅需静态解析已注册配置或纯内存服务时，调用 `app.registerProviders()` 即可，不必启动数据库与后台执行器；
+- 需要读写数据库或调用完整运行时服务时，调用 `await app.start()`：
 
 ```ts
-const result = await this.withApp(async ({ app }) => {
+await this.withApp(async (app) => {
   await app.start();
-  return confirmFromCommand(app, args.actorId, args.orderId);
+  const orders = app.container.resolve(orderServiceToken);
+  await orders.confirmOrder(orderId, 'cli-operator', fullSystemPolicy);
 });
 ```
-
-`withApp()` 负责创建应用并在结束时清理，不会自动启动 Provider。本例的授权能力在 `boot()` 声明，因此先调用 `app.start()`，再由 `confirmFromCommand()` 检查执行用户、获取权限并调用服务：
-
-```ts
-const policies = await authorizeOrder(
-  await actorContext(app, actorId),
-  'confirm',
-);
-return app.container.resolve(orderServiceToken).confirm(policies, orderId);
-```
-
-在示例目录执行 `pnpm confirm <actorId> <orderId> --json`，成功时返回 `ok: true` 和 `result.status: "confirmed"`。参数取自准备步骤生成的 `storage/demo.json`。本地操作人员显式选择已有用户，[调用适配器](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/cli/confirm.ts)检查账户并重新取得权限，不使用管理员身份绕过范围。命令规范见[应用命令](../cli/app-commands.md)。
 
 ### 从后台任务调用
 
-任务的 payload 只携带 JSON 数据。不要放入数据库连接、服务对象或整个请求上下文；执行器会根据 payload 创建新任务实例。服务依赖可以由 Provider 通过闭包接入：
+后台任务在无 HTTP 请求的上下文中运行，通常在 Provider 的 `boot()`/`start()` 中通过 `jobExecutorServiceToken`（见 [后台任务](jobs.md)）把已解析的业务服务注入到任务类或定时处理函数中。若任务需要按特定身份执行受权限约束的操作，必须显式调用 `authz.for(identity)` 并传入 `subjects`（详见 [授权](authorization.md)）。
 
-```ts
-import { Job } from '@nocobase/jobs';
-import type { Application } from '@nocobase/app-server/application';
-import type { OrderService } from './service.js';
-import { authorizeOrder } from './permissions.js';
-import { actorContext } from './actor.js';
-export function createConfirmOrderJob(app: Application, service: OrderService) {
-  return class ConfirmOrderJob extends Job<{
-    orderId: string;
-    actorId: string;
-  }> {
-    static readonly jobName = 'orders.confirm';
-    async execute(): Promise<void> {
-      const context = await actorContext(app, this.payload.actorId);
-      const policies = await authorizeOrder(context, 'confirm');
-      await service.confirm(policies, this.payload.orderId);
-    }
-  };
-}
-```
+## 权限策略、事务与业务错误
 
-[任务 Provider](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/providers/order-jobs.ts)在 `start()` 中获取服务，传入这个工厂：
+- **显式传递权限策略**：面向用户请求的方法应接收由入口计算好的 `RepositoryPolicy`（或策略映射），在内部用 `tx.repository(name).withPolicy(policy)` 执行读写，避免服务隐式绕过行级与字段级约束。
+- **事务与提交后动作**：多步写入放在 `database.transaction(async (tx) => ...)` 中，回调内全部使用 `tx` 而非外层 `database`；需要在提交后发送实时信号或清理缓存时使用 `tx.afterCommit(...)`（注意不可在事务结束后再调用 `afterCommit()`），详见 [事务](../database/transactions.md) 与 [数据变更事件](../database/events.md)。
+- **领域错误与传输解耦**：服务层抛出带有稳定错误码的领域异常（如 `OrderServiceError`），不在服务中拼装 HTTP 状态码或响应体，让 HTTP 路由将其转换为 `ApiError`、CLI 命令转换为退出码、后台任务据此决定重试或失败。
 
-```ts
-const ConfirmOrderJob = createConfirmOrderJob(
-  this.app,
-  this.app.container.resolve(orderServiceToken),
-);
-this.executor = this.app.container
-  .resolve(jobExecutorServiceToken)
-  .getJobExecutor('order-services');
-this.executor.registerJob(ConfirmOrderJob);
-await this.executor.setup();
-```
+## 验证与测试
 
-先注册任务类，再启动执行器。上面的片段省略了 Provider 的导入和投递入口，完整文件中 `jobExecutorServiceToken` 来自 `@nocobase/app-server/jobs`。任务实现见 [job.ts](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/job.ts)。
+使用真实应用容器或隔离测试数据库验证服务与生命周期（测试框架见 [测试](../testing.md)）：
 
-HTTP 投递入口只从已认证上下文取 `actorId`，任务执行时再次检查账户与权限。示例只使用直接分配给用户的角色；如果业务依赖团队等成员关系，还需在非 HTTP 入口解析可信的成员身份。
-
-`pnpm demo` 也会调用 `POST /main/api/orders/:id/confirmAsync`，得到 `202` 和 `jobId`，随后查询订单直到状态变为 `confirmed`。受理回执不代表任务已完成。更多执行器配置见[后台任务与定时执行](jobs.md)。
-
-## 管理生命周期
-
-### 初始化与启动
-
-| 阶段 | 示例中的用途 |
-| --- | --- |
-| `register()` | 注册订单服务的创建函数 |
-| `boot()` | 声明业务操作和数据范围 |
-| `start()` | 注册 Job 类并启动执行器，发布可用的投递入口 |
-| `ready()` | 需要等待所有 Provider 完成启动后的工作；本例无需覆盖 |
-| `shutdown()` | 关闭本 Provider 使用的执行器 |
-
-框架按阶段运行 Provider，而非让一个 Provider 执行完所有阶段后再处理下一个。`boot()` 开始时其他 Provider 已完成注册，但不代表它们都已完成初始化。关闭按 Provider 的相反顺序进行。详细约定见 [ServiceProvider](../../framework/dependency-injection.md)。
-
-### 隔离请求状态与释放资源
-
-单例可以共享应用级依赖，但不要在字段中保存当前用户、权限策略、请求参数或事务连接。示例通过参数传递这些状态；同一个服务处理 Alice 和 Bob 时，数据范围仍各自独立。
-
-[任务 Provider](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/providers/order-jobs.ts)保存自己使用的执行器，并在关闭时等待它结束：
-
-```ts
-override async shutdown(): Promise<void> {
-  await this.executor?.shutdown();
-}
-```
-
-停止 HTTP 服务或应用命令执行结束时，Provider 会等待执行器关闭。只释放由当前 Provider 管理的资源；应用数据库由其自身的 Provider 管理，订单服务不应关闭它。
-
-## 处理权限、事务与错误
-
-### 传入权限策略
-
-示例声明 `orders.read` 和 `orders.confirm` 两个操作。确认需要读取与更新订单、读取与更新库存，两类数据分别产生策略。[authorizeOrder()](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/permissions.ts)从可信授权结果取得策略，服务再通过 `withPolicy()` 绑定到相应 Repository：
-
-```ts
-// Inside the service's transaction callback.
-const orders = connection.repository('orders').withPolicy(policies.orders);
-const products = connection.repository('products').withPolicy(policies.products);
-```
-
-`orders.owned` 数据范围使用当前用户 ID 过滤 `ownerId`；Alice 和 Bob 分别只能操作自己的订单。Robin 只有读取操作。角色及演示数据由[准备脚本](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/scripts/fixtures.ts)创建，不给所有已登录用户统一赋予业务权限。
-
-不能接收客户端提交的 `RepositoryPolicy`，也不能用订单策略代替商品策略。重新取得 Repository 时不会自动继承已有策略，包括事务回调内的 Repository。权限声明与授权机制见[认证、权限与数据范围](authorization.md)。
-
-### 管理事务与提交后操作
-
-将需要共同成功或回滚的操作放在服务方法的同一个事务中。下面摘录 `DefaultOrderService.confirm()` 的事务边界，省略订单读取、状态检查和库存更新；这些步骤的完整实现见[服务源码](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/service.ts)。
-
-```ts
-return this.database.transaction(async (connection) => {
-  const orders = connection.repository('orders').withPolicy(policies.orders);
-  const products = connection.repository('products').withPolicy(policies.products);
-
-  // ... Read the order, check its state and update it together with stock.
-  const result = { ...order, status: 'confirmed' };
-  connection.afterCommit(() => this.onConfirmed(result));
-  return result;
-});
-```
-
-读取订单、更新状态和扣减库存都使用事务回调里的连接。库存不足时抛错，前面的订单状态更新也会回滚。不要在回调中混用从外部数据库取得的 Repository。
-
-示例通过条件更新检查订单仍为 `draft`、库存仍等于刚读到的值，防止并发写入覆盖。已确认的订单直接返回，不再次扣库存；冲突后需重新读取状态再决定是否重试。事务和并发控制见[事务与数据一致性](../database/transactions.md)。
-
-在示例中，99 件商品的订单确认失败后仍是 `draft`，库存也保持不变；[集成测试](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/tests/orders.test.ts)还检查了两个确认请求重叠时不会重复扣库存。
-
-`afterCommit()` 回调在最外层事务提交后执行，事务回滚时丢弃。在事务内注册的回调完成后，`transaction()` 才返回。示例通过它调用注入的日志回调，记录 `Order confirmed`。
-
-回调失败不能撤销已提交的数据，也不会因此让事务 Promise 失败。错误交给 `onTransactionCallbackError`，未配置时产生警告。回调执行时原事务已结束，后续数据库写入应使用根连接或新事务。嵌套与回调规则见[事务机制](../database/repositories.md)。
-
-运行 `pnpm test -t post-commit` 可复现回调抛错：订单仍然确认成功，再次确认也不会重放回调。需要可靠投递时，应将待投递记录与业务变更一起持久化，并实现重试与恢复；`afterCommit()` 本身不提供这一保证。
-
-当订单需要按声明的阶段推进，并持久化提交后的工作及其重试结果时，可接入[工作流](state-machine.md)。受工作流管理的状态通过其流转入口更新，不再沿用本例直接更新状态的方式。
-
-### 返回结果与处理业务错误
-
-服务成功时返回 `OrderView`，失败时抛出业务错误，不在服务内设置 HTTP 状态。示例的 `OrderError` 为调用方提供稳定的错误代码：
-
-```ts
-export class OrderError extends Error {
-  constructor(
-    public readonly code:
-      'ORDER_UNAVAILABLE' | 'OUT_OF_STOCK' | 'ORDER_CONFLICT',
-  ) {
-    super(code);
-  }
-}
-```
-
-HTTP 入口把 `ORDER_UNAVAILABLE` 转换为 404，把库存不足和状态冲突转换为 409；命令入口转换为 `CommandError`；后台任务让执行器记录失败。Repository 的其他异常继续向外抛出。错误定义见[服务源码](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/service.ts)，响应转换见[路由源码](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/routes/orders.ts)。
-
-## 示例源码与运行
-
-### 安装与启动
-
-[完整示例与 README](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/README.md)提供文件对应关系和详细操作。示例要求 Node.js 24、pnpm 11.11.0，并锁定已发布的依赖；其中 `@nocobase/app-server` 为 `3.0.0-beta.4`，`@nocobase/db` 为 `1.0.0-beta.23`，`@nocobase/service-provider` 为 `0.0.2-beta.2`。
-
-```sh
-git clone https://github.com/nocobase/docs-examples-v3.git
-cd docs-examples-v3
-git checkout 89d899c436563335529aba9b75fbc12b5dc0db34
-cd apps/order-services
-npm pkg set packageManager=pnpm@11.11.0
-pnpm install --frozen-lockfile
-pnpm setup
-pnpm start
-```
-
-`pnpm setup` 生成本地配置、普通用户和演示订单，凭据与订单 ID 写入未纳入 Git 的 `storage/demo.json`。已有配置和演示数据不会被覆盖。默认请求地址为 `http://localhost:13210/main/api`；改用其他主机时，为服务端与演示脚本设置相同的 `APP_PUBLIC_ORIGIN`。
-
-示例采用 SQLite 和 memory 任务适配器，它们是已验证的本地配置，不是使用服务的通用前提。其他数据库、Redis 执行器和外部消息投递未在此示例中验证。
-
-### 操作与验证
-
-在另一个终端进入 `apps/order-services`，运行接口与后台任务演示：
-
-```sh
-pnpm demo
-```
-
-脚本登录演示用户，依次输出确认成功、重复确认、库存不足、越权访问和后台任务的响应。最后一次查询应显示后台任务的订单状态为 `confirmed`。首次成功确认时，服务端日志会记录 `Order confirmed`；重复确认不再扣库存或重复记录该日志。
-
-memory 任务适配器按单进程使用。先停止 HTTP 服务，再用 `storage/demo.json` 中的 `buyer.id` 和 `orders.cli` 分别替换以下参数：
-
-```sh
-pnpm confirm <actorId> <orderId> --json
-```
-
-成功时返回 `ok: true` 和 `result.status: "confirmed"`。换成 `reader.id` 与 `orders.reader` 则会被拒绝，命令以非零状态退出。
-
-运行静态检查、集成测试和编译：
-
-```sh
-pnpm typecheck
-pnpm test
-pnpm build
-```
-
-[集成测试](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/tests/orders.test.ts)使用真实应用与隔离数据库，验证重复及并发确认、事务回滚、用户数据隔离、命令与后台任务调用，以及执行任务时撤销权限或禁用账户后的拒绝行为。提交后回调失败的测试会产生警告，同时确认订单已保存且回调不会重放。
-
-`pnpm build` 编译这个服务端示例，不生成部署归档。示例没有浏览器页面，执行入口与结果均通过接口、命令及日志观察。
+- **容器与生命周期**：验证 Provider 重复注册被拒、`boot()` 失败能触发已启动 Provider 倒序 `shutdown()`、以及在未曾调用 `resolve()` 时执行 `shutdown()` 不会触发惰性工厂。
+- **路由挂载时机**：运行 `app.fetch()` 确认路由工厂没有在挂载阶段误访问 `start()` 才就绪的组件。
+- **业务边界**：分别用正常策略、越权策略与非法状态测试服务方法，确认领域错误与事务回滚符合预期。

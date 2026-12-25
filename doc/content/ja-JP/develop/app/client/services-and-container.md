@@ -1,355 +1,237 @@
 ---
 title: サービスとコンテナ
-metaDescription: NocoBase のクライアントのサービスを登録して利用し、API Client を注入し、共有の状態を購読し、キャンセルと後片付けを管理します。
+metaDescription: "NocoBase 3 クライアントでのサービスコンテナ Token 登録・ServiceProvider 実装・共有状態購読・app.config.get と app.config.public.get の境界、5 段階起動ライフサイクルと 3 層 React Providers 制約を解説します。"
 ---
 
-クライアントのサービスは、コンポーネントやページをまたいで操作を共有したり、状態の変化を調整したり、アプリレベルのリソースを管理したりします。業務操作をまとめることも、キャッシュや通知などの汎用的な機能を提供することもできます。ServiceProvider がそれらをアプリのコンテナに登録します。
+クライアントサービスは、React コンポーネントツリーに依存せずに複数ページ間で業務操作や共有状態、アプリ単位の長期リソースを管理する仕組みです。`ServiceProvider` が `ClientApplication` の DI コンテナへサービスを登録し、画面側は React Hook 経由で取得します。
 
-製品カタログの例では、名前の変更をサービスに切り出しています。エディターがそれを呼び出し、一覧は変更の通知を受けて再読み込みし、2 つのカウンターが同じ状態を購読します。既定のテンプレート `1.0.0-beta.85` とその shadcn コンポーネントを使います。[ソースを取得して実行する](#サンプルのソースとセットアップ)。
+コンテナ設計と起動モデルのフレームワーク仕様は [依存性注入とサービスコンテナ](../../framework/dependency-injection.md) および [起動とライフサイクル](../../framework/startup-lifecycle.md) を参照してください。
 
-## クライアントのサービスが役立つとき
+## 適用場面と組み込みサービストークン
 
-独立した計算や書式化には通常の関数を、フォームの下書きや読み込み状態にはコンポーネントの状態や独自のフックを使います。React Context を使えば、コンポーネントツリー内でコンテキストを共有できます。複数のページで操作を再利用する、変更を調整する、独自のライフサイクルを持つリソースを共有する、といった場合にクライアントのサービスを検討します。
+次のいずれかに当てはまる場合は、個別のコンポーネント状態や React Context ではなくクライアントサービスとして切り出します。
 
-クライアントのサービスは、サーバーの業務ルールの代わりにはなりません。権限、データ範囲、トランザクション、最終的な検証は、引き続きサーバーに属します。基本的な API の呼び出しについては [データのリクエストと状態管理](api-requests.md) を参照してください。
+- 複数ページで同一の状態・キャッシュ・購読源（リアルタイム接続状態、認可スナップショット、グローバル Toast など）を共有したい。
+- 起動時に `apiClientToken`・`realtimeClientToken` やプラグインサービスを注入し、起動ロールバックやテスト終了時にまとめて解放したい。
+- 画面コンポーネントだけでなく、他プラグインの `ServiceProvider` からも参照したい。
 
-## サービスを実装して登録する
+起動時に自動登録される主な組み込みトークンは次のとおりです。
 
-### 操作と変更の通知をまとめる
+| サービストークン | 提供元パッケージ | 登録プロバイダー | 責務 |
+| --- | --- | --- | --- |
+| `apiClientToken` | `@nocobase/app-client` | `CoreClientServiceProvider` | HTTP・Repository クライアントシングルトン（`Accept-Language` を自動付与） |
+| `realtimeClientToken` | `@nocobase/app-client` | `CoreClientServiceProvider` | 遅延接続の WebSocket リアルタイムクライアント（`shutdown()` で自動終了） |
+| `toasterToken` | `@nocobase/app-client` | 既定テンプレート `DefaultClientServiceProvider` | グローバル Toast サービス（`show` / `close`） |
+| `authenticationClientToken` | `@nocobase/app-plugin-authentication/client` | 認証クライアントプラグイン | Better Auth ブラウザークライアントシングルトン |
+| `authorizationClientToken` | `@nocobase/app-plugin-authorization/client` | 認可クライアントプラグイン | 権限スナップショットとリアルタイム無効化クライアント |
 
-`client/services/products.ts` では、コンストラクターで API Client を受け取ります。`rename()` は製品の ID、名前、リクエストのオプションを受け取り、API が成功したらカウンターを増やして購読者に通知します。
+## クライアントサービスの作成と登録
+
+### Token 定義と ServiceProvider 実装
+
+`@nocobase/service-provider` の `createServiceToken<T>(name)` で凍結オブジェクトの固有トークンを作成します（同じ名前で 2 回呼んでも別トークンになるため、1 箇所からエクスポートして再利用します）。
+
+`ClientApplication` ではプロバイダーコンストラクターの第 2 引数として `context`（`{ packageName, source, options }`）を受け取り、プラグインオプションを参照できます。
 
 ```ts
+// client/services/order-draft-service.ts
 import type { ApiClient } from '@nocobase/app-client';
+import { createServiceToken } from '@nocobase/service-provider';
 
-export interface Product {
-  id: string;
-  name: string;
-  sku: string;
-}
-export type DemoMode = 'normal' | 'slow' | 'fail';
-export interface RenameOptions {
-  signal?: AbortSignal;
-  mode?: DemoMode;
+export interface OrderDraftSnapshot {
+  readonly count: number;
+  readonly syncing: boolean;
 }
 
-export class ProductsService {
-  private revision = 0;
-  private disposed = false;
+export class OrderDraftService {
+  private snapshot: OrderDraftSnapshot = { count: 0, syncing: false };
   private readonly listeners = new Set<() => void>();
-  constructor(private readonly api: ApiClient) {}
-  getSnapshot = (): number => this.revision;
-  subscribe = (listener: () => void): (() => void) => {
-    if (this.disposed) throw new Error('ProductsService has been disposed.');
+
+  public constructor(private readonly api: ApiClient) {}
+
+  public getSnapshot = (): OrderDraftSnapshot => this.snapshot;
+
+  public subscribe = (listener: () => void): (() => void) => {
     this.listeners.add(listener);
     return () => {
       this.listeners.delete(listener);
     };
   };
-  async rename(
-    id: string,
-    name: string,
-    options: RenameOptions = {},
-  ): Promise<Product> {
-    if (this.disposed) throw new Error('ProductsService has been disposed.');
-    const response = await this.api.request<{ data: Product }>({
-      method: 'PATCH',
-      path: `clientServiceProducts/${encodeURIComponent(id)}`,
-      json: { name },
-      signal: options.signal,
-      // This header controls this example's HTTP response, not a framework feature.
-      headers: { 'x-demo-mode': options.mode ?? 'normal' },
-    });
-    if (!this.disposed) {
-      this.revision += 1;
-      for (const listener of this.listeners) listener();
+
+  public async refreshCount(signal?: AbortSignal): Promise<void> {
+    this.update({ ...this.snapshot, syncing: true });
+    try {
+      const count = await this.api.repository('orders').count({
+        filter: { status: 'draft' },
+        signal,
+      });
+      this.update({ count, syncing: false });
+    } catch (error) {
+      this.update({ ...this.snapshot, syncing: false });
+      throw error;
     }
-    return response.data;
   }
-  dispose(): void {
-    this.disposed = true;
+
+  public dispose(): void {
     this.listeners.clear();
   }
+
+  private update(next: OrderDraftSnapshot): void {
+    this.snapshot = next;
+    for (const listener of this.listeners) listener();
+  }
 }
+
+export const orderDraftServiceToken =
+  createServiceToken<OrderDraftService>('app/order-draft-service');
 ```
 
-`getSnapshot()` はカウンターを返し、`subscribe()` は購読を解除する関数を返し、`dispose()` はリスナーをクリアして以降の通知を止めます。これらはアプリが定義したメソッドで、NocoBase のサービスの基底クラスから継承したものではありません。
-
-`revision` は、このサービスが受け取った変更の成功レスポンスの数です。製品のレコードのバージョンでも、一覧のキャッシュでもありません。失敗または中止されたリクエストは呼び出し元に reject され、カウンターは増えません。購読のコールバックは軽い無効化だけを行い、非同期の更新での失敗はそこで処理すべきです。
-
-リクエストのパスはアプリの API のベース URL からの相対パスで、デプロイのパスと `/api` の接頭辞は省きます。`x-demo-mode` ヘッダーはこの例の遅いレスポンスと失敗のレスポンスを制御するもので、API Client の機能ではありません。サンプルには対応するサーバーのエンドポイントが含まれています。クライアントのサービスを追加しても、エンドポイントは作成されません。
-
-[サービスを見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/services/products.ts) · [デモの API を見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/server/routes/demo-products.ts)
-
-### 共有のトークンを定義する
-
-`client/services/tokens.ts` で、サービスの識別子を定義してエクスポートします。
+`client/service-provider.ts`（または `client/runtime.ts` に追加したプロバイダー）でコンテナへ登録します。
 
 ```ts
-import { createServiceToken } from '@nocobase/service-provider';
-import type { ProductsService } from './products.js';
-export const productsServiceToken =
-  createServiceToken<ProductsService>('app.products');
-```
-
-登録と利用側は、同じトークンをインポートする必要があります。`createServiceToken('app.products')` をもう一度呼び出すと、同じ名前でも別の識別子が作られます。
-
-[トークンを見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/services/tokens.ts)
-
-### ServiceProvider を登録し、依存関係を注入する
-
-`client/providers/products.ts` で、アプリの既存の API Client を解決するファクトリーを登録します。
-
-```ts
-import { apiClientToken, type ClientApplication } from '@nocobase/app-client';
+// client/service-provider.ts
+import {
+  apiClientToken,
+  type ClientApplication,
+} from '@nocobase/app-client';
+import type { ClientServiceProviderContext } from '@nocobase/app-client/plugins';
 import { ServiceProvider } from '@nocobase/service-provider';
-import { ProductsService } from '../services/products.js';
-import { productsServiceToken } from '../services/tokens.js';
-export class ProductsServiceProvider extends ServiceProvider<ClientApplication> {
-  readonly name = 'app.products';
-  override register(): void {
-    this.app.container.singleton(
-      productsServiceToken,
-      (services) => new ProductsService(services.resolve(apiClientToken)),
-    );
+import {
+  OrderDraftService,
+  orderDraftServiceToken,
+} from './services/order-draft-service.js';
+
+export class OrdersClientServiceProvider extends ServiceProvider<ClientApplication> {
+  public readonly name = 'app/orders-client';
+
+  public constructor(
+    app: ClientApplication,
+    private readonly context?: ClientServiceProviderContext,
+  ) {
+    super(app);
   }
-  override async shutdown(): Promise<void> {
-    this.app.container.resolveIfCreated(productsServiceToken)?.dispose();
-  }
-}
-```
 
-`singleton()` は最初の解決時にインスタンスを作成し、同じコンテナでの以降の解決ではそのインスタンスを返します。登録は依存関係を宣言するだけで、リクエストを始めたり、ページの DOM にアクセスしたりはしません。終了時の後片付けは [購読を解除してリソースを解放する](#購読を解除してリソースを解放する) で説明します。
-
-`client/service-provider.ts` の既存の配列に Provider を追加します。
-
-```ts
-import { ProductsServiceProvider } from './providers/products.js';
-
-const serviceProviders: readonly ClientServiceProviderConstructor[] = [
-  DefaultClientServiceProvider,
-  ProductsServiceProvider,
-];
-
-export default serviceProviders;
-```
-
-これは部分的な編集です。既存の型のインポート、`DefaultClientServiceProvider`、ほかの Provider は残してください。既定の Provider は、Toast とドキュメントのタイトルの動作も提供しています。テンプレートの `client/runtime.ts` は、すでにこの集約の入口を読み込んでいます。`services/` と `providers/` のディレクトリはソースファイルを整理するだけで、自動で登録はしません。
-
-[Provider を見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/providers/products.ts) · [登録の入口を見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/service-provider.ts)
-
-## ページからサービスを呼び出す
-
-### 変更を送信し、失敗を処理する
-
-コンポーネントや独自のフックのトップレベルで `useService(productsServiceToken)` を呼び出し、送信のハンドラーでサービスのメソッドを呼び出します。イベントのコールバック内でフックを呼び出したり、レンダリングのたびに新しいサービスを作成したりしないでください。
-
-エディターは、下書き、送信中の状態、フィードバックを持ちます。この抜粋は状態と送信のロジックを示しています。`product` は選択したレコードで、`mode` は **Response mode** から来ます。マウントとアンマウントの処理は次のセクションで扱います。
-
-```tsx
-// Inside ProductEditor. Imports, validation and form markup are in the full source.
-const products = useService(productsServiceToken);
-const [name, setName] = useState(product.name);
-const [pending, setPending] = useState(false);
-const [feedback, setFeedback] = useState('');
-const activeRef = useRef<AbortController | null>(null);
-const mountedRef = useRef(false);
-
-async function submit(event: FormEvent) {
-  event.preventDefault();
-  // Name validation is omitted here.
-  if (activeRef.current) return;
-  setFeedback('');
-  setPending(true);
-  const controller = new AbortController();
-  activeRef.current = controller;
-  try {
-    const saved = await products.rename(product.id, name.trim(), {
-      signal: controller.signal,
-      mode,
+  public override register(): void {
+    this.app.container.singleton(orderDraftServiceToken, (resolver) => {
+      return new OrderDraftService(resolver.resolve(apiClientToken));
     });
-    if (mountedRef.current) {
-      setName(saved.name);
-      setFeedback('saved');
-    }
-  } catch {
-    if (mountedRef.current)
-      setFeedback(controller.signal.aborted ? 'cancelled' : 'failed');
-  } finally {
-    activeRef.current = null;
-    if (mountedRef.current) setPending(false);
+  }
+
+  public override shutdown(): void {
+    // 終了時に未生成シングルトンを誤って初期化しないよう必ず resolveIfCreated を使用
+    this.app.container.resolveIfCreated(orderDraftServiceToken)?.dispose();
   }
 }
 ```
 
-完全なフォームは名前を検証し、送信中は入力と保存を無効にし、`activeRef` で重複した送信を防ぎます。失敗しても `name` はそのまま残り、ページがフィードバックのキーを翻訳します。業務アプリでは、フィールドの検証、権限の失敗、そのほかの API エラーも区別すべきです。
+### singleton、instance とコンテナ制約
 
-`/service-products` を開き、製品の行の **Edit** をクリックして名前を変え、**Save changes** をクリックします。一覧に新しい名前が表示され、2 つの **Successful changes** のカウンターが増えます。
+クライアントコンテナには次の厳格な制約があります。
 
-![保存後、製品一覧と 2 つのカウンターが更新されます](https://static-docs.nocobase.com/v3/core/client-services/saved.png)
+- **`singleton(token, factory)`**：初回の `resolve(token)` 時に遅延生成し、生成済みインスタンスとファクトリー失敗状態（`state: 'failed'`）の双方をキャッシュします。循環依存（`A -> B -> A`）も自動検知します。
+- **`instance(token, value)`**：既存インスタンスを即時登録します（既定テンプレートの `toasterToken` で使用）。
+- **重複の拒否**：同一 `ServiceToken` の重複登録や同名 `ServiceProvider` の重複登録は起動時にエラーとなります。
+- **読み取り専用 `app.services`**：解決のみを行う側へは `ServiceResolver`（`has`・`resolve`・`resolveIfCreated`）を渡します。
 
-**Response mode** を **Fail** にして、もう一度保存します。エラーメッセージが表示され、下書きは残り、一覧もカウンターも変わりません。
+## コンポーネントとテストでの利用
 
-![失敗したリクエストでは、下書きと既存のカウンターが保たれます](https://static-docs.nocobase.com/v3/core/client-services/failed.png)
+### useService、useClientApplication、状態購読
 
-[エディターの全体を見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/pages/service-products/editor.tsx)
+`@nocobase/app-client` は次のコンテナ Hook を提供します。
 
-### ページが所有するリクエストをキャンセルする
+- `useService(token)`：現在の `ClientApplication` からサービスを解決（`AppClientRoot` / `AppClientProviders` 外で呼ぶと例外送出）。
+- `useClientApplication()`：現在の `ClientApplication`（`app.config`・`app.runtime`・`app.services`）を取得。
+- `useApiClient()`：`apiClientToken` 解決のショートカット。
+- `useToaster()`：`toasterToken` を解決（未登録時やアプリ外でも例外を投げずコンソール出力へフォールバック）。
 
-ページは、自分が始めたリクエストを所有します。`AbortSignal` をサービス経由で API Client に渡し、アンマウント時にキャンセルして、アンマウントされたコンポーネントを更新しないようにします。
-
-```tsx
-// Inside ProductEditor, using the refs declared above.
-useEffect(() => {
-  mountedRef.current = true;
-  return () => {
-    mountedRef.current = false;
-    activeRef.current?.abort();
-  };
-}, []);
-
-// The cancel button in the form:
-<Button
-  variant="outline"
-  type="button"
-  onClick={() => activeRef.current?.abort()}
->
-  {t('serviceProducts.cancel')}
-</Button>
-```
-
-**Slow (3 seconds)** を選んで保存します。入力が無効になり、**Saving…** と **Cancel request** が表示されます。キャンセルするとクライアントは待つのをやめ、カウンターは増えません。
-
-![保留中のレスポンスはキャンセルできます](https://static-docs.nocobase.com/v3/core/client-services/pending.png)
-
-キャンセルしても、サーバーが変更を取り消すとは限りません。この例では、レスポンスを遅らせる前に、わざとメモリ上のレコードを更新しています。キャンセルしたあとに **Refresh list** をクリックすると、サーバーに保存された名前が表示されます。業務上の変更を取り消すには、別のサーバーの操作が必要です。
-
-![キャンセル後に再読み込みすると、サーバーにすでに保存された名前が表示されます](https://static-docs.nocobase.com/v3/core/client-services/cancelled.png)
-
-[キャンセルとアンマウント時の後片付けを見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/pages/service-products/editor.tsx)
-
-## サービスが変わったら複数のビューを更新する
-
-### useSyncExternalStore で購読する
-
-`useService()` はインスタンスを解決するだけで、そのフィールドを監視しません。サービスの状態が変わったときにコンポーネントを再レンダリングするには、`useSyncExternalStore` で購読とスナップショットを接続します。
-
-```ts
-import { useService } from '@nocobase/app-client';
-import { useSyncExternalStore } from 'react';
-import { productsServiceToken } from '../services/tokens.js';
-export function useProductRevision(): number {
-  const products = useService(productsServiceToken);
-  return useSyncExternalStore(products.subscribe, products.getSnapshot);
-}
-```
-
-2 つの `ChangeCounter` コンポーネントはどちらもこのフックを使います。コンポーネントのインポートはここでは省いています。実装の全体は下のリンクを参照してください。
+複数コンポーネントがサービス内部状態を購読する場合は、React の `useSyncExternalStore` を使用します。
 
 ```tsx
-function ChangeCounter({ title }: { title: string }) {
-  const { t } = useTranslation();
-  const count = useProductRevision();
-  return (
-    <Card>
-      <CardHeader><CardTitle>{title}</CardTitle></CardHeader>
-      <CardContent>
-        <p role="status">{t('serviceProducts.count', { count })}</p>
-      </CardContent>
-    </Card>
-  );
-}
-```
-
-保存すると 2 つの購読者に通知され、React がスナップショットを読み直し、[保存後の状態](#変更を送信し失敗を処理する) のように両方のカウンターが更新されます。コンポーネントがアンマウントされると、React は `subscribe()` が返した後片付けの関数を呼び出します。
-
-状態が変わらない間、スナップショットは安定している必要があります。この例では数値を返しています。オブジェクトのスナップショットでは、読み取りのたびに新しく作るのではなく、変わっていない値を再利用します。この例はブラウザーでレンダリングします。サーバーでレンダリングする場合は、適切な `getServerSnapshot` も必要です。[React の useSyncExternalStore](https://react.dev/reference/react/useSyncExternalStore) を参照してください。
-
-[購読のフックを見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/hooks/use-product-revision.ts) · [カウンターを見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/pages/service-products/index.tsx)
-
-### 通知を購読して一覧を再読み込みする
-
-一覧は、一覧全体をサービスに保存しなくても、再読み込みの操作を直接購読できます。この例では、初回の読み込み、キャンセル、古いレスポンスを扱うテンプレートの `useListData` を再利用しています。
-
-```ts
+import { useEffect, useSyncExternalStore } from 'react';
 import { useService } from '@nocobase/app-client';
-import { useEffect } from 'react';
-import { useListData } from './use-list-data.js';
-import { productsServiceToken } from '../services/tokens.js';
-import type { Product } from '../services/products.js';
-export function useProducts() {
-  const products = useService(productsServiceToken);
-  const request = useListData<{ data: Product[] }>('clientServiceProducts');
-  const { reload } = request;
-  useEffect(() => products.subscribe(reload), [products, reload]);
-  return {
-    rows: request.data?.data ?? [],
-    loading: request.loading,
-    failed: Boolean(request.error),
-    reload,
-  };
+import { orderDraftServiceToken } from '../services/order-draft-service.js';
+
+export function DraftOrdersBadge() {
+  const drafts = useService(orderDraftServiceToken);
+  const { count } = useSyncExternalStore(drafts.subscribe, drafts.getSnapshot);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void drafts.refreshCount(controller.signal).catch(() => {});
+    return () => controller.abort();
+  }, [drafts]);
+
+  return <span>{count}</span>;
 }
 ```
 
-マウントすると、過去の通知に依存せずに一覧を読み込み、アンマウントすると購読を解除します。保存ではこの 1 つの更新経路を使うため、送信のハンドラーで `reload()` も呼び出すことはしません。結果は [保存後の状態](#変更を送信し失敗を処理する) のとおりです。
+### リクエストキャンセルと AppClientProviders 単体テスト
 
-これらの通知が対象にするのは、このサービスを通じて行われた成功した変更だけです。ほかのユーザーやブラウザーからの変更には、手動での更新かリアルタイムの組み込みが必要です。
+- **アンマウント時のキャンセル**：非同期メソッドには任意の `AbortSignal` を渡し、`useEffect` のクリーンアップで旧リクエストを中断します。ユーザー操作の書き込みフォームでは [API リクエスト](api-requests.md) の `useSubmission` と組み合わせて冪等キーと重複送信防止を担保してください。
+- **単体テストでのマウント**：ブラウザー本体は `<AppClientRoot app={app} />`（`<BrowserRouter basename>` を内包）を使います。Vitest / Testing Library のテストでは `<MemoryRouter>` の内側に `<AppClientProviders app={app}>` を配置し、`afterEach` で `await app.shutdown()` を呼びます。
 
-[一覧の購読を見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/hooks/use-products.ts) · [テンプレートの一覧のフックを見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/hooks/use-list-data.ts)
+## クライアント設定とサーバー公開設定
 
-## サービスのライフサイクルを管理する
+### app.config.get と app.config.public.get の境界
 
-### シングルトンの範囲を理解する
+ブラウザーは `<script id="nocobase-runtime-config">` から厳密に分離された 2 つの設定空間を読み込みます。
 
-コンテナのシングルトンは、現在のブラウザーのアプリのインスタンスに属します。同じトークンを解決するコンポーネントは、1 つのサービスを共有します。ページの再読み込み、別のタブ、別のアプリのコンテナには、それぞれ独自のインスタンスがあります。
+| API | データ元 | 主なキー |
+| --- | --- | --- |
+| `app.config.get(path, defaultValue?)` | クライアント既定値（`client/config/index.ts` の `defineAppConfig` + `defaultAppConfigs`）にサーバー側 `client` セクションを上書き合成 | `api.baseURL`・`api.realtimeURL`・`app.title`・`app.logo`・`layout.sidebarVariant` |
+| `app.config.public.get(path, defaultValue?)` | サーバーの `defineAppConfig({ public: [...] })` で明示公開された読み取り専用設定 | `i18n.defaultLocale`・`app.displayName`・`app.version`・`auth.emailAndPassword.enabled` |
 
-この例を再読み込みすると、2 つのカウンターはリセットされますが、製品名はサーバーのメモリに残っています。サーバーを再起動すると、初期の製品に戻ります。クライアントのサービスの寿命と、サーバーのデータの保持は別の問題です。
+**重要な注意点**：
 
-2 つ目のタブを開くと、そのカウンターは 0 から始まり、別のタブでの成功した変更で一覧が自動で更新されることはありません。**Refresh list** で製品を読み直します。
+1. **サーバー公開キーに `config.get()` を使わない**：サーバー公開パスへ `app.config.get(path)` を呼ぶと、**開発環境では即座に Error を送出** し（`config.public.get(...)` を使うよう指示）、本番環境では `undefined` または既定値になります。
+2. **任意の公開キーは `has()` で事前確認**：未公開パスに対する `config.public.get(path)` は開発環境で警告を出すため、省略可能なキーは先に `app.config.public.has(path)` で確認します。
 
-React の Provider は `client/react-providers.ts` でコンポーネントツリーのコンテキストを提供し、ServiceProvider は `client/service-provider.ts` でコンテナのサービスを登録します。サービスを呼び出すのに、追加の React の Provider は必要ありません。あとで身元に依存するキャッシュを追加する場合は、身元が変わったときにキャッシュしたデータと実行中のリクエストをクリアしてください。
+### PublicAppConfig 型宣言の拡張
 
-### 購読を解除してリソースを解放する
-
-ページはアンマウント時に、購読とリクエストを片付けます。サービスは自分が所有するリソースを解放します。終了時、この例の Provider は次を呼び出します。
+サーバーから独自の公開設定を追加した場合は、モジュール拡張で型定義を補完します。
 
 ```ts
-this.app.container.resolveIfCreated(productsServiceToken)?.dispose();
+declare module '@nocobase/app-client' {
+  interface PublicAppConfig {
+    'orders.maxBatchSize'?: number;
+  }
+}
+
+const maxBatch = app.config.public.has('orders.maxBatchSize')
+  ? app.config.public.get('orders.maxBatchSize', 50)
+  : 50;
 ```
 
-`resolveIfCreated()` はすでに作成されたインスタンスだけを返すため、終了時に使われていないサービスを組み立てることを避けられます。ここでの `dispose()` はリスナーをクリアし、保留中のリクエストがあとで通知を発行しないようにします。アプリで共有している API Client は閉じません。
+## 起動ライフサイクルと React Providers 階層
 
-**Hide second view** をクリックして 2 つ目のカウンターをアンマウントしてから、製品を保存します。1 つ目のカウンターは引き続き更新されます。**Show second view** をクリックすると、新しいコンポーネントがマウントされ、次の保存を待たずにすぐに現在のスナップショットを読み取ります。
+### 5 段階の起動順と終了タイミング
 
-![2 つ目のビューをアンマウントしたあとも、残ったカウンターは更新されます](https://static-docs.nocobase.com/v3/core/client-services/unmounted.png)
+ブラウザーエントリー（`client/index.tsx`）は `resolveAppRuntime(appRuntime)` -> `createApp(runtime)` -> `await app.start()` -> `root.render(<AppClientRoot app={app} />)` の順で起動し、失敗時は `<AppStartupError>` を表示してクリーンアップします。
 
-サービスが接続、タイマー、バックグラウンドのリクエストを作成する場合は、それらも閉じるかキャンセルする必要があります。コンテナの取り決めとライフサイクルの順序については、[サービスコンテナ](../../framework/dependency-injection.md) と [ServiceProvider とサービスのライフサイクル](../../framework/dependency-injection.md) を参照してください。
+プロバイダーは `CoreClientServiceProvider`（先頭） -> アプリの `client/service-provider.ts` -> `client/plugins.ts` の順に登録され、`app.start()` は次の順で実行されます。
 
-[破棄の処理を見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/providers/products.ts) · [シングルトン、購読の解除、終了のテストを見る](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/tests/client/products-service.test.ts)
+1. `register()`（トークンの同期登録）
+2. `await boot()`（非同期初期化とプラグイン間接続）
+3. `renderConfig` の凍結（`createRenderConfig(this)`）と `await runtime.validate?.(this)`
+4. `await start()`（`CoreClientServiceProvider` によるドキュメント言語同期などの起動処理）
+5. `await ready()`（準備完了フック。ここで状態が `'started'` に遷移し、以前からの `app.renderConfig` 参照は例外になる）
 
-## サンプルのソースとセットアップ
+途中で失敗すると `'failed'` に遷移し、初期化済みプロバイダーの `shutdown()` を逆順で実行します（`'new'` / `'shutdown'` はスキップし、複数エラーは `AggregateError` に集約）。なお **ブラウザーのタブを閉じても `app.shutdown()` は呼ばれません**。`shutdown()` は起動失敗ロールバック・テスト終了・組み込みアンマウント時に実行されます。
 
-[サンプルの全体と README](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/README.MD) には、Node.js 24 以降と pnpm 11 が必要です。依存関係のバージョンは `pnpm-lock.yaml` で固定されています。別のディレクトリで実行します。
+### 3 層の React Providers と QueryClient の配置制約
 
-```bash
-git clone https://github.com/nocobase/docs-examples-v3.git
-cd docs-examples-v3
-git checkout 36708ad5b081835c6ab206cdc5ec1a40618971f3
-cd apps/client-business-services
-pnpm install --frozen-lockfile
-pnpm nocobase config init --dialect sqlite --json
-pnpm nocobase config check --json
-pnpm dev
-```
+`<AppClientProviders>` は外側から内側へ次の固定順でラップします。
 
-起動時に表示されるアプリの URL に `service-products` を付けます。ベース URL が `/main/` で終わる場合は、`/main/service-products` を開きます。デモのページにはログインは不要です。SQLite は、この単独の例でテンプレートの機能を起動するためのものです。クライアントのサービスは特定のデータベースに依存しません。既存のアプリでは、独自の設定をそのまま使ってください。
+1. `<ClientApplicationContext.Provider>` と `<NavigationGuardProvider>`
+2. テンプレート固定の外側プロバイダー（`AppI18nProvider`・`AppSidebarPreferenceProvider`）
+3. レイヤー順に並べた `reactProviders`：
+   - **`'root'` 層**：アプリの `client/react-providers.ts` 専用（例：`theme`）
+   - **`'application'` 層**：アプリの `client/react-providers.ts` 専用（既定層、例：`toaster`）
+   - **`'extension'` 層**：クライアントプラグイン専用（例：`authentication` -> `authorization`）
+4. **`<RoutesQueryClientProvider>`（最内層）** が `<AppRouter>` を包む
 
-この例は実際の API Client と HTTP のエンドポイントを使いますが、製品はサーバーのメモリにしか保存しません。公開のデモ API で名前を変えられるのは 3 つの固定の製品だけで、実際の業務データにはアクセスせず、身元の権限やデータベースへの保存も示していません。業務アプリでは、サーバーの既存の認証、認可、データアクセスの仕組みを使ってください。
+`reactProviders` には次の 3 つの厳格ルールがあります。
 
-サンプルのアプリのルートで、サービス、ページ、API のテストを実行します。
-
-```bash
-pnpm exec vitest run tests/client/products-service.test.ts tests/client/service-products.test.tsx tests/server/demo-products.test.ts
-```
-
-テストの詳細とブラウザーの自動化のコマンドは、サンプルの README を参照してください。
+- **レイヤー所有の厳格化**：アプリ側で `layer: 'extension'`、またはプラグイン側で `layer: 'root' | 'application'` を宣言すると起動時にエラーになります。
+- **同一レイヤー内のトポロジカル順序**：`before` / `after` にはパッケージ修飾 ID（`<packageName>:<name>`）を使い、別レイヤー参照や循環依存は拒否されます。
+- **QueryClient は最内層**：`<RoutesQueryClientProvider>` はすべての `reactProviders` の内側に配置されるため、**React Provider 内からルートの TanStack Query キャッシュへ直接アクセスできません**。ルート横断の状態共有はクライアントサービスまたはルート配下のコンポーネントで行ってください。

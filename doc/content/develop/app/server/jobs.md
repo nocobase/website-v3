@@ -1,362 +1,286 @@
 ---
 title: Background jobs
-description: Define and submit background jobs, configure schedules, retries and graceful recovery, and choose an execution backend.
+metaDescription: "Run one-off background jobs and recurring schedules in NocoBase 3 with @nocobase/jobs and jobExecutorServiceToken: strict backends config, JobExecutor, ScheduleExecutor, ScheduleJob.meta, triggerNow, worker threads, and Enterprise Redis."
 ---
 
-Use `JobExecutor` to generate reports in the background while the business entry point acknowledges the request. Use `ScheduleExecutor` to trigger work at a fixed interval or a specified time each day. Business code generates the report, handles repeated execution and saves the result.
+`@nocobase/jobs` and `@nocobase/app-server/jobs` form NocoBase 3's default background execution engine for one-off asynchronous tasks (`JobExecutor`) and code-defined recurring jobs (`ScheduleExecutor`). The default template wires `JobExecutorServiceProvider` in `server/app.ts` and single-process `memory` persistence in `server/config/jobs.ts`.
 
-The [order report example](https://github.com/nocobase/docs-examples-v3/tree/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks) generates real CSV files from fixed order data. It is a standalone server-only App, run through commands without pages, a database or commercial plugins. See [Example source and setup](#example-source-and-setup) for installation.
+## Choosing the right execution model
 
-## Choose an execution model
+| Need | Recommended tool | Why |
+| --- | --- | --- |
+| Report exports, batch generation, slow external sync | `JobExecutor` (this page) | Typed job classes, progress (`0..100`), graceful shutdown interruption recovery |
+| Daily rollups, periodic checks, cleanup jobs | `ScheduleExecutor` (this page) + [Scheduler](scheduler.md) | Persistent cron/interval rules; setting `meta.visibility` wires admin UI, cross-instance overlap leases, and run history |
+| Per-message delay, priority, custom `jobId` dedup, global rate limit, or active cancellation | [Queues](queues.md) (`@nocobase/queue`) | Provides `delay`, `priority`, `jobIdProducer`, `rateLimit`, `cancelJob`, and multi-handler channels |
+| Async events committed atomically with a DB transaction or independent idempotent consumers | [Message broker](message-broker.md) (`@nocobase/message-broker`) | Transactional Outbox + idempotent Inbox |
 
-| Need | Approach |
-| --- | --- |
-| The current request must receive the business result | Call the business service directly |
-| Submit work once and allow it to finish later | `Job` and `JobExecutor` |
-| Application code declares recurring cleanup, summaries or synchronization | `ScheduleExecutor` |
-| Administrators need to enable rules and inspect execution records | [Scheduled tasks plugin](scheduler.md) |
+## Configuring execution backends
 
-Resolve the application's existing service through `jobExecutorServiceToken` from `@nocobase/app-server/jobs`. Ordinary jobs and schedules use the `jobs` configuration. For messaging capabilities such as delayed submission or priorities, see [Task queues](jobs.md), which use separate configuration.
+### Default template config and strict root validation
 
-When processing advances a record through stages involving human actions, external results and waiting deadlines, see [Workflow](state-machine.md). It reuses application job executors while maintaining transition rules and processing history.
+The `jobs` config section enforces a **strict root schema**: only `default` and `backends` are allowed at the top level. Any legacy flat entry (such as `jobs.memory` or `jobs.redis`)—even if unselected—fails validation at startup.
 
-## Define and submit background jobs
+`server/config/jobs.ts` uses `validateAppJobsConfig` to configure single-process `memory` (marking `backends.*.connection.password` and `url` as secrets; there are no built-in `JOBS_*` env vars):
 
-### Define the job and its parameters
+```yaml
+jobs:
+  default: memory
+  backends:
+    memory:
+      adapter: memory
+      namespace: my-app
+      concurrency: 2
+      attempts: 3
+      persistence:
+        path: storage/jobs
+```
 
-Define the job in `server/jobs/report-job.ts`. The `jobs/` directory is an application convention; its contents are not scanned or registered automatically:
+| Field | Default | Description |
+| --- | --- | --- |
+| `adapter` | Required | `'memory'` (built-in) or `'redis'` (Enterprise plugin) |
+| `namespace` | `appName` | Physical isolation namespace (BullMQ prefix on Redis) |
+| `concurrency` | `1` | Local per-executor concurrency (positive integer, not cluster-wide) |
+| `attempts` | `1` | Maximum ordinary execution attempts including the first run |
+| `persistence.path` | `storage/jobs` | State directory used by `memory` only |
+
+### Backend selection precedence and single-process memory
+
+`jobsService.getJobExecutor(scope, name?)` and `getScheduleExecutor(scope, name?)` resolve backends in order:
+
+1. Explicit `name` if non-`'default'` and declared in `jobs.backends`;
+2. `jobs.default` (**throws** if set to a name missing from `jobs.backends`);
+3. Built-in `memory` fallback (logs a warning outside `develop`/`development`).
+
+Single-process `memory` keeps state in memory and flushes to `storage/jobs/` on clean shutdown (file identity derives from `namespace` and `scope`, independent of the config key). Hard kills can lose or replay jobs, and **multiple processes must never share a memory state directory**. Two memory configs targeting the same ordinary job state file share one executor and throw if their `concurrency` or `attempts` differ.
+
+### Enterprise Redis backend and multi-instance deployments
+
+> [!NOTE]
+> The Redis backend is provided by the **Enterprise** plugin `@nocobase/app-plugin-jobs-redis` (`edition: "enterprise"`, `pluginPolicy: "preinstall-only"`). Community and Professional templates do not include it; Enterprise templates preinstall it in `devDependencies` only, so you must register it explicitly in `server/plugins.ts`.
+
+Register `@nocobase/app-plugin-jobs-redis/server` in `server/plugins.ts` on every producer and consumer instance, and configure `adapter: redis` in `config.yml`:
+
+```yaml
+jobs:
+  default: redis
+  backends:
+    redis:
+      adapter: redis
+      namespace: my-app
+      concurrency: 4
+      attempts: 3
+      connection:
+        host: 127.0.0.1
+        port: 6379
+        db: 0
+      removeOnComplete:
+        count: 1000
+      removeOnFail:
+        age: 604800
+```
+
+- **No silent fallback**: Selecting `adapter: redis` without registering the plugin throws `JobsBackendNotRegisteredError` rather than falling back to `memory`.
+- **Redis requirements**: Enable persistence and set `maxmemory-policy noeviction`. Avoid Redis Cluster (if unavoidable, include a `{hash-tag}` in `namespace`). `removeOnComplete` defaults to `{ count: 1000 }` and `removeOnFail` to `{ age: 604800 }` (7 days, in seconds).
+
+## One-off background jobs
+
+### Defining a Job class and payload rules
+
+Extend `Job<TPayload>` from `@nocobase/jobs` and declare its **own** `static jobName` (inherited `jobName` is rejected; no whitespace or `:`; constructor arity at most 1):
 
 ```ts
 import { Job, type JobExecutionContext } from '@nocobase/jobs';
 
-export interface ReportPayload {
-  readonly reportId: string;
-  readonly stepMs: number;
-  readonly failure: 'none' | 'first' | 'always';
+export interface ExportOrdersPayload {
+  reportId: string;
+  branch: string;
 }
 
-export type GenerateReport = (
-  payload: ReportPayload,
-  context: JobExecutionContext,
-) => Promise<void>;
-
-export function createReportJob(generateReport: GenerateReport) {
-  return class ReportJob extends Job<ReportPayload> {
-    static readonly jobName: string = 'reports.generate';
-
-    async execute(context: JobExecutionContext): Promise<void> {
-      context.signal.throwIfAborted();
-      await generateReport(this.payload, context);
-    }
-  };
-}
-```
-
-`reportId` identifies one business report. `stepMs` and `failure` are demonstration controls for slow work and failures; your business payload need not include them. The generator processes three fixed orders, reports progress after each, and writes the file.
-
-Payloads contain only JSON data. Do not pass functions, database connections, request objects or `Date` instances; serialize dates as ISO strings. Submission snapshots the payload, and each execution attempt constructs a fresh job instance. Instance fields cannot preserve retry counts or recovery progress.
-
-`createReportJob()` is the example's own factory function. Its closure binds the business dependency; it is not a framework injection API. The job constructor still accepts only the payload. Keep `jobName` stable, without whitespace or colons, and register the corresponding class in every consumer process.
-
-[Job definition](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/jobs/report-job.ts) · [Report generator](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/generate.ts)
-
-### Register and start in a Provider
-
-In `server/providers/reports.ts`, `register()` binds the report service to `reportJobsToken`:
-
-```ts
-override register(): void {
-  this.app.container.singleton(reportJobsToken, () => new ReportJobs());
-}
-```
-
-`start()` creates the job class and starts the executors. This excerpt shows startup; the complete Provider includes imports, field declarations and cleanup on failure:
-
-```ts
-const executors = this.app.container.resolve(jobExecutorServiceToken);
-const reports = this.app.container.resolve(reportJobsToken);
-const config = this.app.config.get<ReportsConfig>('reports')!;
-const ReportJob = createReportJob((payload, context) =>
-  generateReport(this.app.paths.storage('reports'), payload, context),
-);
-
-this.jobs = executors.getJobExecutor('app.reports');
-this.schedules = executors.getScheduleExecutor('app.reports.schedule');
-this.unsubscribe = this.jobs.subscribe((event) => reports.record(event));
-
-this.jobs.registerJob(ReportJob);
-await this.jobs.setup({ consume: config.consume });
-reports.attach(this.jobs, ReportJob, this.schedules);
-if (config.schedule) await reports.schedule(config.schedule);
-await this.schedules.setup({ consume: config.consume });
-```
-
-The `reports` configuration uses `consume: true` by default. Register ordinary jobs before `setup()`, then accept submissions, so workers can handle tasks left from earlier runs. A producer-only process can use `setup({ consume: false })`. The first `setup()` fixes the consumption mode; later calls do not switch it. The producer-only case in `pnpm test` shows a new consumer executing work after the producer shuts down; [view the test](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/tests/reports.test.ts).
-
-`app.reports` is the executor's business scope. Keep the application namespace, scope and job type names stable so upgrades can find existing work.
-
-In a default-template app, append `ReportsProvider` to the existing `server/providers/index.ts` array and add the `reports` configuration it reads. Use the template's Jobs service and preserve existing Providers, including `SubmissionProvider`. Template beta.85 already registers hourly expired-receipt cleanup; do not add it again. See [Server-side services](services-and-container.md) for general Provider usage.
-
-[Complete Provider](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/providers/reports.ts) · [Example application entry](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/app.ts)
-
-### Submit a job and observe progress
-
-In `server/reports/service.ts`, `ReportJobs.enqueue()` prepares and validates the payload, then submits it through `addJob()`:
-
-```ts
-const payload: ReportPayload = {
-  reportId,
-  stepMs: 30,
-  failure: 'none',
-  ...options,
-};
-validatePayload(payload);
-if (!this.jobs || !this.ReportJob)
-  throw new Error('Report jobs are not ready.');
-return this.jobs.addJob(new this.ReportJob(payload));
-```
-
-The Provider supplies `this.jobs` and `this.ReportJob` through `attach()` after startup. The command then resolves this service:
-
-```ts
-const reports = app.container.resolve(reportJobsToken);
-const receipt = await reports.enqueue('order-summary');
-console.log('Accepted:', receipt.jobId);
-```
-
-Each `addJob()` call receives a new job ID. Reusing a `reportId` does not make the executor deduplicate submissions.
-
-The receipt contains `jobId`, `jobName` and `enqueuedAt`. It acknowledges backend acceptance only. An HTTP entry point can return `202` and the job ID, but it must check authentication, authorization and input itself. Background jobs do not inherit a browser identity: user jobs need a trusted actor and an explicit authorization scope at execution time. The example commands run as the local operator and expose no HTTP interface.
-
-Run `pnpm demo manual`. It prints an accepted job ID and, after completion, the CSV contents. The file is at `storage/reports/order-summary.csv` below the directory printed by the command:
-
-```csv
-orderId,customer,total
-ORD-1001,Cedar Books,120
-ORD-1002,Harbor Supply,75
-ORD-1003,Maple Market,210
-```
-
-[Submission service](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/service.ts) · [Command entry](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/scripts/demo.ts)
-
-The generator reports progress from 0 to 100 through its execution context. After processing each order, it calls:
-
-```ts
-await context.reportProgress((index + 1) * 30);
-```
-
-It reports `100` after publishing the file. The Provider subscribes before consumption starts:
-
-```ts
-this.unsubscribe = this.jobs.subscribe((event) => reports.record(event));
-```
-
-`JobStart`, `JobProgress`, `JobEnd` and `JobError` describe attempts executed by the current instance. Correlate a task by `jobId` and distinguish starts by `attempt`. A `JobError` may be followed by a retry, with progress starting over.
-
-`pnpm demo manual` prints these execution events:
-
-```text
-JobStart attempt=1
-JobProgress attempt=1 progress=30
-JobProgress attempt=1 progress=60
-JobProgress attempt=1 progress=90
-JobProgress attempt=1 progress=100
-JobEnd attempt=1
-```
-
-The example keeps events in a bounded in-memory array for command output; restarting clears it. Persist business records when you need status across instances or execution history. Neither the event array nor a progress percentage is a durable business result.
-
-[Progress reporting](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/generate.ts) · [Event recording](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/service.ts)
-
-## Configure scheduled execution
-
-### Run at a fixed interval
-
-`ScheduleExecutor.addJob()` registers a handler and rule under a stable name. This is `ReportJobs.schedule()` in `server/reports/service.ts`: `scheduleName` is fixed at `order-summary`, and `ScheduleJobOption` is imported from `@nocobase/jobs`.
-
-```ts
-async schedule(options: ScheduleJobOption) {
-  if (!this.schedules) throw new Error('Report schedules are not ready.');
-  return this.schedules.addJob({
-    name: scheduleName,
-    options,
-    payload: {},
-    execute: async ({ scheduledAt, signal }) => {
-      signal.throwIfAborted();
-      await this.enqueue(`scheduled-${scheduledAt.getTime()}`);
-    },
-  });
-}
-```
-
-The Provider declares the rule before calling the schedule executor's `setup()`. Startup writes the rule before consumption begins. `scheduledAt` is the planned firing time; actual execution may start later. The example includes it in the report ID so repeated submissions for that planned time produce the same business result.
-
-Pass `every`, in milliseconds, for an interval:
-
-```ts
-await reports.schedule({ every: 200, limit: 2 });
-```
-
-Run `pnpm demo interval`. The rule fires twice, generates two reports and prints `Completed reports: 2`. `limit` restricts planned firings, not ordinary-job retry attempts.
-
-A successful schedule handler only means the report was submitted; report generation can fail later. The command counts a report only after its job finishes. A short periodic operation can call a business service directly from its schedule handler without submitting another job.
-
-[Rule and handler source](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/service.ts)
-
-### Run with Cron and a timezone
-
-To generate a report daily at 02:00 in a chosen timezone:
-
-```ts
-await reports.schedule({ cron: '0 2 * * *', tz: 'Asia/Shanghai' });
-```
-
-Replace the timezone with your business's IANA timezone. Omitting it uses UTC, not the server's local timezone. Cron accepts five or six fields and cannot be combined with `every`.
-
-Run `pnpm demo cron` to execute the accelerated rule `{ cron: '*/1 * * * * *', tz: 'UTC', limit: 2 }` twice. `pnpm demo rules` registers the daily rule and displays its next planned time without waiting until the following day.
-
-[Both Cron demonstrations](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/scripts/demo.ts)
-
-### Update and remove rules
-
-Call `addJob()` again with the same name to update a rule. Unchanged definitions retain their existing plan. Renaming leaves the old rule behind, so migrate or remove it explicitly.
-
-`ReportJobs` queries and removes the rule through the executor's public API, using the same `scheduleName`:
-
-```ts
-async getSchedule() {
-  if (!this.schedules) throw new Error('Report schedules are not ready.');
-  return this.schedules.getJob(scheduleName);
-}
-
-async removeSchedule() {
-  if (!this.schedules) throw new Error('Report schedules are not ready.');
-  return this.schedules.removeJob(scheduleName);
-}
-```
-
-The service calls the schedule executor's `getJob('order-summary')` and `removeJob('order-summary')`. Run `pnpm demo rules` to create an interval rule, update it to a daily Cron rule, print `nextRunAt` and remove it. The removal receipt says `Job removed`; the subsequent lookup returns `undefined`.
-
-`removeJob()` deletes the rule and its pending firing while keeping the handler registered in this process. Use `shutdown()` when the application exits; do not remove rules on every shutdown. Register handlers again on restart because stored rules do not contain executable code.
-
-[Rule management methods](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/service.ts)
-
-## Handle failures and repeated execution
-
-`attempts` comes from the executor's selected `jobs` configuration. It defaults to `1`, including the first execution. The example sets this in `server/config.ts`:
-
-```ts
-import type { AppJobsConfig } from '@nocobase/app-server/jobs';
-
-export const jobs: AppJobsConfig = {
-  default: 'memory',
-  memory: { adapter: 'memory', concurrency: 1, attempts: 3 },
-};
-```
-
-This allows up to three attempts for ordinary failures. `concurrency` applies per executor worker, not across the whole deployment. In a default-template app, add these values to the existing `server/config/jobs.ts` or deployment configuration.
-
-Trigger a first-attempt failure with the demonstration option:
-
-```ts
-await reports.enqueue('order-summary', { failure: 'first', stepMs: 30 });
-```
-
-The generator reads `context.attempt` and throws after processing the first order on attempt 1. With `failure: 'always'`, it throws on every attempt.
-
-- `pnpm demo retry`: attempt 1 fails at 30%; attempt 2 regenerates the report and completes.
-- `pnpm demo failure`: all attempts fail, producing three `JobError` events and no CSV. The command exits successfully after verifying this expected failure.
-
-`context.attempt` counts execution starts, including recovery. It is not the number of ordinary failures spent against the budget.
-
-[Retry configuration](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/config.ts) · [Failure controls](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/generate.ts)
-
-Retries, recovery and repeated submissions can repeat business effects. Make the operation idempotent: generating the same report again should still leave one result. The example writes a complete temporary file, then atomically creates the destination CSV through a hard link. An existing file for the same `reportId` remains unchanged.
-
-See the source link below for the file publication implementation. Database writes, inventory deductions and external calls need their own transactions, unique constraints or idempotency keys. One report ID identifies one data snapshot; use a new ID when the data scope changes.
-
-Run `pnpm demo repeat`. Two submissions receive different job IDs but leave one unchanged CSV. Business database writes and job submission also do not share a transaction. Work that must not be lost needs a persistent pending-delivery record and recovery logic; see [Server-side services](services-and-container.md).
-
-[Complete file publication logic](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/generate.ts)
-
-## Shut down executors and recover jobs
-
-Stop recurring triggers first, stop accepting submissions, then shut down the ordinary executor. Keep the event subscription until shutdown finishes so it can receive the final interruption event:
-
-```ts
-override async shutdown(): Promise<void> {
-  try {
-    await this.schedules?.shutdown();
-  } finally {
-    this.app.container.resolve(reportJobsToken).stopAccepting();
-    try {
-      await this.jobs?.shutdown();
-    } finally {
-      this.unsubscribe?.();
-    }
+export class ExportOrdersJob extends Job<ExportOrdersPayload> {
+  static readonly jobName = 'export-orders';
+
+  async execute(context: JobExecutionContext): Promise<void> {
+    context.signal.throwIfAborted();
+    await context.reportProgress(30);
+    // Run idempotent export logic
+    await context.reportProgress(100);
   }
 }
 ```
 
-`shutdown()` aborts running jobs' signals and waits for handlers to exit; it cannot forcibly terminate business code. Break long operations into batches, check `signal` and pass it to operations that support cancellation.
+`addJob()` strictly validates and deep-copies payloads as JSON, rejecting `undefined`, `NaN`/`Infinity`, `BigInt`, `Symbol`, functions, `Date`/class instances, circular references, sparse arrays, and accessor properties.
 
-For unfinished work, call `signal.throwIfAborted()` after cancellation, or throw `JobInterruptedError` while the signal is aborted. An ordinary job can then be retained for recovery without spending its normal failure budget. A successful handler return still completes the job. Do not declare an interruption after committing the complete business effect.
+### Registering, starting, and enqueuing in a Provider
 
-The example simulates slow work with an abortable delay. It converts Node's timer `AbortError` to `signal.reason` so the executor recognizes an interruption rather than an ordinary failure.
+Resolve `jobExecutorServiceToken` from `@nocobase/app-server/jobs`: register job classes in `boot()`, start consumption in `start()`, and shut down in `shutdown()`:
 
-Run `pnpm demo recovery`. After the first progress event, the command shuts down the App and constructs a new App using the same storage directory. Its output includes:
+```ts
+import type { Application } from '@nocobase/app-server/application';
+import { jobExecutorServiceToken } from '@nocobase/app-server/jobs';
+import type { JobExecutor } from '@nocobase/jobs';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { ExportOrdersJob } from '../jobs/export-orders.js';
 
-```text
-Interrupted during shutdown; reopening the same storage.
-JobEnd, attempt 2
+export default class ReportJobsProvider extends ServiceProvider<Application> {
+  readonly name = 'app/report-jobs';
+  private executor?: JobExecutor;
+
+  override async boot(): Promise<void> {
+    const jobs = this.app.container.resolve(jobExecutorServiceToken);
+    this.executor = jobs.getJobExecutor('app/reports');
+    this.executor.registerJob(ExportOrdersJob);
+  }
+
+  override async start(): Promise<void> {
+    // Pass { consume: false } on producer-only instances
+    await this.executor?.setup({ consume: true });
+  }
+
+  override async shutdown(): Promise<void> {
+    await this.executor?.shutdown();
+  }
+}
 ```
 
-The same job ID generates the report on attempt 2, restarting progress from the beginning. This verifies graceful recovery, not recovery after a killed process or machine failure.
+- `scope` names cannot contain `:`, `\`, whitespace, `.`, or `..` (at most one `/` in `@scope/name` format).
+- `const receipt = await executor.addJob(new ExportOrdersJob({ reportId, branch }))` returns `{ jobId, jobName, enqueuedAt }`.
 
-[Shutdown logic](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/providers/reports.ts) · [Cancellation handling](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/reports/generate.ts)
+### Progress reporting and lifecycle events
 
-## Configure the execution backend
+Call `await context.reportProgress(value)` (`0..100`) inside `execute()`, and subscribe locally via `executor.subscribe(listener)` for `JobStart`, `JobProgress`, `JobEnd`, and `JobError` (`reason: 'handler-not-registered' | 'execute-failed' | 'interrupted'`). Missing handlers fail immediately without retrying.
 
-### Single-process memory
+## Recurring schedules
 
-Jobs core includes memory. When no configuration is selected and there is no `jobs.default`, it uses built-in memory as well. Set `jobs.default: memory` to make this deployment choice explicit.
+### Declaring recurring rules with ScheduleExecutor
 
-Memory reads state at startup, changes it in memory during execution and writes it under `storage/jobs/` on graceful shutdown. A forced exit can lose new work or replay old work at the next start. Multiple processes cannot use it to distribute jobs and should not write the same state file concurrently.
+Use `jobs.getScheduleExecutor(scope, name?)`. Each schedule must specify exactly one of `cron` or `every` (milliseconds):
 
-Each demo creates an isolated storage directory. Only the recovery demo reopens that directory after shutdown. [Configuration and paths](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/server/app.ts)
+```ts
+import { APP_NS } from '@nocobase/i18n';
 
-### Commercial Redis plugin and multiple instances
+const schedule = jobs.getScheduleExecutor('app/reports');
 
-> [!NOTE]
-> The Redis execution backend is provided by the commercial `@nocobase/app-plugin-jobs-redis` plugin. Basic jobs, schedules and this page's memory example do not require it.
+await schedule.addJob({
+  name: 'daily-order-summary',
+  options: { cron: '0 2 * * *', tz: 'UTC' },
+  payload: { branch: 'all' },
+  meta: {
+    visibility: 'business',
+    title: { key: 'schedules.dailySummary.title', ns: APP_NS },
+    description: { key: 'schedules.dailySummary.description', ns: APP_NS },
+    overlap: 'skip',
+    pausable: true,
+    manualTrigger: true,
+  },
+  execute: async (context) => {
+    context.signal.throwIfAborted();
+    const count = await generateDailySummary(context.signal);
+    return { summarizedOrders: count };
+  },
+});
 
-Before using Redis, obtain authorized plugin access, install and register its Server plugin on every producer and consumer, then define and select a Jobs configuration with `adapter: redis`. Configure connection and retention options according to the installed plugin version's instructions.
-
-Setting only `jobs.default: redis` or a connection address is insufficient. Jobs core no longer bundles Redis. Selecting an unregistered implementation throws `JobsBackendNotRegisteredError` without falling back to memory. When upgrading an older app, explicitly retain `adapter: redis` along with the existing connection, namespace and scope.
-
-Verify multi-instance consumption and failure recovery against the actual Redis deployment; memory results cannot establish that behavior. Redis still requires idempotent business effects. See the [Jobs source guide for this revision](https://github.com/nocobase/nocobase/blob/d04061ee252afbcc2f42cf1d69ab8888e72d604a/packages/libs/jobs/README.md) for the backend integration contract.
-
-## Example source and setup
-
-[Complete example and verification notes](https://github.com/nocobase/docs-examples-v3/tree/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks). Use Node.js 24 and pnpm 11.11.0. The lockfile pins App Server `3.0.0-beta.5`, Jobs `1.0.0-beta.5` and ServiceProvider `0.0.2-beta.2`.
-
-```bash
-git clone https://github.com/nocobase/docs-examples-v3.git
-cd docs-examples-v3
-git checkout 3cfe5c53612d783d038a7b2a46c7b05fda1e1c26
-cd apps/background-tasks
-npm pkg set packageManager=pnpm@11.11.0
-pnpm install --frozen-lockfile
-pnpm demo manual
+await schedule.setup({ consume: true });
 ```
 
-Run all `pnpm demo` and verification commands from `apps/background-tasks`. Use the command in each section to run another scenario. Each command prints its isolated result directory and shuts down the App before exiting. No web server is needed.
+`ScheduleJobOption` fields:
 
-```bash
-pnpm typecheck
-pnpm test
-pnpm build
-pnpm format:check
+| Field | Description |
+| --- | --- |
+| `cron` / `every` | Exactly one: cron expression or interval in milliseconds |
+| `tz` | Timezone (defaults to `'UTC'`) |
+| `limit` | Maximum scheduled runs (manual `triggerNow()` runs do not consume `limit`) |
+| `startDate` / `endDate` | Active window; `startDate` cannot combine with `immediately: true`; `endDate <= Date.now()` removes any existing rule and stores nothing |
+| `immediately` | Whether to trigger once immediately on setup |
+
+Forbidden option keys: passing `enabled`, `retry`, `retries`, `attempts`, `timeout`, or `concurrency` on `job` or `job.options` throws immediately (use `meta.pausable`, backend `attempts`, `AbortSignal`, and `meta.overlap` instead).
+
+### Integrating with Scheduler via meta
+
+`ScheduleJobMeta` connects a recurring job to [Scheduler](scheduler.md) (`@nocobase/app-plugin-scheduler`) and rejects unknown keys:
+
+- `visibility`: `'internal'` (default, hidden), `'system'`, or `'business'` (auto-discovered in **System settings -> Automation -> Schedules** with run history).
+- `overlap`: `'skip'` (default, distributed DB lease fencing) or `'allow'`.
+- `pausable` (default `false`) and `manualTrigger` (default `false`): control UI pause/resume and Run now permissions.
+- `title` / `description`: plain strings or `{ key, ns }` localized labels. `execute` may return a `Record<string, unknown>` summary (automatically redacted).
+
+### Manual triggering, inspecting, and removing rules
+
+- `await schedule.triggerNow('daily-order-summary', { jobId?, payload? })`: runs immediately with fixed `attempts: 1` (`memory` requires a consuming executor; on Redis, duplicate `jobId` values are silently deduplicated while retained).
+- `getJob(name)`, `listJob(start, end)`, `countJob()` inspect rules; `removeJob(name)` deletes persistent rules (on shutdown call `shutdown()`, never `removeJob()`, and always re-register handlers on restart).
+- Subscribe via `schedule.subscribe(...)` for `ScheduleStart`, `ScheduleEnd`, `ScheduleError`, and `ScheduleSkipped`.
+
+## Retries, interruption recovery, and graceful shutdown
+
+- **Keep handlers idempotent**: Retries, shutdown recovery, and duplicate submissions can invoke the same business logic more than once. Protect DB writes with unique constraints or idempotency keys, and write files atomically. Enqueuing a job is not part of a DB transaction—for zero-loss post-commit triggers, use the [Message broker](message-broker.md) outbox.
+- **Ordinary failure vs. shutdown interruption**: `context.attempt` counts actual runs including recovery. When `executor.shutdown()` aborts `context.signal`:
+  - Calling `context.signal.throwIfAborted()` or throwing `JobInterruptedError` (only while `signal.aborted === true`) records `'interrupted'` and requeues the job without consuming `attempts`;
+  - Returning normally marks the job complete—never declare interruption after committing full business results.
+- **Shutdown order**: Shut down `ScheduleExecutor` first, stop accepting new enqueues, then shut down `JobExecutor` (`JobExecutorServiceProvider.shutdown()` closes any remaining executors as a safety net).
+
+## Offloading CPU-heavy work to worker threads
+
+Use `jobs.createWorker()` with `@nocobase/jobs/worker` to isolate CPU-bound tasks off the main event loop:
+
+```ts
+// server/workers/build-report.ts (module mode)
+import { WorkerJob } from '@nocobase/jobs/worker';
+
+export default class BuildReportWorker extends WorkerJob<{ rows: number }> {
+  static readonly jobName = 'build-report';
+
+  async execute(context) {
+    await context.reportProgress(50);
+    // Run CPU-intensive computation
+    await context.reportProgress(100);
+  }
+}
 ```
 
-The example uses a real NocoBase Application and requires an output filesystem that supports hard links. `pnpm build` compiles TypeScript rather than producing a deployment archive. The [example README](https://github.com/nocobase/docs-examples-v3/blob/3cfe5c53612d783d038a7b2a46c7b05fda1e1c26/apps/background-tasks/README.md) maps each usage to its source, command and verification.
+```ts
+// Register the worker job in your Provider
+const BuildReportJob = await jobs.createWorker<typeof BuildReportWorker>(
+  new URL('../workers/build-report.js', import.meta.url),
+  { abortTimeout: 5_000 },
+);
+executor.registerJob(BuildReportJob);
+```
+
+- Supports module mode (`WorkerJob` / `WorkerScheduleJob` with optional `createWorkerRpc`) and native mode `jobs.createWorker(entry, { mode: 'native', type: 'job' | 'schedule', name, ... })` (per-execution `workerOptions` must be a function if passing `transferList`).
+- `abortTimeout` defaults to `5000` ms (`0` terminates immediately on abort). Worker entry modules reload inside the thread, so import host symbols with `import type`.
+
+## Verification and testing
+
+Use `createTestJobExecutorService()` from `@nocobase/jobs/testing` for fast isolated unit tests without booting the full app, and drive schedules deterministically with `triggerNow()`:
+
+```ts
+import { createTestJobExecutorService } from '@nocobase/jobs/testing';
+import { afterEach, expect, it } from 'vitest';
+
+let cleanup: (() => Promise<void>) | undefined;
+
+afterEach(async () => {
+  await cleanup?.();
+  cleanup = undefined;
+});
+
+it('runs job retries and schedule triggerNow', async () => {
+  const harness = await createTestJobExecutorService({ attempts: 2 });
+  cleanup = harness.cleanup;
+
+  const schedule = harness.service.getScheduleExecutor('test/reports');
+  let runs = 0;
+  await schedule.addJob({
+    name: 'ping',
+    options: { cron: '0 0 1 1 *', tz: 'UTC' },
+    payload: {},
+    execute: async () => {
+      runs += 1;
+    },
+  });
+  await schedule.setup({ consume: true });
+  await schedule.triggerNow('ping');
+  expect(runs).toBe(1);
+});
+```
+
+Validate multi-instance competition and failover against real Redis with `@nocobase/app-plugin-jobs-redis` (see [Testing](../testing.md)).

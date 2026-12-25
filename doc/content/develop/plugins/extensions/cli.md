@@ -1,157 +1,187 @@
 ---
 title: CLI extensions
-description: Register plugin commands with arguments, JSON output, errors and build hooks.
+metaDescription: Build NocoBase 3 CLI plugins around defineCliPlugin, covering commands, devCommands, rootCommand, extendsTopic, build and dev lifecycle hooks, testing, and dist packaging.
 ---
 
-Plugins can contribute App commands for diagnostics, artifact generation and one-off maintenance. This example adds `notice-cli preview`, which validates text and returns a preview without starting the application or writing database records.
+A plugin exposes CLI capabilities through `./cli` using **`defineCliPlugin()`**, registered explicitly by the host App in `cli/plugins.ts`. CLI is an independent composition surface alongside `./client` and `./server`—neither client nor server code is required. For App-owned `app` commands, see [Writing app commands](../../app/cli/app-commands.md); this page covers **every `defineCliPlugin()` slot and plugin-specific cross-package contracts**.
 
-## Use an Agent
+## `defineCliPlugin` overview and contribution slots
 
-```text
-Create a notice-cli plugin with a preview command accepting --text.
-Validate nonempty text and length, return normalized text and its character count,
-and support --json and stable error codes. Keep the generated info command,
-test success and failure, and register the plugin in this App.
-```
-
-## Create the CLI capability
-
-Run from the App root. Paths are relative to `packages/app-plugin-notice-cli/`:
-
-```bash
-pnpm create @nocobase/plugin@beta notice-cli --with cli
-```
-
-The scaffold supplies `cli/index.ts`, an `info` command, the `./cli` export and development/build configuration. A CLI plugin does not require Client or Server entries.
-
-## Write the command
-
-Create `cli/preview.ts`:
+Import command classes statically in `cli/index.ts` and pass them to `defineCliPlugin()` (no separate `cli/plugin.ts` is needed):
 
 ```ts
-import { AppCommand, CommandError } from '@nocobase/app-cli';
-import { Flags, type Interfaces } from '@oclif/core';
+// cli/index.ts
+import { defineCliPlugin, type AppCliPlugin } from '@nocobase/app-cli';
 
-export interface NoticePreview { readonly text: string; readonly length: number; }
+import ArtifactBuild from './artifact-build.js';
+import PreviewNotice from './preview.js';
+
+const cliPlugin: AppCliPlugin = defineCliPlugin({
+  packageName: '@nocobase/app-plugin-notice',
+  description: 'Commands for the Notice plugin.',
+  topics: {
+    artifact: 'Manage generated notice artifacts.',
+  },
+  commands: {
+    preview: PreviewNotice,
+  },
+  devCommands: {
+    'artifact:build': ArtifactBuild,
+  },
+  buildHooks: {
+    afterServerBuild: [
+      {
+        label: 'Verify notice artifacts',
+        command: ['node', './scripts/verify-notice.mjs'],
+      },
+    ],
+  },
+});
+
+export default cliPlugin;
+```
+
+| Field | Responsibility |
+| --- | --- |
+| `packageName` | Required scoped package name; derives the default topic and names the package in collision errors |
+| `topic` / `extendsTopic` | Optional and mutually exclusive: `topic` must match the derived name (cannot rename); `extendsTopic` contributes subcommands under another plugin's topic |
+| `description` / `topics` | `--help` descriptions for the top-level topic and nested subtopics (e.g., `artifact` for `artifact:build`); keys without commands are rejected |
+| `commands` / `devCommands` | `commands` run in both source and built `dist/`; `devCommands` run only in source checkouts and are omitted from `dist/`; keys cannot collide |
+| `rootCommand` / `devRootCommand` | Mutually exclusive handlers invoked by `pnpm nocobase <topic>` itself (subcommands take precedence, so prefer flags over positional arguments) |
+| `buildHooks` / `devHooks` | Hook arrays attached to `pnpm build` (4 stages) and `pnpm dev` (`beforeDev`) |
+
+> [!NOTE]
+> `pnpm nocobase --help` imports every registered `cli/index.ts` and command class while assembling the tree. Keep top-level imports restricted to `@nocobase/app-cli`, `@oclif/core`, and Node built-ins, lazy-loading heavy dependencies via `await import()` inside `run()`.
+
+## Authoring commands and output contract
+
+### Extend `AppCommand` and choose startup depth
+
+Plugin commands extend `AppCommand` from `@nocobase/app-cli` (which supplies `--json` and the unified JSON envelope; never redeclare `--json` and never call `this.exit()`, `this.logJson()`, `this.error()`, or `console.log()`):
+
+```ts
+// cli/preview.ts
+import { AppCommand, CommandError } from '@nocobase/app-cli';
+import { Flags, type Command, type Interfaces } from '@oclif/core';
+
+export interface NoticePreviewResult {
+  readonly text: string;
+  readonly length: number;
+}
 
 export default class PreviewNotice extends AppCommand {
-  static override summary = 'Preview notice text without saving it.';
+  static override summary = 'Preview normalized notice text.';
+  static override examples: Command.Example[] = [
+    '<%= config.bin %> <%= command.id %> --text "Hello" --json',
+  ];
   static override flags: { text: Interfaces.OptionFlag<string> } = {
-    text: Flags.string({ description: 'Text to preview.', required: true }),
+    text: Flags.string({ description: 'Notice text to preview.', required: true }),
   };
-  public async run(): Promise<NoticePreview> {
+
+  public async run(): Promise<NoticePreviewResult> {
     const { flags } = await this.parse(PreviewNotice);
-    if (!flags.text.trim() || flags.text.trim().length > 200) {
-      throw new CommandError(
-        'Text must contain between 1 and 200 UTF-16 code units.',
-        { code: 'INVALID_TEXT', exit: 2 },
-      );
-    }
     const text = flags.text.trim();
-    const result: NoticePreview = { text, length: Array.from(text).length };
+    if (!text || text.length > 200) {
+      throw new CommandError('Text must be 1 to 200 characters.', {
+        code: 'INVALID_TEXT',
+        exit: 2,
+      });
+    }
+    const result: NoticePreviewResult = { text, length: Array.from(text).length };
     this.log(`${result.text} (${result.length})`);
     return result;
   }
 }
 ```
 
-`AppCommand` supplies the parsing environment and output contract. It already provides `--json`; do not declare it again. Return plain data on success and throw `CommandError` on failure. Do not call `process.exit()`, `this.exit()` or print custom JSON.
+Pick the lightest App startup depth required (never boot full providers just to inspect a file or static config):
 
-The input bound uses JavaScript string length; the reported count uses Unicode code points. Pure text processing needs no `withApp()`. Create the App only when the command needs its configuration or services.
-
-| Need | Use |
+| Need | API |
 | --- | --- |
-| Locate App files | `this.rootDir` |
-| Read configuration or use services | `this.withApp(async ({ app }) => ...)`; register Providers before resolving services |
-| Run the complete lifecycle | Call `await app.start()` inside `withApp()` |
+| Application directory files only | `this.rootDir` (zero loading overhead) |
+| Static config, env, or container services | `await this.withApp(async ({ app, env }) => ...)`; call `app.registerProviders()` when services are needed |
+| Migrations, config store, or full lifecycle | Call `await app.start()` inside the `withApp()` callback |
 
-`withApp()` cleans up after success or failure. Full startup can start background work, so do not start every Provider just to read a configuration value.
+### Path flags, logging, and errors
 
-## Declare the commands
+- **Use `appPath()` for path flags**: `appPath({ description, default })` resolves user input from the current directory and defaults from the App root, handing the command an absolute path directly instead of using `process.cwd()`.
+- **Separate output channels**: use `this.log()` for human output (suppressed under `--json`), `return result` for programmatic output, `this.logToStderr()` for progress, `this.warn()` for warnings, and `throw new CommandError(message, { code, suggestions, details, exit })` for failures (`exit: 2` for invalid usage; use `this.cliCommand(['db', 'apply'])` in suggestions so commands adapt between source and `dist/`). Call `this.setStatus('success-noop')` on dry runs or no-ops.
+- **Keep `isolatedDeclarations` clean**: annotate `args`, `flags`, `examples`, and result types explicitly so published `.d.ts` declarations emit cleanly.
 
-Keep `info` and add `preview` in `cli/index.ts`:
+## Topic naming, `extendsTopic`, and dev commands
 
-```ts
-import { defineCliPlugin, type AppCliPlugin } from '@nocobase/app-cli';
-import PluginInfo from './info.ts';
-import PreviewNotice from './preview.ts';
+### Derived topics and cross-package `extendsTopic`
 
-const cliPlugin: AppCliPlugin = defineCliPlugin({
-  packageName: '@nocobase/app-plugin-notice-cli',
-  commands: { info: PluginInfo, preview: PreviewNotice },
-});
-export default cliPlugin;
-```
+Plugins share one flat top-level topic namespace:
+- **Derived automatically**: package name without scope and `app-plugin-` prefix (or `-cli` suffix for non-plugin packages), e.g., `@nocobase/app-plugin-notice` → `notice`, `@nocobase/audit-cli` → `audit`. Two packages with the same short name under different scopes collide and fail assembly, and built-in reserved topics (`build`, `config`, `db`, `plugin`, etc.) cannot be claimed.
+- **Extending another plugin's topic (`extendsTopic`)**: companion or commercial extension plugins (such as `@nocobase/app-plugin-approvals-pro` extending `approvals`) declare `extendsTopic: 'approvals'` and omit `topic`. If the package is also discovered via `package.json#nocobase.cli.entry`, declare the matching `nocobase.cli.extendsTopic: "approvals"` in `package.json`. If the target plugin is absent, the CLI warns and skips the extension; duplicate subcommands fail assembly.
 
-`@nocobase/app-plugin-notice-cli` derives topic `notice-cli`, giving `pnpm nocobase notice-cli preview`. Packages with the same short name under different npm scopes derive the same topic and cannot coexist in that command namespace. Built-in names such as `build` are reserved too.
+### `commands`, `devCommands`, and `rootCommand`
 
-| Output | Write | Under `--json` |
+- **`commands`**: available in both source checkouts (`pnpm nocobase <topic> <cmd>`) and built `dist/` (`node dist/cli/index.js <topic> <cmd>`); use colons for nested commands (`'artifact:build'` → `nocobase notice artifact build`).
+- **`devCommands` / `devRootCommand`**: available only in source checkouts (code generation, source checks) and stripped from `dist/` so production bundles stay free of dev tooling.
+- Hook-only plugins without commands are supported; declaring neither commands nor hooks logs a warning.
+
+## Build and dev lifecycle hooks
+
+Attach commands to `pnpm build` via `buildHooks` and to `pnpm dev` via `devHooks`:
+
+| Hook map | Stage | When it runs |
 | --- | --- | --- |
-| Human result | `this.log(...)` | Suppressed |
-| Program result | `return result` | Included as `result` in one document |
-| Progress | `this.logToStderr(...)` | Still stderr |
-| Warning | `this.warn(...)` | Included in warnings |
-| Failure | Throw `CommandError` | `ok: false`, stable `error.code`, nonzero exit |
+| `buildHooks` | `beforeBuild` | Immediately **after** `dist/` is cleared (files written here survive the build) |
+| `buildHooks` | `afterClientBuild` | After `dist/client` finishes building |
+| `buildHooks` | `afterServerBuild` | After `dist/server` finishes building |
+| `buildHooks` | `afterBuild` | Right before `pnpm build` completes |
+| `devHooks` | `beforeDev` | Before `pnpm dev` spawns concurrent client and server watchers (no `after*` stage because `dev` runs indefinitely) |
 
-## Test the command
+Each hook has shape `{ command: readonly string[], label?: string }`. Commands are spawned directly as argument arrays **without a shell**—never use `&&`, pipes, redirection, or `FOO=1` prefixes; declare multiple hooks for sequential steps. Any non-zero exit stops the build or dev run.
 
-Create `tests/cli/preview.test.ts`:
+## Exports, testing, and registration
+
+Pair source and compiled `./cli` exports in `package.json`, declaring `@nocobase/app-cli` and `@oclif/core` in `peerDependencies` (and `@nocobase/app-testing` in `devDependencies`).
+
+In `tests/cli/`, use `bindAppCommand()` and `runAppCommand()` from `@nocobase/app-testing/cli` (or `createTestAppConfig()` + `bindTestAppCommand()` when testing against a real fixture App; keep command tests sequential because stdio is captured):
 
 ```ts
 import { bindAppCommand, runAppCommand } from '@nocobase/app-testing/cli';
 import { describe, expect, it } from 'vitest';
-import cliPlugin from '../../cli/index.ts';
-import PreviewNotice from '../../cli/preview.ts';
 
-const Preview = bindAppCommand(PreviewNotice, {
+import cliPlugin from '../../cli/index.js';
+import PreviewNotice from '../../cli/preview.js';
+
+const Bound = bindAppCommand(PreviewNotice, {
   id: `${cliPlugin.topic}:preview`,
   rootDir: import.meta.dirname,
 });
-describe('preview command', () => {
-  it('returns one JSON result', async () => {
-    const run = await runAppCommand(Preview, ['--text', ' Hello ', '--json']);
-    expect(run.json()).toMatchObject({
+
+describe('notice preview', () => {
+  it('returns structured JSON on success and exit 2 on invalid input', async () => {
+    const ok = await runAppCommand(Bound, ['--text', ' Hello ', '--json']);
+    expect(ok.exitCode ?? 0).toBe(0);
+    expect(ok.json()).toMatchObject({
       ok: true,
-      command: 'notice-cli preview',
+      command: 'notice preview',
       result: { text: 'Hello', length: 5 },
     });
-    expect(run.exitCode).toBeUndefined();
-  });
-  it('reports invalid text with a nonzero exit', async () => {
-    const run = await runAppCommand(Preview, ['--text', ' ', '--json']);
-    expect(run.json()).toMatchObject({
-      ok: false,
-      error: { code: 'INVALID_TEXT' },
-    });
-    expect(run.exitCode).toBe(2);
+
+    const bad = await runAppCommand(Bound, ['--text', ' ', '--json']);
+    expect(bad.exitCode).toBe(2);
+    expect(bad.json()).toMatchObject({ ok: false, error: { code: 'INVALID_TEXT' } });
   });
 });
 ```
 
-If the generated `tests/cli/info.test.ts` asserts the whole command map contains only `info`, change it to `expect(cliPlugin.commands.info).toBe(PluginInfo)`. Keep the existing output tests rather than deleting them.
+Register in the App root and verify both source and built `dist/` execution:
 
 ```bash
-pnpm --filter @nocobase/app-plugin-notice-cli format
-pnpm --filter @nocobase/app-plugin-notice-cli check
+pnpm --filter @nocobase/app-plugin-notice check
+pnpm nocobase plugin register @nocobase/app-plugin-notice --no-install
+pnpm nocobase notice preview --text "Hello" --json
+pnpm build && node dist/cli/index.js notice preview --text "Hello" --json
 ```
 
-```bash
-pnpm nocobase plugin register @nocobase/app-plugin-notice-cli --no-install --dry-run
-pnpm nocobase plugin register @nocobase/app-plugin-notice-cli --no-install
-```
+## Related documentation
 
-```bash
-pnpm nocobase notice-cli preview --text " Hello "
-pnpm nocobase notice-cli preview --text " Hello " --json
-pnpm nocobase notice-cli preview --text " " --json
-```
-
-The first two return `Hello` and length 5. The final command returns `INVALID_TEXT` and exits with status 2. After the App’s `pnpm build`, run `node dist/cli/index.js notice-cli preview --text Hello --json` to check the deployment command too.
-
-## Development commands and hooks
-
-Put commands needed after deployment in `commands`. Put source-only compilation or generation commands in `devCommands`, which are omitted from the deployment command set.
-
-Use `buildHooks` or `devHooks` only when the App genuinely needs a generation step. Build stages are `beforeBuild`, `afterClientBuild`, `afterServerBuild` and `afterBuild`; development has `beforeDev`. A hook’s `command` is an executable-and-arguments array, not a shell string: no `&&`, pipes or redirects. Failure stops the pipeline, making hooks appropriate for required artifacts.
-
-See [Integrate plugin commands](../../app/cli/app-commands.md) for application-side setup and verification. Commands owned by one application can live directly in `cli/commands/`; see [Write application commands](../../app/cli/app-commands.md).
+- App-owned `app` commands: [Writing app commands](../../app/cli/app-commands.md)
+- Built-in CLI and JSON envelope reference: [CLI reference](../../reference/cli.md)
+- Structure and tests: [Plugin structure](../start/plugin-structure.md), [Plugin testing](../delivery/testing.md)

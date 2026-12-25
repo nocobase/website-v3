@@ -3,7 +3,7 @@ title: CLI 命令参考
 metaDescription: 查阅 NocoBase 3 应用命令行（pnpm nocobase）、package.json 质量脚本、配置与运行时存储编辑、数据库与备份命令、OpenAPI/授权/语言检查、插件注册与接管（plugin eject）、Skills 同步及 JSON 自动化契约。
 ---
 
-本页说明 NocoBase 3 应用的 `nocobase` 命令行（`@nocobase/app-cli`）及默认模板中的 `package.json` 脚本。创建应用、创建插件和生产发布安装由独立工具完成，见[创建并启动应用](../../manual/start/create-and-start.md)、[创建插件与目录结构](../plugins/start/create-and-structure.md)与[部署指南](../../manual/operations/deployment/overview.md)。
+本页说明 NocoBase 3 应用的 `nocobase` 命令行（`@nocobase/app-cli`）、默认模板中的 `package.json` 脚本以及创建本地插件与门户的 `@nocobase/create-plugin`、`@nocobase/create-portal` 选项。创建应用与生产发布安装见[创建并启动应用](../../manual/start/create-and-start.md)与[部署指南](../../manual/operations/deployment/overview.md)；动手开发见[编写第一个插件](../plugins/start/first-plugin.md)与[编写第一个门户](../portal/start/first-portal.md)。
 
 ## 调用入口
 
@@ -165,6 +165,47 @@ pnpm nocobase skills sync --dry-run
 - 预装的可选插件位于 `devDependencies` 并提供 Agent Skills：`plugin register` 将其启用并注册入口，`plugin unregister` 取消注册但保留开发依赖与 Skills，`plugin remove` 则连同同步的 Skills 一并卸载。
 - **`plugin eject`：** 支持插件短名（如 `users`），且不执行插件代码。支持 `--list`、`<package> <unit...>`、`--remove`、`--status`、`--merged`、`--check` 与 `--sync` 模式，均可用 `--dry-run` 预览。接管后的源码位于 `client/overrides/` 与 `server/overrides/`，对应 `index.ts` 为自动生成文件。见[插件管理](../plugins/delivery/build-and-publish.md)与[插件接管](../plugins/delivery/source-customization.md)。
 - **`skills sync`：** 根据已安装的 NocoBase 包与插件重新生成 `.agents/skills/`（及 `.claude/skills/`）。切勿直接修改同步副本，应修改源包后重新同步。见[插件 Skills](../plugins/delivery/plugin-skills.md)。
+
+## 创建插件脚手架（`@nocobase/create-plugin`）
+
+在已有 App 根目录运行，将本地插件生成在 `packages/app-plugin-<name>/` 并自动接入 pnpm 工作区（必须至少传入一个 `--with` 或使用 `--empty`，两者不可混用）：
+
+```bash
+pnpm create @nocobase/plugin@beta <name> (--with <capability>... | --empty) [options]
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `--with <capability>` | 显式选择能力（可重复传入，支持 `all`）：`database`、`server.service-providers`、`server.routes`、`server.jobs`、`server.locales`、`client.routes`、`client.components`、`client.service-providers`、`client.react-providers`、`client.locales`、`cli`、`skills` |
+| `--empty` | 仅生成包基础结构，不生成任何运行时入口 |
+| `--dir <directory>` | 显式指定目标 App 目录（默认当前目录） |
+| `--display-name <name>` / `--description <text>` | 设置包显示名与简介 |
+| `--no-install` | 写入插件与根工程文件但暂不运行 `pnpm install` |
+| `--dry-run` / `--json` | 只读预览生成计划，或输出统一 JSON 信封（失败时按 `error.code` 分支） |
+
+短名（如 `audit-log`）默认生成 `@nocobase/app-plugin-audit-log`，传入完整包名（如 `@my-company/app-plugin-audit-log`）保留自定义作用域。各能力对应的目录与入口见[插件结构](../plugins/start/plugin-structure.md)。
+
+## 创建门户脚手架（`@nocobase/create-portal`）
+
+在已安装并双端注册 `@nocobase/app-plugin-multi-portal` 的企业版 App 根目录运行，将本地门户生成在 `packages/app-portal-<name>/`，默认安装依赖并自动注册 Client 与 Server 入口：
+
+```bash
+pnpm create @nocobase/portal@beta <name> [options]
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `--dir <directory>` | 显式指定目标 App 目录（默认当前目录） |
+| `--template minimal` | 门户模板（当前仅支持 `minimal`） |
+| `--title <locale=text>` | 门户名称，可重复传入不同语言（不带语言前缀默认 `en-US`；含 `=` 的英文文本写 `en-US=A=B`） |
+| `--description <locale=text>` | 门户简介，可重复传入不同语言，允许留空 |
+| `--key <key>` | 自定义 `/portals/<key>` 与 `/api/portals/<key>` 路径段（默认取去掉 `app-portal-` 后的短包名，发布后保持稳定） |
+| `--icon <name>` | 门户图标（支持 12 个内置图标名，默认 `LayoutGrid`） |
+| `--tone <n>` | 图表色调整数 `1` 到 `5`（默认 `1`） |
+| `--no-install` | 仅写入文件并输出后续 `pnpm install` 与 `plugin register` 命令 |
+| `--dry-run` / `--json` | 只读预览生成计划与 `result.nocobase`，或输出机器可读 JSON |
+
+门户默认未安装，启动应用后需在 **系统设置 › 门户** 安装启用。完整流程与目录说明见[编写第一个门户](../portal/start/first-portal.md)与[门户结构](../portal/start/portal-structure.md)。
 
 ## 应用自有命令与品牌业务 CLI
 

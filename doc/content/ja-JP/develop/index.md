@@ -31,10 +31,10 @@ NocoBase 3 アプリケーションは、標準的で独立稼働する TypeScri
 
 | 領域 | 対象シーン | 主な入口 |
 | --- | --- | --- |
-| **アプリ開発** | 単一の業務アプリ構築（はじめに、データベース、サーバー、クライアント、CLI、設定、テスト、ビルド、デプロイ） | [プロジェクト構成](app/start/project-structure.md) · [テーブル作成とマイグレーション](app/database/migrations.md) · [サーバーサービスとコンテナ](app/server/services-and-container.md) · [ページとメニュー](app/client/pages-and-menus.md) |
-| **プラグイン開発** | 再利用可能な機能を独立プラグインとしてパッケージ化（各端拡張、ソースコードカスタマイズ、Skills、テスト、公開） | [プラグインを作るべき場面](plugins/start/when-to-write.md) · [作成とパッケージ構成](plugins/start/create-and-structure.md) · [最初のプラグインを書く](plugins/start/first-plugin.md) |
-| **ポータル開発**（エンタープライズ版） | 単一アプリ内で独立レイアウト、ルート名前空間、アクセス制御、インストールライフサイクルを持つ業務ポータルを構築 | [作成と登録](portal/create-and-register.md) · [ページとレイアウト](portal/pages-and-layout.md) · [業務 API とクライアント呼び出し](portal/api-and-client.md) |
-| **フレームワークとリファレンス** | 内部ランタイムの仕組みの理解や、コアパッケージ・トークン・HTTP API 規約・設定・CLI コマンドの参照 | [起動ライフサイクル](framework/startup-lifecycle.md) · [コアパッケージとプラグイン一覧](reference/packages-and-plugins.md) · [サービストークン一覧](reference/service-tokens.md) · [HTTP API 規約](reference/http-api.md) |
+| **アプリ開発** | 単一の業務アプリ構築（はじめに、データベース、サーバー、クライアント、CLI、設定、テスト、ビルド、デプロイ） | [プロジェクト構成](app/start/project-structure.md)、[テーブル作成とマイグレーション](app/database/migrations.md)、[サーバーサービスとコンテナ](app/server/services-and-container.md)、[ページとメニュー](app/client/pages-and-menus.md) |
+| **プラグイン開発** | 再利用可能な機能を独立プラグインとしてパッケージ化（各端拡張、ソースコードカスタマイズ、Skills、テスト、公開） | [プラグインを書くべき場面](plugins/start/when-to-write.md)、[最初のプラグインを書く](plugins/start/first-plugin.md)、[プラグイン構成](plugins/start/plugin-structure.md) |
+| **ポータル開発**（エンタープライズ版） | 単一アプリ内で独立レイアウト、ルート名前空間、アクセス制御、インストールライフサイクルを持つ業務ポータルを構築 | [ポータルを書くべき場面](portal/start/when-to-write.md)、[最初のポータルを書く](portal/start/first-portal.md)、[ポータル構成](portal/start/portal-structure.md) |
+| **フレームワークとリファレンス** | 内部ランタイムの仕組みの理解や、コアパッケージ・トークン・HTTP API 規約・設定・CLI コマンドの参照 | [起動ライフサイクル](framework/startup-lifecycle.md)、[コアパッケージとプラグイン一覧](reference/packages-and-plugins.md)、[サービストークン一覧](reference/service-tokens.md)、[HTTP API 規約](reference/http-api.md) |
 
 ## 次のステップ
 

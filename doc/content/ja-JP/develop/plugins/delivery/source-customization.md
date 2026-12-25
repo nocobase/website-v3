@@ -1,65 +1,68 @@
 ---
 title: ソースコードカスタマイズ
-metaDescription: package.json の nocobase.ejectable マニフェスト、page-kit と route-kit 公開エントリ、ソース同梱ルール、plugins:check と pack:check により、NocoBase 3 プラグインのページと API を nocobase plugin eject に対応させます。
+metaDescription: package.json の nocobase.ejectable マニフェスト、page-kit と route-kit の公開エクスポート、ソース同梱ルール、validateEjectableManifest() と testEjectableRoutes() の検証を通じて、NocoBase 3 プラグインのページと API を nocobase plugin eject で安全に上書きできるようにします。
 ---
 
-上書き可能ユニットを宣言すると、利用側アプリは `pnpm nocobase plugin eject` でプラグイン内の特定ページまたは API エンドポイントだけを `client/overrides/` や `server/overrides/` にコピーしてカスタマイズできます。プラグイン全体をフォークする必要はなく、残りのページ、サービス、スキーマ、アップグレードはパッケージから引き続き提供されます。アプリ側のイジェクト手順と上流マージは [プラグインソースの上書き](source-customization.md) を参照してください。
+上書き可能ユニットを宣言すると、利用側アプリは `pnpm nocobase plugin eject` でプラグイン内の特定のページまたは API エンドポイントのソースだけを `client/overrides/` や `server/overrides/` にコピーしてカスタマイズでき、プラグイン全体をフォークする必要がなくなります。残りのページ、サービス、データモデル、および今後のバージョンアップグレードはインストール済みパッケージから継続して提供されます。
 
-## 上書き可能ユニットを宣言する理由
+## 仕組みと互換性契約
 
-アプリがプラグインのページやエンドポイントを上書きするとき、CLI はコピー先ファイルの先頭行に元パッケージ名、バージョン、ファイルパス、SHA-256 ハッシュ、ユニット名を記録し、生成された上書きインデックスを更新します。プラグインのアップグレードを壊さずにこの運用を成り立たせるため、次の前提が求められます。
+利用側アプリが `pnpm nocobase plugin eject <plugin> <unit>` を実行すると、CLI はコピーしたファイルの先頭行に由来ヘッダー（上流パッケージ名、バージョン、ソースパス、SHA-256 ハッシュの先頭 12 文字、ユニット名）を書き込み、`client/overrides/index.ts` または `server/overrides/index.ts` を再生成します。
 
-- 列挙された各ユニットファイルは `node_modules/` からアプリ側へコピーされた状態のまま変更なしでコンパイルおよび実行できること。
-- 共通の状態管理、フック、Zod スキーマ、権限ガード、エラー変換はプラグインの公開エントリに置き、コピー側も不具合修正を引き継げるようにすること。
-- **公開契約**：ユニットのキー名、ルートの HTTP メソッドとパス、およびファイルが参照する公開エクスポートは互換性契約の一部になります。これらを変更すると上書き済みのアプリが壊れます。
+```bash
+pnpm nocobase plugin eject <plugin> --list     # プラグインが宣言する上書き可能ユニット一覧を表示
+pnpm nocobase plugin eject <plugin> <unit>     # 単一のページまたは API エンドポイントをイジェクト
+pnpm nocobase plugin eject --status            # イジェクト済みコピーと上流バージョンの変化を確認
+pnpm nocobase plugin eject --check             # 上書き登録の整合性を検証
+```
 
-`@nocobase/app-plugin-users` と `@nocobase/app-plugin-audit` が標準的な参照実装です。
+イジェクトされたソースが利用側アプリですぐに動作し、プラグインのアップグレード後も円滑にマージできるようにするため、プラグインは次の 3 つの契約を守る必要があります。
 
-## `package.json` にユニットを宣言する
+- **コピーしてそのまま動作する**：マニフェストに記載した各ファイルは、アプリディレクトリへコピーされた状態でインポートパスを手修正せずに型検査を通過し実行できること。
+- **共通処理は公開エクスポートに置く**：データ取得、状態管理、Zod スキーマ、権限ガード、エラーマッピングをプラグインの公開サブパスエクスポートに置いておくことで、イジェクト済みコピーもプラグインの不具合修正を自動で引き継げること。
+- **公開互換性契約**：マニフェストのユニットキー名、API の HTTP メソッドとパス、およびユニットファイルがインポートする公開シンボルはすべて公開契約の一部です。これらを破壊すると、対象ユニットをイジェクト済みのアプリでビルドや実行が失敗します。
 
-プラグインの `package.json` の `nocobase.ejectable` に、アプリが引き継げるページと API ルートを列挙します。
+## `package.json` に `nocobase.ejectable` を宣言する
 
-- **`nocobase.ejectable.client`**：登録済みの Client ルート `name` をキーとし、パッケージルートからの相対パス（`client/` 配下の `.ts`、`.tsx`、`.js`、`.jsx`、`.d.ts` は不可）を指定します。Client ユニット名は JavaScript 識別子に加えハイフンも許可されます。新規作成と編集など関連ルートが同じページファイルを共有する場合は、複数キーから同一ファイルを指せます。
-- **`nocobase.ejectable.server`**：API エンドポイントの OpenAPI `operationId` をキーとし、`server/` 配下のソースパスを指定します。アプリ側で生成されるサーバー上書きインデックスがその名前でインポートするため、Server ユニット名はハイフンなしの有効な JavaScript 識別子である必要があります。
-- ユニット名は同一パッケージ内の `client` と `server` を通じて一意でなければなりません。
+プラグインの `package.json` の `nocobase.ejectable` 配下に、上書きを許可するページと API を宣言します。
+
+- **`nocobase.ejectable.client`**：キーに登録済みの Client ルート `name`、値にプラグインルートからの相対パスとなる `client/` 配下のソースパス（`.ts`、`.tsx`、`.js`、`.jsx` のいずれか、`.d.ts` は不可）を指定します。ユニット名は有効な識別子（クライアント側ではハイフンを許可）とし、新規作成ページと編集ページのような関連ルートは同一のソースファイルを指すこともできます。
+- **`nocobase.ejectable.server`**：キーに API の OpenAPI `operationId`、値にプラグインルートからの相対パスとなる `server/` 配下のソースパスを指定します。アプリが生成するサーバー上書きインデックスがその名前をインポート変数名として使うため、ユニット名は有効な JavaScript 識別子（**ハイフン不可**）である必要があります。
+- 同一プラグイン内では、`client` と `server` の両側を通じてユニット名が重複してはいけません。
 
 ```json
 {
-  "name": "@nocobase/app-plugin-audit",
+  "name": "@my-company/app-plugin-announcements",
   "nocobase": {
     "ejectable": {
       "client": {
-        "auditLogs": "client/pages/audit-logs/index.tsx",
-        "auditLogsList": "client/pages/audit-logs/logs.tsx",
-        "auditLogDetail": "client/pages/audit-logs/detail.tsx",
-        "auditLogsSettings": "client/pages/audit-logs/settings.tsx"
+        "announcementsList": "client/pages/announcements/list.tsx",
+        "announcementDetail": "client/pages/announcements/detail.tsx"
       },
       "server": {
-        "auditListLogs": "server/routes/logs/list.ts",
-        "auditGetLog": "server/routes/logs/get.ts",
-        "auditGetSettings": "server/routes/settings/get.ts",
-        "auditUpdateSettings": "server/routes/settings/update.ts"
+        "announcementsList": "server/routes/announcements/list.ts",
+        "announcementsCreate": "server/routes/announcements/create.ts"
       }
     }
   }
 }
 ```
 
-## ページと API ルートの作成ルール
+## 上書き可能ソースの作成規約
 
-`validateEjectableManifest()` はプラグインのコードを実行したり依存をインストールしたりせず、AST パーサーで静的検証を行います。列挙したすべてのファイルは次の 4 ルールを満たす必要があります。
+`validateEjectableManifest()` はプラグインのコードを実行したり事前に依存関係をインストールしたりせず、AST による静的解析でマニフェスト記載ファイルを検証します。上書き可能として宣言する各ファイルは、次の 4 つの規約を満たす必要があります。
 
 ### サーバー側：1 エンドポイントにつき 1 ファイル
 
-`nocobase.ejectable.server` に記載する各ファイルは、`defineApiRoutes(({ container }) => new Hono()...)` をデフォルトエクスポートし、**1 つのエンドポイントだけ**を登録します。
+`nocobase.ejectable.server` に記載する各ファイルは、`defineApiRoutes(({ container }) => new Hono()...)` をデフォルトエクスポートし、**単一のエンドポイントのみを登録**します。
 
-- `/api` 配下のフルパス（例：`/users` や `/users/:userId`）を記述します。
-- すべてのミドルウェアをメソッド呼び出し（`.get()`、`.post()`、`.patch()`、`.put()`、`.delete()`）にインラインで並べ、サインインと権限チェックを先頭に置きます（招待照会など意図的に公開するルートを除く）。
-- `.use()` やワイルドカードは使用しません。ルーターレベルの `.onError()` は許可されます。
-- `server/routes/index.ts` はマウント順にルートを列挙するだけとし、固定セグメント（`/users/options`、`/users/invitations` など）を同階層のパラメータルート（`/users/:userId`）より前に置きます。
+- `/api` 以降のフルパス（例：`/announcements` や `/announcements/:id`）を記述します。
+- すべてのミドルウェアをエンドポイントメソッド（`.get()`、`.post()`、`.patch()`、`.put()`、`.delete()`）に直接インラインで並べ、認証と認可のガードを先頭に配置します（意図的に公開するエンドポイントを除く）。
+- **`.use()` の呼び出し禁止**、およびワイルドカードルートの登録禁止です。ルーターレベルの `.onError()` は使用できます。
+- `server/routes/index.ts` はマウント順にルート定義の配列を列挙するだけとし、固定パスセグメント（`/announcements/options` など）を同階層のパラメータパス（`/announcements/:id`）より前に配置します。
 
 ```ts
-// server/routes/users/list.ts
+// server/routes/announcements/list.ts
 import type { AppPluginApplication } from '@nocobase/app-server/plugins';
 import {
   apiErrorResponses,
@@ -71,85 +74,88 @@ import {
 } from '@nocobase/app-server/router';
 import { Hono } from 'hono';
 import {
-  guardUsers,
-  handleUsersApiError,
-  ListUsersQuery,
-  ManagedUserSchema,
+  AnnouncementSchema,
+  guardAnnouncements,
+  handleAnnouncementApiError,
+  ListAnnouncementsQuery,
   requireSignIn,
-  UsersPageMeta,
-} from '@nocobase/app-plugin-users/server/route-kit';
-import { userManagementServiceToken } from '@nocobase/app-plugin-users/server/tokens';
+} from '@my-company/app-plugin-announcements/server/route-kit';
+import { announcementServiceToken } from '@my-company/app-plugin-announcements/server/tokens';
 
-const usersListUsers: AppApiRouteContribution<AppPluginApplication> =
+const announcementsList: AppApiRouteContribution<AppPluginApplication> =
   defineApiRoutes(({ container }) => {
-    const users = container.resolve(userManagementServiceToken);
+    const service = container.resolve(announcementServiceToken);
     return new Hono()
-      .onError(handleUsersApiError)
+      .onError(handleAnnouncementApiError)
       .get(
-        '/users',
+        '/announcements',
         requireSignIn(container, { scopedKeys: true }),
-        guardUsers(container, 'view'),
+        guardAnnouncements(container, 'view'),
         describeRoute({
-          tags: ['Users'],
-          summary: 'List users',
-          operationId: 'usersListUsers',
+          tags: ['Announcements'],
+          summary: 'List announcements',
+          operationId: 'announcementsList',
           responses: {
-            200: listResponse(ManagedUserSchema, UsersPageMeta),
+            200: listResponse(AnnouncementSchema),
             ...apiErrorResponses,
           },
         }),
-        apiValidator('query', ListUsersQuery),
+        apiValidator('query', ListAnnouncementsQuery),
         async (context) => {
-          const filters = context.req.valid('query');
-          const page = await users.list(filters, context.get('userPolicies')[0]);
+          const query = context.req.valid('query');
+          const result = await service.list(query);
           return context.json({
-            data: page.items,
-            meta: { page: page.page, pageSize: page.pageSize, total: page.total },
+            data: result.items,
+            meta: { total: result.total },
           });
         },
       );
   });
 
-export default usersListUsers;
+export default announcementsList;
 ```
 
-### クライアント側：ページファイルは組み立てに徹する
+### クライアント側：ページは軽量な組み立てに徹する
 
-データ取得、保存状態、検証ロジック、再利用コンポーネントは公開するフックやコンポーネントにまとめます。ページファイル自体はそれらを組み立ててデフォルトエクスポートする薄い構成にし、アプリ側がテーブル列を追加したりフォームフックへ `extraFields` や `validate` を渡したりできるように設計します。
+データ取得、フォーム送信状態、バリデーションロジック、再利用ブロックは公開エクスポートするフックやコンポーネントに集約します。ページファイル自体はそれらを組み合わせてページコンポーネントをデフォルトエクスポートする役割に留め、フック側には列の追加や `extraFields` / `validate` の受け渡しといった拡張ポイントを用意しておきます。
 
-### パッケージ名インポートと `page-kit`、`route-kit`
+### パッケージ名でインポートし `page-kit` と `route-kit` を再利用する
 
-コピーされたファイルはアプリ側のディレクトリへ移動するため、プラグイン内部への相対インポートは即座に壊れます。
+ファイルがアプリディレクトリへコピーされると、プラグイン内の非公開モジュールを指す相対パスは即座に無効になります。
 
-- **非公開モジュールへの相対インポート禁止**：プラグイン自身の機能はフルパッケージ名の公開エントリからインポートします。Client は `<package>/client` または `<package>/client/page-kit`、Server は `<package>/server/route-kit` と `<package>/server/tokens` を公開するのが標準です。リクエストとレスポンスのスキーマはアプリが `.extend()` できるよう Zod オブジェクトとしてエクスポートします。
-- **`#` エイリアスはクライアントのみ**：Client ページファイルは `#components/*`、`#hooks/*`、`#lib/*` から汎用 UI を読み込めます。アプリにはサーバー側 `#` エイリアスがないため、Server ルートファイルで `#` を使うと `server-package-import` エラーになります。
-- パッケージ自身の `exports` に公開されたエントリファイルへの相対インポートは `plugin eject` 実行時にパッケージ名へ自動書き換えされますが、元ファイルとコピーを一致させるため最初からパッケージ名で書くことを推奨します。
+- **非公開モジュールへの相対インポート禁止**：共通機能はフルパッケージ名を使ってプラグインの公開サブパスからインポートします。クライアントでは `<package>/client` または `<package>/client/page-kit`、サーバーでは `<package>/server/route-kit` と `<package>/server/tokens` を公開するのが一般的です。リクエストとレスポンスのスキーマは、アプリ側が `.extend()` でフィールドを拡張できるよう Zod オブジェクトとしてエクスポートします。
+- **`#` エイリアスはクライアント側のみ使用可能**：クライアントページはアプリ共通の `#components/*`、`#hooks/*`、`#lib/*` をインポートできます。アプリ側にはサーバー向けの `#` エイリアスが存在しないため、サーバールートファイルでの `#` エイリアス使用は厳禁です（検証で `server-package-import` エラーになります）。
+- 本パッケージの `exports` で宣言された公開エントリへの相対インポートは、`plugin eject` のコピー時に自動でパッケージ名へ書き換えられます。ただし、プラグインソースとイジェクト後のコピーを一致させておくため、最初からパッケージ名で記述することを推奨します。
 
-### 翻訳名前空間の明示
+### 翻訳名前空間を明示する
 
-自身で翻訳テキストを描画するページコンポーネントでは、`useTranslation()` にプラグインパッケージ名を明示します。
+自身で翻訳テキストを描画するページコンポーネントでは、必ずプラグインパッケージ名を `useTranslation()` の名前空間として明示的に渡します。
 
 ```tsx
 import { useTranslation } from '@nocobase/i18n/client';
 
-export default function UsersPage() {
-  const { t } = useTranslation('@nocobase/app-plugin-users');
+export default function AnnouncementsListPage() {
+  const { t } = useTranslation('@my-company/app-plugin-announcements');
   // ...
 }
 ```
 
-`client/overrides/` にコピーされたページはプラグインの既定名前空間を継承できなくなるため、明示指定によって翻訳読み込みとアプリのロケール検証を維持します。コンポーネントの組み立てやリダイレクトのみを行い自身のテキストを持たないページでは `useTranslation()` を呼び出す必要はありません。
+ページがアプリの `client/overrides/` にコピーされると、ディレクトリパスから既定の名前空間を推測できなくなります。明示的に指定しておくことで、翻訳が正しく読み込まれ、アプリ側のローカライズ検証にも認識されます。子コンポーネントの組み合わせやリダイレクトのみを行い、自身でテキストを描画しないページでは `useTranslation()` を呼び出す必要はありません。
 
-## ソースと `dist` のパッケージング規約
+### 上書き対象に適さないルート境界
 
-上書き対応プラグインはコンパイル済み `dist/` に加えて `client/` と `server/` のソースを同梱し、`database/` ソースは必ず tarball から除外します。詳細は [マニフェストと公開エントリ](../start/create-and-structure.md) および [ビルドと公開](build-and-publish.md) を参照してください。
+業務ページと通常の `/api` 業務エンドポイントはすべて `nocobase.ejectable` に含めることを推奨します。低レベルの WebSocket アップグレードルート、実行時の動的ディスパッチャー、ネイティブの OAuth/OIDC プロトコルコールバック、および静的ビルド成果物エンドポイントのみを `nocobase.ejectable.server` の対象外にします。
+
+## ソースと `dist` のパッケージング規則
+
+`nocobase.ejectable` を宣言したプラグインをパッケージ化して公開する際は、`client/` と `server/` のソースおよびコンパイル済み `dist/` を同梱しつつ、**`database/` のソースは常に除外**します。
 
 | `package.json` フィールド | 上書き対応プラグインの要件 |
 | --- | --- |
-| `files` | `"client"`、`"server"`、`"dist"`（必要に応じ `"shared"`、`"locales"`、`"skills"`）を含める。`"!dist/client/**/*.js"` と `"!dist/client/**/*.js.map"` を除外。**`"database"` と `"CHANGELOG.md"` は常に除外** |
-| `exports` | 開発用ソースエントリ（`./server`、`./server/route-kit`、`./client`、`./client/page-kit`、`./package.json`） |
-| `publishConfig.exports` | 各 `./client` および `./client/*` は `types` を `./dist/client/...d.ts` に保ち `import` を `./client/...ts` ソースへ向ける。各 `./server` および `./server/*` は `types` と `import` ともに `./dist/server/...` のコンパイル済み出力を維持 |
-| `imports` と `publishConfig.imports` | `#components/*`、`#hooks/*`、`#lib/*` を `./client/.../*.js` にマップし、workspace 内とインストール済みパッケージの両方で同一解決できるようにする |
+| `files` | `"client"`、`"server"`、`"dist"`（必要に応じて `"shared"`、`"skills"`）を含め、`"!dist/client/**/*.js"` と `"!dist/client/**/*.js.map"` を除外する。**`"database"` と `"CHANGELOG.md"` は常に除外する** |
+| `exports` | 開発時のソースエントリ（`./server`、`./server/route-kit`、`./client`、`./client/page-kit`、`./package.json`） |
+| `publishConfig.exports` | 各 `./client*` エントリは `types` に `./dist/client/...d.ts` を残し、`import` は `./client/...ts` のソースを指す。各 `./server*` エントリは `types` と `import` の双方でコンパイル済みの `./dist/server/...` を指す |
+| `imports` と `publishConfig.imports` | `#components/*`、`#hooks/*`、`#lib/*` を `./client/.../*.js` にマッピングし、ワークスペースとインストール済みパッケージで解決結果が一致するようにする |
 
 ```json
 {
@@ -188,67 +194,53 @@ export default function UsersPage() {
 }
 ```
 
-`server/` ソースが許可され `database/` ソースが禁止される理由：
+> **`server/` ソースは同梱できるのに `database/` ソースを必ず除外する理由**：サーバーランタイムはファイルパス走査で `server/` を自動読み込みしなくなったため、同梱された `server/` は `nocobase plugin eject` のコピー用途のみに使われ、`dist/server/` を覆い隠しません。一方、データベースマイグレーションとシードは `baseDir` からの相対パスで読み込まれるため、公開パッケージにはコンパイル済みの `dist/database/` と `.manifest.json` だけが含まれるようにする必要があります。
 
-- 共通の `pack:check` は `nocobase.ejectable` を宣言するパッケージに限り `dist/` と並べて `server/` ソースの同梱を許可します。現在のサーバーランタイムはファイルパス走査で `server/` 配下を自動読み込みしないため、`dist/server/` を覆い隠さずに `nocobase plugin eject` やエージェントへソースを提供できます。
-- 一方、マイグレーションとシードは引き続き `baseDir` 相対パスで解決され、`nocobase-db-manifests` が生成する `.manifest.json` でチェックサムを検証します。`database/` ソースを tarball から外すことで、公開パッケージは常に `dist/database/` 配下のコンパイル済みタスクのみを実行します。
+## 自動検証
 
-## トランスポートとディスパッチャーの適用除外
-
-業務ページと標準 `/api` エンドポイントはすべて `nocobase.ejectable` に列挙します。フレームワーク基盤に属するトランスポート、実行時ディスパッチャー、モジュール資産配信、認証コールバックのみが `nocobase.ejectable.server` の対象外となります。
-
-- **WebSocket アップグレードエンドポイント**：例として `@nocobase/app-plugin-deployment` のデーモン向け WebSocket 接続ルート（`server/routes/daemons.ts`）。通常 HTTP には `426` を返し、実際のアップグレードはアプリの WebSocket レジストリーが処理します。
-- **実行時 API ディスパッチャー**：例として `@nocobase/app-plugin-multi-portal` の `/api/portals/<key>` 実行時ディスパッチャー（`server/portal-api/dispatcher.ts`）。ポータルアクセス権を検証し、各ポータルの `definePortalApiRoutes` へ転送します。
-- **プロトコルコールバックとモジュール成果物ルート**：ネイティブ認証の OIDC コールバック、ブラウザー SSO エントリのリダイレクト（`@nocobase/app-plugin-platform-sso`）、事前ビルド済みモジュール資産配信ルート（`@nocobase/app-plugin-approvals-pro`）など。
-
-NocoBase 製品リポジトリではこれらの基盤ルートが `scripts/check-plugin-policies.mjs` に明示的な除外対象として登録されており、通常の業務 API ルートは除外されません。
-
-## テスト、`plugins:check`、`pack:check` による検証
-
-### 静的マニフェスト検証とルート単体テスト
-
-`@nocobase/app-testing/cli` の `validateEjectableManifest()` を使って Vitest テストを追加します。
+プラグインのテストで `validateEjectableManifest()` と `testEjectableRoutes()` を組み合わせて使うことで、静的マニフェスト規約と単一エンドポイントの匿名アクセス安全性を同時に検証できます。
 
 ```ts
-// tests/plugin.test.ts
+// tests/server/ejectable.test.ts
 import path from 'node:path';
 import { validateEjectableManifest } from '@nocobase/app-testing/cli';
+import { testEjectableRoutes } from '@nocobase/app-testing/server';
+import { authenticationToken } from '@nocobase/app-plugin-authentication';
+import { authorizationToken } from '@nocobase/app-plugin-authorization';
 import { describe, expect, it } from 'vitest';
+import packageMetadata from '../../package.json' with { type: 'json' };
+import plugin from '../../server/plugin.js';
 
-describe('ejectable manifest', () => {
-  it('passes static ejectable validation', async () => {
-    expect(
-      await validateEjectableManifest(path.resolve(import.meta.dirname, '..')),
-    ).toEqual([]);
+describe('ejectable units', () => {
+  it('passes static ejectable manifest validation', async () => {
+    const problems = await validateEjectableManifest(
+      path.resolve(import.meta.dirname, '../..'),
+    );
+    expect(problems).toEqual([]);
+  });
+
+  // 上書き可能なエンドポイントを 1 つずつ単独でマウントし、匿名リクエストが認証を回避して業務サービスへ到達しないことを検証
+  testEjectableRoutes({
+    units: packageMetadata.nocobase.ejectable.server,
+    load: (file) => import(/* @vite-ignore */ `../../${file}`),
+    mounted: plugin.routes,
+    authentication: authenticationToken,
+    authorization: authorizationToken,
   });
 });
 ```
 
-`validateEjectableManifest()` が報告する問題コード：
+`validateEjectableManifest()` が返す構造化エラーコードは次のとおりです。
 
-| コード | 内容 |
+| エラーコード | 意味 |
 | --- | --- |
-| `manifest-missing` / `manifest-invalid` | `nocobase.ejectable` の欠落、不正なサイド名、不正または重複したユニット名、対象外のファイルパス |
-| `file-missing` / `file-unreadable` | 指定ファイルが存在しない、または構文解析に失敗 |
-| `relative-import` | パッケージ公開エントリ以外の相対パスインポートを検出 |
-| `server-package-import` | サーバー側の上書き対象ファイルが `#` エイリアスをインポート |
-| `server-use` | サーバー側の上書き対象ファイルが単一エンドポイントへのインライン記述ではなく `.use()` を呼び出し |
+| `manifest-missing` / `manifest-invalid` | `nocobase.ejectable` の欠落、不正なグループ名、ユニット名形式違反またはクライアントとサーバー間の重複、範囲外のファイルパス |
+| `file-missing` / `file-unreadable` | マニフェストに記載されたファイルが存在しない、または構文エラーがある |
+| `relative-import` | 公開エントリ以外への相対パスインポートを含んでいる |
+| `server-package-import` | サーバー側の上書き可能ファイルが `#` エイリアスをインポートしている |
+| `server-use` | サーバー側の上書き可能ファイルが、単一エンドポイントへのインライン記述ではなく `.use()` を呼び出している |
 
-あわせて各サーバールートファイルを個別にマウントし、匿名リクエストの応答（保護ルートなら `401`、意図的な公開ルートなら期待レスポンス）を検証します（[ルートと HTTP API](../extensions/server.md)）。
+## 関連ドキュメント
 
-### リポジトリポリシーと tarball の検証
-
-リリース前にワークスペースルートで次を実行します。
-
-```bash
-pnpm plugins:check
-pnpm pack:check
-```
-
-- `pnpm plugins:check` は `validateEjectableManifest()` を実行し、登録済みのすべての Client ページ名が `nocobase.ejectable.client` に含まれること、および除外対象以外のすべての登録済み API ルートが `nocobase.ejectable.server` にソースエントリを持つことを検証します。
-- `pnpm pack:check` は実際にパッケージをパックし、`files` の衛生チェック（`nocobase.ejectable` 宣言時のみ `server/` を許可、`database/` ソースと `CHANGELOG.md` は禁止）、`exports` と `publishConfig.exports` の整合性、`workspace:` と `catalog:` の未解決プロトコル不在、`publint`、`@arethetypeswrong/cli` を一括確認します。
-
-## 次のステップ
-
-- アプリ側でのコピー、状態確認、上流マージ手順は [プラグインソースの上書き](source-customization.md) を参照してください。
-- テストおよび公開ゲート全体は [テストと検証](testing.md) と [ビルドと公開](build-and-publish.md) を参照してください。
+- アプリ側のイジェクトと上書きルール：[ルート](../../app/server/routes.md)、[ページとメニュー](../../app/client/pages-and-menus.md)、[CLI リファレンス](../../reference/cli.md)
+- プラグインのテストとパッケージ公開：[テスト](testing.md)、[ビルドと公開](build-and-publish.md)

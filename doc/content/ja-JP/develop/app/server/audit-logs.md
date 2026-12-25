@@ -1,133 +1,154 @@
 ---
 title: 監査ログ
-metaDescription: NocoBase 3 アプリで @nocobase/app-plugin-database-explorer による読み取り専用スキーマ参照と、@nocobase/audit および Enterprise 版 @nocobase/app-plugin-audit の監査ログを組み込む方法を解説します。
-minimumEdition: enterprise
+metaDescription: "NocoBase 3 サーバーでコミュニティ版 @nocobase/audit（describeAudit・マスキングと切り詰め・バックプレッシャー・JSONL ファイル出力・カスタムドライバー）と Enterprise 版 @nocobase/app-plugin-audit（DB 保存・risk: high 管理権限・スコープ付き API キー・非公開ディスク非同期 Excel エクスポート）を用いて業務監査ログを構築します。"
 ---
 
-NocoBase 3 は、アプリケーションの診断と運用追跡のために 2 つの機能を提供します。
+NocoBase 3 の監査ログは、重要な変更操作や管理アクションについて操作者・時刻・対象レコードおよび結果（`success`・`failure`・`denied`）を記録します。
 
-- **`@nocobase/app-plugin-database-explorer`**（Community エディション）：構成済みデータベース接続、論理 Collection、フィールド、物理スキーマを参照する読み取り専用 API と型付きクライアントを提供します。
-- **`@nocobase/audit`** と **`@nocobase/app-plugin-audit`**（**Enterprise エディション**）：「誰が、いつ、どのレコードに対して何を行い、成功、失敗、拒否のいずれになったか」を記録します。JSON Lines ファイル出力（`driver: file`）はデフォルトテンプレート付属の `@nocobase/audit` で利用でき、データベース保存（`driver: database`）、**システム設定 › 監査ログ** 画面、保持期間設定、Excel エクスポートには Enterprise 版商用プラグイン `@nocobase/app-plugin-audit` が必要です。
+管理画面 **システム設定 › 監査ログ** での検索・保持期間設定・エクスポート手順は [監査ログ](../../../manual/foundation/audit-logs.md) を参照してください。
 
-管理画面での操作手順は[データベース](../../../manual/foundation/database.md)および[監査ログ](../../../manual/foundation/audit-logs.md)を参照してください。
+## コミュニティ版と Enterprise 版の機能分担
 
-## データベースブラウザ（`@nocobase/app-plugin-database-explorer`）
+| パッケージ | エディションとポリシー | 主な機能 |
+| --- | --- | --- |
+| `@nocobase/audit`（`.`・`./runtime`・`./locales`） | コミュニティ版（`server/app.ts` で `AuditProvider`、`server/config/index.ts` で `defineAuditConfig()` を組み込み済み） | `describeAudit`、`auditRecordKey`、`auditServiceToken`、内蔵 `file` JSON Lines ローテーション出力、マスキング・切り詰め上限、バックプレッシャー保護、カスタムトランスポート拡張 |
+| `@nocobase/app-plugin-audit` | **Enterprise 版**（`edition: "enterprise"`、`pluginPolicy: "do-not-preinstall"`） | DB 保存ドライバー（`driver: 'database'`）、`auditStoreToken` / `auditExportsToken`、イジェクト可能な 8 管理ルート、日次保持期限クリーンアップ、非公開ディスク非同期 Excel エクスポート、`audit.storage` クラスタ検査 |
 
-### 登録と読み取り専用スキーマ API の保護
+`@nocobase/audit` は独立ライブラリであり、`@nocobase/app-server/audit` サブパスは存在しません。
 
-Authentication と Authorization のあとに `@nocobase/app-plugin-database-explorer/server` と `@nocobase/app-plugin-database-explorer/client` を登録します。プラグインは API のみを提供し、ページは含みません（デフォルトテンプレートはアプリ所有のデータベースブラウザ画面を同梱しています）。
+## 業務監査イベントの記録（@nocobase/audit）
 
-画面と 4 つのエンドポイントは共通して `DATABASE_EXPLORER_ACCESS`（`page:database-explorer/access`）を要求します。システム管理者は既に `page:*/access` を保持しており、他ロールへ許可する場合は `{ resource: { type: 'page', id: 'database-explorer' }, actions: [{ action: 'access' }] }` を付与します。
+### describeAudit によるルート監査と対象解決の宣言
 
-| 参照対象 | エンドポイント（`Cache-Control: private, no-store`） |
-| --- | --- |
-| 構成済み接続一覧 | `GET /api/databaseExplorer/connections` |
-| Collection 一覧（`pageSize` 1〜500、不透明 `pageToken`、任意の `refresh=true`） | `GET /api/databaseExplorer/connections/:connection/collections` |
-| 論理 Collection 定義、フィールド、解決警告 | `GET /api/databaseExplorer/connections/:connection/collections/:collection` |
-| 物理カラム、インデックス、キー、制約 | `GET /api/databaseExplorer/connections/:connection/collections/:collection/physicalSchema` |
-
-アプリ画面では `@nocobase/app-plugin-database-explorer/client` の `DatabaseExplorerClient`（`allCollections()` はページ巡回を行い上限到達時に `truncated` を返却）を、サーバー側では `listConnections`、`listCollections`、`readCollection`、`readPhysicalCollection`、`DATABASE_EXPLORER_PAGE` を利用できます。4 つのルートは `pnpm nocobase plugin eject database-explorer --list` でイジェクト可能です（[プラグインのイジェクトと上書き](../../plugins/delivery/source-customization.md)を参照）。
-
-### セキュリティと読み取り専用の境界
-
-- 接続要約は厳格な許可リスト（名前、方言、管理モードのみ）で生成され、パスワード、ユーザー名、ホスト、ポート、ソケットパス、SQLite ファイルパス、TLS 情報を一切返しません。許可リストを広げないでください。
-- 書き込みエンドポイントは存在しません。スキーマ変更は必ず[マイグレーションとシード](../database/migrations.md)で行います。なお、管理対象接続での初回読み取り時に内部の `__nocobase_collection_metadata` が初期化されることがありますが、業務テーブルやレコードは変更されません。
-
-## 監査ログ（`@nocobase/audit` と Enterprise 版 `@nocobase/app-plugin-audit`）
-
-### `describeAudit` で業務操作を記録する
-
-既存の認証、認可、入力検証ミドルウェアと並べて、`@nocobase/audit` の `describeAudit(...)` をサーバー業務ルートへ追加します（[ルートと API](routes.md)を参照）。
+カスタム HTTP ルートに `describeAudit()` ミドルウェアを装着して構造化 `AuditEvent` を記録します。静的オブジェクトのほか動的関数 `(ctx) => AuditRouteOptions` も渡せます。
 
 ```ts
-import { describeAudit } from '@nocobase/audit';
+import { Hono } from 'hono';
+import { auditRecordKey, describeAudit } from '@nocobase/audit';
+import { defineApiRoutes } from '@nocobase/app-server/router';
 
-const auditProductUpdate = describeAudit({
-  action: 'products.update',
-  resource: 'products',
-  operationName: {
-    ns: 'my-app',
-    key: 'audit.products.update',
-    defaultValue: 'Update a product',
-  },
-  target: (context) => ({
-    collection: 'products',
-    key: context.req.param('id'),
-  }),
-  captureBody: false,
-});
-
-router.patch('/products/:id', auditProductUpdate, ...productUpdateHandlers);
+export default defineApiRoutes(() =>
+  new Hono().post(
+    '/orders/:id/refund',
+    describeAudit({
+      resource: 'orders',
+      action: 'refund',
+      operationName: 'Refund order',
+      operationNameI18n: { ns: 'orders', key: 'audit.refundOrder' },
+      resolveTargets: (c, result) => [
+        {
+          collection: 'orders',
+          key: auditRecordKey(c.req.param('id') ?? result.body?.data?.id),
+        },
+      ],
+      captureBody: false,
+    }),
+    async (c) => {
+      // 返金処理を実行
+      return c.json({ data: { id: c.req.param('id'), status: 'refunded' } });
+    },
+  ),
+);
 ```
 
-- `target` では業務レコード全体ではなくコレクション名と主キーを返します。新規作成のように処理後に主キーが確定する場合は `resolveTargets` を使用します。
-- 動的設定更新のように自身で監査記録を行うルートは `describeAudit(false)` で明示的に除外します。
-- `operationName` の翻訳キーは `client/locales/`（一覧と詳細画面用）と `server/locales/`（サーバー側の Excel エクスポート用）の **双方** に追加し、`ns` にはアプリの `package.json` の `name`（プラグイン所有ルートではプラグインパッケージ名）を指定します。
+- 作成系ルート（実行前に ID がない操作）では `resolveTargets(c, result)` でレスポンスから対象キーを抽出します。
+- 操作名の多言語表示には `operationNameI18n: { ns, key }` を指定し、`server/locales/` と `client/locales/` に対訳を用意します。
+- クライアント IP の解決は `auth.advanced.ipAddress.trustedProxies` と `auth.advanced.ipAddress.ipAddressHeaders` の設定に従います。
 
-### `config.yml` での複数出力先とマスキング設定
+### 自動監査対象、認証試行フラグ、冪等リプレイのスキップ
 
-`audit.transports` は 1 件の監査イベントを複数の出力先へ配信できます。
+明示的な `describeAudit()` に加え、フレームワークは次の 3 ケースを自動処理します。
+
+- **自動監査対象**：Repository から生成される変更ルート（`createOne`・`updateOne`・`deleteOne`、既定 `captureBody: false`）および動的設定ストアへの書き込みは自動監査されます。通常の読み取りクエリは監査しません。
+- **冪等リプレイのスキップ**：冪等キャッシュから応答されたリクエスト（`Idempotency-Replayed: true`）は重複監査を防ぐため自動でスキップされます。
+- **認証試行の専用扱い**：ログインや認証検証ルートに `authenticationAttempt: true` を指定すると、失敗時は `'denied'` ではなく `outcome: 'failure'` として記録され、認証情報やスナップショットの露出を防ぐためアクター詳細と本文スナップショットが除外されます。
+
+### マスキング規則、ペイロード切り詰め、バックプレッシャー上限
+
+監査処理が主系トラフィックを阻害したり機密を漏洩したりしないよう、次の保護上限が組み込まれています。
+
+- **組み込み文字列クレンジングとカスタム規則**：`Bearer` / `Basic` トークン、JWT、URL の認証情報・クエリ・フラグメント・Webhook トークンを自動除去し、加えて `audit.redact` でカスタム規則を追加できます。
+- **JSON 本文キャプチャの制約**：`captureBody: true` 指定時かつ JSON コンテンツタイプのみキャプチャします。生データ上限 `256 KiB`・スナップショット上限 `16 KiB`・読み取りタイムアウト `1` 秒・最大深度 `32`（超過時は `$auditTruncated: true` を付与）。不要な場合は既定の `captureBody: false` を維持してください。
+- **対象・ロール数上限**：1 イベントあたり最大 `64` ターゲット、`256` ロール。
+- **配信バックプレッシャー**：宛先ごとに書き込みタイムアウト `1` 秒、待機キュー上限 `64` 件。溢れたイベントは 60 秒間隔でレート制限された警告ログを出しつつ破棄され、業務 API を停止させません。
+
+### ファイルトランスポート設定とカスタムドライバー
+
+コミュニティ版内蔵の `file` ドライバーは、`config/config.yaml` で単体または複数宛先と併用できます。
 
 ```yaml
 audit:
-  enabled: true
-  autoDetect: false
-  captureBody: false
-  retentionDays: 180
+  retentionDays: 180 # 既定 180 日（範囲 7..3650。ファイル出力は起動時に読み込み）
   transports:
-    history:
-      driver: database
-    localFile:
+    - name: localArchive
       driver: file
       options:
-        path: audit/events.jsonl
+        path: storage/audit/audit.jsonl
         maxFileSizeMB: 50
         retentionDays: 180
-  redact:
-    fields: [identityNumber, appSecret]
-    paths:
-      - payload.profile.mobile
-      - data.payload.profile.mobile
 ```
 
-- **`driver: database`**（Enterprise 版 `@nocobase/app-plugin-audit`）：管理画面での検索、絞り込み、Excel（`.xlsx`）エクスポート向けに DB へ保存します。重複書き込みを防ぐため DB 出力先はアプリごとに 1 つにしてください。保持日数は `audit.retentionDays`（`AUDIT_RETENTION_DAYS` または動的設定）で管理され、旧 `auditSettings` テーブルは参照されません。
-- **`driver: file`**（`@nocobase/audit` 標準、商用プラグイン不要）：UTC 日付とサイズでローテーションする JSON Lines ファイルを出力します（既定 `maxFileSizeMB: 50`、`retentionDays: 180`）。複数インスタンスでは出力ディレクトリまたは接頭辞を分けてください。
-- **機密情報のマスキング**：本文記録時はパスワードやトークンが自動で `******` に置換されます。`captureBody: true` は本当に必要なルートのみ有効化し（先に全体の `captureBody: false` を外す）、ルート単位の `redact: { fields, paths }` とアプリ全体の `audit.redact` を組み合わせて保護します。
+- **ローテーションと権限**：UTC 日付と `maxFileSizeMB`（既定 `50`）で `<stem>.<YYYY-MM-DD>.<000000>.jsonl` へローテーションし、ディレクトリ `0o700`・ファイル `0o600` を強制します。相対パスは `storage/` 配下に制限されます。
+- **カスタムドライバーとアクター解決**：`@nocobase/audit` の `auditServiceToken` から `registerDriver(driver)` や `registerActorResolver(resolver)` を登録して外部 SIEM 等へ連携できます。
 
-![機密フィールドがマスクされ通常項目が保持された監査ログ詳細](https://static-docs.nocobase.com/v3/core/audit-logs/redacted-detail.png)
+## Enterprise 版 DB 監査とエクスポート（@nocobase/app-plugin-audit）
 
-### 権限、エクスポート、カスタマイズ（Enterprise 版 `@nocobase/app-plugin-audit`）
+### database ドライバーの有効化、保持期間、定期削除
 
-Enterprise ライセンスを確認のうえ `@nocobase/app-plugin-audit/client` と `@nocobase/app-plugin-audit/server` を登録してマイグレーションを適用すると、**システム設定 › 監査ログ** が有効になります。
+DB 上での検索・絞り込み・オンライン保持期間変更・Excel エクスポートには、Enterprise 版プラグイン **`@nocobase/app-plugin-audit`**（`edition: "enterprise"`、`pluginPolicy: "do-not-preinstall"`）を使用します。
 
-![フィルター、対象オブジェクト、結果を表示する監査ログ一覧](https://static-docs.nocobase.com/v3/core/audit-logs/list.png)
+`server/plugins.ts` に登録し、`config/config.yaml` に `driver: database` を追加します（`driver: file` との併用可）。
 
-![実行者、影響レコード、結果、リクエスト ID を表示する監査ログ詳細](https://static-docs.nocobase.com/v3/core/audit-logs/detail.png)
+```ts
+// server/plugins.ts
+import auditPlugin from '@nocobase/app-plugin-audit/server';
 
-- **認可**：ページ権限は `pageAccess('settings.auditLogs')`、操作権限は `actionAccess('audit.logs', 'read' | 'manage' | 'export')` です。保持期間を変更する `manage` は人間専用（`humanOnly`）で API キーを拒否し、更新時には空でない設定 `revision` が必須です。エクスポートファイルは要求者本人のみダウンロードできます（有効期限 24 時間、Excel には本文を含みません）。
-- **イジェクト可能な画面と API**：`pnpm nocobase plugin eject audit --list` で `auditLogs`、`auditLogsList`、`auditLogDetail`、`auditLogsSettings`、`auditExportDownload` および 8 つの `/api/audit*` ルートをカスタマイズできます。`@nocobase/app-plugin-audit/client/page-kit` と `@nocobase/app-plugin-audit/server/route-kit` を再利用し、スキーマ拡張時は日付範囲検証を保つ `safeExtend()` を使ってください。
-
-## シナリオと Coding Agent プロンプト
-
-### 例：商品更新の監査マスキングと読み取り専用スキーマ参照の統合
-
-```text
-1. @nocobase/app-plugin-database-explorer が Authentication と Authorization の後に
-   登録されていることを確認し、DatabaseExplorerClient 画面が DATABASE_EXPLORER_ACCESS、
-   不透明 pageToken、truncated 表示を守り、接続シークレットや書き込み操作を含まないことを
-   確認してください。
-2. @nocobase/audit の describeAudit を商品の作成、更新、削除ルートへ追加し（作成では
-   resolveTargets を使用し、機密項目をマスク）、client/locales/ と server/locales/ に
-   多言語の operationName を追加してください。config.yml の audit.transports を構成し
-   （Enterprise 版 @nocobase/app-plugin-audit が導入済みなら driver: database、必要に
-   応じて driver: file）、明示的な要件がない限り captureBody は無効のままにしてください。
-一般ユーザーによる 403 拒否、マスキング済み監査詳細、言語切替時の操作名翻訳を検証してください。
+export default [
+  // ...他のプラグイン
+  auditPlugin,
+];
 ```
 
-## 開発上の制約と検証
+```yaml
+audit:
+  retentionDays: 180
+  transports:
+    - name: primaryDb
+      driver: database
+    - name: localArchive
+      driver: file
+      options:
+        path: storage/audit/audit.jsonl
+```
 
-- **データベースブラウザの読み取り専用と非公開境界を守る**：無権限（`403 DATABASE_EXPLORER_FORBIDDEN`）、接続不能（`503`）、存在しない Collection（`404`）、複数ページ巡回をテストしてください。
-- **重複監査や機密出力を避ける**：通常の参照クエリやパスワード、API キーを記録しないでください。成功、失敗、拒否の 3 パターンが意図どおり残ることを検証します。
-- **ファイル出力と Enterprise 版 DB 監査を区別する**：アプリが標準の `@nocobase/audit` ファイル出力のみか、Enterprise 版 `@nocobase/app-plugin-audit` まで導入しているかを確認し、イジェクト済みユニットがある場合は `pnpm nocobase plugin eject --check` で整合性を検証してください。
+- **`driver: database` に `options` は指定不可**：任意の `options` を渡すと起動時にエラーになります。
+- **日次クリーンアップ**：UTC `0 3 * * *` の定期ジョブで期限切れの DB 行とエクスポートファイルを削除します。
+- **トークン**：`@nocobase/app-plugin-audit/server/tokens` が `auditStoreToken` と `auditExportsToken` を公開します。
 
-関連ガイド：[データベースエンジン](../database/repositories.md)、[マイグレーションとシード](../database/migrations.md)、[ルートと API](routes.md)、[動的設定、外観、多言語](../configuration.md)、[プラグイン管理](../../plugins/delivery/build-and-publish.md)、[アプリの開発を続ける](../../../getting-started/develop-your-first-app.md#改善して開発を続ける)、[テストと検証](../testing.md)。
+### 管理 API、risk: high 権限、スコープ付き API キー
+
+ページ権限 `pageAccess('settings.auditLogs')` と設定リソース `audit.logs`（`surface: 'settings'`）の 3 アクション（`read`、`export`（`risk: 'sensitive'`）、**`manage`（`risk: 'high'`）**）を登録します。
+
+全 8 ルートがイジェクト可能（`pnpm nocobase plugin eject audit`）で、`Cache-Control: private, no-store` と `authenticationToken.required({ scopedKeys: true })` を適用します。
+
+| 権限アクション | エンドポイント | 挙動 |
+| --- | --- | --- |
+| `audit.logs/read` | `GET /api/audit/logs`、`GET /api/audit/logs/:id`、`GET /api/audit/filterOptions` | ページング上限 `page × pageSize <= 10_000`（`AUDIT_LIST_WINDOW`）、`pageSize` は `1..100`（既定 `20`） |
+| `audit.logs/manage`（`risk: 'high'`） | `GET /api/audit/settings`、`PATCH /api/audit/settings` | 両ルートとも `manage` 権限＋`credentialRouteSecurity` を要求。`PATCH` は `retentionDays` 更新または `restore: true` を受け付け、現在の `revision` が必須（競合時は `409 CONFIG_REVISION_CONFLICT`） |
+| `audit.logs/export`（`risk: 'sensitive'`） | `POST /api/audit/exports`、`GET /api/audit/exports/:id/meta`、`GET /api/audit/exports/:id` | 非同期エクスポート開始・状態確認・ダウンロード |
+
+> **API キーと Agent の境界**：実行時の `audit.logs/manage` は `humanOnly` ではなく `risk: 'high'` です。`audit.logs/manage` を明示付与したスコープ付き API キーおよび「自分と同じ」個人キーは許可されますが、呼び出し元に従う Agent はすべての `risk: 'high'` アクションを除外します。
+
+### 非公開ディスクによる非同期 Excel エクスポートとクラスタ検査
+
+- **非同期エクスポートの流れ**：`POST /api/audit/exports` はレート制限付きで即座に HTTP `202` を返し、[バックグラウンドジョブ](jobs.md) で `.xlsx`（リクエスト／レスポンススナップショットは含まない）を生成し、完了時にアプリ内受信箱へ通知します。ファイル有効期限は `24` 時間で、実行した本人のみ参照・ダウンロードできます。
+- **非公開ディスク必須**：エクスポート先には公開 `url` を持たない `@nocobase/drive` の **非公開ディスク** が必須です。複数インスタンス環境では共有ストレージ（S3 / OSS）を設定する必要があり、ローカルディスク構成の場合は `audit.storage` クラスタ準備チェックが警告を出します。
+
+## 検証とテスト
+
+監査組み込みの検証では次の 4 点をテストします。
+
+1. `success`・`failure`・`denied` の 3 結果が正しく記録され、`Idempotency-Replayed: true` のリプレイが重複記録されないこと。
+2. 権限のないユーザーが検索・設定・エクスポート API で `403` を受け取り、古い `revision` による `PATCH /api/audit/settings` が `409 CONFIG_REVISION_CONFLICT` になること。
+3. 組み込みクレンジングとカスタム `redact` によりトークン・パスワード・`authenticationAttempt` 本文が永続化されないこと。
+4. Enterprise 監査ユニットをイジェクトした場合は `pnpm nocobase plugin eject --check` で整合性を確認すること。

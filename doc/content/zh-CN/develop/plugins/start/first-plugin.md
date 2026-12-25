@@ -1,49 +1,47 @@
 ---
 title: 编写第一个插件
-description: 在 App 中实现公告栏插件，走通接口、页面、菜单、测试和注册的完整过程。
+metaDescription: 在已有 NocoBase 3 应用中使用 @nocobase/create-plugin 创建公告栏插件骨架，逐步完成服务端接口、前端页面、菜单、多语言、测试、注册与构建验证。
 ---
 
-本篇实现一个“公告栏插件”：在 App 菜单中打开公告栏，页面请求插件提供的接口并显示公告列表。这个例子同时用到 Client 和 Server，能直观看到插件如何为应用增加功能。
+本篇在已有 NocoBase 3 应用中从零创建并实现一个“公告栏插件”：在应用菜单中打开公告栏，页面请求插件提供的接口并展示公告列表。这个例子同时包含 Client 与 Server，带你完整走通创建骨架、编写接口和页面、补齐测试以及注册到应用的全过程。
 
-先用一条固定公告走通流程，不添加数据库表或公告编辑功能。完成后，再按业务需要扩展数据存储和管理页面。
+先用一条固定公告跑通端到端链路，暂不引入数据库表和编辑后台。跑通后再按需结合[插件结构](plugin-structure.md)与各端扩展文档补充表结构、权限和配置。
 
-## 使用 Agent
+## 1. 创建插件骨架并安装页面组件
 
-在已有 App 的项目目录中打开 Agent，可以这样描述需求：
+前提是已按[创建并启动应用](../../../manual/start/create-and-start.md)准备好一个安装完依赖并能正常启动的 App。**以下所有命令均在 App 根目录执行，文件路径均相对于 App 根目录。**
 
-```text
-请在当前 App 中用 @nocobase/create-plugin 创建 announcements 公告栏插件，
-提供公开的公告查询接口，并在登录后的菜单中加入公告页面。
-先显示一条固定公告，支持中英文界面，完成测试并接入应用。
-```
-
-下面说明手动实现的步骤，也可以用来理解和检查 Agent 的结果。
-
-## 1. 准备插件骨架
-
-前提是已有一个通过 create-app 创建、安装好依赖并能正常启动的 App。创建工具的选项见[创建插件](create-and-structure.md)，文件职责见[插件结构](create-and-structure.md)。**以下命令均在 App 根目录执行，文件路径相对于 App 根目录。**
-
-创建插件，选择页面路由、客户端语言资源和服务端路由：
+使用 `@nocobase/create-plugin` 生成公告栏插件骨架。`--with` 显式声明要生成的能力（可重复传入），建议先加 `--dry-run --json` 预览生成文件与根工程改动，确认无误后再去掉 `--dry-run` 写入：
 
 ```bash
+# 预览生成计划（不写入磁盘）
+pnpm create @nocobase/plugin@beta announcements \
+  --with client.routes --with client.locales --with server.routes \
+  --dry-run --json
+
+# 正式创建并安装依赖
 pnpm create @nocobase/plugin@beta announcements \
   --with client.routes --with client.locales --with server.routes
 ```
 
-如果已有同名插件，继续修改它，不要重复创建。生成位置为 `packages/app-plugin-announcements/`，App 通过 `workspace:*` 依赖它。脚手架已将路由与语言资源接入插件定义，保留生成的 `client/plugin.ts`、`server/plugin.ts` 及两个 `index.ts`。
+创建工具会自动完成以下初始化工作：
 
-为页面安装 NocoBase UI Library 的容器和标题组件，组件源码归插件维护：
+- 在 `packages/app-plugin-announcements/` 下生成插件骨架（初始版本 `3.0.0-beta.0`，本地插件默认 `private: true`），并根据所选能力自动推导 `./client` 与 `./server` 入口以及 `oxlint.config.ts`、`vitest.config.ts`、`tsconfig.json` 等共享开发配置。
+- 将插件目录纳入 `pnpm-workspace.yaml`，向 App 根 `package.json` 写入 `"@nocobase/app-plugin-announcements": "workspace:*"`，并从 App 已安装包解析兼容版本后执行 `pnpm install`。
+- 传入短名 `announcements` 默认生成 `@nocobase/app-plugin-announcements`；如需组织作用域，可直接传入完整包名（如 `@my-company/app-plugin-announcements`），生成目录仍为 `packages/app-plugin-announcements/`。全部 `--with` 能力对照见[插件结构](plugin-structure.md)，完整命令参数见[命令行参考](../../reference/cli.md)。
+
+保留脚手架生成的 `client/plugin.ts`、`server/plugin.ts` 及两个 `index.ts`。接下来为公告页面安装 NocoBase UI Library 的容器与标题组件，组件源码落在插件自己的 `client/components/` 下并由插件维护：
 
 ```bash
 pnpm --filter @nocobase/app-plugin-announcements exec shadcn add \
   @nocobase/page-container @nocobase/page-header
 ```
 
-检查插件的 `package.json`：页面会在运行时使用 `react`，应将它从 `devDependencies` 移到 `peerDependencies`，保留脚手架选定的版本；组件安装器新增的客户端依赖（本例为 `cn`）也移到 `peerDependencies`。服务端使用的 `hono` 仍放在 `dependencies`。然后运行 `pnpm install` 同步依赖与锁文件。
+检查插件的 `package.json`：页面组件在运行时使用 `react`，将 `react` 与组件安装新增的客户端依赖（如 `cn`）放在 `peerDependencies` 中并保留兼容版本范围；服务端使用的 `hono` 放在 `dependencies`。修改完后在 App 根目录运行 `pnpm install` 同步锁文件。
 
 ## 2. 提供公告接口
 
-新增 `packages/app-plugin-announcements/shared/announcement.ts`，让页面与接口共用数据类型：
+新增 `packages/app-plugin-announcements/shared/announcement.ts`，供接口与页面共用数据结构：
 
 ```ts
 export interface Announcement {
@@ -53,7 +51,7 @@ export interface Announcement {
 }
 ```
 
-新增 `packages/app-plugin-announcements/server/routes/schemas.ts`，描述接口返回的公告结构：
+新增 `packages/app-plugin-announcements/server/routes/schemas.ts`，声明 OpenAPI 响应结构：
 
 ```ts
 import type { ApiSchema } from '@nocobase/app-server/router';
@@ -72,6 +70,7 @@ export const announcementSchema: ApiSchema = {
 将 `packages/app-plugin-announcements/server/routes/index.ts` 的空路由列表替换为：
 
 ```ts
+import type { AppPluginApplication } from '@nocobase/app-server/plugins';
 import {
   defineApiRoutes,
   describeRoute,
@@ -87,8 +86,8 @@ const announcements: Announcement[] = [
   { id: 'welcome', title: 'Welcome', content: 'Your first plugin is ready.' },
 ];
 
-export const apiRoutes: AppApiRouteContribution<unknown> = defineApiRoutes(
-  () => {
+export const apiRoutes: AppApiRouteContribution<AppPluginApplication> =
+  defineApiRoutes(() => {
     const router = new Hono();
     router.get(
       '/announcements',
@@ -106,16 +105,15 @@ export const apiRoutes: AppApiRouteContribution<unknown> = defineApiRoutes(
         }),
     );
     return router;
-  },
-);
+  });
 
-const routes: readonly AppApiRouteContribution<unknown>[] = [apiRoutes];
+const routes: readonly AppApiRouteContribution<AppPluginApplication>[] = [
+  apiRoutes,
+];
 export default routes;
 ```
 
-`defineApiRoutes()` 把路由接入 App 的 API；路径只写 `/announcements`，由 App 补上 API 前缀。`describeRoute()` 声明接口文档，`listResponse()` 描述 `{ data, meta }` 列表响应。
-
-本例返回的是固定、可公开阅读的示例公告，因此明确声明 `security: []`，不要求登录。以后改为内部公告时，需要在服务端增加认证和权限检查；页面的登录要求不能保护接口。数据来自服务端，页面不依赖这条公告的具体内容。
+`defineApiRoutes()` 将路由接入 App 的 API 路由器，路径只写 `/announcements`，由 App 统一补上基础路径与 `/api` 前缀。本例返回的是公开示例公告，因此显式声明 `security: []`；改造成内部业务接口时必须在服务端补齐认证与权限守卫，不能依赖前端页面的登录要求保护接口。
 
 ## 3. 编写公告页面
 
@@ -132,7 +130,7 @@ import type { Announcement } from '../../shared/announcement.js';
 
 export default function AnnouncementsPage(): ReactElement {
   const api = useApiClient();
-  const { t } = useTranslation();
+  const { t } = useTranslation('@nocobase/app-plugin-announcements');
   const [items, setItems] = useState<Announcement[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -177,11 +175,11 @@ export default function AnnouncementsPage(): ReactElement {
 }
 ```
 
-`useApiClient()` 使用当前 App 的 API 配置，`path` 相对于 API 根路径，不要写死服务器地址或 `/main/api`。页面分别处理加载中、请求失败、空列表和正常列表；离开页面后忽略尚未完成的请求结果。
+- `useApiClient()` 复用宿主 App 的 API 客户端，`path` 相对 API 根路径编写，不写死域名或 `/main/api`。
+- `useTranslation('<插件包名>')` 显式传入插件命名空间，即使组件在插件自有路由子树之外复用也能稳定命中翻译。
+- `#components/*` 由插件自身 `package.json#imports` 解析，不引用宿主私有文件。
 
-`PageContainer` 和 `PageHeader` 使用上一步安装到插件的组件。这里的 `#components/*` 由插件自己的 `package.json` 解析，不指向 App 的私有文件。
-
-## 4. 加入菜单和语言资源
+## 4. 加入菜单与语言资源
 
 将 `packages/app-plugin-announcements/client/routes.ts` 替换为：
 
@@ -206,11 +204,9 @@ const routes: readonly AppClientRouteContribution[] = [
 export default routes;
 ```
 
-`navigation` 添加菜单入口，`componentLoader` 延迟加载页面。路由不包含 App 的部署前缀：默认部署在 `/main` 时，浏览器地址为 `/main/announcements`。
+`navigation` 声明侧栏菜单项，`componentLoader` 懒加载页面模块，路径同样不包含应用部署前缀（如 `/main`）。`auth: 'required'` 表示需登录后访问页面，`authz: 'skip'` 表示本示例暂不要求单独的页面权限。
 
-`auth: 'required'` 要求登录后访问页面，`authz: 'skip'` 表示本例不再要求单独的页面权限。公告接口是否公开，由上一节的服务端实现决定。
-
-菜单标题和页面提示通过插件自己的语言资源提供。修改 `packages/app-plugin-announcements/client/locales/en-US.ts`：
+脚手架在 `client/locales/` 中预置了 12 种支持语言的文件骨架并以 `en-US` 作为类型基准。修改 `packages/app-plugin-announcements/client/locales/en-US.ts`：
 
 ```ts
 import type { LocaleResource } from '@nocobase/i18n';
@@ -239,7 +235,7 @@ const zhCN: AnnouncementsResource = {
 export default zhCN;
 ```
 
-本例只提供中英文，将 `packages/app-plugin-announcements/client/locales/index.ts` 改为下面的内容，并删除同目录中其他尚未翻译的语言文件。新增语种时再补齐对应文案和加载器。
+本示例仅演示中英文，可将 `packages/app-plugin-announcements/client/locales/index.ts` 精简为以下两项并删除其余尚未翻译的语言文件（若计划对外发布插件，应按 12 种语言补齐所有翻译）：
 
 ```ts
 import type { LocaleLoaders } from '@nocobase/i18n';
@@ -251,16 +247,16 @@ const locales: LocaleLoaders = {
 export default locales;
 ```
 
-## 5. 验证接口和页面
+## 5. 编写测试并运行插件检查
 
-脚手架的路由测试默认断言“没有路由”。实现功能后，应将这些断言替换为实际行为测试。
+脚手架生成的默认路由测试断言路由为空，实现功能后需替换为真实行为断言。
 
-替换 `packages/app-plugin-announcements/tests/server/routes.test.ts`，检查公开读取、响应内容、接口文档，以及接口不提供写入操作：
+更新 `packages/app-plugin-announcements/tests/server/routes.test.ts`：
 
 ```ts
 import {
-  findUndeclaredApiRoutes,
   findApiDocumentSchemaProblems,
+  findUndeclaredApiRoutes,
   generateApiDocument,
 } from '@nocobase/app-server/router';
 import { describe, expect, it } from 'vitest';
@@ -294,7 +290,7 @@ describe('announcements API', () => {
 });
 ```
 
-替换 `packages/app-plugin-announcements/tests/client/routes.test.ts`，检查菜单与页面声明：
+更新 `packages/app-plugin-announcements/tests/client/routes.test.ts`：
 
 ```ts
 import { describe, expect, it } from 'vitest';
@@ -321,7 +317,7 @@ describe('announcements navigation', () => {
 });
 ```
 
-新增 `packages/app-plugin-announcements/tests/client/page.test.tsx`，检查真实 API 客户端的请求、内容显示、空列表和失败提示：
+新增 `packages/app-plugin-announcements/tests/client/page.test.tsx`，验证加载、成功展示、空列表和失败提示：
 
 ```tsx
 import { answerApi, renderWithApp } from '@nocobase/app-testing/client';
@@ -371,48 +367,44 @@ describe('announcements page', () => {
 });
 ```
 
-保留其他生成的测试，格式化后运行插件检查：
+运行插件的格式化与全套质量门禁（包含 Oxlint、Prettier、TypeScript 类型检查、Vitest 测试与构建）：
 
 ```bash
 pnpm --filter @nocobase/app-plugin-announcements format
 pnpm --filter @nocobase/app-plugin-announcements check
 ```
 
-## 6. 接入 App 并查看结果
+## 6. 注册到 App 并验证运行与构建
 
-依赖安装和运行时注册是两回事。先预览注册计划，再注册插件：
+工作区依赖安装只让包可被解析，运行时是否加载仍由 App 显式注册决定。先预览注册改动，再执行注册（因已是本地工作区依赖，加 `--no-install` 避免重复安装）：
 
 ```bash
 pnpm nocobase plugin register @nocobase/app-plugin-announcements --no-install --dry-run
 pnpm nocobase plugin register @nocobase/app-plugin-announcements --no-install
 ```
 
-插件已是本地工作区依赖，因此用 `--no-install` 跳过重复安装。命令会在 App 的 `client/plugins.ts` 和 `server/plugins.ts` 中加入相应注册，保留已有插件。
-
-启动或重启开发服务：
+命令会自动向 App 的 `client/plugins.ts` 与 `server/plugins.ts` 追加该插件入口，保留原有注册。启动或重启本地开发服务：
 
 ```bash
 pnpm dev
 ```
 
-打开终端显示的 App 地址，登录后点击“公告栏”。默认部署前缀为 `/main` 时：
+登录后在左侧菜单点击 **公告栏**（默认部署前缀为 `/main`）：
 
-| 位置 | 应看到的结果 |
+| 验证位置 | 预期结果 |
 | --- | --- |
-| `/main/announcements` | 页面显示 `Welcome` 和 `Your first plugin is ready.` |
-| `/main/api/announcements` | 返回包含 `data` 和 `meta.total` 的 JSON，无需登录 |
-| 切换中英文 | 菜单与页面提示切换，公告正文仍是服务端返回的数据 |
+| `/main/announcements` | 页面正常渲染 `Welcome` 与 `Your first plugin is ready.` |
+| `/main/api/announcements` | 无需登录即可返回 `{ data, meta: { total: 1 } }` |
+| 切换界面语言 | 侧栏标题与页面提示随中英文切换，公告数据来自服务端 |
 
-最后在另一个终端验证整个 App 的构建：
+最后在 App 根目录验证完整构建（应用构建会按依赖顺序编译本地插件并打入 `dist/vendor/`）：
 
 ```bash
 pnpm build
 ```
 
-至此，页面、接口和语言资源都由插件维护，App 通过公开入口加载它们。本地插件会随 App 一起构建和交付，无需先发布到 npm。后续可以加入数据库迁移、公告管理页面和对应权限；相关目录与入口见[插件结构](create-and-structure.md)。
+## 下一步
 
-需要跨 App 共享并独立管理版本时，继续阅读[构建与发布](../delivery/build-and-publish.md)。仅在当前 App 中使用时，无需发布。
-
-继续组织多个页面和导航时，阅读[页面、路由与菜单](../extensions/client.md)。
-
-继续阅读[插件声明与公开入口](create-and-structure.md)，理解三端声明、包导出和跨插件服务调用如何连接。
+- 系统掌握插件完整目录、12 项 `--with` 能力映射、包导出与依赖分类规则：[插件结构](plugin-structure.md)
+- 为插件补充数据库表、权限校验、自定义配置或 CLI 命令：[数据库扩展](../extensions/database.md)、[服务端扩展](../extensions/server.md)、[客户端扩展](../extensions/client.md)、[配置扩展](../extensions/configuration.md)
+- 准备跨应用共享与独立发版时：[构建与发布](../delivery/build-and-publish.md)

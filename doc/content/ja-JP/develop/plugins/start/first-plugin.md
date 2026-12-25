@@ -1,49 +1,47 @@
 ---
 title: 最初のプラグインを書く
-description: アプリの中にお知らせのプラグインを作り、API、ページ、ナビゲーション、テスト、登録までを扱います。
+metaDescription: 既存の NocoBase 3 アプリ内で @nocobase/create-plugin を使ってお知らせプラグインのひな形を作成し、API・画面・メニュー・多言語・テスト・アプリ登録・ビルドまで一気通貫で実装します。
 ---
 
-お知らせのプラグインを作ります。アプリのメニューから Announcements を開き、プラグインの API をリクエストして結果を表示します。この例では Client と Server の両方を使い、プラグインがアプリに機能を追加する方法を示します。
+このページでは、既存の NocoBase 3 アプリ内に「お知らせプラグイン」をゼロから作成・実装します。左メニューからお知らせ画面を開き、プラグイン提供の API を呼んで一覧表示する例で、Client と Server をまたぐ作成・実装・テスト・登録・ビルドの一連の流れを体験します。
 
-データベースのテーブルや編集の機能は使わず、固定のお知らせ 1 件から始めます。流れが動いたら、必要に応じて保存や管理のページで拡張します。
+最初は固定データ 1 件で全体をつなぎ、動作確認後に[プラグイン構成](plugin-structure.md)や各拡張ガイドを参照して DB テーブル・権限・設定へ広げていきます。
 
-## エージェントを使う場合
+## 1. ひな形を作成して UI コンポーネントを追加する
 
-既存のアプリのプロジェクトをエージェントで開き、機能を説明します。
+[アプリの作成と起動](../../../manual/start/create-and-start.md)に沿って依存インストール・起動確認済みの App を用意してください。**以下のコマンドはすべて App ルートで実行し、パスも App ルート基準です。**
 
-```text
-@nocobase/create-plugin を使って、このアプリにお知らせのプラグインを作成してください。
-公開のお知らせの API と、サインイン後のナビゲーションにページを追加してください。
-まずは固定のお知らせ 1 件から始め、英語と中国語の UI に対応し、テストしてアプリに登録してください。
-```
-
-以下の手順では、手動での実装を説明します。エージェントの作業を確認するときにも役立ちます。
-
-## 1. ひな形を用意する
-
-create-app で作成し、依存関係をインストール済みで、開発サーバーが動くアプリから始めます。ジェネレーターのオプションについては [プラグインを作成する](create-and-structure.md) を、ファイルの役割については [プラグインの構成](create-and-structure.md) を参照してください。**すべてのコマンドはアプリのルートで実行し、ファイルのパスはそのルートからの相対パスです。**
-
-ページのルート、Client の翻訳、Server のルートを選びます。
+`@nocobase/create-plugin` に必要な能力を `--with` で指定してひな形を生成します。まず `--dry-run --json` で生成ファイルとルート変更を確認してから、外して実行します。
 
 ```bash
+# 生成計画を事前確認（書き込みなし）
+pnpm create @nocobase/plugin@beta announcements \
+  --with client.routes --with client.locales --with server.routes \
+  --dry-run --json
+
+# 作成して依存を同期
 pnpm create @nocobase/plugin@beta announcements \
   --with client.routes --with client.locales --with server.routes
 ```
 
-プラグインがすでにある場合は、作り直さずに編集を続けます。プラグインは `packages/app-plugin-announcements/` にあり、アプリから `workspace:*` で参照されます。ひな形は、ルートと翻訳をすでにプラグインの定義につないでいます。その `client/plugin.ts`、`server/plugin.ts`、2 つの `index.ts` は保ってください。
+ジェネレーターが次を自動構成します。
 
-NocoBase UI Library のページのコンテナとヘッダーをプラグインにインストールします。そのソースはプラグインが所有します。
+- `packages/app-plugin-announcements/` を生成し（初期バージョン `3.0.0-beta.0`、ローカルプラグインは既定で `private: true`）、選択能力から `./client`・`./server` エントリーと `oxlint.config.ts`・`vitest.config.ts`・`tsconfig.json` を出力します。
+- `pnpm-workspace.yaml` へ対象ディレクトリを追加し、App ルートの `package.json` へ `"@nocobase/app-plugin-announcements": "workspace:*"` を追記して、App のインストール済みバージョンと整合する依存を解決・インストールします。
+- 短い名前 `announcements` は `@nocobase/app-plugin-announcements` になります。独自スコープを使う場合は `@my-company/app-plugin-announcements` のように完全名を指定してください（配置先は `packages/app-plugin-announcements/` のままです）。全 12 能力の対応は[プラグイン構成](plugin-structure.md)、全 CLI オプションは[CLI リファレンス](../../reference/cli.md)を参照してください。
+
+生成された `client/plugin.ts`・`server/plugin.ts`・両 `index.ts` はそのまま維持します。続いて NocoBase UI Library からページコンテナとヘッダーをプラグイン自身の `client/components/` へ追加します。
 
 ```bash
 pnpm --filter @nocobase/app-plugin-announcements exec shadcn add \
   @nocobase/page-container @nocobase/page-header
 ```
 
-プラグインの `package.json` を確認します。ページは実行時に `react` を使うため、生成されたバージョンのまま `devDependencies` から `peerDependencies` に移します。コンポーネントのインストーラーが追加した Client の依存関係（この例では `cn`）も `peerDependencies` に移します。Server の `hono` は `dependencies` に残し、`pnpm install` を実行して依存関係とロックファイルを同期します。
+プラグインの `package.json` を確認し、実行時に使うクライアント側パッケージ（`react` や shadcn が追加した `cn` 等）を `peerDependencies` へ配置し、サーバー用の `hono` は `dependencies` に残します。変更後は App ルートで `pnpm install` を実行してロックファイルを同期してください。
 
-## 2. お知らせの API を用意する
+## 2. お知らせ API を実装する
 
-ページと API で共有する型として、`packages/app-plugin-announcements/shared/announcement.ts` を追加します。
+画面と API で型を共有するため、`packages/app-plugin-announcements/shared/announcement.ts` を作成します。
 
 ```ts
 export interface Announcement {
@@ -53,7 +51,7 @@ export interface Announcement {
 }
 ```
 
-API のドキュメントでお知らせを記述するため、`packages/app-plugin-announcements/server/routes/schemas.ts` を追加します。
+OpenAPI レスポンススキーマ用に `packages/app-plugin-announcements/server/routes/schemas.ts` を作成します。
 
 ```ts
 import type { ApiSchema } from '@nocobase/app-server/router';
@@ -69,9 +67,10 @@ export const announcementSchema: ApiSchema = {
 };
 ```
 
-`packages/app-plugin-announcements/server/routes/index.ts` の空のルートを置き換えます。
+`packages/app-plugin-announcements/server/routes/index.ts` の空配列を次へ置き換えます。
 
 ```ts
+import type { AppPluginApplication } from '@nocobase/app-server/plugins';
 import {
   defineApiRoutes,
   describeRoute,
@@ -87,8 +86,8 @@ const announcements: Announcement[] = [
   { id: 'welcome', title: 'Welcome', content: 'Your first plugin is ready.' },
 ];
 
-export const apiRoutes: AppApiRouteContribution<unknown> = defineApiRoutes(
-  () => {
+export const apiRoutes: AppApiRouteContribution<AppPluginApplication> =
+  defineApiRoutes(() => {
     const router = new Hono();
     router.get(
       '/announcements',
@@ -106,20 +105,19 @@ export const apiRoutes: AppApiRouteContribution<unknown> = defineApiRoutes(
         }),
     );
     return router;
-  },
-);
+  });
 
-const routes: readonly AppApiRouteContribution<unknown>[] = [apiRoutes];
+const routes: readonly AppApiRouteContribution<AppPluginApplication>[] = [
+  apiRoutes,
+];
 export default routes;
 ```
 
-`defineApiRoutes()` はアプリの API にルートを提供します。書くのは `/announcements` だけで、API の接頭辞はアプリが付けます。`describeRoute()` はエンドポイントのドキュメントを宣言し、`listResponse()` はその `{ data, meta }` のレスポンスを記述します。
+`defineApiRoutes()` は App の API プレフィックス配下へマウントされるため、パスは `/announcements` のみ記述します。本例は公開固定データのため `security: []` を明示していますが、社内データへ拡張する際は必ずサーバー側に認証・認可ガードを追加してください。
 
-このエンドポイントは、誰でも読み取れる固定のサンプルのお知らせを意図的に返し、`security: []` を宣言しています。認証情報は必要ありません。あとで内部向けのお知らせを返す場合は、Server の認証と認可を追加してください。ページでサインインが必要でも、その API は保護されません。お知らせの内容はページに組み込まれているのではなく、Server から返されます。
+## 3. お知らせ画面を作成する
 
-## 3. ページを作る
-
-`packages/app-plugin-announcements/client/pages/announcements.tsx` を追加します。
+`packages/app-plugin-announcements/client/pages/announcements.tsx` を作成します。
 
 ```tsx
 import { useApiClient } from '@nocobase/app-client';
@@ -132,7 +130,7 @@ import type { Announcement } from '../../shared/announcement.js';
 
 export default function AnnouncementsPage(): ReactElement {
   const api = useApiClient();
-  const { t } = useTranslation();
+  const { t } = useTranslation('@nocobase/app-plugin-announcements');
   const [items, setItems] = useState<Announcement[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -177,11 +175,11 @@ export default function AnnouncementsPage(): ReactElement {
 }
 ```
 
-`useApiClient()` は現在のアプリの API の設定を使います。その `path` は API のルートからの相対パスです。サーバーのアドレスや `/main/api` を直接書かないでください。ページは、読み込み中、失敗、空の結果、データのあるリストを扱い、アンマウント後に返ってきた保留中のリクエストの結果は無視します。
+- `useApiClient()` はホスト App の API クライアントを再利用します。`path` は API ルートからの相対指定とし、オリジンや `/main/api` をハードコードしないでください。
+- `useTranslation('@nocobase/app-plugin-announcements')` のようにプラグインパッケージ名を明示すると、ルートサブツリー外で再利用しても確実に翻訳を引けます。
+- `#components/*` はプラグイン自身の `package.json#imports` で解決されます。
 
-`PageContainer` と `PageHeader` は、プラグインにインストールしたコンポーネントです。`#components/*` はプラグイン自身の `package.json` で解決され、これらのインポートがアプリの非公開のファイルに及ぶことはありません。
-
-## 4. ナビゲーションと翻訳を追加する
+## 4. メニューと言語リソースを登録する
 
 `packages/app-plugin-announcements/client/routes.ts` を置き換えます。
 
@@ -206,11 +204,9 @@ const routes: readonly AppClientRouteContribution[] = [
 export default routes;
 ```
 
-`navigation` はメニューの項目を追加し、`componentLoader` はページを遅延読み込みします。ルートにはデプロイの接頭辞を含めません。既定の `/main` のベースパスでは、ブラウザーの URL は `/main/announcements` になります。
+`navigation` がサイドバー項目を追加し、`componentLoader` が画面を遅延読み込みします（パスに `/main` などのマウント接頭辞は含めません）。`auth: 'required'` はサインイン必須、`authz: 'skip'` はこの入門例で個別の画面権限を省略する指定です。
 
-`auth: 'required'` はページにサインインを求め、`authz: 'skip'` はこの例でページの権限を別に設ける必要がないことを意味します。お知らせの API を公開するかどうかは、上の Server の実装で決まります。
-
-メニューとページのテキストは、プラグインの翻訳から来ます。`packages/app-plugin-announcements/client/locales/en-US.ts` を更新します。
+ひな形の `client/locales/` には `en-US` を型基準とした 12 言語分のファイルが用意されています。`packages/app-plugin-announcements/client/locales/en-US.ts` を編集します。
 
 ```ts
 import type { LocaleResource } from '@nocobase/i18n';
@@ -225,42 +221,42 @@ export type AnnouncementsResource = LocaleResource<typeof enUS>;
 export default enUS;
 ```
 
-`packages/app-plugin-announcements/client/locales/zh-CN.ts` を更新します。
+`packages/app-plugin-announcements/client/locales/ja-JP.ts` を編集します。
 
 ```ts
 import type { AnnouncementsResource } from './en-US.js';
 
-const zhCN: AnnouncementsResource = {
-  title: '公告栏',
-  loading: '正在加载公告…',
-  empty: '暂无公告。',
-  error: '公告加载失败，请刷新页面重试。',
+const jaJP: AnnouncementsResource = {
+  title: 'お知らせ',
+  loading: 'お知らせを読み込んでいます…',
+  empty: 'お知らせはまだありません。',
+  error: 'お知らせの読み込みに失敗しました。再読み込みしてください。',
 };
-export default zhCN;
+export default jaJP;
 ```
 
-この例は英語と中国語に対応します。`packages/app-plugin-announcements/client/locales/index.ts` を下のように置き換え、そのディレクトリにある、翻訳していないほかのロケールのファイルを削除します。ほかの言語に対応するときは、完全な翻訳とそのローダーを追加します。
+このローカル入門例では 2 言語のみ有効にするため、`packages/app-plugin-announcements/client/locales/index.ts` を次のように整え、未翻訳の他言語ファイルを削除します（公開プラグインでは全 12 言語を揃えてください）。
 
 ```ts
 import type { LocaleLoaders } from '@nocobase/i18n';
 
 const locales: LocaleLoaders = {
   'en-US': () => import('./en-US.js'),
-  'zh-CN': () => import('./zh-CN.js'),
+  'ja-JP': () => import('./ja-JP.js'),
 };
 export default locales;
 ```
 
-## 5. API とページをテストする
+## 5. テストを書いてプラグイン検証を実行する
 
-生成されたルートのテストは、ルートがないことを前提にしています。その初期のアサーションを、実装した動作のテストに置き換えます。
+ひな形の空ルート検証テストを、実際の動作テストへ置き換えます。
 
-`packages/app-plugin-announcements/tests/server/routes.test.ts` を置き換え、公開での読み取り、レスポンスの内容、API のドキュメント、書き込みのエンドポイントがないことを確認します。
+`packages/app-plugin-announcements/tests/server/routes.test.ts` を更新します。
 
 ```ts
 import {
-  findUndeclaredApiRoutes,
   findApiDocumentSchemaProblems,
+  findUndeclaredApiRoutes,
   generateApiDocument,
 } from '@nocobase/app-server/router';
 import { describe, expect, it } from 'vitest';
@@ -294,7 +290,7 @@ describe('announcements API', () => {
 });
 ```
 
-`packages/app-plugin-announcements/tests/client/routes.test.ts` を置き換え、ページとナビゲーションの宣言を確認します。
+`packages/app-plugin-announcements/tests/client/routes.test.ts` を更新します。
 
 ```ts
 import { describe, expect, it } from 'vitest';
@@ -321,7 +317,7 @@ describe('announcements navigation', () => {
 });
 ```
 
-`packages/app-plugin-announcements/tests/client/page.test.tsx` を追加し、実際の API のクライアントからのリクエスト、表示される内容、空の結果、失敗を確認します。
+読み込み中・表示・空状態・エラー表示を検証する `packages/app-plugin-announcements/tests/client/page.test.tsx` を追加します。
 
 ```tsx
 import { answerApi, renderWithApp } from '@nocobase/app-testing/client';
@@ -334,7 +330,7 @@ import AnnouncementsPage from '../../client/pages/announcements.js';
 const options = {
   plugins: [announcements()],
   namespace: '@nocobase/app-plugin-announcements',
-  locale: 'zh-CN',
+  locale: 'ja-JP',
 };
 
 describe('announcements page', () => {
@@ -350,7 +346,7 @@ describe('announcements page', () => {
       }),
     });
     expect(await screen.findByText('Test announcement')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: '公告栏' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'お知らせ' })).toBeInTheDocument();
   });
 
   it('shows an empty state', async () => {
@@ -358,7 +354,9 @@ describe('announcements page', () => {
       ...options,
       fetch: answerApi(() => ({ data: [], meta: { total: 0 } })),
     });
-    expect(await screen.findByText('暂无公告。')).toBeInTheDocument();
+    expect(
+      await screen.findByText('お知らせはまだありません。'),
+    ).toBeInTheDocument();
   });
 
   it('shows an API failure', async () => {
@@ -366,53 +364,51 @@ describe('announcements page', () => {
       ...options,
       fetch: answerApi(() => new Response(null, { status: 500 })),
     });
-    expect(await screen.findByRole('alert')).toHaveTextContent('公告加载失败');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'お知らせの読み込みに失敗しました',
+    );
   });
 });
 ```
 
-生成されたほかのテストは残し、変更をフォーマットして、プラグインのチェックを実行します。
+フォーマットとプラグインの総合チェック（Oxlint・Prettier・TypeScript・Vitest・ビルド）を実行します。
 
 ```bash
 pnpm --filter @nocobase/app-plugin-announcements format
 pnpm --filter @nocobase/app-plugin-announcements check
 ```
 
-## 6. アプリに登録して結果を確認する
+## 6. App へ登録して動作とビルドを確認する
 
-依存関係のインストールと実行時の入口の登録は、別々の手順です。登録の計画をプレビューしてから、プラグインを登録します。
+ワークスペース依存の追加だけでは実行時に読み込まれないため、App へ明示登録します（既にローカル依存済みなので `--no-install` を指定します）。
 
 ```bash
 pnpm nocobase plugin register @nocobase/app-plugin-announcements --no-install --dry-run
 pnpm nocobase plugin register @nocobase/app-plugin-announcements --no-install
 ```
 
-プラグインはすでにインストール済みの workspace の依存関係なので、`--no-install` でもう一度インストールするのを避けます。コマンドは、既存のプラグインを保ったまま、アプリの `client/plugins.ts` と `server/plugins.ts` に登録を追加します。
-
-開発サーバーを起動するか、再起動します。
+CLI が既存の登録を保持したまま `client/plugins.ts` と `server/plugins.ts` へエントリーを追記します。開発サーバーを起動・再起動して確認します。
 
 ```bash
 pnpm dev
 ```
 
-開発サーバーが表示するアプリの URL を開き、サインインして **Announcements** を選びます。既定の `/main` のベースパスの場合：
+サインイン後、サイドバーの **お知らせ** を開きます（既定マウントパス `/main` の場合）。
 
-| 場所 | 期待される結果 |
+| 確認箇所 | 期待される結果 |
 | --- | --- |
 | `/main/announcements` | `Welcome` と `Your first plugin is ready.` が表示される |
-| `/main/api/announcements` | サインインしなくても、`data` と `meta.total` を含む JSON が返る |
-| 英語と中国語を切り替える | メニューとページのテキストが変わる。お知らせの内容は Server が返したデータのまま |
+| `/main/api/announcements` | 未認証でも `{ data, meta: { total: 1 } }` が返る |
+| 表示言語の切替 | メニューと UI 文言が切り替わり、API データはそのまま表示される |
 
-最後に、別のターミナルでアプリ全体のビルドを確認します。
+最後に App ルートで本番ビルドを実行し、ローカルプラグインが `dist/vendor/` へ組み込まれることを確認します。
 
 ```bash
 pnpm build
 ```
 
-これで、プラグインがページ、API、翻訳を所有し、アプリは公開の入口からそれらを読み込みます。ローカルのプラグインは、npm に公開しなくてもアプリと一緒にビルド、配布されます。必要に応じて、データベースのマイグレーション、お知らせの管理、権限で拡張してください。関係するディレクトリと入口については [プラグインの構成](create-and-structure.md) を参照してください。
+## 次のステップ
 
-バージョンを独立して管理しながら複数のアプリで共有するには、[ビルドと公開](../delivery/build-and-publish.md) に進んでください。現在のアプリだけでプラグインを使う場合、公開は不要です。
-
-複数のページとナビゲーションについては、[ページ、ルート、メニュー](../extensions/client.md) に進んでください。
-
-実行時の宣言、パッケージのエクスポート、プラグイン間のサービスの呼び出しをつなぐには、[プラグインの宣言と公開のエクスポート](create-and-structure.md) に進んでください。
+- 全体ディレクトリ構成、全 12 種類の `--with` 能力対応、エクスポート・依存分類ルールを把握する：[プラグイン構成](plugin-structure.md)
+- DB テーブル、サーバー認可、カスタム設定、CLI コマンドを追加する：[データベース拡張](../extensions/database.md)、[サーバー拡張](../extensions/server.md)、[クライアント拡張](../extensions/client.md)、[設定拡張](../extensions/configuration.md)
+- 複数アプリへ配布・バージョン公開する：[ビルドと公開](../delivery/build-and-publish.md)

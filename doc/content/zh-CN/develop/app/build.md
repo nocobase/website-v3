@@ -1,227 +1,137 @@
 ---
 title: 构建
-metaDescription: 掌握 NocoBase 3 的 pnpm build 产物布局、dist/package.json 依赖边界、pnpm check:packages 检查、新版本发布流程以及基于 nocobase-app-upgrade Skill 的模板升级。
+metaDescription: "深入理解 NocoBase 3 的 pnpm build 完整流水线、dist 自包含产物布局、dist check 依赖校验、跨平台原生模块 dist retarget、--tar 归档、Dockerfile 双模式、构建钩子与模板升级。"
 ---
 
-本文介绍如何构建 NocoBase 3 生产部署产物、发布业务应用新版本，以及在保留业务代码、主题、权限和数据的前提下升级应用模板与框架依赖。服务器环境准备、Docker、PM2 与反向代理部署详见[部署](../../manual/operations/deployment/overview.md)。
+本篇面向开发者说明 NocoBase 3 应用的生产构建流水线、`dist/` 自包含产物契约、跨平台原生模块重定向、容器镜像构建以及模板升级的工程步骤。服务器运维与线上升级流程详见 [部署指南](../../manual/operations/deployment/overview.md) 与 [升级指南](../../manual/operations/upgrade.md)。
 
-## 生产构建与产物布局
+## 构建流水线与产物结构
 
-### 理解 pnpm build 的输出结构
+在应用根目录运行 `pnpm build`（对应 `scripts/build.mjs` 调用 `@nocobase/app-cli` 的 `build` 命令），会把前端、服务端、CLI 命令、数据库元数据以及生产依赖打包为一份与源码树解耦的自包含目录 `dist/`。
 
-在应用根目录执行 `pnpm build`，会依次构建内部包、编译服务端与 CLI、使用 Vite 打包前端、校验服务端运行时依赖，并在 `dist/` 下生成自包含的生产产物：
+### pnpm build 完整阶段与预检规则
+
+完整构建依次经过以下阶段：
+
+1. **数据库驱动预检（`assertDatabaseDrivers`）**：在编译前核对当前配置引用的数据库方言驱动是否已在生产依赖中安装，避免部署启动时才报错。
+2. **内部工作区包构建**：先构建 `./packages/**` 下的本地工作区包；在 CI 已单独构建过内部包时，可设置 `NOCOBASE_SKIP_WORKSPACE_DEPENDENCY_BUILD=1` 跳过此步。
+3. **客户端与工具链类型编译**：运行客户端及辅助脚本的 `tsc` 编译。
+4. **Vite 前端打包**：加载 `.env` 与 `.env.local`（`process.env` 优先级更高；**不会加载** `.env.production`），默认以 `base: env.CDN_BASE_URL?.trim() || './'` 构建，产出可重定位的静态资源以及 `dist/client/runtime-modules/manifest.json` 和 `dist/client/runtime-modules/shared/*`。
+5. **服务端与 CLI 编译**：基于 `tsconfig.server.json` 编译并经 `tsc-alias` 还原路径别名；同时编译生成生产 CLI 入口 `dist/cli/index.js` 与已启用插件命令索引 `dist/cli/plugins.json`。
+6. **元数据、变量与配置清单复制**：拷贝 `database/<conn>/metadata/*.json` 与数据库清单至 `dist/database/`，并生成 `dist/variables.json` 与 `dist/config-manifest.json`。
+7. **生产清单与依赖安装**：仅基于根 `package.json` 的 `dependencies` 生成 `dist/package.json`，生成 `dist/pnpm-workspace.yaml`（设置 `nodeLinker: hoisted`、`autoInstallPeers: false`，并同步 `allowBuilds`、`overrides` 与 `patches/`）以及脱敏后的 `dist/.npmrc`（仅保留 `registry=`，剥离认证令牌），随后安装生产依赖、实体化软链并移除 `.bin`。
+8. **原生模块目标对齐、裁剪与依赖验收**：按目标平台与 Node ABI 对齐原生 `.node` 模块并写入 `nocobase.buildTarget`，裁剪 `.d.ts`、第三方 `.map` 与文档文件，最后运行 `verify-server-deps` 确认服务端无遗漏依赖。
+
+### dist 目录产物清单与可重定位客户端
 
 ```text
 dist/
-  client/                # Vite 打包后的前端静态资源（与挂载路径解耦，可重定位）
-  server/                # 编译后的服务端代码；dist/server/standalone.js 为生产入口
-  cli/                   # 编译后的 CLI 命令（node dist/cli/index.js）
-  vendor/                # 经由 file: 引用的已编译内部工作区包
-  node_modules/          # 根据 dist/package.json 安装的生产依赖
-  package.json           # 仅由根 package.json 的 dependencies 生成，附带构建元数据
-  variables.json         # 应用读取的环境变量清单
-  config-manifest.json   # 应用声明的配置项清单元数据
+├── client/
+│   ├── index.html                  # 使用相对路径，可挂载到任意 APP_BASE_PATH
+│   ├── assets/                     # Vite 构建的静态资源
+│   └── runtime-modules/            # manifest.json 与共享模块（供运行期扩展按需复用）
+├── server/
+│   ├── standalone.js               # 独立进程生产入口
+│   └── embedded.js                 # App Host 嵌入托管入口
+├── cli/
+│   ├── index.js                    # 生产运行时 CLI 入口（不含开发期主题）
+│   └── plugins.json                # 随产物发布的插件运行时命令清单
+├── database/                       # 编译后的迁移、种子与 metadata/*.json
+├── runners/                        # 可选：afterServerBuild 产出的通用应用 CLI 分发包
+├── vendor/                         # 通过 file: 引用的已编译内部工作区包
+├── node_modules/                   # 仅含生产依赖，已扁平化并实体化符号链接
+├── package.json                    # 含 exports（. / ./embedded / ./standalone）与 nocobase 构建元数据
+├── pnpm-workspace.yaml             # 独立安装策略、allowBuilds、overrides 与 patches
+├── .npmrc                          # 仅保留 registry= 的脱敏配置
+├── variables.json                  # 应用消费的环境变量清单
+└── config-manifest.json            # 应用注册的配置项元信息
 ```
 
-关键构建规则与检查：
+`dist/package.json` 除声明 `main: './server/embedded.js'` 与 `exports`（`.`、`./embedded`、`./standalone`）外，还记录 `nocobase.relocatable: true`、`nocobase.buildTarget`、`builtAt`、`developmentPlugins` 与 `pluginSources`。由于前端资源默认使用 `./` 相对路径构建，同一份 `dist/` 无需重新打包即可直接部署在 `/`、`/main` 或任意子路径下（由运行时 HTML 注入决定最终前缀，见 [部署](deployment.md)）。
 
-- **`dist/package.json` 仅由 `dependencies` 生成**。前端代码已被 Vite 打包进 `dist/client/`，而 `dist/server/` 保留裸模块导入。因此，`server/`、`database/`、`cli/` 中的所有运行时值导入都必须声明在 `dependencies` 中；纯前端包、测试和构建工具应放在 `devDependencies` 中。若服务端静态导入未出现在 `dist/package.json`，`pnpm build` 会直接报错拦截。
-- **内部工作区包检查（`pnpm check:packages`）**。如果应用在 `packages/` 下维护内部共享包，每个包都必须提供非空的 `check` 脚本。`pnpm check:packages`（`node scripts/check-packages.mjs`）会校验并执行 `pnpm --filter './packages/**' check`，并在 `pnpm check` 中优先运行：
+## 依赖归位、原生模块与独立打包
+
+### 服务端依赖校验与 pnpm nocobase dist check
+
+前端代码已被 Vite 打包进 `dist/client/`，而 `dist/server/`、`dist/database/` 与 `dist/cli/` 保留标准 ESM 模块导入，运行时只能解析 `dist/package.json`（即根 `package.json` 的 `dependencies`）中声明的包：
+
+- 服务端、数据库迁移/种子、应用 CLI 命令的运行时值导入必须放在根 `package.json` 的 `dependencies`；
+- 纯前端依赖、测试框架与构建工具放在 `devDependencies`；
+- 在 `./packages/**` 下维护内部共享包时，每个包必须提供非空的 `check` 脚本，由 `pnpm check:packages` 校验。
+
+`pnpm build` 末尾会自动执行 `verify-server-deps`；如需在不重新编译的情况下单独复检现有 `dist/`，可执行：
 
 ```bash
-pnpm check:packages
-pnpm check
-# 依次执行：check:packages -> nocobase openapi check -> lint -> format:check -> typecheck -> test -> build
+pnpm nocobase dist check
 ```
 
-- **跨平台目标与归档打包**。默认 `pnpm build` 面向当前宿主机平台，便于本地执行 `pnpm build && pnpm start`。为其他服务器架构或操作系统构建时，传入显式目标参数（原生 `.node` 扩展须与目标操作系统、架构、libc 和 Node ABI 匹配）：
+### 跨平台原生模块重定向与 dist retarget
+
+如果构建机与部署机的操作系统、CPU 架构或 Node 主版本不同（例如在 macOS ARM64 上构建，部署到 Linux x64 容器），原生扩展（如 `better-sqlite3`、`bcrypt` 等 `.node` 文件）必须匹配目标环境 ABI。
+
+既可在 `pnpm build` 时直接指定目标参数，也可以针对已经构建完成的 `dist/` 单独执行重定向，无需重跑前端和 TypeScript 编译：
 
 ```bash
-pnpm build --target linux-x64 --node-version 24
-pnpm build --target linux-arm64-musl --node-version 24 --tar
+pnpm nocobase dist retarget --target linux-x64 --node-version 24
 ```
 
-添加 `--tar` 还会在构建成功后把 `dist/`、`config.example.yml` 以及（如存在）`Dockerfile`/`.dockerignore` 打包到 `storage/exports/dist.tar.gz`。部署前可检查 `dist/package.json` 中的 `nocobase.buildTarget`（`platform`、`arch`、`libc`、`nodeMajor`、`nodeAbi`）、`nocobase.relocatable` 与 `nocobase.builtAt`。
+使用 `--node-version` 时请注意：支持已知的 Node 主版本号 `20`、`22`、`24`（默认）与 `26`；**传入 `--node-version current` 会直接报错**。要对齐当前宿主机架构与 Node ABI，请改用 `--target current`。重定向成功后会同步刷新 `dist/package.json` 中的 `nocobase.buildTarget`。
 
-### 发布应用新版本
+### 产物体积裁剪、--tar 归档与 cli build
 
-发布新版本即重新构建验证通过的代码，并按原部署方式更新生产环境，同时保留生产数据库、运行配置（`config.yml`）、密钥和文件存储。
+- **产物体积裁剪**：构建阶段会自动删除 `dist/node_modules/` 中的 `.bin`、`.d.ts` 类型声明、第三方 `.map` 文件与 `.md` 文档文件，降低传输与镜像层体积。
+- **生成部署归档（`--tar`）**：运行 `pnpm nocobase build --tar` 会把 `dist/`、`config.example.yml`，以及可选的 `Dockerfile` 与 `Dockerfile.dockerignore`（注意不是 `.dockerignore`）打包为 `storage/exports/dist.tar.gz`，同时自动剥离 `.bin`、`dist/.env*`、`dist/config.yml`、`dist/config.yaml` 与 `dist/storage`。
+- **独立应用 CLI 与 Runner 打包（`cli build`）**：`@nocobase/app-plugin-agents/cli` 在 `afterServerBuild` 中默认构建通用 CLI 产物到 `dist/runners/`（可设 `NOCOBASE_SKIP_CLI_BUILD=1` 跳过）；如需生成多平台独立二进制归档，运行 `pnpm nocobase cli build --targets ...`，详见 [应用专属 CLI](cli/app-cli.md)。
 
-使用 Agent 时，提供目标服务器、部署方式与已有安装目录：
+## 容器镜像与插件构建钩子
 
-```text
-请把当前应用的新版本部署到原来的服务器，继续使用 Docker。
-部署目录是 /srv/nocobase/shop。保留已有数据和配置，更新前做好备份，更新后检查应用是否正常。
-```
+### Dockerfile 的 source 与 prebuilt 模式
 
-不使用 Agent 时，先完成测试并确认待发布提交、备份数据库和文件，再按原有方式更新（完整服务器命令见[部署](../../manual/operations/deployment/overview.md)）：
+应用模板内置的 `Dockerfile` 通过构建参数 `ARG DIST` 支持两种镜像构建路径：
 
-| 部署方式 | 更新方法 |
-| --- | --- |
-| Docker | 使用新标签构建镜像（例如基于预构建 `dist/`），更新 Compose 中的镜像引用并重建容器，保留原有配置和存储挂载 |
-| PM2（`app-installer`） | 使用 `pnpm build --target <目标平台> --node-version 24 --tar` 构建并打包，上传后在服务器对已有安装目录执行 `app-installer` 的 `upgrade` |
+| 模式 | 构建参数 | 工作方式与适用场景 |
+| --- | --- | --- |
+| **源码构建（默认）** | `--build-arg DIST=source` | 在 `$BUILDPLATFORM` 原生架构上完成编译，再按 `$TARGETARCH` 重定向原生模块，避免在跨架构构建时陷入缓慢的 QEMU 模拟 |
+| **预构建直装** | `--build-arg DIST=prebuilt` | 直接拷贝宿主机构建好的 `dist/`，构建阶段严格核对 `dist/package.json` 的 `nocobase.buildTarget` 匹配目标 `linux/<arch> glibc Node <major>` 且 `nocobase.relocatable === true` |
 
-若改动涉及数据库结构，将新增迁移随代码一起发布，并保留已执行过的迁移文件。更新前务必保留旧镜像或旧归档包及配套数据库备份：仅回退代码不会自动撤销已执行的数据库迁移。
+在流水线中先执行 `pnpm build` + `pnpm nocobase dist retarget` 再以 `DIST=prebuilt` 打镜像，可避免在 Docker 内重复安装开发依赖和编译。
 
-## 升级应用模板
+### CDN_BASE_URL、runtime-modules 与构建钩子
 
-### 模板升级会改变什么
+- **`CDN_BASE_URL`**：构建时传入 `CDN_BASE_URL=https://cdn.example.com/my-app/`，Vite 会将静态资源前缀固定为该地址；未设置时保持相对路径 `./` 以维持可重定位特性。
+- **`runtime-modules`**：前端构建在 `dist/client/runtime-modules/` 生成 `manifest.json` 与共享运行时依赖，供动态扩展或微前端模块复用 React 与框架运行时，避免重复打包多份实例。
+- **插件构建钩子**：在 `cli/plugins.ts` 中注册的插件可通过 `buildHooks` 接入 `beforeBuild`、`afterClientBuild`、`afterServerBuild` 与 `afterBuild` 四个构建阶段。如何编写插件构建与发布流程，见 [命令行扩展](../plugins/extensions/cli.md) 与 [构建与发布](../plugins/delivery/build-and-publish.md)。
 
-通过 `create-app` 创建的项目同时包含 `@nocobase/*` 包依赖和复制到应用中的模板源码（路由、布局、配置工厂、主题基础设施、Hooks 和测试脚手架）。升级 NocoBase Core 的本质是把新版模板的上游变更合并进应用，同时保留你开发的业务功能。
+## 模板升级与版本兼容检查
 
-不要仅单独升级所有 `@nocobase/*` 包，也不要用新生成的应用覆盖现有项目。各个包的版本独立演进，应以目标模板声明的依赖组合为准。
+升级应用模板与框架版本时，保留自身业务代码、迁移、主题与权限配置的关键在于利用模板元数据做三方合并，并在切换后复核弹出单元与数据库变更。面向运维人员的完整升级操作说明见 [升级指南](../../manual/operations/upgrade.md)。
 
-查看应用根目录 `package.json` 中的 `nocobase` 字段：
+### 版本元信息与三方合并流程
 
-```json
-{
-  "nocobase": {
-    "templateKind": "app",
-    "templatePackage": "@nocobase/app-template-default",
-    "defaultTemplateVersion": "3.0.0-beta.10"
-  }
-}
-```
-
-- `templatePackage` 标识来源模板（`@nocobase/app-template-default`、`@nocobase/app-template-pro` 或 `@nocobase/app-template-enterprise`）。
-- `defaultTemplateVersion` 记录已合并到当前仓库的模板版本（不是业务应用自身的 `version`）。专业版与企业版模板还会记录 `upstreamTemplateVersion` 和 `upstreamTemplateCommit`。
-- 在源码合并与验收全部通过前，不要提前修改 `defaultTemplateVersion`。
-
-### 升级前准备
-
-- 将现有修改提交到 Git，记录 `git rev-parse HEAD`，并在独立分支进行升级。
-- 阅读目标版本的发布说明，确认 Node.js（>= 24）、pnpm、数据库与自定义插件的兼容性要求。
-- 准备可恢复的数据库备份，保存运行配置、密钥、文件存储和匹配的旧版构建产物。
-- 在隔离验证环境中演练，确保无法连接生产数据库或发出真实业务通知。除非禁用自动执行，否则新版本首次启动可能自动应用迁移，因此必须在启动前完成备份和干跑检查。
-
-### 使用 Agent 与 nocobase-app-upgrade Skill 升级
-
-在应用根目录打开 Coding Agent。内置升级工作流位于 `.agents/skills/nocobase-app-upgrade/SKILL.md`，由 `postinstall`（`pnpm nocobase skills sync`）自动同步。若 Skill 缺失，先按锁文件安装依赖或执行：
+每个由官方模板创建的应用都在根 `package.json` 的 `nocobase` 字段记录版本基线：`edition`、`templatePackage`、`upstreamTemplateVersion` 与 `upstreamTemplateCommit`（企业版还包含 `presets`）。手动拉取商业版（Professional / Enterprise）模板包进行三方对比时，必须在 `npm view` 与 `npm pack --json` 中显式指定商业注册表地址：
 
 ```bash
-pnpm nocobase skills sync
+# 查看可用模板版本（社区版省略 --@nocobase:registry）
+npm view @nocobase/app-template-pro versions --json \
+  --@nocobase:registry=https://pkg-v3.nocobase.com/
+
+# 下载基线版本与目标版本压缩包做三方合并（使用 --json 获取准确文件名）
+npm pack @nocobase/app-template-pro@<target-version> --json \
+  --@nocobase:registry=https://pkg-v3.nocobase.com/
 ```
 
-该 Skill 会引导 Agent 执行三方对比（`BASE → TARGET` 与 `BASE → PROJECT`），在制定计划前拉取目标版本的 `@nocobase/app-skills` 升级指引，支持同版本线升级及明确的版本转换（社区版 → 专业版/企业版、专业版 → 企业版），协调已弹出（eject）的插件覆盖代码，并执行完整验收。可使用如下提示词：
+合并模板结构文件（如 `Dockerfile`、`vitest.config.ts`、`pnpm-workspace.yaml`、`scripts/`、`client/config/` 等）后，按需更新根 `package.json` 中的 `nocobase.edition`、`templatePackage`（切换版本线时）、`upstreamTemplateVersion`、`upstreamTemplateCommit`，企业版同步复制新的 `nocobase.presets`，再运行 `pnpm install`。
 
-```text
-请把当前应用使用的 NocoBase 模板与核心依赖升级到当前发布通道的新版。
+### 弹出单元检查与数据库变更演练
 
-先检查并给我一个具体计划，暂时不要修改项目：
-- 当前是什么版本，准备升级到哪个版本；如果已是目标版本，说明无需升级，不做降级。
-- 这次升级会影响哪些功能、依赖、配置、已弹出的插件覆盖文件和插件，有哪些变化需要我决定。
-- 怎样保留已有业务功能、主题、用户权限和数据，以及出问题后如何恢复。
-- 是否有无法撤销的数据变更，或需要修复的历史记录，分别说明原因和影响。
-
-我确认计划后，请遵循 .agents/skills/nocobase-app-upgrade/SKILL.md 在独立分支完成修改。
-不要覆盖当前应用、清空数据库，也不要在验收通过前提前修改 defaultTemplateVersion。
-请在独立测试环境验证旧数据、登录、普通用户权限和核心业务流程。
-最后报告升级前后的版本、所做调整、验证结果与未完成事项。
-正式环境部署另行确认。
-```
-
-### 手动三方对比合并模板
-
-1. **确认基线与目标版本**（在应用根目录的同一个 Bash 会话中执行，保留环境变量）：
+依赖安装完成后，在提交或部署前依次执行兼容性演练与全量门禁：
 
 ```bash
-git status --short
-git rev-parse HEAD
-node -p "JSON.stringify(require('./package.json').nocobase, null, 2)"
-
-BASE_PACKAGE=$(node -p "require('./package.json').nocobase.templatePackage")
-BASE=$(node -p "require('./package.json').nocobase.defaultTemplateVersion")
-# 商业模板（@nocobase/app-template-pro / @nocobase/app-template-enterprise）
-# 需附加参数：--@nocobase:registry=https://pkg-v3.nocobase.com/
-npm view "$BASE_PACKAGE" dist-tags --json
+pnpm nocobase plugin eject --status          # 查看已弹出页面与 API 路由状态
+pnpm nocobase plugin eject --check           # 核对弹出单元与新版本插件接口是否兼容
+pnpm nocobase db apply --dry-run             # 演练待执行的数据库迁移
+pnpm nocobase db repair --dry-run            # 检查现有库结构与最新定义是否需修复
+pnpm check                                   # 运行完整静态检查、测试与生产构建
 ```
 
-除非指定了确切版本或预发布通道（如 `REQUESTED_VERSION` 或 `beta`），否则默认优先解析 `latest` 标签。按语义版本比较 `BASE` 与 `TARGET`：版本相同则无需升级，目标更旧则立即停止不做降级。确认目标更新后创建分支：
-
-```bash
-TARGET=$(npm view "$BASE_PACKAGE@latest" version --prefer-online)
-printf 'Template: %s\nBase: %s\nTarget: %s\n' "$BASE_PACKAGE" "$BASE" "$TARGET"
-git switch -c "chore/upgrade-template-$TARGET"
-```
-
-2. **拉取两个版本的模板包与目标升级指引**到仓库外的临时目录：
-
-```bash
-WORK=$(mktemp -d)
-
-for VERSION in "$BASE" "$TARGET"; do
-  ARCHIVE=$(npm pack "$BASE_PACKAGE@$VERSION" --prefer-online --ignore-scripts --silent --pack-destination "$WORK")
-  mkdir -p "$WORK/$VERSION"
-  tar -xzf "$WORK/$ARCHIVE" -C "$WORK/$VERSION" --strip-components=1
-done
-
-diff -rq "$WORK/$BASE" "$WORK/$TARGET"
-```
-
-发现差异时 `diff` 返回退出码 `1` 属于正常现象。同时阅读 `$WORK/$TARGET/AGENTS.md` 以及 `$WORK/$TARGET/package.json` 声明的目标版本 `@nocobase/app-skills` 中的升级参考（涵盖权限、实时通信、表单反馈、列表反馈、插件覆盖等变更清单）。
-
-3. **逐文件合并源码与依赖**。同时对比 `BASE → TARGET`（模板上游变化）和 `BASE → PROJECT`（项目自身定制）：
-
-```bash
-diff -u "$WORK/$BASE/client/routes.ts" "$WORK/$TARGET/client/routes.ts"
-diff -u "$WORK/$BASE/client/routes.ts" client/routes.ts
-```
-
-| 内容 | 合并方式 |
-| --- | --- |
-| 未定制的框架文件 | 直接采用目标版本（包括只读的 `client/locales/system/` 与未改动的 `client/components/ui/` 基础组件） |
-| 双方都改过的文件 | 手动融合双方意图，保留业务路由、自定义主题、应用壳定制及应用标识（`client/runtime.ts`、`client/service-provider.ts`） |
-| `package.json` | 合并目标模板的依赖版本与脚本，保留应用名称、业务 `version`、自定义依赖、内部 `workspace:*` 包和脚本 |
-| 插件注册 | 一起核对 `client/plugins.ts`、`server/plugins.ts`、`cli/plugins.ts`，保留业务仍在使用的插件 |
-| 数据库迁移与种子 | 保留已执行迁移的原始路径与内容，通过新增迁移进行修正 |
-| Agent 指引 | 合并 `AGENTS.md` 与 `.agents/rules/` 中的项目定制，`.agents/skills/` 通过 `pnpm nocobase skills sync` 重新生成 |
-
-在删除目标模板移除的文件或 `@nocobase/*` 包之前，先在 `client/`、`server/`、`cli/`、`database/`、`tests/` 中检索引用。确认可移除的 NocoBase 包应在其仍声明于依赖中时执行 `pnpm nocobase package remove <包名>`，一并清理依赖、Skills 和插件注册。
-
-4. **安装依赖、整理锁文件并同步 Skills**（验证通过前仍保持 `defaultTemplateVersion` 为 `BASE`）：
-
-```bash
-pnpm install
-pnpm dedupe
-pnpm nocobase skills sync
-```
-
-检查 `pnpm-lock.yaml` 变化，遇到版本冲突用 `pnpm why <包名>` 排查，不要通过删除锁文件绕过。若应用中存在已弹出（eject）的插件页面或 API 路由，合并上游变更后在启动前运行两项校验（见[插件管理](../plugins/delivery/build-and-publish.md)）：
-
-```bash
-pnpm nocobase plugin eject --status
-pnpm nocobase plugin eject --check
-```
-
-5. **在隔离环境检查并应用数据库迁移**。确认配置指向独立验证数据库后，在启动新版本前执行两项只读预检：
-
-```bash
-pnpm nocobase db apply --dry-run --json
-pnpm nocobase db repair --dry-run --json
-```
-
-`db apply --dry-run` 列出待执行的迁移与种子，`db repair --dry-run` 检查已执行任务的校验和（多连接应用须为对应连接附加 `--connection <名称>`）。遇到未在发布说明中解释的校验和偏差时立即停止，不要把 `db repair` 当成例行步骤，也不要修改历史迁移文件。确认备份与预检无误后在隔离环境执行：
-
-```bash
-pnpm nocobase db apply --json
-```
-
-生产数据库迁移属于部署流程，切勿把开发项目直接连向生产库执行上述命令。
-
-## 验证、定稿与回退
-
-在应用根目录执行完整质量检查套件（见[测试与质量检查](testing.md)）：
-
-```bash
-pnpm check
-```
-
-在隔离验证环境执行 `pnpm dev` 并核验：
-
-- 登录、导航、系统设置、个人设置、语言切换和自定义主题预设工作正常。
-- 保留的业务数据、角色权限（包括受限用户与只读用户）、后台任务、实时推送和插件集成在刷新与重启后均正常。
-- 若已针对隔离测试环境配置 Playwright 端到端测试，运行 `pnpm test:e2e`。
-
-所有静态检查、自动化测试与运行验证全部通过后，再将 `package.json` 中的 `nocobase.defaultTemplateVersion` 更新为本次固定的 `TARGET` 版本（商业模板同步更新 `upstreamTemplateVersion` 和 `upstreamTemplateCommit`），随后将合并后的源码、清单与锁文件一并提交。
-
-部署升级后的版本时，保留配套的旧构建产物、运行配置与数据库／文件备份。若需要回退且旧运行时无法兼容升级后的表结构，应恢复配套的数据库与文件备份，并妥善处理备份之后的业务写入。
+弹出单元的维护与合并原则详见 [源码定制](../plugins/delivery/source-customization.md)。

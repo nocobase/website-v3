@@ -1,65 +1,68 @@
 ---
 title: 开放源码定制
-metaDescription: 通过 package.json 中的 nocobase.ejectable 清单、page-kit 与 route-kit 公开导出、源码打包规则以及 plugins:check 校验，让 NocoBase 3 插件页面与接口支持 nocobase plugin eject 安全覆盖。
+metaDescription: 通过 package.json 中的 nocobase.ejectable 清单、page-kit 与 route-kit 公开导出、源码打包规则，以及 validateEjectableManifest() 与 testEjectableRoutes() 校验，让 NocoBase 3 插件页面与接口支持 nocobase plugin eject 安全覆盖。
 ---
 
-声明可覆盖单元后，消费应用可以通过 `pnpm nocobase plugin eject` 将插件中的单个页面或 API 接口源码复制到应用的 `client/overrides/` 或 `server/overrides/` 目录下单独修改，无需分叉整个插件。插件其余页面、服务、模式定义与后续升级仍由安装包持续提供。应用侧如何弹出、检查状态与合并上游更新，见[覆盖插件源码](source-customization.md)。
+声明可覆盖单元后，消费应用可以通过 `pnpm nocobase plugin eject` 将插件中的单个页面或 API 接口源码复制到应用的 `client/overrides/` 或 `server/overrides/` 目录下按需修改，无需分叉整个插件。插件的其余页面、服务、数据模型与后续版本升级仍由安装包持续提供。
 
-## 为什么需要声明可覆盖单元
+## 工作原理与兼容性契约
 
-当应用覆盖某个插件页面或端点时，CLI 会在复制文件的首行写入来源头信息（包含上游包名、版本、文件路径、内容 SHA-256 哈希和单元名），并同步生成覆盖索引。要让该机制在插件升级后依然可靠工作，需要满足三条前提：
+当消费应用执行 `pnpm nocobase plugin eject <plugin> <unit>` 时，CLI 会在复制出的文件首行写入来源头（包含上游包名、版本、源码路径、SHA-256 前 12 位哈希和单元名），并重新生成 `client/overrides/index.ts` 或 `server/overrides/index.ts`：
 
-- 每个列出的单元文件复制到应用目录后，无需改动路径即可直接编译并运行。
-- 共享的状态、Hook、Zod 模式、权限守卫和错误映射留在插件的公开导出中，覆盖副本能够自动获得插件的缺陷修复。
-- **公开契约**：清单中的单元键名、接口的 HTTP 方法与路径，以及单元文件所导入的插件公开导出，都是插件的公开兼容性契约，擅自破坏会导致已覆盖该单元的应用构建或运行失败。
+```bash
+pnpm nocobase plugin eject <plugin> --list     # 查看插件声明的可覆盖单元
+pnpm nocobase plugin eject <plugin> <unit>     # 弹出单个页面或 API 端点
+pnpm nocobase plugin eject --status            # 查看已弹出副本及上游版本变化
+pnpm nocobase plugin eject --check             # 校验覆盖注册一致性
+```
 
-`@nocobase/app-plugin-users` 和 `@nocobase/app-plugin-audit` 是该规范的参考实现。
+要让弹出的源码在消费应用中开箱即用，并在插件升级后仍可平滑合并，插件必须守住三条契约：
 
-## 在 `package.json` 中声明清单
+- **即拷即跑**：清单中的每个文件复制到应用目录后，无需手工调整导入路径即可通过类型检查并运行。
+- **共享能力留给公开导出**：数据加载、状态管理、Zod 模式、权限守卫与错误映射留在插件的公开子路径导出中，已弹出的副本就能自动获得插件的缺陷修复。
+- **公开兼容性契约**：清单中的单元键名、接口的 HTTP 方法与路径、以及单元文件导入的公开符号都属于公开契约，破坏它们会导致已弹出该单元的应用构建或运行失败。
 
-在插件 `package.json` 的 `nocobase.ejectable` 下声明所有允许应用覆盖的页面与接口：
+## 在 `package.json` 中声明 `nocobase.ejectable`
 
-- **`nocobase.ejectable.client`**：键为已注册的 Client 路由 `name`，值为相对于包根目录的 `client/` 下源码路径（`.ts`、`.tsx`、`.js` 或 `.jsx`，不能是 `.d.ts`）。Client 单元名须为合法 JavaScript 标识符（允许包含连字符）。多个相关路由（如新建与编辑表单）可以指向同一个页面文件。
-- **`nocobase.ejectable.server`**：键为接口的 OpenAPI `operationId`，值为相对于包根目录的 `server/` 下源码路径。Server 单元名必须是合法 JavaScript 标识符（不能含连字符），因为应用生成的服务端覆盖索引会以该名称作为导入标识符。
-- 同一个包内，`client` 与 `server` 两侧的单元名必须全局唯一，不能重复。
+在插件 `package.json` 的 `nocobase.ejectable` 下声明允许覆盖的页面与接口：
+
+- **`nocobase.ejectable.client`**：键为已注册的 Client 路由 `name`，值为相对于插件根目录的 `client/` 源码路径（`.ts`、`.tsx`、`.js` 或 `.jsx`，不可为 `.d.ts`）。单元名须为合法标识符（客户端允许连字符）；多个相关路由（如新建与编辑页）可指向同一源码文件。
+- **`nocobase.ejectable.server`**：键为接口的 OpenAPI `operationId`，值为相对于插件根目录的 `server/` 源码路径。单元名必须是合法 JavaScript 标识符（**不可含连字符**），因为应用生成的服务端覆盖索引会以该名称作为导入变量名。
+- 同一个插件内，`client` 与 `server` 两侧的单元名不能重复。
 
 ```json
 {
-  "name": "@nocobase/app-plugin-audit",
+  "name": "@my-company/app-plugin-announcements",
   "nocobase": {
     "ejectable": {
       "client": {
-        "auditLogs": "client/pages/audit-logs/index.tsx",
-        "auditLogsList": "client/pages/audit-logs/logs.tsx",
-        "auditLogDetail": "client/pages/audit-logs/detail.tsx",
-        "auditLogsSettings": "client/pages/audit-logs/settings.tsx"
+        "announcementsList": "client/pages/announcements/list.tsx",
+        "announcementDetail": "client/pages/announcements/detail.tsx"
       },
       "server": {
-        "auditListLogs": "server/routes/logs/list.ts",
-        "auditGetLog": "server/routes/logs/get.ts",
-        "auditGetSettings": "server/routes/settings/get.ts",
-        "auditUpdateSettings": "server/routes/settings/update.ts"
+        "announcementsList": "server/routes/announcements/list.ts",
+        "announcementsCreate": "server/routes/announcements/create.ts"
       }
     }
   }
 }
 ```
 
-## 页面与接口源码的编写规范
+## 可覆盖源码编写规范
 
-`validateEjectableManifest()` 通过语法树静态分析清单中的文件，不执行插件代码也不要求预先安装依赖。每个可覆盖单元必须遵守以下四条规范。
+`validateEjectableManifest()` 通过 AST 静态分析清单文件，不执行插件代码也不要求提前安装依赖。每个声明为可覆盖的文件都须满足以下四条规范。
 
 ### 服务端：一个接口一个文件
 
-`nocobase.ejectable.server` 中的每个文件都必须默认导出一个 `defineApiRoutes(({ container }) => new Hono()...)`，且**只注册一个端点**：
+`nocobase.ejectable.server` 中的每个文件必须默认导出一个 `defineApiRoutes(({ container }) => new Hono()...)`，且**只注册单个端点**：
 
-- 写出 `/api` 之后的完整路径（例如 `/users` 或 `/users/:userId`）。
-- 所有中间件直接内联写在端点方法调用上（`.get()`、`.post()`、`.patch()`、`.put()`、`.delete()`），登录校验与权限守卫排在最前（仅明确公开的接口如邀请令牌查询除外）。
-- 禁止调用 `.use()`，禁止使用通配符路由；路由器级的 `.onError()` 允许使用。
-- `server/routes/index.ts` 仅按挂载顺序列出各端点贡献数组，固定路径段（如 `/users/options`、`/users/invitations`）排在同级参数路径（`/users/:userId`）之前。
+- 写出 `/api` 之后的完整路径（例如 `/announcements` 或 `/announcements/:id`）。
+- 所有中间件直接内联在端点方法上（`.get()`、`.post()`、`.patch()`、`.put()`、`.delete()`），认证与授权守卫排在最前（有意公开的端点除外）。
+- **禁止调用 `.use()`**，禁止通配符路由；路由器级的 `.onError()` 允许使用。
+- `server/routes/index.ts` 只按挂载顺序列出端点贡献数组，固定路径段（如 `/announcements/options`）排在同级参数路径（`/announcements/:id`）之前。
 
 ```ts
-// server/routes/users/list.ts
+// server/routes/announcements/list.ts
 import type { AppPluginApplication } from '@nocobase/app-server/plugins';
 import {
   apiErrorResponses,
@@ -71,85 +74,88 @@ import {
 } from '@nocobase/app-server/router';
 import { Hono } from 'hono';
 import {
-  guardUsers,
-  handleUsersApiError,
-  ListUsersQuery,
-  ManagedUserSchema,
+  AnnouncementSchema,
+  guardAnnouncements,
+  handleAnnouncementApiError,
+  ListAnnouncementsQuery,
   requireSignIn,
-  UsersPageMeta,
-} from '@nocobase/app-plugin-users/server/route-kit';
-import { userManagementServiceToken } from '@nocobase/app-plugin-users/server/tokens';
+} from '@my-company/app-plugin-announcements/server/route-kit';
+import { announcementServiceToken } from '@my-company/app-plugin-announcements/server/tokens';
 
-const usersListUsers: AppApiRouteContribution<AppPluginApplication> =
+const announcementsList: AppApiRouteContribution<AppPluginApplication> =
   defineApiRoutes(({ container }) => {
-    const users = container.resolve(userManagementServiceToken);
+    const service = container.resolve(announcementServiceToken);
     return new Hono()
-      .onError(handleUsersApiError)
+      .onError(handleAnnouncementApiError)
       .get(
-        '/users',
+        '/announcements',
         requireSignIn(container, { scopedKeys: true }),
-        guardUsers(container, 'view'),
+        guardAnnouncements(container, 'view'),
         describeRoute({
-          tags: ['Users'],
-          summary: 'List users',
-          operationId: 'usersListUsers',
+          tags: ['Announcements'],
+          summary: 'List announcements',
+          operationId: 'announcementsList',
           responses: {
-            200: listResponse(ManagedUserSchema, UsersPageMeta),
+            200: listResponse(AnnouncementSchema),
             ...apiErrorResponses,
           },
         }),
-        apiValidator('query', ListUsersQuery),
+        apiValidator('query', ListAnnouncementsQuery),
         async (context) => {
-          const filters = context.req.valid('query');
-          const page = await users.list(filters, context.get('userPolicies')[0]);
+          const query = context.req.valid('query');
+          const result = await service.list(query);
           return context.json({
-            data: page.items,
-            meta: { page: page.page, pageSize: page.pageSize, total: page.total },
+            data: result.items,
+            meta: { total: result.total },
           });
         },
       );
   });
 
-export default usersListUsers;
+export default announcementsList;
 ```
 
-### 客户端：页面文件以组合为主
+### 客户端：页面只做轻量组合
 
-数据加载、提交状态、校验逻辑和可复用区块应沉淀在公开导出的 Hook 与组件中。页面文件本身默认导出一个轻量的组合组件，将各区块装配起来，并在 Hook 中预留扩展入口（例如允许应用追加自定义表格列，或向表单 Hook 传入 `extraFields` 与 `validate`）。
+数据请求、表单提交状态、校验逻辑与可复用区块沉淀到公开导出的 Hook 和组件中；页面文件本身只负责装配这些模块并默认导出页面组件，并在 Hook 上预留扩展点（例如追加列或传入 `extraFields` / `validate`）。
 
 ### 按包名导入并复用 `page-kit` 与 `route-kit`
 
 文件复制到应用目录后，指向插件私有模块的相对路径会立刻失效：
 
-- **禁止私有相对导入**：通过完整包名从插件公开子路径导入共享能力，客户端通常导出 `<package>/client` 或 `<package>/client/page-kit`，服务端通常导出 `<package>/server/route-kit` 与 `<package>/server/tokens`。请求与响应模式导出为 Zod 对象，便于应用调用 `.extend()` 扩展字段。
-- **仅客户端使用 `#` 别名**：客户端页面可从 `#components/*`、`#hooks/*`、`#lib/*` 导入通用 UI 组件。服务端路由文件严禁使用 `#` 别名（否则报 `server-package-import`），因为应用侧不提供服务端 `#` 别名。
-- 如果文件相对导入的恰好是本包 `exports` 声明的公开入口文件，`plugin eject` 在复制时会自动改写为包名；但仍建议直接按包名编写导入，保持源码与副本一致。
+- **禁止私有相对导入**：通过完整包名从插件公开子路径导入共享能力，客户端通常导出 `<package>/client` 或 `<package>/client/page-kit`，服务端导出 `<package>/server/route-kit` 与 `<package>/server/tokens`。将请求与响应模式导出为 Zod 对象，便于应用调用 `.extend()` 扩展字段。
+- **仅客户端可使用 `#` 别名**：客户端页面可导入应用通用的 `#components/*`、`#hooks/*`、`#lib/*`。服务端路由文件严禁使用 `#` 别名（校验会报 `server-package-import`），因为应用侧不提供服务端 `#` 别名。
+- 若文件相对导入的恰好是本包 `exports` 声明的公开入口，`plugin eject` 在复制时会自动改写为包名；但仍建议直接按包名编写，保持源码与弹出副本一致。
 
 ### 显式声明翻译命名空间
 
-凡是自身渲染翻译文本的页面组件，都必须显式写出插件包名作为 `useTranslation()` 命名空间：
+凡自行渲染翻译文案的页面组件，必须显式传入插件包名作为 `useTranslation()` 命名空间：
 
 ```tsx
 import { useTranslation } from '@nocobase/i18n/client';
 
-export default function UsersPage() {
-  const { t } = useTranslation('@nocobase/app-plugin-users');
+export default function AnnouncementsListPage() {
+  const { t } = useTranslation('@my-company/app-plugin-announcements');
   // ...
 }
 ```
 
-页面复制到应用的 `client/overrides/` 后，无法再从插件包目录推断默认命名空间；显式传参既保证翻译正常加载，也让应用的本地化校验能识别键归属。仅负责组合子组件或执行重定向、自身不渲染文本的页面不需要调用 `useTranslation()`。
+页面复制到应用的 `client/overrides/` 后无法再从目录路径推断默认命名空间；显式传参能确保翻译正常加载且被应用的本地化校验识别。仅组合子组件或执行重定向、自身不渲染文案的页面无需调用 `useTranslation()`。
+
+### 不适合开放覆盖的路由边界
+
+业务页面与常规 `/api` 业务端点都建议纳入 `nocobase.ejectable`。只有底层的 WebSocket 升级路由、运行时动态分发器、原生 OAuth/OIDC 协议回调或静态构建产物端点不应列入 `nocobase.ejectable.server`。
 
 ## 源码与 `dist` 的打包规则
 
-声明了 `nocobase.ejectable` 的插件需要在发布包中同时携带 `client/`、`server/` 源码和编译后的 `dist/`，并严格把 `database/` 源码排除在 tarball 之外。详见[插件清单与公开入口](../start/create-and-structure.md)和[构建与发布](build-and-publish.md)。
+声明了 `nocobase.ejectable` 的插件在打包发布时，需同时携带 `client/`、`server/` 源码与编译后的 `dist/`，但**始终将 `database/` 源码排除在外**：
 
 | `package.json` 字段 | 可覆盖插件要求 |
 | --- | --- |
-| `files` | 包含 `"client"`、`"server"` 和 `"dist"`（按需加上 `"shared"`、`"locales"`、`"skills"`）。排除 `"!dist/client/**/*.js"` 与 `"!dist/client/**/*.js.map"`。**始终排除 `"database"` 与 `"CHANGELOG.md"`** |
+| `files` | 包含 `"client"`、`"server"` 与 `"dist"`（按需加上 `"shared"`、`"skills"`），排除 `"!dist/client/**/*.js"` 与 `"!dist/client/**/*.js.map"`；**始终排除 `"database"` 与 `"CHANGELOG.md"`** |
 | `exports` | 开发态源码入口（`./server`、`./server/route-kit`、`./client`、`./client/page-kit`、`./package.json`） |
-| `publishConfig.exports` | 每个 `./client` 与 `./client/*` 条目保留 `./dist/client/...d.ts` 作为 `types`，并将 `import` 指向 `./client/...ts` 源码；每个 `./server` 与 `./server/*` 条目的 `types` 和 `import` 均保持指向编译后的 `./dist/server/...` |
-| `imports` 与 `publishConfig.imports` | 将 `#components/*`、`#hooks/*`、`#lib/*` 映射到 `./client/.../*.js`，确保插件客户端源码在工作区与已安装包中解析一致 |
+| `publishConfig.exports` | 每个 `./client*` 条目保留 `./dist/client/...d.ts` 作为 `types` 并将 `import` 指向 `./client/...ts` 源码；每个 `./server*` 条目的 `types` 与 `import` 均指向编译后的 `./dist/server/...` |
+| `imports` 与 `publishConfig.imports` | 将 `#components/*`、`#hooks/*`、`#lib/*` 映射到 `./client/.../*.js`，保证工作区与已安装包解析一致 |
 
 ```json
 {
@@ -188,67 +194,53 @@ export default function UsersPage() {
 }
 ```
 
-为何允许携带 `server/` 源码而严禁携带 `database/` 源码：
+> **为何可携带 `server/` 源码却必须排除 `database/` 源码**：服务端运行期不再按文件路径自动扫描 `server/`，携带的 `server/` 仅用于 `nocobase plugin eject` 复制，不会遮蔽 `dist/server/`；而数据库迁移与 Seed 按 `baseDir` 相对路径加载，必须确保发布包只携带编译后的 `dist/database/` 与 `.manifest.json`。
 
-- 共享的 `pack:check` 规则仅在插件声明 `nocobase.ejectable` 时允许 `server/` 与 `dist/` 共存，因为服务端运行时不再按文件系统路径自动扫描 `server/` 目录，随包发布的 `server/` 源码只供 `nocobase plugin eject` 复制和 Agent 查阅，不会遮蔽 `dist/server/`。
-- 数据库迁移与种子仍然按 `baseDir` 相对路径加载，且编译产物依赖 `nocobase-db-manifests` 生成的 `.manifest.json` 校验清单。将 `database/` 源码排除在 tarball 之外，可确保生产安装始终只从 `dist/database/` 加载编译后的迁移和种子。
+## 自动化验证
 
-## 传输层与分发器豁免边界
-
-业务页面与普通 `/api` 业务端点都应列入 `nocobase.ejectable`。只有框架级传输协议、运行时分发器、静态模块产物或原生认证回调不纳入 `nocobase.ejectable.server`：
-
-- **WebSocket 升级端点**：例如 `@nocobase/app-plugin-deployment` 的守护进程 WebSocket 升级路由（`server/routes/daemons.ts`），普通 HTTP 请求返回 `426`，真实连接升级由应用 WebSocket 注册表处理。
-- **运行时 API 分发器**：例如 `@nocobase/app-plugin-multi-portal` 位于 `/api/portals/<key>` 的运行时分发器（`server/portal-api/dispatcher.ts`），负责统一校验门户权限并将请求分发到各门户自己的 `definePortalApiRoutes`。
-- **协议回调与模块构建产物路由**：原生认证 OIDC 回调、浏览器 SSO 入口重定向（如 `@nocobase/app-plugin-platform-sso`）以及预构建模块静态资源路由（如 `@nocobase/app-plugin-approvals-pro`）。
-
-在 NocoBase 产品仓库中，这些基础设施贡献在 `scripts/check-plugin-policies.mjs` 中有显式豁免名单；普通业务 API 路由一律不得豁免。
-
-## 使用测试、`plugins:check` 与 `pack:check` 验证
-
-### 清单静态校验与路由隔离测试
-
-在插件测试中调用 `@nocobase/app-testing/cli` 的 `validateEjectableManifest()`：
+在插件测试中组合使用 `validateEjectableManifest()` 与 `testEjectableRoutes()`，同时守护静态清单规范与单端点匿名安全策略：
 
 ```ts
-// tests/plugin.test.ts
+// tests/server/ejectable.test.ts
 import path from 'node:path';
 import { validateEjectableManifest } from '@nocobase/app-testing/cli';
+import { testEjectableRoutes } from '@nocobase/app-testing/server';
+import { authenticationToken } from '@nocobase/app-plugin-authentication';
+import { authorizationToken } from '@nocobase/app-plugin-authorization';
 import { describe, expect, it } from 'vitest';
+import packageMetadata from '../../package.json' with { type: 'json' };
+import plugin from '../../server/plugin.js';
 
-describe('ejectable manifest', () => {
-  it('passes static ejectable validation', async () => {
-    expect(
-      await validateEjectableManifest(path.resolve(import.meta.dirname, '..')),
-    ).toEqual([]);
+describe('ejectable units', () => {
+  it('passes static ejectable manifest validation', async () => {
+    const problems = await validateEjectableManifest(
+      path.resolve(import.meta.dirname, '../..'),
+    );
+    expect(problems).toEqual([]);
+  });
+
+  // 逐个单独挂载可弹出端点，验证匿名请求不会绕过鉴权并命中业务服务
+  testEjectableRoutes({
+    units: packageMetadata.nocobase.ejectable.server,
+    load: (file) => import(/* @vite-ignore */ `../../${file}`),
+    mounted: plugin.routes,
+    authentication: authenticationToken,
+    authorization: authorizationToken,
   });
 });
 ```
 
-`validateEjectableManifest()` 返回结构化错误码：
+`validateEjectableManifest()` 返回的结构化错误码如下：
 
 | 错误码 | 含义 |
 | --- | --- |
-| `manifest-missing` / `manifest-invalid` | 缺少 `nocobase.ejectable`、分组名非法、单元名格式不合法或跨端重复、文件路径不合规 |
-| `file-missing` / `file-unreadable` | 清单中列出的文件不存在或存在语法错误 |
+| `manifest-missing` / `manifest-invalid` | 缺少 `nocobase.ejectable`、分组非法、单元名格式不合规或跨端重复、文件路径越界 |
+| `file-missing` / `file-unreadable` | 清单列出的文件不存在或存在语法错误 |
 | `relative-import` | 文件包含非公开入口的相对路径导入 |
 | `server-package-import` | 服务端可覆盖文件导入了 `#` 别名 |
 | `server-use` | 服务端可覆盖文件调用了 `.use()`，而非将中间件内联在单一端点上 |
 
-同时为每个服务端端点文件编写独立挂载测试，验证匿名访问结果（受保护接口返回 `401`，有意公开的接口返回预期响应）。见[路由与 HTTP API](../extensions/server.md)。
+## 相关文档
 
-### 仓库策略检查与打包检查
-
-发布前在工作区根目录运行：
-
-```bash
-pnpm plugins:check
-pnpm pack:check
-```
-
-- `pnpm plugins:check` 执行 `validateEjectableManifest()`，校验每个已注册 Client 页面名称均出现在 `nocobase.ejectable.client` 中，且每个非豁免的已注册 API 路由在 `nocobase.ejectable.server` 中都有对应的源码条目。
-- `pnpm pack:check` 执行真实打包并检查 `files` 规范（仅在声明 `nocobase.ejectable` 时放行 `server/`，始终拒绝 `database/` 源码和 `CHANGELOG.md`）、`exports` 与 `publishConfig.exports` 键集合一致、不存在未解析的 `workspace:` 或 `catalog:` 协议，以及 `publint` 和 `@arethetypeswrong/cli` 校验。
-
-## 下一步
-
-- 了解应用侧如何复制、校验与合并可覆盖单元的上游更新：[覆盖插件源码](source-customization.md)。
-- 查看完整的测试与发布门禁：[测试与验证](testing.md)和[构建与发布](build-and-publish.md)。
+- 应用侧弹出路由与覆盖规则：[路由](../../app/server/routes.md)、[页面、路由与菜单](../../app/client/pages-and-menus.md)、[CLI 参考](../../reference/cli.md)
+- 插件测试与打包发布：[测试](testing.md)、[构建与发布](build-and-publish.md)

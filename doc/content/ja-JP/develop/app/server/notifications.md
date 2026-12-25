@@ -1,131 +1,180 @@
 ---
 title: 通知
-metaDescription: NocoBase 3 アプリで永続通知ランタイム、SMTP/Resend/SMS/Feishu/DingTalk チャネル、アプリ内受信箱、Web Push ブラウザ通知を組み込む方法を解説します。
+metaDescription: "NocoBase 3 サーバーで共有 mailers、@nocobase/app-plugin-notification、組み込みチャネル（メール・SMS・WeCom/Feishu/DingTalk Webhook・アプリ内受信箱・Web Push）、Pro 版 Feishu 個別通知チャネルを用いたマルチチャネル通知を実装します。"
 ---
 
-NocoBase 3 のマルチチャネル通知は、コアランタイムと着脱可能なチャネルパッケージで構成されます。
+NocoBase 3 のメッセージング機能は責務ごとに 3 つに分離されています。共有トランザクションメール送信基盤（`@nocobase/app-server/mailers`）、永続マルチチャネル通知プラットフォーム（`@nocobase/app-plugin-notification*` および Pro 版 `@nocobase/app-plugin-feishu`）、個人／チーム向けメール同期プラグイン（`@nocobase/app-plugin-mail`）です。
 
-| パッケージ | 役割 |
-| --- | --- |
-| `@nocobase/app-plugin-notification` | 検証、永続化、ホスト Jobs によるキュー投入、上限付きリトライ、配信監査を担当。イジェクト可能な `notificationSettings` と `notificationPreferences` を提供 |
-| `@nocobase/app-plugin-notification-providers` | サーバー専用の標準チャネルタイプ（`smtp`、`resend`、Alibaba Cloud と Tencent Cloud の `sms`、`feishu-webhook`、`dingtalk-webhook`） |
-| `@nocobase/app-plugin-notification-in-app` | `in-app` チャネル、ユーザー分離型受信箱ストレージ、`/inbox` ワークスペース画面、ヘッダーの未読ボタン、リアルタイム無効化 |
-| `@nocobase/app-plugin-notification-web-push` | `web-push` チャネル、VAPID と暗号化デバイス購読、Service Worker、個人設定のデバイス管理セクション |
+## 構成分担とメール体系の境界
 
-**システム設定 › コミュニケーション › 通知** の管理手順やユーザー側の設定操作は[通知管理](../../../manual/foundation/notifications.md)を参照してください。個人またはチームメールボックスを接続して送受信したい場合は[メールとメールボックス同期](notifications.md)を使用します。
+| 機能 / パッケージ | エディションとポリシー | 責務と用途 |
+| --- | --- | --- |
+| `@nocobase/app-server/mailers` | コミュニティ基盤 | 共有トランザクション送信設定（`mailSenderFactoryToken`）。`type: 'email'` 通知チャネルおよびパスワード再設定・メール認証・招待メールで共通利用 |
+| `@nocobase/app-plugin-notification` | コミュニティ版（`preinstall-and-enable`） | 検証・永続化・[バックグラウンドジョブ](jobs.md) 経由の非同期投入・上限付きリトライ・配信ログ・受信設定。イジェクト可能な管理画面と 18 ルートを提供 |
+| `@nocobase/app-plugin-notification-providers` | コミュニティ版（`preinstall-and-enable`） | サーバー組み込みチャネル：`email`（推奨）・`sms`・`wecom-webhook`・`feishu-webhook`・`dingtalk-webhook`、および非推奨の旧インライン `smtp` / `resend` |
+| `@nocobase/app-plugin-notification-in-app` | コミュニティ版（`preinstall-and-enable`） | `in-app` チャネル、ユーザー分離された `/inbox` 受信箱、未読バッジ、リアルタイム無効化 |
+| `@nocobase/app-plugin-notification-web-push` | コミュニティ版（`preinstall-and-enable`） | `web-push` チャネル、VAPID と暗号化デバイス購読、Service Worker 通知 |
+| `@nocobase/app-plugin-feishu` | **Pro 版**（`edition: "pro"`、`pluginPolicy: "preinstall-only"`） | Feishu/Lark 認証器と `type: 'feishu'` 個別通知チャネルを同時登録 |
+| `@nocobase/app-plugin-mail` | コミュニティ版（`preinstall-only`） | 個人／チームメールボックス同期・送受信（Gmail・Microsoft Graph・IMAP/SMTP、`mailServiceToken`）。通知とは独立しており利用方法は [メール](../../../manual/foundation/mail.md) を参照 |
 
-## 通知コアランタイム（`@nocobase/app-plugin-notification`）
+管理画面の **システム設定 › コミュニケーション › 通知** の操作ガイドは [通知管理](../../../manual/foundation/notifications.md) を参照してください。
 
-チャネルプラグインより先に `@nocobase/app-plugin-notification/server` を登録し、マイグレーションとシードを適用して、ホスト Jobs エグゼキューターが動作していることを確認します（[バックグラウンドキューとワーカー](jobs.md)を参照）。
+## 共有メーラーと通知コアランタイム
 
-### `notify()`、`send()`、`sendTransient()` の使い分け
+`server/plugins.ts` では必ずすべてのチャネルプラグインより前に `@nocobase/app-plugin-notification/server` を登録し、マイグレーションとシードを実行し、[バックグラウンドジョブ](jobs.md) 実行器を有効にしてください。
 
-`@nocobase/app-plugin-notification/server` から `notificationServiceToken` を解決します。
+### 共有 mailers と type: email チャネルの設定
 
-- **ユーザー宛の業務通知（`notify()`）**：チャネルポリシー、本文ビルダー、サンプルを備えた **通知種別（notification kind）** を登録し、`notification.notify(kind, { to: userIds, ... })` で送信します。ユーザーごとの受信設定が尊重され、ルート接頭辞も自動調整されます。
-- **チャネル名指定の直接送信（`send()`）**：アプリユーザー以外の外部宛先（外部メールや運用 Webhook など）に使います。`messages` の各キーに構成済みチャネル名と完全なペイロードを渡し、業務イベント固有の `idempotencyKey` で重複送信を防ぎます。
+既定テンプレートの `server/config/mailers.ts` は `@nocobase/app-server/mailers/config` で共有送信設定を宣言しています（`apply: 'live'`、`liveMode: 'read-on-use'` で再起動不要）。
 
 ```ts
-await notification.send({
-  idempotencyKey: 'order:123:approved',
-  source: { type: 'order', referenceId: '123' },
-  messages: {
-    inbox: {
-      to: 'user-123',
-      title: 'Order approved',
-      body: 'The order is ready for processing.',
-      target: { type: 'route', path: '/orders/123' },
-    },
-  },
+// server/config/mailers.ts
+import {
+  defineMailersConfig,
+  mailerEnvironment,
+} from '@nocobase/app-server/mailers/config';
+
+export default defineMailersConfig({
+  defaults: {},
+  env: { ...mailerEnvironment('system', 'MAILERS_SYSTEM') },
 });
 ```
 
-- **ワンタイム資格情報（`sendTransient()`）**：確認コード、パスワード、ステップアップ資格情報を永続化される `notify()` や `send()` に載せてはいけません。`sendTransient({ channel, message })` は DB 保存、Jobs、リトライなしで 1 回だけ送信します（確認コードには `@nocobase/app-plugin-verification` の利用を推奨します。詳細は[認証とユーザー](authentication.md)を参照）。
-
-### 配信ログと独自チャネルの追加
-
-- **配信ログ**：`GET /api/notifications/logs` には `page:notification.logs/access` が必要です。宛先ごとに結果が独立して記録され、プロバイダーの受理は受信者への到達や既読を意味しません。
-- **独自チャネル**：`notificationExtensionRegistryToken` を解決し、`ChannelInstance` 実装クラスを `registerChannelType(...)` で登録すると、共通のキューとリトライライフサイクルをそのまま利用できます。
-- **イジェクト**：`pnpm nocobase plugin eject notification --list` で `notificationSettings`、`notificationPreferences` および API ルートを一覧できます（[プラグインのイジェクトと上書き](../../plugins/delivery/source-customization.md)を参照）。
-
-## 標準チャネルプロバイダー（`@nocobase/app-plugin-notification-providers`）
-
-コア通知プラグインのあとに `@nocobase/app-plugin-notification-providers/server` を登録し、`@nocobase/app-plugin-notification-providers/config` の `defineMailChannelsConfig` で `notification` セクションを宣言します。
-
-| チャネル `type` | メッセージ契約 | 認証情報と運用上の注意 |
-| --- | --- | --- |
-| `smtp` / `resend` | メールアドレスまたは配列、件名、テキストまたは HTML | `SMTP_PASSWORD` / `RESEND_API_KEY` を標準の `system-email` にマッピング |
-| `sms`（`service: aliyun` または `tencent`） | `signName`、サービス設定、用途別 `templates` | `SMS_ALIYUN_*` / `SMS_TENCENT_*` を `system-sms` にマッピング。`notify()` には `userPhoneDirectoryToken` が必要 |
-| `feishu-webhook` / `dingtalk-webhook` | テキストと任意の HTTPS リンク（`to` は拒否） | 公式 HTTPS Webhook ホストのみ許可しリダイレクトを追わない |
+環境変数 `MAILERS_DEFAULT` と `MAILERS_SYSTEM_{PROVIDER,HOST,PORT,SECURE,USER,PASSWORD,API_KEY,FROM,REPLY_TO,ENABLED}` または `config/config.yaml` でメールサービスを定義し、通知チャネルから `type: 'email'` で参照します。
 
 ```yaml
+mailers:
+  default: system
+  services:
+    system:
+      provider: smtp
+      host: smtp.example.com
+      port: 465
+      secure: true
+      user: no-reply@example.com
+      password: ${MAILERS_SYSTEM_PASSWORD}
+      from: "NocoBase <no-reply@example.com>"
+
 notification:
   channels:
-    system-email:
-      type: smtp
-      host: smtp.example.com
-      port: 587
-      from: notifications@example.com
+    systemEmail:
+      type: email
+      mailer: system # 省略時は mailers.default を参照
 ```
 
-YAML は `${...}` を展開しないため、シークレットは必ずサーバー専用設定または環境変数マッピングで供給してください。設定確認には `POST /api/notification/channels/<name>/test`（通知管理権限が必要）を使えます。
+> 旧形式のインライン `type: 'smtp'` と `type: 'resend'` も互換性のため動作しますが、どちらも `legacy = true` とマークされ起動時に非推奨警告が出ます。新規構成では必ず共有 `mailers` + `type: 'email'` を使用してください。
 
-## アプリ内受信箱（`@nocobase/app-plugin-notification-in-app`）
+### notificationTemplateRegistryToken による通知種別の登録
 
-コア通知のあとに `@nocobase/app-plugin-notification-in-app/server` を登録し、`in-app` チャネル（`inbox: { type: 'in-app' }`）とクライアントエントリを設定します。
-
-- **標準ワークスペースとヘッダーボタン**：クライアントプラグインは 2 カラムの `/inbox` ルート（`inbox`、保留中/未読/すべてタブ付き）とヘッダーの `inbox` アクションを自動登録します。ページをコピーせず、`inboxRenderersToken`、`inboxSourcesToken`、`routeComponentOverrides`、`headerActionOverrides`、または `pnpm nocobase plugin eject notification-in-app` で拡張してください（`inboxRoute: false` で標準ルートを無効化可能）。
-- **認証済み HTTP エンドポイント**：`GET /api/notificationInApp/messages`（不透明カーソル `pageToken`、任意の `unreadOnly=true`）、`GET .../unreadCount`、`POST .../markAllRead`、`POST .../:id/markRead`、`POST .../:id/markUnread`、`DELETE .../:id`。すべてサインイン中ユーザー本人のみに制限されます。
-- **リアルタイム無効化**：`@nocobase/app-plugin-notification-in-app/realtime` からトピックとイベント型をインポートします。検証済みの `inbox.changed` イベントは未読数更新とリスト再取得の合図として扱い、HTTP を常に正として再接続時に再取得します。
-- **遷移先ターゲット**：アプリ内ルート `{ type: 'route', path: '/orders/123' }` にはデプロイ接頭辞を含めません（Router が自動付与）。外部リンクは `{ type: 'url', url: 'https://...' }` を使います。
-
-## Web Push（`@nocobase/app-plugin-notification-web-push`）
-
-デフォルトテンプレートでは `@nocobase/app-plugin-notification-web-push` が事前導入と登録済みで、**個人設定 › 通知** にデバイス管理セクションを追加し、サインアウト時の `unsubscribeDevice` を組み込んでいます。`WEB_PUSH_PRIVATE_KEY` を設定するまで送信は行われません。
-
-### Web Push の設定と送信
-
-1. アプリ設定の `push` に `@nocobase/app-plugin-notification-web-push/server` の `pushConfig` を組み込み、`notification.channels.webPush: { type: 'web-push' }` を設定します。
-2. 永続的な `WEB_PUSH_PRIVATE_KEY`（起動時に再生成しないこと）、`WEB_PUSH_CONTACT`（`mailto:` または `https://`）、購読暗号化用の `SECRETS_KEYS` を設定します。必要に応じて `push.proxyUrl`（`WEB_PUSH_PROXY_URL`）と `push.maxDevices`（既定 `20`）を指定します。
-3. 本番は HTTPS で `<publicBasePath>/push-worker.js` を配信し、モバイル（iOS/iPadOS を含む）のホーム画面追加が必要な場合は `pushManifest` を提供します。
-4. パス接頭辞を自動調整する `notify()` の利用を推奨します。直接 `send()` する場合は `webPushServiceToken.subscriptions.forUser(userId)` でデバイスを解決し、マウント接頭辞を含むルート相対 `url` を指定し、`title/body/url/dedupeKey` の合計を 3,993 UTF-8 バイト以内に収めます。
+ユーザー向けの業務通知は、起動時に `notificationTemplateRegistryToken` を解決して **通知種別（notification kind）** を登録します。
 
 ```ts
-messages: {
-  webPush: {
-    to: [{ id: deviceId, userId }],
-    title: 'Order needs attention',
-    body: 'Open the order for details.',
-    url: '/main/orders/123',
-    dedupeKey: 'order:123:pending',
-  },
-}
+import { notificationTemplateRegistryToken } from '@nocobase/app-plugin-notification/server';
+
+const templates = container.resolve(notificationTemplateRegistryToken);
+
+templates.register({
+  kind: 'orders.approved',
+  title: { ns: 'orders', key: 'notifications.approved.title' },
+  description: { ns: 'orders', key: 'notifications.approved.description' },
+  channelSelection: 'recipient', // 'recipient' はユーザー設定優先、'sender' は notify() で channelTypes 必須
+  defaultChannels: ['in-app', 'email'],
+  render: ({ payload, t }) => ({
+    title: t('notifications.approved.subject', { orderNo: payload.orderNo }),
+    body: t('notifications.approved.body', { orderNo: payload.orderNo }),
+    url: `/orders/${payload.orderId}`, // アプリ内リンクにはマウント接頭辞を含めない
+  }),
+});
 ```
 
-サーバーサービスには名前付き `beforeSend` と `afterSubscribe` フックを登録できます。サインアウト時は `unsubscribeDevice(...)` を呼び出し、解除失敗でサインアウトを妨げないようにしてください。`/api/webPush/subscriptions` と `/test` は購読エンドポイントや暗号鍵を返さず所有者デバイス要約のみ返却し、プッシュゲートウェイからの `404`/`410` で失効済み購読を自動削除します。
+- `channelSelection: 'sender'` の種別では `notify()` 呼び出し時に `channelTypes` の明示指定が必須です。
+- `in-app` は常に購読解除不可の必須チャネル（`ALWAYS_REQUIRED_CHANNEL_TYPES`）です。
 
-## シナリオと Coding Agent プロンプト
+### notify、send、sendTransient の使い分け
 
-### 例：注文承認後のマルチチャネル通知
+`@nocobase/app-plugin-notification/server` から `notificationServiceToken` を解決し、要件に応じてメソッドを使い分けます。
 
-```text
-@nocobase/app-plugin-notification に notification-providers、notification-in-app、
-notification-web-push を組み合わせて注文承認通知を実装してください。
-安定した業務イベント idempotencyKey を使い、order-approved 通知種別（または inbox、
-system-email、webPush チャネル）を構成してください。
-defineMailChannelsConfig でチャネル認証情報を環境変数にマッピングし、既存の VAPID と
-SECRETS_KEYS を維持してください。アプリ内ルートにはマウント接頭辞を含めず、直接の Web Push
-では接頭辞付き URL を使ってください。
-重複イベントの冪等性、片側チャネル失敗のログ記録、2 ユーザー間の受信箱分離、未読数更新、
-サインアウト時のデバイス解除を検証してください。
+| メソッド | 永続化・リトライ | 主な用途 |
+| --- | --- | --- |
+| `notify()` | 永続化・種別とユーザー設定でルーティング・Jobs 経由で非同期配信・冪等キー対応 | ユーザー向けの通常業務通知（注文承認・出荷通知など） |
+| `send()` | 永続化・名前付きチャネルと宛先を直接指定・配信ログ記録 | 運用向け Webhook や特定外部宛先への直接通知 |
+| `sendTransient()` | 本文を DB 永続化せず即時送信（ログ・監査テーブルに機密を残さない） | ワンタイム確認コードや一時ログインリンク（`notify()` / `send()` に機密資格情報を渡さないこと） |
+
+```ts
+import { notificationServiceToken } from '@nocobase/app-plugin-notification/server';
+
+const notifications = container.resolve(notificationServiceToken);
+
+await notifications.notify({
+  kind: 'orders.approved',
+  recipientIds: [order.ownerId],
+  idempotencyKey: `order-approved:${order.id}:${order.version}`,
+  payload: { orderId: order.id, orderNo: order.orderNo },
+});
 ```
 
-**完了条件**：承認後の配信がチャネルおよび宛先単位で追跡でき、重複イベントで再送されず、受信箱がユーザー間で分離され、一時停止または失効したプッシュ端末へ配信されないこと。
+### 配信ログ、冪等リプレイ、チャネルテスト権限
 
-## 開発上の制約と検証
+- **追跡と再送**：`NotificationService` は `getByIdempotencyKey`・`getNotification`・`retryDelivery`・`onStatusChanged` を備えます。リトライ時は同一の `idempotencyKey` を維持し、キュー投入成功を到達・既読と同一視しないでください。
+- **権限とイジェクト対象**：リソース `notification`（`surface: 'settings'`）に `read`・`manage`（`risk: 'sensitive'`）・`configure`（`risk: 'sensitive'`）の 3 アクションを定義します。全 18 個のサーバールートと 2 画面（`notificationSettings`・`notificationPreferences`）を `pnpm nocobase plugin eject notification` でイジェクトできます。
 
-- **業務成功と通知配送を分離する**：リトライ時も同じ `idempotencyKey` を維持し、キュー受理を到達完了として扱わないでください。
-- **`notify()` と `send()` に機密資格情報を載せない**：ワンタイムコードは `verification` または `sendTransient()` を使い、本文、シークレット、Webhook URL をログに出力しないでください。
-- **チャネル固有のルールを守る**：Webhook は `to` を拒否します。SMS には `userPhoneDirectoryToken` が必要です。アプリ内ルートは接頭辞なし、直接 Web Push の `url` は接頭辞付きで指定し、`dedupeKey` を業務冪等キーと混同しないでください。
+| 主な運用エンドポイント | 必要権限 | 説明 |
+| --- | --- | --- |
+| `GET /api/notifications/logs` | `resource:notification` `read` | 通知および配信ログのページング取得 |
+| `POST /api/notifications/channels/:name/test` | `resource:notification` `manage` | 指定チャネルへのテスト送信（複数形 `notifications` に注意） |
 
-関連ガイド：[メールとメールボックス同期](notifications.md)、[認証とユーザー](authentication.md)、[バックグラウンドキューとワーカー](jobs.md)、[プラグイン管理](../../plugins/delivery/build-and-publish.md)、[アプリの開発を続ける](../../../getting-started/develop-your-first-app.md#改善して開発を続ける)、[テストと検証](../testing.md)。
+## 組み込みチャネルと Pro 版拡張
+
+### SMS、WeCom、Feishu、DingTalk Webhook チャネル
+
+`@nocobase/app-plugin-notification-providers` はメール以外の 4 種チャネルを提供します。
+
+- **SMS（`type: 'sms'`）**：`service: 'aliyun'` と `'tencent'` に対応（`smsProviderRegistryToken` で拡張可能）。環境変数 `SMS_ALIYUN_*`・`SMS_TENCENT_*`・`SMS_SIGN_NAME` を使用し、`notify()` やテスト送信には検証済み電話番号を返す `userPhoneDirectoryToken` と **`'notification'`** という名前のテンプレート定義が必須です。
+- **Webhook ボット**：**`wecom-webhook`**（WeCom）・**`feishu-webhook`**（Feishu）・**`dingtalk-webhook`**（DingTalk）を内蔵します。Webhook チャネルは固定グループ向けのため、**`to` 宛先フィールドを指定すると拒否** されます。
+
+### アプリ内受信箱とリアルタイムバッジ
+
+`@nocobase/app-plugin-notification-in-app` は `in-app` チャネル、ユーザー分離された `/inbox` 画面、上部未読バッジを提供します。
+
+- イジェクト可能な 6 ルートは `/api/notificationInApp/messages` 配下にあります（パス引数 `:messageId`、クエリ `pageToken`・`pageSize`・`unreadOnly`・`category`）。
+- `@nocobase/app-plugin-notification-in-app/realtime` がリアルタイムトピック `IN_APP_NOTIFICATION_REALTIME_TOPIC = 'notifications:in-app'`（`kind: 'inbox.changed'`）を公開します。
+- クライアント側では `inboxRenderersToken` と `inboxSourcesToken` でカスタムカード描画や独自ソースを追加できます。
+
+### Web Push ブラウザー通知とデバイス管理
+
+`@nocobase/app-plugin-notification-web-push` は `web-push` チャネルと暗号化デバイス購読を提供します（既定テンプレートの `server/config/notification.ts` に `channels.webPush` が事前設定されており、VAPID 鍵設定前は送信しません）。
+
+- **環境変数とライブ設定**：`WEB_PUSH_PRIVATE_KEY`・`WEB_PUSH_CONTACT`・`WEB_PUSH_PROXY_URL`・`WEB_PUSH_MAX_DEVICES`。`push.privateKey` と `push.contact` は `writable` かつ `apply: 'live'` です。
+- **サービスを解決して購読を参照**：トークン自体ではなくコンテナから解決したサービスを呼び出します。
+
+```ts
+import { webPushServiceToken } from '@nocobase/app-plugin-notification-web-push/server';
+
+const webPush = container.resolve(webPushServiceToken);
+const devices = await webPush.subscriptions.forUser(userId);
+// 複数ユーザー一括取得：await webPush.subscriptions.forUsers(userIds);
+```
+
+- **6 つのイジェクト可能ルートとセキュリティ**：`GET /api/webPush/key`、`GET / POST /api/webPush/subscriptions`、`PATCH / DELETE /api/webPush/subscriptions/:id`、`POST /api/webPush/subscriptions/:id/test`。すべて **ブラウザーの Cookie セッション専用**（API キー不可）で、テスト送信はユーザーあたり 30 秒のクールダウンがあります。
+- **上限・許可リスト・URL 規則**：ペイロード上限は `MAX_WEB_PUSH_PAYLOAD_BYTES = 3993` バイト、エンドポイントはベンダー許可リスト（`fcm.googleapis.com`・`updates.push.services.mozilla.com`・`*.push.apple.com`・`*.notify.windows.com`）で検証されます。`badge` / `badgeVersion` / `badgeScope` や `beforeSend`（未登録時は fail-closed）・`afterSubscribe` フックに対応します。直接送信する Web Push の `url` にはデプロイのマウント接頭辞を含め、`dedupeKey` はブラウザー上の同一タグ置換用であり業務冪等キーの代わりにはなりません。
+
+### Pro 版 Feishu 個別通知チャネル（@nocobase/app-plugin-feishu）
+
+グループ Webhook ではなく社員個人へ Feishu/Lark メッセージを届ける場合は、Pro 版プラグイン **`@nocobase/app-plugin-feishu`**（`edition: "pro"`、`pluginPolicy: "preinstall-only"`）を有効にします。
+
+Feishu 認証器と **`type: 'feishu'`** 通知チャネルを両方登録し、`auth.authenticators` の認証器設定を `authenticator` で参照します。宛先解決は **連携済み Feishu アカウント -> 検証済み電話番号 -> 検証済みメール** の順で行い、`uuid: deliveryId` により 1 時間の重複送信防止を行います。
+
+## ライブ設定、レート制限とリトライ、検証テスト
+
+既定テンプレートは `@nocobase/app-plugin-notification-providers/config` の `defineMailChannelsConfig` を使用しており、次の実行時設定は再起動なしで反映されます（`apply: 'live'`、`read-on-use`）。
+
+- `notification.channels.**`（`channels.inbox` は保護対象で削除不可）
+- `notification.retry.{maxAttempts, intervalMs}`
+- `notification.rateLimits.{channelTest, deliveryRetry, kindPreview, preferencesUpdate}`
+- `notification.jobs`（通知用バックグラウンドジョブ実行器の選択）
+
+テストでは次の 3 点を重点的に検証してください。
+
+1. 同一 `idempotencyKey` で `notify()` を重複実行しても通知が 1 件のみ作成され二重送信されないこと。
+2. 権限のないユーザーが `GET /api/notifications/logs` と `POST /api/notifications/channels/:name/test` で `403` を受け取ること。
+3. 複数ユーザー間のアプリ内受信箱が完全に分離され、未読数が同期し、ログアウト時に Web Push 購読デバイスが適切に失効すること。

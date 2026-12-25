@@ -86,4 +86,4 @@ minimumEdition: enterprise
 - マルチポータル・マルチアプリ・マルチテナントの比較：[プラットフォーム概要](overview.md)
 - 独立アプリや顧客別インスタンスへの分割：[マルチアプリ](multi-app.md) · [マルチテナント](multi-tenant/overview.md)
 - ロール権限と API キー設定：[ロールと権限](../foundation/roles-and-permissions.md) · [API キー](../foundation/api-keys.md)
-- 開発リファレンス：[アプリ開発概要](../../core/developing-apps/overview.md)
+- ポータル開発リファレンス：[ポータルを書くべき場面](../../develop/portal/start/when-to-write.md)

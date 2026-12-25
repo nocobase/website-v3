@@ -1,310 +1,380 @@
 ---
-title: 应用配置
-metaDescription: 掌握 NocoBase 3 五层配置优先级、运行时配置存储与 config.locked、多版本 secrets.keys、config set --from-env 与 config get --explain，以及在 server/config/index.ts 注册自定义配置分区。
+title: 自定义配置
+metaDescription: 在 NocoBase 3 应用中区分 AppConfig 与业务数据表，声明自定义配置段、服务端/客户端/CLI 读取配置、开放运行时 writable 热更新、编写受保护设置接口及开发期验证。
 ---
 
-NocoBase 3 将类型化的代码默认值（`client/config/` 与 `server/config/`）、部署文件（`config.yml`）、可选的运行时数据库配置存储（`@nocobase/app-plugin-config`）、显式映射的环境变量以及进程内运行时覆盖有机结合。本篇介绍五层优先级模型、密钥与锁定项管理、CLI 检查与修改方法，以及如何前后端打通一个自定义配置分区（`reports.pageSize`）。
+开发 NocoBase 3 应用时，经常会遇到“配置类数据”——例如第三方接口密钥、业务限流阈值、界面开关、审批规则、编号模板或数据字典。本页说明如何在应用代码中为这类数据选对存储落点、声明并读取自定义配置段，以及按需向管理员开放运行时在线编辑。
 
-## 配置位置与五层优先级
+如果你只想在部署时填写 `config.yml`，见[应用配置](../../manual/operations/configuration.md)；如果想了解五层合并与对账引擎的底层实现，见[配置加载机制](../framework/configuration-loading.md)；想查阅默认模板已内置的配置项，见[配置项参考](../reference/configuration.md)。
 
-| 位置 | 职责 |
-| --- | --- |
-| `config.example.yml` | 提交到版本库的配置示例，提示新环境需填写的键与占位符 |
-| `config.yml` | 当前部署环境覆盖值（默认文件或由 `APP_CONFIG_FILE` 指定）；可能包含凭据，必须留在 Git 之外 |
-| `client/config/` | 客户端代码默认值（`app.ts`、`api.ts`、`auth.ts`）与需代码构造的客户端插件 |
-| `server/config/` | 服务端各分区的默认值、环境变量映射、可写规则、校验与 `public` 公开字段 |
-| `client/config/index.ts` 与 `server/config/index.ts` | 通过 `defaultAppConfigs()` 汇总各端配置分区并交给运行时 |
-| `server/config.ts` | 创建 `AppConfig` 并加载 `config.yml`（或 `APP_CONFIG_FILE`） |
+## 先选落点：配置系统还是业务数据表
 
-`server/config.ts` 负责文件加载，`server/config/` 存放分区定义。默认模板的 `server/runtime.ts` 和 `client/runtime.ts` 已完成接入，日常只需维护分区文件和 `index.ts`。
+不是所有“参数”都应该放进 `AppConfig`。配置存储面向应用级低频配置（总条目上限 `2000`，单值上限 `64 KiB`），先按以下边界做判断：
 
-### 五层覆盖优先级
-
-服务端配置按以下五层从低到高合并：
-
-```text
-1. defaults    （server/config/*.ts 中声明的代码默认值）
-2. deployment  （config.yml 或 APP_CONFIG_FILE，以及自定义部署配置源）
-3. store       （运行时配置存储，例如 @nocobase/app-plugin-config 提供的数据库存储）
-4. env         （各分区 env 中显式声明映射的环境变量）
-5. runtime     （启动前通过 config.overrideRuntimeValues() 注入的进程内覆盖）
-```
-
-普通对象递归合并，数组与标量由高优先级层整体替换。排查最终生效值时牢记以下规则：
-
-- **环境变量必须显式映射**：只有分区 `env` 中声明的变量才会生效（如 `APP_SERVER_PORT` → `server.port`、`APP_LOG_LEVEL` → `logging.level`），随意命名环境变量不会自动映射为配置路径。
-- **YAML 不做变量插值**：`config.yml` 中的 `${NAME}` 会按字面字符串读取，不会被替换；`pnpm nocobase config check` 也会对此发出警告。
-- **启动引导分区（bootstrap）**：标记 `bootstrap: true` 的分区（`server`、`database`、`secrets`、`snowflake`、`config`）以及未列入 `writable` 的路径不能写入运行时存储，只能通过 `config.yml` 或环境变量配置。
-- **环境变量遮蔽（`lockedByEnv`）**：一旦映射的环境变量被设置，它会同时覆盖 `config.yml` 与运行时 `store`，并在存在期间将该配置项标记为只读（`lockedByEnv`）。
-
-## 主密钥（`secrets.keys`）与安全写入
-
-### 在 `secrets.keys` 中管理主密钥
-
-默认模板的 `server/config/secrets.ts` 调用 `defineSecretsConfig()` 声明 `secrets` 分区，且刻意不在代码中提供默认值：
-
-```ts
-// server/config/secrets.ts
-import type { AppConfigFactory } from '@nocobase/app-server/config';
-import {
-  defineSecretsConfig,
-  type SecretsConfig,
-} from '@nocobase/app-server/secrets';
-
-// 主密钥列表（当前密钥排在首位）来自 config.yml 或 SECRETS_KEYS，代码不提供默认值。
-const secrets: AppConfigFactory<SecretsConfig> = defineSecretsConfig();
-
-export default secrets;
-```
-
-`secrets.keys`（或环境变量 `SECRETS_KEYS`）保存带版本号的主密钥数组（格式 `version:key`，当前生效密钥位于首位），用于加密数据库和运行时配置存储中的敏感值（AES-256-GCM）以及派生模块密钥。
-
-- 新检出项目运行 `pnpm nocobase config init --dialect sqlite` 即可生成 `config.yml` 与首个 `secrets.keys` 密钥。
-- 未提供任何配置源（`config.yml` 或 `SECRETS_KEYS`）时 `pnpm dev` 会拒绝启动；缺少 `secrets.keys` 时 `pnpm start` 会立即退出（`pnpm build` 不读取密钥）。
-- 升级时必须保留既有 `secrets.keys`，多实例部署的所有节点必须使用完全一致的密钥列表。轮换密钥时，把新的 `version:key` 插入数组首位并保留旧密钥，以确保旧密文仍可解密。
-
-### 使用 `config set --from-env` 安全写入密钥
-
-不要在命令行明文或 Git 中写入密码和密钥，使用 `--from-env` 从当前环境变量读取并写入目标层：
-
-```bash
-pnpm nocobase config set --from-env database.connections.main.password=DB_PASSWORD --json
-```
-
-如果把已存在的环境变量名直接传给敏感字段而未带 `--from-env`，CLI 会拦截并提示修正命令（仅当字面值本身就是预期内容时加 `--literal`）。批量写入含密钥配置时，先配置 `secrets.keys`，再通过标准输入传入 JSON：`pnpm nocobase config set --stdin < patch.json`。
-
-读取配置时，`pnpm nocobase config get` 会将敏感项脱敏为 `[redacted]`，对包含内嵌密码的连接串整段掩码，并对重复出现相同密文的其他字段一并脱敏。
-
-## 运行时配置存储与 `config.locked`
-
-注册 `@nocobase/app-plugin-config` 且应用具备默认数据库连接时，运行时配置存储默认启用 `database`（可通过 `config.store.type: none` 或 `APP_CONFIG_STORE=none` 关闭）。在系统设置页面或通过 `--target store` 修改的可写配置会持久化到存储中，并同步给各运行实例（有共享通知器时立即推送，否则在 `config.sync.pollIntervalMs` 轮询周期内生效，默认 30 秒）。
-
-### 使用 `config.locked` 锁定配置项
-
-运维人员可以在 `config.yml` 中通过 `config.locked` 锁定特定可写路径或路径模式，禁止设置页面和 `--target store` 修改：
-
-```yaml
-config:
-  store:
-    type: database
-  locked:
-    - logging.level
-    - audit.retentionDays
-    - apiKeys.personalMaxDays
-```
-
-也可通过 CLI 使用 `--json-value` 写入数组：
-
-```bash
-pnpm nocobase config set --json-value 'config.locked=["logging.level","audit.retentionDays"]' --target file
-```
-
-若锁定将原本可写的路径路由回 `config.yml`，而存储中仍存在更高优先级的旧覆盖值，需先移除锁定后再更新或重置该存储覆盖项。切勿直接读写内部存储表（`configEntries`、`configMeta`、`configNodes`）。
-
-### 显式选择写入层并用 `config get --explain` 诊断
-
-修改配置前，先执行 `config get <path> --explain --json` 查明当前生效来源、可写策略与推荐目标层：
-
-```bash
-pnpm nocobase config get logging.level --explain --json
-```
-
-`--explain --json` 会返回生效 `source`（`defaults`、`deployment`、`store`、`env` 或 `runtime`）、`baseValue` 与 `baseSource`、被更高层遮蔽时的 `storeValue` 与 `shadowedBy`、`status`（`default`、`customized`、`pendingRestart`、`lockedByEnv` 或 `readonly`）、`recommendedTarget`、`storeWritable`，以及 `revisions.file` 与 `revisions.store`。
-
-按运维意图显式指定写入层：
-
-| 目标 | 命令 | 作用层 |
+| 数据特征 | 推荐落点 | 典型例子 |
 | --- | --- | --- |
-| 修改所有实例共享的部署基线 | `pnpm nocobase config set key=value --target file` | `deployment`（`config.yml`） |
-| 不重新部署，在线修改可写配置 | `pnpm nocobase config set key=value --target store` | `store` |
-| 将在线覆盖项重置回部署基线 | `pnpm nocobase config unset key --target store` | `store` |
-| 从 `config.yml` 删除键或整组映射 | `pnpm nocobase config unset path --target file`（整组映射加 `--entry`） | `deployment` |
-| 查看已自定义项与多实例同步状态 | `pnpm nocobase config list --status customized` 与 `pnpm nocobase config status --json` | 生效值与集群状态 |
-| 在不同环境间迁移运行时覆盖项 | `pnpm nocobase config store export --file overrides.json` 与 `config store import overrides.json` | `store` |
+| 按环境变化、连库前就需要，或由运维在 `config.yml` / 环境变量管理 | **静态配置（只读 `AppConfig`）** | 外部服务地址与超时、只读功能开关、第三方只读 Webhook 密钥 |
+| 全局唯一参数，运维可配基线，管理员偶尔在线调整且需多实例热同步 | **可写配置（`writable` `AppConfig`）** | 公告分页条数、外部集成凭据、业务通知阈值、命名集成连接（`dynamicEntries`） |
+| 高频增删、按部门/用户/项目隔离、需关联查询或审批追踪的业务规则 | **业务数据表（`@nocobase/db`）** | 数据字典、审批流程模板、计费方案、多套导出模板、用户自定义规则 |
+| 面向最终用户的个人习惯 | **用户偏好（`userPreferences`）** | 个人语言、配色方案、主题预设、表格列偏好 |
 
-默认 `--target auto` 会把可写且未锁定的路径发往存储、把引导路径写入 `config.yml`（同时混合两类路径时会以 `CONFIG_MIXED_TARGET` 拒绝，需拆分或显式指定 `--target file`）。`set` 和 `unset` 均支持 `--dry-run`、`--if-revision <rev>`（防止 `REVISION_CONFLICT`）和 `--fail-on-shadowed`（被环境变量遮蔽时以退出码 `2` 返回 `CONFIG_SHADOWED`）。写入后务必根据 `takesEffect`（`now`、`restart`、`restartAll`、`shadowed` 或 `unchanged`）判断是否已立即生效。
+只要数据需要分页检索、与业务表外键关联，或随业务增长可能超过几百条，就应直接建业务数据表，而不是塞进 `AppConfig`。
 
-## 客户端与服务端配置结构
+## 静态与部署期配置
 
-### 在 `config.yml` 中修改已有配置
+不需要管理员在页面修改的参数，放在只读 `AppConfig` 分区中最稳妥：支持 `config.yml`、环境变量显式映射、启动前校验与脱敏，且不会产生运行期漂移。
 
-向已初始化的 `config.yml` 合并修改，保留数据库连接与 `secrets.keys`：
+### 声明自定义配置段与注册入口
 
-```yaml
-client:
-  app:
-    title: My Reports
-
-i18n:
-  defaultLocale: zh-CN
-
-logging:
-  level: info
-```
-
-`client.app.title` 覆盖 `client/config/app.ts` 中的默认标题（`NocoBase`）；`i18n.defaultLocale` 设置用户尚未保存个人偏好时的默认语言（见[前端多语言](client/i18n.md)）；`logging.level` 控制服务端日志级别（见[支撑工具](../reference/service-tokens.md)）。
-
-### 客户端配置（`client/config/`）
-
-默认模板在 `client/config/` 中包含 `app.ts`、`api.ts` 和 `auth.ts` 三个分区，并在 `client/config/index.ts` 中通过 `defaultAppConfigs()` 汇总：
+在 `server/config/` 下新建配置段文件，用 `defineAppConfig()` 声明默认值、字段元数据、环境变量映射、脱敏/公开白名单与纯函数校验器。以 `server/config/announcements.ts` 为例：
 
 ```ts
-// client/config/app.ts
-import { defineAppConfig, type AppConfigFactory } from '@nocobase/app-client';
-
-const app: AppConfigFactory<{ title: string }> = defineAppConfig(() => ({
-  title: 'NocoBase',
-}));
-
-export default app;
-```
-
-需要代码构造的插件实例和回调保留在 TypeScript 中，可序列化且随环境变化的值可通过 `config.yml` 的 `client:` 分区覆盖。客户端 ServiceProvider 使用 `this.app.config.get<string>('app.title', 'NocoBase')`（React 组件使用 `useClientApplication().config`）读取，路径不带 `client.` 前缀。不要把 `client.api.baseURL` 当作外部服务地址随意覆盖。
-
-### 服务端配置（`server/config/index.ts`）
-
-`server/config/` 统一组织运行时与插件配置分区（包括 `app.ts`、`api.ts`、`database.ts`、`secrets.ts`、`server.ts`、`session.ts`、`auth.ts`、`authorization.ts`、`api-keys.ts`、`users.ts`、`client.ts`、`i18n.ts`、`logging.ts`、`concurrency.ts`、`message-broker.ts`、`realtime.ts`、`jobs.ts`、`queue.ts`、`scheduler.ts`、`caching.ts`、`drive.ts`、`mailers.ts`、`mail.ts`、`notification.ts`、`push.ts`、`agents.ts`、`snowflake.ts`、`spa.ts` 以及 `defineAuditConfig()`），由 `server/config/index.ts` 中的 `defaultAppConfigs({ ... })` 汇总注册。
-
-模块提供专用工厂（如 `defineApiConfig()`、`defineAppDatabaseConfig()`、`defineAuthConfig()`、`defineSecretsConfig()`）时优先使用以保留其默认值、环境变量映射和校验；应用自有分区使用 `@nocobase/app-server/config` 的 `defineAppConfig()`：
-
-| 字段 | 用途 |
-| --- | --- |
-| `defaults` | 静态默认值对象，或接收运行时路径与上下文的工厂函数 |
-| `env` | 环境变量到分区内字段的显式映射、类型与说明 |
-| `validate` | 校验合并后的最终值，通过 `context.error()` 报告字段错误 |
-| `public` | 允许通过 `config.public.get()` 下发给浏览器的叶子路径 |
-
-浏览器端通过两套入口读取：`config.get('app.title')` 读取客户端配置，`config.public.get('i18n.defaultLocale')` 读取服务端 `public` 公开字段。两者都会下发到浏览器，绝不要公开数据库密码、会话密钥或邮件凭据。
-
-## 添加自定义配置分区
-
-下面新增经过校验的 `reports.pageSize`（1 到 100 的整数，默认 `20`），映射到 `REPORTS_PAGE_SIZE` 并向前端公开。
-
-### 定义并注册到 `server/config/index.ts`
-
-新增 `server/config/reports.ts`：
-
-```ts
-// server/config/reports.ts
 import {
   defineAppConfig,
+  envBoolean,
   envInteger,
-  type AppConfigFactory,
+  envString,
 } from '@nocobase/app-server/config';
 
-export interface ReportsConfig {
-  pageSize: number;
+export interface AnnouncementsConfig {
+  readonly enabled: boolean;
+  readonly pageSize: number;
+  readonly webhookSecret?: string;
 }
 
-const reports: AppConfigFactory<ReportsConfig> = defineAppConfig({
-  defaults: { pageSize: 20 },
+export default defineAppConfig<AnnouncementsConfig>({
+  defaults: {
+    enabled: true,
+    pageSize: 20,
+  },
+  fields: {
+    enabled: {
+      type: 'boolean',
+      description: 'Whether the announcements banner is enabled.',
+    },
+    pageSize: {
+      type: 'number',
+      description: 'Default announcements per page (1 to 100).',
+      examples: [10, 20, 50],
+    },
+    webhookSecret: {
+      type: 'string',
+      description: 'Shared secret for verifying outbound announcement webhooks.',
+    },
+  },
+  secret: ['webhookSecret'],
+  public: ['enabled', 'pageSize'],
   env: {
-    REPORTS_PAGE_SIZE: envInteger('pageSize', {
-      description: 'Default report page size, from 1 to 100.',
+    ANNOUNCEMENTS_ENABLED: envBoolean('enabled'),
+    ANNOUNCEMENTS_PAGE_SIZE: envInteger('pageSize'),
+    ANNOUNCEMENTS_WEBHOOK_SECRET: envString('webhookSecret', {
+      secret: true,
+      required: false,
     }),
   },
-  public: ['pageSize'],
   validate(value, context) {
-    const size = value.pageSize;
-    if (
-      typeof size !== 'number' ||
-      !Number.isInteger(size) ||
-      size < 1 ||
-      size > 100
-    ) {
-      context.error('pageSize', 'Must be an integer from 1 to 100.');
+    if (!Number.isInteger(value.pageSize) || value.pageSize < 1 || value.pageSize > 100) {
+      context.error('pageSize', 'Expected an integer between 1 and 100.');
     }
   },
 });
-
-export default reports;
 ```
 
-在 `server/config/index.ts` 中完成三处接入并保留原有分区：
-
-1. 导入 `import reports from './reports.js';`。
-2. 在显式 `AppConfigFactory<{ ... }>` 类型中添加 `reports: ReturnType<typeof reports>;`。
-3. 在 `defaultAppConfigs({ ... })` 对象中添加 `reports`。
-
-在 `config.example.yml` 中记录默认值，部署环境可在 `config.yml` 中覆盖：
-
-```yaml
-reports:
-  pageSize: 30
-```
-
-### 在服务端和客户端消费
-
-服务端通过 `config.get<number>('reports.pageSize')` 读取默认值（HTTP 边界仍需独立校验请求参数，见[请求校验与错误处理](server/routes.md)）：
+随后把新分区挂进 `server/config/index.ts` 的 `defaultAppConfigs({ ... })`，并在 `config.example.yml` 补充带注释的示例键（注意切勿把真实密钥写进 `config.example.yml`）：
 
 ```ts
-// server/services/report-options.ts
-import type { AppConfigAccessor } from '@nocobase/app-server/config';
+// server/config/index.ts（保留模板原有的全部内置分区）
+import { defaultAppConfigs } from '@nocobase/app-server/config';
+import announcements from './announcements.js';
+// ... 其他内置分区导入
 
-export function resolveReportPageSize(
-  config: AppConfigAccessor,
-  requested?: number,
-): number {
-  const size = requested ?? config.get<number>('reports.pageSize');
-  if (
-    typeof size !== 'number' ||
-    !Number.isInteger(size) ||
-    size < 1 ||
-    size > 100
-  ) {
-    throw new Error('Report page size must be an integer from 1 to 100.');
-  }
-  return size;
-}
+export default defaultAppConfigs({
+  // ... 保留模板原有分区
+  announcements,
+});
 ```
 
-客户端扩展 `PublicAppConfig` 类型声明后，使用 `config.public.get()` 读取：
+声明时注意三条边界：
+
+- 切勿在同一路径同时声明 `public` 与 `secret`（启动校验会直接报错）。
+- `validate()` 必须是纯函数：不做网络请求、不写数据库、不在错误文案里拼接敏感值。
+- 不要在配置文件里手工写 `${VAR}`——YAML 不会展开环境变量，直接通过 `env` 选项声明映射即可。
+
+### 在服务端读取配置
+
+在服务端 `ServiceProvider`、业务服务或路由中统一通过 `app.config.get<T>(path)` 读取已合并的配置，禁止直接散落读取 `process.env`：
 
 ```ts
-// client/types/public-config.d.ts
-import '@nocobase/app-client';
+import type { AnnouncementsConfig } from '../config/announcements.js';
 
+const pageSize = this.app.config.get<number>('announcements.pageSize') ?? 20;
+const announcements = this.app.config.get<AnnouncementsConfig>('announcements');
+```
+
+对于静态只读配置，可以在 `register()` 或 `boot()` 阶段读取；对于下面章节介绍的可写配置，则必须在 `boot()` 之后或请求处理期读取。
+
+### 在客户端通过双通道读取配置
+
+浏览器端只能拿到服务端显式放行的配置，且分为两条隔离的通道：
+
+- **`app.config.get(path)`（应用界面配置）**：读取 `client/config/` 默认值（默认模板内置 `auth`、`app`、`api`、`systemSettings`、`layout` 五个段；`app-menu.ts` / `settings-menu.ts` / `header-menu.ts` / `menu-icons.ts` 属于代码级导航文件，不经由 `config.yml`）以及服务端 `server/config/client.ts` 下发的覆盖值。
+- **`app.config.public.get(path)`（服务端公开配置）**：读取各服务端分区 `public` 白名单放行的路径（如上面 `announcements.enabled` 与 `announcements.pageSize`），外加运行时自动附带的 `i18n.defaultLocale`、`app.displayName` 与 `app.version`。
+
+先在客户端补充 `PublicAppConfig` 类型扩展（例如 `client/config/public.ts`）：
+
+```ts
 declare module '@nocobase/app-client' {
   interface PublicAppConfig {
-    reports: { pageSize?: number };
+    announcements?: {
+      readonly enabled?: boolean;
+      readonly pageSize?: number;
+    };
+  }
+}
+
+export {};
+```
+
+在组件或客户端服务中按需分别调用对应通道：
+
+```ts
+import { useClientApplication } from '@nocobase/app-client';
+
+export function useAnnouncementConfig() {
+  const app = useClientApplication();
+  const appTitle = app.config.get<string>('app.title');
+  const enabled = app.config.public.get('announcements.enabled') ?? true;
+  const pageSize = app.config.public.get('announcements.pageSize') ?? 20;
+  return { appTitle, enabled, pageSize };
+}
+```
+
+不要混用两条通道：开发模式下，用 `app.config.get()` 读取服务端 `public` 路径会直接抛错，用 `app.config.public.get()` 读取未在服务端 `public` 声明的路径会输出告警。详见[客户端服务与容器](client/services-and-container.md)。
+
+### 在自定义 CLI 命令中读取配置
+
+在 `cli/commands/` 编写自定义应用命令时，继承 `AppCommand` 并通过 `this.withApp()` 获取应用实例（详见[编写应用命令](cli/app-commands.md)）。`withApp()` 交出的是**已创建但尚未启动**的 `app`，并会在回调结束或抛错时自动清理资源。按命令需要选择三种启动深度：
+
+| 启动深度 | 调用方式 | 能读到什么 |
+| --- | --- | --- |
+| **1. 仅静态配置（最快）** | 直接读取 `app.config.get(...)` | `defaults` + `deployment`（`config.yml`）+ `env`；不连库，**不包含** `store` 覆盖 |
+| **2. 解析服务但不跑生命周期** | 先调用 `app.registerProviders()` | 容器内已注册服务；仍未连库挂载 `store` |
+| **3. 完整配置与数据库存储** | 先调用 `await app.start()` | 包含数据库迁移、已挂载的运行时 `store` 覆盖与全部服务 |
+
+```ts
+import { AppCommand } from '@nocobase/app-cli';
+
+export default class ShowAnnouncementsConfigCommand extends AppCommand {
+  static override description = 'Inspect effective announcements configuration';
+
+  override async run(): Promise<unknown> {
+    return this.withApp(async ({ app }) => {
+      // 需要读取包含数据库 store 在内的最终生效值时再调用 start()
+      await app.start();
+      const pageSize = app.config.get<number>('announcements.pageSize');
+      this.log(`announcements.pageSize = ${pageSize}`);
+      return { pageSize };
+    });
   }
 }
 ```
 
-```ts
-// client/hooks/use-report-page-size.ts
-import { useClientApplication } from '@nocobase/app-client';
+## 运行时可编辑配置
 
-export function useReportPageSize(): number | undefined {
-  return useClientApplication().config.public.get('reports.pageSize');
+当配置需要允许管理员在线调整（且无需重新发版、自动同步到集群全部实例）时，在 `defineAppConfig()` 中声明可写规则，并在应用自己的管理接口与页面中接入即可。
+
+### 开放 writable、生效模式与动态条目
+
+通过 `writable`、`apply` 与 `liveMode` 明确声明哪些叶子可写入运行时配置库以及如何生效：
+
+```ts
+export default defineAppConfig<AnnouncementsConfig>({
+  defaults: { enabled: true, pageSize: 20 },
+  fields: {
+    enabled: { type: 'boolean' },
+    pageSize: { type: 'number' },
+    webhookSecret: { type: 'string' },
+  },
+  secret: ['webhookSecret'],
+  public: ['enabled', 'pageSize'],
+  writable: ['enabled', 'pageSize', 'webhookSecret'],
+  // 支持单值 'live' | 'restart' | 'restart-all'，或按路径细分：
+  // apply: { enabled: 'live', pageSize: 'live', webhookSecret: 'live' }
+  apply: 'live',
+  // 默认 'read-on-use'（业务每次读取 app.config.get）；
+  // 若有后台长连接/缓存需要主动感知变更，改为 'subscribe' 并注册监听器。
+  liveMode: 'read-on-use',
+  validate(value, context) {
+    if (!Number.isInteger(value.pageSize) || value.pageSize < 1 || value.pageSize > 100) {
+      context.error('pageSize', 'Expected an integer between 1 and 100.');
+    }
+  },
+});
+```
+
+- **`writable` 必须指向叶子路径**：不要把整个对象路径声明为普通可写项（启动校验会告警）。
+- **多套动态命名条目（如多个外部 Webhook 或集成）**：结合 `variants` 与 `dynamicEntries` 声明可动态增删的命名集合，按需设置 `isolated: true` 使单个历史损坏条目不阻断启动或其他条目编辑。
+- **切勿同时声明 `bootstrap: true` 与 `writable`**：引导配置在连库之前读取，永远只读。
+
+### 在 boot 中读取与 subscribe 响应热更新
+
+运行时配置库在数据库 Provider 完成迁移后才挂载，因此：
+
+1. **禁止在 `ServiceProvider.register()` 中读取可写分区**——此时 `store` 尚未挂载，框架会记录并报出 `CONFIG_READ_BEFORE_STORE` 告警。
+2. 每次请求现读 `app.config.get()` 的模块保持默认 `liveMode: 'read-on-use'` 即可自动吃到最新值。
+3. 若服务在内存中维护了客户端实例、连接池或定时参数，将 `liveMode` 设为 `'subscribe'`，在 `boot()` 中读取初始值并订阅变更，在 `shutdown()` 中退订：
+
+```ts
+import { ServiceProvider } from '@nocobase/service-provider';
+import type { AnnouncementsConfig } from '../config/announcements.js';
+
+export class AnnouncementsProvider extends ServiceProvider {
+  private unsubscribe?: () => void;
+
+  override async boot(): Promise<void> {
+    const initial = this.app.config.get<AnnouncementsConfig>('announcements');
+    this.applyRuntimeConfig(initial);
+
+    this.unsubscribe = this.app.config.subscribe<AnnouncementsConfig>(
+      'announcements',
+      ({ current }) => {
+        this.applyRuntimeConfig(current);
+      },
+    );
+  }
+
+  override async shutdown(): Promise<void> {
+    this.unsubscribe?.();
+    this.unsubscribe = undefined;
+  }
+
+  private applyRuntimeConfig(_config: AnnouncementsConfig | undefined): void {
+    // 刷新内存客户端或策略缓存；切勿在此回调中调用 app.config.reload() 或 update()
+  }
 }
 ```
 
-## 校验配置与生效方式
+### 为应用编写受保护的设置接口与页面
 
-启动前离线核对配置清单、环境变量映射与合法性：
+NocoBase 3 不提供把全应用所有配置堆在一起的中央设置页或 `/api/config` 通用接口。需要给管理员开放编辑的应用自定义配置，应归属在业务自己的路由（例如 `/api/announcements/settings`）与系统设置页面（`defineSystemSettingsRoutes`）中，并遵循以下标准契约：
+
+- **鉴权与风险分级**：通过 `requirePermission`（并配合 `describeRoute` / OpenAPI 声明）保护读写接口，详见[路由](server/routes.md)与[授权](server/authorization.md)。
+- **读视图返回 `revision` 与元数据**：通过 `app.config.items()` 与 `app.config.revisions().store` 向前端提供每项的 `value`（已自动脱敏）、`source`、`editable`、`readonlyReason`、`stored` 与 `baseValue`。
+- **写操作使用 `planLeafPatch` + `commitNamedEntryChanges`**：自动跳过未改动的项和 `[redacted]` 密钥占位符，把 `null` 或等于部署基线的值转为 `unset`（避免 `CONFIG_STORE_EQUALS_BASE`），并始终携带 `expectedRevision` 完成乐观锁校验。
+- **统一错误转换**：在路由错误处理中把配置异常交给 `(await app.config.toApiError(error)) ?? error`，让框架统一转换为含冲突版本号或只读原因的标准 `ApiError`。
+
+```ts
+import {
+  commitNamedEntryChanges,
+  planLeafPatch,
+} from '@nocobase/app-server/config';
+import { apiErrorHandler, ApiError } from '@nocobase/app-server/router';
+
+// 在受权限保护的 PATCH /api/announcements/settings 处理器中：
+try {
+  const plan = planLeafPatch(app.config, 'announcements', {
+    enabled: body.enabled,
+    pageSize: body.pageSize,
+    webhookSecret: body.webhookSecret, // 若前端回传 '[redacted]' 会被自动跳过
+  });
+
+  const result = await commitNamedEntryChanges(app.config, plan, {
+    expectedRevision: body.revision,
+    actor: currentUser.id,
+    dryRun: body.dryRun,
+  });
+
+  return c.json({
+    revision: result.revision,
+    takesEffect: result.takesEffect,
+    hint: result.hint,
+    shadowed: result.shadowed,
+  });
+} catch (error) {
+  const mapped = (await app.config.toApiError?.(error)) ?? error;
+  return apiErrorHandler(c, mapped instanceof Error ? mapped : new ApiError({ status: 'INTERNAL', reason: 'INTERNAL_ERROR', message: 'Failed to update settings.' }));
+}
+```
+
+如果修改了 `apply: 'restart'` 的字段，前端可根据响应中的 `takesEffect`（`'restart'` / `'restartAll'`）提示运维重启，或在具备重启权限与编排器时调用 `app.config.requestRestart({ scope: 'auto', reason, actor })`。
+
+### 编辑动态命名条目与跨分区引用保护
+
+如果自定义配置段包含一组动态命名条目（如 `integrations.webhooks.<name>`），直接复用 `@nocobase/app-server/config` 提供的 `namedEntryConfig()` 与 `findConfigReferences()`，不必手工拼装 `ConfigChange`：
+
+```ts
+import {
+  findConfigReferences,
+  namedEntryConfig,
+} from '@nocobase/app-server/config';
+
+const webhooks = namedEntryConfig(app.config, 'integrations.webhooks');
+
+// 1. 列出所有条目及其编辑/删除/重启状态
+const entries = webhooks.inspect();
+
+// 2. 新增条目（整项写入）或更新条目（仅改差异叶子；切换 type 鉴别键时走 planCreate 整项替换）
+const createPlan = webhooks.planCreate('crm', { type: 'http', url: 'https://crm.example.com/hook', secret: '...' });
+await webhooks.commit(createPlan, { expectedRevision, actor: currentUser.id });
+
+// 3. 删除前检查跨分区引用（依赖其他分区在 fields 中声明 references: 'integrations.webhooks'）
+const refs = findConfigReferences(app.config, 'integrations.webhooks', 'crm');
+if (refs.length > 0) {
+  throw new ApiError({
+    status: 'FAILED_PRECONDITION',
+    reason: 'ENTRY_IN_USE',
+    message: `Referenced by: ${refs.map((ref) => ref.path).join(', ')}`,
+  });
+}
+
+const deletePlan = webhooks.planDelete('crm');
+if (!deletePlan.ok) {
+  // reason 为 'notFound' | 'protected' | 'inDeployment' | 'readonly'
+  // 声明在 config.yml 或代码默认值中的条目不能从 store 删除，只能重置覆盖值
+  throw new ApiError({
+    status: 'FAILED_PRECONDITION',
+    reason: `CANNOT_DELETE_${deletePlan.reason.toUpperCase()}`,
+    message: `Cannot delete entry (${deletePlan.reason}).`,
+  });
+}
+await webhooks.commit(deletePlan, { expectedRevision, actor: currentUser.id });
+```
+
+## 开发期校验与常见陷阱
+
+### 校验、预览与环境变量清单命令
+
+新增或修改 `server/config/*.ts` 后，用以下命令验证声明是否完整且无冲突：
 
 ```bash
-pnpm nocobase config env
-pnpm nocobase config manifest --section reports --json
+# 校验全部配置段声明、config.yml、环境变量与数据库连接
+pnpm nocobase config check --strict
+
+# 导出当前应用完整配置元数据（分区、字段、类型、可写与生效策略）
+pnpm nocobase config manifest --json
+
+# 查看当前应用所有已声明环境变量与必填缺失项
+pnpm nocobase config env --missing-required
 pnpm nocobase config variables --json
-pnpm nocobase config check --no-connect
+
+# 排查单个路径各层覆盖值与最终生效来源
+pnpm nocobase config get announcements.pageSize --explain
 ```
 
-在开发环境验证文件写入、环境变量覆盖与非法值拦截：
+执行 `pnpm build` 时会自动在 `dist/` 下生成 `dist/config-manifest.json` 与 `dist/variables.json` 供部署系统消费，不会把本地 `.env` 或 `config.yml` 打进构建产物。
 
-```bash
-pnpm nocobase config set reports.pageSize=30 --target file
-pnpm nocobase config get reports.pageSize --explain --json
-REPORTS_PAGE_SIZE=40 pnpm nocobase config check --no-connect --json
-REPORTS_PAGE_SIZE=0 pnpm nocobase config check --no-connect --json
-```
+### 避坑清单
 
-不同配置变更的生效时机不同：
+- **在 `register()` 读取可写分区**：触发 `CONFIG_READ_BEFORE_STORE`，且拿到的是未叠加数据库覆盖的旧值；应挪到 `boot()` 或调用期。
+- **设了 `apply: 'live'` + `liveMode: 'subscribe'` 却漏写 `subscribe()`**：应用启动就绪后会产生订阅缺失告警；不需要监听回调的模块保持默认 `liveMode: 'read-on-use'` 即可。
+- **用空字符串 `""` 代替 `unset` 恢复默认**：写入空字符串会在 `store` 中留下空值覆盖并压住 `config.yml`；恢复下层值必须用 `{ op: 'unset', path }`（或由 `planLeafPatch` 对 `null` / 基线值自动转换）。
+- **把 `config.yml` 或 `.env` 提交进 Git**：只提交 `config.example.yml`；不要在 `config.example.yml` 里填入真实密码或密钥。
+- **在代码里直接读取 `process.env`**：会绕过声明清单、`config env`、`dist/variables.json`、脱敏与类型校验，应统一通过 `defineAppConfig({ env })` 映射后从 `app.config.get()` 读取。
 
-- **运行时存储写入（`--target store`）**：立即生效（`takesEffect: "now"`），或在需要重启时返回 `restart` 与 `restartAll`。
-- **修改 `config.yml` 或启动环境变量**：通过 `pnpm nocobase config check` 后重启应用，并刷新浏览器页面。
-- **修改 `client/config/` 或 `server/config/` 中的 TypeScript**：开发期通过 `pnpm dev` 重载，生产环境需重新构建发布。
-- **初始化专用项与用户个人偏好**：如 `users.initialAdmin` 仅在用户表为空时读取；用户已保存的语言与主题偏好会优先于应用默认值。
+## 相关文档
 
-完整选项与多实例同步见[配置参考](../reference/configuration.md)、[命令行参考](../reference/cli.md)和[多实例与集群适配](deployment.md)。模板源码参考：[config.example.yml](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/config.example.yml)、[client/config/index.ts](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/client/config/index.ts) 与 [server/config/index.ts](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/server/config/index.ts)。
+- 运维日常配置 `config.yml` 与密钥轮换：[应用配置](../../manual/operations/configuration.md)
+- 插件包如何封装配置工厂、自动接线与升级迁移：[配置扩展](../plugins/extensions/configuration.md)
+- 五层加载、对账引擎、加密存储与自定义配置中心扩展：[配置加载机制](../framework/configuration-loading.md)
+- 默认模板全部配置分区、环境变量与错误码：[配置项参考](../reference/configuration.md)
+- 完整配置命令选项：[命令行参考](../reference/cli.md)

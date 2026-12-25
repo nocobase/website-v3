@@ -1,49 +1,47 @@
 ---
 title: Write your first plugin
-description: Build an announcements plugin in an App, covering its API, page, navigation, tests and registration.
+metaDescription: Scaffold an announcements plugin inside an existing NocoBase 3 App with @nocobase/create-plugin, then build and verify its API route, page, menu, locales, tests, registration, and production build.
 ---
 
-Build an announcements plugin: open Announcements from the App menu, request the plugin's API and display the results. This example uses both Client and Server to show how a plugin adds a feature to an application.
+This guide walks you through creating and implementing an "announcements" plugin inside an existing NocoBase 3 application: users open Announcements from the sidebar menu, and the page fetches items from the plugin's API. The example spans both Client and Server so you experience scaffolding, implementation, testing, registration, and full App builds end to end.
 
-Start with one fixed announcement, without a database table or editing features. Once the flow works, extend it with storage and management pages as needed.
+Start with a fixed announcement to keep the first pass focused on wiring. Once it runs, add database tables, permissions, and configuration using [Plugin structure](plugin-structure.md) and the extension guides.
 
-## Use an agent
+## 1. Create the plugin scaffold and add UI components
 
-Open your existing App project in an agent and describe the feature:
+Start with an installed and runnable App created via [Create and start an app](../../../manual/start/create-and-start.md). **Run every command below from the App root; all file paths are relative to that root.**
 
-```text
-Use @nocobase/create-plugin to create an announcements plugin in this App.
-Add a public announcements API and a page in the signed-in navigation.
-Start with one fixed announcement, support English and Chinese UI, test it and register it in the App.
-```
-
-The steps below explain the manual implementation and help you review an agent's work.
-
-## 1. Prepare the scaffold
-
-Start with an App created by create-app, with dependencies installed and a working development server. See [Create a plugin](create-and-structure.md) for generator options and [Plugin structure](create-and-structure.md) for file responsibilities. **Run every command from the App root; file paths are relative to that root.**
-
-Select page routes, Client translations and Server routes:
+Use `@nocobase/create-plugin` to scaffold the plugin with explicit `--with` capabilities. Preview the plan with `--dry-run --json` first, then run without `--dry-run` to write files and install dependencies:
 
 ```bash
+# Preview generated files and root workspace edits without writing
+pnpm create @nocobase/plugin@beta announcements \
+  --with client.routes --with client.locales --with server.routes \
+  --dry-run --json
+
+# Create the plugin and sync dependencies
 pnpm create @nocobase/plugin@beta announcements \
   --with client.routes --with client.locales --with server.routes
 ```
 
-If the plugin already exists, continue editing it instead of creating it again. It lives in `packages/app-plugin-announcements/`, referenced by the App through `workspace:*`. The scaffold already connects routes and translations to the plugin definitions. Keep its `client/plugin.ts`, `server/plugin.ts` and both `index.ts` files.
+The generator sets up the package automatically:
 
-Install the NocoBase UI Library page container and header into the plugin, which owns their source:
+- Creates `packages/app-plugin-announcements/` (version `3.0.0-beta.0`, `private: true` for App-local plugins), derives `./client` and `./server` entries from the selected capabilities, and emits shared configs (`oxlint.config.ts`, `vitest.config.ts`, `tsconfig.json`).
+- Adds the directory to `pnpm-workspace.yaml`, adds `"@nocobase/app-plugin-announcements": "workspace:*"` to the App's `package.json`, resolves compatible dependency versions from the App, and runs `pnpm install`.
+- A short name like `announcements` defaults to `@nocobase/app-plugin-announcements`; pass a full scoped name (such as `@my-company/app-plugin-announcements`) to keep your organization scope (directory remains `packages/app-plugin-announcements/`). See [Plugin structure](plugin-structure.md) for all 12 capabilities and [CLI reference](../../reference/cli.md) for all generator flags.
+
+Keep the generated `client/plugin.ts`, `server/plugin.ts`, and both `index.ts` files. Next, install the NocoBase UI Library page container and header into the plugin's own `client/components/`:
 
 ```bash
 pnpm --filter @nocobase/app-plugin-announcements exec shadcn add \
   @nocobase/page-container @nocobase/page-header
 ```
 
-Review the plugin's `package.json`. The page uses `react` at runtime: move it from `devDependencies` to `peerDependencies`, keeping the generated version. Move Client dependencies added by the component installer (`cn` in this example) to `peerDependencies` too. Keep the Server's `hono` in `dependencies`, then run `pnpm install` to synchronize dependencies and the lockfile.
+Review the plugin's `package.json`: place runtime client packages (`react` and client helpers added by shadcn such as `cn`) in `peerDependencies` using compatible ranges, and keep server runtime packages such as `hono` in `dependencies`. Run `pnpm install` at the App root to sync the lockfile.
 
-## 2. Provide the announcements API
+## 2. Add the announcements API route
 
-Add `packages/app-plugin-announcements/shared/announcement.ts` for the type shared by the page and API:
+Create `packages/app-plugin-announcements/shared/announcement.ts` for shared types:
 
 ```ts
 export interface Announcement {
@@ -53,7 +51,7 @@ export interface Announcement {
 }
 ```
 
-Add `packages/app-plugin-announcements/server/routes/schemas.ts` to describe an announcement in the API document:
+Create `packages/app-plugin-announcements/server/routes/schemas.ts` for the OpenAPI response schema:
 
 ```ts
 import type { ApiSchema } from '@nocobase/app-server/router';
@@ -69,9 +67,10 @@ export const announcementSchema: ApiSchema = {
 };
 ```
 
-Replace the empty routes in `packages/app-plugin-announcements/server/routes/index.ts`:
+Replace the empty route list in `packages/app-plugin-announcements/server/routes/index.ts`:
 
 ```ts
+import type { AppPluginApplication } from '@nocobase/app-server/plugins';
 import {
   defineApiRoutes,
   describeRoute,
@@ -87,8 +86,8 @@ const announcements: Announcement[] = [
   { id: 'welcome', title: 'Welcome', content: 'Your first plugin is ready.' },
 ];
 
-export const apiRoutes: AppApiRouteContribution<unknown> = defineApiRoutes(
-  () => {
+export const apiRoutes: AppApiRouteContribution<AppPluginApplication> =
+  defineApiRoutes(() => {
     const router = new Hono();
     router.get(
       '/announcements',
@@ -106,20 +105,19 @@ export const apiRoutes: AppApiRouteContribution<unknown> = defineApiRoutes(
         }),
     );
     return router;
-  },
-);
+  });
 
-const routes: readonly AppApiRouteContribution<unknown>[] = [apiRoutes];
+const routes: readonly AppApiRouteContribution<AppPluginApplication>[] = [
+  apiRoutes,
+];
 export default routes;
 ```
 
-`defineApiRoutes()` contributes routes to the App's API. Write only `/announcements`; the App supplies the API prefix. `describeRoute()` declares the endpoint documentation, and `listResponse()` describes its `{ data, meta }` response.
+`defineApiRoutes()` mounts the router under the App's API prefix, so declare `/announcements` without the base path or `/api`. Because this sample returns fixed public items, it explicitly sets `security: []`; when converting it to internal data, enforce authentication and authorization on the server rather than relying on client page guards.
 
-This endpoint deliberately serves fixed, publicly readable sample announcements and declares `security: []`. It requires no credentials. If you later serve internal announcements, add Server authentication and authorization; a page's sign-in requirement does not protect its API. Announcement content comes from the Server rather than being built into the page.
+## 3. Build the announcements page
 
-## 3. Build the page
-
-Add `packages/app-plugin-announcements/client/pages/announcements.tsx`:
+Create `packages/app-plugin-announcements/client/pages/announcements.tsx`:
 
 ```tsx
 import { useApiClient } from '@nocobase/app-client';
@@ -132,7 +130,7 @@ import type { Announcement } from '../../shared/announcement.js';
 
 export default function AnnouncementsPage(): ReactElement {
   const api = useApiClient();
-  const { t } = useTranslation();
+  const { t } = useTranslation('@nocobase/app-plugin-announcements');
   const [items, setItems] = useState<Announcement[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -177,11 +175,11 @@ export default function AnnouncementsPage(): ReactElement {
 }
 ```
 
-`useApiClient()` uses the current App's API configuration. Its `path` is relative to the API root; do not hard-code a server address or `/main/api`. The page handles loading, failures, empty results and a populated list, and ignores pending request results after unmounting.
+- `useApiClient()` reuses the host App's API client; `path` is relative to the API root without hardcoding origins or `/main/api`.
+- Passing the plugin package name to `useTranslation('@nocobase/app-plugin-announcements')` guarantees namespace resolution even outside the plugin's own route subtree.
+- `#components/*` resolves via the plugin's own `package.json#imports`, keeping it independent of host internals.
 
-`PageContainer` and `PageHeader` are the components installed into the plugin. Its own `package.json` resolves `#components/*`; these imports do not reach into private App files.
-
-## 4. Add navigation and translations
+## 4. Register the menu route and locales
 
 Replace `packages/app-plugin-announcements/client/routes.ts`:
 
@@ -206,11 +204,9 @@ const routes: readonly AppClientRouteContribution[] = [
 export default routes;
 ```
 
-`navigation` adds the menu entry, while `componentLoader` loads the page lazily. The route omits the deployment prefix: with the default `/main` base path, the browser URL is `/main/announcements`.
+`navigation` adds a sidebar menu entry and `componentLoader` lazy-loads the page; omit the App mount prefix (such as `/main`). `auth: 'required'` requires sign-in, while `authz: 'skip'` skips separate page-permission checks for this starter example.
 
-`auth: 'required'` requires sign-in for the page, and `authz: 'skip'` means this example needs no separate page permission. The Server implementation above determines whether the announcements API is public.
-
-Menu and page text come from the plugin's translations. Update `packages/app-plugin-announcements/client/locales/en-US.ts`:
+The scaffold generates all 12 supported locale files under `client/locales/` typed from `en-US`. Update `packages/app-plugin-announcements/client/locales/en-US.ts`:
 
 ```ts
 import type { LocaleResource } from '@nocobase/i18n';
@@ -239,7 +235,7 @@ const zhCN: AnnouncementsResource = {
 export default zhCN;
 ```
 
-This example supports English and Chinese. Replace `packages/app-plugin-announcements/client/locales/index.ts` below and remove the other untranslated locale files from that directory. Add complete translations and their loaders when supporting more languages.
+For this local starter, trim `packages/app-plugin-announcements/client/locales/index.ts` to the languages you translated and remove the unused files (for published plugins, complete all 12 supported languages):
 
 ```ts
 import type { LocaleLoaders } from '@nocobase/i18n';
@@ -251,16 +247,16 @@ const locales: LocaleLoaders = {
 export default locales;
 ```
 
-## 5. Test the API and page
+## 5. Write tests and run plugin checks
 
-Generated route tests expect no routes. Replace those initial assertions with tests for the implemented behavior.
+Replace the scaffold's empty-route assertions with real behavioral tests.
 
-Replace `packages/app-plugin-announcements/tests/server/routes.test.ts` to check public reads, response content, API documentation and the absence of a write endpoint:
+Update `packages/app-plugin-announcements/tests/server/routes.test.ts`:
 
 ```ts
 import {
-  findUndeclaredApiRoutes,
   findApiDocumentSchemaProblems,
+  findUndeclaredApiRoutes,
   generateApiDocument,
 } from '@nocobase/app-server/router';
 import { describe, expect, it } from 'vitest';
@@ -294,7 +290,7 @@ describe('announcements API', () => {
 });
 ```
 
-Replace `packages/app-plugin-announcements/tests/client/routes.test.ts` to check page and navigation declarations:
+Update `packages/app-plugin-announcements/tests/client/routes.test.ts`:
 
 ```ts
 import { describe, expect, it } from 'vitest';
@@ -321,7 +317,7 @@ describe('announcements navigation', () => {
 });
 ```
 
-Add `packages/app-plugin-announcements/tests/client/page.test.tsx` to check requests from the real API client, displayed content, empty results and failures:
+Create `packages/app-plugin-announcements/tests/client/page.test.tsx` to cover loading, rendering, empty state, and failure handling:
 
 ```tsx
 import { answerApi, renderWithApp } from '@nocobase/app-testing/client';
@@ -334,7 +330,7 @@ import AnnouncementsPage from '../../client/pages/announcements.js';
 const options = {
   plugins: [announcements()],
   namespace: '@nocobase/app-plugin-announcements',
-  locale: 'zh-CN',
+  locale: 'en-US',
 };
 
 describe('announcements page', () => {
@@ -350,7 +346,9 @@ describe('announcements page', () => {
       }),
     });
     expect(await screen.findByText('Test announcement')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: '公告栏' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Announcements' }),
+    ).toBeInTheDocument();
   });
 
   it('shows an empty state', async () => {
@@ -358,7 +356,7 @@ describe('announcements page', () => {
       ...options,
       fetch: answerApi(() => ({ data: [], meta: { total: 0 } })),
     });
-    expect(await screen.findByText('暂无公告。')).toBeInTheDocument();
+    expect(await screen.findByText('No announcements yet.')).toBeInTheDocument();
   });
 
   it('shows an API failure', async () => {
@@ -366,53 +364,51 @@ describe('announcements page', () => {
       ...options,
       fetch: answerApi(() => new Response(null, { status: 500 })),
     });
-    expect(await screen.findByRole('alert')).toHaveTextContent('公告加载失败');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Could not load announcements',
+    );
   });
 });
 ```
 
-Keep the other generated tests, format the changes and run the plugin checks:
+Format and run the plugin's full quality gate (Oxlint, Prettier, TypeScript, Vitest, and build):
 
 ```bash
 pnpm --filter @nocobase/app-plugin-announcements format
 pnpm --filter @nocobase/app-plugin-announcements check
 ```
 
-## 6. Register in the App and view the result
+## 6. Register in the App and verify runtime and build
 
-Installing dependencies and registering runtime entries are separate steps. Preview the registration plan, then register the plugin:
+Installing a workspace dependency only makes the package resolvable; runtime loading requires explicit registration in the App. Preview first, then apply with `--no-install` since the workspace dependency is already installed:
 
 ```bash
 pnpm nocobase plugin register @nocobase/app-plugin-announcements --no-install --dry-run
 pnpm nocobase plugin register @nocobase/app-plugin-announcements --no-install
 ```
 
-The plugin is already an installed workspace dependency, so `--no-install` avoids installing it again. The command adds registrations to the App's `client/plugins.ts` and `server/plugins.ts`, preserving existing plugins.
-
-Start or restart the development server:
+The CLI appends the plugin to `client/plugins.ts` and `server/plugins.ts` while preserving existing entries. Start or restart the dev server:
 
 ```bash
 pnpm dev
 ```
 
-Open the App URL printed by the development server, sign in and choose Announcements. With the default `/main` base path:
+Sign in and open **Announcements** from the sidebar (assuming default mount path `/main`):
 
-| Location | Expected result |
+| Check | Expected result |
 | --- | --- |
-| `/main/announcements` | Shows `Welcome` and `Your first plugin is ready.` |
-| `/main/api/announcements` | Returns JSON with `data` and `meta.total`, without signing in |
-| Switch between English and Chinese | Menu and page text change; announcement content remains the data returned by the Server |
+| `/main/announcements` | Renders `Welcome` and `Your first plugin is ready.` |
+| `/main/api/announcements` | Returns `{ data, meta: { total: 1 } }` without credentials |
+| Switch locale | Menu title and UI copy switch while server data stays intact |
 
-Finally, verify the complete App build in another terminal:
+Finally, verify the full application build (which compiles local workspace plugins in order and bundles them into `dist/vendor/`):
 
 ```bash
 pnpm build
 ```
 
-The plugin now owns its page, API and translations, and the App loads them through public entries. The local plugin builds and ships with the App without npm publication. Extend it with database migrations, announcement management and permissions as needed; see [Plugin structure](create-and-structure.md) for the relevant directories and entries.
+## Next steps
 
-For sharing across Apps with independently managed versions, continue with [Build and publish](../delivery/build-and-publish.md). Publication is unnecessary when using the plugin only in the current App.
-
-For multiple pages and navigation, continue with [Pages, routes and menus](../extensions/client.md).
-
-Continue with [Plugin declarations and public exports](create-and-structure.md) to connect runtime declarations, package exports and service calls between plugins.
+- Review the full directory layout, all 12 `--with` capabilities, exports, and dependency rules: [Plugin structure](plugin-structure.md)
+- Add database tables, server permissions, custom configuration, or CLI commands: [Database extensions](../extensions/database.md), [Server extensions](../extensions/server.md), [Client extensions](../extensions/client.md), [Configuration extensions](../extensions/configuration.md)
+- Share and version across multiple apps: [Building and publishing](../delivery/build-and-publish.md)

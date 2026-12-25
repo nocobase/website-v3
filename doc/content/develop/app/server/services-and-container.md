@@ -1,357 +1,293 @@
 ---
 title: Services and container
-description: Define and register reusable services, call them from HTTP, application commands and jobs, and manage policies, transactions and lifecycle.
+metaDescription: "Organize stateless server services in NocoBase 3 with ServiceToken, ServiceContainer, and ServiceProvider: exact startup and shutdown lifecycle, calling services from HTTP/CLI/jobs, policies, transactions, and domain errors."
 ---
 
-## Service responsibilities
+Server services encapsulate validation, database access, transactions, and domain rules so HTTP routes, application CLI commands, and background jobs share the same implementation. NocoBase 3 wires framework capabilities, plugins, and application services through the lightweight container and lifecycle registry in `@nocobase/service-provider`.
 
-A service is a class or object that encapsulates reusable logic. It does not need to extend a framework base class. For example, an order service lets HTTP endpoints, application commands and background jobs share order confirmation and stock deduction rules. Simple queries or calculations can also remain ordinary functions.
+## Service boundaries and container contract
 
-Services accept inputs, perform business operations and return results. Entry points handle authentication, input validation and response formats. Providers construct services, supply dependencies and manage resources. In this example, the service receives the current user's permission policies as arguments without depending on an HTTP request context.
+### Designing stateless services with dependency injection
 
-The `order-services` example is a headless order application. Confirmation deducts stock and logs the result after commit. It uses real authentication, authorization policies, database transactions and a job executor. See [Example source and running the app](#example-source-and-running-the-app) for setup.
+Keep **reusable domain rules** in services and **transport concerns** in entrypoints:
 
-## Define a service
+| Layer | Owns | Does not own |
+| --- | --- | --- |
+| **Entrypoint (HTTP route / CLI / job)** | Authentication, request/flag parsing, resolving authorization policies, formatting HTTP statuses or CLI output | Cross-table invariants, transaction orchestration, direct DB details |
+| **Service** | Reading/writing data, domain state transitions, transactions and `afterCommit`, throwing typed domain errors | Hono `Context`, per-request mutable state on `this`, HTTP `Response` objects |
 
-### Service interface and implementation
-
-Declare the capabilities callers need in `server/orders/service.ts`, then implement them in `DefaultOrderService`:
-
-```ts
-export interface OrderService {
-  get(policy: RepositoryPolicy, orderId: string): Promise<OrderView>;
-  confirm(policies: ConfirmationPolicies, orderId: string): Promise<OrderView>;
-}
-```
-
-`get()` reads an accessible order; `confirm()` confirms it and deducts stock. `RepositoryPolicy` is a database access policy. `ConfirmationPolicies` contains separate policies for orders and products. Both methods return `OrderView`, which contains only the order ID, owner, product, quantity and status. See the [service source](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/service.ts) for the full types and implementation.
-
-`server/orders/` is the example's directory convention; `server/services/` is another option. Neither directory is scanned automatically. Imports and the Provider list determine what is loaded.
-
-### Inject dependencies and pass arguments
-
-Inject the database and post-commit handler through the constructor. Pass the order ID and the current call's policy into methods. This excerpt shows the constructor and read method; the complete source includes the `view()` field conversion:
+Inject long-lived dependencies (such as `DatabaseManager` or `Logging`) through the constructor, and pass per-call values (actor ID, `RepositoryPolicy`, or an enclosing transaction connection) as method arguments:
 
 ```ts
-export class DefaultOrderService implements OrderService {
+import type { DatabaseManager, RepositoryPolicy } from '@nocobase/db';
+
+export class OrderServiceError extends Error {
   constructor(
-    private readonly database: DatabaseManager,
-    private readonly onConfirmed: (order: OrderView) => void | Promise<void>,
-  ) {}
-
-  async get(policy: RepositoryPolicy, orderId: string): Promise<OrderView> {
-    const row = await this.database
-      .repository('orders')
-      .withPolicy(policy)
-      .findOne({ filter: { id: orderId } });
-    if (!row) throw new OrderError('ORDER_UNAVAILABLE');
-    return view(row);
+    readonly code: 'ORDER_NOT_FOUND' | 'ORDER_ALREADY_CONFIRMED',
+    message: string,
+  ) {
+    super(message);
+    this.name = 'OrderServiceError';
   }
-  // confirm() and view() are included in the complete source.
+}
+
+export class OrderService {
+  constructor(private readonly database: DatabaseManager) {}
+
+  async confirmOrder(
+    orderId: string,
+    actorId: string,
+    policy: RepositoryPolicy,
+  ) {
+    return this.database.transaction(async (tx) => {
+      const orders = tx.repository('orders').withPolicy(policy);
+      const order = await orders.findOne({ filter: { id: orderId } });
+      if (!order) {
+        throw new OrderServiceError('ORDER_NOT_FOUND', 'Order not found.');
+      }
+      if (order.status !== 'draft') {
+        throw new OrderServiceError(
+          'ORDER_ALREADY_CONFIRMED',
+          'Only draft orders can be confirmed.',
+        );
+      }
+      return orders.updateOne({
+        filter: { id: orderId },
+        values: { status: 'confirmed', confirmedBy: actorId },
+      });
+    });
+  }
 }
 ```
 
-One instance can handle requests from different users, with each call applying its own policy. In the running example, Alice can read her own order but cannot find Bob's order through her policy. The [service integration tests](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/tests/orders.test.ts) check this behavior.
+### ServiceToken and container methods
 
-## Register the service
-
-### Define a service Token
-
-A Token is a typed identifier the container uses to look up a service. Define and export it in `server/providers/orders.ts`:
+Declare typed tokens with `createServiceToken<T>(name)`:
 
 ```ts
 import { createServiceToken } from '@nocobase/service-provider';
-import type { OrderService } from '../orders/service.js';
+import type { OrderService } from './order-service.js';
 
-export const orderServiceToken = createServiceToken<OrderService>(
-  'order-services/orders',
-);
+export const orderServiceToken =
+  createServiceToken<OrderService>('app/order-service');
 ```
 
-Callers import the same Token. The container matches object identity: calling `createServiceToken()` again with the same name still produces a different identifier.
+`ServiceContainer` exposes five methods:
 
-### Register the service in a Provider
+| Method | Behavior |
+| --- | --- |
+| `instance(token, value)` | Registers a pre-built value or instance with no lazy factory |
+| `singleton(token, factory)` | Registers a lazy singleton factory (**must be synchronous**; created and cached on first `resolve`) |
+| `has(token)` | Returns whether the token is registered |
+| `resolve(token)` | Resolves the service; throws on missing token or circular dependency |
+| `resolveIfCreated(token)` | Returns an already-created singleton (or `instance`), or `undefined` without triggering lazy creation |
 
-In the same file, bind the Token to a service factory in `register()`. This excerpt uses the `orderServiceToken` declared above and omits authorization initialization in `boot()`. See [OrdersProvider](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/providers/orders.ts) for the complete file.
+Important container invariants:
+
+- **Lookup by object identity**: The container keys its internal `Map` by the `token` reference, not by its `name` string. Always import the shared token constant instead of calling `createServiceToken()` twice with the same name.
+- **No rebinding or request scope**: Registering the same token twice throws immediately. There is no transient or request scope; pass per-request values as method arguments.
+- **Circular dependencies and cached failures**: Cycles throw with the full resolution chain. If a `singleton` factory throws, the binding stays failed and rethrows the cached error on later lookups rather than retrying construction.
+
+## Provider registration and application wiring
+
+### Writing a ServiceProvider
+
+Extend `ServiceProvider<Application>`, bind services synchronously in `register()`, and run async initialization and cleanup in lifecycle hooks:
 
 ```ts
 import type { Application } from '@nocobase/app-server/application';
-import { loggingToken } from '@nocobase/app-server/logging';
 import { databaseManagerToken } from '@nocobase/db';
 import { ServiceProvider } from '@nocobase/service-provider';
-import { DefaultOrderService } from '../orders/service.js';
+import { OrderService } from '../services/order-service.js';
+import { orderServiceToken } from '../services/tokens.js';
 
 export default class OrdersProvider extends ServiceProvider<Application> {
-  readonly name = 'order-services/orders';
+  readonly name = 'app/orders';
+
   override register(): void {
     this.app.container.singleton(
       orderServiceToken,
-      (resolver) =>
-        new DefaultOrderService(
-          resolver.resolve(databaseManagerToken),
-          (order) =>
-            resolver
-              .resolve(loggingToken)
-              .getLogger('orders')
-              .info({ orderId: order.id }, 'Order confirmed'),
-        ),
+      (container) => new OrderService(container.resolve(databaseManagerToken)),
     );
   }
-}
-```
 
-`singleton()` registers a synchronous factory. It runs when the service is first resolved, and later calls reuse that instance within the application container. The factory uses `resolver.resolve()` to obtain database and logging dependencies, then supplies them to the service. The service invokes the logging callback after its transaction commits.
+  override async boot(): Promise<void> {
+    // Run DB- or config-store-dependent initialization here
+  }
 
-Put asynchronous initialization in Provider lifecycle methods instead of returning a Promise from the factory. See [Service container and dependency injection](../../framework/dependency-injection.md) for other registration options.
-
-### Connect the Provider to the application
-
-```ts
-// server/providers/index.ts
-import OrdersProvider from './orders.js';
-import OrderJobsProvider from './order-jobs.js';
-
-export default [OrdersProvider, OrderJobsProvider];
-```
-
-[server/runtime.ts](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/runtime.ts) passes this array to `defineAppRuntime({ serviceProviders, ... })`; application assembly then loads it. Creating a Provider file alone does not register a service.
-
-In an existing Default template application, append Providers to its original list. Preserve `SubmissionProvider` and other template configuration. This example assembles a separate server application; its complete list must not replace the Default template's list.
-
-## Call the service
-
-After the application has registered its Providers, resolve the service from the application container. In `server/routes/orders.ts`, import the same Token and use the `app` supplied to the `defineApiRoutes()` callback:
-
-```ts
-import { orderServiceToken } from '../providers/orders.js';
-
-// Inside the defineApiRoutes() callback.
-const service = app.container.resolve(orderServiceToken);
-```
-
-Repeated `resolve()` calls within one application container return the same order service instance. Commands and separate worker processes create their own applications and service instances.
-
-Missing Tokens, duplicate registrations and circular dependencies throw errors. A failed singleton factory stays failed: later resolutions throw the same error instead of retrying construction.
-
-### From an HTTP endpoint
-
-Authenticate, authorize and validate inputs before calling the service. This is the handler portion of the [confirmation endpoint](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/routes/orders.ts). The complete file also includes `auth.required()`, `authz.middleware()`, `apiValidator()` and API documentation declarations:
-
-```ts
-const policies = await authorizeOrder(c.get('authz'), 'confirm');
-return c.json({
-  data: await service.confirm(policies, c.req.valid('param').id),
-});
-```
-
-Run `pnpm demo` against the running example. It signs in ordinary users and calls `POST /main/api/orders/:id/confirm`. Confirming an owned order returns `200` with `data.status: "confirmed"`. A read-only user gets `403`; accessing another user's order gets `404`. See the [demo script](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/scripts/demo.ts) for requests and expected responses, and [HTTP routes and APIs](routes.md) for route declarations.
-
-### From an application command
-
-Use `AppCommand.withApp()` and explicitly start the lifecycle the command needs. This is the core call in the [confirmation command](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/cli/commands/orders/confirm.ts); see the complete source for error mapping:
-
-```ts
-const result = await this.withApp(async ({ app }) => {
-  await app.start();
-  return confirmFromCommand(app, args.actorId, args.orderId);
-});
-```
-
-`withApp()` creates the application and cleans it up when finished; it does not start Providers automatically. This example declares authorization capabilities in `boot()`, so it calls `app.start()` first. The `confirmFromCommand()` helper then checks the selected user, obtains permission policies and calls the service:
-
-```ts
-const policies = await authorizeOrder(
-  await actorContext(app, actorId),
-  'confirm',
-);
-return app.container.resolve(orderServiceToken).confirm(policies, orderId);
-```
-
-Run `pnpm confirm <actorId> <orderId> --json` from the example directory. A successful result has `ok: true` and `result.status: "confirmed"`. Take the IDs from `storage/demo.json`, generated during setup. A local operator explicitly selects an existing user; the [command adapter](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/cli/confirm.ts) checks that account and obtains fresh authorization rather than bypassing its scope as an administrator. See [Application commands](../cli/app-commands.md).
-
-### From a background job
-
-A job payload contains only JSON data. Keep database connections, service objects and request contexts out of it. The executor reconstructs a fresh instance from that payload. A Provider can supply service dependencies through a closure:
-
-```ts
-import { Job } from '@nocobase/jobs';
-import type { Application } from '@nocobase/app-server/application';
-import type { OrderService } from './service.js';
-import { authorizeOrder } from './permissions.js';
-import { actorContext } from './actor.js';
-export function createConfirmOrderJob(app: Application, service: OrderService) {
-  return class ConfirmOrderJob extends Job<{
-    orderId: string;
-    actorId: string;
-  }> {
-    static readonly jobName = 'orders.confirm';
-    async execute(): Promise<void> {
-      const context = await actorContext(app, this.payload.actorId);
-      const policies = await authorizeOrder(context, 'confirm');
-      await service.confirm(policies, this.payload.orderId);
-    }
-  };
-}
-```
-
-The [job Provider](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/providers/order-jobs.ts) resolves the service in `start()` and passes it to the factory:
-
-```ts
-const ConfirmOrderJob = createConfirmOrderJob(
-  this.app,
-  this.app.container.resolve(orderServiceToken),
-);
-this.executor = this.app.container
-  .resolve(jobExecutorServiceToken)
-  .getJobExecutor('order-services');
-this.executor.registerJob(ConfirmOrderJob);
-await this.executor.setup();
-```
-
-Register the job class before starting the executor. This excerpt omits the Provider's imports and submission entry; the complete file imports `jobExecutorServiceToken` from `@nocobase/app-server/jobs`. See [job.ts](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/job.ts) for the job implementation.
-
-The HTTP submission endpoint takes `actorId` only from the authenticated context, and execution checks the account and permissions again. This example assigns roles directly to users; if your business depends on team memberships, resolve those trusted memberships in non-HTTP entry points too.
-
-`pnpm demo` also calls `POST /main/api/orders/:id/confirmAsync`, receives `202` with a `jobId`, and polls the order until its status becomes `confirmed`. Acceptance is not completion. See [Background jobs and scheduled execution](jobs.md) for executor configuration.
-
-## Manage the lifecycle
-
-### Initialization and startup
-
-| Phase | Use in the example |
-| --- | --- |
-| `register()` | Bind the order service factory |
-| `boot()` | Declare business actions and record scopes |
-| `start()` | Register the Job class, start its executor and expose the submission entry |
-| `ready()` | Work requiring all Providers to have started; no override is needed here |
-| `shutdown()` | Close the executor used by this Provider |
-
-The framework runs Providers by phase, rather than completing every phase for one Provider before moving to the next. When `boot()` begins, all Providers have registered, but they have not necessarily all initialized. Shutdown visits Providers in reverse order. See [ServiceProvider](../../framework/dependency-injection.md).
-
-### Isolate request state and release resources
-
-A singleton can share application dependencies, but should not store the current user, policies, request inputs or transaction connections in fields. This example passes request state as arguments, so Alice and Bob retain separate scopes when using the same service.
-
-The [job Provider](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/providers/order-jobs.ts) retains its executor and awaits its shutdown:
-
-```ts
-override async shutdown(): Promise<void> {
-  await this.executor?.shutdown();
-}
-```
-
-When the HTTP server stops or an application command finishes, the Provider waits for its executor to close. Release only resources managed by the current Provider. The application database has its own Provider; the order service should not close it.
-
-## Handle permissions, transactions and errors
-
-### Pass permission policies
-
-The example declares `orders.read` and `orders.confirm`. Confirmation needs order reads and updates plus stock reads and updates, with a separate policy for each collection. [authorizeOrder()](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/permissions.ts) obtains policies from a trusted authorization decision. The service then binds each policy to its Repository with `withPolicy()`:
-
-```ts
-// Inside the service's transaction callback.
-const orders = connection.repository('orders').withPolicy(policies.orders);
-const products = connection.repository('products').withPolicy(policies.products);
-```
-
-The `orders.owned` record scope filters `ownerId` by the current user. Alice and Bob can each act on their own orders; Robin has only the read action. The [setup helper](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/scripts/fixtures.ts) creates roles and sample data without granting business access to all authenticated users.
-
-Never accept a client-submitted `RepositoryPolicy` or use an order policy for products. A newly obtained Repository does not inherit an existing policy, including within a transaction callback. See [Authentication, permissions and data scopes](authorization.md) for permission declarations and authorization.
-
-### Manage transactions and post-commit work
-
-Put operations that must succeed or roll back together in one transaction within the service method. This excerpt shows the transaction boundary in `DefaultOrderService.confirm()`. It omits the order read, state checks and stock update; see the [service source](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/service.ts) for those steps.
-
-```ts
-return this.database.transaction(async (connection) => {
-  const orders = connection.repository('orders').withPolicy(policies.orders);
-  const products = connection.repository('products').withPolicy(policies.products);
-
-  // ... Read the order, check its state and update it together with stock.
-  const result = { ...order, status: 'confirmed' };
-  connection.afterCommit(() => this.onConfirmed(result));
-  return result;
-});
-```
-
-The order read, status update and stock deduction all use the transaction callback's connection. Insufficient stock throws, rolling back the earlier order update too. Do not mix Repositories obtained from the outer database into the callback.
-
-The example uses conditional updates to check that the order is still `draft` and stock still matches the value just read, preventing concurrent writes from overwriting each other. An already confirmed order returns without another deduction. After a conflict, reread the state before deciding whether to retry. See [Transactions and data consistency](../database/transactions.md).
-
-The example's 99-unit order remains `draft` after confirmation fails, with stock unchanged. The [integration tests](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/tests/orders.test.ts) also check that overlapping confirmations do not deduct twice.
-
-The `afterCommit()` callback runs after the outermost transaction commits and is discarded on rollback. For callbacks registered inside a transaction, `transaction()` returns after they finish. The example uses it to invoke the injected logging callback, which writes `Order confirmed`.
-
-A callback failure cannot undo committed data or make the transaction Promise reject. Errors go to `onTransactionCallbackError`, or become warnings when no handler is configured. The transaction connection has finished by then; subsequent writes need the root connection or a new transaction. See [Transaction mechanics](../database/repositories.md) for nesting and callback semantics.
-
-Run `pnpm test -t post-commit` to reproduce a callback throwing. The order still commits, and repeating confirmation does not replay the callback. Reliable delivery requires persisting pending deliveries alongside business changes and providing retry and recovery. `afterCommit()` does not provide that guarantee itself.
-
-For orders that advance through declared stages and persist post-commit work and its retry outcomes, integrate a [workflow](state-machine.md). Workflow-managed state changes through its transition entry points rather than the direct updates used in this example.
-
-### Return results and handle business errors
-
-The service returns `OrderView` on success and throws business errors on failure, without setting HTTP statuses. The example's `OrderError` provides stable error codes for callers:
-
-```ts
-export class OrderError extends Error {
-  constructor(
-    public readonly code:
-      'ORDER_UNAVAILABLE' | 'OUT_OF_STOCK' | 'ORDER_CONFLICT',
-  ) {
-    super(code);
+  override async shutdown(): Promise<void> {
+    // Use resolveIfCreated so shutdown never lazily constructs an unused service
+    const service = this.app.container.resolveIfCreated(orderServiceToken);
+    if (!service) return;
   }
 }
 ```
 
-The HTTP entry maps `ORDER_UNAVAILABLE` to 404 and insufficient stock or state conflicts to 409. Commands map these errors to `CommandError`; jobs let the executor record a failure. Other Repository exceptions propagate. See the [error definitions](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/service.ts) and [HTTP mapping](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/routes/orders.ts).
+- Every provider's `name` must be unique within the application or `addServiceProvider()` throws.
+- `app.addServiceProvider(ProviderClass, ...args)` forwards extra constructor arguments, and static `requiredConfigSections` can declare required configuration sections.
+- To register a custom non-`/ws` WebSocket path under the default WebSocket runtime, resolve `webSocketRegistryToken` from `@nocobase/app-server/application`.
 
-## Example source and running the app
+### Default template assembly and registration order
 
-### Install and start
+The default application template splits server wiring into three files:
 
-The [complete example and README](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/README.md) contain the source map and detailed walkthrough. Use Node.js 24 and pnpm 11.11.0. Published dependencies are locked, including `@nocobase/app-server` `3.0.0-beta.4`, `@nocobase/db` `1.0.0-beta.23`, and `@nocobase/service-provider` `0.0.2-beta.2`.
+1. **`server/app.ts`**: Builds `Application` via `createAppFromRuntime(runtime)`. The `Application` constructor auto-registers core config, router, mailer, and default realtime providers; `app.ts` then adds 12 framework providers (database, i18n, logging, caching, ID generator, secrets, session, drive, queue, jobs, message broker, and runtime modules), HTTP middlewares, `/api/healthz`, `app.addRuntimeContributions(runtime)`, SPA fallback routes, and `AuditProvider`.
+2. **`server/runtime.ts`**: Combines config, plugins, providers, routes, route overrides, and server locales via `defineAppRuntime(...)`.
+3. **`server/providers/index.ts`**: Exports application-owned providers. The default template includes `SubmissionProvider`, `ConversationSharingProvider`, and `TestDataProvider`; append your own providers while keeping the defaults:
 
-```sh
-git clone https://github.com/nocobase/docs-examples-v3.git
-cd docs-examples-v3
-git checkout 89d899c436563335529aba9b75fbc12b5dc0db34
-cd apps/order-services
-npm pkg set packageManager=pnpm@11.11.0
-pnpm install --frozen-lockfile
-pnpm setup
-pnpm start
+```ts
+import type { ApplicationServiceProviderConstructor } from '@nocobase/app-server/application';
+import ConversationSharingProvider from './conversation-sharing.js';
+import OrdersProvider from './orders.js';
+import SubmissionProvider from './submission.js';
+import TestDataProvider from './test-data.js';
+
+const serviceProviders: readonly ApplicationServiceProviderConstructor[] = [
+  SubmissionProvider,
+  ConversationSharingProvider,
+  TestDataProvider,
+  OrdersProvider,
+];
+
+export default serviceProviders;
 ```
 
-`pnpm setup` generates local configuration, ordinary users and sample orders. Credentials and order IDs go in the Git-ignored `storage/demo.json`. Existing configuration and demo data are preserved. The default API address is `http://localhost:13210/main/api`. Set the same `APP_PUBLIC_ORIGIN` for the server and demo script when using another host.
+`addRuntimeContributions()` registers plugin providers before application `serviceProviders`, so application providers can safely resolve plugin tokens during `boot()` and `start()`.
 
-SQLite and the memory job adapter are the verified local configuration, not general requirements for using services. Other databases, Redis executors and external delivery have not been verified in this example.
+## Application lifecycle and resource cleanup
 
-### Run and verify
+### Startup phase order and route registration timing
 
-From a second terminal in `apps/order-services`, run the HTTP and background job demo:
+When `await app.start()` runs (either explicitly or lazily on the first `app.fetch()` / WebSocket upgrade), phases execute in this exact order:
 
-```sh
-pnpm demo
+1. **Pre-validation and storage lock**: Validates store-independent configuration rules (`AppConfigInvalidError` on failure) and acquires the application storage lock when `drive` or `database` is configured.
+2. **`register()`**: Runs every provider's synchronous `register()` and registers realtime `/ws` routes. Do not perform database or network I/O here.
+3. **Database-first boot and config store attachment**: Runs `DatabaseProvider.boot()` first, immediately attaches the database config store (running full config validation) and calls `registerLocales()`, and only then runs `boot()` on all remaining providers.
+4. **Route mounting (`registerRoutes()`)**: Runs **between `boot()` and `start()`**. Route factories can resolve services prepared in `register()` and `boot()`, but must **not** assume resources initialized in `start()` (such as queue `setup()` or concurrency managers) are ready during route mounting—resolve or invoke those inside request handlers instead.
+5. **`start()`**: Starts background job/queue workers, schedulers, concurrency backends, and other active runtime components.
+6. **`ready()`**: All providers are started; suitable for hooks that require started services (such as obtaining a concurrency lock manager).
+7. **Sample data (`buildSampleData()`)**: Runs `sampleDataToken` builders after every provider is `ready()`.
+
+See [Startup lifecycle](../../framework/startup-lifecycle.md) and [Dependency injection](../../framework/dependency-injection.md) for internal framework details.
+
+### Graceful shutdown and failure rollback
+
+- **Reverse order**: `app.shutdown()` invokes `shutdown()` in reverse registration order on every provider that reached `register()` or later (including providers that only completed `register()` or `boot()`).
+- **Automatic rollback on startup failure**: If `boot()`, `start()`, or `ready()` throws, the registry automatically runs reverse `shutdown()` across all already-touched providers (wrapping double failures in `AggregateError`). A throw during `register()` does not trigger `shutdown()`.
+- **Idempotent cleanup**: Always guard cleanup with `container.resolveIfCreated(token)` so shutdown never instantiates lazy singletons that were never used.
+
+## Calling services from each entrypoint
+
+### From HTTP routes
+
+HTTP routes authenticate, authorize, validate input, call the service, and translate domain errors to `ApiError` (see [Routes](routes.md) and [Authorization](authorization.md)):
+
+```ts
+import type { Application } from '@nocobase/app-server/application';
+import {
+  authenticationToken,
+  credentialRouteSecurity,
+  type AuthEnv,
+} from '@nocobase/app-plugin-authentication/server';
+import {
+  authorizationToken,
+  type AuthorizationEnv,
+} from '@nocobase/app-plugin-authorization/server';
+import {
+  ApiError,
+  apiErrorResponses,
+  cliRoute,
+  dataResponse,
+  defineApiRoutes,
+  describeRoute,
+} from '@nocobase/app-server/router';
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { ORDERS_CONFIRM } from '../../shared/access.js';
+import { OrderServiceError } from '../services/order-service.js';
+import { orderServiceToken } from '../services/tokens.js';
+
+export const orderRoutes = defineApiRoutes<Application>((app) => {
+  const auth = app.container.resolve(authenticationToken);
+  const authz = app.container.resolve(authorizationToken);
+  const orders = app.container.resolve(orderServiceToken);
+  const router = new Hono<AuthEnv & AuthorizationEnv>();
+
+  router.post(
+    '/orders/:id/confirm',
+    auth.required({ scopedKeys: true }),
+    authz.guard(ORDERS_CONFIRM),
+    describeRoute({
+      tags: ['Orders'],
+      operationId: 'confirmOrder',
+      summary: 'Confirm an order',
+      security: credentialRouteSecurity,
+      ...cliRoute({ action: 'orders/confirm' }),
+      responses: {
+        200: dataResponse(z.object({ id: z.string(), status: z.string() })),
+        ...apiErrorResponses,
+      },
+    }),
+    async (c) => {
+      const { user } = c.get('auth')!;
+      const policy = await c.var.authz.policy(ORDERS_CONFIRM);
+      try {
+        const result = await orders.confirmOrder(
+          c.req.param('id'),
+          user.id,
+          policy,
+        );
+        return c.json({ data: result });
+      } catch (error) {
+        if (error instanceof OrderServiceError) {
+          throw new ApiError({
+            status:
+              error.code === 'ORDER_NOT_FOUND'
+                ? 'NOT_FOUND'
+                : 'FAILED_PRECONDITION',
+            reason: error.code,
+            domain: 'orders',
+            message: error.message,
+          });
+        }
+        throw error;
+      }
+    },
+  );
+
+  return router;
+});
 ```
 
-The script signs in demo users and prints responses for successful and repeated confirmation, insufficient stock, unauthorized access and background execution. Its final query should show the background job's order as `confirmed`. Each first successful confirmation writes `Order confirmed` in the server log. Repeating confirmation does not deduct stock or write that log again.
+### From application CLI commands
 
-Use the memory job adapter in one process. Stop the HTTP server first, then replace the arguments below with `buyer.id` and `orders.cli` from `storage/demo.json`:
+Application commands (see [Application commands](../cli/app-commands.md)) use `this.withApp()`, which creates an `Application` without starting it and guarantees `shutdown()` on return or throw. Choose the minimum startup level needed:
 
-```sh
-pnpm confirm <actorId> <orderId> --json
+- Call `app.registerProviders()` when you only need registered config or in-memory services without booting the database or workers;
+- Call `await app.start()` when the command needs database connections or started runtime services:
+
+```ts
+await this.withApp(async (app) => {
+  await app.start();
+  const orders = app.container.resolve(orderServiceToken);
+  await orders.confirmOrder(orderId, 'cli-operator', fullSystemPolicy);
+});
 ```
 
-Success returns `ok: true` and `result.status: "confirmed"`. Using `reader.id` and `orders.reader` instead is denied with a nonzero exit status.
+### From background jobs
 
-Run static checks, integration tests and compilation:
+Background jobs run outside HTTP requests. Resolve your business service during `boot()`/`start()` and pass it into your job class or schedule handler via `jobExecutorServiceToken` (see [Background jobs](jobs.md)). When a background job must act under a user's permissions, evaluate access explicitly with `authz.for(identity)` and include `subjects` (see [Authorization](authorization.md)).
 
-```sh
-pnpm typecheck
-pnpm test
-pnpm build
-```
+## Policies, transactions, and domain errors
 
-The [integration tests](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/tests/orders.test.ts) use the real application with isolated databases. They check repeated and overlapping confirmations, transaction rollback, user data isolation, command and job execution, and rejection when a job's user has lost permissions or been disabled. The post-commit failure test emits a warning while verifying that the order remains committed and the callback is not replayed.
+- **Pass policies explicitly**: Accept a pre-computed `RepositoryPolicy` (or slot map) on user-facing service methods and bind it with `tx.repository(name).withPolicy(policy)` so row- and field-level rules are never bypassed.
+- **Transactions and post-commit work**: Group multi-step writes inside `database.transaction(async (tx) => ...)` using `tx` exclusively. Register post-commit realtime pushes or cache invalidations with `tx.afterCommit(...)` (calling `afterCommit()` after the transaction finishes throws); see [Transactions](../database/transactions.md) and [Data change events](../database/events.md).
+- **Keep domain errors transport-agnostic**: Throw typed domain errors (such as `OrderServiceError`) from services instead of building HTTP responses, letting routes map them to `ApiError`, CLI commands to exit codes, and jobs to retry decisions.
 
-`pnpm build` compiles this server example rather than creating a deployment archive. There is no browser page; observe behavior through endpoints, commands and logs.
+## Verification and testing
+
+Test service wiring and lifecycle behavior against a real container or isolated test database (see [Testing](../testing.md)):
+
+- **Container and lifecycle**: verify duplicate registration throws, a `boot()` failure triggers reverse `shutdown()` on earlier providers, and `shutdown()` with `resolveIfCreated()` never instantiates unused singletons.
+- **Route registration timing**: exercise `app.fetch()` to confirm route factories do not assume `start()`-only resources are ready at registration time.
+- **Domain boundaries**: test allowed policies, denied scopes, invalid state transitions, and transaction rollback on error.

@@ -33,16 +33,8 @@
           "path": "app/configuration"
         },
         {
-          "type": "page",
-          "path": "app/testing"
-        },
-        {
-          "type": "page",
-          "path": "app/build"
-        },
-        {
-          "type": "page",
-          "path": "app/deployment"
+          "type": "folder",
+          "path": "app/delivery"
         }
       ]
     },
@@ -51,16 +43,36 @@
       "title": "プラグイン開発",
       "pages": [
         {
-          "type": "folder",
-          "path": "plugins/start"
+          "type": "page",
+          "path": "plugins/start/when-to-write"
+        },
+        {
+          "type": "page",
+          "path": "plugins/start/first-plugin"
+        },
+        {
+          "type": "page",
+          "path": "plugins/start/plugin-structure"
         },
         {
           "type": "folder",
           "path": "plugins/extensions"
         },
         {
-          "type": "folder",
-          "path": "plugins/delivery"
+          "type": "page",
+          "path": "plugins/delivery/source-customization"
+        },
+        {
+          "type": "page",
+          "path": "plugins/delivery/plugin-skills"
+        },
+        {
+          "type": "page",
+          "path": "plugins/delivery/testing"
+        },
+        {
+          "type": "page",
+          "path": "plugins/delivery/build-and-publish"
         }
       ]
     },
@@ -71,15 +83,19 @@
       "pages": [
         {
           "type": "page",
-          "path": "portal/create-and-register"
+          "path": "portal/start/when-to-write"
         },
         {
           "type": "page",
-          "path": "portal/pages-and-layout"
+          "path": "portal/start/first-portal"
         },
         {
           "type": "page",
-          "path": "portal/api-and-client"
+          "path": "portal/start/portal-structure"
+        },
+        {
+          "type": "folder",
+          "path": "portal/extensions"
         },
         {
           "type": "page",
@@ -88,6 +104,14 @@
         {
           "type": "page",
           "path": "portal/lifecycle-and-host"
+        },
+        {
+          "type": "page",
+          "path": "portal/delivery/testing"
+        },
+        {
+          "type": "page",
+          "path": "portal/delivery/build-and-publish"
         }
       ]
     },

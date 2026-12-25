@@ -1,436 +1,380 @@
 ---
 title: 状态机
-description: 定义工作流的状态、操作、条件与版本，接入自动处理、外部结果、超时恢复和管理员处置在途流程，并展示进度与处理记录。
+metaDescription: "在 NocoBase 3 中通过 @nocobase/lifecycle 与专业版 @nocobase/app-plugin-lifecycle-coordination 声明业务记录状态机、事务钩子、异步副作用、定时触发、版本参数快照、管理员在途处置与多流程协调。"
 ---
 
-工作流基于状态机定义业务记录的状态、允许的流转及其触发条件，适合需要跨越多次请求、持续较长时间，并由人员操作、自动处理或外部系统共同推进的业务流程。例如，订单可以等待用户付款、接收支付回调，再由人员确认发货；等待期间只需保存当前状态，无需持续占用运行中的任务。`@nocobase/lifecycle` 用代码声明这些规则，应用负责接入存储、业务接口和页面。
+`@nocobase/lifecycle` 是代码优先（code-first）的业务记录状态机引擎，用于管理跨越多次请求、由人工动作、外部回调和定时条件共同推进的长周期流程（例如订单支付履约、报销审核或工单处置）。等待期间只需持久化业务表上的状态字段，无需占用常驻任务。
 
-下面以示例项目的 **Order payment（订单支付）** 为主线说明基础接入，并结合 **Expense approval（费用报销）** 与 **Help desk（客服工单）** 介绍多版本演进和管理员处置在途流程。多级审批、会签和加签等人工审批需求见[审批插件](state-machine.md)。
+## 定位与核心概念
 
-## 状态与流转
+- **与人工审批流的区别**：`@nocobase/lifecycle` 面向由代码声明规则、直接驱动业务表状态的领域状态机；如果需要面向业务管理员的可视化表单审批、多级会签与加签，使用审批插件（`@nocobase/app-plugin-approvals` 及专业版 `approvals-pro`，见 [审批概览](../../../manual/foundation/approvals/overview.md)；旧包 `@nocobase/app-plugin-approval` 已废弃）。
+- **包结构与模块入口**：`@nocobase/lifecycle` 不内置核心 `ServiceToken`，由业务应用或插件自行组装，提供四个子入口：
+  - `@nocobase/lifecycle`：定义、运行时、仓库存储适配器、错误映射与参数存储。
+  - `@nocobase/lifecycle/jobs`：`createLifecycleJobs`，把异步副作用与定时巡检接入 [后台任务](jobs.md)。
+  - `@nocobase/lifecycle/react`：`createLifecycleClient`、`useLifecycle`、`createLifecycleHook`。
+  - `@nocobase/lifecycle/testing`：`createLifecycleTestKit`、`MemoryLifecycleStore`、`InProcessDispatcher`。
+- **插件依赖约束**：商业或应用插件使用状态机时，必须将 `@nocobase/lifecycle` 声明在 **`peerDependencies`** 中，保证整个进程只加载一份类定义，避免 `instanceof LifecycleError` 或 `instanceof EffectFailure` 跨包失效。
 
-**状态**表示记录当前所处的阶段，**流转**表示一次明确的推进，例如发起付款、取消或发货。订单的 `status` 就是流程状态，不另存一份独立的流程实例状态。流转历史记录操作者、时间和前后状态，自动处理记录则保存提交后的执行情况。
+## 声明状态、流转与钩子
 
-通过 `defineLifecycle()` 声明标识、初始状态、允许的流转和结束状态。下面摘录 `server/lifecycles/order.ts` 的定义，省略参数配置等内容，并用 `orderTransitions`、`orderTriggers` 代指其流转和超时规则。`OrderTypes` 与 `orderProblems` 分别是示例的类型和创建校验函数。
+### 状态图、条件守卫与多路分支
+
+使用 `defineLifecycle()` 声明业务集合、状态集合、流转与条件。框架在**加载定义时**立即执行静态图校验：
+
+- 标识符（状态名、流转名、生命周期名）必须匹配 `/^[A-Za-z][A-Za-z0-9_.:-]*$/`。
+- 所有状态必须从 `initial`（或 `initialStates`）可达；`final: true` 的终态禁止声明出边流转或 `onLeaveState`；非终态至少要有一条出边流转。
+- 当 `to` 传入多个目标状态数组时，必须提供 `route()` 动态路由函数决定目标状态。
+- **硬性约束**：如果同一个定义同时声明了 `parameterConfiguration` 与 `triggers`，**必须声明 `dueAtField`**，否则加载即抛出 `INVALID_DEFINITION`。
+
+`guard` 可返回 `boolean`、拒绝说明字符串，或结构化 `GuardVerdict`（`{ code, message, kind: 'permission' | 'precondition' }`）。其他插件也可以在运行时通过 `runtime.addGuard(lifecycle, transitions, guard)` 追加横向守卫。
 
 ```ts
-export const orderLifecycle = defineLifecycle<OrderTypes>({
-  name: 'orders',
-  key: 'orders',
-  version: 1,
+import {
+  defineLifecycle,
+  describeLifecycle,
+  toMermaid,
+  type LifecycleTypes,
+} from '@nocobase/lifecycle';
+
+export interface OrderRecord {
+  id: string;
+  status: 'pending' | 'paying' | 'paid' | 'cancelled' | 'shipped';
+  statusChangedAt: string;
+  lifecycleVersion: number;
+  lifecycleDefinition: string | null;
+  paymentDueAt: string | null;
+  amountCents: number;
+  paidAmountCents?: number;
+  cancelReason?: string;
+}
+
+export interface OrderLifecycleTypes extends LifecycleTypes {
+  state: OrderRecord['status'];
+  record: OrderRecord;
+  services: {
+    paymentGateway: {
+      createCharge(orderId: string, amountCents: number): Promise<{ chargeId: string }>;
+    };
+  };
+  parameters: {
+    paymentTimeoutMinutes: number;
+    autoCancelMinAmountCents: number;
+  };
+}
+
+export const orderPaymentV1 = defineLifecycle<OrderLifecycleTypes>({
+  name: 'order_payment_v1',
+  collection: 'orders',
+  initial: 'pending',
+  stateField: 'status',
+  changedAtField: 'statusChangedAt',
+  versionField: 'lifecycleVersion',
   definitionField: 'lifecycleDefinition',
-  collection: LIFECYCLE_EXAMPLE_COLLECTIONS.orders,
-  initial: 'draft',
-  create: { validate: orderProblems },
-  states: [
-    'draft', 'creatingCheckout', 'awaitingPayment', 'paymentFailed',
-    'paid', 'cancelled', 'refunding', 'refundNeedsAttention',
-    { name: 'fulfilled', final: true },
-    { name: 'refunded', final: true },
-  ],
-  parameters: { paymentWindowMinutes: 3 },
-  transitions: orderTransitions,
-  onEnter: { creatingCheckout: [createCheckout], refunding: [refund] },
-  triggers: orderTriggers,
+  dueAtField: 'paymentDueAt',
+  parameters: {
+    paymentTimeoutMinutes: 30,
+    autoCancelMinAmountCents: 0,
+  },
+  states: {
+    pending: { label: '待支付' },
+    paying: { label: '支付中', onEnter: ['createPaymentCharge'] },
+    paid: { label: '已支付' },
+    shipped: { label: '已发货', final: true },
+    cancelled: { label: '已取消', final: true },
+  },
+  transitions: {
+    startPayment: {
+      from: 'pending',
+      to: 'paying',
+      guard: ({ record }) =>
+        record.amountCents > 0
+          ? true
+          : {
+              code: 'ZERO_AMOUNT',
+              message: '订单金额必须大于 0',
+              kind: 'precondition',
+            },
+    },
+    confirmPayment: {
+      from: 'paying',
+      to: ['paid', 'cancelled'],
+      manual: false,
+      accept: { paidAmountCents: { type: 'number', required: true } },
+      route: ({ record, input }) =>
+        Number(input.paidAmountCents) >= record.amountCents ? 'paid' : 'cancelled',
+      set: ({ input }) => ({ paidAmountCents: Number(input.paidAmountCents) }),
+    },
+    ship: {
+      from: 'paid',
+      to: 'shipped',
+    },
+    cancel: {
+      from: ['pending', 'paying'],
+      to: 'cancelled',
+      accept: { cancelReason: { type: 'string', maxLength: 200 } },
+      set: ({ input }) => ({
+        cancelReason: typeof input.cancelReason === 'string' ? input.cancelReason : undefined,
+      }),
+    },
+  },
 });
+
+// 导出描述视图或 Mermaid 状态图供管理界面与文档渲染
+const mermaidSource = toMermaid(describeLifecycle(orderPaymentV1));
 ```
 
-发起付款后，订单从草稿进入创建收银台，再进入等待付款；支付回调将其推进到已付款，随后可以发货或退款。`fulfilled`（已发货）和 `refunded`（已退款）是结束状态。`cancelled` 不是结束状态，因为取消后仍可能收到付款，此时会进入退款。
+### 事务内状态钩子与流转钩子
 
-使用 `runtime.create('orders', values, { actor })` 创建记录，由 runtime 写入初始状态、定义绑定字段和 `$create` 历史。`actor` 来自服务端验证的身份，`values` 只包含允许创建的业务字段。后续状态变化统一通过流转入口处理，不能由通用更新接口直接写入。
+所有状态钩子与流转钩子都在推进事务内部同步执行，任一钩子抛错都会回滚本次流转。完整执行顺序如下：
 
-## 操作、条件与分支
+1. `onLeaveState`（先执行源状态上的钩子，再执行生命周期级钩子）。
+2. `onEnterState`（先执行目标状态上的钩子，再执行生命周期级钩子；可通过上下文注册 `afterEntry()` 回调）。
+3. `onTransition`（当前流转声明的钩子）。
+4. 写入目标状态声明的 `onEnter` 异步副作用队列记录。
+5. 执行第 2 步中注册的所有 `afterEntry()` 回调。
 
-操作对应具名流转。`from`、`to` 限定起点和目标，`set` 更新同事务内的业务字段，`accept` 保存允许的输入。下面是订单定义中发起付款和收银台创建成功的两个条目：
+### 输入校验、字段约束与内置校验规则
 
-```ts
-checkout: {
-  from: ['draft', 'paymentFailed'],
-  to: 'creatingCheckout',
-  set: ({ record }) => ({
-    paymentAttempt: record.paymentAttempt + 1,
-    paymentSessionId: null,
-    checkoutUrl: null,
-    lastError: null,
-  }),
-},
-checkoutCreated: {
-  manual: false,
-  from: 'creatingCheckout',
-  to: 'awaitingPayment',
-  accept: ['paymentSessionId', 'checkoutUrl'],
-},
-```
+- `accept` 定义流转入参的字段类型与基础约束；`validate` 用于跨字段业务校验，返回 `InputProblem[]` 时会以 `INVALID_INPUT` 拒绝。
+- `set` 计算本次流转需要同步写回业务表的字段值。
+- **生命周期自有字段保护**：`accept`、`set`、`create` 初始值以及管理员 `management.set` 均禁止改写生命周期自有字段（`stateField`、`changedAtField`、`versionField`、`definitionField`、`dueAtField` 及管理态字段），任何尝试都会在定义校验或执行期被拦截。
 
-点击 **Pay** 发起 `checkout`，支付轮次增加并清除上一轮收银台信息；自动处理成功后，`checkoutCreated` 保存支付会话和地址。创建订单时，`create.validate` 检查客户、订单名称和大于零的金额。通用的 `guard`、流转 `validate` 和 `route` 可用于条件、输入与目标选择；本例的分支由支付结果和当前状态对应的不同流转表达。
+## 数据存储与接入应用
 
-支付被拒进入 `paymentFailed`，可以再次发起付款；付款成功进入 `paid`，可以选择 `ship` 发货或 `refundOrder` 退款。退款失败进入 `refundNeedsAttention`，由 `retryRefund` 重新进入退款。
+### 必需数据表、索引与存储适配器
 
-`cancel` 允许从 `draft`、`awaitingPayment`、`paymentFailed` 取消订单，同时安排关闭收银台。支付回调和自动处理结果对应的流转设置 `manual: false`，人工接口传入 `manual: true`，防止用户直接选择支付成功。角色权限与记录范围仍由接口授权检查。
+`@nocobase/lifecycle` 是纯领域库，**不附带数据库迁移文件**，应用或插件需在自己的迁移中创建业务表列与配套表。配套集合名常量导出自 `LIFECYCLE_COLLECTIONS` 与 `LIFECYCLE_PARAMETER_COLLECTIONS`。
 
-## 应用接入与权限控制
+| 表 / 集合 | 必需字段与索引说明 |
+| --- | --- |
+| 业务主表（如 `orders`） | `stateField`（默认 `status`）、`changedAtField`（`datetimeTz`）、`versionField`（整型，默认 `0`）；按需增加 `definitionField`（可空字符串）、`dueAtField`（可空 `datetimeTz`，建联合索引 `(stateField, dueAtField)`）、管理态 JSON 字段与 `<field>Revision` 整型列 |
+| `lifecycleTransitions` | 不可空 `requestKey`（由 `requestId ?? '$v:' + version` 填充）；唯一索引 `(lifecycle, recordId, version)`（开启 `management` 时须为 `(lifecycle, recordId, version, journalRevision)`，并增加 `management` JSON 与 `journalRevision` 默认 `0`）；唯一索引 `(lifecycle, recordId, requestKey)` |
+| `lifecycleEffectRuns` | 记录副作用状态 `status`（`queued`、`running`、`succeeded`、`failed`、`dead`、`cancelled`）、`stayBound`、`continuation`、`continuationDueAt`（索引）与 `continuationAbandonedAt`（索引） |
+| `lifecycleCreationRequests` | 调用 `runtime.create(..., { requestId })` 实现创建幂等时必需（表名可通过 `creationRequestsCollection` 覆盖） |
+| 参数配置表（6 张表） | 使用 `StoredLifecycleParameters` 时需创建 `LIFECYCLE_PARAMETER_COLLECTIONS` 中的 6 张参数表 |
 
-应用准备订单表、流转历史表和自动处理执行表。订单表除业务字段外，保存 `status`、`statusChangedAt`、`lifecycleVersion` 和定义绑定字段 `lifecycleDefinition`，分别用于状态、等待计时、并发检查和绑定创建该记录的流程定义。包不自动执行迁移，字段与索引按所用版本的[存储要求][storage]创建；应用接入见[数据模型与迁移](../database/migrations.md)。
+应用通过 `createRepositoryLifecycleStore(database, { connection?, collections? })` 接入 `@nocobase/db`；测试环境使用 `MemoryLifecycleStore`。
 
-Provider 负责装配共享 runtime、存储与执行器，流程规则仍在定义中。下面的 `database`、`executors` 来自应用的 `databaseManagerToken`、`jobExecutorServiceToken`；`flowServices` 是符合示例 `FlowServices` 接口的服务对象，包含支付沙箱和故障模拟能力：
+### 运行时注册、服务注入与权限映射
+
+将 `LifecycleRuntime` 封装在服务提供者或插件中，并把依赖服务注入 `runtime.register()`：
 
 ```ts
 import {
   LifecycleRuntime,
   createRepositoryLifecycleStore,
+  lifecycleErrorFields,
 } from '@nocobase/lifecycle';
-import { createLifecycleJobs } from '@nocobase/lifecycle/jobs';
 
-const jobs = createLifecycleJobs({
-  jobs: executors.getJobExecutor('app/orders'),
-  schedule: executors.getScheduleExecutor('app/orders'),
-  jobName: 'app/orders/effect',
-  sweepEveryMs: 5_000,
-});
+const store = createRepositoryLifecycleStore(database);
+const runtime = new LifecycleRuntime({ store, dispatcher });
 
-const runtime = new LifecycleRuntime({
-  store: createRepositoryLifecycleStore(database),
-  dispatcher: jobs,
+runtime.register(orderPaymentV1, {
+  // 务必使用工厂函数，从当前事务句柄构造依赖服务，避免 SQLite 死锁
+  services: (txHandle) => ({
+    paymentGateway: createPaymentGateway(txHandle),
+  }),
 });
-runtime.register(orderLifecycle, { services: flowServices });
 ```
 
-将 runtime 通过服务 Token 注册到容器，把 Provider 追加到 `server/providers/index.ts`。在 `start()` 中调用 `jobs.start(runtime)`，在 `shutdown()` 中调用 `jobs.shutdown()`；路由复用同一个 runtime。注册方式见[服务端服务](services-and-container.md)，执行后端与多实例配置见[后台任务与定时执行](jobs.md)。
+接入应用时须注意三项运行时细节：
 
-一次流转将记录变化、历史和待执行工作写入同一事务，外部调用在提交后执行。条件校验需要读取其他表时，通过绑定当前事务的 services 工厂取得连接。事务使用方式见[事务与数据一致性](../database/transactions.md)。
+1. **SQLite 死锁陷阱**：注册 `services` 时**务必传入工厂函数 `(transactionHandle) => ...`**，让守卫与事务钩子内的数据库查询全部复用该事务连接；若在 SQLite 下于事务内部直接使用外层 `database` 连接查询或写入，会导致连接争用死锁。
+2. **错误码与 HTTP 状态映射**：在路由错误处理中调用 `lifecycleErrorFields(error)` 即可生成标准错误体。其中 `GUARD_REJECTED` 默认映射为 `PERMISSION_DENIED`（`403`）；只有当全部阻塞项的 `kind` 均为 `'precondition'` 时，才映射为 `FAILED_PRECONDITION`（`400`）。
+3. **幂等 `requestId` 规则**：调用方传入的 `requestId` 不能以 `'$'` 开头（保留给内部版本号键）。同一 `requestId` 以不同载荷重放时，`fire()` 与 `create()` 抛出 `REQUEST_REUSED`（`400`），而 `management.manage()` 抛出 `CONFLICT`（`409`）。
 
-应用自行提供创建、读取和操作接口。操作入口先认证、授权、校验输入，再按记录绑定的定义调用 runtime：
+## 异步副作用与定时触发
 
-```ts
-const actor = { id: String(signedInUserId) };
-const definition = await runtime.boundLifecycle('orders', orderId);
-const result = await runtime.fire(definition, orderId, body.transition, {
-  actor,
-  manual: true,
-  input: body.input,
-  requestId: body.requestId,
-  expect: { version: body.expectVersion },
-});
+### 定义 Effect、租约与 EffectFailure
 
-const view = await runtime.view(definition, orderId, actor);
-return c.json({ data: { ...view, replayed: result.replayed === true } });
-```
-
-其中 `body` 是校验后的输入，用户 ID 来自可信会话。接口还要检查记录范围，分别授权读取、流转和异常处理；恢复接口必须核对执行记录属于当前订单。store 不会自动继承请求的权限策略。具体接入见[认证、权限与数据范围](authorization.md)和[请求校验与错误处理](routes.md)。
-
-同一次操作因网络问题重发时复用 `requestId`，输入变化或新决定使用新标识；重放已成功的操作不会再次流转。`expectVersion` 传入页面读取的并发版本号，过期操作返回 `CONFLICT`，应刷新后重新决定。请求标识用于去重，并发版本号用于防止旧决定覆盖新进度。
-
-## 自动处理、等待与恢复
-
-**自动处理（effect）**是流转提交后要执行的工作。例如进入 `creatingCheckout` 后创建收银台，成功后通过 `checkoutCreated` 进入等待付款；重试耗尽则通过 `checkoutFailed` 进入 `paymentFailed`。
+需要调用外部支付网关、发邮件或执行耗时计算时，用 `defineEffect()` 声明异步副作用并挂到目标状态的 `onEnter`。副作用在事务提交后由调度器异步执行，不阻塞状态流转响应：
 
 ```ts
-import { defineEffect } from '@nocobase/lifecycle';
+import { defineEffect, EffectFailure } from '@nocobase/lifecycle';
 
-const createCheckout = defineEffect<OrderTypes>({
-  name: 'orders.createCheckout',
-  retry: { attempts: 3, backoffMs: 2_000, factor: 2, maxMs: 10_000 },
-  timeoutMs: 10_000,
-  onSuccess: 'checkoutCreated',
-  onFailure: 'checkoutFailed',
+const createPaymentCharge = defineEffect<OrderLifecycleTypes>({
+  name: 'createPaymentCharge',
+  leaseMs: 300_000, // 默认 5 分钟租约
+  retry: { attempts: 3, delayMs: 2_000, factor: 2 },
+  onSuccess: 'confirmPayment',
+  onFailure: 'cancel',
   async run({ record, services }) {
-    if (services.shouldFail(`order-checkout:${record.id}`, record.failCheckouts)) {
-      throw new Error('The payment provider is unavailable (simulated).');
+    if (record.amountCents > 50_000_000) {
+      // EffectFailure 默认 retry: false，立即终止重试并触发 onFailure
+      throw new EffectFailure('AMOUNT_LIMIT_EXCEEDED', '超出单笔支付限额');
     }
-    const session = await services.sandbox.createCheckout({
-      idempotencyKey: `order-checkout:${record.id}:${record.paymentAttempt}`,
-      orderId: String(record.id),
-      amountCents: record.amountCents,
-    });
-    return { paymentSessionId: session.sessionId, checkoutUrl: session.url };
+    const charge = await services.paymentGateway.createCharge(
+      record.id,
+      record.amountCents,
+    );
+    return { paidAmountCents: record.amountCents, chargeId: charge.chargeId };
   },
 });
 ```
 
-`services.sandbox.createCheckout` 是示例的支付沙箱接口，不会发起真实支付。`failCheckouts` 用于模拟失败次数；同一支付轮次的重试复用幂等键，用户再次发起付款时才增加 `paymentAttempt` 并创建新会话。`attempts: 3` 包括首次尝试。
+- **普通 `Error` 与 `EffectFailure` 的关键差异**：抛出普通 `Error` 时，框架按 `retry` 策略退避重试；抛出 `EffectFailure(code, message, { details?, retry? })` 时，**`retry` 默认为 `false`**，适合业务级明确拒付或参数非法，直接落入 `onFailure`（若需重试须显式传入 `{ retry: true }`）。
+- **租约回收**：单次执行默认持有 `300,000` ms（5 分钟）租约。若执行进程异常退出，租约到期后会被周期巡检 `reclaim()` 回收并重新投递。
 
-**等待外部结果**只需保存状态，不占用持续运行的任务。收银台创建成功不代表已付款，支付服务的回调才决定是否到账。下面展示通过回调推进未取消订单的调用，来源验证由回调接收端完成：
+### 待续流转补偿与历史清理
+
+副作用本身的外部调用成功后，框架会立即触发 `onSuccess`（或失败后的 `onFailure`）流转。如果这一步续接流转因短暂锁冲突或数据库抖动未能提交，框架会将其持久化为 `PendingContinuation`，避免重复调用外部接口：
+
+- 周期巡检 `reclaim()` 会自动重试待续流转（默认从 1 分钟起按 2 倍指数退避，上限 1 小时，最多 10 次；超过上限后标记 `continuationAbandonedAt`，管理员仍可通过 `runtime.continueRun(lifecycle, recordId, runId)` 人工恢复）。
+- 运维可使用 `runtime.cancelRun()` 取消排队或执行中的副作用；使用 `runtime.prune({ olderThan, statuses? })` 清理旧运行记录——`statuses` 默认为 `['succeeded', 'cancelled']`，且**绝不会删除仍持有待续流转的记录**。
+
+使用 `@nocobase/lifecycle/jobs` 的 `createLifecycleJobs` 将副作用与巡检接入应用后台任务系统：
 
 ```ts
-import { SYSTEM_ACTOR } from '@nocobase/lifecycle';
+import { createLifecycleJobs } from '@nocobase/lifecycle/jobs';
+import { jobExecutorsToken } from '@nocobase/app-server/jobs';
 
-// After verifying the payment callback, for an order still awaiting payment.
-const definition = await runtime.boundLifecycle('orders', orderId);
-await runtime.fire(definition, orderId, 'paymentSucceeded', {
-  actor: SYSTEM_ACTOR,
-  input: { paymentRef },
-  requestId: `payments:${eventId}`,
+const executors = container.resolve(jobExecutorsToken);
+const lifecycleJobs = createLifecycleJobs({
+  jobs: executors.getJobExecutor('orders-lifecycle'),
+  schedule: executors.getScheduleExecutor('orders-lifecycle'),
+  jobName: 'orders/lifecycle-effect',
+  sweepEveryMs: 60_000, // 默认 60 秒执行一次：reclaim -> runTriggers -> onSweep
+  onSweep: async () => {
+    const cutoff = new Date(Date.now() - 30 * 86_400_000);
+    await runtime.prune({ olderThan: cutoff });
+  },
 });
+
+const runtime = new LifecycleRuntime({ store, dispatcher: lifecycleJobs });
+// 注册全部定义后调用 start()：先注册 Job 再 setup，并执行 runtime.recover()
+await lifecycleJobs.start(runtime);
 ```
 
-`SYSTEM_ACTOR` 不负责验证外部来源，接收端先检查签名和事件格式。同一事件重投使用同一标识；`paymentSucceeded` 允许从 `creatingCheckout` 或 `awaitingPayment` 进入 `paid`，因此也能处理早于收银台创建结果到达的付款。订单已取消时，接收端改用 `paidAfterCancel` 推进到退款。数据库错误和并发冲突仍需重投处理。
+重试退避期间由进程内 `setTimeout` 等待下一次派发；进程若在等待期内重启，已入库的运行记录会在下次启动时由 `recover()` 与 `reclaim()` 自动接管。
 
-**等待超时**通过 trigger 推进。示例默认等待 3 分钟；以下 `orderTriggers` 条目在 `awaitingPayment` 或 `paymentFailed` 停留超时后触发 `expire`，将订单转为 `cancelled`：
+### 定时触发器与 dueAtField
+
+超时取消、逾期升级等基于时间的自动推进通过 `triggers` 声明，由 `runtime.runTriggers()`（默认每批 `batchSize: 100`）按周期扫描执行：
 
 ```ts
-expireUnpaid: {
-  transition: 'expire',
-  when: ['awaitingPayment', 'paymentFailed'],
-  after: ({ paymentWindowMinutes }) => paymentWindowMinutes * 60_000,
-},
+triggers: [
+  {
+    name: 'expireUnpaidOrder',
+    state: 'pending',
+    after: ({ parameters }) => parameters.paymentTimeoutMinutes * 60_000,
+    transition: 'cancel',
+    input: { cancelReason: '支付超时自动取消' },
+  },
+],
 ```
 
-超时检查间隔应短于等待期限，到期记录在检查时被发现。`expire` 保存超时原因并安排关闭收银台；若支付已经发生，只是回调迟到，后续通过 `paidAfterCancel` 自动退款。
+定时触发在两类配置模式下的行为不同：
 
-**失败恢复**先区分外部工作是否已完成：
+- **未启用 `parameterConfiguration`**：`runTriggers()` 仅读取同步参数覆盖（**忽略异步 `parameterProvider`**），按 `changedAtField` 计算到期时间。
+- **已启用 `parameterConfiguration`**：必须在定义中声明 `dueAtField`。记录进入状态时即按该记录冻结的参数快照计算并写入 `dueAtField`，`runTriggers()` 直接走 `(stateField, dueAtField)` 索引批量扫描到期记录。
 
-| 情况 | 处理方式 |
-| --- | --- |
-| 创建收银台暂时失败 | 按策略重试，同一支付轮次复用幂等键 |
-| 创建收银台重试耗尽 | 进入 `paymentFailed`，用户可再次点击 Pay |
-| 退款重试耗尽 | 进入 `refundNeedsAttention`，点击 Retry refund 后重新退款；按订单和付款引用去重 |
-| 其他符合条件的失败执行 | 授权后调用 `runtime.retryRun(runId)`；遇到 `RUN_SETTLED` 不默认强制重跑 |
-| 外部处理已成功，后续流转受阻 | 解除条件后调用 `runtime.continueRun(runId)`，应用已有结果，不重发外部请求 |
-| 应用重启或执行中断 | Jobs 适配器与定时检查恢复符合条件的工作 |
+## 版本演进与参数快照
 
-持久化存储保留待执行工作和已取得的结果；恢复可能再次调用外部服务，因此仍需幂等。保持流程、effect 和任务名称稳定，让新进程识别旧记录；执行错误接入日志，按保留策略清理可删除的记录。
+### 多版本定义与记录绑定
 
-## 版本管理
+业务规则需要不兼容升级（例如新增审核节点或改写流转条件）时，不要原地修改已在线流转的旧定义，而是新增版本定义（如 `order_payment_v2`），并让新旧定义共享同一业务表与 `definitionField`：
 
-流程规则需要调整时，已创建的记录通常仍在途。`@nocobase/lifecycle` 将一条记录永久绑定到创建它的具体定义版本，让新旧版本共享同一张业务表并安全并存，互不干扰。
+- 新建记录自动绑定到最新定义名称（写入 `definitionField`）。
+- 历史在途记录继续按 `definitionField` 绑定的旧版本规则推进，直至流转至终态。
+- 前端与接口通过 `lifecycleDescriptionView()` 或 `lifecycleDescriptionViewAsync()` 获取当前记录所绑定版本的完整元数据与可执行操作。
 
-### 版本标识与记录绑定
+### 参数配置存储与创建幂等
 
-每个流程定义都应显式声明以下标识属性，用于区分不同版本并绑定记录：
-
-| 属性 | 作用 |
-| --- | --- |
-| `name` | 单个具体定义的永久标识。记录、流转历史、effect 执行记录和参数快照均按 `name` 关联，禁止修改 |
-| `key` | 所属业务流程的标识。同一流程的多个版本使用相同的 `key`；插件应使用带命名空间的 `key` 避免冲突 |
-| `version` | `key` 内唯一的正整数版本号。最大版本号仅表示最新定义，不决定新记录默认使用哪个版本 |
-| `collection` | 业务数据表。同一 `key` 的所有版本共享同一张表；新增版本必须显式填写，因为默认取 `name` |
-| `definitionField` | 业务表中保存具体定义 `name` 的可空字符串字段（如 `lifecycleDefinition`）。若一张表承载多个流程，每个流程使用独立字段（如 `approvalDefinition`、`paymentDefinition`） |
-| `versionField` | 记录自身的并发控制计数器（默认 `lifecycleVersion`），与定义版本号 `version` 无关 |
-
-`runtime.create()` 会在创建记录的同一事务中写入 `definitionField`；该字段由 runtime 独占维护，`set`、`accept` 和创建入参均不得修改。之后所有的记录操作（`view()`、`available()`、`can()`、`fire()`、effect 与续执行）都会校验绑定关系，对未绑定或属于其他版本的记录返回 `DEFINITION_MISMATCH`（`lifecycleErrorFields()` 映射为 `400 FAILED_PRECONDITION`，并在 `metadata.bound` 中标明实际绑定），绝不自动回退到最新版本。每个版本的 trigger 也只扫描绑定到自身的记录。
-
-注册定义时，runtime 会校验同一 `key` 下的所有版本是否共享相同的 `collection`、`stateField`、`changedAtField`、`versionField`、`definitionField`（以及启用管理员处置时的 `management.field`）。同一 `key` 存在多个版本时必须声明 `definitionField`；省略 `key`、`version` 或单版本省略 `definitionField` 当前会打印警告，并在下一个次版本变为必填。
-
-### 创建新版本与切换入口
-
-已合并到目标主分支的定义版本视为**冻结**：修改状态、流转条件或目标、守卫、`route`、`validate`、`set`、`accept`、钩子、trigger、effect 行为或参数契约时，应新增一个版本并保留旧版本及其依赖的原始行为。当前开发分支新增、尚未合并的版本可继续原地修改；仅涉及标题、描述或翻译等纯展示元数据的修改也可以原地调整。注意检查被多个版本复用的守卫、effect 和辅助函数，不要在复用处悄悄改变冻结版本的行为。
-
-新增版本时，取当前所有定义及目标主分支历史（包含已删除版本）中该 `key` 的最大 `version` 加 1，并分配从未被已合并定义占用的 `name`。下面摘录 `server/lifecycles/expense-v2.ts`，展示在报销流程 v1 基础上新增 `awaitingAudit` 审计环节并共享同一张业务表：
+超时时长、审批金额阈值或评审人列表经常需要运营调整，但**不希望修改参数影响已在途的旧单据**。此时在定义中声明 `parameterConfiguration`（并在存在 `triggers` 时提供 `dueAtField`），通过 `StoredLifecycleParameters` 绑定参数存储：
 
 ```ts
-export const expenseV2Lifecycle = defineLifecycle<ExpenseV2Types>({
-  name: 'expenses-v2',
-  key: 'expenses',
-  version: 2,
-  definitionField: expenseLifecycle.definitionField,
-  collection: expenseLifecycle.collection,
-  initial: 'draft',
-  states: [
-    'draft', 'awaitingManager', 'awaitingFinance', 'awaitingAudit',
-    'needsInfo', 'approved',
-    { name: 'rejected', final: true },
-    { name: 'paid', final: true },
-  ],
+import { StoredLifecycleParameters } from '@nocobase/lifecycle';
+
+const paramStore = new StoredLifecycleParameters(store);
+runtime.register(orderPaymentV2, {
   parameterConfiguration: {
-    groups: [expenseParameterGroup, expenseTimingGroup, expenseAuditGroup],
+    store: paramStore,
+    scope: (context) => String(context.record?.tenantId ?? 'default'),
   },
-  parameters: {
-    autoApproveLimit: 5000,
-    financeLimit: 50000,
-    escalateAfterMinutes: 3,
-    auditLimit: 20000,
-  },
-  transitions: {
-    // ...新增 audit 与更新 approve 路由，未变动的规则直接复用 v1
-    escalate: expenseLifecycle.transitions.get('escalate')!.definition as never,
-    paid: expenseLifecycle.transitions.get('paid')!.definition as never,
-  },
-  onEnter: {
-    awaitingManager: [notifyApprover as never],
-    awaitingFinance: [notifyApprover as never],
-    awaitingAudit: [notifyApprover as never],
-    approved: [notifyApplicant as never, requestPayment as never],
-  },
-  triggers: { /* ... */ },
-});
-```
-
-在同一个 `LifecycleRuntime` 上同时注册新旧版本（所有应用进程和后台 Worker 均需注册）。创建记录没有“默认走最新版本”的隐式规则：每个创建入口（业务接口、事件订阅、定时任务、导入、批处理或父流程创建子流程）都显式传入要启动的具体定义 `name`。发布时先部署包含新版本定义的进程和 Worker，再切换需要启用新版本的创建入口，并保持数据库变更向后兼容旧版本；回滚只需把创建入口切回旧定义，已经用新版本创建的记录会继续按新版本运行。
-
-### 多版本查询、参数与下线
-
-面向业务记录的路由按流程 `key` 寻址，不把版本写死在 URL 中。接口先用 `runtime.boundLifecycle(key, recordId)` 查出记录绑定的定义（如果已通过 Repository 读出记录，改用 `runtime.recordLifecycle(key, record)`，并确保查询投影与权限策略包含 `definitionField`），再把具体定义名传给 `view()`、`fire()` 等方法。定义描述接口接受可选的 `?definition=<name>`，缺省时描述 `runtime.group(key).latest`。
-
-在多版本共存的业务列表页中，使用 `runtime.groupStates(key)` 获取所有版本状态的并集来渲染筛选器和状态标签；`runtime.groups()` 与 `runtime.group(key)` 用于聚合流程目录。单条记录详情页返回的 `view.lifecycle` 和 `view.definitionVersion` 始终代表该记录绑定的版本，按钮、流程图和历史均按该版本渲染。
-
-**参数配置按具体定义版本独立维护**。当定义声明 `parameterConfiguration` 时，不同版本拥有各自独立的参数契约与配置修订，不隐式共享配置；可在界面上显式从旧版本复制兼容字段作为未保存输入，经目标版本校验后独立保存。`runtime.create()` 在创建记录（包括草稿状态）的同一事务中冻结当前有效参数并写入不可变的实例快照，后续流转、trigger、effect 和恢复始终读取该快照；管理员之后修改配置只影响该版本后续新建的记录，不会改变在途记录的参数或超时截止时间。
-
-在 **Workflow management** 中，同一 `key` 的多个版本在定义列表合并为一行，以最新版本的元数据和全版本执行总数展示；定义详情页顶部提供版本切换器，流程图、执行记录链接与右侧参数面板均随所选版本联动，并明确提示“最新版本仅指最大版本号，新记录仍可能从旧版本启动”。
-
-![工作流定义详情页的版本切换与分版本参数配置](https://static-docs.nocobase.com/v3/core/developing-apps/business-workflows/workflow-version-detail.png)
-
-**版本下线与删除**需在确认没有在途依赖后进行：
-
-- 只要仍有在途记录、历史查看、失败恢复或待续执行任务引用旧版本，就必须保留旧版本定义及其依赖代码。
-- 删除已合并到主分支的版本代码前，需确认所有相关部署环境中该版本不再使用，且没有需要保留、执行、查看或恢复的实例与任务；删除代码时一并清理对应的注册与创建入口，但不删除已合并的数据库迁移和历史数据。
-- 已合并版本的 `name` 和 `key + version` 组合即使在代码删除后也永久保留，不得复用于新定义；删除整条流程后也不得将原 `key` 分配给其他流程。
-
-## 管理员处置在途流程
-
-当在途记录遇到异常阻塞、业务暂停或需要退回指定阶段重新处理时，可以通过 `@nocobase/lifecycle` 内置的管理员处置能力执行挂起、恢复、重置或指定状态重启。这些操作默认关闭，由流程定义显式声明策略，并在事务内记录完整的 `$manage` 审计日志。涉及审批人转交、加签等审批域操作时，仍应使用[审批插件](state-machine.md)及其适配层。
-
-### 策略声明与存储迁移
-
-在 `defineLifecycle()` 中配置 `management` 开启所需命令。下面摘录 `server/lifecycles/ticket.ts` 的工单管理策略：
-
-```ts
-export const ticketLifecycle = defineLifecycle<TicketTypes>({
-  name: 'tickets',
-  key: 'tickets',
-  version: 1,
-  definitionField: 'lifecycleDefinition',
-  collection: LIFECYCLE_EXAMPLE_COLLECTIONS.tickets,
-  initial: 'new',
-  management: {
-    field: 'lifecycleManagement',
-    suspend: true,
-    reset: true,
-    resetWhileActive: true,
-    restartAt: ['new', 'open', 'awaitingCustomer', 'closed'],
-    restartWhileActive: true,
-    canEnter: ({ previous, to }) =>
-      to === 'new' || to === 'closed' || Boolean(previous.assigneeId),
-    set: ({ to }) => ({
-      closedReason: to === 'closed' ? 'administrative' : null,
-      ...(to === 'new' ? { assigneeId: null } : {}),
-    }),
-  },
-  // ...states, parameters, transitions, triggers
-});
-```
-
-使用 Repository 存储时，启用 `management` 需要补充以下数据库迁移（参考示例迁移 `202611190001_lifecycle_example_ticket_management.ts`）：
-
-1. 在业务表中新增可空 JSON 字段 `management.field`（如 `lifecycleManagement`）和可空整型字段 `<field>Revision`（如 `lifecycleManagementRevision`）。已有记录该字段为 `null` 时，runtime 默认视为第 1 轮活跃状态。
-2. 在流转历史表（默认 `lifecycleTransitions`）中新增可空 JSON 字段 `management` 和非空整型字段 `journalRevision`（默认 `0`）。
-3. 将流转历史表的唯一约束从 `(lifecycle, recordId, version)` 替换为 `(lifecycle, recordId, version, journalRevision)`，并保留 `(lifecycle, recordId, requestKey)` 唯一约束。独立的 `journalRevision` 让挂起与恢复在保持业务版本号不变的同时写入各自的审计条目。
-
-> [!NOTE]
-> `management` 属于流程执行行为，同样遵循版本冻结规则。如果在 v2 中新增 `management` 策略并完成表结构迁移，只有绑定到 v2 的记录才能使用这些命令；绑定到 v1 的旧记录仍按 v1 规则运行，不会自动获得 v2 的管理能力。
-
-### 处置命令与在途保护
-
-四类处置命令的前提与运行时效果如下：
-
-| 命令 | 前提条件 | 运行时效果 |
-| --- | --- | --- |
-| `suspend` | 当前处于活跃状态，且 `management.suspend: true` | 保持业务版本号与当前停留（stay）不变；阻塞普通业务流转（返回 `SUSPENDED`），暂停 trigger 超时计时和 effect 派发/续执行 |
-| `resume` | 当前处于挂起状态 | 延续同一次停留，将本次挂起时长计入 `pausedMs` 并顺延 `dueAtField`；在事务内执行 `management.onResume`；提交后恢复排队中的 effect 和已到期的续执行 |
-| `reset` | `management.reset: true`，已挂起或配置了 `resetWhileActive: true`，且通过 `canEnter` | 清除挂起，业务版本号与轮次（`round`）加 1，以定义初始状态开启新一轮 |
-| `restartAt` | 目标在 `management.restartAt` 中，已挂起或配置了 `restartWhileActive: true`，且通过 `canEnter` | 清除挂起，业务版本号与轮次加 1，在指定状态开启新一轮（策略允许时可重入当前状态） |
-
-`reset` 与 `restartAt` 属于**管理重入**：在同一事务内应用 `management.set` 更新业务字段、调用 `management.onReenter` 完成领域清理与重建（如关闭旧待办并创建新待办）、取消排队中的旧 effect 并隔离迟到的续执行（已发往外部系统的调用仍可能完成），最后只派发 `management.onEnter` 中为目标状态显式声明的 effect，并在其上下文中传入本次 `management` 事件。
-
-`management.onResume` 仅在 `resume` 时运行，接收 `previous`、`record`、`suspendedAt`、`now`、`pausedForMs`、`actor`、`event`、`entry`、`services` 和 `tx`。请通过 `tx.handle` 或绑定事务句柄的 `services` 执行领域写入（如同步顺延关联任务期限），不得修改被恢复记录自身的流程托管字段，也不得在钩子内对被恢复记录调用 `tx.fire()`；一旦抛出异常或试图修改托管字段，恢复状态、日志、请求占位与领域写入会一起回滚，调用方可用同一个 `requestId` 重试。
-
-对于不直接触发流转、但要求当前停留仍活跃的领域写入（例如多人审批中尚未推动阶段流转的一次投票），应先解析记录绑定定义，再在事务内调用 `tx.requireActive()` 锁定记录并校验绑定与挂起状态，随后核对目标停留并复用 `tx.handle` 写入：
-
-```ts
-const definition = await runtime.boundLifecycle(key, recordId);
-await runtime.transaction(async (tx) => {
-  const record = await tx.requireActive(definition, recordId);
-  await assertCurrentStay(tx.handle, record, expectedStayId);
-  await writeDomainChange(tx.handle, payload);
-});
-```
-
-如果业务适配层需要在获取实例锁之前先持有自己的领域锁，在 `management.prepare` 中保持相同的加锁顺序。需要判断某次停留是否已退出（包括因 `reset` / `restartAt` 重入而结束）时，可使用 `@nocobase/lifecycle` 导出的 `findStayExit()`。
-
-### 管理接口与界面接入
-
-读取管理面板数据时，调用 `runtime.managementDetails(key, recordId, actor, authorize)`。其中 `actor` 来自可信会话，`authorize` 在服务端校验操作者对具体命令、绑定定义及当前记录数据范围的权限。若定义未启用 `management` 或调用者无任何命令权限，该方法返回 `undefined`；否则返回当前状态、是否挂起、轮次 `round`、不透明版本标识 `version`、可用命令 `actions`、可选目标 `targets`、进行中的工作 `work`（`queued` / `running` / `continuation`）以及 `$manage` 历史 `history`。计算可用命令与目标时，`managementDetails` 会以空 `reason` 调用只读的 `canEnter`。
-
-执行处置命令时，应用暴露独立鉴权的 POST 接口，把前端提交的参数交给 `runtime.suspend()`、`runtime.resume()`、`runtime.reset()` 或 `runtime.restartAt()`。下面摘录 `server/routes/ticket-management.ts` 的核心处理：
-
-```ts
-const actor = { id: signedInUser(context) };
-const authorize: ManagementAuthorization = (request) =>
-  request.actor.id === actor.id && request.lifecycle === 'tickets';
-const options = { ...body, actor, authorize };
-const data =
-  body.command === 'restartAt'
-    ? await runtime.restartAt('tickets', recordId, body.target, options)
-    : await runtime[body.command]('tickets', recordId, options);
-return context.json({ data });
-```
-
-请求必须包含非空 `reason`、`managementDetails` 返回的 `expectedVersion` 和幂等 `requestId`；若需要同时核对审批轮次等二层停留，再传入 `expectCurrent` 回调。运行时会**先执行 `authorize` 再检查幂等重放**：
-
-- 无权限返回 `MANAGEMENT_FORBIDDEN`（`lifecycleErrorFields()` 映射为 `403`）。
-- 同一 `requestId` 在命令、操作者 ID、`expectedVersion`、去空白后的 `reason`（以及 `restartAt` 的 `target`）完全一致时，直接返回首次执行结果，不重复执行 `expectCurrent` 或钩子；若参数不一致，返回 `CONFLICT`（`409`）。
-- 并发变更导致 `expectedVersion` 或 `expectCurrent` 不匹配时返回 `CONFLICT`，界面应刷新详情并让管理员重新确认，再以新的 `requestId` 提交。
-
-界面根据 `managementDetails` 返回的 `actions` 和 `targets` 渲染处置弹窗，要求管理员填写原因并在重置或重启前展示目标状态与影响范围。提交后刷新记录详情、可用业务按钮与管理历史；绘制当前轮次流程图时，可依据 `RecordView.roundStartedVersion` 筛选本轮流转，同时保留完整历史供审计查看。
-
-![工单详情页中的管理员处置弹窗](https://static-docs.nocobase.com/v3/core/developing-apps/business-workflows/workflow-management-dialog.png)
-
-![挂起后展示暂停提示与管理操作历史](https://static-docs.nocobase.com/v3/core/developing-apps/business-workflows/workflow-management-suspended.png)
-
-## 进度与处理记录
-
-页面沿用应用已有的 shadcn 组件，通过 `runtime.view()` 对应的接口取得记录、版本、候选操作和历史。客户端可使用：
-
-```ts
-import { useApiClient } from '@nocobase/app-client';
-import { createLifecycleHook } from '@nocobase/lifecycle/react';
-
-export const useOrderLifecycle = createLifecycleHook({
-  useTransport: useApiClient,
-  basePath: 'lifecycleExample',
 });
 
-// Inside the order detail component:
-const { view, busy, fire } = useOrderLifecycle('orders', orderId);
+// 使用 requestId 创建记录，网络重试时返回同一条记录且不重复写入历史
+const created = await runtime.create(
+  'order_payment_v2',
+  { amountCents: 19_900 },
+  { actor: { id: userId }, requestId: idempotencyKey },
+);
 ```
 
-此配置要求应用在 API 前缀下实现 `GET /lifecycleExample/orders/lifecycle`、`GET /lifecycleExample/orders/:id` 和 `POST /lifecycleExample/orders/:id/fire`，以 `{ data }` 返回结果；Hook 不会生成接口。
+记录创建时会冻结一份参数版本快照，同时 `lifecycleCreationRequests` 表确保同一 `requestId` 即使因超时重发也只会创建一次。
 
-服务端按用户权限过滤或标记 `view.available`，页面根据 `allowed`、`blockers` 展示按钮及原因，提交时使用 `busy`。例如 **Pay** 调用 `fire('checkout')`，**Retry refund** 调用 `fire('retryRefund')`；字段错误显示在表单旁，版本冲突提示刷新。接口仍需再次授权。
+## 管理员在途处置与实时联动
 
-详情页分别显示当前阶段、流转时间线和自动处理结果，包括尝试次数、错误及待继续的流转。Hook 默认定时刷新，便于看到外部结果。系统设置中的 **Workflow management** 集中提供按流程分组的定义版本、执行列表与执行详情，并限制重试、继续和管理处置权限。
+### 策略声明、暂停恢复与重置重入
 
-流程图复用模板或 UI Library 的 `LifecycleDiagram`，传入定义、当前状态和实际历史。图形用于查看，不提供可视化流程设计；点击图形不能绕过操作接口推进流程。
+对运行中出现异常或外部阻塞的记录，可在定义中声明 `management` 策略，开放受权限控制的四类在途操作：
 
-![订单支付工作流](https://static-docs.nocobase.com/20261108090920.png)
+- `suspend` / `resume`：暂停在途记录推进，恢复时若声明了 `onResume` 钩子，钩子内禁止调用 `tx.fire()`，且抛出异常会回滚恢复操作。
+- `reset` / `restartAt`：将记录重置到初始状态或指定中间状态，并通过 `onReenter` 钩子执行清理或重建子流程。
 
-## 示例与验证
+查询审计与监听变动时需注意两项实现细节：
 
-在示例项目中打开 **Order payment**，新建订单后点击 **Pay**，再在 **Payment provider (sandbox)** 中模拟付款或拒付。**Demo options** 可设置收银台或退款故意失败的次数；**Hold the webhook** 暂存回调，**Deliver** 投递，**Deliver again** 重投。
+1. **`runtime.history()` 自动过滤 `$manage` 记录**：常规业务时间线仅返回业务流转；管理员在途操作日志需通过 `runtime.managementDetails(lifecycle, recordId).history` 读取。
+2. **行锁空更新触发仓库变异事件**：引擎内部 `lockInstance` 会执行一次不改业务字段的空 `UPDATE` 以在事务内锁定记录，这会触发 `@nocobase/db` 的 `onRepositoryMutation` `updated` 事件（见 [事件与生命周期钩子](../database/events.md)）。业务监听器应比对关键字段是否真实变化后再触发下游逻辑。
 
-| 操作 | 应观察到的结果 |
-| --- | --- |
-| 发起付款，在沙箱付款后点击 Ship | 等待付款 → 已付款 → 已发货 |
-| 将收银台失败次数设为 2，再发起付款 | 第三次尝试成功，进入等待付款 |
-| 等待付款超过期限 | 超时关闭，订单进入已取消 |
-| 暂存付款回调，取消订单后再投递 | 已取消 → 退款中 → 已退款 |
-| 将退款失败次数设为 3，付款后退款 | 进入退款待处理；点击 Retry refund 后可完成退款 |
-| 重复投递同一支付回调 | 显示 Replayed，不重复推进订单 |
+### 变更事件与客户端 Hook 接入
 
-验证版本管理与管理员处置时，可结合示例项目中的 **Workflow management**（报销流程 `expenses` / `expenses-v2`）与 **Help desk**（工单 `tickets`）：
+`LifecycleRuntime` 提供进程内尽力而为事件监听：`runtime.on('completed' | 'entered' | 'announce', listener)` 以及 `runtime.onChange(filter, listener)`。在单进程或多实例应用中，推荐将 `runtime.onChange()` 桥接到 [实时通信](realtime.md) 主题，让前端页面在状态推进后立即刷新，而不必只依赖轮询。
 
-- 在 **Workflow management** 中打开 **Expense approval**，切换 Version 1 与 Version 2，确认流程图和参数设置随版本独立展示；创建新报销单后确认执行记录绑定到对应版本，且旧版本记录仍按 v1 流转。
-- 在 **Help desk** 中以管理员身份打开工单详情，点击 **Manage lifecycle** 执行 **Suspend** 并填写原因，确认界面显示 `Suspended` 标识、业务按钮停用并记录管理历史；再依次验证 **Resume** 恢复停留与计时，以及 **Reset** / **Restart at** 开启新轮次并记录目标状态变化。
+客户端集成通过 `@nocobase/lifecycle/react` 实现：
 
-支付、退款和回调均由示例沙箱模拟，不涉及真实资金；工单示例中的管理员权限覆盖整个演示工单台，接入业务应用时应替换为记录级数据范围授权。权限边界、`tx.requireActive()` 并发保护、幂等重放、事务回滚和重启恢复仍需应用集成测试，见[测试](../testing.md)。
+- 服务端插件按约定提供接口：`GET <basePath>/<lifecycle>/lifecycle`、`GET .../:id`、`POST .../:id/fire`、`POST .../:id/effectRuns/:runId/{retry,continue,cancel}`。
+- 前端使用 `createLifecycleClient`、`useLifecycle`（默认轮询间隔 `refreshMs: 4_000` ms，可与实时刷新配合调大或关闭）和 `createLifecycleHook` 驱动操作按钮与错误展示。
+- 流程图渲染可直接复用默认模板提供的 `#components/lifecycle-diagram` 组件（支持 `presentation="process"` 与 `configuration` 视图，用户端功能说明见 [生命周期管理](../../../manual/foundation/lifecycles.md)）。
 
-实现对照：[订单流程与 effects][order-source]、[报销多版本定义][expense-v2-source]、[工单管理接口][ticket-management-source]、[回调接收][webhook-source]、[版本设计说明][version-design]、[在途处置设计说明][management-design]、[恢复测试][recovery-tests]、[管理处置测试][management-tests]。
+## 专业版多流程协调
 
-[storage]: https://github.com/nocobase/nocobase/blob/e6f2e330f552d67b9865d29e9b1ac02466ad42a3/packages/libs/lifecycle/docs/design.md#storage
-[version-design]: https://github.com/nocobase/nocobase/blob/e6f2e330f552d67b9865d29e9b1ac02466ad42a3/packages/libs/lifecycle/docs/design.md#versions-of-a-process
-[management-design]: https://github.com/nocobase/nocobase/blob/e6f2e330f552d67b9865d29e9b1ac02466ad42a3/packages/libs/lifecycle/docs/design.md#managing-a-running-instance
-[order-source]: https://github.com/nocobase/nocobase/tree/e6f2e330f552d67b9865d29e9b1ac02466ad42a3/packages/examples/app-plugin-lifecycle-example/server/lifecycles
-[expense-v2-source]: https://github.com/nocobase/nocobase/blob/e6f2e330f552d67b9865d29e9b1ac02466ad42a3/packages/examples/app-plugin-lifecycle-example/server/lifecycles/expense-v2.ts
-[ticket-management-source]: https://github.com/nocobase/nocobase/blob/e6f2e330f552d67b9865d29e9b1ac02466ad42a3/packages/examples/app-plugin-lifecycle-example/server/routes/ticket-management.ts
-[webhook-source]: https://github.com/nocobase/nocobase/blob/e6f2e330f552d67b9865d29e9b1ac02466ad42a3/packages/examples/app-plugin-lifecycle-example/server/webhooks/receiver.ts
-[recovery-tests]: https://github.com/nocobase/nocobase/blob/e6f2e330f552d67b9865d29e9b1ac02466ad42a3/packages/libs/lifecycle/tests/pending-continuation.test.ts
-[management-tests]: https://github.com/nocobase/nocobase/blob/e6f2e330f552d67b9865d29e9b1ac02466ad42a3/packages/libs/lifecycle/tests/management.test.ts
+当父记录在某个等待状态需要派生多个子流程（例如主订单进入 `fulfilling` 后同时派发仓库拣货子单与风控复核子单），并在子流程汇总达标后自动推进父记录时，使用专业版插件 **`@nocobase/app-plugin-lifecycle-coordination`**（`edition: "pro"`，`pluginPolicy: "preinstall-only"`）。
+
+该插件为纯服务端插件，自带 `lifecycleCoordinations` 表迁移，导出 `LifecycleCoordinator`、`CoordinationConflict`、`COORDINATION_COLLECTION` 与 `createRepositoryCoordinationStorage`：
+
+- **等待状态与子记录绑定**：在父生命周期中使用 `LifecycleCoordinator.waitingState(resolveCoordinator, stateName, key, planner)` 声明等待态，计划中必须使用子流程的精确定义名；子记录需预留 JSON 字段 `coordination` 存放父子绑定信息，最大嵌套深度为 `16` 层。
+- **保护汇总结论流转**：父流程的汇总出口流转必须声明 `manual: false`，并在注册定义后调用 `coordinator.protect(parentLifecycle, ['allFulfilled', 'fulfillmentFailed'])`。插件通过 `AsyncLocalStorage` 发放一次性通行令牌，禁止业务接口或人工绕过协调器直接触发结论流转。
+- **汇聚策略与剩余分支处置**：支持简单的 `required` 成功阈值，或通过 `coordinator.registerStrategy({ name, version, ... })` 注册带版本号的自定义汇聚策略。子流程到达终态时在终态钩子调用 `coordinator.complete()`，父流程在事务提交后完成结算；未结束的剩余子分支按 `remaining: 'retain' | 'cancel'` 保留或自动取消（取消失败时按 `1s` 至 `5m` 退避重试）。
+- **重入、恢复与冲突重试**：若父流程在 `management` 中开放了 `reset` 或 `restartAt`，**必须**将 `waitingState.onReenter` 接入 `management.onReenter`，否则 `protect()` 启动即报错。宿主应用须在启动阶段及 `createLifecycleJobs` 的 `onSweep` 回调中调用 `coordinator.recover()`；涉及协调账本的业务事务应通过 `coordinator.transaction()` 包裹，自动对乐观锁冲突与数据库死锁重试最多 `5` 次。
+
+## 验证与测试
+
+`@nocobase/lifecycle/testing` 内置内存存储、虚拟时钟与进程内同步派发器，无需真实数据库或队列即可完整测试流转守卫、副作用失败重试、退避计时与超时触发：
+
+```ts
+import { describe, expect, it } from 'vitest';
+import { createLifecycleTestKit } from '@nocobase/lifecycle/testing';
+
+describe('order payment lifecycle', () => {
+  it('retries failed payment charge and expires unpaid orders', async () => {
+    const kit = createLifecycleTestKit(orderPaymentV1, {
+      now: '2026-06-01T00:00:00Z',
+      services: {
+        paymentGateway: {
+          createCharge: async (orderId) => ({ chargeId: `chg_${orderId}` }),
+        },
+      },
+      parameters: { paymentTimeoutMinutes: 15 },
+    });
+
+    // 通过 start() 走完整创建路径并绑定版本
+    const order = await kit.start({ amountCents: 12_000 }, { actor: 'customer-1' });
+
+    // 模拟前 1 次外部支付调用抛错，验证退避重试
+    kit.failEffect('createPaymentCharge', { times: 1 });
+    await kit.fire(order, 'startPayment', {}, { actor: 'customer-1' });
+
+    // 推进虚拟时钟并执行到期重试
+    kit.advance({ seconds: 5 });
+    expect(await kit.runDue()).toBe(1);
+    expect(kit.get(order).status).toBe('paid');
+
+    // 验证超时触发器
+    const unpaid = await kit.start({ amountCents: 8_000 }, { actor: 'customer-2' });
+    kit.advance({ minutes: 16 });
+    expect(await kit.runTriggers()).toBe(1);
+    expect(kit.get(unpaid).status).toBe('cancelled');
+  });
+});
+```

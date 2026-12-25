@@ -1,23 +1,24 @@
 ---
 title: HTTP API 規約
-metaDescription: "NocoBase 3 の公開インポート入口、HTTP API の URL とエンベロープ規約、エラーコード対応、Zod 検証、OpenAPI の describeRoute 宣言、資格情報のスコープ制御、Idempotency-Key、主要ランタイム API をまとめたリファレンスです。"
+metaDescription: "NocoBase 3 の公開インポート入口、HTTP API の URL とエンベロープ規約、エラーコード対応、Zod 検証、OpenAPI の describeRoute 宣言、資格情報のスコープ制御、Idempotency-Key、クライアントリクエスト、サーバー HTTP と設定の API をまとめたリファレンスです。"
 ---
 
-このページでは、NocoBase 3 の HTTP API 設計規約と、サービスコンテナ、HTTP、設定、データベースに関する代表的な公開ランタイム API をまとめています。完全なシグネチャやオーバーロードはインストール済みの型定義を確認してください。仕組みの解説は [フレームワーク概要とランタイム](../framework/startup-lifecycle.md) と [データベースエンジン](../app/database/repositories.md)、アプリ開発の手順は [HTTP ルートと API](../app/server/routes.md) と [リクエスト検証とエラー処理](../app/server/routes.md) を参照してください。
+このページでは、NocoBase 3 の HTTP API 設計規約と、HTTP、クライアントリクエスト、設定に関する代表的な公開ランタイム API をまとめています。完全なシグネチャやオーバーロードはインストール済みの型定義を確認してください。ランタイムの仕組みは [起動ライフサイクル](../framework/startup-lifecycle.md)、ルーティングと検証の手順は [ルート](../app/server/routes.md)、データ照会と Repository の契約は [Repository によるデータ読み書き](../app/database/repositories.md) を参照してください。
 
 ## 公開インポート入口
 
 | 入口 | 主なエクスポート | 用途 |
 | --- | --- | --- |
-| `@nocobase/app-client` | `createApp`, `defineClientPlugin`, `defineAppRoutes`, `useService`, `useApiClient`, `useSubmission` | クライアントの組み立て、ルート、サービス、リクエスト、重複送信防止 |
-| `@nocobase/app-server` | `defineServerPlugin`, `defineServerPlugins` | サーバープラグイン宣言 |
+| `@nocobase/app-client` | `createApp`, `useService`, `useApiClient`, `useSubmission`, `useToaster`, `ApiClientError` | クライアントの組み立て、サービス解決、API リクエスト、重複送信防止、トースト通知 |
+| `@nocobase/app-client/plugins` | `defineClientPlugin`, `defineClientPlugins`, `defineAppRoutes`, `defineSystemSettingsRoutes`, `definePersonalSettingsRoutes`, `pageAccess`, `actionAccess` | クライアントプラグイン宣言、アプリおよび設定ルート、ページとアクションの権限ヘルパー |
+| `@nocobase/app-server/plugins` | `defineServerPlugin`, `defineServerPlugins` | サーバープラグイン宣言 |
 | `@nocobase/app-server/router` | `defineApiRoutes`, `defineRepositoryApiRoutes`, `defineRootRoutes`, `defineHttpMiddleware`, `describeRoute`, `cliRoute`, `apiValidator`, `ApiError`, `apiErrorHandler`, `dataResponse`, `listResponse`, `emptyResponse`, `apiErrorResponse`, `apiErrorResponses`, `executeIdempotentMutation`, `apiDocsToken`, `cliToken` | HTTP エンドポイント、検証、エラー、OpenAPI 宣言、CLI ヒント、冪等な書き込み |
 | `@nocobase/app-server/config` | `defineAppConfig`, `defaultAppConfigs`, `envString`, `envInteger`, `envBoolean`, `envStrings` | サーバー設定セクションと環境変数マッピング |
 | `@nocobase/service-provider` | `ServiceProvider`, `ServiceContainer`, `createServiceToken` | クライアントおよびサーバーのサービスコンテナとライフサイクル |
 | `@nocobase/api-client` | `createApiClient`, `ApiClientError` | 独立した Fetch ベースの HTTP およびリモート Repository クライアント |
 | `@nocobase/db` | `createDatabaseManager`, `databaseManagerToken`, `isUniqueConstraintViolation`, `repositoryErrorStatuses` | データベース管理、Repository、エラー分類 |
 
-ソースディレクトリと npm パッケージのエクスポート入口は異なる場合があります。必ず `package.json` に宣言された公開入口からインポートし、依存パッケージ内部の `src/` やビルド生成物を直接インポートしないでください。各パッケージの役割は [コアパッケージと公式プラグイン一覧](packages-and-plugins.md) を参照してください。
+ソースディレクトリと npm パッケージのエクスポート入口は異なる場合があります。必ず `package.json` に宣言された公開入口からインポートし、依存パッケージ内部の `src/` やビルド生成物を直接インポートしないでください。各パッケージの役割は [コアパッケージとプラグイン一覧](packages-and-plugins.md) を参照してください。
 
 ## HTTP API 設計と URL 規約
 
@@ -179,7 +180,7 @@ router.post(
   - `GET <APP_BASE_PATH>/api/swagger/docs` が Swagger UI を提供します（`@nocobase/app-server` 同梱、外部 CDN なし）。
   - アクセスは `apiDocsToken` のチェックで保護されます（ログイン済みセッションまたは `x-api-key` ヘッダー）。未認証は `401 API_DOCS_UNAUTHENTICATED`、アクセスチェック未登録のアプリでは `404 ROUTE_NOT_FOUND` を返します。
   - `pnpm nocobase openapi check` でルート宣言、スキーマ、エージェント読み取り規約を検証でき、`pnpm nocobase openapi export --output openapi.json` でオフライン出力できます。
-- **CLI ヒント（`cliRoute()`）:** `GET <APP_BASE_PATH>/api/cli/manifest` に公開する業務コマンドの定義を調整します（`command`、`args`、`flags`、`bodyFile`、`columns`、`confirm`、`action`、`requiresAll`、`requiresAny`、除外する場合は `cliRoute(false)`）。詳細は [アプリ CLI クライアント](../app/cli/app-cli.md) を参照してください。
+- **CLI ヒント（`cliRoute()`）:** `GET <APP_BASE_PATH>/api/cli/manifest` に公開する業務コマンドの定義を調整します（`command`、`args`、`flags`、`bodyFile`、`columns`、`confirm`、`action`、`requiresAll`、`requiresAny`、除外する場合は `cliRoute(false)`）。詳細は [アプリ専用 CLI](../app/cli/app-cli.md) を参照してください。
 
 ## 資格情報のスコープ制御（`scopedKeys`、`humanOnly`）と `Idempotency-Key`
 
@@ -193,7 +194,7 @@ router.post(
   ```
 
   書き込み系エンドポイント（`POST`、`PATCH`、`PUT`、`DELETE`）は既定でエージェント資格情報に対して閉じたままとします（`403 CREDENTIAL_NOT_ACCEPTED`）。意図的にエージェントへ公開しないアプリ所有の `GET` ルート（非表示の `GET` を含む）には、`describeRoute()` に空でない `'x-agent-read-opt-out'` 理由を記載します。`pnpm nocobase openapi check` が全アプリ所有 `GET` ルートの宣言を検査します。
-- **`humanOnly`:** `@nocobase/authorization` のアクション定義にローカライズ済みの `humanOnly` 理由を指定すると、すべての API キー（「自分と同じ」キーを含む）と組み込みエージェントが拒否され、人間のログインセッションが必須になります。アカウント作成、ロール割り当て、資格情報変更などの重要操作に使用してください。詳細は [認証、権限、データ範囲](../app/server/authorization.md) を参照してください。
+- **`humanOnly`:** `@nocobase/authorization` のアクション定義にローカライズ済みの `humanOnly` 理由を指定すると、すべての API キー（「自分と同じ」キーを含む）と組み込みエージェントが拒否され、人間のログインセッションが必須になります。アカウント作成、ロール割り当て、資格情報変更などの重要操作に使用してください。詳細は [認可](../app/server/authorization.md) を参照してください。
 
 ### `Idempotency-Key` と重複送信防止
 
@@ -203,41 +204,6 @@ router.post(
 - **クライアント側:** `@nocobase/app-client` の `useSubmission({ scope })` を使い、ボタンクリック、Enter 送信、再試行で同じ操作キーとリクエストの SHA-256 ダイジェストを共有します。複数ステップの書き込みでは `deriveSubmissionKey(groupKey, stepLabel)` を使用します。
 - **サーバー側:** レシートは同一マネージド接続の内部テーブル `mutationReceipts` にトランザクション単位で保存されます。再送時は現在の認証、権限、結果の可視性を再検証したうえで元のレスポンスに `Idempotency-Replayed: true` を付けて返します。副作用を伴うカスタム HTTP ルートには `@nocobase/app-server/router` の `executeIdempotentMutation()` を使用します。
 - **主な冪等性エラーコード:** `OPERATION_EXPIRED`（再試行期限切れ）、`OPERATION_CONFLICT`（同じキーで入力内容が変化）、`REPLAY_FORBIDDEN`（再送時に権限や可視性が変化）、`IDEMPOTENCY_UNAVAILABLE`（レシート機構が未統合）。
-
-## サービスコンテナと依存性注入
-
-クライアントとサーバーは同じサービスコンテナの概念を使い、それぞれのランタイムで独立したインスタンスを持ちます。
-
-| API | 役割と戻り値 |
-| --- | --- |
-| `createServiceToken<T>(name)` | 型付きのサービス識別子を作成 |
-| `container.instance(token, value)` | 既存インスタンスを登録（戻り値 `void`） |
-| `container.singleton(token, factory)` | 同期ファクトリーを登録し、初回解決時に生成してキャッシュ |
-| `container.resolve(token)` | サービスを取得。未登録または循環依存では例外を送出 |
-| `container.has(token)` | トークンが登録済みか確認 |
-| `container.resolveIfCreated(token)` | 生成済みインスタンスのみ取得（未生成なら `undefined`） |
-| `ServiceProvider.register()` | サービスを同期登録 |
-| `boot()`, `start()`, `ready()`, `shutdown()` | 非同期のプロバイダーライフサイクルフック |
-
-```ts
-import { createServiceToken, ServiceContainer } from '@nocobase/service-provider';
-
-interface GreetingService {
-  greet(name: string): string;
-}
-
-const greetingToken = createServiceToken<GreetingService>('example.greeting');
-const services = new ServiceContainer();
-services.singleton(greetingToken, () => ({
-  greet: (name) => `Hello, ${name}`,
-}));
-
-const message = services.resolve(greetingToken).greet('NocoBase');
-```
-
-同じトークンを 1 つのコンテナへ二重登録はできません。同じ文字列で新しくトークンを作っても同一識別子にはならないため、利用側はプロバイダーがエクスポートしたトークンをインポートします。シングルトンファクトリーは同期関数とし、非同期初期化はライフサイクルフックで行います。
-
-アプリ内では React コンポーネントから `useService(token)`、サーバー側では `app.container.resolve(token)` で解決します。React Provider はコンポーネントツリーのコンテキストを担い、`ServiceProvider` とは別物です。詳細は [サービスコンテナ](../framework/dependency-injection.md) を参照してください。
 
 ## クライアントリクエスト
 
@@ -274,7 +240,7 @@ export async function loadAnnouncements(api: ApiClient) {
 | API | 用途 |
 | --- | --- |
 | `defineApiRoutes(createRouter)` | `/api` 配下に Hono ルートを宣言 |
-| [`defineRepositoryApiRoutes({ repositories, principal? })`](http-api.md) | 対象の Collection、操作、ポリシーを明示した Repository エンドポイントを宣言 |
+| [`defineRepositoryApiRoutes({ repositories, principal? })`](../app/server/routes.md) | 対象の Collection、操作、ポリシーを明示した Repository エンドポイントを宣言 |
 | `defineRootRoutes(createRouter)` | アプリルート配下（`/api` 外）のルートを宣言 |
 | `defineHttpMiddleware({ name, register })` | 名前付き HTTP ミドルウェアを登録 |
 | `defineAppConfig({ defaults, env, fields, writable, apply, public, validate })` | サーバー設定セクション、メタデータ、ルールを定義 |
@@ -283,51 +249,13 @@ export async function loadAnnouncements(api: ApiClient) {
 | `config.update(changes, options)` | 書き込み可能なランタイム設定をアクティブなストアへ保存 |
 | `config.reload()` | 設定ソースを再読み込み |
 
-詳細は [HTTP と Repository ルート](http-api.md)、[プラグインのサーバー API](../plugins/extensions/server.md)、[設定リファレンス](configuration.md) を参照してください。
+詳細は [ルート](../app/server/routes.md)、[Repository によるデータ読み書き](../app/database/repositories.md)、[サーバー拡張](../plugins/extensions/server.md)、[設定リファレンス](configuration.md) を参照してください。
 
-## データベース管理と Repository 規約
+## 関連ドキュメント
 
-アプリ内ではサーバーコンテナから `databaseManagerToken` を解決します。独立ツールやテストの場合に限り `DatabaseManager` を直接作成して破棄してください。
-
-| API | 戻り値 / 用途 |
-| --- | --- |
-| `createDatabaseManager(config)` | データベースマネージャーを作成 |
-| `db.connection(name?)` | 接続を取得（既定は `database.default`） |
-| `db.connect(name?)` | 非同期で接続し接続オブジェクトを返す |
-| `db.builder(name?)` | `CollectionBuilder` を取得（`db.builder()` はメソッド、`connection.builder` はプロパティ） |
-| `db.query(name?)` | `QueryAdapter` を取得 |
-| `db.collections(name?)` | Collection の検出と診断を取得 |
-| `db.repository(collection, connection?)` | 論理 Collection に対する `Repository` を取得 |
-| `db.transaction(callback, name?)` | トランザクション接続上でコールバックを実行し結果を返す |
-| `db.destroy()` | データベースリソースを解放 |
-
-### Repository の戻り値
-
-| メソッド | 戻り値 / 主な挙動 |
-| --- | --- |
-| `findMany(options?)` | 遅延評価される `RepositoryQuery`。配列として `await` または非同期反復（混在および再消費不可） |
-| `findOne(options)` | 1 件のレコードまたは `undefined`。条件の一意性は保証しない |
-| `count(options?)`, `exists(options?)` | 件数取得または存在確認 |
-| `createOne({ values, ... })` | 単一作成結果。`.record` を参照 |
-| `updateOne({ filter, values, ... })` | 単一更新結果。対象不在や複数一致はエラー |
-| `upsertOne({ filter, create, update, ... })` | 単一作成または更新結果。一意に特定できるフィルターが必要 |
-| `deleteOne({ filter, ... })` | 単一削除結果。レコード返却が必要なら `select` を指定 |
-| `createMany`, `updateMany`, `deleteMany` | 一括結果（件数および任意のレコード）。一括更新と削除にはフィルターまたは明示的な `all: true` が必要 |
-
-トランザクション内では、コールバックに渡されるトランザクション接続から Repository を取得してください（`connection.repository(...)`）。外側の接続から得た Repository は自動的にはトランザクションに参加しません。また、Repository は現在の HTTP ユーザーを推測しないため、必ず認可からポリシーを生成して `.withPolicy(policy)` を適用してください。詳細は [データ照会と Repository](../app/database/repositories.md) を参照してください。
-
-## `@nocobase/db` の詳細リファレンス
-
-- [Database API 目次](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/README.md)
-- [公開エクスポート一覧](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/exports.md)
-- [DatabaseManager](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/database-manager.md)
-- [接続と方言の契約](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/connection.md)
-- [マイグレーションとシード](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/migration-and-seed.md)
-- [Collection、フィールド、リレーション、メタデータ](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/collection-and-schema.md)
-- [クエリ（Query）](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/query.md)
-- [Repository](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/repository.md)
-- [権限ポリシー](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/permissions.md)
-- [トランザクション](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/transactions.md)
-- [エラーと値変換](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/errors-and-values.md)
-- [データベースイベント](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/events.md)
-- [テストツール](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/testing.md)
+- [ルート](../app/server/routes.md): サーバー側のカスタムルート、ミドルウェア、Repository エンドポイントの開発手順。
+- [API リクエスト](../app/client/api-requests.md): `useApiClient()`、TanStack Query、`useSubmission()` を使ったクライアントリクエストと重複送信防止。
+- [依存性注入コンテナ](../framework/dependency-injection.md): `ServiceContainer`、`ServiceProvider` のライフサイクル、クライアントおよびサーバーの DI 仕組み。
+- [サービストークン一覧](service-tokens.md): フレームワークおよび組み込みプラグインの公開サービストークン索引。
+- [Repository によるデータ読み書き](../app/database/repositories.md): `databaseManagerToken`、Repository のクエリ、書き込み、トランザクション、権限ポリシー。
+- [CLI リファレンス](cli.md): `openapi check` や `openapi export` を含む `pnpm nocobase` コマンド一覧。

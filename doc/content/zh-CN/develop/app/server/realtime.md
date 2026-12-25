@@ -1,206 +1,335 @@
 ---
 title: 实时通信
-metaDescription: 在 NocoBase 3 应用中使用 @nocobase/realtime 和 useRealtimeRefresh 推送页面实时刷新信号，并使用 @nocobase/message-broker 实现事务发件箱事件发布与收件箱幂等消费。
+metaDescription: "在 NocoBase 3 服务端通过 @nocobase/realtime、realtimeServiceToken 与 WebSocket 升级推送轻量实时失效信号，并在企业版中通过 Redis Pub/Sub 实现跨实例广播与 resync 恢复。"
 ---
 
-NocoBase 3 在应用开发中将两类消息需求清晰区分：
+`@nocobase/realtime` 通过 WebSocket 向已订阅的浏览器页面推送轻量、临时性的失效通知或可替换快照，驱动前端经由已鉴权 API 重新拉取最新数据。
 
-- **前端页面实时刷新（`@nocobase/realtime`）**：通过 WebSocket 向已订阅的浏览器页面推送轻量级、临时性的失效通知，驱动页面经由授权接口刷新最新数据。
-- **事务性业务事件与消息代理（`@nocobase/message-broker`）**：与数据库业务事务原子绑定的可靠领域事件与异步命令（事务发件箱 Outbox），并支持多个独立订阅方幂等消费（事务收件箱 Inbox）。
+如果业务需要与数据库事务原子绑定的持久化领域事件和幂等消费，使用 [消息代理](message-broker.md)；单次异步任务或周期调度使用 [后台任务](jobs.md) 或 [队列](queues.md)。
 
-WebSocket 升级握手、反向代理配置与底层传输协议适配，见[实时通信与 WebSocket](realtime.md)。
+## 服务端架构与消息边界
 
-## 选择 realtime、message-broker、jobs 还是 queue
+当 `Application` 构造参数省略 `options.websocket` 时，框架自动完成三项装配：
 
-| 业务需求 | 推荐方案 | 核心语义 |
-| --- | --- | --- |
-| 数据变更后刷新打开的浏览器页面 | `@nocobase/realtime` | 基于 WebSocket 的临时失效通知；断线不补发；前端重新调用带权限校验的 HTTP 接口 |
-| 仅在业务事务提交后才对外发布事件 | `@nocobase/message-broker` | `publish(message, { transaction })` 在业务事务内写入发件箱表，中继器至少投递一次 |
-| 多个模块各自独立、幂等地响应同一事件 | `@nocobase/message-broker` | 每个订阅独立确认结算；`inbox: true` 在处理事务中记录 `(subscription, messageId)` |
-| 执行单一后台任务或定时作业 | `@nocobase/jobs` | 每次 `JobExecutor.addJob()` 运行一个 Job 类，不含事务发件箱与任务 ID 去重 |
-| 需要延迟、优先级、限速或取消运行中任务 | `@nocobase/queue` | 队列任务统一驱动其全部处理器，支持延迟、优先级、限流与取消 |
+1. 注册 `RealtimeProvider`（提供 `realtimeServiceToken` 与 `realtimeBrokerRegistryToken`，默认内置 `inMemory` Broker）。
+2. 注册默认 WebSocket 升级路由 `/ws`（将连接交给 `RealtimeService` 处理）。
+3. 注册 `webSocketRegistryToken`（`@nocobase/app-server/application`），允许其他服务或插件在自定义路径上挂载独立 WebSocket 处理器。
 
-后台作业与任务队列的详细用法见[后台任务与队列](jobs.md)和[后台队列与工作线程](jobs.md)。
+一旦在 `Application` 中显式传入自定义 `options.websocket`，上述三项自动装配会整体关闭，由应用自行接管升级与实时服务。
 
-## 使用 `@nocobase/realtime` 推送实时页面更新
+`@nocobase/realtime` 的核心边界是**服务端单向推送、尽力而为、非持久化**：
 
-服务端应用通过 `@nocobase/app-server/realtime` 的 `realtimeServiceToken` 共享实时服务，前端组件复用客户端运行时维护的统一连接。
+- 客户端只能发送订阅与退订控制帧，直接发送 `publish` 会被协议层拒绝（`PUBLISH_FORBIDDEN`）。
+- 服务端只推送轻量变更信号（例如记录 ID 或版本号），避免在实时载荷里携带敏感字段或完整业务聚合体；客户端收到信号后通过标准授权接口拉取最新数据。
+- `subscriptionCount(topic)` 仅反映**当前进程**的本地订阅数，绝不能用来在多实例部署中决定是否跳过发布。
 
-### 声明主题与权限边界
+## 声明主题与权限校验
 
-在服务端 Provider 的 `boot()` 中声明本模块负责的主题，保存返回的主题句柄，并在 `shutdown()` 中调用 `handle.close()` 释放。应用与插件共享命名空间时需避免主题名冲突；未声明的未知主题会被直接拒绝。
+从 `@nocobase/app-server/realtime` 解析 `realtimeServiceToken`，在服务启动时声明静态主题或参数化主题族。未预先声明的主题无法被客户端订阅。
+
+### defineTopic 与主题命名规则
+
+所有主题名必须严格匹配正则 `/^[a-z][a-z0-9:-]{0,127}$/`，即以小写字母开头、总长度不超过 128 字符，且只包含小写 ASCII 字母、数字、冒号 `:` 与连字符 `-`。大写字母（如驼峰命名 `orderDetails`）和下划线都会在声明或订阅时直接抛出 `INVALID_TOPIC`。
+
+`defineTopic(topic, options)` 支持两种受众模式：
+
+- `audience: 'public'`：广播主题，返回句柄暴露 `publish(payload)`，向该主题下所有通过鉴权的订阅者投递。
+- `audience: 'user'`：按用户定向主题，强制要求连接具备已认证主体，返回句柄暴露 `publishFor(userId, payload)`，仅投递给目标 `userId` 的订阅连接。
+
+```ts
+import type { ServiceProvider } from '@nocobase/service-provider';
+import {
+  realtimeServiceToken,
+  type RealtimePublicTopic,
+  type RealtimeUserTopic,
+} from '@nocobase/app-server/realtime';
+
+interface OrderListInvalidation {
+  readonly orderId: string;
+  readonly action: 'created' | 'updated' | 'paid';
+}
+
+interface InboxBadgePayload {
+  readonly unreadCount: number;
+}
+
+export class OrdersRealtimeProvider implements ServiceProvider {
+  public orderListTopic!: RealtimePublicTopic<OrderListInvalidation>;
+  public inboxBadgeTopic!: RealtimeUserTopic<InboxBadgePayload>;
+
+  public boot(container: { resolve: <T>(token: symbol) => T }): void {
+    const realtime = container.resolve(realtimeServiceToken);
+
+    this.orderListTopic = realtime.defineTopic<OrderListInvalidation, 'public'>(
+      'orders:list',
+      {
+        audience: 'public',
+        authenticated: true,
+        delivery: 'latest',
+      },
+    );
+
+    this.inboxBadgeTopic = realtime.defineTopic<InboxBadgePayload, 'user'>(
+      'notifications:inbox',
+      {
+        audience: 'user',
+        delivery: 'latest',
+      },
+    );
+  }
+
+  public shutdown(): void {
+    this.orderListTopic?.close();
+    this.inboxBadgeTopic?.close();
+  }
+}
+```
+
+### defineTopicFamily 与资源级鉴权
+
+对于按记录 ID 或业务维度划分的动态主题，使用 `defineTopicFamily(pattern, options)`。
+
+- `defineTopicFamily` **仅允许 `audience: 'public'`**，不可与 `audience: 'user'` 组合。
+- 占位符 `{paramName}` 必须占据完整的冒号分段，且不能位于第 0 段（例如 `'orders:detail:{orderId}'` 合法，`'{domain}:list'` 或 `'orders:detail-{orderId}'` 非法）。
+- 运行时参数值必须匹配 `/^[a-z0-9-]+$/`。
+- 两个主题或主题族的模式如果存在交集，后注册的一方会抛出 `TOPIC_ALREADY_REGISTERED`。
+
+权限校验通过 `authorize({ principal, topic, params, signal })` 实现。该方法不仅在客户端**订阅时**执行，而且在**每次向该订阅投递事件前**再次执行：一旦返回 `false`、抛出异常或超时，当前投递会被拒绝并自动移除该订阅。
 
 ```ts
 import { realtimeServiceToken } from '@nocobase/app-server/realtime';
-import type { ServiceResolver } from '@nocobase/service-provider';
 
-export function registerOrderInbox(container: ServiceResolver) {
-  const realtime = container.resolve(realtimeServiceToken);
-  return realtime.defineTopic<{ ids: string[]; changed: string[] }, 'user'>(
-    'orders:inbox',
-    { audience: 'user' },
-  );
-}
-```
-
-按数据权限边界选择最窄的主题受众：
-
-- **`audience: 'user'`**：仅投递给 `topic.publishFor(userId, payload)` 指定的用户。订阅身份严格来自 WebSocket 连接认证，客户端无法指定其他用户；`userId` 必须来自服务端确认的合法接收人，不可直接信任请求体字段。
-- **`audience: 'public'`**：共享主题，可通过 `authenticated: true` 要求已登录。仅登录本身不授予任意业务记录的访问权。
-- **`defineTopicFamily()` 与 `authorize()`**：面向资源粒度的主题族（如按项目或订单订阅），复用 HTTP 访问策略。鉴权在订阅和投递两个时机都会执行，权限被撤销后旧订阅不会继续收到数据。
-
-### 在路由或服务提交后发布信号
-
-在业务事务提交之后发布实时通知（例如放在 `connection.afterCommit()` 或 `await database.transaction(...)` 完成之后）。发布失败不会回滚已提交的数据，发布回执也不代表浏览器已经收到。
-
-每次领域变更只发布一条包含受影响 ID 与变更字段（在主题授权范围内）的信号，不要将同一变更重复广播到多个主题：
-
-```ts
-// 正确：在领域主题上发布单条信号
-await inbox.publishFor(ownerId, {
-  ids: [order.id],
-  changed: ['status'],
-});
-```
-
-如果把同一订单变更同时发往 `orders`、`orderDetails` 和 `orderStats`，同时订阅它们的页面会产生倍增的 API 读取。消息体必须是有限且无循环引用的 JSON 数据（不能包含函数、连接对象或原始 `Date` 实例）。
-
-### 在客户端订阅并刷新页面
-
-在 React 页面或组件中使用 `@nocobase/app-client` 的 `useRealtimeRefresh`，在收到通知后通过带权限校验的 API 重新拉取权威状态：
-
-```tsx
-import { useRealtimeRefresh } from '@nocobase/app-client';
-
-export function OrderUpdates({
-  refresh,
-}: {
-  refresh: (signal: AbortSignal) => Promise<void>;
-}) {
-  useRealtimeRefresh('orders:inbox', refresh, { delayMs: 100 });
-  return null;
-}
-```
-
-`useRealtimeRefresh` 会在订阅就绪和收到变更时触发 `refresh`，通过 `delayMs` 合并密集事件，传入 `AbortSignal`，并在卸载时自动退订。非激活页面可通过 `enabled: false` 或传入 `null` 主题暂停订阅。
-
-如需直接消费原始消息或跟踪订阅状态，使用 `useRealtimeTopic()`。底层 `watch()` 仅在收到服务端确认后进入 `subscribed`，重连确认后会再次触发 `onReady`。登录、退出或切换账号后应重连并清理旧账号缓存。
-
-### 实时投递边界与多实例扩展
-
-- **临时失效通知**：实时事件断线不补发，权威状态始终保存在数据库和 HTTP API 中。
-- **单实例与多实例**：默认 `inMemory` 仅在单个 Node.js 进程内传播（相同命名空间不会打通不同进程）。多实例部署需接入 `@nocobase/app-plugin-realtime-redis` 并配置共享 Redis 命名空间，详见[多实例与集群适配](../deployment.md)。切勿根据本进程订阅人数跳过发布，订阅者可能位于其他实例。
-
-关于 `/ws` 升级路径、反向代理头配置与底层协议适配器，见[实时通信与 WebSocket](realtime.md)。
-
-## 使用 `@nocobase/message-broker` 发布与消费业务事件
-
-当异步后续动作必须与数据库事务保持一致，或需要多个子系统各自带重试与去重地响应同一业务事件时，使用 `@nocobase/message-broker`。
-
-### 应用前置配置与逻辑绑定
-
-默认模板已预置以下基础能力：
-
-1. `server/app.ts` 注册了 `MessageBrokerServiceProvider`，提供 `@nocobase/app-server/message-broker` 的 `messageBrokerServiceToken`。
-2. `server/plugins.ts` 注册了 `@nocobase/app-plugin-message-broker/server`，通过迁移创建发件箱（`messageBrokerOutbox`）和收件箱表并运行发件箱中继。缺少该插件时，事务发布与 `inbox: true` 会报错；启用后执行 `pnpm nocobase db apply`。
-3. `server/config/message-broker.ts`（在 `server/config/index.ts` 中装配）定义 `{ default, backends }`，开发与测试默认使用进程内 `inMemory` 后端。
-
-业务代码只引用逻辑发布者与逻辑订阅名，由配置文件映射到具体后端与物理资源：
-
-```ts
-// server/config/message-broker.ts，位于 defineAppConfig({ defaults: () => (...) }) 内
-{
-  default: 'memory',
-  backends: {
-    memory: {
-      adapter: 'inMemory',
-      subscriptions: {
-        orderShipments: { topic: 'orderEvents' },
-        customerOrderStats: { topic: 'orderEvents', maxAttempts: 5 },
-      },
-    },
-  },
-}
-```
-
-每条订阅绑定均支持 `maxAttempts`（含首次尝试，默认 3）、`retryDelay`（毫秒，默认 0）、`concurrency`（默认 1）与 `ordered`（默认 `false`）。生产消息中间件（如商业版 RabbitMQ 插件 `@nocobase/app-plugin-message-broker-rabbitmq`）要求运维提前创建交换机、主题与队列，应用启动时会校验所有已绑定资源是否存在，缺失则直接阻断启动。
-
-### 在业务事务内发布事件（发件箱 Outbox）
-
-在默认数据库连接的事务中传入 `{ transaction }`，使业务写入与发件箱记录原子提交：
-
-```ts
-import { messageBrokerServiceToken } from '@nocobase/app-server/message-broker';
-
-const broker = app.container.resolve(messageBrokerServiceToken);
-
-await database.transaction(async (transaction) => {
-  await transaction.repository('orders').createOne({ values: order });
-  await broker.publisher<OrderPlaced>('orderEvents').publish(
-    {
-      body: { orderId: order.id, customer: order.customer, total: order.total },
-      messageId: `order-placed:${order.id}`,
-      key: order.id,
-      type: 'order.placed',
-    },
-    { transaction },
-  );
-});
-```
-
-事务回滚时订单和发件箱记录都不会提交；提交后 `publish` 返回 `{ deferred: true }`，发件箱中继会按退避策略持续投递。单条持久化消息体上限为 64 KB（大负载只传引用 ID）。不带 `{ transaction }` 的直接 `publish(message)` 会立即发送，仅适用于无数据库一致性要求的场景。
-
-### 使用事务收件箱（Inbox）幂等消费
-
-在服务端 Provider 的 `boot()` 中注册消费者，保存注销函数并在 `shutdown()` 中等待其完成：
-
-```ts
-import type { DatabaseConnection } from '@nocobase/db';
-import { messageBrokerServiceToken } from '@nocobase/app-server/message-broker';
-
-public override boot(): Promise<void> {
-  const broker = this.app.container.resolve(messageBrokerServiceToken);
-  this.unregister = broker
-    .subscription<OrderPlaced>('orderShipments', {
-      schema: orderPlacedSchema,
-      inbox: true,
-    })
-    .consume((message, context) =>
-      shipments.create(message.body, context.transaction as DatabaseConnection),
+const orderDetailFamily = realtime.defineTopicFamily<
+  { orderId: string },
+  { version: number }
+>('orders:detail:{orderId}', {
+  audience: 'public',
+  authenticated: true,
+  delivery: 'latest',
+  async authorize({ principal, params, signal }) {
+    if (!principal) return false;
+    return orderAccessService.canReadOrder(
+      principal.userId,
+      params.orderId,
+      { signal },
     );
-  return Promise.resolve();
+  },
+});
+
+// 生成具体主题名：'orders:detail:ord-1001'
+const topicName = orderDetailFamily.topic({ orderId: 'ord-1001' });
+
+// 向对应单据频道发布失效信号
+await orderDetailFamily.publish({ orderId: 'ord-1001' }, { version: 4 });
+```
+
+### 投递合并、载荷约束与关闭句柄
+
+声明主题时需关注三项运行时保障：
+
+- **`delivery: 'all' | 'latest'`**：默认 `'all'` 按序投递每一条事件；对失效刷新信号或完整快照建议开启 `delivery: 'latest'`，当单条订阅前一条消息尚未送达时，排队中的旧载荷会被新载荷覆盖合并，降低慢连接背压。切勿对有序日志或增量补丁开启 `'latest'`。
+- **同步严格 JSON 校验**：`publish()` 与 `publishFor()` 在第一个 `await` 之前就会同步校验载荷是否为合法 JSON，即便当前没有任何订阅者也会立即拒绝 `INVALID_PAYLOAD`。包含 `undefined`、`NaN`、`Infinity`、`Date` 等类实例、循环引用或稀疏数组都会报错。若声明了 `parsePayload`，则先执行解析与转换。单帧消息上限为协议常量 `REALTIME_MAX_MESSAGE_BYTES`（`65,536` 字节，即 64 KiB）。
+- **关闭句柄**：调用 `topic.close()` 或 `family.close()` 会注销主题定义、向现有订阅连接发送 `unsubscribed` 通知，并永久禁止继续通过该句柄发布（再次调用抛出 `TOPIC_CLOSED`）。
+
+## 提交后发布与会话控制
+
+### 在事务提交后发布失效信号
+
+实时刷新通知必须在数据库事务**成功提交之后**再发布，否则浏览器收到信号立即回查接口时，可能读到尚未提交的旧数据，或在事务回滚后收到幽灵刷新。
+
+使用事务连接的 `tx.afterCommit(...)` 挂载发布动作，并务必在回调内部捕获 Broker 异常或超时——`publish()` 与 `publishFor()` 在 Broker 写入失败或超时时会 reject，不能让辅助通知影响主链路，也不要在根数据库连接上依赖 `afterCommit`（仅事务连接会延迟到提交后执行）。
+
+```ts
+import { databaseToken } from '@nocobase/app-server/database';
+
+await database.transaction(async (tx) => {
+  const updated = await tx.getRepository('orders').updateOne({
+    filterByTk: orderId,
+    values: { status: 'paid', version: currentVersion + 1 },
+  });
+
+  tx.afterCommit(async () => {
+    try {
+      await orderDetailFamily.publish(
+        { orderId: String(updated.id) },
+        { version: updated.version },
+      );
+      await orderListTopic.publish({
+        orderId: String(updated.id),
+        action: 'paid',
+      });
+    } catch (err) {
+      logger.error({ err, orderId }, 'Failed to publish realtime invalidation');
+    }
+  });
+});
+```
+
+### 主动断开用户或会话连接
+
+当用户被禁用、删除、重置密码或主动吊销某个登录会话时，调用 `RealtimeService` 的会话控制接口立即切断在线 WebSocket：
+
+```ts
+const realtime = container.resolve(realtimeServiceToken);
+
+// 断开该用户在当前进程的所有连接，并通过分布式 Broker 广播到其他实例
+const localUserSockets = await realtime.disconnectUser(userId);
+
+// 仅断开指定 sessionId 对应的连接
+const localSessionSockets = await realtime.disconnectSession(sessionId);
+```
+
+- 认证与用户插件在禁用账号、删除用户与重置密码路径上已自动调用这两个方法。
+- 本地命中的连接会以 WebSocket 状态码 `1001` 关闭；返回值始终表示**当前进程**实际关闭的连接数。在企业版 Redis Broker 下，控制指令会同步广播到集群其他实例。
+- 运维与测试还可调用 `realtime.diagnostics()` 查看连接数、订阅数、并发鉴权排队、合并与投递计数以及 `brokerState`，或调用 `realtime.flush()` 等待当前进程本地投递队列排空（不等待远端浏览器确认）。
+
+## WebSocket 升级、代理与心跳
+
+### 升级路径、Origin 校验与反向代理配置
+
+默认实时端点位于 `/ws`（常量 `REALTIME_WEBSOCKET_PATH`）：
+
+- **普通 HTTP 请求返回 426**：直接发起不带升级头的 `GET /ws`，服务端返回 `426 Upgrade Required` 与 `Upgrade: websocket` 响应头。
+- **浏览器同源校验**：当握手请求携带 `Origin` 头时，服务端会将其与基于 `Host` 和 `X-Forwarded-Proto` 解析出的请求来源比对，不一致直接返回 `403`。
+- **反向代理必须透传请求头**：Nginx、Caddy 或云负载均衡代理 `/ws` 时，必须开启 HTTP/1.1 升级并透传 `Host`、`Upgrade`、`Connection` 与 `X-Forwarded-Proto`，否则会出现 `403` 拒绝或连接秒断。
+
+```nginx
+location /ws {
+  proxy_pass http://127.0.0.1:13000;
+  proxy_http_version 1.1;
+  proxy_set_header Upgrade $http_upgrade;
+  proxy_set_header Connection "upgrade";
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-Proto $scheme;
+  proxy_read_timeout 3600s;
 }
 ```
 
-开启 `inbox: true` 后，处理器运行在同时写入 `(subscription, messageId)` 去重记录的事务中（默认保留 7 天）；重复投递的消息会直接确认而不再执行处理器。使用时遵守以下规则：
+### 原生心跳、会话复核与自定义 WebSocket 路径
 
-- 所有数据库写入必须使用 `context.transaction`，确保业务数据与收件箱记录同成同败。
-- 正常返回即确认消息，抛错会按 `maxAttempts` 重试，也可从 `@nocobase/message-broker` 返回 `retry({ delay })` 或 `reject(reason)`。Schema 校验失败（支持 Zod 等 Standard Schema）与重试耗尽的消息按后端死信策略处理。
-- 发往外部系统的副作用（HTTP 请求、邮件等）仍需携带独立幂等键（如 `message.messageId`），因为收件箱仅保护当前数据库事务。
-- 为每个业务事件生成稳定且可复现的 `messageId`（例如 `order-status:<orderId>:<version>`），保证重试复用同一 ID、新版本事件不被误判重复；状态快照应携带版本号，`ordered: true` 仅在声明 `orderedByKey` 能力的后端生效。
+- **原生 WebSocket 心跳**：`@nocobase/app-websocket` 每 `30,000` 毫秒（`heartbeatIntervalMs`）发送原生 WebSocket `ping()` 帧检测失活连接，应用无需自行实现应用层心跳帧。
+- **主体解析与凭证边界**：默认的 `realtimePrincipalResolverToken` 通过 `auth.getSession(..., { disableRefresh: true, disableCookieCache: true })` 解析当前浏览器会话，并显式排除签发凭证（`!session.credential`，例如 Agent `runToken` 或 API 密钥不具备浏览器实时会话主体）。
+- **周期性会话复核**：连接建立后，服务端按 `sessionCheckIntervalMs`（默认 `30,000` 毫秒）周期性调用 `validatePrincipal` 复核原始 `userId` 与 `sessionId`；会话失效或被撤销时，连接会以 WebSocket 状态码 `1008` 关闭。
+- **自定义 WebSocket 路径**：若业务或插件需在 `/ws` 之外提供独立协议，从 `@nocobase/app-server/application` 解析 `webSocketRegistryToken` 注册处理器。需注意：对不带 `Origin` 头的非浏览器客户端，自定义路径在缺少 `Authorization` 请求头时会直接返回 `401`。
 
-### 结合队列或作业以及多实例中继
+## 配置、限额与企业版 Redis 扩展
 
-若消息消费者需要把耗时任务转交给 `@nocobase/queue`，应从 `message.messageId` 派生合法任务 ID（如 `` `ship-${Buffer.from(message.messageId).toString('base64url')}` ``）避免重复入队；转交给 `@nocobase/jobs` 时，需在目标表通过唯一键或状态检查基于 `messageId` 去重。
+### server/config/realtime.ts 与连接限额
 
-在多实例部署中，每个实例都会在 `message-broker:outbox` 并发锁保护下运行发件箱中继。配置共享并发后端（如 Redis）可确保同一批消息只由一个实例中继；未配置共享锁时则由稳定的 `messageId` 与收件箱吸收重复消息。详见[事务与并发控制](../database/transactions.md)。
+默认模板通过 `server/config/realtime.ts` 的 `defineRealtimeConfig()` 声明实时配置（实时模块不读取专属环境变量，统一走应用配置体系）：
 
-## 验证与排障
+```ts
+import { defineRealtimeConfig } from '@nocobase/app-server/realtime';
 
-- **集成测试**：使用真实数据库（`@nocobase/app-testing/server` 的 `createDatabaseTest`，包含 `@nocobase/app-plugin-message-broker` 迁移）与测试用 `inMemory` 后端，覆盖回滚不发消息、处理器中途失败无脏数据且重试成功、重复 `messageId` 只生效一次，并断言 `broker.describe()` 返回预期的后端能力（`perMessageAck`、`delayedRetry`、`orderedByKey`、`deadLetter`）以及 `outbox: true`、`inbox: true`。使用 `vi.waitFor` 轮询数据库状态，不要依赖固定 `sleep`。
-- **常见问题排查**：
+export default defineRealtimeConfig();
+```
 
-| 现象 | 排查项 |
-| --- | --- |
-| 事务 `publish` 或 `inbox: true` 报错提示 `@nocobase/app-plugin-message-broker` | 确认 `server/plugins.ts` 已注册 `@nocobase/app-plugin-message-broker/server` 且已运行 `pnpm nocobase db apply` |
-| 已提交的发件箱消息未送达 | 检查 `messageBrokerOutbox` 中 `sentAt` 为空的记录，查看 `attempts`、`lastError` 和 `nextAttemptAt` |
-| 消息停止重试 | 已达到 `maxAttempts` 或被显式 `reject()`，检查后端死信（测试中可查看 `inMemory.deadLetters(subscription)`） |
-| 处理器写入执行了两次 | 检查是否开启 `inbox: true`、写入是否全部走 `context.transaction`，以及同一事件是否保持了稳定的 `messageId` |
-| 其他实例的客户端收不到实时通知 | 配置共享命名空间的 `@nocobase/app-plugin-realtime-redis`；默认 `inMemory` 仅限单进程 |
+常见配置项与默认值如下：
 
-## 参考资料
+| 配置路径 | 默认值 | 说明 |
+| --- | --- | --- |
+| `realtime.namespace` | 应用名（`default`） | 逻辑命名空间，用于区分同集群多应用广播频道 |
+| `realtime.broker.adapter` | 省略时使用 `'inMemory'` | Broker 适配器名；显式声明 `broker` 对象时必填 |
+| `realtime.broker.setupTimeoutMs` | `5000` | Broker 初始化连接超时（毫秒） |
+| `realtime.authorizationTimeoutMs` | `5000` | 单次 `authorize` 回调超时（毫秒） |
+| `realtime.sessionCheckIntervalMs` | `30000` | 已认证连接周期复核会话的间隔（毫秒） |
+| `realtime.limits.maxConnections` | `10000` | 单实例最大并发 WebSocket 连接数 |
+| `realtime.limits.maxMessageBytes` | `65536` | 单帧最大字节数（不可超过协议上限 64 KiB） |
+| `realtime.limits.maxSubscriptionsPerConnection` | `64` | 单连接最大并发订阅数 |
+| `realtime.limits.maxBufferedBytesPerConnection` | `1048576` | 单连接底层发送缓冲上限（1 MiB） |
+| `realtime.limits.maxPendingMessagesPerConnection` | `64` | 单连接待投递消息队列上限 |
+| `realtime.limits.maxConcurrentAuthorizations` | `256` | 全局最大并发 `authorize` 执行数 |
+| `realtime.limits.maxPendingAuthorizations` | `2048` | 等待进入鉴权闸门的队列上限 |
+| `realtime.limits.maxRecentEventIds` | `10000` | 近期事件去重窗口大小 |
 
-- [实时通信与 WebSocket](realtime.md)
-- [Realtime contracts and hooks](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/libs/realtime/README.md)
-- [Host WebSocket integration](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-server/src/realtime/websocket.ts)
-- [Host realtime service contract](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/app/app-server/src/realtime/types.ts)
+配置与运行时注意两项约束：
+
+1. **旧版配置键已拒绝**：顶层 `realtime.adapter`、`realtime.redis` 以及 `realtime.broker.namespace` 都会直接触发配置校验失败，必须统一迁移到 `realtime.broker.*` 与 `realtime.namespace`。
+2. **鉴权槽位占位行为**：当 `authorize` 回调超过 `authorizationTimeoutMs` 时，当前订阅或投递会立即按超时拒绝，但底层仍在运行中的异步回调仍会占用 `maxConcurrentAuthorizations` 并发槽位，直到该 Promise 真正结束。因此 `authorize` 实现务必传递并使用入参的 `signal` 及时取消慢查询。
+
+### 企业版 Redis 跨实例广播与 resync 恢复
+
+单机开发与单实例部署使用内置 `inMemory` Broker 即可；多实例水平扩展需要企业版插件 `@nocobase/app-plugin-realtime-redis`（`edition: "enterprise"`，`pluginPolicy: "preinstall-only"`）。
+
+在 `server/plugins.ts` 中注册插件，并在 `config/config.yaml` 中切换适配器：
+
+```ts
+// server/plugins.ts
+import realtimeRedisPlugin from '@nocobase/app-plugin-realtime-redis/server';
+
+export default [
+  // ...其他插件
+  realtimeRedisPlugin,
+];
+```
+
+```yaml
+realtime:
+  namespace: orders-prod
+  broker:
+    adapter: redis
+    setupTimeoutMs: 5000
+    connection:
+      host: 127.0.0.1
+      port: 6379
+      db: 0
+      password: ${REDIS_PASSWORD}
+      connectTimeout: 5000
+      commandTimeout: 5000
+```
+
+使用 Redis Broker 时需严格满足以下约束：
+
+- **仅支持单机 Redis**：传入 `connection.sentinels` 或 `connection.cluster` 会直接抛出 `TypeError`。
+- **禁止覆盖安全连接参数**：插件强制要求 `lazyConnect: true`、`enableOfflineQueue: false`、`maxRetriesPerRequest: 0`、`autoResubscribe: false` 与 `autoResendUnfulfilledCommands: false`，若在 `connection` 中传入冲突值会启动失败，且**不会**静默回退到 `inMemory`。
+- **频道隔离与载荷上限**：所有实例共享单个 Pub/Sub 频道 `nocobase:realtime:${namespace}`；Redis 的 `db` 编号不能隔离 Pub/Sub 频道，共用同一 Redis 实例的不同环境必须配置不同的 `realtime.namespace`。跨实例信封最大 `128 KiB`。
+- **断线重连与 `resync` 恢复**：Redis 连接中断后重连并重新订阅成功时，Broker 会触发 `onRecovery()`，服务端向全部在线客户端发送 `{ type: 'resync' }` 控制帧。客户端收到后重新同步视图并触发 `onReady`，以此弥补断线窗口内可能错过的失效通知。
+
+## 客户端订阅入口与验证测试
+
+前端页面通过 `@nocobase/app-client` 提供的 `useRealtimeRefresh` 等 Hook 订阅服务端声明的主题，在收到事件或 `resync` 信号时自动触发接口重拉。完整的前端订阅写法、防抖合并与断线恢复行为，见 [实时更新](../client/realtime.md)。
+
+服务端单元测试无需启动真实 Socket 服务器，直接调用 `createRealtimeService()`（来自 `@nocobase/realtime/server`）配合内存传输桩即可验证主题命名、鉴权拒绝、`delivery: 'latest'` 合并、`INVALID_PAYLOAD` 拦截与 `disconnectUser` 关闭码：
+
+```ts
+import { describe, expect, it, vi } from 'vitest';
+import { createRealtimeService } from '@nocobase/realtime/server';
+
+describe('orders realtime topic', () => {
+  it('enforces authorization and delivers latest payload', async () => {
+    const realtime = createRealtimeService({ namespace: 'test' });
+    await realtime.setup();
+
+    const sent: string[] = [];
+    const ws = {
+      readyState: 1,
+      send: (data: string) => sent.push(data),
+      close: vi.fn(),
+    };
+
+    const topic = realtime.defineTopic<{ version: number }, 'public'>(
+      'orders:list',
+      {
+        audience: 'public',
+        authenticated: true,
+        delivery: 'latest',
+        authorize: ({ principal }) => principal?.userId === 'u-1',
+      },
+    );
+
+    const conn = realtime.connect(ws, {
+      principal: { userId: 'u-1', sessionId: 's-1' },
+    });
+    await realtime.subscribe(conn, 'orders:list');
+
+    await topic.publish({ version: 1 });
+    await realtime.flush();
+
+    expect(sent.some((frame) => frame.includes('"version":1'))).toBe(true);
+    expect(await realtime.disconnectUser('u-1')).toBe(1);
+    expect(ws.close).toHaveBeenCalledWith(1001, expect.any(String));
+
+    await realtime.close();
+  });
+});
+```

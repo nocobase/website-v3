@@ -1,92 +1,84 @@
 ---
 title: プロジェクト構成
-metaDescription: NocoBase 3 アプリのディレクトリ構成、編集境界、新機能の登録エントリ、およびローカル開発と検証フローを把握します。
+metaDescription: NocoBase 3 アプリのディレクトリ構成、業務コードの配置先、主要な組み立てエントリ、Git や依存関係の境界、日常の開発コマンドを解説します。
 ---
 
-[アプリの作成と起動](../../../manual/start/create-and-start.md)に沿ってプロジェクトを初期化して起動すると、フロントエンドとバックエンドが一体の TypeScript リポジトリが用意されます。業務コードを書く前に、ディレクトリの役割、登録エントリ、変更後の反映と検証方法を整理しておきましょう。
+NocoBase 3 アプリは標準的な ESM TypeScript プロジェクト（`"type": "module"`、Node.js `>= 24.0.0` 必須）であり、フロントエンド、サーバー、データベース、CLI のコードを単一リポジトリにまとめています。リポジトリ内の全ソースコードは自分の所有物であり、業務テーブル、API、画面、コマンドをそのまま記述できます。
 
 ## ディレクトリ概要
 
-デフォルトテンプレートで初期化した直後のルート構成は次のとおりです（Pro / Enterprise テンプレートも同じ規約に従い、プリインストールされるプラグインやデータベースドライバのみ異なります）。
-
 ```text
 my-app/
-├── client/                # React フロントエンド（ページ、コンポーネント、ルート、テーマ、多言語）
-├── server/                # Node.js / Hono サーバー（API ルート、サービス、設定定義）
-├── database/main/         # デフォルト接続の migrations/、seeds/、自動生成の collections/
-├── cli/                   # CLI プラグイン一覧（独自コマンドは必要に応じて cli/commands/ へ）
-├── tests/                 # 自動テスト（database、server、client、playwright など）
-├── public/                # そのまま配信される静的アセット
-├── ai/                    # アプリ専用 CLI とともに配布する業務 Skills
-├── scripts/               # ビルドおよび依存境界チェックスクリプト
-├── .agents/               # rules/ はプロジェクト規約、skills/ は依存から同期された公式 Skills
-├── AGENTS.md              # Coding Agent 向けプロジェクト規約インデックス
-├── config.example.yml     # 共有可能な設定サンプル（Git 管理対象）
-├── config.yml             # ローカル設定とシークレット（Git 管理対象外）
-├── components.json        # shadcn コンポーネント設定
-├── package.json           # スクリプト、依存関係、# サブパスインポート定義
-├── storage/               # 実行時の永続データ（アップロード、ログ、ローカル SQLite など）
-└── dist/                  # pnpm build の本番ビルド出力
+├── client/                     # React フロントエンドアプリ
+│   ├── pages/                  # 業務ページコンポーネント
+│   ├── routes.ts               # フロントエンドのページルート登録
+│   ├── components/             # 業務コンポーネント（data-table を含む）と ui/ 配下の shadcn プリミティブ
+│   ├── config/                 # フロントエンド実行時設定とメニュー構成
+│   ├── layouts/ / routing/     # アプリレイアウトシェル、ルート描画、アクセス制御
+│   ├── extensions/ / theme/    # 業務拡張ブロックとテーマスタイル
+│   ├── overrides/              # イジェクトしてカスタマイズしたプラグインページ（index.ts は CLI が生成）
+│   ├── locales/                # フロントエンドの多言語リソース
+│   ├── plugins.ts              # クライアントプラグイン一覧
+│   └── runtime.ts              # クライアントのコンポジションルート
+├── server/                     # Node.js サーバーアプリ
+│   ├── routes/                 # カスタム HTTP / Repository API ルート
+│   ├── providers/              # 業務 ServiceProvider とライフサイクル
+│   ├── config/                 # アプリ設定セクションの宣言
+│   ├── overrides/              # イジェクトしてカスタマイズしたプラグイン API ルート（index.ts は CLI が生成）
+│   ├── locales/                # サーバーの多言語リソース
+│   ├── plugins.ts              # サーバープラグイン一覧
+│   ├── runtime.ts              # サーバーのコンポジションルート
+│   └── standalone.ts / embedded.ts  # 独立プロセス起動とホスト組み込みエントリ
+├── database/
+│   └── main/
+│       ├── migrations/         # データベースマイグレーション（スキーマ変更とアップグレード時のバックフィル）
+│       ├── seeds/              # 初期データとサンプルデータ
+│       ├── metadata/           # 任意、外部読み取り専用テーブルの手書きメタデータ
+│       └── collections/        # 開発時に自動更新される論理コレクションキャッシュ（Git 除外）
+├── cli/
+│   ├── plugins.ts              # CLI プラグイン一覧
+│   └── commands/               # カスタムアプリコマンド（必要に応じて作成、自動検出）
+├── tests/                      # Vitest の単体/結合テストおよび Playwright E2E テスト
+├── public/                     # 静的アセット（favicon、カスタムロゴなど）
+├── config.example.yml          # コメント付き設定サンプルテンプレート（Git 管理対象）
+├── config.yml                  # ローカル実行設定（config init で生成、Git 除外）
+└── storage/                    # ローカル SQLite、ログ、アップロードおよびエクスポートファイル（Git 除外）
 ```
 
-`shared/`（フロントエンドとサーバーの共有定数・型）、`server/services/`（独立したドメインサービス）、`cli/commands/`（アプリ固有のコマンド）、`packages/`（ローカルプラグインやワークスペースパッケージ）は、必要に応じて作成します。
+- **コンポジションルートからアプリを把握する**：アプリがどのモジュールをどの順序で読み込んでいるかを素早く確認するには、まず `server/runtime.ts`、`client/runtime.ts`、およびクライアントとサーバー双方の `plugins.ts` と `routes.ts` を参照してください。
+- **商用版テンプレートの差分**：Professional 版と Enterprise 版も同じディレクトリ構造を踏襲しており、違いは各エディションに応じた商用プラグインとドライバーがプリインストールされている点です。Enterprise 版にはさらに `presets/` ディレクトリと `pnpm app:enable` コマンドが同梱されており、マルチアプリ、サブアプリ、マルチポータル、マルチテナント機能を必要に応じて有効化できます。
+- **任意の `packages/` ディレクトリ**：新規作成したアプリには既定で `packages/` が含まれません。アプリローカルのプラグインを切り出したくなった時点で作成し、`pnpm-workspace.yaml` と組み合わせてチェック対象に含めます。
 
-## 編集する領域と触らない領域
+## 開発時のコード配置先
 
-プロジェクト内のディレクトリは、編集方針に応じて 3 つに分かれます。
-
-| 分類 | 主なパス | 扱い方 |
+| 開発タスク | 記述場所 | 関連ドキュメント |
 | --- | --- | --- |
-| **業務コード領域** | `database/main/{migrations,seeds}/`、`server/{routes,providers,services,config,locales}/`、`client/{pages,components,hooks,locales}/`、`client/routes.ts`、`client/config/{app-menu,settings-menu}.ts`、`shared/`、`tests/` | 大半の業務コードをここに書きます。テンプレート更新と疎結合に反復開発できます |
-| **テンプレート骨格領域** | `client/{layouts,routing,theme,runtime.ts,react-providers.ts,service-provider.ts}`、`server/{app.ts,runtime.ts,standalone.ts,embedded.ts}`、`scripts/`、`vite.config.ts`、`tsconfig*.json` | アプリ所有のソースであり必要時は変更できます。まず組み込み拡張ポイントを優先し、変更した場合は理由をコメントと `.agents/rules/` に残します |
-| **自動生成物・実行データ** | `database/<conn>/collections/`、`.agents/skills/`、`client/locales/system/`、`client/overrides/index.ts`、`server/overrides/index.ts`、`dist/`、`config.yml`、`storage/` | 生成ファイルは手動編集しないでください（コマンドで上書きされます）。`storage/`、ローカル SQLite、`config.yml` は永続データと鍵を保持するためキャッシュとして削除しないでください |
+| テーブルの作成や変更、インデックス追加、既存データのバックフィル | `database/main/migrations/` | [コレクションとフィールド](../database/collections.md)、[テーブル作成とマイグレーション](../database/migrations.md) |
+| 既定マスタ、組み込みロール、デモデータの投入 | `database/main/seeds/` と `sampleDataToken` | [初期データとサンプルデータ](../database/seeds.md) |
+| バックエンドの業務サービスと起動ライフサイクルの実装 | `server/providers/` | [サービスとコンテナ](../server/services-and-container.md) |
+| カスタム API やデータ API の実装 | `server/routes/` | [ルート](../server/routes.md) |
+| フロントエンド画面、メニュー、再利用コンポーネントの実装 | `client/pages/`、`client/routes.ts`、`client/components/` | [ページとメニュー](../client/pages-and-menus.md)、[フロントエンドコンポーネント](../client/components.md) |
+| 設定セクションと環境変数マッピングの追加 | `server/config/` と `config.example.yml` | [カスタム設定](../configuration.md) |
+| フロントエンドとサーバーの多言語リソース追加 | `client/locales/` と `server/locales/` | [クライアントの多言語対応](../client/i18n.md)、[サーバーの多言語対応](../server/i18n.md) |
+| カスタム CLI コマンドとテストの作成 | `cli/commands/`、`tests/` | [アプリコマンドの作成](../cli/app-commands.md)、[テスト](../testing.md) |
 
-> [!NOTE]
-> `client/components/ui/` には shadcn CLI で追加した基本コンポーネントを置き、手書きや直接改変は避けます。プラグインやシステムの文言を上書きする場合は `client/locales/system/` を編集せず、`client/locales/en-US.ts` や `zh-CN.ts` にキーを追加します。
+実際に開発を始める準備ができたら、[最初の業務機能を解剖する](first-feature.md) でフロントエンドからバックエンドまでの一連の開発フローを確認できます。
 
-## 新機能の配置先と登録エントリ
+## 押さえておきたい境界ルール
 
-ページ、ルート、サービスファイルを新規作成するだけでは有効になりません。既存エントリを上書きせず末尾に追加してアプリへ組み込みます。
+- **ローカルの機密情報と実行時生成物は Git にコミットしない**：`config.yml`（暗号化マスターキーを含む）、`.env`、`storage/`、`dist/`、`database/*/collections/`、および同期生成される `.agents/skills/` は `.gitignore` に登録済みです。強制的にコミットしないでください。
+- **自動生成ファイルは手で編集しない**：`client/overrides/index.ts` と `server/overrides/index.ts` は `pnpm nocobase plugin eject` が管理します。`.agents/skills/` と `.claude/skills/` は `pnpm install` の後に自動同期されます（アプリ独自の AI 規約は `.agents/rules/` と `AGENTS.md` に記述して通常どおりコミットします）。
+- **テンプレート既定のエントリを残す**：`server/providers/index.ts`、`server/routes/index.ts`、`database/main/migrations/` に業務コードを追加する際、テンプレートに最初から含まれている基準エントリは削除しないでください。
+- **プラグイン管理は CLI を使う**：プラグインの有効化、無効化、アンインストールには `pnpm nocobase plugin register`、`unregister`、`remove` を使用し、`package.json` とクライアントおよびサーバーの `plugins.ts` をツールで一括更新します。
+- **依存関係は実行環境に応じて配置する**：サーバー、データベース、CLI のコードは本番の `dist/` 内で Node.js から直接読み込まれるため、実行時にインポートするパッケージと有効なデータベースドライバーは `dependencies` に配置する必要があります。フロントエンド専用コンポーネントや開発テストツールは `devDependencies` に置きます（詳細は [ビルド](../build.md) を参照）。クライアントコードでは `#components/*`、`#components/data-table`、`#hooks/*`、`#lib/*`、`#extensions/*`、`#pages/*` のパスエイリアスをそのまま利用できます。
 
-| 開発タスク | 配置先 | アプリへの登録方法 |
-| --- | --- | --- |
-| テーブルの作成・変更 | `database/main/migrations/` | タイムスタンプ付きファイルを作成し `pnpm nocobase db apply` を実行 |
-| 初期データ・サンプルデータの投入 | `database/main/seeds/` | 通常シードは `db apply` で実行、`sample: true` は `db sample` で投入 |
-| HTTP API の追加 | `server/routes/` | `server/routes/index.ts` のエクスポート配列へ追加 |
-| サービス・権限・ジョブの登録 | `server/providers/`（純粋ロジックは `server/services/`） | `server/providers/index.ts` のエクスポート配列へ追加 |
-| 設定セクションと環境変数マッピング | `server/config/` | `server/config/index.ts` の `defaultAppConfigs` へ登録 |
-| フロントエンド画面とメニューの追加 | `client/pages/<feature>/` | `client/routes.ts` の `defineAppRoutes` へ追加 |
-| 多言語文言の追加 | `client/locales/`、`server/locales/` | 各言語ファイルへキーを追加（新言語は両側の `locales/index.ts` に登録） |
-| プラグイン画面や API の部分カスタマイズ | `client/overrides/`、`server/overrides/` | `pnpm nocobase plugin eject` で生成・管理（詳細は[ソースコードカスタマイズ](../../plugins/delivery/source-customization.md)） |
-| 自動テストの記述 | `tests/{database,server,client,playwright}/` | 業務ソースと同じディレクトリに置かず `tests/` 配下に集約 |
+## 日常コマンド
 
-プラグインの有効化・無効化には `pnpm nocobase plugin register <名前>` / `unregister <名前>` を使用します。`client/plugins.ts`、`server/plugins.ts`、`cli/plugins.ts` の 3 ファイルが自動で同期されるため手動編集は不要です。
-
-## 開発サーバーと日常の検証
-
-`pnpm dev` の実行中は、大半の変更が自動で反映されます。
-
-| 変更内容 | `pnpm dev` の挙動 |
+| コマンド | 用途 |
 | --- | --- |
-| `client/` の画面・コンポーネント・文言 | Vite HMR によりブラウザへ即時反映 |
-| `server/` のコードまたは `config.yml` | ポートを維持したままローカルバックエンドを自動再起動 |
-| `.env` または `.env.local` | 環境変数を読み直すため開発サーバー全体を再起動 |
-| `database/main/migrations/` の新規マイグレーション | デフォルト接続 `main` は起動・再起動時に自動適用（`pnpm nocobase db apply` でも随時実行可能） |
-
-変更内容に応じて次のコマンドで検証します（その他の管理・診断コマンドはすべて `pnpm nocobase <topic> <command>` から実行でき、`pnpm dev` の起動は不要です）。
-
-- **データベース変更**：`pnpm nocobase db apply`
-- **単体・結合テスト**：`pnpm test`（ファイルパス指定で部分実行可能）
-- **Lint と型チェック**：`pnpm lint`、`pnpm typecheck`
-- **コミット前の全体ゲート**：`pnpm check`（依存配置、OpenAPI、Oxlint と UI チェック、フォーマット、型チェック、テスト、ビルドを順次実行）
-
-最初にコードを書く前に、次の 2 つの基本規約を押さえておくとつまずきにくくなります（詳細は[プロジェクト規約](../../reference/project-conventions.md)）。
-
-- **モジュールインポート**：Node ESM（`"type": "module"`）を採用しているため、相対インポートには `.js` 拡張子を付けます（例：`import { orders } from './orders.js'`）。フロントエンドの共有ディレクトリは `@/` ではなく `package.json#imports` の `#components/*`、`#hooks/*`、`#lib/*`、`#pages/*` を使用します。
-- **依存の配置**：`server/`、`database/`、`cli/` が実行時にインポートするパッケージと登録済みプラグインは `dependencies` に置きます。フロントエンド専用ライブラリ、型のみのインポート、テスト・ビルドツールは `devDependencies` に置き、`pnpm check:packages` で検証します。
-
-## 次のステップ
-
-- [最初の業務機能を解剖する](first-feature.md)：テーブル、権限、API、画面、テストまで一連の業務機能をソースから読み解く
-- [プロジェクト規約](../../reference/project-conventions.md)：完全なディレクトリ構成、メニュー編成、ワークスペース、Git 運用ルールを確認する
-- [CLI リファレンス](../../reference/cli.md)：`pnpm nocobase` の全組み込みコマンドと自動化オプションを参照する
+| `pnpm dev` | ローカルのフロントエンドとバックエンドのホットリロード開発サーバーを起動（`PROXY_TARGET_URL` を設定するとフロントエンドのみ起動しリモートバックエンドへプロキシ） |
+| `pnpm check` | コミット前の全品質ゲート。パッケージ検査、OpenAPI 検査、Lint、フォーマット検証、型検査、テスト、ビルドを順に実行 |
+| `pnpm fix` | Lint の問題を自動修正しコードをフォーマット |
+| `pnpm test` / `pnpm test:e2e` | Vitest の単体テストおよび結合テスト、または Playwright の E2E テストを実行 |
+| `pnpm build` / `pnpm start` | 再配置可能な本番成果物 `dist/` をビルドしてサービスを起動（詳細は [ビルド](../build.md)、[デプロイ](../deployment.md) を参照） |
+| `pnpm nocobase <command>` | データベースマイグレーション、設定管理、プラグイン管理、多言語検査などのアプリ CLI コマンドを実行（一覧は `pnpm nocobase --help` で確認。詳細は [アプリ専用 CLI](../cli/app-cli.md) を参照） |

@@ -131,7 +131,7 @@ pnpm nocobase collections generate --connection analytics --check
 
 `externalCrm` に `naming: { underscored: true, tablePrefix: 'crm_' }` を設定すると、物理テーブル `crm_orders` は論理コレクション `orders` に、列 `customer_id` は論理フィールド `customerId` に対応します。メタデータと Repository では常にこの論理名を使います。
 
-アプリのランタイムでは、外部接続のメタデータは既定で `database/<connection>/metadata/<name>.json` から読み込まれます。別のディレクトリを使う場合は接続レベルの `metadataStore` または共通の `database.metadataStore` を指定できますが、自動生成される `collections/` ディレクトリは指定できません。単独の `@nocobase/db` スクリプトではメタデータストアを明示設定する必要があります。[データベースエンジン](repositories.md) を参照してください。
+アプリのランタイムでは、外部接続のメタデータは既定で `database/<connection>/metadata/<name>.json` から読み込まれます。別のディレクトリを使う場合は接続レベルの `metadataStore` または共通の `database.metadataStore` を指定できますが、自動生成される `collections/` ディレクトリは指定できません。単独の `@nocobase/db` スクリプトではメタデータストアを明示設定する必要があります。実行時の Collection とメタデータ取得は [コレクションとフィールド](collections.md) を参照してください。
 
 `database/externalCrm/metadata/customers.json` を作成します。
 

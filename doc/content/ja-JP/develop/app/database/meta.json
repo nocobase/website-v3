@@ -3,7 +3,12 @@
   "pages": [
     {
       "type": "page",
-      "path": "migrations"
+      "path": "collections"
+    },
+    {
+      "type": "page",
+      "path": "migrations",
+      "title": "マイグレーション"
     },
     {
       "type": "page",
@@ -11,11 +16,13 @@
     },
     {
       "type": "page",
-      "path": "repositories"
+      "path": "repositories",
+      "title": "Repository 読み書き"
     },
     {
       "type": "page",
-      "path": "query"
+      "path": "query",
+      "title": "Query クエリ"
     },
     {
       "type": "page",

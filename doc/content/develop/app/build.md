@@ -1,227 +1,137 @@
 ---
 title: Build
-metaDescription: Build relocatable NocoBase 3 production artifacts with pnpm build and pnpm check:packages, publish application releases, and upgrade templates safely with the nocobase-app-upgrade Skill.
+metaDescription: "Understand NocoBase 3's pnpm build pipeline, self-contained dist layout, dist check dependency verification, cross-platform dist retarget, --tar archives, Dockerfile source vs. prebuilt modes, build hooks, and template upgrades."
 ---
 
-This guide covers building production artifacts, publishing new releases of your application, and upgrading the NocoBase 3 application template and framework dependencies while preserving business code, themes, permissions, and data. For server provisioning, Docker, PM2, and reverse proxy setup, see [Deployment](../../manual/operations/deployment/overview.md).
+This guide covers the developer side of NocoBase 3 production builds: the `pnpm build` pipeline, the self-contained `dist/` artifact contract, cross-platform native module retargeting, container image builds, and template upgrades. For server provisioning and operations runbooks, see [Deployment overview](../../manual/operations/deployment/overview.md) and [Upgrade guide](../../manual/operations/upgrade.md).
 
-## Production build and artifact layout
+## Build pipeline and artifact layout
 
-### Understand what pnpm build produces
+Running `pnpm build` at the application root (`scripts/build.mjs` invoking `@nocobase/app-cli` `build`) compiles client assets, server code, CLI commands, database metadata, and production dependencies into a self-contained `dist/` directory decoupled from the source tree.
 
-Run `pnpm build` from the application root to compile the server and CLI, bundle the client with Vite, verify server runtime dependencies, and assemble a self-contained production directory under `dist/`:
+### Full pnpm build stages and pre-build checks
+
+A complete build runs through eight ordered stages:
+
+1. **Database driver check (`assertDatabaseDrivers`)**: Verifies that drivers required by configured dialects are installed in production dependencies before compiling.
+2. **Workspace package builds**: Builds internal packages under `./packages/**`. Set `NOCOBASE_SKIP_WORKSPACE_DEPENDENCY_BUILD=1` when CI already built them.
+3. **Client and tooling type compilation**: Runs `tsc` for client and helper tooling targets.
+4. **Vite client bundle**: Loads `.env` and `.env.local` with `process.env` taking precedence (**ignores** `.env.production`), sets `base: env.CDN_BASE_URL?.trim() || './'`, and emits relocatable client assets alongside `dist/client/runtime-modules/manifest.json` and `shared/*`.
+5. **Server and CLI compilation**: Compiles with `tsconfig.server.json` and rewrites aliases via `tsc-alias`; emits the production CLI entry `dist/cli/index.js` and `dist/cli/plugins.json`.
+6. **Database metadata and manifests**: Copies `database/<conn>/metadata/*.json` and database manifests into `dist/database/`, and generates `dist/variables.json` and `dist/config-manifest.json`.
+7. **Production manifest and dependency install**: Generates `dist/package.json` solely from root `dependencies`, emits `dist/pnpm-workspace.yaml` (`nodeLinker: hoisted`, `autoInstallPeers: false`, mirroring `allowBuilds`, `overrides`, and `patches/`) and a sanitized `dist/.npmrc` (`registry=` only, stripping auth tokens), installs production packages, materializes symlinks, and strips `.bin`.
+8. **Native module retargeting, pruning, and verification**: Retargets native `.node` addons (recording `nocobase.buildTarget`), prunes `.d.ts`, third-party `.map`, and `.md` files, and runs `verify-server-deps`.
+
+### dist directory layout and relocatable client assets
 
 ```text
 dist/
-  client/                # Vite-bundled browser assets (relocatable across mount paths)
-  server/                # Compiled server runtime; dist/server/standalone.js is the entry point
-  cli/                   # Compiled CLI commands (node dist/cli/index.js)
-  vendor/                # Compiled internal workspace packages referenced via file:
-  node_modules/          # Production dependencies installed from dist/package.json
-  package.json           # Generated from root dependencies only, plus nocobase build metadata
-  variables.json         # Environment variables read by the application
-  config-manifest.json   # Declared configuration schema metadata
+├── client/
+│   ├── index.html                  # Relative asset URLs, relocatable to any APP_BASE_PATH
+│   ├── assets/                     # Vite output bundles
+│   └── runtime-modules/            # manifest.json and shared modules for runtime extensions
+├── server/
+│   ├── standalone.js               # Standalone process entry point
+│   └── embedded.js                 # App Host embedded entry point
+├── cli/
+│   ├── index.js                    # Production runtime CLI (dev topics excluded)
+│   └── plugins.json                # Bundled plugin runtime CLI manifest
+├── database/                       # Compiled migrations, seeds, and metadata/*.json
+├── runners/                        # Optional: universal CLI bundle built by afterServerBuild
+├── vendor/                         # Compiled internal workspace packages referenced via file:
+├── node_modules/                   # Hoisted production dependencies with materialized symlinks
+├── package.json                    # Declares exports (. / ./embedded / ./standalone) and nocobase metadata
+├── pnpm-workspace.yaml             # Isolated install settings, allowBuilds, overrides, and patches
+├── .npmrc                          # Sanitized registry-only config
+├── variables.json                  # Environment variables read by the application
+└── config-manifest.json            # Declared application config schema metadata
 ```
 
-Key build rules and checks:
+`dist/package.json` declares `main: './server/embedded.js'`, `exports` (`.`, `./embedded`, `./standalone`), and build metadata (`nocobase.relocatable: true`, `nocobase.buildTarget`, `builtAt`, `developmentPlugins`, `pluginSources`). Because client assets build with `./` relative paths by default, the same `dist/` artifact can be mounted at `/`, `/main`, or any subpath without rebuilding; runtime HTML injection rewrites URLs on the fly (see [Deployment](deployment.md)).
 
-- **`dist/package.json` is generated strictly from `dependencies`**. Because the client is bundled into `dist/client/` while `dist/server/` keeps bare imports, every runtime value import in `server/`, `database/`, and `cli/` must be declared in `dependencies`, whereas client-only packages, tests, and build tooling belong in `devDependencies`. `pnpm build` automatically fails if a static server import is missing from `dist/package.json`.
-- **Internal workspace packages (`pnpm check:packages`)**. If the application owns internal packages under `packages/`, every package must declare a non-empty `check` script. `pnpm check:packages` (`node scripts/check-packages.mjs`) verifies and runs `pnpm --filter './packages/**' check` ahead of the root checks in `pnpm check`:
+## Dependency verification, native modules, and packaging
+
+### Server dependency checks and pnpm nocobase dist check
+
+Client code is bundled into `dist/client/` by Vite, whereas `dist/server/`, `dist/database/`, and `dist/cli/` keep bare ESM imports resolved against `dist/package.json` (generated from root `dependencies`):
+
+- Runtime value imports used by `server/`, `database/`, or `cli/` must be declared in root `dependencies`.
+- Client-only libraries, test tooling, and build tools belong in `devDependencies`.
+- Internal packages under `./packages/**` must define a non-empty `check` script verified by `pnpm check:packages`.
+
+`pnpm build` runs `verify-server-deps` automatically; to re-verify an existing `dist/` without rebuilding, run:
 
 ```bash
-pnpm check:packages
-pnpm check
-# Runs: check:packages -> nocobase openapi check -> lint -> format:check -> typecheck -> test -> build
+pnpm nocobase dist check
 ```
 
-- **Target platform and archive options**. `pnpm build` defaults to the host platform so `pnpm build && pnpm start` runs locally. When building for another server architecture or OS, pass explicit target flags (native `.node` addons must match target OS, architecture, libc, and Node ABI):
+### Cross-platform native module retargeting and dist retarget
+
+When build host and deployment host differ in OS, CPU architecture, or Node major version (such as building on macOS ARM64 and deploying to Linux x64), native `.node` addons must match the target ABI.
+
+You can retarget an already built `dist/` without recompiling client or TypeScript code:
 
 ```bash
-pnpm build --target linux-x64 --node-version 24
-pnpm build --target linux-arm64-musl --node-version 24 --tar
+pnpm nocobase dist retarget --target linux-x64 --node-version 24
 ```
 
-`--tar` additionally packages `dist/`, `config.example.yml`, and `Dockerfile`/`.dockerignore` (when present) into `storage/exports/dist.tar.gz`. Inspect `dist/package.json`'s `nocobase.buildTarget` (`platform`, `arch`, `libc`, `nodeMajor`, `nodeAbi`), `nocobase.relocatable`, and `nocobase.builtAt` to verify what an artifact targets before deploying it.
+Supported `--node-version` majors are `20`, `22`, `24` (default), and `26`. **Passing `--node-version current` throws an error** — use `--target current` to match the local host architecture and Node ABI. Retargeting updates `nocobase.buildTarget` in `dist/package.json`.
 
-### Publish an application release
+### Bundle pruning, --tar archives, and cli build
 
-Publishing a new release means rebuilding verified code and updating the existing production deployment while keeping the production database, runtime configuration (`config.yml`), secrets, and file storage intact.
+- **Artifact pruning**: Build automatically removes `.bin`, `.d.ts` declarations, third-party `.map` files, and `.md` docs inside `dist/node_modules/`.
+- **Deployment tarball (`--tar`)**: `pnpm nocobase build --tar` archives `dist/`, `config.example.yml`, and optional `Dockerfile` plus `Dockerfile.dockerignore` (not `.dockerignore`) into `storage/exports/dist.tar.gz`, stripping `.bin`, `dist/.env*`, `dist/config.yml`, `dist/config.yaml`, and `dist/storage`.
+- **Standalone CLI & runner bundles (`cli build`)**: `@nocobase/app-plugin-agents/cli` builds the universal CLI into `dist/runners/` during `afterServerBuild` (skip with `NOCOBASE_SKIP_CLI_BUILD=1`); for multi-platform standalone archives, run `pnpm nocobase cli build --targets ...` (see [Application CLI](cli/app-cli.md)).
 
-With an agent, specify the target host, deployment method, and installation directory:
+## Container images and plugin build hooks
 
-```text
-Please deploy the current application's new version to the existing server using Docker.
-The deployment directory is /srv/nocobase/shop. Keep the existing data and configuration, back up before updating, and check the app afterward.
-```
+### Dockerfile source vs. prebuilt modes
 
-Without an agent, finish tests, confirm the commit to release, back up database and files, and update using your existing deployment method (see [Deployment](../../manual/operations/deployment/overview.md) for full server commands):
+The template `Dockerfile` supports two modes via `ARG DIST`:
 
-| Deployment method | How to update |
-| --- | --- |
-| Docker | Build an image with a new tag (for example from a prebuilt `dist/`), update the image reference in Compose, and recreate the container while keeping existing configuration and storage mounts |
-| PM2 (`app-installer`) | Build and package with `pnpm build --target <target> --node-version 24 --tar`, upload the archive, and run `app-installer` `upgrade` against the existing installation directory |
+| Mode | Build arg | Behavior and use case |
+| --- | --- | --- |
+| **Source build (default)** | `--build-arg DIST=source` | Compiles natively on `$BUILDPLATFORM` and retargets native modules for `$TARGETARCH`, avoiding slow QEMU emulation |
+| **Prebuilt copy** | `--build-arg DIST=prebuilt` | Copies a host-built `dist/` directly, enforcing that `nocobase.buildTarget` matches `linux/<arch> glibc Node <major>` and `nocobase.relocatable === true` |
 
-If the release changes database schema, ship new migrations alongside the code and never edit or remove already-executed migrations. Keep the previous image or archive and matching database backup before cutover: rolling back application code alone does not reverse applied schema migrations.
+Running `pnpm build` and `pnpm nocobase dist retarget` in CI before building with `DIST=prebuilt` avoids reinstalling dev dependencies inside Docker.
 
-## Upgrade the application template
+### CDN_BASE_URL, runtime-modules, and build hooks
 
-### What a template upgrade changes
+- **`CDN_BASE_URL`**: Set `CDN_BASE_URL=https://cdn.example.com/my-app/` at build time to serve static bundles from a CDN; leave unset to keep `./` relocatable paths.
+- **`runtime-modules`**: Client builds emit `dist/client/runtime-modules/manifest.json` and shared modules so runtime extensions share a single React and framework runtime instance.
+- **Plugin build hooks**: Plugins registered in `cli/plugins.ts` can hook into `beforeBuild`, `afterClientBuild`, `afterServerBuild`, and `afterBuild`. See [CLI extensions](../plugins/extensions/cli.md) and [Build, register, and publish](../plugins/delivery/build-and-publish.md).
 
-An application generated by `create-app` contains both `@nocobase/*` package dependencies and application-owned template source copied into the project (routing, layouts, configuration factories, theme infrastructure, hooks, and test scaffolding). Upgrading NocoBase Core merges upstream changes from a newer template release while preserving your business features.
+## Template upgrades and compatibility checks
 
-Updating `@nocobase/*` packages individually is insufficient, and regenerating a fresh app must never overwrite an existing project. Packages evolve with independent versions; follow the dependency set declared by the target template.
+Upgrading the application template while preserving business code, migrations, themes, and permissions relies on template version metadata for a clean three-way merge, followed by eject and migration dry-run checks. For operator upgrade procedures, see [Upgrade guide](../../manual/operations/upgrade.md).
 
-Inspect the `nocobase` block in your root `package.json`:
+### Version metadata and three-way merge flow
 
-```json
-{
-  "nocobase": {
-    "templateKind": "app",
-    "templatePackage": "@nocobase/app-template-default",
-    "defaultTemplateVersion": "3.0.0-beta.10"
-  }
-}
-```
-
-- `templatePackage` identifies the source template (`@nocobase/app-template-default`, `@nocobase/app-template-pro`, or `@nocobase/app-template-enterprise`).
-- `defaultTemplateVersion` records the exact template release already merged into this repository (not your business application's `version`). Professional and Enterprise templates also record `upstreamTemplateVersion` and `upstreamTemplateCommit`.
-- Never bump `defaultTemplateVersion` until the source merge and acceptance checks have actually passed.
-
-### Before you begin
-
-- Commit existing work to Git, record `git rev-parse HEAD`, and perform the upgrade on a dedicated branch.
-- Read the target release notes, including Node.js (>= 24), pnpm, database, and custom plugin compatibility requirements.
-- Create a restorable database backup and retain runtime configuration, secrets, file storage, and the matching previous build.
-- Rehearse in an isolated verification environment that cannot reach production databases or send real external notifications. Starting the new build may run migrations automatically unless disabled, so complete backups and dry-run migration checks first.
-
-### Upgrade with an agent using nocobase-app-upgrade
-
-Open your coding agent in the application root. The built-in upgrade workflow lives in `.agents/skills/nocobase-app-upgrade/SKILL.md`, synchronized automatically by `postinstall` (`pnpm nocobase skills sync`). If the Skill is missing, reinstall from your lockfile or run:
+Root `package.json` records `nocobase.edition`, `templatePackage`, `upstreamTemplateVersion`, and `upstreamTemplateCommit` (plus `presets` on Enterprise). When fetching commercial (Pro or Enterprise) template packages manually, always pass the commercial registry flag to both `npm view` and `npm pack --json`:
 
 ```bash
-pnpm nocobase skills sync
+# List available versions (omit --@nocobase:registry for Community)
+npm view @nocobase/app-template-pro versions --json \
+  --@nocobase:registry=https://pkg-v3.nocobase.com/
+
+# Download base and target tarballs for three-way merge (use --json for exact tarball filename)
+npm pack @nocobase/app-template-pro@<target-version> --json \
+  --@nocobase:registry=https://pkg-v3.nocobase.com/
 ```
 
-The Skill guides the agent through three-way comparison (`BASE → TARGET` vs `BASE → PROJECT`), fetching the target release's `@nocobase/app-skills` guidance before planning, handling same-edition upgrades or explicit edition transitions (Community → Professional/Enterprise or Professional → Enterprise), reconciling ejected plugin overrides, and running full verification. Use a prompt such as:
+After merging structural template changes (`Dockerfile`, `vitest.config.ts`, `pnpm-workspace.yaml`, `scripts/`, `client/config/`, etc.), update `nocobase.edition`, `templatePackage` (when switching editions), `upstreamTemplateVersion`, and `upstreamTemplateCommit` — plus copy updated `nocobase.presets` on Enterprise — then run `pnpm install`.
 
-```text
-Please upgrade the NocoBase template and core packages used by this application to the newer release on its current release channel.
+### Ejected unit checks and database dry runs
 
-First inspect the project and give me a concrete plan without editing it:
-- State the current and target versions. If already at the target, say no upgrade is needed; do not downgrade.
-- Explain affected features, dependencies, configuration, ejected plugin overrides, and plugins, and which changes need my decision.
-- Explain how existing business features, themes, permissions, and data will be preserved, and how to recover if something goes wrong.
-- Identify irreversible data changes or historical records that need repair, explaining their cause and impact.
-
-After I confirm the plan, follow .agents/skills/nocobase-app-upgrade/SKILL.md on a separate branch.
-Do not overwrite the application, clear the database, or bump defaultTemplateVersion before verification passes.
-Verify old data, sign-in, ordinary-user permissions, and key business flows in a separate test environment.
-Report the before-and-after versions, adjustments, verification results, and remaining work.
-Confirm production deployment separately.
-```
-
-### Upgrade manually with a three-way template diff
-
-1. **Identify baseline and target** from the application root (using one Bash session so shell variables persist):
+After installing upgraded dependencies, verify compatibility and run the full quality gate before shipping:
 
 ```bash
-git status --short
-git rev-parse HEAD
-node -p "JSON.stringify(require('./package.json').nocobase, null, 2)"
-
-BASE_PACKAGE=$(node -p "require('./package.json').nocobase.templatePackage")
-BASE=$(node -p "require('./package.json').nocobase.defaultTemplateVersion")
-# For commercial templates (@nocobase/app-template-pro / @nocobase/app-template-enterprise),
-# add: --@nocobase:registry=https://pkg-v3.nocobase.com/
-npm view "$BASE_PACKAGE" dist-tags --json
+pnpm nocobase plugin eject --status          # Inspect ejected pages and API routes
+pnpm nocobase plugin eject --check           # Detect drift against upgraded plugins
+pnpm nocobase db apply --dry-run             # Preview pending database migrations
+pnpm nocobase db repair --dry-run            # Preview schema repair actions
+pnpm check                                   # Run full static, test, and build gate
 ```
 
-Prefer the `latest` tag by default unless you are targeting an explicit version or channel (`REQUESTED_VERSION` or `beta`). Compare `BASE` and `TARGET` by semantic version ordering: if equal, no upgrade is needed; if older, stop rather than downgrading. Once confirmed, create a branch:
-
-```bash
-TARGET=$(npm view "$BASE_PACKAGE@latest" version --prefer-online)
-printf 'Template: %s\nBase: %s\nTarget: %s\n' "$BASE_PACKAGE" "$BASE" "$TARGET"
-git switch -c "chore/upgrade-template-$TARGET"
-```
-
-2. **Fetch both template tarballs and target upgrade guidance** into a temporary directory outside the repo:
-
-```bash
-WORK=$(mktemp -d)
-
-for VERSION in "$BASE" "$TARGET"; do
-  ARCHIVE=$(npm pack "$BASE_PACKAGE@$VERSION" --prefer-online --ignore-scripts --silent --pack-destination "$WORK")
-  mkdir -p "$WORK/$VERSION"
-  tar -xzf "$WORK/$ARCHIVE" -C "$WORK/$VERSION" --strip-components=1
-done
-
-diff -rq "$WORK/$BASE" "$WORK/$TARGET"
-```
-
-Exit code `1` from `diff` is expected when differences exist. Also inspect `$WORK/$TARGET/AGENTS.md` and the `@nocobase/app-skills` version declared in `$WORK/$TARGET/package.json` for release-specific migration checklists (such as authorization, realtime, form feedback, list feedback, or plugin override updates).
-
-3. **Merge source and dependencies file by file**. Compare `BASE → TARGET` (upstream changes) alongside `BASE → PROJECT` (your customizations):
-
-```bash
-diff -u "$WORK/$BASE/client/routes.ts" "$WORK/$TARGET/client/routes.ts"
-diff -u "$WORK/$BASE/client/routes.ts" client/routes.ts
-```
-
-| Area | How to merge |
-| --- | --- |
-| Uncustomized framework files | Adopt the target version directly (including `client/locales/system/` and unmodified `client/components/ui/` primitives) |
-| Customized framework files | Reconcile both intents manually, preserving routes, themes, shell customizations, and application identity (`client/runtime.ts`, `client/service-provider.ts`) |
-| `package.json` | Merge target dependency versions and scripts while retaining your app name, business `version`, custom dependencies, internal `workspace:*` packages, and scripts |
-| Plugin registrations | Review `client/plugins.ts`, `server/plugins.ts`, and `cli/plugins.ts` together; retain plugins your business features use |
-| Migrations and seeds | Keep executed migration files untouched at their original paths; make corrections through new migrations |
-| Agent guidance | Merge app-specific rules in `AGENTS.md` and `.agents/rules/`; regenerate `.agents/skills/` via `pnpm nocobase skills sync` |
-
-Before dropping any file or `@nocobase/*` package removed by the target template, search `client/`, `server/`, `cli/`, `database/`, and `tests/` for references. For an approved NocoBase package removal, run `pnpm nocobase package remove <package-name>` while it is still declared so dependencies, Skills, and plugin registrations are cleaned up together.
-
-4. **Install dependencies, dedupe, and sync Skills** (keeping `defaultTemplateVersion` at `BASE` until verification passes):
-
-```bash
-pnpm install
-pnpm dedupe
-pnpm nocobase skills sync
-```
-
-Review `pnpm-lock.yaml` changes and resolve any version conflicts with `pnpm why <package-name>` rather than deleting the lockfile. If your application has ejected plugin pages or API routes, reconcile upstream changes and confirm both checks pass before starting the app (see [Plugin management](../plugins/delivery/build-and-publish.md)):
-
-```bash
-pnpm nocobase plugin eject --status
-pnpm nocobase plugin eject --check
-```
-
-5. **Check and apply database migrations in an isolated environment**. Point your configuration to the isolated verification database and run both read-only previews before starting the upgraded app:
-
-```bash
-pnpm nocobase db apply --dry-run --json
-pnpm nocobase db repair --dry-run --json
-```
-
-`db apply --dry-run` lists pending migrations and seeds; `db repair --dry-run` checks recorded migration checksums (add `--connection <name>` for additional connections). Stop and consult release notes on any unexpected checksum mismatch; never treat `db repair` as a routine step or edit executed migration files. Once backups and previews are verified, apply migrations in the isolated environment:
-
-```bash
-pnpm nocobase db apply --json
-```
-
-Production migrations run as part of deployment, never from a development checkout pointed at production.
-
-## Verify, finalize, and recover
-
-Run the full check suite from the application root (see [Testing and checks](testing.md)):
-
-```bash
-pnpm check
-```
-
-Start the isolated verification instance with `pnpm dev` and confirm:
-
-- Sign-in, navigation, System settings, Personal settings, language switching, and custom theme presets work as expected.
-- Retained business records, permissions (including restricted and read-only roles), background jobs, realtime updates, and plugin integrations behave correctly across refreshes and restarts.
-- If Playwright E2E tests are configured against the isolated test app, run `pnpm test:e2e`.
-
-Only after all static checks, automated tests, and runtime checks pass, update `nocobase.defaultTemplateVersion` in `package.json` to the exact resolved `TARGET` version (and for commercial templates, update `upstreamTemplateVersion` and `upstreamTemplateCommit`), then commit the merged source, manifest, and lockfile together.
-
-When deploying the upgraded release, retain the matching previous build artifact, configuration, and database/file backups. If a rollback is needed and the previous runtime cannot read the upgraded schema, restore the matching database and file backups and account for writes made since the backup.
+See [Source customization](../plugins/delivery/source-customization.md) for maintaining ejected units.

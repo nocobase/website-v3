@@ -1,29 +1,63 @@
 ---
 title: Server extensions
-metaDescription: Build reusable NocoBase 3 plugin Server services with ServiceTokens and ServiceProviders, manage lifecycle ownership, register permission catalogs, and enforce data access policies.
+metaDescription: Build NocoBase 3 server plugins around defineServerPlugin, covering ServiceTokens, ServiceProvider lifecycle ownership, self-contained routes and permissions, background jobs/queues/transactional messages, and testing.
 ---
 
-A plugin keeps reusable domain behavior in `server/services/`, defines its public contract and original `ServiceToken` in `server/tokens.ts`, and wires dependency injection, lifecycle management, and authorization resource catalogs through `server/providers/`.
+A plugin exposes its server capabilities through `./server` using **`defineServerPlugin()`**, which the host application registers explicitly in `server/plugins.ts`. General server APIs for containers, routes, authorization, and async runtimes are covered under Developing apps › Server; this guide focuses on the **`defineServerPlugin()` contract and plugin-specific cross-package boundaries**.
 
-For shared container fundamentals and application-level services, see [Service container](../../framework/dependency-injection.md), [Overview and runtime](../../framework/startup-lifecycle.md), and [Services and providers](../../app/server/services-and-container.md). For authorization concepts and data rules in applications, see [Auth, permissions, and data scopes](../../app/server/authorization.md) and [Authorization and data rules](../../app/server/authorization.md).
+## `defineServerPlugin` overview and contribution slots
 
-## Use an agent
-
-```text
-Extract announcement text preview into a plugin Server service returning trimmed
-text and its Unicode code-point count. Register a lazy singleton through the original
-Token and ServiceProvider and expose the contract to APIs and commands.
-Register the plugin's permission catalog in provider boot and enforce action and row
-policies on protected routes.
-```
-
-## Build a plugin service and ServiceProvider
-
-### 1. Define the contract and original Token
-
-In `@nocobase/app-plugin-announcements` (paths relative to the plugin root, keeping `@nocobase/service-provider` and `@nocobase/app-server` in `peerDependencies`), add `server/tokens.ts`:
+Declare all server contributions statically in `server/plugin.ts` and re-export the definition alongside deliberate public contracts from `server/index.ts`:
 
 ```ts
+// server/plugin.ts
+import path from 'node:path';
+import {
+  defineServerPlugin,
+  type AppServerPlugin,
+} from '@nocobase/app-server/plugins';
+
+import locales from './locales/index.js';
+import serviceProviders from './providers/index.js';
+import routes from './routes/index.js';
+
+const plugin: AppServerPlugin = defineServerPlugin({
+  packageName: '@nocobase/app-plugin-announcements',
+  baseDir: path.resolve(import.meta.dirname, '..'),
+  requiredConfigSections: ['announcements'],
+  serviceProviders,
+  routes,
+  database: {
+    migrations: './database/migrations',
+    seeds: './database/seeds',
+  },
+  locales,
+});
+
+export default plugin;
+```
+
+| Field | Required | Responsibility and further reading |
+| --- | --- | --- |
+| `packageName` | Yes | Scoped package name matching `package.json#name`; guards duplicate registration and default namespaces |
+| `baseDir` | Yes | Absolute base directory (`path.resolve(import.meta.dirname, '..')`); points to package root in source and `dist/` when built |
+| `serviceProviders` | No | Array of `ServiceProvider` constructors for services, permission catalogs, jobs, queue consumers, and cleanup |
+| `routes` | No | `defineApiRoutes()`, `defineRootRoutes()`, and `defineRepositoryApiRoutes()` contributions |
+| `database` | No | Migration and seed directories (default connection and named `connections`); see [Database extensions](database.md) |
+| `locales` | No | Lazy 12-locale server manifest; see [Internationalization extensions](i18n.md) |
+| `requiredConfigSections` / `configVariants` | No | Required configuration sections and dynamic entry variants; see [Configuration extensions](configuration.md) |
+
+> [!NOTE]
+> The legacy `queue: { jobs }` field is deprecated and ignored at startup. Register background jobs, queue consumers, and message-broker handlers inside `serviceProviders`.
+
+## Service contracts, ServiceTokens, and lifecycle
+
+### Export original Tokens and HTTP-free services
+
+When a plugin capability is shared with host routes, CLI commands, or peer plugins, declare the interface and original `ServiceToken` in `server/tokens.ts` and export them from `server/index.ts` (keep `@nocobase/service-provider` and `@nocobase/app-server` in `peerDependencies`):
+
+```ts
+// server/tokens.ts
 import {
   createServiceToken,
   type ServiceToken,
@@ -44,46 +78,21 @@ export const announcementPreviewToken: ServiceToken<AnnouncementPreviewService> 
   );
 ```
 
-Export the Token and contract from `server/index.ts`. Consumers must always import this exact Token object; creating a second `createServiceToken()` with the same name produces a different identity and cannot resolve the owner's binding.
+Consumers must import the original Token object from the provider's `./server` export—calling `createServiceToken()` again with the same string creates a distinct identity that will not resolve the binding. Place domain implementations in `server/services/` free of Hono contexts or HTTP status codes, passing per-call identity, policies, and transactions as method arguments rather than storing them on singleton fields.
 
-### 2. Implement domain logic without HTTP coupling
+### Register, initialize, and shut down safely in ServiceProviders
 
-Add `server/services/preview.ts`:
-
-```ts
-import type {
-  AnnouncementPreview,
-  AnnouncementPreviewService,
-} from '../tokens.js';
-
-export class DefaultAnnouncementPreviewService implements AnnouncementPreviewService {
-  public preview(text: string): AnnouncementPreview {
-    const normalized = text.trim();
-    return { text: normalized, length: Array.from(normalized).length };
-  }
-}
-```
-
-Keep Services independent of Hono context, HTTP status codes, route paths, and retry policies so HTTP routes, CLI commands, and background jobs can share them. Inject container dependencies (such as `databaseManagerToken`) through constructor arguments in the Provider, and pass per-call user identity, authorization policies, and transactions through method parameters rather than storing them on singleton fields.
-
-### 3. Register with a Provider and follow Server lifecycle
-
-Add `server/providers/preview.ts`:
+Implement `ServiceProvider<AppPluginApplication>` classes under `server/providers/` and default-export constructor arrays from `server/providers/index.ts` (never instantiate providers in the array):
 
 ```ts
-import {
-  ServiceProvider,
-  type ServiceContainer,
-} from '@nocobase/service-provider';
+// server/providers/preview.ts
+import type { AppPluginApplication } from '@nocobase/app-server/plugins';
+import { ServiceProvider } from '@nocobase/service-provider';
 
 import { DefaultAnnouncementPreviewService } from '../services/preview.js';
 import { announcementPreviewToken } from '../tokens.js';
 
-export interface AnnouncementPreviewApplication {
-  readonly container: ServiceContainer;
-}
-
-export class AnnouncementPreviewProvider extends ServiceProvider<AnnouncementPreviewApplication> {
+export class AnnouncementPreviewProvider extends ServiceProvider<AppPluginApplication> {
   public readonly name: string = '@nocobase/app-plugin-announcements/preview';
 
   public override register(): void {
@@ -92,170 +101,106 @@ export class AnnouncementPreviewProvider extends ServiceProvider<AnnouncementPre
       () => new DefaultAnnouncementPreviewService(),
     );
   }
-}
-```
 
-Aggregate Provider constructors in `server/providers/index.ts` (never instantiate classes inside the array) and reference `serviceProviders` from `server/plugin.ts`. Expose the public contract from `server/index.ts` while keeping the default plugin export:
-
-```ts
-export { default } from './plugin.js';
-export { announcementPreviewToken } from './tokens.js';
-export type {
-  AnnouncementPreview,
-  AnnouncementPreviewService,
-} from './tokens.js';
-```
-
-`ServiceContainer` provides `container.instance(token, value)` for existing values and `container.singleton(token, factory)` for synchronous lazy factories (`(resolver) => ...`). Every Provider participates in the Server startup sequence:
-
-```text
-register all Providers
-→ register locale resources
-→ boot all Providers
-→ create and mount all Route contributions
-→ start all Providers
-→ ready all Providers
-```
-
-| Phase | Appropriate work | Avoid |
-| --- | --- | --- |
-| `register()` | Synchronously bind instances and lazy factories | Async I/O, network calls, timers, schema changes |
-| `boot()` | Prepare async internals, register permission catalogs, validate dependencies | Assuming another Provider has completed `start()` |
-| `start()` | Start workers, listeners, connections, or timers | Registering new container bindings |
-| `ready()` | Transition internal services after all Providers started | Assuming the external HTTP server is already listening |
-| `shutdown()` | Stop and await only resources this Provider created | Instantiating unused lazy services or closing host services |
-
-Always use `this.app.container.resolveIfCreated(token)` in `shutdown()` so cleanup never constructs an unused singleton, and never close shared host resources such as `DatabaseManager`, logger, or queue services.
-
-### 4. Consume and verify the service contract
-
-- **HTTP routes**: after validating input, call `app.container.resolve(announcementPreviewToken).preview(text)` and return `{ data }`; see [Routes and HTTP APIs](server.md).
-- **CLI commands**: resolve the same Token inside `this.withApp(async ({ app }) => ...)` (requires the App to register the plugin's Server entry); see [CLI extensions](cli.md).
-- **Sibling plugins**: declare the providing plugin in `peerDependencies` and import the Token from its `./server` export; see [Manifest and public exports](../start/create-and-structure.md).
-
-Verify lazy registration and shared identity in `tests/server/service-provider.test.ts`:
-
-```ts
-import { ServiceContainer } from '@nocobase/service-provider';
-import { expect, it } from 'vitest';
-
-import { announcementPreviewToken } from '../../server/index.js';
-import { AnnouncementPreviewProvider } from '../../server/providers/preview.js';
-
-it('registers one lazy service behind the public Token', () => {
-  const container = new ServiceContainer();
-  expect(() => container.resolve(announcementPreviewToken)).toThrow();
-  new AnnouncementPreviewProvider({ container }).register();
-  expect(container.resolveIfCreated(announcementPreviewToken)).toBeUndefined();
-  const service = container.resolve(announcementPreviewToken);
-  expect(service.preview('  欢迎 👋  ')).toEqual({ text: '欢迎 👋', length: 4 });
-  expect(container.resolve(announcementPreviewToken)).toBe(service);
-});
-```
-
-## Plugin permission catalog registration
-
-Plugins integrate with the host App's authorization service rather than inventing separate permission tables. Follow this workflow so Client pages, role editors, Server routes, API keys, and Agents stay aligned.
-
-### 1. Share access constants across layers
-
-Export stable `pageAccess(...)` and `actionAccess(...)` constants from `shared/access.ts` using `@nocobase/authorization/core`:
-
-```ts
-import { actionAccess, pageAccess } from '@nocobase/authorization/core';
-
-export const ORDERS_PAGE = pageAccess('sales.orders');
-export const ORDERS_VIEW = actionAccess('orders', 'view');
-export const ORDERS_EDIT = actionAccess('orders', 'edit');
-export const DELIVERY_SETTINGS_PAGE = pageAccess('settings.delivery');
-export const DELIVERY_CONFIG_READ = actionAccess('delivery.configuration', 'read');
-export const DELIVERY_CONFIG_MANAGE = actionAccess('delivery.configuration', 'manage');
-```
-
-Page checks belong exclusively to browsers (for navigation and `useCan`), never to Server API routes or API keys.
-
-### 2. Register operations in Provider `boot()`
-
-Resolve `authorizationToken` in your Server Provider's `boot()` phase and register each resource once via `authz.resources.define(...)`:
-
-```ts
-import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
-import type { AppPluginApplication } from '@nocobase/app-server/plugins';
-import { ServiceProvider } from '@nocobase/service-provider';
-
-export class DeliveryPermissionsProvider extends ServiceProvider<AppPluginApplication> {
-  public readonly name: string = '@nocobase/app-plugin-delivery/permissions';
-
-  public override boot(): void {
-    const authz = this.app.container.resolve(authorizationToken);
-    const label = (key: string) => ({
-      ns: '@nocobase/app-plugin-delivery',
-      key,
-    });
-
-    authz.resources.define({
-      id: 'delivery.configuration',
-      surface: 'settings',
-      title: label('permissions.configurationTitle'),
-      usedOn: ['settings.delivery'],
-      actions: {
-        read: {
-          title: label('permissions.read'),
-          defaultFor: ['settings.delivery'],
-        },
-        manage: {
-          title: label('permissions.manage'),
-          requires: ['read'],
-          humanOnly: label('permissions.manageHumanOnlyReason'),
-        },
-      },
-    });
+  public override async shutdown(): Promise<void> {
+    const service = this.app.container.resolveIfCreated(announcementPreviewToken);
+    if (service) {
+      // Release only resources created and owned by this Provider
+    }
   }
 }
 ```
 
-Choose the resource shape that matches the capability:
+Follow strict host lifecycle ownership boundaries (see [Services and container](../../app/server/services-and-container.md) for the full boot timeline):
 
-- **Switch resource** (no data rows): omit `collection` and define actions such as `read` and `manage` (standard for singleton settings under `surface: 'settings'`).
-- **Single-collection resource**: set `collection: 'orders'` and use standard table actions `view`, `create`, `edit`, and `delete` (domain verbs such as `approve` can specify `on: 'update'`).
-- **Multi-table resource**: declare `collections: { order: 'orders', buyer: 'buyers' }` with slot-based `scopes`, `fields`, and `relations`, plus `objectSlot: 'order'` when scoped API keys pick records so record picking is never ambiguous.
-- **Metadata fields**: localize `title`, `description`, and `humanOnly` reasons; use `usedOn`, `defaultFor`, and `requires` to express page links, role-editor suggestions, and action dependencies (they guide configuration and do not replace runtime grants).
+- **Keep `register()` synchronous and side-effect-free**: bind singletons/instances or register extension factories only; do not perform network I/O or read `writable` config sections (which emits `CONFIG_READ_BEFORE_STORE`).
+- **Use `boot()` for initialization and declarations**: read writable config, subscribe to live config changes, define authorization resources, and register queue or message-broker consumers.
+- **Use `start()` / `ready()` for active workers**: start plugin-owned executors, listeners, or timers without assuming the external HTTP port is already listening during `ready()`.
+- **Never overreach in `shutdown()`**: guard cleanup with `resolveIfCreated()` so shutdown never constructs lazy singletons, and **never shut down** host-shared `DatabaseManager`, logging, caching, queue, or job services.
 
-## Default access policies and authorization enforcement
+## HTTP routes and security boundaries
 
-### Enforce action gates and data policies on routes
+### Contribute routes with `defineApiRoutes` and `defineRootRoutes`
 
-After authentication, place `authz.guard(check)` before `apiValidator()`. Because `authz.guard()` checks only whether the caller may attempt the action, every handler must also enforce the matching runtime policy:
+Contribute `/api` endpoints via `defineApiRoutes()` and root-level endpoints (such as webhooks or downloads) via `defineRootRoutes()`, passing them in `defineServerPlugin({ routes })`. Enforce four cross-package constraints (see [Routes](../../app/server/routes.md)):
 
-- **Switches (no rows)**: call `await ctx.require(check)`.
-- **Single collection**: resolve `const policy = await ctx.policy(check)` and pass it to `db.repository('orders').withPolicy(policy)` (or the transaction repository equivalent).
-- **Multiple collections**: resolve `const policies = await ctx.policies(check)` and bind each slot's policy inside the database transaction.
-- **Repository CRUD routes**: protect generated single-collection endpoints via `authz.database.authorizeRepository`.
-- **Delegated background work**: build a scoped context with `authz.for(identity)`.
+- **Own every route's security boundary**: never rely on another plugin's middleware or registration order. Explicitly attach authentication (`authenticationToken`) and authorization (`authorizationToken`) on protected routes, or declare `security: []` and test anonymous access for public protocol boundaries.
+- **Namespace custom paths in camelCase**: place custom endpoints under `/<namespace>/...`, returning `{ data }`, raising `ApiError` with stable `reason` codes, validating input with `apiValidator()`, and documenting every route with `describeRoute()`. Use `defineRepositoryApiRoutes()` for collection CRUD (see [Database extensions](database.md)).
+- **Resolve host services inside the route factory**: obtain Tokens from `app.container.resolve()` inside `defineApiRoutes((app) => ...)` rather than constructing clients at module top level.
+- **Follow ejectable rules when opening source takeover**: register ejectable routes in `package.json#nocobase.ejectable.server` keyed by `operationId` (see [Source customization](../delivery/source-customization.md)).
 
-### Row selection, default access, and rule composition
+### Register permission catalogs and apply data policies
 
-After passing the action gate, NocoBase computes accessible rows in a deterministic order:
+Integrate directly with the host authorization service instead of creating custom permission tables (see [Authorization](../../app/server/authorization.md)):
 
-1. **Union** **default access** policies, role-level record selections, and **sharing rules** (when the corresponding rule plugins are installed).
-2. **Intersect** **restriction rules** and any **scoped API key** object limits (`keyScope.objects(id)`).
-3. Mark person-dependent `defineRecordAccess` strategies with `.personal()`. Create operations have no pre-existing row scope; validate referenced related records independently.
-4. Seed editable initial role grants through `definePermissionSet`, calling `.grant(pageAccess(...))` and `.grant(actionAccess(...), { scope })` separately.
+1. Export shared `pageAccess(...)` and `actionAccess(...)` constants from `shared/access.ts` using `@nocobase/authorization/core`.
+2. In `ServiceProvider.boot()`, resolve `authorizationToken` and call `authz.resources.define(...)` (omitting `collection` for toggle resources, declaring `collection` for single-table resources, or `collections` plus `objectSlot` for multi-table resources) with `{ ns: '<packageName>', key }` descriptors for `title`, `description`, and `humanOnly`.
+3. Guard routes in order `authentication` → `authz.guard(check)` → `apiValidator()`, then enforce data policies inside handlers with `ctx.require(check)`, `ctx.policy(check)`, or `ctx.policies(check)`. Enable `authentication.required({ scopedKeys: true })` only on non-`humanOnly` routes.
+4. Annotate state-changing endpoints with `describeAudit()` from `@nocobase/audit`, keeping secrets out of audit metadata.
 
-### API keys, Agents, host extensions, and audit events
+## Background jobs, queues, and transactional messages
 
-- **Scoped keys and Agents**: opt eligible endpoints into `authentication.required({ scopedKeys: true })`, never on `humanOnly` actions; use `requireSignInSession()` for sensitive session-only operations. Agents intersect their allowlist with the calling user and optional key, inheriting row limits; keep administration settings unselected by default and configure `agentDefault` deliberately.
-- **Extending the host authorization engine**: register custom verified subjects via `authz.subjects.add`, custom surfaces via `authz.surfaces.register` and `beforeAuthorize`, protected permission sets via `authz.permissionSets.protect`, and custom role-editor tabs or subject checks via `authorizationSettingsToken`.
-- **Audit events**: attach `describeAudit()` from `@nocobase/audit` on important mutation routes (`action`, `target`, `resolveTargets`, optional `captureBody`, and `redact` rules for sensitive fields/paths). Audit delivery runs asynchronously after the response and never blocks business transactions.
+Plugins always reuse host-managed asynchronous runtimes configured by the App (`memory` / `inMemory` locally, `redis` / `rabbitmq` in production) and never override global backend settings. See [Background jobs](../../app/server/jobs.md), [Scheduler](../../app/server/scheduler.md), [Queues](../../app/server/queues.md), and [Message broker](../../app/server/message-broker.md) for full runtime semantics.
 
-### Verify permission declarations and runtime policies
+### `JobExecutor` and `ScheduleExecutor` lifecycle
 
-Run the authorization static validator from the App root (or pass `--dir <plugin-directory>` inside a plugin workspace) alongside plugin checks and production route tests:
+Follow these ownership rules when registering one-off jobs (`JobExecutor`) or recurring schedules (`ScheduleExecutor`):
 
-```bash
-pnpm nocobase authorization check
-pnpm --filter @nocobase/app-plugin-announcements check
-pnpm build
+- **Namespace job names and scopes with your package name**: e.g., `static readonly jobName = '@acme/app-plugin-announcements/summary'`, keeping `jobName` stable across refactors so queued work survives deploys.
+- **Keep payloads strictly JSON and inject services via closures**: pass IDs rather than live instances or credentials, check `context.signal.throwIfAborted()`, and make writes idempotent under at-least-once delivery.
+- **Register jobs before `setup()`, accept after `setup()`, stop first in `shutdown()`**: resolve `jobExecutorServiceToken` in `ServiceProvider.start()`, register every job class before `executor.setup()`, and reject new enqueues before awaiting `executor.shutdown()`. Never remove persistent schedules during `shutdown()`, and never shut down the host `jobExecutorServiceToken`.
+
+```ts
+// server/jobs/provider.ts (core lifecycle skeleton)
+import { jobExecutorServiceToken } from '@nocobase/app-server/jobs';
+import type { AppPluginApplication } from '@nocobase/app-server/plugins';
+import type { JobClass, JobExecutor } from '@nocobase/jobs';
+import { ServiceProvider } from '@nocobase/service-provider';
+
+export class AnnouncementJobsProvider extends ServiceProvider<AppPluginApplication> {
+  private executor?: JobExecutor;
+  private accepting = false;
+
+  public override async start(): Promise<void> {
+    const jobs = this.app.container.resolve(jobExecutorServiceToken);
+    const SummaryJob: JobClass<{ id: string }> = createSummaryJob(/* inject services */);
+    this.executor = jobs.getJobExecutor('@nocobase/app-plugin-announcements');
+    // Register every job class before setup() so resumed jobs find their handler
+    this.executor.registerJob(SummaryJob);
+    await this.executor.setup();
+    this.accepting = true;
+  }
+
+  public override async shutdown(): Promise<void> {
+    this.accepting = false;
+    const executor = this.executor;
+    this.executor = undefined;
+    await executor?.shutdown();
+  }
+}
 ```
 
-Verify English and Chinese permission labels, seed references, and surface boundaries, and exercise denied roles, row-limited callers, guessed IDs, scoped API keys, `humanOnly` rejections, and Agent calls through real `createRouter()` tests. See [Plugin configuration and system settings](configuration.md) for settings permission patterns.
+### Queue consumers and transactional outbox / inbox
+
+- **Queues (`@nocobase/queue`)**: resolve `queueServiceToken` (`@nocobase/app-server/queue`) in `boot()`, register handlers via `queue.consumer('<packageName>/...').consume(withChannel(...))`, and await the returned unsubscribe function in `shutdown()`.
+- **Message broker (`@nocobase/message-broker`)**: resolve `messageBrokerServiceToken` (`@nocobase/app-server/message-broker`) in `boot()`, subscribe with `inbox: true` for idempotent consumption and unsubscribe in `shutdown()`. Publish inside business transactions via `publish(message, { transaction })` with a stable `messageId`.
+
+## Verification and testing
+
+Test production server exports using `@nocobase/app-testing/server`, real containers, and real route contributions (see [Plugin testing](../delivery/testing.md)):
+
+- **Container and Token tests**: verify lazy singleton creation, shared Token identity, and `resolveIfCreated()` cleanup.
+- **Production route tests**: invoke `apiRoutes.createRouter(app)` to cover unauthenticated requests, unauthorized roles, guessed IDs, `humanOnly` rejections, scoped API keys, and OpenAPI validation (`findUndeclaredApiRoutes()` and `findApiDocumentSchemaProblems()`).
+- **Static and workspace checks**:
+
+```bash
+pnpm --filter @nocobase/app-plugin-announcements check
+pnpm nocobase authorization check
+pnpm nocobase openapi check
+```
+
+## Related documentation
+
+- Core server APIs: [Services and container](../../app/server/services-and-container.md), [Routes](../../app/server/routes.md), [Authorization](../../app/server/authorization.md), [Background jobs](../../app/server/jobs.md)
+- Focused plugin extension guides: [Database extensions](database.md), [Configuration extensions](configuration.md), [Internationalization extensions](i18n.md)
+- Structure and ejectable APIs: [Plugin structure](../start/plugin-structure.md), [Source customization](../delivery/source-customization.md)

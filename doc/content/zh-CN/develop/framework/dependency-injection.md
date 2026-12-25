@@ -1,157 +1,274 @@
 ---
 title: 依赖注入容器
-metaDescription: 掌握 @nocobase/service-provider 服务容器、Token 契约、前后端服务接入，以及 ServiceProvider 的注册与生命周期管理。
+metaDescription: 深入解析 @nocobase/service-provider 容器状态机、ServiceToken 对象身份与 peerDependencies 打包边界、ServiceProviderRegistry 阶段屏障，以及前后端容器集成与测试替身模式。
 ---
 
-服务容器将服务的使用者与创建方式分开。调用方依赖接口和 Token，应用在组装时决定使用哪个实现。`@nocobase/service-provider` 为应用和插件提供同一套容器、Token 与 `ServiceProvider` 生命周期机制。浏览器和服务端各自拥有容器和实例；共享契约不表示跨网络共享内存对象。
+`@nocobase/service-provider` 为 NocoBase 3 服务端（`Application.container`）与客户端（`ClientApplication.container` / `services`）提供统一的服务容器、Token 契约与 `ServiceProvider` 生命周期模型。它将服务的调用契约与构造方式解耦，使应用在组装或测试阶段能够确定性地管理依赖与资源释放。
 
-业务行为写在 Service，注册和资源生命周期写在 Provider。只有一个调用方的纯函数通常不需要容器；当多个入口共享能力、需要替换实现或管理启动与清理资源时，再使用 `ServiceProvider`。
+服务端与浏览器各自持有独立的容器、实例和生命周期；共享类型或 Token 模块不会跨网络共享内存对象。仅由单一模块调用的纯函数无需放进容器；当能力需要跨入口复用、可替换实现或绑定启动与关闭资源时，再通过容器与 `ServiceProvider` 管理。整体启动时序见[启动生命周期](startup-lifecycle.md)，框架内置 Token 清单见[服务 Token 参考](../reference/service-tokens.md)。
 
-## ServiceContainer API
+## ServiceContainer 状态机与 API
 
-### 注册与解析
+`ServiceContainer` 实现只读解析接口 `ServiceResolver`（`has`、`resolve`、`resolveIfCreated`），并额外提供 `instance` 与 `singleton` 两个绑定方法。
 
-```ts
-import { ServiceContainer, createServiceToken } from '@nocobase/service-provider';
+### 核心方法与独立示例
 
-interface Titles { normalize(value: string): string }
-const titlesToken = createServiceToken<Titles>('example.titles');
-const container = new ServiceContainer();
-container.singleton(titlesToken, () => ({ normalize: (value) => value.trim() }));
-
-const titles = container.resolve(titlesToken);
-console.log(titles.normalize('  Order  ')); // Order
-```
-
-这是可独立运行的容器示例。应用代码应使用已有 `app.container`，不要为每个页面、请求或插件新建全局容器。
-
-| 方法 | 行为 |
+| 方法 | 行为与约束 |
 | --- | --- |
-| `instance(token, value)` | 注册已经创建的值 |
-| `singleton(token, factory)` | 第一次解析时同步创建，之后返回同一实例 |
-| `resolve(token)` | 解析服务；缺失或循环依赖时报错 |
-| `has(token)` | 检查是否绑定，不触发创建 |
-| `resolveIfCreated(token)` | 只返回已创建值，未创建时为 `undefined` |
+| `instance(token, value)` | 绑定已经创建好的值，直接进入 `created` 状态；重复绑定同一 Token 会抛错 |
+| `singleton(token, factory)` | 注册同步延迟工厂，初始为 `pending` 状态；首次 `resolve()` 时创建并缓存单例 |
+| `has(token)` | 判断 Token 是否已注册，不触发工厂执行 |
+| `resolve(token)` | 解析服务实例；未注册、存在循环依赖或工厂曾失败时立即抛错 |
+| `resolveIfCreated(token)` | 仅在绑定已处于 `created` 状态时返回实例，否则返回 `undefined`（绝不触发创建或重抛失败） |
 
-### 依赖如何传入
-
-`singleton` 工厂接收 resolver，可以解析其他已注册服务，再通过构造函数传入业务实现。业务类因此可以在测试中直接接收替身，无需知道应用对象。
-
-工厂是同步的。数据库连接、SDK 登录或其他异步准备放在 `ServiceProvider` 的生命周期中，避免把 Promise 错当成服务实例。
-
-### 作用域和失败
-
-这里的单例属于一个容器，不是跨进程或跨浏览器单例。容器不自动创建请求作用域；用户身份、事务和取消信号作为方法参数传递。
-
-同一个 Token 重复绑定会报错；循环依赖也会被检测。工厂失败后该绑定保留失败状态，不应将首次解析当成自动重试循环。需要可恢复连接时，由服务实现明确的恢复策略。
-
-## 服务契约与 Token
-
-服务契约描述调用方能够做什么；Token 用来在容器中找到实现。将接口与 Token 放在公开模块，可以让应用、插件和测试使用同一约定，而无需引用内部类。
-
-### 定义稳定的入口
+下面的独立示例演示延迟单例、依赖解析与 `resolveIfCreated()` 行为：
 
 ```ts
-import { createServiceToken } from '@nocobase/service-provider';
+import {
+  ServiceContainer,
+  createServiceToken,
+} from '@nocobase/service-provider';
 
-export interface TitleService {
-  normalize(value: string): string;
+interface Clock {
+  now(): number;
+}
+interface AuditFormatter {
+  format(message: string): string;
 }
 
-export const titleServiceToken =
-  createServiceToken<TitleService>('@example/orders/title-service');
+const clockToken = createServiceToken<Clock>('example.clock');
+const formatterToken = createServiceToken<AuditFormatter>('example.formatter');
+
+const container = new ServiceContainer();
+container.instance(clockToken, { now: () => Date.now() });
+container.singleton(formatterToken, (resolver) => {
+  const clock = resolver.resolve(clockToken);
+  return { format: (message) => `[${clock.now()}] ${message.trim()}` };
+});
+
+container.resolveIfCreated(formatterToken); // undefined（尚未创建）
+const formatter = container.resolve(formatterToken);
+formatter.format('  ready  ');
 ```
 
-实现类可以变化，消费方继续依赖 `TitleService`。跨插件使用时，从提供方的公开 `client` 或 `server` 入口重新导出接口与 Token，并在消费者依赖中声明该包。
+在应用或插件代码中应始终使用宿主提供的 `app.container`，不要为单个请求、页面或插件另建全局容器。
 
-### 对象身份与打包边界
+### 四态绑定转换与错误保证
 
-`createServiceToken()` 每次都会创建新对象。即使字符串相同，两个 Token 也不是同一标识。消费方必须导入提供方导出的原始 Token，不能自行重建。
+每个绑定在容器内部维护 `pending`、`creating`、`created` 与 `failed` 四种状态：
 
-包重复安装、私有深层路径和错误的打包方式都可能让相同源码产生两份运行时模块。共享运行时依赖按公开包的 peer 范围对齐；用包管理器检查重复版本和导出边界。
+```text
+instance(token, value) ─────────────────────────▶ created
+singleton(token, fn) ─▶ pending ─▶ creating ────▶ created
+                                      │
+                                      └─────────▶ failed（永久缓存错误）
+```
 
-### 契约设计、演进与替身
+状态转换提供四项严格保证：
 
-契约优先返回业务数据，明确异步结果、错误和资源归属。避免将整个 Application、Hono Context 或组件实例作为所有方法的必需参数；这些会让服务与具体宿主紧密耦合。
+- **拒绝重复绑定**：对同一 Token 再次调用 `instance()` 或 `singleton()` 会直接抛出 `Service "<name>" is already registered.`，防止后注册者静默覆盖先注册者。
+- **循环依赖检测**：工厂执行期间该 Token 处于 `creating` 状态并压入解析栈 `resolving`；若嵌套调用再次解析栈中任意 Token，立即抛出 `Circular service dependency detected: A -> B -> A.`。
+- **失败状态永久缓存**：若工厂抛出异常，绑定切换至 `failed` 并记录 `error`，后续所有 `resolve()` 调用直接重抛同一错误，不会隐式重试工厂。需要重连或降级恢复时，应在服务内部实现显式恢复策略。
+- **工厂必须同步**：`ServiceFactory<T>` 是同步函数，不能把 `Promise` 当作服务实例返回，也不应在工厂中执行数据库或网络 I/O。异步初始化统一放到 `ServiceProvider.boot()` 或 `start()` 中完成。
 
-前后端可以共享数据类型，但服务 Token 并不会跨网络解析。浏览器服务调用服务端能力时，通过 API 客户端实现其契约。服务端私密依赖不能因为共享接口进入浏览器包。
+## ServiceToken 身份与打包边界
 
-新增必需方法或改变返回语义会影响所有消费者，应与版本和测试一起更新。容器拒绝重复绑定；测试替身应在测试组装时选择，而不是在应用启动后偷偷覆盖原绑定。
+`ServiceToken<T>` 同时承载 TypeScript 类型约束与容器内部的运行时查找键，正确理解其对象身份语义对跨插件协作至关重要。
 
-## 前后端服务接入
+### 引用相等性与公开导出规则
 
-| 位置 | 注册方式 | 使用方式 |
+`createServiceToken<T>(name)` 会校验名称非空白，然后返回 `Object.freeze({ name })`。`ServiceContainer` 内部以 `Map<ServiceToken<unknown>, ServiceBinding>` 存储绑定，查找依据是**对象引用相等性**而非字符串 `name`：
+
+- 连续调用两次 `createServiceToken('orders.service')` 会得到两个不同的冻结对象，二者在容器中互不匹配。
+- `name` 字符串仅用于错误提示与循环依赖链路输出。
+
+跨模块或跨插件共享服务时，必须遵循公开重导出规则：在独立的契约模块（如 `server/tokens.ts` 或 `client/tokens.ts`）中声明接口与 Token，并从包的公开子路径（`server/index.ts` 或 `client/index.ts`）统一导出：
+
+```ts
+// server/tokens.ts
+import {
+  createServiceToken,
+  type ServiceToken,
+} from '@nocobase/service-provider';
+
+export interface NoticeFormatter {
+  format(text: string): string;
+}
+
+export const noticeFormatterToken: ServiceToken<NoticeFormatter> =
+  createServiceToken<NoticeFormatter>('@example/notice/formatter');
+
+// server/index.ts
+export { noticeFormatterToken } from './tokens.js';
+export type { NoticeFormatter } from './tokens.js';
+```
+
+消费方必须直接从提供方的公开子路径导入原始 Token，既不能用相同字符串自行重建，也不应通过深层路径导入提供方内部源文件。
+
+### 通过 peerDependencies 防止双份副本分裂
+
+即使源码完全一致，只要依赖安装或打包结果在运行期产生了两份模块副本，Token 身份就会分裂：
+
+1. 提供方加载副本 A，执行 `createServiceToken()` 得到 `tokenA`，并以 `tokenA` 注册进 `app.container`。
+2. 消费方加载副本 B，执行 `createServiceToken()` 得到 `tokenB`。
+3. 尽管 `tokenA.name === tokenB.name`，由于 `tokenA !== tokenB`，消费方调用 `app.container.resolve(tokenB)` 时仍会抛出 `Service "..." is not registered.`。
+
+因此，插件必须将 `@nocobase/service-provider` 以及所有被消费其 Token 的提供方插件声明在 `peerDependencies` 中，与宿主应用解析为同一份运行时实例，同时在构建配置中将运行时子路径标记为外部依赖，避免打包内联复制。包依赖与导出约束见[项目约定](../reference/project-conventions.md)与[服务端扩展](../plugins/extensions/server.md)。
+
+## ServiceProvider 与 ServiceProviderRegistry 生命周期模型
+
+`ServiceProvider<TApplication>` 将服务绑定与资源生命周期收拢到一处，由 `ServiceProviderRegistry` 按全局阶段屏障统一调度。
+
+### 注册约束与阶段屏障
+
+`ServiceProvider` 要求子类声明唯一标识 `readonly name: string`，并提供同步的 `register()` 以及异步的 `boot()`、`start()`、`ready()`、`shutdown()` 五个钩子（基类默认为空实现）。
+
+`ServiceProviderRegistry` 维护以下不变式与阶段流转：
+
+- **仅允许在注册前添加**：`add(provider)` 只能在注册表处于 `new` 阶段（即调用 `registerAll()` 之前）执行；启动开始后无法动态追加 Provider。
+- **名称全局唯一**：重复添加相同 `provider.name` 会立即抛出 `Service provider "<name>" is already registered.`。
+- **全员阶段屏障**：调度顺序为 `registerAll()` → `bootAll(options?)` → `startAll()` → `readyAll()` → 逆序 `shutdown()`。每一阶段都会等所有 Provider 全部完成后，再进入下一阶段，而不是单个 Provider 一次性跑完五个钩子。
+- **可选优先启动钩子**：`bootAll({ first, afterFirst })` 支持先启动指定名称的 Provider 并运行 `afterFirst` 回调，再对其余处于 `registered` 状态的 Provider 执行 `boot()`。服务端 `Application` 借助该机制先启动 `@nocobase/app-server/database`，再依次挂载配置存储和注册语言包，最后启动其余业务 Provider，详见[启动生命周期](startup-lifecycle.md)。
+
+### 各钩子职责与 resolveIfCreated() 安全清理
+
+| 钩子 | 同步或异步 | 推荐工作 |
 | --- | --- | --- |
-| 应用客户端 | 应用客户端 ServiceProvider，由运行时接入 | React 中用 `useService()`，普通服务通过构造参数取得依赖 |
-| 插件客户端 | `client/plugin.ts` 的 `serviceProviders` | 从插件公开入口导入 Token，使用当前客户端容器 |
-| 应用服务端 | 应用 Provider 聚合入口，由运行时接入 | 通过 `app.container.resolve()` 解析后传给业务代码 |
-| 插件服务端 | `server/plugin.ts` 的 `serviceProviders` | 使用宿主容器，生命周期由应用统一调度 |
+| `register()` | 同步 | 使用 `instance()` 或 `singleton()` 绑定服务；不执行网络请求、数据库访问或可写配置读取 |
+| `boot()` | 异步 | 解析所需依赖、读取已就绪配置、完成连接检查或注册事件与队列处理器 |
+| `start()` | 异步 | 启动自己拥有的订阅、定时器、消费者或后台工作循环 |
+| `ready()` | 异步 | 所有 Provider 均已启动后的应用内部就绪收尾 |
+| `shutdown()` | 异步 | 按逆序停止并等待自己拥有的资源释放 |
 
-应用的 Provider 汇总通常位于 `client/service-provider.ts` 和 `server/providers/index.ts`，以项目当前运行时引用为准。文件存在不等于已经注册。具体接入见[客户端服务](../app/client/services-and-container.md)、[服务与 Provider](../app/server/services-and-container.md)与[插件清单与导出](../plugins/start/create-and-structure.md)。
+在 `shutdown()` 中务必使用 `resolveIfCreated()` 检查已创建的延迟单例，防止应用在启动早期失败回滚时反而为了关闭而首次实例化服务：
 
-### 客户端服务与可订阅状态
+```ts
+import type { Application } from '@nocobase/app-server/application';
+import {
+  ServiceProvider,
+  createServiceToken,
+} from '@nocobase/service-provider';
 
-客户端服务适合保存跨页面的业务协作逻辑、请求封装或共享状态。组件负责展示，服务负责可独立调用的行为；短暂的表单输入通常仍放在组件或 React Context 中。
+interface MetricsFlusher {
+  start(): Promise<void>;
+  close(): Promise<void>;
+}
+
+export const metricsFlusherToken =
+  createServiceToken<MetricsFlusher>('app.metrics-flusher');
+
+export class MetricsProvider extends ServiceProvider<Application> {
+  public readonly name = 'app.metrics';
+
+  public override register(): void {
+    this.app.container.singleton(metricsFlusherToken, () => createFlusher());
+  }
+
+  public override async start(): Promise<void> {
+    await this.app.container.resolve(metricsFlusherToken).start();
+  }
+
+  public override async shutdown(): Promise<void> {
+    await this.app.container.resolveIfCreated(metricsFlusherToken)?.close();
+  }
+}
+```
+
+若 Provider 只绑定纯计算服务而不持有外部资源，无需定义空的 `boot()`、`start()` 或 `shutdown()` 方法；同时切勿在 `shutdown()` 中关闭从容器解析来的共享框架服务（如 `DatabaseManager` 或日志服务）。
+
+## 客户端与服务端容器集成模式
+
+虽然两端共享同一套容器实现，但浏览器 React 渲染模型与 Node.js 并发请求模型对容器集成提出了各自明确的边界要求。
+
+### 客户端容器、useService() 与 React Provider 边界
+
+在客户端，`@nocobase/app-client` 通过 `useService(token)` 从当前 `ClientApplication.services` 同步解析服务：
+
+```ts
+export function useService<T>(token: ServiceToken<T>): T {
+  return useClientApplication().services.resolve(token);
+}
+```
+
+`useService()` 仅返回服务引用，**不会**监听服务内部字段变更，也不会触发 React 重渲染。当服务持有需要驱动界面的可变状态时，应通过 `useSyncExternalStore` 将订阅接口桥接到组件：
 
 ```ts
 import type { ClientApplication } from '@nocobase/app-client';
 import { useService } from '@nocobase/app-client';
-import { ServiceProvider, createServiceToken } from '@nocobase/service-provider';
+import {
+  ServiceProvider,
+  createServiceToken,
+} from '@nocobase/service-provider';
 import { useSyncExternalStore } from 'react';
 
-export class CompactPreference {
-  private value = false;
-  private listeners = new Set<() => void>();
-  getSnapshot = () => this.value;
-  subscribe = (listener: () => void) => {
+export class CompactPreferenceService {
+  private compact = false;
+  private readonly listeners = new Set<() => void>();
+
+  public getSnapshot = (): boolean => this.compact;
+
+  public subscribe = (listener: () => void): (() => void) => {
     this.listeners.add(listener);
-    return () => { this.listeners.delete(listener); };
+    return () => {
+      this.listeners.delete(listener);
+    };
   };
-  set(value: boolean) {
-    if (value === this.value) return;
-    this.value = value;
+
+  public setCompact(value: boolean): void {
+    if (value === this.compact) return;
+    this.compact = value;
     for (const listener of this.listeners) listener();
   }
 }
-export const compactToken = createServiceToken<CompactPreference>('orders.compact');
 
-export class CompactServiceProvider extends ServiceProvider<ClientApplication> {
-  readonly name = 'orders.compact';
-  register() {
-    this.app.container.singleton(compactToken, () => new CompactPreference());
+export const compactPreferenceToken =
+  createServiceToken<CompactPreferenceService>('orders.compact-preference');
+
+export class CompactPreferenceProvider extends ServiceProvider<ClientApplication> {
+  public readonly name = 'orders.compact-preference';
+
+  public override register(): void {
+    this.app.container.singleton(
+      compactPreferenceToken,
+      () => new CompactPreferenceService(),
+    );
   }
 }
 
-export function useCompact() {
-  const service = useService(compactToken);
-  const value = useSyncExternalStore(service.subscribe, service.getSnapshot);
-  return { value, set: (next: boolean) => service.set(next) };
+export function useCompactPreference() {
+  const service = useService(compactPreferenceToken);
+  const compact = useSyncExternalStore(service.subscribe, service.getSnapshot);
+  return { compact, setCompact: (next: boolean) => service.setCompact(next) };
 }
 ```
 
-将 `CompactServiceProvider` 加入应用的客户端 `serviceProviders`，或插件贡献中的同名数组。组件调用 `useCompact()` 读取和更新偏好。
+使用 `useSyncExternalStore` 时需保证状态未变化时 `getSnapshot()` 返回稳定引用，避免每次渲染构造新对象造成死循环。
 
-`useService()` 只解析服务，不会订阅变化。示例通过 `useSyncExternalStore` 把服务状态接入 React，并在卸载时移除监听。快照必须在值不变时稳定；返回新对象作为每次快照可能导致无意义的更新。
+还需清晰区分客户端两类概念：
 
-**与后端通信：** 通过 `useApiClient()`、`apiClientToken` 或构造函数参数使用已配置的 HTTP 客户端。服务收到取消信号时向请求继续传递，界面按请求状态处理加载、失败和重试。不要将浏览器缓存的权限或当前用户对象作为服务端授权依据。登录切换时，应清理与旧身份有关的状态和请求缓存。
+- **ServiceProvider**：向 `ClientApplication.container` 注册跨页面应用级服务，负责连接建立与 `shutdown()` 释放，运行在 React 渲染树之外。
+- **React Provider**：接收 `children` 的 React 组件，挂载在 `AppClientProviders` 内部，为组件树提供上下文（如主题、表单或局部交互状态）。React Provider 的排序与组装见[插件装配机制](plugin-assembly.md)与[客户端扩展](../plugins/extensions/client.md)，应用侧客户端服务接入见[客户端服务与容器](../app/client/services-and-container.md)。
 
-**资源与测试：** 示例只有内存状态，不进行持久化。连接和全局监听由 Provider 生命周期建立与关闭；组件局部订阅由组件卸载清理。验证单例共享、值更新后重渲染和卸载后的监听数量。
+### 服务端容器、请求状态隔离与多入口复用
 
-相关主题：[HTTP 路由、中间件、Repository 路由与 API Client](../reference/http-api.md)、[框架概览与运行时生命周期](startup-lifecycle.md)。
-
-### 服务端服务与请求边界
-
-服务端服务集中处理业务规则，让 HTTP、CLI 和后台工作复用同一行为。输入校验与身份提取发生在入口，数据范围和业务约束在调用链中显式传递。
-
-以下片段假设已有包含 `id`、`title` 的 `orders` Collection：
+服务端业务类应通过构造函数接收底层依赖（如 `DatabaseManager`），由 `ServiceProvider` 在 `register()` 中从容器解析框架 Token 完成注入，避免业务类直接耦合整个 `Application` 或具体 HTTP 框架：
 
 ```ts
-import type { DatabaseManager, RepositoryPolicy } from '@nocobase/db';
+import type { Application } from '@nocobase/app-server/application';
+import {
+  databaseManagerToken,
+  type DatabaseManager,
+  type RepositoryPolicy,
+} from '@nocobase/db';
+import {
+  ServiceProvider,
+  createServiceToken,
+} from '@nocobase/service-provider';
 
 export class OrdersService {
-  constructor(private readonly database: DatabaseManager) {}
+  public constructor(private readonly database: DatabaseManager) {}
 
-  async list(policy: RepositoryPolicy) {
+  public async list(policy: RepositoryPolicy) {
     return this.database.repository('orders').withPolicy(policy).findMany({
       select: (s) => s.fields('id', 'title'),
       sort: (s) => [s.field('id').asc()],
@@ -159,225 +276,67 @@ export class OrdersService {
     });
   }
 }
-```
 
-`ServiceProvider` 从 `databaseManagerToken` 解析应用数据库，将它注入 `OrdersService`，再用业务 Token 注册服务。路由从应用容器取得服务并传入授权产生的策略；不能直接信任请求中的策略对象。
+export const ordersServiceToken =
+  createServiceToken<OrdersService>('app.orders-service');
 
-**请求状态不属于单例：** 不要在服务字段中保存当前用户、当前事务或本次请求的输入，否则并发请求可能互相覆盖。将这些值放进方法参数。HTTP Context 可在路由层转换成业务需要的小型上下文，避免服务绑定某个 Web 框架。
-
-**事务与外部效果：** 需要多步原子写入时，在服务方法中创建事务，并使用回调连接取得 Repository。事务连接不能从方法返回后继续使用。邮件、HTTP 调用和队列投递通常不随数据库回滚；将它们安排在提交后的流程，并按业务要求记录重试和幂等键。不要把“数据库已提交”与“通知已送达”合并成一个无法恢复的状态；强一致的投递需求需要明确设计持久化待投递记录及恢复过程。
-
-**多入口复用与测试：** CLI 或任务没有浏览器请求身份，应明确系统执行者和允许的数据范围。不能因为复用同一服务就默认拥有管理员权限。对规则用单元测试，对策略、事务和并发行为用真实数据库测试。完整接入见[服务与 Provider](../app/server/services-and-container.md)和[数据库引擎与查询语法](../app/database/repositories.md)。
-
-## ServiceProvider 插件示例与生命周期
-
-按运行端接入插件时，可以参考[客户端服务与国际化](../plugins/extensions/client.md)和[业务服务与权限](../plugins/extensions/server.md)；任务资源的启动和关闭见[后台任务与国际化](../plugins/extensions/i18n.md)。React 组件上下文另见[React Context 与 Provider](../plugins/extensions/client.md)。
-
-### 准备带 ServiceProvider 的插件
-
-如果使用 Agent 协助组织代码，可以直接描述需求：
-
-```text
-请为公告功能整理 ServiceProvider：服务端提供可复用的文本预览服务，
-客户端提供页面间共享的布局偏好服务。分别注册到各自的容器，
-明确 Token 和公开入口，验证延迟创建及实例复用。
-```
-
-下面的示例插件名为 `notice-services`，命令在 App 根目录执行，文件路径相对于 `packages/app-plugin-notice-services/`：
-
-```bash
-pnpm create @nocobase/plugin@beta notice-services --with server.service-providers --with client.service-providers
-```
-
-脚手架已生成两端的 Provider、聚合文件和插件声明。保留这些连接，修改各自实现即可。
-
-### 服务端：契约、Token、实现与注册
-
-替换 `server/tokens.ts`：
-
-```ts
-import {
-  createServiceToken,
-  type ServiceToken,
-} from '@nocobase/service-provider';
-
-export interface NoticePreview {
-  readonly text: string;
-  readonly length: number;
-}
-export interface NoticeServicesService {
-  preview(text: string): NoticePreview;
-}
-export const noticeServicesServiceToken: ServiceToken<NoticeServicesService> =
-  createServiceToken<NoticeServicesService>(
-    '@nocobase/app-plugin-notice-services/service',
-  );
-```
-
-替换 `server/services/notice-services.ts`：
-
-```ts
-import type { NoticePreview, NoticeServicesService } from '../tokens.js';
-
-export class DefaultNoticeServicesService implements NoticeServicesService {
-  public preview(text: string): NoticePreview {
-    const normalized = text.trim();
-    return { text: normalized, length: Array.from(normalized).length };
-  }
-}
-```
-
-`server/providers/notice-services.ts` 使用生成的注册方式：
-
-```ts
-import {
-  ServiceProvider,
-  type ServiceContainer,
-} from '@nocobase/service-provider';
-
-import { DefaultNoticeServicesService } from '../services/notice-services.js';
-import { noticeServicesServiceToken } from '../tokens.js';
-
-export interface NoticeServicesProviderApplication {
-  readonly container: ServiceContainer;
-}
-
-export class NoticeServicesProvider extends ServiceProvider<NoticeServicesProviderApplication> {
-  public readonly name: string = '@nocobase/app-plugin-notice-services';
+export class OrdersServiceProvider extends ServiceProvider<Application> {
+  public readonly name = 'app.orders';
 
   public override register(): void {
     this.app.container.singleton(
-      noticeServicesServiceToken,
-      () => new DefaultNoticeServicesService(),
+      ordersServiceToken,
+      (resolver) => new OrdersService(resolver.resolve(databaseManagerToken)),
     );
   }
 }
 ```
 
-`singleton` 在第一次解析时创建实例，同一个 App 容器内后续解析得到同一个实例。`instance(token, value)` 则注册已经创建好的值。工厂是同步的，异步准备放到生命周期方法里。
+在服务端使用单例容器时，必须严守两条隔离边界：
 
-`server/providers/index.ts` 导出 Provider 的构造函数数组，`server/plugin.ts` 将它作为 `serviceProviders` 贡献给 App。不要在数组里写 `new NoticeServicesProvider(...)`，也不要在模块导入时启动连接或定时器。
+- **严禁在单例字段中存放请求期状态**：容器单例存活于整个进程周期并被并发请求共享。绝不能把当前登录用户、活跃事务连接、`RepositoryPolicy` 或单次请求的 `AbortSignal` 写入服务实例字段，这些值必须作为方法参数显式传入，避免并发请求互相污染。事务连接与策略用法见 [Repository 与数据访问](../app/database/repositories.md)。
+- **多入口显式传递执行主体**：同一容器服务同时支撑 HTTP 路由、CLI 命令与后台任务。CLI 与后台任务没有浏览器请求身份，调用业务服务时应由入口显式构造系统执行主体与允许的数据策略，而不能假设复用服务即自动拥有管理员权限。应用侧服务端服务接入见[服务端服务与容器](../app/server/services-and-container.md)。
 
-路由或其他 Provider 可通过 `app.container.resolve(noticeServicesServiceToken)` 使用服务。如果其他插件也需要它，在 `server/index.ts` 保留默认导出并增加：
+## 容器测试与替身替换
 
-```ts
-export { noticeServicesServiceToken } from './tokens.js';
-export type { NoticeServicesService, NoticePreview } from './tokens.js';
-```
+由于 `ServiceContainer` 拒绝重复绑定同一 Token，测试替身应在容器或测试应用**组装阶段**注入，而不是试图在应用启动后篡改已注册的绑定。推荐按测试粒度分为三个层次：
 
-调用方从 `@nocobase/app-plugin-notice-services/server` 导入原始 Token，不能用相同字符串重新创建一个。共享运行时 `@nocobase/service-provider` 必须作为 peer，避免安装两份产生不同的身份。
-
-### 客户端：独立的服务和容器
-
-新增 `client/services/preferences.ts`：
-
-```ts
-import {
-  createServiceToken,
-  type ServiceToken,
-} from '@nocobase/service-provider';
-
-export interface NoticePreferences {
-  isCompact(): boolean;
-  setCompact(value: boolean): void;
-}
-export const noticePreferencesToken: ServiceToken<NoticePreferences> =
-  createServiceToken<NoticePreferences>(
-    '@nocobase/app-plugin-notice-services/preferences',
-  );
-
-export class DefaultNoticePreferences implements NoticePreferences {
-  private compact = false;
-  public isCompact(): boolean {
-    return this.compact;
-  }
-  public setCompact(value: boolean): void {
-    this.compact = value;
-  }
-}
-```
-
-替换 `client/providers/notice-services.ts`：
-
-```ts
-import type { ClientApplication } from '@nocobase/app-client';
-import { ServiceProvider } from '@nocobase/service-provider';
-import {
-  DefaultNoticePreferences,
-  noticePreferencesToken,
-} from '../services/preferences.js';
-
-export class NoticeServicesServiceProvider extends ServiceProvider<ClientApplication> {
-  public readonly name: string = '@nocobase/app-plugin-notice-services';
-  public override register(): void {
-    this.app.container.singleton(
-      noticePreferencesToken,
-      () => new DefaultNoticePreferences(),
-    );
-  }
-}
-```
-
-保留 `client/providers/index.ts` 和 `client/plugin.ts` 中的注册。在已有 React 组件里，使用 `useService(noticePreferencesToken)`；它来自 `@nocobase/app-client`。普通函数可以接收服务作为参数，不要依赖全局容器变量。
-
-这个偏好只在当前浏览器 App 实例内共享，刷新后恢复默认值。调用 `setCompact()` 不会自动触发 React 更新：界面状态仍需通过 state、订阅机制或 React Provider 驱动。ServiceProvider 管理服务，React Provider 管理组件树上下文，两者不是同一个概念。需要服务端持久化时，通过 API 保存，而不是认为前后端容器共享了状态。
-
-### 生命周期职责
-
-| 阶段 | 合适的工作 |
-| --- | --- |
-| `register()` | 同步注册实例或延迟工厂，不做网络和数据库操作 |
-| `boot()` | 检查依赖、完成异步准备 |
-| `start()` | 启动自己拥有的订阅、连接、消费者或定时器 |
-| `ready()` | 所有 Provider 启动后完成内部就绪切换 |
-| `shutdown()` | 停止并等待自己创建的资源释放 |
-
-每一阶段会先完成所有 Provider，再进入下一阶段；清理按相反顺序执行。Server 的路由工厂在 `boot()` 后、`start()` 前运行，所以可以解析服务，但不能假设后台任务已经启动。`ready()` 也不表示外部 HTTP 端口已经监听。
-
-清理需要容忍启动失败和未创建的实例。使用 `resolveIfCreated()` 检查已有实例，避免关闭时才创建它。只释放自己拥有的资源，不要销毁从 App 取得的共享数据库或日志服务。本例没有外部资源，因此不添加空生命周期方法。
-
-### 验证服务注册
-
-替换生成的 `tests/server/service-provider.test.ts`：
+1. **纯单元测试**（绕过容器）：直接 `new OrdersService(fakeDatabase)` 传入构造函数替身，零容器与生命周期开销，适合验证核心业务规则。
+2. **隔离容器与 Provider 测试**：新建独立的 `new ServiceContainer()`，先用 `container.instance(depToken, fakeDep)` 注入依赖替身，再执行 `provider.register()`，验证延迟创建、单例复用与 `shutdown()` 清理逻辑：
 
 ```ts
 import { ServiceContainer } from '@nocobase/service-provider';
-import { describe, expect, it } from 'vitest';
-import { NoticeServicesProvider } from '../../server/providers/notice-services.js';
-import { noticeServicesServiceToken } from '../../server/tokens.js';
+import { databaseManagerToken, type DatabaseManager } from '@nocobase/db';
+import { describe, expect, it, vi } from 'vitest';
+import { OrdersServiceProvider, ordersServiceToken } from './orders-provider.js';
 
-describe('notice service', () => {
-  it('registers a lazy singleton and normalizes text', () => {
+describe('OrdersServiceProvider', () => {
+  it('binds a lazy singleton backed by the injected database', () => {
     const container = new ServiceContainer();
-    new NoticeServicesProvider({ container }).register();
-    expect(container.resolveIfCreated(noticeServicesServiceToken)).toBeUndefined();
-    const service = container.resolve(noticeServicesServiceToken);
-    expect(service.preview('  欢迎 👋  ')).toEqual({
-      text: '欢迎 👋',
-      length: 4,
-    });
-    expect(container.resolve(noticeServicesServiceToken)).toBe(service);
+    const fakeDatabase = { repository: vi.fn() } as unknown as DatabaseManager;
+    container.instance(databaseManagerToken, fakeDatabase);
+
+    new OrdersServiceProvider({ container } as never).register();
+
+    expect(container.resolveIfCreated(ordersServiceToken)).toBeUndefined();
+    const first = container.resolve(ordersServiceToken);
+    const second = container.resolve(ordersServiceToken);
+    expect(second).toBe(first);
   });
 });
 ```
 
-```bash
-pnpm --filter @nocobase/app-plugin-notice-services format
-pnpm --filter @nocobase/app-plugin-notice-services check
-```
+3. **端到端装配集成测试**：通过测试应用组装工具（如服务端完整测试容器或客户端 `renderWithApp()` 与进程内 `fetch` 注入）验证真实插件注册、Token 公开导出与依赖解析链路，避免只测独立容器而漏掉打包副本或注册遗漏问题。
 
-```bash
-pnpm nocobase plugin register @nocobase/app-plugin-notice-services --no-install --dry-run
-pnpm nocobase plugin register @nocobase/app-plugin-notice-services --no-install
-```
+完整测试工具与断言方式见[测试与验证](../plugins/delivery/testing.md)，内置框架 Token 列表见[服务 Token 参考](../reference/service-tokens.md)，应用侧两端实践见[服务端服务与容器](../app/server/services-and-container.md)与[客户端服务与容器](../app/client/services-and-container.md)。
 
-注册后，在 App 中实际调用服务端入口和使用客户端服务的页面，并运行 App 的 `pnpm build`。单元测试证明容器行为，无法代替两端接入验证。客户端服务测试可使用 `renderWithApp()` 注册真实 Client 插件，方法见[测试与验证](../plugins/delivery/testing.md)。
+## 相关文档
 
-## 接口与实现
-
-- [Container](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/libs/service-provider/src/container.ts)
-- [Token identity](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/libs/service-provider/src/token.ts)
-- [Client service integration](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-client/README.md)
-- [React hooks](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-client/src/hooks.ts)
-- [Database service integration](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-server/src/database/index.ts)
-- [Repository policies](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/libs/db/docs/api-reference/permissions.md)
+- 三端启动顺序、失败回滚与优雅关闭：[启动生命周期](startup-lifecycle.md)
+- 插件三端贡献装配与 React Provider 排序：[插件装配机制](plugin-assembly.md)
+- 框架内置服务 Token 索引：[服务 Token 参考](../reference/service-tokens.md)
+- 应用侧服务端服务注册实践：[服务端服务与容器](../app/server/services-and-container.md)
+- 应用侧客户端服务注册实践：[客户端服务与容器](../app/client/services-and-container.md)
+- 插件服务端服务与 Token 导出：[服务端扩展](../plugins/extensions/server.md)
+- 插件客户端服务与 React Provider：[客户端扩展](../plugins/extensions/client.md)
+- 服务端与客户端集成测试方法：[测试与验证](../plugins/delivery/testing.md)

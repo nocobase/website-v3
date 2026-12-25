@@ -23,6 +23,10 @@
     },
     {
       "type": "page",
+      "path": "scheduler"
+    },
+    {
+      "type": "page",
       "path": "queues"
     },
     {
@@ -64,10 +68,6 @@
     {
       "type": "page",
       "path": "notifications"
-    },
-    {
-      "type": "page",
-      "path": "scheduler"
     },
     {
       "type": "page",

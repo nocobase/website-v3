@@ -1,27 +1,121 @@
 ---
 title: Application CLI
-metaDescription: Provide a branded standalone CLI client for a NocoBase 3 application using @nocobase/app-cli-client, expose dynamic OpenAPI commands with cliRoute(), enforce scopedKeys and humanOnly boundaries, ship ai/skills/ bundles, and enable one-click account-menu install.
+metaDescription: "Deliver a standalone branded CLI for NocoBase 3 applications using OpenAPI, cliRoute(), and @nocobase/app-cli-client, covering runtime CLI governance, cross-platform packaging, distribution, and troubleshooting."
 ---
 
-Every NocoBase 3 application can ship its own branded standalone CLI such as `my-app`. People and external coding agents (Claude Code, Codex, T3 Code, and similar tools) sign in from their own workstations and run server-side business operations over HTTP without local source code or database credentials.
+Every NocoBase 3 application can publish a standalone branded CLI client (for example `my-app`) so users and external Coding Agents (such as Claude Code, Codex, or T3 Code) can sign in locally and run business actions over HTTP without access to source code or database credentials.
 
-`@nocobase/app-cli-client` handles sign-in, dynamic command discovery from `GET /api/cli/manifest`, structured `--json` output, and HTTP calls. All business logic, validation, and permission enforcement execute on the server.
+Unlike local maintenance commands under `pnpm nocobase app ...` (see [Writing app commands](app-commands.md)), the application CLI derives business commands dynamically from the server's OpenAPI manifest. All business logic, input validation, row-level policies, and access controls execute on the server. For administrator UI instructions, see [CLI and MCP](../../../manual/foundation/cli-and-mcp.md).
 
-## When to provide an application CLI
+## Architecture and command derivation
 
-| Scenario | Entry point |
+On the server, `CliService` (`cliToken` from `@nocobase/app-server/router`) publishes the command catalog; on the client, `@nocobase/app-cli-client` ships built-in auth and utility commands and mounts business commands dynamically from the server.
+
+### From OpenAPI to /api/cli/manifest and llms.txt
+
+The server inspects every route registered with `describeRoute()` and serves two discovery endpoints:
+
+- **`GET /api/cli/manifest`**: Returns the version 4 command manifest (`CLI_MANIFEST_VERSION = 4`) with `ETag` / `304 Not Modified` caching. The payload includes the caller's `identity`, available `commands`, and `withheld` entries grouped by reason (`identity` or `action`).
+- **`GET /api/cli/llms.txt`**: Renders a compact Markdown command reference tailored for external Coding Agents, extensible with app-level guidance via `cli.describe()`.
+
+`@nocobase/app-cli-client` includes these built-in subcommands alongside dynamically mounted business commands:
+
+| Built-in subcommand | Purpose |
 | --- | --- |
-| Run maintenance or export data inside the application directory | [Application and plugin commands](app-commands.md), such as `pnpm nocobase app statuses export` |
-| Run local maintenance or dev commands shipped by a plugin | [Application and plugin commands](app-commands.md), such as `pnpm nocobase notice-cli preview` |
-| Let people, CI scripts, or coding agents operate a running app over the network | Standalone application CLI, such as `my-app orders list` or `my-app user options` |
+| `login` / `logout` / `whoami` | Perform device authorization login, revoke session, or inspect active user and server |
+| `profile` | Manage multiple server profiles and defaults |
+| `docs` | Fetch command help and server `llms.txt` reference |
+| `skills` | Install and update Agent Skills bundled with the CLI |
+| `completion` / `logs` / `acp` | Generate shell completions, inspect local logs, or run ACP integration |
+| `update` | Self-update the CLI and apply live binary renames configured by an admin |
 
-The standalone CLI derives business commands from the server's OpenAPI document and CLI manifest. Adding a file under `cli/commands/` never exposes it as a remote business command.
+### Customizing arguments, readBinding, and idempotency keys with cliRoute
 
-## Configure the CLI brand and server prerequisites
+Spread `...cliRoute(options)` inside a route's `describeRoute()` to shape how the route appears in the CLI, or pass `...cliRoute(false)` to omit it from the manifest:
 
-### Single source of truth in `package.json`
+```ts
+import {
+  apiErrorResponses,
+  apiValidator,
+  cliRoute,
+  dataResponse,
+  describeRoute,
+} from '@nocobase/app-server/router';
 
-Configure `nocobase.cli` in `package.json` and include a compatible `@nocobase/app-cli-client` version in `devDependencies`:
+router.post(
+  '/orders/:id/approve',
+  authz.guard(ORDERS_APPROVE),
+  describeRoute({
+    tags: ['Orders'],
+    operationId: 'approveOrder',
+    summary: 'Approve or return a sales order',
+    security: [{ cookieAuth: [] }, { apiKeyAuth: [] }, { runToken: [] }],
+    ...cliRoute({
+      command: 'orders approve',
+      action: 'orders/approve',
+      args: [{ name: 'id', from: 'path', param: 'id', description: 'Order ID' }],
+      flags: {
+        decision: { name: 'decision', alias: 'd', description: 'approved or draft' },
+      },
+      confirm: 'Approve this sales order?',
+      examples: ['orders approve ord_123 --decision approved'],
+    }),
+    responses: { 200: dataResponse(OrderSchema), ...apiErrorResponses },
+  }),
+  apiValidator('json', ApproveBody),
+  handler,
+);
+```
+
+In addition to `command`, `args`, `flags` (`alias`, `contentFile`, `contentFileNonEmpty`, `prompt`, `fromEnv`, `env`, `hidden`), `columns`, `confirm`, `identities`, `examples`, `action`, `requiresAll`, `requiresAny`, and `hidden`, `cliRoute()` supports three advanced capabilities:
+
+- **Files and uploads**: Declare file input and upload flows with `bodyFile`, `uploads`, `ticketUpload`, and `changedFiles`.
+- **`readBinding` (automatic read-before-write)**: For mutations guarded by optimistic concurrency versions or `ETag` headers, `readBinding` instructs the CLI to fetch the current resource automatically and inject its version before mutating.
+- **Automatic idempotency keys (`x-idempotency: true`)**: When a non-read-only route marks a required header schema with `x-idempotency: true`, `CliService` derives an `--operation-key` flag (50-character `timestamp.UUID` format). This marker is disallowed on `GET`, `HEAD`, and `OPTIONS`, and cannot be combined with multi-request flows (`readBinding`, `uploads`, `ticketUpload`, or `changedFiles`).
+
+See [HTTP routes](../server/routes.md) and [Authentication](../server/authentication.md).
+
+## Enabling and governing external CLI access
+
+Runtime governance for external CLI access is provided by `@nocobase/app-plugin-agents`. All five settings take effect live (`apply: 'live'`, `liveMode: 'read-on-use'`) without restarting the server.
+
+### Toggle, read-only mode, and excluded modules in System settings
+
+> **Disabled by default**: `agents.cli.enabled` defaults to `false`. Until an administrator turns it on, manifest discovery and install script downloads are denied and standard users do not see the CLI entry in their account menu.
+
+Administrators configure external CLI access under **System settings > AI > CLI** (`/settings/cli`, API `GET / PATCH /api/agents/cli/settings`, permissions `agents.cliAccess/read` and high-risk `agents.cliAccess/manage`):
+
+| Setting | Default | Behavior |
+| --- | --- | --- |
+| `agents.cli.enabled` | `false` | Master toggle allowing external CLI sign-in, install download, and API calls |
+| `agents.cli.readOnly` | `false` | Hides write commands from the manifest and blocks write requests at runtime |
+| `agents.cli.bin` | `''` | Live custom command name overriding the packaged default from `package.json` |
+| `agents.cli.displayName` | `''` | Display name for the CLI; falls back to live `client.app.title`, then packaged `displayName` |
+| `agents.cli.excludedModules` | `[]` | List of module IDs (the first word of a command ID, e.g. `users`, `orders`) blocked from CLI access |
+
+### Live command renaming and defense-in-depth denial codes
+
+- **Live command name validation**: `agents.cli.bin` must be 2 to 32 lowercase letters, digits, or hyphens (`/^[a-z][a-z0-9-]{1,31}$/`) and cannot collide with 37+ reserved binary names (such as `node`, `npm`, `pnpm`, `git`, `sh`, `bash`, `sudo`, or `nocobase`). Live renaming is disabled when using npm distribution mode because the published package defines the binary name.
+- **Defense-in-depth enforcement**: Access rules apply both to discovery endpoints (`/api/cli/manifest`, `/api/cli/llms.txt`) and to direct `/api/*` calls carrying a device-login `Authorization: Bearer` token or `X-Nocobase-Client: cli` header via `createCliAccessMiddleware`. Hosted runner tokens, online agents, browser cookies, MCP traffic, and untagged API keys are unaffected.
+
+Blocked requests receive a `403` error with one of these reason codes:
+
+| Denial code | Cause |
+| --- | --- |
+| `CLI_DISABLED` | `agents.cli.enabled` is `false` |
+| `CLI_FORBIDDEN` | Caller lacks the sensitive `agents.cli/use` permission |
+| `CLI_MODULE_CLOSED` | The target command's module is listed in `agents.cli.excludedModules` |
+| `CLI_READ_ONLY` | `agents.cli.readOnly` is `true` and the request performs a mutation |
+
+See [Authorization](../server/authorization.md) and [API keys](../../../manual/foundation/api-keys.md).
+
+## Branding, packaging, and distribution
+
+Brand defaults are declared in root `package.json`, packaged during `cli build` or `pnpm build`, and distributed through the server's install script or an npm package.
+
+### Branding configuration under nocobase.cli in package.json
+
+Configure default CLI metadata in root `package.json` under `nocobase.cli` and add `@nocobase/app-cli-client` to `devDependencies`:
 
 ```json
 {
@@ -29,146 +123,78 @@ Configure `nocobase.cli` in `package.json` and include a compatible `@nocobase/a
     "cli": {
       "bin": "my-app",
       "displayName": "My App",
+      "description": "Command line for My App",
+      "stateDir": ".my-app",
+      "homeEnv": "MY_APP_HOME",
+      "envPrefix": "MY_APP",
+      "keychainEnv": "MY_APP_KEYCHAIN",
+      "keychainService": "my-app-cli",
+      "runCredentialsFile": "credentials.json",
+      "exampleServer": "https://app.example.com",
       "auth": {
-        "clientId": "nocobase-cli"
-      }
+        "clientId": "my-app-cli",
+        "basePath": "/api/auth"
+      },
+      "manifestPath": "/api/cli/manifest",
+      "skills": "ai/skills"
     }
   }
 }
 ```
 
-`package.json -> nocobase.cli` is the single source of truth for the CLI brand (`bin`, `displayName`, `stateDir`, `homeEnv`, `envPrefix`, `auth.clientId`, and `skills`):
+`stateDir`, `homeEnv`, `envPrefix`, `keychainEnv`, `keychainService`, and `runCredentialsFile` keep credentials isolated when a user connects to multiple NocoBase applications. `skills` points to the `ai/skills/` directory packaged alongside the CLI.
 
-- `server/config/auth.ts` reads `auth.clientId` for browser device authorization and the `/device` confirmation page.
-- `server/config/agents.ts` reads `bin` so the Agents plugin serves and labels the application's CLI consistently.
-- `create-app` derives a conflict-free brand and bundled skill (`ai/skills/<bin>-cli/SKILL.md`) from the project name so multiple NocoBase applications can coexist on one workstation. Never use the reserved names `nocobase` or `nocobase-runner`.
+### Building cross-platform bundles with cli build and installScript
 
-See the [CLI configuration reference](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/app/app-cli/README.md#the-applications-own-cli-cli-build-and-cli-link), [default template auth configuration](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/server/config/auth.ts), and [Agents CLI identity integration](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/plugins/app-plugin-agents/server/cli/surface.ts).
-
-### Server integrations required
-
-In addition to `nocobase.cli`, the server needs:
-
-- **OpenAPI route declarations**: Hand-written `/api` routes declare `describeRoute()` and `apiValidator()` so the server can publish `/api/cli/manifest`.
-- **Caller identity**: `@nocobase/app-plugin-agents` connects authenticated person and Agent run identity resolution to the CLI service alongside authentication, users, and authorization.
-- **Browser device authorization and API keys**: Default templates enable device authorization, bearer sessions, `/device`, and API keys.
-
-## Expose dynamic business commands with `cliRoute()`
-
-The server publishes every documented OpenAPI operation (except Repository data endpoints and excluded routes) as a CLI command at `GET <APP_BASE_PATH>/api/cli/manifest`, filtered to the caller's identity and permitted actions.
-
-By default, command names derive automatically from tag, path, and HTTP method:
-
-- `GET /api/orders` → `orders list`
-- `GET /api/orders/{orderId}` → `orders get`
-- `POST /api/orders` → `orders create`
-- `PATCH /api/orders/{orderId}` → `orders update`
-- `DELETE /api/orders/{orderId}` → `orders delete`
-- `POST /api/orders/{orderId}/cancel` → `orders cancel`
-
-Refine the derived command, flags, file inputs, confirmation prompt, or required business actions by spreading `cliRoute()` from `@nocobase/app-server/router` into `describeRoute()`:
-
-```ts
-import {
-  apiErrorResponses,
-  cliRoute,
-  dataResponse,
-  describeRoute,
-} from '@nocobase/app-server/router';
-
-describeRoute({
-  tags: ['Orders'],
-  summary: 'Cancel an order',
-  operationId: 'cancelOrder',
-  ...cliRoute({
-    command: 'order cancel',
-    flags: {
-      orderId: { name: 'order' },
-      reason: { contentFile: true },
-    },
-    confirm: 'Cancel the order?',
-    action: 'orders/cancel',
-  }),
-  responses: { 200: dataResponse(OrderSchema), ...apiErrorResponses },
-});
-```
-
-Key `cliRoute()` options verified from the router contract:
-
-- **`command` and `args`**: Override the command name and positional argument list (path parameters are positional by default). Once one route under a tag customizes its first word (such as `user list`), customize sibling routes in the same tag (such as `user get`) or exclude them with `cliRoute(false)`; `pnpm nocobase openapi check` verifies consistent grouping.
-- **`flags`**: Rename flags (`name`), add short `alias`, read values from files (`contentFile`, parsed as JSON for JSON fields), load secrets safely via `--from-env` (`fromEnv: '<nameField>'`), read CI defaults from environment variables or JSON event files (`env`), prompt interactively (`prompt`), or hide flags.
-- **Files and formatting**: `bodyFile` accepts a JSON request body from a file; `uploads`, `ticketUpload`, and `changedFiles` handle file uploads and multipart sync; `columns` chooses table columns for list output; `confirm` prompts before mutating; `examples` documents usage.
-- **Visibility and permission hints**: `identities` restricts exposure to `'person'` or `'run'`; `action`, `requiresAll`, and `requiresAny` filter the manifest and Agent default policy by business actions.
-- **Excluding routes**: Pass `cliRoute(false)` to keep an individual route out of the CLI without disabling its HTTP endpoint, or call `exclude({ tags, paths, operationIds })` on `cliToken` to hide whole sections.
-
-See [HTTP routes and APIs](../server/routes.md), the [users-plugin route](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/plugins/app-plugin-users/server/routes/index.ts), and the [CLI route contract](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/app/app-server/src/router/cli/types.ts).
-
-## Safety boundaries: `scopedKeys` and `humanOnly`
-
-Manifest filtering improves discoverability, but **never replaces server-side authorization**. Every API route exposed to the CLI enforces its own credential and permission boundaries:
-
-- **`scopedKeys`**: Only routes declaring `auth.required({ scopedKeys: true })` accept scoped API keys or built-in Agent `runToken` credentials. Keep sensitive management endpoints closed to scoped keys.
-- **`humanOnly`**: Actions marked with a localized `humanOnly` reason (such as creating accounts, assigning roles, or modifying credentials) reject all API keys (including "Same as me" keys) and built-in Agents; only a live human sign-in session can call them.
-- **Agent read vs write separation**: Routes without `{ runToken: [] }` in `describeRoute().security` reject built-in Agent run credentials at admission with `403 CREDENTIAL_NOT_ACCEPTED`.
-- **Row-level and field-level policies**: Every CLI call runs under the authenticated user's real business permissions and `RepositoryPolicy`, identical to the browser UI.
-
-See [Auth, permissions, and data scopes](../server/authorization.md).
-
-## Bundle coding-agent skills in `ai/skills/`
-
-New applications scaffold a bundled skill under `ai/skills/<bin>-cli/SKILL.md` (for example `ai/skills/nocobase-app-cli/SKILL.md`). When users or coding agents install the CLI, `<bin> skills install` installs these bundled skills directly into their agent workspace.
-
-Customize `ai/skills/<bin>-cli/SKILL.md` with your application's recurring domain workflows, terminology, and safe mutation rules so coding agents consistently:
-
-1. Check active sessions with `<bin> whoami --json` (or headless `<ENV_PREFIX>_SERVER` and `<ENV_PREFIX>_API_KEY`).
-2. Discover live commands with `<bin> --help` and `<bin> docs <command>` instead of guessing endpoints.
-3. Pass `--json` to consume the standard `cli-envelope` (`schemaVersion`, `ok`, `result`, `error`, `warnings`) and respect permission refusals and confirmations.
-
-## Account menu one-click install and distribution
-
-### Account menu installation (`Use <App> in agent`)
-
-Signed-in users with the `agents.cli/use` permission (granted to administrators by default and assignable to any role in **Roles and permissions**) see **Use `<App>` in agent** in the account menu. Opening it mints a short-lived download token and presents:
-
-- A copy-ready prompt that lets an external coding agent download, install, sign in, and run `<bin> skills install`.
-- Manual setup commands covering macOS, Linux, Windows WSL, browser device login, API key environment variables, and skill installation.
-
-### Local development and automatic build packaging
-
-During local development (`pnpm dev`), link the CLI binary into `node_modules/.bin` and test against your running server:
+- **Automatic build hook**: During `pnpm build`, the `afterServerBuild` hook of `@nocobase/app-plugin-agents/cli` builds the universal CLI artifact into `dist/runners/` along with `dist/runners/runner-npm.json`. Set `NOCOBASE_SKIP_CLI_BUILD=1` to skip this step when CLI distribution artifacts are not needed.
+- **Manual packaging and targets**: Run `pnpm nocobase cli build` for universal bundles or self-contained platform archives with an embedded Node runtime:
 
 ```bash
-pnpm nocobase cli link
-pnpm exec my-app --help
-pnpm exec my-app login --server https://your-app.example.com
-pnpm exec my-app whoami --json
-pnpm exec my-app docs
-pnpm exec my-app user options --help
-pnpm exec my-app user options --json
+# Build a lightweight universal bundle requiring Node.js 24+ on target machines
+pnpm nocobase cli build --universal
+
+# Build platform bundles (default targets: darwin-arm64,darwin-x64,linux-x64,linux-arm64; native Windows is unsupported, use WSL)
+pnpm nocobase cli build --targets darwin-arm64,linux-x64 --node-version 24
 ```
 
-Use `--profile` to isolate multiple environments, or set `<ENV_PREFIX>_SERVER` and `<ENV_PREFIX>_API_KEY` for headless CI and automation.
+Additional flags include `--host-node`, `--runner`, `--package <pkg>`, `--out`, `--channel`, `--version`, and `--skip-build`. At runtime, the server serves artifacts from `storage/runners/dist/` first and falls back to `dist/runners/`.
 
-When `@nocobase/app-plugin-agents` is registered in `cli/plugins.ts`, `pnpm build` automatically packs the universal CLI archive (`<bin>-v<version>-universal.tar.gz`, requiring Node.js 24+) into `dist/runners` through its `afterServerBuild` hook. Set `NOCOBASE_SKIP_CLI_BUILD=1` when CI builds per-platform standalone tarballs separately.
+- **One-line install via `installScript`**: The public endpoint `GET /api/agents/dist/installScript` serves a cross-platform shell installer that extracts the CLI under `~/.local/share/<cli>`, links `~/.local/bin/<bin>`, and writes `brand.json`. It accepts `--token`, `--runner`, `--prefix`, `--bin-dir`, and `--dry-run`. When `agents.cli.enabled` is `false`, downloads are blocked unless `--runner` is explicitly requested for a hosted runner.
 
-To pack archives explicitly during development or release CI:
+### Account menu entry and npm distribution mode
+
+- **Account menu visibility**: The client helper `offersCli()` shows the CLI install entry only when the signed-in user holds `agents.cli/use` AND either (1) `enabled` is `true` with artifacts available (or the user can manage CLI settings), or (2) `enabled` is `false` and the user holds `agents.cliAccess/manage` so admins can jump straight to configuration.
+- **npm distribution mode**: Instead of hosting tarballs directly on the server, you can pin an exact npm package version via `agents.dist.npm` (negotiated with `accept=npm`). In npm mode, the install modal shows npm installation commands and live `agents.cli.bin` renaming is disabled.
+
+## Local verification, self-update, and troubleshooting
+
+To verify newly added routes through the branded CLI locally:
+
+1. Start the dev server (`pnpm dev`), sign in as an administrator, and enable external CLI access under **System settings > AI > CLI** (`agents.cli.enabled = true`).
+2. Run `pnpm nocobase openapi check` to confirm every route with `{ runToken: [] }` declares `cliRoute({ action: '...' })`.
+3. Ensure the bundle exists (`pnpm nocobase cli build --universal` or `pnpm build`), install via the account menu snippet, and test commands:
 
 ```bash
-pnpm nocobase cli build --help
-pnpm nocobase cli build --universal --json
+my-app login --server http://127.0.0.1:13000/main
+my-app whoami
+my-app docs --json
+my-app orders approve ord_123 --decision approved --json
 ```
 
-Archives and manifests are written under `storage/runners/dist/` by default. At runtime (unless `agents.dist.dir` is explicitly configured), the server serves `storage/runners/dist` first and falls back to the built-in `dist/runners`. Before delivery, unpack the archive into a clean directory and verify `bin/my-app --help`, `login`, `whoami`, and an authorized business command against the target server.
+When an administrator renames `agents.cli.bin` (for example from `my-app` to `sales-cli`) or publishes a newer build, existing users run:
 
-## Troubleshooting
+```bash
+my-app update
+```
 
-| Symptom | Check |
+`update` reads local `brand.json`, installs the latest package, relinks the binary to the new command name, and preserves existing login credentials and profiles.
+
+Common troubleshooting checks:
+
+| Symptom | Cause and resolution |
 | --- | --- |
-| `pnpm exec` cannot find the command | `nocobase.cli.bin`, installed `@nocobase/app-cli-client`, and successful `pnpm nocobase cli link` |
-| Sign-in cannot complete | Server address (including base path), `app.publicOrigin`, device authorization, `auth.clientId`, and `/device` page |
-| No command manifest after sign-in | `/api/cli/manifest`, `@nocobase/app-plugin-agents` registration, and caller-identity integration |
-| A business command is missing | Server version, `describeRoute()` declaration, `cliRoute(false)` or `cliToken.exclude()`, and `action` / `identities` filtering |
-| A listed command returns `403` | Account permissions, row scopes, `scopedKeys`, `humanOnly`, or missing `runToken` on Agent runs |
-| Account menu has no install entry | User lacks `agents.cli/use` permission, or CLI tarball is missing from `storage/runners/dist` and `dist/runners` |
-
-See [CLI reference](../../reference/cli.md) for the complete reference of local and remote CLI commands.
+| `403 CLI_DISABLED` on `/api/cli/manifest` or API calls | `agents.cli.enabled` defaults to `false`; turn it on in **System settings > AI > CLI** |
+| CLI install entry missing from the account menu | Verify the user holds `agents.cli/use`, CLI access is enabled, and `dist/runners` or `storage/runners/dist` contains built artifacts |
+| New route missing from `my-app --help` | Check `describeRoute()` and ensure `cliRoute(false)` is not set, confirm user permissions, and check `excludedModules` and `readOnly` |
+| `pnpm nocobase openapi check` reports missing CLI action | Add `...cliRoute({ action: '<resource>/<action>' })` to every route declaring `{ runToken: [] }` |
+| Build or install script fails on native Windows | Supported targets are macOS and Linux (`darwin-*`, `linux-*`); run inside WSL on Windows |

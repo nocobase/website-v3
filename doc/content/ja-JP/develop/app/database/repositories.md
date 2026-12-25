@@ -1,144 +1,203 @@
 ---
 title: Repository によるデータ読み書き
-description: 業務レコード、リレーション、ページネーション、トランザクション、一括操作には Repository を使い、Query を使うべき場面を判断します。
+metaDescription: "@nocobase/db Repository による業務データ操作：権限ポリシーのバインド、検索・カーソルページネーション・ストリーム反復、集計とグループ化、ネストリレーション書き込み、楽観的ロックと事前検証。"
 ---
 
-データアクセスは Repository から始めます。Repository はコレクションのフィールドとリレーションを理解し、業務レコードの読み取り、作成、変更に対応します。Query はテーブルと結果セットを操作し、Repository では表現できないレポートや集計に使います。どちらも、呼び出し側が先に身元と権限を確定する必要があります。
+**Repository** はサーバー側業務コードにおける標準データアクセス層です。解決済み Collection メタデータに基づき、論理フィールド名、命名変換、4 種類のリレーション、楽観的ロック、行・フィールド単位の権限ポリシーを自動処理します。以下の例は [コレクションとフィールド](collections.md) の `customers`、`orders`、`orderItems`、`tags`、`orderTags` を前提としています。
 
-コード片はアプリのサーバーで動作し、[過去のプロジェクトデータのセットアップ](https://github.com/nocobase/website-v3/blob/e7f20aeea2f9e63d396cb99a4e3775902823f3cb/doc/content/core/developing-apps/data-models-and-migrations.md) の `tutorialProjects` と `tutorialTasks` を使います。サンプルアプリは既定のテンプレート `1.0.0-beta.78` を使っています。これは独立した過去のプロジェクトの例で、`tasks` テーブルを持つ現在の入門用アプリではありません。これらはデータアクセスの抜粋です。サービスについては [過去のプロジェクトのサービスのソース](https://github.com/nocobase/website-v3/blob/963e7d7570b6f4b0a4bb37ba48af54bff2f219e6/doc/content/core/developing-apps/server-business-services.md) を、エンドポイントへの組み込みについては [HTTP ルートと API](../server/routes.md) を参照してください。
+## Repository の取得と使い分け
 
-## エージェントを使う場合
-
-```text
-既存のプロジェクト一覧の照会を改善し、検索、並べ替え、ページネーションの整合性が保たれるようにしてください。
-
-現在のユーザーが閲覧できるプロジェクトだけを返し、件数もそのプロジェクトだけを数えてください。
-名前で検索でき、既定では新しい順にしてください。作成日時が同じ場合も順序が安定するようにしてください。
-1 ページあたり最大 100 件とし、負のページ番号と、制限のない全件取得のリクエストは拒否してください。
-
-タスクのプロジェクトを変更するときは、タスクと移動先のプロジェクトの両方の権限を確認してください。
-どこかのステップが失敗したら、部分的に保存せず、元の割り当てを保ってください。
-検索、ページネーション、権限の範囲、失敗後のデータを、実際のデータベースで検証してください。既存のユーザーへの付与は変更しないでください。
-```
-
-## エージェントを使わない場合
-
-### Repository を取得する
-
-ルートのファクトリーでデータベースを一度解決するか、コンストラクターで業務サービスに注入します。
+ルートファクトリや業務サービスでコンテナから `databaseManagerToken` を解決し、Collection の論理名で Repository を取得します。
 
 ```ts
 import { databaseManagerToken } from '@nocobase/db';
 
-const database = app.container.resolve(databaseManagerToken);
+const db = container.resolve(databaseManagerToken);
+const orders = db.repository('orders');
+const analyticsOrders = db.connection('analytics').repository('orders');
 ```
 
-`database.repository('tutorialProjects')` は、既定の接続とコレクションの論理名を使います。物理的なテーブル名を推測したり、データベースサービスをブラウザーに公開したりしないでください。
+トランザクションコールバック内では、外側の `db.repository(...)` ではなく必ずコールバック引数の `connection.repository(...)` を使用してください。
 
-Repository は現在のリクエストのユーザーを推測しません。外部からのリクエストでは、認可から `RepositoryPolicy` を取得し、`withPolicy()` でレコードの範囲とフィールドの権限を結び付けます。ユーザーが指定したフィルターでその範囲を絞り込むことはできますが、それは認可の根拠にはなりません。
-
-### 絞り込み、並べ替え、ページネーション
-
-この関数は、検証済みのページネーションのパラメーターと、現在の読み取りポリシーを受け取ります。業務サービスに置き、エンドポイントで先に `page >= 1`、`1 <= pageSize <= 100`、検索文字列の長さを検証します。
-
-```ts
-import type {
-  DatabaseManager,
-  RepositoryFilter,
-  RepositoryPolicy,
-} from '@nocobase/db';
-
-export async function listProjects(
-  database: DatabaseManager,
-  policy: RepositoryPolicy,
-  input: { page: number; pageSize: number; q?: string },
-) {
-  const projects = database.repository('tutorialProjects').withPolicy(policy);
-  const filter: RepositoryFilter<Record<string, unknown>> = (f) =>
-    f.and(input.q ? [f.string('name').includes(input.q)] : []);
-
-  const data = await projects.findMany({
-    filter,
-    select: (s) => s.fields('id', 'name', 'createdAt'),
-    sort: (s) => [s.field('createdAt').desc(), s.field('id').desc()],
-    limit: input.pageSize,
-    offset: (input.page - 1) * input.pageSize,
-  });
-  const total = await projects.count({ filter });
-  return { data, meta: { page: input.page, pageSize: input.pageSize, total } };
-}
-```
-
-行と件数には、同じ Repository とフィルターを使います。行だけを絞り込むと、許可された範囲外の件数が漏れ、存在しないページが生じます。2 つ目の並べ替えのフィールド `id` は、同じタイムスタンプの順序を確定させるためのものです。UUID が時系列で増えるという意味ではありません。
-
-2 つのページネーションの照会が同じデータベースのスナップショットを共有する保証はありません。並行した変更によって、件数と現在のページが一時的に影響を受けることがあります。必要に応じて、スナップショットの整合性やカーソルによるページネーションを別に設計してください。すべてのデータをダウンロードしてブラウザーで切り出すことは、サーバーでのページネーションの代わりにはなりません。
-
-### リレーションを読み取る
-
-マイグレーションで `tutorialTasks.project` を宣言したら、セレクターでリレーションを読み取ります。
-
-```ts
-const task = await database
-  .repository('tutorialTasks')
-  .withPolicy(taskPolicy)
-  .findOne({
-    filter: { id: taskId },
-    select: (s) =>
-      s
-        .fields('id', 'title', 'projectId')
-        .include('project', (p) => p.fields('id', 'name')),
-  });
-```
-
-`taskPolicy` は、対応するフィールドとリレーションの読み取りを許可している必要があります。`include()` は認可ではありません。タスクとプロジェクトで別々の操作範囲が必要な場合は、プロジェクトの割り当てと同様に、それぞれのポリシーを結び付けて個別に照会します。タスクを読めるからといって、すべてのプロジェクトにアクセスできるわけではありません。
-
-レスポンスのフィールドは明示的に選びます。フィールドの対応やリレーションのルールを重複させる手書きの結合より、宣言されたリレーションを優先します。
-
-### 作成、更新、削除
-
-| 必要なこと | Repository のメソッド | 考慮すべき動作 |
-| --- | --- | --- |
-| 1 件を読み取る | `findOne()` | 最初に一致したものを返す。レコードがないこともある |
-| 1 件を作成する | `createOne()` | 変更の結果を返す。レコードは `result.record` |
-| 1 件を更新または削除する | `updateOne()`、`deleteOne()` | 範囲内にちょうど 1 件のレコードが必要 |
-| 複数件を作成する | `createMany()` | リレーションのネストした書き込みには対応しない |
-| 一括で更新または削除する | `updateMany()`、`deleteMany()` | 明示的な範囲が必要。空の範囲のエラーを回避するために `all: true` を使わない |
-
-このサービスの抜粋は完了状態を更新します。`taskId` は検証済みで、`updatePolicy` はその操作の認可から得たものです。
-
-```ts
-const result = await database
-  .repository('tutorialTasks')
-  .withPolicy(updatePolicy)
-  .updateOne({
-    filter: { id: taskId },
-    values: { completed: true, updatedAt: new Date() },
-    select: (s) => s.fields('id', 'completed', 'updatedAt'),
-  });
-const savedTask = result.record;
-```
-
-`values` はリクエストのボディ全体を渡すのではなく、明示的なフィールドの許可リストから組み立てます。一括操作でも、検証済みの入力、ポリシー、上限のあるサイズ、全件成功か部分的な成功かの判断が必要です。メソッド名が `Many` で終わっても、これらを代わりに決めてくれるわけではありません。
-
-### 複数ステップの書き込みとトランザクション
-
-一緒に成功または失敗すべき操作は、業務サービスで 1 つの接続のトランザクションにまとめます。実装、ロールバック、外部への送信の境界については [トランザクションとデータの整合性](transactions.md) を参照してください。読み取りと書き込みには、外側の Repository ではなく、トランザクションの接続を使う必要があります。
-
-## Query を使うべき場面
-
-| 状況 | まず使うもの |
+| ユースケース | 推奨入口 |
 | --- | --- |
-| コレクションのレコードと宣言されたリレーション | Repository |
-| ポリシー、フィールドのエンコード、リレーションの書き込み | Repository |
-| リレーションのないレポート用の結合、複雑なサブクエリー、グループ化した結果のページネーション | Query |
-| マイグレーションでの集合単位の過去データの変換 | 通常はマイグレーションのコンテキストの Query。マイグレーションを自己完結に保つため |
+| 業務レコード CRUD、リレーション取得、ネスト書き込み | **Repository** |
+| 行・フィールド権限（`withPolicy`）、楽観的ロック、変更イベント | **Repository** |
+| 未定義リレーションの複雑な集計 Join、サブクエリ、マイグレーション一括補完 | [Query クエリ](query.md) |
+| テーブル、インデックス、外部キーの作成・変更 | [マイグレーション](migrations.md) の `CollectionBuilder` |
 
-実行時のコードでは `database.query()` を使い、トランザクションのコールバックでは `connection.query` プロパティを使います。Query はコレクションのリレーションや命名の上書きを読まず、自動の権限ポリシー、楽観的ロック、リレーションの書き込みも適用しません。それでも接続レベルの命名変換は使うため、手動で連結した物理名が常に動くとは考えないでください。
+## 権限ポリシーと書き込みホワイトリストのバインド
 
-Query の条件は `where(field, operator, value)` を取り、値はパラメーター化されます。これは Knex の API ではありません。`where(field, value)` や `whereIn()` をそのまま写さないでください。更新と削除には `where` が必要です。`allowAllRows()` は、明示的に意図したテーブル全体の操作にだけ使います。
+### 単一コレクションポリシーと writePolicy
 
-## 結果を確認する
+Repository は**呼び出し元ユーザーや権限を自動推測しません**。外部リクエストを処理する際は認可層から `RepositoryPolicy` を取得し、`withPolicy(policy)` でバインドします。
 
-フィルター、安定した順序、空の結果、リレーション、一括操作の範囲には実際のテスト用データベースを、認可には実際のアプリと一般ユーザーを使います。トランザクション内で失敗を起こし、データベースを読み直して、それより前の書き込みもロールバックされたことを確認します。Repository をモックしても、その動作は確認できません。
+```ts
+const scopedOrders = db.repository('orders').withPolicy({
+  read: { scope: { customerId }, fields: ['id', 'orderNo', 'status', 'amount', 'version'] },
+  create: {
+    scope: { customerId },
+    defaults: { customerId },
+    fields: ['orderNo', 'amount'],
+  },
+  update: { scope: { customerId }, fields: ['status', 'amount'] },
+  delete: false,
+});
+```
 
-プロジェクトのサービスの全体は [過去のプロジェクトのサービスのソース](https://github.com/nocobase/website-v3/blob/963e7d7570b6f4b0a4bb37ba48af54bff2f219e6/doc/content/core/developing-apps/server-business-services.md) を、フィクスチャーの選び方は [テスト](../testing.md) を参照してください。
+ポリシー運用の基本ルール：
+
+- **4 操作をすべて明示**：`read`、`create`、`update`、`delete` はすべて明示します（`true`、`false`、または `scope` 付きオブジェクト）。`fields` と `relations` はホワイトリストであり、省略時は空ホワイトリストになります。
+- **存在有無を漏らさない**：`scope` 外の行は存在しない行と同じ挙動になり、`findOne` は `null`、`updateOne`/`deleteOne` は `RECORD_NOT_FOUND`（HTTP `404`）を返します。
+- **書き込み後の範囲検証**：作成・更新後のレコードが引き続き `scope` を満たさない場合はロールバックし `SCOPE_VIOLATION` を送出します。許可外フィールドやリレーションの明示指定は `FIELD_READ_FORBIDDEN` / `FIELD_WRITE_FORBIDDEN` / `RELATION_READ_FORBIDDEN`（HTTP `403`）になります。
+- **縮小のみ許可**：バインド済み `ScopedRepository` では `withPolicy()` が外れ、範囲をさらに絞る `narrow(patch)` と適用内容確認用の `explainPolicy()` のみ提供されます。
+- **`writePolicy`**：内部書き込みで 1 回限りフィールドやリレーション操作、中間テーブル payload を絞りたい場合、書き込みメソッドのオプションに指定できます。
+
+認可プラグインとの連携は [認可](../server/authorization.md) を参照してください。
+
+### 接続レベルポリシーと制限付き接続
+
+1 リクエストで複数テーブルやトランザクションを扱う場合は、接続レベルでまとめてバインドできます。
+
+- **`connection.withPolicies(policies, principal)`**：トランザクション内へポリシーを引き継ぐ `ScopedDatabaseConnection` を返します（生の接続アクセスも保持）。
+- **`connection.restrict(policies, principal)`**：ポリシー一覧にない Collection へのアクセスをすべて拒否する `RestrictedDatabase` を返し、分離モジュールへ安全に渡せます。
+
+## レコードの検索
+
+### 単件取得と一覧取得
+
+| メソッド | 挙動と注意点 |
+| --- | --- |
+| `findOne(options)` | 一致した最初の 1 件または `null` を返却。`filter` または空でない `sort` が必須 |
+| `findMany(options)` | 遅延評価の `RepositoryQuery<T>` を返却。`await` で配列取得、`for await` でストリーム反復の両方に対応 |
+| `count(options?)` | 一致件数を取得。一覧ページネーション時は必ず同一の `withPolicy` と `filter` を使用 |
+| `exists(options?)` | 一致レコードが存在するかを `boolean` で返却 |
+
+### フィルタ、フィールド選択、リレーション取得
+
+```ts
+const data = await scopedOrders.findMany({
+  filter: (f) =>
+    f.and([
+      f.string('status').eq('paid'),
+      q ? f.string('orderNo').includes(q) : undefined,
+    ].filter(Boolean)),
+  select: (s) =>
+    s
+      .fields('id', 'orderNo', 'amount', 'createdAt')
+      .include('customer', (c) => c.fields('id', 'name'))
+      .include('items', (items) =>
+        items
+          .fields('id', 'productId', 'quantity')
+          .sort((sort) => sort.field('id').asc())
+          .limit(20),
+      ),
+  sort: (s) => [s.field('createdAt').desc(), s.field('id').desc()],
+  limit: 20,
+  offset: 0,
+});
+```
+
+- `filter` は等値オブジェクト（`{ status: 'paid' }`）と型安全なコールバック DSL の両方をサポートし、`context` 変数（`f.variable('$minAmount')`）も利用できます。
+- `select` で必要フィールドを明示します。`include()` も権限ポリシーのホワイトリスト制約を受けます。
+- `distinct` でキー単位の代表行を選択でき、ページネーションと組み合わせ可能です。
+
+### ソート、ページネーション、ストリーム反復
+
+- **オフセットページネーション（`limit` + `offset`）**：通常のページ番号 UI 向け。順序安定のため必ず末尾に主キーを `sort` へ加えます。
+- **カーソルページネーション（`cursor` + `direction`）**：深いページや同時更新環境向けの排他的ソート境界（`offset` と併用不可）。
+
+```ts
+const nextPage = await scopedOrders.findMany({
+  sort: (s) => [s.field('createdAt').desc(), s.field('id').desc()],
+  cursor: { createdAt: lastRow.createdAt, id: lastRow.id },
+  direction: 'forward', // 'backward' は前ページを取得しつつ元の sort 順を維持
+  limit: 20,
+});
+```
+
+カーソル利用時は、NULL 不可な直接スカラー列のみで構成され完全な主キー／一意キーを含む非空 `sort` を明示し、`cursor` のキーを最終ソート軸と一致させる必要があります。
+
+- **ストリーム反復**：専用の `stream()` メソッドはなく、`for await (const row of orders.findMany(...))` でそのまま逐次消費できます。1 つの `RepositoryQuery` は 1 回のみ消費可能で（再利用時は `QUERY_ALREADY_CONSUMED`）、トランザクション内で生成したクエリはトランザクション終了前に消費する必要があります。
+
+## 集計とグループ化
+
+SQL へ落とさずに `aggregate()` と `groupBy()` で集計できます。
+
+```ts
+const summary = await scopedOrders.aggregate({
+  filter: { status: 'paid' },
+  aggregate: (a) => ({
+    orderCount: a.count(),
+    totalAmount: a.sum('amount'),
+    avgAmount: a.avg('amount'),
+    maxAmount: a.max('amount'),
+  }),
+});
+
+const byStatus = await scopedOrders.groupBy({
+  by: ['status'],
+  aggregate: (a) => ({
+    orderCount: a.count(),
+    totalAmount: a.sum('amount'),
+  }),
+  having: (f) => f.number('orderCount').gte(2),
+  sort: (s) => s.field('orderCount').desc(),
+});
+```
+
+- `count()` は安全な整数 `number`、`sum()`/`avg()` は整数・`decimal` で精度保持のため文字列、`float`/`double` で `number` を返します。該当行が空の場合、`count` は `0`、その他は `null` になります。
+- `groupBy()` の `having` と `sort` は `by` 列と集計エイリアスのみ参照でき、`limit`/`offset`/`cursor` は提供しません（グループ結果のページネーションが必要な場合は [Query クエリ](query.md) を使用します）。
+
+## 書き込みとリレーション書き込み
+
+### 単件・一括書き込み操作
+
+| メソッド | 主な引数 | 戻り値と制限 |
+| --- | --- | --- |
+| `createOne` | `{ values, select?, meta? }` | `{ record, createdTargets, version? }` を返却 |
+| `createMany` | `{ values: [...], select?, meta? }` | `{ createdCount, records? }` を返却。ネストリレーション書き込み非対応 |
+| `updateOne` | `{ filter, values, ifVersion?, select?, meta? }` | 範囲内で厳密に 1 件一致が必須。`{ record, version? }` を返却 |
+| `updateMany` | `{ filter, values, all?, select?, meta? }` | `{ updatedCount, records? }` を返却。無条件更新は既定拒否（`all: true` 乱用厳禁） |
+| `upsertOne` | `{ filter, create, update, ifVersion?, select?, meta? }` | `filter` は完全な主キー／一意キー等値条件、`create` に同一キー値が必須、`ifVersion` は更新分岐のみ制約。`upsertMany` は存在しない |
+| `deleteOne` | `{ filter, select?, meta? }` | 厳密に 1 件一致が必須。`{ deleted: true, record? }` を返却（`select` 指定時のみ `record` 付与） |
+| `deleteMany` | `{ filter, all?, select?, meta? }` | `{ deletedCount, records? }` を返却。無条件全削除は既定拒否 |
+
+### ネストリレーション書き込み
+
+`createOne`、`updateOne`、`upsertOne` の `values` 内で宣言済みリレーションを操作できます（JSON またはコールバック Builder）。1 回の呼び出しは単一トランザクション内で原子的に実行されます。
+
+```ts
+await db.repository('orders').updateOne({
+  filter: { id: orderId },
+  values: {
+    customer: { connect: { id: customerId } },
+    items: {
+      create: [{ productId: 101, quantity: 2 }],
+      delete: [{ id: removedItemId }],
+    },
+    tags: {
+      connect: [{ id: tagId, through: { note: 'VIP' } }],
+    },
+  },
+  select: (s) => s.fields('id', 'status'),
+});
+```
+
+`connect`、`disconnect`、`create`、`update`、`upsert`、`delete`、`set` をサポートします。外部リクエストでは必ず `RepositoryPolicy.relations` で許可する操作とフィールドを制限してください。
+
+### 楽観的ロック、イベントコンテキスト、書き込み事前検証
+
+- **楽観的ロック（`ifVersion`）**：`optimisticLock('version')` を宣言した Collection では `ifVersion: currentVersion` を渡すことで同時更新競合時に `VERSION_CONFLICT`（HTTP `409`）を検出できます。
+- **イベントメタデータ（`meta`）**：全 7 種の書き込みメソッドで `defineRepositoryEventMeta()` 生成の `meta` を渡し、[データ変更イベント](events.md) リスナーへ操作者情報などを伝搬できます。
+- **能力記述と事前検証**：
+  - `describeMutation({ operation: 'createOne' | 'updateOne' })`：リレーション多重度、許可操作、ネスト制限を取得します。
+  - `validateMutation({ operation, filter?, values, ifVersion?, context? })`：DB へ書き込まず入力構造と変数バインドを事前検証し `{ valid, errors }` を返します（認可や DB 制約チェックの代替ではありません）。
+
+## 検証ポイント
+
+Repository をモックせず、隔離された実データベース上で次を検証してください。
+
+- フィルタ、安定ソート、オフセット／カーソル境界、空結果、`aggregate`/`groupBy` の型と精度。
+- 一般ロールの `RepositoryPolicy` をバインドした状態で、範囲外レコードが見えないこと、許可外フィールドで `403` になること、範囲外への更新が `SCOPE_VIOLATION` でロールバックされること。
+- 複数ステップ書き込みや同時更新のロールバックおよびバージョン競合（詳細は [トランザクション](transactions.md) と [テスト](../testing.md)）。

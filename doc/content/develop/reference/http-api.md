@@ -1,23 +1,24 @@
 ---
 title: HTTP API specification
-metaDescription: "Look up NocoBase 3 public import entries, HTTP API URL and envelope conventions, error status mappings, Zod validation, OpenAPI describeRoute declarations, credential scoping, Idempotency-Key receipts, and core runtime APIs."
+metaDescription: "Look up NocoBase 3 public import entries, HTTP API URL and envelope conventions, error status mappings, Zod validation, OpenAPI describeRoute declarations, credential scoping, Idempotency-Key receipts, client requests, and server HTTP and configuration APIs."
 ---
 
-This page combines NocoBase 3's HTTP API design conventions with a quick reference for common public runtime APIs across services, HTTP, configuration and databases. Consult your installed type declarations for full signatures and overloads. For conceptual guides, see [Framework overview and runtime](../framework/startup-lifecycle.md) and [Database engine](../app/database/repositories.md); for app workflows, see [Routes and APIs](../app/server/routes.md) and [Request validation and errors](../app/server/routes.md).
+This page combines NocoBase 3's HTTP API design conventions with a quick reference for common public runtime APIs across HTTP, client requests and configuration. Consult your installed type declarations for full signatures and overloads. For runtime lifecycle concepts, see [Startup lifecycle](../framework/startup-lifecycle.md); for routing and validation workflows, see [Routes](../app/server/routes.md); for data querying and Repository contracts, see [Reading and writing with Repository](../app/database/repositories.md).
 
 ## Public import entries
 
 | Entry | Common exports | Purpose |
 | --- | --- | --- |
-| `@nocobase/app-client` | `createApp`, `defineClientPlugin`, `defineAppRoutes`, `useService`, `useApiClient`, `useSubmission` | Client assembly, routes, services, requests and duplicate-submission protection |
-| `@nocobase/app-server` | `defineServerPlugin`, `defineServerPlugins` | Server plugin declarations |
+| `@nocobase/app-client` | `createApp`, `useService`, `useApiClient`, `useSubmission`, `useToaster`, `ApiClientError` | Client runtime assembly, service resolution, API requests, duplicate-submission protection and toasts |
+| `@nocobase/app-client/plugins` | `defineClientPlugin`, `defineClientPlugins`, `defineAppRoutes`, `defineSystemSettingsRoutes`, `definePersonalSettingsRoutes`, `pageAccess`, `actionAccess` | Client plugin declarations, app and settings routes, and page/action access helpers |
+| `@nocobase/app-server/plugins` | `defineServerPlugin`, `defineServerPlugins` | Server plugin declarations |
 | `@nocobase/app-server/router` | `defineApiRoutes`, `defineRepositoryApiRoutes`, `defineRootRoutes`, `defineHttpMiddleware`, `describeRoute`, `cliRoute`, `apiValidator`, `ApiError`, `apiErrorHandler`, `dataResponse`, `listResponse`, `emptyResponse`, `apiErrorResponse`, `apiErrorResponses`, `executeIdempotentMutation`, `apiDocsToken`, `cliToken` | HTTP endpoints, validation, errors, OpenAPI metadata, CLI hints and idempotent mutations |
 | `@nocobase/app-server/config` | `defineAppConfig`, `defaultAppConfigs`, `envString`, `envInteger`, `envBoolean`, `envStrings` | Server configuration sections and environment variable mappings |
-| `@nocobase/service-provider` | `ServiceProvider`, `ServiceContainer`, `createServiceToken` | Client/server service containers and provider lifecycle |
+| `@nocobase/service-provider` | `ServiceProvider`, `ServiceContainer`, `createServiceToken` | Client and server service containers and provider lifecycle |
 | `@nocobase/api-client` | `createApiClient`, `ApiClientError` | Standalone fetch-based HTTP and remote Repository client |
 | `@nocobase/db` | `createDatabaseManager`, `databaseManagerToken`, `isUniqueConstraintViolation`, `repositoryErrorStatuses` | Database management, Repositories and error classification |
 
-Source directories and npm package exports can differ. Always import from public entries declared in `package.json`, never from a dependency's private `src/` or build files. See [Core packages and official plugins](packages-and-plugins.md) for package purposes.
+Source directories and npm package exports can differ. Always import from public entries declared in `package.json`, never from a dependency's private `src/` or build files. See [Core packages and plugins](packages-and-plugins.md) for package purposes.
 
 ## HTTP API design and URL conventions
 
@@ -179,7 +180,7 @@ router.post(
   - `GET <APP_BASE_PATH>/api/swagger/docs` serves Swagger UI (bundled with `@nocobase/app-server`, with no external CDN).
   - Access is gated by `apiDocsToken` checks (signed-in session cookie or `x-api-key` header); unauthenticated callers receive `401 API_DOCS_UNAUTHENTICATED`, and apps without an access check return `404 ROUTE_NOT_FOUND`.
   - Run `pnpm nocobase openapi check` to verify route declarations, schemas and agent-access rules, and `pnpm nocobase openapi export --output openapi.json` to export the document offline.
-- **CLI hints (`cliRoute()`):** Refines how an operation is published through `GET <APP_BASE_PATH>/api/cli/manifest` (`command`, `args`, `flags`, `bodyFile`, `columns`, `confirm`, `action`, `requiresAll`, `requiresAny`, or `cliRoute(false)` to exclude). See [Application CLI client](../app/cli/app-cli.md).
+- **CLI hints (`cliRoute()`):** Refines how an operation is published through `GET <APP_BASE_PATH>/api/cli/manifest` (`command`, `args`, `flags`, `bodyFile`, `columns`, `confirm`, `action`, `requiresAll`, `requiresAny`, or `cliRoute(false)` to exclude). See [Application CLI](../app/cli/app-cli.md).
 
 ## Credential scoping (`scopedKeys`, `humanOnly`) and `Idempotency-Key`
 
@@ -193,7 +194,7 @@ router.post(
   ```
 
   Keep write endpoints (`POST`, `PATCH`, `PUT`, `DELETE`) closed to agent credentials by default (returning `403 CREDENTIAL_NOT_ACCEPTED`). For any application-owned `GET` route that intentionally stays closed to Agents (including hidden `GET` routes), declare a non-empty `'x-agent-read-opt-out'` reason in `describeRoute()`. `pnpm nocobase openapi check` verifies every application-owned `GET` route has either `runToken` or `'x-agent-read-opt-out'`.
-- **`humanOnly`:** On authorization action definitions (`@nocobase/authorization`), declaring a localized `humanOnly` reason excludes **all** API keys (including "Same as me" keys) and in-app Agents, requiring an interactive human sign-in session. Reserve this for sensitive operations such as creating accounts, assigning roles, or changing credentials. See [Authentication, permissions and data scopes](../app/server/authorization.md).
+- **`humanOnly`:** On authorization action definitions (`@nocobase/authorization`), declaring a localized `humanOnly` reason excludes **all** API keys (including "Same as me" keys) and in-app Agents, requiring an interactive human sign-in session. Reserve this for sensitive operations such as creating accounts, assigning roles, or changing credentials. See [Authorization](../app/server/authorization.md).
 
 ### `Idempotency-Key` and duplicate-submission protection
 
@@ -203,41 +204,6 @@ Default applications register `SubmissionProvider`, which requires an `Idempoten
 - **Client side:** Use `useSubmission({ scope })` from `@nocobase/app-client` so button clicks, Enter submission and retries share one operation key and SHA-256 request digest. Use `deriveSubmissionKey(groupKey, stepLabel)` for multi-step writes.
 - **Server side:** Receipts are stored atomically in the internal `mutationReceipts` table on the same managed database connection. Replays return the original wire response with `Idempotency-Replayed: true` after re-checking current authentication, authorization and result visibility. For custom effectful HTTP endpoints, use `executeIdempotentMutation()` from `@nocobase/app-server/router`.
 - **Standard idempotency error reasons:** `OPERATION_EXPIRED` (past retry window), `OPERATION_CONFLICT` (different payload under the same key), `REPLAY_FORBIDDEN` (caller's policy or row visibility changed before replay), and `IDEMPOTENCY_UNAVAILABLE` (receipt store not integrated).
-
-## Service containers and dependency injection
-
-Clients and servers use the same service-container concepts, with separate container instances in their own runtimes.
-
-| API | Purpose and return value |
-| --- | --- |
-| `createServiceToken<T>(name)` | Create a typed service identity |
-| `container.instance(token, value)` | Register an existing instance; returns `void` |
-| `container.singleton(token, factory)` | Register a synchronous factory, created and cached on first resolution |
-| `container.resolve(token)` | Return the service; throw for missing registration or circular dependencies |
-| `container.has(token)` | Check whether a token is registered |
-| `container.resolveIfCreated(token)` | Read an existing instance without creating it; may return `undefined` |
-| `ServiceProvider.register()` | Register services synchronously |
-| `boot()`, `start()`, `ready()`, `shutdown()` | Asynchronous provider lifecycle hooks |
-
-```ts
-import { createServiceToken, ServiceContainer } from '@nocobase/service-provider';
-
-interface GreetingService {
-  greet(name: string): string;
-}
-
-const greetingToken = createServiceToken<GreetingService>('example.greeting');
-const services = new ServiceContainer();
-services.singleton(greetingToken, () => ({
-  greet: (name) => `Hello, ${name}`,
-}));
-
-const message = services.resolve(greetingToken).greet('NocoBase');
-```
-
-A container cannot bind the same token twice. Creating a new token with the same string name does not recreate its identity — consumers must import the provider's exported token. Singleton factories are synchronous; perform asynchronous setup inside lifecycle hooks.
-
-In an application, React components resolve services with `useService(token)`, while server code uses `app.container.resolve(token)`. React Providers supply component-tree context and are distinct from `ServiceProvider`. See [Service container](../framework/dependency-injection.md).
 
 ## Client requests
 
@@ -274,7 +240,7 @@ export async function loadAnnouncements(api: ApiClient) {
 | API | Purpose |
 | --- | --- |
 | `defineApiRoutes(createRouter)` | Declare Hono routes under `/api` |
-| [`defineRepositoryApiRoutes({ repositories, principal? })`](http-api.md) | Declare Repository data endpoints with explicit Collections, actions and policies |
+| [`defineRepositoryApiRoutes({ repositories, principal? })`](../app/server/routes.md) | Declare Repository data endpoints with explicit Collections, actions and policies |
 | `defineRootRoutes(createRouter)` | Declare routes under the application root (outside `/api`) |
 | `defineHttpMiddleware({ name, register })` | Register named HTTP middleware |
 | `defineAppConfig({ defaults, env, fields, writable, apply, public, validate })` | Define a server configuration section, metadata and rules |
@@ -283,51 +249,13 @@ export async function loadAnnouncements(api: ApiClient) {
 | `config.update(changes, options)` | Persist writable runtime configuration changes to the active store |
 | `config.reload()` | Reload configuration sources |
 
-See [HTTP and Repository routes](http-api.md), [Plugin server APIs](../plugins/extensions/server.md) and [Configuration reference](configuration.md).
+See [Routes](../app/server/routes.md), [Reading and writing with Repository](../app/database/repositories.md), [Server extensions](../plugins/extensions/server.md) and [Configuration reference](configuration.md).
 
-## Database management and Repository contracts
+## Related docs
 
-Inside an application, resolve `databaseManagerToken` from the server container. Create and destroy your own `DatabaseManager` only in standalone tools or tests.
-
-| API | Return value / purpose |
-| --- | --- |
-| `createDatabaseManager(config)` | Create a database manager |
-| `db.connection(name?)` | Get a connection (defaults to `database.default`) |
-| `db.connect(name?)` | Connect asynchronously and return the connection |
-| `db.builder(name?)` | Get a `CollectionBuilder` (`db.builder()` is a method; `connection.builder` is a property) |
-| `db.query(name?)` | Get a `QueryAdapter` |
-| `db.collections(name?)` | Get Collection discovery and diagnostics |
-| `db.repository(collection, connection?)` | Get a `Repository` for a logical Collection |
-| `db.transaction(callback, name?)` | Execute a callback on a transaction connection and return its result |
-| `db.destroy()` | Release all database resources |
-
-### Repository return values
-
-| Method | Return value / important behavior |
-| --- | --- |
-| `findMany(options?)` | Lazy `RepositoryQuery`; await an array or iterate asynchronously (do not mix or re-consume) |
-| `findOne(options)` | One record or `undefined`; does not prove filter uniqueness |
-| `count(options?)`, `exists(options?)` | Count or existence check |
-| `createOne({ values, ... })` | Single mutation result; read `.record` |
-| `updateOne({ filter, values, ... })` | Single mutation result; rejects missing or ambiguous targets |
-| `upsertOne({ filter, create, update, ... })` | Single mutation result; requires a uniquely identifying filter |
-| `deleteOne({ filter, ... })` | Deletion result; specify `select` when a returned record is needed |
-| `createMany`, `updateMany`, `deleteMany` | Bulk results with counts and optional records; bulk update/delete require a filter or explicit `all: true` |
-
-Obtain transaction-bound Repositories from the callback's transaction connection (`connection.repository(...)`); an outer connection's Repository does not automatically join the transaction. Repositories do not infer the current HTTP user: always derive a policy from authorization and apply `.withPolicy(policy)` for row and field enforcement. See [Querying and Repositories](../app/database/repositories.md).
-
-## Full `@nocobase/db` reference chapters
-
-- [Database API contents](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/README.md)
-- [Public export inventory](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/exports.md)
-- [DatabaseManager](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/database-manager.md)
-- [Connections and dialect contracts](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/connection.md)
-- [Migrations and seeds](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/migration-and-seed.md)
-- [Collections, fields, relations and metadata](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/collection-and-schema.md)
-- [Query](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/query.md)
-- [Repository](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/repository.md)
-- [Permission policies](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/permissions.md)
-- [Transactions](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/transactions.md)
-- [Errors and values](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/errors-and-values.md)
-- [Database events](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/events.md)
-- [Testing tools](https://github.com/nocobase/nocobase/tree/a51c513864821cc986b781a26195f98ccc72e23c/packages/libs/db/docs/api-reference/testing.md)
+- [Routes](../app/server/routes.md): end-to-end guide for custom server routes, middleware and Repository endpoints.
+- [API requests](../app/client/api-requests.md): calling APIs from the client with `useApiClient()`, TanStack Query and `useSubmission()`.
+- [Dependency injection container](../framework/dependency-injection.md): `ServiceContainer`, `ServiceProvider` lifecycle hooks and client/server DI.
+- [Service tokens](service-tokens.md): reference index of public framework and built-in plugin service tokens.
+- [Reading and writing with Repository](../app/database/repositories.md): `databaseManagerToken`, Repository queries, writes, transactions and permission policies.
+- [CLI reference](cli.md): `pnpm nocobase` commands, including `openapi check` and `openapi export`.

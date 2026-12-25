@@ -86,4 +86,4 @@ minimumEdition: enterprise
 - 对比多门户、多应用与多租户：[平台概览](overview.md)
 - 需要独立版本与独立数据库时的拆分方案：[多应用](multi-app.md) · [多租户](multi-tenant/overview.md)
 - 配置角色权限与 API 密钥：[角色与权限](../foundation/roles-and-permissions.md) · [API 密钥](../foundation/api-keys.md)
-- 多门户开发与路由权限契约：[多应用与架构开发参考](../../core/developing-apps/overview.md)
+- 多门户开发与路由权限契约：[何时开发门户](../../develop/portal/start/when-to-write.md)

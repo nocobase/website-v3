@@ -1,343 +1,152 @@
 ---
 title: 部署
-metaDescription: 使用 @nocobase/app-plugin-cluster-readiness、Redis 分布式后端、RabbitMQ 消息代理与 @nocobase/app-plugin-snowflake-worker，将 NocoBase 3 应用改造为无状态多实例集群架构。
+metaDescription: "全面掌握 NocoBase 3 生产运行时契约（standalone/embedded 双入口、健康检查、优雅停机、HTML 注入与 PM2 陷阱）、企业版无状态多实例集群改造以及多应用托管控制面架构。"
 ---
 
-在负载均衡器后运行同一 NocoBase 3 应用的多个实例，核心前提是消除进程内本地状态，在扩容前将需要跨实例协作的能力切换为共享后端。本文聚焦应用代码改造、企业版插件注册、配置契约与跨实例验证；PM2 集群、Docker Compose、Kubernetes 与反向代理运维步骤见[集群部署](../../manual/operations/cluster/overview.md)和[部署](../../manual/operations/deployment/overview.md)。
+本篇从应用开发者和架构师视角说明 NocoBase 3 生产运行时的工程契约，涵盖单机生产运行（开源社区版默认能力）、企业版多实例无状态集群改造，以及开源 App Host 与企业版多应用平台控制面架构。服务器环境准备、反向代理、Docker Compose、PM2 与 Kubernetes 运维手册详见 [部署指南](../../manual/operations/deployment/overview.md) 与 [集群部署](../../manual/operations/cluster/overview.md)。
 
-## 无状态运行时约束
+## 生产运行时与单机部署契约
 
-不要仅凭 `package.json` 决定改造范围，应完整核查 `server/plugins.ts`、`server/config/`、生产配置以及业务代码和插件实际调用的服务（例如认证依赖 Caching，通知、邮件、定时任务与知识索引依赖 Jobs，站内消息与任务进度依赖 Realtime，事务内事件发布依赖 Message Broker 与 Concurrency）。
+`pnpm build` 产出的 `dist/` 同时支持独立进程运行和宿主嵌入式托管，并在启动、健康检查、停机和恢复阶段遵循统一的运行时契约。
 
-### 共享基础设施与单一职责边界
+### standalone 与 embedded 双入口及健康检查
 
-所有副本必须运行相同兼容版本的构建产物，并满足以下无状态约束：
+`dist/package.json` 通过 `exports` 暴露三个入口：`.` 与 `./embedded` 指向 `dist/server/embedded.js`，`./standalone` 指向 `dist/server/standalone.js`。
 
-- **业务数据库**：所有实例连接同一个服务端数据库与表结构。切勿把单机 SQLite 文件复制到多个容器或进程；扩容前先迁移至服务端数据库并安装对应驱动（见[数据库配置与兼容性](database/connections-and-dialects.md)）。在生产配置中关闭托管连接的自动迁移与种子执行，改为每次发布统一执行一次，避免多实例启动竞争：
-
-```yaml
-database:
-  connections:
-    main:
-      migrations:
-        autoRun: false
-      seeds:
-        autoRun: false
-```
-
-- **共享文件存储**：经由实例 A 上传的文件必须能被实例 B 及后台任务读取。应使用对象存储或共享文件系统，并逐一检查每张文件表显式指定的存储盘；仅更改默认存储盘不会迁移历史文件，也不会覆盖显式盘选择。每个实例的 `APP_STORAGE_DIR` 仅视为本地临时工作目录。
-- **运行时配置存储与共享密钥**：所有副本必须使用同一套 `secrets.keys`、认证与会话密钥、`APP_PUBLIC_ORIGIN` 和 `APP_BASE_PATH`。启用运行时配置存储（`config.store.type`）时，确保其落盘于共享服务端数据库（而非 SQLite），并保持各节点的部署配置层与环境变量层一致，避免配置版本漂移。
-- **会话存储**：若应用直接使用 `@nocobase/session`，检查并将 `session.default` 切换为共享存储。该项独立于认证插件通过 Caching 维护的状态，启用 Caching Redis 不会自动修改它。
-- **环境隔离**：同一应用的所有实例必须使用相同的 Redis 命名空间、缓存 `keyPrefix` 和 RabbitMQ vhost；测试、预发布、生产环境则必须使用不同的命名空间、前缀和 vhost。会话粘滞（sticky session）不能替代共享缓存、分布式锁、共享队列或实时代理。
-
-### 本地实现与分布式能力对照
-
-| 能力 | 常见使用方 | 多实例仍使用本地实现时的后果 |
+| 入口文件 | 导出与触发方式 | 适用场景 |
 | --- | --- | --- |
-| **Caching** | 查询缓存、认证临时状态、限流与使用计数 | 实例 A 写入或失效的状态对实例 B 不可见，登录流程与计数限制表现不一致 |
-| **Concurrency** | 共享资源互斥锁、消息代理事务发件箱中继锁 | 本地互斥锁仅保护单进程，多个实例可同时持锁并并发修改同一资源 |
-| **Jobs** | 通知发送、文档处理、邮件同步、定时任务 | 待执行任务留在单进程内，各实例会分别重复触发同一条定时计划 |
-| **Queue** | 延迟执行、优先级队列、跨实例统一限速 | 消息、去重记录与 `rateLimit` 计数无法在多实例间共享 |
-| **Realtime** | 站内通知、任务进度、列表实时刷新 | 事件仅能送达连接在发布实例上的浏览器 |
-| **Message Broker** | 事务内业务事件发布、外部系统消息集成 | 默认 `inMemory` 仅在进程内投递，其他实例订阅收不到消息且进程退出即丢失 |
-| **ID Generator（Snowflake）** | 数值型主键 ID | 多个实例使用相同 `workerId` 可能生成重复 ID，造成写入冲突 |
+| `dist/server/standalone.js` | 由 `server/standalone.ts` 的 `defineStandaloneServer()` 编译而成，仅在 `if (import.meta.main)` 成立时自动调用 `startServer()` | 单机裸进程、`node dist/server/standalone.js`、Docker 容器、PM2 直接运行 |
+| `dist/server/embedded.js` | 导出 `createServer(scope)`，不自行监听端口 | 由 `@nocobase/app-host` 托管引擎在同一控制面下按需拉起与路由分发 |
 
-同时核查各业务的独立后端配置，如 `scheduler.jobs`、`notification.jobs`、`mail.jobs`、`knowledge.jobs`、业务代码中显式命名的缓存／队列／并发后端，以及 `server/config/message-broker.ts` 中的发布者与订阅绑定。仅修改 `*.default` 不会覆盖显式选择。
+健康检查端点 `GET <APP_BASE_PATH>/api/healthz` 具有以下固定契约：
 
-## 集群就绪检查
+- 无需认证，豁免限流中间件与常规 `info` 请求日志；
+- 直接返回扁平 JSON 对象（**不包裹**在 `{ data: ... }` 中）：
 
-### 使用 cluster-readiness 检查实例生效配置
-
-`@nocobase/app-plugin-cluster-readiness`（`@nocobase/app-template-enterprise` 已预注册）提供只读诊断页 **系统设置 › 系统 › 集群就绪状态**（`/settings/distributed`，受 `pageAccess('settings.distributed')` 保护）以及对应的状态接口 `GET /api/distributed/status`（受 `actionAccess('cluster.readiness', 'read')` 保护，支持具备该权限的 API Key 调用）。
-
-手动接入企业版应用时同时注册服务端与客户端：
-
-```ts
-// server/plugins.ts（位于 Authentication、Authorization 以及可选的 File、Concurrency 之后）
-clusterReadiness;
-
-// client/plugins.ts
-clusterReadiness();
-```
-
-`GET /api/distributed/status` 基于封闭 Schema 返回诊断信息（绝不泄露连接地址、用户名、密码或令牌），包含：
-
-- **`services`**：Caching、Concurrency、Jobs、Queue、Realtime 以及（启用时的）Message Broker 的默认与命名后端、各适配器声明的共享属性（`sharing: 'shared' | 'local'`）以及适配器是否已注册。
-- **`configSync`**：运行时配置存储类型与共享状态、变更通知器状态、当前配置版本号、在线节点统计，以及部署层或环境变量层是否存在分歧。
-- **`idGeneration`**：Snowflake 是否通过 `idGeneratorImplementationToken` 运行于 `auto` 模式，或处于 `manual` 模式及其 `workerId`。
-- **`checks`**：按 `required`、`recommended`、`ok` 分级输出检查项与可复制的 `config.yml` 修复片段，覆盖数据库方言（标记 SQLite）、本地文件存储盘、本地共享服务、手工 `workerId`、缺失 `secrets.keys` 或 `app.publicOrigin`，以及配置同步漂移。
-
-注册 `@nocobase/app-plugin-cluster-readiness` 不会自动安装 Redis 适配器或使应用变为分布式，且 `GET /api/distributed/status` 仅反映当前应答实例的生效状态。应先用它核对单实例配置，再执行真实双实例验证。
-
-### 扩展或接管集群就绪页面
-
-自定义服务端插件可在 `boot()` 中通过 `@nocobase/app-plugin-cluster-readiness/server` 的 `distributedStatusToken` 注册领域检查项与脱敏扩展数据：
-
-```ts
-import { distributedStatusToken } from '@nocobase/app-plugin-cluster-readiness/server';
-
-if (container.has(distributedStatusToken)) {
-  const status = container.resolve(distributedStatusToken);
-  status.addCheck({
-    id: 'acme.workers',
-    run: () => [
-      { id: 'acme.workers', level: 'ok', title: 'Workers', detail: '2 running' },
-    ],
-  });
-  status.addData('acme', {
-    fields: { workers: 'number', nodes: [{ name: 'string' }] },
-    read: () => workerPool.stats(),
-  });
+```json
+{
+  "ok": true,
+  "app": { "name": "my-app", "basePath": "/main" },
+  "basePath": "/main"
 }
 ```
 
-客户端插件可通过 `@nocobase/app-plugin-cluster-readiness/client` 的 `distributedStatusSlotsToken` 向 `overview`、`services`、`idGeneration` 或 `checklist` 插槽注册区块（`@nocobase/app-plugin-snowflake-worker` 即借此展示运行实例列表）。应用也可通过 `pnpm nocobase plugin eject cluster-readiness distributedStatus distributedGetStatus` 弹出并接管页面与接口（见[插件管理](../plugins/delivery/build-and-publish.md)）。
+### 优雅停机、启动期信号保护与恢复锁
 
-## 企业版分布式后端插件
+- **连接排空与超时预算**：生产服务器默认预留 `30_000` ms HTTP 优雅排空、`35_000` ms 强制退出兜底与 `600_000` ms 请求超时，并受 `APP_SHUTDOWN_TIMEOUT_MS` 停机预算控制。
+- **启动期信号保护（`watchStartupShutdownSignals`）**：即使在应用尚未完成启动（例如正在执行数据库迁移或种子初始化）时收到 `SIGINT` 或 `SIGTERM`，运行时也会拦截信号并完成锁与连接释放后再退出，防止数据库迁移锁残留。在 CI 或编排器中要求启动失败直接退出时，可设置 `NOCOBASE_STRICT_STARTUP=true`。
+- **备份恢复并发锁**：备份与恢复操作会在 `storage/.nocobase-backup/application.sqlite` 持有共享锁。当另一个进程正在恢复备份时，新启动的服务端会检测到锁并以 `RESTORE_IN_PROGRESS` 拒绝启动，避免半恢复状态对外提供服务。
 
-### 安装并注册所需商业插件
+### 运行时 HTML 注入、环境变量与 PM2 启动陷阱
 
-所有依赖与插件注册均在**应用源码目录**完成并重新构建，不要在运行中的容器或发布目录里临时安装插件。先完成商业源认证（见[开发者总览](../index.md)），再按核查清单注册需要的插件：
+服务端在响应 SPA 入口页面时通过 `runtime-html.ts` 动态重写 `dist/client/index.html`：将 `./` 相对静态资源路径改写为 `publicBasePath`，按实时配置注入 `client.app` 品牌信息（`title`、`favicon` 及结合 `APP_PUBLIC_ORIGIN` 拼接的 `og:image`）、`<html lang>` 以及 `<script id="nocobase-runtime-config">`。
 
-| 能力 | 企业版插件 | 注册入口 |
-| --- | --- | --- |
-| 集群就绪诊断 | `@nocobase/app-plugin-cluster-readiness` | Server、Client |
-| Caching（Redis） | `@nocobase/app-plugin-caching-redis` | Server |
-| Concurrency（Redis） | `@nocobase/app-plugin-concurrency-redis` | Server |
-| Jobs（Redis） | `@nocobase/app-plugin-jobs-redis` | Server |
-| Queue（Redis） | `@nocobase/app-plugin-queue-redis` | Server |
-| Realtime（Redis） | `@nocobase/app-plugin-realtime-redis` | Server |
-| Message Broker（RabbitMQ） | `@nocobase/app-plugin-message-broker-rabbitmq` | Server |
-| Snowflake Worker ID 自动分配 | `@nocobase/app-plugin-snowflake-worker` | Server、CLI、Client（可选集群状态页展示） |
+生产部署最常配置的环境变量如下（完整配置层级见 [配置](configuration.md)）：
 
-注册前核对版本与 peer 依赖兼容性：
-
-```bash
-pnpm view @nocobase/app-plugin-jobs-redis versions --json
-pnpm view '@nocobase/app-plugin-jobs-redis@<兼容版本>' peerDependencies --json
-pnpm nocobase plugin register @nocobase/app-plugin-jobs-redis --version '<兼容版本>'
-pnpm nocobase skills sync
-```
-
-注册商业后端时保留既有开源架构装配：
-
-- 保留 `server/app.ts` 中原有的 Caching、Jobs、Queue、Message Broker 与 ID Generator 服务提供者。
-- 保留 `@nocobase/app-plugin-concurrency`，并在其后注册 `@nocobase/app-plugin-concurrency-redis`。
-- 保留 `@nocobase/app-plugin-message-broker`（提供事务发件箱与收件箱去重），再配合注册 `@nocobase/app-plugin-message-broker-rabbitmq`。
-- 调整 `server/plugins.ts` 顺序，使商业后端插件位于依赖它们的业务插件之前，尤其是将 `@nocobase/app-plugin-caching-redis` 放在认证等启动阶段读取缓存的插件之前。
-- **安装并注册插件不会自动把内存配置切换为 Redis 或 RabbitMQ。** 须在生产 `config.yml` 中合并以下后端配置（敏感凭据注入见[配置参考](../reference/configuration.md)）。
-
-### 在 Redis 上配置 Caching、Concurrency、Jobs、Queue 与 Realtime
-
-以下配置中 `redis.internal:6379` 代表所有实例均可访问的 Redis 地址（容器内 `127.0.0.1` 仅指向容器自身）。用于 Jobs 和 Queue 的 Redis 应开启持久化并设置 `maxmemory-policy noeviction`，防止内存淘汰导致待处理任务丢失。
-
-**Caching（`@nocobase/app-plugin-caching-redis`）**——使用 `providers` 与 `driver`（新增 `shared` 项，不要直接修改 `memory` 项，以免把 `maxSize` 等内存专用选项带入 Redis）：
-
-```yaml
-caching:
-  default: shared
-  providers:
-    shared:
-      driver: redis
-      connection:
-        host: redis.internal
-        port: 6379
-        db: 0
-      keyPrefix: my-app-production
-      defaultTtl: 5m
-      connectTimeoutMs: 2000
-      commandTimeoutMs: 5000
-      shutdownTimeoutMs: 30000
-```
-
-Redis 缓存保存 JSON 数据：原内存缓存中的 `Date`、`Buffer` 或类实例须显式序列化并在读取时还原类型。共享缓存不是分布式锁，跨实例互斥应使用 Concurrency。
-
-**Concurrency（`@nocobase/app-plugin-concurrency-redis`）**——使用 `backends` 与 `adapter`：
-
-```yaml
-concurrency:
-  default: shared
-  backends:
-    shared:
-      adapter: redis
-      namespace: my-app-production
-      ttl: 10000
-      connection:
-        host: redis.internal
-        port: 6379
-        db: 0
-        connectTimeout: 1000
-        commandTimeout: 1000
-```
-
-`ttl`（毫秒）是插件自动续期的锁租约时长，并非业务最大执行时间。关键写入仍需依赖数据库约束、事务与幂等设计。
-
-**Jobs（`@nocobase/app-plugin-jobs-redis`）**——跨实例协同一次性后台任务与定时任务：
-
-```yaml
-jobs:
-  default: shared
-  backends:
-    shared:
-      adapter: redis
-      namespace: my-app-production
-      connection:
-        host: redis.internal
-        port: 6379
-        db: 0
-      concurrency: 2
-      attempts: 1
-```
-
-`concurrency` 按每个实例的每个执行器分别计算。保留原有开源 Scheduler 插件（用于 Scheduler 的 Jobs 后端保持 `attempts: 1`），并检查 `scheduler.jobs`、`notification.jobs`、`mail.jobs`、`knowledge.jobs` 是否显式指向了 `memory`。
-
-**Queue（`@nocobase/app-plugin-queue-redis`）**——独立于 Jobs，用于延迟执行、优先级与跨实例统一限速：
-
-```yaml
-queue:
-  default: shared
-  backends:
-    shared:
-      adapter: redis
-      namespace: my-app-production
-      connection:
-        host: redis.internal
-        port: 6379
-        db: 0
-      concurrency: 2
-      attempts: 3
-      backoff:
-        type: exponential
-        delay: 1000
-```
-
-多个实例竞争消费同一共享队列（`rateLimit` 为全集群共享限速）。从本地切换至 Redis 不会自动导入旧的内存状态文件，切换前应先排空本地待处理任务。
-
-**Realtime（`@nocobase/app-plugin-realtime-redis`）**——跨实例转发实时事件，无需改动前端订阅代码：
-
-```yaml
-realtime:
-  namespace: my-app-production
-  broker:
-    adapter: redis
-    setupTimeoutMs: 5000
-    connection:
-      host: redis.internal
-      port: 6379
-      db: 0
-```
-
-确认 `server/config/realtime.ts` 导出了 `@nocobase/app-server/realtime` 的 `defineRealtimeConfig()` 并在 `server/config/index.ts` 中登记。Redis Pub/Sub 不按 `db` 编号隔离频道，不同环境必须使用不同的 `realtime.namespace`。实时推送不是离线重放队列，客户端断线重连后应通过受权限保护的 API 重新拉取权威状态。
-
-### 在 RabbitMQ 上配置 Message Broker
-
-当业务通过逻辑发布者与订阅名称发送领域事件或与外部系统集成时，将 `@nocobase/app-plugin-message-broker` 从 `inMemory` 切换至 `@nocobase/app-plugin-message-broker-rabbitmq`：
-
-```yaml
-messageBroker:
-  default: rabbitmq
-  backends:
-    rabbitmq:
-      adapter: rabbitmq
-      connection:
-        host: rabbitmq.internal
-        port: 5671
-        vhost: my-app-production
-        username: my-app
-        password: <RabbitMQ 密码>
-        tls: true
-      publishers:
-        orders:
-          exchange: orders.events
-          routingKey: order.created
-      subscriptions:
-        erpOrders:
-          queue: orders.erp
-          concurrency: 4
-          maxAttempts: 3
-          retryDelay: 30000
-          retry:
-            exchange: orders.retry
-            routingKey: erp
-            queue: orders.erp.retry
-          deadLetter:
-            exchange: orders.dead
-            routingKey: erp
-            queue: orders.erp.dead
-```
-
-RabbitMQ Message Broker 的关键架构要求：
-
-- **预先创建拓扑资源**：应用启动时会校验配置的交换机与队列是否存在（缺失则直接启动失败），但不会自动创建交换机、队列、绑定或死信路由。需在 RabbitMQ 中预先创建，并为对应 vhost 的应用账号授予交换机 `write` 权限与队列 `read` 权限。
-- **事务发件箱依赖 Redis Concurrency**：在数据库事务内发布的消息会与业务数据一起落库，提交后再通过 Concurrency 锁保证同一时间只有一个实例执行中继发送。多实例环境下 Concurrency 必须使用 `@nocobase/app-plugin-concurrency-redis`，否则多个实例可能重复发送。
-- **至少一次投递与幂等处理**：发布时提供稳定的 `messageId`，对写数据库的订阅开启 `inbox: true` 以便在同一事务内跳过重复消息；外部 API 调用或发信等非事务副作用需独立做好幂等保护。超过 RabbitMQ `consumer_timeout`（通常默认 30 分钟）的耗时任务应转移至 Jobs。
-
-### 分布式 Snowflake Worker ID 分配
-
-Snowflake 在各进程本地生成数值 ID，依赖 5 位 `workerId`（`0` 到 `31`）区分不同进程。PM2 进程序号或容器名不会自动成为 Snowflake `workerId`。
-
-使用 `@nocobase/app-plugin-snowflake-worker` 实现自动分配：
-
-1. 注册插件的 Server、CLI 与 Client 入口（保留 `server/app.ts` 中的 `IdGeneratorProvider` 及 `server/config/index.ts` 中的 `snowflake` 配置项）。
-2. 将原 `server/config/snowflake.ts` **替换**为：
-
-```ts
-// server/config/snowflake.ts
-import { defineSnowflakeWorkerConfig } from '@nocobase/app-plugin-snowflake-worker/config';
-
-export default defineSnowflakeWorkerConfig();
-```
-
-3. 在 `config.yml` 中启用自动模式：
-
-```yaml
-snowflake:
-  mode: auto
-  releasePolicy:
-    strategy: manual
-```
-
-运行与架构注意事项：
-
-- **共享服务端数据库**：`mode: auto` 通过独立协调连接池与 30 秒心跳在默认服务端数据库中分配唯一 `workerId`。SQLite 不支持自动分配，会输出告警并回退至手工模式。
-- **槽位容量**：共 32 个编号（`0`～`31`），运行中实例、滚动更新期间尚未退出的旧实例以及需要生成记录 ID 的 CLI 命令进程共同占用这些编号。
-- **排查与释放**：正常退出会立即归还编号；默认 `manual` 策略不会自动释放异常崩溃遗留的占用。各节点需做好时钟同步（NTP），并在确认旧进程已永久停止后通过 CLI 释放：
-
-```bash
-pnpm nocobase snowflake-worker list --json
-pnpm nocobase snowflake-worker inspect <worker-id> --json
-# 默认仅预览；确认旧进程已永久停止后再附加 --apply 执行：
-pnpm nocobase snowflake-worker release <worker-id> \
-  --expect-owner '<owner>' --confirmed-stopped --reason '<reason>' --apply
-```
-
-若同时安装了 `@nocobase/app-plugin-cluster-readiness`，注册 `@nocobase/app-plugin-snowflake-worker` 的客户端入口后，**系统设置 › 系统 › 集群就绪状态**的 **ID 生成**区域会自动展示**运行中实例**列表（并提供 `/api/snowflakeWorker/workers` 接口）。从界面或接口释放疑似失联的 `workerId` 需要单独的仅限自然人权限 `actionAccess('snowflakeWorker', 'release')` 以及 `Idempotency-Key` 请求头。
-
-## Agent 评审与跨实例验证
-
-### 使用 Agent 审视待改造项
-
-在修改代码或扩容之前，可借助同步后的 `nocobase-app-plugin-cluster-readiness` Skill 让 Agent 审视项目：
-
-```text
-我准备把这个应用改造为负载均衡器后的无状态多实例集群。
-请检查 package.json、server/plugins.ts、server/config/、已启用插件、文件表以及业务服务。
-列出所有需要切换为共享基础设施的本地能力（Caching、Concurrency、Jobs、Queue、Realtime、Message Broker、会话、文件存储、运行时配置存储、Snowflake ID），给出所需企业版插件和配置清单，先不要修改文件。
-```
-
-### 正式扩容前的跨实例验收清单
-
-单实例的 `config check`、`/api/healthz` 或 `/api/distributed/status` 通过都不能证明跨实例协作已生效。在正式扩容前，使用连接同一组隔离共享基础设施的两个真实应用进程完成验证：
-
-| 能力 | 跨实例验收依据 |
+| 环境变量 | 默认值与说明 |
 | --- | --- |
-| **认证与会话** | 在实例 A 登录后，后续请求路由至实例 B 无需重新登录；退出登录后两实例均不再认可旧会话 |
-| **Caching** | 在实例 A 写入或失效共享缓存键，在实例 B 观察到一致结果 |
-| **Concurrency** | 向 A 和 B 并发发起受同一锁保护的请求，验证互斥与等待／忙碌行为符合预期 |
-| **Jobs 与 Queue** | 在 A 提交的任务可由 B 消费；周期任务每次触发只执行一次，不随实例数翻倍 |
-| **Realtime** | 浏览器 WebSocket 连接在 B 时，能收到 A 发布的受权限保护事件，断线重连后能补读权威状态 |
-| **Message Broker** | 在 A 事务提交后消息到达 RabbitMQ，回滚事务不发消息；同订阅仅一个实例处理，重复 `messageId` 被 `inbox: true` 跳过，失败经重试与死信队列流转 |
-| **Snowflake** | `mode: auto` 下 A 和 B 获得不同 `workerId`，并发创建记录无 ID 冲突 |
-| **文件存储** | 经 A 上传的文件可经 B 按原权限下载，后台任务可正常读取附件 |
+| `APP_BASE_PATH` | 应用挂载路径前缀（如 `/` 或 `/main`） |
+| `APP_CONFIG_FILE` | 生产配置文件路径（如 `/app/config.yml`） |
+| `APP_STORAGE_DIR` | 本地存储与工作目录（集群中仅视为临时本地目录） |
+| `APP_PUBLIC_ORIGIN` | 对外公开访问源站（如 `https://app.example.com`），用于认证回调、Origin 校验与绝对链接生成 |
+| `APP_SERVER_HOST` / `APP_SERVER_PORT` | 监听地址与端口（运行时默认 `127.0.0.1:13000`，官方 `Dockerfile` 默认覆写为 `0.0.0.0:13000`） |
+| `APP_SHUTDOWN_TIMEOUT_MS` | 优雅停机超时毫秒预算 |
+| `DB_*` / `SESSION_SECRET` / `SNOWFLAKE_WORKER_ID` | 数据库连接、会话密钥与手工节点 ID 配置 |
 
-完成上述跨实例验证后，按[集群部署](../../manual/operations/cluster/overview.md)与[部署](../../manual/operations/deployment/overview.md)指引进行 PM2 集群、Docker Compose、Kubernetes 及反向代理上线。
+> **PM2 启动关键陷阱**：`dist/server/standalone.js` 依赖 `import.meta.main` 判断是否作为主模块直接运行。如果在 PM2 的 `ecosystem.config.js` 中把 `script` 直接设为 `./dist/server/standalone.js`（默认 fork 包装器加载），`import.meta.main` 会评估为 `false`，进程会静默退出并反复重启。正确写法是将 `node` 作为 `script` 并关闭解释器包装：
+
+```js
+// ecosystem.config.js
+export default {
+  apps: [
+    {
+      name: 'my-app',
+      script: 'node',
+      args: './dist/server/standalone.js',
+      interpreter: 'none',
+      env: {
+        NODE_ENV: 'production',
+        APP_SERVER_HOST: '127.0.0.1',
+        APP_SERVER_PORT: '13000',
+      },
+    },
+  ],
+};
+```
+
+### Docker 镜像运行与内置备份工具
+
+模板 `Dockerfile` 基于 `node:24.15.0-bookworm-slim` 构建，默认以非 root 用户 `USER node` 运行，预创建 `/app/storage` 与 `/app/backups` 目录，并在镜像层内置了指向 `<APP_BASE_PATH>/api/healthz` 的 `HEALTHCHECK`。镜像中同时预装了 PostgreSQL 17 客户端工具（`pg_dump`、`pg_restore`、`psql`）、MySQL 8.4 客户端（`mysql`、`mysqldump`）、`mariadb-dump` 与 `pigz`，可直接在容器内运行 `node dist/cli/index.js backup ...` 执行逻辑备份与恢复。
+
+## 企业版多实例无状态集群
+
+当需要在负载均衡器后横向扩展同一应用的多个实例时，必须先消除全部进程内本地状态，并将跨实例协作服务切换为共享后端。
+
+### 使用集群就绪检查评估本地依赖项
+
+企业版模板已默认预装并启用 `@nocobase/app-plugin-cluster-readiness`（策略 `preinstall-and-enable`）。管理员可访问 **系统设置 › 系统 › 集群就绪检查**（前端路径 `/settings/distributed`，页面权限 `pageAccess('settings.distributed')`，可弹出单元 `distributedStatus` 与 `distributedGetStatus`），或调用受保护接口 `GET /api/distributed/status`（要求 `actionAccess('cluster.readiness', 'read')`，支持 `scopedKeys: true`，响应头强制 `Cache-Control: no-store`）。
+
+就绪报告会扫描所有已注册服务，按 `sharing: 'local' | 'shared' | 'unknown'` 分类，并在发现仍使用本地内存/单机文件的服务或未声明共享属性的服务（`sharing: 'unknown'` 触发 `service.undeclared`）时给出具体阻塞项。注意：`config.yml` 中没有顶层 `distributed:` 配置段，集群就绪检查读取的是各子系统的真实运行时状态。
+
+### 启用分布式后端插件与外部存储配置
+
+横向扩容前先满足四项共享基础设施前提：
+
+1. **共享服务端数据库并关闭自动迁移**：所有副本连向同一 PostgreSQL / MySQL / MariaDB 实例（见 [数据库连接与方言](database/connections-and-dialects.md)），并在生产配置中将 `database.connections.main.migrations.autoRun` 与 `seeds.autoRun` 设为 `false`，改为发布前统一执行一次 `node dist/cli/index.js db apply`。
+2. **共享文件存储**：为所有文件表配置对象存储或共享文件系统，避免只改默认盘而遗漏显式指定本地盘的表（见 [文件存储](server/file-storage.md)）。
+3. **一致的密钥、配置存储与会话存储**：所有副本共享同一套 `secrets.keys`、认证密钥、`APP_PUBLIC_ORIGIN` 与 `APP_BASE_PATH`；运行时配置存储落盘于共享服务端数据库（当前节点间配置同步依赖约 30 秒周期的数据库轮询，尚未提供共享推送适配器）。若应用直接使用 `@nocobase/session`，其内置的 `session.stores.redis` 属于**开源社区版内置能力**，无需额外商业插件即可切换，且独立于认证插件依赖的 Caching 服务。
+4. **注册企业版分布式后端插件**：以下 7 个插件在企业版模板中采用 `preinstall-only` 策略（已在 `devDependencies` 中预装但默认未启用），按需执行 `pnpm nocobase plugin register <package>` 接入：
+
+| 企业版插件包 | 替代的本地能力 | 关联专题 |
+| --- | --- | --- |
+| `@nocobase/app-plugin-caching-redis` | 进程内缓存（认证状态、业务缓存） | [缓存](server/cache.md) |
+| `@nocobase/app-plugin-concurrency-redis` | 进程内分布式锁与互斥控制 | [并发控制](server/concurrency.md) |
+| `@nocobase/app-plugin-jobs-redis` | 进程内异步作业与定时调度（BullMQ） | [后台任务](server/jobs.md) |
+| `@nocobase/app-plugin-queue-redis` | 通用队列驱动（BullMQ） | [队列](server/queues.md) |
+| `@nocobase/app-plugin-realtime-redis` | 单机 WebSocket 房间与事件广播 | [实时通信](server/realtime.md) |
+| `@nocobase/app-plugin-message-broker-rabbitmq` | 进程内事件总线与跨节点消息投递 | [消息代理](server/message-broker.md) |
+| `@nocobase/app-plugin-snowflake-worker` | 静态环境变量 `SNOWFLAKE_WORKER_ID` 分配 | [ID 生成](server/id-generator.md) |
+
+### Redis 与 RabbitMQ 适配器的拓扑与配置约束
+
+各分布式插件在配置校验阶段实施严格约束，常见踩坑点如下：
+
+- **`realtime-redis`**：**仅支持单机（standalone）Redis**，显式拒绝 `sentinels` 与 `cluster` 拓扑；同时拒绝旧键 `realtime.adapter` / `realtime.redis`，禁止配置 `realtime.broker.namespace`，并禁止覆写 5 项内部安全连接标志。
+- **`caching-redis`**：配置键采用严格白名单，仅允许 `host`、`port`、`db`、`username`、`password`（**不支持 `url` 或 `tls`**），且必须提供 `keyPrefix`。
+- **`concurrency-redis`**：仅支持单机 Redis，接受 `host`、`port`、`db`、`username`、`password`、`tls`、`connectTimeout`、`commandTimeout`（不支持 `url`、Cluster 或 Sentinel），且必须提供 `namespace`。
+- **`jobs-redis` 与 `queue-redis`**：基于 BullMQ 连接配置；切到共享 Redis 作业执行器时，逐项核查 `scheduler.jobs`、`notification.jobs`、`mail.jobs`、`knowledge.jobs` 等模块的显式作业通道覆盖，避免个别模块仍回落本地执行器。
+- **`message-broker-rabbitmq`**：连接配置为严格互斥联合类型——要么使用 `{ url, tls? }`，要么使用 `{ host, port, username, password, vhost, ... }`，严禁混写；当 `maxAttempts > 1` 时**必须配置 `retry` 路由**；`queue`、`retry.queue` 与 `deadLetter.queue` 名称必须互不相同；适配器不会自动创建交换机或队列拓扑，需在 RabbitMQ 侧预先建好。密码环境变量可使用 `@nocobase/app-plugin-message-broker-rabbitmq` 导出的 `rabbitmqPasswordEnvironment()` 声明。
+
+### Snowflake 自动 Worker ID 分配、预建表与释放权限
+
+在弹性伸缩集群中，使用 `@nocobase/app-plugin-snowflake-worker` 从共享数据库自动租约分配 Snowflake `workerId`，无需为每个副本手工编排 `SNOWFLAKE_WORKER_ID`：
+
+- **提前建表（关键）**：因为生产集群通常会关闭 `migrations.autoRun: false`，在首次启动多副本之前必须先运行 CLI 命令创建租约表，否则节点无法申请 `workerId`：
+
+```bash
+node dist/cli/index.js snowflake-worker prepare   # 预建 worker 租约池表
+node dist/cli/index.js snowflake-worker list      # 查看所有租约状态
+node dist/cli/index.js snowflake-worker inspect <workerId>
+node dist/cli/index.js snowflake-worker release <workerId>
+```
+
+- **租约范围与释放策略**：可通过 `workerIds` 限定该集群可用的 Worker ID 子集；`releasePolicy` 支持 `manual`（默认，需显式释放）与 `heartbeat-timeout`（超时自动回收，为防时钟回拨或长 GC 造成 ID 冲突，超时门槛须大于等于 `86400` 秒）。
+- **释放接口与权限要求**：在线释放租约接口为 `POST /api/snowflakeWorker/workers/:workerId/release`，其权限级别为 `risk: 'high'`（**并非**仅限自然人的 `humanOnly`，支持 `scopedKeys: true` 的受限 API Key 或 Run Token 调用），调用方必须**同时持有** `cluster.readiness/read` 与 `snowflakeWorker/release` 两项权限。请求体中 `apply: false` 仅预览释放影响；只有当 `apply: true` 实际执行释放时才要求携带 `Idempotency-Key` 请求头。
+
+## 多应用托管与平台控制面概览
+
+除单应用的横向扩容外，NocoBase 3 还提供在同一基础设施上托管多个独立应用的框架层与企业版平台能力。
+
+### 开源 App Host 与 Docker 托管后端
+
+- **`@nocobase/app-host`**：开源多应用托管引擎，支持 `APP_HOST_MODE=standalone` 与 `managed` 两种模式，以 `dist/server/embedded.js` 契约加载并隔离每个业务应用，对外提供 `/__health`、`/__live`、`/__ready` 探针，并具备冷激活（cold activation）、空闲驱逐（idle eviction）以及 `trustedApps` 受信任应用调用机制。详细机制见 [App Host](../framework/app-host.md)。
+- **`@nocobase/app-host-docker`**：基于 Docker 的容器级托管后端，统一使用 `nb-` 容器名前缀、容器内 `13000` 监听端口，并按标准挂载 `/app/storage`、`/app/config.yml` 与 `/app/backups`。
+
+### 企业版部署管理、多应用插件与能力预设
+
+企业版在开源宿主之上提供完整的平台控制面插件，并通过根脚本 `pnpm run app:enable <preset>` 按能力预设组合启用（如 `multi-app`、`sub-app`、`multi-portal`、`tenant` 及其组合预设）：
+
+- **`@nocobase/app-plugin-deployment`**：提供应用包管理、不可变版本仓库、本地或远程 Daemon 节点管理、应用实例生命周期控制、备份与在线迁移（online move）。
+- **`@nocobase/app-plugin-multi-app`**：面向业务用户提供「我的应用」（`/multiApp/myApps`）工作台与原生单点登录（SSO），让主应用与子应用独立部署运行的同时共享统一身份入口。
+
+平台级多应用与租户架构指南详见 [多应用管理](../../manual/platform/multi-app.md)。

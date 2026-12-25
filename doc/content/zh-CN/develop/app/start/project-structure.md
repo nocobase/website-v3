@@ -1,92 +1,84 @@
 ---
 title: 项目结构
-metaDescription: 了解 NocoBase 3 应用工程的目录布局、文件归属边界、新增功能的注册入口，以及本地开发与日常验证方式。
+metaDescription: 快速了解 NocoBase 3 应用目录布局、业务代码落点、核心装配入口、Git 与依赖边界及日常开发命令。
 ---
 
-按[创建并启动应用](../../../manual/start/create-and-start.md)初始化并跑起项目后，你会得到一个前后端一体的 TypeScript 源码工程。开始写业务代码前，先理清目录分工、注册入口和改完后的验证方式。
+NocoBase 3 应用是一个标准的 ESM TypeScript 工程（`"type": "module"`，要求 Node.js `>= 24.0.0`），将前端、服务端、数据库与命令行代码放在同一个仓库中。你拥有仓库内的全部源码，直接在这里编写业务表、接口、页面和命令。
 
 ## 目录总览
 
-以默认模板为例，初始化后的项目根目录如下（专业版与企业版模板目录规则一致，仅预装插件和数据库驱动不同）：
-
 ```text
 my-app/
-├── client/                # React 前端（页面、组件、路由、主题、多语言）
-├── server/                # Node.js / Hono 服务端（接口、服务、配置定义）
-├── database/main/         # 默认连接的 migrations/、seeds/ 与生成的 collections/
-├── cli/                   # CLI 插件清单（应用自有命令按需放 cli/commands/）
-├── tests/                 # 自动化测试（database、server、client、playwright 等）
-├── public/                # 原样发布的静态资源
-├── ai/                    # 随应用自有 CLI 分发的业务 Skills
-├── scripts/               # 构建与依赖检查脚本
-├── .agents/               # rules/ 为项目规则；skills/ 为依赖同步的官方 Skills
-├── AGENTS.md              # Coding Agent 项目规则索引
-├── config.example.yml     # 配置示例（提交到 Git）
-├── config.yml             # 本地配置与密钥（不提交 Git）
-├── components.json        # shadcn 组件配置
-├── package.json           # 脚本、依赖与 # 子路径导入映射
-├── storage/               # 运行期持久化数据（上传文件、日志、本地 SQLite 等）
-└── dist/                  # pnpm build 生成的生产产物
+├── client/                     # React 前端应用
+│   ├── pages/                  # 业务页面组件
+│   ├── routes.ts               # 前端页面路由注册
+│   ├── components/             # 业务组件（含 data-table）与 ui/ 下的 shadcn 原语
+│   ├── config/                 # 前端运行时配置与菜单编排
+│   ├── layouts/ / routing/     # 应用布局壳、路由渲染与访问控制
+│   ├── extensions/ / theme/    # 业务扩展区块与主题样式
+│   ├── overrides/              # 弹出定制的插件页面（index.ts 由 CLI 生成）
+│   ├── locales/                # 前端多语言文案
+│   ├── plugins.ts              # 客户端插件清单
+│   └── runtime.ts              # 客户端组合根
+├── server/                     # Node.js 服务端应用
+│   ├── routes/                 # 自定义 HTTP / Repository API 路由
+│   ├── providers/              # 业务 ServiceProvider 与生命周期
+│   ├── config/                 # 应用配置段声明
+│   ├── overrides/              # 弹出定制的插件 API 路由（index.ts 由 CLI 生成）
+│   ├── locales/                # 服务端多语言文案
+│   ├── plugins.ts              # 服务端插件清单
+│   ├── runtime.ts              # 服务端组合根
+│   └── standalone.ts / embedded.ts  # 独立进程与宿主嵌入入口
+├── database/
+│   └── main/
+│       ├── migrations/         # 数据库迁移（表结构变更与升级回填）
+│       ├── seeds/              # 初始数据与示例数据
+│       ├── metadata/           # 可选，外部只读表的手写元数据
+│       └── collections/        # 开发期自动刷新的逻辑集合缓存（忽略提交）
+├── cli/
+│   ├── plugins.ts              # CLI 插件清单
+│   └── commands/               # 自定义应用命令（按需创建，自动发现）
+├── tests/                      # Vitest 单元/集成测试与 Playwright E2E 测试
+├── public/                     # 静态资源（favicon、自定义 Logo 等）
+├── config.example.yml          # 带注释的配置示例模板（提交 Git）
+├── config.yml                  # 本机运行配置（由 config init 生成，忽略提交）
+└── storage/                    # 本地 SQLite、日志、上传与导出文件（忽略提交）
 ```
 
-`shared/`（前后端共享常量与类型）、`server/services/`（独立领域服务）、`cli/commands/`（应用自有命令）和 `packages/`（本地插件或工作区包）均按需创建，无需提前建空目录。
+- **从组合根读懂应用**：想快速确认应用加载了哪些模块以及加载顺序，先看 `server/runtime.ts`、`client/runtime.ts`，以及两端的 `plugins.ts` 和 `routes.ts`。
+- **商业版模板差异**：专业版与企业版沿用同一套目录骨架，区别在于预装了对应版本的商业插件与驱动；企业版额外自带 `presets/` 目录与 `pnpm app:enable` 命令，用于按需开启多应用、子应用、多门户与多租户能力。
+- **可选的 `packages/` 目录**：新建应用默认不包含 `packages/`；需要拆分应用本地插件时再按需创建，并配合 `pnpm-workspace.yaml` 纳入检查。
 
-## 哪些能改、哪些别动
+## 开发时代码放哪里
 
-打开工程后，按修改边界把目录分成三类：
-
-| 分类 | 常见路径 | 处理原则 |
+| 开发任务 | 编写位置 | 相关文档 |
 | --- | --- | --- |
-| **日常业务区** | `database/main/{migrations,seeds}/`、`server/{routes,providers,services,config,locales}/`、`client/{pages,components,hooks,locales}/`、`client/routes.ts`、`client/config/{app-menu,settings-menu}.ts`、`shared/`、`tests/` | 绝大多数业务代码写在这里，自由迭代，与框架升级解耦 |
-| **模板骨架区** | `client/{layouts,routing,theme,runtime.ts,react-providers.ts,service-provider.ts}`、`server/{app.ts,runtime.ts,standalone.ts,embedded.ts}`、`scripts/`、`vite.config.ts`、`tsconfig*.json` | 属于应用源码，确有需要时可改；优先使用内置扩展点，修改时注明原因并在 `.agents/rules/` 记录，便于后续升级模板 |
-| **生成物与运行数据** | `database/<conn>/collections/`、`.agents/skills/`、`client/locales/system/`、`client/overrides/index.ts`、`server/overrides/index.ts`、`dist/`、`config.yml`、`storage/` | 生成物不要手改（会被命令覆盖）；`storage/`、本地 SQLite 文件和 `config.yml` 存放持久化数据与密钥，不要当缓存删除 |
+| 建表、改表、索引与历史数据回填 | `database/main/migrations/` | [数据表与字段](../database/collections.md)、[数据库迁移](../database/migrations.md) |
+| 写入默认字典、内置角色或演示数据 | `database/main/seeds/` 与 `sampleDataToken` | [初始数据与示例数据](../database/seeds.md) |
+| 编写后端业务服务与启动生命周期 | `server/providers/` | [服务与容器](../server/services-and-container.md) |
+| 编写自定义接口或开放数据接口 | `server/routes/` | [路由](../server/routes.md) |
+| 编写前端页面、菜单与复用组件 | `client/pages/`、`client/routes.ts`、`client/components/` | [页面、路由与菜单](../client/pages-and-menus.md)、[组件](../client/components.md) |
+| 新增配置段与环境映射 | `server/config/` 与 `config.example.yml` | [自定义配置](../configuration.md) |
+| 添加前后端多语言文案 | `client/locales/` 与 `server/locales/` | [前端多语言](../client/i18n.md)、[服务端多语言](../server/i18n.md) |
+| 编写自定义 CLI 命令与测试 | `cli/commands/`、`tests/` | [编写应用命令](../cli/app-commands.md)、[测试](../testing.md) |
 
-> [!NOTE]
-> `client/components/ui/` 存放 shadcn 基础组件，通过 CLI 添加而非手写；需要调整插件或系统默认文案时，在 `client/locales/en-US.ts`、`zh-CN.ts` 中覆盖对应键，不要修改 `client/locales/system/`。
+准备好动手时，可按 [开发第一个业务功能](first-feature.md) 走通一次完整的前后端开发流程。
 
-## 新增功能的落点与注册入口
+## 需要留意的几条边界
 
-在 NocoBase 3 中，单独新建页面、接口或服务文件不会自动生效，必须接入对应入口（在原有条目后追加，不要覆盖模板自带项）：
+- **本地私密与运行产物不提交 Git**：`config.yml`（含加密主密钥）、`.env`、`storage/`、`dist/`、`database/*/collections/` 与同步生成的 `.agents/skills/` 已加入 `.gitignore`，切勿强行提交。
+- **自动生成文件不要手改**：`client/overrides/index.ts` 与 `server/overrides/index.ts` 由 `pnpm nocobase plugin eject` 维护；`.agents/skills/` 与 `.claude/skills/` 在 `pnpm install` 后自动同步（应用自有的 AI 规范写在 `.agents/rules/` 与 `AGENTS.md` 中并正常入库）。
+- **保留模板预置条目**：向 `server/providers/index.ts`、`server/routes/index.ts` 与 `database/main/migrations/` 追加业务代码时，不要删除模板预置的基准项。
+- **插件管理优先用 CLI**：启用、停用或卸载插件使用 `pnpm nocobase plugin register`、`unregister` 或 `remove`，由工具同步更新 `package.json` 与前后端 `plugins.ts`。
+- **依赖按运行端归位**：服务端、数据库与 CLI 在生产环境的 `dist/` 中由 Node.js 直接加载，运行时导入的包和已启用数据库驱动必须放在 `dependencies`；纯前端组件和开发测试工具放在 `devDependencies`（详见 [构建与产物验证](../build.md)）。客户端代码可直接使用 `#components/*`、`#components/data-table`、`#hooks/*`、`#lib/*`、`#extensions/*` 与 `#pages/*` 路径别名。
 
-| 开发任务 | 文件放哪里 | 如何接入应用 |
-| --- | --- | --- |
-| 建表或改表 | `database/main/migrations/` | 按时间戳命名，运行 `pnpm nocobase db apply` 执行 |
-| 准备初始或演示数据 | `database/main/seeds/` | 普通种子随 `db apply` 执行；`sample: true` 种子用 `db sample` 导入 |
-| 新增 HTTP 接口 | `server/routes/` | 追加到 `server/routes/index.ts` 的导出数组 |
-| 注册业务服务、权限或后台任务 | `server/providers/`（纯逻辑可放 `server/services/`） | 追加到 `server/providers/index.ts` 的导出数组 |
-| 新增配置项与环境变量映射 | `server/config/` | 在 `server/config/index.ts` 的 `defaultAppConfigs` 中登记 |
-| 新增前端页面与侧栏菜单 | `client/pages/<feature>/` | 追加到 `client/routes.ts` 的 `defineAppRoutes` |
-| 补充多语言文案 | `client/locales/`、`server/locales/` | 在各语种文件中补键；新增语种时同步更新两侧 `locales/index.ts` |
-| 局部定制插件页面或接口 | `client/overrides/`、`server/overrides/` | 用 `pnpm nocobase plugin eject` 生成并自动维护 `index.ts`，见[开放源码定制](../../plugins/delivery/source-customization.md) |
-| 编写自动化测试 | `tests/{database,server,client,playwright}/` | 统一放在 `tests/` 下，不与业务源码混放 |
+## 日常命令
 
-启停插件时，使用 `pnpm nocobase plugin register <名称>` / `unregister <名称>`，命令会自动同步 `client/plugins.ts`、`server/plugins.ts` 与 `cli/plugins.ts`，无需手动改三份清单。
-
-## 开发服务与日常验证
-
-`pnpm dev` 运行期间，多数改动会自动生效，一般无需反复手动重启：
-
-| 改动内容 | `pnpm dev` 行为 |
+| 命令 | 作用 |
 | --- | --- |
-| `client/` 前端页面、组件或文案 | Vite 模块热更新（HMR），浏览器即时刷新 |
-| `server/` 服务端代码或 `config.yml` | 自动重启本地后端，对外端口保持监听 |
-| `.env` 或 `.env.local` | 整组重启开发服务，重新加载环境变量 |
-| `database/main/migrations/` 新迁移 | 默认连接 `main` 启动或重启时自动应用，也可随时运行 `pnpm nocobase db apply` |
-
-日常改完代码后，按改动范围跑对应验证命令（其他运维与诊断命令统一走 `pnpm nocobase <topic> <command>`，无需先启动 `pnpm dev`）：
-
-- **数据库改动**：`pnpm nocobase db apply`
-- **单元测试与集成测试**：`pnpm test`（或传文件路径只跑相关用例）
-- **代码规范与类型检查**：`pnpm lint`、`pnpm typecheck`
-- **提交前全量门禁**：`pnpm check`（依次执行依赖归位、OpenAPI 校验、Oxlint 与 UI 检查、格式、类型检查、测试与构建）
-
-写代码时还有两条基础约定需要提前留意，完整细则见[工程约定](../../reference/project-conventions.md)：
-
-- **模块导入**：项目使用 Node ESM（`"type": "module"`），相对路径导入需保留 `.js` 后缀（如 `import { customers } from './customers.js'`）；前端复用目录使用 `package.json#imports` 提供的 `#components/*`、`#hooks/*`、`#lib/*`、`#pages/*`，不使用 `@/` 别名。
-- **依赖归位**：`server/`、`database/`、`cli/` 运行时导入的包和已注册插件放在 `dependencies`；纯前端库、仅类型导入、测试与构建工具放在 `devDependencies`，改完依赖后运行 `pnpm check:packages` 校验。
-
-## 下一步
-
-- [解剖第一个业务功能](first-feature.md)：跟着一个完整模块走通建表、接口、权限、页面、CLI 与测试
-- [工程约定](../../reference/project-conventions.md)：查阅完整目录树、菜单配置、工作区包与版本控制规则
-- [CLI 命令参考](../../reference/cli.md)：查阅 `pnpm nocobase` 全部内置命令与自动化参数
+| `pnpm dev` | 启动本地前后端热重载开发服务器（设置 `PROXY_TARGET_URL` 时仅启前端并代理到远端后端） |
+| `pnpm check` | 提交前全量门禁，依次执行包检查、OpenAPI 检查、Lint、格式校验、类型检查、测试与构建 |
+| `pnpm fix` | 自动修复 Lint 问题并格式化代码 |
+| `pnpm test` / `pnpm test:e2e` | 运行 Vitest 单元与集成测试，或 Playwright 端到端测试 |
+| `pnpm build` / `pnpm start` | 构建可重定位生产产物 `dist/` 并启动服务（详见 [构建与产物验证](../build.md)、[部署与运维](../deployment.md)） |
+| `pnpm nocobase <命令>` | 执行数据库迁移、配置管理、插件管理、多语言检查等应用 CLI 命令（运行 `pnpm nocobase --help` 查看全部，见 [CLI 参考](../cli/app-cli.md)） |

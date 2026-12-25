@@ -3,27 +3,33 @@
   "pages": [
     {
       "type": "page",
-      "path": "database"
+      "path": "server",
+      "title": "服务端"
     },
     {
       "type": "page",
-      "path": "server"
+      "path": "client",
+      "title": "客户端"
     },
     {
       "type": "page",
-      "path": "client"
+      "path": "cli",
+      "title": "CLI"
     },
     {
       "type": "page",
-      "path": "configuration"
+      "path": "database",
+      "title": "数据库"
     },
     {
       "type": "page",
-      "path": "i18n"
+      "path": "configuration",
+      "title": "配置"
     },
     {
       "type": "page",
-      "path": "cli"
+      "path": "i18n",
+      "title": "多语言"
     }
   ]
 }

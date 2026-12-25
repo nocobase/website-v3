@@ -1,160 +1,188 @@
 ---
 title: 認証と認可
-metaDescription: NocoBase 3 クライアントでのセッション取得とヘッドレス認証 Hook、pageAccess・actionAccess によるルート権限宣言、useCan によるボタン制御、ロールエディタ拡張を解説します。
+metaDescription: "NocoBase 3 クライアントでのセッション状態・認証機能フラグ・ヘッドレス認証 Hook、pageAccess と actionAccess によるルートガード、useCan でのボタン制御、ロールおよび API キーエディタの拡張を解説します。"
 ---
 
-クライアント側の認証と認可は `@nocobase/app-plugin-authentication` と `@nocobase/app-plugin-authorization` のクライアントプラグインが提供し、`client/plugins.ts` に「認証 → 認可」の順で登録します。フロントエンドのガードとボタン制御は UI 体験のための仕組みであり、API とデータの保護は必ずサーバー側で独立して実施します。サーバー側は[認証](../server/authentication.md)と[認可](../server/authorization.md)を参照してください。
+クライアントの認証と認可は `@nocobase/app-plugin-authentication/client` と `@nocobase/app-plugin-authorization/client` が担います。フロントエンドのガードやボタン非表示は UI 体験とメニュー整理のためのものであり、すべてのデータ読み書きはサーバー側で独立して検証する必要があります（[サーバー認証](../server/authentication.md)・[サーバー認可](../server/authorization.md)）。
 
-## セッション状態とヘッドレス認証 Hook
+## セッション状態、機能フラグ、ヘッドレス認証 Hook
 
-現在のログイン状態と認証機能設定は `@nocobase/app-plugin-authentication/client` から取得します。
+### useAuthentication、signedOut、セッション識別子
+
+`@nocobase/app-plugin-authentication/client` からセッション関連 Hook を呼び出します。
 
 ```tsx
 import {
   useAuthentication,
-  useSignUpAvailable,
-  usePasswordResetCapability,
+  useAuthenticationClient,
+  useSessionIdentity,
 } from '@nocobase/app-plugin-authentication/client';
 
-const { session, isPending, refresh } = useAuthentication();
-const signUpAvailable = useSignUpAvailable();
-const passwordReset = usePasswordResetCapability();
-```
+export function AccountMenuFooter() {
+  const { session, isPending, refresh, signedOut } = useAuthentication();
+  const authClient = useAuthenticationClient();
+  // "${userId}:${sessionId}" 文字列または null（オブジェクトではない）
+  const sessionKey = useSessionIdentity();
 
-| エクスポート | 用途 |
-| --- | --- |
-| `useAuthentication()` | `{ client, session, isPending, refresh }` を返す |
-| `useAuthenticationClient()` | Better Auth クライアントインスタンスを取得する |
-| `useSessionIdentity()` | 現在のセッション主体情報を取得する |
-| `useSignUpAvailable()` | サーバーでセルフ登録が有効か判定し登録導線を制御する |
-| `usePasswordResetCapability()` | パスワード再設定機能の有効状態を取得する |
-| `usePasswordLogin` などのアクション Hook | `@nocobase/app-plugin-authentication/client/actions` から提供され、エラーコードと多言語メッセージを自動マッピングする |
+  const handleSignOut = async () => {
+    await authClient.signOut();
+    // サインアウト確定後は refresh() ではなく必ず signedOut() を呼ぶ
+    signedOut();
+  };
 
-ログインや登録画面は `client/pages/auth/` に配置します。外部ログインボタンや追加認証方式をログイン画面へ載せた場合は、`client/plugins.ts` の `authentication({ signInButtons: [...], signInMethods: [...] })` で宣言し、**システム設定 › 認証** に正しく反映させます。
-
-## フロントエンドルートとページ権限
-
-### 6 種類のルート宣言方法
-
-すべてのフロントエンドルートは `auth`（ログイン要件）と `authz`（認可チェック）の 2 フィールドで統一します。`@nocobase/authorization/core` の `pageAccess(pageId)` と `actionAccess(resourceId, action)`（`@nocobase/app-client/plugins` からも再エクスポート）は `shared/access.ts` に定義して共有します。
-
-| ルート種別 | 宣言方法 |
-| --- | --- |
-| **公開 / ゲストページ**（ログイン、登録など） | `defineAppRoutes` で `auth: 'optional'` または `'guest'`、`authz: 'skip'` |
-| **全ログインユーザー共通ページ**（ホーム、受信箱） | `defineAppRoutes` で `auth: 'required'`、明示的に `authz: 'skip'` |
-| **業務モジュールの主画面** | `defineAppRoutes` で `auth: 'required'`、モジュール単位の `authz: pageAccess('sales.orders')` |
-| **システム設定ページ** | `defineSystemSettingsRoutes` で `authz: pageAccess('settings.users')`（特権診断ページは `'unrestricted'`） |
-| **個人設定ページ（`/me/*`）** | `definePersonalSettingsRoutes`（ログイン必須、既定でページ権限チェックをスキップ） |
-| **マルチポータルページ** | `definePortalRoutes`（ポータル総スイッチの内側で `pageAccess('<key>')` を宣言） |
-
-業務モジュールやメニュー画面ごとに `pageAccess('<id>')` は 1 つだけ用意し、新規作成・編集画面ごとに細かいページスイッチを乱立させないでください。
-
-### アクション子ルートと配列 OR
-
-詳細子ルートは `authz` を省略することで親ページ権限を継承します。新規作成モーダル・編集画面・承認画面などのアクション子ルートには、サーバーと同じ `actionAccess(...)` をそのまま `authz` に指定します。実行時は「親ページ権限 AND 子アクション権限」が自動で評価されるため、URL 直打ちを防ぎつつロール画面に余計なページ項目を増やしません。
-
-```ts
-import { defineAppRoutes } from '@nocobase/app-client/plugins';
-import { ORDERS_APPROVE, ORDERS_PAGE } from '../shared/access.js';
-
-export default defineAppRoutes([
-  {
-    name: 'orders',
-    path: '/orders',
-    auth: 'required',
-    authz: ORDERS_PAGE,
-    navigation: { title: 'navigation.orders' },
-    componentLoader: () => import('./pages/orders/index.js'),
-    children: [
-      {
-        name: 'orderDetail',
-        path: ':id',
-        componentLoader: () => import('./pages/orders/detail.js'),
-      },
-      {
-        name: 'orderApprove',
-        path: ':id/approve',
-        authz: ORDERS_APPROVE,
-        componentLoader: () => import('./pages/orders/approve.js'),
-      },
-    ],
-  },
-]);
-```
-
-複数の条件のうちいずれかを満たせば開けるルートでは、`authz` に配列を渡して **OR** を表します。
-
-```ts
-authz: [ORDERS_VIEW, ORDERS_APPROVE]
-```
-
-### 継承とフェイルクローズ既定値
-
-- **ネスト継承**：子ルートで `authz` を省略すると直近の祖先ページの `authz` を継承します。独自に指定した場合は親のガードと重畳されます（`'skip'` でも親ガードはバイパスしません）。
-- **純粋なナビゲーショングループ**：`componentLoader` を持たないグループノードには `authz` を書かず、配下に閲覧可能な子ページが 1 つもないとき自動で非表示になります。
-- **フェイルクローズ既定値**：メインアプリ・システム設定・ポータルの保護トップページで `authz` を書き忘れると `'unrestricted'`（管理者のみ）へフォールバックし開発警告が出ます。必ず明示的に宣言してください。
-
-## ボタン表示と行レベルの操作可否
-
-### useCan と認可クライアント
-
-コンポーネント内では `@nocobase/app-plugin-authorization/client` の `useCan()` に単一識別子または配列（OR）を渡して権限を確認します。
-
-```tsx
-import { useCan } from '@nocobase/app-plugin-authorization/client';
-import { ORDERS_APPROVE } from '../../shared/access.js';
-
-export function ApproveOrderButton({
-  canApproveRow,
-  onApprove,
-}: {
-  canApproveRow: boolean;
-  onApprove: () => void;
-}) {
-  const access = useCan(ORDERS_APPROVE);
-
-  if (access.isPending) return null;
-  if (access.error) {
-    return <button onClick={() => void access.retry()}>Retry</button>;
-  }
-  if (!access.can) return null;
-
+  if (isPending || !session) return null;
   return (
-    <button disabled={!canApproveRow} onClick={onApprove}>
-      Approve
+    <button type="button" data-session={sessionKey ?? ''} onClick={handleSignOut}>
+      Sign out ({session.user.name})
     </button>
   );
 }
 ```
 
-- **フェイルクローズ**：読み込み中（`isPending`）または取得エラー（`error`）の間は `can` が `false` になり、無権限ボタンが一瞬見えるのを防ぎます。
-- **無制限権限の判定**：root など無制限権限の有無を確認する場合は `useCan('unrestricted')` を呼び出します。
-- **React 外での利用と再取得**：コンポーネント内は `useAuthorizationClient()`、React 外はコンテナから `authorizationClientToken` を解決して `client.can(...)` を呼びます。権限変更後は `client.invalidate()` でスナップショットを更新し、変更検知には `useAuthorizationRevision()` を使います。アカウント切替時の権限混線を防ぐため、モジュール変数へ権限結果をキャッシュしないでください。
+利用時は次の 3 点に注意してください。
 
-### サーバーが返す行レベル可否との併用
+1. **`signedOut()` と `refresh()` の違い**：`refresh()` が `session` をクリアするのは `401` または `data: null` の場合のみです。`5xx`・`429`・ネットワーク障害時は **既存の `session` を保持したまま** `SessionReadError` を送出します。サインアウト確定後は必ず `signedOut()` を呼びます。
+2. **`useSessionIdentity()` の戻り値は複合文字列**：`${session.user.id}:${session.session.id}` または `null` を返します（キャッシュキーや React `key` 用）。
+3. **`adoptSession(token)`**：`pendingSessionToken` と組み合わせて段階的サインインやデバイス承認時のセッション引き継ぎを行います。
 
-`useCan(ORDERS_APPROVE)` が示すのは「承認機能を持つか」だけであり、特定の注文行が範囲内かつ承認可能状態かまでは判定しません。行ごとの有効／無効は、一覧・詳細 API がサーバー側のポリシーと業務状態から計算して返すフラグ（`canApprove: boolean` など）と組み合わせて制御します。
+### サインアップ可否、パスワード再設定機能、アクション Hook
 
-## ロールエディタのカタログと拡張
+アクション Hook は `@nocobase/app-plugin-authentication/client` と `@nocobase/app-plugin-authentication/client/actions` の双方からエクスポートされます。
 
-### ページタイトルとメニュー順序の連携
+```tsx
+import {
+  usePasswordResetCapability,
+  useSignUpAvailable,
+} from '@nocobase/app-plugin-authentication/client';
+import {
+  useAuthenticationErrorResolver,
+  usePasswordLogin,
+} from '@nocobase/app-plugin-authentication/client/actions';
 
-ロール編集画面の **ページアクセス** と **システム設定** 一覧はフロントエンドのルートツリーから自動構築されます。
+const signUpAvailable = useSignUpAvailable(); // config.public 由来の boolean
+const resetCapability = usePasswordResetCapability(); // クエリオブジェクト（boolean ではない）
+const canResetPassword = resetCapability.data?.passwordResetAvailable === true;
 
-- **ナビゲーションを持たないページ**：モーダルやタイトル未設定の保護ページは、ページ ID を変えずにプラグインの `pageTitles`（デフォルトテンプレートでは `client/pages/settings/page-permission-titles.ts`）へ多言語ラベルを補います。
-- **カスタム設定メニュー順序**：`systemSettingsMenu` で設定メニューを並べ替えている場合は、`permissionSettingsMenu(resolveSettingsMenu(...))` を `pageCatalog` の `settingsMenu` へ渡し、エディタの表示順を実メニューと揃えます。独自エディタ側で同じ順序を使う場合は `useSettingsMenuSlots()` を利用します。
+const login = usePasswordLogin(); // '@' を含めば signIn.email、それ以外は signIn.username
+const resolveAuthError = useAuthenticationErrorResolver();
+```
 
-### ロール・API キーエディタタブの拡張
+- **`usePasswordResetCapability()` を真偽値として直接判定しない**：`GET authentication/capabilities`（`ApiClient` ごとに WeakMap で 60 秒キャッシュ）のクエリオブジェクト `{ data?: { passwordResetAvailable: boolean }, isPending, isError, refetch }` を返すため、必ず `resetCapability.data?.passwordResetAvailable === true` で判定します。
+- 他に `usePasswordRegistration()`、`usePasswordResetRequest()`、`usePasswordReset()` を備えます。
 
-独自領域（マルチポータルなど）向けに **ロールと権限** や **API キー** エディタへタブや検査主体ピッカーを追加する場合は、クライアント `ServiceProvider` で `authorizationSettingsToken` を解決します。
+### 動的ログイン方式、認証器登録、プラグイン拡張
 
-- **`roleTabs.add(...)`**：一意な `key`、多言語タイトル、遅延読み込みコンポーネント、担当 `surfaces`（例：`['portal:*']`）、`targets: ['role', 'apiKey']` を登録します。`apiKey` 向け表示ではページ権限を除外し、`sensitive` / `high` 操作を自動選択しないでください。
-- **`checkSubjects.add(...)`**：**権限チェック** 画面にチームや部署などの追加主体ピッカーを登録します。
+既定ログイン画面（`client/pages/auth/login.tsx`）は `useAuthenticatorSignInMethods()` と `useAuthenticatorSignInButtons()` でサーバー側の有効認証器（`GET authentication/signIn`）を自動取得し、OAuth コールバック `?error=...` のトースト通知やアプリ内自動 SSO（`inApp.match()` / `inApp.signIn()`）も処理します。
 
-編集内容はホスト側のフォームドラフトに保持し、一括保存時に他タブの権限設定を上書きしないようにします。
+- **`authentication({ signInButtons, signInMethods })` の使いどころ**：動的ログイン Hook を使う場合は **省略したまま** にしておけば、システム設定で有効化した認証器が自動反映されます。固定リストをハードコードした独自ログイン画面でのみ指定します。
+- **カスタム認証器と Better Auth プラグインの拡張**：プラグインの `boot()` で `clientAuthenticatorTypesToken` に認証器型（`clientPlugin`・`signInForm`・`onSignInClick`・`inApp`・`accountSecurityPanel`・`settingsForm`）を登録し、`AuthClientPluginRegistry` をモジュール拡張します。
 
-## 次のステップ
+```ts
+declare module '@nocobase/app-plugin-authentication/client' {
+  interface AuthClientPluginRegistry {
+    customSso: ReturnType<typeof customSsoClientPlugin>;
+  }
+}
+```
 
-- [ページとメニュー](pages-and-menus.md)：レイアウトシェル、メニュー編成、子ルートオーバーレイを確認する
-- [API リクエスト](api-requests.md)：`useApiClient()` による呼び出しと `401` / `403` エラー処理を確認する
-- [認可](../server/authorization.md)：サーバー側のリソース登録、ガード、行レベルデータポリシーを確認する
+アカウントとセキュリティ画面の `<AuthenticatorSecurityPanels />` が認証器パネルを集約し、`AuthenticationGuard`・`RequiredAuthentication`・`GuestAuthentication` が `/login?redirect=<encodedPath>` の往復遷移を管理します。
+
+## フロントエンドのルートガードとページ権限
+
+### 6 種類のルート宣言と予約パス
+
+`pageAccess` と `actionAccess` は **`@nocobase/app-client/plugins`** からエクスポートされます（`@nocobase/app-client` ルートではありません）。ポータル向け `definePortalRoutes` はエンタープライズ版プラグイン **`@nocobase/app-plugin-multi-portal/client/routes`** のエクスポートです。
+
+| ルート種別 | ヘルパー | `auth` | 推奨 `authz` |
+| --- | --- | --- | --- |
+| ゲスト画面（ログイン・登録・再設定） | `defineAppRoutes` | `'guest'`（予約パス必須） | 省略（既定 `'skip'`） |
+| 公開・半公開画面（例：`/device`） | `defineAppRoutes` | `'optional'` | 省略（既定 `'skip'`） |
+| メイン業務画面 | `defineAppRoutes` | `'required'` | `pageAccess('orders')` |
+| システム設定画面 | `defineSystemSettingsRoutes` | `'required'` | `pageAccess('settings.orders')` |
+| 個人設定画面（`/me/*`） | `definePersonalSettingsRoutes` | `'required'` | 省略（既定 `'skip'`） |
+| ポータル画面（エンタープライズ版） | `definePortalRoutes` | `'required'` 固定（ポータルルートが自動付与、各ページでは指定不可） | ポータル権限規則（`pageAccess('<key>')` / `actionAccess(...)` / `'skip'`） |
+
+起動時検証により、予約パス `/login`・`/register`・`/forgot-password`・`/reset-password` は `auth: 'guest'` 必須、子ルートでの `auth` 変更禁止、廃止された `access` プロパティ指定時のエラー送出が強制されます。
+
+### アクション子ルート、配列 OR、既定フォールバック
+
+- 新規作成ダイアログなどのアクション子ルートには `actionAccess('orders', 'create')` を指定し、複数条件のいずれかで許可する場合は非空配列 `[actionAccess('orders', 'update'), actionAccess('orders', 'approve')]`（OR 判定）を使います。
+- 子ルートで `authz` を省略すると直近の親から継承します。トップレベルの `auth: 'required'` ルートで省略した場合、`defineAppRoutes` と `defineSystemSettingsRoutes` は `'unrestricted'`（開発警告あり）、`definePersonalSettingsRoutes` は **`'skip'`** になります。
+
+### セッション切替時のキャッシュ初期化とリアルタイム権限失効
+
+- **自動順序とクエリキャッシュ初期化**：`AuthorizationProvider` は `after: ['@nocobase/app-plugin-authentication:authentication']` を宣言しています。`sessionKey` が変化すると `authz.resetSession()` を呼び、`<Fragment key={sessionKey}>` を再マウントして最内層 `RoutesQueryClientProvider` の TanStack Query キャッシュを丸ごと初期化します。
+- **リアルタイム権限失効と下書き保護**：`AuthorizationServiceProvider` は [リアルタイム購読](realtime.md) 経由で `authorization:permissions-changed` と `authorization:permissions-changed:global` を購読します。再検証中は `ClientRoute` が React 19 `<Activity mode="hidden">` で画面を一時隠蔽するため、権限維持時は下書きが失われず、剥奪確定時のみ拒否画面へ切り替わります。
+
+## ボタン表示制御と行レベルの操作可否
+
+### useCan、useRolePermission、認可クライアントの利用
+
+`@nocobase/app-plugin-authorization/client` の Hook で操作ボタンを制御します。
+
+```tsx
+import { actionAccess } from '@nocobase/app-client/plugins';
+import {
+  useAuthorizationClient,
+  useCan,
+  useRolePermission,
+} from '@nocobase/app-plugin-authorization/client';
+
+export function OrderToolbar({ orderId }: { orderId: string }) {
+  // Fail-Closed：読み込み中・エラー時は can === false。{ enabled } と retry() に対応
+  const { can: canApprove, isPending } = useCan(
+    actionAccess('orders', 'approve'),
+    { enabled: Boolean(orderId) },
+  );
+  const { can: canEditRoles } = useRolePermission('edit');
+  const authzClient = useAuthorizationClient();
+
+  if (isPending) return null;
+  return (
+    <div>
+      {canApprove && <button type="button">Approve</button>}
+      {canEditRoles && (
+        <button type="button" onClick={() => void authzClient.invalidate()}>
+          Refresh permissions
+        </button>
+      )}
+    </div>
+  );
+}
+```
+
+- `useCan(check, { enabled? })` は `JSON.stringify` で条件を比較し、常に Fail-Closed で `{ can, isPending, error, retry }` を返します。
+- `useAuthorizationRevision()` で権限リビジョン変更を検知でき、非 React サービスからは `authorizationClientToken`（`can`・`snapshot`・`revision`・`invalidate`・`onInvalidated`）を利用できます。
+
+### サーバー算出の行レベル操作可否との組み合わせ
+
+`useCan()` が判定するのは粗粒度のページ／アクション権限のみであり、レコード所有者・共有ルール・ステートマシン状態は判定しません。行ごとの操作可否は必ずサーバー応答のフラグ（`record.permissions?.canEdit` や `availableTransitions` など）と `useCan()` の論理積で制御してください。
+
+## ロール・API キーエディタの拡張
+
+### ページタイトル対応表とメニュー順の反映
+
+- **`pageTitles` の形式と対象**：`client/plugins.ts` の `authorization({ pageTitles })`（既定テンプレート `client/pages/settings/page-permission-titles.ts`）は `Readonly<Record<string, string>>` 型で、**アプリ自身ルートの `name`**（`route.source === 'application'` のみ対象）から **アプリ翻訳キー** へのマップです（`{ en-US, zh-CN }` オブジェクトではなく、他プラグインのオプションでもありません）。
+- **メニュー順と `loadSettingsMenuSlots()` の遅延読み込み**：`client/pages/settings/permission-catalog.ts` がサイドバーと同じ順序を供給します。カスタムエディタから設定メニュースロットを参照する場合、`useSettingsMenuSlots` は直接エクスポートされていないため、`@nocobase/app-plugin-authorization/client/settings` の **`loadSettingsMenuSlots()`** で遅延読み込みしてください。
+- 既定テンプレートの `client/pages/settings/permission-workspace.ts` は `@deprecated` です（ロールエディタはサーバー側 `authz.resources.define` 駆動に移行済み）。
+
+### ロールタブ、データルール、チェック対象の拡張
+
+`authorizationSettingsToken`（`@nocobase/app-plugin-authorization/client/settings`）は次の 4 レジストリを提供します。
+
+| レジストリ | 用途 |
+| --- | --- |
+| `pageTabs` | 権限設定トップタブ（既定：`roles`・`dataRules`・`permissionCheck`） |
+| `ruleTabs` | データルールタブ（既定アクセス・制限ルール・共有ルール等） |
+| `roleTabs` | ロールおよび API キー権限エディタ内の拡張タブ |
+| `checkSubjects` | 権限チェックの対象選択ピッカー（ユーザー・システムキー・個人キー等） |
+
+**`roleTabs` を `'apiKey'` に対応させる必須条件**：`targets: ['role', 'apiKey']` でタブを登録する場合、**空でない `resourceTypes` または `surfaces`**（必要に応じて `ownsResource`）の指定が必須です。未指定だと `tabsFor(tabs, 'apiKey')` により API キーエディタから暗黙除外されます。タブコンポーネントには `AuthorizationRoleTabProps`（`value`・`onChange`・`ceiling`・`lapsed`・`unrestricted`・`onSummary`・`onRisky`）が渡されます。
+
+### クライアント API キープラグインの組み込み
+
+既定で有効な `@nocobase/app-plugin-api-keys/client` は `ApiKeysServiceProvider` によって以下を自動統合します。
+
+- `clientAuthenticatorTypesToken` に `'api-key'`（`apiKeyClient()`）を登録し、`authClient.apiKey.*` を有効化。
+- `authorizationSettingsToken.checkSubjects` に `'systemKey'` と `'personalKey'` を追加し、権限チェック画面で API キーを直接検証可能に。
+- 個人設定 `/me/api-keys` とシステム設定 `/settings/api-keys`（`pageAccess('settings.apiKeys')`、作成子ルートは `actionAccess('apiKeys', 'manage')`）をマウントし、`API_KEY_ROUTES` と有効期限ヘルパーをエクスポート。

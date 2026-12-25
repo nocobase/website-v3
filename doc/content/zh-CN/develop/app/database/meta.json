@@ -3,7 +3,12 @@
   "pages": [
     {
       "type": "page",
-      "path": "migrations"
+      "path": "collections"
+    },
+    {
+      "type": "page",
+      "path": "migrations",
+      "title": "数据库迁移"
     },
     {
       "type": "page",
@@ -11,11 +16,13 @@
     },
     {
       "type": "page",
-      "path": "repositories"
+      "path": "repositories",
+      "title": "Repository 读写"
     },
     {
       "type": "page",
-      "path": "query"
+      "path": "query",
+      "title": "Query 底层查询"
     },
     {
       "type": "page",

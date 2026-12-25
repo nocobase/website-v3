@@ -1,166 +1,196 @@
 ---
 title: File storage
-metaDescription: Integrate file repositories, storage prefixes, previews, disk usage registration, and Skill-guided DOCX/XLSX/PPTX/PDF template printing in NocoBase 3.
+metaDescription: "Build secure file storage and uploads in NocoBase 3 using @nocobase/drive (local FS, S3, OSS, driveManagerToken) and @nocobase/app-plugin-file (file repositories, streaming routes, transaction rollback cleanup, per-disk upload limits, and storage diagnostics)."
 ---
 
-File handling and document generation in NocoBase 3 split cleanly across two packages:
+File storage in NocoBase 3 has two layers: `@nocobase/drive` abstracts local filesystems and object storage (S3, Aliyun OSS), while the Community plugin `@nocobase/app-plugin-file` (`pluginPolicy: "preinstall-and-enable"`) provides metadata repositories, streaming upload/content routes, per-disk upload size enforcement, usage registration, and storage diagnostics.
 
-- **`@nocobase/app-plugin-file`** supplies file Repositories, upload/content route helpers, client and server repository managers, per-disk upload limits, and the ejectable **File storage** diagnostics page (`/settings/file-storage`). The application owns file Collections, Drive disk configuration, business associations, and authorization.
-- **`@nocobase/app-plugin-template-print`** is a **Skill-only guidance package** (no runtime plugin) that guides Coding Agents to build application-owned DOCX, XLSX, PPTX, and optional PDF generation using authorized business data.
+For the administrator guide to **System settings › Data & files › File storage**, see [File storage](../../../manual/foundation/file-storage.md).
 
-For administrator guidance on inspecting disks, file usages, and storage health checks in **System settings › Data and files › File storage**, see [File storage](../../../manual/foundation/file-storage.md). For Drive disk configuration, see [Support utilities](../../reference/service-tokens.md).
+## Layered architecture and responsibilities
 
-## File storage and uploads (`@nocobase/app-plugin-file`)
+| Layer / package | Responsibility |
+| --- | --- |
+| `@nocobase/drive` + `@nocobase/app-server/drive` | Storage drivers (`fs`, `s3`, `oss`, or custom sync factories), `defineDriveConfig` validation, and container singleton `driveManagerToken` |
+| `@nocobase/app-plugin-file` | File metadata repositories (`FILE_COLUMNS`, `defineFileRepositoryApiRoutes`), `serverFileRepositoryManagerToken`, `clientFileRepositoryManagerToken`, upload size checks, and the ejectable `/settings/file-storage` diagnostics page |
+| Application / plugin | File table migrations, disk configuration, record and content authorization, and physical object lifecycle cleanup |
 
-### Prerequisites and file collection
+## Underlying storage drivers (@nocobase/drive)
 
-After registering `@nocobase/app-plugin-file/server` and `@nocobase/app-plugin-file/client`:
+### Configuring local, S3, and OSS disks with defineDriveConfig
 
-1. Configure a Drive disk (for example `local` or an S3/OSS bucket).
-2. Create an application-owned file Collection in `database/main/migrations/` containing the fixed file columns: `id` (UUID), `disk`, `key`, `filename`, `ext`, `mimeType`, `size`, `createdAt`, and `updatedAt`. `contentUrl` is derived in responses and never stored. Runtime code can import `FILE_COLUMNS` from `@nocobase/app-plugin-file/server` when selecting columns, while migrations always spell out each column explicitly.
-3. Declare resource routes, `storagePrefix`, `accessPath`, `policy`, and exposed `actions` with `defineFileRepositoryApiRoutes()`.
+The default template registers `DriveProvider` in `server/app.ts` and declares the built-in `local` disk in `server/config/drive.ts` using `defineDriveConfig()`:
 
-### Declare file repository routes and directories
+```ts
+// server/config/drive.ts
+import { defineDriveConfig } from '@nocobase/app-server/drive';
+import type { AppDriveConfig } from '@nocobase/drive';
+
+const drive = defineDriveConfig(({ paths }) => {
+  const disks: AppDriveConfig['disks'] = {
+    local: {
+      driver: 'fs',
+      location: paths.storage(),
+      visibility: 'private',
+    },
+  };
+  return {
+    default: 'local',
+    disks,
+  };
+});
+
+export default drive;
+```
+
+Add local or cloud disks in `config/config.yaml` (disk changes require a restart, `apply: 'restart'`):
+
+```yaml
+drive:
+  default: ordersS3
+  disks:
+    local:
+      driver: fs
+      location: ./storage
+      visibility: private
+      maxFileSizeMb: 20
+    ordersS3:
+      driver: s3
+      bucket: acme-orders-attachments
+      region: us-east-1
+      visibility: private
+      maxFileSizeMb: 50
+      # Omit credentials to use the AWS SDK default credential chain / IAM role
+      credentials:
+        accessKeyId: ${S3_ACCESS_KEY_ID}
+        secretAccessKey: ${S3_SECRET_ACCESS_KEY}
+    ordersOss:
+      driver: oss
+      region: oss-cn-hangzhou
+      bucket: acme-orders-cn
+      visibility: private
+      timeout: 600000
+      # Accepts AK/SK or { provider: 'aliyun-ecs-ram-role', roleName?: '...' }
+      credentials:
+        accessKeyId: ${OSS_ACCESS_KEY_ID}
+        accessKeySecret: ${OSS_ACCESS_KEY_SECRET}
+```
+
+Built-in driver options:
+
+- **`fs`**: `location`, `visibility` (`'public' | 'private'`), `url?`, `maxFileSizeMb?` (wrapped in `BackupAwareFsDriver`).
+- **`s3`**: `bucket`, `region`, `endpoint?`, `cdnUrl?`, `forcePathStyle?`, `supportsACL?`, `encryption?`, `credentials?` (omitting uses AWS IAM roles), `visibility`, `maxFileSizeMb?`. Placeholder `s3` entries with an empty `bucket` string are stripped automatically by `resolveAppDriveConfig`.
+- **`oss`**: `region`, `bucket`, `internal?`, `domain?`, `timeout?` (default `600000` ms), `visibility`, `supportsACL?`, `credentials` (access keys or `{ provider: 'aliyun-ecs-ram-role', roleName? }`), `maxFileSizeMb?`.
+- **Custom drivers**: supply a synchronous `DriveDriverFactory` function in code config.
+
+### Protected disks, upload size caps, and driveManagerToken
+
+- **Protected disks**: `defineDriveConfig(defaults, { protected? })` marks `'local'` readonly by default so dynamic settings cannot delete or overwrite it, and automatically redacts secret credential paths.
+- **Per-disk upload size limit**: `DEFAULT_FILE_UPLOAD_LIMIT` defaults to **`20` MiB** (`maxFileSizeMb * 1024 * 1024` bytes). Each disk can set its own `maxFileSizeMb`; validate custom uploads with `driveManager.getUploadLimit(disk)` and `assertFileUploadSize(file, limit)` (note that `limit` is a `DriveUploadLimit` object `{ maxFileSizeMb }`, not a raw byte count).
+- **Direct object access**: when you need raw storage without a metadata table, resolve `driveManagerToken` from `@nocobase/app-server/drive` and call `drive.use(diskName)` (`put`, `getBytes`, `delete`, `exists`).
+
+## File repositories and routes (@nocobase/app-plugin-file)
+
+### File table schema and recommended indexes
+
+Rather than forcing every domain into one global table, each application creates its own file collections in `database/main/migrations/` containing the 9 fixed columns from `FILE_COLUMNS`:
+
+| Column | Description |
+| --- | --- |
+| `id` | UUID primary key |
+| `disk`, `key` | Disk name and physical object key (add indexes on `disk` and `(disk, key)`) |
+| `filename`, `ext`, `mimeType`, `size` | Original filename, extension, MIME type, and byte size |
+| `createdAt`, `updatedAt` | Timestamps |
+
+`contentUrl` is derived dynamically from `accessPath` at response time and is never persisted. Write migrations with explicit column definitions; runtime queries may import `FILE_COLUMNS` from `@nocobase/app-plugin-file/server`.
+
+### Declaring upload and content routes with defineFileRepositoryApiRoutes
+
+Expose list, upload, delete, and content routes for a file collection using `defineFileRepositoryApiRoutes()`:
 
 ```ts
 import { defineFileRepositoryApiRoutes } from '@nocobase/app-plugin-file/server';
 
-const fileRoutes: ReturnType<typeof defineFileRepositoryApiRoutes> =
-  defineFileRepositoryApiRoutes({
-    repositories: [
-      {
-        name: 'invoiceAttachments',
-        collection: 'invoice_files',
-        connection: 'main',
-        disk: 'local',
-        storagePrefix: 'invoices',
-        accessPath: '/uploads/invoices',
-        accessMode: 'stream',
-        policy: {
-          read: {
-            scope: true,
-            fields: ['id', 'filename', 'ext', 'mimeType', 'size', 'createdAt', 'updatedAt'],
-          },
-          create: { scope: true },
-          update: false,
-          delete: { scope: true },
-        },
-        actions: {
-          findMany: { maxLimit: 100 },
-          findOne: {},
-          deleteOne: {},
-          uploadOne: {},
-          uploadMany: { maxFiles: 10 },
-        },
-      },
-    ],
-  });
-
-export default fileRoutes;
+export default defineFileRepositoryApiRoutes({
+  principal: (c) => c.get('auth')?.user,
+  routes: [
+    {
+      name: 'orderAttachments',
+      collection: 'orderAttachments',
+      disk: 'ordersS3',
+      storagePrefix: 'orders/attachments',
+      accessPath: '/uploads/order-attachments',
+      uploadMany: { maxFiles: 10 },
+      policy: (principal) => ({
+        list: { allowed: Boolean(principal) },
+        create: { allowed: Boolean(principal) },
+        delete: { allowed: Boolean(principal) },
+      }),
+    },
+  ],
+});
 ```
 
-Key route semantics:
+Key runtime contracts of `defineFileRepositoryApiRoutes()`:
 
-- `disk` selects the Drive backend, `storagePrefix` selects a validated static directory inside that disk (never derive `storagePrefix` from client input), and `accessPath` sets the content URL path.
-- Only declared `POST /api/<name>/<action>` operations (`uploadOne`, `uploadMany`, `findMany`, `findOne`, `deleteOne`, and other Repository actions) are exposed and documented in `/api/swagger`.
-- `policy` is required and governs uploads through `policy.create` (`create: false` denies uploads before reading multipart bytes; `create.defaults` stamps required server-side columns because upload requests accept no arbitrary business fields).
-- **Private file access**: the generated `GET <accessPath>/<uuid>.<ext>` content route is public and sits outside Repository `policy`. For restricted files, attach application authentication and authorization middleware to both `/<name>/<action>` and `<accessPath>/*` (never `router.use('*', ...)` on a shared router), or serve bytes through an application-owned protected route.
-- `accessMode: 'stream'` streams bytes as an attachment; `'redirect'` returns a 5-minute signed attachment URL on S3/OSS disks and falls back to streaming on local disks.
+- **`principal` and `policy`**: when `policy` is a function `(principal) => RepositoryPolicy`, an unresolved principal returns `403 PRINCIPAL_REQUIRED`.
+- **`storagePrefix` and `accessPath`**: `storagePrefix` defaults to `'objects'` (use `''` for the disk root) and must be static server config—never construct it from client input. `accessPath` defaults to `/uploads/${name}`, and overlapping prefixes are rejected at boot.
+- **Form field name and HTTP status**: single and batch uploads (`uploadMany` defaults to `maxFiles: 20`) require the multipart form field name **`file`**; other field names fail with `400 INVALID_FILE` / `INVALID_FILES`. Successful uploads return HTTP **`201`**, and the streaming `guardMultipart` guard aborts oversize uploads with `413 FILE_TOO_LARGE` / `BODY_TOO_LARGE`.
+- **Content security headers**: `GET <accessPath>/:file` verifies `record.disk === entry.disk` and that `record.key` matches `storagePrefix`, then serves the object with `Cache-Control: private, no-store`, `X-Content-Type-Options: nosniff`, `Content-Security-Policy: sandbox; default-src 'none'`, and `Content-Disposition: attachment`.
 
-### Use server and client repository managers
+### Transaction rollback cleanup and server/client managers
 
-On the server, resolve `serverFileRepositoryManagerToken` from `@nocobase/app-plugin-file/server` (passing the logical Collection name from `createCollection`, matching `disk`, `storagePrefix`, and `accessPath`, plus an optional outermost `transaction` so uploaded metadata commits with the business write):
+Resolve `serverFileRepositoryManagerToken` from `@nocobase/app-plugin-file/server` when handling uploads inside custom business services:
+
+```ts
+import { serverFileRepositoryManagerToken } from '@nocobase/app-plugin-file/server';
+
+await database.transaction(async (tx) => {
+  const fileManager = container.resolve(serverFileRepositoryManagerToken);
+  // Passing transaction registers tx.afterRollback to delete the uploaded object if the tx fails
+  const repo = fileManager.repository('orderAttachments', { transaction: tx });
+  const uploaded = await repo.upload(file);
+
+  await tx.getRepository('orders').updateOne({
+    filterByTk: orderId,
+    values: { invoiceFileId: uploaded.id },
+  });
+});
+```
+
+- **Deleting metadata does not delete physical objects**: `deleteOne` removes only the database row, and changing `disk` or `storagePrefix` does not migrate existing objects. Implement physical cleanup and migration separately.
+- **Client utilities**: `@nocobase/app-plugin-file/client` exports `clientFileRepositoryManagerToken` and `useFileUploadLimit(disk?)`, paired with preinstalled UI components in `client/extensions/nocobase-file-component-ui/`.
+
+### Usage registration and storage diagnostics permissions
+
+To display which business collections use each disk on **System settings › File storage**, the plugin tracks registered usages:
+
+- Collections exposed via `defineFileRepositoryApiRoutes()` register their usage **automatically** (`download: 'public'`).
+- Register usages manually only for custom file tables not wired through `defineFileRepositoryApiRoutes()`, after resolving the manager from the container:
 
 ```ts
 import { serverFileRepositoryManagerToken } from '@nocobase/app-plugin-file/server';
 
 const manager = container.resolve(serverFileRepositoryManagerToken);
-const files = manager.repository('invoice_files', {
-  connection: 'main',
-  disk: 'local',
-  storagePrefix: 'invoices',
-  accessPath: '/uploads/invoices',
-  policy: { read: true, create: true, update: false, delete: false },
+manager.registerUsage({
+  id: 'orders.invoices',
+  title: 'Order invoices',
+  plugin: 'orders',
+  collection: 'orderInvoices',
+  disk: { name: 'ordersS3' }, // FileUsageDisk: { name } | { default: true } | { config }
+  download: 'authenticated',  // 'authenticated' | 'public'
 });
-const { record } = await files.uploadOne({ file });
 ```
 
-On the client, resolve `clientFileRepositoryManagerToken` from `@nocobase/app-plugin-file/client` with the declared resource name:
+The ejectable diagnostics page and APIs (`nocobase plugin eject file`) separate page, read, and probe permissions:
 
-```ts
-const manager = useService(clientFileRepositoryManagerToken);
-const files = manager.repository('invoiceAttachments');
-const { record } = await files.uploadOne({ file });
-const rows = await files.findMany({ limit: 20 });
-```
-
-### Register storage usages and per-disk limits
-
-- **Per-disk upload limits**: configure `drive.disks.<disk>.maxFileSizeMb` (default `20`). Upload routes honor this limit unless an exposure specifies `maxSize`; custom upload routes can enforce it with `assertFileUploadSize`, and client UI reads it synchronously with `useFileUploadLimit(disk?)`.
-- **File storage settings page**: features that store files register themselves in a server ServiceProvider's `boot()` via `serverFileRepositoryManagerToken.registerUsage({ id, title, plugin, collection, disk, download })` so they appear in **System settings › Data and files › File storage** (`/settings/file-storage`, ejectable unit `fileStorage`). Pass `createFileServerPlugin({ storageManagementRoutes: false })` to disable `GET /api/file/storage` and `POST /api/file/disks/{disk}/check`.
-
-### UI Library upload and preview components
-
-Default templates preinstall editable UI Library components under `client/extensions/nocobase-file-component-ui/` (`FileUploadField`, `FileList`, `FileThumbnail`, `FilePreviewDialog`). Install `@nocobase/file-component-ui` or `@nocobase/attachment-list` via `pnpm exec shadcn add` when absent.
-
-| File format | Preview engine | Access requirements |
+| Unit | Route / page ID | Permission |
 | --- | --- | --- |
-| DOCX, XLSX, PPTX | Local `@silurus/ooxml` viewer (no third-party upload) | Same-origin session cookies (`optimizeDeps.exclude: ['@silurus/ooxml']` in Vite) |
-| Raster images, PDF, text, Markdown, audio, video | Built-in preview components (PDF uses same-origin `blob:`) | Same-origin session cookies or CORS |
-| Legacy DOC, XLS, PPT, OpenDocument | Office Online fallback | Internet-accessible absolute URL (cannot use app session) |
+| Settings page | `fileStorage` (`/settings/file-storage`) | `FILE_STORAGE_PAGE` (`page:settings.fileStorage`) |
+| Storage status & usages | `GET /api/file/storage` (`fileGetStorage`) | `FILE_STORAGE_READ` (`resource:fileStorage/read`) |
+| Disk connectivity probe | `POST /api/file/disks/:disk/check` (`fileCheckDisk`) | `FILE_STORAGE_CHECK` (`resource:fileStorage/check`; writes a temporary probe under `nocobase-check/` with a 15 s step timeout and single-flight deduplication) |
 
-## Template printing (`@nocobase/app-plugin-template-print`)
+## Security boundaries and testing
 
-`@nocobase/app-plugin-template-print` contains **Coding Agent Skills and references only**: it ships no Client, Server, or CLI runtime plugin, no template table, and no built-in HTTP rendering route. Do not add it to `client/plugins.ts` or `server/plugins.ts`.
-
-### Install and synchronize the Skill
-
-Install a compatible version in `devDependencies` and synchronize Skills:
-
-```bash
-pnpm nocobase skills sync
-```
-
-Confirm the Coding Agent can read `nocobase-app-plugin-template-print`, which covers:
-
-- Choosing and wrapping a document renderer for **DOCX, XLSX, or PPTX** templates in application-owned server routes.
-- Keeping data loading separate from rendering while enforcing the caller's record, field, relation, and attachment permissions.
-- Handling repeating rows, locale/timezone formatting, embedded images, QR codes, and temporary-file cleanup on success, failure, cancellation, or timeout.
-- Adding optional **PDF conversion** only when requested, explicitly documenting and verifying the deployment converter (fonts, CJK glyphs, pagination).
-
-Start with one fixed application-owned template and same-format download before adding managed template uploads or PDF conversion.
-
-## Scenarios and Coding Agent prompts
-
-### Example: private order attachments
-
-```text
-Use @nocobase/app-plugin-file to add private order attachments with upload, list,
-and preview. Create the attachment Collection through a migration, configure a
-Drive disk and static storagePrefix, and declare actions and policy with
-defineFileRepositoryApiRoutes(). Protect both metadata routes and the content
-download path with order authorization checks (do not leave accessPath public).
-Reuse FileUploadField, FileList, and FilePreviewDialog from
-client/extensions/nocobase-file-component-ui/. Define physical cleanup policy
-separately and test denied uploads, unauthorized downloads, and DOCX/PDF previews.
-```
-
-### Example: authorized order DOCX and PDF export
-
-```text
-Use the nocobase-app-plugin-template-print Skill to add a Download order action
-on the order detail page. Render the fixed DOCX template with order details,
-repeating line items, and totals using the signed-in user's record and field
-policies. Implement DOCX output first; add PDF conversion only after confirming
-the deployment converter and fonts. Verify zero, one, and multiple line items,
-denied record/field access, temporary file cleanup, and opening the generated files.
-```
-
-## Constraints and verification
-
-- **Protect content bytes independently of metadata**: default `accessPath` routes do not enforce authentication or Repository `policy`. Test anonymous, denied-user, and permitted-user calls against both API routes and download URLs.
-- **Metadata deletion does not delete storage objects**: `deleteOne` removes database rows only, and changing `disk` or `storagePrefix` does not move existing objects. Implement explicit orphan/referenced-file cleanup when required.
-- **Keep `storagePrefix` static and server-owned**: never derive storage paths from request parameters.
-- **Verify real generated documents**: for template printing, never rely solely on HTTP 200; inspect unzipped XML/media and open actual DOCX/XLSX/PPTX/PDF outputs in target viewers.
-
-Related guides: [Authorization and data access rules](authorization.md), [Repository routes](../../reference/http-api.md), [Managing plugins](../../plugins/delivery/build-and-publish.md), [Plugin eject and overrides](../../plugins/delivery/source-customization.md), [Continue developing your app](../../../getting-started/develop-your-first-app.md#refine-and-continue-developing), and [Testing and checks](../testing.md).
+1. **Authorize metadata and file content separately**: the default `accessPath` content route is not protected by repository `policy`. Private attachments (such as invoices or contracts) must attach explicit authentication and record-level authorization middleware or stream through an authorized download endpoint—never expose private files on a public `accessPath`.
+2. **Verification checklist**: write integration tests covering anonymous, unauthorized, and authorized upload/download calls, `400` when the multipart field is not `file`, `413` when exceeding disk `maxFileSizeMb`, object cleanup on transaction rollback, and `nosniff` / `sandbox` headers on `GET <accessPath>/:file`.

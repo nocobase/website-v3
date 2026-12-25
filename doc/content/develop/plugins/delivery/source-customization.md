@@ -1,65 +1,68 @@
 ---
 title: Source customization
-metaDescription: Make NocoBase 3 plugin pages and API endpoints safely customizable via nocobase plugin eject using nocobase.ejectable manifests, page-kit and route-kit exports, source packaging rules, and plugins:check validation.
+metaDescription: Enable safe nocobase plugin eject overrides for NocoBase 3 plugin pages and APIs using the package.json nocobase.ejectable manifest, public page-kit and route-kit exports, source packaging rules, and validateEjectableManifest() plus testEjectableRoutes() checks.
 ---
 
-Declaring ejectable units lets a consuming application copy a single plugin page or API endpoint with `pnpm nocobase plugin eject`, edit that copy under `client/overrides/` or `server/overrides/`, and take over only that unit without forking the rest of the plugin. The remaining pages, services, schemas, and upgrades keep coming from the installed package. For application-side ejecting, status tracking, and upstream merging, see [Overriding plugin source](source-customization.md).
+After a plugin declares ejectable units, a consuming application can run `pnpm nocobase plugin eject` to copy the source of a single plugin page or API endpoint into `client/overrides/` or `server/overrides/` and customize it as needed without forking the entire plugin. The plugin's remaining pages, services, data models, and future version upgrades continue to come from the installed package.
 
-## Why declare ejectable units
+## How it works and compatibility contracts
 
-When an application overrides a plugin page or endpoint, the CLI records the upstream package name, version, file path, content SHA-256 hash, and unit names in the copied file's first-line header and updates the generated override index. For that workflow to work without breaking on plugin upgrades:
+When a consuming application runs `pnpm nocobase plugin eject <plugin> <unit>`, the CLI writes an origin header on the first line of the copied file (recording the upstream package name, version, source path, first 12 characters of the SHA-256 hash, and unit name) and regenerates `client/overrides/index.ts` or `server/overrides/index.ts`:
 
-- Each unit must compile and run unchanged after being copied out of `node_modules/` into the application tree.
-- Shared state, hooks, schemas, permission guards, and error mappers stay inside the plugin's public exports so ejected copies inherit bug fixes automatically.
-- **Public contract**: every unit key, HTTP method and path, and public export imported by a listed file becomes part of the plugin's compatibility contract. Changing them breaks applications that ejected the unit.
+```bash
+pnpm nocobase plugin eject <plugin> --list     # List ejectable units declared by a plugin
+pnpm nocobase plugin eject <plugin> <unit>     # Eject a single page or API endpoint
+pnpm nocobase plugin eject --status            # Inspect ejected copies and upstream version changes
+pnpm nocobase plugin eject --check             # Verify override registration consistency
+```
 
-`@nocobase/app-plugin-users` and `@nocobase/app-plugin-audit` serve as reference implementations of this pattern.
+To ensure ejected source works out of the box in consuming applications and merges smoothly after plugin upgrades, a plugin must uphold three contracts:
 
-## Declare units in `package.json`
+- **Copy and run**: Every file in the manifest passes type-checking and runs after being copied into the application tree, without manual import path adjustments.
+- **Keep shared logic in public exports**: Keep data loading, state management, Zod schemas, permission guards, and error mapping in the plugin's public subpath exports so ejected copies automatically receive bug fixes from plugin upgrades.
+- **Public compatibility contract**: Unit keys in the manifest, endpoint HTTP methods and paths, and public symbols imported by unit files all belong to the public contract. Breaking them causes build or runtime failures in applications that ejected those units.
 
-List every ejectable page and API route under `nocobase.ejectable` in the plugin's `package.json`:
+## Declare `nocobase.ejectable` in `package.json`
 
-- **`nocobase.ejectable.client`**: maps each registered Client route `name` to a package-relative source file under `client/` (`.ts`, `.tsx`, `.js`, or `.jsx`, never `.d.ts`). Client route names must match JavaScript identifiers, with hyphens also permitted. Multiple route names may point to the same file when one page handles related routes (for example, create and edit forms).
-- **`nocobase.ejectable.server`**: maps each API endpoint's OpenAPI `operationId` to a package-relative source file under `server/`. Server unit names must be valid JavaScript identifiers (no hyphens), because the application's generated server overrides index imports each copy under that identifier.
-- Unit names must be unique across both `client` and `server` within the same package.
+Declare customizable pages and API routes under `nocobase.ejectable` in the plugin's `package.json`:
+
+- **`nocobase.ejectable.client`**: Maps each registered Client route `name` to a plugin-root-relative source path under `client/` (`.ts`, `.tsx`, `.js`, or `.jsx`, never `.d.ts`). Unit names must be valid identifiers (hyphens are allowed on the client); multiple related routes (such as create and edit pages) may point to the same source file.
+- **`nocobase.ejectable.server`**: Maps each endpoint's OpenAPI `operationId` to a plugin-root-relative source path under `server/`. Unit names must be valid JavaScript identifiers (**no hyphens**), because the application's generated server overrides index imports each copy using that name as the import variable identifier.
+- Within the same plugin, unit names must not collide across `client` and `server`.
 
 ```json
 {
-  "name": "@nocobase/app-plugin-audit",
+  "name": "@my-company/app-plugin-announcements",
   "nocobase": {
     "ejectable": {
       "client": {
-        "auditLogs": "client/pages/audit-logs/index.tsx",
-        "auditLogsList": "client/pages/audit-logs/logs.tsx",
-        "auditLogDetail": "client/pages/audit-logs/detail.tsx",
-        "auditLogsSettings": "client/pages/audit-logs/settings.tsx"
+        "announcementsList": "client/pages/announcements/list.tsx",
+        "announcementDetail": "client/pages/announcements/detail.tsx"
       },
       "server": {
-        "auditListLogs": "server/routes/logs/list.ts",
-        "auditGetLog": "server/routes/logs/get.ts",
-        "auditGetSettings": "server/routes/settings/get.ts",
-        "auditUpdateSettings": "server/routes/settings/update.ts"
+        "announcementsList": "server/routes/announcements/list.ts",
+        "announcementsCreate": "server/routes/announcements/create.ts"
       }
     }
   }
 }
 ```
 
-## Authoring rules for pages and API routes
+## Authoring rules for ejectable source
 
-`validateEjectableManifest()` inspects listed files statically with an AST parser without importing plugin code or installing dependencies. Every listed unit must satisfy four authoring rules.
+`validateEjectableManifest()` statically analyzes listed files with an AST parser without executing plugin code or requiring dependencies to be installed first. Every file declared as ejectable must satisfy the following four rules.
 
-### One endpoint per file on the server
+### Server: one endpoint per file
 
-Each file listed in `nocobase.ejectable.server` must default-export a `defineApiRoutes(({ container }) => new Hono()...)` contribution registering **exactly one endpoint**:
+Each file in `nocobase.ejectable.server` must default-export a `defineApiRoutes(({ container }) => new Hono()...)` contribution and **register only a single endpoint**:
 
-- Declare the full route path below `/api` (for example `/users` or `/users/:userId`).
-- Place all middleware inline on the endpoint method call (`.get()`, `.post()`, `.patch()`, `.put()`, `.delete()`), with sign-in and permission guards first (omitted only for intentionally public routes such as invitation lookup).
-- Never call `.use()` and never register wildcards. A router-level `.onError()` handler is allowed.
-- Keep `server/routes/index.ts` as a plain ordered array of route contributions, mounting fixed segments (such as `/users/options` or `/users/invitations`) before parameterized siblings (`/users/:userId`).
+- Write the full path beneath `/api` (for example, `/announcements` or `/announcements/:id`).
+- Inline all middleware directly on the endpoint method call (`.get()`, `.post()`, `.patch()`, `.put()`, `.delete()`), placing authentication and authorization guards first (except on intentionally public endpoints).
+- **Never call `.use()`** and never register wildcard routes; a router-level `.onError()` handler is allowed.
+- Keep `server/routes/index.ts` as an ordered array of route contributions, mounting fixed path segments (such as `/announcements/options`) before sibling parameterized paths (`/announcements/:id`).
 
 ```ts
-// server/routes/users/list.ts
+// server/routes/announcements/list.ts
 import type { AppPluginApplication } from '@nocobase/app-server/plugins';
 import {
   apiErrorResponses,
@@ -71,85 +74,88 @@ import {
 } from '@nocobase/app-server/router';
 import { Hono } from 'hono';
 import {
-  guardUsers,
-  handleUsersApiError,
-  ListUsersQuery,
-  ManagedUserSchema,
+  AnnouncementSchema,
+  guardAnnouncements,
+  handleAnnouncementApiError,
+  ListAnnouncementsQuery,
   requireSignIn,
-  UsersPageMeta,
-} from '@nocobase/app-plugin-users/server/route-kit';
-import { userManagementServiceToken } from '@nocobase/app-plugin-users/server/tokens';
+} from '@my-company/app-plugin-announcements/server/route-kit';
+import { announcementServiceToken } from '@my-company/app-plugin-announcements/server/tokens';
 
-const usersListUsers: AppApiRouteContribution<AppPluginApplication> =
+const announcementsList: AppApiRouteContribution<AppPluginApplication> =
   defineApiRoutes(({ container }) => {
-    const users = container.resolve(userManagementServiceToken);
+    const service = container.resolve(announcementServiceToken);
     return new Hono()
-      .onError(handleUsersApiError)
+      .onError(handleAnnouncementApiError)
       .get(
-        '/users',
+        '/announcements',
         requireSignIn(container, { scopedKeys: true }),
-        guardUsers(container, 'view'),
+        guardAnnouncements(container, 'view'),
         describeRoute({
-          tags: ['Users'],
-          summary: 'List users',
-          operationId: 'usersListUsers',
+          tags: ['Announcements'],
+          summary: 'List announcements',
+          operationId: 'announcementsList',
           responses: {
-            200: listResponse(ManagedUserSchema, UsersPageMeta),
+            200: listResponse(AnnouncementSchema),
             ...apiErrorResponses,
           },
         }),
-        apiValidator('query', ListUsersQuery),
+        apiValidator('query', ListAnnouncementsQuery),
         async (context) => {
-          const filters = context.req.valid('query');
-          const page = await users.list(filters, context.get('userPolicies')[0]);
+          const query = context.req.valid('query');
+          const result = await service.list(query);
           return context.json({
-            data: page.items,
-            meta: { page: page.page, pageSize: page.pageSize, total: page.total },
+            data: result.items,
+            meta: { total: result.total },
           });
         },
       );
   });
 
-export default usersListUsers;
+export default announcementsList;
 ```
 
-### Composition-first pages on the client
+### Client: keep pages lightweight compositions
 
-Keep data fetching, mutation state, validation helpers, and reusable UI blocks in exported hooks and components. A listed page file should default-export a thin composition component that wires those pieces together and exposes clear extension points (for example, allowing an application to append custom table columns or pass `extraFields` and `validate` into a form hook).
+Move data fetching, form submission state, validation logic, and reusable blocks into publicly exported hooks and components. Keep the page file itself responsible only for assembling those modules and default-exporting the page component, while leaving extension points on the hooks (such as appending columns or passing `extraFields` / `validate`).
 
-### Import by package name with `page-kit` and `route-kit`
+### Import by package name and reuse `page-kit` and `route-kit`
 
-Because ejected files move into the application's directory tree, relative imports to private plugin modules break immediately:
+Once a file is copied into the application tree, relative paths pointing to private plugin modules break immediately:
 
-- **No private relative imports**: import plugin internals through documented public subpaths by full package name, typically `<package>/client` or `<package>/client/page-kit` on the Client and `<package>/server/route-kit` plus `<package>/server/tokens` on the Server. Export request and response schemas as Zod objects so applications can call `.extend()`.
-- **Client `#` aliases only**: Client page files may import shared UI primitives from `#components/*`, `#hooks/*`, and `#lib/*`. Server route files must never import `#` aliases (`server-package-import`), because applications define no server `#` aliases.
-- If a file uses a relative import targeting one of the package's own public entry files declared in `exports`, `plugin eject` rewrites it to the package specifier during copy. Prefer importing by package name directly so plugin source and ejected copies stay identical.
+- **No private relative imports**: Import shared capabilities from the plugin's public subpaths using the full package name (typically `<package>/client` or `<package>/client/page-kit` on the client, and `<package>/server/route-kit` plus `<package>/server/tokens` on the server). Export request and response schemas as Zod objects so applications can extend fields with `.extend()`.
+- **Use `#` aliases on the client only**: Client pages may import the application's shared `#components/*`, `#hooks/*`, and `#lib/*` modules. Server route files must never import `#` aliases (validation reports `server-package-import`), because applications do not provide server-side `#` aliases.
+- If a file uses a relative import targeting one of the package's own public entry files declared in `exports`, `plugin eject` automatically rewrites it to the package name during copy. Even so, write imports by package name directly so the plugin source and ejected copies stay identical.
 
-### Explicit translation namespace
+### Declare the translation namespace explicitly
 
-When a page component renders its own translated strings, always write the plugin package name explicitly in `useTranslation()`:
+Any page component that renders its own translated strings must pass the plugin package name explicitly as the `useTranslation()` namespace:
 
 ```tsx
 import { useTranslation } from '@nocobase/i18n/client';
 
-export default function UsersPage() {
-  const { t } = useTranslation('@nocobase/app-plugin-users');
+export default function AnnouncementsListPage() {
+  const { t } = useTranslation('@my-company/app-plugin-announcements');
   // ...
 }
 ```
 
-Once a page is copied into `client/overrides/`, it no longer inherits a default namespace from its package directory; naming the namespace explicitly keeps translations working and lets application locale checks recognize the keys. Pages that only compose components or render redirects need no `useTranslation()` call because their child components translate their own text.
+Once a page is copied into the application's `client/overrides/`, its default namespace can no longer be inferred from its directory path; passing the namespace explicitly ensures translations load properly and are recognized by the application's locale checks. Pages that only compose child components or render redirects without rendering text of their own do not need to call `useTranslation()`.
+
+### Route boundaries not suited for ejectable overrides
+
+Business pages and standard `/api` business endpoints should all be included in `nocobase.ejectable`. Only low-level WebSocket upgrade routes, runtime dynamic dispatchers, native OAuth/OIDC protocol callbacks, and static build asset endpoints should be excluded from `nocobase.ejectable.server`.
 
 ## Packaging rules for source and `dist`
 
-An ejectable plugin must ship source files for `client/` and `server/` alongside compiled `dist/` output while keeping `database/` source out of the tarball. See also [Manifest and public exports](../start/create-and-structure.md) and [Building and publishing](build-and-publish.md).
+When packaging and publishing a plugin that declares `nocobase.ejectable`, ship `client/` and `server/` source alongside compiled `dist/`, while **always excluding `database/` source**:
 
-| Field in `package.json` | Ejectable plugin requirement |
+| `package.json` field | Ejectable plugin requirement |
 | --- | --- |
-| `files` | Include `"client"`, `"server"`, and `"dist"` (plus `"shared"`, `"locales"`, `"skills"` when used). Exclude `"!dist/client/**/*.js"` and `"!dist/client/**/*.js.map"`. **Never include `"database"` or `"CHANGELOG.md"`** |
+| `files` | Include `"client"`, `"server"`, and `"dist"` (plus `"shared"` and `"skills"` as needed), and exclude `"!dist/client/**/*.js"` and `"!dist/client/**/*.js.map"`; **always exclude `"database"` and `"CHANGELOG.md"`** |
 | `exports` | Development source entries (`./server`, `./server/route-kit`, `./client`, `./client/page-kit`, `./package.json`) |
-| `publishConfig.exports` | Every `./client` and `./client/*` entry keeps `types` in `./dist/client/...d.ts` and points `import` at `./client/...ts` source. Every `./server` and `./server/*` entry keeps both `types` and `import` compiled in `./dist/server/...` |
-| `imports` and `publishConfig.imports` | Map `#components/*`, `#hooks/*`, and `#lib/*` to `./client/.../*.js` so plugin client source resolves identically in workspace and installed packages |
+| `publishConfig.exports` | Each `./client*` entry keeps `./dist/client/...d.ts` for `types` and points `import` at `./client/...ts` source; each `./server*` entry points both `types` and `import` at compiled `./dist/server/...` output |
+| `imports` and `publishConfig.imports` | Map `#components/*`, `#hooks/*`, and `#lib/*` to `./client/.../*.js` so module resolution stays consistent across workspaces and installed packages |
 
 ```json
 {
@@ -188,67 +194,53 @@ An ejectable plugin must ship source files for `client/` and `server/` alongside
 }
 ```
 
-Why `server/` source is allowed while `database/` source stays forbidden:
+> **Why `server/` source can be shipped while `database/` source must be excluded**: The server runtime no longer scans `server/` by filesystem path, so shipped `server/` source is used only for `nocobase plugin eject` copies and does not shadow `dist/server/`. Database migrations and seeds still load by path relative to `baseDir`, so the published package must contain only compiled `dist/database/` and `.manifest.json`.
 
-- The shared `pack:check` rule permits `server/` source beside `dist/` specifically when `nocobase.ejectable` is declared, because the server runtime no longer discovers files under `server/` by filesystem path and `nocobase plugin eject` (plus Agents) reads the source files there.
-- Migrations and seeds still resolve by path relative to `baseDir`, and compiled database tasks rely on `.manifest.json` checksum files written by `nocobase-db-manifests`. Keeping `database/` source out of the tarball guarantees published installations always execute compiled tasks from `dist/database/`.
+## Automated validation
 
-## Transport and dispatch exemptions
-
-Every business page and standard `/api` endpoint should be listed in `nocobase.ejectable`. Only framework-level transport, runtime dispatch, asset serving, or authentication callback boundaries stay outside `nocobase.ejectable.server`:
-
-- **WebSocket upgrade endpoints**: for example, `@nocobase/app-plugin-deployment`'s daemon WebSocket upgrade route (`server/routes/daemons.ts`), where the HTTP route returns `426` and the application WebSocket registry handles native upgrades.
-- **Runtime API dispatchers**: for example, `@nocobase/app-plugin-multi-portal`'s `/api/portals/<key>` runtime dispatcher (`server/portal-api/dispatcher.ts`), which enforces portal access and forwards to each portal's own `definePortalApiRoutes` router.
-- **Protocol callbacks and module asset servers**: native Authentication OIDC callbacks, browser SSO entry redirects (as in `@nocobase/app-plugin-platform-sso`), and prebuilt module asset routes (as in `@nocobase/app-plugin-approvals-pro`).
-
-In NocoBase product repositories, these infrastructure contributions are explicitly enumerated as exemptions in `scripts/check-plugin-policies.mjs`; ordinary business API routes are never exempt.
-
-## Validate with tests, `plugins:check`, and `pack:check`
-
-### Static manifest validation and route isolation tests
-
-Add a Vitest check using `validateEjectableManifest()` from `@nocobase/app-testing/cli`:
+Combine `validateEjectableManifest()` and `testEjectableRoutes()` in plugin tests to guard both static manifest rules and per-endpoint anonymous access safety:
 
 ```ts
-// tests/plugin.test.ts
+// tests/server/ejectable.test.ts
 import path from 'node:path';
 import { validateEjectableManifest } from '@nocobase/app-testing/cli';
+import { testEjectableRoutes } from '@nocobase/app-testing/server';
+import { authenticationToken } from '@nocobase/app-plugin-authentication';
+import { authorizationToken } from '@nocobase/app-plugin-authorization';
 import { describe, expect, it } from 'vitest';
+import packageMetadata from '../../package.json' with { type: 'json' };
+import plugin from '../../server/plugin.js';
 
-describe('ejectable manifest', () => {
-  it('passes static ejectable validation', async () => {
-    expect(
-      await validateEjectableManifest(path.resolve(import.meta.dirname, '..')),
-    ).toEqual([]);
+describe('ejectable units', () => {
+  it('passes static ejectable manifest validation', async () => {
+    const problems = await validateEjectableManifest(
+      path.resolve(import.meta.dirname, '../..'),
+    );
+    expect(problems).toEqual([]);
+  });
+
+  // Mount each ejectable endpoint individually and verify anonymous requests cannot bypass auth to hit business services
+  testEjectableRoutes({
+    units: packageMetadata.nocobase.ejectable.server,
+    load: (file) => import(/* @vite-ignore */ `../../${file}`),
+    mounted: plugin.routes,
+    authentication: authenticationToken,
+    authorization: authorizationToken,
   });
 });
 ```
 
-`validateEjectableManifest()` reports problems with structured codes:
+`validateEjectableManifest()` returns the following structured error codes:
 
-| Code | Meaning |
+| Error code | Meaning |
 | --- | --- |
-| `manifest-missing` / `manifest-invalid` | Missing `nocobase.ejectable`, invalid side name, invalid or duplicate unit name, or non-source path |
-| `file-missing` / `file-unreadable` | Listed file does not exist or fails syntax parsing |
-| `relative-import` | Listed file imports a relative path that is not one of the package's public entry files |
-| `server-package-import` | Listed server file imports a `#` alias |
-| `server-use` | Listed server file calls `.use()` instead of placing middleware inline on a single endpoint |
+| `manifest-missing` / `manifest-invalid` | Missing `nocobase.ejectable`, invalid side group, invalid or cross-side duplicate unit name, or out-of-bounds file path |
+| `file-missing` / `file-unreadable` | A listed file does not exist or has a syntax error |
+| `relative-import` | A file contains a relative import that is not a public entry |
+| `server-package-import` | An ejectable server file imports a `#` alias |
+| `server-use` | An ejectable server file calls `.use()` instead of inlining middleware on a single endpoint |
 
-Pair manifest validation with a standalone route test that mounts each server route file individually and verifies its anonymous response (`401` for protected endpoints, or the expected public response for intentionally public endpoints). See [Routes and HTTP APIs](../extensions/server.md).
+## Related documentation
 
-### Repository policy and tarball checks
-
-Before releasing, run the repository checks from the workspace root:
-
-```bash
-pnpm plugins:check
-pnpm pack:check
-```
-
-- `pnpm plugins:check` runs `validateEjectableManifest()`, verifies that every registered Client page name appears in `nocobase.ejectable.client`, and confirms that every non-exempt registered API route has a source entry in `nocobase.ejectable.server`.
-- `pnpm pack:check` packs the package and checks `files` hygiene (allowing `server/` source only when `nocobase.ejectable` is set, rejecting `database/` source and `CHANGELOG.md`), `exports` vs `publishConfig.exports` parity, zero unresolved `workspace:` or `catalog:` protocols, `publint`, and `@arethetypeswrong/cli`.
-
-## Next steps
-
-- Learn how applications copy, verify, and merge updates for ejected units in [Overriding plugin source](source-customization.md).
-- Review full testing and publishing gates in [Testing and verification](testing.md) and [Building and publishing](build-and-publish.md).
+- Application-side ejecting and override rules: [Routes](../../app/server/routes.md), [Pages and menus](../../app/client/pages-and-menus.md), [CLI reference](../../reference/cli.md)
+- Plugin testing and publishing: [Testing](testing.md), [Build and publish](build-and-publish.md)

@@ -1,355 +1,293 @@
 ---
 title: サービスとコンテナ
-description: 再利用できるサービスを定義・登録し、HTTP、アプリのコマンド、ジョブから呼び出し、ポリシー、トランザクション、ライフサイクルを管理します。
+metaDescription: "NocoBase 3 サーバー側で ServiceToken・ServiceContainer・ServiceProvider によりステートレスな業務サービスを設計し、正確な起動・終了順序、HTTP／CLI／ジョブからの呼び出し、権限ポリシー・トランザクション・業務エラー境界を整理します。"
 ---
 
-## サービスの役割
+サーバー側の業務サービスは、検証・データ読み書き・トランザクション制御・ドメインルールをカプセル化し、HTTP ルート、アプリ CLI コマンド、バックグラウンドジョブから共通の実装を再利用できるようにします。NocoBase 3 では `@nocobase/service-provider` の軽量コンテナとライフサイクルレジストリを使って、フレームワーク機能・プラグイン・アプリ独自サービスを組み立てます。
 
-サービスは、再利用できるロジックをまとめたクラスまたはオブジェクトです。フレームワークの基底クラスを継承する必要はありません。たとえば注文サービスを使えば、HTTP のエンドポイント、アプリのコマンド、バックグラウンドジョブが、注文の確定と在庫の引き当てのルールを共有できます。単純な照会や計算は、通常の関数のままでもかまいません。
+## サービスの責務とコンテナ契約
 
-サービスは入力を受け取り、業務操作を行い、結果を返します。認証、入力の検証、レスポンスの形式は入口が担います。Provider はサービスを組み立て、依存関係を与え、リソースを管理します。この例では、サービスは HTTP リクエストのコンテキストに依存せず、現在のユーザーの権限ポリシーを引数として受け取ります。
+### サービス設計の境界と依存性注入
 
-`order-services` の例は、画面のない注文アプリです。確定すると在庫を引き当て、コミット後に結果をログに記録します。実際の認証、認可ポリシー、データベースのトランザクション、ジョブのエグゼキューターを使います。セットアップについては [サンプルのソースとアプリの実行](#サンプルのソースとアプリの実行) を参照してください。
+**再利用可能な業務ルール**をサービスに置き、**トランスポート固有の処理**を入口層に残します。
 
-## サービスを定義する
+| 層 | 担当すること | 担当しないこと |
+| --- | --- | --- |
+| **入口層（ルート／CLI／ジョブ）** | 認証、リクエストやフラグの解析、権限ポリシーの解決、HTTP ステータスや CLI 出力の整形 | テーブル横断の不変条件、トランザクション制御、DB 直接操作 |
+| **業務サービス** | データ読み書き、ドメイン状態遷移、トランザクションと `afterCommit`、型付き業務エラーの送出 | Hono `Context` 依存、インスタンス上のリクエスト状態保持、HTTP `Response` 生成 |
 
-### サービスのインターフェースと実装
-
-`server/orders/service.ts` で呼び出し側が必要とする機能を宣言し、`DefaultOrderService` で実装します。
-
-```ts
-export interface OrderService {
-  get(policy: RepositoryPolicy, orderId: string): Promise<OrderView>;
-  confirm(policies: ConfirmationPolicies, orderId: string): Promise<OrderView>;
-}
-```
-
-`get()` はアクセスできる注文を読み取り、`confirm()` は注文を確定して在庫を引き当てます。`RepositoryPolicy` はデータベースのアクセスポリシーです。`ConfirmationPolicies` には、注文と製品の別々のポリシーが含まれます。どちらのメソッドも、注文の ID、担当者、製品、数量、ステータスだけを含む `OrderView` を返します。型と実装の全体は [サービスのソース](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/service.ts) を参照してください。
-
-`server/orders/` はこの例のディレクトリの慣習で、`server/services/` を使うこともできます。どちらのディレクトリも自動ではスキャンされません。何が読み込まれるかは、インポートと Provider の一覧で決まります。
-
-### 依存関係を注入し、引数を渡す
-
-データベースとコミット後のハンドラーはコンストラクターで注入します。注文の ID と現在の呼び出しのポリシーはメソッドに渡します。この抜粋はコンストラクターと読み取りのメソッドを示しています。ソースの全体には、`view()` によるフィールドの変換も含まれます。
+長期的な依存（`DatabaseManager` や `Logging` など）はコンストラクタで注入し、呼び出しごとに変わる値（操作者、`RepositoryPolicy`、外側トランザクション接続など）はメソッド引数で渡します。
 
 ```ts
-export class DefaultOrderService implements OrderService {
+import type { DatabaseManager, RepositoryPolicy } from '@nocobase/db';
+
+export class OrderServiceError extends Error {
   constructor(
-    private readonly database: DatabaseManager,
-    private readonly onConfirmed: (order: OrderView) => void | Promise<void>,
-  ) {}
-
-  async get(policy: RepositoryPolicy, orderId: string): Promise<OrderView> {
-    const row = await this.database
-      .repository('orders')
-      .withPolicy(policy)
-      .findOne({ filter: { id: orderId } });
-    if (!row) throw new OrderError('ORDER_UNAVAILABLE');
-    return view(row);
+    readonly code: 'ORDER_NOT_FOUND' | 'ORDER_ALREADY_CONFIRMED',
+    message: string,
+  ) {
+    super(message);
+    this.name = 'OrderServiceError';
   }
-  // confirm() and view() are included in the complete source.
+}
+
+export class OrderService {
+  constructor(private readonly database: DatabaseManager) {}
+
+  async confirmOrder(
+    orderId: string,
+    actorId: string,
+    policy: RepositoryPolicy,
+  ) {
+    return this.database.transaction(async (tx) => {
+      const orders = tx.repository('orders').withPolicy(policy);
+      const order = await orders.findOne({ filter: { id: orderId } });
+      if (!order) {
+        throw new OrderServiceError('ORDER_NOT_FOUND', 'Order not found.');
+      }
+      if (order.status !== 'draft') {
+        throw new OrderServiceError(
+          'ORDER_ALREADY_CONFIRMED',
+          'Only draft orders can be confirmed.',
+        );
+      }
+      return orders.updateOne({
+        filter: { id: orderId },
+        values: { status: 'confirmed', confirmedBy: actorId },
+      });
+    });
+  }
 }
 ```
 
-1 つのインスタンスで異なるユーザーのリクエストを扱え、呼び出しごとにそれぞれのポリシーが適用されます。動作中の例では、Alice は自分の注文を読めますが、自分のポリシーでは Bob の注文を見つけられません。[サービスの統合テスト](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/tests/orders.test.ts) でこの動作を確認しています。
+### ServiceToken とコンテナメソッド
 
-## サービスを登録する
-
-### サービスのトークンを定義する
-
-トークンは、コンテナがサービスを探すための型付きの識別子です。`server/providers/orders.ts` で定義してエクスポートします。
+`createServiceToken<T>(name)` で型付きトークンを定義します。
 
 ```ts
 import { createServiceToken } from '@nocobase/service-provider';
-import type { OrderService } from '../orders/service.js';
+import type { OrderService } from './order-service.js';
 
-export const orderServiceToken = createServiceToken<OrderService>(
-  'order-services/orders',
-);
+export const orderServiceToken =
+  createServiceToken<OrderService>('app/order-service');
 ```
 
-呼び出し側は同じトークンをインポートします。コンテナはオブジェクトの同一性で照合します。同じ名前で `createServiceToken()` をもう一度呼び出しても、別の識別子になります。
+`ServiceContainer` が提供する 5 つのメソッド：
 
-### Provider でサービスを登録する
+| メソッド | 説明 |
+| --- | --- |
+| `instance(token, value)` | 生成済みの値やインスタンスを直接登録（遅延生成なし） |
+| `singleton(token, factory)` | 遅延シングルトンファクトリを登録（**同期関数のみ**。初回 `resolve` で生成・キャッシュ） |
+| `has(token)` | 指定トークンが登録済みかどうかを返す |
+| `resolve(token)` | サービスを解決。未登録または循環依存時は例外を送出 |
+| `resolveIfCreated(token)` | 生成済みシングルトン（または `instance`）のみを返し、未生成なら生成せず `undefined` を返す |
 
-同じファイルの `register()` で、トークンをサービスのファクトリーに結び付けます。この抜粋は上で宣言した `orderServiceToken` を使い、`boot()` での認可の初期化は省いています。ファイルの全体は [OrdersProvider](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/providers/orders.ts) を参照してください。
+コンテナの重要な制約：
+
+- **オブジェクト参照による照合**：内部 `Map` は `name` 文字列ではなく `token` オブジェクト参照で照合します。複数モジュールで同じトークン定数をインポートしてください（同名で二重生成しない）。
+- **上書き不可・リクエストスコープなし**：同一トークンの再登録は例外になります。`transient` やリクエスト単位スコープはなく、リクエスト固有値はメソッド引数で渡します。
+- **循環依存と失敗のキャッシュ**：循環依存は解決チェーン付きで例外になります。`singleton` ファクトリが例外を投げた場合、そのバインディングは失敗状態となり以後の `resolve` でも同じ例外を再送出します。
+
+## Provider 登録とアプリ構成
+
+### ServiceProvider の作成
+
+`ServiceProvider<Application>` を継承し、同期の `register()` でサービス登録、非同期フックで初期化と解放を行います。
 
 ```ts
 import type { Application } from '@nocobase/app-server/application';
-import { loggingToken } from '@nocobase/app-server/logging';
 import { databaseManagerToken } from '@nocobase/db';
 import { ServiceProvider } from '@nocobase/service-provider';
-import { DefaultOrderService } from '../orders/service.js';
+import { OrderService } from '../services/order-service.js';
+import { orderServiceToken } from '../services/tokens.js';
 
 export default class OrdersProvider extends ServiceProvider<Application> {
-  readonly name = 'order-services/orders';
+  readonly name = 'app/orders';
+
   override register(): void {
     this.app.container.singleton(
       orderServiceToken,
-      (resolver) =>
-        new DefaultOrderService(
-          resolver.resolve(databaseManagerToken),
-          (order) =>
-            resolver
-              .resolve(loggingToken)
-              .getLogger('orders')
-              .info({ orderId: order.id }, 'Order confirmed'),
-        ),
+      (container) => new OrderService(container.resolve(databaseManagerToken)),
     );
   }
-}
-```
 
-`singleton()` は同期のファクトリーを登録します。サービスが最初に解決されたときに実行され、以降の呼び出しはアプリのコンテナ内でそのインスタンスを再利用します。ファクトリーは `resolver.resolve()` でデータベースとログの依存関係を取得し、サービスに渡します。サービスは、トランザクションのコミット後にログのコールバックを呼び出します。
+  override async boot(): Promise<void> {
+    // DB や設定ストアに依存する初期化は boot() に置く
+  }
 
-非同期の初期化は、ファクトリーから Promise を返すのではなく、Provider のライフサイクルのメソッドに置きます。そのほかの登録方法については [サービスコンテナと依存性注入](../../framework/dependency-injection.md) を参照してください。
-
-### Provider をアプリに接続する
-
-```ts
-// server/providers/index.ts
-import OrdersProvider from './orders.js';
-import OrderJobsProvider from './order-jobs.js';
-
-export default [OrdersProvider, OrderJobsProvider];
-```
-
-[server/runtime.ts](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/runtime.ts) はこの配列を `defineAppRuntime({ serviceProviders, ... })` に渡し、アプリの組み立て時に読み込まれます。Provider のファイルを作成しただけでは、サービスは登録されません。
-
-既存の Default テンプレートのアプリでは、元の一覧に Provider を追加します。`SubmissionProvider` やほかのテンプレートの設定は残してください。この例は独立したサーバーアプリを組み立てているため、その一覧全体で Default テンプレートの一覧を置き換えてはいけません。
-
-## サービスを呼び出す
-
-アプリが Provider を登録したら、アプリのコンテナからサービスを解決します。`server/routes/orders.ts` では、同じトークンをインポートし、`defineApiRoutes()` のコールバックに渡される `app` を使います。
-
-```ts
-import { orderServiceToken } from '../providers/orders.js';
-
-// Inside the defineApiRoutes() callback.
-const service = app.container.resolve(orderServiceToken);
-```
-
-1 つのアプリのコンテナ内で `resolve()` を繰り返し呼び出すと、同じ注文サービスのインスタンスが返ります。コマンドや別のワーカーのプロセスは、それぞれ独自のアプリとサービスのインスタンスを作成します。
-
-トークンがない、重複して登録されている、依存関係が循環しているといった場合は、エラーが投げられます。失敗したシングルトンのファクトリーは失敗したままで、以降の解決では組み立てを再試行せずに同じエラーが投げられます。
-
-### HTTP のエンドポイントから
-
-サービスを呼び出す前に、認証、認可、入力の検証を行います。これは [確定のエンドポイント](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/routes/orders.ts) のハンドラーの部分です。ファイルの全体には、`auth.required()`、`authz.middleware()`、`apiValidator()`、API ドキュメントの宣言も含まれます。
-
-```ts
-const policies = await authorizeOrder(c.get('authz'), 'confirm');
-return c.json({
-  data: await service.confirm(policies, c.req.valid('param').id),
-});
-```
-
-動作中の例に対して `pnpm demo` を実行します。一般ユーザーでサインインし、`POST /main/api/orders/:id/confirm` を呼び出します。自分の注文を確定すると、`data.status: "confirmed"` とともに `200` が返ります。閲覧専用ユーザーは `403` を、ほかのユーザーの注文へのアクセスは `404` を受け取ります。リクエストと期待されるレスポンスについては [デモのスクリプト](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/scripts/demo.ts) を、ルートの宣言については [HTTP ルートと API](routes.md) を参照してください。
-
-### アプリのコマンドから
-
-`AppCommand.withApp()` を使い、コマンドに必要なライフサイクルを明示的に起動します。これは [確定のコマンド](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/cli/commands/orders/confirm.ts) の中心となる呼び出しです。エラーの対応付けはソースの全体を参照してください。
-
-```ts
-const result = await this.withApp(async ({ app }) => {
-  await app.start();
-  return confirmFromCommand(app, args.actorId, args.orderId);
-});
-```
-
-`withApp()` はアプリを作成し、終わったら片付けますが、Provider を自動で起動はしません。この例では `boot()` で認可の機能を宣言しているため、先に `app.start()` を呼び出します。続いて `confirmFromCommand()` ヘルパーが、選んだユーザーを確認し、権限ポリシーを取得して、サービスを呼び出します。
-
-```ts
-const policies = await authorizeOrder(
-  await actorContext(app, actorId),
-  'confirm',
-);
-return app.container.resolve(orderServiceToken).confirm(policies, orderId);
-```
-
-サンプルのディレクトリで `pnpm confirm <actorId> <orderId> --json` を実行します。成功すると、結果に `ok: true` と `result.status: "confirmed"` が含まれます。ID は、セットアップ時に生成される `storage/demo.json` から取得します。ローカルの運用担当者は既存のユーザーを明示的に選びます。[コマンドのアダプター](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/cli/confirm.ts) はそのアカウントを確認して最新の認可を取得し、管理者としてその範囲を回避することはありません。[アプリのコマンド](../cli/app-commands.md) を参照してください。
-
-### バックグラウンドジョブから
-
-ジョブのペイロードには JSON のデータだけを含めます。データベースの接続、サービスのオブジェクト、リクエストのコンテキストは入れないでください。エグゼキューターは、そのペイロードから新しいインスタンスを組み立て直します。Provider はクロージャーでサービスの依存関係を与えられます。
-
-```ts
-import { Job } from '@nocobase/jobs';
-import type { Application } from '@nocobase/app-server/application';
-import type { OrderService } from './service.js';
-import { authorizeOrder } from './permissions.js';
-import { actorContext } from './actor.js';
-export function createConfirmOrderJob(app: Application, service: OrderService) {
-  return class ConfirmOrderJob extends Job<{
-    orderId: string;
-    actorId: string;
-  }> {
-    static readonly jobName = 'orders.confirm';
-    async execute(): Promise<void> {
-      const context = await actorContext(app, this.payload.actorId);
-      const policies = await authorizeOrder(context, 'confirm');
-      await service.confirm(policies, this.payload.orderId);
-    }
-  };
-}
-```
-
-[ジョブの Provider](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/providers/order-jobs.ts) は、`start()` でサービスを解決し、ファクトリーに渡します。
-
-```ts
-const ConfirmOrderJob = createConfirmOrderJob(
-  this.app,
-  this.app.container.resolve(orderServiceToken),
-);
-this.executor = this.app.container
-  .resolve(jobExecutorServiceToken)
-  .getJobExecutor('order-services');
-this.executor.registerJob(ConfirmOrderJob);
-await this.executor.setup();
-```
-
-エグゼキューターを起動する前に、ジョブのクラスを登録します。この抜粋では Provider のインポートと投入の入口を省いています。ファイルの全体では、`@nocobase/app-server/jobs` から `jobExecutorServiceToken` をインポートしています。ジョブの実装は [job.ts](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/job.ts) を参照してください。
-
-HTTP の投入のエンドポイントは、認証済みのコンテキストからだけ `actorId` を取得し、実行時にもアカウントと権限を改めて確認します。この例ではロールをユーザーに直接割り当てています。業務がチームの所属に依存する場合は、HTTP 以外の入口でも、信頼できる所属を解決してください。
-
-`pnpm demo` は `POST /main/api/orders/:id/confirmAsync` も呼び出し、`jobId` とともに `202` を受け取って、注文のステータスが `confirmed` になるまでポーリングします。受け付けは完了ではありません。エグゼキューターの設定については [バックグラウンドジョブと定期実行](jobs.md) を参照してください。
-
-## ライフサイクルを管理する
-
-### 初期化と起動
-
-| フェーズ | この例での用途 |
-| --- | --- |
-| `register()` | 注文サービスのファクトリーを結び付ける |
-| `boot()` | 業務操作とレコードの範囲を宣言する |
-| `start()` | ジョブのクラスを登録し、そのエグゼキューターを起動して、投入の入口を公開する |
-| `ready()` | すべての Provider の起動を必要とする作業。ここではオーバーライド不要 |
-| `shutdown()` | この Provider が使うエグゼキューターを閉じる |
-
-フレームワークは、1 つの Provider のすべてのフェーズを終えてから次に進むのではなく、フェーズごとに Provider を実行します。`boot()` が始まる時点で、すべての Provider は登録を終えていますが、すべてが初期化を終えているとは限りません。終了時は Provider を逆の順序でたどります。[ServiceProvider](../../framework/dependency-injection.md) を参照してください。
-
-### リクエストの状態を分離し、リソースを解放する
-
-シングルトンはアプリの依存関係を共有できますが、現在のユーザー、ポリシー、リクエストの入力、トランザクションの接続をフィールドに保存すべきではありません。この例ではリクエストの状態を引数として渡すため、Alice と Bob が同じサービスを使っても、それぞれの範囲が保たれます。
-
-[ジョブの Provider](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/providers/order-jobs.ts) は、エグゼキューターを保持し、その終了を待ちます。
-
-```ts
-override async shutdown(): Promise<void> {
-  await this.executor?.shutdown();
-}
-```
-
-HTTP サーバーが停止したときやアプリのコマンドが終了したとき、Provider はエグゼキューターが閉じるのを待ちます。解放するのは、現在の Provider が管理するリソースだけです。アプリのデータベースには独自の Provider があるので、注文サービスがそれを閉じるべきではありません。
-
-## 権限、トランザクション、エラーを扱う
-
-### 権限ポリシーを渡す
-
-この例では `orders.read` と `orders.confirm` を宣言しています。確定には、注文の読み取りと更新、在庫の読み取りと更新が必要で、コレクションごとに別のポリシーがあります。[authorizeOrder()](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/permissions.ts) は、信頼できる認可の判定からポリシーを取得します。続いてサービスが、`withPolicy()` で各ポリシーをその Repository に結び付けます。
-
-```ts
-// Inside the service's transaction callback.
-const orders = connection.repository('orders').withPolicy(policies.orders);
-const products = connection.repository('products').withPolicy(policies.products);
-```
-
-`orders.owned` のレコードの範囲は、現在のユーザーで `ownerId` を絞り込みます。Alice と Bob はそれぞれ自分の注文を操作でき、Robin には読み取りの操作しかありません。[セットアップのヘルパー](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/scripts/fixtures.ts) は、すべての認証済みユーザーに業務上のアクセスを与えることなく、ロールとサンプルデータを作成します。
-
-クライアントが送信した `RepositoryPolicy` を受け付けたり、注文のポリシーを製品に使ったりしないでください。新しく取得した Repository は、トランザクションのコールバック内であっても、既存のポリシーを引き継ぎません。権限の宣言と認可については [認証、権限、データ範囲](authorization.md) を参照してください。
-
-### トランザクションとコミット後の処理を管理する
-
-一緒に成功またはロールバックすべき操作は、サービスのメソッド内の 1 つのトランザクションにまとめます。この抜粋は `DefaultOrderService.confirm()` のトランザクションの境界を示しています。注文の読み取り、状態の確認、在庫の更新は省いています。それらの手順は [サービスのソース](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/service.ts) を参照してください。
-
-```ts
-return this.database.transaction(async (connection) => {
-  const orders = connection.repository('orders').withPolicy(policies.orders);
-  const products = connection.repository('products').withPolicy(policies.products);
-
-  // ... Read the order, check its state and update it together with stock.
-  const result = { ...order, status: 'confirmed' };
-  connection.afterCommit(() => this.onConfirmed(result));
-  return result;
-});
-```
-
-注文の読み取り、ステータスの更新、在庫の引き当ては、すべてトランザクションのコールバックの接続を使います。在庫が足りないと例外が投げられ、それより前の注文の更新もロールバックされます。外側のデータベースから取得した Repository をコールバック内で混ぜて使わないでください。
-
-この例では条件付きの更新を使い、注文がまだ `draft` であり、在庫が直前に読み取った値と一致していることを確認して、並行した書き込みが互いを上書きしないようにしています。すでに確定済みの注文は、もう一度引き当てずに戻ります。競合が起きたら、再試行するかどうかを決める前に状態を読み直します。[トランザクションとデータの整合性](../database/transactions.md) を参照してください。
-
-この例の 99 個の注文は、確定に失敗したあとも `draft` のままで、在庫は変わりません。[統合テスト](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/tests/orders.test.ts) では、重なった確定で二重に引き当てられないことも確認しています。
-
-`afterCommit()` のコールバックは、最も外側のトランザクションがコミットされたあとに実行され、ロールバック時には破棄されます。トランザクション内で登録したコールバックについては、それが終わってから `transaction()` が戻ります。この例では、注入したログのコールバックを呼び出し、`Order confirmed` を書き込むのに使っています。
-
-コールバックが失敗しても、コミット済みのデータを元に戻したり、トランザクションの Promise を reject させたりはできません。エラーは `onTransactionCallbackError` に送られ、ハンドラーが設定されていなければ警告になります。その時点でトランザクションの接続は終わっているため、以降の書き込みにはルートの接続か新しいトランザクションが必要です。ネストとコールバックの意味については [トランザクションの仕組み](../database/repositories.md) を参照してください。
-
-`pnpm test -t post-commit` を実行すると、コールバックが例外を投げる状況を再現できます。注文はそれでもコミットされ、確定を繰り返してもコールバックは再実行されません。確実な配信には、配信待ちのレコードを業務の変更と一緒に保存し、再試行と復旧を用意する必要があります。`afterCommit()` 自体がその保証を提供するわけではありません。
-
-### 結果を返し、業務エラーを扱う
-
-サービスは成功時に `OrderView` を返し、失敗時には HTTP ステータスを設定せずに業務エラーを投げます。この例の `OrderError` は、呼び出し側に固定のエラーコードを提供します。
-
-```ts
-export class OrderError extends Error {
-  constructor(
-    public readonly code:
-      'ORDER_UNAVAILABLE' | 'OUT_OF_STOCK' | 'ORDER_CONFLICT',
-  ) {
-    super(code);
+  override async shutdown(): Promise<void> {
+    // 終了時に未使用サービスを遅延生成しないよう resolveIfCreated を使う
+    const service = this.app.container.resolveIfCreated(orderServiceToken);
+    if (!service) return;
   }
 }
 ```
 
-HTTP の入口は、`ORDER_UNAVAILABLE` を 404 に、在庫不足や状態の競合を 409 に対応付けます。コマンドはこれらのエラーを `CommandError` に対応付け、ジョブではエグゼキューターが失敗を記録します。そのほかの Repository の例外は伝播します。[エラーの定義](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/orders/service.ts) と [HTTP での対応付け](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/server/routes/orders.ts) を参照してください。
+- 各 Provider の `name` はアプリ内で一意である必要があります（重複すると `addServiceProvider()` が例外を送出）。
+- `app.addServiceProvider(ProviderClass, ...args)` でコンストラクタ引数を渡せ、静的プロパティ `requiredConfigSections` で必須設定セクションを宣言できます。
+- デフォルト WebSocket 構成で `/ws` 以外のカスタム WebSocket パスを登録する場合は、`@nocobase/app-server/application` の `webSocketRegistryToken` を解決します。
 
-## サンプルのソースとアプリの実行
+### デフォルトテンプレートの構成と読み込み順
 
-### インストールと起動
+デフォルトアプリテンプレートはサーバー構成を 3 ファイルに分けています。
 
-[サンプルの全体と README](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/README.md) には、ソースの対応と詳しい手順が記載されています。Node.js 24 と pnpm 11.11.0 を使います。公開済みの依存関係は固定されており、`@nocobase/app-server` `3.0.0-beta.4`、`@nocobase/db` `1.0.0-beta.23`、`@nocobase/service-provider` `0.0.2-beta.2` を含みます。
+1. **`server/app.ts`**：`createAppFromRuntime(runtime)` で `Application` を構築します。コンストラクタが設定・ルーター・メール送信・既定リアルタイム Provider を自動登録し、`app.ts` が 12 個のフレームワーク Provider（DB、多言語、ログ、キャッシュ、ID 生成、シークレット、セッション、ドライブ、キュー、ジョブ、メッセージブローカー、ランタイムモジュール）、HTTP ミドルウェア、`/api/healthz`、`app.addRuntimeContributions(runtime)`、SPA フォールバックルート、`AuditProvider` の順に組み込みます。
+2. **`server/runtime.ts`**：`defineAppRuntime(...)` で設定・プラグイン・Provider・ルート・ルート上書き・サーバーロケールを束ねます。
+3. **`server/providers/index.ts`**：アプリ独自の Provider 一覧をエクスポートします。既定の `SubmissionProvider`・`ConversationSharingProvider`・`TestDataProvider` を残したまま業務 Provider を追加します。
 
-```sh
-git clone https://github.com/nocobase/docs-examples-v3.git
-cd docs-examples-v3
-git checkout 89d899c436563335529aba9b75fbc12b5dc0db34
-cd apps/order-services
-npm pkg set packageManager=pnpm@11.11.0
-pnpm install --frozen-lockfile
-pnpm setup
-pnpm start
+```ts
+import type { ApplicationServiceProviderConstructor } from '@nocobase/app-server/application';
+import ConversationSharingProvider from './conversation-sharing.js';
+import OrdersProvider from './orders.js';
+import SubmissionProvider from './submission.js';
+import TestDataProvider from './test-data.js';
+
+const serviceProviders: readonly ApplicationServiceProviderConstructor[] = [
+  SubmissionProvider,
+  ConversationSharingProvider,
+  TestDataProvider,
+  OrdersProvider,
+];
+
+export default serviceProviders;
 ```
 
-`pnpm setup` は、ローカルの設定、一般ユーザー、サンプルの注文を生成します。認証情報と注文の ID は、Git で無視される `storage/demo.json` に入ります。既存の設定とデモデータは保持されます。既定の API のアドレスは `http://localhost:13210/main/api` です。別のホストを使う場合は、サーバーとデモのスクリプトに同じ `APP_PUBLIC_ORIGIN` を設定します。
+`addRuntimeContributions()` はプラグインの Provider をアプリ独自 `serviceProviders` より先に登録するため、アプリの `boot()`・`start()` からプラグイン提供トークンを安全に解決できます。
 
-SQLite とメモリのジョブアダプターは検証済みのローカルの設定であり、サービスを使うための一般的な要件ではありません。ほかのデータベース、Redis のエグゼキューター、外部への配信は、この例では検証していません。
+## アプリのライフサイクルとリソース解放
 
-### 実行と検証
+### 起動フェーズ順序とルートマウントのタイミング
 
-`apps/order-services` で 2 つ目のターミナルを開き、HTTP とバックグラウンドジョブのデモを実行します。
+`await app.start()`（または初回 `app.fetch()`／WebSocket アップグレード時の遅延起動）は、次の順序で実行されます。
 
-```sh
-pnpm demo
+1. **設定事前検証とストレージロック**：設定ストア非依存ルールを検証し（違反時は `AppConfigInvalidError`）、`drive` または `database` セクションがあればアプリストレージロックを取得します。
+2. **`register()`**：全 Provider の同期 `register()` を実行し、サービス登録とリアルタイム `/ws` ルート登録を行います。この段階では DB やネットワーク I/O を行いません。
+3. **DB 先行起動と設定ストア接続**：最初に `DatabaseProvider.boot()` を実行し、直後に DB 設定ストア接続（全設定検証）と `registerLocales()` を行った後で、残り全 Provider の `boot()` を実行します。
+4. **HTTP ルート登録（`registerRoutes()`）**：全 `boot()` 完了後、**`start()` より前**に実行されます。ルートファクトリは `register()`／`boot()` で準備したサービスを解決できますが、`start()` で初期化するリソース（キュー `setup()` や並行ロックマネージャーなど）は未起動のため、リクエストハンドラー内で利用します。
+5. **`start()`**：バックグラウンドジョブ・キューワーカー・スケジューラー・並行ロックバックエンドなど稼働系コンポーネントを起動します。
+6. **`ready()`**：全サービス起動完了後のフック（並行ロックマネージャーの初回取得など）。
+7. **サンプルデータ生成（`buildSampleData()`）**：全 Provider が `ready()` になった後に `sampleDataToken` 登録済みビルダーを実行します。
+
+内部の詳細は [起動ライフサイクル](../../framework/startup-lifecycle.md) と [依存性注入](../../framework/dependency-injection.md) を参照してください。
+
+### グレースフルシャットダウンと失敗ロールバック
+
+- **逆順終了**：`app.shutdown()` は `register()` 以降に到達した全 Provider（`register()` や `boot()` だけ完了したものを含む）の `shutdown()` を登録の逆順に実行します。
+- **起動失敗時の自動ロールバック**：`boot()`・`start()`・`ready()` で例外が発生すると、到達済みの全 Provider へ自動的に逆順 `shutdown()` が走ります（終了処理でも失敗した場合は `AggregateError`）。`register()` の失敗では `shutdown()` は呼ばれません。
+- **冪等な解放**：未使用シングルトンを終了時に生成しないよう、`shutdown()` では必ず `container.resolveIfCreated(token)` を使います。
+
+## 各入口からのサービス呼び出し
+
+### HTTP ルートからの呼び出し
+
+HTTP ルートは認証・認可・入力検証・サービス呼び出し・業務エラーから `ApiError` への変換を担当します（詳細は [ルート](routes.md) と [認可](authorization.md)）。
+
+```ts
+import type { Application } from '@nocobase/app-server/application';
+import {
+  authenticationToken,
+  credentialRouteSecurity,
+  type AuthEnv,
+} from '@nocobase/app-plugin-authentication/server';
+import {
+  authorizationToken,
+  type AuthorizationEnv,
+} from '@nocobase/app-plugin-authorization/server';
+import {
+  ApiError,
+  apiErrorResponses,
+  cliRoute,
+  dataResponse,
+  defineApiRoutes,
+  describeRoute,
+} from '@nocobase/app-server/router';
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { ORDERS_CONFIRM } from '../../shared/access.js';
+import { OrderServiceError } from '../services/order-service.js';
+import { orderServiceToken } from '../services/tokens.js';
+
+export const orderRoutes = defineApiRoutes<Application>((app) => {
+  const auth = app.container.resolve(authenticationToken);
+  const authz = app.container.resolve(authorizationToken);
+  const orders = app.container.resolve(orderServiceToken);
+  const router = new Hono<AuthEnv & AuthorizationEnv>();
+
+  router.post(
+    '/orders/:id/confirm',
+    auth.required({ scopedKeys: true }),
+    authz.guard(ORDERS_CONFIRM),
+    describeRoute({
+      tags: ['Orders'],
+      operationId: 'confirmOrder',
+      summary: 'Confirm an order',
+      security: credentialRouteSecurity,
+      ...cliRoute({ action: 'orders/confirm' }),
+      responses: {
+        200: dataResponse(z.object({ id: z.string(), status: z.string() })),
+        ...apiErrorResponses,
+      },
+    }),
+    async (c) => {
+      const { user } = c.get('auth')!;
+      const policy = await c.var.authz.policy(ORDERS_CONFIRM);
+      try {
+        const result = await orders.confirmOrder(
+          c.req.param('id'),
+          user.id,
+          policy,
+        );
+        return c.json({ data: result });
+      } catch (error) {
+        if (error instanceof OrderServiceError) {
+          throw new ApiError({
+            status:
+              error.code === 'ORDER_NOT_FOUND'
+                ? 'NOT_FOUND'
+                : 'FAILED_PRECONDITION',
+            reason: error.code,
+            domain: 'orders',
+            message: error.message,
+          });
+        }
+        throw error;
+      }
+    },
+  );
+
+  return router;
+});
 ```
 
-スクリプトはデモ用のユーザーでサインインし、正常な確定と繰り返しの確定、在庫不足、権限のないアクセス、バックグラウンドでの実行のレスポンスを表示します。最後の照会では、バックグラウンドジョブの注文が `confirmed` になっているはずです。最初に確定に成功するたびに、サーバーのログに `Order confirmed` が書き込まれます。確定を繰り返しても、在庫は引き当てられず、そのログも再び書き込まれません。
+### アプリコマンドからの呼び出し
 
-メモリのジョブアダプターは 1 つのプロセスで使います。先に HTTP サーバーを停止し、下の引数を `storage/demo.json` の `buyer.id` と `orders.cli` に置き換えます。
+アプリ CLI コマンド（[アプリコマンド](../cli/app-commands.md)）では `this.withApp()` を使用し、完了または例外時に自動で `shutdown()` が実行されるようにします。
 
-```sh
-pnpm confirm <actorId> <orderId> --json
+- DB やワーカーを起動せず登録済み設定・軽量サービスだけ参照したい場合は `app.registerProviders()` を呼びます。
+- DB 操作や起動済みランタイムサービスが必要な場合は `await app.start()` を呼びます。
+
+```ts
+await this.withApp(async (app) => {
+  await app.start();
+  const orders = app.container.resolve(orderServiceToken);
+  await orders.confirmOrder(orderId, 'cli-operator', fullSystemPolicy);
+});
 ```
 
-成功すると `ok: true` と `result.status: "confirmed"` が返ります。代わりに `reader.id` と `orders.reader` を使うと、0 以外の終了ステータスで拒否されます。
+### バックグラウンドジョブからの呼び出し
 
-静的チェック、統合テスト、コンパイルを実行します。
+HTTP リクエストを持たないバックグラウンドジョブでは、Provider の `boot()`／`start()` で解決した業務サービスを `jobExecutorServiceToken`（[バックグラウンドジョブ](jobs.md)）のジョブクラスやスケジュールハンドラーへ注入します。特定ユーザーの権限下で処理する場合は、`authz.for(identity)` に `subjects` を明示して評価してください（[認可](authorization.md)）。
 
-```sh
-pnpm typecheck
-pnpm test
-pnpm build
-```
+## 権限ポリシー、トランザクションと業務エラー
 
-[統合テスト](https://github.com/nocobase/docs-examples-v3/blob/89d899c436563335529aba9b75fbc12b5dc0db34/apps/order-services/tests/orders.test.ts) は、分離したデータベースで実際のアプリを使います。繰り返しの確定と重なった確定、トランザクションのロールバック、ユーザーのデータの分離、コマンドとジョブの実行、ジョブのユーザーが権限を失ったり無効になったりした場合の拒否を確認します。コミット後の失敗のテストは、注文がコミットされたままでコールバックが再実行されないことを確認する際に、警告を出します。
+- **権限ポリシーの明示受け渡し**：ユーザー向けサービスメソッドは入口で計算した `RepositoryPolicy`（またはスロットマップ）を受け取り、`tx.repository(name).withPolicy(policy)` で実行することで行・列権限の迂回を防ぎます。
+- **トランザクションとコミット後処理**：複数書き込みは `database.transaction(async (tx) => ...)` にまとめ、コールバック内は必ず `tx` を使います。コミット後のリアルタイム通知やキャッシュ無効化は `tx.afterCommit(...)` へ登録します（トランザクション終了後の呼び出しは例外になります）。詳細は [トランザクション](../database/transactions.md) と [データ変更イベント](../database/events.md) を参照してください。
+- **業務エラーとトランスポートの分離**：サービス層は HTTP レスポンスを作らず安定したエラーコード付きドメイン例外を送出し、HTTP ルートでは `ApiError`、CLI では終了コード、ジョブでは再試行判定へ変換します。
 
-`pnpm build` はこのサーバーの例をコンパイルするだけで、デプロイ用のアーカイブは作成しません。ブラウザーのページはないため、動作はエンドポイント、コマンド、ログで確認します。
+## 検証とテスト
+
+実コンテナまたは分離テスト DB で以下を確認します（テスト構成は [テスト](../testing.md)）。
+
+- **コンテナとライフサイクル**：重複登録の拒否、`boot()` 失敗時の逆順 `shutdown()`、`resolve()` 未呼び出しのまま `shutdown()` しても遅延生成が起きないこと。
+- **ルート登録タイミング**：`app.fetch()` を実行し、ルートファクトリが `start()` 依存リソースを登録時に誤参照していないこと。
+- **業務境界**：許可ポリシー・拒否スコープ・不正状態遷移・エラー時ロールバックを確認します。

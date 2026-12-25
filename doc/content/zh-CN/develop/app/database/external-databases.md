@@ -131,7 +131,7 @@ pnpm nocobase collections generate --connection analytics --check
 
 在 `externalCrm` 上设置 `naming: { underscored: true, tablePrefix: 'crm_' }` 后，物理表 `crm_orders` 映射为逻辑集合 `orders`，列 `customer_id` 映射为逻辑字段 `customerId`。元数据和 Repository 统一使用这些逻辑名。
 
-应用运行时默认为外部连接读取 `database/<连接名>/metadata/<集合名>.json`。如需更改目录，可配置连接级 `metadataStore` 或全局 `database.metadataStore`，但不得指向自动生成的 `collections/` 目录。独立使用 `@nocobase/db` 的脚本需要显式配置 metadata store，见[数据库引擎](repositories.md)。
+应用运行时默认为外部连接读取 `database/<连接名>/metadata/<集合名>.json`。如需更改目录，可配置连接级 `metadataStore` 或全局 `database.metadataStore`，但不得指向自动生成的 `collections/` 目录。独立使用 `@nocobase/db` 的脚本需要显式配置 metadata store，Collection 与元数据的运行时读取方式见 [数据表与字段](collections.md)。
 
 创建 `database/externalCrm/metadata/customers.json`：
 

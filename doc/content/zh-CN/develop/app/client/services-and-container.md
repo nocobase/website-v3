@@ -1,355 +1,237 @@
 ---
 title: 服务与容器
-metaDescription: 注册和调用 NocoBase 客户端服务，注入 API Client，订阅共享状态，并管理请求取消和资源清理。
+metaDescription: "在 NocoBase 3 客户端中注册与解析服务容器 Token、编写 ServiceProvider、订阅共享状态、区分 app.config.get 与 app.config.public.get，并掌握五阶段启动生命周期与三层 React Providers 约束。"
 ---
 
-客户端服务用于在多个组件或页面之间复用操作、协调状态变化，或管理应用级资源。服务可以封装业务操作，也可以提供缓存、通知等通用能力；ServiceProvider 负责把它注册到应用容器。
+客户端服务用于在多个页面或组件间复用业务操作、共享跨视图状态或管理应用级长生命周期资源。服务本身不依赖 React 组件树，由 `ServiceProvider` 统一注册到 `ClientApplication` 的依赖注入容器中，再通过 React Hooks 按需解析。
 
-商品目录示例把名称修改封装为一个服务：编辑区调用服务保存，列表订阅变更后重新请求数据，两个计数组件订阅同一份状态。示例基于默认模板 `1.0.0-beta.85`，界面沿用模板的 shadcn 组件。[获取源码并运行](#示例源码与运行)。
+容器设计与应用启动模型的框架级原理，见 [依赖注入与服务容器](../../framework/dependency-injection.md) 与 [启动与生命周期](../../framework/startup-lifecycle.md)。
 
-## 什么时候需要客户端服务
+## 适用场景与内置服务令牌
 
-一处使用的计算或格式转换可以写成普通函数；表单草稿、加载状态等页面交互放在组件或自定义 Hook 中。一组组件需要共享上下文时，可以使用 React Context。多个页面需要复用操作、协调变更，或共同使用一项有生命周期的资源时，再考虑客户端服务。
+满足以下任一条件时，应将逻辑抽离为客户端服务，而不是直接写在组件内部或零散的 React Context 中：
 
-客户端服务不替代服务端业务规则。权限、数据范围、事务和最终校验仍由服务端执行。API 请求的基础用法见[数据请求与状态管理](api-requests.md)。
+- 多个页面需要共享同一份状态、缓存或订阅源（例如实时消息状态、权限快照、全局 Toast 控制器）。
+- 服务需要在启动阶段注入 `apiClientToken`、`realtimeClientToken` 或其他插件服务，并在启动失败回滚或测试结束时统一释放资源。
+- 业务模块既希望被页面组件调用，也希望被其他插件的服务提供者在 `boot()` / `start()` 阶段消费。
 
-## 编写和注册服务
+应用启动时框架与默认模板会自动注册以下核心客户端令牌：
 
-### 封装业务操作与变更通知
+| 服务令牌 | 来源包 | 注册提供者 | 职责 |
+| --- | --- | --- | --- |
+| `apiClientToken` | `@nocobase/app-client` | `CoreClientServiceProvider` | HTTP 与 Repository 客户端单例，默认自动携带 `Accept-Language` |
+| `realtimeClientToken` | `@nocobase/app-client` | `CoreClientServiceProvider` | 懒连接 WebSocket 实时客户端单例，在 `shutdown()` 中自动关闭 |
+| `toasterToken` | `@nocobase/app-client` | 默认模板 `DefaultClientServiceProvider` | 全局 Toast 通知服务（`show` / `close`） |
+| `authenticationClientToken` | `@nocobase/app-plugin-authentication/client` | 认证客户端插件 | Better Auth 浏览器客户端单例 |
+| `authorizationClientToken` | `@nocobase/app-plugin-authorization/client` | 授权客户端插件 | 前端权限快照与实时失效客户端 |
 
-在 `client/services/products.ts` 中通过构造函数接收 API Client。`rename()` 接收商品 ID、名称及本次请求选项，等待接口成功后增加计数并通知订阅者：
+## 编写与注册客户端服务
+
+### 定义 Token 与实现 ServiceProvider
+
+使用 `@nocobase/service-provider` 的 `createServiceToken<T>(name)` 创建唯一冻结对象令牌（同名调用两次仍会返回两个互不相等的令牌，必须从单一模块导出并复用）。
+
+在 `ClientApplication` 中，服务提供者构造函数签名支持第二个参数 `context`（`{ packageName, source, options }`），用于读取插件配置项：
 
 ```ts
+// client/services/order-draft-service.ts
 import type { ApiClient } from '@nocobase/app-client';
+import { createServiceToken } from '@nocobase/service-provider';
 
-export interface Product {
-  id: string;
-  name: string;
-  sku: string;
-}
-export type DemoMode = 'normal' | 'slow' | 'fail';
-export interface RenameOptions {
-  signal?: AbortSignal;
-  mode?: DemoMode;
+export interface OrderDraftSnapshot {
+  readonly count: number;
+  readonly syncing: boolean;
 }
 
-export class ProductsService {
-  private revision = 0;
-  private disposed = false;
+export class OrderDraftService {
+  private snapshot: OrderDraftSnapshot = { count: 0, syncing: false };
   private readonly listeners = new Set<() => void>();
-  constructor(private readonly api: ApiClient) {}
-  getSnapshot = (): number => this.revision;
-  subscribe = (listener: () => void): (() => void) => {
-    if (this.disposed) throw new Error('ProductsService has been disposed.');
+
+  public constructor(private readonly api: ApiClient) {}
+
+  public getSnapshot = (): OrderDraftSnapshot => this.snapshot;
+
+  public subscribe = (listener: () => void): (() => void) => {
     this.listeners.add(listener);
     return () => {
       this.listeners.delete(listener);
     };
   };
-  async rename(
-    id: string,
-    name: string,
-    options: RenameOptions = {},
-  ): Promise<Product> {
-    if (this.disposed) throw new Error('ProductsService has been disposed.');
-    const response = await this.api.request<{ data: Product }>({
-      method: 'PATCH',
-      path: `clientServiceProducts/${encodeURIComponent(id)}`,
-      json: { name },
-      signal: options.signal,
-      // This header controls this example's HTTP response, not a framework feature.
-      headers: { 'x-demo-mode': options.mode ?? 'normal' },
-    });
-    if (!this.disposed) {
-      this.revision += 1;
-      for (const listener of this.listeners) listener();
+
+  public async refreshCount(signal?: AbortSignal): Promise<void> {
+    this.update({ ...this.snapshot, syncing: true });
+    try {
+      const count = await this.api.repository('orders').count({
+        filter: { status: 'draft' },
+        signal,
+      });
+      this.update({ count, syncing: false });
+    } catch (error) {
+      this.update({ ...this.snapshot, syncing: false });
+      throw error;
     }
-    return response.data;
   }
-  dispose(): void {
-    this.disposed = true;
+
+  public dispose(): void {
     this.listeners.clear();
   }
+
+  private update(next: OrderDraftSnapshot): void {
+    this.snapshot = next;
+    for (const listener of this.listeners) listener();
+  }
 }
+
+export const orderDraftServiceToken =
+  createServiceToken<OrderDraftService>('app/order-draft-service');
 ```
 
-`getSnapshot()` 返回当前计数，`subscribe()` 返回取消订阅的函数，`dispose()` 清理监听并停止后续通知。它们是示例自行定义的方法，不是继承某个 NocoBase 服务基类获得的能力。
-
-`revision` 统计这个服务收到的成功修改响应，不是商品记录版本，也不是列表缓存。请求失败或因取消而拒绝时，异常交给页面处理，计数不变。订阅回调只做轻量的状态失效通知；异步刷新需要自行处理失败。
-
-请求路径相对于应用的 API base URL，不写部署路径或 `/api` 前缀。这里的 `x-demo-mode` 是示例接口的演示开关，用来触发慢响应和失败，不是 API Client 的内置配置。对应接口已在示例服务端实现，添加客户端服务本身不会创建接口。
-
-[查看服务源码](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/services/products.ts) · [查看演示接口](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/server/routes/demo-products.ts)
-
-### 定义共享 Token
-
-在 `client/services/tokens.ts` 中定义并导出服务标识：
+在默认模板的 `client/service-provider.ts`（或自定义提供者文件并在 `client/runtime.ts` 注册）中绑定到容器：
 
 ```ts
-import { createServiceToken } from '@nocobase/service-provider';
-import type { ProductsService } from './products.js';
-export const productsServiceToken =
-  createServiceToken<ProductsService>('app.products');
-```
-
-注册方和使用方必须导入同一个 Token。重复调用 `createServiceToken('app.products')` 会创建不同的标识，即使名称相同也不能解析到原服务。
-
-[查看 Token 源码](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/services/tokens.ts)
-
-### 注册 ServiceProvider 并注入依赖
-
-在 `client/providers/products.ts` 中注册服务工厂，从容器解析应用已有的 API Client：
-
-```ts
-import { apiClientToken, type ClientApplication } from '@nocobase/app-client';
+// client/service-provider.ts
+import {
+  apiClientToken,
+  type ClientApplication,
+} from '@nocobase/app-client';
+import type { ClientServiceProviderContext } from '@nocobase/app-client/plugins';
 import { ServiceProvider } from '@nocobase/service-provider';
-import { ProductsService } from '../services/products.js';
-import { productsServiceToken } from '../services/tokens.js';
-export class ProductsServiceProvider extends ServiceProvider<ClientApplication> {
-  readonly name = 'app.products';
-  override register(): void {
-    this.app.container.singleton(
-      productsServiceToken,
-      (services) => new ProductsService(services.resolve(apiClientToken)),
-    );
+import {
+  OrderDraftService,
+  orderDraftServiceToken,
+} from './services/order-draft-service.js';
+
+export class OrdersClientServiceProvider extends ServiceProvider<ClientApplication> {
+  public readonly name = 'app/orders-client';
+
+  public constructor(
+    app: ClientApplication,
+    private readonly context?: ClientServiceProviderContext,
+  ) {
+    super(app);
   }
-  override async shutdown(): Promise<void> {
-    this.app.container.resolveIfCreated(productsServiceToken)?.dispose();
-  }
-}
-```
 
-`singleton()` 在首次解析时创建实例，同一容器之后返回同一实例。注册阶段只声明依赖，不发起请求或访问页面 DOM。`shutdown()` 的清理行为见[取消订阅与释放资源](#取消订阅与释放资源)。
-
-在 `client/service-provider.ts` 原有数组中追加 Provider：
-
-```ts
-import { ProductsServiceProvider } from './providers/products.js';
-
-const serviceProviders: readonly ClientServiceProviderConstructor[] = [
-  DefaultClientServiceProvider,
-  ProductsServiceProvider,
-];
-
-export default serviceProviders;
-```
-
-这是聚合文件的局部修改，保留原有类型导入、`DefaultClientServiceProvider` 和其他 Provider。默认 Provider 还负责 Toast 和页面标题；模板的 `client/runtime.ts` 已加载此聚合入口，无需重复接入。`services/` 和 `providers/` 只是代码组织目录，不会自动注册其中的文件。
-
-[查看 Provider](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/providers/products.ts) · [查看应用注册入口](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/service-provider.ts)
-
-## 在页面中调用服务
-
-### 提交修改与处理失败
-
-在组件或自定义 Hook 顶层调用 `useService(productsServiceToken)`，然后在提交处理函数中调用服务方法。不要在事件回调中调用 Hook，也不要在每次渲染时重新创建服务。
-
-编辑组件自己保存草稿、提交状态和反馈。下面摘出 `ProductEditor` 中的状态与提交逻辑；`product` 来自选中的商品，`mode` 来自 **Response mode**，组件挂载和卸载时的处理见下一节：
-
-```tsx
-// Inside ProductEditor. Imports, validation and form markup are in the full source.
-const products = useService(productsServiceToken);
-const [name, setName] = useState(product.name);
-const [pending, setPending] = useState(false);
-const [feedback, setFeedback] = useState('');
-const activeRef = useRef<AbortController | null>(null);
-const mountedRef = useRef(false);
-
-async function submit(event: FormEvent) {
-  event.preventDefault();
-  // Name validation is omitted here.
-  if (activeRef.current) return;
-  setFeedback('');
-  setPending(true);
-  const controller = new AbortController();
-  activeRef.current = controller;
-  try {
-    const saved = await products.rename(product.id, name.trim(), {
-      signal: controller.signal,
-      mode,
+  public override register(): void {
+    this.app.container.singleton(orderDraftServiceToken, (resolver) => {
+      return new OrderDraftService(resolver.resolve(apiClientToken));
     });
-    if (mountedRef.current) {
-      setName(saved.name);
-      setFeedback('saved');
-    }
-  } catch {
-    if (mountedRef.current)
-      setFeedback(controller.signal.aborted ? 'cancelled' : 'failed');
-  } finally {
-    activeRef.current = null;
-    if (mountedRef.current) setPending(false);
+  }
+
+  public override shutdown(): void {
+    // 始终使用 resolveIfCreated，避免在关闭阶段反向触发未初始化单例的构造
+    this.app.container.resolveIfCreated(orderDraftServiceToken)?.dispose();
   }
 }
 ```
 
-完整表单会校验名称、禁用提交中的输入和保存按钮，并通过 `activeRef` 阻止重复提交。失败时不清空 `name`，页面根据反馈标识显示翻译后的文案；实际业务中还需按接口错误区分字段校验、无权限等情况。
+### singleton、instance 与容器约束
 
-打开示例的 `/service-products`，点击商品行的 **Edit**，修改名称后点击 **Save changes**。列表应显示新名称，两个 **Successful changes** 计数同时增加。
+容器在客户端同样执行严格校验：
 
-![保存后商品列表和两个变更计数同步更新](https://static-docs.nocobase.com/v3/core/client-services/saved.png)
+- **`singleton(token, factory)`**：惰性实例化，首次 `resolve(token)` 时执行工厂函数并缓存实例；如果工厂函数抛出异常，容器会缓存失败状态（`state: 'failed'`），后续解析同样抛出错误，同时自动检测循环依赖（如 `A -> B -> A`）。
+- **`instance(token, value)`**：立即注册已有实例（默认模板中的 `toasterToken` 即以此方式注册）。
+- **重复名称与令牌拒绝**：重复注册同一个 `ServiceToken` 或两个 `ServiceProvider` 声明相同的 `name` 都会在启动期直接抛错。
+- **只读视图 `app.services`**：业务代码若只需解析而无需注册，优先依赖只读 `ServiceResolver`（`has`、`resolve`、`resolveIfCreated`）。
 
-将 **Response mode** 改为 **Fail** 再保存，页面显示失败提示并保留草稿，列表和计数不变。
+## 在组件与测试中使用服务
 
-![请求失败后保留编辑草稿和原有计数](https://static-docs.nocobase.com/v3/core/client-services/failed.png)
+### 使用 useService、useClientApplication 与状态订阅
 
-[查看完整编辑组件](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/pages/service-products/editor.tsx)
+`@nocobase/app-client` 导出以下容器访问 Hooks：
 
-### 取消页面发起的请求
+- `useService(token)`：从当前 `ClientApplication` 解析服务；在 `AppClientRoot` / `AppClientProviders` 之外调用会抛错。
+- `useClientApplication()`：获取当前 `ClientApplication` 实例（可访问 `app.config`、`app.runtime`、`app.services`）。
+- `useApiClient()`：解析 `apiClientToken` 的快捷 Hook。
+- `useToaster()`：解析 `toasterToken`；未注册或在应用外调用时会回退为写入控制台的安全空实现，不会抛错。
 
-页面创建的请求由页面管理。把 `AbortSignal` 传给服务，服务再传给 API Client；组件卸载时取消请求，并避免更新已卸载组件的状态：
-
-```tsx
-// Inside ProductEditor, using the refs declared above.
-useEffect(() => {
-  mountedRef.current = true;
-  return () => {
-    mountedRef.current = false;
-    activeRef.current?.abort();
-  };
-}, []);
-
-// The cancel button in the form:
-<Button
-  variant="outline"
-  type="button"
-  onClick={() => activeRef.current?.abort()}
->
-  {t('serviceProducts.cancel')}
-</Button>
-```
-
-选择 **Slow (3 seconds)** 后保存，可以看到禁用的输入、**Saving…** 和 **Cancel request**。点击取消，客户端停止等待，计数不增加。
-
-![等待慢响应时可以取消请求](https://static-docs.nocobase.com/v3/core/client-services/pending.png)
-
-取消请求不保证服务端撤销修改。此示例特意先更新内存记录，再延迟返回响应：取消后点击 **Refresh list**，仍可看到服务端已保存的新名称。真实业务需要撤销时，应另外设计服务端操作。
-
-![取消后刷新列表，仍能看到服务端已经保存的名称](https://static-docs.nocobase.com/v3/core/client-services/cancelled.png)
-
-[查看请求取消与卸载清理](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/pages/service-products/editor.tsx)
-
-## 让多个视图响应服务变化
-
-### 使用 useSyncExternalStore 订阅状态
-
-`useService()` 只取得实例，不会监听实例字段。需要让组件随服务状态变化重新渲染时，用 `useSyncExternalStore` 连接订阅和快照：
-
-```ts
-import { useService } from '@nocobase/app-client';
-import { useSyncExternalStore } from 'react';
-import { productsServiceToken } from '../services/tokens.js';
-export function useProductRevision(): number {
-  const products = useService(productsServiceToken);
-  return useSyncExternalStore(products.subscribe, products.getSnapshot);
-}
-```
-
-页面中的两个 `ChangeCounter` 都使用这个 Hook。以下省略组件导入，完整实现见源码：
+当多个组件需要订阅服务内部状态变化时，直接使用 React 的 `useSyncExternalStore`：
 
 ```tsx
-function ChangeCounter({ title }: { title: string }) {
-  const { t } = useTranslation();
-  const count = useProductRevision();
-  return (
-    <Card>
-      <CardHeader><CardTitle>{title}</CardTitle></CardHeader>
-      <CardContent>
-        <p role="status">{t('serviceProducts.count', { count })}</p>
-      </CardContent>
-    </Card>
-  );
-}
-```
-
-保存商品后，服务通知两个订阅者，React 重新读取快照，两个计数随之更新，效果见[保存后的界面](#提交修改与处理失败)。组件卸载时，React 会调用 `subscribe()` 返回的清理函数。
-
-快照在状态未变时必须稳定。这里返回数字；返回对象时应复用未变化的快照，不能每次读取都创建新对象。本例用于浏览器渲染，服务端渲染还需提供合适的 `getServerSnapshot`，详见 [React useSyncExternalStore](https://react.dev/reference/react/useSyncExternalStore)。
-
-[查看订阅 Hook](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/hooks/use-product-revision.ts) · [查看计数组件](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/pages/service-products/index.tsx)
-
-### 订阅通知并刷新列表
-
-列表需要的是重新读取服务端数据，可以直接订阅刷新动作，无需把整个列表放进服务。示例复用模板的 `useListData`，由它处理首次加载、请求取消和过期响应：
-
-```ts
+import { useEffect, useSyncExternalStore } from 'react';
 import { useService } from '@nocobase/app-client';
-import { useEffect } from 'react';
-import { useListData } from './use-list-data.js';
-import { productsServiceToken } from '../services/tokens.js';
-import type { Product } from '../services/products.js';
-export function useProducts() {
-  const products = useService(productsServiceToken);
-  const request = useListData<{ data: Product[] }>('clientServiceProducts');
-  const { reload } = request;
-  useEffect(() => products.subscribe(reload), [products, reload]);
-  return {
-    rows: request.data?.data ?? [],
-    loading: request.loading,
-    failed: Boolean(request.error),
-    reload,
-  };
+import { orderDraftServiceToken } from '../services/order-draft-service.js';
+
+export function DraftOrdersBadge() {
+  const drafts = useService(orderDraftServiceToken);
+  const { count } = useSyncExternalStore(drafts.subscribe, drafts.getSnapshot);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void drafts.refreshCount(controller.signal).catch(() => {});
+    return () => controller.abort();
+  }, [drafts]);
+
+  return <span>{count}</span>;
 }
 ```
 
-列表挂载时会读取数据，不依赖过去发生的通知；卸载时取消服务订阅。保存后的刷新只走这一条订阅路径，提交处理函数不再重复调用 `reload()`。界面效果与[保存后的界面](#提交修改与处理失败)一致。
+### 请求取消与 AppClientProviders 单元测试
 
-这套通知只覆盖当前服务发出的成功修改。其他浏览器或用户的修改不会自动推送到这里，仍需手动刷新或接入实时通知。
+- **组件卸载取消请求**：服务上的异步方法应接收可选 `AbortSignal`，由调用组件在 `useEffect` 清理函数或重新触发时中止旧请求。面向用户的表单写操作建议优先配合 [接口请求](api-requests.md) 中的 `useSubmission` 管理幂等键与防重复提交。
+- **单元测试挂载**：浏览器入口使用 `<AppClientRoot app={app} />`（内置 `<BrowserRouter basename>`）；编写 Vitest / Testing Library 单元测试时，应在外层自行包裹 `<MemoryRouter>`，内层使用 `<AppClientProviders app={app}>` 渲染待测组件，并在 `afterEach` 中调用 `await app.shutdown()` 释放服务与订阅。
 
-[查看列表订阅](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/hooks/use-products.ts) · [查看模板列表 Hook](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/hooks/use-list-data.ts)
+## 客户端配置与服务端公开配置
 
-## 管理服务生命周期
+### app.config.get 与 app.config.public.get 边界
 
-### 单例的作用范围
+浏览器启动时从服务端注入的 `<script id="nocobase-runtime-config">` 读取两块**严格隔离**的配置空间：
 
-容器单例属于当前浏览器应用实例。两个组件使用同一 Token 会取得同一个服务；刷新页面、打开另一个标签页或创建另一应用容器，都会有独立实例。
+| 接口 | 数据来源 | 典型字段 |
+| --- | --- | --- |
+| `app.config.get(path, defaultValue?)` | 客户端默认配置（`client/config/index.ts` 通过 `defineAppConfig` 与 `defaultAppConfigs` 合并）叠加服务端 `client` 配置段 | `api.baseURL`、`api.realtimeURL`、`app.title`、`app.logo`、`layout.sidebarVariant` |
+| `app.config.public.get(path, defaultValue?)` | 服务端各配置段通过 `defineAppConfig({ public: [...] })` 显式公开的只读配置 | `i18n.defaultLocale`、`app.displayName`、`app.version`、`auth.emailAndPassword.enabled` |
 
-刷新示例页面后，两个计数归零，而商品名称仍来自服务端内存。重启服务端才会恢复初始商品。客户端服务的生命周期与服务端数据的保存时间是两回事。
+**重要陷阱**：
 
-打开第二个标签页时，计数从零开始，其他标签页的成功修改不会自动触发这里的刷新；点击 **Refresh list** 才重新读取商品。
+1. **禁止用 `config.get()` 读取服务端公开配置**：对已在服务端通过 `public` 发布的路径调用 `app.config.get(path)`，**在开发环境下会直接抛出 Error**（提示改用 `config.public.get(...)`），在生产环境下则会返回 `undefined` 或默认值。
+2. **可选公开字段先用 `has()` 判断**：在开发环境下对未发布的路径调用 `config.public.get(path)` 会输出告警；若字段可能未发布，请先通过 `app.config.public.has(path)` 检查。
 
-React Provider 为组件树提供上下文，入口是 `client/react-providers.ts`；ServiceProvider 注册容器服务，入口是 `client/service-provider.ts`。调用服务不需要额外包一层 React Provider。如果以后增加与账号有关的缓存，还需在身份变化时清理缓存和在途请求。
+### 扩展 PublicAppConfig 类型声明
 
-### 取消订阅与释放资源
-
-页面卸载时取消局部订阅和页面请求；服务负责清理自己拥有的资源。示例 Provider 在关闭时使用：
+当应用或插件在服务端公开了新的配置项时，可通过模块增强为 `app.config.public.get()` 补充强类型提示：
 
 ```ts
-this.app.container.resolveIfCreated(productsServiceToken)?.dispose();
+declare module '@nocobase/app-client' {
+  interface PublicAppConfig {
+    'orders.maxBatchSize'?: number;
+  }
+}
+
+const maxBatch = app.config.public.has('orders.maxBatchSize')
+  ? app.config.public.get('orders.maxBatchSize', 50)
+  : 50;
 ```
 
-`resolveIfCreated()` 只返回已创建的实例，避免应用关闭时反而创建从未使用过的服务。本例的 `dispose()` 清空监听集合，并阻止未完成请求在关闭后继续发布通知；它不会关闭应用共享的 API Client。
+## 启动生命周期与 React Providers 层级
 
-点击 **Hide second view** 卸载第二个计数组件，再保存商品，第一个计数仍应更新。点击 **Show second view** 后，新挂载的组件会读取最新快照，不必等待下一次保存。
+### 五阶段启动顺序与关闭时机
 
-![卸载第二个视图后，第一个计数继续更新](https://static-docs.nocobase.com/v3/core/client-services/unmounted.png)
+客户端入口（`client/index.tsx`）按 `resolveAppRuntime(appRuntime)` -> `createApp(runtime)` -> `await app.start()` -> `root.render(<AppClientRoot app={app} />)` 启动，遇到启动失败会渲染 `<AppStartupError>` 并回滚清理。
 
-若服务自己创建连接、定时器或后台请求，也应由服务负责关闭或取消。完整容器契约和生命周期顺序见[服务容器与 Token](../../framework/dependency-injection.md)及 [ServiceProvider 与服务生命周期](../../framework/dependency-injection.md)。
+服务提供者按固定顺序注册：`CoreClientServiceProvider`（首位） -> 应用 `client/service-provider.ts` -> `client/plugins.ts` 中各插件声明的 `serviceProviders`。`app.start()` 严格执行以下阶段序：
 
-[查看释放实现](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/client/providers/products.ts) · [查看单例、取消订阅与关闭测试](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/tests/client/products-service.test.ts)
+1. `register()`（同步注册所有令牌）
+2. `await boot()`（异步初始化并解析跨插件依赖）
+3. 冻结 `renderConfig`（`createRenderConfig(this)`）并执行 `await runtime.validate?.(this)`
+4. `await start()`（启动运行时监听，例如 `CoreClientServiceProvider` 同步文档语言）
+5. `await ready()`（全部服务就绪后执行收尾动作，并将应用置为 `'started'`；此前读取 `app.renderConfig` 会抛错）
 
-## 示例源码与运行
+任一阶段抛错都会自动转入 `'failed'` 并逆序调用已启动提供者的 `shutdown()`（跳过 `'new'` 与已 `'shutdown'` 状态，多重错误合并为 `AggregateError`）。需注意：**正常关闭浏览器标签页不会触发 `app.shutdown()`**，`shutdown()` 主要运行于启动失败回滚、单元测试拆卸及嵌入式卸载场景。
 
-[完整示例与 README](https://github.com/nocobase/docs-examples-v3/blob/36708ad5b081835c6ab206cdc5ec1a40618971f3/apps/client-business-services/README.MD)需要 Node.js 24 或更高版本、pnpm 11，依赖版本由 `pnpm-lock.yaml` 锁定。在独立目录运行：
+### 三层 React Providers 与 QueryClient 位置约束
 
-```bash
-git clone https://github.com/nocobase/docs-examples-v3.git
-cd docs-examples-v3
-git checkout 36708ad5b081835c6ab206cdc5ec1a40618971f3
-cd apps/client-business-services
-pnpm install --frozen-lockfile
-pnpm nocobase config init --dialect sqlite --json
-pnpm nocobase config check --json
-pnpm dev
-```
+`<AppClientProviders>` 渲染的固定嵌套层级由外到内如下：
 
-在启动输出的应用地址后追加 `service-products`；例如应用地址以 `/main/` 结束时，打开 `/main/service-products`。演示页无需登录。SQLite 用于启动此独立示例的模板功能，客户端服务本身不依赖特定数据库；已有应用沿用自身配置。
+1. `<ClientApplicationContext.Provider>` 与 `<NavigationGuardProvider>`
+2. 模板固定外层提供者（`AppI18nProvider`、`AppSidebarPreferenceProvider`）
+3. 按层级排序的 `reactProviders`：
+   - **`'root'` 层**：仅应用 `client/react-providers.ts` 可声明（如主题 `theme`）
+   - **`'application'` 层**：仅应用 `client/react-providers.ts` 可声明（默认层，如 `toaster`）
+   - **`'extension'` 层**：仅客户端插件可声明（如 `authentication` -> `authorization`）
+4. **`<RoutesQueryClientProvider>`（最内层）**，包裹 `<AppRouter>`
 
-示例使用真实 API Client 和 HTTP 接口，但商品仅保存在服务端内存中。公共演示接口只允许修改三个固定商品的名称，不接触真实业务数据，不演示身份权限或数据库持久化。将这个模式接入业务应用时，服务端应使用已有的鉴权、授权和数据访问机制。
+配置 `client/react-providers.ts` 或插件 `reactProviders` 时必须遵守三条硬规则：
 
-在示例 App 根目录运行服务、页面和接口测试：
-
-```bash
-pnpm exec vitest run tests/client/products-service.test.ts tests/client/service-products.test.tsx tests/server/demo-products.test.ts
-```
-
-详细测试说明与浏览器自动化命令见示例 README。
+- **层级隔离**：应用代码声明 `layer: 'extension'` 或插件声明 `layer: 'root' | 'application'` 均会在启动时抛错。
+- **同层拓扑排序**：`before` 与 `after` 必须使用完整包限定 ID（`<packageName>:<name>`），不可跨层引用，存在循环依赖会直接抛错。
+- **QueryClient 位于最内层**：由于 `<RoutesQueryClientProvider>` 处于所有 `reactProviders` 的最内层，**任何 React Provider 内部都无法直接读取路由页面的 TanStack Query 缓存**；跨路由共享数据请通过客户端服务或路由内部组件访问。

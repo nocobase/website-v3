@@ -1,71 +1,59 @@
 ---
 title: データベース拡張
-description: プラグインのマイグレーションとシードのディレクトリを宣言し、アプリの既定の接続に組み込んで、ビルド、インストール、アップグレードを確認します。
+metaDescription: defineServerPlugin による既定接続および名前付き接続のマイグレーション・シード宣言、プラグイン横断の名前順と不変規約、describeMigration テスト、Repository 公開、nocobase-db-manifests 配布境界を解説します。
 ---
 
-プラグインは、Server の宣言でマイグレーションとシードを提供し、インストールしたアプリがそれを実行します。この例では、`notice-data` にお知らせのカテゴリーの辞書を追加します。モデリング、Context、実行のルールはアプリと共通です。[テーブルとフィールド](../../app/database/repositories.md)、[データベースのマイグレーション](../../app/database/repositories.md)、[シードデータ](../../app/database/repositories.md) を参照してください。
+プラグインは `defineServerPlugin({ baseDir, database })` を通じてマイグレーションとシードを提供し、ホストアプリが起動時または `pnpm nocobase db apply` で一括適用します。基本的なスキーマ定義・クエリ・マイグレーション API は[コレクションとフィールド](../../app/database/collections.md)・[データベースマイグレーション](../../app/database/migrations.md)・[初期データとサンプルデータ](../../app/database/seeds.md)・[リポジトリ](../../app/database/repositories.md)を参照し、本ページでは**プラグイン固有の宣言、複数接続、チェックサムマニフェスト、アップグレード／アンインストール境界**を解説します。
 
-## データベースのリソースのディレクトリを作成する
+## `defineServerPlugin` でのデータベースリソース宣言
 
-新しいプラグインでは、アプリのルートでデータベースの機能を選びます。
+### 既定接続と名前付き接続（`connections`）
 
-```bash
-pnpm create @nocobase/plugin@beta notice-data --with database
-```
-
-既存のプラグインでは、作り直さずにディレクトリと宣言を追加します。以下のプラグインのパスは `packages/app-plugin-notice-data/` からの相対パスです。
-
-```text
-server/
-├── index.ts
-└── plugin.ts
-database/
-├── migrations/
-│   └── 202611040020_notice_data_create_categories.ts
-└── seeds/
-    └── 202611040020_notice_data_default_categories.ts
-```
-
-プラグインのデータベースのディレクトリには、`main/` の階層はありません。生成される `.ts.example` のファイルは使われない下書きです。機能に合わせて実際の `.ts` のファイルを書いてください。初期のレコードが不要な場合は、シードの宣言を省きます。
-
-## リソースのパスと接続の所有を宣言する
-
-`server/plugin.ts` でリソースを宣言します。既存のプラグインのほかの提供内容は保ってください。
+`--with database` でひな形を生成すると `database/migrations/`・`database/seeds/`（`.ts.example` 下書きは `.ts` へ改名して有効化）とマニフェスト生成スクリプトが用意されます。プラグインには `main/` 階層を置かず、`server/plugin.ts` で次のように宣言します。
 
 ```ts
+// server/plugin.ts
 import path from 'node:path';
-import { defineServerPlugin, type AppServerPlugin } from '@nocobase/app-server/plugins';
+import {
+  defineServerPlugin,
+  type AppServerPlugin,
+} from '@nocobase/app-server/plugins';
 
 const plugin: AppServerPlugin = defineServerPlugin({
   packageName: '@nocobase/app-plugin-notice-data',
   baseDir: path.resolve(import.meta.dirname, '..'),
   database: {
+    // トップレベルの migrations / seeds はアプリの既定接続（database.default。名前が main とは限らない）へ適用
     migrations: './database/migrations',
     seeds: './database/seeds',
+    // 特定の名前の接続を対象とする場合は connections で指定
+    // connections: { analytics: { migrations: './database/analytics/migrations' } },
   },
 });
 
 export default plugin;
 ```
 
-`server/index.ts` から入口を公開します。
+- トップレベルの `migrations` / `seeds` は常に `database.default` へ統合されます。初期データ不要なら `seeds` は省略可能です。
+- 名前付き接続を対象にする場合は `database.connections` で接続名ごとに指定します（空エントリは `baseDir` 配下の `database/<connection>/{migrations,seeds}` を指します）。
+
+### `baseDir` のソース時・ビルド後解決
+
+`baseDir` は絶対パス、リソースパスは `./` 始まりかつ親ディレクトリ参照不可です。
+- ソース実行（`server/plugin.ts`）ではプラグインルート配下の `database/migrations/`・`database/seeds/` を参照します。
+- ビルド後実行（`dist/server/plugin.js`）では `dist/` 配下の `dist/database/migrations/`・`dist/database/seeds/` を参照し、両者間の自動フォールバックはありません。
+
+ディレクトリ存在・宣言・App 登録（`server/plugins.ts`）・適用（`db apply`）はそれぞれ独立しており、DB 宣言だけで CRUD API やメニューは自動生成されません。
+
+## 不変マイグレーションと決定論的シードの作成
+
+### プラグイン横断の名前順と不変規約
 
 ```ts
-export { default } from './plugin.js';
-```
+// database/migrations/202611040020_notice_data_create_categories.ts
+import { defineMigration, type MigrationDefinition } from '@nocobase/db';
 
-`baseDir` は絶対パスである必要があります。リソースのパスは `./` で始まり、親ディレクトリにさかのぼることはできません。これはソースではプラグインのルートに、`dist/server/plugin.js` からは `dist/` に解決されるため、コンパイルの出力にも対応するデータベースのディレクトリが含まれている必要があります。
-
-宣言したプラグインのマイグレーションとシードが対象にするのは、`database.default` で選ばれたアプリの既定の接続だけです。その名前が `main` である必要はありません。宣言で別の接続を選ぶことはできず、別のデータベースが作られることもありません。ディレクトリの作成、リソースの宣言、プラグインの登録、タスクの実行は、それぞれ別の手順です。
-
-## マイグレーションと初期データを書く
-
-`database/migrations/202611040020_notice_data_create_categories.ts` で辞書を作成します。
-
-```ts
-import { defineMigration } from '@nocobase/db';
-
-export default defineMigration({
+const migration: MigrationDefinition = defineMigration({
   name: '202611040020_notice_data_create_categories',
   async up({ builder }) {
     await builder.createCollection('noticeCategories', (c) => {
@@ -77,51 +65,33 @@ export default defineMigration({
     await builder.dropCollection('noticeCategories');
   },
 });
+
+export default migration;
 ```
 
-アプリやほかのプラグインとの衝突を避けるため、タスクの名前にはプラグインの識別子を含めます。1 つの接続のソースは、プラグインの登録の順ではなく、名前によって全体で順序付けられます。ほかのプラグインのスキーマに依存する場合は、登録の順に頼るのではなく、前提となるバージョンとマイグレーションの順序を指定します。
+プラグインマイグレーションでは次の 3 原則を厳守してください。
 
-`database/seeds/202611040020_notice_data_default_categories.ts` で既定のカテゴリーをインストールします。
+- **グローバル一意な命名と順序**：同一接続上でアプリと全プラグインのタスクが統合され、**タスク `name` 昇順でグローバルに実行**されます（登録順ではなく、`packageName` は由来記録のみで順序や識別子に入りません）。ファイル名とエクスポート `name` を一致させ、タイムスタンプとプラグイン識別子を含めます。
+- **マージ・公開済みマイグレーションは変更禁止**：履歴チェックサムはソーステキストの SHA-256 です。マージやベータ含むリリース後のファイルは整形やコメントも含め一切変更せず、後続タイムスタンプの新規マイグレーションで修正します。
+- **自己完結させる**：動的に変化するモデル定義をインポートせず、`CollectionBuilder`（または必要時に `connection.notifySchemaChange()` で包んだネイティブ DDL）で明示記述します。
 
-```ts
-import { defineSeed } from '@nocobase/db';
+### 必須シードと任意のサンプルデータ（`sample` / `sampleDataToken`）
 
-export default defineSeed({
-  name: '202611040020_notice_data_default_categories',
-  async run(context) {
-    const categories = context.repository('noticeCategories');
-    if (await categories.findOne({ filter: { code: 'general' } })) return;
-    await categories.createOne({ values: { code: 'general', title: 'General' } });
-  },
-});
-```
+- **必須シード**：動作に不可欠な固定初期レコードのみを冪等投入します（管理者の編集を上書きせず、`ServiceProvider` 起動時にテーブル作成やシードを行わない）。
+- **任意サンプルデータ**：デモ用データは `sample: true` シードへ分離し、初回起動および `app.sampleData` で制御します。他プラグインサービスを呼ぶ必要がある場合は `ServiceProvider.boot()` でプラグイン名付きジェネレーターを `sampleDataToken` へ登録します。
 
-アプリはマイグレーションのあとにシードを実行し、`general` / `General` を作成します。既存のカテゴリーに対する管理者の編集は保たれます。Provider の起動時にこれらのテーブルを作成したり、既定値を繰り返し挿入したりしないでください。
+## サーバー内クエリと Repository の HTTP 公開
 
-任意の架空のお知らせには、`sample: true` の別のシードを使います。これはホストの新規インストールと `app.sampleData` の設定によって制御されます。通常のシードがサンプルの内容を自動で見分けることはありません。サンプルがほかのプラグインのサービスを必要とする場合は、`boot()` の中ですぐにレコードを書き込むのではなく、Provider の `boot()` で `sampleDataToken` を通じてジェネレーターを登録し、アプリの準備ができてから実行されるようにします。サービスの名前にもプラグインの識別子を含めます。実行の条件については [任意のサンプル](../../app/database/repositories.md) を参照してください。
+- **サーバー内クエリ**：`databaseManagerToken`（`@nocobase/db`）を解決し、論理コレクション定義とプレフィックスが適用される `database.repository<T>(collection, connection?)` を使います（`database.query()` はメタデータを介しません）。
+- **HTTP 公開（`defineRepositoryApiRoutes`）**：許可アクションを `POST /api/{name}/{action}` として公開します。
+  - `name` は camelCase コレクション名（`/^[a-z][a-zA-Z0-9]*$/`）とし、プラグイン名前空間は使わないでください。
+  - `defineRepositoryApiRoutes()` は**認証・認可を自動付与しません**。必ず `authenticationToken` とサーバー側ポリシー（`buildRepositoryPolicy()` または `authz.database.authorizeRepository`）を適用し、`findMany.maxLimit` に上限を設定してください。
 
-マージ済みやリリース済みのマイグレーションとシードは変更せず、その後の変更には新しいファイルを追加します。スキーマの変更と過去のデータの埋め戻しは、シードでユーザーのレコードを繰り返し上書きするのではなく、マイグレーションで行います。
+## インストール・アップグレード検証とマニフェスト配布
 
-## プラグインを登録して変更を適用する
+### `describeMigration` と `createDatabaseTest` によるテスト
 
-ローカルのプラグインが解決可能な workspace の依存関係になったら、アプリのルートでプレビューして登録します。
-
-```bash
-pnpm nocobase plugin register @nocobase/app-plugin-notice-data --no-install --dry-run
-pnpm nocobase plugin register @nocobase/app-plugin-notice-data --no-install
-pnpm nocobase db apply --dry-run
-pnpm nocobase db apply
-```
-
-`--no-install` が省くのはインストールで、workspace の依存関係の設定ではありません。Server の入口が `server/plugins.ts` に含まれていることを確認してください。[プラグインの宣言と公開の入口](../start/create-and-structure.md) を参照してください。
-
-データベースの計画には、これらのマイグレーションとシードの名前と、保留中のほかのアプリやプラグインのタスクが含まれるはずです。最初の実行のあと、`noticeCategories` が解決でき、既定のカテゴリーが含まれているはずです。コマンドを繰り返すと、成功した履歴はスキップされます。`db apply` はこのプラグインだけを対象にするものではありません。
-
-データベースの宣言は、CRUD のエンドポイントもメニューも公開しません。業務の API と権限は別に実装してください。データアクセスについては [Repository とデータの操作](../../app/database/repositories.md) を、組み込みについては [ルートと HTTP の API](server.md) を参照してください。
-
-## インストールとアップグレードを確認する
-
-プラグインの `tests/database/categories.test.ts` で、実際のマイグレーションのソースを使います。
+`tests/database/` で `@nocobase/app-testing/server` を使い、実データベースに対して適用・ロールバック・再適用を検証します。
 
 ```ts
 import { fileURLToPath } from 'node:url';
@@ -129,13 +99,19 @@ import { describeMigration } from '@nocobase/app-testing/server';
 import metadata from '../../package.json' with { type: 'json' };
 
 describeMigration('202611040020_notice_data_create_categories', {
-  sources: [{
-    packageName: metadata.name,
-    directory: fileURLToPath(new URL('../../database/migrations/', import.meta.url)),
-  }],
+  sources: [
+    {
+      packageName: metadata.name,
+      directory: fileURLToPath(
+        new URL('../../database/migrations/', import.meta.url),
+      ),
+    },
+  ],
   up: async ({ expectCollection }) => {
     await expectCollection('noticeCategories').toHaveField('code', {
-      type: 'string', nullable: false,
+      type: 'string',
+      nullable: false,
+      length: 32,
     });
   },
   down: async ({ expectCollection }) => {
@@ -144,29 +120,16 @@ describeMigration('202611040020_notice_data_create_categories', {
 });
 ```
 
-`describeMigration()` はマイグレーションを適用し、スキーマとメタデータを確認し、ロールバックしてから再適用します。カテゴリーのコードの重複が拒否されることを、業務のアサーションとして追加します。シードのテストでは、初回のインストール、名前が保たれること、再試行を確認します。リソースがほかのプラグインのコレクションに依存する場合は、前提となるマイグレーションのソースを含めるか、完全なアプリのフィクスチャーを使います。
+他プラグインのコレクションに依存する場合は前提マイグレーションディレクトリも `sources` に追加します。シードや Repository 結合テストには同じエントリーの `createDatabaseTest()` を使います。
 
-アプリのルートで実行します。
+### `nocobase-db-manifests`・パッケージング・アンインストール境界
 
-```bash
-pnpm --filter @nocobase/app-plugin-notice-data exec vitest run tests/database/categories.test.ts
-```
+- **`nocobase-db-manifests` を維持**：TypeScript ビルド後に各出力ディレクトリへ `.manifest.json`（`sourceChecksum`・`artifactChecksum`）とマーカーを出力し、ソースとビルド済み JS で同一チェックサムを共有します。手動編集は厳禁で、不整合時はソースへフォールバックせず失敗します。
+- **配布パッケージ境界**：公開アーカイブには `dist/database/` と `.manifest.json` を含め、`dist/` を覆い得る生の `database/` ソースは含めないでください。
+- **アンインストールでテーブルは消えない**：`plugin unregister` / `remove` は既存スキーマやデータを削除しません。`db rollback` はアプリ全体のバッチ単位で動くためアンインストール手段としては使えません。
 
-アップグレードのマイグレーションでは、古いバージョンのレコードを用意してから、新しいデータと制約を確認します。共通のテストのツールについては [データベースのテスト](../../app/testing.md) を参照してください。
+## 関連ドキュメント
 
-## データベースのリソースをビルドして引き渡す
-
-ひな形のコンパイルと `nocobase-db-manifests` の手順は保ちます。これらは、コンパイルしたマイグレーションとシードのマニフェストを生成します。マニフェストはプラグインが自分で生成し、アプリがインストール済みの依存関係のマニフェストを生成し直してはいけません。[チェックサムとコンパイル済みの成果物](../../app/database/repositories.md) を参照してください。
-
-アプリのルートで、プラグインを確認してアプリをビルドします。
-
-```bash
-pnpm --filter @nocobase/app-plugin-notice-data check
-pnpm build
-```
-
-公開するパッケージに、`dist/database/migrations/`、使用している場合は `dist/database/seeds/`、それぞれのディレクトリの `.manifest.json` が含まれていることを確認します。分離したアプリで、コンパイル済みの成果物を使って空の状態からのインストールとアップグレードの両方を確認し、`baseDir` がリソースを解決できることを証明します。workspace のソースでのテストが通っても、パッケージにすべてが含まれていることの証明にはなりません。
-
-プラグインの登録を解除しても、そのスキーマやデータは削除されません。ロールバックはアプリのバッチのルールに従い、ほかのプラグインにも影響することがあります。`db rollback` はプラグインのアンインストールのコマンドではありません。引き渡しのチェックについては [ビルドと公開](../delivery/build-and-publish.md) を参照してください。
-
-[リソースの宣言の型](https://github.com/nocobase/nocobase/blob/d04061ee252afbcc2f42cf1d69ab8888e72d604a/packages/app/app-server/src/plugins/types.ts)、[ひな形の宣言](https://github.com/nocobase/nocobase/blob/d04061ee252afbcc2f42cf1d69ab8888e72d604a/packages/tools/create-plugin/template/server/plugin.ts)、[ひな形のテスト](https://github.com/nocobase/nocobase/blob/d04061ee252afbcc2f42cf1d69ab8888e72d604a/packages/tools/create-plugin/template/tests/database/migrations.test.ts) を参照してください。
+- アプリ側のデータベース基盤：[コレクションとフィールド](../../app/database/collections.md)、[データベースマイグレーション](../../app/database/migrations.md)、[初期データとサンプルデータ](../../app/database/seeds.md)、[リポジトリ](../../app/database/repositories.md)
+- サーバー入口とルート認可：[サーバー拡張](server.md)
+- 構成・テスト・公開：[プラグイン構成](../start/plugin-structure.md)、[プラグインテスト](../delivery/testing.md)、[ビルドと公開](../delivery/build-and-publish.md)

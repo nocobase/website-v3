@@ -31,10 +31,10 @@ NocoBase 3 应用是标准、独立运行的 TypeScript / React / Node.js 工程
 
 | 板块 | 适用场景 | 常用入口 |
 | --- | --- | --- |
-| **开发应用** | 搭建单个业务应用，涵盖起步、数据库、服务端、客户端、命令行、配置、测试、构建与部署 | [项目结构](app/start/project-structure.md) · [建表与迁移](app/database/migrations.md) · [服务端服务与容器](app/server/services-and-container.md) · [页面与菜单](app/client/pages-and-menus.md) |
-| **开发插件** | 将跨应用复用的能力封装为独立插件包，包含分端扩展、开放源码定制、Skills、测试与发布 | [何时开发插件](plugins/start/when-to-write.md) · [创建与包结构](plugins/start/create-and-structure.md) · [编写第一个插件](plugins/start/first-plugin.md) |
-| **开发门户**（企业版） | 在单应用内构建拥有独立布局、路由命名空间、权限总控与安装生命周期的业务门户 | [创建与注册](portal/create-and-register.md) · [页面与布局](portal/pages-and-layout.md) · [业务接口与调用](portal/api-and-client.md) |
-| **框架与参考** | 进阶理解底层运行机制，或速查核心包、Token、HTTP API、配置项与 CLI 命令 | [启动生命周期](framework/startup-lifecycle.md) · [核心包与插件索引](reference/packages-and-plugins.md) · [服务 Token 索引](reference/service-tokens.md) · [HTTP API 规范](reference/http-api.md) |
+| **开发应用** | 搭建单个业务应用，涵盖起步、数据库、服务端、客户端、命令行、配置、测试、构建与部署 | [项目结构](app/start/project-structure.md)、[建表与迁移](app/database/migrations.md)、[服务端服务与容器](app/server/services-and-container.md)、[页面与菜单](app/client/pages-and-menus.md) |
+| **开发插件** | 将跨应用复用的能力封装为独立插件包，包含分端扩展、开放源码定制、Skills、测试与发布 | [何时开发插件](plugins/start/when-to-write.md)、[编写第一个插件](plugins/start/first-plugin.md)、[插件结构](plugins/start/plugin-structure.md) |
+| **开发门户**（企业版） | 在单应用内构建拥有独立布局、路由命名空间、权限总控与安装生命周期的业务门户 | [何时开发门户](portal/start/when-to-write.md)、[编写第一个门户](portal/start/first-portal.md)、[门户结构](portal/start/portal-structure.md) |
+| **框架与参考** | 进阶理解底层运行机制，或速查核心包、Token、HTTP API、配置项与 CLI 命令 | [启动生命周期](framework/startup-lifecycle.md)、[核心包与插件索引](reference/packages-and-plugins.md)、[服务 Token 索引](reference/service-tokens.md)、[HTTP API 规范](reference/http-api.md) |
 
 ## 下一步
 

@@ -1,133 +1,154 @@
 ---
 title: 审计日志
-metaDescription: 在 NocoBase 3 应用中集成 @nocobase/app-plugin-database-explorer 只读结构浏览，以及基于 @nocobase/audit 和企业版 @nocobase/app-plugin-audit 的业务审计日志。
-minimumEdition: enterprise
+metaDescription: "在 NocoBase 3 服务端通过社区版 @nocobase/audit（describeAudit、脱敏截断、背压保护、JSONL 文件传输与自定义驱动）和企业版 @nocobase/app-plugin-audit（数据库存储、risk: high 管理权限、作用域 API 密钥与私有磁盘异步 Excel 导出）记录与治理业务审计日志。"
 ---
 
-NocoBase 3 为应用开发与系统运维提供两项核心检查与追踪能力：
+NocoBase 3 的业务审计日志记录关键写操作与敏感管理动作的操作人、时间、受影响目标记录以及成功（`success`）、失败（`failure`）或被拒绝（`denied`）的结果。
 
-- **`@nocobase/app-plugin-database-explorer`**（社区版）：提供只读 HTTP 接口与类型化客户端，用于检查应用配置的数据库连接、逻辑 Collection、字段定义与物理表结构。
-- **`@nocobase/audit`** 与 **`@nocobase/app-plugin-audit`**（**企业版**）：记录业务操作的操作人、时间、受影响记录以及成功、失败或被拒绝的结果。基于本地 JSON Lines 文件的输出（`driver: file`）来自默认模板已内置的 `@nocobase/audit`；数据库持久化存储（`driver: database`）、**系统设置 › 审计日志** 管理页面、保留策略与 Excel 导出由企业版商业插件 `@nocobase/app-plugin-audit` 提供。
+管理员在 **系统设置 › 审计日志** 中查询记录、调整保留期与下载导出文件的操作指南，见 [审计日志](../../../manual/foundation/audit-logs.md)。
 
-关于管理员在 **系统设置 › 数据与文件 › 数据库** 和 **系统设置 › 审计日志** 中的操作指南，请参阅[数据库](../../../manual/foundation/database.md)和[审计日志](../../../manual/foundation/audit-logs.md)。
+## 社区版与企业版能力分工
 
-## 数据库浏览（`@nocobase/app-plugin-database-explorer`）
+| 包名 | 版本与策略 | 核心能力 |
+| --- | --- | --- |
+| `@nocobase/audit`（`.`、`./runtime`、`./locales`） | 社区版（默认 `server/app.ts` 装配 `AuditProvider`，`server/config/index.ts` 注册 `defineAuditConfig()`） | `describeAudit`、`auditRecordKey`、`auditServiceToken`、内置 `file` JSON Lines 轮转归档、两级脱敏截断、背压保护与自定义传输驱动扩展 |
+| `@nocobase/app-plugin-audit` | **企业版**（`edition: "enterprise"`，`pluginPolicy: "do-not-preinstall"`） | 数据库存储驱动（`driver: 'database'`）、`auditStoreToken` / `auditExportsToken`、8 个可弹出管理与查询接口、每日保留期清理调度、私有磁盘异步 Excel 导出与 `audit.storage` 集群检查 |
 
-### 注册与保护只读结构接口
+注意：`@nocobase/audit` 是独立核心库，不存在 `@nocobase/app-server/audit` 子路径。
 
-在 Authentication 与 Authorization 之后注册 `@nocobase/app-plugin-database-explorer/server` 和 `@nocobase/app-plugin-database-explorer/client`。插件仅提供 API 与客户端工具，不自带路由页面（默认模板已在应用中提供数据库浏览页）。
+## 记录业务审计事件（@nocobase/audit）
 
-页面与全部四个接口共享 `DATABASE_EXPLORER_ACCESS`（`page:database-explorer/access`）。系统管理员默认持有 `page:*/access`；为其他角色开放时授予 `{ resource: { type: 'page', id: 'database-explorer' }, actions: [{ action: 'access' }] }` 即可。
+### 使用 describeAudit 声明路由审计与目标解析
 
-| 查询内容 | 接口（`Cache-Control: private, no-store`） |
-| --- | --- |
-| 已配置数据库连接 | `GET /api/databaseExplorer/connections` |
-| 分页 Collection 列表（`pageSize` 1 至 500、不透明 `pageToken`、可选 `refresh=true`） | `GET /api/databaseExplorer/connections/:connection/collections` |
-| 逻辑 Collection 定义、字段与解析警告 | `GET /api/databaseExplorer/connections/:connection/collections/:collection` |
-| 物理列、索引、键与约束 | `GET /api/databaseExplorer/connections/:connection/collections/:collection/physicalSchema` |
-
-应用页面使用 `@nocobase/app-plugin-database-explorer/client` 导出的 `DatabaseExplorerClient`（`allCollections()` 自动翻页并在触达遍历上限时返回 `truncated`）；服务端可直接使用 `@nocobase/app-plugin-database-explorer/server` 导出的 `listConnections`、`listCollections`、`readCollection`、`readPhysicalCollection` 与 `DATABASE_EXPLORER_PAGE`。四个接口均可通过 `pnpm nocobase plugin eject database-explorer --list` 弹出定制（见[插件弹出与源码覆盖](../../plugins/delivery/source-customization.md)）。
-
-### 安全与只读边界
-
-- 连接摘要采用严格白名单（仅含名称、方言与管理模式），绝不返回密码、用户名、主机、端口、套接字路径、SQLite 文件路径或 TLS 凭据，切勿放宽该白名单。
-- 插件不提供任何写入接口，表结构修改应始终通过[迁移与种子数据](../database/migrations.md)完成。在托管连接上首次读取 Collection 时，数据库框架可能初始化内部 `__nocobase_collection_metadata` 元数据表，不会改动业务表与业务行。
-
-## 审计日志（`@nocobase/audit` 与企业版 `@nocobase/app-plugin-audit`）
-
-### 使用 `describeAudit` 记录业务操作
-
-在服务端业务路由中接入 `@nocobase/audit` 的 `describeAudit(...)`，并保留原有的认证、授权与输入校验中间件（见[HTTP 路由与 API](routes.md)）：
+在自定义 HTTP 路由上挂载 `describeAudit()` 中间件即可记录结构化 `AuditEvent`。`describeAudit` 既接受静态配置对象，也支持动态函数 `(ctx) => AuditRouteOptions`：
 
 ```ts
-import { describeAudit } from '@nocobase/audit';
+import { Hono } from 'hono';
+import { auditRecordKey, describeAudit } from '@nocobase/audit';
+import { defineApiRoutes } from '@nocobase/app-server/router';
 
-const auditProductUpdate = describeAudit({
-  action: 'products.update',
-  resource: 'products',
-  operationName: {
-    ns: 'my-app',
-    key: 'audit.products.update',
-    defaultValue: 'Update a product',
-  },
-  target: (context) => ({
-    collection: 'products',
-    key: context.req.param('id'),
-  }),
-  captureBody: false,
-});
-
-router.patch('/products/:id', auditProductUpdate, ...productUpdateHandlers);
+export default defineApiRoutes(() =>
+  new Hono().post(
+    '/orders/:id/refund',
+    describeAudit({
+      resource: 'orders',
+      action: 'refund',
+      operationName: 'Refund order',
+      operationNameI18n: { ns: 'orders', key: 'audit.refundOrder' },
+      resolveTargets: (c, result) => [
+        {
+          collection: 'orders',
+          key: auditRecordKey(c.req.param('id') ?? result.body?.data?.id),
+        },
+      ],
+      captureBody: false,
+    }),
+    async (c) => {
+      // 执行退款业务逻辑
+      return c.json({ data: { id: c.req.param('id'), status: 'refunded' } });
+    },
+  ),
+);
 ```
 
-- `target` 应仅返回受影响表名与记录主键（不返回整条业务记录）；新建场景中主键在写入后才生成时使用 `resolveTargets`。
-- 使用 `describeAudit(false)` 显式排除无需重复审计的路由（例如动态配置写入接口，配置存储本身会写不含明文值的审计记录）。
-- `operationName` 的翻译键需同时添加到 `client/locales/`（列表与详情页展示）和 `server/locales/`（服务端导出 Excel），`ns` 填写应用的 `package.json` `name`（插件路由填写插件包名）。
+- 新增类路由（创建前尚无记录 ID）可通过 `resolveTargets(c, result)` 从响应结果中提取目标主键。
+- 多语言操作名通过 `operationNameI18n: { ns, key }` 声明，并在 `server/locales/` 与 `client/locales/` 中维护对应译文。
+- 客户端真实 IP 解析遵循应用统一信任代理配置：`auth.advanced.ipAddress.trustedProxies` 与 `auth.advanced.ipAddress.ipAddressHeaders`。
 
-### 在 `config.yml` 中配置多目标与脱敏规则
+### 自动审计范围、认证失败标记与幂等重放跳过
 
-`audit.transports` 支持同时输出到多个目标：
+除了显式使用 `describeAudit()` 声明的路由，框架还会自动处理以下场景：
+
+- **自动覆盖范围**：由 Repository 自动生成的变更接口（`createOne`、`updateOne`、`deleteOne`，默认 `captureBody: false`）以及动态配置存储写入都会自动记入审计事件；普通只读查询不产生审计噪声。
+- **幂等重放跳过**：当请求命中幂等缓存返回 `Idempotency-Replayed: true` 时，审计中间件会自动跳过重复记录，避免一次业务动作出现多条审计日志。
+- **认证尝试专用标记**：登录或凭证校验路由可传入 `authenticationAttempt: true`。认证失败时结果记为 `outcome: 'failure'`（而非 `'denied'`），同时强制省略操作人身份细节与请求/响应快照，防止在审计记录中泄露口令或枚举信息。
+
+### 脱敏规则、载荷截断与背压上限
+
+审计通道内置严格的安全脱敏与稳定性护栏，防止审计写入拖慢主业务或泄露凭据：
+
+- **内置字符串清洗与自定义规则**：自动擦除 `Bearer` / `Basic` 令牌、JWT、URL 中的用户名密码、查询串、片段与 Webhook 令牌，并支持在配置中追加 `audit.redact` 规则。
+- **JSON 正文捕获边界**：仅当请求/响应为 JSON 内容类型且显式开启 `captureBody: true` 时才捕获快照；原始读取上限 `256 KiB`、快照上限 `16 KiB`、读取超时 `1` 秒、最大嵌套深度 `32` 层，超出时自动截断并标记 `$auditTruncated: true`。非必要场景请保持 `captureBody: false`。
+- **目标与角色上限**：单条事件最多记录 `64` 个 `targets` 与 `256` 个 `roles`。
+- **异步投递背压**：每个传输目标单次写入超时 `1` 秒、最大待写队列长度为 `64` 条；若下游存储阻塞导致队列溢出，超额事件会被丢弃并按每 `60` 秒节流输出告警日志，确保主业务接口不被审计存储拖垮。
+
+### 配置文件传输与自定义传输驱动
+
+社区版内置 `file` 传输驱动，在 `config/config.yaml` 中可叠加多个目标：
 
 ```yaml
 audit:
-  enabled: true
-  autoDetect: false
-  captureBody: false
-  retentionDays: 180
+  retentionDays: 180 # 全局默认 180 天（合法范围 7..3650，文件传输在启动时读取）
   transports:
-    history:
-      driver: database
-    localFile:
+    - name: localArchive
       driver: file
       options:
-        path: audit/events.jsonl
+        path: storage/audit/audit.jsonl
         maxFileSizeMB: 50
         retentionDays: 180
-  redact:
-    fields: [identityNumber, appSecret]
-    paths:
-      - payload.profile.mobile
-      - data.payload.profile.mobile
 ```
 
-- **`driver: database`**（企业版 `@nocobase/app-plugin-audit`）：写入应用默认数据库以支持界面查询、筛选和 Excel（`.xlsx`）导出。单个应用只配置一个数据库目标以避免重复入库。日志保留天数由 `audit.retentionDays`（`AUDIT_RETENTION_DAYS` 或动态配置）控制，不再读取旧 `auditSettings` 表。
-- **`driver: file`**（`@nocobase/audit` 内置，无需商业插件）：按 UTC 日期与文件体积轮转 JSON Lines 归档，独立配置 `maxFileSizeMB`（默认 `50`）与 `retentionDays`（默认 `180`）；多实例部署需使用独立输出目录或前缀。
-- **敏感数据脱敏**：捕获请求体与响应体时，内置规则会将密码、令牌替换为 `******`。仅对确实需要正文的路由开启 `captureBody: true`（需先移除全局 `captureBody: false`），并可叠加路由级 `redact: { fields, paths }` 与应用级 `audit.redact`。
+- **文件轮转与权限**：`file` 驱动按 UTC 日期与 `maxFileSizeMB`（默认 `50`）轮转，文件命名为 `<stem>.<YYYY-MM-DD>.<000000>.jsonl`，目录权限 `0o700`、文件权限 `0o600`。相对路径必须位于 `storage/` 目录内，禁止越出应用存储根路径。
+- **自定义驱动与操作人解析**：从 `@nocobase/audit` 解析 `auditServiceToken`，通过 `registerDriver(driver)` 接入外部 SIEM / 对象存储，或通过 `registerActorResolver(resolver)` 扩展自定义调用方身份解析。
 
-![审计详情中已对敏感字段做脱敏处理同时保留普通业务字段](https://static-docs.nocobase.com/v3/core/audit-logs/redacted-detail.png)
+## 企业版数据库审计与导出（@nocobase/app-plugin-audit）
 
-### 权限、导出与弹出定制（企业版 `@nocobase/app-plugin-audit`）
+### 启用 database 驱动、保留期与定时清理
 
-确认具备企业版授权后，安装注册 `@nocobase/app-plugin-audit/client` 与 `@nocobase/app-plugin-audit/server` 并执行迁移，即可启用 **系统设置 › 审计日志**：
+需要在线检索、筛选、动态调整保留期以及 Excel 导出时，启用企业版商业插件 **`@nocobase/app-plugin-audit`**（`edition: "enterprise"`，`pluginPolicy: "do-not-preinstall"`）。
 
-![审计日志列表展示筛选条件、受影响对象与操作结果](https://static-docs.nocobase.com/v3/core/audit-logs/list.png)
+在 `server/plugins.ts` 中注册插件，并在 `config/config.yaml` 中添加 `driver: database`（可与 `driver: file` 并行双写）：
 
-![审计日志详情展示操作者、受影响记录、结果与请求 ID](https://static-docs.nocobase.com/v3/core/audit-logs/detail.png)
+```ts
+// server/plugins.ts
+import auditPlugin from '@nocobase/app-plugin-audit/server';
 
-- **权限控制**：页面权限为 `pageAccess('settings.auditLogs')`，操作权限为 `actionAccess('audit.logs', 'read' | 'manage' | 'export')`。其中 `manage`（保留期配置）为仅限人工会话（`humanOnly`），拒绝 API 密钥，保存保留期必须携带非空配置 `revision`。导出文件仅限发起人下载（链接 24 小时有效，Excel 不含请求和响应正文）。
-- **弹出页面与接口**：运行 `pnpm nocobase plugin eject audit --list` 可弹出 `auditLogs`、`auditLogsList`、`auditLogDetail`、`auditLogsSettings`、`auditExportDownload` 及 8 个 `/api/audit*` 路由单元，基于 `@nocobase/app-plugin-audit/client/page-kit` 与 `@nocobase/app-plugin-audit/server/route-kit` 定制（扩展筛选 Schema 时使用 `safeExtend()` 保留日期范围校验）。
-
-## 使用场景与 Coding Agent 提示词
-
-### 示例：接入商品操作审计脱敏并校验只读数据库浏览
-
-```text
-1. 检查 @nocobase/app-plugin-database-explorer 已注册在 Authentication 与
-   Authorization 之后，确认使用 DatabaseExplorerClient 的页面复用
-   DATABASE_EXPLORER_ACCESS、正确处理 pageToken 与 truncated 标记，且不暴露
-   连接凭据或任何写入操作。
-2. 使用 @nocobase/audit 的 describeAudit 为商品创建、修改、删除路由补齐审计声明
-   （创建路由使用 resolveTargets，敏感字段配置脱敏），并在 client/locales/ 与
-   server/locales/ 中补齐多语言 operationName。在 config.yml 中配置
-   audit.transports（若已授权注册企业版 @nocobase/app-plugin-audit 则启用
-   driver: database，并按需叠加 driver: file），非必要不开启 captureBody。
-请验证普通用户访问两项能力返回 403、脱敏详情生效以及多语言操作名切换一致。
+export default [
+  // ...其他插件
+  auditPlugin,
+];
 ```
 
-## 开发约束与验证
+```yaml
+audit:
+  retentionDays: 180
+  transports:
+    - name: primaryDb
+      driver: database
+    - name: localArchive
+      driver: file
+      options:
+        path: storage/audit/audit.jsonl
+```
 
-- **严守数据库浏览的只读与脱敏原则**：分别测试无权限（`403 DATABASE_EXPLORER_FORBIDDEN`）、连接不可用（`503`）、表不存在（`404`）和跨页翻页。
-- **避免重复审计与记录敏感凭据**：不要记录普通查询或密码/密钥原文，测试成功、失败和被拒绝三类结果均能按预期记录。
-- **区分文件审计与企业版数据库审计**：明确当前应用仅使用内置 `@nocobase/audit` 文件输出还是完整企业版 `@nocobase/app-plugin-audit`；若有弹出单元，执行 `pnpm nocobase plugin eject --check` 确认注册一致。
+- **`database` 驱动禁止传入 `options`**：如果给 `driver: database` 配置了任何 `options` 字段，启动时会直接报错拒绝。
+- **每日定时清理**：插件注册 UTC `0 3 * * *` 周期调度任务，自动清理超过保留期的数据库审计行与过期导出文件。
+- **服务令牌**：`@nocobase/app-plugin-audit/server/tokens` 导出 `auditStoreToken` 与 `auditExportsToken` 供内部扩展或弹出路由使用。
 
-相关文档：[数据库引擎](../database/repositories.md)、[迁移与种子数据](../database/migrations.md)、[HTTP 路由与 API](routes.md)、[动态配置、外观与多语言](../configuration.md)、[管理插件](../../plugins/delivery/build-and-publish.md)、[持续开发应用](../../../getting-started/develop-your-first-app.md#调整功能并继续迭代)、[测试与验收检查](../testing.md)。
+### 管理接口、risk: high 权限与作用域 API 密钥
+
+插件注册页面权限 `pageAccess('settings.auditLogs')` 以及设置面资源 `audit.logs`（`surface: 'settings'`）下的三个动作：`read`、`export`（`risk: 'sensitive'`）与 **`manage`（`risk: 'high'`）**。
+
+全部 8 个服务端接口均可通过 `pnpm nocobase plugin eject audit` 弹出定制，统一返回 `Cache-Control: private, no-store`，并使用 `authenticationToken.required({ scopedKeys: true })`：
+
+| 权限动作 | 接口 | 说明 |
+| --- | --- | --- |
+| `audit.logs/read` | `GET /api/audit/logs`、`GET /api/audit/logs/:id`、`GET /api/audit/filterOptions` | 分页窗口受限于 `page × pageSize <= 10_000`（`AUDIT_LIST_WINDOW`），`pageSize` 范围 `1..100`（默认 `20`） |
+| `audit.logs/manage`（`risk: 'high'`） | `GET /api/audit/settings`、`PATCH /api/audit/settings` | 两个接口均要求 `manage` 权限且启用 `credentialRouteSecurity`；`PATCH` 支持修改 `retentionDays` 或传 `restore: true` 恢复默认，必须携带当前 `revision`（版本冲突返回 `409 CONFIG_REVISION_CONFLICT`） |
+| `audit.logs/export`（`risk: 'sensitive'`） | `POST /api/audit/exports`、`GET /api/audit/exports/:id/meta`、`GET /api/audit/exports/:id` | 发起异步导出任务、检查就绪状态与下载文件 |
+
+> **API 密钥与 Agent 权限边界**：运行期 `audit.logs/manage` 标记为 `risk: 'high'`（并非 `humanOnly`）。显式勾选了 `audit.logs/manage` 的作用域 API 密钥及「与我相同」个人密钥均可调用设置接口；跟随调用方权限的 Agent 默认排除所有 `risk: 'high'` 动作。
+
+### 私有磁盘异步 Excel 导出与集群就绪检查
+
+- **异步导出流程**：`POST /api/audit/exports` 受限流保护，提交后立即返回 HTTP `202` 并交由 [后台任务](jobs.md) 异步生成 `.xlsx` 文件（导出内容**不包含**原始请求/响应快照），完成后通过站内收件箱通知发起人。导出文件有效期 `24` 小时，且仅发起者本人可查询元信息与下载。
+- **强制私有磁盘**：导出目标必须是 `@nocobase/drive` 中未配置公开 `url` 的**私有磁盘**；在多实例集群中应指向共享对象存储（S3 / OSS），插件内置的 `audit.storage` 集群就绪检查会在检测到多实例使用本地磁盘时发出告警。
+
+## 验证与测试
+
+验证审计能力时，建议围绕以下四点编写测试：
+
+1. 验证成功、失败（`5xx` / 业务抛错）与被拒绝（`403`）三类请求均正确记录对应 `outcome`，且带 `Idempotency-Replayed: true` 的重放请求不产生重复审计。
+2. 验证未授权用户访问审计查询、设置与导出接口均返回 `403`，且 `PATCH /api/audit/settings` 在 `revision` 过期时返回 `409 CONFIG_REVISION_CONFLICT`。
+3. 核验自定义 `redact` 与内置清洗生效，确认密钥、Authorization 令牌与 `authenticationAttempt` 请求体均未落盘。
+4. 若弹出过企业版审计单元，执行 `pnpm nocobase plugin eject --check` 确认覆盖注册一致。

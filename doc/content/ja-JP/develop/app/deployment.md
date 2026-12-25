@@ -1,343 +1,152 @@
 ---
 title: デプロイ
-metaDescription: "@nocobase/app-plugin-cluster-readiness、Redis バックエンド、RabbitMQ メッセージブローカー、@nocobase/app-plugin-snowflake-worker を使って NocoBase 3 アプリをステートレスなマルチインスタンス構成へ適応させる手順を解説します。"
+metaDescription: "NocoBase 3 の本番ランタイム契約（standalone/embedded 二重エントリ、ヘルスチェック、グレースフルシャットダウン、HTML 注入、PM2 の注意点）、Enterprise ステートレスクラスタ、マルチアプリホスティングを体系解説。"
 ---
 
-ロードバランサー配下で同じ NocoBase 3 アプリを複数インスタンス稼働させるには、スケールアウト前に各レプリカをステートレス化し、プロセスローカルなバックエンドを共有サービスへ切り替える必要があります。このガイドでは、アプリのコード適応、Enterprise プラグイン登録、設定契約、インスタンス間検証を扱います。PM2 クラスター、Docker Compose、Kubernetes、リバースプロキシの運用手順については、[クラスターデプロイ](../../manual/operations/cluster/overview.md)と[デプロイ](../../manual/operations/deployment/overview.md)を参照してください。
+本ページでは開発者・アーキテクト向けに、NocoBase 3 の本番ランタイム契約（Community 版の単一インスタンス運用）、Enterprise 版ステートレス・マルチインスタンスクラスタへの移行、および OSS / Enterprise のマルチアプリホスティング基盤を解説します。インフラ構築、リバースプロキシ、Docker Compose、PM2、Kubernetes の運用手順は [デプロイ概要](../../manual/operations/deployment/overview.md) および [クラスタデプロイ](../../manual/operations/cluster/overview.md) を参照してください。
 
-## ステートレスなランタイム制約
+## 本番ランタイムと単一インスタンスデプロイ契約
 
-`package.json` の一覧だけで変更範囲を決めず、`server/plugins.ts`、`server/config/`、本番設定、業務コードおよびプラグインが実際に呼び出すサービスをすべて確認してください（たとえば、認証は Caching を、通知、メール、Scheduler、ナレッジ索引は Jobs を、アプリ内通知と進捗表示は Realtime を、トランザクション内イベント発行は Message Broker と Concurrency を利用します）。
+`pnpm build` が生成する `dist/` は、単独プロセス実行とホスト組み込み実行の双方を統一されたランタイム契約でサポートします。
 
-### 共有インフラと単一責務の境界
+### standalone / embedded 二重エントリとヘルスチェック
 
-すべてのレプリカは同一の互換ビルドを実行し、次のステートレス制約を満たす必要があります。
+`dist/package.json` の `exports` は `.` と `./embedded` を `dist/server/embedded.js` に、`./standalone` を `dist/server/standalone.js` に公開します。
 
-- **業務データベース**：すべてのインスタンスを同一のサーバーデータベースとスキーマに接続します。単一インスタンスの SQLite ファイルを複数コンテナーやプロセスに複製してはいけません。ビルド前にサーバーデータベースへ移行し、対応ドライバーを導入してください（[データベース設定と互換性](database/connections-and-dialects.md)を参照）。本番では管理対象接続の自動マイグレーションとシードを無効化し、リリースごとに 1 回だけ適用して起動時の競合を防ぎます。
-
-```yaml
-database:
-  connections:
-    main:
-      migrations:
-        autoRun: false
-      seeds:
-        autoRun: false
-```
-
-- **共有ファイルストレージ**：インスタンス A でアップロードしたファイルを、インスタンス B やバックグラウンドワーカーからも読み取れる必要があります。オブジェクトストレージまたは共有ファイルシステムを用意し、すべてのファイルコレクションが明示選択しているディスクを確認してください。既定ディスクを変えても既存ファイルは移動せず、明示指定も上書きされません。各インスタンスの `APP_STORAGE_DIR` はローカルの一時領域としてのみ扱います。
-- **実行時設定ストアと共有シークレット**：全レプリカで同一の `secrets.keys`、認証およびセッション用鍵、`APP_PUBLIC_ORIGIN`、`APP_BASE_PATH` を共有します。実行時設定ストア（`config.store.type`）を使う場合は、SQLite ではなく共有サーバーデータベースに配置し、ノード間でデプロイ設定層と環境変数層を一致させて設定リビジョンの乖離を防ぎます。
-- **セッション**：アプリが `@nocobase/session` を直接使っている場合は、`session.default` を共有ストレージへ切り替えます。これは認証プラグインが Caching 経由で扱う状態とは別設定であり、Redis Caching を有効にしても自動では変わりません。
-- **環境分離**：同一アプリの全レプリカでは Redis の名前空間、キャッシュ `keyPrefix`、RabbitMQ の vhost を統一し、テスト、ステージング、本番の各環境では必ず別値にします。スティッキーセッションは、共有キャッシュ、ロック、キュー、リアルタイムブローカーの代わりにはなりません。
-
-### プロセスローカルと分散機能の対照
-
-| 機能 | 主な利用元 | 複数インスタンスでローカル実装のままにした場合 |
+| エントリ | エクスポートと起動条件 | 用途 |
 | --- | --- | --- |
-| **Caching** | クエリーキャッシュ、認証状態、回数およびレートカウンター | インスタンス A の書き込みや無効化が B に見えず、ログインや制限が不整合になる |
-| **Concurrency** | 共有リソースの排他ロック、Message Broker のトランザクション送信リレー | ローカルロックは自プロセス内しか保護せず、複数インスタンスが同時に同一リソースを更新する |
-| **Jobs** | 通知送信、文書処理、メール同期、スケジュール実行 | 未処理ジョブが単一プロセスに留まり、同じスケジュールが各レプリカで重複発火する |
-| **Queue** | 遅延実行、優先度制御、共有レート制限 | メッセージ、重複排除、`rateLimit` カウンターがインスタンス間で共有されない |
-| **Realtime** | アプリ内通知、タスク進捗、一覧のリアルタイム更新 | 発行したインスタンスに接続しているブラウザーにしかイベントが届かない |
-| **Message Broker** | トランザクション後の業務イベント発行、外部システム連携 | 既定の `inMemory` は同一プロセス内のみ配信され、他インスタンスへ届かずプロセス終了で消失する |
-| **ID Generator（Snowflake）** | 数値主キー ID | 複数インスタンスが同じ `workerId` を使うと重複 ID を生成し、書き込み衝突が起きる |
+| `dist/server/standalone.js` | `server/standalone.ts`（`defineStandaloneServer()`）由来。`if (import.meta.main)` が真の場合のみ `startServer()` を実行 | `node dist/server/standalone.js` 直接実行、Docker コンテナ、PM2 |
+| `dist/server/embedded.js` | 自前でポートを開かず `createServer(scope)` を公開 | `@nocobase/app-host` によるオンデマンド起動とルーティング |
 
-`scheduler.jobs`、`notification.jobs`、`mail.jobs`、`knowledge.jobs`、業務コードで名前指定されたキャッシュ、キュー、排他バックエンド、`server/config/message-broker.ts` での明示バインディングも必ず確認してください。`*.default` の変更だけでは明示指定は上書きされません。
+組み込みヘルスチェック `GET <APP_BASE_PATH>/api/healthz` の契約は次のとおりです。
 
-## クラスター準備状況の診断
+- 認証不要、レート制限および通常の `info` リクエストログから除外されます。
+- `{ data: ... }` で包まずフラットな JSON を返します。
 
-### cluster-readiness で実効設定を確認する
-
-`@nocobase/app-plugin-cluster-readiness`（`@nocobase/app-template-enterprise` に事前登録済み）は、読み取り専用の診断ページ **System settings › System › Cluster readiness**（`/settings/distributed`、`pageAccess('settings.distributed')`）と、そのバックエンド API `GET /api/distributed/status`（`actionAccess('cluster.readiness', 'read')`、同権限を持つ API キーでも呼び出し可能）を提供します。
-
-Enterprise アプリに手動登録する場合は、サーバー側とクライアント側の両方を登録します。
-
-```ts
-// server/plugins.ts（Authentication、Authorization、および利用時は File と Concurrency の後ろ）
-clusterReadiness;
-
-// client/plugins.ts
-clusterReadiness();
-```
-
-`GET /api/distributed/status` は閉じたスキーマで診断結果を返します（接続先ホスト、ユーザー名、パスワード、トークンなどの機密情報は一切含みません）。
-
-- **`services`**：Caching、Concurrency、Jobs、Queue、Realtime、および利用時の Message Broker について、既定と名前付きバックエンド、アダプターが宣言する共有区分（`sharing: 'shared' | 'local'`）、アダプター登録有無を報告します。
-- **`configSync`**：実行時設定ストアの種類と共有性、変更通知アダプターの状態、ストアリビジョン、オンラインノード数、デプロイ層や環境変数層の乖離有無を報告します。
-- **`idGeneration`**：`idGeneratorImplementationToken` による `auto` モードか、現在の `workerId` による `manual` モードかを報告します。
-- **`checks`**：データベース方言（SQLite を検出）、ローカルファイルディスク、ローカル共有サービス、手動 `workerId`、`secrets.keys` や `app.publicOrigin` の不足、設定同期の乖離について、`required`、`recommended`、`ok` の判定とコピー可能な `config.yml` 断片を提示します。
-
-`@nocobase/app-plugin-cluster-readiness` を登録しても Redis アダプターはインストールされず、アプリが分散化されるわけでもありません。また `GET /api/distributed/status` は応答した 1 インスタンスの状態だけを示すため、設定の事前確認に使い、実際の 2 インスタンス検証の代わりにはしないでください。
-
-### 診断ページを拡張または引き継ぐ
-
-独自のサーバープラグインは、`boot()` で `@nocobase/app-plugin-cluster-readiness/server` の `distributedStatusToken` を解決し、独自チェックや安全な拡張データを追加できます。
-
-```ts
-import { distributedStatusToken } from '@nocobase/app-plugin-cluster-readiness/server';
-
-if (container.has(distributedStatusToken)) {
-  const status = container.resolve(distributedStatusToken);
-  status.addCheck({
-    id: 'acme.workers',
-    run: () => [
-      { id: 'acme.workers', level: 'ok', title: 'Workers', detail: '2 running' },
-    ],
-  });
-  status.addData('acme', {
-    fields: { workers: 'number', nodes: [{ name: 'string' }] },
-    read: () => workerPool.stats(),
-  });
+```json
+{
+  "ok": true,
+  "app": { "name": "my-app", "basePath": "/main" },
+  "basePath": "/main"
 }
 ```
 
-クライアント側では `@nocobase/app-plugin-cluster-readiness/client` の `distributedStatusSlotsToken` を使って `overview`、`services`、`idGeneration`、`checklist` スロットにブロックを登録できます（`@nocobase/app-plugin-snowflake-worker` の稼働インスタンス表もこの仕組みを使います）。`pnpm nocobase plugin eject cluster-readiness distributedStatus distributedGetStatus` でページと API ルートをアプリ側へ引き継ぐこともできます（[プラグイン管理](../plugins/delivery/build-and-publish.md)を参照）。
+### グレースフルシャットダウン、起動時シグナル保護、復元ロック
 
-## Enterprise 分散バックエンドプラグイン
+- **タイムアウト予算**：既定で HTTP ドレイン `30_000` ms、強制終了フォールバック `35_000` ms、リクエストタイムアウト `600_000` ms が設定され、`APP_SHUTDOWN_TIMEOUT_MS` で停止予算を制御します。
+- **起動時シグナル保護（`watchStartupShutdownSignals`）**：マイグレーションやシード実行中など起動完了前に `SIGINT` / `SIGTERM` を受けた場合も安全に DB ロックと接続を解放してから終了します。起動失敗時に即終了させたい場合は `NOCOBASE_STRICT_STARTUP=true` を設定します。
+- **バックアップ復元ロック**：バックアップ・復元処理は `storage/.nocobase-backup/application.sqlite` に共有ロックを保持します。復元中にサーバーを起動すると不整合を防ぐため `RESTORE_IN_PROGRESS` で拒否されます。
 
-### 必要な商用プラグインをインストールして登録する
+### ランタイム HTML 注入、環境変数、PM2 起動の落とし穴
 
-依存関係とプラグイン登録の変更は必ず**アプリのソースリポジトリ**で行い、その後に再ビルドします。本番コンテナーやリリースディレクトリ内に直接プラグインをインストールしないでください。商用レジストリーの認証を設定したうえで（[開発者概要](../index.md)を参照）、調査で必要と判断したプラグインだけを登録します。
+SPA の HTML 応答時、`runtime-html.ts` が `./` 相対パスを `publicBasePath` へ書き換え、動的な `client.app` ブランド情報（`title`、`favicon`、`APP_PUBLIC_ORIGIN` と組み合わせた `og:image`）、`<html lang>`、`<script id="nocobase-runtime-config">` を注入します。
 
-| 機能 | Enterprise プラグイン | 登録エントリー |
-| --- | --- | --- |
-| クラスター準備状況診断 | `@nocobase/app-plugin-cluster-readiness` | Server、Client |
-| Caching（Redis） | `@nocobase/app-plugin-caching-redis` | Server |
-| Concurrency（Redis） | `@nocobase/app-plugin-concurrency-redis` | Server |
-| Jobs（Redis） | `@nocobase/app-plugin-jobs-redis` | Server |
-| Queue（Redis） | `@nocobase/app-plugin-queue-redis` | Server |
-| Realtime（Redis） | `@nocobase/app-plugin-realtime-redis` | Server |
-| Message Broker（RabbitMQ） | `@nocobase/app-plugin-message-broker-rabbitmq` | Server |
-| Snowflake ワーカー ID 自動割り当て | `@nocobase/app-plugin-snowflake-worker` | Server、CLI、Client（任意の診断ページ表示） |
+主な本番環境変数は次のとおりです（階層ルールは [設定](configuration.md) を参照）。
 
-登録前に、アプリの peer 依存に適合するバージョンを確認します。
-
-```bash
-pnpm view @nocobase/app-plugin-jobs-redis versions --json
-pnpm view '@nocobase/app-plugin-jobs-redis@<compatible-version>' peerDependencies --json
-pnpm nocobase plugin register @nocobase/app-plugin-jobs-redis --version '<compatible-version>'
-pnpm nocobase skills sync
-```
-
-商用バックエンドを登録する際は、既存のオープンソース構成を維持します。
-
-- `server/app.ts` にある Caching、Jobs、Queue、Message Broker、ID Generator のサービスプロバイダーをそのまま残します。
-- オープンソースの `@nocobase/app-plugin-concurrency` を残し、そのあとに `@nocobase/app-plugin-concurrency-redis` を登録します。
-- トランザクション送信（outbox）と受信重複排除（inbox）を担う `@nocobase/app-plugin-message-broker` を残し、`@nocobase/app-plugin-message-broker-rabbitmq` を併用します。
-- `server/plugins.ts` では商用バックエンドプラグインを利用元の業務プラグインより前に配置します。特に `@nocobase/app-plugin-caching-redis` は起動時にキャッシュへアクセスする認証プラグイン等より前に置いてください。
-- **登録だけではメモリー設定が Redis や RabbitMQ に切り替わりません。** 下のセクションを本番 `config.yml` にマージしてください（環境変数での機密値渡しは[設定リファレンス](../reference/configuration.md)を参照）。
-
-### Redis で Caching、Concurrency、Jobs、Queue、Realtime を構成する
-
-下の設定例の `redis.internal:6379` は全レプリカから到達可能なアドレスに置き換えてください（コンテナー内の `127.0.0.1` は自コンテナーを指します）。Jobs と Queue 用の Redis では永続化を有効にし、`maxmemory-policy noeviction` を設定して未処理タスクの追い出しを防ぎます。
-
-**Caching（`@nocobase/app-plugin-caching-redis`）** — `providers` と `driver` を使います（`maxSize` などのメモリー専用設定を引き継がないよう、既存の `memory` を書き換えず `shared` を追加します）。
-
-```yaml
-caching:
-  default: shared
-  providers:
-    shared:
-      driver: redis
-      connection:
-        host: redis.internal
-        port: 6379
-        db: 0
-      keyPrefix: my-app-production
-      defaultTtl: 5m
-      connectTimeoutMs: 2000
-      commandTimeoutMs: 5000
-      shutdownTimeoutMs: 30000
-```
-
-Redis Caching は JSON を保存するため、`Date`、`Buffer`、クラスインスタンスをキャッシュしていたコードは明示的にシリアライズして読み取り時に型を復元する必要があります。共有キャッシュは分散ロックではないため、インスタンス間の排他制御には Concurrency を使います。
-
-**Concurrency（`@nocobase/app-plugin-concurrency-redis`）** — `backends` と `adapter` を使います。
-
-```yaml
-concurrency:
-  default: shared
-  backends:
-    shared:
-      adapter: redis
-      namespace: my-app-production
-      ttl: 10000
-      connection:
-        host: redis.internal
-        port: 6379
-        db: 0
-        connectTimeout: 1000
-        commandTimeout: 1000
-```
-
-`ttl`（ミリ秒）はプラグインが自動延長するロックリース期間であり、処理の強制タイムアウトではありません。重要な書き込みには引き続きデータベース制約、トランザクション、冪等性が必要です。
-
-**Jobs（`@nocobase/app-plugin-jobs-redis`）** — 単発ジョブとスケジュールタスクをレプリカ間で協調実行します。
-
-```yaml
-jobs:
-  default: shared
-  backends:
-    shared:
-      adapter: redis
-      namespace: my-app-production
-      connection:
-        host: redis.internal
-        port: 6379
-        db: 0
-      concurrency: 2
-      attempts: 1
-```
-
-`concurrency` はインスタンスごとの実行器単位です。オープンソースの Scheduler プラグインはそのまま維持し（Scheduler 用の Jobs では `attempts: 1` を保持）、`scheduler.jobs`、`notification.jobs`、`mail.jobs`、`knowledge.jobs` に `memory` の明示指定がないか確認してください。
-
-**Queue（`@nocobase/app-plugin-queue-redis`）** — Jobs とは独立しており、遅延実行、優先度、共有レート制限に使います。
-
-```yaml
-queue:
-  default: shared
-  backends:
-    shared:
-      adapter: redis
-      namespace: my-app-production
-      connection:
-        host: redis.internal
-        port: 6379
-        db: 0
-      concurrency: 2
-      attempts: 3
-      backoff:
-        type: exponential
-        delay: 1000
-```
-
-複数レプリカが同じ共有キューから競合消費し、`rateLimit` は全インスタンス共通で効きます。ローカル保存から Redis への切り替えで既存のメモリーファイルは自動移行されないため、事前に未処理作業を消化してください。
-
-**Realtime（`@nocobase/app-plugin-realtime-redis`）** — クライアントの購読コードを変えずにレプリカ間でイベントを中継します。
-
-```yaml
-realtime:
-  namespace: my-app-production
-  broker:
-    adapter: redis
-    setupTimeoutMs: 5000
-    connection:
-      host: redis.internal
-      port: 6379
-      db: 0
-```
-
-`server/config/realtime.ts` が `@nocobase/app-server/realtime` の `defineRealtimeConfig()` をエクスポートし、`server/config/index.ts` に登録されていることを確認してください。Redis Pub/Sub は `db` 番号でチャンネルを分離しないため、環境ごとに異なる `realtime.namespace` を必ず設定します。Realtime はオフライン再送ではないため、再接続時は認可済み API で最新状態を読み直してください。
-
-### RabbitMQ で Message Broker を構成する
-
-業務コードが論理パブリッシャー名やサブスクリプション名でドメインイベントを発行したり外部システムと連携したりする場合は、`@nocobase/app-plugin-message-broker` のバックエンドを `inMemory` から `@nocobase/app-plugin-message-broker-rabbitmq` へ切り替えます。
-
-```yaml
-messageBroker:
-  default: rabbitmq
-  backends:
-    rabbitmq:
-      adapter: rabbitmq
-      connection:
-        host: rabbitmq.internal
-        port: 5671
-        vhost: my-app-production
-        username: my-app
-        password: <RabbitMQ password>
-        tls: true
-      publishers:
-        orders:
-          exchange: orders.events
-          routingKey: order.created
-      subscriptions:
-        erpOrders:
-          queue: orders.erp
-          concurrency: 4
-          maxAttempts: 3
-          retryDelay: 30000
-          retry:
-            exchange: orders.retry
-            routingKey: erp
-            queue: orders.erp.retry
-          deadLetter:
-            exchange: orders.dead
-            routingKey: erp
-            queue: orders.erp.dead
-```
-
-RabbitMQ Message Broker の主なアーキテクチャ要件は次のとおりです。
-
-- **トポロジーの事前作成**：アプリは起動時に設定済みエクスチェンジとキューの存在を検査（欠落時は起動失敗）しますが、エクスチェンジ、キュー、バインディング、デッドレター設定を自動作成しません。RabbitMQ 側で事前に作成し、対象 vhost のアカウントへエクスチェンジへの `write` とキューへの `read` 権限を付与してください。
-- **トランザクション送信には Redis Concurrency が必須**：トランザクション内で発行されたメッセージは業務データと共に永続化され、コミット後に Concurrency ロックの下で単一インスタンスが送信します。マルチインスタンス環境では `@nocobase/app-plugin-concurrency-redis` を設定しないと重複送信が起きます。
-- **少なくとも 1 回の配信と冪等性**：発行時に安定した `messageId` を設定し、データベース書き込みを伴うサブスクリプションには `inbox: true` を設定して同一トランザクション内で重複を除外します。外部 API 呼び出しやメール送信などは別途重複防止を実装してください。RabbitMQ の `consumer_timeout`（通常既定 30 分）を超える長時間処理は Jobs へ移します。
-
-### 分散 Snowflake ワーカー ID 割り当て
-
-Snowflake は各プロセス内で 5 ビットの `workerId`（`0` から `31`）を使って数値 ID をローカル生成します。PM2 のプロセス番号やコンテナー名は自動で `workerId` になりません。
-
-`@nocobase/app-plugin-snowflake-worker` で自動割り当てを有効にする手順は次のとおりです。
-
-1. プラグインの Server、CLI、Client エントリーを登録します（`server/app.ts` の `IdGeneratorProvider` と `server/config/index.ts` の `snowflake` 登録は維持します）。
-2. `server/config/snowflake.ts` を次の内容へ**置き換えます**。
-
-```ts
-// server/config/snowflake.ts
-import { defineSnowflakeWorkerConfig } from '@nocobase/app-plugin-snowflake-worker/config';
-
-export default defineSnowflakeWorkerConfig();
-```
-
-3. `config.yml` で `mode: auto` を有効にします。
-
-```yaml
-snowflake:
-  mode: auto
-  releasePolicy:
-    strategy: manual
-```
-
-運用および設計上の注意点：
-
-- **共有サーバーデータベース**：`mode: auto` は独立した協調接続プールと 30 秒ハートビートを用いて、既定のサーバーデータベース上で一意の `workerId` を割り当てます。SQLite は自動割り当て非対応のため、警告を出して手動モードへフォールバックします。
-- **スロット容量**：全 32 枠（`0`〜`31`）を、稼働中レプリカ、ローリング更新中の終了待ち旧レプリカ、ID 生成を伴う CLI コマンドプロセスで共有します。
-- **確認と解放**：正常終了時は即座に返却されます。既定の `manual` ポリシーでは異常終了で残った割り当ては自動解放されません。全ノードで NTP 時刻同期を保ち、旧プロセスの恒久停止を確認したうえで CLI から解放します。
-
-```bash
-pnpm nocobase snowflake-worker list --json
-pnpm nocobase snowflake-worker inspect <worker-id> --json
-# 既定はプレビューのみ。対象プロセスの恒久停止を確認してから --apply を付けて実行：
-pnpm nocobase snowflake-worker release <worker-id> \
-  --expect-owner '<owner>' --confirmed-stopped --reason '<reason>' --apply
-```
-
-`@nocobase/app-plugin-cluster-readiness` と併用し `@nocobase/app-plugin-snowflake-worker` のクライアントエントリーを登録すると、**System settings › System › Cluster readiness** の **ID generation** 下に稼働インスタンス表が追加されます（`/api/snowflakeWorker/workers` API も利用可能）。UI や API からの強制解放には、人専用の個別権限 `actionAccess('snowflakeWorker', 'release')` と `Idempotency-Key` ヘッダーが必要です。
-
-## エージェントによる事前調査とインスタンス間検証
-
-### エージェントで改造対象を棚卸しする
-
-ファイルの変更やスケールアウトの前に、同期済みの `nocobase-app-plugin-cluster-readiness` スキルを使ってリポジトリを調査できます。
-
-```text
-このアプリを、1 つの公開 URL の背後で動くステートレスな複数インスタンス構成に適応させたいです。
-package.json、server/plugins.ts、server/config/、有効なプラグイン、ファイルコレクション、業務サービスを調査してください。
-共有インフラへの切り替えが必要なローカル機能（Caching、Concurrency、Jobs、Queue、Realtime、Message Broker、セッション、ファイルストレージ、実行時設定ストア、Snowflake ID）と、必要な Enterprise プラグインおよび設定変更を一覧にしてください。まだファイルは変更しないでください。
-```
-
-### 本番スケール前のインスタンス間検証チェックリスト
-
-単一インスタンスの `config check`、`/api/healthz`、`/api/distributed/status` が成功しても、インスタンス間連携の証明にはなりません。本番スケール前に、分離した共有インフラへ接続した 2 つの実インスタンスで次を検証してください。
-
-| 機能 | インスタンス間検証で確認すること |
+| 環境変数 | 既定値と役割 |
 | --- | --- |
-| **認証とセッション** | インスタンス A でサインイン後、B へのリクエストが再ログインなしで通り、サインアウト後は両インスタンスでセッションが無効化されること |
-| **Caching** | インスタンス A で書き込んだ、または無効化した共有キャッシュキーが B から同じ結果として見えること |
-| **Concurrency** | 同一ロックで保護されたリクエストを A と B に同時送信し、排他制御が機能すること |
-| **Jobs と Queue** | A で投入した作業を B が処理でき、スケジュールタスクがレプリカ数ではなくトリガーごとに 1 回だけ実行されること |
-| **Realtime** | B に接続したブラウザー WebSocket が A で発行した認可済みイベントを受信し、切断後の再接続で最新状態を復元できること |
-| **Message Broker** | A のコミット済みトランザクションから発行したメッセージが RabbitMQ 経由で単一消費され、ロールバック時は送信されず、同一 `messageId` の再送が `inbox: true` で重複排除され、失敗時にリトライとデッドレターへ進むこと |
-| **Snowflake** | `mode: auto` で A と B が異なる `workerId` を取得し、並列作成で ID 衝突が起きないこと |
-| **ファイルストレージ** | A でアップロードしたファイルを B から認可チェック付きでダウンロードでき、バックグラウンドワーカーも添付ファイルを読めること |
+| `APP_BASE_PATH` | 公開マウントパスプレフィックス（`/` や `/main` など） |
+| `APP_CONFIG_FILE` | 本番設定 YAML のパス（例：`/app/config.yml`） |
+| `APP_STORAGE_DIR` | ローカル作業・ストレージディレクトリ（クラスタではノードローカル一時領域扱い） |
+| `APP_PUBLIC_ORIGIN` | 外部公開オリジン（`https://app.example.com`）。認証コールバック、Origin 検証、絶対 URL 生成に使用 |
+| `APP_SERVER_HOST` / `APP_SERVER_PORT` | 待受ホスト・ポート（ランタイム既定 `127.0.0.1:13000`、Dockerfile は `0.0.0.0:13000`） |
+| `APP_SHUTDOWN_TIMEOUT_MS` | グレースフルシャットダウン予算（ミリ秒） |
+| `DB_*` / `SESSION_SECRET` / `SNOWFLAKE_WORKER_ID` | DB 接続、セッションシークレット、手動 Worker ID |
 
-インスタンス間の検証が完了したら、[クラスターデプロイ](../../manual/operations/cluster/overview.md)と[デプロイ](../../manual/operations/deployment/overview.md)の手順に従って PM2 クラスター、Docker Compose、Kubernetes、リバースプロキシへ展開してください。
+> **PM2 起動時の重要な落とし穴**：`dist/server/standalone.js` は `if (import.meta.main)` で起動可否を判定します。PM2 の `ecosystem.config.js` で `script` に `./dist/server/standalone.js` を直接指定すると PM2 のラッパー経由で読み込まれるため `import.meta.main` が `false` になり、無音終了と再起動ループに陥ります。必ず `script: 'node'` と `interpreter: 'none'` を指定してください。
+
+```js
+// ecosystem.config.js
+export default {
+  apps: [
+    {
+      name: 'my-app',
+      script: 'node',
+      args: './dist/server/standalone.js',
+      interpreter: 'none',
+      env: {
+        NODE_ENV: 'production',
+        APP_SERVER_HOST: '127.0.0.1',
+        APP_SERVER_PORT: '13000',
+      },
+    },
+  ],
+};
+```
+
+### Docker イメージ実行と同梱バックアップツール
+
+テンプレートの `Dockerfile` は `node:24.15.0-bookworm-slim` をベースに非 root ユーザー `USER node` で動作し、`/app/storage`・`/app/backups` と `<APP_BASE_PATH>/api/healthz` への `HEALTHCHECK` を備えています。PostgreSQL 17（`pg_dump`、`pg_restore`、`psql`）、MySQL 8.4（`mysql`、`mysqldump`）、`mariadb-dump`、`pigz` も同梱されているため、コンテナ内でそのまま `node dist/cli/index.js backup ...` を実行できます。
+
+## Enterprise 版ステートレス・マルチインスタンスクラスタ
+
+ロードバランサー配下で複数レプリカを稼働させるには、プロセス内のローカル状態を排し、全協調サービスを共有バックエンドへ切り替える必要があります。
+
+### クラスタ準備状況チェックによるローカル依存の診断
+
+Enterprise テンプレートには `@nocobase/app-plugin-cluster-readiness` が `preinstall-and-enable` で同梱されています。管理者は **システム設定 › システム › クラスタ準備状況チェック**（`/settings/distributed`、`pageAccess('settings.distributed')`、イジェクト可能ユニット `distributedStatus` / `distributedGetStatus`）または `GET /api/distributed/status`（権限 `actionAccess('cluster.readiness', 'read')`、`scopedKeys: true`、`Cache-Control: no-store`）で診断できます。
+
+レポートは全サービスを `sharing: 'local' | 'shared' | 'unknown'` に分類し、ローカル依存のサービスや共有区分未宣言のサービス（`sharing: 'unknown'` は `service.undeclared` を報告）を明示します。なお `config.yml` にトップレベルの `distributed:` セクションは存在せず、実行時のサービス登録状態から直接判定します。
+
+### 分散バックエンドプラグインの有効化と共有ストレージ構成
+
+スケールアウト前に次の 4 条件を整えます。
+
+1. **共有サーバー DB と自動マイグレーション無効化**：全レプリカを同一の PostgreSQL / MySQL / MariaDB に接続し（[データベース接続と方言](database/connections-and-dialects.md)）、本番設定で `database.connections.main.migrations.autoRun: false` および `seeds.autoRun: false` を設定してリリース時に一度だけ `node dist/cli/index.js db apply` を実行します。
+2. **共有ファイルストレージ**：すべてのファイルテーブルにオブジェクトストレージまたは共有ファイルシステムを割り当て、個別ディスクを明示指定したテーブルの漏れも点検します（[ファイルストレージ](server/file-storage.md)）。
+3. **シークレット、設定ストア、セッションストアの統一**：全ノードで同一の `secrets.keys`、認証シークレット、`APP_PUBLIC_ORIGIN`、`APP_BASE_PATH` を使用し、動的設定ストアを共有サーバー DB に置きます（ノード間の設定同期は現在約 30 秒間隔の DB ポーリングで動作します）。`@nocobase/session` を直接利用している場合、`session.stores.redis` は**Community 版組み込み機能**であり商用プラグインなしで切り替えられます（Caching プラグインとは独立）。
+4. **Enterprise 分散バックエンドプラグインの登録**：次の 7 プラグインは Enterprise テンプレートに `preinstall-only` で導入済みのため、必要なものを `pnpm nocobase plugin register <package>` で登録します。
+
+| Enterprise プラグイン | 置き換えるローカル機能 | 関連ドキュメント |
+| --- | --- | --- |
+| `@nocobase/app-plugin-caching-redis` | インメモリキャッシュ（認証状態・業務キャッシュ） | [キャッシュ](server/cache.md) |
+| `@nocobase/app-plugin-concurrency-redis` | プロセス内ロック・排他制御 | [並行制御](server/concurrency.md) |
+| `@nocobase/app-plugin-jobs-redis` | プロセス内バックグラウンドジョブ・スケジュール（BullMQ） | [バックグラウンドジョブ](server/jobs.md) |
+| `@nocobase/app-plugin-queue-redis` | 汎用キューバックエンド（BullMQ） | [キュー](server/queues.md) |
+| `@nocobase/app-plugin-realtime-redis` | 単一ノード WebSocket ルーム・配信 | [リアルタイム通信](server/realtime.md) |
+| `@nocobase/app-plugin-message-broker-rabbitmq` | プロセス内イベントバス・ノード間メッセージング | [メッセージブローカー](server/message-broker.md) |
+| `@nocobase/app-plugin-snowflake-worker` | 環境変数 `SNOWFLAKE_WORKER_ID` の手動割り当て | [ID 生成](server/id-generator.md) |
+
+### Redis と RabbitMQ アダプターのトポロジおよび設定制約
+
+各アダプターは起動時に設定を厳格に検証します。
+
+- **`realtime-redis`**：**スタンドアロン Redis 専用**です。`sentinels` と `cluster`、旧キー `realtime.adapter` / `realtime.redis`、`realtime.broker.namespace` の指定、および 5 つの内部安全フラグの上書きはすべて拒否されます。
+- **`caching-redis`**：厳格なホワイトリスト方式で `host`、`port`、`db`、`username`、`password` のみ許可されます（**`url` と `tls` は非対応**）。`keyPrefix` が必須です。
+- **`concurrency-redis`**：スタンドアロン Redis 専用で `host`、`port`、`db`、`username`、`password`、`tls`、`connectTimeout`、`commandTimeout` を受け付けます（`url`、Cluster、Sentinel は非対応）。`namespace` が必須です。
+- **`jobs-redis` / `queue-redis`**：BullMQ 接続を使用します。`scheduler.jobs`、`notification.jobs`、`mail.jobs`、`knowledge.jobs` などの個別オーバーライドがローカル実行器のまま残っていないか点検してください。
+- **`message-broker-rabbitmq`**：`{ url, tls? }` と `{ host, port, username, password, vhost, ... }` の排他的ユニオンであり混在不可です。`maxAttempts > 1` の場合は **`retry` ルート設定が必須**であり、`queue`・`retry.queue`・`deadLetter.queue` は互いに異なる名前にする必要があります。トポロジは自動作成されないため RabbitMQ 側で事前作成します。パスワード環境変数には `rabbitmqPasswordEnvironment()` を使用します。
+
+### Snowflake 自動 Worker ID 割り当て、事前テーブル作成、解放権限
+
+オートスケール環境では `@nocobase/app-plugin-snowflake-worker` により共有 DB から一意の Worker ID を自動リースできます。
+
+- **起動前のテーブル作成（必須）**：本番クラスタは `migrations.autoRun: false` で運用するため、初回起動前に CLI でリース用テーブルを作成しておく必要があります。
+
+```bash
+node dist/cli/index.js snowflake-worker prepare   # 起動前にリースプールテーブルを作成
+node dist/cli/index.js snowflake-worker list      # リース一覧の確認
+node dist/cli/index.js snowflake-worker inspect <workerId>
+node dist/cli/index.js snowflake-worker release <workerId>
+```
+
+- **範囲制限と解放ポリシー**：`workerIds` で割り当て可能なサブセットを指定でき、`releasePolicy` は `manual`（既定）または `heartbeat-timeout`（時刻巻き戻りや長時間 GC による重複を避けるため `86400` 秒以上が必須）を選べます。
+- **解放 API の権限契約**：`POST /api/snowflakeWorker/workers/:workerId/release` は `risk: 'high'`（人間限定の `humanOnly` **ではなく**、`scopedKeys: true` の API キーや Run Token からも呼び出し可能）で、`cluster.readiness/read` と `snowflakeWorker/release` の**両方**が必要です。`apply: false` は影響のプレビューのみを行い、`Idempotency-Key` ヘッダーは実際に解放する `apply: true` の場合のみ必須です。
+
+## マルチアプリホスティングとプラットフォーム制御面の概要
+
+単一アプリの水平スケールに加え、NocoBase 3 は複数アプリを統合運用する OSS ホスト基盤と Enterprise プラットフォームプラグインを備えています。
+
+### OSS の App Host と Docker ホスティングバックエンド
+
+- **`@nocobase/app-host`**：`APP_HOST_MODE=standalone` と `managed` モードを備える OSS マルチアプリホストです。`dist/server/embedded.js` 契約で各アプリを隔離ロードし、`/__health`・`/__live`・`/__ready` プローブ、コールドアクティベーション、アイドル退去、`trustedApps` 呼び出しを提供します。詳細は [App Host](../framework/app-host.md) を参照してください。
+- **`@nocobase/app-host-docker`**：コンテナ名プレフィックス `nb-`、コンテナ内ポート `13000`、`/app/storage`・`/app/config.yml`・`/app/backups` マウント規約に従う Docker ホスティングバックエンドです。
+
+### Enterprise 版デプロイ管理、マルチアプリプラグイン、機能プリセット
+
+Enterprise 版では次の制御面プラグインを `pnpm run app:enable <preset>`（`multi-app`、`sub-app`、`multi-portal`、`tenant` などの組み合わせ）で有効化できます。
+
+- **`@nocobase/app-plugin-deployment`**：アプリパッケージ、不変バージョン、ローカル・リモート Daemon ノード、インスタンスライフサイクル、バックアップとオンライン移動を提供します。
+- **`@nocobase/app-plugin-multi-app`**：利用者向けのマイアプリ一覧（`/multiApp/myApps`）と、独立稼働する親アプリ・子アプリ間のネイティブ SSO を提供します。
+
+プラットフォーム運用全体については [マルチアプリ管理](../../manual/platform/multi-app.md) を参照してください。

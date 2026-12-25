@@ -1,131 +1,183 @@
 ---
 title: Notifications
-metaDescription: Integrate durable notifications, SMTP, Resend, SMS, Feishu, DingTalk, the in-app inbox, and Web Push delivery channels in NocoBase 3 applications.
+metaDescription: "Build reliable multi-channel notifications in NocoBase 3 using shared mailers, @nocobase/app-plugin-notification, built-in channels (email, SMS, WeCom/Feishu/DingTalk webhooks, in-app inbox, Web Push), and Pro Feishu direct messaging."
 ---
 
-NocoBase 3 implements multi-channel notifications through a core runtime plus pluggable channel packages:
+Messaging in NocoBase 3 is split into three focused layers: shared transactional mailers (`@nocobase/app-server/mailers`), the durable multi-channel notification platform (`@nocobase/app-plugin-notification*` plus Pro `@nocobase/app-plugin-feishu`), and personal/team mailbox synchronization (`@nocobase/app-plugin-mail`).
 
-| Package | Role |
-| --- | --- |
-| `@nocobase/app-plugin-notification` | Validates, persists, queues (via host Jobs), retries, and audits deliveries; ships ejectable `notificationSettings` and `notificationPreferences` pages |
-| `@nocobase/app-plugin-notification-providers` | Server-only built-in channel types: `smtp`, `resend`, `sms` (Alibaba Cloud, Tencent Cloud), `feishu-webhook`, and `dingtalk-webhook` |
-| `@nocobase/app-plugin-notification-in-app` | `in-app` channel, user-isolated inbox storage, `/inbox` workspace route, header unread button, and realtime invalidation |
-| `@nocobase/app-plugin-notification-web-push` | `web-push` channel, VAPID/encrypted device subscriptions, Service Worker, and Personal settings device controls |
+## Architecture and mail boundaries
 
-For administrator UI configuration in **System settings › Communications › Notifications** and member preference controls, see [Notifications](../../../manual/foundation/notifications.md). Use [Mail and mailbox sync](notifications.md) instead when users need to connect personal or team mailboxes.
+| Capability / package | Edition and policy | Responsibility and use case |
+| --- | --- | --- |
+| `@nocobase/app-server/mailers` | Community core | Shared transactional mail config (`mailSenderFactoryToken`), used by `type: 'email'` notification channels as well as password resets, email verification, and invitations |
+| `@nocobase/app-plugin-notification` | Community (`preinstall-and-enable`) | Validation, persistence, async enqueueing via [Background jobs](jobs.md), bounded retries, delivery logs, user preferences, ejectable UI pages, and 18 ejectable API routes |
+| `@nocobase/app-plugin-notification-providers` | Community (`preinstall-and-enable`) | Server channels: `email` (recommended), `sms`, `wecom-webhook`, `feishu-webhook`, `dingtalk-webhook`, plus legacy inline `smtp` / `resend` |
+| `@nocobase/app-plugin-notification-in-app` | Community (`preinstall-and-enable`) | `in-app` channel, user-isolated `/inbox` workspace, unread header badge, and realtime invalidations |
+| `@nocobase/app-plugin-notification-web-push` | Community (`preinstall-and-enable`) | `web-push` channel, VAPID and encrypted device subscriptions, and Service Worker push |
+| `@nocobase/app-plugin-feishu` | **Pro** (`edition: "pro"`, `pluginPolicy: "preinstall-only"`) | Registers both the Feishu/Lark authenticator and the `type: 'feishu'` direct-message notification channel |
+| `@nocobase/app-plugin-mail` | Community (`preinstall-only`) | Personal and team mailbox sync and sending (Gmail, Microsoft Graph, IMAP/SMTP via `mailServiceToken`), separate from notifications; see [Mail](../../../manual/foundation/mail.md) |
 
-## Core notification runtime (`@nocobase/app-plugin-notification`)
+For the administrator guide to **System settings › Communication › Notifications**, see [Notifications](../../../manual/foundation/notifications.md).
 
-Register `@nocobase/app-plugin-notification/server` before channel plugins, apply migrations and seeds, and ensure the host Jobs executor is running (see [Background queues and workers](jobs.md)).
+## Shared mailers and notification core
 
-### Choose `notify()`, `send()`, or `sendTransient()`
+Register `@nocobase/app-plugin-notification/server` **before** any channel plugin in `server/plugins.ts`, run migrations and seeds, and ensure host [Background jobs](jobs.md) executors are active.
 
-Resolve `notificationServiceToken` from `@nocobase/app-plugin-notification/server`:
+### Configuring shared mailers and type: email channels
 
-- **User-targeted business notices (`notify()`)**: Register a **notification kind** with channel policies, content builder, and synthetic sample, then call `notification.notify(kind, { to: userIds, ... })`. This respects user notification preferences and formats routes automatically.
-- **Direct channel sends (`send()`)**: Use when targeting raw external addresses (such as non-user email recipients or ops webhooks). Each key in `messages` names a configured channel with its complete payload, and `idempotencyKey` stabilizes business retries:
+The default template configures shared mailers in `server/config/mailers.ts` using `@nocobase/app-server/mailers/config` (`apply: 'live'`, `liveMode: 'read-on-use'`):
 
 ```ts
-await notification.send({
-  idempotencyKey: 'order:123:approved',
-  source: { type: 'order', referenceId: '123' },
-  messages: {
-    inbox: {
-      to: 'user-123',
-      title: 'Order approved',
-      body: 'The order is ready for processing.',
-      target: { type: 'route', path: '/orders/123' },
-    },
-  },
+// server/config/mailers.ts
+import {
+  defineMailersConfig,
+  mailerEnvironment,
+} from '@nocobase/app-server/mailers/config';
+
+export default defineMailersConfig({
+  defaults: {},
+  env: { ...mailerEnvironment('system', 'MAILERS_SYSTEM') },
 });
 ```
 
-- **One-time credentials (`sendTransient()`)**: Never place OTP codes, passwords, or step-up tokens in `notify()` or `send()`, which persist snapshots and queue state. `sendTransient({ channel, message })` attempts delivery once without database snapshots, Jobs, or retries (for verification codes, prefer `@nocobase/app-plugin-verification`; see [Authentication and users](authentication.md)).
-
-### Inspect delivery logs and register custom channels
-
-- **Logs**: `GET /api/notifications/logs` requires `page:notification.logs/access`. Recipients have independent delivery outcomes; provider acceptance does not guarantee end-user receipt.
-- **Custom transports**: Resolve `notificationExtensionRegistryToken` and register a `ChannelInstance` class via `registerChannelType(...)` to inherit queue, lease, and retry semantics.
-- **Ejectable units**: Run `pnpm nocobase plugin eject notification --list` to inspect ejectable pages (`notificationSettings`, `notificationPreferences`) and API routes (see [Plugin eject and overrides](../../plugins/delivery/source-customization.md)).
-
-## Built-in channel providers (`@nocobase/app-plugin-notification-providers`)
-
-Register `@nocobase/app-plugin-notification-providers/server` after the core notification plugin, and declare the `notification` config section with `defineMailChannelsConfig` from `@nocobase/app-plugin-notification-providers/config`:
-
-| Channel `type` | Message contract | Credential notes |
-| --- | --- | --- |
-| `smtp` / `resend` | Email address or address array, subject, text/HTML | Maps `SMTP_PASSWORD` / `RESEND_API_KEY` to conventional `system-email` |
-| `sms` (`service: aliyun` or `tencent`) | `signName`, service config, purpose `templates` | Maps `SMS_ALIYUN_*` / `SMS_TENCENT_*` to `system-sms`; `notify()` requires `userPhoneDirectoryToken` |
-| `feishu-webhook` / `dingtalk-webhook` | Text and optional HTTPS link (rejects `to`) | Enforces official HTTPS webhook hosts and follows no redirects |
+Configure mailers via `MAILERS_DEFAULT` and `MAILERS_SYSTEM_{PROVIDER,HOST,PORT,SECURE,USER,PASSWORD,API_KEY,FROM,REPLY_TO,ENABLED}` or `config/config.yaml`, then reference them from `type: 'email'` channels:
 
 ```yaml
+mailers:
+  default: system
+  services:
+    system:
+      provider: smtp
+      host: smtp.example.com
+      port: 465
+      secure: true
+      user: no-reply@example.com
+      password: ${MAILERS_SYSTEM_PASSWORD}
+      from: "NocoBase <no-reply@example.com>"
+
 notification:
   channels:
-    system-email:
-      type: smtp
-      host: smtp.example.com
-      port: 587
-      from: notifications@example.com
+    systemEmail:
+      type: email
+      mailer: system # defaults to mailers.default when omitted
 ```
 
-YAML does not interpolate `${...}` placeholders: map secrets explicitly through private server configuration or environment mappings. Verify a configured channel via `POST /api/notification/channels/<name>/test` (requires notification manage permission).
+> Legacy inline `type: 'smtp'` and `type: 'resend'` channels remain supported for compatibility, but both are marked `legacy = true` and emit a deprecation warning at startup. Always prefer shared `mailers` with `type: 'email'`.
 
-## In-app inbox (`@nocobase/app-plugin-notification-in-app`)
+### Registering notification kinds with notificationTemplateRegistryToken
 
-Register `@nocobase/app-plugin-notification-in-app/server` after core Notifications, configure an `in-app` channel (`inbox: { type: 'in-app' }`), and register the Client entry:
-
-- **Built-in workspace and header badge**: The Client plugin automatically registers the two-column `/inbox` route (`inbox`, with Pending, Unread, and All tabs) and the `inbox` header action. Do not duplicate them in application code; customize via `inboxRenderersToken`, `inboxSourcesToken`, `routeComponentOverrides`, `headerActionOverrides`, or `pnpm nocobase plugin eject notification-in-app` (or disable the route with `inboxRoute: false`).
-- **Authenticated HTTP endpoints**: `GET /api/notificationInApp/messages` (opaque `pageToken`, optional `unreadOnly=true`), `GET .../unreadCount`, `POST .../markAllRead`, `POST .../:id/markRead`, `POST .../:id/markUnread`, and `DELETE .../:id`. All routes scope strictly to the signed-in user.
-- **Realtime invalidation**: Import topic and event types from `@nocobase/app-plugin-notification-in-app/realtime`. A validated `inbox.changed` event updates the unread count and invalidates lists; HTTP remains authoritative, and reconnection triggers a bounded refetch.
-- **Route targets**: Internal targets (`{ type: 'route', path: '/orders/123' }`) omit the deployment prefix because the Router applies it; external links use `{ type: 'url', url: 'https://...' }`.
-
-## Web Push (`@nocobase/app-plugin-notification-web-push`)
-
-The default template preinstalls and registers `@nocobase/app-plugin-notification-web-push`, adds the devices section to **Personal settings › Notifications**, and wires `unsubscribeDevice` on sign-out. Push remains inactive until VAPID credentials are set.
-
-### Configure and send Web Push
-
-1. Compose `pushConfig` from `@nocobase/app-plugin-notification-web-push/server` under `push` and configure `notification.channels.webPush: { type: 'web-push' }`.
-2. Set persistent `WEB_PUSH_PRIVATE_KEY` (never regenerate on startup), `WEB_PUSH_CONTACT` (`mailto:` or `https://`), and `SECRETS_KEYS` for encrypted subscription storage. Optionally configure `push.proxyUrl` (`WEB_PUSH_PROXY_URL`) and `push.maxDevices` (default `20`).
-3. Serve over HTTPS in production (`<publicBasePath>/push-worker.js`) and provide an app install manifest (`pushManifest`) for mobile/iOS home-screen installations.
-4. Prefer `notify()` so routes are prefixed automatically. For direct `send()`, resolve devices via `webPushServiceToken.subscriptions.forUser(userId)`, pass mount-prefixed root-relative `url`, and keep serialized `title/body/url/dedupeKey` under 3,993 UTF-8 bytes:
+For user-facing business alerts, resolve `notificationTemplateRegistryToken` during startup to register a **notification kind**:
 
 ```ts
-messages: {
-  webPush: {
-    to: [{ id: deviceId, userId }],
-    title: 'Order needs attention',
-    body: 'Open the order for details.',
-    url: '/main/orders/123',
-    dedupeKey: 'order:123:pending',
-  },
-}
+import { notificationTemplateRegistryToken } from '@nocobase/app-plugin-notification/server';
+
+const templates = container.resolve(notificationTemplateRegistryToken);
+
+templates.register({
+  kind: 'orders.approved',
+  title: { ns: 'orders', key: 'notifications.approved.title' },
+  description: { ns: 'orders', key: 'notifications.approved.description' },
+  channelSelection: 'recipient', // 'recipient' follows user prefs; 'sender' requires channelTypes in notify()
+  defaultChannels: ['in-app', 'email'],
+  render: ({ payload, t }) => ({
+    title: t('notifications.approved.subject', { orderNo: payload.orderNo }),
+    body: t('notifications.approved.body', { orderNo: payload.orderNo }),
+    url: `/orders/${payload.orderId}`, // in-app routes omit deployment mount prefixes
+  }),
+});
 ```
 
-Use named `beforeSend` and `afterSubscribe` hooks on the server service for business gating or post-subscribe setup. On browser sign-out, call `unsubscribeDevice(...)` without letting a cleanup error block sign-out. `GET/PATCH/DELETE /api/webPush/subscriptions` and `/test` return owned device summaries without exposing subscription endpoints or encryption keys; HTTP `404`/`410` from the push gateway automatically removes expired subscriptions.
+- Kinds with `channelSelection: 'sender'` require passing `channelTypes` explicitly in `notify()`.
+- `in-app` is always non-unsubscribeable (`ALWAYS_REQUIRED_CHANNEL_TYPES`).
 
-## Scenarios and Coding Agent prompt
+### Choosing between notify, send, and sendTransient
 
-### Example: multi-channel order approval alerts
+Resolve `notificationServiceToken` from `@nocobase/app-plugin-notification/server` and pick the method matching your delivery guarantees:
 
-```text
-Integrate @nocobase/app-plugin-notification with notification-providers,
-notification-in-app, and notification-web-push for order approvals.
-Register an order-approved notification kind (or named inbox, system-email, and
-webPush channels) with a stable business-event idempotencyKey.
-Keep provider credentials in private environment mappings via defineMailChannelsConfig
-and preserve existing VAPID/SECRETS_KEYS settings. Use app-relative targets for inbox
-and mount-prefixed URLs for direct Web Push sends.
-Verify duplicate-event idempotency, partial channel failure visibility in logs,
-two-user inbox isolation, unread count updates, and sign-out device cleanup.
+| Method | Persistence and retry | When to use |
+| --- | --- | --- |
+| `notify()` | Durable, routed by kind and recipient preferences, async via Jobs, supports idempotency keys | Standard user-facing business notifications (order approved, shipment dispatched) |
+| `send()` | Durable, targets explicit named channel and recipients, writes delivery logs | Direct messages to ops webhooks or explicit external destinations |
+| `sendTransient()` | Does not persist message bodies; sends immediately without exposing secrets in logs/audits | One-time verification codes or temporary sign-in links (never pass one-time credentials through `notify()` or `send()`) |
+
+```ts
+import { notificationServiceToken } from '@nocobase/app-plugin-notification/server';
+
+const notifications = container.resolve(notificationServiceToken);
+
+await notifications.notify({
+  kind: 'orders.approved',
+  recipientIds: [order.ownerId],
+  idempotencyKey: `order-approved:${order.id}:${order.version}`,
+  payload: { orderId: order.id, orderNo: order.orderNo },
+});
 ```
 
-**Done when**: Approved orders deliver traceably per channel and recipient, duplicate events do not resend, inbox items stay isolated per user, and paused or expired push devices stop receiving alerts.
+### Delivery logs, idempotency, and channel test permissions
 
-## Constraints and verification
+- **Inspection and retries**: `NotificationService` provides `getByIdempotencyKey`, `getNotification`, `retryDelivery`, and `onStatusChanged`. Reuse the same `idempotencyKey` across retries, and never treat successful enqueueing as confirmed delivery or read receipt.
+- **Permissions and ejectable units**: the plugin registers resource `notification` (`surface: 'settings'`) with three actions—`read`, `manage` (`risk: 'sensitive'`), and `configure` (`risk: 'sensitive'`). All 18 server routes and 2 client pages (`notificationSettings`, `notificationPreferences`) can be ejected via `pnpm nocobase plugin eject notification`.
 
-- **Separate business success from delivery**: stabilize `idempotencyKey` across retries and never treat queue acceptance as guaranteed user receipt.
-- **Never put secrets in `notify()` or `send()`**: use `verification` or `sendTransient()` for one-time codes and never log message bodies, secrets, or webhook URLs.
-- **Check channel-specific rules**: webhook channels forbid `to`; SMS requires verified numbers via `userPhoneDirectoryToken`; in-app targets omit mount prefixes while direct Web Push `url` includes them; `dedupeKey` replaces visible browser tags rather than acting as event idempotency.
+| Operational endpoint | Required permission | Description |
+| --- | --- | --- |
+| `GET /api/notifications/logs` | `resource:notification` `read` | Paginated query of notifications and delivery logs |
+| `POST /api/notifications/channels/:name/test` | `resource:notification` `manage` | Sends a test message through a named channel (plural `notifications`) |
 
-Related guides: [Mail and mailbox sync](notifications.md), [Authentication and users](authentication.md), [Background queues and workers](jobs.md), [Managing plugins](../../plugins/delivery/build-and-publish.md), [Continue developing your app](../../../getting-started/develop-your-first-app.md#refine-and-continue-developing), and [Testing and checks](../testing.md).
+## Built-in channels and Pro extensions
+
+### SMS, WeCom, Feishu, and DingTalk webhook channels
+
+`@nocobase/app-plugin-notification-providers` ships four non-email channel types:
+
+- **SMS (`type: 'sms'`)**: supports `service: 'aliyun'` and `'tencent'` (extensible via `smsProviderRegistryToken`), reading `SMS_ALIYUN_*`, `SMS_TENCENT_*`, and `SMS_SIGN_NAME`. Calling `notify()` or testing an SMS channel requires `userPhoneDirectoryToken` for verified user phone numbers and a configured template named **`'notification'`**.
+- **Group webhooks**: includes **`wecom-webhook`** (WeCom), **`feishu-webhook`** (Feishu/Lark), and **`dingtalk-webhook`** (DingTalk). Webhook channels target a fixed group URL and **reject any `to` recipient field**.
+
+### In-app inbox and realtime badge
+
+`@nocobase/app-plugin-notification-in-app` implements the `in-app` channel, user-isolated `/inbox` page, and top-bar unread badge:
+
+- All 6 ejectable routes live under `/api/notificationInApp/messages` (param `:messageId`, query params `pageToken`, `pageSize`, `unreadOnly`, `category`).
+- `@nocobase/app-plugin-notification-in-app/realtime` exports `IN_APP_NOTIFICATION_REALTIME_TOPIC = 'notifications:in-app'` (`kind: 'inbox.changed'`) for live badge and inbox invalidation.
+- Client extensions can register custom card renderers and extra sources via `inboxRenderersToken` and `inboxSourcesToken`.
+
+### Web Push notifications and device management
+
+`@nocobase/app-plugin-notification-web-push` provides the `web-push` channel and encrypted device subscriptions (preconfigured in `server/config/notification.ts` as `channels.webPush: { type: 'web-push', provider: 'web-push' }`, idle until VAPID keys are configured):
+
+- **Environment variables and live config**: `WEB_PUSH_PRIVATE_KEY`, `WEB_PUSH_CONTACT`, `WEB_PUSH_PROXY_URL`, and `WEB_PUSH_MAX_DEVICES`; `push.privateKey` and `push.contact` are `writable` and `apply: 'live'`.
+- **Querying subscriptions via the resolved service**: always resolve `webPushServiceToken` from the container before calling subscription store methods:
+
+```ts
+import { webPushServiceToken } from '@nocobase/app-plugin-notification-web-push/server';
+
+const webPush = container.resolve(webPushServiceToken);
+const devices = await webPush.subscriptions.forUser(userId);
+// Batch lookup: await webPush.subscriptions.forUsers(userIds);
+```
+
+- **6 ejectable routes and security**: `GET /api/webPush/key`, `GET / POST /api/webPush/subscriptions`, `PATCH / DELETE /api/webPush/subscriptions/:id`, and `POST /api/webPush/subscriptions/:id/test`. All require a **browser cookie session** (API keys are rejected), and test sends enforce a 30-second per-user cooldown.
+- **Payload limits, allowlists, and URLs**: payloads are capped at `MAX_WEB_PUSH_PAYLOAD_BYTES = 3993` bytes; subscription endpoints are validated against vendor allowlists (`fcm.googleapis.com`, `updates.push.services.mozilla.com`, `*.push.apple.com`, `*.notify.windows.com`). Supports `badge` / `badgeVersion` / `badgeScope`, plus `beforeSend` (fails closed if unregistered) and `afterSubscribe` hooks. Direct Web Push `url` values must include the deployment mount prefix, and `dedupeKey` only replaces same-tag browser notifications—never business idempotency.
+
+### Pro Feishu direct-message channel (@nocobase/app-plugin-feishu)
+
+To deliver direct Feishu/Lark notifications to individual employees (rather than group webhooks), enable the Pro plugin **`@nocobase/app-plugin-feishu`** (`edition: "pro"`, `pluginPolicy: "preinstall-only"`).
+
+It registers both the Feishu authenticator and the **`type: 'feishu'`** notification channel:
+
+- References an existing `authenticator` entry in `auth.authenticators` so credentials are configured once.
+- Resolves recipients in priority order (**linked Feishu account -> verified phone -> verified email**) and deduplicates deliveries for 1 hour via `uuid: deliveryId`.
+
+## Live configuration, rate limits, and testing
+
+The default template uses `defineMailChannelsConfig` from `@nocobase/app-plugin-notification-providers/config`, applying runtime settings live (`apply: 'live'`, `read-on-use`):
+
+- `notification.channels.**` (`channels.inbox` is protected and cannot be deleted)
+- `notification.retry.{maxAttempts, intervalMs}`
+- `notification.rateLimits.{channelTest, deliveryRetry, kindPreview, preferencesUpdate}`
+- `notification.jobs` (executor selector for notification background jobs)
+
+Cover three essential cases in tests:
+
+1. Duplicate `notify()` calls with the same `idempotencyKey` create one notification and never double-send.
+2. Unauthorized callers receive `403` on `GET /api/notifications/logs` and `POST /api/notifications/channels/:name/test`.
+3. In-app inboxes remain strictly isolated across users, unread counts stay synchronized, and signing out revokes Web Push subscriptions cleanly.

@@ -1,160 +1,188 @@
 ---
 title: Authentication and authorization
-metaDescription: "Read session state and headless auth Hooks on the NocoBase 3 client, declare route permissions with pageAccess and actionAccess, toggle UI controls with useCan, and extend role editors."
+metaDescription: "Read session state, auth capability hooks, and headless actions in the NocoBase 3 client, declare route guards with pageAccess and actionAccess, control UI visibility with useCan, and extend role and API key editors."
 ---
 
-Client authentication and authorization are provided by `@nocobase/app-plugin-authentication` and `@nocobase/app-plugin-authorization`, registered in `client/plugins.ts` with authentication before authorization. Client guards and button visibility only shape the UI—every backend endpoint must still enforce authentication and authorization independently. See [Authentication](../server/authentication.md) and [Authorization](../server/authorization.md).
+Client authentication and authorization are provided by `@nocobase/app-plugin-authentication/client` and `@nocobase/app-plugin-authorization/client`. Frontend guards and conditional controls improve UX and prune menus, while every data read and mutation must still be enforced independently on the server—see [Server authentication](../server/authentication.md) and [Server authorization](../server/authorization.md).
 
-## Session state and headless auth Hooks
+## Session state, capabilities, and headless auth hooks
 
-Read the active session and auth capabilities from `@nocobase/app-plugin-authentication/client`:
+### useAuthentication, signedOut, and session identity
+
+Read session state and trigger sign-out through hooks from `@nocobase/app-plugin-authentication/client`:
 
 ```tsx
 import {
   useAuthentication,
-  useSignUpAvailable,
-  usePasswordResetCapability,
+  useAuthenticationClient,
+  useSessionIdentity,
 } from '@nocobase/app-plugin-authentication/client';
 
-const { session, isPending, refresh } = useAuthentication();
-const signUpAvailable = useSignUpAvailable();
-const passwordReset = usePasswordResetCapability();
-```
+export function AccountMenuFooter() {
+  const { session, isPending, refresh, signedOut } = useAuthentication();
+  const authClient = useAuthenticationClient();
+  // Returns "${userId}:${sessionId}" or null (a string key, not an object)
+  const sessionKey = useSessionIdentity();
 
-| Export | Purpose |
-| --- | --- |
-| `useAuthentication()` | Returns `{ client, session, isPending, refresh }` |
-| `useAuthenticationClient()` | Returns the Better Auth client instance |
-| `useSessionIdentity()` | Reads the current session identity |
-| `useSignUpAvailable()` | Checks whether self-registration is enabled on the server |
-| `usePasswordResetCapability()` | Checks whether password reset is enabled |
-| `usePasswordLogin` and action Hooks | Exported from `@nocobase/app-plugin-authentication/client/actions`; automatically map error codes and translations |
+  const handleSignOut = async () => {
+    await authClient.signOut();
+    // Always call signedOut() after confirmed logout—never refresh()
+    signedOut();
+  };
 
-Keep sign-in and registration pages under `client/pages/auth/`. When adding social sign-in buttons or extra authenticators, declare them via `authentication({ signInButtons: [...], signInMethods: [...] })` in `client/plugins.ts` so **System settings › Authentication** reflects the active sign-in methods accurately.
-
-## Client routes and page permissions
-
-### Declaring six route categories
-
-All frontend routes use two fields: `auth` (session state) and `authz` (authorization check). Import shared `pageAccess(pageId)` and `actionAccess(resourceId, action)` constants from `shared/access.ts` (originating from `@nocobase/authorization/core` and re-exported by `@nocobase/app-client/plugins`):
-
-| Route category | Declaration |
-| --- | --- |
-| **Public or guest pages** (login, register) | `defineAppRoutes` with `auth: 'optional'` or `'guest'` and `authz: 'skip'` |
-| **All signed-in users** (home, inbox) | `defineAppRoutes` with `auth: 'required'` and explicit `authz: 'skip'` |
-| **Business module entry** | `defineAppRoutes` with `auth: 'required'` and one `authz: pageAccess('sales.orders')` |
-| **System settings** | `defineSystemSettingsRoutes` with `authz: pageAccess('settings.users')` (or `'unrestricted'` for root diagnostics) |
-| **Personal settings (`/me/*`)** | `definePersonalSettingsRoutes` requires sign-in and skips page grants by default |
-| **Portal pages** | `definePortalRoutes` behind the portal master switch, then `pageAccess('<key>')` |
-
-Give each business module or menu entry a single `pageAccess('<id>')` rather than splitting create/edit views into separate page switches.
-
-### Action child routes and array OR
-
-Detail child routes omit `authz` to inherit their parent's page permission. Action child routes (such as create dialogs, edit views, or approval pages) reuse the server's `actionAccess(...)` directly. At runtime, nested routes require **parent page AND child action**, blocking direct URL navigation without creating extra page checkboxes in the role editor:
-
-```ts
-import { defineAppRoutes } from '@nocobase/app-client/plugins';
-import { ORDERS_APPROVE, ORDERS_PAGE } from '../shared/access.js';
-
-export default defineAppRoutes([
-  {
-    name: 'orders',
-    path: '/orders',
-    auth: 'required',
-    authz: ORDERS_PAGE,
-    navigation: { title: 'navigation.orders' },
-    componentLoader: () => import('./pages/orders/index.js'),
-    children: [
-      {
-        name: 'orderDetail',
-        path: ':id',
-        componentLoader: () => import('./pages/orders/detail.js'),
-      },
-      {
-        name: 'orderApprove',
-        path: ':id/approve',
-        authz: ORDERS_APPROVE,
-        componentLoader: () => import('./pages/orders/approve.js'),
-      },
-    ],
-  },
-]);
-```
-
-Pass an array to `authz` when **any** listed check suffices (**OR**):
-
-```ts
-authz: [ORDERS_VIEW, ORDERS_APPROVE]
-```
-
-### Inheritance and fail-closed defaults
-
-- **Nested inheritance**: A child route without `authz` inherits its nearest ancestor page's `authz`; declaring its own check combines with ancestor guards (`'skip'` never bypasses a parent guard).
-- **Navigation groups**: Pure grouping nodes without `componentLoader` must not set `authz`; they hide automatically when no child page is accessible.
-- **Fail-closed fallback**: Protected top-level routes in the main app, system settings, or portals that omit `authz` fall back to `'unrestricted'` (root-only) with a development warning. Always declare `authz` explicitly.
-
-## Control visibility and row-level eligibility
-
-### Using useCan and the authorization client
-
-Check feature permissions inside components with `useCan()` from `@nocobase/app-plugin-authorization/client`, passing either a single check or an array (OR):
-
-```tsx
-import { useCan } from '@nocobase/app-plugin-authorization/client';
-import { ORDERS_APPROVE } from '../../shared/access.js';
-
-export function ApproveOrderButton({
-  canApproveRow,
-  onApprove,
-}: {
-  canApproveRow: boolean;
-  onApprove: () => void;
-}) {
-  const access = useCan(ORDERS_APPROVE);
-
-  if (access.isPending) return null;
-  if (access.error) {
-    return <button onClick={() => void access.retry()}>Retry</button>;
-  }
-  if (!access.can) return null;
-
+  if (isPending || !session) return null;
   return (
-    <button disabled={!canApproveRow} onClick={onApprove}>
-      Approve
+    <button type="button" data-session={sessionKey ?? ''} onClick={handleSignOut}>
+      Sign out ({session.user.name})
     </button>
   );
 }
 ```
 
-- **Fail-closed**: `can` is `false` while `isPending` or when `error` is present, preventing unauthorized controls from flashing.
-- **Unrestricted check**: Call `useCan('unrestricted')` to check whether the current session holds unrestricted access (such as root).
-- **Outside React and refresh**: Use `useAuthorizationClient()` in components or resolve `authorizationClientToken` outside React to call `client.can(...)`. Call `client.invalidate()` after permission updates, or subscribe with `useAuthorizationRevision()`. Never store permission results in module-level globals across identity switches.
+Three crucial behaviors:
 
-### Combining with server row eligibility
+1. **`signedOut()` vs `refresh()`**: `refresh()` clears `session` only on `401` or `data: null`. On `5xx`, `429`, or network failures, `refresh()` **keeps the existing `session`** and throws `SessionReadError`. After confirming sign-out, always call `signedOut()`.
+2. **`useSessionIdentity()` returns a composite string**: formatted as `${session.user.id}:${session.session.id}` or `null`, suitable as a cache or React `key`, not a structured object.
+3. **`adoptSession(token)`**: adopts a pending session token (paired with `pendingSessionToken`) during multi-step sign-in or device approval flows.
 
-`useCan(ORDERS_APPROVE)` only indicates whether the caller holds the approval feature—not whether a specific order is in scope or in a valid state. Have list and detail endpoints return per-record flags (such as `canApprove: boolean`) computed from server policies and business state, instead of checking role names or filtering full datasets in the browser.
+### Sign-up availability, password reset capability, and action hooks
 
-## Role editor catalog and extensions
+Action hooks are exported from both `@nocobase/app-plugin-authentication/client` and `@nocobase/app-plugin-authentication/client/actions`:
 
-### Page titles and menu ordering
+```tsx
+import {
+  usePasswordResetCapability,
+  useSignUpAvailable,
+} from '@nocobase/app-plugin-authentication/client';
+import {
+  useAuthenticationErrorResolver,
+  usePasswordLogin,
+} from '@nocobase/app-plugin-authentication/client/actions';
 
-The **Page access** and **System settings** lists in Roles and permissions are built automatically from the client route tree:
+const signUpAvailable = useSignUpAvailable(); // boolean from config.public
+const resetCapability = usePasswordResetCapability(); // query object, NOT a boolean!
+const canResetPassword = resetCapability.data?.passwordResetAvailable === true;
 
-- **Unnamed routes**: For overlays or pages without navigation titles, supply localized labels through the plugin's `pageTitles` (or `client/pages/settings/page-permission-titles.ts` in the default template) without changing page IDs.
-- **Custom settings menu order**: If the application rearranges settings with `systemSettingsMenu`, pass `permissionSettingsMenu(resolveSettingsMenu(...))` as `settingsMenu` in `pageCatalog` so editor ordering matches the live menu. Custom resource editors can read the same ordering via `useSettingsMenuSlots()`.
+const login = usePasswordLogin(); // routes '@' to signIn.email, else signIn.username
+const resolveAuthError = useAuthenticationErrorResolver();
+```
 
-### Extending role and API key editor tabs
+- **Do not treat `usePasswordResetCapability()` as a boolean**: it queries `GET authentication/capabilities` (60-second per-`ApiClient` WeakMap cache) and returns `{ data?: { passwordResetAvailable: boolean }, isPending, isError, refetch }`. Always check `resetCapability.data?.passwordResetAvailable === true`.
+- Additional action hooks include `usePasswordRegistration()`, `usePasswordResetRequest()`, and `usePasswordReset()`.
 
-To add a dedicated tab (such as for a custom surface) or subject picker in **Roles and permissions** or **API keys**, resolve `authorizationSettingsToken` in a client `ServiceProvider`:
+### Dynamic sign-in methods, authenticators, and plugin extensions
 
-- **`roleTabs.add(...)`**: Register a tab with a unique `key`, localized title, lazy component, owned `surfaces` (for example `['portal:*']`), and `targets: ['role', 'apiKey']`. In the `apiKey` target, exclude page permissions and never preselect `sensitive` or `high` risk actions.
-- **`checkSubjects.add(...)`**: Register additional subject pickers (such as teams or departments) for the **Permission check** inspector.
+The default login page (`client/pages/auth/login.tsx`) uses `useAuthenticatorSignInMethods()` and `useAuthenticatorSignInButtons()` to fetch active server authenticators (`GET authentication/signIn`), surface OAuth callback `?error=...` toasts, and trigger in-app SSO (`inApp.match()` / `inApp.signIn()`).
 
-Keep tab edits inside the host form draft until Save so unrelated tabs are never overwritten.
+- **When to pass `authentication({ signInButtons, signInMethods })`**: leave both omitted when using the dynamic login hooks so authenticators enabled in System settings appear automatically. Pass them only when an application hardcodes a fixed login page list.
+- **Registering custom authenticators**: plugins register into `clientAuthenticatorTypesToken` during `boot()` (`clientPlugin`, `signInForm`, `onSignInClick`, `inApp`, `accountSecurityPanel`, `settingsForm`) and augment `AuthClient` typing:
 
-## Next steps
+```ts
+declare module '@nocobase/app-plugin-authentication/client' {
+  interface AuthClientPluginRegistry {
+    customSso: ReturnType<typeof customSsoClientPlugin>;
+  }
+}
+```
 
-- [Pages and menus](pages-and-menus.md): App shell layouts, navigation configuration, and route overlays
-- [API requests](api-requests.md): Calling endpoints with `useApiClient()` and handling `401`/`403` errors
-- [Authorization](../server/authorization.md): Server resource registration, route guards, and row-level policies
+`<AuthenticatorSecurityPanels />` renders authenticator binding panels on Account & security, while `AuthenticationGuard`, `RequiredAuthentication`, and `GuestAuthentication` handle `/login?redirect=<encodedPath>` round-trip navigation.
+
+## Frontend route guards and page permissions
+
+### Six route categories and reserved paths
+
+`pageAccess` and `actionAccess` are exported from **`@nocobase/app-client/plugins`** (not the `@nocobase/app-client` root). `definePortalRoutes` comes from the Enterprise plugin **`@nocobase/app-plugin-multi-portal/client/routes`**.
+
+| Route category | Helper | `auth` | Recommended `authz` |
+| --- | --- | --- | --- |
+| Guest pages (login, register, reset) | `defineAppRoutes` | `'guest'` (required for reserved paths) | Omit (defaults to `'skip'`) |
+| Public / semi-public pages (e.g. `/device`) | `defineAppRoutes` | `'optional'` | Omit (defaults to `'skip'`) |
+| Main workspace pages | `defineAppRoutes` | `'required'` | `pageAccess('orders')` |
+| System settings pages | `defineSystemSettingsRoutes` | `'required'` | `pageAccess('settings.orders')` |
+| Personal settings pages (`/me/*`) | `definePersonalSettingsRoutes` | `'required'` | Omit (defaults to `'skip'`) |
+| Portal pages (Enterprise) | `definePortalRoutes` | Fixed `'required'` (enforced by portal root; omitted on child pages) | Portal permission rules (`pageAccess('<key>')`, `actionAccess(...)`, or `'skip'`) |
+
+Startup validation enforces three rules: reserved paths `/login`, `/register`, `/forgot-password`, and `/reset-password` require `auth: 'guest'`; child routes cannot change inherited `auth`; and the removed `access` field throws immediately.
+
+### Action sub-routes, OR arrays, and fallback defaults
+
+- Use `actionAccess('orders', 'create')` on action dialogs, drawers, or child pages, or pass a non-empty array `[actionAccess('orders', 'update'), actionAccess('orders', 'approve')]` for OR matching.
+- Child routes inherit the nearest ancestor's `authz` when omitted. On top-level `auth: 'required'` routes, omitting `authz` defaults to `'unrestricted'` (with a dev warning) in `defineAppRoutes` and `defineSystemSettingsRoutes`, but defaults to **`'skip'`** in `definePersonalSettingsRoutes`.
+
+### Session cache reset and realtime permission invalidation
+
+- **Topological order and query reset**: `AuthorizationProvider` declares `after: ['@nocobase/app-plugin-authentication:authentication']`. Whenever `sessionKey` changes, it calls `authz.resetSession()` and remounts `<Fragment key={sessionKey}>`, resetting the innermost `RoutesQueryClientProvider` TanStack Query cache so no cross-account data leaks.
+- **Realtime invalidation with draft preservation**: `AuthorizationServiceProvider` subscribes via [Realtime subscriptions](realtime.md) to `authorization:permissions-changed` and `authorization:permissions-changed:global`. During a live recheck, `ClientRoute` hides the mounted page inside React 19 `<Activity mode="hidden">` so unsaved form drafts survive if access remains allowed, and unmounts to the denied view only when access is revoked.
+
+## Button visibility and row-level capabilities
+
+### Using useCan, useRolePermission, and AuthorizationClient
+
+Use hooks from `@nocobase/app-plugin-authorization/client` to guard interactive controls:
+
+```tsx
+import { actionAccess } from '@nocobase/app-client/plugins';
+import {
+  useAuthorizationClient,
+  useCan,
+  useRolePermission,
+} from '@nocobase/app-plugin-authorization/client';
+
+export function OrderToolbar({ orderId }: { orderId: string }) {
+  // Fail-closed: can is false while pending or errored; supports { enabled } and retry()
+  const { can: canApprove, isPending } = useCan(
+    actionAccess('orders', 'approve'),
+    { enabled: Boolean(orderId) },
+  );
+  const { can: canEditRoles } = useRolePermission('edit');
+  const authzClient = useAuthorizationClient();
+
+  if (isPending) return null;
+  return (
+    <div>
+      {canApprove && <button type="button">Approve</button>}
+      {canEditRoles && (
+        <button type="button" onClick={() => void authzClient.invalidate()}>
+          Refresh permissions
+        </button>
+      )}
+    </div>
+  );
+}
+```
+
+- `useCan(check, { enabled? })` compares `check` with `JSON.stringify`, stays fail-closed, and returns `{ can, isPending, error, retry }`.
+- `useAuthorizationRevision()` tracks snapshot revisions; non-React services resolve `authorizationClientToken` (`can`, `snapshot`, `revision`, `invalidate`, `onInvalidated`).
+
+### Combining server-computed row-level capabilities
+
+`useCan()` checks only coarse page or action grants, never record ownership, sharing rules, or state-machine constraints. Drive per-row buttons from server-returned capability flags (such as `record.permissions?.canEdit` or lifecycle `availableTransitions`) intersected with `useCan()`.
+
+## Extending role and API key editors
+
+### Page title mapping and settings menu ordering
+
+- **`pageTitles` format and scope**: `authorization({ pageTitles })` in `client/plugins.ts` (backed by `client/pages/settings/page-permission-titles.ts`) takes `Readonly<Record<string, string>>` mapping **application route `name`s** (`route.source === 'application'` only—never plugin routes) to **application i18n translation keys** (not `{ en-US, zh-CN }` objects).
+- **Menu ordering and lazy `loadSettingsMenuSlots()`**: `client/pages/settings/permission-catalog.ts` aligns editor sections with the sidebar via `permissionSettingsMenu(resolveSettingsMenu(...))`. Custom editors needing menu slots must lazy-load **`loadSettingsMenuSlots()`** from `@nocobase/app-plugin-authorization/client/settings`—`useSettingsMenuSlots` is not directly exported.
+- `client/pages/settings/permission-workspace.ts` is `@deprecated` because server-side `authz.resources.define` now drives the role editor directly.
+
+### Extending role tabs, data rules, and check subjects
+
+`authorizationSettingsToken` (`@nocobase/app-plugin-authorization/client/settings`) exposes four registries:
+
+| Registry | Purpose |
+| --- | --- |
+| `pageTabs` | Top-level permissions tabs (`roles`, `dataRules`, `permissionCheck`) |
+| `ruleTabs` | Data rule tabs (default access, restriction rules, sharing rules) |
+| `roleTabs` | Custom tabs inside the role and API key editors |
+| `checkSubjects` | Subject pickers in Permission check (users, system API keys, personal API keys) |
+
+**Required fields for `roleTabs` targeting `'apiKey'`**: when registering a tab with `targets: ['role', 'apiKey']`, you **must provide non-empty `resourceTypes` or `surfaces`** (plus optional `ownsResource`); otherwise `tabsFor(tabs, 'apiKey')` silently hides the tab from the API key editor. Tab components receive `AuthorizationRoleTabProps` (`value`, `onChange`, `ceiling`, `lapsed`, `unrestricted`, `onSummary`, `onRisky`).
+
+### Integrating the client API keys plugin
+
+The preinstalled `@nocobase/app-plugin-api-keys/client` plugin registers automatically via `ApiKeysServiceProvider`:
+
+- Adds `'api-key'` (`apiKeyClient()`) to `clientAuthenticatorTypesToken`, enabling `authClient.apiKey.*`.
+- Adds `'systemKey'` and `'personalKey'` to `authorizationSettingsToken.checkSubjects` for Permission check simulation.
+- Mounts `/me/api-keys` and `/settings/api-keys` (`pageAccess('settings.apiKeys')`; creation uses `actionAccess('apiKeys', 'manage')`) and exports `API_KEY_ROUTES` and expiry helpers.

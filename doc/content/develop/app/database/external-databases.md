@@ -131,7 +131,7 @@ Metadata files describe these objects; they never create physical tables.
 
 With `naming: { underscored: true, tablePrefix: 'crm_' }` on `externalCrm`, physical table `crm_orders` maps to logical Collection `orders` and column `customer_id` maps to field `customerId`. Metadata documents and Repositories always use these logical names.
 
-At runtime, an external connection defaults to reading handwritten metadata from `database/<connection>/metadata/<name>.json`. You can override that path with a connection-level `metadataStore` or shared `database.metadataStore`, as long as it does not point to a generated `collections/` directory. Standalone `@nocobase/db` scripts must configure a metadata store explicitly; see [Database engine](repositories.md).
+At runtime, an external connection defaults to reading handwritten metadata from `database/<connection>/metadata/<name>.json`. You can override that path with a connection-level `metadataStore` or shared `database.metadataStore`, as long as it does not point to a generated `collections/` directory. Standalone `@nocobase/db` scripts must configure a metadata store explicitly; see [Collections and fields](collections.md) for runtime Collection and metadata access.
 
 Create `database/externalCrm/metadata/customers.json`:
 

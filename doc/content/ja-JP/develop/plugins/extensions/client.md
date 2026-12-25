@@ -1,324 +1,73 @@
 ---
 title: クライアント拡張
-metaDescription: NocoBase 3 プラグインから業務ページ、システム設定と個人設定ページ、ワークスペース専用サイドバー、メニューバッジ、イジェクト可能な Client ページを提供する方法を解説します。
+metaDescription: defineClientPlugin を中心に NocoBase 3 プラグインのクライアント入口を構成し、3 系統ルート、ワークスペース専用サイドバー、ヘッダーアクション、ユーザーメニュー、レイアウト拡張、ルート上書き、プロバイダー、イジェクト可能画面の規約を解説します。
 ---
 
-プラグインは `client/routes.ts` の静的ルート宣言を通じてブラウザーページを提供し、同じ宣言からアプリのナビゲーションメニューやパンくずリストが生成されます。`client/plugin.ts` がルートをまとめ、アプリがプラグインの Client ファクトリーを登録すると読み込まれます。
+プラグインのブラウザー機能は `./client` エントリーから **`defineClientPlugin()`** ファクトリ関数として公開し、ホストアプリの `client/plugins.ts` から任意のオプション付きで呼び出します。基本的なルート・コンポーネント・コンテナ仕様は[ページとメニュー](../../app/client/pages-and-menus.md)および[クライアントサービスとコンテナ](../../app/client/services-and-container.md)を参照し、本ページでは **`defineClientPlugin()` の全スロットとプラグイン固有の契約**を解説します。
 
-このページでは、まず複数ビューを持つヘルプセンタープラグイン（Guide と FAQ の子ページ）を構築し、続けて設定メニュー配置、独立したワークスペースサイドバー、ナビゲーションバッジ、ヘッダーアクション、ページ上書き、イジェクト可能なページルールを解説します。単一ページと API 連携は [最初のプラグインを書く](../start/first-plugin.md)、コンポーネントやフォームは [コンポーネント、スタイル、テーマトークン](client.md)、[UI コンポーネントとインタラクション](../../app/client/components.md)、[データリクエストとフォーム](../../app/client/api-requests.md) を参照してください。
+## `defineClientPlugin` 入口と提供スロット一覧
 
-## エージェントを使う場合
-
-既存のアプリで必要な画面構成を説明します。
-
-```text
-サインイン後のメニューに Help center の項目を持つ help-center プラグインを作成してください。
-Guide と FAQ の子ページを追加し、Guide を既定にしてください。
-切り替え、再読み込み、ブラウザーの履歴操作でも選択ビューを保ち、英語と中国語に対応してください。
-@nocobase/create-plugin を使い、テストとアプリへの登録まで完了してください。
-```
-
-以下では手動実装の手順を説明します。
-
-## 複数ビューを持つプラグインページを作る
-
-### 1. プラグインとページコンポーネントを用意する
-
-コマンドはすべてアプリルートから実行します。ファイルパスは `packages/app-plugin-help-center/` からの相対パスです。
-
-```bash
-pnpm create @nocobase/plugin@beta help-center \
-  --with client.routes --with client.locales
-
-pnpm --filter @nocobase/app-plugin-help-center exec shadcn add \
-  @nocobase/page-container @nocobase/page-header
-```
-
-ジェネレーターが `packages/` へプラグインを追加して `workspace:*` 依存を設定し、`shadcn add` が `PageContainer` と `PageHeader` をプラグインの `client/components/` に配置します。実行時にインポートする `react`、`react-router`、コンポーネントインストーラーが追加した `cn` などの Client 依存を `devDependencies` から `peerDependencies` へ移し（バージョンは維持）、アプリルートで `pnpm install` を実行します。生成済みの `client/plugin.ts` と `client/index.ts` はそのまま保持します。
-
-### 2. ルート、ナビゲーション、アクセス制御を宣言する
-
-`client/routes.ts` を置き換えます。
+`defineServerPlugin()` と異なり、`defineClientPlugin<TOptions>()` は**登録ファクトリ関数** `AppClientPluginFactory<TOptions>` を返します。ほとんどのスロットは静的値または `(options) => ...` 関数の両方を受け付けます。
 
 ```ts
+// client/plugin.ts
 import {
-  defineAppRoutes,
-  type AppClientRouteContribution,
+  defineClientPlugin,
+  type AppClientPluginFactory,
 } from '@nocobase/app-client/plugins';
 
-const routes: readonly AppClientRouteContribution[] = [
-  defineAppRoutes([
-    {
-      name: 'help',
-      path: '/help',
-      auth: 'required',
-      authz: 'skip',
-      navigation: { title: 'title', order: 100 },
-      breadcrumb: { title: 'title' },
-      componentLoader: () => import('./pages/help/index.js'),
-      children: [
-        {
-          name: 'helpGuide',
-          path: 'guide',
-          componentLoader: () => import('./pages/help/guide.js'),
-        },
-        {
-          name: 'helpFaq',
-          path: 'faq',
-          componentLoader: () => import('./pages/help/faq.js'),
-        },
-      ],
-    },
-  ]),
-];
+import headerActions from './header-actions.js';
+import locales from './locales/index.js';
+import serviceProviders from './providers/index.js';
+import reactProviders from './react-providers/index.js';
+import routes from './routes.js';
 
-export default routes;
-```
-
-| フィールド | 役割 |
-| --- | --- |
-| `name` | プラグイン内で安定かつ一意なルート名（全体では `<packageName>:<name>` として識別） |
-| `path` | デプロイ接頭辞を除いたアプリ内パス（子ルートは `guide` のような相対パス） |
-| `auth` | `'required'`（既定）、`'guest'`（サインイン済みユーザーをリダイレクト）、`'optional'`。子孫は継承し変更不可 |
-| `authz` | `pageAccess('<id>')`、`actionAccess('<resource>', '<action>')`、`'skip'`、`'unrestricted'` で権限ガードを宣言 |
-| `componentLoader` | 既定エクスポートが React コンポーネントであるモジュールを遅延読み込み（`.js` 拡張子を使用） |
-| `navigation` | メニュー項目を追加。`title` はプラグイン名前空間の翻訳キー、`icon` は `className` を受け取るコンポーネント、`order` が小さいほど先頭に表示 |
-| `breadcrumb` | `navigation` とは独立してパンくず項目を追加（パラメーター付きページ可。タブ、ダイアログ、ドロワーには設定しない） |
-| `children` | 親ページの `<Outlet />` に描画される入れ子の子ルート |
-
-`path` に `/main` などのデプロイ接頭辞を含めないでください。動的パラメーター（`:id`）やワイルドカードを持つパスは固定リンク先にならないため `navigation` を宣言できません。
-
-保護が必要な業務ページでは `@nocobase/app-client/plugins`（共有コードでは `@nocobase/authorization/core`）から `pageAccess` と `actionAccess` をインポートし、各パスの最初の保護ページに `authz` を指定します。
-
-```ts
-authz: pageAccess('orders')
-```
-
-`[pageAccess('orders'), pageAccess('reports')]` のような配列はいずれかに一致すれば許可されます。`componentLoader` を持たないナビゲーショングループには `authz` を付けられません。拒否されたページはメニューから除外され `componentLoader` も実行されません。Client の `auth` と `authz` は画面遷移の制御のみであり、サーバー API の認証と認可の代わりにはなりません。詳細は [ルートと HTTP API](server.md) を参照してください。
-
-### 3. 親ページと子ページを実装する
-
-`client/pages/help/index.tsx` を作成します。
-
-```tsx
-import { useTranslation } from '@nocobase/i18n/client';
-import type { ReactElement } from 'react';
-import {
-  matchPath,
-  Navigate,
-  NavLink,
-  Outlet,
-  useLocation,
-  useResolvedPath,
-} from 'react-router';
-
-import { PageContainer } from '#components/page-container';
-import { PageHeader } from '#components/page-header';
-
-export default function HelpPage(): ReactElement {
-  const { t } = useTranslation();
-  const location = useLocation();
-  const parentPath = useResolvedPath('.');
-  const isParentEntry = matchPath(
-    { path: parentPath.pathname, end: true },
-    location.pathname,
-  );
-
-  if (isParentEntry) {
-    return (
-      <Navigate to={{ pathname: 'guide', search: location.search }} replace />
-    );
-  }
-
-  return (
-    <PageContainer>
-      <PageHeader title={t('title')} />
-      <nav aria-label={t('sections')} className='flex gap-4 border-b pb-3'>
-        <NavLink
-          to={{ pathname: 'guide', search: location.search }}
-          className='text-muted-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground'
-        >
-          {t('guide.title')}
-        </NavLink>
-        <NavLink
-          to={{ pathname: 'faq', search: location.search }}
-          className='text-muted-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground'
-        >
-          {t('faq.title')}
-        </NavLink>
-      </nav>
-      <Outlet />
-    </PageContainer>
-  );
-}
-```
-
-ページ単位のタブは既定で子ルートとして設計します。`useResolvedPath('.')` と `matchPath({ path: parentPath.pathname, end: true }, location.pathname)` で親 URL ちょうどへのアクセスを判定し、`location.search` を保ったまま `replace` で既定タブへリダイレクトします。存在しない `index` フィールドを独自に足さず、明示的に開かれた子 URL を既定外や権限不足を理由にリダイレクトしないでください。タブごとに権限が異なる場合は、権限読み込み完了後に最初にアクセス可能なタブを選び、アクセス可能なタブがない場合は空状態や拒否表示を出します。
-
-`client/pages/help/guide.tsx` と `client/pages/help/faq.tsx` を作成します。
-
-```tsx
-// client/pages/help/guide.tsx
-import { useTranslation } from '@nocobase/i18n/client';
-import type { ReactElement } from 'react';
-
-export default function GuidePage(): ReactElement {
-  const { t } = useTranslation();
-  return (
-    <section className='space-y-2'>
-      <h2 className='text-lg font-semibold'>{t('guide.title')}</h2>
-      <p className='text-sm text-muted-foreground'>{t('guide.content')}</p>
-    </section>
-  );
-}
-```
-
-```tsx
-// client/pages/help/faq.tsx
-import { useTranslation } from '@nocobase/i18n/client';
-import type { ReactElement } from 'react';
-
-export default function FaqPage(): ReactElement {
-  const { t } = useTranslation();
-  return (
-    <section className='space-y-2'>
-      <h2 className='text-lg font-semibold'>{t('faq.title')}</h2>
-      <p className='text-sm text-muted-foreground'>{t('faq.content')}</p>
-    </section>
-  );
-}
-```
-
-子ビューは親の `PageContainer` 内に描画されるため、二重のコンテナや見出しを重ねません。URL 対応のルートダイアログやドロワーを使う場合は、オーバーレイ用コンポーネントをプラグインへコピーし、`RouteDialog` や `RouteDrawer` を返す親側ではなく、その内部で描画される子コンポーネントから `useRouteOverlay()` を呼び出してください。
-
-### 4. 翻訳を追加し、テストして登録する
-
-`client/locales/en-US.ts`、`client/locales/zh-CN.ts` をはじめ対応する 10 言語すべてに型安全な翻訳リソースを用意し（詳細は [クライアントサービスと多言語対応](client.md) を参照）、`client/locales/index.ts` では動的インポートを維持します。
-
-`tests/client/routes.test.tsx` で実際のルート宣言とコンポーネント読み込みを検証します。
-
-```tsx
-import { renderWithApp } from '@nocobase/app-testing/client';
-import type { AppClientRouteDefinition } from '@nocobase/app-client/plugins';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
-import type { ReactElement } from 'react';
-import { Route, Routes, useLocation, useNavigate } from 'react-router';
-import { describe, expect, it } from 'vitest';
-
-import helpCenter from '../../client/index.js';
-import routes from '../../client/routes.js';
-
-async function renderRoute(
-  definition: AppClientRouteDefinition,
-): Promise<ReactElement> {
-  const Component = definition.componentLoader
-    ? (await definition.componentLoader()).default
-    : undefined;
-  const children = await Promise.all(
-    (definition.children ?? []).map(renderRoute),
-  );
-  return (
-    <Route
-      key={definition.name}
-      path={definition.path}
-      element={Component ? <Component /> : undefined}
-    >
-      {children}
-    </Route>
-  );
+export interface HelpCenterOptions {
+  readonly enabled?: boolean;
 }
 
-function LocationProbe(): ReactElement {
-  const location = useLocation();
-  const navigate = useNavigate();
-  return (
-    <>
-      <output data-testid='location'>
-        {location.pathname}
-        {location.search}
-      </output>
-      <button onClick={() => void navigate(-1)}>Back</button>
-    </>
-  );
-}
-
-async function openPage(route: string, locale = 'zh-CN'): Promise<void> {
-  const children = await Promise.all(
-    routes.flatMap((contribution) => contribution.routes).map(renderRoute),
-  );
-  await renderWithApp(
-    <>
-      <Routes>{children}</Routes>
-      <LocationProbe />
-    </>,
-    {
-      plugins: [helpCenter()],
-      namespace: '@nocobase/app-plugin-help-center',
-      locale,
-      route,
-    },
-  );
-}
-
-describe('help center navigation', () => {
-  it.each(['/help', '/help/'])(
-    'redirects only the parent %s and preserves query and history',
-    async (parent) => {
-      await openPage(`${parent}?from=menu`);
-      expect(
-        await screen.findByRole('heading', { name: '使用指南' }),
-      ).toBeInTheDocument();
-      expect(screen.getByTestId('location')).toHaveTextContent(
-        '/help/guide?from=menu',
-      );
-      fireEvent.click(screen.getByRole('link', { name: '常见问题' }));
-      expect(
-        await screen.findByRole('heading', { name: '常见问题' }),
-      ).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: '常见问题' })).toHaveAttribute(
-        'aria-current',
-        'page',
-      );
-      fireEvent.click(screen.getByRole('button', { name: 'Back' }));
-      await waitFor(() =>
-        expect(screen.getByTestId('location')).toHaveTextContent(
-          '/help/guide?from=menu',
-        ),
-      );
-    },
-  );
-
-  it('keeps a direct child URL and renders English', async () => {
-    await openPage('/help/faq?from=link', 'en-US');
-    expect(
-      await screen.findByRole('heading', { name: 'FAQ' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Help center' }),
-    ).toBeInTheDocument();
+const helpCenter: AppClientPluginFactory<HelpCenterOptions> =
+  defineClientPlugin<HelpCenterOptions>({
+    packageName: '@nocobase/app-plugin-help-center',
+    serviceProviders,
+    reactProviders,
+    routes: (options) =>
+      options.enabled === false ? routes.map((r) => ({ ...r, disabled: true })) : routes,
+    locales,
+    headerActions,
   });
-});
+
+export default helpCenter;
 ```
 
-プラグイン検証と登録を実行し、起動中のアプリで動作を確認します。
+| フィールド | `(options) =>` 対応 | 役割 |
+| --- | --- | --- |
+| `packageName` | いいえ | `package.json#name` と一致するスコープ付きパッケージ名（既定翻訳名前空間・グローバルルート ID `<packageName>:<name>`） |
+| `routes` | はい | `defineAppRoutes()`・`defineSystemSettingsRoutes()`・`definePersonalSettingsRoutes()` によるルート定義 |
+| `serviceProviders` | はい | `(app, { packageName, source, options })` を受け取るクライアント `ServiceProvider` コンストラクター配列 |
+| `reactProviders` | はい | `root` / `application` 層の React Provider（`before` / `after` 順序制御に対応） |
+| `locales` | いいえ | クライアント 12 言語の遅延読み込みマニフェスト。[多言語拡張](i18n.md)参照 |
+| `headerActions` | はい | ヘッダー右上（アカウントメニューの左）に配置するアクションボタン |
+| `userMenuItems` | はい | サインイン済みアカウントドロップダウンの項目（独立ダイアログ用 `overlay` 対応） |
+| `layoutExtensions` | はい | サインイン後レイアウト全体を包む `provider` と本文右横の `aside` パネル（常駐アシスタント等） |
+| `routeComponentOverrides` | はい | パス・認証・認可・メニュー・子ルートを保ったまま既存ルートの画面コンポーネントを差し替え |
 
-```bash
-pnpm --filter @nocobase/app-plugin-help-center format
-pnpm --filter @nocobase/app-plugin-help-center check
-pnpm nocobase plugin register @nocobase/app-plugin-help-center --no-install --dry-run
-pnpm nocobase plugin register @nocobase/app-plugin-help-center --no-install
-pnpm dev
-```
+> [!NOTE]
+> `defineClientPlugin()` にクライアント用の `config` 項目はありません。UI 既定値はホストの `client/config/` が所有し、サーバー公開値は `app.config.public.get()` から読み取ります（[設定拡張](configuration.md)）。起動時に静的登録される Provider・ヘッダーアクション・レイアウト拡張は全ページで読み込まれるため、ラッパーは軽量に保ち重い画面は `React.lazy()` で遅延読み込みしてください。
 
-サイドバーからの遷移（`/main/help/guide`）、`/main/help?from=menu` のクエリー保持、`/main/help/faq` の直接再読み込み、履歴の戻る進む、言語切り替え、未サインイン時のリダイレクト、および `pnpm build` の成功を確認します。
+## ルート提供：業務画面・システム設定・個人設定
 
-## システム設定と個人設定メニューの配置
+### 3 系統の登録関数と `disabled` フラグ
 
-業務ページは `defineAppRoutes()` を使い、管理設定ページは `defineSystemSettingsRoutes()` で `/settings` 配下に、個人向けの自己設定ページは `definePersonalSettingsRoutes()` で `/me` 配下に登録します。`client/routes.ts` から複数の提供内容を配列で返せます。
+`client/routes.ts` は配列で 3 領域を同時にエクスポートできます。
 
-### システム設定ルート
+| ヘルパー関数 | マウント先 | 既定権限と用途 |
+| --- | --- | --- |
+| `defineAppRoutes(routes, options?)` | アプリルート | 業務画面・モジュールワークスペース。`auth` と `authz`（例：`pageAccess('orders')`）を明示 |
+| `defineSystemSettingsRoutes(routes, options?)` | `/settings` | 管理設定。`parent: SYSTEM_SETTINGS_CATEGORIES.<cat>`（`account`・`ai`・`messages`・`automation`・`data`・`application`・`system`・`other`）で分類。`authz` 省略時は無制限管理者のみ |
+| `definePersonalSettingsRoutes(routes, options?)` | `/me` | 個人セルフサービス画面（設定・個人キー）。`parent: PERSONAL_SETTINGS_CATEGORIES.<cat>`（`account` / `integrations`）で分類。既定で全サインインユーザー許可 |
 
-システム設定の `path` は `/settings` からの相対パスです（カテゴリー名は URL に含まれません）。トップレベルページは `SYSTEM_SETTINGS_CATEGORIES`（`account`、`ai`、`messages`、`automation`、`data`、`application`、`system`、`other`）を `parent` に指定します。
+プラグインオプションで標準ページを無効化できるようにする場合（例：`agents({ chatRoutes: false })`）は、配列から削るのではなく `{ disabled: true }` を渡します。これによりパスをアプリへ開放しつつ、対象ルート ID を参照する上書きやヘッダーボタンがエラーにならず自動的に無効化されます。
 
 ```ts
 import {
@@ -326,147 +75,119 @@ import {
   defineSystemSettingsRoutes,
   pageAccess,
   SYSTEM_SETTINGS_CATEGORIES,
+  type AppClientRouteContribution,
 } from '@nocobase/app-client/plugins';
-import { HardDrive } from 'lucide-react';
 
-export default [
-  defineAppRoutes([/* 業務ページ */]),
-  defineSystemSettingsRoutes([
-    {
-      parent: SYSTEM_SETTINGS_CATEGORIES.data,
-      name: 'storageSettings',
-      path: '/storage', // /settings/storage に解決
-      authz: pageAccess('settings.fileStorage'),
-      navigation: {
-        title: 'settings.storage',
-        description: 'settings.storageDescription',
-        icon: HardDrive,
-        order: 100,
+export function buildRoutes(enablePages = true): readonly AppClientRouteContribution[] {
+  return [
+    defineAppRoutes(
+      [
+        {
+          name: 'help',
+          path: '/help',
+          auth: 'required',
+          authz: pageAccess('help'),
+          navigation: { title: 'navigation.help', order: 100 },
+          breadcrumb: { title: 'navigation.help' },
+          componentLoader: () => import('./pages/help/index.js'),
+        },
+      ],
+      { disabled: !enablePages },
+    ),
+    defineSystemSettingsRoutes([
+      {
+        parent: SYSTEM_SETTINGS_CATEGORIES.application,
+        name: 'helpSettings',
+        path: '/help', // /settings/help として登録
+        authz: pageAccess('settings.help'),
+        navigation: { title: 'settings.title', order: 100 },
+        breadcrumb: { title: 'settings.title' },
+        componentLoader: () => import('./pages/help/settings.js'),
       },
-      breadcrumb: { title: 'settings.storage' },
-      componentLoader: () => import('./pages/storage-settings.js'),
-    },
-  ]),
-];
+    ]),
+  ];
+}
 ```
 
-システム設定配置のルール：
+### パッケージ横断マウント・独立サイドバー・バッジ
 
-- 組み込みカテゴリーは 100 刻みの順序（`account` 100、`ai` 200、`messages` 300、`automation` 400、`data` 500、`application` 600、`system` 700、`other` 900）を持ちます。通常カテゴリーは既定で項目をトップレベルに展開し、`ai` は既定で折りたたまれたサブメニューとして表示されます。
-- 複数ビューを持つ設定モジュールはカテゴリー内で `kind: 'module'` グループとして宣言し、子ページを URL 対応のタブにします。折りたたみサブメニューは `kind: 'submenu'` を使います。独自カテゴリーを追加するプラグインは `parent`、`path`、`breadcrumb` を持たないルートグループに `category: true`（必要なら `submenu: true`）を設定します。
-- `authz` を省いたシステム設定ページは無制限管理者のみがアクセスできます。必ず安定した `pageAccess(...)` を宣言し、サーバー API 側は `actionAccess(...)` で独立して保護してください（サーバー側でページ権限をチェックしません）。
-- アプリは `config.yml` の `client.systemSettings`（`entry`: `sidebar` | `header` | `none`、`enabled`）で入口位置を制御し、`client/config/settings-menu.ts` や `client/config/app-menu.ts` で並び順やグルーピングをカスタマイズします。任意表示にしたいルートには `navigation.visibility: 'optional'` を指定しておくと、アプリが明示配置するまで既定メニューから隠れます。
+- **パッケージ横断マウント（`parent`）**：`defineAppRoutes()` のルート項目に `parent: '<packageName>:<groupName>'` を指定すると他プラグインのナビゲーショングループ配下へ接続できます（翻訳名前空間は提供プラグイン側を維持）。特定アプリのみ表示したい入口には `navigation.visibility: 'optional'` を指定します。
+- **ワークスペース独立サイドバー（`route.sidebar`）**：`defineAppRoutes()` 配下の `auth: 'required'` かつシェル付きルートのみ指定可能（ネスト不可・設定画面不可）。`primaryAction`・`footerItems`・遅延読み込み `contentLoader` に対応し、ページ側では `useRouteSidebarActive()` で有効状態を確認します。
+- **ナビゲーションバッジ（`navigation.badge`）**：`{ count, tone?: 'default' | 'attention' }` または `undefined` を返す React Hook を渡します（`0` で非表示）。レンダリングごとの直接リクエストは避け、リアルタイム無効化やクエリキャッシュから参照してください。
 
-### 個人設定ルート
+## ヘッダーアクション・ユーザーメニュー・レイアウト拡張
 
-サインイン中のユーザーが自身のプロフィール、API キー、連携アカウントを管理するページは `definePersonalSettingsRoutes()` で `/me` 配下に宣言し、`PERSONAL_SETTINGS_CATEGORIES`（`account` または `integrations`）へ分類します。
+### `headerActions` と `userMenuItems`
+
+`name` はホストが非表示化・差し替えに使う安定契約のため、アプリと全プラグイン間で一意にしてください。
 
 ```ts
 import {
-  definePersonalSettingsRoutes,
-  PERSONAL_SETTINGS_CATEGORIES,
+  defineHeaderActions,
+  defineUserMenuItems,
 } from '@nocobase/app-client/plugins';
 
-export default definePersonalSettingsRoutes([
+export const headerActions = defineHeaderActions([
   {
-    parent: PERSONAL_SETTINGS_CATEGORIES.integrations,
-    name: 'myMailAccounts',
-    path: '/mail-accounts', // /me/mail-accounts に解決
-    navigation: { title: 'me.mailAccounts' },
-    breadcrumb: { title: 'me.mailAccounts' },
-    componentLoader: () => import('./pages/me/mail-accounts.js'),
+    name: 'notificationsInbox',
+    order: 20,
+    placement: 'beforeAccount', // モバイルでもアカウントメニュー左に維持
+    auth: 'required',           // 既定は 'required'。未サインインヘッダーに出す場合は 'optional'
+    routeId: '@nocobase/app-plugin-notification:inbox', // 対象ルート除外・権限なし時は自動非表示
+    component: InboxButton,
+  },
+]);
+
+export const userMenuItems = defineUserMenuItems([
+  {
+    name: 'switchWorkspace',
+    order: 50,
+    component: SwitchWorkspaceMenuItem,
+    // ドロップダウン外へ描画されるため、メニューが閉じてもダイアログが維持される
+    overlay: SwitchWorkspaceDialog,
   },
 ]);
 ```
 
-個人設定ページで `authz` を省略するとすべてのサインイン済みユーザーに許可され（`auth: 'required'`、`authz: 'skip'`）、ロール権限ツリーには含まれません。対応するサーバー API は必ずセッション上の現在ユーザー自身のデータのみを読み書きしてください。管理面と個人面の両方がある機能はそれぞれのサーフェスにページを宣言します。設定 API と編集画面の設計は [プラグイン設定とシステム設定](configuration.md) を参照してください。
+別の任意プラグイン画面へリンクする場合は `routeId` を固定せず、コンポーネント内で `useHasRoute('<packageName>:<routeName>')` を確認して描画します。
 
-## ワークスペース専用サイドバー（`route.sidebar`）
+### `layoutExtensions` と `routeComponentOverrides`
 
-承認、メール、ナレッジベースのように独自の左サイドバーを持つ業務モジュールでは、`defineAppRoutes()` のページまたはグループに `sidebar` を宣言できます。
-
-- `sidebar: true` を指定すると、そのルート配下に入った際にシェルがメインメニューを子ルートから構築した独立サイドバー（上部に「戻る」付き）へ切り替えます。メインサイドバーには親ルートのみが表示され、子ルートはモジュール側のサイドバーに収まります。
-- `AppClientRouteSidebar` オブジェクトを渡すと、`primaryAction`、`footerItems`、カスタム `backLabel`、またはメールフォルダーや会話履歴、ドキュメントツリーのようなデータ駆動ナビゲーションを遅延読み込みする `contentLoader` を追加できます。
+- **`layoutExtensions`**：サインイン済みシェルを包む `provider` や本文右側の常駐 `aside` パネル（AI アシスタントドロワー等）を一意な `name` で登録します。
+- **`routeComponentOverrides`**：商用拡張や組み合わせプラグインで既存画面を差し替えます（パス・認証・認可・子ルートは維持）。元ルートの表示形式（ダイアログ・ドロワー・子ページ等）を引き継ぐ場合は **`presentation: 'inherit'`** を必ず明示してください（省略時は継承されません）。
 
 ```ts
-import { defineAppRoutes, pageAccess } from '@nocobase/app-client/plugins';
-import { Mail, PenSquare, Settings } from 'lucide-react';
-
-export default defineAppRoutes([
+routeComponentOverrides: () => [
   {
-    name: 'mail',
-    path: '/mail',
-    auth: 'required',
-    authz: pageAccess('mail'),
-    navigation: { title: 'navigation.mail', icon: Mail },
-    sidebar: {
-      backLabel: 'navigation.back',
-      primaryAction: { routeId: 'mailCompose', title: 'navigation.compose', icon: PenSquare },
-      footerItems: [{ routeId: 'settingsMail', icon: Settings }],
-      contentLoader: () => import('./sidebar/mail-sidebar.js'),
-    },
-    componentLoader: () => import('./pages/mail/layout.js'),
-    children: [
-      // ワークスペース内の子ルート
-    ],
+    routeId: '@nocobase/app-plugin-approvals:center',
+    componentLoader: () => import('./pages/pro-center.js'),
+    presentation: 'inherit',
   },
-]);
+],
 ```
 
-`route.sidebar` の制約とランタイム Hook：
+## クライアント ServiceProvider・React Provider・コンポーネント公開
 
-- `sidebar` は `defineAppRoutes()` 上の `auth: 'required'` かつアプリシェルを使用するルート（`layout: 'none'` 以外）でのみ利用できます。子孫に別の `sidebar` をネストすることはできず、すでに独自サイドバーを持つシステム設定や個人設定ルートでも指定できません。
-- `primaryAction` と `footerItems` の `routeId` には同一パッケージ内のルート名、他パッケージの `<packageName>:<name>`、アプリルートの `app:<name>` を指定でき、対象ページの `authz` を満たすユーザーにのみ表示されます。
-- `contentLoader` が読み込むコンポーネントには `{ routeId, collapsed, closeMobile }`（`AppClientRouteSidebarContentProps`）が渡され、戻るリンク、主ボタン、フッター項目、折りたたみ状態、モバイルドロワーはシェルが維持します。
-- ページ側では `@nocobase/app-client` の `useRouteSidebarActive()` を呼び出し、シェルが独立サイドバーを表示しているか確認します。`undefined` の場合（カスタムシェルや `sidebarMenus` で無効化された場合）はページ内ナビゲーションへフォールバックします。
+### `options` によるサービスと React コンテキスト制御
 
-## ナビゲーションバッジ、グループ、レイアウト、ヘッダーアクション
+- **クライアント `ServiceProvider`**：コンストラクターは `constructor(app: ClientApplication, context: ClientServiceProviderContext<TOptions>)` を受け取り、`context.options` に応じて `register()`・`boot()`・`shutdown()` でクライアントサービス Token を管理します。
+- **`reactProviders`**：`name`・`component`・`layer`（`'root'` / `'application'`）および任意の `before` / `after` を宣言します。サービス状態の変化は自動再描画しないため、購読 Hook または Context で橋渡しします。
 
-### メニューグループと他パッケージへの追加
+### プラグイン UI コンポーネント所有権とイジェクト可能画面
 
-- **メニューグループ**：`componentLoader` を置かず `name`、`navigation`、`children` を宣言します。`path` を省略すれば URL を変えずにメニューだけ束ねられ、`path` を指定すれば子ルートの接頭辞になります。
-- **別パッケージのグループへの追加**：`defineAppRoutes()` のルートエントリは `parent: '<package-name>:<group-name>'`（同一パッケージならグループ名のみ）を指定して既存グループやレイアウトルートに子を追加できます。パスは接続先からの相対解決になりますが、翻訳名前空間は提供元プラグインのまま保たれます。`children` 内の要素に `parent` は指定できません。
+- **コンポーネント所有権と `#imports`**：プラグインへ導入した shadcn / NocoBase UI Library プリミティブはプラグインの `client/components/` に帰属し、`package.json#imports` と `publishConfig.imports`（`#components/*`・`#hooks/*`・`#lib/*`）で解決します。実行時クライアント依存（`react`・`react-router`・`@base-ui/react`・`cn`・`lucide-react` 等）は `peerDependencies` へ配置します。
+- **イジェクト可能画面（`nocobase.ejectable.client`）**：`nocobase plugin eject` 対象ページは純粋な構成コンポーネントに保ち、相対インポート（`./`・`../`）を禁止し、独自テキストを描画するページでは必ず `useTranslation('<packageName>')` を明示します（[ソースコードカスタマイズ](../delivery/source-customization.md)）。
 
-### ナビゲーションバッジ
+## 検証とテスト
 
-`navigation.badge` はメニュー項目の横に件数（未読件数や未処理タスク数など）を表示します。`{ count, tone?: 'default' | 'attention' }` または `undefined` を返す React Hook を渡します（`undefined` または `0` のときは非表示になります）。
+`@nocobase/app-testing/client`（`renderWithApp`・`answerApi`）で実プラグイン登録・ルート遷移・権限による非表示・言語切替を検証します（[プラグインテスト](../delivery/testing.md)）。
 
-```ts
-import { defineAppRoutes } from '@nocobase/app-client/plugins';
-import { useUnreadCount } from './hooks/use-unread-count.js';
-
-export default defineAppRoutes([
-  {
-    name: 'inbox',
-    path: '/inbox',
-    authz: 'skip',
-    navigation: {
-      title: 'navigation.inbox',
-      badge: () => {
-        const unread = useUnreadCount();
-        return unread ? { count: unread, tone: 'attention' } : undefined;
-      },
-    },
-    componentLoader: () => import('./pages/inbox.js'),
-  },
-]);
+```bash
+pnpm --filter @nocobase/app-plugin-help-center check
 ```
 
-バッジ Hook はサインイン中のセッション内で実行され、ユーザー切り替え時に自動で初期化されます。リアルタイムトピックや更新時のキャッシュ無効化で最新化されたクエリーから値を読み取り、描画のたびに直接リクエストを発行しないでください。
+## 関連ドキュメント
 
-### レイアウトモードとヘッダーアクション
-
-- **レイアウトモード**：`layout` を省略すると標準の最大幅レイアウトになります。ボードや図表など横幅いっぱいに広げたい業務ページやシステム設定ページでは `layout: 'fullWidth'` を、全画面表示や印刷ビュー（業務ルートのみ）ではサインインと `authz` を保ったままシェルを省く `layout: 'none'` を指定します。子ルートは親レイアウトを共有します。
-- **ヘッダーアクション**：`defineClientPlugin()` の `headerActions: defineHeaderActions([...])` でアカウントメニュー左側にボタンを追加できます。一意な `name`、`order`、`component`、任意の `badge` や `visibility: 'optional'`、および対象ページの `routeId`（`<packageName>:<routeName>`）を指定すると、対象ページが除外または拒否された際にボタンも自動で隠れます。別プラグインへの任意ショートカットでは `routeId` を省略し、コンポーネント内で `useHasRoute('<packageName>:<routeName>')` を使って表示制御します。
-- **上書きと除外**：安定した `<packageName>:<routeName>` ID をドキュメント化しておくと、アプリ側で `defineAppRuntime()` の `routeComponentOverrides`（パス、認証、権限、メニュー、子ルートを維持してコンポーネントだけ差し替え）や `excludedRouteIds` による除外が可能になります。任意ページへのリンクを描画する前には `useHasRoute()` で登録状態を確認します。
-
-## イジェクト可能な Client ページのルール
-
-アプリが `nocobase plugin eject` でページをコピーして独自編集できるようにする場合は、`package.json` の `nocobase.ejectable.client` にルート `name` をキーとして登録し、次のルールを守ります。
-
-- **ページファイルは組み立て専用に保つ。** データ取得、フォーム状態、保存処理はエクスポートした Hook と再利用コンポーネントに分離し、ページファイルはそれらを組み合わせて既定エクスポートするだけにします。
-- **パッケージ名インポートのみを使う。** イジェクト対象のページファイルに相対インポート（`./` や `../`）を含めず、プラグイン自身のコードは公開エントリ（例：`@nocobase/app-plugin-users/client`）から、汎用 UI は `#components/*`、`#hooks/*`、`#lib/*` からインポートします。
-- **独自テキストを描画するページは名前空間を明示する。** アプリの `client/overrides/` へイジェクトされるとプラグイン既定のルート名前空間を継承しなくなるため、ページ自身が文言を描画する場合は `useTranslation('<package name>')` を完全なパッケージ名で呼び出します。コンポーネントの組み立てやリダイレクトのみを行うページでは `useTranslation` は不要です。
-- **`validateEjectableManifest()` と `pnpm plugins:check` で検証する。** 登録したルート名や参照している公開エクスポートの変更は互換性を壊す変更になります。
-
-詳細は [イジェクト可能なページと API ルート](../delivery/source-customization.md) を、アプリ側のルーティング構成は [ページ、ルート、ナビゲーション](../../app/client/pages-and-menus.md) を参照してください。
+- アプリ側のクライアント基礎：[ページとメニュー](../../app/client/pages-and-menus.md)、[クライアントサービスとコンテナ](../../app/client/services-and-container.md)、[コンポーネント](../../app/client/components.md)
+- プラグインの他拡張：[サーバー拡張](server.md)、[設定拡張](configuration.md)、[多言語拡張](i18n.md)
+- イジェクトと全体構成：[ソースコードカスタマイズ](../delivery/source-customization.md)、[プラグイン構成](../start/plugin-structure.md)

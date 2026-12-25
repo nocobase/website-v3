@@ -1,27 +1,121 @@
 ---
 title: 应用专属 CLI
-metaDescription: 使用 @nocobase/app-cli-client 为 NocoBase 3 应用提供独立品牌 CLI 客户端，基于 OpenAPI 与 cliRoute() 动态暴露业务命令，落实 scopedKeys 与 humanOnly 安全边界，打包 ai/skills/ 技能并支持账号菜单一键安装。
+metaDescription: "基于 OpenAPI、cliRoute() 与 @nocobase/app-cli-client 构建 NocoBase 3 应用专属品牌 CLI，掌握外部 CLI 访问的运行时开关、只读与模块管控、跨平台打包分发及本地联调排错。"
 ---
 
-每个 NocoBase 3 应用都可以拥有专属品牌的独立 CLI（例如 `my-app`）。用户和外部编码 Agent（如 Claude Code、Codex、T3 Code 等）可以在本机登录应用并通过网络执行服务端业务操作，无需应用源码或数据库连接配置。
+每个 NocoBase 3 应用都可以发布一个带有自有品牌名的独立 CLI 客户端（例如 `my-app`），让成员和外部 Coding Agent（如 Claude Code、Codex、T3 Code）在本机登录后通过 HTTP 执行服务端业务操作，无需接触源码或数据库连接。
 
-`@nocobase/app-cli-client` 负责登录、从 `GET /api/cli/manifest` 动态发现命令、统一 `--json` 输出与 HTTP 调用；全部业务逻辑、参数校验和权限控制仍在服务端执行。
+与面向本地应用目录的 `pnpm nocobase app ...` 不同（见 [编写应用命令](app-commands.md)），应用专属 CLI 由服务端 OpenAPI 清单动态派生命令，全部业务逻辑、入参校验、行级权限与纵深访问控制均在服务端执行。面向管理员的界面操作说明另见 [CLI 与 MCP](../../../manual/foundation/cli-and-mcp.md)。
 
-## 什么时候需要独立应用 CLI
+## 架构与命令派生原理
 
-| 场景 | 入口 |
+服务端由 `@nocobase/app-server/router` 内置的 `CliService`（`cliToken`）与客户端 `@nocobase/app-cli-client` 配合工作：客户端本身只固化通用认证和本地工具命令，所有业务命令在连接服务器时实时派生。
+
+### 从 OpenAPI 到 /api/cli/manifest 与 llms.txt
+
+服务端自动扫描所有通过 `describeRoute()` 注册的路由并暴露两个发现端点：
+
+- **`GET /api/cli/manifest`**：输出版本 4（`CLI_MANIFEST_VERSION = 4`）的命令清单，支持 `ETag` 与 `304 Not Modified`。清单包含当前调用者身份（`identity`）、当前允许执行的业务命令列表（`commands`），以及因身份或权限被扣留的条目说明（`withheld`，按 `identity` 或 `action` 分类）。
+- **`GET /api/cli/llms.txt`**：面向外部 Coding Agent 生成紧凑的 Markdown 命令参考，展示命令语法、参数与提示说明，可通过 `cli.describe()` 补充应用级使用说明。
+
+`@nocobase/app-cli-client` 在客户端内置以下基础子命令，其余业务子命令完全来自清单动态挂载：
+
+| 内置子命令 | 作用 |
 | --- | --- |
-| 在应用目录内执行维护或数据导出 | [编写应用命令与接入插件命令](app-commands.md)，如 `pnpm nocobase app statuses export` |
-| 使用插件提供的本地维护或开发命令 | [编写应用命令与接入插件命令](app-commands.md)，如 `pnpm nocobase notice-cli preview` |
-| 让用户、CI 脚本或编码 Agent 联网操作已运行应用 | 独立应用 CLI，如 `my-app orders list`、`my-app user options` |
+| `login` / `logout` / `whoami` | 发起设备授权登录、登出当前会话、查询登录用户与服务器信息 |
+| `profile` | 管理多套服务器环境与默认配置 |
+| `docs` | 拉取命令帮助与服务端 `llms.txt` 参考 |
+| `skills` | 安装与更新应用随 CLI 分发的 Agent Skills |
+| `completion` / `logs` / `acp` | 生成 Shell 补全、查看本地日志、提供 ACP 协议接入 |
+| `update` | 检查并在线更新 CLI 版本，或自动同步管理员重命名后的新命令名 |
 
-独立 CLI 根据服务端的 OpenAPI 描述与命令清单动态生成命令。在 `cli/commands/` 下新增文件不会将其暴露为远程业务命令。
+### 使用 cliRoute 定制参数、readBinding 与幂等键
 
-## 配置 CLI 品牌与服务端前提
+在服务端路由的 `describeRoute()` 中展开 `...cliRoute(options)` 可以精确控制命令映射；传入 `...cliRoute(false)` 可显式将该路由隐藏出 CLI 清单。常用配置项如下：
 
-### 以 `package.json` 为单一配置源
+```ts
+import {
+  apiErrorResponses,
+  apiValidator,
+  cliRoute,
+  dataResponse,
+  describeRoute,
+} from '@nocobase/app-server/router';
 
-在 `package.json` 的 `nocobase.cli` 中配置客户端品牌，并在 `devDependencies` 中添加兼容版本的 `@nocobase/app-cli-client`：
+router.post(
+  '/orders/:id/approve',
+  authz.guard(ORDERS_APPROVE),
+  describeRoute({
+    tags: ['Orders'],
+    operationId: 'approveOrder',
+    summary: 'Approve or return a sales order',
+    security: [{ cookieAuth: [] }, { apiKeyAuth: [] }, { runToken: [] }],
+    ...cliRoute({
+      command: 'orders approve',
+      action: 'orders/approve',
+      args: [{ name: 'id', from: 'path', param: 'id', description: 'Order ID' }],
+      flags: {
+        decision: { name: 'decision', alias: 'd', description: 'approved or draft' },
+      },
+      confirm: 'Approve this sales order?',
+      examples: ['orders approve ord_123 --decision approved'],
+    }),
+    responses: { 200: dataResponse(OrderSchema), ...apiErrorResponses },
+  }),
+  apiValidator('json', ApproveBody),
+  handler,
+);
+```
+
+除基础 `command`、`args`、`flags`（支持 `alias`、`contentFile`、`contentFileNonEmpty`、`prompt`、`fromEnv`、`env`、`hidden`）、`columns`、`confirm`、`identities`、`examples`、`action`、`requiresAll`、`requiresAny` 与 `hidden` 外，还支持三类高阶协议能力：
+
+- **文件与分片上传**：通过 `bodyFile`、`uploads`、`ticketUpload` 与 `changedFiles` 声明文件读取或受控上传流程。
+- **`readBinding`（自动读后写）**：对带有乐观锁版本号或 `ETag` 约束的写接口，配置 `readBinding` 后 CLI 会先自动请求对应的读取端点提取当前版本再提交变更，避免人工复制版本号。
+- **幂等键自动派生（`x-idempotency: true`）**：当非只读路由在必填请求头 Schema 中标记 `x-idempotency: true` 时，`CliService` 会自动为该命令派生 `--operation-key` 标志（50 字符的 `timestamp.UUID` 格式）。注意该标记禁止用于 `GET` / `HEAD` / `OPTIONS` 方法，也不可与包含多次往返的 `readBinding`、`uploads`、`ticketUpload` 或 `changedFiles` 组合使用。
+
+详见 [HTTP 路由与接口](../server/routes.md) 与 [认证](../server/authentication.md)。
+
+## 开启与管控外部 CLI 访问
+
+外部 CLI 访问由 `@nocobase/app-plugin-agents` 提供运行时治理能力，所有管控开关均为动态生效配置（`apply: 'live'`、`liveMode: 'read-on-use'`），修改后无需重启服务端。
+
+### 系统设置中的开关、只读模式与模块排除
+
+> **默认关闭**：`agents.cli.enabled` 的默认值为 `false`。新部署或刚启动的应用在管理员显式开启之前，客户端无法拉取命令清单、无法下载安装脚本，普通成员也不会在账号菜单看到 CLI 安装入口。
+
+管理员可在 **系统设置 › AI › CLI**（前端路径 `/settings/cli`，接口 `GET / PATCH /api/agents/cli/settings`，对应权限 `agents.cliAccess/read` 与高风险权限 `agents.cliAccess/manage`）中管理五项运行时配置：
+
+| 配置项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `agents.cli.enabled` | `false` | 是否允许外部 CLI 登录、下载与调用应用接口 |
+| `agents.cli.readOnly` | `false` | 开启后仅允许只读操作，所有写命令在清单隐藏且直调接口被拦截 |
+| `agents.cli.bin` | `''` | 在线自定义对外分发的 CLI 命令名，覆盖 `package.json` 中的打包默认值 |
+| `agents.cli.displayName` | `''` | CLI 展示名称；留空时依次回退到在线 `client.app.title` 与打包期 `displayName` |
+| `agents.cli.excludedModules` | `[]` | 按模块 ID（命令 ID 的首个词，例如 `users`、`orders`）成批关闭对应模块的 CLI 访问 |
+
+### 在线重命名命令与纵深鉴权拒绝码
+
+- **在线重命名校验**：配置 `agents.cli.bin` 时，名称必须满足 2 至 32 位小写字母、数字和连字符格式（`/^[a-z][a-z0-9-]{1,31}$/`），且不允许使用 37 个以上的系统保留命令名（如 `node`、`npm`、`pnpm`、`git`、`sh`、`bash`、`sudo`、`nocobase` 等）。启用 npm 包分发模式时，在线改名不可用，命令名由已发布的 npm 包决定。
+- **双层纵深拦截**：外部 CLI 策略同时作用于发现端点（`/api/cli/manifest`、`/api/cli/llms.txt`）与所有直接发往 `/api/*` 的业务请求。只要请求携带设备登录会话 `Authorization: Bearer` 令牌或 `X-Nocobase-Client: cli` 请求头，就会经过 `createCliAccessMiddleware` 校验；托管 Runner 令牌、在线 Agent、浏览器 Cookie 会话、MCP 以及未标记为 CLI 的普通 API Key 不受该开关影响。
+
+策略或权限不满足时，服务端返回标准 `403` 拒绝码：
+
+| 拒绝码 | 触发原因 |
+| --- | --- |
+| `CLI_DISABLED` | `agents.cli.enabled` 为 `false`，应用尚未开放外部 CLI 访问 |
+| `CLI_FORBIDDEN` | 当前用户缺少敏感权限 `agents.cli/use` |
+| `CLI_MODULE_CLOSED` | 目标命令所属模块被列入 `agents.cli.excludedModules` |
+| `CLI_READ_ONLY` | 应用处于 `agents.cli.readOnly: true` 状态，拒绝写操作 |
+
+详见 [授权](../server/authorization.md) 与 [API 密钥](../../../manual/foundation/api-keys.md)。
+
+## 定制 CLI 品牌、打包与分发
+
+开发阶段在根 `package.json` 声明 CLI 品牌信息，构建阶段由 `cli build` 或 `pnpm build` 产出可分发包，运行阶段由服务端提供安装脚本或 npm 引导。
+
+### package.json 中的 nocobase.cli 品牌配置
+
+在根 `package.json` 的 `nocobase.cli` 字段中维护客户端默认品牌元数据，并在 `devDependencies` 中声明 `@nocobase/app-cli-client`：
 
 ```json
 {
@@ -29,146 +123,78 @@ metaDescription: 使用 @nocobase/app-cli-client 为 NocoBase 3 应用提供独�
     "cli": {
       "bin": "my-app",
       "displayName": "My App",
+      "description": "Command line for My App",
+      "stateDir": ".my-app",
+      "homeEnv": "MY_APP_HOME",
+      "envPrefix": "MY_APP",
+      "keychainEnv": "MY_APP_KEYCHAIN",
+      "keychainService": "my-app-cli",
+      "runCredentialsFile": "credentials.json",
+      "exampleServer": "https://app.example.com",
       "auth": {
-        "clientId": "nocobase-cli"
-      }
+        "clientId": "my-app-cli",
+        "basePath": "/api/auth"
+      },
+      "manifestPath": "/api/cli/manifest",
+      "skills": "ai/skills"
     }
   }
 }
 ```
 
-`package.json -> nocobase.cli` 是 CLI 品牌的单一配置源（包含 `bin`、`displayName`、`stateDir`、`homeEnv`、`envPrefix`、`auth.clientId` 和 `skills`）：
+字段中 `bin`、`displayName`、`description` 定义默认命令与说明；`stateDir`、`homeEnv`、`envPrefix`、`keychainEnv`、`keychainService` 与 `runCredentialsFile` 隔离不同 NocoBase 应用的本机登录态与钥匙串；`skills` 指向随客户端一起打包的 `ai/skills/` 目录。
 
-- `server/config/auth.ts` 读取 `auth.clientId`，用于浏览器设备授权登录与 `/device` 确认页。
-- `server/config/agents.ts` 读取 `bin`，使 Agents 插件以统一名称提供和展示应用 CLI。
-- `create-app` 会根据项目名称派生不冲突的命令名与内置技能目录（`ai/skills/<bin>-cli/SKILL.md`），让多个 NocoBase 应用的 CLI 能在同一台电脑共存。切勿占用保留名称 `nocobase` 或 `nocobase-runner`。
+### 使用 cli build 构建跨平台包与 installScript 安装
 
-完整字段见 [CLI 配置说明](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/app/app-cli/README.md#the-applications-own-cli-cli-build-and-cli-link)、[默认模板认证配置](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/server/config/auth.ts)和 [Agents 的 CLI 身份集成](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/plugins/app-plugin-agents/server/cli/surface.ts)。
-
-### 服务端所需接入
-
-除 `nocobase.cli` 外，服务端需要具备以下能力：
-
-- **OpenAPI 路由声明**：手写 `/api` 路由使用 `describeRoute()` 和 `apiValidator()`，服务端才能生成 `/api/cli/manifest`。
-- **调用身份识别**：`@nocobase/app-plugin-agents` 配合认证、用户与权限插件，将登录用户与 Agent 运行身份接入 CLI 服务。
-- **浏览器设备登录与 API Key**：默认模板已开启 device authorization、bearer session、`/device` 确认页以及 API Key 插件。
-
-## 使用 `cliRoute()` 从 OpenAPI 动态暴露业务命令
-
-服务端会在 `GET <APP_BASE_PATH>/api/cli/manifest` 上将所有已声明的 OpenAPI 操作（Repository 数据接口与显式排除路由除外）自动发布为 CLI 命令，并按当前调用者身份和可执行操作过滤。
-
-默认命令名自动根据 tag、路径与 HTTP 方法推导：
-
-- `GET /api/orders` → `orders list`
-- `GET /api/orders/{orderId}` → `orders get`
-- `POST /api/orders` → `orders create`
-- `PATCH /api/orders/{orderId}` → `orders update`
-- `DELETE /api/orders/{orderId}` → `orders delete`
-- `POST /api/orders/{orderId}/cancel` → `orders cancel`
-
-如需自定义命令名、参数选项、文件输入、二次确认或前置业务权限，可将 `@nocobase/app-server/router` 的 `cliRoute()` 展开到 `describeRoute()` 中：
-
-```ts
-import {
-  apiErrorResponses,
-  cliRoute,
-  dataResponse,
-  describeRoute,
-} from '@nocobase/app-server/router';
-
-describeRoute({
-  tags: ['Orders'],
-  summary: 'Cancel an order',
-  operationId: 'cancelOrder',
-  ...cliRoute({
-    command: 'order cancel',
-    flags: {
-      orderId: { name: 'order' },
-      reason: { contentFile: true },
-    },
-    confirm: 'Cancel the order?',
-    action: 'orders/cancel',
-  }),
-  responses: { 200: dataResponse(OrderSchema), ...apiErrorResponses },
-});
-```
-
-`cliRoute()` 支持的核心能力如下：
-
-- **`command` 与 `args`**：覆盖命令名与位置参数（默认以路径参数为位置参数）。若同一 tag 下有路由自定义了首词（例如 `user list`），该 tag 下其他会产生不同首词的路由也应统一命名（例如 `user get`）或使用 `cliRoute(false)` 排除；`pnpm nocobase openapi check` 会检查分组一致性。
-- **`flags`**：重命名选项（`name`）、设置短参数（`alias`）、从文件读取内容（`contentFile`，JSON 字段会自动按 JSON 解析）、通过 `--from-env` 安全读取凭据（`fromEnv: '<字段名>'`）、从 CI 环境变量或 JSON 事件文件读取默认值（`env`）、交互提问（`prompt`）或隐藏选项。
-- **文件上传与输出控制**：`bodyFile` 允许用 JSON 文件作为请求体；`uploads`、`ticketUpload` 和 `changedFiles` 支持文件上传与增量同步；`columns` 指定列表表格列；`confirm` 在变更前确认；`examples` 提供命令示例。
-- **身份与权限过滤**：`identities` 限制为 `'person'` 或 `'run'`；`action`、`requiresAll` 和 `requiresAny` 控制清单可见性与 Agent 默认策略。
-- **排除路由**：使用 `cliRoute(false)` 将单个路由移出 CLI（不关闭其 HTTP 接口）；使用 `cliToken` 的 `exclude({ tags, paths, operationIds })` 批量排除整组路由。
-
-详见[HTTP 路由与接口](../server/routes.md)、[用户插件路由](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/plugins/app-plugin-users/server/routes/index.ts)与 [CLI 路由契约](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/app/app-server/src/router/cli/types.ts)。
-
-## 安全边界：`scopedKeys` 与 `humanOnly`
-
-命令清单过滤只用于命令发现，**绝不替代服务端接口授权**。每个暴露给 CLI 的接口仍独立执行凭证和权限边界：
-
-- **`scopedKeys`**：只有声明了 `auth.required({ scopedKeys: true })` 的接口才会接受作用域 API Key 或内置 Agent 的 `runToken`。高敏感管理接口应保持拒绝作用域密钥。
-- **`humanOnly`**：声明了多语言 `humanOnly` 原因的操作（如创建账号、分配角色、修改凭证）会拒绝所有 API Key（包括“与我相同”密钥）和内置 Agent，仅允许实时人工登录会话调用。
-- **Agent 读写分离**：未在 `describeRoute().security` 中声明 `{ runToken: [] }` 的接口，会在凭证准入阶段直接对 Agent 运行令牌返回 `403 CREDENTIAL_NOT_ACCEPTED`。
-- **行级与字段级策略**：CLI 发起的每次调用均按当前登录用户的真实业务权限与 `RepositoryPolicy` 执行，与浏览器页面一致。
-
-详见[认证、权限与行级数据范围](../server/authorization.md)。
-
-## 在 `ai/skills/` 中随 CLI 分发内置技能
-
-新建应用会在 `ai/skills/<bin>-cli/SKILL.md` 下生成内置技能文件（默认模板为 `ai/skills/nocobase-app-cli/SKILL.md`）。用户或编码 Agent 安装 CLI 后，运行 `<bin> skills install` 即可将该技能直接安装到其 Agent 工作区。
-
-建议在 `ai/skills/<bin>-cli/SKILL.md` 中补充应用的常用业务流程、领域术语和安全变更约定，引导外部编码 Agent：
-
-1. 执行业务命令前先运行 `<bin> whoami --json` 检查当前登录配置（无头环境或 CI 使用 `<ENV_PREFIX>_SERVER` 与 `<ENV_PREFIX>_API_KEY`）。
-2. 通过 `<bin> --help` 和 `<bin> docs <command>` 动态发现真实命令与参数，而不是猜测接口。
-3. 传递 `--json` 解析标准 `cli-envelope`（`schemaVersion`、`ok`、`result`、`error`、`warnings`），并严格遵守权限拒绝和确认提示。
-
-## 账号菜单一键安装与构建分发
-
-### 账号菜单入口（Use `<App>` in agent）
-
-拥有 `agents.cli/use` 权限的已登录用户（管理员默认具备，可在 **角色与权限** 中分配给任意角色）会在右上角账号菜单中看到 **Use `<App>` in agent** 入口。打开后会自动签发短时下载令牌，并提供：
-
-- 一键复制的编码 Agent 提示词，指导外部 Agent 自动完成下载、安装、登录和 `<bin> skills install`。
-- 面向 macOS、Linux、Windows WSL 的手动安装步骤、浏览器设备登录、API Key 环境变量及技能安装命令。
-
-### 本地联调与自动打包分发
-
-在本地开发（`pnpm dev`）期间，将客户端链接到 `node_modules/.bin` 并连接运行中的服务端验证：
+- **自动构建**：在应用根执行 `pnpm build` 时，`@nocobase/app-plugin-agents/cli` 的 `afterServerBuild` 钩子会自动将通用 CLI 包构建到 `dist/runners/` 并写入 `dist/runners/runner-npm.json`。在不需要 CLI 分发产物的构建场景下，可设置 `NOCOBASE_SKIP_CLI_BUILD=1` 跳过该步骤。
+- **手动构建与自定义目标**：运行 `pnpm nocobase cli build` 可按需生成通用包或带内置 Node 运行时的平台独立包：
 
 ```bash
-pnpm nocobase cli link
-pnpm exec my-app --help
-pnpm exec my-app login --server https://your-app.example.com
-pnpm exec my-app whoami --json
-pnpm exec my-app docs
-pnpm exec my-app user options --help
-pnpm exec my-app user options --json
+# 生成依赖目标机 Node.js 24+ 的轻量通用包
+pnpm nocobase cli build --universal
+
+# 生成多平台独立包（默认目标：darwin-arm64,darwin-x64,linux-x64,linux-arm64；暂不支持原生 Windows，请使用 WSL）
+pnpm nocobase cli build --targets darwin-arm64,linux-x64 --node-version 24
 ```
 
-多环境切换使用 `--profile`；自动化脚本或 CI 可直接使用 `<ENV_PREFIX>_SERVER` 与 `<ENV_PREFIX>_API_KEY`。
+`cli build` 还支持 `--host-node`、`--runner`、`--package <pkg>`、`--out`、`--channel`、`--version` 与 `--skip-build` 等选项。服务端分发时优先读取 `storage/runners/dist/`（方便运行期热替换产物），不存在时自动回退到构建产物 `dist/runners/`。
 
-只要 `cli/plugins.ts` 注册了 `@nocobase/app-plugin-agents`，执行 `pnpm build` 时插件的 `afterServerBuild` 钩子会自动将通用 CLI 压缩包（`<bin>-v<version>-universal.tar.gz`，需 Node.js 24+）打包进 `dist/runners`。当 CI 单独构建各平台独立运行时包时，可设置 `NOCOBASE_SKIP_CLI_BUILD=1` 跳过该步骤。
+- **通过 `installScript` 一键安装**：服务端公开端点 `GET /api/agents/dist/installScript` 返回跨平台 Shell 安装脚本，默认将 CLI 解压到 `~/.local/share/<cli>`、软链到 `~/.local/bin/<bin>`，并写入记录品牌与来源的 `brand.json`。脚本支持 `--token`（短期下载凭证）、`--runner`、`--prefix`、`--bin-dir` 与 `--dry-run` 选项。当 `agents.cli.enabled` 为 `false` 时，除显式携带 `--runner` 的托管 Runner 安装外，该端点拒绝下载。
 
-如需在本地或 CI 中显式构建客户端归档：
+### 账号菜单入口与 npm 分发模式
+
+- **账号菜单可见性**：前端通过 `offersCli()` 决定是否在用户菜单显示「在 Agent 中使用 CLI」入口——用户必须拥有 `agents.cli/use` 权限，且满足以下条件之一：外部 CLI 已启用（`enabled: true`）并且分发产物可用或用户可管理；或外部 CLI 尚未启用（`enabled: false`）但当前用户拥有 `agents.cliAccess/manage` 权限（便于管理员快速前往配置）。
+- **npm 分发模式**：除了由服务端直接托管压缩包外，还可在配置项 `agents.dist.npm` 中指定精确版本的 npm 包名与版本号（需精确锁版本，安装流程通过 `accept=npm` 协商）。在该模式下，安装界面指引用户直接通过 npm 安装已发布包，同时禁用服务端在线 `agents.cli.bin` 改名。
+
+## 本地联调、更新与常见问题排查
+
+本地验证新接口在 CLI 中的表现可按以下顺序操作：
+
+1. 在本地启动应用（`pnpm dev`），使用管理员账号进入 **系统设置 › AI › CLI** 开启外部 CLI 访问（`agents.cli.enabled = true`）。
+2. 运行 `pnpm nocobase openapi check`，确保涉及 `{ runToken: [] }` 的路由全部声明了 `cliRoute({ action: '...' })`。
+3. 确认分发包已构建（`pnpm nocobase cli build --universal` 或 `pnpm build`），然后从账号菜单复制安装命令在本机安装，或直接执行登录验证：
 
 ```bash
-pnpm nocobase cli build --help
-pnpm nocobase cli build --universal --json
+my-app login --server http://127.0.0.1:13000/main
+my-app whoami
+my-app docs --json
+my-app orders approve ord_123 --decision approved --json
 ```
 
-默认输出到 `storage/runners/dist/`。运行时若未显式配置 `agents.dist.dir`，服务端会优先读取 `storage/runners/dist`（如 CI 挂载的平台包或本地构建包），再回落到内置的 `dist/runners`。交付前请将归档解压到独立目录，实际运行 `bin/my-app --help`、`login`、`whoami` 和一条授权业务命令验证端到端连通性。
+当管理员在后台修改了 `agents.cli.bin`（例如从 `my-app` 改为 `sales-cli`）或发布了新版 CLI 包时，已安装该工具的用户只需执行一次在线更新：
 
-## 排查常见问题
+```bash
+my-app update
+```
 
-| 现象 | 检查项 |
+`update` 会读取本地 `brand.json` 与服务器最新配置，自动安装新包、更新软链为新命令名，并完整保留当前登录凭据与 Profile，无需重新登录。
+
+常见排错对照：
+
+| 现象 | 原因与处理方式 |
 | --- | --- |
-| `pnpm exec` 找不到命令 | `nocobase.cli.bin`、`@nocobase/app-cli-client` 安装状态以及 `pnpm nocobase cli link` 是否成功 |
-| 浏览器设备登录失败 | 服务端地址（含部署基础路径）、`app.publicOrigin`、设备授权配置、`auth.clientId` 与 `/device` 页面 |
-| 登录后无法获取命令清单 | `/api/cli/manifest`、`@nocobase/app-plugin-agents` 注册及调用身份集成 |
-| 某个业务命令未出现 | 服务端版本、`describeRoute()` 声明、`cliRoute(false)` 或 `cliToken.exclude()`，以及 `action` 与 `identities` 过滤 |
-| 命令存在但返回 `403` | 账号操作权限、行级数据范围、`scopedKeys`、`humanOnly` 或 Agent 缺少 `runToken` 声明 |
-| 账号菜单不显示一键安装入口 | 用户缺少 `agents.cli/use` 权限，或 `storage/runners/dist` 与 `dist/runners` 中均无客户端归档 |
-
-本地与远程 CLI 的完整参考见[命令行参考](../../reference/cli.md)。
+| 请求 `/api/cli/manifest` 或命令执行返回 `403 CLI_DISABLED` | `agents.cli.enabled` 默认关闭，需在 **系统设置 › AI › CLI** 中开启 |
+| 账号菜单看不到 CLI 入口 | 确认当前用户角色已授予 `agents.cli/use`，且管理员已开启 CLI 访问并存在 `dist/runners` 或 `storage/runners/dist` 产物 |
+| 某条新路由没有出现在 `my-app --help` | 确认路由添加了 `describeRoute()` 且未标记 `cliRoute(false)`，检查当前用户是否拥有对应权限，并核对模块是否在 `excludedModules` 中或处于 `readOnly` 模式 |
+| 执行 `pnpm nocobase openapi check` 报缺少 CLI action | 为声明了 `{ runToken: [] }` 的路由补充 `...cliRoute({ action: '<resource>/<action>' })` |
+| Windows 本机无法直接构建或运行安装脚本 | 跨平台构建目标仅支持 macOS 与 Linux（`darwin-*`、`linux-*`），Windows 环境请在 WSL 中安装与使用 |

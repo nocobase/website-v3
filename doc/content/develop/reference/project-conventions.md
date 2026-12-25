@@ -1,9 +1,9 @@
 ---
 title: Project conventions
-metaDescription: "Look up NocoBase 3 application and plugin directory layouts, client/server overrides, menu configs, ai/ and shared/ folders, .agents rules and skills, #components/* subpath imports, .js ESM extensions, and dependencies vs devDependencies rules."
+metaDescription: "Look up NocoBase 3 application, plugin and portal directory layouts, client/server overrides, menu configs, ai/ and shared/ folders, .agents rules and skills, #components/* subpath imports, .js ESM extensions, and dependencies vs devDependencies rules."
 ---
 
-Read [Project structure](../app/start/project-structure.md) for a guided introduction. This reference maps every path in a default NocoBase 3 application and local plugin to its responsibility, import conventions, dependency rules and maintenance ownership.
+Read [Project structure](../app/start/project-structure.md) for a guided introduction. This reference maps every path in a default NocoBase 3 application, local plugin and Enterprise business portal to its responsibility, import conventions, dependency rules and maintenance ownership.
 
 ## Application directory layout
 
@@ -54,7 +54,7 @@ my-app/
 │   ├── standalone.ts             # Standalone Node HTTP entry
 │   └── embedded.ts               # Embedded host mount entry
 ├── shared/                       # Isomorphic code shared by client and server (e.g. `access.ts`, optional)
-├── packages/                     # Local plugins and internal workspace packages (optional)
+├── packages/                     # Local plugins, business portals and internal workspace packages (optional)
 ├── scripts/                      # Build, package check (`check-packages.mjs`) and UI lint helpers
 ├── public/                       # Static assets served directly
 ├── tests/                        # Unit, integration and Playwright tests (never beside source)
@@ -90,6 +90,7 @@ Create optional directories (`shared/`, `server/services/`, `cli/commands/`, `pa
 | Application CLI commands | `cli/commands/` | Discovered automatically under `pnpm nocobase app ...` |
 | Bundled CLI Agent Skills | `ai/skills/<bin>-cli/SKILL.md` | Referenced by `package.json -> nocobase.cli.skills` |
 | Plugins | Installed packages or `packages/app-plugin-<name>/` | Registered in `client/plugins.ts`, `server/plugins.ts` and `cli/plugins.ts` |
+| Business portals (Enterprise) | `packages/app-portal-<name>/` (created via `@nocobase/create-portal`) | Referenced via `workspace:*` and registered in `client/plugins.ts` and `server/plugins.ts` after `@nocobase/app-plugin-multi-portal` (plus `cli/plugins.ts` when needed) |
 
 ## Runtime composition, menus and plugin overrides
 
@@ -98,7 +99,7 @@ Create optional directories (`shared/`, `server/services/`, `cli/commands/`, `pa
   - `client/config/app-menu.ts` exports `appMenu` (custom main sidebar layout using `item`, `group`, `divider`, `hide`, `remaining` — can compose business pages, optional plugin pages and promoted System settings pages) and `sidebarMenus` (independent route sidebars or `false` to keep a module inside the main sidebar). Leave `undefined` to use default route-driven navigation.
   - `client/config/settings-menu.ts` exports `systemSettingsMenu` and `personalSettingsMenu` to customize System settings and Personal settings navigation.
 - **Server composition:** `server/runtime.ts` wires configuration, plugins, providers and routes; `server/app.ts` calls `createAppFromRuntime(runtime)` and `startApplicationInScope` manages startup and shutdown. `server/standalone.ts` runs the Node listener while `server/embedded.ts` lets a host mount the same runtime. `runtime.paths`, config context `paths`, and `app.paths` share a single resolved `AppPaths` instance (`paths.storage(...)`, `paths.database(...)`). Queue consumers and background jobs are registered explicitly in a `ServiceProvider`, not discovered from a folder.
-- **Plugin overrides (`client/overrides/` and `server/overrides/`):** Created and checked with `pnpm nocobase plugin eject`. Each ejected copy carries a header tracking the upstream plugin version and hash; `index.ts` in both folders is generated. See [Plugin eject](../plugins/delivery/source-customization.md).
+- **Plugin overrides (`client/overrides/` and `server/overrides/`):** Created and checked with `pnpm nocobase plugin eject`. Each ejected copy carries a header tracking the upstream plugin version and hash; `index.ts` in both folders is generated. See [Source customization](../plugins/delivery/source-customization.md).
 - **Business code vs template scaffolding:** `client/routing/`, `client/layouts/`, `client/theme/`, server entry files, build scripts and tsconfigs belong to the application and may be changed when built-in options cannot express a requirement. Comment why a scaffolding change was needed and record it in `.agents/rules/` so future template upgrades can reconcile it cleanly.
 
 ## Imports, `.js` ESM extensions and `dependencies` vs `devDependencies`
@@ -151,9 +152,9 @@ Database assets are grouped per connection under `database/<connection>/`:
 - `metadata/`: optional committed metadata JSON (`<name>.json`) adding titles, descriptions and relations for external databases.
 - `collections/`: generated inspection cache (`collection.json`, `metadata.json`, `schema.json`, `_manifest.json`). Gitignored, never hand-edited, automatically refreshed by `db apply` / `pnpm dev` or regenerated via `pnpm nocobase collections generate`.
 
-Plugin database assets live in the plugin's `database/migrations/` and `database/seeds/`. See [Plugin database and migrations](../plugins/extensions/database.md).
+Default-connection plugins place database assets in `database/migrations/` and `database/seeds/`. When declaring named connections via `database.connections` (such as `main: {}` in Enterprise business portals or multi-connection plugins), assets live under `database/<connection>/migrations/` and `database/<connection>/seeds/`. See [Database extensions](../plugins/extensions/database.md).
 
-## Local plugins and internal workspace packages
+## Local plugins, portals and internal workspace packages
 
 An application stays at the workspace root and declares `packages: ['packages/*']` in `pnpm-workspace.yaml` with one shared `pnpm-lock.yaml`:
 
@@ -168,6 +169,13 @@ packages/
 │   ├── tests/
 │   ├── AGENTS.md
 │   └── package.json
+├── app-portal-inventory/         # Enterprise business portal (created via `@nocobase/create-portal`, optional)
+│   ├── client/
+│   ├── server/
+│   ├── database/
+│   │   └── main/
+│   ├── AGENTS.md
+│   └── package.json
 ├── orders-ui/                    # Independent UI Registry package (optional)
 │   ├── registry/
 │   ├── registry.json
@@ -179,7 +187,7 @@ packages/
 
 - Ordinary internal packages can remain `"private": true` and be referenced via `"workspace:*"` (in `dependencies` if imported by server/CLI, or `devDependencies` if client-only). Never import a sibling package through relative filesystem paths.
 - Define `exports` pointing to `./src/...` for development (with `./dist/*.d.ts` for types) and `publishConfig.exports` pointing to `./dist/*.js` so `pnpm build` vendors compiled runtime packages into `dist/vendor`.
-- Every internal package under `packages/**` must define its own non-empty `check` script (`pnpm check:packages` verifies and runs them before application checks; root Oxlint and Prettier exclude `packages/`). See [Create and structure a plugin](../plugins/start/create-and-structure.md).
+- Every internal package under `packages/**` must define its own non-empty `check` script (`pnpm check:packages` verifies and runs them before application checks; root Oxlint and Prettier exclude `packages/`). See [Plugin structure](../plugins/start/plugin-structure.md) and [Portal structure](../portal/start/portal-structure.md).
 
 ## Agent guidance ownership
 
@@ -189,11 +197,11 @@ packages/
 | `.agents/rules/` | Project-specific rules (`workspace.md`, `components.md`, `shell.md`, `build-and-deploy.md`, `notification-templates.md`); maintained by the app |
 | `.agents/skills/` (and `.claude/skills/`) | Synchronized read-only copies from installed NocoBase packages and plugins; refresh via `pnpm nocobase skills sync`, never hand-edit |
 | `ai/skills/` | App-owned Skills shipped with the app's own branded CLI (`nocobase.cli`) |
-| Plugin `AGENTS.md` & `skills/<name>/SKILL.md` | Plugin maintainer guidance and consumer Skills; maintained inside the plugin package |
+| Plugin/portal `AGENTS.md` and `skills/<name>/SKILL.md` | Plugin or portal maintainer guidance and consumer Skills; maintained inside the package |
 
 ## Generated files and version control
 
 - **Do not commit:** `dist/`, `node_modules/`, `storage/` (persistent runtime data — generated does not mean disposable), `database/<connection>/collections/`, `.agents/skills/`, `.claude/skills/`, `config.yml`.
 - **Commit:** `config.example.yml` (without real secrets), `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.agents/rules/`, `AGENTS.md`, `ai/skills/`, `client/overrides/`, `server/overrides/`, and `database/<connection>/metadata/` (for external DBs).
 
-See also [Configuration reference](configuration.md), [CLI reference](cli.md) and [Core packages and official plugins](packages-and-plugins.md).
+See also [Configuration reference](configuration.md), [CLI reference](cli.md) and [Core packages and plugins](packages-and-plugins.md).

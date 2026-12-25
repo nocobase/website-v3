@@ -1,9 +1,9 @@
 ---
 title: 工程约定
-metaDescription: 查阅 NocoBase 3 应用与插件目录结构、client/overrides 与 server/overrides 接管目录、菜单配置、ai/ 与 shared/、.agents 规则与 Skills、#components/* 子路径导入、.js ESM 扩展名及 dependencies 与 devDependencies 划分规则。
+metaDescription: 查阅 NocoBase 3 应用、插件与门户目录结构、client/overrides 与 server/overrides 接管目录、菜单配置、ai/ 与 shared/、.agents 规则与 Skills、#components/* 子路径导入、.js ESM 扩展名及 dependencies 与 devDependencies 划分规则。
 ---
 
-入门介绍见[项目结构](../app/start/project-structure.md)。本页系统列出 NocoBase 3 默认应用模板与本地插件的目录职责、导入约定、依赖划分与文件归属规则。
+入门介绍见[项目结构](../app/start/project-structure.md)。本页系统列出 NocoBase 3 默认应用模板、本地插件与企业版业务门户的目录职责、导入约定、依赖划分与文件归属规则。
 
 ## 应用目录结构
 
@@ -54,7 +54,7 @@ my-app/
 │   ├── standalone.ts             # 独立 Node HTTP 监听入口
 │   └── embedded.ts               # 宿主嵌入式挂载入口
 ├── shared/                       # 前后端同构共享代码（如 `access.ts` 权限常量，可选）
-├── packages/                     # 本地插件与内部工作区包（可选）
+├── packages/                     # 本地插件、业务门户与内部工作区包（可选）
 ├── scripts/                      # 构建、内部包检查（`check-packages.mjs`）与 UI 检查脚本
 ├── public/                       # 直接发布的静态资源
 ├── tests/                        # 单元测试、集成测试与 Playwright 测试（不与源码混放）
@@ -90,6 +90,7 @@ my-app/
 | 应用命令行命令 | `cli/commands/` | 自动发现并挂载到 `pnpm nocobase app ...` |
 | 应用 CLI 内置 Skills | `ai/skills/<bin>-cli/SKILL.md` | 在 `package.json -> nocobase.cli.skills` 中声明 |
 | 插件 | 已安装包或 `packages/app-plugin-<name>/` | 按实际提供的入口注册到 `client/plugins.ts`、`server/plugins.ts`、`cli/plugins.ts` |
+| 业务门户（企业版） | `packages/app-portal-<name>/`（通过 `@nocobase/create-portal` 创建） | 通过 `workspace:*` 依赖，在 `client/plugins.ts`、`server/plugins.ts` 中排在 `@nocobase/app-plugin-multi-portal` 之后注册（按需注册 `cli/plugins.ts`） |
 
 ## 运行时组装、菜单编排与插件接管
 
@@ -98,7 +99,7 @@ my-app/
   - `client/config/app-menu.ts` 导出 `appMenu`（使用 `item`、`group`、`divider`、`hide`、`remaining` 自由编排主侧栏，可将业务页面、插件可选页面与系统设置页组合在一起）以及 `sidebarMenus`（配置独立子侧栏，或设为 `false` 保持模块在主侧栏内展开）。保留为 `undefined` 时使用基于路由的默认导航。
   - `client/config/settings-menu.ts` 导出 `systemSettingsMenu` 与 `personalSettingsMenu`，用于定制系统设置和个人设置菜单。
 - **服务端组装：** `server/runtime.ts` 组装配置、插件、提供者与路由；`server/app.ts` 调用 `createAppFromRuntime(runtime)`，由 `startApplicationInScope` 负责启动与优雅关闭。`server/standalone.ts` 负责独立监听，`server/embedded.ts` 供宿主嵌入挂载。`runtime.paths`、配置上下文 `paths` 与 `app.paths` 共享同一个 `AppPaths` 对象（`paths.storage(...)`、`paths.database(...)`）。队列消费者和后台任务需在 `ServiceProvider` 中显式注册，不按目录自动扫描。
-- **插件接管（`client/overrides/` 与 `server/overrides/`）：** 通过 `pnpm nocobase plugin eject` 生成与校验；每个接管文件顶部记录来源版本与哈希，两个目录下的 `index.ts` 均为自动生成。见[插件接管](../plugins/delivery/source-customization.md)。
+- **插件接管（`client/overrides/` 与 `server/overrides/`）：** 通过 `pnpm nocobase plugin eject` 生成与校验；每个接管文件顶部记录来源版本与哈希，两个目录下的 `index.ts` 均为自动生成。见[开放源码定制](../plugins/delivery/source-customization.md)。
 - **业务代码与模板脚手架边界：** `client/routing/`、`client/layouts/`、`client/theme/`、服务端入口、构建脚本与 tsconfig 仍属于应用源码，可在内置机制确无法满足需求时修改；修改时应注释说明原因，并将约定同步记录到 `.agents/rules/`，以便后续模板升级合并。
 
 ## 导入规则、`.js` ESM 扩展名与依赖划分
@@ -151,9 +152,9 @@ my-app/
 - `metadata/`：可选，外部数据库手工编写并提交的 `<name>.json` 元数据（标题、描述与关系）。
 - `collections/`：自动生成的检查缓存（`collection.json`、`metadata.json`、`schema.json`、`_manifest.json`），不提交 Git，不手工编辑，由 `db apply` / `pnpm dev` 自动刷新或通过 `pnpm nocobase collections generate` 重新生成。
 
-插件的数据库资源位于插件自身的 `database/migrations/` 与 `database/seeds/`。见[插件数据库与迁移](../plugins/extensions/database.md)。
+面向默认连接的插件将数据库资源放在包内的 `database/migrations/` 与 `database/seeds/`；通过 `database.connections` 声明命名连接时（例如企业版业务门户默认使用的 `main: {}` 或多连接插件），则放在 `database/<connection>/migrations/` 与 `database/<connection>/seeds/`。见[数据库扩展](../plugins/extensions/database.md)。
 
-## 本地插件与内部工作区包
+## 本地插件、门户与内部工作区包
 
 应用保持在工作区根目录，在 `pnpm-workspace.yaml` 中声明 `packages: ['packages/*']` 并共用一份 `pnpm-lock.yaml`：
 
@@ -168,6 +169,13 @@ packages/
 │   ├── tests/
 │   ├── AGENTS.md
 │   └── package.json
+├── app-portal-inventory/         # 企业版业务门户（由 `@nocobase/create-portal` 创建，可选）
+│   ├── client/
+│   ├── server/
+│   ├── database/
+│   │   └── main/
+│   ├── AGENTS.md
+│   └── package.json
 ├── orders-ui/                    # 独立 UI Registry 包（可选）
 │   ├── registry/
 │   ├── registry.json
@@ -179,7 +187,7 @@ packages/
 
 - 普通内部共享包可以保持 `"private": true`，并通过 `"workspace:*"` 引用（服务端/CLI 用入 `dependencies`，纯客户端用入 `devDependencies`）；禁止通过相对文件系统路径跨包导入。
 - 推荐在 `exports` 中指向 `./src/...`（类型指向 `./dist/*.d.ts`）以支持开发期源码联调，并在 `publishConfig.exports` 中指向 `./dist/*.js`，供 `pnpm build` 将编译产物打入 `dist/vendor`。
-- `packages/**` 下每个内部包都必须声明非空的 `check` 脚本（`pnpm check:packages` 会在应用检查前逐一校验并执行；根目录的 Oxlint 与 Prettier 会排除 `packages/`）。见[创建插件与目录结构](../plugins/start/create-and-structure.md)。
+- `packages/**` 下每个内部包都必须声明非空的 `check` 脚本（`pnpm check:packages` 会在应用检查前逐一校验并执行；根目录的 Oxlint 与 Prettier 会排除 `packages/`）。见[插件结构](../plugins/start/plugin-structure.md)与[门户结构](../portal/start/portal-structure.md)。
 
 ## Agent 指引文件归属
 
@@ -189,11 +197,11 @@ packages/
 | `.agents/rules/` | 应用专属规则（`workspace.md`、`components.md`、`shell.md`、`build-and-deploy.md`、`notification-templates.md`），由应用维护 |
 | `.agents/skills/`（与 `.claude/skills/`） | 从已安装 NocoBase 包与插件同步的只读副本；通过 `pnpm nocobase skills sync` 更新，禁止手改 |
 | `ai/skills/` | 随应用自有品牌 CLI（`nocobase.cli`）分发的自维护 Skills |
-| 插件 `AGENTS.md` 与 `skills/<name>/SKILL.md` | 插件维护指引与消费方 Skill，随插件源码维护 |
+| 插件/门户 `AGENTS.md` 与 `skills/<name>/SKILL.md` | 插件或门户维护指引与消费方 Skill，随对应包源码维护 |
 
 ## 生成文件与版本控制
 
 - **不提交到 Git：** `dist/`、`node_modules/`、`storage/`（运行期持久化数据，生成目录不等于可随意删除）、`database/<connection>/collections/`、`.agents/skills/`、`.claude/skills/`、`config.yml`。
 - **应提交到 Git：** `config.example.yml`（不含真实密钥）、`pnpm-lock.yaml`、`pnpm-workspace.yaml`、`.agents/rules/`、`AGENTS.md`、`ai/skills/`、`client/overrides/`、`server/overrides/` 以及外部库的 `database/<connection>/metadata/`。
 
-另见[配置项参考](configuration.md)、[命令行参考](cli.md)与[核心包与官方插件索引](packages-and-plugins.md)。
+另见[配置项参考](configuration.md)、[CLI 命令参考](cli.md)与[核心包与插件索引](packages-and-plugins.md)。

@@ -279,7 +279,7 @@ pnpm nocobase config check --connect
 pnpm dev
 ```
 
-By default, `pnpm nocobase config check` connects to all non-SQLite databases; pass `--connect` to include SQLite, or `--no-connect` to validate configuration, secrets, and installed drivers without opening network connections. A failing check exits non-zero with `CONFIG_INVALID` and lists each finding and suggested fix. The check does not run migrations or replace functional verification after startup.
+By default, `pnpm nocobase config check` connects to all non-SQLite databases; pass `--connect` to include SQLite, `--no-connect` to validate configuration, secrets, and installed drivers without opening network connections, or `--strict` to fail on warnings as well. A failing check exits non-zero with `CONFIG_INVALID` and lists each finding and suggested fix. The check does not run migrations or replace functional verification after startup.
 
 On first startup, the application runs pending migrations and required initialization. When the terminal prints a `Local:` URL, open the full address including its application path (such as `/main/`) and follow the [sign-in instructions](../../../getting-started/develop-your-first-app.md#create-and-start-the-application).
 
@@ -309,11 +309,13 @@ The following versions are configured as driver integration test targets. They a
 | MariaDB | 10.11 |
 | Microsoft SQL Server | 2022 |
 | Oracle Database | Oracle Free 23 |
+| Dameng | DM8 (`latest`) |
+| KingbaseES | V9R1C1B30 (`v009r001c001b0030`) |
 | OceanBase CE | 4.4.2-lts |
 
 Your deployment version must also support the features your application uses:
 
-- **MySQL and MariaDB**: JSON filters use `JSON_OVERLAPS`, requiring MySQL 8.0.17+ or MariaDB 10.9+. Expression syntax for TEXT defaults requires MySQL 8.0.13+ or MariaDB 10.2.1+. See the [MySQL driver notes](https://github.com/nocobase/nocobase/blob/09646a97a60ce0758b3635454cb483cb3f1a57c3/packages/libs/db-mysql/README.md).
+- **MySQL and MariaDB**: JSON filters use `JSON_OVERLAPS`, requiring MySQL 8.0.17+ or MariaDB 10.9+. Expression syntax for TEXT defaults requires MySQL 8.0.13+ or MariaDB 10.2.1+ (implemented by `@nocobase/db-mysql`).
 - **OceanBase**: OceanBase rejects defaults on TEXT and JSON columns, including MySQL expression defaults. With the `oceanbase` dialect, JSON column defaults are skipped during `CREATE TABLE` and `ALTER TABLE` with a warning, and the runtime does not automatically fill skipped JSON defaults on insert. Supply these values explicitly when inserting records; when adding a `NOT NULL` column to a populated table, add it as nullable, backfill existing rows, then enforce `NOT NULL`.
 - **SQLite and native binaries**: Native modules must match the Node.js version, operating system, and CPU architecture. Generated applications set `better-sqlite3: false` under `allowBuilds` in `pnpm-workspace.yaml` so it loads prebuilt binaries for Linux (glibc and musl), macOS, and Windows on x64 and arm64 without a C++ toolchain; on other platforms, install a C++ toolchain, set `better-sqlite3: true`, and reinstall cleanly. If `oracledb` is missing its binary, check `allowBuilds` and run `pnpm rebuild oracledb`.
 

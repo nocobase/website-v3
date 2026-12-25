@@ -1,206 +1,335 @@
 ---
 title: リアルタイム通信
-metaDescription: NocoBase 3 で @nocobase/realtime と useRealtimeRefresh によるリアルタイム画面更新を実装し、@nocobase/message-broker でトランザクションアウトボックス発行とインボックス冪等消費を行います。
+metaDescription: "NocoBase 3 サーバーで @nocobase/realtime、realtimeServiceToken、WebSocket アップグレードを使って軽量なリアルタイム無効化シグナルを配信し、Enterprise 版の Redis Pub/Sub と resync 復旧で複数インスタンスに拡張します。"
 ---
 
-NocoBase 3 では、アプリケーション開発における 2 種類のメッセージング用途を明確に分けています。
+`@nocobase/realtime` は、開いているブラウザー画面に対して WebSocket 経由で軽量かつ一時的な無効化シグナルや置換可能なスナップショットを配信し、認可済み API からの最新データ再取得を促します。
 
-- **ブラウザーのライブ更新（`@nocobase/realtime`）**：開いているクライアントページが認可済み API で最新状態を再取得できるよう、WebSocket で軽量かつ一時的な無効化シグナルを通知します。
-- **トランザクション業務イベント（`@nocobase/message-broker`）**：データベース書き込みと同じトランザクションで原子的にイベントを発行し（トランザクションアウトボックス）、独立した購読者が冪等に処理する（トランザクションインボックス）ための非同期メッセージ基盤です。
+データベーストランザクションと原子的に結び付いた永続ドメインイベントや冪等消費が必要な場合は [メッセージブローカー](message-broker.md) を使用します。単発のバックグラウンド処理や定期実行には [バックグラウンドジョブ](jobs.md) または [キュー](queues.md) を使用します。
 
-WebSocket アップグレード、リバースプロキシ要件、低レベルプロトコルアダプターについては [リアルタイム通信と WebSocket](realtime.md) を参照してください。
+## サーバー構成とメッセージ境界
 
-## realtime、message-broker、jobs、queue の使い分け
+`Application` 生成時にカスタムの `options.websocket` を省略すると、フレームワークは次の 3 点を自動構成します。
 
-| 要件 | 推奨ツール | 主なセマンティクス |
-| --- | --- | --- |
-| データ変更時に開いているブラウザー画面を更新する | `@nocobase/realtime` | WebSocket による一時的な無効化通知。切断中の再送はなく、クライアントは認可済み HTTP API で再取得 |
-| データベースのトランザクションがコミットされた場合のみイベント発行する | `@nocobase/message-broker` | `publish(message, { transaction })` が同一トランザクションでアウトボックス表に記録し、リレーが最低 1 回配信 |
-| 複数の独立した購読者が同じイベントを各自冪等に処理する | `@nocobase/message-broker` | 購読ごとに個別に完了処理。`inbox: true` がハンドラーのトランザクション内で `(subscription, messageId)` を記録 |
-| 単一のバックグラウンド処理や定期実行を行う | `@nocobase/jobs` | 1 回の `JobExecutor.addJob()` で 1 つの Job クラスを実行。アウトボックスやジョブ ID 重複排除はなし |
-| 遅延、優先度、レート制限、実行中ジョブのキャンセルが必要 | `@nocobase/queue` | キューの 1 ジョブが全ハンドラーを実行。遅延、優先度、レート制限、キャンセルに対応 |
+1. `RealtimeProvider` の登録（`realtimeServiceToken` と `realtimeBrokerRegistryToken` を提供し、既定の `inMemory` ブローカーを内蔵）。
+2. 既定の WebSocket アップグレードルート `/ws` の登録（接続を `RealtimeService` に委譲）。
+3. `webSocketRegistryToken`（`@nocobase/app-server/application`）の登録（他サービスやプラグインが任意パスに独自の WebSocket ハンドラーを追加可能）。
 
-ジョブやキューの詳細は [バックグラウンドタスクとキュー](jobs.md) と [バックグラウンドキューとワーカー](jobs.md) を参照してください。
+`Application` に独自の `options.websocket` を渡した場合、これら 3 点の自動構成はすべて無効になり、アプリ側がアップグレードとリアルタイム接続を制御します。
 
-## `@nocobase/realtime` でブラウザーをリアルタイム更新する
+`@nocobase/realtime` の責務境界は **サーバーからの単方向プッシュ・ベストエフォート・非永続** です。
 
-サーバー側では `@nocobase/app-server/realtime` の `realtimeServiceToken` を共有し、クライアント側では React コンポーネントがクライアントランタイムの接続を再利用します。
+- クライアントが送信できるのは購読・購読解除の制御フレームのみで、クライアントからの `publish` は `PUBLISH_FORBIDDEN` で拒否されます。
+- ペイロードには機密項目や巨大な集約データを含めず、レコード ID やバージョン番号などの軽量シグナルのみを配信し、実データは認可済み API で再取得します。
+- `subscriptionCount(topic)` は **現在プロセス内のローカル購読数** のみを返すため、マルチインスタンス環境で発行を省略する判定には使えません。
 
-### トピック宣言と認可境界
+## トピック宣言と権限チェック
 
-サーバーの Provider の `boot()` で担当トピックを宣言し、返されたハンドルを保持して `shutdown()` で `handle.close()` を呼び出します。アプリやプラグイン間でトピック名が衝突しないように設計し、未宣言トピックは拒否される点に注意してください。
+`@nocobase/app-server/realtime` から `realtimeServiceToken` を解決し、サービス起動時に静的トピックまたはパラメーター付きトピックファミリーを宣言します。未宣言のトピックはクライアントから購読できません。
+
+### defineTopic とトピック命名規則
+
+すべてのトピック名は正規表現 `/^[a-z][a-z0-9:-]{0,127}$/` に一致する必要があります。英小文字で始まり最大 128 文字、使用できる文字は英小文字・数字・コロン `:`・ハイフン `-` のみです。大文字（キャメルケースの `orderDetails` など）やアンダースコアを含む場合は即座に `INVALID_TOPIC` が送出されます。
+
+`defineTopic(topic, options)` は 2 種類の配信対象モードを提供します。
+
+- `audience: 'public'`：ブロードキャスト型トピック。返されるハンドルは `publish(payload)` を持ち、認可済みの全購読者へ配信します。
+- `audience: 'user'`：ユーザー指定型トピック。認証済みプリンシパルが必須で、`publishFor(userId, payload)` により対象 `userId` の接続のみに配信します。
+
+```ts
+import type { ServiceProvider } from '@nocobase/service-provider';
+import {
+  realtimeServiceToken,
+  type RealtimePublicTopic,
+  type RealtimeUserTopic,
+} from '@nocobase/app-server/realtime';
+
+interface OrderListInvalidation {
+  readonly orderId: string;
+  readonly action: 'created' | 'updated' | 'paid';
+}
+
+interface InboxBadgePayload {
+  readonly unreadCount: number;
+}
+
+export class OrdersRealtimeProvider implements ServiceProvider {
+  public orderListTopic!: RealtimePublicTopic<OrderListInvalidation>;
+  public inboxBadgeTopic!: RealtimeUserTopic<InboxBadgePayload>;
+
+  public boot(container: { resolve: <T>(token: symbol) => T }): void {
+    const realtime = container.resolve(realtimeServiceToken);
+
+    this.orderListTopic = realtime.defineTopic<OrderListInvalidation, 'public'>(
+      'orders:list',
+      {
+        audience: 'public',
+        authenticated: true,
+        delivery: 'latest',
+      },
+    );
+
+    this.inboxBadgeTopic = realtime.defineTopic<InboxBadgePayload, 'user'>(
+      'notifications:inbox',
+      {
+        audience: 'user',
+        delivery: 'latest',
+      },
+    );
+  }
+
+  public shutdown(): void {
+    this.orderListTopic?.close();
+    this.inboxBadgeTopic?.close();
+  }
+}
+```
+
+### defineTopicFamily とリソース単位の認可
+
+レコード ID などで動的に分かれるトピックには `defineTopicFamily(pattern, options)` を使用します。
+
+- `defineTopicFamily` は **`audience: 'public'` のみ** 受け付け、`audience: 'user'` は指定できません。
+- `{paramName}` プレースホルダーはコロン区切りの 1 セグメント全体を占める必要があり、先頭セグメントには置けません（`'orders:detail:{orderId}'` は有効、`'{domain}:list'` や `'orders:detail-{orderId}'` は無効）。
+- 実行時のパラメーター値は `/^[a-z0-9-]+$/` に一致する必要があります。
+- 既存トピックまたはファミリーとパターンが重複すると `TOPIC_ALREADY_REGISTERED` が送出されます。
+
+リソース単位の認可は `authorize({ principal, topic, params, signal })` で定義します。このコールバックは **購読時だけでなく、保護対象イベントの各配信前にも毎回実行** され、`false` の返却・例外送出・タイムアウトが発生すると配信を拒否し、その購読を自動的に解除します。
 
 ```ts
 import { realtimeServiceToken } from '@nocobase/app-server/realtime';
-import type { ServiceResolver } from '@nocobase/service-provider';
 
-export function registerOrderInbox(container: ServiceResolver) {
-  const realtime = container.resolve(realtimeServiceToken);
-  return realtime.defineTopic<{ ids: string[]; changed: string[] }, 'user'>(
-    'orders:inbox',
-    { audience: 'user' },
-  );
-}
-```
-
-データの公開範囲に合わせて最小権限の受診対象を選びます。
-
-- **`audience: 'user'`**：`topic.publishFor(userId, payload)` で指定ユーザーにのみ配信します。購読者の身元は WebSocket 接続の認証から決定され、クライアントが別ユーザーを選ぶことはできません。`userId` はリクエスト入力を信用せず、サーバーが認可した宛先から選びます。
-- **`audience: 'public'`**：共有トピックです。`authenticated: true` でサインインを必須にできますが、サインインだけで任意の業務レコードが許可されるわけではありません。
-- **`defineTopicFamily()` と `authorize()`**：プロジェクトや注文などリソース単位のトピックに HTTP と同じアクセスポリシーを適用します。購読時と配信時の両方で認可が評価されるため、権限が取り消された古い購読にも配信されません。
-
-### コミット後にルートやサービスからシグナルを発行する
-
-リアルタイム通知はトランザクションのコミット後（`connection.afterCommit()` や `await database.transaction(...)` の完了後）に発行します。発行に失敗してもコミット済みデータは元に戻らず、発行成功はブラウザー到達の確認応答ではありません。
-
-1 つのドメイン変更につき、影響した ID と変更フィールド（トピック認可範囲内）を含む 1 つのシグナルだけを発行し、複数トピックへの重複発行を避けます。
-
-```ts
-// 推奨：ドメイントピックへ単一のシグナルを発行
-await inbox.publishFor(ownerId, {
-  ids: [order.id],
-  changed: ['status'],
-});
-```
-
-同じ変更を `orders`、`orderDetails`、`orderStats` へ同時に発行すると、複数購読しているページの API 読み取りが倍増します。ペイロードは有限で循環のない JSON データに限ります（関数、接続、`Date` インスタンスは不可）。
-
-### クライアントで購読してページを更新する
-
-React のページやコンポーネントでは、`@nocobase/app-client` の `useRealtimeRefresh` を使って認可済み API から最新状態を再取得します。
-
-```tsx
-import { useRealtimeRefresh } from '@nocobase/app-client';
-
-export function OrderUpdates({
-  refresh,
-}: {
-  refresh: (signal: AbortSignal) => Promise<void>;
-}) {
-  useRealtimeRefresh('orders:inbox', refresh, { delayMs: 100 });
-  return null;
-}
-```
-
-`useRealtimeRefresh` は購読完了時とイベント受信時に `refresh` を実行し、`delayMs` で連続イベントを束ね、`AbortSignal` を渡してアンマウント時に後片付けします。非アクティブな画面では `enabled: false` または `null` トピックを指定します。
-
-生ペイロードや購読状態が必要な場合は `useRealtimeTopic()` を使います。低レベルの `watch()` はサーバーの確認応答後にのみ `subscribed` となり、再接続の確認応答時にも `onReady` が再実行されます。サインイン、サインアウト、身元変更時は再接続して前アカウントのキャッシュを消去してください。
-
-### リアルタイム配信の境界とマルチインスタンス拡張
-
-- **一時的な無効化通知**：切断中のイベントは再送されません。正式な状態はデータベースと HTTP API に保持します。
-- **単一インスタンスと複数インスタンス**：既定の `inMemory` ブローカーは単一 Node.js プロセス内だけで動作します（同じ名前空間でもプロセス間は接続されません）。マルチインスタンス構成では共有名前空間の Redis Pub/Sub を提供する `@nocobase/app-plugin-realtime-redis` を導入してください（[マルチインスタンスとクラスター対応](../deployment.md) を参照）。別インスタンスに購読者がいる可能性があるため、ローカル購読者数で発行を省略してはいけません。
-
-`/ws` アップグレード処理、リバースプロキシのヘッダー設定、カスタムアダプターについては [リアルタイム通信と WebSocket](realtime.md) を参照してください。
-
-## `@nocobase/message-broker` で業務イベントを発行および消費する
-
-非同期の後続処理をデータベーストランザクションと整合させたい場合や、複数のサブシステムが再試行と重複排除付きで独立して反応したい場合は `@nocobase/message-broker` を使います。
-
-### アプリの前提構成と論理バインディング
-
-既定テンプレートには次の構成が組み込まれています。
-
-1. `server/app.ts` が `MessageBrokerServiceProvider` を登録し、`@nocobase/app-server/message-broker` の `messageBrokerServiceToken` を提供します。
-2. `server/plugins.ts` が `@nocobase/app-plugin-message-broker/server` を登録し、アウトボックス（`messageBrokerOutbox`）およびインボックスのテーブル作成マイグレーションとアウトボックスリレーを提供します。未登録の場合、トランザクション発行や `inbox: true` はエラーになります。追加後は `pnpm nocobase db apply` を実行してください。
-3. `server/config/message-broker.ts`（`server/config/index.ts` で統合）が `{ default, backends }` を定義し、開発とテスト向けにプロセス内 `inMemory` バックエンドを設定しています。
-
-業務コードでは論理的なパブリッシャー名とサブスクリプション名だけを参照し、設定ファイルでバックエンドと物理リソースへ対応付けます。
-
-```ts
-// server/config/message-broker.ts（defineAppConfig({ defaults: () => (...) }) 内）
-{
-  default: 'memory',
-  backends: {
-    memory: {
-      adapter: 'inMemory',
-      subscriptions: {
-        orderShipments: { topic: 'orderEvents' },
-        customerOrderStats: { topic: 'orderEvents', maxAttempts: 5 },
-      },
-    },
-  },
-}
-```
-
-各サブスクリプションでは `maxAttempts`（初回を含む既定 3）、`retryDelay`（ミリ秒、既定 0）、`concurrency`（既定 1）、`ordered`（既定 `false`）を指定できます。本番バックエンド（商用の RabbitMQ プラグイン `@nocobase/app-plugin-message-broker-rabbitmq` など）では運用担当者が事前に物理リソースを作成する必要があり、起動時に存在確認が失敗すると起動が停止します。
-
-### 業務トランザクション内で発行する（アウトボックス）
-
-既定データベース接続のトランザクションを `{ transaction }` として渡すと、業務データとアウトボックス記録が原子的にコミットされます。
-
-```ts
-import { messageBrokerServiceToken } from '@nocobase/app-server/message-broker';
-
-const broker = app.container.resolve(messageBrokerServiceToken);
-
-await database.transaction(async (transaction) => {
-  await transaction.repository('orders').createOne({ values: order });
-  await broker.publisher<OrderPlaced>('orderEvents').publish(
-    {
-      body: { orderId: order.id, customer: order.customer, total: order.total },
-      messageId: `order-placed:${order.id}`,
-      key: order.id,
-      type: 'order.placed',
-    },
-    { transaction },
-  );
-});
-```
-
-トランザクションがロールバックされると注文もイベントも残りません。コミット時は `publish` が `{ deferred: true }` を返し、リレーがバックオフ付きで再試行配信します。保存ボディの上限は 64 KB です（大きいデータは参照 ID を発行します）。`{ transaction }` なしの直接 `publish(message)` は即時送信となるため、DB 変更との整合が不要な場合のみ使います。
-
-### トランザクションインボックスで冪等に消費する
-
-サーバー Provider の `boot()` でコンシューマーを登録し、返された登録解除関数を保持して `shutdown()` で待機します。
-
-```ts
-import type { DatabaseConnection } from '@nocobase/db';
-import { messageBrokerServiceToken } from '@nocobase/app-server/message-broker';
-
-public override boot(): Promise<void> {
-  const broker = this.app.container.resolve(messageBrokerServiceToken);
-  this.unregister = broker
-    .subscription<OrderPlaced>('orderShipments', {
-      schema: orderPlacedSchema,
-      inbox: true,
-    })
-    .consume((message, context) =>
-      shipments.create(message.body, context.transaction as DatabaseConnection),
+const orderDetailFamily = realtime.defineTopicFamily<
+  { orderId: string },
+  { version: number }
+>('orders:detail:{orderId}', {
+  audience: 'public',
+  authenticated: true,
+  delivery: 'latest',
+  async authorize({ principal, params, signal }) {
+    if (!principal) return false;
+    return orderAccessService.canReadOrder(
+      principal.userId,
+      params.orderId,
+      { signal },
     );
-  return Promise.resolve();
+  },
+});
+
+// 具体的なトピック名を生成：'orders:detail:ord-1001'
+const topicName = orderDetailFamily.topic({ orderId: 'ord-1001' });
+
+// 対象注文チャンネルへ無効化シグナルを配信
+await orderDetailFamily.publish({ orderId: 'ord-1001' }, { version: 4 });
+```
+
+### 配信統合、ペイロード制約、ハンドル終了
+
+トピック設計では次の 3 点の実行時仕様を押さえておく必要があります。
+
+- **`delivery: 'all' | 'latest'`**：既定の `'all'` はすべてのイベントを順番に配信します。無効化通知や置換可能なスナップショットには `delivery: 'latest'` を指定すると、未配信のキューに新しいイベントが来た際に古いペイロードを最新で上書き統合でき、低速接続のバックプレッシャーを抑えられます。順序付きログや差分パッチには `'latest'` を指定しないでください。
+- **同期的な厳密 JSON 検証**：`publish()` と `publishFor()` は購読者が 0 件であっても最初の `await` の前に同期検証を実行し、`undefined`・`NaN`・`Infinity`・`Date` 等のクラスインスタンス・循環参照・疎配列を即座に `INVALID_PAYLOAD` で拒否します。`parsePayload` がある場合は先に変換を実行します。1 フレームの上限はプロトコル定数 `REALTIME_MAX_MESSAGE_BYTES`（`65,536` バイト、64 KiB）です。
+- **ハンドルのクローズ**：`topic.close()` または `family.close()` を呼ぶと定義が解除され、購読中クライアントへ `unsubscribed` を通知したうえで、そのハンドルからの以後の発行を恒久的に禁止します（再発行時は `TOPIC_CLOSED`）。
+
+## コミット後の配信とセッション制御
+
+### トランザクションコミット後に無効化シグナルを配信
+
+リアルタイム更新通知は必ずデータベーストランザクションの **コミット後** に発行します。トランザクション内で発行すると、クライアントが即座に再取得しても未コミットの古いデータを読んだり、ロールバック後に不要な再読込が起きたりします。
+
+トランザクション接続の `tx.afterCommit(...)` 内で発行し、ブローカー障害やタイムアウトによる reject をコールバック内で捕捉してください（`afterCommit()` がコミット後まで遅延するのはトランザクション接続のみであり、ルート接続では即時実行されます）。
+
+```ts
+import { databaseToken } from '@nocobase/app-server/database';
+
+await database.transaction(async (tx) => {
+  const updated = await tx.getRepository('orders').updateOne({
+    filterByTk: orderId,
+    values: { status: 'paid', version: currentVersion + 1 },
+  });
+
+  tx.afterCommit(async () => {
+    try {
+      await orderDetailFamily.publish(
+        { orderId: String(updated.id) },
+        { version: updated.version },
+      );
+      await orderListTopic.publish({
+        orderId: String(updated.id),
+        action: 'paid',
+      });
+    } catch (err) {
+      logger.error({ err, orderId }, 'Failed to publish realtime invalidation');
+    }
+  });
+});
+```
+
+### ユーザー接続およびセッションの強制切断
+
+ユーザーの無効化・削除・パスワードリセット・セッション失効時には、`RealtimeService` の制御メソッドでオンライン WebSocket を即座に切断します。
+
+```ts
+const realtime = container.resolve(realtimeServiceToken);
+
+// 自プロセスの対象ユーザー接続を切断し、分散ブローカー経由で他インスタンスにも伝播
+const localUserSockets = await realtime.disconnectUser(userId);
+
+// 特定の sessionId に紐づく接続のみを切断
+const localSessionSockets = await realtime.disconnectSession(sessionId);
+```
+
+- 組み込みの認証・ユーザー管理フローでは、アカウント無効化・削除・パスワードリセット時にこれらが自動実行されます。
+- ローカルで一致した接続は WebSocket コード `1001` で切断され、戻り値は **現在プロセス** で切断した接続数です。Enterprise 版 Redis ブローカーでは制御メッセージが他インスタンスにもブロードキャストされます。
+- `realtime.diagnostics()` で接続数・購読数・認可待機数・統合数・配信数と `brokerState` を確認でき、`realtime.flush()` で自プロセスのローカル配信キューの排出を待機できます（リモートブラウザーの受信確認は待ちません）。
+
+## WebSocket アップグレード、プロキシ、ハートビート
+
+### アップグレード経路、Origin 検証、リバースプロキシ設定
+
+既定のリアルタイムエンドポイントは `/ws`（定数 `REALTIME_WEBSOCKET_PATH`）です。
+
+- **通常 HTTP リクエストは 426 を返却**：アップグレードヘッダーなしの `GET /ws` に対しては `426 Upgrade Required` と `Upgrade: websocket` を返します。
+- **同一オリジン検証**：ハンドシェイクに `Origin` ヘッダーがある場合、`Host` と `X-Forwarded-Proto` から組み立てたリクエストオリジンと照合し、不一致なら `403` を返します。
+- **リバースプロキシの必須ヘッダー**：Nginx・Caddy・クラウドロードバランサー等で `/ws` を中継する場合、HTTP/1.1 アップグレードを有効にし、`Host`・`Upgrade`・`Connection`・`X-Forwarded-Proto` を必ず転送してください。
+
+```nginx
+location /ws {
+  proxy_pass http://127.0.0.1:13000;
+  proxy_http_version 1.1;
+  proxy_set_header Upgrade $http_upgrade;
+  proxy_set_header Connection "upgrade";
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-Proto $scheme;
+  proxy_read_timeout 3600s;
 }
 ```
 
-`inbox: true` では、`(subscription, messageId)` を記録するトランザクション内でハンドラーが実行され（既定の保持期間は 7 日間）、記録済みの再送メッセージはハンドラーを再実行せずに確認応答されます。
+### ネイティブハートビート、セッション再検証、カスタム WebSocket パス
 
-- すべてのデータベース書き込みは `context.transaction` 経由で行い、業務行とインボックス記録の原子性を保ちます。
-- 正常終了で確認応答、例外送出で `maxAttempts` まで再試行、あるいは `@nocobase/message-broker` の `retry({ delay })` や `reject(reason)` で明示制御します。スキーマ検証失敗（Zod などの Standard Schema）や再試行上限到達はバックエンドのデッドレター処理に送られます。
-- HTTP 呼び出しやメール送信などの外部副作用はインボックスの保護対象外のため、`message.messageId` 等を外部の冪等キーとして渡します。
-- 業務イベントごとに決定的な `messageId`（例：`order-status:<orderId>:<version>`）を設計し、再送では同じ ID、別バージョンでは別 ID となるようにします。状態スナップショットにはバージョンを含め、`ordered: true` は `orderedByKey` 対応バックエンドでのみ利用します。
+- **ネイティブ WebSocket ハートビート**：`@nocobase/app-websocket` が `30,000` ms 間隔（`heartbeatIntervalMs`）でネイティブ WebSocket `ping()` フレームを送信して死活監視するため、アプリ独自のハートビート実装は不要です。
+- **プリンシパル解決と認証情報の境界**：既定の `realtimePrincipalResolverToken` は `auth.getSession(..., { disableRefresh: true, disableCookieCache: true })` を呼び出し、発行済み資格情報（`!session.credential`、例：Agent `runToken` や API キー）を明示的に除外します。
+- **定期的なセッション再検証**：接続後は `sessionCheckIntervalMs`（既定 `30,000` ms）ごとに `validatePrincipal` で元の `userId` と `sessionId` の有効性を再確認し、失効していれば WebSocket コード `1008` で切断します。
+- **カスタム WebSocket パス**：`/ws` 以外に独自プロトコルを設ける場合は、`@nocobase/app-server/application` から `webSocketRegistryToken` を解決してハンドラーを登録します。`Origin` ヘッダーを持たない非ブラウザー接続では、`Authorization` ヘッダーが欠如していると `401` で拒否されます。
 
-### キューやジョブとの連携、マルチインスタンスでのリレー
+## 設定、上限、Enterprise 版 Redis 拡張
 
-ブローカーのハンドラーから長時間処理を `@nocobase/queue` へ渡す場合は、`message.messageId` から有効なジョブ ID（例：`` `ship-${Buffer.from(message.messageId).toString('base64url')}` ``）を生成して履歴残存中の重複投入を防ぎます。`@nocobase/jobs` の場合は `messageId` を用いて保存先テーブルの一意キーや状態チェックで重複排除します。
+### server/config/realtime.ts と接続上限
 
-複数インスタンス構成では全インスタンスが並行ロック `message-broker:outbox` の下でアウトボックスリレーを動かします。Redis などの共有並行バックエンドを設定すると重複送信を抑えられ、プロセス内ロックのままでも安定した `messageId` とインボックスが重複を吸収します。[トランザクションと並行制御](../database/transactions.md) を参照してください。
+既定テンプレートでは `server/config/realtime.ts` に `defineRealtimeConfig()` を定義して設定を検証します（リアルタイム機能専用の環境変数はありません）。
 
-## 検証とトラブルシューティング
+```ts
+import { defineRealtimeConfig } from '@nocobase/app-server/realtime';
 
-- **統合テスト**：`@nocobase/app-testing/server` の `createDatabaseTest`（`@nocobase/app-plugin-message-broker` のマイグレーションを含む）とテスト用 `inMemory` バックエンドで、ロールバック時に配信されないこと、ハンドラー途中失敗で部分書き込みが残らず再試行で成功すること、重複 `messageId` が 1 回のみ適用されること、`broker.describe()` が想定するバックエンド機能（`perMessageAck`、`delayedRetry`、`orderedByKey`、`deadLetter`）と `outbox: true`、`inbox: true` を返すことを検証します。固定の待機時間ではなく `vi.waitFor` でデータベース状態を待機してください。
-- **よくある症状と確認箇所**：
+export default defineRealtimeConfig();
+```
 
-| 症状 | 確認ポイント |
-| --- | --- |
-| トランザクション `publish` や `inbox: true` が `@nocobase/app-plugin-message-broker` 関連エラーで失敗する | `server/plugins.ts` に `@nocobase/app-plugin-message-broker/server` を登録し、`pnpm nocobase db apply` を実行したか確認 |
-| コミット済みのアウトボックスメッセージが届かない | `messageBrokerOutbox` で `sentAt` が null の行を確認し、`attempts`、`lastError`、`nextAttemptAt` を調べる |
-| メッセージの再試行が止まった | `maxAttempts` 到達や明示的 `reject()` を確認（テストでは `inMemory.deadLetters(subscription)` を参照） |
-| ハンドラーの書き込みが 2 回実行される | `inbox: true` の有無、全書き込みが `context.transaction` 経由か、`messageId` がイベント単位で安定しているかを確認 |
-| 別インスタンスのクライアントにリアルタイム通知が届かない | 共有名前空間の `@nocobase/app-plugin-realtime-redis` を設定する（`inMemory` は単一プロセス限定） |
+主な設定項目と既定値は次のとおりです。
 
-## 関連リンク
+| 設定パス | 既定値 | 説明 |
+| --- | --- | --- |
+| `realtime.namespace` | アプリ名（`default`） | 複数アプリ間で配信チャンネルを分離する論理名前空間 |
+| `realtime.broker.adapter` | `broker` 省略時は `'inMemory'` | ブローカーアダプター名（`broker` 指定時は必須） |
+| `realtime.broker.setupTimeoutMs` | `5000` | ブローカー初期接続のタイムアウト（ms） |
+| `realtime.authorizationTimeoutMs` | `5000` | `authorize` コールバック 1 回あたりのタイムアウト（ms） |
+| `realtime.sessionCheckIntervalMs` | `30000` | 認証済みセッションの定期再検証間隔（ms） |
+| `realtime.limits.maxConnections` | `10000` | インスタンスあたりの最大同時 WebSocket 接続数 |
+| `realtime.limits.maxMessageBytes` | `65536` | 1 フレームあたりの最大バイト数（プロトコル上限 64 KiB 以内） |
+| `realtime.limits.maxSubscriptionsPerConnection` | `64` | 1 接続あたりの最大購読数 |
+| `realtime.limits.maxBufferedBytesPerConnection` | `1048576` | 1 接続あたりの送信バッファ上限（1 MiB） |
+| `realtime.limits.maxPendingMessagesPerConnection` | `64` | 1 接続あたりの配信待ちキュー上限 |
+| `realtime.limits.maxConcurrentAuthorizations` | `256` | 同時に実行できる `authorize` コールバック上限 |
+| `realtime.limits.maxPendingAuthorizations` | `2048` | 認可スロット待ちキューの上限 |
+| `realtime.limits.maxRecentEventIds` | `10000` | 重複排除に保持する直近イベント ID 数 |
 
-- [リアルタイム通信と WebSocket](realtime.md)
-- [Realtime contracts and hooks](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/libs/realtime/README.md)
-- [Host WebSocket integration](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-server/src/realtime/websocket.ts)
-- [Host realtime service contract](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/app/app-server/src/realtime/types.ts)
+設定と運用では次の 2 点に注意してください。
+
+1. **旧形式のキーは拒否される**：トップレベルの `realtime.adapter`・`realtime.redis` および `realtime.broker.namespace` は設定検証エラーになります。`realtime.broker.*` と `realtime.namespace` を使用してください。
+2. **タイムアウト後も認可スロットは解放されない**：`authorize` が `authorizationTimeoutMs` を超えると購読や配信は即座に拒否されますが、背後の Promise が完了するまで `maxConcurrentAuthorizations` のスロットは占有されたままになります。`authorize` 内では必ず `signal` を DB クエリや通信処理に渡して中断してください。
+
+### Enterprise 版 Redis 跨インスタンス配信と resync 復旧
+
+単一インスタンス運用では内蔵の `inMemory` ブローカーで動作します。複数インスタンスへ水平拡張するには、Enterprise 版プラグイン `@nocobase/app-plugin-realtime-redis`（`edition: "enterprise"`、`pluginPolicy: "preinstall-only"`）を使用します。
+
+`server/plugins.ts` にプラグインを登録し、`config/config.yaml` でアダプターを切り替えます。
+
+```ts
+// server/plugins.ts
+import realtimeRedisPlugin from '@nocobase/app-plugin-realtime-redis/server';
+
+export default [
+  // ...他のプラグイン
+  realtimeRedisPlugin,
+];
+```
+
+```yaml
+realtime:
+  namespace: orders-prod
+  broker:
+    adapter: redis
+    setupTimeoutMs: 5000
+    connection:
+      host: 127.0.0.1
+      port: 6379
+      db: 0
+      password: ${REDIS_PASSWORD}
+      connectTimeout: 5000
+      commandTimeout: 5000
+```
+
+Redis ブローカー利用時の制約は次のとおりです。
+
+- **スタンドアロン Redis 専用**：`connection.sentinels` または `connection.cluster` を指定すると `TypeError` が送出されます。
+- **安全性オプションの上書き禁止**：`lazyConnect: true`、`enableOfflineQueue: false`、`maxRetriesPerRequest: 0`、`autoResubscribe: false`、`autoResendUnfulfilledCommands: false` と矛盾する設定は起動エラーとなり、`inMemory` への暗黙フォールバックは行いません。
+- **チャンネル分離とエンベロープ上限**：全インスタンスが単一の Pub/Sub チャンネル `nocobase:realtime:${namespace}` を共有します。Redis の `db` 番号は Pub/Sub チャンネルを分離しないため、同一 Redis を共有する環境間では必ず異なる `realtime.namespace` を設定してください。インスタンス間エンベロープ上限は `128 KiB` です。
+- **再接続と `resync` 復旧**：Redis 切断後に再購読が完了するとブローカーが `onRecovery()` を発火し、サーバーは接続中クライアントへ `{ type: 'resync' }` を送信します。クライアントは再同期して `onReady` を再発火し、切断中の取りこぼしを補います。
+
+## クライアント購読入口と検証テスト
+
+フロントエンド画面では `@nocobase/app-client` の `useRealtimeRefresh` 等の Hook を使ってサーバー定義トピックを購読し、通知や `resync` 受信時にデータを再取得します。フロントエンド側の詳しい実装は [リアルタイム更新](../client/realtime.md) を参照してください。
+
+サーバー単体テストでは実ソケットを起動せず、`@nocobase/realtime/server` の `createRealtimeService()` とインメモリトランスポートスタブだけでトピック命名・認可拒否・`delivery: 'latest'` 統合・`INVALID_PAYLOAD` 検証・`disconnectUser` の切断コードを検証できます。
+
+```ts
+import { describe, expect, it, vi } from 'vitest';
+import { createRealtimeService } from '@nocobase/realtime/server';
+
+describe('orders realtime topic', () => {
+  it('enforces authorization and delivers latest payload', async () => {
+    const realtime = createRealtimeService({ namespace: 'test' });
+    await realtime.setup();
+
+    const sent: string[] = [];
+    const ws = {
+      readyState: 1,
+      send: (data: string) => sent.push(data),
+      close: vi.fn(),
+    };
+
+    const topic = realtime.defineTopic<{ version: number }, 'public'>(
+      'orders:list',
+      {
+        audience: 'public',
+        authenticated: true,
+        delivery: 'latest',
+        authorize: ({ principal }) => principal?.userId === 'u-1',
+      },
+    );
+
+    const conn = realtime.connect(ws, {
+      principal: { userId: 'u-1', sessionId: 's-1' },
+    });
+    await realtime.subscribe(conn, 'orders:list');
+
+    await topic.publish({ version: 1 });
+    await realtime.flush();
+
+    expect(sent.some((frame) => frame.includes('"version":1'))).toBe(true);
+    expect(await realtime.disconnectUser('u-1')).toBe(1);
+    expect(ws.close).toHaveBeenCalledWith(1001, expect.any(String));
+
+    await realtime.close();
+  });
+});
+```

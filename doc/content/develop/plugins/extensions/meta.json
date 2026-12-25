@@ -3,27 +3,33 @@
   "pages": [
     {
       "type": "page",
-      "path": "database"
+      "path": "server",
+      "title": "Server"
     },
     {
       "type": "page",
-      "path": "server"
+      "path": "client",
+      "title": "Client"
     },
     {
       "type": "page",
-      "path": "client"
+      "path": "cli",
+      "title": "CLI"
     },
     {
       "type": "page",
-      "path": "configuration"
+      "path": "database",
+      "title": "Database"
     },
     {
       "type": "page",
-      "path": "i18n"
+      "path": "configuration",
+      "title": "Configuration"
     },
     {
       "type": "page",
-      "path": "cli"
+      "path": "i18n",
+      "title": "Internationalization"
     }
   ]
 }

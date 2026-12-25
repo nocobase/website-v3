@@ -1,54 +1,50 @@
 ---
 title: When to write a plugin
-description: Use plugins to reuse code or organize features into modules that are easier to install and maintain.
+metaDescription: Decide when to extract a NocoBase 3 feature into a plugin for cross-app reuse or single-app modularity, and understand local plugin development inside an App workspace.
 ---
 
-In NocoBase, a plugin packages a feature independently so an App can integrate it as needed. There are two main reasons to write one: **code reuse** and **modular code organization**. Either can be a reason to choose a plugin.
+In NocoBase 3, a plugin packages a feature as an independent module that an App adopts on demand. There are two main reasons to write a plugin: **code reuse** across applications and **modular organization** within one application. Either one is enough to justify a plugin.
 
 ## 1. Code reuse
 
-When several applications need the same functionality, package the shared part as a plugin instead of implementing or copying it into each application.
+When multiple applications share the same capability, extract the common part into a plugin instead of copying code across repositories.
 
-For example, several business applications may use the same SMS provider. A plugin can handle message delivery, provider configuration and errors, while each App installs and uses it. An order application decides when to send an order notification; an approval application decides when to send a reminder. Both share the underlying SMS implementation.
+For example, if several business apps integrate with the same SMS provider, encapsulate message delivery, provider configuration, and error handling inside one plugin. Each app decides when to trigger notifications (orders, approvals, alerts) while sharing one maintained implementation.
 
-Fixes and improvements can then be maintained in one place, with each application upgrading when appropriate. The plugin provides stable public interfaces; the App handles its own business composition and configuration.
+Bug fixes and enhancements stay centralized in the plugin, and apps upgrade on their own schedule. Plugins expose stable public contracts; each App owns its business wiring and configuration.
 
-Before implementing shared functionality, check whether an existing plugin meets the requirement. See [Manage plugins](../delivery/build-and-publish.md). Develop your own implementation when the available capabilities do not fit.
+Before building a new plugin, verify whether an existing built-in or community plugin already covers the capability (see [Building and publishing](../delivery/build-and-publish.md)).
 
 ## 2. Modular code organization
 
-Plugins can also organize code within a single App. Keeping related pages, endpoints, services and data logic in one module makes feature boundaries clearer and simplifies installation, configuration, maintenance and upgrades.
+Even with a single App, plugins help keep growing domains cleanly separated. Grouping related pages, routes, services, and database migrations inside one package clarifies boundaries and eases ownership and upgrades.
 
-For example, an App may contain order, inventory and reporting features. As they grow, you can organize them into separate plugins:
+For example, an application with orders, inventory, and reporting can organize each domain under `packages/`:
 
 ```text
 my-app/
-├── client/                        # App UI composition and entries
-├── server/                        # App service composition and entries
+├── client/                        # App UI composition and entrypoints
+├── server/                        # App server composition and entrypoints
 ├── packages/
-│   ├── app-plugin-orders/         # Order module
+│   ├── app-plugin-orders/         # Orders module
 │   ├── app-plugin-inventory/      # Inventory module
-│   └── app-plugin-reports/        # Reporting module
+│   └── app-plugin-reports/        # Reports module
 ├── package.json
 └── pnpm-workspace.yaml
 ```
 
-Each plugin can maintain its own implementation, public entries, configuration and tests. The App decides which plugins to integrate and how to compose them. Team members can also work by module, reducing their reliance on the internal implementation of other features.
-
-Modules may still depend on one another. For example, a reporting plugin should obtain order data through explicit public interfaces instead of importing private source files from the order plugin. Organizing these features as plugins makes their relationships clearer and easier to maintain.
+Each plugin maintains its own implementation, public entrypoints, configuration, and tests, while the App decides which plugins to register and how to compose them. When plugins collaborate (for example, reports reading order data), communicate through exported ServiceTokens or documented HTTP endpoints rather than importing private source files.
 
 ## Develop plugins inside an App
 
-First [create an application with create-app](../../../getting-started/develop-your-first-app.md#create-and-start-the-application), then develop plugins inside it. An App supports a monorepo: local plugins live under `packages/`, are connected through pnpm workspace dependencies, and are developed and built with the application.
+Start by creating and installing an application (see [Create and start an app](../../../manual/start/create-and-start.md)). Applications support pnpm workspaces out of the box: local plugins live under `packages/`, link via `workspace:*`, and develop, test, and build together with the App—no NocoBase framework checkout required.
 
-**A plugin can serve only the current App without being published to npm.** Consider distribution, versioning and compatibility when other applications need it. Reuse and modular organization can develop together: start by organizing a feature in the current App as a plugin, then share it with other applications as it matures.
+**A local plugin can serve just the current App without publishing to npm.** Publish it only when multiple repositories need independent versioning and distribution. A plugin's scope matches its feature: it can ship a single CLI command or reusable components, or combine client pages, server APIs, jobs, and database migrations.
 
-The feature determines the plugin's size. It may provide a single CLI command or include Client pages, Server endpoints and database logic. It does not need every capability. See [Plugin structure](create-and-structure.md) for directories and entries.
+## Choose the right structure
 
-## Choose an appropriate organization
+Plugins are one organizational tool among several. Simple app-specific pages and workflows belong directly in the App; pure helper functions or shared types work well as ordinary modules or shared utility packages. Choose a plugin when you want a self-contained, opt-in capability with clear runtime boundaries or cross-app reuse.
 
-Plugins are one way to organize features. Simple pages or business logic can live directly in the App. Functions, types and utilities reused only through imports can use ordinary modules or shared packages. Consider a plugin when you want to integrate and maintain a feature as a unit, or make it available to several applications.
-
-Continue with [Create a plugin](create-and-structure.md) to generate a scaffold using `@nocobase/create-plugin`. After understanding [Plugin structure](create-and-structure.md), follow [Write your first plugin](first-plugin.md) to implement, register and verify it.
-
-For sharing across Apps with independently managed versions, continue with [Build and publish](../delivery/build-and-publish.md). Publication is unnecessary when using the plugin only in the current App.
+- Next, follow [Write your first plugin](first-plugin.md) to scaffold a plugin and walk through API routes, pages, menus, tests, and App registration end to end.
+- After running your first plugin, review [Plugin structure](plugin-structure.md) for the full directory layout, capability mapping, dependency rules, and build boundaries.
+- When you are ready to share and version across apps, read [Building and publishing](../delivery/build-and-publish.md).

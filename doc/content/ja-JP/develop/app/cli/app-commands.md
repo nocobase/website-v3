@@ -1,274 +1,226 @@
 ---
 title: アプリコマンドの作成
-metaDescription: cli/commands/ で自動検出される AppCommand を作成し、cli/plugins.ts にプラグインの CLI 機能を統合して、commands --json と統一 JSON エンベロープ規約に従いデプロイビルドまで検証します。
+metaDescription: "cli/commands/ に自動検出される AppCommand アプリコマンドを実装し、cli/plugins.ts でプラグイン CLI を登録する方法、統一 JSON エンベロープ、ランタイム保護、dist/cli/index.js の分離とテストを解説。"
 ---
 
-アプリ環境内の保守、診断、データエクスポートは `pnpm nocobase` で実行します。`cli/commands/` 配下にアプリ独自のコマンドを作成し、`cli/plugins.ts` でプラグインが提供するコマンドを統合できます。
+NocoBase 3 アプリケーションでは、ローカルの保守作業、診断、DB マイグレーション、データ出力を `pnpm nocobase <topic> <command>` で実行します。`cli/commands/` にアプリ独自のコマンドを追加し、`cli/plugins.ts` でプラグイン提供の CLI トピックを有効化すれば、ビルド後も `node dist/cli/index.js` から本番ランタイムコマンドを実行できます。
 
-グローバルの別バイナリーと衝突しないよう、素の `nocobase` ではなく常に `pnpm nocobase <topic> <command>` を使ってアプリ自身の `@nocobase/app-cli` を呼び出します。package scripts として定義されているのは `pnpm dev`、`pnpm build`、`pnpm start` と品質スクリプト（`pnpm test`、`pnpm lint`、`pnpm typecheck`、`pnpm check`）のみで、その他はすべて `pnpm nocobase` 経由です。
+グローバルの `nocobase` ではなく常に `pnpm nocobase ...` を使用し、対象アプリが依存する `@nocobase/app-cli` を確実に解決してください。ルート `package.json` の scripts に置くのは `pnpm dev`、`pnpm build`、`pnpm start` および品質チェック（`pnpm test`、`pnpm lint`、`pnpm typecheck`、`pnpm check`）のみで、それ以外の操作はすべて `pnpm nocobase` 経由で呼び出します。
 
-このガイドはアプリのディレクトリと設定にアクセスできる開発者や運用担当者向けです。ユーザーやコーディングエージェントがネットワーク経由で業務操作を行う単独クライアントについては [アプリ CLI クライアントの提供](app-cli.md)、プラグイン側の `./cli` 実装については [CLI 拡張](../../plugins/extensions/cli.md) を参照してください。
+本ページはアプリディレクトリと設定にアクセスできる開発者・運用者向けです。稼働中のアプリへ HTTP 経由で接続する独立ブランド CLI については [アプリ専用 CLI](app-cli.md)、プラグインの `./cli` エントリ作成については [CLI 拡張](../../plugins/extensions/cli.md) を参照してください。
 
-## ディレクトリ構造と自動検出
+## コマンド体系と自動検出ルール
+
+`pnpm nocobase` を実行すると、組み込みトピック、独立 CLI パッケージ、`cli/plugins.ts` に登録されたプラグイン CLI、`cli/commands/` 配下のアプリコマンドの 4 系統からコマンドツリーが構築されます。
+
+### cli/commands の自動スキャンと命名境界
 
 ```text
 cli/
 ├── commands/
 │   └── statuses/
 │       ├── export.ts       # pnpm nocobase app statuses export
-│       └── _helpers.ts     # ヘルパーモジュール（コマンドとしては登録されない）
-└── plugins.ts              # プラグイン CLI の登録入口
+│       └── _helpers.ts     # 先頭アンダースコアは検出対象外
+└── plugins.ts              # プラグイン CLI 登録エントリ
 ```
 
-`cli/commands/` 配下で `AppCommand` サブクラスをデフォルトエクスポートするファイルは、インデックスファイルへの手動登録なしで相対パスに応じた `app` トピック配下へ自動検出されます（例：`cli/commands/sync-orders.ts` は `pnpm nocobase app sync-orders`、`cli/commands/statuses/export.ts` は `pnpm nocobase app statuses export`）。
+`cli/commands/` 配下で `AppCommand` サブクラスをデフォルトエクスポートするファイルは、インデックスファイルなしで相対パスに応じて `app` トピック配下へ自動登録されます（例：`cli/commands/sync-orders.ts` は `pnpm nocobase app sync-orders`、`cli/commands/statuses/export.ts` は `pnpm nocobase app statuses export`）。
 
-自動検出とパッケージングでは次の規約に従います。
+ファイル配置とバンドルの規約は次のとおりです。
 
-- `_` で始まるファイルやディレクトリ、および `lib` ディレクトリはスキップされるため、ヘルパーコードをコマンドの隣に配置できます。
-- `cli/commands/` 配下に `dist`、`build`、`coverage`、`generated` という名前のディレクトリを作らないでください。プロジェクトの無視設定によりバージョン管理や検査から外れます。
-- すべてのアプリコマンドは `dist/cli/` へコンパイルされてデプロイ物に含まれるため、実行時依存は本番 `dependencies` に宣言します。アプリコマンドに開発専用モードはないため、ソース依存のジェネレーターはプロジェクトスクリプトかプラグインの `devCommands` に置きます。
-- `--help` やコマンド一覧取得時にも各モジュールがインポートされるため、トップレベルのインポートは `@nocobase/app-cli`、`@oclif/core`、Node 組み込みモジュールに留めます。重い依存は `run()` 内で `await import(...)` し、モジュールスコープでデータベース接続や処理を行わないでください。
+- **`index.ts` の折りたたみは行われません**：`cli/commands/orders/index.ts` は `pnpm nocobase app orders` ではなく `pnpm nocobase app orders index` として登録されます。`app orders` にしたい場合は `cli/commands/orders.ts` として配置してください。
+- **スキップされる補助パス**：`_` または `.` で始まるファイル・ディレクトリ、および `lib` という名前のディレクトリは検出対象外となるため、共通ヘルパーを安全に置けます。
+- **ビルド予約ディレクトリ名を避ける**：`cli/commands/` 配下に `dist`、`build`、`coverage`、`generated` という名前のディレクトリを作成しないでください。Git、フォーマッター、ビルド規則により無視されます。
+- **トップレベル import を軽量に保つ**：`--help` や `pnpm nocobase commands --json` 実行時にもコマンドモジュールが読み込まれます。トップレベルは `@nocobase/app-cli`、`@oclif/core`、Node 組み込みモジュールに留め、重い依存は `run()` 内で `await import(...)` により動的読み込みしてください。モジュール読み込み時に DB 接続や副作用を実行してはなりません。
+- **ランタイム依存は `dependencies` に記載**：`cli/commands/` のすべてのコマンドは `dist/cli/` へコンパイルされ本番成果物に含まれるため、実行時依存はルート `package.json` の `dependencies` に宣言する必要があります。ソースコード前提の開発スクリプトは `scripts/` またはプラグインの `devCommands` に配置します。
 
-## アプリコマンドを書く
+### ビルド成果物 dist/cli/index.js における組み込み・開発専用コマンドの分離
 
-次の例は、[マイグレーションとシードデータ](../database/migrations.md) で作成した `appStatuses` 辞書を読み取り、既存ファイルを上書きせずに JSON へエクスポートします。
+開発環境（`pnpm nocobase`）ではすべての組み込みトピックが利用できますが、本番ビルドで生成される `node dist/cli/index.js` にはランタイム向けトピックのみが含まれ、開発専用トピックは除外されます。
 
-`cli/commands/statuses/export.ts` を作成します。
+| 層 | 組み込みトピック | プラグイン提供分 |
+| --- | --- | --- |
+| **本番ビルドに同梱（`dist/cli/index.js`）** | `backup`、`collections`、`commands`、`config`、`db`、`info`、`locales`、`openapi`、`secrets`、および全 `app` コマンド | プラグインの `commands` と `rootCommand` |
+| **開発専用（ビルド時は除外）** | `authorization`、`build`、`cli`、`dev`、`dist`、`package`、`plugin`、`screenshot`、`skills`、`start` | プラグインの `devCommands` と `devRootCommand` |
+
+開発時は `pnpm nocobase commands --json`、ビルド後は `node dist/cli/index.js commands --json` を実行すると、現在のエントリで利用可能なコマンド一覧・フラグ・提供元を JSON で確認できます。組み込みコマンドの詳細は [CLI リファレンス](../../reference/cli.md) を参照してください。
+
+## AppCommand アプリコマンドの作成
+
+アプリコマンドは `@nocobase/app-cli` の `AppCommand` を継承します。`@oclif/core` を土台に、アプリルート解決、`withApp()` によるライフサイクル管理、統一 `--json` エンベロープ、構造化エラーを備えています。
+
+### 引数、フラグ、withApp、JSON 契約
+
+受注件数をステータス別に集計して出力する `cli/commands/orders/summary.ts`（`pnpm nocobase app orders summary`）の実装例です。
 
 ```ts
-// cli/commands/statuses/export.ts
-import { mkdir, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
+// cli/commands/orders/summary.ts
 import { AppCommand, CommandError, appPath } from '@nocobase/app-cli';
-import { Flags, type Interfaces } from '@oclif/core';
+import { databaseManagerToken } from '@nocobase/db';
+import { Flags } from '@oclif/core';
 
-export interface StatusExportResult {
-  readonly file: string;
-  readonly count: number;
-  readonly written: boolean;
-}
+export default class OrdersSummaryCommand extends AppCommand {
+  static override description = 'Export sales order counts grouped by status.';
 
-export default class ExportStatuses extends AppCommand {
-  static override summary = 'Export the application status dictionary.';
-  static override examples = [
-    '<%= config.bin %> <%= command.id %> --dry-run --json',
-    '<%= config.bin %> <%= command.id %> --output ./statuses.json --json',
-  ];
-  static override flags: {
-    output: Interfaces.OptionFlag<string | undefined>;
-    'dry-run': Interfaces.BooleanFlag<boolean>;
-  } = {
-    output: appPath({ description: 'Write a new JSON file at this path.' }),
-    'dry-run': Flags.boolean({
-      default: false,
-      description: 'Read the dictionary without writing a file.',
+  static override flags = {
+    status: Flags.string({
+      description: 'Filter orders by status.',
+      options: ['draft', 'pending', 'approved', 'shipped', 'completed'],
+    }),
+    output: appPath({
+      description: 'Write the JSON summary to a file relative to the app root.',
     }),
   };
 
-  async run(): Promise<StatusExportResult> {
-    const { flags } = await this.parse(ExportStatuses);
-    const { databaseManagerToken } = await import('@nocobase/db');
-    const result = await this.withApp(async ({ app }) => {
-      app.registerProviders();
-      const database = app.container.resolve(databaseManagerToken);
-      const rows = await database.repository('appStatuses').findMany({
-        select: (s) => s.fields('code', 'title'),
-        sort: (s) => [s.field('code').asc()],
-        limit: 101,
-      });
-      if (rows.length > 100) {
-        throw new CommandError('This example exports at most 100 statuses.', {
-          code: 'EXPORT_LIMIT_EXCEEDED',
-          suggestions: ['Add pagination before exporting larger dictionaries.'],
-        });
-      }
+  override async run() {
+    const { flags } = await this.parse(OrdersSummaryCommand);
 
-      const file = flags.output ?? app.paths.storage('exports/statuses.json');
-      if (flags['dry-run'] || rows.length === 0) {
-        return { file, count: rows.length, written: false };
-      }
-      try {
-        await mkdir(dirname(file), { recursive: true });
-      } catch (cause) {
-        throw new CommandError('The output directory could not be prepared.', {
-          code: 'EXPORT_WRITE_FAILED',
-          cause,
-        });
-      }
-      try {
-        await writeFile(file, JSON.stringify(rows, null, 2) + '\n', {
-          encoding: 'utf8',
-          flag: 'wx',
-        });
-      } catch (cause) {
-        if ((cause as NodeJS.ErrnoException).code === 'EEXIST') {
-          throw new CommandError('The output file already exists.', {
-            code: 'OUTPUT_EXISTS',
-            exit: 2,
-            suggestions: ['Choose another path with --output.'],
-          });
-        }
-        throw new CommandError('The export file could not be written.', {
-          code: 'EXPORT_WRITE_FAILED',
-          cause,
-        });
-      }
-      return { file, count: rows.length, written: true };
+    const summary = await this.withApp(async ({ app }) => {
+      const db = app.container.resolve(databaseManagerToken);
+      const repo = db.repository('orders');
+      const total = await repo.count(flags.status ? { filter: { status: flags.status } } : {});
+      return {
+        status: flags.status ?? 'all',
+        total,
+      };
     });
 
-    if (!result.written) this.setStatus('success-noop');
-    this.log(result.written
-      ? `Exported ${result.count} statuses to ${result.file}.`
-      : `No file written: ${result.count} statuses; target ${result.file}.`);
-    return result;
+    if (summary.total === 0) {
+      this.setStatus('success-noop');
+      this.warn('No matching orders were found.');
+    }
+
+    if (flags.output) {
+      const { writeFile } = await import('node:fs/promises');
+      await writeFile(flags.output, `${JSON.stringify(summary, null, 2)}\n`, 'utf8');
+    }
+
+    if (!this.jsonEnabled()) {
+      this.log(`Orders (${summary.status}): ${summary.total}`);
+      this.log(`Run ${this.cliCommand(['orders', 'summary', '--json'])} for structured output.`);
+    }
+
+    return summary;
   }
 }
 ```
 
-アプリのルートから実行します。
+主な組み込み機能は次のとおりです。
 
-```bash
-pnpm nocobase app statuses export --help
-pnpm nocobase app statuses export --dry-run --json
-pnpm nocobase app statuses export --output ./statuses.json --json
-```
-
-同じパスで最後のコマンドをもう一度実行すると、既存ファイルを保護したまま終了コード `2` と `OUTPUT_EXISTS` を返します。
-
-### 必要なアプリ機能の選択とパス解決
-
-| 用途 | 入口 |
-| --- | --- |
-| アプリ配下のファイル位置を参照する | `this.rootDir`（アプリランタイムは読み込まない） |
-| 設定、パス、環境を読む | `await this.withApp(async ({ app, env }) => ...)` |
-| データベースや業務サービスを解決する | `withApp()` 内で `app.registerProviders()` を呼び、`app.container` を使う |
-| 完全な起動ライフサイクルを使う | 必要な場合に限りコールバック内で `await app.start()` を呼ぶ |
-
-`withApp()` は `server/app` からアプリを構築してコールバックを実行し、成功時も失敗時も終了と破棄を行います。終了処理の失敗は警告に留め、完了した処理が失敗扱いにならないようにします。`await app.start()` はコンシューマーやスケジュールも起動するため本当に必要な場合のみ呼び、`app` はコールバック内だけで使用してプレーンデータを返してください。
-
-ローカルコマンドはアプリ設定で直接サービスにアクセスするため、ブラウザーユーザーのセッションやデータ範囲を引き継ぎません。ユーザー依存の操作は身元を明示検証するか、保護された HTTP API で提供してください（[認証、権限、行レベルデータ範囲](../server/authorization.md) を参照）。
-
-パスオプションには `appPath({ description, default })` を使います。ユーザー指定の相対パスは現在の作業ディレクトリから、既定値はアプリルートから解決され、`run()` は常に絶対パスを受け取ります。ストレージ配下の既定パスはデプロイ構成に対応するため `app.paths.storage()` で算出してください。
-
-## コマンド発見と JSON エンベロープ規約
-
-### `pnpm nocobase commands --json` による発見
-
-`pnpm nocobase commands --json` は、組み込み、アプリ独自、プラグイン提供の全コマンドについて、出典、概要、引数、フラグ、使用例、`--json`、`--dry-run`、`--force` の対応状況を一覧出力します。コーディングエージェントや自動化スクリプトは実行前にこの一覧を参照します。
-
-`examples` は安全な形式（`--dry-run --json`）を先頭にし、各フラグに説明を付け、次の標準安全フラグを用います。
-
-- **`--dry-run`**：ファイルもデータベースも変更せず（存在しない SQLite ファイルも作らず）、`this.setStatus('success-noop')` を設定して `result` に実行計画を返します。
-- **`--force`**：破壊的操作を非対話シェルで実行する際に必須です。確認できない場合は `new CommandError(..., { code: 'FORCE_REQUIRED', exit: 2, details: { plan }, suggestions })` を投げます。
-
-### JSON エンベロープ、終了コード、ログ規約
-
-`AppCommand` は標準で `--json` を提供します（セッション全体で有効にするには `NOCOBASE_CONTENT_TYPE=json`）。成功時も失敗時も stdout には統一形式の 1 つの JSON ドキュメントが出力されます。
+- **`enableJsonFlag = true` が既定で有効**：すべてのコマンドが `--json` をサポートし、環境変数 `NOCOBASE_CONTENT_TYPE=json` でも JSON モードに切り替えられます。JSON モードでは `run()` の戻り値がスキーマバージョン 1（`COMMAND_JSON_SCHEMA_VERSION = 1`）のエンベロープとして `stdout` へ出力され、`warn()` などの診断メッセージは `stderr` へ送られます。
 
 ```json
 {
-  "schemaVersion": 1,
   "ok": true,
-  "command": "app statuses export",
-  "status": "success-noop",
-  "result": {
-    "file": "/path/to/my-app/storage/exports/statuses.json",
-    "count": 2,
-    "written": false
-  },
+  "command": "app orders summary",
+  "status": "success",
+  "result": { "status": "all", "total": 42 },
   "warnings": []
 }
 ```
 
-失敗時は `ok: false`、`status: "failure"` となり、`error` に `{ code, message, suggestions, details }` が入ります。
+- **`withApp(({ app, env }) => ...)`**：現在の設定でサーバーアプリを起動し、コールバック完了後に必ずシャットダウンして DB 接続やリソースを解放します。`withApp()` を使わずにランタイムを開いたままにした場合、CLI 終了前に `stderr` へ警告が出力され強制クローズされます。
+- **`appPath()` フラグヘルパー**：サブディレクトリや `dist/cli/index.js` から呼び出しても、`this.rootDir` 基準で一貫してパスを解決します。
+- **`cliCommand(args)`**：実行中のエントリに応じた案内コマンドを整形します（開発時は `pnpm nocobase ...`、本番成果物では `node dist/cli/index.js ...`）。
 
-| 用途 | API | `--json` なし | `--json` あり |
-| --- | --- | --- | --- |
-| 人向けの要約 | `this.log(text)` | stdout 出力 | 出力しない |
-| プログラム向け結果 | `return result` | 出力しない | `result` に格納 |
-| 進捗表示 | `this.logToStderr(text)` | stderr 出力 | stderr 出力 |
-| 警告 | `this.warn(text)` | stderr 出力 | `warnings` 配列に格納 |
-| 失敗 | `throw new CommandError(msg, opts)` | stderr にメッセージと提案 | `error` を返し非ゼロ終了 |
+### ステータス、CommandError、ランタイム保護
 
-次の規約を守ってください。
+スクリプトや CI が結果を正確に判定できるよう、`setStatus()` と `CommandError` を用いて構造化された状態を返します。
 
-- **ステータス値**：既定は `success`。プレビューや変更なしの場合は `this.setStatus('success-noop')`、一部未完了がある場合は `this.setStatus('partial-success')` を使います。`result` にシークレットや巨大な出力を含めないでください。
-- **終了コード**：成功は `0`、実行時エラーは `1`（`CommandError` の既定）、使い方の誤りは `2`（`INVALID_USAGE`、`FORCE_REQUIRED`、`OUTPUT_EXISTS`）。
-- **実行可能な提案**：`suggestions` には文字列または `{ message, run: this.cliCommand(['db', 'apply']) }` を渡します。`this.cliCommand()` はソース環境では `pnpm nocobase ...`、ビルド済み `dist/` では `node <dist>/cli/index.js ...` を自動生成します。
-- **禁止 API**：`console.log()`、`process.exit()`、`this.exit()`、`this.logJson()`、`this.error()` は JSON エンベロープや終了コードを壊すため使用禁止です（共有 Lint 規則でも拒否されます）。
-- **ログとデバッグ**：コマンド実行中のアプリログは stderr に出るため stdout の JSON を汚しません。`CommandError` はシークレット漏洩防止のため既定で `cause` を出力しませんが、`NOCOBASE_CLI_DEBUG=1` で伏せ字済みのエラー連鎖を stderr に確認できます。永続的な運用ログは `withApp()` 内で `@nocobase/app-server/logging` の `loggingToken` を使います（[サポートユーティリティ](../../reference/service-tokens.md) を参照）。
+- **`setStatus(status)`**：`'success'`（既定）、`'success-noop'`（正常終了・変更なし）、`'partial-success'`（一部成功）を指定でき、JSON エンベロープの `status` に反映されます。
+- **`CommandError`**：機械可読な `code`、メッセージ `message`、任意の `exitCode`（既定 `1`）、`details`、`suggestions` を保持します。`--json` モードでは `{ ok: false, command, error: { code, message, details, suggestions }, warnings }` として出力されます。`NOCOBASE_CLI_DEBUG=1` を指定すると原因チェーンとスタックトレースも表示されます。
 
-## プラグインコマンドを組み込む
-
-プラグインは `./cli` エントリーからコマンドを公開し、アプリは `cli/plugins.ts` で登録します。先にプラグインのドキュメントと `package.json` の exports を確認してください。CLI を登録しても `server/plugins.ts` のサービス登録は自動で行われません（[プラグイン管理](../../plugins/delivery/build-and-publish.md) を参照）。
-
-### `cli/plugins.ts` へ登録する
-
-[CLI 拡張](../../plugins/extensions/cli.md) で作成したチュートリアルパッケージ `@nocobase/app-plugin-notice-cli` の例では、プレビュー後に登録を適用します。
-
-```bash
-pnpm nocobase plugin register @nocobase/app-plugin-notice-cli --no-install --dry-run
-pnpm nocobase plugin register @nocobase/app-plugin-notice-cli --no-install
+```ts
+throw new CommandError('ORDER_EXPORT_EMPTY', 'No orders matched the given status filter.', {
+  exitCode: 2,
+  details: { status: flags.status },
+  suggestions: [{ command: this.cliCommand(['app', 'orders', 'summary']), summary: 'Run without status filter' }],
+});
 ```
 
-`cli/plugins.ts` を確認し、Foundation、Scheduler、Agents など既存エントリーを保持します。
+- **ランタイム保護と Lint ガード**：
+  - `AppCommand` 内で `this.exit()` や `this.logJson()` を直接呼び出すとランタイムエラーが送出されます。処理を中断するときは `CommandError` を投げ、構造化データを返すときは `run()` からオブジェクトをそのまま返してください。
+  - 人間向け出力は `if (!this.jsonEnabled())` 内で `this.log()` を使い、診断ログは `this.logToStderr()` または `this.warn()` を使用します。`@nocobase/dev-config` の ESLint ルールも `cli/` 配下での `process.stdout` 直接出力や `process.exit()` を禁止します。
+
+## アプリへのプラグイン CLI 登録
+
+プラグインは `./cli` サブパスエクスポートを通じて保守コマンド、開発コマンド、ライフサイクルフックを提供できます。
+
+### cli/plugins.ts の設定と既存トピックの拡張
+
+`cli/plugins.ts` はアプリ側でプラグイン CLI を明示登録する唯一のエントリです。デフォルトテンプレートでは `@nocobase/app-plugin-agents/cli` のみが登録されています（存在しない `@nocobase/app-plugin-foundation/cli` を import しないでください）。
 
 ```ts
 // cli/plugins.ts
-import { defineCliPlugins, type AppCliPlugins } from '@nocobase/app-cli';
-import foundation from '@nocobase/app-plugin-foundation/cli';
-import scheduler from '@nocobase/app-plugin-scheduler/cli';
-import noticeCli from '@nocobase/app-plugin-notice-cli/cli';
+import { defineCliPlugins } from '@nocobase/app-cli';
+import agents from '@nocobase/app-plugin-agents/cli';
+import approvals from '@nocobase/app-plugin-approvals/cli';
 
-const cliPlugins: AppCliPlugins = defineCliPlugins([
-  scheduler,
-  foundation,
-  noticeCli,
-]);
-
-export default cliPlugins;
+export default defineCliPlugins([agents, approvals]);
 ```
 
-トピック名は通常、パッケージ名から npm スコープと `app-plugin-` 接頭辞を除いた名称（`notice-cli` や `cli-example`）になります。重複トピックは競合し、配列順で上書きできません。
+OSS および商用版で `./cli` をエクスポートする主な組み込みプラグインは次のとおりです。
+
+- **Community 版**：`@nocobase/app-plugin-agents/cli`、`@nocobase/app-plugin-approvals/cli`、`@nocobase/app-plugin-demo-mode/cli`、`@nocobase/app-plugin-scheduler/cli`。
+- **商用版**：`@nocobase/app-plugin-approvals-pro/cli`（`extendsTopic` で `approvals` トピックを拡張）、`@nocobase/app-plugin-snowflake-worker/cli`（Enterprise 版 `snowflake-worker` 管理トピック）。
+
+`defineCliPlugin()` で定義したプラグインは `pluginTopicFor(packageName)` から既定トピック名を決定し（例：`@nocobase/app-plugin-scheduler` は `scheduler`）、`extendsTopic` で既存トピックへコマンドを追加したり、`rootCommand` / `devRootCommand` でトピック既定コマンドを用意したりできます。
+
+独自プラグイン（例：`@nocobase/app-plugin-orders-cli`）を追加する場合は、`cli/plugins.ts` の `defineCliPlugins([...])` にデフォルトエクスポートを加えます。`commands` で宣言されたランタイムコマンドは `pnpm build` 時に `dist/cli/plugins.json` へ自動出力されます。
+
+### 独立 CLI パッケージとビルド・開発フック
+
+`cli/plugins.ts` 以外にも、`@nocobase/app-cli` には 2 つの拡張ポイントがあります。
+
+- **独立 CLI パッケージの自動検出**：アプリの依存関係に含まれる独立した `@nocobase/*-cli` パッケージは、パッケージメタデータから自動検出されてトピックがマウントされます。
+- **ビルド・開発フック**：プラグイン CLI 定義には `buildHooks`（`beforeBuild`、`afterClientBuild`、`afterServerBuild`、`afterBuild`）および `devHooks`（`beforeDev`）を持たせられます。たとえば `@nocobase/app-plugin-agents/cli` は `afterServerBuild` フックを使い、`pnpm build` 中に配布用ユニバーサル CLI 成果物を自動生成します。詳細は [ビルド](../build.md) と [CLI 拡張](../../plugins/extensions/cli.md) を参照してください。
+
+## 単体テストとアプリコマンドの検証
+
+コマンドの単体テストは `tests/cli/` に配置し、`@nocobase/app-testing/cli` の `createTestAppConfig()`、`bindTestAppCommand()`、`runAppCommand()` を使用します。隔離された設定ファイル、ストレージディレクトリ、`stderr` ログ出力が自動で配線されます。
+
+```ts
+// tests/cli/orders-summary.test.ts
+import {
+  bindTestAppCommand,
+  createTestAppConfig,
+  runAppCommand,
+} from '@nocobase/app-testing/cli';
+import { afterEach, describe, expect, it } from 'vitest';
+import OrdersSummaryCommand from '../../cli/commands/orders/summary.js';
+
+describe('app orders summary', () => {
+  const cleanups: Array<() => Promise<void>> = [];
+
+  afterEach(async () => {
+    while (cleanups.length > 0) {
+      await cleanups.pop()?.();
+    }
+  });
+
+  it('returns structured JSON summary on an isolated database', async () => {
+    const config = await createTestAppConfig({ rootDir: process.cwd() });
+    cleanups.push(config.cleanup);
+
+    const Command = bindTestAppCommand(OrdersSummaryCommand, { config });
+    const result = await runAppCommand(Command, ['--json']);
+
+    expect(result.exitCode).toBe(0);
+    const envelope = JSON.parse(result.stdout);
+    expect(envelope.ok).toBe(true);
+    expect(envelope.status).toBe('success-noop');
+    expect(envelope.result).toEqual({ status: 'all', total: 0 });
+  });
+});
+```
+
+コミット前に開発環境とビルド成果物の双方を確認します。
 
 ```bash
-pnpm nocobase notice-cli preview --help
-pnpm nocobase notice-cli preview --text " Hello " --json
-pnpm nocobase cli-example greet world --json
+pnpm nocobase commands --json                  # app トピック配下での自動検出を確認
+pnpm nocobase app orders summary --json        # 開発環境での実行と JSON エンベロープを確認
+pnpm test tests/cli/orders-summary.test.ts     # 単体テストを実行
+pnpm build && node dist/cli/index.js app orders summary --json  # 本番ビルド CLI 成果物を検証
 ```
 
-### 実行時コマンド、開発用コマンド、ビルドフック
-
-| プラグイン CLI 機能 | 用途 | ビルド済み `dist/` |
-| --- | --- | --- |
-| `commands` | 実行時の診断や保守 | 含まれる |
-| `devCommands` | ソース検査やコード生成 | 登録されない |
-| `buildHooks` | `beforeBuild`、`afterClientBuild`、`afterServerBuild`、`afterBuild` タスク | `pnpm build` 時に実行 |
-| `devHooks` | `beforeDev` 準備タスク | `pnpm dev` 前に実行 |
-
-登録済みフックは `pnpm build` と `pnpm dev` が自動収集して実行するため、アプリのスクリプトにコピーしないでください。フックの `command` はシェル文字列ではなく実行ファイルと引数の配列です。
-
-プラグインの CLI 公開だけを止める場合は、`cli/plugins.ts` からインポートと配列項目を削除して再ビルドします。
-
-## テストとビルド済みデプロイでの検証
-
-コマンドテストは `tests/cli/` に配置し、`@nocobase/app-testing/cli` を使います。
-
-- フラグやファイル操作、スタブサービスのみを使うコマンドは `bindAppCommand()` と `runAppCommand()` を使います。
-- 実際のアプリと分離テストデータベースを開くコマンドは `createTestAppConfig()` と `bindTestAppCommand()` を使い、必ず `finally` で `config.dispose()` を呼びます。
-- `exitCode ?? 0`、`run.json()`、データベース行、出力ファイルを検証し、出力キャプチャを伴う CLI テストは順次実行します（[テストと品質チェック](../testing.md) を参照）。
-
-ソース環境とビルド済みデプロイ入口の両方を確認します。
-
-```bash
-pnpm lint
-pnpm typecheck
-pnpm nocobase commands --json
-pnpm build
-node dist/cli/index.js commands --json
-node dist/cli/index.js app statuses export --dry-run --json
-```
-
-ビルド済み `dist/` では、`node dist/cli/index.js` に実行時組み込みコマンド（`config`、`db`、`collections`、`locales`、`info`）、`cli/commands/` のアプリコマンド、プラグインの `commands` だけが登録され、`devCommands` およびソース専用コマンド（`dev`、`build`、`start`、`dist`、`plugin`、`package`、`skills`）は除外されます。
-
-参考実装：[アプリのコマンド作成リファレンス](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/app/app-skills/skills/nocobase-app-development/references/commands.md)、[既定テンプレートの CLI 登録](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/templates/app-template-default/cli/plugins.ts)、[CLI Example の宣言](https://github.com/nocobase/nocobase/blob/7fb8311d89fb59468d9fac3d6263c3379c8c6083/packages/examples/app-plugin-cli-example/cli/index.ts)、[概要とランタイム](../../framework/startup-lifecycle.md)、[CLI リファレンス](../../reference/cli.md)。
+テスト支援ツールの詳細は [テスト](../testing.md) を参照してください。

@@ -1,160 +1,188 @@
 ---
 title: 认证与授权
-metaDescription: 在 NocoBase 3 客户端中读取登录会话与无头认证 Hook，使用 pageAccess 与 actionAccess 声明前端路由权限、控制按钮显隐，并定制角色与密钥编辑器目录。
+metaDescription: "在 NocoBase 3 客户端中读取会话状态、认证能力与无头认证 Hook，使用 pageAccess 与 actionAccess 声明前端路由守卫，通过 useCan 控制按钮显隐，并扩展角色与 API 密钥权限编辑器。"
 ---
 
-客户端认证与授权由 `@nocobase/app-plugin-authentication` 与 `@nocobase/app-plugin-authorization` 的客户端插件提供，在 `client/plugins.ts` 中按先认证、后授权的顺序注册。前端守卫与按钮显隐只负责界面体验与菜单裁剪，真正的数据与接口安全必须由服务端独立校验，见[服务端认证](../server/authentication.md)与[服务端授权](../server/authorization.md)。
+客户端认证与授权由 `@nocobase/app-plugin-authentication/client` 与 `@nocobase/app-plugin-authorization/client` 提供。前端路由守卫与按钮显隐仅负责交互体验与菜单裁剪，所有数据与写操作权限仍须由服务端独立校验，见 [服务端认证](../server/authentication.md) 与 [服务端授权](../server/authorization.md)。
 
-## 会话状态与无头认证 Hook
+## 会话状态、能力开关与无头认证 Hook
 
-从 `@nocobase/app-plugin-authentication/client` 读取当前登录状态与能力开关：
+### useAuthentication、signedOut 与会话标识
+
+从 `@nocobase/app-plugin-authentication/client` 调用核心会话 Hooks：
 
 ```tsx
 import {
   useAuthentication,
-  useSignUpAvailable,
-  usePasswordResetCapability,
+  useAuthenticationClient,
+  useSessionIdentity,
 } from '@nocobase/app-plugin-authentication/client';
 
-const { session, isPending, refresh } = useAuthentication();
-const signUpAvailable = useSignUpAvailable();
-const passwordReset = usePasswordResetCapability();
-```
+export function AccountMenuFooter() {
+  const { session, isPending, refresh, signedOut } = useAuthentication();
+  const authClient = useAuthenticationClient();
+  // 返回 "${userId}:${sessionId}" 字符串或 null（并非对象）
+  const sessionKey = useSessionIdentity();
 
-| 导出 | 用途 |
-| --- | --- |
-| `useAuthentication()` | 返回 `{ client, session, isPending, refresh }` |
-| `useAuthenticationClient()` | 返回 Better Auth 客户端实例 |
-| `useSessionIdentity()` | 读取当前会话身份信息 |
-| `useSignUpAvailable()` | 判断服务端是否开放自助注册，控制注册入口显隐 |
-| `usePasswordResetCapability()` | 判断是否启用密码找回能力 |
-| `usePasswordLogin` 等动作 Hook | 来自 `@nocobase/app-plugin-authentication/client/actions`，自动映射错误码与多语言提示 |
+  const handleSignOut = async () => {
+    await authClient.signOut();
+    // 确认退出后务必调用 signedOut()，不要调用 refresh()
+    signedOut();
+  };
 
-登录、注册等表单页放在 `client/pages/auth/`；如果在登录页增加了第三方登录按钮或认证方式，在 `client/plugins.ts` 中通过 `authentication({ signInButtons: [...], signInMethods: [...] })` 声明，使 **系统设置 › 身份认证** 准确反映当前入口状态。
-
-## 前端路由与页面权限
-
-### 六类路由的声明方式
-
-所有前端路由统一使用 `auth`（登录状态）与 `authz`（授权要求）两个字段。优先从共享文件 `shared/access.ts` 导入由 `@nocobase/authorization/core` 构造的 `pageAccess(pageId)` 与 `actionAccess(resourceId, action)`（`@nocobase/app-client/plugins` 也做了透出）：
-
-| 路由类型 | 声明方式 |
-| --- | --- |
-| **公开 / 访客页**（登录、注册等） | `defineAppRoutes`，`auth: 'optional'` 或 `'guest'`，`authz: 'skip'` |
-| **全员可见业务页**（首页、个人收件箱） | `defineAppRoutes`，`auth: 'required'`，显式写 `authz: 'skip'` |
-| **业务模块主页面** | `defineAppRoutes`，`auth: 'required'`，`authz: pageAccess('sales.orders')` |
-| **系统设置页** | `defineSystemSettingsRoutes`，`authz: pageAccess('settings.users')`（超管排障页用 `'unrestricted'`） |
-| **个人设置页（`/me/*`）** | `definePersonalSettingsRoutes`，要求登录，默认跳过页面授权 |
-| **多门户页面** | `definePortalRoutes`，先经门户总开关，再验 `pageAccess('<key>')` |
-
-页面权限按**功能模块 / 菜单页**设置唯一 1 个 `pageAccess('<id>')`，不要把同一模块的新建、编辑拆成多个碎片页面开关。
-
-### 动作型子路由与数组 OR
-
-详情子路由省略 `authz` 即可继承父页面权限；新建弹框、编辑页、审批页等动作型子路由直接复用服务端同一个 `actionAccess(...)` 作为 `authz`，运行时会自动叠加「父页面权限 AND 子路由操作权限」，既阻止 URL 直访，又不会在角色面板制造多余的页面勾选框：
-
-```ts
-import { defineAppRoutes } from '@nocobase/app-client/plugins';
-import { ORDERS_APPROVE, ORDERS_PAGE } from '../shared/access.js';
-
-export default defineAppRoutes([
-  {
-    name: 'orders',
-    path: '/orders',
-    auth: 'required',
-    authz: ORDERS_PAGE,
-    navigation: { title: 'navigation.orders' },
-    componentLoader: () => import('./pages/orders/index.js'),
-    children: [
-      {
-        name: 'orderDetail',
-        path: ':id',
-        componentLoader: () => import('./pages/orders/detail.js'),
-      },
-      {
-        name: 'orderApprove',
-        path: ':id/approve',
-        authz: ORDERS_APPROVE,
-        componentLoader: () => import('./pages/orders/approve.js'),
-      },
-    ],
-  },
-]);
-```
-
-当单个路由允许满足多个条件之一即可打开时，向 `authz` 传入数组表示 **OR**（满足任意一项即通过）：
-
-```ts
-authz: [ORDERS_VIEW, ORDERS_APPROVE]
-```
-
-### 继承与默认兜底规则
-
-- **子路由继承**：嵌套子路由省略 `authz` 时自动继承最近祖先页面的 `authz`；声明自己的 `authz` 时与父级路由守卫叠加生效（`'skip'` 不会绕过父级守卫）。
-- **纯导航分组**：没有 `componentLoader` 的分组节点不写 `authz`，当其下没有任何可访问子页时自动隐藏。
-- **Fail-Closed 兜底**：主应用、系统设置或多门户的顶级受保护页面若漏写 `authz`，会默认降级为 `'unrestricted'`（仅超管可见）并输出开发警告；不要依赖该兜底，应始终显式声明。
-
-## 按钮显隐与行级可用性
-
-### 使用 useCan 与授权客户端
-
-在组件中通过 `@nocobase/app-plugin-authorization/client` 的 `useCan()` 检查操作是否已授权，支持传入单个标识或数组（OR）：
-
-```tsx
-import { useCan } from '@nocobase/app-plugin-authorization/client';
-import { ORDERS_APPROVE } from '../../shared/access.js';
-
-export function ApproveOrderButton({
-  canApproveRow,
-  onApprove,
-}: {
-  canApproveRow: boolean;
-  onApprove: () => void;
-}) {
-  const access = useCan(ORDERS_APPROVE);
-
-  if (access.isPending) return null;
-  if (access.error) {
-    return <button onClick={() => void access.retry()}>Retry</button>;
-  }
-  if (!access.can) return null;
-
+  if (isPending || !session) return null;
   return (
-    <button disabled={!canApproveRow} onClick={onApprove}>
-      Approve
+    <button type="button" data-session={sessionKey ?? ''} onClick={handleSignOut}>
+      Sign out ({session.user.name})
     </button>
   );
 }
 ```
 
-- **Fail-Closed**：权限加载中（`isPending`）或加载失败（`error`）时 `can` 均为 `false`，防止未授权控件闪现。
-- **超级权限判断**：需要判断当前用户是否拥有不受限权限（如 root）时，调用 `useCan('unrestricted')`。
-- **非组件环境与手动刷新**：组件内可用 `useAuthorizationClient()`，组件外从容器解析 `authorizationClientToken` 调用 `client.can(...)`；权限配置变更后调用 `client.invalidate()` 刷新快照，或通过 `useAuthorizationRevision()` 监听权限版本变化。切勿在模块级全局变量中缓存权限结果，避免切换账号后串权。
+使用会话 API 时需注意三项关键语义：
 
-### 结合服务端行级可用性
+1. **`signedOut()` 与 `refresh()` 的区别**：`refresh()` 仅在服务端明确返回 `401` 或 `data: null` 时清空 `session`；遇到 `5xx`、`429` 或网络异常时会**保留现有 `session`** 并抛出 `SessionReadError`。因此在确认退出登录后，必须调用 `signedOut()` 立刻清除本地会话状态。
+2. **`useSessionIdentity()` 返回复合字符串**：格式为 `${session.user.id}:${session.session.id}` 或 `null`，适合作为缓存键或 React `key`，并非结构化对象。
+3. **`adoptSession(token)`**：用于扫码、设备授权或跨流程场景接管待切换会话（配合 `pendingSessionToken`）。
 
-`useCan(ORDERS_APPROVE)` 只回答「当前角色是否拥有审批功能」，不代表当前这一行订单满足审批条件或落在用户的行级范围内。行级按钮的禁用与显隐应由服务端列表/详情接口结合当前策略与业务状态返回（如 `canApprove: boolean`），不要在前端按角色名写死判断，也不要拉取全量记录在浏览器过滤。
+### 注册开关、密码重置能力与动作 Hook
 
-## 角色编辑器目录与扩展
+登录、注册与重置密码页面可直接消费无头能力与动作 Hook（动作 Hook 同时从 `@nocobase/app-plugin-authentication/client` 与 `@nocobase/app-plugin-authentication/client/actions` 导出）：
 
-### 页面标题与菜单目录映射
+```tsx
+import {
+  usePasswordResetCapability,
+  useSignUpAvailable,
+} from '@nocobase/app-plugin-authentication/client';
+import {
+  useAuthenticationErrorResolver,
+  usePasswordLogin,
+} from '@nocobase/app-plugin-authentication/client/actions';
 
-角色编辑器的 **页面访问** 与 **系统设置** 列表由前端路由树自动汇总，无需在后端重复注册页面：
+const signUpAvailable = useSignUpAvailable(); // boolean，读取 config.public
+const resetCapability = usePasswordResetCapability(); // 查询对象，不是 boolean！
+const canResetPassword = resetCapability.data?.passwordResetAvailable === true;
 
-- **补齐无导航页面的标题**：路由弹框或无菜单标题的受保护页面，在客户端插件的 `pageTitles`（或默认模板的 `client/pages/settings/page-permission-titles.ts`）中补充中英文名称，不修改页面 ID。
-- **对齐自定义菜单顺序**：若应用通过 `systemSettingsMenu` 自定义了系统设置菜单顺序，使用 `permissionSettingsMenu(resolveSettingsMenu(...))` 传入 `pageCatalog` 的 `settingsMenu`，让角色编辑器里的设置项排序与实际菜单保持一致；自定义编辑器按菜单顺序排列设置资源时，可使用 `useSettingsMenuSlots()`。
+const login = usePasswordLogin(); // 账号含 '@' 走 signIn.email，否则走 signIn.username
+const resolveAuthError = useAuthenticationErrorResolver();
+```
 
-### 扩展角色与密钥编辑器标签页
+- **切勿直接把 `usePasswordResetCapability()` 当布尔判断**：该 Hook 请求 `GET authentication/capabilities`（按 `ApiClient` 弱引用缓存 60 秒）并返回查询对象 `{ data?: { passwordResetAvailable: boolean }, isPending, isError, refetch }`，直接写 `if (resetCapability)` 恒为真，必须判 `resetCapability.data?.passwordResetAvailable === true`。
+- 同系列还提供 `usePasswordRegistration()`、`usePasswordResetRequest()` 与 `usePasswordReset()`。
 
-需要为自定义区域（如多门户）在 **角色与权限** 或 **API 密钥** 编辑器中增加专属标签页或权限检查主体选择器时，在客户端 `ServiceProvider` 中解析 `authorizationSettingsToken`：
+### 动态登录方式、认证器注册与插件扩展
 
-- **`roleTabs.add(...)`**：注册带唯一 `key`、多语言标题、懒加载组件、归属 `surfaces`（如 `['portal:*']`）以及 `targets: ['role', 'apiKey']` 的标签页；在 `apiKey` 目标中必须排除页面权限，且不自动勾选 `sensitive` / `high` 风险操作。
-- **`checkSubjects.add(...)`**：向 **权限检查** 工具注册额外的主体选择器（如团队或部门）。
+默认模板的登录页（`client/pages/auth/login.tsx`）通过 `useAuthenticatorSignInMethods()` 与 `useAuthenticatorSignInButtons()` 自动拉取服务端已启用的认证器列表（`GET authentication/signIn`），并处理 OAuth 回调 `?error=...` 提示与企业内嵌免登（`inApp.match()` / `inApp.signIn()`）。
 
-自定义标签页的状态应保存在宿主表单草稿中，随统一保存提交，不得丢弃其他标签页的授权配置。
+- **何时配置 `authentication({ signInButtons, signInMethods })`**：使用默认动态登录页时，**保持省略即可**，管理员在后台启用新认证器会自动出现在登录页；只有在应用重写了硬编码固定登录方式列表时，才需通过这两个插件选项声明静态清单。
+- **扩展自定义认证器与 Better Auth 客户端插件**：插件在 `boot()` 阶段向 `clientAuthenticatorTypesToken` 注册认证器类型（可提供 `clientPlugin`、`signInForm`、`onSignInClick`、`inApp`、`accountSecurityPanel`、`settingsForm`），并通过模块增强扩展 `AuthClient` 类型：
 
-## 下一步
+```ts
+declare module '@nocobase/app-plugin-authentication/client' {
+  interface AuthClientPluginRegistry {
+    customSso: ReturnType<typeof customSsoClientPlugin>;
+  }
+}
+```
 
-- [页面与菜单](pages-and-menus.md)：了解路由壳层、导航菜单编排与子路由弹层
-- [接口请求](api-requests.md)：使用 `useApiClient()` 携带会话发起请求与处理 `401`/`403` 错误
-- [服务端授权](../server/authorization.md)：查看资源注册、路由守卫与行级数据策略
+账号安全页通过 `<AuthenticatorSecurityPanels />` 自动汇总各已启用认证器的绑定与安全面板；守卫组件 `AuthenticationGuard`、`RequiredAuthentication` 与 `GuestAuthentication` 负责未登录跳 `/login?redirect=<encodedPath>` 以及登录后自动跳回合法站内路径。
+
+## 前端路由守卫与页面权限
+
+### 六类路由的声明方式与保留路径
+
+页面与动作权限声明原语 `pageAccess` 与 `actionAccess` 从 **`@nocobase/app-client/plugins`** 导出（不在 `@nocobase/app-client` 根导出）；门户路由辅助函数 `definePortalRoutes` 来自企业版插件 **`@nocobase/app-plugin-multi-portal/client/routes`**。
+
+| 路由场景 | 声明位置 / 函数 | `auth` | `authz` 推荐写法 |
+| --- | --- | --- | --- |
+| 访客页（登录、注册、找回密码） | `defineAppRoutes` | `'guest'`（保留路径强制要求） | 省略（默认 `'skip'`） |
+| 公开或半公开页（如 `/device` CLI 授权页） | `defineAppRoutes` | `'optional'` | 省略（默认 `'skip'`） |
+| 主工作区业务页 | `defineAppRoutes` | `'required'` | `pageAccess('orders')` |
+| 系统设置页 | `defineSystemSettingsRoutes` | `'required'` | `pageAccess('settings.orders')` |
+| 个人设置页（`/me/*`） | `definePersonalSettingsRoutes` | `'required'` | 省略（默认 `'skip'`） |
+| 独立门户页（企业版） | `definePortalRoutes` | 固定 `'required'`（由根路由自动施加，单页不可声明） | 按门户权限规则声明（`pageAccess('<key>')` / `actionAccess(...)` / `'skip'`） |
+
+路由启动校验会强制执行三项规则：保留路径 `/login`、`/register`、`/forgot-password`、`/reset-password` 必须声明 `auth: 'guest'`；子路由不可修改继承自祖先的 `auth`；旧版已移除的 `access` 字段会直接报错。
+
+### 动作型子路由、数组 OR 与默认兜底
+
+- 弹窗、抽屉或覆盖子页（如新增订单弹窗）使用 `actionAccess('orders', 'create')` 声明动作级准入；支持多个动作任一满足时传入非空数组 `[actionAccess('orders', 'update'), actionAccess('orders', 'approve')]`（OR 语义）。
+- 子路由省略 `authz` 自动继承最近祖先。顶层 `auth: 'required'` 页省略 `authz` 时，`defineAppRoutes` 与 `defineSystemSettingsRoutes` 默认回退为 `'unrestricted'`（开发期告警），而 `definePersonalSettingsRoutes` 默认为 `'skip'`。
+
+### 会话切换缓存重置与实时权限失效
+
+- **自动嵌套顺序与会话清缓存**：`AuthorizationProvider` 在 `reactProviders` 中声明了 `after: ['@nocobase/app-plugin-authentication:authentication']`，保证始终位于认证 Provider 之内。每当 `sessionKey` 变化（登录、退出或切换账号），它调用 `authz.resetSession()` 并重新挂载 `<Fragment key={sessionKey}>`，一并清空最内层 `RoutesQueryClientProvider` 的 TanStack Query 缓存，杜绝跨账号脏数据。
+- **实时权限失效与草稿保留**：`AuthorizationServiceProvider` 启动时通过 [实时订阅](realtime.md) 监听 `authorization:permissions-changed` 与 `authorization:permissions-changed:global` 主题。权限变更触发页面重新鉴权时，`ClientRoute` 用 React 19 `<Activity mode="hidden">` 暂隐页面而非直接卸载，若复核通过则保留表单草稿，确认被撤销后才切换至拒绝访问视图。
+
+## 按钮显隐与行级可用性
+
+### 使用 useCan、useRolePermission 与授权客户端
+
+使用 `@nocobase/app-plugin-authorization/client` 导出的 Hooks 控制按钮显隐与读取快照：
+
+```tsx
+import { actionAccess } from '@nocobase/app-client/plugins';
+import {
+  useAuthorizationClient,
+  useCan,
+  useRolePermission,
+} from '@nocobase/app-plugin-authorization/client';
+
+export function OrderToolbar({ orderId }: { orderId: string }) {
+  // Fail-Closed：加载中或报错时 can 恒为 false；支持 { enabled } 与 retry()
+  const { can: canApprove, isPending } = useCan(
+    actionAccess('orders', 'approve'),
+    { enabled: Boolean(orderId) },
+  );
+  const { can: canEditRoles } = useRolePermission('edit');
+  const authzClient = useAuthorizationClient();
+
+  if (isPending) return null;
+  return (
+    <div>
+      {canApprove && <button type="button">Approve</button>}
+      {canEditRoles && (
+        <button type="button" onClick={() => void authzClient.invalidate()}>
+          Refresh permissions
+        </button>
+      )}
+    </div>
+  );
+}
+```
+
+- `useCan(check, { enabled? })` 内部按 `JSON.stringify` 比较 `check`，组件内直接传字面量对象不会引发死循环；始终采用 Fail-Closed 策略，返回 `{ can, isPending, error, retry }`。
+- `useAuthorizationRevision()` 可用于订阅权限修订号变化；`authorizationClientToken` 可在非 React 服务中解析 `AuthorizationClient`（提供 `can`、`snapshot`、`revision`、`invalidate`、`onInvalidated`）。
+
+### 结合服务端行级可用性判断
+
+`useCan()` 只回答当前用户是否拥有某项菜单或动作权限，无法替代基于记录归属、状态或共享规则的行级权限。列表操作列或详情页动作按钮应以**服务端响应返回的行级可用性字段**（例如 `record.permissions?.canEdit` 或状态机 `availableTransitions`）为准，再与 `useCan()` 取交集。
+
+## 角色与 API 密钥编辑器扩展
+
+### 页面标题映射与菜单目录排序
+
+- **`pageTitles` 写法与作用域**：在 `client/plugins.ts` 配置 `authorization({ pageTitles })`（对应默认模板 `client/pages/settings/page-permission-titles.ts`）时，类型为 `Readonly<Record<string, string>>`，键为**应用自身路由的 `name`**（仅对 `route.source === 'application'` 生效，并非插件自身选项），值为**应用的多语言翻译键**（不是 `{ en-US, zh-CN }` 对象）。
+- **菜单目录排序与懒加载 `loadSettingsMenuSlots()`**：`client/pages/settings/permission-catalog.ts` 通过 `permissionSettingsMenu(resolveSettingsMenu(...))` 让角色编辑器与侧边栏顺序一致。若自定义权限编辑器需要复用设置菜单槽位，**`useSettingsMenuSlots` 并未直接导出**，必须从 `@nocobase/app-plugin-authorization/client/settings` 通过 `loadSettingsMenuSlots()` 懒加载获取。
+- 默认模板中保留的 `client/pages/settings/permission-workspace.ts` 已标记 `@deprecated`，角色编辑器现完全由服务端 `authz.resources.define` 驱动，勿再向该文件添加条目。
+
+### 扩展角色标签页、数据规则与检查主体
+
+`authorizationSettingsToken`（来自 `@nocobase/app-plugin-authorization/client/settings`）暴露 4 个扩展注册表：
+
+| 注册表 | 用途 |
+| --- | --- |
+| `pageTabs` | 权限设置顶层页签（内置 `roles`、`dataRules`、`permissionCheck`） |
+| `ruleTabs` | 数据规则页签（供默认访问、限制规则、共享规则等插件挂载） |
+| `roleTabs` | 角色与 API 密钥权限编辑器标签页 |
+| `checkSubjects` | 权限检查器主体选择器（例如用户、系统 API 密钥、个人 API 密钥） |
+
+**`roleTabs.add(...)` 适配 API 密钥的必填条件**：向角色与 API 密钥编辑器同时注册自定义标签页时（`targets: ['role', 'apiKey']`），**必须声明非空的 `resourceTypes` 或 `surfaces`**（以及按需提供 `ownsResource`），否则 `tabsFor(tabs, 'apiKey')` 会静默将该标签页从 API 密钥编辑器中过滤掉。标签页组件接收 `AuthorizationRoleTabProps`（含 `value`、`onChange`、`ceiling`、`lapsed`、`unrestricted`、`onSummary`、`onRisky`）。
+
+### 客户端 API 密钥插件接入
+
+默认预装的 `@nocobase/app-plugin-api-keys/client` 通过 `ApiKeysServiceProvider` 自动完成两项集成：
+
+- 向 `clientAuthenticatorTypesToken` 注册 `'api-key'`（`apiKeyClient()`），为 `authClient` 扩展 `authClient.apiKey.*` 方法。
+- 向 `authorizationSettingsToken.checkSubjects` 注册 `'systemKey'` 与 `'personalKey'`，支持在 **角色与权限 › 权限检查** 中直接模拟 API 密钥校验结果。
+- 挂载个人设置 `/me/api-keys` 与系统设置 `/settings/api-keys`（`pageAccess('settings.apiKeys')`，新建密钥子路由需 `actionAccess('apiKeys', 'manage')`），并导出 `API_KEY_ROUTES` 与过期时间辅助函数。

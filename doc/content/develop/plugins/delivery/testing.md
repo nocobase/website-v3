@@ -1,142 +1,142 @@
 ---
 title: Testing
-metaDescription: Structure NocoBase 3 plugin tests with @nocobase/app-testing, run multi-dialect database integration tests via @nocobase/db-testkit, and verify manifests, ejectable units, peerDependencies, and publishable tarballs.
+metaDescription: Write layered database, server, client, and CLI tests for NocoBase 3 plugins with @nocobase/app-testing, combining multi-dialect switching, ejectable manifest validation, and target App build verification.
 ---
 
-Plugin checks, App registration, and a working end-to-end user workflow prove different things. Verify every boundary affected by your change: the plugin's own unit and integration suites first, then target App behavior and builds, and finally manifest, peer dependency, and packaging checks before publication.
+Passing a plugin's own unit tests, registering it in an App, and confirming real user workflows work are three distinct verification layers. Advance verification layer by layer along the impact surface of your changes: run the plugin's own unit and integration tests first, then verify runtime behavior and the full build in the target App; when publishing externally, also verify the package manifest and consumer-side installation.
 
-## Use an agent
+## Test directories and `@nocobase/app-testing` entries
 
-```text
-Add behavior tests for this plugin, covering success, invalid input, and access boundaries.
-Use production implementations and real plugin declarations.
-Distinguish component, API, database, and App checks, run plugin checks and the App build,
-and report which user workflows were and were not verified.
-```
-
-## Test locations and Vitest environments
-
-Declare `@nocobase/app-testing` in the plugin's `devDependencies` and import fixtures through its `/server`, `/client`, or `/cli` entries (it has no `/database` or `/playwright` export). Keep fixtures in `tests/fixtures/` and shared helpers in `tests/helpers/`, and preserve the scaffold's Node vs jsdom project separation in `vitest.config.ts` (`createNodeVitestConfig()` for Server, database, and CLI tests; `createReactVitestConfig()` for `tests/client/**/*.test.{ts,tsx}`).
+Declare `@nocobase/app-testing` in the plugin's `devDependencies` and import fixtures from its `/server`, `/client`, or `/cli` subpath according to the test directory (it does not export `/database` or `/playwright`). Place test fixtures under `tests/fixtures/` and shared helpers under `tests/helpers/`, and preserve the scaffolded `vitest.config.ts` environment split (`createNodeVitestConfig()` for Node suites and `createReactVitestConfig()` for `tests/client/**/*.test.{ts,tsx}`).
 
 | Directory | Environment and entry | Coverage |
 | --- | --- | --- |
-| `tests/database/` | Node, `@nocobase/app-testing/server` | `describeMigration()` apply/rollback/reapply; `createDatabaseTest()` repository and seed behavior |
-| `tests/server/` | Node, `@nocobase/app-testing/server` | `createAppTest()` / `createTestApp()` and `createRouter()` for APIs, services, auth, and permissions |
+| `tests/database/` | Node, `@nocobase/app-testing/server` | `describeMigration()` up, down, and replay; `createDatabaseTest()` repository and seed verification |
+| `tests/server/` | Node, `@nocobase/app-testing/server` | `createRouter()`, `testEjectableRoutes()`, `createAppTest()` / `createTestApp()` for APIs, services, and permissions |
 | `tests/client/` | jsdom, `@nocobase/app-testing/client` | `renderWithApp()` and `answerApi()` for components, locales, interactions, and request contracts |
-| `tests/cli/` | Node, `@nocobase/app-testing/cli` | `bindAppCommand()`, `runAppCommand()`, and `bindTestAppCommand()` for command output and errors |
-| Target App `tests/playwright/` | Browser, `@playwright/test` | Real sign-in, cross-page navigation, reload, focus, and live API flows |
+| `tests/cli/` | Node, `@nocobase/app-testing/cli` | `bindAppCommand()`, `runAppCommand()`, `bindTestAppCommand()`, and `validateEjectableManifest()` |
+| Target App `tests/playwright/` | Real browser, `@playwright/test` | Real sign-in, cross-page navigation, reload, focus, and end-to-end page workflows |
 
-Run focused suites from the App or workspace root (keeping database, Server, and CLI tests sequential):
+Run targeted tests from the App root (run database, server, and CLI suites sequentially to avoid state interference):
 
 ```bash
-pnpm --filter <plugin-package> exec vitest run tests/database/migrations.test.ts --project node --no-file-parallelism
-pnpm --filter <plugin-package> exec vitest run tests/server/routes.test.ts --project node --no-file-parallelism
-pnpm --filter <plugin-package> exec vitest run tests/client/page.test.tsx --project client
-pnpm --filter <plugin-package> exec vitest run tests/cli/info.test.ts --project node --no-file-parallelism
+pnpm --filter @my-company/app-plugin-announcements exec vitest run tests/database/migrations.test.ts --project node --no-file-parallelism
+pnpm --filter @my-company/app-plugin-announcements exec vitest run tests/server/routes.test.ts --project node --no-file-parallelism
+pnpm --filter @my-company/app-plugin-announcements exec vitest run tests/client/page.test.tsx --project client
+pnpm --filter @my-company/app-plugin-announcements exec vitest run tests/cli/info.test.ts --project node --no-file-parallelism
 ```
 
-## Exercise production implementations
+## Test production implementations directly
 
-Always test the plugin's real declarations and implementations rather than reimplementing routes, services, or models inside test files:
+Tests must drive the plugin's real declarations and implementations directly rather than reimplementing simplified routes, services, or models inside test files.
 
-- **Server routes and App fixtures**: for narrow unit checks, call `apiRoutes.createRouter({ container })` directly (see [Routes and HTTP APIs](../extensions/server.md)). For authentication, authorization, database transactions, or lifecycle tests, keep a small fixture App in `tests/fixtures/app/` with a real `createStandaloneServer` factory registering production plugins, pass it to `createAppTest({ createServer: createStandaloneServer })`, create test users through real signup APIs, and sign in via `signIn()` from `@nocobase/app-plugin-authentication/testing`. Always assert anonymous (`401`), signed-in-but-denied (`403` with `AUTHORIZATION_DENIED`), and granted requests, plus `findUndeclaredApiRoutes()` and `findApiDocumentSchemaProblems()`.
-- **Client components and `answerApi()`**: `renderWithApp()` mounts the real Client plugin, services, router, and i18n runtime (never wrap it in an extra `MemoryRouter`). Match both HTTP method and API-relative path in `answerApi()`, return a non-success response for unexpected paths, keep assertions outside the handler (because handler throws become HTTP 500 responses), and control loading states with `Promise.withResolvers<Response>()` released inside `act()` in `finally` rather than fixed sleeps:
+### Database and multi-dialect migration tests
+
+Use `describeMigration()` and `createDatabaseTest({ migrations })` from `@nocobase/app-testing/server` to verify against a real database instead of hard-coding SQLite connections in plugin tests:
+
+```ts
+// tests/database/migrations.test.ts
+import path from 'node:path';
+import { describeMigration } from '@nocobase/app-testing/server';
+
+const migrationsDir = path.resolve(import.meta.dirname, '../../database/migrations');
+
+describeMigration('202611040020_announcements_create_table', {
+  sources: [
+    {
+      packageName: '@my-company/app-plugin-announcements',
+      directory: migrationsDir,
+    },
+  ],
+  async up({ expectCollection }) {
+    await expectCollection('announcements').toHaveField('title', {
+      type: 'string',
+      nullable: false,
+    });
+  },
+  async down({ expectCollection }) {
+    await expectCollection('announcements').not.toExist();
+  },
+});
+```
+
+By default, tests run against an isolated SQLite database. To verify target dialects such as PostgreSQL or MySQL, switch directly via the environment variable:
+
+```bash
+NOCOBASE_TEST_DB_DIALECT=postgres pnpm --filter @my-company/app-plugin-announcements test
+```
+
+For more migration and seed test patterns, see [Tables and migrations](../../app/database/migrations.md) and [Seeds and sample data](../../app/database/seeds.md).
+
+### Server routes, permissions, and OpenAPI checks
+
+- **Lightweight route unit tests**: call the production `apiRoutes.createRouter({ container })` directly with a real `Request` to verify parameter validation, status codes, and error responses.
+- **Full application integration tests**: when authentication, permissions, transactions, or cross-plugin collaboration are involved, maintain a minimal fixture App in `tests/fixtures/app/`, register production plugins through a real `createStandaloneServer` passed to `createAppTest({ createServer: createStandaloneServer })`, sign in with `signIn()` from `@nocobase/app-plugin-authentication/testing`, and verify all three paths: **anonymous access (`401`)**, **signed-in without permission (`403`)**, and **authorized access**.
+- **OpenAPI and ejectable route checks**: assert that `findUndeclaredApiRoutes()` and `findApiDocumentSchemaProblems()` return empty results in integration tests; if the plugin declares `nocobase.ejectable`, also use `validateEjectableManifest()` and `testEjectableRoutes()` to verify the manifest and per-endpoint anonymous security policies (see [Source customization](source-customization.md)).
+
+### Client components and `answerApi()`
+
+`renderWithApp()` mounts the real Client plugin, service container, router, and i18n runtime (no manual `MemoryRouter` wrapper is needed). Follow three practices when mocking requests:
+
+- Match both `call.method` and the API-relative `call.path` in `answerApi()`, and return a `404` or failure response for unexpected requests.
+- Keep `expect(...)` assertions outside the callback so assertion errors are not caught and converted into HTTP 500 responses.
+- When testing loading states and duplicate-submission guards, suspend the request with `Promise.withResolvers<Response>()` and release it inside `act()` in `finally` instead of using a fixed `sleep`.
 
 ```tsx
-const calls: { method: string; path: string }[] = [];
-await renderWithApp(<Page />, {
-  plugins: [plugin()],
-  namespace: '@nocobase/app-plugin-announcements',
-  locale: 'zh-CN',
-  fetch: answerApi((call) => {
-    calls.push({ method: call.method, path: call.path });
-    if (call.method === 'GET' && call.path === 'announcements') {
-      return { data: [], meta: { total: 0 } };
-    }
-    return new Response(null, { status: 404 });
-  }),
+// tests/client/announcements-page.test.tsx
+import { answerApi, renderWithApp } from '@nocobase/app-testing/client';
+import { screen } from '@testing-library/react';
+import { expect, test } from 'vitest';
+import plugin from '../../client/index.js';
+import AnnouncementsPage from '../../client/pages/announcements.js';
+
+test('renders empty state in Chinese', async () => {
+  const calls: { method: string; path: string }[] = [];
+
+  await renderWithApp(<AnnouncementsPage />, {
+    plugins: [plugin()],
+    namespace: '@my-company/app-plugin-announcements',
+    locale: 'zh-CN',
+    fetch: answerApi((call) => {
+      calls.push({ method: call.method, path: call.path });
+      if (call.method === 'GET' && call.path === 'announcements') {
+        return { data: [], meta: { total: 0 } };
+      }
+      return new Response(null, { status: 404 });
+    }),
+  });
+
+  expect(await screen.findByText('暂无公告。')).toBeInTheDocument();
+  expect(calls).toEqual([{ method: 'GET', path: 'announcements' }]);
 });
-expect(await screen.findByText('暂无公告。')).toBeInTheDocument();
-expect(calls).toEqual([{ method: 'GET', path: 'announcements' }]);
 ```
 
-- **CLI commands**: bind the production command class via `bindAppCommand()` / `runAppCommand()`, or `bindTestAppCommand()` with `createTestAppConfig()` (disposed in `finally`) when the command opens a database-backed App. See [CLI extensions](../extensions/cli.md) and [Pages, routes, and menus](../extensions/client.md).
+### CLI command tests
 
-## Database integration tests with `@nocobase/db-testkit`
+Use `bindAppCommand()` / `runAppCommand()` from `@nocobase/app-testing/cli` to bind production command classes and verify `--json` output and exit codes. When a command needs to open a full database-backed App, combine `createTestAppConfig()` with `bindTestAppCommand()` (and dispose of the config directory and temporary database in `finally`). See [CLI extensions](../extensions/cli.md).
 
-Database and migration tests must stay portable across all supported dialects rather than hard-coding SQLite connections:
+## Keep tests lean and pre-delivery checks
 
-- Use `describeMigration()` and `createDatabaseTest({ migrations })` from `@nocobase/app-testing/server` (see [Database resources, migrations, and seeds](../extensions/database.md)). Both honor `NOCOBASE_TEST_DB_DIALECT`, verify physical schema and metadata, and clean up owned resources.
-- In a NocoBase source workspace, `@nocobase/db-testkit` orchestrates Docker-backed database services via each dialect package's `integration-service.ts`. Run a plugin's database tests against a specific dialect with `pnpm test:db`:
+- **Prove behavior at the lowest-cost layer**: put copy, interactions, and empty/error/loading states in component unit tests; put validation, permissions, and data boundaries in route or application integration tests; put cross-page navigation, browser reloads, and real sign-in in the target App's Playwright tests.
+- **Avoid real-time waits**: inject short values through configuration or use fake timers for polling intervals, backoff delays, and cache TTLs, and never use a timeout delay to prove something "did not happen".
+- **Clean up tests when removing capabilities**: delete or update corresponding tests in the same change when removing routes, options, or exports; do not keep redundant cases for documentation wording or removed features.
+- **Confirm test cases actually ran**: never treat an empty suite passing under `--passWithNoTests` as a passing test run.
 
-```bash
-pnpm test:db postgres --filter @nocobase/app-plugin-scheduler -- tests/database.test.ts
-pnpm test:db mysql --filter @nocobase/app-plugin-scheduler -- tests/database.test.ts
-```
-
-- When changing shared database adapters or contracts, run dialect-specific integration suites one at a time (never run `pnpm --filter @nocobase/db test:integration`, and always include the standalone `--` before `--test-file` arguments):
+Before committing or delivering, run the plugin check, authorization check, OpenAPI check, and full App build in sequence from the App root:
 
 ```bash
-pnpm --filter @nocobase/db-postgres test:integration
-pnpm --filter @nocobase/db-mysql test:integration -- \
-  --test-file tests/integration/schema/inspector.test.ts
-```
-
-Use `KEEP_TEST_DB=1` or `--pause-on-failure` only when debugging an interactive failure locally. Commercial dialect suites (`@nocobase/db-kingbase`, `@nocobase/db-dameng`, `@nocobase/db-oceanbase`) run in the commercial repository with the same package-scoped commands against the shared contracts from `@nocobase/db-testkit`.
-
-## Manifest, ejectable, peer dependency, and packaging checks
-
-In addition to unit and integration tests, NocoBase provides dedicated structural checks that catch publishing and integration defects before release.
-
-### Manifest and ejectable verification (`plugins:check`)
-
-In product repositories, run `pnpm plugins:check` from the repository root to verify:
-
-- Product plugin manifests under `packages/plugins/` supply nonblank `en-US` and `zh-CN` values for `nocobase.title` and `nocobase.description`.
-- Each plugin's `nocobase.edition` and `nocobase.pluginPolicy` (`preinstall-and-enable`, `preinstall-only`, `do-not-preinstall`, `deprecated`) match the generated template `dependencies`, `devDependencies`, and registration arrays (`client/plugins.ts`, `server/plugins.ts`, `cli/plugins.ts`).
-- Every registered page name and API route `operationId` declared in `nocobase.ejectable` passes `validateEjectableManifest(packageDirectory)` from `@nocobase/app-testing/cli`.
-
-For authorization declarations, also run `pnpm nocobase authorization check` in the App (or with `--dir <plugin-directory>` in a workspace). See [Manifest and public exports](../start/create-and-structure.md) and [Ejectable pages and API routes](source-customization.md).
-
-### Peer dependency checks (`peers:check`)
-
-Workspace links (`workspace:^`) hide duplicate-package bugs during local development that only surface after publishing when a package manager installs a second copy of an identity-sensitive runtime. Run `pnpm peers:check` (powered by `scripts/check-peer-deps.mjs`) to verify two strict rules:
-
-- **Identity-sensitive packages must be in `peerDependencies`, never `dependencies`**: `@nocobase/service-provider`, `@nocobase/db`, `@nocobase/app-server`, `@nocobase/audit`, `@nocobase/app-client`, `@nocobase/app-cli`, `@nocobase/i18n`, `@tanstack/react-query`, `@nocobase/queue`, `@nocobase/message-broker`, `@nocobase/jobs`, `@nocobase/lifecycle`, `@nocobase/concurrency`, and any sibling `@nocobase/app-plugin-*` package.
-- **Host-only packages must not appear in any dependency field**: `hono-openapi` is owned exclusively by `@nocobase/app-server`; plugins must import `describeRoute`, `apiValidator`, and response helpers from `@nocobase/app-server/router` instead.
-
-### Tarball and export verification (`pack:check`)
-
-Run `pnpm pack:check` (powered by `scripts/pack-check.mjs`) or inspect `pnpm --filter <plugin> pack` output to verify publishable artifacts:
-
-- `name`, `version`, `private` (must not be `true`), `publishConfig`, and non-empty `files` are valid.
-- Zero unresolved `workspace:` or `catalog:` protocol strings remain in the packed `package.json`.
-- Emitted `.js` and `.d.ts` files exist for every public export and pass package linting (`publint` and `@arethetypeswrong/cli`).
-- `CHANGELOG.md` is not packed in `files` (kept in repository only).
-- **No shadowed runtime source directories**: `database/` source must NEVER be published alongside `dist/` (migrations and seeds must resolve from `dist/` via `baseDir`). `server/` source is rejected alongside `dist/` unless the plugin declares `nocobase.ejectable`, in which case `server/` source is allowed for `nocobase plugin eject` while `database/` remains forbidden.
-
-## Keep tests lean and verify before delivery
-
-Follow these habits so suites stay fast and reliable:
-
-- Test at the cheapest layer that proves the behavior (logic and copy in unit/component tests, APIs in router/App tests, cross-page flows and real sign-in in Playwright).
-- Do not repeat expensive migrations or full App boots per case when suite scope suffices, and never use fixed sleeps to prove something did not happen.
-- Delete or update tests in the same change when removing a route, option, or export; do not keep tests guarding absent features or prose wording.
-- Check that suites actually executed cases rather than passing silently with zero tests (`--passWithNoTests`).
-
-Run scoped checks from the App root before finishing:
-
-```bash
-pnpm --filter @nocobase/app-plugin-notice-api check
+pnpm --filter @my-company/app-plugin-announcements check
+pnpm nocobase authorization check   # When the plugin declares authorization resources and actions
+pnpm nocobase openapi check         # Verify route OpenAPI declarations
 pnpm build
 ```
 
-| Changed surface | Additional verification before delivery |
+| Changed surface | Additional pre-delivery verification |
 | --- | --- |
-| Client pages | Signed-in navigation, direct URLs, browser reload, Back/Forward, light/dark themes, and language switching |
-| Server APIs | Real App mount prefix, auth/authz (`401`/`403`/allowed), error shapes, and OpenAPI docs (`/api/swagger/docs`) |
-| Migrations and seeds | Fresh install, old-data upgrade, rollback/reapply, and compiled `.manifest.json` checksums |
-| CLI commands | Registered App CLI execution and built production CLI execution |
-| Public exports or publication | Consumption from public entries, `pack:check` / `peers:check`, and installation in a separate App |
+| Client pages | Signed-in access, direct URLs, reload, Back/Forward navigation, light/dark themes, and language switching |
+| Server APIs | Real deployment prefix, anonymous/unauthorized/authorized responses, error shapes, and `/api/swagger/docs` |
+| Migrations and seeds | Fresh database install, existing-data upgrade, rollback and replay, plus compiled `dist/database/` and `.manifest.json` artifacts |
+| CLI commands | Actual execution of registered dev-mode commands and the built production CLI |
+| Public exports or external publishing | Verify export maps, dependency categories, and tarball contents via `pnpm pack`, and validate installation in a separate App |
 
-Report exact commands run, outcomes, and any unverified boundaries clearly. `pnpm nocobase plugin inspect` checks static registration only and never substitutes for behavioral tests. Continue with [Building and publishing](build-and-publish.md).
+> `pnpm nocobase plugin inspect` reads static registration metadata only and cannot substitute for tests or runtime verification. Next, see [Build and publish](build-and-publish.md).

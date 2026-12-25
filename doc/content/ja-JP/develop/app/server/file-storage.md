@@ -1,167 +1,196 @@
 ---
 title: ファイルストレージ
-metaDescription: NocoBase 3 アプリでファイル Repository、ストレージ接頭辞、プレビュー、利用状況登録、および Skill ベースの DOCX/XLSX/PPTX/PDF テンプレート印刷を組み込む方法を解説します。
+metaDescription: "NocoBase 3 サーバーで @nocobase/drive（ローカル FS・S3・OSS・driveManagerToken）と @nocobase/app-plugin-file（ファイル Repository・ストリーミングルート・トランザクションロールバック掃除・ディスク別サイズ上限・診断 API）を用いて安全なファイル管理を実装します。"
 ---
 
-NocoBase 3 では、ファイル管理とテンプレート帳票出力を 2 つのパッケージで扱います。
+NocoBase 3 のファイルストレージは 2 層構成です。下層の `@nocobase/drive` がローカルファイルシステムとオブジェクトストレージ（S3・Aliyun OSS）の差異を吸収し、上層のコミュニティプラグイン `@nocobase/app-plugin-file`（`pluginPolicy: "preinstall-and-enable"`）がファイルメタデータ Repository・ストリーミングアップロード／配信ルート・ディスク別アップロードサイズ上限・利用状況登録・診断機能を提供します。
 
-- **`@nocobase/app-plugin-file`**：ファイル Repository、アップロードと配信のルートヘルパー、クライアントとサーバーのマネージャー、ディスク単位のサイズ制限、イジェクト可能な **ファイルストレージ** 診断画面（`/settings/file-storage`）を提供します。ファイルコレクション、Drive ディスク設定、業務リレーション、認可はアプリ側が所有します。
-- **`@nocobase/app-plugin-template-print`**：ランタイムプラグインを含まない **Skill 専用パッケージ** です。Coding Agent が認可済みデータから DOCX、XLSX、PPTX および任意の PDF を生成するアプリ機能を実装するための仕様と検証手順を提供します。
+管理画面の **システム設定 › データとファイル › ファイルストレージ** での操作方法は [ファイルストレージ](../../../manual/foundation/file-storage.md) を参照してください。
 
-管理画面（**システム設定 › データとファイル › ファイルストレージ**）でのディスク状態確認や接続テストについては[ファイルストレージ](../../../manual/foundation/file-storage.md)を、Drive ディスク設定は[サポートユーティリティ](../../reference/service-tokens.md)を参照してください。
+## 階層構成と責務の境界
 
-## ファイルストレージとアップロード（`@nocobase/app-plugin-file`）
+| 階層 / パッケージ | 責務 |
+| --- | --- |
+| `@nocobase/drive` + `@nocobase/app-server/drive` | ストレージドライバー（`fs`・`s3`・`oss`・カスタム同期ファクトリー）、`defineDriveConfig` 検証、コンテナシングルトン `driveManagerToken` |
+| `@nocobase/app-plugin-file` | ファイルメタデータ Repository（`FILE_COLUMNS`、`defineFileRepositoryApiRoutes`）、`serverFileRepositoryManagerToken`、`clientFileRepositoryManagerToken`、サイズ上限検証、イジェクト可能な `/settings/file-storage` 診断ページ |
+| アプリ / プラグイン | 独自ファイルテーブルのマイグレーション、ディスク設定、レコード／コンテンツ認可、物理オブジェクトのクリーンアップ |
 
-### 前提条件とファイルコレクション
+## 下層ストレージドライバー（@nocobase/drive）
 
-`@nocobase/app-plugin-file/server` と `@nocobase/app-plugin-file/client` を登録したあと、アプリ側で次を準備します。
+### defineDriveConfig によるローカル・S3・OSS ディスク設定
 
-1. Drive ディスク（`local` や S3/OSS バケットなど）を設定する。
-2. `database/main/migrations/` にアプリ所有のファイルコレクションを作成する。必須カラムは `id`（UUID）、`disk`、`key`、`filename`、`ext`、`mimeType`、`size`、`createdAt`、`updatedAt` で固定です。`contentUrl` はレスポンス時に導出され、DB には保存しません。実行時クエリでは `@nocobase/app-plugin-file/server` の `FILE_COLUMNS` を利用できますが、マイグレーションでは各カラムを明示してください。
-3. `defineFileRepositoryApiRoutes()` でリソース名、コレクション、ディスク、`storagePrefix`、`accessPath`、`policy`、公開する `actions` を宣言する。
+既定テンプレートは `server/app.ts` で `DriveProvider` を登録し、`server/config/drive.ts` の `defineDriveConfig()` でローカルディスク `local` を定義しています。
 
-### ファイルルートと格納ディレクトリを宣言する
+```ts
+// server/config/drive.ts
+import { defineDriveConfig } from '@nocobase/app-server/drive';
+import type { AppDriveConfig } from '@nocobase/drive';
+
+const drive = defineDriveConfig(({ paths }) => {
+  const disks: AppDriveConfig['disks'] = {
+    local: {
+      driver: 'fs',
+      location: paths.storage(),
+      visibility: 'private',
+    },
+  };
+  return {
+    default: 'local',
+    disks,
+  };
+});
+
+export default drive;
+```
+
+`config/config.yaml` に追加ディスクを定義できます（ディスク変更の反映には再起動が必要、`apply: 'restart'`）。
+
+```yaml
+drive:
+  default: ordersS3
+  disks:
+    local:
+      driver: fs
+      location: ./storage
+      visibility: private
+      maxFileSizeMb: 20
+    ordersS3:
+      driver: s3
+      bucket: acme-orders-attachments
+      region: us-east-1
+      visibility: private
+      maxFileSizeMb: 50
+      # credentials を省略すると AWS SDK 既定認証チェーン / IAM Role を使用
+      credentials:
+        accessKeyId: ${S3_ACCESS_KEY_ID}
+        secretAccessKey: ${S3_SECRET_ACCESS_KEY}
+    ordersOss:
+      driver: oss
+      region: oss-cn-hangzhou
+      bucket: acme-orders-cn
+      visibility: private
+      timeout: 600000
+      # AK/SK または { provider: 'aliyun-ecs-ram-role', roleName?: '...' } を指定可能
+      credentials:
+        accessKeyId: ${OSS_ACCESS_KEY_ID}
+        accessKeySecret: ${OSS_ACCESS_KEY_SECRET}
+```
+
+組み込みドライバーの主要オプション：
+
+- **`fs`**：`location`、`visibility`（`'public' | 'private'`）、`url?`、`maxFileSizeMb?`（内部的に `BackupAwareFsDriver` でラップ）。
+- **`s3`**：`bucket`、`region`、`endpoint?`、`cdnUrl?`、`forcePathStyle?`、`supportsACL?`、`encryption?`、`credentials?`（省略時は IAM Role）、`visibility`、`maxFileSizeMb?`。`bucket` が空文字のプレースホルダー項目は `resolveAppDriveConfig` により自動除外されます。
+- **`oss`**：`region`、`bucket`、`internal?`、`domain?`、`timeout?`（既定 `600000` ms）、`visibility`、`supportsACL?`、`credentials`（AK/SK または `{ provider: 'aliyun-ecs-ram-role', roleName? }`）、`maxFileSizeMb?`。
+- **カスタムドライバー**：コード設定で同期的な `DriveDriverFactory` 関数を指定できます。
+
+### 保護ディスク、アップロードサイズ上限、driveManagerToken
+
+- **保護ディスク**：`defineDriveConfig(defaults, { protected? })` は既定で `'local'` を読み取り専用保護対象とし、動的設定による削除や上書きを防ぎつつ認証情報パスを自動マスクします。
+- **ディスク別アップロードサイズ上限**：既定値は `DEFAULT_FILE_UPLOAD_LIMIT` の **`20` MiB**（`maxFileSizeMb * 1024 * 1024` バイト）です。ディスクごとに `maxFileSizeMb` を設定でき、カスタム処理では `driveManager.getUploadLimit(disk)` と `assertFileUploadSize(file, limit)` で検証します（`limit` はバイト数ではなく `{ maxFileSizeMb }` 形式の `DriveUploadLimit`）。
+- **オブジェクトへの直接アクセス**：メタデータテーブル不要で生オブジェクトを扱う場合は、`@nocobase/app-server/drive` から `driveManagerToken` を解決して `drive.use(diskName)`（`put`・`getBytes`・`delete`・`exists`）を呼びます。
+
+## ファイル Repository とルート組み込み（@nocobase/app-plugin-file）
+
+### 業務ファイルテーブル構造と推奨インデックス
+
+業務領域ごとに `database/main/migrations/` で独立したファイルテーブルを作成し、`FILE_COLUMNS` に準拠した固定 9 列を定義します。
+
+| 列名 | 説明 |
+| --- | --- |
+| `id` | UUID 主キー |
+| `disk`・`key` | ディスク名と物理オブジェクトキー（`disk` 単体および `(disk, key)` 複合インデックスの作成を推奨） |
+| `filename`・`ext`・`mimeType`・`size` | 元ファイル名、拡張子、MIME タイプ、バイトサイズ |
+| `createdAt`・`updatedAt` | 作成・更新日時 |
+
+`contentUrl` はレスポンス時に `accessPath` から動的生成されるため DB には保存しません。マイグレーションでは列を明示記述し、実行時クエリでは `@nocobase/app-plugin-file/server` の `FILE_COLUMNS` を利用できます。
+
+### defineFileRepositoryApiRoutes によるアップロード・配信ルート宣言
+
+`defineFileRepositoryApiRoutes()` で一覧・アップロード・削除・配信ルートを宣言します。
 
 ```ts
 import { defineFileRepositoryApiRoutes } from '@nocobase/app-plugin-file/server';
 
-const fileRoutes: ReturnType<typeof defineFileRepositoryApiRoutes> =
-  defineFileRepositoryApiRoutes({
-    repositories: [
-      {
-        name: 'invoiceAttachments',
-        collection: 'invoice_files',
-        connection: 'main',
-        disk: 'local',
-        storagePrefix: 'invoices',
-        accessPath: '/uploads/invoices',
-        accessMode: 'stream',
-        policy: {
-          read: {
-            scope: true,
-            fields: ['id', 'filename', 'ext', 'mimeType', 'size', 'createdAt', 'updatedAt'],
-          },
-          create: { scope: true },
-          update: false,
-          delete: { scope: true },
-        },
-        actions: {
-          findMany: { maxLimit: 100 },
-          findOne: {},
-          deleteOne: {},
-          uploadOne: {},
-          uploadMany: { maxFiles: 10 },
-        },
-      },
-    ],
-  });
-
-export default fileRoutes;
+export default defineFileRepositoryApiRoutes({
+  principal: (c) => c.get('auth')?.user,
+  routes: [
+    {
+      name: 'orderAttachments',
+      collection: 'orderAttachments',
+      disk: 'ordersS3',
+      storagePrefix: 'orders/attachments',
+      accessPath: '/uploads/order-attachments',
+      uploadMany: { maxFiles: 10 },
+      policy: (principal) => ({
+        list: { allowed: Boolean(principal) },
+        create: { allowed: Boolean(principal) },
+        delete: { allowed: Boolean(principal) },
+      }),
+    },
+  ],
+});
 ```
 
-主なルート仕様：
+`defineFileRepositoryApiRoutes()` の実行時規約：
 
-- `disk` は Drive バックエンド、`storagePrefix` はディスク内の静的な格納ディレクトリ（クライアント入力から組み立てないこと）、`accessPath` は配信 URL パスを指定します。
-- `actions` に列挙した `POST /api/<name>/<action>`（`uploadOne`、`uploadMany`、`findMany`、`findOne`、`deleteOne` など）のみが公開され、`/api/swagger` に自動記載されます。
-- `policy` は必須で、アップロードも `policy.create` に従います（`create: false` はリクエスト本文を読む前に `403 WRITE_FORBIDDEN` で拒否され、アップロードは任意の業務フィールドを受け付けないため必須列は `create.defaults` で補います）。
-- **非公開ファイルの保護**：標準の `GET <accessPath>/<uuid>.<ext>` 配信ルートは公開扱いで Repository `policy` の対象外です。非公開添付ファイルでは `/<name>/<action>` と `<accessPath>/*` の双方にアプリ側の認証と認可ミドルウェアを適用する（共有ルーターでの `router.use('*', ...)` は避ける）か、アプリ所有の保護済みダウンロードルートで配信してください。
-- `accessMode: 'stream'` は添付としてストリーミング返却し、`'redirect'` は S3/OSS ディスクで 5 分間有効な署名付き添付 URL へリダイレクトします（ローカルディスクではストリームにフォールバック）。
+- **`principal` と `policy`**：`policy` が関数 `(principal) => RepositoryPolicy` のとき、プリンシパル未解決なら `403 PRINCIPAL_REQUIRED` を返します。
+- **`storagePrefix` と `accessPath`**：`storagePrefix` の既定値は `'objects'`（ディスク直下は `''`）で、必ずサーバー側の静的設定としクライアント入力を連結しないでください。`accessPath` の既定値は `/uploads/${name}` で、重複する接頭辞は起動時に拒否されます。
+- **フォームフィールド名とステータスコード**：単一・複数アップロード（`uploadMany` の既定 `maxFiles: 20`）の multipart フィールド名は **`file`** 固定で、別フィールド名は `400 INVALID_FILE` / `INVALID_FILES` になります。成功時は HTTP **`201`** を返し、ディスクの `maxFileSizeMb` を超えるとストリーミングガード `guardMultipart` が即座に `413 FILE_TOO_LARGE` / `BODY_TOO_LARGE` を返します。
+- **配信ルートのセキュリティヘッダー**：`GET <accessPath>/:file` は `record.disk === entry.disk` と `storagePrefix` 一致を検証したうえで、`Cache-Control: private, no-store`、`X-Content-Type-Options: nosniff`、`Content-Security-Policy: sandbox; default-src 'none'`、`Content-Disposition: attachment` を付与して返却します。
 
-### サーバーとクライアントのマネージャーを使う
+### トランザクションロールバック掃除とサーバー／クライアントマネージャー
 
-サーバー側では `@nocobase/app-plugin-file/server` の `serverFileRepositoryManagerToken` を解決します（`createCollection` の論理名、一致する `disk`/`storagePrefix`/`accessPath`、必要に応じて最外層の `transaction` を渡します）。
+カスタムサービス内でファイルを扱う場合は、`@nocobase/app-plugin-file/server` から `serverFileRepositoryManagerToken` を解決します。
+
+```ts
+import { serverFileRepositoryManagerToken } from '@nocobase/app-plugin-file/server';
+
+await database.transaction(async (tx) => {
+  const fileManager = container.resolve(serverFileRepositoryManagerToken);
+  // transaction を渡すとロールバック時に tx.afterRollback で物理オブジェクトを自動削除
+  const repo = fileManager.repository('orderAttachments', { transaction: tx });
+  const uploaded = await repo.upload(file);
+
+  await tx.getRepository('orders').updateOne({
+    filterByTk: orderId,
+    values: { invoiceFileId: uploaded.id },
+  });
+});
+```
+
+- **メタデータ削除は物理オブジェクトを削除しない**：`deleteOne` は DB 行のみを削除し、`disk` や `storagePrefix` の変更でも既存オブジェクトは移動されません。物理削除や移行は別途設計してください。
+- **クライアント連携**：`@nocobase/app-plugin-file/client` は `clientFileRepositoryManagerToken` と `useFileUploadLimit(disk?)` を提供し、既定テンプレートの `client/extensions/nocobase-file-component-ui/` にアップロード・一覧・プレビューコンポーネントが同梱されています。
+
+### 利用状況登録とファイルストレージ診断 API の権限
+
+**システム設定 › ファイルストレージ** で各ディスクの利用元コレクションを表示するため、プラグインが利用状況レジストリを保持しています。
+
+- `defineFileRepositoryApiRoutes()` で公開したコレクションは **自動登録** されます（`download: 'public'`）。
+- 独自のファイルテーブルを使う場合のみ、コンテナから解決したマネージャーで手動登録します。
 
 ```ts
 import { serverFileRepositoryManagerToken } from '@nocobase/app-plugin-file/server';
 
 const manager = container.resolve(serverFileRepositoryManagerToken);
-const files = manager.repository('invoice_files', {
-  connection: 'main',
-  disk: 'local',
-  storagePrefix: 'invoices',
-  accessPath: '/uploads/invoices',
-  policy: { read: true, create: true, update: false, delete: false },
+manager.registerUsage({
+  id: 'orders.invoices',
+  title: 'Order invoices',
+  plugin: 'orders',
+  collection: 'orderInvoices',
+  disk: { name: 'ordersS3' }, // FileUsageDisk: { name } | { default: true } | { config }
+  download: 'authenticated',  // 'authenticated' | 'public'
 });
-const { record } = await files.uploadOne({ file });
 ```
 
-クライアント側では `@nocobase/app-plugin-file/client` の `clientFileRepositoryManagerToken` に宣言済みリソース名を渡します。
+イジェクト可能な診断ページと API（`nocobase plugin eject file`）の権限は次のとおりです。
 
-```ts
-const manager = useService(clientFileRepositoryManagerToken);
-const files = manager.repository('invoiceAttachments');
-const { record } = await files.uploadOne({ file });
-const rows = await files.findMany({ limit: 20 });
-```
-
-### 利用状況の登録とディスク単位のサイズ上限
-
-- **ディスクごとのアップロード上限**：`drive.disks.<disk>.maxFileSizeMb`（既定 `20` MiB）を設定します。ファイルルートは `maxSize` 未指定時にこの値を参照し、独自アップロードルートでは `assertFileUploadSize`、クライアントでは `useFileUploadLimit(disk?)` で参照できます。
-- **ファイルストレージ設定画面への登録**：サーバー ServiceProvider の `boot()` で `serverFileRepositoryManagerToken.registerUsage({ id, title, plugin, collection, disk, download })` を呼び出すと、**システム設定 › データとファイル › ファイルストレージ**（`/settings/file-storage`、イジェクト可能ユニット `fileStorage`）に機能ごとのファイル数と容量が表示されます。`GET /api/file/storage` と `POST /api/file/disks/{disk}/check` を省略したい場合は `createFileServerPlugin({ storageManagementRoutes: false })` を使用します。
-
-### UI Library のアップロードとプレビューコンポーネント
-
-デフォルトテンプレートには `client/extensions/nocobase-file-component-ui/`（`FileUploadField`、`FileList`、`FileThumbnail`、`FilePreviewDialog`）が事前導入されています。未導入の場合は `pnpm exec shadcn add @nocobase/file-component-ui` または `@nocobase/attachment-list` で追加します。
-
-| ファイル形式 | プレビュー方式 | アクセス要件 |
+| ユニット | パス / ページ ID | 必要権限 |
 | --- | --- | --- |
-| DOCX、XLSX、PPTX | ローカル `@silurus/ooxml` ビューアー（外部送信なし） | 同一オリジンセッション Cookie（Vite で `optimizeDeps.exclude: ['@silurus/ooxml']`） |
-| 画像、PDF、テキスト、Markdown、音声、動画 | 標準プレビューコンポーネント（PDF は同一オリジン `blob:`） | 同一オリジンセッション Cookie または CORS |
-| 旧形式 DOC、XLS、PPT、OpenDocument | Office Online フォールバック | インターネットから到達可能な絶対 URL（アプリセッション不可） |
+| 管理ページ | `fileStorage`（`/settings/file-storage`） | `FILE_STORAGE_PAGE`（`page:settings.fileStorage`） |
+| ストレージ状態・利用一覧 | `GET /api/file/storage`（`fileGetStorage`） | `FILE_STORAGE_READ`（`resource:fileStorage/read`） |
+| ディスク疎通チェック | `POST /api/file/disks/:disk/check`（`fileCheckDisk`） | `FILE_STORAGE_CHECK`（`resource:fileStorage/check`。`nocobase-check/` 配下に一時プローブを書き込み、各ステップ 15 秒タイムアウト＋同時実行統合） |
 
-## テンプレート印刷（`@nocobase/app-plugin-template-print`）
+## セキュリティ境界と検証テスト
 
-`@nocobase/app-plugin-template-print` は **Coding Agent 向けの Skill とリファレンスのみ** を含みます。Client、Server、CLI のランタイムプラグイン、テンプレートテーブル、共通描画エンドポイントは提供しません。`client/plugins.ts` や `server/plugins.ts` には登録しないでください。
-
-### Skill の導入と同期
-
-互換バージョンを `devDependencies` に導入し、Skill を同期します。
-
-```bash
-pnpm nocobase skills sync
-```
-
-Coding Agent が `nocobase-app-plugin-template-print` を読み込めることを確認したうえで、アプリ内に以下の方針で実装します。
-
-- **DOCX、XLSX、PPTX** テンプレートに適したレンダラーをサーバー側の保護済みルートに組み込み、データ取得と描画を分離する。
-- 呼び出しユーザーのレコード、フィールド、リレーション、添付ファイルの権限をそのまま適用する。
-- 空明細、繰り返し行、ロケールとタイムゾーン書式、画像や QR コード埋め込み、成功や失敗やタイムアウト時の一時ファイル削除を実装する。
-- **PDF 変換**は要件がある場合のみ追加し、デプロイ環境の変換ツール、日本語を含む CJK フォント、改ページを実機検証する。
-
-まずはアプリ所有の固定テンプレート 1 件と同形式ダウンロードから着手し、必要に応じてテンプレート管理や PDF 変換へ拡張してください。
-
-## シナリオと Coding Agent プロンプト
-
-### 例：非公開の注文添付ファイル
-
-```text
-@nocobase/app-plugin-file を使い、注文詳細ページに非公開添付ファイルのアップロード、
-一覧、プレビューを追加してください。マイグレーションで添付コレクションを作成し、
-Drive ディスクと静的な storagePrefix を設定し、defineFileRepositoryApiRoutes() で
-操作と policy を宣言してください。
-メタデータ API とコンテンツ配信パスの両方に注文アクセス権限チェックを適用し、
-非公開ファイルを公開 accessPath のままにしないでください。
-client/extensions/nocobase-file-component-ui/ の FileUploadField、FileList、
-FilePreviewDialog を再利用し、物理オブジェクト削除方針を別途定義して、
-無権限アップロード、不正ダウンロード、DOCX と PDF プレビューを検証してください。
-```
-
-### 例：権限連動の注文 DOCX / PDF 出力
-
-```text
-nocobase-app-plugin-template-print Skill に従って、注文詳細ページに「注文書をダウンロード」
-機能を追加してください。固定 DOCX テンプレートに注文情報、明細行、合計を差し込み、
-サインイン中ユーザーのレコードとフィールド権限を再利用してください。
-まず DOCX 出力を実装し、PDF 変換は変換ツールとフォントの前提を確認してから追加してください。
-0 件と複数件の明細、権限外レコードとフィールドの拒否、一時ファイル削除、実際の出力ファイルの
-表示確認まで検証してください。
-```
-
-## 開発上の制約と検証
-
-- **メタデータとファイル本体を個別に保護する**：標準の `accessPath` ルートは認証と Repository `policy` の対象外です。未認証、無権限、許可済みアカウントで API とダウンロード URL の両方をテストしてください。
-- **メタデータ削除では物理オブジェクトは消えない**：`deleteOne` は DB 行のみ削除します。また `disk` や `storagePrefix` の変更は既存ファイルを移動しません。必要に応じて孤立ファイルのクリーンアップを実装してください。
-- **`storagePrefix` は静的なサーバー設定に限定する**：リクエストパラメーターから保存先パスを受け取らないでください。
-- **生成ファイルを実際に開いて検証する**：HTTP 200 のみで完了とせず、展開した XML とメディア、さらに対象ビューアーで実ファイルの値、合計、改ページ、フォントを確認してください。
-
-関連ガイド：[権限とデータアクセスルール](authorization.md)、[HTTP と Repository ルート](../../reference/http-api.md)、[プラグイン管理](../../plugins/delivery/build-and-publish.md)、[プラグインのイジェクトと上書き](../../plugins/delivery/source-customization.md)、[アプリの開発を続ける](../../../getting-started/develop-your-first-app.md#改善して開発を続ける)、[テストと検証](../testing.md)。
+1. **メタデータとファイル実体の認可を分離して守る**：既定の `accessPath` 配信ルートは Repository `policy` で保護されません。請求書や契約書などの非公開添付ファイルは、認証・レコード単位認可ミドルウェアまたは認可済みダウンロードルート経由で配信し、公開 `accessPath` に露出しないでください。
+2. **検証項目**：匿名・権限なし・権限ありユーザーでのアップロード／ダウンロード、multipart フィールド名が `file` 以外での `400`、`maxFileSizeMb` 超過での `413`、トランザクションロールバック後の物理オブジェクト削除、`GET <accessPath>/:file` の `nosniff` / `sandbox` ヘッダーを統合テストで確認します。

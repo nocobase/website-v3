@@ -1,191 +1,199 @@
 ---
-title: Lifecycle and host integration
-metaDescription: Install, open, and uninstall portals, inspect status and retry failed operations, deploy updates with the application, and migrate legacy portals.
+title: Lifecycle and host
+metaDescription: "Master NocoBase 3 portal lifecycle states and locks, long-lived resource cleanup via start(onStop), host PortalPolicy and programmatic controls, and customizing Portal Center pages and APIs with plugin eject."
 ---
 
-Manage installed portals in **System settings → Portal management**, ship portal updates alongside your application, and migrate applications or portal packages created with earlier multi-portal layouts.
+Portals build and deploy together with their host application; install, upgrade, enable/disable, and uninstall operations act on portal packages already registered in the running build. For administrator UI steps, see the [Multi-portal user manual](../../manual/platform/multi-portal.md). This guide covers the runtime state machine, resource cleanup, host policy (`PortalPolicy`), programmatic controls, and Portal Center source customization.
 
-## Manage portals
+## Installation state machine, access state, and lifecycle lock
 
-### Open Portal management
+### Six lifecycle states and the independent `enabled` flag
 
-Sign in with an administrator account that has portal management permissions and open **System settings → Portal management**. Viewing, installing, and uninstalling are separate management permissions, independent of portal access.
+Each registered portal tracks six installation lifecycle states alongside an `enabled` access flag that is independent of `installed`:
 
-The list shows registered portals, descriptions, and installation status. Search by name or description, or filter by **All**, **Installed**, or **Not installed**.
-
-Portal management operates on code already included in the application. To add a new portal, [generate and register it](create-and-register.md#generate-your-first-portal) and restart the development server. In production, rebuild and deploy the application. The management page does not download portals from npm.
-
-![Portal management with names, descriptions, installation status and row actions](https://static-docs.nocobase.com/v3/core/multi-portal/manage/list.png)
-
-The **…** menu on each row offers actions according to the portal's status.
-
-| Portal status | Available actions |
+| State / field | Meaning and behavior |
 | --- | --- |
-| Not installed | Install |
-| Installed | Open, Uninstall |
-| Failed | Retry |
-| Installing, upgrading or uninstalling | Wait for the operation to finish |
+| `uninstalled` | Not installed or already uninstalled; both UI entry and business APIs are unavailable |
+| `installing` | Installation admitted; checking dependencies, running pending migrations and seeds, or starting resources |
+| `installed` | Installation completed; accessible to granted callers when host entitlement holds and `enabled !== false` |
+| `upgrading` | An already-installed portal is applying new migrations or seeds during application restart |
+| `uninstalling` | Stopping registered runtime resources and closing portal access |
+| `failed` | The latest lifecycle operation failed; the portal stays unavailable and records `errorStep` |
+| `enabled` (access flag) | Independent of `installed`: disabling immediately blocks all entry points and business actions while keeping installation state, running resources, grants, business data, and migration history |
 
-### Install and open a portal
+Only a portal that has completed installation, remains enabled, and passes host entitlement is available. Incomplete or failed installations never become active.
 
-1. Find a portal marked **Not installed** and select **… → Install**.
-2. Wait while the application checks dependencies, runs the portal's database tasks, and starts the portal.
-3. When the status changes to **Installed**, select **… → Open**.
+### Install, upgrade, uninstall, and failure recovery
 
-New portals start uninstalled. Configure the required database connections and drivers before installing. Install any portals this portal depends on first.
+All portal lifecycle transitions run serially under `withLifecycleLock(...)` on `portalCenterServiceToken`:
 
-Once installed, administrators can open it from My portals. Other members see it after an administrator grants their role access to the portal and its pages. See [Access and isolation](permissions-and-isolation.md).
+- **Install**: verifies that every prerequisite in `dependencies` is already installed, runs pending portal-owned migrations and seeds across every declared named connection (see [Database extensions](extensions/database.md)), and then calls `start(onStop)` to activate runtime resources.
+- **Upgrade on restart**: when the application restarts, pending migrations and seeds run only for portals that are already `installed`, and previously admitted incomplete operations recover. Adding a new portal package in an upgrade does not auto-install it.
+- **Uninstall**: invokes registered `onStop` callbacks in reverse order to release runtime resources, marks `installed` as `false`, and closes access while **preserving all business data, configuration records, and database task history**. It neither deletes package code nor rolls back schema. Installed dependent portals block uninstallation of their prerequisite.
+- **Failure recording and safe retry**: any failure sets `status` to `failed` and records the failing phase in `errorStep` (`dependencies`, `stop`, `database`, or `start`). After fixing the missing dependency, database connection, task error, or startup failure, trigger the supported retry path to resume from each connection's recorded task history. **Never manually edit internal `portal*` tables, clear execution history, or rewrite checksums.**
 
-![Actions for an installed portal](https://static-docs.nocobase.com/v3/core/multi-portal/manage/actions.png)
+## Manage long-lived runtime resources with `start(onStop)`
 
-### Uninstall and reinstall a portal
+Acquire portal-owned timers, subscriptions, listeners, or persistent connections inside the optional `start(onStop)` callback of `portalCenterService.register(...)`. Never start background loops directly inside `register()`:
 
-1. Select **Uninstall** from an installed portal's **…** menu.
-2. Read the confirmation message and select **Uninstall**, or select **Cancel** to leave the portal installed.
-3. Wait for the status to change to **Not installed**.
+```ts
+// server/providers/portal-provider.ts
+import { ServiceProvider } from '@nocobase/service-provider';
+import type { AppPluginApplication } from '@nocobase/app-server/plugins';
+import { portalCenterServiceToken } from '@nocobase/app-plugin-multi-portal/server';
+import { portalFromPackage } from '@nocobase/app-plugin-multi-portal/shared';
+import manifest from '../../package.json' with { type: 'json' };
 
-![Uninstall confirmation explaining that data and configuration are retained](https://static-docs.nocobase.com/v3/core/multi-portal/manage/uninstall.png)
+export class PortalProvider extends ServiceProvider<AppPluginApplication> {
+  public readonly name = manifest.name;
 
-Uninstalling closes entry and stops the portal's runtime resources. **Business data, configuration, and database task history are retained**, along with the source and database. Opening the portal URL shows a message that the portal is not installed. If another installed portal depends on this one, uninstall the dependent portal first.
+  public override register(): void {
+    this.app.container.resolve(portalCenterServiceToken).register({
+      ...portalFromPackage(manifest),
+      defaultInstalled: false,
+      async start(onStop) {
+        let timer: ReturnType<typeof setInterval> | undefined;
+        let client: { close(): Promise<void> } | undefined;
 
-To restore the portal, select **… → Install**. The application uses task history to process outstanding work and keeps the existing data.
+        // Register cleanup BEFORE acquiring resources so partial failures release cleanly
+        onStop(async () => {
+          if (timer) clearInterval(timer);
+          if (client) await client.close();
+        });
 
-### Inspect status and retry failed operations
-
-The portal is unavailable during installation, upgrade, or removal. If the status is **Failed**, check the failed stage in the list and consult the server logs.
-
-| Failed stage | What to check |
-| --- | --- |
-| Dependency check failed | Are the required portals installed? Does another installed portal still depend on this one? |
-| Database setup failed | Check connections, drivers, database account privileges, and errors in migrations or seeds. |
-| Portal startup or cleanup failed | Check service errors and whether resources can start and be released. |
-
-After fixing the cause, select **… → Retry**. The earlier install or uninstall resumes using each connection's task history. A multi-connection operation may be partially complete, with no overall rollback. Keep installation state, task history, and executed migrations intact.
-
-If the page reports that the portal has changed, refresh before choosing an action. Restarting the application also attempts to recover operations that started but did not finish.
-
-### Upgrade and deploy with the application
-
-Portal code is built, released, and upgraded with the application. Portal management has no separate version selector.
-
-- **Database upgrades.** Installed portals run new migrations and seeds on startup or with `pnpm nocobase db apply`. Uninstalled portals remain uninstalled. For startup execution, enable migration and seed `autoRun` for the relevant connections. An explicit database plan must cover all required tasks.
-- **Deployment archive.** Run `pnpm build --tar` to package the portals with the application. Import validates portal metadata, including paths and icons, and reports invalid values at upload.
-- **Portal URL.** Keep `nocobase.portal.key` stable after release so members' saved links keep working.
-- **Historical source.** Retain migration and seed files even after uninstalling a portal so its history can be verified and it can be reinstalled.
-
-Before release, back up data and verify the upgrade path. See [Build and upgrade](../app/build.md).
-
-## Migrate legacy portals
-
-### Identify portals that need migration
-
-Early versions replaced application layout and route files with a portal shell. Portals used `portal.ts` descriptors and absolute routes, and the application shell rendered their layout. An intermediate version shared `portal-routes.ts` between client and server. Portals now use an independent layout from the multi-portal plugin and declare pages once in `client/routes.ts`. The application only registers the plugin.
-
-Migrate the application or portal if any of the following apply:
-
-- The application contains `client/layouts/portal-shell.tsx`, or My portals is still called Workbench (`/workbench`).
-- The portal package contains `portal.ts`.
-- `client/routes.ts` contains absolute paths such as `/portals/<portal>/…`.
-- The package has a `portal-routes.ts` file, passes `components` to `definePortalRoutes`, or passes `routeManifest` when registering the portal on the server.
-
-Commit or stash all changes and start with a clean working tree. Back up the database first. The migration preserves your data.
-
-### Restore the default application layout
-
-Start with the application. [Upgrading an existing application to Enterprise](create-and-register.md#enable-multi-portal-in-an-existing-application) restores files previously replaced by multi-portal. Skip this step if you already upgraded to the latest Enterprise version. During an Enterprise upgrade you can also run the new release's `node scripts/app-capability.mjs multi-portal --app . --from <previous-enterprise>`. This restores the same files together with changes for other capabilities. See “Upgrade an application to a newer Enterprise version” in the application's README.
-
-If you updated only the multi-portal plugin, use its restore command. Preview the changes from the application root before applying them.
-
-```bash
-node node_modules/@nocobase/app-plugin-multi-portal/scripts/restore-default-layout.mjs
-node node_modules/@nocobase/app-plugin-multi-portal/scripts/restore-default-layout.mjs --apply
-pnpm install
-```
-
-The command uses the application's `presets/` to identify the original generated files. It restores only exact matches.
-
-- A change to even one translation or one paragraph of `README.MD` or `AGENTS.md` counts as a conflict. The command lists conflicts and their originals under `presets/content/` and writes nothing. Save your edits, restore the originals, rerun the command, and then reapply your edits.
-- A file to be changed that is a symbolic link or sits under a linked directory also counts as a conflict.
-- If `presets/` is missing, pass `--from <unpacked-enterprise-release>` pointing to the Enterprise release that generated the application.
-- Applications that also enabled multi-app keep its routes and guidance.
-
-Keep the registrations in `client/plugins.ts` and `server/plugins.ts` and run the application's checks after restoring the files.
-
-### Migrate portal code
-
-Complete these four steps for each portal in the application.
-
-**Move portal metadata to package.json**
-
-Move the metadata from `portal.ts` to the portal package's `package.json`.
-
-```json
-{
-  "name": "@nocobase/app-portal-inventory",
-  "nocobase": {
-    "title": { "en-US": "Inventory", "zh-CN": "库存" },
-    "description": { "en-US": "Manage materials and stock", "zh-CN": "管理物料和库存" },
-    "portal": { "key": "inventory", "icon": "Warehouse", "tone": 1 }
+        client = await connectInventoryStream();
+        timer = setInterval(() => {
+          void syncStockSnapshots();
+        }, 60_000);
+      },
+    });
   }
 }
 ```
 
-- Move titles and descriptions from `nocobase.portal.locales` to `nocobase.title` and `nocobase.description`.
-- If the final segment of the old entry URL differs from the default (the package name without `@nocobase/app-portal-`), set `nocobase.portal.key` to that segment to preserve existing URLs.
-- Copy `icon` and `tone`. Remove the old locale entries, `schemaVersion`, and `modules`.
+- **Register `onStop` before acquisition**: if `start()` throws partway through, when the portal is uninstalled, or during graceful server shutdown, registered cleanup handlers run in LIFO order to release allocated resources.
+- **Keep `register()` free of runtime side effects**: `register()` runs on boot for every registered portal, including uninstalled ones. Keeping resource acquisition inside `start(onStop)` ensures resources start only after installation completes and stop cleanly on uninstall.
 
-Update consumers of `portal.ts`. Use `portalFromPackage(manifest)` on the server and `usePortal()` in portal pages. Remove `portal.ts`, its `./portal` export in `package.json`, and its explicit TypeScript configuration entry.
+### Lifecycle locks and per-process resources in multi-process deployments
 
-Leave executed seeds intact. If an executed seed imports `portal.ts`, retain a compatibility file at the original path. New seeds read the manifest directly.
+- **Shared cross-process state**: the lifecycle lock (backed by a lock table on the default database), installation state, and migration history are shared across all processes connected to the same default database, preventing concurrent installs or duplicate task execution.
+- **Per-process resource scope**: `start(onStop)` manages resources only inside the process where it executes. Applications running multiple replicas or separate worker processes that need per-process listeners activated for newly installed portals must coordinate activation through their worker deployment or restart workflow.
 
-**Switch to definePortalRoutes**
+## Host policy (`PortalPolicy`) and programmatic lifecycle control
 
-1. Use `definePortalRoutes({ manifest, layout, routes })` in `client/routes.ts`. Remove the `/portals/<portal>` prefix to make paths relative. Give each page a `componentLoader` and add `navigation` for pages that belong in the menu. See [Define page routes](pages-and-layout.md#define-page-routes).
-2. If the portal has `portal-routes.ts`, move its entries into `routes`. Move each loader keyed by page name in `components` to the corresponding route's `componentLoader`, then remove `portal-routes.ts`.
-3. Register only portal metadata on the server: `register({ ...portalFromPackage(manifest), defaultInstalled: false })`. Remove `routeManifest`, `modules`, `definePortalRouteManifest`, and the `@nocobase/app-plugin-multi-portal/shared/routes` import.
-4. Remove the outer `<Layout>` from page components so each renders only its own content.
+When a host application controls portal visibility, installation eligibility, or management writes based on subscriptions, licensing, or billing states, register a `PortalPolicy` and use the programmatic lifecycle APIs.
 
-Preserve existing role grants by keeping their route `name` or `group` keys.
+### Register a read-only `PortalPolicy`
 
-- For a page that used `module: 'reports'`, or whose name differed from its grant key, set `group` to the old grant key, for example `group: 'reports'`.
-- Add `access: 'own'` to children that need independent grants.
-- Keep existing custom `authz` checks.
+Register a single `PortalPolicy` on `portalCenterServiceToken` inside a host `ServiceProvider.register()` call—after Multi-portal registers its service and before database tasks run (registering a second policy throws; see [Services and container](../app/server/services-and-container.md)):
 
-**Switch to PortalLayout**
+```ts
+// Host App server/providers/portal-policy.ts
+import { ServiceProvider } from '@nocobase/service-provider';
+import type { AppPluginApplication } from '@nocobase/app-server/plugins';
+import {
+  portalCenterServiceToken,
+  type PortalPolicy,
+} from '@nocobase/app-plugin-multi-portal/server';
 
-Use `PortalLayout` from `@nocobase/app-plugin-multi-portal/client/layout` in `client/layout.tsx`.
+const hostPortalPolicy: PortalPolicy = async ({ portal, connection }) => {
+  const state = await hostEntitlements.forPortal(connection, portal.id);
+  return {
+    entitled: state === 'active' || state === 'grace',
+    canInstall: state === 'active',
+    canManage: state === 'active',
+    canUninstall: state === 'active' && !isLockedByHost(portal.id),
+  };
+};
 
-```tsx
-<PortalLayout logo={<Logo title={title} />} switcher={<PortalSwitcher />} />
+export class HostPortalPolicyProvider extends ServiceProvider<AppPluginApplication> {
+  public readonly name = 'host-portal-policy';
+
+  public override register(): void {
+    this.app.container
+      .resolve(portalCenterServiceToken)
+      .registerPolicy(hostPortalPolicy);
+  }
+}
 ```
 
-Route `navigation` generates the menu, so remove old menu arrays from the layout. Move wrappers shared by multiple pages into this layout. Keep page copy in locale files and use `usePortalText()` to display the portal name in the logo. See [Navigation and portal layout](pages-and-layout.md#navigation-and-portal-layout) for other props.
+Keep the callback **strictly read-only** and available during database startup. Always use the supplied `connection` for local reads so the callback participates in the caller's active transaction when one is open.
 
-**Update links and APIs**
+| Decision flag | Default | Effect |
+| --- | --- | --- |
+| `entitled` | Required | Controls whether the portal appears in the management catalogue and role / API-key editors; member access also requires installation, `enabled !== false`, and caller grants |
+| `canInstall` | Defaults to `entitled` | Controls whether **new installations** are allowed via the management API, database tasks, or host sync (effective only when `entitled` is `true`) |
+| `canManage` | Defaults to `entitled` | Controls interactive writes to installation, access state, and portal settings; interactive installation requires both `canInstall` and `canManage` |
+| `canUninstall` | Follows `canManage` when omitted | When explicitly `false`, blocks interactive uninstallation even if other management writes are allowed |
 
-- Change links from `/workbench` to `/portals`.
-- Replace `GET /api/portalCenter/workbench` with `GET /api/portalCenter/myPortals`.
-- `myPortals` lists installed portals to which the member has portal access. It no longer returns `href`, `landing`, or `modules`. For member-facing links use `useMyPortals()`, which supplies an `href` the member can actually open.
-- Replace `requireModule` in protected APIs with `requirePortalAccess` and a business action check. Where a page grant alone previously protected an operation, grant the corresponding business action to the affected roles and API keys and check it in the endpoint.
-- Existing business endpoints can retain their URLs and continue checking `requirePortalAccess`. For new endpoints, use `definePortalApiRoutes` under `/api/portals/<key>` as described in [Define portal APIs](pages-and-layout.md#define-portal-apis). If you move existing endpoints there, update their callers too.
+Without a registered `PortalPolicy`, the application uses its default catalogue and installation behavior. Server entry points—including the `/api/portals/<key>/*` dispatcher and the portal authorization surface—re-evaluate policy decisions on every operation (see [Permissions and boundaries](permissions-and-isolation.md) and [Server extensions](extensions/server.md)).
 
-### Verify role grants and portal behavior
+### Apply a read-only grace period and revocation
 
-On upgrade, migration `202611250001_portal_access_grants` adds portal access to existing roles and scoped API keys with saved page grants. Portal-wide grants keep their scope, and keys remain bounded by their owners' permissions. Review each role under **Roles and permissions → Portals**.
+To enforce a read-only grace period before entitlement expires:
 
-- Check each portal's access switch and open count against the old settings. **Open x/y** counts grants that open at least one page after ancestor checks. A separately granted child with a closed parent stays selected but does not count.
-- Confirm new pages have not been granted unintentionally.
+- **During grace**: return `entitled: true`, `canInstall: false`, and `canManage: false`. Granted members can still view the portal and administrators with role-management permissions can still edit role grants for entitled portals. New installations and interactive management writes are blocked, while a previously completed installation can still recover on restart or via `ensureInstalled`. Enforce the host's read-only rule inside each protected business write command (and equivalent background job entry points).
+- **On revocation or expiry**: return `entitled: false`. The portal is immediately removed from the catalogue and member entry points, and direct business API calls are rejected by both the portal surface and dispatcher. Stored role grants and the saved `enabled` state remain intact so renewal restores access cleanly.
 
-Check each portal:
+### Programmatic installation sync, access state endpoint, and fresh-database pre-install
 
-- Enter from My portals and the switcher. Check navigation, header actions, and the user menu.
-- The old `/workbench` URL redirects to My portals and the previous portal URL still opens.
-- Check pages and business endpoints as an administrator, an authorized member, and a member without access. Compare results with the pre-migration behavior.
-- A member with portal access but no accessible page cannot enter and does not see the portal in My portals.
+Host integrations have four supported entry points for automated orchestration and deployment setup:
 
-Finally, run the portal and application checks.
+- **Sync installation after a grant (`ensureInstalled`)**: in managed hosts, keep portals registered with `defaultInstalled: false`. After the host commits a grant, call `await portals.ensureInstalled(portalId)` **outside any open transaction or lifecycle lock**. The method acquires the shared lifecycle lock, returns immediately if already installed, or verifies eligibility and runs migrations, seeds, and activation. Inspect the returned `status` and `errorStep`, and retry after resolving any failure or lock contention.
+- **Toggle access state programmatically (`setEnabled`)**: acquire `withLifecycleLock` and update inside a database transaction via `portals.setEnabled(id, { enabled, revision }, tx, subject)`:
+
+```ts
+await portals.withLifecycleLock(() =>
+  connection.transaction((tx) =>
+    portals.setEnabled(
+      portalId,
+      { enabled: false, revision },
+      tx,
+      operatorUserId,
+    ),
+  ),
+);
+```
+
+- **Access state management endpoint**: call `PUT /api/portalCenter/portals/{id}/accessState` (with `{id}` URL-encoded via `encodeURIComponent`), sending `{ enabled, revision }` in the JSON body and an `Idempotency-Key` header. The endpoint requires the `multiPortal.management` `install` action and host `canManage` approval. Idempotency receipts rely on the host template's `mutationReceipts` table—keep that migration intact. Disabling blocks all member, API-key, and agent access while retaining installation state, running resources, grants, business data, and migration history; synchronization preserves the stored `enabled` value.
+- **Fresh-database pre-install in standalone hosts**: if a standalone deployment pre-installs a baseline set of portals on a brand-new database, call `seedPortalInstallation(context, portalId, true)` in a host-owned initialization seed while keeping each portal package at `defaultInstalled: false`. On an already-initialized database that seed does not rerun, so portals introduced in later upgrades remain uninstalled until explicitly installed (see [Seeds and sample data](../app/database/seeds.md)).
+
+## Customize Portal Center pages and APIs (`plugin eject`)
+
+When a host application needs to customize Portal Center's built-in pages or management endpoints, use `nocobase plugin eject` to take over only specific units while leaving the rest of `@nocobase/app-plugin-multi-portal` managed by the package (see [Source customization](../plugins/delivery/source-customization.md)).
+
+List every ejectable unit declared by Multi-portal:
 
 ```bash
-pnpm --filter @nocobase/app-portal-inventory check
-pnpm build
+pnpm nocobase plugin eject multi-portal --list
+```
+
+The plugin declares 3 ejectable client pages and 5 ejectable server operations:
+
+| Side | Ejectable unit key | Purpose |
+| --- | --- | --- |
+| Client page | `myPortals` | Member-facing My portals page |
+| Client page | `workbenchRedirect` | Compatibility redirect to My portals |
+| Client page | `portalCatalog` | Administrator Settings › Portals catalogue page |
+| Server operation | `portalsCatalogue` | List portals in the management catalogue |
+| Server operation | `portalRoleModuleOptions` | List portal options for role and API-key editors |
+| Server operation | `portalsListMyPortals` | List running portals accessible to the signed-in member |
+| Server operation | `portalsInstallation` | Install or uninstall a portal |
+| Server operation | `portalsUpdateAccessState` | Enable or disable a portal |
+
+For example, eject both the member portal list page and its backing endpoint:
+
+```bash
+pnpm nocobase plugin eject multi-portal myPortals portalsListMyPortals
+```
+
+Follow two rules when editing ejected files so future upgrades stay maintainable:
+
+- **Reuse public plugin exports rather than duplicating internals**:
+  - Client pages reuse `MyPortalsView`, `useMyPortals`, `PortalCatalog`, and `MY_PORTALS_PATH` from `@nocobase/app-plugin-multi-portal/client/pages`.
+  - Server endpoints reuse `portalCenterServiceToken`, `info`, `mutation`, `requirePermission`, `requestPortalLocale`, and schemas (`ModuleOptionsQuery`, `PortalParams`, `enabledInput`, `installationInput`, `installationView`) from `@nocobase/app-plugin-multi-portal/server/route-kit`.
+- **Preserve the public contract and verify**: keep the route HTTP method, path, `operationId`, and authentication/authorization guards unchanged, then run the override check and application tests before delivery (see [Testing](delivery/testing.md)):
+
+```bash
+pnpm nocobase plugin eject --check
 ```

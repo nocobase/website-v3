@@ -279,7 +279,7 @@ pnpm nocobase config check --connect
 pnpm dev
 ```
 
-默认执行 `pnpm nocobase config check` 会连接除 SQLite 外的数据库；加 `--connect` 包含 SQLite 连接检查，加 `--no-connect` 则只校验配置、密钥和驱动依赖而不发起网络连接。检查失败时返回非零退出码和 `CONFIG_INVALID`，并列出问题项与修复建议。该检查不执行迁移，也不能替代启动后的功能验证。
+默认执行 `pnpm nocobase config check` 会连接除 SQLite 外的数据库；加 `--connect` 包含 SQLite 连接检查，加 `--no-connect` 则只校验配置、密钥和驱动依赖而不发起网络连接，加 `--strict` 将警告也视为失败。检查失败时返回非零退出码和 `CONFIG_INVALID`，并列出问题项与修复建议。该检查不执行迁移，也不能替代启动后的功能验证。
 
 首次启动会执行待运行的迁移和必要初始化。看到终端输出 `Local:` 地址后，打开完整地址并保留末尾的应用路径（例如 `/main/`），按[登录说明](../../../getting-started/develop-your-first-app.md#创建并启动应用)登录。
 
@@ -309,11 +309,13 @@ pnpm dev
 | MariaDB | 10.11 |
 | Microsoft SQL Server | 2022 |
 | Oracle Database | Oracle Free 23 |
+| 达梦 | DM8（`latest`） |
+| 人大金仓 KingbaseES | V9R1C1B30（`v009r001c001b0030`） |
 | OceanBase CE | 4.4.2-lts |
 
 选择部署版本时，还需满足应用使用的功能要求：
 
-- **MySQL 与 MariaDB**：JSON 过滤使用 `JSON_OVERLAPS`，要求 MySQL 8.0.17 及以上或 MariaDB 10.9 及以上。TEXT 字段默认值使用的表达式语法要求 MySQL 8.0.13 及以上或 MariaDB 10.2.1 及以上。详见 [MySQL 驱动说明](https://github.com/nocobase/nocobase/blob/09646a97a60ce0758b3635454cb483cb3f1a57c3/packages/libs/db-mysql/README.md)。
+- **MySQL 与 MariaDB**：JSON 过滤使用 `JSON_OVERLAPS`，要求 MySQL 8.0.17 及以上或 MariaDB 10.9 及以上；TEXT 字段默认值使用的表达式语法要求 MySQL 8.0.13 及以上或 MariaDB 10.2.1 及以上（由 `@nocobase/db-mysql` 方言包实现）。
 - **OceanBase**：OceanBase 不支持为 TEXT 和 JSON 列设置默认值（包括 MySQL 表达式默认值）。使用 `oceanbase` 方言时，驱动在编译 `CREATE TABLE` 和 `ALTER TABLE` 时会跳过 JSON 列默认值并输出警告，运行时也不会在插入记录时自动回填被跳过的 JSON 默认值。写入记录时需显式提供字段值；给已有数据的表新增 `NOT NULL` 列时，应先按可空列创建、回填历史数据，再收紧为 `NOT NULL`。
 - **SQLite 与原生二进制依赖**：原生模块需匹配 Node.js 版本、操作系统和 CPU 架构。生成的应用在 `pnpm-workspace.yaml` 的 `allowBuilds` 中默认配置 `better-sqlite3: false`，在 Linux（glibc 与 musl）、macOS 和 Windows 的 x64 与 arm64 平台上直接加载预编译二进制，无需 C++ 工具链；在其他平台需要安装 C++ 工具链、改为 `better-sqlite3: true` 并清理后重装。若 `oracledb` 缺少二进制，检查 `allowBuilds` 后执行 `pnpm rebuild oracledb`。
 

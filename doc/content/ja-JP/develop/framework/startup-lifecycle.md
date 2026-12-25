@@ -1,299 +1,236 @@
 ---
 title: 起動ライフサイクル
-metaDescription: NocoBase 3 の主要パッケージの役割と、クライアント、サーバー、CLI の各ランタイム、起動ライフサイクル、プラグインの読み込み、React Provider の仕組みを解説します。
+metaDescription: NocoBase 3 のサーバー、クライアント、CLI における起動順序、フェーズバリア、ルート組み立て、失敗時ロールバック、およびグレースフルシャットダウンの仕組みを解説します。
 ---
 
-このセクションでは、アプリとプラグインが共有する仕組みと、主要な `@nocobase/*` パッケージの役割、使い方、実行時の境界を説明します。実装の流れは [アプリ開発](../index.md) または [プラグイン開発](../plugins/start/when-to-write.md) から始め、基盤の仕組みを知りたいときにここに戻ってきてください。
+NocoBase 3 はアプリケーションを実行環境ごとにサーバー、クライアント、CLI の 3 つのランタイムへ分離し、統一されたフェーズバリアによってサービス登録、非同期初期化、バックグラウンド処理の開始、逆順解放を制御します。このページでは、実装ソースコードに基づいて 3 ランタイムの起動シーケンス、失敗時ロールバック、スコープ破棄、およびホスト境界を解説します。
 
-## アーキテクチャと主要なパッケージ
+## 3 つのランタイムの概要
 
-アプリは、クライアント、サーバー、CLI のランタイムを組み立てます。プラグインは公開の入口を通じて機能を提供します。どちらも同じサービスの取り決めを使い、登録する場所が異なります。
+各ランタイムはプロセスやブラウザーの境界を明確に保ちながら、共通のサービスコンテナとライフサイクル規約を採用しています。
 
-| 疑問 | 読むページ |
-| --- | --- |
-| アプリはどう起動し、プラグインはどう参加し、React のコンテキストはどうページのツリーに加わるのか | このページ（クライアント、サーバー、CLI、ライフサイクル、プラグイン、React の Provider） |
-| 業務サービスはどう登録、共有、解放されるのか | [サービスコンテナ、トークン、DI](dependency-injection.md) |
-| HTTP の API はどう宣言され、呼び出されるのか | [HTTP ルート、ミドルウェア、Repository ルート、API Client](../reference/http-api.md) |
-| データベースの接続、モデル、照会、マイグレーションはどう動くのか | [データベースエンジンとクエリ構文](../app/database/repositories.md) |
+| ランタイム | コアパッケージと入口クラス | 実行環境 | 起動方式と責務 |
+| --- | --- | --- | --- |
+| サーバー | `@nocobase/app-server`（`Application`） | Node.js プロセス | 設定検証、ストレージロック取得、DB 優先起動、設定ストア接続、ルート登録、バックグラウンド処理開始を実行 |
+| クライアント | `@nocobase/app-client`（`ClientApplication`） | ブラウザー画面 | HTML 注入設定とクライアント拡張を解決し、ブラウザー側サービス起動と描画設定の凍結を経て React ルートをマウント |
+| CLI | `@nocobase/app-cli`（`AppCommand`） | 端末コマンドプロセス | アプリルートを検出してコマンドツリーを組み立て、`withApp()` が明示的に呼ばれた場合のみサーバー `Application` を遅延生成 |
 
-コンテナと依存性注入は両側に適用されます。ブラウザーとサーバーは、それぞれ別のコンテナ、インスタンス、ライフサイクルを持ちます。トークンの定義を共有しても、メモリ上のオブジェクトが両者で共有されるわけではありません。ランタイムをまたぐ呼び出しには、引き続き API を使います。
+サーバーとクライアントはいずれも `@nocobase/service-provider` の `ServiceContainer` と `ServiceProviderRegistry` を基盤としますが、プロセスおよびブラウザー境界は厳密に分離されています。両端はそれぞれ独立したコンテナ、インスタンス、ライフサイクルを持ち、型やトークン定義を共有してもネットワーク越しにメモリオブジェクトを共有することはありません。
 
-### 主要なパッケージ
+関連するフレームワーク基盤の詳細は、[依存性注入コンテナ](dependency-injection.md)、[プラグイン組み立ての仕組み](plugin-assembly.md)、[設定読み込みの仕組み](configuration-loading.md)、および [App Host ホスティングアーキテクチャ](app-host.md)を参照してください。
 
-このセクションの各ページは機能ごとに分かれており、パッケージの仕組みとホストへの組み込みを説明します。
+## サーバー起動とフェーズ順序
 
-| パッケージ | 役割 | 読むページ |
-| --- | --- | --- |
-| `@nocobase/service-provider` | コンテナ、トークン、依存性注入、Provider のライフサイクル | [サービスコンテナ、トークン、DI](dependency-injection.md) |
-| `@nocobase/db` | 接続、モデル、照会、トランザクション、スキーマの進化 | [データベースエンジンとクエリ構文](../app/database/repositories.md) |
-| `@nocobase/caching` | 名前空間付きのキャッシュ、カウンター、ブルームフィルター | [キャッシュ、ストレージドライバ、ログ、ID 生成](../reference/service-tokens.md) |
-| `@nocobase/drive` | ファイルの操作とストレージのドライバー | [キャッシュ、ストレージドライバ、ログ、ID 生成](../reference/service-tokens.md) |
-| `@nocobase/jobs` | バックグラウンドでの実行と定期的なスケジュール | [バックグラウンドジョブ、メッセージキュー、Worker スレッド](../app/server/jobs.md) |
-| `@nocobase/queue` | ジョブのキューイング、遅延、優先度、レート制限 | [バックグラウンドジョブ、メッセージキュー、Worker スレッド](../app/server/jobs.md) |
-| `@nocobase/message-broker` | コミット後のイベント公開、独立した購読、外部システムとのメッセージ | [バックグラウンドジョブ、メッセージキュー、Worker スレッド](../app/server/jobs.md) |
-| `@nocobase/realtime` | リアルタイムのトピック、公開、購読 | [リアルタイム通信と WebSocket](../app/server/realtime.md) |
-| `@nocobase/logging` | 構造化ログ、出力先、ローテーション | [キャッシュ、ストレージドライバ、ログ、ID 生成](../reference/service-tokens.md) |
-| `@nocobase/snowflake` | 時刻、ワーカー、シーケンスに基づく ID | [キャッシュ、ストレージドライバ、ログ、ID 生成](../reference/service-tokens.md) |
+サーバーランタイムは「ランタイム組み立て」「アプリ内部起動」「ネットワークポート待ち受け」を 3 層に分離しており、同一の `Application` を単体プロセス、組み込みホスト、CLI コマンド、ポートレスなテストのいずれでも動作させられます。
 
-データベースの解説では、接続とダイアレクト、モデリング、読み書き、リレーション、トランザクション、マイグレーションとシードを扱います。アプリのファイルについては [マイグレーションとシード](../app/database/migrations.md) を、プラグインのリソースの宣言については [データベースのリソースとマイグレーション](../plugins/extensions/database.md) を参照してください。
+### ランタイム組み立てと組み込みプロバイダー
 
-### アプリとプラグインでパッケージを使う
-
-基本のパッケージが機能を定義し、アプリのランタイムが設定とインスタンスをホストに組み込みます。サーバーのサービスの多くは、公開のトークンで `app.container` から解決します。データベースのトークンは `@nocobase/db` から、キャッシュ、ストレージ、ジョブなどのホストのトークンは、対応する `@nocobase/app-server/*` の入口から取得します。
-
-アプリとプラグインは、ホストのインスタンスを再利用すべきです。業務サービスはコンストラクターで依存関係を受け取り、Provider がそれを解決して組み立てられます。プラグインは自分が登録したエグゼキューター、購読、トピックを管理し、データベースの接続やキューのサービスなどの共有のインスタンスはホストが閉じます。リソースの所有者は各ガイドで説明しています。登録の場所については [サービスコンテナ、トークン、DI](dependency-injection.md) を参照してください。
-
-単独のスクリプトやテストでは、独自のインスタンスを作成し、その設定、起動、後片付けを自分で担うことがあります。「単独」と書かれた例はそのライフサイクルを示すものです。リクエストごとに作成しないでください。
-
-### プラグインの機能との関係
-
-ストレージのパッケージはディスクとファイルの操作を提供し、ファイルプラグインがレコード、アップロード、認可されたアクセスを加えます。Jobs は実行とスケジュールを提供し、定期タスクプラグインが管理ページと実行記録を加えます。Realtime は変更を届け、通知のプラグインは永続的な通知と個人の受信トレイを提供できます。
-
-既存の機能を組み込むには [プラグイン管理](../plugins/delivery/build-and-publish.md) を読みます。より低レベルの動作を実装するには、このセクションを使います。公開の入口とパラメーターの索引は [API と HTTP の規約](../reference/http-api.md) にあります。
-
-## クライアントのランタイム
-
-クライアントのランタイムは、設定、サービス、プラグイン、ルート、React の拡張を組み合わせて、ブラウザーのアプリにします。アプリとプラグインは同じランタイムに提供内容を加え、最終的なレイアウトとコンポーネントはアプリが決めます。
-
-### 組み立てとレンダリング
+サーバーアプリケーションは次のパイプラインで起動へ進みます。
 
 ```text
-client/runtime.ts
-  → resolveAppRuntime()
-  → ClientApplication
+server/runtime.ts (defineAppRuntime)
+  → resolveAppRuntime(appRuntime, scope)
+  → createAppFromRuntime(runtime) / createApp(runtime)
+  → startApplicationInScope(scope, app)
   → app.start()
-  → AppClientRoot
-  → React Providers + routes
 ```
 
-`client/runtime.ts` は、アプリの提供内容と `client/plugins.ts` のプラグインを集めます。`resolveAppRuntime()` は宣言と公開の HTML の設定を解決します。`ClientApplication` は、設定、そのサービスコンテナ、ライフサイクルを所有します。ホストは、`app.start()` が成功したあとに `AppClientRoot` をレンダリングします。
+1. `server/runtime.ts` が `defineAppRuntime()` で設定ファクトリ、既定設定、サーバープラグイン、アプリ側 `ServiceProvider`、ルート、`apiRouteOverrides`、およびロケールを宣言します。
+2. `resolveAppRuntime()` がパス、環境変数、デプロイ設定ファイル、プラグイン一覧、設定セクション規約を解決して `AppRuntimeContext` を構築します。
+3. `createAppFromRuntime()` が `Application` を生成します（`config`、`mode`、`nodeEnv`、`strictStartup`、`paths`、`configurationFile`、`runtimeLogging`、`managedConfig`、`consoleLogStream` を引き継ぎ、ホストの `scope.restartOrchestrator` が存在する場合は `restartOrchestratorToken` をコンテナへバインドします）。その後アプリ側の `createApp(runtime)` がフレームワークプロバイダー、HTTP ミドルウェア、組み込みルート、および `app.addRuntimeContributions(runtime)` を登録します。
+4. `startApplicationInScope(scope, app)` が `app.shutdown()`（`onceAsync` で重複排除）をホストの `scope` へディスポーザー登録してから `await app.start()` を呼び出します。
 
-起動時に必要な宣言は静的にインポートします。ページのコンポーネント、大きな SDK、ロケールのメッセージは遅延読み込みします。宣言のモジュールは、インポート時に接続を開いたり DOM にアクセスしたりすべきではありません。
+アプリコードがプロバイダーを追加するより先に、`Application` コンストラクタは次の組み込みプロバイダーを `ServiceProviderRegistry` へ自動登録します。
 
-### アプリのリソース
+| 組み込みプロバイダー | 登録条件 | 責務 |
+| --- | --- | --- |
+| `MailSenderFactoryProvider` | 常に登録 | メール送信ファクトリサービスを登録 |
+| `ConfigStoreProvider` | 常に登録 | 実行時設定ストアのレジストリとアクティブストア解決を管理 |
+| `ConfigNotifierProvider` | 常に登録 | インスタンス間の設定変更通知アダプターを管理 |
+| `ConfigCapabilityProvider` | 常に登録 | `app.config` へエラー変換と再起動調整の機能を付与 |
+| `RouterProvider` | 常に登録 | ルート Hono ルーター（`routerToken`）をコンテナへ登録 |
+| `RealtimeProvider` | 既定 WebSocket 利用時のみ登録 | コンストラクタ引数にカスタム `websocket` ファクトリが渡されていない場合に既定のリアルタイムサービスを登録 |
 
-| リソース | 役割 |
-| --- | --- |
-| `app.config` | マージされた公開のブラウザーの設定 |
-| `app.services` / `app.container` | アプリのサービスの解決と登録 |
-| `apiClientToken` | HTTP クライアント |
-| `realtimeClientToken` | リアルタイムの接続とトピックの購読 |
-| ルートの宣言 | パス、ローダー、認証、アクセスの制約 |
-| `reactProviders` | ページのツリーを包むコンテキスト |
+### startServiceProviders() の 7 段階実行シーケンス
 
-これらのリソースは、1 つのブラウザーのアプリのインスタンスに属します。ほかのウィンドウ、サーバー、アプリは、それぞれ独立したコンテナを持ちます。
-
-### 拡張ポイント
-
-ページは `client/routes.ts` で、サービスはクライアントの ServiceProvider で、ツリーのコンテキストは React の Provider の宣言で追加します。テンプレートがすでにこれらの集約のファイルをランタイムに接続している場合は、起動の処理を作り直すのではなく、該当するファイルを更新します。
-
-`AppClientRoot` はブラウザーのルーターを提供します。独自のルーターが必要なテストでは、`AppClientProviders` を包むか、`@nocobase/app-testing/client` のレンダリングのツールを使います。BrowserRouter のネストは避けてください。
-
-### 状態と破棄
-
-サービスの値を変えても、React は自動では再レンダリングされません。状態、Context、購読を使ってください。破棄の際、ホストは React のルートをアンマウントし、`app.shutdown()` を呼び出して Provider が所有するリソースを解放します。
-
-クライアントのサービス登録とページルーティングについては、[サービスコンテナ、トークン、DI](dependency-injection.md) と [ページ、ルート、ナビゲーション](../app/client/pages-and-menus.md) を参照してください。
-
-## サーバーのランタイム
-
-サーバーのランタイムは、設定、リソースのパス、サービスのライフサイクル、HTTP/WebSocket の組み込みを担います。業務のアプリと待ち受けるホストを分けることで、同じアプリを単独のサーバー、コマンド、テストで動かせます。
-
-### ランタイムとアプリ
+`app.start()` が最初に呼ばれた時点で `startPromise` がメモ化され、`startServiceProviders()` が次の 7 段階を厳密な順序で実行します。
 
 ```text
-server/runtime.ts + server/config/
-  → 解決済みのランタイム
-  → createApp(runtime)
-  → Application + ServiceProviders
+1. validateConfig({ storeIndependent })
+     ↓
+2. enterRunningApplication(paths)        [drive または database セクションが存在する場合に共有ストレージロックを取得]
+     ↓
+3. registerProviders()                   [registerAll() + 既定 WebSocket リアルタイムルート登録]
+     ↓
+4. bootAll({ first: '@nocobase/app-server/database', afterFirst })
+     ├─ 最初の boot：database 接続確立とマイグレーション実行
+     ├─ afterFirst：attachConfigStore() → registerLocales()
+     └─ 残りの全 registered プロバイダーを順に boot()
+     ↓
+5. reportConfigWarnings() + reportQueueJobPlugins()
+     ↓
+6. registerRoutes()
+     ├─ ルート Router へ httpMiddleware を登録
+     ├─ /api サブルーター構築（requestId → noSniff → apiMiddleware → installApiLimits → apiErrorHandler）
+     ├─ API ルート、apiRouteOverrides、/swagger、/cli ルート生成、forwardedApiRoutes 収集
+     ├─ assertNoDuplicateApiRoutes() → planApiRouteOverrides() → apiNotFoundHandler
+     └─ /api をルート側（SPA /* 等）より先にマウントし、最後に apiDocs.attach()
+     ↓
+7. startAll() → readyAll() → subscriptionIssues() → buildSampleData()
+```
+
+各ステップの具体的な処理と失敗時の挙動は次のとおりです。
+
+| ステップ | 実行処理 | 主な制約と境界 |
+| --- | --- | --- |
+| 1. ブートストラップ設定検証 | `validateConfig({ storeIndependent })` | 設定に `attachStore` がある場合はストア非依存ルールのみを事前検証します。`error` が 1 件でもあれば `AppConfigInvalidError` を投げて起動を中断し、警告はステップ 5 でまとめて出力します |
+| 2. ストレージロック取得 | `enterRunningApplication(paths)` | 書き込み可能設定の早期読み取りを避けるため `config.raw()` で `drive` または `database` セクションの有無のみを確認し、いずれかが存在する場合は `.nocobase-backup/application.sqlite` に対して共有ストレージロックを取得します。リストア実行中であれば `RESTORE_IN_PROGRESS` で起動を拒否します |
+| 3. 同期サービス登録 | `registerProviders()` | `providerRegistry.registerAll()` で全プロバイダーの同期 `register()` を実行します。既定 WebSocket を使用し `routerToken` が登録済みの場合は `registerRealtimeWebSocketRoutes(this.router)` を呼び出します。`config.attachStore` がない場合は `bootAll()` の直前に `registerLocales()` を実行します |
+| 4. 2 段階の非同期 boot | `bootAll({ first, afterFirst })` | 最初に `@nocobase/app-server/database` の `boot()` を実行して DB 接続とマイグレーションを完了させます。続いて `afterFirst` で `attachConfigStore()`（実行時設定ストアの接続と全体設定検証）および `registerLocales()`（アプリとプラグインのロケールローダー登録と既定言語確定）を実行した後、残りの全プロバイダーの `boot()` を登録順に呼び出します |
+| 5. 起動時警告の出力 | `reportConfigWarnings()` と `reportQueueJobPlugins()` | ステップ 1 の設定警告を出力し、廃止済みの `queue.jobs` 宣言を残しているプラグインごとに非推奨警告を 1 回出力します |
+| 6. ルート組み立てと検証 | `registerRoutes()` | `boot()` 後かつ `start()` 前にルートファクトリを実行します。ルート側 `httpMiddleware` を適用後、統一 `/api` ルーターを作成して `requestIdMiddleware`、`noSniffMiddleware`、`apiMiddleware`、`installApiLimits`、フォールバック `apiErrorHandler` を組み込みます。API ルート群、`apiRouteOverrides`、OpenAPI（`/swagger`）、CLI マニフェスト（`/cli`）、およびランタイムディスパッチャーの `forwardedApiRoutes` を集約し、マウント前に `assertNoDuplicateApiRoutes()` と `planApiRouteOverrides()` を検証してから `apiNotFoundHandler` を付与します。SPA の `/*` などに未定義 API が吸われないよう `/api` をルート側より先にマウントし、最後に `apiDocs.attach()` を呼び出します |
+| 7. 開始、準備完了、サンプルデータ | `startAll()`、`readyAll()`、`subscriptionIssues()`、`buildSampleData()` | 全プロバイダーの `start()` と `ready()` を順に実行し、ライブ購読リスナー未登録の警告を出力した後、`sampleDataToken` が登録されていればサンプルデータビルダーを実行します。サンプルデータの失敗はエラーログに記録されるのみで起動を中断せず、後から `nocobase db sample` で再実行できます |
+
+### リクエスト入口とホスト待ち受け境界
+
+`Application` はホスト非依存の入口として `app.fetch` と `app.websocket` を公開しています。どちらもリクエスト振り分け前に自動で `await this.start()` を待機し、それぞれ `this.router.fetch()` または WebSocket ハンドラー（カスタム `options.websocket` もしくは `createDefaultWebSocketHandler()`）へ委譲します。`start()` は同一の `startPromise` を共有するため、起動中に並行到達したリクエストは同じ起動処理の完了を待ちます。
+
+`Application` 自体は TCP ソケットを開かず、OS シグナルも捕捉しません。ポート待ち受け、TLS、WebSocket アップグレード、プロセス管理はすべてホスト側（単体起動の `server/standalone.ts` や `@nocobase/app-host`）の責務です。したがってプロバイダーの `ready()` はアプリ内部の起動完了を意味するだけであり、外部ポートが開放済みであることとは同義ではありません。ルート仕様は [HTTP API リファレンス](../reference/http-api.md)、ホスト管理は [App Host ホスティングアーキテクチャ](app-host.md)、本番ヘルスチェックは[デプロイ概要](../../manual/operations/deployment/overview.md)を参照してください。
+
+## クライアント起動とレンダリング境界
+
+クライアントランタイムはブラウザー内で公開設定の解析、クライアントサービスの起動、描画設定の凍結を完了させてから React レンダリングツリーへ処理を引き渡します。
+
+### ランタイム解決と ClientApplication のフェーズ
+
+クライアントは次の順序で起動します。
+
+```text
+client/runtime.ts (defineAppRuntime)
+  → resolveAppRuntime(appRuntime)
+  → createApp(runtime, createRenderConfig)
   → app.start()
-  → HTTP / WebSocket host
+      1. providerRegistry.registerAll()
+      2. providerRegistry.bootAll()
+      3. resolvedRenderConfig = Object.freeze(createRenderConfig(this))
+      4. runtime.validate?.(this)
+      5. providerRegistry.startAll()
+      6. providerRegistry.readyAll()
+  → root.render(<AppClientRoot app={app} />)
 ```
 
-`server/runtime.ts` は、設定の読み込み、プラグイン、ServiceProvider、ルート、ロケールを宣言します。`server/app.ts` の `createApp(runtime)` が、アプリとフレームワークのサービスを組み立てます。`Application` は、`config`、`paths`、`container`、リクエストの処理を所有します。
+1. **ランタイム解決**（`resolveAppRuntime()`）：DOM 上の `<script id="nocobase-runtime-config" type="application/json">` からバージョン 1 のペイロード（`config` と任意の `public`、DOM 要素単位でキャッシュ）を読み取り、`AppClientConfig` と `I18nRuntime` を生成します。続いてアプリおよびプラグインの `serviceProviders`、`reactProviders`、`routes`、`headerActions`、`userMenuItems` をマージし、`excludedRouteIds` と `routeComponentOverrides` を適用します。
+2. **アプリ生成**（`createApp()` / `ClientApplication`）：`ClientApplication` コンストラクタは最初に組み込みの `CoreClientServiceProvider`（`@nocobase/app-client/core`）を登録し、その後に `runtime.serviceProviders` を追加します。
+   - `register()`：リクエストごとに動的に `Accept-Language: i18n.getLocale()` ヘッダーを付与する `apiClientToken`（インプロセステスト向けにカスタム `fetch` を注入可能）と、`api.realtimeURL` または `${baseURL}/../ws` を解決する `realtimeClientToken` をバインドします。
+   - `start()`：`applyDocumentLocale()` でドキュメント言語を同期し、`i18n` の `languageChanged` イベントを購読して変更へ追従します。
+   - `shutdown()`：`languageChanged` リスナーを解除し、`container.resolveIfCreated(realtimeClientToken)?.close()` で生成済みのリアルタイムクライアントのみを閉じます。
+3. **起動状態機械**（`app.start()`）：`ClientApplication` は `created`、`starting`、`started`、`failed`、`shutting-down`、`shutdown` の 6 状態を持ちます。起動時は `registerAll()`、`bootAll()`、`resolvedRenderConfig` の凍結、任意の `runtime.validate?.(this)`、`startAll()`、`readyAll()` の順に実行して `started` へ遷移します。`started` 到達前に `app.renderConfig` を読むと即座に例外が発生します。途中で失敗すると `failed` となり、`shutdownAfterFailure()` によるロールバックが自動実行されます。
 
-`app.start()` は内部の起動を完了させます。ネットワークのリスナーを開くのはホストなので、Provider の `ready()` はポートに到達できることを意味しません。テストでは、リスナーなしにアプリの `fetch` の境界でリクエストを送れます。
+### React マウント境界とテスト用ルーター
 
-### 業務の機能を登録する
+ブラウザーのエントリーポイント（`client/index.tsx`）は `await app.start()` の完了後に `<AppClientRoot app={app} />` をマウントします。起動または起動後のマウントに失敗した場合は、起動済みアプリをシャットダウンした上でエラー画面を表示します。
 
-| 提供内容 | 入口 |
-| --- | --- |
-| 設定のセクション | `server/config/` とその集約の入口 |
-| 業務サービス | `server/providers/` またはプラグインの `serviceProviders` |
-| HTTP のエンドポイント | アプリのルートの配列またはプラグインの `routes` |
-| データベースのリソース | `database/<connection>/` またはプラグインの宣言 |
-| プラグイン | `server/plugins.ts` |
-
-既存のデータベース、ログ、ジョブのサービスは、ホストのコンテナから解決します。プラグインは、別のアプリのコンテナを作成したり、ホストのサービスを重複させたりすべきではありません。接続、状態、破棄の所有が分裂してしまいます。
-
-### リクエストと共有の状態
-
-コンテナは通常プロセスと同じ寿命を持ち、身元と入力はリクエストごとに属します。現在のユーザーをシングルトンのフィールドに保存しないでください。身元はルートの境界で検証し、必要な入力をサービスに渡し、トランザクションの接続は明示的に渡します。
-
-作業ディレクトリを仮定するのではなく、`app.paths` を使います。アップロードされたファイルと SQLite のデータベースには、置き換えられるビルドの出力の外にある、永続的な場所が必要です。
-
-### 失敗と終了
-
-リソースは、非同期のライフサイクルのフックで作成、確認、解放します。後片付けは、初期化が途中までの場合にも耐え、所有するリソースだけを閉じる必要があります。ホストの起動の方針、ヘルスチェック、プロセスの監視でも、内部の準備状態を考慮すべきです。
-
-サーバーのサービスとデプロイ方法については、[サービスコンテナ、トークン、DI](dependency-injection.md) と [デプロイ](../../manual/operations/deployment/overview.md) を参照してください。
-
-## コマンドラインのランタイム
-
-`@nocobase/app-cli` は、フレームワークのコマンド、アプリの業務コマンド、プラグインのコマンドを 1 つのツリーにまとめます。アプリのメタデータによって、ソースとデプロイのどちらの入口を読み込むかが決まります。
-
-### アプリの場所を特定する
-
-ソースの入口は、作業ディレクトリから上に向かってアプリの `package.json` を探します。`nocobase.templateKind` はソースを、`nocobase.buildTarget` はデプロイの出力を示します。`NOCOBASE_APP_ROOT` を使うと、作業ディレクトリを変えずにアプリを選べます。
-
-デプロイの `dist/cli/index.js` は自分の場所を知っているため、グローバルな CLI も pnpm も必要ありません。別のプロジェクトのコマンドのバージョンを解決しないよう、実際のリリースの入口を使ってください。
-
-```bash
-pnpm nocobase commands --json
-node dist/cli/index.js commands --json
-```
-
-### 業務コマンドの名前空間
-
-| 取得元 | 宣言 | 例 |
-| --- | --- | --- |
-| アプリ | `cli/commands/orders/sync.ts` | `nocobase app orders sync` |
-| プラグイン | `cli/plugins.ts` の CLI の提供内容 | `nocobase orders info` |
-| 開発用のツール | プラグインの `devCommands` とフック | ソースの環境にだけ残る |
-
-プラグインのトピックは通常、スコープと `app-plugin-` の接頭辞を取り除いたものになります。同じトピックを生成するパッケージは競合し、登録の順序は上書きの仕組みではありません。
-
-### 必要なサービスだけを起動する
-
-`AppCommand` を継承したコマンドは、`withApp()` でアプリを作成、使用、破棄できます。設定の読み取りやマイグレーションには、通常すべてのバックグラウンドのコンシューマーは必要ありません。業務の動作が完全なライフサイクルを必要とする場合にだけ、`app.start()` を呼び出します。
-
-モジュールのインポートでは、コマンドを宣言するだけにすべきです。トップレベルでデータベースに接続すると、ヘルプやコマンドの発見でも処理が実行されてしまいます。開発用のフックは登録された CLI を通じて集められます。その周りで内部のビルドのスクリプトを呼び出さないでください。
-
-### 出力と引き渡し
-
-コマンドが返したデータは、JSON の包みの `result` になります。進捗は stderr に出します。呼び出し側は、終了コード、`ok`、`status`、警告を確認します。コマンドを追加したら、デプロイの出力に含めるためにビルドし直します。
-
-アプリ側でのコマンド作成とプラグインコマンドの組み込みについては [コマンド開発](../app/cli/app-commands.md) を、プラグインでの宣言については [CLI 拡張](../plugins/extensions/cli.md) を、組み込みのオプションについては [CLI リファレンス](../reference/cli.md) を参照してください。単独の HTTP クライアントについては [アプリ CLI クライアント](../app/cli/app-cli.md) を参照してください。
-
-## アプリの起動とライフサイクル
-
-ライフサイクルの段階は、サービスの宣言、非同期の初期化、コンシューマーの起動、後片付けを分けます。アプリとプラグインはこの順序を共有し、依存関係の準備のタイミングを明確にします。
-
-### 段階の順序
+`AppClientRoot` と `AppClientProviders` が構築するツリー構造は次のとおりです。
 
 ```text
-Server: validate → register → locales → boot → routes → start → ready
-Client: register → boot → render configuration → validation → start → ready
-Shutdown: reverse Provider order
+AppClientRoot
+  └─ BrowserRouter (basename)
+       └─ AppClientProviders
+            └─ ClientApplicationContext.Provider (value={app})
+                 └─ NavigationGuardProvider
+                      └─ reactProviders (解決済み順序で外側から内側へネスト)
+                           └─ RoutesQueryClientProvider (マウントごとに新しい QueryClient)
+                                └─ routes / children
 ```
 
-各段階では、次の段階が始まる前にすべての Provider をたどります。サーバーは、準備完了後にテンプレートのサンプルデータの動作も扱います。これは業務のリクエストのトランザクションとは別のものです。
+`AppClientRoot` は内部に `BrowserRouter` を含むため、テストで独自ルーター（`MemoryRouter` など）を使いたい場合は二重の `BrowserRouter` を避けるために独自ルーター配下へ直接 `AppClientProviders` を配置します。ルート定義は[ページとメニュー](../app/client/pages-and-menus.md)、クライアントテスト支援は[テストと検証](../plugins/delivery/testing.md)を参照してください。
 
-| フック | 適した作業 |
-| --- | --- |
-| `register()` | インスタンスや遅延評価の同期のファクトリーを結び付ける |
-| `boot()` | 依存関係を解決し、非同期に準備し、ハンドラーを登録する |
-| `start()` | リスナー、購読、コンシューマーを開始する |
-| `ready()` | すべての Provider の起動後に、内部の準備を終える |
-| `shutdown()` | 所有するリソースを停止し、それを待つ |
+## CLI ランタイムとオンデマンド起動
 
-サーバーのルートのファクトリーは、`boot()` のあと、`start()` の前に実行されます。サービスを解決できますが、コンシューマーが動いているとは考えられません。ブラウザーのホストは、アプリの起動が成功してから React をレンダリングします。
+`@nocobase/app-cli` は組み込みコマンド、アプリ固有コマンド、プラグインコマンドを 1 つのツリーへ統合し、実行ディレクトリに応じて利用可能なコマンド範囲を切り替えつつ、サーバー起動をオンデマンドへ遅延します。
 
-### 依存関係と所有
+### アプリルート検出と環境ごとのコマンド振り分け
 
-先にファクトリーを登録し、適切な段階で依存関係を解決します。必要な起動の順序は、偶然のファイル名に頼るのではなく、集約の入口で表します。
+`runAppCli()` は次の優先順位で対象アプリケーションのルートディレクトリを特定します。
 
-終了時に初めてサービスが作られることのないよう、後片付けでは `resolveIfCreated()` を使います。データベースなどの共有のリソースは所有者が閉じ、利用側は自分の購読、ハンドラー、ハンドルだけを解放します。
+1. 入口から明示指定された `options.root`：ビルド済み `dist/cli/index.js` は自身の配置パスを渡すため、グローバル CLI や `pnpm` なしで自己完結的に起動できます。
+2. 環境変数 `NOCOBASE_APP_ROOT`：対象アプリを指定しつつ `process.cwd()` は変更しないため、フラグで渡された相対パスは引き続き呼び出し元の作業ディレクトリ基準で解決されます。
+3. `process.cwd()` から親ディレクトリ方向へ最も近い `package.json` を探索します。
 
-### 失敗と検証
+見つかった `package.json` の `nocobase` フィールドにより、実行環境は次の 3 種へ分類されます。
 
-後片付けは、初期化が途中までしか行われていない場合や、繰り返し呼び出された場合にも耐える必要があります。ホストが終了が完了したかどうかを判断できるよう、後片付けの失敗は握りつぶさずに報告してください。通常の起動、依存関係がない場合、初期化の失敗、作業中の終了を検証します。
-
-`ready()` は内部の準備ができたことを表します。リスナー、プロキシ、データベースが使えるかどうかは、それぞれのヘルスチェックで確認する必要があります。完全な ServiceProvider の例は [サービスコンテナ、トークン、DI](dependency-injection.md) を参照してください。
-
-## プラグインの読み込みと拡張
-
-プラグインは公開の入口で提供内容を宣言し、対象のアプリが明示的に組み立てます。依存関係のインストール、実行時の登録、業務への組み込みは、それぞれ別のステップです。
-
-### ランタイムごとに独立した登録
-
-| ランタイム | プラグインの入口 | アプリの入口 |
+| マニフェストの目印 | 位置種別（`AppLocationKind`） | 読み込まれるコマンド範囲 |
 | --- | --- | --- |
-| クライアント | `package/client` | `client/plugins.ts` |
-| サーバー | `package/server` | `server/plugins.ts` |
-| CLI | `package/cli` | `cli/plugins.ts` |
+| `nocobase.buildTarget` が存在 | `deployment`（ビルド済み `dist/`） | 実行時トピック（`backup`、`collections`、`config`、`db`、`info`、`locales`、`openapi`、`secrets`、`app`、プラグインの `commands`）のみ登録し、開発専用トピックおよびプラグインの `devCommands` / `devRootCommand` を除外 |
+| `nocobase.templateKind` が存在 | `source`（ソースワークスペース） | 実行時トピックに加え、開発専用トピック（`authorization`、`build`、`cli`、`dev`、`dist`、`package`、`plugin`、`screenshot`、`skills`、`start`）とプラグイン開発コマンドを登録 |
+| いずれも存在しない | `none`（アプリ外ディレクトリ） | アプリ前提のトピックを除外し、`commands` や対象パスをフラグで受け取るコマンドのみ利用可能 |
 
-入口は任意です。スキルだけのパッケージには入口がないこともあります。クライアントで登録してもサーバーの入口は有効にならず、サーバーで登録してもページのコンポーネントはインストールされません。
+### AppCommand.withApp() による遅延初期化
 
-### 宣言を解決する
+コマンド探索、`--help`、`commands` 実行時にはサーバー `Application` の生成も DB やネットワーク接続も行われません。コマンドモジュールのトップレベルでは宣言のみを行い、インポート時の I/O 副作用を避ける必要があります。
 
-`defineClientPlugin()`、`defineServerPlugin()`、`defineCliPlugin()` は提供内容を記述します。アプリはファクトリーをインポートし、その結果を各ランタイムの宣言に加えます。続いてランタイムの解決が、適切な段階でサービスの登録、ルートの組み立て、リソースの読み込み、React の Provider のマウントを行います。
+`AppCommand` を継承したコマンドは次の 2 つの境界でアプリへアクセスします。
 
-インポート時に業務データを照会したり、タスクを始めたり、接続を開いたりすべきではありません。プラグインのオプションは、固定の組み立ての設定を記述するものです。デプロイの認証情報はサーバーの設定に置き、クライアントのプラグインのオプションには絶対に入れないでください。
+- `this.rootDir`：特定済みアプリルートを同期かつ無コストで取得します。
+- `this.withApp(async ({ app, env }) => ...)`：スタンドアロンランタイムを遅延読み込みして `createApp(runtime)` で `Application` を生成し、コールバック完了後（成功または例外送出のいずれでも）に `app.shutdown()`（`createApp` 途中の失敗で残った `runtime.app` を含む）と `runtime.scope.destroy()` を確実に実行します。
 
-### 依存関係と拡張の境界
+`withApp()` が渡す `Application` は**生成済みだが未起動**の状態です。
 
-ほかのプラグインが公開の入口から利用できるよう、サービスのインターフェースとトークンをエクスポートします。依存関係がない場合は、別のパッケージの非公開のファイルへの相対インポートを求めるのではなく、組み立てや起動の段階ではっきりと失敗すべきです。
+- 設定参照や軽量サービスの解決だけで済むコマンドは `app.registerProviders()` のみを呼び出し、マイグレーション済み DB から設定を読む場合も `app.attachConfigStore()` のみで対応します。
+- 完全なライフサイクルやバックグラウンドサービスが必須のコマンドに限り `await app.start()` を実行します。
+- コールバック完了後のクリーンアップで失敗した場合は `onCleanupFailure` を経由して警告として報告され、すでに成功した処理結果を失敗へ書き換えたり元の業務エラーを隠蔽したりしません。
 
-クライアントのルートのコンポーネントの上書きは、プラグインが所有するパスと、身元やアクセスのメタデータを保ったまま、ページのローダーを置き換えます。独立して配布される Registry のアセットは編集可能な UI のソースを提供するもので、実行時のプラグインは登録しません。
+コマンド実装の詳細は[アプリコマンド開発](../app/cli/app-commands.md)、[CLI 拡張](../plugins/extensions/cli.md)、[CLI リファレンス](../reference/cli.md)を参照してください。
 
-### 組み込みを検証する
+## 失敗ロールバック、スコープ破棄、およびグレースフルシャットダウン
 
-実際のランタイムでの登録、データベースのリソースの実行、ルートへのアクセス、ビルドしたアプリの動作を確認します。`plugin inspect` は静的な宣言を読み取るだけで、業務機能を確認するものではありません。登録のスナップショットは宣言されたプラグインを示すもので、実際に使われているすべての機能を示すわけではありません。
+起動途中でエラーが発生した場合やホストが停止を要求した場合、NocoBase 3 はプロバイダーレジストリ、ホストスコープ、`Application` の 3 層で連携して確保済みリソースを逆順に解放します。
 
-[プラグイン管理](../plugins/delivery/build-and-publish.md) と [コンポーネントとトークン](../plugins/extensions/client.md) を参照してください。
+### ServiceProviderRegistry.shutdownAfterFailure による自動ロールバック
 
-## React の Provider
+`bootAll()`（`first` プロバイダー、`afterFirst` コールバック、残りのプロバイダーのいずれか）、`startAll()`、または `readyAll()` で例外が発生した場合、`ServiceProviderRegistry` は次のロールバックを実行します。
 
-React の Provider は、フォーム、テーマ、共有の操作の状態など、ページのツリーのコンテキストを提供します。`children` を受け取る React コンポーネントで、アプリのサービスを登録する ServiceProvider とは役割が異なります。
+1. 失敗したプロバイダーとレジストリ自身のフェーズを `failed` に遷移させます。
+2. 即座に `shutdownAfterFailure(startupError)` から `shutdown()` を呼び出します。
+3. `shutdown()` はプロバイダーを**登録の逆順**に走査し、未初期化の `new` または解放済みの `shutdown` をスキップして、初期化へ入ったプロバイダーのみをシャットダウンします。
+4. ロールバックが正常終了すれば元の `startupError` を再送出し、ロールバック自体でもエラーが起きた場合は `[startupError, shutdownError]` を束ねた `AggregateError` を送出します。
 
-### Provider を宣言する
+クライアント側の `ClientApplication.startApplication()` も `registerAll()` や `createRenderConfig()` を含む起動処理全体を同様に `shutdownAfterFailure()` で保護しており、起動と停止の両方が失敗した場合は `AggregateError` を返します。
 
-このモジュールをアプリの集約の入口に置くか、プラグインの `reactProviders` で提供します。
+### AppScopeLifecycle とホストスコープ破棄
 
-```tsx
-import { createContext, useState, type PropsWithChildren } from 'react';
-import { defineClientReactProviders } from '@nocobase/app-client/plugins';
+サーバーホスト側のキャンセル通知とリソース破棄は `AppScopeLifecycle` が担います。`destroy()` は `onceAsync` で重複排除されており、次の順序で進行します。
 
-export const CompactContext = createContext({
-  compact: false,
-  setCompact: (_value: boolean) => {},
-});
-
-function CompactProvider({ children }: PropsWithChildren) {
-  const [compact, setCompact] = useState(false);
-  return <CompactContext.Provider value={{ compact, setCompact }}>
-    {children}
-  </CompactContext.Provider>;
-}
-
-export default defineClientReactProviders([
-  { name: 'orders.compact', layer: 'extension', component: CompactProvider },
-]);
+```text
+scope.destroy()
+  1. abortController.abort(abortReason)      scope.signal 経由で全タスクへキャンセルを通知
+  2. onBeforeDestroy ハンドラー（登録正順）    エラーを収集し、途中で後続を打ち切らない
+  3. registerDisposer 破棄関数（登録逆順）     各ディスポーザーは onceAsync で重複排除しリソース名付きで記録
+  4. エラー送出：1 件ならそのまま、複数件なら AggregateError を送出
 ```
 
-この例の設定はこの React のツリーの中にだけあり、再読み込みでリセットされます。保存が必要な場合は、ブラウザーのストレージや API を別に追加します。
+`destroy()` 開始後に `onBeforeDestroy()` や `registerDisposer()` を呼ぶと即座に例外が発生します。`startApplicationInScope(scope, app)` は `app.start()` より前に `app.shutdown()` を `'application'` ディスポーザーとして登録するため、起動途中の中断や失敗でもホストのスコープ破棄時に確実にシャットダウンが走ります。
 
-### 順序とマウント
+### Application.shutdown() とリソース所有権の原則
 
-ランタイムは、`layer` と明示的な `before` / `after` の制約で、Provider を外側から内側へ並べます。別のコンテキストが実際に必要な場合は、固定の、衝突しない名前を使って順序を宣言します。
+サーバーの `Application.shutdown()` は `shutdownPromise` によりべき等に設計されており、次の 3 段階で終了します。
 
-宣言を解決しても、コンポーネントは実行されません。Provider は、起動後にホストが `AppClientRoot` をレンダリングするときにマウントされます。エフェクトは購読を片付け、React の開発時の再マウントのチェックに耐える必要があります。
+1. `await this.startPromise?.catch(() => undefined)`：実行中の起動処理が収束するのを待ち、起動と停止の競合を防ぎます。
+2. `await this.providerRegistry.shutdown()`：初期化済みプロバイダーを登録逆順に終了します。複数エラーが発生した場合は `AggregateError` に集約されます。
+3. `finally` ブロックで `this.releaseStorage`（共有ストレージロック）を無条件に解放し、プロバイダー終了失敗時にもロックを残しません。
 
-### サービスとの連携
+`ServiceProvider.shutdown()` の実装では次の 3 つの所有権原則を守ってください。
 
-アプリのサービスの登録とライフサイクルは ServiceProvider が担います。React の Provider はそれらのサービスを解決し、購読した状態をコンポーネント向けに合わせられます。レンダリング中に共有の接続を作成したり、`useService()` がオブジェクトの変化を購読すると考えたりしないでください。
+- **シャットダウン中の新規生成を防ぐため `resolveIfCreated()` を使う**：遅延 `singleton` は起動失敗前に未生成の可能性があります。解放時は `resolve()` ではなく `this.app.container.resolveIfCreated(token)` で取得してください。
+- **自身が所有するリソースのみを閉じる**：自分のプロバイダーが作成した購読、タイマー、コンシューマーループ、専用接続のみを解放します。コンテナから取得した `DatabaseManager` やロガーなどの共有ホストサービスを閉じてはいけません。
+- **部分初期化を許容し、エラーを握りつぶさない**：未初期化フィールドを安全に扱いながら、実際の解放失敗は例外として上位へ伝え、レジストリとホストが終了状態を正しく判断できるようにします。
 
-コンテキストが使えること、更新後に再レンダリングされること、アンマウント時に後片付けされることをテストします。切り離されたページのツリーを作るのではなく、既存の集約の入口を拡張してください。
+## 関連ドキュメント
 
-続けて [サービスコンテナ、トークン、DI](dependency-injection.md) と [コンポーネントとトークン](../plugins/extensions/client.md) を読んでください。
-
-## インターフェースと実装
-
-- [クライアントのランタイム、プラグイン組み立て、React の Provider の取り決め](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-client/README.md)
-- [既定のクライアントランタイム宣言](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/templates/app-template-default/client/runtime.ts)
-- [サーバーの Application とライフサイクル](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-server/src/application/index.ts)
-- [既定のサーバーランタイム宣言](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/templates/app-template-default/server/runtime.ts)
-- [サーバーのプラグインの取り決め](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-server/src/plugins/index.ts)
-- [CLI ランタイムと提供内容](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-cli/README.md)
-- [Provider のレジストリー](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/libs/service-provider/src/registry.ts)
+- コンテナ状態機械、トークン同一性、プロバイダー規約：[依存性注入コンテナ](dependency-injection.md)
+- 3 ランタイムのプラグイン宣言と組み立て：[プラグイン組み立ての仕組み](plugin-assembly.md)
+- 5 層設定マージ、ストア接続、ライブ更新：[設定読み込みの仕組み](configuration-loading.md)
+- マルチアプリ分離、ホストスコープ、プロセス管理：[App Host ホスティングアーキテクチャ](app-host.md)
+- コアパッケージ責務と既定テンプレートのプラグイン一覧：[パッケージとプラグインリファレンス](../reference/packages-and-plugins.md)
+- 組み込みサービストークン一覧：[サービストークンリファレンス](../reference/service-tokens.md)
+- サーバー既定設定と環境変数：[設定リファレンス](../reference/configuration.md)

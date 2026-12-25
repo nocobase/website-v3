@@ -1,299 +1,236 @@
 ---
 title: Startup lifecycle
-metaDescription: Understand the NocoBase 3 core packages, client, server, and CLI runtimes, startup lifecycle, plugin loading, and React Provider mounting.
+metaDescription: Deep dive into NocoBase 3's server, client, and CLI startup sequences, phase barriers, route assembly, failure rollback, and graceful shutdown.
 ---
 
-This section explains mechanisms shared by applications and plugins, along with the responsibilities, usage, and runtime boundaries of core `@nocobase/*` packages. Start with [Developing apps](../index.md) or [Developing plugins](../plugins/start/when-to-write.md) for implementation workflows, and return here for the underlying mechanisms.
+NocoBase 3 separates an application into three runtimes: Server, Client, and CLI. All three coordinate service registration, asynchronous initialization, background consumers, and reverse-order teardown through explicit phase barriers. This page describes the exact startup sequences, failure rollback paths, scope disposal, and host boundaries verified against runtime source code.
 
-## Architecture and core packages
+## Three runtimes at a glance
 
-An application assembles the client, server, and CLI runtimes. Plugins contribute through public entries. Both use the same service contracts, with different registration locations.
+Each runtime enforces clear process or browser boundaries while sharing a common service container and provider lifecycle model:
 
-| Question | Reading |
-| --- | --- |
-| How do applications start, plugins load, and React contexts join the page tree? | This page (client, server, CLI, lifecycle, plugins, and React Providers) |
-| How are business services registered, shared, and released? | [Service container, tokens, and DI](dependency-injection.md) |
-| How are HTTP APIs declared and called? | [HTTP routes, middleware, repository routes, and API Client](../reference/http-api.md) |
-| How do database connections, models, queries, and migrations work? | [Database engine and query syntax](../app/database/repositories.md) |
+| Runtime | Core package and entrypoint | Host environment | Startup mode and responsibilities |
+| --- | --- | --- | --- |
+| Server | `@nocobase/app-server` (`Application`) | Node.js process | Validates configuration, acquires the storage lock, boots the database first, attaches the config store, registers routes, and starts background services |
+| Client | `@nocobase/app-client` (`ClientApplication`) | Browser page | Parses injected HTML config and client extensions, starts browser services, freezes render configuration, and mounts the React root |
+| CLI | `@nocobase/app-cli` (`AppCommand`) | Terminal process | Detects the app root, assembles the command tree, and lazily constructs a server `Application` only when a command calls `withApp()` |
 
-Containers and dependency injection apply on both sides. The browser and server have separate containers, instances, and lifecycles. Sharing a Token definition does not share an in-memory object across them; cross-runtime calls still use APIs.
+Both Server and Client build on `ServiceContainer` and `ServiceProviderRegistry` from `@nocobase/service-provider`, while maintaining strict process and browser isolation: each runtime owns its own container, instances, and lifecycle. Sharing types or token definitions never shares in-memory objects across processes or over the network.
 
-### Core packages
+For adjacent framework mechanisms, see [Dependency injection container](dependency-injection.md), [Plugin assembly](plugin-assembly.md), [Configuration loading](configuration-loading.md), and [App Host architecture](app-host.md).
 
-Each topic in this section explains a package mechanism and its host integration:
+## Server startup and phase order
 
-| Package | Responsibility | Reading |
-| --- | --- | --- |
-| `@nocobase/service-provider` | Containers, Tokens, dependency injection, and Provider lifecycle | [Service container, tokens, and DI](dependency-injection.md) |
-| `@nocobase/db` | Connections, models, queries, transactions, and schema evolution | [Database engine and query syntax](../app/database/repositories.md) |
-| `@nocobase/caching` | Namespaced caches, counters, and Bloom filters | [Caching, storage drives, logging, and IDs](../reference/service-tokens.md) |
-| `@nocobase/drive` | File operations and storage drivers | [Caching, storage drives, logging, and IDs](../reference/service-tokens.md) |
-| `@nocobase/jobs` | Background execution and recurring schedules | [Background jobs, message queues, and workers](../app/server/jobs.md) |
-| `@nocobase/queue` | Job queuing, delays, priorities, and rate limits | [Background jobs, message queues, and workers](../app/server/jobs.md) |
-| `@nocobase/message-broker` | Events published after commit, independent subscriptions, and messages with external systems | [Background jobs, message queues, and workers](../app/server/jobs.md) |
-| `@nocobase/realtime` | Realtime topics, publication, and subscriptions | [Realtime messaging and WebSocket](../app/server/realtime.md) |
-| `@nocobase/logging` | Structured logs, outputs, and rotation | [Caching, storage drives, logging, and IDs](../reference/service-tokens.md) |
-| `@nocobase/snowflake` | IDs based on time, workers, and sequences | [Caching, storage drives, logging, and IDs](../reference/service-tokens.md) |
+The server runtime separates runtime assembly, internal application startup, and network listening so the same `Application` instance runs in standalone processes, embedded hosts, CLI commands, and portless tests.
 
-Database coverage covers connections and dialects, modeling, reads and writes, relations, transactions, migrations, and seeds. For application files, see [Migrations and seeds](../app/database/migrations.md); for plugin resource declarations, see [Database resources and migrations](../plugins/extensions/database.md).
+### Runtime assembly and built-in providers
 
-### Using packages in applications and plugins
-
-The base package defines the capability; the application runtime integrates configuration and instances into the host. Most server services are resolved from `app.container` through public Tokens. The database Token comes from `@nocobase/db`; host Tokens for caching, storage, jobs, and other services come from the corresponding `@nocobase/app-server/*` entries.
-
-Applications and plugins should reuse host instances. Business services can accept constructor dependencies, with Providers resolving and assembling them. Plugins manage the executors, subscriptions, and topics they register; the host closes shared instances such as database connections and queue services. Each guide describes resource ownership. See [Service container, tokens, and DI](dependency-injection.md) for registration locations.
-
-Standalone scripts and tests may create their own instances and then own configuration, startup, and cleanup. Examples labeled standalone demonstrate that lifecycle; do not create them per request.
-
-### Relationship to plugin features
-
-The storage package provides disks and file operations; the file plugin adds records, uploads, and authorized access. Jobs provides execution and scheduling; the scheduler plugin adds management pages and execution records. Realtime delivers changes; notification plugins can provide persistent notifications and personal inboxes.
-
-For integrating existing features, read [Plugin management](../plugins/delivery/build-and-publish.md). For implementing lower-level behavior, use this section. Public entries and parameter indexes are in [API and HTTP conventions](../reference/http-api.md).
-
-## Client runtime
-
-The client runtime composes configuration, services, plugins, routes, and React extensions into a browser application. Apps and plugins contribute to the same runtime; the application decides the final layout and components.
-
-### Assembly and rendering
+Server applications move from declarative runtime files to startup along this pipeline:
 
 ```text
-client/runtime.ts
-  → resolveAppRuntime()
-  → ClientApplication
+server/runtime.ts (defineAppRuntime)
+  → resolveAppRuntime(appRuntime, scope)
+  → createAppFromRuntime(runtime) / createApp(runtime)
+  → startApplicationInScope(scope, app)
   → app.start()
-  → AppClientRoot
-  → React Providers + routes
 ```
 
-`client/runtime.ts` collects application contributions and plugins from `client/plugins.ts`. `resolveAppRuntime()` resolves declarations and public HTML configuration. `ClientApplication` owns configuration, its service container, and lifecycle. The host renders `AppClientRoot` after `app.start()` succeeds.
+1. `server/runtime.ts` calls `defineAppRuntime()` to declare configuration factories, default sections, server plugins, application `ServiceProvider` classes, routes, `apiRouteOverrides`, and server locales.
+2. `resolveAppRuntime()` resolves paths, environment variables, deployment files, server plugins, and section rules into an `AppRuntimeContext`.
+3. `createAppFromRuntime()` instantiates `Application` (forwarding `config`, `mode`, `nodeEnv`, `strictStartup`, `paths`, `configurationFile`, `runtimeLogging`, `managedConfig`, and `consoleLogStream`, and binding `restartOrchestratorToken` when provided on `scope`). The application's `createApp(runtime)` then registers framework providers, HTTP middleware, built-in routes, and `app.addRuntimeContributions(runtime)`.
+4. `startApplicationInScope(scope, app)` registers `app.shutdown()` (deduplicated via `onceAsync`) on the host `scope` before awaiting `app.start()`.
 
-Statically import declarations required at startup. Lazily load page components, large SDKs, and locale messages. Declaration modules should not open connections or access the DOM at import time.
+Before application code adds any framework or domain providers, the `Application` constructor automatically adds these built-in providers to `ServiceProviderRegistry`:
 
-### Application resources
+| Built-in provider | Registration condition | Responsibility |
+| --- | --- | --- |
+| `MailSenderFactoryProvider` | Always registered | Registers the mail sender factory service |
+| `ConfigStoreProvider` | Always registered | Manages the runtime configuration store registry and active store resolution |
+| `ConfigNotifierProvider` | Always registered | Manages cross-instance configuration change notifier adapters |
+| `ConfigCapabilityProvider` | Always registered | Attaches error mapping and restart orchestration capabilities to `app.config` |
+| `RouterProvider` | Always registered | Binds the root Hono router (`routerToken`) into the container |
+| `RealtimeProvider` | Default WebSocket only | Registered when no custom `options.websocket` factory is passed, providing the default realtime service |
 
-| Resource | Responsibility |
-| --- | --- |
-| `app.config` | Merged public browser configuration |
-| `app.services` / `app.container` | Application service resolution and registration |
-| `apiClientToken` | HTTP client |
-| `realtimeClientToken` | Realtime connection and topic subscriptions |
-| Route declarations | Paths, loaders, authentication, and access constraints |
-| `reactProviders` | Context wrappers around the page tree |
+### Seven-step execution sequence of startServiceProviders()
 
-These resources belong to one browser application instance. Other windows, servers, and applications have independent containers.
-
-### Extension points
-
-Add pages through `client/routes.ts`, services through client ServiceProviders, and tree context through React Provider declarations. When the template already wires these aggregation files into the runtime, update the relevant file rather than rebuilding startup.
-
-`AppClientRoot` supplies a browser router. Tests needing their own router can wrap `AppClientProviders` or use the rendering tools in `@nocobase/app-testing/client`; avoid nested BrowserRouters.
-
-### State and disposal
-
-Changing a service value does not automatically rerender React. Use state, Context, or a subscription. On disposal the host unmounts its React root and calls `app.shutdown()` to release Provider-owned resources.
-
-For client service registration and page routing, see [Service container, tokens, and DI](dependency-injection.md) and [Pages, routes, and navigation](../app/client/pages-and-menus.md).
-
-## Server runtime
-
-The server runtime owns configuration, resource paths, service lifecycle, and HTTP/WebSocket integration. Separating the business application from the listening host allows the same application to run in standalone servers, commands, and tests.
-
-### Runtime and application
+The first call to `app.start()` memoizes `startPromise` and runs `startServiceProviders()` in strict seven-step order:
 
 ```text
-server/runtime.ts + server/config/
-  → resolved runtime
-  → createApp(runtime)
-  → Application + ServiceProviders
+1. validateConfig({ storeIndependent })
+     ↓
+2. enterRunningApplication(paths)        [acquire shared storage lock if drive or database exists]
+     ↓
+3. registerProviders()                   [registerAll() + default WebSocket realtime routes]
+     ↓
+4. bootAll({ first: '@nocobase/app-server/database', afterFirst })
+     ├─ first boot: database connects and runs migrations
+     ├─ afterFirst: attachConfigStore() → registerLocales()
+     └─ boot() all remaining registered providers in order
+     ↓
+5. reportConfigWarnings() + reportQueueJobPlugins()
+     ↓
+6. registerRoutes()
+     ├─ mount httpMiddleware on root router
+     ├─ build /api router (requestId → noSniff → apiMiddleware → installApiLimits → apiErrorHandler)
+     ├─ build API routers, apiRouteOverrides, /swagger, and /cli routers; collect forwardedApiRoutes
+     ├─ assertNoDuplicateApiRoutes() → planApiRouteOverrides() → apiNotFoundHandler
+     └─ mount /api before root routes (e.g., SPA /*), then apiDocs.attach()
+     ↓
+7. startAll() → readyAll() → subscriptionIssues() → buildSampleData()
+```
+
+Each step enforces specific invariants and failure rules:
+
+| Step | Action | Key invariants and boundaries |
+| --- | --- | --- |
+| 1. Bootstrap config validation | `validateConfig({ storeIndependent })` | When `attachStore` is present, validates only store-independent rules before storage or providers touch disk; any `error`-level issue throws `AppConfigInvalidError` and blocks startup, while warnings are deferred to step 5 |
+| 2. Storage lock acquisition | `enterRunningApplication(paths)` | Checks `config.raw()` for the presence of `drive` or `database` sections without reading writable values early; when either exists, acquires a shared lock on `.nocobase-backup/application.sqlite` so an active restore rejects startup with `RESTORE_IN_PROGRESS` |
+| 3. Synchronous service registration | `registerProviders()` | Calls `providerRegistry.registerAll()` to bind services synchronously; when using the default WebSocket handler and `routerToken` is registered, calls `registerRealtimeWebSocketRoutes(this.router)`. If `config.attachStore` is absent, runs `registerLocales()` immediately before `bootAll()` |
+| 4. Two-stage provider boot | `bootAll({ first, afterFirst })` | Boots `@nocobase/app-server/database` first to establish connections and apply migrations; then runs `afterFirst` to execute `attachConfigStore()` (attaching the runtime store and running full config validation) followed by `registerLocales()` (registering app and plugin locale loaders and capturing the default language); then boots all remaining providers in registration order |
+| 5. Startup warning reporting | `reportConfigWarnings()` and `reportQueueJobPlugins()` | Logs deferred config warnings from step 1 and emits one deprecation warning per plugin still declaring the removed `queue.jobs` contribution |
+| 6. Route assembly and verification | `registerRoutes()` | Runs after `boot()` and before `start()`. Applies `httpMiddleware` to the root router, builds the unified `/api` router (`requestIdMiddleware`, `noSniffMiddleware`, `apiMiddleware`, `installApiLimits`, fallback `apiErrorHandler`), evaluates route factories and `apiRouteOverrides`, appends OpenAPI (`/swagger`) and CLI (`/cli`) routers when `apiDocsToken` and `cliToken` are present, and gathers `forwardedApiRoutes`. Runs `assertNoDuplicateApiRoutes()` and `planApiRouteOverrides()` before mounting anything, appends `apiNotFoundHandler`, mounts `/api` ahead of root routes (preventing SPA `/*` catch-alls from shadowing unknown API paths), and calls `apiDocs.attach()` |
+| 7. Start, ready, and sample data | `startAll()`, `readyAll()`, `subscriptionIssues()`, `buildSampleData()` | Runs `start()` then `ready()` across all providers, reports live-config sections missing a `subscribe()` listener, and executes registered sample data builders via `sampleDataToken`. Sample data failures are logged and never abort startup; failed builders remain eligible for retry via `nocobase db sample` |
+
+### Request entrypoints and host listening boundary
+
+`Application` exposes `app.fetch` and `app.websocket` as host-neutral entrypoints. Both automatically `await this.start()` before dispatching to `this.router.fetch()` or the WebSocket handler (either a custom `options.websocket` factory or `createDefaultWebSocketHandler()`). Because `start()` memoizes `startPromise`, concurrent early requests await the same startup pass.
+
+`Application` never opens network sockets or binds OS signals. Port listening, TLS termination, WebSocket upgrades, and process lifecycle belong to the host (`server/standalone.ts` via `defineStandaloneServer`, or `@nocobase/app-host`). Consequently, provider `ready()` indicates internal application readiness, not that external network ports are listening. See [HTTP API reference](../reference/http-api.md) for routing details, [App Host architecture](app-host.md) for hosting internals, and [Deployment overview](../../manual/operations/deployment/overview.md) for production health checks.
+
+## Client startup and render boundary
+
+The client runtime parses browser-injected configuration, boots browser services, and freezes render configuration before handing control to React.
+
+### Runtime resolution and ClientApplication phases
+
+Client startup follows this exact sequence:
+
+```text
+client/runtime.ts (defineAppRuntime)
+  → resolveAppRuntime(appRuntime)
+  → createApp(runtime, createRenderConfig)
   → app.start()
-  → HTTP / WebSocket host
+      1. providerRegistry.registerAll()
+      2. providerRegistry.bootAll()
+      3. resolvedRenderConfig = Object.freeze(createRenderConfig(this))
+      4. runtime.validate?.(this)
+      5. providerRegistry.startAll()
+      6. providerRegistry.readyAll()
+  → root.render(<AppClientRoot app={app} />)
 ```
 
-`server/runtime.ts` declares configuration loading, plugins, ServiceProviders, routes, and locales. `createApp(runtime)` in `server/app.ts` assembles the application and framework services. `Application` owns `config`, `paths`, `container`, and request handling.
+1. **Runtime resolution** (`resolveAppRuntime()`): reads the version-1 JSON payload from `<script id="nocobase-runtime-config" type="application/json">` (containing `config` and optional `public`, cached per DOM element), creates `AppClientConfig` and `I18nRuntime`, merges application and plugin `serviceProviders`, `reactProviders`, `routes`, `headerActions`, and `userMenuItems`, and applies `excludedRouteIds` and `routeComponentOverrides`.
+2. **Application creation** (`createApp()` / `ClientApplication`): the `ClientApplication` constructor registers `CoreClientServiceProvider` (`@nocobase/app-client/core`) first, followed by `runtime.serviceProviders`:
+   - `register()`: binds `apiClientToken` (resolving `Accept-Language: i18n.getLocale()` dynamically per request, with optional custom `fetch` injection for in-process tests) and `realtimeClientToken` (resolving `api.realtimeURL` or `${baseURL}/../ws`).
+   - `start()`: calls `applyDocumentLocale()` immediately and subscribes to `languageChanged` on `i18n` to keep document locale synchronized.
+   - `shutdown()`: unsubscribes `languageChanged` and closes the realtime client via `container.resolveIfCreated(realtimeClientToken)?.close()`.
+3. **Startup state machine** (`app.start()`): `ClientApplication` transitions through `created`, `starting`, `started`, `failed`, `shutting-down`, and `shutdown`. Startup runs `registerAll()`, `bootAll()`, freezes `resolvedRenderConfig`, runs optional `runtime.validate?.(this)`, then `startAll()` and `readyAll()`, before entering `started`. Reading `app.renderConfig` before `started` throws immediately. Any error sets state to `failed` and invokes `shutdownAfterFailure()` to roll back.
 
-`app.start()` completes internal startup. The host opens the network listener, so a Provider's `ready()` does not mean the port is reachable. Tests can send requests through the application's `fetch` boundary without a listener.
+### React mount boundary and test routers
 
-### Registering business capabilities
+The browser entrypoint (`client/index.tsx`) awaits `app.start()` before rendering `<AppClientRoot app={app} />`. If startup fails, or if mounting throws after startup, the entrypoint shuts down the started app and renders the startup error boundary.
 
-| Contribution | Entry |
-| --- | --- |
-| Configuration sections | `server/config/` and its aggregation entry |
-| Business services | `server/providers/` or plugin `serviceProviders` |
-| HTTP endpoints | Application route arrays or plugin `routes` |
-| Database resources | `database/<connection>/` or plugin declarations |
-| Plugins | `server/plugins.ts` |
-
-Resolve existing database, logging, and job services from the host container. A plugin should not create another application container or duplicate host services, which would split connections, state, and disposal ownership.
-
-### Requests and shared state
-
-The container normally lives for the process; identity and input belong to each request. Never store a current user in a singleton field. Validate identity at the route boundary, pass necessary inputs to services, and pass transaction connections explicitly.
-
-Use `app.paths` instead of assuming a working directory. Uploaded files and SQLite databases need persistent locations outside replaceable build output.
-
-### Failure and shutdown
-
-Create, check, and release resources in asynchronous lifecycle hooks. Cleanup must tolerate partial initialization and close only owned resources. Host startup policy, health checks, and process supervision should account for internal readiness as well.
-
-For server services and deployment options, see [Service container, tokens, and DI](dependency-injection.md) and [Deployment](../../manual/operations/deployment/overview.md).
-
-## Command-line runtime
-
-`@nocobase/app-cli` combines framework commands, application business commands, and plugin commands into one tree. Application metadata determines whether it loads source or deployment entries.
-
-### Locating the application
-
-The source entry searches upward from the working directory for application `package.json`. `nocobase.templateKind` identifies source; `nocobase.buildTarget` identifies deployment output. `NOCOBASE_APP_ROOT` selects an application without changing the working directory.
-
-A deployment's `dist/cli/index.js` supplies its own location and needs neither a global CLI nor pnpm. Use the entry from the actual release to avoid resolving another project's command version.
-
-```bash
-pnpm nocobase commands --json
-node dist/cli/index.js commands --json
-```
-
-### Business command namespaces
-
-| Source | Declaration | Example |
-| --- | --- | --- |
-| Application | `cli/commands/orders/sync.ts` | `nocobase app orders sync` |
-| Plugin | CLI contributions in `cli/plugins.ts` | `nocobase orders info` |
-| Development tooling | Plugin `devCommands` and hooks | Retained only in source environments |
-
-A plugin topic normally strips the scope and `app-plugin-` prefix. Packages producing the same topic conflict; registration order is not an override mechanism.
-
-### Starting only needed services
-
-Commands extending `AppCommand` can use `withApp()` to create, use, and dispose an application. Configuration reads and migrations usually do not need all background consumers. Call `app.start()` only when business behavior requires the complete lifecycle.
-
-Importing a module should only declare commands. Top-level database connections would make help and discovery commands perform work. Development hooks are collected through the registered CLI; do not invoke internal build scripts around it.
-
-### Output and delivery
-
-Returned command data becomes the JSON envelope's `result`; progress belongs on stderr. Callers check exit codes, `ok`, `status`, and warnings. Rebuild after adding commands to include them in deployment output.
-
-For application-side command authoring and plugin command integration, see [Commands](../app/cli/app-commands.md). Plugin declarations are covered in [CLI extensions](../plugins/extensions/cli.md), and built-in options in [CLI reference](../reference/cli.md). For a standalone HTTP client, see [App CLI client](../app/cli/app-cli.md).
-
-## Application startup and lifecycle
-
-Lifecycle stages separate service declarations, asynchronous initialization, consumer startup, and cleanup. Apps and plugins share this order, making dependency readiness explicit.
-
-### Stage order
+`AppClientRoot` and `AppClientProviders` compose the React tree as follows:
 
 ```text
-Server: validate → register → locales → boot → routes → start → ready
-Client: register → boot → render configuration → validation → start → ready
-Shutdown: reverse Provider order
+AppClientRoot
+  └─ BrowserRouter (basename)
+       └─ AppClientProviders
+            └─ ClientApplicationContext.Provider (value={app})
+                 └─ NavigationGuardProvider
+                      └─ reactProviders (wrapped outer to inner in resolved order)
+                           └─ RoutesQueryClientProvider (fresh QueryClient per mount)
+                                └─ routes / children
 ```
 
-Each stage visits all Providers before the next stage starts. The server also handles template sample-data behavior after readiness; this is separate from a business request's transaction.
+Because `AppClientRoot` mounts its own `BrowserRouter`, tests that supply a custom router (such as `MemoryRouter`) should render `<AppClientProviders>` under that router to avoid nested `BrowserRouter` instances. See [Pages and menus](../app/client/pages-and-menus.md) for route composition and [Testing and verification](../plugins/delivery/testing.md) for client test utilities.
 
-| Hook | Appropriate work |
-| --- | --- |
-| `register()` | Bind instances or lazy synchronous factories |
-| `boot()` | Resolve dependencies, prepare asynchronously, register handlers |
-| `start()` | Begin listeners, subscriptions, or consumers |
-| `ready()` | Finish internal preparation after all Providers start |
-| `shutdown()` | Stop and await owned resources |
+## CLI runtime and lazy startup
 
-Server route factories run after `boot()` and before `start()`. They can resolve services but cannot assume consumers are running. The browser host renders React only after successful application startup.
+`@nocobase/app-cli` assembles built-in, application, and plugin commands into a single tree, tailoring available topics to the execution location and deferring server initialization until a command explicitly requests it.
 
-### Dependencies and ownership
+### Application root detection and environment split
 
-Register factories first and resolve dependencies at the appropriate stage. Express required startup ordering in the aggregation entry rather than relying on incidental filenames.
+`runAppCli()` locates the target application in priority order:
 
-Use `resolveIfCreated()` during cleanup so shutdown does not create a service for the first time. Owners close shared resources such as databases; consumers release only their own subscriptions, handlers, and handles.
+1. Explicit `options.root`: a built `dist/cli/index.js` entrypoint passes its own directory, enabling self-located execution without a global CLI or `pnpm`.
+2. `NOCOBASE_APP_ROOT`: explicitly names the application root without changing `process.cwd()`, so relative paths passed as flags still resolve against the caller's working directory.
+3. Upward directory walk from `process.cwd()` to the nearest `package.json`.
 
-### Failure and verification
+Based on the `nocobase` field in that `package.json`, the CLI classifies the location into three kinds:
 
-Cleanup must tolerate partial initialization and repeated calls. Report cleanup failures instead of swallowing them, so the host can determine whether shutdown completed. Verify normal startup, missing dependencies, initialization failure, and shutdown while work is active.
-
-`ready()` describes internal readiness. Listener, proxy, and database availability still need their respective health checks. See the complete ServiceProvider example in [Service container, tokens, and DI](dependency-injection.md).
-
-## Plugin loading and extensions
-
-Plugins declare contributions through public entries and are explicitly assembled by the target application. Dependency installation, runtime registration, and business integration are separate steps.
-
-### Independent runtime registration
-
-| Runtime | Plugin entry | App entry |
+| Manifest marker | Location kind (`AppLocationKind`) | Available command tree |
 | --- | --- | --- |
-| Client | `package/client` | `client/plugins.ts` |
-| Server | `package/server` | `server/plugins.ts` |
-| CLI | `package/cli` | `cli/plugins.ts` |
+| `nocobase.buildTarget` present | `deployment` (built `dist/` artifact) | Registers runtime topics (`backup`, `collections`, `config`, `db`, `info`, `locales`, `openapi`, `secrets`, `app`, and plugin runtime `commands`); omits all development topics and plugin `devCommands` / `devRootCommand` |
+| `nocobase.templateKind` present | `source` (source workspace) | Registers both runtime topics and source-only development topics (`authorization`, `build`, `cli`, `dev`, `dist`, `package`, `plugin`, `screenshot`, `skills`, `start`) plus plugin development commands |
+| Neither present | `none` (outside an application) | Omits application-scoped topics, keeping only standalone commands or commands that accept an explicit target directory (such as `commands`) |
 
-Entries are optional. A Skills-only package may have none. Client registration does not enable a server entry, and server registration does not install page components.
+### Lazy initialization via AppCommand.withApp()
 
-### Resolving declarations
+Command discovery, `--help`, and `commands` never construct a server `Application`, open database pools, or initiate network calls. Command modules must declare metadata without top-level I/O side effects at import time.
 
-`defineClientPlugin()`, `defineServerPlugin()`, and `defineCliPlugin()` describe contributions. The application imports factories and adds their results to each runtime's declarations. Runtime resolution then registers services, constructs routes, loads resources, or mounts React Providers at the appropriate stage.
+Subclasses of `AppCommand` access the application through two explicit boundaries:
 
-Imports should not query business data, start tasks, or open connections. Plugin options describe stable assembly settings. Deployment credentials belong in server configuration, never client plugin options.
+- `this.rootDir`: synchronously returns the detected application root with zero initialization cost.
+- `this.withApp(async ({ app, env }) => ...)`: lazily loads the standalone runtime, invokes `createApp(runtime)`, runs the callback, and always runs cleanup afterwards: shutting down `app` (including any partially built `runtime.app` if `createApp` threw) and calling `runtime.scope.destroy()`.
 
-### Dependencies and extension boundaries
+`withApp()` delivers a **created, not started** `Application`:
 
-Export service interfaces and tokens for other plugins to consume through public entries. Missing dependencies should fail clearly during composition or startup rather than require relative imports into another package's private files.
+- Commands that only inspect configuration or resolve lightweight services call `app.registerProviders()`, and call `app.attachConfigStore()` when reading from an already migrated database.
+- Call `await app.start()` only when the command genuinely requires the full server lifecycle and background services.
+- Cleanup failures inside `AppCommand.withApp()` are surfaced as warnings through `onCleanupFailure` so they never turn a succeeded operation into a failure or obscure an earlier command error.
 
-Client route component overrides replace page loaders while retaining plugin-owned paths and identity/access metadata. Independently distributed Registry assets provide editable UI source; they do not register runtime plugins.
+See [App commands](../app/cli/app-commands.md), [CLI extensions](../plugins/extensions/cli.md), and [CLI reference](../reference/cli.md) for authoring and flag details.
 
-### Verifying integration
+## Failure rollback, scope disposal, and graceful shutdown
 
-Check actual runtime registration, database resource execution, route access, and the built application's behavior. `plugin inspect` reads static declarations and does not establish business functionality. Registration snapshots identify declared plugins, not every capability actually used.
+When startup fails partway through or a host initiates shutdown, NocoBase 3 coordinates cleanup across the provider registry, the host lifecycle scope, and the `Application` instance so allocated resources unwind in reverse order.
 
-See [Plugin management](../plugins/delivery/build-and-publish.md) and [Components and tokens](../plugins/extensions/client.md).
+### Automatic rollback via ServiceProviderRegistry.shutdownAfterFailure
 
-## React Providers
+Whenever a provider fails inside `bootAll()` (including the `first` provider, `afterFirst`, or remaining providers), `startAll()`, or `readyAll()`:
 
-A React Provider supplies page-tree context such as forms, themes, or shared interaction state. It is a React component receiving `children`, with a different role from a ServiceProvider that registers application services.
+1. The registry marks the failing provider and its own phase as `failed`.
+2. It immediately calls `shutdownAfterFailure(startupError)`, which invokes `shutdown()`.
+3. `shutdown()` iterates providers in **reverse registration order**, skipping entries still in `new` (never initialized) or already in `shutdown`, so only providers that entered initialization are torn down.
+4. If rollback succeeds, the original `startupError` is rethrown. If rollback also throws, `shutdownAfterFailure` throws an `AggregateError` containing `[startupError, shutdownError]`.
 
-### Declaring a Provider
+On the client side, `ClientApplication.startApplication()` wraps the entire startup path (including `registerAll()` and `createRenderConfig()`) in the same `shutdownAfterFailure()` rollback behavior, producing an `AggregateError` if both startup and shutdown fail.
 
-Place this module in the application's aggregation entry or contribute it through a plugin's `reactProviders`:
+### AppScopeLifecycle and host scope destruction
 
-```tsx
-import { createContext, useState, type PropsWithChildren } from 'react';
-import { defineClientReactProviders } from '@nocobase/app-client/plugins';
+Host-level cancellation and disposal are owned by `AppScopeLifecycle`. Its `destroy()` method is deduplicated via `onceAsync` and executes in strict order:
 
-export const CompactContext = createContext({
-  compact: false,
-  setCompact: (_value: boolean) => {},
-});
-
-function CompactProvider({ children }: PropsWithChildren) {
-  const [compact, setCompact] = useState(false);
-  return <CompactContext.Provider value={{ compact, setCompact }}>
-    {children}
-  </CompactContext.Provider>;
-}
-
-export default defineClientReactProviders([
-  { name: 'orders.compact', layer: 'extension', component: CompactProvider },
-]);
+```text
+scope.destroy()
+  1. abortController.abort(abortReason)      signals cancellation via scope.signal
+  2. onBeforeDestroy handlers (forward order) collects errors without short-circuiting
+  3. registerDisposer entries (reverse order) each wrapped in onceAsync, errors tagged by resource name
+  4. error reporting: rethrows single error or AggregateError for multiple failures
 ```
 
-The example preference lives only in this React tree and resets on reload. Add browser storage or an API separately when persistence is needed.
+Once `destroy()` begins, further calls to `onBeforeDestroy()` or `registerDisposer()` throw immediately. Because `startApplicationInScope(scope, app)` registers `app.shutdown()` under the `'application'` disposer before awaiting `app.start()`, even an interrupted or failing startup is cleanly torn down when the host destroys the scope.
 
-### Ordering and mounting
+### Application.shutdown() and resource ownership rules
 
-The runtime orders Providers outer-to-inner by `layer` and explicit `before` / `after` constraints. Declare ordering when another context is actually required, using stable, non-conflicting names.
+Server `Application.shutdown()` is idempotent via `shutdownPromise` and executes three steps:
 
-Resolving declarations does not execute components. Providers mount when the host renders `AppClientRoot` after startup. Effects must clean up subscriptions and tolerate React development remount checks.
+1. `await this.startPromise?.catch(() => undefined)`: waits for any in-flight startup to settle so shutdown never races startup.
+2. `await this.providerRegistry.shutdown()`: shuts down initialized providers in reverse registration order, collecting multiple failures into an `AggregateError`.
+3. Releases `this.releaseStorage` (the shared storage lock) inside a `finally` block so the lock is never leaked even when provider teardown fails.
 
-### Working with services
+When implementing `ServiceProvider.shutdown()`, follow three ownership rules:
 
-ServiceProviders own application service registration and lifecycle. React Providers can resolve those services and adapt their subscribed state for components. Do not create shared connections during render or assume `useService()` subscribes to object changes.
+- **Use `resolveIfCreated()` to avoid instantiating during shutdown**: a lazy `singleton` may never have been resolved before an early failure. Inspect it with `this.app.container.resolveIfCreated(token)` instead of calling `resolve()` during cleanup.
+- **Close only resources you own**: stop subscriptions, timers, worker loops, or private connections created by your provider. Never close shared host services such as `DatabaseManager` or logging obtained from the container; their owning providers release them in reverse order.
+- **Tolerate partial initialization without swallowing errors**: guard against fields that were never initialized, but let real teardown errors propagate so the registry and host can report shutdown health accurately.
 
-Test context availability, rerendering after updates, and unmount cleanup. Extend the existing aggregation entry rather than creating a disconnected page tree.
+## Related documentation
 
-Continue with [Service container, tokens, and DI](dependency-injection.md) and [Components and tokens](../plugins/extensions/client.md).
-
-## Interfaces and implementation
-
-- [Client runtime, plugin composition, and React Provider contract](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-client/README.md)
-- [Default client runtime declaration](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/templates/app-template-default/client/runtime.ts)
-- [Server Application and lifecycle](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-server/src/application/index.ts)
-- [Default server runtime declaration](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/templates/app-template-default/server/runtime.ts)
-- [Server plugin contracts](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-server/src/plugins/index.ts)
-- [CLI runtime and contributions](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/app/app-cli/README.md)
-- [Provider registry](https://github.com/nocobase/nocobase/blob/015404ecd0dbed33cc46831f73907329c577d375/packages/libs/service-provider/src/registry.ts)
+- Container state machine, token identity, and provider contracts: [Dependency injection container](dependency-injection.md)
+- Three-runtime plugin declarations and composition: [Plugin assembly](plugin-assembly.md)
+- Five-layer configuration merge, store attachment, and live reload: [Configuration loading](configuration-loading.md)
+- Multi-app isolation, host scopes, and process management: [App Host architecture](app-host.md)
+- Core package boundaries and default template plugins: [Packages and plugins reference](../reference/packages-and-plugins.md)
+- Built-in framework service tokens: [Service tokens reference](../reference/service-tokens.md)
+- Default server configuration sections and environment variables: [Configuration reference](../reference/configuration.md)

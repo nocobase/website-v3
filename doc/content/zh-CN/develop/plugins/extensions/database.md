@@ -1,71 +1,59 @@
 ---
 title: 数据库扩展
-description: 为插件声明迁移和 Seed 目录，接入应用默认连接，并验证资源构建、安装和升级。
+metaDescription: 通过 defineServerPlugin 为 NocoBase 3 插件声明默认连接与命名连接迁移和 Seed，掌握跨插件全局排序与不可变约束、describeMigration 测试、Repository 暴露及 nocobase-db-manifests 交付边界。
 ---
 
-插件通过 Server 声明提供迁移和 Seed，由安装它的应用统一执行。下面以 `notice-data` 插件的公告分类字典为例；建模、Context 和执行规则与应用共用，详细用法见[数据表与字段](../../app/database/repositories.md)、[数据库迁移](../../app/database/repositories.md)和[初始数据](../../app/database/repositories.md)。
+插件通过 `defineServerPlugin({ baseDir, database })` 向宿主应用贡献数据库迁移（Migration）与初始数据（Seed），由宿主在启动或 `pnpm nocobase db apply` 时统一执行。建表 API、查询语法与迁移基础见[数据表与字段](../../app/database/collections.md)、[数据库迁移](../../app/database/migrations.md)、[初始数据与示例数据](../../app/database/seeds.md)和[数据仓储](../../app/database/repositories.md)；本页聚焦**插件独有的声明、多连接、校验清单与升级卸载边界**。
 
-## 创建数据库资源目录
+## 通过 `defineServerPlugin` 声明数据库资源
 
-新建插件时，在 App 根目录选择数据库能力：
+### 默认连接与命名多连接（`connections`）
 
-```bash
-pnpm create @nocobase/plugin@beta notice-data --with database
-```
-
-已有插件直接补齐目录与声明，不必重新创建。以下插件文件路径相对于 `packages/app-plugin-notice-data/`：
-
-```text
-server/
-├── index.ts
-└── plugin.ts
-database/
-├── migrations/
-│   └── 202611040020_notice_data_create_categories.ts
-└── seeds/
-    └── 202611040020_notice_data_default_categories.ts
-```
-
-插件目录没有 `main/` 这一层。创建工具生成的 `.ts.example` 是不会执行的草稿，按需求编写真正的 `.ts` 文件；没有初始数据时可省略 Seed 声明。
-
-## 声明资源路径与连接归属
-
-在 `server/plugin.ts` 中声明资源，已有插件保留其他贡献：
+新建插件时传入 `--with database` 会生成 `database/migrations/`、`database/seeds/`（`.ts.example` 草稿，完善后去掉 `.example` 后缀才会执行）及校验清单构建脚本。插件目录不包含 `main/` 层级，在 `server/plugin.ts` 中通过 `database` 声明：
 
 ```ts
+// server/plugin.ts
 import path from 'node:path';
-import { defineServerPlugin, type AppServerPlugin } from '@nocobase/app-server/plugins';
+import {
+  defineServerPlugin,
+  type AppServerPlugin,
+} from '@nocobase/app-server/plugins';
 
 const plugin: AppServerPlugin = defineServerPlugin({
   packageName: '@nocobase/app-plugin-notice-data',
   baseDir: path.resolve(import.meta.dirname, '..'),
   database: {
+    // 顶层 migrations / seeds 贡献到应用的默认连接（database.default，不保证名为 main）
     migrations: './database/migrations',
     seeds: './database/seeds',
+    // 如需针对宿主的特定命名连接提供任务，按连接名配置 connections
+    // connections: { analytics: { migrations: './database/analytics/migrations' } },
   },
 });
 
 export default plugin;
 ```
 
-`server/index.ts` 对外导出入口：
+- 顶层 `migrations` / `seeds` 始终汇入宿主 `database.default` 指向的默认连接；没有初始数据时可省略 `seeds`。
+- 若插件面向宿主约定的命名连接，可通过 `database.connections` 按连接名声明（空对象条目默认指向 `database/<connection>/{migrations,seeds}`）。
+
+### `baseDir` 源码态与编译态解析
+
+`baseDir` 必须是绝对路径，资源路径必须以 `./` 开头且不可向上级目录跳转：
+- 源码态运行 `server/plugin.ts` 时，`baseDir` 指向插件根目录，解析到 `database/migrations/` 与 `database/seeds/`；
+- 编译态运行 `dist/server/plugin.js` 时，`baseDir` 指向 `dist/`，解析到 `dist/database/migrations/` 与 `dist/database/seeds/`，运行时**不会**在两份副本之间自动回退。
+
+目录存在、声明配置、应用注册（`server/plugins.ts`）与执行任务（`db apply`）是四个独立环节；注册插件也不会自动开放 CRUD 接口或添加菜单。
+
+## 编写不可变迁移与确定性 Seed
+
+### 跨插件命名排序与不可变约束
 
 ```ts
-export { default } from './plugin.js';
-```
+// database/migrations/202611040020_notice_data_create_categories.ts
+import { defineMigration, type MigrationDefinition } from '@nocobase/db';
 
-`baseDir` 必须是绝对路径，资源路径以 `./` 开头且不能向父目录跳转。上例在源码中解析到插件根目录，在 `dist/server/plugin.js` 中解析到 `dist/`。因此编译后也必须包含相应数据库目录。
-
-插件声明的迁移和 Seed 仅贡献到应用的默认连接，即 `database.default` 指定的连接，不保证名称是 `main`。插件声明没有选择另一个连接的选项，也不创建自己的数据库。目录存在、资源声明、应用注册和任务执行是不同环节。
-
-## 编写迁移与初始数据
-
-在 `database/migrations/202611040020_notice_data_create_categories.ts` 创建字典：
-
-```ts
-import { defineMigration } from '@nocobase/db';
-
-export default defineMigration({
+const migration: MigrationDefinition = defineMigration({
   name: '202611040020_notice_data_create_categories',
   async up({ builder }) {
     await builder.createCollection('noticeCategories', (c) => {
@@ -77,51 +65,33 @@ export default defineMigration({
     await builder.dropCollection('noticeCategories');
   },
 });
+
+export default migration;
 ```
 
-任务名称带插件标识，避免与应用及其他插件重名。所有来源在同一连接中按名称统一排序，不按插件注册顺序分组。依赖其他插件的结构时，明确前置版本和迁移顺序，不能仅依赖“先注册了它”。
+编写插件迁移必须遵守三条铁律：
 
-在 `database/seeds/202611040020_notice_data_default_categories.ts` 安装默认分类：
+- **全局唯一命名与排序**：同一连接下，应用与所有插件的迁移会合并并**按任务 `name` 全局排序**（不按插件注册顺序分组；`packageName` 仅记录来源，不参与排序与校验和）。因此文件名与导出 `name` 须一致且带时间戳与插件标识前缀。
+- **已合入或已发布的迁移永久不可变**：迁移校验和基于源码文本 SHA-256。一旦合入主分支或随 beta / 正式版发布，禁止原地修改文件（连格式化和注释都不可改）；任何修正或结构演进都必须新增排序靠后的新迁移文件。
+- **迁移必须自包含**：禁止在迁移中导入或遍历动态业务模型定义；使用 `CollectionBuilder` 或在必要时包裹 `connection.notifySchemaChange()` 执行原生 DDL。
 
-```ts
-import { defineSeed } from '@nocobase/db';
+### 必需 Seed 与可选示例数据（`sample` / `sampleDataToken`）
 
-export default defineSeed({
-  name: '202611040020_notice_data_default_categories',
-  async run(context) {
-    const categories = context.repository('noticeCategories');
-    if (await categories.findOne({ filter: { code: 'general' } })) return;
-    await categories.createOne({ values: { code: 'general', title: 'General' } });
-  },
-});
-```
+- **必需 Seed**：仅存放插件正常运行不可或缺的稳定初始记录（使用固定标识且重放幂等，绝不覆盖管理员已有修改，也不要在 `ServiceProvider` 启动时建表或反复写初始数据）。
+- **可选示例数据**：演示数据放在单独声明 `sample: true` 的 Seed 中，关闭 `app.sampleData` 时跳过且不写历史，开启 `APP_SAMPLE_DATA=true` 或执行 `pnpm nocobase db sample` 时会在新旧开发库上补跑待执行项；若演示数据依赖其他插件服务，在 `ServiceProvider.boot()` 中通过 `sampleDataToken` 注册命名生成器（带插件标识），由宿主在就绪后统一调用。
 
-应用迁移完成后执行 Seed，得到 `general` / `General`。已有分类保留管理员修改。不要在 Provider 启动时创建这些表或反复插入默认记录。
+## 在服务端查询与通过 HTTP 暴露 Repository
 
-虚构公告等可选演示内容使用单独的 `sample: true` Seed，由宿主的首次安装与 `app.sampleData` 配置控制；普通 Seed 不会自动识别示例数据。若生成示例必须调用其他插件服务，可在 Provider 的 `boot()` 中通过 `sampleDataToken` 注册生成器，等应用就绪后执行，而不是在 `boot()` 当场写入。服务名称也应包含插件标识。具体执行条件见[可选示例数据](../../app/database/repositories.md)。
+- **服务端查询**：从容器解析 `databaseManagerToken`（`@nocobase/db`），日常业务通过 `database.repository<T>(collection, connection?)` 走逻辑集合元数据与表前缀解析；底层 `database.query()` 不应用集合元数据。
+- **HTTP 暴露（`defineRepositoryApiRoutes`）**：通过 `defineRepositoryApiRoutes({ repositories })` 将指定集合的命名动作暴露为 `POST /api/{name}/{action}`，并遵循以下边界：
+  - 暴露 `name` 必须是 camelCase 集合名（`/^[a-z][a-zA-Z0-9]*$/`），**不要**使用插件命名空间（以免与自定义路由首段冲突）。
+  - `defineRepositoryApiRoutes()` **不自带认证和授权**：必须按路径显式挂载 `authenticationToken` 与授权策略（`buildRepositoryPolicy()` 或 `authz.database.authorizeRepository`），未声明的策略节点默认拒绝，`findMany.maxLimit` 须显式设上限。
 
-已合入或发布的迁移、Seed 保持不可变，后续修改新增文件。结构变更及历史回填写在迁移中，不能用 Seed 反复覆盖用户数据。
+## 验证安装、升级与校验清单交付
 
-## 注册插件并执行变更
+### 使用 `describeMigration` 与 `createDatabaseTest` 测试
 
-本地插件已是应用可解析的工作区依赖后，在 App 根目录预览并注册：
-
-```bash
-pnpm nocobase plugin register @nocobase/app-plugin-notice-data --no-install --dry-run
-pnpm nocobase plugin register @nocobase/app-plugin-notice-data --no-install
-pnpm nocobase db apply --dry-run
-pnpm nocobase db apply
-```
-
-`--no-install` 只跳过安装，不能替代工作区依赖配置。检查 Server 入口已进入 `server/plugins.ts`，详细注册方法见[插件声明与公开入口](../start/create-and-structure.md)。
-
-数据库计划应包含上述迁移与 Seed，也可能包含应用和其他插件的待执行任务。首次执行后应能解析 `noticeCategories` 并读到默认分类；重复执行应跳过成功历史。`db apply` 不是只运行当前插件的命令。
-
-资源声明不会自动开放 CRUD 接口或添加菜单。业务访问需要单独实现接口和权限；数据访问 API 见[Repository](../../app/database/repositories.md)，接口接入见[路由与 HTTP 接口](server.md)。
-
-## 验证安装与升级
-
-在插件的 `tests/database/categories.test.ts` 中使用真实迁移来源：
+在 `tests/database/` 中使用 `@nocobase/app-testing/server` 针对真实数据库测试正反向迁移与升级路径：
 
 ```ts
 import { fileURLToPath } from 'node:url';
@@ -129,13 +99,19 @@ import { describeMigration } from '@nocobase/app-testing/server';
 import metadata from '../../package.json' with { type: 'json' };
 
 describeMigration('202611040020_notice_data_create_categories', {
-  sources: [{
-    packageName: metadata.name,
-    directory: fileURLToPath(new URL('../../database/migrations/', import.meta.url)),
-  }],
+  sources: [
+    {
+      packageName: metadata.name,
+      directory: fileURLToPath(
+        new URL('../../database/migrations/', import.meta.url),
+      ),
+    },
+  ],
   up: async ({ expectCollection }) => {
     await expectCollection('noticeCategories').toHaveField('code', {
-      type: 'string', nullable: false,
+      type: 'string',
+      nullable: false,
+      length: 32,
     });
   },
   down: async ({ expectCollection }) => {
@@ -144,29 +120,16 @@ describeMigration('202611040020_notice_data_create_categories', {
 });
 ```
 
-`describeMigration()` 会应用迁移、检查结构和元数据、回退并重新应用。实际业务还应断言重复分类编码被拒绝；Seed 测试应检查首次安装、已有名称保留和失败重试。依赖其他插件集合时，为测试补齐前置迁移来源或使用完整 App 测试夹具。
+`describeMigration()` 会自动应用前置迁移、执行 `up()`、校验物理表与逻辑元数据、回退 `down()` 再重新应用；依赖其他插件集合时把前置插件的迁移目录一并加入 `sources`。测试 Seed、Repository 查询与 HTTP 暴露可使用同一入口的 `createDatabaseTest()`。
 
-在 App 根目录运行：
+### `nocobase-db-manifests`、打包与卸载边界
 
-```bash
-pnpm --filter @nocobase/app-plugin-notice-data exec vitest run tests/database/categories.test.ts
-```
+- **保留 `nocobase-db-manifests` 构建步骤**：插件编译完 TypeScript 后自动在每个编译目录写入 `.manifest.json`（记录 `sourceChecksum` 与 `artifactChecksum`）并为 JS 打标，确保源码态与编译态共享同一任务校验和。禁止手改 `.manifest.json`；缺失或不匹配会直接阻断加载且不回退到源码。
+- **发布包边界**：发布包必须包含 `dist/database/` 与其中的 `.manifest.json`，**切勿**将源码 `database/` 目录一并打包进 tarball 以免遮蔽 `dist/`。
+- **卸载不自动删表**：`plugin unregister` / `remove` 不会删除已有数据库表与数据；`db rollback` 按宿主全局批次执行，可能波及其他插件，不能当作插件卸载命令。
 
-新增升级迁移时，先准备旧版本数据，再验证升级后的记录与约束。测试工具的共同用法见[数据库测试](../../app/testing.md)。
+## 相关文档
 
-## 构建和交付数据库资源
-
-保留脚手架的编译和 `nocobase-db-manifests` 步骤，后者为编译后的迁移、Seed 生成校验清单。插件自己生成清单，应用不应替已安装依赖重新生成；原理见[校验和与编译产物](../../app/database/repositories.md)。
-
-在 App 根目录完成插件检查和应用构建：
-
-```bash
-pnpm --filter @nocobase/app-plugin-notice-data check
-pnpm build
-```
-
-检查发布包包含 `dist/database/migrations/`、实际使用的 `dist/database/seeds/`，以及各目录中的 `.manifest.json`。在隔离应用中分别验证编译产物的空库安装和旧版本升级，确认 `baseDir` 能找到资源；工作区源码测试通过不代表发布包内容齐全。
-
-移除插件注册不会自动删除已有结构和数据。回退使用应用的批次规则，可能同时影响其他插件，不能把 `db rollback` 当作插件卸载命令。交付检查见[构建与发布](../delivery/build-and-publish.md)。
-
-[资源声明类型](https://github.com/nocobase/nocobase/blob/d04061ee252afbcc2f42cf1d69ab8888e72d604a/packages/app/app-server/src/plugins/types.ts)、[脚手架声明](https://github.com/nocobase/nocobase/blob/d04061ee252afbcc2f42cf1d69ab8888e72d604a/packages/tools/create-plugin/template/server/plugin.ts)和 [脚手架测试](https://github.com/nocobase/nocobase/blob/d04061ee252afbcc2f42cf1d69ab8888e72d604a/packages/tools/create-plugin/template/tests/database/migrations.test.ts)。
+- 应用侧数据库体系：[数据表与字段](../../app/database/collections.md)、[数据库迁移](../../app/database/migrations.md)、[初始数据与示例数据](../../app/database/seeds.md)、[数据仓储](../../app/database/repositories.md)
+- 插件服务端入口与路由权限：[服务端扩展](server.md)
+- 插件结构、测试与发布：[插件结构](../start/plugin-structure.md)、[插件测试](../delivery/testing.md)、[构建与发布](../delivery/build-and-publish.md)

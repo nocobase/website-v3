@@ -1,95 +1,91 @@
 ---
 title: トランザクション
-metaDescription: NocoBase 3 のサービスでトランザクション境界を設計し、一意制約やバージョン競合（409）、executeIdempotentMutation による冪等書き込み、@nocobase/app-plugin-concurrency の並行ロックを実装します。
+metaDescription: NocoBase 3 業務サービスでのトランザクション境界設計、afterCommit と afterRollback、一意制約・楽観的ロック 409 競合処理、executeIdempotentMutation による冪等書き込み、各種ロックとの役割分担。
 ---
 
-トランザクションは、1 つのデータベース接続上の一連の操作をまとめてコミットまたはロールバックします。割り当てを保存する前に、タスクと移動先のプロジェクトが条件を満たしているかを確認するなど、業務上の結果を単位に組み立てます。複数リクエストが同じレコードで競合したり、ネットワーク障害後にクライアントが再試行したりする場合は、トランザクションに加えてデータベース制約、冪等レシート、並行ロックを組み合わせます。
+トランザクションは同一データベース接続上の一連の操作をまとめてコミットまたはロールバックします。同時書き込み競合やネットワーク再送への耐性まで確保するには、一意制約、楽観的ロック、冪等レシートと組み合わせて整合性を保ちます。
 
-このガイドは、現在の入門用の `tasks` モデルではなく、[過去のプロジェクトデータのセットアップ](https://github.com/nocobase/website-v3/blob/e7f20aeea2f9e63d396cb99a4e3775902823f3cb/doc/content/core/developing-apps/data-models-and-migrations.md) の過去の `tutorialTasks` と `tutorialProjects` モデルおよび前提条件をそのまま使います。サービスの全体は [過去のプロジェクトのサービスのソース](https://github.com/nocobase/website-v3/blob/963e7d7570b6f4b0a4bb37ba48af54bff2f219e6/doc/content/core/developing-apps/server-business-services.md) を参照してください。
+## サービスでトランザクション接続を使う
 
-## サービスでトランザクションの接続を使う
-
-一緒に成功または失敗すべき操作にはトランザクションを使い、すべての操作をコールバックの `connection` から取得します。
+同時に成功・失敗させるべき読み書きは 1 つのトランザクションにまとめ、すべての操作でコールバック引数の `connection` を使います。
 
 ```ts
 await database.transaction(async (connection) => {
-  const tasks = connection.repository('tutorialTasks').withPolicy(taskPolicy);
-  const projects = connection
-    .repository('tutorialProjects')
-    .withPolicy(projectPolicy);
+  const orders = connection.repository('orders').withPolicy(orderPolicy);
+  const customers = connection
+    .repository('customers')
+    .withPolicy(customerPolicy);
 
-  const task = await tasks.findOne({ filter: { id: taskId } });
-  if (!task) throw new Error('Task unavailable.');
-  const project = await projects.findOne({ filter: { id: projectId } });
-  if (!project) throw new Error('Project unavailable.');
+  const order = await orders.findOne({ filter: { id: orderId } });
+  if (!order) throw new Error('Order unavailable.');
+  const customer = await customers.findOne({ filter: { id: customerId } });
+  if (!customer) throw new Error('Customer unavailable.');
 
-  await tasks.updateOne({
-    filter: { id: taskId },
-    values: { projectId, updatedAt: new Date() },
+  await orders.updateOne({
+    filter: { id: orderId },
+    values: { customerId, updatedAt: new Date() },
   });
 });
 ```
 
-これはトランザクションの構造を示すものです。本番のサービスでは区別できる業務エラーを使い、ルートがそれを API エラーに変換します。[HTTP ルートと API](../server/routes.md) を参照してください。外側の `database.repository()` を呼び出すと、このトランザクションの外で実行されます。エラーを捕捉して正常に戻ると、作業の一部がコミットされることがあります。
+- **外側の接続を混在させない**：コールバック内で外側の `database.repository()` を呼ぶとトランザクション外で実行されます。また、エラーを握りつぶして正常終了すると部分コミットになります。
+- **接続を引数で引き回す**：処理を複数メソッドへ分割する場合は `connection` を引数で渡し、シングルトンフィールドへ保存したりトランザクション終了後にバックグラウンド処理へ渡したりしないでください。
+- **名前付き接続と接続間の境界**：別接続では `database.connection('analytics').transaction(...)` を使います。複数接続間は**分散トランザクションになりません**（詳細は [外部データベースの接続](external-databases.md)）。
+- **Collection キャッシュの分離**：トランザクション内でスキーマやメタデータを変更する場合は `{ collectionCache: 'isolated' }`（`DatabaseTransactionOptions`）を指定し、共有キャッシュへの影響を防ぎます。
 
-トランザクションは、並行した上書きを自動では防ぎません。最後に成功した書き込みが勝つことが許容できない場合は、バージョンの条件や並行ロックなどの制御を追加します。通知などの外部への影響は、コミット後に起こします。`connection.afterCommit()` はその境界に役立ちますが、失敗してもコミット済みのデータは元に戻せず、外部へのメッセージの配信も保証されません。
+## コミット後・ロールバック後コールバック
 
-## 協調するメソッドに接続を渡す
+`DatabaseConnection` は 2 つのライフサイクルコールバックを提供します。
 
-ヘルパーのメソッドにはトランザクションの接続を渡し、グローバルなマネージャーに戻らせないでください。接続をシングルトンに保存したり、トランザクションの終了後にバックグラウンドの処理に渡したりしないでください。
+- **`connection.afterCommit(callback)`**：最外層トランザクションがコミットされメタデータ反映が完了した後に実行されます。ネストされたセーブポイント内で登録したコールバックは最外層コミットを待ち、セーブポイントがロールバックされると破棄されます。`transaction()` は全 `afterCommit` 完了後に resolve します。コールバック内の例外はコミットを取り消さず、`onTransactionCallbackError` へ渡されます（未設定時は `TRANSACTION_CALLBACK_FAILED` 警告）。実行時点で元のトランザクション接続は終了しているため、追加の書き込みはルート接続で新しいトランザクションを開始します。
+- **`connection.afterRollback(callback)`**：所属トランザクションまたはセーブポイントがロールバック（コミット失敗を含む）された際にエラーを受け取って実行されます。トランザクション外では無視されます。
 
-名前付きの接続には `database.connection('analytics').transaction(...)` を使います。既定の接続のトランザクションは、analytics への書き込みを対象にしません。複数の接続は分散トランザクションではありません。[マルチ DB 接続と既存 DB 連携](external-databases.md) を参照してください。
+**`afterCommit` は確実な配信を保証しません**：メール送信や外部 HTTP 呼び出しは DB ロールバックに連動せず、プロセス障害で欠落する可能性があります。確実な配送が必要な場合は、同一トランザクション内に Outbox レコードを保存し、[バックグラウンドジョブ](../server/jobs.md) や [ステートマシン](../server/state-machine.md) で非同期配信してください。
 
-## トランザクションは業務上の制約の代わりにならない
+## トランザクションは業務制約の代替にならない
 
-| 要件 | 追加の仕組み |
+| 要件 | トランザクション以外に必要な仕組み |
 | --- | --- |
-| 業務上のキーを一意にする | データベースの一意制約と 409 競合処理 |
-| 参照先が既存のレコードを指す | 適切な外部キーと削除のルール |
-| ほかのユーザーの最近の変更を上書きしない | 楽観的ロックのバージョン前提条件や並行ロック |
-| クライアントの再試行で書き込みを重複させない | 同じデータベース接続上の `Idempotency-Key` レシート |
-| 認可されたレコードだけを変更する | トランザクションの Repository に結び付けた認可ポリシー |
+| 業務キーの重複防止 | データベース一意制約と `409` 変換 |
+| 参照整合性の保証 | 業務仕様に合った外部キー制約と削除ルール |
+| 後勝ち上書きの防止 | 楽観的ロック `ifVersion`（`VERSION_CONFLICT`）または同時実行ロック |
+| 再送による重複書き込み防止 | 同一接続上の `Idempotency-Key` 冪等レシート |
+| 認可済みレコードのみの更新 | トランザクション内 Repository への `withPolicy()` バインド |
 
-更新の前に読み取っても、更新の喪失は自動では防げません。楽観的ロックが必要な場合はバージョンのフィールドと条件を定義し、対象のデータベースで並行時の動作をテストしてください。
+### 一意制約とバージョン競合の処理
 
-### 一意制約とバージョンの競合（409）を処理する
-
-挿入前に既存行を確認するだけでは、並行リクエスト間に競合ウィンドウが残ります。データベースの一意制約または一意インデックスで一意性を保証したうえで、`@nocobase/db` の `isUniqueConstraintViolation()` でドライバーの違反を検知し、`409` の `ApiError` に変換します。
+事前検索からの挿入では同時実行時に競合ウィンドウが残ります。データベース一意制約を最終防衛線とし、`@nocobase/db` の `isUniqueConstraintViolation()` で HTTP `409` へ変換します。
 
 ```ts
 import { isUniqueConstraintViolation } from '@nocobase/db';
 import { ApiError } from '@nocobase/app-server/router';
 
 try {
-  await connection.repository('projects').withPolicy(policy).createOne({
-    values: { code, title },
+  await connection.repository('orders').withPolicy(policy).createOne({
+    values: { orderNo, amount },
   });
 } catch (error) {
   if (isUniqueConstraintViolation(error)) {
     throw new ApiError({
       status: 'ALREADY_EXISTS',
-      reason: 'PROJECT_CODE_TAKEN',
-      domain: 'myApp',
-      message: 'A project with this code already exists.',
+      reason: 'ORDER_NO_TAKEN',
+      domain: 'orders',
+      message: 'An order with this number already exists.',
     });
   }
   throw error;
 }
 ```
 
-`isUniqueConstraintViolation()` は、対応するすべてのダイアレクトのエラーコード（PostgreSQL の `23505`、MySQL、MariaDB、OceanBase の `ER_DUP_ENTRY` や `1062`、SQLite の `SQLITE_CONSTRAINT_UNIQUE` と `SQLITE_CONSTRAINT_PRIMARYKEY`、Oracle の `1`、SQL Server の `2601` と `2627`、Dameng の `-6602`）をラップされた `cause` も含めて判定するため、エラーメッセージの文字列を解析する必要はありません。
+`isUniqueConstraintViolation()` は全 8 種の公式方言（PostgreSQL・KingbaseES の `23505`、MySQL・MariaDB・OceanBase の `ER_DUP_ENTRY`/`1062`、SQLite の `SQLITE_CONSTRAINT_UNIQUE`/`SQLITE_CONSTRAINT_PRIMARYKEY`、Oracle の `1`、SQL Server の `2601`/`2627`、Dameng の `-6602`）をネストされた `cause` まで自動判定します。
 
-更新時の楽観的ロックでは、Repository のバージョン不一致が `VERSION_CONFLICT` となり、HTTP `409`（`ABORTED`）にマッピングされます。ルートでは Repository エラーを握りつぶさず、そのまま伝播させてください。[リクエスト検証とエラー処理](../server/routes.md) を参照してください。
+楽観的ロック競合時は Repository が `VERSION_CONFLICT` を送出し、HTTP `409`（`ABORTED`）へマッピングされます。ルートではそのままエラーハンドラへ伝搬させてください（[ルート](../server/routes.md) 参照）。
 
-## 冪等書き込みと重複送信の防止
+### 冪等書き込みと重複送信防止
 
-ネットワークのタイムアウト、レスポンスの喪失、連続クリックなどにより、クライアントが同じ書き込みリクエストを複数回送信することがあります。既定の NocoBase 3 アプリには `SubmissionProvider` が登録されており、標準 Repository の `createOne`、`updateOne`、`deleteOne` エンドポイント（および組み込みのユーザー管理、権限セット、既定アクセスの書き込み API）では `Idempotency-Key` ヘッダーが必須です。
+既定アプリは `SubmissionProvider` を登録しており、標準 Repository 書き込みルート（`createOne`/`updateOne`/`deleteOne`）と組み込み管理書き込みで `Idempotency-Key` を要求します。キー形式は `<13桁 Unix ミリ秒>.<UUIDv4>`（既定再送ウィンドウ 24 時間、時刻進み許容 1 分）で、同一接続の `mutationReceipts` に保存され `pruneMutationReceipts(connection, limit)` により定期削除されます。
 
-操作キーの形式は `<13桁の Unix ミリ秒>.<UUIDv4>` で、再試行ウィンドウは 24 時間、クライアント時刻の未来方向への許容誤差は 1 分です。レシートは業務データの書き込みと同じ管理対象接続の内部コレクション `mutationReceipts` に保存され、テンプレート標準のジョブが 1 時間ごとに `pruneMutationReceipts(connection, limit)` で上限付きバッチ削除を行います。
-
-### `executeIdempotentMutation` でカスタム書き込み操作を対応させる
-
-標準の Repository エンドポイントは自動でレシートを管理しますが、カスタム HTTP ルートでは `@nocobase/app-server/router` の `executeIdempotentMutation` を使って明示的に組み込みます。
+カスタム書き込みルートは `@nocobase/app-server/router` の `executeIdempotentMutation` で保護できます。
 
 ```ts
 import { executeIdempotentMutation } from '@nocobase/app-server/router';
@@ -112,62 +108,23 @@ const { data, replayed } = await executeIdempotentMutation({
 });
 ```
 
-`executeIdempotentMutation` を使う際は次の契約を守ってください。
+主な契約事項：
 
-- **単一トランザクション**：初回実行では、一意なレシートキーの確保、`execute(tx)` の実行、レスポンス結果の保存を 1 つのトランザクションで行います。すべてのデータベース書き込みには `tx` を使います。`execute(tx)` が失敗してロールバックされた場合、レシートはコミットされません。
-- **並行リクエストの競合**：同じキーの並行リクエストはレシートキーで競合します。負けた側のトランザクションはロールバックし、勝者がコミットしたレシートを読み取って返すため、`execute` は二重実行されません。
-- **リプレイとエラーコード**：一致するリプレイでは書き込みの副作用を再実行せずに `{ data, replayed: true }` を返し、ルートは `Idempotency-Replayed: true` ヘッダーを付与します。同じキーで正規化ペイロードが異なる場合は `OPERATION_CONFLICT`（`409` `ALREADY_EXISTS`）、期限切れは `OPERATION_EXPIRED`（`400`）、時刻誤差超過は `OPERATION_CLOCK_SKEW`（`400`）、リプレイ結果への権限がない場合は `REPLAY_FORBIDDEN` が返ります。
-- **現在の権限チェック**：`authorize` と `authorizeReplay` は毎回現在の権限で評価されます。`authorizeReplay` で過去の状態遷移の前提条件を再評価せず、呼び出し元が現在その結果を閲覧できるかどうかを確認してください。
-- **クライアント連携**：フロントエンドではボタン無効化だけに頼らず、`@nocobase/app-client` の `useSubmission({ scope })`（複数ステップの再試行可能な書き込みでは `deriveSubmissionKey(groupKey, fixedStepLabel)` を併用）でフォーム送信と再試行を制御します。冪等キーは認可、一意制約、楽観的バージョンチェックの代わりにはなりません。
+- **単一トランザクション原子性**：初回実行は同一トランザクション内で一意レシートキー確保、`execute(tx)` 実行、結果保存を行います。必ず `tx` 経由で書き込み、ロールバック時にレシートが残らないようにします。
+- **同時競合とリプレイ**：同一キーの同時実行では敗れたトランザクションがロールバックして勝者のレシートを読み出します。一致リプレイは `{ data, replayed: true }` を返し、入力不一致は `OPERATION_CONFLICT`（`409 ALREADY_EXISTS`）、期限切れ・形式不正・時刻ずれは `OPERATION_EXPIRED` / `INVALID_OPERATION_KEY` / `OPERATION_CLOCK_SKEW`（`400 FAILED_PRECONDITION`）になります。
+- **リプレイ時の現在権限チェック**：`authorizeReplay` は毎回現在の閲覧権限を検証し、過去の状態前提条件は再実行しません。閲覧不可の拒否は呼び出し側の `authorizeReplay` が送出します（標準 Repository ルートでは `REPLAY_FORBIDDEN`）。
+- **クライアント連携**：フォーム送信では `@nocobase/app-client` の `useSubmission({ scope })`（複数ステップは `deriveSubmissionKey()` 併用）を使用します。
 
-## 並行ロックでクリティカルセクションを制御する
+### 同時実行ロック・マイグレーションロックとの役割分担
 
-外部同期、採番、データベース外の副作用など、共有の論理リソースへのアクセスを直列化する必要がある場合は、`@nocobase/app-plugin-concurrency` の並行制御サービスと `@nocobase/concurrency` の共通コントラクトを使います。
+| 仕組み | 保護対象 | スコープと参照先 |
+| --- | --- | --- |
+| **DB トランザクション** | 単一接続内 SQL 群の原子的コミット・ロールバック | `database.transaction()`（単一接続） |
+| **一意制約・楽観的ロック** | 重複業務キーや同時更新ロストの防止 | スキーマ制約 + `ifVersion` |
+| **冪等レシート** | ネットワーク再送・連打による二重実行防止 | `executeIdempotentMutation` + `Idempotency-Key` |
+| **同時実行ロック** | 外部同期や採番などクリティカルセクションの直列化 | `@nocobase/app-plugin-concurrency`（Enterprise Redis はスタンドアロン Redis 対応）。詳細は [同時実行ロック](../server/concurrency.md) |
+| **マイグレーション／Seed ロック** | 複数プロセス間のスキーマ変更・初期化競合防止 | `__nocobase_migration_lock` / `__nocobase_seed_lock`（30 秒無応答で自動引き継ぎ）。詳細は [マイグレーション](migrations.md) |
 
-既定のアプリでは `@nocobase/app-plugin-concurrency` が事前インストールおよび有効化されており、プロセス内 `memory` バックエンド（`adapter: mutex`、環境変数 `CONCURRENCY_DEFAULT` で既定バックエンドを上書き可能）を持つ `concurrencyServiceToken` を登録します。
+## 検証ポイント
 
-```ts
-import { concurrencyServiceToken } from '@nocobase/app-plugin-concurrency/server';
-
-const concurrency = container.resolve(concurrencyServiceToken);
-const manager = await concurrency.getManager();
-const executor = await manager.createSynchronous('orders:sync', {
-  ttl: 10_000,
-});
-
-const outcome = await executor.tryRun(async () => {
-  await syncOrdersBatch();
-  return 'synced';
-}, 500);
-
-if (!outcome.acquired) {
-  // 500 ms の試行時間内に別の呼び出し元がロックを保持しています。
-}
-```
-
-### ロックとエグゼキューターの仕様
-
-- **`createLock(name, options?)`**：`lock({ signal })`（取得または中断まで待機）と `tryLock(timeoutMs?, { signal })`（取得できなければ `undefined`、成功時は `Lease` を返す）を持つ `Lock` を返します。必ず `finally` で `await lease.release()` を呼び出してください。解放は冪等で、失敗時は同じハンドルで再試行できます。
-- **`createSynchronous(name, options?)`**：`run(runner, { signal })` と `tryRun(runner, timeoutMs?, { signal })`（`{ acquired: true, value }` または `{ acquired: false }`）を持つ `SynchronousExecutor` を返します。ロック取得、処理完了の待機、解放を一貫して行い、クリーンアップ失敗で業務の戻り値や例外を上書きしません。
-- **同一ドメイン競合とエラー型**：同じリソース名を持つ Lock と Executor は TTL の違いにかかわらず同一ドメインで競合します。プロセス内 Mutex テーブルが際限なく増えないよう、有限で安定したリソース名を使ってください。`@nocobase/concurrency` は `ConcurrentConfigurationError`、`ConcurrentAcquireError`、`ConcurrentAbortError`、`ConcurrentReleaseError`、`ConcurrentCloseError` を公開しています。
-- **単一インスタンスと複数インスタンスの境界**：組み込みの `memory` バックエンドは単一の Node.js プロセス内だけで協調し、`ttl` は検証するものの無視します。複数インスタンス間で分散ロックが必要な場合は、エンタープライズ版プラグイン `@nocobase/app-plugin-concurrency-redis` をインストールして `@nocobase/app-plugin-concurrency/server` の後に登録し、`concurrency.backends.<name>` に `adapter: redis`、自動更新される `ttl`（ミリ秒）、単独の Redis `connection` を設定します。[マルチインスタンスとクラスター対応](../deployment.md) を参照してください。
-
-ロックや Redis の自動更新リースはデータベースのフェンシング保証ではありません。重要な状態遷移では引き続きデータベースのトランザクション、一意制約、冪等キーを併用してください。
-
-## コミット後の処理は確実な配信ではない
-
-`connection.afterCommit()` のコールバックはコミット後に実行され、ロールバック時には破棄されます。コールバックが失敗しても、コミット済みのデータは元に戻らず、トランザクションの Promise も reject されません。それは `onTransactionCallbackError` が扱い、既定では警告を出します。待機とネストの意味については [データベースエンジン](repositories.md) を参照してください。
-
-メール、HTTP の呼び出し、ジョブの投入は、データベースと一緒にはロールバックされません。コミット後に最終的に配信するには、同じトランザクションで配信待ちのレコードを保存し、業務上の冪等性キーを持つ、復旧可能なバックグラウンドの処理を使います。[バックグラウンドタスクとキュー](../server/jobs.md) を参照してください。
-
-レコードの状態遷移、履歴、コミット後のキュー投入をまとめて永続化する場合は、[業務ワークフローとライフサイクル](../server/state-machine.md) を参照してください。外部呼び出しは依然としてコミット後に実行されるため、外部システムの冪等性と結果照合はアプリ側で設計する必要があります。
-
-### マイグレーションとシードのロック
-
-マイグレーションとシードの実行も、ハートビート付きのロックテーブル（`__nocobase_migration_lock` と `__nocobase_seed_lock`）で並行実行を防ぎます。実行中のプロセスが異常終了しても、ハートビート停止から 30 秒後に次の実行が自動でロックを引き継ぎます。保持状況を確認したり失効したロックを即座に解放したりする場合は、`pnpm nocobase db unlock` を実行してください（アクティブな実行が存在しないことを確信できる場合にのみ `--force` を使います）。
-
-## 保存された結果を検証する
-
-分離されたデータベースで、正常なコミット、最初の書き込み後の失敗、コミット後のコールバックの失敗を網羅します。失敗後にデータを読み直して、ロールバックされたかどうかを確認します。例外が起きたことを確認するだけでは不十分です。
-
-一意キーの競合（HTTP `409` `ALREADY_EXISTS`）、楽観的バージョンの競合、`Idempotency-Key` のリプレイとペイロード競合（`OPERATION_CONFLICT`）、ロック競合と `AbortSignal` によるキャンセル、認可の範囲、接続の分離もテストします。SQLite で基本的なルールは検証できますが、ほかのデータベースの分離レベル、ロック、DDL の動作は検証できません。プロジェクトのエンドポイントのテストは [過去のプロジェクトの API の例](https://github.com/nocobase/website-v3/blob/963e7d7570b6f4b0a4bb37ba48af54bff2f219e6/doc/content/core/developing-apps/apis-and-services.md) からリンクされています。テストの構成については [テストと品質チェック](../testing.md) を参照してください。
+隔離データベース上で、正常コミット、途中エラー後の再読み込みによるロールバック確認、`afterCommit`/`afterRollback`、一意制約競合（`409 ALREADY_EXISTS`）、バージョン競合（`409 ABORTED`）、冪等リプレイと `OPERATION_CONFLICT` を検証してください。分離レベルやロック挙動は本番対象方言で確認します（[テスト](../testing.md) 参照）。

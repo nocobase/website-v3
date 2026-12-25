@@ -1,324 +1,73 @@
 ---
 title: Client extensions
-metaDescription: Contribute business pages, System and Personal settings pages, workspace sidebars, menu badges, and ejectable client pages from a NocoBase 3 plugin.
+metaDescription: Build NocoBase 3 client plugins around defineClientPlugin, covering business/settings routes, workspace sidebars, header actions, user menu items, layout extensions, route component overrides, client providers, and ejectable pages.
 ---
 
-A plugin contributes browser pages through static route declarations in `client/routes.ts`, which also power the application's navigation menus and breadcrumbs. `client/plugin.ts` aggregates those routes, and the App loads them when it registers the plugin's Client factory.
+A plugin exposes its browser capabilities through `./client` using **`defineClientPlugin()`**, which returns a factory called by the host App in `client/plugins.ts`. Core routing, component, and container concepts are covered in [Pages and menus](../../app/client/pages-and-menus.md) and [Client services and container](../../app/client/services-and-container.md); this guide focuses on **every `defineClientPlugin()` slot and plugin-specific cross-package boundaries**.
 
-This guide first builds a multi-view Help center plugin (with Guide and FAQ child pages), then covers settings menu placement, independent workspace sidebars, navigation badges, header actions, route overrides, and ejectable client page rules. For single-page API integration, see [Write your first plugin](../start/first-plugin.md). For component authoring and forms, see [Components, styles, and theme tokens](client.md), [UI components and interactions](../../app/client/components.md), and [Data requests and forms](../../app/client/api-requests.md).
+## `defineClientPlugin` overview and contribution slots
 
-## Use an agent
-
-In an existing App, describe the required navigation behavior:
-
-```text
-Create a help-center plugin with a Help center entry in the signed-in menu.
-Add Guide and FAQ child pages, with Guide as the default.
-Keep the selected view when switching pages, refreshing, or using browser history.
-Support English and Chinese. Use @nocobase/create-plugin, test it, and register it in the App.
-```
-
-The walkthrough below details the manual implementation.
-
-## Build a multi-view plugin page
-
-### 1. Prepare the plugin and page components
-
-Run every command from the App root. File paths below are relative to `packages/app-plugin-help-center/`.
-
-```bash
-pnpm create @nocobase/plugin@beta help-center \
-  --with client.routes --with client.locales
-
-pnpm --filter @nocobase/app-plugin-help-center exec shadcn add \
-  @nocobase/page-container @nocobase/page-header
-```
-
-The generator adds the plugin to `packages/` with a `workspace:*` dependency, and `shadcn add` installs `PageContainer` and `PageHeader` into the plugin's `client/components/`. Move runtime imports (`react`, `react-router`, and any client helper added by the component installer such as `cn`) from `devDependencies` to `peerDependencies`, preserving the generated versions, then run `pnpm install` from the App root. Keep the generated `client/plugin.ts` and `client/index.ts`.
-
-### 2. Declare routes, navigation, and access guards
-
-Replace `client/routes.ts`:
+Unlike `defineServerPlugin()`, `defineClientPlugin<TOptions>()` returns a **registration factory** `AppClientPluginFactory<TOptions>`. Almost every slot accepts either a static value or an `(options) => ...` resolver:
 
 ```ts
+// client/plugin.ts
 import {
-  defineAppRoutes,
-  type AppClientRouteContribution,
+  defineClientPlugin,
+  type AppClientPluginFactory,
 } from '@nocobase/app-client/plugins';
 
-const routes: readonly AppClientRouteContribution[] = [
-  defineAppRoutes([
-    {
-      name: 'help',
-      path: '/help',
-      auth: 'required',
-      authz: 'skip',
-      navigation: { title: 'title', order: 100 },
-      breadcrumb: { title: 'title' },
-      componentLoader: () => import('./pages/help/index.js'),
-      children: [
-        {
-          name: 'helpGuide',
-          path: 'guide',
-          componentLoader: () => import('./pages/help/guide.js'),
-        },
-        {
-          name: 'helpFaq',
-          path: 'faq',
-          componentLoader: () => import('./pages/help/faq.js'),
-        },
-      ],
-    },
-  ]),
-];
+import headerActions from './header-actions.js';
+import locales from './locales/index.js';
+import serviceProviders from './providers/index.js';
+import reactProviders from './react-providers/index.js';
+import routes from './routes.js';
 
-export default routes;
-```
-
-| Field | Role |
-| --- | --- |
-| `name` | Stable, unique route name within the plugin (forms `<packageName>:<name>` globally) |
-| `path` | Application-internal path without deployment base prefix (children use relative paths like `guide`) |
-| `auth` | `'required'` (default), `'guest'` (redirects signed-in users away), or `'optional'`; descendants inherit and cannot change it |
-| `authz` | Stable page guard via `pageAccess('<id>')`, `actionAccess('<resource>', '<action>')`, `'skip'`, or `'unrestricted'` |
-| `componentLoader` | Lazy dynamic import returning a module whose default export is a React component (uses `.js` specifier) |
-| `navigation` | Adds a menu entry; `title` is a translation key in the plugin namespace, `icon` accepts `className`, lower `order` appears first |
-| `breadcrumb` | Independently adds a breadcrumb trail entry (allowed on parameterized pages; omitted on tabs, dialogs, and drawers) |
-| `children` | Nested routes rendered inside the parent page's `<Outlet />` |
-
-Never include `/main` or another deployment prefix in `path`; the runtime restores it automatically. Dynamic (`:id`) and wildcard paths cannot declare `navigation` because menus require concrete destinations.
-
-For protected business pages, import `pageAccess` and `actionAccess` from `@nocobase/app-client/plugins` (or `@nocobase/authorization/core` in shared code) and declare `authz` on the first protected page of every path:
-
-```ts
-authz: pageAccess('orders')
-```
-
-An array such as `[pageAccess('orders'), pageAccess('reports')]` accepts any matching check. Navigation groups without `componentLoader` cannot declare `authz`. If access is denied, the entry disappears from navigation and its `componentLoader` never executes. Client `auth` and `authz` govern browser navigation only and never replace Server API authentication and authorization; see [Routes and HTTP APIs](server.md).
-
-### 3. Implement parent and child pages
-
-Create `client/pages/help/index.tsx`:
-
-```tsx
-import { useTranslation } from '@nocobase/i18n/client';
-import type { ReactElement } from 'react';
-import {
-  matchPath,
-  Navigate,
-  NavLink,
-  Outlet,
-  useLocation,
-  useResolvedPath,
-} from 'react-router';
-
-import { PageContainer } from '#components/page-container';
-import { PageHeader } from '#components/page-header';
-
-export default function HelpPage(): ReactElement {
-  const { t } = useTranslation();
-  const location = useLocation();
-  const parentPath = useResolvedPath('.');
-  const isParentEntry = matchPath(
-    { path: parentPath.pathname, end: true },
-    location.pathname,
-  );
-
-  if (isParentEntry) {
-    return (
-      <Navigate to={{ pathname: 'guide', search: location.search }} replace />
-    );
-  }
-
-  return (
-    <PageContainer>
-      <PageHeader title={t('title')} />
-      <nav aria-label={t('sections')} className='flex gap-4 border-b pb-3'>
-        <NavLink
-          to={{ pathname: 'guide', search: location.search }}
-          className='text-muted-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground'
-        >
-          {t('guide.title')}
-        </NavLink>
-        <NavLink
-          to={{ pathname: 'faq', search: location.search }}
-          className='text-muted-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground'
-        >
-          {t('faq.title')}
-        </NavLink>
-      </nav>
-      <Outlet />
-    </PageContainer>
-  );
-}
-```
-
-Use child routes for page-level Tabs by default. Identify the exact parent URL using `useResolvedPath('.')` and `matchPath({ path: parentPath.pathname, end: true }, location.pathname)`, then redirect with `replace` while preserving `location.search`. Never invent a route `index` field, and never redirect an explicit child URL merely because it is not the default or is denied. When child tabs have distinct permissions, wait until permission checks finish, pick the first accessible tab, and display an empty or denied state if none are accessible.
-
-Create `client/pages/help/guide.tsx` and `client/pages/help/faq.tsx`:
-
-```tsx
-// client/pages/help/guide.tsx
-import { useTranslation } from '@nocobase/i18n/client';
-import type { ReactElement } from 'react';
-
-export default function GuidePage(): ReactElement {
-  const { t } = useTranslation();
-  return (
-    <section className='space-y-2'>
-      <h2 className='text-lg font-semibold'>{t('guide.title')}</h2>
-      <p className='text-sm text-muted-foreground'>{t('guide.content')}</p>
-    </section>
-  );
-}
-```
-
-```tsx
-// client/pages/help/faq.tsx
-import { useTranslation } from '@nocobase/i18n/client';
-import type { ReactElement } from 'react';
-
-export default function FaqPage(): ReactElement {
-  const { t } = useTranslation();
-  return (
-    <section className='space-y-2'>
-      <h2 className='text-lg font-semibold'>{t('faq.title')}</h2>
-      <p className='text-sm text-muted-foreground'>{t('faq.content')}</p>
-    </section>
-  );
-}
-```
-
-Child views render inside the parent's `PageContainer`, so they omit a second container or top-level page header. For URL-addressable dialogs and drawers, copy the overlay components into the plugin and call `useRouteOverlay()` inside a descendant component rendered inside `RouteDialog` or `RouteDrawer`, never in the parent component that renders the wrapper.
-
-### 4. Add translations, test, and register
-
-Define typed locale resources in `client/locales/en-US.ts`, `client/locales/zh-CN.ts`, and all remaining supported languages (see [Client services and localization](client.md) for the complete 10-language convention), keeping dynamic imports in `client/locales/index.ts`.
-
-Test the actual route declarations and component loaders in `tests/client/routes.test.tsx`:
-
-```tsx
-import { renderWithApp } from '@nocobase/app-testing/client';
-import type { AppClientRouteDefinition } from '@nocobase/app-client/plugins';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
-import type { ReactElement } from 'react';
-import { Route, Routes, useLocation, useNavigate } from 'react-router';
-import { describe, expect, it } from 'vitest';
-
-import helpCenter from '../../client/index.js';
-import routes from '../../client/routes.js';
-
-async function renderRoute(
-  definition: AppClientRouteDefinition,
-): Promise<ReactElement> {
-  const Component = definition.componentLoader
-    ? (await definition.componentLoader()).default
-    : undefined;
-  const children = await Promise.all(
-    (definition.children ?? []).map(renderRoute),
-  );
-  return (
-    <Route
-      key={definition.name}
-      path={definition.path}
-      element={Component ? <Component /> : undefined}
-    >
-      {children}
-    </Route>
-  );
+export interface HelpCenterOptions {
+  readonly enabled?: boolean;
 }
 
-function LocationProbe(): ReactElement {
-  const location = useLocation();
-  const navigate = useNavigate();
-  return (
-    <>
-      <output data-testid='location'>
-        {location.pathname}
-        {location.search}
-      </output>
-      <button onClick={() => void navigate(-1)}>Back</button>
-    </>
-  );
-}
-
-async function openPage(route: string, locale = 'zh-CN'): Promise<void> {
-  const children = await Promise.all(
-    routes.flatMap((contribution) => contribution.routes).map(renderRoute),
-  );
-  await renderWithApp(
-    <>
-      <Routes>{children}</Routes>
-      <LocationProbe />
-    </>,
-    {
-      plugins: [helpCenter()],
-      namespace: '@nocobase/app-plugin-help-center',
-      locale,
-      route,
-    },
-  );
-}
-
-describe('help center navigation', () => {
-  it.each(['/help', '/help/'])(
-    'redirects only the parent %s and preserves query and history',
-    async (parent) => {
-      await openPage(`${parent}?from=menu`);
-      expect(
-        await screen.findByRole('heading', { name: '使用指南' }),
-      ).toBeInTheDocument();
-      expect(screen.getByTestId('location')).toHaveTextContent(
-        '/help/guide?from=menu',
-      );
-      fireEvent.click(screen.getByRole('link', { name: '常见问题' }));
-      expect(
-        await screen.findByRole('heading', { name: '常见问题' }),
-      ).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: '常见问题' })).toHaveAttribute(
-        'aria-current',
-        'page',
-      );
-      fireEvent.click(screen.getByRole('button', { name: 'Back' }));
-      await waitFor(() =>
-        expect(screen.getByTestId('location')).toHaveTextContent(
-          '/help/guide?from=menu',
-        ),
-      );
-    },
-  );
-
-  it('keeps a direct child URL and renders English', async () => {
-    await openPage('/help/faq?from=link', 'en-US');
-    expect(
-      await screen.findByRole('heading', { name: 'FAQ' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Help center' }),
-    ).toBeInTheDocument();
+const helpCenter: AppClientPluginFactory<HelpCenterOptions> =
+  defineClientPlugin<HelpCenterOptions>({
+    packageName: '@nocobase/app-plugin-help-center',
+    serviceProviders,
+    reactProviders,
+    routes: (options) =>
+      options.enabled === false ? routes.map((r) => ({ ...r, disabled: true })) : routes,
+    locales,
+    headerActions,
   });
-});
+
+export default helpCenter;
 ```
 
-Run plugin checks, register the plugin, and verify in the running App:
+| Field | Accepts `(options) =>` | Purpose |
+| --- | --- | --- |
+| `packageName` | No | Scoped package name matching `package.json#name`; sets default i18n namespace and global route IDs (`<packageName>:<name>`) |
+| `routes` | Yes | Route contributions from `defineAppRoutes()`, `defineSystemSettingsRoutes()`, and `definePersonalSettingsRoutes()` |
+| `serviceProviders` | Yes | Client `ServiceProvider` constructors receiving `(app, { packageName, source, options })` |
+| `reactProviders` | Yes | `root` or `application` layer React Providers with optional `before` / `after` ordering |
+| `locales` | No | Lazy 12-locale client manifest; see [Internationalization extensions](i18n.md) |
+| `headerActions` | Yes | Action buttons in the top-right header area left of the account menu |
+| `userMenuItems` | Yes | Entries inside the signed-in account dropdown (with optional detached `overlay`) |
+| `layoutExtensions` | Yes | Signed-in shell wrapper `provider` and right-side `aside` panel (e.g., persistent assistant panel) |
+| `routeComponentOverrides` | Yes | Replaces an existing route's component while keeping its path, auth, authz, menu, and child routes |
 
-```bash
-pnpm --filter @nocobase/app-plugin-help-center format
-pnpm --filter @nocobase/app-plugin-help-center check
-pnpm nocobase plugin register @nocobase/app-plugin-help-center --no-install --dry-run
-pnpm nocobase plugin register @nocobase/app-plugin-help-center --no-install
-pnpm dev
-```
+> [!NOTE]
+> There is no client `config` contribution on `defineClientPlugin()`: app UI defaults live in the host's `client/config/`, and server-published settings are read via `app.config.public.get()` (see [Configuration extensions](configuration.md)). Anything registered statically at startup (providers, header actions, layout extensions) loads on every page—keep wrappers lightweight and lazy-load heavy UI with `React.lazy()`.
 
-Verify that clicking Help center opens `/main/help/guide`, `/main/help?from=menu` preserves query parameters, refreshing `/main/help/faq` stays on FAQ, browser Back/Forward matches URLs, switching languages updates menus and copy, signed-out visits trigger sign-in, and `pnpm build` succeeds.
+## Route contributions: business, system settings, and personal settings
 
-## System settings and personal settings placement
+### Three route areas and the `disabled` flag
 
-Keep everyday business pages in `defineAppRoutes()`. Administration pages belong under `/settings` through `defineSystemSettingsRoutes()`, and self-service account pages belong under `/me` through `definePersonalSettingsRoutes()`. A plugin can return multiple route contributions as an array from `client/routes.ts`.
+`client/routes.ts` may export an array combining all three surfaces:
 
-### System settings routes
+| Helper | Mount prefix | Default access and use case |
+| --- | --- | --- |
+| `defineAppRoutes(routes, options?)` | App root | Business pages and workspaces; declare explicit `auth` and `authz` (e.g., `pageAccess('orders')`) |
+| `defineSystemSettingsRoutes(routes, options?)` | `/settings` | Admin settings; assign `parent: SYSTEM_SETTINGS_CATEGORIES.<cat>` (`account`, `ai`, `messages`, `automation`, `data`, `application`, `system`, `other`); omitting `authz` restricts to unrestricted admins |
+| `definePersonalSettingsRoutes(routes, options?)` | `/me` | Self-service user pages (preferences, personal keys); assign `parent: PERSONAL_SETTINGS_CATEGORIES.<cat>` (`account` or `integrations`); defaults to all signed-in users |
 
-System settings paths are relative to `/settings` (the category never appears in the URL). A top-level page joins a built-in category via `parent` using `SYSTEM_SETTINGS_CATEGORIES` (`account`, `ai`, `messages`, `automation`, `data`, `application`, `system`, `other`):
+When a plugin option turns off built-in pages (such as `agents({ chatRoutes: false })`), pass `{ disabled: true }` instead of omitting the contribution—this frees the paths for the App while letting overrides, header actions, and user menu items targeting those route IDs drop cleanly without throwing.
 
 ```ts
 import {
@@ -326,147 +75,119 @@ import {
   defineSystemSettingsRoutes,
   pageAccess,
   SYSTEM_SETTINGS_CATEGORIES,
+  type AppClientRouteContribution,
 } from '@nocobase/app-client/plugins';
-import { HardDrive } from 'lucide-react';
 
-export default [
-  defineAppRoutes([/* business pages */]),
-  defineSystemSettingsRoutes([
-    {
-      parent: SYSTEM_SETTINGS_CATEGORIES.data,
-      name: 'storageSettings',
-      path: '/storage', // resolves to /settings/storage
-      authz: pageAccess('settings.fileStorage'),
-      navigation: {
-        title: 'settings.storage',
-        description: 'settings.storageDescription',
-        icon: HardDrive,
-        order: 100,
+export function buildRoutes(enablePages = true): readonly AppClientRouteContribution[] {
+  return [
+    defineAppRoutes(
+      [
+        {
+          name: 'help',
+          path: '/help',
+          auth: 'required',
+          authz: pageAccess('help'),
+          navigation: { title: 'navigation.help', order: 100 },
+          breadcrumb: { title: 'navigation.help' },
+          componentLoader: () => import('./pages/help/index.js'),
+        },
+      ],
+      { disabled: !enablePages },
+    ),
+    defineSystemSettingsRoutes([
+      {
+        parent: SYSTEM_SETTINGS_CATEGORIES.application,
+        name: 'helpSettings',
+        path: '/help', // Resolves to /settings/help
+        authz: pageAccess('settings.help'),
+        navigation: { title: 'settings.title', order: 100 },
+        breadcrumb: { title: 'settings.title' },
+        componentLoader: () => import('./pages/help/settings.js'),
       },
-      breadcrumb: { title: 'settings.storage' },
-      componentLoader: () => import('./pages/storage-settings.js'),
-    },
-  ]),
-];
+    ]),
+  ];
+}
 ```
 
-Key placement rules for System settings:
+### Cross-package mounting, workspace sidebars, and badges
 
-- Built-in categories carry explicit orders 100 apart (`account` 100, `ai` 200, `messages` 300, `automation` 400, `data` 500, `application` 600, `system` 700, `other` 900). Regular categories flatten their entries to top level by default, while `ai` renders as a default-collapsed submenu.
-- A multi-view settings module declares a group with `kind: 'module'` inside a category, whose child pages become URL-backed tabs; a submenu container declares `kind: 'submenu'`. A plugin with domain configuration can add a custom category by declaring a root group with `category: true` (and optionally `submenu: true`) without `parent`, `path`, or `breadcrumb`.
-- Without an explicit `authz`, a System settings page admits only unrestricted administrators. Always give each settings page a dedicated `pageAccess(...)` guard and protect its Server API independently with `actionAccess(...)`; never check page grants on the Server.
-- Applications control where the System settings entry sits via `config.yml` (`client.systemSettings.entry`: `sidebar` | `header` | `none`, and `client.systemSettings.enabled`), and customize menu grouping or order in `client/config/settings-menu.ts` (and `client/config/app-menu.ts` for the main sidebar). Mark optional pages with `navigation.visibility: 'optional'` so they remain hidden until an App places them explicitly.
+- **Cross-package mounting (`parent`)**: root entries in `defineAppRoutes()` may specify `parent: '<packageName>:<groupName>'` to attach under another plugin's navigation group or layout route; paths resolve relative to the target while translations stay in the contributing plugin's namespace. Set `navigation.visibility: 'optional'` for entries that stay hidden until the host explicitly places them in `client/config/app-menu.ts` or `settings-menu.ts`.
+- **Workspace sidebar (`route.sidebar`)**: allowed only on `auth: 'required'` shelled routes in `defineAppRoutes()` (cannot be nested or used in settings). Supports `primaryAction`, `footerItems`, and a lazy `contentLoader` for data-driven navigation; inside pages, call `useRouteSidebarActive()` to fall back when custom shells disable the sidebar.
+- **Navigation badges (`navigation.badge`)**: accepts a React Hook returning `{ count, tone?: 'default' | 'attention' }` or `undefined` (`0` hides the badge). Read from query caches invalidated by realtime topics or mutations rather than firing network calls per render.
 
-### Personal settings routes
+## Header actions, user menu items, and layout extensions
 
-Pages where each signed-in user manages their own preferences, API keys, or connected accounts use `definePersonalSettingsRoutes()`, mounted under `/me` from the account menu and grouped under `PERSONAL_SETTINGS_CATEGORIES` (`account` or `integrations`):
+### `headerActions` and `userMenuItems`
+
+Every `name` must be globally unique across the App and all plugins because the host hides or replaces entries by `name`:
 
 ```ts
 import {
-  definePersonalSettingsRoutes,
-  PERSONAL_SETTINGS_CATEGORIES,
+  defineHeaderActions,
+  defineUserMenuItems,
 } from '@nocobase/app-client/plugins';
 
-export default definePersonalSettingsRoutes([
+export const headerActions = defineHeaderActions([
   {
-    parent: PERSONAL_SETTINGS_CATEGORIES.integrations,
-    name: 'myMailAccounts',
-    path: '/mail-accounts', // resolves to /me/mail-accounts
-    navigation: { title: 'me.mailAccounts' },
-    breadcrumb: { title: 'me.mailAccounts' },
-    componentLoader: () => import('./pages/me/mail-accounts.js'),
+    name: 'notificationsInbox',
+    order: 20,
+    placement: 'beforeAccount', // Keeps action next to account menu even on mobile
+    auth: 'required',           // Default 'required'; set 'optional' for signed-out headers
+    routeId: '@nocobase/app-plugin-notification:inbox', // Hides automatically if route is excluded or unauthorized
+    component: InboxButton,
+  },
+]);
+
+export const userMenuItems = defineUserMenuItems([
+  {
+    name: 'switchWorkspace',
+    order: 50,
+    component: SwitchWorkspaceMenuItem,
+    // Mounted outside the dropdown so dialogs survive menu dismissal
+    overlay: SwitchWorkspaceDialog,
   },
 ]);
 ```
 
-Without its own `authz`, a personal settings page admits every signed-in user (`auth: 'required'`, `authz: 'skip'`) and stays out of the role permission tree; its API must read and write only the session user's own data. A feature with both administrative and personal surfaces declares one page on each surface. See [Plugin configuration and system settings](configuration.md) for settings API and editor patterns.
+When linking to another optional plugin's page, omit `routeId` and guard rendering inside the component with `useHasRoute('<packageName>:<routeName>')`.
 
-## Workspace sidebars (`route.sidebar`)
+### `layoutExtensions` and `routeComponentOverrides`
 
-For a rich module that needs its own left navigation sidebar (similar to System settings, such as approvals, mail, or knowledge workspaces), declare `sidebar` on a page or group inside `defineAppRoutes()`.
-
-- Set `sidebar: true` to replace the main menu with a sidebar built automatically from the route's `children`, with a Back button above it. In the main sidebar, only the parent route appears (its children stay inside the module sidebar).
-- Pass an `AppClientRouteSidebar` object to add a `primaryAction`, `footerItems`, custom `backLabel`, or a lazy `contentLoader` for data-driven navigation (mail folders, conversation lists, or document trees):
+- **`layoutExtensions`**: wraps the signed-in shell with a shared `provider` and/or renders a persistent `aside` panel alongside main content (such as an AI assistant drawer), identified by a unique `name`.
+- **`routeComponentOverrides`**: lets extension or commercial plugins swap an existing route's component while preserving its path, auth, permissions, and child routes. Always pass **`presentation: 'inherit'`** when keeping the original route's container presentation (dialog, drawer, child page)—omitting `presentation` does not inherit automatically:
 
 ```ts
-import { defineAppRoutes, pageAccess } from '@nocobase/app-client/plugins';
-import { Mail, PenSquare, Settings } from 'lucide-react';
-
-export default defineAppRoutes([
+routeComponentOverrides: () => [
   {
-    name: 'mail',
-    path: '/mail',
-    auth: 'required',
-    authz: pageAccess('mail'),
-    navigation: { title: 'navigation.mail', icon: Mail },
-    sidebar: {
-      backLabel: 'navigation.back',
-      primaryAction: { routeId: 'mailCompose', title: 'navigation.compose', icon: PenSquare },
-      footerItems: [{ routeId: 'settingsMail', icon: Settings }],
-      contentLoader: () => import('./sidebar/mail-sidebar.js'),
-    },
-    componentLoader: () => import('./pages/mail/layout.js'),
-    children: [
-      // child routes rendered inside the workspace
-    ],
+    routeId: '@nocobase/app-plugin-approvals:center',
+    componentLoader: () => import('./pages/pro-center.js'),
+    presentation: 'inherit',
   },
-]);
+],
 ```
 
-Constraints and runtime hooks for `route.sidebar`:
+## Client ServiceProviders, React Providers, and component exports
 
-- `sidebar` is allowed only on `defineAppRoutes()` entries with `auth: 'required'` and the application shell (not `layout: 'none'`). A descendant cannot declare a second `sidebar`, and settings routes cannot declare `sidebar` because settings already have their own sidebar.
-- In `primaryAction` and `footerItems`, `routeId` accepts a bare route name in the same package, `<packageName>:<name>` for another package, or `app:<name>` for an application route. The link appears only when the viewer's `authz` permits that target page.
-- A `contentLoader` component receives `{ routeId, collapsed, closeMobile }` (`AppClientRouteSidebarContentProps`) while the shell retains Back, `primaryAction`, `footerItems`, collapse state, and mobile drawer handling.
-- Inside a page, call `useRouteSidebarActive()` from `@nocobase/app-client` to detect whether the shell is displaying the module's independent sidebar; if it returns `undefined` (for example, in a custom shell or when disabled in `sidebarMenus`), render in-page fallback navigation.
+### Driving services and React contexts with `options`
 
-## Navigation badges, groups, layout modes, and header actions
+- **Client `ServiceProvider`**: constructor signature is `constructor(app: ClientApplication, context: ClientServiceProviderContext<TOptions>)`, giving access to `context.options` across `register()`, `boot()`, and `shutdown()`.
+- **`reactProviders`**: declare `name`, `component`, `layer` (`'root'` or `'application'`), and optional `before` / `after` ordering. Service mutations do not re-render React automatically; bridge updates through subscriptions or Context.
 
-### Menu groups and cross-package attachment
+### Plugin UI component ownership and ejectable pages
 
-- **Menu group**: declare `name`, `navigation`, and `children` without `componentLoader`. Omit `path` for a menu-only grouping, or specify `path` to prefix descendant URLs.
-- **Appending to another package's group**: a root route in `defineAppRoutes()` may declare `parent: '<package-name>:<group-name>'` (or a bare group name in the same package) to attach under an existing group or layout route. Its path is relative to the target, while its package and translation namespace remain the contributing plugin's. Entries inside `children` cannot also set `parent`.
+- **Component ownership and `#imports`**: shadcn / NocoBase UI Library primitives installed into a plugin belong to that plugin under `client/components/`, resolved through `package.json#imports` and `publishConfig.imports` (`#components/*`, `#hooks/*`, `#lib/*`). Keep runtime client value imports (`react`, `react-router`, `@base-ui/react`, `cn`, `lucide-react`) in `peerDependencies`. Component-only packages can export public subpaths without a `./client` plugin entry, though plugin-owned translations still require registering a locales entry.
+- **Ejectable pages (`nocobase.ejectable.client`)**: pages registered for `nocobase plugin eject` must stay pure composition modules, contain zero relative imports (`./` or `../`), and explicitly call `useTranslation('<packageName>')` whenever the page itself renders translated copy (see [Source customization](../delivery/source-customization.md)).
 
-### Navigation badges
+## Verification and testing
 
-`navigation.badge` renders a count next to a menu entry (such as unread notifications or pending tasks). Provide a React hook returning `{ count, tone?: 'default' | 'attention' }` or `undefined` (`undefined` or `0` renders nothing):
+Use `@nocobase/app-testing/client` (`renderWithApp`, `answerApi`) to verify real plugin registration, route navigation, permission hiding, and locale switching (see [Plugin testing](../delivery/testing.md)):
 
-```ts
-import { defineAppRoutes } from '@nocobase/app-client/plugins';
-import { useUnreadCount } from './hooks/use-unread-count.js';
-
-export default defineAppRoutes([
-  {
-    name: 'inbox',
-    path: '/inbox',
-    authz: 'skip',
-    navigation: {
-      title: 'navigation.inbox',
-      badge: () => {
-        const unread = useUnreadCount();
-        return unread ? { count: unread, tone: 'attention' } : undefined;
-      },
-    },
-    componentLoader: () => import('./pages/inbox.js'),
-  },
-]);
+```bash
+pnpm --filter @nocobase/app-plugin-help-center check
 ```
 
-The badge hook runs inside the signed-in session and resets automatically when the user changes. Read cached query data kept fresh by a realtime topic or mutation invalidation; never fire an unmanaged HTTP request directly in the hook body on every render.
+## Related documentation
 
-### Layout modes and header actions
-
-- **Layout modes**: omit `layout` for the standard max-width shell layout; set `layout: 'fullWidth'` on a signed-in App Route or System settings page for wide boards or diagrams; set `layout: 'none'` (App Routes only) for fullscreen or print views while preserving sign-in and `authz`. Children share their parent's layout.
-- **Header actions**: contribute top-bar buttons left of the account menu through `headerActions: defineHeaderActions([...])` in `defineClientPlugin()`. Set a unique `name`, `order`, `component`, optional `badge`, optional `visibility: 'optional'`, and `routeId` (`<packageName>:<routeName>`) so excluding or denying the target page hides the shortcut automatically. For an optional shortcut to another plugin's page, omit `routeId` and guard rendering with `useHasRoute('<packageName>:<routeName>')`.
-- **Overrides and exclusions**: document stable `<packageName>:<routeName>` IDs so Apps can replace a page via `routeComponentOverrides` (preserving route path, auth, authz, navigation, and children) or omit routes via `excludedRouteIds` in `defineAppRuntime()`. Check `useHasRoute()` before rendering links to optional plugin pages.
-
-## Ejectable client pages
-
-If applications may copy and customize a plugin's page via `nocobase plugin eject`, follow these rules for every page listed in `package.json` under `nocobase.ejectable.client` (keyed by its route `name`):
-
-- **Keep the page file as composition.** Put data fetching, form state, and saving into exported hooks and reusable components; the page module only wires them together and default-exports the page.
-- **Import by package name only.** An ejectable page file must contain no relative imports (`./` or `../`). Import plugin hooks and components through public package entries (such as `@nocobase/app-plugin-users/client`) and generic UI from `#components/*`, `#hooks/*`, and `#lib/*`.
-- **Bind the plugin namespace explicitly when rendering own text.** Call `useTranslation('<package name>')` with the literal package name if the page renders text of its own, because once ejected into the App's `client/overrides/` it no longer inherits the plugin's default route namespace. Pages that only compose components or redirect need no `useTranslation` call.
-- **Verify with `validateEjectableManifest()` and `pnpm plugins:check`.** Changing a listed route name or the public exports used by an ejectable page is a breaking contract change.
-
-See [Ejectable pages and API routes](../delivery/source-customization.md) for full authoring and packaging rules, and [Pages, routes, and navigation](../../app/client/pages-and-menus.md) for application-level routing composition.
+- Core client guides: [Pages and menus](../../app/client/pages-and-menus.md), [Client services and container](../../app/client/services-and-container.md), [Components](../../app/client/components.md)
+- Companion plugin extensions: [Server extensions](server.md), [Configuration extensions](configuration.md), [Internationalization extensions](i18n.md)
+- Ejectable pages and layout: [Source customization](../delivery/source-customization.md), [Plugin structure](../start/plugin-structure.md)

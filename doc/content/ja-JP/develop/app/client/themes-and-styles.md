@@ -1,329 +1,140 @@
 ---
 title: テーマとスタイル
-metaDescription: NocoBase 3 のセマンティックトークンによるスタイリング、compact と default プリセットの違い、client/theme/theme-presets.ts への独自プリセット登録、ブランドと外観の既定設定を解説します。
+metaDescription: "NocoBase 3 のセマンティックテーマトークンと Tailwind CSS v4 で UI をスタイリングし、compact と default プリセットの差分と密度補正、カスタムプリセット登録、useAppTheme によるアカウント同期、ブランド Logo フォールバックとレイアウト設定を解説します。"
 ---
 
-業務の画面は、アプリの既存の shadcn コンポーネントとセマンティックなテーマのトークンで作ります。色、間隔、フォント、角の丸みはテーマのファイルで変更し、一覧、フォーム、ダイアログがまとめて追従するようにします。NocoBase UI Library のコンポーネントと業務ブロックも、同じコンポーネントの慣習に従います。
+NocoBase 3 のスタイリングは Tailwind CSS v4 と実行時セマンティック CSS 変数を基盤としています。色・余白・タイポグラフィ・角丸・影をテーマ CSS で一元管理することで、業務画面・shadcn プリミティブ・NocoBase UI Library ブロックが一貫してプリセットとライト／ダーク切替に追従します。
 
-製品カタログの例は、既定のテンプレート `1.0.0-beta.85` を使います。製品の一覧、編集のダイアログ、3 つのプリセットが含まれます。製品の編集はメモリに残り、再読み込みでリセットされます。見た目の設定は、テンプレートのブラウザーのストレージの仕組みを使います。各機能を試す前に [サンプルを実行](#サンプルのソースとセットアップ) できます。
+## ライト／ダークモードとテーマプリセット体系
 
-## カラーモードとテーマのプリセット
+### セマンティックトークン一覧と Tailwind v4 の影マッピング
 
-見た目には、独立した 2 つの設定があります。
+`client/styles.css` では `@import './theme/themes/default.css'` を **必ず先頭** に読み込み、続けて `compact.css` や独自プリセットを読み込みます。また `@theme` で `--shadow-*: initial` にリセットしたうえで `@utility shadow-*` を `shadow-(--shadow-*)` へマッピングし、影を実行時 CSS 変数として保ちます。
 
-- **カラーモード**：`light`、`dark`、`system` のいずれかで、ライトとダークのどちらのルールを使うかを選びます。`system` はオペレーティングシステムに従います。
-- **テーマのプリセット**：パレット、フォント、密度、角の丸み、影。各プリセットはライトとダークの両方のモードに対応します。プリセットを選んでも、カラーモードは変わりません。
+各プリセットが定義するトークン構成は次のとおりです。
 
-既定のテンプレートには 2 つのプリセットが含まれます。色（32 のコアトークンと 4 つのステータストークン）、フォント、影、`--app-content-max-width`（`1440px`）は共通で、密度だけが異なります。
+| スコープ | 数 | 内容 |
+| --- | --- | --- |
+| ライトブロック（計 79） | コア色 32 ＋ ステータス 4 ＋ 認証ブランド 3 ＋ 寸法・文字・影 40 | コア色 32（`bg-hover` に展開される `--hover` を含む）、ステータス色 4（`--status-success`・`--status-success-background`・`--status-warning`・`--status-warning-background`）、認証ブランド色 3（`--auth-brand-background`・`--auth-brand-highlight`・`--auth-brand-muted`）、フォントスタック 4、`--spacing`、`--text-*` 26、`--shadow-*` 7、`--app-content-max-width: 1440px`、`--radius: 0.5rem` |
+| ダークブロック（計 36） | コア色 32 ＋ ステータス 4 | `--hover` を含む全 32 コア色と 4 ステータス色のダーク上書き |
+| グローバルレイアウト（`styles.css`） | シェル補助変数 | `--app-header-height: calc(var(--spacing) * 16)` および `.theme-preview` 用スケール変数（`--preview-pad`・`--preview-gap`・`--preview-row`） |
 
-| プリセット ID | 表示名 | 役割 | `--spacing` | `--radius` | 行の高さ |
-| --- | --- | --- | --- | --- | --- |
-| `compact` | Compact | `themePresets` の先頭：既定かつフォールバック | `0.225rem` | `0.5rem` | Tailwind 既定より引き締めた設定 |
-| `default` | Spacious | ゆとりのある代替プリセット。`default.css` が単独の `:root` と `:root.dark` のフォールバックも担う | `0.25rem` | `0.5rem` | Tailwind 既定 |
+### compact と default プリセットの差とコンポーネント密度補正
 
-`default` は履歴上残っているプリセット ID であり、既定を自動選択する指示ではないため、ラベルは **Spacious** になっています。以下の例では独自の `brand` プリセットも登録しています。
+既定テンプレートは `compact`（既定のコンパクト密度）と `default`（標準密度）の 2 プリセットを備えます。
 
-これらのファイルはアプリのテンプレートに属し、アプリで管理できます。
+- **基本密度**：`default.css` は `--spacing: 0.25rem`、`compact.css` は `--spacing: 0.225rem` です。
+- **コンポーネント単位の補正**：`compact.css` では `[data-slot='switch']` と `[data-slot='chart']:has(.recharts-pie)` に対して `--spacing: 0.25rem` を復元し、スイッチや円グラフの崩れを防いでいます。
+- **テスト契約**：`tests/client/theme-tokens.test.ts` はプリセット間で `--spacing`・`--radius`・`--text-*` の差分を許容し（`compact` の `--spacing` が `default` より小さいことを検証）、非寸法の色・フォントトークンは完全一致を要求します。
 
-| ファイル | 役割 |
-| --- | --- |
-| `client/theme/themes/*.css` | プリセットごとのライト、ダーク、`.theme-preview` の CSS 変数ルール |
-| `client/styles.css` | プリセットのインポート（`default.css` を先頭）と Tailwind のトークン接続 |
-| `client/theme/theme-presets.ts` | プリセット一覧（`id` と `labelKey`）。クライアント UI と `server/config/client.ts` の双方から参照される |
-| `client/theme/theme-provider.tsx`、`theme-context.ts`、`theme-account.tsx` | `AppThemeProvider`、`useAppTheme()`、アカウント設定の永続化とタブ間同期を担う `ThemeAccountSync` |
-| `client/theme/theme-settings.tsx`、`client/pages/me/appearance.tsx` | アカウントメニューの **Theme** サブメニューと **Personal settings › Preferences** のプレビューカード |
-| `client/theme/theme-preferences.ts` | ストレージキー、設定既定値の解決、起動時に呼ばれる `initializeTheme()` |
+## テーマ変数を使ったコンポーネント記述
 
-`AppThemeProvider` は、すでにアプリのルートに登録されています。業務のコンポーネントはその状態を使うだけで、別の Provider も `shadcn init` や `shadcn apply` の実行も必要ありません。
+### 色、ホバー、ステータスバッジ、インタラクション
 
-## テーマのトークンでコンポーネントを作る
+業務画面では Tailwind パレット色（`bg-blue-600` など）や 16 進カラーを直書きせずセマンティッククラスのみを使用します（`pnpm lint` が自動検査します）。
 
-### 色と操作の状態
+- **背景・文字・枠線**：`bg-background`・`bg-card`・`bg-muted`・`text-foreground`・`text-muted-foreground`・`border-border`。
+- **ホバー**：テーブル行やメニュー項目、クリック可能カードには `hover:bg-hover`（`--hover`）を使用します。
+- **ステータス表示**：列挙状態は `#components/status-badge` の `<StatusBadge tone="neutral | info | warning | success" />` を用い、塗りつぶし主色の `<Badge>` は避けます。
 
-クラスは固定の色ではなく、目的で選びます。カタログのパネルは `bg-card text-card-foreground` を使い、補足のテキストには `text-muted-foreground` を使います。
+### 余白、角丸、文字、スクロールバー規約
 
-```tsx
-// client/pages/products/index.tsx: panel markup inside the component
-<section className='overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-sm'>
-  <div className='flex flex-col gap-2 border-b border-border p-6'>
-    <h2 className='font-heading text-lg font-semibold'>{t('products.inventory')}</h2>
-    <p className='text-sm text-muted-foreground'>{t('products.editHint')}</p>
-  </div>
-  <DataTable columns={columns} data={products} pagination={false} getRowId={(product) => product.id} />
-</section>
+- 余白・角丸・文字サイズは任意ピクセル（`p-[13px]` 等）ではなく標準スケール（`p-4`・`gap-3`・`rounded-md`・`text-sm`）を使い、プリセット切替に追従させます。
+- `client/styles.css` は既定で自動非表示スクロールバー（`[data-scrolling]`）を適用します。横スクロールを常時表示したいテーブルやコード領域には `.scroll-shown` クラスを付与します。
+
+## テーマプリセットのカスタマイズと追加
+
+### 既存プリセットの変更と theme-tokens テスト契約
+
+`client/theme/themes/default.css` や `compact.css` を変更したら `pnpm test` を実行し、`tests/client/theme-tokens.test.ts` が通ることを確認します。登録済み全プリセットの 32 コア色・共有トークン・`.theme-preview` セレクターと、Tailwind 出力の `var(--...)` 展開が検証されます。
+
+### カスタムプリセット登録とモバイル theme-color
+
+独自プリセット（例：`brand`）を追加する手順は次のとおりです（`package.json#imports` に **`#theme/*` エイリアスは存在しない** ため、相対パスでインポートします）。
+
+1. `client/theme/themes/brand.css` に `[data-theme='brand']`・`.dark[data-theme='brand']`・`.theme-preview[data-theme='brand']` の必須変数を定義します。
+2. `client/styles.css` の `default.css` より後に `@import './theme/themes/brand.css'` を追加します。
+3. `client/theme/theme-presets.ts` にプリセットを登録します（クライアント UI とサーバーの `server/config/client.ts` 双方が参照します）。
+
+```ts
+// client/theme/theme-presets.ts
+export const themePresets = [
+  { id: 'compact', labelKey: 'appearance.themes.compact' },
+  { id: 'default', labelKey: 'appearance.themes.default' },
+  { id: 'brand', labelKey: 'appearance.themes.brand' },
+] as const;
 ```
 
-`DataTable` はアプリの既存のテーブルコンポーネントで、`columns` と `products` はこのページで定義しています。インポート、列の定義、データについては [製品ページのソース](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/pages/products/index.tsx) を参照してください。
+4. `client/locales/en-US.ts`・`client/locales/zh-CN.ts`・`client/locales/ja-JP.ts` に `appearance.themes.brand` を追加します。
+5. **モバイルブラウザーのツールバー色**：`client/theme/theme-preferences.ts` の `applyThemeColor()` は `<meta name="theme-color">` に `#002ad1`（ライト）／`#070707`（ダーク）を固定設定しているため、ブランド色相を変える場合は合わせて更新します。
 
-面と前景のクラスは組で選びます。
+## 実行時の外観参照と切り替え
 
-| 目的 | クラス |
-| --- | --- |
-| ページ | `bg-background text-foreground` |
-| カードとパネル | `bg-card text-card-foreground` |
-| 浮いている面 | `bg-popover text-popover-foreground` |
-| 主要な操作 | `bg-primary text-primary-foreground` |
-| 補足のテキスト | `text-muted-foreground` |
-| 区切り線とエラーのテキスト | `border-border`、`text-destructive` |
+### useAppTheme とアカウント設定同期
 
-ホバー、フォーカス、無効の状態をすでに扱っている既存のボタン、入力欄、ダイアログを再利用します。列挙ステータスには `#components/status-badge` の `StatusBadge` を使い、`--status-success`、`--status-success-background`、`--status-warning`、`--status-warning-background` や `--primary`、`--muted` のトークンに従います。検証に失敗したときは、色だけに頼らず、`aria-invalid` を設定してエラーメッセージを表示します。[編集フォームのソース](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/pages/products/edit.tsx) を参照してください。
-
-**Light → Compact** を選び、パネル、テーブル、ステータスのバッジを確認します。続いて **Dark** を選ぶと、同じコンポーネントがダークのトークンを使います。
-
-![Compact プリセットでの製品一覧とセマンティックな色](https://static-docs.nocobase.com/v3/core/themes-and-styles/compact-light.png)
-
-### 間隔、角の丸み、フォント
-
-寸法にもテーマのユーティリティを使います。上の例では、`p-6` は `--spacing` を、`rounded-lg` は `--radius` を、`shadow-sm` は `--shadow-sm` を読み取ります。見出しには `font-heading`、本文には `font-sans`、コードや SKU には `font-mono` を使います。
+`AppThemeProvider` は `client/react-providers.ts` により `'root'` 層（`name: 'theme'`）にマウントされます。コンポーネントからは `useAppTheme()` を呼び出します。
 
 ```tsx
-// client/pages/products/index.tsx: contents of the SKU column
-<code className='text-sm text-muted-foreground'>{row.original.sku}</code>
-```
+import { useAppTheme } from '../theme/index.js';
 
-`text-sm` は、フォントサイズのトークンと行の高さのトークンの両方を使います。合わない固定の高さのままフォントサイズを変えると、入力欄やボタンのテキストが切れることがあるため、密度を調整するときはこれらの操作を確認してください。
+export function ThemeQuickSwitch() {
+  const { mode, resolvedMode, setMode, preset, setPreset } = useAppTheme();
 
-**Spacious** を選ぶと、色はそのままでテーブルとパネルの間隔が広がります。**Brand** では、セリフ体の見出しと大きな角の丸みも示しています。[独自プリセットを登録する](#独自プリセットを登録する) を参照してください。
-
-![Spacious プリセットでの製品一覧](https://static-docs.nocobase.com/v3/core/themes-and-styles/default-light.png)
-
-## テーマのプリセットをカスタマイズする
-
-### 既存のプリセットを変更する
-
-その CSS ファイルを直接編集します。この例では、`compact.css` の `--spacing` をテンプレートの `0.225rem` から `0.21rem` に変えています。
-
-```css
-/* client/theme/themes/compact.css: a token in the existing rule */
-:root[data-theme='compact'],
-.theme-preview[data-theme='compact'] {
-  /* Retain the other tokens. */
-  --spacing: 0.21rem;
+  return (
+    <button
+      type="button"
+      onClick={() => setMode(resolvedMode === 'dark' ? 'light' : 'dark')}
+    >
+      {preset} / {mode}
+    </button>
+  );
 }
 ```
 
-**Compact** を選ぶと、[Compact のスクリーンショット](#色と操作の状態) のように、製品のパネル、ボタン、テーブルが詰まります。`.theme-preview` は、見た目の選択のサムネイルにも同じトークンを適用します。
+- **初期描画のちらつき防止**：`client/index.tsx` が React マウント前に `initializeTheme(base, presets)` を同期実行し、`localStorage`（`nocobase:<encodedBase>:theme:color-scheme` / `preset`）または既定値を即時反映します。
+- **サインイン後のアカウント同期**：`AppLayout` の `ThemeAccountSync` が `@nocobase/app-plugin-users/client/preferences`（`useUserPreferenceStore`）の `theme.mode` と `theme.preset` と同期します。
 
-テンプレートの Compact と Spacious のプリセットは、色、フォント、影を共有し、密度だけが異なります。`tests/client/theme-tokens.test.ts` が `compact.css` と `default.css` の色、フォント、影の一致を検証するため、共通のパレットやフォントを更新するときは両方のファイルを変更します。別の見た目を並べて残したい場合は、別のプリセットを追加します。ブラウザーやアカウントの設定と構成が ID を参照しているため、既存の ID は変えないでください。
+### タブ間分離と保存失敗時のロールバック
 
-[Compact プリセットのソースを見る](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/theme/themes/compact.css)
+- **サインイン中のタブ間分離**：同一ブラウザーの別タブで別アカウントにログインしても外観が乗っ取られないよう、サインイン中は `AppThemeProvider` が `localStorage` の `StorageEvent` 同期を抑止します（未ログイン時のみタブ間同期）。
+- **保存失敗時のロールバック**：サーバー保存に失敗した場合、`ThemeAccountSync` は `useToaster()` でエラートーストを表示し直前のモードとプリセットへ戻します。
 
-### 独自プリセットを登録する
+## ブランドとレイアウト外観の設定
 
-完全なプリセット（`compact.css` または `default.css`）を `client/theme/themes/brand.css` にコピーし、そのセレクターの ID を `brand` に変えます。32 の色トークン、ステータストークン、色以外のトークンをすべて残してから、必要な値を調整します。下の抜粋は一部の変更を示しています。残りのトークンは [Brand プリセットの全体](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/theme/themes/brand.css) に含まれています。
+### タイトル、Logo 複数バリアントのフォールバック連鎖、透かし規則
 
-```css
-/* client/theme/themes/brand.css: excerpt */
-:root[data-theme='brand'],
-.theme-preview[data-theme='brand'] {
-  /* Retain the remaining tokens from the complete preset. */
-  --font-heading: var(--font-serif);
-  --spacing: 0.25rem;
-  --radius: 0.75rem;
-  --primary: #0f766e;
-  --primary-foreground: rgb(255 255 255);
-  --accent: #f0fdfa;
-  --accent-foreground: #115e59;
-  --ring: var(--primary);
-}
-
-:root.dark[data-theme='brand'],
-:root.dark .theme-preview[data-theme='brand'] {
-  /* Retain the full set of dark color tokens. */
-  --primary: #5eead4;
-  --primary-foreground: #042f2e;
-  --accent: #134e4a;
-  --accent-foreground: #99f6e4;
-  --ring: var(--primary);
-}
-```
-
-値は HEX、RGB、OKLCH などの完全な CSS の色で、追加の `hsl()` で包みません。背景と前景は一緒に調整し、ライト、ダーク、`.theme-preview` のセレクター（`--font-heading: var(--font-sans)` や `--sidebar: var(--card)` などのエイリアス宣言を含む）を網羅します。新しいプリセットに単独の `:root` や `:root.dark` のルールを含めないでください。それらを持てるのは `default.css` だけです。
-
-続いて、プリセットを 3 か所に接続します。
-
-1. `client/styles.css` で、既存のプリセットのあとにインポートします。`default.css` は先頭のままにします。
-
-   ```css
-   @import './theme/themes/default.css';
-   @import './theme/themes/compact.css';
-   @import './theme/themes/brand.css';
-   ```
-
-2. `client/theme/theme-presets.ts` に追加します。`compact` は先頭（組み込みフォールバック）のままにします。
-
-   ```ts
-   // client/theme/theme-presets.ts
-   export const themePresets = [
-     { id: 'compact', labelKey: 'appearance.themes.compact' },
-     { id: 'default', labelKey: 'appearance.themes.default' },
-     { id: 'brand', labelKey: 'appearance.themes.brand' },
-   ] as const;
-
-   export type ThemePresetId = (typeof themePresets)[number]['id'];
-   ```
-
-3. 既存の翻訳を残したまま、アプリのロケールファイルを拡張します（`client/locales/system/` は編集しません）。英語のエントリーを下に示します。ほかのロケールでも同じように `appearance.themes` を拡張します。[クライアント多言語対応](i18n.md) を参照してください。
-
-   ```ts
-   // client/locales/en-US.ts: a field in the enUS object
-   appearance: {
-     ...systemEnUS.appearance,
-     themes: { ...systemEnUS.appearance.themes, brand: 'Brand' },
-   },
-   ```
-
-`client/theme/theme-presets.ts` に登録すると、シェルや設定ページのコンポーネントを変更しなくても、すべての組み込み外観 UI に自動で表示されます。
-
-- **System settings › Appearance**（`/settings/appearance`）：`server/config/client.ts` が `themePresets` を直接読み込んで `client.app.defaultTheme` の列挙候補を生成するため、管理者はサムネイルプレビュー付きで既定プリセットを選べます。
-- **Personal settings › Preferences**（`/me/preferences`）：`themePresets` の各項目を独立した `.theme-preview` カードとして描画します。
-- **Account menu › Theme**：登録順で全プリセットを一覧表示します。
-
-[スタイルシートの入口](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/styles.css)、[プリセットの一覧](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/theme/theme-presets.ts)、[ロケールのソース](https://github.com/nocobase/docs-examples-v3/tree/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/locales) に、実装の全体があります。
-
-**Brand** を選んでから **Light** と **Dark** を選ぶと、主要な色、見出しのフォント、角の丸みが一緒に変わる様子が見られます。
-
-![ライトモードの Brand プリセット](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-light.png)
-
-![ダークモードの Brand プリセット](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-dark.png)
-
-## 実行時に見た目を読み取って変更する
-
-### useAppTheme でアカウント同期付きのカラーモードとプリセットを切り替える
-
-現在のテンプレートでは、`client/theme/index.ts` から `useAppTheme()` をインポートします。`mode`（`'light' | 'dark' | 'system'`）、`resolvedMode`（`'light' | 'dark'`）、`preset`、`setMode()`、`setPreset()` を返し、変更すると即座に画面と初回描画用キャッシュへ反映され、`ThemeAccountSync` を通じてサインイン中アカウントの設定（`/api/users/me/preferences` の `theme.mode` と `theme.preset`）にも保存されます。
-
-```tsx
-import { useAppTheme } from '../../theme/index.js';
-import { themePresets } from '../../theme/theme-presets.js';
-import { Button } from '#components/ui/button';
-
-// AppThemeProvider 配下のコンポーネント内
-const { mode, resolvedMode, preset, setMode, setPreset } = useAppTheme();
-
-{(['light', 'dark', 'system'] as const).map((nextMode) => (
-  <Button
-    key={nextMode}
-    variant={mode === nextMode ? 'default' : 'outline'}
-    aria-pressed={mode === nextMode}
-    onClick={() => setMode(nextMode)}
-  >
-    {t(`appearance.${nextMode}`)}
-  </Button>
-))}
-
-{themePresets.map(({ id, labelKey }) => (
-  <Button
-    key={id}
-    variant={preset === id ? 'default' : 'outline'}
-    aria-pressed={preset === id}
-    onClick={() => setPreset(id)}
-  >
-    {t(labelKey)}
-  </Button>
-))}
-```
-
-`system` モードで実際に適用されているライトかダークかを判定するには、`mode === 'dark'` ではなく `resolvedMode`（ブラウザー側の状態だけ読む場合は `next-themes` の `useTheme().resolvedTheme` も可）を使います。`next-themes` の `useTheme().setTheme()` は現在のブラウザーだけを更新しアカウントには保存しないため、ユーザー操作用の切り替えには `useAppTheme()` を使ってください。
-
-業務のコンポーネントで、ストレージキー（`nocobase:<scope>:theme:color-scheme`、`nocobase:<scope>:theme:preset`）や `<html>` の属性を直接操作したり、見た目の選択の 2 つ目のコピーをローカル状態に持ったりしないでください。
-
-![システムモードで、ライトの見た目が適用されている状態](https://static-docs.nocobase.com/v3/core/themes-and-styles/system-light.png)
-
-![Brand とそのダークのサムネイルが表示された見た目のパネル](https://static-docs.nocobase.com/v3/core/themes-and-styles/appearance-preview.png)
-
-[サンプルアプリの外観切り替えコンポーネントを見る](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/pages/products/appearance-controls.tsx)
-
-## ブランドと見た目の既定値を設定する
-
-### 既定の外観とブランド資産を設定する
-
-アプリの既定外観とブランド情報は、`app-brand.tsx`、`sidebar-footer.tsx`、`index.html` を直接編集するのではなく、**System settings › Appearance**、CLI、または `config.yml` の `client.app` と `client.layout` で設定します。
-
-```bash
-pnpm nocobase config set client.app.defaultColorScheme=dark client.app.defaultTheme=brand --json
-```
+`config/config.yaml` の `client.app` セクションで設定します。
 
 ```yaml
 client:
   app:
-    title: Acme Workspace
-    defaultColorScheme: dark # light | dark | system
-    defaultTheme: brand      # client/theme/theme-presets.ts に登録した ID
+    title: Acme Commerce
+    defaultColorScheme: system # light | dark | system
+    defaultTheme: compact
     logo:
-      light: /logo-light.svg
-      dark: /logo-dark.svg
-      mark: /mark.svg
-      markDark: /mark-dark.svg
-    favicon: /favicon.svg
-    watermark: ''            # 画像パスまたは URL。'' で非表示、省略時は既定の NocoBase 背景図形
-  layout:
-    sidebarVariant: sidebar  # sidebar | floating | inset
-    sidebarFooter: default   # default | compact | false | { title, subtitle?, href? }（Professional と Enterprise）
+      light: /assets/logo-light.svg
+      dark: /assets/logo-dark.svg
+      mark: /assets/mark.svg
+      markDark: /assets/mark-dark.svg
+    favicon: /assets/favicon.png
+    watermark: "" # '' で非表示、省略時は既定の幾何学透かし。パス・https URL・data:image/・旧 boolean 対応
 ```
 
-`client.app.logo` には単一のパスまたは URL のほか、`{ light, dark, mark, markDark }` オブジェクトを指定できます（`light` と `dark` は展開時のサイドバー、`mark` と `markDark` は折りたたみサイドバーやサインイン画面向けで、未指定時は `light` 方向へフォールバックします）。サーバーは `title`、`favicon`、マーク URL（`og:image`、`twitter:image`）を初期 HTML に埋め込むため、クライアントの JavaScript が動く前からブラウザーのタブや共有リンクにブランドが表示されます。
+ブランド解決の正確なルール：
 
-`client.app.defaultColorScheme` や `client.app.defaultTheme` の代わりに `AppThemeProvider` へ `defaultTheme` プロパティを直接渡さないでください。起動時の `initializeTheme()` と React のマウント時で異なる既定値が使われるおそれがあります。
+- **Logo フォールバック連鎖**：`base = light ?? mark ?? dark ?? markDark`、`light = base`、`dark = dark ?? base`、`mark = mark ?? base`、そして **`markDark` は `markDark -> mark -> dark -> light`** の順でフォールバックします。カスタム Logo を 1 つでも設定すると `customLogo: true` となり、認証画面の NocoBase 紹介パネルが非表示になります。
+- **サーバー HTML 注入と `og:image`**：`runtime-html.ts` が `<title>` と `<link rel="icon">`（`apple-touch-icon` / `mask-icon` は維持）を書き換え、`og:image` / `twitter:image` には **`mark -> light -> dark -> markDark`** 順を使用します。インライン `data:image/` は `favicon` とクライアント Logo のみ許可され、**`og:image` / `twitter:image` では拒否** されます。ルート相対パスが絶対 URL に変換されるのは `app.publicOrigin` 設定時のみです。
 
-新しいプライベートウィンドウで製品のページを開きます。**Dark** と **Brand** が選択されているはずです。これはユーザーの明示的な設定を保存せずに、既定値を適用するものです。
+### サイドバー形式、フッター設定、公開設定の境界
 
-![設定したダークの Brand の既定値を使う新しいブラウザー](https://static-docs.nocobase.com/v3/core/themes-and-styles/configured-defaults.png)
+- **サイドバー形式**：`client.layout.sidebarVariant` は `'sidebar'`・`'floating'`・`'inset'` を指定できます（`'inset'` ではコンテンツ背景変数が再マップされます）。
+- **サイドバーフッターとエディション制限**：`client.layout.sidebarFooter` は `'default'`・`'compact'`・`false`・`{ title, subtitle?, href? }` に対応しますが、**オブジェクト形式は Pro / Enterprise 版限定** です（コミュニティ版は暗黙に `'default'` へフォールバック）。
+- **設定空間の区別**：`client.app.*` と `client.layout.*` は `app.config.get(...)` で読むクライアント設定であり、サーバー公開設定の `app.config.public.get(...)` とは分離されています（[サービスとコンテナ](services-and-container.md)）。
 
-この例の初期設定に戻します。
+## テーマ表示の検証
 
-```bash
-pnpm nocobase config set client.app.defaultColorScheme=system client.app.defaultTheme=compact --json
-```
+変更後は次の 3 点を確認します。
 
-[サンプルの設定を見る](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/config.example.yml)
-
-### アカウント設定、ブラウザーキャッシュ、既定値の優先順位
-
-カラーモードとプリセットはそれぞれ独立して解決されます。
-
-- サインイン済みユーザーでは、`ThemeAccountSync` がアカウントに保存された設定（`theme.mode`、`theme.preset`）を優先し、未設定なら `config.yml` の既定値（`client.app.defaultColorScheme`、`client.app.defaultTheme`）、さらに組み込みのフォールバック（`system` と `themePresets` 先頭の `compact`）を使います。ブラウザーの `localStorage` はアプリのマウントパス（`resolveAppBase()`）単位で分離され、初回描画のキャッシュとして働きます。
-- サインアウト状態やアカウント同期のない単独サンプルでは、ブラウザー保存値、`config.yml`、組み込みフォールバックの順に解決します。
-- 無効なモードや未登録のプリセット ID は無視されます。既定値はユーザーの明示選択としてストレージに書き込まれないため、`config.yml` や **System settings › Appearance** の変更は未選択ユーザーにすぐ反映されます。
-
-[設定の解決のソースを見る](https://github.com/nocobase/docs-examples-v3/blob/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles/client/theme/theme-preferences.ts)
-
-## 使われているテーマを確認する
-
-プリセットを編集したら、ライトモード、ダークモード、狭いレイアウトで、実際のページを確認します。本文、補足のテキスト、主要なボタン、キーボードのフォーカス、ダイアログには特に注意してください。前景と背景のコントラストは一緒に確認します。CSS のビルドが成功しても、読みやすさは確認できません。
-
-**Arc desk lamp** を選び、製品名を消して、価格に `-1` を入力し、**Save** を選びます。ダイアログは入力を保ち、2 つのエラーを表示して、名前のフィールドにフォーカスを移すはずです。修正して保存すると一覧が更新され、再読み込みするとデモのデータに戻ります。Escape でキャンセルすると、ダイアログを開いた製品のリンクにフォーカスが戻ります。
-
-![ライトの Brand プリセットでの検証エラーとフォーカス](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-error-light.png)
-
-![ダークの Brand プリセットでの検証エラーとフォーカス](https://static-docs.nocobase.com/v3/core/themes-and-styles/brand-error-dark.png)
-
-狭い画面では、見た目の操作が縦に並びます。幅の広いテーブルは、ページ全体を広げるのではなく、自分の領域の中でスクロールします。
-
-サンプルのアプリのルートで、テーマとページのテストと型チェックを実行します。
-
-```bash
-pnpm exec vitest run tests/client/theme-tokens.test.ts tests/client/theme-preferences.test.ts tests/client/client-theme.test.tsx tests/client/app-locale-coverage.test.ts tests/client/products.test.tsx
-pnpm exec tsc -p tsconfig.json --noEmit
-```
-
-これらのテストは、トークンの網羅性、設定のフォールバック、切り替え、フォームの操作を網羅しています。サンプルの README には、ブラウザーのテストのコマンドが記載されています。スクリーンショットと自動のアサーションに加えて、目視での読みやすさの確認も必要です。
-
-## サンプルのソースとセットアップ
-
-[サンプルの全体と README](https://github.com/nocobase/docs-examples-v3/tree/d2a4fc7ef80558996299c2475abeefe049aa6874/apps/themes-and-styles) には、Node.js 24 以降と pnpm 11 が必要です。依存関係は、コミットされた `pnpm-lock.yaml` で固定されています。別のディレクトリでソースを取得します。
-
-```bash
-git clone https://github.com/nocobase/docs-examples-v3.git
-cd docs-examples-v3
-git checkout d2a4fc7ef80558996299c2475abeefe049aa6874
-cd apps/themes-and-styles
-pnpm install --frozen-lockfile
-pnpm nocobase config init --dialect sqlite --json
-pnpm nocobase config check --json
-pnpm dev
-```
-
-起動時に表示されるアプリの URL に `products` を付けます。`/main/` にマウントされたアプリでは、デモは `/main/products` にあります。デモのページにはサインインは不要です。SQLite はこの単独の例を実行するために使っており、テーマは特定のデータベースや外部のサービスに依存しません。既存のアプリでは、初期化し直さずに既存の設定を使ってください。
-
-README では、各使い方をソースファイルに対応付け、ブラウザーでのチェックを示し、検証の範囲を記録しています。カタログは固定の英語のデモデータを使い、製品の API は呼び出しません。
+1. `pnpm test` で `tests/client/theme-tokens.test.ts` が通ること。
+2. `pnpm lint` で業務画面に直書きカラーや任意寸法がないこと。
+3. ブラウザーでライト／ダークおよび `compact`／`default`（と独自プリセット）を切り替え、テーブルホバー・スイッチ・ダイアログ・ステータスバッジ・ログイン画面の視認性を確認すること。

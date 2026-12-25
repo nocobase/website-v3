@@ -1,44 +1,60 @@
 ---
 title: 認可
-metaDescription: NocoBase 3 の統一認可アーキテクチャを解説します。ページ権限と操作権限の 2 軸モデル、authz.resources.define の 3 段階登録、authz.guard と RepositoryPolicy、4 層データルール、API キー・Agent とリスク区分、検証まで網羅します。
+metaDescription: "NocoBase 3 サーバー側で @nocobase/app-plugin-authorization と 4 層データルールを構成する方法：server/config/authorization.ts、リソース・関連宣言、単一／複数テーブルポリシー、Repository 認可、API キー・Agent 準拠、ロールと拡張主体。"
 ---
 
-NocoBase 3 の認可はコアパッケージ `@nocobase/authorization` と標準プラグイン `@nocobase/app-plugin-authorization` で構成されます。フロントエンドは**ページ権限**でメニューと URL 遷移を制御し、サーバーは**操作権限**で API・UI ボタン・行／フィールドレベルのデータアクセスを一貫して制御します。ログイン認証とユーザー管理は[認証](authentication.md)を参照してください。
+NocoBase 3 では「ページを開けるか」と「API を呼び出してどの行・列を操作できるか」を統一認可モデルで分離管理します。判定エンジンは `@nocobase/authorization` と `@nocobase/app-plugin-authorization` が担い、行レベルのデータルールはプリインストール済みの 3 つのデータルールプラグインで合成されます。管理画面の操作手順は [権限管理](../../../manual/foundation/roles-and-permissions.md) を参照してください。
 
-## コアモデルと主体ごとの境界
+## コアモデルと設定構成
 
-### ページ権限と操作権限
+### ページ権限、操作権限と 3 種別アイデンティティの積集合
 
-プラットフォーム全体は、同型パッケージ `@nocobase/authorization/core` のヘルパーで生成する 2 つの概念に集約されます。
+`@nocobase/authorization/core` は 2 種類の参照識別子を使います。
 
-- **ページ権限（`pageAccess(pageId)`）**：`{ resource: { type: 'page', id }, action: 'access' }` を生成し、**ブラウザ上の人**がメニューを見て画面 URL を開けるかを制御します。ページ権限は本質的に `humanOnly` であり、API キーやアプリ内 Agent が保持・検証することはありません。
-- **操作権限（`actionAccess(resourceId, action)`）**：`{ resource: { type: 'resource', id }, action }` を生成し、業務操作・システム設定・拡張領域の操作を単一の仕組みで統一管理します（旧来の `settings` や `composite` のような分断型は使いません）。
+- **ページ権限（`pageAccess('<key>')`）**：メニュー表示とフロントエンドルート遷移のみを制御し（`page:<key>/access`）、**バックエンド API 権限は一切付与しません**。
+- **操作権限（`actionAccess('<resource>', '<action>')`）**：サーバー業務操作、対象 Collection、操作可能なフィールド一覧、行スコープを制御します。
 
-すべてのバックエンドリソースは `authz.resources.define(...)` に 1 度登録し、次の 3 つの直交属性で違いを表します。
+各操作は領域（`surface`：`app`・`settings`・`portalSurface(id)`）、テーブル紐付け（`collection`／`collections`）、リスク段階（`risk`：`normal`・`sensitive`・`high`）の 3 軸を持ちます。呼び出し主体ごとの実効権限：
 
-1. **所属領域（`surface`）**：省略時は `'app'`（メインアプリの業務操作）。システム設定は `'settings'`、独立コンテナプラグインは `authz.surfaces.register(...)` で登録した独自領域（マルチポータルの `portalSurface(portalId)` など）を指定します。
-2. **データ紐づけ（`collection` / `collections`）**：未指定なら純粋なオン／オフ操作、単一テーブル指定なら行レベル範囲を自動有効化、複数テーブルのスロット指定ならクロスコレクションやフィールド／リレーション単位の制御を行います。
-3. **リスク区分（`risk`）**：`'sensitive'` と `'high'` で影響の大きい操作を明示し、エディタの自動選択除外、確認ダイアログ、Agent への継承可否を制御します。
+| 主体種別 | 権限評価ルール | 重要境界 |
+| --- | --- | --- |
+| **ユーザーログインセッション** | 付与された全ロールの和集合＋4 層データルール | 保護済み `root` ロールは 4 層データルールをバイパス（`surface.beforeAuthorize` は依然適用） |
+| **スコープ付き個人 API キー** | 本人の現在権限 ∩ キーに選択された操作・オブジェクト範囲 | `auth.required({ scopedKeys: true })` を明示したルートのみ呼び出し可能 |
+| **システム API キー（サービスアカウント）** | システムキーに紐づくロール権限 | `allRecords` または明示的 `records` 指定のみ対応（本人依存スコープ不可） |
+| **アプリ内 Agent（`runToken`）** | 既定の呼び出し元追従（`caller_business`）または `custom` モード | 追従モードでは `settings` 以外の `normal` と **`sensitive`** 操作が自動対象となり、`surface === 'settings'`・`risk === 'high'`・`humanOnly` のみ除外されます。`custom` モードは明示選択と `agentDefault` で決まります |
 
-### 呼び出し主体ごとの権限交差
+### server/config/authorization.ts でのデータルールプラグイン有効化
 
-操作カタログは 1 つだけで、主体ごとの実効権限は交差で絞り込まれます。
+デフォルトテンプレートでは `app-plugin-authz-default-access`・`app-plugin-authz-sharing-rules`・`app-plugin-authz-restriction-rules` が `server/plugins.ts` に登録済みですが、**プラグイン登録だけでは動作せず**、`server/config/authorization.ts` の `plugins` 配列へ組み込む必要があります。
 
-| 主体 | ページ権限（`page`） | `risk: 'sensitive'` | `risk: 'high'` | その他の操作権限 | 行レベルデータ範囲 |
-| --- | --- | --- | --- | --- | --- |
-| **人（ロール）** | 設定可 | 設定可（全選択・テンプレート除外） | 設定可（要確認） | 設定可 | 4 層データルール |
-| **個人 API キー** | 保持不可 | 本人と同一なら継承／カスタムは明示選択可 | 本人と同一なら継承／カスタムは確認付きで選択可 | 所有者ロールとの交差 | 所有者の範囲を継承し、レコード指定でさらに絞り込み可 |
-| **システム API キー** | 保持不可 | 明示選択可（個人依存スコープは不可） | 確認付きで明示選択可 | 明示的に付与された集合 | サービス主体として評価し、レコード指定で絞り込み可 |
-| **アプリ内 Agent** | 保持不可 | 明示選択で利用可 | 本人追従時は除外／明示付与で利用可 | 対話中の人 ∩ Agent 許可集合（∩ 呼び出しキー） | 対話中の人の行範囲を動的に継承 |
+```ts
+import { defaultAccess } from '@nocobase/app-plugin-authz-default-access/server';
+import { restrictionRules } from '@nocobase/app-plugin-authz-restriction-rules/server';
+import { sharingRules } from '@nocobase/app-plugin-authz-sharing-rules/server';
+import { type AuthorizationConfig } from '@nocobase/app-plugin-authorization/server';
+import {
+  defineAppConfig,
+  type AppConfigFactory,
+} from '@nocobase/app-server/config';
 
-> [!NOTE]
-> ブラウザのデバイス認証（`/device`）でサインインした CLI は本人のセッションを持つため「人」として評価されます。外部ツールが API キーで呼び出す場合は API キーのルールが適用されます。
+const authorization: AppConfigFactory<AuthorizationConfig> = defineAppConfig(
+  () => ({
+    permissionSets: { rootSet: 'root', defaultSet: 'member' },
+    plugins: [defaultAccess(), sharingRules(), restrictionRules()],
+  }),
+);
 
-## リソースと業務操作の宣言
+export default authorization;
+```
 
-### 共有権限識別子
+- `rootSet: 'root'` は保護された最上位管理者ロールを指定します（`'member'` は指定不可）。
+- `defaultSet` が `'member'` の場合は全体フォールバックにならず、`auth.addUserInitializer` により新規ユーザー作成時に個別付与されます（`user.kind === 'service'` は除外）。
 
-副作用のない共有モジュール `shared/access.ts` にページと操作の定数をまとめ、`client/`、`server/`、`database/seeds/` から共通参照します。
+## リソース、操作とリレーション規則の宣言
+
+### 共有権限識別子と旧権限移行
+
+`shared/access.ts` にページ・操作定数を集約し、フロントエンド・バックエンド・Seed で共有します。
 
 ```ts
 import { actionAccess, pageAccess } from '@nocobase/authorization/core';
@@ -46,289 +62,318 @@ import { actionAccess, pageAccess } from '@nocobase/authorization/core';
 export const ORDERS_PAGE = pageAccess('sales.orders');
 export const ORDERS_VIEW = actionAccess('orders', 'view');
 export const ORDERS_CREATE = actionAccess('orders', 'create');
-export const ORDERS_EDIT = actionAccess('orders', 'edit');
+export const ORDERS_UPDATE = actionAccess('orders', 'update');
 export const ORDERS_APPROVE = actionAccess('orders', 'approve');
 ```
 
-ID は URL・翻訳ラベル・コンポーネント名から独立させて安定維持します。永続化済み ID を改名する場合は既存付与データのマイグレーションが必要です。
+既存操作を改名する場合はリソース定義に `legacyAliases` を宣言し、`defineAuthorizationMigrationV1` で既存ロールの付与内容を移行します。
 
-### 3 段階のリソース登録
+### 3 段階のリソース登録とネストリレーション書き込み
 
-サーバーの `ServiceProvider.boot()` で `authorizationToken` を解決し、要件に応じて 3 段階のいずれかで `authz.resources.define(...)` を呼び出します（同一リソース内で `collection` と `collections` / `scopes` は混在させません）。
+Provider の `boot()` で `authorizationToken`（`@nocobase/app-plugin-authorization/server`）を解決し、用途に応じて 3 段階から選びます。
 
-**1. テーブルなしのスイッチ操作**：設定変更やインデックス再構築など、行範囲を持たない操作向けです。
-
-```ts
-import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
-
-const authz = this.app.container.resolve(authorizationToken);
-const label = (key: string) => ({ key, ns: 'my-app' });
-
-authz.resources.define({
-  id: 'search.index',
-  surface: 'settings',
-  title: label('search.title'),
-  usedOn: ['settings.search'],
-  actions: {
-    read: { title: label('search.read'), defaultFor: ['settings.search'] },
-    rebuild: { title: label('search.rebuild'), requires: ['read'], risk: 'sensitive' },
-  },
-});
-```
-
-**2. 単一テーブル自動紐づけ（業務の約 8 割）**：`collection` を指定するだけでデータベース登録と行レベル範囲が有効になります。標準のマッピングは `view` / `read` → `read`、`create` → `create`、`delete` → `delete`、`edit` および独自ドメイン動詞 → `update` です（必要時は `on` で上書きします）。
+1. **テーブル非依存スイッチ**：`collection`/`collections` を省略し `actions` のみ定義。
+2. **単一テーブルリソース（`collection`）**：`on`（`'read' | 'create' | 'update' | 'delete'`）、許可列 `fields`、ネスト書き込み規則 `relations` を宣言します。
 
 ```ts
 authz.resources.define({
   id: 'orders',
-  title: label('orders.title'),
-  usedOn: ['sales.orders'],
+  title: { key: 'authz.orders.title', ns: APP_NS },
   collection: 'orders',
-  recordAccess: ['recordsIOwn', 'allRecords', 'customFilter'],
+  surface: 'app',
+  usedOn: ['sales.orders'],
   actions: {
-    view: { title: label('orders.view'), defaultFor: ['sales.orders'], agentDefault: true },
-    create: { title: label('orders.create'), requires: ['view'] },
-    edit: { title: label('orders.edit'), requires: ['view'] },
-    approve: {
-      title: label('orders.approve'),
-      requires: ['view'],
+    view: {
+      title: { key: 'authz.orders.view', ns: APP_NS },
+      on: 'read',
+      fields: ['id', 'orderNo', 'status', 'amount', 'customerId', 'ownerId'],
+    },
+    create: {
+      title: { key: 'authz.orders.create', ns: APP_NS },
+      on: 'create',
+      fields: ['orderNo', 'amount', 'customerId'],
+      relations: {
+        items: { create: { fields: ['sku', 'quantity'] } },
+      },
+    },
+    update: {
+      title: { key: 'authz.orders.update', ns: APP_NS },
       on: 'update',
+      fields: ['amount', 'customerId'],
+    },
+    approve: {
+      title: { key: 'authz.orders.approve', ns: APP_NS },
+      on: 'update',
+      fields: ['status'],
       risk: 'sensitive',
+      requires: [ORDERS_VIEW],
     },
   },
 });
 ```
 
-**3. 複数テーブルの名前付きスロット（クロスコレクション／フィールド・リレーション制御）**：`collections` でスロット名を定義し、各操作の `scopes` で `slot`、`on`、`fields`、`relations` を明示します。API キーのレコード単位制限を使う場合は主スロットを `objectSlot` に指定します。
+3. **複数テーブル連携リソース（`collections`）**：1 つの業務操作が複数テーブルにまたがる場合（見積提出で `quotes` 更新と `orders` 作成を行うなど）、名前付き `slot` で定義します。
 
 ```ts
 authz.resources.define({
   id: 'sales.quotes',
-  title: label('quotes.title'),
-  usedOn: ['sales.quotes'],
-  collections: { quote: 'quotes', project: 'projects' },
-  objectSlot: 'quote',
+  title: { key: 'authz.quotes.title', ns: APP_NS },
+  collections: {
+    quote: 'quotes',
+    order: 'orders',
+  },
+  surface: 'app',
   actions: {
     submit: {
-      title: label('quotes.submit'),
-      scopes: [
-        { slot: 'quote', on: 'update', fields: ['status'] },
-        { slot: 'project', on: 'read', fields: ['id', 'region'] },
-      ],
+      title: { key: 'authz.quotes.submit', ns: APP_NS },
+      objectSlot: 'quote',
+      risk: 'sensitive',
+      slots: {
+        quote: { on: 'update', fields: ['status'] },
+        order: { on: 'create', fields: ['quoteId', 'customerId', 'amount'] },
+      },
     },
   },
 });
 ```
 
-### 所属領域・関連ページ・リスク区分
+### 領域、リスク段階、依存操作と命名規約
 
-- **`surface`**：省略時は `'app'`、管理機能は `'settings'`、拡張コンテナは `portalSurface(id)` などの登録済み領域を使います。
-- **`usedOn`**：エディタ上でカードを該当ページに紐づけ、ページ有効化時の閲覧操作未付与チェックに利用します（自動付与は行いません）。表示上のグループ化だけが目的の場合は `{ page: 'settings.apiKeys', linkPage: false }` を使います。
-- **`requires` と `defaultFor`**：`requires` は同一リソース内の前提操作（非循環）、`defaultFor` はロール画面でページを有効化した際に合わせて提案する閲覧操作を示します。
-- **`risk` と `humanOnly`**：`humanOnly` はページ権限（`page:*`）専用です。危険・機密な操作には `risk: 'sensitive'` または `risk: 'high'` を使い、一括選択やテンプレートから除外しつつ、必要な API キーや Agent へ名前指定で付与できるようにします。
-- **`agentDefault`**：アプリ内 Agent が既定で継承してよい通常の業務操作にのみ `true` を設定します。
+- **`requires` は実行時にも強制**：権限付与時・実行時チェックの双方で前提操作を検証します（`usedOn` と `defaultFor` は管理画面向けヒントのみ）。
+- **`risk` と `humanOnly`**：高リスク管理操作には `risk: 'high'` を付与します（追従モードの Agent から除外され、明示選択したスコープ API キーのみ実行可）。すべての非人間資格情報（API キー・Agent 含む）を遮断すべき操作に限り `humanOnly`（多言語理由付き）を使います。
+- **`agentDefault`**：`custom` スコープの Agent ロールにおける既定選択を制御します。
+- **標準動詞**：`view`・`create`・`update`・`delete`・`approve`・`export`・`manage` のような一貫した命名を使います。
 
-### 標準アクション命名規約
+## API 認可と Repository データポリシー
 
-- **ページ入口（`page`）**：常に `access`。
-- **一覧・テーブル型リソース**（業務モジュール、ポータル、`users` や `authorization.roles` など一覧型システム設定）：`view`、`create`、`edit`、`delete` とキャメルケースのドメイン動詞（`approve`、`assignRole`、`resetPassword` など）。
-- **単一設定・スイッチ型システム設定**：`read`、`manage` と必要な独立運用動詞（`export`、`rebuild`、`install` など）。
+### ルートガードとコンテキストメソッドの境界
 
-## ルートでの認可とデータポリシー
+認証ミドルウェア直後に `authz.guard(action)` を配置すると入力検証前に `403` で遮断でき、ハンドラー内で `c.var.authz` を利用できます。
 
-### ガードとコンテキストメソッド
+| メソッド | 用途と戻り値 | 必須の注意点 |
+| --- | --- | --- |
+| `c.var.authz.can(check)` | 操作可否を `boolean` で返す | 条件分岐や UI フラグ生成に利用 |
+| `c.var.authz.require(check)` | **テーブル非依存スイッチ専用**。拒否時は `403` | `collection`/`collections` 付き操作では結果が `conditional` となるため**常に `403` を送出** |
+| `c.var.authz.policy(check)` | 単一テーブル操作（`collection`）用の `RepositoryPolicy` を返す | `collections` に対して呼ぶと `403 SINGLE_COLLECTION_REQUIRED`。`update`/`delete` は `read` を同一行範囲・**同一 `fields`** に揃え、**`create` は `read: false`** を返す |
+| `c.var.authz.policies(check)` | 複数テーブル操作（`collections`）用のスロット別ポリシーマップを返す | 各スロットは `policy()` と同じ `read` 整合規則に従う |
+| `authz.for(identity)` | バックグラウンドジョブ・CLI 等の非 HTTP 実行向け | `authenticated:*` の自動付与や `subjects.resolveFor(principal)` を行わないため、`subjects` を明示指定する必要がある |
 
-Hono ルートでは認証ミドルウェアの直後、かつ **`describeRoute()` と `apiValidator()` より前**に `authz.guard(check)` を配置し、権限不足のリクエストを入力検証前に `403` で拒否します。
+### 単一テーブルと複数テーブルのデータポリシー適用
 
-- 単一チェック：`authz.guard(ORDERS_VIEW)`
-- 配列指定は **OR**（いずれか一致で通過）：`authz.guard([ORDERS_VIEW, ORDERS_APPROVE])`。**AND** が必要な場合はガードを続けて配置します。
-- `authz.guard()` を使わないハンドラでは、認証の後に `authz.middleware()` を入れてから `c.var.authz` を参照します。
-
-ハンドラ内では `const ctx = c.var.authz`（バックグラウンドジョブでは `authz.for(identity)`）を使用します。
-
-| メソッド | 用途 |
-| --- | --- |
-| `ctx.can(check)` | 機能単位の可否（真偽値）。単一レコードのアクセス可否判定には使わない |
-| `ctx.require(check)` | テーブルなし操作の強制検証。拒否時は `AuthorizationDeniedError`（`403`）を送出 |
-| `ctx.policy(check)` | 単一テーブル用 `RepositoryPolicy` を生成（更新系では `read` 範囲も自動で揃え、キーのレコード制限も統合） |
-| `ctx.policies(check)` | スロット名キーの `{ [slot]: RepositoryPolicy }` を返す（複数テーブル向け） |
-| `ctx.snapshot()` | ブラウザ向け権限スナップショット。サーバー側の行ポリシーとして実行してはならない |
-
-### 単一テーブル・複数テーブルへのポリシー適用
-
-認可レイヤーは `RepositoryPolicy` のみを返し、業務コードが `db.repository()` またはトランザクション内の `tx.repository()` へ `.withPolicy(policy)` で適用します。ポリシーをリクエスト間でキャッシュしたり、拒否を握りつぶして未制限の Repository へフォールバックしたりしてはいけません。
-
-単一テーブルの更新例（一覧取得では `findMany()` と `count()` の両方に同じポリシーを適用します）。
+単一テーブルの読み取りや全参照列を含む更新では、`c.var.authz.policy(...)` をそのまま `withPolicy(policy)` へ渡します。
 
 ```ts
-router.use('/orders', auth.required({ scopedKeys: true }));
-router.use('/orders/*', auth.required({ scopedKeys: true }));
-
-router.post(
-  '/orders/:id/approve',
-  authz.guard(ORDERS_APPROVE),
-  describeRoute({ /* ... */ }),
-  apiValidator('json', ApproveBody),
-  async (c) => {
-    const policy = await c.var.authz.policy(ORDERS_APPROVE);
-    const orderId = c.req.param('id');
-
-    const record = await db.transaction(async (tx) => {
-      const orders = tx.repository<OrderRow>('orders').withPolicy(policy);
-      const current = await orders.findOne({ filter: { id: orderId } });
-      if (!current) {
-        throw new ApiError({ status: 'NOT_FOUND', reason: 'ORDER_NOT_FOUND', message: 'Order not found.' });
-      }
-      const { record: updated } = await orders.updateOne({
-        filter: { id: orderId, status: 'pending' },
-        values: { status: 'approved' },
-      });
-      return updated;
-    });
-
-    return c.json({ data: record });
-  },
-);
+const policy = await c.var.authz.policy(ORDERS_VIEW);
+const rows = await database
+  .repository('orders')
+  .withPolicy(policy)
+  .findMany({ limit: 20 });
 ```
 
-複数テーブルの操作は `c.var.authz.policies(check)` をスロット名で分割代入し、同一トランザクション内の各 Repository へ個別に適用します。
+**列制限付き更新・複数テーブル状態遷移の落とし穴**：更新許可列を絞った場合（例：`quote: { on: 'update', fields: ['status'] }`）、自動整合された `policies.quote.read.fields` も `['status']` のみ（かつ `relations: false`）になります。そのまま `policies.quote` で `findOne({ filter: { id: quoteId } })` や `draft.customerId` を読むと **`FIELD_READ_FORBIDDEN`** が発生します。
+
+正しい実装（公式サンプル準拠）：サーバー内部の状態確認用に **`write.scope` に基づく読み取り専用ポリシーを組み立て**（応答へ直接返却しない）、実際の更新は元の `policies.quote`／`policies.order` で実行します。また `on: 'create'` は `read: false` のため、`createOne()` で作成後レコードを返す場合は許可済み `read` 射影を併用します。
 
 ```ts
-const { quote, project } = await c.var.authz.policies(QUOTES_SUBMIT);
-await db.transaction(async (tx) => {
-  const quotes = tx.repository<QuoteRow>('quotes').withPolicy(quote);
-  const projects = tx.repository<ProjectRow>('projects').withPolicy(project);
-  const draft = await quotes.findOne({ filter: { id: quoteId, status: 'draft' } });
-  if (!draft) throw quoteNotFound();
-  const parent = await projects.findOne({ filter: { id: draft.projectId } });
-  if (!parent) throw projectNotFound();
-  await quotes.updateOne({ filter: { id: draft.id, status: 'draft' }, values: { status: 'submitted' } });
+const policies = await c.var.authz.policies(QUOTES_SUBMIT);
+const quoteWrite = policies.quote.update;
+if (!quoteWrite) {
+  throw new ApiError({
+    status: 'PERMISSION_DENIED',
+    reason: 'FORBIDDEN',
+    domain: 'quotes',
+    message: 'Quote submission is not allowed.',
+  });
+}
+
+await database.transaction(async (tx) => {
+  // 1. 内部遷移チェック用に必要な列だけを write.scope 内で読む（クライアントへ返却しない）
+  const quoteCheckRepo = tx.repository('quotes').withPolicy({
+    read: {
+      scope: quoteWrite === true ? true : quoteWrite.scope,
+      fields: ['id', 'status', 'customerId', 'amount'],
+      relations: false,
+    },
+    create: false,
+    update: false,
+    delete: false,
+  });
+
+  const draft = await quoteCheckRepo.findOne({
+    filter: { id: quoteId, status: 'draft' },
+  });
+  if (!draft) {
+    throw new ApiError({
+      status: 'FAILED_PRECONDITION',
+      reason: 'STATE_CONFLICT',
+      domain: 'quotes',
+      message: 'Quote is missing, out of scope, or not in draft state.',
+    });
+  }
+
+  // 2. 実書き込みは元の操作ポリシーを厳密適用
+  await tx
+    .repository('quotes')
+    .withPolicy(policies.quote)
+    .updateMany({
+      filter: { id: quoteId, status: 'draft' },
+      values: { status: 'submitted' },
+    });
+
+  // 3. create ポリシーは read: false のため、戻り値が必要な場合は明示的な read 射影を合成
+  const orderCreatePolicy = {
+    ...policies.order,
+    read: { scope: true, fields: ['id', 'quoteId', 'customerId', 'amount'] },
+  };
+  await tx.repository('orders').withPolicy(orderCreatePolicy).createOne({
+    values: {
+      quoteId: String(draft.id),
+      customerId: String(draft.customerId),
+      amount: draft.amount,
+    },
+  });
 });
 ```
 
-トランザクションから取得する Repository には毎回 `.withPolicy(...)` を付け直します。範囲外レコードと存在しないレコードは同じ `404` として返し、べき等リプレイ時にも必ず最新の権限で再検証します。
+### 汎用 Repository API の認可
 
-### 汎用 Repository ルートの保護
-
-`defineRepositoryApiRoutes` で単一テーブルの標準 CRUD を公開する場合は、認証後に `authz.database.authorizeRepository(...)` を配置し、ルート自体の静的ポリシーも維持します。
+`defineRepositoryApiRoutes()` で公開した `POST /api/{name}/{action}` には、認証ミドルウェアの後に `authz.database.authorizeRepository(...)` を適用します。
 
 ```ts
-routes.use('*', auth.required({ scopedKeys: true }));
-routes.use(
-  '*',
+router.use(
+  '/orders/*',
+  auth.required({ scopedKeys: true }),
   authz.database.authorizeRepository({
     repository: 'orders',
-    resource: ORDERS_VIEW.resource,
+    resource: { type: 'resource', id: 'orders' },
     actions: {
       findMany: 'view',
       findOne: 'view',
       count: 'view',
-      createOne: 'create',
+      exists: 'view',
+      updateOne: 'update',
+      deleteOne: 'delete',
     },
   }),
 );
-routes.route('/', await orderRoutes.createRouter(app));
 ```
 
-システムテーブルやセキュリティ関連テーブルは汎用 Repository CRUD へ公開しないでください。
+- 単一テーブルリソース（`collection`）かつ該当 DB 操作を持つアクションのみバインドでき、未列挙エンドポイントは `403 AUTHORIZATION_DENIED` になります。
+- **`createOne` の注意点**：`authorizeRepository()` は各アクションへ `c.var.authz.policy(...)` をそのまま渡します。`on: 'create'` は `read: false` を返す一方、`DefaultRepository.createOne()` は返却フィールド検証に `read` を要求するため、単純な `create` アクションを `createOne` に紐付けると実行時に **`403 READ_FORBIDDEN`**（リプレイ時は `403 REPLAY_FORBIDDEN`）になります。新規作成はカスタム `POST /orders` ルートで実装してください（[ルート](routes.md#冪等書き込みと-executeidempotentmutation)）。
 
-### 7 種類のバックエンド入口の分離境界
+### 7 種のバックエンド入口における分離境界
 
-バックエンド API は `type: 'page'` を一切検証せず、**システム設定管理 API（`surface: 'settings'`）と業務 API（`surface: 'app'` やポータル）は HTTP パス・スキーマ・権限識別子を共有しません**（内部サービスのみ再利用します）。
+| 入口 | 認可・ポリシー要件 |
+| --- | --- |
+| カスタム業務 API | `auth.required({ scopedKeys: true })`＋`authz.guard(...)`＋`policy()`／`policies()` |
+| Repository データ API | 認証＋`authz.database.authorizeRepository(...)`（または `principal` 駆動ポリシー） |
+| リアルタイムトピック（`@nocobase/realtime`） | トピック／トピック族の `authorize()` で購読者ごとに判定（[リアルタイム通信](realtime.md)） |
+| ファイルアップロードと非公開ダウンロード | メタデータ API と `<accessPath>/*` の両方を独立保護（[ファイルストレージ](file-storage.md)） |
+| アプリ CLI コマンド | ローカル運用ツールとして既定信頼。ユーザー代理実行時は `authz.for(identity)` を明示 |
+| バックグラウンド／定期ジョブ | HTTP セッションなし。ユーザー権限で処理する場合は `subjects` 付きで `authz.for(identity)` を使用 |
+| マイグレーションとシード | 制限付き DB タスクコンテキストで実行され、ユーザー認可を経由しない |
 
-| 入口の種類 | 認証要件 | 認可の適用方法 |
-| --- | --- | --- |
-| **公開 / Webhook** | セッション不要 | 署名またはワンタイムトークンを検証し、暗黙のユーザー状態を読まない |
-| **個人セルフサービス（`/api/me/*`）** | `auth.required()`（高機密なアカウント操作は `requireSignInSession()`） | ログインユーザー ID で厳密に分離し、ポリシー対象操作は操作権限も検証 |
-| **システム設定管理 API** | 自動化を許す場合 `auth.required({ scopedKeys: true })` | 専用の `surface: 'settings'` リソース + `authz.guard(...)` + `risk` 区分 |
-| **業務操作 API** | `auth.required({ scopedKeys: true })` | `authz.guard(...)` + `ctx.policy()` / `ctx.policies()` を Repository に適用 |
-| **汎用テーブル CRUD** | `auth.required({ scopedKeys: true })` | `authz.database.authorizeRepository(...)` |
-| **マルチポータル業務 API** | ポータルディスパッチャで共通認証 | インストール・有効状態・ポータル総スイッチ + `portalSurface(id)` の操作とポリシー（[権限と分離](../../portal/permissions-and-isolation.md)） |
-| **バックグラウンドジョブ / キュー** | HTTP セッションなし | システム保守は直接実行、ユーザー代理処理は `authz.for(identity)` でポリシー解決 |
+## 行レベルデータ範囲と 4 層データルール
 
-## 行レベルデータ範囲とデータルール
+### 4 層ルールの合成式と空スコープの意味
 
-### 4 層ルールの合成式
-
-テーブル紐づけ操作が付与されている場合、実効的なアクセス対象行は次の式で決まります。
+Collection 紐付き操作の最終行範囲は次で算出されます。
 
 ```text
-実効対象行 = (デフォルトアクセス ∪ ロール範囲 ∪ 共有ルール) ∩ 制限ルール ∩ キーのレコード制限
+有効範囲 = (ロール範囲 ∪ 既定アクセス ∪ 共有ルール) ∩ 制限ルール
 ```
 
-- デフォルトアクセス・ロール範囲・共有ルールは**和集合**で広がるため、広いデフォルトアクセス（`allRecords` など）を個別ロールの狭い範囲で打ち消すことはできません。
-- 制限ルールと API キーのレコード制限は**積集合**で絞り込みます。
-- 正の範囲が 1 つもない場合は全件フォールバックせず拒否（`NO_RECORD_ACCESS`）または 0 件になり、データルール単体で未付与の操作権限を補うこともありません。
+- 保護済み `root` ロールは 4 層をバイパスします（`surface.beforeAuthorize` は通過）。
+- **`NO_RECORD_ACCESS`（`403`）と `EMPTY_RECORD_ACCESS`（空配列／`404`）の違い**：正の 3 層すべてが未設定なら `403 NO_RECORD_ACCESS` で拒否されます。設定済みスコープが呼び出し元に対して空評価（所属部門なしなど）となった場合は `noRowsScope` で通過し、一覧は `[]`、`count` は `0`、ID 検索は `404`（存在有無を漏らさない）を返します。
 
-### 組み込みスコープとカスタム範囲
+### 組み込みとカスタムのレコード範囲
 
-組み込みスコープには `allRecords`、`recordsIOwn`（既定は `ownerId`）、`recordsICreated`（既定は `createdById`）、`customFilter` があります。
-
-部署や親レコード所属に基づくカスタム条件は、`Provider.boot()` で `defineRecordAccess` により登録します。ログインユーザーに依存するリゾルバには**必ず `.personal()` を付け**、個人を持たないシステム API キーが正の行範囲を得ないようにします。
+組み込みの `allRecords`・`ownRecords`・`customFilter` に加え、`@nocobase/app-plugin-authorization/server` の `defineRecordAccess` で独自スコープを登録できます。
 
 ```ts
-import { defineRecordAccess } from '@nocobase/authorization/core';
-import { condition } from '@nocobase/app-plugin-authorization/server';
+import {
+  anyScope,
+  condition,
+  defineRecordAccess,
+} from '@nocobase/app-plugin-authorization/server';
 
-authz.recordAccess.define(
-  defineRecordAccess('sales.myDepartment', (access) =>
-    access
-      .title({ key: 'scopes.myDepartment', ns: 'my-app' })
-      .personal()
-      .collections('orders')
-      .resolver(async ({ principal }) => {
-        if (principal.type !== 'user') return false;
-        const deptIds = await departmentsFor(principal.id);
-        return deptIds.length ? condition('departmentId', '$in', deptIds) : false;
-      }),
-  ),
+authz.database.recordAccess.add(
+  defineRecordAccess('sales.myTeamOrders')
+    .title({ key: 'authz.scopes.myTeamOrders', ns: APP_NS })
+    .personal()
+    .collections(['orders'])
+    .resolve(async ({ principal }) => {
+      if (principal.type !== 'user') return false;
+      const deptIds = await departmentsFor(principal.id);
+      return anyScope([
+        condition('ownerId', '$eq', principal.id),
+        ...(deptIds.length
+          ? [condition('departmentId', '$in', deptIds)]
+          : []),
+      ]);
+    }),
 );
 ```
 
-本人担当と自部署の和集合を作る場合は `@nocobase/app-plugin-authorization/server` の `anyScope([condition('ownerId', '$eq', principal.id), condition('departmentId', '$in', deptIds)])` を使用します。
+- `condition(field, op, value)`・`anyScope([...])`・`idsScope(ids)` を組み合わせて条件木を構築します。
+- **直接スカラー列制約（`assertDatabaseScope`）**：カスタムスコープと `customFilter` は対象 Collection の**直接スカラー列**（`path.length === 1`）のみ参照でき、リレーション辿りや JSON 演算子は使用不可です。HTTP 経由の `customFilter` は最大 100 ノード・深さ 8 に制限されます。
+- `.personal()` を付けたスコープは個人ユーザー依存となり、システム API キーでは選択できません。
 
-### オプションのデータルールプラグイン
+### 既定アクセス、共有ルールと制限ルール
 
-デフォルトアクセス・共有ルール・制限ルールは別プラグインで提供されるため、利用前に登録とマイグレーションを確認してください。
+`server/config/authorization.ts` で有効化する 3 つのデータルールプラグインは、対象を `{ type: 'resource', id }`（`scopeKey` 付きで単一操作向け）または `{ type: 'database.collection', id }`（`scopeKey` なしで当該テーブル全操作向け）として設定できます。
 
-- `@nocobase/app-plugin-authz-default-access`：操作保持者向けの基準アクセス範囲。
-- `@nocobase/app-plugin-authz-sharing-rules`：特定のユーザー・チーム・部署への追加共有。
-- `@nocobase/app-plugin-authz-restriction-rules`：機密レコード除外などの強制的な積集合制限。
+| プラグイン | 合成方式 | 主要不変条件 |
+| --- | --- | --- |
+| `@nocobase/app-plugin-authz-default-access` | 和集合（`expand`） | 主体別なし（`bySubject: false`）、`allRecords` 可。**1 対象につき最大 1 ルール**（重複は `409 DEFAULT_ACCESS_CONFLICT`） |
+| `@nocobase/app-plugin-authz-sharing-rules` | 和集合（`expand`） | 主体別（`bySubject: true`）、**`allRecords` 禁止**（`allowAll: false`）。HTTP 作成は 1 主体以上必須かつ `SubjectType.filterShareable` 検証 |
+| `@nocobase/app-plugin-authz-restriction-rules` | 積集合（`restrict`） | 主体別（`bySubject: true`）、`allRecords` 可。条件には除外対象ではなく**引き続きアクセス許可する正の許可条件**を記述 |
 
 ## API キーとアプリ内 Agent
 
-### スコープ付きキーとレコード単位の絞り込み
+### スコープ付きキー、オブジェクト単位制限とテンプレート
 
-- **ルートでの許可**：スコープ付き API キーや Agent の実行トークンを受け入れるルートには `auth.required({ scopedKeys: true })` を明示します。ブラウザ認証手順や個人セキュリティ設定は `@nocobase/app-plugin-api-keys/server` の `requireSignInSession()` を使用します。
-- **レコード選択制限**：API キー画面で対象レコードを絞り込めるようにする場合は、`authz.credentials.objectSources.add(...)` を登録し、`await authz.for(identity).policy(ORDERS_VIEW)` で発行者自身の可視範囲に絞った最小の ID とラベルのみを返します。複数テーブルのリソースでは `objectSlot` の宣言が必須です。
+- **ルート許可**：スコープキーや Agent に開放する API は `auth.required({ scopedKeys: true })` を指定し、個人セキュリティ／設定 API には `requireSignInSession()` を併用します。
+- **オブジェクト単位制限（`objectSources.add`）**：`CredentialObjectSource` の `list({ identity, search?, ids? })` で `await authz.for(identity).policy(ORDERS_VIEW)` により候補を絞り、最小 `{ id, label }` 配列を返します（**ページネーションも `total` もなし**）。複数テーブルリソースでは `objectSlot` 未指定時にフェイルクローズで拒否されます。
+- **テンプレート（`templates.add`）**：読み取り専用や業務特化のプリセットを登録できます。
 
-### アプリ内 Agent の許可と読み取りオプトアウト
+### アプリ内 Agent 受け入れと OpenAPI 宣言
 
-業務一覧・詳細の `GET` ルートは、`describeRoute()` の `security` に `{ runToken: [] }` を追加し、既存の `{ cookieAuth: [] }` と `{ apiKeyAuth: [] }` も併記してアプリ内 Agent の読み取りを許可します。
+業務参照 `GET` ルートでは `auth.required({ scopedKeys: true })`、`credentialRouteSecurity`、`...cliRoute({ action })` を組み合わせ、`pnpm nocobase openapi check` と実行時 Agent 制御の双方を満たします。
 
 ```ts
+import { credentialRouteSecurity } from '@nocobase/app-plugin-authentication/server';
+import {
+  apiErrorResponses,
+  cliRoute,
+  describeRoute,
+  listResponse,
+} from '@nocobase/app-server/router';
+
 router.get(
   '/orders',
+  auth.required({ scopedKeys: true }),
   authz.guard(ORDERS_VIEW),
   describeRoute({
     tags: ['Orders'],
     operationId: 'listOrders',
     summary: 'List orders',
-    security: [{ cookieAuth: [] }, { apiKeyAuth: [] }, { runToken: [] }],
+    security: credentialRouteSecurity,
+    ...cliRoute({ action: 'orders/view' }),
     responses: { 200: listResponse(OrderSchema), ...apiErrorResponses },
   }),
   listOrders,
 );
 ```
 
-- 意図的に Agent へ公開しないアプリ固有の `GET` ルート（`hide: true` を含む）は、`describeRoute()` に空でない `'x-agent-read-opt-out': '<理由>'` を記述します（`pnpm nocobase openapi check` が検査します）。
-- 書き込みルートは既定で `{ runToken: [] }` を含めません。リスクの高い操作を Agent に許可する場合は `risk: 'high'` を宣言し、Agent 設定で明示的に選択します。
+- Agent に開放しないアプリ独自 `GET` ルート（`hide: true` 含む）には空でない `'x-agent-read-opt-out': '<理由>'` の記載が必須です。
+- 書き込み API は既定で `runToken` を含めません。高リスク書き込みを Agent へ開放する場合は `risk: 'high'` を宣言し、Agent 権限側で明示選択します。
 
 ## ロール初期化と高度な拡張
 
-### ロール定義と安全な割り当て
+### ロール定義、リビジョン競合制御と保護ロール
 
-初期ロールは `@nocobase/authorization/permission-sets` の `definePermissionSet()` で定義し、`database/main/seeds/` で未作成時のみ挿入して管理者の画面変更を保持します。
+`@nocobase/authorization/permission-sets` の `definePermissionSet()` で既定ロールを組み立て、Seed で未存在時のみ登録します（再起動で管理画面の編集を上書きしない）。
 
 ```ts
 import { actionAccess, pageAccess, selection } from '@nocobase/authorization/core';
@@ -347,28 +392,28 @@ const northManager = definePermissionSet('north-sales-manager')
   .build();
 ```
 
-運用上の重要な制約は次のとおりです。
+運用ルール：
 
-- **全ユーザーへの暗黙付与を禁止**：業務ロールを `authenticated:*` に割り当てたり、標準 `member` ロールへ業務操作を追加したりしないでください。ユーザー管理または `authz.permissionSets.assign(...)` で明示的に割り当てます。
-- **リビジョン付き更新**：`authz.permissionSets.update(key, input, expectedRevision)` や `PATCH /api/authorization/permissionSets/:key` では `expectedRevision` を渡し、`409 PERMISSION_SET_CONFLICT` 時は再読み込みしてマージします。
-- **保護ロールとトランザクション連携**：`root` などの組み込みロールは `authz.permissionSets.protect(...)` で保護されます。ユーザー無効化や削除時は同一トランザクション内で `authz.permissionSets.withTransaction(tx)` を使い、`assertSubjectRemovable(subject)` と `notifyAssignmentsChanged(subject)` を実行します。
+- **全員既定権限を広げない**：業務操作を `authenticated:*` や既定 `member` ロールへ入れず、管理画面または `authz.permissionSets.assign(...)`／`replaceSubjectAssignments(...)` で明示付与します。
+- **楽観的リビジョン制御**：サービス層の `permissionSets.update(key, fullInput, expectedRevision)` は完全入力、HTTP `PATCH /api/authorization/permissionSets/:key` は部分更新を受け付け、いずれも `expectedRevision` 不一致で `409 PERMISSION_SET_CONFLICT` を返します。
+- **保護ロールとトランザクション連携**：`root` は `authz.permissionSets.protect(...)` で保護されます（最低 1 名の有効管理者を保証）。ユーザー無効化・削除時は同一トランザクションで `authz.permissionSets.withTransaction(tx)` の `assertSubjectRemovable(subject)` と `notifyAssignmentsChanged(subject)` を呼び出します。
 
-### 認可主体とカスタム領域の拡張
+### カスタム認可主体とカスタム領域
 
-- **カスタム認可主体（チーム／部署）**：`Provider.boot()` で `authz.subjects.add('org.team', { resolveFor, filterActive, administration })` を登録し、終了時に返却された解除関数を呼び出します。所属変更時はトランザクション内で `notifyAssignmentsChanged({ type: 'user', id })` を呼んでクライアントキャッシュを更新します。
-- **カスタム領域（`surface`）**：独立コンテナ向けリソースを定義する前に `authz.surfaces.register({ id, agentDefaultVisible, beforeAuthorize })` を登録します。`beforeAuthorize` は `authorize`、`can`、`policy`、`policies`、`snapshot` のすべてに一貫して適用されます。
+- **カスタム主体（チーム／部門）**：`Provider.boot()` で `authz.subjects.add('org.team', { resolveFor, filterActive, filterShareable, administration })` を登録し、`shutdown()` で解除します（`filterActive(ids, tx?)` は任意トランザクションを受け取り、メンバー変更時は同一トランザクションで `notifyAssignmentsChanged` を実行）。
+- **カスタム領域（`surface`）**：リソース宣言前に `authz.surfaces.register({ id, agentDefaultVisible, beforeAuthorize })` を登録します。`beforeAuthorize` は **`root` を含む全呼び出し**（`authorize`・`can`・`policy`・`policies`・`snapshot`）を横断的にインターセプトし、同一領域への再入時は `Circular surface check` を送出します。
 
-## 静的チェックと実行時検証
+## 静的チェック、権限診断と検証
 
-リソース宣言、ガード、ロールシードを変更したら、組み込みチェックと割り当て安全テストを実行します。
+権限宣言・ガード・ロール Seed を変更したら次を実行します。
 
 ```bash
 pnpm nocobase authorization check
 pnpm nocobase openapi check
-pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts
+pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts tests/server/authorization-rule-audit.test.ts
 ```
 
-- `pnpm nocobase authorization check` はページルート、リソース宣言、多言語ラベル、ガードの整合性を静的に検証します。
-- `authorization-assignment-safety.test.ts` は分離データベース上で実アプリを起動し、`authenticated:*` や `member` への業務権限漏れがないことを確認します。
-
-実行時テストは必ず**通常の業務アカウント**（root 以外）で行い、未ログインの `401`、ページ権限のみでの API `403`、範囲外と未存在の統一 `404`、API キー・Agent での未許可および高リスク操作拒否、権限剥奪後の即時無効化を確認してください。フロントエンド側の制御は[認証と認可](../client/auth.md)、テスト手法は[テスト](../testing.md)を参照してください。
+- **静的チェック**：`authorization check` はページ・リソース・ラベル・ガード整合性を検証し、`openapi check` は `runToken` と `cliRoute` の対応を検証します。
+- **開発モード厳格起動チェック**：`NODE_ENV !== 'production'` では、`AuthorizationProvider.start()` が不正な保存済み付与やワークスペース配置不整合を検出すると起動を中断します（本番は警告ログ）。
+- **権限インスペクター**：管理者は `/api/authorization/inspector/*` から特定主体・レコードに対する実効判定根拠を確認できます。
+- **実行時テスト**：**非 root 業務アカウント**で未認証 `401`、ページ権限のみでの `403`、スコープ外と未存在の統一 `404`、列制限更新で `FIELD_READ_FORBIDDEN` が起きないこと、API キー／Agent 境界、権限剥奪の即時反映を確認します。UI ガードは [クライアント認証と認可](../client/auth.md)、テスト構成は [テスト](../testing.md) を参照してください。

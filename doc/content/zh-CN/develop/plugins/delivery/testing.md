@@ -1,141 +1,142 @@
 ---
 title: 测试
-metaDescription: 使用 @nocobase/app-testing 分层组织插件测试，借助 @nocobase/db-testkit 执行多数据库方言集成测试，并通过 plugins:check、peers:check 与 pack:check 校验清单、依赖与发布包。
+metaDescription: 使用 @nocobase/app-testing 分层编写 NocoBase 3 插件的数据库、服务端、客户端与 CLI 测试，结合多方言切换、可弹出清单校验与目标 App 构建验收完成交付。
 ---
 
-插件自检通过、App 注册成功与真实用户流程可用属于三个不同层级的结果。验证应沿改动影响面逐层推进：先跑插件自身的单元测试与集成测试，再验证目标 App 的运行时行为与构建，涉及发布或产品插件时还须执行清单、peer 依赖与打包校验。
+插件自身单测通过、在 App 中完成注册以及真实用户流程可用属于三个独立层级。验证应沿改动影响面逐层推进：先跑插件自身的单元与集成测试，再验证目标 App 的运行时行为与整包构建；需要对外发布时，再补齐打包清单与消费端安装验证。
 
-## 使用 Agent
+## 测试目录与 `@nocobase/app-testing` 入口
 
-```text
-请为当前插件补齐与实际功能对应的行为测试，覆盖正常流程、非法输入与权限边界。
-使用生产实现和真实插件声明，区分组件、接口、数据库与 App 层级的验证。
-运行插件检查与 App 构建，并清楚说明哪些用户流程已验证、哪些尚未验证。
-```
-
-## 测试目录与 Vitest 环境划分
-
-在插件的 `devDependencies` 中声明 `@nocobase/app-testing`，统一通过其 `/server`、`/client` 或 `/cli` 入口导入测试工具（它不包含 `/database` 或 `/playwright` 导出）。夹具放在 `tests/fixtures/`，公共辅助函数放在 `tests/helpers/`，并保持 `vitest.config.ts` 中的 Node 与 jsdom 环境划分（`createNodeVitestConfig()` 运行服务端、数据库与 CLI 测试；`createReactVitestConfig()` 运行 `tests/client/**/*.test.{ts,tsx}`）。
+在插件的 `devDependencies` 中声明 `@nocobase/app-testing`，按测试目录分别从其 `/server`、`/client` 或 `/cli` 子路径导入夹具（它不提供 `/database` 或 `/playwright` 导出）。测试夹具放在 `tests/fixtures/`，公共辅助函数放在 `tests/helpers/`，保留脚手架生成的 `vitest.config.ts` 环境划分（`createNodeVitestConfig()` 跑 Node 套件，`createReactVitestConfig()` 跑 `tests/client/**/*.test.{ts,tsx}`）。
 
 | 目录 | 环境与测试入口 | 覆盖范围 |
 | --- | --- | --- |
-| `tests/database/` | Node，`@nocobase/app-testing/server` | `describeMigration()` 迁移正反向与重放；`createDatabaseTest()` 仓储与种子验证 |
-| `tests/server/` | Node，`@nocobase/app-testing/server` | `createAppTest()` / `createTestApp()` 与 `createRouter()` 验证接口、服务、认证与授权 |
+| `tests/database/` | Node，`@nocobase/app-testing/server` | `describeMigration()` 迁移正反向与重放、`createDatabaseTest()` 仓储与 Seed 验证 |
+| `tests/server/` | Node，`@nocobase/app-testing/server` | `createRouter()`、`testEjectableRoutes()`、`createAppTest()` / `createTestApp()` 验证接口、服务与权限 |
 | `tests/client/` | jsdom，`@nocobase/app-testing/client` | `renderWithApp()` 与 `answerApi()` 验证组件、多语言、交互与请求契约 |
-| `tests/cli/` | Node，`@nocobase/app-testing/cli` | `bindAppCommand()`、`runAppCommand()` 与 `bindTestAppCommand()` 验证命令输出与错误 |
-| 目标 App `tests/playwright/` | 真实浏览器，`@playwright/test` | 真实登录、跨页跳转、刷新、焦点及端到端 API 流程 |
+| `tests/cli/` | Node，`@nocobase/app-testing/cli` | `bindAppCommand()`、`runAppCommand()`、`bindTestAppCommand()` 与 `validateEjectableManifest()` |
+| 目标 App `tests/playwright/` | 真实浏览器，`@playwright/test` | 真实登录、跨页跳转、刷新、焦点与端到端页面流程 |
 
-在 App 或工作区根目录运行定向测试（数据库、服务端与 CLI 测试按顺序执行）：
+在 App 根目录运行定向测试（数据库、服务端与 CLI 用例建议按顺序执行，避免状态互相干扰）：
 
 ```bash
-pnpm --filter <plugin-package> exec vitest run tests/database/migrations.test.ts --project node --no-file-parallelism
-pnpm --filter <plugin-package> exec vitest run tests/server/routes.test.ts --project node --no-file-parallelism
-pnpm --filter <plugin-package> exec vitest run tests/client/page.test.tsx --project client
-pnpm --filter <plugin-package> exec vitest run tests/cli/info.test.ts --project node --no-file-parallelism
+pnpm --filter @my-company/app-plugin-announcements exec vitest run tests/database/migrations.test.ts --project node --no-file-parallelism
+pnpm --filter @my-company/app-plugin-announcements exec vitest run tests/server/routes.test.ts --project node --no-file-parallelism
+pnpm --filter @my-company/app-plugin-announcements exec vitest run tests/client/page.test.tsx --project client
+pnpm --filter @my-company/app-plugin-announcements exec vitest run tests/cli/info.test.ts --project node --no-file-parallelism
 ```
 
 ## 直接测试生产实现
 
-测试必须直接驱动插件的真实声明和实现，切勿在测试里重写一套路由、服务或模型：
+测试必须直接驱动插件真实的声明与实现，不要在测试中重写一套简化版路由、服务或模型。
 
-- **服务端路由与 App 夹具**：轻量单测可直接调用 `apiRoutes.createRouter({ container })`（见[路由与 HTTP 接口](../extensions/server.md)）。涉及认证、权限、事务或完整生命周期时，在 `tests/fixtures/app/` 维护最小化夹具应用，通过真实 `createStandaloneServer` 注册生产插件并传给 `createAppTest({ createServer: createStandaloneServer })`，用真实注册接口创建测试用户并通过 `@nocobase/app-plugin-authentication/testing` 的 `signIn()` 登录。务必分别覆盖匿名（`401`）、已登录但无权限（`403` 且 `AUTHORIZATION_DENIED`）和有权限路径，并断言 `findUndeclaredApiRoutes()` 与 `findApiDocumentSchemaProblems()` 为空。
-- **客户端组件与 `answerApi()`**：`renderWithApp()` 会挂载真实 Client 插件、服务、路由与 i18n 运行时（不要额外套 `MemoryRouter`）。在 `answerApi()` 中同时匹配 HTTP 方法与相对路径，对未预期路径返回失败响应，把断言写在回调外部（防止断言异常被转成 HTTP 500 吞掉），并用 `Promise.withResolvers<Response>()`（在 `finally` 的 `act()` 中释放）测试加载态，不要用固定 `sleep`：
+### 数据库与多方言迁移测试
+
+使用 `@nocobase/app-testing/server` 的 `describeMigration()` 与 `createDatabaseTest({ migrations })` 针对真实数据库执行验证，不要在插件测试中写死 SQLite 连接：
+
+```ts
+// tests/database/migrations.test.ts
+import path from 'node:path';
+import { describeMigration } from '@nocobase/app-testing/server';
+
+const migrationsDir = path.resolve(import.meta.dirname, '../../database/migrations');
+
+describeMigration('202611040020_announcements_create_table', {
+  sources: [
+    {
+      packageName: '@my-company/app-plugin-announcements',
+      directory: migrationsDir,
+    },
+  ],
+  async up({ expectCollection }) {
+    await expectCollection('announcements').toHaveField('title', {
+      type: 'string',
+      nullable: false,
+    });
+  },
+  async down({ expectCollection }) {
+    await expectCollection('announcements').not.toExist();
+  },
+});
+```
+
+默认在隔离的 SQLite 库上运行；需要验证 PostgreSQL、MySQL 等目标方言时，直接通过环境变量切换：
+
+```bash
+NOCOBASE_TEST_DB_DIALECT=postgres pnpm --filter @my-company/app-plugin-announcements test
+```
+
+更多迁移与 Seed 测试写法见[数据库迁移](../../app/database/migrations.md)与[初始数据与示例数据](../../app/database/seeds.md)。
+
+### 服务端路由、权限与 OpenAPI 检查
+
+- **轻量路由单测**：直接调用生产贡献的 `apiRoutes.createRouter({ container })` 发送真实 `Request`，验证参数校验、状态码与错误响应。
+- **完整应用集成测试**：涉及认证、权限、事务或插件间协作时，在 `tests/fixtures/app/` 维护最小夹具应用，通过真实 `createStandaloneServer` 注册生产插件并传给 `createAppTest({ createServer: createStandaloneServer })`，使用 `@nocobase/app-plugin-authentication/testing` 的 `signIn()` 登录，分别验证**匿名访问（`401`）**、**已登录无权限（`403`）**与**有权限放行**三条路径。
+- **OpenAPI 与可弹出路由检查**：在集成测试中断言 `findUndeclaredApiRoutes()` 与 `findApiDocumentSchemaProblems()` 为空；若插件声明了 `nocobase.ejectable`，配合 `validateEjectableManifest()` 与 `testEjectableRoutes()` 验证清单与单端点匿名安全策略（详见[开放源码定制](source-customization.md)）。
+
+### 客户端组件与 `answerApi()`
+
+`renderWithApp()` 会挂载真实的 Client 插件、服务容器、路由与多语言运行时（无需再手工包裹 `MemoryRouter`）。编写请求 Mock 时注意三条实践：
+
+- 在 `answerApi()` 中同时匹配 `call.method` 与相对 `call.path`，对未预期请求返回 404 或失败响应。
+- 将 `expect(...)` 断言写在回调外部，避免断言抛错被转成 HTTP 500 吞掉。
+- 需要测加载态与防重复提交时，用 `Promise.withResolvers<Response>()` 挂起请求并在 `finally` 的 `act()` 中释放，不要用固定 `sleep`。
 
 ```tsx
-const calls: { method: string; path: string }[] = [];
-await renderWithApp(<Page />, {
-  plugins: [plugin()],
-  namespace: '@nocobase/app-plugin-announcements',
-  locale: 'zh-CN',
-  fetch: answerApi((call) => {
-    calls.push({ method: call.method, path: call.path });
-    if (call.method === 'GET' && call.path === 'announcements') {
-      return { data: [], meta: { total: 0 } };
-    }
-    return new Response(null, { status: 404 });
-  }),
+// tests/client/announcements-page.test.tsx
+import { answerApi, renderWithApp } from '@nocobase/app-testing/client';
+import { screen } from '@testing-library/react';
+import { expect, test } from 'vitest';
+import plugin from '../../client/index.js';
+import AnnouncementsPage from '../../client/pages/announcements.js';
+
+test('renders empty state in Chinese', async () => {
+  const calls: { method: string; path: string }[] = [];
+
+  await renderWithApp(<AnnouncementsPage />, {
+    plugins: [plugin()],
+    namespace: '@my-company/app-plugin-announcements',
+    locale: 'zh-CN',
+    fetch: answerApi((call) => {
+      calls.push({ method: call.method, path: call.path });
+      if (call.method === 'GET' && call.path === 'announcements') {
+        return { data: [], meta: { total: 0 } };
+      }
+      return new Response(null, { status: 404 });
+    }),
+  });
+
+  expect(await screen.findByText('暂无公告。')).toBeInTheDocument();
+  expect(calls).toEqual([{ method: 'GET', path: 'announcements' }]);
 });
-expect(await screen.findByText('暂无公告。')).toBeInTheDocument();
-expect(calls).toEqual([{ method: 'GET', path: 'announcements' }]);
 ```
 
-- **CLI 命令**：使用 `bindAppCommand()` / `runAppCommand()` 绑定生产命令类；需要启动带数据库的 App 时使用 `bindTestAppCommand()` 与 `createTestAppConfig()`（并在 `finally` 中释放）。详见[命令行扩展](../extensions/cli.md)与[页面、路由与菜单](../extensions/client.md)。
+### CLI 命令测试
 
-## 使用 `@nocobase/db-testkit` 进行多数据库集成测试
-
-数据库与迁移测试必须跨方言可移植，不要在插件测试中写死 SQLite 连接：
-
-- 使用 `@nocobase/app-testing/server` 导出的 `describeMigration()` 与 `createDatabaseTest({ migrations })`（详见[数据库资源、迁移与种子](../extensions/database.md)）。二者自动读取 `NOCOBASE_TEST_DB_DIALECT`，验证真实物理表结构与元数据，并在结束后自动清理资源。
-- 在 NocoBase 源码工作区中，`@nocobase/db-testkit` 通过各数据库方言包的 `integration-service.ts` 统一拉起 Docker 数据库服务。通过 `pnpm test:db` 即可针对指定数据库运行插件测试：
-
-```bash
-pnpm test:db postgres --filter @nocobase/app-plugin-scheduler -- tests/database.test.ts
-pnpm test:db mysql --filter @nocobase/app-plugin-scheduler -- tests/database.test.ts
-```
-
-- 修改数据库适配器或公共契约时，按方言逐个顺序运行集成套件（切勿运行 `pnpm --filter @nocobase/db test:integration`，传入 `--test-file` 前必须保留独立的 `--`）：
-
-```bash
-pnpm --filter @nocobase/db-postgres test:integration
-pnpm --filter @nocobase/db-mysql test:integration -- \
-  --test-file tests/integration/schema/inspector.test.ts
-```
-
-本地交互排查失败时可按需使用 `KEEP_TEST_DB=1` 或 `--pause-on-failure`。商业数据库方言套件（`@nocobase/db-kingbase`、`@nocobase/db-dameng`、`@nocobase/db-oceanbase`）在商业仓库中以同样的包级命令执行，复用 `@nocobase/db-testkit` 中的共享契约。
-
-## 清单、可弹出单元、peer 依赖与打包校验
-
-除功能测试外，NocoBase 提供专项静态与打包检查，提前拦截跨包安装与发布缺陷。
-
-### 清单与可弹出单元检查（`plugins:check`）
-
-在产品仓库根目录运行 `pnpm plugins:check`，可一次性验证：
-
-- `packages/plugins/` 下产品插件的 `nocobase.title` 与 `nocobase.description` 均包含非空的 `en-US` 和 `zh-CN` 文案。
-- 每个插件的 `nocobase.edition` 与 `nocobase.pluginPolicy`（`preinstall-and-enable`、`preinstall-only`、`do-not-preinstall`、`deprecated`）与对应模板的 `dependencies`、`devDependencies` 及三端注册数组完全一致。
-- `nocobase.ejectable` 中声明的每个页面路由名与服务端端点 `operationId` 均通过 `@nocobase/app-testing/cli` 的 `validateEjectableManifest(packageDirectory)` 校验。
-
-涉及权限声明时，还应在 App 中运行 `pnpm nocobase authorization check`（工作区中可传 `--dir <plugin-directory>`）。详见[插件清单与公开入口](../start/create-and-structure.md)与[可弹出页面与接口](source-customization.md)。
-
-### Peer 依赖检查（`peers:check`）
-
-工作区内的 `workspace:^` 链接会掩盖重复依赖问题，发布后包管理器若安装出第二份身份敏感运行时包，会导致运行时容器找不到服务或 React Context 失效。运行 `pnpm peers:check`（由 `scripts/check-peer-deps.mjs` 执行）强制检查两条规则：
-
-- **身份敏感包必须声明在 `peerDependencies`，严禁放在 `dependencies`**：包括 `@nocobase/service-provider`、`@nocobase/db`、`@nocobase/app-server`、`@nocobase/audit`、`@nocobase/app-client`、`@nocobase/app-cli`、`@nocobase/i18n`、`@tanstack/react-query`、`@nocobase/queue`、`@nocobase/message-broker`、`@nocobase/jobs`、`@nocobase/lifecycle`、`@nocobase/concurrency`，以及任何兄弟插件 `@nocobase/app-plugin-*`。
-- **宿主专属包不得出现在任何依赖字段中**：`hono-openapi` 仅由 `@nocobase/app-server` 持有，插件必须从 `@nocobase/app-server/router` 导入 `describeRoute`、`apiValidator` 与响应辅助函数。
-
-### 打包与导出检查（`pack:check`）
-
-运行 `pnpm pack:check`（由 `scripts/pack-check.mjs` 执行）或使用 `pnpm --filter <plugin> pack` 检查发布压缩包：
-
-- `name`、`version`、非 `private`、`publishConfig` 与非空 `files` 字段均合规。
-- 打包后的 `package.json` 中不存在未解析的 `workspace:` 或 `catalog:` 协议。
-- 每个公开导出都有对应的 `.js` 与 `.d.ts` 文件，并通过 `publint` 与 `@arethetypeswrong/cli` 检查。
-- `CHANGELOG.md` 未被列入 `files`（仅保留在仓库中，不打入发布包）。
-- **禁止运行时源码目录遮蔽产物**：`database/` 源码严禁与 `dist/` 一同发布（迁移与种子必须通过 `baseDir` 从 `dist/` 解析）；普通插件禁止将 `server/` 与 `dist/` 同包发布，仅当清单声明了 `nocobase.ejectable` 时才允许附带 `server/` 源码供 `nocobase plugin eject` 使用，但 `database/` 依然严格禁止。
+使用 `@nocobase/app-testing/cli` 的 `bindAppCommand()` / `runAppCommand()` 绑定生产命令类并验证 `--json` 输出与退出码；命令需要打开带数据库的完整 App 时，搭配 `createTestAppConfig()` 与 `bindTestAppCommand()`（并在 `finally` 中释放配置目录与临时库）。详见[CLI 扩展](../extensions/cli.md)。
 
 ## 保持测试精炼与交付前核对
 
-遵循以下工程习惯保持测试高效可靠：
+- **在最低成本层级证明行为**：文案、交互与空/错/加载态放在组件单测；校验、权限与数据边界放在路由或应用集成测试；跨页跳转、浏览器刷新与真实登录放在目标 App 的 Playwright 测试。
+- **不依赖真实等待**：轮询间隔、退避时间与缓存 TTL 通过配置注入短值或假时钟，切勿用延时证明某事“未发生”。
+- **删除能力同步清理测试**：移除路由、选项或导出时同步删改对应测试，不为文档措辞或已移除能力保留冗余用例。
+- **确认用例真实执行**：不要把空套件的 `--passWithNoTests` 当作测试通过。
 
-- 在能证明行为的最低成本层级测试（文案与状态用组件/单测，接口契约用路由/应用测试，跨页流转与真实登录用 Playwright）。
-- 尽量按测试套件复用迁移和夹具启动，绝不用固定延时证明某事“未发生”。
-- 删除路由、选项或导出时同步删改对应测试，不为已移除能力或文档措辞编写冗余测试。
-- 确认目标用例真实执行，不把空套件的 `--passWithNoTests` 通过当成覆盖。
-
-交付前从 App 根目录运行定向检查与整体构建：
+提交或交付前，在 App 根目录依次执行插件自检、权限检查与整包构建：
 
 ```bash
-pnpm --filter @nocobase/app-plugin-notice-api check
+pnpm --filter @my-company/app-plugin-announcements check
+pnpm nocobase authorization check   # 若插件声明了权限资源与动作
+pnpm nocobase openapi check         # 校验路由 OpenAPI 声明
 pnpm build
 ```
 
 | 改动范围 | 交付前补充核对 |
 | --- | --- |
 | 客户端页面 | 登录后访问、直达 URL、刷新、前进后退、亮暗主题与语言切换 |
-| 服务端接口 | 真实部署前缀、认证授权（`401`/`403`/放行）、错误格式与 `/api/swagger/docs` |
-| 迁移与种子 | 空库安装、旧数据升级、回滚重放以及编译产物 `.manifest.json` 校验清单 |
-| CLI 命令 | 注册后的 App 命令以及构建后生产 CLI 的实际执行 |
-| 公开导出或发布 | 经由公开入口消费、`pack:check` / `peers:check` 以及在独立 App 中安装验证 |
+| 服务端接口 | 真实部署前缀、匿名/无权/有权响应、错误结构与 `/api/swagger/docs` |
+| 迁移与种子 | 空库安装、存量升级、回滚重放以及编译产物 `dist/database/` 与 `.manifest.json` |
+| CLI 命令 | 注册后的开发态命令与构建后生产 CLI 的实际执行 |
+| 公开导出或对外发布 | 通过 `pnpm pack` 核对导出映射、依赖分类与 tarball 内容，并在独立 App 中安装验证 |
 
-准确汇报实际执行的命令、结果及未验证边界。`pnpm nocobase plugin inspect` 只读取静态注册信息，不能替代行为测试。下一步见[构建与发布](build-and-publish.md)。
+> `pnpm nocobase plugin inspect` 只读取静态注册信息，不能替代测试与运行时验证。下一步见[构建与发布](build-and-publish.md)。

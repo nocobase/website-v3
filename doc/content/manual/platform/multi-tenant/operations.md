@@ -35,17 +35,45 @@ When a single host runs short on memory or disk—or specific customers need iso
 
 ### Changing one tenant's instance configuration
 
-To adjust the configuration of a single hosted tenant, such as its application title, email sending or file storage:
+To adjust a single hosted tenant, such as its application title, mail delivery or file storage, open the **Instance configuration** drawer from either place. Both show the same settings, and changes affect only this tenant:
 
-1. Find the tenant under **Operations monitor › Instances** and choose **Instance configuration** from the row's "⋮" menu. The same entry is on the **Instance & version** tab of the tenant.
-2. Review the configuration in effect, then click **Edit configuration**.
-3. Check the changes and how they take effect. Settings that support live updates apply as soon as you save. When the page says **Saving restarts the instance**, back up the tenant's data, tick the confirmation and click **Save and restart**.
-4. Confirm the result in the deployment record that opens. If the deployment fails, the instance keeps its previous configuration.
+- **Operations monitor › Instances**: find the tenant and choose **Instance configuration** from the row's "⋮" menu.
+- **Tenants**: open the tenant's **Instance & version** tab and click **Instance configuration**.
 
-Return with **Operations monitor** or **Tenant details** at the top of the page. The instance list keeps its node, state and sort.
+![Operations monitor › Instances: choose Instance configuration from the "⋮" menu on the tenant's row](/assets/manual/platform/multi-tenant-instance-config-entry-monitor.webp)
 
-- You need permission to manage application instances. Accounts with only Operations monitor permissions do not see the entry.
-- Privately deployed tenants run on the customer's own servers, so the platform offers no instance configuration for them.
+![Tenant details › Instance & version: click Instance configuration on the Instance card](/assets/manual/platform/multi-tenant-instance-config-entry-tenant.webp)
+
+Then change and save the settings:
+
+1. Find the setting, click **Edit** or **Expand** on its right and enter the new value. You can change several settings at once; changed ones are marked **Unsaved**.
+
+   ![Instance configuration drawer: Mail delivery expanded to enter a mail server, with the number of unsaved changes at the bottom](/assets/manual/platform/multi-tenant-instance-config-edit.webp)
+
+2. Scroll to the bottom of the drawer to see how the changes take effect:
+   - **Takes effect on saving, without a restart**: click **Save** and you are done.
+   - **Saving restarts the instance**: the tenant's users cannot reach it for a while during the restart, so avoid busy hours.
+3. If a restart is needed, back up the tenant's data first. For a tenant on the local node, click **Back up now** on the tenant's **Backup & restore** tab; for other cases, see [Tenant backups and external backup registration](#2-tenant-backups-and-external-backup-registration). Leaving the drawer discards unsaved changes, so back up before you start editing or in a new browser tab.
+4. Click **Save**, check the list under **Changes**, tick **I have backed up this instance's data** and click **Save and restart**.
+
+   ![Confirmation before saving: it lists the changes, and Save and restart is available only after the backup box is ticked](/assets/manual/platform/multi-tenant-instance-config-confirm.webp)
+
+5. Wait for the message that the configuration has taken effect. The drawer closes and returns you to the page you came from. If the node requires deployment approval, the change is submitted for approval and takes effect once approved.
+
+The drawer has four groups:
+
+| Group | Contents |
+| --- | --- |
+| **Common settings** | Appearance and language, mail delivery, file storage, sign-in and sessions, logs and API limits, plus notification channels when the application supports them |
+| **Database** | The database connection. The database cannot be replaced after installation; an external database can take a new username and password |
+| **Other settings** | Other options the application provides. Lists and other content without an input are edited in the full `config.yml`, as the drawer indicates |
+| **Advanced** | Environment variables, multiple copies and the full `config.yml`, for technical staff |
+
+- **Passwords and keys are not shown**: leave a saved password empty to keep it. In the full `config.yml`, leaving `[redacted]` in place also keeps the value.
+- **Changing the file storage location does not move existing files**; migrate them yourself first.
+- **The new configuration did not take effect**: when the instance cannot start with the new configuration, the saved configuration stays as it was and your input is kept. Correct it as indicated and save again.
+- **The instance changed while you were editing**: the drawer loads the latest configuration and keeps your changes. Check them, then save again. If you edited the full `config.yml`, saving replaces what others changed, so click **Show changes** first.
+- **No entry**: you need permission to manage application instances; accounts with only Operations monitor permissions do not see it. Privately deployed tenants run on the customer's own servers, so the platform offers no instance configuration for them.
 
 ### Reading an instance's logs
 
@@ -53,7 +81,7 @@ Administrators can choose **Logs** from an instance's "⋮" menu, filter by leve
 
 ### Instances without a tenant
 
-For an instance marked **(No tenant)**, choose **Instance details** from the "⋮" menu to configure, upgrade, back up, restore or delete it. A tenant's instance is managed with its tenant and cannot be deleted here.
+For an instance marked **(No tenant)**, also use **Instance configuration** and **Logs** in the "⋮" menu to change its configuration and read its logs. To upgrade, back up, restore or delete it, choose **Instance details**, then click **Operations monitor** at the top of the page to return to the list. A tenant's instance is managed with its tenant and cannot be deleted here.
 
 ## Two-layer backups and recovery
 

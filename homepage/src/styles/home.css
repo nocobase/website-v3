@@ -214,32 +214,35 @@ svg.lucide { width: 16px; height: 16px; stroke-width: 1.8; flex: none; }
   .nb-how-intro, .nb-how-pair p { font-size: 15px; }
 }
 
-/* Keep the text readable even when nothing is hovered. Match the bottom
-   edge of each preview in a row independently of how its caption wraps. */
-#how .nb-feature {padding-inline:clamp(18px,1.9vw,28px);padding-top:26px;border-color:var(--rule)}
-#how .nb-feature h3 {font-weight:600;gap:10px}
-#how .nb-feature h3 svg:first-child {color:var(--ink-2)}
-#how .nb-feature h3 svg:last-child {opacity:.65}
-#how .nb-feature>p {margin:10px 0 34px;max-width:22em;line-height:1.65;text-wrap:pretty}
-:lang(zh) #how .nb-feature>p {line-break:strict;text-wrap:balance}
-/* Card previews and the how trio illustrate the text above them: muted until hovered. */
-#how .nb-feature .nb-preview, .nb-how-trio .nb-preview {opacity:.9;filter:saturate(.85)}
+/* Keep the six highlighted capability cards quiet and scannable: icon, title, one sentence. */
+#how .nb-grid { gap: 16px; }
+#how .nb-feature { padding: 24px clamp(20px,1.9vw,26px); border-color: var(--rule); }
+#how .nb-feature h3 { font-weight: 600; gap: 10px; }
+#how .nb-feature h3 svg:first-child { color: var(--brand); }
+#how .nb-feature h3 svg:last-child { opacity: .5; }
+#how .nb-feature > p { margin: 12px 0 0; line-height: 1.65; text-wrap: pretty; }
+:lang(zh) #how .nb-feature > p { line-break: strict; }
+/* The how trio illustrates the text above it: muted until hovered. */
+.nb-how-trio .nb-preview { opacity: .9; filter: saturate(.85); }
 /* The film cover too: it must not outshine the slogan above it. */
-.nb-poster .shot {opacity:.9;filter:saturate(.85)}
-.nb-poster:is(:hover,:focus-within) .shot {opacity:1;filter:none}
-#how .nb-feature:is(:hover,:focus-visible) {border-color:var(--rule-2)}
-#how .nb-feature:is(:hover,:focus-visible) h3 svg {opacity:1;color:var(--brand)}
-#how .nb-feature:is(:hover,:focus-visible) .nb-preview, .nb-how-trio > div:is(:hover,:focus-within) .nb-preview {opacity:1;filter:none}
+.nb-poster .shot { opacity: .9; filter: saturate(.85); }
+.nb-poster:is(:hover,:focus-within) .shot { opacity: 1; filter: none; }
+#how .nb-feature:is(:hover,:focus-visible) { border-color: var(--rule-2); box-shadow: 0 6px 20px -16px var(--shadow); }
+#how .nb-feature:is(:hover,:focus-visible) h3 svg:last-child { opacity: 1; color: var(--brand); transform: translate(2px, -2px); }
+.nb-how-trio > div:is(:hover,:focus-within) .nb-preview { opacity: 1; filter: none; }
 @media (prefers-reduced-motion:no-preference) {
-  .nb-play::before {transition:transform .2s ease}
-  #how .nb-feature,#how .nb-feature h3,#how .nb-feature .nb-preview,.nb-how-trio .nb-preview,.nb-poster .shot {transition:opacity .2s,filter .2s,color .2s,border-color .2s}
+  .nb-play::before { transition: transform .2s ease; }
+  #how .nb-feature, #how .nb-feature h3, #how .nb-feature h3 svg, .nb-how-trio .nb-preview, .nb-poster .shot {
+    transition: opacity .2s, filter .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s;
+  }
 }
 @media (prefers-contrast:more) {
-  #how .nb-feature .nb-preview, .nb-how-trio .nb-preview, .nb-poster .shot {opacity:1!important;filter:none!important}
+  .nb-how-trio .nb-preview, .nb-poster .shot { opacity: 1 !important; filter: none !important; }
 }
-@media(max-width:700px) {
-  #how .nb-feature {padding:20px 18px 0}
-  #how .nb-feature>p {margin-bottom:23px}
+@media (max-width:720px) {
+  #how .nb-grid { gap: 10px; }
+  #how .nb-feature { padding: 16px 18px; }
+  #how .nb-feature > p { margin-top: 8px; }
 }
 
 
@@ -258,7 +261,7 @@ svg.lucide { width: 16px; height: 16px; stroke-width: 1.8; flex: none; }
 @media (max-width:840px) { .nb-tools { grid-template-columns:minmax(0,1fr); gap:24px; } .nb-stack > div { grid-template-columns:minmax(0,1fr); gap:10px; } }
 
 /* How: the standard's three conditions beside the module grid — agent-friendly, extensible, ready to grow. */
-.nb-how-trio { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 30px; margin-top: 88px; }
+.nb-how-trio { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 30px; margin-top: 64px; }
 .nb-how-trio > div { gap: 10px; container-type: normal; grid-template-rows: auto 1fr auto; }
 @supports (grid-template-rows: subgrid) { @media (min-width: 841px) { .nb-how-trio > div { grid-template-rows: subgrid; grid-row: span 3; } } }
 .nb-how-trio h3 a { color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
@@ -267,4 +270,4 @@ svg.lucide { width: 16px; height: 16px; stroke-width: 1.8; flex: none; }
 .nb-how-trio h3 a:hover svg { transform: translateX(2px); }
 .nb-how-trio h3 { font-size: var(--nb-item-size); font-weight: 500; line-height: 1.45; }
 .nb-how-trio > div > p { font-size: 14.5px; }
-@media (max-width: 840px) { .nb-how-trio { grid-template-columns: minmax(0,1fr); margin-top: 56px; row-gap: 48px; } }
+@media (max-width: 840px) { .nb-how-trio { grid-template-columns: minmax(0,1fr); margin-top: 44px; row-gap: 44px; } }

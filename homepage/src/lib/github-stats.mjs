@@ -2,7 +2,7 @@ import { formatStars } from '@nocobase/site-shared/config';
 
 // Keep one dated snapshot for local builds and offline CI. Only render complete
 // snapshots so that the date always applies to all three counts.
-const snapshot = Object.freeze({ stars: 25314, forks: 2998, releases: 939, date: '2026-12-20' });
+const snapshot = Object.freeze({ stars: 25383, forks: 3003, releases: 950, date: '2026-12-25' });
 const validCount = v => /^[1-9]\d*$/.test(v) && Number.isSafeInteger(Number(v));
 
 // Support the existing stars-only override for the site header.

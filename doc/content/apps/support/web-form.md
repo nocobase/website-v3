@@ -21,10 +21,10 @@ The **Address of the form** is `<application address>/support-request`; you can 
 
 What is submitted first becomes a **form request**, which appears in **Support › Channels › Web form** in the sidebar:
 
-- When the email address belongs to a contact of an active company, a ticket is created automatically.
-- Other requests stay in **Waiting** for a support agent to confirm: **Create ticket** (choose or create the company and contact), or **Set aside**.
+- Every request stays in **Waiting** until a support agent confirms it: **Create ticket** (choose or create the company and contact), or **Set aside**. Before that, no email is sent and the Agent does not work on it.
+- When the email address belongs to a contact of an active company, the request shows that contact and company. The form does not verify email addresses, so check that the request makes sense for them before you create the ticket.
 
-Processed and set-aside requests are under **Processed** and **Set aside**. If you set one aside by mistake, click **Process again** to handle it again as if it had just arrived.
+Processed and set-aside requests are under **Processed** and **Set aside**. If you set one aside by mistake, click **Process again** to move it back to **Waiting**.
 
 The ticket's channel is **Web form**, and the conversation continues by email; the customer simply replies to the email. See [Email](mail.md).
 

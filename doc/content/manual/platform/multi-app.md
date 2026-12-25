@@ -28,6 +28,9 @@ The standard hosting lifecycle is: **upload an immutable build artifact → crea
 
 Administrators manage **Build artifacts, Application instances, External applications, Runtime nodes, and Deployment records** under **Settings › Application hosting**.
 
+> [!NOTE] Using the Multi-tenant Platform console
+> The Multi-tenant Platform console has no **Settings › Application hosting** menu. Its equivalents are under **Operations monitor** and **Tenants**; see [Nodes, monitoring & backups](multi-tenant/operations.md).
+
 ### 1. Build artifacts and immutable versions
 
 Under **Application hosting › Build artifacts**, upload child archives directly in the console or push them automatically from CI / the deploy CLI:

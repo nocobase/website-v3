@@ -31,6 +31,30 @@ When a single host runs short on memory or disk—or specific customers need iso
 - **Reconnect & revoke credentials**: Use **Reconnect** after IP changes or host rebuilds (keeping node ID and instances intact); click **Revoke credential** when decommissioning a host or suspecting credential leakage (disconnects management immediately while running tenants stay up).
 - **Pending approvals**: When a node enables deployment approval, creates, upgrades, and config changes queue under **Operations monitor › Pending approvals** for a second authorized operator to approve.
 
+## Instance configuration and logs
+
+### Changing one tenant's instance configuration
+
+To adjust the configuration of a single hosted tenant, such as its application title, email sending or file storage:
+
+1. Find the tenant under **Operations monitor › Instances** and choose **Instance configuration** from the row's "⋮" menu. The same entry is on the **Instance & version** tab of the tenant.
+2. Review the configuration in effect, then click **Edit configuration**.
+3. Check the changes and how they take effect. Settings that support live updates apply as soon as you save. When the page says **Saving restarts the instance**, back up the tenant's data, tick the confirmation and click **Save and restart**.
+4. Confirm the result in the deployment record that opens. If the deployment fails, the instance keeps its previous configuration.
+
+Return with **Operations monitor** or **Tenant details** at the top of the page. The instance list keeps its node, state and sort.
+
+- You need permission to manage application instances. Accounts with only Operations monitor permissions do not see the entry.
+- Privately deployed tenants run on the customer's own servers, so the platform offers no instance configuration for them.
+
+### Reading an instance's logs
+
+Administrators can choose **Logs** from an instance's "⋮" menu, filter by level, source or keyword, and turn on **Follow new entries** to keep reading as lines arrive.
+
+### Instances without a tenant
+
+For an instance marked **(No tenant)**, choose **Instance details** from the "⋮" menu to configure, upgrade, back up, restore or delete it. A tenant's instance is managed with its tenant and cannot be deleted here.
+
 ## Two-layer backups and recovery
 
 Backups split into two non-overlapping layers, both following the **platform timezone** under **System settings › Basic info**:

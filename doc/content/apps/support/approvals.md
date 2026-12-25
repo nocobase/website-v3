@@ -42,7 +42,7 @@ You can comment on an approval at any stage. Comments cannot carry files; the ap
 
 | Status | Meaning |
 | --- | --- |
-| **Draft** | Not submitted yet. Only the applicant sees it on the ticket, and can edit or delete it |
+| **Draft** | Not submitted yet. Only the applicant can see, edit or delete it; supervisors and administrators cannot open it |
 | **Pending** | Waiting for a supervisor |
 | **Returned** | Sent back to the applicant to change and submit again |
 | **Approved**, **Rejected** | Decided |

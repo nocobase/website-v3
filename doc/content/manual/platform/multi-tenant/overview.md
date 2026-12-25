@@ -6,7 +6,8 @@ minimumEdition: enterprise
 
 When an ISV or enterprise IT team delivers the same business system to multiple independent customers or subsidiaries—and each customer needs isolated data, files, and configuration, flexible module and expiry licensing, and controlled upgrade windows—use the NocoBase **Multi-tenant Platform**.
 
-The Multi-tenant Platform is a standalone enterprise operations console deployed from a container image with a License Key. If you only need separate entry points inside one application or independent internal apps with shared sign-in, check the [Platform overview](../overview.md) for [Multi-portal](../multi-portal.md) or [Multi-app](../multi-app.md); neither requires installing the Multi-tenant Platform.
+> [!NOTE] A standalone operations and delivery platform
+> Unlike [Multi-portal](../multi-portal.md) and [Multi-app](../multi-app.md)—which are enabled directly inside an enterprise business application—the **Multi-tenant Platform** is a standalone enterprise console for provider operations, release, SRE, and support teams (deployed separately via container image and License Key), not a settings page inside a business app. To compare all three architectures, see the [Platform overview](../overview.md).
 
 ![Multi-tenant Platform overview dashboard displaying total tenants, running count, provisioning issues, 30-day expiries, active users, categorized to-dos, 12-week active user chart, and deployment nodes](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-overview.webp)
 

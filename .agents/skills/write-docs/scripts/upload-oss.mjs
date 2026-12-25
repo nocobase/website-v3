@@ -15,8 +15,11 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs as nodeParseArgs, parseEnv } from 'node:util';
 
 const DEFAULT_CDN_BASE_URL = 'https://static-docs.nocobase.com';
+
+export const ALLOWED_SECTIONS = Object.freeze(['manual', 'core', 'studio', 'apps']);
 
 const MIME_TYPES = {
   '.webp': 'image/webp',
@@ -30,6 +33,8 @@ const MIME_TYPES = {
   '.mp4': 'video/mp4',
   '.webm': 'video/webm',
 };
+
+const VALUE_OPTIONS = new Set(['-s', '--section', '-p', '--prefix', '--name', '--env']);
 
 export function findRepoRoot(startDir) {
   let current = path.resolve(startDir);
@@ -49,37 +54,7 @@ export function findRepoRoot(startDir) {
 }
 
 export function parseDotEnv(content) {
-  const result = {};
-  for (const rawLine of content.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith('#')) continue;
-    const match = line.match(/^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
-    if (!match) continue;
-    const [, key, rawVal] = match;
-    let value = rawVal.trim();
-    if (
-      (value.startsWith('"') && value.endsWith('"') && value.length >= 2) ||
-      (value.startsWith("'") && value.endsWith("'") && value.length >= 2)
-    ) {
-      const quote = value[0];
-      value = value.slice(1, -1);
-      if (quote === '"') {
-        value = value
-          .replace(/\\n/g, '\n')
-          .replace(/\\r/g, '\r')
-          .replace(/\\t/g, '\t')
-          .replace(/\\"/g, '"')
-          .replace(/\\\\/g, '\\');
-      }
-    } else {
-      const commentIdx = value.indexOf(' #');
-      if (commentIdx !== -1) {
-        value = value.slice(0, commentIdx).trim();
-      }
-    }
-    result[key] = value;
-  }
-  return result;
+  return parseEnv(content);
 }
 
 export function loadEnvFile(envPath, targetEnv = process.env) {
@@ -101,12 +76,18 @@ export function normalizeRegion(region) {
   return trimmed.startsWith('oss-') ? trimmed : `oss-${trimmed}`;
 }
 
+export function normalizeEndpoint(endpoint) {
+  const trimmed = String(endpoint || '').trim();
+  if (!trimmed) return '';
+  return /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
 export function resolveConfig(env = process.env) {
   const accessKeyId = (env.OSS_ACCESS_KEY_ID || env.ALI_ACCESS_KEY_ID || '').trim();
   const accessKeySecret = (env.OSS_ACCESS_KEY_SECRET || env.ALI_ACCESS_KEY_SECRET || '').trim();
   const bucket = (env.OSS_BUCKET || env.ALI_OSS_BUCKET || '').trim();
   const region = normalizeRegion(env.OSS_REGION || env.ALI_OSS_REGION || '');
-  const endpoint = (env.OSS_ENDPOINT || '').trim();
+  const endpoint = normalizeEndpoint(env.OSS_ENDPOINT || '');
   const cdnBaseUrl = (env.OSS_CDN_BASE_URL || DEFAULT_CDN_BASE_URL).trim().replace(/\/+$/, '');
   const securityToken = (env.OSS_SECURITY_TOKEN || env.ALI_SECURITY_TOKEN || '').trim();
 
@@ -137,11 +118,25 @@ export function detectContentType(filePath) {
   return MIME_TYPES[ext] || 'application/octet-stream';
 }
 
-export function buildObjectKey({ section, prefix, fileName }) {
-  const cleanName = String(fileName || '').replace(/^\/+/, '');
-  if (!cleanName) {
-    throw new Error('Target file name cannot be empty.');
+function validatePathSegments(rawPath, label) {
+  if (rawPath.includes('\\')) {
+    throw new Error(`Invalid ${label}: backslashes are not allowed (${rawPath}).`);
   }
+  const segments = rawPath.split('/');
+  for (const seg of segments) {
+    if (!seg || seg === '.' || seg === '..') {
+      throw new Error(`Invalid ${label}: path traversal or empty segment is not allowed (${rawPath}).`);
+    }
+  }
+  return segments;
+}
+
+export function buildObjectKey({ section, prefix, fileName }) {
+  const cleanName = String(fileName || '').trim();
+  if (!cleanName || cleanName.includes('/') || cleanName.includes('\\') || cleanName === '.' || cleanName === '..') {
+    throw new Error(`Invalid target filename: ${fileName}`);
+  }
+
   let dir = '';
   if (prefix !== undefined && prefix !== null && String(prefix).trim() !== '') {
     dir = String(prefix).trim().replace(/^\/+|\/+$/g, '');
@@ -149,9 +144,45 @@ export function buildObjectKey({ section, prefix, fileName }) {
     const cleanSection = String(section).trim().replace(/^\/+|\/+$/g, '');
     dir = cleanSection.startsWith('v3/') || cleanSection === 'v3' ? cleanSection : `v3/${cleanSection}`;
   } else {
-    throw new Error('Please specify --section <section> (e.g. manual, core, studio, apps) or --prefix <dir>.');
+    throw new Error(
+      `Please specify --section <section> (${ALLOWED_SECTIONS.join(', ')}) or --prefix v3/<section>[/...].`,
+    );
   }
-  return dir ? `${dir}/${cleanName}` : cleanName;
+
+  const segments = validatePathSegments(dir, 'target directory');
+  if (segments[0] !== 'v3' || segments.length < 2 || !ALLOWED_SECTIONS.includes(segments[1])) {
+    throw new Error(
+      `Target path must be under v3/<section>/ where <section> is one of: ${ALLOWED_SECTIONS.join(', ')} (got "${dir}").`,
+    );
+  }
+
+  return `${segments.join('/')}/${cleanName}`;
+}
+
+export function planUploads({ files, section, prefix, name }) {
+  if (files.length === 0) {
+    throw new Error('No input files specified. Run with --help for usage.');
+  }
+  if (name && files.length > 1) {
+    throw new Error('--name can only be used when uploading a single file.');
+  }
+
+  const plans = [];
+  const seenKeys = new Map();
+
+  for (const filePath of files) {
+    const fileName = name || path.basename(filePath);
+    const objectKey = buildObjectKey({ section, prefix, fileName });
+    if (seenKeys.has(objectKey)) {
+      throw new Error(
+        `Duplicate target OSS object key "${objectKey}" for "${seenKeys.get(objectKey)}" and "${filePath}". Rename one of the files before uploading.`,
+      );
+    }
+    seenKeys.set(objectKey, filePath);
+    plans.push({ filePath, objectKey });
+  }
+
+  return plans;
 }
 
 export function encodeObjectKeyPath(objectKey) {
@@ -164,7 +195,7 @@ export function encodeObjectKeyPath(objectKey) {
 export function buildUploadUrl(config, objectKey) {
   const encodedPath = encodeObjectKeyPath(objectKey);
   if (config.endpoint) {
-    const url = new URL(config.endpoint);
+    const url = new URL(normalizeEndpoint(config.endpoint));
     if (!url.hostname.startsWith(`${config.bucket}.`) && !/^(127\.0\.0\.1|localhost)$/.test(url.hostname)) {
       url.hostname = `${config.bucket}.${url.hostname}`;
     }
@@ -214,6 +245,19 @@ export function signOssV1({
   return {
     authorization: `OSS ${accessKeyId}:${signature}`,
     stringToSign,
+  };
+}
+
+export function parseOssErrorXml(xmlText) {
+  const text = String(xmlText || '');
+  const pick = (tag) => {
+    const match = text.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, 'i'));
+    return match ? match[1].trim() : '';
+  };
+  return {
+    code: pick('Code'),
+    message: pick('Message'),
+    requestId: pick('RequestId'),
   };
 }
 
@@ -282,12 +326,22 @@ export async function uploadFileToOss({
 
   if (!response.ok) {
     const errText = await response.text().catch(() => '');
-    if (response.status === 409 && errText.includes('FileAlreadyExists')) {
+    const { code, message, requestId } = parseOssErrorXml(errText);
+    if (response.status === 409 && code === 'FileAlreadyExists') {
       throw new Error(
         `OSS object already exists: ${objectKey}. Use a new filename to avoid overwriting CDN-cached assets, or pass --overwrite explicitly.`,
       );
     }
-    throw new Error(`OSS upload failed (${response.status} ${response.statusText}) for ${objectKey}: ${errText}`);
+    const details = [
+      code && `Code=${code}`,
+      message && `Message=${message}`,
+      requestId && `RequestId=${requestId}`,
+    ]
+      .filter(Boolean)
+      .join(', ');
+    throw new Error(
+      `OSS upload failed (${response.status} ${response.statusText}) for ${objectKey}${details ? `: ${details}` : ''}`,
+    );
   }
 
   return {
@@ -301,44 +355,102 @@ export async function uploadFileToOss({
 }
 
 export function parseArgs(argv) {
-  const options = {
-    section: undefined,
-    prefix: undefined,
-    name: undefined,
-    envPath: undefined,
-    overwrite: false,
-    dryRun: false,
-    json: false,
-    help: false,
-    files: [],
-  };
-
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === '-h' || arg === '--help') {
-      options.help = true;
-    } else if (arg === '-s' || arg === '--section') {
-      options.section = argv[++i];
-    } else if (arg === '-p' || arg === '--prefix') {
-      options.prefix = argv[++i];
-    } else if (arg === '--name') {
-      options.name = argv[++i];
-    } else if (arg === '--env') {
-      options.envPath = argv[++i];
-    } else if (arg === '--overwrite') {
-      options.overwrite = true;
-    } else if (arg === '--dry-run') {
-      options.dryRun = true;
-    } else if (arg === '--json') {
-      options.json = true;
-    } else if (arg.startsWith('-')) {
-      throw new Error(`Unknown option: ${arg}`);
-    } else {
-      options.files.push(arg);
+    if (arg === '--') break;
+    if (VALUE_OPTIONS.has(arg)) {
+      const next = argv[i + 1];
+      if (next === undefined || next === '' || next.startsWith('-')) {
+        throw new Error(`Option "${arg}" requires a value.`);
+      }
+      i += 1;
     }
   }
 
-  return options;
+  const { values, positionals } = nodeParseArgs({
+    args: argv,
+    allowPositionals: true,
+    strict: true,
+    options: {
+      section: { type: 'string', short: 's' },
+      prefix: { type: 'string', short: 'p' },
+      name: { type: 'string' },
+      env: { type: 'string' },
+      overwrite: { type: 'boolean', default: false },
+      'dry-run': { type: 'boolean', default: false },
+      json: { type: 'boolean', default: false },
+      help: { type: 'boolean', short: 'h', default: false },
+    },
+  });
+
+  for (const [optName, optValue] of [
+    ['--section', values.section],
+    ['--prefix', values.prefix],
+    ['--name', values.name],
+    ['--env', values.env],
+  ]) {
+    if (optValue !== undefined && (optValue.trim() === '' || optValue.startsWith('-'))) {
+      throw new Error(`Option "${optName}" requires a valid value.`);
+    }
+  }
+
+  return {
+    section: values.section,
+    prefix: values.prefix,
+    name: values.name,
+    envPath: values.env,
+    overwrite: Boolean(values.overwrite),
+    dryRun: Boolean(values['dry-run']),
+    json: Boolean(values.json),
+    help: Boolean(values.help),
+    files: positionals,
+  };
+}
+
+export async function runUploads({
+  plans,
+  config,
+  overwrite = false,
+  dryRun = false,
+  json = false,
+  fetchImpl = fetch,
+  writeStdout = (line) => console.log(line),
+  writeStderr = (line) => console.error(line),
+}) {
+  const results = [];
+  let failed = false;
+
+  for (const { filePath, objectKey } of plans) {
+    try {
+      const item = await uploadFileToOss({
+        filePath,
+        objectKey,
+        config,
+        overwrite,
+        dryRun,
+        fetchImpl,
+      });
+      results.push(item);
+      if (!json) {
+        writeStdout(item.url);
+      }
+    } catch (err) {
+      failed = true;
+      results.push({
+        file: filePath,
+        objectKey,
+        error: err.message,
+      });
+      writeStderr(`Error: ${err.message}`);
+      break;
+    }
+  }
+
+  if (json) {
+    writeStdout(JSON.stringify(results, null, 2));
+  }
+
+  return { results, failed };
 }
 
 function printHelp() {
@@ -348,8 +460,8 @@ Usage:
   node .agents/skills/write-docs/scripts/upload-oss.mjs --section <section> [options] <file...>
 
 Options:
-  -s, --section <name>   Docs section under v3/ (e.g. manual, core, studio, apps, core/multi-tenant)
-  -p, --prefix <dir>     Custom OSS directory prefix (overrides --section, e.g. v3/manual/settings)
+  -s, --section <name>   Docs section under v3/ (${ALLOWED_SECTIONS.join(', ')}, or subpath e.g. core/multi-tenant)
+  -p, --prefix <dir>     Custom OSS directory prefix under v3/<section>/ (overrides --section)
   --name <filename>      Custom target filename (only valid when uploading a single file)
   --overwrite            Allow overwriting an existing OSS object (default: forbidden)
   --dry-run              Show target OSS keys and CDN URLs without uploading
@@ -363,7 +475,7 @@ Environment variables (loaded from repo root .env):
   OSS_BUCKET             (or ALI_OSS_BUCKET)
   OSS_REGION             (or ALI_OSS_REGION, e.g. cn-beijing or oss-cn-beijing)
   OSS_CDN_BASE_URL       Optional, default: https://static-docs.nocobase.com
-  OSS_ENDPOINT           Optional custom endpoint
+  OSS_ENDPOINT           Optional custom endpoint (e.g. https://oss-cn-beijing.aliyuncs.com)
   OSS_SECURITY_TOKEN     Optional STS security token
 `);
 }
@@ -375,14 +487,14 @@ async function main() {
     return;
   }
 
-  if (options.files.length === 0) {
-    throw new Error('No input files specified. Run with --help for usage.');
-  }
-  if (options.name && options.files.length > 1) {
-    throw new Error('--name can only be used when uploading a single file.');
-  }
+  const plans = planUploads({
+    files: options.files,
+    section: options.section,
+    prefix: options.prefix,
+    name: options.name,
+  });
 
-  const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+  const scriptDir = path.dirname(fs.realpathSync(fileURLToPath(import.meta.url)));
   const repoRoot = findRepoRoot(scriptDir);
   const envPath = options.envPath ? path.resolve(options.envPath) : path.join(repoRoot, '.env');
   loadEnvFile(envPath, process.env);
@@ -392,37 +504,29 @@ async function main() {
     validateConfig(config);
   }
 
-  const results = [];
-  for (const filePath of options.files) {
-    const fileName = options.name || path.basename(filePath);
-    const objectKey = buildObjectKey({
-      section: options.section,
-      prefix: options.prefix,
-      fileName,
-    });
-    const result = await uploadFileToOss({
-      filePath,
-      objectKey,
-      config,
-      overwrite: options.overwrite,
-      dryRun: options.dryRun,
-    });
-    results.push(result);
-  }
+  const { failed } = await runUploads({
+    plans,
+    config,
+    overwrite: options.overwrite,
+    dryRun: options.dryRun,
+    json: options.json,
+  });
 
-  if (options.json) {
-    console.log(JSON.stringify(results, null, 2));
-  } else {
-    for (const item of results) {
-      console.log(item.url);
-    }
+  if (failed) {
+    process.exit(1);
   }
 }
 
-const isDirectRun =
-  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+function isDirectExecution() {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+  }
+}
 
-if (isDirectRun) {
+if (isDirectExecution()) {
   main().catch((err) => {
     console.error(`Error: ${err.message}`);
     process.exit(1);

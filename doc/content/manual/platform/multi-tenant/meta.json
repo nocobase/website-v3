@@ -7,11 +7,15 @@
     },
     {
       "type": "page",
-      "path": "setup-and-security"
+      "path": "deploy"
     },
     {
       "type": "page",
-      "path": "apps-and-releases"
+      "path": "tenant-app"
+    },
+    {
+      "type": "page",
+      "path": "releases"
     },
     {
       "type": "page",
@@ -19,7 +23,15 @@
     },
     {
       "type": "page",
-      "path": "operations"
+      "path": "nodes"
+    },
+    {
+      "type": "page",
+      "path": "backups-and-alerts"
+    },
+    {
+      "type": "page",
+      "path": "security-and-permissions"
     }
   ]
 }

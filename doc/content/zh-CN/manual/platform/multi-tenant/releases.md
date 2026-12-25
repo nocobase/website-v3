@@ -11,18 +11,7 @@ minimumEdition: enterprise
 租户应用在独立代码仓库中按目标运行节点的操作系统、CPU 架构与 Node.js 版本构建归档（见[开发租户应用](tenant-app.md#打包与发版前检查)，每次迭代需递增版本号），通过两种方式上架到 **应用与版本**：
 
 - **手动上传**：点击右上角 **上传版本包**，选择 `dist.tar.gz` 并填写版本备注，平台自动读取应用名、版本号与内含门户清单。
-- **CI 自动推送**：在 **系统设置 › API 密钥** 创建仅具上传权限的推送密钥（可限定「指定应用」或「全部应用」并设有效期；创建后只显示一次，保存到 CI 变量如 `NB_PLATFORM_API_KEY`）。在 **API 密钥** 页点 **接入说明** 可直接复制带平台地址的推送命令：
-
-```bash
-OPERATION_KEY=$(node -e "console.log(Date.now() + '.' + crypto.randomUUID())")
-curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/artifacts/import" \
-  -H "x-api-key: $NB_PLATFORM_API_KEY" \
-  -H "Idempotency-Key: $OPERATION_KEY" \
-  -H "Content-Type: application/gzip" \
-  --data-binary @storage/exports/dist.tar.gz
-```
-
-> 常见上传失败原因：① 同版本号内容已变动（需递增版本号，原样重传同一文件不重复登记）；② 未声明 `NOCOBASE_TENANT_ID`；③ API 密钥已过期/停用或超出允许应用范围。
+- **CI 自动推送**：在 **系统设置 › API 密钥** 创建仅具上传权限的推送密钥（可限定「指定应用」或「全部应用」并设有效期），点 **接入说明** 复制带平台地址的推送命令配置到研发流水线即可自动上架，重传相同版本不会重复登记。
 
 ![应用与版本页面：上方选择应用产品，左侧按全部/测试中/正式/已停用筛选版本，右侧展示租户升级清单、门户、更新日志与构建信息，并可直接发起批量升级](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-versions-zh.webp)
 

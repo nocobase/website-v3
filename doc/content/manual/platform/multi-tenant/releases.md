@@ -11,18 +11,7 @@ Product and release managers run one cohesive delivery loop on the Multi-tenant 
 Build the tenant app archive in its own repository targeting the destination node's OS, CPU architecture, and Node.js version (see [Develop tenant apps](tenant-app.md#build-and-pre-release-checks), bumping the version on every change), then publish it under **Apps & versions**:
 
 - **Manual upload**: Click **Upload version package**, select `dist.tar.gz`, and add release notes—the platform reads the app name, version, and declared portals automatically.
-- **Automated CI push**: Create an upload-only key under **System settings › API keys** (scoped to specific apps or all apps with an expiry date; shown once—store as a CI secret such as `NB_PLATFORM_API_KEY`). Click **Integration guide** on the API keys page to copy the command for your platform URL:
-
-```bash
-OPERATION_KEY=$(node -e "console.log(Date.now() + '.' + crypto.randomUUID())")
-curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/artifacts/import" \
-  -H "x-api-key: $NB_PLATFORM_API_KEY" \
-  -H "Idempotency-Key: $OPERATION_KEY" \
-  -H "Content-Type: application/gzip" \
-  --data-binary @storage/exports/dist.tar.gz
-```
-
-> Common upload failures: (1) different content uploaded under an existing version (bump `version` first; re-uploading the exact same archive is a safe no-op); (2) missing `NOCOBASE_TENANT_ID` declaration; (3) expired, disabled, or out-of-scope API key.
+- **Automated CI push**: Create an upload-only key under **System settings › API keys** (scoped to specific apps or all apps with an expiry date), click **Integration guide** to copy the push command for your platform URL into your CI pipeline, and publish builds automatically—re-uploading the exact same version will not create a duplicate.
 
 ![Apps & versions page selecting an application at the top, filtering All/Testing/Released/Disabled versions on the left, and reviewing eligible tenants, portals, changelog, and batch upgrade controls on the right](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-versions.webp)
 

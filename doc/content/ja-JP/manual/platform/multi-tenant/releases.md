@@ -11,18 +11,7 @@ minimumEdition: enterprise
 テナント向けアプリは専用リポジトリで対象ノードの OS・CPU アーキテクチャ・Node.js バージョンに合わせてビルドし（[テナントアプリ開発](tenant-app.md#パッケージ化と公開前チェック)参照。変更ごとにバージョン番号を上げる）、**アプリとバージョン** へ登録します。
 
 - **手動アップロード**：右上の **バージョンパッケージをアップロード** から `dist.tar.gz` を選び備考を記入すると、アプリ名・バージョン・内包ポータルが自動認識されます。
-- **CI 自動プッシュ**：**システム設定 › API キー** でアップロード専用キー（特定アプリまたは全アプリ限定・有効期限設定可。作成時に一度のみ表示される値を `NB_PLATFORM_API_KEY` 等へ保存）を発行し、**連携ガイド** のコマンドを CI へ組み込みます。
-
-```bash
-OPERATION_KEY=$(node -e "console.log(Date.now() + '.' + crypto.randomUUID())")
-curl --fail-with-body -X POST "https://tenants.example.com/main/api/deployment/artifacts/import" \
-  -H "x-api-key: $NB_PLATFORM_API_KEY" \
-  -H "Idempotency-Key: $OPERATION_KEY" \
-  -H "Content-Type: application/gzip" \
-  --data-binary @storage/exports/dist.tar.gz
-```
-
-> 主な失敗原因：① 同一バージョンで内容変更（バージョンを上げて再ビルド。同一ファイル再送は重複せず成功）；② `NOCOBASE_TENANT_ID` 未宣言；③ API キーの期限切れ・無効化または対象アプリ外。
+- **CI 自動プッシュ**：**システム設定 › API キー** でアップロード専用キー（特定アプリまたは全アプリ限定・有効期限設定可）を発行し、**連携ガイド** からプラットフォーム URL 入りのプッシュコマンドをコピーして CI パイプラインに組み込めば自動登録されます（同一バージョンの再送信は重複登録されません）。
 
 ![アプリとバージョン画面：上部で製品を選び、左でテスト中／本番／無効を絞り込み、右でアップグレード対象テナント・ポータル・変更履歴・一括アップグレードを操作](https://static-docs.nocobase.com/v3/manual/platform/multi-tenant-versions.webp)
 

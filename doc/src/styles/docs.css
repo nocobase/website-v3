@@ -212,13 +212,32 @@ html:has(.doc-drawer[open]) { overflow: hidden; }
 .copy-button { padding: 2px 10px; border: 1px solid var(--rule); border-radius: 5px; background: #fff; font-size: 12px; color: var(--ink-2); cursor: pointer; }
 .copy-button:hover { background: var(--paper-2); }
 /* 表格 */
-.table-wrap { margin: 16px 0; overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; }
-.prose table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.7; }
-.prose th, .prose td { padding: 9px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
-.prose th { background: var(--paper); font-weight: 600; white-space: nowrap; }
-.prose tr:last-child td { border-bottom: 0; }
+.table-frame { position: relative; margin: 18px 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); overflow: hidden; }
+.table-frame::before, .table-frame::after { content: ""; position: absolute; top: 0; bottom: 0; width: 24px; pointer-events: none; z-index: 4; opacity: 0; transition: opacity 0.15s ease; }
+.table-frame::before { left: 0; background: linear-gradient(to right, oklch(0.25 0.05 266 / 0.08), transparent); }
+.table-frame::after { right: 0; background: linear-gradient(to left, oklch(0.25 0.05 266 / 0.09), transparent); }
+.table-frame[data-scroll-left="1"]:not([data-sticky-first="1"])::before { opacity: 1; }
+.table-frame[data-scroll-right="1"]::after { opacity: 1; }
+.table-wrap { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--rule-2) transparent; }
+.prose table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; line-height: 1.65; background: var(--card); }
+.prose th, .prose td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); background: var(--card); }
+.prose th { background: var(--paper); border-bottom-color: var(--rule-2); font-size: 12.5px; line-height: 1.45; font-weight: 600; color: var(--ink-2); vertical-align: bottom; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--paper); }
+.prose table code { font-size: 12.5px; line-height: 1.5; padding: 1px 5px; overflow-wrap: break-word; word-break: normal; }
+.prose table code.code-nowrap { white-space: nowrap; overflow-wrap: normal; }
 .prose td:first-child { min-width: 7em; }
-.prose td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+.prose table .col-prose { min-width: min(15rem, 62vw); }
+.prose table .col-code { min-width: min(10.5rem, 48vw); }
+.prose table td.col-short { white-space: nowrap; }
+.prose table th.col-bool, .prose table td.col-bool { text-align: center; padding-inline: 10px; }
+.prose table td.col-bool { white-space: nowrap; }
+.prose table td[data-bool="yes"] { color: var(--pass-ink); font-weight: 500; }
+.prose table td[data-bool="no"] { color: var(--muted); opacity: 0.72; }
+.prose th .edition-badge { margin-top: 3px; font-size: 11px; padding: 1px 6px; }
+.table-frame[data-sticky-first="1"] th:first-child, .table-frame[data-sticky-first="1"] td:first-child { position: sticky; left: 0; z-index: 2; }
+.table-frame[data-sticky-first="1"] th:first-child { z-index: 3; }
+.table-frame[data-sticky-first="1"][data-scroll-left="1"] th:first-child, .table-frame[data-sticky-first="1"][data-scroll-left="1"] td:first-child { box-shadow: inset -1px 0 0 var(--rule), 6px 0 12px -8px oklch(0.25 0.05 266 / 0.22); }
 
 /* 提示块 */
 .note { margin: 18px 0; padding: 12px 16px; border-left: 3px solid var(--brand); border-radius: 0 6px 6px 0; background: var(--paper); }

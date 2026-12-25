@@ -173,6 +173,38 @@ function initPage() {
     }, { signal });
   }
 
+  // Tables: show horizontal scroll edge hints and pin the first column on wide tables when it leaves enough room
+  const tableFrames = [...document.querySelectorAll('.table-frame')];
+  if (tableFrames.length) {
+    const syncTable = frame => {
+      const wrap = frame.querySelector('.table-wrap');
+      const table = wrap?.querySelector('table');
+      if (!wrap || !table) return;
+      const maxScroll = wrap.scrollWidth - wrap.clientWidth;
+      const scrollable = maxScroll > 2;
+      const cols = table.rows[0]?.cells.length ?? 0;
+      const firstWidth = table.rows[0]?.cells[0]?.getBoundingClientRect().width ?? 0;
+      const sticky = scrollable && cols >= 4 && firstWidth > 0 && firstWidth <= wrap.clientWidth * 0.4;
+      frame.dataset.stickyFirst = sticky ? '1' : '0';
+      frame.dataset.scrollLeft = scrollable && wrap.scrollLeft > 1 ? '1' : '0';
+      frame.dataset.scrollRight = scrollable && wrap.scrollLeft < maxScroll - 1 ? '1' : '0';
+    };
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(entries => {
+      for (const entry of entries) {
+        const frame = entry.target.closest('.table-frame');
+        if (frame) syncTable(frame);
+      }
+    }) : null;
+    for (const frame of tableFrames) {
+      const wrap = frame.querySelector('.table-wrap');
+      if (!wrap) continue;
+      syncTable(frame);
+      wrap.addEventListener('scroll', () => syncTable(frame), { passive: true, signal });
+      ro?.observe(wrap);
+    }
+    if (ro) signal.addEventListener('abort', () => ro.disconnect(), { once: true });
+  }
+
   // Images open full size: click or Enter on a figure's image; Esc, a click or the close button closes it
   document.querySelector('dialog.img-zoom')?.remove();
   const zoomable = [...document.querySelectorAll('.doc-main .fig > img')];

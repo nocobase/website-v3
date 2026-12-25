@@ -54,7 +54,7 @@ Then change and save the settings:
    - **Takes effect on saving, without a restart**: click **Save** and you are done.
    - **Saving restarts the instance**: the tenant's users cannot reach it for a while during the restart, so avoid busy hours.
 3. If a restart is needed, back up the tenant's data first. For a tenant on the local node, click **Back up now** on the tenant's **Backup & restore** tab; for other cases, see [Tenant backups and external backup registration](#2-tenant-backups-and-external-backup-registration). Leaving the drawer discards unsaved changes, so back up before you start editing or in a new browser tab.
-4. Click **Save**, check the list under **Changes**, tick **I have backed up this instance's data** and click **Save and restart**.
+4. Click **Save**. If a restart is needed, a confirmation window opens: check the list under **Changes**, tick **I have backed up this instance's data** and click **Save and restart**.
 
    ![Confirmation before saving: it lists the changes, and Save and restart is available only after the backup box is ticked](/assets/manual/platform/multi-tenant-instance-config-confirm.webp)
 

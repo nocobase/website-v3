@@ -17,10 +17,20 @@ minimumEdition: enterprise
 
 ## ポータルの作成と開発
 
-マルチポータルはエンタープライズ版機能です（商用ライセンスは NocoBase Customer Portal から取得）。`multi-portal` テンプレートで新規作成するか、既存のエンタープライズ版アプリで有効化して業務ポータルを生成します（Coding Agent への自然言語指示でも実行できます）。
+マルチポータルはエンタープライズ版機能です（商用ライセンスは NocoBase Customer Portal から取得）。`multi-portal` テンプレートで新規作成するか、既存のエンタープライズ版アプリで Coding Agent に有効化と業務ポータル作成を指示します（下部の[自然言語プロンプト例](#自然言語で-coding-agent-にポータルを追加拡張させる)参照）。開発時は次の 4 点を押さえます。
+
+- **パッケージ構成と開発手順**：新規ポータルは `packages/app-portal-<name>/` にローカルパッケージ（`package.json` メタデータ、`client/` ルートと専用レイアウト、`server/` API と権限、`database/main/` マイグレーションとシード）として生成され自動で登録されます。画面・API・権限の追加はプラグイン同梱の Skill を使って Coding Agent に任せられます。
+- **ルートと API の規約**：ページパスは `/portals/<key>` 相対（既定は短いパッケージ名）、API は `/api/portals/<key>` に自動マウントされフロントからは `usePortalApi()` で呼び出します。ページ・業務操作の権限はすべてポータル総スイッチ配下に集約されます。
+- **公開後は `key` を変えない**：公開後に `package.json` の `nocobase.portal.key` やページ識別子を変更すると、既存 URL やロール権限が崩れるため固定してください。
+- **ローカルでの確認**：新規生成ポータルは未インストール状態です。`pnpm dev` を再起動して **システム設定 › ポータル** から **インストール** すると、**マイポータル** から開いて確認できます。
+
+<details>
+<summary>手動コマンドリファレンス（クリックして展開）</summary>
+
+Coding Agent を使わずに操作する場合は、エンタープライズ版アプリのルートディレクトリで以下を実行します。
 
 ```bash
-# 既存エンタープライズアプリでマルチポータルを有効化
+# マルチポータルを有効化
 pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
 
 # 業務ポータルを生成・登録（--dry-run --json で事前確認可）
@@ -30,10 +40,7 @@ pnpm create @nocobase/portal@beta inventory \
   --icon Warehouse
 ```
 
-- **パッケージ構成と開発手順**：`packages/app-portal-<name>/` にメタデータ（`package.json`）、`client/`（ルートと専用レイアウト）、`server/`（API と権限）、`database/main/`（マイグレーションとシード）を生成し、依存インストールとアプリ登録まで自動で完了します。画面・API・権限の追加はプラグイン同梱の Skill を使って Coding Agent に任せられます。
-- **ルートと API の規約**：ページパスは `/portals/<key>` 相対（既定は短いパッケージ名、`--key` で指定可）、API は `/api/portals/<key>` に自動マウントされフロントからは `usePortalApi()` で呼び出します。ページ・業務操作の権限はすべてポータル総スイッチ配下に集約されます。
-- **公開後は `key` を変えない**：公開後に `package.json` の `nocobase.portal.key` やページ識別子を変更すると、既存 URL やロール権限が崩れるため固定してください。
-- **ローカルでの確認**：新規生成ポータルは未インストール状態です。`pnpm dev` を再起動して **システム設定 › ポータル** から **インストール** すると、**マイポータル** から開いて確認できます。
+</details>
 
 ## ライフサイクル管理
 

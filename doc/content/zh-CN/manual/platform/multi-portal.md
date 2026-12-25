@@ -17,10 +17,20 @@ minimumEdition: enterprise
 
 ## 创建与开发门户
 
-多门户属于企业版能力（商业授权可登录 NocoBase Customer Portal 获取）。新建项目时可直接选用 `multi-portal` 模板，或在已有企业版应用根目录启用多门户并脚手架创建业务门户（也可以直接用自然语言让 Coding Agent 完成）：
+多门户属于企业版能力（商业授权可登录 NocoBase Customer Portal 获取）。新建项目时可直接选用 `multi-portal` 模板，或在已有企业版应用根目录直接告诉 Coding Agent 开启多门户并创建业务门户（参见文末[自然语言示例](#用自然语言让-coding-agent-新增和扩展门户)），开发时了解以下四项核心约定即可：
+
+- **门户包位置与开发方式**：新建的业务门户会作为本地包落在 `packages/app-portal-<name>/`（含 `package.json` 元数据、`client/` 路由与专属布局、`server/` 接口与权限、`database/main/` 迁移与种子）并自动注册到应用。后续新增页面、接口与权限直接交给 Coding Agent 即可（插件随依赖自带开发 Skill）。
+- **路由与接口约定**：页面路径相对 `/portals/<key>`（默认 `<key>` 为门户短名），服务端接口自动挂载在 `/api/portals/<key>`，前端用 `usePortalApi()` 调用；所有页面与业务操作权限自动收归该门户总开关之下。
+- **发版后保持 `key` 稳定**：门户正式发布后不要修改 `package.json` 中的 `nocobase.portal.key` 与页面标识，避免已有链接和角色授权失效。
+- **本地安装调试**：新生成的门户默认未安装。重启 `pnpm dev` 后进入 **系统设置 › 门户** 点击 **安装**，即可从 **我的门户** 进入调试。
+
+<details>
+<summary>手动命令行参考（点击展开）</summary>
+
+不使用 Coding Agent 时，可在已有企业版应用根目录运行：
 
 ```bash
-# 在已有企业版应用中启用多门户
+# 启用多门户能力
 pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
 
 # 生成并注册一个业务门户（加 --dry-run --json 可先预览）
@@ -30,10 +40,7 @@ pnpm create @nocobase/portal@beta inventory \
   --icon Warehouse
 ```
 
-- **门户包位置与开发方式**：命令会在 `packages/app-portal-<name>/` 下生成完整门户骨架（`package.json` 元数据、`client/` 路由与专属布局、`server/` 接口与权限、`database/main/` 迁移与种子），安装依赖并自动注册到应用。后续新增页面、接口与权限可直接交给 Coding Agent（插件随依赖自带开发 Skill）。
-- **路由与接口约定**：页面路径相对 `/portals/<key>`（默认 `<key>` 为门户短名，可用 `--key` 自定义），服务端接口自动挂载在 `/api/portals/<key>`，前端用 `usePortalApi()` 调用；所有页面与业务操作权限自动收归该门户总开关之下。
-- **发版后保持 `key` 稳定**：门户正式发布后不要修改 `package.json` 中的 `nocobase.portal.key` 与页面标识，避免已有链接和角色授权失效。
-- **本地安装调试**：新生成的门户默认未安装。重启 `pnpm dev` 后进入 **系统设置 › 门户** 点击 **安装**，即可从 **我的门户** 进入调试。
+</details>
 
 ## 管理门户生命周期
 

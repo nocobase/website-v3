@@ -8,32 +8,14 @@ minimumEdition: enterprise
 
 ## マルチテナント向けアプリ機能の有効化
 
-エンタープライズ版の `tenant` テンプレートで新規作成するか、既存エンタープライズアプリで `tenant` 機能を有効化すると、Platform SSO・ライセンス同期・`NOCOBASE_TENANT_ID` 宣言が一括で整います。
-
-```bash
-# 方法 1：tenant テンプレートから新規作成
-pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
-cd my-tenant-app && pnpm nocobase config init && pnpm nocobase config check
-
-# 方法 2：既存エンタープライズアプリで有効化
-pnpm app:enable tenant && pnpm app:enable tenant --apply
-pnpm install && pnpm nocobase config init && pnpm nocobase config check
-```
+空ディレクトリまたは既存のエンタープライズ版アプリで Coding Agent に指示し、`tenant` テンプレートでの新規作成または `tenant` 機能の有効化を行うと、Platform SSO・ライセンス同期・`NOCOBASE_TENANT_ID` 宣言が一括で整います（手動コマンドはページ末尾の折りたたみ参照）。
 
 > [!NOTE] NOCOBASE_TENANT_ID を重複宣言しない
 > `tenant` 機能が `NOCOBASE_TENANT_ID` を自動宣言します。手動宣言が残っている場合は起動エラーを防ぐため削除してください。未宣言のアーカイブはプラットフォームへのインポート時に拒否されます。
 
 ## マルチポータルによる販売モジュール分割
 
-顧客契約ごとに機能モジュールを出し分けてオンライン追加契約に対応したい場合は、`tenant` の**後に**[マルチポータル](../multi-portal.md)を有効化して各業務モジュールをポータルパッケージとして生成します（オプションやローカル確認手順は[マルチポータル › ポータルの作成と開発](../multi-portal.md#ポータルの作成と開発)参照）。
-
-```bash
-pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
-pnpm create @nocobase/portal@beta inventory \
-  --title 'en-US=Spare Parts' --title 'ja-JP=予備品在庫' --icon Warehouse
-```
-
-マルチテナント基盤へ公開する際は次の 3 点を守ります。
+顧客契約ごとに機能モジュールを出し分けてオンライン追加契約に対応したい場合は、`tenant` の**後に** Coding Agent へ指示して[マルチポータル](../multi-portal.md)を有効化し、各モジュールをポータルパッケージとして生成します（構成規約とローカル確認は[マルチポータル › ポータルの作成と開発](../multi-portal.md#ポータルの作成と開発)参照）。マルチテナント基盤へ公開する際は次の 3 点を守ります。
 
 - **既定では未インストール**：個別販売ポータルは `defaultInstalled: false` を維持し、ライセンス付与時に自動インストールさせます。未導入ポータルの `/api/portals/<key>` は自動で `404` になります。
 - **メタデータ・実行時依存・固定キー**：各ポータルの `package.json` に `nocobase.portal` を宣言してルートの実行時 `dependencies` に含めると、インポート時に **ポータルカタログ** へ自動登録されます。公開後は `nocobase.portal.key` を変更しないでください。
@@ -50,29 +32,53 @@ pnpm create @nocobase/portal@beta inventory \
 
 ## パッケージ化と公開前チェック
 
-ビルド前に `package.json` の `version` を更新し（登録済みバージョンは不変）、対象ノードの OS・CPU アーキテクチャ・Node.js バージョンに合わせてビルドします。
+ビルド前に `package.json` の `version` を更新し（登録済みバージョンは不変）、対象ノードの OS・CPU アーキテクチャ・Node.js メジャーバージョンに合わせて `storage/exports/dist.tar.gz` をビルドします。アップロード前にローカルで 3 点確認します。
 
-```bash
-pnpm build --target linux-x64 --node-version 24 --tar
-pnpm check:portal-archive storage/exports/dist.tar.gz   # 検証スクリプトがある場合
-```
-
-アップロード前にローカルで 3 点確認します。
-
-1. `pnpm typecheck && pnpm lint && pnpm test && pnpm nocobase config check --no-connect` が通ること。
-2. `storage/exports/dist.tar.gz` に `.env`・`config.yml`・`storage/` がなく、`dist/variables.json` に `NOCOBASE_TENANT_ID` があること（PostgreSQL 対象時は `node dist/cli/index.js backup capabilities --json` で `schemaBackup` と `schemaRestore` が `true` であること）。
-3. `/main` 以外の `APP_BASE_PATH` で起動確認し、空 DB と前バージョン DB コピーの双方で `pnpm nocobase db apply` が成功すること。
+1. 型チェック・Lint・テスト・設定チェックがすべて通ること。
+2. アーカイブに `.env`・`config.yml`・`storage/` が含まれず、`dist/variables.json` に `NOCOBASE_TENANT_ID` があること（ポータル検証スクリプトがある場合は実行し、PostgreSQL 対象時はスキーマバックアップ・復元対応が `true` であることを確認）。
+3. `/main` 以外の `APP_BASE_PATH` で起動して画面・API 動作を確認し、空 DB と前バージョン DB コピーの双方でマイグレーションが成功すること。
 
 確認後、[バージョンとアップグレード](releases.md)の手順で手動アップロードまたは CI プッシュを行い、テストテナントで SSO とポータル認可を検証します。
 
-## 自然言語で Coding Agent に適合を依頼する
+## 自然言語で Coding Agent に適合とパッケージ化を依頼する
 
 テナントアプリのプロジェクトディレクトリで直接依頼できます。
 
 ```prompt
 このエンタープライズ版アプリをマルチテナントプラットフォーム向けに適合させてください：
 - tenant 機能を有効化し、NOCOBASE_TENANT_ID の重複宣言がないか確認する
-- マルチポータルで「設備保全」「予備品在庫」を分割し、defaultInstalled を false にする
+- マルチポータルを有効化して「設備保全」「予備品在庫」ポータルを生成し、defaultInstalled を false に保つ
 - ルートやコールバックに /main のハードコードがないか確認し、デモシードに sample: true を付ける
-- linux-x64 / Node.js 24 向けに dist.tar.gz をビルドし、公開前チェックを実行する
+- バージョン番号を更新して linux-x64 / Node.js 24 向けに dist.tar.gz をビルドし、公開前チェックを実行する
 ```
+
+<details>
+<summary>手動コマンドリファレンス（クリックして展開）</summary>
+
+Coding Agent を使わない場合や CI パイプライン構築時の参考コマンドです。
+
+1. **`tenant` 機能の作成・有効化**：
+   ```bash
+   # 新規作成
+   pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
+   cd my-tenant-app && pnpm nocobase config init && pnpm nocobase config check
+
+   # 既存エンタープライズアプリで有効化
+   pnpm app:enable tenant && pnpm app:enable tenant --apply
+   pnpm install && pnpm nocobase config init && pnpm nocobase config check
+   ```
+2. **マルチポータル有効化と業務ポータル生成**：
+   ```bash
+   pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
+   pnpm create @nocobase/portal@beta inventory \
+     --title 'en-US=Spare Parts' --title 'ja-JP=予備品在庫' --icon Warehouse
+   ```
+3. **アーカイブビルドと公開前チェック**：
+   ```bash
+   pnpm typecheck && pnpm lint && pnpm test && pnpm nocobase config check --no-connect
+   pnpm build --target linux-x64 --node-version 24 --tar
+   pnpm check:portal-archive storage/exports/dist.tar.gz   # 検証スクリプトがある場合
+   node dist/cli/index.js backup capabilities --json      # PostgreSQL 対象時のスキーマバックアップ確認
+   ```
+
+</details>

@@ -8,32 +8,14 @@ A tenant application is a standard NocoBase 3 Enterprise application. Maintain o
 
 ## Enable the tenant app capability
 
-Create a project from the enterprise `tenant` template or enable `tenant` in an existing enterprise app to wire Platform SSO, tenant license sync, and the `NOCOBASE_TENANT_ID` declaration in one step:
-
-```bash
-# Option 1: create from the tenant template
-pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
-cd my-tenant-app && pnpm nocobase config init && pnpm nocobase config check
-
-# Option 2: enable in an existing enterprise app
-pnpm app:enable tenant && pnpm app:enable tenant --apply
-pnpm install && pnpm nocobase config init && pnpm nocobase config check
-```
+In an empty folder or an existing Enterprise app workspace, ask your Coding Agent to scaffold from the enterprise `tenant` template or enable `tenant` in place—this wires Platform SSO, tenant license sync, and the `NOCOBASE_TENANT_ID` declaration in one step (manual CLI commands are collapsed at the bottom of this page).
 
 > [!NOTE] Avoid duplicate NOCOBASE_TENANT_ID declarations
 > The `tenant` capability declares `NOCOBASE_TENANT_ID` automatically—remove any previous manual declaration or startup will fail. The platform validates this declaration on upload and rejects archives that omit it.
 
 ## Split sellable modules with Multi-portal
 
-To sell business modules per contract and enable add-ons live, enable [Multi-portal](../multi-portal.md) **after** enabling `tenant` and scaffold each sellable module as a portal package (see [Multi-portal › Creating and developing portals](../multi-portal.md#creating-and-developing-portals) for full options and local preview):
-
-```bash
-pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
-pnpm create @nocobase/portal@beta inventory \
-  --title 'en-US=Spare Parts' --title 'zh-CN=备件库存' --icon Warehouse
-```
-
-Follow three release rules for the Multi-tenant Platform:
+To sell business modules per contract and enable add-ons live, ask your Coding Agent to enable [Multi-portal](../multi-portal.md) **after** enabling `tenant` and scaffold each module as a portal package (see [Multi-portal › Creating and developing portals](../multi-portal.md#creating-and-developing-portals) for package conventions and local preview). Follow three release rules for the Multi-tenant Platform:
 
 - **Uninstalled by default**: Keep `defaultInstalled: false` on server registration so the platform installs licensed portals automatically; uninstalled portals return `404` on `/api/portals/<key>`.
 - **Portal metadata, runtime dependencies & stable keys**: Declare `nocobase.portal` in each portal's `package.json` and list it in root runtime `dependencies` so imports populate the **Portal catalog** automatically; keep `nocobase.portal.key` unchanged after publishing.
@@ -50,29 +32,53 @@ Because one archive runs across many isolated customer instances and databases:
 
 ## Build and pre-release checks
 
-Bump `version` in `package.json` before every build (uploaded versions are immutable), then build for the target node's OS, CPU architecture, and Node.js version:
+Bump `version` in `package.json` before every build (uploaded versions are immutable), then build `storage/exports/dist.tar.gz` targeting the destination node's OS, CPU architecture, and Node.js major version. Confirm three checks locally before uploading:
 
-```bash
-pnpm build --target linux-x64 --node-version 24 --tar
-pnpm check:portal-archive storage/exports/dist.tar.gz   # if configured in your repo
-```
-
-Confirm three checks locally before uploading:
-
-1. `pnpm typecheck && pnpm lint && pnpm test && pnpm nocobase config check --no-connect` pass;
-2. `storage/exports/dist.tar.gz` contains no `.env`, `config.yml`, or `storage/`, and `dist/variables.json` declares `NOCOBASE_TENANT_ID` (for PostgreSQL targets, run `node dist/cli/index.js backup capabilities --json` and verify `schemaBackup` and `schemaRestore` are `true`);
-3. Start the build with a non-`/main` `APP_BASE_PATH` and run `pnpm nocobase db apply` against both an empty database and a previous-version copy.
+1. Type checking, linting, tests, and config checks all pass;
+2. The archive contains no `.env`, `config.yml`, or `storage/`, and `dist/variables.json` declares `NOCOBASE_TENANT_ID` (run the portal archive check if configured; for PostgreSQL targets, confirm schema backup and restore capabilities are reported as `true`);
+3. Start the build under a non-`/main` `APP_BASE_PATH` to verify routes and APIs, and verify database migrations succeed against both an empty database and a copy of the previous version.
 
 Upload manually or push via CI under [Releases & upgrades](releases.md), then validate real SSO and portal licensing on a test tenant.
 
-## Adapt a tenant app with a Coding Agent
+## Adapt and package with a Coding Agent
 
 Ask your Coding Agent directly in the tenant app workspace:
 
 ```prompt
 Adapt this enterprise app for the Multi-tenant Platform:
 - Enable the tenant capability and verify there is no duplicate NOCOBASE_TENANT_ID declaration;
-- Split Equipment Ops and Spare Parts with Multi-portal and defaultInstalled: false;
+- Enable Multi-portal and scaffold Equipment Ops and Spare Parts portals with defaultInstalled: false;
 - Check routes and callbacks for hard-coded /main paths and mark demo seeds with sample: true;
-- Build dist.tar.gz for linux-x64 and Node.js 24, then run pre-release checks.
+- Bump the version, build dist.tar.gz for linux-x64 and Node.js 24, and run pre-release checks.
 ```
+
+<details>
+<summary>Manual CLI reference (click to expand)</summary>
+
+When working without a Coding Agent or wiring CI pipelines:
+
+1. **Create or enable the `tenant` capability**:
+   ```bash
+   # New project
+   pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
+   cd my-tenant-app && pnpm nocobase config init && pnpm nocobase config check
+
+   # Existing Enterprise app
+   pnpm app:enable tenant && pnpm app:enable tenant --apply
+   pnpm install && pnpm nocobase config init && pnpm nocobase config check
+   ```
+2. **Enable Multi-portal and scaffold a portal**:
+   ```bash
+   pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
+   pnpm create @nocobase/portal@beta inventory \
+     --title 'en-US=Spare Parts' --title 'zh-CN=备件库存' --icon Warehouse
+   ```
+3. **Build archive and run pre-release checks**:
+   ```bash
+   pnpm typecheck && pnpm lint && pnpm test && pnpm nocobase config check --no-connect
+   pnpm build --target linux-x64 --node-version 24 --tar
+   pnpm check:portal-archive storage/exports/dist.tar.gz   # if configured in your repo
+   node dist/cli/index.js backup capabilities --json      # verify schemaBackup/schemaRestore for PostgreSQL
+   ```
+
+</details>

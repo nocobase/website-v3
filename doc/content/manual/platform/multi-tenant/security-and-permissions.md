@@ -27,7 +27,7 @@ Five preset roles match typical provider teams and can be assigned directly or c
 | --- | --- | --- |
 | **Operations** | Customer success / sales ops | Provision tenants, adjust portals and user limits, renew licenses, and manage tenant admins |
 | **Release** | Product / release manager | Upload and release app versions, curate portal bundles, and run tenant upgrades/rollbacks |
-| **SRE / Ops** | Infrastructure engineer | Manage deployment nodes, alerts, approval queues, and backups/restores |
+| **SRE / Ops** | Infrastructure engineer | Manage deployment nodes, alerts, and backups/restores |
 | **Support** | Customer support | Inspect assigned tenants and enter audited read-only troubleshooting sessions |
 | **Vendor support** | Temporary external support | Time-limited read-only troubleshooting (pair with account expiry) |
 

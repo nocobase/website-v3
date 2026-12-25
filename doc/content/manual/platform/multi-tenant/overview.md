@@ -53,14 +53,14 @@ Mix and match **platform-hosted** and **customer self-hosted** delivery across c
 
 Once a model service is configured, the top-bar **Assistant** and inline AI tools help diagnose failed tenant provisions or upgrades, draft release notes, assess upgrade impact across versions, and draft renewal reminders or customer upgrade notices—automatically masking sensitive data while requiring human confirmation for risky actions.
 
-## Reading by role
+## Guide map
 
-Multi-tenant is an Enterprise solution—[contact the NocoBase team](https://www.nocobase.com/contact/) for the platform container image and License Key. Jump to the guide for your role:
+Multi-tenant is an Enterprise solution—[contact the NocoBase team](https://www.nocobase.com/contact/) for the platform container image and License Key. Follow the 7 guides in rollout order:
 
-| Role / task | Recommended reading |
-| --- | --- |
-| System administrator (deployment & governance) | [Deployment & initial setup](deploy.md), [Security & permissions](security-and-permissions.md) |
-| Application developer (building tenant apps) | [Develop tenant apps](tenant-app.md) |
-| Product / release manager | [Releases & upgrades](releases.md) |
-| Operations / customer support | [Tenant management](tenants.md) |
-| SRE / infrastructure operator | [Deployment nodes](nodes.md), [Backups & alerts](backups-and-alerts.md) |
+1. **[Deployment & initial setup](deploy.md)**: Capacity planning, installation, initial setup (License, white-label branding, timezone), health probes, and platform upgrades.
+2. **[Develop tenant apps](tenant-app.md)**: Enabling multi-tenant app capabilities, splitting sellable modules with Multi-portal, development & migration rules, and pre-release packaging checks.
+3. **[Releases & upgrades](releases.md)**: Uploading versions, curating the portal catalog and common bundles, testing → released promotion, batch upgrades, automatic restore, and 30-day rollback.
+4. **[Tenant management](tenants.md)**: Four-step provisioning (live, test with outbound isolation, and private offline delivery), 30-second live license updates, read-only expiry protection, audited troubleshooting, and trash recovery.
+5. **[Deployment nodes](nodes.md)**: Local and remote deployment node management, maintenance mode, approval queues, and onboarding or maintaining remote nodes.
+6. **[Backups & alerts](backups-and-alerts.md)**: Two-layer backup and external backup registration, plus root-cause grouped alerts and silences.
+7. **[Security & permissions](security-and-permissions.md)**: Login & security policies, and the 5 preset provider roles with tenant-scope isolation.

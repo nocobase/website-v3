@@ -15,9 +15,27 @@ minimumEdition: enterprise
 - **認証とリリースを共有**：全ポータルが同じユーザー・ロール・設定・ランタイムを共有し、アプリ全体と一緒にビルド・デプロイ・アップグレードされます。
 - **テナント分離境界ではない**：ポータルは業務入口の整理用であり、データアクセスはロール権限とデータ範囲で管理します（必要に応じて複数の[データベース接続](../foundation/database.md)を使い分けられます）。独立コードベース・独立 DB・個別リリースが必要な場合は[マルチアプリ](multi-app.md)または[マルチテナント](multi-tenant/overview.md)を選んでください。
 
-## 有効化とライフサイクル管理
+## ポータルの作成と開発
 
-マルチポータルはエンタープライズ版機能です（商用ライセンスは NocoBase Customer Portal から取得）。新規作成時にマルチポータルテンプレートを使うか、既存のエンタープライズ版アプリで Coding Agent に有効化とポータル作成を指示します。
+マルチポータルはエンタープライズ版機能です（商用ライセンスは NocoBase Customer Portal から取得）。`multi-portal` テンプレートで新規作成するか、既存のエンタープライズ版アプリで有効化して業務ポータルを生成します（Coding Agent への自然言語指示でも実行できます）。
+
+```bash
+# 既存エンタープライズアプリでマルチポータルを有効化
+pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
+
+# 業務ポータルを生成・登録（--dry-run --json で事前確認可）
+pnpm create @nocobase/portal@beta inventory \
+  --title 'en-US=Inventory' --title 'ja-JP=在庫管理' \
+  --description 'en-US=Manage materials, stock movements, and alerts' \
+  --icon Warehouse
+```
+
+- **パッケージ構成と開発手順**：`packages/app-portal-<name>/` にメタデータ（`package.json`）、`client/`（ルートと専用レイアウト）、`server/`（API と権限）、`database/main/`（マイグレーションとシード）を生成し、依存インストールとアプリ登録まで自動で完了します。画面・API・権限の追加はプラグイン同梱の Skill を使って Coding Agent に任せられます。
+- **ルートと API の規約**：ページパスは `/portals/<key>` 相対（既定は短いパッケージ名、`--key` で指定可）、API は `/api/portals/<key>` に自動マウントされフロントからは `usePortalApi()` で呼び出します。ページ・業務操作の権限はすべてポータル総スイッチ配下に集約されます。
+- **公開後は `key` を変えない**：公開後に `package.json` の `nocobase.portal.key` やページ識別子を変更すると、既存 URL やロール権限が崩れるため固定してください。
+- **ローカルでの確認**：新規生成ポータルは未インストール状態です。`pnpm dev` を再起動して **システム設定 › ポータル** から **インストール** すると、**マイポータル** から開いて確認できます。
+
+## ライフサイクル管理
 
 **システム設定 › ポータル** では、アプリソースに登録済みのポータルを一元管理します（外部ストアから動的ダウンロードする仕組みではありません）。
 
@@ -86,4 +104,3 @@ minimumEdition: enterprise
 - マルチポータル・マルチアプリ・マルチテナントの比較：[プラットフォーム概要](overview.md)
 - 独立アプリや顧客別インスタンスへの分割：[マルチアプリ](multi-app.md) · [マルチテナント](multi-tenant/overview.md)
 - ロール権限と API キー設定：[ロールと権限](../foundation/roles-and-permissions.md) · [API キー](../foundation/api-keys.md)
-- 開発リファレンス：[アプリ開発概要](../../core/developing-apps/overview.md)

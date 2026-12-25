@@ -20,15 +20,23 @@ pnpm app:enable tenant && pnpm app:enable tenant --apply
 pnpm install && pnpm nocobase config init && pnpm nocobase config check
 ```
 
-> [!NOTE] Avoid duplicate `NOCOBASE_TENANT_ID` declarations
+> [!NOTE] Avoid duplicate NOCOBASE_TENANT_ID declarations
 > The `tenant` capability declares `NOCOBASE_TENANT_ID` automatically—remove any previous manual declaration or startup will fail. The platform validates this declaration on upload and rejects archives that omit it.
 
 ## Split sellable modules with Multi-portal
 
-To sell business modules per contract and enable add-ons live, enable [Multi-portal](../multi-portal.md) **after** enabling `tenant` (`pnpm app:enable multi-portal --apply`), and follow three rules:
+To sell business modules per contract and enable add-ons live, enable [Multi-portal](../multi-portal.md) **after** enabling `tenant` and scaffold each sellable module as a portal package (see [Multi-portal › Creating and developing portals](../multi-portal.md#creating-and-developing-portals) for full options and local preview):
 
-- **Uninstalled by default**: Register sellable portals with `defaultInstalled: false` on the server so the platform installs them automatically when licensed; uninstalled portals return `404` on `/api/portals/<key>`.
-- **Portal metadata & runtime dependencies**: Declare `nocobase.portal` in each portal's `package.json` and list it in root runtime `dependencies` so imports populate the **Portal catalog** automatically.
+```bash
+pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
+pnpm create @nocobase/portal@beta inventory \
+  --title 'en-US=Spare Parts' --title 'zh-CN=备件库存' --icon Warehouse
+```
+
+Follow three release rules for the Multi-tenant Platform:
+
+- **Uninstalled by default**: Keep `defaultInstalled: false` on server registration so the platform installs licensed portals automatically; uninstalled portals return `404` on `/api/portals/<key>`.
+- **Portal metadata, runtime dependencies & stable keys**: Declare `nocobase.portal` in each portal's `package.json` and list it in root runtime `dependencies` so imports populate the **Portal catalog** automatically; keep `nocobase.portal.key` unchanged after publishing.
 - **Explicit inter-portal dependencies**: Declare `dependencies` when one portal relies on another's tables or services.
 
 ## Four development and migration rules

@@ -20,15 +20,23 @@ pnpm app:enable tenant && pnpm app:enable tenant --apply
 pnpm install && pnpm nocobase config init && pnpm nocobase config check
 ```
 
-> [!NOTE] `NOCOBASE_TENANT_ID` を重複宣言しない
+> [!NOTE] NOCOBASE_TENANT_ID を重複宣言しない
 > `tenant` 機能が `NOCOBASE_TENANT_ID` を自動宣言します。手動宣言が残っている場合は起動エラーを防ぐため削除してください。未宣言のアーカイブはプラットフォームへのインポート時に拒否されます。
 
 ## マルチポータルによる販売モジュール分割
 
-顧客契約ごとに機能モジュールを出し分けてオンライン追加契約に対応したい場合は、`tenant` の**後に**[マルチポータル](../multi-portal.md)を有効化（`pnpm app:enable multi-portal --apply`）し、次の 3 点を守ります。
+顧客契約ごとに機能モジュールを出し分けてオンライン追加契約に対応したい場合は、`tenant` の**後に**[マルチポータル](../multi-portal.md)を有効化して各業務モジュールをポータルパッケージとして生成します（オプションやローカル確認手順は[マルチポータル › ポータルの作成と開発](../multi-portal.md#ポータルの作成と開発)参照）。
 
-- **既定では未インストール**：個別販売ポータルは `defaultInstalled: false` で登録し、ライセンス付与時に自動インストールさせます。未導入ポータルの `/api/portals/<key>` は自動で `404` になります。
-- **メタデータと実行時依存**：各ポータルの `package.json` に `nocobase.portal` を宣言してルートの実行時 `dependencies` に含めると、インポート時に **ポータルカタログ** へ自動登録されます。
+```bash
+pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
+pnpm create @nocobase/portal@beta inventory \
+  --title 'en-US=Spare Parts' --title 'ja-JP=予備品在庫' --icon Warehouse
+```
+
+マルチテナント基盤へ公開する際は次の 3 点を守ります。
+
+- **既定では未インストール**：個別販売ポータルは `defaultInstalled: false` を維持し、ライセンス付与時に自動インストールさせます。未導入ポータルの `/api/portals/<key>` は自動で `404` になります。
+- **メタデータ・実行時依存・固定キー**：各ポータルの `package.json` に `nocobase.portal` を宣言してルートの実行時 `dependencies` に含めると、インポート時に **ポータルカタログ** へ自動登録されます。公開後は `nocobase.portal.key` を変更しないでください。
 - **ポータル間依存の明示**：他ポータルのテーブルやサービスに依存する場合は登録時に `dependencies` を宣言します。
 
 ## 開発とマイグレーションの 4 つの規律

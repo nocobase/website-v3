@@ -20,15 +20,23 @@ pnpm app:enable tenant && pnpm app:enable tenant --apply
 pnpm install && pnpm nocobase config init && pnpm nocobase config check
 ```
 
-> [!NOTE] 不要重复声明 `NOCOBASE_TENANT_ID`
+> [!NOTE] 不要重复声明 NOCOBASE_TENANT_ID
 > `tenant` 能力已自动声明 `NOCOBASE_TENANT_ID`；若项目此前手动声明过，请先删除，否则启动会报错。上传版本包时平台会校验该声明，缺失则拒绝导入。
 
 ## 用多门户拆分可售卖模块
 
-需要按客户合同勾选不同功能模块并支持在线增购时，在启用 `tenant` **之后**再启用[多门户](../multi-portal.md)（`pnpm app:enable multi-portal --apply`），并注意三点：
+需要按客户合同勾选不同功能模块并支持在线增购时，在启用 `tenant` **之后**再启用[多门户](../multi-portal.md)并生成业务门户包（完整参数与本地安装调试见[多门户 › 创建与开发门户](../multi-portal.md#创建与开发门户)）：
 
-- **默认不安装**：可售卖门户在服务端注册时设置 `defaultInstalled: false`，由平台下发许可证自动安装；未安装门户的 `/api/portals/<key>` 接口自动返回 `404`。
-- **声明元数据与运行时依赖**：每个门户包在 `package.json` 声明 `nocobase.portal` 并列入根运行时 `dependencies`，版本导入时会自动同步到 **门户目录**。
+```bash
+pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
+pnpm create @nocobase/portal@beta inventory \
+  --title 'zh-CN=备件库存' --title 'en-US=Spare Parts' --icon Warehouse
+```
+
+面向多租户平台发布时需额外注意：
+
+- **默认不安装**：可售卖门户在服务端注册时保持 `defaultInstalled: false`，由平台下发许可证自动安装；未安装门户的 `/api/portals/<key>` 接口自动返回 `404`。
+- **元数据、根依赖与稳定标识**：每个门户包在 `package.json` 声明 `nocobase.portal` 并列入根运行时 `dependencies`，版本导入时会自动同步到 **门户目录**；对外发布后不要修改 `nocobase.portal.key`。
 - **显式声明门户间依赖**：若门户之间存在表或服务依赖，在注册时声明 `dependencies`，避免单独授权时缺依赖。
 
 ## 开发与迁移四条纪律

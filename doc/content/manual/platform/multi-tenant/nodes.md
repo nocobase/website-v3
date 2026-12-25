@@ -1,6 +1,6 @@
 ---
 title: Deployment nodes
-metaDescription: "Operate local and remote deployment nodes in the NocoBase Multi-tenant Platform: monitor node states and maintenance mode, manage instances and make room, and attach, maintain, and troubleshoot remote nodes."
+metaDescription: "Operate local and remote deployment nodes in the NocoBase Multi-tenant Platform: monitor node states and maintenance mode, manage instances, migrate tenants across nodes, and attach, maintain, and troubleshoot remote nodes."
 minimumEdition: enterprise
 ---
 
@@ -28,6 +28,13 @@ Under **Operations monitor › Instances**, filter all hosted instances (includi
 
 > **Making room when memory is low**: Capacity checks also reserve memory for sleeping instances and reject starts rather than evicting running customers. Starting or restarting an instance from **Instances** when memory is short opens a guided dialog to stop idle instances and retry immediately.
 
+## Migrating tenants across nodes
+
+When scaling out, retiring a server, or recovering from an unreachable remote node, open a hosted tenant's detail view and click **Migrate to another node**:
+
+- **Online migration**: Pick a target node with matching architecture, sufficient free memory, and access to the tenant's external database. The tenant enters brief maintenance during the move; SQLite data moves with the app and files while external databases stay in place, and the old copy is cleaned up automatically after switchover (if uncopied local backups remain on the source node, download them first).
+- **Offline recovery migration**: If a remote node is unreachable, select a complete backup synced to platform storage to restore and move a running tenant onto another healthy node (confirm the old copy is stopped and will not resume on its own; offline migrations do not offer one-click move-back).
+
 ## Attach a remote node
 
 When single-host memory or disk grows tight, or specific customers need dedicated servers, add Linux remote nodes anytime (prepare a server with Node.js 24+, `curl`, and network reachability to the platform):
@@ -39,7 +46,7 @@ When single-host memory or disk grows tight, or specific customers need dedicate
 > [!NOTE] Remote node considerations
 > - Tenant version packages must match the remote node's OS, CPU architecture, and Node.js version to provision tenants on that node.
 > - In production, supervise the node daemon under a system service (such as `systemd`) for autostart on reboot, and never delete the node's config or tenant data directory.
-> - Remote-node tenants are not yet backed up automatically; plan external backups and [record external backups](backups-and-alerts.md#record-external-backups) before upgrades.
+> - Remote-node tenants using SQLite, PostgreSQL, KingbaseES, or MySQL also receive automated platform backups synced back to platform storage by default (downloadable or usable for offline recovery if the node goes down); for other external databases, maintain external backups and [record external backups](backups-and-alerts.md#record-external-backups) before upgrades.
 
 ## Maintain remote nodes
 

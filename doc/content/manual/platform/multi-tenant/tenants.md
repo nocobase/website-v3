@@ -15,7 +15,7 @@ First create at least one platform account for the customer's tenant administrat
 1. **Basic info & delivery mode**:
    - Choose purpose (**Live** / **Test**) and deployment mode (**Platform-hosted** / **Private deployment**);
    - Pick the application and version (live tenants only accept Released versions; test tenants can use Testing versions; the app cannot be changed after creation);
-   - For hosted tenants, choose a deployment node (healthy nodes with sufficient free memory are recommended; unhealthy nodes are disabled with reasons) and configure the tenant's **isolated database** (SQLite works for trials; pre-create a dedicated empty PostgreSQL or MySQL database per customer in production and click **Test connection**—never share one database across tenants).
+   - For hosted tenants, choose a deployment node (healthy nodes with sufficient free memory are recommended; unhealthy nodes are disabled with reasons) and configure the tenant's **isolated database** (SQLite works for trials; production supports dedicated PostgreSQL, KingbaseES, MySQL, SQL Server, Oracle, Dameng, and OceanBase instances—pre-create an empty database or dedicated schema per customer and click **Test connection**; never share one database or schema across tenants).
 2. **Portals & license**: Select purchased portals (or apply a **Common combination**), set internal and external user caps (external cap appears when external portals are selected), and choose the license expiry date.
 3. **Sign-in & tenant administrators**: Keep **Platform sign-in (SSO)** enabled and select the customer's tenant admin account(s) (remove yourself if you are not managing that customer's app).
 4. **Review & provision**: Hosted tenants automatically run **Save tenant & entitlements → Deploy isolated instance → Configure SSO → Issue license & install portals → Set admin & verify** (typically ~1 minute on a local node):
@@ -48,5 +48,6 @@ When a customer reports an issue, support never needs to ask for the customer's 
 
 ## Disabling, restoring, and trash
 
+- **Cross-node migration**: When rebalancing capacity, retiring a server, or recovering from an offline remote node, click **Migrate to another node** from a hosted tenant's detail view (see [Deployment nodes › Migrating tenants across nodes](nodes.md#migrating-tenants-across-nodes)).
 - **Disable tenant**: Pause a customer's license and stop their hosted instance to free node memory while preserving all data; re-enable anytime.
 - **Delete & Trash**: Only disabled tenants can be deleted. Deleted tenants move to **Trash** (top-right of the list) first and can still be restored before permanent cleanup.

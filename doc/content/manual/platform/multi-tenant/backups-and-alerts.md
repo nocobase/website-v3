@@ -1,6 +1,6 @@
 ---
 title: Backups & alerts
-metaDescription: "Protect data and reliability in the NocoBase Multi-tenant Platform: platform backups and offline restore, local vs. remote tenant backups, database backup tools, external backup registration, and root-cause grouped alerts and silences."
+metaDescription: "Protect data and reliability in the NocoBase Multi-tenant Platform: platform backups and offline restore, automated tenant backups with remote copy-back, database backup tools, external backup registration, and root-cause grouped alerts and silences."
 minimumEdition: enterprise
 ---
 
@@ -20,17 +20,17 @@ Backups split into two non-overlapping layers: **platform backups** protect the 
 
 | Tenant type | Backup behavior | Operational notes |
 | --- | --- | --- |
-| **Local node hosted tenants** (SQLite / PostgreSQL / MySQL) | Automated daily backup at `03:00` (30-day retention), plus automatic pre-upgrade and pre-restore backups and auto-restore on failed upgrades | Requires matching database CLI tools on the node (below); customize schedule, retention (`1–365` days), **Back up now**, or **Restore** (takes a safety backup first) under **Backup & restore** |
-| **Remote nodes / other databases** | Not backed up automatically by the platform, and failed upgrades do not auto-restore | Maintain backups externally and **record external backups** before upgrades |
+| **Platform-backed hosted tenants** (SQLite, PostgreSQL, KingbaseES, or MySQL on local or remote nodes) | Automated daily backup at `03:00` (30-day retention), plus automatic pre-upgrade and pre-restore backups and auto-restore on failed upgrades | Requires matching database CLI tools on the node (below); remote-node backups sync back to platform storage by default for download or offline recovery; customize schedule, retention (`1–365` days), **Back up now**, or **Restore** (takes a safety backup first) under **Backup & restore** |
+| **Other external-database hosted tenants** (SQL Server, Oracle, Dameng, OceanBase, etc.) | Not backed up automatically by the platform, and failed upgrades do not auto-restore | Maintain backups externally on the database side and **record external backups** before upgrades |
 | **Private deployment tenants** | Managed by the customer on their own servers | Not stored on the platform |
 
-When a local node hosts PostgreSQL or MySQL tenants, install the matching CLI tools on the node (missing tools are flagged in the **Deployment nodes** table):
-- **PostgreSQL**: `pg_dump`, `pg_restore`, `psql`
+When a deployment node (local or remote) hosts PostgreSQL, KingbaseES, or MySQL tenants, install the matching CLI tools on the node (missing tools are flagged in the **Deployment nodes** table):
+- **PostgreSQL / KingbaseES**: `pg_dump`, `pg_restore`, `psql`
 - **MySQL**: `mysqldump`, `mysql`
 
 ### Record external backups
 
-For remote-node or other-database tenants, open **Backup & restore** after completing an external backup and click **Record external backup** with the timestamp and notes (logged in Activity log). Missing records since the last upgrade are flagged on the page and in pre-upgrade checks.
+For hosted tenants using other external databases (such as SQL Server, Oracle, Dameng, or OceanBase), open **Backup & restore** after completing an external backup and click **Record external backup** with the timestamp and notes (logged in Activity log). Missing records since the last upgrade are flagged on the page and in pre-upgrade checks.
 
 ## Root-cause grouped alerts and silences
 

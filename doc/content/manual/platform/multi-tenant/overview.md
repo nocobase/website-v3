@@ -15,7 +15,7 @@ When an ISV or enterprise IT team needs to deliver the same business application
 
 NocoBase implements multi-tenancy with a **one-tenant-one-app** architecture: the provider maintains a single tenant application product while the platform provisions an isolated runtime instance for every customer.
 
-- **Data and runtime isolation**: Each customer gets its own database (or dedicated PostgreSQL schema), configuration, file storage, and URL. One customer's traffic spike or upgrade issue never affects another.
+- **Data and runtime isolation**: Each customer gets its own database (or dedicated PostgreSQL / KingbaseES schema), configuration, file storage, and URL. One customer's traffic spike or upgrade issue never affects another.
 - **Sell by module bundle with Multi-portal**: Package modules inside the tenant app using [Multi-portal](../multi-portal.md) (such as Equipment Ops, Spare Parts, Quality Inspection, and Field Service). Check the customer's purchased portals during provisioning; add-on purchases later take effect **within 30 seconds** without redeploying code.
 
 | Sample customer | Licensed portal bundle | What the customer sees after sign-in |
@@ -40,7 +40,7 @@ Mix and match **platform-hosted** and **customer self-hosted** delivery across c
 ::figure multi-tenant-deployment | Platform-hosted tenants run on local or remote nodes behind the platform address; self-hosted tenants run on the customer's own server.
 
 - **Platform-hosted · Local node**: Built into the platform container so you can provision tenants immediately with automated daily backups and automatic rollback on failed upgrades.
-- **Platform-hosted · Remote nodes**: Attach additional Linux servers as tenant count grows or when specific customers require dedicated hardware—customers still visit the unified platform domain (not yet backed up automatically by the platform; use external backups and record them before upgrades).
+- **Platform-hosted · Remote nodes**: Attach additional Linux servers as tenant count grows or when specific customers require dedicated hardware—customers still visit the unified platform domain, with the same automated backup support (synced back to platform storage by default) and cross-node migration.
 - **Customer self-hosted (private deployment)**: For customers requiring everything on-premises, register the tenant in the platform and export signed **offline license** and environment files; renewals and add-on portals only require issuing an updated license file.
 
 ## Three permission boundaries

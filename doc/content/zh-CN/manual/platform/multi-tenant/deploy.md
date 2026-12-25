@@ -6,7 +6,7 @@ minimumEdition: enterprise
 
 把多租户平台正式投入运营前，系统管理员需要完成：**规划服务器资源与公开地址**、**部署并启动平台端**，以及**完成授权、品牌白标与平台时区初始化**。平台端容器镜像与 License Key 请[联系 NocoBase 团队](https://www.nocobase.com/zh-CN/contact/)获取。
 
-## 部署前规划
+## 部署前规划与首次上线
 
 准备一台安装好 Docker 与 Docker Compose 的 Linux 服务器（离线环境先执行 `docker load -i <镜像包>`），并提前规划两项基础：
 
@@ -19,59 +19,7 @@ minimumEdition: enterprise
   | 50 个 | 约 16 GB |
   | 100 个 | 约 32 GB |
 
-## 部署平台端
-
-### 初始化配置并启动
-
-容器以 UID `1000` 运行，先准备目录并生成 `config.yml`（默认管理员用户名为 `nocobase`，仅在首次启动、用户表为空时创建；如需使用 PostgreSQL 等外部库，把 `--dialect` 改为对应方言并在 `config.yml` 填写连接信息）：
-
-```bash
-mkdir -p /srv/multi-tenant/storage && cd /srv/multi-tenant
-sudo chown 1000:1000 . storage
-
-docker run --rm --mount "type=bind,src=$PWD,dst=/config" <平台端镜像> \
-  node dist/cli/index.js config init --dialect sqlite --config /config/config.yml
-
-read -r -s -p 'Initial admin password: ' ADMIN_PASSWORD && export ADMIN_PASSWORD
-docker run --rm -e ADMIN_PASSWORD -e APP_CONFIG_FILE=/config/config.yml \
-  --mount "type=bind,src=$PWD,dst=/config" <平台端镜像> \
-  node dist/cli/index.js config set --from-env users.initialAdmin.password=ADMIN_PASSWORD
-unset ADMIN_PASSWORD
-```
-
-> `config.yml` 包含主密钥，务必与数据库一并备份；后续重启或升级沿用原配置，不要重新生成。
-
-在部署目录创建 `docker-compose.yml`（`APP_PUBLIC_ORIGIN` 不含 `/main`；无本机反代时端口改为 `'13000:13000'`）：
-
-```yaml
-services:
-  platform:
-    image: <平台端镜像>
-    init: true
-    restart: unless-stopped
-    ports:
-      - '127.0.0.1:13000:13000'
-    environment:
-      APP_BASE_PATH: /main
-      APP_PUBLIC_ORIGIN: https://tenants.example.com
-    volumes:
-      - type: bind
-        source: ./config.yml
-        target: /app/config.yml
-        read_only: true
-      - type: bind
-        source: ./storage
-        target: /app/storage
-```
-
-检查配置并启动（异常时用 `docker compose -p multi-tenant logs --tail=100 platform` 排查）：
-
-```bash
-docker compose -p multi-tenant run --rm --no-deps platform node dist/cli/index.js config check --connect
-docker compose -p multi-tenant up -d --wait --wait-timeout 180
-```
-
-打开 `<公开地址>/main/` 登录控制台，进入 **运维监控 › 部署节点** 确认默认本机节点 `Local Host` 状态为 **运行中**（浏览器通过平台域名访问租户，无需额外开放租户端口）。
+参照[使用 Docker 部署](../../operations/deployment/docker.md)和交付包说明，用 Docker Compose 初始化配置（主密钥 `config.yml` 与数据库务必一并备份）并启动平台端。登录控制台后，在 **运维监控 › 部署节点** 确认默认本机节点 `Local Host` 状态为 **运行中** 即可（浏览器通过平台域名访问租户，无需额外开放租户端口）。
 
 ## 首次初始化
 

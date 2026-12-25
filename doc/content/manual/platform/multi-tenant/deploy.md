@@ -6,7 +6,7 @@ minimumEdition: enterprise
 
 Before onboarding your first customer, system administrators complete three foundational steps: **plan server resources behind a stable HTTPS origin**, **deploy and start the platform**, and **initialize license, white-label branding, and platform timezone**. [Contact the NocoBase team](https://www.nocobase.com/contact/) to obtain the platform container image and License Key.
 
-## Pre-deployment planning
+## Pre-deployment planning & first launch
 
 Prepare a Linux server with Docker and Docker Compose (for offline installs, load the image with `docker load -i <image-archive>`), and settle two prerequisites first:
 
@@ -19,59 +19,7 @@ Prepare a Linux server with Docker and Docker Compose (for offline installs, loa
   | 50 | ~16 GB |
   | 100 | ~32 GB |
 
-## Deploy the platform
-
-### Initialize config and start
-
-The container runs as UID `1000`. Prepare the deployment directory, generate `config.yml`, and set the initial admin password (default username `nocobase`, created only on first start when the user table is empty; for PostgreSQL or other external databases, change `--dialect` and fill connection details in `config.yml`):
-
-```bash
-mkdir -p /srv/multi-tenant/storage && cd /srv/multi-tenant
-sudo chown 1000:1000 . storage
-
-docker run --rm --mount "type=bind,src=$PWD,dst=/config" <platform-image> \
-  node dist/cli/index.js config init --dialect sqlite --config /config/config.yml
-
-read -r -s -p 'Initial admin password: ' ADMIN_PASSWORD && export ADMIN_PASSWORD
-docker run --rm -e ADMIN_PASSWORD -e APP_CONFIG_FILE=/config/config.yml \
-  --mount "type=bind,src=$PWD,dst=/config" <platform-image> \
-  node dist/cli/index.js config set --from-env users.initialAdmin.password=ADMIN_PASSWORD
-unset ADMIN_PASSWORD
-```
-
-> Always back up `config.yml` (which holds master keys) alongside the database, and reuse it across restarts and upgrades rather than regenerating it.
-
-Create `docker-compose.yml` (`APP_PUBLIC_ORIGIN` omits `/main`; use `'13000:13000'` if not behind a local reverse proxy):
-
-```yaml
-services:
-  platform:
-    image: <platform-image>
-    init: true
-    restart: unless-stopped
-    ports:
-      - '127.0.0.1:13000:13000'
-    environment:
-      APP_BASE_PATH: /main
-      APP_PUBLIC_ORIGIN: https://tenants.example.com
-    volumes:
-      - type: bind
-        source: ./config.yml
-        target: /app/config.yml
-        read_only: true
-      - type: bind
-        source: ./storage
-        target: /app/storage
-```
-
-Verify configuration and start (inspect `docker compose -p multi-tenant logs --tail=100 platform` on errors):
-
-```bash
-docker compose -p multi-tenant run --rm --no-deps platform node dist/cli/index.js config check --connect
-docker compose -p multi-tenant up -d --wait --wait-timeout 180
-```
-
-Sign in at `<public-origin>/main/`, then open **Operations monitor › Deployment nodes** to confirm the built-in `Local Host` node shows **Running** (browsers reach hosted tenants through the platform domain without exposing extra ports).
+Following [Deploy with Docker](../../operations/deployment/docker.md) and the delivery package notes, initialize the configuration with Docker Compose (always back up `config.yml` master keys alongside the database) and start the platform. After signing in, open **Operations monitor › Deployment nodes** to confirm the built-in `Local Host` node shows **Running** (browsers reach hosted tenants through the platform domain without exposing extra ports).
 
 ## Initial setup
 

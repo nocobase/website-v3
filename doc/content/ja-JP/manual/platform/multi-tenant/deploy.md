@@ -6,7 +6,7 @@ minimumEdition: enterprise
 
 最初の顧客を受け入れる前に、システム管理者は **安定した HTTPS アドレスと容量計画**、**プラットフォーム本体のデプロイと起動**、**ライセンス・ホワイトラベル・タイムゾーンの初期設定** を整えます。プラットフォームイメージとライセンスキーは [NocoBase チームまでお問い合わせ](https://www.nocobase.com/contact/)ください。
 
-## デプロイ前の計画
+## デプロイ前の計画と初回起動
 
 Docker と Docker Compose を備えた Linux サーバーを用意し（オフライン環境では先に `docker load -i <アーカイブ>` を実行）、先に 2 つの前提を固めます。
 
@@ -19,59 +19,7 @@ Docker と Docker Compose を備えた Linux サーバーを用意し（オフ�
   | 50 社 | 約 16 GB |
   | 100 社 | 約 32 GB |
 
-## プラットフォーム本体のデプロイ
-
-### 初期設定と起動
-
-コンテナは UID `1000` で動作します。ディレクトリを用意して `config.yml` と初回管理者パスワードを設定します（既定ユーザー名は `nocobase`、初回起動時にユーザーテーブルが空のときのみ作成。PostgreSQL 等の外部 DB を使う場合は `--dialect` を変更して `config.yml` に接続情報を記載します）。
-
-```bash
-mkdir -p /srv/multi-tenant/storage && cd /srv/multi-tenant
-sudo chown 1000:1000 . storage
-
-docker run --rm --mount "type=bind,src=$PWD,dst=/config" <platform-image> \
-  node dist/cli/index.js config init --dialect sqlite --config /config/config.yml
-
-read -r -s -p 'Initial admin password: ' ADMIN_PASSWORD && export ADMIN_PASSWORD
-docker run --rm -e ADMIN_PASSWORD -e APP_CONFIG_FILE=/config/config.yml \
-  --mount "type=bind,src=$PWD,dst=/config" <platform-image> \
-  node dist/cli/index.js config set --from-env users.initialAdmin.password=ADMIN_PASSWORD
-unset ADMIN_PASSWORD
-```
-
-> `config.yml` にはマスターキーが含まれるため DB とセットで保管し、再起動やアップグレード時も再生成せず引き継いでください。
-
-`docker-compose.yml` を作成します（`APP_PUBLIC_ORIGIN` には `/main` を含めません。同一ホストにリバースプロキシがない場合はポートを `'13000:13000'` に変更します）。
-
-```yaml
-services:
-  platform:
-    image: <platform-image>
-    init: true
-    restart: unless-stopped
-    ports:
-      - '127.0.0.1:13000:13000'
-    environment:
-      APP_BASE_PATH: /main
-      APP_PUBLIC_ORIGIN: https://tenants.example.com
-    volumes:
-      - type: bind
-        source: ./config.yml
-        target: /app/config.yml
-        read_only: true
-      - type: bind
-        source: ./storage
-        target: /app/storage
-```
-
-設定チェックのうえ起動します（失敗時は `docker compose -p multi-tenant logs --tail=100 platform` を確認）。
-
-```bash
-docker compose -p multi-tenant run --rm --no-deps platform node dist/cli/index.js config check --connect
-docker compose -p multi-tenant up -d --wait --wait-timeout 180
-```
-
-`<公開アドレス>/main/` へログインし、**運用監視 › デプロイノード** で内蔵 `Local Host` ノードが **稼働中** であることを確認します（ブラウザ通信はプラットフォーム経由で処理されるため追加ポート公開は不要です）。
+[Docker でのデプロイ](../../operations/deployment/docker.md)および納品パッケージの案内に従って Docker Compose で初期設定と起動を行います（マスターキーを含む `config.yml` は必ずデータベースと一緒にバックアップしてください）。コンソールへログイン後、**運用監視 › デプロイノード** で内蔵 `Local Host` ノードが **稼働中** であることを確認します（ブラウザ通信はプラットフォーム経由で処理されるため追加ポート公開は不要です）。
 
 ## 初期設定
 

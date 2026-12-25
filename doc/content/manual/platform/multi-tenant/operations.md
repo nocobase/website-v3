@@ -70,6 +70,8 @@ The drawer has four groups:
 | **Advanced** | Environment variables, multiple copies and the full `config.yml`, for technical staff |
 
 - **Passwords and keys are not shown**: leave a saved password empty to keep it. In the full `config.yml`, leaving `[redacted]` in place also keeps the value.
+- **Sign-in settings read “Current state cannot be shown”**: the platform cannot read the current values of **Email and password sign-in** and **Sign in after registering**; they stay as they are unless you choose a new value. **Email and password sign-in** only controls signing in with an email and password, so username sign-in, where the application offers it, is not affected. **Sign in after registering** is under **Other settings › auth**.
+- **The application title is shown on the sign-in page**: the application decides whether the browser tab follows it.
 - **Changing the file storage location does not move existing files**; migrate them yourself first.
 - **The new configuration did not take effect**: when the instance cannot start with the new configuration, the saved configuration stays as it was and your input is kept. Correct it as indicated and save again.
 - **The instance changed while you were editing**: the drawer loads the latest configuration and keeps your changes. Check them, then save again. If you edited the full `config.yml`, saving replaces what others changed, so click **Show changes** first.

@@ -32,6 +32,8 @@ The common actions are at the top right of the details: **Enter tenant (read-onl
 | Backup & restore | Backup policy, backup list, back up now, restore and external backup registration |
 | Activity log | Every change made to this tenant |
 
+For resources created by the platform, check **Overview → Instance** for the database service, allocation, database name, schema (if allocated per schema) and restricted login. The card also shows what you keep when you delete the tenant.
+
 ## Edit basic information
 
 When a customer changes its name or contact, click **Edit** on the basic information card in the **Overview** tab to change the customer name, short name, tags, contact, phone and note. The customer name must not duplicate another tenant's. The instance, address and license are not affected; the application cannot be changed after provisioning. Tenants still being provisioned cannot be edited.
@@ -124,3 +126,15 @@ Test copies created earlier still appear in the tenant details and can be entere
 
 - **Suspend tenant**: suspends the license so employees cannot sign in; the data is kept. For a platform-hosted tenant you can also stop the instance to free the node's resources (a manually stopped instance is distinguished from an unexpected offline outage). Click **Resume tenant** at any time to restore it; when the instance needs to start again and its node is out of memory or at its instance limit, starting is refused and the dialog explains why and how to free room—or lets operators open **Make room** to stop other instances first; see [When a node runs out of resources](nodes.md#when-a-node-runs-out-of-resources).
 - **Delete tenant**: only suspended tenants can be deleted. After you type the tenant name to confirm, it moves to the **Recycle bin**, where it can be restored until it is cleaned up; a restored tenant is suspended.
+
+### Review retained databases, schemas and logins in the recycle bin
+
+**The platform never automatically drops external databases, schemas or logins**, even after permanent tenant deletion. For resources [created from a database service](create-tenants.md#create-from-a-database-service), the deletion dialog lists the service, database or schema and login. In **Tenants → Recycle bin**, click **View and copy** in the **External database** column to review the details and reference SQL statements.
+
+Keep these resources while the tenant can still be restored. Removing them could leave the restored tenant unable to access its data.
+
+### Handle databases awaiting cleanup
+
+1. After permanent deletion from the recycle bin, open **System settings → Database services → Databases to clean up**. The list tracks resources the platform created for the tenant and retained. You manage manually connected databases separately.
+2. Click **View statements**. Have your database administrator verify which resources were created, who owns them and whether backups are available. Once the resources are no longer needed, the administrator can run the applicable statements. For **Per schema**, remove only that tenant’s schema and login. Keep the shared database.
+3. After the administrator finishes, click **Mark cleaned** and confirm. This updates the record only. It does not run the SQL statements.

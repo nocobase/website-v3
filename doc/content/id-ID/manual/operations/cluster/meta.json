@@ -1,0 +1,19 @@
+{
+  "title": "Deployment klaster",
+  "minimumEdition": "enterprise",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview",
+      "title": "Ringkasan"
+    },
+    {
+      "type": "page",
+      "path": "pm2-and-docker"
+    },
+    {
+      "type": "page",
+      "path": "kubernetes"
+    }
+  ]
+}

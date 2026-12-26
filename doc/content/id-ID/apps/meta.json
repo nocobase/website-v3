@@ -2,7 +2,7 @@
   "pages": [
     {
       "type": "group",
-      "title": "Get started",
+      "title": "Mulai",
       "pages": [
         {
           "type": "page",
@@ -24,7 +24,7 @@
     },
     {
       "type": "group",
-      "title": "Sales",
+      "title": "Penjualan",
       "pages": [
         {
           "type": "page",
@@ -58,7 +58,7 @@
     },
     {
       "type": "group",
-      "title": "AI and agents",
+      "title": "AI dan agen",
       "pages": [
         {
           "type": "page",
@@ -96,7 +96,7 @@
     },
     {
       "type": "group",
-      "title": "Channels",
+      "title": "Saluran",
       "pages": [
         {
           "type": "page",
@@ -110,7 +110,7 @@
     },
     {
       "type": "group",
-      "title": "Administration",
+      "title": "Administrasi",
       "pages": [
         {
           "type": "page",
@@ -136,7 +136,7 @@
     },
     {
       "type": "group",
-      "title": "Development",
+      "title": "Pengembangan",
       "pages": [
         {
           "type": "page",
@@ -162,7 +162,7 @@
     },
     {
       "type": "group",
-      "title": "Get started",
+      "title": "Mulai",
       "pages": [
         {
           "type": "page",
@@ -184,7 +184,7 @@
     },
     {
       "type": "group",
-      "title": "Asset management",
+      "title": "Manajemen aset",
       "pages": [
         {
           "type": "page",
@@ -234,7 +234,7 @@
     },
     {
       "type": "group",
-      "title": "AI and agents",
+      "title": "AI dan agen",
       "pages": [
         {
           "type": "page",
@@ -264,7 +264,7 @@
     },
     {
       "type": "group",
-      "title": "Device sync",
+      "title": "Sinkronisasi perangkat",
       "pages": [
         {
           "type": "page",
@@ -274,7 +274,7 @@
     },
     {
       "type": "group",
-      "title": "Administration",
+      "title": "Administrasi",
       "pages": [
         {
           "type": "page",
@@ -296,7 +296,7 @@
     },
     {
       "type": "group",
-      "title": "Development",
+      "title": "Pengembangan",
       "pages": [
         {
           "type": "page",
@@ -322,7 +322,7 @@
     },
     {
       "type": "group",
-      "title": "Get started",
+      "title": "Mulai",
       "pages": [
         {
           "type": "page",
@@ -344,7 +344,7 @@
     },
     {
       "type": "group",
-      "title": "Customer support",
+      "title": "Dukungan pelanggan",
       "pages": [
         {
           "type": "page",
@@ -394,7 +394,7 @@
     },
     {
       "type": "group",
-      "title": "AI and agents",
+      "title": "AI dan agen",
       "pages": [
         {
           "type": "page",
@@ -432,7 +432,7 @@
     },
     {
       "type": "group",
-      "title": "Channels",
+      "title": "Saluran",
       "pages": [
         {
           "type": "page",
@@ -462,7 +462,7 @@
     },
     {
       "type": "group",
-      "title": "Administration",
+      "title": "Administrasi",
       "pages": [
         {
           "type": "page",
@@ -484,7 +484,7 @@
     },
     {
       "type": "group",
-      "title": "Development",
+      "title": "Pengembangan",
       "pages": [
         {
           "type": "page",

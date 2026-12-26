@@ -2,7 +2,7 @@
   "pages": [
     {
       "type": "group",
-      "title": "Get started",
+      "title": "Bắt đầu",
       "pages": [
         {
           "type": "page",
@@ -24,7 +24,7 @@
     },
     {
       "type": "group",
-      "title": "Sales",
+      "title": "Bán hàng",
       "pages": [
         {
           "type": "page",
@@ -58,7 +58,7 @@
     },
     {
       "type": "group",
-      "title": "AI and agents",
+      "title": "AI và Agent",
       "pages": [
         {
           "type": "page",
@@ -96,7 +96,7 @@
     },
     {
       "type": "group",
-      "title": "Channels",
+      "title": "Kênh liên hệ",
       "pages": [
         {
           "type": "page",
@@ -110,7 +110,7 @@
     },
     {
       "type": "group",
-      "title": "Administration",
+      "title": "Quản trị",
       "pages": [
         {
           "type": "page",
@@ -136,7 +136,7 @@
     },
     {
       "type": "group",
-      "title": "Development",
+      "title": "Phát triển",
       "pages": [
         {
           "type": "page",
@@ -162,7 +162,7 @@
     },
     {
       "type": "group",
-      "title": "Get started",
+      "title": "Bắt đầu",
       "pages": [
         {
           "type": "page",
@@ -184,7 +184,7 @@
     },
     {
       "type": "group",
-      "title": "Asset management",
+      "title": "Quản lý tài sản",
       "pages": [
         {
           "type": "page",
@@ -234,7 +234,7 @@
     },
     {
       "type": "group",
-      "title": "AI and agents",
+      "title": "AI và Agent",
       "pages": [
         {
           "type": "page",
@@ -264,7 +264,7 @@
     },
     {
       "type": "group",
-      "title": "Device sync",
+      "title": "Đồng bộ thiết bị",
       "pages": [
         {
           "type": "page",
@@ -274,7 +274,7 @@
     },
     {
       "type": "group",
-      "title": "Administration",
+      "title": "Quản trị",
       "pages": [
         {
           "type": "page",
@@ -296,7 +296,7 @@
     },
     {
       "type": "group",
-      "title": "Development",
+      "title": "Phát triển",
       "pages": [
         {
           "type": "page",
@@ -322,7 +322,7 @@
     },
     {
       "type": "group",
-      "title": "Get started",
+      "title": "Bắt đầu",
       "pages": [
         {
           "type": "page",
@@ -344,7 +344,7 @@
     },
     {
       "type": "group",
-      "title": "Customer support",
+      "title": "Hỗ trợ khách hàng",
       "pages": [
         {
           "type": "page",
@@ -394,7 +394,7 @@
     },
     {
       "type": "group",
-      "title": "AI and agents",
+      "title": "AI và Agent",
       "pages": [
         {
           "type": "page",
@@ -432,7 +432,7 @@
     },
     {
       "type": "group",
-      "title": "Channels",
+      "title": "Kênh liên hệ",
       "pages": [
         {
           "type": "page",
@@ -462,7 +462,7 @@
     },
     {
       "type": "group",
-      "title": "Administration",
+      "title": "Quản trị",
       "pages": [
         {
           "type": "page",
@@ -484,7 +484,7 @@
     },
     {
       "type": "group",
-      "title": "Development",
+      "title": "Phát triển",
       "pages": [
         {
           "type": "page",

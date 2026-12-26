@@ -27,8 +27,8 @@ description: 申請者、処理者、追加署名者、CC 受信者、管理者�
 | 却下 | 承認 | `actions.reject`（デフォルトで許可）、`actions.rejectNeedsComment` | デフォルトは必須 |
 | 処理完了 | 処理 | `actions.doneNeedsComment` | デフォルトは任意 |
 | 差し戻し | 承認、処理 | `actions.return`: 申請者（デフォルト）、直前の処理ノード、通過済みの任意のノード、または不可 | 常に必須 |
-| 転送（プロフェッショナル版） | 承認、処理 | `actions.transfer`。デフォルトで許可 | 任意 |
-| 追加署名（プロフェッショナル版） | 承認、処理 | `actions.addSigner`: 不可（デフォルト）、追加署名者の処理後にそのまま次へ進む（`next`）、追加署名者が意見を出した後に自分に戻る（`back`） | 任意 |
+| 担当者の変更（転送、プロフェッショナル版） | 承認、処理 | `actions.transfer`。デフォルトで許可。承認またはステップのユーザー範囲が設定されている場合はその範囲に制限 | 任意 |
+| 承認者の追加（追加署名、プロフェッショナル版） | 承認、処理 | `actions.addSigner`: 不可（デフォルト）、追加署名者の処理後にそのまま次へ進む（`next`）、追加署名者が意見を出した後に自分に戻る（`back`）。ユーザー範囲に制限 | 任意 |
 | コメント | 任意 | — | コメント内容は必須 |
 
 承認ノードの承認方式は、複数人の場合にこのステップの結論をどう出すかを決めます。いずれか 1 人、全員、順次の全員承認は両方の版にあり、比率や人数による投票（`mode: "vote"`）はプロフェッショナル版が提供します。投票では、1 回の却下が反対 1 票として数えられます。
@@ -50,7 +50,7 @@ CC 受信者は承認申請を閲覧し（フィールドは CC ノードのフ�
 | --- | --- | --- |
 | 終了 | `approvalFlows.documents/manage`。承認申請が進行中または修正待ち（取り下げまたは差し戻し） | 理由は必須 |
 | 管理者に許可されたカスタム操作 | `approvalFlows.documents/view` と `approvalFlows.documents/manage` | 操作の定義による |
-| 転送（管理者、プロフェッショナル版） | `approvalFlows.documents/manage` | 任意 |
+| 担当者の割り当て直し（管理者、プロフェッショナル版） | `approvalFlows.documents/manage`。ユーザー範囲に従い、初回処理前の取り下げ可否を維持 | 任意 |
 | 処理者の指定（プロフェッショナル版） | `approvalFlows.documents/manage`。ステップに処理者の指定待ちのタスクがある | 不要 |
 | 催促（プロフェッショナル版） | `approvalFlows.documents/manage`。頻度制限を受けない | 不要 |
 | 外部同期の再試行（プロフェッショナル版） | `approvalFlows.documents/manage`。フックが登録した外部書き込みまたは外部サービスの呼び出しが失敗した | 不要 |
@@ -67,9 +67,9 @@ CC 受信者は承認申請を閲覧し（フィールドは CC ノードのフ�
 
 質問と回答は承認申請のアクティビティに表示され、承認申請を閲覧できる人全員に見えます。双方にアプリ内通知が 1 件ずつ届きます。この 2 つの操作は追加の閲覧権限を与えず、票として数えられず、処理者を変えず、承認の結論にも影響しません。
 
-![財務担当が Request info ダイアログでマネージャーを選び、質問を入力する](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-dialog.webp)
+![2 ペイン構成の承認センターで財務担当がカスタム操作ダイアログから前の承認者を選び、質問を入力する画面](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-dialog-20261225-ja.webp)
 
-![マネージャーが回答すると、質問と回答が財務のステップのアクティビティに表示される](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-activity.webp)
+![部門マネージャーが回答すると、質問と回答が右側の履歴タイムラインに表示される](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-activity-20261225-ja.webp)
 
 カスタム操作は 3 つの部分で構成されます。サーバー側で操作のロジックを登録し、クライアント側でボタンを登録し、承認のバージョンでノードに対して有効にします。サンプルアプリの実行手順は [README](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/README.MD) を参照してください。
 

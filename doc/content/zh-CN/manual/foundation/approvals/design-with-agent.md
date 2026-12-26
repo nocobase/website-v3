@@ -68,25 +68,25 @@ description: 了解为何建议优先使用 Agent 编排审批，如何选择本
 - **修改审批**：在设计器中点击 **问 Agent**，它会自动感知当前打开的审批与版本。
 - **补全字段**：在“表单字段”中点击 **Agent 补全**，为已有字段补全多语言名称、选项文案和显示样式。
 
-![在审批管理里向在线 Agent 提出新建设备采购审批的需求，面板上列出它能做和不能做的事](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request.webp)
+![在审批管理里向在线 Agent 提出新建设备采购审批的需求，面板上列出它能做和不能做的事](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request-20261225-zh.webp)
 
 修改完成后，Agent 会返回改动说明、检查结论以及用典型数据试算的流转路径：
 
-![Agent 回复中的检查结论、两种金额的试算结果，以及可以继续调整的内容](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply.webp)
+![Agent 回复中的检查结论、试算结果，以及可以继续调整的内容与人工交接说明](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply-20261225-zh.webp)
 
-随后在设计器中分三步验收（下例将财务审批门槛从 1000 美元改为 1500 美元，并允许财务加签）：
+随后在设计器中分三步验收（以下以费用报销审批的 V2 草稿为例）：
 
-1. **核对版本和流程**：确认版本号与 Agent 回复一致（①）、条件和金额符合预期（②），并逐一查看带有 `Changed` 标记的步骤（③）。
+1. **核对版本和流程**：确认版本号与 Agent 回复一致（①）、条件和金额符合预期（②），并逐一查看带有 `已改` 标记的步骤（③）。
 
-   ![设计器里的 V2 草稿，标出了版本号、金额条件和财务审批三处](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version.webp)
+   ![设计器里的 V2 草稿，标出了版本号、金额条件和财务会签节点三处](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226-zh.webp)
 
 2. **核对测试结果**：在 **更多操作 › 测试结果** 中点击 **运行测试**，确认没有失败用例（①），每条规则都有测试覆盖（②）。
 
-   ![测试结果弹窗，标出了通过数量和用例列表两处](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests.webp)
+   ![测试结果弹窗，标出了通过数量和用例列表两处](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests-20261226-zh.webp)
 
 3. **核对变更摘要**：点击 **使用此版本**，在确认弹窗中核对测试结论（①）、与当前版本的改动差异（②），以及读写的业务数据（③）。
 
-   ![使用 V2 前的确认弹窗，标出了测试结论、变更摘要和数据访问三处](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes.webp)
+   ![使用 V2 前的确认弹窗，标出了测试结论、变更摘要和数据访问三处](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes-20261226-zh.webp)
 
 确认无误后点击启用；如有出入则取消，继续通过对话调整。
 

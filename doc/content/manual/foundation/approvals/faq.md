@@ -31,7 +31,7 @@ Someone else handled it first. Refresh and try again; the comment you entered is
 
 ### Why did someone else handle a request assigned to me?
 
-You may have set up a delegation, or an administrator may have transferred this step or handed over your pending tasks. The request's activity log shows the exact action.
+You may have set up a delegation, or an administrator may have reassigned this step or handed over your pending tasks. The request's activity log shows the exact action.
 
 ### A company print template is missing
 

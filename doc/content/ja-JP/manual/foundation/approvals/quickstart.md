@@ -36,14 +36,14 @@ description: コミュニティ版で経費精算の承認を作ります。要�
 2. フィールド、フロー、処理者を確認します。
 3. ヘッダーの **Enable** をクリックします。
 
-![承認管理の「Flows」タブ。各承認のカテゴリー、現在のバージョン、有効状態が一覧表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-flows.png)
+![承認管理の「フロー」タブ。各承認フローのカテゴリー、現在のバージョン、有効状態が一覧表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-flows-20261225-ja.webp)
 
 ## 1 件申請して承認する
 
 1. 従業員のアカウントでログインし、メインメニューの **Approvals** を開いて **Start an approval** をクリックし、経費精算を選びます。
 2. フォームに入力し、右側に表示されるステップと処理者を確認して **Submit** をクリックします。
 
-   ![経費精算の申請フォーム。右側に現在の金額で通る承認ステップが表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/start-form.png)
+   ![経費精算の申請フォーム。右側に現在の金額で通る予定の承認フローが番号付きで表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/start-form-20261225-ja.webp)
 
 3. マネージャーのアカウントでログインし、**Waiting for me** で承認申請を開き、意見を入力して **Approve** をクリックします。
 4. 金額が 1000 ドルを超える場合は、財務のアカウントでもう一度承認します。
@@ -74,11 +74,11 @@ description: コミュニティ版で経費精算の承認を作ります。要�
 
 1. **システム設定 › Approvals** で経費精算の承認を開き、フローデザイナーに入ってマネージャー承認と金額分岐による財務承認のフロー図を確認します。
 
-   ![「Flow design」タブのフロー図。マネージャーの承認と金額による分岐の財務の承認。右側は申請ノードの設定](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow.webp)
+   ![「フローの設計」タブのフロー図。部門マネージャーの承認と金額分岐による役員承認・財務合議、右側は申請ノードの設定](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225-ja.webp)
 
 2. ヘッダーの **Simulate** をクリックし、送信者に従業員アカウントを選び、金額に `1500` を入力して、右側の経路にマネージャーと財務の両方が含まれることを確認します。金額を `800` に変えるとマネージャーのみを通過します。シミュレーションでは実際の承認申請は作成されません。
 
-   ![送信のシミュレーション。データを入力すると、通るステップと処理者が表示される](https://static-docs.nocobase.com/v3/manual/foundation/approvals-sim.webp)
+   ![提出をシミュレーション。申請者と金額を入力すると、通過するステップと処理者が表示される](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-sim-20261225-ja.webp)
 
 ### オンラインエージェントでプロフェッショナル版機能を追加する
 
@@ -92,8 +92,8 @@ description: コミュニティ版で経費精算の承認を作ります。要�
 
 2. V1 にはすでに承認申請があるため、オンラインエージェントは V1 を複製した V2 の下書きを作成してテストを実行します。デザイナー上でバージョン番号、更新された金額条件、`Changed` マークの付いた財務承認ノードを確認できます。
 
-   ![デザイナーの V2 の下書き。バージョン番号、金額の条件、財務の承認の 3 か所に印がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version.webp)
+   ![デザイナーの V2 の下書き。バージョン番号、金額の条件、財務合議ノードの 3 か所に印がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226-ja.webp)
 
 3. テスト結果を確認して **Use this version** で V2 を有効にします。以降、財務アカウントが承認センターで ToDo を開くと、タスクカードの **More** メニューに **Transfer** や **Add signer** などのプロフェッショナル版操作が表示されます。
 
-   ![プロフェッショナル版のタスクカード。More メニューに Transfer、Add signer と、サンプルアプリが追加したカスタム操作 Request info がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu.webp)
+   ![2 ペイン構成のプロフェッショナル版タスクカード。その他メニューに担当者の変更があり、ステップで有効にした追加署名やカスタム操作も表示される](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225-ja.webp)

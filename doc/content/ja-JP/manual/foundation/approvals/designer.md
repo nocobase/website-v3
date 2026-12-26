@@ -31,7 +31,7 @@ description: 承認デザイナーでフォーム、フローのノード、処�
 - **承認申請の表示**: タイトルと概要に出すフィールドを設定します。あるステップで見えないフィールドは、そのステップの概要には出ません。
 - **印刷**: 自社の Word テンプレート（`.docx`）を追加し、変数で承認の内容を差し込み、どのステータスで誰が印刷できるかを設定できます。テンプレートはバージョンと一緒に保存されます。設定しない場合は標準の **Standard document** を使います。
 
-![「Basic information」タブ。申請の入口と承認申請の表示の設定がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic.webp)
+![「基本情報」タブ。申請の入口と承認申請の表示の設定がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic-20261225-ja.webp)
 
 ## フォームのフィールド
 
@@ -39,13 +39,13 @@ description: 承認デザイナーでフォーム、フローのノード、処�
 
 購買の明細のように複数行ある内容には、サブテーブルフィールドを使います。1 行ずつ入力することも、業務テーブルから既存のレコードを選ぶこともできます。隣の **Start form** でプレビューと試し入力ができます。
 
-![「Form fields」タブのフィールド一覧。隣の「Start form」でプレビューと試し入力ができる](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-form-fields.webp)
+![「フォームの項目」タブの項目一覧。隣の「申請フォーム」でプレビューと試し入力ができる](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-form-fields-20261225-ja.webp)
 
 ## フローキャンバス
 
 フロー図でステップの間の **＋** をクリックしてノードを追加し、ノードをクリックして設定を開きます。
 
-![「Flow design」タブのフロー図。マネージャーの承認と金額による分岐の財務の承認。右側は申請ノードの設定](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow.webp)
+![「フローの設計」タブのフロー図。部門マネージャーの承認と金額による分岐、右側は申請ノードの設定](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225-ja.webp)
 
 ### ノードの種類
 
@@ -78,7 +78,7 @@ description: 承認デザイナーでフォーム、フローのノード、処�
 - 部門や上司で選ぶには、部門プラグインが有効で、申請者に主所属部門が設定されている必要があります。**Direct superiors first** には、エンタープライズ版の直属の上司の機能も必要です。
 - **Preview users** をクリックし、**Preview as if started by** で 1 人選ぶと、その人が申請した場合に誰が処理するかと、どのように見つかったかを確認できます。
 
-![マネージャー承認ノードの設定。開いた「Add people」メニューに選択肢が 3 つのグループで並び、隣に「Preview users」がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee.webp)
+![部門マネージャー承認ノードの設定。開いた「ユーザーを追加」メニューに選択肢が 3 つのグループで並び、隣に「対象ユーザーを確認」がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee-20261225-ja.webp)
 
 > [!NOTE]
 > 部門や上司で処理者を選ぶ承認はデザイナーで管理してください。今のところアプリリポジトリと一緒にはビルドできません。理由は[部門と上司で選ぶ](../../../core/using-plugins/approvals/files.md#部門と上司で選ぶ)を参照してください。
@@ -101,11 +101,13 @@ description: 承認デザイナーでフォーム、フローのノード、処�
 | 全員 | 全員が承認する。順番も指定可 |
 | 比率または人数 | 設定した比率や人数に達する |
 
-### 許可する操作
+### 許可する操作とユーザーの範囲
 
-このステップで却下、差し戻し、転送、代理、追加署名ができるか、意見を必須にするかを 1 つずつ設定します。アプリに[カスタム承認操作](../../../core/using-plugins/approvals/actions.md)がある場合も、ここでオンにします。
+このステップで却下、差し戻し、担当者の変更（転送）、代理承認、承認者の追加（追加署名）を許可するか、コメントを必須にするかを 1 つずつ設定します。アプリに[カスタム承認操作](../../../core/using-plugins/approvals/actions.md)がある場合も、ここでオンにします。
 
-![財務承認ノードの「Allowed actions」。カスタム操作 Request info と追加署名をオンにした状態](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-actions.webp)
+**ユーザーを設定** をクリックすると、担当者の変更、承認者の追加、管理者による割り当て直し、および引き継ぎで選べるユーザーの範囲を制限できます。申請ノードで承認全体の既定範囲（「申請者を除外」を含む）を設定し、各ステップで個別に上書きできます。範囲内の「特定のユーザー」は環境ごとに保存されます。
+
+![財務合議ノードの「許可する操作」。却下、差し戻し、カスタム操作、担当者の変更とユーザーの範囲、代理承認、承認者の追加を設定できる](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-actions-20261225-ja.webp)
 
 ### フィールド権限
 
@@ -115,7 +117,7 @@ description: 承認デザイナーでフォーム、フローのノード、処�
 - 新しいフィールドは、申請時と差し戻し後の修正では編集可能、ほかのステップでは読み取り専用になります。見せたくないフィールドは、該当するステップで非表示に変えてください。
 - 同じステップの人には同じフィールドが表示されます。違う内容を見せるには、ステップを 2 つに分けます。
 
-![財務承認ノードの「Fields」タブ。各フィールドで非表示、読み取り専用、編集可能、必須を選べる](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-permissions.webp)
+![財務合議ノードの「項目」タブ。各項目で非表示、閲覧のみ、編集可、必須を選べる](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-permissions-20261225-ja.webp)
 
 ### カスタムノードページ
 
@@ -132,7 +134,7 @@ description: 承認デザイナーでフォーム、フローのノード、処�
 
 **Insert variable** で承認申請のタイトル、ステップ名、意見を挿入します。下にサンプルデータでプレビューが表示されます。文面は言語ごとに保存します。
 
-![「Notifications」タブ。イベントごとに受信者、送信チャネル、文面の出所が一覧表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications.webp)
+![「通知」タブ。イベントごとに受信者、送信チャネル、文面の出所が一覧表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications-20261225-ja.webp)
 
 ## イベントビューとコードビュー
 
@@ -143,7 +145,7 @@ description: 承認デザイナーでフォーム、フローのノード、処�
 - **Events**: 承認がどのタイミングで何を自動的に行い、どのテーブルを読み書きするかを一覧にします。**Defined only** をオンにすると、使っていないタイミングが隠れます。変更するときは **Ask the Agent to change it** をクリックします。
 - **Code**: 承認のすべてのファイルを表示し、検索や現在のバージョンとの差分の確認ができます。`flow.json` を開くと、該当するノードの設定が右側に表示されます。
 
-![「Events」ビュー。自動で行われる処理、実行の条件、読み書きするテーブルがタイミングごとに並んでいる](https://static-docs.nocobase.com/v3/manual/foundation/approvals-events.webp)
+![「イベント」ビュー。自動で行われる処理、実行の条件、読み書きするテーブルがタイミングごとに並んでいる](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-events-20261225-ja.webp)
 
 ## 使い始める前の確認
 
@@ -153,7 +155,7 @@ description: 承認デザイナーでフォーム、フローのノード、処�
 
 すべて問題なければ **Use this version** をクリックします。
 
-![送信のシミュレーション。データを入力すると、通るステップと処理者が表示される](https://static-docs.nocobase.com/v3/manual/foundation/approvals-sim.webp)
+![提出をシミュレーション。申請者と金額を入力すると、通るステップと処理者が表示される](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-sim-20261225-ja.webp)
 
 ## デザイナーとエージェントの使い分け
 

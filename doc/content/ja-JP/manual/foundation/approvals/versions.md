@@ -22,7 +22,7 @@ NocoBase 3 では、承認ごとに、フォームのフィールド、ノード
 - **プロフェッショナル版**: **Copy as new version** をクリックし、複製を変更します。
 - **コミュニティ版**: ローカルエージェントにリポジトリの承認を変更させ、もう一度リリースすると、新しい候補バージョンができます。
 
-![バージョン履歴。V2 は使用待ちの下書きで、行メニューに使用と削除がある。V1 が現在のバージョン](https://static-docs.nocobase.com/v3/manual/foundation/approvals/version-history.png)
+![バージョン履歴。V2 は使用待ちの下書きで、行メニューに比較・複製・エクスポート・使用・削除があり、V1 が現在のバージョン](https://static-docs.nocobase.com/v3/manual/foundation/approvals/version-history-20261225-ja.webp)
 
 ## 承認を有効にする
 
@@ -31,7 +31,7 @@ NocoBase 3 では、承認ごとに、フォームのフィールド、ノード
 - まったく新しい承認では V1 がすでに現在のバージョンです。確認してヘッダーの **Enable** をクリックすると、ほかの人が申請できるようになります。プロフェッショナル版では、V1 の使用を確定するときに **Also enable this approval flow** をオンにすると、一度に済みます。
 - 承認を無効にしても、閉じるのは新しい申請の入口だけです。進行中の承認申請は最後まで進みます。
 
-![プロフェッショナル版で初めて V1 を使用するときの確認ダイアログ。「Also enable this approval flow」がオンになっている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/enable-version.webp)
+![プロフェッショナル版で初めて V1 を使用するときの確認ダイアログ。「この承認フローも有効にする」がオンになっている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/enable-version-20261225-ja.webp)
 
 ## 使い始める前の検証
 
@@ -44,7 +44,7 @@ NocoBase 3 では、承認ごとに、フォームのフィールド、ノード
 2. **テストを実行する**: **More actions › Test results** で **Run tests** をクリックし、失敗がないことを確認します。
 3. **差分を比較する**: **Version history** で新しいバージョンの横にある **Compare with current** をクリックし、フロー、処理者、データアクセスの変化を確認します。
 
-![V2 と V1 の比較。ノード、設定、文面、ファイルごとに変化が並んでいる](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions.webp)
+![V2 と V1 の比較。ステップ、設定、テキスト、ファイルごとに変化が並んでいる](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261225-ja.webp)
 
 問題がなければ **Use this version** をクリックします。
 
@@ -60,7 +60,7 @@ NocoBase 3 では、承認ごとに、フォームのフィールド、ノード
 
 プロフェッショナル版では、確定する前に、現在のバージョンからの変更点、読み書きする業務データ、直近のテスト結果が表示されます。
 
-![プロフェッショナル版で「Use this version」をクリックした後の確認ダイアログ。テスト結果と、現在のバージョンからの変更の概要が表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version.webp)
+![プロフェッショナル版で「このバージョンを使用」をクリックした後の確認ダイアログ。テスト結果と、現在のバージョンからの変更の概要が表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261225-ja.webp)
 
 コミュニティ版では、業務データを読み書きする以前のバージョンで、再ビルドが必要と表示されることがあります。ローカルエージェントに次のように伝えます。
 
@@ -99,7 +99,7 @@ NocoBase 3 では、承認ごとに、フォームのフィールド、ノード
 
 **Version history** で **Git deliveries** を展開すると、デプロイごとの時刻、コミット番号、作成されたバージョンを確認できます。バージョンができなかった場合は理由が表示されます。
 
-![バージョン履歴。展開した Git deliveries に起動時の V1 と V2 のインポートがあり、V2 は未使用、下が現在の V1](https://static-docs.nocobase.com/v3/manual/foundation/approvals/git-deliveries.webp)
+![バージョン履歴。展開した Git 配信履歴にインポートされた候補バージョンが並び、下に未使用の V3 と現在の V2 が表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/git-deliveries-20261225-ja.webp)
 
 ### 複数環境の処理者
 

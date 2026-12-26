@@ -1,0 +1,40 @@
+{
+  "pages": [
+    {
+      "type": "page",
+      "path": "index"
+    },
+    {
+      "type": "page",
+      "path": "quickstart"
+    },
+    {
+      "type": "folder",
+      "path": "developing-apps"
+    },
+    {
+      "type": "folder",
+      "path": "using-plugins"
+    },
+    {
+      "type": "folder",
+      "path": "extension-development"
+    },
+    {
+      "type": "folder",
+      "path": "framework"
+    },
+    {
+      "type": "folder",
+      "path": "architecture"
+    },
+    {
+      "type": "folder",
+      "path": "deployment"
+    },
+    {
+      "type": "folder",
+      "path": "reference"
+    }
+  ]
+}

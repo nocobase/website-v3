@@ -58,7 +58,13 @@ test('the language menu keeps the page across English, Chinese and Japanese', ()
   const site = fixture('navigation')();
   for (const lang of config.languages) {
     const header = headerProps(site, { lang: lang.code, sectionId: 'core', pageKey: 'core/example' });
-    expect(header.languages.map(l => l.url)).toEqual(['/core/example/', '/zh-CN/core/example/', '/ja-JP/core/example/']);
+    expect(header.languages.map(l => l.url)).toEqual([
+      '/core/example/',
+      '/zh-CN/core/example/',
+      '/ja-JP/core/example/',
+      '/de-DE/core/example/',
+      '/fr-FR/core/example/',
+    ]);
     expect(header.languages.find(l => l.current)?.code).toBe(lang.code);
   }
   const header = headerProps(site, { lang: 'ja-JP', sectionId: 'core', pageKey: 'core/example' });

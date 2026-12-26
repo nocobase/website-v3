@@ -1,0 +1,22 @@
+{
+  "title": "Déploiement en production",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview",
+      "title": "Vue d'ensemble"
+    },
+    {
+      "type": "page",
+      "path": "docker"
+    },
+    {
+      "type": "page",
+      "path": "pm2"
+    },
+    {
+      "type": "page",
+      "path": "reverse-proxy"
+    }
+  ]
+}

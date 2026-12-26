@@ -1,0 +1,134 @@
+---
+title: Mit einem Agenten entwerfen
+description: Erfahren Sie, warum wir für die Orchestrierung von Freigaben zuerst einen Agenten empfehlen, wie Sie zwischen lokalem und Online-Agenten wählen, Anforderungen beschreiben, Ergebnisse prüfen, Berechtigungen für Online-Agenten konfigurieren und typische Prompts einsetzen.
+---
+
+In NocoBase 3 empfehlen wir, Freigaben zuerst mit einem **Agenten** zu entwerfen und zu orchestrieren. In der Community-Edition arbeitet ein lokaler Agent im Anwendungs-Repository; Pro ergänzt den [Ablauf-Designer](designer.md) für visuelle Prüfungen und gezielte Feinanpassungen.
+
+Die Orchestrierung von Freigaben mit einem Agenten bietet vier zentrale Vorteile:
+
+- **Versteht Geschäftssemantik direkt**: Beschreiben Sie Rollen, mehrstufige Bedingungsverzweigungen und Feldberechtigungen in natürlicher Sprache, um den gesamten Ablauf zu erzeugen, ohne jeden Knoten einzeln zu konfigurieren. Nicht genannte Details werden nach gängiger Praxis ergänzt, und Unklarheiten werden vor der Umsetzung geklärt.
+- **Erzeugt und führt automatisierte Tests aus**: Jede Geschäftsregel wird in einen automatisierten Testfall übersetzt und ausgeführt. So werden Verzweigungsgrenzen und Berechtigungen vor der Freigabe überprüft, ohne bestehende Regeln zu gefährden.
+- **Unterstützt Erweiterungen auf Code-Ebene und eigene Frontends**: Über vorgefertigte Formulare und Knoten hinaus können Agenten [Geschäftsdaten-Hooks](../../../core/using-plugins/approvals/hooks.md) (Pro), [benutzerdefinierte Freigabeaktionen](../../../core/using-plugins/approvals/actions.md) und frei gestaltete [eigene Formularseiten](../../../core/using-plugins/approvals/form-pages.md) (Pro) erstellen.
+- **Nachvollziehbare Änderungen mit menschlicher Freigabe**: Jede Änderung liefert ein klares Diff, eine Testzusammenfassung und einen Datenzugriffsbericht – das Aktivieren oder Wechseln von Versionen erfordert jedoch stets eine Bestätigung durch einen Menschen.
+
+## Lokalen oder Online-Agenten wählen
+
+Beide Optionen nutzen dasselbe zugrunde liegende Definitionsformat für Freigaben. Wählen Sie anhand Ihres Workflows und Ihrer Edition:
+
+| Kriterium | Lokaler Agent | Online-Agent (Pro+) |
+| --- | --- | --- |
+| Arbeitsumgebung | Quellverzeichnis der Anwendung (z. B. Claude Code, Codex) | Administrationsoberfläche im Browser |
+| Bearbeitetes Ziel | Freigabe-Quelldateien im Git-Repository | Freigabeversion in der laufenden Umgebung |
+| Wirksamwerden | Committen, bauen und per [Git-Auslieferung](versions.md#git-delivery) ausrollen, dann manuell aktivieren | Im Designer prüfen und anschließend per **Use this version** aktivieren |
+| Erweiterungen | Benutzerdefinierte Aktionen; Hooks und Formularseiten (Pro) | Hooks, Formularseiten, Feldvervollständigung |
+| Voraussetzungen | Quellverzeichnis der Anwendung und ein Coding-Agent | [Pro installieren](quickstart.md#install-pro-optional) und ein Chat-Modell unter **System settings › AI › Model services** aktivieren |
+| Edition | Community und Pro | Pro |
+
+Verwenden Sie einen **lokalen Agenten**, wenn Freigaben gemeinsam mit dem Anwendungscode entwickelt, in Pull Requests geprüft, über mehrere Umgebungen ausgerollt oder um neue benutzerdefinierte Freigabeaktionen erweitert werden. Nutzen Sie den **Online-Agenten**, wenn Administratoren direkt in einer laufenden Umgebung Freigaben erstellen, iterieren oder Feldbezeichnungen vervollständigen möchten.
+
+## Anforderungen beschreiben
+
+Ganz gleich, ob Sie mit einem lokalen oder einem Online-Agenten arbeiten – wenn Sie vorab fünf Punkte abdecken, vermeiden Sie Nacharbeit:
+
+- **Wer startet**: alle Benutzer oder bestimmte Rollen.
+- **Wer gibt frei**: wer jeden Schritt bearbeitet und ob eine einzelne Freigabe ausreicht oder alle zustimmen müssen.
+- **Bedingungen**: welche Schritte je nach Betrag, Typ oder Abteilung greifen, inklusive eindeutiger Grenzen (z. B. ob „über 50.000“ den Wert 50.000 einschließt).
+- **Feldsichtbarkeit und Bearbeitbarkeit**: welche Felder in welchem Schritt sichtbar, bearbeitbar oder verborgen sein sollen.
+- **Folgeaktionen nach Abschluss**: wer in Kopie genommen oder benachrichtigt wird und ob Geschäftsdaten aktualisiert werden sollen.
+
+Nicht ausdrücklich genannte Details ergänzt der Agent nach bewährter Praxis und listet sie in seiner Antwort auf. Fehlt eine passende Rolle oder tragen mehrere Personen denselben Namen, fragt der Agent zuerst nach.
+
+## Orchestrieren und prüfen
+
+<span id="local-orchestration-and-review"></span>
+### Lokale Orchestrierung und Prüfung
+
+Ein lokaler Agent arbeitet im Quellverzeichnis der Anwendung in vier Phasen:
+
+1. **Anforderung formulieren**: Beschreiben Sie im Quellverzeichnis in natürlicher Sprache, welche Freigabe erstellt oder geändert werden soll.
+2. **Erzeugen und testen**: Der Agent erstellt oder aktualisiert die Freigabedateien, führt Validierungen durch und überführt jede Geschäftsregel in einen automatisierten Test. Bei mehrdeutigen Regeln fragt er nach, statt Annahmen zu treffen.
+3. **Vorschau und Review**: Prüfen Sie Formular und Ablauf in der lokalen Anwendung und kontrollieren Sie in der Antwort des Agenten sowie im Pull Request zwei Punkte:
+   - **Diff**: Änderungen beschränken sich auf die Zielfreigabe; Felder, Schritte, Bedingungen und Bearbeiter stimmen. Achten Sie besonders auf neu hinzugekommene Lese- oder Schreibzugriffe auf Geschäftsdaten.
+   - **Testergebnisse**: Jede Geschäftsregel ist durch einen Testfall abgedeckt und alle Tests laufen erfolgreich durch.
+4. **Ausliefern und aktivieren**: Mergen Sie die Änderungen, rollen Sie sie per [Git-Auslieferung](versions.md#git-delivery) aus und lassen Sie die Version in der Zielumgebung durch einen Administrator prüfen und aktivieren.
+
+Lässt sich das Code-Diff nicht direkt überblicken, lassen Sie es vom Agenten zusammenfassen:
+
+```prompt
+Fasse diese Änderung in verständlicher Fachsprache zusammen und nenne mir für jede meiner Anforderungen den zugehörigen Testfall sowie dessen Ergebnis.
+```
+
+### Online-Orchestrierung und Prüfung
+
+<span class="edition-badge professional" title="Verfügbar in der Professional- und Enterprise-Edition">Professional+</span>
+
+Der Online-Agent steht an drei Stellen in der Administrationsoberfläche zur Verfügung:
+
+- **Freigabe erstellen**: Klicken Sie im Tab **Flows** der Freigabeverwaltung auf **Describe it to the Agent**.
+- **Freigabe ändern**: Klicken Sie im Designer auf **Ask Agent**; er erkennt automatisch, welche Freigabe und Version geöffnet ist.
+- **Felder vervollständigen**: Klicken Sie unter **Form fields** auf **Complete with Agent**, um lokalisierte Beschriftungen, Optionstexte und Darstellungsstile für bestehende Felder ergänzen zu lassen.
+
+![Anfrage an den Online-Agenten in der Freigabeverwaltung zum Erstellen einer Gerätebeschaffungs-Freigabe; das Panel listet auf, was der Agent tun darf und was nicht](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request-20261225.webp)
+
+Nach der Umsetzung meldet der Agent, was aktualisiert wurde, ob alle Prüfungen bestanden wurden und welchen Pfad typische Beispieldaten nehmen:
+
+![Antwort des Agenten mit Testergebnissen, anpassbaren Standardwerten und Schritten zur Übergabe an Menschen](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply-20261225.webp)
+
+Prüfen Sie das Ergebnis anschließend in drei Schritten im Designer (am Beispiel des V2-Entwurfs der Spesenabrechnung):
+
+1. **Version und Ablauf prüfen**: Vergewissern Sie sich, dass die Versionsnummer zur Antwort des Agenten passt (①), Bedingung und Betrag Ihrer Vorgabe entsprechen (②) und prüfen Sie jeden mit `Changed` markierten Schritt (③).
+
+   ![Ein V2-Entwurf im Designer mit hervorgehobener Versionsnummer, Betragsbedingung und Finanz-Mitzeichnungsschritt](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226.webp)
+
+2. **Testergebnisse prüfen**: Öffnen Sie **More actions › Test results**, klicken Sie auf **Run tests** und stellen Sie sicher, dass kein Test fehlgeschlagen ist (①) und jede Regel abgedeckt ist (②).
+
+   ![Der Dialog mit den Testergebnissen samt Anzahl bestandener Tests und hervorgehobener Testfallliste](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests-20261226.webp)
+
+3. **Änderungsübersicht prüfen**: Klicken Sie auf **Use this version** und kontrollieren Sie vor der Bestätigung die Testergebnisse (①), die Unterschiede zur aktuellen Version (②) sowie die gelesenen und geschriebenen Geschäftsdaten (③).
+
+   ![Der Bestätigungsdialog vor der Aktivierung von V2 mit hervorgehobenen Testergebnissen, Änderungsübersicht und Datenzugriffen](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes-20261226.webp)
+
+Bestätigen Sie die Aktivierung, wenn alles stimmt; andernfalls brechen Sie ab und verfeinern den Ablauf weiter mit dem Agenten.
+
+<span id="online-agent-permissions-and-limits"></span>
+## Berechtigungen und Grenzen des Online-Agenten
+
+<span class="edition-badge professional" title="Verfügbar in der Professional- und Enterprise-Edition">Professional+</span>
+
+Der Online-Agent handelt in Ihrem Auftrag und überschreitet niemals Ihre eigenen Rechte. Zusätzlich zu Ihren Benutzerberechtigungen muss ein Administrator unter **Action permissions** des Agenten **Custom scope** wählen und die benötigten Berechtigungen vergeben:
+
+| Geplante Aktion | Auszuwählende Berechtigungen |
+| --- | --- |
+| Freigaben und Versionen ansehen | View approval flows |
+| Abläufe erstellen und ändern | View approval flows, Manage approval flows |
+| Nur Bearbeiter anpassen | View approval flows, Configure approval participants |
+
+> [!NOTE]
+> Mit „Follow current user (business operations only)“ besitzt der Agent keinerlei Freigabeverwaltungsrechte und kann Freigaben nicht einmal ansehen. „Manage approval flows“ entspricht Systemadministrator-Rechten und sollte ausschließlich Systemadministratoren gewährt werden.
+
+Die folgenden kritischen Aktionen können nur von einem Menschen ausgeführt werden; der Agent stellt Links zur jeweiligen Seite bereit:
+
+- Eine Version aktivieren oder eine Freigabe aktivieren bzw. deaktivieren.
+- Eine Freigabe importieren oder eine Freigabe bzw. Version löschen.
+- Anträge anderer Benutzer einsehen oder bearbeiten sowie eine Aufgabenübergabe ausführen.
+
+Für die Online-Bearbeitung gelten außerdem folgende Grenzen:
+
+- Bevor der Agent die aktuell verwendete Version ändert, fragt er, ob sie als neue Version kopiert, auf eine andere Version gewechselt oder die Freigabe zuerst deaktiviert werden soll.
+- Eine Version, für die bereits ein Antrag eingereicht wurde, lässt sich nicht bearbeiten; kopieren Sie sie und bearbeiten Sie die Kopie.
+- Bilder und ähnliche Binärdateien können weder gelesen noch erzeugt werden.
+- Jeder einzelne Vorgang läuft maximal 10 Sekunden; teilen Sie umfangreiche Änderungen auf mehrere Anfragen auf.
+
+## Referenz für häufige Prompts
+
+Die folgenden Beispiele beziehen sich auf eine Freigabe zur Gerätebeschaffung. Öffnen Sie beim Einsatz des Online-Agenten zuerst die betreffende Freigabe im Designer, bevor Sie Folge-Prompts senden.
+
+| Szenario | Beispiel-Prompt | Erwartetes Ergebnis und Hinweise |
+| --- | --- | --- |
+| Freigabe erstellen | Erstelle eine Freigabe für Gerätebeschaffungen. Antragstellende tragen Artikelname, Menge, Gesamtbetrag, Wunschtermin und Begründung ein und können Angebote anhängen. Zuerst gibt die Rolle Abteilungsleitung frei, danach die Rolle Finanzen. Nach der Freigabe erhält das Einkaufsteam eine Kopie. | Erstellt eine vollständige Freigabe mit Formularfeldern, zwei aufeinanderfolgenden Freigabeschritten, einem Kopieschritt und Basistests. |
+| Zusätzlichen Schritt ab hohem Betrag ergänzen | Bei Beschaffungen mit einem Gesamtbetrag über 50.000 füge nach Finanzen eine Freigabe durch die Geschäftsführung hinzu. Bis einschließlich 50.000 bleibt alles wie bisher. | Fügt eine Betragsverzweigung und den Schritt Geschäftsführung hinzu – samt Grenztests unter, gleich und über 50.000. |
+| Freigabe durch Abteilungsleitung (Pro) | Ändere den ersten Schritt so, dass die Leitung der Abteilung des Antragstellers freigibt. Hat diese Abteilung keine Leitung, suche in der übergeordneten Abteilung weiter. | Ermittelt die Leitung über die Primärabteilung des Antragstellers und eskaliert bei Vakanz nach oben. Derzeit in-App über den Online-Agenten konfigurierbar; setzt das Abteilungs-Plugin voraus. |
+| Feldberechtigungen festlegen | Finanzen darf beim Freigeben den Gesamtbetrag ändern und Anhänge ergänzen. Abteilungsleitung und Geschäftsführung haben nur Leserecht. Die Begründung soll für das Einkaufsteam in der Kopie nicht sichtbar sein. | Setzt verdeckte, schreibgeschützte und bearbeitbare Rechte pro Schritt. Alle Personen desselben Schritts sehen dieselben Felder; bei abweichenden Sichten schlägt der Agent getrennte Schritte vor. |
+| Geschäftsdaten nach Freigabe aktualisieren (Pro) | Wenn eine Beschaffung freigegeben wird, ziehe den Betrag vom Budget der anfordernden Abteilung ab. Bei Ablehnung oder Stornierung bleibt das Budget unverändert. | Erzeugt einen Geschäftsdaten-Hook zum Budgetabzug bei Freigabe oder listet fehlende Entwickler-Voraussetzungen auf, falls die Budgettabelle noch nicht existiert. Siehe [Hooks und Benachrichtigungsereignisse](../../../core/using-plugins/approvals/hooks.md). |
+| Prüfen, warum eine Version nicht nutzbar ist | Warum kann diese Version der Gerätebeschaffungs-Freigabe noch nicht verwendet werden? Liste auf, was fehlt und wo die jeweiligen Angaben ergänzt werden müssen. | Der Online-Agent prüft die Version in der aktuellen Umgebung; der lokale Agent prüft die Repository-Dateien. Zu fehlenden Bearbeitern siehe [Bearbeiter in verschiedenen Umgebungen](versions.md#handlers-in-several-environments). |

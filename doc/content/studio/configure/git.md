@@ -1,79 +1,108 @@
 ---
 title: Git platforms
-description: Connect team repositories and configure access and status updates.
+metaDescription: Connect GitHub, GitLab, Gitee, and Gitea to Studio, and configure repository access, webhooks, SSH keys, and personal account authorization.
 ---
 
-Administrators manage team connections under **Settings › Git**. Projects use them to access repositories, create PRs, and read check results. For a member's personal Git authorization, see [Sign in and preferences](../join/sign-in.md).
+Connecting a Git platform lets Studio automatically create and clone repositories, push development branches, open pull or merge requests, and sync CI check results. Team connections are managed under **Settings › Integrations › Git**, which is organized into two tabs: **Connections** and **SSH keys**.
 
-![Manage team Git connections](https://static-docs.nocobase.com/studio-en-git-20261111-normal-2x.webp)
+![Manage team Git platform connections](https://static-docs.nocobase.com/studio-en-git-20261111-normal-2x.webp)
 
-## Connect and verify a repository
+## Supported platforms
 
-1. Add the connection in **Settings › Git**. Check the organization or group on the saved connection.
-2. Open the project's repository settings and select a repository from that connection. If several groups share a Git server, expand the repository count on each connection to check which one the project uses.
-3. Open the initialization task or the next development task. Check that the runtime can clone the repository and that the linked pull or merge request opens the expected project. If you use code-host CI, open a pipeline and its job log.
+Studio integrates with four Git platforms. Each platform's authentication method, transport protocol, and required runner CLI are listed below:
 
-## GitHub
+| Platform | Supported instances | Team connection method | Transport | Runner CLI |
+| --- | --- | --- | --- | --- |
+| GitHub | github.com, GitHub Enterprise Server | GitHub App | HTTPS | `gh` |
+| GitLab | gitlab.com, self-hosted GitLab 14.1+ | Group access token or personal access token | HTTPS / SSH | `glab` |
+| Gitee | gitee.com | Personal access token | HTTPS / SSH | `gitee` |
+| Gitea | Self-hosted Gitea | Personal access token (optional OAuth2) | HTTPS / SSH | `gt` |
 
-Connect GitHub or GitHub Enterprise Server with a GitHub App. See [Connect a Git platform](../setup/git.md) for creation and installation steps.
+If your self-hosted GitHub Enterprise Server or GitLab instance uses a non-default REST API path, override it per hostname under `studio.git.apiBaseUrls` in `config.yml`. See the [Configuration reference](../reference/config.md). For installing and verifying coding tools and platform CLIs on runners, see [Runtimes](runtimes.md).
 
-| Repository access | Use it when |
+After saving a connection, open **Settings › Repository** in your project and select a repository to link it. For connecting an existing codebase, see [Project settings](../project/settings.md). When multiple groups share the same Git server, expand the repository list on each connection card to verify which connection a project uses.
+
+## Connect GitHub
+
+GitHub and GitHub Enterprise Server connect through a GitHub App. You can create one in a single flow or enter credentials for an existing App manually.
+
+1. Open **Settings › Integrations › Git**, click **Add connection**, and select **GitHub**.
+2. Choose the App owner: **My account** or **Organization** (for an organization, enter its login name from `github.com/<login>`).
+3. Choose whether to enable webhooks based on network reachability: enable them if GitHub can reach Studio directly over HTTPS; disable them for local trials or private networks so Studio polls every minute instead.
+4. Click **Create on GitHub**, name the App on GitHub, and confirm creation.
+5. Install the App on the target account or organization, choose repository access, and return to Studio.
+
+![Connect a GitHub organization and toggle webhooks as needed](https://static-docs.nocobase.com/studio-en-github-connection-20261111-normal-2x.webp)
+
+| Repository access | When to use |
 | --- | --- |
-| All repositories | Studio needs to create new repositories |
-| Only select repositories | You only need selected existing repositories |
+| All repositories | You want Studio to create new repositories automatically and cover future repositories |
+| Only select repositories | You only want to connect specific existing repositories |
 
-You can enter an existing GitHub App's configuration manually. Use **Add installation** for another installation of the same App. If a new repository is missing, check the installation account and repository access.
+If you already have a GitHub App, click **Already have a GitHub App? Enter manually** to enter its credentials. To connect additional accounts or organizations that install the same App, use **Add installation**. If a newly created repository does not appear in Studio, check the App's installation target and repository access scope.
 
-## GitLab
+## Connect GitLab, Gitee, and Gitea
 
-For a repository at `https://git.example.com/gitlab/inventory-team/warehouse.git`, use these values:
+### GitLab
 
-| Studio field | Example |
+A group access token is recommended (requires the **Owner** role in the group; on GitLab.com, group tokens require Premium or Ultimate). On GitLab 14.1 and later, you can also use a personal access token belonging to a group member with access to the target repositories.
+
+1. In the target GitLab group, go to **Settings › Access tokens**, create a new token, and select the `api` scope.
+2. Choose the role you need: **Developer** allows pushing branches, opening merge requests, and reading pipelines; **Maintainer** is required if Studio should automatically create repository webhooks.
+3. Add a GitLab connection in Studio with the host URL, group path, and token.
+
+Using `https://git.example.com/gitlab/inventory-team/warehouse.git` as an example:
+
+| Studio field | Example value |
 | --- | --- |
-| Host | `https://git.example.com/gitlab`, including the GitLab installation path |
-| Group | `inventory-team`, the group path in the repository URL. Include parent groups for a subgroup, such as `inventory-team/apps` |
-| Connection name | A recognizable label, such as Inventory team |
+| Host | `https://git.example.com/gitlab` (keep the GitLab subpath if deployed under one) |
+| Group | `inventory-team`, the group's URL path; for subgroups, enter the full path such as `inventory-team/apps` |
+| Connection name | A clear label for your team, such as `Inventory team` |
 
-GitLab 14.1 and later also accept a group member’s personal access token. Select the `api` scope and check the member’s project access. Studio acts with that account’s permissions. The steps below use a group access token.
+![Enter the GitLab host URL and full group path](https://static-docs.nocobase.com/studio-en-gitlab-20261119-49dfcbb2d9.webp)
 
-Creating a group token requires the Owner role in that group. On GitLab.com, group tokens require Premium or Ultimate. [GitLab group access tokens](https://docs.gitlab.com/user/group/settings/group_access_tokens/)
+After saving, check the group name and token expiration date on the connection card, then link the repository from your project settings.
 
-1. Open the target group in GitLab. Go to **Settings › Access tokens** and select **Add new token**. Give the token a descriptive name.
+### Gitee
 
-   ![Add a token in the target group’s access token settings](https://static-docs.nocobase.com/studio-en-group-token-settings-20261119-7d9d3999c1.webp)
+On `gitee.com`, create a personal access token using an account with access to the target repositories, granting the `user_info`, `projects`, `pull_requests`, and `hook` scopes, then add a Gitee connection in Studio. Only `gitee.com` is currently supported, and pull requests use squash merging.
 
-2. Select the `api` scope. The Developer role can push development branches, open merge requests, and read pipelines. Choose Maintainer if Studio will create repository webhooks.
+### Gitea
 
-   ![Select Maintainer for automatic webhooks and enable the api scope](https://static-docs.nocobase.com/studio-en-group-token-permissions-20261119-bd31e03fc3.webp)
+When adding a Gitea connection in Studio, enter the instance URL (including any deployment subpath, without `/api/v1`) and a dedicated account's personal access token.
 
-3. Add a GitLab connection in Studio. Enter the instance URL, group path, and token. Save, check the group and expiration date, then link the repository in your project.
+- The token must include the `write:user`, `write:organization`, `write:repository`, and `write:issue` scopes.
+- The account must have access to the target repositories; automatic webhook creation also requires repository administrator access.
+- Squash merging must be enabled on the target repositories.
 
-   ![Enter the GitLab host and full group path in Studio](https://static-docs.nocobase.com/studio-en-gitlab-20261119-49dfcbb2d9.webp)
+If you want members to authorize their Gitea accounts via browser OAuth2, create an OAuth2 application in Gitea and enter the callback URL shown in Studio along with the client ID and client secret.
 
-Members can connect their own Git account in account settings. That account needs access to the repository for the operations it performs.
+## Webhook configuration
 
-## Gitea
+When your Git platform can reach Studio over HTTPS, enable webhooks to receive real-time updates for pull/merge requests, tag pushes, and CI check results. If Studio runs on a private network or local machine that the Git platform cannot call back, disable webhooks on that connection so Studio polls for updates every minute instead.
 
-Add a Gitea connection with the instance URL and a dedicated account's personal access token. Include any deployment path, but omit `/api/v1`.
+Each connection card displays connectivity status, accessible repository count, and webhook status. Rotate platform access tokens before they expire to avoid interrupting pipeline sync, version detection, or task checkouts.
 
-The token needs `write:user`, `write:organization`, `write:repository`, and `write:issue`. The account also needs access to the target repositories. Creating webhooks requires repository administrator access. Enable squash merging on the repository.
+## SSH key management
 
-Members can enter their own token in **Account settings › Git**. For browser authorization, create a Gitea OAuth2 application and configure the callback URL shown by Studio, client ID, and secret. Install the official `gt` CLI on the runtime.
+GitLab, Gitee, and Gitea connections support switching the clone method to **SSH** so runners pull and push code over SSH. Pull/merge requests and CI check status continue to use the platform API credentials.
 
-## Webhooks and polling
+1. Under **Settings › Integrations › Git**, create or edit a connection and set the clone method to **SSH**.
+2. Select an existing key, or switch to the **SSH keys** tab, click **New key**, and enter a name.
+3. Copy the generated public key and add it to a bot account on the Git platform that has read/write access to the target repositories.
+4. Saving a new connection runs an SSH test automatically. When editing an existing connection, click **Test SSH connection**, wait for it to pass, and save. Linked projects keep their repository associations.
 
-Enable webhooks when the code host can reach Studio over HTTPS. For a private network or local address, disable webhooks. Studio polls PRs and check results once per minute.
+![Create a shared key in the SSH keys tab under Git settings](https://static-docs.nocobase.com/studio-en-ssh-20261126-1bb7b5be4e.webp)
 
-Connection cards show connectivity, repository counts, and webhook status. Update credentials before they expire. To connect existing code, see [Project settings](../project/settings.md#connect-an-existing-repository).
+If a connection card shows **SSH test pending**, verify the repository permissions of the account holding the public key and check the repository's SSH URL, then click **Test SSH connection** again.
 
-## Clone and push over SSH
+## Personal account authorization
 
-When configuring a GitLab, Gitee, or Gitea connection, you can use SSH for Git operations. Studio still uses the platform API credentials for merge requests and CI checks.
+By default, when a member has not linked a personal Git account in their account settings, Agent tasks they start push code and open PRs or MRs using the team connection's identity.
 
-1. Open **Settings › Git** and add or edit a connection. Select **SSH** as the clone method.
-2. Choose an existing key or select **New key** and give it a name. Copy the public key to a bot account with read and write access to the target repository.
-3. Save a new connection to test SSH automatically. For an existing connection, select **Test SSH connection**, then save. The project keeps its repository association.
+To let members commit and open PRs or MRs under their own Git accounts, enable personal authorization on the corresponding team connection:
 
-If the connection is awaiting its SSH test, check the account holding the public key and the SSH address. Test the connection again before retrying the task.
+- **Allow personal tokens**: When enabled, members can paste a personal access token under **Account settings › Git** so Studio operates on repositories as that member. When disabled, personal token authorization is blocked.
+- **OAuth / device code authorization**: Once a GitHub App has a Client ID and Client secret configured (or Device Flow enabled on the App), or a Gitea connection has an OAuth2 application configured, members can authorize their personal accounts via browser sign-in or device verification code.
 
-![Create a shared key under Settings › Git › SSH keys](https://static-docs.nocobase.com/studio-en-ssh-20261126-1bb7b5be4e.webp)
+Linked personal accounts still need write access to the target repository. Accounts with read-only access cannot push branches or create PRs or MRs.

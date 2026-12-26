@@ -20,13 +20,13 @@ Run in your terminal:
 curl -fsSL https://get.nocobase.com/studio | sh
 ```
 
-For options such as interface language or mirror registries, see [Installer options](../studio/setup/install.md#installer-options).
+For options such as interface language or mirror registries, see [Installer options](../studio/setup/quick-try.md#install-options).
 
 The installer sets up on your computer:
 
 - Studio Community Edition, with data stored in `~/.nocobase-studio/`
 - A local Git server (Gitea) for project repositories
-- This computer connected as a [personal runtime](../studio/join/personal-runtime.md), where your Coding Agents run tasks
+- This computer connected as a [personal runtime](../studio/configure/runtimes.md), where your Coding Agents run tasks
 - **My first project**, containing a Core-based NocoBase 3 app already deployed to a test environment
 
 When finished, the terminal prints Studio's URL and login credentials. Open `http://127.0.0.1:13000/main`, sign in with those credentials (change your password under **Account settings › Account & security**), and enter the starter project conversation.
@@ -61,7 +61,7 @@ The top of the task shows the active Agent, runtime, and next step. **Activity**
 
 ![Task details showing the current step and upcoming actions](https://static-docs.nocobase.com/studio-en-req-now-20261111-normal-2x.webp)
 
-Execution Agents make changes on a dedicated branch and open a PR; checks and review results stay linked to the same task. If checks fail or review raises issues, the Lead Agent schedules fixes and re-runs verification before handing the work to you. See [Checks and review](../studio/project/checks-and-review.md).
+Execution Agents make changes on a dedicated branch and open a PR; checks and review results stay linked to the same task. If checks fail or review raises issues, the Lead Agent schedules fixes and re-runs verification before handing the work to you. See [Checks and review](../studio/use/accept.md).
 
 ## Answer questions and accept the result
 
@@ -96,7 +96,7 @@ For full steps and PR preview setup, see [Bring the project into Studio](../guid
 
 ## Next steps
 
-- Upgrade, stop, or uninstall local Studio: [Upgrade, stop and uninstall](../studio/setup/install.md#upgrade-stop-and-uninstall)
-- Deploy Studio for a team on a server: [Installation overview](../studio/setup/index.md)
+- Upgrade, stop, or uninstall local Studio: [Upgrade, stop and uninstall](../studio/setup/quick-try.md#upgrade-stop-uninstall)
+- Deploy Studio for a team on a server: [Installation overview](../studio/setup/install.md)
 - Handle ongoing decisions and acceptance: [My issues](../studio/use/my-tasks.md)
 - Follow a complete project from Core development into Studio collaboration: [Build reliable enterprise apps with NocoBase 3](../guides/build-reliable-enterprise-apps.md)

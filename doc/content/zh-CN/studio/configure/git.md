@@ -1,83 +1,108 @@
 ---
-title: 代码平台
-description: 连接团队的 Git 平台，配置仓库访问和状态同步。
+title: 代码平台集成
+metaDescription: 连接 GitHub、GitLab、Gitee 与 Gitea 代码平台，配置仓库访问、Webhook、SSH 密钥和个人账号授权。
 ---
 
-管理员在「设置 › Git」管理团队连接。项目通过连接访问仓库、创建 PR 和读取检查结果。成员的个人 Git 授权另见[登录与个人设置](../join/sign-in.md)。
+连接代码托管平台后，Studio 可以自动创建和检出仓库、推送开发分支、发起 PR 或 MR，并同步平台 CI 检查结果。团队连接统一在「设置 › 集成 › Git」管理，页面分为「连接」与「SSH 密钥」两个页签。
 
 ![管理团队的代码平台连接](https://static-docs.nocobase.com/studio-zh-git-20261111-normal-2x.webp)
 
-## 接入并验证仓库
+## 支持的平台
 
-1. 在「设置 › Git」添加平台连接。保存后，检查连接卡片上的组织或群组。
-2. 打开项目的「设置 › 代码仓库」，从这条连接选择仓库。多个群组共用一台 Git 服务器时，可展开连接卡片上的仓库列表，核对项目用了哪条连接。
-3. 打开初始化任务或下一次开发任务。执行机成功检出仓库后，检查任务关联的 PR 或 MR 是否指向预期仓库。使用平台 CI 时，再打开一次流水线和作业日志。
+Studio 支持接入以下四种代码托管平台，各平台的认证方式与执行机所需 CLI 如下：
 
-## GitHub
+| 平台 | 支持实例 | 团队连接方式 | 传输协议 | 执行机 CLI |
+| --- | --- | --- | --- | --- |
+| GitHub | github.com、GitHub Enterprise Server | GitHub App | HTTPS | `gh` |
+| GitLab | gitlab.com、自建 GitLab 14.1+ | 群组访问令牌或个人访问令牌 | HTTPS / SSH | `glab` |
+| Gitee | gitee.com | 私人令牌 | HTTPS / SSH | `gitee` |
+| Gitea | 自建 Gitea | 个人访问令牌（可选 OAuth2） | HTTPS / SSH | `gt` |
 
-使用 GitHub App 连接 GitHub 或 GitHub Enterprise Server。创建和安装步骤见[连接 Git 平台](../setup/git.md)。
+如果自建 GitHub Enterprise Server 或 GitLab 的 REST API 路径与默认规则不同，可在 `config.yml` 的 `studio.git.apiBaseUrls` 中按域名覆盖，见[配置项参考](../reference/config.md)。执行机上编码工具与平台 CLI 的安装与检测方法，见[运行环境](runtimes.md)。
+
+添加连接并保存后，在项目的「设置 › 代码仓库」中选择对应仓库即可完成关联；已有仓库的接入步骤见[项目设置](../project/settings.md)。当多个群组共用一台 Git 服务器时，可展开连接卡片上的仓库列表核对每个项目绑定的连接。
+
+## 接入 GitHub
+
+GitHub 与 GitHub Enterprise Server 通过 GitHub App 接入，支持一键创建或手动填写已有 App。
+
+1. 打开「设置 › 集成 › Git」，点击「添加连接」并选择「GitHub」。
+2. 选择 App 归属为「我的账号」或「组织」（选择组织时填写组织登录名，即 `github.com/<登录名>`）。
+3. 按网络情况选择是否开启 Webhook：Studio 可被 GitHub 直接访问时建议开启；本地试用或内网环境关闭 Webhook，改由 Studio 每分钟轮询。
+4. 点击「在 GitHub 上创建」，在跳转页面为 App 命名并确认创建。
+5. 将 App 安装到目标账号或组织，并选择仓库授权范围，完成后返回 Studio。
+
+![连接 GitHub 组织并按需开关 Webhook](https://static-docs.nocobase.com/studio-zh-github-connection-20261111-normal-2x.webp)
 
 | 仓库访问范围 | 适用情况 |
 | --- | --- |
-| All repositories | 需要由 Studio 创建新仓库 |
+| All repositories | 需要由 Studio 自动创建新仓库，并覆盖后续新建的仓库 |
 | Only select repositories | 只接入指定的已有仓库 |
 
-已有 GitHub App 可手动填写配置。同一个 App 的其他安装通过「添加安装」接入。新增仓库未出现在 Studio 时，先检查 App 的安装账号和仓库授权。
+已有 GitHub App 时，点击「已有 GitHub App？手动填写」录入 App 凭据；同一个 App 安装到多个账号或组织时，可通过「添加安装」继续接入。创建后如果新建仓库未出现在 Studio 列表中，先检查该 App 的安装目标与仓库授权范围。
 
-## GitLab
+## 接入 GitLab、Gitee 与 Gitea
+
+### GitLab
+
+推荐使用群组访问令牌（需要群组 Owner 权限；使用 GitLab.com 时需 Premium 或 Ultimate 套餐），也可在 GitLab 14.1 及以上使用有目标仓库权限的群组成员个人访问令牌。
+
+1. 在 GitLab 目标群组进入 **Settings › Access tokens**，新建令牌并勾选 `api` 范围。
+2. 按需选择角色：推送分支、创建 MR 和读取流水线需要 **Developer**；需要 Studio 自动为仓库创建 Webhook 时选择 **Maintainer**。
+3. 在 Studio 添加 GitLab 连接，填写主机地址、群组路径和令牌。
 
 以仓库 `https://git.example.com/gitlab/inventory-team/warehouse.git` 为例：
 
 | Studio 字段 | 填写示例 |
 | --- | --- |
 | 主机 | `https://git.example.com/gitlab`，保留 GitLab 的部署路径 |
-| 群组 | `inventory-team`，使用仓库所属群组的 URL 路径。子群组填写完整路径，如 `inventory-team/apps` |
-| 连接名称 | 取一个便于识别的名称，如“库存团队” |
+| 群组 | `inventory-team`，填仓库所属群组的 URL 路径；子群组填写完整路径，例如 `inventory-team/apps` |
+| 连接名称 | 便于团队识别的名称，例如「库存团队」 |
 
-GitLab 14.1 及以上也可使用群组成员的个人访问令牌。选择 `api` 范围，确认该成员有目标项目的访问权限。Studio 能执行的操作取决于这个账号的权限。以下以群组访问令牌为例。
+![填写 GitLab 主机地址与群组的完整路径](https://static-docs.nocobase.com/studio-zh-gitlab-20261119-c0ec43b2e2.webp)
 
-创建群组令牌需要该群组的 Owner 权限。使用 GitLab.com 时，此功能需要 Premium 或 Ultimate 套餐。[GitLab 群组访问令牌](https://docs.gitlab.com/user/group/settings/group_access_tokens/)
+保存后核对连接卡片上的群组名称和令牌到期时间，再回到项目中关联仓库。
 
-1. 在 GitLab 打开目标群组，进入 **Settings › Access tokens**，点 **Add new token**。令牌名称可自定。
+### Gitee
 
-   ![在目标群组的访问令牌页添加令牌](https://static-docs.nocobase.com/studio-en-group-token-settings-20261119-7d9d3999c1.webp)
+在 gitee.com 使用有目标仓库权限的账号创建私人令牌，勾选 `user_info`、`projects`、`pull_requests` 和 `hook` 权限，并在 Studio 中添加 Gitee 连接。当前仅支持 gitee.com，合并请求采用 squash 合并。
 
-2. 选择 `api` 范围。推送开发分支、创建 MR 和读取流水线可用 Developer 角色。需要 Studio 自动创建仓库 Webhook 时，选择 Maintainer。
+### Gitea
 
-   ![自动创建 Webhook 时选择 Maintainer，同时勾选 api](https://static-docs.nocobase.com/studio-en-group-token-permissions-20261119-bd31e03fc3.webp)
+在 Studio 添加 Gitea 连接时，填写实例地址（包含部署路径，不包含 `/api/v1`）与专用账号的个人访问令牌。
 
-3. 在 Studio 添加 GitLab 连接，填入实例地址、群组路径和刚创建的令牌。保存后核对群组及到期时间，再到项目中关联仓库。
+- 令牌权限需要包含 `write:user`、`write:organization`、`write:repository` 和 `write:issue`。
+- 账号需要有目标仓库的访问权限；需要自动创建 Webhook 时还需仓库管理员权限。
+- 目标仓库需启用 squash 合并。
 
-   ![填写 GitLab 主机地址与群组的完整路径](https://static-docs.nocobase.com/studio-zh-gitlab-20261119-c0ec43b2e2.webp)
+如需成员通过浏览器 OAuth2 授权登录 Gitea，可在 Gitea 创建 OAuth2 应用，并将 Studio 表单中显示的回调地址、客户端 ID 与密钥填入连接配置。
 
-成员需要以自己的身份操作时，可在个人设置中连接 Git 账号。已连接的个人账号也需要相应的仓库权限。
+## Webhook 配置
 
-## Gitee
+当代码托管平台可以访问 Studio 的 HTTPS 地址时，建议开启 Webhook 实时接收 PR、MR、标签推送和 CI 检查更新。如果 Studio 仅部署在内网或本机、代码平台无法回调，请关闭该连接的 Webhook，Studio 会改为每分钟轮询一次状态。
 
-使用有仓库权限的账号创建私人令牌，选择 `user_info`、`projects`、`pull_requests` 和 `hook`。在 Studio 添加 Gitee 连接并保存凭据。目前支持 gitee.com，合并使用 squash。
+连接卡片会展示连接状态、可访问仓库数和 Webhook 状态。注意在平台访问令牌过期前及时更新凭据，避免流水线同步、版本识别和任务检出中断。
 
-## Gitea
+## SSH 密钥管理
 
-添加 Gitea 连接，填写实例地址和专用账号的个人访问令牌。地址包含部署路径，不包含 `/api/v1`。
+GitLab、Gitee 和 Gitea 连接支持将克隆方式切换为「SSH」，用于执行机拉取与推送代码；PR/MR 与 CI 检查状态仍通过平台 API 凭据查询。
 
-令牌需要 `write:user`、`write:organization`、`write:repository` 和 `write:issue`。账号还必须有目标仓库的访问权限；创建 Webhook 需要仓库管理员权限。仓库需启用 squash 合并。
+1. 在「设置 › 集成 › Git」新建或编辑连接，将克隆方式选为「SSH」。
+2. 选择已有密钥，或在「SSH 密钥」页签点击「新建密钥」并填写名称。
+3. 复制生成的公钥，添加到代码平台上有目标仓库读写权限的机器人账号中。
+4. 保存新连接时 Studio 会自动测试 SSH；编辑已有连接时点击「测试 SSH 连接」，通过后保存。原有项目无需重新关联仓库。
 
-成员可在「个人设置 › Git」填写个人令牌。需要浏览器授权时，在 Gitea 创建 OAuth2 应用，并将 Studio 表单显示的回调地址、客户端 ID 和密钥配好。执行机使用官方 `gt` CLI。
+![在 Git 设置的「SSH 密钥」页签新建共用密钥](https://static-docs.nocobase.com/studio-zh-ssh-20261126-8d7f477b7c.webp)
 
-## Webhook 与轮询
+如果连接卡片显示「SSH 待测试」，请核对公钥所属账号的仓库权限以及仓库的 SSH 地址，再重新点击「测试 SSH 连接」。
 
-代码平台能访问 Studio 的 HTTPS 地址时，可开启 Webhook 接收事件。只有内网或本机地址时关闭 Webhook，Studio 每分钟查询 PR 和检查结果。
+## 个人账号授权开关
 
-连接卡片显示连接状态、仓库数和 Webhook 状态。凭据过期前更新连接；已有仓库的接入见[项目设置](../project/settings.md#接入已有仓库)。
+默认情况下，成员未在个人设置中绑定个人 Git 账号时，其发起的 Agent 任务会以团队连接的身份推送代码并创建 PR 或 MR。
 
-## 通过 SSH 拉取和推送
+如需让成员以自己的 Git 身份提交和发起 PR/MR，可在对应团队连接中启用个人授权：
 
-为 GitLab、Gitee 或 Gitea 配置连接时，可用 SSH 访问仓库。Studio 仍使用平台的 API 凭据来查询合并请求和 CI 检查。
+- **允许个人令牌**：开启后，成员可在「个人设置 › Git」粘贴个人访问令牌，Studio 会使用该令牌以成员本人身份操作仓库。关闭后，成员无法通过个人令牌授权。
+- **OAuth / 验证码授权**：GitHub App 填写 Client ID 与 Client secret（或在 GitHub App 中开启 Device Flow）、Gitea 配置 OAuth2 应用后，成员可通过浏览器登录或设备验证码授权个人账号。
 
-1. 在「设置 › Git」中编辑或新建连接，克隆方式选择「SSH」。
-2. 选择已有密钥，或点「新建密钥」并填写名称。复制公钥，将它添加到代码平台上有目标仓库读写权限的机器人账号。
-3. 保存新连接，Studio 会自动测试 SSH。编辑已有连接时，点「测试 SSH 连接」，通过后保存。原项目无需重新关联仓库。
-
-如果显示「SSH 待测试」，核对公钥所属账号和 SSH 地址，再点「测试 SSH 连接」。测试通过后再重试任务。
-
-![在 Git 设置的「SSH 密钥」页新建共用密钥](https://static-docs.nocobase.com/studio-zh-ssh-20261126-8d7f477b7c.webp)
+已连接的个人账号仍需具备目标仓库的对应写权限；仅具备只读权限的个人账号无法推送分支或创建 PR/MR。

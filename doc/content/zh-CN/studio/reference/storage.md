@@ -1,21 +1,21 @@
 ---
-title: 文件与产物存储
-description: 配置本地文件、S3 和 OSS 存储，以及发布产物的存储位置。
+title: 存储配置
+metaDescription: 为 Studio 配置本地磁盘、S3 兼容对象存储或阿里云 OSS，统一管理任务附件、技能文件与发布构建产物及其体积上限。
 ---
 
-`drive.disks` 定义存储位置，`drive.default` 选择文件上传使用的磁盘。磁盘名称可以自定义，`driver` 决定连接方式。
+Studio 支持将任务与会话附件、技能库文件以及构建发布产物存放在本地磁盘、S3 兼容对象存储或阿里云 OSS 中。团队可以按部署架构将用户上传文件与构建产物分开托管，并针对不同磁盘独立设置单文件大小上限。
 
-| driver | 用途 |
-| --- | --- |
-| `fs` | 本地文件系统 |
-| `s3` | Amazon S3 或提供 S3 兼容接口的服务 |
-| `oss` | 阿里云 OSS 原生接口 |
+配置文件的通用修改、合并与容器重启规则见[配置项参考](config.md)。下面按存储驱动列出可直接合并到 `config.yml` 的核心配置：
 
-将所需配置合并到 `config.yml`，替换示例中的 bucket、地域和凭据。修改后运行 `docker compose up -d --force-recreate studio`。
+| 驱动（`driver`） | 适用存储 | 附件上传 | 构建产物存储 |
+| --- | --- | --- | --- |
+| `fs` | 本地持久化磁盘或共享挂载目录 | 支持 | 支持 |
+| `s3` | Amazon S3 及 MinIO、R2 等 S3 兼容服务 | 支持 | 支持 |
+| `oss` | 阿里云 OSS 原生接口 | 支持 | 暂不支持按磁盘名直接引用 |
 
-## 本地文件（fs）
+## 本地磁盘存储
 
-Studio 默认使用本地存储。Docker 部署时，将 `/app/storage` 挂载到持久化目录。
+Studio 默认使用本地磁盘存储（`driver: fs`）。Docker 部署时务必将容器内的 `/app/storage` 挂载到宿主机持久化目录，并确保 Studio 进程拥有读写权限：
 
 ```yaml
 drive:
@@ -27,11 +27,11 @@ drive:
       visibility: private
 ```
 
-`location` 是容器内的目录，需要允许 Studio 进程写入。非 Docker 部署时，改为对应的持久化目录。
+非 Docker 部署时，将 `location` 改为实际持久化路径即可。
 
-## S3
+## S3 兼容对象存储
 
-下面以 Amazon S3 为例。使用 S3 兼容服务时，按服务要求补充 `endpoint` 和 `forcePathStyle`。
+使用 Amazon S3、MinIO、Cloudflare R2 等 S3 兼容服务时，将驱动设为 `s3` 并设为私有访问：
 
 ```yaml
 drive:
@@ -48,19 +48,19 @@ drive:
         secretAccessKey: replace-with-access-key-secret
 ```
 
-| 配置 | 说明 |
+| 字段 | 说明 |
 | --- | --- |
-| `bucket`、`region` | bucket 名称及所在地域 |
-| `endpoint` | S3 兼容服务地址；使用 Amazon S3 时可省略 |
-| `forcePathStyle` | 是否使用路径形式访问 bucket，按存储服务要求设置 |
-| `supportsACL` | 是否支持对象 ACL；禁用 ACL 的 bucket 设为 `false` |
-| `credentials` | 访问密钥；设为 `{}` 时使用 AWS SDK 默认凭据链 |
+| `bucket` / `region` | Bucket 名称与所在地域 |
+| `endpoint` | 使用 MinIO、Cloudflare R2 等 S3 兼容服务时填写接入点地址；Amazon S3 可省略 |
+| `forcePathStyle` | 兼容服务要求路径风格访问时设为 `true` |
+| `supportsACL` | 禁用对象 ACL 的 Bucket 需设为 `false` |
+| `credentials` | 填写访问密钥；设为 `{}` 时自动使用 AWS SDK 默认凭据链（如 IAM 角色） |
 
-bucket 本身也应设为私有。`visibility: private` 不会替你修改 bucket 策略。
+请同时在对象存储控制台将 Bucket 权限设为私有——`visibility: private` 不会自动修改云端 Bucket 策略。
 
-## OSS
+## 阿里云 OSS
 
-阿里云 OSS 使用 `driver: oss`。它的凭据字段是 `accessKeySecret`，与 S3 的 `secretAccessKey` 不同。
+阿里云 OSS 使用原生 `driver: oss`。注意其密钥字段名为 `accessKeySecret`（与 S3 的 `secretAccessKey` 不同）：
 
 ```yaml
 drive:
@@ -76,27 +76,27 @@ drive:
         accessKeySecret: replace-with-access-key-secret
 ```
 
-| 配置 | 说明 |
+| 字段 | 说明 |
 | --- | --- |
-| `region` | 使用 `oss-` 前缀，例如 `oss-cn-hangzhou` |
-| `internal` | 设为 `true` 使用内网地址，需要 Studio 所在网络能够访问 |
-| `domain` | bucket 绑定的自定义 HTTPS 域名，不带路径 |
-| `timeout` | 请求超时，单位毫秒，默认 `600000` |
-| `supportsACL` | 是否通过对象 ACL 设置访问权限 |
+| `region` | 带 `oss-` 前缀的地域标识，例如 `oss-cn-hangzhou` |
+| `internal` | 设为 `true` 时通过阿里云内网接入点通信，需保证部署网络可达 |
+| `domain` | Bucket 绑定的自定义 HTTPS 域名（不含路径） |
+| `timeout` | 请求超时时间（毫秒），默认 `600000` |
+| `supportsACL` | 是否通过对象 ACL 控制权限 |
 
-部署在已绑定 RAM 角色的阿里云 ECS 上时，可以用以下配置替换整个 `credentials`，无需填写固定访问密钥：
+若 Studio 部署在已绑定 RAM 角色的阿里云 ECS 上，可直接替换为实例角色鉴权，避免保存长期密钥（切勿与固定密钥混写）：
 
 ```yaml
 credentials:
   provider: aliyun-ecs-ram-role
-  # roleName: studio-storage
+  # roleName: studio-storage # 可选，省略时自动从实例元数据获取
 ```
 
-`roleName` 可省略，由实例元数据服务提供角色名称。不要同时填写角色和访问密钥。
+## 体积上限设置
 
-## 单文件上传大小
+### 附件单文件大小上限
 
-任务、评论和 Agent 会话附件按实际写入的磁盘读取 `maxFileSizeMb`。默认上限为 20 MiB，必须使用正整数。例如，将本地磁盘的单文件上限设为 50 MiB：
+任务、评论与 Agent 会话附件的单文件上限按写入磁盘的 `maxFileSizeMb` 字段控制（正整数，单位 MiB，默认 `20`）：
 
 ```yaml
 drive:
@@ -105,33 +105,26 @@ drive:
       maxFileSizeMb: 50
 ```
 
-使用 S3 或 OSS 时，将 `maxFileSizeMb` 加到对应磁盘配置下。不同磁盘可以使用不同上限；任一磁盘的值无效都会阻止 Studio 启动。此字段不替代其他文件接口自身的限制，也不控制发布产物大小。
+- 不同磁盘可以配置不同上限；任意磁盘配置了非正整数都会阻止 Studio 启动。
+- 调大上传上限后，需同步调大反向代理请求体限制（如 Nginx `client_max_body_size`）及 `config.yml` 中的 `api.bodyLimit`（若已开启），并为 multipart 表单封装留出额外余量。修改后重启 Studio 并刷新浏览器页面。
 
-修改后重启 Studio 并刷新页面。反向代理的请求大小上限需覆盖文件和 multipart 表单；配置了 `api.bodyLimit` 时，也需满足其请求体限制。不要把请求上限设得刚好等于文件上限。
+### 构建产物存储与上限
 
-## 发布产物
-
-文件上传和构建产物分别配置。修改 `drive.default` 不会改变产物存储；产物默认保存在 `/app/storage/releases/artifacts`。
-
-使用前面的 S3 磁盘保存产物：
+构建发布产物与用户附件分开配置：修改 `drive.default` 不会改变产物存放位置（默认保存于 `/app/storage/releases/artifacts`）。如需将产物存放到对象存储，可在 `releases.artifact` 中引用已定义的私有 `fs` 或 `s3` 磁盘：
 
 ```yaml
 releases:
+  maxArtifactSizeMB: 256 # 单个构建产物上限（MiB），默认 256
   artifact:
     disk: s3
     prefix: releases/artifacts
 ```
 
-`disk` 引用 `drive.disks` 中的名称，`prefix` 是可选的对象键前缀。产物磁盘必须是私有磁盘。当前按名称引用产物磁盘支持 `fs` 和 `s3`，暂不支持 `oss`。
+- **双端可达**：Studio 服务端与托管预览服务都需要能够读取产物存储；文件磁盘签发浏览器直达下载链接时，存储域名也必须能从用户浏览器直接访问。
+- **切换存储不自动迁移**：更改磁盘或调整 `prefix` 不会搬迁历史文件与产物；请先按原对象键完整复制数据再切换配置。即使全面改用对象存储，仍需持久化挂载 Studio 容器的 `storage` 目录。
 
-Studio 和预览所在的 Host 都需要访问产物存储。文件磁盘生成浏览器直达下载链接时，存储地址也必须能从浏览器访问。
+切换存储后，按三步完成验收：
 
-产物默认上限为 256 MiB，可通过 `releases.maxArtifactSizeMB` 调整。大文件上传还受反向代理和 `api.bodyLimit` 限制。
-
-## 切换存储并验证访问
-
-更换磁盘不会搬迁已有文件。先复制文件并保留对象键，再切换配置；增加 `prefix` 也不会移动旧产物。使用对象存储后，仍需持久化 Studio 的 `storage` 目录。
-
-1. 在任务或知识库上传测试文件，刷新后下载。
-2. 运行一次构建，确认产物上传成功。
-3. 打开 PR 预览，确认能够读取产物并启动。
+1. 在任务或知识库中上传测试文件，刷新后正常下载。
+2. 触发一次应用构建，确认构建产物上传成功。
+3. 打开对应的 PR 预览或测试应用，确认托管预览服务能顺利拉取产物并启动。

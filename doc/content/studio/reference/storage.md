@@ -1,20 +1,21 @@
 ---
-title: File and artifact storage
-description: Configure local files, S3-compatible services, and release artifact storage.
+title: Storage configuration
+metaDescription: Configure local disk, S3-compatible object storage, or Alibaba Cloud OSS for Studio task attachments, skills, and release artifacts with upload size limits.
 ---
 
-`drive.disks` defines storage locations. `drive.default` selects the disk for file uploads. Disk names are customizable; `driver` determines how Studio connects.
+Studio can store task and conversation attachments, skill library files, and release build artifacts on local disk, S3-compatible object storage, or Alibaba Cloud OSS. You can separate user uploads from build artifacts to fit your deployment architecture and configure per-disk file size limits independently.
 
-| Driver | Use |
-| --- | --- |
-| `fs` | Local filesystem |
-| `s3` | Amazon S3 or an S3-compatible service |
+For general rules on editing, merging, and recreating containers after changing `config.yml`, see the [Configuration reference](config.md). Below are the supported storage drivers and ready-to-merge configurations:
 
-Merge the configuration you need into `config.yml` and replace the example bucket, region, and credentials. Apply changes with `docker compose up -d --force-recreate studio`.
+| Driver (`driver`) | Target storage | Attachment uploads | Release artifacts |
+| --- | --- | --- | --- |
+| `fs` | Local persistent disk or shared mount | Supported | Supported |
+| `s3` | Amazon S3 and S3-compatible services (MinIO, R2, etc.) | Supported | Supported |
+| `oss` | Alibaba Cloud OSS native API | Supported | Not supported by disk-name reference yet |
 
-## Local files (fs)
+## Local disk storage
 
-Studio uses local storage by default. For Docker deployments, mount `/app/storage` to a persistent directory.
+Studio defaults to local filesystem storage (`driver: fs`). In Docker deployments, always mount `/app/storage` to a persistent host directory and ensure the Studio process has read/write permissions:
 
 ```yaml
 drive:
@@ -26,11 +27,11 @@ drive:
       visibility: private
 ```
 
-`location` is a directory inside the container that the Studio process must be able to write to. For other deployments, use your persistent storage directory.
+For non-Docker deployments, set `location` to your persistent storage directory.
 
-## S3
+## S3-compatible object storage
 
-This example uses Amazon S3. For an S3-compatible service, add `endpoint` and `forcePathStyle` as required by that service.
+For Amazon S3, MinIO, Cloudflare R2, and other S3-compatible services, configure `driver: s3` with private visibility:
 
 ```yaml
 drive:
@@ -47,19 +48,55 @@ drive:
         secretAccessKey: replace-with-access-key-secret
 ```
 
-| Setting | Meaning |
+| Field | Description |
 | --- | --- |
-| `bucket`, `region` | Bucket name and region |
-| `endpoint` | S3-compatible service URL; optional for Amazon S3 |
-| `forcePathStyle` | Use path-style bucket access if required by the service |
-| `supportsACL` | Whether object ACLs are supported; set to `false` for buckets with ACLs disabled |
-| `credentials` | Access keys; use `{}` for the AWS SDK default credential chain |
+| `bucket` / `region` | Bucket name and region |
+| `endpoint` | Service endpoint URL for MinIO, Cloudflare R2, or other S3-compatible services; omit for Amazon S3 |
+| `forcePathStyle` | Set to `true` when the service requires path-style bucket URLs |
+| `supportsACL` | Set to `false` for buckets with object ACLs disabled |
+| `credentials` | Access key pair; set to `{}` to use the AWS SDK default credential chain (such as an IAM role) |
 
-Make the bucket private too. `visibility: private` does not change its bucket policy.
+Make sure the bucket itself is configured as private in your cloud console—`visibility: private` does not modify the remote bucket policy.
 
-## Single-file upload size
+## Alibaba Cloud OSS
 
-Task, comment, and Agent conversation attachments use `maxFileSizeMb` from their destination disk. The default is 20 MiB, and the value must be a positive integer. For example, set the local disk to 50 MiB:
+Alibaba Cloud OSS uses the native `driver: oss` driver. Note that its secret field is named `accessKeySecret` (unlike S3's `secretAccessKey`):
+
+```yaml
+drive:
+  default: oss
+  disks:
+    oss:
+      driver: oss
+      bucket: example-studio-files
+      region: oss-cn-hangzhou
+      visibility: private
+      credentials:
+        accessKeyId: replace-with-access-key-id
+        accessKeySecret: replace-with-access-key-secret
+```
+
+| Field | Description |
+| --- | --- |
+| `region` | Region identifier with the `oss-` prefix, such as `oss-cn-hangzhou` |
+| `internal` | Set to `true` to connect over Alibaba Cloud's internal endpoint (requires network reachability) |
+| `domain` | Custom HTTPS domain bound to the bucket (without path) |
+| `timeout` | Request timeout in milliseconds (default: `600000`) |
+| `supportsACL` | Whether to control object access through ACLs |
+
+If Studio runs on an Alibaba Cloud ECS instance with an attached RAM role, use instance-role authentication instead of storing static keys (do not mix static keys with `provider`):
+
+```yaml
+credentials:
+  provider: aliyun-ecs-ram-role
+  # roleName: studio-storage # Optional; auto-detected from instance metadata when omitted
+```
+
+## Size limits
+
+### Single-file attachment limit
+
+Attachment size limits for tasks, comments, and Agent conversations are controlled per destination disk via `maxFileSizeMb` (positive integer in MiB; default `20`):
 
 ```yaml
 drive:
@@ -68,33 +105,26 @@ drive:
       maxFileSizeMb: 50
 ```
 
-For S3, add `maxFileSizeMb` to that disk’s configuration. Disks can have different limits. An invalid value on any disk prevents Studio from starting. This field does not replace other file endpoints’ limits or control release artifact sizes.
+- Each disk can define its own limit; setting a non-positive integer on any disk prevents Studio from starting.
+- When raising the upload limit, also increase your reverse proxy body size limit (such as Nginx `client_max_body_size`) and `api.bodyLimit` in `config.yml` (if enabled), leaving headroom for multipart form encoding. Restart Studio and refresh your browser after applying changes.
 
-Restart Studio and reload the page after changes. The reverse proxy must allow both the file and multipart form. If `api.bodyLimit` is configured, the request must fit that limit too. Leave room beyond the file’s size.
+### Release artifact storage and size limit
 
-## Release artifacts
-
-File uploads and build artifacts use separate settings. Changing `drive.default` does not change artifact storage. Artifacts default to `/app/storage/releases/artifacts`.
-
-To store artifacts on the S3 disk above:
+Release build artifacts are configured independently from user uploads: changing `drive.default` does not relocate artifacts (which default to `/app/storage/releases/artifacts`). To store artifacts in object storage, reference an existing private `fs` or `s3` disk under `releases.artifact`:
 
 ```yaml
 releases:
+  maxArtifactSizeMB: 256 # Single build artifact limit in MiB (default: 256)
   artifact:
     disk: s3
     prefix: releases/artifacts
 ```
 
-`disk` names an entry in `drive.disks`; `prefix` is an optional object-key prefix. Artifact disks must be private. Use `fs` or `s3` for named artifact disk references.
+- **Reachability from both tiers**: Both the Studio server and the hosted preview service must be able to read artifact storage. When a file disk issues direct browser download URLs, that storage domain must also be reachable from users' browsers.
+- **No automatic migration**: Switching disks or changing `prefix` does not copy existing files or artifacts. Copy existing objects while preserving their keys before updating `config.yml`. Even when using object storage for everything, keep the Studio container's `storage` directory persistently mounted.
 
-Studio and the preview Host must reach artifact storage. When a file disk generates direct browser download links, its address must also be reachable from the browser.
+After switching storage, verify end-to-end access in three steps:
 
-Artifacts default to a 256 MiB limit, adjustable with `releases.maxArtifactSizeMB`. Large uploads are also limited by the reverse proxy and `api.bodyLimit`.
-
-## Change storage and verify access
-
-Changing disks does not migrate existing files. Copy files and preserve their keys before switching. Adding a prefix does not move older artifacts. Keep Studio's `storage` directory persistent even when using object storage.
-
-1. Upload a test file to a task or knowledge base, refresh, and download it.
-2. Run a build and confirm artifact upload succeeds.
-3. Open a PR preview and confirm it can read the artifact and start.
+1. Upload a test file to a task or knowledge base entry, refresh the page, and download it.
+2. Run an application build and confirm the artifact uploads successfully.
+3. Open the corresponding PR preview or test app and confirm the hosted preview service downloads the artifact and starts cleanly.

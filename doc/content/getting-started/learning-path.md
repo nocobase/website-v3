@@ -19,7 +19,7 @@ metaDescription: "Explore the documentation map and choose a reading route for a
 Start with [What is NocoBase 3](what-is-nocobase.md) and [Best way to get started](from-core-to-studio.md) to understand how the application foundation (Core) and the workbench (Studio) fit together across project stages, then pick the entry point that matches what you want to do now:
 
 - **Build your first app with a local Coding Agent**: Follow [Build your first app with Core](develop-your-first-app.md) to initialize Core locally, build customer management, and check role permissions before iterating further.
-- **Install and try Studio**: Follow [Install and use Studio](collaborate-with-studio.md) to install the free Studio Community Edition on your own computer with one command and walk through a request end to end. If you need to deploy the workbench for your team on a server, start with [Installation overview](../studio/setup/index.md).
+- **Install and try Studio**: Follow [Install and use Studio](collaborate-with-studio.md) to install the free Studio Community Edition on your own computer with one command and walk through a request end to end. If you need to deploy the workbench for your team on a server, start with [Installation overview](../studio/setup/install.md).
 
 Each starting point lists its own prerequisites, so you do not need to read every manual first. If you want to work through a complete project covering an asset register, approvals, permissions, deployment, and team collaboration, jump straight into [Build reliable enterprise apps with NocoBase 3](../guides/build-reliable-enterprise-apps.md).
 
@@ -31,9 +31,9 @@ For common capabilities such as authentication, files, and notifications, consul
 
 ## Use and manage Studio
 
-- Members: start with [Raising requests](../studio/use/raise-a-request.md) and [Sessions](../studio/join/runner-agent.md), then consult [Progress](../studio/use/follow-progress.md), [Answering questions](../studio/use/answer.md), and [Accept a task](../studio/use/accept.md).
-- Project owners: use [Settings](../studio/project/settings.md), [Knowledge base](../studio/project/knowledge-base.md), [Project memory](../studio/project/project-memory.md), and [Progress](../studio/project/settings.md#project-overview), followed by [Checks and review](../studio/project/checks-and-review.md) and [Releases](../studio/release/overview.md).
-- Administrators: complete [Installation](../studio/setup/index.md), then manage [Agents](../studio/configure/agents.md), [Runtimes](../studio/configure/runtimes.md), [Skills](../studio/project/skills.md), [Usage](../studio/project/usage.md), [Members and roles](../studio/admin/members-and-roles.md), and [Upgrades and backups](../studio/admin/upgrade-and-backup.md).
+- Members: start with [Raising requests](../studio/use/raise-a-request.md) and [Sessions](../studio/join/runner-agent.md), then consult [Progress](../studio/use/follow-progress.md), [Answering questions](../studio/use/follow-progress.md), and [Accept a task](../studio/use/accept.md).
+- Project owners: use [Settings](../studio/project/settings.md), [Knowledge base](../studio/project/knowledge-base.md), [Project memory](../studio/project/project-memory.md), and [Progress](../studio/project/settings.md#project-overview), followed by [Checks and review](../studio/use/accept.md) and [Releases](../studio/release/overview.md).
+- Administrators: complete [Installation](../studio/setup/install.md), then manage [Agents](../studio/configure/agents.md), [Runtimes](../studio/configure/runtimes.md), [Skills](../studio/project/skills.md), [Usage](../studio/project/usage.md), [Members and roles](../studio/admin/members-and-roles.md), and [Upgrades and backups](../studio/admin/upgrade-and-backup.md).
 
 Studio's reference section contains statuses, permissions, agent execution rules, commands, and configuration.
 

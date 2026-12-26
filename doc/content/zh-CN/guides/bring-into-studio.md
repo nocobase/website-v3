@@ -13,11 +13,11 @@ metaDescription: 把 itam-lite 接入 NocoBase Studio，让 Agent 团队接着�
 ![Studio 的「我的任务」：等你处理的排在最前面](https://static-docs.nocobase.com/20261028173135810.png)
 
 > [!NOTE] 使用免费的 Studio 社区版即可完成本部分
-> 本机快速试用见[安装并使用 Studio](../getting-started/collaborate-with-studio.md)，为团队部署见[安装概览](../studio/setup/index.md)，关于何时从 Core 切入 Studio 见[最佳上手路径](../getting-started/from-core-to-studio.md)。多角色流程、部署审批和质量管理等进阶能力属于专业版或企业版，见[选择版本](../studio/setup/index.md#选择版本)。
+> 本机快速试用见[安装并使用 Studio](../getting-started/collaborate-with-studio.md)，为团队部署见[安装概览](../studio/setup/install.md)，关于何时从 Core 切入 Studio 见[最佳上手路径](../getting-started/from-core-to-studio.md)。多角色流程、部署审批和质量管理等进阶能力属于专业版或企业版，见[选择版本](../studio/setup/install.md)。
 
 ## 1. 让 Agent 搭建 Studio
 
-按[安装概览](../studio/setup/index.md)将部署与配置交给本地 Coding Agent。已有 itam-lite 仓库，项目关联在下一步完成。需要本人登录或授权时，按 Agent 的提示操作。
+按[安装概览](../studio/setup/install.md)将部署与配置交给本地 Coding Agent。已有 itam-lite 仓库，项目关联在下一步完成。需要本人登录或授权时，按 Agent 的提示操作。
 
 **完成的标志**：可以登录 Studio，运行环境在线，并有可用的 Agent。
 
@@ -41,7 +41,7 @@ metaDescription: 把 itam-lite 接入 NocoBase Studio，让 Agent 团队接着�
 
 ![项目设置里的代码仓库，「检查」一行可以编辑](https://static-docs.nocobase.com/20261030-studio-code-repositories.webp)
 
-可以点「查看提示词」，复制给 Coding agent，它会提交 CI 文件、保存密钥并开一个 PR。详细说明见 [连接 CI](../studio/setup/ci.md)。
+可以点「查看提示词」，复制给 Coding agent，它会提交 CI 文件、保存密钥并开一个 PR。详细说明见 [连接 CI](../studio/configure/checks.md)。
 
 ![配置检查：选好触发方式和应用，把提示词交给自己的 Agent](https://static-docs.nocobase.com/20261030-studio-checks-dialog.webp)
 

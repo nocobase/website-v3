@@ -1,120 +1,180 @@
 ---
-title: Manage runtimes
-description: Manage execution capacity, tool availability, concurrency, and working directories.
+title: Runtimes
+metaDescription: Connect and manage shared or personal Runner hosts, configure 22 coding tools, concurrency and quota limits, Git CLI checks, overload auto-pausing, environment variables, and scheduling rules.
 ---
 
-A runtime provides coding tools, model sign-in, and execution resources. Use a separate container or virtual machine, isolated from Studio. For installation, see [Connect a runtime](../setup/shared-runtimes.md).
+A runtime (Runner host) is the machine where Agents actually run coding tools, use model sign-ins, and execute development, builds, and tests. Studio supports 22 coding tools across both team-managed shared runtimes and personal machines, keeping execution stable with concurrency caps, quota thresholds, and resource overload protection.
 
-![The Runtimes list shows that high CPU usage has paused new work on build-01](https://static-docs.nocobase.com/studio-en-runtimes-20261220-cd700c43ab.webp)
+> [!WARNING]
+> Run every shared or personal Runner inside a virtual machine or isolated environment. Agents run with full permissions on the host—a runtime is not a sandbox.
 
-For runner registration, logs, updates, and removal, see [nocobase-runner commands](../reference/runner.md).
+![The Runtimes list showing build-01 paused for new work due to high CPU load](https://static-docs.nocobase.com/studio-en-runtimes-20261220-cd700c43ab.webp)
 
-## Choose the scope
+For runner CLI usage (registration, logs, updates, and uninstall), see [nocobase-runner commands](../reference/runner.md). For Linux systemd, cgroup, and memory tuning on production hosts, see [Runtime tuning](runtime-tuning.md).
 
-| Scope | Eligible work | Connected by |
-| --- | --- | --- |
-| Shared | Tasks for all members | An administrator |
-| Personal | Work requested on behalf of its owner | The member |
+## Shared vs. personal runtimes
 
-See [Personal runtimes](../join/personal-runtime.md) for member setup. Variables restricted to shared runtimes are not sent to personal runtimes.
+Runtimes have two scopes: **Shared** and **Personal**:
 
-When multiple runners report the same tool and model, the Agent list shows a single entry. Open a task’s run history to see which runner handled each step.
+| Scope | Who can add | Eligible work | Variables and privacy |
+| --- | --- | --- | --- |
+| Shared | Members with runtime management permission | Runs tasks for any member, injecting that requester's variables and secrets | Receives shared variables; ideal for team-managed models and build capacity |
+| Personal | Any signed-in member | Runs only task steps and Runner Agent sessions initiated on behalf of its owner | Variables marked **Shared runtimes only** are never sent to personal runtimes; if someone else wants a step on your task to use your personal runtime, you must confirm |
 
-<span id="runtime-selection"></span>
+Only a runtime's **owner** can edit its name, concurrency limit, enabled tools, local policy, or scope (other users see a notice that only the owner can make changes).
 
-## How Studio selects a runtime
+When multiple runtimes provide the same coding tool and model, **Agents** merges them into one entry. To see which host actually ran a step, open the task's **Run history**.
 
-For the first run, Studio considers runners the development owner can use. They must support the required tool and model and have a free slot.
+## Install and connect a runtime
 
-**Account settings › Agent › Runtime preference** defaults to **Automatic**. If you choose **Personal runtimes first** or **Shared runtimes first**, runners of the other type usually wait an extra second before they can claim the work.
+### Host prerequisites
 
-**How automatic selection scores runners**
-
-Suppose runners A and B can both take a task. Studio multiplies each available resource percentage by its weight and adds the results. A higher score lets a runner claim the work sooner.
-
-| Metric | Weight | A | B |
-| --- | ---: | ---: | ---: |
-| Free slots | 35% | 100% | 50% |
-| Remaining tool quota | 30% | 80% | 40% |
-| Available memory | 15% | 60% | 80% |
-| Free disk space | 10% | 50% | 70% |
-| Idle CPU | 10% | 80% | 90% |
-| **Score** | | **81** | **57.5** |
-
-- **Free slots** uses the lower of the runner’s and the tool’s free slot percentages. If half the runner’s slots are free but only a quarter of the tool’s slots are free, the score uses 25%.
-- **Remaining tool quota** is relative to the configured limit. With a limit of 80% and usage of 60%, the remaining share is `(80 − 60) ÷ 80 = 25%`. Studio uses the lowest share across active quota windows.
-- **Memory and disk** use the percentages of available memory and free space on the disk that holds the workspaces. Idle CPU is 100% minus CPU usage.
-
-Runner A scores `100 × 35% + 80 × 30% + 60 × 15% + 50 × 10% + 80 × 10% = 81`. If a reading is missing or invalid, Studio calculates a weighted average using only the remaining metrics.
-
-With **Automatic**, a runner can first claim a new task `(100 − score) × 10` milliseconds after it enters the queue. A waits 190 milliseconds and B waits 425 milliseconds, so A usually picks it up first.
-
-**When later steps switch runners**
-
-Later steps prefer the same runner so they can reuse the working directory and build cache. A task never runs on two runners at the same time.
-
-| Original runner | What happens to the next step |
+| Requirement | Details |
 | --- | --- |
-| All slots are busy, memory is low, or CPU is overloaded | After the step has queued for 90 seconds, another eligible runner can take over if the original runner still cannot accept it. |
-| Offline, low on disk space, out of quota, or unable to run the required tool or model | Another eligible runner can take over without the 90-second wait. |
+| Hardware | Start dedicated Runner hosts at 16 vCPU, 32 GB RAM, and 200 GB+ disk (300 GB SSD recommended for production), budgeting 4 GB RAM per concurrent session. For a local trial, use concurrency 2 and 8 GB RAM. See [Hardware and capacity planning](../setup/hardware.md). |
+| OS | macOS or Linux (use WSL on Windows). |
+| Base tools | Node.js 24+, Git, and pnpm 11 (`npm install -g pnpm@11`) for NocoBase apps. |
+| Coding tools | Install at least one supported coding tool, sign in under the OS user that runs the background service, and verify it responds normally. |
+| Network and browser | Reachable access to Studio, your Git host, model endpoints, and package registries. Tasks requiring UI verification also need Chromium and its OS dependencies. |
 
-For example, development finishes on runner A, then an execution Agent on B takes over the review. Subsequent changes stay on B even when A becomes available again. If only the Lead Agent temporarily uses B, development still prefers A.
+### Add and install
 
-## Adjust tools and concurrency
+1. Open **Agent Management › Runtimes** and click **Add runtime**.
+2. Choose **Shared** or **Personal** scope and select the coding tools installed on the machine.
+3. Set **Max concurrency** (defaults to 3; start at 1 on a brand-new host and raise it after verifying stability).
+4. Click **Generate install command** and pick the host's operating system.
 
-Open runtime details to change its name, enabled coding tools, and maximum concurrency. Start with one slot when connecting a new runtime. Before increasing concurrency, check the machine’s available RAM against the [recommended RAM per concurrent session](../setup/hardware.md#runner-hardware-and-concurrent-sessions). Also account for project builds and model quotas.
+![Select shared scope, installed coding tools, and maximum concurrency](https://static-docs.nocobase.com/studio-en-runtime-connect-20261111-normal-2x.webp)
 
-Open **System resources** to check CPU usage, load, available memory, and free space on the disk that holds the workspaces. The orange marker on the disk bar shows the minimum free space. Only members with access to the machine can see these readings. Update older runners if they do not report resources.
+Install using either option on the target host:
 
-![System resources shows the CPU load and when the runner will resume taking work](https://static-docs.nocobase.com/studio-en-resources-20261220-c0677c94a7.webp)
+- **Delegate to a local agent**: Copy the install prompt from the dialog and hand it to a coding agent on that machine.
+- **Run manually**: Copy the shell command and run it under the OS user that is signed in to your coding tools.
 
-If a tool needs sign-in, sign in on the machine as the system user running the service, then check again. If it is not installed, check both the installation and the background service's PATH.
+The command downloads `nocobase-runner` and the `nb-studio` CLI from your Studio server, registers the host, and installs the background service. It embeds a short-lived one-time token—regenerate it if it expires, and never paste the full command into docs, screenshots, or public chat.
 
-Select a quota figure to see usage and reset times. If a model is unavailable, expand the latest failure and open the run. After correcting the account or model configuration, the runtime owner can restore the model.
+### Verify the connection
 
-## Set resource thresholds
+Return to **Runtimes** and wait for the host to turn **Online**. Open its details to check each tool's status:
 
-When memory or disk space runs low, or CPU load is too high, the runner stops accepting new tasks and build jobs. Work in progress continues. The runner resumes automatically when resources recover.
+| Tool status | Action |
+| --- | --- |
+| Signed in | Ready to accept work. |
+| Sign-in required | Sign in to that tool on the host as the service user, then click **Recheck**. |
+| Not installed | Install the tool and verify it is on the background service's `PATH`. |
 
-1. In **Runtimes**, open the runner and select **System resources**.
-2. Under **Thresholds for new work**, turn each check on or off. As you edit a threshold, review the recovery conditions shown below it.
-3. Select **Save thresholds**. You need permission to manage the runtime to change these settings.
+Once tools show **Signed in**, go to [Configure the Agent team](agents.md) to enable the corresponding Agents.
 
-For example, set the minimum available memory to 4 GiB and leave the usage limit at 90%. The runner pauses when available memory falls below 4 GiB or usage reaches 90%. The memory alert clears when at least 5 GiB is available and usage is at most 85%.
+![Online shared runtime with Claude Code and Codex signed in](https://static-docs.nocobase.com/studio-en-runtimes-20261220-cd700c43ab.webp)
 
-![Set the minimum available memory to 4 GiB and save the thresholds](https://static-docs.nocobase.com/studio-en-thresholds-20261220-3601cb3acd.webp)
+## Supported coding tools
 
-| Resource | Default pause condition | Recovery condition |
+Studio supports connecting and switching across **22 coding tools** on the same runtime:
+
+- Claude Code, Codex, OpenCode, Pi, Antigravity CLI, DeepSeek Harness
+- GitHub Copilot, Cursor, Qwen Code, Kimi CLI, CodeBuddy Code, Qoder CLI
+- Goose, Auggie, Factory Droid, Kilo Code, Cline, Amp
+- Mistral Vibe, Command Code, Gemini CLI, TRAE CLI
+
+The runtime owner can enable or disable individual tools anytime from the runtime details page. If a tool shows **Model unavailable**, expand the latest failure to inspect the error and run log. Once the account or model issue is fixed, the runtime owner clicks **Restore model**.
+
+> [!TIP] Co-locate tools from two or more providers on the same runtime
+> Avoid dedicating separate machines to separate tools. Installing the coding tools needed for coordination, implementation, and independent cross-review on the same Runner host lets every stage of a task reuse the same repository checkout, dependencies, and build artifacts—saving both wait time and compute. See [Co-locating multiple tools on one runtime](runtime-tuning.md#multi-tool-same-host).
+
+## Concurrency and quota limits
+
+### Concurrency limits
+
+In runtime details, the owner sets the host-wide **Max concurrency** (default 3) and optional **Advanced: per-tool limits**. A per-tool cap prevents one subscription or local tool from consuming all slots even when the host still has spare capacity.
+
+Before raising concurrency, verify available memory against [Hardware and capacity planning](../setup/hardware.md) (4 GB per concurrent session) alongside build overhead and model quotas. For Linux production slot sizing and OS tuning, see [Runtime tuning](runtime-tuning.md).
+
+### Tool quotas and pause thresholds
+
+Click a quota figure in the runtimes list—or open runtime details—to inspect usage and reset times for each coding tool.
+
+Each tool row supports a **Pause threshold (%)**: when usage reaches that percentage, the runner stops claiming new work for that tool without interrupting running steps, and resumes automatically once the quota resets.
+
+## Git platform CLI checks
+
+Runtime details display **Git platform tools** readiness by checking whether the CLI matching each connected Git provider is installed and up to date on the host. If a CLI is missing or outdated, Studio prompts you to install or upgrade it.
+
+Run the matching check command as the runner's OS service user—printing a version confirms the user can invoke it:
+
+| Git platform | Official installation guide | Check command |
 | --- | --- | --- |
-| Memory (on by default only on Linux) | Less than 2 GiB available or at least 90% used | At least 3 GiB available and no more than 85% used |
-| CPU | One-minute load average per core reaches 1.5 and CPU usage reaches 85% | Load per core falls to 1.0 or less, or CPU usage falls to 75% or less |
-| CPU without load averages | CPU usage reaches 90% in two consecutive reports | CPU usage falls to 75% or less |
-| Disk | Free space falls below the runner’s local minimum | Free space reaches the minimum |
+| GitHub | [GitHub CLI](https://cli.github.com/) | `gh --version` |
+| GitLab | [GitLab CLI](https://docs.gitlab.com/cli/) | `glab --version` |
+| Gitea | [Gitea CLI](https://docs.gitea.com/cli/installation/) | `gt --version` |
+| Gitee | [Gitee CLI](https://gitee.com/oschina/gitee-cli) | `gitee --version` |
 
-Set the disk minimum in GiB or as a percentage of capacity. **Restore defaults** resets all three checks and uses the runner’s local `min-free-disk` setting again.
+<span id="resource-overload"></span>
+<span id="set-resource-thresholds"></span>
 
-## Inspect and maintain
+## Overload auto-pausing
 
-On the runtime machine, check status, stop, or start the service. Stopping interrupts active work:
+Open the **System resources** tab in runtime details to view live CPU usage, load average, available memory, and free space on the workspace disk (the orange marker on the disk bar indicates the minimum free reserve). Viewing this tab requires runtime view permission; upgrade older runners if they do not report metrics.
+
+![System resources showing high CPU load and the automatic recovery conditions](https://static-docs.nocobase.com/studio-en-resources-20261220-c0677c94a7.webp)
+
+When memory runs low, CPU saturates, or disk space drops below the reserve, the runner automatically pauses new task and build claims while letting active work finish. It resumes automatically once metrics return to safe levels.
+
+Owners can toggle each check and adjust values under **System resources › Thresholds for new work**, verify the computed recovery conditions shown below, and click **Save thresholds** (**Restore defaults** resets all checks and falls back to the host's local `min-free-disk`):
+
+| Check | Default pause condition | Default recovery condition |
+| --- | --- | --- |
+| Memory overload pause (enabled by default on Linux only) | Available memory < 2 GiB, or memory used ≥ 90% | Available memory ≥ 3.0 GiB and memory used ≤ 85% |
+| CPU overload pause | 1-minute load per core ≥ 1.5 and CPU usage ≥ 85% (or CPU usage ≥ 90% across two consecutive reports when load is unavailable) | Load per core ≤ 1.0, or CPU usage ≤ 75% |
+| Low disk pause | Workspace disk free space falls below minimum (configurable in GiB or %) | Free space rises back above minimum |
+
+![Setting minimum available memory to 4 GiB and confirming recovery conditions before saving](https://static-docs.nocobase.com/studio-en-thresholds-20261220-3601cb3acd.webp)
+
+When a task's original runtime is paused due to overload, the step queues for up to **90 seconds** before Studio routes it to another eligible runtime.
+
+## Environment variables
+
+Under **Local variables** in runtime details, Studio displays variable names only—values stay on the Runner host and are never uploaded to Studio.
+
+To add, remove, or pass through host environment variables on the runner, use `nocobase-runner env set NAME` or `--pass-env NAME`. See [nocobase-runner environment variables](../reference/runner.md#environment-variables) for full syntax and precedence.
+
+## Local policy and maintenance
+
+Runtime details show the runner's active local policy (such as `min-free-disk`) as read-only; update those settings directly via CLI on the host.
+
+### Workspace management
+
+Use the **Workspaces** tab to filter task directories by status. Always confirm any changes you want to keep have been pushed to the remote repository before deleting a workspace manually.
+
+<span id="inspect-and-maintain"></span>
+
+### Day-to-day maintenance and removal
+
+Check service status, start/stop, or update directly on the host (note that `stop` interrupts active runs):
 
 ```bash
 nocobase-runner status
 nocobase-runner stop
 nocobase-runner start
+nocobase-runner update
 ```
 
-If tools work in your terminal but are missing from the service, reinstall the service from that terminal:
+If a coding tool works in your interactive shell but shows **Not installed** in Studio, reinstall the background service from that shell so it captures the right environment and `PATH`:
 
 ```bash
 nocobase-runner service install
 ```
 
-If **Status** shows **Paused**, check the reason beside it. For **Low disk**, compare free space with the minimum in **System resources**.
+When a runtime shows **Paused**, check the reason tag beside its status and inspect **System resources** for memory, CPU, and disk headroom.
 
-Open **Workspaces** and filter by status. Push any changes you want to keep to the remote repository before cleaning up.
+To retire a runtime, revoke its credential in Studio before deleting the runtime entry (historical run records stay intact), then run `nocobase-runner uninstall` on the host to remove the service and binary. Always register replacement hosts with a fresh credential—never copy credentials from another machine.
 
-Runners can update automatically. To update manually, run `nocobase-runner update`.
+<span id="runtime-selection"></span>
 
-## Remove a runtime
+## Scheduling rules
 
-Revoke its credential before deleting it. Run history remains. Run `nocobase-runner uninstall` on the machine to remove its background service and program. Register a replacement machine with a new credential.
+Studio picks a runtime for each step in the following order:
+
+- **Initial assignment**: When a task starts, Studio filters runtimes available to the task's development owner that support the required tool and model and have a free slot.
+- **Personal preference**: Under **Account settings › Agent › Runtime preference**, choose **Automatic**, **Personal runtimes first**, or **Shared runtimes first**. Setting a preference typically makes the non-preferred runtime type wait 1 extra second before claiming work.
+- **Automatic load balancing**: In **Automatic** mode, Studio scores candidate runtimes across free slots, remaining tool quota, available memory, free disk space, and idle CPU, favoring hosts with lighter load and more headroom.
+- **Step affinity**: A task never runs on two runtimes simultaneously. Later steps prefer the original runtime to reuse its working directory and build cache. If the original runtime is full, low on memory, or CPU-overloaded, Studio waits up to **90 seconds** before switching hosts. If the original runtime is offline, low on disk, out of tool quota, or missing the required tool or model, another eligible runtime takes over immediately.

@@ -6,7 +6,7 @@ Yes. NocoBase does not require a single model provider. With Core, you can use c
 
 With Studio, install a supported coding tool in a connected runtime and sign in with the appropriate account. Studio offers agents based on the tool and model combinations reported by that runtime. Availability depends on tool support, account access, and runtime status; entering an arbitrary model name is not enough to make it available.
 
-For initial setup, see [Connect a runtime](../../studio/setup/shared-runtimes.md) and [Configure agents](../../studio/setup/agents.md). To add models or adjust responsibilities in an existing team, see [Agent configuration](../../studio/configure/agents.md).
+For initial setup, see [Connect a runtime](../../studio/configure/runtimes.md) and [Configure agents](../../studio/configure/agents.md). To add models or adjust responsibilities in an existing team, see [Agent configuration](../../studio/configure/agents.md).
 
 ## Can Codex CLI use DeepSeek models?
 

@@ -1,0 +1,103 @@
+<svg class="srm" viewBox="0 0 960 470" width="100%" role="img" aria-label="So sánh giữa việc tách công cụ trên nhiều máy riêng biệt (chuyển tiếp liên máy) và cài đặt công cụ lập trình của nhiều nhà cung cấp trên mỗi máy chủ Runner (vòng lặp bàn giao trên một máy chủ, một không gian làm việc)." xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" style="display:block;max-width:960px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="srm-s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".05"/></filter>
+  <marker id="srm-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a5b58"/></marker>
+  <marker id="srm-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b5b8c"/></marker>
+</defs>
+
+<rect width="960" height="470" rx="14" fill="#f8f9fb" stroke="#e2e6ee"/>
+
+<!-- TOP PANEL: Anti-pattern -->
+<g filter="url(#srm-s)"><rect x="24" y="22" width="912" height="196" rx="12" fill="#fff" stroke="#e5dada" stroke-width="1.2"/></g>
+<path d="M24 34a12 12 0 0 1 12-12h888a12 12 0 0 1 12 12v32H24z" fill="#faf6f6"/>
+<line x1="24" y1="66" x2="936" y2="66" stroke="#ede2e2"/>
+<rect x="42" y="34" width="54" height="22" rx="11" fill="#f2e4e4"/>
+<text x="69" y="49" text-anchor="middle" font-size="11" font-weight="650" fill="#8b3e3c">Tránh</text>
+<text x="108" y="50" font-size="13.5" font-weight="650" fill="#1e293b">Một công cụ mỗi máy (chuyển tiếp liên máy)</text>
+<text x="916" y="49" text-anchor="end" font-size="11" font-weight="500" fill="#7c5655">2–5 phút khởi động lạnh mỗi lần chuyển · Trùng workspace giữa các máy</text>
+
+<!-- Anti-pattern step 1 -->
+<rect x="44" y="82" width="192" height="116" rx="9" fill="#fdfbfb" stroke="#e7dcdc"/>
+<text x="58" y="106" font-size="12" font-weight="650" fill="#1e293b">Máy A · Thiết kế / Review</text>
+<text x="58" y="130" font-size="11" fill="#475569">Checkout + cài thư viện</text>
+<text x="58" y="150" font-size="11" fill="#475569">Đọc repo &amp; lập kế hoạch</text>
+<rect x="58" y="166" width="96" height="20" rx="10" fill="#f4eaea"/>
+<text x="106" y="180" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8b3e3c">Khởi động lạnh #1</text>
+
+<line x1="238" y1="140" x2="266" y2="140" stroke="#9a5b58" stroke-width="1.6" marker-end="url(#srm-ar)"/>
+
+<!-- Anti-pattern step 2 -->
+<rect x="270" y="82" width="192" height="116" rx="9" fill="#fdfbfb" stroke="#e7dcdc"/>
+<text x="284" y="106" font-size="12" font-weight="650" fill="#1e293b">Máy B · Triển khai code</text>
+<text x="284" y="130" font-size="11" fill="#475569">Checkout + cài lại thư viện</text>
+<text x="284" y="150" font-size="11" fill="#475569">Viết code, build &amp; test</text>
+<rect x="284" y="166" width="96" height="20" rx="10" fill="#f4eaea"/>
+<text x="332" y="180" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8b3e3c">Khởi động lạnh #2</text>
+
+<line x1="464" y1="140" x2="492" y2="140" stroke="#9a5b58" stroke-width="1.6" marker-end="url(#srm-ar)"/>
+
+<!-- Anti-pattern step 3 -->
+<rect x="496" y="82" width="192" height="116" rx="9" fill="#fdfbfb" stroke="#e7dcdc"/>
+<text x="510" y="106" font-size="12" font-weight="650" fill="#1e293b">Máy C · Review chéo</text>
+<text x="510" y="130" font-size="11" fill="#475569">Checkout &amp; build lần ba</text>
+<text x="510" y="150" font-size="11" fill="#475569">Chạy test &amp; review PR</text>
+<rect x="510" y="166" width="96" height="20" rx="10" fill="#f4eaea"/>
+<text x="558" y="180" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8b3e3c">Khởi động lạnh #3</text>
+
+<line x1="690" y1="140" x2="718" y2="140" stroke="#9a5b58" stroke-width="1.6" marker-end="url(#srm-ar)"/>
+
+<!-- Anti-pattern step 4 -->
+<rect x="722" y="82" width="194" height="116" rx="9" fill="#fdfbfb" stroke="#e7dcdc"/>
+<text x="736" y="106" font-size="12" font-weight="650" fill="#1e293b">Quay lại Máy B · Sửa lỗi</text>
+<text x="736" y="130" font-size="11" fill="#475569">Đồng bộ branch &amp; build lại</text>
+<text x="736" y="150" font-size="11" fill="#475569">Sửa lỗi &amp; lại chuyển máy</text>
+<rect x="736" y="166" width="108" height="20" rx="10" fill="#f4eaea"/>
+<text x="790" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#8b3e3c">Tốn thêm token</text>
+
+<!-- BOTTOM PANEL: Best Practice -->
+<g filter="url(#srm-s)"><rect x="24" y="236" width="912" height="212" rx="12" fill="#fff" stroke="#d5deec" stroke-width="1.2"/></g>
+<path d="M24 248a12 12 0 0 1 12-12h888a12 12 0 0 1 12 12v32H24z" fill="#f3f6fb"/>
+<line x1="24" y1="280" x2="936" y2="280" stroke="#dfe6f1"/>
+<rect x="42" y="248" width="96" height="22" rx="11" fill="#e5edf7"/>
+<text x="90" y="263" text-anchor="middle" font-size="11" font-weight="650" fill="#2b4c7e">Khuyến nghị</text>
+<text x="150" y="264" font-size="13.5" font-weight="650" fill="#1e293b">Nhiều công cụ trên mỗi Runner (một workspace xuyên suốt)</text>
+<text x="916" y="263" text-anchor="end" font-size="11" font-weight="500" fill="#4a607a">Không đổi máy · 1 workspace · Chi phí thấp hơn</text>
+
+<!-- Shared single workspace container -->
+<rect x="44" y="294" width="872" height="136" rx="10" fill="#f8f9fb" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="64" y="319" font-size="12" font-weight="650" fill="#1e293b">Cùng Runner · Cùng Workspace</text>
+<rect x="304" y="304" width="268" height="21" rx="10.5" fill="#eef4f2"/>
+<text x="438" y="318.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#355d53">Dùng chung .pnpm-store · Tái dùng deps &amp; build</text>
+<rect x="692" y="304" width="204" height="21" rx="10.5" fill="#edf2f9"/>
+<text x="794" y="318.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2b4c7e">Mọi công cụ quy trình trên 1 máy</text>
+
+<!-- Step 1 -->
+<rect x="64" y="336" width="188" height="78" rx="9" fill="#fff" stroke="#dce2ec" stroke-width="1.2"/>
+<text x="158" y="360" text-anchor="middle" font-size="12" font-weight="650" fill="#1e293b">Điều phối &amp; Thiết kế</text>
+<text x="158" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Agent điều phối giao việc</text>
+<text x="158" y="398" text-anchor="middle" font-size="10.5" fill="#475569">Model suy luận lập phương án</text>
+
+<line x1="254" y1="375" x2="274" y2="375" stroke="#3b5b8c" stroke-width="1.6" marker-end="url(#srm-ag)"/>
+
+<!-- Step 2 -->
+<rect x="278" y="336" width="188" height="78" rx="9" fill="#fff" stroke="#dce2ec" stroke-width="1.2"/>
+<text x="372" y="360" text-anchor="middle" font-size="12" font-weight="650" fill="#1e293b">Phát triển &amp; Kiểm thử</text>
+<text x="372" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Coding agent chính triển khai</text>
+<text x="372" y="398" text-anchor="middle" font-size="10.5" fill="#475569">Cài một lần · Giữ build cache</text>
+
+<line x1="468" y1="375" x2="488" y2="375" stroke="#3b5b8c" stroke-width="1.6" marker-end="url(#srm-ag)"/>
+
+<!-- Step 3 -->
+<rect x="492" y="336" width="188" height="78" rx="9" fill="#fff" stroke="#dce2ec" stroke-width="1.2"/>
+<text x="586" y="360" text-anchor="middle" font-size="12" font-weight="650" fill="#1e293b">Review chéo model</text>
+<text x="586" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Model thứ hai review tại chỗ</text>
+<text x="586" y="398" text-anchor="middle" font-size="10.5" fill="#2b4c7e" font-weight="600">Không tự review code mình</text>
+
+<line x1="682" y1="375" x2="702" y2="375" stroke="#3b5b8c" stroke-width="1.6" marker-end="url(#srm-ag)"/>
+
+<!-- Step 4 -->
+<rect x="706" y="336" width="190" height="78" rx="9" fill="#fff" stroke="#dce2ec" stroke-width="1.2"/>
+<text x="801" y="360" text-anchor="middle" font-size="12" font-weight="650" fill="#1e293b">Sửa nhanh &amp; Bàn giao</text>
+<text x="801" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Tiếp tục phiên sẵn có để sửa</text>
+<text x="801" y="398" text-anchor="middle" font-size="10.5" fill="#475569">Kiểm chứng &amp; dọn dẹp 1 lần</text>
+</svg>

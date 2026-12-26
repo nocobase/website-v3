@@ -1,0 +1,223 @@
+{
+  "pages": [
+    {
+      "type": "page",
+      "path": "index",
+      "title": "NocoBase là gì"
+    },
+    {
+      "type": "group",
+      "title": "Bắt đầu nhanh",
+      "pages": [
+        {
+          "type": "page",
+          "path": "start/create-and-start"
+        },
+        {
+          "type": "page",
+          "path": "start/app-interface"
+        },
+        {
+          "type": "page",
+          "path": "start/first-feature"
+        },
+        {
+          "type": "page",
+          "path": "agent/ask-coding-agent"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Xây dựng cùng AI",
+      "pages": [
+        {
+          "type": "page",
+          "path": "agent/workflow"
+        },
+        {
+          "type": "page",
+          "path": "agent/built-in-capabilities"
+        },
+        {
+          "type": "page",
+          "path": "foundation/plugins"
+        },
+        {
+          "type": "page",
+          "path": "agent/prompts"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Danh tính & phân quyền",
+      "pages": [
+        {
+          "type": "page",
+          "path": "foundation/users"
+        },
+        {
+          "type": "page",
+          "path": "foundation/organization"
+        },
+        {
+          "type": "page",
+          "path": "foundation/roles-and-permissions"
+        },
+        {
+          "type": "page",
+          "path": "foundation/authentication"
+        },
+        {
+          "type": "page",
+          "path": "foundation/api-keys"
+        },
+        {
+          "type": "page",
+          "path": "foundation/audit-logs"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Quy trình & cộng tác",
+      "pages": [
+        {
+          "type": "folder",
+          "path": "foundation/approvals"
+        },
+        {
+          "type": "page",
+          "path": "foundation/lifecycles"
+        },
+        {
+          "type": "page",
+          "path": "foundation/notifications"
+        },
+        {
+          "type": "page",
+          "path": "foundation/mail"
+        },
+        {
+          "type": "page",
+          "path": "foundation/schedules"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Dữ liệu & tệp tin",
+      "pages": [
+        {
+          "type": "page",
+          "path": "foundation/database"
+        },
+        {
+          "type": "page",
+          "path": "foundation/file-storage"
+        },
+        {
+          "type": "page",
+          "path": "foundation/template-print"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "AI",
+      "pages": [
+        {
+          "type": "page",
+          "path": "foundation/business-agents"
+        },
+        {
+          "type": "page",
+          "path": "foundation/models"
+        },
+        {
+          "type": "page",
+          "path": "foundation/runtimes"
+        },
+        {
+          "type": "page",
+          "path": "foundation/skills"
+        },
+        {
+          "type": "page",
+          "path": "foundation/knowledge"
+        },
+        {
+          "type": "page",
+          "path": "foundation/usage"
+        },
+        {
+          "type": "page",
+          "path": "foundation/cli-and-mcp"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Giao diện",
+      "pages": [
+        {
+          "type": "page",
+          "path": "foundation/pages-and-menus"
+        },
+        {
+          "type": "page",
+          "path": "foundation/ui-components"
+        },
+        {
+          "type": "page",
+          "path": "foundation/appearance"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Triển khai & vận hành",
+      "pages": [
+        {
+          "type": "page",
+          "path": "operations/configuration"
+        },
+        {
+          "type": "folder",
+          "path": "operations/deployment"
+        },
+        {
+          "type": "page",
+          "path": "operations/upgrade"
+        },
+        {
+          "type": "folder",
+          "path": "operations/cluster"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Nền tảng",
+      "pages": [
+        {
+          "type": "page",
+          "path": "platform/overview"
+        },
+        {
+          "type": "page",
+          "path": "platform/multi-portal"
+        },
+        {
+          "type": "page",
+          "path": "platform/multi-app"
+        },
+        {
+          "type": "folder",
+          "path": "platform/multi-tenant"
+        }
+      ]
+    }
+  ]
+}

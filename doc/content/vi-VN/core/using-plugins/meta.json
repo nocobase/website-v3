@@ -1,0 +1,77 @@
+{
+  "title": "Built-in capabilities & plugins",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview"
+    },
+    {
+      "type": "page",
+      "path": "../developing-apps/manage-plugins"
+    },
+    {
+      "type": "folder",
+      "path": "authentication"
+    },
+    {
+      "type": "folder",
+      "path": "authorization"
+    },
+    {
+      "type": "folder",
+      "path": "departments"
+    },
+    {
+      "type": "page",
+      "path": "data-and-files/database-explorer"
+    },
+    {
+      "type": "page",
+      "path": "data-and-files/file-management"
+    },
+    {
+      "type": "folder",
+      "path": "notifications"
+    },
+    {
+      "type": "page",
+      "path": "notifications/mail"
+    },
+    {
+      "type": "page",
+      "path": "agents-and-knowledge/agents"
+    },
+    {
+      "type": "page",
+      "path": "agents-and-knowledge/knowledge"
+    },
+    {
+      "type": "folder",
+      "path": "approvals"
+    },
+    {
+      "type": "page",
+      "path": "collaboration/lifecycle-coordination"
+    },
+    {
+      "type": "page",
+      "path": "automation/scheduler"
+    },
+    {
+      "type": "page",
+      "path": "automation/template-print"
+    },
+    {
+      "type": "page",
+      "path": "application-support/i18n"
+    },
+    {
+      "type": "page",
+      "path": "application-support/audit-logs"
+    },
+    {
+      "type": "page",
+      "path": "application-support/foundation"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Triển khai cụm",
+  "minimumEdition": "enterprise",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview",
+      "title": "Tổng quan"
+    },
+    {
+      "type": "page",
+      "path": "pm2-and-docker"
+    },
+    {
+      "type": "page",
+      "path": "kubernetes"
+    }
+  ]
+}

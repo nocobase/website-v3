@@ -80,8 +80,8 @@ The tutorial's code is in [nocobase/docs-examples-v3](https://github.com/nocobas
 ### Best practices
 
 - [Refine requests and work day to day in Studio](best-practices.md): practical habits for clarifying requests, asking project questions, and gathering clear requirements from other teams.
-- [Operate Studio with a local agent](operate-studio-with-local-agent.md): connect your workstation to Studio and every runtime host so a local coding agent can onboard machines, inspect logs, and fix issues.
-- [Tune Studio runtimes for multi-agent work](optimize-studio-runtimes.md): OS and systemd tuning plus single-host multi-agent co-location for high throughput, lower resource usage, and fewer wasted tokens.
+- [Operate Studio with a local agent](../studio/admin/local-agent-ops.md): connect your workstation to Studio and every runtime host so a local coding agent can onboard machines, inspect logs, and fix issues.
+- [Tune Studio runtimes for multi-agent work](../studio/configure/runtime-tuning.md): OS and systemd tuning plus single-host multi-agent co-location for high throughput, lower resource usage, and fewer wasted tokens.
 
 ### Appendix
 

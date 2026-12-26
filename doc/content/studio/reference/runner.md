@@ -1,78 +1,93 @@
 ---
-title: nocobase-runner commands
-description: Register and maintain runners, inspect logs, and manage tools, variables, updates, and working directories.
+title: nocobase-runner CLI reference
+metaDescription: Install and manage the nocobase-runner background service, inspect tools and models, configure environment variables and disk policies, view logs, and upgrade or uninstall runners.
 ---
 
-`nocobase-runner` receives work from Studio and runs coding tools in a runtime. Use [nb-studio](cli.md) to manage projects and tasks; use these commands to maintain the runner.
+`nocobase-runner` is the daemon running on each runtime machine. It receives tasks and sessions dispatched by Studio, invokes local coding tools, and streams status updates and logs back to the server. Use [nb-studio](cli.md) to manage projects and tasks; use `nocobase-runner` to maintain the runner itself.
 
-Run commands on the runner machine as the system user that runs its service. Use `nocobase-runner --help`, or append `--help` to a command, to check your version's options. Most commands support `--json` for structured output; streaming commands such as `logs` do not.
+Always run commands on the runner machine as the **same system user that runs the runner service**. Every command except streaming log commands supports `--json` for structured output, and you can inspect all flags via `nocobase-runner <subcommand> --help`.
 
-## Install and register
+## Installation and service management
 
-For a first installation, generate the install command in **Agent management › Runtimes**. See [Connect a runtime](../setup/shared-runtimes.md). We recommend a separate container or virtual machine. Coding tools run with the runner user's permissions.
+### Registration and connecting multiple Studios
 
-To connect an existing runner to another Studio, or reconnect after revocation, use a new one-time credential:
+For initial setup, open **Agent management › Runtimes** in Studio and click **Add runtime** to generate the one-line install command. See [Runtimes](../configure/runtimes.md). A dedicated team runner should provide at least **16 vCPU / 32 GB RAM / 200 GB+ disk** (local trials can start at **concurrency 2 / 8 GB RAM**; see [Hardware and capacity planning](../setup/hardware.md)) and run inside an isolated VM or container, since the runner executes coding tools with the current system user's permissions.
+
+To connect an existing runner to another Studio instance, or reconnect after revoking a credential, register with a fresh one-time token:
 
 ```bash
 nocobase-runner register --server https://studio.example.com/main --token '<registration-token>'
 ```
 
-| Option | Purpose |
+| Flag | Description |
 | --- | --- |
-| `--server` | Studio URL, including its application path, such as `/main` |
-| `--token` | One-time credential from **Add runtime** |
-| `--name` | Runner name; defaults to the hostname |
-| `--force` | Replace an active registration with the same Studio; not needed for a revoked registration |
+| `--server` | Studio URL including its application path (typically `/main`) |
+| `--token` | One-time registration token from **Add runtime** in Studio |
+| `--name` | Display name for the runner (defaults to the machine's hostname) |
+| `--force` | Replace an active registration for the same Studio (not required for a revoked registration) |
 
-Start the runner after registration. If it is already running, stop and start it to load the new connection. One runner can connect to several Studios. Configure concurrency and tool limits in each Studio's runtime settings.
+A single runner can register with multiple Studio instances simultaneously; concurrency limits and tool allowlists are configured independently in each Studio's Runtimes page. If the runner is already active, stop and start it after adding a registration so it picks up the new connection.
 
-## Start, stop, and check status
+### Starting, stopping, and background services
+
+Manual lifecycle commands:
 
 ```bash
-nocobase-runner start
-nocobase-runner status
-nocobase-runner stop
+nocobase-runner start               # Start in the background (pass --foreground to run in the current terminal)
+nocobase-runner status              # Show process state, connected Studios, concurrency settings, and active runs
+nocobase-runner stop --timeout 60   # Stop gracefully (default timeout: 30s) and report back to Studio for rescheduling
 ```
 
-`start` runs in the background by default; `start --foreground` runs in the current terminal. `status` shows connected Studios, the process, runs, and each connection's concurrency settings. Confirm that the runtime appears **Online** in Studio.
+For production machines, install the runner as a system user service (`launchd` on macOS, `systemd` user service on Linux; on Windows, run the Linux commands inside WSL Ubuntu):
 
-`stop` interrupts active work and reports it to Studio for subsequent scheduling. It waits up to 30 seconds by default. Use `stop --timeout 60` to allow more time.
+```bash
+nocobase-runner service install --dry-run   # Preview what service install will configure
+nocobase-runner service install             # Install and start the background user service
+nocobase-runner service uninstall           # Stop and remove the service definition (keeps the binary and data)
+```
 
-## View logs
+Pass `--label` to customize the service name. Installing the service captures the current shell's `PATH`, proxy settings, CA certificates, and any `--pass-env` variables. Whenever your terminal `PATH` or proxy changes—or if coding tools work in your shell but cannot be found by the background service—rerun `nocobase-runner service install` from a working terminal to refresh it.
+
+## Tool detection and status
+
+The runner does not install or sign in to coding tools such as Claude Code or Codex for you. When troubleshooting missing tools or models, check the following as the service's system user:
+
+1. Run `nocobase-runner status` and confirm the target Studio connection is online, along with detected tools and concurrency quotas.
+2. Verify that the coding tools and required Git platform CLIs (`gh`, `glab`, `gt`, `gitee`) are executable in the user's `PATH` and signed in.
+3. If you updated tool paths or proxy settings, rerun `nocobase-runner service install` and recheck status.
+
+### Switch between bundled and system Node.js/pnpm
+
+By default, the runner provides its own bundled Node.js and pnpm to Agents. To use the versions installed on the machine's `PATH` instead:
+
+```bash
+nocobase-runner config set agent-tools system   # Use Node.js / pnpm from the host PATH
+nocobase-runner config set agent-tools runner   # Restore the runner's bundled versions
+```
+
+Changes take effect for new tasks started afterward.
+
+### Adjust reported model lists
+
+Available models are normally auto-detected from each coding tool. To manually add or remove models reported to Studio (using `codex` as an example—substitute your tool name as needed):
 
 | Command | Purpose |
 | --- | --- |
-| `nocobase-runner logs` | Show the last 100 lines of the runner log |
-| `nocobase-runner logs --lines 200` | Choose the number of lines |
-| `nocobase-runner logs --follow` | Follow new log entries |
-| `nocobase-runner logs --run '<run-id>'` | Show one run's log; get its ID from `status` |
+| `nocobase-runner config models codex show` | Inspect manual overrides and the built-in fallback list |
+| `nocobase-runner config models codex add '<model-id>'` | Add a model ID to the reported list |
+| `nocobase-runner config models codex remove '<model-id>'` | Remove a model from the reported list |
+| `nocobase-runner config models codex reset` | Clear all manual overrides for this tool |
 
-The default runner log is `~/.nocobase-runner/logs/runner.log`.
+Updates sync to Studio on the next heartbeat. Manually adding a model only changes the advertised list; the coding tool account must still have access to that model.
 
-## Configure tools and models
+<span id="env-and-policy"></span>
+<span id="environment-variables"></span>
 
-The runner provides its own Node.js and pnpm to Agents by default. To use the versions on the machine's PATH instead:
+## Environment variables and policies
 
-```bash
-nocobase-runner config set agent-tools system
-```
+### Configure runner-local task variables
 
-Use `config set agent-tools runner` to restore the default. Changes apply to new work. This setting does not install or sign in to coding tools such as Claude Code or Codex.
-
-Models are normally detected through the coding tools. To adjust the reported list, replace `codex` and the model ID below with your tool and model:
-
-| Command | Purpose |
-| --- | --- |
-| `nocobase-runner config models codex show` | Show manual overrides and the built-in fallback list |
-| `nocobase-runner config models codex add '<model-id>'` | Include an additional model |
-| `nocobase-runner config models codex remove '<model-id>'` | Stop reporting a model |
-| `nocobase-runner config models codex reset` | Clear this tool's manual overrides |
-
-Changes are reported on the next heartbeat. Adding a model only changes the list; the coding account must still have access to that model.
-
-## Environment variables
-
-Store a variable on the runner for work that requests it:
+Store sensitive or machine-specific variables locally on the runner for tasks that request them. Values never leave the runner—Studio receives only variable names, and `env list` hides plaintext values:
 
 ```bash
 nocobase-runner env set API_BASE_URL https://api.example.com --server https://studio.example.com/main
@@ -80,86 +95,93 @@ nocobase-runner env list --server https://studio.example.com/main
 nocobase-runner env unset API_BASE_URL --server https://studio.example.com/main
 ```
 
-Without `--server`, the command applies to all registrations. Values stay on the machine; Studio receives only their names. `env list` also hides values. New or changed values take effect on the next heartbeat and subsequent runs.
-
-Pass sensitive values through standard input. For example, if your credential manager has supplied `SERVICE_API_KEY` to the current shell:
+Omitting `--server` applies the change across all registered Studio connections on the machine. Pass secrets via standard input to keep them out of shell history:
 
 ```bash
 printf '%s' "$SERVICE_API_KEY" | nocobase-runner env set SERVICE_API_KEY --server https://studio.example.com/main
 ```
 
-To pass an existing shell variable, add `--pass-env NAME` to `start` or `service install`. Repeat the option for multiple variables.
+To forward existing shell variables to the runner process, repeat `--pass-env NAME` on `start` or `service install`.
 
-| Runner environment variable | Purpose |
+### Runner directory environment variables
+
+| Environment variable | Description |
 | --- | --- |
-| `NOCOBASE_RUNNER_HOME` | State, registrations, caches, and logs; defaults to `~/.nocobase-runner` |
-| `NOCOBASE_RUNNER_WORK_ROOT` | Agent working directories; defaults to `~/.nocobase-runner-work`, or the custom HOME path plus `-work` |
+| `NOCOBASE_RUNNER_HOME` | Directory for runner state, registrations, caches, and logs (defaults to `~/.nocobase-runner`) |
+| `NOCOBASE_RUNNER_WORK_ROOT` | Root directory for Agent checkouts and workspaces (defaults to `~/.nocobase-runner-work`, or `<HOME>-work` when `NOCOBASE_RUNNER_HOME` is customized) |
 
-The state and work directories must not overlap. Use the same directory settings for service installation and later maintenance commands.
+The state and work directories must not overlap. Keep the same directory environment variables across `service install` and all subsequent maintenance commands.
 
-## Background service
+### Disk thresholds and automatic artifact cleanup
 
-```bash
-nocobase-runner service install --dry-run
-nocobase-runner service install
-nocobase-runner service uninstall
-```
+Configure local disk protection and regenerable dependency cleanup via `nocobase-runner config set <key> <value>` (changes apply immediately without restarting):
 
-`service install` installs and starts a user service: launchd on macOS or systemd on Linux. `--dry-run` previews the actions. Use `--label` for a custom service name. On Windows, run the Linux commands in WSL.
-
-The service captures the current shell's PATH, proxy, CA, and `--pass-env` variable values at installation. If tools work in your terminal but not in the service, or those variables change, run `service install` again from the correct terminal.
-
-`service uninstall` stops and removes the service definition. It keeps the runner program and data.
-
-## Update and clean up
-
-```bash
-nocobase-runner update --check
-nocobase-runner update
-```
-
-Updates use the version provided by a connected Studio and restart the runner, which can interrupt active work. When connected to several Studios, select the source with `--server`. Runners installed by the install script enable automatic updates by default. Use `update --auto off` to disable them or `update --auto on` to enable them, then restart the runner.
-
-Inspect working directories and the cleanup plan before applying it:
-
-```bash
-nocobase-runner gc
-nocobase-runner gc --ended --apply
-```
-
-`gc` only previews by default. `--apply` deletes directories. Filter with `--ended` for work Studio considers complete, `--older-than 14d` for idle time, or `--subject '<task-key>'` for a task. Combined filters must all match.
-
-> [!WARNING] Cleanup deletes working directories
-> Directories for completed work are deleted even if they contain uncommitted files or unpushed commits. Other directories with unpushed work require `--force`. Directories in use are never removed. Review the preview and push any changes you need to keep before applying cleanup.
-
-Adjust automatic cleanup with `nocobase-runner config set <key> <value>`:
-
-| Setting | Default | Purpose |
+| Setting | Default | Description |
 | --- | --- | --- |
-| `min-free-disk` | `5G` | Free disk space to retain: a size such as `20G`, a percentage such as `10%`, or `off`. New work pauses if space remains low after cleanup |
-| `artifact-ttl` | `24h` | How long a working directory stays idle before regenerable files are removed; accepts `30m`, `2d`, or `off` |
-| `artifact-patterns` | `node_modules,.next,.turbo` | Comma-separated directory names to remove; `default` restores the defaults |
+| `min-free-disk` | `5G` | Minimum free disk space to maintain (accepts sizes like `20G`, percentages like `10%`, or `off`). New tasks pause if space remains below threshold after cleanup |
+| `artifact-ttl` | `24h` | How long a workspace stays idle before regenerable dependencies and build directories are cleaned (accepts `30m`, `2d`, or `off`) |
+| `artifact-patterns` | `node_modules,.next,.turbo` | Comma-separated directory names to clean on schedule; set to `default` to restore defaults |
 
-If you [set a disk threshold in Studio](../configure/runtimes.md#set-resource-thresholds), it takes precedence over the runner’s local `min-free-disk` setting. Select **Restore defaults** to use the local setting again.
+When a disk threshold is configured for the runtime in Studio's UI (see [Runtime tuning](../configure/runtime-tuning.md)), Studio's setting takes precedence over local `min-free-disk`. Clicking **Restore defaults** in Studio re-enables the local setting.
 
-Artifact cleanup keeps the code checkout and removes only matching directories. These disk and cleanup settings do not require a restart.
+## Logs and disk cleanup
 
-## Unregister and uninstall
+### Inspect local runner logs
 
-To disconnect one Studio:
+The main runner log defaults to `~/.nocobase-runner/logs/runner.log`. Inspect it in real time with:
+
+| Command | Purpose |
+| --- | --- |
+| `nocobase-runner logs` | Show the last 100 lines of the runner log |
+| `nocobase-runner logs --lines 200` | Show a custom number of lines |
+| `nocobase-runner logs --follow` | Stream new log entries live |
+| `nocobase-runner logs --run '<run-id>'` | View the full log for a single run (find `<run-id>` via `status`) |
+
+When correlating runner activity with Studio server logs, export an automatically redacted diagnostic bundle from Studio instead; see [Diagnostic logs](../admin/logs.md).
+
+### Manually clean up old workspaces
+
+When disk space runs low or you want to reclaim old working directories, always preview before deleting:
+
+```bash
+nocobase-runner gc                    # Preview all workspaces and cleanup candidates
+nocobase-runner gc --ended --apply    # Delete workspaces for work Studio marks as completed
+```
+
+Additional filters include `--older-than 14d` (by idle age) and `--subject '<task-key>'` (by task key). When multiple filters are combined, all conditions must match.
+
+> [!WARNING] Manual cleanup permanently deletes workspaces
+> Workspaces for completed work are deleted even if they contain uncommitted files or unpushed commits. Other workspaces with unpushed changes require `--force`. Active workspaces currently in use are never deleted. Review the preview output and push any changes you want to keep before running `--apply`.
+
+## Upgrade and uninstall
+
+### Upgrade the runner
+
+Runners installed via the setup script enable automatic updates by default and upgrade to match the connected Studio server between tasks:
+
+```bash
+nocobase-runner update --check        # Check whether Studio offers a newer version
+nocobase-runner update                # Update and restart immediately (pass --server if connected to multiple Studios)
+nocobase-runner update --auto off     # Disable automatic updates (--auto on to re-enable; takes effect after restart)
+```
+
+Running `update` manually restarts the runner daemon and may interrupt active tasks; run it during an idle window when possible.
+
+### Unregister and uninstall
+
+To disconnect from a single Studio instance:
 
 ```bash
 nocobase-runner stop
 nocobase-runner unregister --server https://studio.example.com/main
 ```
 
-`unregister` removes the local connection record and credential, not the runtime in Studio. If other connections remain, run `start` to resume work. Revoke the credential and delete the unused runtime in Studio.
+`unregister` removes only local credentials and does not delete the runtime record in Studio—revoke and delete the unused runtime in Studio as well. If the runner still serves other Studio instances, run `nocobase-runner start` to resume.
 
-Preview removal before uninstalling the runner:
+Before uninstalling the runner completely, preview the cleanup scope with `--dry-run`:
 
 ```bash
 nocobase-runner uninstall --dry-run
-nocobase-runner uninstall
+nocobase-runner uninstall             # Stop the service and remove the binary, keeping registrations, logs, and workspaces
+nocobase-runner uninstall --purge     # Also remove config, caches, logs, and all Agent workspaces
 ```
-
-`uninstall` stops the runner and removes the service and the program installed by the install script. It keeps registrations, caches, logs, and working directories. Add `--purge` to remove that data and Agent working directories too. Preview the full scope with `uninstall --purge --dry-run`.

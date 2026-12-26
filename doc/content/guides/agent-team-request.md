@@ -5,7 +5,7 @@ metaDescription: Use the device stocktake request to walk an issue through its w
 
 The asset manager has a new request: devices are counted once a quarter, and today that means exporting a spreadsheet and ticking items off by hand, which makes it easy to miss some. This page hands the request to the agent team and follows it from raising it to merging it.
 
-In Studio, a request is an issue. Only two statuses need a person to decide, Blocked (you answer) and In review (you accept). The lead agent moves it through the rest. For what each status means, see [Issue statuses and permissions](../studio/reference/statuses-and-permissions.md).
+In Studio, a request is an issue. Only two statuses need a person to decide, Blocked (you answer) and In review (you accept). The lead agent moves it through the rest. For what each status means, see [Issue statuses and permissions](../studio/admin/members-and-roles.md).
 
 ![The issue board: one column per status](https://static-docs.nocobase.com/20261028201236304.png)
 
@@ -49,13 +49,13 @@ Open the issue and click **Reply**:
 Don't update the register automatically. When the stocktake ends, list the discrepancies, and the asset manager confirms them one by one. Only confirmed ones update the register.
 ```
 
-See [Answer the agents' questions](../studio/use/answer.md).
+See [Answer the agents' questions](../studio/use/follow-progress.md).
 
 **Done when**: the issue is back In progress.
 
 ## 4. Checks and review
 
-Once the PR is open, CI runs first, then an agent from another vendor reviews it. The developing agent fixes any problems and the PR is reviewed again. Only when everything passes does it come to you. See [Checks and review](../studio/project/checks-and-review.md).
+Once the PR is open, CI runs first, then an agent from another vendor reviews it. The developing agent fixes any problems and the PR is reviewed again. Only when everything passes does it come to you. See [Checks and review](../studio/use/accept.md).
 
 ## 5. Accept and merge
 

@@ -77,7 +77,7 @@ MVP が動くようになったら、テスト環境やプレビュー環境へ�
 
 Core から Studio への切り替えに、コードの書き直しや構造変更は不要です。Studio が扱うのは Core で作成した同じ Git リポジトリであり、プロジェクト構成、Skill、動作の仕組みは完全に一致しています。
 
-Studio を用意したら（ローカルでの試用は[Studio をインストールして使う](collaborate-with-studio.md)、チーム向け構築は[インストールの概要](../studio/setup/index.md)を参照）、新規プロジェクト作成時に既存リポジトリを初期化なしでひも付けるだけで、そのまま開発を引き継げます（手順は[プロジェクトを Studio に取り込む](../guides/bring-into-studio.md)を参照）。
+Studio を用意したら（ローカルでの試用は[Studio をインストールして使う](collaborate-with-studio.md)、チーム向け構築は[インストールの概要](../studio/setup/install.md)を参照）、新規プロジェクト作成時に既存リポジトリを初期化なしでひも付けるだけで、そのまま開発を引き継げます（手順は[プロジェクトを Studio に取り込む](../guides/bring-into-studio.md)を参照）。
 
 ## フェーズ 2：Studio で並行改善し継続的に育てる
 

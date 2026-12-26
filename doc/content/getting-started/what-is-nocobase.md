@@ -67,7 +67,7 @@ From the moment you initialize a new app, 30+ building blocks are ready out of t
 
 It brings Claude Code, Codex, OpenCode, and other coding tools on personal computers and team servers into one 24/7 agent team. A coordinator agent assigns design, development, testing, and review across multiple projects based on each agent's strengths. People can submit requests, answer questions, inspect acceptance reports and live test environments, and make decisions on desktop or mobile, while seeing progress and spend across every project at a glance.
 
-Studio Community Edition is free to use and includes two built-in workflows (simple workflow and standard workflow) along with foundational collaboration features. When your team needs multi-role and custom workflows, deployment approvals, or quality management, upgrade to Professional or Enterprise. See [Choose an edition](../studio/setup/index.md#choose-an-edition).
+Studio Community Edition is free to use and includes two built-in workflows (simple workflow and standard workflow) along with foundational collaboration features. When your team needs multi-role and custom workflows, deployment approvals, or quality management, upgrade to Professional or Enterprise. See [Choose an edition](../studio/setup/install.md).
 
 ## What changes and how teams work
 

@@ -1,20 +1,22 @@
 ---
-title: Upgrades and backups
-description: Back up and restore Studio, then update the server, runners, and CLI.
+title: Upgrade and backup
+metaDescription: Back up Studio databases, configuration, encryption keys, and storage files, upgrade the server, runners, and CLI safely, and verify consistent rollbacks.
 ---
 
-## Back up
+Consistent backups and disciplined upgrades let you adopt new Studio capabilities and security fixes while ensuring tasks, encrypted credentials, and build artifacts remain fully recoverable. Always take a consistent backup before upgrading.
 
-Keep the database, configuration, encryption keys, and files together. These examples use Compose and PostgreSQL from the [Deployment guide](../setup/install.md).
+## Backup strategy
 
-| Content | What to preserve |
-| --- | --- |
-| Database | PostgreSQL dump or managed database backup |
-| Configuration | `config.yml`, the Compose file, and any other configuration files in use |
-| Keys | `secrets.keys` from `config.yml` and the push private key |
-| Files | `storage` and object-storage files, skills, and artifacts |
+A complete backup must cover four components together—none can be omitted:
 
-Run from the deployment directory:
+| Component | Scope | Notes |
+| --- | --- | --- |
+| Database | PostgreSQL dump or managed database snapshot | Stores projects, tasks, permissions, run history, and metadata |
+| Configuration | `config.yml`, Compose files, and reverse proxy configs | Restores runtime settings and integration entry points |
+| Encryption keys | `secrets.keys` and `push.privateKey` from `config.yml` | Losing these keys prevents decrypting stored credentials and invalidates push subscriptions |
+| Files and artifacts | Local `storage` directory, or S3 / OSS attachments, skills, and artifacts | Back up business application databases separately using your application backup plan |
+
+Using the Docker Compose and PostgreSQL setup from [Deploy Studio](../setup/install.md) as an example, run a logical database dump from your deployment directory:
 
 ```bash
 mkdir -p backup
@@ -23,31 +25,15 @@ docker compose exec -T postgres pg_dump -U studio -Fc studio > "$BACKUP_FILE"
 printf '%s\n' "$BACKUP_FILE"
 ```
 
-Adjust the database user and name to your configuration. Pause writes during backup or use a snapshot method that keeps database and files consistent. Back up business application databases separately.
-
-## Restore
-
-1. Stop Studio and preserve a copy of its current data.
-2. Restore configuration, keys, files, and database from the same backup point.
-3. Start the image version corresponding to that backup.
-4. Check sign-in, project tasks, file downloads, and Git connectivity.
-
-Check the backup timestamp and destination before restoring. Replace the example path with the path printed by the backup command. Use your PostgreSQL user and an empty target database.
-
-```bash
-BACKUP_FILE="backup/studio-2026-12-18-093000.dump"
-docker compose exec -T postgres pg_restore -U studio -d studio < "$BACKUP_FILE"
-```
-
-For a database with existing data, follow your team's replacement procedure rather than adding backup records to it. Preserve the original `secrets.keys` in `config.yml` during recovery.
+Replace the database username and database name to match your environment. To keep database records and stored files consistent, pause writes during the backup window or use a storage service that supports consistent snapshots.
 
 ## Upgrade Studio
 
-For Professional and Enterprise, select **Check for updates** under [Settings › License](../setup/license.md) to verify that your license covers the target version.
+Once you have the target image tag (see [Deploy Studio](../setup/install.md)), upgrade the server as follows:
 
-1. Back up Studio and select a new image tag for your edition. For CE, use the public registry in [Deploy Studio](../setup/install.md). For Professional or Enterprise, use the registry supplied with your image.
-2. Update `services.studio.image` in the Compose file.
-3. Pull the image and recreate the Studio container.
+1. Complete a full backup of the database, configuration, encryption keys, and persistent files.
+2. Update `services.studio.image` in your Compose file to the target image tag.
+3. Pull the new image and recreate the Studio container:
 
 ```bash
 docker compose pull studio
@@ -56,17 +42,34 @@ docker compose ps
 docker compose logs --tail=100 studio
 ```
 
-Migrations run at startup. Check service health, sign-in, tasks, and runtimes.
-
-Before returning to an older image, check database compatibility. If migrations must be rolled back, restore the pre-upgrade database and files, then start the matching old version.
+Studio runs any required database migrations automatically on startup. Once the container is healthy, verify sign-in, project task lists, attachment downloads, Git connections, and runtime online status.
 
 ## Update runners and the CLI
 
-Runners can update automatically. You can also run these commands on the machine:
+After upgrading the Studio server, both runners and the local CLI pull matching versions directly from your connected Studio instance without needing external registries:
+
+- **Runners (`nocobase-runner`)**: Runners installed via the setup script have automatic updates enabled by default and upgrade between tasks. You can also trigger an update manually on the runner with `nocobase-runner update` (pass `--server` when connected to multiple Studio instances). See the [nocobase-runner CLI reference](../reference/runner.md).
+- **Local CLI (`nb-studio`)**: Run `nb-studio update` to upgrade the CLI and automatically refresh registered local coding tool skills. See the [nb-studio CLI reference](../reference/cli.md).
+
+When a runner or CLI version is incompatible with the server, Studio's Runtimes page and CLI terminal output will prompt you to upgrade.
+
+## Rollback and verification
+
+If an upgrade introduces unexpected issues or you need disaster recovery, roll back strictly to a single consistent backup point:
+
+1. Stop the current Studio service and preserve an isolated copy of its current state.
+2. Restore `config.yml` (especially the complete `secrets.keys` and `push.privateKey`), stored files, and the database from the same backup timestamp.
+3. Start the Studio image version matching that backup point.
+4. Verify sign-in, task details, attachment downloads, Git connectivity, and runner heartbeats.
+
+For a PostgreSQL logical dump, restore into an **empty database** (replace the backup path, user, and database name with your own):
 
 ```bash
-nocobase-runner update
-nb-studio update
+BACKUP_FILE="backup/studio-2026-12-18-093000.dump"
+docker compose exec -T postgres pg_restore -U studio -d studio < "$BACKUP_FILE"
 ```
 
-`nb-studio update` also updates installed skills. The runtime page identifies incompatible versions that need an update.
+> [!WARNING] Rollback and migration constraints
+> - Never restore directly over a database that already contains data. Clear it or switch to a fresh empty database following your team's recovery procedure to avoid record conflicts.
+> - If a newer release ran irreversible schema or data migrations, do not simply revert the image tag. Restore the pre-upgrade database and files first, then start the matching older image.
+> - Always preserve the original `secrets.keys` during recovery—otherwise encrypted Git credentials, runtime variables, and push subscriptions cannot be decrypted.

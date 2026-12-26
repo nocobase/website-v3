@@ -1,21 +1,27 @@
 ---
-title: "通知とプッシュ"
-description: "招待メール、パスワード再設定メール、端末へのプッシュ通知を設定します。"
+title: 通知設定
+metaDescription: Studio の config.yml で SMTP・Resend メールサービス、HTTPS による Web Push、Feishu・DingTalk グループボットチャネルを設定します。
 ---
 
-Studio の通知には 3 種類あります。
+Studio は、タスクが受け入れ待ちに入ったとき、エージェントから確認事項が届いたとき、あるいは承認が必要になったときに、関係するメンバーへタイムリーに通知して開発の停滞を防ぎます。標準で使えるアプリ内通知に加え、メール送信サービス、Web Push、グループボットチャネルはサーバー側の `config.yml` で一元設定します。
 
-| 通知 | 必要な設定 | 用途 |
+| 通知方式 | サーバー側の設定要件 | 主な用途 |
 | --- | --- | --- |
-| アプリ内の通知 | なし | 受信トレイ、My issues の件数、通知音、デスクトップ通知 |
-| メール | `app.publicOrigin` と `mailers` | 招待、パスワード再設定 |
-| プッシュ通知 | HTTPS とプッシュ用キー | Studio を開いていない端末への通知 |
+| アプリ内通知 | 追加設定不要 | 「マイタスク」のバッジ件数、通知音、ブラウザーのデスクトップ通知 |
+| メール | `config.yml` に `app.publicOrigin` と `mailers` を設定 | チーム招待メールの送信、パスワード再設定フロー |
+| Web Push（ブラウザープッシュ通知） | HTTPS、`app.publicOrigin`、`push` を `config.yml` に設定 | ブラウザーを閉じている間やスマートフォンがロック中でも、タスクやセッションの通知を受信 |
 
-メンバーによる通知音、デスクトップ通知、携帯端末のプッシュ購読は[受信トレイと通知](../use/inbox.md)を参照してください。
+メンバーが「個人設定 › 通知」で通知音やデスクトップ通知を有効にし、スマートフォンや PC ブラウザーでプッシュ通知を購読する手順は、[メンバーとロール](members-and-roles.md#personal-settings)を参照してください。
 
-## 招待メール
+![個人設定の通知ページでアラートとプッシュ購読を有効にする画面](https://static-docs.nocobase.com/studio-en-notifications-20261111-normal-2x.webp)
 
-招待メールを送るには、`config.yml` で `app.publicOrigin` と送信サービスの両方を設定します。メンバーが使う URL のスキーム、ホスト名、ポートを指定し、`/main` は含めません。送信サービスだけを設定した場合は、招待リンクをコピーできますが、メールは送信されません。
+<span id="invitation-email"></span>
+
+## メールサービスの設定
+
+メンバー招待メールとパスワード再設定メールを送信するには、`config.yml` に公開アクセス URL の `app.publicOrigin`（スキーム、ホスト名、任意のポートのみ。`/main` は含めない）と、メール送信設定の `mailers` の両方を構成する必要があります。`mailers` のみ設定して `app.publicOrigin` が未設定の場合、Studio はメールを送信しません（その場合でも管理者は招待ダイアログから招待リンクを手動コピーして共有できます）。
+
+### SMTP の設定例
 
 ```yaml
 app:
@@ -32,30 +38,6 @@ mailers:
       user: notifications@example.com
       pass: replace-with-smtp-password
     from: "Studio <notifications@example.com>"
-```
-
-SMTP パスワードは `mailers.system.auth.pass` に記入します。送信元アドレスをメールサービスで認可し、指定のポートと TLS 設定を使ってください。
-
-Resend を使う場合は、`mailers` を以下に置き換えます。SMTP の項目とは混在させないでください。
-
-```yaml
-mailers:
-  default: system
-  system:
-    provider: resend
-    apiKey: replace-with-resend-api-key
-    from: "Studio <notifications@example.com>"
-```
-
-招待メールは既定で `mailers.default` を使います。別の送信サービスを使う場合は、その名前を `users.invitations.mailer` に指定します。
-
-## パスワード再設定メール
-
-パスワード再設定も `mailers.default` を使います。パスワードでのサインインと再設定を有効にします。
-
-```yaml
-app:
-  publicOrigin: https://studio.example.com
 
 auth:
   emailAndPassword:
@@ -66,36 +48,79 @@ auth:
     enabled: true
 ```
 
-`app.publicOrigin` に `https://studio.example.com` など、メンバーがアクセスできる Studio の URL を設定します。再設定に別の設定済みサービスを使う場合は、その名前を `auth.passwordReset.mailer` に指定します。
+- ポート番号、暗号化方式（`secure`）、送信元アドレス（`from`）は、利用するメール事業者の仕様に合わせて設定してください。
+- 本番環境では、SMTP パスワードを環境変数 `MAILERS_SYSTEM_PASSWORD` で注入することを推奨します。環境変数マッピングの一覧は[設定項目リファレンス](../reference/config.md)を参照してください。
 
-## 設定を反映する
+### Resend の設定例
 
-`config.yml` を保存し、コンテナのユーザーが読み取れることを確認して、Studio コンテナを作り直します。
+Resend を使用する場合は、上記の `mailers` ブロックを以下の構成に置き換えます（SMTP 用のフィールドを混在させないでください）。
+
+```yaml
+mailers:
+  default: system
+  system:
+    provider: resend
+    apiKey: replace-with-resend-api-key
+    from: "Studio <notifications@example.com>"
+```
+
+招待メールとパスワード再設定メールは既定でどちらも `mailers.default` を使用します。用途ごとに別のメーラーを使い分けたい場合は、`config.yml` で `users.invitations.mailer` と `auth.passwordReset.mailer` を個別に指定できます。
+
+### 設定の反映と送信確認
+
+`config.yml` を保存し、コンテナから読み取れる権限があることを確認したうえで、Studio コンテナを再作成して設定を反映します。
 
 ```bash
 docker compose up -d --force-recreate studio
 ```
 
-## 送信を確認する
+次の 2 点でメール送信経路が正常に機能するか検証します。
 
-1. 自分で管理し、まだ登録していないテスト用メールアドレスに招待します。メールが届き、正しい Studio が開くことを確認します。
-2. サインアウトし、既存アカウントのパスワード再設定を依頼します。
-3. メールのリンクから新しいパスワードを設定し、サインインを確認します。
+1. 「設定 › メンバーと権限 › メンバー」からテスト用メールアドレス宛てに招待を送信し、メールが届くこと、およびリンク先が正しい Studio URL になっていることを確認します。
+2. 一度サインアウトし、ログイン画面の「パスワードを忘れた場合」からリセットメールが届き、新しいパスワードを設定できることを確認します。
 
-リクエストの送信だけでは配信成功を確認できません。送信元の認可、SMTP 接続、迷惑メール、Studio のログを調べてください。パスワードや再設定リンクを公開ログに残さないでください。
+> [!NOTE]
+> 画面に「送信済み」と表示されても、リクエストを受け付けたことを意味するだけで受信トレイへの到達を保証するものではありません。メールが届かない場合は、送信元アドレスの認可設定、迷惑メールフォルダー、およびサーバーログを確認してください。なお、パスワードやリセットリンクを含むログ抜粋を公開の場へ貼り付けないようご注意ください。
 
-## プッシュ通知
+## Web Push の設定
 
-以下が必要です。
+Web Push は標準の VAPID プロトコルに基づいており、ブラウザーのタブを閉じていたりスマートフォンがロックされていたりしても、対応が必要な通知を逃さず受け取れます。有効化には次の 2 つの前提条件が必要です。
 
-- HTTPS で公開した Studio と、その公開アドレスを指定した `app.publicOrigin`。LAN 内の `http://` アドレスでは使えません。
-- 長期保存する 32 バイトの P-256 秘密鍵。base64url または 64 桁の 16 進数で `config.yml` の `push.privateKey` に設定します。`push.contact` には `mailto:admin@example.com` などの連絡先を指定します。
+1. **HTTPS での公開**：`app.publicOrigin` は外部から到達可能な `https://` オリジンである必要があります。社内 LAN 向けの `http://` アドレスではプッシュ購読を登録できません（`localhost` はローカル開発テストのみ有効）。
+2. **永続的な VAPID 秘密鍵と連絡先の設定**：32 バイトの P-256 秘密鍵（base64url または 64 文字の 16 進数形式）を用意し、`config.yml` の `push.privateKey`（または環境変数 `WEB_PUSH_PRIVATE_KEY`）に設定します。あわせて `push.contact` に運用担当者のメールアドレス（`mailto:`）または HTTPS URL を指定してください。
 
-秘密鍵がない場合、メンバーはプッシュ通知を購読できません。
+```yaml
+push:
+  privateKey: replace-with-32-byte-p256-private-key
+  contact: mailto:admin@example.com
+  # サーバーからブラウザーのプッシュゲートウェイへの接続にプロキシが必要な場合：
+  # proxyUrl: socks5://proxy.example.com:1080
+```
 
-スマートフォンで Studio を開いている間も通知を受け取れます。バッジ対応端末ではホーム画面のアイコンに要対応件数が表示されます。購読手順は[受信トレイと通知](../use/inbox.md)を参照してください。
+`push.privateKey` が未設定の場合、メンバーは個人の通知設定画面でデバイスを購読できません。設定が反映されると、ホーム画面への追加（PWA）に対応するスマートフォンやデスクトップブラウザーでは、アプリアイコン上に未対応件数のバッジも表示されます。メンバーは「個人設定 › 通知」から購読済みデバイスへテストプッシュを送り、ゲートウェイとの疎通を確認できます。
 
-> [!WARNING] プッシュ用キーを保管する
-> 秘密鍵を変更すると、すべての端末で再購読が必要です。`secrets.keys` と一緒に安全に保管・バックアップし、リポジトリにはコミットしないでください。
+> [!WARNING] プッシュ秘密鍵を安全に長期保管してください
+> `push.privateKey` を変更すると、それまでに登録されたすべてのデバイス購読が無効になり、全メンバーが再購読する必要が生じます。この鍵は `secrets.keys` とともに確実にバックアップ・保管し、コードリポジトリにはコミットしないでください。
 
-![メンバーの通知設定](https://static-docs.nocobase.com/studio-en-notifications-20261111-normal-2x.webp)
+## グループボットとその他のチャネル
+
+`config.yml` の `notification.channels` では、標準のアプリ内チャネル（`type: in-app`）およびメールチャネル（`type: email`）に加え、Feishu（`feishu-webhook`）と DingTalk（`dingtalk-webhook`）のグループボット Webhook チャネルを宣言できます。
+
+```yaml
+notification:
+  channels:
+    inbox:
+      type: in-app
+    # mailers を設定してもメール通知チャネルは自動作成されません。必要な場合は明示的に宣言してください：
+    # system-email:
+    #   type: email
+    #   mailer: system
+    # ops-feishu:
+    #   type: feishu-webhook
+    #   webhookUrl: https://open.feishu.cn/open-apis/bot/v2/hook/replace-with-token
+    # ops-dingtalk:
+    #   type: dingtalk-webhook
+    #   webhookUrl: https://oapi.dingtalk.com/robot/send?access_token=replace-with-token
+```
+
+現在の Studio の業務通知は既定でアプリ内通知、メール、Web Push を使用します。拡張やカスタム構成でこれらのチャネルを利用する場合は、[設定項目リファレンス](../reference/config.md)のフィールド定義を参照してください。

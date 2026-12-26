@@ -1,101 +1,103 @@
-<svg class="srm" viewBox="0 0 960 470" width="100%" role="img" aria-label="Comparison between splitting machines by agent (cross-host relay anti-pattern) and co-locating all workflow agents on every runner (best practice). Splitting hosts triggers repeated checkouts, dependency installs, and cold builds; co-locating all workflow agents keeps coordination, design, coding, independent cross-review, and warm-session fixes inside one working directory on one host." xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans, Noto Sans CJK SC, Noto Sans CJK JP, Microsoft YaHei, system-ui, sans-serif" style="display:block;max-width:960px;margin:0 auto;letter-spacing:0">
+<svg class="srm" viewBox="0 0 960 470" width="100%" role="img" aria-label="Comparison between splitting tools across separate machines (cross-host relay) and installing multiple vendors' coding tools on every Runner host (single-host, single-workspace delivery loop)." xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" style="display:block;max-width:960px;margin:0 auto;letter-spacing:0">
 <defs>
-  <filter id="srm-s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".07"/></filter>
-  <marker id="srm-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
-  <marker id="srm-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f9f6e"/></marker>
+  <filter id="srm-s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".05"/></filter>
+  <marker id="srm-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a5b58"/></marker>
+  <marker id="srm-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b5b8c"/></marker>
 </defs>
 
-<rect width="960" height="470" rx="14" fill="#f8fafc"/>
+<rect width="960" height="470" rx="14" fill="#f8f9fb" stroke="#e2e6ee"/>
 
 <!-- TOP PANEL: Anti-pattern -->
-<g filter="url(#srm-s)"><rect x="24" y="22" width="912" height="196" rx="14" fill="#fff" stroke="#fecaca" stroke-width="1.5"/></g>
-<path d="M24 36a14 14 0 0 1 14-14h884a14 14 0 0 1 14 14v30H24z" fill="#fef2f2"/>
-<rect x="42" y="34" width="92" height="22" rx="11" fill="#dc2626"/>
-<text x="88" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Anti-pattern</text>
-<text x="146" y="50" font-size="13.5" font-weight="700" fill="#991b1b">Split hosts by agent (cross-host relay)</text>
-<text x="916" y="49" text-anchor="end" font-size="11" font-weight="600" fill="#b91c1c">2–5 min cold start per hop · Duplicate workspaces across hosts</text>
+<g filter="url(#srm-s)"><rect x="24" y="22" width="912" height="196" rx="12" fill="#fff" stroke="#e5dada" stroke-width="1.2"/></g>
+<path d="M24 34a12 12 0 0 1 12-12h888a12 12 0 0 1 12 12v32H24z" fill="#faf6f6"/>
+<line x1="24" y1="66" x2="936" y2="66" stroke="#ede2e2"/>
+<rect x="42" y="34" width="54" height="22" rx="11" fill="#f2e4e4"/>
+<text x="69" y="49" text-anchor="middle" font-size="11" font-weight="650" fill="#8b3e3c">Avoid</text>
+<text x="108" y="50" font-size="13.5" font-weight="650" fill="#1e293b">One tool per host (cross-host relay)</text>
+<text x="916" y="49" text-anchor="end" font-size="11" font-weight="500" fill="#7c5655">2–5 min cold start per handoff · Duplicate workspaces across hosts</text>
 
-<!-- Step 1 -->
-<rect x="44" y="82" width="192" height="116" rx="10" fill="#fff7f7" stroke="#fca5a5"/>
-<text x="58" y="106" font-size="12" font-weight="700" fill="#7f1d1d">Host A · Design / Review</text>
+<!-- Anti-pattern step 1 -->
+<rect x="44" y="82" width="192" height="116" rx="9" fill="#fdfbfb" stroke="#e7dcdc"/>
+<text x="58" y="106" font-size="12" font-weight="650" fill="#1e293b">Host A · Design / Review</text>
 <text x="58" y="130" font-size="11" fill="#475569">Checkout + install deps</text>
-<text x="58" y="149" font-size="11" fill="#475569">Read repo &amp; draft plan</text>
-<rect x="58" y="166" width="92" height="20" rx="10" fill="#fee2e2"/>
-<text x="104" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">Cold start #1</text>
+<text x="58" y="150" font-size="11" fill="#475569">Read repo &amp; write plan</text>
+<rect x="58" y="166" width="96" height="20" rx="10" fill="#f4eaea"/>
+<text x="106" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#8b3e3c">Cold start #1</text>
 
-<line x1="238" y1="140" x2="266" y2="140" stroke="#dc2626" stroke-width="2" marker-end="url(#srm-ar)"/>
+<line x1="238" y1="140" x2="266" y2="140" stroke="#9a5b58" stroke-width="1.6" marker-end="url(#srm-ar)"/>
 
-<!-- Step 2 -->
-<rect x="270" y="82" width="192" height="116" rx="10" fill="#fff7f7" stroke="#fca5a5"/>
-<text x="284" y="106" font-size="12" font-weight="700" fill="#7f1d1d">Host B · Primary Coding</text>
-<text x="284" y="130" font-size="11" fill="#475569">Checkout &amp; install again</text>
-<text x="284" y="149" font-size="11" fill="#475569">Implement, build &amp; test</text>
-<rect x="284" y="166" width="92" height="20" rx="10" fill="#fee2e2"/>
-<text x="330" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">Cold start #2</text>
+<!-- Anti-pattern step 2 -->
+<rect x="270" y="82" width="192" height="116" rx="9" fill="#fdfbfb" stroke="#e7dcdc"/>
+<text x="284" y="106" font-size="12" font-weight="650" fill="#1e293b">Host B · Implementation</text>
+<text x="284" y="130" font-size="11" fill="#475569">Checkout + reinstall deps</text>
+<text x="284" y="150" font-size="11" fill="#475569">Write code, build &amp; test</text>
+<rect x="284" y="166" width="96" height="20" rx="10" fill="#f4eaea"/>
+<text x="332" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#8b3e3c">Cold start #2</text>
 
-<line x1="464" y1="140" x2="492" y2="140" stroke="#dc2626" stroke-width="2" marker-end="url(#srm-ar)"/>
+<line x1="464" y1="140" x2="492" y2="140" stroke="#9a5b58" stroke-width="1.6" marker-end="url(#srm-ar)"/>
 
-<!-- Step 3 -->
-<rect x="496" y="82" width="192" height="116" rx="10" fill="#fff7f7" stroke="#fca5a5"/>
-<text x="510" y="106" font-size="12" font-weight="700" fill="#7f1d1d">Host C · Cross-Review</text>
-<text x="510" y="130" font-size="11" fill="#475569">Third checkout + rebuild</text>
-<text x="510" y="149" font-size="11" fill="#475569">Run tests &amp; review code</text>
-<rect x="510" y="166" width="92" height="20" rx="10" fill="#fee2e2"/>
-<text x="556" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">Cold start #3</text>
+<!-- Anti-pattern step 3 -->
+<rect x="496" y="82" width="192" height="116" rx="9" fill="#fdfbfb" stroke="#e7dcdc"/>
+<text x="510" y="106" font-size="12" font-weight="650" fill="#1e293b">Host C · Cross-Review</text>
+<text x="510" y="130" font-size="11" fill="#475569">Third checkout &amp; rebuild</text>
+<text x="510" y="150" font-size="11" fill="#475569">Run tests &amp; review PR</text>
+<rect x="510" y="166" width="96" height="20" rx="10" fill="#f4eaea"/>
+<text x="558" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#8b3e3c">Cold start #3</text>
 
-<line x1="690" y1="140" x2="718" y2="140" stroke="#dc2626" stroke-width="2" marker-end="url(#srm-ar)"/>
+<line x1="690" y1="140" x2="718" y2="140" stroke="#9a5b58" stroke-width="1.6" marker-end="url(#srm-ar)"/>
 
-<!-- Step 4 -->
-<rect x="722" y="82" width="194" height="116" rx="10" fill="#fff7f7" stroke="#fca5a5"/>
-<text x="736" y="106" font-size="12" font-weight="700" fill="#7f1d1d">Back to Host B · Fixes</text>
+<!-- Anti-pattern step 4 -->
+<rect x="722" y="82" width="194" height="116" rx="9" fill="#fdfbfb" stroke="#e7dcdc"/>
+<text x="736" y="106" font-size="12" font-weight="650" fill="#1e293b">Back to Host B · Fixes</text>
 <text x="736" y="130" font-size="11" fill="#475569">Sync branch &amp; rebuild</text>
-<text x="736" y="149" font-size="11" fill="#475569">Fix findings &amp; hop again</text>
-<rect x="736" y="166" width="108" height="20" rx="10" fill="#fee2e2"/>
-<text x="790" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">Extra token waste</text>
+<text x="736" y="150" font-size="11" fill="#475569">Fix findings &amp; relay again</text>
+<rect x="736" y="166" width="108" height="20" rx="10" fill="#f4eaea"/>
+<text x="790" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#8b3e3c">Extra token cost</text>
 
 <!-- BOTTOM PANEL: Best Practice -->
-<g filter="url(#srm-s)"><rect x="24" y="236" width="912" height="212" rx="14" fill="#fff" stroke="#a7f3d0" stroke-width="1.5"/></g>
-<path d="M24 250a14 14 0 0 1 14-14h884a14 14 0 0 1 14 14v30H24z" fill="#ecfdf5"/>
-<rect x="42" y="248" width="92" height="22" rx="11" fill="#0f9f6e"/>
-<text x="88" y="263" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Best practice</text>
-<text x="146" y="264" font-size="13.5" font-weight="700" fill="#065f46">All workflow agents on every runner (single-workspace loop)</text>
-<text x="916" y="263" text-anchor="end" font-size="11" font-weight="600" fill="#047857">Zero hops · 1 workspace · Lower disk &amp; token cost</text>
+<g filter="url(#srm-s)"><rect x="24" y="236" width="912" height="212" rx="12" fill="#fff" stroke="#d5deec" stroke-width="1.2"/></g>
+<path d="M24 248a12 12 0 0 1 12-12h888a12 12 0 0 1 12 12v32H24z" fill="#f3f6fb"/>
+<line x1="24" y1="280" x2="936" y2="280" stroke="#dfe6f1"/>
+<rect x="42" y="248" width="96" height="22" rx="11" fill="#e5edf7"/>
+<text x="90" y="263" text-anchor="middle" font-size="11" font-weight="650" fill="#2b4c7e">Recommended</text>
+<text x="150" y="264" font-size="13.5" font-weight="650" fill="#1e293b">Multiple tools on every Runner (single workspace loop)</text>
+<text x="916" y="263" text-anchor="end" font-size="11" font-weight="500" fill="#4a607a">No host switches · 1 workspace · Lower cost</text>
 
-<!-- Shared container -->
-<rect x="44" y="294" width="872" height="136" rx="12" fill="#f8fafc" stroke="#0f9f6e" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="64" y="319" font-size="12" font-weight="700" fill="#065f46">One Runner · One Task Workspace</text>
-<rect x="294" y="304" width="290" height="21" rx="10.5" fill="#d1fae5"/>
-<text x="439" y="318.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">Shared .pnpm-store · Warm deps &amp; build outputs</text>
-<rect x="692" y="304" width="204" height="21" rx="10.5" fill="#dbeafe"/>
-<text x="794" y="318.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">Full agent stack on every host</text>
+<!-- Shared single workspace container -->
+<rect x="44" y="294" width="872" height="136" rx="10" fill="#f8f9fb" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="64" y="319" font-size="12" font-weight="650" fill="#1e293b">Same Runner · Same Task Workspace</text>
+<rect x="304" y="304" width="268" height="21" rx="10.5" fill="#eef4f2"/>
+<text x="438" y="318.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#355d53">Shared .pnpm-store · Reused deps &amp; builds</text>
+<rect x="692" y="304" width="204" height="21" rx="10.5" fill="#edf2f9"/>
+<text x="794" y="318.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2b4c7e">All workflow tools on one host</text>
 
 <!-- Step 1 -->
-<rect x="64" y="336" width="188" height="78" rx="10" fill="#fff" stroke="#93c5fd" stroke-width="1.3"/>
-<text x="158" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Coordinate &amp; Design</text>
-<text x="158" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Lead Agent routes stages</text>
-<text x="158" y="398" text-anchor="middle" font-size="10.5" fill="#475569">Reasoning model drafts plan</text>
+<rect x="64" y="336" width="188" height="78" rx="9" fill="#fff" stroke="#dce2ec" stroke-width="1.2"/>
+<text x="158" y="360" text-anchor="middle" font-size="12" font-weight="650" fill="#1e293b">Dispatch &amp; Design</text>
+<text x="158" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Lead Agent assigns steps</text>
+<text x="158" y="398" text-anchor="middle" font-size="10.5" fill="#475569">Reasoning model plans approach</text>
 
-<line x1="254" y1="375" x2="274" y2="375" stroke="#0f9f6e" stroke-width="2" marker-end="url(#srm-ag)"/>
+<line x1="254" y1="375" x2="274" y2="375" stroke="#3b5b8c" stroke-width="1.6" marker-end="url(#srm-ag)"/>
 
 <!-- Step 2 -->
-<rect x="278" y="336" width="188" height="78" rx="10" fill="#fff" stroke="#a5b4fc" stroke-width="1.3"/>
-<text x="372" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">Implement &amp; Build</text>
+<rect x="278" y="336" width="188" height="78" rx="9" fill="#fff" stroke="#dce2ec" stroke-width="1.2"/>
+<text x="372" y="360" text-anchor="middle" font-size="12" font-weight="650" fill="#1e293b">Build &amp; Test</text>
 <text x="372" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Primary coding agent builds</text>
-<text x="372" y="398" text-anchor="middle" font-size="10.5" fill="#475569">Single install · Warm outputs</text>
+<text x="372" y="398" text-anchor="middle" font-size="10.5" fill="#475569">Install once · Keep build cache</text>
 
-<line x1="468" y1="375" x2="488" y2="375" stroke="#0f9f6e" stroke-width="2" marker-end="url(#srm-ag)"/>
+<line x1="468" y1="375" x2="488" y2="375" stroke="#3b5b8c" stroke-width="1.6" marker-end="url(#srm-ag)"/>
 
 <!-- Step 3 -->
-<rect x="492" y="336" width="188" height="78" rx="10" fill="#fff" stroke="#6ee7b7" stroke-width="1.3"/>
-<text x="586" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Independent Review</text>
-<text x="586" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Different model reviews locally</text>
-<text x="586" y="398" text-anchor="middle" font-size="10.5" fill="#047857" font-weight="600">Never self-reviewed</text>
+<rect x="492" y="336" width="188" height="78" rx="9" fill="#fff" stroke="#dce2ec" stroke-width="1.2"/>
+<text x="586" y="360" text-anchor="middle" font-size="12" font-weight="650" fill="#1e293b">Cross-Model Review</text>
+<text x="586" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Second model reviews in place</text>
+<text x="586" y="398" text-anchor="middle" font-size="10.5" fill="#2b4c7e" font-weight="600">Never self-reviewed</text>
 
-<line x1="682" y1="375" x2="702" y2="375" stroke="#0f9f6e" stroke-width="2" marker-end="url(#srm-ag)"/>
+<line x1="682" y1="375" x2="702" y2="375" stroke="#3b5b8c" stroke-width="1.6" marker-end="url(#srm-ag)"/>
 
 <!-- Step 4 -->
-<rect x="706" y="336" width="190" height="78" rx="10" fill="#fff" stroke="#5eead4" stroke-width="1.3"/>
-<text x="801" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">Warm Fixes &amp; Deliver</text>
-<text x="801" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Reuse warm session for fixes</text>
-<text x="801" y="398" text-anchor="middle" font-size="10.5" fill="#475569">Verify &amp; clean up on one host</text>
+<rect x="706" y="336" width="190" height="78" rx="9" fill="#fff" stroke="#dce2ec" stroke-width="1.2"/>
+<text x="801" y="360" text-anchor="middle" font-size="12" font-weight="650" fill="#1e293b">Warm Fix &amp; Delivery</text>
+<text x="801" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Resume warm session to fix</text>
+<text x="801" y="398" text-anchor="middle" font-size="10.5" fill="#475569">Verify &amp; clean up once</text>
 </svg>

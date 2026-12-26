@@ -1,30 +1,31 @@
 ---
-title: Hosted environments
-description: Configure runtime modes, variables, and lifecycle policies for preview and test applications.
+title: Environments
+metaDescription: Configure Shared App Host and Docker hosted environments, manage host capacity, test application variables, protected approvals, rollbacks, and PR preview lifecycles.
 ---
 
-Administrators add and maintain environments under **Hosted environments**. Each environment serves previews or testing and has its own applications, variables, and runtime policies.
+**Environments** host PR preview applications and shared team test applications so developers, QA engineers, and stakeholders can test code changes and release artifacts at dedicated URLs without setting up local environments.
 
-![Runtime modes and policies for previews and testing](https://static-docs.nocobase.com/studio-en-environments-20261111-normal-2x.webp)
+![Runtime modes and lifecycle policies for preview and test environments](https://static-docs.nocobase.com/studio-en-environments-20261111-normal-2x.webp)
 
-## Add an environment
+## Runtime modes
 
-1. Select **Add environment** and enter a name and ID, such as **Staging** and `staging`.
-2. Choose its purpose and runtime mode.
-3. Set a public URL pattern, such as `https://apps.example.com/{appId}/`. Prepare DNS and certificates when using subdomains.
-4. Set the application limit and idle stop and dormancy times as needed, then save.
+Administrators create and maintain preview and test environments under **Environments**. Each environment defines its own URL pattern, environment variables, runtime mode, and capacity policy:
 
-The default **In process** mode uses release archives. Studio starts an App Host child process that can run several applications. For a separate container per test application, choose Docker and use image artifacts.
+- **Shared App Host (In process)**: The default mode, built for deploying application archive packages. Studio hosts multiple applications inside a shared App Host subprocess—lightweight, fast to start, and well suited for PR previews and standard test environments.
+- **Docker**: Built for deploying container image artifacts, running each test application in its own isolated container.
 
-The environment URL can include a path prefix such as `https://apps.example.com/test/{appId}/`. Forward that path through the reverse proxy.
+An environment's runtime mode cannot be changed after creation. To migrate from archive packages to container images, create a new Docker test environment. Production applications run on your own infrastructure rather than Studio hosted environments—see [Releases](../release/overview.md).
 
-Deploy production on your own infrastructure rather than creating a production hosted environment here.
+### Add a Shared App Host environment
 
-### Host a test application in Docker
+1. In **Environments**, click **Add environment** and enter a name and ID (for example, **Staging** and `staging`).
+2. Choose the purpose (**Previews** or **Testing**) and select **In process** as the runtime mode.
+3. Configure the public URL pattern—such as `https://apps.example.com/{appId}/` or a path-prefixed pattern like `https://apps.example.com/test/{appId}/` (if using subdomains, prepare DNS and TLS certificates in advance, and configure your reverse proxy to forward the matching paths).
+4. Set the application limit along with idle stop and dormancy timers as needed, then save.
 
-You cannot change how an environment runs after creation. To switch from release archives to images, create a Docker test environment.
+### Add a Docker test environment
 
-1. Verify that Studio can reach Docker Engine on its host. In `config.yml`, enable Docker under `releases` and choose a fixed port. This example assumes the reverse proxy can reach the listener on the same loopback interface. Restart Studio after saving.
+1. Confirm that the Studio host can reach the local Docker Engine. Enable Docker under `releases` in `config.yml` and specify a listening port (the example below assumes the reverse proxy and Studio run on the same host), then restart Studio:
 
    ```yaml
    releases:
@@ -34,52 +35,40 @@ You cannot change how an environment runs after creation. To switch from release
        port: 13200
    ```
 
-2. In **Hosted environments**, add a Docker environment for testing. Set a public URL pattern such as `https://apps.example.com/{appId}/`. Forward that domain to the Docker listener (`127.0.0.1:13200` here). The main Studio port does not forward these requests.
+2. In **Environments**, add an environment with **Testing** as the purpose and **Docker** as the runtime mode. Enter a public URL pattern (such as `https://apps.example.com/{appId}/`) and configure your reverse proxy to forward that domain directly to the Docker listener (`127.0.0.1:13200` in this example—Studio's main port does not proxy these requests).
 
-   ![Select Testing and Docker, then enter the public URL pattern](https://static-docs.nocobase.com/studio-en-test-host-20261218-c660b10226.webp)
+   ![Select Testing and Docker runtime mode and enter the public URL pattern](https://static-docs.nocobase.com/studio-en-test-host-20261218-c660b10226.webp)
 
-3. Choose or add a registry. Enter its URL, namespace, and pull credentials. Public images can use anonymous pulls. Test the connection and save.
-4. Deploy a release with an image artifact. Check the deployment record for a successful health check, then open the application. If the new container fails the check, the previous container continues serving requests.
+3. Select or add a container registry with its URL, namespace, and pull credentials (public images support anonymous pulls), click **Test connection**, and save.
+4. Deploy a release containing a container image artifact. Studio runs a health check on the new container during deployment; if it fails, the existing container continues serving traffic without interruption.
 
-## Manage preview applications
+## Shared App Host capacity
 
-Open a hosted environment with the **Previews** purpose to see its PR applications and their runtime states. For one project’s previews, open **Previews** under the project’s **Releases** tab.
+The **Shared App Host capacity** card on the **Environments** page monitors available memory and concurrency load on the host. In-process preview and test applications share memory on the Studio host:
 
-![PR previews and their build status](https://static-docs.nocobase.com/studio-en-previews-20261111-normal-2x.webp)
+- Before starting any application, Studio checks available capacity.
+- When capacity is tight, Studio automatically stops eligible idle applications to reclaim memory.
+- If no idle applications can be reclaimed, the UI reports that capacity is full. Retry later, lower the application cap or shorten the idle stop timeout, or expand host memory following [Hardware and capacity planning](../setup/hardware.md).
 
-Studio’s built-in preview environment uses the defaults below. Adjust capacity and idle times in the hosted environment settings.
+## Manage test applications
 
-| Condition | Behavior |
-| --- | --- |
-| No visits for 10 minutes | Stop the process; restart on the next visit |
-| No visits for 24 hours | Go dormant and remove extracted files, keeping configuration and data |
-| PR merged, closed, or preview destroyed | Delete the preview and its data |
+### Create and continuously deploy
 
-The default capacity is 20 previews. A dormant application takes longer to prepare on its next visit.
+Create test applications from **Environments** or a project's **Releases** page, or let your CI pipeline auto-create one on its first artifact upload. The deployment dialog offers three setup paths: an Agent setup prompt, CI workflow generation, and manual CLI commands.
 
-Previews run as application subprocesses started by Studio. For team use, configure a separate preview domain and a restricted system user. See [Configuration reference](../reference/config.md).
+For continuous test deployments, choose branch-push or Git-tag triggers in the deployment panel, specify the target test environment and application directory, and generate a workflow for each trigger. Once deployed, open the application's detail view to inspect deployment history and startup logs, or to stop, wake, or delete it.
 
-Hosted applications draw on the same host’s available memory. Before starting an application, Studio checks available capacity and stops an idle application when safe. If none can be reclaimed, the page reports that capacity is full. Retry later or adjust the hosting resources.
+### Environment variables and sample data
 
-## Deliver test applications
+Environment-level variables apply to every application in that environment; application-level variables with the same name override environment-level values. If a deployment is missing required variables, the deployment page lists them directly.
 
-Add a test application from its hosted environment or the project's release page, or let CI create it on its first report. The deployment dialog offers an Agent prompt, CI setup, and manual commands.
+When **Load sample data on deploy** is enabled on an environment, both initial deployments and redeployments load any sample data not yet written. To disable sample data for a single application, set `APP_SAMPLE_DATA=false` in that application's variables and click **Apply & restart**.
 
-For continuous test deployments, choose a branch push or tag trigger in the deployment panel and set the target test environment and application directory. Generate a workflow for each trigger. Open the application to inspect deployment history and logs, or to stop, wake, or delete it.
+For example, to point an inventory test application at a dedicated PostgreSQL test database:
 
-## Configure application environment variables
-
-Values set on an environment apply to all its applications. To change only one test application, set its variables on the application itself. Application values take precedence.
-
-The deployment page lists any missing required variables.
-
-When sample data is enabled for the environment, both initial deployment and redeployment load any outstanding samples. To turn this off for one app, set `APP_SAMPLE_DATA=false` in its variables and select **Apply & restart**.
-
-For example, to connect an inventory test application to PostgreSQL:
-
-1. Prepare a test database the application can reach. Grant its database user the required permissions.
-2. In **Releases**, open the test application and select **Variables**. Check which variables the artifact declares and which database drivers the application includes.
-3. Enter the connection details. The example below is for an application that reads these variables. Add `DB_PASSWORD` as a secret and enter the password.
+1. Provision the test database and a database user with read/write permissions.
+2. Open the test application under **Releases**, switch to the **Variables** tab, and check the variables declared by the artifact along with the database drivers bundled in the application.
+3. Fill in the database connection settings and add `DB_PASSWORD` marked as a secret:
 
    ```dotenv
    DB_DIALECT=postgres
@@ -89,20 +78,43 @@ For example, to connect an inventory test application to PostgreSQL:
    DB_USERNAME=inventory_app
    ```
 
-4. Select **Apply & restart**. Check the startup log for database connection errors. Create a record in the test application, then refresh and read it back.
+4. Click **Apply & restart**, inspect the startup logs to confirm the database connects cleanly, and create a record in the application followed by a page refresh to verify persistence.
 
-   ![Apply the variable changes and restart the test application](https://static-docs.nocobase.com/studio-en-app-vars-20261119-6810922c1e.webp)
+![Review application variables and click Apply & restart](https://static-docs.nocobase.com/studio-en-app-vars-20261119-6810922c1e.webp)
 
-These values apply to the test application. Migrate any SQLite data you want to keep before switching databases.
+Application variables apply only to that specific test application. If you need to keep existing SQLite data before switching databases, migrate it manually first.
 
-## Protected environments and approvals
+## Deployment approvals and rollback
 
-Enable protection and assign approvers to restrict test deployments. Members with deployment access can submit a request. Another approver reviews the application and artifact in the inbox. An eligible approver can deploy directly. Agent runs use the initiating member’s access. Approvals require a person.
+### Protected environments and approvals
 
-For unprotected environments, Studio keeps the generated initial administrator credentials until the app is deleted. In protected environments, save them in your team’s password manager before confirming **I’ve saved it**. A second confirmation deletes the stored credentials.
+For important shared test environments, enable **Protected** in the environment settings and designate approvers:
 
-## Roll back
+- When a member with deployment permission submits a deployment request, another approver reviews the target application and artifact in their [Inbox](../use/my-tasks.md#inbox) and approves it. Designated approvers can deploy directly.
+- Agent-initiated deployments inherit the initiating member's permissions, but approvals must always be completed by a human.
+- In unprotected environments, Studio retains the auto-generated initial administrator credentials until the application is deleted. In protected environments, copy the credentials into your team's password manager, click **I've saved it**, and confirm a second time—Studio then purges the stored credentials immediately.
 
-Choose a previous deployment from the application history, or use `nb-studio app rollback`. The environment’s approval rules also apply to rollbacks.
+### Roll back a version
 
-Rollback does not restore the database. Back up test data before deployment when it must be preserved. Studio recalculates task deployment marks without automatically changing task status.
+Select any previous release from a test application's **Deployment history** to roll back, or run `nb-studio app rollback` from the CLI. Rollbacks obey the same approval rules configured on the environment.
+
+> [!NOTE]
+> Rolling back restores only the application version and does not revert database changes. Back up test data before deploying schema changes. After a rollback completes, task test-deployment badges recalculate automatically while task completion statuses remain unchanged.
+
+<span id="preview-lifecycle"></span>
+
+## Preview application lifecycle
+
+View all PR preview URLs and build statuses inside a hosted environment with the **Previews** purpose, or for a single project under **Releases › Previews** (see [PR Previews](../configure/pr-previews.md) for configuring preview builds).
+
+![Inspect PR previews and their build statuses](https://static-docs.nocobase.com/studio-en-previews-20261111-normal-2x.webp)
+
+Studio's built-in preview environment applies the following lifecycle defaults (adjustable in the environment's capacity and idle settings):
+
+| Trigger | System behavior |
+| --- | --- |
+| 10 minutes idle | Stops the application process to free memory; wakes automatically on the next visit |
+| 24 hours idle | Enters dormancy and removes extracted files while preserving configuration and data (the next visit takes slightly longer while files are prepared again) |
+| PR merged, closed, or manually destroyed | Permanently deletes the preview application and its data |
+
+By default, up to 20 preview applications are kept concurrently. For team-wide use, configure a dedicated preview domain and a restricted system user—see [Configuration reference](../reference/config.md#previews-and-release-artifacts).

@@ -1,79 +1,69 @@
 ---
-title: Troubleshooting
-description: Diagnose common installation, Git, runtime, task, and delivery problems.
+title: FAQ and troubleshooting
+metaDescription: Start with your local Coding Agent for fast diagnostics, and troubleshoot common Studio issues across installation, sign-in, runtimes, concurrency, Git platforms, and previews.
 ---
 
-Give a local Coding Agent the symptoms, related task, and error message to investigate. Keep passwords and tokens out of prompts. An Agent connected to Studio can query status with `nb-studio`.
+When you hit an error, a stuck task, or a broken preview, start by letting a Studio-connected local Coding Agent inspect live status and logs—then use the scenario checklists below to pinpoint the root cause.
+
+## Ask your local Coding Agent first
+
+If you have set up local operations as described in [Operate Studio with a local Agent](../admin/local-agent-ops.md) (or connected `nb-studio` per [Use in a local Coding Agent](../join/local-agent.md)), you do not need to hunt through pages and terminal windows manually. Send the error symptoms, task key, and copied **Request ID** directly to your local Coding Agent so it can query task state, recent runs, runtime health, and redacted diagnostic logs via `nb-studio` (never paste passwords, tokens, or secrets into prompts):
+
+```prompt
+Task PM-12 is stuck queued on a runner, and the error toast showed request ID req_xxx. Use nb-studio (see https://docs.nocobase.com/studio/reference/cli) to inspect this task, the relevant runtimes, and recent runs, then explain why it is blocked and what I should do next.
+```
+
+For complex issues spanning both the Studio server and runners, combine diagnostics in three steps:
+
+1. Click **Copy request ID** in the error details and note the task key, runtime name, and timestamp.
+2. Export an automatically redacted server and runtime log bundle from **Settings › Diagnostics › Logs** or via `nb-studio logs export` (see [Diagnostic logs](../admin/logs.md)).
+3. Merge the logs chronologically by request ID with `nb-studio logs timeline`, then hand the resulting `timeline.jsonl` to your local Coding Agent for analysis.
 
 ## Installation and sign-in
 
-| Problem | What to check |
+| Symptom | What to check and how to fix |
 | --- | --- |
-| No sign-in page | Use `https://studio.example.com/main/`; check container health and the reverse proxy |
-| Initial account cannot sign in | Check the original administrator username and password; changing environment variables does not reset an existing account |
-| Container restarts repeatedly | Read `docker compose logs --tail=100 studio`; check configuration, database connectivity, and storage permissions |
-| CLI approval did not sign in | Keep the login command running; retry with a new code after expiry |
+| Domain loads without showing the sign-in page | Verify the URL includes `/main/` (such as `https://studio.example.com/main/`), and check container health and reverse proxy forwarding rules. See [Deploy Studio](../setup/install.md) |
+| Initial admin account cannot sign in | Double-check the `INITIAL_ADMIN_USERNAME` and password set during first initialization; editing those environment variables later does not reset an existing account |
+| Container restarts repeatedly | Run `docker compose logs --tail=100 studio` and check `config.yml` syntax, database connectivity, and write permissions on the `storage` directory |
+| CLI remains signed out after browser approval | Keep `nb-studio login` running in your terminal until approval completes in the browser; if the code expires, rerun the command for a new code |
+| Invitation shows **Email not sent** | Copy the invitation link from the dialog to onboard the member right away, then verify `app.publicOrigin`, `mailers`, and `users.invitations.mailer` in `config.yml`. See [Notifications](../admin/notifications.md#invitation-email) |
+| Some advanced menu entries are missing | Confirm your account has the required role and page permissions in the target project (see [Members and roles](../admin/members-and-roles.md)). Access to the Quality workspace also depends on your Studio instance configuration and project access—see [Quality management](../quality/overview.md) |
 
-See [Deploy Studio](../setup/install.md) and [Notifications and push](../admin/notifications.md) for password recovery.
+## Runtimes and concurrency
 
-If the requester field or Quality workspace is missing, check your [Studio edition](../setup/index.md#choose-an-edition). To view quality data, you also need access to the project.
-
-## Git connections
-
-If GitHub rejects a private webhook URL, disable webhooks and use polling. If a newly created repository is inaccessible, check the GitHub App's installation scope. Grant access, then connect it as an [existing repository](../project/settings.md#connect-an-existing-repository).
-
-A personal Git account with read-only repository access cannot push a PR. Grant write access or use the workspace connection according to team policy. See [Git platforms](../configure/git.md).
-
-### Troubleshoot GitLab repository and pipeline access
-
-| Symptom | What to check |
+| Symptom | What to check and how to fix |
 | --- | --- |
-| Studio says the token cannot see the group | Compare the installation path and group spelling with the repository URL. Check the group that issued the token, its expiration date, and the `api` scope |
-| Connection looks healthy but checkout reports `HTTP Basic: Access denied` | Expand the repositories on the connection. Check which connection the project uses and compare its clone URL. If the run uses a personal Git account, check that account’s access to the private repository |
-| A task reports `glab: command not found` | On the runtime used for that run, check `glab --version` and the service PATH as the service user |
-| The check failed but the log is missing | Confirm the check came from GitLab CI. Have the Agent look up the MR pipeline within the repository task run, then read the failed job by ID. For a 404, check the project path, IDs, and the run identity’s access |
-| Cannot read an MR while linking it manually | Verify the repository path and MR number, then check that Studio’s GitLab connection can read it. Studio does not save the link if the MR is missing or unreadable. If the link is saved but checks are missing, check whether the connection can read the pipeline. |
+| Runtime shows **Offline** | Run `nocobase-runner status` on the runner as the service's system user to check the background daemon, network connectivity, and Studio URL |
+| Coding tool missing or signed out | Switch to the service's system user, install and sign in to the coding tool, then re-detect tools from Studio's **Runtimes** page |
+| Tool works in terminal but not in the background service | From a terminal where the tool works, rerun `nocobase-runner service install` to re-capture `PATH` and proxy variables |
+| Task stays in **Backlog** instead of progressing | Click **Start** to hand it off to the Lead Agent, and check predecessor tasks, project initialization status, and queue reasons |
+| Task stays queued while other runners are idle | Open the **Agent queue** view in [My tasks](../use/my-tasks.md#agent-queue) to see the wait reason—check whether the original runner is full, another step of the same task is still running, or any online runner has the required tool and model signed in. See [Runtime tuning](../configure/runtime-tuning.md) |
+| Runner is online but shows **Paused** | Check for **Low disk**, **Low memory**, or **High CPU** tags beside the status and follow recovery guidance in [Runtime tuning](../configure/runtime-tuning.md). For low disk space, reclaim old workspaces with `nocobase-runner gc`. Dedicated team runners should have at least **16 vCPU / 32 GB RAM / 200 GB+ disk**; local trials should start at **concurrency 2 / 8 GB RAM** (see [Hardware and capacity planning](../setup/hardware.md)) |
+| Coding tool quota exhausted or rate-limited | When a reset time is reported, the task waits automatically. After three consecutive rate-limit failures, the task owner can continue, switch Agents, or switch runtimes; unpushed code remains safely in the original runner's workspace. See [Follow progress](../use/follow-progress.md) |
 
-For example, to inspect MR 12 and job 345 in `inventory-team/warehouse`, substitute your own project and IDs:
+## Git platforms and previews
 
-```bash
-glab ci get --merge-request 12 -R inventory-team/warehouse
-glab ci trace 345 -R inventory-team/warehouse
-```
+### GitHub, GitLab, and repository permissions
 
-## Runtimes and tasks
+- **Webhook errors on private networks**: If your Git platform cannot call back to a private Studio address, disable webhooks for that connection under **Settings › Integrations › Git** so Studio polls every minute instead.
+- **New repository missing from the list**: Check whether your GitHub App is installed with **All repositories** access or has the new repository explicitly selected, then link it in [Project settings](../project/settings.md).
+- **Personal Git account cannot push PRs**: A personal account with read-only access cannot push development branches. Grant write access or follow team policy to use the workspace connection instead.
 
-| Symptom | Next action |
+| GitLab symptom | What to check |
 | --- | --- |
-| Runtime offline | Run `nocobase-runner status` on the machine; check the service and network |
-| Tool missing or signed out | Install and sign in as the service's system user, then check again |
-| Tool works in a terminal but not the service | Run `nocobase-runner service install` from the correct terminal |
-| Task does not start | Check status, predecessors, initialization, and queue reasons |
-| A task waits while other runners are idle | Check the [Agent queue](../use/my-tasks.md#agent-queue). Check whether the original runner is full or another step of the same task is still running there. See [How Studio selects a runtime](../configure/runtimes.md#runtime-selection). |
-| An online runner shows **Paused** | Check for **Low disk**, **Low memory**, or **High CPU** beside the status. Open **System resources** to check the [recovery conditions](../configure/runtimes.md#set-resource-thresholds). If disk space is low, [clean up workspaces](../configure/runtimes.md#inspect-and-maintain). |
-| Work pauses after many runs | Inspect the task run limit and repeated failures before continuing |
-| Tool quota exhausted | If the reset time is known, the issue waits for it. After three consecutive rate-limit failures, the owner can continue, change the Agent, or switch runners. Unpushed changes stay on the original runner. |
+| Saving the connection says the token cannot see the group | Compare the GitLab deployment subpath and full group path spelling against the repository URL; verify the token's owning group, expiration date, and `api` scope |
+| Connection looks healthy, but checkout fails with `HTTP Basic: Access denied` | Expand the connection card's repository list to verify which connection and clone method the project uses; if personal Git authorization is active, also check that personal account's access to the private repository |
+| Task reports platform CLI not found (e.g., `glab: command not found`) | On the runner that executed the task, verify the CLI as the service's system user and rerun `nocobase-runner service install` to refresh the service `PATH` |
+| Check failed, but job logs cannot be read | Confirm the failure came from GitLab CI and that the project path, MR number, and account have permission to read pipelines. You can verify directly on the runner using `glab ci get --merge-request <mr-number> -R <repo-path>` and `glab ci trace <job-id> -R <repo-path>` |
+| Manually linking an MR fails to read the MR or shows no checks | Verify the repository path and MR number, and confirm Studio's GitLab connection has permission to read both the MR and its pipelines |
 
-Use **Start** for backlog tasks. A task can legitimately queue while shared runtimes are busy. See [Follow progress](../use/follow-progress.md).
+For token scopes on other platforms, SSH key testing, and personal authorization toggles, see [Git platforms](../configure/git.md).
 
-If a model stays queued, check the runtimes available to the task owner. At least one needs to be online, signed in to the matching tool and model, and have a free execution slot.
+### Checks, PR previews, and delivery
 
-When Studio shows a request ID, copy it from the error details. Give the administrator the ID, task, runtime, and time of the error so they can export the relevant Studio and runtime logs. GitLab CI job logs are available on GitLab.
-
-## Checks, previews, and merging
-
-When results are missing, check the repository's selected source. Code-host CI, external CI, and Agent self-check do not combine their results. See [Configure repository checks](../configure/checks.md).
-
-If a preview is missing, check **No preview environment** on the issue, then verify the [repository build mode](../configure/pr-previews.md) and current commit. For CI builds, check the build records, connectivity to Studio, and the PR’s `no-preview` label.
-
-For `BUILD_TARGET_MISMATCH`, run the rebuild command in the error. It targets the destination platform and Node.js version. Upload the rebuilt archive.
-
-Resolve conflicts, draft state, or pending checks before merging. Overriding failed or missing checks requires permission and does not bypass code-host protection.
-
-If a merged PR has not updated the task, allow time for synchronization and check whether all linked PRs have merged.
-
-## Email and delivery
-
-If an invitation shows **Email not sent**, copy the link and check `app.publicOrigin` and the mailer in `config.yml`. If password resets arrive but invitations do not, check whether `users.invitations.mailer` selects a different service. See [Invitation email](../admin/notifications.md#invitation-email).
-
-If a deployment is awaiting approval, ask an environment approver to review the application and artifact in their inbox. After production deployment, the lead must [record the version](../project/release.md#record-the-production-version) before delivery marks update.
+- **No check results appear**: Verify the repository's configured check source—code-host CI, external CI, and Agent self-checks operate independently and do not mix results. See [Repository checks](../configure/checks.md).
+- **No PR preview is created**: Make sure **No preview environment** is not checked on the task and the PR does not carry the `no-preview` label, then check the repository build mode, build records for the latest commit, and CI-to-Studio connectivity. See [PR previews](../configure/pr-previews.md).
+- **Deployment fails with `BUILD_TARGET_MISMATCH`**: The uploaded build artifact does not match the target hosted environment's OS/architecture or Node.js version. Rebuild for the target platform and Node.js version shown in the error and upload again.
+- **PR is merged, but the task is not completed**: Wait for the next webhook or poll cycle and confirm all PRs linked to the task are merged. Resolve any merge conflicts, draft state, or failing required checks first.
+- **Deployment stays awaiting approval or the production version is outdated**: Protected environments require approval from an environment approver. After deploying to production, record the production release on the project's Releases page to update delivery status—see [Releases overview](../release/overview.md).

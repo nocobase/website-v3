@@ -1,79 +1,69 @@
 ---
-title: 常见问题与排错
-description: 排查安装、Git、运行环境、任务和交付中的常见问题。
+title: 常见问题
+metaDescription: 优先借助本地 Coding Agent 定位问题，并按安装与登录、运行环境与并发、代码平台与预览三大场景快速排查 Studio 常见异常。
 ---
 
-可以把现象、相关任务和错误信息交给本地 Coding Agent 排查。不要在提示词中粘贴密码或令牌。已连接 Studio 的 Agent 可用 `nb-studio` 查询状态。
+遇到报错、任务卡住或预览无法打开时，先交给已连接 Studio 的本地 Coding Agent 查状态与日志，再对照下方按场景整理的排查清单定位根因。
+
+## 优先直接问本地 Coding Agent
+
+如果你已按[用本地 Agent 运维 Studio](../admin/local-agent-ops.md)搭好本地运维入口（或按[在本地 Coding Agent 中使用](../join/local-agent.md)接好 `nb-studio`），不需要手工翻找界面和命令行——直接把报错现象、任务编号和界面复制的「请求 ID」发给本地 Coding Agent，让它调用 `nb-studio` 拉取任务状态、运行记录、执行机状态和脱敏诊断日志一起分析（切勿在提示词中粘贴密码、令牌或密钥）：
+
+```prompt
+任务 PM-12 在执行机上卡在排队状态，刚才界面报错的请求 ID 是 req_xxx。帮我用 nb-studio 查一下这个任务、相关运行环境和最近的运行记录，告诉我卡在哪里以及该怎么处理。
+```
+
+遇到跨服务端与执行机的复杂异常时，按以下三步配合诊断日志包查因：
+
+1. 点击报错详情中的「复制请求 ID」，记下任务编号、涉及的运行环境与发生时间。
+2. 在「设置 › 诊断 › 日志」或通过 `nb-studio logs export` 导出自动脱敏后的服务端与运行环境日志包，详见[诊断日志](../admin/logs.md)。
+3. 用 `nb-studio logs timeline` 按请求 ID 合并多端时间线，并把生成的 `timeline.jsonl` 交给本地 Coding Agent 分析。
 
 ## 安装与登录
 
-| 问题 | 检查方法 |
+| 现象 | 检查与处理方法 |
 | --- | --- |
-| 看不到登录页 | 使用 `https://studio.example.com/main/`，检查容器健康和反向代理 |
-| 初始账号无法登录 | 核对部署时的 `INITIAL_ADMIN_USERNAME` 与密码；修改环境变量不会重置已有账号 |
-| 容器反复重启 | 查看 `docker compose logs --tail=100 studio`；检查配置文件、数据库连接和 storage 写权限 |
-| CLI 批准后未登录 | 保持登录命令运行，过期后用新验证码重试 |
+| 打开域名看不到登录页 | 确认访问路径包含 `/main/`（如 `https://studio.example.com/main/`），并检查容器健康状态与反向代理转发规则，见[部署 Studio](../setup/install.md) |
+| 初始管理员无法登录 | 核对首次初始化时设置的 `INITIAL_ADMIN_USERNAME` 与密码；后续修改该环境变量不会重置已有账号 |
+| 容器反复重启 | 运行 `docker compose logs --tail=100 studio`，重点核对 `config.yml` 语法、数据库连接与 `storage` 目录写权限 |
+| CLI 批准后仍未登录 | 保持终端里的 `nb-studio login` 命令处于运行状态，直到浏览器批准完成；验证码过期后重新执行获取新码 |
+| 邀请邮件提示未发送 | 先在弹窗中复制邀请链接发给成员应急，再检查 `config.yml` 中的 `app.publicOrigin`、`mailers` 及 `users.invitations.mailer`，详见[通知配置](../admin/notifications.md#邀请邮件) |
+| 看不到部分高级功能入口 | 确认当前账号在目标项目中具备相应角色与页面访问权限（见[成员与角色](../admin/members-and-roles.md)）；质量管理模块同时受实例版本与项目访问权限控制，见[质量管理](../quality/overview.md) |
 
-安装步骤见[部署 Studio](../setup/install.md)，密码恢复见[通知与推送](../admin/notifications.md)。
+## 运行环境与并发
 
-看不到「需求负责人」或「质量」时，先核对当前 Studio 的[版本](../setup/index.md#选择版本)。要查看项目质量数据，还需有该项目的访问权限。
-
-## Git 连接
-
-GitHub 拒绝内网 Webhook 地址时，关闭 Webhook，使用轮询。新仓库创建后不可见时，检查 GitHub App 的安装范围，将仓库加入授权后按[已有仓库](../project/settings.md#接入已有仓库)接入。
-
-个人 Git 账号只有只读权限时，不能推送 PR。为该账号授予仓库写权限，或按团队安排使用工作区连接。详见[代码平台](../configure/git.md)。
-
-### 排查 GitLab 仓库和流水线
-
-| 现象 | 先检查什么 |
+| 现象 | 排查与处理方法 |
 | --- | --- |
-| 保存时提示令牌看不到群组 | 从仓库 URL 核对 GitLab 的部署路径和群组拼写。检查令牌所属群组、有效期及 `api` 范围 |
-| 连接显示正常，检出却报 `HTTP Basic: Access denied` | 展开连接卡片的仓库列表，核对项目实际使用的连接和克隆地址。使用个人 Git 授权时，也检查该账号对这个私有仓库的权限 |
-| 任务提示 `glab: command not found` | 在任务实际使用的执行机上，用运行服务的系统用户检查 `glab --version` 和服务的 PATH |
-| 能看到检查失败，读不到日志 | 先确认失败项来自 GitLab CI。让 Agent 在该仓库的任务运行中查询 MR 流水线，再按作业 ID 读取日志。返回 404 时，核对项目路径、编号和本次任务使用的账号权限 |
-| 手动关联 MR 时提示无法读取 | 核对仓库路径和 MR 编号，再确认 Studio 的 GitLab 连接能读取该 MR。MR 不存在或凭据无法读取时，Studio 不会保存关联。若关联成功但缺少检查结果，检查该连接读取流水线的权限。 |
+| 运行环境显示离线 | 在执行机上以运行服务的系统用户执行 `nocobase-runner status`，检查后台服务进程、网络连通性与 Studio 地址 |
+| 编码工具未安装或未登录 | 切换到运行服务的系统用户完成编码工具安装与登录，再回到 Studio「运行环境」页面重新检测 |
+| 终端可用，但后台服务找不到工具 | 在工具可正常执行的终端重新运行 `nocobase-runner service install`，重新捕获 `PATH` 和代理变量 |
+| 任务处于「待规划」不自动推进 | 先点击「开始」交由调度 Agent 推进；同时检查前置任务、项目初始化状态与队列原因 |
+| 有其他空闲执行机但任务仍在排队 | 在[我的任务](../use/my-tasks.md#agent-queue)的「Agent 队列」视图查看等待原因；检查原执行机是否满载、同一任务是否仍有步骤在运行，或可用执行机中是否有已登录目标工具与模型的在线机器。调优规则见[运行环境调优](../configure/runtime-tuning.md) |
+| 执行机在线但状态为「已暂停」 | 查看状态旁的「磁盘不足」「内存紧张」或「CPU 过载」标签，按[运行环境调优](../configure/runtime-tuning.md)恢复条件处理；磁盘不足时可通过 `nocobase-runner gc` 清理旧工作目录。团队执行机建议至少 **16 核 / 32 GB 内存 / 200 GB 磁盘**，本机试用建议 **并发 2 / 8 GB 内存** 起步，见[硬件与容量规划](../setup/hardware.md) |
+| 编码工具额度耗尽或限流 | 有明确重置时间时任务会自动等待恢复；连续三次限流失败后，负责人可选择继续、更换 Agent 或更换执行机，未推送代码仍保存在原执行机工作目录，详见[跟进进展](../use/follow-progress.md) |
 
-例如，查看 `inventory-team/warehouse` 的 MR 12 和其中的作业 345。替换为实际编号：
+## 代码平台与预览
 
-```bash
-glab ci get --merge-request 12 -R inventory-team/warehouse
-glab ci trace 345 -R inventory-team/warehouse
-```
+### GitHub、GitLab 与仓库权限
 
-## 运行环境与任务
+- **内网环境 Webhook 报错**：代码平台无法回调内网地址时，在「设置 › 集成 › Git」中关闭该连接的 Webhook，改由 Studio 每分钟轮询。
+- **新建仓库未出现在列表**：检查 GitHub App 的安装范围是否为「All repositories」或是否已手动勾入该仓库，随后在[项目设置](../project/settings.md)中关联。
+- **个人 Git 账号无法推送 PR**：个人账号只有目标仓库只读权限时无法推送开发分支，请补充仓库写权限，或按团队约定改用团队连接。
 
-| 现象 | 下一步 |
+| GitLab 现象 | 排查重点 |
 | --- | --- |
-| 环境离线 | 在机器上运行 `nocobase-runner status`，检查服务与网络 |
-| 工具未安装或未登录 | 用运行服务的系统用户安装和登录，再重新检测 |
-| 终端可用，后台找不到工具 | 在正确终端运行 `nocobase-runner service install` |
-| 任务不开始 | 查看状态、前置任务、初始化进度和队列等待原因 |
-| 其他执行机空闲，任务仍在排队 | 在 [Agent 队列](../use/my-tasks.md#agent-queue)查看等待原因。检查原执行机是否满载，或同一任务是否还有步骤在运行。详见[任务如何选择运行环境](../configure/runtimes.md#runtime-selection) |
-| 执行机在线，但状态为「已暂停」 | 查看状态旁的「磁盘不足」「内存紧张」或「CPU 过载」标签。打开「系统资源」，按[资源阈值](../configure/runtimes.md#设置资源阈值)下方的恢复条件排查。磁盘不足时可[清理工作目录](../configure/runtimes.md#检查与维护) |
-| 多次运行后暂停 | 查看是否达到任务运行上限，确认问题后继续 |
-| 工具额度耗尽 | 有明确重置时间时，任务等待额度恢复。连续三次因限流失败后，负责人可选择继续、更换 Agent 或更换执行机。未推送的改动仍保留在原执行机 |
+| 保存连接时提示令牌看不到群组 | 对照仓库 URL 核对 GitLab 部署子路径与群组完整路径拼写；检查令牌所属群组、有效期及是否勾选 `api` 范围 |
+| 连接显示正常，检出时报 `HTTP Basic: Access denied` | 展开连接卡片的仓库列表，确认项目绑定的连接与克隆方式；如启用了个人 Git 授权，同时核对个人账号对该私有仓库的权限 |
+| 任务提示平台 CLI 未找到（如 `glab: command not found`） | 在实际执行任务的机器上，以运行服务的系统用户检查对应 CLI 是否可用，并重新运行 `nocobase-runner service install` 刷新服务 `PATH` |
+| 能看到检查失败但读不到作业日志 | 确认失败项来自 GitLab CI，且项目路径、MR 编号与所用账号具备读取流水线权限；必要时可直接在执行机上用 `glab ci get --merge-request <MR编号> -R <仓库路径>` 和 `glab ci trace <作业ID> -R <仓库路径>` 验证权限 |
+| 手动关联 MR 提示无法读取或缺少检查结果 | 核对仓库路径与 MR 编号是否正确，并确认 Studio 的 GitLab 连接具备读取该 MR 及流水线的权限 |
 
-待规划任务先点「开始」。共享运行环境忙碌时，任务可能正常排队。具体状态见[跟进任务](../use/follow-progress.md)。
+其他平台的令牌范围、SSH 密钥测试与个人授权开关见[代码平台集成](../configure/git.md)。
 
-想用的模型一直排队时，检查开发负责人能使用哪些执行机。这些机器中至少有一台需要在线、已登录对应工具和模型，并有空闲执行名额。
+### 检查、PR 预览与交付
 
-Studio 报错时，复制错误详情中的请求 ID，连同任务编号、执行机和发生时间交给管理员。管理员可导出对应时段的 Studio 和执行机日志。GitLab 流水线的作业日志需在 GitLab 中查看。
-
-## 检查、预览与合并
-
-没有检查结果时，先核对仓库选择的检查来源。代码平台 CI、外部 CI 和 Agent 自检互不混用，见[配置仓库检查](../configure/checks.md)。
-
-没有预览时，先看任务是否开启「不需要预览环境」，再核对[仓库的构建方式](../configure/pr-previews.md)和当前提交。使用 CI 时，还要检查构建记录、流水线到 Studio 的网络和 PR 上的 `no-preview` 标签。
-
-出现 `BUILD_TARGET_MISMATCH` 时，部署包与目标环境不兼容。复制错误中给出的命令，按目标平台和 Node.js 版本重新构建并上传。
-
-PR 冲突、草稿或检查尚未结束时，先解决阻塞。失败或缺失检查的强制合并需要相应权限，代码平台保护规则仍有效。
-
-已在 Git 平台合并但任务未更新时，等待同步，并检查所有关联 PR 是否都已合并。
-
-## 邮件与交付
-
-邀请结果显示「邮件未发送」时，可先复制邀请链接。检查 `config.yml` 中的 `app.publicOrigin` 和发件服务。若密码重置邮件能收到，但邀请邮件收不到，再检查 `users.invitations.mailer` 是否指定了其他服务。见[邀请邮件](../admin/notifications.md#邀请邮件)。
-
-部署显示「等待审批」时，请环境审批人在收件箱核对应用和制品。生产部署完成后，需要负责人[记录生产版本](../project/release.md#记录生产版本)，发布页才会更新交付标记。
+- **看不到检查结果**：先核对仓库选择的检查来源（代码平台 CI、外部 CI 与 Agent 自检相互独立，不会混用），见[仓库检查](../configure/checks.md)。
+- **没有生成 PR 预览**：确认任务未开启「不需要预览环境」且 PR 未打 `no-preview` 标签，再核对仓库构建方式、当前最新提交的构建记录及 CI 到 Studio 的网络连通性，见[PR 预览](../configure/pr-previews.md)。
+- **部署报 `BUILD_TARGET_MISMATCH`**：说明上传的构建产物与目标托管环境的系统平台或 Node.js 版本不兼容；按报错提示中的目标架构与 Node.js 版本重新构建并上传。
+- **PR 已合并但任务未完成**：等待下一次 Webhook 或轮询同步，并检查该任务关联的所有 PR 是否都已合并；存在冲突、草稿或未通过必需检查时需先解除阻塞。
+- **部署停在「等待审批」或生产版本未更新**：受保护环境需由环境审批人批准；生产部署完成后需在项目发布页登记生产版本以更新交付状态，详见[发布概览](../release/overview.md)。

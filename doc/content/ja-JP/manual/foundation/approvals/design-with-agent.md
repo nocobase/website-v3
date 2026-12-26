@@ -68,25 +68,25 @@ NocoBase 3 の承認フローの設計・編成には、まず **エージェン
 - **承認の変更**: デザイナーで **Ask Agent** をクリックします。現在開いている承認とバージョンを自動で認識します。
 - **フィールドの補完**: **Form fields** で **Complete with Agent** をクリックし、既存フィールドの多言語ラベル、選択肢文言、表示スタイルを補完します。
 
-![承認管理でオンラインエージェントに設備購買の承認の新規作成を依頼した画面。パネルにはできることとできないことが表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request.webp)
+![承認管理でオンラインエージェントに設備購買の承認の新規作成を依頼した画面。パネルにはできることとできないことが表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request-20261225-ja.webp)
 
 作業完了後、エージェントは変更内容、チェック結果、典型的なデータで通過する経路を報告します。
 
-![エージェントの返信。チェックの結果、2 つの金額での試算結果、調整できる内容が表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply.webp)
+![エージェントの返信。2 つの金額での試算結果、テスト結果、調整できる既定値と引き継ぎ手順が表示されている](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply-20261225-ja.webp)
 
-続いてデザイナーで次の 3 ステップを確認します（下例は財務承認の基準額を 1,000 ドル超から 1,500 ドル超へ変更し、財務による追加署名を許可したケースです）。
+続いてデザイナーで次の 3 ステップを確認します（以下は経費精算の V2 下書きの例です）。
 
-1. **バージョンとフローの確認**: バージョン番号がエージェントの返信と一致すること（①）、条件と金額が要件どおりであること（②）、`Changed` マークが付いたステップ（③）を確認します。
+1. **バージョンとフローの確認**: バージョン番号がエージェントの返信と一致すること（①）、条件と金額が要件どおりであること（②）、`変更あり` マークが付いたステップ（③）を確認します。
 
-   ![デザイナーの V2 の下書き。バージョン番号、金額の条件、財務の承認の 3 か所に印がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version.webp)
+   ![デザイナーの V2 の下書き。バージョン番号、金額の条件、財務合議ノードの 3 か所に印がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226-ja.webp)
 
-2. **テスト結果の確認**: **More actions › Test results** で **Run tests** をクリックし、失敗がないこと（①）と各ルールに対応するテストがあること（②）を確認します。
+2. **テスト結果の確認**: **その他 › テスト結果** で **テストを実行** をクリックし、失敗がないこと（①）と各ルールに対応するテストがあること（②）を確認します。
 
-   ![テスト結果のダイアログ。成功数とケースの一覧の 2 か所に印がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests.webp)
+   ![テスト結果のダイアログ。成功数とケースの一覧の 2 か所に印がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests-20261226-ja.webp)
 
-3. **変更概要の確認**: **Use this version** をクリックし、確定前にテスト結果（①）、現在のバージョンからの差分（②）、読み書きする業務データ（③）を確認します。
+3. **変更概要の確認**: **このバージョンを使用** をクリックし、確定前にテスト結果（①）、現在のバージョンからの差分（②）、読み書きする業務データ（③）を確認します。
 
-   ![V2 を使用する前の確認ダイアログ。テスト結果、変更の概要、データアクセスの 3 か所に印がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes.webp)
+   ![V2 を使用する前の確認ダイアログ。テスト結果、変更の概要、データアクセスの 3 か所に印がある](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes-20261226-ja.webp)
 
 問題なければ確定します。修正が必要な場合はキャンセルし、引き続き対話で調整します。
 

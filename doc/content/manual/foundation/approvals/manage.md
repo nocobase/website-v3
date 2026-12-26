@@ -28,15 +28,18 @@ Open the Items tab to view requests by status. You can filter by approval, or se
 
 Click a row to open the request and see its details and the comments at each step.
 
-![The Items tab of approval management, listing all requests by status with their current step](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-items.png)
+![The Items tab of approval management, listing all requests by status with their current step](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-items-20261225.webp)
 
 ## Deal with stuck requests
 
-### Transfer as an administrator
+### Reassign as an administrator
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-When a handler is unavailable, open the request, click **Transfer (administrator)** and choose who takes over.
+When a handler is unavailable, open the request, click **Reassign** in the header, and choose the task and the new handler.
+
+- **Separate from handler transfer**: the dialog and activity record it as an administrator reassignment; if no one has acted on the request yet, reassigning does not block the applicant from withdrawing.
+- **Follows the people range**: only people allowed by the approval's or step's people range can be chosen; if the recipient already has an open task at the same step, the dialog warns that each task must be handled separately.
 
 ### Assign a handler
 
@@ -70,14 +73,14 @@ When someone leaves or changes jobs, pass their unhandled tasks to someone else:
 3. Review the tasks in the preview and confirm.
 4. Each batch moves up to 200 tasks. If some remain, keep confirming until all are done.
 
-![Task handover: after you choose who hands over and who takes over, the tasks to move are previewed](https://static-docs.nocobase.com/v3/manual/foundation/approvals-delegate.webp)
+![Task handover: after you choose who hands over and who takes over, the tasks to move and any active delegation warning are previewed](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-delegate-20261225.webp)
 
 Keep in mind:
 
 - Only unhandled tasks move. Copies stay with the original person.
 - If the person handing over has an active delegation, the page tells you. It is not moved with the tasks and does not end automatically, so deal with it separately.
 - Later approvals still find people by role, so adjust the roles of the person handing over as well.
-- If the person taking over already has a task in the same step, the handover cannot go ahead. Choose someone else, or leave out that approval.
+- If the recipient is outside a step's people range or already has a task in the same step, the preview lists those tasks separately as skipped with the reason, while the eligible tasks can still be handed over.
 
 ## Default notifications
 

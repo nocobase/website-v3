@@ -31,7 +31,7 @@ description: 在审批设计器里设置表单、流程节点、处理人、字�
 - **审批单展示**：设置审批单标题和摘要字段。某一步看不到的字段，不会出现在那一步的摘要里。
 - **打印**：可以添加公司自己的 Word 模板（`.docx`），用变量填入审批内容，并设置什么状态下、谁可以打印。模板随版本保存；不设置时使用自带的“标准单据”。
 
-![“基本信息”页签：发起入口和审批单展示](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic.webp)
+![“基本信息”页签：发起入口和审批单展示](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-basic-20261225-zh.webp)
 
 ## 表单字段
 
@@ -39,13 +39,13 @@ description: 在审批设计器里设置表单、流程节点、处理人、字�
 
 采购明细这类多行内容用子表字段，可以逐行填写，也可以从业务表选择已有记录。旁边的“发起表单”可以预览和试填。
 
-![“表单字段”页签的字段列表，旁边的“发起表单”可以预览和试填](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-form-fields.webp)
+![“表单字段”页签的字段列表，旁边的“发起表单”可以预览和试填](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-form-fields-20261225-zh.webp)
 
 ## 流程画布
 
 在流程图里点击步骤之间的 **＋** 添加节点，点击节点打开它的设置。
 
-![“流程设计”页签的流程图：经理审批和按金额分支的财务审批，右侧是发起节点的设置](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow.webp)
+![“流程设计”页签的流程图：经理审批和按金额分支的财务审批，右侧是发起节点的设置](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225-zh.webp)
 
 ### 节点类型
 
@@ -78,7 +78,7 @@ description: 在审批设计器里设置表单、流程节点、处理人、字�
 - 按部门和上级选人需要启用部门插件，申请人也要有主部门。上级选择 **优先按直属关系** 时，还需要企业版的直属上级功能。
 - 点击 **预览用户**，在“以谁发起”里选一个人，就能看到他提交时由谁处理，以及是怎样找到的。
 
-![经理审批节点的设置：展开的“添加人员”菜单把选项分成三组，旁边是“预览用户”](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee.webp)
+![经理审批节点的设置：展开的“添加人员”菜单把选项分成三组，旁边是“预览用户”](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee-20261225-zh.webp)
 
 > [!NOTE]
 > 按部门和上级选人的审批请在设计器里维护，目前还不能随应用仓库构建，原因见[按部门和上级选人](../../../core/using-plugins/approvals/files.md#按部门和上级选人)。
@@ -101,11 +101,13 @@ description: 在审批设计器里设置表单、流程节点、处理人、字�
 | 会签 | 所有人同意，可以按顺序 |
 | 按比例、按人数 | 达到设定的比例或人数 |
 
-### 允许的操作
+### 允许的操作与人员范围
 
-逐项设置这一步能不能拒绝、退回、转交、委托和加签，以及意见是否必填。应用里有[自定义审批操作](../../../core/using-plugins/approvals/actions.md)时，也在这里打开。
+逐项设置这一步能不能拒绝、退回、转签、委托和加签，以及意见是否必填。应用里有[自定义审批操作](../../../core/using-plugins/approvals/actions.md)时，也在这里打开。
 
-![财务审批节点的“允许的操作”：打开了自定义操作 Request info（请求补充说明）和加签](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-actions.webp)
+点击 **配置人员** 可以限制转签、加签、管理员改派和待办交接的可选人员范围：既可以在发起节点设置整个审批的默认范围（支持勾选“排除申请人”），也可以在单个节点上单独覆盖；其中的“指定用户”按环境各自保存。
+
+![财务审批节点的“允许的操作”：可配置拒绝、退回、自定义操作、转签及人员范围、委托和加签](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-actions-20261225-zh.webp)
 
 ### 字段权限
 
@@ -115,7 +117,7 @@ description: 在审批设计器里设置表单、流程节点、处理人、字�
 - 新增的字段在发起和退回修改时可编辑，在其他步骤只读。需要保密的字段，记得在相应步骤改为隐藏。
 - 同一步的人看到的字段相同；需要看到不同内容时，拆成两步。
 
-![财务审批节点的“字段”页签，每个字段可选隐藏、只读、可编辑或必填](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-permissions.webp)
+![财务审批节点的“字段”页签，每个字段可选隐藏、只读、可编辑或必填](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-permissions-20261225-zh.webp)
 
 ### 自定义节点页面
 
@@ -132,7 +134,7 @@ description: 在审批设计器里设置表单、流程节点、处理人、字�
 
 用 **插入变量** 插入审批单标题、步骤名称或意见，下方用示例数据预览。每种语言分别保存。
 
-![“通知”页签，按事件列出接收人、发送渠道和文案来源](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications.webp)
+![“通知”页签，按事件列出接收人、发送渠道和文案来源](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-notifications-20261225-zh.webp)
 
 ## 事件与代码视图
 
@@ -143,7 +145,7 @@ description: 在审批设计器里设置表单、流程节点、处理人、字�
 - **事件**：列出审批在哪些时机会自动执行什么、读写哪些表。打开 **仅显示已定义** 可以隐藏没有用到的时机。要修改时，点击 **让 Agent 修改**。
 - **代码**：显示审批的全部文件，可以查找内容、查看和当前版本的差异。打开 `flow.json` 时，右侧会显示对应节点的设置。
 
-![“事件”视图：按时机列出审批会自动执行的动作、触发条件和读写的数据表](https://static-docs.nocobase.com/v3/manual/foundation/approvals-events.webp)
+![“事件”视图：按时机列出审批会自动执行的动作、触发条件和读写的数据表](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-events-20261225-zh.webp)
 
 ## 上线前检查
 
@@ -153,7 +155,7 @@ description: 在审批设计器里设置表单、流程节点、处理人、字�
 
 都通过后，点击 **使用此版本**。
 
-![模拟提交：填入一组数据后，显示会经过的步骤和处理人](https://static-docs.nocobase.com/v3/manual/foundation/approvals-sim.webp)
+![模拟提交：填入一组数据后，显示会经过的步骤和处理人](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-sim-20261225-zh.webp)
 
 ## 设计器与 Agent 分工
 

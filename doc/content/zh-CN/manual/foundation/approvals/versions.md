@@ -22,7 +22,7 @@ NocoBase 3 将每个审批的表单字段、节点权限、流程图、选人规
 - **专业版**：点击 **复制为新版本**，修改副本。
 - **社区版**：让本地 Agent 修改仓库里的审批，重新发布后得到新的候选版本。
 
-![版本历史：V2 是待使用的草稿，行菜单里有使用版本和删除版本两项，V1 是当前版本](https://static-docs.nocobase.com/v3/manual/foundation/approvals/version-history.png)
+![版本历史：V2 是待使用的草稿，行菜单里有对比、复制、导出、使用和删除等操作，V1 是当前生效版本](https://static-docs.nocobase.com/v3/manual/foundation/approvals/version-history-20261225-zh.webp)
 
 ## 启用审批
 
@@ -31,7 +31,7 @@ NocoBase 3 将每个审批的表单字段、节点权限、流程图、选人规
 - 全新审批的 V1 就是当前版本，核对后点击页头的 **启用**，别人才能发起。专业版可以在确认使用 V1 时勾选 **同时启用此审批流程**，一次完成。
 - 停用只关闭发起入口，进行中的审批单照常走完。
 
-![专业版第一次使用 V1 的确认弹窗，勾选了“同时启用此审批流程”](https://static-docs.nocobase.com/v3/manual/foundation/approvals/enable-version.webp)
+![专业版第一次使用 V1 的确认弹窗，勾选了“同时启用此审批流程”](https://static-docs.nocobase.com/v3/manual/foundation/approvals/enable-version-20261225-zh.webp)
 
 ## 上线前验证
 
@@ -44,7 +44,7 @@ NocoBase 3 将每个审批的表单字段、节点权限、流程图、选人规
 2. **运行测试**：在 **更多操作 › 测试结果** 里点击 **运行测试**，确认没有失败。
 3. **对比差异**：在 **版本历史** 里点击新版本旁的 **与当前版本比较**，核对流程、处理人和数据访问的变化。
 
-![V2 与 V1 的比较：按节点、设置、文案和文件列出变化](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions.webp)
+![V2 与 V1 的比较：按节点、设置、文案和文件列出变化](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261225-zh.webp)
 
 确认无误后，再点击 **使用此版本**。
 
@@ -60,7 +60,7 @@ NocoBase 3 将每个审批的表单字段、节点权限、流程图、选人规
 
 专业版会在确认前列出和当前版本相比的改动、会读写哪些业务数据，以及最近一次测试的结果：
 
-![专业版点击“使用此版本”后的确认弹窗：测试结果和与当前版本相比的变更摘要](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version.webp)
+![专业版点击“使用此版本”后的确认弹窗：测试结果和与当前版本相比的变更摘要](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261225-zh.webp)
 
 社区版里，会读写业务数据的旧版本可能提示需要重新构建。对本地 Agent 说：
 
@@ -99,7 +99,7 @@ NocoBase 3 将每个审批的表单字段、节点权限、流程图、选人规
 
 在 **版本历史** 里展开 **Git 交付记录**，查看每次部署的时间、提交号和生成的版本。没有生成版本时会说明原因。
 
-![版本历史：展开的 Git 交付记录列出启动时导入的 V1 和 V2；V2 尚未使用，下方是当前的 V1](https://static-docs.nocobase.com/v3/manual/foundation/approvals/git-deliveries.webp)
+![版本历史：展开的 Git 交付记录列出导入的候选版本，下方显示待使用的 V3 与当前生效的 V2](https://static-docs.nocobase.com/v3/manual/foundation/approvals/git-deliveries-20261225-zh.webp)
 
 ### 多环境处理人
 

@@ -27,8 +27,8 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 | 拒绝 | 审批 | `actions.reject`（默认允许）、`actions.rejectNeedsComment` | 默认必填 |
 | 完成办理 | 办理 | `actions.doneNeedsComment` | 默认选填 |
 | 退回 | 审批、办理 | `actions.return`：申请人（默认）、上一个处理节点、走过的任一节点，或不允许 | 总是必填 |
-| 转交（专业版） | 审批、办理 | `actions.transfer`，默认允许 | 选填 |
-| 加签（专业版） | 审批、办理 | `actions.addSigner`：不允许（默认）、加签人处理后直接往下（`next`）、加签人提意见后回到我（`back`） | 选填 |
+| 转签（专业版） | 审批、办理 | `actions.transfer`，默认允许；受节点或审批默认的人员范围限制 | 选填 |
+| 加签（专业版） | 审批、办理 | `actions.addSigner`：不允许（默认）、加签人处理后直接往下（`next`）、加签人提意见后回到我（`back`）；受人员范围限制 | 选填 |
 | 评论 | 任意 | — | 评论内容必填 |
 
 审批节点的审批方式决定多人时如何得出这一步的结论：或签、会签和顺序会签两版都有，按比例和按人数表决（`mode: "vote"`）由专业版提供；表决时一次拒绝计为一张反对票。
@@ -50,7 +50,7 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 | --- | --- | --- |
 | 终止 | `approvalFlows.documents/manage`，审批单进行中或待修改（已撤回或被退回） | 原因必填 |
 | 允许管理员使用的自定义操作 | `approvalFlows.documents/view` 和 `approvalFlows.documents/manage` | 按操作的定义 |
-| 转交（管理员，专业版） | `approvalFlows.documents/manage` | 选填 |
+| 改派（管理员，专业版） | `approvalFlows.documents/manage`，遵循人员范围且保留无人审批前的撤回规则 | 选填 |
 | 指定处理人（专业版） | `approvalFlows.documents/manage`，环节有待指定处理人的任务 | 不需要 |
 | 催办（专业版） | `approvalFlows.documents/manage`，不受频率限制 | 不需要 |
 | 重试外部同步（专业版） | `approvalFlows.documents/manage`，钩子登记的外部写入或外部服务调用失败 | 不需要 |
@@ -67,9 +67,9 @@ description: 按发起人、处理人、加签人、抄送人和管理员查看�
 
 问题和回复会显示在审批单动态里，能查看审批单的人都能看到；双方各收到一条站内通知。这两个操作不授予额外的查看权限、不计票、不改变处理人，也不影响审批结论。
 
-![财务在“请求补充说明”弹窗里选择经理并填写问题](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-dialog.webp)
+![两栏布局下财务在自定义操作弹窗里选择之前的审批人并填写问题](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-dialog-20261225-zh.webp)
 
-![经理回复后，问答显示在财务这一步的动态里](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-activity.webp)
+![经理回复后，问答记录显示在审批单右侧的流程动态里](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-activity-20261225-zh.webp)
 
 一个自定义操作由三部分组成：服务端注册操作的逻辑，客户端注册按钮，审批版本在节点上开启它。运行示例应用的步骤见它的 [README](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/README.MD)。
 

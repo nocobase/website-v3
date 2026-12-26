@@ -7,7 +7,7 @@ NocoBase 3 includes built-in enterprise approvals. Each approval has its own for
 
 Configuring multi-branch conditions, role permissions and data links node by node is slow and error-prone. NocoBase 3 pairs approvals with Agent orchestration: describe business rules in plain language, and an Agent generates the form, flow, field permissions and automated tests for an administrator to review and enable.
 
-![The approval designer, with the current version, a flow that branches by discount, and the settings for approvers and the approval method](https://static-docs.nocobase.com/v3/manual/foundation/approvals-designer.webp)
+![The approval designer, with the current version, a flow that branches by amount, and the settings for approvers and the approval method](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-designer-20261225.webp)
 
 ## When to use approvals
 
@@ -42,7 +42,7 @@ The default application template includes Community approvals. Pro builds on it 
 | Business data | Runs delivered local-table hooks | Write hooks, sync external systems |
 | Output | View online | Print, Word templates, CSV |
 | Versions | History, switch, delete | Copy, compare, import, export |
-| Administration | View all, terminate | Transfer, assign, hand over tasks |
+| Administration | View all, terminate | Reassign, assign, hand over tasks |
 | Notifications | Application defaults | Overrides by flow and node |
 
 ## Getting started

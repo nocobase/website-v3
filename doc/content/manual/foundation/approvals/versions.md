@@ -22,7 +22,7 @@ Once a version has had a request, it can no longer be changed. Requests in progr
 - **Pro**: click **Copy as new version** and change the copy.
 - **Community**: have a local Agent change the approval in the repository. Releasing it again gives you a new candidate version.
 
-![Version history: V2 is a draft waiting to be used, with actions to use or delete it, and V1 is the current version](https://static-docs.nocobase.com/v3/manual/foundation/approvals/version-history.png)
+![Version history: V2 is a draft waiting to be used, with actions to compare, copy, export, use or delete it, and V1 is the active version](https://static-docs.nocobase.com/v3/manual/foundation/approvals/version-history-20261225.webp)
 
 ## Enable an approval
 
@@ -31,7 +31,7 @@ Once a version has had a request, it can no longer be changed. Requests in progr
 - In a brand-new approval, V1 is already the current version. Review it and click **Enable** in the header so that others can start it. In Pro, you can do both at once by checking **Also enable this approval flow** when you confirm using V1.
 - Disabling an approval only stops new requests. Requests in progress continue to the end.
 
-![The Pro confirmation dialog when V1 is used for the first time, with Also enable this approval flow checked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/enable-version.webp)
+![The Pro confirmation dialog when V1 is used for the first time, with Also enable this approval flow checked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/enable-version-20261225.webp)
 
 ## Verify before going live
 
@@ -44,7 +44,7 @@ Before you use a new version, confirm that it does what you need:
 2. **Run the tests**: open **More actions › Test results**, click **Run tests** and confirm that nothing failed.
 3. **Compare**: in **Version history**, click **Compare with current** beside the new version to review changes to the flow, handlers and data access.
 
-![Comparing V2 with V1: changes listed by nodes, settings, texts and files](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions.webp)
+![Comparing V2 with V1: changes listed by nodes, settings, texts and files](https://static-docs.nocobase.com/v3/manual/foundation/approvals/compare-versions-20261225.webp)
 
 When everything is right, click **Use this version**.
 
@@ -60,7 +60,7 @@ Requests started from then on follow this version. A start form that is already 
 
 Before you confirm, Pro lists what changed from the current version, which business data it reads or writes, and the latest test results:
 
-![The Pro confirmation dialog after clicking Use this version, with the test result and a summary of changes from the current version](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version.webp)
+![The Pro confirmation dialog after clicking Use this version, with the test result and a summary of changes from the current version](https://static-docs.nocobase.com/v3/manual/foundation/approvals/use-version-20261225.webp)
 
 In Community, an earlier version that reads or writes business data may say it needs to be rebuilt. Tell a local Agent:
 
@@ -99,7 +99,7 @@ For the commands and import rules, see [Build and import with the application](.
 
 Expand **Git deliveries** in **Version history** to see the time, commit and resulting version of each deployment. If no version was created, it says why.
 
-![Version history with Git deliveries expanded: the imports of V1 and V2 at startup, V2 not used yet, and the current V1 below](https://static-docs.nocobase.com/v3/manual/foundation/approvals/git-deliveries.webp)
+![Version history with Git deliveries expanded: imported candidate versions above, with V3 waiting to be used and the active V2 below](https://static-docs.nocobase.com/v3/manual/foundation/approvals/git-deliveries-20261225.webp)
 
 ### Handlers in several environments
 

@@ -68,25 +68,25 @@ The online Agent is available from three entry points in the admin interface:
 - **Change an approval**: click **Ask Agent** in the designer; it automatically knows which approval and version are open.
 - **Complete fields**: click **Complete with Agent** under Form fields to fill in localized labels, option texts and display styles for existing fields.
 
-![Asking the online Agent in approval management to create an equipment purchase approval; the panel lists what it can and cannot do](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request.webp)
+![Asking the online Agent in approval management to create an equipment purchase approval; the panel lists what it can and cannot do](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-create-request-20261225.webp)
 
 After completing the change, the Agent reports what was updated, whether checks passed and how typical sample data routes through the flow:
 
-![The Agent's reply with the check result, trial results for two amounts and things that can be adjusted further](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply.webp)
+![The Agent's reply with the test results, adjustable defaults and human handoff steps](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-reply-20261225.webp)
 
-Then review the result in the designer in three steps (the screenshots show raising the finance threshold from 1,000 to 1,500 dollars and allowing finance to add signers):
+Then review the result in the designer in three steps (using the expense claim V2 draft as an example):
 
 1. **Check the version and flow**: confirm the version number matches the Agent's reply (①), the condition and amount match the requirement (②) and review each step marked `Changed` (③).
 
-   ![A V2 draft in the designer, with the version number, amount condition and finance review marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version.webp)
+   ![A V2 draft in the designer, with the version number, amount condition and finance countersign step marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226.webp)
 
 2. **Check the test results**: open **More actions › Test results**, click **Run tests**, and confirm no test failed (①) and every rule is covered (②).
 
-   ![The test results dialog, with the number passed and the list of cases marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests.webp)
+   ![The test results dialog, with the number passed and the list of cases marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-tests-20261226.webp)
 
 3. **Check the change summary**: click **Use this version** and verify the test results (①), changes from the current version (②) and business data read or written (③) before confirming.
 
-   ![The confirmation dialog before using V2, with the test results, change summary and data access marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes.webp)
+   ![The confirmation dialog before using V2, with the test results, change summary and data access marked](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-changes-20261226.webp)
 
 Confirm to activate if everything is accurate; otherwise cancel and continue refining with the Agent.
 

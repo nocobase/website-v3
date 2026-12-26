@@ -36,14 +36,14 @@ Agent 会启用审批插件，生成审批并完成检查和测试，随后返�
 2. 核对字段、流程和处理人。
 3. 点击页头的 **启用**。
 
-![审批管理的“流程”页签，列出各审批的分类、当前版本和启用状态](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-flows.png)
+![审批管理的“流程”页签，列出各审批的分类、当前版本和启用状态](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-flows-20261225-zh.webp)
 
 ## 发起并走完一单
 
 1. 用员工账号登录，打开主菜单的 **审批**，点击 **发起审批**，选择费用报销。
 2. 填写表单，核对右侧显示的步骤和处理人，点击 **提交**。
 
-   ![费用报销的发起表单，右侧显示按当前金额将经过的审批步骤](https://static-docs.nocobase.com/v3/manual/foundation/approvals/start-form.png)
+   ![费用报销的发起表单，右侧显示按当前金额将经过的审批步骤](https://static-docs.nocobase.com/v3/manual/foundation/approvals/start-form-20261225-zh.webp)
 
 3. 用经理账号登录，在 **待我处理** 里打开它，填写意见后点击 **同意**。
 4. 金额超过 1000 美元时，再用财务账号同意一次。
@@ -74,11 +74,11 @@ Agent 会启用审批插件，生成审批并完成检查和测试，随后返�
 
 1. 在 **系统设置 › 审批管理** 中打开费用报销审批，进入流程设计器，查看经理审批与按金额分流的财务审批节点。
 
-   ![“流程设计”页签的流程图：经理审批和按金额分支的财务审批，右侧是发起节点的设置](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow.webp)
+   ![“流程设计”页签的流程图：经理审批和按金额分支的财务审批，右侧是发起节点的设置](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-flow-20261225-zh.webp)
 
 2. 点击页头的 **模拟提交**，选择员工账号作为提交人，金额填 `1500`，确认右侧路径经过经理与财务审批；再改为 `800`，确认只经过经理审批。模拟提交不会产生真实审批单。
 
-   ![模拟提交：填入一组数据后，显示会经过的步骤和处理人](https://static-docs.nocobase.com/v3/manual/foundation/approvals-sim.webp)
+   ![模拟提交：填入一组数据后，显示会经过的步骤和处理人](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-sim-20261225-zh.webp)
 
 ### 用在线 Agent 补全能力
 
@@ -92,8 +92,8 @@ Agent 会启用审批插件，生成审批并完成检查和测试，随后返�
 
 2. 由于 V1 已发起过审批单，在线 Agent 会自动基于 V1 创建 V2 草稿并运行测试。在设计器中可直观核对版本号、更新后的金额条件以及带 `Changed` 标记的财务审批节点。
 
-   ![设计器里的 V2 草稿，标出了版本号、金额条件和财务审批三处](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version.webp)
+   ![设计器里的 V2 草稿，标出了版本号、金额条件和财务审批三处](https://static-docs.nocobase.com/v3/manual/foundation/approvals/agent-review-version-20261226-zh.webp)
 
 3. 核对测试结果并点击 **使用此版本** 启用 V2。之后财务账号在审批中心打开待办时，即可在任务卡片的 **更多** 菜单里使用 **转交** 和 **加签** 等专业版操作。
 
-   ![专业版的任务卡片：更多菜单里有转交、加签，以及示例应用添加的自定义操作 Request info（请求补充说明）](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu.webp)
+   ![两栏布局下的专业版任务卡片：更多菜单提供转签，节点开启加签或自定义操作时也会在此处或任务栏显示](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225-zh.webp)

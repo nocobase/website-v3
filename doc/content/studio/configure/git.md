@@ -1,6 +1,6 @@
 ---
-title: Git platforms
-metaDescription: Connect GitHub, GitLab, Gitee, and Gitea to Studio, and configure repository access, webhooks, SSH keys, and personal account authorization.
+title: Git platform integrations
+metaDescription: Connect GitHub, GitLab, Gitee, and Gitea to Studio, and configure repository access, webhooks, SSH keys, Git credential precedence, and personal account authorization.
 ---
 
 Connecting a Git platform lets Studio automatically create and clone repositories, push development branches, open pull or merge requests, and sync CI check results. Team connections are managed under **Settings › Integrations › Git**, which is organized into two tabs: **Connections** and **SSH keys**.
@@ -95,6 +95,19 @@ GitLab, Gitee, and Gitea connections support switching the clone method to **SSH
 ![Create a shared key in the SSH keys tab under Git settings](https://static-docs.nocobase.com/studio-en-ssh-20261126-1bb7b5be4e.webp)
 
 If a connection card shows **SSH test pending**, verify the repository permissions of the account holding the public key and check the repository's SSH URL, then click **Test SSH connection** again.
+
+<span id="git-credential-order"></span>
+
+## Git credential order
+
+When an Agent runs Git operations (or invokes platform CLIs such as `gh`, `glab`, `gt`, or `gitee`) in a task or **My Sessions**, Studio resolves credentials in this order:
+
+| Scenario | Credential order | Details |
+| --- | --- | --- |
+| Repositories connected in Studio (tasks, or sessions with a project selected) | **1. Personal Git authorization → 2. Team / organization Git connection** | Uses the task owner's or session starter's personal authorization under **Account settings › Git** first; falls back to the team connection under **Settings › Integrations › Git** when unlinked. Never uses the runner host's local Git login. |
+| Repositories not connected in Studio (sessions without a project, or external repositories without a connection) | **Existing Git credentials on the runner host** | Studio does not inject credentials for these repositories, so Git and platform CLIs use whatever credentials are already configured on the runner machine. |
+
+For repositories connected in Studio, if a linked personal Git authorization is expired, revoked, or lacks write permission on a write operation, the run fails directly with an error instead of silently falling back to the team connection or the runner host's credentials.
 
 ## Personal account authorization
 

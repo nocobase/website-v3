@@ -48,7 +48,8 @@ Bei komplexen Problemen, die sowohl den Studio-Server als auch Runner betreffen,
 
 - **Webhook-Fehler in privaten Netzwerken**: Wenn Ihre Git-Plattform keine private Studio-Adresse erreichen kann, deaktivieren Sie Webhooks für diese Verbindung unter **Settings › Integrations › Git**, damit Studio stattdessen im Minutentakt abfragt.
 - **Neues Repository fehlt in der Liste**: Prüfen Sie, ob Ihre GitHub App mit Zugriff auf **All repositories** installiert ist oder das neue Repository explizit ausgewählt wurde, und verknüpfen Sie es anschließend in den [Projekteinstellungen](../project/settings.md).
-- **Persönliches Git-Konto kann keine PRs pushen**: Ein persönliches Konto mit Nur-Lese-Zugriff kann keine Entwicklungs-Branches pushen. Gewähren Sie Schreibrechte oder verwenden Sie gemäß Teamrichtlinie die Workspace-Verbindung.
+- **Persönliches Git-Konto kann keine PRs pushen**: Hat ein verknüpftes persönliches Konto nur Lesezugriff oder ist die Autorisierung abgelaufen, schlagen Schreibvorgänge direkt fehl, statt still auf die Teamverbindung zurückzufallen. Gewähren Sie Schreibrechte, autorisieren Sie das Konto neu oder entfernen Sie die Verknüpfung, um die Teamverbindung zu nutzen.
+- **Git- oder CLI-Anmeldung auf dem Runner-Host wird ignoriert**: Für in Studio verbundene Repositories nutzen Agenten ausschließlich **persönliche Git-Autorisierung → Team-/Organisationsverbindung** und nie die lokale Anmeldung des Runner-Hosts. Lokale Runner-Anmeldedaten gelten nur für nicht verbundene Repositories oder Sitzungen ohne Projekt; siehe [Reihenfolge der Git-Anmeldedaten](../configure/git.md#git-credential-order).
 
 | GitLab-Symptom | Was zu prüfen ist |
 | --- | --- |
@@ -58,7 +59,7 @@ Bei komplexen Problemen, die sowohl den Studio-Server als auch Runner betreffen,
 | Prüfung fehlgeschlagen, aber Job-Protokolle lassen sich nicht lesen | Stellen Sie sicher, dass der Fehler aus GitLab CI stammt und Projektpfad, MR-Nummer sowie Konto über Leserechte für Pipelines verfügen. Sie können dies direkt auf dem Runner mit `glab ci get --merge-request <mr-number> -R <repo-path>` und `glab ci trace <job-id> -R <repo-path>` überprüfen |
 | Manuelles Verknüpfen einer MR liest die MR nicht oder zeigt keine Prüfungen | Prüfen Sie Repository-Pfad und MR-Nummer und stellen Sie sicher, dass die GitLab-Verbindung von Studio sowohl die MR als auch deren Pipelines lesen darf |
 
-Informationen zu Token-Scopes anderer Plattformen, SSH-Schlüsseltests und Schaltern für persönliche Autorisierung finden Sie unter [Git-Plattformen](../configure/git.md).
+Informationen zu Token-Scopes anderer Plattformen, SSH-Schlüsseltests, Anmeldedaten-Reihenfolge und Schaltern für persönliche Autorisierung finden Sie unter [Git-Plattform-Integrationen](../configure/git.md).
 
 ### Prüfungen, PR-Vorschauen und Auslieferung
 

@@ -48,7 +48,8 @@ For complex issues spanning both the Studio server and runners, combine diagnost
 
 - **Webhook errors on private networks**: If your Git platform cannot call back to a private Studio address, disable webhooks for that connection under **Settings › Integrations › Git** so Studio polls every minute instead.
 - **New repository missing from the list**: Check whether your GitHub App is installed with **All repositories** access or has the new repository explicitly selected, then link it in [Project settings](../project/settings.md).
-- **Personal Git account cannot push PRs**: A personal account with read-only access cannot push development branches. Grant write access or follow team policy to use the workspace connection instead.
+- **Personal Git account cannot push PRs**: If a linked personal account has read-only access or its authorization has expired, write operations fail directly instead of silently falling back to the team connection. Grant write access, re-authorize the account, or unlink it to use the team connection instead.
+- **Git or CLI login on the runner host is ignored**: For repositories connected in Studio, Agents only use **personal Git authorization → team/organization connection** and never the runner host's local login. Local runner credentials apply only to unconnected repositories or sessions without a project; see [Git credential order](../configure/git.md#git-credential-order).
 
 | GitLab symptom | What to check |
 | --- | --- |
@@ -58,7 +59,7 @@ For complex issues spanning both the Studio server and runners, combine diagnost
 | Check failed, but job logs cannot be read | Confirm the failure came from GitLab CI and that the project path, MR number, and account have permission to read pipelines. You can verify directly on the runner using `glab ci get --merge-request <mr-number> -R <repo-path>` and `glab ci trace <job-id> -R <repo-path>` |
 | Manually linking an MR fails to read the MR or shows no checks | Verify the repository path and MR number, and confirm Studio's GitLab connection has permission to read both the MR and its pipelines |
 
-For token scopes on other platforms, SSH key testing, and personal authorization toggles, see [Git platforms](../configure/git.md).
+For token scopes on other platforms, SSH key testing, credential precedence, and personal authorization toggles, see [Git platform integrations](../configure/git.md).
 
 ### Checks, PR previews, and delivery
 

@@ -48,7 +48,8 @@ Untuk masalah kompleks yang melibatkan server Studio sekaligus runner, gabungkan
 
 - **Galat webhook di jaringan privat**: Jika platform Git Anda tidak dapat menghubungi alamat Studio privat, nonaktifkan webhook untuk koneksi tersebut di **Settings › Integrations › Git** agar Studio melakukan polling setiap menit sebagai gantinya.
 - **Repositori baru tidak muncul di daftar**: Periksa apakah GitHub App Anda diinstal dengan akses **All repositories** atau apakah repositori baru tersebut sudah dipilih secara eksplisit, lalu tautkan di [Pengaturan proyek](../project/settings.md).
-- **Akun Git pribadi tidak dapat mendorong (push) PR**: Akun pribadi dengan akses baca-saja tidak dapat mendorong branch pengembangan. Berikan akses tulis atau ikuti kebijakan tim untuk menggunakan koneksi ruang kerja sebagai gantinya.
+- **Akun Git pribadi tidak dapat mendorong (push) PR**: Jika akun pribadi yang ditautkan hanya memiliki akses baca-saja atau otorisasinya kedaluwarsa, operasi tulis langsung gagal dan tidak diam-diam beralih ke koneksi tim. Berikan akses tulis, otorisasi ulang akun, atau lepaskan tautannya untuk memakai koneksi tim.
+- **Login Git atau CLI di host runner diabaikan**: Untuk repositori yang terhubung di Studio, Agen hanya memakai **otorisasi Git pribadi → koneksi tim/organisasi** dan tidak pernah menggunakan login lokal host runner. Kredensial lokal runner hanya berlaku untuk repositori yang tidak terhubung atau sesi tanpa proyek; lihat [Urutan kredensial Git](../configure/git.md#git-credential-order).
 
 | Gejala GitLab | Yang perlu diperiksa |
 | --- | --- |
@@ -58,7 +59,7 @@ Untuk masalah kompleks yang melibatkan server Studio sekaligus runner, gabungkan
 | Pemeriksaan gagal, tetapi log job tidak dapat dibaca | Pastikan kegagalan berasal dari GitLab CI serta jalur proyek, nomor MR, dan akun memiliki izin untuk membaca pipeline. Anda dapat memverifikasinya langsung di runner dengan `glab ci get --merge-request <mr-number> -R <repo-path>` dan `glab ci trace <job-id> -R <repo-path>` |
 | Menautkan MR secara manual gagal membaca MR atau tidak menampilkan pemeriksaan | Verifikasi jalur repositori dan nomor MR, serta pastikan koneksi GitLab Studio memiliki izin untuk membaca MR maupun pipeline-nya |
 
-Untuk cakupan token di platform lain, pengujian kunci SSH, dan pengaturan otorisasi pribadi, lihat [Platform Git](../configure/git.md).
+Untuk cakupan token di platform lain, pengujian kunci SSH, urutan kredensial, dan pengaturan otorisasi pribadi, lihat [Integrasi platform Git](../configure/git.md).
 
 ### Pemeriksaan, pratinjau PR, dan pengiriman
 

@@ -43,6 +43,7 @@ Wandle die abgestimmten Bewertungsänderungen und die Regeln zur Bestellfreigabe
 - **Prüfen und starten**: Kontrollieren Sie erzeugte Titel, Regeln und Abnahmekriterien und klicken Sie auf **Start**, um sie an den Lead-Agenten zu übergeben – oder lassen Sie sie zum späteren Start im **Backlog**.
 - **Bestehende Aufgaben verknüpfen**: Geben Sie `#<task-ID>` in einer Nachricht ein, um vorhandene Aufgaben in die Sitzung einzubinden (zum Beispiel `#PM-308 #PM-302 #PM-303`). Über das Eigenschaften-Panel einer Aufgabe springen Sie jederzeit zurück in die ursprüngliche Sitzung.
 - **Sitzungen vs. formale Aufgaben**: Ein Runner-Agent kann innerhalb einer Sitzung Code prüfen und sogar bearbeiten (bitten Sie ausdrücklich darum, falls ein Branch gepusht oder ein PR geöffnet werden soll). Formale Produktänderungen sollten jedoch immer als Aufgaben angelegt werden, damit sie über Team-Boards, modellübergreifendes Review und [Abnahme und Merge](../use/accept.md) laufen.
+- **Git-Anmeldedaten in Sitzungen**: Ist ein Projekt ausgewählt, nutzt der Agent **persönliche Git-Autorisierung → Team-/Organisationsverbindung** und ignoriert die lokale Git-Anmeldung des Runners. Vorhandene Anmeldedaten auf dem Runner werden nur verwendet, wenn kein Projekt gewählt ist oder auf nicht in Studio verbundene Repositories zugegriffen wird. Siehe [Reihenfolge der Git-Anmeldedaten](../configure/git.md#git-credential-order).
 
 ## Ausführungsdetails prüfen
 

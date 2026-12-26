@@ -43,6 +43,7 @@ Transforme les évolutions de notation et les règles d'approbation de commandes
 - **Relire et démarrer** : vérifiez les titres, règles et critères d'acceptation générés, puis cliquez sur **Start** pour les confier à l'Agent coordinateur — ou laissez-les dans le **Backlog** pour les lancer plus tard.
 - **Lier des tâches existantes** : saisissez `#<task-ID>` dans un message pour rattacher des tâches existantes à la session (par exemple `#PM-308 #PM-302 #PM-303`). Vous pouvez également revenir à tout moment vers la session d'origine depuis le panneau de propriétés d'une tâche.
 - **Sessions vs tâches formelles** : un Runner Agent peut inspecter et même éditer du code dans une session (demandez-lui explicitement si vous souhaitez pousser une branche ou ouvrir une PR), mais toute évolution produit formelle gagne à être transformée en tâche afin de bénéficier des tableaux d'équipe, de la revue inter-modèles et de la [validation et fusion](../use/accept.md).
+- **Identifiants Git dans les sessions** : lorsqu'un projet est sélectionné, l'agent utilise **autorisation Git personnelle → connexion d'équipe / d'organisation** et ignore la connexion Git locale du runner. Les identifiants déjà présents sur le runner ne servent que si aucun projet n'est sélectionné ou pour accéder à des dépôts non connectés dans Studio. Voir [Ordre des identifiants Git](../configure/git.md#git-credential-order).
 
 ## Inspecter les détails d'exécution
 

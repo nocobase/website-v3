@@ -43,6 +43,7 @@ Ubah perubahan penilaian pemasok dan aturan persetujuan pesanan yang sudah disep
 - **Tinjau dan mulai**: Periksa judul, aturan, dan kriteria penerimaan yang dihasilkan, lalu klik **Start** untuk menyerahkannya ke Lead Agent—atau biarkan di **Backlog** untuk dijalankan nanti.
 - **Tautkan tugas yang sudah ada**: Ketik `#<task-ID>` di pesan untuk menarik tugas yang sudah ada ke dalam sesi (misalnya `#PM-308 #PM-302 #PM-303`). Anda juga dapat kembali ke sesi asal kapan saja dari panel properti tugas.
 - **Sesi vs. tugas formal**: Runner Agent dapat memeriksa bahkan mengedit kode di dalam sesi (minta secara eksplisit jika ingin mendorong branch atau membuka PR), tetapi perubahan produk formal sebaiknya dibuat menjadi tugas agar melalui papan tim, tinjauan lintas model, serta proses [penerimaan dan merge](../use/accept.md).
+- **Kredensial Git di sesi**: Saat proyek dipilih, Agen menggunakan **otorisasi Git pribadi → koneksi tim/organisasi** dan mengabaikan login Git lokal di host runner. Kredensial yang sudah ada di host runner hanya dipakai bila tidak ada proyek yang dipilih atau saat mengakses repositori yang tidak terhubung di Studio. Lihat [Urutan kredensial Git](../configure/git.md#git-credential-order).
 
 ## Memeriksa detail eksekusi
 

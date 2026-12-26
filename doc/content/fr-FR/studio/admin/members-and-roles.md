@@ -35,13 +35,13 @@ Une fois connecté, cliquez sur votre avatar en haut à droite et ouvrez **Accou
 | Notifications | Activer ou désactiver les alertes sonores, notifications de bureau et notifications push par appareil (le push nécessite HTTPS ; sur iPhone, ajoutez d'abord Studio à l'écran d'accueil depuis Safari — voir [Notifications](notifications.md)) |
 | Agent | Définir **Runner preference** (**Auto**, **Prefer shared runtimes** ou **Prefer personal runtimes**) ainsi que **Commit attribution** (suit les paramètres du projet par défaut ; permet optionnellement d'indiquer l'agent comme co-auteur) |
 | API keys | Créer des [clés personnelles](api-keys.md) pour appeler les API Studio sous votre propre identité |
-| Git | Connecter un compte Git personnel (via OAuth, code d'appareil ou jeton d'accès personnel, selon les réglages dans [Plateformes Git](../configure/git.md)) afin que les pushs de branches, PR et fusions soient attribués à votre compte personnel |
+| Git | Connecter un compte Git personnel (via OAuth, code d'appareil ou jeton d'accès personnel, selon les réglages dans [Intégrations de plateformes Git](../configure/git.md)) afin que les pushs de branches, PR et fusions soient attribués à votre compte personnel |
 
 ![Configurer la langue de l'interface et les préférences d'affichage](https://static-docs.nocobase.com/studio-en-preferences-20261111-normal-2x.webp)
 
 ![Paramètres Git personnels et prérequis de connexion](https://static-docs.nocobase.com/studio-en-personal-git-20261111-normal-2x.webp)
 
-L'autorisation d'un compte Git personnel est facultative. En l'absence de compte lié, les agents poussent le code et ouvrent les PR via la connexion Git par défaut de l'espace de travail. Une fois intégré, un membre peut commencer à collaborer directement depuis [Mes sessions](../join/runner-agent.md) ou [Soumettre une demande](../use/raise-a-request.md).
+L'autorisation d'un compte Git personnel est facultative. Pour les dépôts connectés dans Studio, les agents dans les tâches et **Mes sessions** appliquent l'ordre **autorisation Git personnelle → connexion d'équipe / d'organisation** et ne basculent pas sur la connexion locale du runner (voir [Ordre des identifiants Git](../configure/git.md#git-credential-order)). Une fois intégré, un membre peut commencer à collaborer directement depuis [Mes sessions](../join/runner-agent.md) ou [Soumettre une demande](../use/raise-a-request.md).
 
 ## Gestion des comptes
 

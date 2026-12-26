@@ -108,6 +108,8 @@ Chạy lệnh kiểm tra tương ứng dưới tài khoản dịch vụ hệ đi
 | Gitea | [Gitea CLI](https://docs.gitea.com/cli/installation/) | `gt --version` |
 | Gitee | [Gitee CLI](https://gitee.com/oschina/gitee-cli) | `gitee --version` |
 
+Bạn chỉ cần cài CLI tương ứng trên runner — không cần đăng nhập Git thủ công trên máy. Studio tự động cung cấp thông tin xác thực cho các kho đã kết nối (ưu tiên ủy quyền Git cá nhân, sau đó đến kết nối của đội). Thông tin xác thực Git cục bộ trên runner chỉ được dùng cho kho chưa kết nối hoặc phiên không chọn dự án; xem [Thứ tự ưu tiên thông tin xác thực Git](git.md#git-credential-order).
+
 <span id="resource-overload"></span>
 <span id="set-resource-thresholds"></span>
 

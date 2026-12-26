@@ -21,7 +21,7 @@ https://docs.nocobase.com/ja-JP/studio/setup/new-project/ を読み、Studio の
 
 以下では、手動で設定する場合や結果を確認する際の画面手順をまとめています。
 
-## Git プラットフォームを接続する
+## Git プラットフォーム連携
 
 トークン認証（GitLab・Gitea・Gitee・GitHub トークン）の場合は、ローカルの Coding Agent から `nb-studio git connection create` を実行して直接接続と疎通確認まで完了できます。画面から設定する場合は「設定 › 連携 › Git」を開き、「接続を追加」をクリックして「GitHub」を選択します（GitLab、Gitee、Gitea を使う場合は[Git プラットフォーム連携](../configure/git.md)を参照してください）。
 

@@ -43,6 +43,7 @@ Chuyển các thay đổi về cách tính điểm và quy tắc phê duyệt đ
 - **Rà soát và bắt đầu**: Kiểm tra tiêu đề, quy tắc và tiêu chí nghiệm thu vừa tạo, sau đó nhấp **Start** để bàn giao cho Lead Agent — hoặc giữ ở **Backlog** để khởi chạy sau.
 - **Liên kết nhiệm vụ có sẵn**: Gõ `#<mã-nhiệm-vụ>` trong tin nhắn để kéo các nhiệm vụ sẵn có vào phiên (ví dụ `#PM-308 #PM-302 #PM-303`). Bạn cũng có thể quay lại phiên khởi tạo bất kỳ lúc nào từ khung thuộc tính của nhiệm vụ.
 - **Phiên hội thoại so với nhiệm vụ chính thức**: Runner Agent có thể kiểm tra và thậm chí chỉnh sửa code ngay trong phiên (hãy yêu cầu rõ nếu bạn muốn push branch hoặc mở PR), nhưng các thay đổi sản phẩm chính thức nên được tạo thành nhiệm vụ để đi qua bảng quản lý của đội, review chéo model và quy trình [nghiệm thu và merge](../use/accept.md).
+- **Thông tin xác thực Git trong phiên**: Khi đã chọn dự án, agent dùng theo thứ tự **ủy quyền Git cá nhân → kết nối của đội / tổ chức** và không dùng đăng nhập Git cục bộ trên máy runner. Thông tin xác thực có sẵn trên runner chỉ được dùng khi không chọn dự án hoặc truy cập kho mã nguồn chưa kết nối trong Studio. Xem [Thứ tự ưu tiên thông tin xác thực Git](../configure/git.md#git-credential-order).
 
 ## Xem chi tiết quá trình thực thi
 

@@ -108,6 +108,8 @@ Studio 支持在同一台执行机上接入并切换以下 **22 种编码工具*
 | Gitea | [Gitea CLI](https://docs.gitea.com/cli/installation/) | `gt --version` |
 | Gitee | [Gitee CLI](https://gitee.com/oschina/gitee-cli) | `gitee --version` |
 
+执行机只需安装对应 CLI，无需在机器上手动登录 Git 账号。已接入 Studio 的仓库会自动注入凭据（优先个人 Git 授权，其次团队连接）；仅未接入 Studio 连接的仓库或无项目会话才会使用执行机本机已有的 Git 凭据，详见[Git 凭据使用顺序](git.md#git-credential-order)。
+
 <span id="系统资源与过载暂停"></span>
 
 ## 过载自动暂停

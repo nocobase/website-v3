@@ -21,7 +21,7 @@ Coding agent cục bộ có thể thực hiện trọn vẹn cả bốn bước 
 
 Các mục dưới đây mô tả từng bước trên giao diện để bạn có thể tự thao tác thủ công hoặc đối chiếu kết quả do agent thực hiện.
 
-## Kết nối nền tảng Git
+## Tích hợp nền tảng Git
 
 Với các nền tảng xác thực bằng token (GitLab, Gitea, Gitee hoặc GitHub token), coding agent cục bộ có thể tạo và kiểm tra kết nối trực tiếp bằng lệnh `nb-studio git connection create`. Để cấu hình trên giao diện, vào **Settings › Integrations › Git**, bấm **Add connection** và chọn **GitHub** (với GitLab, Gitee hoặc Gitea, xem [Tích hợp nền tảng Git](../configure/git.md)):
 

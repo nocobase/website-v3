@@ -21,7 +21,7 @@ Lis https://docs.nocobase.com/fr-FR/studio/setup/new-project/ et aide-moi à pr�
 
 Les sections suivantes détaillent chaque étape dans l'interface afin que vous puissiez les réaliser manuellement ou vérifier le travail de l'agent.
 
-## Connecter un fournisseur Git
+## Intégrations de plateformes Git
 
 Pour les fournisseurs par jeton (GitLab, Gitea, Gitee ou jeton GitHub), votre agent de code local peut créer et tester la connexion directement avec `nb-studio git connection create`. Pour la configurer depuis l'interface, ouvrez **Settings › Integrations › Git**, cliquez sur **Add connection** puis sélectionnez **GitHub** (pour GitLab, Gitee ou Gitea, consultez [Intégrations de plateformes Git](../configure/git.md)) :
 

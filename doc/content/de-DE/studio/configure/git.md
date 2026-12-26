@@ -1,6 +1,6 @@
 ---
-title: Git-Plattformen
-metaDescription: Verbinden Sie GitHub, GitLab, Gitee und Gitea mit Studio und konfigurieren Sie Repository-Zugriff, Webhooks, SSH-Schlüssel sowie die Autorisierung persönlicher Konten.
+title: Git-Plattform-Integrationen
+metaDescription: Verbinden Sie GitHub, GitLab, Gitee und Gitea mit Studio und konfigurieren Sie Repository-Zugriff, Webhooks, SSH-Schlüssel, die Git-Anmeldedaten-Reihenfolge sowie die Autorisierung persönlicher Konten.
 ---
 
 Durch die Anbindung einer Git-Plattform kann Studio automatisch Repositories anlegen und klonen, Entwicklungs-Branches pushen, Pull oder Merge Requests öffnen und CI-Prüfergebnisse synchronisieren. Teamverbindungen werden unter **Settings › Integrations › Git** in den zwei Tabs **Connections** und **SSH keys** verwaltet.
@@ -95,6 +95,19 @@ Bei GitLab-, Gitee- und Gitea-Verbindungen lässt sich die Klonmethode auf **SSH
 ![Gemeinsamen Schlüssel im Tab SSH keys der Git-Einstellungen erstellen](https://static-docs.nocobase.com/studio-en-ssh-20261126-1bb7b5be4e.webp)
 
 Zeigt eine Verbindungskarte **SSH test pending**, prüfen Sie die Repository-Berechtigungen des Kontos mit dem öffentlichen Schlüssel sowie die SSH-URL des Repositorys und klicken Sie erneut auf **Test SSH connection**.
+
+<span id="git-credential-order"></span>
+
+## Reihenfolge der Git-Anmeldedaten
+
+Wenn ein Agent in einer Aufgabe oder in **Meine Sitzungen** Git-Befehle ausführt (oder Plattform-CLIs wie `gh`, `glab`, `gt` oder `gitee` aufruft), wählt Studio die Anmeldedaten in dieser Reihenfolge aus:
+
+| Szenario | Reihenfolge | Details |
+| --- | --- | --- |
+| In Studio verbundene Repositories (Aufgaben oder Sitzungen mit ausgewähltem Projekt) | **1. Persönliche Git-Autorisierung → 2. Team-/Organisations-Git-Verbindung** | Verwendet zuerst die persönliche Autorisierung des Aufgabeninhabers bzw. Sitzungsstarters unter **Account settings › Git** und fällt ohne Verknüpfung auf die Teamverbindung unter **Settings › Integrations › Git** zurück. Die lokale Git-Anmeldung auf dem Runner-Host wird nie verwendet. |
+| Nicht in Studio verbundene Repositories (Sitzungen ohne Projekt oder externe Repositories ohne Verbindung) | **Vorhandene Git-Anmeldedaten auf dem Runner-Host** | Studio injiziert hierfür keine Anmeldedaten; Git und Plattform-CLIs nutzen direkt die auf dem Runner-Host konfigurierten Anmeldedaten. |
+
+Bei in Studio verbundenen Repositories schlägt ein Schreibvorgang direkt mit einer Fehlermeldung fehl, wenn eine verknüpfte persönliche Git-Autorisierung abgelaufen oder widerrufen ist oder keine Schreibrechte auf das Repository hat – es erfolgt weder ein stilles Zurückfallen auf die Teamverbindung noch auf lokale Runner-Anmeldedaten.
 
 ## Autorisierung persönlicher Konten
 

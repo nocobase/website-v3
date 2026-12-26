@@ -108,6 +108,8 @@ Führen Sie den passenden Prüfbefehl als OS-Service-Benutzer des Runners aus �
 | Gitea | [Gitea CLI](https://docs.gitea.com/cli/installation/) | `gt --version` |
 | Gitee | [Gitee CLI](https://gitee.com/oschina/gitee-cli) | `gitee --version` |
 
+Auf dem Runner muss lediglich die passende CLI installiert sein – eine manuelle Git-Anmeldung auf dem Host ist nicht nötig. Für in Studio verbundene Repositories injiziert Studio die Anmeldedaten automatisch (zuerst persönliche Git-Autorisierung, sonst Teamverbindung). Lokale Git-Anmeldedaten auf dem Runner greifen nur bei nicht verbundenen Repositories oder Sitzungen ohne Projekt; siehe [Reihenfolge der Git-Anmeldedaten](git.md#git-credential-order).
+
 <span id="resource-overload"></span>
 <span id="set-resource-thresholds"></span>
 

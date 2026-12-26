@@ -1,0 +1,25 @@
+{
+  "title": "Multi-portal",
+  "pages": [
+    {
+      "type": "page",
+      "path": "quickstart-and-setup"
+    },
+    {
+      "type": "page",
+      "path": "develop-a-portal"
+    },
+    {
+      "type": "page",
+      "path": "access-and-isolation"
+    },
+    {
+      "type": "page",
+      "path": "manage-and-migrate"
+    },
+    {
+      "type": "page",
+      "path": "reference"
+    }
+  ]
+}

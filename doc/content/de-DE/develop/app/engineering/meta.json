@@ -1,0 +1,25 @@
+{
+  "title": "Configuration, build, and testing",
+  "pages": [
+    {
+      "type": "page",
+      "path": "configuration-and-secrets"
+    },
+    {
+      "type": "page",
+      "path": "logging-and-debugging"
+    },
+    {
+      "type": "page",
+      "path": "testing-and-checks"
+    },
+    {
+      "type": "page",
+      "path": "build-and-upgrade"
+    },
+    {
+      "type": "page",
+      "path": "cluster-adaptation"
+    }
+  ]
+}

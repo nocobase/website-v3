@@ -1,0 +1,240 @@
+{
+  "pages": [
+    {
+      "type": "page",
+      "path": "index",
+      "title": "Qu'est-ce que Studio"
+    },
+    {
+      "type": "group",
+      "title": "Démarrage rapide",
+      "pages": [
+        {
+          "type": "page",
+          "path": "setup/quick-try"
+        },
+        {
+          "type": "page",
+          "path": "setup/install"
+        },
+        {
+          "type": "page",
+          "path": "setup/hardware"
+        },
+        {
+          "type": "page",
+          "path": "admin/local-agent-ops"
+        },
+        {
+          "type": "page",
+          "path": "setup/new-project"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Gestion des agents",
+      "pages": [
+        {
+          "type": "page",
+          "path": "intro/agent-team"
+        },
+        {
+          "type": "page",
+          "path": "configure/runtimes"
+        },
+        {
+          "type": "page",
+          "path": "configure/runtime-tuning"
+        },
+        {
+          "type": "page",
+          "path": "configure/agents"
+        },
+        {
+          "type": "page",
+          "path": "project/skills"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Développement des besoins",
+      "pages": [
+        {
+          "type": "page",
+          "path": "intro/how-a-request-gets-done"
+        },
+        {
+          "type": "page",
+          "path": "join/runner-agent"
+        },
+        {
+          "type": "page",
+          "path": "join/local-agent"
+        },
+        {
+          "type": "page",
+          "path": "use/raise-a-request"
+        },
+        {
+          "type": "page",
+          "path": "use/my-tasks"
+        },
+        {
+          "type": "page",
+          "path": "use/follow-progress"
+        },
+        {
+          "type": "page",
+          "path": "use/accept"
+        },
+        {
+          "type": "page",
+          "path": "use/multi-role-workflow"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Gestion de projet",
+      "pages": [
+        {
+          "type": "page",
+          "path": "project/settings"
+        },
+        {
+          "type": "page",
+          "path": "project/workflows"
+        },
+        {
+          "type": "page",
+          "path": "configure/checks"
+        },
+        {
+          "type": "page",
+          "path": "configure/pr-previews"
+        },
+        {
+          "type": "page",
+          "path": "project/knowledge-base"
+        },
+        {
+          "type": "page",
+          "path": "project/project-memory"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Analyses",
+      "pages": [
+        {
+          "type": "page",
+          "path": "insights/efficiency"
+        },
+        {
+          "type": "page",
+          "path": "project/usage"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Gestion de la qualité",
+      "minimumEdition": "enterprise",
+      "pages": [
+        {
+          "type": "page",
+          "path": "quality/overview"
+        },
+        {
+          "type": "page",
+          "path": "quality/runs"
+        },
+        {
+          "type": "page",
+          "path": "quality/reports"
+        },
+        {
+          "type": "page",
+          "path": "quality/settings"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Gestion des versions",
+      "pages": [
+        {
+          "type": "page",
+          "path": "admin/environments"
+        },
+        {
+          "type": "page",
+          "path": "release/overview"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Administration",
+      "pages": [
+        {
+          "type": "page",
+          "path": "configure/git"
+        },
+        {
+          "type": "page",
+          "path": "admin/workspace"
+        },
+        {
+          "type": "page",
+          "path": "admin/members-and-roles"
+        },
+        {
+          "type": "page",
+          "path": "admin/api-keys"
+        },
+        {
+          "type": "page",
+          "path": "admin/notifications"
+        },
+        {
+          "type": "page",
+          "path": "admin/logs"
+        },
+        {
+          "type": "page",
+          "path": "admin/upgrade-and-backup"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Référence",
+      "pages": [
+        {
+          "type": "page",
+          "path": "reference/cli"
+        },
+        {
+          "type": "page",
+          "path": "reference/runner"
+        },
+        {
+          "type": "page",
+          "path": "reference/config"
+        },
+        {
+          "type": "page",
+          "path": "reference/storage"
+        },
+        {
+          "type": "page",
+          "path": "reference/faq"
+        }
+      ]
+    }
+  ]
+}

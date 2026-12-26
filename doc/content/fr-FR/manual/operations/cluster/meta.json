@@ -1,0 +1,19 @@
+{
+  "title": "Déploiement en cluster",
+  "minimumEdition": "enterprise",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview",
+      "title": "Vue d'ensemble"
+    },
+    {
+      "type": "page",
+      "path": "pm2-and-docker"
+    },
+    {
+      "type": "page",
+      "path": "kubernetes"
+    }
+  ]
+}

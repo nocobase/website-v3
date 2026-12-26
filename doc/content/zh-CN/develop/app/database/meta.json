@@ -3,23 +3,42 @@
   "pages": [
     {
       "type": "page",
-      "path": "migrations-and-seeds"
+      "path": "collections"
     },
     {
       "type": "page",
-      "path": "querying-and-repositories"
+      "path": "migrations",
+      "title": "数据库迁移"
     },
     {
       "type": "page",
-      "path": "transactions-and-concurrency"
+      "path": "seeds"
     },
     {
       "type": "page",
-      "path": "multiple-and-existing-databases"
+      "path": "repositories",
+      "title": "Repository 读写"
     },
     {
       "type": "page",
-      "path": "database-configuration-and-compatibility"
+      "path": "query",
+      "title": "Query 底层查询"
+    },
+    {
+      "type": "page",
+      "path": "transactions"
+    },
+    {
+      "type": "page",
+      "path": "events"
+    },
+    {
+      "type": "page",
+      "path": "connections-and-dialects"
+    },
+    {
+      "type": "page",
+      "path": "external-databases"
     }
   ]
 }

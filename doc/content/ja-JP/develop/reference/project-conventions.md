@@ -1,9 +1,9 @@
 ---
-title: プロジェクト構成とファイル規約
-metaDescription: "NocoBase 3 のアプリとプラグインのディレクトリ構造、client/overrides と server/overrides、メニュー設定、ai/ と shared/、.agents のルールと Skills、#components/* サブパスインポート、.js ESM 拡張子、dependencies と devDependencies の使い分けをまとめています。"
+title: プロジェクト規約
+metaDescription: "NocoBase 3 のアプリ、プラグイン、ポータルのディレクトリ構造、client/overrides と server/overrides、メニュー設定、ai/ と shared/、.agents のルールと Skills、#components/* サブパスインポート、.js ESM 拡張子、dependencies と devDependencies の使い分けをまとめています。"
 ---
 
-入門ガイドは [プロジェクト構成](../app/start/project-structure.md) を参照してください。このページでは、既定テンプレートの NocoBase 3 アプリおよびローカルプラグインにおける各パスの役割、インポート規約、依存関係の分類、保守責任を一覧できます。
+入門ガイドは [プロジェクト構成](../app/start/project-structure.md) を参照してください。このページでは、既定テンプレートの NocoBase 3 アプリ、ローカルプラグイン、エンタープライズ版の業務ポータルにおける各パスの役割、インポート規約、依存関係の分類、保守責任を一覧できます。
 
 ## アプリのディレクトリ構造
 
@@ -54,7 +54,7 @@ my-app/
 │   ├── standalone.ts             # 単体 Node HTTP リスナー入口
 │   └── embedded.ts               # ホスト組み込みマウント入口
 ├── shared/                       # クライアントとサーバーで共有する同型コード（`access.ts` 等、任意）
-├── packages/                     # ローカルプラグインや内部ワークスペースパッケージ（任意）
+├── packages/                     # ローカルプラグイン、業務ポータル、内部ワークスペースパッケージ（任意）
 ├── scripts/                      # ビルド、内部パッケージ検査（`check-packages.mjs`）、UI リント補助
 ├── public/                       # 直接配信する静的アセット
 ├── tests/                        # 単体、結合、Playwright テスト（ソースの隣には置かない）
@@ -90,6 +90,7 @@ my-app/
 | アプリ固有 CLI コマンド | `cli/commands/` | ファイルパスに基づき `pnpm nocobase app ...` へ自動登録 |
 | アプリ CLI 同梱 Skills | `ai/skills/<bin>-cli/SKILL.md` | `package.json -> nocobase.cli.skills` で宣言 |
 | プラグイン | インストール済みパッケージまたは `packages/app-plugin-<name>/` | 提供する入口に応じて `client/plugins.ts`, `server/plugins.ts`, `cli/plugins.ts` へ登録 |
+| 業務ポータル（エンタープライズ版） | `packages/app-portal-<name>/`（`@nocobase/create-portal` で作成） | `workspace:*` で参照し、`client/plugins.ts` と `server/plugins.ts` で `@nocobase/app-plugin-multi-portal` の後に登録（必要に応じ `cli/plugins.ts` にも登録） |
 
 ## ランタイム組み立て、メニュー構成、プラグインの eject
 
@@ -98,7 +99,7 @@ my-app/
   - `client/config/app-menu.ts` は `appMenu`（`item`、`group`、`divider`、`hide`、`remaining` でメインサイドバーを構成し、業務ページ、任意のプラグインページ、昇格させたシステム設定ページを混在可能）と `sidebarMenus`（独立サイドバーの構成、または `false` でメインサイドバー内へ残す指定）をエクスポートします。`undefined` のままにするとルート宣言に基づく既定ナビゲーションが使われます。
   - `client/config/settings-menu.ts` はシステム設定と個人設定のメニュー構成（`systemSettingsMenu`、`personalSettingsMenu`）を定義します。
 - **サーバーの組み立て:** `server/runtime.ts` が設定、プラグイン、プロバイダー、ルートを統合し、`server/app.ts` が `createAppFromRuntime(runtime)` を呼び出し、`startApplicationInScope` が起動と終了を管理します。`server/standalone.ts` は単体サーバー起動、`server/embedded.ts` はホストへの組み込みマウントを担います。`runtime.paths`、設定コンテキストの `paths`、`app.paths` は単一の `AppPaths` オブジェクトを共有します（`paths.storage(...)`、`paths.database(...)`）。キューコンシューマーとバックグラウンドジョブはディレクトリ自動検出ではなく `ServiceProvider` で明示的に登録します。
-- **プラグインの上書き（`client/overrides/`、`server/overrides/`）:** `pnpm nocobase plugin eject` で生成および検証します。取り込んだファイル先頭には上流プラグインのバージョンとハッシュが記録され、両ディレクトリの `index.ts` は自動生成されます。詳細は [プラグインの eject](../app/capabilities/plugin-eject.md) を参照してください。
+- **プラグインの上書き（`client/overrides/`、`server/overrides/`）:** `pnpm nocobase plugin eject` で生成および検証します。取り込んだファイル先頭には上流プラグインのバージョンとハッシュが記録され、両ディレクトリの `index.ts` は自動生成されます。詳細は [ソースコードカスタマイズ](../plugins/delivery/source-customization.md) を参照してください。
 - **業務コードとテンプレート骨格の境界:** `client/routing/`、`client/layouts/`、`client/theme/`、サーバー入口、ビルドスクリプト、tsconfig もアプリ所有のソースですが、テンプレート更新時に統合対象となります。標準の仕組みで表現できないために変更する場合は、理由をコメントに残し、`.agents/rules/` にアプリ固有ルールとして記録してください。
 
 ## インポート規約、`.js` ESM 拡張子、`dependencies` と `devDependencies`
@@ -151,9 +152,9 @@ Vite は `client/` を `dist/client` にバンドルする一方、`dist/server`
 - `metadata/`: 外部データベース向けにタイトル、説明、リレーションを手動定義し Git 管理する `<name>.json`（任意）。
 - `collections/`: 解決済みモデルの検査キャッシュ（`collection.json`, `metadata.json`, `schema.json`, `_manifest.json`）。Git 管理外で手動編集は不可。`db apply` や `pnpm dev` で自動更新され、`pnpm nocobase collections generate` でも再生成できます。
 
-プラグインのデータベースリソースはプラグイン内の `database/migrations/` と `database/seeds/` に置きます。詳細は [プラグインのデータベースとマイグレーション](../plugins/server/database-and-migrations.md) を参照してください。
+既定接続向けのプラグインはデータベースリソースをパッケージ内の `database/migrations/` と `database/seeds/` に配置します。`database.connections` で名前付き接続を宣言する場合（エンタープライズ版の業務ポータルで既定の `main: {}` やマルチ接続プラグインなど）は、`database/<connection>/migrations/` と `database/<connection>/seeds/` に配置します。詳細は [データベース拡張](../plugins/extensions/database.md) を参照してください。
 
-## ローカルプラグインと内部ワークスペースパッケージ
+## ローカルプラグイン、ポータル、内部ワークスペースパッケージ
 
 アプリはワークスペースルートに置いたまま、`pnpm-workspace.yaml` に `packages: ['packages/*']` を宣言し、ルートの `pnpm-lock.yaml` を 1 つ共有します。
 
@@ -168,6 +169,13 @@ packages/
 │   ├── tests/
 │   ├── AGENTS.md
 │   └── package.json
+├── app-portal-inventory/         # エンタープライズ版の業務ポータル（`@nocobase/create-portal` で作成、任意）
+│   ├── client/
+│   ├── server/
+│   ├── database/
+│   │   └── main/
+│   ├── AGENTS.md
+│   └── package.json
 ├── orders-ui/                    # 独立した UI Registry パッケージ（任意）
 │   ├── registry/
 │   ├── registry.json
@@ -179,7 +187,7 @@ packages/
 
 - 通常の内部パッケージは `"private": true` のままでよく、`"workspace:*"` で参照します（サーバーや CLI から使う場合は `dependencies`、クライアント専用なら `devDependencies`）。兄弟パッケージを相対ファイルパスで直接インポートしないでください。
 - 開発時の `exports` は `./src/...`（型は `./dist/*.d.ts`）に向け、`publishConfig.exports` を `./dist/*.js` に向けることで、`pnpm build` がコンパイル済みパッケージを `dist/vendor` へ組み込めます。
-- `packages/**` 配下のすべての内部パッケージは空でない `check` スクリプトを定義する必要があります（`pnpm check:packages` がアプリ本体の検査前に検証と実行を行い、ルートの Oxlint と Prettier は `packages/` を除外します）。詳細は [プラグインの作成と構成](../plugins/start/create-and-structure.md) を参照してください。
+- `packages/**` 配下のすべての内部パッケージは空でない `check` スクリプトを定義する必要があります（`pnpm check:packages` がアプリ本体の検査前に検証と実行を行い、ルートの Oxlint と Prettier は `packages/` を除外します）。詳細は [プラグイン構成](../plugins/start/plugin-structure.md) と [ポータル構成](../portal/start/portal-structure.md) を参照してください。
 
 ## エージェント向け案内の所有権
 
@@ -189,11 +197,11 @@ packages/
 | `.agents/rules/` | アプリ固有のルール（`workspace.md`, `components.md`, `shell.md`, `build-and-deploy.md`, `notification-templates.md`）。アプリ側で保守 |
 | `.agents/skills/`（および `.claude/skills/`） | インストール済み NocoBase パッケージやプラグインから同期された読み取り専用コピー。`pnpm nocobase skills sync` で更新し、直接編集しない |
 | `ai/skills/` | アプリ独自のブランド CLI（`nocobase.cli`）に同梱して配布するアプリ所有の Skills |
-| プラグインの `AGENTS.md` と `skills/<name>/SKILL.md` | プラグイン保守向け案内と利用側向け Skill。プラグインソース内で保守 |
+| プラグインやポータルの `AGENTS.md` と `skills/<name>/SKILL.md` | プラグインやポータルの保守向け案内と利用側向け Skill。各パッケージソース内で保守 |
 
 ## 生成ファイルとバージョン管理
 
 - **Git に含めない:** `dist/`、`node_modules/`、`storage/`（永続的な実行時データであり、自動生成でも安易に削除不可）、`database/<connection>/collections/`、`.agents/skills/`、`.claude/skills/`、`config.yml`。
 - **Git に含める:** `config.example.yml`（実際の機密値を含まないこと）、`pnpm-lock.yaml`、`pnpm-workspace.yaml`、`.agents/rules/`、`AGENTS.md`、`ai/skills/`、`client/overrides/`、`server/overrides/`、外部 DB 用の `database/<connection>/metadata/`。
 
-[設定リファレンス](configuration.md)、[CLI リファレンス](cli.md)、[コアパッケージと公式プラグイン一覧](packages-and-plugins.md) も参照してください。
+[設定リファレンス](configuration.md)、[CLI リファレンス](cli.md)、[コアパッケージとプラグイン一覧](packages-and-plugins.md) も参照してください。

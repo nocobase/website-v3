@@ -1,0 +1,13 @@
+{
+  "title": "CLI",
+  "pages": [
+    {
+      "type": "page",
+      "path": "app-commands"
+    },
+    {
+      "type": "page",
+      "path": "app-cli"
+    }
+  ]
+}

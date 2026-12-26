@@ -1,138 +1,80 @@
 ---
 title: ビルドと公開
-metaDescription: ローカルの NocoBase 3 プラグインをアプリと一緒にビルド配布する方法、および peerDependencies、tarball、nocobase.ejectable ソース同梱、プライベートおよび商用レジストリー公開ルールを解説します。
+metaDescription: ローカルの NocoBase 3 プラグインをアプリと一体でビルドして納品する方法、peerDependencies、tarball、nocobase.ejectable のパッケージング規約、および共有プラグインをチーム専用プライベート npm レジストリーへ公開する手順を解説します。
 ---
 
-**ローカルプラグインは npm へ一切公開せずにアプリ内で開発、ビルド、デプロイできます。** `packages/` 配下のプラグインは `workspace:*` 依存と実行時登録で接続されます。アプリルートで `pnpm build` を実行すると、依存順にローカルパッケージがビルドされ、配布に必要なコンパイル済み成果物が `dist/vendor/` へ収集されます。
+**ローカルプラグインは、先に npm へ公開しなくてもアプリ内でそのままビルドして納品できます**。`packages/` 配下のローカルプラグインは、`workspace:*` 依存と明示的な実行時登録によってアプリへ組み込まれます。アプリルートで `pnpm build` を実行すると、ビルド処理が依存関係順にワークスペース内のプラグインをコンパイルし、実行時成果物を `dist/vendor/` へ収集します。
 
-複数アプリや複数チームで同じプラグインを共有し、バージョン選択やアップグレード時期を個別に管理したい場合にレジストリーへ公開します。公開後もソースは元のアプリの workspace（`workspace:*`）に残したまま保守でき、他アプリから公開バージョンをインストールできます。
+複数のアプリやチームで同じプラグインを共有し、バージョンやアップグレード時期を個別に管理したい場合に、チーム専用のプライベートまたはパブリック npm レジストリーへ公開します。公開後もソースは元のアプリのワークスペースに残して `workspace:*` のまま保守でき、他のアプリは公開済みバージョンをインストールできます。
 
-編集可能な UI ソースとの境界にも注意してください。プラグインは実行時サービス、API、保守し続けるコンポーネントを公開します。編集可能な UI ソース資産は UI Library（`shadcn add` で配布）に属し、プラグイン配下に `registry/` ディレクトリは置きません。プラグインは `registry.config.json`、`nocobase.registry.items`、`public/r` を公開しません。詳細は [コンポーネント、スタイル、テーマトークン](../client/components-and-tokens.md) を参照してください。
+> 編集可能な UI ソースとの境界に注意してください。プラグインは実行時サービス、API、継続的に保守するコンポーネントを配布します。アプリ側へ直接コピーして編集する UI ソースコードは UI Library（`shadcn add` で配布）に属し、プラグイン独自の `registry/` ディレクトリには置きません。詳細は[クライアント拡張](../extensions/client.md)を参照してください。
 
-## ローカルビルドとアプリ同梱での配布
+## ローカルビルドとアプリ同梱での納品
 
-単一アプリ内だけで使うプラグインは、アプリルートからプラグインチェックとアプリ全体のビルドを実行します。
+現在のアプリ専用で使うローカルプラグインは、アプリルートからプラグインチェックとアプリ全体のビルドを実行するだけで十分です。
 
 ```bash
-pnpm --filter @nocobase/app-plugin-announcements check
+pnpm --filter @my-company/app-plugin-announcements check
 pnpm build
 ```
 
-プラグインの `dist/` 出力、型宣言、コンパイル済みマイグレーションやシードと `.manifest.json`、およびアプリ実動作を確認したら通常どおりデプロイします（[デプロイ](../../../manual/operations/deployment/overview.md)）。
+プラグインの `dist/` に期待どおりの公開エクスポート、`.d.ts` 型宣言、コンパイル済みのマイグレーションや Seed、`.manifest.json` が含まれていることを確認し、起動中のアプリで主要フローを検証したうえで通常どおりデプロイします（[ビルド](../../app/build.md)および[デプロイ](../../app/deployment.md)を参照）。
 
-## パッケージング規約：`peerDependencies`、tarball、`nocobase.ejectable`
+## 公開前のパッケージング規約
 
-公開レジストリー、チーム専用レジストリー、商用レジストリーのいずれへ公開する場合も、`pnpm peers:check` と `pnpm pack:check` が検証する 3 つの契約を満たす必要があります。
+パブリックかチーム専用プライベートかを問わず、npm レジストリーへプラグインを公開する前に、次の 3 つのパッケージング契約を満たす必要があります。
 
-### `peerDependencies` のルール
+### `peerDependencies` と依存関係の境界
 
-- **同一性依存パッケージと Client 値インポートは `dependencies` ではなく `peerDependencies` に宣言する**：`@nocobase/service-provider`、`@nocobase/db`、`@nocobase/app-server`、`@nocobase/audit`、`@nocobase/app-client`、`@nocobase/app-cli`、`@nocobase/i18n`、`@tanstack/react-query`、`@nocobase/queue`、`@nocobase/message-broker`、`@nocobase/jobs`、`@nocobase/lifecycle`、`@nocobase/concurrency`、`react`、Client 実行時ヘルパー、兄弟プラグイン `@nocobase/app-plugin-*` を含めます。2 つ目のコピーが入ると `ServiceToken` や React Context の同一性が壊れます。
-- **ホスト専用パッケージはいずれの依存欄にも書かない**：`hono-openapi` を `dependencies`、`peerDependencies`、`devDependencies` のいずれにも宣言せず、`@nocobase/app-server/router` から `describeRoute`、`apiValidator`、レスポンスヘルパーをインポートします。
-- **`workspace:` と `catalog:` を正しく解決する**：`pnpm pack` と `pnpm publish` は `workspace:^` を現在の workspace バージョン範囲へ変換します。安定版公開時に peer 範囲が `-beta.*` ランタイムを指していないこと、パック後の `package.json` に未解決の `workspace:` や `catalog:` が残っていないことを確認してください。
+- **同一性依存パッケージとすべてのクライアント値インポートは `peerDependencies` に置き、`dependencies` には含めない**：`@nocobase/service-provider`、`@nocobase/db`、`@nocobase/app-server`、`@nocobase/audit`、`@nocobase/app-client`、`@nocobase/app-cli`、`@nocobase/i18n`、`@tanstack/react-query`、`@nocobase/queue`、`@nocobase/message-broker`、`@nocobase/jobs`、`@nocobase/lifecycle`、`@nocobase/concurrency`、`react`、クライアント補助ライブラリ、兄弟プラグイン `@nocobase/app-plugin-*` が対象です。2 つ目のコピーがインストールされると、実行時に `ServiceToken` の同一性や React Context が分裂します。
+- **ホスト専用パッケージを宣言しない**：どの依存フィールドにも `hono-openapi` を宣言せず、`describeRoute`、`apiValidator`、レスポンスヘルパーはすべて `@nocobase/app-server/router` からインポートします。
+- **`workspace:` がクリーンに解決されることを確認する**：`pnpm pack` と `pnpm publish` は `workspace:^` をワークスペース内パッケージの実際のバージョン範囲へ解決します。パック後の `package.json` を確認し、`workspace:` や `catalog:` プロトコルが残っていないこと、また安定版が誤って `-beta.*` ランタイムに依存していないことを確かめてください。
 
-### Tarball の構成と `nocobase.ejectable` ソース同梱ルール
+### Tarball の中身と `nocobase.ejectable` のパッケージング規約
 
 | プラグイン種別 | `package.json` の `files` | `publishConfig.exports` |
 | --- | --- | --- |
-| 通常のコンパイル済みプラグイン | `dist`（Skill がある場合は `skills` も追加）。`server/`、`database/`、`CHANGELOG.md` は除外 | `./client`、`./server`、`./cli` の `types` と `import` すべてを `dist/` へ対応付け |
-| イジェクト対応プラグイン（`nocobase.ejectable`） | `dist`、`client`、`server`（および必要に応じ `skills`）を含め、`dist/client/**/*.js` を除外。**`database/` と `CHANGELOG.md` は常に除外** | 各 `./client*` は `types` を `dist/` に保ち `import` を `.ts` ソースへ向け、`./server` は `dist/` のコンパイル済みを維持 |
+| 通常のコンパイル済みプラグイン | `dist`（Skills を提供する場合は `skills` を追加）。`server/`、`database/`、`CHANGELOG.md` は除外 | `./client`、`./server`、`./cli` の `types` と `import` はすべて `dist/` を指す |
+| イジェクト対応プラグイン（`nocobase.ejectable`） | `dist`、`client`、`server`（必要に応じて `shared`、`skills` を追加）を含め、`dist/client/**/*.js` と `.map` を除外し、**常に `database/` と `CHANGELOG.md` を除外** | 各 `./client*` エントリは `dist/` 配下の `types` を維持して `import` を `.ts` ソースへ向け、`./server*` は引き続き `dist/` のコンパイル済み成果物を指す |
 
-この区別の理由：
+- `server/` ソースをパッケージに同梱するのは、`nocobase.ejectable` を宣言して `nocobase plugin eject` によるコピーに対応する場合のみです。ランタイムは `server/` ディレクトリを自動スキャンしないため、`dist/server/` を覆い隠すことはありません。
+- **`database/` ソースはいかなる場合も tarball から除外する必要があります**。これにより、利用側アプリは常に `dist/database/` 配下のコンパイル済みマイグレーション、Seed、`.manifest.json` のみを読み込みます。詳細は[ソースコードカスタマイズ](source-customization.md)を参照してください。
 
-- `nocobase.ejectable` を宣言するプラグインでは、`nocobase plugin eject` によるコピーとエージェントの参照のため `dist/` と並べて `server/` ソースを同梱します。ランタイムはもはやファイルパスで `server/` 配下を検出しないため、`dist/server/` を覆い隠しません。
-- **`database/` ソースはイジェクト対応プラグインであっても常に tarball から除外します。** マイグレーションとシードは `baseDir` からの相対パスで解決されるため、公開パッケージには `dist/database/` 配下のコンパイル済みファイルと `.manifest.json` のみを収録します。
-- `CHANGELOG.md` はリポジトリでのみ管理し、`files` には含めません。
+## チーム専用のプライベート npm レジストリーへ公開する
 
-検証ツール（`validateEjectableManifest()`、`pnpm plugins:check`、`pnpm peers:check`、`pnpm pack:check`）の詳細は [イジェクト可能なページと API ルート](ejectable-units.md) と [テストと検証](testing-and-verification.md) を参照してください。
+ここでは[最初のプラグインを書く](../start/first-plugin.md)で作成したお知らせプラグインを例に、`@my-company/app-plugin-announcements@0.1.0` としてチーム専用のプライベートレジストリー（Verdaccio、GitHub Packages、Nexus など）へ公開し、別のアプリへインストールして検証する手順を示します。
 
-## プライベート npm レジストリーへ公開する
+### 1. レジストリー URL の設定とログイン
 
-[最初のプラグインを書く](../start/write-your-first-plugin.md) のお知らせプラグインを例に、`@my-company/app-plugin-announcements@0.1.0` をプライベートレジストリーへ公開し、別アプリへインストールします。
-
-### エージェントを使う場合
-
-```text
-このアプリのお知らせプラグインを @my-company/app-plugin-announcements として整備し、
-チェックとビルド後にバージョン 0.1.0 を https://npm.example.com/ へ公開してください。
-別のアプリにそのバージョンをインストール、登録して動作確認してください。
-```
-
-認証情報はプロンプトやプラグインソースへ書かず、パッケージマネージャーのログインや CI シークレットで与えます。
-
-### 1. プライベートレジストリーを用意する（ローカル Verdaccio の例）
-
-チーム既存のプライベートレジストリーがある場合はその HTTPS URL とアカウントを使って手順 2 へ進みます。ローカル検証には `http://localhost:4873/` の [Verdaccio](https://www.verdaccio.org/docs/docker/) が利用できます。
-
-別ディレクトリに `config.yaml` を作成します。
-
-```yaml
-storage: /verdaccio/storage
-
-auth:
-  htpasswd:
-    file: /verdaccio/storage/htpasswd
-    max_users: 1000
-
-packages:
-  '@my-company/*':
-    access: $authenticated
-    publish: publisher
-    unpublish: publisher
-```
-
-永続ボリューム付きで起動し、`publisher` アカウントを作成します。
-
-```bash
-docker run -d --name team-npm --restart unless-stopped \
-  -p 127.0.0.1:4873:4873 \
-  -v "$PWD/config.yaml:/verdaccio/conf/config.yaml:ro" \
-  -v team-npm-storage:/verdaccio/storage \
-  verdaccio/verdaccio:6
-
-npm adduser --registry http://localhost:4873/ --auth-type=legacy
-```
-
-必要なアカウントを作り終えたら `max_users: -1` に変更して `docker restart team-npm` を実行し自己登録を閉じます。チーム共有時は HTTPS で公開し、以下の `http://localhost:4873/` をすべて実際の HTTPS URL に置き換えます。
-
-### 2. `.npmrc` を設定してサインインする
-
-**プラグインを保守するアプリのルート**の `.npmrc` に組織スコープのレジストリーを追記します（既存の `@nocobase` 設定は保持します）。
+プラグインを保守するアプリのルートにある `.npmrc` に、組織スコープのレジストリー URL を追記します（既存の `@nocobase` 設定は残してください。チームにプライベートレジストリーがない場合は、ローカルで [Verdaccio](https://www.verdaccio.org/docs/docker/) を起動して一時的なテスト用レジストリーとして利用できます）。
 
 ```ini
-@my-company:registry=http://localhost:4873/
+@my-company:registry=https://npm.example.com/
 ```
 
-別の開発環境では公開権限のあるアカウントでサインインします。
+公開権限のあるアカウントでログインします（CI では保護されたシークレット経由で認証情報を注入し、トークンをリポジトリのソースコードや `.npmrc` に書き込まないでください）。
 
 ```bash
-npm login --registry http://localhost:4873/ --auth-type=legacy
-npm whoami --registry http://localhost:4873/
+npm login --registry https://npm.example.com/
+npm whoami --registry https://npm.example.com/
 ```
 
-### 3. プラグインマニフェストを整える
+### 2. プラグインマニフェストとパッケージ名の整理
 
-ディレクトリ `packages/app-plugin-announcements/` を維持したまま、パッケージ名を `@my-company/app-plugin-announcements` に統一します。
+`packages/app-plugin-announcements/` ディレクトリはそのまま維持し、公開前のマニフェストに不整合がないことを確認します。
 
-| 箇所 | 変更内容 |
+| 箇所 | 調整内容 |
 | --- | --- |
-| プラグイン `package.json` | `name` を `@my-company/app-plugin-announcements`、`version` を `0.1.0` に設定し、`private: true` を削除 |
-| Client と Server の宣言 | `packageName` を同一のパッケージ名へ更新 |
-| テスト、Skill、README | パッケージ名と翻訳名前空間を更新 |
-| アプリ `package.json` | ローカル依存のキー名を変更し `workspace:*` を維持 |
-| アプリの登録ファイル | `client/plugins.ts`、`server/plugins.ts`、`cli/plugins.ts` のインポートを更新 |
+| プラグイン `package.json` | `name` が `@my-company/app-plugin-announcements` であることを確認し、公開用 `version` を設定して `private: true` を削除 |
+| `publishConfig` | **既存**の `publishConfig` オブジェクトに `"registry": "https://npm.example.com/"` を追記し、`publishConfig.exports` や `publishConfig.imports` を上書きしない |
+| Client / Server 宣言 | `packageName`、翻訳名前空間、テスト、`skills/` 内のパッケージ名参照を同期 |
+| ホストアプリファイル | パッケージ名を変更した場合は、ルート `package.json`（`workspace:*` は維持）と各面の `plugins.ts` のインポートパスを更新し、`pnpm install` を実行 |
 
-アプリルートで `pnpm install` を実行します。共有前提で新規作成する場合は最初からスコープ付きパッケージ名を指定してください（[プラグインの作成とディレクトリ構成](../start/create-and-structure.md)）。
+> 共有前提のプラグインを新規作成する場合は、`pnpm create @nocobase/plugin@beta @my-company/app-plugin-announcements ...` の段階で最初から完全なパッケージ名を指定すると、後からの改名を防げます。他のワークスペースパッケージに依存している場合は、先に依存先パッケージを公開してください。
 
-`package.json` の `publishConfig`、`exports`、`imports`、`files`、依存関係を確認します。
+### 3. チェックと tarball の中身確認
 
-- 既存の `publishConfig` オブジェクトに `"registry": "http://localhost:4873/"` を追記します（`publishConfig.exports` や `publishConfig.imports` を消さないよう上書きしない）。
-- Verdaccio の ACL でアクセス制御する場合は `"access": "public"` を削除します。
-- ほかの workspace パッケージに依存する場合は依存先を先に公開します（パックは `workspace:*` をバージョン範囲へ変換するだけで実装を同梱しません）。
-- 元のアプリの非公開ファイルに依存せず単独動作することを確認します。
-
-### 4. チェック、パック、tarball の中身確認
-
-アプリルートで実行します。
+アプリルートで一通りのチェックを実行し、アーカイブを生成して実際の成果物を確認します。
 
 ```bash
 pnpm --filter @my-company/app-plugin-announcements check
@@ -141,49 +83,40 @@ tar -tzf artifacts/my-company-app-plugin-announcements-0.1.0.tgz
 tar -xOf artifacts/my-company-app-plugin-announcements-0.1.0.tgz package/package.json
 ```
 
-以下を確認します。
+確認項目：
 
-- `./client`、`./server`、`./cli` の公開エントリがアーカイブ内に存在するファイルを指している（`client/` と `server/` ソースの同梱は `nocobase.ejectable` 宣言時のみ）。
-- `database/` ソースが含まれていない（データベースリソースを使う場合はコンパイル済みの `dist/database/` と `.manifest.json` のみ）。
-- 未解決の `workspace:` や `catalog:`、アプリ設定、認証情報、`CHANGELOG.md` が含まれていない。生成した `.tgz` は Git にコミットしない。
+- `./client`、`./server`、`./cli` などの公開エントリが、アーカイブ内に実在するファイルを指していること。
+- アーカイブ内に `database/` ソースが含まれず（コンパイル済みの `dist/database/` と `.manifest.json` のみ）、アプリ設定、機密情報、`CHANGELOG.md` も含まれないこと。
+- パック後の `package.json` に未解決の `workspace:` や `catalog:` プロトコルが残っていないこと。生成した `.tgz` は Git にコミットしないこと。
 
-### 5. 公開して別のアプリでインストール検証する
+### 4. 公開して別のアプリでインストール検証する
 
-リリースブランチへコミットしたあと、アプリルートからプレビューして公開します。
+まずドライランで確認してから正式に公開します。
 
 ```bash
 pnpm --filter @my-company/app-plugin-announcements publish --dry-run
 pnpm --filter @my-company/app-plugin-announcements publish
-npm view @my-company/app-plugin-announcements@0.1.0 version --registry http://localhost:4873/
+npm view @my-company/app-plugin-announcements@0.1.0 version --registry https://npm.example.com/
 ```
 
-**create-app で作成した別のアプリのルート**で次を実行します。
+**`create-app` で作成した別の対象アプリのルート**でインストールと動作を検証します。
 
-1. そのアプリの `.npmrc` に `@my-company:registry=http://localhost:4873/` を追記し（既定と `@nocobase` の設定は保持）、読み取り権限のあるアカウントで `npm login` します。
-2. pnpm のリリース経過期間ポリシーで直近公開パッケージが遮断される場合、`pnpm-workspace.yaml` の `minimumReleaseAgeExclude` に自社スコープを追加します。
+1. 対象アプリの `.npmrc` に `@my-company:registry=https://npm.example.com/` を設定し、読み取り専用アカウントでログインします。
+2. pnpm の公開クールダウン期間によって新規パッケージが遮断される場合は、対象アプリの `pnpm-workspace.yaml` に自社スコープを追加します。
 
 ```yaml
 minimumReleaseAgeExclude:
   - '@my-company/*'
 ```
 
-3. プレビュー、インストール、登録、動作確認を行います（レジストリーから取得するため `--no-install` は付けません）。
+3. プレビュー、インストールおよび登録を行い、開発モードと本番ビルドの両方を検証します。
 
 ```bash
 pnpm nocobase plugin register @my-company/app-plugin-announcements --version 0.1.0 --dry-run
 pnpm nocobase plugin register @my-company/app-plugin-announcements --version 0.1.0
 pnpm dev
-# 別ターミナルで実行：
+# 別のターミナルで本番ビルドを検証
 pnpm build
 ```
 
-以降のリリースでは `version` を上げて変更履歴を更新し、新しい不変バージョンを公開します（既存バージョンは上書きしません）。利用側アプリは `pnpm nocobase plugin update` で更新したあと再ビルドと再デプロイを行います（[プラグイン管理](../../app/capabilities/plugin-management.md)）。
-
-## 商用プライベートレジストリーへの公開
-
-NocoBase の商用プラグイン（`nocobase.edition` が `"pro"` または `"enterprise"`）は商用プライベートレジストリー（`https://pkg-v3.nocobase.com/`）へ公開され、そこからインストールします。商用公開は OSS 公開と厳密に分離して運用します。
-
-- **専用の認証情報**：商用レジストリーへの公開には専用の商用トークン（CI の `PRO_NPM_TOKEN` など）を使い、公開 npm 用の認証情報を流用しません。トークンは `.npmrc` やリポジトリへコミットしないでください。
-- **公開アーティファクトへの漏洩防止**：商用リリースを扱う CI ワークフローでは、商用ソースツリー、パッケージ tarball、リリース候補ツリーを公開アーティファクトとしてアップロードしてはなりません。
-- **利用側アプリの設定**：利用側アプリは `https://pkg-v3.nocobase.com/` に対してスコープまたはコマンド単位の認証を設定し、ホストランタイムと peer 範囲に適合する商用プラグインやデータベースドライバーを `pnpm nocobase plugin register` と `pnpm install` で取得します。
-- **エディションとマニフェスト整合性**：公開前に `nocobase.edition`、`nocobase.pluginPolicy`、`pnpm plugins:check`、`pnpm peers:check`、`pnpm pack:check` を通し、すべての `workspace:^` peer 範囲が対象フレームワークのリリースラインへ解決されていることを確認します（[マニフェストと公開エントリ](../start/manifest-and-exports.md)）。
+以降のバージョンを公開する際は `version` を上げて新バージョンとして公開し、公開済みバージョンは決して上書きしないでください。利用側アプリは `pnpm nocobase plugin update` でアップグレードしたあと、再ビルドしてデプロイします（[CLI リファレンス](../../reference/cli.md)を参照）。

@@ -1,212 +1,171 @@
 ---
 title: Configuration reference
-metaDescription: "Reference for NocoBase 3's 5-layer configuration override precedence, runtime database store and config.locked, secrets.keys, app.publicOrigin, appearance and navigation keys, environment variables, and custom defineAppConfig sections."
+metaDescription: Lookup reference for all NocoBase 3 default-template server config sections, config.* store and lock keys, client.* appearance keys, environment variables, runtime capability matrix, and CONFIG_* error and warning codes.
 ---
 
-Applications and registered plugins declare configuration together. This page documents the 5-layer configuration model, core sections, appearance and navigation settings, environment variables and validation rules of the default template. Inspect an installed application's complete metadata with `pnpm nocobase config manifest --json` and `pnpm nocobase config variables --json`. For operational workflows, see [Configuration and secrets](../app/engineering/configuration-and-secrets.md).
+This page is the lookup reference for the default NocoBase 3 template (`@nocobase/app-template-default`): built-in sections, `config.*` store settings, `client.*` appearance keys, environment variables, runtime capabilities, and error/warning codes. Inspect an installed application's live metadata with `pnpm nocobase config manifest --json` and `pnpm nocobase config variables --json`.
 
-## 5-layer override precedence
+- Editing `config.yml` for deployment: [Configuration](../../manual/operations/configuration.md)
+- Adding custom sections in applications and plugins: [Custom configuration](../app/configuration.md), [Configuration extensions](../plugins/extensions/configuration.md)
+- Five-layer precedence and reconciliation internals: [Configuration loading](../framework/configuration-loading.md)
 
-Configuration values merge in five layers, from lowest to highest precedence:
+## Runtime store and locks (`config.*`)
 
-```text
-1. defaults    (code defaults declared in server/config/*.ts)
-2. deployment  (config.yml or APP_CONFIG_FILE, plus custom deployment providers)
-3. store       (runtime configuration store, e.g. database store via @nocobase/app-plugin-config)
-4. env         (explicitly mapped environment variables declared in each section's env)
-5. runtime     (process-only overrides set via config.overrideRuntimeValues() before startup)
-```
+The `config` section is auto-registered by the runtime via `defineConfigStoreSettings` (`bootstrap: true`, always read-only); do not re-declare it in `server/config/index.ts`. It defaults to `database` when `@nocobase/app-plugin-config` is registered and a default DB connection exists, falling back to `none` otherwise.
 
-Plain objects merge recursively; arrays and scalars replace previous values. Environment variables only affect paths explicitly mapped in a section's `env` declaration (they are not inferred from arbitrary variable names). `${NAME}` inside YAML is read as a literal string and is never interpolated.
+| Path | Default | Environment variable | Purpose |
+| --- | --- | --- | --- |
+| `config.store.type` | `database` | `APP_CONFIG_STORE` | Active store backend: `database`, another registered store name, or `none` (switching preserves old store rows) |
+| `config.locked` | `[]` | — | Dotted paths or glob patterns frozen by operators; locked paths are read-only in settings UIs and `store` writes |
+| `config.notifier.adapter` | `inProcess` | — | Cross-instance change notifier name (`inProcess` is local only; register a shared adapter for clusters) |
+| `config.sync.pollIntervalMs` | `30000` | `APP_CONFIG_SYNC_POLL_MS` | Fallback revision poll interval in milliseconds (`0` disables polling) |
+| `config.node.id` | Generated | `APP_CONFIG_NODE_ID` | Unique instance identifier shown in `configNodes` and `config status` (1–100 chars matching `[\w.:-]`) |
 
-- **Bootstrap sections** (`bootstrap: true`, including `server`, `database`, `secrets`, `snowflake` and `config`) and paths omitted from a section's `writable` list cannot be stored in the runtime store; configure them in `config.yml` or environment variables.
-- **Shadowing:** An explicitly mapped environment variable always overrides both `config.yml` and the runtime `store`, marking the setting `lockedByEnv` while set.
-- **Process-only runtime overrides:** `config.overrideRuntimeValues()` applies above every layer for a single process (used by hosts or test harnesses) and must be called before the configuration store attaches at startup.
+## Built-in server config sections
 
-| Location | Purpose |
-| --- | --- |
-| `server/config/` | Section defaults, environment mappings, field metadata, write rules and validators |
-| `config.example.yml` | Committable example used by `pnpm nocobase config init` |
-| `config.yml` | Deployment-local configuration; may contain secrets and must stay out of Git |
-| `APP_CONFIG_FILE` | Selects an alternate configuration file (relative paths resolve from the app root) |
-| `dist/variables.json` | Generated deployment environment-variable manifest (never a secret backup) |
-| `dist/config-manifest.json` | Generated section rules, path types, enums and write policies (`pnpm nocobase config manifest`) |
+The default template registers 28 sections in `server/config/index.ts` (29 total including auto-registered `config`):
 
-Run `pnpm nocobase config init --dialect sqlite` in a fresh checkout to create `config.yml` and generate initial keys. Preserve existing keys across upgrades; reinitializing is not an upgrade step.
+| Section | Bootstrap | Runtime writable scope | Purpose |
+| --- | --- | --- | --- |
+| `config` | Yes | None | Runtime store backend, path locks, change notifier, and multi-instance sync |
+| `server` | Yes | None | HTTP bind `host` (`127.0.0.1`), `port` (`13000`), and `startLog` (`true`) |
+| `database` | Yes | None | `default` (`main`) and `connections.<name>` dialect, credentials, pool, and `schemaManagement` (`managed` / `external`) |
+| `secrets` | Yes | None | `keys` (versioned `version:key`, active key first) for AES-256-GCM sealing and derived module keys |
+| `snowflake` | Yes | None | 53-bit safe-integer Snowflake `workerId` (`0` to `31`) and `epoch` |
+| `app` | No | None | `publicOrigin` (browser-facing origin without mount path), `sampleData`, and `testData` |
+| `api` | No | Writable (`restart`) | Global `/api` `bodyLimit`, `timeout`, and `rateLimit` (`max`, `window`), off by default |
+| `apiKeys` | No | Writable (`live`) | `allowSameAsMe`, `personalMaxDays`, `personalDefaultDays`, `idleDisableDays` |
+| `auth` | No | Partially writable | Auth secret, `emailAndPassword.disableSignUp`, `passwordReset.*`, dynamic `authenticators.*` |
+| `authorization` | No | None | Role permission sets (`rootSet`, `defaultSet`) and data-rule plugin options |
+| `session` | No | None | Session secret, cookie flags, and session backend (`memory`, `fs`, `redis`, `null`) |
+| `users` | No | None | `initialAdmin` (`username`, `email`, `password`), applied only when the user table is empty |
+| `client` | No | All writable (`live`) | Browser-injected appearance, settings entry, and layout options (see next section) |
+| `i18n` | No | `defaultLocale` (`live`) | Default application locale (`en-US`) and supported locales |
+| `spa` | No | None | `viteDevUrl` (Vite dev proxy URL; `false` or `0` serves built assets directly) |
+| `logging` | No | `level` (`live`); console & file options (`restart`) | Log level, console formatting, and file rotation (`retentionDays`, `maxFileSizeMB`, `maxTotalSizeMB`) |
+| `audit` | No | `retentionDays` (`live`) | Audit transports, redaction, and Enterprise database audit retention days |
+| `drive` | No | `disks.*` (dynamic, `restart`; `local` protected) | File storage disks (`fs`, `s3`, `oss`) and default disk |
+| `caching` | No | None | Cache namespace default provider (in-memory or Enterprise Redis) |
+| `concurrency` | No | `default` (`live`) | Concurrency lock backend (local `mutex` or Enterprise Redis) |
+| `queue` | No | None | Queue backend (`inMemory` or Enterprise Redis) and channel options |
+| `jobs` | No | None | Background job executor backend (`memory` or Enterprise Redis) and worker options |
+| `scheduler` | No | Retention (`live`); `jobs` / `autoPrune` (`restart`) | Scheduled run history retention, auto-pruning, and executor toggle |
+| `messageBroker` | No | None | Broker backends, logical bindings, Outbox / Inbox polling, and Enterprise RabbitMQ |
+| `realtime` | No | None | WebSocket backend, connection limits, heartbeat, and Enterprise Redis fan-out |
+| `mailers` | No | Dynamic entries (`live`) | Shared mail delivery (`default` and named mailers used by notifications and password reset) |
+| `notification` | No | `channels.*` (dynamic, `live`) | Notification channels (email, SMS, webhooks, WeCom, Feishu/DingTalk, and Pro channels) |
+| `push` | No | None | Web Push VAPID keys and subject |
+| `agents` | No | Partially writable | In-app Agent run limits, conversation policies, MCP server, and CLI exposure |
 
-## Runtime store and locking (`config.*`)
+> [!NOTE]
+> Optional preinstalled plugins (such as `mail` from `@nocobase/app-plugin-mail`) wire their sections under `server/config/` automatically when enabled via `pnpm nocobase plugin register`. For multi-connection database details, see [Database connections and dialects](../app/database/connections-and-dialects.md).
 
-When `@nocobase/app-plugin-config` is registered and the application has a default database connection, the runtime configuration store defaults to `database`. Settings changed on plugin settings pages or via `pnpm nocobase config set --target store` persist there and propagate to running instances.
+## Appearance and navigation (`client.*`)
 
-| Field | Default | Meaning |
+Defined in `server/config/client.ts`, injected into entry HTML, and fully `live`-writable alongside `i18n.defaultLocale` on **System settings › Appearance** (`/settings/appearance`, `/api/config/appearance`). See [Appearance](../../manual/foundation/appearance.md).
+
+| Key | Allowed values / format | Description |
 | --- | --- | --- |
-| `config.store.type` | `database` | Active runtime store: `database`, another registered store type, or `none` (`APP_CONFIG_STORE=none` disables the store) |
-| `config.locked` | `[]` | Array of dotted paths or path patterns locked by the deployment operator (for example, `['audit.retentionDays', 'apiKeys.personalMaxDays']`); neither settings pages nor `--target store` may edit locked paths |
-| `config.notifier.adapter` | `inProcess` | Cross-instance change notifier (`inProcess` notifies only the local process; register a shared cluster adapter for prompt multi-instance delivery) |
-| `config.sync.pollIntervalMs` | `30000` | Fallback interval in milliseconds for instances to poll store revisions (`0` disables polling; `APP_CONFIG_SYNC_POLL_MS`) |
-| `config.node.id` | auto-generated | Distinct instance identifier reported in `pnpm nocobase config status` (`APP_CONFIG_NODE_ID`) |
+| `client.app.title` | Non-empty string | Application title rendered in browser tabs and chrome |
+| `client.app.logo` | Image path / URL or `{ light, dark, mark, markDark }` | Brand logo variants; root-relative (`/assets/...`), HTTP(S) URL, or uploaded assets (`/api/config/appearance/assets/<name>`) |
+| `client.app.favicon` | Root-relative path, HTTP(S) URL, or inline image | Browser tab icon |
+| `client.app.watermark` | Image path / URL or `''` (off); legacy `true` / `false` accepted | Background watermark; defaults to NocoBase watermark when unset |
+| `client.app.defaultColorScheme` | `light`, `dark`, `system` | Default color scheme when user preference is unset |
+| `client.app.defaultTheme` | Theme preset ID from `client/theme/theme-presets.ts` (e.g., `default`, `compact`) | Default theme preset when user preference is unset |
+| `client.systemSettings.entry` | `sidebar` (default), `header`, `none` | Where the System settings entry appears in the shell |
+| `client.personalSettings.openMode` | `page` (default), `dialog` | Opens Personal settings as a standalone page or dialog |
+| `client.layout.sidebarVariant` | `sidebar` (default), `floating`, `inset` | Sidebar container variant |
+| `client.layout.sidebarFooter` | `default`, `compact`, `false`, or `{ title, subtitle?, href? }` | Sidebar footer style; custom text fields are writable in Pro and Enterprise |
 
-```yaml
-config:
-  store:
-    type: database
-  locked:
-    - audit.retentionDays
-    - apiKeys.personalMaxDays
-  sync:
-    pollIntervalMs: 30000
-```
-
-Switching `config.store.type` does not delete saved overrides in the previous store, so switching back can reactivate them. Never read or edit internal store tables (`configEntries`, `configMeta`, `configNodes`) directly; use plugin settings APIs or `pnpm nocobase config`.
-
-## Core and module configuration sections
-
-| Field / section | Meaning |
-| --- | --- |
-| `server.host` / `server.port` / `server.startLog` | Listen address, port and startup banner toggle; defaults to `127.0.0.1`, `13000` and `true` |
-| `app.publicOrigin` | Browser-facing scheme, host and port without the application base path (such as `https://apps.example.com`). Used for callbacks, redirects and origin verification — mismatches cause `403 INVALID_ORIGIN` on sign-in. Explicit `APP_PUBLIC_ORIGIN` overrides `config.yml`, including values in `.env` and `.env.local` |
-| `app.sampleData` | Run pending sample seeds and `sampleDataToken` registrations (`APP_SAMPLE_DATA`) |
-| `database.default` | Default connection name (`main` in the default template) |
-| `database.connections.<name>` | Dialect, credentials and `schemaManagement` (`managed` or `external`) |
-| `secrets.keys` | Versioned master keys (`version:key`), current key first. Encrypts stored secrets in the database and runtime config store (AES-256-GCM) and derives module keys. Must stay identical across all instances and survive upgrades |
-| `api.bodyLimit` / `api.timeout` / `api.rateLimit` | Global `/api` body size ceiling, request timeout and per-client rate limit (`max`, `window`); all off by default |
-| `auth` / `session` / `apiKeys` | Authentication providers, password recovery, cookies/session stores (`memory`, `fs`, `redis`, `null`) and API key lifetime/idle rules |
-| `authorization` | Permission sets (`rootSet`, `defaultSet`) and authorization rule plugins |
-| `users.initialAdmin` | Initial administrator `username`, `email` and `password`, applied only when the user table is empty |
-| `i18n.defaultLocale` | Default locale (`en-US` by default, live-writable) used when a user has no personal preference |
-| `logging` | `level` (live-writable; overridden by `APP_LOG_LEVEL`), `console.enabled`, `console.pretty`, `file.enabled`, `file.retentionDays`, `file.maxFileSizeMB`, `file.maxTotalSizeMB` |
-| `audit` | Audit transports and retention settings (such as `audit.retentionDays`) |
-| `snowflake.workerId` / `snowflake.epoch` | Unique worker ID (`0` to `1023`) per concurrently running instance (`SNOWFLAKE_WORKER_ID`) |
-| `spa.viteDevUrl` | Vite dev server URL proxied during `pnpm dev` (`false` or `0` serves built client) |
-| `caching` / `concurrency` / `drive` / `jobs` / `queue` / `messageBroker` / `realtime` | Adapters and backends for caching, locks/mutexes, file storage, scheduled jobs, queues, message brokers and realtime messaging |
-| `mailers` / `mail` / `notification` / `push` / `scheduler` / `agents` / `knowledge` | Mail sender services, mailbox providers, notification channels, web push VAPID keys, scheduler retention, agents and knowledge vector indexing |
-
-## Appearance and navigation configuration (`client.*`)
-
-Settings under `client.*` (declared in `server/config/client.ts`) are embedded into application pages for browsers and are live-writable at runtime. Along with `i18n.defaultLocale`, they are managed online under **System settings › Appearance** (`/settings/appearance`, backed by `/api/config/appearance`) and via `pnpm nocobase config set`. See [Appearance](../../manual/foundation/appearance.md).
-
-| Key | Allowed values / format | Meaning |
-| --- | --- | --- |
-| `client.app.title` | Non-empty string | Application title shown in the browser |
-| `client.app.logo` | Image URL/path or `{ light, dark, mark, markDark }` | Brand logo variants (`light`/`dark` for expanded sidebar; `mark`/`markDark` square mark for collapsed sidebar and sign-in pages). Accepts a root-relative path (`/assets/...`), HTTP(S) URL or inline image; uploaded assets are served from `/api/config/appearance/assets/<name>` |
-| `client.app.favicon` | Root-relative path, HTTP(S) URL or inline image | Browser tab icon |
-| `client.app.watermark` | Image URL/path, `''` (none), or legacy `true` / `false` | Background watermark; omitted renders the default NocoBase watermark |
-| `client.app.defaultColorScheme` | `light`, `dark`, `system` | Default color scheme before a user saves a personal preference |
-| `client.app.defaultTheme` | Theme preset ID from `client/theme/theme-presets.ts` (such as `default`, `compact`) | Default theme preset before a user saves a personal preference |
-| `client.systemSettings.entry` | `sidebar` (default), `header`, `none` | Where the **System settings** entry appears in the shell |
-| `client.personalSettings.openMode` | `page` (default), `dialog` | Whether **Personal settings** opens as a dedicated page or a dialog |
-| `client.layout.sidebarVariant` | `sidebar` (default), `floating`, `inset` | Sidebar container presentation |
-| `client.layout.sidebarFooter` | `default`, `compact`, `false`, or `{ title, subtitle?, href? }` | Sidebar footer display; custom footer text fields (`title`, `subtitle`, `href`) are declared writable in Professional and Enterprise editions |
-
-```yaml
-client:
-  app:
-    title: Acme Workspace
-    defaultColorScheme: system
-    defaultTheme: default
-    logo:
-      light: /assets/logo-light.svg
-      dark: /assets/logo-dark.svg
-  systemSettings:
-    entry: sidebar
-  personalSettings:
-    openMode: page
-  layout:
-    sidebarVariant: sidebar
-```
-
-Saved user preferences (color scheme, theme and language) always take precedence over application defaults. Code-level navigation structure (custom sidebar ordering, promoted settings items, or disabling `/settings` entirely via `systemSettings.enabled`) lives in `client/config/app-menu.ts`, `client/config/settings-menu.ts` and `client/config/shell.ts` rather than `config.yml`.
-
-## Database configuration
-
-Connections live under `database.connections.<name>` with `database.default` naming the default connection (`main`). SQLite uses `filename`; network dialects use `host`, `port`, `database`, `username`, `password` and dialect-specific TLS/pool options. See [Database configuration and compatibility](../app/database/database-configuration-and-compatibility.md).
-
-- `schemaManagement: managed` allows NocoBase migrations to manage schema; `external` prevents framework schema modifications (business read/write permissions are still governed by authorization policies).
-- For SQLite, if both `database` and `filename` are present, `database` takes precedence; keep one spelling consistent so a stale `database` field does not shadow `DB_FILENAME`.
-- Default `DB_*` environment mappings target `main` only. For additional connections, add `connectionEnvironment('<name>', '<PREFIX>')` from `@nocobase/app-server/database` in `server/config/database.ts`.
-- When switching a connection's `dialect`, run `pnpm nocobase config init` to generate a clean connection block rather than patching fields individually (which can leave stale fields such as SQLite's `filename`).
+Code-level navigation files (`client/config/app-menu.ts`, `settings-menu.ts`, `header-menu.ts`, `menu-icons.ts`, and `systemSettings.enabled` in `client/config/shell.ts`) are not controlled by `config.yml`.
 
 ## Environment variables
 
-Run `pnpm nocobase config env` to list every variable recognized by your installed plugins and template. Common default-template mappings include:
+Run `pnpm nocobase config env` to list every variable recognized by the current application and enabled plugins.
 
-| Variable | Configuration path |
+### Mapped section variables
+
+| Variable | Config path |
 | --- | --- |
 | `APP_SERVER_HOST` / `APP_SERVER_PORT` / `APP_SERVER_START_LOG` | `server.host` / `server.port` / `server.startLog` |
-| `APP_PUBLIC_ORIGIN` / `APP_SAMPLE_DATA` | `app.publicOrigin` / `app.sampleData` |
+| `APP_PUBLIC_ORIGIN` / `APP_SAMPLE_DATA` / `APP_TEST_DATA` | `app.publicOrigin` / `app.sampleData` / `app.testData` |
 | `APP_CONFIG_STORE` / `APP_CONFIG_SYNC_POLL_MS` / `APP_CONFIG_NODE_ID` | `config.store.type` / `config.sync.pollIntervalMs` / `config.node.id` |
 | `APP_LOG_LEVEL` | `logging.level` |
 | `APP_DEFAULT_LOCALE` | `i18n.defaultLocale` |
 | `APP_VITE_DEV_URL` | `spa.viteDevUrl` |
-| `DB_DIALECT` / `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_FILENAME` / `DB_USERNAME` / `DB_PASSWORD` / `DB_SSL` | `database.connections.main.*` |
-| `SECRETS_KEYS` | `secrets.keys` (comma-separated `version:key`, current key first) |
-| `AUTH_SECRET` / `SESSION_SECRET` | `auth.secret` / `session.secret` |
+| `DB_DIALECT` / `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_FILENAME` / `DB_USERNAME` / `DB_PASSWORD` / `DB_SSL` | `database.connections.main.*` (additional connections use `connectionEnvironment()`) |
+| `SECRETS_KEYS` | `secrets.keys` (comma-separated `version:key`, active key first) |
+| `AUTH_SECRET` / `SESSION_SECRET` / `CLI_CLIENT_IDS` | `auth.secret` / `session.secret` / `auth` CLI client list |
 | `INITIAL_ADMIN_USERNAME` / `INITIAL_ADMIN_EMAIL` / `INITIAL_ADMIN_PASSWORD` | `users.initialAdmin.*` |
 | `API_BODY_LIMIT` / `API_TIMEOUT` | `api.bodyLimit` / `api.timeout` |
 | `API_KEYS_ALLOW_SAME_AS_ME` / `API_KEYS_PERSONAL_MAX_DAYS` / `API_KEYS_PERSONAL_DEFAULT_DAYS` / `API_KEYS_IDLE_DISABLE_DAYS` | `apiKeys.*` |
-| `SNOWFLAKE_WORKER_ID` | `snowflake.workerId` |
+| `SNOWFLAKE_WORKER_ID` | `snowflake.workerId` (valid range `0` to `31`) |
 | `MAILERS_DEFAULT` / `MAILERS_SYSTEM_*` | `mailers.default` / `mailers.system.*` |
-| `MAIL_JOBS` / `MAIL_SYNC_BATCH_SIZE` / `MAIL_AUTOMATIC_SYNC_INTERVAL_MS` / `MAIL_OAUTH_*` / `MAIL_PUSH_WEBHOOK_*` | `mail.*` |
 | `SCHEDULER_JOBS` | `scheduler.jobs` |
 
-Three runtime variables are read directly before sections load:
+### Runtime and build-time variables
 
-| Variable | Purpose |
+These variables are read directly by the runtime or build toolchain rather than a business section's `env` map:
+
+| Variable | Read at | Description |
+| --- | --- | --- |
+| `APP_BASE_PATH` | Server runtime | Mount base path (e.g., `/main` or `/crm`); one `dist/` build runs under any mount path |
+| `APP_CONFIG_FILE` | Server runtime | Override path for `config.yml` relative to the deployment root |
+| `NOCOBASE_STRICT_STARTUP` | Server runtime | When `true`, disables dev file watching and exits non-zero immediately on startup failure |
+| `APP_STORAGE_DIR` | Standalone runtime | Overrides the default `storage/` directory for standalone data |
+| `NOCOBASE_DEV_ISOLATED` | Dev / test runtime | When `true`, skips local `.env` and `.env.local` files and uses only the explicit environment |
+| `CDN_BASE_URL` | Build time (`pnpm build`) | Absolute HTTPS asset prefix ending in `/` baked into Vite `base`; changing it requires rebuilding |
+
+## Runtime capability matrix
+
+| Capability | Server (`app.config`) | Client (`app.config` / `app.config.public`) | CLI (`pnpm nocobase config`) |
+| --- | --- | --- | --- |
+| Read values | `app.config.get(path)` (unredacted credentials available) | `app.config.get()` (`client.*` only) and `app.config.public.get()` (`public` allowlist only) | `config get <path> [--explain]`, `config list` (redacted) |
+| Inspect layers and metadata | `items()`, `layers()`, `provenance()`, `revisions()`, `status()`, `manifest()` | No access to server layers or rules | `config manifest`, `config env`, `config variables`, `config status` |
+| Edit deployment file (`config.yml`) | Does not write files | Not writable | `config init`, `config set --target file`, `config unset --target file` |
+| Edit runtime store (`store`) | Module routes call `update()`, `planLeafPatch()`, `namedEntryConfig()` | Indirectly via module-owned protected routes (e.g., `/api/config/appearance`) | `config set --target store`, `config unset --target store`, `config store export/import/clear` |
+| React to live updates | `subscribe(namespace, listener)` or `read-on-use` | Reload page HTML injection or module API refresh | Per-command execution (via `AppCommand.withApp()`) |
+| Trigger restart orchestration | `app.config.requestRestart()` (needs `restartOrchestratorToken`) | Via module settings endpoint | Manual or external process manager |
+
+## Error and warning codes
+
+### Write, validation, and API error codes
+
+Mapped by `app.config.toApiError()` to standard `ApiError` responses or thrown via `ConfigStoreError`, `AppConfigInvalidError`, and `ConfigRestartError`:
+
+| Code | HTTP status | Cause and remediation |
+| --- | --- | --- |
+| `CONFIG_INVALID` | `400 INVALID_ARGUMENT` | Value failed field rules, transition double-check, or `validate()`; fix paths listed in `metadata.paths` |
+| `CONFIG_PATH_INVALID` | `400 INVALID_ARGUMENT` | Path fails `/^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+){0,15}$/u`, exceeds `300` chars, or uses invalid entry name |
+| `CONFIG_PATH_NOT_WRITABLE` | `400 INVALID_ARGUMENT` | Path is not `writable`, belongs to a `bootstrap` section, is frozen in `config.locked`, or is a protected discriminator |
+| `CONFIG_TYPE_MISMATCH` | `400 INVALID_ARGUMENT` | Value type does not match target path or field schema |
+| `CONFIG_VALUE_NOT_LEAF` | `400 INVALID_ARGUMENT` | Object mapping written to a path outside `dynamicEntries` |
+| `CONFIG_VALUE_TOO_LARGE` | `400 INVALID_ARGUMENT` | Serialized JSON value exceeds `64 KiB` (65,536 bytes) |
+| `CONFIG_STORE_FULL` | `400 INVALID_ARGUMENT` | Store reached the `2000` entry limit (`maxConfigStoreEntries`) |
+| `CONFIG_SECRET_REQUIRES_SEALED_STORE` | `400 INVALID_ARGUMENT` | Sealing required without ready `secrets.keys`, or store declares `supportsSecrets: false` |
+| `CONFIG_STORE_DISABLED` | `412 FAILED_PRECONDITION` | `config.store.type` is `none` or no store plugin is registered; edit `config.yml` or enable a store |
+| `CONFIG_REVISION_CONFLICT` | `409 ABORTED` | `expectedRevision` is stale after a concurrent write or migration; re-read and retry |
+| `CONFIG_STORE_UNAVAILABLE` | `503 UNAVAILABLE` | Underlying database or external config center is unreachable |
+| `CONFIG_RESTART_UNAVAILABLE` | `412 FAILED_PRECONDITION` | No `restartOrchestratorToken` registered; restart instances via process manager |
+| `CONFIG_RESTART_NOT_NEEDED` | `409 ABORTED` | No pending restart changes and `force: true` was not set |
+
+### Startup, reconciliation, and operator warning codes
+
+Reported by `app.config.status().warnings`, `pnpm nocobase config check`, or `pnpm nocobase config status`:
+
+| Warning code | Meaning and action |
 | --- | --- |
-| `APP_BASE_PATH` | Mount base path for the application (for example, `/main` or `/crm`) |
-| `APP_CONFIG_FILE` | Path to the configuration file instead of `config.yml` in the deployment root |
-| `NOCOBASE_STRICT_STARTUP` | Exit immediately with non-zero status on startup failure for process managers |
+| `CONFIG_READ_BEFORE_STORE` | A `ServiceProvider.register()` read a section with `writable` rules before store attach; move read to `boot()` or runtime |
+| `CONFIG_STORE_ORPHAN` | Stored entry has no eligible writable declaration, targets a bootstrap section, or hits a non-leaf; skipped automatically—clean with `config unset --target store` |
+| `CONFIG_STORE_UNSEALABLE` | Sealed row failed decryption (`keyMismatch`, `corrupted`, or unexpected `plaintext`); fell back to lower layer—restore matching `secrets.keys` or overwrite |
+| `CONFIG_NOTIFIER_LOCAL` | Multiple online nodes detected while using local `inProcess` notifier; configure a shared notifier for instant sync |
+| `CONFIG_STORE_DISABLED` / `CONFIG_STORE_UNAVAILABLE` | `config check` found the runtime store disabled or unreachable |
+| `CONFIG_SHADOWED` / `CONFIG_MIXED_TARGET` | CLI `config set` detected a higher-precedence env override or mixed `file` and `store` paths in one command |
 
-Keep older entries in `SECRETS_KEYS` until `pnpm nocobase secrets rotate` finishes re-encrypting existing data. Changing signing or master keys can invalidate active sessions.
+## Related documentation
 
-## Browser-visible configuration and custom sections
-
-The entire `client` section is exposed to browsers. Every other server section exposes only leaf paths explicitly listed in `defineAppConfig()`'s `public` option. Never place database passwords, signing secrets or API credentials in `client` or `public`.
-
-Declare a custom configuration section in `server/config/announcements.ts`:
-
-```ts
-import { defineAppConfig, envInteger } from '@nocobase/app-server/config';
-
-export default defineAppConfig({
-  defaults: { pageSize: 20 },
-  fields: {
-    pageSize: {
-      type: 'number',
-      description: 'Default number of announcements per page.',
-      examples: [10, 20],
-    },
-  },
-  writable: ['pageSize'],
-  apply: 'live',
-  env: {
-    ANNOUNCEMENTS_PAGE_SIZE: envInteger('pageSize', {
-      description: 'Default number of announcements per page.',
-    }),
-  },
-  public: ['pageSize'],
-  validate(value, context) {
-    if (!Number.isInteger(value.pageSize) || value.pageSize < 1 || value.pageSize > 100) {
-      context.error('pageSize', 'Expected an integer between 1 and 100.');
-    }
-  },
-});
-```
-
-Register `announcements` inside `defaultAppConfigs({ ... })` in `server/config/index.ts`. Plugins that require a section declare `requiredConfigSections: ['announcements']` on `defineServerPlugin()` (or `static readonly requiredConfigSections` on a `ServiceProvider`) so `pnpm nocobase config check` detects missing registrations before startup.
-
-Validators run during startup, reload and `config check`; keep them pure (no network calls or writes) and never include secret values in issue messages.
-
-## Inspecting, editing and validating
-
-```bash
-pnpm nocobase config get client.app.title --explain --json
-pnpm nocobase config list --section client --editable true
-pnpm nocobase config set --from-env database.connections.main.password=MAIN_DB_PASSWORD
-pnpm nocobase config set --json-value 'config.locked=["audit.retentionDays"]' --target file
-pnpm nocobase config set logging.level=debug --target store --dry-run
-pnpm nocobase config status --json
-pnpm nocobase config check --no-connect --strict
-```
-
-Use `config get <path> --explain` to inspect which layer wins and which target (`file`, `store` or `env`) is recommended before writing. Sensitive paths, embedded connection-string credentials and duplicate occurrences of secret values are automatically redacted as `[redacted]` in CLI output. See [CLI reference](cli.md) for all flags and store export/import commands.
+- Day-to-day `config.yml` setup and key rotation: [Configuration](../../manual/operations/configuration.md)
+- Custom app config and protected settings routes: [Custom configuration](../app/configuration.md)
+- Plugin factories, auto-wiring, and store migrations: [Configuration extensions](../plugins/extensions/configuration.md)
+- Five-layer model, reconciliation engine, and extension tokens: [Configuration loading](../framework/configuration-loading.md)
+- Full CLI options: [CLI reference](cli.md)

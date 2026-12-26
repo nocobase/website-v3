@@ -42,9 +42,11 @@ const next = i >= 0 ? link(order[i + 1]) : undefined;
 // The section, the dropdown entry the page belongs to (an app), then the page's groups
 const app = menuEntryTitle(site, { lang, sectionId: page.section, pageKey: key });
 const crumb = [section.id === config.sections[0].id ? '' : section.title, app, ...page.trail].filter(Boolean).join(' · ');
+// Temporary SEO guard: emit noindex and omit /develop/ from search while /core/ is still live.
+const isNoindex = page.placeholder || page.section === 'develop';
 ---
-<Layout home={key === 'index'} lang={lang} title={page.title} description={page.metaDescription} sectionId={key === 'index' ? undefined : page.section} pageKey={key} noindex={page.placeholder} searchable={!page.placeholder} sectionTitle={section.title}>
-{!page.placeholder && <div hidden data-pagefind-filter="section[data-value]" data-value={section.title}></div>}
+<Layout home={key === 'index'} lang={lang} title={page.title} description={page.metaDescription} sectionId={key === 'index' ? undefined : page.section} pageKey={key} noindex={isNoindex} searchable={!isNoindex} sectionTitle={section.title}>
+{!isNoindex && <div hidden data-pagefind-filter="section[data-value]" data-value={section.title}></div>}
 {key !== 'index' && (crumb || !page.placeholder) && <div class="doc-head" data-pagefind-ignore>
 {crumb ? <p class="doc-crumb">{crumb}</p> : <span></span>}
 {!page.placeholder && <PageActions mdUrl={page.mdUrl} mdHref={site.absolute(page.mdUrl)} ui={ui} />}

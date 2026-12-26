@@ -1,0 +1,35 @@
+{
+  "title": "拡張機能",
+  "pages": [
+    {
+      "type": "page",
+      "path": "server",
+      "title": "サーバー"
+    },
+    {
+      "type": "page",
+      "path": "client",
+      "title": "クライアント"
+    },
+    {
+      "type": "page",
+      "path": "cli",
+      "title": "CLI"
+    },
+    {
+      "type": "page",
+      "path": "database",
+      "title": "データベース"
+    },
+    {
+      "type": "page",
+      "path": "configuration",
+      "title": "設定"
+    },
+    {
+      "type": "page",
+      "path": "i18n",
+      "title": "多言語"
+    }
+  ]
+}

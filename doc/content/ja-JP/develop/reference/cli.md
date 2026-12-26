@@ -3,7 +3,7 @@ title: CLI リファレンス
 metaDescription: "NocoBase 3 のアプリ CLI（pnpm nocobase）、package.json の品質スクリプト、設定とランタイムストア編集、データベースとバックアップ操作、OpenAPI、認可、ロケール検証、プラグイン登録と eject、Skills 同期、JSON 自動化をまとめたリファレンスです。"
 ---
 
-このページでは、アプリの `nocobase` コマンド（`@nocobase/app-cli`）と既定テンプレートの `package.json` スクリプトを解説します。アプリやプラグインの新規作成、本番リリースのインストールは独立したツールで行います。[アプリの作成と起動](../../manual/start/create-and-start.md)、[プラグインの作成と構成](../plugins/start/create-and-structure.md)、[デプロイ](../../manual/operations/deployment/overview.md) を参照してください。
+このページでは、アプリの `nocobase` コマンド（`@nocobase/app-cli`）、既定テンプレートの `package.json` スクリプト、および `@nocobase/create-plugin` と `@nocobase/create-portal` のオプションを解説します。アプリ作成と本番デプロイは[アプリの作成と起動](../../manual/start/create-and-start.md)および[デプロイ](../../manual/operations/deployment/overview.md)、開発手順は[最初のプラグインを書く](../plugins/start/first-plugin.md)および[最初のポータルを書く](../portal/start/first-portal.md)を参照してください。
 
 ## 呼び出し入口
 
@@ -132,7 +132,7 @@ pnpm nocobase collections doctor
 - **`--dry-run` で事前確認:** `db apply`、`db rollback`、`db redo`、`db reset`、`db repair` は `--dry-run` に対応しており、何も変更せず（未作成の SQLite ファイルも作らず）`result.plan` を返します。
 - **非対話環境の安全確認（`--force`）:** `db reset`、`db rollback`、`db redo`、`db repair` は非対話シェルで `--force` なしに実行すると拒否され（`error.code: FORCE_REQUIRED`、終了コード `2`）、`error.details.plan` に実行予定内容を示します。`db reset` は管理対象テーブルをすべて削除するため、重要なデータベースに安易に `--force` を付けないでください。
 - **ロック解除:** マイグレーションロックが残っている場合は `DATABASE_LOCKED` となり、`lockedBy`、`heartbeatAt`、`expired` が報告されます。他の実行プロセスが存在しないことを確認できた場合のみ `db unlock --force` を使用してください。
-- **サンプルデータ:** `db sample` は開発環境で未適用のサンプルシード（`sample: true`）と `sampleDataToken` 登録を実行します。本番デプロイでは実行が拒否されます。詳細は [マイグレーションとシード](../app/database/migrations-and-seeds.md) を参照してください。
+- **サンプルデータ:** `db sample` は開発環境で未適用のサンプルシード（`sample: true`）と `sampleDataToken` 登録を実行します。本番デプロイでは実行が拒否されます。詳細は [マイグレーションとシード](../app/database/migrations.md) を参照してください。
 
 ## OpenAPI、認可、ロケールのチェック
 
@@ -146,7 +146,7 @@ pnpm nocobase locales check
 
 - **`openapi check` / `openapi export`:** 一時的な SQLite データベースとプロセス内のキュー、ジョブ、リアルタイムバックエンドでアプリをオフライン起動し、各ルートの `describeRoute()`、スキーマ、`$ref` 解決、組み込みエージェントの読み取り規約（`runToken` または `'x-agent-read-opt-out'`）を検証、あるいは OpenAPI 3.1 JSON を出力します。`--all` でプラグインとフレームワークルートも含めて検査し、`--verbose` で stderr にログを出力します。稼働中サーバーの `/api/swagger` と比較する際は `APP_SERVER_PORT` と `APP_BASE_PATH` を揃えてください。
 - **`authorization check`:** アプリを起動せずにアプリおよびプラグインのソースを静的解析し、認可サーフェスの混在、ページやリソースの紐付け漏れ、翻訳ラベルや権限付与の不整合を検出します。動的な振る舞いは引き続き実行時テストで検証します。
-- **`locales check`:** クライアントとサーバーで宣言された言語設定が一致しているか検証します。詳細は [テストと品質チェック](../app/engineering/testing-and-checks.md) を参照してください。
+- **`locales check`:** クライアントとサーバーで宣言された言語設定が一致しているか検証します。詳細は [テストと品質チェック](../app/testing.md) を参照してください。
 
 ## プラグイン、`plugin eject`、パッケージ、Skills
 
@@ -163,13 +163,54 @@ pnpm nocobase skills sync --dry-run
 ```
 
 - プリインストール済みの任意プラグインは `devDependencies` に配置され、Agent Skills を提供します。`plugin register` で有効化、`plugin unregister` で開発用依存と Skills を残したまま登録解除、`plugin remove` でパッケージと同期済み Skills をあわせて削除します。
-- **`plugin eject`:** 短いプラグイン名（`users` など）を受け付け、プラグインコードを実行せずに動作します。`--list`、`<package> <unit...>`、`--remove`、`--status`、`--merged`、`--check`、`--sync` の各モードがあり、`--dry-run` で事前確認できます。取り込んだファイルは `client/overrides/` と `server/overrides/` に置かれ、`index.ts` が自動生成されます。詳細は [プラグイン管理](../app/capabilities/plugin-management.md) と [プラグインの eject](../app/capabilities/plugin-eject.md) を参照してください。
+- **`plugin eject`:** 短いプラグイン名（`users` など）を受け付け、プラグインコードを実行せずに動作します。`--list`、`<package> <unit...>`、`--remove`、`--status`、`--merged`、`--check`、`--sync` の各モードがあり、`--dry-run` で事前確認できます。取り込んだファイルは `client/overrides/` と `server/overrides/` に置かれ、`index.ts` が自動生成されます。詳細は [プラグイン管理](../plugins/delivery/build-and-publish.md) と [プラグインの eject](../plugins/delivery/source-customization.md) を参照してください。
 - **`skills sync`:** インストール済みパッケージから `.agents/skills/`（および `.claude/skills/`）を再生成します。同期されたコピーは直接編集せず、元のパッケージ側を更新して再同期してください。詳細は [プラグイン Skills](../plugins/delivery/plugin-skills.md) を参照してください。
+
+## プラグイン生成ツール（`@nocobase/create-plugin`）
+
+既存 App のルートで実行し、`packages/app-plugin-<name>/` にローカルプラグインを生成して pnpm ワークスペースへ組み込みます（`--with` を 1 つ以上、または `--empty` のいずれかが必須で併用不可）。
+
+```bash
+pnpm create @nocobase/plugin@beta <name> (--with <capability>... | --empty) [options]
+```
+
+| オプション | 用途 |
+| --- | --- |
+| `--with <capability>` | 複数指定可能な能力選択（`all` で全 12 種）：`database`、`server.service-providers`、`server.routes`、`server.jobs`、`server.locales`、`client.routes`、`client.components`、`client.service-providers`、`client.react-providers`、`client.locales`、`cli`、`skills` |
+| `--empty` | ランタイムエントリーを持たない最小パッケージ基盤のみ生成 |
+| `--dir <directory>` | 対象 App ディレクトリを明示指定（既定はカレントディレクトリ） |
+| `--display-name <name>` / `--description <text>` | パッケージの表示名と説明を設定 |
+| `--no-install` | ファイル書き込みのみ行い `pnpm install` をスキップ |
+| `--dry-run` / `--json` | 書き込まずに生成計画を検証・プレビュー、または標準 JSON エンベロープを出力（失敗時は `error.code` で分岐） |
+
+短い名前（`audit-log` 等）は既定で `@nocobase/app-plugin-audit-log` になり、スコープ付き完全名（`@my-company/app-plugin-audit-log` 等）を指定するとスコープをそのまま保持します。各能力に対応するディレクトリとエントリーは[プラグイン構成](../plugins/start/plugin-structure.md)を参照してください。
+
+## ポータル生成ツール（`@nocobase/create-portal`）
+
+`@nocobase/app-plugin-multi-portal` をインストールしクライアントとサーバーの両方で登録済みのエンタープライズ版 App ルートで実行し、`packages/app-portal-<name>/` にローカルポータルを生成、依存インストールとエントリー登録まで自動で行います。
+
+```bash
+pnpm create @nocobase/portal@beta <name> [options]
+```
+
+| オプション | 用途 |
+| --- | --- |
+| `--dir <directory>` | 対象 App ディレクトリを明示指定（既定はカレントディレクトリ） |
+| `--template minimal` | ポータルテンプレート（現在は `minimal` のみ対応） |
+| `--title <locale=text>` | 言語別タイトル（複数指定可。言語省略時は `en-US`、`=` を含む英語は `en-US=A=B`） |
+| `--description <locale=text>` | 言語別説明文（複数指定可、空文字可） |
+| `--key <key>` | `/portals/<key>` と `/api/portals/<key>` のパスセグメント（既定は `app-portal-` を除いた短いパッケージ名。公開後は変更不可） |
+| `--icon <name>` | 対応する組み込みアイコン名（12 種類、既定は `LayoutGrid`） |
+| `--tone <n>` | `1` から `5` の整数チャートトーン（既定は `1`） |
+| `--no-install` | ファイル生成のみ行い後続の `pnpm install` と `plugin register` コマンドを表示 |
+| `--dry-run` / `--json` | 書き込まずに生成計画と `result.nocobase` を検証・プレビュー、または JSON 出力 |
+
+生成されたポータルは未インストール状態で始まるため、DB 初期化後に **システム設定 › ポータル** からインストールして有効化します。詳細は[最初のポータルを書く](../portal/start/first-portal.md)と[ポータル構成](../portal/start/portal-structure.md)を参照してください。
 
 ## アプリ固有コマンドとブランド業務 CLI
 
-- **アプリ固有コマンド（`app` トピック）:** `cli/commands/` 配下のファイルがそのまま `pnpm nocobase app ...` にマップされます（例: `cli/commands/orders/sync.ts` → `pnpm nocobase app orders sync`）。プラグインのコマンドはスコープと `app-plugin-` 接頭辞を除いたトピック名で登録されます。詳細は [コマンド開発](../app/ai-and-cli/commands.md) と [CLI 拡張](../plugins/delivery/cli-extensions.md) を参照してください。
-- **ブランド業務 CLI（`nocobase.cli`）:** `package.json` の `nocobase.cli` で設定し、`@nocobase/app-cli-client` によって動作します。利用者や外部コーディングエージェントがブラウザーのデバイス認可でサインインし、`GET /api/cli/manifest` が公開する業務コマンドを実行できます。ローカル確認には `pnpm nocobase cli link`、配布アーカイブ作成には `pnpm nocobase cli build --universal`（または `--runner`）を使います。詳細は [アプリ CLI クライアント](../app/ai-and-cli/app-cli.md) を参照してください。
+- **アプリ固有コマンド（`app` トピック）:** `cli/commands/` 配下のファイルがそのまま `pnpm nocobase app ...` にマップされます（例: `cli/commands/orders/sync.ts` → `pnpm nocobase app orders sync`）。プラグインのコマンドはスコープと `app-plugin-` 接頭辞を除いたトピック名で登録されます。詳細は [コマンド開発](../app/cli/app-commands.md) と [CLI 拡張](../plugins/extensions/cli.md) を参照してください。
+- **ブランド業務 CLI（`nocobase.cli`）:** `package.json` の `nocobase.cli` で設定し、`@nocobase/app-cli-client` によって動作します。利用者や外部コーディングエージェントがブラウザーのデバイス認可でサインインし、`GET /api/cli/manifest` が公開する業務コマンドを実行できます。ローカル確認には `pnpm nocobase cli link`、配布アーカイブ作成には `pnpm nocobase cli build --universal`（または `--runner`）を使います。詳細は [アプリ CLI クライアント](../app/cli/app-cli.md) を参照してください。
 
 ## JSON 出力、終了コード、自動化
 

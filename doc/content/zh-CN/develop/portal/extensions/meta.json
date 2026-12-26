@@ -1,0 +1,35 @@
+{
+  "title": "扩展能力",
+  "pages": [
+    {
+      "type": "page",
+      "path": "server",
+      "title": "服务端"
+    },
+    {
+      "type": "page",
+      "path": "client",
+      "title": "客户端"
+    },
+    {
+      "type": "page",
+      "path": "cli",
+      "title": "CLI"
+    },
+    {
+      "type": "page",
+      "path": "database",
+      "title": "数据库"
+    },
+    {
+      "type": "page",
+      "path": "configuration",
+      "title": "配置"
+    },
+    {
+      "type": "page",
+      "path": "i18n",
+      "title": "多语言"
+    }
+  ]
+}

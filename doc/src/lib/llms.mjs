@@ -45,7 +45,8 @@ export function docsFiles(site) {
       path: `${prefix}llms.txt`,
       title,
       summary: pageOf('index')?.metaDescription || title,
-      sections: site.sections(lang.code).map(s => ({ title: s.title, groups: llmsGroups(s.tree, pageOf, editions) })).filter(s => s.groups.length),
+      // Temporary SEO/corpus guard: omit /develop/ from llms.txt until it replaces /core/.
+      sections: site.sections(lang.code).filter(s => s.id !== 'develop').map(s => ({ title: s.title, groups: llmsGroups(s.tree, pageOf, editions) })).filter(s => s.groups.length),
     });
     for (const page of site.pages.filter(p => p.lang === lang.code)) {
       const info = !page.placeholder ? commercialInfo(page, editions) : null;

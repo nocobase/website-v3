@@ -65,6 +65,7 @@ test('the language menu keeps the page across English, Chinese and Japanese', ()
       '/de-DE/core/example/',
       '/fr-FR/core/example/',
       '/id-ID/core/example/',
+      '/vi-VN/core/example/',
     ]);
     expect(header.languages.find(l => l.current)?.code).toBe(lang.code);
   }

@@ -1,0 +1,37 @@
+{
+  "title": "Multi-app",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview"
+    },
+    {
+      "type": "page",
+      "path": "quickstart"
+    },
+    {
+      "type": "page",
+      "path": "nodes"
+    },
+    {
+      "type": "page",
+      "path": "development"
+    },
+    {
+      "type": "page",
+      "path": "artifacts"
+    },
+    {
+      "type": "page",
+      "path": "management"
+    },
+    {
+      "type": "page",
+      "path": "single-sign-on"
+    },
+    {
+      "type": "page",
+      "path": "external-apps"
+    }
+  ]
+}

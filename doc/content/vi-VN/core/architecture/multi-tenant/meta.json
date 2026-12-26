@@ -1,0 +1,50 @@
+{
+  "title": "Multi-tenancy",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview",
+      "title": "Overview"
+    },
+    {
+      "type": "page",
+      "path": "platform/run"
+    },
+    {
+      "type": "page",
+      "path": "platform/nodes"
+    },
+    {
+      "type": "page",
+      "path": "platform/remote-nodes"
+    },
+    {
+      "type": "page",
+      "path": "platform/publish-versions"
+    },
+    {
+      "type": "page",
+      "path": "platform/create-tenants"
+    },
+    {
+      "type": "page",
+      "path": "platform/manage-tenants"
+    },
+    {
+      "type": "page",
+      "path": "platform/upgrade"
+    },
+    {
+      "type": "page",
+      "path": "platform/backups"
+    },
+    {
+      "type": "page",
+      "path": "platform/alerts"
+    },
+    {
+      "type": "page",
+      "path": "platform/accounts-and-ops"
+    }
+  ]
+}

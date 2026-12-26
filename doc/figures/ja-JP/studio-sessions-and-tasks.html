@@ -1,0 +1,50 @@
+<div class="sbp-diagram">
+<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="My sessions からタスク 1・2・3 へ明確な実装方針を配分する連携図" font-family="Hiragino Sans, Noto Sans CJK JP, Yu Gothic, Meiryo, system-ui, sans-serif">
+  <defs>
+    <marker id="sbp-ja-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="16" y="96" width="184" height="86" rx="12" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="2"/>
+  <text x="108" y="132" text-anchor="middle" font-size="15.5" font-weight="700" fill="#18181b">My sessions</text>
+  <text x="108" y="157" text-anchor="middle" font-size="11" fill="#52525b">要件相談 · 設計 · 検収補助</text>
+
+  <line x1="108" y1="182" x2="108" y2="216" stroke="#d97706" stroke-width="1.75" stroke-dasharray="4 3"/>
+
+  <rect x="12" y="216" width="232" height="108" rx="10" fill="rgba(245,158,11,0.12)" stroke="#d97706" stroke-width="1.25" stroke-opacity="0.55"/>
+  <text x="24" y="241" font-size="12" font-weight="700" fill="#18181b">相談や切り分けはここで行う</text>
+  <text x="24" y="263" font-size="11.2" fill="#18181b">疑問や原因分析は My sessions で</text>
+  <text x="24" y="282" font-size="11.2" fill="#18181b">話し切り、タスク内で細かな相談</text>
+  <text x="24" y="301" font-size="11.2" fill="#18181b">や未確定の議論を行わない。</text>
+
+  <path d="M 200 139 L 266 139 C 280 139 280 139 280 125 L 280 62 C 280 48 280 48 294 48 L 320 48" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#sbp-ja-arrow)"/>
+  <path d="M 200 139 L 320 139" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#sbp-ja-arrow)"/>
+  <path d="M 200 139 L 266 139 C 280 139 280 139 280 153 L 280 218 C 280 232 280 232 294 232 L 320 232" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#sbp-ja-arrow)"/>
+
+  <rect x="210" y="108" width="60" height="22" rx="6" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>
+  <text x="240" y="123" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2563eb">方針配分</text>
+
+  <rect x="328" y="18" width="144" height="60" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.75"/>
+  <text x="400" y="45" text-anchor="middle" font-size="14.5" font-weight="700" fill="#18181b">タスク 1</text>
+  <text x="400" y="65" text-anchor="middle" font-size="10.5" fill="#52525b">実行専用サブエージェント</text>
+
+  <rect x="328" y="109" width="144" height="60" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.75"/>
+  <text x="400" y="136" text-anchor="middle" font-size="14.5" font-weight="700" fill="#18181b">タスク 2</text>
+  <text x="400" y="156" text-anchor="middle" font-size="10.5" fill="#52525b">実行専用サブエージェント</text>
+
+  <rect x="328" y="202" width="144" height="60" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.75"/>
+  <text x="400" y="229" text-anchor="middle" font-size="14.5" font-weight="700" fill="#18181b">タスク 3</text>
+  <text x="400" y="249" text-anchor="middle" font-size="10.5" fill="#52525b">実行専用サブエージェント</text>
+
+  <path d="M 478 48 L 490 48 L 490 232 L 478 232" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="490" y1="139" x2="506" y2="139" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <rect x="506" y="72" width="202" height="134" rx="10" fill="rgba(245,158,11,0.12)" stroke="#d97706" stroke-width="1.25" stroke-opacity="0.55"/>
+  <text x="518" y="98" font-size="12" font-weight="700" fill="#18181b">確定した指示のみ渡す</text>
+  <text x="518" y="121" font-size="11.2" fill="#18181b">タスクには常に明確な実装方針</text>
+  <text x="518" y="140" font-size="11.2" fill="#18181b">を渡す。実行中のやり取りも具</text>
+  <text x="518" y="159" font-size="11.2" fill="#18181b">体的な指示だけにし、</text>
+  <text x="518" y="182" font-size="11.5" font-weight="700" fill="#d97706">疑問文は避ける。</text>
+</svg>
+</div>

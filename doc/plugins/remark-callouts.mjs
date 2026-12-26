@@ -4,7 +4,7 @@ import { getSite } from '../src/lib/site.mjs';
 import { fileInfo } from './file-info.mjs';
 
 const KINDS = ['TIP', 'NOTE', 'WARNING', 'PENDING'];
-const DONE = ['完成的标志', 'Done when', '完了の条件', 'Fertig, wenn', 'Terminé lorsque'];
+const DONE = ['完成的标志', 'Done when', '完了の条件', 'Fertig, wenn', 'Terminé lorsque', 'Selesai jika'];
 
 export default function remarkCallouts({ site, contentDir } = {}) {
   return (tree, file) => {

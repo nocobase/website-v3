@@ -9,10 +9,10 @@ doc/
 │   ├── index.md, getting-started/, manual/, core/, studio/, apps/, guides/, faq/   English, mirroring the URLs (served at the site root)
 │   ├── zh-CN/       Simplified Chinese (served under /zh-CN/)
 │   ├── ja-JP/       Japanese (served under /ja-JP/), with the same pages and menus
-│   ├── de-DE/       German (served under /de-DE/), currently covering the home page, Manual, and Studio (other sections are placeholders)
-│   ├── fr-FR/       French (served under /fr-FR/), currently covering the home page, Manual, and Studio (other sections are placeholders)
-│   ├── id-ID/       Indonesian (served under /id-ID/), currently covering the home page, Manual, and Studio (other sections are placeholders)
-│   └── vi-VN/       Vietnamese (served under /vi-VN/), currently covering the home page, Manual, and Studio (other sections are placeholders)
+│   ├── de-DE/       German (served under /de-DE/), currently covering the home page, Manual, Studio, and Apps (other sections are placeholders)
+│   ├── fr-FR/       French (served under /fr-FR/), currently covering the home page, Manual, Studio, and Apps (other sections are placeholders)
+│   ├── id-ID/       Indonesian (served under /id-ID/), currently covering the home page, Manual, Studio, and Apps (other sections are placeholders)
+│   └── vi-VN/       Vietnamese (served under /vi-VN/), currently covering the home page, Manual, Studio, and Apps (other sections are placeholders)
 ├── figures/         Figure fragments (HTML), referenced from content with ::figure name | caption; figures/en/, figures/ja-JP/, figures/de-DE/, figures/fr-FR/, figures/id-ID/, and figures/vi-VN/ hold localized versions
 ├── plugins/         remark and rehype plugins (figures, callouts, links, code blocks, tables, images)
 ├── public/assets/   Files copied as they are (downloads, at /assets/core/downloads/...). Pages load their images from https://static-docs.nocobase.com/v3/<section>/... instead: upload a new image before referencing it, and give a retaken one a new name

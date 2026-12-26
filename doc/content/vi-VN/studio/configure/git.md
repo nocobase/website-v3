@@ -1,6 +1,6 @@
 ---
-title: Nền tảng Git
-metaDescription: "Kết nối GitHub, GitLab, Gitee và Gitea với Studio, đồng thời cấu hình quyền truy cập kho mã nguồn, webhook, khóa SSH và ủy quyền tài khoản cá nhân."
+title: Tích hợp nền tảng Git
+metaDescription: "Kết nối GitHub, GitLab, Gitee và Gitea với Studio, đồng thời cấu hình quyền truy cập kho mã nguồn, webhook, khóa SSH, thứ tự ưu tiên thông tin xác thực Git và ủy quyền tài khoản cá nhân."
 ---
 
 Kết nối một nền tảng Git cho phép Studio tự động tạo và clone kho mã nguồn, push nhánh phát triển, mở pull request hoặc merge request và đồng bộ kết quả kiểm tra CI. Các kết nối của đội được quản lý tại **Settings › Integrations › Git**, gồm hai thẻ: **Connections** và **SSH keys**.
@@ -95,6 +95,19 @@ Các kết nối GitLab, Gitee và Gitea hỗ trợ chuyển phương thức clo
 ![Tạo khóa dùng chung trong thẻ SSH keys thuộc cài đặt Git](https://static-docs.nocobase.com/studio-en-ssh-20261126-1bb7b5be4e.webp)
 
 Nếu thẻ kết nối hiển thị **SSH test pending**, hãy kiểm tra quyền truy cập kho mã nguồn của tài khoản đang gắn khóa công khai và kiểm tra lại SSH URL của kho, sau đó nhấp **Test SSH connection** lần nữa.
+
+<span id="git-credential-order"></span>
+
+## Thứ tự ưu tiên thông tin xác thực Git
+
+Khi agent thực hiện thao tác Git (hoặc gọi các CLI của nền tảng như `gh`, `glab`, `gt`, `gitee`) trong nhiệm vụ hoặc **My Sessions**, Studio chọn thông tin xác thực theo thứ tự sau:
+
+| Tình huống | Thứ tự sử dụng | Chi tiết |
+| --- | --- | --- |
+| Kho mã nguồn đã kết nối trong Studio (nhiệm vụ, hoặc phiên đã chọn dự án) | **1. Ủy quyền Git cá nhân → 2. Kết nối Git của đội / tổ chức** | Ưu tiên thông tin ủy quyền cá nhân của người phụ trách nhiệm vụ hoặc người khởi tạo phiên tại **Account settings › Git**; nếu chưa liên kết thì dùng kết nối của đội tại **Settings › Integrations › Git**. Không bao giờ dùng đăng nhập Git cục bộ trên máy runner. |
+| Kho mã nguồn chưa kết nối trong Studio (phiên không chọn dự án, hoặc kho ngoài chưa gắn kết nối) | **Thông tin xác thực Git có sẵn trên máy runner** | Studio không truyền thông tin xác thực cho các kho này, nên Git và CLI của nền tảng dùng trực tiếp cấu hình đăng nhập đã có trên máy runner. |
+
+Với kho mã nguồn đã kết nối trong Studio, nếu ủy quyền Git cá nhân đã liên kết bị hết hạn, thu hồi hoặc thiếu quyền ghi khi thực hiện thao tác ghi, lượt chạy sẽ báo lỗi ngay thay vì âm thầm chuyển sang kết nối của đội hay dùng thông tin xác thực cục bộ trên runner.
 
 ## Ủy quyền tài khoản cá nhân
 

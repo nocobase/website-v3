@@ -191,7 +191,7 @@ docker compose up -d --force-recreate studio
 - 已配置邮件服务时，发送一封测试邀请邮件并打开链接；
 - 已开启密码重置时，验证「忘记密码」流程。
 
-部署完成后，先按[用本地 Agent 运维 Studio](../admin/local-agent-ops.md)搭好本地运维入口，再前往[准备首个项目](new-project.md)连接 Git 平台、接入共享运行环境并初始化第一个项目（也可以直接到[代码平台集成](../configure/git.md)连接 GitHub、GitLab、Gitea 或 Gitee）。日常维护见[升级与备份](../admin/upgrade-and-backup.md)。
+部署完成后，先按[用本地 Agent 运维 Studio](../admin/local-agent-ops.md)搭好本地运维入口，再前往[准备首个项目](new-project.md)连接 Git 平台、接入共享运行环境并初始化第一个项目（也可以直接到[Git 平台集成](../configure/git.md)连接 GitHub、GitLab、Gitea 或 Gitee）。日常维护见[升级与备份](../admin/upgrade-and-backup.md)。
 
 ## 常见启动问题
 

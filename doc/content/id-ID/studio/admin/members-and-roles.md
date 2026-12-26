@@ -35,13 +35,13 @@ Setelah masuk, klik avatar Anda di pojok kanan atas dan buka **Account settings*
 | Notifications | Mengaktifkan atau menonaktifkan peringatan suara, notifikasi desktop, dan notifikasi push perangkat (push memerlukan HTTPS; di iPhone, tambahkan Studio ke Layar Utama dari Safari terlebih dahulu—lihat [Notifikasi](notifications.md)) |
 | Agent | Mengatur **Runner preference** (**Auto**, **Prefer shared runtimes**, atau **Prefer personal runtimes**) dan **Commit attribution** (mengikuti pengaturan proyek secara bawaan; secara opsional menandai Agen sebagai co-author) |
 | API keys | Membuat [kunci pribadi](api-keys.md) untuk memanggil API Studio menggunakan identitas Anda sendiri |
-| Git | Menghubungkan akun Git pribadi (melalui OAuth, kode perangkat, atau personal access token, bergantung pada pengaturan di [Platform Git](../configure/git.md)) agar push branch, PR, dan merge tercatat atas nama akun pribadi Anda |
+| Git | Menghubungkan akun Git pribadi (melalui OAuth, kode perangkat, atau personal access token, bergantung pada pengaturan di [Integrasi platform Git](../configure/git.md)) agar push branch, PR, dan merge tercatat atas nama akun pribadi Anda |
 
 ![Mengonfigurasi bahasa antarmuka dan preferensi tampilan](https://static-docs.nocobase.com/studio-en-preferences-20261111-normal-2x.webp)
 
 ![Pengaturan Git pribadi dan persyaratan koneksi](https://static-docs.nocobase.com/studio-en-personal-git-20261111-normal-2x.webp)
 
-Otorisasi Git pribadi bersifat opsional. Jika tidak dihubungkan, Agen akan melakukan push kode dan membuka PR menggunakan koneksi Git bawaan ruang kerja. Setelah bergabung, anggota dapat langsung mulai berkolaborasi di [My sessions](../join/runner-agent.md) atau [Mengajukan permintaan](../use/raise-a-request.md).
+Otorisasi Git pribadi bersifat opsional. Untuk repositori yang terhubung di Studio, Agen dalam tugas dan **Sesi Saya** memakai urutan **otorisasi Git pribadi → koneksi tim/organisasi** dan tidak beralih ke login lokal host runner (lihat [Urutan kredensial Git](../configure/git.md#git-credential-order)). Setelah bergabung, anggota dapat langsung mulai berkolaborasi di [My sessions](../join/runner-agent.md) atau [Mengajukan permintaan](../use/raise-a-request.md).
 
 ## Pengelolaan akun
 

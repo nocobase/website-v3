@@ -108,6 +108,8 @@ Jalankan perintah pengecekan yang sesuai sebagai pengguna layanan OS runner—mu
 | Gitea | [Gitea CLI](https://docs.gitea.com/cli/installation/) | `gt --version` |
 | Gitee | [Gitee CLI](https://gitee.com/oschina/gitee-cli) | `gitee --version` |
 
+Anda cukup memasang CLI yang sesuai di runner—tidak perlu login ke Git secara manual di mesin tersebut. Studio menyuntikkan kredensial secara otomatis untuk repositori yang terhubung (otorisasi Git pribadi lebih dulu, lalu koneksi tim). Kredensial Git lokal di runner hanya digunakan untuk repositori yang tidak terhubung atau sesi tanpa proyek; lihat [Urutan kredensial Git](git.md#git-credential-order).
+
 <span id="resource-overload"></span>
 <span id="set-resource-thresholds"></span>
 

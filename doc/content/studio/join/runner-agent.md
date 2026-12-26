@@ -43,6 +43,7 @@ Turn the agreed scoring changes and order approval rules into separate tasks, an
 - **Review and start**: Check the generated titles, rules, and acceptance criteria, then click **Start** to hand them to the Lead Agent—or keep them in **Backlog** to launch later.
 - **Link existing tasks**: Type `#<task-ID>` in a message to pull existing tasks into the session (for example, `#PM-308 #PM-302 #PM-303`). You can also jump back to the originating session anytime from a task's properties panel.
 - **Sessions vs. formal tasks**: A Runner Agent can inspect and even edit code inside a session (explicitly ask if you want a branch pushed or a PR opened), but formal product changes should be turned into tasks so they go through team boards, cross-model review, and [acceptance and merge](../use/accept.md).
+- **Git credentials in sessions**: When a project is selected, the Agent uses **personal Git authorization → team/organization connection** and ignores the runner host's local Git login. Existing credentials on the runner host are used only when no project is selected or when accessing repositories not connected in Studio. See [Git credential order](../configure/git.md#git-credential-order).
 
 ## Inspect execution details
 

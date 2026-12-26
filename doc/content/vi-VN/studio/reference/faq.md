@@ -48,7 +48,8 @@ Với những sự cố phức tạp liên quan đến cả máy chủ Studio l�
 
 - **Lỗi webhook trong mạng nội bộ**: Nếu nền tảng Git không thể gọi ngược về địa chỉ Studio nội bộ, hãy tắt webhook cho kết nối đó tại **Settings › Integrations › Git** để Studio tự động kiểm tra định kỳ mỗi phút.
 - **Kho mã nguồn mới không xuất hiện trong danh sách**: Kiểm tra xem GitHub App đã được cài đặt với quyền **All repositories** hay đã chọn tường minh kho mã nguồn mới đó chưa, sau đó liên kết lại trong [Cài đặt dự án](../project/settings.md).
-- **Tài khoản Git cá nhân không thể push PR**: Tài khoản cá nhân chỉ có quyền đọc không thể push nhánh phát triển. Hãy cấp quyền ghi hoặc làm theo chính sách của đội ngũ để dùng kết nối của không gian làm việc.
+- **Tài khoản Git cá nhân không thể push PR**: Nếu tài khoản cá nhân đã liên kết chỉ có quyền đọc hoặc ủy quyền đã hết hạn, thao tác ghi sẽ báo lỗi trực tiếp thay vì âm thầm chuyển sang kết nối của đội. Hãy cấp quyền ghi, ủy quyền lại tài khoản hoặc gỡ liên kết để dùng kết nối của đội.
+- **Đăng nhập Git hoặc CLI trên máy runner không có tác dụng**: Với các kho mã nguồn đã kết nối trong Studio, agent chỉ dùng **ủy quyền Git cá nhân → kết nối của đội / tổ chức** và không dùng đăng nhập cục bộ trên runner. Thông tin xác thực cục bộ trên runner chỉ áp dụng cho kho chưa kết nối hoặc phiên không chọn dự án; xem [Thứ tự ưu tiên thông tin xác thực Git](../configure/git.md#git-credential-order).
 
 | Hiện tượng trên GitLab | Cách kiểm tra |
 | --- | --- |
@@ -58,7 +59,7 @@ Với những sự cố phức tạp liên quan đến cả máy chủ Studio l�
 | Bước kiểm tra thất bại nhưng không đọc được nhật ký job | Xác nhận lỗi đến từ GitLab CI và đường dẫn dự án, số MR cùng tài khoản có quyền đọc pipeline. Bạn có thể kiểm tra trực tiếp trên runner bằng `glab ci get --merge-request <mr-number> -R <repo-path>` và `glab ci trace <job-id> -R <repo-path>` |
 | Liên kết thủ công một MR nhưng không đọc được MR hoặc không hiện bước kiểm tra | Kiểm tra lại đường dẫn kho mã nguồn và số MR, đồng thời xác nhận kết nối GitLab của Studio có quyền đọc cả MR lẫn pipeline của MR đó |
 
-Để xem phạm vi token trên các nền tảng khác, cách kiểm tra khóa SSH và tùy chọn bật/tắt ủy quyền cá nhân, xem [Nền tảng Git](../configure/git.md).
+Để xem phạm vi token trên các nền tảng khác, cách kiểm tra khóa SSH, thứ tự ưu tiên thông tin xác thực và tùy chọn bật/tắt ủy quyền cá nhân, xem [Tích hợp nền tảng Git](../configure/git.md).
 
 ### Kiểm tra mã nguồn, bản xem trước PR và bàn giao
 

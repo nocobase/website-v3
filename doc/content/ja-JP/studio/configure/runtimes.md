@@ -108,6 +108,8 @@ Studio は 1 台のランタイム上で次の **22 種類のコーディング�
 | Gitea | [Gitea CLI](https://docs.gitea.com/cli/installation/) | `gt --version` |
 | Gitee | [Gitee CLI](https://gitee.com/oschina/gitee-cli) | `gitee --version` |
 
+ランナー上では対応する CLI をインストールするだけでよく、マシン上で Git アカウントへ手動ログインする必要はありません。Studio に連携済みのリポジトリでは認証情報が自動注入されます（個人 Git 認可が優先、未設定時はチーム接続）。ランナー既存のローカル Git 認証情報が使われるのは、Studio 未連携のリポジトリやプロジェクト未選択のセッションのみです。詳細は[Git 認証情報の使用順序](git.md#git-credential-order)を参照してください。
+
 <span id="resource-overload"></span>
 <span id="set-resource-thresholds"></span>
 

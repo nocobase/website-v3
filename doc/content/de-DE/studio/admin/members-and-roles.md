@@ -35,13 +35,13 @@ Nach der Anmeldung klicken Sie rechts oben auf Ihren Avatar und öffnen **Accoun
 | Notifications | Hinweistöne, Desktop-Benachrichtigungen und Geräte-Push-Benachrichtigungen ein- oder ausschalten (Push erfordert HTTPS; auf dem iPhone fügen Sie Studio zuerst über Safari zum Home-Bildschirm hinzu – siehe [Benachrichtigungen](notifications.md)) |
 | Agent | **Runner preference** (**Auto**, **Prefer shared runtimes** oder **Prefer personal runtimes**) und **Commit attribution** festlegen (folgt standardmäßig den Projekteinstellungen; optional lässt sich der Agent als Co-Autor ausweisen) |
 | API keys | [Persönliche Schlüssel](api-keys.md) erstellen, um Studio-APIs unter Ihrer eigenen Identität aufzurufen |
-| Git | Ein persönliches Git-Konto verbinden (über OAuth, Gerätecode oder persönliches Zugriffstoken, abhängig von den Einstellungen unter [Git-Plattformen](../configure/git.md)), damit Branch-Pushes, PRs und Merges Ihrem persönlichen Konto zugeordnet werden |
+| Git | Ein persönliches Git-Konto verbinden (über OAuth, Gerätecode oder persönliches Zugriffstoken, abhängig von den Einstellungen unter [Git-Plattform-Integrationen](../configure/git.md)), damit Branch-Pushes, PRs und Merges Ihrem persönlichen Konto zugeordnet werden |
 
 ![Oberflächensprache und Anzeigeeinstellungen konfigurieren](https://static-docs.nocobase.com/studio-en-preferences-20261111-normal-2x.webp)
 
 ![Persönliche Git-Einstellungen und Verbindungsanforderungen](https://static-docs.nocobase.com/studio-en-personal-git-20261111-normal-2x.webp)
 
-Die persönliche Git-Autorisierung ist optional. Ohne Verknüpfung pushen Agenten Code und öffnen PRs über die Standard-Git-Verbindung des Workspace. Nach dem Onboarding können Mitglieder direkt in [Meine Sitzungen](../join/runner-agent.md) oder [Eine Anforderung einreichen](../use/raise-a-request.md) mitarbeiten.
+Die persönliche Git-Autorisierung ist optional. Bei in Studio verbundenen Repositories verwenden Agenten in Aufgaben und **Meine Sitzungen** die Reihenfolge **persönliche Git-Autorisierung → Team-/Organisationsverbindung** und greifen nicht auf lokale Anmeldedaten des Runners zurück (siehe [Reihenfolge der Git-Anmeldedaten](../configure/git.md#git-credential-order)). Nach dem Onboarding können Mitglieder direkt in [Meine Sitzungen](../join/runner-agent.md) oder [Eine Anforderung einreichen](../use/raise-a-request.md) mitarbeiten.
 
 ## Kontoverwaltung
 

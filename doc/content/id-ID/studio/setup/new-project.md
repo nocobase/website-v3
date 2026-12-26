@@ -21,7 +21,7 @@ Baca https://docs.nocobase.com/studio/setup/new-project/ dan bantu saya menyiapk
 
 Bagian di bawah mendokumentasikan tiap langkah di antarmuka web agar Anda dapat menjalankannya secara manual atau memverifikasi hasil kerja agen.
 
-## Hubungkan penyedia Git
+## Integrasi platform Git
 
 Untuk penyedia berbasis token (GitLab, Gitea, Gitee, atau token GitHub), agen coding lokal Anda dapat langsung membuat dan menguji koneksi dengan `nb-studio git connection create`. Untuk mengonfigurasinya di UI, buka **Settings › Integrations › Git**, klik **Add connection**, lalu pilih **GitHub** (untuk GitLab, Gitee, atau Gitea, lihat [Integrasi platform Git](../configure/git.md)):
 

@@ -21,7 +21,7 @@ Read https://docs.nocobase.com/studio/setup/new-project/ and help me prepare my 
 
 The sections below document each step in the UI so you can run them manually or verify the agent's work.
 
-## Connect a Git provider
+## Git platform integrations
 
 For token-based providers (GitLab, Gitea, Gitee, or GitHub token), your local coding agent can create and test the connection directly with `nb-studio git connection create`. To configure it in the UI, go to **Settings › Integrations › Git**, click **Add connection**, and select **GitHub** (for GitLab, Gitee, or Gitea, see [Git platform integrations](../configure/git.md)):
 

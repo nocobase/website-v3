@@ -35,13 +35,13 @@ After signing in, click your avatar in the top-right corner and open **Account s
 | Notifications | Toggle sound alerts, desktop notifications, and device push notifications (push requires HTTPS; on iPhone, add Studio to the Home Screen from Safari first—see [Notifications](notifications.md)) |
 | Agent | Set **Runner preference** (**Auto**, **Prefer shared runtimes**, or **Prefer personal runtimes**) and **Commit attribution** (follows project settings by default; optionally mark the Agent as a co-author) |
 | API keys | Create [personal keys](api-keys.md) to call Studio APIs under your own identity |
-| Git | Connect a personal Git account (via OAuth, device code, or personal access token, depending on settings in [Git platforms](../configure/git.md)) so branch pushes, PRs, and merges are attributed to your personal account |
+| Git | Connect a personal Git account (via OAuth, device code, or personal access token, depending on settings in [Git platform integrations](../configure/git.md)) so branch pushes, PRs, and merges are attributed to your personal account |
 
 ![Configure interface language and display preferences](https://static-docs.nocobase.com/studio-en-preferences-20261111-normal-2x.webp)
 
 ![Personal Git settings and connection requirements](https://static-docs.nocobase.com/studio-en-personal-git-20261111-normal-2x.webp)
 
-Personal Git authorization is optional. When unlinked, Agents push code and open PRs using the workspace's default Git connection. Once onboarded, members can start collaborating directly in [My sessions](../join/runner-agent.md) or [Raise a request](../use/raise-a-request.md).
+Personal Git authorization is optional. For repositories connected in Studio, Agents in tasks and **My Sessions** resolve credentials in the order **personal Git authorization → team/organization connection** and do not fall back to the runner host's local login (see [Git credential order](../configure/git.md#git-credential-order)). Once onboarded, members can start collaborating directly in [My sessions](../join/runner-agent.md) or [Raise a request](../use/raise-a-request.md).
 
 ## Account management
 

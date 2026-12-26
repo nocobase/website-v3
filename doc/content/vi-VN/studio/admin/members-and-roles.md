@@ -35,13 +35,13 @@ Sau khi đăng nhập, nhấp vào ảnh đại diện ở góc trên bên phả
 | Notifications | Bật/tắt âm báo, thông báo trên máy tính và thông báo đẩy trên thiết bị (thông báo đẩy yêu cầu HTTPS; trên iPhone, cần thêm Studio vào màn hình chính từ Safari trước — xem [Thông báo](notifications.md)) |
 | Agent | Thiết lập **Runner preference** (**Auto**, **Prefer shared runtimes** hoặc **Prefer personal runtimes**) và **Commit attribution** (mặc định theo cài đặt của dự án; có thể tùy chọn ghi nhận agent là đồng tác giả commit) |
 | API keys | Tạo [khóa cá nhân](api-keys.md) để gọi API của Studio dưới danh tính của chính bạn |
-| Git | Kết nối tài khoản Git cá nhân (qua OAuth, mã thiết bị hoặc personal access token, tùy cấu hình tại [Nền tảng Git](../configure/git.md)) để các thao tác push branch, tạo PR và merge được ghi nhận dưới tài khoản cá nhân của bạn |
+| Git | Kết nối tài khoản Git cá nhân (qua OAuth, mã thiết bị hoặc personal access token, tùy cấu hình tại [Tích hợp nền tảng Git](../configure/git.md)) để các thao tác push branch, tạo PR và merge được ghi nhận dưới tài khoản cá nhân của bạn |
 
 ![Cấu hình ngôn ngữ giao diện và tùy chọn hiển thị](https://static-docs.nocobase.com/studio-en-preferences-20261111-normal-2x.webp)
 
 ![Cài đặt Git cá nhân và điều kiện kết nối](https://static-docs.nocobase.com/studio-en-personal-git-20261111-normal-2x.webp)
 
-Việc ủy quyền Git cá nhân là tùy chọn. Khi chưa liên kết, các agent sẽ push code và mở PR bằng kết nối Git mặc định của không gian làm việc. Sau khi hoàn tất thiết lập tài khoản, thành viên có thể bắt đầu cộng tác ngay trong [My sessions](../join/runner-agent.md) hoặc [Gửi yêu cầu](../use/raise-a-request.md).
+Việc ủy quyền Git cá nhân là tùy chọn. Với các kho mã nguồn đã kết nối trong Studio, agent trong nhiệm vụ và **My Sessions** dùng thứ tự **ủy quyền Git cá nhân → kết nối của đội / tổ chức** và không chuyển về đăng nhập cục bộ của runner (xem [Thứ tự ưu tiên thông tin xác thực Git](../configure/git.md#git-credential-order)). Sau khi hoàn tất thiết lập tài khoản, thành viên có thể bắt đầu cộng tác ngay trong [My sessions](../join/runner-agent.md) hoặc [Gửi yêu cầu](../use/raise-a-request.md).
 
 ## Quản lý tài khoản
 

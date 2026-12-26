@@ -108,6 +108,8 @@ Exécutez la commande de contrôle correspondante sous l'utilisateur système du
 | Gitea | [Gitea CLI](https://docs.gitea.com/cli/installation/) | `gt --version` |
 | Gitee | [Gitee CLI](https://gitee.com/oschina/gitee-cli) | `gitee --version` |
 
+Il suffit d'installer la CLI correspondante sur le runner : ne vous connectez pas manuellement à Git sur la machine. Studio injecte automatiquement les identifiants pour les dépôts connectés (autorisation Git personnelle en priorité, puis connexion d'équipe). Les identifiants Git locaux du runner ne sont utilisés que pour les dépôts non connectés ou les sessions sans projet ; voir [Ordre des identifiants Git](git.md#git-credential-order).
+
 <span id="resource-overload"></span>
 <span id="set-resource-thresholds"></span>
 

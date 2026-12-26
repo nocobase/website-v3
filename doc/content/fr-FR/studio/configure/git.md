@@ -1,6 +1,6 @@
 ---
-title: Plateformes Git
-metaDescription: Connectez GitHub, GitLab, Gitee et Gitea à Studio, et configurez l'accès aux dépôts, les webhooks, les clés SSH et l'autorisation des comptes personnels.
+title: Intégrations de plateformes Git
+metaDescription: Connectez GitHub, GitLab, Gitee et Gitea à Studio, et configurez l'accès aux dépôts, les webhooks, les clés SSH, l'ordre des identifiants Git et l'autorisation des comptes personnels.
 ---
 
 La connexion d'une plateforme Git permet à Studio de créer et cloner automatiquement des dépôts, de pousser des branches de développement, d'ouvrir des pull requests ou merge requests et de synchroniser les résultats des vérifications CI. Les connexions d'équipe sont gérées dans **Settings › Integrations › Git**, qui comporte deux onglets : **Connections** et **SSH keys**.
@@ -95,6 +95,19 @@ Les connexions GitLab, Gitee et Gitea permettent de basculer la méthode de clon
 ![Créer une clé partagée dans l'onglet SSH keys des paramètres Git](https://static-docs.nocobase.com/studio-en-ssh-20261126-1bb7b5be4e.webp)
 
 Si une carte de connexion affiche **SSH test pending**, vérifiez les autorisations de dépôt du compte détenant la clé publique ainsi que l'URL SSH du dépôt, puis relancez **Test SSH connection**.
+
+<span id="git-credential-order"></span>
+
+## Ordre des identifiants Git
+
+Lorsqu'un agent exécute des opérations Git (ou appelle des CLI de plateforme telles que `gh`, `glab`, `gt` ou `gitee`) dans une tâche ou dans **Mes sessions**, Studio sélectionne les identifiants dans cet ordre :
+
+| Scénario | Ordre des identifiants | Détails |
+| --- | --- | --- |
+| Dépôts connectés dans Studio (tâches, ou sessions avec un projet sélectionné) | **1. Autorisation Git personnelle → 2. Connexion Git d'équipe / d'organisation** | Utilise en priorité l'autorisation personnelle du responsable de la tâche ou de l'initiateur de la session dans **Account settings › Git** ; bascule sur la connexion d'équipe dans **Settings › Integrations › Git** en l'absence de compte lié. N'utilise jamais la connexion Git locale du runner. |
+| Dépôts non connectés dans Studio (sessions sans projet, ou dépôts externes sans connexion) | **Identifiants Git existants sur le runner** | Studio n'injecte pas d'identifiants pour ces dépôts ; Git et les CLI de plateforme utilisent directement les identifiants déjà configurés sur la machine du runner. |
+
+Pour les dépôts connectés dans Studio, si une autorisation Git personnelle liée est expirée, révoquée ou ne dispose pas des droits d'écriture lors d'une opération d'écriture, l'exécution échoue directement avec une erreur au lieu de basculer silencieusement sur la connexion d'équipe ou sur les identifiants locaux du runner.
 
 ## Autorisation des comptes personnels
 

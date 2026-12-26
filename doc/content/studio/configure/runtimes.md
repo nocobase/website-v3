@@ -108,6 +108,8 @@ Run the matching check command as the runner's OS service user—printing a vers
 | Gitea | [Gitea CLI](https://docs.gitea.com/cli/installation/) | `gt --version` |
 | Gitee | [Gitee CLI](https://gitee.com/oschina/gitee-cli) | `gitee --version` |
 
+You only need to install the matching CLI on the runner—do not sign in to Git manually on the machine. Studio injects credentials automatically for connected repositories (personal Git authorization first, then the team connection). Existing local Git credentials on the runner are used only for unconnected repositories or sessions without a project; see [Git credential order](git.md#git-credential-order).
+
 <span id="resource-overload"></span>
 <span id="set-resource-thresholds"></span>
 

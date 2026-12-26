@@ -1,6 +1,6 @@
 ---
-title: 代码平台集成
-metaDescription: 连接 GitHub、GitLab、Gitee 与 Gitea 代码平台，配置仓库访问、Webhook、SSH 密钥和个人账号授权。
+title: Git 平台集成
+metaDescription: 连接 GitHub、GitLab、Gitee 与 Gitea 平台，配置仓库访问、Webhook、SSH 密钥、Git 凭据使用顺序与个人账号授权。
 ---
 
 连接代码托管平台后，Studio 可以自动创建和检出仓库、推送开发分支、发起 PR 或 MR，并同步平台 CI 检查结果。团队连接统一在「设置 › 集成 › Git」管理，页面分为「连接」与「SSH 密钥」两个页签。
@@ -95,6 +95,19 @@ GitLab、Gitee 和 Gitea 连接支持将克隆方式切换为「SSH」，用于�
 ![在 Git 设置的「SSH 密钥」页签新建共用密钥](https://static-docs.nocobase.com/studio-zh-ssh-20261126-8d7f477b7c.webp)
 
 如果连接卡片显示「SSH 待测试」，请核对公钥所属账号的仓库权限以及仓库的 SSH 地址，再重新点击「测试 SSH 连接」。
+
+<span id="git-credential-order"></span>
+
+## Git 凭据使用顺序
+
+Agent 在任务或「我的会话」中执行 Git 操作（以及调用 `gh`、`glab`、`gt`、`gitee` 等平台 CLI）时，按以下顺序使用凭据：
+
+| 场景 | 使用顺序 | 说明 |
+| --- | --- | --- |
+| 已接入 Studio 的仓库（任务，或已选项目的会话） | **1. 个人 Git 授权 → 2. 团队/组织 Git 连接** | 优先使用任务负责人或会话发起人在「个人设置 › Git」配置的凭据；未配置时使用「设置 › 集成 › Git」中的团队连接。不会使用执行机本机的 Git 登录态。 |
+| 未接入 Studio 的仓库（未选项目的会话，或未绑定连接的外部仓库） | **执行机本机已有的 Git 凭据** | Studio 不为这类仓库下发凭据，直接使用运行环境机器上已配置的 Git 与 CLI 登录态。 |
+
+对已接入 Studio 的仓库，如果已绑定的个人 Git 授权过期、被撤销，或缺少目标仓库写权限，写操作会直接报错提示修复，不会静默改用团队连接，也不会回退到执行机本机凭据。
 
 ## 个人账号授权开关
 

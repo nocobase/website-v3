@@ -1,6 +1,6 @@
 ---
-title: Platform Git
-metaDescription: "Hubungkan GitHub, GitLab, Gitee, dan Gitea ke Studio, serta konfigurasikan akses repositori, webhook, kunci SSH, dan otorisasi akun pribadi."
+title: Integrasi platform Git
+metaDescription: "Hubungkan GitHub, GitLab, Gitee, dan Gitea ke Studio, serta konfigurasikan akses repositori, webhook, kunci SSH, urutan kredensial Git, dan otorisasi akun pribadi."
 ---
 
 Menghubungkan platform Git memungkinkan Studio membuat dan meng-clone repositori secara otomatis, melakukan push branch pengembangan, membuka pull request atau merge request, serta menyinkronkan hasil pemeriksaan CI. Koneksi tim dikelola di bawah **Settings › Integrations › Git**, yang terbagi ke dalam dua tab: **Connections** dan **SSH keys**.
@@ -95,6 +95,19 @@ Koneksi GitLab, Gitee, dan Gitea mendukung penggantian metode clone ke **SSH** a
 ![Membuat kunci bersama di tab SSH keys di bawah pengaturan Git](https://static-docs.nocobase.com/studio-en-ssh-20261126-1bb7b5be4e.webp)
 
 Jika kartu koneksi menampilkan **SSH test pending**, periksa izin repositori pada akun yang menyimpan kunci publik tersebut serta URL SSH repositori, lalu klik **Test SSH connection** lagi.
+
+<span id="git-credential-order"></span>
+
+## Urutan kredensial Git
+
+Saat Agen menjalankan operasi Git (atau memanggil CLI platform seperti `gh`, `glab`, `gt`, atau `gitee`) dalam tugas atau **Sesi Saya**, Studio memilih kredensial dengan urutan berikut:
+
+| Skenario | Urutan kredensial | Penjelasan |
+| --- | --- | --- |
+| Repositori yang terhubung di Studio (tugas, atau sesi dengan proyek terpilih) | **1. Otorisasi Git pribadi → 2. Koneksi Git tim / organisasi** | Mengutamakan otorisasi pribadi milik pemilik tugas atau pemulai sesi di **Account settings › Git**; jika belum ditautkan, beralih ke koneksi tim di **Settings › Integrations › Git**. Tidak pernah menggunakan login Git lokal pada host runner. |
+| Repositori yang tidak terhubung di Studio (sesi tanpa proyek, atau repositori eksternal tanpa koneksi) | **Kredensial Git yang ada di host runner** | Studio tidak menyuntikkan kredensial untuk repositori ini, sehingga Git dan CLI platform langsung memakai kredensial yang sudah terpasang di mesin runner. |
+
+Untuk repositori yang terhubung di Studio, jika otorisasi Git pribadi yang ditautkan kedaluwarsa, dicabut, atau tidak memiliki izin tulis saat operasi tulis dijalankan, eksekusi akan langsung gagal dengan galat—tidak diam-diam beralih ke koneksi tim maupun kredensial lokal runner.
 
 ## Otorisasi akun pribadi
 

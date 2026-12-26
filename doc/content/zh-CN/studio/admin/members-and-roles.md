@@ -33,13 +33,13 @@ metaDescription: 邀请和管理 Studio 成员账号，查询内置角色权限�
 | 通知 | 开关提示音、桌面通知与设备推送（推送需 HTTPS，iPhone 需先在 Safari 添加到主屏幕后打开，详见[通知配置](notifications.md)） |
 | Agent | 设置**执行机优先**（「自动」/「共享执行机优先」/「个人执行机优先」）以及**提交署名**（默认跟随项目设置，可选是否将 Agent 标为共同作者） |
 | API 密钥 | 创建以本人身份调用 Studio 接口的[个人密钥](api-keys.md) |
-| Git | 连接个人代码平台账号（支持 OAuth、设备验证码或个人访问令牌，具体开关见[代码平台集成](../configure/git.md)），让提交分支、创建 PR 与合并操作记录为个人身份 |
+| Git | 连接个人 Git 平台账号（支持 OAuth、设备验证码或个人访问令牌，具体开关见[Git 平台集成](../configure/git.md)），让提交分支、创建 PR 与合并操作记录为个人身份 |
 
 ![设置界面语言和显示方式](https://static-docs.nocobase.com/studio-zh-preferences-20261111-normal-2x.webp)
 
 ![个人 Git 设置与连接条件](https://static-docs.nocobase.com/studio-zh-personal-git-20261111-normal-2x.webp)
 
-个人 Git 属于按需配置；未连接时，Agent 会使用工作区默认的 Git 连接推送代码与创建 PR。加入后可直接在[我的会话](../join/runner-agent.md)或[提出需求](../use/raise-a-request.md)开始协作。
+个人 Git 属于按需配置。对已接入 Studio 的仓库，Agent 在任务和「我的会话」中按「个人 Git 授权 → 团队/组织连接」的顺序取用凭据，不会回退到执行机本机登录态，详见[Git 凭据使用顺序](../configure/git.md#git-credential-order)。加入后可直接在[我的会话](../join/runner-agent.md)或[提出需求](../use/raise-a-request.md)开始协作。
 
 ## 账号管理
 

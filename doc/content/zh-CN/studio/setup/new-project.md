@@ -21,9 +21,9 @@ metaDescription: 完成 Studio 部署与本地 Coding Agent 接入后，连接�
 
 下文保留每一步的界面操作与核对标准，供人工操作或结果确认使用。
 
-## 连接代码平台
+## Git 平台集成
 
-使用 Token 认证（GitLab、Gitea、Gitee 或 GitHub Token）时，可直接让本地 Coding Agent 运行 `nb-studio git connection create` 创建连接并校验连通性；在界面配置时，打开「设置 › 集成 › Git」，点击「添加连接」并选择「GitHub」（使用 GitLab、Gitee 或 Gitea 见[代码平台集成](../configure/git.md)）：
+使用 Token 认证（GitLab、Gitea、Gitee 或 GitHub Token）时，可直接让本地 Coding Agent 运行 `nb-studio git connection create` 创建连接并校验连通性；在界面配置时，打开「设置 › 集成 › Git」，点击「添加连接」并选择「GitHub」（使用 GitLab、Gitee 或 Gitea 见[Git 平台集成](../configure/git.md)）：
 
 1. 选择授权给「我的账号」或目标「组织」；内网或本机试用无法接收公网回调时，可先关闭 Webhook 改由定时轮询。
 2. 点击「在 GitHub 上创建」，按提示创建并安装 GitHub App，在「Repository access」中选择「All repositories」，以便 Studio 自动创建和访问后续新仓库。

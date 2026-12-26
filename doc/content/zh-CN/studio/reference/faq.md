@@ -1,6 +1,6 @@
 ---
 title: 常见问题
-metaDescription: 优先借助本地 Coding Agent 定位问题，并按安装与登录、运行环境与并发、代码平台与预览三大场景快速排查 Studio 常见异常。
+metaDescription: 优先借助本地 Coding Agent 定位问题，并按安装与登录、运行环境与并发、Git 平台与预览三大场景快速排查 Studio 常见异常。
 ---
 
 遇到报错、任务卡住或预览无法打开时，先交给已连接 Studio 的本地 Coding Agent 查状态与日志，再对照下方按场景整理的排查清单定位根因。
@@ -42,13 +42,14 @@ metaDescription: 优先借助本地 Coding Agent 定位问题，并按安装与�
 | 执行机在线但状态为「已暂停」 | 查看状态旁的「磁盘不足」「内存紧张」或「CPU 过载」标签，按[运行环境调优](../configure/runtime-tuning.md)恢复条件处理；磁盘不足时可通过 `nocobase-runner gc` 清理旧工作目录。团队执行机建议至少 **16 核 / 32 GB 内存 / 200 GB 磁盘**，本机试用建议 **并发 2 / 8 GB 内存** 起步，见[硬件与容量规划](../setup/hardware.md) |
 | 编码工具额度耗尽或限流 | 有明确重置时间时任务会自动等待恢复；连续三次限流失败后，负责人可选择继续、更换 Agent 或更换执行机，未推送代码仍保存在原执行机工作目录，详见[跟进进展](../use/follow-progress.md) |
 
-## 代码平台与预览
+## Git 平台与预览
 
 ### GitHub、GitLab 与仓库权限
 
 - **内网环境 Webhook 报错**：代码平台无法回调内网地址时，在「设置 › 集成 › Git」中关闭该连接的 Webhook，改由 Studio 每分钟轮询。
 - **新建仓库未出现在列表**：检查 GitHub App 的安装范围是否为「All repositories」或是否已手动勾入该仓库，随后在[项目设置](../project/settings.md)中关联。
-- **个人 Git 账号无法推送 PR**：个人账号只有目标仓库只读权限时无法推送开发分支，请补充仓库写权限，或按团队约定改用团队连接。
+- **个人 Git 账号无法推送 PR**：个人账号只有目标仓库只读权限或授权过期时，写操作会直接报错，不会静默改用团队连接。请补充仓库写权限、重新授权，或解除个人绑定以改用团队连接。
+- **在执行机上登录了 Git / CLI 但未生效**：对已接入 Studio 的仓库，Agent 只按「个人 Git 授权 → 团队/组织连接」取用凭据，不会使用执行机本机登录态；仅未接入 Studio 的仓库或无项目会话才会使用执行机本机凭据，详见[Git 凭据使用顺序](../configure/git.md#git-credential-order)。
 
 | GitLab 现象 | 排查重点 |
 | --- | --- |
@@ -58,7 +59,7 @@ metaDescription: 优先借助本地 Coding Agent 定位问题，并按安装与�
 | 能看到检查失败但读不到作业日志 | 确认失败项来自 GitLab CI，且项目路径、MR 编号与所用账号具备读取流水线权限；必要时可直接在执行机上用 `glab ci get --merge-request <MR编号> -R <仓库路径>` 和 `glab ci trace <作业ID> -R <仓库路径>` 验证权限 |
 | 手动关联 MR 提示无法读取或缺少检查结果 | 核对仓库路径与 MR 编号是否正确，并确认 Studio 的 GitLab 连接具备读取该 MR 及流水线的权限 |
 
-其他平台的令牌范围、SSH 密钥测试与个人授权开关见[代码平台集成](../configure/git.md)。
+其他平台的令牌范围、SSH 密钥测试、凭据优先级与个人授权开关见[Git 平台集成](../configure/git.md)。
 
 ### 检查、PR 预览与交付
 

@@ -23,7 +23,7 @@ const {
   allowedHosts = DEFAULT_HOSTS,
 } = Astro.props as Props;
 
-const boot = (ga4 || clarity) && `(() => {
+const boot = (ga4 || clarity) && String.raw`(() => {
   var HOSTS = ${JSON.stringify(allowedHosts)};
   var host = (location.hostname || '').toLowerCase();
   var enabled = HOSTS.indexOf(host) !== -1;

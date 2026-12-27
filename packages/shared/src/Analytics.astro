@@ -1,11 +1,145 @@
 ---
 // 访问统计：Google Analytics 4、Microsoft Clarity。每个站点传自己的编号（官网和文档站各有一份配置），缺哪个就不加载哪个。
-// 两段都是异步加载外部脚本，不阻塞渲染。
-export interface Props { ga4?: string; clarity?: string }
-const { ga4, clarity } = Astro.props as Props;
-const gtag = ga4 && `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${ga4}');`;
-const cl = clarity && `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script','${clarity}');`;
+// 仅在正式生产域名上启用，避免 localhost / 内网 IP / 预览环境污染生产数据；同时统一跨子域 Cookie、兼容 Astro ClientRouter 软跳转，并暴露 window.nbTrack。
+export interface Props {
+  ga4?: string;
+  clarity?: string;
+  siteApp?: 'homepage' | 'docs';
+  siteVersion?: string;
+  allowedHosts?: string[];
+}
+const DEFAULT_HOSTS = [
+  'www.nocobase.com',
+  'nocobase.com',
+  'docs.nocobase.com',
+  'nocode.nocobase.com',
+  'nocobase.ru',
+];
+const {
+  ga4,
+  clarity,
+  siteApp,
+  siteVersion = 'v3',
+  allowedHosts = DEFAULT_HOSTS,
+} = Astro.props as Props;
+
+const boot = (ga4 || clarity) && `(() => {
+  var HOSTS = ${JSON.stringify(allowedHosts)};
+  var host = (location.hostname || '').toLowerCase();
+  var enabled = HOSTS.indexOf(host) !== -1;
+  var siteApp = ${JSON.stringify(siteApp || '')} || (host.indexOf('docs.') === 0 ? 'docs' : 'homepage');
+  var siteVersion = ${JSON.stringify(siteVersion)};
+
+  var detectClientEnv = function () {
+    try {
+      var ua = navigator.userAgent || '';
+      var w = screen && screen.width || 0;
+      var h = screen && screen.height || 0;
+      var badRes = (w === 1280 && h === 1200) || (w === 800 && h === 600) ||
+        (w === 1366 && h === 1366) || (w === 1280 && h === 1280) ||
+        (w === 1600 && h === 1600) || (w === 1280 && h === 1600);
+      var noLang = !navigator.languages || navigator.languages.length === 0;
+      if (navigator.webdriver || /HeadlessChrome|PhantomJS|Playwright|Puppeteer/i.test(ua) || badRes || noLang) {
+        return 'automated';
+      }
+    } catch (_) {}
+    return 'standard';
+  };
+
+  var sectionOf = function (pathname) {
+    var segs = String(pathname || '/').split('/').filter(Boolean);
+    if (segs.length && /^(en|cn|zh|zh-cn|zh-tw|ja|ja-jp|de-de|fr-fr|id-id|vi-vn|ru|es|pt|ko)$/i.test(segs[0])) {
+      segs.shift();
+    }
+    return segs[0] || 'home';
+  };
+
+  var clientEnv = detectClientEnv();
+  var baseParams = function () {
+    return {
+      site_app: siteApp,
+      site_version: siteVersion,
+      page_lang: (document.documentElement.lang || 'en').trim(),
+      site_section: sectionOf(location.pathname),
+      client_env: clientEnv,
+    };
+  };
+
+  window.nbTrack = function (eventName, params) {
+    if (!enabled || typeof window.gtag !== 'function' || !eventName) return;
+    try {
+      window.gtag('event', eventName, Object.assign(baseParams(), params || {}));
+    } catch (_) {}
+  };
+
+  if (!enabled) return;
+
+  var ga4Id = ${JSON.stringify(ga4 || '')};
+  var clarityId = ${JSON.stringify(clarity || '')};
+
+  if (ga4Id) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    var cookieDomain = (host === 'nocobase.com' || host.slice(-13) === '.nocobase.com') ? 'nocobase.com' : 'auto';
+    window.gtag('config', ga4Id, {
+      cookie_domain: cookieDomain,
+      send_page_view: false,
+    });
+    window.gtag('set', 'user_properties', { client_env: clientEnv, site_version: siteVersion });
+
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+    document.head.appendChild(s);
+
+    var lastPath = null;
+    var sendPageView = function () {
+      var cur = location.pathname + location.search;
+      if (cur === lastPath) return;
+      lastPath = cur;
+      window.nbTrack('page_view', {
+        page_location: location.href,
+        page_path: location.pathname,
+        page_title: document.title,
+      });
+    };
+    sendPageView();
+    document.addEventListener('astro:page-load', sendPageView);
+
+    if (!window.__nbCtaBound) {
+      window.__nbCtaBound = true;
+      document.addEventListener('click', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('a[href], button[data-track-cta]') : null;
+        if (!el) return;
+        var explicit = el.getAttribute('data-track-cta');
+        var href = el.getAttribute('href') || '';
+        var ctaId = explicit || '';
+        if (!ctaId && href) {
+          if (/github\.com\/nocobase/i.test(href)) ctaId = 'github';
+          else if (/demo\.nocobase\.com/i.test(href)) ctaId = 'demo';
+          else if (/\/(pricing|commercial)\b/i.test(href)) ctaId = 'pricing';
+          else if (/\/contact\b/i.test(href)) ctaId = 'contact';
+          else if (/\/partner\b|\/find-partner\b/i.test(href)) ctaId = 'partner';
+          else if (/customer\.nocobase\.com/i.test(href)) ctaId = 'customer_portal';
+        }
+        if (!ctaId) return;
+        window.nbTrack('cta_click', {
+          cta_id: ctaId,
+          cta_href: href.slice(0, 200),
+          cta_text: (el.textContent || '').trim().slice(0, 60),
+        });
+      });
+    }
+  }
+
+  if (clarityId && !window.clarity) {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', clarityId);
+  }
+})();`;
 ---
-{ga4 && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>}
-{gtag && <script is:inline set:html={gtag}></script>}
-{cl && <script is:inline set:html={cl}></script>}
+{boot && <script is:inline set:html={boot}></script>}

@@ -331,16 +331,26 @@ import FALLBACK_COUNTRIES from './country-codes.js';
         .then(function (res) {
           var mail = form.getAttribute('data-mail') || 'partner@nocobase.com';
           if (res === 'ok') {
+            if (window.nbTrack) {
+              window.nbTrack('partner_apply_success', {
+                form_type: body.form || 'partner',
+                form_lang: body.language || LOCALE,
+                country_code: body.countryCode || '',
+              });
+            }
             submissionId = null;
             form.reset();
             each(form.querySelectorAll('select[multiple]'), function (s) { if (s._sync) s._sync(); });
             onCountry(form);
             say(form, 'ok', [form.getAttribute('data-ok-zh'), form.getAttribute('data-ok-en')]);
           } else if (res === 'invalid') {
+            if (window.nbTrack) window.nbTrack('partner_apply_error', { form_type: body.form || 'partner', reason: 'invalid' });
             say(form, 'error', T('有内容没能通过校验，请检查后再提交，或发邮件到 {mail}。', 'Some answers could not be accepted. Please check them and try again, or email {mail}.'), mail);
           } else if (res === 'busy') {
+            if (window.nbTrack) window.nbTrack('partner_apply_error', { form_type: body.form || 'partner', reason: 'rate_limit' });
             say(form, 'error', T('提交得太频繁了，请过几分钟再试。', 'Too many submissions. Please try again in a few minutes.'));
           } else {
+            if (window.nbTrack) window.nbTrack('partner_apply_error', { form_type: body.form || 'partner', reason: 'fail' });
             say(form, 'error', T('提交没有成功，请稍后再试，或发邮件到 {mail}。', 'Something went wrong. Please try again, or email {mail}.'), mail);
           }
         })

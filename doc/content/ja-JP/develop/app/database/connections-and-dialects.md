@@ -1,85 +1,87 @@
 ---
 title: データベース接続と方言
-metaDescription: SQLite、PostgreSQL、MySQL、MariaDB、SQL Server、Oracle、Dameng、KingbaseES、OceanBase 向けの NocoBase 3 データベース接続設定、ドライバー要件、機能制限、実行環境の互換性を解説します。
+metaDescription: "NocoBase 3 アプリのメインデータベースを設定または切り替えるガイド：オープンソースと商用の 8 種類の対応データベース、ドライバー依存関係、config.yml と環境変数の記述方法、各データベース固有のフィールド差、バージョン制限、接続トラブルシューティング。"
 ---
 
-NocoBase 3 はオープンソースおよび商用の 8 種類のデータベースダイアレクトに対応しています。このガイドでは、対応データベースの選定、メイン接続の設定、ドライバーやバージョン要件の確認、アップグレードとクロスプラットフォームデプロイ時の注意点を説明します。
+このページでは、NocoBase 3 がサポートするデータベースの種類、アプリの **メインデータベース**（`database.connections.main`）を設定または切り替える手順、および各データベースのドライバー依存関係、固有フィールド、バージョン制限を解説します。
 
-ここではアプリのメインデータベースを設定します。起動時にアプリが必要とするテーブルが初期化されます。複数の管理対象接続や既存の外部テーブルとの連携については、[マルチ DB 接続と既存 DB 連携](external-databases.md) を参照してください。接続設定を変更しても、既存データが別のデータベースへ自動移行されることはありません。
+既定のアプリテンプレートはローカルの SQLite を使用するため、独立したデータベースサーバーをインストールせずに開発を始められます。本番運用やチーム開発へ移行する際は、いつでも PostgreSQL、MySQL、MariaDB、SQL Server、Oracle、または対応する商用データベースへ切り替えられます。複数のデータベースへ同時に接続したり既存の外部業務テーブルを読み取ったりする場合は、[外部データベースの接続](external-databases.md) を参照してください。
 
-## 対応データベースとドライバー
+## 対応データベース
 
-ダイアレクトは接続設定の `dialect` に指定する値で、使用するドライバーを選択します。MariaDB は MySQL と同じ `mysql` ダイアレクトを使います。公式ダイアレクトパッケージは本番の `dependencies` にインストールして `dialect` を設定すると、起動時の `resolveDatabaseConfig()` で自動的に読み込まれるため、`database.drivers` への明示登録は不要です（カスタムダイアレクトのみ明示登録が必要です）。
+接続設定では `dialect` フィールドでデータベース種別（例：`postgres`、`mysql`）を指定します。対応するドライバーパッケージをアプリの本番 `dependencies` にインストールしておけば、起動時に `dialect` に応じてドライバーが自動読み込みされるため、手動登録は不要です。
 
-### オープンソースのデータベースドライバー
+### オープンソースデータベース
 
-| データベース | ドライバーパッケージ | 基盤ドライバー | `dialect` | 既定ポート | 主な既定値とフィールド |
-| --- | --- | --- | --- | --- | --- |
-| SQLite | `@nocobase/db-sqlite` | `better-sqlite3` | `sqlite` | なし | YAML では `database`、TypeScript では `filename`。相対パスは `storage/` 基準 |
-| PostgreSQL | `@nocobase/db-postgres` | `pg` | `postgres` | 5432 | `database`、`schema`（既定 `public`）、`ssl`（既定 `false`） |
-| MySQL、MariaDB | `@nocobase/db-mysql` | `mysql2` | `mysql` | 3306 | `database`、`charset`（既定 `utf8mb4`）、`ssl`、または `socketPath` |
-| Microsoft SQL Server | `@nocobase/db-mssql` | `tedious` | `mssql` | 1433 | `database`、`encrypt`、`trustServerCertificate` |
-| Oracle Database | `@nocobase/db-oracle` | `oracledb` | `oracle` | 1521 | `serviceName`（例：`FREEPDB1`）、アカウントのスキーマを使用 |
+| データベース | `dialect` | ドライバーパッケージ | 既定ポート | 主な接続フィールド |
+| --- | --- | --- | --- | --- |
+| SQLite | `sqlite` | `@nocobase/db-sqlite` | なし | `database`（相対パスは `storage/` 配下として解決） |
+| PostgreSQL | `postgres` | `@nocobase/db-postgres` | 5432 | `database`、`schema`（既定 `public`）、`ssl` |
+| MySQL、MariaDB | `mysql` | `@nocobase/db-mysql` | 3306 | `database`、`charset`（既定 `utf8mb4`）、`ssl` または `socketPath` |
+| Microsoft SQL Server | `mssql` | `@nocobase/db-mssql` | 1433 | `database`、`encrypt`、`trustServerCertificate` |
+| Oracle Database | `oracle` | `@nocobase/db-oracle` | 1521 | `serviceName`（例：`FREEPDB1`。オブジェクトはアカウント対応スキーマに格納） |
 
-既定のアプリテンプレートでは SQLite がコード既定値のため、ローカル開発で別途データベースサーバーを用意する必要がありません。既定テンプレートは上記 5 つのオープンソースドライバーを `devDependencies` に事前収録しており、初回の `pnpm nocobase config init --dialect <dialect> --json` で選択したドライバーを `dependencies` へ自動昇格し、ロックファイルを更新します。デプロイ時には、有効な設定で使われるすべての公式ダイアレクトが直接の本番 `dependencies` に入っている必要があります。
+*(MariaDB は MySQL とドライバーパッケージおよび `dialect: mysql` を共有します。)*
 
-### 商用データベースドライバー
+### 商用データベース
 
-| データベース | ドライバーパッケージ | 基盤ドライバー | `dialect` | 既定ポート | 要件 |
-| --- | --- | --- | --- | --- | --- |
-| Dameng<br><span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span> | `@nocobase/db-dameng` | `dmdb` | `dameng` | 5236 | 実験段階のドライバー。使用前に対象バージョンで検証が必要。`schema`（または `connectString`）を使用 |
-| KingbaseES<br><span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span> | `@nocobase/db-kingbase` | `pg` | `kingbase` | 54321 | PostgreSQL 互換モード（`DB_MODE=pg`） |
-| OceanBase CE<br><span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span> | `@nocobase/db-oceanbase` | `mysql2` | `oceanbase` | 2881 | MySQL 互換テナント。`socketPath` または `host` と `port` を指定 |
+| データベース | `dialect` | ドライバーパッケージ | 既定ポート | 前提条件と主なフィールド |
+| --- | --- | --- | --- | --- |
+| Dameng<br><span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span> | `dameng` | `@nocobase/db-dameng` | 5236 | 実験段階のドライバーであり対象バージョンでの検証が必要。`schema` を使用（`connectString` にも対応） |
+| KingbaseES<br><span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span> | `kingbase` | `@nocobase/db-kingbase` | 54321 | PostgreSQL 互換モード（`DB_MODE=pg`）での稼働が必要。`database` と `schema` を使用 |
+| OceanBase CE<br><span class="edition-badge professional" title="プロフェッショナル版およびエンタープライズ版で利用可能">プロフェッショナル版+</span> | `oceanbase` | `@nocobase/db-oceanbase` | 2881 | MySQL 互換テナントが必要。ユーザー名にテナント情報を含め、`socketPath` にも対応 |
 
-この 3 つのドライバーは NocoBase Pro の商用パッケージであり、該当するライセンスと Pro レジストリーへの認証済みアクセスが必要です。先に非公開レジストリーと読み取りトークンを設定してください。[開発概要](../../index.md) を参照してください。
+上記 3 つのドライバーは商用パッケージです。インストール前に **NocoBase Customer Portal** へログインし、商用ライセンスを取得して非公開レジストリーへのアクセス権限を設定してください。
 
-## 接続情報とプロジェクトを準備する
+## メインデータベースの設定と切り替え
 
-データベースサーバーはローカル、別サーバー、クラウドのいずれでも利用でき、Docker は必須ではありません。新しいアプリ専用の空のデータベースまたはスキーマを用意し、接続、データの読み書き、テーブルやインデックスの作成と変更を行えるアカウントを準備してください。ネットワーク経由のデータベースでは、アプリ実行マシンからのアクセスを許可します。
+アプリ用に独立した空のデータベースまたはスキーマを用意し、使用するアカウントが接続、データの読み書き、テーブル作成、テーブル変更、インデックス作成の権限を持つことを確認してください。以下の操作はすべてアプリルートディレクトリで実行します。
 
-データベース管理者またはクラウドサービスから次の情報を取得します。
+### ステップ 1：ドライバーの準備と設定の初期化
 
-| 情報 | 用途 |
-| --- | --- |
-| ホストとポート | データベースの接続先。クラウドでは提供されたエンドポイントとポートを使用 |
-| データベース名、スキーマ、サービス名 | アプリのデータ保存先。フィールドはデータベースにより異なる |
-| ユーザー名とパスワード | アプリ用に割り当てられたアカウント |
-| TLS の要件 | 暗号化の要否と、専用 CA 証明書の要否 |
-
-Node.js 24 以降と pnpm 11 を用意します（Windows では WSL 上の Bash など POSIX シェルを使用）。プロジェクト作成後、SQLite の初期化はまだ実行しないでください。
+- **新規プロジェクトの初回初期化（オープンソースデータベース）**：既定テンプレートの `devDependencies` には上記 5 種類のオープンソースドライバーが事前インストールされています。初期化コマンドを実行すると、CLI が選択したドライバーを本番 `dependencies` へ自動昇格し、ロックファイルを更新したうえで `config.yml` と最初の暗号化マスターキー `secrets.keys` を生成します。
 
 ```bash
-PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
-cd my-app
+# 対話形式でデータベースを選択し、接続情報を入力して接続確認まで実行
+pnpm nocobase config init
+
+# またはデータベース種別を直接指定（sqlite / postgres / mysql / mssql / oracle）
+pnpm nocobase config init --dialect postgres
 ```
 
-作成ツールが `my-app` を生成し、依存関係をインストールします。NocoBase 3 はベータ版のため、`PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` によりこの作成コマンドに限って公開直後のパッケージを許可しています。
-
-## ドライバーをインストールしてデータベースを設定する
-
-以下のコマンドは `my-app` ディレクトリで実行し、使用するデータベースの節を 1 つ選びます。`config init --json` はデータベースへ接続せず、`config.yml`、`secrets.keys` の初期キー、入力用のプレースホルダーを非対話で生成します。実際の接続情報と TLS 設定を入力してから接続確認を実行してください。
-
-各 YAML 例は `database` セクション全体を示しています。`config.yml` 全体を上書きせず、`secrets` や他の設定は保持してください。`db.example.com`、ポート、`my_app`、アカウント、パスワードは実際の値に置き換えます。
-
-`config.yml` は Git に入れないでください。シェルの履歴に秘密情報を残さずに CLI から設定を反映するには、`config set` を利用します。
+- **既存の `config.yml` がある状態でデータベースを切り替える場合、または商用データベースを使う場合**：まず対象ドライバーを本番 `dependencies` へインストールします（`pnpm build` は `dependencies` 内のドライバーのみ同梱します）。その後、既存の `config.yml` の `database` セクションだけを編集し、**元の `secrets.keys` はそのまま保持** してください（接続設定を変更しても旧データベースのデータは自動移行されません）。
 
 ```bash
-pnpm nocobase config set database.connections.main.host=db.example.com database.connections.main.username=app_user --json
-pnpm nocobase config set --from-env database.connections.main.password=DB_PASSWORD --json
+# 例：商用ドライバーや別ドライバーを dependencies へインストール
+pnpm add @nocobase/db-kingbase
 ```
 
-既定テンプレートでは、プロセス環境変数 `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE`、`DB_USERNAME`、`DB_PASSWORD`、`DB_SSL`、`DB_FILENAME` で `main` 接続を上書きできます。YAML に `${DB_PASSWORD}` と書いても展開されず、`config check` がリテラル `${NAME}` の警告を出します。優先順位の詳細は [設定リファレンス](../../reference/configuration.md) を参照してください。
+### ステップ 2：接続パラメータの設定（`config.yml` または環境変数）
 
-すでに `config.yml` がある場合は、必要なドライバーを `dependencies` にインストールし、既存のシークレットを保持したまま接続セクションを編集してください。ドライバーバージョンはアプリの依存関係を満たす必要があり、以下の `@beta` コマンドは新規ベータ版アプリ向けです。
+次の節の対応フォーマットに従って、`config.yml` の `database.connections.main` を記入します（ファイル内の `secrets` など他のセクションは保持し、ファイル全体を上書きしないでください）。
+
+- **`config.yml` を Git にコミットしないでください**。また、**YAML 内に `${DB_PASSWORD}` のように記述しないでください**（YAML は変数展開を行わず、`config check` が警告を出します）。
+- メイン接続のパラメータは環境変数での上書きを推奨します：`DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE`、`DB_USERNAME`、`DB_PASSWORD`、`DB_SSL`、`DB_FILENAME`（あるいはシェル履歴にパスワードを残さない CLI 書き込みを使用します）。
+
+```bash
+pnpm nocobase config set database.connections.main.host=db.example.com database.connections.main.username=app_user
+pnpm nocobase config set --from-env database.connections.main.password=DB_PASSWORD
+```
+
+### ステップ 3：接続確認と起動
+
+```bash
+pnpm nocobase config check --connect
+pnpm dev
+```
+
+既定の `pnpm nocobase config check` は SQLite 以外のデータベース接続を検証します。`--connect` を付けると SQLite も含めて確認し、`--no-connect` はオフラインで書式と依存関係のみを検証し、`--strict` は警告も失敗として扱います。空のデータベースへ初めて接続して起動すると、マイグレーションと初期化が自動実行されます。
+
+## 各データベースの `config.yml` 設定例
+
+以下の例にあるホスト、ポート、データベース名、アカウント、パスワードは実際の環境値に置き換えてください。
 
 ### SQLite
-
-既定テンプレートには SQLite ドライバーが含まれるため、そのまま初期化できます。
-
-```bash
-mkdir -p storage
-pnpm nocobase config init --dialect sqlite --json
-```
 
 ```yaml
 database:
@@ -90,16 +92,9 @@ database:
       database: database.sqlite
 ```
 
-YAML の `database` はファイルパスで、相対パスはアプリの `storage/` 配下に解決されます（絶対パスと `:memory:` も指定可能）。`filename` や `DB_FILENAME` を使う場合は、`database` を削除し `DB_DATABASE` による上書きがないことを確認してください。残っている場合は正規化時に `database` が優先されます。接続確認前に親ディレクトリを作成し、実行アカウントへ書き込み権限を付与し、再デプロイ時もファイルを保持してください。
+- YAML では統一して `database` でファイルパスを指定します。相対パスは `storage/` ディレクトリ基準で解決されます（絶対パスや `:memory:` も指定可能）。起動前に `storage/` ディレクトリが存在し実行プロセスに書き込み権限があることを確認し、再デプロイ時もこのファイルを永続化してください。
 
 ### PostgreSQL
-
-PostgreSQL データベースと対象スキーマを使用できるアカウントを準備します。
-
-```bash
-pnpm add @nocobase/db-postgres@beta
-pnpm nocobase config init --dialect postgres --json
-```
 
 ```yaml
 database:
@@ -116,16 +111,9 @@ database:
       ssl: true
 ```
 
-`database` はデータベース名、`schema` は `public` または管理者が準備し認可したスキーマを指定します。TLS を使わない場合は `ssl: false` に変更し、専用 CA が必要な場合は `ssl` をオブジェクトにして `ssl.ca` にファイルパスではなく PEM 証明書の内容を指定します。
+- `schema` の既定値は `public` ですが、権限付与済みの独立したスキーマも指定できます。TLS を使わない場合は `ssl: false` に変更してください。専用 CA を使用する場合は、`ssl` をオブジェクト形式にして `ssl.ca` にファイルパスではなく **PEM 証明書本文** を指定します。
 
 ### MySQL と MariaDB
-
-MySQL と MariaDB は同じドライバーと `mysql` ダイアレクトを共有します。
-
-```bash
-pnpm add @nocobase/db-mysql@beta
-pnpm nocobase config init --dialect mysql --json
-```
 
 ```yaml
 database:
@@ -142,16 +130,9 @@ database:
       ssl: true
 ```
 
-データベースは事前に作成し、アプリが必要とする文字セット（例：`utf8mb4`）に対応させてください。TLS を使わない場合は `ssl: false`、専用 CA は `ssl.ca` に PEM 内容を指定します。Unix ソケット接続では `host` と `port` の代わりに `socketPath` を指定し、古いホストやポートの上書き設定を削除します。MariaDB でも `dialect: mysql` を維持し、`mariadb` には変更しないでください。
+- MariaDB でも同じく `dialect: mysql` を指定します（`mariadb` とは書かないでください）。TLS を使わない場合は `ssl: false` にし、専用 CA は `ssl.ca` に PEM 証明書本文を渡します。Unix ソケット接続では `host` と `port` の代わりに `socketPath` を使用できます。
 
 ### Microsoft SQL Server
-
-データベースと、アクセス、読み書き、構造管理の権限を持つ SQL ログインを準備します。
-
-```bash
-pnpm add @nocobase/db-mssql@beta
-pnpm nocobase config init --dialect mssql --json
-```
 
 ```yaml
 database:
@@ -168,16 +149,9 @@ database:
       trustServerCertificate: false
 ```
 
-`database` はデータベース名です。名前付きインスタンスでも接続可能なホストと TCP ポートを指定します。例では接続を暗号化しサーバー証明書を検証します。ローカルテストの自己署名証明書では必要に応じて `trustServerCertificate: true` を指定できますが、証明書検証を省略するため、本番環境では検証可能な証明書を使用してください。
+- 名前付きインスタンスであっても、直接到達可能なホストと TCP ポートを指定する必要があります。自己署名証明書を使うローカル検証環境では一時的に `trustServerCertificate` を `true` にできますが、本番環境では `false` のまま信頼できる証明書を使用してください。
 
 ### Oracle Database
-
-Oracle のサービス名と、必要なスキーマ権限および表領域クォータを持つアプリ用ユーザーを準備します。
-
-```bash
-pnpm add @nocobase/db-oracle@beta
-pnpm nocobase config init --dialect oracle --json
-```
 
 ```yaml
 database:
@@ -187,21 +161,14 @@ database:
       dialect: oracle
       host: db.example.com
       port: 1521
-      serviceName: APPPDB
+      serviceName: FREEPDB1
       username: app_user
       password: "replace-with-your-password"
 ```
 
-`serviceName` には対象 PDB のサービス名など管理者から提供されたサービス名を指定します（SID や通常のデータベース名ではありません）。アプリのオブジェクトはアカウントに対応するスキーマに作成されるため、MySQL の `database` フィールドで代用しないでください。
+- Oracle では `serviceName`（SID ではなく対象 PDB のサービス名）を使用し、`database` フィールドは **記入しないでください**。アカウントに表領域クォータが割り当てられていることも確認してください。
 
-### Dameng
-
-Dameng ドライバーには NocoBase Pro の商用ライセンスと Pro レジストリー認証が必要です（[開発概要](../../index.md) を参照）。実験段階のため、対象バージョンで十分に検証してから利用してください。
-
-```bash
-pnpm add @nocobase/db-dameng@beta
-pnpm nocobase config init --dialect dameng --json
-```
+### Dameng（プロフェッショナル版+）
 
 ```yaml
 database:
@@ -216,16 +183,9 @@ database:
       password: "replace-with-your-password"
 ```
 
-`schema` には割り当てられたスキーマ名を大文字と小文字を含めて正確に指定します（`host` と `port` の代わりに `connectString` も利用可能）。初期化で `database` フィールドは生成されないため、そこにスキーマ名を入れないでください。
+- `schema` には割り当てられたスキーマ名の大文字小文字をそのまま記入し（`host` と `port` の代わりに `connectString` も使用可能）、`database` フィールドは **記入しないでください**。このドライバーは実験段階のため、本番投入前に対象の Dameng バージョンで十分に検証してください。
 
-### KingbaseES
-
-サーバーが PostgreSQL 互換モード（`DB_MODE=pg`）であることを確認し、データベースとスキーマを準備します。NocoBase Pro の商用ライセンスと Pro レジストリー認証が必要です（[開発概要](../../index.md) を参照）。
-
-```bash
-pnpm add @nocobase/db-kingbase@beta
-pnpm nocobase config init --dialect kingbase --json
-```
+### KingbaseES（プロフェッショナル版+）
 
 ```yaml
 database:
@@ -242,16 +202,9 @@ database:
       ssl: true
 ```
 
-`schema` には権限が付与されたスキーマを指定します。TLS 設定は PostgreSQL と同じです（使わない場合は `ssl: false`、専用 CA は `ssl.ca` に PEM 内容を指定）。PostgreSQL 互換モードでも `@nocobase/db-kingbase` をインストールし、`dialect: kingbase` を指定してください。
+- PostgreSQL 互換モード（`DB_MODE=pg`）が必要ですが、必ず `@nocobase/db-kingbase` をインストールして `dialect: kingbase` を指定してください。TLS の使い方は PostgreSQL と同じです。
 
-### OceanBase
-
-OceanBase CE の MySQL 互換テナント内にデータベースとアカウントを準備します。NocoBase Pro の商用ライセンスと Pro レジストリー認証が必要です（[開発概要](../../index.md) を参照）。
-
-```bash
-pnpm add @nocobase/db-oceanbase@beta
-pnpm nocobase config init --dialect oceanbase --json
-```
+### OceanBase（プロフェッショナル版+）
 
 ```yaml
 database:
@@ -262,82 +215,40 @@ database:
       host: db.example.com
       port: 2881
       database: my_app
-      username: app_user
+      username: app_user@tenant_name
       password: "replace-with-your-password"
       charset: utf8mb4
       ssl: true
 ```
 
-実際の接続先ホストとポート（プロキシ経由の場合はプロキシのエンドポイント）または `socketPath` を指定します。ユーザー名には必要なテナント情報を含む完全な形式を指定し、TLS 設定はサービス要件に合わせてください。
+- MySQL 互換テナントを使用します。プロキシ（OBProxy）経由で接続する場合は実際のプロキシエンドポイントを指定し、ユーザー名にはテナント情報を含む完全な形式を指定してください。`socketPath` も利用できます。
 
-## 接続を確認してアプリを起動する
+## バージョン制限、ネイティブ依存関係、クロスプラットフォームビルド
 
-`config.yml` を保存し、設定と接続確認が成功してからアプリを起動します。
+- **MySQL と MariaDB**：JSON フィルタリングは `JSON_OVERLAPS` に依存するため **MySQL 8.0.17 以上** または **MariaDB 10.9 以上** が必要です。TEXT 列の式既定値には **MySQL 8.0.13 以上** または **MariaDB 10.2.1 以上** が必要です。
+- **OceanBase**：TEXT 列および JSON 列の既定値に対応していません（ドライバーはテーブル作成および変更時に JSON 既定値を自動スキップして警告を出力するため、レコード書き込み時は明示的に値を渡す必要があります）。既存データテーブルに `NOT NULL` 列を追加する際は、まず NULL 許容列として作成し既存データを補完してから `NOT NULL` へ引き締めてください。
+- **ネイティブドライバーとクロスプラットフォームデプロイ**：
+  - `better-sqlite3`（SQLite）は主要な Linux（glibc / musl）、macOS、Windows の x64 / arm64 プラットフォームで既定としてプリビルドバイナリーを使用します（`pnpm-workspace.yaml` の `allowBuilds` で既定値 `better-sqlite3: false`）。その他のプラットフォームでは C++ ツールチェーンを用意して `true` に変更したうえで再インストールしてください。
+  - `oracledb` のバイナリーが不足している場合は、`allowBuilds` を確認したうえで `pnpm rebuild oracledb` を実行します。
+  - 異なる OS や CPU アーキテクチャへデプロイする際は、ローカルの `node_modules` をそのままコピーせず、必ずソースディレクトリで対象プラットフォーム向けに再ビルドしてください（例：`pnpm build --target linux-x64`。詳細は [ビルド](../build.md) を参照）。
+- **公式統合テストの参照バージョン**（参考情報であり、完全な下限互換バージョンを示すものではありません）：PostgreSQL 16、MySQL 8.4、MariaDB 10.11、SQL Server 2022、Oracle Free 23、Dameng DM8、KingbaseES V9R1C1B30、OceanBase CE 4.4.2-lts。
 
-```bash
-pnpm nocobase config check --connect
-pnpm dev
-```
+## よくある接続トラブルシューティング
 
-既定の `pnpm nocobase config check` は SQLite 以外の接続を確認します。SQLite も含めるには `--connect`、ネットワーク接続せずに設定、シークレット、ドライバー依存関係だけを確認するには `--no-connect`、警告も失敗扱いにするには `--strict` を付けます。失敗時は非ゼロで終了し、`CONFIG_INVALID` とともに問題点と修正コマンド候補を表示します。この確認はマイグレーションを実行せず、起動後の動作確認の代わりにはなりません。
-
-初回起動時に未実行のマイグレーションと初期化が実行されます。ターミナルに `Local:` の URL が表示されたら、`/main/` などのアプリパスを含む完全なアドレスを開き、[サインインの手順](../../../getting-started/develop-your-first-app.md#アプリを作成して起動する) に従ってログインします。
-
-### よくある接続の問題
-
-| 現象 | 確認すること |
+| 現象 | 確認ポイント |
 | --- | --- |
-| データベースドライバーが見つからない | 対応する `@nocobase/db-*` パッケージを `dependencies` にインストールします。商用ドライバーではライセンスと Pro レジストリー認証を確認し、デプロイ用パッケージを再ビルドします |
-| 接続がタイムアウトする、拒否される | アプリのマシンからホスト、ポート、待ち受けアドレス、ファイアウォール、クラウドの許可リストを確認します |
-| ユーザー名やパスワードが正しくない | 認証情報と許可された接続元を確認します。OceanBase ではテナントと完全なユーザー名も確認します |
-| データベース、スキーマ、サービスが見つからない | データベースの作成とスキーマ権限を確認します。Oracle では `serviceName` を確認します |
-| TLS や証明書のエラー | 暗号化要件、ホスト名、CA の信頼設定をダイアレクト固有のフィールドで確認します |
-| 接続確認は通るが起動時マイグレーションに失敗する | 最初のマイグレーションエラーと、テーブルやインデックスの作成や変更権限を確認します。Oracle では表領域クォータも確認します |
-| ファイルを編集しても以前のデータベースに接続する | `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE` などの環境変数が `config.yml` を上書きしていないか確認します |
-| SQLite ファイルを開けない | 解決後のファイルパス、親ディレクトリ、実行アカウントの書き込み権限を確認します |
+| データベースドライバー不足のエラーが出る | 対応する `@nocobase/db-*` がアプリの本番 `dependencies` に入っているか確認します（商用ドライバーは先に非公開レジストリー認証が必要）。ドライバー追加後は `pnpm build` を再実行します |
+| 接続がタイムアウトする、または拒否される | アプリの実行マシンからホスト、ポート、データベースの待ち受けアドレス、ファイアウォール、クラウドサービスの許可リストを検証します |
+| ユーザー名またはパスワードエラー | アカウント、パスワード、許可された接続元ホストを確認します。OceanBase ではテナント情報を含む完全なユーザー名も確認します |
+| データベース、スキーマ、またはサービスが存在しない | 対象データベースが作成済みでスキーマ権限が付与されているか確認します。Oracle では `serviceName` を確認します |
+| TLS または証明書エラー | サーバー側の暗号化要件、証明書ドメイン名、CA を確認します。`ssl.ca` にはファイルパスではなく PEM 本文を記入する必要があります |
+| `config check` は通るが起動時のマイグレーションに失敗する | 最初のマイグレーションエラーを確認し、テーブル作成、変更、インデックス作成の権限を点検します。Oracle では表領域クォータも確認します |
+| `config.yml` を変更しても旧データベースに接続する | `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE` などの環境変数がファイル設定を上書きしていないか確認します（`pnpm nocobase config get database --explain` で調査可能） |
+| SQLite ファイルを開けない | `storage/` 親ディレクトリの存在と、実行アカウントの書き込み権限を確認します |
 
-すでに別のデータベースで初期化している場合は、そのデータベースとシークレットを保持したままデータ移行を別途計画してください。`config init` の再実行では既存データは移行されません。
+## 関連ドキュメント
 
-## データベースのバージョンと機能の制限
-
-以下はドライバー統合テストの対象として設定されているバージョンです。対応バージョンの全範囲や最小要件を示すものではありません。
-
-| データベース | 統合テストの対象バージョン |
-| --- | --- |
-| PostgreSQL | 16 |
-| MySQL | 8.4 |
-| MariaDB | 10.11 |
-| Microsoft SQL Server | 2022 |
-| Oracle Database | Oracle Free 23 |
-| Dameng | DM8（`latest`） |
-| KingbaseES | V9R1C1B30（`v009r001c001b0030`） |
-| OceanBase CE | 4.4.2-lts |
-
-デプロイ先のバージョンはアプリが使用する機能要件も満たす必要があります。
-
-- **MySQL と MariaDB**：JSON フィルターは `JSON_OVERLAPS` を使うため MySQL 8.0.17 以降または MariaDB 10.9 以降が必要です。TEXT フィールドの既定値に使う式の構文には MySQL 8.0.13 以降または MariaDB 10.2.1 以降が必要です（`@nocobase/db-mysql` ダイアレクトパッケージが実装します）。
-- **OceanBase**：OceanBase は MySQL の式構文を含め、TEXT 列および JSON 列の既定値を受け付けません。`oceanbase` ダイアレクトでは `CREATE TABLE` と `ALTER TABLE` のコンパイル時に JSON 列の既定値を警告付きで省略し、挿入時にランタイムが自動補完することもありません。挿入時に明示的に値を指定してください。既存データがあるテーブルへ `NOT NULL` 列を追加する場合は、まず NULL 許容で追加して既存行をバックフィルしてから `NOT NULL` 制約を適用します。
-- **SQLite とネイティブバイナリー**：ネイティブモジュールは Node.js バージョン、OS、CPU アーキテクチャと一致している必要があります。生成アプリは `pnpm-workspace.yaml` の `allowBuilds` で `better-sqlite3: false` を既定とし、Linux（glibc と musl）、macOS、Windows の x64 および arm64 で C++ ツールチェーンなしにプリビルドバイナリーを読み込みます。その他のプラットフォームでは C++ ツールチェーンを用意して `better-sqlite3: true` に変更し、クリーン再インストールしてください。`oracledb` のバイナリーが不足する場合は `allowBuilds` を確認し `pnpm rebuild oracledb` を実行します。
-
-KingbaseES と OceanBase では [対応データベースとドライバー](#対応データベースとドライバー) に記載した互換モードが必要です。デプロイ前に対象データベース上でクエリー、マイグレーション、トランザクションを検証してください。
-
-## 実行環境、パッケージバージョン、クロスプラットフォームデプロイ
-
-| 項目 | 要件と確認方法 |
-| --- | --- |
-| Node.js | 24 以降 |
-| pnpm | アプリの `package.json` の `packageManager` に指定されたバージョン |
-| アプリテンプレート | `package.json` の `nocobase.defaultTemplateVersion` を確認 |
-| Core、データベースドライバー、プラグイン | 各パッケージの依存範囲と `peerDependencies` に合うバージョンを導入し、ロックファイルを保持 |
-
-NocoBase の各パッケージは独立したバージョン番号を持ち、パッケージのメジャーバージョンは NocoBase 製品バージョンを表すものではありません。現在の環境と導入済みパッケージを確認するには次を実行します。
-
-```bash
-node --version
-pnpm --version
-pnpm list @nocobase/app-client @nocobase/app-server @nocobase/app-cli @nocobase/db --depth 0
-```
-
-アップグレード前にはデータベース、実行時設定、シークレットをバックアップし、ロックファイルを保持してください。[ビルドとアップグレード](../build.md) に従ってテンプレートと依存関係を更新し、分離環境でマイグレーション、クエリー、トランザクション、権限を検証します。コードを戻してもスキーマ変更は元に戻らないため、データ復旧計画も準備してください。
-
-異なる OS や CPU アーキテクチャへデプロイする場合は、ローカルのネイティブ依存をコピーせず対象プラットフォーム向けに再ビルドしてください（例：`pnpm build --target linux-x64`）。データベースドライバーは本番 `dependencies` に追加し、追加後にデプロイ用パッケージを再ビルドします。ビルドオプションは [CLI リファレンス](../../reference/cli.md)、デプロイ手順は [デプロイ](../../../manual/operations/deployment/overview.md) を参照してください。
+- マルチデータベース接続と既存外部データベースの読み取り：[外部データベースの接続](external-databases.md)
+- モデリング、マイグレーション、初期データ：[コレクションとフィールド](collections.md)、[データベースマイグレーション](migrations.md)、[初期データとサンプルデータ](seeds.md)
+- 設定の完全な優先順位、環境変数、キーローテーション：[マニュアル › アプリ設定](../../../manual/operations/configuration.md)、[設定リファレンス](../../reference/configuration.md)
+- クロスプラットフォームビルドと本番デプロイ：[ビルド](../build.md)、[マニュアル › 本番デプロイ概要](../../../manual/operations/deployment/overview.md)

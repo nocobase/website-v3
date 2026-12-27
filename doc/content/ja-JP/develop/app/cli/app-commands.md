@@ -119,7 +119,10 @@ export default class OrdersSummaryCommand extends AppCommand {
 }
 ```
 
-- **`withApp(({ app, env }) => ...)`**：現在の設定でサーバーアプリを起動し、コールバック完了後に必ずシャットダウンして DB 接続やリソースを解放します。`withApp()` を使わずにランタイムを開いたままにした場合、CLI 終了前に `stderr` へ警告が出力され強制クローズされます。
+- **`withApp(({ app, env }) => ...)`**：現在の設定でサーバーアプリを生成し、コールバック終了または例外送出後に必ずシャットダウンして DB 接続やハンドルを解放します。`withApp()` を使わずにランタイムを開いたままにした場合、CLI 終了前に `stderr` へ警告が出力され強制クローズされます。コールバック内で設定を読み取る際は用途に応じて 3 段階の起動深度を選べます（[サーバー › 設定](../server/configuration.md)）。
+  - **静的設定のみ（最速・DB 非接続）**：直接 `app.config.get(...)` を呼び出し、`defaults` + `config.yml` + `env` を取得（DB の `store` 上書きは含まない）；
+  - **サービス登録のみ**：先に `app.registerProviders()` を呼び出してコンテナからサービスを解決（`store` は未接続）；
+  - **完全な設定とサービス**：先に `await app.start()` を実行し、DB 実行時 `store` 上書きを含む最終設定と全サービスを利用。
 - **`appPath()` フラグヘルパー**：サブディレクトリや `dist/cli/index.js` から呼び出しても、`this.rootDir` 基準で一貫してパスを解決します。
 - **`cliCommand(args)`**：実行中のエントリに応じた案内コマンドを整形します（開発時は `pnpm nocobase ...`、本番成果物では `node dist/cli/index.js ...`）。
 

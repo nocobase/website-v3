@@ -1,181 +1,144 @@
 ---
 title: App Host architecture
-metaDescription: Deep dive into NocoBase 3's standalone vs embedded host contract (AppScope and AppInstance), App Host storage layout and standalone/managed modes, on-demand activation and memory budgeting, the Docker backend, and the Enterprise remote node daemon.
+metaDescription: "Deep dive into NocoBase 3's host decoupling contract (AppInstance and AppScope), four hosting models and isolation spectrum, host-safe coding guardrails, App Host storage layering and on-demand memory governance, the Docker container backend, and Enterprise remote node architecture."
 ---
 
-NocoBase 3 decouples the business `Application` from network listeners and process management. The same compiled release runs without code changes as a standalone single-app process, embedded inside a multi-app `@nocobase/app-host` process, isolated in per-app Docker containers, or orchestrated across remote servers via App Daemon.
+NocoBase 3 completely decouples the business `Application` instance from network port listening and process supervision. Without changing a single line of code, the same `dist/` output produced by `pnpm build` can run as a standalone single process, embed inside the open-source multi-app host `@nocobase/app-host` for on-demand hosting, switch to the Docker container backend, or be orchestrated across Enterprise remote nodes from a central control plane.
 
-This page covers the standalone and embedded host contract, App Host storage separation and operating modes, on-demand activation and memory budgeting, the Docker activation backend, and the Enterprise remote node daemon. For internal application startup stages, see [Startup lifecycle](startup-lifecycle.md). For practical single-app and multi-app deployment guides, see [Deployment](../app/deployment.md).
+> [!TIP]
+> This page is for system architects and developers who want to understand multi-app hosting mechanics and host-safe coding constraints. For internal application startup order and scope disposal, see [Startup lifecycle](startup-lifecycle.md). For single-node production runtime and cluster deployment guides, see [Deployment](../app/deployment.md). For Enterprise multi-app and multi-tenant platform operations, see [Multi-app](../../manual/platform/multi-app.md) and [Multi-tenant overview](../../manual/platform/multi-tenant/overview.md).
 
-## Standalone vs embedded host contract
+## Host decoupling contract and four hosting models
 
-Separating HTTP/WebSocket dispatch and lifecycle hooks into `AppInstance` and `AppScope` keeps application code independent of port binding and hosting topology.
+Abstracting request entrypoints and host lifecycle hooks into two contracts — `AppInstance` and `AppScope` — lets application code focus purely on business runtime logic without coupling to port binding or hosting topology:
 
-### The AppInstance and AppScope boundary
+::figure app-host-architecture | NocoBase 3 host decoupling contract, four hosting models, and storage layering
+
+### Four hosting models and the isolation spectrum
+
+All four models run the exact same compiled artifact, forming a clear progression across isolation strength, cold-start latency, and per-machine density:
+
+| Hosting model | Core package / entrypoint | Edition | Isolation level | Cold start and density | Best fit |
+| --- | --- | --- | --- | --- | --- |
+| **Standalone single process** | `server/standalone.ts` | Community | Dedicated OS process | Always resident (no cold start), one app per process | Standard single-app production, horizontal Docker / K8s replicas |
+| **In-process multi-app Host** | `@nocobase/app-host` | Community | Cooperative in-process isolation (separate containers and data volumes, shared process and module cache) | Second-level cold start; high density with dozens to hundreds of low-traffic apps per machine | Internal multi-system hosting, trusted low-frequency or intermittently accessed apps |
+| **Docker container backend** | `@nocobase/app-host-docker` | Community | Strong container-level isolation (separate processes and privilege boundaries) | Container-level cold start, moderate density | Untrusted apps, multi-tenant workloads, or strict resource and credential isolation |
+| **Remote node daemon** | `@nocobase/app-daemon` | Enterprise extension | Cross-server physical / process isolation | Multi-node elastic scaling | Enterprise multi-app platforms and multi-tenant cross-host orchestration |
+
+### Bidirectional `AppInstance` / `AppScope` contract and narrow routing
 
 The default application template ships two server entrypoints sharing the same `server/runtime.ts` and `server/app.ts`:
 
-- **Standalone entrypoint (`server/standalone.ts`)**: calls `defineStandaloneServer({ rootDir, appRuntime, createServer })` from `@nocobase/app-server/node`. It constructs a standalone `AppScope`, wraps the application with `createPublicBasePathAdapter()` (plus an optional listener-level `proxy`), starts the Node HTTP/WebSocket listener, and wires shutdown signals.
-- **Embedded entrypoint (`server/embedded.ts`)**: exports `createServer(scope)`, which runs `resolveAppRuntime(appRuntime, scope)` → `createApp(runtime)` → `startApplicationInScope(scope, app)`. `startApplicationInScope()` binds `app.shutdown()` to `scope.registerDisposer('application', onceAsync(() => app.shutdown()))` before calling `app.start()`.
+- **Standalone process entrypoint (`server/standalone.ts`)**: builds its own `AppScope`, mounts the public base path (with optional listener-level `proxy`), starts the Node HTTP / WebSocket server, and listens for OS termination signals.
+- **Embedded host entrypoint (`server/embedded.ts`)**: exports the standard factory `createServer(scope)`, executing `resolveAppRuntime()` → `createApp()` → `startApplicationInScope()` (binding `app.shutdown()` to the host scope disposer before starting the app).
 
-Both contracts live in `@nocobase/app-server/runtime` (App Host imports only these types and never loads `@nocobase/app-server` runtime code):
+Both core contracts are defined in `@nocobase/app-server/runtime` (App Host imports only their type declarations and never couples to business runtime implementations):
 
-| Contract | Owner | Key members and responsibilities |
+| Contract | Owner | Core members and responsibilities |
 | --- | --- | --- |
-| `AppInstance` | Application (`Application` implements it directly) | `fetch` (`ApplicationFetchHandler`), `config` (`AppConfigAccessor`), optional `websocket` (`AppWebSocketHandler`, shared via `@nocobase/app-websocket`) |
-| `AppScope` | Supplied by Host | `id`, `basePath`, `mode` (`'embedded' \| 'standalone'`); lifecycle hooks `signal` (`AbortSignal`), `onBeforeDestroy()`, and `registerDisposer(name, dispose)`; `paths`, `env`, `configPath`, `managedConfig`, `logging`, and `restartOrchestrator` |
+| `AppInstance` | Application (implemented by `Application`) | Web Fetch handler `fetch`, config accessor `config`, optional realtime handler `websocket` (shared between host and app via `@nocobase/app-websocket`) |
+| `AppScope` | Supplied by Host | `id`, `basePath`, `mode` (`'embedded' \| 'standalone'`); lifecycle hooks `signal`, `onBeforeDestroy()`, and `registerDisposer()`; `paths`, `env`, `configPath`, `managedConfig`, `logging`, and optional `restartOrchestrator` (injected only by single-node in-process Hosts) |
 
-When a scope is destroyed, `AppScopeLifecycle` aborts `signal`, runs `onBeforeDestroy` handlers, and executes registered disposers in **reverse registration order**. Embedded apps receive an explicit `env` map (empty by default) and never read working-directory `.env` files. Single-node in-process Hosts populate `restartOrchestrator` so an app can request its own restart after answering the triggering request.
+See [Startup lifecycle](startup-lifecycle.md) for the reverse-order teardown steps during scope destruction. App Host narrows hosted route ownership to exactly two rules:
 
-### Narrow route ownership and prefix stripping
+- `/<app>/assets/*` serves `dist/client/assets/*` (optionally offloaded directly to Nginx, a CDN, or object storage);
+- `/<app>/*` strips the `/<app>` prefix and dispatches to `dist/server/embedded.js` (an external `/demo/api/info` reaches the app as `/api/info`, and WebSocket paths strip the prefix identically; when a dedicated `hostname` is configured, requests under that domain arrive rooted at `/`).
 
-App Host requires `dist/server/embedded.js` for discovery and keeps route ownership intentionally narrow:
+Keep in mind: `dist/client/index.html` is **not** a static host fallback file. The SPA entry HTML requires dynamic runtime config injection and `publicBasePath` rewriting, and auth callbacks and redirects are also handled by `dist/server/embedded.js`.
 
-```text
-/<app>/assets/*  →  dist/client/assets/*   (optional static fallback; offloadable to Nginx, CDN, or object storage)
-/<app>/*         →  dist/server/embedded.js (prefix /<app> stripped before dispatching to the embedded runtime)
-```
+### Host-safe coding guardrails for app and plugin developers
 
-After prefix stripping, `/demo/api/info` reaches the embedded app as `/api/info`, and `ws://<host>/demo/ws` reaches it as `/ws`. Notably, `dist/client/index.html` is **not** a Host fallback artifact: the embedded runtime owns SPA HTML, SSR, redirects, and authentication callbacks. Under managed hosting, a deployment spec may also declare `HostDeploymentSpec.hostname` to route a dedicated subdomain directly to `/` inside the app.
+To write code that runs standalone and also embeds safely inside App Host (supporting cold starts, idle stops, live config updates, and graceful rotation), follow five guardrails:
 
-## App Host storage layout and operating modes
+1. **Never store business state or shared connections at module top level**: a single process runs multiple app instances (and even multiple revisions of the same app); isolate every service instance and connection pool inside `Application.container` instead of relying on module-level globals.
+2. **Never assume the process stays resident forever**: hosted instances may be shut down at any time when idle and cold-started on the next request; persist any state that must survive across requests in the database or `paths.storageDir`.
+3. **Never serve `dist/client/index.html` from static hosting**: only hashed `assets/` belong on a CDN; HTML entrypoints must always be served by the application server.
+4. **Never rely on implicit `.env` reads in embedded mode**: the host does not load `.env` files from the working directory; environment variables are injected explicitly through `scope.env`.
+5. **Wire every external resource into teardown hooks**: always release timers, queue consumers, subscriptions, and private connections inside `ServiceProvider.shutdown()` or `scope.registerDisposer()` so idle stops and host rotations never leak handles.
 
-`@nocobase/app-host` separates immutable release code, persistent application data, and control-plane journals across distinct directories and supports both standalone and managed execution modes.
+## Storage layering and two operating modes
 
-### Four-directory storage isolation and artifact verification
+`@nocobase/app-host` separates immutable code, mutable data volumes, and control-plane state into four directories with independent lifecycles (shown in the lower half of the architecture diagram above) and enforces strict archive safety checks:
 
-App Host divides disk state into four directories with independent lifecycles:
+- **Archive verification and safe extraction (`apps/artifacts/`)**: supports local filesystem or S3 object storage. Archives are scanned before extraction to reject symlinks, special files, absolute paths, `..` traversal, and reserved metadata paths; hashing and extraction run serially in a worker with idle and total timeouts plus automatic read retry.
+- **Content-addressed revisions and instant rollback (`apps/revisions/`)**: archives are verified by SHA-256 and unpacked into `<appId>/<sha256>/`, switching the active version via an atomic `.active-revision` pointer. Running instances stay pinned to their launch revision directory unaffected by replacements; the 3 most recent revisions are retained for instant rollback while older revisions are pruned in the background.
+- **Data volume and backup isolation (`apps/volumes/`)**: isolates configuration files, application `storage/`, and runtime logs per `<appId>/`. In-process `backups/` live outside `storage/` so backups never nest inside themselves, and remain intact even when an app goes dormant and drops its unpacked code.
 
-```text
-storage/
-  apps/artifacts/              Immutable .tar.gz release archives (local FS or S3 Drive)
-  apps/revisions/<appId>/<sha256>/  Content-addressed immutable expanded code (retains newest 3 revisions)
-  apps/volumes/<appId>/        Persistent configs (configs/), writable storage/, app logs, and backups/
-control/                       Managed operation journal (operations/<scopeId>/) and persisted capacity policy
-```
+The Host locks its operating mode at startup via `APP_HOST_MODE` (or `host.mode`) for the entire process lifetime; **a managed Host never silently falls back to local directory discovery if its control plane disconnects**:
 
-Storage and archive handling enforce strict isolation and failure bounds:
+- **Standalone mode (default)**: scans the local revisions directory to discover `<appId>` entries and lazily starts each app on its first request.
+- **Managed mode**: built for platform control planes. Its HTTP port keeps only minimal liveness and readiness probes with no management APIs; all orchestration commands flow over an authenticated Node IPC channel established by `AppHostSupervisor`, which automatically restarts crashed child processes with exponential backoff and replays the latest deployment set.
 
-- **Immutable revisions and fast rollback**: managed deployments verify each archive's SHA-256 checksum, expand it into `apps/revisions/<appId>/<sha256>`, write an installed marker, and atomically record `<appId>/.active-revision`. Each running instance stays pinned to its launch revision while draining; after a replacement succeeds, the Host keeps the three most recently used revisions for fast rollback and prunes older revisions in the background.
-- **Volume and log separation**: hosted app runtime logs write to `storage/apps/volumes/<appId>/storage/logs/app.<UTC-date>.<part>.log`. In-process backups live under `<appVolumesDir>/<appId>/backups/`, outside `storage/` so backups never nest earlier archives.
-- **Archive verification and timeouts**: every archive is listed before extraction and rejected if it contains symlinks, special files, absolute paths, `..` traversal, or entries under `.nocobase-artifact.json`. Hashing and extraction run serially in a single worker with a 120-second deadline (`host.artifactWorker.timeoutMs`). Remote artifact reads enforce a 60-second idle timeout (`host.artifactRead.idleTimeoutMs`) and a 10-minute total timeout (`host.artifactRead.timeoutMs`), retrying once on read timeout.
+Managed mode provides five core control-plane capabilities:
 
-### Standalone mode vs managed mode
-
-Host mode is set once at startup via `APP_HOST_MODE` (or `host.mode`) and never changes during the process lifetime. A managed Host never falls back to standalone directory scanning if its controller disconnects:
-
-- **Standalone mode (`APP_HOST_MODE=standalone`, default)**: discovers local apps under `appRevisionsDir` (via `<appId>/.active-revision` or a direct `<appId>/` package) and starts each app lazily on its first request.
-- **Managed mode (`APP_HOST_MODE=managed`)**: driven by a control plane (such as Release Management or Hub) over an authenticated Node IPC channel (`HostManagementService` via `AppHostSupervisor`). Its HTTP listener exposes only minimal liveness and readiness probes with no management endpoints. If a managed child exits unexpectedly, the supervisor restarts it with bounded exponential backoff and replays its last accepted deployment set.
-
-Core managed control-plane capabilities include:
-
-| Capability | Mechanism |
+| Control-plane capability | Core mechanism |
 | --- | --- |
-| **`HostScope` isolation** | Deployment sets and specs bind to a `scope` (`id`, `backend?`, `backendConfig?`, `secret?`), each maintaining its own revision; cross-scope edits fail with `APP_OWNED_BY_OTHER_SCOPE` and credentials never enter app definitions |
-| **Idempotent `operationId` and journal** | Deployments, backups, and restores run at most once per `operationId` within a scope, recording `running`, `succeeded`, `failed`, or `interrupted` under `control/operations/<scopeId>/` (30-day retention, up to 500 per scope) |
-| **Fast `restoreDeploymentSet`** | Re-registers locally installed revisions without re-downloading or extracting archives; passing `partial: true` (when `capabilities.partialRestore` is advertised) returns per-entry `rejected` details without disturbing healthy apps |
-| **Live `publishAppConfig`** | Enabled when `capabilities.configPublish` is `2`. Serialized per app, preflight-checked in `preflight/` via `config.preview()` (returning redacted `CONFIG_INVALID` issues), supporting `mode: 'live-only'` (rejects restart-requiring edits with `CONFIG_REQUIRES_RESTART`) and `mode: 'any'` (default). Keeps the newest 3 `.bak.<revision>` backups, updates `config-published.json`, and rolls back automatically on reload failure (`CONFIG_PUBLISH_FAILED` / `CONFIG_ROLLBACK_FAILED`); see [Configuration loading](configuration-loading.md) |
-| **Host-orchestrated backups** | `createBackup`, `restoreBackup`, `deleteBackup`, and `removeDeploymentKeepingBackups` execute the app's own `@nocobase/app-cli` `backup` commands (`create`, `verify`, `inspect`, `restore`). Restore verifies completeness, artifact digest, and `configSha256` before stopping the app and records `checkpoint: 'restored'` for crash-safe retries. Supports `filesOnly: true` (`--files-only`) for apps whose external databases remain in place |
+| **`HostScope` isolation** | Deployment sets and specs bind to an isolated scope; cross-scope operations are rejected outright, and pull credentials are never written to app definitions or disk |
+| **Idempotent `operationId` and journal** | Deployments, backups, and restores within a scope run at most once per `operationId`, persisting results under `control/` so status stays queryable across restarts |
+| **Incremental and partial recovery** | Rebuilds the registry from locally installed revisions on startup without re-downloading or re-extracting archives; supports partial recovery to isolate single bad entries without breaking healthy apps |
+| **Online config preflight publish** | Runs `config.preview()` in a per-app queue (supporting live-only or full publish), automatically backs up prior configs before writing, and rolls back automatically if reload fails (see [Configuration loading](configuration-loading.md) for underlying reconciliation) |
+| **Host-orchestrated backup and restore** | Invokes the app's own CLI `backup` commands, verifies archive integrity and config consistency online before restoring, and supports `--files-only` for apps with external standalone databases |
 
-## On-demand activation, lifecycle states, and memory budgeting
+## On-demand activation, memory budgeting, and graceful rotation
 
-To pack dozens of intermittently accessed apps safely onto bounded host memory, App Host governs activation, idle teardown, dormancy, and memory admission through one state machine.
+To host dozens to hundreds of low-frequency apps reliably within finite memory, App Host unifies lifecycle transitions, cold-start storm protection, and memory governance:
 
-### Four lifecycle states and cold-start behavior
+::figure app-host-lifecycle-budget | App Host on-demand four-state lifecycle and memory budget governance
 
-Every registered app moves across four lifecycle states driven by requests and the periodic eviction loop (`evictionIntervalMs`, default 60 seconds):
+### Four-state lifecycle and cold-start storm protection
 
-```text
-  [dormant] ── first request (re-expand archive) ──▶ [starting] ── ready ──▶ [running]
-      ▲                                                  ▲                       │
-      │ after dormantAfterMs (managed only)              │ first request         │ after idleStopMs
-      └───────────────── [stopped] ◀─────────────────────┴───────────────────────┘
-```
+A background eviction loop (every 60 seconds by default) drives apps across four states: `dormant` (Managed only: deletes unpacked code while keeping data volumes; static asset requests re-expand files on demand without starting the runtime), `stopped` (stops the instance while keeping unpacked code), `starting`, and `running`. In-flight HTTP requests, open WebSockets, `activation: 'eager'`, or `idleTtlMs: 0` exempt an app from idle stop.
 
-- **`running` / `starting`**: active runtime or activating. In-flight HTTP requests, open WebSocket connections, `activation: 'eager'`, and explicit `idleTtlMs: 0` exempt an app from idle stop.
-- **`stopped`**: no runtime in memory, while expanded revision files stay on disk. Controlled by `idleStopMs` (`resourcePolicy.idleTtlMs`, defaulting to the Host-wide 5 minutes) measured from last valid access.
-- **`dormant` (managed Host only)**: stops the runtime and deletes expanded revisions under `apps/revisions/<appId>/` while keeping the definition, configuration, and data volume. Driven by `dormantAfterMs` and persisted in `.lifecycle.json` across Host restarts. Static asset requests to a dormant app materialize files without starting the runtime.
+Three protections guard the cold-start window:
 
-Cold-start UX and storm prevention behave as follows:
+- **Differentiated browser vs. API waits**: browser page navigations wait `activationHoldMs` (default 1.5 seconds) before receiving an auto-refreshing 503 waiting page; API requests and WebSockets wait up to `activationWaitMs` (default 60 seconds) before returning 503 with `Retry-After`.
+- **Failure short-circuit**: after an activation fails, error responses are returned directly for 10 seconds to prevent burst retries from causing a stampede.
+- **Rejected-wake guard**: requests returning `401` or `403` do not refresh the last-active timestamp. Once an app stops for idleness, background polling carrying `Authorization` or `X-API-Key` credentials that match a prior rejection receives 503 with `Retry-After` directly instead of repeatedly waking the app. The Host stores only a bounded in-memory set of SHA-256 fingerprints and never uses it as an authentication cache.
 
-- **Differentiated cold-start waits**: while an app activates, browser page navigations (`GET`/`HEAD`, `Accept: text/html`, `Sec-Fetch-Mode: navigate`) wait `activationHoldMs` (default 1.5 s) before receiving a lightweight 503 starting page that refreshes every 2 seconds. API calls and WebSocket upgrades wait `activationWaitMs` (default 60 s) before receiving `503` with `code: 'APP_STARTING'` and `Retry-After`. Failed activations answer with an error page or `APP_START_FAILED` for 10 seconds before retrying.
-- **Rejected-wake guard**: HTTP and WebSocket responses returning `401` or `403` never refresh recent access. Once an app stops for idleness, repeated background calls carrying `Authorization` or `X-API-Key` that match a prior rejection receive `503` with `Retry-After` rather than repeatedly waking the app. The Host stores at most 1024 SHA-256 fingerprints in memory (no raw credentials, cookie-only and credential-free forms excluded, cleared on restart, never acting as an auth cache).
+### Serial memory-budget admission and two-layer capacity governance
 
-### Memory-budget admission, capacity eviction, and graceful rotation
+In-process cold starts execute **serially**, sampling live memory before loading modules and **never forcing GC**, controlled by `host.memoryBudget`:
 
-In-process cold starts execute **serially** and sample live memory before loading code, governed by `host.memoryBudget`:
-
-| Option | Default | Purpose |
+| Parameter | Default | Role |
 | --- | --- | --- |
-| `targetRatio` | `0.7` | V8 heap ceiling: requires `heapUsed + appMemoryMb <= heapLimit * targetRatio` |
-| `appMemoryMb` | `320` | Startup headroom budgeted per cold start (MiB) |
-| `reserveMb` | `0` | Extra OS/process reserve: requires `availableMemory >= appMemoryMb + reserveMb` (cgroup-aware `process.availableMemory()` plus Linux `MemAvailable`) |
-| `rssBudgetMb` | `0` | Optional separate process RSS ceiling (`rss + appMemoryMb <= rssBudgetMb` when non-zero) |
-| `startupTimeoutMs` | `120000` | Timeout per cold start (ms) |
-| `maxPendingStarts` | `32` | Limit on running plus queued cold starts |
-| `maxActiveApps` | unset | Optional manual cap on concurrent running/starting apps |
+| `targetRatio` | `0.7` | V8 heap budget ratio, requiring `heapUsed + appMemoryMb <= heapLimit * targetRatio` |
+| `appMemoryMb` | `320` | Memory headroom reserved per cold start (MiB) |
+| `reserveMb` | `0` | Extra reserve for OS and main process (combining cgroup-aware available memory and Linux `MemAvailable`) |
+| `rssBudgetMb` | `0` | Optional process RSS ceiling (checked independently when non-zero) |
+| `startupTimeoutMs` | `120000` | Timeout for a single cold start (ms) |
+| `maxPendingStarts` | `32` | Maximum combined count of running and queued cold starts |
+| `maxActiveApps` | unset | Optional cap on concurrent active apps |
 
-These checks are independent, and admission never forces GC. Managed status exposes `counters.startCapacity` (`availableMemoryBytes` and `reason`: `'maxActiveApps'`, `'memory'`, or `null`) for one additional cold start.
+When capacity is exhausted, two governance layers kick in sequentially:
 
-When capacity is reached, the Host applies two layers of recovery:
+1. **Safe idle eviction (`host.evictIdleOnCapacity`, enabled by default)**: evicts the least-recently-accessed safe idle app first (excluding recently accessed apps, apps with in-flight requests or open WebSockets, starting apps, and resident apps); if capacity is still insufficient, returns 503 `APP_CAPACITY_EXCEEDED` with `Retry-After`.
+2. **Graceful Host rotation (`prepareRotation`)**: Node.js cannot unload imported ESM / CJS module caches, so stopping apps alone cannot reclaim all memory. Once the control plane consistently observes memory refusals alongside accumulated inactive loaded revisions, it pauses new revision loads, calls `prepareRotation` to synchronously lock the ingress lease and drain in-flight responses (returning 503 with `Retry-After` to new requests), and recovers incrementally by scope after restart, guarded by rate limits to prevent oscillation.
 
-1. **Safe idle eviction (`host.evictIdleOnCapacity`, default `true`)**: attempts to stop the least-recently-accessed safe idle app (excluding apps accessed within the last minute, apps with active requests or open WebSockets, starting apps, and resident apps). If none is safe or capacity remains insufficient, activation fails with `503 APP_CAPACITY_EXCEEDED` and `Retry-After`. Managed Hosts support live updates via `setCapacityPolicy({ evictIdleOnCapacity })`, persisted in `controlDir`.
-2. **Graceful Host rotation (`prepareRotation`)**: because Node.js cannot unload imported ESM/CJS modules when an in-process app stops, module memory accumulates across churn. Status counters (`activations`, `idleStops`, `dormancies`, `materializations`, `startupTimeouts`, and inactive loaded revision count) let a controller detect sustained pressure (3 samples at least 10 seconds apart showing both a memory refusal and an inactive loaded revision), pause new revision loads, and call `prepareRotation`. The listener leases ingress synchronously before any `await`, drains active responses up to `drainTimeoutMs` (such as 30 s) while rejecting new ingress with `503` and `Retry-After`, and after restart recovers apps via scoped partial restore with `rotationRecovery: true` (rate-limited to at most 2 rotations per hour, at least 15 minutes apart).
+## Docker container activation backend
 
-## Docker activation backend
+`@nocobase/app-host-docker` swaps the activation backend to isolated Docker containers while reusing App Host's full state machine, on-demand start/stop, dormancy, and backup orchestration:
 
-`@nocobase/app-host-docker` provides an `external-service` activation backend (`docker`) that runs each app in its own container while preserving App Host's unified deployment, on-demand start, idle stop, dormancy, and backup lifecycle.
+- **Least-privilege and credential isolation**: because the Docker backend holds local Docker Engine credentials, **sharing the same Host process with untrusted in-process apps is forbidden by default** — run it as a dedicated `app-host-docker` process in production. App containers never mount the Docker socket, drop all Linux Capabilities, run with `no-new-privileges`, and receive only required environment variables; registry pull credentials are never written to disk or app definitions.
+- **Dual-topology reachability and `start-first` zero-gap deployment**: when the Host runs on the host OS, containers bind only to `127.0.0.1` on ephemeral ports; when the Host runs inside a container on the same Engine, it automatically joins the shared `nb-apps` network to reach container port `13000` directly. Deployments pull CI-prebuilt images strictly by platform digest (never building on the host), launch the new container beside the old one, verify `<basePath>/api/healthz` and reachability, switch traffic atomically, and then drain and remove the old container (retaining up to 3 historical images per app).
+- **Unified ingress, restart adoption, and one-off backups**: the Host itself acts as the streaming HTTP and WebSocket reverse proxy for both path-based and subdomain routing. On exit, the Host performs `detach` so containers keep serving continuously, and the next Host adopts healthy containers directly by deterministic naming. Backups, restores, and deletions run in one-off containers using the matching release image and are removed on exit (backup deletion runs with networking disabled and only the dedicated backup volume mounted).
 
-### Credential isolation, container networking, and start-first switching
+## Enterprise remote node daemon (App Daemon)
 
-Because this backend holds Docker Engine credentials, it **never shares a Host process with untrusted in-process app code** (`createAppHost` rejects that combination unless `trustedApps` explicitly trusts every in-process app). Production deployments run it in its own process via `app-host-docker` (`@nocobase/app-host-docker/cli`).
+> [!NOTE] Enterprise extension
+> `@nocobase/app-daemon` is the cross-node hosting component for Enterprise multi-app and multi-tenant platforms. It runs on remote Linux or macOS servers (requiring Node.js 24+), supervises a managed in-process App Host on each server, and lets the Main application orchestrate child apps and tenant instances across machines.
 
-The backend enforces strict container defaults and isolation:
+Its core architectural guarantees cover four areas:
 
-- **Built-in conventions**: `nb-` container name prefix, shared `nb-apps` network, container port `13000`, persistent storage mounted at `/app/storage`, deployment config copied to `/app/config.yml`, 3 unused release images retained per app, and a 30-second stop/drain timeout.
-- **Security hardening**: app containers never mount the Docker socket, drop all Linux capabilities, run with `no-new-privileges`, and receive only `NODE_ENV` and required `APP_*` variables. Scope pull credentials (`HostScope.secret.registryAuth`) are bound per scope and never enter definitions or files on disk.
-- **Container reachability**: when the Host runs directly on the Docker host, containers publish only on `127.0.0.1` with ephemeral ports; when the Host itself runs in a container on the same Engine, it joins `nb-apps` and dials container addresses directly.
-- **Start-first zero-gap switching (`replacement: 'start-first'`)**:
-  1. Pull the prebuilt platform image by digest (`HostDeploymentSpec.images`, tagged `nb-<app>:d-<12-hex>`); the backend never builds images on the Host.
-  2. Create a new container beside the running one and copy the configuration file in before every start.
-  3. Wait for the Docker health check on `<basePath>/api/healthz` (up to 180 s, polled at `pollIntervalMs: 1000`) and verify Host reachability (`reachTimeoutMs: 15000`).
-  4. Switch registry traffic atomically to the new container, then drain and remove the previous container.
-
-### Host as unified ingress, container adoption, and one-off backups
-
-No separate router container is required: the Docker Host itself acts as the streaming HTTP and WebSocket ingress proxy:
-
-- **Unified on-demand lifecycle**: path addresses (`/<appId>/...`) and subdomain addresses (`hostname`) both proxy through the Host, preserving lazy start, idle stop (container stopped and retained for fast restart), and dormancy (container removed while storage volume and images remain).
-- **Adoption across Host restarts**: on Host shutdown, containers remain running (`detach` with `unless-stopped`), and the next Host adopts healthy running containers (`inspect`) by deterministic naming without restarting them.
-- **One-off container backups**: `createBackup`, `restoreBackup`, and `deleteBackup` run `node dist/cli/index.js backup ...` inside a one-off container of the app's release image mounting `/app/storage` and a dedicated `nb-<app>-backups` volume at `/app/backups`, removing the container on exit. Backup deletion runs with only the backups volume mounted and no network access.
-
-## Enterprise remote node daemon
-
-For multi-node Enterprise deployments, `@nocobase/app-daemon` manages one managed in-process App Host per remote Linux or macOS server (Node.js 24+), letting Main orchestrate child apps and tenant instances across machines.
-
-### Node management, exclusive volume locking, and metrics reporting
-
-App Daemon keeps its state under `~/.nocobase-daemon` (overridable via `NOCOBASE_DAEMON_HOME`):
-
-- **One-time enrollment and address separation**: the installer generated by Main verifies the archive SHA-256, writes `config.yml`, and enrolls using a one-time token (never persisted to disk) to obtain a 12-character Nano ID. Local listener settings (`node.appHost.listen` / `port`) stay separate from `node.addresses.internal` and `node.addresses.public`, and management traffic flows over authenticated HTTPS/WSS via `@nocobase/app-daemon-protocol`.
-- **Exclusive volume lock**: the Host child holds an exclusive lock on its volume until exit. After a crash, the next child waits up to 30 seconds for the lock (and up to 45 seconds for the operation log) before failing with `HOST_START_FAILED`, preventing concurrent processes from corrupting storage.
-- **Live telemetry, storage, and backups**:
-  - **Machine resource reporting**: reports `cpuPercent`, cgroup-aware `memory.totalBytes` / `availableBytes`, `loadAverage`, and `disk` usage for `node.appHost.directory` every minute over the management WebSocket.
-  - **Instance storage reporting**: scans logical regular-file byte sizes under `volumes/<instanceId>/storage` (skipping symlinks) on connect and every 5 minutes, covering local databases, uploads, and logs.
-  - **Instance backups and capacity policy**: probes database client tools (`pg_dump`/`pg_restore`/`psql`, `mysqldump`/`mysql`, `mariadb-dump`/`mariadb`) on PATH at connect time and transfers archives using Main's origin plus short-lived grants. Authorized callers can also update `evictIdleOnCapacity` live via `PUT /api/deployment/nodes/{id}/capacityPolicy`.
-
-### Controlled automatic Host recycling and scheduled updates
-
-To keep long-lived remote nodes healthy without operator toil, App Daemon adds two controlled maintenance workflows:
-
-- **Controlled automatic Host recycling**: opt-in per node (off by default) and negotiated via the `x-nocobase-daemon-recycle: 1` header on the authenticated WebSocket upgrade. Private commands (`setRecyclePolicy`, `recycleHost`, `recoverHost`, `confirmRecovery`) bind tightly to node ID, Host generation, policy revision, and a monotonic sequence. The Daemon refuses rotation while writes or unconfirmed deployment results are outstanding; once accepted on disk, it completes draining and replacement even during a management outage, while management-only disconnects never interrupt serving tenants.
-- **Scheduled automatic updates (`nocobase-daemon update`)**: checks Main on each connection. By default (`update.auto: cron`), updates run from 02:00 in the node's time zone with a stable 0–59 minute per-node jitter (also supporting `auto: off` and `auto: immediate`). The previous release is kept on disk; if the updated Host fails to start, the Daemon rolls back automatically and skips that faulty release until a newer release or manual `nocobase-daemon update` runs.
+- **One-time token enrollment and three-address separation**: the installer verifies the archive and enrolls the node using a one-time token (never written to disk). Configuration cleanly separates the local Host listen address, the internal control address reachable by Main, and the public user-facing address, with management traffic traveling over an authenticated HTTPS / WSS channel.
+- **Exclusive volume lock preventing split-brain on restart**: the managed Host child holds an exclusive lock on the storage volume for its entire lifetime. After a Daemon crash and restart, it waits for the lock and operation journal to clear — refusing to start on timeout so two processes can never corrupt the same data directory concurrently.
+- **Resource, storage, and backup coordination**: periodically reports host CPU, cgroup-aware memory, disk, and per-instance storage usage to Main, automatically detects local database client tools (PostgreSQL, MySQL, MariaDB), and supports remote backup archive transfers as well as live updates to node capacity eviction policies.
+- **Controlled rotation and safe automatic updates**: supports control-plane orchestrated Host rotation when no write operations are in flight, and **brief disconnects of the management channel alone never interrupt existing tenant traffic**; supports scheduled automatic version updates with random jitter while retaining the previous version, automatically rolling back to the prior release and skipping the faulty version if the new Host fails to start.
 
 ## Related documentation
 
-- Startup sequence and lifecycle hooks across runtimes: [Startup lifecycle](startup-lifecycle.md)
-- Five-layer configuration model, `config.preview()`, and live reload: [Configuration loading](configuration-loading.md)
-- Release builds, environment variables, and standalone/container deployment: [Deployment](../app/deployment.md)
-- Core packages and commercial plugin inventory: [Packages and plugins](../reference/packages-and-plugins.md)
-- Multi-app platform architecture and runtime modes: [Multi-app architecture](../../manual/platform/multi-app.md)
-- Enterprise multi-tenant isolation and remote node scheduling: [Multi-tenant overview](../../manual/platform/multi-tenant/overview.md)
+- Internal application startup stages and scope disposal order: [Startup lifecycle](startup-lifecycle.md)
+- Five-layer configuration merging, `config.preview()`, and live reload: [Configuration loading](configuration-loading.md)
+- Single-node production contract, environment variables, and cluster deployment: [Deployment](../app/deployment.md)
+- Core packages and commercial plugin inventory: [Core packages and plugins](../reference/packages-and-plugins.md)
+- Enterprise multi-app platform guide: [Multi-app](../../manual/platform/multi-app.md)
+- Enterprise multi-tenant isolation and remote node operations: [Multi-tenant overview](../../manual/platform/multi-tenant/overview.md)

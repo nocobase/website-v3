@@ -41,7 +41,7 @@ The built-in health endpoint `GET <APP_BASE_PATH>/api/healthz` follows a fixed c
 
 When serving the SPA HTML, `runtime-html.ts` rewrites `./` relative asset paths to `publicBasePath` and injects live `client.app` branding (`title`, `favicon`, `og:image` resolved with `APP_PUBLIC_ORIGIN`), `<html lang>`, and `<script id="nocobase-runtime-config">`.
 
-Common production environment variables (see [Configuration](configuration.md) for the full layering model):
+Common production environment variables (see [Server configuration](server/configuration.md) for the full layering model):
 
 | Variable | Default & role |
 | --- | --- |

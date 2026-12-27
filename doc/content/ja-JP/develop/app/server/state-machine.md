@@ -1,91 +1,72 @@
 ---
 title: ステートマシン
-metaDescription: "NocoBase 3 で @nocobase/lifecycle と Pro 版 @nocobase/app-plugin-lifecycle-coordination を使い、業務レコードのステートマシン・トランザクションフック・非同期副作用・タイマートリガー・バージョンとパラメータースナップショット・管理者による進行中操作・マルチフロー調停を実装します。"
+metaDescription: "NocoBase 3 サーバーで @nocobase/lifecycle と Pro 版マルチフロー調停を段階的に習得するガイドです。3 ステップでの最小ステートマシン構築から、非同期副作用とタイマートリガーの追加、バージョン管理とパラメータースナップショット、管理者による進行中操作、仮想クロックを用いた単体テストまで解説します。"
 ---
 
-`@nocobase/lifecycle` は、複数リクエストにまたがり人の操作・外部コールバック・時間条件で進行する長期業務プロセス（注文決済と出荷、経費精算、サポートチケットなど）をコードファーストで定義するレコードステートマシンエンジンです。待機中は業務テーブルの状態列を永続化するだけでよく、常駐タスクを占有しません。
+業務レコードが複数のリクエストにまたがり、人の操作、外部コールバック、タイムアウト条件の組み合わせで進行する場合（注文の決済と履行、経費精算、サポートチケットの処理など）は、NocoBase 3 のコードファーストなステートマシンエンジン `@nocobase/lifecycle` を使用できます。待機中は業務テーブルの状態フィールドを永続化するだけでよく、常駐タスクを占有しません。
 
-## 位置づけと主要概念
+> [!TIP]
+> 業務管理者向けのビジュアルなフォーム承認、合議、承認者追加が必要な場合は承認プラグイン（`@nocobase/app-plugin-approvals`、[概要](../../../manual/foundation/approvals/overview.md) を参照）を使用してください。管理画面でフロー図や進行中レコードを確認する手順は [レコードライフサイクル](../../../manual/foundation/lifecycles.md) を参照してください。
 
-- **人手承認ワークフローとの違い**：`@nocobase/lifecycle` はコードでルールを定義し業務テーブルの状態を直接駆動するドメインステートマシン向けです。フォーム起点のビジュアル承認設計・合議・承認者追加が必要な場合は承認プラグイン（`@nocobase/app-plugin-approvals` および Pro 版 `approvals-pro`。[承認の概要](../../../manual/foundation/approvals/overview.md) を参照。旧 `@nocobase/app-plugin-approval` は非推奨）を使用します。
-- **パッケージ構成とエントリーポイント**：`@nocobase/lifecycle` は既定のコア `ServiceToken` を持たず、アプリやプラグイン側で 4 つのサブエントリーを組み合わせて構成します。
-  - `@nocobase/lifecycle`：定義、ランタイム、リポジトリ向けストアアダプター、エラーマッピング、パラメーターストア。
-  - `@nocobase/lifecycle/jobs`：`createLifecycleJobs`。非同期副作用と定期巡回を [バックグラウンドジョブ](jobs.md) に統合。
-  - `@nocobase/lifecycle/react`：`createLifecycleClient`、`useLifecycle`、`createLifecycleHook`。
-  - `@nocobase/lifecycle/testing`：`createLifecycleTestKit`、`MemoryLifecycleStore`、`InProcessDispatcher`。
-- **プラグイン依存の制約**：プラグインから利用する場合は必ず `@nocobase/lifecycle` を **`peerDependencies`** に宣言してください。プロセス内でクラス定義が単一化され、`instanceof LifecycleError` や `instanceof EffectFailure` がプラグイン境界をまたいで正しく動作します。
+`@nocobase/lifecycle` はコアの `ServiceToken` を内蔵しておらず、アプリまたはプラグイン側で必要に応じて組み立てます。次の 4 つのサブエントリーを提供します。
 
-## 状態、遷移、フックの宣言
+- `@nocobase/lifecycle`：ステートマシン定義、ランタイム、`@nocobase/db` ストレージアダプター、標準エラーマッピング、パラメーターストア
+- `@nocobase/lifecycle/jobs`：`createLifecycleJobs`。非同期副作用と定期巡回を [バックグラウンドジョブ](jobs.md) へ接続
+- `@nocobase/lifecycle/react`：`createLifecycleClient`、`useLifecycle`、`createLifecycleHook`
+- `@nocobase/lifecycle/testing`：`createLifecycleTestKit`、`MemoryLifecycleStore`、`InProcessDispatcher`
 
-### 状態グラフ、条件ガード、複数分岐
+プラグインを開発する際は、複数パッケージ間でクラス定義が二重読み込みされて `instanceof LifecycleError` や `instanceof EffectFailure` が機能しなくなるのを防ぐため、必ず `@nocobase/lifecycle` を `peerDependencies` に宣言してください。
 
-`defineLifecycle()` で対象コレクション・状態・遷移・ガードを宣言します。定義の読み込み時点で静的グラフ検証が即座に実行されます。
+## クイックスタート：3 ステップで最初のステートマシンを動かす
 
-- 識別子（ライフサイクル名・状態名・遷移名）は `/^[A-Za-z][A-Za-z0-9_.:-]*$/` に一致する必要があります。
-- すべての状態は `initial`（または `initialStates`）から到達可能でなければなりません。`final: true` の終了状態には出ていく遷移や `onLeaveState` を定義できず、非終了状態には少なくとも 1 つの出力遷移が必要です。
-- `to` に複数の遷移先配列を指定した場合は、遷移先を決定する `route()` 関数が必須です。
-- **必須ルール**：同一定義に `parameterConfiguration` と `triggers` を両方宣言する場合、**`dueAtField` の指定が必須** です。省略すると読み込み時に `INVALID_DEFINITION` が送出されます。
+まずは最小の同期注文フローで一通りのループを動かします。**ステートマシンの宣言 → データベースとランタイムの接続 → API での作成と遷移の実行**の順に進めます。
 
-`guard` は `boolean`、拒否理由文字列、または構造化された `GuardVerdict`（`{ code, message, kind: 'permission' | 'precondition' }`）を返せます。別プラグインから `runtime.addGuard(lifecycle, transitions, guard)` で横断ガードを追加することもできます。
+### ステップ 1：最小のステートマシンを宣言する（`defineLifecycle`）
+
+`defineLifecycle()` で業務テーブル、状態配列、遷移ルールを宣言します。定義の読み込み時にフレームワークが静的グラフ検証を即座に実行します（すべての状態が `initial` から到達可能であること、`final: true` の終了状態に出力遷移がないこと、非終了状態に少なくとも 1 つの出力遷移があること、識別子が `/^[A-Za-z][A-Za-z0-9_.:-]*$/` に一致すること）。
 
 ```ts
+// server/lifecycles/order.ts
 import {
   defineLifecycle,
-  describeLifecycle,
-  toMermaid,
+  type LifecycleRecord,
   type LifecycleTypes,
 } from '@nocobase/lifecycle';
 
-export interface OrderRecord {
+export interface OrderRecord extends LifecycleRecord {
   id: string;
-  status: 'pending' | 'paying' | 'paid' | 'cancelled' | 'shipped';
+  status: 'pending' | 'paid' | 'shipped' | 'cancelled';
   statusChangedAt: string;
   lifecycleVersion: number;
-  lifecycleDefinition: string | null;
-  paymentDueAt: string | null;
   amountCents: number;
-  paidAmountCents?: number;
   cancelReason?: string;
+  cancelledBy?: string;
 }
 
 export interface OrderLifecycleTypes extends LifecycleTypes {
   state: OrderRecord['status'];
   record: OrderRecord;
-  services: {
-    paymentGateway: {
-      createCharge(orderId: string, amountCents: number): Promise<{ chargeId: string }>;
-    };
-  };
-  parameters: {
-    paymentTimeoutMinutes: number;
-    autoCancelMinAmountCents: number;
-  };
 }
 
-export const orderPaymentV1 = defineLifecycle<OrderLifecycleTypes>({
-  name: 'order_payment_v1',
+export const orderLifecycleV1 = defineLifecycle<OrderLifecycleTypes>({
+  name: 'order_v1',
+  key: 'order',
+  version: 1,
   collection: 'orders',
   initial: 'pending',
   stateField: 'status',
   changedAtField: 'statusChangedAt',
   versionField: 'lifecycleVersion',
-  definitionField: 'lifecycleDefinition',
-  dueAtField: 'paymentDueAt',
-  parameters: {
-    paymentTimeoutMinutes: 30,
-    autoCancelMinAmountCents: 0,
-  },
-  states: {
-    pending: { label: '支払い待ち' },
-    paying: { label: '決済処理中', onEnter: ['createPaymentCharge'] },
-    paid: { label: '支払い済み' },
-    shipped: { label: '出荷済み', final: true },
-    cancelled: { label: 'キャンセル済み', final: true },
-  },
+  states: [
+    { name: 'pending', title: '支払い待ち' },
+    { name: 'paid', title: '支払い済み' },
+    { name: 'shipped', title: '出荷済み', final: true },
+    { name: 'cancelled', title: 'キャンセル済み', final: true },
+  ],
   transitions: {
-    startPayment: {
+    pay: {
       from: 'pending',
-      to: 'paying',
+      to: 'paid',
       guard: ({ record }) =>
         record.amountCents > 0
           ? true
@@ -95,113 +76,169 @@ export const orderPaymentV1 = defineLifecycle<OrderLifecycleTypes>({
               kind: 'precondition',
             },
     },
-    confirmPayment: {
-      from: 'paying',
-      to: ['paid', 'cancelled'],
-      manual: false,
-      accept: { paidAmountCents: { type: 'number', required: true } },
-      route: ({ record, input }) =>
-        Number(input.paidAmountCents) >= record.amountCents ? 'paid' : 'cancelled',
-      set: ({ input }) => ({ paidAmountCents: Number(input.paidAmountCents) }),
-    },
-    ship: {
-      from: 'paid',
-      to: 'shipped',
-    },
+    ship: { from: 'paid', to: 'shipped' },
     cancel: {
-      from: ['pending', 'paying'],
+      from: ['pending', 'paid'],
       to: 'cancelled',
-      accept: { cancelReason: { type: 'string', maxLength: 200 } },
-      set: ({ input }) => ({
-        cancelReason: typeof input.cancelReason === 'string' ? input.cancelReason : undefined,
-      }),
+      accept: ['cancelReason'], // input からレコードへ直接コピーを許可するフィールド名の配列
+      validate: (input) =>
+        typeof input.cancelReason === 'string' && input.cancelReason.length > 200
+          ? [{ field: 'cancelReason', message: 'キャンセル理由は 200 文字以内で入力してください' }]
+          : null,
+      set: ({ actor }) => ({ cancelledBy: actor.id }), // サーバー側で導出するフィールドを書き込み
     },
   },
 });
-
-// UI 図表やドキュメント向けに記述ビューや Mermaid 記法を出力
-const mermaidSource = toMermaid(describeLifecycle(orderPaymentV1));
 ```
 
-### トランザクション内の状態フックと遷移フック
+- **`accept`、`validate`、`set` の役割分担**：`accept` には `input` から直接コピーを許可するフィールド名文字列の配列のみを記述します。入力検証は `validate(input)` に記述し、サーバー側で導出するフィールドは `set()` に記述します（`accept` と同名フィールドがある場合は `set` が優先されます）。これら 3 つおよび `create` 時の初期値はいずれも、ライフサイクル固有フィールド（`stateField`、`changedAtField`、`versionField`、`definitionField`、`dueAtField` など）を書き換えられません。
+- フロー図を出力したい場合は、`toMermaid(describeLifecycle(orderLifecycleV1))` を呼び出します。
 
-状態フックと遷移フックはすべて遷移トランザクション内で同期実行され、いずれかが例外を投げると遷移全体がロールバックされます。実行順は次のとおりです。
+### ステップ 2：データベースを接続してランタイムを登録する
 
-1. `onLeaveState`（遷移元状態のフック、次にライフサイクル共通フック）。
-2. `onEnterState`（遷移先状態のフック、次にライフサイクル共通フック。コンテキスト経由で `afterEntry()` を登録可能）。
-3. `onTransition`（当該遷移のフック）。
-4. 遷移先状態の `onEnter` 副作用実行レコードをキュー登録。
-5. 手順 2 で登録されたすべての `afterEntry()` コールバックを実行。
+`@nocobase/lifecycle` にはデータベースマイグレーションファイルが同梱されていません。アプリ側のマイグレーションで業務テーブルに `stateField`、`changedAtField`、`versionField`（および必要に応じて `definitionField`、`dueAtField`）を用意し、補助テーブルを作成します。
 
-### 入力検証、フィールド制約、組み込み検証ルール
+- `LIFECYCLE_COLLECTIONS` でエクスポートされる 2 つのコアテーブル：`lifecycleTransitions`（遷移履歴）と `lifecycleEffectRuns`（非同期副作用の実行記録）
+- 作成の冪等性に `runtime.create(..., { requestId })` を使う場合は、`lifecycleCreationRequests` テーブルも追加作成します（`new LifecycleRuntime({ creationRequestsCollection })` でカスタムテーブル名を指定可能）
 
-- `accept` で許可する入力フィールドと基本制約を宣言し、`validate` で複数項目にまたがる業務検証を記述します（`InputProblem[]` を返すと `INVALID_INPUT` で拒否）。
-- `set` で遷移と同時に業務テーブルへ書き込む列を計算します。
-- **ライフサイクル所有列の保護**：`accept`・`set`・`create` 初期値・管理者 `management.set` のいずれからも、ライフサイクル所有列（`stateField`・`changedAtField`・`versionField`・`definitionField`・`dueAtField`・管理状態列）は書き換えできません。
-
-## データ永続化とアプリ組み込み
-
-### 必須テーブル、インデックス、ストアアダプター
-
-`@nocobase/lifecycle` は純粋なライブラリであり **DB マイグレーションを同梱しません**。ホストアプリまたはプラグイン側で業務テーブルの列と補助テーブル（名前定数は `LIFECYCLE_COLLECTIONS` と `LIFECYCLE_PARAMETER_COLLECTIONS` で提供）を作成します。
-
-| テーブル / コレクション | 必須列とインデックス |
-| --- | --- |
-| 業務テーブル（例：`orders`） | `stateField`（既定 `status`）、`changedAtField`（`datetimeTz`）、`versionField`（整数、既定 `0`）。必要に応じて `definitionField`（null 可文字列）、`dueAtField`（null 可 `datetimeTz`、複合インデックス `(stateField, dueAtField)`）、管理 JSON 列と `<field>Revision` 整数列 |
-| `lifecycleTransitions` | 非 null の `requestKey`（`requestId ?? '$v:' + version`）、一意インデックス `(lifecycle, recordId, version)`（`management` 有効時は `(lifecycle, recordId, version, journalRevision)` とし、`management` JSON と `journalRevision` 既定 `0` を追加）、一意インデックス `(lifecycle, recordId, requestKey)` |
-| `lifecycleEffectRuns` | `status`（`queued`・`running`・`succeeded`・`failed`・`dead`・`cancelled`）、`stayBound`、`continuation`、インデックス付き `continuationDueAt` および `continuationAbandonedAt` |
-| `lifecycleCreationRequests` | `runtime.create(..., { requestId })` で冪等作成を使う場合に必須（テーブル名は `creationRequestsCollection` で変更可） |
-| パラメーターテーブル（6 種） | `StoredLifecycleParameters` 使用時に `LIFECYCLE_PARAMETER_COLLECTIONS` の 6 テーブルを作成 |
-
-`@nocobase/db` へは `createRepositoryLifecycleStore(database, { connection?, collections? })` で接続し、単体テストでは `MemoryLifecycleStore` を使用します。
-
-### ランタイム登録、サービス注入、権限マッピング
-
-サービスプロバイダーやプラグイン内で `LifecycleRuntime` を組み立て、定義を登録します。
+`ServiceProvider` 内で `LifecycleRuntime` を組み立ててコンテナに登録します。
 
 ```ts
+// server/providers/order-lifecycle.ts
+import type { Application } from '@nocobase/app-server/application';
+import { databaseManagerToken } from '@nocobase/db';
 import {
   LifecycleRuntime,
   createRepositoryLifecycleStore,
-  lifecycleErrorFields,
 } from '@nocobase/lifecycle';
+import { ServiceProvider, createServiceToken } from '@nocobase/service-provider';
+import { orderLifecycleV1 } from '../lifecycles/order.js';
 
-const store = createRepositoryLifecycleStore(database);
-const runtime = new LifecycleRuntime({ store, dispatcher });
+export const orderLifecycleRuntimeToken = createServiceToken<LifecycleRuntime>(
+  'app/order-lifecycle-runtime',
+);
 
-runtime.register(orderPaymentV1, {
-  // SQLite のデッドロックを防ぐため、必ずトランザクションハンドルを受けるファクトリーで注入
-  services: (txHandle) => ({
-    paymentGateway: createPaymentGateway(txHandle),
-  }),
-});
+export default class OrderLifecycleProvider extends ServiceProvider<Application> {
+  readonly name = 'app/order-lifecycle';
+
+  override boot(): void {
+    const database = this.app.container.resolve(databaseManagerToken);
+    const store = createRepositoryLifecycleStore(database);
+    const runtime = new LifecycleRuntime({ store });
+
+    runtime.register(orderLifecycleV1);
+    this.app.container.instance(orderLifecycleRuntimeToken, runtime);
+  }
+}
 ```
 
-組み込み時は次の 3 点に注意してください。
+- **SQLite デッドロックに関する注意**：ガードやトランザクションフックから `services` 経由でデータベースを参照する場合、登録時に必ずファクトリー関数 `services: (txHandle) => ({ ... })` を渡して現在のトランザクション接続を再利用してください。SQLite トランザクション内で外側の `database` 接続を直接呼び出すとデッドロックが発生します。
 
-1. **SQLite デッドロックの罠**：`services` は必ず **ファクトリー関数 `(transactionHandle) => ...`** として登録し、ガードやフック内の DB アクセスがすべて同じトランザクション接続を経由するようにしてください。トランザクション内で外側の `database` を直接叩くと SQLite でデッドロックします。
-2. **エラーコードと HTTP ステータスの変換**：ルート側のエラーハンドラーで `lifecycleErrorFields(error)` を呼び出します。`GUARD_REJECTED` は既定で `PERMISSION_DENIED`（`403`）となり、すべてのブロッカーが `kind: 'precondition'` の場合のみ `FAILED_PRECONDITION`（`400`）にマップされます。
-3. **冪等 `requestId` の規則**：呼び出し側 `requestId` は `'$'` で始められません（内部バージョンキー用）。同一 `requestId` を異なる内容で再利用すると、`fire()` と `create()` では `REQUEST_REUSED`（`400`）、`management.manage()` では `CONFLICT`（`409`）が送出されます。
+### ステップ 3：API でレコードを作成して遷移を進める
 
-## 非同期副作用とタイマートリガー
-
-### Effect の定義、リース、EffectFailure
-
-外部決済 API 呼び出しや重い処理は `defineEffect()` で定義して状態の `onEnter` に割り当てます。副作用はコミット後に非同期実行されるため、遷移レスポンスをブロックしません。
+業務ルートやサービスから `runtime.create()` と `runtime.fire()` を呼び出し、`lifecycleErrorFields(error)` を組み合わせて業務上の拒否を標準の `ApiError` へ変換します（[ルート](routes.md) を参照）。
 
 ```ts
-import { defineEffect, EffectFailure } from '@nocobase/lifecycle';
+import { ApiError } from '@nocobase/app-server/router';
+import {
+  LifecycleError,
+  lifecycleErrorFields,
+  type LifecycleRuntime,
+} from '@nocobase/lifecycle';
 
-const createPaymentCharge = defineEffect<OrderLifecycleTypes>({
+export async function createAndPayOrder(
+  runtime: LifecycleRuntime,
+  userId: string,
+  createKey: string,
+  payKey: string,
+) {
+  try {
+    // 1. レコードを作成して初期状態へ遷移（requestId 指定で作成を冪等化）
+    const { record } = await runtime.create(
+      'order_v1',
+      { amountCents: 19_900 },
+      { actor: { id: userId }, requestId: createKey },
+    );
+
+    // 2. 遷移を実行（manual: true の場合、manual: false のシステム専用遷移は拒否される）
+    const moved = await runtime.fire('order_v1', record.id, 'pay', {
+      actor: { id: userId },
+      manual: true,
+      requestId: payKey,
+    });
+    return moved.record;
+  } catch (error) {
+    if (error instanceof LifecycleError) {
+      // サーバー自身の不具合（定義不備や set の禁止列書き込み等）は undefined を返すため、そのまま再スローして 500 に委ねる
+      const fields = lifecycleErrorFields(error);
+      if (fields) {
+        throw new ApiError({ ...fields, domain: 'orders' });
+      }
+    }
+    throw error;
+  }
+}
+```
+
+- **エラーコードのマッピング**：`GUARD_REJECTED` は既定で `PERMISSION_DENIED`（`403`）へマップされます。すべてのブロック要因の `kind` が `'precondition'` である場合のみ、`FAILED_PRECONDITION`（`400`）へマップされます。
+- **冪等 `requestId` の制約**：`'$'` で始まる値は指定できません（内部のバージョンキー用に予約されています）。同じ `requestId` を異なるペイロードで再送すると、`create()` / `fire()` は `REQUEST_REUSED`（`400`）を、`management.manage()` は `CONFLICT`（`409`）を送出します。
+
+## 必要に応じてコア機能を追加する
+
+### 複数分岐、横断ガード、トランザクションフック
+
+- **複数分岐とシステム遷移**：`to` に遷移先状態の配列を指定した場合（例：`to: ['paid', 'cancelled']`）、動的に遷移先を選ぶ `route({ record, input })` を必ず定義します。サーバー処理や副作用コールバックからのみ進める遷移には `manual: false` を付け、手動での直接実行を防ぎます。他プラグインは実行時に `runtime.addGuard(lifecycle, transitions, guard)` で横断ガードを追加できます。
+- **トランザクション内フックの実行順序**：同一トランザクション内で関連テーブルを更新したい場合は状態フックまたは遷移フックを使用します（いずれかのフックが例外を投げると遷移全体がロールバックされます。トランザクションフック内で外部ネットワーク通信は行わないでください）。
+  1. `onLeaveState`（遷移元状態自身のフック、次にライフサイクル全体のフック）
+  2. `onEnterState`（遷移先状態自身のフック、次にライフサイクル全体のフック。`afterEntry()` を登録可能）
+  3. `onTransition`（当該遷移のフック）
+  4. 遷移先状態の `onEnter` に宣言された非同期副作用レコードを書き込み
+  5. ステップ 2 で登録された `afterEntry()` コールバックを実行
+
+### 非同期副作用、タイマートリガー、バックグラウンドスケジューリング
+
+外部決済ゲートウェイ呼び出しやメール送信には `defineEffect()` で非同期副作用を宣言し、`defineLifecycle` トップレベルの `onEnter`（または遷移レベルの `effects`）に紐付けます。タイムアウトによる自動進行はトップレベルの `triggers` **オブジェクトマップ**で宣言します。
+
+```ts
+// server/lifecycles/order-payment.ts
+import {
+  EffectFailure,
+  defineEffect,
+  defineLifecycle,
+  type LifecycleRecord,
+  type LifecycleTypes,
+} from '@nocobase/lifecycle';
+
+export interface OrderPaymentRecord extends LifecycleRecord {
+  id: string;
+  status: 'pending' | 'paying' | 'paid' | 'shipped' | 'cancelled';
+  statusChangedAt: string;
+  lifecycleVersion: number;
+  amountCents: number;
+  paidAmountCents?: number;
+}
+
+export interface OrderPaymentTypes extends LifecycleTypes {
+  state: OrderPaymentRecord['status'];
+  record: OrderPaymentRecord;
+  services: {
+    paymentGateway: {
+      createCharge(orderId: string, amountCents: number): Promise<{ chargeId: string }>;
+    };
+  };
+  parameters: { paymentTimeoutMinutes: number };
+}
+
+export const createPaymentCharge = defineEffect<OrderPaymentTypes>({
   name: 'createPaymentCharge',
-  leaseMs: 300_000, // 既定リース 5 分
-  retry: { attempts: 3, delayMs: 2_000, factor: 2 },
+  timeoutMs: 30_000, // 1 回の試行タイムアウト。並行リース leaseMs は LifecycleRuntimeOptions で設定（既定 5 分）
+  retry: { attempts: 3, backoffMs: 2_000, factor: 2 },
   onSuccess: 'confirmPayment',
   onFailure: 'cancel',
   async run({ record, services }) {
     if (record.amountCents > 50_000_000) {
-      // EffectFailure は既定 retry: false。即座にリトライを止め onFailure を実行
-      throw new EffectFailure('AMOUNT_LIMIT_EXCEEDED', '1 回の決済上限を超えています');
+      // EffectFailure は既定 retry: false のため、即座にリトライを終了して onFailure へ遷移
+      throw new EffectFailure('AMOUNT_LIMIT_EXCEEDED', '1 回の決済上限額を超えています');
     }
     const charge = await services.paymentGateway.createCharge(
       record.id,
@@ -210,77 +247,122 @@ const createPaymentCharge = defineEffect<OrderLifecycleTypes>({
     return { paidAmountCents: record.amountCents, chargeId: charge.chargeId };
   },
 });
-```
 
-- **通常の `Error` と `EffectFailure` の違い**：通常の `Error` は `retry` ポリシーに従って指数バックオフ再試行されます。一方 `EffectFailure(code, message, { details?, retry? })` は **既定で `retry: false`** であり、業務上の確定拒否を即座に `onFailure` へ流します（一時障害として再試行したい場合のみ `{ retry: true }` を明示します）。
-- **リース回収**：1 回の実行は既定で `300,000` ms（5 分）のリースを保持します。実行中にワーカーが異常終了しても、リース期限切れ後に `reclaim()` が自動回収して再投入します。
-
-### 保留継続遷移の補償と履歴クリーンアップ
-
-外部処理が成功または確定失敗した直後、ランタイムは `onSuccess` または `onFailure` の継続遷移を発火します。この DB コミットが一時的なロック競合などで失敗しても外部処理を再実行せず、`PendingContinuation` として永続化します。
-
-- 定期巡回 `reclaim()` が保留継続遷移を自動再試行します（初回 1 分・倍率 2・上限 1 時間・最大 10 回。上限到達後は `continuationAbandonedAt` を記録し、運用者が `runtime.continueRun(lifecycle, recordId, runId)` で手動再開可能）。
-- 待機中・実行中の副作用は `runtime.cancelRun()` で取り消せます。古い実行履歴は `runtime.prune({ olderThan, statuses? })` で整理します（`statuses` 既定値は `['succeeded', 'cancelled']` で、**保留継続遷移を持つレコードは決して削除しません**）。
-
-`@nocobase/lifecycle/jobs` の `createLifecycleJobs` で [バックグラウンドジョブ](jobs.md) へ接続します。
-
-```ts
-import { createLifecycleJobs } from '@nocobase/lifecycle/jobs';
-import { jobExecutorsToken } from '@nocobase/app-server/jobs';
-
-const executors = container.resolve(jobExecutorsToken);
-const lifecycleJobs = createLifecycleJobs({
-  jobs: executors.getJobExecutor('orders-lifecycle'),
-  schedule: executors.getScheduleExecutor('orders-lifecycle'),
-  jobName: 'orders/lifecycle-effect',
-  sweepEveryMs: 60_000, // 既定 60 秒ごとに reclaim -> runTriggers -> onSweep を実行
-  onSweep: async () => {
-    const cutoff = new Date(Date.now() - 30 * 86_400_000);
-    await runtime.prune({ olderThan: cutoff });
+export const orderPaymentV1 = defineLifecycle<OrderPaymentTypes>({
+  name: 'order_payment_v1',
+  key: 'order_payment',
+  version: 1,
+  collection: 'orders',
+  initial: 'pending',
+  stateField: 'status',
+  changedAtField: 'statusChangedAt',
+  versionField: 'lifecycleVersion',
+  parameters: { paymentTimeoutMinutes: 30 },
+  states: [
+    { name: 'pending', title: '支払い待ち' },
+    { name: 'paying', title: '決済処理中' },
+    { name: 'paid', title: '支払い済み' },
+    { name: 'shipped', title: '出荷済み', final: true },
+    { name: 'cancelled', title: 'キャンセル済み', final: true },
+  ],
+  onEnter: {
+    paying: [createPaymentCharge],
+  },
+  transitions: {
+    startPayment: { from: 'pending', to: 'paying' },
+    confirmPayment: {
+      from: 'paying',
+      to: ['paid', 'cancelled'],
+      manual: false,
+      route: ({ record, input }) =>
+        Number(input.paidAmountCents) >= record.amountCents ? 'paid' : 'cancelled',
+      set: ({ input }) => ({ paidAmountCents: Number(input.paidAmountCents) }),
+    },
+    ship: { from: 'paid', to: 'shipped' },
+    cancel: { from: ['pending', 'paying'], to: 'cancelled' },
+  },
+  triggers: {
+    expireUnpaidOrder: {
+      when: 'pending',
+      after: (parameters) => parameters.paymentTimeoutMinutes * 60_000,
+      transition: 'cancel',
+    },
   },
 });
-
-const runtime = new LifecycleRuntime({ store, dispatcher: lifecycleJobs });
-// 全定義登録後に start()：setup 前にジョブ登録し runtime.recover() を実行
-await lifecycleJobs.start(runtime);
 ```
 
-リトライのバックオフ待機はプロセス内 `setTimeout` で行われますが、待機中にプロセスが再起動しても永続化済みレコードが起動時の `recover()` と `reclaim()` で自動復旧します。
-
-### タイマートリガーと dueAtField
-
-支払い期限切れによる自動キャンセルなどの時間駆動遷移は `triggers` で定義し、`runtime.runTriggers()`（既定 `batchSize: 100`）で定期走査します。
+`ServiceProvider` 内で `@nocobase/lifecycle/jobs` の `createLifecycleJobs` を通じて [バックグラウンドジョブ](jobs.md) に接続し、副作用の非同期ディスパッチと 60 秒周期の巡回（リース回収 `reclaim` → タイマートリガー `runTriggers` → クリーンアップ `onSweep`）を行います。
 
 ```ts
-triggers: [
-  {
-    name: 'expireUnpaidOrder',
-    state: 'pending',
-    after: ({ parameters }) => parameters.paymentTimeoutMinutes * 60_000,
-    transition: 'cancel',
-    input: { cancelReason: '支払い期限切れにより自動キャンセル' },
-  },
-],
+// server/providers/order-payment-lifecycle.ts
+import type { Application } from '@nocobase/app-server/application';
+import { jobExecutorServiceToken } from '@nocobase/app-server/jobs';
+import { databaseManagerToken } from '@nocobase/db';
+import {
+  LifecycleRuntime,
+  createRepositoryLifecycleStore,
+} from '@nocobase/lifecycle';
+import {
+  createLifecycleJobs,
+  type LifecycleJobs,
+} from '@nocobase/lifecycle/jobs';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { orderPaymentV1 } from '../lifecycles/order-payment.js';
+
+export default class OrderPaymentLifecycleProvider extends ServiceProvider<Application> {
+  readonly name = 'app/order-payment-lifecycle';
+  private runtime?: LifecycleRuntime;
+  private lifecycleJobs?: LifecycleJobs;
+
+  override boot(): void {
+    const database = this.app.container.resolve(databaseManagerToken);
+    const jobsService = this.app.container.resolve(jobExecutorServiceToken);
+    const store = createRepositoryLifecycleStore(database);
+
+    this.lifecycleJobs = createLifecycleJobs({
+      jobs: jobsService.getJobExecutor('@my-app/orders-lifecycle'),
+      schedule: jobsService.getScheduleExecutor('@my-app/orders-lifecycle'),
+      jobName: 'orders/lifecycle-effect',
+      sweepEveryMs: 60_000,
+      onSweep: async () => {
+        const cutoff = new Date(Date.now() - 30 * 86_400_000);
+        await this.runtime?.prune({ olderThan: cutoff });
+      },
+    });
+
+    this.runtime = new LifecycleRuntime({
+      store,
+      dispatcher: this.lifecycleJobs,
+    });
+    this.runtime.register(orderPaymentV1, {
+      services: (txHandle) => ({
+        paymentGateway: createPaymentGateway(txHandle),
+      }),
+    });
+  }
+
+  override async start(): Promise<void> {
+    if (this.runtime && this.lifecycleJobs) {
+      await this.lifecycleJobs.start(this.runtime);
+    }
+  }
+
+  override async shutdown(): Promise<void> {
+    await this.lifecycleJobs?.shutdown();
+  }
+}
 ```
 
-パラメーター設定の有無によって走査方式が異なります。
+- **通常の `Error` と `EffectFailure`**：通常の例外は `retry` ポリシーに従ってバックオフ付きで再試行されます。一方、`EffectFailure` は既定で `retry: false` のため即座に再試行を打ち切り `onFailure` を発火します（再試行したい場合は明示的に `{ retry: true }` を渡します）。
+- **保留継続遷移の補償**：副作用の完了後に続く `onSuccess` / `onFailure` の遷移がロック競合などで失敗した場合、エンジンは保留継続遷移として永続化し自動でバックオフ再試行します（既定最大 10 回。上限到達後も `runtime.continueRun()` で手動復旧可能です）。`runtime.prune()` は既定で `succeeded` / `cancelled` のみを整理し、保留継続遷移を保持するレコードは決して削除しません。
 
-- **`parameterConfiguration` 未使用時**：`runTriggers()` は同期オーバーライドのみを参照し（**非同期 `parameterProvider` は無視**）、`changedAtField` から期限を計算します。
-- **`parameterConfiguration` 使用時**：`dueAtField` が必須です。状態遷移時にレコードごとの凍結済みパラメータースナップショットから `dueAtField` を書き出し、`runTriggers()` が `(stateField, dueAtField)` インデックスを直接走査します。
+## 応用：バージョン管理、進行中レコードの運用、マルチフロー調停
 
-## バージョン管理とパラメータースナップショット
+### マルチバージョン定義とパラメータースナップショット
 
-### 複数バージョンの定義とレコード紐付け
+ルールに非互換な変更を加える場合は、既存の定義をその場で書き換えず、同一 `key` で `version` を増やした新定義（例：`order_payment_v2`）を追加し、旧定義と同一の業務テーブルおよび `definitionField` を共有します。新規レコードは最新版に紐付き、進行中の旧レコードは元のバージョンのまま終了状態まで進みます。
 
-承認段階の追加やガード条件の破壊的変更を行う場合は、稼働中の旧定義を上書きせず新バージョン（例：`order_payment_v2`）を追加し、同一コレクションと `definitionField` を共有します。
-
-- 新規レコードは最新の定義名を `definitionField` に自動紐付けします。
-- 進行中の既存レコードは紐付けられた旧定義のまま終了状態まで進みます。
-- API や画面では `lifecycleDescriptionView()` または `lifecycleDescriptionViewAsync()` でレコードごとの適用バージョン定義を取得します。
-
-### パラメーター設定ストアと冪等作成
-
-期限や金額しきい値、審査担当者設定を運用中に変更しつつ **進行中レコードへの影響を防ぎたい場合** は、`parameterConfiguration`（および `triggers` 併用時の `dueAtField`）を宣言し `StoredLifecycleParameters` を接続します。
+運用者がパラメーターを動的に調整しつつ**既に進行中のレコードへ影響を与えない**ようにするには、定義に `parameterConfiguration` を宣言します（`triggers` を併用する場合は **`dueAtField` の宣言が必須** であり、未宣言だと読み込み時に `INVALID_DEFINITION` が送出されます。走査には `(stateField, dueAtField)` インデックスが使用されます。`parameterConfiguration` 未使用時、`runTriggers()` は同期パラメーターのみを参照し `changedAtField` から期限を計算します）。マイグレーションで `LIFECYCLE_PARAMETER_COLLECTIONS` の 6 つのパラメーターテーブルを作成したうえで、`StoredLifecycleParameters` を介して登録します。
 
 ```ts
 import { StoredLifecycleParameters } from '@nocobase/lifecycle';
@@ -292,59 +374,31 @@ runtime.register(orderPaymentV2, {
     scope: (context) => String(context.record?.tenantId ?? 'default'),
   },
 });
-
-// requestId 指定の作成は通信リトライ時にも重複レコードを作らない
-const created = await runtime.create(
-  'order_payment_v2',
-  { amountCents: 19_900 },
-  { actor: { id: userId }, requestId: idempotencyKey },
-);
 ```
 
-作成時にパラメーターのスナップショットが凍結され、`lifecycleCreationRequests` テーブルにより同一 `requestId` の重複作成を防止します。
+### 管理者による進行中操作とフロントエンドのリアルタイム連携
 
-## 管理者による進行中操作とリアルタイム連携
+- **進行中操作（`management`）**：`management` ポリシーを宣言することで、権限に応じて `suspend` / `resume`（`onResume` 内での `tx.fire()` 呼び出しは禁止）および `reset` / `restartAt`（クリーンアップと再初期化を行う `onReenter` と併用）を許可できます。`runtime.history()` は管理者の `$manage` 記録を自動除外するため、管理詳細と履歴は `await runtime.managementDetails(key, recordId, actor, authorize)` から取得します。
+- **空更新イベントに関する注意**：エンジンがトランザクション内で行ロックを取得する際、業務フィールドを変更しない空の `UPDATE` を実行するため、[データ変更イベント](../database/events.md) の `updated` コールバックが発火します。業務リスナー側では主要フィールドに実際の変化があるか比較してから後続処理を実行してください。
+- **リアルタイム更新とフロントエンド連携**：`runtime.onChange(filter, listener)` を [リアルタイム通信](realtime.md) のトピックへ橋渡しすることで、フロントエンドを即座に更新できます。フロントエンドは `@nocobase/lifecycle/react`（`createLifecycleClient`、`useLifecycle`、`createLifecycleHook`）で標準 API に接続でき、フロー図の表示には既定テンプレートの `#components/lifecycle-diagram` を再利用できます。
 
-### ポリシー宣言、一時停止・再開、リセット再入
+### Pro 版マルチフロー調停
 
-滞留した進行中レコードを権限ある管理者が介入できるよう、`management` ポリシーで 4 種の操作を許可できます。
+親レコードがある待機状態で複数の子フローを派生させ（例：メイン注文が `fulfilling` に入ったタイミングで倉庫ピッキングと不正審査の子レコードを同時起票）、子フローが条件を満たした時点で親レコードを自動進行させる場合は、Pro 版プラグイン `@nocobase/app-plugin-lifecycle-coordination` を使用します（Professional 版および Enterprise 版テンプレートでは既定でプリインストール済みですが無効のため、使用前に `server/plugins.ts` へ明示的に登録してください）。
 
-- `suspend` / `resume`：進行の一時停止と再開。`onResume` フック内では `tx.fire()` の呼び出しが禁止されており、例外送出時は再開がロールバックされます。
-- `reset` / `restartAt`：初期状態または指定の中間状態へ戻し、`onReenter` フックで関連状態の掃除や再初期化を行います。
+- **待機状態と子レコードの紐付け**：`LifecycleCoordinator.waitingState(resolveCoordinator, stateName, key, planner)` で親フローの待機状態を宣言します。子レコードには JSON フィールド `coordination` を用意しておく必要があります。
+- **結論遷移の保護**：親フローの集約遷移には `manual: false` を宣言し、登録後に `coordinator.protect(parentLifecycle, [...])` を呼び出して調停器を経由しない外部からの直接発火を防ぎます。
+- **集約と残余ブランチ**：`required` 成功しきい値または `coordinator.registerStrategy(...)` によるカスタム戦略に対応しています。子フローの終了状態で `coordinator.complete()` を呼び出すと、未完了の残余子ブランチは `remaining: 'retain' | 'cancel'` に従って保持または自動キャンセルされます。
+- **再入と復旧**：親フローで `reset` / `restartAt` を有効にする場合は、`waitingState.onReenter` を必ず `management.onReenter` へ接続してください。アプリ起動時と `createLifecycleJobs` の `onSweep` 内で `coordinator.recover()` を呼び出し、調停台帳に触れる業務トランザクションは同時実行競合を自動再試行できるよう `coordinator.transaction()` で包みます。
 
-運用上、次の 2 点に留意してください。
+## 単体テスト
 
-1. **`runtime.history()` は `$manage` 履歴を除外する**：通常の業務タイムラインには業務遷移のみ返ります。管理者介入の監査ログは `runtime.managementDetails(lifecycle, recordId).history` から取得します。
-2. **行ロック用の空更新がリポジトリ変更イベントを発火する**：内部の `lockInstance` は行ロック取得のため業務列を変えない空 `UPDATE` を実行するため、`@nocobase/db` の `onRepositoryMutation` `updated` イベントが発火します（[イベントとライフサイクルフック](../database/events.md) を参照）。業務リスナーでは対象フィールドの実際の差分を確認してから処理してください。
-
-### 変更イベントとクライアント Hook 組み込み
-
-`LifecycleRuntime` はプロセス内のベストエフォートイベントとして `runtime.on('completed' | 'entered' | 'announce', listener)` と `runtime.onChange(filter, listener)` を提供します。`runtime.onChange()` を [リアルタイム通信](realtime.md) のトピックへ橋渡しすることで、ポーリングだけに頼らず画面を即時更新できます。
-
-フロントエンドでは `@nocobase/lifecycle/react` を利用します。
-
-- サーバー側プラグインで標準ルート（`GET <basePath>/<lifecycle>/lifecycle`、`GET .../:id`、`POST .../:id/fire`、`POST .../:id/effectRuns/:runId/{retry,continue,cancel}`）を公開します。
-- クライアントでは `createLifecycleClient`、`useLifecycle`（既定ポーリング間隔 `refreshMs: 4_000` ms。リアルタイム連携時は調整可能）、`createLifecycleHook` でボタン状態とエラー表示を駆動します。
-- 状態遷移図の表示には既定テンプレートの `#components/lifecycle-diagram` コンポーネント（`presentation="process"` および `configuration` 表示に対応。利用ガイドは [ライフサイクル管理](../../../manual/foundation/lifecycles.md)）を利用できます。
-
-## Pro 版マルチフロー調停
-
-親レコードが待機状態で複数の子ライフサイクルを並列起動し（例：注文が `fulfilling` に入った際に倉庫ピッキングと不正検知の子フローを同時起動）、子フローの結果集計に応じて親を自動進行させる場合は、Pro 版プラグイン **`@nocobase/app-plugin-lifecycle-coordination`**（`edition: "pro"`、`pluginPolicy: "preinstall-only"`）を使用します。
-
-サーバー専用プラグインとして `lifecycleCoordinations` テーブルマイグレーションを同梱し、`LifecycleCoordinator`・`CoordinationConflict`・`COORDINATION_COLLECTION`・`createRepositoryCoordinationStorage` をエクスポートします。
-
-- **待機状態と子レコードの紐付け**：親定義で `LifecycleCoordinator.waitingState(resolveCoordinator, stateName, key, planner)` を定義し、子定義には正確なバージョン名を指定します。子テーブルには JSON 列 `coordination` が必要で、最大ネスト深度は `16` です。
-- **結論遷移の保護**：親の結論遷移は必ず `manual: false` で宣言し、登録直後に `coordinator.protect(parentLifecycle, ['allFulfilled', 'fulfillmentFailed'])` を呼び出します。`AsyncLocalStorage` による使い捨て許可トークンで、調停器以外からの直接発火を遮断します。
-- **集計戦略と残余ブランチ処理**：`required` 完了数しきい値、または `coordinator.registerStrategy({ name, version, ... })` でバージョン管理されたカスタム集計戦略を利用できます。子フローの終了フックで `coordinator.complete()` を呼ぶとコミット後に親が確定され、未完の残余ブランチは `remaining: 'retain' | 'cancel'` に従います（キャンセル失敗時は `1s`〜`5m` バックオフで再試行）。
-- **再入・復旧・デッドロック再試行**：親で `management.reset` または `restartAt` を有効にする場合、`waitingState.onReenter` を `management.onReenter` に組み込む必要があり、未設定だと `protect()` が起動時にエラーを投げます。ホストアプリは起動時と `onSweep` 内で `coordinator.recover()` を実行し、調停台帳に触れるトランザクションは `coordinator.transaction()` で包みます（楽観ロック競合・DB デッドロックを最大 `5` 回自動再試行）。
-
-## 検証とテスト
-
-`@nocobase/lifecycle/testing` はインメモリストア・仮想クロック・インプロセスディスパッチャーを備えており、DB やジョブワーカーを起動せずにガード・副作用リトライ・バックオフ時間・タイムアウトトリガーを検証できます。
+`@nocobase/lifecycle/testing` にはインメモリストア、仮想クロック、インプロセス同期ディスパッチャーが内蔵されており、実データベースやバックグラウンドキューなしで前述の `orderPaymentV1` の副作用リトライバックオフとタイムアウト自動キャンセルを検証できます。
 
 ```ts
-import { describe, expect, it } from 'vitest';
 import { createLifecycleTestKit } from '@nocobase/lifecycle/testing';
+import { describe, expect, it } from 'vitest';
+import { orderPaymentV1 } from '../server/lifecycles/order-payment.js';
 
 describe('order payment lifecycle', () => {
   it('retries failed payment charge and expires unpaid orders', async () => {
@@ -358,19 +412,17 @@ describe('order payment lifecycle', () => {
       parameters: { paymentTimeoutMinutes: 15 },
     });
 
-    // start() で作成検証と定義バージョン紐付けを含めて初期化
     const order = await kit.start({ amountCents: 12_000 }, { actor: 'customer-1' });
 
-    // 最初の 1 回だけ決済呼び出しを失敗させてバックオフ再試行を検証
+    // 最初の 1 回の外部決済失敗をシミュレートし、バックオフ再試行を検証
     kit.failEffect('createPaymentCharge', { times: 1 });
     await kit.fire(order, 'startPayment', {}, { actor: 'customer-1' });
 
-    // 仮想クロックを進めて期限到来分のリトライを実行
     kit.advance({ seconds: 5 });
     expect(await kit.runDue()).toBe(1);
     expect(kit.get(order).status).toBe('paid');
 
-    // タイムアウトトリガーの検証
+    // タイムアウトによる自動キャンセルを検証
     const unpaid = await kit.start({ amountCents: 8_000 }, { actor: 'customer-2' });
     kit.advance({ minutes: 16 });
     expect(await kit.runTriggers()).toBe(1);
@@ -378,3 +430,12 @@ describe('order payment lifecycle', () => {
   });
 });
 ```
+
+## 関連ドキュメント
+
+- [バックグラウンドジョブ](jobs.md)：`jobExecutorServiceToken`、`JobExecutor`、`ScheduleExecutor` の使い方
+- [リアルタイム通信](realtime.md)：`runtime.onChange()` をフロントエンドのリアルタイム購読へ橋渡しする方法
+- [ルート](routes.md)：標準の `ApiError` エラー返却と冪等書き込み API の規約
+- [トランザクション](../database/transactions.md) と [データ変更イベント](../database/events.md)：データベーストランザクション境界とリポジトリ変更リスナーの注意点
+- [レコードライフサイクル](../../../manual/foundation/lifecycles.md) と [概要](../../../manual/foundation/approvals/overview.md)：管理画面でのフロー確認と承認プラグインとの使い分け
+- [テスト](../testing.md)：アプリ分離テスト環境の構成方法

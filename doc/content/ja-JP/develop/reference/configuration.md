@@ -5,9 +5,15 @@ metaDescription: NocoBase 3 既定テンプレートの組み込みサーバー�
 
 このページは NocoBase 3 既定テンプレート（`@nocobase/app-template-default`）の設定システム早見表です。組み込みセクション、外観キー、環境変数、ランタイム別の機能境界、エラー・警告コードをまとめています。インストール済みアプリの最新メタデータは `pnpm nocobase config manifest --json` と `pnpm nocobase config variables --json` で確認できます。
 
-- デプロイ時の `config.yml` 設定手順：[アプリ設定](../../manual/operations/configuration.md)
-- アプリ・プラグインでのカスタム設定拡張：[カスタム設定](../app/configuration.md)、[設定拡張](../plugins/extensions/configuration.md)
-- 5 層マージとリコンサイルエンジンの原理：[設定読み込みの仕組み](../framework/configuration-loading.md)
+| 目的 | 参照ドキュメント |
+| --- | --- |
+| デプロイ時の `config.yml`、環境変数設定、マスターキーのローテーション | [マニュアル › アプリ設定](../../manual/operations/configuration.md) |
+| サーバー側で設定セクションを宣言、読み取り、実行時編集に対応させる | [サーバー › 設定](../app/server/configuration.md) |
+| クライアントで `client/config/` の既定値宣言と 2 系統読み取りを行う | [クライアント › 設定](../app/client/configuration.md) |
+| プラグインで両端ゼロテンプレート設定、動的変種、アップグレード移行を実装する | [プラグイン開発 › 設定拡張](../plugins/extensions/configuration.md) |
+| エンタープライズ版ポータルで設定境界とアンインストール時保持を設計する | [ポータル開発 › 設定拡張](../portal/extensions/configuration.md) |
+| 5 層マージ、リコンサイルエンジン、マルチインスタンス同期の仕組みを学ぶ | [フレームワーク › 設定読み込みの仕組み](../framework/configuration-loading.md) |
+| 既定テンプレートの組み込み 29 セクションとエラーコードを調べる | **設定リファレンス（本ページ）** |
 
 ## 実行時設定ストアとロック（`config.*`）
 
@@ -58,7 +64,7 @@ metaDescription: NocoBase 3 既定テンプレートの組み込みサーバー�
 | `agents` | いいえ | 一部可 | アプリ内 Agent 実行上限、会話ポリシー、MCP サーバー、CLI 公開設定 |
 
 > [!NOTE]
-> 任意のプリインストールプラグイン（`@nocobase/app-plugin-mail` の `mail` セクション等）は `pnpm nocobase plugin register` 実行時に `server/config/` へ自動配線されます。DB 複数接続と方言の詳細は[データベース接続と方言](../app/database/connections-and-dialects.md)を参照してください。
+> 任意のプリインストールプラグイン（`@nocobase/app-plugin-mail` の `mail` セクション等）は `pnpm nocobase plugin register` で有効化すると、プラグイン内蔵の `config` 宣言によって自動登録されます。ホスト側で `server/config/<name>.ts` を作成する必要があるのは、既定値やルールをカスタマイズする場合のみです。DB 複数接続と方言の詳細は [データベース接続と方言](../app/database/connections-and-dialects.md) を参照してください。
 
 ## 外観とナビゲーション設定（`client.*`）
 
@@ -120,10 +126,10 @@ metaDescription: NocoBase 3 既定テンプレートの組み込みサーバー�
 
 | 機能 | サーバー（`app.config`） | クライアント（`app.config` / `app.config.public`） | CLI（`pnpm nocobase config`） |
 | --- | --- | --- | --- |
-| 設定値の読み取り | `app.config.get(path)`（平文資格情報も取得可） | `app.config.get()`（`client.*` のみ）と `app.config.public.get()`（`public` 許可分のみ） | `config get <path> [--explain]`・`config list`（自動マスク） |
+| 設定値の読み取り | `app.config.get(path)`（平文資格情報も取得可） | `app.config.get()`（プラグインおよびホストのクライアント `config` とシェル `client.*`、`ClientAppConfig` 対応）と `app.config.public.get()`（サーバー `public` 許可分） | `config get <path> [--explain]`、`config list`（自動マスク） |
 | 層・メタデータの参照 | `items()`・`layers()`・`provenance()`・`revisions()`・`status()`・`manifest()` | サーバー層や宣言ルールへは非アクセス | `config manifest`・`config env`・`config variables`・`config status` |
 | `config.yml` の編集 | ファイルを直接書かない | 不可 | `config init`・`config set --target file`・`config unset --target file` |
-| 実行時ストアの編集 | 各モジュールルートが `update()`・`planLeafPatch()`・`namedEntryConfig()` を実行 | 各モジュールの権限付き設定 API 経由のみ（例：`/api/config/appearance`） | `config set --target store`・`config unset --target store`・`config store export/import/clear` |
+| 実行時ストアの編集 | 各モジュールルートが `sectionSettings()`、`namedEntryConfig()`、または低レベルの `update()` / `planLeafPatch()` を呼び出し | 各モジュールの権限付き設定 API 経由のみ（例：`/api/config/appearance`） | `config set --target store`、`config unset --target store`、`config store export/import/clear` |
 | ライブ更新の反映 | `subscribe(namespace, listener)` または `read-on-use` | ページ再読込の HTML 注入またはモジュール API 再取得 | コマンド単位の実行（`AppCommand.withApp()`） |
 | 再起動オーケストレーション | `app.config.requestRestart()`（`restartOrchestratorToken` が必要） | モジュール設定 API 経由 | 手動または外部プロセスマネージャー |
 
@@ -165,7 +171,7 @@ metaDescription: NocoBase 3 既定テンプレートの組み込みサーバー�
 ## 関連ドキュメント
 
 - 日常の `config.yml` 設定とキーローテーション：[アプリ設定](../../manual/operations/configuration.md)
-- アプリ独自のカスタム設定と設定 API：[カスタム設定](../app/configuration.md)
-- プラグイン設定ファクトリ・自動配線・ストア移行：[設定拡張](../plugins/extensions/configuration.md)
+- アプリ独自のカスタム設定と設定 API：[サーバー › 設定](../app/server/configuration.md)、[クライアント › 設定](../app/client/configuration.md)
+- プラグイン両端のゼロテンプレート設定、動的変種、アップグレード移行：[設定拡張](../plugins/extensions/configuration.md)
 - 5 層モデル・リコンサイルエンジン・拡張トークン：[設定読み込みの仕組み](../framework/configuration-loading.md)
 - CLI オプション全体：[CLI リファレンス](cli.md)

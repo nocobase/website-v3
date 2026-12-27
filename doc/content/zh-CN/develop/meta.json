@@ -9,8 +9,12 @@
       "title": "开发应用",
       "pages": [
         {
-          "type": "folder",
-          "path": "app/start"
+          "type": "page",
+          "path": "app/start/project-structure"
+        },
+        {
+          "type": "page",
+          "path": "app/start/first-feature"
         },
         {
           "type": "folder",
@@ -27,10 +31,6 @@
         {
           "type": "folder",
           "path": "app/cli"
-        },
-        {
-          "type": "page",
-          "path": "app/configuration"
         },
         {
           "type": "folder",

@@ -3,7 +3,9 @@ title: プロジェクト構成
 metaDescription: NocoBase 3 アプリのディレクトリ構成、業務コードの配置先、主要な組み立てエントリ、Git や依存関係の境界、日常の開発コマンドを解説します。
 ---
 
-NocoBase 3 アプリは標準的な ESM TypeScript プロジェクト（`"type": "module"`、Node.js `>= 24.0.0` 必須）であり、フロントエンド、サーバー、データベース、CLI のコードを単一リポジトリにまとめています。リポジトリ内の全ソースコードは自分の所有物であり、業務テーブル、API、画面、コマンドをそのまま記述できます。
+[アプリの作成と起動](../../../manual/start/create-and-start.md) に沿って `my-app/` を作成して起動したら、このページでは生成されたソースコードの全体像を確認します。ディレクトリ構成、業務コードの配置先、主要な組み立てエントリ、Git や依存関係の境界、日常の開発コマンドを順に整理します。
+
+生成された NocoBase 3 アプリは標準的な ESM TypeScript プロジェクト（`"type": "module"`、Node.js `>= 24.0.0` 必須）であり、フロントエンド、サーバー、データベース、CLI のコードを単一リポジトリにまとめています。リポジトリ内の全ソースコードは自分の所有物であり、業務テーブル、API、画面、コマンドをそのまま記述できます。
 
 ## ディレクトリ概要
 
@@ -58,7 +60,7 @@ my-app/
 | バックエンドの業務サービスと起動ライフサイクルの実装 | `server/providers/` | [サービスとコンテナ](../server/services-and-container.md) |
 | カスタム API やデータ API の実装 | `server/routes/` | [ルート](../server/routes.md) |
 | フロントエンド画面、メニュー、再利用コンポーネントの実装 | `client/pages/`、`client/routes.ts`、`client/components/` | [ページとメニュー](../client/pages-and-menus.md)、[フロントエンドコンポーネント](../client/components.md) |
-| 設定セクションと環境変数マッピングの追加 | `server/config/` と `config.example.yml` | [カスタム設定](../configuration.md) |
+| 設定セクションと環境変数マッピングの追加 | `server/config/` と `config.example.yml` | [サーバー設定](../server/configuration.md)、[クライアント設定](../client/configuration.md) |
 | フロントエンドとサーバーの多言語リソース追加 | `client/locales/` と `server/locales/` | [クライアントの多言語対応](../client/i18n.md)、[サーバーの多言語対応](../server/i18n.md) |
 | カスタム CLI コマンドとテストの作成 | `cli/commands/`、`tests/` | [アプリコマンドの作成](../cli/app-commands.md)、[テスト](../testing.md) |
 

@@ -172,35 +172,9 @@ export function DraftOrdersBadge() {
 
 ## クライアント設定とサーバー公開設定
 
-### app.config.get と app.config.public.get の境界
+ブラウザー側では `app.config` を通じて厳密に分離された 2 つの設定空間を参照します。`app.config.get(path)` は `client/config/index.ts` の既定値とサーバー側 `client.*` 上書きを統合して取得し、`app.config.public.get(path)` はサーバーの `public` ホワイトリストで公開された読み取り専用設定を取得します（混用すると開発環境でエラーや警告が発生します）。
 
-ブラウザーは `<script id="nocobase-runtime-config">` から厳密に分離された 2 つの設定空間を読み込みます。
-
-| API | データ元 | 主なキー |
-| --- | --- | --- |
-| `app.config.get(path, defaultValue?)` | クライアント既定値（`client/config/index.ts` の `defineAppConfig` + `defaultAppConfigs`）にサーバー側 `client` セクションを上書き合成 | `api.baseURL`・`api.realtimeURL`・`app.title`・`app.logo`・`layout.sidebarVariant` |
-| `app.config.public.get(path, defaultValue?)` | サーバーの `defineAppConfig({ public: [...] })` で明示公開された読み取り専用設定 | `i18n.defaultLocale`・`app.displayName`・`app.version`・`auth.emailAndPassword.enabled` |
-
-**重要な注意点**：
-
-1. **サーバー公開キーに `config.get()` を使わない**：サーバー公開パスへ `app.config.get(path)` を呼ぶと、**開発環境では即座に Error を送出** し（`config.public.get(...)` を使うよう指示）、本番環境では `undefined` または既定値になります。
-2. **任意の公開キーは `has()` で事前確認**：未公開パスに対する `config.public.get(path)` は開発環境で警告を出すため、省略可能なキーは先に `app.config.public.has(path)` で確認します。
-
-### PublicAppConfig 型宣言の拡張
-
-サーバーから独自の公開設定を追加した場合は、モジュール拡張で型定義を補完します。
-
-```ts
-declare module '@nocobase/app-client' {
-  interface PublicAppConfig {
-    'orders.maxBatchSize'?: number;
-  }
-}
-
-const maxBatch = app.config.public.has('orders.maxBatchSize')
-  ? app.config.public.get('orders.maxBatchSize', 50)
-  : 50;
-```
+`client/config/` の役割分担、独自クライアント設定の宣言、2 系統のガード、`PublicAppConfig` の型拡張については [クライアント › 設定](configuration.md) を参照してください。
 
 ## 起動ライフサイクルと React Providers 階層
 

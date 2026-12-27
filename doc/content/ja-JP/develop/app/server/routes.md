@@ -1,96 +1,57 @@
 ---
 title: ルート
-metaDescription: "NocoBase 3 での Web ルート、カスタム API、Repository データ API の実装方法：apiValidator による入力検証、executeIdempotentMutation の冪等書き込み、ApiError、グローバル制限、安全なプラグインルート上書き、OpenAPI 3.1 と CLI 検証。"
+metaDescription: "NocoBase 3 でカスタム業務 API、Repository データ API、Web ルートを実装する方法を解説します。リクエスト検証、executeIdempotentMutation による冪等書き込み、ApiError、グローバル制限、プラグインルートの安全な上書き、OpenAPI 3.1 と CLI の契約チェックを網羅します。"
 ---
 
-NocoBase 3 のサーバー HTTP ルーティングは Hono を基盤とし、ブラウザ向け Web ルート、カスタム業務 API、宣言的 Repository データ API を統一パイプラインへマウントします。リクエスト ID、統一エラー変換、グローバル制限、重複検知、OpenAPI 3.1 検証が自動で組み込まれます。HTTP 仕様とエラーコード一覧は [HTTP API リファレンス](../../reference/http-api.md) を参照してください。
+NocoBase 3 のサーバー側 HTTP ルーティングは Hono を基盤としており、カスタム業務 API、宣言的な Repository データ API、ブラウザ向け Web ルートを統一されたマウントパイプラインに集約します。リクエスト ID、エラー変換、レート制限、タイムアウト、リクエストボディ保護、起動時の衝突チェック、OpenAPI 3.1 静的検証が自動で提供されます。
 
-## ルート種別とマウント経路
+> [!TIP]
+> 完全な HTTP プロトコル仕様とエラーコード一覧は [HTTP API 規約](../../reference/http-api.md) を、`/api` ルートの重複排除やインプレース上書きの内部パイプラインは [プラグインのアセンブリ仕組み](../../framework/plugin-assembly.md) を参照してください。フロントエンドのページとナビゲーションはクライアントルートに属するため、[ページとメニュー](../client/pages-and-menus.md) をご覧ください。
 
-### Web ルート、カスタム API と Repository API
+## ルート種別とマウント規約
 
-| ルート定義ヘルパー（`@nocobase/app-server/router`） | マウント位置 | 主な用途 |
+### 3 種類のルートファクトリ
+
+| ルートファクトリ（`@nocobase/app-server/router`） | マウント位置 | 適した用途 |
 | --- | --- | --- |
-| `defineRootRoutes(factory)` | ルートルーター `/`（`/api` の後、SPA フォールバックの前） | HTML ページ、リダイレクト、アプリマニフェスト（`/manifest.webmanifest` など）、ファイルダウンロード |
-| `defineApiRoutes(factory)` | 統一 `/api` サブルーター | カスタム業務 JSON API、ストリーム応答、複数テーブル連携、冪等書き込み |
-| `defineRepositoryApiRoutes(options)` | `/api/{name}/{action}`（`POST`） | Collection に対する標準検索、集計、NDJSON ストリーム、単行書き込み |
+| `defineApiRoutes(factory)` | 統一 `/api` サブルーター | カスタム業務 JSON API、ストリーム応答、テーブル横断オーケストレーション、冪等書き込み |
+| `defineRepositoryApiRoutes(options)` | `/api/{name}/{action}`（`POST`） | Collection ベースの標準検索、集計、ストリーム読み取り、単一行書き込み |
+| `defineRootRoutes(factory)` | ルートルーター `/`（`/api` の後、SPA フォールバックの前） | HTML ページ、リダイレクト、アプリマニフェスト（`/manifest.webmanifest` など）、ダウンロードリンク |
 
-フロントエンド画面とメニューナビゲーションはクライアントルートで定義します（[ページとメニュー](../client/pages-and-menus.md)）。
+### マウント入口、ベースパス、予約プレフィックス
 
-### デフォルトテンプレート構成、ベースパスと予約プレフィックス
-
-デフォルトテンプレートの `server/routes/index.ts` はアプリ独自ルート配列をエクスポートし、ホーム画面追加と Web Push 用の `/manifest.webmanifest` を最初から含みます。ルート追加時はこの要素を残してください。
+デフォルトテンプレートの `server/routes/index.ts` には、モバイルのホーム画面追加と Web Push 用の `manifest`（`/manifest.webmanifest`）がインラインで定義されています。新しいルートを追加したら、同じエクスポート配列の末尾へ追加するだけで有効になります。
 
 ```ts
+// server/routes/index.ts
 import type { Application } from '@nocobase/app-server/application';
 import type { AppRouteContribution } from '@nocobase/app-server/router';
-import { orderRoutes } from './orders.js';
-import { manifest } from './manifest.js';
+import { orderApiRoutes } from './orders.js';
 
+// デフォルトテンプレートにインライン定義されている manifest ルートはそのまま残す
 const routes: readonly AppRouteContribution<Application>[] = [
   manifest,
-  orderRoutes,
+  orderApiRoutes,
 ];
 
 export default routes;
 ```
 
-`/api` サブルーター内では次の順序で組み込みパイプラインが動作します。
+フレームワークは `/api` ルーターに対し、`requestIdMiddleware()`、`noSniffMiddleware()`、`app.addApiMiddleware()` で登録された拡張ミドルウェア、グローバルリクエスト保護（レート制限 → タイムアウト → ボディ上限）、フォールバックの `404 ROUTE_NOT_FOUND`、統一エラーハンドリング（`toApiError`）を順に自動マウントします。パスを記述する際は次の 2 つの境界に注意してください。
 
-1. `requestIdMiddleware()`（`x-request-id` を付与し `c.get('requestId')` へ設定）と `noSniffMiddleware()`（`X-Content-Type-Options: nosniff`）
-2. `app.addApiMiddleware(...)` で追加されたミドルウェア
-3. グローバル制限：**`rateLimit` → `timeout` → `bodyLimit`** の順
-4. 全 `defineApiRoutes()`／`defineRepositoryApiRoutes()` ルートおよび `/api/swagger*`、`/api/cli/manifest`、`/api/cli/llms.txt`
-5. 起動時の重複パス検証（`assertNoDuplicateApiRoutes`）とプラグインルート上書き（`planApiRouteOverrides`）
-6. `/api` フォールバック `404 ROUTE_NOT_FOUND` と統一エラーハンドラー（`toApiError`）
+- **常に `APP_BASE_PATH` を含まない相対パスを書く**：`/orders` や `/manifest.webmanifest` のように記述します。本番ランタイムのマウントアダプターが受信プレフィックスを自動で除去し、`301`、`302`、`303`、`307`、`308` の相対 `Location` ヘッダーを書き換えます。単体テストで `app.fetch()` を直接呼び出す場合はベースパスアダプターを通らない点に注意してください。
+- **`/api` の予約プレフィックスを使用しない**：`/api/auth`、`/api/healthz`、`/api/swagger`、`/api/cli` はフレームワークの予約パスです。カスタムルートや Repository の公開名（`name`）には使用できません。
 
-- **ベースパス（`APP_BASE_PATH`）**：ルート定義には配置プレフィックスを含めない相対パス（`/orders`、`/manifest.webmanifest` など）を書きます。マウント済みランタイム経由では受信プレフィックスが除去され、`301`/`302`/`303`/`307`/`308` の相対 `Location` ヘッダーにも自動付与されます（単体テストで `app.fetch()` を直接呼ぶ場合はベースパス変換を経由しない点に注意）。
-- **`/api` の予約プレフィックス**：`/api/auth`、`/api/healthz`、`/api/swagger`、`/api/cli` はフレームワーク予約済みです。カスタムルートや Repository 公開名に使わないでください。
+## カスタム API の作成
 
-## Web ルートの実装
+### リクエスト検証、権限ガード、標準レスポンス
 
-### HTML の返却とリダイレクト
+保護されたカスタム API では、**認証 → 業務権限ガード → `describeRoute()` → `apiValidator()` → ハンドラー** という固定順序でミドルウェアを組み立てることを推奨します。
 
-`defineRootRoutes` で HTML を返す場合は `hono/html` を使い、埋め込み値を自動エスケープして XSS を防ぎます。
+`apiValidator(target, schema, options?)` は `param`、`query`、`json`、`header`、`form`、`cookie` の 6 つのターゲットに対応し（任意で `{ media }` によるメディアタイプ指定が可能）、検証失敗時は `fieldViolations` 付きの `400 INVALID_ARGUMENT` を返します。また、OpenAPI ドキュメントへ `400` レスポンスを自動追加します（ドキュメント層では標準ヘッダーの `accept`、`authorization`、`content-type` を自動除外します）。
 
 ```ts
-import type { Application } from '@nocobase/app-server/application';
-import { defineRootRoutes } from '@nocobase/app-server/router';
-import { Hono } from 'hono';
-import { html } from 'hono/html';
-
-export const publicWebRoutes = defineRootRoutes<Application>(() => {
-  const router = new Hono();
-
-  router.get('/status-card', (c) => {
-    const title = c.req.query('title') ?? 'Order Service';
-    return c.html(html`<!doctype html>
-      <html>
-        <body>
-          <h1>${title}</h1>
-        </body>
-      </html>`);
-  });
-
-  router.get('/legacy-orders', (c) => c.redirect('/orders', 302));
-
-  return router;
-});
-```
-
-### 保護されたファイルストリームとダウンロード
-
-非公開ファイルのダウンロードでは、必ずサーバー側で認証・業務認可を実施した上で `Cache-Control: private, no-store`、`X-Content-Type-Options: nosniff`、安全な `Content-Disposition` を返します。リクエスト入力からサーバーのファイルパスを組み立ててはいけません。業務添付ファイルには [ファイルストレージ](file-storage.md) を利用してください。
-
-## カスタム API の実装
-
-### リクエスト検証と標準レスポンス
-
-保護対象ルートでは **認証 → 業務認可ガード → `describeRoute()` → `apiValidator()` → ハンドラー** の順でミドルウェアを並べます。
-
-`apiValidator(target, schema, options?)` は `param`・`query`・`json`・`header`・`form`・`cookie` の 6 ターゲット（任意で `{ media }`）に対応し、検証失敗時は `fieldViolations` 付き `400 INVALID_ARGUMENT` を返し、OpenAPI へ `400` 応答を自動登録します（`accept`/`authorization`/`content-type` は文書化対象ヘッダーから自動除外）。
-
-```ts
+// server/routes/orders.ts
 import type { Application } from '@nocobase/app-server/application';
 import {
   authenticationToken,
@@ -114,7 +75,6 @@ import {
 import { databaseManagerToken } from '@nocobase/db';
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { ORDERS_VIEW } from '../../shared/access.js';
 
 const OrderSchema = z
   .object({
@@ -130,10 +90,11 @@ const ListOrdersQuerySchema = z.object({
   pageSize: z.coerce.number().int().min(1).max(100).default(20),
 });
 
+// ORDERS_VIEW はアプリの認可モジュールで宣言したリソース操作定数（詳細は「認可」を参照）
 export const orderApiRoutes = defineApiRoutes<Application>((app) => {
   const auth = app.container.resolve(authenticationToken);
   const authz = app.container.resolve(authorizationToken);
-  const database = app.container.resolve(databaseManagerToken);
+  const db = app.container.resolve(databaseManagerToken);
   const router = new Hono<AuthEnv & AuthorizationEnv>();
 
   router.get(
@@ -155,7 +116,7 @@ export const orderApiRoutes = defineApiRoutes<Application>((app) => {
     async (c) => {
       const { status, page, pageSize } = c.req.valid('query');
       const policy = await c.var.authz.policy(ORDERS_VIEW);
-      const repo = database.repository('orders').withPolicy(policy);
+      const repo = db.repository('orders').withPolicy(policy);
       const filter = status ? { status } : undefined;
       const [items, total] = await Promise.all([
         repo.findMany({ filter, limit: pageSize, offset: (page - 1) * pageSize }),
@@ -165,6 +126,7 @@ export const orderApiRoutes = defineApiRoutes<Application>((app) => {
     },
   );
 
+  // 詳細 API では dataResponse(OrderSchema) と apiValidator('param', ...) を使い、未該当時は ApiError を送出する
   router.get(
     '/orders/:id',
     auth.required({ scopedKeys: true }),
@@ -175,19 +137,13 @@ export const orderApiRoutes = defineApiRoutes<Application>((app) => {
       summary: 'Get an order',
       security: credentialRouteSecurity,
       ...cliRoute({ action: 'orders/view' }),
-      responses: {
-        200: dataResponse(OrderSchema),
-        ...apiErrorResponses,
-      },
+      responses: { 200: dataResponse(OrderSchema), ...apiErrorResponses },
     }),
     apiValidator('param', z.object({ id: z.string().min(1) })),
     async (c) => {
       const { id } = c.req.valid('param');
       const policy = await c.var.authz.policy(ORDERS_VIEW);
-      const order = await database
-        .repository('orders')
-        .withPolicy(policy)
-        .findOne({ filter: { id } });
+      const order = await db.repository('orders').withPolicy(policy).findOne({ filter: { id } });
       if (!order) {
         throw new ApiError({
           status: 'NOT_FOUND',
@@ -204,12 +160,12 @@ export const orderApiRoutes = defineApiRoutes<Application>((app) => {
 });
 ```
 
-- 通常の `z.object(...)` は OpenAPI 上で追加プロパティを許容するオブジェクトとして出力されます。`additionalProperties: false` が必要な場合は `z.strictObject(...)` を使い、共通スキーマは `.meta({ ref: 'Order' })` で `components.schemas` に抽出します。
-- 応答エンベロープには `dataResponse()`・`listResponse()`・`emptyResponse()` と `apiErrorResponses`／`apiErrorResponse(status, description)` を使用します。
+- 通常の `z.object(...)` は OpenAPI 上で既定で追加フィールドを許容します。`additionalProperties: false` が必要な場合は `z.strictObject(...)` を使ってください。再利用するモデルは `.meta({ ref: 'Order' })` を付けて `components.schemas` に引き上げることができます。
+- 詳細、一覧、空レスポンスにはそれぞれ `dataResponse()`、`listResponse()`、`emptyResponse()` を使用し、エラーレスポンスには `apiErrorResponses` または `apiErrorResponse(status, description)` を再利用します。複雑な業務ロジックは業務サービスへ切り出すことを推奨します（[サービスとコンテナ](services-and-container.md) を参照）。
 
 ### 冪等書き込みと executeIdempotentMutation
 
-ネットワーク再送で二重実行してはならない書き込み API では、`executeIdempotentMutation()` を使い同一 DB トランザクション内の `mutationReceipts` テーブルで冪等性を保証します。
+新規作成、承認、課金などネットワーク再送による二重実行を許さない書き込み API では、`executeIdempotentMutation()` と同一データベース接続上の `mutationReceipts` テーブルを組み合わせて単一トランザクションの冪等性を保証します。
 
 ```ts
 import {
@@ -228,7 +184,7 @@ if (!idempotencyKey) {
 }
 
 const { data, replayed } = await executeIdempotentMutation({
-  connection: database.connection('main'),
+  connection: db.connection('main'),
   key: idempotencyKey,
   principal: `${app.appName}:${user.id}`,
   operation: 'orders:create',
@@ -238,7 +194,7 @@ const { data, replayed } = await executeIdempotentMutation({
   },
   authorizeReplay: async (result) => {
     const viewPolicy = await c.var.authz.policy(ORDERS_VIEW);
-    const visible = await database
+    const visible = await db
       .repository('orders')
       .withPolicy(viewPolicy)
       .exists({ filter: { id: result.id } });
@@ -252,10 +208,12 @@ const { data, replayed } = await executeIdempotentMutation({
     }
   },
   execute: async (tx) => {
+    // on: 'create' ポリシーは既定で read: false のため、createOne() で作成結果を読み戻すには認可済みの read ポリシーを合成する
     const createPolicy = await c.var.authz.policy(ORDERS_CREATE);
+    const viewPolicy = await c.var.authz.policy(ORDERS_VIEW);
     return tx
       .repository('orders')
-      .withPolicy(createPolicy)
+      .withPolicy({ ...createPolicy, read: viewPolicy.read })
       .createOne({ values: { ...body, ownerId: user.id } });
   },
 });
@@ -264,23 +222,22 @@ c.header('Idempotency-Replayed', replayed ? 'true' : 'false');
 return c.json({ data }, replayed ? 200 : 201);
 ```
 
-実行時の重要仕様：
+実行時の重要ポイントは以下のとおりです。
 
-- **検証順とキー規則**：最初に `authorize()` を実行した後で `<13 桁ミリ秒タイムスタンプ>.<UUID v4>` 形式を検証します。形式不正は `400 INVALID_OPERATION_KEY`、24 時間超は `400 OPERATION_EXPIRED`、サーバー時刻より 60 秒超進んでいる場合は `400 OPERATION_CLOCK_SKEW`、同一キーで入力ダイジェストが異なる場合は `409 OPERATION_CONFLICT` を返します。
-- **初回実行時の JSON ラウンドトリップ**：`execute()` の戻り値は初回でも `JSON.parse(JSON.stringify(data))` を通るため（`Date` は ISO 文字列化）、初回とリプレイで応答形式が一致します。
-- **期限切れ領収書の自動削除**：デフォルトテンプレートの `SubmissionProvider` が `repositoryIdempotencyToken` を登録し、毎時 `pruneMutationReceipts()` を実行します。
+- **検証順序とキー形式**：最初に `authorize()` を実行し、その後に `<13桁ミリ秒タイムスタンプ>.<UUID v4>` 形式を検証します。形式不正は `400 INVALID_OPERATION_KEY`、24 時間超過は `400 OPERATION_EXPIRED`、サーバー時刻より 60 秒超進んでいる場合は `400 OPERATION_CLOCK_SKEW`、同一キーで入力ダイジェストが異なる場合は `409 OPERATION_CONFLICT` を返します。
+- **初回実行時の JSON ラウンドトリップ**：`execute()` の戻り値は初回実行時にも `JSON.parse(JSON.stringify(data))` を通ります（たとえば `Date` は ISO 文字列へ変換されます）。これにより、初回レスポンスとリプレイレスポンスの形式が一致します。
+- **自動クリーンアップ**：デフォルトテンプレートの `SubmissionProvider` が `repositoryIdempotencyToken` を登録しており、毎時自動で `pruneMutationReceipts()` を呼び出して期限切れレシートを削除します。
 
 ## Repository データ API の公開
 
-### Collection 設定、ポリシー適用と 9 種の操作
+### Collection 設定、ポリシーバインド、9 種類の操作
 
-単一 Collection への標準操作を公開する場合は、`defineRepositoryApiRoutes()` で `POST /api/{name}/{action}` をマウントします。対応する 9 操作は `findMany`、`findOne`、`count`、`exists`、`aggregate`、`groupBy`、`createOne`、`updateOne`、`deleteOne` です。
+主に単一 Collection に対する標準データ操作を公開したい場合は、`defineRepositoryApiRoutes()` で `POST /api/{name}/{action}` を素早く公開できます。対応する 9 種類の操作は `findMany`、`findOne`、`count`、`exists`、`aggregate`、`groupBy`、`createOne`、`updateOne`、`deleteOne` です。
 
 ```ts
-import type { Application } from '@nocobase/app-server/application';
 import { defineRepositoryApiRoutes } from '@nocobase/app-server/router';
 
-export const catalogRepoRoutes = defineRepositoryApiRoutes<Application>({
+export const catalogRepoRoutes = defineRepositoryApiRoutes({
   repositories: [
     {
       name: 'products',
@@ -305,30 +262,63 @@ export const catalogRepoRoutes = defineRepositoryApiRoutes<Application>({
 });
 ```
 
-- **動的ポリシーと認可連携**：静的 `policy` のほか、`principal(context)` と `policy: (principal) => RepositoryPolicy`（未解決時は `403 PRINCIPAL_REQUIRED`）、または認証ミドルウェアと `authz.database.authorizeRepository()` を組み合わせられます（[認可](authorization.md#汎用-repository-api-の認可)）。ポリシー内で `ref()` は使用できません。
-- **組み込み制約**：`Content-Type: application/json` 必須（違反時 `415 UNSUPPORTED_MEDIA_TYPE`）、組み込み **1 MiB** ボディ上限（`413 BODY_TOO_LARGE`）、ボディ内 `idempotencyKey` 禁止（`Idempotency-Key` ヘッダーを使用）、`computedFields` の列存在検証が適用されます。
+- **動的ポリシーと業務認可**：静的な `policy` に加え、`principal(context)` と `policy: (principal) => RepositoryPolicy` を渡す方式（`principal` が空の場合は `403 PRINCIPAL_REQUIRED`）、または認証ミドルウェアの後に `authz.database.authorizeRepository()` を配置してロールポリシーを動的注入する方式も選べます（詳細は [認可](authorization.md#汎用-repository-api-の認可) を参照）。ポリシー内では `ref()` を使用できません。
+- **セキュリティとサイズ制約**：すべての Repository API は `Content-Type: application/json` を必須とし（違反時は `415 UNSUPPORTED_MEDIA_TYPE`）、組み込みの **1 MiB** リクエストボディ上限（`413 BODY_TOO_LARGE`）を適用します。リクエストボディへの `idempotencyKey` 指定は禁止されており（`Idempotency-Key` ヘッダーを使用）、`computedFields` は Collection のカラム定義に対して検証されます。
 
-### ストリーム読み取り、戻り値の違いと冪等領収書
+### ストリーム読み取り、レスポンスの差異、冪等レシート
 
-- **既定ページ上限**：`findMany` の `maxLimit` 既定値は **`100`** で、リクエストの `limit` 省略時も `maxLimit` が適用されます。
-- **NDJSON ストリーム**：`POST /api/{name}/findMany` に `Accept: application/x-ndjson` を指定すると、1 行ずつ `{"type":"record","data":...}`、終端 `{"type":"end"}` またはエラー `{"type":"error","error":...}` をストリーム出力します。
-- **`findOne` の HTTP とクライアントの違い**：未該当時、HTTP レスポンスは `200` で `{ "data": null }` を返します。`@nocobase/api-client` の `api.repository('products').findOne(...)` は `null` を `undefined` に変換します。
-- **書き込み領収書**：`repositoryIdempotencyToken` 有効時、書き込み応答には常に `Idempotency-Replayed: true | false` が付与され、リプレイ時はポリシーダイジェストと現在閲覧権限を再確認します（権限不足は `403 REPLAY_FORBIDDEN`）。条件付き `read` 下での `deleteOne` は `{ "data": { "deleted": true } }` を返します。
+- **既定ページ上限**：`findMany` の `maxLimit` の既定値は **`100`** です。リクエストで `limit` を省略した場合も `maxLimit` が適用されます。
+- **NDJSON ストリーム読み取り**：`POST /api/{name}/findMany` に `Accept: application/x-ndjson` を送るとストリーム NDJSON レスポンスに切り替わり、`{"type":"record","data":...}` を 1 行ずつ出力し、終了フレーム `{"type":"end"}` またはエラーフレーム `{"type":"error","error":...}` で終端します。
+- **`findOne` の HTTP とクライアントの戻り値の違い**：該当レコードがない場合、HTTP API はステータス `200` で `{ "data": null }` を返します。`@nocobase/api-client` の `api.repository('products').findOne(...)` 経由で呼び出すと、クライアント側で自動的に `null` が `undefined` に変換されます。
+- **書き込み操作のレシート**：`repositoryIdempotencyToken` が有効な場合、書き込みレスポンスには常に `Idempotency-Replayed: true | false` ヘッダーが付与され、リプレイ時にはポリシーダイジェストと現在の閲覧権限の両方が再検証されます（権限超過時は `403 REPLAY_FORBIDDEN`）。テーブル全体ではない制限付き `read` ポリシーが適用された `deleteOne` は、`{ "data": { "deleted": true } }` を返します。
 
-## エラー処理、グローバル制限とルート上書き
+## Web ルートの作成
 
-### ApiError と統一エラー変換
+ブラウザ向けの HTML フラグメント、リダイレクト、保護されたファイルダウンロードは、`defineRootRoutes` でルートルーター `/` に登録します。
 
-`status`・`reason`・`domain`・`message`（任意の `httpStatus`・`localizedMessage`・`fieldViolations`・`metadata`）を指定して `ApiError` を送出すると、`/api` エラーハンドラーが `requestId` 付きで統一フォーマット化します。
+```ts
+import type { Application } from '@nocobase/app-server/application';
+import { defineRootRoutes } from '@nocobase/app-server/router';
+import { Hono } from 'hono';
+import { html } from 'hono/html';
 
-- `recognizeApiError()` は `ApiError`、Hono `HTTPException`、内部エラー以外の `@nocobase/db` `RepositoryError`（`fieldViolations`／`metadata` 保持）、数値 4xx `status` を持つ例外（`AuthorizationDeniedError` など）を自動認識します。
-- 未認識の例外は `/api` 最上位で内部情報を隠した `500 INTERNAL_ERROR` に変換されます。
+export const publicWebRoutes = defineRootRoutes<Application>(() => {
+  const router = new Hono();
 
-### ボディ上限、タイムアウトとレート制限設定
+  router.get('/status-card', (c) => {
+    const title = c.req.query('title') ?? 'Order Service';
+    // hono/html で埋め込み値を自動エスケープし XSS を防止する
+    return c.html(html`<!doctype html>
+      <html>
+        <body>
+          <h1>${title}</h1>
+        </body>
+      </html>`);
+  });
 
-デフォルトテンプレートの `server/config/api.ts` は `defineApiConfig()` で `/api` 全体の保護設定を宣言します（既定はすべて無効、変更反映には再起動が必要）。
+  router.get('/legacy-orders', (c) => c.redirect('/orders', 302));
+
+  return router;
+});
+```
+
+非公開ファイルをダウンロードさせる際は、必ず事前にサーバー側で認証と業務認可を実行し、`Cache-Control: private, no-store`、`X-Content-Type-Options: nosniff`、安全な `Content-Disposition` を設定してください。クライアントから渡されたパスをサーバーのファイルパスへ直接連結してはいけません。添付ファイル用途では [ファイルストレージ](file-storage.md) を優先して再利用します。
+
+## エラー処理、グローバル制限、プラグインルートの上書き
+
+### `ApiError` と統一エラー変換
+
+サービス層またはルート層から `ApiError`（必須：`status`、`reason`、`domain`、`message`、任意：`httpStatus`、`localizedMessage`、`fieldViolations`、`metadata`）を送出すると、`/api` のエラーハンドラーが自動で統一構造と `requestId` を出力します。
+
+- `recognizeApiError()` は `ApiError`、Hono の `HTTPException`、内部エラー以外の `@nocobase/db` の `RepositoryError`（`fieldViolations` と `metadata` を保持）、および 4xx の `status` を持つ例外（`AuthorizationDeniedError` など）を自動認識します。
+- 認識されない未知の例外は `/api` の最上位でスタックトレースや内部詳細を漏らさない `500 INTERNAL_ERROR` に集約されます。
+
+### ボディ上限、タイムアウト、レート制限の設定
+
+デフォルトテンプレートの `server/config/api.ts` でグローバルな `/api` 保護項目が宣言されています（既定ではすべて無効、変更反映には再起動が必要です）。
 
 ```yaml
+# config.yml
 api:
   bodyLimit: 2mb
   timeout: 30s
@@ -337,41 +327,37 @@ api:
     window: 1m
 ```
 
-- 環境変数 `API_BODY_LIMIT`・`API_TIMEOUT` で上書き可能です（`api.rateLimit` に組み込み環境変数はありません）。
-- **`bodyLimit`**：超過時は `413`（`status: 'INVALID_ARGUMENT'`、`reason: 'BODY_TOO_LARGE'`）。
-- **`timeout`**：超過時は `504` ではなく **`503 UNAVAILABLE`（`reason: 'REQUEST_TIMEOUT'`）** を返します。開始済みストリーム応答は中断せず、**実行中の非同期ハンドラーもキャンセルできません**（重い処理は [バックグラウンドジョブ](jobs.md) へ逃がしてください）。`/api/healthz` は対象外です。
-- **`rateLimit`**：クライアント IP ごとの**プロセス内固定ウィンドウ制限**（最大 100,000 IP 追跡、IP 不明時はスキップ、`/api/healthz` 対象外）で、超過時は `429 RESOURCE_EXHAUSTED`（`reason: 'RATE_LIMITED'`、`Retry-After` ヘッダー付き）を返します。マルチインスタンス環境ではノード別カウントとなるため、全体制限はリバースプロキシやゲートウェイで行います。
+- 環境変数 `API_BODY_LIMIT` と `API_TIMEOUT` がそれぞれ `api.bodyLimit` と `api.timeout` を上書きします（`api.rateLimit` に組み込みの環境変数はありません）。
+- **`bodyLimit`**：上限超過時は `413`（`status: 'INVALID_ARGUMENT'`、`reason: 'BODY_TOO_LARGE'`）を返します。
+- **`timeout`**：タイムアウト時は `504` ではなく **`503 UNAVAILABLE`**（`reason: 'REQUEST_TIMEOUT'`）を返します。すでに送信開始したストリーム応答は中断されず、**バックグラウンドで実行中の非同期ハンドラーをキャンセルすることもできません**（時間のかかる処理は明示的にタイムアウトを検査するか、[バックグラウンドジョブ](jobs.md) へ委譲してください）。`/api/healthz` はタイムアウト制限の対象外です。
+- **`rateLimit`**：クライアント IP ごとに**プロセス内固定ウィンドウのレート制限**を行います（最大 100,000 IP まで追跡、IP を取得できない場合はスキップ、`/api/healthz` は対象外）。上限超過時は `429 RESOURCE_EXHAUSTED`（`reason: 'RATE_LIMITED'`、`Retry-After` ヘッダー付き）を返します。マルチインスタンス構成ではノードごとに独立してカウントされるため、全体でのレート制限はゲートウェイ層で設定してください。
 
-### パス衝突検証とプラグインルートの安全な上書き
+### プラグインルートの安全な上書き
 
-起動時に `/api` 配下の全マウント／転送ルートに対してメソッド＋正規化パスの重複検査が行われ（`/orders/:id` と `/orders/:orderId` は衝突、`ALL` は全メソッドと衝突）、重複があれば起動を中止します。
-
-公式プラグインの API をカスタマイズする場合はイジェクト機能を使います。
+起動時に `/api` 配下のすべてのマウント済みルートと転送ルートに対してパラメーター正規化後の衝突チェックが実行され、重複が見つかると即座に起動が中断されます（内部パイプラインは [プラグインのアセンブリ仕組み](../../framework/plugin-assembly.md) を参照）。公式プラグインの API エンドポイントをカスタマイズする場合は、まずイジェクトコマンドを使用します。
 
 ```bash
 pnpm nocobase plugin eject <plugin> --list
 pnpm nocobase plugin eject <plugin> <unit>
 ```
 
-`server/overrides/_app/` 配下を手動で追加・削除した場合は、必ず `pnpm nocobase plugin eject --sync` を実行して `server/overrides/index.ts` を再生成してください。上書きルートはミドルウェアを各ルートへインライン指定する必要があり、`router.use()` や `router.all()` の使用、アプリ独自ルートや転送ディスパッチャールートの上書き、同一ルートの二重上書きは起動エラーになります。詳細は [プラグインのイジェクトとソース上書き](../../plugins/delivery/source-customization.md) を参照してください。
+`server/overrides/_app/` 配下で上書きファイルを手動追加または削除した場合は、必ず `pnpm nocobase plugin eject --sync` を実行して `server/overrides/index.ts` を再生成してください。上書きルーターではミドルウェアを個別ルートにインライン指定する必要があり、`router.use()` や `router.all()` の使用は禁止されています。また、アプリ独自のルートや転送ルートの上書き、同一エンドポイントの重複上書きはできません。詳細は [ソースコードカスタマイズ](../../plugins/delivery/source-customization.md) を参照してください。
 
-## OpenAPI ドキュメントと CLI 検証
+## OpenAPI ドキュメントと CLI 契約チェック
 
-### describeRoute、セキュリティ宣言と Agent 受け入れ
+### `describeRoute`、セキュリティ宣言、Agent の受け入れ
 
-`describeRoute()` は必ず `@nocobase/app-server/router` からインポートしてください。`security` は OpenAPI 3.1 出力だけでなく**実行時クレデンシャル検証**にも使われます。
+`describeRoute()` は必ず `@nocobase/app-server/router` からインポートしてください。その `security` フィールドは**実行時の認証情報検証**にも関与します。
 
-- `auth.required()`／`auth.optional()` は**対象エンドポイント自身**の `describeRoute({ security })`（`router.use(...)` の記述は対象外）を読み取り、Agent `runToken` などの発行済みクレデンシャルを受け入れるか判定します。
-- ルート単位の `security` はグローバル既定を上書きします。業務 API では `@nocobase/app-plugin-authentication/server` の `credentialRouteSecurity`（`cookieAuth`・`bearerAuth`・`apiKeyAuth`・`runToken` を含む）と `auth.required({ scopedKeys: true })` を併用してください。
+- `auth.required()` または `auth.optional()` の実行時、フレームワークは**対象エンドポイント自身**に付与された `describeRoute({ security })` のみを読み取り（`router.use(...)` に載せた記述は無効）、現在の認証情報（Agent の `runToken` など）がそのルートへアクセスできるか判定します。
+- ルートレベルの `security` はグローバル既定宣言を上書きします。通常の業務 API では `@nocobase/app-plugin-authentication/server` がエクスポートする `credentialRouteSecurity`（`cookieAuth`、`bearerAuth`、`apiKeyAuth`、`runToken` を網羅）と `auth.required({ scopedKeys: true })` をセットで使用します。
 - **`openapi check` の 2 つの必須ルール**：
-  1. `{ runToken: [] }` を受け入れるすべてのルートは `...cliRoute({ action: '<resource>/<action>' })`（または `requiresAny`）の併用が必須です。
-  2. アプリ独自のすべての `GET` ルート（`hide: true` を含む）は、`{ runToken: [] }`＋`cliRoute` を宣言するか、空でない `'x-agent-read-opt-out': '<理由>'` を明記する必要があります。
+  1. `{ runToken: [] }` を受け入れるすべてのルートは、`...cliRoute({ action: '<resource>/<action>' })`（または `requiresAny`）を同時に宣言しなければならず、未宣言だとチェックに失敗します。
+  2. アプリ独自のすべての `GET` ルート（`hide: true` を設定したものを含む）は、`{ runToken: [] }` と `cliRoute` を開放するか、空でない `'x-agent-read-opt-out': '<理由>'` を記述する必要があります。
 
-### Swagger ドキュメント、エクスポートと自動チェック
+### Swagger ドキュメントと自動契約テスト
 
-実行中のアプリでは `/api/swagger`（UI）と `/api/swagger/docs`（JSON）で仕様を確認できます。閲覧制御やカスタムフラグメント追加には `apiDocsToken`（`addAccess`・`addFragment`・`addApiRouter`・`invalidate`）を利用します。
-
-ルートやスキーマの変更後に静的検証とエクスポートを実行します。
+実行中は `/api/swagger`（対話ドキュメント）と `/api/swagger/docs`（JSON ドキュメント）でエンドポイント一覧を確認できます。権限によるドキュメント表示制御やカスタムフラグメントの追加が必要な場合は `apiDocsToken` を解決します。ルートやスキーマを変更した後は、静的検証とエクスポートを実行してください。
 
 ```bash
 pnpm nocobase openapi check
@@ -379,7 +365,7 @@ pnpm nocobase openapi check --all
 pnpm nocobase openapi export --output openapi.json
 ```
 
-自動テストでは統合ヘルパー `findApiDocumentProblems(app, { applicationOnly: true })` を呼び出すだけで、未宣言ルート、Agent 読み取り準拠、`runToken` アクション紐付け、`operationId`/`tags`/`summary` 欠落・重複、CLI グループ整合性、スキーマ `$ref` 妥当性を一括検証できます。
+アプリテストでは `findApiDocumentProblems(app, { applicationOnly: true })` を直接呼び出すことで、未宣言ルート、Agent 読み取り許可、`runToken` アクション紐付け、`operationId` / `tags` / `summary` の欠落や重複、`$ref` の妥当性を一括チェックできます（テスト環境の構築は [テスト](../testing.md) を参照）。
 
 ```ts
 import { findApiDocumentProblems } from '@nocobase/app-server/router';
@@ -393,11 +379,10 @@ it('passes OpenAPI and CLI contract checks', async () => {
 });
 ```
 
-## 検証とテスト
+## 関連ドキュメント
 
-分離テスト環境で次を確認します（[テスト](../testing.md)）。
-
-- **静的契約**：`pnpm nocobase openapi check` と `pnpm nocobase authorization check` がエラー 0 件で通ること。
-- **アクセス境界**：未認証で `401`、権限不足で `403`、スコープ付き API キーと Agent `runToken` が許可済みルートのみ呼び出せること。
-- **検証と冪等性**：不正入力で `400` と想定 `fieldViolations` が返り、同一 `Idempotency-Key`・同一入力の再送で `Idempotency-Replayed: true`、入力改変で `409 OPERATION_CONFLICT` になること。
-- **Repository と制限**：HTTP `findOne` 未該当時の `{ data: null }`、NDJSON ストリーム、`bodyLimit`/`timeout`/`rateLimit` 超過時の `413`/`503`/`429` を確認します。
+- 完全な HTTP プロトコルとエラーコード一覧：[HTTP API 規約](../../reference/http-api.md)
+- サーバー認証ミドルウェア、ロールガード、データ範囲：[認可](authorization.md)
+- 複雑な業務ロジックの切り出しと複数入口からの再利用：[サービスとコンテナ](services-and-container.md)
+- `/api` ルート重複排除とインプレース上書きの内部パイプライン：[プラグインのアセンブリ仕組み](../../framework/plugin-assembly.md)
+- プラグインのサーバー側ルートのイジェクトと上書き：[ソースコードカスタマイズ](../../plugins/delivery/source-customization.md)

@@ -1,22 +1,189 @@
 ---
 title: Services and container
-metaDescription: "Organize stateless server services in NocoBase 3 with ServiceToken, ServiceContainer, and ServiceProvider: exact startup and shutdown lifecycle, calling services from HTTP/CLI/jobs, policies, transactions, and domain errors."
+metaDescription: "Learn server-side business services and dependency injection in NocoBase 3 step by step: four core concepts, creating and calling your first service in four steps, frequently used built-in tokens, lifecycle hook pitfalls, plus policies, transactions, and multi-entrypoint reuse."
 ---
 
-Server services encapsulate validation, database access, transactions, and domain rules so HTTP routes, application CLI commands, and background jobs share the same implementation. NocoBase 3 wires framework capabilities, plugins, and application services through the lightweight container and lifecycle registry in `@nocobase/service-provider`.
+Putting business logic directly inside HTTP routes quickly blocks reuse across application CLI commands, background jobs, and integration tests. Hanging services off module-level globals fails to access database, logging, and plugin dependencies wired at runtime, causes cross-contamination across multiple applications or concurrent tests, and leaves no ordered resource cleanup on shutdown.
 
-## Service boundaries and container contract
+Pure utility functions or stateless calculations (such as formatting or pure validation) can simply be imported with plain TypeScript `export`, **without** placing them in the container. When a business capability depends on framework or plugin services, needs reuse across routes, CLI commands, and background jobs, or needs initialization and cleanup during startup and shutdown, encapsulate it as a business service managed by `@nocobase/service-provider`. The framework uses explicit `ServiceToken` objects and zero decorators; each `Application` maintains an independent lazy-singleton `ServiceContainer` with no implicit request scope.
 
-### Designing stateless services with dependency injection
+> [!TIP]
+> This page focuses on hands-on server application development. For deep dives into the container's four-state machine, cross-package token identity splitting, full phase barriers, and three-runtime startup order, see [Dependency injection container](../../framework/dependency-injection.md) and [Startup lifecycle](../../framework/startup-lifecycle.md).
 
-Keep **reusable domain rules** in services and **transport concerns** in entrypoints:
+## Four core concepts
+
+Before writing code, clarify the role of each of the four concepts:
+
+| Concept | Role | Typical pattern |
+| --- | --- | --- |
+| **Service** | Plain TypeScript class encapsulating concrete business logic | `class OrderService { ... }` |
+| **ServiceToken** | Strongly typed lookup key for a service that preserves full types when registering or resolving | `createServiceToken<OrderService>('app/order-service')` |
+| **ServiceContainer** | Application-scoped singleton registry managing instances and dependency resolution | `container.singleton(...)` / `container.resolve(...)` |
+| **ServiceProvider** | Registers services into the container and hooks into application startup and shutdown lifecycles | `class OrdersProvider extends ServiceProvider<Application>` |
+
+The end-to-end flow takes only four steps: **define the Service and Token -> register it in the Provider's `register()` -> add the Provider to `server/providers/index.ts` -> call `resolve(token)` in routes, commands, or jobs**.
+
+## Quick start: create and call your first service
+
+The minimal example below wires an end-to-end business service first, without layering authorization, transactions, or OpenAPI annotations yet.
+
+### Step 1: Write the service class and token
+
+Create `server/services/order-service.ts`, accept long-lived dependencies (such as `DatabaseManager`) in the constructor, and export the matching `ServiceToken` from the same module:
+
+```ts
+import type { DatabaseManager } from '@nocobase/db';
+import { createServiceToken } from '@nocobase/service-provider';
+
+export class OrderService {
+  constructor(private readonly db: DatabaseManager) {}
+
+  async getOrderSummary(orderId: string) {
+    return this.db.repository('orders').findOne({
+      filter: { id: orderId },
+      select: (s) => s.fields('id', 'orderNo', 'status', 'amount'),
+    });
+  }
+}
+
+export const orderServiceToken =
+  createServiceToken<OrderService>('app/order-service');
+```
+
+### Step 2: Register the service in a ServiceProvider
+
+Create `server/providers/orders.ts` and register `OrderService` as a lazy singleton inside the synchronous `register()` method (the factory parameter `resolver` is a read-only view for resolving other framework or business tokens):
+
+```ts
+import type { Application } from '@nocobase/app-server/application';
+import { databaseManagerToken } from '@nocobase/db';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { OrderService, orderServiceToken } from '../services/order-service.js';
+
+export default class OrdersProvider extends ServiceProvider<Application> {
+  readonly name = 'app/orders';
+
+  override register(): void {
+    this.app.container.singleton(
+      orderServiceToken,
+      (resolver) => new OrderService(resolver.resolve(databaseManagerToken)),
+    );
+  }
+}
+```
+
+Each provider's `name` must be unique within the application; duplicate names throw immediately during registration. When services depend on one another, simply call `resolver.resolve(otherServiceToken)` inside the factory. For pure unit tests, bypass the container directly with `new OrderService(fakeDb)` (see [Testing](../testing.md)).
+
+### Step 3: Add the provider to the application provider list
+
+Append `OrdersProvider` to `server/providers/index.ts` while keeping the default template's built-in providers:
+
+```ts
+import TestDataProvider from '../test-data/provider.js';
+import ConversationSharingProvider from './conversation-sharing.js';
+import OrdersProvider from './orders.js';
+import SubmissionProvider from './submission.js';
+import type { ApplicationServiceProviderConstructor } from '@nocobase/app-server/application';
+
+const serviceProviders: readonly ApplicationServiceProviderConstructor[] = [
+  SubmissionProvider,
+  ConversationSharingProvider,
+  TestDataProvider,
+  OrdersProvider,
+];
+
+export default serviceProviders;
+```
+
+During startup, plugin-registered providers always run before the application's own `serviceProviders`, so application providers can safely resolve tokens exported by official plugins.
+
+### Step 4: Resolve and mount in an HTTP route
+
+Create `server/routes/orders.ts` and resolve the service via `app.container.resolve(orderServiceToken)` (for authentication, authorization, validation, and OpenAPI declarations needed on production routes, see [Routes](routes.md) and [Authorization](authorization.md)):
+
+```ts
+import type { Application } from '@nocobase/app-server/application';
+import { defineApiRoutes } from '@nocobase/app-server/router';
+import { Hono } from 'hono';
+import { orderServiceToken } from '../services/order-service.js';
+
+export const orderRoutes = defineApiRoutes<Application>((app) => {
+  const orders = app.container.resolve(orderServiceToken);
+  const router = new Hono();
+
+  router.get('/orders/:id/summary', async (c) => {
+    const summary = await orders.getOrderSummary(c.req.param('id'));
+    return c.json({ data: summary });
+  });
+
+  return router;
+});
+```
+
+Then append `orderRoutes` to the exported array in `server/routes/index.ts` to activate it (accessible at `/api/orders/:id/summary`):
+
+```ts
+import { orderRoutes } from './orders.js';
+
+const routes: readonly AppRouteContribution<Application>[] = [
+  manifest,
+  orderRoutes,
+];
+
+export default routes;
+```
+
+## Common built-in service tokens and lifecycle pitfalls
+
+### Frequently injected server built-in tokens
+
+Inside `ServiceProvider` factories or lifecycle hooks, import these commonly used built-in tokens from their dedicated subpaths (for the complete reference, see [Service tokens](../../reference/service-tokens.md)):
+
+| Token | Recommended import subpath | Purpose |
+| --- | --- | --- |
+| `databaseManagerToken` | `@nocobase/db` | Database connections, Repositories, and transaction management |
+| `loggingToken` | `@nocobase/app-server/logging` | Module-scoped structured loggers (`getLogger('orders')`) |
+| `cachingToken` | `@nocobase/app-server/caching` | Application caching, counters, and Bloom filters |
+| `driveManagerToken` | `@nocobase/app-server/drive` | Local, S3, OSS, and other file storage drivers |
+| `jobExecutorServiceToken` | `@nocobase/app-server/jobs` | Registering and scheduling asynchronous background and recurring jobs |
+| `authenticationToken` | `@nocobase/app-plugin-authentication/server` | Authentication instance and route guard middlewares (`required()` / `optional()`) |
+| `authorizationToken` | `@nocobase/app-plugin-authorization/server` | Server authorization guard middlewares and data policy evaluation |
+
+### Choosing lifecycle hooks and avoiding pitfalls
+
+Beyond `register()`, `ServiceProvider` executes phase barriers in order: `boot()` -> *(mount HTTP routes)* -> `start()` -> `ready()`, and runs `shutdown()` in **reverse registration order** on shutdown or startup failure (for the complete sequence and container invariants, see [Startup lifecycle](../../framework/startup-lifecycle.md) and [Dependency injection container](../../framework/dependency-injection.md)). Avoid four common pitfalls in application development:
+
+- **`register()` is strictly synchronous; forbid I/O and early reads of writable config**: Only register `singleton()` / `instance()` bindings here. Place initialization that depends on the database, full configuration, or event subscriptions in `boot()`, and active runtime components such as queue consumers or schedulers in `start()`.
+- **Do not invoke `start()`-only components at the top level of route factories**: Because `defineApiRoutes` executes after `boot()` and before `start()`, route factories may resolve business services at top level, but capabilities started in `start()` must be called at request-handling time.
+- **Lookup uses token object identity, and singletons must never store request state**: Always import the exact same token from a single module (never call `createServiceToken('same-name')` twice). Singletons are shared across all concurrent requests, so the current user, transaction `tx`, and `RepositoryPolicy` must be passed as method arguments.
+- **`shutdown()` must be idempotent and use `resolveIfCreated()` to release owned resources**: If startup fails partway through, the system invokes `shutdown()` in reverse order for every reached provider. Never call `resolve()` in `shutdown()` (which would trigger lazy construction), and never close borrowed shared framework services:
+
+```ts
+override async boot(): Promise<void> {
+  // Place initialization that depends on the database or mounted config store in boot()
+}
+
+override async shutdown(): Promise<void> {
+  const service = this.app.container.resolveIfCreated(orderServiceToken);
+  if (!service) return;
+  await service.close();
+}
+```
+
+## Production patterns and multi-entrypoint reuse
+
+### Responsibility boundaries between services and entrypoints
+
+Keep **reusable domain rules** in the service layer and **transport and protocol details** in the entrypoint layer:
 
 | Layer | Owns | Does not own |
 | --- | --- | --- |
-| **Entrypoint (HTTP route / CLI / job)** | Authentication, request/flag parsing, resolving authorization policies, formatting HTTP statuses or CLI output | Cross-table invariants, transaction orchestration, direct DB details |
-| **Service** | Reading/writing data, domain state transitions, transactions and `afterCommit`, throwing typed domain errors | Hono `Context`, per-request mutable state on `this`, HTTP `Response` objects |
+| **Entrypoint (route / CLI / background job)** | Authentication, parsing request parameters or command options, evaluating authorization policies, mapping HTTP status codes or CLI output | Cross-table business validation, transaction orchestration, direct database write assembly |
+| **Business service** | Data reads and writes, domain state validation, managing transactions and `afterCommit`, throwing domain errors with business semantics | Depending on Hono `Context`, caching per-request state, constructing HTTP `Response` objects |
 
-Inject long-lived dependencies (such as `DatabaseManager` or `Logging`) through the constructor, and pass per-call values (actor ID, `RepositoryPolicy`, or an enclosing transaction connection) as method arguments:
+### Passing authorization policies, transactions, and domain errors
+
+Pass **per-call context** (such as the acting user `actorId` and an optional `policy`) as method arguments, apply `withPolicy()` inside a transaction, and throw domain exceptions decoupled from HTTP:
 
 ```ts
 import type { DatabaseManager, RepositoryPolicy } from '@nocobase/db';
@@ -32,15 +199,16 @@ export class OrderServiceError extends Error {
 }
 
 export class OrderService {
-  constructor(private readonly database: DatabaseManager) {}
+  constructor(private readonly db: DatabaseManager) {}
 
   async confirmOrder(
     orderId: string,
     actorId: string,
-    policy: RepositoryPolicy,
+    policy?: RepositoryPolicy,
   ) {
-    return this.database.transaction(async (tx) => {
-      const orders = tx.repository('orders').withPolicy(policy);
+    return this.db.transaction(async (tx) => {
+      const repo = tx.repository('orders');
+      const orders = policy ? repo.withPolicy(policy) : repo;
       const order = await orders.findOne({ filter: { id: orderId } });
       if (!order) {
         throw new OrderServiceError('ORDER_NOT_FOUND', 'Order not found.');
@@ -60,234 +228,51 @@ export class OrderService {
 }
 ```
 
-### ServiceToken and container methods
-
-Declare typed tokens with `createServiceToken<T>(name)`:
+In HTTP routes, resolve `authenticationToken` (`auth`) and `authorizationToken` (`authz`), compute the current request's `policy` to pass into the service, and map domain errors consistently to `ApiError` exported from `@nocobase/app-server/router` (for transactions and post-commit hooks, see [Transactions](../database/transactions.md) and [Data change events](../database/events.md)):
 
 ```ts
-import { createServiceToken } from '@nocobase/service-provider';
-import type { OrderService } from './order-service.js';
+// Resolve auth / authz from the container via authenticationToken / authorizationToken
+// Import ApiError from @nocobase/app-server/router
+router.post('/orders/:id/confirm', auth.required(), authz.guard(ORDERS_CONFIRM), async (c) => {
+  const { user } = c.get('auth')!;
+  const policy = await c.var.authz.policy(ORDERS_CONFIRM);
 
-export const orderServiceToken =
-  createServiceToken<OrderService>('app/order-service');
-```
-
-`ServiceContainer` exposes five methods:
-
-| Method | Behavior |
-| --- | --- |
-| `instance(token, value)` | Registers a pre-built value or instance with no lazy factory |
-| `singleton(token, factory)` | Registers a lazy singleton factory (**must be synchronous**; created and cached on first `resolve`) |
-| `has(token)` | Returns whether the token is registered |
-| `resolve(token)` | Resolves the service; throws on missing token or circular dependency |
-| `resolveIfCreated(token)` | Returns an already-created singleton (or `instance`), or `undefined` without triggering lazy creation |
-
-Important container invariants:
-
-- **Lookup by object identity**: The container keys its internal `Map` by the `token` reference, not by its `name` string. Always import the shared token constant instead of calling `createServiceToken()` twice with the same name.
-- **No rebinding or request scope**: Registering the same token twice throws immediately. There is no transient or request scope; pass per-request values as method arguments.
-- **Circular dependencies and cached failures**: Cycles throw with the full resolution chain. If a `singleton` factory throws, the binding stays failed and rethrows the cached error on later lookups rather than retrying construction.
-
-## Provider registration and application wiring
-
-### Writing a ServiceProvider
-
-Extend `ServiceProvider<Application>`, bind services synchronously in `register()`, and run async initialization and cleanup in lifecycle hooks:
-
-```ts
-import type { Application } from '@nocobase/app-server/application';
-import { databaseManagerToken } from '@nocobase/db';
-import { ServiceProvider } from '@nocobase/service-provider';
-import { OrderService } from '../services/order-service.js';
-import { orderServiceToken } from '../services/tokens.js';
-
-export default class OrdersProvider extends ServiceProvider<Application> {
-  readonly name = 'app/orders';
-
-  override register(): void {
-    this.app.container.singleton(
-      orderServiceToken,
-      (container) => new OrderService(container.resolve(databaseManagerToken)),
-    );
+  try {
+    const result = await orders.confirmOrder(c.req.param('id'), user.id, policy);
+    return c.json({ data: result });
+  } catch (error) {
+    if (error instanceof OrderServiceError) {
+      throw new ApiError({
+        status: error.code === 'ORDER_NOT_FOUND' ? 'NOT_FOUND' : 'FAILED_PRECONDITION',
+        reason: error.code,
+        domain: 'orders',
+        message: error.message,
+      });
+    }
+    throw error;
   }
-
-  override async boot(): Promise<void> {
-    // Run DB- or config-store-dependent initialization here
-  }
-
-  override async shutdown(): Promise<void> {
-    // Use resolveIfCreated so shutdown never lazily constructs an unused service
-    const service = this.app.container.resolveIfCreated(orderServiceToken);
-    if (!service) return;
-  }
-}
-```
-
-- Every provider's `name` must be unique within the application or `addServiceProvider()` throws.
-- `app.addServiceProvider(ProviderClass, ...args)` forwards extra constructor arguments, and static `requiredConfigSections` can declare required configuration sections.
-- To register a custom non-`/ws` WebSocket path under the default WebSocket runtime, resolve `webSocketRegistryToken` from `@nocobase/app-server/application`.
-
-### Default template assembly and registration order
-
-The default application template splits server wiring into three files:
-
-1. **`server/app.ts`**: Builds `Application` via `createAppFromRuntime(runtime)`. The `Application` constructor auto-registers core config, router, mailer, and default realtime providers; `app.ts` then adds 12 framework providers (database, i18n, logging, caching, ID generator, secrets, session, drive, queue, jobs, message broker, and runtime modules), HTTP middlewares, `/api/healthz`, `app.addRuntimeContributions(runtime)`, SPA fallback routes, and `AuditProvider`.
-2. **`server/runtime.ts`**: Combines config, plugins, providers, routes, route overrides, and server locales via `defineAppRuntime(...)`.
-3. **`server/providers/index.ts`**: Exports application-owned providers. The default template includes `SubmissionProvider`, `ConversationSharingProvider`, and `TestDataProvider`; append your own providers while keeping the defaults:
-
-```ts
-import type { ApplicationServiceProviderConstructor } from '@nocobase/app-server/application';
-import ConversationSharingProvider from './conversation-sharing.js';
-import OrdersProvider from './orders.js';
-import SubmissionProvider from './submission.js';
-import TestDataProvider from './test-data.js';
-
-const serviceProviders: readonly ApplicationServiceProviderConstructor[] = [
-  SubmissionProvider,
-  ConversationSharingProvider,
-  TestDataProvider,
-  OrdersProvider,
-];
-
-export default serviceProviders;
-```
-
-`addRuntimeContributions()` registers plugin providers before application `serviceProviders`, so application providers can safely resolve plugin tokens during `boot()` and `start()`.
-
-## Application lifecycle and resource cleanup
-
-### Startup phase order and route registration timing
-
-When `await app.start()` runs (either explicitly or lazily on the first `app.fetch()` / WebSocket upgrade), phases execute in this exact order:
-
-1. **Pre-validation and storage lock**: Validates store-independent configuration rules (`AppConfigInvalidError` on failure) and acquires the application storage lock when `drive` or `database` is configured.
-2. **`register()`**: Runs every provider's synchronous `register()` and registers realtime `/ws` routes. Do not perform database or network I/O here.
-3. **Database-first boot and config store attachment**: Runs `DatabaseProvider.boot()` first, immediately attaches the database config store (running full config validation) and calls `registerLocales()`, and only then runs `boot()` on all remaining providers.
-4. **Route mounting (`registerRoutes()`)**: Runs **between `boot()` and `start()`**. Route factories can resolve services prepared in `register()` and `boot()`, but must **not** assume resources initialized in `start()` (such as queue `setup()` or concurrency managers) are ready during route mounting—resolve or invoke those inside request handlers instead.
-5. **`start()`**: Starts background job/queue workers, schedulers, concurrency backends, and other active runtime components.
-6. **`ready()`**: All providers are started; suitable for hooks that require started services (such as obtaining a concurrency lock manager).
-7. **Sample data (`buildSampleData()`)**: Runs `sampleDataToken` builders after every provider is `ready()`.
-
-See [Startup lifecycle](../../framework/startup-lifecycle.md) and [Dependency injection](../../framework/dependency-injection.md) for internal framework details.
-
-### Graceful shutdown and failure rollback
-
-- **Reverse order**: `app.shutdown()` invokes `shutdown()` in reverse registration order on every provider that reached `register()` or later (including providers that only completed `register()` or `boot()`).
-- **Automatic rollback on startup failure**: If `boot()`, `start()`, or `ready()` throws, the registry automatically runs reverse `shutdown()` across all already-touched providers (wrapping double failures in `AggregateError`). A throw during `register()` does not trigger `shutdown()`.
-- **Idempotent cleanup**: Always guard cleanup with `container.resolveIfCreated(token)` so shutdown never instantiates lazy singletons that were never used.
-
-## Calling services from each entrypoint
-
-### From HTTP routes
-
-HTTP routes authenticate, authorize, validate input, call the service, and translate domain errors to `ApiError` (see [Routes](routes.md) and [Authorization](authorization.md)):
-
-```ts
-import type { Application } from '@nocobase/app-server/application';
-import {
-  authenticationToken,
-  credentialRouteSecurity,
-  type AuthEnv,
-} from '@nocobase/app-plugin-authentication/server';
-import {
-  authorizationToken,
-  type AuthorizationEnv,
-} from '@nocobase/app-plugin-authorization/server';
-import {
-  ApiError,
-  apiErrorResponses,
-  cliRoute,
-  dataResponse,
-  defineApiRoutes,
-  describeRoute,
-} from '@nocobase/app-server/router';
-import { Hono } from 'hono';
-import { z } from 'zod';
-import { ORDERS_CONFIRM } from '../../shared/access.js';
-import { OrderServiceError } from '../services/order-service.js';
-import { orderServiceToken } from '../services/tokens.js';
-
-export const orderRoutes = defineApiRoutes<Application>((app) => {
-  const auth = app.container.resolve(authenticationToken);
-  const authz = app.container.resolve(authorizationToken);
-  const orders = app.container.resolve(orderServiceToken);
-  const router = new Hono<AuthEnv & AuthorizationEnv>();
-
-  router.post(
-    '/orders/:id/confirm',
-    auth.required({ scopedKeys: true }),
-    authz.guard(ORDERS_CONFIRM),
-    describeRoute({
-      tags: ['Orders'],
-      operationId: 'confirmOrder',
-      summary: 'Confirm an order',
-      security: credentialRouteSecurity,
-      ...cliRoute({ action: 'orders/confirm' }),
-      responses: {
-        200: dataResponse(z.object({ id: z.string(), status: z.string() })),
-        ...apiErrorResponses,
-      },
-    }),
-    async (c) => {
-      const { user } = c.get('auth')!;
-      const policy = await c.var.authz.policy(ORDERS_CONFIRM);
-      try {
-        const result = await orders.confirmOrder(
-          c.req.param('id'),
-          user.id,
-          policy,
-        );
-        return c.json({ data: result });
-      } catch (error) {
-        if (error instanceof OrderServiceError) {
-          throw new ApiError({
-            status:
-              error.code === 'ORDER_NOT_FOUND'
-                ? 'NOT_FOUND'
-                : 'FAILED_PRECONDITION',
-            reason: error.code,
-            domain: 'orders',
-            message: error.message,
-          });
-        }
-        throw error;
-      }
-    },
-  );
-
-  return router;
 });
 ```
 
-### From application CLI commands
+### Reusing services in CLI commands and background jobs
 
-Application commands (see [Application commands](../cli/app-commands.md)) use `this.withApp()`, which creates an `Application` without starting it and guarantees `shutdown()` on return or throw. Choose the minimum startup level needed:
-
-- Call `app.registerProviders()` when you only need registered config or in-memory services without booting the database or workers;
-- Call `await app.start()` when the command needs database connections or started runtime services:
+- **Application CLI commands** (see [Writing app commands](../cli/app-commands.md)): Create an application on demand with `this.withApp(async ({ app }) => ...)` so cleanup runs automatically when the callback finishes or throws. Call `app.registerProviders()` when you only need lightweight services or static config, or call `await app.start()` when you need database access and full runtime services:
 
 ```ts
-await this.withApp(async (app) => {
+await this.withApp(async ({ app }) => {
   await app.start();
   const orders = app.container.resolve(orderServiceToken);
-  await orders.confirmOrder(orderId, 'cli-operator', fullSystemPolicy);
+  // System-level maintenance commands can omit policy; construct and pass a RepositoryPolicy explicitly when acting under a specific user's permissions
+  await orders.confirmOrder(orderId, 'cli-operator');
 });
 ```
 
-### From background jobs
+- **Background jobs** (see [Background jobs](jobs.md)): Background jobs have no HTTP request context. Typically you resolve `jobExecutorServiceToken` in a provider's `boot()` to register job handlers and start the executor in `start()`. When a job must enforce a specific user's permissions, call `authz.for(identity)` explicitly and pass `subjects` (see [Authorization](authorization.md)).
 
-Background jobs run outside HTTP requests. Resolve your business service during `boot()`/`start()` and pass it into your job class or schedule handler via `jobExecutorServiceToken` (see [Background jobs](jobs.md)). When a background job must act under a user's permissions, evaluate access explicitly with `authz.for(identity)` and include `subjects` (see [Authorization](authorization.md)).
+## Related documentation
 
-## Policies, transactions, and domain errors
-
-- **Pass policies explicitly**: Accept a pre-computed `RepositoryPolicy` (or slot map) on user-facing service methods and bind it with `tx.repository(name).withPolicy(policy)` so row- and field-level rules are never bypassed.
-- **Transactions and post-commit work**: Group multi-step writes inside `database.transaction(async (tx) => ...)` using `tx` exclusively. Register post-commit realtime pushes or cache invalidations with `tx.afterCommit(...)` (calling `afterCommit()` after the transaction finishes throws); see [Transactions](../database/transactions.md) and [Data change events](../database/events.md).
-- **Keep domain errors transport-agnostic**: Throw typed domain errors (such as `OrderServiceError`) from services instead of building HTTP responses, letting routes map them to `ApiError`, CLI commands to exit codes, and jobs to retry decisions.
-
-## Verification and testing
-
-Test service wiring and lifecycle behavior against a real container or isolated test database (see [Testing](../testing.md)):
-
-- **Container and lifecycle**: verify duplicate registration throws, a `boot()` failure triggers reverse `shutdown()` on earlier providers, and `shutdown()` with `resolveIfCreated()` never instantiates unused singletons.
-- **Route registration timing**: exercise `app.fetch()` to confirm route factories do not assume `start()`-only resources are ready at registration time.
-- **Domain boundaries**: test allowed policies, denied scopes, invalid state transitions, and transaction rollback on error.
+- Low-level container state machine, token identity, and test doubles: [Dependency injection container](../../framework/dependency-injection.md)
+- `ServiceProvider` phase barriers and three-runtime startup/shutdown order: [Startup lifecycle](../../framework/startup-lifecycle.md)
+- Complete index of framework and official plugin tokens: [Service tokens](../../reference/service-tokens.md)
+- Client-side service registration and state subscriptions: [Client services and container](../client/services-and-container.md)
+- HTTP route definitions, validation, and authorization guards: [Routes](routes.md), [Authorization](authorization.md)

@@ -1,9 +1,9 @@
 ---
 title: Low-level queries with Query
-metaDescription: "Build portable cross-dialect SQL queries and mutations with @nocobase/db QueryAdapter: selectFrom, ExpressionBuilder, joins, aggregates, unfiltered-write guardrails, upsertPhysicalRow, compile debugging, and BIGINT/DECIMAL precision."
+metaDescription: "Write portable cross-database SQL queries and writes with @nocobase/db QueryAdapter: selectFrom, where expressions, joins, aggregates and grouping, full-table write guardrails, immutable reuse and compile inspection, and BIGINT/DECIMAL precision rules."
 ---
 
-**Query** (`QueryAdapter`) is `@nocobase/db`'s database-layer query builder with a Kysely-inspired API for portable SQL across all 8 supported dialects. Prefer [Repository](repositories.md) for Collection-aware CRUD and relations; reach for Query when building ad-hoc multi-table reports, paginated grouped summaries, subqueries, or set-based migration backfills.
+**Query** (`QueryAdapter`) is the database-layer query builder in `@nocobase/db`, featuring a Kysely-inspired API for writing SQL queries and mutations that stay portable across multiple databases. Prefer [Repository](repositories.md) for regular Collection records and relations; turn to Query when you need complex multi-table reports without declared relations, paginated grouped results, subqueries, or bulk data backfills in migrations.
 
 ## Entry points and layer boundaries
 
@@ -11,26 +11,26 @@ metaDescription: "Build portable cross-dialect SQL queries and mutations with @n
 import { databaseManagerToken } from '@nocobase/db';
 
 const db = container.resolve(databaseManagerToken);
-const query = db.query(); // default connection; pass name for db.query('analytics')
+const query = db.query(); // Default connection; use db.query('analytics') for a named connection
 
-await db.transaction(async (connection) => {
-  // Inside transactions, use the connection.query property
-  await connection.query.selectFrom('orders').selectAll().limit(10).execute();
+await db.transaction(async (tx) => {
+  // Note: db.query() is a method outside transactions, whereas tx.query is a property inside transactions
+  await tx.query.selectFrom('orders').selectAll().limit(10).execute();
 });
 ```
 
-Keep these boundaries in mind before reaching for Query:
+Before using Query, keep its boundaries with Repository clearly in mind:
 
-- **Not metadata-aware**: ignores Collection relations, Collection-level naming overrides (`collection.naming(...)`), and optimistic locks.
-- **No automatic authorization**: has no `withPolicy()`; callers must enforce tenant isolation, row visibility, and column allowlists explicitly in `where` and `select`.
-- **No change events**: writes through `query` or `upsertPhysicalRow()` do not trigger `onRepositoryMutation`.
-- **No raw SQL API**: when dialect-specific syntax is unavoidable, obtain the native driver client via `await connection.client()` (not portable across dialects).
+- **Does not read Collection metadata**: ignores declared relations, Collection-level naming overrides (`collection.naming(...)`), and optimistic-lock fields.
+- **Does not apply authorization policies automatically**: has no `withPolicy()`; the caller must explicitly write all tenant isolation, visibility filters, and field projections in `where` and `select`.
+- **Does not emit data change events**: writes through `query` do not trigger [Data change events](events.md).
+- **No raw SQL entry point**: only when dialect-specific syntax is unavoidable (such as PostgreSQL concurrent index creation) should you retrieve the underlying driver client via `await connection.client()`, with no guarantee of cross-database portability.
 
 ## Querying data
 
 ### Field selection and terminal methods
 
-`selectFrom(table)` accepts column arrays, aliased expressions, `selectAll()`, and `distinct()`:
+`selectFrom(table)` supports column name arrays, expression callbacks, and `selectAll()`, with `distinct()` for deduplication:
 
 ```ts
 const rows = await db
@@ -43,22 +43,22 @@ const rows = await db
   .execute();
 ```
 
-Terminal execution methods:
+Common terminal methods:
 
-| Method | Return value |
+| Terminal method | Return value |
 | --- | --- |
-| `execute()` | All matching rows as an array |
+| `execute()` | Array of all matching rows |
 | `executeTakeFirst()` | First matching row or `undefined` |
-| `executeTakeFirstOrThrow()` | First matching row; throws when no row matches |
-| `value(column)` | Single column value from the first row |
-| `pluck(column)` | Array of values for one column across matching rows |
+| `executeTakeFirstOrThrow()` | First matching row; throws when nothing matches |
+| `value(column)` | Single value of the specified column from the first row |
+| `pluck(column)` | Array of values for the specified column across all matching rows |
 | `exists()` | `boolean` |
 
-### Conditions and ExpressionBuilder
+### Conditions and expression building
 
-Simple predicates use three-argument `where(lhs, op, rhs)` with portable operators `=`, `!=`, `<>`, `>`, `>=`, `<`, `<=`, `in`, `not in`, `is`, `is not`, `like`, `not like`. Query is **not** Knex—do not write two-argument `where(col, val)` or helpers like `orWhere`, `whereIn`, or `whereNull`.
+Simple conditions use **three-argument** `where(lhs, op, rhs)` with the portable operators `=`, `!=`, `<>`, `>`, `>=`, `<`, `<=`, `in`, `not in`, `is`, `is not`, `like`, and `not like`. Query is not Knex; do **not** use two-argument `where(col, val)` or helpers such as `orWhere`, `whereIn`, or `whereNull`.
 
-Compose complex boolean logic, escaped `LIKE` patterns, and subqueries via `where((eb) => ...)`:
+Build complex boolean logic, escaped `LIKE` patterns, and subqueries with the callback form `where((eb) => ...)`:
 
 ```ts
 const matched = await db
@@ -70,7 +70,8 @@ const matched = await db
       eb('status', 'in', ['paid', 'shipped']),
       eb.or([
         eb('amount', '>=', '500.00'),
-        eb.fn.escapedLike(eb.fn.lower('orderNo'), eb.val('vip-%')),
+        // escapedLike uses ! as the escape character, matching a literal vip_ prefix instead of a single-character wildcard
+        eb.fn.escapedLike(eb.fn.lower('orderNo'), eb.val('vip!_%')),
       ]),
       eb.exists(
         eb
@@ -83,11 +84,11 @@ const matched = await db
   .execute();
 ```
 
-`eb.between(col, start, end)`, `eb.not(...)`, `eb.parens(...)`, and `whereRef(lhs, op, rhs)` are equally portable.
+`eb.between(col, start, end)`, `eb.not(...)`, `eb.parens(...)`, and `whereRef(lhs, op, rhs)` are also portable across databases.
 
-### Joins
+### Multi-table joins
 
-Use `innerJoin`, `leftJoin`, `rightJoin`, and `crossJoin` with column pairs or a join callback for compound conditions:
+Query supports `innerJoin`, `leftJoin`, `rightJoin`, and `crossJoin`, accepting either a pair of join columns or a callback for compound join conditions:
 
 ```ts
 const report = await db
@@ -104,9 +105,9 @@ const report = await db
   .execute();
 ```
 
-### Aggregates, grouping, and pagination
+### Aggregation, grouping, sorting, and pagination
 
-Combine `select((eb) => [...])` and `eb.fn` (`count`, `countAll`, `sum`, `avg`, `min`, `max`, each supporting `.as(alias)` and `.distinct()`) with `groupBy`, `having`, `orderBy`, `limit`, and `offset`:
+Combine `select((eb) => [...])` and `eb.fn` (`count`, `countAll`, `sum`, `avg`, `min`, `max`, each supporting `.as(alias)` and `.distinct()`) with `groupBy`, `having`, `orderBy`, `limit`, and `offset` for complex analytical reports:
 
 ```ts
 const stats = await db
@@ -127,9 +128,8 @@ const stats = await db
 
 ## Writing data and safety guardrails
 
-### Insert, update, and delete
-
 ```ts
+// insertInto().values() accepts either a single object or an array of objects
 await db
   .query()
   .insertInto('orders')
@@ -150,53 +150,37 @@ await db
   .execute();
 ```
 
-**Unfiltered write protection**: `updateTable()` and `deleteFrom()` fail closed when called without a `where` clause. Only call `.allowAllRows()` explicitly when an operation intentionally targets every row in the table.
+- **Return values and upsert**: `insertInto`, `updateTable`, and `deleteFrom` return result objects containing the affected row count (`insertedCount`, `updatedCount`, `deletedCount`). Query does not provide a cross-database upsert; use `upsertOne()` on [Repository](repositories.md) when you need upsert behavior.
+- **Full-table write guardrail**: `updateTable()` and `deleteFrom()` reject execution when called with no `where` clause to prevent accidental full-table updates or deletes; chain `.allowAllRows()` explicitly only when you intentionally mean to affect every row.
+- **Bulk backfills in migrations**: when writing [Database migrations](migrations.md), run set-based historical backfills directly through `up({ query })` to avoid coupling migrations to Collection definitions that may evolve later; unfiltered full-table updates still require `.allowAllRows()`.
 
-### Portable physical upsert
+## Query reuse, compile debugging, and numeric precision
 
-For internal physical tables that are not registered as Collections (such as heartbeats or sync cursors), use `upsertPhysicalRow(connection, options)` from `@nocobase/db` for concurrency-safe cross-dialect upserts:
+### Immutable reuse and compile inspection
+
+Query builders are immutable, so you can safely derive detail and count queries from a shared base (supporting `clearSelect()`, `clearWhere()`, `clearJoins()`, `clearOrderBy()`, `clearLimit()`, and `clearOffset()`). Call `.compile()` to inspect the generated `{ sql, parameters }` for debugging or test assertions:
 
 ```ts
-import { upsertPhysicalRow } from '@nocobase/db';
+const base = db
+  .query()
+  .selectFrom('orders')
+  .select(['id', 'orderNo', 'amount'])
+  .where('status', '=', 'paid')
+  .orderBy('createdAt', 'desc');
 
-await upsertPhysicalRow(connection, {
-  table: 'sync_cursors',
-  key: { source: 'erp' },
-  create: { cursor: '0', updated_at: new Date() },
-  update: { cursor: nextCursor, updated_at: new Date() },
-});
+const rows = await base.limit(20).offset(0).execute();
+
+const countQuery = base
+  .clearSelect()
+  .clearOrderBy()
+  .select((eb) => [eb.fn.countAll().as('total')]);
+
+const { sql, parameters } = countQuery.compile();
+const totalRow = await countQuery.executeTakeFirst();
 ```
-
-`table`, `key`, `create`, and `update` take **exact physical names and pre-encoded raw values** without connection naming or Collection metadata. `key` must be non-null columns backed by a primary or unique key and must not appear in `create` or `update`.
-
-## Reuse, compile inspection, and numeric precision
-
-### Immutable builders and compile()
-
-Query builders are immutable. Derive count and page queries from a shared base using `clearSelect()`, `clearWhere()`, `clearOrderBy()`, `clearLimit()`, and `clearOffset()`. Call `.compile()` to inspect `{ sql, parameters }` for debugging or tests.
 
 ### Naming normalization and BIGINT / DECIMAL precision
 
-- **Connection-level naming**: pass connection-relative identifiers (`orders`, `orderNo`) without prepending connection `tablePrefix`. Query applies connection `underscored` and `tablePrefix`, but does not read Collection-level prefix overrides.
-- **Exact `BIGINT` strings**: default drivers return physical `BIGINT` columns (including aliases and joined columns) as exact strings so large 64-bit integers never lose precision. On SQLite, auto-increment `INTEGER` columns cannot be distinguished as logical `bigInt` by Query—use Repository when logical type decoding matters.
-- **Exact `DECIMAL` strings**: `DECIMAL` columns and aggregates return strings or `null` preserving database formatting (e.g. `'42.00'` vs `'42'`); avoid blindly converting currency with `Number()`.
-
-## Bulk data backfills in migrations
-
-Inside [Migrations](migrations.md), prefer `MigrationContext.query` for self-contained set-based data backfills so historical migrations stay independent of future Collection changes:
-
-```ts
-import { defineMigration } from '@nocobase/db';
-
-export default defineMigration({
-  name: '202612080001_backfill_order_currency',
-  async up({ query }) {
-    await query
-      .updateTable('orders')
-      .set({ currency: 'USD' })
-      .where('currency', 'is', null)
-      .execute();
-  },
-  irreversible: true,
-});
-```
+- **Connection-level naming normalization**: Query accepts logical identifiers relative to the connection (such as `orders` and `orderNo`) and automatically applies the connection's `underscored` and `tablePrefix` settings. Do not prepend the connection prefix manually, and note that Query does not read Collection-level local `tablePrefix` overrides.
+- **`BIGINT` returns strings**: under the default drivers, physical `BIGINT` columns (including aliases and joined columns) are consistently returned as exact strings so values beyond `Number.MAX_SAFE_INTEGER` never lose precision. On SQLite, auto-increment `INTEGER` columns cannot be distinguished as logical `bigInt` at the Query layer; use Repository when decoding by logical Collection types is required.
+- **`DECIMAL` returns strings**: `DECIMAL` columns and aggregate results are consistently returned as strings or `null` (without forcing uniform trailing-zero formatting, so `'42.00'` and `'42'` are numerically equal). Avoid blindly coercing monetary values with `Number()`.

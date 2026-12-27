@@ -15,6 +15,14 @@ Create and run an app, build business features with a coding agent, configure bu
 
 <section class="doc-home-card">
 
+## [Develop](develop/index.md)
+
+Build apps, plugins, and portals in source code, and explore framework internals and references.
+
+</section>
+
+<section class="doc-home-card">
+
 ## [NocoBase Studio](studio/index.md)
 
 Enterprise AI app development and delivery platform deployed centrally alongside NocoBase, adopted on demand.

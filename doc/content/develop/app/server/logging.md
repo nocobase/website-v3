@@ -1,126 +1,207 @@
 ---
 title: Logging
-metaDescription: "Configure structured server logging in NocoBase 3 with @nocobase/logging and loggingToken, including live level updates, file rotation and permissions, HTTP request logging, and two-layer Pino + sanitizeLog redaction."
+metaDescription: "Use @nocobase/logging and loggingToken in NocoBase 3 server apps step by step: acquire named and child loggers, correlate requestId, understand two-layer secret redaction, adjust logging.level live, and configure config.yml file rotation and custom Pino transports."
 ---
 
-NocoBase 3 wraps Pino in `@nocobase/logging`, wired by `LoggingProvider` in `@nocobase/app-server/logging` as the container singleton `loggingToken`. It handles structured JSON Lines log files, console formatting, HTTP request logging, and layered secret redaction.
+NocoBase 3 wraps Pino in `@nocobase/logging`, wired by `LoggingProvider` as the container singleton `loggingToken` to handle structured JSON Lines file logs, console output, HTTP access logs, and sensitive field redaction.
 
-## Core architecture and default config
+The default template already registers `LoggingProvider` and `requestLoggingMiddleware` in `server/app.ts` and preconfigures rolling file and console outputs in `server/config/logging.ts`. **No extra setup is needed during development: resolve `loggingToken` directly to write structured logs.**
 
-### Resolving loggingToken and deriving child loggers
+> [!TIP]
+> This guide covers **application runtime logs** used by developers and operators for troubleshooting. For business records used in security compliance, actor accountability, and data change trails, use [Audit logs](audit-logs.md). For custom configuration sections and live reload, see [Configuration](configuration.md).
 
-Resolve `loggingToken` from `@nocobase/app-server/logging`, call `getLogger(source)` to obtain a named source logger (recorded in the `logger` field; defaults to `'system'` when omitted), and derive request- or job-scoped child loggers with `.child(...)`:
+## Quick start: write structured logs and correlate requests
+
+### 1. Acquire a named logger and derive child loggers
+
+Call `logging.getLogger(source)` to get and cache a named Pino `Logger` (automatically recording `logger: source`, or `'system'` when omitted). Follow Pino's convention: **pass the structured fields object first and a short static message second**, and place error objects under the `err` key for automatic stack extraction and redaction:
 
 ```ts
-import { loggingToken } from '@nocobase/app-server/logging';
-import { getRequestId } from '@nocobase/app-server/router';
-import { ServiceProvider } from '@nocobase/service-provider';
+// server/services/pay-order.ts
+import type { Logger } from '@nocobase/logging';
 
-export default class OrdersProvider extends ServiceProvider {
-  public readonly name = 'app/orders';
+export async function payOrder(
+  ordersLog: Logger,
+  orderId: string,
+  amountCents: number,
+  requestId?: string,
+): Promise<{ orderId: string; status: 'paid' }> {
+  // Derive a child logger for this business operation to avoid repeating fields on every entry
+  const log = ordersLog.child({
+    orderId,
+    ...(requestId ? { requestId } : {}),
+  });
 
-  public override async boot(): Promise<void> {
-    const logging = this.app.container.resolve(loggingToken);
-    const ordersLog = logging.getLogger('orders');
+  log.info({ amountCents }, 'Processing order payment');
 
-    ordersLog.info({ stage: 'boot' }, 'Orders provider initialized');
-
-    // Inside a route handler or job, attach correlation fields via child():
-    // const reqLog = ordersLog.child({ requestId: getRequestId(c), orderId });
-    // reqLog.info({ amountCents }, 'Order paid');
+  try {
+    // Perform charge and update order status
+    log.info({ status: 'paid' }, 'Order payment completed');
+    return { orderId, status: 'paid' };
+  } catch (err) {
+    log.error({ err, amountCents }, 'Order payment failed');
+    throw err;
   }
 }
 ```
 
-During boot, `LoggingProvider` binds base fields (`service: 'app'`, `appId: app.appName`, plus any hosted runtime policy bindings), attaches `logging.getLogger('config')` to the config store, and flushes/closes streams during `shutdown()`.
+### 2. Propagate `requestId` in HTTP routes
 
-### Levels, file rotation, console output, and live reload
+The framework does not attach a `Logger` instance to Hono's `c.var`. In custom routes, resolve `loggingToken` from the container to get a named `Logger`, and retrieve the current request ID with `getRequestId(c)` exported from `@nocobase/app-server/router` to link business logs with framework-recorded HTTP access logs:
 
-The default template declares logging options and validation rules in `server/config/logging.ts`:
+```ts
+// server/routes/orders.ts
+import type { Application } from '@nocobase/app-server/application';
+import { loggingToken } from '@nocobase/app-server/logging';
+import { defineApiRoutes, getRequestId } from '@nocobase/app-server/router';
+import { Hono } from 'hono';
+import { payOrder } from '../services/pay-order.js';
+
+export const orderRoutes = defineApiRoutes<Application>((app) => {
+  const ordersLog = app.container.resolve(loggingToken).getLogger('orders');
+  const router = new Hono();
+
+  router.post('/orders/:id/pay', async (c) => {
+    const requestId = getRequestId(c);
+    const orderId = c.req.param('id');
+    const { amountCents } = await c.req.json<{ amountCents: number }>();
+
+    const result = await payOrder(ordersLog, orderId, amountCents, requestId);
+    return c.json({ data: result });
+  });
+
+  return router;
+});
+```
+
+For full production endpoint patterns covering authentication, authorization, and validation, see [Routes](routes.md). To inject `Logger` through a constructor in a `ServiceProvider`, see [Services and container](services-and-container.md).
+
+## Core mechanics and safety boundaries
+
+### Log levels and single-line size cap
+
+Built-in levels ordered from highest to lowest severity are `fatal`, `error`, `warn`, `info` (default), `debug`, `trace`, and `silent` (disabled). Additional custom levels can be declared via `logging.customLevels`.
+
+- **Do not interpolate dynamic values into message strings**: place IDs, statuses, and durations in the structured fields object so they can be searched and aggregated. Base fields (`time`, `level`, `logger`, `service`, `appId`) are injected automatically by the framework.
+- **Single-line `32 KiB` overflow protection**: built-in file and console outputs automatically compact any serialized entry exceeding `32 KiB` and mark it with `truncated: true` (retaining only core metadata, trimmed error stacks, and key correlation fields). Never log full request bodies or large arrays directly.
+
+### Automatic HTTP access logging and `requestId`
+
+The framework automatically mounts `requestIdMiddleware()` on the `/api` router, and the default template registers `requestLoggingMiddleware` on the root router in `server/app.ts` (recording only `/api` and `/api/*`):
+
+- **`requestId` propagation**: reuses a valid incoming `x-request-id` header or generates a UUID automatically. The same value is written to access logs, echoed in the `x-request-id` response header, and included in `error.requestId` on `ApiError` responses.
+- **Status-based log levels**: automatically logs `/api` and `/api/*` requests (skipping non-API paths and `/api/healthz`, using logger source `'request'`): request start at `debug`, `< 400` at `info`, `400..499` at `warn`, and `>= 500` or thrown exceptions at `error`.
+- **Path and parameter protection**: `req.path` records only the Hono route pattern (such as `/api/orders/:id`), never raw URLs that may contain tokens. Route and query parameters undergo allowlist and sensitive-name checks: disallowed `req.params` values are replaced with `'[REDACTED]'`, and disallowed `req.query` entries are dropped. Controlled allowlisted request headers are logged only on `debug` or `>= 400`.
+
+### Two-layer automatic secret redaction
+
+Server logging enables two independent redaction layers by default to prevent accidental credential leaks:
+
+1. **Layer 1: Pino `redact`** (26 built-in default paths): covers top-level and single-level nested `password`, `password_confirmation`, `token`, `accessToken`, `refreshToken`, `apiKey`, and `secret`, as well as top-level and request-header `authorization` and `cookie` (covering both lowercase and capitalized forms). Custom `redact` rules are automatically merged with the built-in paths rather than overwriting them.
+2. **Layer 2: Mandatory redaction in built-in outputs and the `err` serializer (`sanitizeLog()`)**: enforced at the built-in file/console write and error serialization boundaries, remaining active even if `logging.redact: false` is configured. It recursively scrubs sensitive key names (while preserving usage counter keys such as `inputTokens`, `maxTokens`, and `tokensUsed`), PEM private keys, `Bearer` / `Basic` tokens, URL credentials, and common API token prefixes.
+
+> [!WARNING]
+> Configuring a custom Pino `transport` bypasses the built-in file and console output pipeline, leaving only Layer 1 Pino `redact` and `err` serializer redaction in place. Never set `logging.redact: false` when using a custom `transport`, and ensure downstream log collection pipelines handle redaction properly.
+
+## Production configuration and live tuning
+
+### `config.yml` configuration and default template differences
+
+The default template's `server/config/logging.ts` presets `level: 'info'`, enables rolling file logs (`storage/logs`, prefix `app`, 7-day retention, 10 MB per file, 500 MB total), and routes `request` access logs to a dedicated file prefix. In code, `console.pretty` defaults automatically based on `NODE_ENV !== 'production'`.
+
+> [!NOTE]
+> The template's `config.example.yml` targets production deployments and explicitly sets `console.pretty: false`. If you copy it directly to `config.yml` for local development, the console also outputs JSON lines; change `console.pretty` to `true` or remove that entry to restore human-readable output.
+
+Override settings in `config.yml` for production as needed, or split high-volume modules into dedicated log files:
 
 ```yaml
+# config.yml production override example
 logging:
   level: info
   console:
     enabled: true
-    pretty: true # defaults to NODE_ENV !== 'production'
+    pretty: false
   file:
     enabled: true
     name: app
-    retentionDays: 7
-    maxFileSizeMB: 10
-    maxTotalSizeMB: 500
+    retentionDays: 14
+    maxFileSizeMB: 20
+    maxTotalSizeMB: 1000
   loggers:
     request:
       file:
         name: request
+    orders:
+      level: info
+      file:
+        name: orders
 ```
 
-Key configuration rules:
+| Option | Default | Apply mode | Description |
+| --- | --- | --- | --- |
+| `level` | `'info'` | Live update (`live`) | Mapped from environment variable `APP_LOG_LEVEL` |
+| `console.enabled` / `pretty` | `true` / `true` in dev | Restart required | When `pretty: true`, `INFO` logs from `request` omit verbose details in console output (file logs remain complete) |
+| `console.color` | Auto (`FORCE_COLOR` > `NO_COLOR` > `isTTY`) | Restart required | Effective only when `console.pretty: true` |
+| `file.enabled` | `true` | Restart required | When set to `false` globally, per-source `loggers.<source>.file.enabled: true` cannot re-enable file output |
+| `file.directory` / `name` | `storage/logs` / `'app'` | Restart required | Hosted multi-app environments lock the directory to `storage/logs`; `name` allows only `[a-zA-Z0-9_-]+` |
+| `file.retentionDays` | `7` | Restart required | Retention period in days for archived log files (positive integer) |
+| `file.maxFileSizeMB` / `maxTotalSizeMB` | `10` / `500` | Restart required | Per-file size cap and total directory size cap (the former must be `<=` the latter) |
+| `loggers.<source>` | Only `request` split by default | Restart required | Per-source overrides for `level`, `enabled`, `base`, `redact`, and `file` (per-source `file` supports only `enabled`, `name`, and `directory`; multiple sources may share the same `file.name`) |
 
-- **Env override and live reload**: `APP_LOG_LEVEL` maps to `logging.level`. The config sets `apply: { '*': 'restart', level: 'live' }` with `liveMode: 'subscribe'` so updating `logging.level` takes effect **immediately** (unless a hosted multi-app runtime locks `runtimeLogging.level`). Changes to `console.*` or `file.*` require a restart.
-- **Supported levels**: built-in `loggerLevels` (`fatal`, `error`, `warn`, `info`, `debug`, `trace`, `silent`) plus any level declared in `logging.customLevels`.
-- **File toggle and directory**: in standalone apps, `logging.file.enabled` defaults to `true`, is writable, and can be set to `false` (and `file.directory` can be overridden). Only hosted `runtimeLogging` locks the directory to `storage/logs` and enforces host policy.
-- **Per-source routing and CLI streams**: `logging.loggers.<source>` routes individual sources (such as `request`) to dedicated file stems or levels. During CLI execution, `console.stream` switches to `stderr` automatically so `--json` stdout stays clean.
-- **Pretty console filtering**: when `console.pretty: true`, `INFO` logs from `logger === 'request'` omit verbose `req`, `res`, and `requestId` objects in console output while keeping them in JSON Lines files and showing them on `DEBUG`, `WARN`, and `ERROR`.
+- **CLI output isolation**: when running commands through the application CLI, console logs switch to `stderr` automatically so `--json` standard output stays clean.
+- **Deprecated fields**: legacy `logging.default`, `logging.pretty`, and `logging.file.maxSizeMB` are deprecated and emit warnings; use `getLogger(name)`, `logging.console.pretty`, and `logging.file.maxTotalSizeMB` instead.
 
-### File permissions, size caps, and long-line truncation
+### Temporarily adjusting the log level online
 
-`@nocobase/logging` enforces storage safety automatically:
+Only `logging.level` supports live reload (updates apply immediately to existing and future enabled loggers). During live troubleshooting, temporarily raise the level to `debug` via the config CLI (see [CLI reference](../../reference/cli.md)):
 
-- **Naming and permissions**: log files write to `storage/logs/` as `<name>.<YYYY-MM-DD>.<000000>.log` (UTC date + 6-digit zero-padded sequence). Directories use mode `0o700`, files use `0o600`, and **symlink log directories are rejected**.
-- **Integer and size constraints**: `file.retentionDays`, `file.maxFileSizeMB`, and `file.maxTotalSizeMB` must be positive safe integers with `maxFileSizeMB <= maxTotalSizeMB`.
-- **Oversized line compaction**: entries exceeding `32 KiB` after serialization are compacted with `truncated: true` while preserving correlation fields (`requestId`, `logger`, `appId`, `workflowId`, etc.).
+```bash
+# Inspect the active source to verify whether APP_LOG_LEVEL or hosted policy shadows it
+pnpm nocobase config get logging.level --explain --json
 
-## HTTP request logging and two-layer redaction
+# Temporarily switch to debug (takes effect immediately without restart)
+pnpm nocobase config set logging.level=debug --target store
 
-### requestLoggingMiddleware scope and allowlists
-
-`@nocobase/app-server/logging` exports `requestLoggingMiddleware` and `requestLogger(options)`:
-
-- **Scope**: skips non-`/api` paths and `/api/healthz`.
-- **Safe route path and caller hint**: logs the matched route pattern `safePath` (never the raw URL with potential secret query parameters), `caller` (`runner`, `agentRun`, `cli`, `mcp`, `apiKey`, `browser`, or `anonymous`), `res.status`, `res.contentLength`, and `durationMs`.
-- **Allowlisted params and headers**:
-  - `req.params` is redacted when rejected; `req.query` keeps only allowlisted keys (up to 20 keys, values ≤ 100 chars, matching pagination/short/ID rules) and drops disallowed query entries.
-  - On `DEBUG` request-start logs and `>= 400` completions, only allowlisted headers are logged: `x-role`, `x-hostname`, `x-timezone`, `x-locale`, `x-authenticator`, `x-data-source`, `x-request-source`, `referer` (origin only), and `user-agent`.
-
-### Pino default redaction and non-disableable sanitizeLog
-
-Server logging applies **two independent redaction layers**:
-
-1. **Layer 1: Pino `defaultRedactPaths`**
-   - Top-level and single-level wildcard `*.<field>` paths cover exactly 7 fields: `password`, `password_confirmation`, `token`, `accessToken`, `refreshToken`, `apiKey`, and `secret`.
-   - Header paths are **exact paths** (not `headers.*` wildcards): `headers.authorization`, `headers.Authorization`, `headers.cookie`, `headers.Cookie`, `req.headers.authorization`, `req.headers.Authorization`, `req.headers.cookie`, and `req.headers.Cookie`.
-2. **Layer 2: Non-disableable `sanitizeLog()`**
-   - Runs inside both the `err` serializer and `serializeJournalEntry()` on every file and console write.
-   - Scrubs secret-like keys, PEM private keys, `Bearer` / `Basic` tokens, URL credentials, and common token prefixes (`sk-`, `ghp_`, `github_pat_`, `glpat-`, `xox*-`, `npm_`, `fg*_`).
-   - Setting `logging.redact: false` disables only Pino's Layer 1 `redact`; **`sanitizeLog()` always stays active**.
-
-## Programmatic control, custom transports, and testing
-
-Additional APIs on `Logging` and `@nocobase/logging`:
-
-- `logging.setLevel(level, loggerName?)`: change the global or per-source log level at runtime.
-- `logging.flush()` / `logging.close()`: flush pending buffers and close output streams.
-- `createDiagnosticLogger()` and `readJournal()` (cursor pagination with a 5-minute TTL and 256 KiB read budget).
-- **Custom Pino `transport` caveat**: configuring `logging.transport` ignores `logging.file` and `logging.console` (printing a `stderr` warning), and hosted `runtimeLogging` strips custom `transport` entries completely.
-
-Verify redaction and logger behavior in unit tests using `createSilentLoggingConfig()`, `createLogging()`, and `sanitizeLog()`:
-
-```ts
-import { describe, expect, it } from 'vitest';
-import { sanitizeLog } from '@nocobase/logging';
-
-describe('log sanitization', () => {
-  it('scrubs bearer tokens and secret prefixes unconditionally', () => {
-    const sanitized = sanitizeLog({
-      headers: { authorization: 'Bearer secret-token-123' },
-      note: 'leaked key sk-live-abcdef123456',
-    });
-
-    const text = JSON.stringify(sanitized);
-    expect(text).not.toContain('secret-token-123');
-    expect(text).not.toContain('sk-live-abcdef123456');
-  });
-});
+# Revert the override after troubleshooting to restore the baseline level
+pnpm nocobase config unset logging.level --target store
 ```
+
+If `APP_LOG_LEVEL` is set in the environment or a hosted multi-app runtime enforces a logging policy, changes in the runtime store are shadowed by the higher-priority source.
+
+## Advanced: file rotation, custom transports, and programmatic control
+
+### Built-in file rotation and programmatic control
+
+- **Built-in rolling archives**: files are named `<name>.<YYYY-MM-DD>.<000000>.log`. Restarts automatically resume writing to the latest file for the current day. Size is checked before each write to prevent cap overruns and truncation, and older files exceeding `retentionDays` or `maxTotalSizeMB` are asynchronously pruned by modification time (always keeping the currently active file).
+- **Programmatic level control and unit testing**: call `logging.setLevel(level, loggerName?)` to change levels dynamically at runtime (`LoggingProvider.shutdown()` automatically flushes and closes file streams on shutdown). In unit tests, use `createSilentLoggingConfig()` exported from `@nocobase/logging` to keep test output quiet (see [Testing](../testing.md)).
+
+### Custom Pino transports
+
+To forward logs to external collectors such as OpenTelemetry or Loki, configure a standard Pino transport under `logging.transport` or `logging.loggers.<source>.transport` (`destination` and `file` support the `{logger}` placeholder):
+
+```yaml
+# config.yml custom Pino transport example (standalone deployments only)
+logging:
+  level: info
+  transport:
+    target: pino/file
+    options:
+      destination: ./storage/logs/{logger}.jsonl
+      mkdir: true
+```
+
+Keep three constraints in mind when using a custom `transport`:
+
+- It takes over and ignores the logger's built-in `file` and `console` outputs;
+- The underlying stream must be closeable (implementing `end()` and `once()`);
+- **In hosted multi-app environments, host policy automatically strips custom transports**, falling back to built-in outputs.
+
+## Related documentation
+
+- [Audit logs](audit-logs.md): business write compliance trails, redaction and truncation, and Enterprise database auditing
+- [Configuration](configuration.md): config file precedence, environment variable mapping, and live reload
+- [Configuration reference](../../reference/configuration.md): `logging` and full configuration section index
+- [Routes](routes.md): `getRequestId`, `ApiError`, and custom business endpoint patterns
+- [Services and container](services-and-container.md): injecting `Logger` into services and `ServiceProvider` lifecycle
+- [Service tokens](../../reference/service-tokens.md): `loggingToken` and core service token import paths
+- [Testing](../testing.md): isolated test environments and server unit testing patterns

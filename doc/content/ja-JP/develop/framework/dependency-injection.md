@@ -1,342 +1,83 @@
 ---
 title: 依存性注入コンテナ
-metaDescription: "@nocobase/service-provider のコンテナ状態機械、ServiceToken のオブジェクト同一性と peerDependencies パッケージ境界、ServiceProviderRegistry のフェーズバリア、クライアントおよびサーバー統合とテストダブルのパターンを解説します。"
+metaDescription: "@nocobase/service-provider のアーキテクチャを詳しく解説します。ServiceContainer の 4 状態ステートマシン、ServiceToken のオブジェクト同一性とパッケージ間のコピー分裂、ServiceProvider とコンテナの協調境界、クライアントとサーバーの実行制約およびテストダブルの仕組みを網羅します。"
 ---
 
-`@nocobase/service-provider` は、NocoBase 3 のサーバー（`Application.container`）とクライアント（`ClientApplication.container` / `services`）で共通に利用されるサービスコンテナ、トークン規約、および `ServiceProvider` ライフサイクルモデルを提供します。サービスの呼び出し規約と生成方法を分離することで、組み立て時やテスト時の実装差し替えと確実なリソース解放を可能にします。
+`@nocobase/service-provider` は、NocoBase 3 のサーバー（`Application.container`）とクライアント（`ClientApplication.container` / `services`）に対して統一されたサービスコンテナとトークン契約モデルを提供します。
 
-サーバーとブラウザーはそれぞれ独立したコンテナ、インスタンス、ライフサイクルを持ち、型やトークンモジュールを共有してもネットワーク越しにメモリオブジェクトを共有することはありません。単一箇所からしか呼ばれない純粋関数はコンテナへ登録する必要がなく、複数入口からの共有、実装差し替え、または起動と終了を伴うリソース管理が必要な場合に `ServiceContainer` と `ServiceProvider` を利用します。起動順序の全体像は[起動ライフサイクル](startup-lifecycle.md)、組み込みトークン一覧は[サービストークンリファレンス](../reference/service-tokens.md)を参照してください。
+デコレーター（`@Injectable`）、`reflect-metadata`、暗黙の自動スキャンに依存するフレームワークとは異なり、NocoBase 3 は意図的に**明示的かつ軽量でビルド魔法に頼らない設計**を採用しています。型安全な `ServiceToken` オブジェクトを検索キーとし、各アプリインスタンスが独立した遅延シングルトンコンテナ `ServiceContainer` を保持し、`ServiceProvider` がサービス登録をアプリの起動および終了フローへ統合します。サーバーとブラウザーは完全に分離されたコンテナとライフサイクルを持ち、メモリオブジェクトはネットワーク越しに共有されません。
 
-## ServiceContainer の状態機械と API
+> [!TIP]
+> このページは、基盤となるコンテナの仕組みを理解したい開発者や、パッケージ間の依存トラブルを調査する開発者向けです。アプリ内で業務サービスを手順に沿って作成する場合は [サーバーのサービスとコンテナ](../app/server/services-and-container.md) および [クライアントのサービスとコンテナ](../app/client/services-and-container.md) を、完全なフェーズバリアと 3 ランタイムの起動順序は [起動ライフサイクル](startup-lifecycle.md) を、組み込みトークン一覧は [サービストークン一覧](../reference/service-tokens.md) を参照してください。
 
-`ServiceContainer` は読み取り専用解決インターフェース `ServiceResolver`（`has`、`resolve`、`resolveIfCreated`）を実装し、さらに `instance` と `singleton` の 2 つのバインド API を備えています。
+::figure di-container | NocoBase 3 の依存性注入コンテナとトークン同一性の仕組み
 
-### コア API と単体実行例
+## `ServiceContainer` の状態機械とコア保証
 
-| メソッド | 挙動と制約 |
-| --- | --- |
-| `instance(token, value)` | 生成済みの値を直接 `created` 状態で登録します。同一トークンへの重複登録は例外になります |
-| `singleton(token, factory)` | 同期遅延ファクトリを `pending` 状態で登録し、初回の `resolve()` で生成してコンテナ寿命中キャッシュします |
-| `has(token)` | ファクトリを起動せずに、トークンが登録済みかどうかを判定します |
-| `resolve(token)` | サービスインスタンスを取得します。未登録、循環依存、または過去のファクトリ失敗時は即座に例外を投げます |
-| `resolveIfCreated(token)` | バインディングが `created` 状態の場合のみインスタンスを返し、それ以外は `undefined` を返します（新規生成も例外再送出も行いません） |
+コンテナは型レベルで、読み取り専用の解決ビュー `ServiceResolver`（業務ファクトリや制限されたコンテキストからの読み取り用）と、完全な登録インターフェース `ServiceContainer`（`ServiceProvider.register()` での登録用）に分かれています。
 
-次の単体実行例は、遅延シングルトン、依存解決、および `resolveIfCreated()` の動作を示します。
-
-```ts
-import {
-  ServiceContainer,
-  createServiceToken,
-} from '@nocobase/service-provider';
-
-interface Clock {
-  now(): number;
-}
-interface AuditFormatter {
-  format(message: string): string;
-}
-
-const clockToken = createServiceToken<Clock>('example.clock');
-const formatterToken = createServiceToken<AuditFormatter>('example.formatter');
-
-const container = new ServiceContainer();
-container.instance(clockToken, { now: () => Date.now() });
-container.singleton(formatterToken, (resolver) => {
-  const clock = resolver.resolve(clockToken);
-  return { format: (message) => `[${clock.now()}] ${message.trim()}` };
-});
-
-container.resolveIfCreated(formatterToken); // undefined（未生成）
-const formatter = container.resolve(formatterToken);
-formatter.format('  ready  ');
-```
-
-アプリやプラグインのコードでは常にホスト側の `app.container` を使用し、ページ、リクエスト、プラグインごとに独自のグローバルコンテナを新設しないでください。
-
-### 4 つのバインディング状態とエラー保証
-
-コンテナ内の各バインディングは `pending`、`creating`、`created`、`failed` の 4 状態で管理されます。
-
-```text
-instance(token, value) ─────────────────────────▶ created
-singleton(token, fn) ─▶ pending ─▶ creating ────▶ created
-                                      │
-                                      └─────────▶ failed（エラーを永続キャッシュ）
-```
-
-この状態機械は次の 4 つの厳密な保証を提供します。
-
-- **重複登録の拒否**：同じトークンへ `instance()` または `singleton()` を 2 回呼ぶと `Service "<name>" is already registered.` が投げられ、後勝ちの暗黙上書きを防ぎます。
-- **循環依存の検出**：ファクトリ実行中は対象トークンが `creating` 状態となり解決スタック `resolving` に積まれます。スタック上のトークンを再入解決すると、即座に `Circular service dependency detected: A -> B -> A.` を送出します。
-- **失敗状態の永続キャッシュ**：ファクトリが例外を投げると状態は `failed` になり `error` が保持されます。以降の `resolve()` はファクトリを再実行せず同じエラーを即座に再送出するため、`resolve()` を暗黙のリトライループとして使わず、再接続などの回復処理はサービス内部で明示実装してください。
-- **ファクトリは同期処理限定**：`ServiceFactory<T>` は同期関数として設計されています。`Promise` をサービス実体として返したりファクトリ内で DB やネットワーク I/O を行ったりせず、非同期の初期化は `ServiceProvider.boot()` または `start()` に配置してください。
-
-## ServiceToken の同一性とパッケージ境界
-
-`ServiceToken<T>` は TypeScript の型情報とコンテナ実行時の検索キーを兼ねており、そのオブジェクト同一性の理解はプラグイン間連携の要となります。
-
-### 参照等価性と公開エクスポート規約
-
-`createServiceToken<T>(name)` は空白のみの名前を拒否し、`Object.freeze({ name })` を返します。`ServiceContainer` は内部で `Map<ServiceToken<unknown>, ServiceBinding>` を保持しており、検索キーは文字列の `name` ではなく**オブジェクトの参照等価性**です。
-
-- `createServiceToken('orders.service')` を 2 回呼び出すと異なる凍結オブジェクトが 2 つ生成され、コンテナ上では別キーとして扱われます。
-- `name` 文字列は未登録エラーや循環依存トレースの診断表示にのみ使用されます。
-
-モジュール間やプラグイン間でサービスを共有する場合は、専用の契約モジュール（`server/tokens.ts` や `client/tokens.ts` など）にインターフェースとトークンを定義し、公開サブパス入口（`server/index.ts` や `client/index.ts`）から再エクスポートしてください。
-
-```ts
-// server/tokens.ts
-import {
-  createServiceToken,
-  type ServiceToken,
-} from '@nocobase/service-provider';
-
-export interface NoticeFormatter {
-  format(text: string): string;
-}
-
-export const noticeFormatterToken: ServiceToken<NoticeFormatter> =
-  createServiceToken<NoticeFormatter>('@example/notice/formatter');
-
-// server/index.ts
-export { noticeFormatterToken } from './tokens.js';
-export type { NoticeFormatter } from './tokens.js';
-```
-
-利用側は必ず提供元パッケージの公開サブパスから元のトークンをインポートし、同じ文字列で再生成したり内部ファイルへ直接ディープインポートしたりしないでください。
-
-### peerDependencies による重複コピー分裂の防止
-
-ソースコードが同一であっても、依存インストールやバンドルによって実行時にモジュールの実体が 2 つ生成されると、トークンの同一性が分裂します。
-
-1. 提供側がコピー A を読み込み、`createServiceToken()` で得た `tokenA` を使って `app.container` へ登録する。
-2. 利用側がコピー B を読み込み、`createServiceToken()` で別の参照 `tokenB` を生成する。
-3. `tokenA.name === tokenB.name` であっても `tokenA !== tokenB` のため、利用側が `app.container.resolve(tokenB)` を呼ぶと `Service "..." is not registered.` で失敗する。
-
-この分裂を防ぐため、プラグインは `@nocobase/service-provider` およびトークンを参照する提供元プラグインを必ず `peerDependencies` へ宣言してホストアプリの単一実体へ揃え、ビルド時にもランタイムサブパスを外部依存（external）としてバンドル内へ取り込まないようにします。パッケージ境界と公開規約は[プロジェクト規約](../reference/project-conventions.md)および[サーバー拡張](../plugins/extensions/server.md)を参照してください。
-
-## ServiceProvider と ServiceProviderRegistry のライフサイクルモデル
-
-`ServiceProvider<TApplication>` はサービス登録とリソースのライフサイクルフックをひとまとめにし、`ServiceProviderRegistry` が全体のフェーズバリアに沿って実行します。
-
-### 登録制約とフェーズバリア
-
-`ServiceProvider` のサブクラスは一意な `readonly name: string` を宣言し、同期の `register()` と非同期の `boot()`、`start()`、`ready()`、`shutdown()`（基底クラスでは空実装）を必要に応じオーバーライドします。
-
-`ServiceProviderRegistry` は次の不変条件と実行順序を保証します。
-
-- **登録前のみ追加可能**：`add(provider)` はレジストリが `new` フェーズ（`registerAll()` 実行前）にある間だけ許可され、起動開始後の動的追加はできません。
-- **プロバイダー名の一意性**：既存の `provider.name` と重複するプロバイダーを追加すると `Service provider "<name>" is already registered.` が即座に発生します。
-- **全プロバイダー単位のフェーズバリア**：`registerAll()` → `bootAll(options?)` → `startAll()` → `readyAll()` → 逆順 `shutdown()` の順に、すべてのプロバイダーがフェーズ N を終えてからフェーズ N+1 へ進みます。
-- **任意の優先 boot フック**：`bootAll({ first, afterFirst })` を指定すると、対象名のプロバイダーを先に `boot()` して `afterFirst` を実行した後に、残りの `registered` 状態プロバイダーを順次 `boot()` します。サーバーの `Application` はこの仕組みで `@nocobase/app-server/database` を最初に起動し、`attachConfigStore()` と `registerLocales()` を挟んでから業務プロバイダーを起動します。詳細は[起動ライフサイクル](startup-lifecycle.md)を参照してください。
-
-### 各フックの責務と resolveIfCreated() による安全な解放
-
-| フック | 同期または非同期 | 推奨される処理 |
+| メソッド | 所属インターフェース | 挙動と境界 |
 | --- | --- | --- |
-| `register()` | 同期 | `instance()` や `singleton()` によるサービス登録。ネットワーク I/O、DB アクセス、書き込み可能設定の早期読み取りは行わない |
-| `boot()` | 非同期 | 依存解決、有効設定の読み込み、接続確認、イベントやキューハンドラーの登録 |
-| `start()` | 非同期 | 自身が所有する購読、タイマー、コンシューマー、バックグラウンドループの開始 |
-| `ready()` | 非同期 | 全プロバイダー起動後のアプリ内部向け準備処理 |
-| `shutdown()` | 非同期 | 自身が所有するリソースの逆順停止と解放完了待機 |
+| `instance(token, value)` | `ServiceContainer` | 既存オブジェクトを直接 `created` 状態で登録します。重複登録は例外になります |
+| `singleton(token, factory)` | `ServiceContainer` | 同期の遅延ファクトリを初期状態 `pending` で登録し、初回 `resolve()` 時にシングルトンを生成してキャッシュします |
+| `has(token)` | `ServiceResolver` | ファクトリを実行せず、登録済みかどうかを判定します |
+| `resolve(token)` | `ServiceResolver` | インスタンスを返します。未登録、循環依存、または過去にファクトリが失敗している場合は即座に例外を投げます |
+| `resolveIfCreated(token)` | `ServiceResolver` | バインディングが `created` 状態の場合のみインスタンスを返し、それ以外は `undefined` を返します（生成の誘発や失敗の再送出は一切行いません） |
 
-`shutdown()` では、起動途中で失敗した際に未生成の遅延シングルトンを解放目的で新規生成してしまわないよう、必ず `resolveIfCreated()` で取得してください。
+各バインディングはコンテナ内部で図の 4 状態（`pending` → `creating` → `created` / `failed`）を遷移し、次の 4 つの実行時保証を提供します。
 
-```ts
-import type { Application } from '@nocobase/app-server/application';
-import {
-  ServiceProvider,
-  createServiceToken,
-} from '@nocobase/service-provider';
+- **重複バインドの拒否**：同じトークンに対して `instance()` または `singleton()` を再度呼び出すと `Service "<name>" is already registered.` が即座に投げられ、後からの登録による暗黙の上書きを防ぎます。
+- **循環依存の検出**：ファクトリの実行中、対象トークンは `creating` 状態となって解決スタックに積まれます。ネストした解決がスタック上のいずれかのトークンへ再到達すると、即座に完全な循環経路（`A -> B -> A`）を含む例外を投げます。
+- **失敗状態の永続キャッシュ**：ファクトリが例外を投げるとバインディングは `failed` となり元の例外を保持します。以降の `resolve()` は生成を暗黙に再試行せず同じ例外を再送出するため、再接続やフォールバック回復が必要な場合はサービス内部で実装します。
+- **ファクトリは厳密に同期**：`singleton` ファクトリは同期的にサービスインスタンスを返す必要があり、ファクトリ内でデータベースやネットワーク I/O を行ってはいけません。非同期の初期化は `ServiceProvider.boot()` または `start()` に配置します。
 
-interface MetricsFlusher {
-  start(): Promise<void>;
-  close(): Promise<void>;
-}
+アプリやプラグインのコードでは常にホスト提供の `app.container` を使用し、リクエスト、ページ、プラグイン単位で独自のグローバルコンテナを作成しないでください。
 
-export const metricsFlusherToken =
-  createServiceToken<MetricsFlusher>('app.metrics-flusher');
+## `ServiceToken` のオブジェクト同一性とパッケージ間コピー分裂
 
-export class MetricsProvider extends ServiceProvider<Application> {
-  public readonly name = 'app.metrics';
+`createServiceToken<T>(name)` は名前が空白でないことを検証したうえで凍結オブジェクト `Object.freeze({ name })` を返します。`ServiceContainer` 内部は `Map<ServiceToken<unknown>, ServiceBinding>` でバインディングを管理しており、検索キーは文字列の `name` ではなく**オブジェクトの参照等価性（`===`）**です。
 
-  public override register(): void {
-    this.app.container.singleton(metricsFlusherToken, () => createFlusher());
-  }
+- `createServiceToken('orders.service')` を 2 回呼び出すと 2 つの異なるオブジェクトが生成され、コンテナ上では一致しません。
+- `name` はエラーメッセージおよび循環依存経路の診断表示にのみ使われます。
 
-  public override async start(): Promise<void> {
-    await this.app.container.resolve(metricsFlusherToken).start();
-  }
+マルチパッケージやプラグイン連携の場面では、依存インストールやバンドルの結果として同一モジュールの実体が 2 つ生成されると、提供側が登録した `tokenA` と利用側がインポートした `tokenB` の参照が一致せず `Service "..." is not registered.` が発生します（図の下段を参照）。フレームワークは次の 3 つの開発規約でこの問題を根絶します（詳細は [プロジェクト規約](../reference/project-conventions.md) および [サーバー拡張](../plugins/extensions/server.md) を参照してください）。
 
-  public override async shutdown(): Promise<void> {
-    await this.app.container.resolveIfCreated(metricsFlusherToken)?.close();
-  }
-}
-```
+1. **単一の契約エクスポート**：サービス提供側は独立した契約モジュールでインターフェースとトークンを定義し、公開サブパスから一元的にエクスポートします。利用側は公開エクスポートからのみインポートし、独自に再生成したり内部ソースファイルへ直接インポートしたりしません。
+2. **`peerDependencies` によるインスタンス統一**：プラグインは `@nocobase/service-provider` および参照するトークンの提供元プラグインを `peerDependencies` に宣言し、ホストと同一の実行時モジュールインスタンスへ解決されるようにします。
+3. **ビルド時の External 保護**：プラグインのバンドル時には実行時依存のサブパスを外部依存（external）として指定し、成果物内へインライン複製されて私有コピーが作られるのを防ぎます。
 
-外部リソースを管理しないプロバイダーに空の `boot()`、`start()`、`shutdown()` を書く必要はありません。また、コンテナから取得した `DatabaseManager` やロガーなどの共有ホストサービスを `shutdown()` で閉じてはいけません。
+## `ServiceProvider` とコンテナの協調境界
 
-## クライアントとサーバーにおけるコンテナ統合パターン
+`ServiceProvider` はコンテナへバインディングを登録しアプリの起動および終了フェーズへ接続する統一入口です。完全なフェーズバリア制御、優先起動、3 ランタイムの起動順序については [起動ライフサイクル](startup-lifecycle.md) を参照してください。コンテナとの協調では次の 3 つの制約を守ります。
 
-両端は同じコンテナ実装を共有しますが、ブラウザーの React 描画モデルと Node.js の並行リクエストモデルそれぞれに適した統合境界を守る必要があります。
+- **バインディング登録は `register()` で同期完了させる**：すべての `instance()` / `singleton()` 登録は同期フェーズ終了までに済ませます。起動が始まるとレジストリは凍結され、動的なプロバイダー追加はできません。
+- **シャットダウン時の解放は必ず `resolveIfCreated()` を使う**：アプリが起動途中で失敗した場合、到達済みのプロバイダーに対して逆順で `shutdown()` が実行されます。`resolveIfCreated()` で既に生成済みのシングルトンのみを解放することで、終了処理のために遅延ファクトリを初回生成してしまう事態を防ぎます。
+- **自身が所有するリソースのみを解放する**：`shutdown()` の中で、コンテナから借りた共有フレームワークサービス（`DatabaseManager` やログサービスなど）を決して閉じないでください。
 
-### クライアントコンテナ、useService()、および React Provider の境界
+## クライアントおよびサーバーの実行制約とテストダブル
 
-クライアント側では、`@nocobase/app-client` の `useService(token)` が `ClientApplication.services` から同期的にサービスを解決します。
+### クライアントとサーバーの実行制約の比較
 
-```ts
-export function useService<T>(token: ServiceToken<T>): T {
-  return useClientApplication().services.resolve(token);
-}
-```
+両端は同じコンテナ実装を共有しますが、ブラウザーの React 描画モデルと Node.js の並行リクエストモデルそれぞれの制約を受けます。
 
-`useService()` はサービス参照を返すだけで、内部状態の変化を購読したり React を再描画したりはしません。画面描画へ反映させたい状態を持つクライアントサービスは、`useSyncExternalStore` で購読インターフェースを橋渡しします。
+| 観点 | クライアント（`ClientApplication`） | サーバー（`Application`） |
+| --- | --- | --- |
+| **コンテナの役割** | `ServiceProvider` は React ツリーの外側で動作し、ページをまたぐアプリ全体サービスとリソース解放を管理します。コンポーネントツリー内の UI コンテキストは `React Provider` が担い、責務を明確に分離します | `ServiceProvider` がプロセス単位のシングルトンサービスを組み立て、HTTP ルート、CLI コマンド、バックグラウンドタスクから共通利用できるようにします |
+| **状態と並行性の境界** | `useService(token)` はサービス参照を同期的に返すだけで、フィールド変更の監視や再描画は行いません。画面を駆動する可変状態は `useSyncExternalStore` で橋渡しし、スナップショット参照の安定性を保ちます | シングルトンはすべての並行リクエストで共有されます。**リクエスト固有の状態をインスタンスフィールドへ保存してはいけません**（現在ユーザー、実行中トランザクション `tx`、`RepositoryPolicy`、`AbortSignal` など）。呼び出しごとにメソッド引数で明示的に渡します |
+| **実行主体と認可の受け渡し** | ブラウザーセッションに紐付きフロントエンドサービス側で統一管理されます | CLI やバックグラウンドタスクにはブラウザーセッションがないため、業務サービスを呼び出す際は入口側で明示的に実行主体とデータポリシーを組み立てて渡します（詳細は [Repository によるデータ読み書き](../app/database/repositories.md)） |
 
-```ts
-import type { ClientApplication } from '@nocobase/app-client';
-import { useService } from '@nocobase/app-client';
-import {
-  ServiceProvider,
-  createServiceToken,
-} from '@nocobase/service-provider';
-import { useSyncExternalStore } from 'react';
+### 上書き不可制約のもとでのテストダブル手法
 
-export class CompactPreferenceService {
-  private compact = false;
-  private readonly listeners = new Set<() => void>();
+`ServiceContainer` は同じトークンへの重複登録を拒否するため、起動後に既存バインディングを書き換えるのではなく**組み立て段階**でテストダブルを注入します。テストの粒度に応じて次の 3 層を使い分けます。
 
-  public getSnapshot = (): boolean => this.compact;
-
-  public subscribe = (listener: () => void): (() => void) => {
-    this.listeners.add(listener);
-    return () => {
-      this.listeners.delete(listener);
-    };
-  };
-
-  public setCompact(value: boolean): void {
-    if (value === this.compact) return;
-    this.compact = value;
-    for (const listener of this.listeners) listener();
-  }
-}
-
-export const compactPreferenceToken =
-  createServiceToken<CompactPreferenceService>('orders.compact-preference');
-
-export class CompactPreferenceProvider extends ServiceProvider<ClientApplication> {
-  public readonly name = 'orders.compact-preference';
-
-  public override register(): void {
-    this.app.container.singleton(
-      compactPreferenceToken,
-      () => new CompactPreferenceService(),
-    );
-  }
-}
-
-export function useCompactPreference() {
-  const service = useService(compactPreferenceToken);
-  const compact = useSyncExternalStore(service.subscribe, service.getSnapshot);
-  return { compact, setCompact: (next: boolean) => service.setCompact(next) };
-}
-```
-
-値が変化していないときは `getSnapshot()` が同一参照を返すように保ち、不要な再描画ループを防ぎます。
-
-また、クライアントにおける 2 種類のプロバイダーの責務を明確に区別してください。
-
-- **ServiceProvider**：React ツリーの外側で動作し、`ClientApplication.container` へアプリ全体で使うサービスを登録してライフサイクルを管理します。
-- **React Provider**：`children` を受け取る React コンポーネントで、`AppClientProviders` 内部にマウントされてコンポーネントツリーへコンテキスト（テーマ、フォーム状態、画面スコープの状態など）を提供します。React Provider の順序と組み立ては[プラグイン組み立ての仕組み](plugin-assembly.md)と[クライアント拡張](../plugins/extensions/client.md)を、アプリ側サービス登録は[クライアントサービスとコンテナ](../app/client/services-and-container.md)を参照してください。
-
-### サーバーコンテナ、リクエスト状態の分離、およびマルチエントリポイント再利用
-
-サーバー側の業務クラスは `DatabaseManager` などの依存をコンストラクタ注入で受け取り、`ServiceProvider.register()` でフレームワークトークンを解決して組み立てることで、`Application` や特定の HTTP フレームワークとの密結合を避けます。
-
-```ts
-import type { Application } from '@nocobase/app-server/application';
-import {
-  databaseManagerToken,
-  type DatabaseManager,
-  type RepositoryPolicy,
-} from '@nocobase/db';
-import {
-  ServiceProvider,
-  createServiceToken,
-} from '@nocobase/service-provider';
-
-export class OrdersService {
-  public constructor(private readonly database: DatabaseManager) {}
-
-  public async list(policy: RepositoryPolicy) {
-    return this.database.repository('orders').withPolicy(policy).findMany({
-      select: (s) => s.fields('id', 'title'),
-      sort: (s) => [s.field('id').asc()],
-      limit: 20,
-    });
-  }
-}
-
-export const ordersServiceToken =
-  createServiceToken<OrdersService>('app.orders-service');
-
-export class OrdersServiceProvider extends ServiceProvider<Application> {
-  public readonly name = 'app.orders';
-
-  public override register(): void {
-    this.app.container.singleton(
-      ordersServiceToken,
-      (resolver) => new OrdersService(resolver.resolve(databaseManagerToken)),
-    );
-  }
-}
-```
-
-サーバーのシングルトン運用では、次の 2 つの分離原則を徹底してください。
-
-- **リクエスト固有の状態をシングルトンに保持しない**：コンテナのシングルトンはプロセス全体で生存し、並行リクエストから同時参照されます。現在のログインユーザー、トランザクション接続、`RepositoryPolicy`、リクエスト単位の `AbortSignal` をインスタンスフィールドへ保存せず、すべてメソッド引数で明示的に渡してください。トランザクションとポリシーの扱いは [Repository とデータアクセス](../app/database/repositories.md)を参照してください。
-- **複数入口から実行主体を明示する**：同じコンテナサービスが HTTP ルート、CLI コマンド、バックグラウンドジョブから再利用されます。CLI やジョブにはブラウザーセッションが存在しないため、サービス再利用を理由に暗黙の管理者権限を仮定せず、各入口が明示的なシステム実行主体と `RepositoryPolicy` を組み立てて渡してください。アプリ側でのサーバーサービス登録は[サーバーサービスとコンテナ](../app/server/services-and-container.md)を参照してください。
-
-## コンテナを使ったテストとテストダブルの差し替え
-
-`ServiceContainer` は既存トークンへの重複登録を拒否する設計のため、起動済みコンテナのバインディングを後から書き換えるのではなく、コンテナやテストアプリの**組み立て段階**でテストダブルを差し替えます。検証対象に応じて次の 3 段階を使い分けます。
-
-1. **クラス単体テスト**（コンテナ不使用）：`new OrdersService(fakeDatabase)` のようにコンストラクタへ直接フェイクを渡し、コンテナや起動コストなしで業務ルールを検証します。
-2. **独立コンテナとプロバイダーのテスト**：新しい `new ServiceContainer()` を生成して `container.instance(depToken, fakeDep)` で依存のテストダブルを登録し、`provider.register()` 実行後に遅延生成（初回 `resolve` 前の `resolveIfCreated()` が `undefined` であること）、シングルトン同一性、および `shutdown()` の解放を検証します。
-
-```ts
-import { ServiceContainer } from '@nocobase/service-provider';
-import { databaseManagerToken, type DatabaseManager } from '@nocobase/db';
-import { describe, expect, it, vi } from 'vitest';
-import { OrdersServiceProvider, ordersServiceToken } from './orders-provider.js';
-
-describe('OrdersServiceProvider', () => {
-  it('binds a lazy singleton backed by the injected database', () => {
-    const container = new ServiceContainer();
-    const fakeDatabase = { repository: vi.fn() } as unknown as DatabaseManager;
-    container.instance(databaseManagerToken, fakeDatabase);
-
-    new OrdersServiceProvider({ container } as never).register();
-
-    expect(container.resolveIfCreated(ordersServiceToken)).toBeUndefined();
-    const first = container.resolve(ordersServiceToken);
-    const second = container.resolve(ordersServiceToken);
-    expect(second).toBe(first);
-  });
-});
-```
-
-3. **アプリ組み立て結合テスト**：サーバー側の結合テスト組み立てや、クライアント側の `renderWithApp()`（インプロセス `fetch` 注入を含む）を用いて、実際のプラグイン登録、公開トークンエクスポート、および peerDependencies 重複排除まで一貫して検証します。
-
-テストヘルパーの詳細は[テストと検証](../plugins/delivery/testing.md)、組み込みトークン一覧は[サービストークンリファレンス](../reference/service-tokens.md)、アプリ側の両端ガイドは[サーバーサービスとコンテナ](../app/server/services-and-container.md)および[クライアントサービスとコンテナ](../app/client/services-and-container.md)を参照してください。
+1. **純粋な単体テスト（コンテナを使わない）**：業務クラスのコンストラクタへ直接依存ダブルを渡し、コンテナやライフサイクルのコストゼロで検証します。
+2. **独立コンテナテスト**：独立した `new ServiceContainer()` を生成して `instance()` で依存ダブルを先行登録し、対象プロバイダーの `register()` / `shutdown()` を呼び出して遅延生成、シングルトン再利用、リソース解放を検証します。
+3. **組み立て結合テスト**：テスト用のアプリ組み立てツールで実コンテナとプラグイン登録パイプラインを起動し、独立コンテナの単体テストでは見落としやすいトークンコピー分裂や登録漏れを検証します（詳細は [プラグインのテスト](../plugins/delivery/testing.md)）。
 
 ## 関連ドキュメント
 
-- 3 ランタイムの起動順序、失敗ロールバック、グレースフルシャットダウン：[起動ライフサイクル](startup-lifecycle.md)
-- プラグイン宣言と React Provider の並び順：[プラグイン組み立ての仕組み](plugin-assembly.md)
-- 組み込みサービストークン一覧：[サービストークンリファレンス](../reference/service-tokens.md)
-- アプリ側のサーバーサービス登録：[サーバーサービスとコンテナ](../app/server/services-and-container.md)
-- アプリ側のクライアントサービス登録：[クライアントサービスとコンテナ](../app/client/services-and-container.md)
-- プラグインのサーバーサービスとトークン公開：[サーバー拡張](../plugins/extensions/server.md)
-- プラグインのクライアントサービスと React Provider：[クライアント拡張](../plugins/extensions/client.md)
-- サーバーおよびクライアントの結合テスト手法：[テストと検証](../plugins/delivery/testing.md)
+- 3 ランタイムの起動順序、グローバルフェーズバリア、失敗ロールバック：[起動ライフサイクル](startup-lifecycle.md)
+- プラグインの 3 ランタイム組み立てと React Provider の整列：[プラグインのアセンブリ仕組み](plugin-assembly.md)
+- フレームワーク組み込みサービストークン一覧：[サービストークン一覧](../reference/service-tokens.md)
+- アプリ側の実装ガイド：[サーバーのサービスとコンテナ](../app/server/services-and-container.md)、[クライアントのサービスとコンテナ](../app/client/services-and-container.md)
+- プラグイン側の拡張規約：[サーバー拡張](../plugins/extensions/server.md)、[クライアント拡張](../plugins/extensions/client.md)

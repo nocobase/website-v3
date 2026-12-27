@@ -7,6 +7,10 @@
     },
     {
       "type": "page",
+      "path": "configuration"
+    },
+    {
+      "type": "page",
       "path": "pages-and-menus"
     },
     {

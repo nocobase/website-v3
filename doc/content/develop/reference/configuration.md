@@ -5,9 +5,15 @@ metaDescription: Lookup reference for all NocoBase 3 default-template server con
 
 This page is the lookup reference for the default NocoBase 3 template (`@nocobase/app-template-default`): built-in sections, `config.*` store settings, `client.*` appearance keys, environment variables, runtime capabilities, and error/warning codes. Inspect an installed application's live metadata with `pnpm nocobase config manifest --json` and `pnpm nocobase config variables --json`.
 
-- Editing `config.yml` for deployment: [Configuration](../../manual/operations/configuration.md)
-- Adding custom sections in applications and plugins: [Custom configuration](../app/configuration.md), [Configuration extensions](../plugins/extensions/configuration.md)
-- Five-layer precedence and reconciliation internals: [Configuration loading](../framework/configuration-loading.md)
+| Your goal | Read |
+| --- | --- |
+| Edit `config.yml`, environment variables, and rotate keys for deployment | [Manual > Configuration](../../manual/operations/configuration.md) |
+| Declare, read, and expose runtime-editable config on the server | [Server > Configuration](../app/server/configuration.md) |
+| Declare `client/config/` defaults and read dual-channel browser config | [Client > Configuration](../app/client/configuration.md) |
+| Ship dual-side zero-template config, dynamic variants, and upgrade migrations in a plugin | [Developing plugins > Configuration extensions](../plugins/extensions/configuration.md) |
+| Define config boundaries and uninstall retention in an Enterprise portal | [Developing portals > Configuration extensions](../portal/extensions/configuration.md) |
+| Understand the 5-layer merge, reconciliation engine, and cluster sync | [Framework > Configuration loading](../framework/configuration-loading.md) |
+| Look up all 29 built-in template sections, env vars, and error codes | **Configuration reference (this page)** |
 
 ## Runtime store and locks (`config.*`)
 
@@ -58,7 +64,7 @@ The default template registers 28 sections in `server/config/index.ts` (29 total
 | `agents` | No | Partially writable | In-app Agent run limits, conversation policies, MCP server, and CLI exposure |
 
 > [!NOTE]
-> Optional preinstalled plugins (such as `mail` from `@nocobase/app-plugin-mail`) wire their sections under `server/config/` automatically when enabled via `pnpm nocobase plugin register`. For multi-connection database details, see [Database connections and dialects](../app/database/connections-and-dialects.md).
+> Optional preinstalled plugins (such as `mail` from `@nocobase/app-plugin-mail`) register their built-in `config` declaration automatically when enabled via `pnpm nocobase plugin register`; the host only needs to create `server/config/<name>.ts` when customizing defaults or rules. For multi-connection database details, see [Database connections and dialects](../app/database/connections-and-dialects.md).
 
 ## Appearance and navigation (`client.*`)
 
@@ -120,10 +126,10 @@ These variables are read directly by the runtime or build toolchain rather than 
 
 | Capability | Server (`app.config`) | Client (`app.config` / `app.config.public`) | CLI (`pnpm nocobase config`) |
 | --- | --- | --- | --- |
-| Read values | `app.config.get(path)` (unredacted credentials available) | `app.config.get()` (`client.*` only) and `app.config.public.get()` (`public` allowlist only) | `config get <path> [--explain]`, `config list` (redacted) |
+| Read values | `app.config.get(path)` (unredacted credentials available) | `app.config.get()` (plugin and host client `config` plus shell `client.*`, typed via `ClientAppConfig`) and `app.config.public.get()` (server `public` allowlist) | `config get <path> [--explain]`, `config list` (redacted) |
 | Inspect layers and metadata | `items()`, `layers()`, `provenance()`, `revisions()`, `status()`, `manifest()` | No access to server layers or rules | `config manifest`, `config env`, `config variables`, `config status` |
 | Edit deployment file (`config.yml`) | Does not write files | Not writable | `config init`, `config set --target file`, `config unset --target file` |
-| Edit runtime store (`store`) | Module routes call `update()`, `planLeafPatch()`, `namedEntryConfig()` | Indirectly via module-owned protected routes (e.g., `/api/config/appearance`) | `config set --target store`, `config unset --target store`, `config store export/import/clear` |
+| Edit runtime store (`store`) | Module routes call `sectionSettings()`, `namedEntryConfig()`, or low-level `update()` / `planLeafPatch()` | Indirectly via module-owned protected routes (e.g., `/api/config/appearance`) | `config set --target store`, `config unset --target store`, `config store export/import/clear` |
 | React to live updates | `subscribe(namespace, listener)` or `read-on-use` | Reload page HTML injection or module API refresh | Per-command execution (via `AppCommand.withApp()`) |
 | Trigger restart orchestration | `app.config.requestRestart()` (needs `restartOrchestratorToken`) | Via module settings endpoint | Manual or external process manager |
 
@@ -165,7 +171,7 @@ Reported by `app.config.status().warnings`, `pnpm nocobase config check`, or `pn
 ## Related documentation
 
 - Day-to-day `config.yml` setup and key rotation: [Configuration](../../manual/operations/configuration.md)
-- Custom app config and protected settings routes: [Custom configuration](../app/configuration.md)
-- Plugin factories, auto-wiring, and store migrations: [Configuration extensions](../plugins/extensions/configuration.md)
+- Custom app config and protected settings routes: [Server > Configuration](../app/server/configuration.md), [Client > Configuration](../app/client/configuration.md)
+- Dual-side zero-template plugin config, dynamic variants, and upgrade migrations: [Configuration extensions](../plugins/extensions/configuration.md)
 - Five-layer model, reconciliation engine, and extension tokens: [Configuration loading](../framework/configuration-loading.md)
 - Full CLI options: [CLI reference](cli.md)

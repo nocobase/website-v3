@@ -1,27 +1,166 @@
 ---
 title: Message broker
-metaDescription: "Publish and consume transactional domain events in NocoBase 3 with @nocobase/message-broker and @nocobase/app-plugin-message-broker: Outbox, idempotent Inbox, Standard Schema validation, concurrency-locked relay, and Enterprise RabbitMQ."
+metaDescription: "Step-by-step guide to @nocobase/message-broker and @nocobase/app-plugin-message-broker in NocoBase 3: transactional Outbox and idempotent Inbox, Schema validation and settlement control, multi-instance concurrency-locked relay, configuration bindings, and Enterprise RabbitMQ integration."
 ---
 
-`@nocobase/message-broker` handles reliable domain events and asynchronous commands coupled atomically to database transactions. Use it whenever an event must publish if and only if a DB transaction commits, or when multiple independent modules need per-subscription retries and idempotent deduplication. For temporary browser invalidation, use [Realtime](realtime.md); for single-worker tasks or recurring jobs, use [Background jobs](jobs.md).
+Use NocoBase 3's message broker (`@nocobase/message-broker`) when your application faces either of these two scenarios:
 
-## Core capabilities and package split
+- **Transaction-consistent domain events**: Business data writes and event publishing must commit atomically—nothing is emitted if the transaction rolls back, and no event is lost once the transaction commits.
+- **Independent multi-downstream consumption**: Multiple modules react to the same event with independent retries, dead-letter handling, and idempotent deduplication without blocking one another.
 
-| Package | Edition and policy | Responsibility |
+The default template already registers `MessageBrokerServiceProvider` in `server/app.ts`, pre-installs and enables `@nocobase/app-plugin-message-broker` (providing the Outbox and Inbox tables and the relay), and configures a ready-to-use in-process `inMemory` backend in `server/config/message-broker.ts`.
+
+> [!TIP]
+> If you only need to refresh active browser pages, see [Realtime](realtime.md). For one-off background jobs or recurring schedules, see [Background jobs](jobs.md). For job queues with delayed delivery, priorities, or global rate limiting, see [Queues](queues.md).
+
+## Core components and responsibilities
+
+| Component | Edition and default status | Responsibilities |
 | --- | --- | --- |
-| `@nocobase/message-broker` + `@nocobase/app-server/message-broker` | Community (`MessageBrokerServiceProvider` wired in `server/app.ts`) | Core service (`messageBrokerServiceToken`), built-in `inMemory` backend, codecs, capability checks, contract test kit |
-| `@nocobase/app-plugin-message-broker` | Community (pre-installed and enabled) | `messageBrokerOutbox` & `messageBrokerInbox` migrations, `OutboxRelay` (`messageBrokerOutboxRelayToken`), hourly cleanup |
-| `@nocobase/app-plugin-message-broker-rabbitmq` | **Enterprise** (`edition: "enterprise"`, `pluginPolicy: "preinstall-only"`) | `amqplib`-based RabbitMQ adapter (`adapter: 'rabbitmq'`), passive topology verification, retry & dead-letter routing |
+| `@nocobase/message-broker` + `@nocobase/app-server/message-broker` | Community (registered in default template) | Core service (`messageBrokerServiceToken`), built-in `inMemory` backend, codecs, capability checks, and contract test suite |
+| `@nocobase/app-plugin-message-broker` | Community (pre-installed and enabled by default) | `messageBrokerOutbox` and `messageBrokerInbox` migrations, `OutboxRelay` (`messageBrokerOutboxRelayToken`), and scheduled cleanup |
+| `@nocobase/app-plugin-message-broker-rabbitmq` | Enterprise (pre-installed in Enterprise template; must be explicitly registered before enabling) | `amqplib`-based RabbitMQ adapter (`adapter: 'rabbitmq'`), pre-provisioned topology checks, delayed retries, and dead-letter routing |
 
-Application code references **logical publisher and subscription names** (`/^[A-Za-z0-9][A-Za-z0-9._:-]*$/`); configuration maps them onto backends and physical resources.
+Business code references only **logical publisher names** and **logical subscription names** (matching `/^[A-Za-z0-9][A-Za-z0-9._:-]*$/`), while configuration maps them to concrete backends and physical queues or exchanges.
 
-## Configuration and logical bindings
+## Quick start: Transactional Outbox and idempotent Inbox
 
-### messageBroker backends and binding rules
+Using an order placement (`orderEvents`) to shipment creation (`orderShipments`) flow as an example, here is how to complete the full Outbox + Inbox loop in two steps.
 
-`server/config/message-broker.ts` enforces strict root validation (`default` and `backends` only; duplicate publisher or subscription names across two backends fail validation):
+### Step 1: Publish events inside a business transaction (Outbox)
+
+Pass `{ transaction }` from the default database connection to `publish()` so business table writes and the outbox row commit atomically in the same database transaction:
+
+```ts
+// Inside a business service or route handler
+import { messageBrokerServiceToken } from '@nocobase/app-server/message-broker';
+import { databaseManagerToken } from '@nocobase/db';
+
+interface OrderPlaced {
+  orderId: string;
+  customerId: string;
+  total: number;
+}
+
+const broker = app.container.resolve(messageBrokerServiceToken);
+const database = app.container.resolve(databaseManagerToken);
+
+await database.transaction(async (transaction) => {
+  const created = await transaction
+    .repository('orders')
+    .createOne({ values: orderInput });
+
+  await broker.publisher<OrderPlaced>('orderEvents').publish(
+    {
+      body: {
+        orderId: String(created.id),
+        customerId: String(created.customerId),
+        total: Number(created.total),
+      },
+      messageId: `order-placed:${created.id}`,
+      key: String(created.id),
+      type: 'order.placed',
+      correlationId: requestId,
+    },
+    { transaction },
+  );
+});
+```
+
+Three key constraints of transactional publishing:
+
+- **Must use a transaction on the default connection**: Passing a non-transaction connection or a non-default database connection is rejected immediately. Both transactional publishing and `inbox: true` fail if `@nocobase/app-plugin-message-broker` is not enabled.
+- **`65,535`-byte message body limit**: Persisted outbox payloads are strictly capped (matching MySQL's `BLOB` limit uniformly across all dialects; exceeding it synchronously throws `RangeError`). Pass only business IDs for large objects.
+- **Asynchronous post-commit relay**: Transactional publishing returns `{ messageId, deferred: true }` and wakes the relay asynchronously on `afterCommit` without blocking the business transaction. Direct `publish()` without `{ transaction }` can be called only after the application is ready (`10,000` ms timeout) and is suitable only when database atomicity is not required.
+
+### Step 2: Consume idempotently with Inbox in a Provider
+
+Register subscriptions in `ServiceProvider.boot()`, enable `inbox: true`, validate payloads with a Standard Schema validator such as Zod, and await the unregister function in `shutdown()`:
+
+```ts
+// server/providers/shipment-consumer.ts
+import type { Application } from '@nocobase/app-server/application';
+import { messageBrokerServiceToken } from '@nocobase/app-server/message-broker';
+import type { DatabaseConnection } from '@nocobase/db';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { z } from 'zod';
+
+const OrderPlacedSchema = z.object({
+  orderId: z.string(),
+  customerId: z.string(),
+  total: z.number(),
+});
+
+export default class ShipmentConsumerProvider extends ServiceProvider<Application> {
+  readonly name = 'app/shipment-consumer';
+  private unregister?: () => Promise<void>;
+
+  override async boot(): Promise<void> {
+    const broker = this.app.container.resolve(messageBrokerServiceToken);
+    this.unregister = broker
+      .subscription('orderShipments', {
+        schema: OrderPlacedSchema,
+        inbox: true,
+      })
+      .consume(async (message, context) => {
+        const tx = context.transaction as DatabaseConnection;
+        await tx.repository('shipments').createOne({
+          values: {
+            orderId: message.body.orderId,
+            customerId: message.body.customerId,
+            status: 'pending',
+          },
+        });
+      });
+  }
+
+  override async shutdown(): Promise<void> {
+    await this.unregister?.();
+  }
+}
+```
+
+> [!NOTE]
+> On the default `inMemory` backend, if a publisher and subscription share the same name (for example, both named `'orderEvents'`), the framework binds them implicitly. When one or more subscriptions (`'orderShipments'`, `'customerOrderStats'`) subscribe to a shared topic `'orderEvents'` as shown above, declare `topic: orderEvents` in `config.yml` (see the configuration section below).
+
+Three essential rules when using `inbox: true`:
+
+- **Automatic in-transaction deduplication**: The framework starts a transaction on the default connection and inserts `(subscription, messageId, processedAt)` into `messageBrokerInbox` first. Only a unique-constraint conflict on that insert acknowledges immediately and skips the handler (a unique conflict on business tables inside the handler is still treated as a retryable error).
+- **All database access must use `context.transaction`**: Every database read and write inside the consume handler must go through `context.transaction`; otherwise atomicity is broken and SQLite will deadlock. Returning `retry()` or `reject()` from an `inbox` handler rolls back the transaction, reverting both business writes and the inbox record together.
+- **External side effects still need idempotency keys**: The inbox protects only the current application's database transaction. When calling external HTTP APIs or sending emails, still pass `message.messageId` as the external idempotency key.
+
+## Consumption semantics, relay mechanics, and async collaboration
+
+### Codecs, schema validation, and settlement control
+
+- **Codecs and validation**: Uses `jsonCodec` by default; pass `rawCodec` (`Buffer`) or a custom `Codec` for raw binary payloads. Each subscription can bind only one `{ codec, schema, inbox }` combination and only one handler; requesting the same subscription again with different options throws an error. **Both codec decode failures and schema validation failures go straight to `deadLetter` without invoking the handler or retrying.** Message `headers` allow string values only.
+- **Explicit settlement outcomes**: Returning normally acknowledges (`ack()`), throwing retries up to `maxAttempts`, or you may return explicit settlement helpers exported by `@nocobase/message-broker`:
+  - `ack()`: acknowledge completion;
+  - `retry({ delay })`: request a retry (`delay > 0` requires backend `delayedRetry` capability, otherwise it routes directly to `deadLetter` at runtime);
+  - `reject(reason)`: route straight to dead letter without retrying.
+- **Startup capability checks and shutdown protection**: During `setup()`, the broker validates subscription requirements against the backend capability matrix (`deadLetter` is mandatory, `concurrency > 1` requires `perMessageAck`, `retryDelay > 0` requires `delayedRetry`, and `ordered: true` requires `orderedByKey`; unmet requirements throw `UnsupportedCapabilityError`). Once shutdown aborts `context.signal`, throwing or returning `retry()` immediately retries with `delay: 0` (even if `maxAttempts` has been reached) so messages interrupted by shutdown are not wrongly dead-lettered.
+
+### Outbox relay and multi-instance concurrency locks
+
+- **Multi-instance concurrency lock**: Each instance's relay first checks for due rows with a single indexed query. When work exists, it attempts a non-blocking `tryRun(..., 0)` lock on `message-broker:outbox` via [Concurrency locks](concurrency.md) and processes up to `100` rows per batch in `id ASC` order. Configuring a shared Redis concurrency lock prevents duplicate relay sweeps across instances; without it, stable `messageId` values and `inbox` absorb duplicate deliveries.
+- **Unlimited exponential backoff and per-round same-key deferral**: Failed relays retry with exponential backoff (`2s, 4s, 8s...` capped at **5 minutes**) and **unlimited retries**, never discarding committed records (`lastError` is truncated to `1024` characters). Within a single sweep round, a failure on a `key` defers subsequent rows sharing the same `(publisher, key)` in that round, but **strict global ordering across rounds is not guaranteed**.
+- **Scheduled cleanup and `inMemory` boundaries**: The relay cleans up expired `messageBrokerOutbox` and `messageBrokerInbox` rows once per hour under the lock. Note that the `inMemory` backend has no persistence after in-memory acknowledgment, so process exit still loses unconsumed messages; switch to a persistent message broker in production.
+
+### Handing time-consuming work off to Queues or Background jobs
+
+Message consumers should not block for long durations. Hand heavy work off to [Queues](queues.md) or [Background jobs](jobs.md) and deduplicate using `message.messageId`:
+
+- **Handing off to [Queues](queues.md)**: Derive a valid job ID from `message.messageId` via `jobIdProducer` (for example, `` () => `ship-${Buffer.from(message.messageId).toString('base64url')}` ``) to prevent duplicate enqueues on redelivery;
+- **Handing off to [Background jobs](jobs.md)**: Deduplicate idempotently via a unique key derived from `message.messageId` on the target business table.
+
+## Production configuration and Enterprise RabbitMQ integration
+
+### Logical bindings and Outbox settings
+
+The default template's `server/config/message-broker.ts` uses `validateAppMessageBrokerConfig` to enforce a strict root schema (only `default` and `backends` are permitted, and two backends cannot declare the same publisher or subscription name), defaulting to `{ default: 'memory', backends: { memory: { adapter: 'inMemory' } } }`. Declare explicit topic mappings, concurrency, and retry settings in `config.yml`:
 
 ```yaml
+# Example explicit subscription bindings in config.yml
 messageBroker:
   default: memory
   backends:
@@ -38,122 +177,25 @@ messageBroker:
           ordered: false
 ```
 
-- **Binding resolution**: An explicitly bound backend wins; otherwise the `default` backend is used only if `implementation.implicitBindings === true` (only `inMemory`). Production backends such as RabbitMQ require explicit declarations for every publisher and subscription.
-- **Late bindings (`lateBinding`)**: Names requested after `setup()` run live capability and topology checks on first use; failed checks are not cached so newly provisioned broker resources work without restarting.
+- **Binding resolution**: A backend that explicitly declares the name wins. Otherwise, the default backend is used only if it supports implicit bindings (only `inMemory` sets `implicitBindings === true`). Production backends such as RabbitMQ always require every publisher and subscription to be explicitly declared.
+- **Dynamic requests after startup (`lateBinding`)**: A new name accessed for the first time after `setup()` triggers live capability and topology checks. Failed checks are not cached, so once operations provision the missing broker resources, it starts working without a restart.
 
-### Outbox and Inbox polling and retention settings
-
-`@nocobase/app-plugin-message-broker` reads `messageBrokerOutbox` (integer milliseconds, no built-in env vars):
+`@nocobase/app-plugin-message-broker` also reads the `messageBrokerOutbox` section to configure relay polling and retention periods (all integer milliseconds, with no built-in environment variables):
 
 ```yaml
 messageBrokerOutbox:
-  pollInterval: 5000       # Poll interval, default 5000 ms (1..2147483647)
-  outboxRetention: 86400000 # Sent outbox retention, default 1 day (0 deletes at next cleanup)
-  inboxRetention: 604800000 # Inbox dedup retention, default 7 days
+  pollInterval: 5000        # Polling interval, default 5000 ms (1..2147483647)
+  outboxRetention: 86400000 # Retention for sent outbox rows, default 1 day (0 deletes at next cleanup)
+  inboxRetention: 604800000 # Retention for inbox dedup rows, default 7 days
 ```
 
 > [!NOTE]
-> The default template does not declare `messageBrokerOutbox` through `defineAppConfig` in `server/config/index.ts`. Values placed in `config.yml` are still read and validated by the relay, though `pnpm nocobase config manifest` will not list the section unless the app declares it.
+> The default template's `server/config/index.ts` does not explicitly declare `messageBrokerOutbox` via `defineAppConfig`. Placing that section in `config.yml` still takes effect and is validated by the relay, but it will not appear in `pnpm nocobase config manifest`.
 
-## Transactional Outbox and idempotent Inbox
-
-### Publishing inside a business transaction
-
-Pass `{ transaction }` from the default database connection so business mutations and the outbox record commit atomically:
-
-```ts
-import { messageBrokerServiceToken } from '@nocobase/app-server/message-broker';
-
-const broker = container.resolve(messageBrokerServiceToken);
-
-await database.transaction(async (transaction) => {
-  await transaction.repository('orders').createOne({ values: order });
-
-  await broker.publisher<OrderPlaced>('orderEvents').publish(
-    {
-      body: { orderId: order.id, customerId: order.customerId, total: order.total },
-      messageId: `order-placed:${order.id}`,
-      key: order.id,
-      type: 'order.placed',
-      correlationId: requestId,
-    },
-    { transaction },
-  );
-});
-```
-
-Strict transactional rules:
-
-- **Default DB transaction required**: Passing a non-transaction connection or a non-default connection is rejected; transactional publish and `inbox: true` fail if `@nocobase/app-plugin-message-broker` is not registered.
-- **Payload size limit**: Persisted outbox bodies are capped at **`65,535` bytes** (MySQL `BLOB` limit enforced uniformly across all dialects; throws `RangeError`). Pass reference IDs for large payloads.
-- **Return value and direct publish**: Returns `{ messageId, deferred: true }` and kicks the relay in `transaction.afterCommit` without blocking the commit. Direct `publish()` without `{ transaction }` requires `ready` state (`10,000` ms timeout) and is suitable only when DB atomicity is unnecessary.
-
-### Consuming idempotently with Inbox
-
-Register subscriptions in `ServiceProvider.boot()` and await the disposer in `shutdown()`:
-
-```ts
-import type { Application } from '@nocobase/app-server/application';
-import { messageBrokerServiceToken } from '@nocobase/app-server/message-broker';
-import type { DatabaseConnection } from '@nocobase/db';
-import { ServiceProvider } from '@nocobase/service-provider';
-
-export default class ShipmentConsumerProvider extends ServiceProvider<Application> {
-  readonly name = 'app/shipment-consumer';
-  private unregister?: () => Promise<void>;
-
-  override async boot(): Promise<void> {
-    const broker = this.app.container.resolve(messageBrokerServiceToken);
-    this.unregister = broker
-      .subscription<OrderPlaced>('orderShipments', {
-        schema: orderPlacedSchema,
-        inbox: true,
-      })
-      .consume(async (message, context) => {
-        const tx = context.transaction as DatabaseConnection;
-        await shipments.createFromOrder(message.body, tx);
-      });
-  }
-
-  override async shutdown(): Promise<void> {
-    await this.unregister?.();
-  }
-}
-```
-
-- **Transactional deduplication**: With `inbox: true`, the broker opens a transaction on the default connection and inserts `(subscription, messageId, processedAt)` into `messageBrokerInbox` first. Only a unique-constraint violation on that insert skips the handler and acks; unique violations inside handler business logic are treated as retryable failures.
-- **Always use `context.transaction`**: Every DB write in an inbox handler must use `context.transaction` to preserve atomicity and avoid SQLite deadlocks. Returning `retry()` or `reject()` rolls back the transaction (undoing both business writes and the inbox row).
-- **External side effects**: Inbox protects only the local DB transaction; still pass `message.messageId` as an idempotency key to external HTTP APIs or mailers.
-
-### Outbox relay, concurrency lock, and backoff
-
-- **Multi-instance lock**: Each instance probes due rows with one indexed query first, then acquires the non-blocking `message-broker:outbox` lock (`tryRun(..., 0)`) via [Concurrency](concurrency.md) and relays up to `100` rows per batch (`id ASC`). A shared Redis concurrency lock prevents duplicate relay sweeps; without one, stable `messageId` + `inbox` absorb duplicates.
-- **Backoff and ordering**: Failed deliveries retry with exponential backoff (`2s, 4s, 8s...` capped at **5 minutes**) with **unlimited attempts** (`lastError` truncated to `1024` chars). Within one sweep round, a failed `key` defers later rows sharing `(publisher, key)`, but strict ordering is **not** guaranteed across rounds.
-- **Hourly cleanup and `inMemory` caveat**: Sent outbox rows and expired inbox rows are pruned at most once per hour under the relay lock. Note that `inMemory` is non-durable after ack—process exit still drops unconsumed in-memory deliveries; use a persistent broker in production.
-
-## Codecs, validation, and settlement semantics
-
-### Codecs and Standard Schema validation
-
-- Defaults to `jsonCodec`; use `rawCodec` (`Buffer`) or a custom `Codec` for binary payloads. Each subscription supports one handler and cannot be requested again with conflicting `{ codec, schema, inbox }`.
-- Supports Zod and other Standard Schema validators. **Codec decode failures and schema validation failures go straight to `deadLetter`** without calling the handler or retrying. Message `headers` allow string values only.
-
-### Ack, delayed retry, reject, and capability checks
-
-Returning normally acknowledges (`ack()`), throwing retries up to `maxAttempts`, or return explicit helpers from `@nocobase/message-broker`:
-
-- `ack()`: acknowledge delivery.
-- `retry({ delay })`: request retry (`delay > 0` requires backend `delayedRetry`; otherwise routed directly to `deadLetter` at runtime).
-- `reject(reason)`: route directly to dead letter without retry.
-
-`setup()` verifies required capabilities (`deadLetter` always required, `concurrency > 1` requires `perMessageAck`, `retryDelay > 0` requires `delayedRetry`, `ordered: true` requires `orderedByKey`; throws `UnsupportedCapabilityError`). During shutdown, once `context.signal` aborts, throws or `retry()` resolve to immediate `retry({ delay: 0 })` even at `maxAttempts` so interrupted messages redeliver instead of dead-lettering.
-
-## Enterprise RabbitMQ integration
-
-### Connection settings and passive topology checks
+### Enterprise RabbitMQ integration
 
 > [!NOTE]
-> The RabbitMQ adapter is provided by the **Enterprise** plugin `@nocobase/app-plugin-message-broker-rabbitmq` (`edition: "enterprise"`, `pluginPolicy: "preinstall-only"`). Register `@nocobase/app-plugin-message-broker-rabbitmq/server` in `server/plugins.ts` and map passwords via `rabbitmqPasswordEnvironment` (`@nocobase/app-plugin-message-broker-rabbitmq/config`) in `server/config/message-broker.ts`.
+> The RabbitMQ adapter is provided by the Enterprise plugin `@nocobase/app-plugin-message-broker-rabbitmq`. Community and Professional templates do not include this plugin; Enterprise templates preinstall it without enabling it, so before using it you must explicitly register `@nocobase/app-plugin-message-broker-rabbitmq/server` in `server/plugins.ts` and map the password environment variable in `server/config/message-broker.ts` using `rabbitmqPasswordEnvironment` (from `@nocobase/app-plugin-message-broker-rabbitmq/config`).
 
 ```yaml
 messageBroker:
@@ -187,16 +229,23 @@ messageBroker:
             queue: app.order-shipments.dlq
 ```
 
-- `connection` accepts either separate fields (`host`/`port`/`vhost`/`username`/`password`/`tls`, paired with `rabbitmqPasswordEnvironment`) or `{ url: 'amqp://...' | 'amqps://...', tls? }` (`tls` requires `amqps:`).
-- **Pre-provisioned topology**: Operations must create exchanges and queues beforehand; `setup()` runs passive `checkExchange`/`checkQueue` and aborts startup with `MissingTopologyError` if anything is missing.
+Four key boundaries for RabbitMQ production deployments:
 
-### Retry routes, dead-letter policy, and operational limits
+- **Connections and pre-provisioned topology checks**: `connection` supports separate fields (`host` / `port` / `vhost` / `username` / `password` / `tls`, paired with `rabbitmqPasswordEnvironment`) or a connection URL (`amqp://` / `amqps://`; TLS options are allowed only with `amqps:`). All exchanges and queues must be pre-created by operations; startup runs passive `checkExchange` / `checkQueue` checks and blocks startup with `MissingTopologyError` if anything is missing.
+- **Capabilities and the `maxAttempts` trap**: RabbitMQ provides `perMessageAck: true`, `delayedRetry: true`, `deadLetter: true`, and **`orderedByKey: false`**. **Without a `retry` route, `maxAttempts` defaults to `1` (it defaults to `3` only when `retry` is configured), and setting `maxAttempts` greater than `1` without `retry` throws a `TypeError`**; configuring `retryDelay` without `retry` logs a warning and is ignored.
+- **Distinct queues and delayed retries**: The input `queue`, `retry.queue`, and `deadLetter.queue` must all be distinct. Delayed retries are implemented via per-message AMQP `expiration` with dead-lettering back to the input queue (mixed delays in the same queue can cause head-of-line TTL blocking).
+- **Publisher confirms and dead-letter fallback**: Publishers use `ConfirmChannel` (`mandatory: true`, `persistent: true`, `9,000` ms confirm timeout); unroutable messages trigger `basic.return` and fail `publish()`. The framework reserves `x-nocobase-*` protocol headers. Omitting a `deadLetter` route logs a warning at startup, and final failures record only a redacted category before calling `nack(delivery, false, false)`.
 
-- **Capabilities and `maxAttempts` trap**: RabbitMQ supports `perMessageAck: true`, `delayedRetry: true`, `deadLetter: true`, and **`orderedByKey: false`**. **Without a `retry` route, `maxAttempts` defaults to `1` (vs. `3` with `retry`), and setting `maxAttempts > 1` without `retry` throws `TypeError`**; `retryDelay` without `retry` logs a warning and is ignored.
-- **Distinct queues**: Input `queue`, `retry.queue`, and `deadLetter.queue` must all be distinct. Delayed retries use per-message AMQP `expiration` on the retry queue dead-lettering back to the input queue (mind TTL head-of-line blocking for mixed delays).
-- **Publisher confirms and reserved headers**: Publishes over `ConfirmChannel` with `mandatory: true`, `persistent: true`, and a `9,000` ms confirm timeout; unroutable messages trigger `basic.return` and reject `publish()`. Headers prefixed with `x-nocobase-` are reserved. Omitting `deadLetter` warns at startup and `nack(delivery, false, false)` drops final failures after logging a redacted category.
+## Testing helpers and contract test suite
 
-## Handing off to Queues/Jobs and testing
+- **Driving the relay in integration tests**: In isolated database tests (see [Testing](../testing.md)) with the `inMemory` backend, resolve `messageBrokerOutboxRelayToken` from `@nocobase/app-plugin-message-broker/server` and call `await relay.round()` and `await relay.idle()` explicitly to advance outbox delivery deterministically without waiting for the 5-second poll interval. Inspect dead letters with `inMemory.deadLetters(subscription)` and check `outbox` / `inbox` status with `broker.describe()`.
+- **Conformance testing for custom adapters**: When implementing a third-party message broker adapter, run `defineMessageBrokerContract` exported from `@nocobase/message-broker/contract` to verify full contract compliance.
 
-- **Heavy downstream work**: When handing off to [Queues](queues.md), derive a valid `jobId` from `message.messageId` (such as `` `ship-${Buffer.from(message.messageId).toString('base64url')}` ``) to prevent duplicate enqueues; when handing off to [Background jobs](jobs.md), deduplicate via a unique key on the target table.
-- **Testing** (see [Testing](../testing.md)): Use `createDatabaseTest` from `@nocobase/app-testing/server` (including `@nocobase/app-plugin-message-broker` migrations) with `inMemory`, driving `relay.round()` / `relay.idle()` via `messageBrokerOutboxRelayToken` and inspecting `inMemory.deadLetters(subscription)` to verify rollback suppression, handler failure rollback + retry, duplicate `messageId` absorption, and `broker.describe()`. Custom backends can run the conformance suite from `@nocobase/message-broker/contract` (`defineMessageBrokerContract`).
+## Related documentation
+
+- [Concurrency locks](concurrency.md): Configuring shared locks for multi-instance outbox relays
+- [Queues](queues.md): Queues with delayed delivery, priorities, rate limiting, and `jobIdProducer` deduplication
+- [Background jobs](jobs.md): Ordinary one-off background jobs and recurring schedules
+- [Realtime](realtime.md): Lightweight realtime push notifications for active browsers
+- [Service tokens](../../reference/service-tokens.md): Quick reference for core and plugin service token import paths
+- [Testing](../testing.md): Isolated database test environments and application integration test organization

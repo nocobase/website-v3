@@ -1,270 +1,148 @@
 ---
 title: Configuration loading
-metaDescription: Deep dive into NocoBase 3's 5-layer configuration model, startup and store-attachment timeline, compose/diff/reconcile engine, 4-layer redaction and AES-256-GCM sealing, multi-instance sync extension points, and browser HTML injection.
+metaDescription: "Understand NocoBase 3's configuration architecture: layered merging and operating modes, two-phase startup and early-read constraints, safe live updates and encrypted storage, multi-instance sync, dual-channel browser isolation, and custom store and notifier extension points."
 ---
 
-NocoBase 3 unifies application and plugin configuration across four packages: `@nocobase/config` (layer merging, source loaders, and store abstraction), `@nocobase/app-server/config` (section rules, reconciliation engine, redaction, and sync extension points), `@nocobase/app-plugin-config` (default database store and multi-instance synchronization), and `@nocobase/app-client` (isolated dual-channel browser config).
+NocoBase 3's configuration system consists of four collaborating layers: `@nocobase/config` (core layer merging, source loading, and store abstraction), `@nocobase/app-server/config` (declaration rules, reconciliation engine, redaction, and extension points), `@nocobase/app-plugin-config` (default database store and multi-instance synchronization), and `@nocobase/app-client` (dual-channel browser isolation).
 
-This page explains how the engine works internally and how to extend it with custom stores, notifiers, or restart orchestrators. To define custom configuration in an application or plugin, see [Custom configuration](../app/configuration.md) and [Configuration extensions](../plugins/extensions/configuration.md). For built-in sections, environment variables, and error codes, see [Configuration reference](../reference/configuration.md).
+> [!TIP]
+> This page is for developers who want to understand the internal mechanics or build custom configuration stores and notifier adapters. To declare configuration in an application or plugin, see [Server configuration](../app/server/configuration.md) and [Configuration extensions](../plugins/extensions/configuration.md). For deployment-time operations, see [Configuration](../../manual/operations/configuration.md). For built-in sections, capacity limits, and error codes, see [Configuration reference](../reference/configuration.md).
 
-## Configuration layers and merge model
+## Layered model and operating modes
 
-The configuration system separates schema declarations, deployment baselines, runtime overrides, environment takeovers, and single-process overrides into five ordered layers. Code declarations define each path's writability and apply policy up front; operators can tighten access with environment variables or `config.locked`, but never relax what code declares read-only.
+The configuration system separates code rules, deployment baselines, runtime overrides, and environment takeovers into distinct layers, with code declarations defining the permission boundary for every path up front (operators can tighten restrictions with environment variables or `config.locked`, but can never relax them):
 
 ::figure config-layers | NocoBase 3 configuration layers and ownership
 
-### Five-layer precedence and merge semantics
+### Three path permission levels and two operating modes
 
-Values merge from lowest to highest precedence, with higher layers overriding lower ones:
+- **Three path permission levels** (left cards in the diagram):
+  - **Bootstrap (`bootstrap: true`)**: foundational settings required before connecting to the database (`config`, `database`, `secrets`, `server`, `snowflake`); **always read-only**, supplied solely through deployment files or environment variables;
+  - **Standard (read-only by default)**: ordinary deployment settings that never enter the runtime store;
+  - **Writable (`writable`)**: settings that administrators can modify online in the admin UI or via CLI and persist to the runtime store.
+- **Two operating modes** (bottom of the diagram):
+  - **Dynamic/static split (default `config.store.type: database`)**: operators manage baselines and bootstrap settings through `config.yml` and environment variables, while writable settings edited online by administrators are stored in the database and synced across instances; resetting to defaults or running `unset` falls back automatically to lower layers;
+  - **Static-only mode (`config.store.type: none`)**: disables the runtime store and turns all admin settings pages read-only, keeping every configuration value in deployment files and environment variables (ideal for strict GitOps).
 
-```text
-1. defaults    Code defaults declared in server/config/*.ts and plugin factories
-2. deployment  config.{yml,yaml,toml,json}, APP_CONFIG_FILE, and custom loadDeployment sources
-3. store       Runtime configuration store (e.g., database driver from @nocobase/app-plugin-config)
-4. env         Environment variables explicitly mapped in each section's env option
-5. runtime     Single-process memory overrides via app.config.overrideRuntimeValues() before startup
-```
+### Five-layer merge order and rules
 
-Merging follows deterministic rules:
+In addition to the four standard deployment layers shown in the diagram, the framework provides a fifth in-process `runtime` layer (`overrideRuntimeValues()`) reserved for embedded hosts and tests. All five layers merge from lowest to highest precedence, with higher layers overriding lower ones:
 
-- **Plain objects merge recursively; scalars and arrays replace wholly**: overriding one nested key preserves sibling defaults, while overriding an array replaces the entire list.
-- **Explicit environment mapping only**: environment variables affect only paths declared in a section's `env` map; variable names are never inferred into paths automatically. Literal `${VAR}` placeholders inside YAML, TOML, or JSON files are never interpolated (`config check` warns when it detects them).
-- **Single-process `runtime` override bounds**: `overrideRuntimeValues()` lives only in the current process memory, never writes to disk or the store, and must be called before `attachStore()`. It is intended for embedded hosts and test harnesses.
-
-### File probing, environment loading, and deployment modes
-
-Environment and deployment files are discovered according to the hosting mode:
-
-| Mode | Environment sources | Deployment file loading |
+| Layer | Source | Scope |
 | --- | --- | --- |
-| **Standalone** | `codeRoot/.env` → `deployRoot/.env` → `deployRoot/.env.local` → `process.env` (later wins; `.env` files support internal `${VAR}` expansion) | Reads `APP_CONFIG_FILE` if set (relative paths resolve from the deploy root); otherwise probes `config.yml`, `config.yaml`, `config.toml`, `config.json` in order |
-| **Isolated dev / test** | Setting `NOCOBASE_DEV_ISOLATED=true` skips local `.env` and `.env.local` files and reads only the explicit environment | Same as above, or custom deployment sources passed in tests |
-| **Embedded host** | Uses only the explicit `env` map passed by the host, never reading working-directory `.env` files | Supplied by the host via `loadDeployment` or explicit deployment sources |
+| **1. `defaults`** | Plugin `defineServerPlugin({ config })` and host `server/config/*.ts` | Factory defaults and rules in code |
+| **2. `deployment`** | `config.{yml,yaml,toml,json}`, `APP_CONFIG_FILE`, and custom `loadDeployment` sources | Static deployment baseline |
+| **3. `store`** | Runtime configuration store (default `database`, replaceable with an external config center) | Online-saved writable overrides |
+| **4. `env`** | Environment variables explicitly mapped in each section's `env` option | Highest persistent precedence; UI turns read-only when taken over |
+| **5. `runtime`** | In-memory values injected via `app.config.overrideRuntimeValues()` before startup | Active in the current process only; never written to disk |
 
-Applications may also add deployment sources through `loadDeployment` in `server/runtime.ts`, merged in declaration order within the `deployment` layer. Under `pnpm dev`, editing `config.*` restarts only the server process, while editing `.env` or `.env.local` triggers a full restart including Vite. Setting `NOCOBASE_STRICT_STARTUP=true` disables dev watching and makes startup failures exit non-zero immediately.
+Merging obeys three core rules:
 
-## Startup and lifecycle sequence
+- **Plain objects merge recursively; scalars and arrays replace wholly**: overriding nested keys inside an object preserves sibling defaults, whereas overriding an array replaces the entire array.
+- **Environment variables apply only when explicitly mapped**: only variables declared in a section's `env` map are read; `${VAR}` inside YAML, TOML, or JSON files is always treated as a literal string with no automatic interpolation (`config check` emits a warning).
+- **Automatic file and `.env` probing**: in standalone mode, environment variables load automatically in `.env < .env.local < process.env` order (with internal `${VAR}` expansion inside `.env`), and config files are probed via `APP_CONFIG_FILE` or `config.yml`, `config.yaml`, `config.toml`, `config.json` in order; embedded hosts consume only the `env` and deployment sources explicitly supplied by the host.
 
-Configuration initializes in two phases: bootstrap values are loaded and validated before connecting to the database, and the runtime store attaches only after database migrations finish. This sequence aligns with [Startup lifecycle](startup-lifecycle.md).
+## Two-phase startup and early-read boundaries
 
-### resolveAppRuntime and config preloading
+Because the default configuration store resides in the application database, configuration loading coordinates with the phase barriers in [Startup lifecycle](startup-lifecycle.md) in two phases:
 
-Before instantiating `Application`, `resolveAppRuntime()` prepares configuration in order:
+1. **Phase 1 (pre-database, bootstrap config ready)**: loads the `deployment` layer and auto-registers the `bootstrap` section `config` → resolves plugin `config` (including `replaces`), host `server/config` overrides, and `configVariants` → resolves the `env` layer from explicit mappings → runs bootstrap validation (only `bootstrap` section errors block startup) → runs all `ServiceProvider.register()` hooks.
+2. **Phase 2 (post-migration, store attachment and full reconciliation)**: the database provider runs `boot()` first and completes migrations (ensuring `configEntries` / `configMeta` / `configNodes` exist) → the `afterFirst` slot attaches the runtime config store, loads the full snapshot, and runs full validation → emits early-read warnings if `register()` read a writable section → boots all remaining providers, assembles routes, and completes the subscription check.
 
-```text
-1. createAppConfig()               Create AppConfig with primary deployment file and custom sources
-2. config.loadAll()                Load the deployment layer snapshot
-3. Register built-in rules & config Register drive/caching/backup/database rules and auto-register bootstrap section `config`
-4. Merge defaultConfigs & rules    Apply defaults, env mappings, fields, writable rules, and validators from server/config/index.ts
-5. registerPluginConfigVariants()  Merge dynamic entry variants declared via plugin `configVariants`
-6. loadSectionEnvironment()        Resolve declared section env variables into the env layer
-7. Derive store.type fallback      Fall back default `database` to `none` if @nocobase/app-plugin-config or default DB is absent
-8. prepareRuntimeDatabaseDrivers() (Optional) Verify and prepare runtime drivers for configured database dialects
-```
+Developers consuming configuration must remember two redlines:
 
-The `config` section is auto-registered via `defineConfigStoreSettings` with `bootstrap: true`; do not re-declare it manually in `server/config/index.ts`.
+1. **Never read writable sections inside `ServiceProvider.register()`**: the database store is not attached yet, so reading early yields stale values without online overrides and triggers a `CONFIG_READ_BEFORE_STORE` warning on attachment; always read writable config in `boot()` or during request handling.
+2. **`liveMode` defaults to `'read-on-use'`**: when business code reads `app.config.get()` on demand, live updates take effect automatically with no subscription boilerplate. Only declare `liveMode: 'subscribe'` — subscribing in `boot()` and unsubscribing in `shutdown()` — when a service caches long-lived connections, client instances, or timers in memory; the startup check warns only for sections explicitly declaring `'subscribe'` without a registered listener.
 
-### Phased validation, store attachment, and early-read warnings
+## Live updates, store security, and multi-instance sync
 
-Inside `Application.startServiceProviders()`, configuration interacts with providers in strict order:
+### Three-step reconciliation and crash protection
 
-```text
-1. validateConfig({ storeIndependent: true })
-   └─ Validate store-independent rules; only errors in `bootstrap: true` sections block startup
-2. registerProviders()
-   └─ Run every provider's register() before the store attaches
-   └─ Reading any section with writable rules here is recorded in `earlyReads`
-3. Boot @nocobase/app-server/database first
-   └─ Connect the default database and apply migrations (ensuring configEntries/configMeta/configNodes exist)
-4. afterFirst callback: attachConfigStore() + registerLocales()
-   └─ Create the active ConfigStore, read its snapshot, run full validation, and compute effective values
-   └─ Emit CONFIG_READ_BEFORE_STORE warnings for any recorded `earlyReads`
-5. Boot remaining providers → register routes → startAll() → readyAll()
-6. subscriptionIssues() check
-   └─ Warn if a section declares `apply: 'live'` with `liveMode: 'subscribe'` but has no subscribe() listener
-```
+All runtime writes and remote reloads run through a serial queue via an atomic **Compose → Diff → Reconcile** pipeline:
 
-Always read writable configuration during `boot()` or request handling rather than caching it inside `register()`.
+1. **Compose (build candidate view)**: merges all five layers into a candidate view. If the store holds a deprecated path or an entry that cannot be decrypted due to a key change, the engine never blocks startup; it logs `CONFIG_STORE_ORPHAN` / `CONFIG_STORE_UNSEALABLE` and falls back safely to the lower layer.
+2. **Diff (bucket by apply policy)**: classifies changes according to each path's `apply` rule into immediately effective `applied`, node-restart `pendingRestart`, and cluster-wide `pendingRestartAll` (`bootstrap` paths, post-startup env drift, or structural switches between objects and scalars are always forced into pending restart).
+3. **Reconcile (atomic swap and notify)**: atomically swaps the active snapshot and fires `subscribe()` listeners only for changed namespaces (listeners are forbidden from calling `update()` or `reload()` re-entrantly to prevent deadlocks).
 
-## Live reload and reconciliation engine
+Two safeguards protect running instances from broken online edits:
 
-Every runtime write, remote revision reload, and file preview runs through the internal reconciliation engine of `AppConfig` to keep state consistent under concurrency.
+- **Transitional double-check**: before committing a write, the engine validates not only the final target view, but also the transitional state combining immediately applied `live` edits with not-yet-restarted old `restart` values, preventing invalid half-applied states.
+- **Isolated broken dynamic entries**: when a named entry group enables `dynamicEntries.isolated: true` (such as multiple authenticators or mailers), validation errors on an already-broken record downgrade to warnings so neither startup nor fixing unrelated healthy entries is blocked, while any new invalid write is still strictly rejected.
 
-### The compose, diff, and reconcile pipeline
+### Automatic redaction and encrypted storage
 
-Each reconciliation pass executes three steps:
-
-1. **Compose**: merges `defaults`, `deployment`, the latest `store` snapshot, `env`, and `runtime` into a `desired` candidate map. Stored entries without an eligible declaration, under a bootstrap section, or targeting a non-leaf node are skipped with a `CONFIG_STORE_ORPHAN` warning. Unsealable entries emit `CONFIG_STORE_UNSEALABLE` and fall back to the lower layer.
-2. **Diff**: compares active `current` values against `desired`, classifying each changed path using its `apply` policy and startup environment snapshot into:
-   - `applied`: paths updated in place immediately;
-   - `pendingRestart`: paths waiting for the current instance to restart;
-   - `pendingRestartAll`: paths waiting for every cluster instance to restart.
-3. **Reconcile**: serializes all writes and reloads through an internal async `enqueue()` queue. Concurrent `reload()` calls coalesce with at most one trailing pass. After atomically swapping `current`, only changed namespaces fire `subscribe(namespace, listener)` callbacks. An `AsyncLocalStorage` guard prevents listeners from calling `reload()`, `update()`, or `attachStore()` re-entrantly.
-
-### Apply modes, transition validation, and isolated dynamic entries
-
-Four safeguards protect live updates from inconsistent runtime states:
-
-- **Forced pending-restart rules**: changes are always marked `pendingRestart` / `pendingRestartAll` when the rule is `restart` or `restart-all`, the section is `bootstrap: true`, a mapped environment variable drifted after startup, or a path switches structurally between a plain mapping and a scalar.
-- **Double transition validation (`validateTransition`)**: before committing a write, the engine validates both the full `desired` configuration and the transitional `nextCurrent` (live changes combined with still-active old restart-only values), preventing a live edit from depending on an unapplied restart setting.
-- **Whole-entry replacement (`expandEntryChanges`)**: changing a dynamic entry's discriminator (such as `type` on `mailers.<name>` or `auth.authenticators.<name>`) requires writing the full entry via `{ op: 'set', path: '<group>.<name>', value: fullEntry }`. The engine expands it into leaf writes, prunes stale leaves from the previous variant, re-evaluates sealing, and enforces `config.locked`.
-- **Isolated broken entries (`dynamicEntries.isolated: true`)**: when an entry group opts into isolation, validation errors on pre-existing broken entries are downgraded to warnings so startup and unrelated edits are never blocked, while new invalid writes remain rejected.
-
-## Redaction and runtime store security
-
-Because secrets can leak through logs, error messages, or copied fields, NocoBase 3 protects credentials across both presentation and persistence layers.
-
-### Four-layer redaction and path folding
-
-When producing `items()`, `layers()` (`redacted: true` by default), CLI output, or validation diagnostics, the engine applies four layers of redaction:
-
-1. **Explicit declarations**: `secret` patterns on a section, `env` entries with `secret: true`, and `defineConfigVariant` fields marked `secret: true`.
-2. **Name heuristics (`isSecretPath()`)**: path segments matching credential names (`password`, `secret`, `token`, `apiKey`, `privateKey`, etc.) are treated as sensitive automatically. Exemptions cover `publicKey`, `primaryKey`, `foreignKey`, `sortKey`, `partitionKey`, AI count fields ending in `Tokens` (such as `maxTokens`), valid dynamic entry roots, and exact paths explicitly declaring `secret: false` in `fields`.
-3. **Connection-string redaction (`redactConnection()`)**: masks inline credentials in URLs (`user:pass@host`), `jdbc:` URIs, query parameters, SQL Server semicolon strings, ADO/ODBC, and `libpq` strings.
-4. **Secret-copy tracking (`secretCopies`)**: any secret string of length `>= 4` copied into another path is masked as `[redacted]` on display. `validateCandidate()` also scrubs secret values from custom validator messages so developer errors cannot echo credentials.
-
-For secret object mappings, `publicPath()` folds child paths up to the nearest public parent so secret map keys are never exposed in responses or error metadata. Note that `requiresSealing()` uses layers 1–3 only and intentionally excludes `secretCopies`, avoiding unintended sealing of unrelated fields.
-
-### Database sealing, optimistic locking, and write limits
-
-`@nocobase/app-plugin-config`'s default database store uses three internal tables:
+- **Defense-in-depth redaction**: across API responses, CLI output, and validation errors, the system automatically redacts three categories of sensitive data — fields explicitly marked `secret: true`, paths matching sensitive names (such as `password`, `secret`, `token`, `apiKey`, with automatic exemptions for `publicKey`, `*Tokens`, and paths explicitly marked `secret: false`), and database / URL connection string credentials — while scrubbing sensitive values from validator error messages.
+- **Database encryption and optimistic locking**: `@nocobase/app-plugin-config` persists runtime config across three internal tables:
 
 | Table | Role |
 | --- | --- |
-| `configEntries` | Stores one leaf override per dotted path (plaintext in `value`, ciphertext in `sealedValue`) with `updatedAt` and `updatedBy` |
-| `configMeta` | Single row (`id = 'store'`) holding monotonic `revision`, row-locked inside transactions to serialize writers |
-| `configNodes` | Tracks instance heartbeats, `storeRevision`, `deploymentRevision` / `envRevision` hashes, pending restarts, and last errors |
+| `configEntries` | Stores leaf overrides by dotted path (plaintext in `value`, ciphertext in `sealedValue`) along with the updater |
+| `configMeta` | Single row maintaining the globally monotonic `revision`, row-locked inside transactions to serialize writes |
+| `configNodes` | Tracks multi-instance heartbeats, applied `storeRevision`, static config hashes, and pending-restart items |
 
-Storage enforces strict security and capacity guarantees:
+Before entering the database, sensitive paths are encrypted with the application master key (`secrets.keys`) using **AES-256-GCM bound to the full config path**, preventing ciphertext transplantation across paths. Every write requires an `expectedRevision` optimistic lock, returning `CONFIG_REVISION_CONFLICT` on concurrent conflict. See [Configuration reference](../reference/configuration.md) for hard capacity limits and the full error code list.
 
-- **Path-bound AES-256-GCM sealing**: paths where `requiresSealing()` is true are sealed via `secretsServiceToken` with `purpose: '@nocobase/app-plugin-config/entry'` and `aad: [path]`, preventing ciphertext relocation across paths. Writing or reading sealed data without ready `secrets.keys` fails with `CONFIG_SECRET_REQUIRES_SEALED_STORE`. Per-row decryption errors (`keyMismatch`, `corrupted`, or unexpected `plaintext`) emit `CONFIG_STORE_UNSEALABLE` and fall back to the lower layer rather than blocking boot.
-- **CAS optimistic locking**: every `app.config.update()` requires `expectedRevision`. Concurrent edits or migrations that advance `configMeta.revision` reject stale writes with `CONFIG_REVISION_CONFLICT` carrying the latest revision.
-- **Hard path and size limits**: at most `2000` stored entries (`maxConfigStoreEntries` → `CONFIG_STORE_FULL`); at most `64 KiB` (65,536 bytes) per JSON-serialized value (`CONFIG_VALUE_TOO_LARGE`); paths must match `/^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+){0,15}$/u` within `300` characters; only JSON leaf values may be written directly unless expanded via `dynamicEntries`.
+### Multi-instance sync and restart coordination
 
-## Multi-instance synchronization and extension points
+- **Lightweight broadcast with fallback polling**: after committing a write, a node publishes only a lightweight `{ revision, nodeId }` event through the notifier (**carrying no config values**), prompting peer nodes to call `reload()` and fetch the latest snapshot. By default, the built-in local `inProcess` notifier pairs with 30-second fallback polling (`config.sync.pollIntervalMs`); cluster deployments can plug in a shared notifier adapter for second-level propagation.
+- **Drift detection and restart orchestration**: nodes periodically report heartbeats alongside `deployment` / `env` hashes (excluding node identifiers) so operators can spot static file or environment drift at a glance via `pnpm nocobase config status`. When a restart orchestrator is wired in, `app.config.requestRestart({ scope: 'auto' })` automatically chooses between rolling and full restarts based on online node state.
 
-In multi-instance deployments, changes committed to a shared store must propagate to peer nodes and surface drift or restart requirements. Custom plugins or hosts can swap the underlying store, change notifier, or restart orchestrator through container tokens.
+## Browser isolation and custom extension points
 
-### ConfigSyncService, node status, and restart orchestration
+### Browser runtime injection and dual-channel isolation
 
-`@nocobase/app-plugin-config` wires two runtime collaborators:
+When serving the SPA entry HTML, the server writes XSS-escaped runtime configuration into `<script id="nocobase-runtime-config" type="application/json">` (never attaching a global object to `window`), strictly isolated into two channels:
 
-- **`ConfigSyncService`**:
-  - After every successful `update()`, publishes a value-free `{ revision, nodeId }` event through `configNotifierToken`. Subscribers ignore their own `nodeId` and call `app.config.reload()` on remote revisions.
-  - The built-in `inProcess` notifier has `sharing: 'local'`; when more than one online node is detected without a shared notifier, `config status` reports `CONFIG_NOTIFIER_LOCAL`.
-  - Fallback polling runs every `config.sync.pollIntervalMs` ms (`30000` by default; `0` disables polling).
-  - Nodes send heartbeats to `configNodes` every 60 seconds, count as offline after 3 minutes (`configNodeOfflineAfterMs`), and prune stale rows after 24 hours. Each node hashes its deployment and environment layers (`deploymentRevision` and `envRevision`, excluding `config.node`) so operators can spot node drift.
-- **`ConfigCapabilityProvider`**:
-  - Attaches `toApiError()` (translating config and store errors into standard `ApiError` responses) and `requestRestart()` onto `app.config`.
-  - `requestRestart({ scope: 'auto' })` ignores offline nodes, upgrades to `'all'` if any online node reports `pendingRestartAll` (otherwise `'rolling'`), and writes a value-free `config.restart` audit entry. Without a registered orchestrator, it throws `CONFIG_RESTART_UNAVAILABLE`.
+- **`config` channel (shell configuration)**: carries layout and appearance overrides from `server/config/client.ts` plus runtime-derived `app.basePath` and `api.baseURL` — allowing **the exact same `dist/` build to deploy under any `APP_BASE_PATH` without rebuilding**. In the browser, `app.config.get()` merges `plugin client config < host client/config/ < server client.*` (with `ClientAppConfig` type safety).
+- **`public` channel (server public allowlist)**: contains only safe paths explicitly allowlisted with `public: true` on server fields (or the top-level `public` list), plus `i18n.defaultLocale`, `app.displayName`, and `app.version`; mutually exclusive with `secret: true` at both compile time and runtime. The browser can read these only via `app.config.public.get(path, defaultValue?)`; mistakenly querying a public path through `app.config.get()` throws directly in development mode.
 
-### Registering custom stores, notifiers, and restart orchestrators
+See [Client configuration](../app/client/configuration.md) for the full injected JSON format and frontend usage.
 
-`@nocobase/app-server/config` exposes four container tokens for `ServiceProvider.register()`:
+### Custom stores, notifiers, and restart orchestrators
 
-| Token | Role | Selected by |
+When integrating an external configuration center (such as Nacos or Consul) or a hosting platform's restart orchestrator, upper-layer rules, redaction, and the reconciliation engine require no changes — register your implementation in a server plugin's `ServiceProvider.register()` using these container tokens:
+
+| Container token | Extension role | Corresponding config key |
 | --- | --- | --- |
-| `configStoreRegistryToken` | Registers custom `ConfigStore` factories with `requiresDatabase`, `createNodeStatusReader`, and store `supportsSecrets` / `shutdown()` | `config.store.type` |
-| `configNotifierRegistryToken` | Registers cross-instance notifiers (e.g., Redis Pub/Sub or Nacos), declaring `{ sharing: 'shared' }` | `config.notifier.adapter` |
-| `restartOrchestratorToken` | Connects a process manager, Kubernetes controller, or App Host restart hook | Called by `app.config.requestRestart()` |
-| `configNodeStatusReaderToken` | Bound automatically by the active store for offline `pnpm nocobase config status` inspection | Follows active `config.store.type` |
+| `configStoreRegistryToken` | Register a custom `ConfigStore` backend factory (`read` / `write` / `supportsSecrets` / `shutdown`) | `config.store.type` |
+| `configNotifierRegistryToken` | Register a cross-instance change notifier adapter (declaring `{ sharing: 'shared' }`) | `config.notifier.adapter` |
+| `restartOrchestratorToken` | Integrate process manager or Kubernetes restart orchestration | Invoked by `app.config.requestRestart()` |
+| `configNodeStatusReaderToken` | Bound automatically alongside the active store for offline `config status` queries | Follows `config.store.type` |
 
-Example plugin `ServiceProvider` registering an external configuration center (such as Nacos) as both store and shared notifier:
+A minimal skeleton registering a custom store and shared notifier:
 
 ```ts
-import type { ConfigChange, ConfigStore, ConfigStoreSnapshot } from '@nocobase/config';
 import {
   configNotifierRegistryToken,
   configStoreRegistryToken,
-  type ConfigChangeListener,
 } from '@nocobase/app-server/config';
 import { ServiceProvider } from '@nocobase/service-provider';
 
-export class NacosConfigProvider extends ServiceProvider {
+export class ExternalConfigProvider extends ServiceProvider {
   override register(): void {
-    const stores = this.app.container.resolve(configStoreRegistryToken);
-    stores.register(
+    this.app.container.resolve(configStoreRegistryToken).register(
       'nacos',
-      ({ settings }) => {
-        const client = createNacosClient(settings.store);
-        return {
-          name: 'nacos',
-          shared: true,
-          // Set supportsSecrets: false if the backend does not handle sealed entries;
-          // set true when sealing values with secretsServiceToken before persisting.
-          supportsSecrets: true,
-          async read(): Promise<ConfigStoreSnapshot> {
-            return client.readSnapshot();
-          },
-          async write(changes: readonly ConfigChange[], options) {
-            return client.compareAndSwap(changes, options);
-          },
-          async shutdown() {
-            await client.close();
-          },
-        } satisfies ConfigStore;
-      },
+      ({ settings }) => createNacosStore(settings.store), // Implements ConfigStore
       { requiresDatabase: false },
     );
 
-    const notifiers = this.app.container.resolve(configNotifierRegistryToken);
-    notifiers.register(
+    this.app.container.resolve(configNotifierRegistryToken).register(
       'nacos',
-      ({ namespace, config }) => {
-        const subscriber = createNacosListener(namespace, config);
-        return {
-          publish: (event) => subscriber.publish(event),
-          subscribe: (listener: ConfigChangeListener) => subscriber.subscribe(listener),
-          shutdown: () => subscriber.close(),
-        };
-      },
+      ({ namespace, config }) => createNacosNotifier(namespace, config),
       { sharing: 'shared' },
     );
   }
 }
 ```
 
-Selecting `config.store.type: nacos` and `config.notifier.adapter: nacos` in `config.yml` activates the adapter without changing section declarations, redaction, reconciliation, or module settings routes.
-
-## Browser injection and client isolation
-
-Server and browser code run under separate trust boundaries. NocoBase 3 prevents server secrets from leaking to the client and avoids baking deployment URLs into static frontend bundles.
-
-### HTML runtime config injection and head pre-rendering
-
-When serving the SPA entry HTML, the server injects an XSS-escaped `<script id="nocobase-runtime-config" type="application/json">` tag (never attaching config onto `window`):
-
-```json
-{
-  "version": 1,
-  "config": {
-    "app": { "basePath": "/main", "title": "Acme Workspace" },
-    "api": { "baseURL": "/main/api" },
-    "systemSettings": { "entry": "sidebar" },
-    "layout": { "sidebarVariant": "sidebar" }
-  },
-  "public": {
-    "i18n": { "defaultLocale": "en-US" },
-    "app": { "displayName": "Acme Workspace", "version": "1.0.0" },
-    "auth": { "emailAndPassword": { "disableSignUp": false } }
-  }
-}
-```
-
-- **`config` payload**: carries `server/config/client.ts` (published in full) plus runtime-resolved `app.basePath` and `api.baseURL`, letting one `dist/` build run under any `APP_BASE_PATH` without rebuilding. The server also pre-renders `client.app.title`, `favicon`, and `og:image` directly into `<head>`.
-- **`public` payload**: contains only leaf paths explicitly allowlisted in each server section's `defineAppConfig({ public: [...] })`, plus runtime-injected `i18n.defaultLocale`, `app.displayName`, and `app.version`. Declaring a path as both `public` and `secret` fails validation immediately.
-
-### Dual client channels and development guards
-
-`@nocobase/app-client` parses the injected JSON into two isolated accessors:
-
-- **`app.config.get(path)`**: merges application defaults under `client/config/` with the server-injected `config` payload (`client.*`). In development, querying a server `public` key through `app.config.get()` throws immediately to catch channel mix-ups.
-- **`app.config.public.get(path)`**: reads server-published keys in `public`, typed via module augmentation on `PublicAppConfig`. In development, querying an undeclared key logs a warning so missing `public` declarations are caught early.
+Then set `config.store.type` and `config.notifier.adapter` to `'nacos'` in `config.yml` to switch over.
 
 ## Related documentation
 
-- Handling custom configuration in applications: [Custom configuration](../app/configuration.md)
-- Declaring plugin config factories, variants, and store migrations: [Configuration extensions](../plugins/extensions/configuration.md)
-- Operator guide to `config.yml` and secret rotation: [Configuration](../../manual/operations/configuration.md)
-- Built-in sections, environment variables, and error codes: [Configuration reference](../reference/configuration.md)
-- Overall server and client boot order: [Startup lifecycle](startup-lifecycle.md)
+- Declaring and reading configuration in apps: [Server configuration](../app/server/configuration.md), [Client configuration](../app/client/configuration.md)
+- Zero-template plugin config, dynamic variants, and migrations: [Configuration extensions](../plugins/extensions/configuration.md)
+- Production `config.yml` setup and master key rotation: [Configuration](../../manual/operations/configuration.md)
+- All 29 default template sections, capacity limits, and error codes: [Configuration reference](../reference/configuration.md)
+- Server two-stage startup and phase barriers: [Startup lifecycle](startup-lifecycle.md)
+- Three-runtime plugin configuration and contribution assembly: [Plugin assembly](plugin-assembly.md)
+- Online config preflight publish in managed hosting: [App Host architecture](app-host.md)

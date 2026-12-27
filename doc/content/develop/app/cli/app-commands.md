@@ -119,7 +119,10 @@ Key `AppCommand` features demonstrated above:
 }
 ```
 
-- **`withApp(({ app, env }) => ...)`**: Boots the server application against the resolved config and reliably shuts it down after the callback finishes, releasing database connections and handles. Avoid opening the runtime outside `withApp()` — if a command leaves a runtime open, the CLI runner warns on `stderr` and closes it automatically before exit.
+- **`withApp(({ app, env }) => ...)`**: Creates the server application against the resolved config and reliably shuts it down after the callback finishes or throws, releasing database connections and handles. Avoid opening the runtime outside `withApp()` — if a command leaves a runtime open, the CLI runner warns on `stderr` and closes it automatically before exit. Inside the callback, choose among three startup depths when reading configuration (see [Server > Configuration](../server/configuration.md)):
+  - **Static config only (fastest, no DB connection)**: call `app.config.get(...)` directly for `defaults` + `config.yml` + `env` (excludes database `store` overrides);
+  - **Registered services without lifecycle boot**: call `app.registerProviders()` first (database `store` is still not attached);
+  - **Full runtime config and services**: call `await app.start()` first to load migrations, runtime `store` overrides, and all booted services.
 - **`appPath()` flag helper**: Resolves file paths relative to `this.rootDir` consistently whether invoked from a subdirectory or `dist/cli/index.js`.
 - **`cliCommand(args)`**: Formats copyable follow-up commands for the active entry point (`pnpm nocobase ...` in development, `node dist/cli/index.js ...` in production builds).
 

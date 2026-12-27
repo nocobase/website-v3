@@ -41,7 +41,7 @@ metaDescription: "全面掌握 NocoBase 3 生产运行时契约（standalone/emb
 
 服务端在响应 SPA 入口页面时通过 `runtime-html.ts` 动态重写 `dist/client/index.html`：将 `./` 相对静态资源路径改写为 `publicBasePath`，按实时配置注入 `client.app` 品牌信息（`title`、`favicon` 及结合 `APP_PUBLIC_ORIGIN` 拼接的 `og:image`）、`<html lang>` 以及 `<script id="nocobase-runtime-config">`。
 
-生产部署最常配置的环境变量如下（完整配置层级见 [配置](configuration.md)）：
+生产部署最常配置的环境变量如下（完整配置层级见 [服务端配置](server/configuration.md)）：
 
 | 环境变量 | 默认值与说明 |
 | --- | --- |

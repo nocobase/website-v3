@@ -1,345 +1,538 @@
 ---
 title: 配置扩展
-metaDescription: 在 NocoBase 3 插件中区分服务端配置工厂、客户端插件选项与插件数据表，配置 nocobase.appConfig 自动接线与 replaces，扩展宿主动态变体，并通过 @nocobase/app-plugin-config/server/migration 安全迁移可写配置。
+metaDescription: "掌握 NocoBase 3 插件配置全链路：用三条物理边界选对入口，通过 defineServerPlugin({ config }) 与 defineClientPlugin({ config }) 零模板声明配置，支持宿主按需覆写、replaces 接管、动态多变体及配置存储升级迁移。"
 ---
 
-在 NocoBase 3 中，配置文件与最终组合入口始终归宿主应用所有，插件通过无副作用的配置工厂、清单声明与自有设置接口参与配置体系。`defineAppConfig()`、`writable`、`apply` 与 `planLeafPatch` 等基础用法已在[自定义配置](../../app/configuration.md)中说明；本页聚焦**插件包独有的封装、自动接线、宿主变体扩展与升级迁移契约**。
+开发可复用插件时，通常会遇到一个现实矛盾：插件代码无法提前预知每个宿主应用的外部凭据、超时阈值或界面定制需求；但插件又不能直接去读写宿主的 `config.yml`，更不应该要求宿主每安装一个插件就手动维护一堆配置文件。
 
-## 插件中的三类配置边界
+为此，NocoBase 3 把插件配置设计成“**插件自带默认声明，宿主按需覆写**”的双端对称零模板模式：
 
-编写插件前，先区分参数属于哪一类边界，不要把所有选项都塞进同一个地方：
+- 插件直接在 `defineServerPlugin({ config })` 中声明自己的服务端配置分区（需要纯前端代码钩子时，再对称地在 `defineClientPlugin({ config })` 中声明），**不需要往宿主仓库复制任何模板文件**；
+- 宿主仅需在 `server/plugins.ts` 与 `client/plugins.ts` 注册插件即可开箱即用，自动接入 `config check`、`config env` 和 `config manifest`；
+- 只有当宿主确实需要修改默认值、调整规则或替换前端回调时，才在自己的 `server/config/` 或 `client/config/` 下覆写同名分区。
 
-| 配置类型 | 归属与入口 | 适用场景 |
+应用侧的 `defineAppConfig()`、`writable`、`sectionSettings()` 与客户端双通道基础见 [服务端配置](../../app/server/configuration.md) 与 [客户端配置](../../app/client/configuration.md)。下面以官方提供的中性通用示例插件 **`@nocobase/app-plugin-config-example`（分区名 `example`）** 为例，由浅入深展示真实可运行的双端配置扩展、零模板接入、动态变体、商业版接管与升级迁移。
+
+## 先用三条边界选对入口
+
+给插件增加参数或定制能力前，按三条互不重叠的边界选好落点：
+
+| 需求类型 | 唯一归属 | 宿主怎么改 / 运行时怎么读 |
 | --- | --- | --- |
-| **服务端运行配置（`AppConfig` 分区）** | 插件导出 `defineAppConfig()` 工厂，宿主通过 `server/config/<name>.ts` 装配 | 部署环境参数、凭据、开关、可热更新全局策略、多后端选择 |
-| **客户端插件工厂选项** | `create<Name>ClientPlugin(options)` 代码参数 | 前端纯编译期/装配期行为（如隐藏某个入口、替换默认跳转路径），不进入 `config.yml` |
-| **插件自有业务数据表** | 插件 `database/migrations/` 建表 | 多记录实体（规则集、模板、账号映射、按角色/项目隔离的配置数据） |
+| **运维或管理员要改的配置**（需要 `config.yml`、环境变量、`secret`、校验或后台在线保存，无论后端还是前端用） | `defineServerPlugin({ config })`（前端要读的字段标 `public: true`） | 宿主通过 `config.yml` / `.env` / 设置页修改，或按需覆写 `server/config/<name>.ts`；服务端读 `app.config.get()`，前端读 `app.config.public.get()` |
+| **纯浏览器运行期默认值或不可序列化钩子**（回调函数、类实例、客户端插件数组） | `defineClientPlugin({ config })`（可选，不需要可省略） | 宿主按需在 `client/config/<name>.ts` 覆写；前端读 `app.config.get()` |
+| **装配期结构开关**（决定插件注册哪些页面路由或 Provider） | `defineClientPlugin<TOptions>()` 的 `options` 参数 | 宿主写在 `client/plugins.ts` 的 `configExample({ ... })` 中 |
 
-插件不得在代码里直接读写 `config.yml` 或散落读取 `process.env`，也不得假定宿主必然开启了运行时数据库存储。
+（若需存储多条业务记录、支持分页检索或按部门/角色隔离，则直接在 `database/migrations/` 建业务表，不属于 `AppConfig`。）
 
-## 导出配置工厂与自动接线
+三条底线：
 
-当插件需要独立的配置分区时，采用**纯配置工厂 + `templates/server/config/*.ts` + `nocobase.appConfig`** 模式，使 `pnpm nocobase plugin register` / `unregister` 能自动完成宿主接线与清理，无需用户手工改写 `server/config/index.ts`。
+- **禁止直接读写 `config.yml` 或散落读取 `process.env`**：环境变量统一在服务端 `defineAppConfig()` 的 `fields` 中声明 `env`，运行时统一通过 `app.config` 读取。
+- **禁止把密钥加入 `public`**：敏感信息只留在服务端，TypeScript 类型层与启动校验都会拦截同字段同时声明 `public: true` 与 `secret: true`。
+- **不要假设运行时数据库配置存储一定开启**：宿主可能配置了 `config.store.type: none`。
 
-### 编写无副作用配置工厂与模板
+## 第 1 步：服务端插件自带配置（零模板）
 
-在插件内单独建立纯配置模块（如 `server/config.ts`），并在 `package.json` 的 `exports` 中暴露（通常通过 `./server` 或独立 `./config`）。导入该模块不得启动连接、访问数据库或直接读取 `process.env`：
+### 编写无副作用配置工厂
+
+把配置工厂放在独立文件 `server/config.ts` 中，并通过 `./config` 与 `./server` 导出。导入该文件不得启动连接、访问数据库或直接读取 `process.env`：
 
 ```ts
-// server/config.ts
+// packages/app-plugin-config-example/server/config.ts
 import {
   defineAppConfig,
-  envInteger,
+  type AppConfigDefinition,
   type AppConfigFactory,
 } from '@nocobase/app-server/config';
 
-export interface ReportsConfig {
-  readonly defaultPageSize: number;
-  readonly exportTimeoutMs: number;
+export interface ExampleConfig {
+  readonly timeoutMs?: number;
+  readonly enabled?: boolean;
+  readonly pageSize?: number;
+  readonly apiSecret?: string;
+  readonly defaultProvider?: string;
+  readonly providers?: Readonly<Record<string, ExampleProviderConfig>>;
 }
 
-export function defineReportsConfig(
-  overrides: Partial<ReportsConfig> = {},
-): AppConfigFactory<ReportsConfig> {
-  return defineAppConfig<ReportsConfig>({
-    defaults: {
-      defaultPageSize: overrides.defaultPageSize ?? 50,
-      exportTimeoutMs: overrides.exportTimeoutMs ?? 30_000,
-    },
+export function defineExampleConfig(
+  overrides: Partial<AppConfigDefinition<ExampleConfig>> = {},
+): AppConfigFactory<ExampleConfig> {
+  return defineAppConfig<ExampleConfig>({
+    ...overrides,
     fields: {
-      defaultPageSize: {
+      timeoutMs: {
         type: 'number',
-        description: 'Default row count per report page.',
-        examples: [20, 50, 100],
+        default: 3_000,
+        apply: 'restart', // 静态部署参数，修改需重启，不在后台开放编辑
+        env: { name: 'EXAMPLE_TIMEOUT_MS', integer: true },
+        description:
+          'Request timeout in milliseconds (100-30000). Changing it requires a restart.',
+        examples: [1500, 3000, 5000],
       },
-      exportTimeoutMs: {
+      enabled: {
+        type: 'boolean',
+        default: true,
+        writable: true,
+        apply: 'live',
+        public: true,
+        env: 'EXAMPLE_ENABLED',
+        description: 'Enable or disable the example feature.',
+      },
+      pageSize: {
         type: 'number',
-        description: 'Maximum export execution time in milliseconds.',
+        default: 20,
+        writable: true,
+        apply: 'live',
+        public: true,
+        env: { name: 'EXAMPLE_PAGE_SIZE', integer: true },
+        description: 'Maximum number of items returned per request (1-100).',
+        examples: [10, 20, 50],
       },
+      apiSecret: {
+        type: 'string',
+        secret: true, // 自动脱敏与加密落库，env 自动继承 secret: true 与可选
+        writable: true,
+        apply: 'live',
+        env: 'EXAMPLE_API_SECRET',
+        description: 'Server-only shared secret sealed in the store.',
+      },
+      defaultProvider: {
+        type: 'string',
+        writable: true,
+        apply: 'live',
+        references: 'example.providers',
+        description: 'Default provider name under example.providers.',
+      },
+      ...overrides.fields,
     },
-    writable: ['defaultPageSize'],
-    apply: {
-      defaultPageSize: 'live',
-      exportTimeoutMs: 'restart',
-    },
-    public: ['defaultPageSize'],
-    env: {
-      REPORTS_DEFAULT_PAGE_SIZE: envInteger('defaultPageSize'),
-      REPORTS_EXPORT_TIMEOUT_MS: envInteger('exportTimeoutMs'),
-    },
-    validate(value, context) {
-      if (!Number.isInteger(value.defaultPageSize) || value.defaultPageSize < 1) {
-        context.error('defaultPageSize', 'Expected a positive integer.');
-      }
-      if (!Number.isInteger(value.exportTimeoutMs) || value.exportTimeoutMs < 1_000) {
-        context.error('exportTimeoutMs', 'Expected at least 1000 ms.');
-      }
-    },
+    validate: [validateExample, ...extraValidators],
   });
 }
 
-export const reportsConfig: AppConfigFactory<ReportsConfig> = defineReportsConfig();
+export const exampleConfig: AppConfigFactory<ExampleConfig> =
+  defineExampleConfig();
 ```
 
-再在插件包内创建薄模板文件 `templates/server/config/reports.ts`：
+### 挂入 `defineServerPlugin({ config })`
+
+在 `server/plugin.ts` 中直接通过 `config` 声明插件自带分区（以及自带的动态变体 `configVariants`），无需建 `templates/`、无需 `tsconfig.templates.json`，也无需在 `package.json` 中额外写配置清单：
 
 ```ts
-// templates/server/config/reports.ts
-import { reportsConfig } from '@acme/app-plugin-reports/server';
+// packages/app-plugin-config-example/server/plugin.ts
+import path from 'node:path';
+import {
+  defineServerPlugin,
+  type AppServerPlugin,
+} from '@nocobase/app-server/plugins';
+import {
+  exampleConfig,
+  httpProviderVariant,
+  localProviderVariant,
+} from './config.js';
+import { ExampleServiceProvider } from './provider.js';
+import { settingsRoutes } from './routes.js';
 
-export default reportsConfig;
+const exampleServerPlugin: AppServerPlugin = defineServerPlugin({
+  packageName: '@nocobase/app-plugin-config-example',
+  baseDir: path.resolve(import.meta.dirname, '..'),
+  // 宿主注册插件后自动生效，config check、config env、config manifest 自动识别
+  config: {
+    example: exampleConfig,
+  },
+  configVariants: [localProviderVariant, httpProviderVariant],
+  serviceProviders: [ExampleServiceProvider],
+  routes: [settingsRoutes],
+  database: {
+    migrations: './database/migrations',
+  },
+});
+
+export default exampleServerPlugin;
 ```
 
-同时增加 `tsconfig.templates.json` 并纳入插件的 `typecheck` 脚本，确保模板文件不会随版本演进而失配：
+- 服务端 `ServiceProvider` 禁止在 `register()` 读取可写分区（会触发 `CONFIG_READ_BEFORE_STORE`），统一在 `boot()` 或每次调用期通过 `this.app.config.get<ExampleConfig>('example')` 读取。`liveMode` 默认 `'read-on-use'`，无需编写订阅代码；仅内存长连接或缓存需要主动重建时，才显式声明 `liveMode: 'subscribe'` 并在 `boot()` 订阅、`shutdown()` 退订。
+- `requiredConfigSections` 用于声明**依赖其他插件或框架已有分区**（例如扩展插件依赖 `example` 或 `notification` 分区）；插件通过 `config` 自带的分区会自动注册。
 
-```json
-{
-  "extends": "./tsconfig.json",
-  "compilerOptions": { "noEmit": true },
-  "include": ["templates/**/*.ts"]
+## 第 2 步：客户端读取与纯前端代码配置
+
+### 读取服务端公开配置（`app.config.public`）
+
+在插件客户端模块中扩展 `PublicAppConfig`（并在 `client/plugin.ts` 导入），使宿主与下游插件获得完整类型提示：
+
+```ts
+// packages/app-plugin-config-example/client/public-config.ts
+import type { ClientApplication } from '@nocobase/app-client';
+
+declare module '@nocobase/app-client' {
+  interface PublicAppConfig {
+    example: {
+      enabled?: boolean;
+      pageSize?: number;
+    };
+  }
+}
+
+export function readExamplePublic(app: Pick<ClientApplication, 'config'>) {
+  return {
+    enabled: app.config.public.get('example.enabled', true),
+    pageSize: app.config.public.get('example.pageSize', 20),
+  };
 }
 ```
 
-### 配置 nocobase.appConfig、templates 与 replaces
+### 按需声明纯前端代码钩子（`defineClientPlugin({ config })`）
 
-在插件的 `package.json` 中把 `templates` 加入发布 `files`，并在 `nocobase.appConfig` 声明分区名与目标文件路径：
+如果插件没有纯前端回调钩子或客户端插件数组，可以完全省略这一步。需要提供可被宿主按需覆写的纯前端默认值与回调函数时，对称地挂到 `defineClientPlugin({ config })`：
+
+```ts
+// packages/app-plugin-config-example/client/config.ts
+import { defineAppConfig, type AppConfigFactory } from '@nocobase/app-client';
+
+export interface ExampleClientItem {
+  readonly id: string;
+  readonly category: string;
+  readonly title: string;
+  readonly summary: string;
+}
+
+export interface ExampleClientConfig {
+  readonly labelPrefix?: string;
+  readonly minQueryLength?: number;
+  readonly formatTitle?: (item: ExampleClientItem) => string;
+}
+
+declare module '@nocobase/app-client' {
+  interface ClientAppConfig {
+    example: ExampleClientConfig;
+  }
+}
+
+export function defaultFormatTitle(item: ExampleClientItem): string {
+  return item.title.trim();
+}
+
+export const defaultExampleClientConfig: AppConfigFactory<ExampleClientConfig> =
+  defineAppConfig<ExampleClientConfig>(() => ({
+    labelPrefix: 'Example',
+    minQueryLength: 2,
+    formatTitle: defaultFormatTitle,
+  }));
+
+export function defineExampleClientConfig(
+  factory: AppConfigFactory<ExampleClientConfig> = defaultExampleClientConfig,
+): AppConfigFactory<ExampleClientConfig> {
+  return defineAppConfig(factory);
+}
+```
+
+在 `client/plugin.ts` 中通过 `config` 注册默认配置，并将设置页挂载到「系统设置 › 应用」分类下：
+
+```ts
+// packages/app-plugin-config-example/client/plugin.ts
+import {
+  defineClientPlugin,
+  defineSystemSettingsRoutes,
+  SYSTEM_SETTINGS_CATEGORIES,
+  type AppClientPluginFactory,
+} from '@nocobase/app-client/plugins';
+import { SlidersHorizontal } from 'lucide-react';
+import { exampleSettingsPageAccess } from '../shared/access.js';
+import { defaultExampleClientConfig } from './config.js';
+import locales from './locales/index.js';
+import './public-config.js';
+import serviceProviders from './service-provider.js';
+
+const exampleClientPlugin: AppClientPluginFactory = defineClientPlugin({
+  packageName: '@nocobase/app-plugin-config-example',
+  locales,
+  // 零模板默认配置，合并优先级低于宿主 client/config/index.ts 与服务端 client.*
+  config: {
+    example: defaultExampleClientConfig,
+  },
+  serviceProviders,
+  routes: defineSystemSettingsRoutes([
+    {
+      name: 'exampleSettings',
+      parent: SYSTEM_SETTINGS_CATEGORIES.application,
+      path: '/example',
+      auth: 'required',
+      authz: exampleSettingsPageAccess,
+      navigation: {
+        title: 'navigation.title',
+        description: 'navigation.description',
+        icon: SlidersHorizontal,
+        order: 250,
+      },
+      breadcrumb: { title: 'navigation.title' },
+      componentLoader: () => import('./pages/settings-page.js'),
+    },
+  ]),
+});
+
+export default exampleClientPlugin;
+```
+
+## 第 3 步：零模板接入验证、宿主覆写与商业版接管
+
+### 宿主零模板接入与真实运行效果
+
+在宿主应用中仅需注册插件入口（宿主 `server/config/` 与 `client/config/` 目录下**无需新增任何 `example.ts` 模板文件**）：
+
+```bash
+pnpm nocobase plugin register @nocobase/app-plugin-config-example --no-install
+pnpm nocobase config check --strict
+pnpm nocobase config manifest --section example
+pnpm nocobase config env
+```
+
+启动应用后，打开「系统设置 › 配置示例」，即可开箱体验只读静态参数、在线热更新、密文 `[redacted]` 轮换、默认提供者绑定以及右侧实时预览：
+
+![系统设置 › 配置示例（基础设置）：宿主未创建任何配置模板文件即可完整运行，左侧展示服务端只读与热更新参数，右侧同时展示服务端公开配置与客户端配置钩子预览](/assets/develop/configuration/plugin-example-basic-zh.png)
+
+此时运行 `pnpm nocobase config manifest --section example`，可以看到配置系统已自动识别插件的全部字段、公开通道、密文与动态变体：
 
 ```json
 {
-  "name": "@acme/app-plugin-reports",
-  "files": ["client", "server", "shared", "dist", "templates", "README.md"],
-  "nocobase": {
-    "appConfig": {
-      "namespace": "reports",
-      "configFile": "server/config/reports.ts"
+  "schemaVersion": 1,
+  "sections": {
+    "example": {
+      "bootstrap": false,
+      "writable": ["providers.*.type", "enabled", "pageSize", "apiSecret", "defaultProvider"],
+      "liveMode": "read-on-use",
+      "secret": ["apiSecret"],
+      "public": ["enabled", "pageSize"],
+      "variants": {
+        "providers.*": {
+          "by": "type",
+          "fields": {
+            "local": ["enabled", "prefix"],
+            "http": ["enabled", "endpoint", "apiKey"]
+          }
+        }
+      },
+      "dynamicEntries": {
+        "providers.*": {
+          "keyPattern": "^[a-z][a-z0-9-]*$",
+          "reserved": ["default"],
+          "isolated": true
+        }
+      }
     }
   }
 }
 ```
 
-规则与行为如下：
+`pnpm nocobase config env` 中也会自动列出插件声明的全部环境变量：
 
-- `namespace` 必须是 camelCase 分区名（正则 `/^[a-z][A-Za-z0-9]*$/u`），对应 `config.yml` 顶级键与 `server/config/index.ts` 中的属性名。
-- `configFile` 必须是 `server/config/` 下的 kebab-case `.ts` 文件（不能是 `server/config/index.ts`），其源模板固定位于 `templates/<configFile>`。
-- **商业扩展替换社区插件分区（`replaces`）**：如果当前插件接管另一个插件的同一配置分区（例如商业扩展替换社区版分区），声明 `"replaces": "@acme/app-plugin-reports"`。执行 `pnpm nocobase plugin register` 时，CLI 会自动接管该配置段而不会误报分区冲突。
-- **自动接线与清理**：`pnpm nocobase plugin register` 会把模板复制到应用 `server/config/<name>.ts` 并向 `server/config/index.ts` 的 `defaultAppConfigs({ ... })` 追加导入与条目；`pnpm nocobase plugin unregister` 仅在文件未被用户改写时自动移除（保留用户自定义配置）。
+```text
+○ EXAMPLE_API_SECRET   example.apiSecret — Server-only shared secret sealed in the store.  [secret]
+○ EXAMPLE_ENABLED      example.enabled — Enable or disable the example feature.
+○ EXAMPLE_PAGE_SIZE    example.pageSize — Maximum number of items returned per request (1-100).
+○ EXAMPLE_TIMEOUT_MS   example.timeoutMs — Request timeout in milliseconds (100-30000). Changing it requires a restart.
+```
 
-### 声明 requiredConfigSections 兜底校验
+### 宿主按需覆写与合并优先级
 
-即使配置了 `nocobase.appConfig`，插件仍应在 `defineServerPlugin()`（或 `ServiceProvider` 静态属性）上声明 `requiredConfigSections`：
+只有当宿主确实需要定制默认值、规则或前端钩子时，才在宿主对应目录手动创建同名分区文件并挂入 `index.ts`：
+
+- **覆写客户端代码钩子（宿主 `client/config/example.ts`）**：导出 `defineExampleClientConfig(() => ({ formatTitle: (item) => \`[\${item.id}] \${item.title}\` }))`，未覆写字段自动保留插件默认值。
+- **覆写服务端分区（宿主 `server/config/example.ts`）**：
+  - 导出无 `.rules` 的轻量工厂 `defineAppConfig(() => ({ pageSize: 50 }))` 时，仅深度覆写默认值并完整保留插件自带的 `fields`、`env`、`public`、`secret`、`writable` 与 `validate`；
+  - 导出带 `.rules` 的完整工厂 `defineExampleConfig({ ... })` 时，由宿主完整接管该分区规则与校验器（不会重复执行校验）。
+
+合并优先级（从低到高）：
+- **服务端**：`插件 config < 宿主 server/config/ < config.yml < 数据库在线存储 < 环境变量 < 单进程内存覆写`
+- **客户端**：`插件 config < 宿主 client/config/ < 服务端 client.*（外壳已声明项）`
+
+### 冲突保护与商业版接管（`replaces`）
+
+两个普通插件声明同一个分区名会直接启动报错。如果衍生插件或商业版插件需要接管基础插件的同名分区（例如增加商业版字段与校验），在 `defineServerPlugin({ config })`（客户端对称使用 `defineClientPlugin({ config })`）中用 `replaces` 显式声明即可，无需操作宿主文件：
 
 ```ts
-import path from 'node:path';
-import { defineServerPlugin } from '@nocobase/app-server/plugins';
-import { ReportsProvider } from './provider.js';
-
-export const reportsServerPlugin = defineServerPlugin({
-  packageName: '@acme/app-plugin-reports',
+// packages/app-plugin-config-example-pro/server/plugin.ts
+export default defineServerPlugin({
+  packageName: '@acme/app-plugin-config-example-pro',
   baseDir: path.resolve(import.meta.dirname, '..'),
-  requiredConfigSections: ['reports'],
-  serviceProviders: [ReportsProvider],
+  config: {
+    example: {
+      factory: defineExampleProConfig(),
+      replaces: '@nocobase/app-plugin-config-example',
+    },
+  },
+  serviceProviders,
+  routes,
 });
 ```
 
-这样如果宿主手动编辑 `server/config/index.ts` 意外漏掉了该分区，`pnpm nocobase config check` 会在启动前直接精准报错。凡声明了非默认模板内置 `requiredConfigSections` 的插件，应同步提供 `nocobase.appConfig` 与 `templates/server/config/*.ts`，保证 `plugin register` 能够自动接线。
+无论基础插件与扩展插件谁先注册，接管方都会确定性胜出；卸载扩展插件后自动退回基础插件自带分区，宿主自有覆写始终拥有最高优先级。
 
-## 服务端读取与客户端公开配置契约
+## 插件设置页与接口约束
 
-服务端插件在 `ServiceProvider.boot()` 或业务服务中通过 `this.app.config.get<ReportsConfig>('reports')` 读取自身分区，切勿在 `register()` 读取 `writable` 分区（会触发 `CONFIG_READ_BEFORE_STORE`）。
+插件向管理员开放后台在线编辑时，复用 [服务端配置](../../app/server/configuration.md) 中的 `sectionSettings()`（自动完成脱敏、`config.store.type: none` 只读降级、字段白名单、跳过 `[redacted]`、乐观锁校验与 `ApiError` 映射），并遵守三条插件边界：
 
-若插件通过 `defineAppConfig({ public: ['defaultPageSize'] })` 向浏览器暴露了配置项，应在插件客户端入口（例如 `client/index.ts`）随包附带 `PublicAppConfig` 模块声明合并，使宿主与下游插件无需手动补类型即可获得完整类型推导：
+- **系统设置 vs 个人设置**：应用级可写配置通过 `defineSystemSettingsRoutes()` 挂入系统设置（见 [客户端扩展](client.md)），并在服务端 `boot()` 通过 `authz.resources.define()` 注册权限；个人习惯通过 `definePersonalSettingsRoutes()` 写入用户偏好而非 `AppConfig`。
+- **反馈与审计**：前端提交统一通过 `useToaster()` 反馈结果（失败时搭配 `errorToastOptions(error)`）；写入路由标注 `describeAudit(false)`（`@nocobase/audit`）避免与配置服务自身的脱敏审计重复，读取路由可在 `describeRoute()` 声明 `'x-agent-read-opt-out'`。
+- **严禁泄漏明文密钥**：响应数据始终只来自脱敏后的 `settings.read()` / `config.items()`，切勿把 `layers({ redacted: false })` 发往客户端。
 
-```ts
-// client/index.ts
-declare module '@nocobase/app-client' {
-  interface PublicAppConfig {
-    reports?: {
-      readonly defaultPageSize?: number;
-    };
-  }
-}
-```
+## 动态命名条目与跨插件变体扩展
 
-客户端插件内部统一通过 `app.config.public.get('reports.defaultPageSize')` 读取服务端公开值，不得自行请求未受保护接口搬运配置，也不得把服务端配置塞进 `client.*`。
+### 插件内动态条目组与跨字段引用保护
 
-## 插件设置页面与防御式路由
-
-插件需要向管理员提供在线编辑体验时，由插件自身提供设置页面与设置接口，不依赖任何中央总表。
-
-### 区分系统设置与个人设置入口
-
-在插件客户端路由中按职责注册到对应区域（详见[客户端扩展](client.md)）：
-
-- **应用级可写配置**：使用 `defineSystemSettingsRoutes()` 注册到系统设置菜单，面向具备对应管理权限的管理员。
-- **个人偏好配置**：使用 `definePersonalSettingsRoutes()` 注册到个人设置，读写用户偏好而非 `AppConfig`。
-
-### 在插件路由中读写可写配置
-
-插件可能会运行在关闭了运行时存储（`config.store.type: none`）或未注册 `@nocobase/app-plugin-config` 的宿主应用中，因此插件设置路由必须具备**防御式退化能力**：
-
-1. **读接口检查可选方法**：读取 `app.config.revisions?.().store`、`app.config.status?.()` 与 `app.config.items?.()`；当 `status?.store.name === 'none'` 或 `app.config.update` 不存在时，仍正常返回当前生效值与 `storeEnabled: false`、`editable: false`，让前端清晰渲染只读态而非抛出 500。
-2. **写接口统一用 `planLeafPatch` / `namedEntryConfig` + `toApiError`**：
-   - 使用 `planLeafPatch(app.config, 'reports', patch)` 与 `commitNamedEntryChanges(app.config, plan, { expectedRevision, actor, dryRun })`，自动处理 `[redacted]` 占位跳过、`null`/基线回退为 `unset` 与修订号并发检查。
-   - 删除动态条目之前调用 `findConfigReferences(app.config, group, name)` 拦截被其他分区引用的条目。
-   - 捕获异常后转发 `(await app.config.toApiError?.(error)) ?? error`，兼容无 `ConfigCapabilityProvider` 的最小测试环境。
-3. **不回显明文密钥**：读接口直接返回 `app.config.items()` 已脱敏的值，切勿调用 `layers({ redacted: false })` 并把结果发往客户端。
-
-## 扩展多后端与宿主动态变体
-
-### 后端选择模式（default 与 backends）
-
-如果插件支持多个可插拔底层驱动（如不同存储、队列或外部平台适配器），推荐采用与内置模块一致的 `default` + `backends`（或命名映射）结构，并在 `ServiceProvider.register()` 中暴露注册表 Token 供其他插件注册驱动实现：
-
-```yaml
-reports:
-  default: local
-  backends:
-    local:
-      driver: fs
-      dir: storage/reports
-    s3:
-      driver: s3
-      bucket: acme-reports
-```
-
-基础插件只校验自身已知的驱动字段；第三方驱动插件通过下面的变体机制补充各自驱动的字段规则与校验逻辑。
-
-### 使用 defineConfigVariant 扩展宿主条目
-
-如果插件需要为**其他插件或框架已有的动态命名条目组**新增一种变体类型（例如为 `auth.authenticators.*` 增加飞书登录，或为 `notification.channels.*` 增加飞书私信通道），不要修改宿主分区源码，而是使用 `defineConfigVariant()` 声明变体，并挂在 `defineServerPlugin({ configVariants: [...] })` 上：
+当插件需要管理多组同构或异构命名条目（例如 `@nocobase/app-plugin-config-example` 中的 `example.providers.*`，支持 `local` 与 `http` 两类变体）时，结合 `dynamicEntries`、`variants`、`defineConfigVariant()` 与 `references` 声明，路由中配合 `namedEntryConfig()` 与 `findConfigReferences()` 使用：
 
 ```ts
+// packages/app-plugin-config-example/server/config.ts
+import {
+  defineConfigVariant,
+  type NormalizedConfigVariant,
+} from '@nocobase/app-server/config';
+
+export const localProviderVariant: NormalizedConfigVariant =
+  defineConfigVariant({
+    section: 'example',
+    group: 'providers.*',
+    variant: 'local',
+    fields: {
+      enabled: { type: 'boolean', writable: true },
+      prefix: {
+        type: 'string',
+        writable: true,
+        description: 'Optional key prefix used by the local provider.',
+        examples: ['app_', 'demo_'],
+      },
+    },
+  });
+
+export const httpProviderVariant: NormalizedConfigVariant = defineConfigVariant(
+  {
+    section: 'example',
+    group: 'providers.*',
+    variant: 'http',
+    fields: {
+      enabled: { type: 'boolean', writable: true },
+      endpoint: {
+        type: 'string',
+        required: true,
+        writable: true,
+        description: 'Remote HTTP provider endpoint URL.',
+      },
+      apiKey: {
+        type: 'string',
+        secret: true,
+        writable: true,
+        description: 'API key sent to the remote HTTP provider.',
+      },
+    },
+    validate(entry, context) {
+      if (
+        typeof entry.endpoint !== 'string' ||
+        !/^https?:\/\/\S+$/u.test(entry.endpoint.trim())
+      ) {
+        context.error('endpoint', 'must be an http:// or https:// URL.');
+      }
+    },
+  },
+);
+```
+
+在 `defineExampleConfig()` 中启用 `dynamicEntries`、`variants` 与 `defaultProvider.references: 'example.providers'` 后，管理员即可在「命名提供者」标签页在线新增、切换不同变体表单并受引用保护地删除条目：
+
+![系统设置 › 配置示例（命名提供者）：在线创建 local（primary）与 http（remote，已设密钥）两类异构命名提供者，并通过 findConfigReferences() 防止误删正在使用的默认提供者](/assets/develop/configuration/plugin-example-providers-zh.png)
+
+> [!TIP]
+> 在真实内置产品插件中，例如「系统设置 › 邮箱」的多服务商管理同样基于这套 `dynamicEntries` 与 `variants` 机制实现：
+>
+> ![内建多变体实践：系统设置 › 邮箱通过同一套动态分组与变体校验管理多种邮件服务商](https://static-docs.nocobase.com/v3/manual/foundation/mail-settings-zh.webp)
+
+### 跨插件扩展宿主动态分组（`configVariants`）
+
+为框架或其他插件已有的动态分组（如 `example.providers.*`、`auth.authenticators.*`、`notification.channels.*`）追加变体时，不要复制宿主配置段，直接导出变体并挂在 `defineServerPlugin({ configVariants })` 上：
+
+```ts
+// packages/app-plugin-config-example-webhook/server/plugin.ts
 import path from 'node:path';
 import { defineConfigVariant } from '@nocobase/app-server/config';
 import { defineServerPlugin } from '@nocobase/app-server/plugins';
 
-export const feishuChannelVariant = defineConfigVariant({
-  section: 'notification',
-  group: 'channels.*',
-  variant: 'feishu',
+export const webhookProviderVariant = defineConfigVariant({
+  section: 'example',
+  group: 'providers.*',
+  variant: 'webhook',
   fields: {
     enabled: { type: 'boolean', default: true, writable: true },
-    authenticator: {
-      type: 'string',
-      required: true,
-      writable: true,
-      // 声明跨分区引用：当管理员尝试删除对应认证器时，findConfigReferences 会自动发现此依赖
-      references: 'auth.authenticators',
-      description: 'The Feishu authenticator whose app sends messages.',
-    },
-    appSecret: {
-      type: 'string',
-      secret: true,
-      writable: true,
-    },
-  },
-  validate(entry, context) {
-    if (!entry.authenticator) {
-      context.error('authenticator', 'Select an existing Feishu authenticator.');
-    }
+    url: { type: 'string', required: true, writable: true },
+    signingSecret: { type: 'string', secret: true, writable: true },
   },
 });
 
-export const feishuServerPlugin = defineServerPlugin({
-  packageName: '@acme/app-plugin-feishu',
+export default defineServerPlugin({
+  packageName: '@acme/app-plugin-config-example-webhook',
   baseDir: path.resolve(import.meta.dirname, '..'),
-  configVariants: [feishuChannelVariant],
-  serviceProviders: [/* ... */],
+  requiredConfigSections: ['example'],
+  configVariants: [webhookProviderVariant],
+  serviceProviders: [],
 });
 ```
 
-`resolveAppRuntime()` 会在合并分区规则后自动调用 `registerPluginConfigVariants()` 合并全部插件变体。变体内的 `writable`、`secret`、`aliases`、`references` 与 `validate` 均局部作用于该 `variant`（鉴别键值匹配时生效），不会污染宿主分区或其他变体。
+`resolveAppRuntime()` 会在加载环境变量与打开配置存储前自动合并所有插件的 `configVariants`。扩展登录方式可直接复用 `@nocobase/app-plugin-authentication/server` 的 `defineAuthenticatorVariant()`。
 
-## 升级迁移可写配置与存量密钥
+## 可写配置与密文的升级迁移
 
-一旦插件把配置字段开放为 `writable`，管理员保存到数据库 `configEntries` 的覆盖值就会在应用升级时留存。如果后续版本重命名或删除了可写字段，或者把旧插件表里的配置迁入 `AppConfig` 存储，务必在插件的数据库迁移中使用 `@nocobase/app-plugin-config/server/migration` 提供的辅助函数（注意子路径为 `/server/migration`，而非 `/server`）。
+管理员在线保存的可写值按完整路径（如 `example.pageSize`）持久化在 `configEntries` 表中。后续版本重命名或移除可写路径，或把旧业务表的存量配置迁入运行时存储时，通过 `@nocobase/app-plugin-config/server/migration` 提供的迁移助手完成（将 `@nocobase/app-plugin-config` 声明在 `peerDependencies`）。
 
-这些辅助函数直接操作存储表并在事务内锁定 `configMeta.revision`，不依赖运行时配置声明加载；若应用尚未创建配置存储表，则返回 `'missing'` 安全跳过。
-
-### 重命名与移除可写路径
+**务必保留迁移默认事务（不要设 `transaction: false`）**，确保数据与 `configMeta.revision` 原子提交；尚未建表的新库会安全返回 `'missing'`：
 
 ```ts
+// packages/app-plugin-config-example/database/migrations/202702010001_migrate_example_store.ts
 import {
   removeConfigStoreEntry,
   renameConfigStoreEntry,
+  seedConfigStoreEntries,
 } from '@nocobase/app-plugin-config/server/migration';
-import { defineMigration } from '@nocobase/db';
+import { defineMigration, type MigrationDefinition } from '@nocobase/db';
 
-export default defineMigration({
-  name: '20260401000000-migrate-reports-config',
+const migration: MigrationDefinition = defineMigration({
+  name: '202702010001_migrate_example_store',
   async up(context) {
-    // 1. 重命名可写路径：若为密文，会使用应用 secrets.keys 以旧路径解封再以新路径重封
-    //    默认不覆盖已存在于新路径的值（返回 'skipped'）；传 { overwrite: true } 可强制覆盖
-    await renameConfigStoreEntry(
-      context,
-      'reports.pageSize',
-      'reports.defaultPageSize',
-    );
+    // 1. 重命名旧路径（密文自动按旧路径解封再按新路径重封；新路径已有值时返回 'skipped'）
+    if (
+      (await renameConfigStoreEntry(
+        context,
+        'example.limit',
+        'example.pageSize',
+      )) === 'skipped'
+    ) {
+      await removeConfigStoreEntry(context, 'example.limit');
+    }
 
-    // 2. 移除已废弃的可写路径（密文无需解封即可直接删除）
-    await removeConfigStoreEntry(context, 'reports.legacyMode');
-  },
-  irreversible: true,
-});
-```
+    // 2. 移除已废弃路径
+    await removeConfigStoreEntry(context, 'example.legacyFlag');
 
-### 从插件表回填到配置存储（支持密文）
-
-如果旧版本插件把设置存在自己的数据表中，升级改用运行时配置存储时，调用 `seedConfigStoreEntries()` 把历史数据一次性迁入配置存储：
-
-```ts
-import { seedConfigStoreEntries } from '@nocobase/app-plugin-config/server/migration';
-import { defineMigration } from '@nocobase/db';
-
-export default defineMigration({
-  name: '20260402000000-seed-reports-config-store',
-  async up(context) {
-    const legacy = await loadLegacySettings(context);
-    if (!legacy) return;
-
+    // 3. 如从旧业务表迁入存量配置，敏感路径必须显式标 secret: true
     await seedConfigStoreEntries(context, [
-      {
-        path: 'reports.defaultPageSize',
-        value: legacy.pageSize,
-        updatedBy: legacy.updatedBy,
-      },
-      {
-        path: 'reports.webhookSecret',
-        value: legacy.webhookSecret,
-        // 迁移执行时没有配置声明，所有敏感路径必须显式标记 secret: true 才会加密入库
-        secret: true,
-        updatedBy: legacy.updatedBy,
-      },
+      { path: 'example.apiSecret', value: legacySecret, secret: true, updatedBy: 'migration' },
     ]);
   },
   irreversible: true,
 });
+
+export default migration;
 ```
 
-使用 `seedConfigStoreEntries()` 时留意三条规则：
+- 切勿将明文路径直接重命名为密文路径（启动时会报 `CONFIG_STORE_UNSEALABLE`）；`seedConfigStoreEntries()` 省略空值（`null` / `undefined`），默认幂等（已存在时跳过，传 `{ overwrite: true }` 才覆盖），在 `secrets.keys` 未就绪时遇到 `secret: true` 会以 `CONFIG_SECRET_REQUIRES_SEALED_STORE` 中止迁移。
 
-- 任何敏感路径必须显式传入 `secret: true`，函数会通过 `secretsServiceToken` 结合该完整路径 `aad: [path]` 加密后写入 `sealedValue`；若未配置有效 `secrets.keys`，迁移会以 `CONFIG_SECRET_REQUIRES_SEALED_STORE` 失败并保留现场。
-- `value` 不可为 `null` 或 `undefined`（无覆盖值时直接省略该条目即可）。
-- 默认幂等安全（已存在路径返回 `'skipped'`，不覆盖管理员后来保存的值）；同一批条目不可包含重复 `path`。
+## 验证清单与相关文档
 
-## 验证与测试
+插件发布前建议覆盖三类测试：
 
-插件发布前，按以下清单验证配置声明与接线：
+1. **服务端零模板与存储测试**：验证宿主未建模板时 `config check` / `manifest` / `env` 自动生效、「环境变量 > 运行时存储 > 配置文件 > 默认值」优先级、`publicValues()` 不含密钥、`sectionSettings()` 在 `config.store.type: none` 下的只读降级、多变体与 `findConfigReferences()` 删除保护，以及配置存储迁移。
+2. **客户端合并与类型安全测试**：验证 `插件 config < 宿主 client/config/ < 服务端 client.*` 优先级、`formatTitle` 钩子覆写、`ClientAppConfig` 路径补全与 `app.config.public` 隔离。
+3. **冲突与接管测试**：验证同名分区无 `replaces` 时启动报错、声明 `replaces` 时与注册顺序无关地正确接管、以及宿主 `server/config/` 始终拥有最高覆写权。
 
-1. **插件自检与模板类型检查**：运行 `pnpm --filter <pkg> check`，并确保插件 `typecheck` 覆盖 `tsconfig.templates.json`。
-2. **宿主集成验证**：在测试应用中执行 `pnpm nocobase plugin register <pkg>` 后运行：
+相关文档：
 
-```bash
-pnpm nocobase config check --strict
-pnpm nocobase config manifest --json
-pnpm nocobase config env
-```
-
-3. **降级与迁移单测**：在 Vitest 测试中分别验证 ① `config.store.type: none` 时设置路由平滑降级只读，② `writable` 热更新与 `subscribe` 生效，③ 重命名/回填迁移对明文与密文均正确推进 `revision`。
-
-## 相关文档
-
-- 应用侧自定义配置、读取与受保护设置路由编写：[自定义配置](../../app/configuration.md)
-- 五层合并、对账引擎、加密存储与自定义配置中心扩展：[配置加载机制](../../framework/configuration-loading.md)
-- 默认模板全部配置段、环境变量与错误码：[配置项参考](../../reference/configuration.md)
-- 插件服务端与数据库迁移扩展：[服务端扩展](server.md)、[数据库扩展](database.md)
+- 应用侧配置指南：[服务端配置](../../app/server/configuration.md)、[客户端配置](../../app/client/configuration.md)
+- 插件服务端与客户端入口：[服务端扩展](server.md)、[客户端扩展](client.md)
+- 五层模型、对账引擎与多实例同步：[配置加载机制](../../framework/configuration-loading.md)
+- 默认模板内置分区与错误码速查：[配置项参考](../../reference/configuration.md)
+- 门户配置差异与保留语义：[门户配置扩展](../../portal/extensions/configuration.md)

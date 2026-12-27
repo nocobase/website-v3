@@ -3,7 +3,9 @@ title: Project structure
 metaDescription: Understand the NocoBase 3 application directory layout, where business code goes, core assembly entrypoints, Git and dependency boundaries, and everyday development commands.
 ---
 
-A NocoBase 3 application is a standard ESM TypeScript project (`"type": "module"`, requiring Node.js `>= 24.0.0`) that keeps frontend, server, database, and CLI code in a single repository. You own all the source code in the repository and write your business tables, APIs, pages, and commands directly here.
+After creating and starting `my-app/` with [Create and start an application](../../../manual/start/create-and-start.md), this page opens the generated repository to walk through its directory layout, where business code lives, core composition roots, Git and dependency boundaries, and everyday commands.
+
+The generated NocoBase 3 application is a standard ESM TypeScript project (`"type": "module"`, requiring Node.js `>= 24.0.0`) that keeps frontend, server, database, and CLI code in a single repository. You own all the source code here and write your business tables, APIs, pages, and commands directly in it.
 
 ## Directory overview
 
@@ -58,7 +60,7 @@ my-app/
 | Write backend business services and startup lifecycle hooks | `server/providers/` | [Services and container](../server/services-and-container.md) |
 | Write custom endpoints or expose data APIs | `server/routes/` | [Routes](../server/routes.md) |
 | Build frontend pages, menus, and reusable components | `client/pages/`, `client/routes.ts`, `client/components/` | [Pages and menus](../client/pages-and-menus.md), [Frontend components](../client/components.md) |
-| Add configuration sections and environment mappings | `server/config/` and `config.example.yml` | [Custom configuration](../configuration.md) |
+| Add configuration sections and environment mappings | `server/config/` and `config.example.yml` | [Server configuration](../server/configuration.md), [Client configuration](../client/configuration.md) |
 | Add frontend and backend translations | `client/locales/` and `server/locales/` | [Client internationalization](../client/i18n.md), [Server internationalization](../server/i18n.md) |
 | Write custom CLI commands and tests | `cli/commands/`, `tests/` | [Writing app commands](../cli/app-commands.md), [Testing](../testing.md) |
 

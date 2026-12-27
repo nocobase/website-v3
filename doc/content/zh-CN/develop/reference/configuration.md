@@ -5,9 +5,15 @@ metaDescription: 查阅 NocoBase 3 默认模板全部内置配置分区、config
 
 本页为 NocoBase 3 默认模板（`@nocobase/app-template-default`）配置系统的速查参考，汇总全部内置配置分区、外观键、环境变量、各运行端能力边界以及错误与告警码。查看已安装应用的实时完整元数据，可运行 `pnpm nocobase config manifest --json` 与 `pnpm nocobase config variables --json`。
 
-- 部署与运维配置 `config.yml`：[应用配置](../../manual/operations/configuration.md)
-- 在应用和插件中扩展自定义配置：[自定义配置](../app/configuration.md)、[插件配置扩展](../plugins/extensions/configuration.md)
-- 五层覆盖与对账引擎原理：[配置加载机制](../framework/configuration-loading.md)
+| 你的目标 | 阅读文档 |
+| --- | --- |
+| 部署时填写 `config.yml`、环境变量与轮换密钥 | [使用手册 › 应用配置](../../manual/operations/configuration.md) |
+| 在服务端声明、读取与开放运行时热更新配置 | [服务端 › 配置](../app/server/configuration.md) |
+| 在客户端声明 `client/config/` 默认值与双通道读取配置 | [客户端 › 配置](../app/client/configuration.md) |
+| 在插件中自带双端零模板配置、动态变体与升级迁移 | [开发插件 › 配置扩展](../plugins/extensions/configuration.md) |
+| 在企业版门户中声明配置边界与卸载保留规则 | [开发门户 › 配置扩展](../portal/extensions/configuration.md) |
+| 理解五层合并、对账引擎与多实例同步原理 | [框架机制 › 配置加载机制](../framework/configuration-loading.md) |
+| 速查默认模板 29 个内置配置分区与错误码 | **配置项参考（本页）** |
 
 ## 运行时配置存储与锁定（`config.*`）
 
@@ -58,7 +64,7 @@ metaDescription: 查阅 NocoBase 3 默认模板全部内置配置分区、config
 | `agents` | 否 | 部分可写 | 应用内 Agent 运行限制、会话策略、MCP 服务与 CLI 暴露策略 |
 
 > [!NOTE]
-> 可选预装插件（例如 `@nocobase/app-plugin-mail` 的 `mail` 分区）在通过 `pnpm nocobase plugin register` 启用时自动写入 `server/config/` 并挂入 `server/config/index.ts`。数据库多连接与方言细节见[数据库连接与方言](../app/database/connections-and-dialects.md)。
+> 可选预装插件（例如 `@nocobase/app-plugin-mail` 的 `mail` 分区）在通过 `pnpm nocobase plugin register` 启用后，由插件自带的 `config` 声明自动注册生效，宿主仅在需要定制默认值或规则时才需新建 `server/config/<name>.ts`。数据库多连接与方言细节见 [数据库连接与方言](../app/database/connections-and-dialects.md)。
 
 ## 外观与导航配置（`client.*`）
 
@@ -120,10 +126,10 @@ metaDescription: 查阅 NocoBase 3 默认模板全部内置配置分区、config
 
 | 能力 | 服务端（`app.config`） | 客户端（`app.config` / `app.config.public`） | CLI（`pnpm nocobase config`） |
 | --- | --- | --- | --- |
-| 读取配置值 | `app.config.get(path)`（含明文凭据） | `app.config.get()`（仅 `client.*`）与 `app.config.public.get()`（仅 `public` 白名单） | `config get <path> [--explain]`、`config list`（自动脱敏） |
+| 读取配置值 | `app.config.get(path)`（含明文凭据） | `app.config.get()`（插件与宿主客户端 `config` 及外壳 `client.*`，支持 `ClientAppConfig`）与 `app.config.public.get()`（服务端 `public` 白名单） | `config get <path> [--explain]`、`config list`（自动脱敏） |
 | 读取层级与元数据 | `items()`、`layers()`、`provenance()`、`revisions()`、`status()`、`manifest()` | 不可访问服务端分层与源码规则 | `config manifest`、`config env`、`config variables`、`config status` |
 | 修改部署文件（`config.yml`） | 不直接写文件 | 不可写 | `config init`、`config set --target file`、`config unset --target file` |
-| 修改运行时存储（`store`） | 模块自有路由调用 `update()` / `planLeafPatch()` / `namedEntryConfig()` | 仅通过各模块受权限保护的设置 API 间接修改（如 `/api/config/appearance`） | `config set --target store`、`config unset --target store`、`config store export/import/clear` |
+| 修改运行时存储（`store`） | 模块自有路由调用 `sectionSettings()`、`namedEntryConfig()` 或底层 `update()` / `planLeafPatch()` | 仅通过各模块受权限保护的设置 API 间接修改（如 `/api/config/appearance`） | `config set --target store`、`config unset --target store`、`config store export/import/clear` |
 | 响应热更新 | `subscribe(namespace, listener)` 或 `read-on-use` | 页面刷新读取最新 HTML 注入或随各模块接口刷新 | 单次命令执行（配合 `AppCommand.withApp()`） |
 | 触发重启编排 | `app.config.requestRestart()`（依赖 `restartOrchestratorToken`） | 通过模块设置接口触发 | 手动或交由进程管理器重启 |
 
@@ -165,7 +171,7 @@ metaDescription: 查阅 NocoBase 3 默认模板全部内置配置分区、config
 ## 相关文档
 
 - 日常部署 `config.yml` 与密钥轮换：[应用配置](../../manual/operations/configuration.md)
-- 自定义应用配置与受保护设置接口：[自定义配置](../app/configuration.md)
-- 插件配置工厂、自动接线与升级迁移：[配置扩展](../plugins/extensions/configuration.md)
+- 自定义应用配置与受保护设置接口：[服务端 › 配置](../app/server/configuration.md)、[客户端 › 配置](../app/client/configuration.md)
+- 插件双端零模板配置、动态变体与升级迁移：[配置扩展](../plugins/extensions/configuration.md)
 - 五层模型、对账引擎与扩展点：[配置加载机制](../framework/configuration-loading.md)
 - 全部配置命令行选项：[命令行参考](cli.md)

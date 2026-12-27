@@ -1,181 +1,144 @@
 ---
 title: App Host ホスティングアーキテクチャ
-metaDescription: NocoBase 3 の単独および組み込みホスト契約（AppScope と AppInstance）、App Host のストレージ分離と Standalone/Managed モード、オンデマンド起動とメモリ予算制御、Docker アクティベーションバックエンド、Enterprise 向けリモートノードデーモンを解説します。
+metaDescription: "NocoBase 3 のホスト分離契約（AppInstance と AppScope）、4 つのホスティング形態と分離スペクトル、開発者向けのホスト対応コーディング原則、App Host のストレージ階層とオンデマンドメモリ制御、Docker コンテナバックエンド、およびエンタープライズ版リモートノードアーキテクチャを解説します。"
 ---
 
-NocoBase 3 は、業務アプリ本体である `Application` をネットワークポートの待ち受けやプロセス管理から明確に分離しています。同一のビルド済み成果物をコード改変なしで単体プロセスとして起動できるほか、マルチアプリホスト `@nocobase/app-host` へのプロセス内組み込み、アプリ単位の Docker コンテナ実行、さらには App Daemon 経由のリモートサーバー群への展開まで統一的に扱えます。
+NocoBase 3 は、業務アプリインスタンス `Application` をネットワークポートの待ち受けやプロセス監視から完全に分離しています。`pnpm build` で生成された同一の `dist/` をコード変更なしで単体プロセスとして起動できるほか、オープンソースのマルチアプリホスト `@nocobase/app-host` へ組み込んでオンデマンド稼働させたり、Docker コンテナバックエンドやエンタープライズ版リモートノードへ切り替えてコントロールプレーンから一元編成したりできます。
 
-このページでは、単独および組み込みホスト契約、App Host のストレージ分離と動作モード、オンデマンド起動とメモリ予算制御、Docker バックエンド、そして Enterprise 版のリモートノードデーモンを解説します。アプリ内部の起動手順は[起動ライフサイクル](startup-lifecycle.md)を、通常デプロイの実践手順は[デプロイ](../app/deployment.md)を参照してください。
+> [!TIP]
+> このページは、システムアーキテクトおよびマルチアプリホスティングの仕組みとアプリ実装上の制約を理解したい開発者向けです。アプリ内部の起動順序とスコープ破棄の流れは [起動ライフサイクル](startup-lifecycle.md) を、単一ノードの本番ランタイムとクラスター構成の実践手順は [デプロイ](../app/deployment.md) を、エンタープライズ版のマルチアプリおよびマルチテナント運用は [マルチアプリ](../../manual/platform/multi-app.md) と [マルチテナント概要](../../manual/platform/multi-tenant/overview.md) を参照してください。
 
-## 単独ホストと組み込みホストの契約
+## ホスト分離契約と 4 つのホスティング形態
 
-HTTP や WebSocket の処理境界とライフサイクル管理を `AppInstance` と `AppScope` として抽象化することで、アプリ側の実装をポート待ち受けやホスティング形態から独立させています。
+リクエスト入口とホストライフサイクルを `AppInstance` と `AppScope` の 2 つの契約へ抽象化することで、アプリコードは業務ランタイムのみに専念でき、ポートバインドやホスティング構成に結合しません。
 
-### AppInstance と AppScope の境界
+::figure app-host-architecture | NocoBase 3 のホスト分離契約、4 つのホスティング形態、およびストレージ階層
 
-標準テンプレートには、共通の `server/runtime.ts` と `server/app.ts` を利用する 2 つのサーバーエントリポイントが用意されています。
+### 4 つのホスティング形態と分離スペクトル
 
-- **単独プロセスエントリ（`server/standalone.ts`）**：`@nocobase/app-server/node` の `defineStandaloneServer({ rootDir, appRuntime, createServer })` を呼び出します。単独実行用の `AppScope` を生成し、`createPublicBasePathAdapter()` によるベースパス適用（および任意のリスナーレベル `proxy` 転送）を組み込んだうえで Node の HTTP/WebSocket リスナーと終了シグナル監視を開始します。
-- **組み込みホストエントリ（`server/embedded.ts`）**：標準ファクトリー `createServer(scope)` をエクスポートし、`resolveAppRuntime(appRuntime, scope)` → `createApp(runtime)` → `startApplicationInScope(scope, app)` の順に実行します。`startApplicationInScope()` は `scope.registerDisposer('application', onceAsync(() => app.shutdown()))` で終了処理をホストのスコープへ登録してから `app.start()` を呼び出します。
+4 つの形態はすべて同一のビルド成果物を共有し、分離強度、コールドスタート遅延、1 台あたりの収容密度において明確な段階を形成します。
 
-両契約は `@nocobase/app-server/runtime` で定義されています（App Host は型定義のみを参照し、`@nocobase/app-server` のランタイムモジュール自体は読み込みません）。
+| ホスティング形態 | コアパッケージ / エントリ | エディション | 分離レベル | コールドスタートと収容密度 | 適した用途 |
+| --- | --- | --- | --- | --- | --- |
+| **単体プロセス** | `server/standalone.ts` | コミュニティ版 | 独立 OS プロセス | 常駐でコールドスタートなし、1 プロセス 1 アプリ | 標準的な単一アプリの本番運用、Docker / K8s での水平スケール |
+| **プロセス内マルチアプリ Host** | `@nocobase/app-host` | コミュニティ版 | 同一プロセス内の協調分離（コンテナとデータボリュームは分離、プロセスとモジュールキャッシュは共有） | 秒単位のコールドスタート、1 台あたり数十から数百の低頻度アプリを高密度収容 | 社内複数システムの集約ホスト、信頼できる低頻度または断続利用のアプリ |
+| **Docker コンテナバックエンド** | `@nocobase/app-host-docker` | コミュニティ版 | コンテナ単位の強力な分離（独立プロセスと権限境界） | コンテナ単位のコールドスタート、中程度の収容密度 | 信頼できないアプリ、マルチテナント、厳格なリソースおよび認証情報の分離が必要な場面 |
+| **リモートノードデーモン** | `@nocobase/app-daemon` | エンタープライズ版拡張 | サーバー間の物理 / プロセス分離 | マルチノードでの柔軟なスケール | エンタープライズ版マルチアプリ基盤とマルチテナントの複数ホスト統合編成 |
+
+### `AppInstance` / `AppScope` の双方向契約と狭いルーティング
+
+既定のアプリテンプレートは、共通の `server/runtime.ts` と `server/app.ts` を使う 2 つのサーバーエントリポイントを備えています。
+
+- **単体プロセス入口（`server/standalone.ts`）**：自前で `AppScope` を生成し、公開ベースパス（任意のリスナーレベル `proxy` に対応）をマウントして Node HTTP / WebSocket サーバーを起動し、OS の終了シグナルを監視します。
+- **ホスト組み込み入口（`server/embedded.ts`）**：標準ファクトリ `createServer(scope)` をエクスポートし、`resolveAppRuntime()` → `createApp()` → `startApplicationInScope()` を順に実行します（`app.shutdown()` をホストスコープのディスポーザーへ登録してからアプリを起動）。
+
+2 つのコア契約は `@nocobase/app-server/runtime` で定義されています（App Host は型宣言のみをインポートし、業務ランタイム実装とは結合しません）。
 
 | 契約 | 所有者 | 主なメンバーと責務 |
 | --- | --- | --- |
-| `AppInstance` | アプリ（`Application` が直接実装） | `fetch`（`ApplicationFetchHandler`）、`config`（`AppConfigAccessor`）、任意の `websocket`（`@nocobase/app-websocket` を介して共有される `AppWebSocketHandler`） |
-| `AppScope` | ホストから注入 | `id`、`basePath`、`mode`（`'embedded' \| 'standalone'`）、ライフサイクル制御（`signal`、`onBeforeDestroy()`、`registerDisposer(name, dispose)`）、`paths`、`env`、`configPath`、`managedConfig`、`logging`、`restartOrchestrator` |
+| `AppInstance` | アプリ（`Application` が実装） | Web Fetch ハンドラー `fetch`、設定アクセサー `config`、任意のリアルタイムハンドラー `websocket`（`@nocobase/app-websocket` を介してホストとアプリ間で共有） |
+| `AppScope` | ホストから注入 | `id`、`basePath`、`mode`（`'embedded' \| 'standalone'`）、ライフサイクルフック `signal`、`onBeforeDestroy()`、`registerDisposer()`、および `paths`、`env`、`configPath`、`managedConfig`、`logging`、任意の `restartOrchestrator`（単一ノードのプロセス内 Host のみ注入） |
 
-スコープ破棄時、`AppScopeLifecycle` はまず `signal`（`AbortSignal`）を中断し、続いて `onBeforeDestroy` ハンドラーを実行した後、登録されたすべての disposer を**登録の逆順**で解放します。組み込みモードの `scope.env` は既定で空マップであり、作業ディレクトリの `.env` は自動読み込みされません。単一ノードのプロセス内 Host に限り `restartOrchestrator` が設定され、アプリ自身からホストへ再起動を要求できます。
+スコープ破棄時の逆順クリーンアップ手順は [起動ライフサイクル](startup-lifecycle.md) を参照してください。App Host はホスト側のルート所有権を次の 2 本に厳格に絞っています。
 
-### 狭いルート所有権とプレフィックス除去
+- `/<app>/assets/*` は `dist/client/assets/*` を配信します（Nginx、CDN、オブジェクトストレージへ直接委譲可能）。
+- `/<app>/*` は `/<app>` プレフィックスを除去して `dist/server/embedded.js` へ転送します（外部からの `/demo/api/info` はアプリへ `/api/info` として届き、WebSocket も同様にプレフィックスを除去します。専用 `hostname` を設定した場合はそのドメイン配下で `/` がルートになります）。
 
-App Host がアプリを検出するには `dist/server/embedded.js` が必須であり、ホスト側のルート所有権は意図的に 2 本へ絞られています。
+注意点として、`dist/client/index.html` はホストの静的フォールバックファイルでは**ありません**。SPA の初回 HTML には実行時設定の動的注入と `publicBasePath` の書き換えが必要であり、認証コールバックやリダイレクトも `dist/server/embedded.js` が処理します。
 
-```text
-/<app>/assets/*  →  dist/client/assets/*   （任意の静的配信フォールバック。Nginx、CDN、オブジェクトストレージへ委譲可能）
-/<app>/*         →  dist/server/embedded.js （/<app> プレフィックスを除去して組み込みアプリへ転送）
-```
+### アプリおよびプラグイン開発者向けのホスト対応コーディング原則
 
-プレフィックス除去後、`/demo/api/info` は `/api/info` として、`ws://<host>/demo/ws` は `/ws` として組み込みアプリへ渡されます。`dist/client/index.html` はホストのフォールバック成果物では**ありません**。SPA の HTML、SSR、リダイレクト、認証コールバックはすべて `dist/server/embedded.js` が自前で処理します。Managed モードでは `HostDeploymentSpec.hostname` を指定することで、専用サブドメイン配下を `/` 基準で配信することもできます。
+単体稼働だけでなく App Host への安全な組み込み（コールドスタート、アイドル停止、オンライン設定更新、グレースフルローテーション）にも対応するコードを書くため、次の 5 つの原則を必ず守ってください。
 
-## App Host のストレージ分離と動作モード
+1. **モジュールトップレベルに業務状態や共有接続を保持しない**：同一プロセス内で複数アプリ（さらには同一アプリの複数リビジョン）が同時稼働するため、すべてのサービスインスタンスと接続プールは `Application.container` で分離し、モジュールレベルのグローバル変数に依存しないでください。
+2. **プロセスが常時稼働し続ける前提を置かない**：ホスト配下のインスタンスはアイドル停止でいつ `shutdown()` されて次回リクエストでコールドスタートしてもおかしくありません。リクエストをまたいで保持すべき業務状態は必ずデータベースまたは `paths.storageDir` へ永続化してください。
+3. **`dist/client/index.html` を静的配信へ委譲しない**：CDN へ出せるのはハッシュ付きの `assets/` のみであり、HTML エントリは必ずサーバーアプリから応答させてください。
+4. **組み込みモードで `.env` の暗黙読み込みに依存しない**：ホストは作業ディレクトリの `.env` を読み込まず、環境変数はすべて `scope.env` 経由で明示的に注入されます。
+5. **外部リソースはすべてシャットダウンフックへ登録する**：タイマー、キューコンシューマー、購読、専用接続は必ず `ServiceProvider.shutdown()` または `scope.registerDisposer()` で解放し、アイドル停止やホストローテーション時のハンドルリークを防いでください。
 
-`@nocobase/app-host` は、不変コード、永続データ、制御ログをディレクトリ単位で分離し、Standalone と Managed の 2 つの動作モードを提供します。
+## ストレージ階層と 2 つの動作モード
 
-### 4 種類のディレクトリ分離とアーティファクト検証
+`@nocobase/app-host` は不変コード、可変データボリューム、コントロールプレーン状態を独立したライフサイクルを持つ 4 種類のディレクトリへ分離し（上記アーキテクチャ図の下段に対応）、厳格なアーカイブ安全検証を行います。
 
-App Host はライフサイクルの異なる 4 種類のディレクトリを分離管理します。
+- **アーカイブ検証と安全な展開（`apps/artifacts/`）**：ローカルファイルシステムまたは S3 オブジェクトストレージに対応します。展開前にアーカイブ内のエントリを走査し、シンボリックリンク、特殊ファイル、絶対パス、`..` トラバーサル、予約メタデータパスを拒否します。チェックサム検証と展開は直列ワーカーで実行され、アイドルタイムアウト、総タイムアウト、読み取り自動リトライで保護されます。
+- **コンテンツアドレス化されたリビジョンと即座のロールバック（`apps/revisions/`）**：SHA-256 検証後に `<appId>/<sha256>/` へ展開し、原子的ポインター `.active-revision` でアクティブ版を切り替えます。稼働中インスタンスは起動元のリビジョンディレクトリを参照し続けるため置換の影響を受けず、直近 3 リビジョンを保持して秒単位のロールバックを可能にし、それより古い版はバックグラウンドで削除します。
+- **データボリュームとバックアップの分離（`apps/volumes/`）**：`<appId>/` ごとに設定ファイル、業務 `storage/`、実行ログを分離します。プロセス内 `backups/` ディレクトリは過去バックアップの二重取り込みを避けるため意図的に `storage/` の外へ配置され、アプリ休止で展開コードを削除してもそのまま保持されます。
 
-```text
-storage/
-  apps/artifacts/              不変の .tar.gz リリースアーカイブ（ローカル FS または S3 Drive）
-  apps/revisions/<appId>/<sha256>/  コンテンツアドレス化された展開済み不変コード（最新 3 リビジョン保持）
-  apps/volumes/<appId>/        永続設定（configs/）、書き込み可能な storage/、アプリログ、backups/
-control/                       Managed モードの操作ジャーナル（operations/<scopeId>/）と永続化容量ポリシー
-```
+Host は起動時の `APP_HOST_MODE`（または `host.mode`）で動作モードを確定させ、プロセス寿命のあいだ変更しません。**Managed モードはコントロールプレーンと切断されてもローカルディレクトリ探索へ暗黙フォールバックしません**。
 
-ストレージとアーカイブ処理には厳格な分離と安全制限が組み込まれています。
+- **Standalone モード（既定）**：ローカルのリビジョンディレクトリを走査して `<appId>` を検出し、初回リクエスト到着時に該当アプリを遅延起動します。
+- **Managed モード**：プラットフォームのコントロールプレーン向けです。HTTP ポートには最小限の Liveness と Readiness プローブのみを残して管理 API を公開せず、すべての編成指令は `AppHostSupervisor` が確立する認証済み Node IPC チャネル経由で実行します。子プロセスが異常終了すると指数バックオフで自動再起動し、直近のデプロイセットを再生します。
 
-- **不変リビジョンと高速ロールバック**：Managed デプロイはアーカイブの SHA-256 を検証して `apps/revisions/<appId>/<sha256>` へ展開し、インストール済みマーカーと `<appId>/.active-revision` を原子的に記録します。稼働中のランタイムは起動元のリビジョンを保持し続けるため置換中のドレインに干渉せず、切り替え完了後は最新 3 リビジョンを残して古い展開キャッシュをバックグラウンドで削除します。
-- **ボリュームとログの分離**：ホスト配下のアプリログは `storage/apps/volumes/<appId>/storage/logs/app.<UTC-date>.<part>.log` へ出力されます。プロセス内バックアップは `<appVolumesDir>/<appId>/backups/` に保存され、`storage/` の外へ置くことで過去バックアップの二重取り込みを防ぎます。
-- **アーカイブ検証とタイムアウト**：展開前にエントリ一覧を検査し、シンボリックリンク、特殊ファイル、絶対パス、`..` 参照、予約パス `.nocobase-artifact.json` を拒否します。ハッシュ検証と展開は単一ワーカーで直列実行され、既定タイムアウトは 120 秒（`host.artifactWorker.timeoutMs`）です。リモート読み取りには 60 秒のアイドルタイムアウト（`host.artifactRead.idleTimeoutMs`）と 10 分の総タイムアウト（`host.artifactRead.timeoutMs`）があり、タイムアウト時は 1 回だけリトライします。
+Managed モードが提供する 5 つの主要コントロールプレーン機能は次のとおりです。
 
-### Standalone モードと Managed モード
-
-モードは起動時の `APP_HOST_MODE`（または設定 `host.mode`）で決定され、プロセス寿命のあいだ不変です。Managed モードの Host が制御面と切れても Standalone のローカル検出へフォールバックすることはありません。
-
-- **Standalone モード（`APP_HOST_MODE=standalone`、既定）**：`appRevisionsDir` 配下のローカルアプリ（`<appId>/.active-revision` または直下の `<appId>/`）を検出し、初回リクエスト到着時に遅延起動します。
-- **Managed モード（`APP_HOST_MODE=managed`）**：リリース管理などの制御面が `AppHostSupervisor` の認証済み Node IPC（`HostManagementService`）経由で操作するモードです。HTTP サーバーには最小限の Liveness と Readiness プローブのみを残し、管理エンドポイントは公開しません。子プロセスが異常終了すると Supervisor が指数バックオフで再起動し、最後に受理したデプロイセットを再生します。
-
-Managed モードの主な制御面機能は次のとおりです。
-
-| 制御面機能 | 仕組み |
+| コントロールプレーン機能 | 主な仕組み |
 | --- | --- |
-| **`HostScope` によるスコープ分離** | デプロイセットとデプロイ仕様に `scope`（`id`、`backend?`、`backendConfig?`、`secret?`）を紐付け、スコープ単位でリビジョンを管理。他スコープのアプリ変更は `APP_OWNED_BY_OTHER_SCOPE` で拒否し、認証情報はアプリ定義へ一切混ぜない |
-| **べき等な `operationId` とジャーナル** | 同一スコープ内のデプロイ、バックアップ、復元は `operationId` ごとに最大 1 回のみ実行し、`control/operations/<scopeId>/` に結果（`running`、`succeeded`、`failed`、`interrupted`）を 30 日間、スコープあたり最大 500 件保持 |
-| **高速復元 `restoreDeploymentSet`** | 既にローカル展開済みのリビジョンを再ダウンロードや再展開せず登録。`capabilities.partialRestore` 対応環境で `partial: true` を指定すると、失敗エントリのみ `rejected` で返し正常アプリを保持 |
-| **オンライン設定反映 `publishAppConfig`** | `capabilities.configPublish` が `2` の環境で利用可能。アプリ単位のキューで `preflight/` に書き出し `config.preview()` で事前検査（マスク済みの `CONFIG_INVALID` を返却）。`mode: 'live-only'`（再起動が必要な変更を `CONFIG_REQUIRES_RESTART` で拒否）と `mode: 'any'`（既定）を選択でき、直前 3 世代の `.bak.<revision>` を退避して `config-published.json` を更新。リロード失敗時は自動ロールバック（`CONFIG_PUBLISH_FAILED` / `CONFIG_ROLLBACK_FAILED`）。詳細は[設定読み込みの仕組み](configuration-loading.md) |
-| **ホスト主導のバックアップと復元** | `createBackup`、`restoreBackup`、`deleteBackup`、`removeDeploymentKeepingBackups` がアプリ同梱の `@nocobase/app-cli` `backup` コマンド（`create`、`verify`、`inspect`、`restore`）を実行。復元時は稼働中に完全性、アーティファクト、および `configSha256` を検証し、`checkpoint: 'restored'` を記録して中断後の安全な再試行を実現。外部 DB を維持する構成向けに `filesOnly: true`（`--files-only`）も提供 |
+| **`HostScope` スコープ分離** | デプロイセットと仕様を独立したスコープに紐付け、他スコープからの操作を即座に拒否。イメージプル認証情報などはアプリ定義やディスクへ一切書き出さない |
+| **べき等な `operationId` とジャーナル** | 同一スコープ内のデプロイ、バックアップ、リストアを `operationId` 単位で最大 1 回のみ実行し、結果を `control/` へ永続化して再起動後も状態照会可能にする |
+| **増分および部分復旧** | 起動時はローカルに展開済みのリビジョンからレジストリを復旧し、アーカイブを再ダウンロードおよび再展開しない。部分復旧に対応し、1 件の異常エントリを隔離して正常アプリへの影響を防ぐ |
+| **オンライン設定プレフライト公開** | アプリ単位のキュー内で先にアプリの `config.preview()` を呼び出して事前検証（ライブ更新限定または全体公開に対応）し、書き出し前に履歴バックアップを自動保持してリロード失敗時は自動ロールバック（内部リコンサイルは [設定読み込みの仕組み](configuration-loading.md) を参照） |
+| **ホスト主導のバックアップとリストア** | アプリ同梱の CLI `backup` コマンドを実行し、リストア前にオンラインでアーカイブの完全性と設定整合性を検証。外部独立データベース利用時にはローカルファイルのみを対象とする `--files-only` に対応 |
 
-## オンデマンド起動、ライフサイクル状態、メモリ予算制御
+## オンデマンド起動、メモリ予算、グレースフルローテーション
 
-限られたサーバーメモリ上で利用頻度にばらつきのある多数アプリを安全に収容するため、App Host は起動、アイドル停止、休止、メモリ受け入れを単一の状態遷移で管理します。
+限られたメモリ容量で数十から数百の低頻度アプリを安定して収容するため、App Host は状態遷移、コールドスタートストーム防御、メモリ制御を単一の仕組みへ統合しています。
 
-### 4 つのライフサイクル状態とコールドスタート体験
+::figure app-host-lifecycle-budget | App Host のオンデマンド 4 状態ライフサイクルとメモリ予算制御
 
-登録済みアプリは次の 4 状態を持ち、リクエストと定期退避ループ（`evictionIntervalMs`、既定 60 秒）によって遷移します。
+### 4 状態ライフサイクルとコールドスタートストーム防御
 
-```text
-  [dormant] ── 初回リクエスト（アーカイブ再展開） ──▶ [starting] ── 起動完了 ──▶ [running]
-      ▲                                                ▲                           │
-      │ dormantAfterMs 経過（Managed 専用）             │ 初回リクエスト             │ idleStopMs 経過
-      └──────────────── [stopped] ◀────────────────────┴───────────────────────────┘
-```
+バックグラウンドの退避ループ（既定 60 秒ごと）が、アプリを `dormant`（Managed 専用。展開コードを削除してデータボリュームのみ保持。静的アセット要求時はランタイムを起動せずオンデマンドで再展開）、`stopped`（インスタンスを停止しコードは保持）、`starting`、`running` の 4 状態間で遷移させます。処理中の HTTP リクエスト、開いている WebSocket、`activation: 'eager'`、または `idleTtlMs: 0` はアイドル停止の対象外となります。
 
-- **`running` / `starting`**：稼働中または起動処理中。処理中の HTTP リクエスト、開いたままの WebSocket 接続、`activation: 'eager'`、または `idleTtlMs: 0` が設定されたアプリはアイドル停止の対象外となります。
-- **`stopped`**：メモリ上にランタイムはなく、展開済みリビジョンがディスクに残った状態。最終有効アクセスから `idleStopMs`（`resourcePolicy.idleTtlMs`、未指定時は Host 共通の 5 分）経過で遷移します。
-- **`dormant`（Managed 専用）**：ランタイム停止に加えて `apps/revisions/<appId>/` 配下の展開済みコードをすべて削除し、定義、設定、データボリュームだけを保持します。`dormantAfterMs` で遷移し、最終アクセス時刻と休止状態を `.lifecycle.json` に永続化して Host 再起動後も引き継ぎます。休止アプリへの静的アセット要求はランタイムを起動せずファイル展開のみを行います。
+コールドスタート中は次の 3 つの防御が働きます。
 
-コールドスタート時のユーザー体験と起動ストーム対策は次のとおりです。
+- **ブラウザー遷移と API の待機分岐**：ブラウザーの画面遷移リクエストは `activationHoldMs`（既定 1.5 秒）待機した後に自動更新付きの 503 待機ページを返し、API と WebSocket は最大 `activationWaitMs`（既定 60 秒）待機してタイムアウト時に `Retry-After` 付き 503 を返します。
+- **失敗時の短絡応答**：起動失敗後 10 秒間は即座にエラー応答を返し、瞬時の並行リトライによる雪崩を防ぎます。
+- **拒否リクエストによる起床防止（Rejected-wake guard）**：`401` または `403` を返したリクエストは最終アクティブ時刻を更新しません。アイドル停止後に、過去の拒否履歴と一致する `Authorization` / `X-API-Key` 付きのバックグラウンドポーリングが届いた場合は、アプリを繰り返しコールドスタートさせずに `Retry-After` 付き 503 を即座に返します。Host はメモリ上に上限付きの SHA-256 フィンガープリントのみを保持し、認証キャッシュとしては一切使用しません。
 
-- **画面遷移と API の待機分岐**：起動中のブラウザー画面遷移（`GET`/`HEAD`、`Accept: text/html`、`Sec-Fetch-Mode: navigate`）は `activationHoldMs`（既定 1.5 秒）待機した後、2 秒ごとに自動更新する 503 起動中ページを返します。API リクエストと WebSocket アップグレードは `activationWaitMs`（既定 60 秒）待機し、超過時に `Retry-After` 付き 503（`code: 'APP_STARTING'`）を返します。起動失敗時は 10 秒間エラーページまたは `APP_START_FAILED` を返して過剰な再試行を抑止します。
-- **拒否リクエストによる起床防止（Rejected-wake guard）**：`401` や `403` を返したリクエストおよび WebSocket ハンドシェイクは最終アクセスを更新しません。アイドル停止後、過去の拒否と一致する `Authorization` または `X-API-Key` を持つバックグラウンド通信には、アプリを繰り返しコールドスタートさせずに `Retry-After` 付き 503 を返します。Host メモリ内に最大 1024 件の SHA-256 フィンガープリントのみを保持し（生クレデンシャル非保持、Cookie のみや認証情報なしフォームは対象外、再起動で消去）、認証キャッシュとしては使いません。
+### 直列メモリ予算受け入れと 2 層容量制御
 
-### メモリ予算による受け入れ、容量退避、グレースフルローテーション
+プロセス内のコールドスタートは厳密に**直列実行**され、モジュール読み込み前にリアルタイムのメモリ使用量を計測して**強制 GC は一切行いません**。判定は `host.memoryBudget` で制御します。
 
-プロセス内のコールドスタートは**直列実行**され、コード読み込み前に `host.memoryBudget` の各条件をリアルタイム計測します。
-
-| 設定項目 | 既定値 | 役割 |
+| パラメーター | 既定値 | 役割 |
 | --- | --- | --- |
-| `targetRatio` | `0.7` | V8 ヒープ上限比率（`heapUsed + appMemoryMb <= heapLimit * targetRatio` を要求） |
-| `appMemoryMb` | `320` | 1 回のコールドスタートに見込むメモリ余裕（MiB） |
-| `reserveMb` | `0` | システムと主プロセス向けの追加予約（cgroup 対応の `process.availableMemory()` と Linux `MemAvailable` で `availableMemory >= appMemoryMb + reserveMb` を判定） |
-| `rssBudgetMb` | `0` | 任意のプロセス RSS 上限（0 以外で `rss + appMemoryMb <= rssBudgetMb` を独立判定） |
-| `startupTimeoutMs` | `120000` | コールドスタート 1 件のタイムアウト（ミリ秒） |
-| `maxPendingStarts` | `32` | 実行中と待機中のコールドスタート合計上限 |
-| `maxActiveApps` | 未設定 | 稼働中および起動中アプリ数の任意上限 |
+| `targetRatio` | `0.7` | V8 ヒープ予算比率。`heapUsed + appMemoryMb <= heapLimit * targetRatio` を要求 |
+| `appMemoryMb` | `320` | 1 回のコールドスタートに見込む予約メモリ（MiB） |
+| `reserveMb` | `0` | システムと主プロセス用の追加予約メモリ（cgroup 対応の空きメモリと Linux `MemAvailable` を併用） |
+| `rssBudgetMb` | `0` | 任意のプロセス RSS 上限（0 以外の場合に独立判定） |
+| `startupTimeoutMs` | `120000` | 単一コールドスタートのタイムアウト（ミリ秒） |
+| `maxPendingStarts` | `32` | 実行中および待機中コールドスタートの合計上限 |
+| `maxActiveApps` | 未設定 | 同時稼働アプリ数の任意上限 |
 
-各ガードは独立して評価され、受け入れ判定時に強制 GC は行いません。Managed ステータスは追加 1 アプリ分の余裕を `counters.startCapacity`（`availableMemoryBytes` および `reason`: `'maxActiveApps'`、`'memory'`、または `null`）として公開します。
+容量不足が発生すると、次の 2 層制御が順に作動します。
 
-容量上限に達した場合、Host は 2 段階で対処します。
+1. **安全なアイドル退避（`host.evictIdleOnCapacity`、既定有効）**：最終アクセスが最も古く安全に停止できるアイドルアプリを優先退避します（直近アクセス済み、処理中リクエストまたは WebSocket あり、起動中、常駐指定のアプリは除外）。それでも不足する場合は `Retry-After` 付きの 503 `APP_CAPACITY_EXCEEDED` を返します。
+2. **ホストのグレースフルローテーション（`prepareRotation`）**：Node.js プロセスは読み込み済みの ESM / CJS モジュールキャッシュをアンロードできないため、アプリ停止だけではメモリを完全回収できません。コントロールプレーンが継続的なメモリ拒否と非稼働読み込み済みリビジョンの蓄積を確認すると、新規リビジョン読み込みを一時停止して `prepareRotation` を呼び出し、同期的にイングレスリースをロックして処理中レスポンスを排出します（新規リクエストには `Retry-After` 付き 503 を返却）。再起動後はスコープ単位で増分復旧し、頻度制限によって振動的な連続再起動を防ぎます。
 
-1. **安全なアイドル退避（`host.evictIdleOnCapacity`、既定 `true`）**：最終アクセスが最も古く安全に停止できるアイドルアプリを優先退避します（直近 1 分以内のアクセス、処理中リクエスト、開いた WebSocket、起動中、常駐アプリは対象外）。安全候補がないか退避後も不足する場合は `Retry-After` 付き 503 `APP_CAPACITY_EXCEEDED` を返します。Managed モードでは `setCapacityPolicy({ evictIdleOnCapacity })` で実行時変更し `controlDir` に保存できます。
-2. **グレースフルな Host ローテーション（`prepareRotation`）**：Node.js ではプロセス内で一度読み込んだ ESM/CJS モジュールを完全にアンロードできないため、アプリ停止を繰り返すとメモリ滞留が蓄積します。制御面はステータス集計（`activations`、`idleStops`、`dormancies`、`materializations`、`startupTimeouts`、および非稼働の読み込み済みリビジョン数）を 10 秒以上間隔で 3 回計測してメモリ圧迫と回収余地を確認したうえで、新規リビジョン読み込みを一時停止し `prepareRotation` を呼び出します。リスナーはあらゆる `await` より前に同期的にイングレスリースを取得し、待機上限後に `drainTimeoutMs`（例：30 秒）で処理中レスポンスを排出しつつ新規受付へ `Retry-After` 付き 503 を返し、再起動後は `rotationRecovery: true` を付けたスコープ部分復元でアプリを復旧します（1 時間あたり最大 2 回、15 分以上の間隔に制限）。
+## Docker コンテナアクティベーションバックエンド
 
-## Docker アクティベーションバックエンド
+`@nocobase/app-host-docker` はアクティベーションバックエンドを独立した Docker コンテナへ切り替えながら、App Host の状態機械、オンデマンド起動および停止、休止、バックアップ編成をそのまま再利用します。
 
-`@nocobase/app-host-docker` は `external-service` 種のアクティベーションバックエンド（名称 `docker`）を提供し、アプリごとに独立コンテナを起動しながら App Host のデプロイ、オンデマンド起動、アイドル停止、休止、バックアップの仕組みをそのまま継承します。
+- **認証情報と最小権限の分離**：Docker バックエンドはローカル Docker Engine の権限を保持するため、**信頼できないプロセス内アプリと同一の Host プロセスを共有することは既定で禁止されています**。本番では独立した `app-host-docker` プロセスとして稼働させてください。業務コンテナへ Docker ソケットは一切マウントせず、すべての Linux Capabilities を剥奪して `no-new-privileges` を有効化し、必須の環境変数のみを引き渡します。イメージプル認証情報はディスクやアプリ定義へ書き出しません。
+- **2 通りのネットワーク疎通と `start-first` 無停止デプロイ**：Host がホスト OS 上で動作する場合はコンテナを `127.0.0.1` のランダムポートのみへバインドし、Host 自体が同一 Engine 上のコンテナ内で動作する場合は共有ネットワーク `nb-apps` へ自動参加してコンテナ内ポート `13000` へ直接接続します。デプロイは CI で事前ビルド済みのイメージをプラットフォームダイジェスト指定で厳格にプルし（ホスト上でのビルドは一切行わない）、旧コンテナの隣で新コンテナを起動して `<basePath>/api/healthz` と到達性を検証したうえで瞬時にトラフィックを切り替え、旧コンテナをドレイン後に削除します（アプリごとに最大 3 つの履歴イメージを追加保持）。
+- **統一イングレス、再起動をまたぐ引き継ぎ、ワンオフバックアップ**：Host 自身がストリーミング対応の HTTP および WebSocket リバースプロキシとして機能し、パスルーティングとサブドメインルーティングの両方に対応します。Host 終了時は `detach` によりコンテナを継続稼働させ、新しい Host は決定的な命名規則から健全なコンテナをそのまま引き継ぎます。バックアップ、リストア、削除は対象バージョンのイメージでワンオフコンテナを起動して実行し終了時に削除します（バックアップ削除時はネットワークを遮断し専用バックアップボリュームのみをマウント）。
 
-### 認証情報の分離、コンテナネットワーク、ゼロギャップ切り替え
+## エンタープライズ版リモートノードデーモン（App Daemon）
 
-Docker バックエンドはローカル Docker Engine の権限を扱うため、**信頼できないプロセス内アプリと同じ Host プロセスで併用することは禁止**されています（`trustedApps` で明示しない限り `createAppHost` が拒否します）。本番では専用実行ファイル `app-host-docker`（`@nocobase/app-host-docker/cli`）として独立した Host プロセスで起動します。
+> [!NOTE] エンタープライズ版拡張
+> `@nocobase/app-daemon` は、エンタープライズ版のマルチアプリおよびマルチテナント基盤におけるノード横断ホスティングコンポーネントです。リモートの Linux または macOS サーバー（Node.js 24+ が必要）上で動作し、各サーバー上のマネージドなプロセス内 App Host を管理することで、メインアプリ（Main）から複数ホスト上の子アプリやテナントインスタンスを一元編成できるようにします。
 
-主な規約と分離設計は次のとおりです。
+主なアーキテクチャ上の保証は次の 4 点です。
 
-- **組み込み規約**：コンテナ名接頭辞 `nb-`、共有ネットワーク `nb-apps`、コンテナ側ポート `13000`、永続データボリューム `/app/storage`、設定ファイル配置先 `/app/config.yml`、未使用リリースイメージのアプリあたり保持数 `3`、停止およびドレイン猶予 30 秒。
-- **最小権限の隔離**：コンテナに Docker ソケットは一切マウントせず、すべての Linux Capabilities を剥奪し `no-new-privileges` で起動します。渡す環境変数は `NODE_ENV` と必要な `APP_*` のみに限定され、スコープのレジストリ認証情報（`HostScope.secret.registryAuth`）がアプリ定義やディスクファイルに書き出されることはありません。
-- **2 通りのコンテナ到達経路**：Host が Docker ホスト上で直接動く場合は各コンテナが `127.0.0.1` のランダムポートのみを公開し、Host 自体が同一 Engine 上のコンテナとして動く場合は `nb-apps` ネットワークへ参加してコンテナアドレスへ直接接続します。
-- **先起動切り替えによるゼロギャップ置換（`replacement: 'start-first'`）**：
-  1. CI で事前ビルド済みの対応プラットフォームイメージをダイジェスト指定でプル（`HostDeploymentSpec.images`、タグ `nb-<app>:d-<12桁ハッシュ>`）。ホスト上でビルドは一切行いません。
-  2. 稼働中コンテナの隣に新コンテナを作成し、起動のたびに設定ファイルをコンテナ内へコピーします。
-  3. コンテナ内の `<basePath>/api/healthz` ヘルスチェック（最大 180 秒、間隔 `pollIntervalMs: 1000`）と Host からの到達確認（`reachTimeoutMs: 15000`）を待機します。
-  4. 準備完了と同時にレジストリの転送先を新コンテナへ切り替え、旧コンテナをドレイン後に停止および削除します。
-
-### 統一イングレスとしての Host、コンテナ引き継ぎ、ワンオフバックアップ
-
-専用のルーターコンテナは不要で、Docker Host 自身がストリーミング対応の HTTP および WebSocket イングレスプロキシとして動作します。
-
-- **統一されたオンデマンドライフサイクル**：パス形式（`/<appId>/...`）とサブドメイン形式（`hostname`）の両方を Host がプロキシすることで、遅延起動、アイドル停止（コンテナを停止して保持し再起動を高速化）、休止（コンテナを削除しつつボリュームとイメージを保持）がプロセス内アプリと同様に機能します。
-- **Host 再起動をまたぐコンテナ引き継ぎ**：Host 終了時はコンテナを稼働させたまま切り離し（`detach` と `unless-stopped`）、次の Host が決定的なコンテナ名から `inspect` によって健康なコンテナを再起動なしで引き継ぎます。
-- **ワンオフコンテナバックアップ**：`createBackup`、`restoreBackup`、`deleteBackup` では対象リリースのイメージでワンオフコンテナを起動し、`/app/storage` と専用バックアップボリューム `nb-<app>-backups`（`/app/backups`）をマウントして `node dist/cli/index.js backup ...` を実行し、終了後にコンテナを削除します。削除処理はバックアップボリュームのみをマウントしネットワークなしで実行します。
-
-## Enterprise 向けリモートノードデーモン
-
-Enterprise 版のマルチノード構成では、`@nocobase/app-daemon` が各リモート Linux または macOS サーバー（Node.js 24 以上）上で 1 台の Managed プロセス内 App Host を管理し、Main から複数ホスト上の子アプリやテナントインスタンスを一元制御します。
-
-### ノード管理、排他ボリュームロック、メトリクス報告
-
-App Daemon は `~/.nocobase-daemon`（環境変数 `NOCOBASE_DAEMON_HOME` で変更可）に状態を保存します。
-
-- **ワンタイムトークン登録とアドレス分離**：Main が発行するワンコマンドインストーラーがアーカイブの SHA-256 を検証して `config.yml` を生成し、使い捨てトークン（設定ファイルには非保存）で登録して 12 文字の Nano ID を取得します。ローカルの Host リスナー（`node.appHost.listen` / `port`）と Main から到達する `node.addresses.internal` やユーザー向けの `node.addresses.public` は分離設定でき、管理通信は `@nocobase/app-daemon-protocol` に基づく認証済み HTTPS/WSS 接続で行われます。
-- **排他ボリュームロック**：Host 子プロセスは終了までストレージボリュームの排他ロックを保持します。クラッシュ後の再起動時は最大 30 秒間ロック解放を待ち（操作ログの再開は最大 45 秒）、解放されない場合は `HOST_START_FAILED` で起動を中断してストレージ破損を防ぎます。
-- **メトリクス、ストレージ、バックアップの連携**：
-  - **マシンリソース報告**：接続中、1 分ごとに管理 WebSocket 経由で `cpuPercent`、cgroup 対応の `memory.totalBytes` と `availableBytes`、`loadAverage`、および `node.appHost.directory` 所在ディスクの `disk` 使用量を送信します。
-  - **インスタンスストレージ報告**：接続時と 5 分ごとに `volumes/<instanceId>/storage` 配下の通常ファイルの論理バイト数（シンボリックリンク除外、ローカル DB やアップロード、ログを含む）を集計送信します。
-  - **インスタンスバックアップと容量ポリシー**：接続時に PATH 上の DB クライアントツール（PostgreSQL、MySQL、MariaDB）を検査して報告し、アーカイブ転送には Main オリジンと短期グラントを使用します。認可済み呼び出し元は `PUT /api/deployment/nodes/{id}/capacityPolicy` で `evictIdleOnCapacity` をオンライン変更できます。
-
-### 制御された自動 Host リサイクルと定期自動アップデート
-
-長期稼働ノードの運用を自動化しつつ安全性を担保するため、App Daemon は 2 つの制御フローを備えています。
-
-- **制御された自動 Host リサイクル**：ノード単位のオプトイン機能（既定オフ）で、認証済み WebSocket アップグレード時のヘッダー `x-nocobase-daemon-recycle: 1` によってネゴシエーションします。非公開コマンド `setRecyclePolicy`、`recycleHost`、`recoverHost`、`confirmRecovery` はノード ID、Host 世代、ポリシーリビジョン、単調増加シーケンスに厳密に紐付きます。書き込み処理中や未確認のデプロイ結果がある間はローテーションを拒否し、ディスクへ受理済みのローテーションのみ管理切断中も完遂します。管理接続断だけでは稼働中テナントのサービスは停止しません。
-- **定期自動アップデート（`nocobase-daemon update`）**：Main 接続時に新リリースを確認します。既定の `update.auto: cron` はノードのタイムゾーンで午前 2:00 以降にノード固有の 0〜59 分のジッターを加えて更新を実行します（`auto: off` および `auto: immediate` も選択可）。旧バージョンは保持され、新 Host の起動に失敗した場合は自動で旧バージョンへ戻し、次の新リリースまたは手動の `nocobase-daemon update` まで障害バージョンをスキップします。
+- **ワンタイムトークン登録と 3 種類のアドレス分離**：インストーラーがアーカイブを検証したうえで使い捨てトークンによりノードを登録します（トークンはディスクへ一切保存しません）。設定上、ローカル Host の待ち受けアドレス、Main から到達可能な内部制御アドレス、ユーザーがアクセスする公開アドレスを明確に分離し、管理通信は認証済み HTTPS / WSS チャネル上で行います。
+- **再起動時のスプリットブレインを防ぐ排他ボリュームロック**：マネージド Host 子プロセスは生存中ずっとストレージボリュームの排他ロックを保持します。Daemon がクラッシュして再起動する際はロックと操作ジャーナルの解放を待機し、タイムアウト時は起動を拒否することで 2 つのプロセスが同時に同じデータディレクトリを破損するのを防ぎます。
+- **リソース、ストレージ、バックアップの連携**：ホストの CPU、cgroup 対応メモリ、ディスク、および各インスタンスのストレージ使用量を Main へ定期報告し、ローカルのデータベースクライアントツール（PostgreSQL、MySQL、MariaDB）を自動検出します。リモートバックアップアーカイブの転送とノード容量退避ポリシーのオンライン変更にも対応します。
+- **制御されたローテーションと安全な自動アップデート**：未完了の書き込み処理がない場合にコントロールプレーン主導の Host ローテーションを実行でき、**管理チャネルのみが一時切断されても既存テナントのトラフィックには影響しません**。ランダムジッター付きの定期自動バージョンアップに対応して前バージョンを保持し、新しい Host の起動に失敗した場合は自動で旧バージョンへロールバックして障害バージョンをスキップします。
 
 ## 関連ドキュメント
 
-- クライアント、サーバー、CLI の起動順序とライフサイクルフック：[起動ライフサイクル](startup-lifecycle.md)
-- 5 層設定モデル、`config.preview()`、ホットリロードの仕組み：[設定読み込みの仕組み](configuration-loading.md)
-- リリースビルド、環境変数、単体およびコンテナデプロイ手順：[デプロイ](../app/deployment.md)
-- コアパッケージと商用プラグインの一覧：[パッケージとプラグイン一覧](../reference/packages-and-plugins.md)
-- マルチアプリ基盤のアーキテクチャと実行モード：[マルチアプリ構成](../../manual/platform/multi-app.md)
-- Enterprise 版マルチテナント分離とリモートノード配置：[マルチテナント概要](../../manual/platform/multi-tenant/overview.md)
+- アプリ内部の起動段階とスコープ破棄順序：[起動ライフサイクル](startup-lifecycle.md)
+- 5 層設定マージ、`config.preview()`、ホットリロード：[設定読み込みの仕組み](configuration-loading.md)
+- 単体ノードの本番契約、環境変数、クラスター構成：[デプロイ](../app/deployment.md)
+- コアパッケージと商用プラグイン一覧：[コアパッケージとプラグイン一覧](../reference/packages-and-plugins.md)
+- エンタープライズ版マルチアプリ基盤の運用ガイド：[マルチアプリ](../../manual/platform/multi-app.md)
+- エンタープライズ版マルチテナント分離とリモートノード運用：[マルチテナント概要](../../manual/platform/multi-tenant/overview.md)

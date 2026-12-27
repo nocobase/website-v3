@@ -172,35 +172,9 @@ export function DraftOrdersBadge() {
 
 ## Client config and server-published public config
 
-### Boundaries between app.config.get and app.config.public.get
+Browser code accesses two strictly separated configuration namespaces through `app.config`: `app.config.get(path)` reads `client/config/index.ts` defaults merged under server `client.*` overrides, while `app.config.public.get(path)` reads read-only values explicitly published by server `public` whitelists (mixing the two throws or warns in development).
 
-At startup, the browser reads `<script id="nocobase-runtime-config">`, which separates configuration into two strict namespaces:
-
-| API | Source | Typical keys |
-| --- | --- | --- |
-| `app.config.get(path, defaultValue?)` | Client defaults (`client/config/index.ts` via `defineAppConfig` and `defaultAppConfigs`) merged under server `client` section overrides | `api.baseURL`, `api.realtimeURL`, `app.title`, `app.logo`, `layout.sidebarVariant` |
-| `app.config.public.get(path, defaultValue?)` | Read-only values explicitly published by server `defineAppConfig({ public: [...] })` | `i18n.defaultLocale`, `app.displayName`, `app.version`, `auth.emailAndPassword.enabled` |
-
-**Critical traps**:
-
-1. **Never read server-published keys with `config.get()`**: calling `app.config.get(path)` on a server-published key **throws an Error in development** (instructing you to use `config.public.get(...)`) and returns `undefined` or the default value in production.
-2. **Guard optional public keys with `has()`**: calling `config.public.get(path)` for an unpublished key logs a development warning; check `app.config.public.has(path)` first when a server section is optional.
-
-### Extending PublicAppConfig module types
-
-Augment `PublicAppConfig` when your server publishes custom public config keys:
-
-```ts
-declare module '@nocobase/app-client' {
-  interface PublicAppConfig {
-    'orders.maxBatchSize'?: number;
-  }
-}
-
-const maxBatch = app.config.public.has('orders.maxBatchSize')
-  ? app.config.public.get('orders.maxBatchSize', 50)
-  : 50;
-```
+For the `client/config/` directory layout, declaring custom client sections, dual-channel guards, and `PublicAppConfig` module augmentation, see [Client > Configuration](configuration.md).
 
 ## Startup lifecycle and React Provider layers
 

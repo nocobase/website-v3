@@ -1,24 +1,70 @@
 ---
 title: Connecting external databases
-metaDescription: Configure multiple managed and external database connections in NocoBase 3, organize per-connection migrations and handwritten metadata, select connections explicitly at runtime, and respect cross-connection boundaries.
+metaDescription: "Configure multiple database connections and connect existing external databases in NocoBase 3: compare managed and external modes, add named connections with config.yml and connectionEnvironment(), author metadata and naming mappings for external databases, and select connections explicitly in services and HTTP routes."
 ---
 
-An application can connect to several databases at once, mixing application-owned (`managed`) schemas with externally owned (`external`) schemas such as an existing CRM or ERP database. Connection names map to `database/<connection>/`, not to automatic module or tenant isolation.
+A single NocoBase 3 application can connect to multiple databases simultaneously: you can attach additional managed databases whose schemas are owned by the application (`managed`), or connect to existing databases whose schemas are maintained by external systems such as a CRM or ERP (`external`). Connection names map to `database/<connection>/` directories solely for organizing database tasks and Collections; they are not business module names or tenant isolation rules.
 
-## Managed vs external connections
+## Two connection modes: `managed` and `external`
 
-Every connection declares its schema ownership through `schemaManagement`:
+Every connection declares schema ownership through `schemaManagement`:
 
-| Mode | Schema ownership and runtime behavior |
-| --- | --- |
-| `managed` | The application owns the schema. Migrations and seeds live under `database/<connection>/migrations/` and `seeds/`. Use one managed connection per physical database or schema; identical managed targets are rejected before task execution. |
-| `external` | Another system owns the schema. The framework inspects the existing structure and overlays handwritten metadata under `database/<connection>/metadata/`. Startup and `--all` skip migrations and seeds; explicitly targeting an external connection for migrations, seeds, or Builder DDL fails. |
+| Mode | Schema ownership | Runtime and CLI behavior |
+| --- | --- | --- |
+| `managed` (default) | Owned by this application | Maintains migrations and seeds under `database/<connection>/migrations/` and `seeds/`. Only one managed connection may target a given physical database or schema; duplicate targets are rejected |
+| `external` | Owned by an external system | The framework reads existing physical table structures and overlays handwritten metadata from `database/<connection>/metadata/`. Startup and `db apply --all` skip the connection automatically; explicitly running migrations, seeds, or Builder DDL throws an error |
 
-`external` defines schema ownership, not read-only permissions. Record read and write permissions still depend on database credentials and application authorization.
+> [!IMPORTANT] `external` is not a read-only permission switch
+> `schemaManagement: 'external'` only prevents the application from altering physical table structures (DDL); it does not block data writes. To enforce read-only access to an external database, restrict both the database account's privileges (grant `SELECT` only) and the application's authorization policies and exposed API operations.
 
-## Configure multiple connections
+## Adding named connections
 
-Preserve existing settings in `server/config/database.ts` and add named connections such as `analytics` (managed) and `externalCrm` (external). Connection names used by database tasks may contain only letters, digits, underscores, and hyphens.
+Connection names may contain only letters, digits, underscores, or hyphens (such as `analytics` or `externalCrm`).
+
+### 1. Declare connections in `config.yml`
+
+Declare additional connections directly under `database.connections` in `config.yml` (the corresponding database driver must already be installed in the application's production `dependencies`; see [Database connections and dialects](connections-and-dialects.md)):
+
+```yaml
+database:
+  default: main
+  connections:
+    main:
+      dialect: sqlite
+      database: database.sqlite
+      schemaManagement: managed
+
+    # Scenario A: Additional database managed by this application (e.g., analytics)
+    analytics:
+      dialect: postgres
+      host: analytics-db.example.com
+      port: 5432
+      database: app_analytics
+      username: analytics_user
+      # Password injected via environment variable DB_ANALYTICS_PASSWORD
+      schemaManagement: managed
+      migrations:
+        autoRun: false
+      seeds:
+        autoRun: false
+
+    # Scenario B: Existing database whose schema is maintained by an external system
+    externalCrm:
+      dialect: postgres
+      host: crm-db.example.com
+      port: 5432
+      database: legacy_crm
+      username: crm_reader
+      # Password injected via environment variable DB_EXTERNAL_CRM_PASSWORD
+      schemaManagement: external
+      naming:
+        underscored: true
+        tablePrefix: crm_
+```
+
+### 2. Bind dedicated environment variables in `server/config/database.ts` (as needed)
+
+The default `connectionEnvironment('main')` binds `DB_*` environment variables only to `main`. If you need dedicated environment variable prefixes for additional connections (such as `DB_ANALYTICS_*` or `DB_EXTERNAL_CRM_*`) or code-level connection defaults, edit `server/config/database.ts`:
 
 ```ts
 import {
@@ -35,19 +81,6 @@ export default defineAppDatabaseConfig(
         filename: paths.storage('database.sqlite'),
         schemaManagement: 'managed',
       },
-      analytics: {
-        dialect: 'sqlite',
-        filename: paths.storage('analytics.sqlite'),
-        schemaManagement: 'managed',
-        migrations: { autoRun: false },
-        seeds: { autoRun: false },
-      },
-      externalCrm: {
-        dialect: 'sqlite',
-        filename: paths.storage('external-crm.sqlite'),
-        schemaManagement: 'external',
-        naming: { underscored: true, tablePrefix: 'crm_' },
-      },
     },
   }),
   {
@@ -60,78 +93,28 @@ export default defineAppDatabaseConfig(
 );
 ```
 
-Keep these configuration details in mind:
+Keep three ground rules in mind when configuring multiple connections:
 
-- **Distinct targets**: Use different files or servers so two managed connections never point to the same physical database or schema. Hostname aliases, symlinks, and distinct history table names do not isolate collection metadata or schema ownership. External connections are excluded from the duplicate-ownership check.
-- **Environment variable prefixes**: `connectionEnvironment('main')` binds `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSL`, and `DB_FILENAME` only to `main`. Additional connections declare their own prefix (for example `connectionEnvironment('analytics', 'DB_ANALYTICS')`), merged into the same `env` map. Deployment YAML (`config.yml`) and environment variables override these defaults; check resolved targets before running commands. See [Configuration and secrets](../configuration.md).
-- **Automatic driver loading**: Official dialect packages (`@nocobase/db-*`) are loaded automatically during `resolveDatabaseConfig()` once installed in `dependencies` and referenced by a configured dialect, so no explicit `drivers` registration is required. Custom dialects still require explicit registration in `drivers`. See [Database configuration and compatibility](connections-and-dialects.md).
-- **System default connection**: Do not change `database.default` merely to query `analytics` or `externalCrm`. Plugin migrations, plugin seeds, and calls without an explicit connection name all follow `database.default`.
+- **Do not change `database.default` just to query another database**: Plugin migrations, built-in tables, and default reads or writes without an explicit connection name all follow `database.default`.
+- **Two `managed` connections must never point to the same physical database or schema**: Hostname aliases, symlinks, or changing migration history table names do not isolate Collection ownership. `external` connections are not subject to this check.
+- **Validate configuration after edits**: Run `pnpm nocobase config check` to verify driver dependencies and connectivity for all newly added connections.
 
-## Organize migrations and seeds for managed connections
+## Scenario 1: Connecting an existing external database (`external`)
 
-Place migrations and seeds under each managed connection's directory:
-
-```text
-database/
-├── main/
-│   ├── migrations/
-│   └── seeds/
-└── analytics/
-    ├── migrations/
-    └── seeds/
-```
-
-A directory does not register a connection; its name must match `server/config/database.ts`. Connections without application-owned tasks need no empty directory. Each managed connection keeps its own schema, records, and migration/seed history.
-
-Create `database/analytics/migrations/202611040003_create_analytics_events.ts`:
-
-```ts
-import { defineMigration } from '@nocobase/db';
-
-export default defineMigration({
-  name: '202611040003_create_analytics_events',
-  async up({ builder }) {
-    await builder.createCollection('events', (collection) => {
-      collection.string('id', { length: 64 }).primary().notNull();
-      collection.string('name', { length: 120 }).notNull();
-      collection.datetime('createdAt').notNull();
-      collection.index('createdAt');
-    });
-  },
-  async down({ builder }) {
-    await builder.dropCollection('events');
-  },
-});
-```
-
-If `events` needs initial records, place seeds under `database/analytics/seeds/`; see [Migrations and seeds](migrations.md).
-
-### Apply changes to explicit connections
-
-```bash
-pnpm nocobase db apply --connection analytics --dry-run
-pnpm nocobase db apply --connection analytics
-pnpm nocobase collections generate --connection analytics --check
-```
-
-At startup, the default connection runs migrations and seeds automatically unless disabled, whereas non-default connections default to `autoRun: false`. When `autoRun` is enabled on multiple connections, startup runs `database.default` first and then other connections in ascending name order, running migrations before seeds within each connection.
-
-Manual commands ignore `autoRun`. `--all` and `--connection` are mutually exclusive; `pnpm nocobase db apply --all --json` runs all managed connections in startup order, skips external connections, and stops at the first failure without rolling back earlier connections. See [CLI reference](../../reference/cli.md).
-
-## Connect an existing database
-
-When another system owns the physical schema, confirm tables, columns, primary keys, and business meaning with the database owner first. Suppose the external CRM database already contains:
+Suppose the external CRM database already contains two physical tables:
 
 - `crm_customers`: `id`, `display_name`, `email`
 - `crm_orders`: `id`, `order_no`, `customer_id` (referencing `crm_customers.id`)
 
-Metadata files describe these objects; they never create physical tables.
+Complete the integration in three steps:
 
-### Configure naming mappings and metadata
+### Step 1: Configure naming mapping (`naming`)
 
-With `naming: { underscored: true, tablePrefix: 'crm_' }` on `externalCrm`, physical table `crm_orders` maps to logical Collection `orders` and column `customer_id` maps to field `customerId`. Metadata documents and Repositories always use these logical names.
+Configuring `naming: { underscored: true, tablePrefix: 'crm_' }` on `externalCrm` automatically maps physical table `crm_orders` to logical Collection `orders` and physical column `customer_id` to logical field `customerId`. Subsequent metadata files and Repository queries use these logical names consistently.
 
-At runtime, an external connection defaults to reading handwritten metadata from `database/<connection>/metadata/<name>.json`. You can override that path with a connection-level `metadataStore` or shared `database.metadataStore`, as long as it does not point to a generated `collections/` directory. Standalone `@nocobase/db` scripts must configure a metadata store explicitly; see [Collections and fields](collections.md) for runtime Collection and metadata access.
+### Step 2: Author handwritten metadata (`metadata/`)
+
+At runtime, the application defaults to reading `database/<connection>/metadata/<logical-collection>.json` to supplement titles, descriptions, and logical relations absent from the physical database (you can customize the path with a connection-level `metadataStore`, as long as it does not point to the generated `collections/` directory). Metadata files **only describe existing structure and never create tables, columns, or foreign keys**; commit them to Git.
 
 Create `database/externalCrm/metadata/customers.json`:
 
@@ -139,29 +122,23 @@ Create `database/externalCrm/metadata/customers.json`:
 {
   "version": 1,
   "name": "customers",
-  "title": "CRM customers",
+  "title": "CRM Customers",
   "fields": {
-    "displayName": {
-      "title": "Display name"
-    },
-    "email": {
-      "title": "Email address"
-    }
+    "displayName": { "title": "Customer Name" },
+    "email": { "title": "Email Address" }
   }
 }
 ```
 
-Create `database/externalCrm/metadata/orders.json`:
+Create `database/externalCrm/metadata/orders.json` (`foreignKey` and `targetKey` use the mapped logical field names):
 
 ```json
 {
   "version": 1,
   "name": "orders",
-  "title": "CRM orders",
+  "title": "CRM Orders",
   "fields": {
-    "orderNo": {
-      "title": "Order number"
-    }
+    "orderNo": { "title": "Order Number" }
   },
   "relations": {
     "customer": {
@@ -175,71 +152,120 @@ Create `database/externalCrm/metadata/orders.json`:
 }
 ```
 
-Titles and descriptions add context absent from the physical schema. The `customer` relation describes existing columns; it creates no columns or foreign keys and repairs no historical rows. Match `foreignKey` and `targetKey` to logical field names. Commit these handwritten JSON files to source control, and never edit generated files under `collections/` to preserve metadata.
-
-### Refresh Collection information
+### Step 3: Generate Collection views and refresh after external schema changes
 
 ```bash
 pnpm nocobase collections generate --connection externalCrm
 pnpm nocobase collections generate --connection externalCrm --check
 ```
 
-Generated artifacts under `database/externalCrm/collections/` combine the inspected physical schema with handwritten metadata. Regenerate after metadata edits or external schema changes, inspect the resolved logical names, fields, and relations, and reload running applications so caches stay current. Resolve missing columns with the external schema owner rather than adding application migrations to the external connection.
+This command merges the external database's physical structure with your handwritten metadata and writes the result to `database/externalCrm/collections/` (do not edit generated files under `collections/` manually).
 
-## Select connections explicitly in business services
+> [!TIP] How to sync after the external system alters tables
+> When the external system adds or drops tables or columns, update `database/externalCrm/metadata/*.json` as needed, rerun `pnpm nocobase collections generate --connection externalCrm`, and restart the running application to refresh in-memory caches. Missing columns must be handled by the external system's maintainer; do not add application migrations to an `external` connection.
 
-Pass the container-resolved `DatabaseManager` and an authorization-derived `RepositoryPolicy` into service functions, and always select non-default connections explicitly:
+## Scenario 2: Managing an additional application database (`managed`)
 
-```ts
-import type { DatabaseManager, RepositoryPolicy } from '@nocobase/db';
+For additional databases managed by this application (such as `analytics`), create a dedicated directory matching the connection name:
 
-export async function listAnalyticsEvents(
-  database: DatabaseManager,
-  policy: RepositoryPolicy,
-) {
-  return database.connection('analytics').repository('events')
-    .withPolicy(policy)
-    .findMany({
-      select: (s) => s.fields('id', 'name', 'createdAt'),
-      sort: (s) => [s.field('createdAt').desc(), s.field('id').desc()],
-      limit: 20,
-    });
-}
+```text
+database/
+├── main/
+│   ├── migrations/
+│   └── seeds/
+└── analytics/
+    ├── migrations/
+    └── seeds/
 ```
 
-Querying an external connection with a declared relation follows the same pattern, with a policy authorizing both the selected order fields and the included customer relation fields:
+Directory names must match the configured connection names; connections without tasks need no empty directory. Migrations and seeds use the exact same authoring syntax as the main database (see [Database migrations](migrations.md) and [Seeds and sample data](seeds.md)); specify the target connection with `--connection` when running CLI commands:
+
+```bash
+# Preview and apply migrations and seeds for analytics only (without affecting main)
+pnpm nocobase db apply --connection analytics --dry-run
+pnpm nocobase db apply --connection analytics
+
+# Verify the generated Collection view for this connection
+pnpm nocobase collections generate --connection analytics --check
+
+# Apply all managed connections in order (default connection first, then ascending by name; skips external connections automatically and stops on first failure)
+pnpm nocobase db apply --all
+```
+
+At application startup, the default connection (`main`) runs migrations and seeds automatically by default, while other connections default to `autoRun: false`. Running `db apply` manually ignores `autoRun`.
+
+## Selecting connections explicitly in business code and APIs
+
+### Querying in server-side code
+
+Resolve `databaseManagerToken` from the application container, select the connection explicitly via `db.connection('<connection>')` (or shorthand `db.repository('orders', 'externalCrm')`), and bind the request's authorization policy `RepositoryPolicy`:
 
 ```ts
-import type { DatabaseManager, RepositoryPolicy } from '@nocobase/db';
+import { databaseManagerToken, type RepositoryPolicy } from '@nocobase/db';
+import type { Application } from '@nocobase/app-server/application';
 
 export async function listCrmOrders(
-  database: DatabaseManager,
+  app: Application,
   policy: RepositoryPolicy,
 ) {
-  return database.connection('externalCrm').repository('orders')
+  const db = app.container.resolve(databaseManagerToken);
+
+  return db
+    .connection('externalCrm')
+    .repository('orders')
     .withPolicy(policy)
     .findMany({
-      select: (s) => s.fields('id', 'orderNo')
-        .include('customer', (customer) => customer.fields('id', 'displayName')),
+      select: (s) =>
+        s
+          .fields('id', 'orderNo')
+          .include('customer', (c) => c.fields('id', 'displayName')),
       sort: (s) => [s.field('id').asc()],
       limit: 20,
     });
 }
 ```
 
-`database.repository('events', 'analytics')` also selects a connection explicitly. Omitting the connection name falls back to `database.default`, which is easy to overlook when two connections share table names. Never construct a new `DatabaseManager` or connection pool per request.
+- **Always pass the connection name explicitly**: Omitting it falls back to `database.default`, which easily queries the wrong database when two databases share table names. Never instantiate a temporary `DatabaseManager` or connection pool inside a request handler.
+- **Relation authorization checks**: `include('customer', ...)` does not automatically grant read access to the related Collection; the supplied `policy` must authorize both the order fields and the included customer fields (see [Reading and writing with Repository](repositories.md)).
 
-For read-only external access, restrict both the database credentials and the exposed application operations. `include()` does not grant relation access; if orders and customers need separate business scopes, query them with separate policies; see [Querying and repositories](repositories.md). Adding a connection or metadata file never exposes HTTP endpoints automatically; explicitly configure `connection: 'externalCrm'`, allowed operations, and policies when registering routes as shown in [HTTP routes and APIs](../server/routes.md).
+### Exposing an external connection explicitly in HTTP APIs
+
+Adding a connection or metadata file never exposes HTTP endpoints automatically. To expose standard query endpoints, use `defineRepositoryApiRoutes()` to explicitly declare `connection`, allowed actions, and a read-only policy (note that this helper does not bundle authentication middleware; combine it with authentication and authorization before exposing in production; see [Routes](../server/routes.md) for complete usage):
+
+```ts
+import { defineRepositoryApiRoutes } from '@nocobase/app-server/router';
+
+export const crmOrderRoutes = defineRepositoryApiRoutes({
+  repositories: [
+    {
+      name: 'crmOrders',
+      collection: 'orders',
+      connection: 'externalCrm',
+      policy: {
+        read: { scope: true, fields: ['id', 'orderNo', 'customerId'] },
+        create: false,
+        update: false,
+        delete: false,
+      },
+      actions: {
+        findMany: { maxLimit: 100 },
+        findOne: {},
+        count: {},
+      },
+    },
+  ],
+});
+```
 
 ## Cross-connection boundaries
 
-- **Transaction scope**: A transaction covers only its own connection. Updating both `main` and `analytics` is not atomic even inside a `main` transaction; design explicit compensation or asynchronous synchronization instead. See [Transactions and concurrency](transactions.md).
-- **No cross-connection relations**: Do not model joins across two connections as an ordinary Collection relation. Query each connection separately and compose the results in service code.
-- **Consistent authorization**: Secondary and external connections still require business authorization policies.
+- **Transactions do not span connections**: A transaction covers only its single connection (for example `db.connection('analytics').transaction(...)`). Writing to `analytics` inside a `main` transaction is not atomic across databases; use explicit compensation or asynchronous synchronization instead (see [Transactions](transactions.md)).
+- **No cross-connection relational queries**: Do not configure Collections belonging to different connections as relations for direct `include()`. Query each connection separately in your service layer and compose the results.
+- **Bind business authorization consistently**: Whether a connection is `managed` or `external`, always enforce the application's authentication and authorization policies when exposing it to clients or external callers.
 
-## Verify
+## Related documentation
 
-- Confirm that applying `analytics` migrations leaves `main` unchanged and that explicit queries hit the intended database even when table names overlap.
-- For external connections, verify physical-to-logical naming, fields, relations, missing-relation handling, externally deleted records, and expected write restrictions using real credentials.
-- Verify that Builder DDL, migrations, and seeds are refused on external connections, and do not bypass schema ownership through a low-level client.
-- Validate connectivity with `pnpm nocobase config check` and test dialects, types, primary keys, and migrations against your deployment database before production rollout.
+- Main database drivers, connection parameters, and version limits: [Database connections and dialects](connections-and-dialects.md)
+- Schema definitions, migrations, and initial data: [Collections and fields](collections.md), [Database migrations](migrations.md), [Seeds and sample data](seeds.md)
+- Repository reads/writes, authorization policies, and transactions: [Reading and writing with Repository](repositories.md), [Transactions](transactions.md)
+- Exposing data APIs and server configuration: [Routes](../server/routes.md), [Configuration](../server/configuration.md)

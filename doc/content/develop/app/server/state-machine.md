@@ -1,206 +1,243 @@
 ---
 title: State machines
-metaDescription: "Build code-first record state machines in NocoBase 3 with @nocobase/lifecycle and Pro @nocobase/app-plugin-lifecycle-coordination, covering transactional hooks, async effects, timers, versioned parameter snapshots, admin management, and multi-workflow coordination."
+metaDescription: "Build code-first server state machines in NocoBase 3 step by step with @nocobase/lifecycle and Pro multi-workflow coordination: launch a minimal state machine in three steps, layer async effects and timed triggers, manage versioning and parameter snapshots, handle admin interventions, and run virtual-clock unit tests."
 ---
 
-`@nocobase/lifecycle` is a code-first record state machine engine for long-running business processes driven by human actions, external callbacks, and time-based triggers (such as order payment and fulfillment, expense claims, or support tickets). While waiting, only the record's state fields are persisted—no background task needs to remain running.
+When a business record spans multiple requests and progresses through human actions, external callbacks, and timeout conditions (such as order payment and fulfillment, expense claims, or support tickets), use NocoBase 3's code-first state machine engine `@nocobase/lifecycle`. While waiting, only the state column on the business table needs to be persisted—no resident background task is required.
 
-## Positioning and core concepts
+> [!TIP]
+> For visual form-based approvals with countersigning and added reviewers tailored to business administrators, use the approvals plugin (`@nocobase/app-plugin-approvals`, see [Overview](../../../manual/foundation/approvals/overview.md)). To inspect workflow diagrams and in-flight records in the admin UI, see [Record lifecycles](../../../manual/foundation/lifecycles.md).
 
-- **Versus human approval workflows**: `@nocobase/lifecycle` targets code-defined domain state machines stored directly on business tables. For form-driven human approvals with visual designers, countersigning, and added reviewers, use the approvals plugin (`@nocobase/app-plugin-approvals` and Pro `approvals-pro`; see [Approvals overview](../../../manual/foundation/approvals/overview.md). The legacy `@nocobase/app-plugin-approval` package is deprecated).
-- **Package entrypoints**: `@nocobase/lifecycle` has no built-in core `ServiceToken`—applications and plugins assemble their own runtime using four entrypoints:
-  - `@nocobase/lifecycle`: definitions, runtime, repository store adapter, error mapping, and parameter store.
-  - `@nocobase/lifecycle/jobs`: `createLifecycleJobs`, integrating effects and periodic sweeps with [Background jobs](jobs.md).
-  - `@nocobase/lifecycle/react`: `createLifecycleClient`, `useLifecycle`, and `createLifecycleHook`.
-  - `@nocobase/lifecycle/testing`: `createLifecycleTestKit`, `MemoryLifecycleStore`, and `InProcessDispatcher`.
-- **Plugin dependency rule**: plugins that use lifecycles must declare `@nocobase/lifecycle` in **`peerDependencies`** so only one copy of the library loads per process and `instanceof LifecycleError` / `instanceof EffectFailure` checks work across plugin boundaries.
+`@nocobase/lifecycle` ships no built-in core `ServiceToken`; applications and plugins assemble it on demand using four entrypoints:
 
-## Declaring states, transitions, and hooks
+- `@nocobase/lifecycle`: state machine definitions, runtime, `@nocobase/db` storage adapter, standard error mapping, and parameter store;
+- `@nocobase/lifecycle/jobs`: `createLifecycleJobs`, integrating async effects and periodic sweeps with [Background jobs](jobs.md);
+- `@nocobase/lifecycle/react`: `createLifecycleClient`, `useLifecycle`, and `createLifecycleHook`;
+- `@nocobase/lifecycle/testing`: `createLifecycleTestKit`, `MemoryLifecycleStore`, and `InProcessDispatcher`.
 
-### State graph, guards, and multi-target routing
+When authoring a plugin, always declare `@nocobase/lifecycle` in `peerDependencies` so multiple copies of its classes are not loaded across packages, preventing `instanceof LifecycleError` or `instanceof EffectFailure` checks from breaking.
 
-Declare collections, states, transitions, and guards with `defineLifecycle()`. Static graph validation runs immediately at load time:
+## Quick start: build your first state machine in three steps
 
-- Identifiers (lifecycle, state, and transition names) must match `/^[A-Za-z][A-Za-z0-9_.:-]*$/`.
-- Every state must be reachable from `initial` (or `initialStates`). States marked `final: true` cannot have outgoing transitions or `onLeaveState`; non-final states must have at least one outgoing transition.
-- Transitions with an array of `to` targets must provide a `route()` function to choose the destination state.
-- **Mandatory rule**: if a lifecycle declares both `parameterConfiguration` and `triggers`, **`dueAtField` is required**; omitting it throws `INVALID_DEFINITION` at load time.
+Start with a minimal synchronous order flow to complete the full loop: **declare the state machine → wire the database and runtime → create records and advance state in an endpoint**.
 
-A `guard` returns `boolean`, a message string, or structured `GuardVerdict` objects (`{ code, message, kind: 'permission' | 'precondition' }`). Other plugins can attach cross-cutting guards via `runtime.addGuard(lifecycle, transitions, guard)`.
+### Step 1: Declare a minimal state machine (`defineLifecycle`)
+
+Use `defineLifecycle()` to declare the business collection, states array, and transition rules. The framework runs static graph validation immediately when loading the definition (every state must be reachable from `initial`, `final: true` states cannot have outgoing edges, non-final states must have at least one outgoing edge, and identifiers must match `/^[A-Za-z][A-Za-z0-9_.:-]*$/`):
 
 ```ts
+// server/lifecycles/order.ts
 import {
   defineLifecycle,
-  describeLifecycle,
-  toMermaid,
+  type LifecycleRecord,
   type LifecycleTypes,
 } from '@nocobase/lifecycle';
 
-export interface OrderRecord {
+export interface OrderRecord extends LifecycleRecord {
   id: string;
-  status: 'pending' | 'paying' | 'paid' | 'cancelled' | 'shipped';
+  status: 'pending' | 'paid' | 'shipped' | 'cancelled';
   statusChangedAt: string;
   lifecycleVersion: number;
-  lifecycleDefinition: string | null;
-  paymentDueAt: string | null;
   amountCents: number;
-  paidAmountCents?: number;
   cancelReason?: string;
+  cancelledBy?: string;
 }
 
 export interface OrderLifecycleTypes extends LifecycleTypes {
   state: OrderRecord['status'];
   record: OrderRecord;
-  services: {
-    paymentGateway: {
-      createCharge(orderId: string, amountCents: number): Promise<{ chargeId: string }>;
-    };
-  };
-  parameters: {
-    paymentTimeoutMinutes: number;
-    autoCancelMinAmountCents: number;
-  };
 }
 
-export const orderPaymentV1 = defineLifecycle<OrderLifecycleTypes>({
-  name: 'order_payment_v1',
+export const orderLifecycleV1 = defineLifecycle<OrderLifecycleTypes>({
+  name: 'order_v1',
+  key: 'order',
+  version: 1,
   collection: 'orders',
   initial: 'pending',
   stateField: 'status',
   changedAtField: 'statusChangedAt',
   versionField: 'lifecycleVersion',
-  definitionField: 'lifecycleDefinition',
-  dueAtField: 'paymentDueAt',
-  parameters: {
-    paymentTimeoutMinutes: 30,
-    autoCancelMinAmountCents: 0,
-  },
-  states: {
-    pending: { label: 'Pending payment' },
-    paying: { label: 'Paying', onEnter: ['createPaymentCharge'] },
-    paid: { label: 'Paid' },
-    shipped: { label: 'Shipped', final: true },
-    cancelled: { label: 'Cancelled', final: true },
-  },
+  states: [
+    { name: 'pending', title: 'Pending payment' },
+    { name: 'paid', title: 'Paid' },
+    { name: 'shipped', title: 'Shipped', final: true },
+    { name: 'cancelled', title: 'Cancelled', final: true },
+  ],
   transitions: {
-    startPayment: {
+    pay: {
       from: 'pending',
-      to: 'paying',
+      to: 'paid',
       guard: ({ record }) =>
         record.amountCents > 0
           ? true
           : {
               code: 'ZERO_AMOUNT',
-              message: 'Order amount must be greater than zero',
+              message: 'Order amount must be greater than 0',
               kind: 'precondition',
             },
     },
-    confirmPayment: {
-      from: 'paying',
-      to: ['paid', 'cancelled'],
-      manual: false,
-      accept: { paidAmountCents: { type: 'number', required: true } },
-      route: ({ record, input }) =>
-        Number(input.paidAmountCents) >= record.amountCents ? 'paid' : 'cancelled',
-      set: ({ input }) => ({ paidAmountCents: Number(input.paidAmountCents) }),
-    },
-    ship: {
-      from: 'paid',
-      to: 'shipped',
-    },
+    ship: { from: 'paid', to: 'shipped' },
     cancel: {
-      from: ['pending', 'paying'],
+      from: ['pending', 'paid'],
       to: 'cancelled',
-      accept: { cancelReason: { type: 'string', maxLength: 200 } },
-      set: ({ input }) => ({
-        cancelReason: typeof input.cancelReason === 'string' ? input.cancelReason : undefined,
-      }),
+      accept: ['cancelReason'], // Field names allowed to be copied directly from input to the record
+      validate: (input) =>
+        typeof input.cancelReason === 'string' && input.cancelReason.length > 200
+          ? [{ field: 'cancelReason', message: 'Cancellation reason cannot exceed 200 characters' }]
+          : null,
+      set: ({ actor }) => ({ cancelledBy: actor.id }), // Server-derived fields written atomically
     },
   },
 });
-
-// Export description views or Mermaid source for UI diagrams and docs
-const mermaidSource = toMermaid(describeLifecycle(orderPaymentV1));
 ```
 
-### Transactional state and transition hooks
+- **Roles of `accept`, `validate`, and `set`**: `accept` lists only the string field names allowed to copy directly from `input`; input validation belongs in `validate(input)`; server-derived fields belong in `set()` (if a field name appears in both, `set` overrides `accept`). None of these three—nor initial values passed to `create`—may modify lifecycle-owned fields (`stateField`, `changedAtField`, `versionField`, `definitionField`, `dueAtField`, and so on).
+- To export a workflow diagram, call `toMermaid(describeLifecycle(orderLifecycleV1))`.
 
-State and transition hooks execute synchronously inside the transition transaction; throwing from any hook rolls back the transition. The exact execution order is:
+### Step 2: Connect the database and register the runtime
 
-1. `onLeaveState` (state-level hook, then lifecycle-level hook).
-2. `onEnterState` (state-level hook, then lifecycle-level hook; may register `afterEntry()` callbacks).
-3. `onTransition` (hook declared on the transition).
-4. Enqueue `onEnter` effect runs declared on the destination state.
-5. Run all `afterEntry()` callbacks registered in step 2.
+`@nocobase/lifecycle` does not ship database migration files. Your application must add `stateField`, `changedAtField`, and `versionField` (plus `definitionField` and `dueAtField` as needed) to the business table in migrations, and create the supporting tables:
 
-### Input validation, field ownership, and built-in rules
+- Two core tables exported in `LIFECYCLE_COLLECTIONS`: `lifecycleTransitions` (transition history) and `lifecycleEffectRuns` (async effect runs);
+- When using `runtime.create(..., { requestId })` for idempotent creation, also create `lifecycleCreationRequests` (customizable via `new LifecycleRuntime({ creationRequestsCollection })`).
 
-- `accept` declares allowed transition inputs and basic constraints; `validate` performs cross-field checks and rejects with `INVALID_INPUT` when returning `InputProblem[]`.
-- `set` computes record column updates written atomically with the transition.
-- **Owned-field protection**: `accept`, `set`, `create` initial values, and administrator `management.set` cannot write lifecycle-owned fields (`stateField`, `changedAtField`, `versionField`, `definitionField`, `dueAtField`, and management state/revision fields).
-
-## Storage and application integration
-
-### Required tables, indexes, and store adapters
-
-`@nocobase/lifecycle` is a pure library and **ships no database migrations**; the host application or owning plugin writes migrations for the business table columns and supporting tables (table names are exported in `LIFECYCLE_COLLECTIONS` and `LIFECYCLE_PARAMETER_COLLECTIONS`).
-
-| Table / collection | Required columns and indexes |
-| --- | --- |
-| Business table (e.g. `orders`) | `stateField` (default `status`), `changedAtField` (`datetimeTz`), `versionField` (integer, default `0`); optional `definitionField` (nullable string), `dueAtField` (nullable `datetimeTz`, composite index `(stateField, dueAtField)`), management JSON column and `<field>Revision` integer column |
-| `lifecycleTransitions` | Non-null `requestKey` (`requestId ?? '$v:' + version`); unique `(lifecycle, recordId, version)` (or `(lifecycle, recordId, version, journalRevision)` when `management` is enabled, plus `management` JSON and `journalRevision` default `0`); unique `(lifecycle, recordId, requestKey)` |
-| `lifecycleEffectRuns` | `status` (`queued`, `running`, `succeeded`, `failed`, `dead`, `cancelled`), `stayBound`, `continuation`, indexed `continuationDueAt`, and indexed `continuationAbandonedAt` |
-| `lifecycleCreationRequests` | Required when calling `runtime.create(..., { requestId })` for idempotent creation (customizable via `creationRequestsCollection`) |
-| Parameter tables (6 tables) | Required when using `StoredLifecycleParameters` (`LIFECYCLE_PARAMETER_COLLECTIONS`) |
-
-Bind to `@nocobase/db` via `createRepositoryLifecycleStore(database, { connection?, collections? })`, or use `MemoryLifecycleStore` in unit tests.
-
-### Runtime registration, service injection, and error mapping
-
-Assemble `LifecycleRuntime` inside a service provider or plugin and register your definitions:
+Assemble `LifecycleRuntime` inside a `ServiceProvider` and register it in the container:
 
 ```ts
+// server/providers/order-lifecycle.ts
+import type { Application } from '@nocobase/app-server/application';
+import { databaseManagerToken } from '@nocobase/db';
 import {
   LifecycleRuntime,
   createRepositoryLifecycleStore,
-  lifecycleErrorFields,
 } from '@nocobase/lifecycle';
+import { ServiceProvider, createServiceToken } from '@nocobase/service-provider';
+import { orderLifecycleV1 } from '../lifecycles/order.js';
 
-const store = createRepositoryLifecycleStore(database);
-const runtime = new LifecycleRuntime({ store, dispatcher });
+export const orderLifecycleRuntimeToken = createServiceToken<LifecycleRuntime>(
+  'app/order-lifecycle-runtime',
+);
 
-runtime.register(orderPaymentV1, {
-  // Always use a factory bound to the active transaction handle to prevent SQLite deadlocks
-  services: (txHandle) => ({
-    paymentGateway: createPaymentGateway(txHandle),
-  }),
-});
+export default class OrderLifecycleProvider extends ServiceProvider<Application> {
+  readonly name = 'app/order-lifecycle';
+
+  override boot(): void {
+    const database = this.app.container.resolve(databaseManagerToken);
+    const store = createRepositoryLifecycleStore(database);
+    const runtime = new LifecycleRuntime({ store });
+
+    runtime.register(orderLifecycleV1);
+    this.app.container.instance(orderLifecycleRuntimeToken, runtime);
+  }
+}
 ```
 
-Three integration details are essential:
+- **SQLite deadlock caveat**: if guards or transactional hooks query the database through `services`, always pass a factory function `services: (txHandle) => ({ ... })` when registering so queries reuse the active transaction connection. Re-entering through the outer `database` connection inside a SQLite transaction causes a deadlock.
 
-1. **SQLite deadlock trap**: always pass `services` as a **factory `(transactionHandle) => ...`** so database queries inside guards and transactional hooks reuse the active transaction handle. Querying the outer `database` instance inside a transaction deadlocks SQLite.
-2. **Error mapping**: call `lifecycleErrorFields(error)` in API error handlers. `GUARD_REJECTED` maps to `PERMISSION_DENIED` (`403`) by default, and maps to `FAILED_PRECONDITION` (`400`) only when every blocker has `kind: 'precondition'`.
-3. **Idempotent `requestId` rules**: caller `requestId` values must not start with `'$'` (reserved for internal version keys). Reusing a `requestId` with a different payload throws `REQUEST_REUSED` (`400`) in `fire()` and `create()`, and `CONFLICT` (`409`) in `management.manage()`.
+### Step 3: Create records and advance transitions in endpoints
 
-## Async effects and time-based triggers
-
-### Defining effects, leases, and EffectFailure
-
-Use `defineEffect()` for external API calls, payment charges, or slow work attached to a state's `onEnter`. Effects execute asynchronously after commit so state transitions stay fast:
+Call `runtime.create()` and `runtime.fire()` in business routes or services, and pair them with `lifecycleErrorFields(error)` to convert business rejections into standard `ApiError` responses (see [Routes](routes.md)):
 
 ```ts
-import { defineEffect, EffectFailure } from '@nocobase/lifecycle';
+import { ApiError } from '@nocobase/app-server/router';
+import {
+  LifecycleError,
+  lifecycleErrorFields,
+  type LifecycleRuntime,
+} from '@nocobase/lifecycle';
 
-const createPaymentCharge = defineEffect<OrderLifecycleTypes>({
+export async function createAndPayOrder(
+  runtime: LifecycleRuntime,
+  userId: string,
+  createKey: string,
+  payKey: string,
+) {
+  try {
+    // 1. Create the record in the initial state (pass requestId for idempotent creation)
+    const { record } = await runtime.create(
+      'order_v1',
+      { amountCents: 19_900 },
+      { actor: { id: userId }, requestId: createKey },
+    );
+
+    // 2. Advance the transition (manual: true rejects system-only transitions marked manual: false)
+    const moved = await runtime.fire('order_v1', record.id, 'pay', {
+      actor: { id: userId },
+      manual: true,
+      requestId: payKey,
+    });
+    return moved.record;
+  } catch (error) {
+    if (error instanceof LifecycleError) {
+      // Server-side bugs (such as invalid definitions or disallowed set writes) return undefined; rethrow for 500
+      const fields = lifecycleErrorFields(error);
+      if (fields) {
+        throw new ApiError({ ...fields, domain: 'orders' });
+      }
+    }
+    throw error;
+  }
+}
+```
+
+- **Error code mapping**: `GUARD_REJECTED` maps to `PERMISSION_DENIED` (`403`) by default; when every blocker has `kind: 'precondition'`, it maps to `FAILED_PRECONDITION` (`400`).
+- **Idempotent `requestId` rules**: values must not start with `'$'` (reserved for internal version keys). Replaying the same `requestId` with a different payload throws `REQUEST_REUSED` (`400`) in `create()` / `fire()`, and `CONFLICT` (`409`) in `management.manage()`.
+
+## Layering core capabilities on demand
+
+### Multi-target branching, cross-cutting guards, and transactional hooks
+
+- **Multi-target branching and system transitions**: when `to` is an array of target states (such as `to: ['paid', 'cancelled']`), provide `route({ record, input })` to select the destination dynamically. Transitions driven exclusively by server code or effect callbacks can set `manual: false` to block direct manual triggers. Other plugins can attach cross-cutting guards at runtime via `runtime.addGuard(lifecycle, transitions, guard)`.
+- **Transactional hook execution order**: use state or transition hooks when writing related tables in the same transaction (throwing from any hook rolls back the transition; never perform external network requests inside transactional hooks):
+  1. `onLeaveState` (state's own hook first, then lifecycle-level hook);
+  2. `onEnterState` (state's own hook first, then lifecycle-level hook; may register `afterEntry()`);
+  3. `onTransition` (hook on the current transition);
+  4. Persist async effect run records declared in the destination state's `onEnter`;
+  5. Run `afterEntry()` callbacks registered in step 2.
+
+### Async effects, timed triggers, and background scheduling
+
+For external payment gateways or emails, declare async effects with `defineEffect()` and bind them via top-level `onEnter` (or transition-level `effects`) in `defineLifecycle`. Declare timeout-based auto-advancement via the top-level `triggers` **object map**:
+
+```ts
+// server/lifecycles/order-payment.ts
+import {
+  EffectFailure,
+  defineEffect,
+  defineLifecycle,
+  type LifecycleRecord,
+  type LifecycleTypes,
+} from '@nocobase/lifecycle';
+
+export interface OrderPaymentRecord extends LifecycleRecord {
+  id: string;
+  status: 'pending' | 'paying' | 'paid' | 'shipped' | 'cancelled';
+  statusChangedAt: string;
+  lifecycleVersion: number;
+  amountCents: number;
+  paidAmountCents?: number;
+}
+
+export interface OrderPaymentTypes extends LifecycleTypes {
+  state: OrderPaymentRecord['status'];
+  record: OrderPaymentRecord;
+  services: {
+    paymentGateway: {
+      createCharge(orderId: string, amountCents: number): Promise<{ chargeId: string }>;
+    };
+  };
+  parameters: { paymentTimeoutMinutes: number };
+}
+
+export const createPaymentCharge = defineEffect<OrderPaymentTypes>({
   name: 'createPaymentCharge',
-  leaseMs: 300_000, // 5-minute default lease
-  retry: { attempts: 3, delayMs: 2_000, factor: 2 },
+  timeoutMs: 30_000, // Per-attempt timeout; concurrency leaseMs is configured in LifecycleRuntimeOptions (default 5 minutes)
+  retry: { attempts: 3, backoffMs: 2_000, factor: 2 },
   onSuccess: 'confirmPayment',
   onFailure: 'cancel',
   async run({ record, services }) {
     if (record.amountCents > 50_000_000) {
-      // EffectFailure defaults to retry: false, stopping retries and running onFailure
+      // EffectFailure defaults to retry: false, stopping retries immediately and falling into onFailure
       throw new EffectFailure('AMOUNT_LIMIT_EXCEEDED', 'Exceeds single payment limit');
     }
     const charge = await services.paymentGateway.createCharge(
@@ -210,77 +247,122 @@ const createPaymentCharge = defineEffect<OrderLifecycleTypes>({
     return { paidAmountCents: record.amountCents, chargeId: charge.chargeId };
   },
 });
-```
 
-- **Plain `Error` vs `EffectFailure`**: plain `Error` instances retry according to `retry`. `EffectFailure(code, message, { details?, retry? })` defaults to **`retry: false`** for deterministic business rejections that should go directly to `onFailure` (pass `{ retry: true }` explicitly when an `EffectFailure` is transient).
-- **Lease reclamation**: each attempt holds a `300,000` ms (5-minute) lease by default. If a worker crashes mid-execution, `reclaim()` reclaims expired leases on the next sweep and re-dispatches them.
-
-### Pending continuations and history pruning
-
-Once an external effect succeeds or fails definitively, the runtime fires its `onSuccess` or `onFailure` continuation transition. If committing that continuation fails due to transient lock contention or a database blip, the runtime stores a `PendingContinuation` rather than re-running the external side effect:
-
-- Periodic `reclaim()` retries pending continuations with exponential backoff (starting at 1 minute, factor 2, capped at 1 hour, max 10 attempts). After 10 attempts, `continuationAbandonedAt` is stamped; operators can still resume it manually via `runtime.continueRun(lifecycle, recordId, runId)`.
-- Use `runtime.cancelRun()` to cancel queued or running attempts, and `runtime.prune({ olderThan, statuses? })` to clean up old runs. `statuses` defaults to `['succeeded', 'cancelled']` and **never deletes runs that still hold a pending continuation**.
-
-Wire execution and sweeps into [Background jobs](jobs.md) with `createLifecycleJobs` from `@nocobase/lifecycle/jobs`:
-
-```ts
-import { createLifecycleJobs } from '@nocobase/lifecycle/jobs';
-import { jobExecutorsToken } from '@nocobase/app-server/jobs';
-
-const executors = container.resolve(jobExecutorsToken);
-const lifecycleJobs = createLifecycleJobs({
-  jobs: executors.getJobExecutor('orders-lifecycle'),
-  schedule: executors.getScheduleExecutor('orders-lifecycle'),
-  jobName: 'orders/lifecycle-effect',
-  sweepEveryMs: 60_000, // default 60 s sweep: reclaim -> runTriggers -> onSweep
-  onSweep: async () => {
-    const cutoff = new Date(Date.now() - 30 * 86_400_000);
-    await runtime.prune({ olderThan: cutoff });
+export const orderPaymentV1 = defineLifecycle<OrderPaymentTypes>({
+  name: 'order_payment_v1',
+  key: 'order_payment',
+  version: 1,
+  collection: 'orders',
+  initial: 'pending',
+  stateField: 'status',
+  changedAtField: 'statusChangedAt',
+  versionField: 'lifecycleVersion',
+  parameters: { paymentTimeoutMinutes: 30 },
+  states: [
+    { name: 'pending', title: 'Pending payment' },
+    { name: 'paying', title: 'Paying' },
+    { name: 'paid', title: 'Paid' },
+    { name: 'shipped', title: 'Shipped', final: true },
+    { name: 'cancelled', title: 'Cancelled', final: true },
+  ],
+  onEnter: {
+    paying: [createPaymentCharge],
+  },
+  transitions: {
+    startPayment: { from: 'pending', to: 'paying' },
+    confirmPayment: {
+      from: 'paying',
+      to: ['paid', 'cancelled'],
+      manual: false,
+      route: ({ record, input }) =>
+        Number(input.paidAmountCents) >= record.amountCents ? 'paid' : 'cancelled',
+      set: ({ input }) => ({ paidAmountCents: Number(input.paidAmountCents) }),
+    },
+    ship: { from: 'paid', to: 'shipped' },
+    cancel: { from: ['pending', 'paying'], to: 'cancelled' },
+  },
+  triggers: {
+    expireUnpaidOrder: {
+      when: 'pending',
+      after: (parameters) => parameters.paymentTimeoutMinutes * 60_000,
+      transition: 'cancel',
+    },
   },
 });
-
-const runtime = new LifecycleRuntime({ store, dispatcher: lifecycleJobs });
-// Call start() after registering definitions: registers job before setup and runs runtime.recover()
-await lifecycleJobs.start(runtime);
 ```
 
-Retry backoffs wait in-process via `setTimeout`; if the process restarts while waiting, persisted runs are recovered automatically by `recover()` and `reclaim()`.
-
-### Time-based triggers and dueAtField
-
-Automatic time-based transitions (such as expiring unpaid orders) are declared in `triggers` and processed periodically by `runtime.runTriggers()` (default `batchSize: 100`):
+Wire async effect dispatch and 60-second periodic sweeps (lease reclamation `reclaim` → timed triggers `runTriggers` → cleanup `onSweep`) into [Background jobs](jobs.md) using `createLifecycleJobs` from `@nocobase/lifecycle/jobs` inside a `ServiceProvider`:
 
 ```ts
-triggers: [
-  {
-    name: 'expireUnpaidOrder',
-    state: 'pending',
-    after: ({ parameters }) => parameters.paymentTimeoutMinutes * 60_000,
-    transition: 'cancel',
-    input: { cancelReason: 'Payment expired automatically' },
-  },
-],
+// server/providers/order-payment-lifecycle.ts
+import type { Application } from '@nocobase/app-server/application';
+import { jobExecutorServiceToken } from '@nocobase/app-server/jobs';
+import { databaseManagerToken } from '@nocobase/db';
+import {
+  LifecycleRuntime,
+  createRepositoryLifecycleStore,
+} from '@nocobase/lifecycle';
+import {
+  createLifecycleJobs,
+  type LifecycleJobs,
+} from '@nocobase/lifecycle/jobs';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { orderPaymentV1 } from '../lifecycles/order-payment.js';
+
+export default class OrderPaymentLifecycleProvider extends ServiceProvider<Application> {
+  readonly name = 'app/order-payment-lifecycle';
+  private runtime?: LifecycleRuntime;
+  private lifecycleJobs?: LifecycleJobs;
+
+  override boot(): void {
+    const database = this.app.container.resolve(databaseManagerToken);
+    const jobsService = this.app.container.resolve(jobExecutorServiceToken);
+    const store = createRepositoryLifecycleStore(database);
+
+    this.lifecycleJobs = createLifecycleJobs({
+      jobs: jobsService.getJobExecutor('@my-app/orders-lifecycle'),
+      schedule: jobsService.getScheduleExecutor('@my-app/orders-lifecycle'),
+      jobName: 'orders/lifecycle-effect',
+      sweepEveryMs: 60_000,
+      onSweep: async () => {
+        const cutoff = new Date(Date.now() - 30 * 86_400_000);
+        await this.runtime?.prune({ olderThan: cutoff });
+      },
+    });
+
+    this.runtime = new LifecycleRuntime({
+      store,
+      dispatcher: this.lifecycleJobs,
+    });
+    this.runtime.register(orderPaymentV1, {
+      services: (txHandle) => ({
+        paymentGateway: createPaymentGateway(txHandle),
+      }),
+    });
+  }
+
+  override async start(): Promise<void> {
+    if (this.runtime && this.lifecycleJobs) {
+      await this.lifecycleJobs.start(this.runtime);
+    }
+  }
+
+  override async shutdown(): Promise<void> {
+    await this.lifecycleJobs?.shutdown();
+  }
+}
 ```
 
-Trigger evaluation differs depending on parameter configuration:
+- **Plain `Error` vs `EffectFailure`**: plain exceptions retry with backoff per `retry`; `EffectFailure` defaults to `retry: false`, immediately ending retries and firing `onFailure` (pass `{ retry: true }` explicitly when retries are wanted).
+- **Pending continuation compensation**: if firing `onSuccess` or `onFailure` after an effect finishes fails due to lock contention, the engine persists a pending continuation and retries it automatically with backoff (up to 10 attempts by default; after the limit, operators can still resume manually via `runtime.continueRun()`). `runtime.prune()` defaults to pruning only `succeeded` and `cancelled` runs and never deletes records holding a pending continuation.
 
-- **Without `parameterConfiguration`**: `runTriggers()` reads synchronous overrides only (**ignoring async `parameterProvider`**) and computes due times from `changedAtField`.
-- **With `parameterConfiguration`**: `dueAtField` is mandatory. When a record enters a state, the runtime computes and writes `dueAtField` using the record's frozen parameter snapshot, allowing `runTriggers()` to query the `(stateField, dueAtField)` index directly.
+## Advanced: versioning, in-flight management, and multi-workflow coordination
 
-## Versioning and parameter snapshots
+### Multi-version definitions and parameter snapshots
 
-### Multiple versions and record binding
+When rules undergo an incompatible change, never mutate the existing definition in place. Add a new definition with the same `key` and an incremented `version` (for example `order_payment_v2`), sharing the same business table and `definitionField`. New records bind to the latest version while in-flight records continue to completion under their original version.
 
-When workflow rules change incompatibly (new states, altered guards, or new branches), keep existing definitions intact and register a new version (for example `order_payment_v2`) sharing the same collection and `definitionField`:
-
-- Newly created records bind to the latest definition name in `definitionField`.
-- In-flight records keep running under their bound version until they reach a final state.
-- APIs and UI pages call `lifecycleDescriptionView()` or `lifecycleDescriptionViewAsync()` to inspect the exact version bound to each record.
-
-### Parameter storage and idempotent creation
-
-When operators need to tune deadlines, thresholds, or reviewer groups **without altering already running records**, declare `parameterConfiguration` (along with `dueAtField` when `triggers` are present) and attach `StoredLifecycleParameters`:
+When operators need to tune parameters dynamically **without affecting already in-flight records**, declare `parameterConfiguration` on the definition (when `triggers` are also present, **`dueAtField` must be declared**, otherwise loading throws `INVALID_DEFINITION`, and scanning uses the `(stateField, dueAtField)` index; without `parameterConfiguration`, `runTriggers()` reads only synchronous parameters and calculates due times from `changedAtField`). After creating the 6 parameter tables from `LIFECYCLE_PARAMETER_COLLECTIONS` in migrations, register with `StoredLifecycleParameters`:
 
 ```ts
 import { StoredLifecycleParameters } from '@nocobase/lifecycle';
@@ -292,59 +374,31 @@ runtime.register(orderPaymentV2, {
     scope: (context) => String(context.record?.tenantId ?? 'default'),
   },
 });
-
-// Idempotent creation via requestId returns the same record on network retry
-const created = await runtime.create(
-  'order_payment_v2',
-  { amountCents: 19_900 },
-  { actor: { id: userId }, requestId: idempotencyKey },
-);
 ```
 
-Each record freezes a parameter snapshot at creation time, and `lifecycleCreationRequests` prevents duplicate inserts when a client retries with the same `requestId`.
+### Administrator in-flight management and realtime frontend integration
 
-## Administrator management and realtime updates
+- **In-flight management (`management`)**: declaring a `management` policy exposes permission-gated `suspend` / `resume` (calling `tx.fire()` inside `onResume` is forbidden) and `reset` / `restartAt` (paired with `onReenter` for cleanup and re-initialization). `runtime.history()` automatically filters out administrator `$manage` records; read management details and history via `await runtime.managementDetails(key, recordId, actor, authorize)`.
+- **No-op update event caveat**: when acquiring a row lock inside a transaction, the engine runs a no-op `UPDATE` that modifies no business fields, which triggers the `updated` callback of [Data change events](../database/events.md). Business listeners should check whether meaningful fields actually changed before executing downstream logic.
+- **Realtime refresh and frontend integration**: bridge `runtime.onChange(filter, listener)` to a [Realtime](realtime.md) topic to refresh the frontend immediately. On the frontend, consume standard endpoints via `@nocobase/lifecycle/react` (`createLifecycleClient`, `useLifecycle`, `createLifecycleHook`), and reuse the default template's `#components/lifecycle-diagram` component for rendering state diagrams.
 
-### Policy declaration, suspend/resume, and reset/reentry
+### Pro multi-workflow coordination
 
-To allow authorized administrators to intervene on stuck records, declare a `management` policy supporting four commands:
+When a parent record in a waiting state needs to spawn multiple child workflows (for example, an order entering `fulfilling` dispatches warehouse picking and fraud review child records concurrently) and advance automatically once child outcomes satisfy a rule, use the Pro plugin `@nocobase/app-plugin-lifecycle-coordination` (preinstalled but disabled by default in Professional and Enterprise templates; register it explicitly in `server/plugins.ts` before use):
 
-- `suspend` / `resume`: pause and resume an in-flight record. When `onResume` is defined, calling `tx.fire()` inside `onResume` is forbidden, and throwing rolls back the resume.
-- `reset` / `restartAt`: reset a record back to its initial state or a target intermediate state, invoking `onReenter` to clean up or re-initialize side state.
+- **Waiting state and child binding**: declare the parent waiting state via `LifecycleCoordinator.waitingState(resolveCoordinator, stateName, key, planner)`. Child tables must reserve a JSON column named `coordination`.
+- **Protecting conclusion transitions**: parent conclusion transitions must declare `manual: false`, and call `coordinator.protect(parentLifecycle, [...])` after registration to prevent external callers from bypassing the coordinator.
+- **Aggregation and remaining branches**: supports a `required` success threshold or custom strategies registered via `coordinator.registerStrategy(...)`. Child terminal states call `coordinator.complete()`, and unfinished sibling branches follow `remaining: 'retain' | 'cancel'`.
+- **Reentry and recovery**: when the parent exposes `reset` / `restartAt`, you must wire `waitingState.onReenter` into `management.onReenter`. Call `coordinator.recover()` on application startup and inside `createLifecycleJobs`'s `onSweep`, and wrap business transactions touching the coordination ledger with `coordinator.transaction()` to retry concurrency conflicts automatically.
 
-Keep two implementation behaviors in mind:
+## Unit testing
 
-1. **`runtime.history()` filters out `$manage` entries**: standard timelines show business transitions only; read management audit entries from `runtime.managementDetails(lifecycle, recordId).history`.
-2. **Row-lock no-op updates fire repository mutation hooks**: `lockInstance` executes a no-op `UPDATE` to lock the record row inside a transaction, which emits `@nocobase/db`'s `onRepositoryMutation` `updated` event (see [Events and lifecycle hooks](../database/events.md)). Diff meaningful fields in repository listeners before reacting.
-
-### Change events and client hooks
-
-`LifecycleRuntime` emits best-effort, process-local events through `runtime.on('completed' | 'entered' | 'announce', listener)` and `runtime.onChange(filter, listener)`. Bridge `runtime.onChange()` to a [Realtime](realtime.md) topic so open browser pages refresh immediately instead of relying solely on polling.
-
-For frontend integration via `@nocobase/lifecycle/react`:
-
-- Expose standard routes from your plugin: `GET <basePath>/<lifecycle>/lifecycle`, `GET .../:id`, `POST .../:id/fire`, and `POST .../:id/effectRuns/:runId/{retry,continue,cancel}`.
-- Consume them with `createLifecycleClient`, `useLifecycle` (default polling `refreshMs: 4_000` ms, which can be relaxed when paired with realtime push), and `createLifecycleHook`.
-- Render interactive state diagrams using the default template's `#components/lifecycle-diagram` component (`presentation="process"` and `configuration` modes; see [Lifecycles](../../../manual/foundation/lifecycles.md) for the end-user guide).
-
-## Pro multi-workflow coordination
-
-When a parent state needs to spawn multiple child lifecycles (for example, an order entering `fulfilling` starts both warehouse picking and fraud review child workflows) and settle automatically once child outcomes satisfy a rule, use the Pro plugin **`@nocobase/app-plugin-lifecycle-coordination`** (`edition: "pro"`, `pluginPolicy: "preinstall-only"`).
-
-This server-only plugin ships the `lifecycleCoordinations` table migration and exports `LifecycleCoordinator`, `CoordinationConflict`, `COORDINATION_COLLECTION`, and `createRepositoryCoordinationStorage`:
-
-- **Waiting states and child binding**: define parent waiting states with `LifecycleCoordinator.waitingState(resolveCoordinator, stateName, key, planner)`, naming exact child definition versions. Child tables must include a JSON `coordination` column; nesting is capped at depth `16`.
-- **Protected conclusion transitions**: parent conclusion transitions must declare `manual: false` and be protected immediately after registration with `coordinator.protect(parentLifecycle, ['allFulfilled', 'fulfillmentFailed'])`. Internally an `AsyncLocalStorage` single-use permit ensures only the coordinator can fire them.
-- **Aggregation and remaining branches**: configure a `required` completion threshold or register versioned strategies with `coordinator.registerStrategy({ name, version, ... })`. Child terminal hooks call `coordinator.complete()`, settling the parent after commit. Unfinished sibling branches follow `remaining: 'retain' | 'cancel'` (failed cancellations back off from `1s` to `5m`).
-- **Reentry, recovery, and deadlock retries**: if the parent enables `management.reset` or `management.restartAt`, you **must** wire `waitingState.onReenter` into `management.onReenter` or `protect()` throws at startup. Host applications must call `coordinator.recover()` on startup and inside `onSweep`, and wrap coordination writes in `coordinator.transaction()`, which retries optimistic conflicts and database deadlocks up to `5` times.
-
-## Verification and testing
-
-`@nocobase/lifecycle/testing` provides an in-memory store, fake clock, and in-process dispatcher so guards, effect retries, backoff timing, and trigger deadlines can be tested synchronously without a database or job worker:
+`@nocobase/lifecycle/testing` includes an in-memory store, virtual clock, and in-process synchronous dispatcher, letting you test `orderPaymentV1`'s effect retry backoff and timeout auto-cancellation without a real database or background queue:
 
 ```ts
-import { describe, expect, it } from 'vitest';
 import { createLifecycleTestKit } from '@nocobase/lifecycle/testing';
+import { describe, expect, it } from 'vitest';
+import { orderPaymentV1 } from '../server/lifecycles/order-payment.js';
 
 describe('order payment lifecycle', () => {
   it('retries failed payment charge and expires unpaid orders', async () => {
@@ -358,19 +412,17 @@ describe('order payment lifecycle', () => {
       parameters: { paymentTimeoutMinutes: 15 },
     });
 
-    // Use start() to run full creation checks and bind the definition version
     const order = await kit.start({ amountCents: 12_000 }, { actor: 'customer-1' });
 
-    // Simulate one transient payment error and verify backoff retry
+    // Simulate one failed external payment attempt and verify backoff retry
     kit.failEffect('createPaymentCharge', { times: 1 });
     await kit.fire(order, 'startPayment', {}, { actor: 'customer-1' });
 
-    // Advance fake clock and execute due retries
     kit.advance({ seconds: 5 });
     expect(await kit.runDue()).toBe(1);
     expect(kit.get(order).status).toBe('paid');
 
-    // Verify timeout trigger
+    // Verify automatic timeout cancellation
     const unpaid = await kit.start({ amountCents: 8_000 }, { actor: 'customer-2' });
     kit.advance({ minutes: 16 });
     expect(await kit.runTriggers()).toBe(1);
@@ -378,3 +430,12 @@ describe('order payment lifecycle', () => {
   });
 });
 ```
+
+## Related documentation
+
+- [Background jobs](jobs.md): `jobExecutorServiceToken`, `JobExecutor`, and `ScheduleExecutor` usage
+- [Realtime](realtime.md): bridging `runtime.onChange()` to live frontend subscriptions
+- [Routes](routes.md): standard `ApiError` error responses and idempotent write endpoint conventions
+- [Transactions](../database/transactions.md) and [Data change events](../database/events.md): database transaction boundaries and repository mutation listener caveats
+- [Record lifecycles](../../../manual/foundation/lifecycles.md) and [Overview](../../../manual/foundation/approvals/overview.md): viewing workflows in the admin UI and choosing between lifecycles and the approvals plugin
+- [Testing](../testing.md): structuring isolated application test environments

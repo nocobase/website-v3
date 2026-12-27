@@ -1,96 +1,57 @@
 ---
 title: Routes
-metaDescription: "Build Web routes, custom APIs, and Repository data routes in NocoBase 3 with apiValidator, executeIdempotentMutation, ApiError, global API limits, safe plugin route overrides, and OpenAPI 3.1 / CLI checks."
+metaDescription: "Build custom business APIs, Repository data endpoints, and Web routes in NocoBase 3: request validation, idempotent writes with executeIdempotentMutation, ApiError, global request limits, safely overriding plugin routes, and OpenAPI 3.1 / CLI contract checks."
 ---
 
-NocoBase 3 builds server HTTP routing on Hono, funneling browser-facing Web routes, custom JSON APIs, and declarative Repository data routes through one mounting pipeline with request IDs, unified error mapping, request limits, duplicate detection, and OpenAPI 3.1 verification. For full AIP-193 error codes and wire formats, see [HTTP API reference](../../reference/http-api.md).
+NocoBase 3 structures server HTTP routing on Hono, channeling custom business APIs, declarative Repository data endpoints, and browser-facing Web routes through one unified mounting pipeline that automatically provides request IDs, error conversion, rate limiting, timeouts, body-size protection, startup collision checks, and static OpenAPI 3.1 verification.
 
-## Route types and mounting pipeline
+> [!TIP]
+> For the complete HTTP protocol specification and error code dictionary, see [HTTP API specification](../../reference/http-api.md). For the underlying `/api` route deduplication and in-place override pipeline, see [Plugin assembly](../../framework/plugin-assembly.md). Frontend pages and navigation belong to client routes; see [Pages and menus](../client/pages-and-menus.md).
 
-### Web routes, custom APIs, and Repository endpoints
+## Route types and mounting conventions
 
-| Route helper (`@nocobase/app-server/router`) | Mount point | Best suited for |
+### Three route factories
+
+| Route factory (`@nocobase/app-server/router`) | Mount point | Best suited for |
 | --- | --- | --- |
-| `defineRootRoutes(factory)` | Root router `/` (after `/api`, before SPA fallback) | HTML pages, redirects, app manifests (e.g. `/manifest.webmanifest`), downloads |
-| `defineApiRoutes(factory)` | Unified `/api` sub-router | Custom JSON APIs, streaming responses, multi-table orchestration, idempotent mutations |
-| `defineRepositoryApiRoutes(options)` | `/api/{name}/{action}` (`POST`) | Standard Collection queries, aggregates, NDJSON streaming, and single-row mutations |
+| `defineApiRoutes(factory)` | Unified `/api` sub-router | Custom business JSON APIs, streaming responses, cross-table orchestration, and idempotent writes |
+| `defineRepositoryApiRoutes(options)` | `/api/{name}/{action}` (`POST`) | Standard Collection queries, aggregations, streaming reads, and single-row mutations |
+| `defineRootRoutes(factory)` | Root router `/` (after `/api`, before SPA fallback) | HTML pages, redirects, app manifests (such as `/manifest.webmanifest`), and download links |
 
-Browser pages and sidebar navigation are client routes; see [Pages and menus](../client/pages-and-menus.md).
+### Mounting entry, base path, and reserved prefixes
 
-### Default template assembly, base path, and reserved prefixes
-
-In the default template, `server/routes/index.ts` exports the application's route array and already includes `/manifest.webmanifest` (for mobile home-screen installation and Web Push). Keep it when adding custom routes:
+In the default template, `server/routes/index.ts` already defines `manifest` (`/manifest.webmanifest`) inline for mobile home-screen installation and Web Push. After adding a new route module, append it to the same exported array:
 
 ```ts
+// server/routes/index.ts
 import type { Application } from '@nocobase/app-server/application';
 import type { AppRouteContribution } from '@nocobase/app-server/router';
-import { orderRoutes } from './orders.js';
-import { manifest } from './manifest.js';
+import { orderApiRoutes } from './orders.js';
 
+// Keep the default template's inline manifest route definition
 const routes: readonly AppRouteContribution<Application>[] = [
   manifest,
-  orderRoutes,
+  orderApiRoutes,
 ];
 
 export default routes;
 ```
 
-Inside the `/api` sub-router, built-in stages run in a fixed order:
+The framework automatically attaches `requestIdMiddleware()`, `noSniffMiddleware()`, extension middlewares registered via `app.addApiMiddleware()`, global request protection (rate limit -> timeout -> body limit), plus a fallback `404 ROUTE_NOT_FOUND` and unified error handling (`toApiError`) to the `/api` router. Keep two boundaries in mind when writing paths:
 
-1. `requestIdMiddleware()` (reads/generates `x-request-id` and sets `c.get('requestId')`) and `noSniffMiddleware()` (`X-Content-Type-Options: nosniff`);
-2. Custom API middlewares registered via `app.addApiMiddleware(...)`;
-3. Global API limits in order: **`rateLimit` → `timeout` → `bodyLimit`**;
-4. All `defineApiRoutes()` / `defineRepositoryApiRoutes()` routes plus `/api/swagger*`, `/api/cli/manifest`, and `/api/cli/llms.txt`;
-5. Startup duplicate-route validation (`assertNoDuplicateApiRoutes`) and plugin route overrides (`planApiRouteOverrides`);
-6. `/api` fallback `404 ROUTE_NOT_FOUND` and unified error conversion (`toApiError`).
-
-- **Base path (`APP_BASE_PATH`)**: Always declare route paths without the deployment prefix (such as `/orders` or `/manifest.webmanifest`). When served through the mounted runtime adapter, incoming prefixes are stripped and relative `Location` headers on `301`/`302`/`303`/`307`/`308` redirects are prefixed automatically. Note that calling `app.fetch()` directly in unit tests bypasses the base-path adapter.
-- **Reserved `/api` prefixes**: `/api/auth`, `/api/healthz`, `/api/swagger`, and `/api/cli` are reserved by the framework; do not claim them in custom routes or Repository exposure names.
-
-## Writing Web routes
-
-### Returning HTML and redirects
-
-Use `defineRootRoutes` with `hono/html` so interpolated values are escaped automatically:
-
-```ts
-import type { Application } from '@nocobase/app-server/application';
-import { defineRootRoutes } from '@nocobase/app-server/router';
-import { Hono } from 'hono';
-import { html } from 'hono/html';
-
-export const publicWebRoutes = defineRootRoutes<Application>(() => {
-  const router = new Hono();
-
-  router.get('/status-card', (c) => {
-    const title = c.req.query('title') ?? 'Order Service';
-    return c.html(html`<!doctype html>
-      <html>
-        <body>
-          <h1>${title}</h1>
-        </body>
-      </html>`);
-  });
-
-  router.get('/legacy-orders', (c) => c.redirect('/orders', 302));
-
-  return router;
-});
-```
-
-### Protected file streams and downloads
-
-Authenticate and authorize private downloads on the server before streaming bytes, and return `Cache-Control: private, no-store`, `X-Content-Type-Options: nosniff`, and a safe `Content-Disposition`. Never build server filesystem paths from request parameters; for application attachments, prefer [File storage](file-storage.md).
+- **Always write relative paths without `APP_BASE_PATH`**: Write `/orders` or `/manifest.webmanifest`. In production, the mounted runtime adapter automatically strips incoming prefixes and rewrites relative `Location` headers on `301`, `302`, `303`, `307`, and `308` redirects. Note that calling `app.fetch()` directly in unit tests does not pass through the base-path adapter.
+- **Do not claim reserved `/api` prefixes**: `/api/auth`, `/api/healthz`, `/api/swagger`, and `/api/cli` are reserved by the framework; neither custom routes nor Repository exposure names (`name`) may use them.
 
 ## Writing custom APIs
 
-### Request validation and standard responses
+### Request validation, authorization guards, and standard responses
 
-Mount middleware in a consistent order on protected routes: **authentication → authorization guard → `describeRoute()` → `apiValidator()` → handler**.
+For protected custom APIs, compose middleware in a fixed order: **authentication -> business authorization guard -> `describeRoute()` -> `apiValidator()` -> handler**.
 
-`apiValidator(target, schema, options?)` supports six targets (`param`, `query`, `json`, `header`, `form`, `cookie`, with optional `{ media }`), returns `400 INVALID_ARGUMENT` with structured `fieldViolations` on invalid input, and adds `400` responses to OpenAPI automatically (omitting `accept`, `authorization`, and `content-type` from documented header parameters).
+`apiValidator(target, schema, options?)` supports six targets: `param`, `query`, `json`, `header`, `form`, and `cookie` (with optional `{ media }` to specify the media type). Validation failures automatically return `400 INVALID_ARGUMENT` with `fieldViolations`, and `400` responses are added to the OpenAPI document automatically (the documentation layer automatically omits the three standard headers `accept`, `authorization`, and `content-type`).
 
 ```ts
+// server/routes/orders.ts
 import type { Application } from '@nocobase/app-server/application';
 import {
   authenticationToken,
@@ -114,7 +75,6 @@ import {
 import { databaseManagerToken } from '@nocobase/db';
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { ORDERS_VIEW } from '../../shared/access.js';
 
 const OrderSchema = z
   .object({
@@ -130,10 +90,11 @@ const ListOrdersQuerySchema = z.object({
   pageSize: z.coerce.number().int().min(1).max(100).default(20),
 });
 
+// ORDERS_VIEW is a resource action constant declared in your application's authorization module; see Authorization
 export const orderApiRoutes = defineApiRoutes<Application>((app) => {
   const auth = app.container.resolve(authenticationToken);
   const authz = app.container.resolve(authorizationToken);
-  const database = app.container.resolve(databaseManagerToken);
+  const db = app.container.resolve(databaseManagerToken);
   const router = new Hono<AuthEnv & AuthorizationEnv>();
 
   router.get(
@@ -155,7 +116,7 @@ export const orderApiRoutes = defineApiRoutes<Application>((app) => {
     async (c) => {
       const { status, page, pageSize } = c.req.valid('query');
       const policy = await c.var.authz.policy(ORDERS_VIEW);
-      const repo = database.repository('orders').withPolicy(policy);
+      const repo = db.repository('orders').withPolicy(policy);
       const filter = status ? { status } : undefined;
       const [items, total] = await Promise.all([
         repo.findMany({ filter, limit: pageSize, offset: (page - 1) * pageSize }),
@@ -165,6 +126,7 @@ export const orderApiRoutes = defineApiRoutes<Application>((app) => {
     },
   );
 
+  // Detail endpoints use dataResponse(OrderSchema) and apiValidator('param', ...); throw ApiError when missing
   router.get(
     '/orders/:id',
     auth.required({ scopedKeys: true }),
@@ -175,19 +137,13 @@ export const orderApiRoutes = defineApiRoutes<Application>((app) => {
       summary: 'Get an order',
       security: credentialRouteSecurity,
       ...cliRoute({ action: 'orders/view' }),
-      responses: {
-        200: dataResponse(OrderSchema),
-        ...apiErrorResponses,
-      },
+      responses: { 200: dataResponse(OrderSchema), ...apiErrorResponses },
     }),
     apiValidator('param', z.object({ id: z.string().min(1) })),
     async (c) => {
       const { id } = c.req.valid('param');
       const policy = await c.var.authz.policy(ORDERS_VIEW);
-      const order = await database
-        .repository('orders')
-        .withPolicy(policy)
-        .findOne({ filter: { id } });
+      const order = await db.repository('orders').withPolicy(policy).findOne({ filter: { id } });
       if (!order) {
         throw new ApiError({
           status: 'NOT_FOUND',
@@ -204,12 +160,12 @@ export const orderApiRoutes = defineApiRoutes<Application>((app) => {
 });
 ```
 
-- Plain `z.object(...)` schemas emit open objects in OpenAPI; use `z.strictObject(...)` when you want `additionalProperties: false`, and attach `.meta({ ref: 'Order' })` to hoist shared schemas into `components.schemas`.
-- Use `dataResponse()`, `listResponse()`, `emptyResponse()`, and `apiErrorResponses` / `apiErrorResponse(status, description)` for consistent envelopes.
+- Plain `z.object(...)` schemas allow extra properties in OpenAPI by default; use `z.strictObject(...)` when you need `additionalProperties: false`. Hoist reusable schemas into `components.schemas` with `.meta({ ref: 'Order' })`.
+- Use `dataResponse()`, `listResponse()`, and `emptyResponse()` for detail, list, and empty responses respectively, and reuse `apiErrorResponses` or `apiErrorResponse(status, description)` for error responses. Move complex business logic into business services; see [Services and container](services-and-container.md).
 
 ### Idempotent writes with executeIdempotentMutation
 
-For write endpoints that must not execute twice on network retry, wrap the mutation in `executeIdempotentMutation()`, storing receipts in `mutationReceipts` within the same database transaction:
+For write endpoints such as creation, approval, or billing that must not execute twice on network retry, use `executeIdempotentMutation()` backed by the `mutationReceipts` table on the same database connection to guarantee single-transaction idempotency:
 
 ```ts
 import {
@@ -228,7 +184,7 @@ if (!idempotencyKey) {
 }
 
 const { data, replayed } = await executeIdempotentMutation({
-  connection: database.connection('main'),
+  connection: db.connection('main'),
   key: idempotencyKey,
   principal: `${app.appName}:${user.id}`,
   operation: 'orders:create',
@@ -238,7 +194,7 @@ const { data, replayed } = await executeIdempotentMutation({
   },
   authorizeReplay: async (result) => {
     const viewPolicy = await c.var.authz.policy(ORDERS_VIEW);
-    const visible = await database
+    const visible = await db
       .repository('orders')
       .withPolicy(viewPolicy)
       .exists({ filter: { id: result.id } });
@@ -252,10 +208,12 @@ const { data, replayed } = await executeIdempotentMutation({
     }
   },
   execute: async (tx) => {
+    // An on: 'create' policy defaults to read: false; combine an authorized read policy so createOne() can read back the created row
     const createPolicy = await c.var.authz.policy(ORDERS_CREATE);
+    const viewPolicy = await c.var.authz.policy(ORDERS_VIEW);
     return tx
       .repository('orders')
-      .withPolicy(createPolicy)
+      .withPolicy({ ...createPolicy, read: viewPolicy.read })
       .createOne({ values: { ...body, ownerId: user.id } });
   },
 });
@@ -264,23 +222,22 @@ c.header('Idempotency-Replayed', replayed ? 'true' : 'false');
 return c.json({ data }, replayed ? 200 : 201);
 ```
 
-Key runtime behavior:
+Key runtime details:
 
-- **Validation order and key rules**: `authorize()` runs before key validation. Keys follow `<13-digit ms timestamp>.<UUID v4>`: malformed keys fail with `400 INVALID_OPERATION_KEY`, keys older than 24 hours with `400 OPERATION_EXPIRED`, keys > 60 seconds ahead of server clock with `400 OPERATION_CLOCK_SKEW`, and matching keys with a different input digest with `409 OPERATION_CONFLICT`.
-- **JSON roundtrip on first run**: The return value of `execute()` passes through `JSON.parse(JSON.stringify(data))` even on the first call (converting `Date` instances to ISO strings) so initial and replayed responses match.
-- **Receipt pruning**: The default template's `SubmissionProvider` binds `repositoryIdempotencyToken` and schedules hourly `pruneMutationReceipts()` cleanup.
+- **Validation order and key format**: `authorize()` runs first, followed by validating the operation key format `<13-digit ms timestamp>.<UUID v4>`. Malformed keys return `400 INVALID_OPERATION_KEY`, keys older than 24 hours return `400 OPERATION_EXPIRED`, keys more than 60 seconds ahead of the server clock return `400 OPERATION_CLOCK_SKEW`, and reusing a key with a different input digest returns `409 OPERATION_CONFLICT`.
+- **JSON roundtrip on first execution**: The return value of `execute()` goes through `JSON.parse(JSON.stringify(data))` on the initial run as well (converting `Date` values to ISO strings) so initial and replayed responses match.
+- **Automatic cleanup**: The default template's `SubmissionProvider` registers `repositoryIdempotencyToken` and automatically calls `pruneMutationReceipts()` every hour to purge expired receipts.
 
 ## Exposing Repository data endpoints
 
-### Collection configuration, policy binding, and all nine actions
+### Collection configuration, policy binding, and nine actions
 
-For standard single-Collection operations, `defineRepositoryApiRoutes()` mounts `POST /api/{name}/{action}` for any subset of nine actions: `findMany`, `findOne`, `count`, `exists`, `aggregate`, `groupBy`, `createOne`, `updateOne`, and `deleteOne`.
+When an endpoint primarily exposes standard single-Collection data operations, use `defineRepositoryApiRoutes()` to quickly mount `POST /api/{name}/{action}`. Nine actions are supported: `findMany`, `findOne`, `count`, `exists`, `aggregate`, `groupBy`, `createOne`, `updateOne`, and `deleteOne`:
 
 ```ts
-import type { Application } from '@nocobase/app-server/application';
 import { defineRepositoryApiRoutes } from '@nocobase/app-server/router';
 
-export const catalogRepoRoutes = defineRepositoryApiRoutes<Application>({
+export const catalogRepoRoutes = defineRepositoryApiRoutes({
   repositories: [
     {
       name: 'products',
@@ -305,30 +262,63 @@ export const catalogRepoRoutes = defineRepositoryApiRoutes<Application>({
 });
 ```
 
-- **Dynamic policies and authorization**: Besides a static `policy`, you can pass `principal(context)` + `policy: (principal) => RepositoryPolicy` (an unresolved principal returns `403 PRINCIPAL_REQUIRED`), or mount authentication plus `authz.database.authorizeRepository()` (see [Authorization](authorization.md#authorizing-repository-endpoints)). Policies must not use `ref()`.
-- **Built-in guards**: Repository routes require `Content-Type: application/json` (`415 UNSUPPORTED_MEDIA_TYPE`), enforce a built-in **1 MiB** body limit (`413 BODY_TOO_LARGE`), reject `idempotencyKey` inside the JSON body (use the `Idempotency-Key` header), and validate `computedFields` against Collection columns.
+- **Dynamic policies and business authorization**: In addition to a static `policy`, you can supply `principal(context)` plus `policy: (principal) => RepositoryPolicy` (an empty `principal` returns `403 PRINCIPAL_REQUIRED`), or mount `authz.database.authorizeRepository()` after authentication middleware to inject role policies dynamically (see [Authorization](authorization.md#authorizing-repository-endpoints)). Policies must not use `ref()`.
+- **Security and size constraints**: Every Repository endpoint requires `Content-Type: application/json` (otherwise `415 UNSUPPORTED_MEDIA_TYPE`), enforces a built-in **1 MiB** request body limit (`413 BODY_TOO_LARGE`), rejects `idempotencyKey` in the JSON body (use the `Idempotency-Key` header instead), and validates `computedFields` against Collection columns.
 
 ### Streaming reads, response differences, and idempotency receipts
 
-- **Default page limit**: `findMany` defaults `maxLimit` to **`100`**, and omitting `limit` in the request defaults to `maxLimit`.
-- **NDJSON streaming**: Sending `Accept: application/x-ndjson` to `POST /api/{name}/findMany` streams records line by line as `{"type":"record","data":...}`, ending with `{"type":"end"}` or `{"type":"error","error":...}`.
-- **`findOne` HTTP vs. client return value**: When no record matches, the HTTP response is `200` with `{ "data": null }`; `@nocobase/api-client`'s `api.repository('products').findOne(...)` unwraps `null` to `undefined`.
-- **Mutation receipts**: With `repositoryIdempotencyToken` active, write endpoints always return `Idempotency-Replayed: true | false` and re-check policy digest and read visibility on replay (`403 REPLAY_FORBIDDEN`). Under a scoped `read` policy, `deleteOne` returns `{ "data": { "deleted": true } }`.
+- **Default page limit**: `findMany` defaults `maxLimit` to **`100`**; when a request omits `limit`, it defaults to `maxLimit`.
+- **NDJSON streaming reads**: Sending `Accept: application/x-ndjson` to `POST /api/{name}/findMany` switches to a streaming NDJSON response, outputting `{"type":"record","data":...}` line by line and terminating with `{"type":"end"}` or `{"type":"error","error":...}`.
+- **`findOne` HTTP vs. client return value**: When no record matches, the HTTP endpoint returns `200` with `{ "data": null }`; when called via `@nocobase/api-client` (`api.repository('products').findOne(...)`), the client automatically maps `null` to `undefined`.
+- **Write operation receipts**: With `repositoryIdempotencyToken` enabled, write responses always include the `Idempotency-Replayed: true | false` header, and replays verify both the policy digest and current read permission (`403 REPLAY_FORBIDDEN` if no longer permitted). When `deleteOne` runs under a non-table-wide `read` policy, it returns `{ "data": { "deleted": true } }`.
 
-## Error handling, global limits, and route overrides
+## Writing Web routes
 
-### ApiError and unified error conversion
+Register browser-facing HTML fragments, redirects, or protected file downloads on the root router `/` with `defineRootRoutes`:
 
-Throw `ApiError` with `status`, `reason`, `domain`, and `message` (plus optional `httpStatus`, `localizedMessage`, `fieldViolations`, and `metadata`). The `/api` error handler formats responses with `requestId`:
+```ts
+import type { Application } from '@nocobase/app-server/application';
+import { defineRootRoutes } from '@nocobase/app-server/router';
+import { Hono } from 'hono';
+import { html } from 'hono/html';
 
-- `recognizeApiError()` automatically handles `ApiError`, Hono `HTTPException`, non-internal `@nocobase/db` `RepositoryError` (preserving `fieldViolations` and `metadata`), and 4xx errors carrying a numeric `status` (such as `AuthorizationDeniedError`).
-- Unrecognized errors become opaque `500 INTERNAL_ERROR` responses without leaking internal stack traces.
+export const publicWebRoutes = defineRootRoutes<Application>(() => {
+  const router = new Hono();
+
+  router.get('/status-card', (c) => {
+    const title = c.req.query('title') ?? 'Order Service';
+    // Use hono/html to escape interpolated values automatically and prevent XSS
+    return c.html(html`<!doctype html>
+      <html>
+        <body>
+          <h1>${title}</h1>
+        </body>
+      </html>`);
+  });
+
+  router.get('/legacy-orders', (c) => c.redirect('/orders', 302));
+
+  return router;
+});
+```
+
+When serving private file downloads, always authenticate and authorize on the server first and set `Cache-Control: private, no-store`, `X-Content-Type-Options: nosniff`, and a safe `Content-Disposition`. Never concatenate client-supplied paths onto server filesystem paths; for attachment workflows, reuse [File storage](file-storage.md).
+
+## Error handling, global limits, and overriding plugin routes
+
+### `ApiError` and unified error conversion
+
+When a service or route throws `ApiError` (required: `status`, `reason`, `domain`, `message`; optional: `httpStatus`, `localizedMessage`, `fieldViolations`, `metadata`), the `/api` error handler automatically outputs the unified envelope with `requestId`:
+
+- `recognizeApiError()` automatically recognizes `ApiError`, Hono `HTTPException`, non-internal `@nocobase/db` `RepositoryError` (preserving `fieldViolations` and `metadata`), and exceptions carrying a 4xx `status` (such as `AuthorizationDeniedError`).
+- Unrecognized exceptions are normalized at the top of `/api` into an opaque `500 INTERNAL_ERROR` without leaking stack traces or internal details.
 
 ### Body size, timeout, and rate-limit configuration
 
-`server/config/api.ts` calls `defineApiConfig()` to expose global `/api` limits (all disabled by default; changes require a restart):
+The default template's `server/config/api.ts` declares global `/api` protection settings (all disabled by default; changes require a restart):
 
 ```yaml
+# config.yml
 api:
   bodyLimit: 2mb
   timeout: 30s
@@ -337,41 +327,37 @@ api:
     window: 1m
 ```
 
-- `API_BODY_LIMIT` and `API_TIMEOUT` override `api.bodyLimit` and `api.timeout` (`api.rateLimit` has no built-in env var).
-- **`bodyLimit`**: Returns `413` (`status: 'INVALID_ARGUMENT'`, `reason: 'BODY_TOO_LARGE'`).
-- **`timeout`**: Returns **`503 UNAVAILABLE` (`reason: 'REQUEST_TIMEOUT'`)**, not `504`. It does not abort streaming responses once started and **cannot cancel an already-running async handler** (offload heavy work to [Background jobs](jobs.md)). Exempts `/api/healthz`.
-- **`rateLimit`**: Enforces an **in-process fixed window per client IP** (tracks up to 100,000 IPs, skipped when IP is unknown, exempts `/api/healthz`), returning `429 RESOURCE_EXHAUSTED` (`reason: 'RATE_LIMITED'` with `Retry-After`). In multi-instance deployments, each node counts independently—use your reverse proxy or API gateway for global limits.
+- Environment variables `API_BODY_LIMIT` and `API_TIMEOUT` override `api.bodyLimit` and `api.timeout` respectively (`api.rateLimit` has no built-in environment variable).
+- **`bodyLimit`**: Exceeding the limit returns `413` (`status: 'INVALID_ARGUMENT'`, `reason: 'BODY_TOO_LARGE'`).
+- **`timeout`**: Exceeding the timeout returns **`503 UNAVAILABLE`** (`reason: 'REQUEST_TIMEOUT'`), not `504`. It does not interrupt a streaming response that has already started sending, and it **cannot cancel an async handler still running in the background** (long-running work should check timeouts explicitly or be offloaded to [Background jobs](jobs.md)). `/api/healthz` is exempt from timeouts.
+- **`rateLimit`**: Applies **in-process fixed-window rate limiting** per client IP (tracking up to 100,000 IPs, skipped when client IP is unavailable, exempting `/api/healthz`), returning `429 RESOURCE_EXHAUSTED` (`reason: 'RATE_LIMITED'` with `Retry-After`). In multi-instance deployments, each node counts independently; configure global limits at your API gateway or reverse proxy.
 
-### Duplicate path detection and safely overriding plugin routes
+### Safely overriding plugin routes
 
-At startup, `/api` checks all mounted and forwarded routes for method + normalized-path collisions (parameter names are normalized, so `/orders/:id` and `/orders/:orderId` collide, and `ALL` collides with any method) and aborts startup on conflict.
-
-To customize an official plugin route, prefer ejecting the unit:
+At startup, the framework runs parameter-normalized collision detection across all mounted and forwarded routes under `/api` and blocks startup immediately if any conflict is found (for the underlying pipeline, see [Plugin assembly](../../framework/plugin-assembly.md)). When customizing an official plugin's API endpoint, prefer the eject CLI:
 
 ```bash
 pnpm nocobase plugin eject <plugin> --list
 pnpm nocobase plugin eject <plugin> <unit>
 ```
 
-If you add or remove files manually under `server/overrides/_app/`, run `pnpm nocobase plugin eject --sync` to regenerate `server/overrides/index.ts`. Overrides must attach middleware inline on each route—never use `router.use()` or `router.all()`, never target the app's own routes or forwarded dispatcher routes, and never override the same route twice. See [Plugin ejection and source customization](../../plugins/delivery/source-customization.md).
+After manually adding or removing override files under `server/overrides/_app/`, run `pnpm nocobase plugin eject --sync` to regenerate `server/overrides/index.ts`. Override routers must attach middleware inline on individual routes, must not use `router.use()` or `router.all()`, and must not override application-owned routes, forwarded routes, or the same endpoint twice; see [Source customization](../../plugins/delivery/source-customization.md).
 
-## OpenAPI documentation and CLI verification
+## OpenAPI documentation and CLI contract checks
 
-### describeRoute, security declarations, and Agent access
+### `describeRoute`, security declarations, and Agent access
 
-Always import `describeRoute()` from `@nocobase/app-server/router`. Its `security` field is enforced at **runtime** as well as documented in OpenAPI 3.1:
+Always import `describeRoute()` from `@nocobase/app-server/router`. Its `security` field participates in **runtime credential verification**:
 
-- `auth.required()` and `auth.optional()` read `describeRoute({ security })` from the **matched endpoint itself** (not from `router.use(...)`) to decide whether an issued credential such as an Agent `runToken` is accepted.
-- Route-level `security` replaces global defaults. For business APIs, pass `credentialRouteSecurity` from `@nocobase/app-plugin-authentication/server` (covering `cookieAuth`, `bearerAuth`, `apiKeyAuth`, and `runToken`) together with `auth.required({ scopedKeys: true })`.
+- When `auth.required()` or `auth.optional()` runs, the framework reads `describeRoute({ security })` **only from the target endpoint itself** (descriptions mounted on `router.use(...)` have no effect) to decide whether the current credential (such as an Agent `runToken`) is permitted on that route.
+- Route-level `security` overrides global defaults. Standard business APIs should use `credentialRouteSecurity` exported from `@nocobase/app-plugin-authentication/server` (covering `cookieAuth`, `bearerAuth`, `apiKeyAuth`, and `runToken`) together with `auth.required({ scopedKeys: true })`.
 - **Two mandatory `openapi check` rules**:
-  1. Every route accepting `{ runToken: [] }` must also declare `...cliRoute({ action: '<resource>/<action>' })` (or `requiresAny`), or `openapi check` fails;
-  2. Every application-owned `GET` route (even with `hide: true`) must either accept `{ runToken: [] }` + `cliRoute` or set a non-empty `'x-agent-read-opt-out': '<reason>'`.
+  1. Every route accepting `{ runToken: [] }` must also declare `...cliRoute({ action: '<resource>/<action>' })` (or `requiresAny`), or the check fails.
+  2. Every application-owned `GET` route (even when `hide: true` is set) must either open `{ runToken: [] }` + `cliRoute` or set a non-empty `'x-agent-read-opt-out': '<reason>'`.
 
-### Swagger UI, export, and automated checks
+### Swagger documentation and automated contract tests
 
-Inspect generated specs at `/api/swagger` and `/api/swagger/docs`, or resolve `apiDocsToken` (`addAccess`, `addFragment`, `addApiRouter`, `invalidate`) to customize docs access and fragments.
-
-After changing routes or schemas, run:
+At runtime, inspect generated docs at `/api/swagger` (interactive UI) and `/api/swagger/docs` (JSON spec); to control visibility by permission or mount custom fragments, resolve `apiDocsToken`. After changing routes or schemas, run static checks and export:
 
 ```bash
 pnpm nocobase openapi check
@@ -379,7 +365,7 @@ pnpm nocobase openapi check --all
 pnpm nocobase openapi export --output openapi.json
 ```
 
-In automated tests, use the unified `findApiDocumentProblems(app, { applicationOnly: true })` to verify undeclared routes, Agent read access, `runToken` action bindings, missing/duplicate `operationId`/`tags`/`summary`, CLI groups, and schema `$ref` validity in one call:
+In application tests, call `findApiDocumentProblems(app, { applicationOnly: true })` to verify undeclared routes, Agent read-only opt-in, `runToken` action bindings, missing or duplicate `operationId`, `tags`, and `summary` fields, and `$ref` validity in one pass (for test environment setup, see [Testing](../testing.md)):
 
 ```ts
 import { findApiDocumentProblems } from '@nocobase/app-server/router';
@@ -393,11 +379,10 @@ it('passes OpenAPI and CLI contract checks', async () => {
 });
 ```
 
-## Verification and testing
+## Related documentation
 
-Validate routes against an isolated test environment (see [Testing](../testing.md)):
-
-- **Static checks**: `pnpm nocobase openapi check` and `pnpm nocobase authorization check` pass with zero errors.
-- **Access boundaries**: anonymous requests return `401`, missing action grants return `403`, and scoped API keys / Agent `runToken` can only reach routes explicitly permitting them.
-- **Validation and idempotency**: invalid input returns `400` with expected `fieldViolations`; replaying the same `Idempotency-Key` with matching input sets `Idempotency-Replayed: true`, while altered input returns `409 OPERATION_CONFLICT`.
-- **Repository and limits**: verify `{ data: null }` for missing HTTP `findOne`, NDJSON streaming, and `413`/`503`/`429` responses under `bodyLimit`, `timeout`, and `rateLimit`.
+- Complete HTTP protocol and error code reference: [HTTP API specification](../../reference/http-api.md)
+- Server authentication middleware, role guards, and data scopes: [Authorization](authorization.md)
+- Moving complex business logic into reusable services: [Services and container](services-and-container.md)
+- Underlying `/api` route deduplication and in-place override pipeline: [Plugin assembly](../../framework/plugin-assembly.md)
+- Ejecting and overriding plugin server routes: [Source customization](../../plugins/delivery/source-customization.md)

@@ -41,7 +41,7 @@ metaDescription: "NocoBase 3 の本番ランタイム契約（standalone/embedde
 
 SPA の HTML 応答時、`runtime-html.ts` が `./` 相対パスを `publicBasePath` へ書き換え、動的な `client.app` ブランド情報（`title`、`favicon`、`APP_PUBLIC_ORIGIN` と組み合わせた `og:image`）、`<html lang>`、`<script id="nocobase-runtime-config">` を注入します。
 
-主な本番環境変数は次のとおりです（階層ルールは [設定](configuration.md) を参照）。
+主な本番環境変数は次のとおりです（階層ルールは [サーバー設定](server/configuration.md) を参照）。
 
 | 環境変数 | 既定値と役割 |
 | --- | --- |

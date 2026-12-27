@@ -1,33 +1,37 @@
 ---
 title: Authorization
-metaDescription: "Configure unified page, action, and four-layer data authorization in NocoBase 3: server/config/authorization.ts, resource and relation declarations, single- and multi-table policies, Repository authz, API keys, Agents, and role governance."
+metaDescription: "Declare unified resource and action permissions in NocoBase 3 with @nocobase/app-plugin-authorization, bind single- and multi-table Repository policies, configure four-layer data rules, control API key and Agent access, and extend roles, subjects, and static checks."
 ---
 
-NocoBase 3 separates "can open a page" from "can call an endpoint and read or mutate specific rows and fields" inside one unified authorization model backed by `@nocobase/authorization`, `@nocobase/app-plugin-authorization`, and three pre-installed data-rule plugins. For admin UI guidance, see [Authorization](../../../manual/foundation/roles-and-permissions.md).
+NocoBase 3 separates "can enter a page" from "can call an endpoint and operate on specific rows and fields" inside one unified authorization model. Permission evaluation is handled by `@nocobase/authorization` and `@nocobase/app-plugin-authorization`, while row-level data rules take effect collaboratively through three pre-installed data-rule plugins.
+
+> [!TIP]
+> For managing roles, permission sets, and data rules in the admin UI, see [Roles and permissions](../../../manual/foundation/roles-and-permissions.md). For server identity verification and four-tier sign-in guards, see [Authentication](authentication.md). For frontend route guards and `useCan()` button visibility, see [Authentication and authorization](../client/auth.md).
 
 ## Core model and configuration wiring
 
-### Page access, action access, and three-identity intersection
+### Page access, action access, and four caller identities
 
-Authorization uses two reference types from `@nocobase/authorization/core`:
+Authorization revolves around two reference types (from `@nocobase/authorization/core`):
 
-- **Page access (`pageAccess('<key>')`)**: Controls navigation visibility and browser route entry (`page:<key>/access`). It **never** grants backend API access.
-- **Action access (`actionAccess('<resource>', '<action>')`)**: Controls server operations, target Collections, field allowlists, and row-level scopes.
+- **Page access (`pageAccess('<key>')`)**: Controls menu visibility and frontend route entry (`page:<key>/access`), and **never grants any backend data API permission**.
+- **Action access (`actionAccess('<resource>', '<action>')`)**: Controls server business actions, readable and writable data tables, allowed field allowlists, and row-level data scopes.
 
-Every action carries three orthogonal dimensions: `surface` (`app`, `settings`, or `portalSurface(id)`), Collection binding (`collection` or `collections`), and risk level (`risk`: `'normal' | 'sensitive' | 'high'`). Effective access per caller type:
+Each action declaration is interpreted along three dimensions: owning area (`surface`: `app`, `settings`, or portal `portalSurface(id)`), data table binding (`collection` / `collections`), and risk level (`risk`: `normal`, `sensitive`, `high`). Effective permissions for the four caller identities are evaluated as follows:
 
-| Identity | Effective access | Key boundary |
+| Identity type | Permission evaluation rule | Key boundary |
 | --- | --- | --- |
-| **Human sign-in session** | Union of assigned permission sets plus four-layer data rules | Holding the protected `root` set bypasses the four data-rule layers (still subject to `surface.beforeAuthorize`) |
-| **Scoped personal API key** | User's current permissions ∩ key's selected actions and objects | Can call only endpoints opting into `auth.required({ scopedKeys: true })` |
-| **System API key (service account)** | Permission sets bound to the system key | Supports only `allRecords` or explicit `records` object lists (no personal scopes) |
-| **In-App Agent (`runToken`)** | Default follow-caller (`caller_business`) or `custom` scope | In follow-caller mode, non-`settings` `normal` and **`sensitive`** actions are included automatically; only `surface === 'settings'`, `risk === 'high'`, and `humanOnly` are excluded. `custom` mode uses explicit selections and `agentDefault` |
+| **Human sign-in session** | Union of all assigned role permission sets plus four-layer data rules | Holding the protected `root` role bypasses the four data-rule layers (still subject to `surface.beforeAuthorize`) |
+| **Scoped personal API key** | Caller's current permissions ∩ actions and object scopes selected on the key | May call only endpoints explicitly opting into `auth.required({ scopedKeys: true })` |
+| **System API key (service account)** | Permission sets bound to the system key | Supports only `allRecords` or explicit `records` object-list scopes; no personal scopes such as "records I own" |
+| **In-App Agent (`runToken`)** | Default follow-caller (`caller_business`) or `custom` mode | In follow-caller mode, non-`settings` `normal` and **`sensitive`** actions are included by default; only `surface === 'settings'`, `risk === 'high'`, and `humanOnly` are excluded. `custom` mode follows explicit selections and `agentDefault` |
 
 ### Enabling data-rule plugins in server/config/authorization.ts
 
-The default template pre-installs and registers `@nocobase/app-plugin-authz-default-access`, `@nocobase/app-plugin-authz-sharing-rules`, and `@nocobase/app-plugin-authz-restriction-rules` in `server/plugins.ts`, but **registering the plugins alone does not activate them**—they must also be wired into `plugins` in `server/config/authorization.ts`:
+The three data-rule plugins (`app-plugin-authz-default-access`, `app-plugin-authz-sharing-rules`, `app-plugin-authz-restriction-rules`) are pre-installed in the default template and registered in `server/plugins.ts`, but **registering the plugins alone does not activate them**; you must also assemble them into the `plugins` array in `server/config/authorization.ts`:
 
 ```ts
+// server/config/authorization.ts
 import { defaultAccess } from '@nocobase/app-plugin-authz-default-access/server';
 import { restrictionRules } from '@nocobase/app-plugin-authz-restriction-rules/server';
 import { sharingRules } from '@nocobase/app-plugin-authz-sharing-rules/server';
@@ -38,7 +42,7 @@ import {
 } from '@nocobase/app-server/config';
 
 const authorization: AppConfigFactory<AuthorizationConfig> = defineAppConfig(
-  () => ({
+  (_runtime) => ({
     permissionSets: { rootSet: 'root', defaultSet: 'member' },
     plugins: [defaultAccess(), sharingRules(), restrictionRules()],
   }),
@@ -47,16 +51,17 @@ const authorization: AppConfigFactory<AuthorizationConfig> = defineAppConfig(
 export default authorization;
 ```
 
-- `rootSet: 'root'` designates the protected super-admin set (cannot be set to `'member'`).
-- When `defaultSet` is `'member'`, it is not used as a global fallback; instead `auth.addUserInitializer` assigns `member` to each newly created human user (skipping `user.kind === 'service'` accounts).
+- `rootSet: 'root'` designates the protected super-administrator permission set (cannot be set to `'member'`).
+- When `defaultSet` is `'member'`, the system does not treat it as a global implicit fallback; instead, `auth.addUserInitializer` automatically assigns the `member` role to each newly created human user (skipping service accounts with `user.kind === 'service'`).
 
 ## Declaring resources, actions, and relation rules
 
-### Shared access constants and legacy migration
+### Shared access constants and legacy permission migration
 
-Centralize page and action constants in `shared/access.ts` so routes, guards, menus, and Seeds stay aligned:
+Create a side-effect-free shared module in your application (such as `shared/access.ts`) to export page and action constants centrally for frontend and backend routes, guards, and Seeds:
 
 ```ts
+// shared/access.ts
 import { actionAccess, pageAccess } from '@nocobase/authorization/core';
 
 export const ORDERS_PAGE = pageAccess('sales.orders');
@@ -64,105 +69,131 @@ export const ORDERS_VIEW = actionAccess('orders', 'view');
 export const ORDERS_CREATE = actionAccess('orders', 'create');
 export const ORDERS_UPDATE = actionAccess('orders', 'update');
 export const ORDERS_APPROVE = actionAccess('orders', 'approve');
+export const QUOTES_SUBMIT = actionAccess('sales.quotes', 'submit');
 ```
 
-When renaming legacy actions, declare `legacyAliases` on the resource definition and use `defineAuthorizationMigrationV1` so existing role grants migrate cleanly.
+When renaming legacy actions or upgrading older permissions, declare `legacyAliases` on the resource definition and pair it with `defineAuthorizationMigrationV1` exported from `@nocobase/app-plugin-authorization/server` to migrate saved role grants without revoking existing roles.
 
-### Three resource tiers and nested relation writes
+### Three tiers of resource declaration
 
-Resolve `authorizationToken` (`@nocobase/app-plugin-authorization/server`) inside a provider's `boot()` and pick the matching registration tier:
+Resolve `authorizationToken` (`@nocobase/app-plugin-authorization/server`) inside a server provider's `boot()` and choose one of three declaration tiers in `authz.resources.define(...)` based on data-binding complexity:
 
-1. **Tableless capability switch**: Omit `collection`/`collections` and declare `actions` only (for commands or feature toggles).
-2. **Single-collection resource (`collection`)**: Bind all actions to one Collection, declaring `on` (`'read' | 'create' | 'update' | 'delete'`), field allowlists (`fields`), and nested relation write rules (`relations`):
+| Declaration tier | Binding syntax | Best suited for and boundaries |
+| --- | --- | --- |
+| **Tableless capability switch** | Omit `collection` and `collections`; declare `actions` only | Pure commands, index rebuilds, or global configuration toggles |
+| **Single-collection shorthand** | Top-level `collection: '<tableName>'`; actions map automatically by name or override with `on` | Simple single-table resources; defaults to all fields (`fields: '*'`) and disables nested relation writes (`relations: false`); **cannot** write `fields`, `relations`, or `scopes` directly on actions |
+| **Named slots and fine-grained control** | Top-level `collections: { <slot>: '<tableName>' }`, with action-level `scopes: [...]` arrays | Multi-table collaborative actions, **or single-table actions requiring explicit `fields` allowlists and `relations` nested writes**; cannot be mixed with `collection` |
+
+**Single-collection shorthand example** (`view` / `read` automatically map to `read`, `create` / `delete` map to the matching operation, and other domain verbs default to `update`, or can be specified explicitly via `on`):
 
 ```ts
-authz.resources.define({
-  id: 'orders',
-  title: { key: 'authz.orders.title', ns: APP_NS },
-  collection: 'orders',
-  surface: 'app',
-  usedOn: ['sales.orders'],
-  actions: {
-    view: {
-      title: { key: 'authz.orders.view', ns: APP_NS },
-      on: 'read',
-      fields: ['id', 'orderNo', 'status', 'amount', 'customerId', 'ownerId'],
-    },
-    create: {
-      title: { key: 'authz.orders.create', ns: APP_NS },
-      on: 'create',
-      fields: ['orderNo', 'amount', 'customerId'],
-      relations: {
-        items: { create: { fields: ['sku', 'quantity'] } },
+// server/providers/sales-authorization.ts
+import type { Application } from '@nocobase/app-server/application';
+import { authorizationToken } from '@nocobase/app-plugin-authorization/server';
+import { ServiceProvider } from '@nocobase/service-provider';
+
+const label = (key: string) => ({ key, ns: 'sales' });
+
+export class SalesAuthorizationProvider extends ServiceProvider<Application> {
+  readonly name = 'sales-authorization';
+
+  boot(): void {
+    const authz = this.app.container.resolve(authorizationToken);
+
+    authz.resources.define({
+      id: 'orders',
+      title: label('authz.orders.title'),
+      surface: 'app',
+      usedOn: ['sales.orders'],
+      collection: 'orders',
+      recordAccess: ['recordsIOwn', 'allRecords', 'customFilter'],
+      actions: {
+        view: {
+          title: label('authz.orders.view'),
+          defaultFor: ['sales.orders'],
+          agentDefault: true,
+        },
+        create: {
+          title: label('authz.orders.create'),
+          requires: ['view'], // Action name strings within the same resource; do not pass AccessCheck objects
+        },
+        update: {
+          title: label('authz.orders.update'),
+          requires: ['view'],
+        },
+        approve: {
+          title: label('authz.orders.approve'),
+          on: 'update',
+          risk: 'sensitive',
+          requires: ['view'],
+        },
       },
-    },
-    update: {
-      title: { key: 'authz.orders.update', ns: APP_NS },
-      on: 'update',
-      fields: ['amount', 'customerId'],
-    },
-    approve: {
-      title: { key: 'authz.orders.approve', ns: APP_NS },
-      on: 'update',
-      fields: ['status'],
-      risk: 'sensitive',
-      requires: [ORDERS_VIEW],
-    },
-  },
-});
+    });
+  }
+}
 ```
 
-3. **Multi-collection resource (`collections`)**: When one business action touches multiple tables (for example updating `quotes` and creating `orders`), declare named slots:
+**Named slots and fine-grained field / relation write example** (when a single operation spans multiple tables or needs restricted writable fields and nested relations, use `collections` + top-level `objectSlot` + action-level `scopes` array):
 
 ```ts
 authz.resources.define({
   id: 'sales.quotes',
-  title: { key: 'authz.quotes.title', ns: APP_NS },
+  title: label('authz.quotes.title'),
+  surface: 'app',
   collections: {
     quote: 'quotes',
     order: 'orders',
   },
-  surface: 'app',
+  objectSlot: 'quote', // Top-level declaration used to locate the primary record slot for API key record scoping
   actions: {
     submit: {
-      title: { key: 'authz.quotes.submit', ns: APP_NS },
-      objectSlot: 'quote',
+      title: label('authz.quotes.submit'),
       risk: 'sensitive',
-      slots: {
-        quote: { on: 'update', fields: ['status'] },
-        order: { on: 'create', fields: ['quoteId', 'customerId', 'amount'] },
-      },
+      scopes: [
+        { slot: 'quote', on: 'update', fields: ['status'] },
+        {
+          slot: 'order',
+          on: 'create',
+          fields: ['quoteId', 'customerId', 'amount'],
+          relations: {
+            items: { create: { fields: ['sku', 'quantity'] } },
+          },
+        },
+      ],
     },
   },
 });
 ```
 
-### Surfaces, risk levels, prerequisites, and naming conventions
+When enabling nested `relations` writes inside `scopes`, permit only the required operations (for example `create` or `connect: { through: { fields: ['note'] } }`) and avoid exposing raw foreign-key columns in `fields` that could bypass relation checks.
 
-- **`requires` is enforced at runtime**: Both grant evaluation and runtime checks enforce prerequisite actions (such as `approve` requiring `ORDERS_VIEW`), whereas `usedOn` and `defaultFor` are UI-only hints.
-- **`risk` and `humanOnly`**: Mark high-impact administrative actions with `risk: 'high'` (excluded from follow-caller Agents, still grantable to explicitly scoped API keys). Reserve `humanOnly` (with a localized reason) for interactive human-only actions that must reject every non-human credential.
-- **`agentDefault`**: Controls default selections for `custom`-scope Agent roles.
-- **Standard verbs**: Prefer clear action names such as `view`, `create`, `update`, `delete`, `approve`, `export`, and `manage`.
+### Surfaces, risk levels, prerequisite actions, and naming conventions
 
-## Route guards and Repository data policies
+- **`requires` is enforced at runtime**: `requires` accepts an array of action name strings within the same resource (such as `['view']`, with no cycles), and both grant checks and runtime authorization enforce prerequisite actions. `usedOn` and `defaultFor` are admin UI grouping and default-selection hints only and grant no permissions.
+- **`risk` and `humanOnly`**: Mark sensitive or high-risk operations with `risk: 'sensitive'` or `risk: 'high'` (neither is selected by "Select all" or template defaults, and `risk: 'high'` also requires confirmation and is excluded in follow-caller Agent mode). `humanOnly` is used only for page access (`page:*`) and is never held by any API key or Agent.
+- **`agentDefault` and action naming**: `agentDefault` sets the default recommended actions for `custom`-mode Agents. Prefer clear, consistent verbs across modules such as `view`, `create`, `update`, `delete`, `approve`, `export`, and `manage`.
+
+## Endpoint authorization and Repository data policies
 
 ### Route guards and context method boundaries
 
-Mount `authz.guard(action)` right after authentication so unauthorized callers receive `403` before validation runs, and use `c.var.authz` inside handlers:
+Mount `authz.guard(action)` right after authentication middleware (passing an array evaluates OR; mount multiple guards sequentially for AND) to reject unauthorized callers before validation and expose the full authorization context on `c.var.authz` (routes without `guard` must mount `authz.middleware()` first):
 
-| Context method | Use case and return value | Critical boundary |
+| Context method | Use case and return value | Essential boundaries |
 | --- | --- | --- |
-| `c.var.authz.can(check)` | Returns `boolean` indicating whether the action is allowed | Useful for conditional branching or capability flags |
-| `c.var.authz.require(check)` | **Tableless switches only**; throws `403` when denied | **Always throws `403`** on collection-bound actions (whose effect is `conditional`, not unconditional `permit`) |
-| `c.var.authz.policy(check)` | Single-collection action (`collection`); returns `RepositoryPolicy` | Throws `403 SINGLE_COLLECTION_REQUIRED` on `collections`; `on: 'update'`/`'delete'` align `read` to the same row scope and **exact same `fields`**; **`on: 'create'` leaves `read: false`** |
-| `c.var.authz.policies(check)` | Multi-collection action (`collections`); returns a slot-keyed policy map | Each slot follows the same `read` alignment rules as `policy()` |
-| `authz.for(identity)` | Background jobs, CLI, or non-HTTP contexts | Does **not** auto-populate `authenticated:*` or call `subjects.resolveFor(principal)`; pass `subjects` explicitly |
+| `c.var.authz.can(check)` | Checks whether an action is allowed and returns `boolean` | Useful for conditional branching or assembling response capability flags; cannot replace row-level data checks |
+| `c.var.authz.require(check)` | For **tableless capability switches only**; throws `403` when denied | **Always throws `403`** on any action bound to `collection` / `collections` (because the decision is `conditional` rather than unconditional `permit`) |
+| `c.var.authz.policy(check)` | Single-collection actions (`collection`); returns `RepositoryPolicy` | Throws `403 SINGLE_COLLECTION_REQUIRED` on multi-table `collections`; `on: 'update'` / `'delete'` automatically aligns `read` to the same row scope and **the exact same `fields` list**; **`on: 'create'` returns `read: false`** |
+| `c.var.authz.policies(check)` | Multi-collection or named-slot actions (`collections`); returns a slot-indexed policy map | Each slot follows the same `read` alignment rules as `policy()` |
+| `c.var.authz.snapshot()` | Returns the current caller's permission snapshot | Intended for frontend menu and button rendering; never treat it as backend row-level enforcement |
+| `authz.for(identity)` | Background jobs, CLI, or non-HTTP contexts | Does **not** auto-populate `authenticated:*` or call `subjects.resolveFor(principal)`; callers must pass `subjects` explicitly |
 
 ### Single-table and multi-table policy binding
 
-For single-table reads or updates whose `fields` cover everything the query touches, pass `c.var.authz.policy(...)` directly to `repository.withPolicy(policy)`:
+For **single-table reads or updates without narrowed fields**, pass `c.var.authz.policy(...)` directly into `repository.withPolicy(policy)`:
 
 ```ts
+// Inside a Hono handler mounted with auth.required(...) and authz.guard(ORDERS_VIEW)
 const policy = await c.var.authz.policy(ORDERS_VIEW);
 const rows = await database
   .repository('orders')
@@ -170,11 +201,12 @@ const rows = await database
   .findMany({ limit: 20 });
 ```
 
-**Critical trap on field-restricted updates and multi-table transitions**: When an action restricts writable columns (such as `quote: { on: 'update', fields: ['status'] }`), the aligned `policies.quote.read.fields` contains ONLY `['status']` (and `relations: false`). Filtering by `id` or reading `customerId` through `policies.quote` immediately throws **`FIELD_READ_FORBIDDEN`**.
+**Critical pitfall on field-restricted updates and multi-table state transitions**: When a slot permits writing only a few columns (such as `{ slot: 'quote', on: 'update', fields: ['status'] }`), `policies.quote.read.fields` generated by `c.var.authz.policies()` also contains only `['status']` (with `relations: false`). Reading `draft.customerId` or `draft.amount` directly through `policies.quote` immediately throws **`FIELD_READ_FORBIDDEN`**.
 
-Follow the official pattern: build an **internal read-only policy bounded by `write.scope`** strictly for server-side state validation (never return that projection to the caller), keep the actual mutation bound to the original `policies.quote` / `policies.order`, and remember that `on: 'create'` has `read: false` when calling `createOne()`:
+The right pattern is to **construct a read-only policy bounded by `write.scope` strictly for internal server transition validation** (never returning that projection raw to the client), while keeping actual writes bound strictly to the original `policies.quote` and `policies.order`. For `on: 'create'` (whose `read` is `false`), if `createOne()` needs to read back the created record, explicitly compose an authorized field projection:
 
 ```ts
+// Inside a handler mounted with auth.required({ scopedKeys: true }) and authz.guard(QUOTES_SUBMIT)
 const policies = await c.var.authz.policies(QUOTES_SUBMIT);
 const quoteWrite = policies.quote.update;
 if (!quoteWrite) {
@@ -187,7 +219,7 @@ if (!quoteWrite) {
 }
 
 await database.transaction(async (tx) => {
-  // 1. Read transition-check columns inside write.scope only (never expose raw projection)
+  // 1. Read only the fields needed for internal transition validation within the update row scope (never return raw to the caller)
   const quoteCheckRepo = tx.repository('quotes').withPolicy({
     read: {
       scope: quoteWrite === true ? true : quoteWrite.scope,
@@ -211,7 +243,7 @@ await database.transaction(async (tx) => {
     });
   }
 
-  // 2. Bind the original action policy for the actual write
+  // 2. Bind the original action policy strictly for writes and re-verify the expected state in the filter
   await tx
     .repository('quotes')
     .withPolicy(policies.quote)
@@ -220,7 +252,7 @@ await database.transaction(async (tx) => {
       values: { status: 'submitted' },
     });
 
-  // 3. Create policy sets read: false; attach an authorized read projection when createOne() returns data
+  // 3. A create policy defaults to read: false; explicitly attach a controlled read projection when returning the new record
   const orderCreatePolicy = {
     ...policies.order,
     read: { scope: true, fields: ['id', 'quoteId', 'customerId', 'amount'] },
@@ -237,15 +269,17 @@ await database.transaction(async (tx) => {
 
 ### Authorizing Repository endpoints
 
-For routes built with `defineRepositoryApiRoutes()`, mount `authz.database.authorizeRepository(...)` after authentication to bind endpoints to single-collection resource actions:
+When routes expose `POST /api/{name}/{action}` through `defineRepositoryApiRoutes()`, mount authentication middleware first on an isolated sub-router, then `authz.database.authorizeRepository(...)`, and finally the generated Repository router:
 
 ```ts
-router.use(
-  '/orders/*',
-  auth.required({ scopedKeys: true }),
+// Inside defineApiRoutes<Application>(async (app) => { ... })
+const routes = new Hono<AuthEnv & AuthorizationEnv>();
+routes.use('*', auth.required({ scopedKeys: true }));
+routes.use(
+  '*',
   authz.database.authorizeRepository({
     repository: 'orders',
-    resource: { type: 'resource', id: 'orders' },
+    resource: ORDERS_VIEW.resource, // Equivalent to { type: 'resource', id: 'orders' }
     actions: {
       findMany: 'view',
       findOne: 'view',
@@ -256,127 +290,109 @@ router.use(
     },
   }),
 );
+routes.route('/', await orderRepositoryRoutes.createRouter(app));
 ```
 
-- `authorizeRepository()` requires a single-collection resource whose actions include the matching database operation; unmapped actions return `403 AUTHORIZATION_DENIED`.
-- **Caveat for `createOne`**: `authorizeRepository()` calls `c.var.authz.policy(...)` directly. Because `on: 'create'` produces `read: false`, while `DefaultRepository.createOne()` checks `read` when returning fields, binding `createOne` to a plain `create` action throws **`403 READ_FORBIDDEN`** (and idempotency replays fail with `403 REPLAY_FORBIDDEN`). Use a dedicated custom `POST /orders` route for record creation (see [Routes](routes.md#idempotent-writes-with-executeidempotentmutation)).
+- `authorizeRepository()` requires the target resource to be single-collection (`collection`) and each action to include the matching database operation; endpoints omitted from `actions` return `403 AUTHORIZATION_DENIED`.
+- **Important caveat for `createOne`**: `authorizeRepository()` invokes `c.var.authz.policy(...)` directly for each action. Because `on: 'create'` produces a policy with `read: false`, while `DefaultRepository.createOne()` checks `read` permission when reading back returned fields, binding `createOne` directly to a plain `create` action throws **`403 READ_FORBIDDEN`** at runtime (and idempotent replays trigger `403 REPLAY_FORBIDDEN`). For creation endpoints involving complex validation or custom return payloads, prefer a dedicated custom `POST /orders` route (see [Routes](routes.md#idempotent-writes-with-executeidempotentmutation)).
 
 ### Isolation boundaries across seven backend entrypoints
 
-| Backend entrypoint | Authorization requirement |
+| Backend entrypoint | Authorization and policy requirements |
 | --- | --- |
-| Custom business APIs | `auth.required({ scopedKeys: true })` + `authz.guard(...)` + `policy()`/`policies()` |
-| Repository data APIs | Authentication + `authz.database.authorizeRepository(...)` (or `principal`-driven policy) |
-| Realtime topics (`@nocobase/realtime`) | Evaluate access in topic / topic-family `authorize()`, see [Realtime](realtime.md) |
-| File uploads and private downloads | Protect both metadata and `<accessPath>/*` download routes, see [File storage](file-storage.md) |
-| Application CLI commands | Local operator commands are trusted by default; use `authz.for(identity)` when acting for a user |
-| Background and scheduled jobs | No HTTP session; call `authz.for(identity)` with explicit `subjects` when acting on behalf of a user |
-| Migrations and Seeds | Run in restricted database task contexts outside user authorization |
+| Custom business APIs | `auth.required({ scopedKeys: true })` + `authz.guard(...)` + `policy()` / `policies()` |
+| Repository data APIs | Authentication middleware + `authz.database.authorizeRepository(...)` (expose business tables only; never expose system tables) |
+| Realtime topics (`@nocobase/realtime`) | Evaluate access per subscriber inside topic or topic-family `authorize()`; see [Realtime](realtime.md) |
+| File uploads and private downloads | Independently authorize both metadata routes and `<accessPath>/*` content routes; see [File storage](file-storage.md) |
+| Application CLI commands | Local server operations tools are trusted by default; use `authz.for(identity)` explicitly when acting on behalf of a user |
+| Background and scheduled jobs | No HTTP session; call `authz.for(identity)` explicitly with `subjects` when acting on behalf of a user |
+| Migrations and Seeds | Schema and baseline initialization run in a restricted database context outside the user authorization pipeline |
 
 ## Row-level scopes and four-layer data rules
 
-### Four-layer evaluation formula and empty-scope semantics
+### Four-layer rule composition and empty-scope semantics
 
-For collection-bound actions, the effective row scope is:
+For actions bound to a data table, the final row-level readable and writable scope for each scope branch is computed as:
 
-```text
-Effective scope = (Role scope ∪ Default access ∪ Sharing rules) ∩ Restriction rules
-```
+**Effective scope = (Role scope ∪ Default access ∪ Sharing rules) ∩ Restriction rules ∩ Applicable key object scope**
 
-- The protected `root` set bypasses all four layers (while still passing through `surface.beforeAuthorize`).
-- **`NO_RECORD_ACCESS` (`403`) vs. `EMPTY_RECORD_ACCESS` (empty list / `404`)**: If none of the positive layers defines any scope, authorization throws `403 NO_RECORD_ACCESS`. If a scope is configured but evaluates to `false` for the caller (for example a user with no departments), authorization succeeds with `noRowsScope`: lists return `[]`, `count` returns `0`, and by-ID reads return `404` without leaking record existence.
+- Holding the `root` permission set bypasses the four data-rule layers directly (while remaining constrained by `surface.beforeAuthorize`).
+- **Difference between `NO_RECORD_ACCESS` (`403`) and an empty evaluated scope (empty list / `404`)**: If none of the three positive layers configures any record scope, authorization throws `403 NO_RECORD_ACCESS`. If a scope is configured but evaluates to empty for the current subject (for instance, a user belonging to no departments), authorization passes with `noRowsScope`: lists return `[]`, `count` returns `0`, and by-ID queries return `404` without leaking whether a record exists.
 
 ### Built-in and custom record scopes
 
-Built-in scopes include `allRecords`, `ownRecords`, and `customFilter`. Register custom domain scopes with `defineRecordAccess` from `@nocobase/app-plugin-authorization/server`:
+Four record scopes are built in: **`allRecords`**, **`recordsIOwn`** (based on `ownerId`), **`recordsICreated`** (based on `createdById`), and **`customFilter`** (single-table scalar predicates). Business modules can register custom scopes inside a provider's `boot()` using `defineRecordAccess` from `@nocobase/authorization/core` together with condition builders from `@nocobase/app-plugin-authorization/server`:
 
 ```ts
+import { defineRecordAccess } from '@nocobase/authorization/core';
 import {
   anyScope,
   condition,
-  defineRecordAccess,
 } from '@nocobase/app-plugin-authorization/server';
 
-authz.database.recordAccess.add(
-  defineRecordAccess('sales.myTeamOrders')
-    .title({ key: 'authz.scopes.myTeamOrders', ns: APP_NS })
-    .personal()
-    .collections(['orders'])
-    .resolve(async ({ principal }) => {
-      if (principal.type !== 'user') return false;
-      const deptIds = await departmentsFor(principal.id);
-      return anyScope([
-        condition('ownerId', '$eq', principal.id),
-        ...(deptIds.length
-          ? [condition('departmentId', '$in', deptIds)]
-          : []),
-      ]);
-    }),
+authz.recordAccess.define(
+  defineRecordAccess('sales.myTeamOrders', (access) =>
+    access
+      .title({ key: 'authz.scopes.myTeamOrders', ns: 'sales' })
+      .personal()
+      .collections('orders')
+      .resolver(async ({ principal }) => {
+        if (principal.type !== 'user') return false;
+        const deptIds = await departmentsFor(principal.id);
+        return anyScope([
+          condition('ownerId', '$eq', principal.id),
+          ...(deptIds.length
+            ? [condition('departmentId', '$in', deptIds)]
+            : []),
+        ]);
+      }),
+  ),
 );
 ```
 
-- Compose filters with `condition(field, op, value)`, `anyScope([...])`, and `idsScope(ids)`.
-- **Direct scalar-column rule (`assertDatabaseScope`)**: Both custom record scopes and `customFilter` only allow direct scalar columns on the target Collection (`path.length === 1`)—no relation traversal and no JSON operators. HTTP `customFilter` inputs are further capped at 100 nodes and depth 8.
-- Scopes marked `.personal()` depend on a human user and cannot be selected for system API keys.
+- After registration, if a resource declares an explicit `recordAccess` allowlist, you must also add `'sales.myTeamOrders'` to that resource's `recordAccess` array.
+- Combine `condition(field, op, value)`, `anyScope([...])`, and `idsScope(ids)` to build filter trees.
+- **Direct scalar-column restriction (`assertDatabaseScope`)**: Custom record scopes and `customFilter` may reference only **direct scalar columns** on the current Collection (`path.length === 1`), with no cross-relation traversal or JSON operators. HTTP-supplied `customFilter` payloads are additionally limited to at most 100 nodes and depth 8.
+- Scopes marked `.personal()` depend on a human identity, so system API keys (service accounts) gain no row access from them.
 
 ### Default access, sharing rules, and restriction rules
 
-Each of the three data-rule plugins wired in `server/config/authorization.ts` targets either `{ type: 'resource', id }` (with `scopeKey` for one action branch) or `{ type: 'database.collection', id }` (without `scopeKey`, covering all action branches on that table):
+The three data-rule plugins wired in `server/config/authorization.ts` each enforce strict invariants, and every rule can target either `{ type: 'resource', id }` (with `scopeKey` pinpointing a single action branch) or `{ type: 'database.collection', id }` (without `scopeKey`, covering all action branches on that table):
 
-| Plugin | Composition | Core invariants |
+| Plugin | Composition | Key invariants |
 | --- | --- | --- |
-| `@nocobase/app-plugin-authz-default-access` | Union (`expand`) | Not per-subject (`bySubject: false`), allows `allRecords`; **at most one rule per target** (`409 DEFAULT_ACCESS_CONFLICT`) |
-| `@nocobase/app-plugin-authz-sharing-rules` | Union (`expand`) | Per-subject (`bySubject: true`), **disallows `allRecords`** (`allowAll: false`); HTTP requires at least one subject validated by `SubjectType.filterShareable` |
-| `@nocobase/app-plugin-authz-restriction-rules` | Intersection (`restrict`) | Per-subject (`bySubject: true`), allows `allRecords`; expresses the **positive allowlist** of records that remain accessible |
+| `@nocobase/app-plugin-authz-default-access` | Positive union (`expand`) | Not per-subject (`bySubject: false`), allows `allRecords`; **at most one rule per target** (duplicates return `409 DEFAULT_ACCESS_CONFLICT`) |
+| `@nocobase/app-plugin-authz-sharing-rules` | Positive union (`expand`) | Per-subject (`bySubject: true`), **forbids `allRecords`** (`allowAll: false`); HTTP creation requires at least one subject validated by `SubjectType.filterShareable` |
+| `@nocobase/app-plugin-authz-restriction-rules` | Hard intersection (`restrict`) | Per-subject (`bySubject: true`), allows `allRecords`; the rule expression describes the **positive allowlist of records still allowed** (not an exclusion filter) |
 
 ## API keys and In-App Agents
 
-### Scoped keys, object sources, and templates
+### Scoped keys, object-level scoping, and templates
 
-- **Route opt-in**: Routes callable by scoped keys or Agents must use `auth.required({ scopedKeys: true })`; personal security and preference routes continue using `requireSignInSession()`.
-- **Object-level scoping (`objectSources.add`)**: Register a `CredentialObjectSource` whose `list({ identity, search?, ids? })` filters candidates via `await authz.for(identity).policy(ORDERS_VIEW)` and returns a plain array of minimal `{ id, label }` items (**no pagination and no `total`**). Multi-collection resources must declare `objectSlot` or object scoping fails closed.
-- **Permission templates (`templates.add`)**: Register curated presets (such as read-only or domain-scoped templates) for the API key editor.
+- **Route opt-in**: Endpoints open to scoped keys or Agents must use `auth.required({ scopedKeys: true })`; personal security and preference endpoints continue stacking `requireSignInSession()`.
+- **Object-level scoping (`authz.credentials.objectSources.add`)**: To narrow scope to specific records inside the API key editor, register a `CredentialObjectSource` by resource ID. Its `list({ identity, search?, ids? })` filters candidates visible to the issuer using `await authz.for(identity).policy(ORDERS_VIEW)` and returns a minimal `{ id, title, description? }` array (**no pagination parameters and no `total`**). Multi-table resources must declare top-level `objectSlot`; otherwise object-level scoping fails closed.
+- **Permission templates (`authz.credentials.templates.add`)**: Predefine read-only or action-limited templates for common integration scenarios to simplify administrator key creation.
 
 ### In-App Agent access and OpenAPI declarations
 
-Read-only business `GET` endpoints should pair `auth.required({ scopedKeys: true })`, `credentialRouteSecurity`, and `...cliRoute({ action })` so they pass `pnpm nocobase openapi check` and enforce Agent action scopes at runtime:
+Business read-only `GET` endpoints should combine `auth.required({ scopedKeys: true })`, `authz.guard(...)`, `security: credentialRouteSecurity`, and `...cliRoute({ action })` (for complete route examples, see [Authentication](authentication.md) and [Routes](routes.md)) so they both pass `pnpm nocobase openapi check` and accurately accept Agent `runToken` credentials at runtime:
+
+- Every application-owned `GET` endpoint not open to Agents (including `hide: true`) must declare a non-empty `'x-agent-read-opt-out': '<reason>'` in `describeRoute()`.
+- Write endpoints do not accept `runToken` by default; if a high-risk write truly needs Agent access, mark the resource action `risk: 'high'` and select it explicitly in the Agent's permission configuration.
+- An Agent's effective permissions equal "current caller permissions ∩ calling key scope (if any) ∩ Agent allowlist". Recompute row-level policies per session for the current identity; never cache them across users.
+
+## Role initialization and advanced extensions
+
+### Role definitions, revision concurrency, and protected roles
+
+Use `definePermissionSet()` from `@nocobase/authorization/permission-sets` inside an initialization Seed to insert default roles only when they do not already exist (so restarts never overwrite admin UI edits):
 
 ```ts
-import { credentialRouteSecurity } from '@nocobase/app-plugin-authentication/server';
 import {
-  apiErrorResponses,
-  cliRoute,
-  describeRoute,
-  listResponse,
-} from '@nocobase/app-server/router';
-
-router.get(
-  '/orders',
-  auth.required({ scopedKeys: true }),
-  authz.guard(ORDERS_VIEW),
-  describeRoute({
-    tags: ['Orders'],
-    operationId: 'listOrders',
-    summary: 'List orders',
-    security: credentialRouteSecurity,
-    ...cliRoute({ action: 'orders/view' }),
-    responses: { 200: listResponse(OrderSchema), ...apiErrorResponses },
-  }),
-  listOrders,
-);
-```
-
-- Any application-owned `GET` route (including `hide: true`) that intentionally excludes Agents must declare a non-empty `'x-agent-read-opt-out': '<reason>'`.
-- Write routes exclude `runToken` by default; high-risk write actions exposed to Agents must declare `risk: 'high'` and be selected explicitly in Agent permissions.
-
-## Role seeding and advanced extensions
-
-### Role definitions, optimistic revisions, and protected roles
-
-Build default editable roles with `definePermissionSet()` (`@nocobase/authorization/permission-sets`) and insert them in a Seed only when absent so restarts never overwrite administrator edits:
-
-```ts
-import { actionAccess, pageAccess, selection } from '@nocobase/authorization/core';
+  actionAccess,
+  pageAccess,
+  selection,
+} from '@nocobase/authorization/core';
 import { definePermissionSet } from '@nocobase/authorization/permission-sets';
 import { buildFilter } from '@nocobase/repository-input';
 
@@ -392,20 +408,22 @@ const northManager = definePermissionSet('north-sales-manager')
   .build();
 ```
 
-Operational rules:
+For resources with multiple `scopes` slots (such as `submit` on `sales.quotes`), the single-slot shorthand `{ scope }` cannot express multiple independent scopes; pass the full grant object `{ resource: { type: 'resource', id: 'sales.quotes' }, actions: [{ action: 'submit', policy: { type: 'composite', scopes: { quote: 'recordsIOwn', order: northOnly } } }] }` instead.
 
-- **Never broaden global defaults**: Do not grant business actions to `authenticated:*` or the built-in `member` role; assign explicitly through the UI or `authz.permissionSets.assign(...)` / `replaceSubjectAssignments(...)`.
-- **Optimistic revision checks**: `permissionSets.update(key, fullInput, expectedRevision)` takes the full definition while HTTP `PATCH /api/authorization/permissionSets/:key` accepts partial updates; both require `expectedRevision` and return `409 PERMISSION_SET_CONFLICT` on mismatch.
-- **Protected roles and transactional updates**: Built-in `root` is protected via `authz.permissionSets.protect(...)` (guaranteeing at least one active administrator). When disabling or removing a user, call `assertSubjectRemovable(subject)` and `notifyAssignmentsChanged(subject)` through `authz.permissionSets.withTransaction(tx)` inside the same transaction.
+Runtime safety rules for maintaining roles and assignments:
+
+- **Never broaden default permissions for everyone**: Do not grant business permissions to `authenticated:*` or pack them into the default `member` role; assign them explicitly via user management or `authz.permissionSets.assign(...)` / `replaceSubjectAssignments(...)`.
+- **Optimistic concurrency revisions**: Service-layer `permissionSets.update(key, fullInput, expectedRevision)` accepts a full definition, while HTTP `PATCH /api/authorization/permissionSets/:key` supports partial updates (replacing `grants` as a whole when `grants` is provided). Both require `expectedRevision` and return `409 PERMISSION_SET_CONFLICT` on mismatch.
+- **Protected roles and transaction coordination**: Critical roles such as `root` are guarded by `authz.permissionSets.protect(...)` (ensuring at least one active administrator remains). When disabling or deleting an account, call `assertSubjectRemovable(subject)` and `notifyAssignmentsChanged(subject)` through `authz.permissionSets.withTransaction(tx)` inside the same transaction.
 
 ### Custom authorization subjects and surfaces
 
-- **Custom subjects (teams / departments)**: Register in `Provider.boot()` via `authz.subjects.add('org.team', { resolveFor, filterActive, filterShareable, administration })` and dispose on `shutdown()`. `filterActive(ids, tx?)` accepts an optional transaction handle; call `notifyAssignmentsChanged` inside the transaction when memberships change.
-- **Custom surfaces**: Register via `authz.surfaces.register({ id, agentDefaultVisible, beforeAuthorize })` before declaring resources on that surface. `beforeAuthorize` intercepts **every** check—including `root`—across `authorize`, `can`, `policy`, `policies`, and `snapshot`, and throws `Circular surface check` on re-entry.
+- **Custom authorization subjects (teams / departments)**: In a provider's `boot()`, call `authz.subjects.add('org.team', { resolveFor, filterActive, filterShareable, administration })`, and invoke the returned disposer in `shutdown()` (`filterActive(ids, tx?)` accepts an optional transaction connection; call `notifyAssignmentsChanged` inside the same transaction when memberships change).
+- **Custom surfaces (`surface`)**: Before declaring resources for an independent subsystem or portal, call `authz.surfaces.register({ id, agentDefaultVisible, beforeAuthorize })`. Note that `beforeAuthorize` intercepts the entire pipeline across `authorize`, `can`, `policy`, `policies`, and `snapshot` **including `root`**, and re-entering the same surface inside the callback throws `Circular surface check`.
 
-## Static checks, permission inspection, and verification
+## Static checks and permission diagnostics
 
-After changing permissions, route guards, or role Seeds, run:
+After updating permission declarations, route guards, or role Seeds, run the built-in static checks and the default template's baseline security tests:
 
 ```bash
 pnpm nocobase authorization check
@@ -413,7 +431,15 @@ pnpm nocobase openapi check
 pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts tests/server/authorization-rule-audit.test.ts
 ```
 
-- **Static checks**: `authorization check` validates route/page/resource bindings and labels; `openapi check` verifies `runToken` and `cliRoute` alignment.
-- **Strict development startup checks**: When `NODE_ENV !== 'production'`, `AuthorizationProvider.start()` aborts startup on invalid stored grants or workspace placement mismatches (logging warnings in production).
-- **Permission Inspector**: Administrators can inspect effective decisions and matching rules per subject/record through `/api/authorization/inspector/*`.
-- **Runtime tests**: Test with **non-root accounts** covering `401` when anonymous, `403` with page-only access, consistent `404` for out-of-scope and missing records, field-restricted updates without `FIELD_READ_FORBIDDEN`, API key / Agent bounds, and immediate revocation. See [Client auth](../client/auth.md) for UI guards and [Testing](../testing.md) for test setup.
+- **Static checks**: `authorization check` scans page routes, resource declarations, localized labels, and guard bindings; `openapi check` verifies `runToken` and `cliRoute` alignment.
+- **Strict development startup checks**: When `NODE_ENV !== 'production'`, `AuthorizationProvider.start()` throws immediately and aborts startup on invalid stored grants or workspace placement errors (logging warnings in production).
+- **Permission diagnostics API**: Administrators can query `/api/authorization/inspector/*` to inspect the actual decision sources and effective rules for a given subject, action, and record.
+
+## Related documentation
+
+- [Authentication](authentication.md): Four-tier route authentication guards, declarative authenticators, API keys, and user management
+- [Routes](routes.md): Custom APIs, Repository route mounting, and idempotent writes
+- [Authentication and authorization](../client/auth.md): Frontend session hooks, `pageAccess` / `actionAccess` route guards, and `useCan()`
+- [Roles and permissions](../../../manual/foundation/roles-and-permissions.md): Administrator guide for managing roles and data rules in the UI
+- [Service tokens](../../reference/service-tokens.md): Quick reference of import paths for core and plugin service tokens
+- [Testing](../testing.md): Organizing isolated test environments and application security tests

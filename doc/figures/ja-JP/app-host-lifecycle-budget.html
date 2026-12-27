@@ -1,0 +1,162 @@
+<svg class="app-host-lifecycle" viewBox="0 0 1000 596" width="100%" role="img" aria-label="App Host のオンデマンド 4 状態ライフサイクル、コールドスタート防御、メモリ予算制御図：上段は dormant、stopped、starting、running の 4 状態遷移と退避および起床経路を示し、下段はコールドスタート嵐防止、直列メモリ入場とアイドル退避、Node モジュールキャッシュ向けのグレースフルローテーションの 3 防衛線を並べて示します。" xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans, Noto Sans CJK JP, Yu Gothic, Meiryo, system-ui, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="ahl-shadow-ja" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/>
+  </filter>
+  <marker id="ahl-arrow-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ahl-arrow-blue-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ahl-arrow-green-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ahl-arrow-amber-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1000" height="596" rx="14" fill="#f8fafc"/>
+
+<!-- Title -->
+<text x="500" y="38" text-anchor="middle" font-size="19.5" font-weight="700" fill="#0f172a">App Host のオンデマンド 4 状態ライフサイクルとメモリ予算制御</text>
+<text x="500" y="60" text-anchor="middle" font-size="12" fill="#64748b">オンデマンド起動、コールドスタート振り分け、直列メモリ入場制御、グレースフルローテーションで限られたメモリを有効活用</text>
+
+<!-- ========================================================= -->
+<!-- UPPER SECTION: 4-State Lifecycle Machine                  -->
+<!-- ========================================================= -->
+<g filter="url(#ahl-shadow-ja)">
+  <rect x="28" y="80" width="944" height="248" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<text x="46" y="105" font-size="12.8" font-weight="700" fill="#0f172a">アプリホスティング 4 状態遷移</text>
+<text x="248" y="105" font-size="10.8" fill="#64748b">バックグラウンド退避ループが既定 60 秒ごとにアイドル停止と休止を推進</text>
+
+<!-- Top Arch: dormant -> starting -->
+<path d="M142 152 L142 126 L618 126 L618 148" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ahl-arrow-blue-ja)"/>
+<rect x="255" y="114" width="250" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="380" y="128.5" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">初回リクエスト（アーカイブを再展開して起動）</text>
+
+<!-- 4 State Nodes: w=168, gaps=70 => 58..226, 296..464, 534..702, 772..940 -->
+
+<!-- Node 1: dormant -->
+<rect x="58" y="152" width="168" height="86" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="68" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#334155">dormant</text>
+<rect x="140" y="161" width="78" height="18" rx="9" fill="#e2e8f0"/>
+<text x="179" y="173.5" text-anchor="middle" font-size="9" font-weight="600" fill="#334155">Managed 限定</text>
+<text x="68" y="196" font-size="9.5" fill="#475569">展開コード削除、設定と巻保持</text>
+<text x="68" y="212" font-size="9.4" fill="#64748b">静的アセットのみ展開し起動せず</text>
+<text x="68" y="227" font-size="9.2" fill="#64748b">dormantAfterMs 超過で移行</text>
+
+<!-- Arrow stopped -> dormant (leftward at y=195) -->
+<text x="261" y="185" text-anchor="middle" font-size="9.8" font-weight="600" fill="#475569">休止超過</text>
+<line x1="292" y1="195" x2="231" y2="195" stroke="#475569" stroke-width="1.6" marker-end="url(#ahl-arrow-ja)"/>
+
+<!-- Node 2: stopped -->
+<rect x="296" y="152" width="168" height="86" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="306" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#1e293b">stopped</text>
+<rect x="386" y="161" width="70" height="18" rx="9" fill="#f1f5f9"/>
+<text x="421" y="173.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#475569">コード保持</text>
+<text x="306" y="196" font-size="9.5" fill="#475569">稼働なし、リビジョンを保持</text>
+<text x="306" y="212" font-size="9.3" fill="#64748b">次回アクセスで高速コールド起動</text>
+<text x="306" y="227" font-size="9.2" fill="#64748b">起動失敗時は 10 秒間短絡</text>
+
+<!-- Arrow stopped -> starting (rightward at y=195) -->
+<text x="499" y="185" text-anchor="middle" font-size="9.8" font-weight="600" fill="#2563eb">初回要求</text>
+<line x1="468" y1="195" x2="529" y2="195" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ahl-arrow-blue-ja)"/>
+
+<!-- Node 3: starting -->
+<rect x="534" y="152" width="168" height="86" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+<text x="544" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#92400e">starting</text>
+<rect x="624" y="161" width="70" height="18" rx="9" fill="#fef3c7"/>
+<text x="659" y="173.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#b45309">直列入場</text>
+<text x="544" y="196" font-size="9.5" fill="#92400e">メモリ計測後に直列ロード</text>
+<text x="544" y="212" font-size="9.4" fill="#b45309">画面と API の待機を振り分け</text>
+<text x="544" y="227" font-size="9.2" fill="#b45309">起床防止ガードで空転を抑止</text>
+
+<!-- Arrow starting -> running (rightward at y=195) -->
+<text x="737" y="185" text-anchor="middle" font-size="9.8" font-weight="600" fill="#16a34a">起動完了</text>
+<line x1="706" y1="195" x2="767" y2="195" stroke="#16a34a" stroke-width="1.6" marker-end="url(#ahl-arrow-green-ja)"/>
+
+<!-- Node 4: running -->
+<rect x="772" y="152" width="168" height="86" rx="10" fill="#ecfdf5" stroke="#22c55e" stroke-width="1.4"/>
+<text x="782" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#166534">running</text>
+<rect x="866" y="161" width="66" height="18" rx="9" fill="#dcfce7"/>
+<text x="899" y="173.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#15803d">稼働中</text>
+<text x="782" y="196" font-size="9.5" fill="#166534">HTTP / WebSocket を通常処理</text>
+<text x="782" y="212" font-size="9.4" fill="#15803d">有効通信で最終活性を更新</text>
+<text x="782" y="227" font-size="9.2" fill="#15803d">eager / idleTtlMs:0 は対象外</text>
+
+<!-- Bottom Arch: running -> stopped -->
+<path d="M856 238 L856 276 L380 276 L380 242" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#ahl-arrow-amber-ja)"/>
+<rect x="464" y="264" width="308" height="22" rx="11" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="618" y="278.5" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">idleStopMs（既定 5 分）超過または安全な容量退避</text>
+
+<text x="500" y="313" text-anchor="middle" font-size="10" fill="#64748b">処理中の HTTP リクエストと未切断の WebSocket はアイドル停止を抑止。401 / 403 応答では最終アクティブ時刻を更新しない</text>
+
+<!-- Divider -->
+<line x1="28" y1="344" x2="972" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- ========================================================= -->
+<!-- LOWER SECTION: Three Defense Cards (3 x 304px)            -->
+<!-- ========================================================= -->
+<text x="28" y="368" font-size="13" font-weight="700" fill="#1e293b">3 つの安定性防衛線（コールドスタート嵐防止、直列メモリ入場と退避、グレースフルローテーション）</text>
+
+<!-- Defense Card 1 -->
+<g filter="url(#ahl-shadow-ja)">
+  <rect x="28" y="382" width="304" height="150" rx="12" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3"/>
+</g>
+<text x="44" y="407" font-size="12" font-weight="700" fill="#92400e">1. コールド起動体験と嵐防止</text>
+<rect x="248" y="392" width="68" height="20" rx="10" fill="#fef3c7"/>
+<text x="282" y="406" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b45309">入口振分</text>
+
+<circle cx="50" cy="432" r="2.5" fill="#d97706"/>
+<text x="60" y="436" font-size="9.8" fill="#334155">画面遷移は 1.5 秒待機後 503 自動再読込ページ</text>
+<circle cx="50" cy="454" r="2.5" fill="#d97706"/>
+<text x="60" y="458" font-size="9.8" fill="#334155">API / WS は最大 60 秒待機、失敗は 10 秒間短絡</text>
+<circle cx="50" cy="476" r="2.5" fill="#d97706"/>
+<text x="60" y="480" font-size="9.6" fill="#334155">起床防止ガード：過去の 401/403 資格の連打遮断</text>
+
+<rect x="42" y="494" width="276" height="26" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+<text x="180" y="511" text-anchor="middle" font-size="8.8" font-weight="600" fill="#92400e">上限付き SHA-256 指紋のみ保持（認証キャッシュ不可）</text>
+
+<!-- Defense Card 2 -->
+<g filter="url(#ahl-shadow-ja)">
+  <rect x="348" y="382" width="304" height="150" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="364" y="407" font-size="12.2" font-weight="700" fill="#1e3a8a">2. 直列メモリ入場と退避</text>
+<rect x="568" y="392" width="68" height="20" rx="10" fill="#dbeafe"/>
+<text x="602" y="406" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d4ed8">容量制御</text>
+
+<circle cx="370" cy="432" r="2.5" fill="#2563eb"/>
+<text x="380" y="436" font-size="9.6" fill="#334155">コールド起動を直列計測、入場時に GC は強制しない</text>
+<circle cx="370" cy="454" r="2.5" fill="#2563eb"/>
+<text x="380" y="458" font-size="9.6" fill="#334155">V8 ヒープ 0.7、320 MiB 予備、空きメモリを個別検証</text>
+<circle cx="370" cy="476" r="2.5" fill="#2563eb"/>
+<text x="380" y="480" font-size="9.6" fill="#334155">不足時は通信中でない LRU 空きアプリを安全退避</text>
+
+<rect x="362" y="494" width="276" height="26" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="500" y="511" text-anchor="middle" font-size="8.6" font-weight="600" fill="#1e40af">不足時は 503 APP_CAPACITY_EXCEEDED + Retry-After</text>
+
+<!-- Defense Card 3 -->
+<g filter="url(#ahl-shadow-ja)">
+  <rect x="668" y="382" width="304" height="150" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3"/>
+</g>
+<text x="684" y="407" font-size="11.4" font-weight="700" fill="#4c1d95">3. グレースフルローテーション</text>
+<rect x="862" y="392" width="94" height="20" rx="10" fill="#ede9fe"/>
+<text x="909" y="406" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6d28d9">prepareRotation</text>
+
+<circle cx="690" cy="432" r="2.5" fill="#7c3aed"/>
+<text x="700" y="436" font-size="9.2" fill="#334155">Node はモジュールキャッシュを解放せず停止だけでは残留</text>
+<circle cx="690" cy="454" r="2.5" fill="#7c3aed"/>
+<text x="700" y="458" font-size="9.4" fill="#334155">非稼働リビジョン蓄積とメモリ拒否を確認しローテーション</text>
+<circle cx="690" cy="476" r="2.5" fill="#7c3aed"/>
+<text x="700" y="480" font-size="9.6" fill="#334155">処理中応答を排出（新規は 503）し再起動で増分復旧</text>
+
+<rect x="682" y="494" width="276" height="26" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+<text x="820" y="511" text-anchor="middle" font-size="9.2" font-weight="600" fill="#5b21b6">排出前に入口リースを固定し頻度制限で再起動振動を防止</text>
+
+<!-- Bottom Guard Banner -->
+<rect x="28" y="546" width="944" height="36" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="500" y="568.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#92400e">ホスティング対応の前提：モジュール最上位に業務状態を置かず常駐を仮定しない。全接続とタイマーを shutdown() で解放し漏洩ゼロを保証</text>
+</svg>

@@ -1,200 +1,162 @@
 ---
 title: 并发锁
-metaDescription: "在 NocoBase 3 服务端通过 @nocobase/concurrency、@nocobase/app-plugin-concurrency 与企业版 Redis 插件使用互斥锁与同步执行器，掌握 ready 生命周期约束、TTL 续期语义与优雅关闭顺序。"
+metaDescription: "由浅入深在 NocoBase 3 服务端使用 @nocobase/concurrency 与 concurrencyServiceToken：开箱即用的同步执行器、超时跳过与手动租约、高基数资源名避坑，以及 config.yml 与企业版 Redis 分布式锁配置。"
 ---
 
-`@nocobase/concurrency` 提供统一的并发互斥抽象（`Lock` 与 `SynchronousExecutor`），用于将针对同一业务资源名的并发临界区串行化，避免重复扣减、并发中继或共享外部资源竞争。
+当多个请求或后台任务可能同时操作同一业务资源（例如商户对账结算、外部支付网关幂等同步或发件箱中继抢占）时，需要把针对同一资源名的临界区串行化。
 
-## 适用场景与边界
+NocoBase 3 默认模板已在 `server/plugins.ts` 预装启用 `@nocobase/app-plugin-concurrency/server`，并在 `server/config/concurrency.ts` 预置了单进程 `mutex` 后端——**开发阶段无需任何配置，直接解析 `concurrencyServiceToken` 即可使用**。
 
-并发锁体系由三层组成：
+> [!TIP]
+> 并发锁只负责协调应用层临界区互斥，不能替代数据库事务与唯一约束，也不提供限流或信号量。需要数据库原子一致性与乐观锁，见 [事务](../database/transactions.md)；需要异步削峰或跨实例全局限速，见 [队列](queues.md)；需要与数据库事务原子一致的事件投递，见 [消息代理](message-broker.md)。
 
-| 包名 | 版本与策略 | 职责 |
+## 什么时候用并发锁
+
+| 机制 | 解决什么问题 | 典型场景 |
 | --- | --- | --- |
-| `@nocobase/concurrency` | 社区版基础库 | 定义 `ConcurrentManager`、`Lock`、`Lease`、`SynchronousExecutor` 与标准错误类型 |
-| `@nocobase/app-plugin-concurrency` | 社区版（`pluginPolicy: "preinstall-and-enable"`，默认模板首位注册） | 注册 `concurrencyServiceToken`、内置进程内 `mutex` 后端、配置校验与后端生命周期管理 |
-| `@nocobase/app-plugin-concurrency-redis` | **企业版**（`edition: "enterprise"`，`pluginPolicy: "preinstall-only"`） | 基于 `redis-semaphore` 与独立 `ioredis` 的跨进程单机 Redis 锁后端（`adapter: 'redis'`） |
+| [事务](../database/transactions.md) 与唯一约束 / 乐观锁 | 保证数据库多表写入的原子性与最终一致性 | 扣减余额、订单状态流转、防唯一键冲突 |
+| **并发锁（本文）** | 将针对同一逻辑资源名的应用层临界区串行化 | 外部接口幂等同步、商户对账、单实例定时中继抢占 |
+| [缓存](cache.md) `wrap()` | 合并同一进程内对同一缺失缓存键的并发回源计算 | 热点字典与配置查询防击穿 |
+| [队列](queues.md) / [后台任务](jobs.md) | 异步削峰、重试、延迟投递与跨实例全局限速 | 批量导出、异步通知、受限速保护的外部 API 调用 |
 
-使用前需明确两项工程边界：
+## 快速上手：用同步执行器串行化临界区
 
-- **不是数据库事务或隔离级别替代品**：并发锁用于协调应用层临界区（例如发件箱中继 `message-broker:outbox`、外部支付网关幂等调用、单单据并发计算）；数据一致性仍须配合数据库事务、唯一索引或乐观锁。
-- **不提供 Fencing Token 协议**：企业版 Redis 锁支持租约自动续期，但若进程因长 GC 停顿或网络分区丢失租约，下游存储不会自动拒绝过期持锁方的写入，因此写路径仍需保持幂等或版本校验。
+绝大多数场景优先使用 `manager.createSynchronous(name, options?)`，由框架自动加锁并在回调结束后释放，避免漏写 `try / finally` 造成锁泄漏。
 
-## 接入与配置
+### 方式一：等待获锁并自动释放（`run`）
 
-### 默认模板配置与 CONCURRENCY_DEFAULT
-
-默认应用模板已将 `@nocobase/app-plugin-concurrency/server` 注册在 `server/plugins.ts` 首位，并在 `server/config/concurrency.ts` 中通过 `defineConcurrencyConfig()`（来自 `@nocobase/app-plugin-concurrency/config`）声明配置模式与动态更新规则：
+在路由处理函数或业务服务方法中，解析 `concurrencyServiceToken`，获取默认管理器并执行临界区：
 
 ```ts
-import { defineConcurrencyConfig } from '@nocobase/app-plugin-concurrency/config';
-
-export default defineConcurrencyConfig({
-  fields: {
-    default: { references: 'concurrency.backends' },
-    'backends.*.ttl': { type: 'number' },
-  },
-  variants: {
-    'backends.*': { by: 'adapter', fields: { mutex: ['namespace', 'ttl'] } },
-  },
-  secret: ['backends.*.connection.password', 'backends.*.connection.url'],
-  writable: ['default'],
-  apply: { '*': 'restart', default: 'live' },
-});
-```
-
-未做任何自定义配置时，服务默认采用如下配置：
-
-```yaml
-concurrency:
-  default: memory
-  backends:
-    memory:
-      adapter: mutex
-```
-
-可以通过环境变量 **`CONCURRENCY_DEFAULT`** 覆盖默认后端名（例如在多实例环境中指定为已配置的 `redis` 后端名）。
-
-### 在线切换默认后端与严格校验规则
-
-并发锁配置的校验非常严格，任何非法结构都会在启动或保存配置时直接拒绝：
-
-- **严格根键**：`concurrency` 根节点只允许包含 `default` 和 `backends`。
-- **后端名称规则**：每个后端键必须匹配 `/^[A-Za-z][A-Za-z0-9_-]*$/u`，且禁止使用保留字 `'default'` 作为选择器键名。
-- **`ttl` 范围**：必须是 `1` 到 `2147483647` 之间的正整数（毫秒）。
-- **`mutex` 专属约束**：`adapter: 'mutex'` 禁止声明 `connection` 字段；同一应用中若配置了多个启用的 `mutex` 后端，它们不能共享相同的 `namespace`。
-- **在线切换边界（`apply: { '*': 'restart', default: 'live' }`）**：运行时可以热切换 `concurrency.default`，但目标后端必须是**应用启动时已在 `backends` 快照中声明的后端**；切换只影响之后调用 `getManager()` 获取的新管理器，已持有的旧管理器仍留在原后端域内。修改任何后端的具体参数（如连接信息或 `ttl`）必须重启应用生效。
-
-## 获取锁与同步执行器
-
-### 在 ready 或运行时获取管理器
-
-**关键生命周期约束**：`ConcurrencyServiceProvider` 在 **`start()`** 阶段才初始化默认后端。因此，在插件或服务提供者的 `register()` 或 `boot()` 阶段调用 `concurrency.getManager()` 会直接抛出 `ConcurrentAcquireError('Concurrency service is not started.')`。
-
-请始终在 **`ready()`** 钩子、HTTP 路由处理器或后台任务执行时获取 `ConcurrentManager`：
-
-```ts
-import type { ServiceProvider } from '@nocobase/service-provider';
+// 在路由处理函数或业务服务方法中
 import { concurrencyServiceToken } from '@nocobase/app-plugin-concurrency/server';
-import type { ConcurrentManager } from '@nocobase/concurrency';
 
-export class OrderSettlementProvider implements ServiceProvider {
-  private manager!: ConcurrentManager;
-
-  public async ready(container: { resolve: <T>(token: symbol) => T }): Promise<void> {
-    const concurrency = container.resolve(concurrencyServiceToken);
-    // 省略参数获取默认后端；传入名称时为严格查找，不存在直接抛 ConcurrentConfigurationError
-    this.manager = await concurrency.getManager();
-  }
-}
-```
-
-`getManager(name)` 采用严格语义：传入未在 `concurrency.backends` 中声明的名称会立即抛出 `ConcurrentConfigurationError`，不会静默回退到默认后端。
-
-### 使用 SynchronousExecutor 自动释放
-
-绝大多数业务临界区推荐使用 `manager.createSynchronous(name, options)`，它自动保证锁的获取与释放，避免漏写 `finally` 导致死锁或租约残留：
-
-```ts
-const executor = await this.manager.createSynchronous(
+const concurrency = app.container.resolve(concurrencyServiceToken);
+const manager = await concurrency.getManager();
+const executor = await manager.createSynchronous(
   `orders:reconcile:${merchantId}`,
   { ttl: 15_000 },
 );
 
-// 阻塞等待直到获取锁，执行完毕自动释放
 const summary = await executor.run(async () => {
   return reconcileMerchantOrders(merchantId);
 });
+```
 
-// 尝试在 500ms 内获取锁；超时未获锁返回 { acquired: false }
+### 方式二：带超时或非阻塞跳过（`tryRun`，接口推荐）
+
+`executor.run()` 没有默认等待上限，面对外部 HTTP 请求时建议使用 `executor.tryRun(fn, timeoutMs, { signal? })` 控制等待时间，避免请求无限堆积：
+
+```ts
+// 最多等待 500ms；超时未获锁时跳过执行
 const result = await executor.tryRun(
-  async () => syncMerchantSettlement(merchantId),
+  async () => reconcileMerchantOrders(merchantId),
   500,
 );
+
 if (!result.acquired) {
   return { skipped: true };
 }
-return { skipped: false, value: result.value };
+return { skipped: false, summary: result.value };
 ```
 
-`run()` 与 `tryRun()` 若在临界区执行结束后的 `lease.release()` 阶段遇到异常，会记录错误日志，而**不会覆盖**业务 `runner` 已正常返回的 `value` 或业务本身抛出的异常。
+- 省略 `timeoutMs` 或传入 `0` 表示**单次非阻塞尝试**（已有持锁方时立刻返回 `{ acquired: false }`），适合后台中继或定时巡检抢占；传入正整数（`1..2147483647` ms）则在超时窗口内等待。
 
-### 使用 Lock 手动管理租约
+> [!IMPORTANT]
+> **生命周期调用时机**：在 `ServiceProvider.register()` / `boot()` 或路由工厂顶层提前 `resolve(concurrencyServiceToken)` 是安全的；但 **`concurrency.getManager()` 必须在应用 `start()` 之后调用**（HTTP 请求处理函数、后台任务执行时或 `ServiceProvider.ready()` 中），提前调用会抛出 `ConcurrentAcquireError`。
 
-当锁的持有跨越多段逻辑、或需要根据中间状态决定是否提前释放时，使用 `manager.createLock(name, options)` 手动操作 `Lease`，并始终在 `try / finally` 中调用 `lease.release()`：
+## 按需进阶与避坑要点
+
+### 手动管理租约（`createLock`）
+
+仅当锁的持有跨越多段条件逻辑、或需根据中间状态提前释放时，再改用 `manager.createLock(name, options?)`，并始终在 `try / finally` 中释放租约：
 
 ```ts
-const lock = await this.manager.createLock('orders:outbox:relay', {
-  ttl: 10_000,
-});
+const manager = await concurrency.getManager();
+const lock = await manager.createLock('orders:outbox:relay', { ttl: 10_000 });
 
-const lease = await lock.tryLock(0);
+const lease = await lock.tryLock(0); // 非阻塞尝试；未获锁返回 undefined
 if (!lease) {
-  return; // 已有其他实例在执行本轮中继
+  return { skipped: true, processed: 0 };
 }
 
 try {
-  await relayPendingOutboxBatch();
+  const processed = await relayBatch();
+  return { skipped: false, processed };
 } finally {
   await lease.release();
 }
 ```
 
-对同一个 `name`，无论通过 `createLock` 还是 `createSynchronous` 创建、也不管传入的 `ttl` 是否相同，在同一后端命名空间内都会相互竞争同一把锁。
+同一命名空间下，`createLock` 与 `createSynchronous` 对相同的资源名 `name` 竞争同一把锁。
 
-## 等待超时、取消信号与 TTL 语义
+### 开发必知的四条边界
 
-### lock、tryLock 与 AbortSignal 边界
-
-- **`tryLock(0)` 或省略 `timeoutMs`**：执行单次非阻塞尝试，未能立即获锁时返回 `undefined`（`tryRun` 返回 `{ acquired: false }`）。
-- **正整数 `timeoutMs`（`1..2147483647`）**：在超时窗口内等待获锁，窗口届满仍未获锁返回 `undefined` 或 `{ acquired: false }`。
-- **故障不伪装为未获锁**：底层网络中断、Redis 拒绝连接或命令异常会直接抛出 `ConcurrentAcquireError`，不会返回 `undefined`。
-- **`AbortSignal` 仅取消等待阶段**：通过 `{ signal }` 传入的取消信号只负责中止尚未获锁的等待队列，中止时抛出 `ConcurrentAbortError`（若底层在中止瞬间正好成功授锁，封装层会自动立即释放该租约）。一旦锁已成功获取并进入业务临界区，信号不会中断已在运行的 `Lease` 或 `runner`，业务代码需自行检查 `signal.aborted`。
-
-### TTL 续期语义与错误类型
-
-`options.ttl` 表示**可续期租约的生命周期（毫秒）**，而不是业务代码的执行超时时间：
-
-- **本地 `mutex` 后端**：校验 `ttl` 为合法正整数后**直接忽略**，锁在进程内一直持有到 `release()`。
-- **企业版 `redis` 后端**：将 `ttl` 映射为 `redis-semaphore` 的 `lockTimeout`（默认 `10000` ms），并在 `Lock` 与 `SynchronousExecutor` 持有期间自动周期性续期。若因网络抖动或长停顿导致租约续期失败，插件会通过 `onLockLost` 记录告警日志。
-
-所有标准错误类均从 `@nocobase/concurrency` 导出：
+1. **禁止用无界高基数字符串做资源名**：内置单进程 `mutex` 会把每个用过的 `name` 保存在内存 `Map` 中直到应用停机。切勿把一次性 UUID、时间戳或请求流水号拼进锁名（如 `order:req:${uuid}`），应使用租户、商户、模块或固定分片等有界稳定键。
+2. **`ttl` 是可续期租约生命周期，不是业务执行超时**：优先级为 `options.ttl` > 后端配置 `ttl` > 默认 `10000` ms。本地 `mutex` 后端仅校验后忽略 `ttl`；企业版 Redis 后端在持锁期间会自动续期，续期失败会记录告警但不会强行中断正在执行的业务回调。
+3. **`AbortSignal` 只取消等待阶段，故障绝不伪装成未获锁**：传入 `{ signal }` 中止等待时抛出 `ConcurrentAbortError`，不会影响同资源下的其他排队者，也不会自动释放已进入临界区的租约。Redis 断连、超时或服务未启动等底层故障会直接抛错，不会返回 `{ acquired: false }` 或 `undefined`。
+4. **标准错误类速查（均从 `@nocobase/concurrency` 导出）**：
 
 | 错误类 | 常见触发场景 |
 | --- | --- |
-| `ConcurrentConfigurationError` | 配置校验失败、`getManager(name)` 名称不存在、Redis 连接字段非法 |
-| `ConcurrentAcquireError` | 服务尚未 `start()` 或已关闭、Redis 通信错误导致无法获锁 |
-| `ConcurrentAbortError` | 等待获锁期间传入的 `AbortSignal` 被触发 |
-| `ConcurrentReleaseError` | 释放租约时底层存储失败（手动 `lease.release()` 会抛出） |
-| `ConcurrentCloseError` | 关闭后端实例或清理资源时发生错误 |
+| `ConcurrentConfigurationError` | 配置结构或选项非法、`getManager(name)` 名称不存在、重复本地命名空间或未注册适配器 |
+| `ConcurrentAcquireError` | 服务未完成 `start()` 即调用 `getManager()`、底层 Redis 通信异常或命令超时 |
+| `ConcurrentAbortError` | 等待期间 `AbortSignal` 触发，或服务进入 `shutdown()` / 关闭后继续获取管理器或加锁 |
+| `ConcurrentReleaseError` | 手动 `lease.release()` 底层释放失败（可在同一 `lease` 上重试） |
+| `ConcurrentCloseError` | 停机清理底层连接或锁资源时关闭失败 |
 
-## 本地 mutex 与企业版 Redis 后端
+## 生产配置与企业版 Redis 分布式锁
 
-### 单进程 mutex 限制与资源名基数控制
+### 本地调优与多命名空间（config.yml）
 
-内置 `mutex` 后端基于 `async-mutex` 实现，仅在**单个 Node.js 进程内**有效，无法在多副本集群间互斥。当运行环境不是 `develop` / `development` 时，服务初始化 `mutex` 后端会输出生产告警提示。
+默认模板的 `server/config/concurrency.ts` 通过 `defineConcurrencyConfig()` 预置了单进程 `memory` 后端（`adapter: mutex`），并支持通过环境变量 **`CONCURRENCY_DEFAULT`** 覆盖默认后端。根节点严格只允许 `default` 与 `backends`：
 
-**高基数资源名内存陷阱**：`mutex` 后端会将每一次使用过的 `name` 对应的 `Mutex` 实例缓存在内部 `Map` 中，直到应用 `shutdown()` 才统一释放。切勿将一次性 UUID、时间戳或无界递增的订单流水号直接作为资源名（例如避免 `order:request:${uuid}`），应优先使用有界、稳定的资源键（如租户、商户、队列槽位或固定哈希分片键）。
+```yaml
+# config.yml（位于应用根目录）
+concurrency:
+  default: memory
+  backends:
+    memory:
+      adapter: mutex
+      namespace: orders-main
+    reports:
+      adapter: mutex
+      namespace: orders-reports
+```
 
-### 企业版单机 Redis 配置与物理键格式
+- `namespace` 省略时默认等于应用名；同一应用内定义多个本地 `mutex` 后端时，**必须指定不同的 `namespace`**，且 `adapter: mutex` 禁止配置 `connection`。
+- `getManager(name)` 做严格名称查找，传入不存在的名称或 `'default'` 会直接抛错，不静默回退。运行时热切换 `concurrency.default` 仅影响此后无参调用 `getManager()` 的新查找（须指向启动时已声明的后端）；修改 `connection`、`namespace` 或 `ttl` 均需重启生效。
+- 单进程 `mutex` 仅在单个 Node.js 进程内有效（非开发环境首次初始化会打印告警）。
 
-多实例部署需启用企业版插件 `@nocobase/app-plugin-concurrency-redis`，并在 `server/plugins.ts` 中将其注册在 `@nocobase/app-plugin-concurrency/server` **之后**：
+### 多实例部署：切换企业版 Redis 后端
+
+> [!NOTE]
+> Redis 分布式锁后端由企业版插件 `@nocobase/app-plugin-concurrency-redis` 提供。社区版与专业版模板不含该插件；企业版模板默认预装但未启用，使用前须在每个实例的 `server/plugins.ts` 中显式注册，且**必须位于 `@nocobase/app-plugin-concurrency/server` 之后**。
+
+第一步，在 `server/plugins.ts` 中注册插件：
 
 ```ts
 // server/plugins.ts
-import concurrencyPlugin from '@nocobase/app-plugin-concurrency/server';
-import concurrencyRedisPlugin from '@nocobase/app-plugin-concurrency-redis/server';
+import concurrency from '@nocobase/app-plugin-concurrency/server';
+import concurrencyRedis from '@nocobase/app-plugin-concurrency-redis/server';
+import {
+  defineServerPlugins,
+  type AppServerPlugins,
+} from '@nocobase/app-server/plugins';
 
-export default [
-  concurrencyPlugin,
+const serverPlugins: AppServerPlugins = defineServerPlugins([
+  concurrency,
   // ...其他插件
-  concurrencyRedisPlugin,
-];
+  concurrencyRedis,
+]);
+
+export default serverPlugins;
 ```
 
-在 `config/config.yaml` 中配置 Redis 后端：
+第二步，在应用根目录的 `config.yml` 中配置 `adapter: redis` 并设为默认（YAML 字符串为字面量，不会自动展开 `${...}`；密码与证书请通过受限文件权限、配置存储或显式环境变量映射注入）：
 
 ```yaml
+# config.yml
 concurrency:
   default: redis
   backends:
@@ -209,61 +171,30 @@ concurrency:
         port: 6379
         db: 0
         username: default
-        password: ${REDIS_PASSWORD}
+        password: replace-with-your-redis-password
         connectTimeout: 1000
         commandTimeout: 1000
         tls:
           servername: redis.internal.example.com
 ```
 
-企业版 Redis 后端的连接参数采用**严格白名单校验**，传入任何未列出的字段都会抛出 `ConcurrentConfigurationError`：
+生产环境使用 Redis 分布式锁的 4 条关键约束：
 
-- 每个 Redis 后端独占一条单机 `ioredis` 连接；**不支持 Redis Cluster、Sentinel 或 `url` 连接串**。
-- 仅允许字段：`host`（默认 `127.0.0.1`）、`port`（默认 `6379`）、`db`（默认 `0`）、`username`、`password`、`connectTimeout`（默认 `1000` ms）、`commandTimeout`（默认 `1000` ms）、`tls`（`true` 或 `{ servername?, ca?, cert?, key? }`，其中 `cert` 与 `key` 必须成对提供，且底层硬编码 `rejectUnauthorized: true` 拒绝自签不受信任证书）。
-- 物理锁键格式为 `nb-concurrency:v2:<base64url(JSON.stringify([namespace, name]))>`，同一 Redis 实例下的不同应用应通过 `namespace` 隔离。
+- **独占单机连接，快速失败**：每个启用的 Redis 后端独占一条单机连接，禁用离线队列与自动重连；未注册适配器时直接报错，绝不静默降级为本地 `mutex`。**不支持 Redis Cluster、Sentinel 或 `url` 连接串**。
+- **连接字段严格校验**：仅接受 `host`（默认 `'127.0.0.1'`）、`port`（默认 `6379`）、`db`（默认 `0`）、`username`、`password`、`connectTimeout` / `commandTimeout`（默认 `1000` ms）及 `tls`（`true` 或 `{ servername?, ca?, cert?, key? }`，证书字段自动脱敏且强制校验证书）。
+- **多应用隔离**：同一 Redis `db` 下共享相同 `namespace` 的配置会竞争同一把锁，多应用共用 Redis 时请分配不同的 `namespace`；调用 `concurrency.describe?.()` 可读取不含凭据的后端状态摘要。
+- **不提供 Fencing Token**：若节点发生长时间停顿或网络分区导致租约失效，下游存储不会自动拒绝过期持锁方的延迟写入，因此写路径仍需保持幂等或数据库版本校验。
 
-## 关闭顺序、自定义后端与验证测试
+### 停机顺序与自定义后端
 
-**优雅关闭顺序**：`ConcurrencyService` 在 `shutdown()` 时会主动调用 `leases.releaseAll()` 释放全部已确认的租约并立即断开 Redis 连接，**不会等待正在执行中的 `runner()` 回调结束**。因此，依赖并发锁的后台任务、发件箱中继或队列消费者必须在服务关闭阶段先于并发锁服务停止自身工作。
+- **先停业务再停锁**：应用停机时，`ConcurrencyService.shutdown()` 会立即拒绝新加锁、释放已确认租约并断开连接，不会等待正在执行的回调结束；因此依赖并发锁的定时或中继循环须先于并发锁停止。
+- **扩展自定义锁后端**：如需对接其他分布式锁存储，可在 `ServiceProvider.register()` 中调用 `concurrency.registerImplementation(adapter, implementation)` 注册自定义实现。
 
-如需实现第三方分布式锁适配器，`@nocobase/app-plugin-concurrency/server` 导出了完整的扩展原语：`ConcurrencyImplementation` 接口、`ManagedLeaseRegistry`、`startAcquire`、`createSynchronousExecutor` 以及 `encodeResourceKey`。
+## 相关文档
 
-验证并发互斥行为时，可以直接在单元测试中构造两个并发任务竞争同一资源名，验证互斥串行、`tryRun(fn, 0)` 快速拒绝以及 `AbortSignal` 中止等待：
-
-```ts
-import { describe, expect, it } from 'vitest';
-import { ConcurrentAbortError } from '@nocobase/concurrency';
-import { concurrencyServiceToken } from '@nocobase/app-plugin-concurrency/server';
-
-describe('order settlement concurrency lock', () => {
-  it('serializes critical sections and aborts queued waiters', async () => {
-    const concurrency = app.container.resolve(concurrencyServiceToken);
-    const manager = await concurrency.getManager();
-    const executor = await manager.createSynchronous('orders:settlement:m-1');
-
-    let releaseFirst!: () => void;
-    const enteredFirst = new Promise<void>((resolve) => {
-      void executor.run(async () => {
-        resolve();
-        await new Promise<void>((done) => {
-          releaseFirst = done;
-        });
-      });
-    });
-
-    await enteredFirst;
-
-    // 非阻塞尝试立即返回 { acquired: false }
-    const skipped = await executor.tryRun(() => 'never', 0);
-    expect(skipped).toEqual({ acquired: false });
-
-    // 等待队列支持 AbortSignal 中止
-    const ac = new AbortController();
-    const waiting = executor.run(() => 'aborted', { signal: ac.signal });
-    ac.abort();
-    await expect(waiting).rejects.toBeInstanceOf(ConcurrentAbortError);
-
-    releaseFirst();
-  });
-});
-```
+- [事务](../database/transactions.md)：数据库事务边界、唯一约束与乐观锁
+- [消息代理](message-broker.md)：基于并发锁抢占的多实例发件箱中继
+- [缓存](cache.md)：进程内并发回源合并与企业版共享 Redis 缓存
+- [配置](configuration.md)：配置文件、密钥脱敏与环境变量映射
+- [服务 Token 索引](../../reference/service-tokens.md)：核心与插件服务 Token 导入路径速查
+- [集群部署概览](../../../manual/operations/cluster/overview.md)：企业版多实例集群就绪检查与共享基础设施

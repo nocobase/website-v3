@@ -172,35 +172,9 @@ export function DraftOrdersBadge() {
 
 ## 客户端配置与服务端公开配置
 
-### app.config.get 与 app.config.public.get 边界
+浏览器端通过 `app.config` 访问两块严格隔离的配置空间：`app.config.get(path)` 读取 `client/config/index.ts` 默认配置与服务端 `client.*` 覆盖值；`app.config.public.get(path)` 读取服务端通过 `public` 白名单显式发布的只读配置（开发环境下混用会直接抛错或告警）。
 
-浏览器启动时从服务端注入的 `<script id="nocobase-runtime-config">` 读取两块**严格隔离**的配置空间：
-
-| 接口 | 数据来源 | 典型字段 |
-| --- | --- | --- |
-| `app.config.get(path, defaultValue?)` | 客户端默认配置（`client/config/index.ts` 通过 `defineAppConfig` 与 `defaultAppConfigs` 合并）叠加服务端 `client` 配置段 | `api.baseURL`、`api.realtimeURL`、`app.title`、`app.logo`、`layout.sidebarVariant` |
-| `app.config.public.get(path, defaultValue?)` | 服务端各配置段通过 `defineAppConfig({ public: [...] })` 显式公开的只读配置 | `i18n.defaultLocale`、`app.displayName`、`app.version`、`auth.emailAndPassword.enabled` |
-
-**重要陷阱**：
-
-1. **禁止用 `config.get()` 读取服务端公开配置**：对已在服务端通过 `public` 发布的路径调用 `app.config.get(path)`，**在开发环境下会直接抛出 Error**（提示改用 `config.public.get(...)`），在生产环境下则会返回 `undefined` 或默认值。
-2. **可选公开字段先用 `has()` 判断**：在开发环境下对未发布的路径调用 `config.public.get(path)` 会输出告警；若字段可能未发布，请先通过 `app.config.public.has(path)` 检查。
-
-### 扩展 PublicAppConfig 类型声明
-
-当应用或插件在服务端公开了新的配置项时，可通过模块增强为 `app.config.public.get()` 补充强类型提示：
-
-```ts
-declare module '@nocobase/app-client' {
-  interface PublicAppConfig {
-    'orders.maxBatchSize'?: number;
-  }
-}
-
-const maxBatch = app.config.public.has('orders.maxBatchSize')
-  ? app.config.public.get('orders.maxBatchSize', 50)
-  : 50;
-```
+关于 `client/config/` 目录分工、自定义客户端配置声明、双通道守卫与 `PublicAppConfig` 模块类型增强，详见 [客户端 › 配置](configuration.md)。
 
 ## 启动生命周期与 React Providers 层级
 

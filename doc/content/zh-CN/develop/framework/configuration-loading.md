@@ -1,270 +1,148 @@
 ---
 title: 配置加载机制
-metaDescription: 深入理解 NocoBase 3 五层配置加载与合并模型、启动与存储挂载时序、compose/diff/reconcile 对账引擎、四层脱敏与 AES-256-GCM 加密存储、多实例同步扩展点及浏览器注入隔离机制。
+metaDescription: 掌握 NocoBase 3 配置系统的核心架构：分层合并与运行形态、两阶段启动与早读约束、安全热更新与加密存储、多实例同步、浏览器双通道隔离以及自定义存储与通知扩展点。
 ---
 
-NocoBase 3 将应用与插件的配置统一收口在 `@nocobase/config`（底层合并、源加载与存储抽象）、`@nocobase/app-server/config`（声明规则、对账引擎、脱敏与同步扩展点）、`@nocobase/app-plugin-config`（默认数据库存储与多实例同步实现）以及 `@nocobase/app-client`（浏览器侧双通道隔离）四层模块中。
+NocoBase 3 的配置体系由四个协作层组成：`@nocobase/config`（底层合并、源加载与存储抽象）、`@nocobase/app-server/config`（声明规则、对账引擎、脱敏与扩展点）、`@nocobase/app-plugin-config`（默认数据库存储与多实例同步）以及 `@nocobase/app-client`（浏览器侧双通道隔离）。
 
-本页面向希望理解运行机制或扩展自定义配置存储与通知适配器的开发者。如需在应用或插件中新增配置段，见[自定义配置](../app/configuration.md)与[插件配置扩展](../plugins/extensions/configuration.md)；如需查阅默认模板内置配置项与错误码，见[配置项参考](../reference/configuration.md)。
+> [!TIP]
+> 本页面向希望理解底层机制或扩展自定义配置存储与通知适配器的开发者。如需在应用或插件中编写配置，见 [服务端配置](../app/server/configuration.md) 与 [插件配置扩展](../plugins/extensions/configuration.md)；如需部署期操作指南，见 [应用配置](../../manual/operations/configuration.md)；如需查阅内置分区、容量上限与错误码，见 [配置项参考](../reference/configuration.md)。
 
-## 配置分层与合并模型
+## 分层模型与运行形态
 
-配置系统把“声明结构”“部署基线”“运行时覆盖”“环境强制接管”与“单进程覆写”解耦为五个层级，同时由代码声明预先划定每个路径的读写与生效权限（运维侧只能通过环境变量或 `config.locked` 进一步收紧，不能放宽）。
+配置系统将“代码规则”“部署基线”“运行时覆盖”与“环境接管”解耦为清晰层级，并由代码声明预先划定每个路径的权限边界（运维只能通过环境变量或 `config.locked` 进一步收紧，不能放宽）：
 
 ::figure config-layers | NocoBase 3 配置分层与归属示意图
 
-### 五层覆盖优先级与合并语义
+### 三类路径权限与两种运行形态
 
-配置值按从低到高五个层级合并，高层覆盖低层：
+- **三类路径权限**（对应示意图左侧卡片）：
+  - **启动项（`bootstrap: true`）**：连库前必须就绪的基础参数（`config`、`database`、`secrets`、`server`、`snowflake`），**永远只读**，只能由部署文件或环境变量提供；
+  - **普通项（默认只读）**：常规部署参数，不进入运行时存储；
+  - **可写项（`writable`）**：允许管理员在后台或通过 CLI 在线修改并持久化的参数。
+- **两种运行形态**（对应示意图底部）：
+  - **动静分离（默认 `config.store.type: database`）**：运维通过 `config.yml` 和环境变量管理基线与启动项，管理员在线修改的可写项存入数据库并跨实例同步，恢复默认或 `unset` 后自动退回下层；
+  - **纯静态模式（`config.store.type: none`）**：停用运行时存储，所有后台设置页转为只读，配置全部集中在部署文件与环境变量中（适合严格 GitOps）。
 
-```text
-1. defaults    server/config/*.ts 与插件配置工厂声明的代码默认值
-2. deployment  config.{yml,yaml,toml,json}、APP_CONFIG_FILE 及自定义 loadDeployment 源
-3. store       运行时配置存储（如 @nocobase/app-plugin-config 提供的 database 驱动）
-4. env         各配置段 env 中显式声明映射的环境变量
-5. runtime     启动前通过 app.config.overrideRuntimeValues() 注入的单进程内存覆盖
-```
+### 五层合并顺序与规则
 
-合并遵循以下确定性规则：
+除示意图中的常规部署 4 层外，框架还提供仅供嵌入式宿主或测试使用的进程内第 5 层 `runtime`（`overrideRuntimeValues()`）。五层按从低到高顺序合并，高层覆盖低层：
 
-- **普通对象递归合并，标量与数组整体替换**：覆盖对象内的某个子键不会抹掉同级其他默认键；覆盖数组则会完整替换整个数组。
-- **按显式声明接管环境**：环境变量只作用于分区 `env` 中明确声明的路径，不会根据变量名自动推断配置路径。YAML / TOML / JSON 配置文件中的 `${VAR}` 一律按字面字符串读取，不会自动插值（`config check` 会对此给出告警）。
-- **单进程 `runtime` 覆盖约束**：`overrideRuntimeValues()` 仅影响当前进程内存，不写文件也不落库，必须在 `attachStore()` 之前调用，常用于嵌入式宿主或测试框架。
-
-### 文件探测、环境变量加载与部署模式
-
-服务端启动时会根据部署模式以不同策略收集配置源与环境变量：
-
-| 运行模式 | 环境变量来源 | 配置文件加载 |
+| 层级 | 来源 | 作用域 |
 | --- | --- | --- |
-| **独立进程（Standalone）** | `codeRoot/.env` → `deployRoot/.env` → `deployRoot/.env.local` → `process.env`（逐层覆盖；`.env` 文件内部支持 `${VAR}` 展开） | 若设置 `APP_CONFIG_FILE` 则读取该路径（相对路径按部署根目录解析）；否则依次探测 `config.yml`、`config.yaml`、`config.toml`、`config.json` |
-| **隔离开发 / 测试** | 设置 `NOCOBASE_DEV_ISOLATED=true` 时跳过本地 `.env` 与 `.env.local`，只使用显式传入环境 | 同上，或由测试构造的自定义配置源提供 |
-| **宿主嵌入（Embedded）** | 仅使用宿主显式传入的 `env` 映射，不自动读取工作目录 `.env` 文件 | 由宿主通过 `loadDeployment` 或显式部署源注入 |
+| **1. `defaults`** | 插件 `defineServerPlugin({ config })` 与宿主 `server/config/*.ts` | 代码出厂默认值与规则 |
+| **2. `deployment`** | `config.{yml,yaml,toml,json}`、`APP_CONFIG_FILE` 与自定义 `loadDeployment` 源 | 静态部署基线 |
+| **3. `store`** | 运行时配置存储（默认 `database`，可替换为外部配置中心） | 在线保存的可写覆盖值 |
+| **4. `env`** | 各分区 `env` 中显式声明映射的环境变量 | 最高持久优先级，接管后页面只读 |
+| **5. `runtime`** | 启动前调用 `app.config.overrideRuntimeValues()` 注入的内存值 | 仅当前进程生效，不落盘 |
 
-应用在 `server/runtime.ts` 中也可以通过 `loadDeployment` 追加额外部署配置源（与主配置文件同属 `deployment` 层，按声明顺序合并）。在源码树 `pnpm dev` 模式下，文件监听器会对 `config.*` 变更仅重启服务端进程，对 `.env` / `.env.local` 变更触发包含 Vite 的完整重启；当 `NOCOBASE_STRICT_STARTUP=true` 时，开发期监听自动关闭且启动报错立即以非零码退出。
+合并遵循三条核心规则：
 
-## 启动与生命周期时序
+- **普通对象递归合并，标量与数组整体替换**：覆盖对象内的子键不会抹掉同级默认值；覆盖数组则会完整替换整个数组。
+- **环境变量按显式声明生效**：只有分区 `env` 中声明映射的变量才会被读取；YAML / TOML / JSON 文件中的 `${VAR}` 始终按字面字符串处理，不会自动插值（`config check` 会告警）。
+- **文件与 `.env` 自动探测**：独立进程模式下自动按 `.env < .env.local < process.env` 加载环境变量（`.env` 内部支持 `${VAR}` 展开），配置文件按 `APP_CONFIG_FILE` 或 `config.yml`、`config.yaml`、`config.toml`、`config.json` 顺序探测；嵌入宿主模式仅消费宿主显式传入的 `env` 与部署源。
 
-配置在应用启动过程中分两阶段就位：先在连库前完成引导配置加载与验证，待数据库初始化并跑完迁移后再挂载运行时配置存储并触发完整对账。这一设计与[启动生命周期](startup-lifecycle.md)紧密衔接。
+## 两阶段启动与早读边界
 
-### resolveAppRuntime 与配置预载
+因为默认配置存储在业务数据库中，配置加载必须与 [启动生命周期](startup-lifecycle.md) 的阶段屏障协同分为两个阶段：
 
-在 `Application` 实例化之前，`resolveAppRuntime()` 按以下顺序完成配置预载：
+1. **阶段一（连库前，引导配置就绪）**：加载 `deployment` 层并自动注册 `bootstrap` 分区 `config` → 消解插件 `config`（含 `replaces`）与宿主 `server/config` 覆写并合入 `configVariants` → 按声明解析 `env` 层 → 执行引导校验（仅 `bootstrap` 分区错误阻断启动）→ 执行全部 `ServiceProvider.register()`。
+2. **阶段二（建表后，存储挂载与全量对账）**：数据库 Provider 率先 `boot()` 并完成迁移（确保 `configEntries` / `configMeta` / `configNodes` 就绪）→ 在 `afterFirst` 插槽挂载运行时配置存储、读取全量快照并执行全量校验 → 输出早读告警（若 `register()` 误读可写分区）→ 依次执行其余 Provider 的 `boot()`、装配路由并完成订阅体检。
 
-```text
-1. createAppConfig()               创建 AppConfig 实例，挂载主配置文件与自定义部署源
-2. config.loadAll()                读取 deployment 层快照
-3. 注册内置规则与 config 分区        内置 drive/caching/backup/database 规则；自动注册 bootstrap 分区 config
-4. 合并 defaultConfigs 与声明规则    合入 server/config/index.ts 中的全部分区默认值、env、fields、writable 与校验器
-5. registerPluginConfigVariants()  合入服务端插件通过 configVariants 声明的动态条目变体（如飞书认证器/通知渠道）
-6. loadSectionEnvironment()        按已注册分区的 env 映射解析环境变量，写入 env 层
-7. 推导 store.type 兜底             若未注册 @nocobase/app-plugin-config 或不存在默认数据库连接，将默认 database 降级为 none
-8. prepareRuntimeDatabaseDrivers() （可选）校验并准备已启用数据库方言的运行时驱动
-```
+开发者在消费配置时务必记住两条红线：
 
-`config` 分区由运行时通过 `defineConfigStoreSettings` 自动注册且标记为 `bootstrap: true`，无需也不应在 `server/config/index.ts` 中手工重复声明。
+1. **禁止在 `ServiceProvider.register()` 中读取可写分区**：此时数据库存储尚未挂载，不仅会拿到未叠加在线覆盖的旧值，还会在挂载阶段触发 `CONFIG_READ_BEFORE_STORE` 告警；可写配置一律在 `boot()` 或请求处理期读取。
+2. **`liveMode` 默认为 `'read-on-use'`**：只要业务在每次使用时现读 `app.config.get()`，热更新即自动生效，无需编写订阅代码。仅当服务在内存中缓存了长连接、客户端实例或定时器时，才显式声明 `liveMode: 'subscribe'` 并在 `boot()` 订阅、`shutdown()` 退订；启动体检仅对显式声明 `'subscribe'` 却未注册监听器的分区发出漏订阅告警。
 
-### 分阶段校验、存储挂载与早读告警
+## 热更新、存储安全与多实例同步
 
-进入 `Application.startServiceProviders()` 后，配置与各 `ServiceProvider` 按如下顺序协作：
+### 三步对账与防崩溃保护
 
-```text
-1. validateConfig({ storeIndependent: true })
-   └─ 仅校验不依赖存储的规则；只有 bootstrap: true 分区的 error 会阻断启动
-2. registerProviders()
-   └─ 调用所有 Provider 的 register()；此时 store 尚未挂载
-   └─ 若任何代码在此阶段读取了含 writable 规则的分区，记录为 earlyReads
-3. 启动 @nocobase/app-server/database（首个 boot）
-   └─ 建立默认数据库连接并执行数据库迁移（确保 configEntries/configMeta/configNodes 表存在）
-4. afterFirst 回调：attachConfigStore() + registerLocales()
-   └─ 创建选中的 ConfigStore，读取全量存储快照，执行全量校验并计算初始生效视图
-   └─ 检查 earlyReads：若存在早读可写分区，发出 CONFIG_READ_BEFORE_STORE 告警
-5. boot 其余 Provider → 注册路由 → startAll() → readyAll()
-6. subscriptionIssues() 体检
-   └─ 若某分区声明了 apply: 'live' 且 liveMode: 'subscribe'，但未注册任何 subscribe() 监听器，记录告警
-```
+所有运行时写入与远端重载均通过串行队列经由 **Compose → Diff → Reconcile** 流水线原子完成：
 
-因此，依赖可写配置的服务必须在 `boot()` 阶段或请求处理期读取 `app.config`，切勿在 `register()` 中提前缓存可写配置值。
+1. **Compose（合成候选视图）**：叠加五层数据生成候选视图。若存储中存在已废弃路径或因密钥变化无法解密的条目，引擎不会阻断启动，而是记录 `CONFIG_STORE_ORPHAN` / `CONFIG_STORE_UNSEALABLE` 告警并安全回退到下层值。
+2. **Diff（按生效策略分桶）**：结合各路径的 `apply` 声明，将变更划分为立即生效的 `applied`、需重启当前节点的 `pendingRestart` 与需集群全量重启的 `pendingRestartAll`（`bootstrap` 项、启动后环境变量漂移或对象/标量结构变更均强制归入待重启）。
+3. **Reconcile（原子切换与通知）**：原子替换当前生效快照后，仅向发生变化的命名空间触发 `subscribe()` 监听（监听器内禁止反向调用 `update()` 或 `reload()`，防止重入死锁）。
 
-## 热更新与对账引擎
+为避免在线修改引发运行中崩溃，引擎内置两项关键保护：
 
-所有运行时修改、远端版本重载与文件预览都经过 `AppConfig` 内部的对账引擎处理，保证并发安全与状态一致。
+- **过渡态双检**：写入前不仅校验最终目标视图，还会校验“已立刻生效的 `live` 变更 + 尚未重启生效的旧 `restart` 值”组成的过渡态，防止半生效状态不合法。
+- **损坏动态条目隔离**：当命名条目组开启 `dynamicEntries.isolated: true`（如多组认证器或发信器）时，已存在的单条损坏记录会降级为告警，既不拖垮整机启动，也不阻断管理员修复其他正常条目；同时任何新提交的无效写入仍会被严格拒绝。
 
-### compose、diff 与 reconcile 流水线
+### 自动脱敏与加密存储
 
-对账流水线由三步组成：
-
-1. **Compose（合成候选视图）**：基于 `defaults`、`deployment`、最新 `store` 快照、`env` 与 `runtime` 合成候选配置对象 `desired`。对存储中缺失合法路径声明、落在引导分区或非叶节点的历史条目，跳过合并并产生 `CONFIG_STORE_ORPHAN` 告警；对无法解密的条目产生 `CONFIG_STORE_UNSEALABLE` 告警并自动退回下层值。
-2. **Diff（计算生效差异）**：对比当前生效视图 `current` 与目标视图 `desired`，结合每个路径的 `apply` 策略与启动时环境变量快照，将变更划分到三类桶中：
-   - `applied`：可立即热更新的路径；
-   - `pendingRestart`：需重启当前实例后生效的路径；
-   - `pendingRestartAll`：需集群全部实例重启后生效的路径。
-3. **Reconcile（原子切换与通知）**：通过内部异步队列 `enqueue()` 串行执行所有写与重载；高频并发 `reload()` 会自动合并，最多保留一次尾部重跑。更新 `current` 快照后，仅向发生实际变化的命名空间触发 `subscribe(namespace, listener)` 回调。引擎借助 `AsyncLocalStorage` 标记回调上下文，禁止在 `subscribe` 监听器内部反向调用 `reload()`、`update()` 或 `attachStore()`，避免死锁与重入循环。
-
-### 生效模式、过渡双检与动态条目隔离
-
-对账引擎针对边界情况内置了四项保护机制：
-
-- **强制待重启判定**：以下情形一律归入 `pendingRestart` / `pendingRestartAll`，不会尝试原地热更：规则声明为 `restart` 或 `restart-all`、属于 `bootstrap: true` 分区、启动后环境变量发生漂移，或路径发生“映射对象 ↔ 标量”的结构类型变化。
-- **过渡双检（`validateTransition`）**：写入新值前，引擎不仅校验完整的 `desired` 视图，还会校验“已立刻热更的变更 + 尚未生效的旧待重启值”拼成的过渡态 `nextCurrent`，防止某个 `live` 修改依赖尚未重启生效的 `restart` 参数而导致运行中崩溃。
-- **动态条目整项替换（`expandEntryChanges`）**：当修改动态命名条目（如 `mailers.<name>`、`auth.authenticators.<name>`）的鉴别字段（如 `type`）时，必须通过 `{ op: 'set', path: '<group>.<name>', value: fullEntry }` 提交完整条目。引擎会自动展开为叶子写入、清理旧变体遗留的存储叶子、重新评估加密需求，并校验 `config.locked` 锁定策略。
-- **损坏条目隔离（`dynamicEntries.isolated: true`）**：若某个动态条目集合启用了 `isolated: true`（例如多个认证器或发信器共存），已存在且已损坏的单个条目校验失败会被降级为告警，避免拖垮整机启动或阻断管理员修复其他正常条目；但任何新提交的无效写入仍会被严格拒绝。
-
-## 脱敏保护与运行时存储安全
-
-配置系统假定任何凭据都有可能被意外拼入日志、报错文本或复制配置项中，因此在展示层与持久化层同时做了纵深防护。
-
-### 四层脱敏模型与路径折叠
-
-在 `items()`、`layers()`（默认 `redacted: true`）、CLI 输出与校验报错中，系统依次执行四层脱敏：
-
-1. **显式声明层**：分区规则 `secret` 列表、带 `secret: true` 的 `env` 映射，以及 `defineConfigVariant` 中标记 `secret: true` 的变体字段。
-2. **名称启发式层（`isSecretPath()`）**：路径段命中 `password`、`secret`、`token`、`apiKey`、`privateKey` 等敏感词时自动视为敏感。以下情况自动豁免：`publicKey`、`primaryKey`、`foreignKey`、`sortKey`、`partitionKey`、AI 计量类 `*Tokens`（如 `maxTokens`）、合法的动态条目根路径，以及在 `fields` 中显式声明 `secret: false` 的精确路径。
-3. **连接串凭据层（`redactConnection()`）**：自动识别并脱敏 URL 凭据（`user:pass@host`）、`jdbc:` 连接串、查询参数中的凭据、SQL Server 分号键值对、ADO / ODBC 与 `libpq` 连接串。
-4. **敏感副本追踪层（`secretCopies`）**：凡长度 `>= 4` 的敏感值被复制到其他非敏感路径时，展示层同样脱敏为 `[redacted]`；`validateCandidate()` 还会扫描自定义校验器返回的报错文本，防止开发者无意中将敏感值拼进错误消息。
-
-对于整个映射被标为敏感的节点，`publicPath()` 会把深层键名折叠到最近的公开父路径，避免把本身可能包含凭据的子键名暴露在响应或错误明细中。需要注意：`requiresSealing()` 仅基于第 1–3 层判断是否加密入库，刻意排除 `secretCopies`，避免误把引用普通字符串的字段锁死在加密路径上。
-
-### 数据库存储加密、乐观锁与写限制
-
-`@nocobase/app-plugin-config` 的默认数据库存储基于三张内部表运作：
+- **纵深脱敏**：在接口返回、CLI 输出和校验报错中，系统自动脱敏三类敏感信息——显式声明 `secret: true` 的字段、命中敏感词的路径（如 `password`、`secret`、`token`、`apiKey`，自动豁免 `publicKey`、`*Tokens` 及显式 `secret: false` 的路径）以及数据库/URL 连接串凭据，同时拦截校验器报错文本中的敏感值泄漏。
+- **数据库加密与乐观锁**：`@nocobase/app-plugin-config` 通过三张内部表持久化运行时配置：
 
 | 表名 | 职责 |
 | --- | --- |
-| `configEntries` | 按点分路径保存单条叶子覆盖值（明文存 `value`，密文存 `sealedValue`）及 `updatedAt` / `updatedBy` |
-| `configMeta` | 单行（`id = 'store'`）记录全局递增 `revision`，事务内对该行加锁以串行化所有并发写入 |
-| `configNodes` | 多实例心跳、当前 `storeRevision`、`deploymentRevision` / `envRevision` 哈希、待重启路径与最近错误 |
+| `configEntries` | 按点分路径保存叶子覆盖值（明文存 `value`，密文存 `sealedValue`）及修改者 |
+| `configMeta` | 单行维护全局递增 `revision`，事务内加锁串行化写入 |
+| `configNodes` | 记录多实例心跳、已应用 `storeRevision`、静态配置哈希与待重启项 |
 
-读写遵循以下安全与容量边界：
+敏感路径入库前使用应用主密钥（`secrets.keys`）按 **AES-256-GCM 绑定完整配置路径** 加密，防止跨路径密文移植；所有写入均要求携带 `expectedRevision` 乐观锁，并发冲突直接返回 `CONFIG_REVISION_CONFLICT`。容量硬上限与完整错误码见 [配置项参考](../reference/configuration.md)。
 
-- **AES-256-GCM 密文绑定路径**：满足 `requiresSealing()` 的路径在入库前通过 `secretsServiceToken` 加密，固定使用 `purpose: '@nocobase/app-plugin-config/entry'` 并将完整路径作为 `aad: [path]`（附加认证数据），防止跨路径密文移植。若 `secrets.keys` 未就绪而试图写入或读取密文，抛出 `CONFIG_SECRET_REQUIRES_SEALED_STORE`；单行解密失败（`keyMismatch`、`corrupted` 或误存明文 `plaintext`）不会阻断启动，而是记录 `CONFIG_STORE_UNSEALABLE` 并回退下层值。
-- **CAS 乐观锁**：所有 `app.config.update()` 必须携带 `expectedRevision`。若期间有其他实例或迁移推进了 `configMeta.revision`，请求立即失败并抛出 `CONFIG_REVISION_CONFLICT`（携带最新版本号）。
-- **路径与容量硬上限**：单存储最多 `2000` 条记录（`maxConfigStoreEntries`，超限抛 `CONFIG_STORE_FULL`）；单条 JSON 序列化后不超过 `64 KiB`（65,536 字节，超限抛 `CONFIG_VALUE_TOO_LARGE`）；路径匹配 `/^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+){0,15}$/u` 且不超过 `300` 字符；默认仅允许写入 JSON 叶子值，整对象写入仅对声明了 `dynamicEntries` 的条目展开生效。
+### 多实例同步与重启协调
 
-## 多实例同步与框架扩展点
+- **轻量广播 + 轮询兜底**：节点提交写入后，只通过通知器广播 `{ revision, nodeId }` 轻量事件（**不携带任何配置值**），其余节点收到后调用 `reload()` 拉取最新快照；默认内置本地 `inProcess` 通知器并配合 30 秒轮询兜底（`config.sync.pollIntervalMs`）。集群部署可接入共享通知适配器实现秒级同步。
+- **漂移检测与重启编排**：各节点定期上报心跳以及排除节点标识后的 `deployment` / `env` 哈希，运维可通过 `pnpm nocobase config status` 一眼发现静态文件或环境变量漂移；具备重启编排器时，`app.config.requestRestart({ scope: 'auto' })` 会根据在线节点状态自动选择滚动重启或全量重启。
 
-多实例部署下，单节点写入数据库存储后，其余节点需要感知版本推进、完成对账并汇报状态；当应用部署在托管平台或使用外部配置中心（如 Nacos、Consul）时，还可以通过容器扩展点替换底层存储、通知通道与重启编排器。
+## 浏览器隔离与自定义扩展点
 
-### ConfigSyncService、节点状态与重启协调
+### 浏览器运行时注入与双通道隔离
 
-`@nocobase/app-plugin-config` 注册的两个核心服务负责运行时协同：
+服务端响应 SPA 首屏 HTML 时，会将受控的运行期配置经 XSS 转义后写入 `<script id="nocobase-runtime-config" type="application/json">`（不向 `window` 挂载全局对象），并严格隔离为两条通道：
 
-- **`ConfigSyncService`（多实例同步）**：
-  - 每次 `update()` 提交成功后，通过 `configNotifierToken` 发布不含任何配置值的轻量事件 `{ revision, nodeId }`；订阅节点忽略自身 `nodeId`，收到远端新版本后调用 `app.config.reload()`。
-  - 默认通知器为 `inProcess`（`sharing: 'local'`）；当集群中存在多个在线节点且仍使用本地通知器时，`config status` 与状态检查会发出 `CONFIG_NOTIFIER_LOCAL` 告警。
-  - 定时轮询作为兜底通道，间隔由 `config.sync.pollIntervalMs` 控制（默认 `30000` 毫秒，`0` 关闭）。
-  - 节点每 60 秒向 `configNodes` 刷新一次心跳，超过 3 分钟（`configNodeOfflineAfterMs`）未续期记为离线，超过 24 小时的过期节点行会被自动清理。节点同时上报 `deploymentRevision` 与 `envRevision`（均排除 `config.node` 节点自身标识），用于检测多实例静态文件或环境变量漂移。
-- **`ConfigCapabilityProvider`（路由能力挂载）**：
-  - 向 `app.config` 注入 `toApiError()`（将配置与存储错误统一映射为标准 `ApiError`）与 `requestRestart()`。
-  - `requestRestart({ scope: 'auto' })` 会忽略离线节点，若任一在线节点存在 `pendingRestartAll` 则提升为 `'all'`，否则采用 `'rolling'`，并自动记录不含配置值的 `config.restart` 审计事件。若未注册重启编排器，抛出 `CONFIG_RESTART_UNAVAILABLE`。
+- **`config` 通道（外壳配置）**：承载 `server/config/client.ts` 的外观与布局覆盖，以及运行时推导的 `app.basePath`、`api.baseURL`——这使得**同一份 `dist/` 构建产物可在任意 `APP_BASE_PATH` 下直接部署运行，无需重新构建**。浏览器端通过 `app.config.get()` 按 `插件 client config < 宿主 client/config/ < 服务端 client.*` 合并读取（支持 `ClientAppConfig` 类型安全）。
+- **`public` 通道（服务端公开白名单）**：仅包含服务端字段内显式标 `public: true`（或顶层 `public` 列表）放行的安全路径，以及 `i18n.defaultLocale`、`app.displayName`、`app.version`；与 `secret: true` 在编译期与运行期双重互斥。浏览器端只能通过 `app.config.public.get(path, defaultValue?)` 读取，误用 `app.config.get()` 读取公开路径在开发模式会直接抛错。
 
-### 注册自定义存储、通知器与重启编排器
+完整的首屏注入 JSON 与前端用法见 [客户端配置](../app/client/configuration.md)。
 
-`@nocobase/app-server/config` 暴露了四个核心容器 Token，插件可在 `ServiceProvider.register()` 阶段接入自定义后端：
+### 自定义存储、通知器与重启编排器
 
-| Token | 接口职责 | 配置选择键 |
+当应用对接外部配置中心（如 Nacos、Consul）或托管平台的重启编排能力时，无需改动上层规则、脱敏与对账引擎，只需在服务端插件的 `ServiceProvider.register()` 中通过以下容器 Token 注册实现：
+
+| 容器 Token | 扩展职责 | 对应配置键 |
 | --- | --- | --- |
-| `configStoreRegistryToken` | 注册自定义 `ConfigStore` 后端工厂；支持 `requiresDatabase`、`createNodeStatusReader` 与存储自身的 `supportsSecrets` / `shutdown()` | `config.store.type` |
-| `configNotifierRegistryToken` | 注册跨实例事件通知适配器（如 Redis Pub/Sub、Nacos 监听），需声明 `{ sharing: 'shared' }` | `config.notifier.adapter` |
-| `restartOrchestratorToken` | 接入进程管理器、Kubernetes 或托管宿主重启编排器 | 由 `app.config.requestRestart()` 调用 |
-| `configNodeStatusReaderToken` | 由激活的存储自动绑定，供 `pnpm nocobase config status` 离线读取集群节点状态 | 随激活的 `config.store.type` 绑定 |
+| `configStoreRegistryToken` | 注册自定义 `ConfigStore` 后端工厂（`read` / `write` / `supportsSecrets` / `shutdown`） | `config.store.type` |
+| `configNotifierRegistryToken` | 注册跨实例变更通知适配器（声明 `{ sharing: 'shared' }`） | `config.notifier.adapter` |
+| `restartOrchestratorToken` | 接入进程管理器或 Kubernetes 重启编排 | 由 `app.config.requestRestart()` 调用 |
+| `configNodeStatusReaderToken` | 随激活存储自动绑定，供 `config status` 离线查询节点状态 | 随 `config.store.type` 绑定 |
 
-下面示例展示如何在一个服务端插件的 `ServiceProvider.register()` 中同时注册外部配置中心（以 Nacos 为例）的自定义存储与共享通知器：
+注册自定义存储与共享通知器的最小骨架如下：
 
 ```ts
-import type { ConfigChange, ConfigStore, ConfigStoreSnapshot } from '@nocobase/config';
 import {
   configNotifierRegistryToken,
   configStoreRegistryToken,
-  type ConfigChangeListener,
 } from '@nocobase/app-server/config';
 import { ServiceProvider } from '@nocobase/service-provider';
 
-export class NacosConfigProvider extends ServiceProvider {
+export class ExternalConfigProvider extends ServiceProvider {
   override register(): void {
-    const stores = this.app.container.resolve(configStoreRegistryToken);
-    stores.register(
+    this.app.container.resolve(configStoreRegistryToken).register(
       'nacos',
-      ({ settings }) => {
-        const client = createNacosClient(settings.store);
-        return {
-          name: 'nacos',
-          shared: true,
-          // 若外部配置中心不承担密文存储，可声明 supportsSecrets: false；
-          // 若已使用 secretsServiceToken 在写入前加密，则设为 true。
-          supportsSecrets: true,
-          async read(): Promise<ConfigStoreSnapshot> {
-            return client.readSnapshot();
-          },
-          async write(changes: readonly ConfigChange[], options) {
-            return client.compareAndSwap(changes, options);
-          },
-          async shutdown() {
-            await client.close();
-          },
-        } satisfies ConfigStore;
-      },
+      ({ settings }) => createNacosStore(settings.store), // 实现 ConfigStore
       { requiresDatabase: false },
     );
 
-    const notifiers = this.app.container.resolve(configNotifierRegistryToken);
-    notifiers.register(
+    this.app.container.resolve(configNotifierRegistryToken).register(
       'nacos',
-      ({ namespace, config }) => {
-        const subscriber = createNacosListener(namespace, config);
-        return {
-          publish: (event) => subscriber.publish(event),
-          subscribe: (listener: ConfigChangeListener) => subscriber.subscribe(listener),
-          shutdown: () => subscriber.close(),
-        };
-      },
+      ({ namespace, config }) => createNacosNotifier(namespace, config),
       { sharing: 'shared' },
     );
   }
 }
 ```
 
-在 `config.yml` 中将 `config.store.type: nacos` 与 `config.notifier.adapter: nacos` 指向已注册名称即可生效。自定义存储无需修改上层的声明规则、脱敏保护、对账引擎或各模块设置路由。
-
-## 浏览器注入与客户端隔离
-
-服务端与浏览器运行在不同的安全边界下。NocoBase 3 严格限制服务端配置向浏览器泄漏，且不依赖构建期静态环境变量烘焙部署地址。
-
-### HTML 运行时配置注入与首屏预渲染
-
-SPA 服务端处理器在返回入口 HTML 时，动态将以下内容写入 `<script id="nocobase-runtime-config" type="application/json">`（经过 XSS 安全转义，不向 `window` 挂载全局对象）：
-
-```json
-{
-  "version": 1,
-  "config": {
-    "app": { "basePath": "/main", "title": "Acme Workspace" },
-    "api": { "baseURL": "/main/api" },
-    "systemSettings": { "entry": "sidebar" },
-    "layout": { "sidebarVariant": "sidebar" }
-  },
-  "public": {
-    "i18n": { "defaultLocale": "zh-CN" },
-    "app": { "displayName": "Acme Workspace", "version": "1.0.0" },
-    "auth": { "emailAndPassword": { "disableSignUp": false } }
-  }
-}
-```
-
-- **`config` 负载**：来自 `server/config/client.ts`（整体暴露）以及运行时解析的 `app.basePath` 与 `api.baseURL`，使同一份 `dist/` 产物可在任意 `APP_BASE_PATH` 下直接运行而无需重新构建。服务端还会同步在 HTML `<head>` 中预渲染 `client.app.title`、`favicon` 与 `og:image`。
-- **`public` 负载**：仅包含其他服务端配置段在 `defineAppConfig({ public: [...] })` 中显式白名单列出的叶子路径，加上运行时自动补入的 `i18n.defaultLocale`、`app.displayName` 与 `app.version`。若声明中某个路径同时命中 `public` 与 `secret`，启动校验将直接以配置错误拒绝。
-
-### 客户端双通道与开发期强校验
-
-浏览器端 `@nocobase/app-client` 解析该 `<script>` 节点后，将两类数据隔离在两个独立访问器中：
-
-- **`app.config.get(path)`**：合并应用 `client/config/` 默认值与服务端注入的 `config`（对应 `client.*`）。在开发模式下，如果尝试用 `app.config.get()` 读取属于服务端 `public` 命名空间的路径，会直接抛错提醒误用。
-- **`app.config.public.get(path)`**：只读访问服务端 `public` 负载，并可通过声明合并扩展 `PublicAppConfig` 接口获得完整类型提示。在开发模式下，如果读取的路径未在任何服务端分区的 `public` 白名单中声明，会输出警告提示补齐服务端声明。
+随后在 `config.yml` 中将 `config.store.type` 与 `config.notifier.adapter` 设为 `'nacos'` 即可切换生效。
 
 ## 相关文档
 
-- 应用侧处理自定义配置数据：[自定义配置](../app/configuration.md)
-- 插件侧声明配置工厂、变体与升级迁移：[配置扩展](../plugins/extensions/configuration.md)
-- 日常部署 `config.yml` 配置与密钥轮换：[应用配置](../../manual/operations/configuration.md)
-- 默认模板全部配置分区、环境变量与错误码：[配置项参考](../reference/configuration.md)
-- 服务端与客户端整体启动顺序：[启动生命周期](startup-lifecycle.md)
+- 应用侧声明与读取配置：[服务端配置](../app/server/configuration.md)、[客户端配置](../app/client/configuration.md)
+- 插件零模板配置、动态变体与迁移：[插件配置扩展](../plugins/extensions/configuration.md)
+- 运维部署 `config.yml` 与主密钥轮换：[应用配置](../../manual/operations/configuration.md)
+- 默认模板 29 个内置分区、容量上限与错误码：[配置项参考](../reference/configuration.md)
+- 服务端分段启动与阶段屏障：[启动生命周期](startup-lifecycle.md)
+- 插件三端配置与贡献装配：[插件装配机制](plugin-assembly.md)
+- 托管模式下在线配置预检发布：[App Host 托管架构](app-host.md)

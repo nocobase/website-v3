@@ -1,28 +1,264 @@
 ---
 title: Background jobs
-metaDescription: "Run one-off background jobs and recurring schedules in NocoBase 3 with @nocobase/jobs and jobExecutorServiceToken: strict backends config, JobExecutor, ScheduleExecutor, ScheduleJob.meta, triggerNow, worker threads, and Enterprise Redis."
+metaDescription: "Step-by-step guide to NocoBase 3 server background jobs: run one-off async jobs in three steps, build recurring schedules from minimal rules to admin UI integration, follow three reliability rules, offload heavy compute to worker threads, configure Enterprise Redis for multi-instance deployments, and write unit tests."
 ---
 
-`@nocobase/jobs` and `@nocobase/app-server/jobs` form NocoBase 3's default background execution engine for one-off asynchronous tasks (`JobExecutor`) and code-defined recurring jobs (`ScheduleExecutor`). The default template wires `JobExecutorServiceProvider` in `server/app.ts` and single-process `memory` persistence in `server/config/jobs.ts`.
+When an API endpoint needs to perform time-consuming work (such as exporting large reports, batch-generating documents, or syncing with slow external APIs) or run tasks on a recurring schedule, you should not block HTTP requests; hand the work off for asynchronous background execution instead.
 
-## Choosing the right execution model
+NocoBase 3 includes a built-in background job engine powered by `@nocobase/jobs` and `@nocobase/app-server/jobs`. The default template already registers `JobExecutorServiceProvider` in `server/app.ts` and configures a ready-to-use single-process `memory` backend in `server/config/jobs.ts`. **You can write business code and run jobs right away without any upfront configuration.**
 
-| Need | Recommended tool | Why |
+> [!TIP]
+> To connect recurring schedules to the admin UI, run history, and cross-instance overlap protection, see [Scheduler](scheduler.md). For delayed delivery, message priorities, custom deduplication, or global rate limiting, see [Queues](queues.md). For asynchronous events that must commit atomically with business database transactions, see [Message broker](message-broker.md).
+
+## When to use background jobs
+
+| Common scenario | Recommended approach | Core difference |
 | --- | --- | --- |
-| Report exports, batch generation, slow external sync | `JobExecutor` (this page) | Typed job classes, progress (`0..100`), graceful shutdown interruption recovery |
-| Daily rollups, periodic checks, cleanup jobs | `ScheduleExecutor` (this page) + [Scheduler](scheduler.md) | Persistent cron/interval rules; setting `meta.visibility` wires admin UI, cross-instance overlap leases, and run history |
-| Per-message delay, priority, custom `jobId` dedup, global rate limit, or active cancellation | [Queues](queues.md) (`@nocobase/queue`) | Provides `delay`, `priority`, `jobIdProducer`, `rateLimit`, `cancelJob`, and multi-handler channels |
-| Async events committed atomically with a DB transaction or independent idempotent consumers | [Message broker](message-broker.md) (`@nocobase/message-broker`) | Transactional Outbox + idempotent Inbox |
+| Report exports, batch generation, slow external sync | One-off background jobs (`JobExecutor`, this page) | Dedicated job classes, progress reporting (`0..100`), graceful shutdown interruption recovery |
+| Daily rollups, periodic health checks, expiration cleanup | Recurring schedule executor (`ScheduleExecutor`, this page) + [Scheduler](scheduler.md) | Persistent cron/interval rules; declaring `meta` automatically wires the admin UI and run history |
+| Delayed execution, priority ordering, deduplication, global rate limits, or active cancellation | [Queues](queues.md) | Finer-grained queue scheduling control and multi-handler channels |
+| Database writes and async events must commit atomically, or multiple modules consume independently | [Message broker](message-broker.md) | Transactional Outbox and idempotent Inbox ensure no events are lost after commit |
 
-## Configuring execution backends
+## One-off background jobs
 
-### Default template config and strict root validation
+Running a one-off background job takes three steps: **define a job class, register and start the executor in a Provider, and enqueue the job from your business code**.
 
-The `jobs` config section enforces a **strict root schema**: only `default` and `backends` are allowed at the top level. Any legacy flat entry (such as `jobs.memory` or `jobs.redis`)—even if unselected—fails validation at startup.
+### Step 1: Define a job class
 
-`server/config/jobs.ts` uses `validateAppJobsConfig` to configure single-process `memory` (marking `backends.*.connection.password` and `url` as secrets; there are no built-in `JOBS_*` env vars):
+Extend `Job<TPayload>` from `@nocobase/jobs`, declare a static `jobName`, and read job parameters from `this.payload` inside `execute()`:
+
+```ts
+// server/jobs/export-orders.ts
+import { Job, type JobExecutionContext } from '@nocobase/jobs';
+
+export interface ExportOrdersPayload {
+  reportId: string;
+  branch: string;
+}
+
+export class ExportOrdersJob extends Job<ExportOrdersPayload> {
+  static readonly jobName = 'export-orders';
+
+  async execute(_context: JobExecutionContext): Promise<void> {
+    const { reportId, branch } = this.payload;
+    await buildOrderReport(reportId, branch);
+  }
+}
+```
+
+- `static readonly jobName` must be declared on the subclass **itself** (an inherited `jobName` from a parent class is rejected) and cannot contain whitespace or `:`. The constructor accepts only a single `payload` argument.
+
+### Step 2: Register and start the executor in a Provider
+
+Resolve `jobExecutorServiceToken` from `@nocobase/app-server/jobs` in an application `ServiceProvider`, managing the executor in lifecycle order: register job classes in `boot()`, start consumption in `start()`, and stop gracefully in `shutdown()`:
+
+```ts
+// server/providers/report-jobs.ts
+import type { Application } from '@nocobase/app-server/application';
+import { jobExecutorServiceToken } from '@nocobase/app-server/jobs';
+import type { JobExecutor } from '@nocobase/jobs';
+import { ServiceProvider } from '@nocobase/service-provider';
+import { ExportOrdersJob } from '../jobs/export-orders.js';
+
+export default class ReportJobsProvider extends ServiceProvider<Application> {
+  readonly name = 'app/report-jobs';
+  private executor?: JobExecutor;
+
+  override async boot(): Promise<void> {
+    const jobs = this.app.container.resolve(jobExecutorServiceToken);
+    this.executor = jobs.getJobExecutor('@my-app/reports');
+    this.executor.registerJob(ExportOrdersJob);
+  }
+
+  override async start(): Promise<void> {
+    // Pass { consume: false } on producer-only instances that do not consume jobs
+    await this.executor?.setup({ consume: true });
+  }
+
+  override async shutdown(): Promise<void> {
+    await this.executor?.shutdown();
+  }
+}
+```
+
+- **`scope` naming recommendations**: Use `@app-name/module-name` (such as `'@my-app/reports'`) or a name without `/` (such as `'app.reports'`). The framework requires `scope` to omit `:`, `\`, and whitespace, and disallows `.` or `..` as path segments. A single `/` is allowed only in `@scope/name` format (writing `'app/reports'` directly throws a validation error).
+
+### Step 3: Enqueue jobs in routes or services
+
+Call `jobs.getJobExecutor('@my-app/reports')` with the **same `scope`**, and the framework returns the exact executor instance already registered and started by `ReportJobsProvider`. Call `executor.addJob(...)` to enqueue asynchronously and immediately receive a job receipt:
+
+```ts
+// Inside a route handler or business service
+const jobs = app.container.resolve(jobExecutorServiceToken);
+const executor = jobs.getJobExecutor('@my-app/reports');
+
+const receipt = await executor.addJob(
+  new ExportOrdersJob({ reportId: 'rpt_001', branch: 'north' }),
+);
+// receipt: { jobId, jobName: 'export-orders', enqueuedAt }
+```
+
+### Common enhancements: progress reporting and event listeners
+
+For long-running jobs that need to report progress to logs or the frontend, call `await context.reportProgress(value)` (`0..100`) inside `execute(context)`:
+
+```ts
+async execute(context: JobExecutionContext): Promise<void> {
+  context.signal.throwIfAborted();
+  await context.reportProgress(30);
+  await buildOrderReport(this.payload.reportId, this.payload.branch);
+  await context.reportProgress(100);
+}
+```
+
+Externally, call `const off = executor.subscribe(listener)` to subscribe to local lifecycle events on this instance: `JobStart`, `JobProgress` (including `progress`), `JobEnd`, and `JobError` (`reason`: `'handler-not-registered' | 'execute-failed' | 'interrupted'`). If an instance has not registered the matching job class, the job fails immediately without retrying.
+
+## Recurring schedule executor
+
+To run code on a cron expression or fixed interval, use `jobs.getScheduleExecutor(scope)`. Start with a minimal recurring schedule, then opt into the admin UI when needed.
+
+### Step 1: Register a minimal recurring job
+
+Declare the recurring schedule in a `ServiceProvider` following the `boot()` registration, `start()` consumption, and `shutdown()` graceful stop lifecycle:
+
+```ts
+// server/providers/daily-summary.ts
+import type { Application } from '@nocobase/app-server/application';
+import { jobExecutorServiceToken } from '@nocobase/app-server/jobs';
+import type { ScheduleExecutor } from '@nocobase/jobs';
+import { ServiceProvider } from '@nocobase/service-provider';
+
+export default class DailySummaryProvider extends ServiceProvider<Application> {
+  readonly name = 'app/daily-summary';
+  private schedule?: ScheduleExecutor;
+
+  override async boot(): Promise<void> {
+    const jobs = this.app.container.resolve(jobExecutorServiceToken);
+    this.schedule = jobs.getScheduleExecutor('@my-app/reports');
+
+    await this.schedule.addJob({
+      name: 'daily-order-summary',
+      options: { cron: '0 2 * * *', tz: 'UTC' },
+      payload: { branch: 'all' },
+      execute: async (context) => {
+        context.signal.throwIfAborted();
+        await generateDailySummary(context.signal);
+      },
+    });
+  }
+
+  override async start(): Promise<void> {
+    await this.schedule?.setup({ consume: true });
+  }
+
+  override async shutdown(): Promise<void> {
+    await this.schedule?.shutdown();
+  }
+}
+```
+
+Each rule must specify exactly one of `cron` or `every` (in milliseconds). The full set of `ScheduleJobOption` fields is listed below:
+
+| Field | Description |
+| --- | --- |
+| `cron` / `every` | Exactly one required: a cron expression or an interval in milliseconds |
+| `tz` | IANA timezone (defaults to `'UTC'`) |
+| `limit` | Maximum number of scheduled triggers (manual `triggerNow` runs do not count toward this limit) |
+| `startDate` / `endDate` | Active time window; `startDate` cannot be combined with `immediately: true`; `endDate <= Date.now()` removes any existing rule and writes no new rule |
+| `immediately` | Whether to run once immediately when the rule is first created (ignored when updating an existing rule) |
+
+Note: the framework **forbids** passing `enabled`, `retry`, `retries`, `attempts`, `timeout`, or `concurrency` on `job` or `job.options` and throws immediately if any are present (use `meta.pausable`, backend `attempts`, `AbortSignal`, and `meta.overlap` instead).
+
+### Step 2: Add meta for admin UI and overlap protection
+
+By default, registered recurring jobs are internal (`visibility: 'internal'`) and do not appear in the admin UI. Adding `meta` to `addJob(...)` and returning a plain-object summary from `execute` automatically connects the job to [Scheduler](scheduler.md) (`@nocobase/app-plugin-scheduler`), surfacing it under **System settings › Automation › Schedules** with run history and cross-instance overlap protection:
+
+```ts
+import { APP_NS } from '@nocobase/i18n';
+
+await this.schedule.addJob({
+  name: 'daily-order-summary',
+  options: { cron: '0 2 * * *', tz: 'UTC' },
+  payload: { branch: 'all' },
+  meta: {
+    visibility: 'business', // 'internal' (default) | 'system' | 'business'
+    title: { key: 'schedules.dailySummary.title', ns: APP_NS },
+    description: { key: 'schedules.dailySummary.description', ns: APP_NS },
+    overlap: 'skip', // Default: distributed DB lease prevents overlap; set 'allow' for concurrent runs
+    pausable: true, // Allow administrators to pause/resume in the UI (default false)
+    manualTrigger: true, // Allow administrators to trigger manually in the UI (default false)
+  },
+  execute: async (context) => {
+    context.signal.throwIfAborted();
+    const count = await generateDailySummary(context.signal);
+    return { summarizedOrders: count }; // Automatically redacted and stored as the run summary
+  },
+});
+```
+
+### Manual triggering, inspecting, and removing rules
+
+- **Trigger immediately**: `await schedule.triggerNow('daily-order-summary', { jobId?, payload? })` enqueues an immediate run and returns a `ScheduleTriggerReceipt`. Note that this is an **asynchronous enqueue** and does not wait for `execute` to finish; subscribe via `schedule.subscribe(...)` and listen for `ScheduleEnd` to detect completion (fixed `attempts: 1`; the `memory` backend requires the executor to be consuming; on Redis, a duplicate `jobId` within the retention window is silently deduplicated).
+- **Inspect and remove rules**: Use `getJob(name)`, `listJob(start, end)`, and `countJob()` to inspect registered rules, and `removeJob(name)` to delete a persistent rule (on application shutdown, call only `shutdown()` and never remove rules; you must still re-register handlers on restart).
+- **Event subscription**: `schedule.subscribe(...)` lets you listen for `ScheduleStart`, `ScheduleEnd`, `ScheduleError`, and `ScheduleSkipped`.
+
+## Three rules for writing reliable jobs
+
+When moving from local development to reliable production execution, always follow these three rules in `Job` and `ScheduleJob` implementations:
+
+1. **Pass only plain JSON data in payloads**: When enqueuing, the framework runs strict JSON deep-copy validation on `payload`, rejecting `undefined`, `NaN` / `Infinity`, `BigInt`, `Symbol`, functions, `Date` or class instances, circular references, sparse arrays, and accessor properties. Pass plain data such as primary key IDs and timestamp strings rather than ORM entities or `Date` objects.
+2. **Keep job logic idempotent**: Failure retries, shutdown recovery, and duplicate submissions can run your business code more than once. Protect database writes with unique constraints or idempotency keys, and generate files by writing to a temporary file first and replacing atomically. `addJob()` does not participate in your business database transaction; if you need guaranteed zero-loss event emission after a transaction commits, use the transactional outbox in [Message broker](message-broker.md).
+3. **Respond to `context.signal` for graceful interruption and recovery**: `context.attempt` tracks the actual execution count. Calling `executor.shutdown()` during application stop aborts `context.signal`:
+   - If the job detects cancellation and calls `context.signal.throwIfAborted()` or throws `JobInterruptedError` (only when `signal.aborted === true`), the run is recorded as `'interrupted'` and requeued to resume on the next startup **without consuming `attempts`**;
+   - If the job has already committed its business results, return normally instead of throwing an interruption afterward;
+   - Follow this shutdown order: close `ScheduleExecutor` first, stop accepting new job submissions, and close `JobExecutor` last (`JobExecutorServiceProvider.shutdown()` acts as a safety net to close any remaining executors).
+
+## Advanced: Offloading CPU-intensive jobs to worker threads
+
+When a background job involves CPU-intensive work such as parsing large files, processing images, or compression, running it on the main thread blocks HTTP requests. Use `jobs.createWorker()` (paired with `@nocobase/jobs/worker`) to offload computation to a Node.js Worker Thread:
+
+```ts
+// server/workers/build-report.ts (module mode)
+import type { JobExecutionContext } from '@nocobase/jobs';
+import { WorkerJob } from '@nocobase/jobs/worker';
+
+export default class BuildReportWorker extends WorkerJob<{ rows: number }> {
+  static readonly jobName = 'build-report';
+
+  async execute(context: JobExecutionContext): Promise<void> {
+    await context.reportProgress(50);
+    // Run CPU-intensive computation
+    await context.reportProgress(100);
+  }
+}
+```
+
+```ts
+// Create and register the worker-thread job in Provider.boot()
+const jobs = this.app.container.resolve(jobExecutorServiceToken);
+const executor = jobs.getJobExecutor('@my-app/reports');
+const BuildReportJob = await jobs.createWorker<typeof BuildReportWorker>(
+  new URL('../workers/build-report.js', import.meta.url),
+  { abortTimeout: 5_000 },
+);
+executor.registerJob(BuildReportJob);
+```
+
+- In addition to module mode (`WorkerJob` / `WorkerScheduleJob` plus bidirectional RPC via `createWorkerRpc`), native mode is also supported: `jobs.createWorker(entry, { mode: 'native', type: 'job' | 'schedule', name, ... })` (if using `transferList`, `workerOptions` must be a function returning options per execution).
+- `abortTimeout` defaults to `5000` ms (`0` terminates the worker thread immediately upon cancellation). Worker modules are reloaded inside the child thread, so always use `import type` when importing types from host modules to avoid triggering side effects.
+
+## Production configuration: Tuning and the Enterprise Redis backend
+
+The default configuration works out of the box for single-node development. When you need to adjust concurrency and retry counts, or prepare for multi-instance production deployment, configure the `jobs` section in `config.yml`.
+
+### Tuning local concurrency and retries (config.yml)
+
+The `jobs` configuration section enforces **strict top-level validation**: only `default` and `backends` are allowed at the root. Any legacy top-level key (such as `jobs.memory` or `jobs.redis`), even if unselected, throws directly during startup validation.
+
+The default template's `server/config/jobs.ts` uses `validateAppJobsConfig` to preconfigure the single-process `memory` backend (default persistence path `storage/jobs`, default `concurrency` and `attempts` both `1`, `backends.*.connection.password` and `url` automatically marked as secrets, and no built-in `JOBS_*` environment variables). Tune it in `config.yml` as needed:
 
 ```yaml
+# Example tuning in config.yml
 jobs:
   default: memory
   backends:
@@ -35,30 +271,28 @@ jobs:
         path: storage/jobs
 ```
 
-| Field | Default | Description |
+| Option | Default | Description |
 | --- | --- | --- |
 | `adapter` | Required | `'memory'` (built-in) or `'redis'` (Enterprise plugin) |
-| `namespace` | `appName` | Physical isolation namespace (BullMQ prefix on Redis) |
-| `concurrency` | `1` | Local per-executor concurrency (positive integer, not cluster-wide) |
-| `attempts` | `1` | Maximum ordinary execution attempts including the first run |
-| `persistence.path` | `storage/jobs` | State directory used by `memory` only |
+| `namespace` | `appName` | Physical isolation namespace; used as the BullMQ prefix on Redis |
+| `concurrency` | `1` | Local concurrency within a single executor instance (positive integer, not a cluster-wide cap) |
+| `attempts` | `1` | Maximum execution attempts for ordinary failures (including the initial run, positive integer) |
+| `persistence.path` | `storage/jobs` | State file directory used by `memory` only |
 
-### Backend selection precedence and single-process memory
+**Backend resolution order and single-process `memory` boundaries**:
 
-`jobsService.getJobExecutor(scope, name?)` and `getScheduleExecutor(scope, name?)` resolve backends in order:
+1. The explicit `name` passed to `getJobExecutor(scope, name?)` (when not `'default'` and declared in `jobs.backends`);
+2. `jobs.default` (**throws directly** if configured to a name missing from `jobs.backends`);
+3. Fallback to built-in `memory` (logs a warning outside `develop` / `development` environments).
 
-1. Explicit `name` if non-`'default'` and declared in `jobs.backends`;
-2. `jobs.default` (**throws** if set to a name missing from `jobs.backends`);
-3. Built-in `memory` fallback (logs a warning outside `develop`/`development`).
+Single-process `memory` flushes state to `storage/jobs/` only on graceful shutdown. Force-killing the process can lose jobs or replay old ones, and **multiple processes must never share the same state directory**. Within one process, two `memory` configurations pointing to the same one-off job state file share one executor and throw if their `concurrency` or `attempts` differ.
 
-Single-process `memory` keeps state in memory and flushes to `storage/jobs/` on clean shutdown (file identity derives from `namespace` and `scope`, independent of the config key). Hard kills can lose or replay jobs, and **multiple processes must never share a memory state directory**. Two memory configs targeting the same ordinary job state file share one executor and throw if their `concurrency` or `attempts` differ.
-
-### Enterprise Redis backend and multi-instance deployments
+### Multi-instance deployment: Switching to the Enterprise Redis backend
 
 > [!NOTE]
-> The Redis backend is provided by the **Enterprise** plugin `@nocobase/app-plugin-jobs-redis` (`edition: "enterprise"`, `pluginPolicy: "preinstall-only"`). Community and Professional templates do not include it; Enterprise templates preinstall it in `devDependencies` only, so you must register it explicitly in `server/plugins.ts`.
+> The Redis execution backend is provided by the Enterprise plugin `@nocobase/app-plugin-jobs-redis`. Community and Professional templates do not include this plugin; Enterprise templates preinstall it without enabling it, so before using it you must explicitly register `@nocobase/app-plugin-jobs-redis/server` in `server/plugins.ts` on every producer and consumer instance.
 
-Register `@nocobase/app-plugin-jobs-redis/server` in `server/plugins.ts` on every producer and consumer instance, and configure `adapter: redis` in `config.yml`:
+After registering the plugin, switch the default backend to `redis` in `config.yml`:
 
 ```yaml
 jobs:
@@ -79,178 +313,12 @@ jobs:
         age: 604800
 ```
 
-- **No silent fallback**: Selecting `adapter: redis` without registering the plugin throws `JobsBackendNotRegisteredError` rather than falling back to `memory`.
-- **Redis requirements**: Enable persistence and set `maxmemory-policy noeviction`. Avoid Redis Cluster (if unavoidable, include a `{hash-tag}` in `namespace`). `removeOnComplete` defaults to `{ count: 1000 }` and `removeOnFail` to `{ age: 604800 }` (7 days, in seconds).
+- **No silent fallback**: Selecting `adapter: redis` without registering the Redis plugin throws `JobsBackendNotRegisteredError` and never silently falls back to `memory`.
+- **Redis operational requirements**: Enable persistence and set `maxmemory-policy noeviction`. Connecting to Redis Cluster is not recommended (if required, include a `{hash-tag}` in `namespace`). `removeOnComplete` defaults to `{ count: 1000 }` and `removeOnFail` defaults to `{ age: 604800 }` (7 days, in seconds).
 
-## One-off background jobs
+## Unit testing
 
-### Defining a Job class and payload rules
-
-Extend `Job<TPayload>` from `@nocobase/jobs` and declare its **own** `static jobName` (inherited `jobName` is rejected; no whitespace or `:`; constructor arity at most 1):
-
-```ts
-import { Job, type JobExecutionContext } from '@nocobase/jobs';
-
-export interface ExportOrdersPayload {
-  reportId: string;
-  branch: string;
-}
-
-export class ExportOrdersJob extends Job<ExportOrdersPayload> {
-  static readonly jobName = 'export-orders';
-
-  async execute(context: JobExecutionContext): Promise<void> {
-    context.signal.throwIfAborted();
-    await context.reportProgress(30);
-    // Run idempotent export logic
-    await context.reportProgress(100);
-  }
-}
-```
-
-`addJob()` strictly validates and deep-copies payloads as JSON, rejecting `undefined`, `NaN`/`Infinity`, `BigInt`, `Symbol`, functions, `Date`/class instances, circular references, sparse arrays, and accessor properties.
-
-### Registering, starting, and enqueuing in a Provider
-
-Resolve `jobExecutorServiceToken` from `@nocobase/app-server/jobs`: register job classes in `boot()`, start consumption in `start()`, and shut down in `shutdown()`:
-
-```ts
-import type { Application } from '@nocobase/app-server/application';
-import { jobExecutorServiceToken } from '@nocobase/app-server/jobs';
-import type { JobExecutor } from '@nocobase/jobs';
-import { ServiceProvider } from '@nocobase/service-provider';
-import { ExportOrdersJob } from '../jobs/export-orders.js';
-
-export default class ReportJobsProvider extends ServiceProvider<Application> {
-  readonly name = 'app/report-jobs';
-  private executor?: JobExecutor;
-
-  override async boot(): Promise<void> {
-    const jobs = this.app.container.resolve(jobExecutorServiceToken);
-    this.executor = jobs.getJobExecutor('app/reports');
-    this.executor.registerJob(ExportOrdersJob);
-  }
-
-  override async start(): Promise<void> {
-    // Pass { consume: false } on producer-only instances
-    await this.executor?.setup({ consume: true });
-  }
-
-  override async shutdown(): Promise<void> {
-    await this.executor?.shutdown();
-  }
-}
-```
-
-- `scope` names cannot contain `:`, `\`, whitespace, `.`, or `..` (at most one `/` in `@scope/name` format).
-- `const receipt = await executor.addJob(new ExportOrdersJob({ reportId, branch }))` returns `{ jobId, jobName, enqueuedAt }`.
-
-### Progress reporting and lifecycle events
-
-Call `await context.reportProgress(value)` (`0..100`) inside `execute()`, and subscribe locally via `executor.subscribe(listener)` for `JobStart`, `JobProgress`, `JobEnd`, and `JobError` (`reason: 'handler-not-registered' | 'execute-failed' | 'interrupted'`). Missing handlers fail immediately without retrying.
-
-## Recurring schedules
-
-### Declaring recurring rules with ScheduleExecutor
-
-Use `jobs.getScheduleExecutor(scope, name?)`. Each schedule must specify exactly one of `cron` or `every` (milliseconds):
-
-```ts
-import { APP_NS } from '@nocobase/i18n';
-
-const schedule = jobs.getScheduleExecutor('app/reports');
-
-await schedule.addJob({
-  name: 'daily-order-summary',
-  options: { cron: '0 2 * * *', tz: 'UTC' },
-  payload: { branch: 'all' },
-  meta: {
-    visibility: 'business',
-    title: { key: 'schedules.dailySummary.title', ns: APP_NS },
-    description: { key: 'schedules.dailySummary.description', ns: APP_NS },
-    overlap: 'skip',
-    pausable: true,
-    manualTrigger: true,
-  },
-  execute: async (context) => {
-    context.signal.throwIfAborted();
-    const count = await generateDailySummary(context.signal);
-    return { summarizedOrders: count };
-  },
-});
-
-await schedule.setup({ consume: true });
-```
-
-`ScheduleJobOption` fields:
-
-| Field | Description |
-| --- | --- |
-| `cron` / `every` | Exactly one: cron expression or interval in milliseconds |
-| `tz` | Timezone (defaults to `'UTC'`) |
-| `limit` | Maximum scheduled runs (manual `triggerNow()` runs do not consume `limit`) |
-| `startDate` / `endDate` | Active window; `startDate` cannot combine with `immediately: true`; `endDate <= Date.now()` removes any existing rule and stores nothing |
-| `immediately` | Whether to trigger once immediately on setup |
-
-Forbidden option keys: passing `enabled`, `retry`, `retries`, `attempts`, `timeout`, or `concurrency` on `job` or `job.options` throws immediately (use `meta.pausable`, backend `attempts`, `AbortSignal`, and `meta.overlap` instead).
-
-### Integrating with Scheduler via meta
-
-`ScheduleJobMeta` connects a recurring job to [Scheduler](scheduler.md) (`@nocobase/app-plugin-scheduler`) and rejects unknown keys:
-
-- `visibility`: `'internal'` (default, hidden), `'system'`, or `'business'` (auto-discovered in **System settings -> Automation -> Schedules** with run history).
-- `overlap`: `'skip'` (default, distributed DB lease fencing) or `'allow'`.
-- `pausable` (default `false`) and `manualTrigger` (default `false`): control UI pause/resume and Run now permissions.
-- `title` / `description`: plain strings or `{ key, ns }` localized labels. `execute` may return a `Record<string, unknown>` summary (automatically redacted).
-
-### Manual triggering, inspecting, and removing rules
-
-- `await schedule.triggerNow('daily-order-summary', { jobId?, payload? })`: runs immediately with fixed `attempts: 1` (`memory` requires a consuming executor; on Redis, duplicate `jobId` values are silently deduplicated while retained).
-- `getJob(name)`, `listJob(start, end)`, `countJob()` inspect rules; `removeJob(name)` deletes persistent rules (on shutdown call `shutdown()`, never `removeJob()`, and always re-register handlers on restart).
-- Subscribe via `schedule.subscribe(...)` for `ScheduleStart`, `ScheduleEnd`, `ScheduleError`, and `ScheduleSkipped`.
-
-## Retries, interruption recovery, and graceful shutdown
-
-- **Keep handlers idempotent**: Retries, shutdown recovery, and duplicate submissions can invoke the same business logic more than once. Protect DB writes with unique constraints or idempotency keys, and write files atomically. Enqueuing a job is not part of a DB transaction—for zero-loss post-commit triggers, use the [Message broker](message-broker.md) outbox.
-- **Ordinary failure vs. shutdown interruption**: `context.attempt` counts actual runs including recovery. When `executor.shutdown()` aborts `context.signal`:
-  - Calling `context.signal.throwIfAborted()` or throwing `JobInterruptedError` (only while `signal.aborted === true`) records `'interrupted'` and requeues the job without consuming `attempts`;
-  - Returning normally marks the job complete—never declare interruption after committing full business results.
-- **Shutdown order**: Shut down `ScheduleExecutor` first, stop accepting new enqueues, then shut down `JobExecutor` (`JobExecutorServiceProvider.shutdown()` closes any remaining executors as a safety net).
-
-## Offloading CPU-heavy work to worker threads
-
-Use `jobs.createWorker()` with `@nocobase/jobs/worker` to isolate CPU-bound tasks off the main event loop:
-
-```ts
-// server/workers/build-report.ts (module mode)
-import { WorkerJob } from '@nocobase/jobs/worker';
-
-export default class BuildReportWorker extends WorkerJob<{ rows: number }> {
-  static readonly jobName = 'build-report';
-
-  async execute(context) {
-    await context.reportProgress(50);
-    // Run CPU-intensive computation
-    await context.reportProgress(100);
-  }
-}
-```
-
-```ts
-// Register the worker job in your Provider
-const BuildReportJob = await jobs.createWorker<typeof BuildReportWorker>(
-  new URL('../workers/build-report.js', import.meta.url),
-  { abortTimeout: 5_000 },
-);
-executor.registerJob(BuildReportJob);
-```
-
-- Supports module mode (`WorkerJob` / `WorkerScheduleJob` with optional `createWorkerRpc`) and native mode `jobs.createWorker(entry, { mode: 'native', type: 'job' | 'schedule', name, ... })` (per-execution `workerOptions` must be a function if passing `transferList`).
-- `abortTimeout` defaults to `5000` ms (`0` terminates immediately on abort). Worker entry modules reload inside the thread, so import host symbols with `import type`.
-
-## Verification and testing
-
-Use `createTestJobExecutorService()` from `@nocobase/jobs/testing` for fast isolated unit tests without booting the full app, and drive schedules deterministically with `triggerNow()`:
+In unit tests, call the synchronous `createTestJobExecutorService()` helper exported from `@nocobase/jobs/testing` to create a test service backed by an isolated temporary directory without booting the full application. When testing recurring jobs, call `schedule.triggerNow()` and wait for the `ScheduleEnd` event via `schedule.subscribe(...)` before asserting:
 
 ```ts
 import { createTestJobExecutorService } from '@nocobase/jobs/testing';
@@ -263,12 +331,24 @@ afterEach(async () => {
   cleanup = undefined;
 });
 
-it('runs job retries and schedule triggerNow', async () => {
-  const harness = await createTestJobExecutorService({ attempts: 2 });
+it('runs a scheduled job via triggerNow', async () => {
+  const harness = createTestJobExecutorService({ attempts: 2 });
   cleanup = harness.cleanup;
 
-  const schedule = harness.service.getScheduleExecutor('test/reports');
+  const schedule = harness.service.getScheduleExecutor('@my-app/reports');
   let runs = 0;
+
+  let resolveDone!: () => void;
+  const done = new Promise<void>((resolve) => {
+    resolveDone = resolve;
+  });
+
+  schedule.subscribe(async (event) => {
+    if (event.name === 'ScheduleEnd' && event.jobName === 'ping') {
+      resolveDone();
+    }
+  });
+
   await schedule.addJob({
     name: 'ping',
     options: { cron: '0 0 1 1 *', tz: 'UTC' },
@@ -279,8 +359,18 @@ it('runs job retries and schedule triggerNow', async () => {
   });
   await schedule.setup({ consume: true });
   await schedule.triggerNow('ping');
+  await done;
+
   expect(runs).toBe(1);
 });
 ```
 
-Validate multi-instance competition and failover against real Redis with `@nocobase/app-plugin-jobs-redis` (see [Testing](../testing.md)).
+Multi-instance competing consumption and failover recovery must be verified against a real Redis environment with `@nocobase/app-plugin-jobs-redis` (see [Testing](../testing.md)).
+
+## Related documentation
+
+- [Scheduler](scheduler.md): Schedule admin UI, distributed overlap leases, run history, and online configuration
+- [Queues](queues.md): Task queues supporting delays, priorities, deduplication, and global rate limiting
+- [Message broker](message-broker.md): Cross-module asynchronous events backed by transactional Outbox and idempotent Inbox
+- [Service tokens](../../reference/service-tokens.md): Quick reference for core and plugin service token import paths
+- [Testing](../testing.md): Isolated test environments and integration test organization

@@ -3,7 +3,9 @@ title: 项目结构
 metaDescription: 快速了解 NocoBase 3 应用目录布局、业务代码落点、核心装配入口、Git 与依赖边界及日常开发命令。
 ---
 
-NocoBase 3 应用是一个标准的 ESM TypeScript 工程（`"type": "module"`，要求 Node.js `>= 24.0.0`），将前端、服务端、数据库与命令行代码放在同一个仓库中。你拥有仓库内的全部源码，直接在这里编写业务表、接口、页面和命令。
+按 [创建并启动应用](../../../manual/start/create-and-start.md) 生成并启动 `my-app/` 后，本篇回到项目源码本身，带你理清 NocoBase 3 应用的目录布局、业务代码落点、核心装配入口、Git 与依赖边界，以及日常开发命令。
+
+新建的 NocoBase 3 应用是一个标准的 ESM TypeScript 工程（`"type": "module"`，要求 Node.js `>= 24.0.0`），将前端、服务端、数据库与命令行代码放在同一个仓库中。你拥有仓库内的全部源码，可以直接在这里编写业务表、接口、页面和命令。
 
 ## 目录总览
 
@@ -58,11 +60,11 @@ my-app/
 | 编写后端业务服务与启动生命周期 | `server/providers/` | [服务与容器](../server/services-and-container.md) |
 | 编写自定义接口或开放数据接口 | `server/routes/` | [路由](../server/routes.md) |
 | 编写前端页面、菜单与复用组件 | `client/pages/`、`client/routes.ts`、`client/components/` | [页面、路由与菜单](../client/pages-and-menus.md)、[组件](../client/components.md) |
-| 新增配置段与环境映射 | `server/config/` 与 `config.example.yml` | [自定义配置](../configuration.md) |
+| 新增配置段与环境映射 | `server/config/` 与 `config.example.yml` | [服务端配置](../server/configuration.md)、[客户端配置](../client/configuration.md) |
 | 添加前后端多语言文案 | `client/locales/` 与 `server/locales/` | [前端多语言](../client/i18n.md)、[服务端多语言](../server/i18n.md) |
 | 编写自定义 CLI 命令与测试 | `cli/commands/`、`tests/` | [编写应用命令](../cli/app-commands.md)、[测试](../testing.md) |
 
-准备好动手时，可按 [开发第一个业务功能](first-feature.md) 走通一次完整的前后端开发流程。
+准备好动手时，可结合 [解剖第一个业务功能](first-feature.md) 查看一套完整的前后端业务代码如何组织。
 
 ## 需要留意的几条边界
 

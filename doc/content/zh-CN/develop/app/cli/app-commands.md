@@ -119,7 +119,10 @@ export default class OrdersSummaryCommand extends AppCommand {
 }
 ```
 
-- **`withApp(({ app, env }) => ...)`**：按当前应用配置自动加载并初始化服务端应用，回调结束后保证调用关闭流程释放数据库连接与句柄。避免绕过 `withApp()` 手动启动应用——如果运行时在 `withApp()` 之外打开且未关闭，CLI 退出前会向 `stderr` 输出告警并强制代为关闭。
+- **`withApp(({ app, env }) => ...)`**：按当前应用配置创建应用实例，并在回调结束或抛错后自动关闭并释放数据库连接与句柄。避免绕过 `withApp()` 手动启动应用——如果运行时在 `withApp()` 之外打开且未关闭，CLI 退出前会向 `stderr` 输出告警并强制代为关闭。在回调中可根据命令需要按三种深度读取配置（详见 [服务端 › 配置](../server/configuration.md)）：
+  - **仅静态配置（最快，不连库）**：直接调用 `app.config.get(...)` 读取 `defaults` + `config.yml` + `env`（不含数据库 `store` 覆盖）；
+  - **仅解析已注册服务**：先调用 `app.registerProviders()` 再从容器解析服务（仍未挂载数据库 `store`）；
+  - **完整配置与运行时服务**：先调用 `await app.start()`，读取包含数据库运行时 `store` 覆盖在内的最终生效配置与全部服务。
 - **`appPath()` 标志工厂**：自动解析相对应用根目录（`this.rootDir`）的文件路径，适配从子目录或 `dist/cli/index.js` 调用的场景。
 - **`cliCommand(args)`**：根据当前调用入口自动格式化提示命令（开发期渲染为 `pnpm nocobase ...`，构建产物渲染为 `node dist/cli/index.js ...`）。
 

@@ -1,209 +1,140 @@
 ---
 title: プラグインのアセンブリ仕組み
-metaDescription: NocoBase 3 の明示的な 3 ランタイム組み立てモデル、クライアントの React Provider 3 層整列とルート上書きパイプライン、サーバーのプラグイン解決と API ルート重複検査および上書き、CLI コマンドとビルドフックの組み立て、静的登録と eject 接収、Skills 同期ツールチェーンを解説します。
+metaDescription: "NocoBase 3 の明示的な 3 ランタイム静的アセンブリモデル、クライアントの 3 層 React Provider とページ上書き、サーバーの設定と /api インプレース置換パイプライン、CLI トピックのトリミングとビルドフック、静的登録、Eject、Skills 同期ツールチェーンを解説します。"
 ---
 
-NocoBase 3 は、実行時に `node_modules` やディレクトリを暗黙的に走査するのではなく、**明示的な静的アセンブリ**モデルを採用しています。クライアント、サーバー、CLI の 3 つのランタイムはそれぞれ独立した組み立てルートを持ち、ビルド時および起動時にアプリ本体と登録済みプラグインの提供内容を決定的に統合します。
+NocoBase 3 は**明示的な静的アセンブリ**モデルを採用しており、実行時に `node_modules` やアプリディレクトリを暗黙的に走査しません。アプリケーションのクライアント、サーバー、CLI の 3 つのランタイムはそれぞれ独立した組み立てルートを持ち、ビルド時および起動時にホスト宣言とすべてのプラグイン提供内容を決定的に統合します。
 
-このページでは、プラグインが各ランタイムへ組み込まれる流れ、ルート競合と上書きの解決規則、そして CLI の登録ツールチェーンの動作を解説します。全体の起動順序は[起動ライフサイクル](startup-lifecycle.md)を、プラグインパッケージのディレクトリ構成とマニフェスト規約は[プラグイン構造](../plugins/start/plugin-structure.md)を参照してください。
+> [!TIP]
+> このページは、プラグインが 3 つのランタイムへどのように組み込まれるか、競合や上書きがどのように防御されるか、そして CLI のソースコード自動編成ツールチェーンがどのように動作するかを理解したい開発者向けです。実際にプラグインを記述する場合は [プラグイン構成](../plugins/start/plugin-structure.md) および [プラグインの設定拡張](../plugins/extensions/configuration.md) を、起動と終了のフェーズ順序は [起動ライフサイクル](startup-lifecycle.md) を、5 層設定の読み込みは [設定読み込みの仕組み](configuration-loading.md) を参照してください。
 
-## 明示的な 3 ランタイム組み立てモデル
+## 明示的な 3 ランタイム静的アセンブリモデル
 
-アプリとプラグインは、パッケージの公開サブパスエクスポートと明示的な登録配列によって接続されます。パッケージをインストールしただけでは有効にならず、対応するランタイムの組み立てルート配列へ記述して初めてアセンブリに参加します。
+依存パッケージをインストールしただけではプラグインは有効になりません。プラグインの公開エクスポートを対応するランタイムの組み立てルート配列へ記述して初めて、そのランタイムのアセンブリに参加します。
+
+::figure plugin-assembly-overview | NocoBase 3 の明示的な 3 ランタイム静的アセンブリとツールチェーン循環
 
 ### 組み立てルートとパッケージ命名規約
 
-3 つのランタイムが使用する組み立てルート、登録ヘルパー、要素形式は `@nocobase/app-server/plugins/source-entries` に集約されています。
+3 つのランタイムはそれぞれ独立した組み立てルートファイル、登録関数、配列エントリの形式を持ちます。
 
-| ランタイム | アプリの組み立てルート | 登録ヘルパー | プラグインのエクスポート | 配列の要素形式 |
+| ランタイム | アプリの組み立てルート | 登録関数 | プラグインのエクスポートサブパス | 配列エントリの形式 |
 | --- | --- | --- | --- | --- |
-| Client | `client/plugins.ts` | `defineClientPlugins()` | `<package>/client` | ファクトリー呼び出し（例：`users()`） |
-| Server | `server/plugins.ts` | `defineServerPlugins()` | `<package>/server` | 値参照（例：`users`） |
-| CLI | `cli/plugins.ts` | `defineCliPlugins()` | `<package>/cli` | 値参照（例：`agents`） |
+| Client | `client/plugins.ts` | `defineClientPlugins()` | `<package>/client` | 呼び出し形式（例：`users()`） |
+| Server | `server/plugins.ts` | `defineServerPlugins()` | `<package>/server` | 値形式（例：`users`） |
+| CLI | `cli/plugins.ts` | `defineCliPlugins()` | `<package>/cli` | 値形式（例：`agents`） |
 
-アセンブリとツールチェーンは次の命名規約を共有します。
+アセンブリとツールチェーンは次の 4 つの統一規約に従います。
 
-- **プラグインとポータルの共通規約**：`@nocobase/app-cli` の `isPluginPackageName()` は、`app-plugin-*` と Enterprise 版マルチポータルの `app-portal-*` の両方のスコープ付きパッケージ名（`^@[a-z0-9][a-z0-9-]*\/app-(?:plugin|portal)-[a-z0-9]+(?:-[a-z0-9]+)*$`）を受け入れます。`pluginShortName()` やローカル識別子生成関数 `localNameFor()` も両者を統一的に扱います。
-- **配列順序がそのまま統合順序**：プラグインは配列に並ぶ順序で統合されます。配列要素とインポート文を削除すれば、そのランタイムでプラグインは無効になります。
-- **必要な入口のみをエクスポート**：プラグインは自身が提供するランタイム入口だけをエクスポートします（サーバー専用プラグインは `./client` を持たず、Skills 専用パッケージはランタイム入口を持ちません）。`package.json` の `nocobase.deprecatedEntries` に非推奨入口を記載しておけば、登録ツールは自動的にスキップします。
-- **非プラグインパッケージの明示的ラップ**：ロケールのみを提供する通常パッケージ（例：`@nocobase/audit`）も、`defineClientPlugin()` で明示的に包んで `client/plugins.ts` へ登録できます。
+- **2 つの接頭辞を共通認識**：スコープ付きの `app-plugin-*` とエンタープライズ版マルチポータルの `app-portal-*` の両パッケージ名を認識し、短縮名およびローカルインポート識別子の導出ルールを共有します。
+- **配列順序がそのまま統合順序**：プラグインは組み立てルート配列の先頭から順にマージされます。インポート文と配列項目を削除すれば、そのランタイムでプラグインを無効化できます。
+- **必要な入口のみをエクスポートし非推奨を宣言**：プラグインは自身が提供するランタイム入口のみをエクスポートすれば十分です（サーバー専用プラグインは `./client` 不要、Skills 専用パッケージはランタイム入口不要）。`package.json` の `nocobase.deprecatedEntries` に記載された廃止済み入口は、登録ツールが自動的にスキップします。
+- **非プラグインパッケージの明示的なラップ**：言語パックや軽量拡張のみを提供する通常パッケージ（`@nocobase/audit` など）も、`defineClientPlugin()` で明示的にラップして組み立てルートへ登録できます。
 
-### 静的インポートと宣言の境界
+静的な ES インポートを必須とすることで、**ビルド時に解析可能な境界**（バンドラーが未登録プラグインを成果物へ含めない）、**環境を問わず完全に決定的な起動順序**、そして**モジュール読み込み時の副作用ゼロ**（`define*Plugin()` は凍結された宣言オブジェクトまたはファクトリのみを返し、トップレベルでの DB 接続、タイマー起動、DOM 操作を禁止）の 3 つの利点が得られます。
 
-組み立てルートで動的走査ではなく静的 ES インポートを必須としている理由は 3 つあります。
+## クライアントプラグインのアセンブリ
 
-1. **ビルド時の解析可能性**：Vite、TypeScript、バンドラーがクライアントとサーバーの依存グラフを正確に追跡でき、未登録プラグインがビルド成果物へ混入しません。
-2. **決定的な起動順序**：ファイルシステムの列挙順に左右されず、どの環境でも同じソースやビルド成果物が同一順序で組み立てられます。
-3. **インポート時の副作用排除**：`defineClientPlugin()`、`defineServerPlugin()`、`defineCliPlugin()` は凍結された宣言とファクトリーを返すだけです。モジュールのトップレベルで DB 接続、バックグラウンド処理、DOM アクセスを行ってはいけません。
+クライアントランタイムでは、`resolveAppRuntime()` が `defineAppRuntime()` のホスト宣言と `client/plugins.ts` のプラグインを統合し、読み取り専用の `AppRuntimeContext` を生成します。
 
-## クライアントプラグインの組み立て
-
-ブラウザー側では、`@nocobase/app-client/runtime` の `resolveAppRuntime()` がアプリの `defineAppRuntime()` 宣言と `client/plugins.ts` の全プラグインを統合し、読み取り専用の `AppRuntimeContext` を生成します。
-
-```text
-defineAppRuntime() + client/plugins.ts
-  → createAppConfig()                        実行時設定と HTML 注入の公開設定を解決
-  → resolveAppClientContributions()          ルートツリー統合、除外剪定、React Provider 整列
-  → createI18nRuntime()                      アプリとプラグインのロケール収集（対応言語はアプリ基準）
-  → applyClientRouteComponentOverrides()     優先順位に従ってページコンポーネントローダーを置換
-  → resolveHeaderActions() / UserMenuItems() ヘッダー操作とアカウントメニュー統合、routeId 検証
-  → resolveLayoutExtensions()                ログイン後レイアウトの Provider とサイドパネル収集
-  → AppRuntimeContext                        ClientApplication の起動と描画へ渡す
-```
-
-各提供内容の統合ルールは次のとおりです。
-
-| 提供内容 | 提供元 | 統合と順序のルール |
+| クライアント提供内容 | 提供元 | 統合と順序のルール |
 | --- | --- | --- |
-| `serviceProviders` | アプリ、プラグイン | アプリ側を先頭に置き、続いてプラグイン登録順に追加（各項目に `{ packageName, source, options }` を付与） |
-| `reactProviders` | アプリ、プラグイン | `root`、`application`、`extension` の 3 層へ分類後、層内で `before` / `after` によるトポロジカルソートを実施 |
-| `routes` | アプリ、プラグイン | アプリルート、`/settings`、`/me` の 3 面を単一のルートツリーへ統合 |
-| `locales` | アプリ、プラグイン | 対応言語集合はアプリのロケールが決定し、プラグインは自身の `packageName` 名前空間へ登録 |
-| `headerActions` | アプリ、プラグイン | 一意の `name` で統合し `order` 昇順（同値は登録順）に並べてから `headerActionOverrides` を適用 |
-| `userMenuItems` | アプリ、プラグイン | 一意の `name` で統合し `order` 昇順に整列（独立 `overlay` コンポーネント対応）、`userMenuItemOverrides` を適用 |
-| `layoutExtensions` | プラグインのみ | 登録順に一意の `name` で `provider`（ログイン後レイアウトを包む）と `aside`（`AppLayoutProviders` と `AppAsideOutlet` で描画）を収集 |
+| `config` | アプリ、プラグイン | テンプレート不要のクライアント既定設定セクション。プラグイン間置換は `{ factory, replaces }` を明示宣言し、ホストの `client/config/` の同名セクションが自然に上書き |
+| `serviceProviders` | アプリ、プラグイン | アプリのプロバイダーを先頭に配置し、続いてプラグイン登録順に `{ packageName, source, options }` コンテキスト付きで追加 |
+| `reactProviders` | アプリ、プラグイン | `root`、`application`、`extension` の 3 層へ分類した後、同一層内で `before` / `after` による安定トポロジカルソートを実施 |
+| `routes` | アプリ、プラグイン | メインルート `/`、システム設定 `/settings`、個人設定 `/me` の 3 面を統合 |
+| `routeComponentOverrides` | アプリ、プラグイン、Eject | 「プラグイン → アプリ → Eject」の順で連結し、ページコンポーネントのローダーと表示方式のみを置換 |
+| `locales` | アプリ、プラグイン | アプリが対応する言語集合を基準とし、プラグインはそれぞれの `packageName` を名前空間として登録 |
+| `headerActions` / `userMenuItems` | アプリ、プラグイン | 一意の `name` で統合して `order` 昇順に整列（同値は登録順を保持）し、対応する `Overrides` で非表示または置換を適用 |
+| `layoutExtensions` | プラグインのみ | 登録順に一意の `name` でログイン後レイアウトの `provider` とサイドドロワー `aside` を収集 |
 
-### React Provider の 3 層モデルと層内トポロジカルソート
+### React Provider の 3 層分離と同一層内トポロジカルソート
 
-クライアントの React Provider は、`normalizeReactProviderLayer()` と `sortReactProviders()` によって外側から内側へ 3 つの固定階層に整列されます。
+クライアントの React Provider は外側から内側へ 3 つの固定層に分かれています。**外層の `root`**（アプリ専用。グローバルテーマやエラーバウンダリーなど）、**中層の `application`**（アプリ専用の既定層）、そして**内層の `extension`**（プラグイン専用。常にアプリの基盤コンテキストの内側に配置され、ルート層を奪えない）です。プラグインがアプリ層を指定した場合や、アプリが拡張層を指定した場合は起動時に即座にエラーとなります。
 
-```text
-外側  root         アプリ専用（グローバルテーマ、エラーバウンダリーなどのルートコンテキスト）
-  ↓
-中間  application  アプリ専用（アプリ Provider の既定層）
-  ↓
-内側  extension    プラグイン専用（プラグイン Provider の既定層）
-```
+各プロバイダーは完全修飾された一意 ID `<packageName>:<name>` を持ちます。層内の `before` / `after` 制約は同一層内の既存 ID のみを参照でき、安定した Kahn 法のトポロジカルソートで整列されます（制約がない場合は元の登録順で取り出されます）。層をまたぐ参照、存在しないターゲット、循環依存はいずれも即座に起動を中断します。
 
-整列には次の厳格な制約が適用されます。
+### 3 面ルートの統合、剪定、上書き検証
 
-- **層所有権の強制**：プラグインが `root` や `application` を指定した場合、またアプリが `extension` を指定した場合は即座にエラーとなります。これによりプラグインのコンテキストが常にアプリの基盤コンテキストの内側に配置されます。
-- **パッケージ修飾 ID**：各 Provider は `<packageName>:<name>` の ID を持ち、重複名は解決時に拒否されます。
-- **同一層内の `before` / `after` 制約**：`before` と `after` 配列には完全な `<packageName>:<name>` ID を指定し、**同一層内**の Provider のみを参照できます。層をまたぐ参照、重複指定、存在しない対象はいずれもエラーになります。
-- **安定トポロジカルソートと循環検出**：`sortReactProviderLayer()` は各層内で Kahn 法によるトポロジカルソートを実行し、入次数 0 の候補は元の登録インデックス昇順で取り出すため、制約のない部分の順序が安定します。循環依存が存在する場合は循環経路を明示したエラーを投げます。
+`defineAppRoutes()`（アプリルート）、`defineSystemSettingsRoutes()`（既定 `/settings`。アプリ側で `systemSettingsRoutes: false` とすれば無効化可）、`definePersonalSettingsRoutes()`（既定 `/me`。アプリ側で `personalSettingsRoutes: false` とすれば無効化可）は単一のルートツリーへ統合され、認証、認可、遅延読み込みの仕組みを共有します。設定カテゴリーを編成する `defineSettingsCategories()` を呼び出せるのはアプリのみであり、プラグインは新カテゴリーの追加か既存カテゴリーへの所属のみ行えます。
 
-### ルートツリーの統合、UI 上書き、ショートカット検証
+統合後のルートツリーと UI 拡張は次の 3 段階の処理を通過します（下図の左カラムに対応）。
 
-`resolveAppClientContributions()` は 3 つのルート宣言ヘルパーを単一のルートツリーへ統合し、認証、認可、パンくず、遅延読み込みを共通化します。
+1. **ルート剪定（`excludedRouteIds` と `disabled`）**：パッケージ修飾 ID に一致するノードとそのサブツリーを除外し、空になった非カテゴリーグループを自動削除します（共有設定カテゴリーは維持）。除外項目は除外表へ記録され、「意図的な除外」と「指定ミス」を区別します。
+2. **ページコンポーネント上書き（`routeComponentOverrides`）**：上書きソースは「プラグイン → アプリ → Eject」の順で連結され、除外済みの `routeId` は自動スキップされます。同一 `routeId` への重複上書きは禁止され、対象は実在するページでなければなりません（グループや未定義ルートへの指定は不可）。上書きではコンポーネントローダーと任意の `presentation` のみを差し替え、元のパスと権限メタデータは保持されます。
+3. **ヘッダー / メニュー上書きとショートカット検証**：`headerActionOverrides` と `userMenuItemOverrides` が未登録の `name` を参照すると即座にエラーとなります。起動時にはヘッダーアクション、アカウントメニュー、サイドバーショートカットが参照するすべての `routeId` も検証され、対象は実在するページである必要があります。アプリが意図的に除外したページを指している場合は検証を通過し、該当ショートカットが自動的に除外されます。
 
-- **`defineAppRoutes()`**：アプリ本体のページ面。アプリのルートパス直下にマウントされます。
-- **`defineSystemSettingsRoutes()`**：システム設定面。既定で `/settings`（`SYSTEM_SETTINGS_ROUTE_PATH`）配下にマウントされ、`systemSettingsRoutes: false` で無効化できます。`account`、`ai`、`messages`、`automation`、`data`、`application`、`system`、`other` の 8 つの組み込みカテゴリー（`SYSTEM_SETTINGS_CATEGORIES`）を持ちます。
-- **`definePersonalSettingsRoutes()`**：個人設定面。既定で `/me`（`PERSONAL_SETTINGS_ROUTE_PATH`）配下にマウントされ、`personalSettingsRoutes: false` で無効化できます。`account` と `integrations` の組み込みカテゴリー（`PERSONAL_SETTINGS_CATEGORIES`）を持ちます。
-- **設定カテゴリーの編成権**：`defineSettingsCategories()` を使って設定カテゴリーを再編成できるのはアプリのみです。プラグインは独自カテゴリーを追加するか、既存カテゴリーへページを所属させます。
+## サーバープラグインのアセンブリ
 
-組み立て後のルートツリーと UI スロットは次の 3 段階を通過します。
+サーバー側では `resolveAppServerPlugins()`、`resolveAppRuntime()`、`Application` が連携して解析と組み立てを行います。プラグインは `defineServerPlugin()` で `packageName`、絶対パス `baseDir`、および各種提供内容を宣言します。
 
-1. **除外と無効化（`excludedRouteIds` と `disabled`）**：URL パスを占有する前に、`excludeRoutes()` がパッケージ修飾 ID に一致するノードとその子孫、および空になった非カテゴリーグループを剪定します（共有設定カテゴリーは残ります）。除外または無効化されたエントリは `excludedRoutes` に `'page'` または `'group'` として記録され、意図的な除外と指定ミスを区別できるようにします。
-2. **ルートコンポーネント上書き（`applyClientRouteComponentOverrides()`）**：上書き定義は**プラグインの `routeComponentOverrides` → アプリの `routeComponentOverrides` → `sourceExtensions` のルート上書き**の順で連結され、除外済み `routeId` は自動的にスキップされます。同一 `routeId` への重複上書き、存在しないルートやグループ（`componentLoader` を持たないノード）への指定はエラーになります。パス、認証、権限メタデータを維持したままコンポーネントローダーと任意の `presentation`（`'inherit'` 指定可）のみを差し替えます。
-3. **スロット上書きとショートカット検証**：
-   - アプリは `headerActionOverrides` と `userMenuItemOverrides` により `name` 指定で非表示（`hidden: true`）や `component`、`order`、`badge`、`overlay` の置換を行えます。未登録の `name` を指定するとエラーになります。
-   - `assertShortcutTargets()` は、`headerActions`、`userMenuItems`、およびルートサイドバーの `primaryAction` と `footerItems` が指定する `routeId` を起動時に検証します。対象は必ず実在するページである必要があり、グループ指定や未定義 ID は起動失敗となります。アプリが意図的に除外したページを指す場合は検証を通過し、最終的な表示リストから自動除外されます。サイドバーリンクでは表示タイトル（`link.title`、対象ページの `navigation.title`、または `breadcrumb.title`）の有無も検証されます。
-
-## サーバープラグインの組み立て
-
-サーバー側では、`@nocobase/app-server/plugins` の `resolveAppServerPlugins()`、`@nocobase/app-server/runtime` の `resolveAppRuntime()`、および `Application` が連携して組み立てを行います。
-
-### サーバー提供内容の解決とデータベースタスクマニフェスト
-
-サーバープラグインは `defineServerPlugin()` で `packageName`、絶対パス `baseDir`、各種提供内容を宣言します。
-
-| サーバー提供内容 | 解決タイミングと場所 | 動作と制約 |
+| サーバー提供内容 | 組み立てタイミング | 主な制約と挙動 |
 | --- | --- | --- |
-| `configVariants` | `resolveAppRuntime()` 内の `registerPluginConfigVariants()` | `loadSectionEnvironment()` による環境変数読み込み**より前**に設定エンジンへ統合され、動的変種の環境変数やマスキング規則を有効化（詳細は[設定読み込みの仕組み](configuration-loading.md)） |
-| `requiredConfigSections` | プラグイン定義または Provider クラスの静的プロパティ | Provider を生成せずに静的検査できる必須設定セクション（`config check` などで検証） |
-| `serviceProviders` | `Application.addRuntimeContributions()` | プラグインの `serviceProviders` を登録順に登録し、その後にアプリ自身の `serviceProviders` を登録 |
-| `routes` | `Application.registerRoutes()` | `scope: 'api'`（共通 `/api` ルーター配下）と `scope: 'root'`（ルート `/` 配下）に分離 |
-| `httpMiddleware` / `apiMiddleware` | `Application.addHttpMiddleware()` / `addApiMiddleware()` | `httpMiddleware` はルート Hono ルーターへ登録、`apiMiddleware` は `/api` の `requestIdMiddleware` と `noSniffMiddleware` の後、`installApiLimits` とハンドラーの前に登録 |
-| `locales` | `Application.addLocaleNamespace()` | DB 起動と設定ストア接続後に登録。起動時は既定言語のみ読み込み、他言語はリクエスト時に遅延読み込み |
-| `database` | `resolveAppServerPlugins()` と `createAppDatabaseTaskContributions()` | 既定接続および名前付き接続のマイグレーションとシードディレクトリを解決 |
+| `config` | `resolveAppRuntime()`（DB 接続前） | テンプレート不要の既定設定セクション。`{ factory, replaces }` で他プラグインの同名セクションを明示置換でき、ホストの `server/config/` が自然に上書き。`config`、`database`、`secrets`、`server`、`snowflake` などの予約ブートストラップセクションの宣言は禁止 |
+| `configVariants` | 環境変数読み込み前 | `env` 層の解決より前に設定エンジンへ統合し、動的変種フィールドの環境変数マッピングとマスキング規則を有効化（詳細は [設定読み込みの仕組み](configuration-loading.md)） |
+| `requiredConfigSections` | プラグイン定義または Provider の静的プロパティ | 依存する設定セクションを静的宣言し、`config check` がプロバイダーを生成せずに検証できるようにする |
+| `serviceProviders` | `Application.addRuntimeContributions()` | まずすべてのプラグインのプロバイダーを登録順に追加し、その後にアプリ自身のプロバイダーを登録 |
+| `routes` | `Application.registerRoutes()` | `scope: 'api'`（共通の `/api` ルーター配下）と `scope: 'root'`（ルートルーター `/` 配下）を分離 |
+| `locales` | DB と設定ストア接続後 | 起動時は既定言語のみ読み込み、他言語はリクエストに応じて遅延読み込み |
+| `database` | データベースタスク解決段階 | 既定接続および名前付き接続のマイグレーションとシードディレクトリを解決 |
 
-データベースタスクの組み立てには 2 つの重要な仕組みがあります。
+> [!NOTE]
+> グローバルな HTTP ミドルウェアと API ミドルウェアはアプリ側の機能であり、ホストが `Application` の `addHttpMiddleware()` と `addApiMiddleware()` で登録します。`defineServerPlugin()` のプラグイン宣言フィールドではありません。
 
-- **既定接続と名前付き接続の解決**：`resolveAppServerPlugins()` は `baseDir` が絶対パスであることを検証し、上位ディレクトリをたどって一致する `package.json` を特定します。すべてのデータベース相対パスは `./` で始まり `..` を含まないことが必須です。既定接続用のフラットな `migrations` / `seeds` に加え、`database.connections.<name>` による名前付き接続（パス省略時は `./database/<name>/migrations` と `./database/<name>/seeds` を既定使用）も解決できます。
-- **`nocobase-db-manifests` によるタスク整合性**：TypeScript のマイグレーションとシード履歴はソーステキストの SHA-256 チェックサムで管理されます。データベースタスクを持つプラグインはビルド後に `nocobase-db-manifests` を実行し、コンパイル済みタスクにマーカーを付与して各 `migrations` と `seeds` ディレクトリ隣に `.manifest.json`（`sourceChecksum` と `artifactChecksum` を記録）を出力する必要があります。ローダーはインポート前に成果物を検証し、`sourceChecksum` で履歴を照合するため、ソース実行とコンパイル済み実行で同一のタスク ID を共有できます。
+### マルチ接続データベースパスと `nocobase-db-manifests`
 
-旧式の `queue.jobs` 自動検出フィールドは非推奨となり無視されます（起動時に一度だけ警告を出力）。キューのハンドラーは Provider の `boot()` 内で `queueServiceToken` 経由で明示登録してください。
+サーバープラグイン解析では `baseDir` が絶対パスであることを必須とし、すべてのデータベースサブパスが `./` で始まり `..` を含まないことを検証します。プラグインはフラットな既定接続用の `migrations` / `seeds` に加え、`database.connections.<name>` で名前付き接続のタスクを宣言できます（パス省略時は既定で `./database/<name>/{migrations,seeds}` を解決します）。
 
-### API ルートの重複検査とインプレース上書きパイプライン
+マイグレーションとシードの履歴は TypeScript ソーステキストの SHA-256 チェックサムで管理されるため、データベースタスクを含むプラグインはビルド後に `nocobase-db-manifests` を実行し、コンパイル済み `migrations` と `seeds` ディレクトリの隣に `.manifest.json`（`sourceChecksum` と `artifactChecksum` を併記）を生成する必要があります。実行時ローダーはインポート前に成果物の完全性を検証し、`sourceChecksum` で履歴テーブルを照合することで、ソース実行とビルド済み実行が同じタスク ID を共有できるようにします。
 
-Hono は登録順にルートを照合するため、同一メソッドとパスの重複登録があると後続のルートは警告なく死蔵されます。これを防ぐため、`Application.registerRoutes()` は `/api` を公開する前に重複検査とインプレース上書きパイプラインを実行します。
+### `/api` ルートの重複排除とインプレース上書きパイプライン
 
-```text
-1. api 用 Hono ルーター生成（requestId、noSniff、apiMiddleware、installApiLimits、api.onError）
-2. scope: 'api' と scope: 'root' の各ルートおよび apiRouteOverrides のルーターを構築
-3. フレームワーク内蔵 API ルーターを追加（apiDocsToken があれば /swagger、cliToken があれば /cli と /api/cli/manifest）
-4. boot() 中に apiDocsToken へ登録された実行時転送ルート forwardedApiRoutes を収集（例：Multi-portal の /api/portals/*）
-5. assertNoDuplicateApiRoutes([...apiRouters, ...forwardedRouters])
-     └─ パラメーター名を正規化（/users/:id と /users/:userId は同一扱い）、ミドルウェアを除外して競合時に起動を停止
-6. planApiRouteOverrides({ routers: apiRouters, forwarded: forwardedRouters, overrides: overrideRouters })
-     └─ 上書きルーターの形式と対象を検証し、インプレース配置計画を作成
-7. overrides.mount(api) → apiNotFoundHandler → ルートへ /api マウント → root ルートマウント → apiDocs 接続
-```
+Hono ルーターは登録順にリクエストを照合するため、同名のルートが後から重複登録されると警告なく無効化されてしまいます。これを防ぐため、`Application.registerRoutes()` は `/api` をマウントする前に完全な重複排除とインプレース上書きパイプラインを実行します。下図では前述のクライアント側防御ラインとサーバー側 `/api` 上書きパイプラインを左右対比で示しています。
 
-`planApiRouteOverrides()` は次の挙動を厳格に保証します。
+::figure plugin-override-pipelines | クライアントおよびサーバーの競合防御と上書きパイプライン
 
-- **元の位置でのインプレース置換**：同一メソッドと正規化パターンを持つ既存ルートを上書きする場合、元ルートのエントリを省き、その正確な位置へ上書き側のエントリをマウントします。そのため `/users/options` の後に `/users/:userId` が登録されている場合でも、後者の上書きが前者の静的ルート照合順を崩しません。
-- **キャッチオールルートの前方差し込み**：完全一致するルートがなく `/auth/*` のようなキャッチオールルートが処理するパスを上書きする場合、そのキャッチオールの直前に上書きルートを挿入して該当パスだけを接収します。
-- **上書きルーターの厳格な形状制約**：上書きルーターには具体的な HTTP メソッドのエンドポイントとそのインラインミドルウェアのみを記述でき、`use()`、ワイルドカード `all()`、別パスのミドルウェアは拒否されます。
-- **安全なフェイルファスト検証**：一致先が存在しない上書き（プラグイン更新でルートが削除または改名された場合など）、アプリ自身のルート（`own: true`）への上書き、プラグインの実行時ディスパッチャー配下のルート（`mounted: false`）への上書き、同一エンドポイントへの二重上書きはいずれも起動失敗となります。
-- **ドキュメントと検査の一貫性**：上書きは `apiDocs.attach()` より前に `api` ルーターへ反映されるため、Swagger（`/api/swagger`）、`/api/cli/manifest`、`inspectApiRoutes(app)` のすべてが上書き後の実ルートをそのまま報告します。また `/api` は `root` ルーターより先にマウントされるため、SPA の `/*` フォールバックが未知の API パスへ HTML を返すこともありません。
+`assertNoDuplicateApiRoutes()` と `planApiRouteOverrides()` は次の 4 つの保証を担保します。
 
-## CLI プラグインの組み立て
+- **パラメーター名正規化による重複検出**：すべての `scope: 'api'` ルート、組み込みの `/swagger` および `/cli` ルート、`boot()` 中に登録された実行時転送ルート `forwardedApiRoutes` を集約し、`/users/:id` と `/users/:userId` を同一パターンへ正規化します（ミドルウェアではなくエンドポイントのみを検査）。競合が見つかると即座に起動を中断します。
+- **順序を保つインプレース置換とワイルドカード前方差し込み**：通常ルートを上書きする場合、新しいエンドポイントが**元ルートの位置をそのまま置き換えます**（例えば `/users/:userId` を上書きしても、その前に登録された静的ルート `/users/options` の照合順を乱しません）。対象がワイルドカードルート（`/auth/*` など）で処理される場合は、ワイルドカード直前に上書きエンドポイントを挿入して該当パスのみを引き継ぎます。
+- **暗黙の失効を防ぐ厳格な境界**：一致先のない宙ぶらりんの上書き（プラグイン更新でパス名が変更された場合など）、アプリ自身のルートの上書き（アプリソースを直接修正すべき）、実行時転送ルートの上書き、同一エンドポイントへの重複上書き、または上書きルーター内での `use()` やワイルドカード `all()` の使用は、いずれも即座に起動を中断します。
+- **マウント順とドキュメント自省の一致**：上書き適用済みの `/api` と `apiNotFoundHandler` を先にマウントし、その後に `root` 級ルートをマウントします（SPA の `/*` が未知の API パスを吸い込むのを防ぐため）。最後に `apiDocs.attach()` を呼び出すことで、`/api/swagger`、`/api/cli/manifest`、`inspectApiRoutes(app)` がすべて実際に有効なルートを参照するようにします。
 
-CLI ランタイムは `@nocobase/app-cli` が管理し、`defineCliPlugin()` で宣言したプラグインをアプリの `cli/plugins.ts` 内で `defineCliPlugins()` にまとめて登録します。
+## CLI アセンブリとビルドフック
 
-### トピック導出、コマンド、ビルド時トリミング
+コマンドラインプラグインは `defineCliPlugin()` で宣言し、`cli/plugins.ts` で `defineCliPlugins()` により集約します。アセンブリ時には次の 3 種類の制約が適用されます。
 
-`defineCliPlugin()` はトピックの所有権とコマンド構造を組み立て時に検証します。
+- **トピック導出と拡張**：パッケージ名のスコープと `app-plugin-` / `app-portal-` 接頭辞（非プラグインパッケージは末尾の `-cli`）を自動除去してトップレベルトピックを決定します。明示指定した `topic` が導出結果と一致しない場合は即座にエラーとなります。拡張プラグインは `extendsTopic`（`topic` と排他）を宣言して既存プラグインのトピック配下へサブコマンドを追加でき、新しいトップレベル名前空間を消費しません。
+- **2 系統のコマンドと開発専用トリミング**：`commands` と `rootCommand` はソースワークスペースとビルド成果物 `dist/cli/index.js` の両方で利用できます。一方、`devCommands` と `devRootCommand`（`rootCommand` と排他）はソースワークスペースのみに残され、アプリのビルド時に `dist/` から自動的に除外されます。コマンドクラスはバージョン違いによる `instanceof` 不一致を避けるためダックタイピングで検証され、コロン区切りの階層サブコマンドにも対応します。
+- **ビルドおよび開発パイプラインフック**：
 
-- **トップレベルトピックの自動導出**：`pluginTopicFor()` がパッケージ名からスコープと `app-plugin-` または `app-portal-` 接頭辞（非プラグインパッケージの場合は末尾の `-cli` 接尾辞）を取り除いてトピックを決定します。例えば `@nocobase/app-plugin-scheduler` は `scheduler`、`@nocobase/audit-cli` は `audit` となります。導出結果と異なる `topic` を明示するとエラーになります。
-- **既存トピックの拡張（`extendsTopic`）**：コンパニオンや商用拡張プラグイン（例：`@nocobase/app-plugin-approvals-pro`）は `extendsTopic: 'approvals'` を指定することで、新しいトップレベル名を占有せず既存トピック配下へサブコマンドを追加できます。`extendsTopic` と `topic` は併用できません。
-- **実行時コマンドと開発専用コマンドの分離**：
-  - `commands`：ソース環境とビルド済み `dist/cli/index.js` の両方で利用できるコマンド。
-  - `devCommands`：ソース環境専用のコマンド（コード生成、静的検証、コンパイル補助など）。ビルド時に `dist/` から自動的に除外されます。
-  - `rootCommand` / `devRootCommand`（排他）：`nocobase <topic>` を直接実行したときに動くルートコマンド。`devRootCommand` もビルド時に除外されます。
-- **ダックタイピング検証とネストトピック**：コマンドクラスは `instanceof` ではなく静的 `run` メソッドの有無で検証されるため、別コピーの `@oclif/core` でコンパイルされたプラグインも読み込めます。階層サブコマンドはコロン区切り（`'artifact:build'` は `nocobase <topic> artifact build`）で宣言し、`topics` に記述した説明は配下に実在するコマンドがあることを検証します。
-
-### ビルドおよび開発パイプラインフック
-
-CLI プラグインはアプリのビルドおよび開発パイプラインにもフックコマンドを差し込めます。
-
-| パイプライン | フィールド | ステージ | 実行タイミング |
+| パイプライン | フィールド | 利用可能ステージ | 発火セマンティクス |
 | --- | --- | --- | --- |
-| `pnpm build` | `buildHooks` | `beforeBuild`、`afterClientBuild`、`afterServerBuild`、`afterBuild` | 成果物の準備段階に応じて実行。`beforeBuild` は `dist` のクリア**後**に走るため、`dist` への安全な書き出しが可能 |
-| `pnpm dev` | `devHooks` | `beforeDev` | `pnpm dev` は常駐のクライアントとサーバーを並列起動して終了しないため、起動前ステージのみ存在 |
+| `pnpm build` | `buildHooks` | `beforeBuild`、`afterClientBuild`、`afterServerBuild`、`afterBuild` | 成果物の準備ポイントごとに発火。`beforeBuild` は `dist` クリア**後**に実行されるため、フックから直接 `dist` へ書き出し可能 |
+| `pnpm dev` | `devHooks` | `beforeDev` | 開発モードではフロントエンドとサーバーの常駐プロセスを並列起動するため、起動前ステージのみ存在 |
 
-各 `AppCliHook` は `command: string[]` 配列と任意の `label` で定義します。シェルを介さず直接プロセスを起動するため、空白を含む引数でもプラットフォーム間で挙動が一致します。`&&` やパイプ、環境変数プレフィックスなどのシェル構文は意図的に非対応であり、複数手順が必要な場合はフックを分割するか専用コマンドとして実装します。
+各フックは `command: string[]` 配列で宣言しシェルを介さず直接子プロセスを起動するため、空白文字のエスケープやクロスプラットフォーム差異を回避できます。なお `&&`、パイプ、インライン環境変数プレフィックスは意図的に非対応としています。
 
-## 静的登録、Eject 接収、Skills 同期ツールチェーン
+## ソースコード編成ツールチェーン：登録、Eject、Skills 同期
 
-組み立てルートが明示的なソースファイルであるため、`@nocobase/app-cli` は手書きコードを壊さずにプラグイン登録、ソース接収、AI エージェント向け Skills 同期を自動化するツールチェーンを備えています。
+明示的な組み立てルートを中心に、CLI は手書きコードを壊さずにプラグイン登録、ソースコード引き継ぎ、AI 支援ガイドの同期を自動化する 3 つの仕組みを備えています。
 
-### 最小テキストスプライスと設定セクションの自動配線
-
-`pnpm nocobase plugin register`、`unregister`、`remove`、`inspect` は計画（plan）と適用（apply）を分離しており、`--dry-run` で正確な変更内容を事前確認できるほか、失敗時のロールバックにも対応します。
-
-- **AST 位置に基づく最小テキストスプライス**：`@nocobase/app-server/plugins/source-entries` が `@babel/parser` で `client/plugins.ts`、`server/plugins.ts`、`cli/plugins.ts` の正確なバイトオフセットを解析し、対象のインポート文と配列要素だけを局所的に差し替えます（アプリ側に Prettier が入っていればアプリの Prettier 設定で整形）。開発者が書いたコメントや無関係な配列順序はバイト単位で保持されます。
-- **エクスポート面に応じた安全な登録**：書き込み前にプラグインの `package.json` の `exports`（`./client`、`./server`、`./cli`）と `nocobase.deprecatedEntries` を確認し、存在しない入口や非推奨入口をスキップすることで解決不能なインポートの混入を防ぎます。
-- **`nocobase.appConfig` の自動配線**：プラグインが `package.json` の `nocobase.appConfig`（`namespace`、`configFile`、任意の `replaces`）を宣言している場合、`planConfigRegistration()` が設定テンプレートを `server/config/<configFile>` へ配置し `server/config/index.ts` へ自動登録します。登録解除時の `planConfigUnregistration()` は、アプリ側で改変済み（`customized`）、他ファイルから参照中（`referenced`）、別プラグインと共有中（`shared`）の設定ファイルを保護し、自動削除を停止します。
-
-### ソースの Eject 接収と Skills 同期
-
-プラグインのページや API ルートをソースコードレベルでカスタマイズする場面では、CLI が上書きファイルと Skills を一貫して管理します。
-
-- **Eject コピーとバージョンハッシュヘッダー**：`pnpm nocobase plugin eject` は宣言済みの接収可能ユニットを `client/overrides/<package>/...` または `server/overrides/<package>/...` へコピーします（Eject 対象外ルートに対するアプリ手書きの上書きは予約ディレクトリ `server/overrides/_app/` に配置します）。各コピーの先頭行には次の追跡ヘッダーが付与されます。
+- **`plugin register` / `unregister` による AST ベースの局所テキスト編集**：コマンドは `plan/apply` の 2 段階設計（`--dry-run` プレビューと失敗時のスナップショットロールバックに対応）を採用し、AST のバイトオフセットを使って `client/plugins.ts`、`server/plugins.ts`、`cli/plugins.ts` の該当箇所のみを局所編集します。手書きのコメント、空行、既存順序をそのまま保持しつつ、`exports` と `nocobase.deprecatedEntries` を照合して無効なインポートの書き出しを防ぎます。設定セクションは `defineServerPlugin({ config })` / `defineClientPlugin({ config })` によるテンプレート不要の直接登録を優先し、旧式の `nocobase.appConfig` を宣言するプラグインについては登録時に `server/config/` へ自動コピーおよび接続し、解除時にカスタマイズ済み、参照中、共有中のいずれかに該当するファイルは誤削除を防ぐため自動保持します。
+- **`plugin eject` によるソース引き継ぎと全体再生成**：プラグインが宣言した引き継ぎ可能ユニットを `client/overrides/<package>/...` または `server/overrides/<package>/...` へコピーし（アプリ側で手書きする非プラグインルートの上書きは予約ディレクトリ `server/overrides/_app/` へ配置）、先頭行へバージョンと SHA-256 の追跡ヘッダーを自動付与します。
 
   ```ts
   // Ejected from @nocobase/app-plugin-users@1.0.0: client/pages/users/users.tsx (sha256:a1b2c3d4e5f6) units: users
   ```
 
-- **登録モジュールの全体再生成**：`client/overrides/index.ts` と `server/overrides/index.ts` は差分パッチではなく、ディスク上のコピー群から毎回全体を再生成し、`client/runtime.ts` の `routeComponentOverrides` および `server/runtime.ts` の `apiRouteOverrides` へ接続されます。プラグイン更新後は `pnpm nocobase plugin eject --status` で記録済み SHA-256 ハッシュと最新版を比較できます。手順の詳細は[ソースのカスタマイズと Eject](../plugins/delivery/source-customization.md)を参照してください。
-- **Skills 同期とシンボリックリンクミラー**：`pnpm nocobase skills sync` は直接依存関係と 3 つの組み立てルートから登録済みパッケージを読み取り、各パッケージの `skills/` 配下にある `nocobase-` 接頭辞のディレクトリを `.agents/skills/` へ同期し、所有権を `.agents/.skills-sync.json` に記録します（`.agents/rules/` やアプリ独自の非同期ドキュメントには一切触れません）。同時に `.claude/skills/` へ相対シンボリックリンクを作成し、各コーディングエージェントが単一の最新スキルを参照できるようにします。
+  `client/overrides/index.ts` と `server/overrides/index.ts` は部分パッチせず、常にディスク上のコピーから全体を再生成して `routeComponentOverrides` / `apiRouteOverrides` へ接続します。プラグイン更新後は `pnpm nocobase plugin eject --status` で上流側の変更を検出できます（詳細は [ソースコードカスタマイズ](../plugins/delivery/source-customization.md)）。
+- **`skills sync` によるスキル同期とミラーリング**：アプリの直接依存関係および 3 ランタイムの登録済みプラグインから `skills/nocobase-*` ディレクトリを読み取り、`.agents/skills/` へ同期して `.agents/.skills-sync.json` に所有権を記録します（`.agents/rules/` やアプリ固有ファイルには一切触れません）。同時に `.claude/skills/` へ相対シンボリックリンクを作成し、異なる AI コーディングエージェントが同一の最新ガイドを参照できるようにします。
 
 ## 関連ドキュメント
 
-- クライアント、サーバー、CLI の起動順序とライフサイクルフック：[起動ライフサイクル](startup-lifecycle.md)
-- 設定レイヤー、プラグインの `configVariants`、起動時検証：[設定読み込みの仕組み](configuration-loading.md)
-- プラグインのディレクトリ構成、エクスポート、マニフェスト規約：[プラグイン構造](../plugins/start/plugin-structure.md)
-- `plugin eject` によるページと API ルートの接収手順：[ソースのカスタマイズと Eject](../plugins/delivery/source-customization.md)
-- コアパッケージと組み込みプラグインの一覧：[パッケージとプラグイン一覧](../reference/packages-and-plugins.md)
+- フェーズバリアと 3 ランタイムの起動順序：[起動ライフサイクル](startup-lifecycle.md)
+- コンテナ状態機械とパッケージ間のトークン統一：[依存性注入コンテナ](dependency-injection.md)
+- 5 層設定マージ、テンプレート不要のプラグイン設定と変種：[設定読み込みの仕組み](configuration-loading.md)
+- プラグイン設定宣言、プラグイン間置換、マイグレーション：[プラグインの設定拡張](../plugins/extensions/configuration.md)
+- プラグインパッケージのディレクトリ構成、エクスポート面、メタデータ規約：[プラグイン構成](../plugins/start/plugin-structure.md)
+- `plugin eject` を使ったプラグインページとサーバー API の引き継ぎ：[ソースコードカスタマイズ](../plugins/delivery/source-customization.md)
+- コアパッケージ一覧と組み込みプラグイン概要：[コアパッケージとプラグイン一覧](../reference/packages-and-plugins.md)

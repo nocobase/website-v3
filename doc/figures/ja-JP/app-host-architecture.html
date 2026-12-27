@@ -1,0 +1,169 @@
+<svg class="app-host-arch" viewBox="0 0 1000 620" width="100%" role="img" aria-label="NocoBase 3 ホスト分離契約、4 つのホスティング形態、ストレージ階層図：左上は同一の dist ビルド成果物が AppInstance、AppScope、狭いルート帰属とプレフィックス剥離によってホストと分離される仕組みを示し、右上は単独プロセス、プロセス内 App Host、Docker バックエンド、エンタープライズ版リモートノードデーモンの 4 形態を示し、下段は 4 種類のストレージディレクトリ分離を示します。" xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans, Noto Sans CJK JP, Yu Gothic, Meiryo, system-ui, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="aha-shadow-ja" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/>
+  </filter>
+  <marker id="aha-arrow-ja" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1000" height="620" rx="14" fill="#f8fafc"/>
+
+<!-- Title -->
+<text x="500" y="38" text-anchor="middle" font-size="19.5" font-weight="700" fill="#0f172a">NocoBase 3 ホスト分離契約、4 つのホスティング形態、ストレージ階層</text>
+<text x="500" y="60" text-anchor="middle" font-size="12" fill="#64748b">同一の dist/ 成果物を AppInstance / AppScope 契約で単独プロセスから複数ノード構成まで無改修で運用</text>
+
+<!-- ========================================================= -->
+<!-- UPPER LEFT: Single dist/ Artifact + Decoupling Contract   -->
+<!-- ========================================================= -->
+<g filter="url(#aha-shadow-ja)">
+  <rect x="28" y="80" width="320" height="286" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+</g>
+<text x="44" y="106" font-size="13.5" font-weight="700" fill="#1e3a8a">同一ビルド成果物 dist/</text>
+<rect x="220" y="92" width="112" height="19" rx="9.5" fill="#dbeafe"/>
+<text x="276" y="105" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d4ed8">無改修で多形態稼働</text>
+<text x="44" y="125" font-size="10.2" fill="#2563eb">アプリ本体をポート監視やプロセス管理から分離</text>
+
+<rect x="44" y="138" width="288" height="58" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="56" y="157" font-size="11" font-weight="700" fill="#1e3a8a">AppInstance（アプリ側公開）</text>
+<text x="56" y="173" font-size="9.8" fill="#1e40af">fetch / websocket / config</text>
+<text x="56" y="188" font-size="9.2" fill="#475569">embedded.js が API、認証コールバック、SPA HTML を処理</text>
+
+<rect x="44" y="206" width="288" height="58" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="56" y="225" font-size="11" font-weight="700" fill="#065f46">AppScope（ホスト側注入）</text>
+<text x="56" y="241" font-size="9.8" fill="#047857">basePath / paths / env / signal / disposer</text>
+<text x="56" y="256" font-size="9.2" fill="#475569">組み込みでは .env を暗黙読込せず終了時に逆順解放</text>
+
+<rect x="44" y="274" width="288" height="58" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+<text x="56" y="293" font-size="11" font-weight="700" fill="#4c1d95">狭いルート帰属とプレフィックス剥離</text>
+<text x="56" y="309" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" fill="#5b21b6">/&lt;app&gt;/assets/* → 静的アセット（CDN 対応）</text>
+<text x="56" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" fill="#5b21b6">/&lt;app&gt;/* → 接頭辞を剥がし embedded.js へ</text>
+
+<text x="188" y="354" text-anchor="middle" font-size="9.6" font-weight="600" fill="#b91c1c">dist/client/index.html は静的サーバーの受け皿にしない</text>
+
+<!-- Arrow Left -> Right (gap 348..396 = 48px, center 372) -->
+<text x="372" y="203" text-anchor="middle" font-size="9.2" font-weight="600" fill="#475569">ホスト</text>
+<text x="372" y="214" text-anchor="middle" font-size="9.2" font-weight="600" fill="#475569">接続</text>
+<line x1="353" y1="223" x2="391" y2="223" stroke="#475569" stroke-width="1.6" marker-end="url(#aha-arrow-ja)"/>
+
+<!-- ========================================================= -->
+<!-- UPPER RIGHT: 4 Stacked Hosting Modes (x=396..972, w=576)  -->
+<!-- ========================================================= -->
+
+<!-- Mode 1: Standalone -->
+<g filter="url(#aha-shadow-ja)">
+  <rect x="396" y="80" width="576" height="64" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<text x="414" y="104" font-size="11.2" font-weight="700" fill="#0f172a">1. 単独単一プロセス（server/standalone.ts）</text>
+<rect x="756" y="90" width="74" height="19" rx="9.5" fill="#f1f5f9"/>
+<text x="793" y="103" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">コミュニティ版</text>
+<rect x="836" y="90" width="124" height="19" rx="9.5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="898" y="103" text-anchor="middle" font-size="8.8" font-weight="600" fill="#334155">独立プロセス / 水平拡張</text>
+<text x="414" y="128" font-size="9.8" fill="#475569">自ら AppScope を構築し HTTP/WS ポートと OS シグナルを管理。単体プロセス、Docker、K8s 多重構成に適合</text>
+
+<!-- Mode 2: In-process App Host -->
+<g filter="url(#aha-shadow-ja)">
+  <rect x="396" y="154" width="576" height="64" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="414" y="178" font-size="11.2" font-weight="700" fill="#1e3a8a">2. プロセス内 App Host（@nocobase/app-host）</text>
+<rect x="756" y="164" width="74" height="19" rx="9.5" fill="#dbeafe"/>
+<text x="793" y="177" text-anchor="middle" font-size="8.8" font-weight="600" fill="#1d4ed8">コミュニティ版</text>
+<rect x="836" y="164" width="124" height="19" rx="9.5" fill="#ffffff" stroke="#93c5fd"/>
+<text x="898" y="177" text-anchor="middle" font-size="8.8" font-weight="600" fill="#1e40af">協調分離 / 高密度収容</text>
+<text x="414" y="202" font-size="9.6" fill="#1e40af">1 プロセスで複数アプリをオンデマンド収容（Standalone 走査 / Managed IPC）。起動、休止、予算、ローテーション内蔵</text>
+
+<!-- Mode 3: Docker Activation Backend -->
+<g filter="url(#aha-shadow-ja)">
+  <rect x="396" y="228" width="576" height="64" rx="11" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<text x="414" y="252" font-size="11" font-weight="700" fill="#065f46">3. Docker バックエンド（@nocobase/app-host-docker）</text>
+<rect x="756" y="238" width="74" height="19" rx="9.5" fill="#dcfce7"/>
+<text x="793" y="251" text-anchor="middle" font-size="8.8" font-weight="600" fill="#15803d">コミュニティ版</text>
+<rect x="836" y="238" width="124" height="19" rx="9.5" fill="#ffffff" stroke="#6ee7b7"/>
+<text x="898" y="251" text-anchor="middle" font-size="8.8" font-weight="600" fill="#047857">コンテナ級の強分離</text>
+<text x="414" y="276" font-size="9.2" fill="#047857">独立プロセスで Docker 資格情報を分離。事前イメージを start-first 切替、Host が逆プロキシと再起動接収を担当</text>
+
+<!-- Mode 4: Enterprise App Daemon -->
+<g filter="url(#aha-shadow-ja)">
+  <rect x="396" y="302" width="576" height="64" rx="11" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+</g>
+<text x="414" y="326" font-size="11" font-weight="700" fill="#92400e">4. リモートノードデーモン（@nocobase/app-daemon）</text>
+<rect x="742" y="312" width="88" height="19" rx="9.5" fill="#fef3c7"/>
+<text x="786" y="325" text-anchor="middle" font-size="8.6" font-weight="600" fill="#b45309">エンタープライズ版</text>
+<rect x="836" y="312" width="124" height="19" rx="9.5" fill="#ffffff" stroke="#fcd34d"/>
+<text x="898" y="325" text-anchor="middle" font-size="8.8" font-weight="600" fill="#92400e">複数ホスト統合管理</text>
+<text x="414" y="350" font-size="9" fill="#92400e">HTTPS/WSS で Main と連携し遠隔 Host を管理。排他ロックでスプリットブレインを防ぎ切断中も稼働継続</text>
+
+<!-- Divider -->
+<line x1="28" y1="384" x2="972" y2="384" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- ========================================================= -->
+<!-- LOWER SECTION: Four Storage Layers (4 cards x 227px)      -->
+<!-- ========================================================= -->
+<text x="28" y="408" font-size="13" font-weight="700" fill="#1e293b">App Host 4 つのストレージ階層（不変コード、可変データボリューム、コントロールプレーン状態を厳密分離）</text>
+
+<!-- Storage Card 1 -->
+<g filter="url(#aha-shadow-ja)">
+  <rect x="28" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<text x="42" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#0f172a">apps/artifacts/</text>
+<rect x="172" y="432" width="74" height="18" rx="9" fill="#f1f5f9"/>
+<text x="209" y="444.5" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">不変アーカイブ</text>
+
+<circle cx="46" cy="472" r="2.4" fill="#64748b"/>
+<text x="55" y="476" font-size="9.6" fill="#334155">.tar.gz アーカイブを保存（FS / S3）</text>
+<circle cx="46" cy="496" r="2.4" fill="#64748b"/>
+<text x="55" y="500" font-size="9.6" fill="#334155">展開前検証、リンクと .. を拒否</text>
+<circle cx="46" cy="520" r="2.4" fill="#64748b"/>
+<text x="55" y="524" font-size="9.6" fill="#334155">直列ワーカー実行、超過時再試行</text>
+
+<!-- Storage Card 2 -->
+<g filter="url(#aha-shadow-ja)">
+  <rect x="267" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="281" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#1e3a8a">apps/revisions/</text>
+<rect x="415" y="432" width="70" height="18" rx="9" fill="#dbeafe"/>
+<text x="450" y="444.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#1d4ed8">内容アドレス</text>
+
+<circle cx="285" cy="472" r="2.4" fill="#2563eb"/>
+<text x="294" y="476" font-size="9.6" fill="#334155">&lt;appId&gt;/&lt;sha256&gt;/ 不変コード</text>
+<circle cx="285" cy="496" r="2.4" fill="#2563eb"/>
+<text x="294" y="500" font-size="9.6" fill="#334155">.active-revision を原子切替</text>
+<circle cx="285" cy="520" r="2.4" fill="#2563eb"/>
+<text x="294" y="524" font-size="9.4" fill="#334155">直近 3 版を保持し秒単位ロールバック</text>
+
+<!-- Storage Card 3 -->
+<g filter="url(#aha-shadow-ja)">
+  <rect x="506" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<text x="520" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#065f46">apps/volumes/</text>
+<rect x="654" y="432" width="70" height="18" rx="9" fill="#dcfce7"/>
+<text x="689" y="444.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#15803d">永続データ</text>
+
+<circle cx="524" cy="472" r="2.4" fill="#10b981"/>
+<text x="533" y="476" font-size="9.6" fill="#334155">&lt;appId&gt;/ ごとに設定、巻、ログ分離</text>
+<circle cx="524" cy="496" r="2.4" fill="#10b981"/>
+<text x="533" y="500" font-size="9.6" fill="#334155">backups/ は storage/ 外に配置</text>
+<circle cx="524" cy="520" r="2.4" fill="#10b981"/>
+<text x="533" y="524" font-size="9.6" fill="#334155">二重取込を防ぎ休止中も完全保持</text>
+
+<!-- Storage Card 4 -->
+<g filter="url(#aha-shadow-ja)">
+  <rect x="745" y="422" width="227" height="130" rx="11" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3"/>
+</g>
+<text x="759" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#4c1d95">control/</text>
+<rect x="885" y="432" width="78" height="18" rx="9" fill="#ede9fe"/>
+<text x="924" y="444.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#6d28d9">制御面状態</text>
+
+<circle cx="763" cy="472" r="2.4" fill="#7c3aed"/>
+<text x="772" y="476" font-size="9.6" fill="#334155">HostScope 冪等操作ログを永続化</text>
+<circle cx="763" cy="496" r="2.4" fill="#7c3aed"/>
+<text x="772" y="500" font-size="9.6" fill="#334155">容量方針と再起動後の復旧状態保存</text>
+<circle cx="763" cy="520" r="2.4" fill="#7c3aed"/>
+<text x="772" y="524" font-size="9.4" fill="#334155">Managed 切断時も局所走査へ不退避</text>
+
+<!-- Bottom Guard Banner -->
+<rect x="28" y="566" width="944" height="38" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="500" y="589.5" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">分離境界：プロセス内マルチアプリは協調的分離（プロセスとモジュールキャッシュ共有）。非信頼アプリや強分離には Docker バックエンドを使用</text>
+</svg>

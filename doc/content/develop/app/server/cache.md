@@ -1,159 +1,179 @@
 ---
 title: Cache
-metaDescription: "Use Cache, Counter, and BloomFilter in NocoBase 3 with @nocobase/caching, cachingToken, and Enterprise @nocobase/app-plugin-caching-redis, covering in-process wrap coalescing, first-write TTLs, strict JSON encoding, and fail-fast semantics."
+metaDescription: "Use @nocobase/caching and cachingToken on the NocoBase 3 server, from the built-in memory cache, Cache wrap and take, fixed-window Counter, and BloomFilter checks to config.yml tuning and Enterprise Redis shared caching."
 ---
 
-`@nocobase/caching` exposes three namespaced server primitives—`Cache` (key-value store), `Counter` (atomic counters), and `BloomFilter` (probabilistic membership)—behind a single interface so single-instance and multi-instance deployments differ only by configuration.
+When the server needs to cache expensive query results, exchange one-time state tokens, track fixed-window rate limits, or check whether massive sets of items have already been seen using minimal memory, use NocoBase 3's built-in caching service (`@nocobase/caching` and `@nocobase/app-server/caching`).
 
-## Core capabilities and edition split
+The default template already registers `CachingProvider` in `server/app.ts` (providing the singleton `cachingToken`) and preconfigures an out-of-the-box single-process `memory` provider in `server/config/caching.ts`. **No configuration is required during development: resolve `cachingToken` and start using it immediately.** For multi-instance deployments, switch the configuration to a shared provider without modifying business code.
 
-| Package | Edition and policy | Responsibility |
-| --- | --- | --- |
-| `@nocobase/caching` | Community library | `Caching` manager, built-in `memory` driver (`sharing: 'local'`), `Cache` / `Counter` / `BloomFilter` interfaces, and duration parsing |
-| `@nocobase/app-server/caching` | Community (`CachingProvider` registered in `server/app.ts`) | Registers singleton `cachingToken` from `caching` config and calls `dispose()` during `shutdown()` |
-| `@nocobase/app-plugin-caching-redis` | **Enterprise** (`edition: "enterprise"`, `pluginPolicy: "preinstall-only"`) | Registers shared `driver: 'redis'` (`sharing: 'shared'`) with size limits, Lua atomic counters, and pure-Lua Bloom filters |
+> [!TIP]
+> To serialize critical sections across instances (rather than only caching results), see [Concurrency locks](concurrency.md). To invalidate cache entries after business table writes commit, see [Data change events](../database/events.md) or [Transactions](../database/transactions.md). For troubleshooting shared authentication state across multiple instances, see [Authentication](authentication.md) and [Deployment](../deployment.md).
 
-## Setup and configuration
+## Choosing the right caching primitive
 
-### Default memory provider and TTL syntax
+`@nocobase/caching` provides three namespace-isolated primitives. Choose the interface that fits your business semantics:
 
-The default template defines the built-in `memory` provider in `server/config/caching.ts`:
+| Primitive | How to acquire | Typical use cases | TTL behavior |
+| --- | --- | --- | --- |
+| `Cache` | `caching.getCache(...)` | Query result caching, hot configuration, one-time token exchange (`take`) | Inherits namespace and provider `defaultTtl`; can be overridden per write |
+| `Counter` | `caching.getCounter(...)` | Fixed-window rate limiting, retry counting, short-term quota tracking | **Does not inherit** `defaultTtl`; supports only a fixed-window TTL set when the key is first created |
+| `BloomFilter` | `caching.getBloomFilter(...)` | High-volume deduplication pre-checks (claimed coupons, processed IDs, blocklist pre-filtering) | **No automatic TTL**; call `delete(key)` explicitly when the business lifecycle ends |
 
-```ts
-import {
-  defineAppConfig,
-  type AppConfigFactory,
-} from '@nocobase/app-server/config';
-import type { CachingConfig } from '@nocobase/caching';
+## Quick start: caching queries and one-time consumption
 
-const caching: AppConfigFactory<CachingConfig> = defineAppConfig({
-  fields: {
-    default: { references: 'caching.providers' },
-    'providers.*.maxSize': { type: 'number' },
-    'providers.*.useClone': { type: 'boolean' },
-  },
-  secret: ['providers.*.connection.password', 'providers.*.connection.url'],
-  defaults: {
-    default: 'memory',
-    providers: {
-      memory: {
-        driver: 'memory',
-        defaultTtl: '5m',
-        maxSize: 2_000,
-        useClone: true,
-      },
-    },
-  },
-});
+Most use cases work directly with `Cache`, which provides `get`, `getMany`, `has`, `set`, `setMany`, `delete`, `deleteMany`, `take`, and `wrap`.
 
-export default caching;
-```
+### Option 1: automatic loading and active invalidation (`wrap` + `delete`)
 
-- **Memory provider options**: `defaultTtl`, `maxTtl`, `maxSize` (per `Cache` or `Counter` namespace, default `2000`), `checkInterval`, and `useClone` (default `true`, cloning values on read/write to prevent accidental shared mutations).
-- **Duration syntax**: config fields `defaultTtl`, `maxTtl`, and `checkInterval` accept either positive millisecond numbers or unit strings (`ms`, `s`, `m`, `h`, `d`, such as `'500ms'`, `'30s'`, `'5m'`, `'1h'`, `'1d'`). Runtime `ttl` arguments passed to `set()`, `wrap()`, and `increment()` must be **millisecond numbers**.
-
-### Runtime option constraints and diagnostics
-
-Resolve `cachingToken` from `@nocobase/app-server/caching` and obtain namespaced handles:
+Resolve `cachingToken` and acquire a namespaced cache per module. Prefer `wrap()` for reads: on a cache miss, it runs the loader and writes the result to the cache while coalescing concurrent loads for the same key within the current process. Call `delete()` to invalidate actively after the underlying data changes:
 
 ```ts
+// Inside a business service or route handler
 import { cachingToken } from '@nocobase/app-server/caching';
 
-const caching = container.resolve(cachingToken);
-const productCache = caching.getCache({
-  namespace: 'catalog:products',
-  defaultTtl: 60_000,
-});
-```
-
-Keep two runtime rules in mind:
-
-- **Runtime option conflicts**: passing extra driver options to `getCache`, `getCounter`, or `getBloomFilter` that disagree with static config or an already-initialized provider throws immediately.
-- **Namespace `defaultTtl` difference across drivers**: the `memory` driver throws if `getCache()` is called twice for the same namespace with a different `defaultTtl`, whereas the Enterprise `redis` driver returns the first `RedisCache` instance without rechecking `defaultTtl`. Encapsulate each namespace behind one factory.
-- **Safe diagnostics**: `caching.describe()` returns provider names, driver types, `sharing` (`'local' | 'shared'`), registration status, and up to 20 non-default namespace bindings per provider without exposing credentials or connection options.
-
-## Using Cache, Counter, and BloomFilter
-
-### Cache operations, take, and wrap coalescing
-
-`Cache` exposes `get`, `getMany`, `has`, `set`, `setMany`, `delete`, `deleteMany`, `take`, and `wrap`:
-
-```ts
+const caching = app.container.resolve(cachingToken);
 const pricingCache = caching.getCache({
   namespace: 'orders:pricing',
-  defaultTtl: 30_000,
+  defaultTtl: '1m',
 });
 
-// Loads and caches on miss while coalescing concurrent loads inside this process
-const quote = await pricingCache.wrap(
-  `customer:${customerId}`,
-  () => pricingService.loadTier(customerId),
-  60_000,
+// Loads on miss using the namespace default TTL (1 minute); pass a 3rd argument to override the per-call TTL in ms
+const tier = await pricingCache.wrap(`customer:${customerId}`, () =>
+  loadCustomerTier(customerId),
 );
 
-// Atomically reads and removes a one-time entry
-const oneTimePayload = await pricingCache.take<{ orderId: string }>(tokenKey);
+// Actively invalidate the cache after updating the customer's tier
+await pricingCache.delete(`customer:${customerId}`);
 ```
 
-Two key `wrap()` rules:
+### Option 2: atomic one-time consumption (`take`)
 
-1. **In-process coalescing only**: concurrent misses on the same key share one `loader` call within the same Node.js process, but separate cluster instances do not deduplicate each other—pair with [Concurrency locks](concurrency.md) when cluster-wide single-flight is required.
-2. **`undefined` is not cached**: returning `undefined` from `loader` bypasses caching so subsequent lookups run `loader` again. Store `null` or an explicit sentinel object when caching negative lookups.
-
-### Counter atomic increments and first-write TTL
-
-`Counter` provides `get(key)`, `increment(key, amount = 1, ttl?)`, and `reset(key)` for fixed-window rate limits, retry counts, and short-lived quotas:
+When handling OAuth callback states, one-time authorization codes, or short-lived credential exchanges, use `take()` to atomically read and delete the entry so the same token can only be consumed once:
 
 ```ts
-const rateCounter = caching.getCounter({ namespace: 'orders:export-limit' });
+const tokenCache = caching.getCache({
+  namespace: 'orders:tokens',
+  defaultTtl: '5m',
+});
 
-// Applies the 60s TTL only when the key is created; subsequent increments keep the window
-const current = await rateCounter.increment(`user:${userId}`, 1, 60_000);
-if (current > 10) {
+await tokenCache.set(tokenKey, { orderId });
+// Atomically reads and removes the entry; returns undefined if missing or already consumed
+const payload = await tokenCache.take<{ orderId: string }>(tokenKey);
+```
+
+- **Partition namespaces by module**: use `<module>:<purpose>` (such as `orders:pricing`); blank strings are rejected. Centralize `getCache()` calls for the same namespace in a single service or factory (see [Services and container](services-and-container.md)) so different call sites do not pass conflicting `defaultTtl` values.
+- **When to acquire primitives**: `cachingToken` is registered early during startup, whereas external drivers such as Enterprise Redis attach during plugin `register()`. Acquire `Cache`, `Counter`, or `BloomFilter` handles inside `boot()`, container singleton factories, or request handlers rather than triggering lookups in `register()` before external drivers finish registering.
+
+## Advanced usage and pitfalls
+
+### Fixed-window counting (`Counter`)
+
+`Counter` provides `get(key)` (returning `0` if the key does not exist), `increment(key, amount = 1, ttl?)`, and `reset(key)`, making it ideal for rate limiting and short-term quota tracking:
+
+```ts
+const exportCounter = caching.getCounter({
+  namespace: 'orders:export-limit',
+});
+
+// Sets a 60-second window when the key is first created; subsequent increments do not reset expiration
+const count = await exportCounter.increment(`user:${userId}`, 1, 60_000);
+if (count > 10) {
   throw new Error('Too many export requests in this minute');
 }
 ```
 
-**First-write TTL**: `ttl` passed to `increment()` applies **only when the counter key is first created** (consistent across both `memory` and the Redis Lua script), creating a fixed expiry window rather than a sliding one.
+- **First-write fixed-window TTL**: `ttl` passed to `increment()` applies only when the key is first created, and subsequent increments do not renew it. `Counter` does not inherit the provider's `defaultTtl`; omitting `ttl` creates a key that never expires.
+- **Not for financial ledgers**: `amount` accepts any finite positive, negative, or floating-point number, but `Counter` does not provide database transactions or ledger precision. Never use it for financial accounting.
 
-### BloomFilter reservation and deduplication
+### High-volume deduplication pre-checks (`BloomFilter`)
 
-`BloomFilter` provides compact probabilistic membership checks (bounded false positives, zero false negatives):
+`BloomFilter` checks whether an item may already have been seen using very little memory (allowing a small false-positive rate with zero false negatives):
 
 ```ts
-const seenCoupons = caching.getBloomFilter({ namespace: 'orders:coupons' });
+const couponBloom = caching.getBloomFilter({
+  namespace: 'orders:coupons',
+});
 
-// Always call reserve() before add/has
-await seenCoupons.reserve('campaign-2026', {
+// Preallocate capacity and error rate during campaign setup (idempotent with identical options; no need to call on every request)
+await couponBloom.reserve(campaignId, {
   capacity: 100_000,
   errorRate: 0.001,
 });
 
-await seenCoupons.add('campaign-2026', couponCode);
-const maybeUsed = await seenCoupons.has('campaign-2026', couponCode);
+// false guarantees the item has not been seen; true means it may have been seen and still requires a database check
+const maybeUsed = await couponBloom.has(campaignId, couponCode);
+if (!maybeUsed) {
+  await couponBloom.add(campaignId, couponCode);
+}
 ```
 
-- **Reserve before use**: calling `add`, `addMany`, or `has` before `reserve()` throws, and re-reserving the same key with different `capacity` or `errorRate` also throws.
-- **No TTL or eviction**: Bloom filters stay until explicitly removed with `delete(key)`.
-- **No RedisBloom module required**: the Enterprise Redis driver implements Bloom filters using standard Redis string bit operations (`SETBIT` / `GETBIT`) and pure Lua double SHA-256 hashing.
+- **Reserve before use, delete when done**: reading or writing before `reserve()`, or calling `reserve()` again with different options, throws an error. `BloomFilter` never expires automatically, so call `delete(campaignId)` explicitly when the campaign ends to reclaim memory.
+- **Ready for multi-instance deployments out of the box**: the Enterprise Redis driver runs on standard Redis >= 6.2 with no RedisBloom module required. However, exceeding `capacity` or experiencing Redis key eviction increases the false-positive rate and invalidates the zero-false-negative guarantee.
 
-## Enterprise Redis cache provider
+### Four key development boundaries
 
-### Plugin registration, connection validation, and limits
+1. **`wrap()` only coalesces concurrent loads within one process**: concurrent requests for the same missing key on the same `Cache` instance execute `loader` only once, but separate instances in a multi-instance cluster can still each run `loader` once. Pair with [Concurrency locks](concurrency.md) when strict cross-instance serialization is required.
+2. **`undefined` is not cached, while `null` and other falsy values are**: if `wrap()`'s `loader` returns `undefined`, nothing is written to storage (calling `cache.set(key, undefined)` directly throws under Enterprise Redis). `null`, `false`, `0`, and `''` are cached normally. Return and cache `null` explicitly to guard against cache penetration.
+3. **TTL precedence and unit constraints**: effective precedence is "per-operation `ttl` > namespace `defaultTtl` > provider config `defaultTtl` > no expiration" (when the `memory` driver configures `maxTtl`, the effective TTL is also capped at `maxTtl`). Configuration fields and `getCache({ defaultTtl })` accept positive millisecond numbers or lowercase duration strings (such as `'500ms'`, `'30s'`, `'5m'`, `'1h'`, `'1d'`). Runtime method `ttl` arguments must be positive finite millisecond numbers (`0`, negative values, `NaN`, and `Infinity` all throw).
+4. **Choose among multiple providers explicitly, with no silent fallback**: pass `provider` to `getCache`, `getCounter`, or `getBloomFilter` to select a non-default provider (for instance keeping local hot entries in `provider: 'memory'` while using the default `redis` for cluster-shared state). Unconfigured provider names or unregistered drivers throw immediately instead of silently falling back to memory.
 
-Use the Enterprise plugin `@nocobase/app-plugin-caching-redis` (`edition: "enterprise"`, `pluginPolicy: "preinstall-only"`) for cross-instance caching. Register it in `server/plugins.ts` and configure `config/config.yaml`:
+## Production configuration and Enterprise Redis shared cache
+
+### Tuning the local memory provider (config.yml)
+
+The default template's `server/config/caching.ts` preconfigures the `memory` provider (defaults: `default: 'memory'`, `defaultTtl: '5m'`, `maxSize: 2_000`, `useClone: true`) and defines no built-in `CACHING_*` environment variable mappings. Override settings as needed in `config.yml` at the deployment root:
+
+```yaml
+# config.yml (at the application root)
+caching:
+  default: memory
+  providers:
+    memory:
+      driver: memory
+      defaultTtl: 10m
+      maxTtl: 1h
+      maxSize: 5000
+      checkInterval: 1m
+      useClone: true
+```
+
+| Option | Template default | Description |
+| --- | --- | --- |
+| `defaultTtl` | `'5m'` | Provider-level default TTL for `Cache` (positive milliseconds or duration string) |
+| `maxTtl` | None | Maximum allowed TTL cap for `Cache` (positive milliseconds or duration string) |
+| `maxSize` | `2000` | Independent LRU entry limit per `Cache` or `Counter` namespace (positive integer) |
+| `checkInterval` | None | Background sweep interval for purging expired `Cache` entries (positive milliseconds or duration string) |
+| `useClone` | `true` | Deep-clones `Cache` values on read and write so caller mutations cannot corrupt cached data |
+
+### Multi-instance deployments: switching to the Enterprise Redis provider
+
+> [!NOTE]
+> The Redis cache provider is supplied by the Enterprise plugin `@nocobase/app-plugin-caching-redis` and requires a standard standalone Redis >= 6.2 server. Community and Professional templates do not include this plugin. The Enterprise template preinstalls it without enabling it; before use, explicitly register `@nocobase/app-plugin-caching-redis/server` in `server/plugins.ts` on every instance.
+
+Step 1: register the plugin in `server/plugins.ts`, preferably first (at least before authentication and any other plugin that relies on shared caching; the default template already registers core `CachingProvider` in `server/app.ts` ahead of plugins, ensuring connections open first in `boot()` and drain before disconnecting in reverse order during `shutdown()`):
 
 ```ts
 // server/plugins.ts
-import cachingRedisPlugin from '@nocobase/app-plugin-caching-redis/server';
+import cachingRedis from '@nocobase/app-plugin-caching-redis/server';
+import {
+  defineServerPlugins,
+  type AppServerPlugins,
+} from '@nocobase/app-server/plugins';
+// ... other plugin imports
 
-export default [
-  // ...other plugins
-  cachingRedisPlugin,
-];
+const serverPlugins: AppServerPlugins = defineServerPlugins([
+  cachingRedis,
+  // ... other plugins
+]);
+
+export default serverPlugins;
 ```
 
+Step 2: configure `driver: redis` in `config.yml` at the deployment root and set `default` to that provider:
+
 ```yaml
+# config.yml
 caching:
   default: redis
   providers:
@@ -171,62 +191,67 @@ caching:
         host: 127.0.0.1
         port: 6379
         db: 0
-        username: default
-        password: ${REDIS_PASSWORD}
-      limits:
-        maxValueBytes: 1048576
-        maxKeyBytes: 4096
-        maxBatchItems: 1000
-        maxBatchBytes: 8388608
 ```
 
-Validation is strict—unknown keys throw at startup:
-
-- **Required fields**: `driver: 'redis'`, non-empty `keyPrefix`, and `connection.host`.
-- **Connection fields**: `connection` accepts only `host`, `port` (default `6379`), `db` (default `0`), `username`, and `password`. **`connection.url` is rejected** by the Redis validator even though the default template marks it as a secret path.
-- **Timeouts and limits**: `connectTimeoutMs` (default `2000`, max `300000`), `commandTimeoutMs` (default `5000`, max `300000`), `shutdownTimeoutMs` (default `30000`, max `300000`); default safety caps include `maxValueBytes` (1 MiB), `maxKeyBytes` (4096), `maxBatchItems` (1000), `maxBatchBytes` (8 MiB), `maxReadBytes` (8 MiB), `readChunkSize` (8), `maxBloomBytes` (8 MiB), and `maxBloomHashes` (32).
-- **Eager boot connection**: the plugin connects to every configured `driver: 'redis'` provider during `boot()` so misconfigurations fail early.
-
-### Strict JSON codec and fail-fast semantics
-
-Two behavioral guarantees distinguish the Enterprise Redis driver:
-
-1. **Strict JSON codec**: payloads are validated before serialization—rejecting `undefined`, `-0`, `NaN`, `Infinity`, `Date` or class instances, sparse arrays, nesting deeper than `100` levels, and values exceeding `maxValueBytes`. Convert dates and domain models to plain JSON explicitly.
-2. **Fail-fast without replay**: `ioredis` runs with `enableOfflineQueue: false`, `maxRetriesPerRequest: 0`, `retryStrategy: () => null`, and `autoResendUnfulfilledCommands: false`. Outages fail fast with sanitized errors indicating a mutation result may be unknown rather than queueing or replaying writes unpredictably.
-
-## Custom drivers and testing
-
-Register custom backends via `caching.registerDriver(driver)`. `driver.createProvider` **must be synchronous** (async functions are rejected), and setting `sharing: 'local' | 'shared'` lets diagnostics and cluster checks classify the backend accurately.
-
-Test cache behavior directly against an in-memory `Caching` instance or by resolving `cachingToken`:
+> [!WARNING]
+> Do not use `${VAR}` placeholders in `config.yml`: YAML configuration does not automatically expand environment variables, and the caching plugin has no built-in implicit `REDIS_PASSWORD` mapping (see [Configuration](configuration.md)). To inject the password from an environment variable, add an explicit `env` mapping with `secret: true` in your application's `server/config/caching.ts`.
 
 ```ts
-import { describe, expect, it, vi } from 'vitest';
-import { Caching } from '@nocobase/caching';
+// server/config/caching.ts (add an env mapping on top of the default template config)
+import { defineAppConfig, envString } from '@nocobase/app-server/config';
+import type { CachingConfig } from '@nocobase/caching';
 
-describe('pricing cache semantics', () => {
-  it('coalesces concurrent wrap calls and skips caching undefined', async () => {
-    const caching = new Caching({
-      default: 'memory',
-      providers: { memory: { driver: 'memory', defaultTtl: '1m' } },
-    });
-    const cache = caching.getCache({ namespace: 'orders:test' });
-
-    const loader = vi.fn(async () => ({ tier: 'gold' }));
-    const [a, b] = await Promise.all([
-      cache.wrap('c-1', loader),
-      cache.wrap('c-1', loader),
-    ]);
-    expect(a).toEqual({ tier: 'gold' });
-    expect(b).toEqual({ tier: 'gold' });
-    expect(loader).toHaveBeenCalledTimes(1);
-
-    const missLoader = vi.fn(async () => undefined);
-    await cache.wrap('c-missing', missLoader);
-    await cache.wrap('c-missing', missLoader);
-    expect(missLoader).toHaveBeenCalledTimes(2);
-
-    await caching.dispose();
-  });
+export default defineAppConfig<CachingConfig>({
+  env: {
+    REDIS_PASSWORD: envString('providers.redis.connection.password', {
+      secret: true,
+    }),
+  },
+  // ... keep the template's original fields, secret, and defaults
 });
 ```
+
+The `redis` segment in the path must match the provider name in `config.yml`, and `REDIS_PASSWORD` should only be set in environments where that provider is declared (otherwise config merging creates an invalid entry missing `driver` and blocks startup). If Redis ACL is enabled, also set `username` under `connection`.
+
+Five key constraints when using Redis cache in production:
+
+1. **Strict allowlist and connection boundaries**: requires `driver: 'redis'`, a non-empty `keyPrefix`, and `connection.host`. `connection` accepts only `host`, `port` (default `6379`), `db` (default `0`), `username`, and `password`; `connection.url`, TLS, Redis Cluster, Sentinel, and `memory`-only fields are not supported. During `boot()`, the plugin validates and actively connects to **all** `driver: 'redis'` providers in `caching.providers` (even if `default` is still `memory`).
+2. **Strict plain-JSON value validation**: values written to `Cache` may only be `null`, booleans, strings, finite numbers (excluding `-0`), dense arrays, and plain objects. `Date`, `Buffer`, `Map` / `Set`, custom class instances, `undefined` property values, function properties, accessors, and circular references all throw immediately. Convert dates and domain objects to plain JSON before caching (for example converting dates to ISO strings).
+3. **Hard size and batch caps**: the default `limits` are hard upper bounds: `1 MiB` per value, `4 KiB` per physical key, `1000` items and `8 MiB` per batch operation, and `8 MiB` bitmap with `32` hash functions for Bloom filters. Configured `limits` can only be lowered, never raised. `setMany` is not transactional, so a mid-batch failure does not roll back entries already written.
+4. **Fail-fast with no automatic reconnection**: offline queueing, command retries, and automatic reconnection are disabled. Failures throw sanitized errors without leaking credentials or key values, and a fully dropped TCP connection requires restarting the application instance to recover. Never blindly retry a `take()` or `increment()` whose outcome is unknown.
+5. **Environment isolation and operational diagnostics**: use a distinct `keyPrefix` per environment (identical across all instances in the same environment, though prefixes are not an access-control boundary). Configure `maxmemory-policy noeviction` on Redis servers holding authentication state or rate-limit counters, and never run `FLUSHDB` / `FLUSHALL`. Call `caching.describe()` to safely read a credential-free sharing summary (modules such as [Authentication](authentication.md) use this to verify `sharing === 'shared'`).
+
+### Custom drivers and unit test isolation
+
+- **Extending with custom cache drivers**: in a custom `ServiceProvider.register()`, call `app.container.resolve(cachingToken).registerDriver({ name, sharing, createProvider })` to register an instance-level driver. `createProvider` must be synchronous, and you should explicitly declare `sharing: 'local' | 'shared'` (otherwise `caching.describe()` reports `'unknown'`).
+- **Unit test isolation**: in Vitest unit tests, call `createCaching()` from `@nocobase/caching` to create an isolated in-memory instance for the service under test, and clean it up in `afterEach`:
+
+```ts
+import { afterEach, expect, it } from 'vitest';
+import { createCaching, type Caching } from '@nocobase/caching';
+
+let caching: Caching | undefined;
+
+afterEach(async () => {
+  await caching?.dispose();
+  caching = undefined;
+});
+
+it('uses an isolated in-memory cache', async () => {
+  caching = createCaching();
+  const cache = caching.getCache({ namespace: 'orders:test' });
+  await cache.set('customer:1', { tier: 'gold' });
+  expect(await cache.get('customer:1')).toEqual({ tier: 'gold' });
+});
+```
+
+## Related documentation
+
+- [Concurrency locks](concurrency.md): cross-instance critical section mutual exclusion and synchronous executors
+- [Configuration](configuration.md): `server/config/` declarations, explicit environment variable mappings, and secret redaction
+- [Authentication](authentication.md): multi-instance authentication state sharing and coordination with `caching.describe()`
+- [Data change events](../database/events.md): precise cache invalidation after database transactions commit
+- [Deployment](../deployment.md): single-node production setups and Enterprise stateless multi-instance clusters
+- [Cluster deployment overview](../../../manual/operations/cluster/overview.md): Enterprise cluster readiness checks and shared infrastructure
+- [Service tokens](../../reference/service-tokens.md): quick lookup for core and plugin `ServiceToken` import paths
+- [Testing](../testing.md): application test layers, isolated Vitest environments, and integration verification

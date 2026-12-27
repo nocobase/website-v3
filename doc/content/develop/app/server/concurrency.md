@@ -1,200 +1,162 @@
 ---
 title: Concurrency locks
-metaDescription: "Coordinate critical sections in NocoBase 3 using @nocobase/concurrency, @nocobase/app-plugin-concurrency, and Enterprise Redis locks, including the ready() lifecycle requirement, renewable TTL semantics, and shutdown ordering."
+metaDescription: "Use @nocobase/concurrency and concurrencyServiceToken on the NocoBase 3 server, covering the built-in synchronous executor, timed skips and manual leases, high-cardinality resource name pitfalls, config.yml setup, and Enterprise Redis distributed locks."
 ---
 
-`@nocobase/concurrency` provides a unified mutual-exclusion abstraction (`Lock` and `SynchronousExecutor`) to serialize critical sections sharing the same resource name, preventing duplicate deductions, overlapping relay loops, or concurrent writes to shared external resources.
+When multiple requests or background jobs may operate on the same business resource at the same time (such as merchant reconciliation, idempotent sync with an external payment gateway, or outbox relay leadership), you need to serialize the critical section for that resource name.
 
-## Use cases and boundaries
+The NocoBase 3 default template already preinstalls and enables `@nocobase/app-plugin-concurrency/server` in `server/plugins.ts` and preconfigures a single-process `mutex` backend in `server/config/concurrency.ts`. **No configuration is required during development: resolve `concurrencyServiceToken` and start using it immediately.**
 
-The concurrency stack consists of three packages:
+> [!TIP]
+> Concurrency locks only coordinate application-level critical section mutual exclusion; they cannot replace database transactions or unique constraints, and they do not provide rate limiting or semaphores. For database atomic consistency and optimistic locking, see [Transactions](../database/transactions.md). For asynchronous load leveling or cross-instance global rate limiting, see [Queues](queues.md). For event delivery atomically coupled with database transactions, see [Message broker](message-broker.md).
 
-| Package | Edition and policy | Responsibility |
+## When to use concurrency locks
+
+| Mechanism | What it solves | Typical use cases |
 | --- | --- | --- |
-| `@nocobase/concurrency` | Community library | Defines `ConcurrentManager`, `Lock`, `Lease`, `SynchronousExecutor`, and standard error classes |
-| `@nocobase/app-plugin-concurrency` | Community (`pluginPolicy: "preinstall-and-enable"`, registered first in the default template) | Registers `concurrencyServiceToken`, the built-in in-process `mutex` backend, config validation, and backend lifecycle |
-| `@nocobase/app-plugin-concurrency-redis` | **Enterprise** (`edition: "enterprise"`, `pluginPolicy: "preinstall-only"`) | Cross-process standalone Redis backend (`adapter: 'redis'`) powered by `redis-semaphore` and a dedicated `ioredis` client |
+| [Transactions](../database/transactions.md), unique constraints, and optimistic locking | Guarantees atomicity and consistency across multi-table database writes | Balance deductions, order state transitions, preventing unique key conflicts |
+| **Concurrency locks (this page)** | Serializes application-level critical sections for the same logical resource name | Idempotent external API sync, merchant reconciliation, single-instance scheduled relay preemption |
+| [Cache](cache.md) `wrap()` | Coalesces concurrent loads for the same missing cache key within one process | Preventing stampedes on hot dictionaries and configuration queries |
+| [Queues](queues.md) / [Background jobs](jobs.md) | Asynchronous load leveling, retries, delayed delivery, and cross-instance global rate limiting | Batch exports, async notifications, rate-limited external API calls |
 
-Keep two architectural boundaries in mind:
+## Quick start: serializing critical sections with a synchronous executor
 
-- **Not a replacement for database transactions**: use concurrency locks to coordinate application-level critical sections (such as the `message-broker:outbox` relay, idempotent calls to payment gateways, or per-merchant reconciliation). Enforce data integrity with database transactions, unique constraints, or optimistic locking.
-- **No fencing-token protocol**: the Enterprise Redis adapter renews leases automatically, but if a process pauses during a long GC or loses network connectivity, downstream storage does not automatically reject writes from the expired holder. Keep write paths idempotent or version-checked.
+For most scenarios, prefer `manager.createSynchronous(name, options?)`. The framework acquires the lock automatically and releases it once the callback settles, preventing lock leaks from a missing `try / finally`.
 
-## Setup and configuration
+### Option 1: wait for the lock and auto-release (`run`)
 
-### Default template config and CONCURRENCY_DEFAULT
-
-The default application template registers `@nocobase/app-plugin-concurrency/server` first in `server/plugins.ts` and declares the config schema and reload rules in `server/config/concurrency.ts` using `defineConcurrencyConfig()` from `@nocobase/app-plugin-concurrency/config`:
+Inside a route handler or business service method, resolve `concurrencyServiceToken`, get the default manager, and run the critical section:
 
 ```ts
-import { defineConcurrencyConfig } from '@nocobase/app-plugin-concurrency/config';
-
-export default defineConcurrencyConfig({
-  fields: {
-    default: { references: 'concurrency.backends' },
-    'backends.*.ttl': { type: 'number' },
-  },
-  variants: {
-    'backends.*': { by: 'adapter', fields: { mutex: ['namespace', 'ttl'] } },
-  },
-  secret: ['backends.*.connection.password', 'backends.*.connection.url'],
-  writable: ['default'],
-  apply: { '*': 'restart', default: 'live' },
-});
-```
-
-Without additional configuration, the service uses the built-in memory backend:
-
-```yaml
-concurrency:
-  default: memory
-  backends:
-    memory:
-      adapter: mutex
-```
-
-Set the **`CONCURRENCY_DEFAULT`** environment variable to select another declared backend name as the default (for example `redis` in multi-instance deployments).
-
-### Switching the default backend live and strict validation
-
-Concurrency configuration validation is strict and rejects invalid keys at boot or save time:
-
-- **Strict root keys**: `concurrency` accepts only `default` and `backends`.
-- **Backend naming**: backend names must match `/^[A-Za-z][A-Za-z0-9_-]*$/u`, and `'default'` is disallowed as a selector key.
-- **`ttl` range**: integer milliseconds between `1` and `2147483647`.
-- **`mutex` rules**: `adapter: 'mutex'` forbids a `connection` field, and two enabled `mutex` backends cannot share the same `namespace`.
-- **Live default switch (`apply: { '*': 'restart', default: 'live' }`)**: `concurrency.default` can be switched at runtime only to a backend already present in the boot-time `backends` snapshot. Existing managers remain bound to their original domain, while subsequent `getManager()` calls resolve the new default. Changing any backend option requires a restart.
-
-## Acquiring locks and synchronous executors
-
-### Obtaining a manager in ready() or at runtime
-
-**Critical lifecycle constraint**: `ConcurrencyServiceProvider` initializes the default backend during **`start()`**. Calling `concurrency.getManager()` in `register()` or `boot()` throws `ConcurrentAcquireError('Concurrency service is not started.')`.
-
-Always acquire `ConcurrentManager` inside **`ready()`**, HTTP route handlers, or background job execution:
-
-```ts
-import type { ServiceProvider } from '@nocobase/service-provider';
+// Inside a route handler or business service method
 import { concurrencyServiceToken } from '@nocobase/app-plugin-concurrency/server';
-import type { ConcurrentManager } from '@nocobase/concurrency';
 
-export class OrderSettlementProvider implements ServiceProvider {
-  private manager!: ConcurrentManager;
-
-  public async ready(container: { resolve: <T>(token: symbol) => T }): Promise<void> {
-    const concurrency = container.resolve(concurrencyServiceToken);
-    // Omit name for the default backend; unknown names throw ConcurrentConfigurationError
-    this.manager = await concurrency.getManager();
-  }
-}
-```
-
-`getManager(name)` is strict: passing a name missing from `concurrency.backends` throws `ConcurrentConfigurationError` instead of falling back to the default backend.
-
-### Auto-releasing with SynchronousExecutor
-
-For most critical sections, use `manager.createSynchronous(name, options)` so lock acquisition and release are always paired:
-
-```ts
-const executor = await this.manager.createSynchronous(
+const concurrency = app.container.resolve(concurrencyServiceToken);
+const manager = await concurrency.getManager();
+const executor = await manager.createSynchronous(
   `orders:reconcile:${merchantId}`,
   { ttl: 15_000 },
 );
 
-// Wait until acquired, then release automatically when the callback settles
 const summary = await executor.run(async () => {
   return reconcileMerchantOrders(merchantId);
 });
+```
 
-// Try for up to 500 ms; returns { acquired: false } on timeout
+### Option 2: timed or non-blocking skip (`tryRun`, recommended for endpoints)
+
+`executor.run()` has no default wait timeout. For external HTTP requests, use `executor.tryRun(fn, timeoutMs, { signal? })` to bound wait time and prevent unbounded request buildup:
+
+```ts
+// Wait up to 500ms; skip execution if the lock is not acquired in time
 const result = await executor.tryRun(
-  async () => syncMerchantSettlement(merchantId),
+  async () => reconcileMerchantOrders(merchantId),
   500,
 );
+
 if (!result.acquired) {
   return { skipped: true };
 }
-return { skipped: false, value: result.value };
+return { skipped: false, summary: result.value };
 ```
 
-If `lease.release()` fails after the callback finishes inside `run()` or `tryRun()`, the error is logged without replacing the runner's return value or original thrown error.
+- Omitting `timeoutMs` or passing `0` performs a **single non-blocking attempt** (immediately returning `{ acquired: false }` if another holder already owns the lock), which fits background relays or scheduled polling preemption. Passing a positive integer (`1..2147483647` ms) waits up to that timeout window.
 
-### Managing leases manually with Lock
+> [!IMPORTANT]
+> **Lifecycle timing**: calling `resolve(concurrencyServiceToken)` early in `ServiceProvider.register()`, `boot()`, or at the top level of a route factory is safe. However, **`concurrency.getManager()` must only be called after the application has completed `start()`** (inside HTTP route handlers, background job execution, or `ServiceProvider.ready()`). Calling it earlier throws `ConcurrentAcquireError`.
 
-When ownership spans multiple steps or requires conditional release, create a `Lock` with `manager.createLock(name, options)` and always release the `Lease` in `try / finally`:
+## Advanced usage and pitfalls
+
+### Managing leases manually (`createLock`)
+
+Use `manager.createLock(name, options?)` only when lock ownership spans multiple conditional steps or needs early release based on intermediate state, and always release the lease inside `try / finally`:
 
 ```ts
-const lock = await this.manager.createLock('orders:outbox:relay', {
-  ttl: 10_000,
-});
+const manager = await concurrency.getManager();
+const lock = await manager.createLock('orders:outbox:relay', { ttl: 10_000 });
 
-const lease = await lock.tryLock(0);
+const lease = await lock.tryLock(0); // Non-blocking attempt; returns undefined if not acquired
 if (!lease) {
-  return; // Another instance is already relaying this cycle
+  return { skipped: true, processed: 0 };
 }
 
 try {
-  await relayPendingOutboxBatch();
+  const processed = await relayBatch();
+  return { skipped: false, processed };
 } finally {
   await lease.release();
 }
 ```
 
-Handles created through `createLock` and `createSynchronous` contend on the same underlying lock whenever they share the same `name` within a backend namespace, regardless of their `ttl` values.
+Within the same namespace, `createLock` and `createSynchronous` contend on the same lock whenever they use the same resource `name`.
 
-## Timeouts, abort signals, and TTL semantics
+### Four key development boundaries
 
-### lock, tryLock, and AbortSignal boundaries
+1. **Never use unbounded high-cardinality strings as resource names**: the built-in single-process `mutex` retains every seen `name` in an in-memory `Map` until shutdown. Never embed one-off UUIDs, timestamps, or per-request IDs in lock names (such as `order:req:${uuid}`); use bounded, stable keys such as tenant, merchant, module, or fixed shard identifiers.
+2. **`ttl` is a renewable lease lifetime, not an execution timeout**: precedence is `options.ttl` > backend config `ttl` > default `10000` ms. The local `mutex` backend validates `ttl` and then ignores it. The Enterprise Redis backend renews the lease automatically while held; if renewal fails, it logs a warning without forcibly interrupting the running callback.
+3. **`AbortSignal` cancels only the wait phase, and failures are never disguised as contention**: aborting a wait with `{ signal }` throws `ConcurrentAbortError`, does not affect other waiters queued on the same resource, and does not automatically release a lease that has already entered the critical section. Underlying failures such as Redis disconnects, timeouts, or an unstarted service throw directly instead of returning `{ acquired: false }` or `undefined`.
+4. **Standard error classes quick reference (all exported from `@nocobase/concurrency`)**:
 
-- **`tryLock(0)` or omitted `timeoutMs`**: performs one non-blocking attempt and returns `undefined` (`{ acquired: false }` in `tryRun`) when already held.
-- **Positive `timeoutMs` (`1..2147483647`)**: waits up to the timeout window before returning `undefined` or `{ acquired: false }`.
-- **Errors are never masked as contention**: network outages or Redis errors throw `ConcurrentAcquireError` rather than returning `undefined`.
-- **`AbortSignal` cancels waiting only**: passing `{ signal }` aborts a pending wait with `ConcurrentAbortError` (and automatically releases any late native grant that races with cancellation). Once acquired, the signal does not interrupt the active `Lease` or `runner`; check `signal.aborted` inside your business code if cooperative cancellation is needed.
-
-### Renewable TTL semantics and error types
-
-`options.ttl` specifies the **renewable lease duration in milliseconds**, not an execution timeout:
-
-- **Local `mutex` backend**: validates `ttl` as a positive integer and then **ignores it**; the lock stays held in memory until `release()`.
-- **Enterprise `redis` backend**: maps `ttl` to `redis-semaphore`'s `lockTimeout` (default `10000` ms) and automatically renews the lease while either `Lock` or `SynchronousExecutor` holds it. If renewal fails due to network disruption or a stall, `onLockLost` logs a warning.
-
-Standard error classes exported from `@nocobase/concurrency`:
-
-| Error class | When it is thrown |
+| Error class | Common trigger scenarios |
 | --- | --- |
-| `ConcurrentConfigurationError` | Invalid config structure, unknown `getManager(name)`, or disallowed Redis connection fields |
-| `ConcurrentAcquireError` | Service not started or already closed, or backend/Redis transport failure during acquisition |
-| `ConcurrentAbortError` | The caller's `AbortSignal` triggered while waiting for the lock |
-| `ConcurrentReleaseError` | Backend failure during manual `lease.release()` |
-| `ConcurrentCloseError` | Failure while shutting down a backend or releasing resources |
+| `ConcurrentConfigurationError` | Invalid config structure or options, missing backend name in `getManager(name)`, duplicate local namespace, or unregistered adapter |
+| `ConcurrentAcquireError` | Calling `getManager()` before the service completes `start()`, underlying Redis communication errors, or command timeouts |
+| `ConcurrentAbortError` | `AbortSignal` triggered while waiting, or calling `getManager()` / acquiring a lock after the service enters `shutdown()` or closes |
+| `ConcurrentReleaseError` | Underlying release failed during manual `lease.release()` (can be retried on the same `lease`) |
+| `ConcurrentCloseError` | Failed to close underlying connections or release lock resources during shutdown |
 
-## Local mutex and Enterprise Redis backend
+## Production configuration and Enterprise Redis distributed locks
 
-### Single-process mutex limits and resource-name cardinality
+### Local tuning and multiple namespaces (config.yml)
 
-The built-in `mutex` backend is backed by `async-mutex` and coordinates **within a single Node.js process only**. Initializing it outside `develop` or `development` logs a production warning.
+The default template's `server/config/concurrency.ts` uses `defineConcurrencyConfig()` to preconfigure the single-process `memory` backend (`adapter: mutex`) and supports overriding the default backend with the **`CONCURRENCY_DEFAULT`** environment variable. The root section strictly allows only `default` and `backends`:
 
-**High-cardinality memory trap**: the `mutex` backend caches every seen resource `name` in an internal `Map` until `shutdown()`. Never use unbounded ephemeral keys such as per-request UUIDs or timestamps (for example `order:request:${uuid}`); keep resource names bounded and stable (such as merchant IDs, queue lanes, or fixed hash shards).
+```yaml
+# config.yml (at the application root)
+concurrency:
+  default: memory
+  backends:
+    memory:
+      adapter: mutex
+      namespace: orders-main
+    reports:
+      adapter: mutex
+      namespace: orders-reports
+```
 
-### Enterprise standalone Redis config and physical key format
+- When `namespace` is omitted, it defaults to the application name. Defining multiple local `mutex` backends in the same application **requires distinct `namespace` values**, and `adapter: mutex` forbids configuring `connection`.
+- `getManager(name)` performs a strict lookup: passing an unknown name or `'default'` throws immediately without silent fallback. Switching `concurrency.default` live at runtime only affects subsequent no-argument `getManager()` calls (and must point to a backend declared at startup); changing `connection`, `namespace`, or `ttl` requires a restart.
+- Single-process `mutex` works only within a single Node.js process (initializing it outside development environments logs a warning).
 
-For multi-instance deployments, enable the Enterprise plugin `@nocobase/app-plugin-concurrency-redis` and register it **after** `@nocobase/app-plugin-concurrency/server` in `server/plugins.ts`:
+### Multi-instance deployments: switching to the Enterprise Redis backend
+
+> [!NOTE]
+> The Redis distributed lock backend is supplied by the Enterprise plugin `@nocobase/app-plugin-concurrency-redis`. Community and Professional templates do not include this plugin. The Enterprise template preinstalls it without enabling it; before use, explicitly register it in `server/plugins.ts` on every instance, and **it must appear after `@nocobase/app-plugin-concurrency/server`**.
+
+Step 1: register the plugin in `server/plugins.ts`:
 
 ```ts
 // server/plugins.ts
-import concurrencyPlugin from '@nocobase/app-plugin-concurrency/server';
-import concurrencyRedisPlugin from '@nocobase/app-plugin-concurrency-redis/server';
+import concurrency from '@nocobase/app-plugin-concurrency/server';
+import concurrencyRedis from '@nocobase/app-plugin-concurrency-redis/server';
+import {
+  defineServerPlugins,
+  type AppServerPlugins,
+} from '@nocobase/app-server/plugins';
 
-export default [
-  concurrencyPlugin,
+const serverPlugins: AppServerPlugins = defineServerPlugins([
+  concurrency,
   // ...other plugins
-  concurrencyRedisPlugin,
-];
+  concurrencyRedis,
+]);
+
+export default serverPlugins;
 ```
 
-Configure the backend in `config/config.yaml`:
+Step 2: configure `adapter: redis` in `config.yml` at the application root and set it as default (YAML strings are literal and do not automatically expand `${...}`; inject passwords and certificates via restricted file permissions, config storage, or explicit environment variable mappings):
 
 ```yaml
+# config.yml
 concurrency:
   default: redis
   backends:
@@ -209,61 +171,30 @@ concurrency:
         port: 6379
         db: 0
         username: default
-        password: ${REDIS_PASSWORD}
+        password: replace-with-your-redis-password
         connectTimeout: 1000
         commandTimeout: 1000
         tls:
           servername: redis.internal.example.com
 ```
 
-The Enterprise Redis adapter enforces a **strict connection whitelist** and throws `ConcurrentConfigurationError` for any unknown field:
+Four key constraints when using Redis distributed locks in production:
 
-- Each Redis backend opens one dedicated standalone `ioredis` connection; **Redis Cluster, Sentinel, and `url` strings are not supported**.
-- Allowed fields only: `host` (`127.0.0.1`), `port` (`6379`), `db` (`0`), `username`, `password`, `connectTimeout` (`1000` ms), `commandTimeout` (`1000` ms), and `tls` (`true` or `{ servername?, ca?, cert?, key? }`, where `cert` and `key` must be paired and `rejectUnauthorized: true` is hardcoded).
-- Physical lock keys follow `nb-concurrency:v2:<base64url(JSON.stringify([namespace, name]))>`. Use distinct `namespace` values when multiple apps share one Redis instance.
+- **Dedicated standalone connection, fail-fast**: each enabled Redis backend opens one dedicated standalone connection with offline queueing and automatic reconnection disabled. Unregistered adapters throw immediately and never silently fall back to local `mutex`. **Redis Cluster, Sentinel, and `url` connection strings are not supported.**
+- **Strict connection field validation**: only `host` (default `'127.0.0.1'`), `port` (default `6379`), `db` (default `0`), `username`, `password`, `connectTimeout` / `commandTimeout` (default `1000` ms), and `tls` (`true` or `{ servername?, ca?, cert?, key? }`, with certificate fields automatically redacted and certificate verification enforced) are accepted.
+- **Multi-app isolation**: configurations sharing the same `namespace` within the same Redis `db` contend on the same locks. Assign distinct `namespace` values when multiple applications share Redis. Call `concurrency.describe?.()` to read a credential-free backend status summary.
+- **No fencing tokens**: if a long process pause or network partition causes a lease to expire, downstream storage does not automatically reject delayed writes from the expired lock holder, so write paths must still be idempotent or validate database versions.
 
-## Shutdown ordering, custom backends, and testing
+### Shutdown ordering and custom backends
 
-**Graceful shutdown order**: during `shutdown()`, `ConcurrencyService` actively releases confirmed leases (`leases.releaseAll()`) and disconnects Redis **without waiting for running `runner()` callbacks to finish**. Background jobs, outbox relays, and queue consumers that rely on locks must stop their work before the concurrency service shuts down.
+- **Stop business work before stopping locks**: during application shutdown, `ConcurrencyService.shutdown()` immediately rejects new lock acquisitions, releases confirmed leases, and closes connections without waiting for running callbacks to finish. Scheduled tasks and relay loops that depend on concurrency locks must therefore stop before the concurrency service shuts down.
+- **Extending with custom lock backends**: to integrate another distributed lock store, call `concurrency.registerImplementation(adapter, implementation)` in `ServiceProvider.register()` to register a custom implementation.
 
-To implement a custom distributed lock backend, `@nocobase/app-plugin-concurrency/server` exports the full adapter toolkit: `ConcurrencyImplementation`, `ManagedLeaseRegistry`, `startAcquire`, `createSynchronousExecutor`, and `encodeResourceKey`.
+## Related documentation
 
-Test serialization, non-blocking contention, and `AbortSignal` cancellation directly against the service:
-
-```ts
-import { describe, expect, it } from 'vitest';
-import { ConcurrentAbortError } from '@nocobase/concurrency';
-import { concurrencyServiceToken } from '@nocobase/app-plugin-concurrency/server';
-
-describe('order settlement concurrency lock', () => {
-  it('serializes critical sections and aborts queued waiters', async () => {
-    const concurrency = app.container.resolve(concurrencyServiceToken);
-    const manager = await concurrency.getManager();
-    const executor = await manager.createSynchronous('orders:settlement:m-1');
-
-    let releaseFirst!: () => void;
-    const enteredFirst = new Promise<void>((resolve) => {
-      void executor.run(async () => {
-        resolve();
-        await new Promise<void>((done) => {
-          releaseFirst = done;
-        });
-      });
-    });
-
-    await enteredFirst;
-
-    // Non-blocking attempt returns { acquired: false } immediately
-    const skipped = await executor.tryRun(() => 'never', 0);
-    expect(skipped).toEqual({ acquired: false });
-
-    // Queued waiter can be aborted via AbortSignal
-    const ac = new AbortController();
-    const waiting = executor.run(() => 'aborted', { signal: ac.signal });
-    ac.abort();
-    await expect(waiting).rejects.toBeInstanceOf(ConcurrentAbortError);
-
-    releaseFirst();
-  });
-});
-```
+- [Transactions](../database/transactions.md): database transaction boundaries, unique constraints, and optimistic locking
+- [Message broker](message-broker.md): multi-instance outbox relay coordination using concurrency locks
+- [Cache](cache.md): in-process concurrent load coalescing and Enterprise shared Redis caching
+- [Configuration](configuration.md): configuration files, secret redaction, and environment variable mappings
+- [Service tokens](../../reference/service-tokens.md): quick lookup for core and plugin service token import paths
+- [Cluster deployment overview](../../../manual/operations/cluster/overview.md): Enterprise cluster readiness checks and shared infrastructure

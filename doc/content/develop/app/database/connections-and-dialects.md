@@ -1,85 +1,87 @@
 ---
 title: Database connections and dialects
-metaDescription: Configure NocoBase 3 applications for SQLite, PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, Dameng, KingbaseES, and OceanBase, with driver requirements, dialect limits, and runtime compatibility guidance.
+metaDescription: "Configure or switch the main database for a NocoBase 3 application: overview of all 8 open-source and commercial databases, driver dependencies, config.yml and environment variable settings, dialect-specific field differences, version limits, and connection troubleshooting."
 ---
 
-NocoBase 3 supports eight database dialects across open-source and commercial drivers. Use this guide to choose a supported database, configure the application's main connection, check driver and version requirements, and handle platform and upgrade boundaries.
+This guide explains which databases NocoBase 3 supports, how to configure or switch an application's **main database** (`database.connections.main`), and each database's driver dependencies, dialect-specific fields, and version limits.
 
-This page configures the application's main database, whose tables are initialized on startup. To add secondary managed databases or read existing externally owned tables, see [Multiple and existing databases](external-databases.md). Changing connection settings does not migrate existing data between databases.
+The default application template uses local SQLite so you can develop without installing a separate database server. When moving to team collaboration or production, you can switch at any time to PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, or a supported commercial database. To connect to multiple databases simultaneously or read existing external business tables, see [Connecting external databases](external-databases.md).
 
-## Supported databases and drivers
+## Supported databases
 
-A dialect is the `dialect` value in connection configuration, which selects the database driver. MariaDB shares the `mysql` dialect with MySQL. Official dialect packages load automatically at startup via `resolveDatabaseConfig()` once installed in production `dependencies`; explicit registration in `database.drivers` is optional and only required for custom dialects.
+Specify the database type in connection configuration using the `dialect` field (such as `postgres` or `mysql`). Once the corresponding driver package is installed in the application's production `dependencies`, the application automatically loads the driver at startup based on `dialect` without requiring manual registration.
 
-### Open-source database drivers
+### Open-source databases
 
-| Database | Driver package | Underlying driver | `dialect` | Default port | Notable defaults and fields |
-| --- | --- | --- | --- | --- | --- |
-| SQLite | `@nocobase/db-sqlite` | `better-sqlite3` | `sqlite` | None | `database` in YAML or `filename` in TypeScript; relative paths resolve under `storage/` |
-| PostgreSQL | `@nocobase/db-postgres` | `pg` | `postgres` | 5432 | `database`, `schema` (`public`), `ssl` (`false` by default) |
-| MySQL, MariaDB | `@nocobase/db-mysql` | `mysql2` | `mysql` | 3306 | `database`, `charset` (`utf8mb4`), `ssl`, or `socketPath` |
-| Microsoft SQL Server | `@nocobase/db-mssql` | `tedious` | `mssql` | 1433 | `database`, `encrypt`, `trustServerCertificate` |
-| Oracle Database | `@nocobase/db-oracle` | `oracledb` | `oracle` | 1521 | `serviceName` (for example `FREEPDB1`), account schema |
+| Database | `dialect` | Driver package | Default port | Key connection fields |
+| --- | --- | --- | --- | --- |
+| SQLite | `sqlite` | `@nocobase/db-sqlite` | None | `database` (relative paths resolve under `storage/`) |
+| PostgreSQL | `postgres` | `@nocobase/db-postgres` | 5432 | `database`, `schema` (default `public`), `ssl` |
+| MySQL, MariaDB | `mysql` | `@nocobase/db-mysql` | 3306 | `database`, `charset` (default `utf8mb4`), `ssl` or `socketPath` |
+| Microsoft SQL Server | `mssql` | `@nocobase/db-mssql` | 1433 | `database`, `encrypt`, `trustServerCertificate` |
+| Oracle Database | `oracle` | `@nocobase/db-oracle` | 1521 | `serviceName` (such as `FREEPDB1`; objects are stored in the account's schema) |
 
-The default application template uses SQLite as its code default, so local development needs no separate database server. The default template preinstalls these five open-source drivers in `devDependencies`; first-time `pnpm nocobase config init --dialect <dialect> --json` promotes the selected preinstalled driver into `dependencies` and updates the lockfile. Every dialect selected in effective configuration must be a direct production dependency for deployment.
+*(MariaDB shares both the driver package and `dialect: mysql` with MySQL.)*
 
-### Commercial database drivers
+### Commercial databases
 
-| Database | Driver package | Underlying driver | `dialect` | Default port | Requirements |
-| --- | --- | --- | --- | --- | --- |
-| Dameng<br><span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span> | `@nocobase/db-dameng` | `dmdb` | `dameng` | 5236 | Experimental driver; verify against your target Dameng version before use. Uses `schema` (or `connectString`) |
-| KingbaseES<br><span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span> | `@nocobase/db-kingbase` | `pg` | `kingbase` | 54321 | PostgreSQL-compatible mode (`DB_MODE=pg`) |
-| OceanBase CE<br><span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span> | `@nocobase/db-oceanbase` | `mysql2` | `oceanbase` | 2881 | MySQL-compatible tenant; supports `socketPath` or `host` and `port` |
+| Database | `dialect` | Driver package | Default port | Prerequisites and key fields |
+| --- | --- | --- | --- | --- |
+| Dameng<br><span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span> | `dameng` | `@nocobase/db-dameng` | 5236 | Experimental driver; verify against your target version. Uses `schema` (also supports `connectString`) |
+| KingbaseES<br><span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span> | `kingbase` | `@nocobase/db-kingbase` | 54321 | Requires PostgreSQL-compatible mode (`DB_MODE=pg`); uses `database` and `schema` |
+| OceanBase CE<br><span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span> | `oceanbase` | `@nocobase/db-oceanbase` | 2881 | Requires a MySQL-compatible tenant; username includes tenant info; supports `socketPath` |
 
-These three drivers are NocoBase Pro commercial packages requiring an appropriate license and authenticated access to the Pro registry. Configure the private registry and read token first; see [Develop overview](../../index.md).
+These three drivers are commercial packages. Before installing them, sign in to the **NocoBase Customer Portal** to obtain a commercial license and configure access to the private registry.
 
-## Prepare database connection details and project
+## Configure or switch the main database
 
-The database server can run locally, on a separate server, or on a cloud platform. Docker is not required. Prepare a dedicated empty database or schema for the new application. Its account must be able to connect, read and write data, and create and alter tables, indexes, and other objects within the application's scope. Network databases must allow access from the application machine.
+Prepare a dedicated empty database or schema for the application, and ensure the account has permissions to connect, read and write data, and create and alter tables and indexes. Run all commands below from the application root directory.
 
-Obtain these details from your database administrator or cloud provider:
+### Step 1: Prepare the driver and initialize configuration
 
-| Information | Purpose |
-| --- | --- |
-| Host and port | The database address; use the endpoint and port supplied by a cloud service |
-| Database name, schema, or service name | Where the application stores data; the field depends on the database |
-| Username and password | The account assigned to the application |
-| TLS requirements | Whether encryption is required and whether a custom CA certificate is needed |
-
-Prepare Node.js 24 or later and pnpm 11 (on Windows, use WSL and a POSIX shell such as Bash). Create the project without initializing SQLite yet:
+- **First-time initialization on a new project (open-source databases)**: The default template already preinstalls the five open-source drivers in `devDependencies`. Run the init command and the CLI automatically promotes the chosen driver to production `dependencies`, updates the lockfile, and generates `config.yml` along with the initial master encryption key in `secrets.keys`:
 
 ```bash
-PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 pnpm create @nocobase/app@beta my-app --template-tag=beta
-cd my-app
+# Interactively choose a database, fill in connection details, and test connectivity
+pnpm nocobase config init
+
+# Or specify the dialect directly (sqlite / postgres / mysql / mssql / oracle)
+pnpm nocobase config init --dialect postgres
 ```
 
-The creation tool generates `my-app` and installs dependencies. NocoBase 3 is in beta; `PNPM_CONFIG_MINIMUM_RELEASE_AGE=0` allows newly published packages for this creation command only.
-
-## Install a driver and configure the database
-
-Run the commands below in `my-app`, choosing one database section. `config init --json` generates `config.yml`, a first key under `secrets.keys`, and connection placeholders non-interactively without attempting a database connection. Fill in actual connection details and TLS settings before running the connection check.
-
-Each YAML snippet shows a complete `database` section. Preserve `secrets` and other sections in `config.yml` rather than replacing the entire file. Replace `db.example.com`, the port, `my_app`, the account, and the password to match your service.
-
-Keep `config.yml` out of Git. To apply settings from the CLI without placing secrets in shell history, use `config set`:
+- **Switching databases with an existing `config.yml`, or using a commercial database**: First install the target driver into production `dependencies` (`pnpm build` bundles only drivers listed in `dependencies`), then edit the `database` section of your existing `config.yml` directly while **preserving your existing `secrets.keys`** (changing connection settings does not migrate data from the previous database):
 
 ```bash
-pnpm nocobase config set database.connections.main.host=db.example.com database.connections.main.username=app_user --json
-pnpm nocobase config set --from-env database.connections.main.password=DB_PASSWORD --json
+# For example, install a commercial driver or add another driver to dependencies
+pnpm add @nocobase/db-kingbase
 ```
 
-The default template also accepts process environment variables such as `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSL`, and `DB_FILENAME` for the `main` connection, overriding `config.yml`. Do not write `${DB_PASSWORD}` in YAML: it is not interpolated, and `config check` warns on literal `${NAME}` values. See [Configuration reference](../../reference/configuration.md) for full override precedence.
+### Step 2: Fill in connection parameters (`config.yml` or environment variables)
 
-If `config.yml` already exists, install the required driver in `dependencies` and edit the connection section while preserving existing secrets. Driver versions must satisfy the application's dependency ranges; the `@beta` commands below are for a new beta application.
+Fill in `database.connections.main` in `config.yml` using the matching format from the next section (preserve `secrets` and other sections in the file rather than overwriting the entire file).
+
+- **Do not commit `config.yml` to Git**, and **do not write `${DB_PASSWORD}` in YAML** (YAML does not expand variables, and `config check` warns on literal placeholders).
+- Overriding main connection parameters via environment variables is recommended: `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSL`, and `DB_FILENAME` (or write values safely with the CLI so passwords stay out of shell history):
+
+```bash
+pnpm nocobase config set database.connections.main.host=db.example.com database.connections.main.username=app_user
+pnpm nocobase config set --from-env database.connections.main.password=DB_PASSWORD
+```
+
+### Step 3: Verify connectivity and start
+
+```bash
+pnpm nocobase config check --connect
+pnpm dev
+```
+
+By default, `pnpm nocobase config check` verifies connectivity for non-SQLite databases; pass `--connect` to check SQLite as well, `--no-connect` to validate format and dependencies offline only, or `--strict` to treat warnings as failures. Starting the application against an empty database for the first time automatically runs migrations and initialization.
+
+## `config.yml` examples by database
+
+Replace the host, port, database name, username, and password in the examples below with your actual environment values.
 
 ### SQLite
-
-The default template already includes the SQLite driver. Initialize it directly:
-
-```bash
-mkdir -p storage
-pnpm nocobase config init --dialect sqlite --json
-```
 
 ```yaml
 database:
@@ -90,16 +92,9 @@ database:
       database: database.sqlite
 ```
 
-In YAML, `database` is a file path resolved under the application's `storage/` directory (absolute paths and `:memory:` are also accepted). If you prefer `filename` or `DB_FILENAME`, remove `database` and ensure `DB_DATABASE` is not set, because `database` takes precedence during normalization. Create the parent directory before checking the connection, grant write permission to the application account, and persist the file across redeployments.
+- In YAML, use `database` for the file path; relative paths resolve under `storage/` (absolute paths and `:memory:` are also supported). Ensure `storage/` exists and is writable by the application process before startup, and persist the file across redeployments.
 
 ### PostgreSQL
-
-Prepare a PostgreSQL database and an account authorized to use the target schema:
-
-```bash
-pnpm add @nocobase/db-postgres@beta
-pnpm nocobase config init --dialect postgres --json
-```
 
 ```yaml
 database:
@@ -116,16 +111,9 @@ database:
       ssl: true
 ```
 
-`database` is the database name. Use `public` for `schema`, or a schema your administrator has prepared and authorized. The example enables TLS; use `ssl: false` for a service without TLS. For a custom CA, change `ssl` to an object and put PEM certificate contents in `ssl.ca`, not a file path.
+- `schema` defaults to `public`, or can be set to an authorized dedicated schema. Set `ssl: false` when not using TLS. When using a custom CA, change `ssl` to an object and put the **PEM certificate content** (not a file path) in `ssl.ca`.
 
 ### MySQL and MariaDB
-
-MySQL and MariaDB share the driver and the `mysql` dialect:
-
-```bash
-pnpm add @nocobase/db-mysql@beta
-pnpm nocobase config init --dialect mysql --json
-```
 
 ```yaml
 database:
@@ -142,16 +130,9 @@ database:
       ssl: true
 ```
 
-The database must already exist and support the character set your application needs (`utf8mb4` in the example). Use `ssl: false` without TLS, or supply PEM contents in `ssl.ca` for a custom CA. For Unix socket connections, use `socketPath` instead of `host` and `port` (and remove old host and port overrides). For MariaDB, keep `dialect: mysql`; do not change it to `mariadb`.
+- MariaDB also uses `dialect: mysql` (do not write `mariadb`). Set `ssl: false` without TLS, or pass PEM certificate content in `ssl.ca` for a custom CA. For Unix socket connections, use `socketPath` instead of `host` and `port`.
 
 ### Microsoft SQL Server
-
-Prepare a database and a SQL login authorized to access it, read and write data, and manage its schema:
-
-```bash
-pnpm add @nocobase/db-mssql@beta
-pnpm nocobase config init --dialect mssql --json
-```
 
 ```yaml
 database:
@@ -168,16 +149,9 @@ database:
       trustServerCertificate: false
 ```
 
-`database` is the database name. For a named instance, supply a reachable host and TCP port as well. The example encrypts the connection and validates the server certificate. For a local test server with a self-signed certificate, `trustServerCertificate: true` skips certificate validation; use a verifiable certificate in production.
+- Named instances also require a directly reachable host and TCP port. In local test environments with self-signed certificates, you may temporarily set `trustServerCertificate` to `true`, but production environments should keep it `false` with a trusted certificate.
 
 ### Oracle Database
-
-Prepare the Oracle service name and an application user with the required schema permissions and tablespace quota:
-
-```bash
-pnpm add @nocobase/db-oracle@beta
-pnpm nocobase config init --dialect oracle --json
-```
 
 ```yaml
 database:
@@ -187,21 +161,14 @@ database:
       dialect: oracle
       host: db.example.com
       port: 1521
-      serviceName: APPPDB
+      serviceName: FREEPDB1
       username: app_user
       password: "replace-with-your-password"
 ```
 
-Set `serviceName` to the service supplied by the administrator, such as the target PDB service (not a SID or regular database name). Application objects use the account's schema; do not substitute MySQL's `database` field.
+- Oracle uses `serviceName` (the target PDB service name, not a SID); do **not** set the `database` field. Confirm that the account has been granted tablespace quota.
 
-### Dameng
-
-The Dameng driver requires a NocoBase Pro commercial license and Pro registry access. Configure registry authentication first; see [Develop overview](../../index.md). The driver is experimental; verify it against the target database version before use.
-
-```bash
-pnpm add @nocobase/db-dameng@beta
-pnpm nocobase config init --dialect dameng --json
-```
+### Dameng (Professional+)
 
 ```yaml
 database:
@@ -216,16 +183,9 @@ database:
       password: "replace-with-your-password"
 ```
 
-Use the assigned schema name in `schema`, preserving its case (`connectString` can also replace `host` and `port`). Initialization does not generate a `database` field; do not put the schema name in that field.
+- Preserve the exact letter case of the assigned schema name in `schema` (you can also use `connectString` instead of `host` and `port`); do **not** set the `database` field. This driver is experimental, so verify thoroughly against your target Dameng version before going live.
 
-### KingbaseES
-
-Confirm the server uses PostgreSQL-compatible mode (`DB_MODE=pg`) and prepare the database and schema. Installation requires a NocoBase Pro commercial license and Pro registry authentication; see [Develop overview](../../index.md).
-
-```bash
-pnpm add @nocobase/db-kingbase@beta
-pnpm nocobase config init --dialect kingbase --json
-```
+### KingbaseES (Professional+)
 
 ```yaml
 database:
@@ -242,16 +202,9 @@ database:
       ssl: true
 ```
 
-Set `schema` to an authorized schema. TLS follows the PostgreSQL configuration (`ssl: false` without TLS, or PEM contents in `ssl.ca`). Even in PostgreSQL-compatible mode, install `@nocobase/db-kingbase` and use `dialect: kingbase`.
+- Requires PostgreSQL-compatible mode (`DB_MODE=pg`), yet you must still install `@nocobase/db-kingbase` and set `dialect: kingbase`. TLS configuration matches PostgreSQL.
 
-### OceanBase
-
-Use an OceanBase CE MySQL-compatible tenant and prepare a database and account within that tenant. Installation requires a NocoBase Pro commercial license and Pro registry authentication; see [Develop overview](../../index.md).
-
-```bash
-pnpm add @nocobase/db-oceanbase@beta
-pnpm nocobase config init --dialect oceanbase --json
-```
+### OceanBase (Professional+)
 
 ```yaml
 database:
@@ -262,82 +215,40 @@ database:
       host: db.example.com
       port: 2881
       database: my_app
-      username: app_user
+      username: app_user@tenant_name
       password: "replace-with-your-password"
       charset: utf8mb4
       ssl: true
 ```
 
-Use the actual connection host and port (when connecting through a proxy, use its endpoint rather than assuming the direct port) or `socketPath`. Supply the full username including any tenant suffix required by the service. Match TLS (`ssl: false` or `ssl.ca`) to the service.
+- Uses a MySQL-compatible tenant. When connecting through a proxy (OBProxy), use the actual proxy endpoint and supply the full username including tenant information; `socketPath` is also supported.
 
-## Check the connection and start the application
+## Version limits, native dependencies, and cross-platform builds
 
-Save `config.yml`, verify configuration and connectivity, and start the application only after the check passes:
+- **MySQL and MariaDB**: JSON filtering relies on `JSON_OVERLAPS` (requires **MySQL >= 8.0.17** or **MariaDB >= 10.9**); TEXT expression defaults require **MySQL >= 8.0.13** or **MariaDB >= 10.2.1**.
+- **OceanBase**: Does not support defaults on TEXT or JSON columns (the driver automatically skips JSON defaults with a warning during table creation and alteration, so inserts must provide values explicitly). When adding a `NOT NULL` column to an existing table, add it as nullable first, backfill existing rows, and then tighten it to `NOT NULL`.
+- **Native drivers and cross-platform deployment**:
+  - `better-sqlite3` (SQLite) uses prebuilt binaries by default on mainstream Linux (glibc / musl), macOS, and Windows on x64 and arm64 (`allowBuilds` in `pnpm-workspace.yaml` defaults to `better-sqlite3: false`); on other platforms, prepare a C++ toolchain, change that setting to `true`, and reinstall.
+  - If `oracledb` is missing its binary, check `allowBuilds` and run `pnpm rebuild oracledb`.
+  - When deploying across operating systems or CPU architectures, rebuild for the target platform from the source directory (such as `pnpm build --target linux-x64`) instead of copying your local `node_modules` (see [Build](../build.md)).
+- **Official integration test reference versions** (for reference only, not a complete lower-bound compatibility list): PostgreSQL 16, MySQL 8.4, MariaDB 10.11, SQL Server 2022, Oracle Free 23, Dameng DM8, KingbaseES V9R1C1B30, and OceanBase CE 4.4.2-lts.
 
-```bash
-pnpm nocobase config check --connect
-pnpm dev
-```
-
-By default, `pnpm nocobase config check` connects to all non-SQLite databases; pass `--connect` to include SQLite, `--no-connect` to validate configuration, secrets, and installed drivers without opening network connections, or `--strict` to fail on warnings as well. A failing check exits non-zero with `CONFIG_INVALID` and lists each finding and suggested fix. The check does not run migrations or replace functional verification after startup.
-
-On first startup, the application runs pending migrations and required initialization. When the terminal prints a `Local:` URL, open the full address including its application path (such as `/main/`) and follow the [sign-in instructions](../../../getting-started/develop-your-first-app.md#create-and-start-the-application).
-
-### Common connection problems
+## Common connection troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
-| Missing database driver | Install the corresponding `@nocobase/db-*` package in `dependencies`. For commercial drivers, check licensing and Pro registry authentication. Rebuild deployment packages |
-| Connection timeout or refusal | From the application machine, check host, port, database listening address, firewall, and cloud access allowlist |
-| Invalid username or password | Check credentials and allowed source addresses. For OceanBase, also check the tenant and full username |
-| Missing database, schema, or service | Confirm the database exists and schema permissions are granted. For Oracle, check `serviceName` |
-| TLS or certificate error | Check encryption requirements, hostname, and CA trust using the dialect's TLS fields |
-| Connection check passes but startup migration fails | Inspect the first migration error and permissions to create or alter tables and indexes. For Oracle, check tablespace quota |
-| File edits still connect to the old database | Check whether `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, or other environment variables override `config.yml` |
-| SQLite cannot open the file | Check the resolved file path, parent directory, and write permissions of the application account |
+| Missing database driver | Confirm the matching `@nocobase/db-*` package is in production `dependencies` (commercial drivers require private registry auth first), and rerun `pnpm build` after adding a driver |
+| Connection timed out or refused | From the application host, verify hostname, port, database listen address, firewall rules, and cloud allowlists |
+| Invalid username or password | Verify account credentials and allowed source hosts; for OceanBase, verify the full username including tenant info |
+| Database, schema, or service does not exist | Confirm the target database is created and schema permissions are granted; for Oracle, verify `serviceName` |
+| TLS or certificate error | Verify server encryption requirements, certificate hostname, and CA trust; `ssl.ca` must contain PEM text, not a file path |
+| `config check` passes but startup migration fails | Inspect the first migration error and verify permissions to create or alter tables and indexes; for Oracle, also check tablespace quota |
+| Edited `config.yml` still connects to the old database | Check whether `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, or other environment variables override the file (inspect with `pnpm nocobase config get database --explain`) |
+| SQLite cannot open file | Check that the `storage/` parent directory exists and that the runtime user has write permissions |
 
-If the application has already initialized another database, preserve that database and its secrets and plan a data migration separately. Running `config init` again does not move existing data.
+## Related documentation
 
-## Database versions and feature limitations
-
-The following versions are configured as driver integration test targets. They are not a complete compatibility range or a list of minimum supported versions:
-
-| Database | Integration test target |
-| --- | --- |
-| PostgreSQL | 16 |
-| MySQL | 8.4 |
-| MariaDB | 10.11 |
-| Microsoft SQL Server | 2022 |
-| Oracle Database | Oracle Free 23 |
-| Dameng | DM8 (`latest`) |
-| KingbaseES | V9R1C1B30 (`v009r001c001b0030`) |
-| OceanBase CE | 4.4.2-lts |
-
-Your deployment version must also support the features your application uses:
-
-- **MySQL and MariaDB**: JSON filters use `JSON_OVERLAPS`, requiring MySQL 8.0.17+ or MariaDB 10.9+. Expression syntax for TEXT defaults requires MySQL 8.0.13+ or MariaDB 10.2.1+ (implemented by `@nocobase/db-mysql`).
-- **OceanBase**: OceanBase rejects defaults on TEXT and JSON columns, including MySQL expression defaults. With the `oceanbase` dialect, JSON column defaults are skipped during `CREATE TABLE` and `ALTER TABLE` with a warning, and the runtime does not automatically fill skipped JSON defaults on insert. Supply these values explicitly when inserting records; when adding a `NOT NULL` column to a populated table, add it as nullable, backfill existing rows, then enforce `NOT NULL`.
-- **SQLite and native binaries**: Native modules must match the Node.js version, operating system, and CPU architecture. Generated applications set `better-sqlite3: false` under `allowBuilds` in `pnpm-workspace.yaml` so it loads prebuilt binaries for Linux (glibc and musl), macOS, and Windows on x64 and arm64 without a C++ toolchain; on other platforms, install a C++ toolchain, set `better-sqlite3: true`, and reinstall cleanly. If `oracledb` is missing its binary, check `allowBuilds` and run `pnpm rebuild oracledb`.
-
-KingbaseES and OceanBase require the compatible modes listed under [Supported databases and drivers](#supported-databases-and-drivers). Verify application queries, migrations, and transactions against the target database before deployment.
-
-## Runtime, package versions, and cross-platform deployment
-
-| Item | Requirement or where to check |
-| --- | --- |
-| Node.js | 24 or later |
-| pnpm | Use the version specified by `packageManager` in the application's `package.json` |
-| Application template | Check `nocobase.defaultTemplateVersion` in `package.json` |
-| Core, database drivers, and plugins | Install versions that satisfy each package's dependency ranges and `peerDependencies`; preserve the lockfile |
-
-NocoBase packages have independent version numbers. A package's major version does not identify the NocoBase product version. Inspect your environment and installed packages with:
-
-```bash
-node --version
-pnpm --version
-pnpm list @nocobase/app-client @nocobase/app-server @nocobase/app-cli @nocobase/db --depth 0
-```
-
-Before upgrading, back up the database, runtime configuration, and secrets, and preserve the lockfile. Follow [Build and upgrade](../build.md) to update the template and dependencies, and verify migrations, queries, transactions, and permissions in an isolated environment. Reverting code does not undo database schema changes, so prepare a data recovery plan as well.
-
-When deploying to another operating system or CPU architecture, rebuild for the target platform (for example `pnpm build --target linux-x64`) instead of copying local native dependencies. Install database drivers in the application's production `dependencies` and rebuild the deployment package after adding a driver. See [CLI reference](../../reference/cli.md) for build options and [Deployment](../../../manual/operations/deployment/overview.md) for deployment steps.
+- Multi-database connections and reading existing external databases: [Connecting external databases](external-databases.md)
+- Modeling, migrations, and initial data: [Collections and fields](collections.md), [Database migrations](migrations.md), [Seeds and sample data](seeds.md)
+- Complete configuration precedence, environment variables, and key rotation: [Manual > Configuration](../../../manual/operations/configuration.md), [Configuration reference](../../reference/configuration.md)
+- Cross-platform builds and production deployment: [Build](../build.md), [Manual > Production deployment overview](../../../manual/operations/deployment/overview.md)

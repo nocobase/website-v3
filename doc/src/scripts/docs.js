@@ -133,6 +133,7 @@ function initPage() {
           await copyText(await markdown);
         }
         flash(label, button.dataset.copied);
+        window.nbTrack?.('doc_ai_action', { action: 'copy_md', md_url: button.dataset.src || '' });
       } catch {
         flash(label, button.dataset.failed);
       }
@@ -148,11 +149,20 @@ function initPage() {
       if (e.key === 'Escape') { toggle(false); more.focus(); }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(items.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus(); }
     }, { signal });
-    for (const a of menu.querySelectorAll('a')) a.addEventListener('click', () => toggle(false), { signal });
+    for (const a of menu.querySelectorAll('a')) a.addEventListener('click', () => {
+      const href = a.getAttribute('href') || '';
+      const action = /chatgpt\.com/i.test(href) ? 'open_chatgpt' : /claude\.ai/i.test(href) ? 'open_claude' : 'open_ai';
+      window.nbTrack?.('doc_ai_action', { action });
+      toggle(false);
+    }, { signal });
     const link = menu.querySelector('.page-copy-link');
     link?.addEventListener('click', async () => {
       const label = link.querySelector('span');
-      try { await copyText(link.dataset.href); flash(label, link.dataset.copied); } catch { flash(label, link.dataset.failed); }
+      try {
+        await copyText(link.dataset.href);
+        flash(label, link.dataset.copied);
+        window.nbTrack?.('doc_ai_action', { action: 'copy_md_link', md_url: link.dataset.href || '' });
+      } catch { flash(label, link.dataset.failed); }
       setTimeout(() => toggle(false), 800);
     }, { signal });
   }
@@ -166,6 +176,8 @@ function initPage() {
       try {
         await copyText(code.textContent);
         button.textContent = button.dataset.copied;
+        const langMatch = (code.className || '').match(/language-([\w-]+)/);
+        window.nbTrack?.('doc_code_copy', { code_lang: langMatch ? langMatch[1] : 'text' });
       } catch {
         button.textContent = button.dataset.failed;
       }

@@ -65,7 +65,7 @@ const chat = askUi[lang] || askUi.en;
 {alternates.map(l => <link rel="alternate" hreflang={l.hreflang} href={abs(site.urlOf(l.code, pageKey!))}>)}
 {pageKey && <link rel="alternate" hreflang="x-default" href={abs(site.urlOf(config.defaultLanguage.code, pageKey))}>}
 <SocialMeta title={title} description={description} url={pageKey && abs(site.urlOf(lang, pageKey))} siteName={siteTitle} locale={config.byCode[lang].hreflang} />
-<Analytics {...config.analytics} />
+<Analytics {...config.analytics} siteApp="docs" />
 <link rel="icon" type="image/png" sizes="32x32" href="https://static-docs.nocobase.com/nocobase-favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://static-docs.nocobase.com/nocobase-favicon-16x16.png">
 <link rel="icon" type="image/svg+xml" href="/favicon/nocobase-favicon.svg">

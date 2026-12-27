@@ -1,0 +1,103 @@
+<svg class="srm" viewBox="0 0 960 470" width="100%" role="img" aria-label="Vergleich zwischen der Verteilung von Tools auf getrennte Maschinen (Host-übergreifende Staffel) und der Installation mehrerer Coding-Tools auf jedem Runner-Host (ein Host, ein Arbeitsbereich für den gesamten Lieferzyklus)." xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" style="display:block;max-width:960px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="srm-s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".05"/></filter>
+  <marker id="srm-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a5b58"/></marker>
+  <marker id="srm-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b5b8c"/></marker>
+</defs>
+
+<rect width="960" height="470" rx="14" fill="#f8f9fb" stroke="#e2e6ee"/>
+
+<!-- TOP PANEL: Anti-pattern -->
+<g filter="url(#srm-s)"><rect x="24" y="22" width="912" height="196" rx="12" fill="#fff" stroke="#e5dada" stroke-width="1.2"/></g>
+<path d="M24 34a12 12 0 0 1 12-12h888a12 12 0 0 1 12 12v32H24z" fill="#faf6f6"/>
+<line x1="24" y1="66" x2="936" y2="66" stroke="#ede2e2"/>
+<rect x="42" y="34" width="54" height="22" rx="11" fill="#f2e4e4"/>
+<text x="69" y="49" text-anchor="middle" font-size="11" font-weight="650" fill="#8b3e3c">Meiden</text>
+<text x="108" y="50" font-size="13.5" font-weight="650" fill="#1e293b">Ein Tool pro Host (Host-Staffel)</text>
+<text x="916" y="49" text-anchor="end" font-size="11" font-weight="500" fill="#7c5655">2–5 Min. Kaltstart je Übergabe · Doppelte Workspaces über Hosts</text>
+
+<!-- Anti-pattern step 1 -->
+<rect x="44" y="82" width="192" height="116" rx="9" fill="#fdfbfb" stroke="#e7dcdc"/>
+<text x="58" y="106" font-size="12" font-weight="650" fill="#1e293b">Host A · Entwurf / Review</text>
+<text x="58" y="130" font-size="11" fill="#475569">Checkout + Deps installieren</text>
+<text x="58" y="150" font-size="11" fill="#475569">Repo lesen &amp; Plan schreiben</text>
+<rect x="58" y="166" width="96" height="20" rx="10" fill="#f4eaea"/>
+<text x="106" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#8b3e3c">Kaltstart #1</text>
+
+<line x1="238" y1="140" x2="266" y2="140" stroke="#9a5b58" stroke-width="1.6" marker-end="url(#srm-ar)"/>
+
+<!-- Anti-pattern step 2 -->
+<rect x="270" y="82" width="192" height="116" rx="9" fill="#fdfbfb" stroke="#e7dcdc"/>
+<text x="284" y="106" font-size="12" font-weight="650" fill="#1e293b">Host B · Umsetzung</text>
+<text x="284" y="130" font-size="11" fill="#475569">Checkout + Deps neu laden</text>
+<text x="284" y="150" font-size="11" fill="#475569">Code schreiben, Build &amp; Test</text>
+<rect x="284" y="166" width="96" height="20" rx="10" fill="#f4eaea"/>
+<text x="332" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#8b3e3c">Kaltstart #2</text>
+
+<line x1="464" y1="140" x2="492" y2="140" stroke="#9a5b58" stroke-width="1.6" marker-end="url(#srm-ar)"/>
+
+<!-- Anti-pattern step 3 -->
+<rect x="496" y="82" width="192" height="116" rx="9" fill="#fdfbfb" stroke="#e7dcdc"/>
+<text x="510" y="106" font-size="12" font-weight="650" fill="#1e293b">Host C · Gegen-Review</text>
+<text x="510" y="130" font-size="11" fill="#475569">Dritter Checkout &amp; Rebuild</text>
+<text x="510" y="150" font-size="11" fill="#475569">Tests ausführen &amp; PR prüfen</text>
+<rect x="510" y="166" width="96" height="20" rx="10" fill="#f4eaea"/>
+<text x="558" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#8b3e3c">Kaltstart #3</text>
+
+<line x1="690" y1="140" x2="718" y2="140" stroke="#9a5b58" stroke-width="1.6" marker-end="url(#srm-ar)"/>
+
+<!-- Anti-pattern step 4 -->
+<rect x="722" y="82" width="194" height="116" rx="9" fill="#fdfbfb" stroke="#e7dcdc"/>
+<text x="736" y="106" font-size="12" font-weight="650" fill="#1e293b">Zurück zu Host B · Fixes</text>
+<text x="736" y="130" font-size="11" fill="#475569">Branch syncen &amp; Rebuild</text>
+<text x="736" y="150" font-size="11" fill="#475569">Befunde beheben &amp; weiter</text>
+<rect x="736" y="166" width="108" height="20" rx="10" fill="#f4eaea"/>
+<text x="790" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#8b3e3c">Mehr Token-Kosten</text>
+
+<!-- BOTTOM PANEL: Best Practice -->
+<g filter="url(#srm-s)"><rect x="24" y="236" width="912" height="212" rx="12" fill="#fff" stroke="#d5deec" stroke-width="1.2"/></g>
+<path d="M24 248a12 12 0 0 1 12-12h888a12 12 0 0 1 12 12v32H24z" fill="#f3f6fb"/>
+<line x1="24" y1="280" x2="936" y2="280" stroke="#dfe6f1"/>
+<rect x="42" y="248" width="96" height="22" rx="11" fill="#e5edf7"/>
+<text x="90" y="263" text-anchor="middle" font-size="11" font-weight="650" fill="#2b4c7e">Empfohlen</text>
+<text x="150" y="264" font-size="13.5" font-weight="650" fill="#1e293b">Mehrere Tools auf jedem Runner (ein Workspace-Zyklus)</text>
+<text x="916" y="263" text-anchor="end" font-size="11" font-weight="500" fill="#4a607a">Kein Host-Wechsel · 1 Workspace · Geringere Kosten</text>
+
+<!-- Shared single workspace container -->
+<rect x="44" y="294" width="872" height="136" rx="10" fill="#f8f9fb" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="64" y="319" font-size="12" font-weight="650" fill="#1e293b">Gleicher Runner · Gleicher Workspace</text>
+<rect x="304" y="304" width="268" height="21" rx="10.5" fill="#eef4f2"/>
+<text x="438" y="318.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#355d53">Geteilter .pnpm-store · Deps &amp; Cache geteilt</text>
+<rect x="692" y="304" width="204" height="21" rx="10.5" fill="#edf2f9"/>
+<text x="794" y="318.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2b4c7e">Alle Workflow-Tools auf einem Host</text>
+
+<!-- Step 1 -->
+<rect x="64" y="336" width="188" height="78" rx="9" fill="#fff" stroke="#dce2ec" stroke-width="1.2"/>
+<text x="158" y="360" text-anchor="middle" font-size="12" font-weight="650" fill="#1e293b">Zuweisung &amp; Entwurf</text>
+<text x="158" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Lead-Agent weist Schritte zu</text>
+<text x="158" y="398" text-anchor="middle" font-size="10.5" fill="#475569">Reasoning-Modell plant Ansatz</text>
+
+<line x1="254" y1="375" x2="274" y2="375" stroke="#3b5b8c" stroke-width="1.6" marker-end="url(#srm-ag)"/>
+
+<!-- Step 2 -->
+<rect x="278" y="336" width="188" height="78" rx="9" fill="#fff" stroke="#dce2ec" stroke-width="1.2"/>
+<text x="372" y="360" text-anchor="middle" font-size="12" font-weight="650" fill="#1e293b">Umsetzen &amp; Testen</text>
+<text x="372" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Primärer Coding-Agent baut</text>
+<text x="372" y="398" text-anchor="middle" font-size="10.5" fill="#475569">Einmal installieren · Cache nutzen</text>
+
+<line x1="468" y1="375" x2="488" y2="375" stroke="#3b5b8c" stroke-width="1.6" marker-end="url(#srm-ag)"/>
+
+<!-- Step 3 -->
+<rect x="492" y="336" width="188" height="78" rx="9" fill="#fff" stroke="#dce2ec" stroke-width="1.2"/>
+<text x="586" y="360" text-anchor="middle" font-size="12" font-weight="650" fill="#1e293b">Modellübergreifendes Review</text>
+<text x="586" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Zweites Modell prüft direkt</text>
+<text x="586" y="398" text-anchor="middle" font-size="10.5" fill="#2b4c7e" font-weight="600">Kein Selbst-Review</text>
+
+<line x1="682" y1="375" x2="702" y2="375" stroke="#3b5b8c" stroke-width="1.6" marker-end="url(#srm-ag)"/>
+
+<!-- Step 4 -->
+<rect x="706" y="336" width="190" height="78" rx="9" fill="#fff" stroke="#dce2ec" stroke-width="1.2"/>
+<text x="801" y="360" text-anchor="middle" font-size="12" font-weight="650" fill="#1e293b">Warm-Fix &amp; Lieferung</text>
+<text x="801" y="381" text-anchor="middle" font-size="10.5" fill="#475569">Warme Sitzung für Fixes nutzen</text>
+<text x="801" y="398" text-anchor="middle" font-size="10.5" fill="#475569">Prüfen &amp; einmalig aufräumen</text>
+</svg>

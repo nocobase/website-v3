@@ -73,6 +73,7 @@ function initSearch() {
     const rank = r => { const t = plain(r.meta.title || ''); return t === wanted ? 0 : t.includes(wanted) ? 1 : 2; };
     const results = (await Promise.all(found.map(r => r.data()))).map((r, i) => ({ r, i, k: rank(r) })).sort((a, b) => a.k - b.k || a.i - b.i).slice(0, 8).map(x => x.r);
     if (signal.aborted || mine !== token) return;
+    window.nbTrack?.('doc_search', { search_term: query.slice(0, 100), result_count: results.length, zero_results: results.length === 0 });
     if (!results.length) { message(dialog.dataset.empty.replace('{query}', query)); return; }
     box.innerHTML = '';
     for (const r of results) {
@@ -125,7 +126,13 @@ function initSearch() {
     else if (e.key === 'Enter') { const a = hits()[selected]; if (a) { e.preventDefault(); a.click(); } }
   }, { signal });
   box.addEventListener('mousemove', e => { const a = e.target.closest('a.doc-search-hit'); if (a) select(hits().indexOf(a)); }, { signal });
-  box.addEventListener('click', e => { if (e.target.closest('a.doc-search-hit')) dialog.close(); }, { signal });
+  box.addEventListener('click', e => {
+    const hit = e.target.closest('a.doc-search-hit');
+    if (hit) {
+      window.nbTrack?.('doc_search_select', { result_url: (hit.getAttribute('href') || '').slice(0, 200) });
+      dialog.close();
+    }
+  }, { signal });
   // Clicking the backdrop closes the dialog
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); }, { signal });
   dialog.addEventListener('close', () => { input.value = ''; }, { signal });

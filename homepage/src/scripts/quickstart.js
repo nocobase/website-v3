@@ -25,7 +25,12 @@
     }
   }
 
-  function report(button, ok) {
+  function report(button, ok, target) {
+    if (ok && window.nbTrack) {
+      window.nbTrack('install_cmd_copy', {
+        target_id: (target && target.id) || button.getAttribute('commandfor') || '',
+      });
+    }
     var tip = button.nextElementSibling;
     clearTimeout(timers.get(button));
     button.removeAttribute('data-copied');
@@ -61,15 +66,15 @@
       } else if (!legacyCopy(text)) {
         throw new Error('Copy failed');
       }
-      report(button, true);
+      report(button, true, target);
     } catch (_) {
       try {
         if (legacyCopy(text)) {
-          report(button, true);
+          report(button, true, target);
           return;
         }
       } catch (__) {}
-      report(button, false);
+      report(button, false, target);
     }
   }
 
@@ -78,6 +83,8 @@
     document.addEventListener('command', function (event) {
       if (event.command === '--copy' && event.source && event.target) {
         copy(event.source, event.target);
+      } else if (event.command === 'show-modal' && event.target && event.target.classList && event.target.classList.contains('qs-modal')) {
+        if (window.nbTrack) window.nbTrack('quickstart_open', { modal_id: event.target.id || '' });
       }
     }, true);
   } else {
@@ -91,7 +98,12 @@
       if (cmd === '--copy') {
         copy(button, target);
       } else if (cmd === 'show-modal' && typeof target.showModal === 'function') {
-        if (!target.open) target.showModal();
+        if (!target.open) {
+          target.showModal();
+          if (target.classList.contains('qs-modal') && window.nbTrack) {
+            window.nbTrack('quickstart_open', { modal_id: target.id || '' });
+          }
+        }
       } else if (cmd === 'close' && typeof target.close === 'function') {
         target.close();
       }

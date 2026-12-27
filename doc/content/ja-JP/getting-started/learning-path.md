@@ -19,7 +19,7 @@ metaDescription: "ドキュメントの全体像を確認し、アプリ開発�
 まず [NocoBase 3 とは](what-is-nocobase.md)と[おすすめの始め方](from-core-to-studio.md)を読んで、アプリケーション基盤（Core）とワークスペース（Studio）の関係および 2 段階の進め方を把握したうえで、今やりたいことに合わせて入口を選んでください。
 
 - **ローカルの Coding Agent で最初のアプリを作る**：[Core で最初のアプリを開発する](develop-your-first-app.md)に沿ってローカル環境にアプリケーション基盤を初期化し、顧客管理機能を開発してロールごとの権限を確認してから改修を進めます。
-- **Studio をインストールして試す**：[Studio をインストールして使う](collaborate-with-studio.md)に沿って 1 つのコマンドで無料の Studio コミュニティ版をセットアップし、要件の提出から検収までを一通り体験します。チーム向けにサーバーへ新規構築する場合は[インストールの概要](../studio/setup/index.md)へ進んでください。
+- **Studio をインストールして試す**：[Studio をインストールして使う](collaborate-with-studio.md)に沿って 1 つのコマンドで無料の Studio コミュニティ版をセットアップし、要件の提出から検収までを一通り体験します。チーム向けにサーバーへ新規構築する場合は[インストールの概要](../studio/setup/install.md)へ進んでください。
 
 それぞれの入口に必要な前提条件がまとめられているため、あらかじめマニュアル全体を読み通す必要はありません。台帳、承認、権限、デプロイ、チーム協働までを一貫して体験したい場合は、[NocoBase 3 で信頼できるエンタープライズアプリを構築する](../guides/build-reliable-enterprise-apps.md)から始めることもできます。
 
@@ -31,9 +31,9 @@ metaDescription: "ドキュメントの全体像を確認し、アプリ開発�
 
 ## Studio を利用・管理する
 
-- **メンバーの日常業務**：[要件の提出](../studio/use/raise-a-request.md)と[セッション](../studio/join/runner-agent.md)から始め、必要に応じて[進捗を追う](../studio/use/follow-progress.md)、[質問に回答する](../studio/use/answer.md)、[タスクを検収する](../studio/use/accept.md)を参照します。
-- **プロジェクト責任者**：[プロジェクト設定](../studio/project/settings.md)、[ナレッジベース](../studio/project/knowledge-base.md)、[プロジェクトメモリー](../studio/project/project-memory.md)、[プロジェクトの進捗](../studio/project/settings.md#project-overview)を確認し、続けて[チェックとレビュー](../studio/project/checks-and-review.md)や[リリース管理](../studio/release/overview.md)へ進みます。
-- **管理者**：[インストールの概要](../studio/setup/index.md)を終えたあと、必要に応じて[エージェント](../studio/configure/agents.md)、[ランタイム](../studio/configure/runtimes.md)、[スキル](../studio/project/skills.md)、[使用量](../studio/project/usage.md)、[メンバーとロール](../studio/admin/members-and-roles.md)、[アップグレードとバックアップ](../studio/admin/upgrade-and-backup.md)を管理します。
+- **メンバーの日常業務**：[要件の提出](../studio/use/raise-a-request.md)と[セッション](../studio/join/runner-agent.md)から始め、必要に応じて[進捗を追う](../studio/use/follow-progress.md)、[質問に回答する](../studio/use/follow-progress.md)、[タスクを検収する](../studio/use/accept.md)を参照します。
+- **プロジェクト責任者**：[プロジェクト設定](../studio/project/settings.md)、[ナレッジベース](../studio/project/knowledge-base.md)、[プロジェクトメモリー](../studio/project/project-memory.md)、[プロジェクトの進捗](../studio/project/settings.md#project-overview)を確認し、続けて[チェックとレビュー](../studio/use/accept.md)や[リリース管理](../studio/release/overview.md)へ進みます。
+- **管理者**：[インストールの概要](../studio/setup/install.md)を終えたあと、必要に応じて[エージェント](../studio/configure/agents.md)、[ランタイム](../studio/configure/runtimes.md)、[スキル](../studio/project/skills.md)、[使用量](../studio/project/usage.md)、[メンバーとロール](../studio/admin/members-and-roles.md)、[アップグレードとバックアップ](../studio/admin/upgrade-and-backup.md)を管理します。
 
 ステータス、権限、エージェントの実行ルール、コマンド、設定項目は Studio のリファレンスにまとまっています。
 

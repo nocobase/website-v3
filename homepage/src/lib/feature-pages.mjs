@@ -1,6 +1,5 @@
 import { groups, topics } from './features.mjs';
 import { details } from './feature-details.mjs';
-import { preview } from '../../scripts/figs/feature-ui.mjs';
 import { productStory } from '../../scripts/figs/features/product.mjs';
 import { unescape } from './html.mjs';
 
@@ -13,10 +12,10 @@ const catalog = new Map(topics.map(f=>[f.id,f]));
 const docs = (path = '') =>
   `<a class="link" href="https://docs.nocobase.com/${path}">${text(['阅读文档', 'Read the docs'])}${icon('arrow-up-right')}</a>`;
 
-// Describe the capability independently of the example records in the preview.
+// Keep homepage capability cards scannable: icon, title, and one concise sentence.
 export const highlights = () => ['authentication','organization','permissions','approvals','database','agents'].map(id => {
   const f = catalog.get(id);
-  return `<a class="nb-feature" href="${f.href}">${title(f)}<p>${text(f.intro)}</p>${preview(id)}</a>`;
+  return `<a class="nb-feature" href="${f.href}">${title(f)}<p>${text(f.intro)}</p></a>`;
 }).join('\n');
 
 function page(id, title, desc, body) {

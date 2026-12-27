@@ -1,0 +1,22 @@
+{
+  "title": "Triển khai production",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview",
+      "title": "Tổng quan"
+    },
+    {
+      "type": "page",
+      "path": "docker"
+    },
+    {
+      "type": "page",
+      "path": "pm2"
+    },
+    {
+      "type": "page",
+      "path": "reverse-proxy"
+    }
+  ]
+}

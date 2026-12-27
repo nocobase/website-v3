@@ -1,0 +1,41 @@
+{
+  "title": "Client",
+  "pages": [
+    {
+      "type": "page",
+      "path": "services-and-container"
+    },
+    {
+      "type": "page",
+      "path": "configuration"
+    },
+    {
+      "type": "page",
+      "path": "pages-and-menus"
+    },
+    {
+      "type": "page",
+      "path": "auth"
+    },
+    {
+      "type": "page",
+      "path": "api-requests"
+    },
+    {
+      "type": "page",
+      "path": "realtime"
+    },
+    {
+      "type": "page",
+      "path": "components"
+    },
+    {
+      "type": "page",
+      "path": "themes-and-styles"
+    },
+    {
+      "type": "page",
+      "path": "i18n"
+    }
+  ]
+}

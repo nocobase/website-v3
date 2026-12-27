@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import vm from 'node:vm';
 import { expect, test } from 'vitest';
 import siteFiles, { llmsTxt, markdownCopy, robotsTxt } from './integration.mjs';
 
@@ -54,4 +55,45 @@ test('the integration writes llms.txt files and .md copies, from arrays or funct
   integration.hooks['astro:build:done']({ dir: pathToFileURL(dir + '/'), logger: { info() {} } });
   assert.match(readFileSync(join(dir, 'zh-CN/llms.txt'), 'utf8'), /^# Z/);
   assert.equal(readFileSync(join(dir, 'core/index.md'), 'utf8'), '# Core\n\nHi\n');
+});
+
+test('Analytics.astro inline script parses cleanly and sends GA4 page_view and cta_click on allowed hosts', () => {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const src = readFileSync(join(here, 'Analytics.astro'), 'utf8');
+  const m = src.match(/String\.raw`([\s\S]*?)`;/);
+  assert.ok(m, 'Analytics.astro must render boot script via String.raw so regex escapes survive');
+  const rendered = m[1]
+    .replace('${JSON.stringify(allowedHosts)}', JSON.stringify(['www.nocobase.com', 'docs.nocobase.com']))
+    .replace("${JSON.stringify(siteApp || '')}", JSON.stringify('homepage'))
+    .replace('${JSON.stringify(siteVersion)}', JSON.stringify('v3'))
+    .replace("${JSON.stringify(ga4 || '')}", JSON.stringify('G-TEST123'))
+    .replace("${JSON.stringify(clarity || '')}", JSON.stringify(''));
+  // Fails fast if any regex or string escape inside the template literal breaks JS parsing.
+  new vm.Script(rendered);
+  const appended = [];
+  const listeners = {};
+  const win = {
+    location: { hostname: 'www.nocobase.com', pathname: '/en/pricing', search: '', href: 'https://www.nocobase.com/en/pricing' },
+    navigator: { userAgent: 'Mozilla/5.0', languages: ['en-US'] },
+    screen: { width: 1920, height: 1080 },
+  };
+  const doc = {
+    documentElement: { lang: 'en' },
+    title: 'Pricing',
+    head: { appendChild: (el) => appended.push(el) },
+    createElement: (tag) => ({ tag }),
+    addEventListener: (ev, fn) => { listeners[ev] = fn; },
+  };
+  vm.runInContext(
+    rendered,
+    vm.createContext({ window: win, document: doc, location: win.location, navigator: win.navigator, screen: win.screen, Date, Object, String, encodeURIComponent }),
+  );
+  assert.equal(typeof win.nbTrack, 'function');
+  assert.equal(appended.length, 1);
+  assert.match(appended[0].src, /gtag\/js\?id=G-TEST123$/);
+  const events = win.dataLayer.map((e) => Array.from(e));
+  assert.ok(events.some((e) => e[0] === 'event' && e[1] === 'page_view' && e[2].site_version === 'v3'));
+  listeners.click({ target: { closest: () => ({ getAttribute: (k) => (k === 'href' ? 'https://github.com/nocobase/nocobase' : null), textContent: 'GitHub' }) } });
+  const after = win.dataLayer.map((e) => Array.from(e));
+  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'github'));
 });

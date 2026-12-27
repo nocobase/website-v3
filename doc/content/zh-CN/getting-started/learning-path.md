@@ -19,7 +19,7 @@ metaDescription: "查看文档站全貌，按应用开发、Studio 协作、完�
 先读 [NocoBase 3 是什么](what-is-nocobase.md) 和 [最佳上手路径](from-core-to-studio.md)，理解应用底座（Core）与工作台（Studio）的关系和两阶段推进节奏，然后按你当前想做的事选择入口：
 
 - **用本地 Coding Agent 开发第一个应用**：按[用 Core 开发第一个应用](develop-your-first-app.md)在本地初始化应用底座并开发客户管理，检查角色权限后再继续迭代。
-- **安装并体验 Studio**：按[安装并使用 Studio](collaborate-with-studio.md)用一条命令在自己电脑上安装免费的 Studio 社区版，并完整走完一个需求；需要为团队部署工作台时，先进入[安装概览](../studio/setup/index.md)。
+- **安装并体验 Studio**：按[安装并使用 Studio](collaborate-with-studio.md)用一条命令在自己电脑上安装免费的 Studio 社区版，并完整走完一个需求；需要为团队部署工作台时，先进入[安装概览](../studio/setup/install.md)。
 
 以上起步入口各自给出所需前提，无需先读完所有手册。如果想系统走完一个涵盖台账、审批、权限、部署与团队协作的完整项目，可以直接进入[构建可靠的企业应用](../guides/build-reliable-enterprise-apps.md)。
 
@@ -31,9 +31,9 @@ metaDescription: "查看文档站全貌，按应用开发、Studio 协作、完�
 
 ## 使用与管理 Studio
 
-- 成员日常工作：从[提出需求](../studio/use/raise-a-request.md)和[会话](../studio/join/runner-agent.md)开始，按需查[跟进进展](../studio/use/follow-progress.md)、[回答提问](../studio/use/answer.md)和[任务验收](../studio/use/accept.md)。
-- 项目负责人：查[项目设置](../studio/project/settings.md)、[知识库](../studio/project/knowledge-base.md)、[项目记忆](../studio/project/project-memory.md)和[项目进展](../studio/project/settings.md#project-overview)，再了解[检查与评审](../studio/project/checks-and-review.md)及[发布](../studio/release/overview.md)。
-- 管理员：完成[安装配置](../studio/setup/index.md)，再按需管理[Agent](../studio/configure/agents.md)、[运行环境](../studio/configure/runtimes.md)、[技能](../studio/project/skills.md)、[用量](../studio/project/usage.md)、[成员与角色](../studio/admin/members-and-roles.md)及[升级备份](../studio/admin/upgrade-and-backup.md)。
+- 成员日常工作：从[提出需求](../studio/use/raise-a-request.md)和[会话](../studio/join/runner-agent.md)开始，按需查[跟进进展](../studio/use/follow-progress.md)、[回答提问](../studio/use/follow-progress.md)和[任务验收](../studio/use/accept.md)。
+- 项目负责人：查[项目设置](../studio/project/settings.md)、[知识库](../studio/project/knowledge-base.md)、[项目记忆](../studio/project/project-memory.md)和[项目进展](../studio/project/settings.md#project-overview)，再了解[检查与评审](../studio/use/accept.md)及[发布](../studio/release/overview.md)。
+- 管理员：完成[安装配置](../studio/setup/install.md)，再按需管理[Agent](../studio/configure/agents.md)、[运行环境](../studio/configure/runtimes.md)、[技能](../studio/project/skills.md)、[用量](../studio/project/usage.md)、[成员与角色](../studio/admin/members-and-roles.md)及[升级备份](../studio/admin/upgrade-and-backup.md)。
 
 状态、权限、Agent 执行规则、命令和配置项集中在 Studio 的参考部分。
 

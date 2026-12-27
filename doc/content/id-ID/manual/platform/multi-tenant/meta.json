@@ -1,0 +1,37 @@
+{
+  "title": "Multi-tenant",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview"
+    },
+    {
+      "type": "page",
+      "path": "deploy"
+    },
+    {
+      "type": "page",
+      "path": "tenant-app"
+    },
+    {
+      "type": "page",
+      "path": "releases"
+    },
+    {
+      "type": "page",
+      "path": "tenants"
+    },
+    {
+      "type": "page",
+      "path": "nodes"
+    },
+    {
+      "type": "page",
+      "path": "backups-and-alerts"
+    },
+    {
+      "type": "page",
+      "path": "security-and-permissions"
+    }
+  ]
+}

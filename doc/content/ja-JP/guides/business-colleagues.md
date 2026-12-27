@@ -7,11 +7,11 @@ metaDescription: 資産管理者を Studio に招待し、My sessions で業務�
 
 ## 1. Xu Ning を招待する
 
-**Settings › Members** を開き、**Invite members** をクリックして Xu Ning のメールアドレスを入力し、**Projects** で itam-lite を選んで **Send invitations** をクリックします。[メンバーを招待する](../studio/setup/invite.md) を参照してください。
+**Settings › Members** を開き、**Invite members** をクリックして Xu Ning のメールアドレスを入力し、**Projects** で itam-lite を選んで **Send invitations** をクリックします。[メンバーを招待する](../studio/admin/members-and-roles.md) を参照してください。
 
 ![Invite members](https://static-docs.nocobase.com/20261030155133745.png)
 
-Xu Ning は招待リンクを開いて名前とパスワードを入力し、**Create account and join** をクリックします。[サインインと個人設定](../studio/join/sign-in.md) を参照してください。
+Xu Ning は招待リンクを開いて名前とパスワードを入力し、**Create account and join** をクリックします。[サインインと個人設定](../studio/admin/members-and-roles.md) を参照してください。
 
 **完了の条件**：**Settings › Members** の一覧に Xu Ning が表示されていること。
 

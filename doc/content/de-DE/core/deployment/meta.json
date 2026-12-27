@@ -1,0 +1,37 @@
+{
+  "title": "Deployment and operations",
+  "pages": [
+    {
+      "type": "page",
+      "path": "choose-a-deployment-method"
+    },
+    {
+      "type": "page",
+      "path": "publish-app-release"
+    },
+    {
+      "type": "page",
+      "path": "../tutorials/deploy-with-docker"
+    },
+    {
+      "type": "page",
+      "path": "../tutorials/deploy-with-app-installer"
+    },
+    {
+      "type": "page",
+      "path": "reverse-proxy"
+    },
+    {
+      "type": "page",
+      "path": "multi-instance-deployment"
+    },
+    {
+      "type": "page",
+      "path": "deploy-with-kubernetes"
+    },
+    {
+      "type": "page",
+      "path": "../developing-apps/upgrade-nocobase-core"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Phê duyệt",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview"
+    },
+    {
+      "type": "page",
+      "path": "quickstart"
+    },
+    {
+      "type": "page",
+      "path": "design-with-agent"
+    },
+    {
+      "type": "page",
+      "path": "designer"
+    },
+    {
+      "type": "page",
+      "path": "versions"
+    },
+    {
+      "type": "page",
+      "path": "center"
+    },
+    {
+      "type": "page",
+      "path": "manage"
+    },
+    {
+      "type": "page",
+      "path": "faq"
+    }
+  ]
+}

@@ -20,13 +20,13 @@ metaDescription: "1 つのコマンドで無料の Studio コミュニティ版�
 curl -fsSL https://get.nocobase.com/studio | sh -s -- --lang ja-JP
 ```
 
-`--lang ja-JP` によりインストーラーと Studio が日本語になります。その他のオプションは[インストーラーのオプション](../studio/setup/install.md#インストーラーのオプション)を参照してください。
+`--lang ja-JP` によりインストーラーと Studio が日本語になります。その他のオプションは[インストーラーのオプション](../studio/setup/quick-try.md#install-options)を参照してください。
 
 インストーラーはこのコンピューターに次を自動で用意します。
 
 - Studio コミュニティ版（データは `~/.nocobase-studio/` に保存）
 - プロジェクトリポジトリ用のローカル Git サーバー（Gitea）
-- このコンピューターを[個人ランタイム](../studio/join/personal-runtime.md)として接続し、ここで Coding Agent がタスクを実行
+- このコンピューターを[個人ランタイム](../studio/configure/runtimes.md)として接続し、ここで Coding Agent がタスクを実行
 - 最初のプロジェクト **My first project**（Core ベースの NocoBase 3 アプリを含み、テスト環境にデプロイ済み）
 
 完了すると、Studio のアクセス先 URL とログインアカウントがターミナルに表示されます。`http://127.0.0.1:13000/main` を開き、表示されたアカウントとパスワードでサインインして（サインイン後に「個人設定 › アカウントとセキュリティ」でパスワードを変更できます）、最初のプロジェクトの会話へ進みます。
@@ -61,7 +61,7 @@ curl -fsSL https://get.nocobase.com/studio | sh -s -- --lang ja-JP
 
 ![現在の実行ステップと次の予定を示すタスク詳細画面](https://static-docs.nocobase.com/studio-en-req-now-20261111-normal-2x.webp)
 
-実行エージェントは専用ブランチでコードを変更して PR を作成し、チェックとレビューの結果も同じタスクにひも付きます。チェック失敗やレビュー指摘があれば、コーディネーターエージェントが自動で修正と再検証を手配し、すべて通過してから検収に回します。詳しくは[チェックとレビュー](../studio/project/checks-and-review.md)を参照してください。
+実行エージェントは専用ブランチでコードを変更して PR を作成し、チェックとレビューの結果も同じタスクにひも付きます。チェック失敗やレビュー指摘があれば、コーディネーターエージェントが自動で修正と再検証を手配し、すべて通過してから検収に回します。詳しくは[チェックとレビュー](../studio/use/accept.md)を参照してください。
 
 ## 質問に回答して結果を検収する
 
@@ -96,7 +96,7 @@ nb-studio を使って Studio に新しいプロジェクトを作成し、現�
 
 ## 次のステップ
 
-- ローカル Studio のアップグレード・停止・アンインストール：[アップグレード・停止・アンインストール](../studio/setup/install.md#アップグレード停止アンインストール)
-- チーム向けにサーバーへ Studio をデプロイする：[インストールの概要](../studio/setup/index.md)
+- ローカル Studio のアップグレード・停止・アンインストール：[アップグレード・停止・アンインストール](../studio/setup/quick-try.md#upgrade-stop-uninstall)
+- チーム向けにサーバーへ Studio をデプロイする：[インストールの概要](../studio/setup/install.md)
 - 日常の判断と検収をまとめて処理する：[マイタスク](../studio/use/my-tasks.md)
 - Core での開発から Studio でのチーム協働までを通して実践する：[NocoBase 3 で信頼できるエンタープライズアプリを構築する](../guides/build-reliable-enterprise-apps.md)

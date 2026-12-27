@@ -58,8 +58,8 @@ export default {
   related: ['multi-app', 'deployment', 'high-availability'],
   manual: [
     ['platform/multi-tenant/overview', '多租户概览', 'Multi-tenancy overview'],
-    ['platform/multi-tenant/apps-and-releases', '发版与租户升级', 'Releases & upgrades'],
+    ['platform/multi-tenant/releases', '版本与升级', 'Releases & upgrades'],
     ['platform/multi-tenant/tenants', '租户管理', 'Tenant management'],
-    ['platform/multi-tenant/operations', '监控与备份运维', 'Monitoring & backup'],
+    ['platform/multi-tenant/backups-and-alerts', '备份与告警', 'Backups & alerts'],
   ],
 };

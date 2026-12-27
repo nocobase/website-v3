@@ -77,7 +77,12 @@ cover.addEventListener('click', async () => {
   }
 });
 
+let trackedPlay = false;
 player.addEventListener('play', () => {
+  if (!trackedPlay && window.nbTrack) {
+    trackedPlay = true;
+    window.nbTrack('video_play', { video_src: (player.currentSrc || player.src || '').split('/').pop() || 'home_film' });
+  }
   flag('data-paused', false);
   wake();
   if (!frameRequest) frameRequest = requestAnimationFrame(loop);
@@ -136,7 +141,10 @@ frame.addEventListener('keydown', (event) => {
   wake();
 });
 
-player.addEventListener('ended', showCover);
+player.addEventListener('ended', () => {
+  if (window.nbTrack) window.nbTrack('video_complete', { video_src: (player.currentSrc || player.src || '').split('/').pop() || 'home_film' });
+  showCover();
+});
 player.addEventListener('error', () => {
   showCover();
   // A direct link is still usable when embedded playback is unavailable.

@@ -3,61 +3,76 @@
     {
       "type": "page",
       "path": "index",
-      "title": "Home"
+      "title": "What is Studio"
     },
     {
       "type": "group",
-      "title": "Introduction",
+      "title": "Quick start",
       "pages": [
         {
           "type": "page",
-          "path": "intro/what-is-studio"
+          "path": "setup/quick-try"
         },
         {
           "type": "page",
-          "path": "intro/how-a-request-gets-done"
+          "path": "setup/install"
         },
+        {
+          "type": "page",
+          "path": "setup/hardware"
+        },
+        {
+          "type": "page",
+          "path": "admin/local-agent-ops"
+        },
+        {
+          "type": "page",
+          "path": "setup/new-project"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Agent management",
+      "pages": [
         {
           "type": "page",
           "path": "intro/agent-team"
         },
         {
           "type": "page",
-          "path": "intro/concepts"
+          "path": "configure/runtimes"
+        },
+        {
+          "type": "page",
+          "path": "configure/runtime-tuning"
+        },
+        {
+          "type": "page",
+          "path": "configure/agents"
+        },
+        {
+          "type": "page",
+          "path": "project/skills"
         }
       ]
     },
     {
-      "type": "folder",
-      "path": "setup"
-    },
-    {
       "type": "group",
-      "title": "Get started",
+      "title": "Requirement development",
       "pages": [
         {
           "type": "page",
-          "path": "join/index"
-        },
-        {
-          "type": "page",
-          "path": "join/sign-in"
-        },
-        {
-          "type": "page",
-          "path": "join/local-agent",
-          "title": "Use a local Coding Agent"
+          "path": "intro/how-a-request-gets-done"
         },
         {
           "type": "page",
           "path": "join/runner-agent"
-        }
-      ]
-    },
-    {
-      "type": "group",
-      "title": "Task development",
-      "pages": [
+        },
+        {
+          "type": "page",
+          "path": "join/local-agent"
+        },
         {
           "type": "page",
           "path": "use/raise-a-request"
@@ -72,23 +87,7 @@
         },
         {
           "type": "page",
-          "path": "use/answer"
-        },
-        {
-          "type": "page",
-          "path": "project/checks-and-review"
-        },
-        {
-          "type": "page",
-          "path": "release/previews"
-        },
-        {
-          "type": "page",
           "path": "use/accept"
-        },
-        {
-          "type": "page",
-          "path": "use/inbox"
         },
         {
           "type": "page",
@@ -106,6 +105,10 @@
         },
         {
           "type": "page",
+          "path": "project/workflows"
+        },
+        {
+          "type": "page",
           "path": "configure/checks"
         },
         {
@@ -119,28 +122,6 @@
         {
           "type": "page",
           "path": "project/project-memory"
-        }
-      ]
-    },
-    {
-      "type": "group",
-      "title": "Agent management",
-      "pages": [
-        {
-          "type": "page",
-          "path": "configure/agents"
-        },
-        {
-          "type": "page",
-          "path": "configure/runtimes"
-        },
-        {
-          "type": "page",
-          "path": "join/personal-runtime"
-        },
-        {
-          "type": "page",
-          "path": "project/skills"
         }
       ]
     },
@@ -177,10 +158,6 @@
         },
         {
           "type": "page",
-          "path": "quality/standards"
-        },
-        {
-          "type": "page",
           "path": "quality/settings"
         }
       ]
@@ -191,19 +168,11 @@
       "pages": [
         {
           "type": "page",
-          "path": "release/overview"
-        },
-        {
-          "type": "page",
           "path": "admin/environments"
         },
         {
           "type": "page",
-          "path": "release/versions"
-        },
-        {
-          "type": "page",
-          "path": "project/release"
+          "path": "release/overview"
         }
       ]
     },
@@ -214,6 +183,10 @@
         {
           "type": "page",
           "path": "configure/git"
+        },
+        {
+          "type": "page",
+          "path": "admin/workspace"
         },
         {
           "type": "page",
@@ -229,6 +202,10 @@
         },
         {
           "type": "page",
+          "path": "admin/logs"
+        },
+        {
+          "type": "page",
           "path": "admin/upgrade-and-backup"
         }
       ]
@@ -237,10 +214,6 @@
       "type": "group",
       "title": "Reference",
       "pages": [
-        {
-          "type": "page",
-          "path": "reference/statuses-and-permissions"
-        },
         {
           "type": "page",
           "path": "reference/cli"

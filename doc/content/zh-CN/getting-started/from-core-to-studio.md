@@ -77,7 +77,7 @@ MVP 跑通后，可以先部署到测试或预览环境（见[选择部署方式
 
 从 Core 切入 Studio 不需要重写代码或调整架构。Studio 管理的正是同一个基于 Core 的 Git 仓库，工程结构、Skill 与运行方式完全一致。
 
-只需要准备好 Studio（可先按[安装并使用 Studio](collaborate-with-studio.md) 在本机体验，或按[安装概览](../studio/setup/index.md) 为团队部署），新建项目时选择关联已有代码仓库、不重新初始化，即可直接接手继续开发（操作见[把项目接入 Studio](../guides/bring-into-studio.md)）。
+只需要准备好 Studio（可先按[安装并使用 Studio](collaborate-with-studio.md) 在本机体验，或按[安装概览](../studio/setup/install.md) 为团队部署），新建项目时选择关联已有代码仓库、不重新初始化，即可直接接手继续开发（操作见[把项目接入 Studio](../guides/bring-into-studio.md)）。
 
 ## 阶段二：用 Studio 并行打磨与持续演进
 

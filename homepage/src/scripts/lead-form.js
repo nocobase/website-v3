@@ -94,11 +94,19 @@ import COUNTRIES from './countries.js';
         .then(function (res) { return res === 'retry' ? post(body) : res; })
         .then(function (res) {
           if (res === 'ok') {
+            if (window.nbTrack) {
+              window.nbTrack('lead_submit_success', {
+                form_lang: body.language || lang(),
+                intent_count: Array.isArray(body.intents) ? body.intents.length : 0,
+                intents: Array.isArray(body.intents) ? body.intents.join(',').slice(0, 100) : '',
+              });
+            }
             submissionId = null;
             form.reset();
             var ok = T('已收到你的需求，我们会尽快与你联系。', 'Thanks! We’ve received your request and will be in touch soon.');
             say(form, 'ok', [form.getAttribute('data-ok-zh') || ok[0], form.getAttribute('data-ok-en') || ok[1]]);
           } else {
+            if (window.nbTrack) window.nbTrack('lead_submit_error', { form_lang: body.language || lang() });
             var mail = form.getAttribute('data-mail') || 'hello@nocobase.com';
             say(form, 'error', T('提交没有成功，请稍后再试，或写信到 {mail}。', 'Something went wrong. Please try again, or email {mail}.'), mail);
           }

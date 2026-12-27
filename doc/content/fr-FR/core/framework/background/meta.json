@@ -1,0 +1,21 @@
+{
+  "title": "Background processing",
+  "pages": [
+    {
+      "type": "page",
+      "path": "jobs"
+    },
+    {
+      "type": "page",
+      "path": "scheduling"
+    },
+    {
+      "type": "page",
+      "path": "task-queues"
+    },
+    {
+      "type": "page",
+      "path": "workers"
+    }
+  ]
+}

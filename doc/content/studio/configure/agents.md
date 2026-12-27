@@ -1,38 +1,55 @@
 ---
 title: Configure the Agent team
-description: Configure available models, responsibilities, and the Lead Agent.
+metaDescription: Configure workspace Execution Agents, capability descriptions, and reasoning effort, and set up the Lead Agent, assignment principles, and per-task comment run limits.
 ---
 
-Administrators configure the team under **Agents**. Each coding tool and model reported by a runtime can become an Agent. For initial setup, see [Configure Agents](../setup/agents.md).
+Once a runtime comes online, every **Coding tool · Model** combination it reports can be configured as an Agent on your team. Defining clear strengths, reasoning effort, Lead Agent models, and assignment principles ensures planning, coding, independent code review, and debugging each go to the right model.
 
-![Agent responsibilities, runtimes, and reasoning effort](https://static-docs.nocobase.com/studio-en-agents-20261111-normal-2x.webp)
+## Add Execution Agents
 
-## Define responsibilities
+Open **Agent Management › Agents** in the sidebar. Common models reported by a new runtime are added and enabled automatically. To add others, click **Add Agent**, pick a reported model, and describe its strengths.
 
-Select **Edit**, describe what the Agent is good at, and choose its reasoning effort. The Lead Agent assigns work using the description; it does not change reasoning effort itself.
+![Agent team strengths, available runtimes, and reasoning effort](https://static-docs.nocobase.com/studio-en-agents-20261111-normal-2x.webp)
 
-| Work | Example description |
+- **Runtime scope**: **Where it runs** lists the runtimes providing that model. An Agent available only on a personal runtime works strictly for that runtime's owner and is never dispatched for other members.
+- **Status and disabling**: If a model flags a setup or version warning, sign in or upgrade the tool on the runtime host and recheck it—see [Runtimes](runtimes.md). Toggle **Enabled** off to stop assigning new work to an Agent, and check **Show disabled** to re-enable it later. If a model disappears from the list, verify tool authentication and runtime connectivity.
+
+## Capability descriptions
+
+When editing an Agent, write a crisp description under **Good at**. The Lead Agent relies on these descriptions to route each step:
+
+| Focus area | Example description |
 | --- | --- |
-| Design and review | Design proposals, difficult investigations, and code review |
-| Feature development | Regular implementation, cross-module changes, and refactoring |
-| Small changes | Small fixes, additional tests, and CI failure analysis |
+| Design and review | Architecture proposals, tricky investigations, and independent code review |
+| Feature development | Standard feature implementation, cross-module changes, and refactoring |
+| Small changes | Targeted fixes, adding tests, and analyzing CI failures |
 
-**Where it runs** lists runtimes that provide the model. An Agent available only on a personal runtime works only for that runtime's owner.
+The more specific your descriptions, the more predictable routing becomes—preventing slow or expensive models from being spent on trivial edits.
 
-## Add or disable Agents
+## Reasoning effort
 
-Select **Add Agent**, choose a reported model, and describe its capabilities. Resolve setup or version warnings on the runtime, then check the tool again.
+Select a **Reasoning effort** level for each model in the Agent editor. The Lead Agent strictly honors the level you configure and never overrides it:
 
-Disable an Agent in its editor to stop assigning new work. Show disabled Agents to enable it again. If a model is missing, check tool sign-in and runtime connectivity.
+- Assign higher reasoning effort to Agents handling architecture design, difficult debugging, or independent code review to catch subtle edge cases.
+- Assign moderate reasoning effort to Agents handling routine implementation, test coverage, or small fixes to balance speed and cost.
 
 ## Configure the Lead Agent
 
-All projects share one Lead Agent. Open its **Settings** at the top of the page to choose the first choice and fallback, assignment principles, and per-task run limit.
+All projects in a workspace share a single Lead Agent that breaks down steps, assigns Execution Agents, and summarizes deliveries. Click **Settings** in the **Lead Agent** card at the top of **Agent Management › Agents**:
 
-![Choose the Lead Agent and its fallback](https://static-docs.nocobase.com/studio-en-coordinator-20261111-normal-2x.webp)
+![Select the Lead Agent's first choice and fallback models](https://static-docs.nocobase.com/studio-en-coordinator-20261111-normal-2x.webp)
 
-An idle fallback can take over after the configured queue wait, which defaults to 120 seconds. If no runtime can run the first choice, Studio tries the fallback immediately.
+- **First choice and fallback**: Choose a strong planning and reasoning model as **First choice**, and set a **Fallback** if another model is available.
+- **Automatic fallback**: If the primary model waits in the queue longer than the configured wait time (120 seconds by default), an idle fallback takes over automatically. If no online runtime supports the primary model, Studio tries the fallback right away so tasks never sit idle.
 
-Assignment principles determine who receives work. Project [Skills](../project/skills.md) define how to develop, review, and deliver it. See [How the Agent team works](../intro/agent-team.md).
+## Assignment principles
 
-To coordinate with Codex and develop with Claude Code, select Codex as the preferred Lead Agent. Describe the Claude Code Agent’s strengths as feature implementation and testing. Set the assignment rules to prefer it for those steps. Selecting Codex as the lead still allows it to receive development work.
+Configure **Assignment principles** inside the Lead Agent's **Settings** panel to define which Execution Agent should be preferred for each category of work. Project-level stages and standards are governed by [Workflows](../project/workflows.md) and [Skills](../project/skills.md); see [How the Agent team works](../intro/agent-team.md) for the full coordination model.
+
+For example, to coordinate with Codex while implementing with Claude Code: set Codex as the Lead Agent's **First choice**, describe the Claude Code Agent's strengths as feature implementation and testing, and specify in **Assignment principles** that development and testing steps should go to Claude Code first. Changing only the Lead Agent's primary model without setting assignment principles still allows Codex to receive coding steps.
+
+## Comment run limit
+
+In the Lead Agent's **Settings** panel, configure **Task run limit** to cap how many Agent runs can be automatically triggered by comments on a single task within any 24-hour window (default: 20).
+
+When a task hits this limit, Studio pauses further automatic runs and notifies the task owner to prevent runaway loops from burning quota. See [Follow progress](../use/follow-progress.md) for how to investigate and resume a paused task.

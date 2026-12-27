@@ -12,7 +12,10 @@ As an organization grows from a single application to multiple business lines, i
 | --- | --- | --- | --- |
 | **[Multi-portal](multi-portal.md)** | Split **one application** into separate business workspaces with dedicated logos and menus | Shared users, roles, runtime, and release cycle | One system serving inventory, orders, and assets with role-based entry points |
 | **[Multi-app](multi-app.md)** | Run **separate applications** with centralized platform accounts, SSO, and hosting | Separate codebases, databases, configs, and release schedules | CRM, warehouse, and finance owned by separate teams with single sign-in across apps |
-| **[Multi-tenant](multi-tenant/overview.md)** | Provision a **dedicated application instance per customer** with module licensing and unified ops | Physically isolated database, files, and URL per customer; independent upgrade windows | ISV / SaaS delivery or multi-subsidiary deployments managed by one provider team |
+| **[Multi-tenant](multi-tenant/overview.md)** | Provision a **dedicated application instance per customer** with module licensing and unified ops | Isolated database, files, and URL per customer; independent upgrade windows | ISV / SaaS delivery or multi-subsidiary deployments managed by one provider team |
+
+> [!NOTE] Standalone platform requirement
+> Multi-portal and Multi-app are enabled directly inside enterprise applications and do not require installing the Multi-tenant Platform. The Multi-tenant Platform is a standalone operations and delivery console deployed separately to serve multiple independent customers with one product.
 
 ## Multi-portal: one app, multiple workspaces
 

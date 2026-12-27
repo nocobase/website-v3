@@ -80,8 +80,8 @@ metaDescription: NocoBase Core 是 AI 开发和运行业务系统的开源应用
 ### 最佳实践
 
 - [在 Studio 中梳理需求与日常协作](best-practices.md)：在 Studio 里聊清需求、随时向 Agent 提问和跨团队提需求的技巧。
-- [用本地 Agent 运维 Studio](operate-studio-with-local-agent.md)：把本地电脑变成统一指挥台，用本地 Coding Agent 完成运行环境部署、日志排查与问题修复。
-- [调优 Studio 运行环境与多 Agent 协同](optimize-studio-runtimes.md)：通过系统级调优和全流程多 Agent 单机同驻，实现高吞吐、低资源占用和更低 Token 消耗。
+- [用本地 Agent 运维 Studio](../studio/admin/local-agent-ops.md)：把本地电脑变成统一指挥台，用本地 Coding Agent 完成运行环境部署、日志排查与问题修复。
+- [调优 Studio 运行环境与多 Agent 协同](../studio/configure/runtime-tuning.md)：通过系统级调优和全流程多 Agent 单机同驻，实现高吞吐、低资源占用和更低 Token 消耗。
 
 ### 附录
 

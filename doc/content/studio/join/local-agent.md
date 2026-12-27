@@ -1,46 +1,58 @@
 ---
-title: Use a local Coding Agent
-description: Use nb-studio from Claude Code or Codex to read projects, create tasks, and follow results.
+title: Use Studio from a local Coding Agent
+metaDescription: Connect Claude Code, Codex, OpenCode, or another local Coding Agent to NocoBase Studio via nb-studio to check tasks, raise requests, and follow delivery in natural language.
 ---
 
-With `nb-studio`, you can manage Studio from your usual Claude Code, Codex, or other local Coding Agent. The Agent uses the CLI to read tasks and documents, create requests, and add comments. Studio runtimes can execute the development work.
+If you prefer working inside a **Coding Agent on your own computer** (such as locally installed Claude Code, Codex, OpenCode, or Pi), you can connect it to your team's NocoBase Studio using the `nb-studio` CLI. Once connected, you can stay in your local conversation to query pending tasks, turn local docs into Studio requests, diagnose blockers, or post replies in natural language—while actual coding, automated checks, and cross-model reviews still run on your team's shared runtimes.
 
-## Install and sign in
+If you are a team administrator looking to deploy runners, inspect clusters, troubleshoot logs, and tune Studio from your local Coding Agent, see [Operate Studio with a local Agent](../admin/local-agent-ops.md).
 
-1. Open the avatar menu in Studio and choose **Use Studio in your agent**.
-2. Copy the setup instructions to your Coding Agent.
-3. After it installs the CLI, open the sign-in URL it provides and authorize in your browser.
-4. The Agent checks your identity and installs the CLI skill.
+## Prerequisites
 
-![Copy Studio’s setup instructions to your local Coding Agent](https://static-docs.nocobase.com/studio-en-local-agent-20261111-normal-2x.webp)
+- **Node.js 24+** and **npm** installed locally.
+- At least one local Coding Agent installed and signed in.
+- Network access to your team's Studio URL and an active Studio account.
 
-Node.js 24 or later and npm are required. The package comes from your Studio instance and matches its version. The download link expires after 30 minutes; generate another if needed.
+## Connect in one step
 
-`nb-studio` uses your account permissions. Keep the login command running until browser authorization finishes.
+1. Sign in to Studio, open the avatar menu in the top-right corner, and select **Use Studio in your agent**.
+2. Copy the generated setup prompt and paste it directly into your local Coding Agent.
+3. The Agent downloads the matching version of the `nb-studio` CLI from your Studio instance and outputs a browser authorization URL. Open that link in your browser to confirm sign-in (keep the terminal command running until authorization finishes).
+4. Once authorized, the Agent verifies your identity and installs the official `nb-studio-cli` skill automatically.
 
-## Ask for work
+![Copy the Studio setup instructions into your local Coding Agent](https://static-docs.nocobase.com/v3/studio/local-agent-connect-en-20261225.webp)
+
+> [!NOTE] Link expiry and permissions
+> The download link in the setup prompt expires after 30 minutes; generate a fresh one from the avatar menu if it times out. Sign-in credentials are stored in your OS keychain rather than plaintext files. `nb-studio` strictly enforces your personal account permissions and cannot access unauthorized projects.
+
+## Everyday natural-language workflows
+
+Once connected, there is no need to memorize CLI flags—just talk to your local Coding Agent in plain language:
 
 ```prompt
-List the Studio tasks waiting for me, ordered by urgency.
+Check which Studio tasks are waiting for me and list them by urgency.
 ```
 
 ```prompt
-Read docs/supplier-rating.md and create tasks in Supplier Management for its requirements. Do not start them yet.
+Read docs/supplier-rating.md and create tasks for its requirements in the Supplier Management project. Leave them in Backlog without starting them yet.
 ```
 
 ```prompt
-Find out what is blocking PUR-23 and tell me what information I need to provide.
+Check what is blocking PUR-23 and tell me which business rules need clarification. Do not post a comment yet.
 ```
 
-You can also give the Agent a Studio task URL.
+You can also paste any Studio task URL straight from your browser so your local Agent can read the task context, analyze the situation, or draft a reply.
 
-## Check the connection
+## Check status and switch environments
+
+To manually verify your sign-in, inspect commands supported by the connected server, or switch between multiple Studio instances from the terminal, run:
 
 ```bash
 nb-studio whoami
 nb-studio docs
+nb-studio profile list
+nb-studio profile use <profile-name>
+nb-studio update
 ```
 
-`whoami` shows your identity. `docs` lists commands available on the connected server. See [nb-studio commands](../reference/cli.md).
-
-To chat through the Studio browser interface, use a [Runner Agent](runner-agent.md).
+See the [nb-studio CLI reference](../reference/cli.md) for all subcommands and options. If you prefer chatting directly in the browser with an Agent running on your team's runtime, use [My Sessions](runner-agent.md).

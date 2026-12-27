@@ -1,0 +1,13 @@
+{
+  "title": "Departments",
+  "pages": [
+    {
+      "type": "page",
+      "path": "members"
+    },
+    {
+      "type": "page",
+      "path": "org-chart-and-reporting"
+    }
+  ]
+}

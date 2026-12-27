@@ -1,30 +1,36 @@
 ---
-title: Project memory
-description: Share confirmed rules, constraints, and lessons across Agents and maintain them with the code.
+title: Project Memory
+metaDescription: Store confirmed business constraints, hard-won lessons, and external reference pointers directly in your repository so every member and Agent reuses them.
 ---
 
-Project memory lives in the code repository. Agents read it in later tasks, so the team can reuse it when members or models change.
+**Project Memory** captures confirmed business rules, technical constraints, and lessons learned during development and acceptance directly inside your code repository. Whenever a different team member or AI model picks up a future task, Agents load these memories automatically so you never have to repeat the same rules in every task prompt.
 
-## What belongs in memory
+## Where memories come from
 
-| Type | Content | Example |
+Project memories are stored as individual files under `.nb-studio/memory/` in your code repository. They go through normal code review and merge alongside the task's pull request, and subsequent tasks in that repository read them automatically.
+
+| Type | What it captures | Example |
 | --- | --- | --- |
-| Feedback | Confirmed practices and corrections | Every tier C supplier order needs approval |
-| Project | Decisions and constraints not apparent from code | Number migrations in merge order |
-| Reference | Locations of resources outside the repository | Use the scoring sheet in the knowledge base for weights |
+| Feedback | Team-confirmed practices and corrections | Every Tier C supplier order requires approval regardless of amount |
+| Project | Architectural decisions and constraints not obvious from code alone | Number database migrations strictly in merge order |
+| Reference | Pointers to authoritative resources outside the repository | Refer to the Supplier Scoring Sheet in the Knowledge Base for rating weights |
 
-Do not repeat what the code, README, or AGENTS.md already explains. Task progress, temporary logs, secrets, and personal information do not belong in memory.
+Memories should not duplicate what is already clear from the codebase, `README`, or `AGENTS.md`. Ephemeral task progress, execution logs, secrets, and personal information never belong in Project Memory. Use the [Knowledge Base](knowledge-base.md) for living business documentation edited by the team, and [Skills](skills.md) for standardized development and review procedures.
 
-## Read memory
+## Review and edit
 
-Open **Project memory** and select a project and repository, or use the project's **Memory** tab. Filter by type or search, then open an entry to read its content and source commit.
+Open **Develop › Project Memory** in the sidebar and choose a project and repository, or browse directly from the project's **Memory** tab. Filter entries by type or search by keyword, then click any entry to read its full content and see the source commit that introduced it.
 
-![Read shared project memory](https://static-docs.nocobase.com/studio-en-memory-20261111-normal-2x.webp)
+![Browse shared Project Memory entries for a repository](https://static-docs.nocobase.com/studio-en-memory-20261111-normal-2x.webp)
 
-## Update memory
+Whenever you state a lasting rule in a task comment or session, the Agent evaluates whether it belongs in Project Memory and adds or updates the corresponding file in the task's PR for team review:
 
-Agents write one file per entry in `.nb-studio/memory/`. Changes are reviewed and merged with the task's PR. Later tasks read them from the repository.
+```prompt
+Remember this project rule: all exported reports must default to the company timezone and append the export date to the filename. Update Project Memory so future export features follow this standard.
+```
 
-State lasting rules in the task; the Agent decides whether to record them. When an entry conflicts with current code, the Agent updates or removes it in a task PR. Each repository maintains its own memory.
+## Clean up outdated memories
 
-Entries follow the repository's language convention, using English if none is specified. Keep each repository to about 50 entries and each entry under 4 KB. Put member-maintained business material in the [Knowledge base](knowledge-base.md) and development procedures in [Skills](skills.md).
+When an existing memory conflicts with newer code, Agents revise or remove it as part of the relevant task PR. You can also ask an Agent in a task comment to clean up stale entries, or open a PR to delete the corresponding files under `.nb-studio/memory/` manually.
+
+In multi-repository projects, each repository maintains its own `.nb-studio/memory/` directory. Entries follow the repository's language convention (defaulting to English if unspecified). Keeping each repository under 50 entries and each entry under 4 KB ensures fast, accurate retrieval.

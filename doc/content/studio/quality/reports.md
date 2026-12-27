@@ -1,92 +1,86 @@
 ---
 title: Test reports
-description: Read the delivery report and dimension reports, check evidence, accept the delivery, and follow up on findings.
+metaDescription: Interpret quality delivery reports and dimension evidence, accept test runs, manage follow-up tasks through retesting, and monitor quality trends.
 ---
 
-Each test produces a delivery report that summarizes the dimension conclusions, plus a detailed report for each dimension. The server generates the reports from the tools' raw results, and you accept them directly on the testing task.
+After every quality test completes, the Studio server compiles raw tool outputs directly into a top-level delivery report and detailed per-dimension reports, then automatically groups findings by root cause into follow-up tasks to close the loop from verification to fix.
 
-## Delivery report
+## Delivery report conclusions
 
-Open a test from **Quality › Testing issues** to read its delivery report. Check the scope, tested commit, and dimensions first, then each dimension's conclusion.
+Open any completed run under **Quality › Testing issues** to read the delivery report at the top of the task. Verify the test scope, commit under test, and participating dimensions, then review each dimension's overall conclusion:
 
-![Review the delivery report and accept or request changes](https://static-docs.nocobase.com/studio-en-quality-report-20261111-normal-2x.webp)
+![Review the delivery report and accept the test or request changes](https://static-docs.nocobase.com/studio-en-quality-report-20261111-normal-2x.webp)
 
-Each dimension has one conclusion:
-
-| Conclusion | Meaning |
+| Dimension conclusion | Meaning |
 | --- | --- |
-| Passed | Every check has a result, and all meet the standards |
-| Issues found | At least one check misses its standard |
-| Partially unverified | No problems found, but some checks could not finish for lack of an environment, data, or tool results |
-| Unverified | The dimension has no usable results |
+| Passed | Every check ran and met its pass criteria |
+| Issues found | At least one check failed to meet its standard |
+| Partially unverified | No failures were found, but some checks could not complete due to a missing environment, dataset, or tool output |
+| Unverified | No usable test results were produced for this dimension |
 
-No result does not mean no problems. Unverified and not-applicable items never count as passed.
+A missing result never implies the absence of bugs. Neither **Unverified** nor **Not applicable** items ever count as passed.
 
-## Dimension reports
+## Dimension details and evidence
 
-Select a dimension to open its detailed report. Tabs show the dimension's results, with the raw files and evidence attached:
+Click any dimension in the delivery report to inspect its detailed report and raw evidence attachments:
 
-| Dimension | Report contents |
+| Dimension | What the detailed report includes |
 | --- | --- |
-| Functional | Task results, core scenario results, automated test results, failure cause analysis |
-| Permissions | Access violations, evidence, unverified items and reasons, identity coverage, comparison with the last test |
-| Security | Dependency audit and repository advisories, exposed secrets, source findings, and ZAP passive scan alerts |
-| Performance | Page performance data, API performance data, items over budget |
-| Code quality | Total findings, counts by type, and findings added or resolved since the previous test or baseline commit |
-| User experience | Counts of passed, failed, and unverified pages. Expand a page for rules, measurements, annotated screenshots, and suggested fixes. |
+| Functional | Task verification results, core scenario results, automated test outcomes, and failure root-cause analysis (distinguishing automated test coverage from direct Agent verification) |
+| Permissions | Unauthorized access findings, request/response evidence, unverified checks with reasons, role/identity coverage, and comparison against the previous run |
+| Security | Dependency audit and security advisories, secret scan findings, source security review issues, and OWASP ZAP passive scan alerts |
+| Performance | Page load metrics, API latency and payload measurements, database query counts and timings, and items exceeding budget |
+| Code quality | Total findings and category breakdown, plus newly introduced and resolved issues compared with the baseline commit |
+| User experience | Counts of passed, failed, and unverified pages; expand any page to view violated rules, measured values, annotated screenshots, and suggested fixes |
 
-The detailed notes attachment lists the time spent per stage and explains which activities took the longest. It includes ways to save time when the measurements support them.
+Reports also attach a timing breakdown showing duration per stage, major bottlenecks, and evidence-backed recommendations for speeding up future runs. For Project tests and full-codebase Custom tests, the **Scenarios** tab in the Functional report lists core scenarios added, modified, or removed in that run (or the initial inventory on the first test).
 
-![Inspect dimension findings and test evidence](https://static-docs.nocobase.com/studio-en-quality-dimension-20261111-normal-2x.webp)
+![Inspect detailed dimension findings and raw test evidence](https://static-docs.nocobase.com/studio-en-quality-dimension-20261111-normal-2x.webp)
 
-Scenarios and checkpoints have four individual outcomes:
+Expand any scenario or checkpoint to see its individual outcome:
 
-| Outcome | Meaning |
+- **Passed**: Measured evidence confirms the expected behavior.
+- **Failed**: Observed behavior diverges from expectation, accompanied by a description and reproduction evidence.
+- **Unverified**: A missing environment, test account, or prerequisite data prevented verification.
+- **Not applicable**: Outside the scope of this run; counted as neither passed nor failed.
+
+## Accept test results
+
+Once you have confirmed that the test scope is complete, key evidence is verifiable, and every finding is tracked by a follow-up task, click **Accept** on the testing task. If important scenarios or evidence are missing, request changes and explain what needs to be added.
+
+Accepting a testing task confirms that you accept the test run's findings—it does not mean the linked follow-up tasks have already been resolved.
+
+<span id="follow-ups"></span>
+
+## Follow-up tasks and retesting
+
+Findings are grouped by root cause and automatically registered as follow-up tasks linked back to the originating test and dimension, all collected under **Quality › Follow-ups**. New follow-up tasks are assigned automatically to the testing task's owner so they can enter the normal development and review workflow immediately.
+
+![Follow-up tasks linked back to their source tests and dimensions](https://static-docs.nocobase.com/studio-en-quality-follow-ups-20261111-normal-2x.webp)
+
+| Follow-up type | What it tracks |
 | --- | --- |
-| Passed | Evidence supports the expected behavior |
-| Failed | Observed behavior differs from the expectation, with a description and reproduction evidence |
-| Unverified | A missing environment, account, or other prerequisite prevents a conclusion |
-| Not applicable | Unrelated to this dimension; counts as neither passed nor failed |
+| Defect | Confirmed functional failure, unauthorized access, security risk, or required UX rule violation, with reproduction evidence |
+| Question | Ambiguous business rule or expected behavior requiring a human decision |
+| Test data | Missing accounts, roles, or business records needed so unverified checks can run next time |
+| Code cleanup | New or pre-existing high-complexity functions, duplicate code, unused code, and circular dependencies |
+| Performance | Pages, endpoints, or slow SQL queries exceeding budget, grouped by shared cause |
+| Dependencies | Vulnerable packages grouped by dependency for upgrade or replacement |
 
-Functional results distinguish scenarios proven by automated tests from those an Agent exercised directly. Select a scenario to see its checkpoints, observations, and evidence.
+If an open follow-up task already covers the same root cause, Studio reuses it instead of creating a duplicate. If the team decides a finding does not warrant a change, cancel its follow-up task with a clear rationale—the test report lists the item separately with its cancellation note and excludes it from failure counts.
 
-For project tests and custom tests covering the whole project, open **Scenarios** in the functional report to see which core scenarios were added, changed, or removed. The first test establishes the inventory.
+Fix and retest cycle:
 
-## Accept or request changes
+1. Implement, review, and merge the fix on the follow-up task.
+2. Run a Release, Project, or Custom test covering the affected scope.
+3. Verify in the new run's results that the original scenario or finding now passes.
 
-Accept on the testing task when the scope is complete, the evidence can be checked, and every finding has a follow-up task. If scenarios or evidence are missing, request changes and say what is missing.
+Closing or cancelling a follow-up task never alters historical test reports; past reports preserve their original measured evidence, while fixes show up in subsequent test runs.
 
-Accepting a testing task accepts the test's conclusions. It does not mean the follow-up tasks are fixed.
+<span id="metrics"></span>
 
-<h2 id="follow-ups">Follow-up tasks</h2>
+## Metrics and trends
 
-Findings are grouped by cause and registered as follow-up tasks linked to their source test and dimension. See them all under **Quality › Follow-ups**. Studio assigns new follow-up tasks to the current owner of the testing task. The owner can start work immediately.
+Open **Quality › Metrics** and filter by test type to track how core metrics across all six dimensions trend over recent runs. Click any metric to drill down into the underlying testing tasks, scenarios, or follow-up findings.
 
-![Follow-up tasks linked to their source tests](https://static-docs.nocobase.com/studio-en-quality-follow-ups-20261111-normal-2x.webp)
-
-| Type | Purpose |
-| --- | --- |
-| Defect | A confirmed functional failure, unauthorized access, or security problem, with reproduction evidence |
-| Question | An unclear business rule; a person decides the expected behavior |
-| Test data | Records, identities, or other data needed so unverified checks can run |
-| Code cleanup | New and existing complex functions, duplicate code, unused code, and circular dependencies |
-| Performance | Pages and endpoints over budget, grouped by cause |
-| Dependencies | Vulnerability fixes, grouped by package |
-
-When an open task already covers the same problem, Studio reuses it instead of registering a duplicate.
-
-If the team decides to leave a finding as is, cancel its follow-up and record the reason. The report lists it separately with the issue link and reason, and excludes it from failure counts.
-
-## Fix and retest
-
-1. Complete and accept the fix on its follow-up task.
-2. Start a project, release, or custom test that covers the affected scope.
-3. Check the new result for the original scenario or task.
-
-Closing a follow-up task does not rewrite earlier results. Historical reports keep their original evidence; later tests show the fixed behavior.
-
-<h2 id="metrics">Metrics and trends</h2>
-
-In **Quality › Metrics**, choose a test type to see how each dimension's metrics change across recent tests. Select a metric to see the related tests, scenarios, or findings.
-
-![Metrics by test type and trends across the last ten tests](https://static-docs.nocobase.com/studio-en-qualitymetrics-20261218-814c3d81ee.webp)
+![View dimension metrics and trends across the last ten runs filtered by test type](https://static-docs.nocobase.com/studio-en-qualitymetrics-20261218-814c3d81ee.webp)

@@ -77,7 +77,7 @@ Any of the following signs means the project has moved from solo exploration int
 
 Moving from Core to Studio requires no rewrite and no structural changes. Studio operates on the exact same Core-based Git repository, using the same project layout, Skills, and runtime model.
 
-Once Studio is running (try it locally with [Install and use Studio](collaborate-with-studio.md), or deploy it for your team via the [Installation overview](../studio/setup/index.md)), create a project linked to your existing repository without re-initializing it, and continue right where you left off (see [Bring the project into Studio](../guides/bring-into-studio.md)).
+Once Studio is running (try it locally with [Install and use Studio](collaborate-with-studio.md), or deploy it for your team via the [Installation overview](../studio/setup/install.md)), create a project linked to your existing repository without re-initializing it, and continue right where you left off (see [Bring the project into Studio](../guides/bring-into-studio.md)).
 
 ## Stage 2: Polish in parallel and evolve with Studio
 

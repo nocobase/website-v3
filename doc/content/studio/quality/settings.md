@@ -1,41 +1,51 @@
 ---
 title: Quality settings
-description: Configure test schedules, owners, scenario language, dimensions, and project standards.
+metaDescription: Configure automatic test triggers and owners, core scenario language, active quality dimensions, and custom dimension standards for a project.
 ---
 
-Open the project’s **Quality › Settings** tab to configure test triggers, owners, and dimensions. You need permission to manage quality settings.
+Project managers use **Quality › Settings** to control when tests trigger automatically, which dimensions run, what language new core scenarios use, and which custom dimension standards apply to the project.
 
-![Select an owner for automatic daily tests](https://static-docs.nocobase.com/studio-en-quality-20261126-038f8c97d6.webp)
+![Select an owner after enabling automatic daily tests](https://static-docs.nocobase.com/studio-en-quality-20261126-038f8c97d6.webp)
 
-## Settings by test type
+<span id="settings-by-test-type"></span>
 
-| Type | Settings |
+## Automatic test triggers
+
+Open the project's **Quality › Settings** tab to configure trigger rules and default dimensions for each test type (see [Four test types](overview.md#test-types) for scope details):
+
+| Test type | Configurable options |
 | --- | --- |
-| Daily | Whether it runs every day, the run time, the minimum number of completed tasks it needs, and which dimensions it includes |
-| Release | Whether it triggers automatically, how many new tasks awaiting release trigger it, and which dimensions it includes |
-| Project | No automatic trigger, weekly or monthly, the weekday or date, the run time, and which dimensions it includes |
-| Custom | The dimensions selected by default, which can still be changed when starting a test |
+| Daily | Enable toggle, daily run time, minimum completed tasks required to trigger, included dimensions |
+| Release | Automatic trigger toggle, number of newly pending tasks required to trigger, included dimensions |
+| Project | Schedule cadence (Off / Weekly / Monthly), day of week or month, run time, included dimensions |
+| Custom | Default pre-selected dimensions (can still be overridden per manual run) |
 
-Automatic tests are off for new projects. After enabling a trigger, select an **Owner** in the same row and save. The default is the project lead. You can choose another member who can access the project, create tasks, and run quality tests. A custom test belongs to the person who starts it.
+Automatic tests are disabled by default on new projects. When you enable an automatic trigger, select an **Owner** on the same row and save. By default, this is the project lead, or you can assign any member who has project access and permission to create tasks and run quality tests. Custom tests are always owned by the member who starts them.
 
-If the owner is deactivated or loses permission, automatic runs pause for that test type. The quality overview shows why and links to the owner setting.
-
-<span id="scenarios"></span>
+If the configured owner's account is deactivated or loses project access, automatic runs for that test type pause and the Quality overview displays an alert explaining why along with a **Change owner** action.
 
 ## Scenario language
 
-Scenario language controls the language of newly generated core scenarios. If unset, it follows the instance's default language. See [Core scenarios](overview.md#scenarios) to review the results.
+Configure **Scenario language** under **Quality › Settings** to control the language used for newly generated core scenario descriptions. Leave it blank to inherit the Studio instance's default language.
 
-## Dimensions and Skills
+For where core scenarios are stored and how they stay updated, see [Maintain core scenarios](overview.md#maintain-core-scenarios).
 
-Functional checks are always enabled. For other dimensions, choose the applicable test types and bind a Skill; the Skill defines how the dimension tests and judges.
+## Manage dimensions
 
-To add a dimension, enter its name, choose a Skill from the library, and select the test types.
+Default criteria for all six built-in dimensions are documented in [Six dimensions](overview.md#six-dimensions). In **Quality › Settings**, tailor dimensions to your project:
 
-## Adjust project standards
+- **Enable and configure built-in dimensions**: The Functional dimension is always enabled. For the remaining dimensions (Permissions, Security, Performance, Code quality, and User experience), select which test types include them and inspect or replace their bound [Skill](../project/skills.md).
+- **Add custom dimensions**: Click to add a new dimension, enter a name, select a skill from your library, and pick the applicable test types—ideal for project-specific audits such as compliance checklists or industry standards.
 
-To change a dimension’s standards, create a skill with your team’s rules and select it in the dimension settings. The skills supplied by the quality plugin are read-only.
+<span id="customize-dimension-standards"></span>
 
-For example, the performance dimension's budgets live in its Skill's `budgets.json`, where API P95 response time defaults to at most 500 ms. Change it to 800 ms, and later tests judge against 800 ms.
+## Customize dimension standards
 
-Only tests started after the change use the new standard; existing tests keep the Skill version from when they were created, and their results are never rewritten. See [Quality standards](standards.md) for the defaults.
+Built-in skills provided by the Quality plugin are read-only. To adjust pass thresholds or audit checklists for a dimension:
+
+1. Create a standard skill containing your team's rules under **Agent management › Skills** (see [Skills](../project/skills.md) for authoring and versioning).
+2. Open the project's **Quality › Settings**, bind your custom skill to the target dimension, and save.
+
+For example, the Performance dimension's default budgets live in its skill's `budgets.json` (where API P95 latency defaults to ≤ 500 ms). Clone the skill, adjust the threshold to 800 ms, and bind it to your project's Performance dimension—all future test runs will then evaluate against 800 ms.
+
+Changing a dimension's skill only applies to newly launched tests. Tests already created remain locked to the skill version active at creation time, and historical results are never rewritten. See [Six dimensions](overview.md#six-dimensions) for the built-in defaults.

@@ -27,8 +27,8 @@ The server decides which buttons appear in the request details: only the actions
 | Reject | Approval | `actions.reject` (allowed by default), `actions.rejectNeedsComment` | Required by default |
 | Complete | Handling | `actions.doneNeedsComment` | Optional by default |
 | Return | Approval, handling | `actions.return`: the applicant (default), the previous handling node, any visited node, or not allowed | Always required |
-| Transfer (Pro) | Approval, handling | `actions.transfer`, allowed by default | Optional |
-| Add signer (Pro) | Approval, handling | `actions.addSigner`: not allowed (default), the added signer handles it and the flow moves on (`next`), the added signer gives an opinion and it comes back to me (`back`) | Optional |
+| Transfer (Pro) | Approval, handling | `actions.transfer`, allowed by default; restricted by the approval or step people range when configured | Optional |
+| Add signer (Pro) | Approval, handling | `actions.addSigner`: not allowed (default), the added signer handles it and the flow moves on (`next`), the added signer gives an opinion and it comes back to me (`back`); restricted by the people range | Optional |
 | Comment | Any | — | Comment text required |
 
 An approval node's review mode decides how the step reaches a conclusion with several people: any-one, unanimous and sequential review are in both editions, and voting by ratio or count (`mode: "vote"`) comes with Pro; when voting, a rejection counts as one vote against.
@@ -50,7 +50,7 @@ CC recipients can view the request (fields are shown according to the CC node's 
 | --- | --- | --- |
 | Terminate | `approvalFlows.documents/manage`, with the request in progress or waiting to be revised (withdrawn or returned) | Reason required |
 | Custom actions that allow administrators | `approvalFlows.documents/view` and `approvalFlows.documents/manage` | As the action defines |
-| Transfer (administrator, Pro) | `approvalFlows.documents/manage` | Optional |
+| Reassign (administrator, Pro) | `approvalFlows.documents/manage`; respects the people range and preserves withdrawal before first handling | Optional |
 | Assign handler (Pro) | `approvalFlows.documents/manage`, with the step having tasks waiting for a handler | Not needed |
 | Remind (Pro) | `approvalFlows.documents/manage`, without the rate limit | Not needed |
 | Retry external sync (Pro) | `approvalFlows.documents/manage`, when an external write or service call registered by a hook failed | Not needed |
@@ -67,9 +67,9 @@ When the built-in actions are not enough, you can register your own actions in c
 
 The question and answer appear in the request's activity, visible to everyone who can see the request, and each side gets an inbox notification. The two actions grant no extra viewing permission, cast no vote, change no handler and do not affect the outcome.
 
-![Finance chooses the manager and writes a question in the Request info dialog](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-dialog.webp)
+![Finance chooses an earlier reviewer and writes a question in the custom action dialog in the two-pane workspace](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-dialog-20261225.webp)
 
-![After the manager answers, the exchange appears in the activity of the finance step](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-activity.webp)
+![After the manager answers, the exchange appears in the activity timeline on the right](https://static-docs.nocobase.com/v3/manual/foundation/approvals/custom-action-activity-20261225.webp)
 
 A custom action has three parts: the action's logic registered on the server, the button registered on the client, and the switch that an approval version turns on for a node. To run the example application, follow its [README](https://github.com/nocobase/docs-examples-v3/blob/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim/README.MD).
 

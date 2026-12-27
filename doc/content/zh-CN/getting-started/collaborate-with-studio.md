@@ -20,13 +20,13 @@ metaDescription: "用一条命令在本机安装免费的 Studio 社区版和首
 curl -fsSL https://get.nocobase.com/studio | sh -s -- --lang zh-CN --mirror registry.cn-shanghai.aliyuncs.com --npm-registry https://registry.npmmirror.com/
 ```
 
-命令使用中文界面，并从国内镜像拉取镜像和 npm 包。其他选项见[安装选项](../studio/setup/install.md#安装选项)。
+命令使用中文界面，并从国内镜像拉取镜像和 npm 包。其他选项见[安装选项](../studio/setup/quick-try.md#安装选项)。
 
 安装程序会自动在这台电脑上准备好：
 
 - Studio 社区版，数据保存在 `~/.nocobase-studio/`
 - 本地 Git 服务（Gitea），用于存放项目代码仓库
-- 将这台电脑接入为[个人运行环境](../studio/join/personal-runtime.md)，由这里的 Coding Agent 执行任务
+- 将这台电脑接入为[个人运行环境](../studio/configure/runtimes.md)，由这里的 Coding Agent 执行任务
 - 首个项目 **My first project**，仓库内含一个基于 Core 的 NocoBase 3 应用，并已部署到测试环境
 
 安装完成后，终端会输出 Studio 的访问地址和登录账号。打开 `http://127.0.0.1:13000/main`，用终端输出的账号和密码登录（登录后可在「个人设置 › 账号与安全」修改密码），进入首个项目的对话。
@@ -61,7 +61,7 @@ Agent 会先针对不清楚的规则提问，确认后整理成任务描述。�
 
 ![任务详情显示当前执行步骤及后续安排](https://static-docs.nocobase.com/studio-en-req-now-20261111-normal-2x.webp)
 
-执行 Agent 会在独立分支上修改代码并创建 PR（合并请求），检查与评审结果都会关联回同一任务。如果检查未通过或评审发现问题，调度 Agent 会自动安排修复并重新检查，全部通过后再交给你验收。检查与评审机制见[检查与评审](../studio/project/checks-and-review.md)。
+执行 Agent 会在独立分支上修改代码并创建 PR（合并请求），检查与评审结果都会关联回同一任务。如果检查未通过或评审发现问题，调度 Agent 会自动安排修复并重新检查，全部通过后再交给你验收。检查与评审机制见[检查与评审](../studio/use/accept.md)。
 
 ## 回答提问与验收结果
 
@@ -96,7 +96,7 @@ Agent 会先针对不清楚的规则提问，确认后整理成任务描述。�
 
 ## 下一步
 
-- 升级、停止或卸载本机 Studio：[升级、停止和卸载](../studio/setup/install.md#升级停止和卸载)
-- 在服务器上为团队部署 Studio：[安装概览](../studio/setup/index.md)
+- 升级、停止或卸载本机 Studio：[升级、停止和卸载](../studio/setup/quick-try.md#升级停止和卸载)
+- 在服务器上为团队部署 Studio：[安装概览](../studio/setup/install.md)
 - 日常处理决策与验收：[我的任务](../studio/use/my-tasks.md)
 - 跟随从 Core 开发到 Studio 团队协作的完整案例：[基于 NocoBase 3 开发可靠的企业应用](../guides/build-reliable-enterprise-apps.md)

@@ -85,6 +85,16 @@ Skill 规定应该做什么，不证明 Agent 已经执行或结果正确。保�
 - 示例选用读者熟悉、适合当前功能的业务，选题遵循 [AGENTS.md 的示例项目约定](../../../AGENTS.md#documentation-example-projects)，尽量避免与 Studio 的任务、项目混淆。已有示例仅在当前任务涉及选题调整时更换。
 - 示例源码、固定提交、截图和验证范围按仓库规范维护。截图说明有助于理解的功能或状态；示例与读者结果会有差异时说明差异，不重复添加无用的截图来源声明。
 - 新增或重拍截图统一转换为 `.webp`（从原始无损截图一次转换，推荐 `quality: 85–90`，避免对已有 `.webp` 二次重压）。所有栏目的图片先上传到 OSS 的 `v3/<栏目>/` 目录（`manual`、`core`、`studio`、`apps`），再在正文中引用完整地址，例如 `https://static-docs.nocobase.com/v3/manual/…`；重拍时换新文件名，不覆盖已有文件，也不引用 `v3/` 目录以外的过时截图；默认使用 `1440 × 900` 视口、`deviceScaleFactor: 2`（输出 `2880 × 1800`）。截图前必须确保页面有真实业务演示数据，禁止截空白列表、未选中占位符或加载报错页。
+- **上传截图到 OSS 并获取 CDN 链接**：使用本 Skill 自带脚本 `node .agents/skills/write-docs/scripts/upload-oss.mjs` 上传（零外部依赖，自动读取仓库根目录 `.env` 中的 `OSS_ACCESS_KEY_ID`、`OSS_ACCESS_KEY_SECRET`、`OSS_BUCKET`、`OSS_REGION` 与可选的 `OSS_CDN_BASE_URL`，也兼容 `ALI_*` 变量名，字段模板见根目录 `.env.example`）：
+  ```bash
+  # 按栏目上传到 v3/<栏目>/（默认禁止覆盖已有文件）
+  node .agents/skills/write-docs/scripts/upload-oss.mjs --section manual ./shot-zh.webp ./shot.webp
+
+  # 指定子目录或自定义前缀；加 --json 输出结构化结果，加 --dry-run 预检目标路径与 CDN 链接
+  node .agents/skills/write-docs/scripts/upload-oss.mjs --section core/multi-tenant --json ./list.webp
+  node .agents/skills/write-docs/scripts/upload-oss.mjs --prefix v3/studio/quality ./overview.webp
+  ```
+  脚本默认携带 `x-oss-forbid-overwrite: true`，若目标文件已存在会直接报错；重拍时请使用新文件名，仅在确需覆盖时显式传入 `--overwrite`。上传完成后脚本输出可直接写入文档的完整 CDN 链接（默认前缀 `https://static-docs.nocobase.com`）。
 - **中英双语真实配图与编号标注**：中文文档（`zh-CN`）统一使用中文界面截图（`*-zh.webp`），英文（`en`）与日文（`ja-JP`）使用英文界面截图（`*.webp`）。英文截图里的业务数据（人名、部门、职位、角色、客户、邮件等）也必须是英文，不能只切换界面语言。涉及多区域或多页签的复杂界面，优先用统一蓝框（`#3b5bdb`）与 `1 / 2 / 3 / 4` 编号胶囊标注并对照正文，替代冗长的位置描写或大表格。注意**框选范围必须完整准确**（如「个人设置」框住整个下拉菜单而非单行），且因中英文副标题换行高度不同，中英两套标注图坐标须分别校准并在保存后逐张肉眼检查，确认无遮挡、无越界、无错位。
 - 解释「系统设置抽查内置能力复用」时，说明正常由 Agent 自动复用，抽查仅防范偶尔的大模型幻觉，避免制造焦虑。
 - 不把实测数据库、模型服务或地区设置变成所有读者的前提。需要具体环境才能复现时，保留明确配置和适用范围。

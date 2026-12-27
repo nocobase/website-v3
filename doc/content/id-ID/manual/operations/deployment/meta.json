@@ -1,0 +1,22 @@
+{
+  "title": "Deployment produksi",
+  "pages": [
+    {
+      "type": "page",
+      "path": "overview",
+      "title": "Ringkasan"
+    },
+    {
+      "type": "page",
+      "path": "docker"
+    },
+    {
+      "type": "page",
+      "path": "pm2"
+    },
+    {
+      "type": "page",
+      "path": "reverse-proxy"
+    }
+  ]
+}

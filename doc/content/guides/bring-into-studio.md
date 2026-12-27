@@ -13,11 +13,11 @@ If one person works on several issues in parallel, they have to jump between sev
 ![My issues in Studio: what's waiting for you comes first](https://static-docs.nocobase.com/20261028173135810.png)
 
 > [!NOTE] You can complete this part with the free Studio Community Edition
-> To try Studio locally on your computer, see [Install and use Studio](../getting-started/collaborate-with-studio.md). To deploy it for a team, see [Installation overview](../studio/setup/index.md), and for guidance on when to transition from Core to Studio, see [Best way to get started](../getting-started/from-core-to-studio.md). Advanced capabilities such as multi-role workflows, deployment approvals, and quality management are available in the Professional and Enterprise editions; see [Choose an edition](../studio/setup/index.md#choose-an-edition).
+> To try Studio locally on your computer, see [Install and use Studio](../getting-started/collaborate-with-studio.md). To deploy it for a team, see [Installation overview](../studio/setup/install.md), and for guidance on when to transition from Core to Studio, see [Best way to get started](../getting-started/from-core-to-studio.md). Advanced capabilities such as multi-role workflows, deployment approvals, and quality management are available in the Professional and Enterprise editions; see [Choose an edition](../studio/setup/install.md).
 
 ## 1. Have an agent set up Studio
 
-Use the [Installation overview](../studio/setup/index.md) to let your local Coding Agent deploy and configure Studio. You already have the itam-lite repository; connect it in the next step. Follow the Agent’s prompts when sign-in or authorization requires your participation.
+Use the [Installation overview](../studio/setup/install.md) to let your local Coding Agent deploy and configure Studio. You already have the itam-lite repository; connect it in the next step. Follow the Agent’s prompts when sign-in or authorization requires your participation.
 
 **Done when**: you can sign in to Studio, the runtime is online, and an Agent is available.
 
@@ -41,7 +41,7 @@ Open the project's **Settings › Code repositories**, and in the **Checks** row
 
 ![Code repositories in the project settings, where the Checks row can be edited](https://static-docs.nocobase.com/20261030-studio-code-repositories.webp)
 
-Click **Show prompt** and copy it to your coding agent. It commits the CI file, saves the secret and opens a PR. For details, see [Connect CI](../studio/setup/ci.md).
+Click **Show prompt** and copy it to your coding agent. It commits the CI file, saves the secret and opens a PR. For details, see [Connect CI](../studio/configure/checks.md).
 
 ![Setting up checks: choose the trigger and the app, then give the prompt to your agent](https://static-docs.nocobase.com/20261030-studio-checks-dialog.webp)
 

@@ -5,7 +5,7 @@ metaDescription: 用“设备盘点”这个需求，走一遍任务在 Studio �
 
 资产管理员提了一个新需求：每季度盘一次设备，现在靠导出表格手工勾，容易漏。这一篇把它交给 Agent 团队，从提出到合并走一遍。
 
-需求在 Studio 里是一个任务，只有「阻塞中」（要你回答）和「待验收」（要你验收）两种状态需要人决策，其余由调度 Agent 推进。状态说明见 [任务状态与权限](../studio/reference/statuses-and-permissions.md)。
+需求在 Studio 里是一个任务，只有「阻塞中」（要你回答）和「待验收」（要你验收）两种状态需要人决策，其余由调度 Agent 推进。状态说明见 [任务状态与权限](../studio/admin/members-and-roles.md)。
 
 ![任务看板：每种状态一列](https://static-docs.nocobase.com/20261028201236304.png)
 
@@ -49,13 +49,13 @@ Agent 会追问几个问题。你定下：按存放位置选范围；盘点期�
 不自动改台账。盘点结束后列出差异清单，由资产管理员逐条确认，确认的才更新到台账。
 ```
 
-见 [回答 Agent 的提问](../studio/use/answer.md)。
+见 [回答 Agent 的提问](../studio/use/follow-progress.md)。
 
 **完成的标志**：任务回到「进行中」。
 
 ## 4. 检查与评审
 
-PR 开出后，先跑 CI，再交给另一家厂商的 Agent 评审，问题由开发 Agent 修完再评审，都通过才交给你。见 [检查与评审](../studio/project/checks-and-review.md)。
+PR 开出后，先跑 CI，再交给另一家厂商的 Agent 评审，问题由开发 Agent 修完再评审，都通过才交给你。见 [检查与评审](../studio/use/accept.md)。
 
 ## 5. 验收与合并
 

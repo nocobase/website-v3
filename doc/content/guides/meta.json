@@ -71,14 +71,6 @@
         {
           "type": "page",
           "path": "best-practices"
-        },
-        {
-          "type": "page",
-          "path": "operate-studio-with-local-agent"
-        },
-        {
-          "type": "page",
-          "path": "optimize-studio-runtimes"
         }
       ]
     },

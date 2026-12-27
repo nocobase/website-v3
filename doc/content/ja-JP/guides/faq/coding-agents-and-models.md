@@ -6,7 +6,7 @@ title: "使い慣れた Coding Agent やモデルを引き続き使えますか�
 
 Studio では、接続した実行環境に対応するコーディングツールをインストールし、アカウントでログインします。Studio で選べるエージェントは、実行環境が報告するツールとモデルの組み合わせに基づきます。利用可否はツールの対応状況、アカウントの権限、実行環境の状態によって決まり、任意のモデル名を入力するだけでは追加できません。
 
-初回は[実行環境の接続](../../studio/setup/shared-runtimes.md)と[エージェントの設定](../../studio/setup/agents.md)に進んでください。既存チームへのモデル追加や役割の調整は[エージェント設定](../../studio/configure/agents.md)を参照してください。
+初回は[実行環境の接続](../../studio/configure/runtimes.md)と[エージェントの設定](../../studio/configure/agents.md)に進んでください。既存チームへのモデル追加や役割の調整は[エージェント設定](../../studio/configure/agents.md)を参照してください。
 
 ## Codex CLI で DeepSeek モデルを使えますか？
 

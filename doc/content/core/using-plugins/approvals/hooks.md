@@ -358,7 +358,7 @@ Pass `signal` to the request, so that it is really canceled on a timeout. Functi
 - After three failures, the request's activity shows "External sync failed" with the function name. Once the service is back, a person with both "View all approvals" and "Manage approvals" clicks **Retry external sync**, or runs `approvals documents retry-external-sync <request ID> <sync ID>`. The sync ID is the `retryId` in `approvals documents events list <request ID> --json`. Each manual retry gives three new attempts. Agents cannot retry.
 - A call with `optional: true` is attempted once. A failure also shows "External sync failed", but there is no retry button and nothing to do.
 
-![Activity of a request: finance.recordClaim failed three times and offers Retry external sync; chat.announce, which may be lost, only leaves a failure record](https://static-docs.nocobase.com/v3/manual/foundation/approvals/external-sync-failed.webp)
+![Activity of a request: after three failed asynchronous calls, External sync failed appears with the Retry external sync button](https://static-docs.nocobase.com/v3/manual/foundation/approvals/external-sync-failed-20261225.webp)
 
 The failure log contains only the function name, the attempt number, the HTTP status and common network error codes, not the service's response. The HTTP status is logged only when the error you throw has a `status`.
 

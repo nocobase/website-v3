@@ -7,11 +7,11 @@ The device stocktake request came from the asset manager, yet you were the one r
 
 ## 1. Invite Xu Ning
 
-Open **Settings › Members**, click **Invite members**, enter Xu Ning's email, choose itam-lite under **Projects**, and click **Send invitations**. See [Invite members](../studio/setup/invite.md).
+Open **Settings › Members**, click **Invite members**, enter Xu Ning's email, choose itam-lite under **Projects**, and click **Send invitations**. See [Invite members](../studio/admin/members-and-roles.md).
 
 ![Invite members](https://static-docs.nocobase.com/20261030155133745.png)
 
-Xu Ning opens the invitation link, enters a name and password, and clicks **Create account and join**. See [Sign in and personal settings](../studio/join/sign-in.md).
+Xu Ning opens the invitation link, enters a name and password, and clicks **Create account and join**. See [Sign in and personal settings](../studio/admin/members-and-roles.md).
 
 **Done when**: Xu Ning appears in the list in **Settings › Members**.
 

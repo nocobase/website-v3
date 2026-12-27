@@ -6,7 +6,7 @@ description: "steps/*.tsx で承認のステップのフォームページを書
 
 各ステップのフォームはデフォルトでフィールド権限から自動生成され、コードは不要です。カスタムフォームページはプロフェッショナル版が提供します。デフォルトのフォームで足りない場合は、そのステップのフォームページを書きます。フォームページは React コンポーネントで、フィールドの配置と表示方法だけを担当します。フォームの状態、操作ボタン、承認の意見、送信は引き続き承認プラグインが処理し、どのフィールドを閲覧・入力できるかは引き続きフィールド権限で決まります。
 
-ページはエージェントに書かせることも（デザイナーで **Customize the interface with the Agent** をクリックするか、アプリリポジトリでコーディングエージェントに変更させます。[エージェントでフローを作成・調整する](../../../manual/foundation/approvals/form-and-flow.md)を参照）、開発者がアプリリポジトリの承認ディレクトリで直接書くこともできます。ページのコードを書いて保存するには「Manage approval flows」権限（`approvalFlows.flows` の `manage`）が必要です。デザイナー内のコードは閲覧のみで、直接編集はできません。
+ページはエージェントに書かせることも（デザイナーで **Customize the interface with the Agent** をクリックするか、アプリリポジトリでコーディングエージェントに変更させます。[エージェントでフローを設計する](../../../manual/foundation/approvals/design-with-agent.md)を参照）、開発者がアプリリポジトリの承認ディレクトリで直接書くこともできます。ページのコードを書いて保存するには「Manage approval flows」権限（`approvalFlows.flows` の `manage`）が必要です。デザイナー内のコードは閲覧のみで、直接編集はできません。
 
 ## 準備
 
@@ -445,7 +445,7 @@ approvals versions file put <key> <バージョン番号> components/ui/progress
 
 ## 完全な例: 経費精算の承認
 
-経費精算の承認のフローは、部門長（`mgr`）→ 金額が 5000 を超える場合は社長（`gm`）→ 財務の全員承認（`fin`）です。フィールドは `title`、`expenseType`、`amount`、`occurredOn`、`description`、`financeNote` です。複数のステップでレイアウトを共有する例を示すため、[クイックスタート](../../../manual/foundation/approvals/overview.md)の経費精算の承認に社長のステップを加えており、金額の基準も異なります。フォームページはプロフェッショナル版の機能なので、コミュニティ版の[サンプルアプリ](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim)にはこれらのファイルは含まれていません。
+経費精算の承認のフローは、部門長（`mgr`）→ 金額が 5000 を超える場合は社長（`gm`）→ 財務の全員承認（`fin`）です。フィールドは `title`、`expenseType`、`amount`、`occurredOn`、`description`、`financeNote` です。複数のステップでレイアウトを共有する例を示すため、[クイックスタート](../../../manual/foundation/approvals/quickstart.md)の経費精算の承認に社長のステップを加えており、金額の基準も異なります。フォームページはプロフェッショナル版の機能なので、コミュニティ版の[サンプルアプリ](https://github.com/nocobase/docs-examples-v3/tree/3123e46257239b0e93dac66ae5ea7091bddb4d24/apps/approvals-expense-claim)にはこれらのファイルは含まれていません。
 
 ```text
 approvals/expense-claim/

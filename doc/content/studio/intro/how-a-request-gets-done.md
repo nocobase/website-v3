@@ -1,91 +1,84 @@
 ---
 title: How a request gets done
-description: Follow supplier scoring and tiers from requirements through development, review, acceptance, and release.
+metaDescription: Follow supplier scoring and tiers end to end in Studio, from clarifying business rules and HTML prototypes to cross-model review, preview acceptance, and release.
 ---
 
-The purchasing team wants to add scoring and tiers to its supplier management application, built on NocoBase Core. Purchasing lead Jordan confirms business rules and accepts the result. The Agent team handles design, development, testing, and review.
+Getting reliable, high-quality output from an Agent team in Studio is not about handing everything off and hoping the AI guesses right. It comes down to **clear boundaries between people and AI**:
 
-> Score suppliers by on-time delivery, quality, and price, then assign tiers A, B, or C. Orders from tier C suppliers require purchasing manager approval.
+- **What AI does well**: reading existing codebases, drafting technical designs, writing frontend and backend code with automated tests, running checks, performing independent cross-model reviews, and iterating quickly from concrete feedback.
+- **What humans must own**: defining business goals and scope, signing off on UI prototypes and interaction details, deciding rule exceptions, testing in the live preview as real business roles, and deciding when to ship.
 
-::figure request-lifecycle | Decisions and execution records stay with the task, from requirements to release
+Follow purchasing lead Jordan as they add **Supplier scoring and tiers** to a supplier management app—a realistic workflow designed to keep rework to a minimum.
 
-## Define requirements and acceptance criteria
+::figure request-lifecycle | From clarifying rules and prototypes to shipping a release, every decision and execution stays attached to the same task
 
-Jordan discusses the request with a Runner Agent in **My sessions**. The Agent checks the existing supplier module and confirms two rules:
+## Clarify the request
 
-- **Score weights**: on-time delivery 40%, quality 40%, price 20%.
-- **New suppliers**: start at tier B and receive a calculated tier after three months.
+This step has the biggest impact on the final outcome. Dropping a vague prompt like "build supplier scoring and approvals" forces Agents to invent missing rules and layouts on their own, leading to expensive rework at acceptance time.
 
-The Agent creates **PUR-23, Supplier scoring and tiers**, with the rules and acceptance scenarios. Jordan starts the task, handing execution to the Lead Agent.
+Before starting development, align on three things with a Runner Agent in **My Sessions** (following the same approach as [Continuous development and collaboration](../../manual/agent/workflow.md#align-on-scope-and-prototype-in-html) in the NocoBase manual):
 
-![A Runner Agent turns the agreed rules into a task for Jordan to start](https://static-docs.nocobase.com/studio-en-req-session-20261111-normal-2x.webp)
+1. **Scope by business loop and state business facts, not implementation details**: You do not need to design database tables or APIs for the Agent, but you should settle who uses the feature, how rules are calculated, how edge cases behave, whether historical data is affected, and what counts as passing acceptance. Jordan confirms:
+   - **Scoring weights**: 40% on-time delivery, 40% quality pass rate, and 20% price, mapped to tiers A, B, and C.
+   - **Default rule for new suppliers**: New suppliers with no order history start at tier B and are re-tiered by score after three months of cooperation.
+   - **Scope boundary**: Approval checks apply only to new orders for tier C suppliers; historical orders are not re-triggered for approval.
+2. **Build a single-file HTML prototype first for UI work**: Table columns, tier badge placement, and filter interactions are hard to align on through text alone. Ask the Agent to produce a single-file HTML prototype and open its interactive **Page preview** directly inside the Studio session or task attachment (see [Knowledge Base](../project/knowledge-base.md)). Refine information density and interactions against a real interface before any production code is written.
+3. **Review the task description before starting**: Once the rules, prototype, and acceptance scenarios are settled, have the Agent organize them into task **PUR-23, Supplier scoring and tiers**. Jordan reviews the details and clicks **Start** to hand execution to the Lead Agent.
 
-As the task owner, Jordan can continue in the session or add requirements to the task. See [Raise a request](../use/raise-a-request.md) for other ways to create tasks.
+![Runner Agent turns confirmed rules and prototypes into a task for review before starting](https://static-docs.nocobase.com/v3/studio/sessions-active-en-20261225.webp)
 
-## Assign the design
+For smaller, well-defined requests, you can also create a task directly from a form. See [Raise a request](../use/raise-a-request.md).
 
-The change affects supplier data and order approval. The Lead Agent first asks Claude to design an approach. The handoff includes the requirements, purchasing policy, scoring sheet, and business scenarios to verify.
+## Design and rule confirmation
 
-The design must explain how scores are calculated, how tiers are stored, and how the change fits the existing approval workflow. The Lead Agent assigns later development and review steps according to each Agent's strengths.
+When a change touches data models, cross-module behavior, or permissions, the Lead Agent first assigns an Agent strong at architectural reasoning to write an implementation plan. That Agent reads the purchasing policy and scoring sheet from the Knowledge Base to determine which modules to update and how to reuse NocoBase's built-in approval capabilities rather than coding blindly.
 
-![The Lead Agent assigns Claude the design, with business documents and verification requirements](https://static-docs.nocobase.com/studio-en-req-dispatch-20261111-normal-2x.webp)
+![The Lead Agent assigns design to a reasoning-focused Agent with business docs and verification criteria](https://static-docs.nocobase.com/studio-en-req-dispatch-20261111-normal-2x.webp)
 
-## Confirm the approval rule
+**AI stops and asks when it hits a business rule gap**: During design, the Agent notices that the existing purchasing policy only states "orders over $50,000 require purchasing manager approval" and says nothing about smaller orders under $50,000 for tier C suppliers. Instead of guessing, the Lead Agent moves the task to **Blocked** and surfaces a **Needs you** card at the top of **My Tasks**.
 
-The current policy requires approval for orders over $50,000. The Agent needs to know whether the new tier C rule also applies below that threshold.
+Jordan replies with a clear business decision (if you are unsure about a trade-off, ask the Agent to list options with pros and cons before deciding):
 
-The Lead Agent marks the task **Blocked** and asks the question in **Needs you**. Jordan replies from **My issues**:
+> All orders from tier C suppliers require approval, regardless of amount. Other suppliers continue to follow the amount threshold.
 
-> All orders from tier C suppliers need approval, regardless of value. Other suppliers still follow the amount threshold.
+![The Needs you card lists the business rule awaiting confirmation from the owner](https://static-docs.nocobase.com/studio-en-req-blocked-20261111-normal-2x.webp)
 
-With the rule confirmed, the Lead Agent assigns development to Codex.
+As soon as Jordan replies, the Lead Agent resumes the task and dispatches implementation to an Execution Agent.
 
-![The Needs you card asks Jordan to confirm the approval rule](https://static-docs.nocobase.com/studio-en-req-blocked-20261111-normal-2x.webp)
+## Development
 
-## Develop the feature
+The Execution Agent works in an isolated workspace and task branch on a runtime. It builds on NocoBase's data, permissions, and approval capabilities to implement score calculation, supplier list updates, and order approval checks, adds automated tests, and opens a PR.
 
-Codex works on a runtime. It extends the supplier module using Core's data and permissions, updates order approval, and adds tests. It commits to the task branch and opens a PR, which Studio links to PUR-23.
+![Task details show active execution status, delivery notes, and full collaboration activity](https://static-docs.nocobase.com/v3/studio/task-detail-en-20261225.webp)
 
-![The task shows the active Agent, runtime, and next step](https://static-docs.nocobase.com/studio-en-req-now-20261111-normal-2x.webp)
+As soon as the PR opens, the repository's configured automated checks run. If the first test run catches that "new suppliers have an empty tier instead of defaulting to tier B", the Lead Agent sends the failure logs straight back to the Execution Agent until every check passes—no human babysitting a terminal required.
 
-## Run checks and review
+## Review and acceptance
 
-Repository CI runs checks and tests. A test finds that new suppliers have no tier instead of the agreed default B. The Lead Agent returns the issue to Codex, which fixes it and reruns checks.
+Once automated checks pass, the Lead Agent assigns a model from **another provider** to run an independent cross-model review of the PR, focusing on scoring formulas, permission escalation risks, edge cases, and test coverage to catch single-model blind spots.
 
-After checks pass, Claude reviews scoring, approval rules, and test coverage. Development, fixes, and review results remain in the task activity. See [PR checks and code review](../project/checks-and-review.md).
+![The Execution Agent fixes issues found by checks and a model from another provider completes an independent review](https://static-docs.nocobase.com/studio-en-review-thread-20261111-normal-2x.webp)
 
-![Codex fixes the default tier and Claude completes an independent review](https://static-docs.nocobase.com/studio-en-review-thread-20261111-normal-2x.webp)
+After checks and review both pass, the task moves to **In Review**, accompanied by a delivery report summarizing business changes, verification results, and any unverified items.
 
-## Accept the delivery
+![The delivery report summarizes business changes and verification results so the owner can merge or send back](https://static-docs.nocobase.com/studio-en-req-accept-20261111-normal-2x.webp)
 
-Once checks and review pass, the task moves to **In review**. The Lead Agent provides a delivery report covering changes, verification, and remaining issues. Jordan checks it against the acceptance criteria.
+**Passing automated tests does not guarantee the business behavior is right—always verify in the live preview yourself**:
 
-![The delivery report summarizes changes and checks, with actions to merge or request changes](https://static-docs.nocobase.com/studio-en-req-accept-20261111-normal-2x.webp)
+1. **Test core flows in the PR preview**: Open the live PR preview directly from the task page and confirm the interface matches the approved HTML prototype (see [PR previews](../configure/pr-previews.md)).
+2. **Switch to real business roles to check permissions**: Do not just click around as an administrator and hit merge. Jordan signs in as a regular buyer to submit a $10,000 test order for a tier C supplier (confirming it routes to purchasing manager approval) and a $10,000 order for a tier A supplier (confirming it goes straight through), then checks whether restricted roles can view or edit score fields.
+3. **Send back with concrete facts**: If anything behaves unexpectedly, click **Send back** and state four details—**which account you used, what steps you took, what you actually saw, and what you expected**. Avoid vague notes like "this is wrong"; factual feedback usually lets the Agent fix the issue in a single pass.
 
-Jordan opens the [PR preview](../release/previews.md) from the task and places a $10,000 order with a tier C supplier. The order goes to the purchasing manager for approval. This project uses CI for checks. The [repository settings](../configure/pr-previews.md) determine how to build the preview.
+![The PR preview card shows build status, preview link, and login credentials](https://static-docs.nocobase.com/studio-en-req-preview-20261111-normal-2x.webp)
 
-![The PR preview includes build status and an access link](https://static-docs.nocobase.com/studio-en-req-preview-20261111-normal-2x.webp)
+Once everything checks out, Jordan clicks **Merge**. The PR merges into the main branch and the task automatically moves to **Done**. See [Accept and merge](../use/accept.md) and [Follow progress](../use/follow-progress.md) for details.
 
-The result meets the requirements. Jordan clicks **Merge**, and the task becomes **Done**. If it did not, Jordan could request changes and explain the problem for the Lead Agent to assign. See [Accept a task](../use/accept.md).
+## Release and knowledge capture
 
-## Release and record production
+After the merge, repository CI deploys the latest changes to the test environment. In **Releases**, the project lead reviews pending tasks and includes this work in **v1.4.0**. Once the team deploys **v1.4.0** to its own production server and records the production version back in Studio, the request is clearly tracked as live. See [Releases](../release/overview.md).
 
-After merging, the project's CI deploys the changes to its test environment. The project lead reviews pending work in **Releases** and includes supplier scoring and tiers in **v1.4.0**.
+![Releases connects the test environment, v1.4.0, and the production version record](https://static-docs.nocobase.com/studio-en-supplier-releases-20261111-normal-2x.webp)
 
-The team deploys production, then records v1.4.0 as the production version in Studio. Studio links the version to its tasks and marks the change as live. See [Release overview](../release/overview.md).
+Meanwhile, the confirmed rule ("all tier C supplier orders require approval regardless of amount") and the source of the scoring weights are written to [Project Memory](../project/project-memory.md) and merged with the PR, while long-term policies and reference documents live in the [Knowledge Base](../project/knowledge-base.md). The next time someone requests "adjust payment terms by supplier tier", the Agent team reuses these rules automatically—even if the task owner or underlying model changes.
 
-![Releases links the test environment, v1.4.0, and the production version record](https://static-docs.nocobase.com/studio-en-supplier-releases-20261111-normal-2x.webp)
-
-## Preserve project knowledge
-
-The Agent adds the confirmed approval rule to [project memory](../project/project-memory.md) and records the source of the scoring weights. Memory is reviewed and merged with the code for future tasks to use.
-
-![Project memory keeps the approval rule and the source of the scoring weights](https://static-docs.nocobase.com/studio-en-supplier-memory-20261111-normal-2x.webp)
-
-A later request to adjust payment terms by supplier tier can reuse these rules, documents, and tests. The context stays with the project when the owner or Agent changes.
-
-## What Jordan did
-
-Jordan raised the request, confirmed the scoring rules, answered the approval question, reviewed the delivery report, tried the result, and merged it. Agents handled design, coding, testing, fixes, and review.
-
-During execution, Jordan could add requirements or check progress at any time. See [Follow progress](../use/follow-progress.md).
+![Project Memory stores the tier C approval rule and the source of the scoring weights](https://static-docs.nocobase.com/studio-en-supplier-memory-20261111-normal-2x.webp)

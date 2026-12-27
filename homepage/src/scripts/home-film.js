@@ -78,14 +78,22 @@ cover.addEventListener('click', async () => {
 });
 
 let trackedPlay = false;
+let trackedMid = false;
+const videoSrc = () => (player.currentSrc || player.src || '').split('/').pop() || 'home_film';
 player.addEventListener('play', () => {
   if (!trackedPlay && window.nbTrack) {
     trackedPlay = true;
-    window.nbTrack('video_play', { video_src: (player.currentSrc || player.src || '').split('/').pop() || 'home_film' });
+    window.nbTrack('video_play', { video_src: videoSrc() });
   }
   flag('data-paused', false);
   wake();
   if (!frameRequest) frameRequest = requestAnimationFrame(loop);
+});
+player.addEventListener('timeupdate', () => {
+  if (!trackedMid && player.duration > 0 && player.currentTime / player.duration >= 0.5 && window.nbTrack) {
+    trackedMid = true;
+    window.nbTrack('video_milestone', { video_src: videoSrc(), percent: 50 });
+  }
 });
 player.addEventListener('pause', () => {
   flag('data-paused', true);
@@ -142,7 +150,7 @@ frame.addEventListener('keydown', (event) => {
 });
 
 player.addEventListener('ended', () => {
-  if (window.nbTrack) window.nbTrack('video_complete', { video_src: (player.currentSrc || player.src || '').split('/').pop() || 'home_film' });
+  if (window.nbTrack) window.nbTrack('video_complete', { video_src: videoSrc() });
   showCover();
 });
 player.addEventListener('error', () => {

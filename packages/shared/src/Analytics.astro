@@ -94,10 +94,44 @@ const boot = (ga4 || clarity) && String.raw`(() => {
     document.head.appendChild(s);
 
     var lastPath = null;
+    var readState = { path: '', sec: 0, maxScroll: 0, sent: false };
+    var minReadSec = siteApp === 'docs' ? 45 : 30;
+    var measureScroll = function () {
+      try {
+        var docEl = document.documentElement;
+        var body = document.body;
+        var h = Math.max(docEl ? docEl.scrollHeight : 0, body ? body.scrollHeight : 0);
+        var vh = (typeof window.innerHeight === 'number' && window.innerHeight) || (docEl && docEl.clientHeight) || 0;
+        if (!h || !vh) return;
+        if (h <= vh * 1.15) {
+          readState.maxScroll = 100;
+          return;
+        }
+        var sy = (typeof window.scrollY === 'number' ? window.scrollY : (docEl && docEl.scrollTop) || 0);
+        var pct = Math.min(100, Math.round(((sy + vh) / h) * 100));
+        if (pct > readState.maxScroll) readState.maxScroll = pct;
+      } catch (_) {}
+    };
+    var checkEngagedRead = function () {
+      if (readState.sent || !readState.path) return;
+      measureScroll();
+      if (readState.sec >= minReadSec && readState.maxScroll >= 50) {
+        readState.sent = true;
+        window.nbTrack('engaged_read', {
+          read_sec: readState.sec,
+          max_scroll: readState.maxScroll,
+        });
+      }
+    };
+    var resetRead = function (path) {
+      readState = { path: path, sec: 0, maxScroll: 0, sent: false };
+      measureScroll();
+    };
     var sendPageView = function () {
       var cur = location.pathname + location.search;
       if (cur === lastPath) return;
       lastPath = cur;
+      resetRead(cur);
       window.nbTrack('page_view', {
         page_location: location.href,
         page_path: location.pathname,
@@ -106,6 +140,17 @@ const boot = (ga4 || clarity) && String.raw`(() => {
     };
     sendPageView();
     document.addEventListener('astro:page-load', sendPageView);
+    if (!window.__nbReadBound && typeof window.addEventListener === 'function') {
+      window.__nbReadBound = true;
+      window.addEventListener('scroll', measureScroll, { passive: true });
+      if (typeof setInterval === 'function') {
+        setInterval(function () {
+          if (readState.sent || (document.visibilityState && document.visibilityState === 'hidden')) return;
+          readState.sec += 5;
+          checkEngagedRead();
+        }, 5000);
+      }
+    }
 
     if (!window.__nbCtaBound) {
       window.__nbCtaBound = true;

@@ -72,13 +72,20 @@ test('Analytics.astro inline script parses cleanly and sends GA4 page_view and c
   new vm.Script(rendered);
   const appended = [];
   const listeners = {};
+  const timers = [];
+  const winListeners = {};
   const win = {
     location: { hostname: 'www.nocobase.com', pathname: '/en/pricing', search: '', href: 'https://www.nocobase.com/en/pricing' },
     navigator: { userAgent: 'Mozilla/5.0', languages: ['en-US'] },
     screen: { width: 1920, height: 1080 },
+    innerHeight: 900,
+    scrollY: 1200,
+    addEventListener: (ev, fn) => { winListeners[ev] = fn; },
   };
   const doc = {
-    documentElement: { lang: 'en' },
+    documentElement: { lang: 'en', scrollHeight: 2000, clientHeight: 900, scrollTop: 1200 },
+    body: { scrollHeight: 2000 },
+    visibilityState: 'visible',
     title: 'Pricing',
     head: { appendChild: (el) => appended.push(el) },
     createElement: (tag) => ({ tag }),
@@ -86,7 +93,19 @@ test('Analytics.astro inline script parses cleanly and sends GA4 page_view and c
   };
   vm.runInContext(
     rendered,
-    vm.createContext({ window: win, document: doc, location: win.location, navigator: win.navigator, screen: win.screen, Date, Object, String, encodeURIComponent }),
+    vm.createContext({
+      window: win,
+      document: doc,
+      location: win.location,
+      navigator: win.navigator,
+      screen: win.screen,
+      setInterval: (fn) => { timers.push(fn); return 1; },
+      Math,
+      Date,
+      Object,
+      String,
+      encodeURIComponent,
+    }),
   );
   assert.equal(typeof win.nbTrack, 'function');
   assert.equal(appended.length, 1);
@@ -94,6 +113,8 @@ test('Analytics.astro inline script parses cleanly and sends GA4 page_view and c
   const events = win.dataLayer.map((e) => Array.from(e));
   assert.ok(events.some((e) => e[0] === 'event' && e[1] === 'page_view' && e[2].site_version === 'v3'));
   listeners.click({ target: { closest: () => ({ getAttribute: (k) => (k === 'href' ? 'https://github.com/nocobase/nocobase' : null), textContent: 'GitHub' }) } });
+  for (let i = 0; i < 6; i++) timers[0]();
   const after = win.dataLayer.map((e) => Array.from(e));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'github'));
+  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'engaged_read' && e[2].read_sec === 30 && e[2].max_scroll >= 50));
 });

@@ -101,7 +101,7 @@ import { PageHeader } from '#components/page-header';
 
 ### RouteDialog、RouteDrawer 与 RouteChildPage 契约
 
-在子路由（`presentation: { kind: 'dialog' | 'drawer' | 'child-page' }`）中，组件须返回单一稳定的 `<RouteDialog>`、`<RouteDrawer>` 或 `<RouteChildPage>` 根节点，可通过 `useRouteOverlay()` 读取浮层关闭与提交态控制。若需要向全局注入自定义 React Context 或侧栏，见 [服务与容器](services-and-container.md) 中的三层 React Providers 与 [页面与菜单](pages-and-menus.md) 中的布局扩展。
+在子路由（`presentation: { kind: 'dialog' | 'drawer' | 'child-page' }`）中，组件须返回单一稳定的 `<RouteDialog>`、`<RouteDrawer>` 或 `<RouteChildPage>` 根节点，可通过 `useRouteOverlay()` 读取浮层关闭与提交态控制。若需要向全局注入自定义 React Context 或侧栏，见下文的 [全局 React Provider](#全局-react-provider) 与 [页面与菜单](pages-and-menus.md) 中的布局扩展。
 
 ### 自动 DiscardScope 与 FeedbackForm 脏值对比
 
@@ -131,6 +131,45 @@ export default function EditOrderDialog() {
 ```
 
 **切勿在 `<RouteDialog>` 内部再手写一套 `AlertDialog` + `useNavigationGuard` + `beforeClose`**：这会与内置 `DiscardScope` 冲突，导致用户关闭时连续弹出两次确认框。
+
+## 全局 React Provider
+
+当需要在整棵应用组件树外层挂载共享 React Context、全局浮层宿主或错误边界等包装组件时，在 `client/react-providers.ts` 中通过 `defineClientReactProviders()` 声明（跨页面非 React 业务服务与启停资源由 `client/service-provider.ts` 管理，见 [服务与容器](services-and-container.md)）。
+
+追加自定义包装组件时，务必保留默认模板预置的 `theme`（`'root'` 层）与 `toaster`（`'application'` 层）：
+
+```ts
+// client/react-providers.ts
+import {
+  defineClientReactProviders,
+  type AppClientReactProviderDefinition,
+} from '@nocobase/app-client/plugins';
+
+import { Toaster } from '#components/ui/toast';
+
+import { WorkspaceUiProvider } from './providers/workspace-ui-provider.js';
+import { AppThemeProvider } from './theme/theme-provider.js';
+
+export const reactProviders: readonly AppClientReactProviderDefinition[] =
+  defineClientReactProviders([
+    { name: 'theme', layer: 'root', component: AppThemeProvider },
+    // 模板唯一的 Toast 宿主，页面不要重复挂载第二个 Toaster
+    { name: 'toaster', layer: 'application', component: Toaster },
+    {
+      name: 'workspace-ui',
+      layer: 'application',
+      component: WorkspaceUiProvider,
+    },
+  ]);
+
+export default reactProviders;
+```
+
+`<AppClientRoot>` 渲染的组件树由外到内固定为：`<BrowserRouter>` → `<ClientApplicationContext.Provider>` / `<NavigationGuardProvider>` → 模板固定层（`AppI18nProvider`、`AppSidebarPreferenceProvider`）→ 按层级排序的 `reactProviders`（`'root'` → `'application'` → `'extension'`）→ **`<RoutesQueryClientProvider>`** → `<AppRouter>`。编写 `client/react-providers.ts` 时需遵守三条硬约束：
+
+- **层级隔离**：应用代码只能声明 `layer: 'root'`（如全局主题、错误边界）或 `layer: 'application'`（默认层，如 `toaster` 与业务界面上下文）；`'extension'` 仅限客户端插件使用（如认证与授权 Provider），跨层声明会在启动时抛错。
+- **同层拓扑排序**：可通过 `before` 与 `after` 控制同层包裹顺序，引用目标必须写成完整包限定 ID（`<packageName>:<name>`），不可跨层引用且不允许循环依赖（排序算法与插件装配规则详见 [插件装配机制](../../framework/plugin-assembly.md)）。
+- **可用路由与容器 Hooks，但不能读取页面 Query 缓存**：由于 `<BrowserRouter>` 与 `<ClientApplicationContext.Provider>` 位于外层，React Provider 内可以安全使用 `useService()`、翻译与 React Router Hooks；而 `<RoutesQueryClientProvider>` 位于所有 `reactProviders` 最内层（并在登录态切换时随授权 Provider 重建清空），因此任何 React Provider 内都无法读取路由页面的 TanStack Query 缓存——跨路由共享业务数据应交给客户端服务或路由内部组件处理。
 
 ## 使用 NocoBase UI Library 与维护组件源码
 

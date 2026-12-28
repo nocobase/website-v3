@@ -48,4 +48,5 @@ Ajoute la connexion SSO Feishu à cette application. Autorise uniquement les mem
 - Gérer les comptes, invitations et révocations de session par un administrateur : [Utilisateurs](users.md)
 - Configurer l'envoi d'e-mails pour les invitations et réinitialisations : [Notifications](notifications.md)
 - Émettre des identifiants à portée limitée pour scripts et intégrations : [Clés API](api-keys.md)
+- Configurer l’accès aux pages, les actions métier et les périmètres de données après connexion : [Rôles et permissions](roles-and-permissions.md)
 - Référence développeur : [Développer › Authentification](../../develop/app/server/authentication.md)

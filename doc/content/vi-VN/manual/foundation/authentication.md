@@ -48,4 +48,5 @@ Thêm đăng nhập Feishu SSO cho ứng dụng này. Chỉ cho phép những th
 - Quản lý tài khoản, lời mời và thu hồi phiên từ phía quản trị: [Người dùng](users.md)
 - Cấu hình gửi email cho lời mời và đặt lại mật khẩu: [Thông báo](notifications.md)
 - Cấp khóa giới hạn phạm vi cho script và tích hợp: [API keys](api-keys.md)
+- Cấu hình quyền truy cập trang, thao tác nghiệp vụ và phạm vi dữ liệu sau khi đăng nhập: [Vai trò và phân quyền](roles-and-permissions.md)
 - Tài liệu dành cho nhà phát triển: [Phát triển › Xác thực](../../develop/app/server/authentication.md)

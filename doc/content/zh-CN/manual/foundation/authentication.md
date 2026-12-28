@@ -48,4 +48,5 @@ metaDescription: 了解 NocoBase 支持的登录方式（账号密码、企业 S
 - 管理成员账号、发送邀请与后台撤销会话：[用户](users.md)
 - 配置找回密码与邀请邮件渠道：[通知](notifications.md)
 - 为脚本和外部集成签发凭据：[API 密钥](api-keys.md)
+- 配置登录后的页面访问、业务操作与行级数据权限：[角色与权限](roles-and-permissions.md)
 - 面向开发者的认证配置与扩展指南：[开发手册 › 认证](../../develop/app/server/authentication.md)

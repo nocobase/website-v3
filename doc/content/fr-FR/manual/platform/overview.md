@@ -40,3 +40,9 @@ NocoBase met en œuvre le multi-tenant selon un modèle **un locataire, une appl
 
 - **Multi-app + Multi-portal** : l'application principale héberge plusieurs applications enfants indépendantes, et chaque application enfant utilise Multi-portal en interne pour séparer les espaces par service.
 - **Multi-tenant + Multi-portal** : concevez un produit locataire unique dont les fonctionnalités sont empaquetées sous forme de portails ; sélectionnez le pack acheté lors du provisionnement d'un client puis activez des modules complémentaires à chaud par la suite sans redéployer de code.
+
+## Étapes suivantes
+
+- Séparer plusieurs espaces métier et identités visuelles dans une même application : [Multi-portal](multi-portal.md)
+- Exploiter des applications indépendantes sous un compte unifié et un SSO commun : [Multi-app](multi-app.md)
+- Fournir une instance dédiée par client avec licences par pack et exploitation centralisée : [Multi-tenant](multi-tenant/overview.md)

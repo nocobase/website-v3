@@ -30,7 +30,7 @@ Every NocoBase app comes with these enterprise modules ready to reuse or enable 
 
 ## Next steps
 
-- [Create and start an application](start/create-and-start.md)
-- [Application interface](start/app-interface.md)
-- [Develop](../develop/index.md) (project layout, framework APIs, and plugin authoring)
-- [FAQ](../guides/faq/index.md)
+- Create a project and run it locally: [Create and start an application](start/create-and-start.md)
+- Build and verify your first business feature with a Coding Agent: [Build your first business feature](start/first-feature.md)
+- Project structure, framework APIs, and plugin authoring: [Develop › Developer overview](../develop/index.md)
+- Coordinate multiple team members and Coding Agents in one workspace: [What is Studio](../studio/index.md)

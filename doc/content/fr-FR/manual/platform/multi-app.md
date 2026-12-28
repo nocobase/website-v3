@@ -113,4 +113,4 @@ Compile et téléverse notre application enfant « Warehouse Ops » sur notre pl
 - Séparer des espaces métier dans une même application : [Multi-portal](multi-portal.md)
 - Livraison SaaS à instances dédiées : [Multi-tenant](multi-tenant/overview.md)
 - Chemins proxy et relais WebSocket : [Configurer le reverse proxy et HTTPS](../operations/deployment/reverse-proxy.md)
-- Contrôle d'accès par rôles et clés API : [Rôles et permissions](../foundation/roles-and-permissions.md) · [Clés API](../foundation/api-keys.md)
+- Contrôle d'accès par rôles et clés API : [Rôles et permissions](../foundation/roles-and-permissions.md), [Clés API](../foundation/api-keys.md)

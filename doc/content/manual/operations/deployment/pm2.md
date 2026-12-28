@@ -214,7 +214,7 @@ To change the port, base path, or `APP_PUBLIC_ORIGIN`, edit `app.env` in the ins
 
 ## Related documentation
 
-- Deployment overview and comparison: [Production deployment](overview.md)
+- Deployment overview and comparison: [Production deployment overview](overview.md)
 - Domain, HTTPS, and WebSocket proxy: [Configure reverse proxy and HTTPS](reverse-proxy.md)
 - Config layers, runtime store, and master keys: [Application configuration](../configuration.md)
-- Framework upgrades and scaling out: [Upgrade and maintenance](../upgrade.md) and [Cluster deployment](../cluster/overview.md)
+- Framework upgrades and scaling out: [Upgrading versions](../upgrade.md) and [Cluster deployment overview](../cluster/overview.md)

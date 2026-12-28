@@ -139,5 +139,5 @@ Pasang dan daftarkan plugin terdistribusi Enterprise yang dibutuhkan, nonaktifka
 - Menjalankan beberapa proses atau kontainer di host Linux: [Klaster PM2 dan Docker Compose](pm2-and-docker.md)
 - Deploy, rilis, dan pengemasan Helm Chart di Kubernetes: [Deployment Kubernetes dan Helm](kubernetes.md)
 - Konfigurasi berlapis, penyimpanan runtime, dan rotasi `secrets.keys`: [Konfigurasi aplikasi](../configuration.md)
-- Dasar deployment satu instans dan reverse proxy HTTPS: [Deployment produksi](../deployment/overview.md), [Reverse proxy dan HTTPS](../deployment/reverse-proxy.md)
+- Dasar deployment satu instans dan reverse proxy HTTPS: [Ringkasan deployment produksi](../deployment/overview.md), [Konfigurasi reverse proxy dan HTTPS](../deployment/reverse-proxy.md)
 - Referensi multi-instans dan plugin terdistribusi tingkat kode: [Pengembangan › Perakitan plugin](../../../develop/framework/plugin-assembly.md), [Referensi konfigurasi](../../../develop/reference/configuration.md)

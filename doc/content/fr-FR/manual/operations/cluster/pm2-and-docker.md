@@ -213,4 +213,4 @@ Consultez la colonne `PORTS` de `docker compose ps` pour relever le port de bouc
 
 - Contrôles de préparation au cluster, choix des backends distribués et vérification à deux instances : [Vue d'ensemble du déploiement en cluster](overview.md)
 - Orchestration de conteneurs multi-nœuds et Charts Helm : [Déploiement avec Kubernetes et Helm](kubernetes.md)
-- Bases mono-instance et configuration reverse proxy : [Déployer avec PM2](../deployment/pm2.md), [Déployer avec Docker](../deployment/docker.md), [Configurer le reverse proxy et HTTPS](../deployment/reverse-proxy.md)
+- Bases mono-instance et configuration reverse proxy : [Déployer avec PM2 (app-installer)](../deployment/pm2.md), [Déployer avec Docker](../deployment/docker.md), [Configurer le reverse proxy et HTTPS](../deployment/reverse-proxy.md)

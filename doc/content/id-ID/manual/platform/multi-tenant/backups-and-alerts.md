@@ -49,3 +49,9 @@ Platform memeriksa node, instance, sumber daya, sinkronisasi lisensi, dan cadang
 
 - **Penerima, eskalasi, dan mode senyap (silence)**: Klik **Edit** di sisi kanan untuk memilih penerima notifikasi (dalam aplikasi + email), menyesuaikan ambang batas, dan mengaktifkan **eskalasi** (mengirim ulang notifikasi ke penanggung jawab eskalasi jika peringatan kritis belum ditangani lewat 30 menit). Selain mode senyap otomatis saat pemeliharaan, buat mode senyap manual `1 / 4 / 24` jam untuk cakupan platform, satu node, atau satu tenant. Ubah redaksi peringatan di **System settings › Notifications**.
 - **Saat pemeriksaan peringatan berhenti**: Jika pemeriksa peringatan berhenti lebih dari 5 menit, spanduk peringatan merah akan tampil di **Overview** dan **Operations monitor** bagi admin; periksa log platform dan padukan dengan pemantauan eksternal `/main/api/platformHealth` (lihat [Deployment & pengaturan awal](deploy.md#two-health-endpoints-do-not-mix-them)).
+
+## Dokumentasi terkait
+
+- Tetapkan peran SRE dan operasional untuk pencadangan, pemulihan, dan pengelolaan peringatan: [Keamanan & izin](security-and-permissions.md)
+- Konfigurasikan probe eksternal (`/main/api/platformHealth`) dan upgrade platform: [Deployment & pengaturan awal](deploy.md)
+- Gunakan mode pemeliharaan node untuk meredam peringatan selama pembaruan host: [Node deployment](nodes.md)

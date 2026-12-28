@@ -83,3 +83,9 @@ Wenn Sie ohne Coding-Agent arbeiten oder CI-Pipelines einrichten:
    ```
 
 </details>
+
+## Nächste Schritte
+
+- Release-Pakete hochladen, Portal-Pakete pflegen und Versionen veröffentlichen: [Releases & Upgrades](releases.md)
+- Verstehen, wie Portale innerhalb einer Anwendung funktionieren: [Multi-Portal](../multi-portal.md)
+- Entwicklerreferenz für Portal-Grenzen und Entwicklung: [Entwickeln › Wann ein Portal sinnvoll ist](../../../develop/portal/start/when-to-write.md)

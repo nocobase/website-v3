@@ -62,3 +62,9 @@ Arrêter ou mettre à niveau le démon du nœud redémarre les locataires héber
 | Hôte applicatif défaillant ou bloqué au démarrage | Inspectez l'état et les journaux du démon sur le serveur du nœud ; il s'agit généralement d'un conflit de port |
 | Le nœud affiche **Disconnected** après un redémarrage | Le démarrage automatique n'est pas configuré ; supervisez le démon du nœud avec `systemd` ou un autre service d'initialisation |
 | Le nœud affiche **Unavailable** ou le point d'entrée est injoignable | Exécutez `curl <node-address>/__live` depuis l'hôte de la plateforme (attend `{"status":"ok"}`), vérifiez le pare-feu/proxy, puis cliquez sur **Re-check** |
+
+## Documentation associée
+
+- Surveiller la disponibilité des nœuds, les seuils de ressources et les silences de maintenance : [Sauvegardes et alertes](backups-and-alerts.md)
+- Provisionner, migrer et administrer les instances clients sur ces nœuds : [Gestion des locataires](tenants.md)
+- Procédure de mise à niveau de la plateforme et sondes de santé externes : [Déploiement et configuration initiale](deploy.md)

@@ -51,3 +51,9 @@ Beide Endpunkte erfordern keine Anmeldung und liefern im gesunden Zustand `200`,
 3. Versetzen Sie Remote-Knoten nacheinander in den Wartungsmodus, aktualisieren Sie `nocobase-daemon` und beenden Sie den Wartungsmodus anschließend wieder (siehe [Deployment-Knoten](nodes.md#maintain-remote-nodes)).
 
 > Ein Upgrade der Plattform aktualisiert Mandanten-Apps von Kunden **niemals** automatisch; planen Sie Mandanten-Upgrades kontrolliert in Batches unter [Releases & Upgrades](releases.md).
+
+## Nächste Schritte
+
+- Ihre Enterprise-Anwendung für Mandantenauslieferung anpassen und paketieren: [Mandanten-Apps entwickeln](tenant-app.md)
+- Lokale oder entfernte Deployment-Knoten für Mandanteninstanzen anbinden: [Deployment-Knoten](nodes.md)
+- Geplante Backups und nach Ursache gruppierte Alarme einrichten: [Backups & Alarme](backups-and-alerts.md)

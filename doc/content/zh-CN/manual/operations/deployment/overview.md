@@ -52,4 +52,4 @@ metaDescription: 在自己的服务器上独立部署 NocoBase 3 生产应用：
 - 在 Linux 服务器托管 Node.js 进程：[使用 PM2 部署（app-installer）](pm2.md)
 - 配置域名、HTTPS 与 WebSocket 转发：[配置反向代理与 HTTPS](reverse-proxy.md)
 - 理解 `config.yml`、运行时配置库与主密钥管理：[应用配置](../configuration.md)
-- 升级框架依赖与横向扩容：[升级维护](../upgrade.md)与[集群部署](../cluster/overview.md)
+- 升级框架依赖与横向扩容：[版本升级](../upgrade.md)与[集群部署概览](../cluster/overview.md)

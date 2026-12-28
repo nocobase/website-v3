@@ -56,6 +56,5 @@ Ouvrez **System settings › Notifications › Notification templates** pour vé
 
 ## Étapes suivantes
 
-- Apprenez à itérer avec des prototypes HTML, des retours factuels et des revues croisées entre modèles : [Développement continu et collaboration](../agent/workflow.md)
-- Découvrez comment vérifier la réutilisation des capacités intégrées et personnaliser localement les écrans standard : [Réutiliser et personnaliser les capacités intégrées](../agent/built-in-capabilities.md)
-- Gardez des modèles prêts à l'emploi sous la main : [Prompts courants](../agent/prompts.md)
+- Obtenir des réponses, inspecter l'état de l'application et dépanner directement avec l'Agent : [Demandez d'abord à votre agent de code](../agent/ask-coding-agent.md)
+- Itérer sur plusieurs cycles avec des prototypes HTML et des revues croisées entre modèles : [Développement continu et collaboration](../agent/workflow.md)

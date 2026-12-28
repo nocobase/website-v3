@@ -51,3 +51,9 @@ Khi khách hàng báo lỗi, đội hỗ trợ không bao giờ cần xin mật 
 - **Di chuyển sang nút khác**: Khi cần cân bằng tải, ngừng vận hành máy chủ cũ hoặc phục hồi từ một nút từ xa mất kết nối, nhấn **Migrate to another node** trong trang chi tiết của tenant lưu trữ trên nền tảng (xem [Nút triển khai › Di chuyển tenant giữa các nút](nodes.md#migrating-tenants-across-nodes)).
 - **Vô hiệu hóa tenant**: Tạm dừng giấy phép của khách hàng và dừng thực thể đang lưu trữ để giải phóng bộ nhớ trên nút mà vẫn giữ nguyên toàn bộ dữ liệu; có thể bật lại bất cứ lúc nào.
 - **Xóa & Thùng rác**: Chỉ có thể xóa các tenant đã vô hiệu hóa. Tenant bị xóa trước hết sẽ chuyển vào **Trash** (góc trên bên phải danh sách) và vẫn có thể khôi phục trước khi dọn dẹp vĩnh viễn.
+
+## Bước tiếp theo
+
+- Quản lý tài nguyên node, chế độ bảo trì và di chuyển khách thuê giữa các node: [Deployment node](nodes.md)
+- Nâng cấp phiên bản hàng loạt hoặc bàn giao gói nâng cấp ngoại tuyến cho triển khai riêng: [Phát hành & nâng cấp](releases.md)
+- Phân quyền theo phạm vi khách thuê và kiểm soát thao tác tra cứu chỉ đọc có lưu vết: [Bảo mật & phân quyền](security-and-permissions.md)

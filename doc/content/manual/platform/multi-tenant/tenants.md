@@ -51,3 +51,9 @@ When a customer reports an issue, support never needs to ask for the customer's 
 - **Cross-node migration**: When rebalancing capacity, retiring a server, or recovering from an offline remote node, click **Migrate to another node** from a hosted tenant's detail view (see [Deployment nodes › Migrating tenants across nodes](nodes.md#migrating-tenants-across-nodes)).
 - **Disable tenant**: Pause a customer's license and stop their hosted instance to free node memory while preserving all data; re-enable anytime.
 - **Delete & Trash**: Only disabled tenants can be deleted. Deleted tenants move to **Trash** (top-right of the list) first and can still be restored before permanent cleanup.
+
+## Next steps
+
+- Manage host capacity, remote nodes, maintenance windows, and tenant migration: [Deployment nodes](nodes.md)
+- Roll out new versions in batches or deliver offline private upgrade packages: [Releases & upgrades](releases.md)
+- Delegate tenant scopes and audited read-only troubleshooting to support teams: [Security & permissions](security-and-permissions.md)

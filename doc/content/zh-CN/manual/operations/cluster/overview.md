@@ -136,5 +136,5 @@ database:
 - 在单台或多台 Linux 主机运行多进程/多容器：[PM2 集群与 Docker Compose 多实例](pm2-and-docker.md)
 - 在容器编排平台部署、滚动升级与 Helm 化：[Kubernetes 与 Helm 部署](kubernetes.md)
 - 理解 `config.yml` 分层、运行时配置库与密钥轮换：[应用配置](../configuration.md)
-- 单机部署基础与反向代理 HTTPS 配置：[生产部署](../deployment/overview.md)、[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)
+- 单机部署基础与反向代理 HTTPS 配置：[生产部署概览](../deployment/overview.md)、[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)
 - 源码级多实例部署与分布式插件配置参考：[开发手册 › 插件装配机制](../../../develop/framework/plugin-assembly.md)、[配置项参考](../../../develop/reference/configuration.md)

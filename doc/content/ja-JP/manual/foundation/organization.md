@@ -64,3 +64,4 @@ metaDescription: 「System settings › Departments」で部署ツリー、主�
 
 - ユーザーアカウントとロール割り当て：[ユーザー](users.md)
 - 部門ベースの行レベル権限設定：[ロールと権限](roles-and-permissions.md)
+- 承認フローで部門長やレポートラインに応じて処理者を自動指定する：[承認](approvals/overview.md)

@@ -93,7 +93,7 @@ In Multi-App-Setups müssen Sie zusätzlich den Mount-Pfad jeder untergeordneten
 
 ## Weiterführende Dokumentation
 
-- Deployment-Überblick: [Produktions-Deployment](overview.md)
+- Deployment-Überblick: [Überblick über das Produktions-Deployment](overview.md)
 - Deployment-Anleitungen: [Deployment mit Docker](docker.md) und [Deployment mit PM2 (app-installer)](pm2.md)
 - `app.publicOrigin` anpassen und Konfigurationsprüfungen: [Anwendungskonfiguration](../configuration.md)
 - Maximale Upload-Größe anpassen: [Dateispeicher](../../foundation/file-storage.md)

@@ -213,4 +213,4 @@ Lihat kolom `PORTS` pada keluaran `docker compose ps` untuk mengetahui port loop
 
 - Pemeriksaan kesiapan klaster, pemilihan backend terdistribusi, dan verifikasi dua instans: [Ringkasan deployment klaster](overview.md)
 - Orkestrasi kontainer lintas node dan Helm Chart: [Deployment Kubernetes dan Helm](kubernetes.md)
-- Dasar satu instans dan penyiapan reverse proxy: [Deploy dengan PM2](../deployment/pm2.md), [Deploy dengan Docker](../deployment/docker.md), [Reverse proxy dan HTTPS](../deployment/reverse-proxy.md)
+- Dasar satu instans dan penyiapan reverse proxy: [Deploy dengan PM2 (app-installer)](../deployment/pm2.md), [Deploy dengan Docker](../deployment/docker.md), [Konfigurasi reverse proxy dan HTTPS](../deployment/reverse-proxy.md)

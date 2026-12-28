@@ -64,3 +64,4 @@ Les responsables commerciaux peuvent consulter les commandes de leur départemen
 
 - Gérer les comptes membres et les rôles : [Utilisateurs](users.md)
 - Configurer les périmètres de lignes par département : [Rôles et permissions](roles-and-permissions.md)
+- Routage dynamique des validations par responsable de département ou ligne hiérarchique : [Validations](approvals/overview.md)

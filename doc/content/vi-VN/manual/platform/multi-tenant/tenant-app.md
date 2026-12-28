@@ -83,3 +83,9 @@ Khi làm việc không dùng coding agent hoặc khi tích hợp vào pipeline C
    ```
 
 </details>
+
+## Bước tiếp theo
+
+- Tải lên gói phát hành, quản lý gói portal và phát hành nâng cấp phiên bản: [Phát hành & nâng cấp](releases.md)
+- Tìm hiểu cách multi-portal hoạt động bên trong một ứng dụng: [Multi-portal](../multi-portal.md)
+- Tài liệu lập trình viên về ranh giới và cách phát triển portal: [Phát triển › Khi nào nên viết portal](../../../develop/portal/start/when-to-write.md)

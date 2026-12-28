@@ -214,7 +214,7 @@ Pour modifier le port, le chemin de montage ou `APP_PUBLIC_ORIGIN`, éditez `app
 
 ## Documentation associée
 
-- Vue d'ensemble et comparaison des méthodes : [Déploiement en production](overview.md)
+- Vue d'ensemble et comparaison des méthodes : [Vue d'ensemble du déploiement en production](overview.md)
 - Domaine, HTTPS et proxy WebSocket : [Configurer le reverse proxy et HTTPS](reverse-proxy.md)
 - Couches de configuration, store dynamique et clés maîtresses : [Configuration de l'application](../configuration.md)
-- Mises à niveau du framework et passage à l'échelle : [Mise à niveau de version](../upgrade.md) et [Déploiement en cluster](../cluster/overview.md)
+- Mises à niveau du framework et passage à l'échelle : [Mise à niveau de version](../upgrade.md) et [Vue d'ensemble du déploiement en cluster](../cluster/overview.md)

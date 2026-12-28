@@ -213,4 +213,4 @@ Check the `PORTS` column of `docker compose ps` for each replica's assigned loop
 
 - Cluster readiness checks, distributed backend selection, and two-instance verification: [Cluster deployment overview](overview.md)
 - Multi-node container orchestration and Helm charts: [Kubernetes and Helm deployment](kubernetes.md)
-- Single-instance baselines and reverse proxy setup: [Deploy with PM2](../deployment/pm2.md), [Deploy with Docker](../deployment/docker.md), [Reverse proxy and HTTPS](../deployment/reverse-proxy.md)
+- Single-instance baselines and reverse proxy setup: [Deploy with PM2 (app-installer)](../deployment/pm2.md), [Deploy with Docker](../deployment/docker.md), [Configure reverse proxy and HTTPS](../deployment/reverse-proxy.md)

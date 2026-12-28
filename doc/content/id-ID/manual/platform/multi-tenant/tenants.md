@@ -51,3 +51,9 @@ Ketika pelanggan melaporkan kendala, tim dukungan tidak perlu meminta kata sandi
 - **Migrasi lintas node**: Saat menyeimbangkan kapasitas, memensiunkan server, atau memulihkan layanan dari node jarak jauh yang offline, klik **Migrate to another node** dari tampilan detail tenant yang di-hosting (lihat [Node deployment › Migrasi tenant antar-node](nodes.md#migrating-tenants-across-nodes)).
 - **Nonaktifkan tenant**: Jeda lisensi pelanggan dan hentikan instans yang di-hosting untuk membebaskan memori node tanpa menghapus data; tenant dapat diaktifkan kembali kapan saja.
 - **Hapus & Trash**: Hanya tenant yang dinonaktifkan yang dapat dihapus. Tenant yang dihapus dipindahkan ke **Trash** (sudut kanan atas daftar) terlebih dahulu dan masih dapat dipulihkan sebelum pembersihan permanen.
+
+## Langkah selanjutnya
+
+- Kelola kapasitas node, mode pemeliharaan, dan migrasi tenant antar node: [Node deployment](nodes.md)
+- Gulirkan versi baru secara bertahap atau kirim paket upgrade privat luring: [Rilis & upgrade](releases.md)
+- Delegasikan cakupan tenant dan penelusuran hanya-baca beraudit kepada tim dukungan: [Keamanan & izin](security-and-permissions.md)

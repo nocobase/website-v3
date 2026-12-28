@@ -74,7 +74,7 @@ Wenn Sie ohne Coding-Agent aktualisieren oder die zugrunde liegenden Befehle nac
 
 ## Weiterführende Dokumentation
 
-- Neue Releases bauen und deployen: [Produktions-Deployment](deployment/overview.md)
+- Neue Releases bauen und deployen: [Überblick über das Produktions-Deployment](deployment/overview.md)
 - Einzelne Plugins aktivieren oder aktualisieren: [Plugins](../foundation/plugins.md)
 - `config.yml` und Laufzeiteinstellungen prüfen: [Anwendungskonfiguration](configuration.md)
 - Vollständige Entwickler-Anleitung für Upgrades: [Entwickeln › Vorlagen-Upgrades und Kompatibilitätsprüfungen](../../develop/app/build.md#vorlagen-upgrades-und-kompatibilitätsprüfungen)

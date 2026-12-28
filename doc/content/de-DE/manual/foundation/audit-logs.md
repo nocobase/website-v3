@@ -46,5 +46,5 @@ Füge Audit-Protokollierung für Kunden und Aufträge hinzu: Protokolliere Kredi
 
 - Lese-, Export- und Konfigurationsrechte vergeben: [Rollen und Berechtigungen](roles-and-permissions.md)
 - Privater Datenträger für Audit-Exporte: [Dateispeicher](file-storage.md)
-- Cluster- und Queue-Einrichtung: [Konfiguration](../operations/configuration.md) · [Cluster-Deployment](../operations/cluster/overview.md)
+- Cluster- und Queue-Einrichtung: [Anwendungskonfiguration](../operations/configuration.md), [Überblick über Cluster-Deployments](../operations/cluster/overview.md)
 - Entwicklerreferenz: [Entwickeln › Audit-Protokolle](../../develop/app/server/audit-logs.md)

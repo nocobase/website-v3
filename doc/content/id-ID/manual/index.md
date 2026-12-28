@@ -30,7 +30,7 @@ Setiap aplikasi NocoBase dilengkapi modul enterprise berikut yang siap digunakan
 
 ## Langkah selanjutnya
 
-- [Membuat dan menjalankan aplikasi](start/create-and-start.md)
-- [Antarmuka aplikasi](start/app-interface.md)
-- [Pengembangan](../develop/index.md) (struktur proyek, API framework, dan pembuatan plugin)
-- [FAQ](../guides/faq/index.md)
+- Buat proyek dan jalankan secara lokal: [Membuat dan menjalankan aplikasi](start/create-and-start.md)
+- Bangun dan verifikasi fitur bisnis pertama Anda bersama Coding Agent: [Bangun fitur bisnis pertama Anda](start/first-feature.md)
+- Pelajari struktur proyek, API framework, dan pengembangan plugin: [Pengembangan › Ringkasan pengembang](../develop/index.md)
+- Koordinasikan kolaborasi tim dan beberapa Coding Agent dalam satu ruang kerja: [Apa itu Studio](../studio/index.md)

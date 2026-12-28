@@ -143,3 +143,9 @@ Das Standarddokument kann Freigabeergebnisse auf zwei Arten darstellen: **Result
 ![Druckvorschau des Standarddokuments mit Vorlagen und Inhalten links und der Vorschau rechts](https://static-docs.nocobase.com/v3/manual/foundation/approvals/print-dialog-20261225.webp)
 
 Wenn Sie den Freigabeverlauf in einer Tabellenkalkulation auswerten möchten, klicken Sie auf **More actions › Export approval record (CSV)**.
+
+## Weiterführende Dokumentation
+
+- Eigene Word-Druckvorlagen für Freigabebelege gestalten: [Vorlagendruck](../template-print.md)
+- Laufende Anträge als Administrator überwachen, abbrechen oder Aufgaben übergeben: [Freigabeverwaltung](manage.md)
+- Häufige Fragen für Antragsteller, Prüfer und Administratoren: [FAQ](faq.md)

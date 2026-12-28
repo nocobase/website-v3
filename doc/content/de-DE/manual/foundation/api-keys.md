@@ -72,6 +72,6 @@ Gib API-Schlüssel-Zugriff für Verkaufsaufträge frei: Erlaube das Auflisten vo
 ## Weiterführende Dokumentation
 
 - Effektive Schlüsselberechtigungen prüfen: [Rollen und Berechtigungen](roles-and-permissions.md)
-- API-Schlüssel in Headless-CI mit der CLI nutzen: [App-CLI](cli-and-mcp.md)
-- Umgebungsvariablen und Konfigurationssperren: [Konfiguration](../operations/configuration.md)
+- API-Schlüssel in Headless-CI mit der CLI nutzen: [CLI und MCP](cli-and-mcp.md)
+- Umgebungsvariablen und Konfigurationssperren: [Anwendungskonfiguration](../operations/configuration.md)
 - Entwicklerreferenz: [Entwickeln › API-Schlüssel und Dienstkonten](../../develop/app/server/authentication.md#api-schlüssel-und-dienstkonten)

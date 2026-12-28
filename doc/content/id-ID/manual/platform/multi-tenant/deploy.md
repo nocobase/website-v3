@@ -51,3 +51,9 @@ Kedua endpoint ini tidak memerlukan login dan mengembalikan `200` saat sehat ata
 3. Untuk node jarak jauh, masukkan ke mode pemeliharaan satu per satu, perbarui `nocobase-daemon`, lalu keluar dari mode pemeliharaan (lihat [Node deployment](nodes.md#maintain-remote-nodes)).
 
 > Meng-upgrade platform **tidak pernah** meng-upgrade aplikasi tenant pelanggan secara otomatis; jadwalkan upgrade tenant secara bertahap di [Rilis & upgrade](releases.md).
+
+## Langkah selanjutnya
+
+- Adaptasikan aplikasi Enterprise untuk pengiriman multi-tenant dan kemas rilisnya: [Mengembangkan aplikasi tenant](tenant-app.md)
+- Hubungkan dan kelola node deployment lokal maupun jarak jauh untuk instans tenant: [Node deployment](nodes.md)
+- Siapkan pencadangan terjadwal dan peringatan terkelompok berdasarkan akar masalah: [Cadangan & peringatan](backups-and-alerts.md)

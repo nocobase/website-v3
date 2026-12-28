@@ -84,3 +84,9 @@ Lorsque vous travaillez sans agent de code ou que vous configurez vos pipelines 
    ```
 
 </details>
+
+## Étapes suivantes
+
+- Téléverser les paquets de version, gérer les offres de portails et publier les mises à jour : [Releases et mises à niveau](releases.md)
+- Comprendre le fonctionnement des portails au sein d’une application : [Multi-portal](../multi-portal.md)
+- Référence développeur sur les frontières et le développement de portails : [Développer › Quand créer un portail](../../../develop/portal/start/when-to-write.md)

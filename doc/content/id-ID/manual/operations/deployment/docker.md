@@ -270,7 +270,7 @@ docker compose -p my-app up -d --force-recreate --wait --wait-timeout 180
 
 ## Dokumentasi terkait
 
-- Ringkasan dan perbandingan deployment: [Deployment produksi](overview.md)
+- Ringkasan dan perbandingan deployment: [Ringkasan deployment produksi](overview.md)
 - Domain, HTTPS, dan proxy WebSocket: [Konfigurasi reverse proxy dan HTTPS](reverse-proxy.md)
 - Lapisan konfigurasi, penyimpanan runtime, dan master key: [Konfigurasi aplikasi](../configuration.md)
-- Penskalaan multi-instans dan Kubernetes: [Deployment klaster](../cluster/overview.md)
+- Penskalaan multi-instans dan Kubernetes: [Ringkasan deployment klaster](../cluster/overview.md)

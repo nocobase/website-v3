@@ -112,5 +112,5 @@ minimumEdition: enterprise
 - 对比多门户、多应用与多租户：[平台概览](overview.md)
 - 同一应用内拆分多个业务入口：[多门户](multi-portal.md)
 - 面向多客户交付与套餐授权：[多租户](multi-tenant/overview.md)
-- 反向代理与 WebSocket 转发：[反向代理与 HTTPS](../operations/deployment/reverse-proxy.md)
-- 角色与密钥授权：[角色与权限](../foundation/roles-and-permissions.md) · [API 密钥](../foundation/api-keys.md)
+- 反向代理与 WebSocket 转发：[配置反向代理与 HTTPS](../operations/deployment/reverse-proxy.md)
+- 角色与密钥授权：[角色与权限](../foundation/roles-and-permissions.md)、[API 密钥](../foundation/api-keys.md)

@@ -74,7 +74,7 @@ npm login --registry=https://pkg-v3.nocobase.com/ --scope=@nocobase
 
 ## 相关文档
 
-- 打包并发布新版本到生产服务器：[生产部署](deployment/overview.md)
+- 打包并发布新版本到生产服务器：[生产部署概览](deployment/overview.md)
 - 单独启用或更新插件：[插件](../foundation/plugins.md)
 - 核对升级前后的配置项：[应用配置](configuration.md)
 - 面向开发者的完整升级步骤：[开发手册 › 模板升级与版本兼容检查](../../develop/app/build.md#模板升级与版本兼容检查)

@@ -51,3 +51,9 @@ Meldet ein Kunde ein Problem, muss der Support niemals nach dem Admin-Passwort d
 - **Knotenübergreifende Migration**: Um Kapazitäten auszugleichen, einen Server abzuschalten oder einen ausgefallenen Remote-Knoten aufzufangen, klicken Sie in den Details eines gehosteten Mandanten auf **Migrate to another node** (siehe [Deployment-Knoten › Mandanten zwischen Knoten migrieren](nodes.md#migrating-tenants-across-nodes)).
 - **Mandanten deaktivieren**: Pausiert die Lizenz eines Kunden und stoppt dessen gehostete Instanz, um Arbeitsspeicher auf dem Knoten freizugeben – alle Daten bleiben erhalten und eine Reaktivierung ist jederzeit möglich.
 - **Löschen & Papierkorb**: Nur deaktivierte Mandanten lassen sich löschen. Gelöschte Mandanten landen zunächst im **Trash** (oben rechts in der Liste) und können vor der endgültigen Bereinigung wiederhergestellt werden.
+
+## Nächste Schritte
+
+- Knotenkapazität, Wartungsfenster und Mandantenmigration verwalten: [Deployment-Knoten](nodes.md)
+- Neue Versionen stapelweise ausrollen oder Offline-Upgrade-Pakete ausliefern: [Releases & Upgrades](releases.md)
+- Mandantenbereiche und protokollierte schreibgeschützte Fehleranalyse an Teams delegieren: [Sicherheit & Berechtigungen](security-and-permissions.md)

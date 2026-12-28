@@ -52,4 +52,5 @@ metaDescription: 了解 NocoBase 默认模板的四个界面区域与扩展方�
 - 四个默认界面区域总览：[认识应用界面](../start/app-interface.md)
 - 在线修改品牌、默认主题与侧栏样式：[外观](appearance.md)
 - 配置页面访问与业务操作权限：[角色与权限](roles-and-permissions.md)
+- 浏览内置业务区块、表单与表格交互组件：[UI 组件库](ui-components.md)
 - 面向开发者的路由与菜单参考：[开发手册 › 页面与菜单](../../develop/app/client/pages-and-menus.md)

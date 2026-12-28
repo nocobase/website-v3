@@ -192,6 +192,6 @@ I want to switch the production database to PostgreSQL and lock audit.retentionD
 
 - Manage branding, appearance, and default language in the UI: [Appearance](../foundation/appearance.md)
 - Configure object storage and run UI connectivity checks: [File storage](../foundation/file-storage.md)
-- Production rollout and shared cluster backends: [Production deployment](deployment/overview.md), [Cluster deployment](cluster/overview.md)
-- Full 29 built-in sections, environment variables, and error code dictionary: [Configuration reference](../../develop/reference/configuration.md), [CLI reference](../../develop/reference/cli.md)
-- Deep dive into the 5-layer loading model and custom configuration development: [Configuration loading](../../develop/framework/configuration-loading.md), [Server configuration](../../develop/app/server/configuration.md)
+- Production rollout and shared cluster backends: [Production deployment overview](deployment/overview.md), [Cluster deployment overview](cluster/overview.md)
+- Full 29 built-in sections, environment variables, and error code dictionary: [Develop › Configuration reference](../../develop/reference/configuration.md), [CLI reference](../../develop/reference/cli.md)
+- Deep dive into the 5-layer loading model and custom configuration development: [Develop › Configuration loading](../../develop/framework/configuration-loading.md), [Configuration](../../develop/app/server/configuration.md)

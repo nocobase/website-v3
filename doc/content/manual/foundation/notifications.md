@@ -52,7 +52,7 @@ Add two notifications for purchase approvals:
 Prevent duplicate alerts on repeated events, and allow admins to customize template copy per language in System settings.
 ```
 
-## Related docs
+## Related documentation
 
 - Personal and team mailboxes: [Mail](mail.md)
 - Assign notification permissions: [Roles & permissions](roles-and-permissions.md)

@@ -69,4 +69,4 @@ Thêm mục "Email khách hàng" vào trang chi tiết Khách hàng và Đơn h�
 
 - Lời mời hệ thống, đặt lại mật khẩu và cảnh báo sự kiện: [Thông báo](notifications.md)
 - Gán phân quyền hộp thư cá nhân, nhóm và quản trị: [Vai trò và phân quyền](roles-and-permissions.md)
-- Hàng đợi đa thực thể và cấu hình khóa cứng: [Cấu hình ứng dụng](../operations/configuration.md) · [Triển khai cụm](../operations/cluster/overview.md)
+- Hàng đợi đa thực thể và cấu hình khóa cứng: [Cấu hình ứng dụng](../operations/configuration.md), [Tổng quan triển khai cụm](../operations/cluster/overview.md)

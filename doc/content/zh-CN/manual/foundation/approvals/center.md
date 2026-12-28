@@ -142,3 +142,9 @@ description: 在审批中心发起审批、跟进进度、撤回或撤销申请�
 ![标准单据的打印预览：左侧选择模板和打印内容，右侧是预览](https://static-docs.nocobase.com/v3/manual/foundation/approvals/print-dialog-20261225-zh.webp)
 
 需要用表格处理审批过程时，点击 **更多操作 › 导出审批记录（CSV）**。
+
+## 相关文档
+
+- 为审批单据设计自定义 Word 打印模板：[模板打印](../template-print.md)
+- 管理员处理异常审批单、终止流程与待办交接：[审批管理](manage.md)
+- 申请人、处理人与管理员常见问题排查：[常见问题](faq.md)

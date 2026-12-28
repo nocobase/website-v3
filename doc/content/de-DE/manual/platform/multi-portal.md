@@ -84,6 +84,6 @@ Aktiviere Multi-portal in dieser Enterprise-Anwendung und füge ein Portal „In
 ## Weiterführende Dokumentation
 
 - Multi-Portal, Multi-App und Multi-Tenant vergleichen: [Plattform-Überblick](overview.md)
-- Unabhängige Apps oder Kundeninstanzen trennen: [Multi-App](multi-app.md) · [Multi-Tenant](multi-tenant/overview.md)
-- Rollenfreigaben und API-Schlüssel einrichten: [Rollen & Berechtigungen](../foundation/roles-and-permissions.md) · [API-Schlüssel](../foundation/api-keys.md)
-- Entwicklerreferenz für Portale: [Wann ein Portal sinnvoll ist](../../develop/portal/start/when-to-write.md)
+- Unabhängige Apps oder Kundeninstanzen trennen: [Multi-App](multi-app.md), [Multi-Tenant](multi-tenant/overview.md)
+- Rollenfreigaben und API-Schlüssel einrichten: [Rollen & Berechtigungen](../foundation/roles-and-permissions.md), [API-Schlüssel](../foundation/api-keys.md)
+- Entwicklerreferenz für Portale: [Entwickeln › Wann ein Portal sinnvoll ist](../../develop/portal/start/when-to-write.md)

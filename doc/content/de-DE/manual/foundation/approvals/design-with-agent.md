@@ -132,3 +132,9 @@ Die folgenden Beispiele beziehen sich auf eine Freigabe zur Gerätebeschaffung. 
 | Feldberechtigungen festlegen | Finanzen darf beim Freigeben den Gesamtbetrag ändern und Anhänge ergänzen. Abteilungsleitung und Geschäftsführung haben nur Leserecht. Die Begründung soll für das Einkaufsteam in der Kopie nicht sichtbar sein. | Setzt verdeckte, schreibgeschützte und bearbeitbare Rechte pro Schritt. Alle Personen desselben Schritts sehen dieselben Felder; bei abweichenden Sichten schlägt der Agent getrennte Schritte vor. |
 | Geschäftsdaten nach Freigabe aktualisieren (Pro) | Wenn eine Beschaffung freigegeben wird, ziehe den Betrag vom Budget der anfordernden Abteilung ab. Bei Ablehnung oder Stornierung bleibt das Budget unverändert. | Erzeugt einen Geschäftsdaten-Hook zum Budgetabzug bei Freigabe oder listet fehlende Entwickler-Voraussetzungen auf, falls die Budgettabelle noch nicht existiert. Siehe [Hooks und Benachrichtigungsereignisse](../../../core/using-plugins/approvals/hooks.md). |
 | Prüfen, warum eine Version nicht nutzbar ist | Warum kann diese Version der Gerätebeschaffungs-Freigabe noch nicht verwendet werden? Liste auf, was fehlt und wo die jeweiligen Angaben ergänzt werden müssen. | Der Online-Agent prüft die Version in der aktuellen Umgebung; der lokale Agent prüft die Repository-Dateien. Zu fehlenden Bearbeitern siehe [Bearbeiter in verschiedenen Umgebungen](versions.md#handlers-in-several-environments). |
+
+## Weiterführende Dokumentation
+
+- Felder, Knotenberechtigungen und Benachrichtigungen visuell feinabstimmen: [Ablauf-Designer](designer.md)
+- Versionen, Git-Auslieferung und umgebungsspezifische Bearbeiter verwalten: [Versionen und Releases](versions.md)
+- Freigabeberechtigungen, Aufgabenübergabe und Standardbenachrichtigungen verwalten: [Freigabeverwaltung](manage.md)

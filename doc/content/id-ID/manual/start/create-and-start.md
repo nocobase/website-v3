@@ -80,7 +80,7 @@ Buka URL yang tercetak di peramban Anda (bawaannya `http://127.0.0.1:13000/main/
 
 **Selesai jika**: Anda berhasil masuk dan melihat halaman beranda beserta bilah navigasi kiri.
 
-## Langkah berikutnya
+## Langkah selanjutnya
 
 - Kenali empat area antarmuka aplikasi: [Antarmuka aplikasi](app-interface.md)
 - Bangun fitur bisnis pertama Anda bersama agen coding: [Bangun fitur bisnis pertama Anda](first-feature.md)

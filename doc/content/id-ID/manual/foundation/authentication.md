@@ -48,4 +48,5 @@ Tambahkan login SSO Feishu ke aplikasi ini. Hanya izinkan anggota yang sudah diu
 - Mengelola akun, undangan, dan pencabutan sesi oleh admin: [Pengguna](users.md)
 - Mengonfigurasi pengiriman email untuk undangan dan reset kata sandi: [Notifikasi](notifications.md)
 - Menerbitkan kredensial dengan cakupan terbatas untuk skrip dan integrasi: [API key](api-keys.md)
+- Atur akses halaman, aksi bisnis, dan cakupan data tingkat baris setelah masuk: [Peran dan izin](roles-and-permissions.md)
 - Referensi pengembang: [Pengembangan › Autentikasi](../../develop/app/server/authentication.md)

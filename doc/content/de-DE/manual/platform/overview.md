@@ -40,3 +40,9 @@ NocoBase realisiert Mandantenfähigkeit nach dem Modell **ein Mandant, eine App*
 
 - **Multi-App + Multi-Portal**: Die Hauptanwendung hostet mehrere unabhängige Unteranwendungen, und jede Unteranwendung nutzt intern Multi-Portal zur Trennung abteilungsbezogener Arbeitsbereiche.
 - **Multi-Tenant + Multi-Portal**: Entwickeln Sie ein Mandantenprodukt, dessen Funktionsmodule als Portale geschnürt sind; wählen Sie bei der Bereitstellung das gebuchte Paket des Kunden und schalten Sie Zusatzmodule später live frei, ohne Code neu zu deployen.
+
+## Nächste Schritte
+
+- Mehrere Geschäftsbereiche und eigenes Branding innerhalb einer Anwendung trennen: [Multi-Portal](multi-portal.md)
+- Unabhängige Anwendungen unter einem gemeinsamen Konto und SSO-Einstieg betreiben: [Multi-App](multi-app.md)
+- Dedizierte Instanzen pro Kunde mit Paketlizenzierung und zentralem Betrieb bereitstellen: [Multi-Tenant](multi-tenant/overview.md)

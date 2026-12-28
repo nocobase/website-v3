@@ -103,3 +103,10 @@ Community and Pro both use the application's default notifications, which you ch
 - **What a change affects**: requests in progress also use the new text. **Restore built-in text** brings back the original.
 
 Pro can [set notifications separately for a flow or node](designer.md#notification-overrides).
+
+## Related documentation
+
+- Override notification templates and channels per flow or node: [Flow designer](designer.md)
+- Configure email, in-app, web push, and enterprise IM notification channels: [Notifications](../notifications.md)
+- Assign approval administration and designer permissions to roles: [Roles and permissions](../roles-and-permissions.md)
+- Troubleshoot missing menus, handoff behavior, and version activation: [FAQ](faq.md)

@@ -132,3 +132,9 @@ Các ví dụ dưới đây xoay quanh quy trình duyệt mua sắm thiết bị
 | Thiết lập quyền trên trường | Cho phép tài chính sửa tổng tiền và thêm tệp đính kèm khi duyệt. Trưởng phòng và tổng giám đốc chỉ được xem. Không hiển thị lý do cho bộ phận mua hàng khi gửi bản sao. | Thiết lập ẩn, chỉ xem và cho phép sửa theo từng bước. Mọi người trong cùng một bước có góc nhìn giống hệt nhau; agent sẽ đề xuất tách bước nếu cần hiển thị khác nhau. |
 | Cập nhật dữ liệu nghiệp vụ sau khi duyệt (Pro) | Khi đơn mua sắm được phê duyệt, trừ số tiền đó khỏi ngân sách của phòng đề xuất. Giữ nguyên ngân sách nếu đơn bị từ chối hoặc hủy. | Tạo hook dữ liệu nghiệp vụ để trừ ngân sách khi được duyệt, hoặc liệt kê yêu cầu lập trình cần chuẩn bị nếu chưa có bảng ngân sách. Xem [Hook và sự kiện thông báo](../../../core/using-plugins/approvals/hooks.md). |
 | Chẩn đoán lý do chưa dùng được phiên bản | Vì sao phiên bản này của quy trình mua sắm thiết bị chưa dùng được? Liệt kê các mục còn thiếu và nơi cần điền từng mục. | Agent trực tuyến kiểm tra phiên bản trên môi trường hiện tại; agent cục bộ kiểm tra tệp trong kho mã nguồn. Nếu thiếu người xử lý, xem [Người xử lý trên nhiều môi trường](versions.md#handlers-in-several-environments). |
+
+## Tài liệu liên quan
+
+- Tinh chỉnh trường dữ liệu, phân quyền nút và thông báo trên giao diện trực quan: [Trình thiết kế luồng](designer.md)
+- Quản lý phiên bản, bàn giao qua Git và người xử lý theo từng môi trường: [Phiên bản và phát hành](versions.md)
+- Cấu hình phân quyền phê duyệt, bàn giao việc chờ duyệt và thông báo mặc định: [Quản lý phê duyệt](manage.md)

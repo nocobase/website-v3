@@ -56,6 +56,5 @@ Open **System settings › Notifications › Notification templates** to verify 
 
 ## Next steps
 
-- Learn how to iterate with HTML prototypes, concrete feedback, and cross-model reviews: [Continuous development and collaboration](../agent/workflow.md)
-- See how to verify built-in reuse and customize standard pages locally: [Reusing and customizing built-in capabilities](../agent/built-in-capabilities.md)
-- Keep reusable templates on hand: [Common prompts](../agent/prompts.md)
+- Get answers, inspect current app state, and troubleshoot directly with the Agent: [Ask your Coding Agent first](../agent/ask-coding-agent.md)
+- Iterate across multiple rounds with HTML prototypes and cross-model reviews: [Continuous development and collaboration](../agent/workflow.md)

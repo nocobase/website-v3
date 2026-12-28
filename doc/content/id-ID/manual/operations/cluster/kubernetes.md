@@ -329,4 +329,4 @@ Jika Anda ingin menggunakan ulang deployment ini di staging, praproduksi, dan pr
 - Pemeriksaan kesiapan klaster, pemilihan backend terdistribusi, dan verifikasi dua instans: [Ringkasan deployment klaster](overview.md)
 - Hosting multi-instans di server Linux konvensional: [Klaster PM2 dan Docker Compose](pm2-and-docker.md)
 - Lapisan konfigurasi, variabel lingkungan, dan kunci utama: [Konfigurasi aplikasi](../configuration.md)
-- Header reverse proxy, HTTPS, dan WebSocket: [Reverse proxy dan HTTPS](../deployment/reverse-proxy.md)
+- Header reverse proxy, HTTPS, dan WebSocket: [Konfigurasi reverse proxy dan HTTPS](../deployment/reverse-proxy.md)

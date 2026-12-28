@@ -107,5 +107,4 @@ Füge unten rechts im Vertriebs-Arbeitsbereich einen einklappbaren Assistenten-A
 - Geschäfts-SOPs und Skill-Geltungsbereiche verwalten: [Skills](skills.md)
 - Teamdokumente berechtigungskonform durchsuchen und zitieren lassen: [Wissensdatenbank](knowledge.md)
 - Teamweiten Token-Verbrauch und dynamische Kostenschätzungen verfolgen: [Nutzung und Preise](usage.md)
-- Frontend-Komponenten und Interaktions-Layouts anpassen: [UI-Komponentenbibliothek](ui-components.md)
 - Anwendungs-APIs für externe KI-Clients freigeben: [CLI und MCP](cli-and-mcp.md)

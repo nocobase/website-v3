@@ -214,7 +214,7 @@ pm2 stop nocobase-my-app
 
 ## Tài liệu liên quan
 
-- Tổng quan và so sánh phương thức triển khai: [Triển khai production](overview.md)
+- Tổng quan và so sánh phương thức triển khai: [Tổng quan triển khai production](overview.md)
 - Tên miền, HTTPS và proxy WebSocket: [Cấu hình reverse proxy và HTTPS](reverse-proxy.md)
 - Các lớp cấu hình, kho lưu trữ runtime và khóa chính: [Cấu hình ứng dụng](../configuration.md)
-- Nâng cấp framework và mở rộng quy mô: [Nâng cấp và bảo trì](../upgrade.md) và [Triển khai cụm](../cluster/overview.md)
+- Nâng cấp framework và mở rộng quy mô: [Nâng cấp phiên bản](../upgrade.md) và [Tổng quan triển khai cụm](../cluster/overview.md)

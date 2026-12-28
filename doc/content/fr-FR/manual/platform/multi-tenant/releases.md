@@ -45,3 +45,9 @@ Publier une version ne déclenche **jamais** de mise à niveau automatique chez 
 ## Mises à niveau en déploiement privé
 
 La plateforme ne met pas à niveau les déploiements privés à distance. Téléchargez le paquet de mise à niveau correspondant depuis l'onglet **Private** ou l'onglet **Delivery & versions** du locataire, transmettez-le au client pour qu'il l'applique après sauvegarde, puis cliquez sur **Record delivery** sur la plateforme une fois l'opération terminée.
+
+## Étapes suivantes
+
+- Provisionner les tenants clients, ajuster les licences en ligne et gérer leur cycle de vie : [Gestion des locataires](tenants.md)
+- Revoir les règles d’empaquetage et la discipline de migration de l’application tenant : [Développer des applications locataires](tenant-app.md)
+- Configurer les sauvegardes avant mise à niveau et les alertes en cas d’échec : [Sauvegardes et alertes](backups-and-alerts.md)

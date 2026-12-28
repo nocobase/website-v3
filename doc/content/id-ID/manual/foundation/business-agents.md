@@ -107,5 +107,4 @@ Tambahkan avatar persona yang bisa diciutkan ("Sales Copilot") mengambang di kan
 - Mengelola SOP bisnis dan cakupan lampiran skill: [Skill](skills.md)
 - Memungkinkan agen mencari dan mengutip dokumen tim sesuai izin: [Basis pengetahuan](knowledge.md)
 - Melacak konsumsi token seluruh tim dan estimasi biaya dinamis: [Penggunaan dan harga](usage.md)
-- Menyesuaikan komponen frontend dan tata letak interaksi: [Pustaka komponen UI](ui-components.md)
 - Mengekspos API aplikasi ke klien AI eksternal: [CLI dan MCP](cli-and-mcp.md)

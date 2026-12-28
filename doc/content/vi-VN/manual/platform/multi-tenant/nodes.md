@@ -60,3 +60,9 @@ Dừng hoặc nâng cấp node daemon sẽ làm khởi động lại các khách
 | Host ứng dụng không khỏe hoặc kẹt ở trạng thái khởi động | Kiểm tra trạng thái daemon và nhật ký trên máy chủ node; thường do xung đột cổng |
 | Node báo **Disconnected** sau khi khởi động lại máy | Chưa cấu hình tự khởi chạy; hãy quản lý node daemon bằng `systemd` hoặc dịch vụ init khác |
 | Node báo **Unavailable** hoặc không truy cập được lối vào | Chạy curl `<node-address>/__live` từ máy chủ nền tảng (kỳ vọng `{"status":"ok"}`), kiểm tra tường lửa/proxy rồi nhấn **Re-check** |
+
+## Tài liệu liên quan
+
+- Giám sát trạng thái node, ngưỡng tài nguyên và tự động tắt cảnh báo khi bảo trì: [Sao lưu & cảnh báo](backups-and-alerts.md)
+- Khởi tạo, di chuyển và quản lý các phiên bản khách thuê trên những node này: [Quản lý tenant](tenants.md)
+- Quy trình nâng cấp nền tảng và các endpoint kiểm tra sức khỏe từ bên ngoài: [Triển khai & thiết lập ban đầu](deploy.md)

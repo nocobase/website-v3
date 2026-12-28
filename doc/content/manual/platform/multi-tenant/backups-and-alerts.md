@@ -48,3 +48,9 @@ The platform inspects nodes, instances, resources, license sync, and backups eve
 
 - **Recipients, escalation, and silences**: Click **Edit** on the right to choose notification recipients (in-app + email), customize thresholds, and enable **escalation** (re-notifying an escalation owner when a critical alert goes unhandled past 30 minutes). Alongside automatic maintenance silences, create `1 / 4 / 24`-hour manual silences scoped to the platform, a node, or a single tenant. Customize alert wording under **System settings › Notifications**.
 - **When alert inspection stops**: If the alert checker stops for over 5 minutes, a red warning banner appears on Overview and Operations monitor for admins; inspect platform logs and pair with external `/main/api/platformHealth` monitoring (see [Deployment & initial setup](deploy.md#two-health-endpoints-do-not-mix-them)).
+
+## Related documentation
+
+- Assign SRE and operator roles for backups, restores, and alert management: [Security & permissions](security-and-permissions.md)
+- Configure external probes (`/main/api/platformHealth`) and platform upgrades: [Deployment & initial setup](deploy.md)
+- Use node maintenance mode to silence alerts during host updates: [Deployment nodes](nodes.md)

@@ -36,7 +36,7 @@ Buka **Personal settings** (`/main/me`) dari menu akun di kanan atas untuk menge
 
 ![Tampilan Personal settings](https://static-docs.nocobase.com/v3/manual/start/personal-settings-v2.webp)
 
-## Langkah berikutnya
+## Langkah selanjutnya
 
 - Bangun modul bisnis nyata pertama Anda dengan agen coding: [Bangun fitur bisnis pertama Anda](first-feature.md)
 - Atur grup navigasi dan titik masuk menu: [Halaman dan menu](../foundation/pages-and-menus.md)

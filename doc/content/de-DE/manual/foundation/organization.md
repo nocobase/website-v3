@@ -64,3 +64,4 @@ Vertriebsleiter sollen Aufträge ihrer Abteilung und Unterabteilungen sehen kön
 
 - Mitgliederkonten und Rollen verwalten: [Benutzer](users.md)
 - Abteilungsbasierte Zeilenberechtigungen einrichten: [Rollen und Berechtigungen](roles-and-permissions.md)
+- Freigabeschritte dynamisch über Abteilungsleitung oder Berichtslinien zuweisen: [Freigaben](approvals/overview.md)

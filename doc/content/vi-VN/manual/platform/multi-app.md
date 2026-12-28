@@ -112,5 +112,5 @@ Hãy build và tải ứng dụng con "Warehouse Ops" lên nền tảng Main, c�
 - So sánh Multi-portal, Multi-app và Multi-tenant: [Tổng quan nền tảng](overview.md)
 - Chia nhiều không gian làm việc trong cùng một ứng dụng: [Multi-portal](multi-portal.md)
 - Triển khai SaaS theo mô hình mỗi khách hàng một thực thể riêng: [Đa khách thuê (Multi-tenant)](multi-tenant/overview.md)
-- Cấu hình đường dẫn proxy và chuyển tiếp WebSocket: [Reverse proxy & HTTPS](../operations/deployment/reverse-proxy.md)
-- Kiểm soát truy cập theo vai trò và API key: [Vai trò & phân quyền](../foundation/roles-and-permissions.md) · [API key](../foundation/api-keys.md)
+- Cấu hình đường dẫn proxy và chuyển tiếp WebSocket: [Cấu hình reverse proxy và HTTPS](../operations/deployment/reverse-proxy.md)
+- Kiểm soát truy cập theo vai trò và API key: [Vai trò & phân quyền](../foundation/roles-and-permissions.md), [API key](../foundation/api-keys.md)

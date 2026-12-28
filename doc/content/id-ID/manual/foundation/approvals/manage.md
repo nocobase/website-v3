@@ -106,3 +106,10 @@ Baik Community maupun Pro menggunakan notifikasi bawaan aplikasi yang dapat diub
 - **Dampak perubahan**: permohonan yang sedang berjalan juga langsung menggunakan teks baru. Klik **Restore built-in text** untuk mengembalikan teks aslinya.
 
 Edisi Pro dapat [mengatur notifikasi secara terpisah per alur atau node](designer.md#notification-overrides).
+
+## Dokumentasi terkait
+
+- Timpa templat dan kanal notifikasi per alur atau per node di desainer: [Desainer alur](designer.md)
+- Konfigurasikan kanal notifikasi email, dalam aplikasi, web push, dan IM perusahaan: [Notifikasi](../notifications.md)
+- Tetapkan izin administrasi persetujuan dan desainer ke peran: [Peran dan izin](../roles-and-permissions.md)
+- Atasi kendala menu tidak muncul, cakupan serah terima, dan aktivasi versi: [FAQ](faq.md)

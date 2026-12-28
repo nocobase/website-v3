@@ -171,4 +171,9 @@ Setelah semuanya lulus, klik **Use this version**.
 | Kanal dan teks notifikasi | Memperbarui data bisnis |
 | Pratinjau, simulasi, dan pengujian | Halaman kustom dan tindakan kustom |
 
-Untuk cara memberikan instruksi, lihat [Merancang dengan Agen](design-with-agent.md).
+## Dokumentasi terkait
+
+- Buat atau ubah alur persetujuan secara besar-besaran dengan Agen: [Merancang dengan Agen](design-with-agent.md)
+- Beralih versi aktif, rollback, dan kirim alur antar lingkungan: [Versi dan rilis](versions.md)
+- Kelola peran persetujuan, pengajuan berjalan, dan notifikasi bawaan: [Manajemen persetujuan](manage.md)
+- Lihat cara pemohon dan peninjau mengajukan, memproses, dan mencetak permohonan: [Pusat persetujuan](center.md)

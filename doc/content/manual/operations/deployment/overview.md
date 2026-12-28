@@ -52,4 +52,4 @@ When upgrading the NocoBase framework or official plugin dependencies, finish th
 - Linux Node.js process deployment: [Deploy with PM2 (app-installer)](pm2.md)
 - Domain, HTTPS, and WebSocket proxy setup: [Configure reverse proxy and HTTPS](reverse-proxy.md)
 - Configuration layers, runtime store, and master keys: [Application configuration](../configuration.md)
-- Framework upgrades and scaling out: [Upgrade and maintenance](../upgrade.md) and [Cluster deployment](../cluster/overview.md)
+- Framework upgrades and scaling out: [Upgrading versions](../upgrade.md) and [Cluster deployment overview](../cluster/overview.md)

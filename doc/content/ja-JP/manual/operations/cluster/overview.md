@@ -138,5 +138,5 @@ database:
 - Linux サーバーでのマルチプロセス / マルチコンテナ運用：[PM2 クラスターと Docker Compose 複数インスタンス](pm2-and-docker.md)
 - コンテナ基盤での展開、ローリング更新、Helm 化：[Kubernetes と Helm デプロイ](kubernetes.md)
 - `config.yml` の階層構造、動的設定ストア、鍵ローテーション：[アプリ設定](../configuration.md)
-- 単機デプロイの基礎と HTTPS リバースプロキシ：[本番デプロイ](../deployment/overview.md)、[リバースプロキシと HTTPS](../deployment/reverse-proxy.md)
+- 単機デプロイの基礎と HTTPS リバースプロキシ：[本番デプロイ概要](../deployment/overview.md)、[リバースプロキシと HTTPS の設定](../deployment/reverse-proxy.md)
 - ソースコードレベルのマルチインスタンスと分散プラグイン参照：[開発マニュアル › プラグインのアセンブリ仕組み](../../../develop/framework/plugin-assembly.md)、[設定リファレンス](../../../develop/reference/configuration.md)

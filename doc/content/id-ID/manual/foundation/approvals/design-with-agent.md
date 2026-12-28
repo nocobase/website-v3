@@ -132,3 +132,9 @@ Contoh di bawah menggunakan persetujuan pembelian peralatan. Saat menggunakan Ag
 | Mengatur izin field | Izinkan keuangan mengubah total nominal dan menambah lampiran saat menyetujui. Manajer departemen dan general manager hanya dapat melihat. Jangan tampilkan alasan kepada tim pengadaan saat menerima tembusan. | Mengatur izin tersembunyi, hanya-baca, dan dapat diedit per langkah. Semua orang di langkah yang sama memiliki visibilitas yang identik; Agen akan menyarankan pemisahan langkah jika tampilan harus berbeda. |
 | Memperbarui data bisnis setelah disetujui (Pro) | Saat pembelian disetujui, potong nilainya dari anggaran departemen pemohon. Biarkan anggaran tidak berubah jika ditolak atau dibatalkan. | Menghasilkan hook data bisnis untuk memotong anggaran saat disetujui, atau mencantumkan prasyarat developer jika tabel anggaran belum tersedia. Lihat [Hook dan event notifikasi](../../../core/using-plugins/approvals/hooks.md). |
 | Mendiagnosis alasan versi belum bisa digunakan | Mengapa versi persetujuan pembelian peralatan ini belum bisa digunakan? Sebutkan apa yang kurang dan di mana masing-masing perlu diisi. | Agen online memeriksa versi di lingkungan saat ini; Agen lokal memeriksa file di repositori. Untuk penangan yang belum terisi, lihat [Penangan di beberapa lingkungan](versions.md#handlers-in-several-environments). |
+
+## Dokumentasi terkait
+
+- Sesuaikan field, izin node, dan pengaturan notifikasi secara visual: [Desainer alur](designer.md)
+- Kelola versi, pengiriman Git, dan penangan di tiap lingkungan: [Versi dan rilis](versions.md)
+- Atur izin persetujuan, serah terima tugas, dan notifikasi bawaan: [Manajemen persetujuan](manage.md)

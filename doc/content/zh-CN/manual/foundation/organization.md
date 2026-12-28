@@ -64,3 +64,4 @@ metaDescription: 在「系统设置 › 部门管理」中维护部门树、成�
 
 - 管理成员账号与角色分配：[用户](users.md)
 - 配置按部门的行级数据范围：[角色与权限](roles-and-permissions.md)
+- 在审批流程中按部门负责人与汇报线动态选人：[审批](approvals/overview.md)

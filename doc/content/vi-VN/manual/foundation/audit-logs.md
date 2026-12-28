@@ -46,5 +46,5 @@ Bổ sung ghi nhật ký kiểm toán cho bảng Khách hàng và Đơn hàng: g
 
 - Cấp quyền xem, xuất và cấu hình nhật ký: [Vai trò và phân quyền](roles-and-permissions.md)
 - Ổ đĩa riêng tư cho tệp xuất nhật ký: [Lưu trữ tệp](file-storage.md)
-- Thiết lập cụm và hàng đợi: [Cấu hình ứng dụng](../operations/configuration.md) · [Triển khai cụm](../operations/cluster/overview.md)
+- Thiết lập cụm và hàng đợi: [Cấu hình ứng dụng](../operations/configuration.md), [Tổng quan triển khai cụm](../operations/cluster/overview.md)
 - Tài liệu dành cho nhà phát triển: [Phát triển › Nhật ký kiểm toán](../../develop/app/server/audit-logs.md)

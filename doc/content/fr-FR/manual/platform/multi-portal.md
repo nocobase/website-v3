@@ -84,6 +84,6 @@ Active Multi-portal dans cette application Enterprise et ajoute un portail « In
 ## Documentation associée
 
 - Comparer Multi-portal, Multi-app et Multi-tenant : [Vue d'ensemble de la plateforme](overview.md)
-- Séparer des applications indépendantes ou des instances clients : [Multi-app](multi-app.md) · [Multi-tenant](multi-tenant/overview.md)
-- Configurer les attributions de rôles et les clés API : [Rôles et permissions](../foundation/roles-and-permissions.md) · [Clés API](../foundation/api-keys.md)
-- Référence de développement des portails : [Quand créer un portail](../../develop/portal/start/when-to-write.md)
+- Séparer des applications indépendantes ou des instances clients : [Multi-app](multi-app.md), [Multi-tenant](multi-tenant/overview.md)
+- Configurer les attributions de rôles et les clés API : [Rôles et permissions](../foundation/roles-and-permissions.md), [Clés API](../foundation/api-keys.md)
+- Référence de développement des portails : [Développer › Quand créer un portail](../../develop/portal/start/when-to-write.md)

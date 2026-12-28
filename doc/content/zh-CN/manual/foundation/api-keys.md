@@ -72,6 +72,6 @@ curl -H "x-api-key: <your-api-key>" https://your-app.example.com/api/swagger
 ## 相关文档
 
 - 核对密钥生效权限与数据范围：[角色与权限](roles-and-permissions.md)
-- 在终端与 CI 中配合密钥调用：[应用 CLI](cli-and-mcp.md)
+- 在终端与 CI 中配合密钥调用：[CLI 与 MCP](cli-and-mcp.md)
 - 密钥规则的环境变量与锁定：[应用配置](../operations/configuration.md)
 - 面向开发者的密钥接入参考：[开发手册 › API 密钥与服务账号](../../develop/app/server/authentication.md#api-密钥与服务账号)

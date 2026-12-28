@@ -65,8 +65,8 @@ Administrators configure providers, global sync parameters, and site-wide accoun
 Add a "Customer emails" section to Customer and Order detail pages showing the current member's synced threads matching the customer's company domain, with a button to compose using a template prefilled with order and customer fields. Keep other colleagues' mailboxes private.
 ```
 
-## Related docs
+## Related documentation
 
 - System invitations, password resets, and event alerts: [Notifications](notifications.md)
 - Assign personal, team, and admin mail permissions: [Roles & permissions](roles-and-permissions.md)
-- Multi-instance queues and locked config: [Configuration](../operations/configuration.md) · [Cluster deployment](../operations/cluster/overview.md)
+- Multi-instance queues and locked config: [Configuration](../operations/configuration.md), [Cluster deployment overview](../operations/cluster/overview.md)

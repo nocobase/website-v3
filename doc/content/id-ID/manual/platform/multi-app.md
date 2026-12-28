@@ -112,5 +112,5 @@ Build dan unggah aplikasi anak "Warehouse Ops" kami ke platform utama, perbarui 
 - Bandingkan Multi-portal, Multi-app, dan Multi-tenant: [Ringkasan platform](overview.md)
 - Pisahkan ruang kerja dalam satu aplikasi: [Multi-portal](multi-portal.md)
 - Pengiriman SaaS berbasis instance khusus: [Multi-tenant](multi-tenant/overview.md)
-- Jalur proxy dan penerusan WebSocket: [Reverse proxy & HTTPS](../operations/deployment/reverse-proxy.md)
-- Kontrol akses peran dan API key: [Peran & izin](../foundation/roles-and-permissions.md) · [API key](../foundation/api-keys.md)
+- Jalur proxy dan penerusan WebSocket: [Konfigurasi reverse proxy dan HTTPS](../operations/deployment/reverse-proxy.md)
+- Kontrol akses peran dan API key: [Peran & izin](../foundation/roles-and-permissions.md), [API key](../foundation/api-keys.md)

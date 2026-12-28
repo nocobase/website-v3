@@ -53,6 +53,7 @@ Buka **System settings › Database** (`/main/settings/database-explorer`), pili
 
 ## Dokumentasi terkait
 
-- Menetapkan izin penjelajah basis data: [Peran dan izin](roles-and-permissions.md) · [API key](api-keys.md)
+- Tetapkan izin akses halaman dan tampilan penjelajah basis data: [Peran dan izin](roles-and-permissions.md)
+- Kelola lapisan konfigurasi koneksi `config.yml` dan variabel lingkungan basis data: [Konfigurasi aplikasi](../operations/configuration.md)
 - Konfigurasi multi-basis data: [Pengembangan › Koneksi dan dialek basis data](../../develop/app/database/connections-and-dialects.md), [Menghubungkan basis data eksternal](../../develop/app/database/external-databases.md)
 - Migrasi berversi dan seed: [Pengembangan › Migrasi basis data](../../develop/app/database/migrations.md)

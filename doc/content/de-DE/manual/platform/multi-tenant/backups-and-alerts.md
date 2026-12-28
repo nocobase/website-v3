@@ -49,3 +49,9 @@ Die Plattform prüft jede Minute Knoten, Instanzen, Ressourcen, Lizenzsynchronis
 
 - **Empfänger, Eskalation und Stummschaltungen**: Klicken Sie rechts auf **Edit**, um Benachrichtigungsempfänger (In-App + E-Mail) festzulegen, Schwellenwerte anzupassen und **Eskalation** zu aktivieren (benachrichtigt eine Eskalationsperson erneut, wenn ein kritischer Alarm länger als 30 Minuten unbearbeitet bleibt). Neben automatischen Wartungs-Stummschaltungen lassen sich manuelle Stummschaltungen für `1 / 4 / 24` Stunden auf Ebene der Plattform, eines Knotens oder eines einzelnen Mandanten anlegen. Alarmtexte passen Sie unter **System settings › Notifications** an.
 - **Wenn die Alarmprüfung ausfällt**: Bleibt die Alarmprüfung länger als 5 Minuten stehen, erscheint für Administratoren auf **Overview** und **Operations monitor** ein rotes Warnbanner; prüfen Sie die Plattform-Logs und kombinieren Sie die Überwachung mit einem externen Check auf `/main/api/platformHealth` (siehe [Deployment & Ersteinrichtung](deploy.md#two-health-endpoints-do-not-mix-them)).
+
+## Weiterführende Dokumentation
+
+- SRE- und Betriebsrollen für Backups, Wiederherstellungen und Alarme vergeben: [Sicherheit & Berechtigungen](security-and-permissions.md)
+- Externe Probes (`/main/api/platformHealth`) und Plattform-Upgrades konfigurieren: [Deployment & Ersteinrichtung](deploy.md)
+- Wartungsmodus für Knoten nutzen, um Alarme bei Host-Updates stummzuschalten: [Deployment-Knoten](nodes.md)

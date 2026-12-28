@@ -138,5 +138,5 @@ Install and register the required Enterprise distributed plugins, disable auto-m
 - Run multiple processes or containers on Linux hosts: [PM2 cluster and Docker Compose](pm2-and-docker.md)
 - Deploy, roll out, and package Helm charts on Kubernetes: [Kubernetes and Helm deployment](kubernetes.md)
 - Layered configuration, runtime store, and `secrets.keys` rotation: [Application configuration](../configuration.md)
-- Single-instance deployment basics and reverse proxy HTTPS: [Production deployment](../deployment/overview.md), [Reverse proxy and HTTPS](../deployment/reverse-proxy.md)
+- Single-instance deployment basics and reverse proxy HTTPS: [Production deployment overview](../deployment/overview.md), [Configure reverse proxy and HTTPS](../deployment/reverse-proxy.md)
 - Code-level multi-instance and distributed plugin reference: [Develop › Plugin assembly](../../../develop/framework/plugin-assembly.md), [Configuration reference](../../../develop/reference/configuration.md)

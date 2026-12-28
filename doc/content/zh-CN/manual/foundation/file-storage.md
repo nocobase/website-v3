@@ -53,7 +53,6 @@ metaDescription: 了解 NocoBase 文件存储支持的本地磁盘、S3 兼容�
 
 ## 相关文档
 
-- 对象存储常见问答：[文件可以存到阿里云 OSS 等对象存储吗？](../../guides/faq/object-storage.md)
-- 配置本页权限与审计留痕：[角色与权限](roles-and-permissions.md) · [审计日志](audit-logs.md)
-- 多实例部署与配置层级：[集群部署](../operations/cluster/overview.md) · [应用配置](../operations/configuration.md)
+- 配置本页权限与审计留痕：[角色与权限](roles-and-permissions.md)、[审计日志](audit-logs.md)
+- 多实例部署与配置层级：[集群部署概览](../operations/cluster/overview.md)、[应用配置](../operations/configuration.md)
 - 面向开发者的存储驱动与文件接口：[开发手册 › 文件存储](../../develop/app/server/file-storage.md)

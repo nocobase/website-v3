@@ -38,3 +38,9 @@ Mở **System settings › Plugins** (`/main/settings/plugins`) để kiểm tra
 | **Enabled** | Đã khai báo trong `dependencies` và đăng ký đầy đủ các điểm vào bắt buộc |
 | **Not enabled (preinstalled)** | Được mẫu khởi đầu đưa sẵn vào `devDependencies` để bật nhanh ở môi trường cục bộ, không đóng gói vào bản build production |
 | **Needs attention** | Thiếu điểm vào (client, server hoặc CLI) hoặc thiếu phụ thuộc bắt buộc; mở **Commands** để chạy **Repair** hoặc nhờ coding agent khắc phục |
+
+## Tài liệu liên quan
+
+- Cách Coding Agent tái sử dụng và tùy chỉnh cục bộ năng lực tích hợp sẵn: [Tái sử dụng và tùy chỉnh các tính năng dựng sẵn](../agent/built-in-capabilities.md)
+- Nâng cấp phiên bản NocoBase hoặc chuyển sang bản Professional và Enterprise: [Nâng cấp phiên bản](../operations/upgrade.md)
+- Tài liệu lập trình viên về viết plugin tái sử dụng và tùy biến mã nguồn: [Phát triển › Khi nào nên viết plugin](../../develop/plugins/start/when-to-write.md), [Tùy biến mã nguồn](../../develop/plugins/delivery/source-customization.md)

@@ -270,7 +270,7 @@ docker compose -p my-app up -d --force-recreate --wait --wait-timeout 180
 
 ## Tài liệu liên quan
 
-- Tổng quan và so sánh phương thức triển khai: [Triển khai production](overview.md)
+- Tổng quan và so sánh phương thức triển khai: [Tổng quan triển khai production](overview.md)
 - Tên miền, HTTPS và proxy WebSocket: [Cấu hình reverse proxy và HTTPS](reverse-proxy.md)
 - Các lớp cấu hình, kho lưu trữ runtime và khóa chính: [Cấu hình ứng dụng](../configuration.md)
-- Mở rộng đa instance và Kubernetes: [Triển khai cụm](../cluster/overview.md)
+- Mở rộng đa instance và Kubernetes: [Tổng quan triển khai cụm](../cluster/overview.md)

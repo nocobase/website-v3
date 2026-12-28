@@ -43,3 +43,9 @@ NocoBase implements multi-tenancy with a **one-tenant-one-app** model: the provi
 
 - **Multi-app + Multi-portal**: The main app hosts multiple independent child apps, and each child app uses Multi-portal internally to separate departmental workspaces.
 - **Multi-tenant + Multi-portal**: Build one tenant product whose features are packaged as portals; select a customer's purchased bundle during provisioning and enable add-on modules live later without redeploying code.
+
+## Next steps
+
+- Split multiple business workspaces and branding inside a single application: [Multi-portal](multi-portal.md)
+- Run independent applications under one unified account and SSO entry point: [Multi-app](multi-app.md)
+- Deliver dedicated instances per customer with package licensing and centralized ops: [Multi-tenant](multi-tenant/overview.md)

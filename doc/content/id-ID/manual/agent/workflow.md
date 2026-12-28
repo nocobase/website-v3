@@ -39,6 +39,7 @@ Tinjau perubahan yang belum di-commit saat ini terhadap AGENTS.md. Periksa batas
 
 Tindak lanjuti temuan yang valid, jalankan ulang pengujian, lalu verifikasi alur yang terdampak langsung di browser.
 
----
+## Langkah selanjutnya
 
-Lanjutkan ke [Menggunakan kembali dan menyesuaikan kapabilitas bawaan](built-in-capabilities.md) atau tandai [Prompt umum](prompts.md).
+- Verifikasi pemanfaatan kapabilitas bawaan dan sesuaikan halaman standar secara lokal: [Menggunakan kembali dan menyesuaikan kapabilitas bawaan](built-in-capabilities.md)
+- Salin templat prompt siap pakai sesuai tahap pengembangan dan operasional: [Prompt umum](prompts.md)

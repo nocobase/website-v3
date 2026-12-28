@@ -93,7 +93,7 @@ Pada penyiapan multi-aplikasi, teruskan pula path mount setiap aplikasi anak; li
 
 ## Dokumentasi terkait
 
-- Ringkasan deployment: [Deployment produksi](overview.md)
+- Ringkasan deployment: [Ringkasan deployment produksi](overview.md)
 - Panduan deployment: [Deploy dengan Docker](docker.md) dan [Deploy dengan PM2 (app-installer)](pm2.md)
 - Menyesuaikan `app.publicOrigin` dan pengecekan konfigurasi: [Konfigurasi aplikasi](../configuration.md)
 - Menyesuaikan batas ukuran unggahan: [Penyimpanan berkas](../../foundation/file-storage.md)

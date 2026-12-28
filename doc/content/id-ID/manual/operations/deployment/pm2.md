@@ -214,7 +214,7 @@ Untuk mengubah port, base path, atau `APP_PUBLIC_ORIGIN`, sunting `app.env` di d
 
 ## Dokumentasi terkait
 
-- Ringkasan dan perbandingan deployment: [Deployment produksi](overview.md)
+- Ringkasan dan perbandingan deployment: [Ringkasan deployment produksi](overview.md)
 - Domain, HTTPS, dan proxy WebSocket: [Konfigurasi reverse proxy dan HTTPS](reverse-proxy.md)
 - Lapisan konfigurasi, penyimpanan runtime, dan master key: [Konfigurasi aplikasi](../configuration.md)
-- Upgrade framework dan penskalaan: [Upgrade dan pemeliharaan](../upgrade.md) dan [Deployment klaster](../cluster/overview.md)
+- Upgrade framework dan penskalaan: [Upgrade versi](../upgrade.md) dan [Ringkasan deployment klaster](../cluster/overview.md)

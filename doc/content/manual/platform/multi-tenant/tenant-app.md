@@ -82,3 +82,9 @@ When working without a Coding Agent or wiring CI pipelines:
    ```
 
 </details>
+
+## Next steps
+
+- Upload release packages, publish versions, and manage portal bundles: [Releases & upgrades](releases.md)
+- Understand how portals work inside an application: [Multi-portal](../multi-portal.md)
+- Developer reference for portal boundaries and authoring: [Develop › When to write a portal](../../../develop/portal/start/when-to-write.md)

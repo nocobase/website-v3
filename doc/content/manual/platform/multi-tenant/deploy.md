@@ -50,3 +50,9 @@ Both endpoints require no login and return `200` when healthy or `503` when unhe
 3. For remote nodes, enter maintenance one by one, update `nocobase-daemon`, and exit maintenance (see [Deployment nodes](nodes.md#maintain-remote-nodes)).
 
 > Upgrading the platform **never** upgrades customer tenant apps automatically; schedule tenant upgrades in batches under [Releases & upgrades](releases.md).
+
+## Next steps
+
+- Adapt your Enterprise application for multi-tenant delivery and package releases: [Develop tenant apps](tenant-app.md)
+- Attach local or remote deployment nodes to host tenant instances: [Deployment nodes](nodes.md)
+- Set up scheduled platform backups and root-cause grouped alerts: [Backups & alerts](backups-and-alerts.md)

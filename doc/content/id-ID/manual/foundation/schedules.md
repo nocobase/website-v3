@@ -51,5 +51,5 @@ Tampilkan sebagai tugas bisnis di bawah Schedules, izinkan admin menjeda dan men
 
 - Tetapkan izin jadwal: [Peran dan izin](roles-and-permissions.md)
 - Audit aksi jadwal: [Log audit](audit-logs.md)
-- Pengaturan Redis multi-instans dan klaster: [Deployment klaster](../operations/cluster/overview.md) · [Konfigurasi](../operations/configuration.md)
+- Pengaturan Redis multi-instans dan klaster: [Ringkasan deployment klaster](../operations/cluster/overview.md), [Konfigurasi aplikasi](../operations/configuration.md)
 - Referensi pengembang: [Pengembangan › Penjadwal](../../develop/app/server/scheduler.md), [Tugas latar belakang](../../develop/app/server/jobs.md)

@@ -60,3 +60,9 @@ Das Stoppen oder Aktualisieren des Node-Daemons startet alle auf diesem Knoten g
 | App-Host fehlerhaft oder hängt beim Start | Daemon-Status und Logs auf dem Knotenserver prüfen; meist liegt ein Portkonflikt vor |
 | Knoten zeigt nach Neustart **Disconnected** | Autostart ist nicht eingerichtet; Node-Daemon mit `systemd` oder einem anderen Init-Dienst überwachen |
 | Knoten zeigt **Unavailable** oder Einstiegspunkt nicht erreichbar | `<node-address>/__live` vom Plattform-Host aus per `curl` abrufen (erwartet `{"status":"ok"}`), Firewall/Proxy prüfen und anschließend auf **Re-check** klicken |
+
+## Weiterführende Dokumentation
+
+- Knotenverfügbarkeit, Ressourcenschwellen und Wartungs-Stummschaltungen überwachen: [Backups & Alarme](backups-and-alerts.md)
+- Kundeninstanzen auf diesen Knoten bereitstellen, migrieren und verwalten: [Mandantenverwaltung](tenants.md)
+- Plattform-Upgrade-Ablauf und externe Health-Probe-Endpunkte: [Deployment & Ersteinrichtung](deploy.md)

@@ -139,5 +139,5 @@ Installiere und registriere die erforderlichen verteilten Enterprise-Plugins, de
 - Mehrere Prozesse oder Container auf Linux-Hosts betreiben: [PM2-Cluster und Docker Compose](pm2-and-docker.md)
 - Multi-Node-Orchestrierung und Helm-Charts auf Kubernetes: [Deployment mit Kubernetes und Helm](kubernetes.md)
 - Geschichtete Konfiguration, Laufzeitspeicher und Rotation von `secrets.keys`: [Anwendungskonfiguration](../configuration.md)
-- Grundlagen für Einzelinstanzen und Reverse-Proxy mit HTTPS: [Produktions-Deployment](../deployment/overview.md), [Reverse-Proxy und HTTPS konfigurieren](../deployment/reverse-proxy.md)
+- Grundlagen für Einzelinstanzen und Reverse-Proxy mit HTTPS: [Überblick über das Produktions-Deployment](../deployment/overview.md), [Reverse-Proxy und HTTPS konfigurieren](../deployment/reverse-proxy.md)
 - Code-Referenz für Multi-Instanz-Betrieb und verteilte Plugins: [Entwickeln › Plugin-Assemblierung](../../../develop/framework/plugin-assembly.md), [Konfigurationsreferenz](../../../develop/reference/configuration.md)

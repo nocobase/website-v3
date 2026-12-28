@@ -33,3 +33,9 @@ Lima peran bawaan dirancang sesuai struktur tim penyedia pada umumnya dan dapat 
 
 - **Cakupan tenant operasional**: Di luar izin menu dan tindakan, setiap peran menentukan **tenant mana yang boleh dioperasikan**—**All tenants** (diperlukan untuk membuat tenant baru), **Specific applications** (hanya satu lini produk), atau **Specific tenants** (hanya akun yang ditugaskan kepada engineer dukungan). Gunakan **Permissions by user** untuk memverifikasi gabungan izin efektif setiap anggota.
 - **Log audit 180 hari**: Menu **Logs** menyimpan riwayat login dan operasional selama 180 hari (penyediaan tenant, perpanjangan, perubahan lisensi, upgrade, dan sesi pemecahan masalah) lengkap dengan filter dan ekspor.
+
+## Dokumentasi terkait
+
+- Kembali ke ringkasan arsitektur multi-tenant dan peta panduan 7 langkah: [Multi-tenant](overview.md)
+- Lakukan penelusuran hanya-baca beraudit dan kelola siklus hidup tenant: [Manajemen tenant](tenants.md)
+- Kelola jadwal pencadangan, pemulihan, dan kebijakan peringatan terkelompok: [Cadangan & peringatan](backups-and-alerts.md)

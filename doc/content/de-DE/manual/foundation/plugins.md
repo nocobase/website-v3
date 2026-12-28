@@ -38,3 +38,9 @@ Wenn ein integriertes Plugin geschäftsspezifisches Verhalten benötigt, gehen S
 | **Enabled** | In `dependencies` deklariert und alle erforderlichen Einstiegspunkte sind registriert |
 | **Not enabled (preinstalled)** | Über die Vorlage in `devDependencies` für eine schnelle lokale Aktivierung enthalten; von Produktions-Builds ausgeschlossen |
 | **Needs attention** | Ein Einstiegspunkt (Client, Server oder CLI) oder eine erforderliche Abhängigkeit fehlt; öffnen Sie **Commands**, um **Repair** auszuführen, oder bitten Sie Ihren Coding-Agenten um Korrektur |
+
+## Weiterführende Dokumentation
+
+- Wie Coding-Agenten integrierte Funktionen wiederverwenden und lokal anpassen: [Integrierte Funktionen wiederverwenden und anpassen](../agent/built-in-capabilities.md)
+- NocoBase-Versionen aktualisieren oder auf Professional und Enterprise wechseln: [Versions-Upgrades](../operations/upgrade.md)
+- Entwicklerreferenz zur Erstellung wiederverwendbarer Plugins und Eject-Einheiten: [Entwickeln › Wann Sie ein Plugin schreiben sollten](../../develop/plugins/start/when-to-write.md), [Quellcode-Anpassung](../../develop/plugins/delivery/source-customization.md)

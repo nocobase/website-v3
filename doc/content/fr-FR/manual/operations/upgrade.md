@@ -74,7 +74,7 @@ Si vous préférez effectuer la mise à niveau sans agent de code ou consulter l
 
 ## Documentation associée
 
-- Compiler et déployer de nouvelles releases : [Déploiement en production](deployment/overview.md)
+- Compiler et déployer de nouvelles releases : [Vue d'ensemble du déploiement en production](deployment/overview.md)
 - Activer ou mettre à jour des plugins individuellement : [Plugins](../foundation/plugins.md)
-- Contrôler `config.yml` et les réglages dynamiques : [Configuration](configuration.md)
+- Contrôler `config.yml` et les réglages dynamiques : [Configuration de l'application](configuration.md)
 - Guide complet de mise à niveau pour développeurs : [Développer › Mises à niveau de modèle et contrôles de compatibilité](../../develop/app/build.md#mises-à-niveau-de-modèle-et-contrôles-de-compatibilité)

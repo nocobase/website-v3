@@ -52,4 +52,5 @@ Chuyển bố cục thanh bên trái mặc định sang thanh điều hướng n
 - Khám phá bốn khu vực mặc định: [Giao diện ứng dụng](../start/app-interface.md)
 - Nhận diện thương hiệu, giao diện mặc định và kiểu thanh bên: [Giao diện và thương hiệu](appearance.md)
 - Phân quyền trang và thao tác nghiệp vụ: [Vai trò và phân quyền](roles-and-permissions.md)
+- Khám phá các khối nghiệp vụ, biểu mẫu và thành phần bảng tích hợp sẵn: [Thư viện component giao diện](ui-components.md)
 - Tài liệu dành cho lập trình viên: [Phát triển › Trang và menu](../../develop/app/client/pages-and-menus.md)

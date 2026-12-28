@@ -72,9 +72,9 @@ If you prefer to upgrade without a Coding Agent or want to see the underlying co
 
 </details>
 
-## Related docs
+## Related documentation
 
-- Build and deploy new releases: [Production deployment](deployment/overview.md)
+- Build and deploy new releases: [Production deployment overview](deployment/overview.md)
 - Enable or update individual plugins: [Plugins](../foundation/plugins.md)
 - Check `config.yml` and runtime settings: [Configuration](configuration.md)
 - Complete developer upgrade walkthrough: [Develop › Template upgrades and compatibility checks](../../develop/app/build.md#template-upgrades-and-compatibility-checks)

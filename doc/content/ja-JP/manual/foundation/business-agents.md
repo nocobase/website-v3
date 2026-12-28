@@ -107,5 +107,4 @@ NocoBase 3 の業務エージェントには **Chat Agent** と **Coding Agent**
 - 業務ルールとスキル適用スコープを管理する：[スキル](skills.md)
 - 権限内で社内ドキュメントを検索・引用させる：[ナレッジベース](knowledge.md)
 - チーム全体のトークン消費と動的料金を集計する：[利用量と料金](usage.md)
-- フロントエンド UI コンポーネントと対話形態をカスタマイズする：[UI コンポーネントライブラリ](ui-components.md)
 - 外部 AI クライアントへアプリ API を公開する：[CLI と MCP](cli-and-mcp.md)

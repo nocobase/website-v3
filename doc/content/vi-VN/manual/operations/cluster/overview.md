@@ -139,5 +139,5 @@ Cài đặt và đăng ký các plugin phân tán Enterprise cần thiết, tắ
 - Chạy nhiều tiến trình hoặc container trên máy chủ Linux: [PM2 cluster và Docker Compose](pm2-and-docker.md)
 - Triển khai, rollout và đóng gói Helm chart trên Kubernetes: [Triển khai với Kubernetes và Helm](kubernetes.md)
 - Cấu hình phân lớp, kho runtime và xoay vòng `secrets.keys`: [Cấu hình ứng dụng](../configuration.md)
-- Triển khai đơn instance cơ bản và reverse proxy HTTPS: [Triển khai production](../deployment/overview.md), [Reverse proxy và HTTPS](../deployment/reverse-proxy.md)
+- Triển khai đơn instance cơ bản và reverse proxy HTTPS: [Tổng quan triển khai production](../deployment/overview.md), [Cấu hình reverse proxy và HTTPS](../deployment/reverse-proxy.md)
 - Tài liệu đa instance và plugin phân tán ở tầng code: [Phát triển › Lắp ráp plugin](../../../develop/framework/plugin-assembly.md), [Tham chiếu cấu hình](../../../develop/reference/configuration.md)

@@ -81,9 +81,9 @@ Enable Multi-portal in this Enterprise app and add an "Inventory" portal:
 - Separate "View materials", "Create stock-in", and "Manage warehouses" operations so warehouse clerks can view and record stock-in while finance has read-only access.
 ```
 
-## Related docs
+## Related documentation
 
 - Compare Multi-portal, Multi-app, and Multi-tenant: [Platform overview](overview.md)
-- Split independent apps or customer instances: [Multi-app](multi-app.md) · [Multi-tenant](multi-tenant/overview.md)
-- Configure role grants and API keys: [Roles & permissions](../foundation/roles-and-permissions.md) · [API keys](../foundation/api-keys.md)
-- Portal development reference: [When to write a portal](../../develop/portal/start/when-to-write.md)
+- Split independent apps or customer instances: [Multi-app](multi-app.md), [Multi-tenant](multi-tenant/overview.md)
+- Configure role grants and API keys: [Roles & permissions](../foundation/roles-and-permissions.md), [API keys](../foundation/api-keys.md)
+- Portal development reference: [Develop › When to write a portal](../../develop/portal/start/when-to-write.md)

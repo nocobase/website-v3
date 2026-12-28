@@ -48,4 +48,5 @@ Füge Feishu-SSO-Anmeldung zu dieser Anwendung hinzu. Erlaube nur Mitgliedern, d
 - Konten, Einladungen und administratives Beenden von Sitzungen: [Benutzer](users.md)
 - E-Mail-Versand für Einladungen und Passwort-Resets konfigurieren: [Benachrichtigungen](notifications.md)
 - Eingeschränkte Zugangsdaten für Skripte und Integrationen ausstellen: [API-Schlüssel](api-keys.md)
+- Seitenzugriff, Geschäftsaktionen und Zeilenberechtigungen nach der Anmeldung steuern: [Rollen und Berechtigungen](roles-and-permissions.md)
 - Entwicklerreferenz: [Entwickeln › Authentifizierung](../../develop/app/server/authentication.md)

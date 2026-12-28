@@ -48,4 +48,5 @@ metaDescription: NocoBase が対応するログイン方式（パスワード、
 - メンバー招待・アカウント停止・管理者によるセッション失効：[ユーザー](users.md)
 - パスワード再設定や招待のメールチャネル設定：[通知](notifications.md)
 - スクリプトや外部連携向け認証キー：[API キー](api-keys.md)
+- ログイン後のページアクセス、業務操作、行レベルデータ権限の設定：[ロールと権限](roles-and-permissions.md)
 - 開発者向けリファレンス：[開発マニュアル › 認証](../../develop/app/server/authentication.md)

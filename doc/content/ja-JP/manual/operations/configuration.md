@@ -193,5 +193,5 @@ pnpm nocobase config store clear
 - 管理画面からブランド外観と既定言語を直接管理：[外観](../foundation/appearance.md)
 - オブジェクトストレージの設定と管理画面での接続点検：[ファイルストレージ](../foundation/file-storage.md)
 - 本番運用とクラスター共有バックエンドの設定：[本番デプロイ概要](deployment/overview.md)、[クラスター構成概要](cluster/overview.md)
-- 組み込み 29 セクション、環境変数、エラーコード一覧：[設定リファレンス](../../develop/reference/configuration.md)、[CLI リファレンス](../../develop/reference/cli.md)
-- 5 層読み込みの仕組みとカスタム設定開発の詳細：[設定読み込みの仕組み](../../develop/framework/configuration-loading.md)、[サーバー設定](../../develop/app/server/configuration.md)
+- 組み込み 29 セクション、環境変数、エラーコード一覧：[開発マニュアル › 設定リファレンス](../../develop/reference/configuration.md)、[CLI リファレンス](../../develop/reference/cli.md)
+- 5 層読み込みの仕組みとカスタム設定開発の詳細：[開発マニュアル › 設定読み込みの仕組み](../../develop/framework/configuration-loading.md)、[設定](../../develop/app/server/configuration.md)

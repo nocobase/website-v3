@@ -51,8 +51,9 @@ Open **System settings › Database** (`/main/settings/database-explorer`), pick
 - **Strictly read-only**: No write, migration, or row-query endpoints exist. External connections read catalog metadata only and never create tables in external databases.
 - **Split permissions**: [Roles & permissions](roles-and-permissions.md) separates **Database** (page access) and **Database explorer › View** (`databaseExplorer`); browser viewing requires both, while scoped [API keys](api-keys.md) only need View.
 
-## Related docs
+## Related documentation
 
-- Assign database explorer permissions: [Roles & permissions](roles-and-permissions.md) · [API keys](api-keys.md)
+- Assign database explorer page and view permissions: [Roles and permissions](roles-and-permissions.md)
+- Manage `config.yml` connection layers and database environment variables: [Configuration](../operations/configuration.md)
 - Multi-database configuration: [Develop › Database connections and dialects](../../develop/app/database/connections-and-dialects.md), [Connecting external databases](../../develop/app/database/external-databases.md)
 - Versioned migrations and seeds: [Develop › Database migrations](../../develop/app/database/migrations.md)

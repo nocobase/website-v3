@@ -64,3 +64,4 @@ Quản lý kinh doanh được xem đơn hàng thuộc phòng ban của mình v�
 
 - Quản lý tài khoản thành viên và vai trò: [Người dùng](users.md)
 - Cấu hình phạm vi bản ghi theo phòng ban: [Vai trò và phân quyền](roles-and-permissions.md)
+- Định tuyến bước phê duyệt linh hoạt theo trưởng phòng ban hoặc tuyến báo cáo: [Phê duyệt](approvals/overview.md)

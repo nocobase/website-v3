@@ -53,6 +53,7 @@ NocoBase は特定のデータベース製品に縛られません。オープ�
 
 ## 関連ドキュメント
 
-- 閲覧権限の割り当て：[ロールと権限](roles-and-permissions.md) · [API キー](api-keys.md)
+- データベース画面へのアクセス権と閲覧権限の割り当て：[ロールと権限](roles-and-permissions.md)
+- `config.yml` の接続設定階層とデータベース環境変数の管理：[アプリ設定](../operations/configuration.md)
 - マルチ DB と外部 DB 設定：[開発マニュアル › データベース接続と方言](../../develop/app/database/connections-and-dialects.md)、[外部データベースの接続](../../develop/app/database/external-databases.md)
 - マイグレーションとシード：[開発マニュアル › データベースマイグレーション](../../develop/app/database/migrations.md)

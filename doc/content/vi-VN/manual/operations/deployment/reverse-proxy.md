@@ -93,7 +93,7 @@ Trong mô hình nhiều ứng dụng, hãy chuyển tiếp thêm đường dẫn
 
 ## Tài liệu liên quan
 
-- Tổng quan triển khai: [Triển khai production](overview.md)
+- Tổng quan triển khai: [Tổng quan triển khai production](overview.md)
 - Hướng dẫn triển khai: [Triển khai bằng Docker](docker.md) và [Triển khai bằng PM2 (app-installer)](pm2.md)
 - Điều chỉnh `app.publicOrigin` và kiểm tra cấu hình: [Cấu hình ứng dụng](../configuration.md)
 - Điều chỉnh giới hạn kích thước tệp tải lên: [Lưu trữ tệp](../../foundation/file-storage.md)

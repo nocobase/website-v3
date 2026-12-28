@@ -38,3 +38,9 @@ NocoBase の組み込み機能と商用拡張（承認、ナレッジベース�
 | **Enabled** | `dependencies` と必要なエントリポイントがすべて正しく登録済み |
 | **Not enabled（プリインストール済み）** | テンプレートの `devDependencies` に含まれておりローカルで有効化可能（本番ビルドには含まれない） |
 | **Needs attention** | クライアント・サーバー・CLI のいずれかの登録漏れ、または前提プラグイン不足。**Commands** から **Repair** を実行するか Coding Agent へ修復依頼します |
+
+## 関連ドキュメント
+
+- Coding Agent による組み込み機能の自動再利用と部分カスタマイズ：[組み込み機能の再利用とカスタマイズ](../agent/built-in-capabilities.md)
+- NocoBase バージョンの更新やプロフェッショナル版、エンタープライズ版への切り替え：[バージョンアップグレード](../operations/upgrade.md)
+- 開発者向けのプラグイン設計とソースコードカスタマイズリファレンス：[開発マニュアル › プラグインを書くべき場面](../../develop/plugins/start/when-to-write.md)、[ソースコードカスタマイズ](../../develop/plugins/delivery/source-customization.md)

@@ -52,4 +52,5 @@ Remplace la barre latérale gauche par défaut par une barre de navigation horiz
 - Découvrir les quatre zones par défaut : [Interface de l'application](../start/app-interface.md)
 - Image de marque, thèmes par défaut et styles de barre latérale : [Apparence](appearance.md)
 - Permissions de pages et d'opérations métier : [Rôles et permissions](roles-and-permissions.md)
+- Explorer les blocs métier, formulaires et composants de tableau intégrés : [Bibliothèque de composants UI](ui-components.md)
 - Référence développeur : [Développer › Pages et menus](../../develop/app/client/pages-and-menus.md)

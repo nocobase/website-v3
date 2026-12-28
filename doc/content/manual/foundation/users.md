@@ -41,7 +41,7 @@ Add an "Assignee" field to support tickets that reuses system users and lists on
 
 To add extra columns such as Employee ID or hire date to the Users screen, ask your coding agent to eject only the Users UI unit so other built-in modules keep upgrading normally.
 
-## Related docs
+## Related documentation
 
 - Manage departments, titles, and reporting lines: [Organization](organization.md)
 - Configure page, action, and row-level permissions: [Roles & permissions](roles-and-permissions.md)

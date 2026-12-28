@@ -107,5 +107,4 @@ Add a collapsible persona avatar ("Sales Copilot") floating at the bottom-right 
 - Manage business SOPs and skill attachment scopes: [Skills](skills.md)
 - Let agents search and cite team docs within permissions: [Knowledge base](knowledge.md)
 - Track team-wide token consumption and dynamic cost estimates: [Usage and pricing](usage.md)
-- Customize frontend components and interaction layouts: [UI component library](ui-components.md)
 - Expose app APIs to external AI clients: [CLI and MCP](cli-and-mcp.md)

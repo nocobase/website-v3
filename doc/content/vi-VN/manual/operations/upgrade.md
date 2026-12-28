@@ -74,7 +74,7 @@ Nếu bạn muốn tự nâng cấp không cần coding agent hoặc muốn xem 
 
 ## Tài liệu liên quan
 
-- Build và triển khai bản phát hành mới: [Triển khai production](deployment/overview.md)
+- Build và triển khai bản phát hành mới: [Tổng quan triển khai production](deployment/overview.md)
 - Bật hoặc cập nhật từng plugin riêng lẻ: [Plugin](../foundation/plugins.md)
 - Kiểm tra `config.yml` và cấu hình runtime: [Cấu hình ứng dụng](configuration.md)
 - Hướng dẫn nâng cấp đầy đủ cho lập trình viên: [Phát triển › Nâng cấp bản mẫu và kiểm tra tương thích](../../develop/app/build.md#nâng-cấp-bản-mẫu-và-kiểm-tra-tương-thích)

@@ -106,3 +106,10 @@ Les éditions Community et Pro partagent les notifications par défaut de l'appl
 - **Portée d'une modification** : les demandes déjà en cours adoptent immédiatement le nouveau texte. Le bouton **Restore built-in text** rétablit le texte d'origine.
 
 En édition Pro, vous pouvez [surcharger les notifications pour un flux ou un nœud précis](designer.md#notification-overrides).
+
+## Documentation associée
+
+- Surcharger les modèles et canaux de notification par workflow ou par nœud : [Concepteur de flux](designer.md)
+- Configurer les canaux e-mail, in-app, web push et messagerie d’entreprise : [Notifications](../notifications.md)
+- Attribuer les permissions d’administration et de conception des validations aux rôles : [Rôles et permissions](../roles-and-permissions.md)
+- Résoudre les problèmes courants de visibilité de menu, passation et activation de version : [FAQ](faq.md)

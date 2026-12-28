@@ -52,4 +52,4 @@ Khi nâng cấp framework NocoBase hoặc các gói plugin chính thức, hãy h
 - Triển khai tiến trình Node.js trên Linux: [Triển khai bằng PM2 (app-installer)](pm2.md)
 - Thiết lập tên miền, HTTPS và proxy WebSocket: [Cấu hình reverse proxy và HTTPS](reverse-proxy.md)
 - Các lớp cấu hình, kho lưu trữ runtime và khóa chính: [Cấu hình ứng dụng](../configuration.md)
-- Nâng cấp framework và mở rộng quy mô: [Nâng cấp và bảo trì](../upgrade.md) và [Triển khai cụm](../cluster/overview.md)
+- Nâng cấp framework và mở rộng quy mô: [Nâng cấp phiên bản](../upgrade.md) và [Tổng quan triển khai cụm](../cluster/overview.md)

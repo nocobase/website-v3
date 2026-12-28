@@ -33,3 +33,9 @@ Năm vai trò định sẵn tương ứng với các nhóm vận hành phổ bi�
 
 - **Phạm vi tenant được thao tác**: Ngoài quyền trên menu và thao tác, mỗi vai trò còn quy định **được thao tác trên những tenant nào** — **All tenants** (bắt buộc nếu cần tạo tenant mới), **Specific applications** (chỉ giới hạn trong một dòng sản phẩm), hoặc **Specific tenants** (chỉ các khách hàng được giao cho kỹ sư hỗ trợ đó). Dùng **Permissions by user** để kiểm tra quyền thực tế tổng hợp của bất kỳ thành viên nào.
 - **Nhật ký kiểm toán 180 ngày**: **Logs** lưu giữ 180 ngày lịch sử đăng nhập và thao tác vận hành (cấp phát, gia hạn, chỉnh sửa giấy phép, nâng cấp và phiên xử lý sự cố), kèm bộ lọc và xuất dữ liệu.
+
+## Tài liệu liên quan
+
+- Quay lại tổng quan kiến trúc đa khách thuê và lộ trình đọc 7 bước: [Đa khách thuê](overview.md)
+- Thực hiện tra cứu chỉ đọc có lưu vết và quản lý vòng đời khách thuê: [Quản lý tenant](tenants.md)
+- Quản lý lịch sao lưu, khôi phục và chính sách cảnh báo gom nhóm: [Sao lưu & cảnh báo](backups-and-alerts.md)

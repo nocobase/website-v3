@@ -47,9 +47,9 @@ Compare yesterday's paid orders against payment receipts, flag discrepancies, an
 Show it as a business task under Schedules, allow admins to pause and run it manually, skip overlapping runs, ensure re-running the same day never duplicates discrepancy records, and send an in-app notification to finance admins on failure.
 ```
 
-## Related docs
+## Related documentation
 
 - Assign schedule permissions: [Roles & permissions](roles-and-permissions.md)
 - Audit schedule actions: [Audit logs](audit-logs.md)
-- Multi-instance Redis and cluster setup: [Cluster deployment](../operations/cluster/overview.md) · [Configuration](../operations/configuration.md)
+- Multi-instance Redis and cluster setup: [Cluster deployment overview](../operations/cluster/overview.md), [Configuration](../operations/configuration.md)
 - Developer references: [Develop › Scheduler](../../develop/app/server/scheduler.md), [Background jobs](../../develop/app/server/jobs.md)

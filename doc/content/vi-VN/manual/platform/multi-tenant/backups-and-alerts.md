@@ -49,3 +49,9 @@ Nền tảng kiểm tra node, thực thể, tài nguyên, trạng thái đồng 
 
 - **Người nhận, leo thang xử lý và tạm tắt tiếng**: Nhấn **Edit** ở bên phải để chọn người nhận thông báo (trong ứng dụng + email), tùy chỉnh ngưỡng và bật **leo thang xử lý** (nhắc lại tới người phụ trách cấp cao hơn khi cảnh báo nghiêm trọng chưa được xử lý sau 30 phút). Bên cạnh cơ chế tự tắt tiếng khi bảo trì, bạn có thể tạo khoảng tạm tắt tiếng thủ công `1 / 4 / 24` giờ theo phạm vi toàn nền tảng, một node hoặc một khách thuê cụ thể. Nội dung cảnh báo có thể tùy chỉnh tại **System settings › Notifications**.
 - **Khi bộ kiểm tra cảnh báo ngừng hoạt động**: Nếu tiến trình kiểm tra cảnh báo dừng quá 5 phút, một biểu ngữ cảnh báo đỏ sẽ xuất hiện trên trang Overview và Operations monitor đối với quản trị viên; hãy kiểm tra nhật ký nền tảng và kết hợp giám sát từ bên ngoài qua `/main/api/platformHealth` (xem [Triển khai & thiết lập ban đầu](deploy.md#two-health-endpoints-do-not-mix-them)).
+
+## Tài liệu liên quan
+
+- Phân quyền vai trò vận hành cho sao lưu, khôi phục và xử lý cảnh báo: [Bảo mật & phân quyền](security-and-permissions.md)
+- Cấu hình giám sát ngoài (`/main/api/platformHealth`) và nâng cấp nền tảng: [Triển khai & thiết lập ban đầu](deploy.md)
+- Bật chế độ bảo trì node để tạm tắt cảnh báo và xử lý sự cố node từ xa: [Deployment node](nodes.md)

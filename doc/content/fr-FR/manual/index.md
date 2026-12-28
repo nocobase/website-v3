@@ -30,7 +30,7 @@ Chaque application NocoBase embarque ces modules d'entreprise, prêts à être r
 
 ## Étapes suivantes
 
-- [Créer et démarrer une application](start/create-and-start.md)
-- [Interface de l'application](start/app-interface.md)
-- [Développer](../develop/index.md) (structure du projet, API du framework et création de plugins)
-- [FAQ](../guides/faq/index.md)
+- Créer un projet et le démarrer localement : [Créer et démarrer une application](start/create-and-start.md)
+- Créer et valider votre première fonctionnalité métier avec un Coding Agent : [Développer votre première fonctionnalité métier](start/first-feature.md)
+- Consulter la structure du projet, les API du framework et la création de plugins : [Développer › Vue d'ensemble développeur](../develop/index.md)
+- Coordonner plusieurs membres d'équipe et Coding Agents dans un même espace : [Qu'est-ce que Studio ?](../studio/index.md)

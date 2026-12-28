@@ -116,3 +116,9 @@ Triển khai lần đầu ứng dụng này bằng Docker lên máy chủ <user>
 Lưu cấu hình và dữ liệu ngay trong thư mục triển khai để việc tạo lại container không làm mất dữ liệu. Tôi sẽ cung cấp mật khẩu quản trị riêng — tuyệt đối không ghi mật khẩu vào code hay báo cáo.
 Sau khi triển khai, hãy kiểm tra đăng nhập, thao tác đọc/ghi nghiệp vụ và khả năng giữ nguyên dữ liệu sau khi tạo lại container, sau đó liệt kê những việc còn cần làm (chẳng hạn cấu hình HTTPS).
 ```
+
+## Tài liệu liên quan
+
+- Quy trình phát triển lặp, bản mẫu HTML và rà soát chéo giữa các model: [Phát triển liên tục và cộng tác](workflow.md)
+- Kiểm tra việc tái sử dụng năng lực tích hợp sẵn và ranh giới tùy chỉnh cục bộ: [Tái sử dụng và tùy chỉnh các tính năng dựng sẵn](built-in-capabilities.md)
+- Phương án triển khai production và quy trình nâng cấp phiên bản: [Tổng quan triển khai production](../operations/deployment/overview.md), [Nâng cấp phiên bản](../operations/upgrade.md)

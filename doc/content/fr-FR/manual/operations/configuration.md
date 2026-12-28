@@ -192,6 +192,6 @@ Je souhaite basculer la base de données de production sur PostgreSQL et verroui
 
 - Gérer l'identité visuelle, l'apparence et la langue par défaut depuis l'interface : [Apparence](../foundation/appearance.md)
 - Configurer le stockage objet et exécuter les tests de connectivité depuis l'interface : [Stockage de fichiers](../foundation/file-storage.md)
-- Mise en production et backends partagés de cluster : [Déploiement en production](deployment/overview.md), [Déploiement en cluster](cluster/overview.md)
-- Les 29 sections intégrées complètes, variables d'environnement et dictionnaire des codes d'erreur : [Référence de configuration](../../develop/reference/configuration.md), [Référence CLI](../../develop/reference/cli.md)
-- Approfondir le modèle de chargement en 5 couches et le développement de configurations personnalisées : [Chargement de la configuration](../../develop/framework/configuration-loading.md), [Configuration serveur](../../develop/app/server/configuration.md)
+- Mise en production et backends partagés de cluster : [Vue d'ensemble du déploiement en production](deployment/overview.md), [Vue d'ensemble du déploiement en cluster](cluster/overview.md)
+- Les 29 sections intégrées complètes, variables d'environnement et dictionnaire des codes d'erreur : [Développer › Référence de configuration](../../develop/reference/configuration.md), [Référence CLI](../../develop/reference/cli.md)
+- Approfondir le modèle de chargement en 5 couches et le développement de configurations personnalisées : [Développer › Chargement de la configuration](../../develop/framework/configuration-loading.md), [Configuration](../../develop/app/server/configuration.md)

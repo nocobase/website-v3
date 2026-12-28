@@ -326,7 +326,7 @@ curl --fail https://apps.example.com/main/api/healthz
 
 ## 相关文档
 
-- 集群就绪检查、分布式后端选型与双实例验收：[集群部署总览](overview.md)
+- 集群就绪检查、分布式后端选型与双实例验收：[集群部署概览](overview.md)
 - 传统服务器上的多实例部署：[PM2 集群与 Docker Compose 多实例](pm2-and-docker.md)
 - 配置分层、环境变量与主密钥管理：[应用配置](../configuration.md)
 - 反向代理、HTTPS 与 WebSocket 转发：[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)

@@ -74,7 +74,7 @@ Jika Anda ingin melakukan upgrade tanpa agen coding atau ingin melihat perintah 
 
 ## Dokumentasi terkait
 
-- Membangun dan men-deploy rilis baru: [Deployment produksi](deployment/overview.md)
+- Membangun dan men-deploy rilis baru: [Ringkasan deployment produksi](deployment/overview.md)
 - Mengaktifkan atau memperbarui plugin individual: [Plugin](../foundation/plugins.md)
 - Memeriksa `config.yml` dan pengaturan runtime: [Konfigurasi aplikasi](configuration.md)
 - Panduan upgrade lengkap untuk pengembang: [Pengembangan › Upgrade templat dan pemeriksaan kompatibilitas](../../develop/app/build.md#upgrade-templat-dan-pemeriksaan-kompatibilitas)

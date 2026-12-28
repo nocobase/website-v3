@@ -145,3 +145,9 @@ I changed the expense claim approval in the designer of my local application. Sy
 ```
 
 The Agent uses `pull` to bring the version into the repository. In the other direction, `push` writes repository changes back to the local development database. If both sides changed, the Agent lists the conflicts for a developer to decide which to keep. For the commands, see [Sync local files with a version](../../../core/using-plugins/approvals/cli.md#sync-local-files-with-a-version).
+
+## Related documentation
+
+- Edit drafts, simulate submissions, and update handlers in the designer: [Flow designer](designer.md)
+- Manage approval permissions, monitor running requests, and hand off tasks: [Approval management](manage.md)
+- Troubleshoot candidate versions, missing handlers, and activation rules: [FAQ](faq.md)

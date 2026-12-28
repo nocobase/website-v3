@@ -139,5 +139,5 @@ Installe et enregistre les plugins distribués Enterprise requis, désactive les
 - Exécuter plusieurs processus ou conteneurs sur des hôtes Linux : [PM2 cluster et Docker Compose](pm2-and-docker.md)
 - Déployer, mettre à jour et empaqueter en Chart Helm sur Kubernetes : [Déploiement avec Kubernetes et Helm](kubernetes.md)
 - Configuration en couches, store dynamique et rotation de `secrets.keys` : [Configuration de l'application](../configuration.md)
-- Bases du déploiement mono-instance et reverse proxy HTTPS : [Déploiement en production](../deployment/overview.md), [Configurer le reverse proxy et HTTPS](../deployment/reverse-proxy.md)
+- Bases du déploiement mono-instance et reverse proxy HTTPS : [Vue d'ensemble du déploiement en production](../deployment/overview.md), [Configurer le reverse proxy et HTTPS](../deployment/reverse-proxy.md)
 - Référence code pour le déploiement multi-instances et les plugins distribués : [Développer › Assemblage des plugins](../../../develop/framework/plugin-assembly.md), [Référence de configuration](../../../develop/reference/configuration.md)

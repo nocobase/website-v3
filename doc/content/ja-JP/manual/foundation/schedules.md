@@ -51,5 +51,5 @@ Schedules に業務タスクとして表示し、管理者が停止と手動実�
 
 - 権限割り当て：[ロールと権限](roles-and-permissions.md)
 - 管理操作の監査記録：[監査ログ](audit-logs.md)
-- マルチインスタンスと Redis 設定：[クラスターデプロイ](../operations/cluster/overview.md) · [設定管理](../operations/configuration.md)
+- マルチインスタンスと Redis 設定：[クラスター構成概要](../operations/cluster/overview.md)、[アプリ設定](../operations/configuration.md)
 - 開発者向けリファレンス：[開発マニュアル › 定期タスク](../../develop/app/server/scheduler.md)、[バックグラウンドジョブ](../../develop/app/server/jobs.md)

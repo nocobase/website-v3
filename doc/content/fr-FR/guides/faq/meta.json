@@ -7,7 +7,7 @@
     },
     {
       "type": "group",
-      "title": "Product and selection",
+      "title": "Produit et sélection",
       "pages": [
         {
           "type": "page",
@@ -17,89 +17,89 @@
         {
           "type": "page",
           "path": "low-code",
-          "title": "Low-code platforms"
+          "title": "Plateformes low-code"
         },
         {
           "type": "page",
           "path": "from-v2",
-          "title": "V2 and V3"
+          "title": "V2 et V3"
         },
         {
           "type": "page",
           "path": "core-capabilities",
-          "title": "Core capabilities"
+          "title": "Capacités de Core"
         },
         {
           "type": "page",
           "path": "technology-and-databases",
-          "title": "Stack and databases"
+          "title": "Stack et bases de données"
         },
         {
           "type": "page",
           "path": "core-and-studio",
-          "title": "Core and Studio"
+          "title": "Core et Studio"
         }
       ]
     },
     {
       "type": "group",
-      "title": "Development and integration",
+      "title": "Développement et intégration",
       "pages": [
         {
           "type": "page",
           "path": "coding-experience",
-          "title": "Coding experience"
+          "title": "Expérience en code"
         },
         {
           "type": "page",
           "path": "human-maintenance",
-          "title": "Human maintenance"
+          "title": "Maintenance humaine"
         },
         {
           "type": "page",
           "path": "coding-agents-and-models",
-          "title": "Agents and models"
+          "title": "Agents et modèles"
         },
         {
           "type": "page",
           "path": "development-skills",
-          "title": "Using Skills"
+          "title": "Utiliser les Skills"
         },
         {
           "type": "page",
           "path": "business-ai",
-          "title": "Business AI"
+          "title": "IA métier"
         },
         {
           "type": "page",
           "path": "existing-systems",
-          "title": "Existing systems"
+          "title": "Systèmes existants"
         }
       ]
     },
     {
       "type": "group",
-      "title": "Deployment and maintenance",
+      "title": "Déploiement et maintenance",
       "pages": [
         {
           "type": "page",
           "path": "independent-deployment",
-          "title": "Independent deployment"
+          "title": "Déploiement autonome"
         },
         {
           "type": "page",
           "path": "object-storage",
-          "title": "Object storage"
+          "title": "Stockage objet"
         },
         {
           "type": "page",
           "path": "backup-and-migration",
-          "title": "Backup and migration"
+          "title": "Sauvegarde et migration"
         },
         {
           "type": "page",
           "path": "find-help",
-          "title": "Troubleshooting"
+          "title": "Dépannage"
         }
       ]
     }

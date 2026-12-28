@@ -1,0 +1,35 @@
+{
+  "title": "Năng lực mở rộng",
+  "pages": [
+    {
+      "type": "page",
+      "path": "server",
+      "title": "Server"
+    },
+    {
+      "type": "page",
+      "path": "client",
+      "title": "Client"
+    },
+    {
+      "type": "page",
+      "path": "cli",
+      "title": "CLI"
+    },
+    {
+      "type": "page",
+      "path": "database",
+      "title": "Cơ sở dữ liệu"
+    },
+    {
+      "type": "page",
+      "path": "configuration",
+      "title": "Cấu hình"
+    },
+    {
+      "type": "page",
+      "path": "i18n",
+      "title": "Đa ngôn ngữ"
+    }
+  ]
+}

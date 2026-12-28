@@ -6,7 +6,7 @@
     },
     {
       "type": "group",
-      "title": "Part 1: Build an app with Core",
+      "title": "Phần 1: Xây dựng ứng dụng với Core",
       "pages": [
         {
           "type": "page",
@@ -40,7 +40,7 @@
     },
     {
       "type": "group",
-      "title": "Part 2: Use Studio in a team",
+      "title": "Phần 2: Sử dụng Studio theo nhóm",
       "pages": [
         {
           "type": "page",
@@ -66,7 +66,7 @@
     },
     {
       "type": "group",
-      "title": "Best practices",
+      "title": "Thực hành tốt nhất",
       "pages": [
         {
           "type": "page",

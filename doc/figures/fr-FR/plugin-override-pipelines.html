@@ -1,0 +1,142 @@
+<svg class="plugin-overrides" viewBox="0 0 1000 620" width="100%" role="img" aria-label="Garde-fous de conflits et pipelines de surcharge client et serveur : la colonne de gauche illustre l'imbrication en trois couches des React Providers client, le tri topologique stable par couche, la fusion des routes, l'élagage, les surcharges de composants de page et la validation des raccourcis ; la colonne de droite présente la collecte des routes /api serveur, la déduplication normalisée, la surcharge en place et l'interception générique, l'ordre de montage racine et la génération OpenAPI." xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="pop-shadow-fr" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/>
+  </filter>
+  <marker id="pop-arrow-green-fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="pop-arrow-blue-fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1000" height="620" rx="14" fill="#f8fafc"/>
+
+<!-- Title -->
+<text x="500" y="38" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0f172a">Garde-fous de conflits et pipelines de surcharge client et serveur</text>
+<text x="500" y="60" text-anchor="middle" font-size="11.5" fill="#64748b">À gauche : React Providers en 3 couches et surcharges de pages ; à droite : déduplication /api et surcharge en place</text>
+
+<!-- ========================================================= -->
+<!-- LEFT COLUMN: Client Protection & Override Pipeline        -->
+<!-- ========================================================= -->
+<g filter="url(#pop-shadow-fr)">
+  <rect x="28" y="80" width="462" height="476" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<text x="46" y="106" font-size="13.5" font-weight="700" fill="#065f46">Garde-fous d'assemblage client</text>
+<rect x="348" y="91" width="126" height="20" rx="10" fill="#dcfce7"/>
+<text x="411" y="105" text-anchor="middle" font-size="10.2" font-weight="600" fill="#166534">@nocobase/app-client</text>
+
+<!-- Sub-card A: 3-layer React Provider nesting -->
+<rect x="44" y="122" width="430" height="162" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="58" y="143" font-size="11.2" font-weight="700" fill="#0f172a">Isolation des React Providers en 3 couches et tri topologique</text>
+
+<!-- Nested frames: root -> application -> extension -->
+<rect x="58" y="153" width="402" height="96" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+<text x="68" y="169" font-size="10" font-weight="700" fill="#334155">Externe root</text>
+<text x="148" y="169" font-size="9.5" fill="#64748b">Application seule (thème global, error boundary)</text>
+
+<rect x="70" y="177" width="378" height="64" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="80" y="193" font-size="10" font-weight="700" fill="#1e3a8a">Médian application</text>
+<text x="188" y="193" font-size="9.5" fill="#2563eb">Couche par défaut app (contextes de base)</text>
+
+<rect x="82" y="201" width="354" height="32" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+<text x="92" y="221" font-size="10" font-weight="700" fill="#065f46">Interne extension</text>
+<text x="190" y="221" font-size="9.2" fill="#059669">Plugins seuls (toujours dans l'app, sans hijack)</text>
+
+<text x="58" y="272" font-size="9.3" fill="#475569">Tri stable par &lt;pkg&gt;:&lt;name&gt; ; before/after inter-couches et cycles bloqués</text>
+
+<!-- Sub-card B: Client Route Merge, Exclusion, Override & Shortcut Guard -->
+<rect x="44" y="296" width="430" height="246" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="58" y="317" font-size="11.2" font-weight="700" fill="#065f46">Fusion des routes, élagage, surcharges de pages et raccourcis</text>
+
+<!-- Step B1 -->
+<rect x="58" y="328" width="402" height="40" rx="7" fill="#ffffff" stroke="#86efac"/>
+<text x="70" y="344.5" font-size="10.5" font-weight="700" fill="#065f46">1. Fusionner 3 arbres</text>
+<text x="202" y="344.5" font-size="9.6" fill="#047857">Principal / + /settings + /me</text>
+<text x="70" y="360.5" font-size="9.2" fill="#475569">Seule l'app réordonne les catégories ; les plugins ajoutent ou rattachent</text>
+
+<line x1="259" y1="368" x2="259" y2="379" stroke="#059669" stroke-width="1.4" marker-end="url(#pop-arrow-green-fr)"/>
+
+<!-- Step B2 -->
+<rect x="58" y="382" width="402" height="40" rx="7" fill="#ffffff" stroke="#86efac"/>
+<text x="70" y="398.5" font-size="10.5" font-weight="700" fill="#065f46">2. Élaguer les routes (excludedRouteIds / disabled)</text>
+<text x="70" y="414.5" font-size="9.2" fill="#475569">Supprime nœuds et sous-arbres par ID paquet ; nettoie les groupes vides</text>
+
+<line x1="259" y1="422" x2="259" y2="433" stroke="#059669" stroke-width="1.4" marker-end="url(#pop-arrow-green-fr)"/>
+
+<!-- Step B3 -->
+<rect x="58" y="436" width="402" height="42" rx="7" fill="#f5f3ff" stroke="#c4b5fd"/>
+<text x="70" y="452.5" font-size="10.5" font-weight="700" fill="#4c1d95">3. Surcharges de pages (plugin → app → Eject)</text>
+<text x="70" y="469.5" font-size="9.2" fill="#5b21b6">Remplace chargeur et rendu seuls ; garde chemin/ACL ; bloque doublons</text>
+
+<line x1="259" y1="478" x2="259" y2="489" stroke="#059669" stroke-width="1.4" marker-end="url(#pop-arrow-green-fr)"/>
+
+<!-- Step B4 -->
+<rect x="58" y="492" width="402" height="40" rx="7" fill="#ffffff" stroke="#86efac"/>
+<text x="70" y="508.5" font-size="10.5" font-weight="700" fill="#065f46">4. Surcharges barre / menu et validation des raccourcis</text>
+<text x="70" y="524.5" font-size="9.2" fill="#475569">Vérifie que chaque routeId pointe une vraie page ; filtre les cibles exclues</text>
+
+<!-- ========================================================= -->
+<!-- RIGHT COLUMN: Server API Dedupe & In-Place Override       -->
+<!-- ========================================================= -->
+<g filter="url(#pop-shadow-fr)">
+  <rect x="510" y="80" width="462" height="476" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="528" y="106" font-size="13" font-weight="700" fill="#1e3a8a">Pipeline /api : déduplication et surcharge</text>
+<rect x="820" y="91" width="136" height="20" rx="10" fill="#dbeafe"/>
+<text x="888" y="105" text-anchor="middle" font-size="9.8" font-weight="600" fill="#1d4ed8">@nocobase/app-server</text>
+
+<!-- Step S1 -->
+<rect x="528" y="122" width="426" height="58" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="542" y="142" font-size="10.8" font-weight="700" fill="#1e3a8a">1. Construire le routeur /api unifié et collecter les sources</text>
+<text x="542" y="158" font-size="9.4" fill="#1e40af">Monter middlewares de base et rate limit → collecter scope: 'api'</text>
+<text x="542" y="172" font-size="9.3" fill="#475569">Ajouter /swagger, /cli intégrés et forwardedApiRoutes de boot()</text>
+
+<line x1="741" y1="180" x2="741" y2="191" stroke="#2563eb" stroke-width="1.4" marker-end="url(#pop-arrow-blue-fr)"/>
+
+<!-- Step S2 -->
+<rect x="528" y="194" width="426" height="60" rx="9" fill="#fffbeb" stroke="#f59e0b"/>
+<text x="542" y="214" font-size="10.8" font-weight="700" fill="#92400e">2. Déduplication normalisée (assertNoDuplicateApiRoutes)</text>
+<text x="542" y="231" font-size="9.4" fill="#b45309">Normalise /users/:id et /users/:userId en un motif ; endpoints seuls</text>
+<text x="542" y="246" font-size="9.2" font-weight="600" fill="#b91c1c">Bloque le démarrage sur tout doublon méthode+motif (sans masquage Hono)</text>
+
+<line x1="741" y1="254" x2="741" y2="265" stroke="#2563eb" stroke-width="1.4" marker-end="url(#pop-arrow-blue-fr)"/>
+
+<!-- Step S3: Core Override Planning -->
+<rect x="528" y="268" width="426" height="128" rx="9" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.3"/>
+<text x="542" y="289" font-size="10.8" font-weight="700" fill="#4c1d95">3. Planifier les surcharges (planApiRouteOverrides)</text>
+
+<rect x="542" y="299" width="194" height="54" rx="7" fill="#ffffff" stroke="#c4b5fd"/>
+<text x="639" y="317" text-anchor="middle" font-size="10.2" font-weight="700" fill="#4c1d95">Standard : en place</text>
+<text x="639" y="333" text-anchor="middle" font-size="9.1" fill="#5b21b6">Remplace /users/:userId sur place</text>
+<text x="639" y="346" text-anchor="middle" font-size="9.1" fill="#64748b">Préserve /users/options avant</text>
+
+<rect x="746" y="299" width="194" height="54" rx="7" fill="#ffffff" stroke="#c4b5fd"/>
+<text x="843" y="317" text-anchor="middle" font-size="10.2" font-weight="700" fill="#4c1d95">Générique : intercepter</text>
+<text x="843" y="333" text-anchor="middle" font-size="9.1" fill="#5b21b6">Insère avant le catch-all /auth/*</text>
+<text x="843" y="346" text-anchor="middle" font-size="9" fill="#64748b">Reprend ce seul chemin ; reste suit</text>
+
+<rect x="542" y="361" width="398" height="26" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+<text x="741" y="378" text-anchor="middle" font-size="9.2" font-weight="600" fill="#991b1b">Rejette orphelines, routes app/transférées, doublons, use() et all()</text>
+
+<line x1="741" y1="396" x2="741" y2="407" stroke="#2563eb" stroke-width="1.4" marker-end="url(#pop-arrow-blue-fr)"/>
+
+<!-- Step S4 -->
+<rect x="528" y="410" width="426" height="58" rx="9" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="542" y="430" font-size="10.8" font-weight="700" fill="#065f46">4. Monter /api avant les routes racine</text>
+<text x="542" y="446" font-size="9.4" fill="#047857">Appliquer le plan et apiNotFoundHandler → monter /api sur la racine</text>
+<text x="542" y="460" font-size="9.2" fill="#475569">Monter les routes racine en dernier pour éviter toute capture SPA /*</text>
+
+<line x1="741" y1="468" x2="741" y2="479" stroke="#2563eb" stroke-width="1.4" marker-end="url(#pop-arrow-blue-fr)"/>
+
+<!-- Step S5 -->
+<rect x="528" y="482" width="426" height="60" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="542" y="502" font-size="10.8" font-weight="700" fill="#0f172a">5. Attacher introspection et docs (apiDocs.attach)</text>
+<text x="542" y="518" font-size="9.4" fill="#334155">Génère OpenAPI et le manifeste de routes après toutes les surcharges</text>
+<text x="542" y="532" font-size="9.2" fill="#64748b">/api/swagger, /api/cli/manifest et inspectApiRoutes() alignés au réel</text>
+
+<!-- Bottom Guard Banner -->
+<rect x="28" y="570" width="944" height="36" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="500" y="592.5" text-anchor="middle" font-size="10.3" font-weight="600" fill="#92400e">Aucun échec silencieux : doublons de routes, surcharges orphelines, React Providers inter-couches et cycles bloquent au démarrage</text>
+</svg>

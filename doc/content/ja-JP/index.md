@@ -15,6 +15,14 @@ description: NocoBase は、AI で業務システムを開発するためのオ�
 
 <section class="doc-home-card">
 
+## [開発マニュアル](develop/index.md)
+
+アプリ、プラグイン、ポータルのソース開発から、フレームワーク設計とリファレンスまで。
+
+</section>
+
+<section class="doc-home-card">
+
 ## [NocoBase Studio](studio/index.md)
 
 企業全体で導入し、必要に応じて組み合わせる AI アプリ開発・デリバリープラットフォーム。

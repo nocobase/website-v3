@@ -15,6 +15,14 @@ Tạo và khởi chạy ứng dụng, xây dựng tính năng nghiệp vụ cùn
 
 <section class="doc-home-card">
 
+## [Phát triển](develop/index.md)
+
+Xây dựng ứng dụng, plugin và portal trực tiếp trong mã nguồn, đồng thời tra cứu cơ chế framework và tài liệu tham chiếu.
+
+</section>
+
+<section class="doc-home-card">
+
 ## [NocoBase Studio](studio/index.md)
 
 Nền tảng phát triển và bàn giao ứng dụng AI cho doanh nghiệp, triển khai tập trung cùng NocoBase và áp dụng linh hoạt theo nhu cầu.

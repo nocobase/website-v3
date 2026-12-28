@@ -1,37 +1,81 @@
 {
-  "title": "Server",
+  "title": "Serveur",
   "pages": [
     {
       "type": "page",
-      "path": "routes-and-apis"
+      "path": "services-and-container"
     },
     {
       "type": "page",
-      "path": "validation-and-errors"
+      "path": "configuration"
     },
     {
       "type": "page",
-      "path": "services-and-providers"
+      "path": "routes"
     },
     {
       "type": "page",
-      "path": "auth-permissions-and-data-scopes"
+      "path": "authentication"
     },
     {
       "type": "page",
-      "path": "workflows-and-lifecycle"
+      "path": "authorization"
     },
     {
       "type": "page",
-      "path": "background-tasks-and-queues"
+      "path": "jobs"
     },
     {
       "type": "page",
-      "path": "realtime-and-messaging"
+      "path": "scheduler"
     },
     {
       "type": "page",
-      "path": "localization"
+      "path": "queues"
+    },
+    {
+      "type": "page",
+      "path": "message-broker"
+    },
+    {
+      "type": "page",
+      "path": "concurrency"
+    },
+    {
+      "type": "page",
+      "path": "state-machine"
+    },
+    {
+      "type": "page",
+      "path": "cache"
+    },
+    {
+      "type": "page",
+      "path": "realtime"
+    },
+    {
+      "type": "page",
+      "path": "logging"
+    },
+    {
+      "type": "page",
+      "path": "i18n"
+    },
+    {
+      "type": "page",
+      "path": "id-generator"
+    },
+    {
+      "type": "page",
+      "path": "file-storage"
+    },
+    {
+      "type": "page",
+      "path": "notifications"
+    },
+    {
+      "type": "page",
+      "path": "audit-logs"
     }
   ]
 }

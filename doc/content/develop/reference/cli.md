@@ -3,7 +3,7 @@ title: CLI reference
 metaDescription: "Reference for the NocoBase 3 application CLI (pnpm nocobase), package quality scripts, configuration and store editing, database and backup operations, OpenAPI/authorization/locale checks, plugin registration and eject, skills sync, and JSON automation."
 ---
 
-This page covers the application's `nocobase` command (`@nocobase/app-cli`) and default template `package.json` scripts. Separate scaffolding and deployment tools create apps, create plugins or install production releases: see [Create and start an app](../../manual/start/create-and-start.md), [Create and structure a plugin](../plugins/start/create-and-structure.md) and [Deployment](../../manual/operations/deployment/overview.md).
+This page covers the application's `nocobase` command (`@nocobase/app-cli`), default template `package.json` scripts, and the `@nocobase/create-plugin` and `@nocobase/create-portal` scaffolders. For app creation and production deployment, see [Create and start an app](../../manual/start/create-and-start.md) and [Deployment](../../manual/operations/deployment/overview.md); for hands-on development, see [Write your first plugin](../plugins/start/first-plugin.md) and [Write your first portal](../portal/start/first-portal.md).
 
 ## Entry points
 
@@ -132,7 +132,7 @@ pnpm nocobase collections doctor
 - **Preview with `--dry-run`:** `db apply`, `db rollback`, `db redo`, `db reset` and `db repair` support `--dry-run`, which modifies nothing (not even creating a missing SQLite file) and returns `result.plan`.
 - **Non-interactive safety (`--force`):** `db reset`, `db rollback`, `db redo` and `db repair` refuse without `--force` outside an interactive terminal (`error.code: FORCE_REQUIRED`, exit code `2`), returning the exact plan in `error.details.plan`. Never add `--force` blindly against meaningful data — `db reset` drops all managed tables.
 - **Lock handling:** If a migration lock is held, commands fail with `DATABASE_LOCKED` and report `lockedBy`, `heartbeatAt` and `expired`. Only run `db unlock --force` after confirming no active migration process is running.
-- **Sample data:** `db sample` loads pending sample seeds (`sample: true`) and `sampleDataToken` registrations in development; it is refused in production deployments. See [Migrations and seeds](../app/database/migrations-and-seeds.md).
+- **Sample data:** `db sample` loads pending sample seeds (`sample: true`) and `sampleDataToken` registrations in development; it is refused in production deployments. See [Migrations and seeds](../app/database/migrations.md).
 
 ## OpenAPI, authorization and locale checks
 
@@ -146,7 +146,7 @@ pnpm nocobase locales check
 
 - **`openapi check` / `openapi export`:** Boot the application offline against temporary SQLite databases (with in-process queue, jobs and realtime backends), validate every application route's `describeRoute()`, schemas, `$ref` resolution and built-in Agent read policy (`runToken` or `'x-agent-read-opt-out'`), or write the OpenAPI 3.1 document to stdout/`--output`. Pass `--all` to also check plugin and framework routes, and `--verbose` to show application logs on stderr. Match `APP_SERVER_PORT` and `APP_BASE_PATH` when comparing offline exports with a running server's `/api/swagger`.
 - **`authorization check`:** Statically analyzes application and plugin sources without starting the app to catch mixed authorization surfaces, missing page/resource bindings, label issues and grant inconsistencies. Dynamic runtime checks still require automated tests.
-- **`locales check`:** Verifies client and server locale definitions match. See [Testing and checks](../app/engineering/testing-and-checks.md).
+- **`locales check`:** Verifies client and server locale definitions match. See [Testing and checks](../app/testing.md).
 
 ## Plugins, `plugin eject`, packages and Skills
 
@@ -163,13 +163,54 @@ pnpm nocobase skills sync --dry-run
 ```
 
 - Preinstalled optional plugins live in `devDependencies` and provide Agent Skills; `plugin register` moves them into active registration, `plugin unregister` disables them while retaining development files and Skills, and `plugin remove` uninstalls the package and cleans up synchronized Skills.
-- **`plugin eject`:** Accepts short plugin names (such as `users`) and never executes plugin code. Modes include `--list`, `<package> <unit...>`, `--remove`, `--status`, `--merged`, `--check` and `--sync`, all previewable with `--dry-run`. Ejected files live under `client/overrides/` and `server/overrides/` with generated `index.ts` registries. See [Plugin management](../app/capabilities/plugin-management.md) and [Plugin eject](../app/capabilities/plugin-eject.md).
+- **`plugin eject`:** Accepts short plugin names (such as `users`) and never executes plugin code. Modes include `--list`, `<package> <unit...>`, `--remove`, `--status`, `--merged`, `--check` and `--sync`, all previewable with `--dry-run`. Ejected files live under `client/overrides/` and `server/overrides/` with generated `index.ts` registries. See [Plugin management](../plugins/delivery/build-and-publish.md) and [Plugin eject](../plugins/delivery/source-customization.md).
 - **`skills sync`:** Regenerates `.agents/skills/` (and `.claude/skills/`) from installed NocoBase packages and plugins. Never edit synchronized copies directly; edit source Skills in the package and re-sync. See [Plugin Skills](../plugins/delivery/plugin-skills.md).
+
+## Plugin scaffolder (`@nocobase/create-plugin`)
+
+Run from an existing App root to scaffold a local plugin under `packages/app-plugin-<name>/` and wire it into the pnpm workspace (pass at least one `--with` or `--empty`; they cannot be combined):
+
+```bash
+pnpm create @nocobase/plugin@beta <name> (--with <capability>... | --empty) [options]
+```
+
+| Option | Purpose |
+| --- | --- |
+| `--with <capability>` | Repeatable capability selector (`all` selects all 12): `database`, `server.service-providers`, `server.routes`, `server.jobs`, `server.locales`, `client.routes`, `client.components`, `client.service-providers`, `client.react-providers`, `client.locales`, `cli`, `skills` |
+| `--empty` | Generate only the package foundation with no runtime entrypoints |
+| `--dir <directory>` | Target App directory explicitly (defaults to current working directory) |
+| `--display-name <name>` / `--description <text>` | Set human-readable package display name and description |
+| `--no-install` | Write plugin and root workspace edits without running `pnpm install` |
+| `--dry-run` / `--json` | Validate and preview without writing, or emit the standard JSON envelope (branch on `error.code`) |
+
+Short names (such as `audit-log`) default to `@nocobase/app-plugin-audit-log`; pass a full scoped name (such as `@my-company/app-plugin-audit-log`) to preserve your organization scope. See [Plugin structure](../plugins/start/plugin-structure.md) for the directory and entry mapping of each capability.
+
+## Portal scaffolder (`@nocobase/create-portal`)
+
+Run from an Enterprise App root where `@nocobase/app-plugin-multi-portal` is installed and registered on both Client and Server to scaffold a local portal under `packages/app-portal-<name>/`, install dependencies, and register its Client and Server entries:
+
+```bash
+pnpm create @nocobase/portal@beta <name> [options]
+```
+
+| Option | Purpose |
+| --- | --- |
+| `--dir <directory>` | Target App directory explicitly (defaults to current working directory) |
+| `--template minimal` | Portal template (only `minimal` is currently supported) |
+| `--title <locale=text>` | Localized portal title, repeatable (bare text defaults to `en-US`; use `en-US=A=B` when English text contains `=`) |
+| `--description <locale=text>` | Localized portal description, repeatable (may be empty) |
+| `--key <key>` | Custom URL segment for `/portals/<key>` and `/api/portals/<key>` (defaults to short package name without `app-portal-`; keep stable after publishing) |
+| `--icon <name>` | Supported built-in icon name (12 supported icons; defaults to `LayoutGrid`) |
+| `--tone <n>` | Integer chart tone from `1` to `5` (defaults to `1`) |
+| `--no-install` | Write files only and print follow-up `pnpm install` and `plugin register` commands |
+| `--dry-run` / `--json` | Validate and preview the plan and `result.nocobase` without writing, or emit machine-readable JSON |
+
+Generated portals start uninstalled; install and enable them under **System settings › Portals** after database initialization. See [Write your first portal](../portal/start/first-portal.md) and [Portal structure](../portal/start/portal-structure.md).
 
 ## Application commands and branded business CLI
 
-- **Application commands (`app` topic):** Files under `cli/commands/` map directly to `pnpm nocobase app ...` (for example, `cli/commands/orders/sync.ts` → `pnpm nocobase app orders sync`). Plugins register commands under their own topic (package name without scope and `app-plugin-` prefix). See [Commands](../app/ai-and-cli/commands.md) and [CLI extensions](../plugins/delivery/cli-extensions.md).
-- **Branded application CLI (`nocobase.cli`):** Configured in `package.json` under `nocobase.cli` and powered by `@nocobase/app-cli-client`, this standalone CLI lets people and external coding agents sign in via browser device authorization and call endpoints published by `GET /api/cli/manifest`. Use `pnpm nocobase cli link` for local `pnpm exec <bin>` testing and `pnpm nocobase cli build --universal` (or `--runner`) to build distributable tarballs. See [Application CLI client](../app/ai-and-cli/app-cli.md).
+- **Application commands (`app` topic):** Files under `cli/commands/` map directly to `pnpm nocobase app ...` (for example, `cli/commands/orders/sync.ts` → `pnpm nocobase app orders sync`). Plugins register commands under their own topic (package name without scope and `app-plugin-` prefix). See [Commands](../app/cli/app-commands.md) and [CLI extensions](../plugins/extensions/cli.md).
+- **Branded application CLI (`nocobase.cli`):** Configured in `package.json` under `nocobase.cli` and powered by `@nocobase/app-cli-client`, this standalone CLI lets people and external coding agents sign in via browser device authorization and call endpoints published by `GET /api/cli/manifest`. Use `pnpm nocobase cli link` for local `pnpm exec <bin>` testing and `pnpm nocobase cli build --universal` (or `--runner`) to build distributable tarballs. See [Application CLI client](../app/cli/app-cli.md).
 
 ## JSON output, exit codes and automation
 

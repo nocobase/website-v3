@@ -1,0 +1,35 @@
+{
+  "title": "Kapabilitas ekstensi",
+  "pages": [
+    {
+      "type": "page",
+      "path": "server",
+      "title": "Server"
+    },
+    {
+      "type": "page",
+      "path": "client",
+      "title": "Client"
+    },
+    {
+      "type": "page",
+      "path": "cli",
+      "title": "CLI"
+    },
+    {
+      "type": "page",
+      "path": "database",
+      "title": "Basis data"
+    },
+    {
+      "type": "page",
+      "path": "configuration",
+      "title": "Konfigurasi"
+    },
+    {
+      "type": "page",
+      "path": "i18n",
+      "title": "Internasionalisasi"
+    }
+  ]
+}

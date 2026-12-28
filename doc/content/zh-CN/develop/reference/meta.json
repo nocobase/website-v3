@@ -1,13 +1,17 @@
 {
-  "title": "技术参考",
+  "title": "参考",
   "pages": [
     {
       "type": "page",
-      "path": "api-and-http-conventions"
+      "path": "packages-and-plugins"
     },
     {
       "type": "page",
-      "path": "cli"
+      "path": "service-tokens"
+    },
+    {
+      "type": "page",
+      "path": "http-api"
     },
     {
       "type": "page",
@@ -15,15 +19,11 @@
     },
     {
       "type": "page",
+      "path": "cli"
+    },
+    {
+      "type": "page",
       "path": "project-conventions"
-    },
-    {
-      "type": "page",
-      "path": "packages-and-plugins"
-    },
-    {
-      "type": "page",
-      "path": "faq"
     }
   ]
 }

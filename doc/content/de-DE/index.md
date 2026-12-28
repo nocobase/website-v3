@@ -15,6 +15,14 @@ Erstellen und starten Sie eine Anwendung, entwickeln Sie Geschäftsfunktionen mi
 
 <section class="doc-home-card">
 
+## [Entwickeln](develop/index.md)
+
+Entwickeln Sie Anwendungen, Plugins und Portale direkt im Quellcode und vertiefen Sie Framework-Mechanismen und Referenzen.
+
+</section>
+
+<section class="doc-home-card">
+
 ## [NocoBase Studio](studio/index.md)
 
 Enterprise-Plattform für KI-gestützte Anwendungsentwicklung und Auslieferung – zentral neben NocoBase betrieben und bei Bedarf hinzuschaltbar.

@@ -1,153 +1,197 @@
 ---
 title: Configuration de l'application
-metaDescription: "Partez du fichier config.yml généré à l'installation, comprenez le store de configuration dynamique (config.store.type=database), découvrez les réglages modifiables en ligne ainsi que le modèle en quatre couches, les verrous, la CLI et la rotation de secrets.keys."
+metaDescription: "Découvrez quels paramètres de déploiement NocoBase 3 doivent être définis dans config.yml ou par variables d'environnement, quels réglages quotidiens se modifient directement dans System settings, ainsi que les verrous d'exploitation, les commandes CLI courantes et la rotation des clés maîtresses secrets.keys."
 ---
 
-La configuration de l'application pilote le fonctionnement de NocoBase 3 : connexions aux bases de données, clés maîtresses de chiffrement, stockage de fichiers, apparence, méthodes de connexion et canaux de notification. Ce guide suit l'ordre dans lequel vous y êtes confronté après l'installation d'une application.
+NocoBase 3 active par défaut le store de configuration en base de données (`config.store.type: database`). Lors du déploiement ou de l'ajustement de l'infrastructure sous-jacente, il vous suffit de définir les paramètres essentiels de démarrage et d'infrastructure dans `config.yml` (ou via des variables d'environnement) dans le répertoire de déploiement. Les réglages d'exploitation quotidienne (apparence, méthodes de connexion, notifications, messagerie, etc.) peuvent être **modifiés directement dans System settings depuis l'interface**, sans toucher aux fichiers de configuration.
 
-## Installation et fichier config.yml
+## Ce qui doit être configuré dans `config.yml` (ou par variables d'environnement)
 
-Lorsque vous créez et initialisez une application, NocoBase génère un fichier `config.yml` à la racine du projet (accompagné du modèle commenté de référence `config.example.yml`). S'il est absent, exécutez `pnpm nocobase config init` pour le créer.
+Les paramètres ci-dessous doivent être prêts avant le démarrage ou relèvent de l'infrastructure sous-jacente. Ils ne peuvent pas être modifiés depuis l'interface d'administration ; inscrivez-les dans `config.yml` (ou injectez-les via des variables d'environnement), puis **redémarrez l'application** pour que les changements prennent effet.
 
-Les sections que vous modifiez le plus souvent dans `config.yml` sont :
+### 1. Requis pour le premier lancement en production
 
-| Section | Rôle |
-| --- | --- |
-| `app.publicOrigin` | Schéma, hôte et port publics utilisés par les navigateurs (sans chemin de montage tel que `/main`), utilisés pour les callbacks et liens |
-| `database` | Dialecte et connexion par défaut à la base de données (SQLite, PostgreSQL, MySQL, etc.) ; requis avant le premier démarrage |
-| `secrets.keys` | Clés maîtresses servant à dériver les secrets de session et à chiffrer les paramètres sensibles stockés |
-| `users.initialAdmin` | Compte administrateur initial créé uniquement lors de l'initialisation d'une table utilisateurs vide (le modifier ensuite ne réinitialise pas les comptes existants) |
-| `drive` | Disques de stockage de fichiers — dossier local `storage/` par défaut, ou S3 / Alibaba Cloud OSS en production (voir [Stockage de fichiers](../foundation/file-storage.md)) |
-| `logging` / `api` | Niveaux et rotation des journaux, limites de taille de requête, délais d'expiration et limitation de débit |
-| `config` | Store de configuration dynamique, verrous en lecture seule `config.locked` et synchronisation multi-instances |
+| Paramètre | Rôle | Variable d'environnement |
+| --- | --- | --- |
+| `server` | Adresse d'écoute HTTP (`host`, par défaut `127.0.0.1`) et port (`port`, par défaut `13000`) | `APP_SERVER_HOST`, `APP_SERVER_PORT` |
+| `app.publicOrigin` | Schéma, hôte et port exposés au navigateur (**sans chemin de montage tel que `/main`**), utilisés pour les callbacks d'authentification et les vérifications d'origine ; un écart renvoie `403 INVALID_ORIGIN` à la connexion | `APP_PUBLIC_ORIGIN` (utiliser `APP_BASE_PATH` pour le chemin de montage) |
+| `database` | Connexion de base de données par défaut et dialecte (SQLite, PostgreSQL, MySQL, SQL Server, Oracle) | `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSL` |
+| `secrets.keys` | Liste versionnée des clés maîtresses de chiffrement (clé active en premier), utilisée pour dériver les clés de session de connexion et sceller les identifiants stockés | `SECRETS_KEYS` |
+| `users.initialAdmin` | Compte administrateur initial créé au premier démarrage lorsque la table des utilisateurs est vide (le modifier ultérieurement ne réinitialise pas les comptes existants) | `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_PASSWORD` |
 
-Gardez trois règles à l'esprit lorsque vous éditez `config.yml` :
+Un extrait minimal typique d'un fichier `config.yml` de production ressemble à ceci (injectez les mots de passe via des variables d'environnement plutôt que de les enregistrer en clair) :
 
-- **Ne le commitez jamais dans Git** : `config.yml` contient généralement des mots de passe de base de données et des clés maîtresses ; conservez-le uniquement sur l'environnement cible.
-- **YAML ne développe pas `${VAR}`** : écrire `${DB_PASSWORD}` dans `config.yml` enregistre littéralement cette chaîne. Pour injecter des valeurs depuis l'environnement, définissez directement la variable d'environnement déclarée (lancez `pnpm nocobase config env` pour lister les noms pris en charge).
-- **Validez avant de redémarrer** : les changements de démarrage nécessitent un redémarrage ; exécutez d'abord `pnpm nocobase config check` pour vérifier la syntaxe, les règles et la connectivité à la base de données.
+```yaml
+server:
+  host: 127.0.0.1
+  port: 13000
 
-## Activer le store de configuration dynamique
+app:
+  publicOrigin: https://apps.example.com
 
-Avec `config.yml` seul, modifier le titre de l'application, les options de connexion ou les canaux e-mail impose d'éditer un fichier sur le serveur puis de redémarrer. Pour permettre aux administrateurs de **modifier des réglages en ligne** — conservés après redémarrage et synchronisés entre instances — NocoBase utilise un store de configuration dynamique.
+database:
+  default: main
+  connections:
+    main:
+      dialect: postgres
+      host: 127.0.0.1
+      port: 5432
+      database: nocobase
+      username: nocobase
+      # Injecter le mot de passe via la variable d'environnement DB_PASSWORD
 
-Les modèles officiels enregistrent `@nocobase/app-plugin-config` avec une connexion de base de données par défaut ; le mode **`database` est donc activé par défaut**. Dans une configuration personnalisée ou pour le déclarer explicitement, renseignez `config.yml` :
+secrets:
+  keys:
+    - version: 1
+      key: "<clé hexadécimale de 64 caractères générée avec openssl rand -hex 32>"
+
+users:
+  initialAdmin:
+    username: nocobase
+    email: admin@example.com
+    # Injecter le mot de passe initial via la variable d'environnement INITIAL_ADMIN_PASSWORD
+```
+
+> [!CAUTION] Distinguer la syntaxe de `secrets.keys` entre YAML et variables d'environnement
+> Dans `config.yml`, `secrets.keys` doit être écrit sous forme de tableau d'objets (`- version` / `key`) comme ci-dessus, et non comme des chaînes `version:key`. Seule la variable d'environnement `SECRETS_KEYS` utilise des paires `version:key` séparées par des virgules (par exemple `SECRETS_KEYS=2:<new-key>,1:<old-key>`).
+
+### 2. Configuration d'infrastructure optionnelle
+
+Les déploiements mono-instance fonctionnent immédiatement avec les valeurs par défaut. Ajoutez les sections ci-dessous dans `config.yml` selon vos besoins de production :
+
+| Section | Quand la configurer | Remarques |
+| --- | --- | --- |
+| `drive` | Stocker des pièces jointes sur S3 ou Alibaba Cloud OSS | Utilise le disque local `storage/` par défaut ; la page d'administration [Stockage de fichiers](../foundation/file-storage.md) permet l'inspection en lecture seule et les tests de connectivité, tandis que les définitions de disques s'éditent dans `config.yml` |
+| `logging` | Ajuster la durée de rétention des journaux, la taille maximale des fichiers ou le formatage console | `logging.level` peut être modifié à chaud via la CLI ; la rotation des fichiers et les formats de sortie nécessitent de modifier `config.yml` puis de redémarrer |
+| `api` | Appliquer des limites globales de corps de requête, des délais d'expiration ou une limitation de débit API | Contrôle `bodyLimit`, `timeout` et `rateLimit` (variables d'environnement `API_BODY_LIMIT`, `API_TIMEOUT`) |
+| `audit.transports` | Activer la collecte des événements d'audit | Désactivée par défaut ; configurez des fichiers `.jsonl` locaux (`driver: file`) ou le stockage d'audit en base de données Enterprise (`driver: database`, voir [Journaux d'audit](../foundation/audit-logs.md)) |
+| **Backends partagés de cluster** | Exploiter des déploiements multi-instances en haute disponibilité | Inclut l'attribution par nœud de `snowflake.workerId` ainsi que les backends partagés Enterprise Redis / RabbitMQ (`caching`, `concurrency`, `jobs`, `queue`, `realtime`, `messageBroker`) ; voir [Déploiement en cluster](cluster/overview.md) |
+
+## Initialiser et éditer `config.yml`
+
+La création et l'initialisation d'une application génèrent `config.yml` ainsi que le modèle de référence commenté `config.example.yml` dans le répertoire racine. Si un répertoire de déploiement ne dispose pas encore de fichier de configuration, lancez l'assistant d'initialisation :
+
+```bash
+# Choisir un dialecte de base de données de façon interactive, tester la connectivité et générer la première clé maîtresse secrets.keys
+pnpm nocobase config init
+
+# Environnements non interactifs (conteneurs ou scripts) : indiquer directement le dialecte
+pnpm nocobase config init --dialect sqlite
+pnpm nocobase config init --dialect postgres
+```
+
+Gardez quatre règles à l'esprit lors de la maintenance des fichiers de configuration :
+
+- **Ne commitez jamais `config.yml` ni `.env` dans Git** : ils contiennent généralement des mots de passe de base de données et des clés maîtresses. Conservez-les uniquement dans le répertoire de déploiement de chaque environnement et ne commitez que `config.example.yml`.
+- **YAML ne développe pas `${VAR}`** : écrire `${DB_PASSWORD}` dans `config.yml` est lu comme une chaîne littérale (`config check` émet un avertissement). Pour injecter des valeurs depuis l'environnement, placez-les dans `.env` / `.env.local` dans le répertoire de déploiement ou transmettez directement des variables d'environnement de processus (ordre de chargement : `.env < .env.local < environnement du processus` ; `.env` prend en charge l'expansion `$VAR` / `${VAR}`).
+- **Les chemins de fichiers personnalisés sont pris en charge** : définissez `APP_CONFIG_FILE` pour charger un fichier de configuration depuis un autre chemin (les chemins relatifs sont résolus depuis la racine de déploiement). Si la variable n'est pas définie, NocoBase recherche dans l'ordre `config.yml`, `config.yaml`, `config.toml` et `config.json`. Dans les déploiements conteneur ou PaaS minimalistes, vous pouvez omettre entièrement `config.yml` et tout configurer par variables d'environnement.
+- **Les modifications de fichiers nécessitent un redémarrage** : redémarrez l'application après avoir modifié `config.yml`, `.env` ou les variables d'environnement.
+
+## Paramètres modifiables directement dans l'interface (sans toucher à `config.yml`)
+
+Une fois l'application démarrée, les réglages quotidiens des modules ci-dessous sont enregistrés par défaut dans le store de configuration en base de données. Les administrateurs peuvent les modifier directement dans **System settings**. Les identifiants sont chiffrés automatiquement, chaque champ prend en charge **Reset to default**, et les changements se synchronisent automatiquement sur l'ensemble d'un cluster multi-instances (interrogation toutes les 30 secondes par défaut, sans édition de fichier par serveur) :
+
+| Page System settings | Paramètres modifiables en ligne | Application des changements |
+| --- | --- | --- |
+| [Apparence](../foundation/appearance.md) (`/settings/appearance`) | Titre de l'application, langue par défaut, logo / favicon / filigrane, jeu de couleurs et thème par défaut, variante du menu latéral et pied de page | À chaud |
+| [Authentification](../foundation/authentication.md) (`/settings/authentication`) | Inscription autonome, politique de mot de passe et réinitialisation par e-mail, politique de session, méthodes de connexion OAuth / SSO / LDAP | Options courantes à chaud ; options bas niveau au redémarrage |
+| [Clés API](../foundation/api-keys.md) (`/settings/api-keys`) | Durée de vie maximale et par défaut des clés personnelles, autorisation de l'option « Same as my permissions » (mêmes permissions que moi), nombre de jours d'inactivité avant désactivation automatique | À chaud |
+| [Notifications](../foundation/notifications.md) (`/settings/notifications`) | Notifications intégrées à l'application, canaux e-mail et serveurs d'envoi partagés, webhooks, SMS et canaux web-push | À chaud |
+| [Messagerie](../foundation/mail.md) (`/settings/mail`) | Fournisseurs Gmail / Microsoft 365 / IMAP / SMTP, politiques de synchronisation et paramètres de compte | À chaud |
+| [Tâches planifiées](../foundation/schedules.md) (`/settings/automation/schedules`) | Durée de rétention de l'historique d'exécution en jours, nombre maximal d'exécutions conservées par tâche et politiques associées | À chaud (un changement de backend du planificateur nécessite un redémarrage) |
+| [CLI et MCP](../foundation/cli-and-mcp.md) (`/settings/mcp`) | Activation globale du serveur MCP, mode lecture seule global et périmètre des modules exposés | À chaud |
+| [Journaux d'audit](../foundation/audit-logs.md) (`/settings/system/audit-logs`, Enterprise) | Durée de rétention des journaux d'audit en base de données | À chaud |
+
+## Contrôles avancés, commandes courantes et protection des clés maîtresses
+
+### Ordre de priorité et verrous d'exploitation
+
+Lorsqu'un même paramètre est défini à plusieurs endroits, la priorité s'applique toujours du niveau le plus faible au plus élevé :
+
+```text
+Valeurs par défaut du code  <  config.yml  <  Modifications admin en ligne (base de données)  <  Variables d'environnement
+```
+
+Retenez trois règles pour l'exploitation quotidienne :
+
+- **Les variables d'environnement verrouillent les contrôles de l'interface** : lorsqu'un conteneur ou `.env` injecte une variable d'environnement déclarée, elle surcharge à la fois `config.yml` et les modifications en ligne, et le champ correspondant dans System settings passe automatiquement en lecture seule.
+- **Verrouiller des éléments précis ou désactiver toute édition en ligne** : ajoutez des chemins à `config.locked` dans `config.yml` pour empêcher les administrateurs de modifier des exigences de conformité depuis l'interface. Pour les déploiements GitOps stricts interdisant toute modification en ligne, définissez `config.store.type` sur `none` (ou `APP_CONFIG_STORE=none`) :
 
 ```yaml
 config:
   store:
-    type: database # Activé par défaut ; définir à none pour désactiver l'édition en ligne
-```
-
-Vous pouvez également le basculer via `APP_CONFIG_STORE=database` ou `APP_CONFIG_STORE=none`. Points clés :
-
-- **Chiffrement automatique des secrets** : les valeurs sensibles enregistrées en ligne (mots de passe SMTP, secrets OAuth, clés privées web-push) sont scellées avec `secrets.keys` avant écriture en base et masquées dans l'interface comme dans la CLI ; configurez et sauvegardez donc soigneusement `secrets.keys`.
-- **Synchronisation multi-instances** : lorsqu'une instance enregistre une modification, les autres récupèrent la nouvelle révision par interrogation toutes les 30 secondes par défaut (`config.sync.pollIntervalMs`), ou immédiatement lorsqu'un adaptateur de notification partagé (`config.notifier.adapter`) est configuré.
-- **Centres de configuration externes** : au-delà du store `database` intégré, des plugins peuvent enregistrer des backends externes tels que Nacos ou Consul.
-- **La désactivation conserve les données enregistrées** : passer `config.store.type` à `none` met en pause les surcharges en ligne et revient à `config.yml` sans supprimer les lignes en base — la réactivation les remet en service. Exécutez `pnpm nocobase config store clear` pour les purger définitivement.
-
-## Paramètres modifiables en ligne
-
-Lorsque le store est activé, chaque fonctionnalité gère ses propres réglages modifiables dans sa page dédiée de **System settings**, sous ses propres permissions d'accès :
-
-| Page System settings | Modifiable en ligne | Application des changements |
-| --- | --- | --- |
-| [Apparence](../foundation/appearance.md) (`/settings/appearance`) | Titre de l'application, langue par défaut, logos / favicon / filigrane, jeu de couleurs et thème par défaut, disposition du menu latéral et pied de page | À chaud |
-| [Authentification](../foundation/authentication.md) (`/settings/authentication`) | Activation de l'inscription/connexion e-mail + mot de passe, réinitialisation du mot de passe, authentificateurs OAuth / SSO / LDAP | Options courantes à chaud ; options bas niveau au redémarrage |
-| [Clés API](../foundation/api-keys.md) (`/settings/api-keys`) | Durée maximale/par défaut des clés personnelles, option « mêmes permissions que moi », désactivation automatique après inactivité | À chaud |
-| [Notifications](../foundation/notifications.md) (`/settings/notifications`) | Boîte de réception intégrée, canaux e-mail et serveurs d'envoi, webhooks, SMS et web-push | À chaud |
-| [Messagerie](../foundation/mail.md) (`/settings/mail`) | Fournisseurs mail (OAuth / IMAP / SMTP), intervalle de synchronisation et taille de lot | À chaud |
-| [Tâches planifiées](../foundation/schedules.md) (`/settings/automation/schedules`) | Durée de rétention de l'historique et nombre maximal d'exécutions par planification | À chaud (un changement de backend nécessite un redémarrage) |
-| [CLI et MCP](../foundation/cli-and-mcp.md) (`/settings/mcp`) | Exposition de l'application comme serveur MCP, limites de requêtes et outils autorisés | À chaud |
-| [Journaux d'audit](../foundation/audit-logs.md) (`/settings/system/audit-logs`, Enterprise) | Durée de rétention des journaux d'audit | À chaud |
-
-Quelques réglages modifiables sans page dédiée (tels que `logging.level` ou `concurrency.default`) peuvent aussi être ajustés en ligne avec `pnpm nocobase config set`. Toute surcharge en ligne peut être annulée à tout moment via **Reset to default** dans l'interface ou `pnpm nocobase config unset <path>` — **n'essayez pas d'effacer une surcharge en enregistrant une chaîne vide**.
-
-## Couches de configuration et ordre de priorité
-
-Lorsque les valeurs par défaut du code, `config.yml`, le Store dynamique et les variables d'environnement coexistent, le schéma ci-dessous illustre leur empilement et quelle couche l'emporte :
-
-::figure config-layers | Couches de configuration et responsabilités dans NocoBase 3
-
-### Quatre couches et trois niveaux de permission
-
-Les couches fusionnent **de gauche à droite (de la priorité la plus faible à la plus élevée)**, chaque couche suivante surchargeant les précédentes :
-
-1. **Valeurs par défaut du code (`server/config/*.ts`)** : définit les valeurs intégrées et classe chaque paramètre dans l'un des trois niveaux (les opérateurs peuvent restreindre les permissions, jamais les assouplir) :
-   - **Bootstrap** : requis avant la connexion à la base de données (`database`, `secrets`, `server`, `config`, `snowflake`) — **jamais modifiable en ligne** ;
-   - **Read-only (par défaut)** : paramètres statiques de déploiement (`app.publicOrigin`, `drive`, `api`) — configurables uniquement dans `config.yml` ou par variables d'environnement ;
-   - **Writable** : explicitement autorisé à évoluer à chaud via l'interface ou la CLI lorsqu'un Store est actif.
-2. **`config.yml`** : la base de référence de déploiement gérée par l'exploitation. Contient les clés bootstrap et en lecture seule, ainsi que d'éventuelles valeurs de base pour les clés modifiables.
-3. **Store (`database` par défaut, ou backend de plugin externe)** : couche dynamique ne stockant **que les clés modifiables effectivement changées en ligne**. Une réinitialisation ou un `unset` revient à `config.yml` ou aux valeurs par défaut du code.
-4. **Variables d'environnement (`ENV`)** : priorité maximale — surcharge à la fois `config.yml` et le Store (idéal pour injecter les secrets conteneur ou appliquer une surcharge d'urgence). Seuls les noms de variables explicitement déclarés sont lus, et les champs surchargés apparaissent en lecture seule dans l'interface.
-
-*(Remarque : les commandes CLI hors ligne peuvent aussi appliquer une surcharge `runtime` transitoire, limitée au processus courant et jamais écrite sur disque.)*
-
-### Deux modes de déploiement : mixte vs statique
-
-- **Mode mixte (par défaut, recommandé)** : conservez `config.store.type: database`. L'exploitation gère les bases de données, clés maîtresses, stockages et paramètres de démarrage dans `config.yml` (ou en variables d'environnement conteneur), tandis que les administrateurs ajustent en ligne l'apparence, la connexion, les notifications et la messagerie avec chiffrement automatique et synchronisation multi-instances.
-- **Mode purement statique (optionnel)** : définissez `config.store.type: none` (ou `APP_CONFIG_STORE=none`). Idéal pour les workflows GitOps stricts interdisant toute modification à chaud — chaque réglage réside dans `config.yml` et les variables d'environnement, et prend effet au redémarrage sans aucune dérive.
-
-Dans les environnements conteneur ou PaaS minimalistes, vous pouvez également vous passer entièrement de `config.yml` et démarrer uniquement via des variables d'environnement combinées au Store.
-
-### Verrous d'exploitation, surcharges d'environnement et diagnostic
-
-- **Verrouiller des clés modifiables (`config.locked`)** : pour empêcher les administrateurs de modifier en ligne certains paramètres modifiables, listez leurs chemins dans `config.yml` :
-
-```yaml
-config:
+    type: database # Définir sur none pour désactiver toute édition en ligne dans l'interface (conserve les lignes existantes du store)
   locked:
     - audit.retentionDays
     - apiKeys.personalMaxDays
 ```
 
-Les champs verrouillés deviennent en lecture seule aussi bien dans l'interface que lors des écritures dans le Store.
+*(Désactiver `store` ne supprime pas les surcharges enregistrées en base de données ; repasser à `database` les réactive. Pour les effacer définitivement, exécutez `pnpm nocobase config store clear`.)*
 
-- **Pourquoi ma modification dans `config.yml` n'a-t-elle pas pris effet ?** Le plus souvent, le Store en base contient une surcharge en ligne ou une variable d'environnement prend le dessus. Lancez une seule vérification `--explain` pour voir la valeur de chaque couche et celle qui l'emporte :
+- **Maintenir des fichiers statiques cohérents entre les instances** : tous les nœuds d'un cluster doivent partager le même `config.yml` (ou les mêmes variables d'environnement statiques) ainsi que des `secrets.keys` strictement identiques, en n'injectant par nœud que `APP_CONFIG_NODE_ID` (et `SNOWFLAKE_WORKER_ID` en mode manuel).
 
-```bash
-pnpm nocobase config get logging.level --explain
-```
+### Commandes d'exploitation courantes
 
-Si le Store masque votre valeur de référence, exécutez `pnpm nocobase config unset logging.level --target store` pour revenir à `config.yml`.
-
-- **Conseil multi-instances** : ne maintenez pas un `config.yml` différent par serveur — partagez un fichier `config.yml` strictement identique (ou un jeu de variables partagé) sur tout le cluster, n'injectez que les variables propres à chaque instance (`APP_CONFIG_NODE_ID`, `SNOWFLAKE_WORKER_ID`) et laissez le Store partagé synchroniser les réglages dynamiques.
-
-## Commandes CLI courantes et rotation des clés
-
-Exécutez `pnpm nocobase ...` dans un projet source (ou `node dist/cli/index.js ...` dans un livrable de production compilé) :
+Exécutez `pnpm nocobase ...` dans un répertoire source ; dans un répertoire de build de production (`dist/`), remplacez le préfixe par `node dist/cli/index.js ...`.
 
 ```bash
-# 1. Validation avant démarrage (règles de config, champs requis et connectivité BDD)
+# 1. Contrôle préalable au redémarrage (valide la syntaxe, les clés requises, les secrets et la connectivité BDD hors SQLite)
 pnpm nocobase config check
+pnpm nocobase config check --connect      # Vérifier aussi la connectivité SQLite
+pnpm nocobase config check --no-connect   # Contrôle statique hors ligne sans connexion BDD
+pnpm nocobase config check --strict       # Quitter avec un code non nul en cas d'avertissement
 
-# 2. Inspecter les valeurs/sources effectives et vérifier les variables d'environnement requises
-pnpm nocobase config get <path> --explain
-pnpm nocobase config env --missing-required
+# 2. Diagnostiquer une modification dans config.yml sans effet et vérifier les variables d'environnement
+pnpm nocobase config get logging.level --explain
+pnpm nocobase config list --status customized     # Lister tous les éléments modifiés en ligne
+pnpm nocobase config env --missing-required       # Vérifier les variables d'environnement requises manquantes
 
-# 3. Modifier ou réinitialiser en sécurité (--target auto route les clés modifiables vers le Store, les autres vers config.yml)
-pnpm nocobase config set logging.level=debug --dry-run
+# 3. Définir des valeurs en toute sécurité ou supprimer une surcharge en ligne pour revenir à config.yml
 pnpm nocobase config set --from-env database.connections.main.password=DB_PASSWORD
-pnpm nocobase config unset logging.level
+pnpm nocobase config unset logging.level --target store
 
-# 4. Inspecter la synchro multi-instances, les redémarrages en attente et les dérives de config
+# 4. Synchronisation de configuration multi-instances et détection de dérive
 pnpm nocobase config status
 
-# 5. Exporter, importer ou vider le Store dynamique (à vider après clonage d'une BDD vers un autre environnement)
+# 5. Exporter, importer ou vider le store de configuration en base (vidage recommandé après clonage d'une BDD vers un autre environnement)
 pnpm nocobase config store export --file config-store.json
 pnpm nocobase config store import config-store.json --dry-run
 pnpm nocobase config store clear
 ```
 
-> [!IMPORTANT]
-> **Rotation de `secrets.keys`** : placez la nouvelle clé de version supérieure (générée via `openssl rand -hex 32`) en premier dans `secrets.keys` tout en **conservant l'ancienne clé** (format variable d'environnement : `SECRETS_KEYS=2:<new>,1:<old>`). Exécutez `pnpm nocobase secrets rotate --dry-run`, puis `pnpm nocobase secrets rotate` pour rechiffrer les secrets stockés, et vérifiez avec `pnpm nocobase secrets status` avant de retirer l'ancienne clé. Changer la clé active invalide les sessions en cours : les utilisateurs devront se reconnecter.
+### Protéger et faire tourner `secrets.keys`
 
-Si la restauration d'une base de données dans un autre environnement journalise `CONFIG_STORE_UNSEALABLE`, les `secrets.keys` de l'environnement cible ne peuvent pas déchiffrer les valeurs scellées ailleurs — restaurez la clé d'origine puis effectuez une rotation, ou remplacez/effacez ces valeurs via `config set --target store --from-env` ou `config store clear`.
+> [!IMPORTANT] Conservez toujours les clés maîtresses existantes lors des mises à niveau et migrations
+> Lors d'une mise à niveau de version ou d'une migration de serveur, conservez toujours vos `secrets.keys` existantes et ne les écrasez jamais avec `config init --force`. Suivez strictement ces quatre étapes lors de la rotation des clés maîtresses :
+>
+> 1. Générez une nouvelle clé hexadécimale de 32 octets (`openssl rand -hex 32`), placez-la **en premier** dans `secrets.keys` avec un numéro de version supérieur et **conservez l'ancienne clé à sa suite** ;
+> 2. Exécutez `pnpm nocobase secrets rotate --dry-run` pour prévisualiser les entrées à rechiffrer ;
+> 3. Exécutez `pnpm nocobase secrets rotate` pour rechiffrer les secrets stockés avec la nouvelle clé (exécutable en toute sécurité pendant que l'application tourne, et reprenable en cas d'interruption) ;
+> 4. Exécutez `pnpm nocobase secrets status` pour vérifier qu'aucune entrée n'utilise plus l'ancienne clé, puis supprimez l'ancienne clé.
+>
+> Le changement de clé maîtresse active invalide les sessions de connexion existantes : les utilisateurs devront se reconnecter.
+
+Si la restauration d'une sauvegarde de base de données dans un nouvel environnement journalise `CONFIG_STORE_UNSEALABLE` au démarrage, les `secrets.keys` du nouvel environnement ne peuvent pas déchiffrer les réglages en ligne scellés dans l'environnement d'origine :
+
+- **Pour conserver les paramètres chiffrés d'origine** : ajoutez l'ancienne clé de l'environnement d'origine à la suite de `secrets.keys` et effectuez la rotation selon les quatre étapes ci-dessus ;
+- **Pour abandonner les surcharges en ligne d'origine** : exécutez `pnpm nocobase config store clear` afin de supprimer les anciennes surcharges, ou réenregistrez les paramètres concernés dans System settings.
+
+## Utiliser un agent de code pour vérifier et modifier la configuration
+
+Dans le répertoire source ou de déploiement de votre application, vous pouvez demander à un agent de code local d'effectuer des audits en lecture seule ou de préparer des modifications de configuration (injectez toujours les mots de passe et les secrets via des variables d'environnement ; ne les collez jamais dans des prompts) :
+
+```prompt
+Effectue une vérification en lecture seule de la configuration actuelle de l'application : exécute config check, config list --status customized et config env --missing-required, puis résume tous les avertissements, variables manquantes ou éléments en attente de redémarrage sans modifier config.yml ni la base de données.
+```
+
+```prompt
+Je souhaite basculer la base de données de production sur PostgreSQL et verrouiller audit.retentionDays ainsi que apiKeys.personalMaxDays contre les modifications en ligne dans l'interface. Donne-moi le diff minimal pour config.yml et les étapes de vérification, en injectant le mot de passe via des variables d'environnement plutôt que d'écrire des mots de passe en clair dans un fichier.
+```
 
 ## Documentation associée
 
-- Personnaliser la marque et la langue par défaut en ligne : [Apparence](../foundation/appearance.md)
-- Configurer les disques locaux et le stockage objet : [Stockage de fichiers](../foundation/file-storage.md)
-- Mise en production et déploiement multi-instances : [Déploiement en production](deployment/overview.md) et [Déploiement en cluster](cluster/overview.md)
-- Référence complète des champs de configuration, variables d'environnement et commandes CLI : [Référence de configuration](../../core/reference/configuration.md) et [Référence CLI](../../core/reference/cli.md)
-- Définir des sections de configuration personnalisées ou des backends Store externes en code : [Développement de la configuration applicative](../../core/developing-apps/configuration-and-settings.md)
+- Gérer l'identité visuelle, l'apparence et la langue par défaut depuis l'interface : [Apparence](../foundation/appearance.md)
+- Configurer le stockage objet et exécuter les tests de connectivité depuis l'interface : [Stockage de fichiers](../foundation/file-storage.md)
+- Mise en production et backends partagés de cluster : [Déploiement en production](deployment/overview.md), [Déploiement en cluster](cluster/overview.md)
+- Les 29 sections intégrées complètes, variables d'environnement et dictionnaire des codes d'erreur : [Référence de configuration](../../develop/reference/configuration.md), [Référence CLI](../../develop/reference/cli.md)
+- Approfondir le modèle de chargement en 5 couches et le développement de configurations personnalisées : [Chargement de la configuration](../../develop/framework/configuration-loading.md), [Configuration serveur](../../develop/app/server/configuration.md)

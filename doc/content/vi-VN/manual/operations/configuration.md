@@ -1,153 +1,197 @@
 ---
 title: Cấu hình ứng dụng
-metaDescription: "Bắt đầu từ tệp config.yml được tạo khi cài đặt, tìm hiểu kho cấu hình runtime (config.store.type=database), các thiết lập có thể chỉnh sửa trực tuyến, mô hình ưu tiên 4 lớp, khóa vận hành, lệnh CLI và xoay vòng secrets.keys."
+metaDescription: "Tìm hiểu những tham số triển khai NocoBase 3 bắt buộc cấu hình trong config.yml hoặc biến môi trường, các thiết lập hằng ngày có thể chỉnh trực tiếp trong System settings, cùng cách dùng khóa vận hành, lệnh CLI thường dùng và xoay vòng khóa chính secrets.keys."
 ---
 
-Cấu hình ứng dụng quyết định cách NocoBase 3 vận hành — từ kết nối cơ sở dữ liệu, khóa mã hóa chính, lưu trữ tệp, giao diện, phương thức đăng nhập cho đến kênh thông báo. Hướng dẫn này đi theo đúng trình tự bạn sẽ gặp sau khi cài đặt một ứng dụng.
+NocoBase 3 bật sẵn kho lưu trữ cấu hình trong cơ sở dữ liệu theo mặc định (`config.store.type: database`). Khi triển khai hoặc điều chỉnh hạ tầng nền tảng, bạn chỉ cần thiết lập các tham số khởi động và hạ tầng thiết yếu trong tệp `config.yml` (hoặc biến môi trường) tại thư mục triển khai. Các thiết lập vận hành hằng ngày (giao diện, phương thức đăng nhập, thông báo, email và nhiều mục khác) có thể **chỉnh sửa trực tiếp trong System settings trên giao diện** mà không cần động vào tệp cấu hình.
 
-## Cài đặt và tệp config.yml
+## Những mục bắt buộc cấu hình trong `config.yml` (hoặc biến môi trường)
 
-Khi bạn tạo và khởi tạo một ứng dụng, NocoBase tự sinh tệp `config.yml` ở thư mục gốc của dự án (đi kèm tệp mẫu có chú thích đầy đủ `config.example.yml`). Nếu tệp bị thiếu, hãy chạy `pnpm nocobase config init` để tạo mới.
+Các thiết lập dưới đây phải sẵn sàng trước khi khởi chạy hoặc thuộc tầng hạ tầng nền tảng. Bạn không thể thay đổi chúng từ giao diện quản trị; hãy ghi vào `config.yml` (hoặc truyền qua biến môi trường) và **khởi động lại ứng dụng** để thay đổi có hiệu lực.
 
-Các mục bạn thường thao tác nhất trong `config.yml` gồm:
+### 1. Bắt buộc cho lần đưa lên production đầu tiên
 
-| Mục cấu hình | Công dụng |
-| --- | --- |
-| `app.publicOrigin` | Giao thức, tên miền và cổng công khai mà trình duyệt truy cập (không gồm đường dẫn mount như `/main`), dùng cho callback và các liên kết |
-| `database` | Loại cơ sở dữ liệu mặc định và thông tin kết nối (SQLite, PostgreSQL, MySQL, v.v.); bắt buộc có trước lần khởi chạy đầu tiên |
-| `secrets.keys` | Các khóa chính dùng để dẫn xuất khóa phiên (session) và mã hóa những cấu hình nhạy cảm được lưu trữ |
-| `users.initialAdmin` | Tài khoản quản trị viên ban đầu, chỉ được tạo khi bảng người dùng còn trống (sửa lại sau này không đặt lại người dùng hiện có) |
-| `drive` | Ổ đĩa lưu trữ tệp — mặc định là `storage/` cục bộ, hoặc S3 / Alibaba Cloud OSS trên production (xem [Lưu trữ tệp](../foundation/file-storage.md)) |
-| `logging` / `api` | Mức log và xoay vòng tệp log, giới hạn kích thước body yêu cầu, timeout và giới hạn tần suất (rate limit) |
-| `config` | Kho cấu hình runtime, khóa chỉ đọc `config.locked` và các thiết lập đồng bộ đa instance |
+| Mục cấu hình | Công dụng | Biến môi trường |
+| --- | --- | --- |
+| `server` | Địa chỉ lắng nghe HTTP (`host`, mặc định `127.0.0.1`) và cổng (`port`, mặc định `13000`) | `APP_SERVER_HOST`, `APP_SERVER_PORT` |
+| `app.publicOrigin` | Giao thức, tên miền và cổng mà trình duyệt truy cập (**không gồm đường dẫn mount như `/main`**), dùng cho callback xác thực và kiểm tra origin; không khớp sẽ trả về `403 INVALID_ORIGIN` khi đăng nhập | `APP_PUBLIC_ORIGIN` (dùng `APP_BASE_PATH` cho đường dẫn mount) |
+| `database` | Kết nối và hệ quản trị cơ sở dữ liệu mặc định (SQLite, PostgreSQL, MySQL, SQL Server, Oracle) | `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSL` |
+| `secrets.keys` | Danh sách khóa mã hóa chính có đánh phiên bản (khóa đang hoạt động đứng đầu), dùng để dẫn xuất khóa phiên đăng nhập và niêm phong thông tin xác thực được lưu | `SECRETS_KEYS` |
+| `users.initialAdmin` | Tài khoản quản trị viên ban đầu được tạo ở lần khởi chạy đầu tiên khi bảng người dùng đang trống (sửa lại sau này không đặt lại các tài khoản hiện có) | `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_PASSWORD` |
 
-Khi chỉnh sửa `config.yml`, hãy ghi nhớ ba nguyên tắc:
+Một đoạn `config.yml` cốt lõi tối thiểu tiêu biểu cho production có dạng như sau (hãy truyền mật khẩu qua biến môi trường thay vì lưu dưới dạng văn bản thuần):
 
-- **Tuyệt đối không commit lên Git**: `config.yml` thường chứa mật khẩu cơ sở dữ liệu và khóa chính; chỉ giữ tệp này tại đúng môi trường triển khai.
-- **YAML không tự giải mã `${VAR}`**: Viết `${DB_PASSWORD}` trong `config.yml` sẽ bị hiểu là chuỗi ký tự thuần. Để truyền giá trị từ môi trường, hãy đặt trực tiếp biến môi trường được khai báo (chạy `pnpm nocobase config env` để xem danh sách tên biến hỗ trợ).
-- **Kiểm tra hợp lệ trước khi khởi động lại**: Thay đổi ở tầng khởi động yêu cầu khởi động lại ứng dụng; hãy chạy `pnpm nocobase config check` trước để kiểm tra cú pháp, quy tắc và kết nối cơ sở dữ liệu.
+```yaml
+server:
+  host: 127.0.0.1
+  port: 13000
 
-## Bật kho cấu hình runtime
+app:
+  publicOrigin: https://apps.example.com
 
-Nếu chỉ dùng `config.yml`, mỗi lần đổi tiêu đề ứng dụng, tùy chọn đăng nhập hay kênh email bạn đều phải sửa tệp trên máy chủ và khởi động lại. Để quản trị viên có thể **chỉnh sửa cấu hình trực tuyến** — lưu bền vững qua các lần khởi động lại và đồng bộ giữa các instance — NocoBase sử dụng kho cấu hình runtime (runtime configuration store).
+database:
+  default: main
+  connections:
+    main:
+      dialect: postgres
+      host: 127.0.0.1
+      port: 5432
+      database: nocobase
+      username: nocobase
+      # Truyền mật khẩu thông qua biến môi trường DB_PASSWORD
 
-Các template chính thức đã đăng ký sẵn `@nocobase/app-plugin-config` cùng kết nối cơ sở dữ liệu mặc định, nên **`database` được bật sẵn theo mặc định**. Với các bản dựng tùy chỉnh hoặc khi muốn khai báo tường minh, bạn cấu hình trong `config.yml`:
+secrets:
+  keys:
+    - version: 1
+      key: "<khóa thập lục phân 64 ký tự được tạo bằng openssl rand -hex 32>"
+
+users:
+  initialAdmin:
+    username: nocobase
+    email: admin@example.com
+    # Truyền mật khẩu ban đầu thông qua biến môi trường INITIAL_ADMIN_PASSWORD
+```
+
+> [!CAUTION] Phân biệt cú pháp `secrets.keys` giữa YAML và biến môi trường
+> Trong `config.yml`, `secrets.keys` bắt buộc viết dưới dạng mảng đối tượng (`- version` / `key`) như ví dụ trên, không viết thành chuỗi `version:key`. Chỉ biến môi trường `SECRETS_KEYS` mới sử dụng các cặp `version:key` phân tách bằng dấu phẩy (ví dụ `SECRETS_KEYS=2:<new-key>,1:<old-key>`).
+
+### 2. Cấu hình hạ tầng tùy chọn
+
+Mô hình triển khai đơn node hoạt động ngay với các giá trị mặc định. Hãy bổ sung các mục sau vào `config.yml` khi cần cho môi trường production:
+
+| Mục cấu hình | Khi nào cần cấu hình | Ghi chú |
+| --- | --- | --- |
+| `drive` | Lưu tệp đính kèm trên S3 hoặc Alibaba Cloud OSS | Mặc định dùng ổ đĩa cục bộ `storage/`; trang quản trị [Lưu trữ tệp](../foundation/file-storage.md) hỗ trợ xem ở chế độ chỉ đọc và kiểm tra kết nối, còn định nghĩa ổ đĩa được chỉnh trong `config.yml` |
+| `logging` | Điều chỉnh số ngày lưu tệp log, dung lượng tệp tối đa hoặc định dạng console | `logging.level` có thể đổi trực tiếp qua CLI; xoay vòng tệp và định dạng đầu ra cần sửa `config.yml` rồi khởi động lại |
+| `api` | Áp đặt giới hạn dung lượng body yêu cầu toàn cục, timeout hoặc giới hạn tần suất (rate limit) API | Kiểm soát `bodyLimit`, `timeout` và `rateLimit` (biến môi trường `API_BODY_LIMIT`, `API_TIMEOUT`) |
+| `audit.transports` | Bật thu thập sự kiện kiểm toán | Mặc định tắt; cấu hình tệp `.jsonl` cục bộ (`driver: file`) hoặc kho kiểm toán cơ sở dữ liệu bản Enterprise (`driver: database`, xem [Nhật ký kiểm toán](../foundation/audit-logs.md)) |
+| **Backend cụm dùng chung** | Vận hành mô hình triển khai đa instance có tính sẵn sàng cao | Bao gồm cấp phát `snowflake.workerId` theo từng node cùng các backend dùng chung Redis / RabbitMQ bản Enterprise (`caching`, `concurrency`, `jobs`, `queue`, `realtime`, `messageBroker`); xem [Triển khai cụm](cluster/overview.md) |
+
+## Khởi tạo và chỉnh sửa `config.yml`
+
+Quá trình tạo và khởi tạo ứng dụng sẽ sinh tệp `config.yml` kèm tệp mẫu tham khảo có chú thích `config.example.yml` tại thư mục gốc. Nếu thư mục triển khai chưa có tệp cấu hình, hãy chạy trình hướng dẫn khởi tạo:
+
+```bash
+# Chọn loại cơ sở dữ liệu theo chế độ tương tác, kiểm tra kết nối và sinh khóa chính secrets.keys đầu tiên
+pnpm nocobase config init
+
+# Môi trường không tương tác (container hoặc script): chỉ định trực tiếp hệ quản trị cơ sở dữ liệu
+pnpm nocobase config init --dialect sqlite
+pnpm nocobase config init --dialect postgres
+```
+
+Hãy ghi nhớ bốn nguyên tắc sau khi duy trì tệp cấu hình:
+
+- **Tuyệt đối không commit `config.yml` hay `.env` lên Git**: các tệp này thường chứa mật khẩu cơ sở dữ liệu và khóa chính. Chỉ giữ chúng trong thư mục triển khai của từng môi trường và chỉ commit `config.example.yml`.
+- **YAML không tự giải mã `${VAR}`**: viết `${DB_PASSWORD}` trong `config.yml` sẽ bị đọc như một chuỗi ký tự thuần (`config check` sẽ phát cảnh báo). Để truyền giá trị từ môi trường, hãy đặt chúng vào `.env` / `.env.local` trong thư mục triển khai hoặc truyền trực tiếp biến môi trường tiến trình (thứ tự nạp `.env < .env.local < biến môi trường tiến trình`; `.env` hỗ trợ mở rộng `$VAR` / `${VAR}`).
+- **Hỗ trợ đường dẫn tệp tùy chỉnh**: đặt `APP_CONFIG_FILE` để nạp tệp cấu hình từ đường dẫn khác (đường dẫn tương đối được tính từ thư mục gốc triển khai). Khi không đặt, NocoBase lần lượt tìm `config.yml`, `config.yaml`, `config.toml` và `config.json`. Trong các môi trường container tối giản hoặc PaaS, bạn có thể bỏ hẳn `config.yml` và cấu hình toàn bộ bằng biến môi trường.
+- **Thay đổi tệp cần khởi động lại**: hãy khởi động lại ứng dụng sau khi chỉnh sửa `config.yml`, `.env` hoặc biến môi trường.
+
+## Các thiết lập có thể chỉnh sửa trực tiếp trên UI (không cần sửa `config.yml`)
+
+Khi ứng dụng đã chạy, các thiết lập hằng ngày của những phân hệ dưới đây được lưu mặc định vào kho lưu trữ cấu hình trong cơ sở dữ liệu. Quản trị viên có thể chỉnh sửa trực tiếp tại **System settings**. Thông tin xác thực được mã hóa tự động, từng trường hỗ trợ **Reset to default**, và mọi thay đổi tự động đồng bộ trên toàn bộ cụm đa instance (mặc định thăm dò mỗi 30 giây, không cần sửa tệp trên từng máy chủ):
+
+| Trang trong System settings | Các thiết lập chỉnh sửa trực tuyến | Cách áp dụng thay đổi |
+| --- | --- | --- |
+| [Giao diện](../foundation/appearance.md) (`/settings/appearance`) | Tiêu đề ứng dụng, ngôn ngữ mặc định, logo / favicon / watermark, bảng màu và chủ đề mặc định, kiểu thanh bên và chân trang | Áp dụng ngay |
+| [Xác thực](../foundation/authentication.md) (`/settings/authentication`) | Tự đăng ký, chính sách mật khẩu và đặt lại qua email, chính sách phiên đăng nhập, phương thức đăng nhập OAuth / SSO / LDAP | Tùy chọn thông thường áp dụng ngay; tùy chọn tầng thấp cần khởi động lại |
+| [Khóa API](../foundation/api-keys.md) (`/settings/api-keys`) | Thời hạn tối đa và mặc định của khóa cá nhân, cho phép tùy chọn "Same as my permissions", số ngày nhàn rỗi tự động vô hiệu hóa | Áp dụng ngay |
+| [Thông báo](../foundation/notifications.md) (`/settings/notifications`) | Thông báo trong ứng dụng, kênh email và bộ gửi thư dùng chung, webhook, SMS, kênh web push | Áp dụng ngay |
+| [Hộp thư](../foundation/mail.md) (`/settings/mail`) | Nhà cung cấp Gmail / Microsoft 365 / IMAP / SMTP, chính sách đồng bộ và thiết lập tài khoản | Áp dụng ngay |
+| [Tác vụ định kỳ](../foundation/schedules.md) (`/settings/automation/schedules`) | Số ngày lưu lịch sử chạy, số lượt chạy tối đa được giữ lại cho mỗi tác vụ và các chính sách liên quan | Áp dụng ngay (đổi backend lập lịch cần khởi động lại) |
+| [CLI và MCP](../foundation/cli-and-mcp.md) (`/settings/mcp`) | Công tắc bật/tắt MCP Server toàn cục, chế độ chỉ đọc toàn cục và phạm vi phân hệ được mở | Áp dụng ngay |
+| [Nhật ký kiểm toán](../foundation/audit-logs.md) (`/settings/system/audit-logs`, Enterprise) | Số ngày lưu nhật ký kiểm toán trong cơ sở dữ liệu | Áp dụng ngay |
+
+## Kiểm soát nâng cao, lệnh thường dùng và bảo vệ khóa chính
+
+### Thứ tự ưu tiên và khóa vận hành
+
+Khi cùng một thiết lập được khai báo ở nhiều nơi, thứ tự ưu tiên luôn đi từ thấp nhất đến cao nhất:
+
+```text
+Mặc định trong code  <  config.yml  <  Chỉnh sửa trực tuyến của admin (cơ sở dữ liệu)  <  Biến môi trường
+```
+
+Ghi nhớ ba nguyên tắc cho công tác vận hành hằng ngày:
+
+- **Biến môi trường khóa điều khiển trên UI**: khi container hoặc `.env` truyền một biến môi trường đã khai báo, giá trị này ghi đè cả `config.yml` lẫn các chỉnh sửa trực tuyến, đồng thời ô nhập tương ứng trong System settings tự động chuyển sang chỉ đọc.
+- **Khóa từng mục cụ thể hoặc tắt hoàn toàn chỉnh sửa trên UI**: thêm các đường dẫn vào `config.locked` trong `config.yml` để ngăn quản trị viên chỉnh sửa các chuẩn tuân thủ trên UI. Với triển khai GitOps nghiêm ngặt không cho phép mọi chỉnh sửa trực tuyến, đặt `config.store.type` thành `none` (hoặc `APP_CONFIG_STORE=none`):
 
 ```yaml
 config:
   store:
-    type: database # Mặc định đang bật; đặt thành none để tắt chỉnh sửa trực tuyến
-```
-
-Bạn cũng có thể bật/tắt bằng biến môi trường `APP_CONFIG_STORE=database` hoặc `APP_CONFIG_STORE=none`. Một số điểm cần lưu ý:
-
-- **Thông tin bí mật được mã hóa tự động**: Các giá trị nhạy cảm lưu trực tuyến (mật khẩu SMTP, secret của OAuth, khóa riêng web-push) đều được mã hóa bằng `secrets.keys` trước khi ghi vào cơ sở dữ liệu và được che đi trên giao diện cũng như đầu ra CLI. Do đó hãy cấu hình đầy đủ và sao lưu `secrets.keys`.
-- **Đồng bộ đa instance**: Khi một instance lưu thay đổi, các instance khác sẽ cập nhật phiên bản mới thông qua cơ chế thăm dò mặc định mỗi 30 giây (`config.sync.pollIntervalMs`), hoặc nhận tức thì nếu đã cấu hình bộ thông báo dùng chung (`config.notifier.adapter`).
-- **Trung tâm cấu hình bên ngoài**: Ngoài kho `database` dựng sẵn, các plugin có thể đăng ký backend bên ngoài như Nacos hoặc Consul.
-- **Tắt đi không làm mất dữ liệu đã lưu**: Chuyển `config.store.type` sang `none` chỉ tạm dừng áp dụng các giá trị ghi đè trực tuyến và quay về đọc `config.yml`, không xóa các bản ghi trong cơ sở dữ liệu — bật lại sẽ kích hoạt ngay. Để xóa vĩnh viễn, chạy `pnpm nocobase config store clear`.
-
-## Các thiết lập có thể chỉnh sửa trực tuyến
-
-Khi kho cấu hình được bật, mỗi tính năng sẽ quản lý các thiết lập cho phép ghi của riêng mình ngay trong trang System settings tương ứng, tuân theo đúng phân quyền truy cập của tính năng đó:
-
-| Trang trong System settings | Cho phép chỉnh sửa trực tuyến | Cách áp dụng thay đổi |
-| --- | --- | --- |
-| [Giao diện](../foundation/appearance.md) (`/settings/appearance`) | Tiêu đề ứng dụng, ngôn ngữ mặc định, logo / favicon / watermark, bảng màu & chủ đề mặc định, bố cục thanh bên & chân trang | Áp dụng ngay |
-| [Xác thực](../foundation/authentication.md) (`/settings/authentication`) | Bật/tắt đăng ký và đăng nhập bằng email/mật khẩu, đặt lại mật khẩu, các bộ xác thực OAuth / SSO / LDAP | Tùy chọn thông thường áp dụng ngay; tùy chọn tầng thấp cần khởi động lại |
-| [Khóa API](../foundation/api-keys.md) (`/settings/api-keys`) | Thời hạn tối đa/mặc định của khóa cá nhân, tùy chọn "cùng quyền như tôi", số ngày nhàn rỗi tự động vô hiệu hóa | Áp dụng ngay |
-| [Thông báo](../foundation/notifications.md) (`/settings/notifications`) | Hộp thư đến trong ứng dụng, kênh email & bộ gửi thư, webhook, SMS và kênh web-push | Áp dụng ngay |
-| [Hộp thư](../foundation/mail.md) (`/settings/mail`) | Nhà cung cấp thư (OAuth / IMAP / SMTP), chu kỳ đồng bộ và thiết lập xử lý theo lô | Áp dụng ngay |
-| [Tác vụ định kỳ](../foundation/schedules.md) (`/settings/automation/schedules`) | Số ngày lưu lịch sử chạy và số lần chạy tối đa cho mỗi lịch trình | Áp dụng ngay (đổi backend cần khởi động lại) |
-| [CLI và MCP](../foundation/cli-and-mcp.md) (`/settings/mcp`) | Bật ứng dụng thành máy chủ MCP, giới hạn yêu cầu và danh sách công cụ được phép | Áp dụng ngay |
-| [Nhật ký kiểm toán](../foundation/audit-logs.md) (`/settings/system/audit-logs`, Enterprise) | Số ngày lưu nhật ký kiểm toán | Áp dụng ngay |
-
-Một số thiết lập cho phép ghi nhưng không có trang cấu hình riêng (chẳng hạn `logging.level` hoặc `concurrency.default`) cũng có thể cập nhật trực tuyến qua `pnpm nocobase config set`. Mọi giá trị ghi đè trực tuyến đều có thể hoàn nguyên bất cứ lúc nào bằng nút **Reset to default** trên giao diện hoặc lệnh `pnpm nocobase config unset <path>` — **không cố xóa ghi đè bằng cách lưu một chuỗi rỗng**.
-
-## Các lớp cấu hình và thứ tự ưu tiên
-
-Khi giá trị mặc định trong code, `config.yml`, kho cấu hình runtime (Store) và biến môi trường cùng tồn tại, sơ đồ dưới đây cho thấy cách chúng xếp chồng và lớp nào chiếm ưu tiên cao nhất:
-
-::figure config-layers | Các lớp cấu hình và quyền sở hữu trong NocoBase 3
-
-### Bốn lớp cấu hình và ba bậc quyền
-
-Các lớp được gộp từ **trái sang phải (từ ưu tiên thấp nhất đến cao nhất)**, lớp đứng sau ghi đè lớp đứng trước:
-
-1. **Giá trị mặc định trong code (`server/config/*.ts`)**: Định nghĩa mặc định dựng sẵn và phân loại mọi khóa cấu hình vào một trong ba bậc (người vận hành chỉ có thể siết chặt quyền, không bao giờ nới lỏng được):
-   - **Bootstrap (Khởi tạo)**: Cần có trước khi kết nối cơ sở dữ liệu (`database`, `secrets`, `server`, `config`, `snowflake`) — **không bao giờ cho chỉnh sửa trực tuyến**;
-   - **Read-only (Chỉ đọc — mặc định)**: Thiết lập triển khai tĩnh (`app.publicOrigin`, `drive`, `api`) — chỉ cấu hình qua `config.yml` hoặc biến môi trường;
-   - **Writable (Cho phép ghi)**: Được phép thay đổi khi ứng dụng đang chạy thông qua UI hoặc CLI khi Store được bật.
-2. **`config.yml`**: Đường cơ sở triển khai do đội ngũ vận hành quản lý. Chứa các khóa bootstrap, chỉ đọc và có thể chứa thêm giá trị nền cho các khóa cho phép ghi.
-3. **Store (mặc định là `database`, hoặc backend từ plugin bên ngoài)**: Lớp phủ runtime chỉ lưu **đúng các khóa cho phép ghi thực sự được thay đổi trực tuyến**. Khi đặt lại (reset) hoặc gỡ bỏ (unset), giá trị sẽ quay về lấy từ `config.yml` hoặc mặc định trong code.
-4. **Biến môi trường (`ENV`)**: Mức ưu tiên cao nhất — ghi đè cả `config.yml` lẫn Store (lý tưởng để bơm secret vào container hoặc ghi đè khẩn cấp). Hệ thống chỉ đọc các tên biến được khai báo tường minh, và các trường bị ghi đè bởi ENV sẽ hiển thị ở trạng thái chỉ đọc trên UI.
-
-*(Lưu ý: các lệnh CLI ngoại tuyến cũng có thể áp dụng một lớp ghi đè `runtime` tạm thời cho riêng tiến trình đó và không bao giờ lưu xuống đĩa.)*
-
-### Hai chế độ triển khai: phân tách và tĩnh hoàn toàn
-
-- **Chế độ phân tách (mặc định, khuyên dùng)**: Giữ `config.store.type: database`. Đội vận hành quản lý cơ sở dữ liệu, khóa chính, lưu trữ và cấu hình khởi động trong `config.yml` (hoặc biến môi trường container), còn quản trị viên điều chỉnh giao diện, đăng nhập, thông báo và email ngay trực tuyến với cơ chế mã hóa tự động và đồng bộ đa instance.
-- **Chế độ tĩnh hoàn toàn (tùy chọn)**: Đặt `config.store.type: none` (hoặc `APP_CONFIG_STORE=none`). Phù hợp với quy trình GitOps nghiêm ngặt không cho phép thay đổi lúc chạy — mọi tùy chỉnh nằm trọn trong `config.yml` và biến môi trường, có hiệu lực khi khởi động lại và không bao giờ lệch cấu hình.
-
-Trong các môi trường container hoặc PaaS tối giản, bạn cũng có thể bỏ hẳn `config.yml` và khởi chạy hoàn toàn bằng biến môi trường kết hợp cùng Store.
-
-### Khóa vận hành, ghi đè biến môi trường và xử lý sự cố
-
-- **Khóa các khóa cho phép ghi (`config.locked`)**: Để ngăn quản trị viên chỉnh sửa trực tuyến một số thiết lập nhất định, hãy liệt kê đường dẫn khóa trong `config.yml`:
-
-```yaml
-config:
+    type: database # Đặt thành none để tắt toàn bộ chỉnh sửa trực tuyến trên UI (vẫn giữ các bản ghi hiện có trong store)
   locked:
     - audit.retentionDays
     - apiKeys.personalMaxDays
 ```
 
-Các trường bị khóa sẽ chuyển sang chỉ đọc trên cả UI lẫn khi ghi vào Store.
+*(Tắt `store` không xóa các giá trị ghi đè đã lưu trong cơ sở dữ liệu; chuyển lại sang `database` sẽ kích hoạt lại chúng. Để xóa hoàn toàn, hãy chạy `pnpm nocobase config store clear`.)*
 
-- **Tại sao thay đổi trong `config.yml` không có tác dụng?** Nguyên nhân phổ biến nhất là kho `database` đang giữ một giá trị ghi đè trực tuyến hoặc có biến môi trường đang ghi đè. Hãy chạy lệnh kiểm tra giải trình để xem giá trị ở từng lớp và lớp nào đang thắng:
+- **Giữ tệp tĩnh đồng nhất giữa các instance**: tất cả node trong cụm phải dùng chung một tệp `config.yml` (hoặc cùng bộ biến môi trường tĩnh) và hoàn toàn giống nhau ở `secrets.keys`, chỉ truyền riêng `APP_CONFIG_NODE_ID` (và `SNOWFLAKE_WORKER_ID` ở chế độ thủ công) cho từng node.
 
-```bash
-pnpm nocobase config get logging.level --explain
-```
+### Các lệnh vận hành thường dùng
 
-Nếu Store đang ghi đè đường cơ sở của bạn, hãy chạy `pnpm nocobase config unset logging.level --target store` để quay về dùng giá trị trong `config.yml`.
-
-- **Lưu ý cho môi trường đa instance**: Không duy trì mỗi máy chủ một tệp `config.yml` riêng — hãy chia sẻ cùng một tệp `config.yml` (hoặc cùng bộ biến môi trường) cho cả cụm, chỉ truyền riêng các biến định danh từng instance (`APP_CONFIG_NODE_ID`, `SNOWFLAKE_WORKER_ID`) và để Store dùng chung lo phần đồng bộ thay đổi runtime.
-
-## Các lệnh CLI thường dùng và xoay vòng khóa
-
-Chạy `pnpm nocobase ...` trong dự án mã nguồn (hoặc `node dist/cli/index.js ...` trong gói bản dựng production):
+Chạy `pnpm nocobase ...` trong thư mục mã nguồn; trong thư mục bản dựng production (`dist/`), thay phần tiền tố bằng `node dist/cli/index.js ...`.
 
 ```bash
-# 1. Kiểm tra trước khi khởi chạy (quy tắc cấu hình, trường bắt buộc và kết nối DB)
+# 1. Kiểm tra sức khỏe trước khi khởi động lại (xác thực cú pháp, khóa bắt buộc, secret và kết nối DB ngoài SQLite)
 pnpm nocobase config check
+pnpm nocobase config check --connect      # Kiểm tra thêm kết nối SQLite
+pnpm nocobase config check --no-connect   # Kiểm tra tĩnh ngoại tuyến không kết nối DB
+pnpm nocobase config check --strict       # Trả về mã thoát khác 0 nếu có bất kỳ cảnh báo nào
 
-# 2. Xem giá trị hiệu lực/nguồn gốc và kiểm tra biến môi trường bắt buộc còn thiếu
-pnpm nocobase config get <path> --explain
-pnpm nocobase config env --missing-required
+# 2. Xử lý sự cố "sửa config.yml không có tác dụng" và kiểm tra biến môi trường
+pnpm nocobase config get logging.level --explain
+pnpm nocobase config list --status customized     # Liệt kê tất cả mục đã sửa trực tuyến
+pnpm nocobase config env --missing-required       # Kiểm tra biến môi trường bắt buộc bị thiếu
 
-# 3. Chỉnh sửa hoặc hoàn nguyên an toàn (--target auto tự đưa khóa cho phép ghi vào Store, khóa khác vào config.yml)
-pnpm nocobase config set logging.level=debug --dry-run
+# 3. Gán giá trị an toàn hoặc gỡ ghi đè trực tuyến để quay về đường cơ sở trong config.yml
 pnpm nocobase config set --from-env database.connections.main.password=DB_PASSWORD
-pnpm nocobase config unset logging.level
+pnpm nocobase config unset logging.level --target store
 
-# 4. Kiểm tra trạng thái đồng bộ đa instance, các thay đổi chờ khởi động lại và độ lệch cấu hình
+# 4. Kiểm tra trạng thái đồng bộ cấu hình đa instance và độ lệch cấu hình
 pnpm nocobase config status
 
-# 5. Xuất, nhập hoặc xóa sạch Store runtime (nên xóa sau khi nhân bản DB sang môi trường khác)
+# 5. Xuất, nhập hoặc xóa sạch kho cấu hình cơ sở dữ liệu (khuyến nghị xóa sau khi nhân bản DB sang môi trường khác)
 pnpm nocobase config store export --file config-store.json
 pnpm nocobase config store import config-store.json --dry-run
 pnpm nocobase config store clear
 ```
 
-> [!IMPORTANT]
-> **Xoay vòng `secrets.keys`**: Đặt khóa mới có số phiên bản cao hơn (tạo bằng `openssl rand -hex 32`) lên vị trí đầu tiên trong `secrets.keys` đồng thời **giữ lại khóa cũ** (dạng biến môi trường: `SECRETS_KEYS=2:<new>,1:<old>`). Chạy `pnpm nocobase secrets rotate --dry-run`, sau đó chạy `pnpm nocobase secrets rotate` để mã hóa lại toàn bộ dữ liệu bí mật đang lưu, rồi xác minh bằng `pnpm nocobase secrets status` trước khi gỡ bỏ khóa cũ. Đổi khóa hiện hành sẽ làm hết hiệu lực các phiên đang hoạt động, vì vậy người dùng sẽ cần đăng nhập lại.
+### Bảo vệ và xoay vòng `secrets.keys`
 
-Nếu khi khôi phục cơ sở dữ liệu sang môi trường khác mà log báo `CONFIG_STORE_UNSEALABLE`, nghĩa là `secrets.keys` của môi trường đích không thể giải mã các giá trị được niêm phong ở nơi khác — hãy khôi phục lại khóa gốc rồi tiến hành xoay vòng, hoặc ghi đè/xóa bằng `config set --target store --from-env` hay `config store clear`.
+> [!IMPORTANT] Luôn giữ nguyên các khóa chính hiện có trong quá trình nâng cấp và di chuyển
+> Khi nâng cấp phiên bản hoặc di chuyển máy chủ, luôn bảo toàn `secrets.keys` đang dùng và không bao giờ ghi đè bằng `config init --force`. Thực hiện nghiêm ngặt bốn bước sau khi xoay vòng khóa chính:
+>
+> 1. Tạo một khóa thập lục phân 32 byte mới (`openssl rand -hex 32`), đặt ở vị trí **đầu tiên** trong `secrets.keys` với số phiên bản cao hơn, và **giữ lại khóa cũ ở phía sau**;
+> 2. Chạy `pnpm nocobase secrets rotate --dry-run` để xem trước các mục cần mã hóa lại;
+> 3. Chạy `pnpm nocobase secrets rotate` để mã hóa lại toàn bộ dữ liệu bí mật đang lưu bằng khóa mới (an toàn khi chạy lúc ứng dụng đang hoạt động; có thể tiếp tục nếu bị gián đoạn);
+> 4. Chạy `pnpm nocobase secrets status` để xác nhận không còn mục nào dùng khóa cũ, sau đó mới gỡ bỏ khóa cũ.
+>
+> Thay đổi khóa chính đang hoạt động sẽ làm hết hiệu lực các phiên đăng nhập hiện tại, nên người dùng sẽ cần đăng nhập lại.
+
+Nếu khôi phục bản sao lưu cơ sở dữ liệu sang một môi trường mới mà lúc khởi động ghi nhận lỗi `CONFIG_STORE_UNSEALABLE`, nghĩa là `secrets.keys` của môi trường mới không thể giải mã các thiết lập trực tuyến đã được niêm phong từ môi trường gốc:
+
+- **Để giữ nguyên các thiết lập mã hóa gốc**: bổ sung khóa cũ của môi trường gốc vào `secrets.keys` rồi xoay vòng theo bốn bước ở trên;
+- **Để bỏ các giá trị ghi đè trực tuyến cũ**: chạy `pnpm nocobase config store clear` để xóa ghi đè cũ, hoặc lưu lại các thiết lập bị ảnh hưởng trong System settings.
+
+## Dùng coding agent để kiểm tra và chỉnh sửa cấu hình
+
+Ngay trong thư mục mã nguồn ứng dụng hoặc thư mục triển khai, bạn có thể yêu cầu một coding agent cục bộ thực hiện kiểm tra chỉ đọc hoặc soạn thảo thay đổi cấu hình (luôn truyền mật khẩu và secret qua biến môi trường; tuyệt đối không dán trực tiếp vào prompt):
+
+```prompt
+Hãy chạy kiểm tra chỉ đọc đối với cấu hình hiện tại của ứng dụng: chạy config check, config list --status customized và config env --missing-required, sau đó tóm tắt mọi cảnh báo, biến còn thiếu hoặc mục đang chờ khởi động lại mà không chỉnh sửa config.yml hay cơ sở dữ liệu.
+```
+
+```prompt
+Tôi muốn chuyển cơ sở dữ liệu production sang PostgreSQL và khóa audit.retentionDays cùng apiKeys.personalMaxDays để không cho chỉnh sửa trực tuyến trên UI. Hãy cung cấp bản diff config.yml tối giản và các bước xác minh, truyền mật khẩu qua biến môi trường thay vì ghi mật khẩu dạng văn bản thuần vào bất kỳ tệp nào.
+```
 
 ## Tài liệu liên quan
 
-- Chỉnh sửa nhận diện thương hiệu và ngôn ngữ mặc định trực tuyến: [Giao diện](../foundation/appearance.md)
-- Cấu hình ổ đĩa cục bộ và lưu trữ đối tượng (object storage): [Lưu trữ tệp](../foundation/file-storage.md)
-- Triển khai production và thiết lập đa instance: [Triển khai production](deployment/overview.md) và [Triển khai cụm](cluster/overview.md)
-- Tra cứu đầy đủ các trường cấu hình, biến môi trường và CLI: [Tài liệu tham khảo cấu hình](../../core/reference/configuration.md) và [Tài liệu tham khảo CLI](../../core/reference/cli.md)
-- Định nghĩa mục cấu hình tùy chỉnh hoặc backend Store bên ngoài trong code: [Phát triển cấu hình ứng dụng](../../core/developing-apps/configuration-and-settings.md)
+- Quản lý nhận diện thương hiệu, giao diện và ngôn ngữ mặc định trên UI: [Giao diện](../foundation/appearance.md)
+- Cấu hình lưu trữ đối tượng và chạy kiểm tra kết nối trên UI: [Lưu trữ tệp](../foundation/file-storage.md)
+- Triển khai production và backend cụm dùng chung: [Triển khai production](deployment/overview.md), [Triển khai cụm](cluster/overview.md)
+- Đầy đủ 29 mục cấu hình tích hợp sẵn, biến môi trường và từ điển mã lỗi: [Tài liệu tham khảo cấu hình](../../develop/reference/configuration.md), [Tài liệu tham khảo CLI](../../develop/reference/cli.md)
+- Tìm hiểu sâu mô hình nạp 5 lớp và phát triển cấu hình tùy chỉnh: [Nạp cấu hình](../../develop/framework/configuration-loading.md), [Cấu hình server](../../develop/app/server/configuration.md)

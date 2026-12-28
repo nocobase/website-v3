@@ -7,7 +7,7 @@
     },
     {
       "type": "group",
-      "title": "Product and selection",
+      "title": "Produk dan pemilihan",
       "pages": [
         {
           "type": "page",
@@ -17,89 +17,89 @@
         {
           "type": "page",
           "path": "low-code",
-          "title": "Low-code platforms"
+          "title": "Platform low-code"
         },
         {
           "type": "page",
           "path": "from-v2",
-          "title": "V2 and V3"
+          "title": "V2 dan V3"
         },
         {
           "type": "page",
           "path": "core-capabilities",
-          "title": "Core capabilities"
+          "title": "Kapabilitas Core"
         },
         {
           "type": "page",
           "path": "technology-and-databases",
-          "title": "Stack and databases"
+          "title": "Teknologi dan basis data"
         },
         {
           "type": "page",
           "path": "core-and-studio",
-          "title": "Core and Studio"
+          "title": "Core dan Studio"
         }
       ]
     },
     {
       "type": "group",
-      "title": "Development and integration",
+      "title": "Pengembangan dan integrasi",
       "pages": [
         {
           "type": "page",
           "path": "coding-experience",
-          "title": "Coding experience"
+          "title": "Pengalaman coding"
         },
         {
           "type": "page",
           "path": "human-maintenance",
-          "title": "Human maintenance"
+          "title": "Pemeliharaan oleh manusia"
         },
         {
           "type": "page",
           "path": "coding-agents-and-models",
-          "title": "Agents and models"
+          "title": "Agen dan model"
         },
         {
           "type": "page",
           "path": "development-skills",
-          "title": "Using Skills"
+          "title": "Penggunaan Skills"
         },
         {
           "type": "page",
           "path": "business-ai",
-          "title": "Business AI"
+          "title": "AI bisnis"
         },
         {
           "type": "page",
           "path": "existing-systems",
-          "title": "Existing systems"
+          "title": "Sistem yang sudah ada"
         }
       ]
     },
     {
       "type": "group",
-      "title": "Deployment and maintenance",
+      "title": "Deployment dan pemeliharaan",
       "pages": [
         {
           "type": "page",
           "path": "independent-deployment",
-          "title": "Independent deployment"
+          "title": "Deployment independen"
         },
         {
           "type": "page",
           "path": "object-storage",
-          "title": "Object storage"
+          "title": "Penyimpanan objek"
         },
         {
           "type": "page",
           "path": "backup-and-migration",
-          "title": "Backup and migration"
+          "title": "Pencadangan dan migrasi"
         },
         {
           "type": "page",
           "path": "find-help",
-          "title": "Troubleshooting"
+          "title": "Pemecahan masalah"
         }
       ]
     }

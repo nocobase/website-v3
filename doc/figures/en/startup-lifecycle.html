@@ -1,0 +1,235 @@
+<svg class="startup-lifecycle" viewBox="0 0 1000 672" width="100%" role="img" aria-label="NocoBase 3 startup lifecycle and global phase barriers: top section shows server startup guard and storage lock, registerAll, staged bootAll, route assembly, startAll and readyAll barriers, plus reverse rollback and host scope cleanup bus on failure; bottom section compares server, client, and CLI runtime lifecycle boundaries." xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="slc-shadow-en" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/>
+  </filter>
+  <marker id="slc-arrow-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="slc-arrow-blue-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="slc-arrow-red-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1000" height="672" rx="14" fill="#f8fafc"/>
+
+<!-- Title -->
+<text x="500" y="38" text-anchor="middle" font-size="19.5" font-weight="700" fill="#0f172a">NocoBase 3 Startup Lifecycle and Global Phase Barriers</text>
+<text x="500" y="60" text-anchor="middle" font-size="12" fill="#64748b">Server phase barriers, staged bootAll slots, automatic reverse rollback, and three-runtime boundaries</text>
+
+<!-- Stage 1: Startup Guard (x=28..184, w=156) -->
+<g filter="url(#slc-shadow-en)">
+  <rect x="28" y="80" width="156" height="224" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<circle cx="47" cy="105" r="10.5" fill="none" stroke="#334155" stroke-width="1.5"/>
+<text x="47" y="109.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">1</text>
+<text x="64" y="110" font-size="13.5" font-weight="700" fill="#0f172a">Startup guard</text>
+<text x="37" y="130" font-size="10" fill="#64748b">Bootstrap checks &amp; lock</text>
+
+<rect x="37" y="144" width="138" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="106" y="165" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#0f172a">validateConfig()</text>
+<text x="106" y="182" text-anchor="middle" font-size="9.5" fill="#475569">Checks bootstrap rules</text>
+<text x="106" y="195" text-anchor="middle" font-size="9.2" fill="#b91c1c">Errors block startup</text>
+
+<rect x="37" y="212" width="138" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="106" y="233" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Shared storage lock</text>
+<text x="106" y="250" text-anchor="middle" font-size="9.5" fill="#475569">When drive / DB exists</text>
+<text x="106" y="263" text-anchor="middle" font-size="9.2" fill="#64748b">Rejects during restore</text>
+
+<text x="106" y="292" text-anchor="middle" font-size="9.5" fill="#64748b">Warnings flush after boot</text>
+
+<!-- Arrow 1 -> 2 -->
+<line x1="186" y1="192" x2="197" y2="192" stroke="#475569" stroke-width="1.6" marker-end="url(#slc-arrow-en)"/>
+
+<!-- Stage 2: registerAll (x=200..358, w=158) -->
+<g filter="url(#slc-shadow-en)">
+  <rect x="200" y="80" width="158" height="224" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<circle cx="219" cy="105" r="10.5" fill="none" stroke="#334155" stroke-width="1.5"/>
+<text x="219" y="109.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">2</text>
+<text x="236" y="110" font-size="13.5" font-weight="700" fill="#0f172a">registerAll</text>
+<text x="209" y="130" font-size="10" fill="#64748b">Sync bind, freeze registry</text>
+
+<rect x="209" y="144" width="140" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="279" y="165" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Register all providers</text>
+<text x="279" y="182" text-anchor="middle" font-size="9.5" fill="#475569">Built-in, plugin, app</text>
+<text x="279" y="195" text-anchor="middle" font-size="9.2" fill="#64748b">Bind tokens synchronously</text>
+
+<rect x="209" y="212" width="140" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="279" y="233" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Default realtime route</text>
+<text x="279" y="250" text-anchor="middle" font-size="9.5" fill="#475569">After router is bound</text>
+<text x="279" y="263" text-anchor="middle" font-size="9.2" fill="#64748b">Default WebSocket channel</text>
+
+<text x="279" y="292" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b91c1c">No early writable reads</text>
+
+<!-- Arrow 2 -> 3 -->
+<line x1="360" y1="192" x2="371" y2="192" stroke="#475569" stroke-width="1.6" marker-end="url(#slc-arrow-en)"/>
+
+<!-- Stage 3: bootAll (x=374..610, w=236) -->
+<g filter="url(#slc-shadow-en)">
+  <rect x="374" y="80" width="236" height="224" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+</g>
+<circle cx="394" cy="105" r="10.5" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="394" y="109.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">3</text>
+<text x="411" y="110" font-size="13.5" font-weight="700" fill="#1e3a8a">Staged bootAll barrier</text>
+<text x="384" y="130" font-size="9.8" fill="#2563eb">DB &amp; config store precede other providers</text>
+
+<rect x="384" y="140" width="216" height="36" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+<text x="492" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">3a. first: database</text>
+<text x="492" y="169" text-anchor="middle" font-size="9.5" fill="#475569">Connect database and run migrations first</text>
+
+<line x1="492" y1="176" x2="492" y2="186" stroke="#2563eb" stroke-width="1.4" marker-end="url(#slc-arrow-blue-en)"/>
+
+<rect x="384" y="189" width="216" height="38" rx="7" fill="#fffbeb" stroke="#f59e0b"/>
+<text x="492" y="204.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">3b. afterFirst critical slot</text>
+<text x="492" y="219.5" text-anchor="middle" font-size="9.4" fill="#b45309">Attach store, full validate → lock locales</text>
+
+<line x1="492" y1="227" x2="492" y2="237" stroke="#2563eb" stroke-width="1.4" marker-end="url(#slc-arrow-blue-en)"/>
+
+<rect x="384" y="240" width="216" height="36" rx="7" fill="#ffffff" stroke="#93c5fd"/>
+<text x="492" y="255" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">3c. All remaining providers</text>
+<text x="492" y="269" text-anchor="middle" font-size="9.5" fill="#475569">Async boot() in registration order</text>
+
+<text x="492" y="294" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d4ed8">Flush startup warnings after barrier</text>
+
+<!-- Arrow 3 -> 4 -->
+<line x1="612" y1="192" x2="623" y2="192" stroke="#475569" stroke-width="1.6" marker-end="url(#slc-arrow-en)"/>
+
+<!-- Stage 4: Route Assembly Slot (x=626..791, w=165) -->
+<g filter="url(#slc-shadow-en)">
+  <rect x="626" y="80" width="165" height="224" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+</g>
+<circle cx="645" cy="105" r="10.5" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="645" y="109.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6d28d9">4</text>
+<text x="662" y="110" font-size="13.5" font-weight="700" fill="#4c1d95">Route assembly</text>
+<text x="635" y="130" font-size="9.8" fill="#7c3aed">Post-boot / pre-start slot</text>
+
+<rect x="635" y="144" width="147" height="58" rx="8" fill="#ffffff" stroke="#ddd6fe"/>
+<text x="708.5" y="165" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4c1d95">Middleware &amp; route tree</text>
+<text x="708.5" y="182" text-anchor="middle" font-size="9.5" fill="#5b21b6">Mount /api before root</text>
+<text x="708.5" y="195" text-anchor="middle" font-size="9.2" fill="#64748b">Keep SPA from eating API</text>
+
+<rect x="635" y="212" width="147" height="58" rx="8" fill="#ffffff" stroke="#ddd6fe"/>
+<text x="708.5" y="233" text-anchor="middle" font-size="10.3" font-weight="600" fill="#4c1d95">Conflict &amp; override check</text>
+<text x="708.5" y="250" text-anchor="middle" font-size="9.5" fill="#5b21b6">Block duplicate routes</text>
+<text x="708.5" y="263" text-anchor="middle" font-size="9.2" fill="#64748b">Mount /swagger &amp; /cli</text>
+
+<text x="708.5" y="292" text-anchor="middle" font-size="9.4" fill="#6d28d9">Ready before background jobs</text>
+
+<!-- Arrow 4 -> 5 -->
+<line x1="793" y1="192" x2="804" y2="192" stroke="#475569" stroke-width="1.6" marker-end="url(#slc-arrow-en)"/>
+
+<!-- Stage 5: startAll -> readyAll (x=807..972, w=165) -->
+<g filter="url(#slc-shadow-en)">
+  <rect x="807" y="80" width="165" height="224" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<circle cx="826" cy="105" r="10.5" fill="none" stroke="#047857" stroke-width="1.5"/>
+<text x="826" y="109.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">5</text>
+<text x="843" y="110" font-size="13.5" font-weight="700" fill="#065f46">start → ready</text>
+<text x="816" y="130" font-size="9.8" fill="#059669">Workers start &amp; converge</text>
+
+<rect x="816" y="144" width="147" height="58" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+<text x="889.5" y="165" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">startAll → readyAll</text>
+<text x="889.5" y="182" text-anchor="middle" font-size="9.5" fill="#15803d">Start jobs, subs &amp; watchers</text>
+<text x="889.5" y="195" text-anchor="middle" font-size="9.2" fill="#64748b">Check missed config subs</text>
+
+<rect x="816" y="212" width="147" height="58" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+<text x="889.5" y="233" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">Sample data builder</text>
+<text x="889.5" y="250" text-anchor="middle" font-size="9.5" fill="#15803d">Best-effort, non-blocking</text>
+<text x="889.5" y="263" text-anchor="middle" font-size="9.2" fill="#64748b">Retry via db sample later</text>
+
+<text x="889.5" y="292" text-anchor="middle" font-size="9.4" font-weight="600" fill="#047857">App ready, serving traffic</text>
+
+<!-- Downward failure arrows to Rollback Bus -->
+<line x1="279" y1="304" x2="279" y2="331" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3 2.5" marker-end="url(#slc-arrow-red-en)"/>
+<text x="287" y="322" font-size="9.4" fill="#b91c1c">Host scope cleanup</text>
+
+<line x1="492" y1="304" x2="492" y2="331" stroke="#dc2626" stroke-width="1.6" marker-end="url(#slc-arrow-red-en)"/>
+<text x="500" y="322" font-size="9.4" font-weight="600" fill="#dc2626">Auto rollback</text>
+
+<line x1="708.5" y1="304" x2="708.5" y2="331" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3 2.5" marker-end="url(#slc-arrow-red-en)"/>
+<text x="716.5" y="322" font-size="9.4" fill="#b91c1c">Host scope cleanup</text>
+
+<line x1="889.5" y1="304" x2="889.5" y2="331" stroke="#dc2626" stroke-width="1.6" marker-end="url(#slc-arrow-red-en)"/>
+<text x="897.5" y="322" font-size="9.4" font-weight="600" fill="#dc2626">Auto rollback</text>
+
+<!-- Rollback & Shutdown Bus -->
+<g filter="url(#slc-shadow-en)">
+  <rect x="28" y="336" width="944" height="52" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+</g>
+<rect x="42" y="349" width="148" height="26" rx="7" fill="#fee2e2" stroke="#f87171"/>
+<text x="116" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Rollback / shutdown</text>
+
+<text x="202" y="357" font-size="10.8" font-weight="600" fill="#7f1d1d">Reverse-shutdown reached providers (skip new &amp; shutdown; use resolveIfCreated()) → always release storage lock</text>
+<text x="202" y="375" font-size="10" fill="#b91c1c">Rollback errors merge into AggregateError; AppScopeLifecycle.destroy() runs abort → forward onBeforeDestroy → reverse disposers</text>
+
+<!-- Divider -->
+<line x1="28" y1="406" x2="972" y2="406" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- Lower Section -->
+<text x="28" y="431" font-size="13" font-weight="700" fill="#1e293b">Three-runtime lifecycle mapping (shared ServiceProviderRegistry barriers, strict process and browser isolation)</text>
+
+<!-- Runtime Card 1: Server -->
+<g filter="url(#slc-shadow-en)">
+  <rect x="28" y="444" width="304" height="158" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="44" y="469" font-size="13.5" font-weight="700" fill="#1e3a8a">Server Application</text>
+<rect x="242" y="454" width="74" height="20" rx="10" fill="#dbeafe"/>
+<text x="279" y="468" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e40af">Node.js</text>
+
+<rect x="44" y="482" width="272" height="40" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="180" y="498.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Runs all stages 1 → 5 above</text>
+<text x="180" y="513.5" text-anchor="middle" font-size="9.6" fill="#2563eb">Storage lock, staged bootAll, routes, sample data</text>
+
+<circle cx="50" cy="540" r="2.6" fill="#2563eb"/>
+<text x="60" y="544" font-size="10.2" fill="#334155">First app.fetch / WS triggers start()</text>
+<circle cx="50" cy="561" r="2.6" fill="#2563eb"/>
+<text x="60" y="565" font-size="10.2" fill="#334155">start() &amp; shutdown() deduplicated via Promise</text>
+<circle cx="50" cy="582" r="2.6" fill="#2563eb"/>
+<text x="60" y="586" font-size="10.2" fill="#334155">No port/OS signals; managed by standalone/host</text>
+
+<!-- Runtime Card 2: Client -->
+<g filter="url(#slc-shadow-en)">
+  <rect x="348" y="444" width="304" height="158" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<text x="364" y="469" font-size="13.5" font-weight="700" fill="#065f46">ClientApplication</text>
+<rect x="568" y="454" width="68" height="20" rx="10" fill="#dcfce7"/>
+<text x="602" y="468" text-anchor="middle" font-size="10.5" font-weight="600" fill="#166534">Browser</text>
+
+<rect x="364" y="482" width="272" height="40" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="500" y="498.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">register → boot → freeze renderConfig</text>
+<text x="500" y="513.5" text-anchor="middle" font-size="9.6" fill="#059669">validate() → startAll → readyAll</text>
+
+<circle cx="370" cy="540" r="2.6" fill="#10b981"/>
+<text x="380" y="544" font-size="10.2" fill="#334155">Parses inline DOM script shell &amp; public config</text>
+<circle cx="370" cy="561" r="2.6" fill="#10b981"/>
+<text x="380" y="565" font-size="10.2" fill="#334155">Hands off to React (AppClientRoot) once started</text>
+<circle cx="370" cy="582" r="2.6" fill="#10b981"/>
+<text x="380" y="586" font-size="10.2" fill="#334155">Any error (incl. register/freeze) auto-rolls back</text>
+
+<!-- Runtime Card 3: CLI -->
+<g filter="url(#slc-shadow-en)">
+  <rect x="668" y="444" width="304" height="158" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+</g>
+<text x="684" y="469" font-size="13.5" font-weight="700" fill="#0f172a">CLI AppCommand</text>
+<rect x="888" y="454" width="68" height="20" rx="10" fill="#f1f5f9"/>
+<text x="922" y="468" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Terminal</text>
+
+<rect x="684" y="482" width="272" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="820" y="498.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Prunes tree by deployment / source / none</text>
+<text x="820" y="513.5" text-anchor="middle" font-size="9.6" fill="#475569">withApp() 3 tiers: create / register / start()</text>
+
+<circle cx="690" cy="540" r="2.6" fill="#64748b"/>
+<text x="700" y="544" font-size="10.2" fill="#334155">Zero init for discovery &amp; --help (no DB connect)</text>
+<circle cx="690" cy="561" r="2.6" fill="#64748b"/>
+<text x="700" y="565" font-size="10.2" fill="#334155">Light cmds only run registerProviders() &amp; config</text>
+<circle cx="690" cy="582" r="2.6" fill="#64748b"/>
+<text x="700" y="586" font-size="10.2" fill="#334155">Auto app.shutdown() + scope.destroy() on exit</text>
+
+<!-- Bottom Guard Banner -->
+<rect x="28" y="616" width="944" height="40" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="500" y="640.5" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">Host &amp; isolation boundary: server and browser containers are isolated; provider ready() means in-app readiness only (see App Host architecture)</text>
+</svg>

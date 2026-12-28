@@ -15,6 +15,14 @@ description: NocoBase 是用 AI 开发业务系统的开源底座，内置认证
 
 <section class="doc-home-card">
 
+## [开发手册](develop/index.md)
+
+深入应用源码，开发应用、插件与门户，查阅框架原理与技术参考。
+
+</section>
+
+<section class="doc-home-card">
+
 ## [NocoBase Studio](studio/index.md)
 
 企业统一部署的 AI 应用开发与交付平台，按需选用。

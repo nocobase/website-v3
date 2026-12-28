@@ -1,0 +1,17 @@
+{
+  "title": "Prüfung & Auslieferung",
+  "pages": [
+    {
+      "type": "page",
+      "path": "../testing"
+    },
+    {
+      "type": "page",
+      "path": "../build"
+    },
+    {
+      "type": "page",
+      "path": "../deployment"
+    }
+  ]
+}

@@ -15,6 +15,14 @@ Créez et démarrez une application, développez des fonctionnalités métier av
 
 <section class="doc-home-card">
 
+## [Développer](develop/index.md)
+
+Développez des applications, des plugins et des portails directement dans le code source, et explorez les mécanismes du framework ainsi que les références.
+
+</section>
+
+<section class="doc-home-card">
+
 ## [NocoBase Studio](studio/index.md)
 
 Plateforme d'entreprise de développement et de livraison d'applications IA, déployée de manière centralisée aux côtés de NocoBase et adoptée à la demande.

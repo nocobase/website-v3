@@ -518,10 +518,9 @@ export default defineDocsConfig({
     },
     {
       id: 'develop',
-      showInNav: false,
       dir: 'develop',
       home: 'develop/index',
-      title: { en: 'Develop', 'zh-CN': '开发', 'ja-JP': '開発', 'de-DE': 'Entwickeln', 'fr-FR': 'Développer', 'id-ID': 'Pengembangan', 'vi-VN': 'Phát triển' },
+      title: { en: 'Develop', 'zh-CN': '开发手册', 'ja-JP': '開発マニュアル', 'de-DE': 'Entwickeln', 'fr-FR': 'Développer', 'id-ID': 'Pengembangan', 'vi-VN': 'Phát triển' },
     },
     {
       id: 'guides',

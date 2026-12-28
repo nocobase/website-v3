@@ -1,0 +1,17 @@
+{
+  "title": "Kiểm chứng và bàn giao",
+  "pages": [
+    {
+      "type": "page",
+      "path": "../testing"
+    },
+    {
+      "type": "page",
+      "path": "../build"
+    },
+    {
+      "type": "page",
+      "path": "../deployment"
+    }
+  ]
+}

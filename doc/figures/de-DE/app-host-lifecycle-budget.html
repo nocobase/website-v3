@@ -1,0 +1,164 @@
+<svg class="app-host-lifecycle" viewBox="0 0 1000 596" width="100%" role="img" aria-label="On-Demand-Vier-Zustands-Lebenszyklus, Kaltstartschutz und Speicherbudget-Steuerung des App Host: Der obere Bereich zeigt Übergänge zwischen dormant, stopped, starting und running mit Verdrängungs- und Aufweckpfaden; der untere Bereich zeigt Kaltstart-Sturmschutz, serielle Speicherzulassung mit Leerlauf-Verdrängung sowie geordnete Host-Rotation für Node-Modul-Caches." xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="ahl-shadow-de" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/>
+  </filter>
+  <marker id="ahl-arrow-de" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ahl-arrow-blue-de" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ahl-arrow-green-de" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="ahl-arrow-amber-de" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1000" height="596" rx="14" fill="#f8fafc"/>
+
+<!-- Title -->
+<text x="500" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">On-Demand-Vier-Zustands-Lebenszyklus und Speicherbudget-Steuerung</text>
+<text x="500" y="60" text-anchor="middle" font-size="11.6" fill="#64748b">On-Demand-Aktivierung, Kaltstart-Routing, serielle Speicherzulassung und geordnete Rotation für hohe Dichte</text>
+
+<!-- ========================================================= -->
+<!-- UPPER SECTION: 4-State Lifecycle Machine                  -->
+<!-- ========================================================= -->
+<g filter="url(#ahl-shadow-de)">
+  <rect x="28" y="80" width="944" height="248" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<text x="46" y="105" font-size="12.4" font-weight="700" fill="#0f172a">4-Zustands-Hosting-Lebenszyklus</text>
+<text x="284" y="105" font-size="10" fill="#64748b">Hintergrund-Verdrängung scannt alle 60s (Standard) für Leerlauf-Stopp und Ruhezustand</text>
+
+<!-- Top Arch: dormant -> starting -->
+<path d="M142 152 L142 126 L618 126 L618 148" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ahl-arrow-blue-de)"/>
+<rect x="235" y="114" width="290" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="380" y="128.5" text-anchor="middle" font-size="9.6" font-weight="600" fill="#1d4ed8">Erste Anfrage (Archiv neu entpacken &amp; starten)</text>
+
+<!-- 4 State Nodes: w=168, gaps=70 => 58..226, 296..464, 534..702, 772..940 -->
+
+<!-- Node 1: dormant -->
+<rect x="58" y="152" width="168" height="86" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="68" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#334155">dormant</text>
+<rect x="140" y="161" width="78" height="18" rx="9" fill="#e2e8f0"/>
+<text x="179" y="173.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#334155">Nur Managed</text>
+<text x="68" y="196" font-size="9.3" fill="#475569">Löscht Code; hält Config/Vol</text>
+<text x="68" y="212" font-size="9" fill="#64748b">Assets entpacken ohne Prozess</text>
+<text x="68" y="227" font-size="9.1" fill="#64748b">Nach Ablauf dormantAfterMs</text>
+
+<!-- Arrow stopped -> dormant (leftward at y=195) -->
+<text x="261" y="176" text-anchor="middle" font-size="9.2" font-weight="600" fill="#475569">Ruhe-</text>
+<text x="261" y="187" text-anchor="middle" font-size="9.2" font-weight="600" fill="#475569">Timeout</text>
+<line x1="292" y1="195" x2="231" y2="195" stroke="#475569" stroke-width="1.6" marker-end="url(#ahl-arrow-de)"/>
+
+<!-- Node 2: stopped -->
+<rect x="296" y="152" width="168" height="86" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="306" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#1e293b">stopped</text>
+<rect x="382" y="161" width="74" height="18" rx="9" fill="#f1f5f9"/>
+<text x="419" y="173.5" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">Code lokal</text>
+<text x="306" y="196" font-size="9.3" fill="#475569">Kein Prozess; Revision lokal</text>
+<text x="306" y="212" font-size="9.1" fill="#64748b">Bereit für schnellen Kaltstart</text>
+<text x="306" y="227" font-size="9.2" fill="#64748b">Startfehler pausiert 10s</text>
+
+<!-- Arrow stopped -> starting (rightward at y=195) -->
+<text x="499" y="176" text-anchor="middle" font-size="9.2" font-weight="600" fill="#2563eb">Erste</text>
+<text x="499" y="187" text-anchor="middle" font-size="9.2" font-weight="600" fill="#2563eb">Anfrage</text>
+<line x1="468" y1="195" x2="529" y2="195" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ahl-arrow-blue-de)"/>
+
+<!-- Node 3: starting -->
+<rect x="534" y="152" width="168" height="86" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+<text x="544" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#92400e">starting</text>
+<rect x="618" y="161" width="76" height="18" rx="9" fill="#fef3c7"/>
+<text x="656" y="173.5" text-anchor="middle" font-size="8.9" font-weight="600" fill="#b45309">Seriell-Gate</text>
+<text x="544" y="196" font-size="9.4" fill="#92400e">Misst RAM, lädt seriell</text>
+<text x="544" y="212" font-size="9.1" fill="#b45309">Trennt Browser- &amp; API-Warten</text>
+<text x="544" y="227" font-size="9.1" fill="#b45309">Weckschutz stoppt Ansturm</text>
+
+<!-- Arrow starting -> running (rightward at y=195) -->
+<text x="737" y="185" text-anchor="middle" font-size="9.5" font-weight="600" fill="#16a34a">Bereit</text>
+<line x1="706" y1="195" x2="767" y2="195" stroke="#16a34a" stroke-width="1.6" marker-end="url(#ahl-arrow-green-de)"/>
+
+<!-- Node 4: running -->
+<rect x="772" y="152" width="168" height="86" rx="10" fill="#ecfdf5" stroke="#22c55e" stroke-width="1.4"/>
+<text x="782" y="175" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#166534">running</text>
+<rect x="864" y="161" width="68" height="18" rx="9" fill="#dcfce7"/>
+<text x="898" y="173.5" text-anchor="middle" font-size="9.2" font-weight="600" fill="#15803d">Aktiv</text>
+<text x="782" y="196" font-size="9.3" fill="#166534">Verarbeitet HTTP / WebSocket</text>
+<text x="782" y="212" font-size="9.3" fill="#15803d">Gültige Hits frischen auf</text>
+<text x="782" y="227" font-size="9.1" fill="#15803d">eager / idleTtlMs:0 ausgen.</text>
+
+<!-- Bottom Arch: running -> stopped -->
+<path d="M856 238 L856 276 L380 276 L380 242" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#ahl-arrow-amber-de)"/>
+<rect x="412" y="264" width="412" height="22" rx="11" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="618" y="278.5" text-anchor="middle" font-size="9.3" font-weight="600" fill="#92400e">Nach idleStopMs (Standard 5 Min.) oder sicherer Kapazitätsverdrängung</text>
+
+<text x="500" y="313" text-anchor="middle" font-size="9.8" fill="#64748b">Laufende HTTP-Anfragen und offene WebSockets sperren Leerlauf-Stopp; 401-/403-Antworten frischen Aktivität nie auf</text>
+
+<!-- Divider -->
+<line x1="28" y1="344" x2="972" y2="344" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- ========================================================= -->
+<!-- LOWER SECTION: Three Defense Cards (3 x 304px)            -->
+<!-- ========================================================= -->
+<text x="28" y="368" font-size="12.4" font-weight="700" fill="#1e293b">Drei Schutzmechanismen (Kaltstart-Sturmschutz, serielle Speicherzulassung &amp; Verdrängung, geordnete Host-Rotation)</text>
+
+<!-- Defense Card 1 -->
+<g filter="url(#ahl-shadow-de)">
+  <rect x="28" y="382" width="304" height="150" rx="12" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3"/>
+</g>
+<text x="44" y="407" font-size="11.5" font-weight="700" fill="#92400e">1. Kaltstart- &amp; Sturmschutz</text>
+<rect x="240" y="392" width="78" height="20" rx="10" fill="#fef3c7"/>
+<text x="279" y="406" text-anchor="middle" font-size="9" font-weight="600" fill="#b45309">Traffic-Split</text>
+
+<circle cx="50" cy="432" r="2.5" fill="#d97706"/>
+<text x="60" y="436" font-size="9.8" fill="#334155">Browser wartet 1,5s, dann 503-Reload-Seite</text>
+<circle cx="50" cy="454" r="2.5" fill="#d97706"/>
+<text x="60" y="458" font-size="9.8" fill="#334155">API / WS bis 60s; Fehler pausieren 10s</text>
+<circle cx="50" cy="476" r="2.5" fill="#d97706"/>
+<text x="60" y="480" font-size="9.8" fill="#334155">Weckschutz blockt ständige 401/403-Polls</text>
+
+<rect x="42" y="494" width="276" height="26" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+<text x="180" y="511" text-anchor="middle" font-size="8.8" font-weight="600" fill="#92400e">Begrenzte SHA-256-Hashes im RAM; kein Auth-Cache</text>
+
+<!-- Defense Card 2 -->
+<g filter="url(#ahl-shadow-de)">
+  <rect x="348" y="382" width="304" height="150" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="364" y="407" font-size="12" font-weight="700" fill="#1e3a8a">2. Speicher-Zulassung</text>
+<rect x="562" y="392" width="76" height="20" rx="10" fill="#dbeafe"/>
+<text x="600" y="406" text-anchor="middle" font-size="9.2" font-weight="600" fill="#1d4ed8">Budget-Gate</text>
+
+<circle cx="370" cy="432" r="2.5" fill="#2563eb"/>
+<text x="380" y="436" font-size="9.8" fill="#334155">Kaltstarts prüfen seriell; erzwingen nie GC</text>
+<circle cx="370" cy="454" r="2.5" fill="#2563eb"/>
+<text x="380" y="458" font-size="9.8" fill="#334155">Prüft V8-Heap 0,7, 320 MiB Reserve &amp; RAM</text>
+<circle cx="370" cy="476" r="2.5" fill="#2563eb"/>
+<text x="380" y="480" font-size="9.6" fill="#334155">Verdrängt LRU-Leerlauf-Apps (ohne akt. I/O)</text>
+
+<rect x="362" y="494" width="276" height="26" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="500" y="511" text-anchor="middle" font-size="8.6" font-weight="600" fill="#1e40af">503 APP_CAPACITY_EXCEEDED + Retry-After</text>
+
+<!-- Defense Card 3 -->
+<g filter="url(#ahl-shadow-de)">
+  <rect x="668" y="382" width="304" height="150" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3"/>
+</g>
+<text x="684" y="407" font-size="12.2" font-weight="700" fill="#4c1d95">3. Host-Rotation</text>
+<rect x="862" y="392" width="94" height="20" rx="10" fill="#ede9fe"/>
+<text x="909" y="406" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6d28d9">prepareRotation</text>
+
+<circle cx="690" cy="432" r="2.5" fill="#7c3aed"/>
+<text x="700" y="436" font-size="9.6" fill="#334155">Node hält Modul-Cache; Stop ≠ voller RAM frei</text>
+<circle cx="690" cy="454" r="2.5" fill="#7c3aed"/>
+<text x="700" y="458" font-size="9.6" fill="#334155">Rotiert bei inaktiven Revisionen + RAM-Limit</text>
+<circle cx="690" cy="476" r="2.5" fill="#7c3aed"/>
+<text x="700" y="480" font-size="9.6" fill="#334155">Leert aktive Anfragen (neu → 503); Neustart</text>
+
+<rect x="682" y="494" width="276" height="26" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
+<text x="820" y="511" text-anchor="middle" font-size="8.8" font-weight="600" fill="#5b21b6">Sperrt Ingress-Lease vor Drain; ratenbegrenzt</text>
+
+<!-- Bottom Guard Banner -->
+<rect x="28" y="546" width="944" height="36" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="500" y="568.5" text-anchor="middle" font-size="10.4" font-weight="600" fill="#92400e">Host-sichere Regeln: kein Modul-Global-Zustand, nie dauerhaften Prozess annehmen, alle Timer/Verbindungen in shutdown() schließen</text>
+</svg>

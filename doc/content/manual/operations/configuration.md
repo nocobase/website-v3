@@ -1,153 +1,197 @@
 ---
-title: Application configuration
-metaDescription: Start from the config.yml generated on installation, understand the runtime configuration store (config.store.type=database), see which settings can be edited online, and learn the four-layer precedence model, operational locks, CLI commands, and secrets.keys rotation.
+title: Configuration
+metaDescription: "Learn which NocoBase 3 deployment parameters must be set in config.yml or environment variables, which daily settings can be edited directly in System settings, and how to use operator locks, common CLI commands, and secrets.keys master key rotation."
 ---
 
-Application configuration controls how NocoBase 3 runs—database connections, master encryption keys, file storage, appearance, sign-in methods, and notification channels. This guide walks through it in the order you encounter it after installing an application.
+NocoBase 3 enables the database configuration store by default (`config.store.type: database`). When deploying or adjusting underlying infrastructure, you only need to set essential startup and infrastructure parameters in `config.yml` (or environment variables) in the deployment directory. Day-to-day operational settings (appearance, sign-in methods, notifications, mail, and more) can be **edited directly in System settings in the UI** without touching configuration files.
 
-## Installation and config.yml
+## What must be configured in `config.yml` (or environment variables)
 
-When you create and initialize an application, NocoBase generates a `config.yml` file in the project root (alongside the commented reference template `config.example.yml`). If it is missing, run `pnpm nocobase config init` to generate one.
+The settings below must be ready before startup or belong to underlying infrastructure. They cannot be changed from the admin UI; write them into `config.yml` (or inject them via environment variables) and **restart the application** for changes to take effect.
 
-The sections you touch most often in `config.yml` are:
+### 1. Required for first production launch
 
-| Section | Purpose |
-| --- | --- |
-| `app.publicOrigin` | Public scheme, host, and port browsers use (without mount paths such as `/main`), used for callbacks and links |
-| `database` | Default database dialect and connection (SQLite, PostgreSQL, MySQL, etc.); required before first start |
-| `secrets.keys` | Master keys used to derive session secrets and encrypt sensitive stored settings |
-| `users.initialAdmin` | Initial administrator account created only when seeding an empty user table (editing later does not reset existing users) |
-| `drive` | File storage disks—local `storage/` by default, or S3 / Alibaba Cloud OSS in production (see [File storage](../foundation/file-storage.md)) |
-| `logging` / `api` | Log levels and rotation, request body limits, timeouts, and rate limits |
-| `config` | Runtime configuration store, `config.locked` read-only locks, and multi-instance sync settings |
+| Setting | Purpose | Environment variable |
+| --- | --- | --- |
+| `server` | HTTP bind address (`host`, default `127.0.0.1`) and port (`port`, default `13000`) | `APP_SERVER_HOST`, `APP_SERVER_PORT` |
+| `app.publicOrigin` | Browser-facing scheme, host, and port (**without mount paths such as `/main`**), used for auth callbacks and origin checks; mismatches return `403 INVALID_ORIGIN` on sign-in | `APP_PUBLIC_ORIGIN` (use `APP_BASE_PATH` for the mount path) |
+| `database` | Default database connection and dialect (SQLite, PostgreSQL, MySQL, SQL Server, Oracle) | `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSL` |
+| `secrets.keys` | Versioned master encryption key list (active key first), used to derive login session keys and seal stored credentials | `SECRETS_KEYS` |
+| `users.initialAdmin` | Initial administrator account created on first startup when the user table is empty (editing it later does not reset existing accounts) | `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_PASSWORD` |
 
-Keep three rules in mind when editing `config.yml`:
+A typical minimal production `config.yml` core snippet looks like this (inject passwords via environment variables instead of storing them in plaintext):
 
-- **Never commit it to Git**: `config.yml` usually holds database passwords and master keys; keep it only in the target environment.
-- **YAML does not expand `${VAR}`**: Writing `${DB_PASSWORD}` in `config.yml` stores literal text. To inject values from the environment, set the declared environment variable directly (run `pnpm nocobase config env` to list supported names).
-- **Validate before restarting**: Startup-level changes require a restart; run `pnpm nocobase config check` first to verify syntax, rules, and database connectivity.
+```yaml
+server:
+  host: 127.0.0.1
+  port: 13000
 
-## Enabling the runtime configuration store
+app:
+  publicOrigin: https://apps.example.com
 
-With `config.yml` alone, changing the app title, sign-in options, or email channels requires editing files on the server and restarting. To let administrators **edit settings online**—persisting across restarts and syncing across instances—NocoBase uses a runtime configuration store.
+database:
+  default: main
+  connections:
+    main:
+      dialect: postgres
+      host: 127.0.0.1
+      port: 5432
+      database: nocobase
+      username: nocobase
+      # Inject the password via the DB_PASSWORD environment variable
 
-Official templates register `@nocobase/app-plugin-config` with a default database connection, so **`database` is enabled by default**. In custom setups or when configuring explicitly, set it in `config.yml`:
+secrets:
+  keys:
+    - version: 1
+      key: "<64-character hex key generated with openssl rand -hex 32>"
+
+users:
+  initialAdmin:
+    username: nocobase
+    email: admin@example.com
+    # Inject the initial password via the INITIAL_ADMIN_PASSWORD environment variable
+```
+
+> [!CAUTION] Distinguish `secrets.keys` syntax between YAML and environment variables
+> In `config.yml`, `secrets.keys` must be written as an array of objects (`- version` / `key`) as shown above, not as `version:key` strings. Only the `SECRETS_KEYS` environment variable uses comma-separated `version:key` pairs (for example `SECRETS_KEYS=2:<new-key>,1:<old-key>`).
+
+### 2. Optional infrastructure configuration
+
+Single-node deployments work out of the box with defaults. Add the sections below in `config.yml` as needed for production:
+
+| Section | When to configure | Notes |
+| --- | --- | --- |
+| `drive` | Storing attachments on S3 or Alibaba Cloud OSS | Uses the local `storage/` disk by default; the [File storage](../foundation/file-storage.md) admin page provides read-only inspection and connectivity testing, while disk definitions are edited in `config.yml` |
+| `logging` | Adjusting log file retention days, max file size, or console formatting | `logging.level` can be changed live via CLI; file rotation and output formats require editing `config.yml` and restarting |
+| `api` | Enforcing global request body limits, timeouts, or API rate limits | Controls `bodyLimit`, `timeout`, and `rateLimit` (env vars `API_BODY_LIMIT`, `API_TIMEOUT`) |
+| `audit.transports` | Enabling audit event collection | Disabled by default; configure local `.jsonl` files (`driver: file`) or the Enterprise database audit store (`driver: database`, see [Audit logs](../foundation/audit-logs.md)) |
+| **Shared cluster backends** | Running multi-instance high-availability deployments | Includes per-node `snowflake.workerId` assignment plus Enterprise shared Redis / RabbitMQ backends (`caching`, `concurrency`, `jobs`, `queue`, `realtime`, `messageBroker`); see [Cluster deployment](cluster/overview.md) |
+
+## Initialize and edit `config.yml`
+
+Creating and initializing an application generates `config.yml` alongside the commented reference template `config.example.yml` in the root directory. If a deployment directory does not have a config file yet, run the initialization wizard:
+
+```bash
+# Interactively pick a database dialect, test connectivity, and generate the first secrets.keys master key
+pnpm nocobase config init
+
+# Non-interactive environments (containers or scripts): specify the dialect directly
+pnpm nocobase config init --dialect sqlite
+pnpm nocobase config init --dialect postgres
+```
+
+Keep four rules in mind when maintaining configuration files:
+
+- **Never commit `config.yml` or `.env` to Git**: they typically contain database passwords and master keys. Keep them only in each environment's deployment directory and commit only `config.example.yml`.
+- **YAML does not expand `${VAR}`**: writing `${DB_PASSWORD}` in `config.yml` is read as a literal string (`config check` emits a warning). To inject values from the environment, put them in `.env` / `.env.local` in the deployment directory or pass process environment variables directly (loaded in order `.env < .env.local < process environment`; `.env` supports `$VAR` / `${VAR}` expansion).
+- **Custom file paths are supported**: set `APP_CONFIG_FILE` to load a config file from another path (relative paths resolve against the deployment root). When unset, NocoBase probes `config.yml`, `config.yaml`, `config.toml`, and `config.json` in order. In minimal container or PaaS setups, you can omit `config.yml` entirely and configure everything through environment variables.
+- **File changes require a restart**: restart the application after editing `config.yml`, `.env`, or environment variables.
+
+## Settings you can edit directly in the UI (without touching `config.yml`)
+
+Once the application is running, day-to-day settings for the modules below are saved to the database configuration store by default. Administrators can edit them directly under **System settings**. Credentials are encrypted automatically, individual fields support **Reset to default**, and changes sync automatically across multi-instance clusters (polling every 30 seconds by default, with no per-server file edits):
+
+| System settings page | Online-editable settings | How changes apply |
+| --- | --- | --- |
+| [Appearance](../foundation/appearance.md) (`/settings/appearance`) | App title, default language, logo / favicon / watermark, default color scheme and theme, sidebar variant and footer | Live |
+| [Authentication](../foundation/authentication.md) (`/settings/authentication`) | Self-registration, password policy and email reset, session policy, OAuth / SSO / LDAP sign-in methods | Common options apply live; low-level options require restart |
+| [API keys](../foundation/api-keys.md) (`/settings/api-keys`) | Personal key max and default lifetime, allow "Same as my permissions", idle auto-disable days | Live |
+| [Notifications](../foundation/notifications.md) (`/settings/notifications`) | In-app notifications, email channels and shared mailers, webhooks, SMS, web push channels | Live |
+| [Mail](../foundation/mail.md) (`/settings/mail`) | Gmail / Microsoft 365 / IMAP / SMTP providers, sync policies, and account settings | Live |
+| [Scheduled jobs](../foundation/schedules.md) (`/settings/automation/schedules`) | Run history retention days, max retained runs per job, and related policies | Live (switching scheduler backend requires restart) |
+| [CLI and MCP](../foundation/cli-and-mcp.md) (`/settings/mcp`) | Global MCP Server toggle, global read-only mode, and exposed module scope | Live |
+| [Audit logs](../foundation/audit-logs.md) (`/settings/system/audit-logs`, Enterprise) | Database audit log retention days | Live |
+
+## Advanced controls, common commands, and master key protection
+
+### Precedence and operator locks
+
+When the same setting is defined in multiple places, precedence always runs from lowest to highest:
+
+```text
+Code defaults  <  config.yml  <  Online admin edits (database)  <  Environment variables
+```
+
+Remember three rules for daily operations:
+
+- **Environment variables lock UI controls**: when a container or `.env` injects a declared environment variable, it overrides both `config.yml` and online edits, and the corresponding input in System settings automatically becomes read-only.
+- **Lock specific items or disable all UI edits**: add paths to `config.locked` in `config.yml` to prevent administrators from editing compliance baselines in the UI. For strict GitOps deployments that disallow all online edits, set `config.store.type` to `none` (or `APP_CONFIG_STORE=none`):
 
 ```yaml
 config:
   store:
-    type: database # Enabled by default; set to none to disable online editing
-```
-
-You can also toggle it via `APP_CONFIG_STORE=database` or `APP_CONFIG_STORE=none`. Key points:
-
-- **Secrets are encrypted automatically**: Sensitive values saved online (SMTP passwords, OAuth secrets, web-push private keys) are sealed with `secrets.keys` before writing to the database and masked in UI and CLI output, so keep `secrets.keys` configured and backed up.
-- **Multi-instance sync**: After one instance saves a change, other instances pick up the new revision via polling every 30 seconds by default (`config.sync.pollIntervalMs`), or immediately when a shared notifier adapter (`config.notifier.adapter`) is configured.
-- **External config centers**: Beyond the built-in `database` store, plugins can register external backends such as Nacos or Consul.
-- **Disabling keeps stored rows**: Switching `config.store.type` to `none` pauses online overrides and falls back to `config.yml`, without deleting saved rows in the database—re-enabling reactivates them. Run `pnpm nocobase config store clear` to remove them permanently.
-
-## Settings editable online
-
-With the store enabled, each feature manages its own writable settings inside its dedicated System settings page under its own access permissions:
-
-| System settings page | Editable online | How changes apply |
-| --- | --- | --- |
-| [Appearance](../foundation/appearance.md) (`/settings/appearance`) | App title, default language, logos / favicon / watermark, default color scheme & theme, sidebar layout & footer | Live |
-| [Authentication](../foundation/authentication.md) (`/settings/authentication`) | Email/password sign-up and sign-in toggles, password reset, OAuth / SSO / LDAP authenticators | Common options live; lower-level options on restart |
-| [API keys](../foundation/api-keys.md) (`/settings/api-keys`) | Personal key max/default expiry, "same permissions as me" toggle, idle auto-disable days | Live |
-| [Notifications](../foundation/notifications.md) (`/settings/notifications`) | In-app inbox, email channels & mailers, webhooks, SMS, and web-push channels | Live |
-| [Mailboxes](../foundation/mail.md) (`/settings/mail`) | Mail providers (OAuth / IMAP / SMTP), sync interval, and batch settings | Live |
-| [Schedules](../foundation/schedules.md) (`/settings/automation/schedules`) | Run history retention days and max occurrences per schedule | Live (backend change requires restart) |
-| [CLI and MCP](../foundation/cli-and-mcp.md) (`/settings/mcp`) | Exposing the app as an MCP server, request limits, and allowed tools | Live |
-| [Audit logs](../foundation/audit-logs.md) (`/settings/system/audit-logs`, Enterprise) | Audit log retention days | Live |
-
-A few writable settings without a dedicated page (such as `logging.level` or `concurrency.default`) can also be updated online with `pnpm nocobase config set`. Any online override can be reverted at any time via **Reset to default** in the UI or `pnpm nocobase config unset <path>`—**do not try to clear an override by saving an empty string**.
-
-## Configuration layers and override order
-
-When code defaults, `config.yml`, the runtime Store, and environment variables coexist, the diagram below shows how they layer and which one wins:
-
-::figure config-layers | NocoBase 3 configuration layers and ownership
-
-### Four layers and three permission tiers
-
-Layers merge from **left to right (lowest to highest priority)**, with later layers overriding earlier ones:
-
-1. **Code defaults (`server/config/*.ts`)**: Defines built-in defaults and classifies every setting into one of three tiers (operators can tighten permissions, never loosen them):
-   - **Bootstrap**: Required before connecting to the database (`database`, `secrets`, `server`, `config`, `snowflake`)—**never editable online**;
-   - **Read-only (default)**: Static deployment settings (`app.publicOrigin`, `drive`, `api`)—configured only in `config.yml` or environment variables;
-   - **Writable**: Explicitly allowed to change at runtime through the UI or CLI when a Store is enabled.
-2. **`config.yml`**: The deployment baseline managed by operators. Holds bootstrap and read-only keys, and optionally baseline values for writable keys.
-3. **Store (`database` by default, or an external plugin backend)**: The runtime overlay storing **only writable keys that were actually changed online**. Resetting or unsetting falls back to `config.yml` or code defaults.
-4. **Environment variables (`ENV`)**: Highest priority—overrides both `config.yml` and the Store (ideal for injecting container secrets or emergency overrides). Only explicitly declared variable names are read, and overridden fields appear read-only in the UI.
-
-*(Note: offline CLI invocations can also apply a transient, single-process `runtime` override that is never saved to disk.)*
-
-### Two deployment modes: split vs. static
-
-- **Split mode (default, recommended)**: Keep `config.store.type: database`. Operations manages databases, master keys, storage, and startup settings in `config.yml` (or container env vars), while admins adjust appearance, sign-in, notifications, and mail online with automatic encryption and multi-instance sync.
-- **Static-only mode (optional)**: Set `config.store.type: none` (or `APP_CONFIG_STORE=none`). Ideal for strict GitOps workflows where runtime changes are disallowed—every custom setting lives in `config.yml` and environment variables, taking effect on restart with zero drift.
-
-In minimal container or PaaS environments, you can also omit `config.yml` altogether and bootstrap purely through environment variables alongside the Store.
-
-### Operational locks, env overrides, and troubleshooting
-
-- **Locking writable keys (`config.locked`)**: To prevent admins from changing specific writable settings online, list their paths in `config.yml`:
-
-```yaml
-config:
+    type: database # Set to none to disable all online UI edits (keeps existing store rows)
   locked:
     - audit.retentionDays
     - apiKeys.personalMaxDays
 ```
 
-Locked fields become read-only in both the UI and Store writes.
+*(Disabling `store` does not delete saved overrides in the database; switching back to `database` reactivates them. To erase them completely, run `pnpm nocobase config store clear`.)*
 
-- **Why didn't my `config.yml` change take effect?** Most often, either the database Store holds an online override or an environment variable overrides it. Run a single explain check to see every layer's value and which layer won:
+- **Keep static files consistent across instances**: all nodes in a cluster should share the same `config.yml` (or static environment variables) and the exact same `secrets.keys`, injecting only `APP_CONFIG_NODE_ID` (and `SNOWFLAKE_WORKER_ID` in manual mode) per node.
 
-```bash
-pnpm nocobase config get logging.level --explain
-```
+### Common operational commands
 
-If the Store is overriding your baseline, run `pnpm nocobase config unset logging.level --target store` to fall back to `config.yml`.
-
-- **Multi-instance tip**: Do not maintain separate `config.yml` files per server—share one identical `config.yml` (or shared env set) across the cluster, inject only per-instance variables (`APP_CONFIG_NODE_ID`, `SNOWFLAKE_WORKER_ID`), and let the shared Store sync runtime changes.
-
-## Common CLI commands and key rotation
-
-Run `pnpm nocobase ...` in a source project (or `node dist/cli/index.js ...` in a built production bundle):
+Run `pnpm nocobase ...` in a source directory; in a production build directory (`dist/`), replace the prefix with `node dist/cli/index.js ...`.
 
 ```bash
-# 1. Pre-start validation (config rules, required fields, and DB connectivity)
+# 1. Pre-restart health check (validates syntax, required keys, secrets, and non-SQLite DB connectivity)
 pnpm nocobase config check
+pnpm nocobase config check --connect      # Also verify SQLite connectivity
+pnpm nocobase config check --no-connect   # Offline static check without DB connection
+pnpm nocobase config check --strict       # Exit non-zero if any warnings exist
 
-# 2. Inspect effective values/sources and check required environment variables
-pnpm nocobase config get <path> --explain
-pnpm nocobase config env --missing-required
+# 2. Troubleshoot "config.yml edit did not take effect" and verify env vars
+pnpm nocobase config get logging.level --explain
+pnpm nocobase config list --status customized     # List all items modified online
+pnpm nocobase config env --missing-required       # Check for missing required env vars
 
-# 3. Safely edit or reset (--target auto routes writable keys to Store, others to config.yml)
-pnpm nocobase config set logging.level=debug --dry-run
+# 3. Safely set values or clear an online override back to the config.yml baseline
 pnpm nocobase config set --from-env database.connections.main.password=DB_PASSWORD
-pnpm nocobase config unset logging.level
+pnpm nocobase config unset logging.level --target store
 
-# 4. Inspect multi-instance sync, pending restarts, and config drift
+# 4. Multi-instance config sync and drift inspection
 pnpm nocobase config status
 
-# 5. Export, import, or clear the runtime Store (clear after cloning a DB to another env)
+# 5. Export, import, or clear the database config store (clear recommended after cloning a DB to another env)
 pnpm nocobase config store export --file config-store.json
 pnpm nocobase config store import config-store.json --dry-run
 pnpm nocobase config store clear
 ```
 
-> [!IMPORTANT]
-> **Rotating `secrets.keys`**: Place the new higher-version key (generated with `openssl rand -hex 32`) first in `secrets.keys` while **keeping the old key** (env form: `SECRETS_KEYS=2:<new>,1:<old>`). Run `pnpm nocobase secrets rotate --dry-run`, then `pnpm nocobase secrets rotate` to re-encrypt stored secrets, and verify with `pnpm nocobase secrets status` before removing the old key. Changing the current key invalidates active sessions, so users will need to sign in again.
+### Protect and rotate `secrets.keys`
 
-If restoring a database into another environment logs `CONFIG_STORE_UNSEALABLE`, the target environment's `secrets.keys` cannot decrypt values sealed elsewhere—restore the original key and rotate, or replace/clear them with `config set --target store --from-env` or `config store clear`.
+> [!IMPORTANT] Always preserve existing master keys during upgrades and migrations
+> When upgrading versions or migrating servers, always keep your existing `secrets.keys` and never overwrite them with `config init --force`. Follow these four steps strictly when rotating master keys:
+>
+> 1. Generate a new 32-byte hex key (`openssl rand -hex 32`), place it **first** in `secrets.keys` with a higher version number, and **keep the old key after it**;
+> 2. Run `pnpm nocobase secrets rotate --dry-run` to preview entries that need re-encryption;
+> 3. Run `pnpm nocobase secrets rotate` to re-encrypt stored secrets under the new key (safe to run while the app is live; resumable if interrupted);
+> 4. Run `pnpm nocobase secrets status` to verify no entries still use the old key, then remove the old key.
+>
+> Changing the active master key invalidates existing login sessions, so users will need to sign in again.
+
+If restoring a database backup into a new environment logs `CONFIG_STORE_UNSEALABLE` at startup, the new environment's `secrets.keys` cannot decrypt sealed online settings from the original environment:
+
+- **To keep the original encrypted settings**: append the original environment's old key to `secrets.keys` and rotate using the four steps above;
+- **To discard the original online overrides**: run `pnpm nocobase config store clear` to remove old overrides, or re-save the affected settings in System settings.
+
+## Use a Coding Agent for config checks and changes
+
+Inside your app source or deployment directory, you can ask a local Coding Agent to perform read-only audits or draft configuration changes (always inject passwords and secrets via environment variables; never paste them into prompts):
+
+```prompt
+Please run a read-only check of the current app configuration: run config check, config list --status customized, and config env --missing-required, and summarize any warnings, missing variables, or pending restart items without modifying config.yml or the database.
+```
+
+```prompt
+I want to switch the production database to PostgreSQL and lock audit.retentionDays and apiKeys.personalMaxDays against online UI edits. Give me the minimal config.yml diff and verification steps, injecting the password via environment variables instead of writing plaintext passwords to any file.
+```
 
 ## Related documentation
 
-- Edit branding and default language online: [Appearance](../foundation/appearance.md)
-- Configure local disks and object storage: [File storage](../foundation/file-storage.md)
-- Production rollout and multi-instance setup: [Production deployment](deployment/overview.md) and [Cluster deployment](cluster/overview.md)
-- Complete configuration fields, environment variables, and CLI reference: [Configuration reference](../../core/reference/configuration.md) and [CLI reference](../../core/reference/cli.md)
-- Define custom config sections or external Store backends in code: [Application configuration development](../../core/developing-apps/configuration-and-settings.md)
+- Manage branding, appearance, and default language in the UI: [Appearance](../foundation/appearance.md)
+- Configure object storage and run UI connectivity checks: [File storage](../foundation/file-storage.md)
+- Production rollout and shared cluster backends: [Production deployment](deployment/overview.md), [Cluster deployment](cluster/overview.md)
+- Full 29 built-in sections, environment variables, and error code dictionary: [Configuration reference](../../develop/reference/configuration.md), [CLI reference](../../develop/reference/cli.md)
+- Deep dive into the 5-layer loading model and custom configuration development: [Configuration loading](../../develop/framework/configuration-loading.md), [Server configuration](../../develop/app/server/configuration.md)

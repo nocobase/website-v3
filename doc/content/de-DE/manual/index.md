@@ -1,6 +1,6 @@
 ---
 title: Was ist NocoBase
-metaDescription: NocoBase ist das Open-Source-Fundament für die Entwicklung von Geschäftssoftware mit KI – mit über 30 integrierten Enterprise-Funktionen wie Authentifizierung, Berechtigungen, Organisationsverwaltung und Freigaben, damit Coding-Agenten schneller und zuverlässiger liefern.
+metaDescription: "NocoBase-3-Handbuch: Erfahren Sie, was NocoBase ist, warum Coding-Agenten darauf schneller liefern und welche 30+ Enterprise-Funktionen integriert sind."
 ---
 
 NocoBase ist das Open-Source-Fundament für die Entwicklung von Geschäftssoftware mit KI. Mit über 30 integrierten Enterprise-Funktionen – darunter Authentifizierung, Berechtigungen, Organisationsverwaltung und Freigaben – konzentrieren sich Coding-Agenten direkt auf Ihren fachlichen Code und liefern schneller sowie zuverlässiger.
@@ -32,5 +32,5 @@ Jede NocoBase-Anwendung enthält diese Enterprise-Module, die direkt wiederverwe
 
 - [Anwendung erstellen und starten](start/create-and-start.md)
 - [Anwendungsoberfläche](start/app-interface.md)
-- [Entwicklerdokumentation](../core/index.md) (Framework-APIs, Projektstruktur und Plugin-Entwicklung)
+- [Entwickeln](../develop/index.md) (Projektstruktur, Framework-APIs und Plugin-Entwicklung)
 - [FAQ](../guides/faq/index.md)

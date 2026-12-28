@@ -1,0 +1,13 @@
+{
+  "title": "命令行",
+  "pages": [
+    {
+      "type": "page",
+      "path": "app-commands"
+    },
+    {
+      "type": "page",
+      "path": "app-cli"
+    }
+  ]
+}

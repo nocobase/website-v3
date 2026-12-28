@@ -1,153 +1,197 @@
 ---
 title: "Anwendungskonfiguration"
-metaDescription: "Starten Sie mit der bei der Installation erzeugten config.yml, lernen Sie den Laufzeit-Konfigurationsspeicher (config.store.type=database) kennen, sehen Sie, welche Einstellungen online bearbeitbar sind, und beherrschen Sie das vierschichtige Vorrangmodell, Betriebssperren, CLI-Befehle sowie die Rotation von secrets.keys."
+metaDescription: "Erfahren Sie, welche NocoBase-3-Deployment-Parameter in config.yml oder Umgebungsvariablen gesetzt werden müssen, welche täglichen Einstellungen sich direkt in System settings bearbeiten lassen und wie Betriebssperren, gängige CLI-Befehle sowie die Rotation der secrets.keys-Master-Keys funktionieren."
 ---
 
-Die Anwendungskonfiguration steuert, wie NocoBase 3 läuft – von Datenbankverbindungen, Master-Verschlüsselungsschlüsseln und Dateispeicher bis hin zu Erscheinungsbild, Anmeldemethoden und Benachrichtigungskanälen. Diese Anleitung führt Sie in genau der Reihenfolge durch das Thema, in der es Ihnen nach der Installation begegnet.
+NocoBase 3 aktiviert den Datenbank-Konfigurationsspeicher standardmäßig (`config.store.type: database`). Beim Deployment oder bei Anpassungen an der zugrunde liegenden Infrastruktur müssen Sie lediglich die wesentlichen Start- und Infrastrukturparameter in `config.yml` (oder über Umgebungsvariablen) im Deployment-Verzeichnis festlegen. Einstellungen für den täglichen Betrieb (Erscheinungsbild, Anmeldemethoden, Benachrichtigungen, E-Mail und mehr) lassen sich **direkt in der Oberfläche unter System settings bearbeiten**, ohne Konfigurationsdateien anzufassen.
 
-## Installation und config.yml
+## Was in `config.yml` (oder über Umgebungsvariablen) konfiguriert werden muss
 
-Beim Erstellen und Initialisieren einer Anwendung erzeugt NocoBase im Projektstamm eine Datei `config.yml` (zusammen mit der kommentierten Referenzvorlage `config.example.yml`). Fehlt sie, erzeugen Sie sie mit `pnpm nocobase config init`.
+Die folgenden Einstellungen müssen vor dem Start bereitstehen oder gehören zur zugrunde liegenden Infrastruktur. Sie lassen sich nicht über die Admin-Oberfläche ändern; tragen Sie sie in `config.yml` ein (oder injizieren Sie sie über Umgebungsvariablen) und **starten Sie die Anwendung neu**, damit Änderungen wirksam werden.
 
-Die Bereiche in `config.yml`, mit denen Sie am häufigsten arbeiten, sind:
+### 1. Erforderlich für den ersten Produktionsstart
 
-| Abschnitt | Zweck |
-| --- | --- |
-| `app.publicOrigin` | Öffentliches Schema, Host und Port aus Sicht des Browsers (ohne Mount-Pfad wie `/main`), verwendet für Callbacks und Links |
-| `database` | Standard-Datenbankdialekt und Verbindung (SQLite, PostgreSQL, MySQL usw.); vor dem ersten Start erforderlich |
-| `secrets.keys` | Master-Keys zum Ableiten von Session-Secrets und zum Verschlüsseln gespeicherter sensitiver Einstellungen |
-| `users.initialAdmin` | Erster Administratorkonto-Eintrag, der nur beim Seeding einer leeren Benutzertabelle angelegt wird (spätere Änderungen setzen bestehende Benutzer nicht zurück) |
-| `drive` | Dateispeicher-Laufwerke – standardmäßig lokales `storage/` oder in Produktion S3 / Alibaba Cloud OSS (siehe [Dateispeicher](../foundation/file-storage.md)) |
-| `logging` / `api` | Log-Level und Rotation, Limits für Request-Bodys, Timeouts und Rate-Limits |
-| `config` | Laufzeit-Konfigurationsspeicher, schreibgeschützte Sperren über `config.locked` und Einstellungen zur Multi-Instanz-Synchronisierung |
+| Einstellung | Zweck | Umgebungsvariable |
+| --- | --- | --- |
+| `server` | HTTP-Bind-Adresse (`host`, Standard `127.0.0.1`) und Port (`port`, Standard `13000`) | `APP_SERVER_HOST`, `APP_SERVER_PORT` |
+| `app.publicOrigin` | Schema, Host und Port aus Sicht des Browsers (**ohne Mount-Pfade wie `/main`**), verwendet für Auth-Callbacks und Origin-Prüfungen; bei Abweichungen liefert die Anmeldung `403 INVALID_ORIGIN` | `APP_PUBLIC_ORIGIN` (für den Mount-Pfad `APP_BASE_PATH` verwenden) |
+| `database` | Standard-Datenbankverbindung und Dialekt (SQLite, PostgreSQL, MySQL, SQL Server, Oracle) | `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSL` |
+| `secrets.keys` | Versionierte Liste der Master-Verschlüsselungsschlüssel (aktiver Schlüssel zuerst), genutzt zum Ableiten von Login-Session-Schlüsseln und zum Versiegeln gespeicherter Zugangsdaten | `SECRETS_KEYS` |
+| `users.initialAdmin` | Initiales Administratorkonto, das beim ersten Start angelegt wird, wenn die Benutzertabelle leer ist (spätere Änderungen setzen bestehende Konten nicht zurück) | `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_PASSWORD` |
 
-Beachten Sie beim Bearbeiten von `config.yml` drei Regeln:
+Ein typischer minimaler Kernabschnitt einer produktiven `config.yml` sieht wie folgt aus (injizieren Sie Passwörter über Umgebungsvariablen, statt sie im Klartext zu speichern):
 
-- **Niemals in Git committen**: `config.yml` enthält in der Regel Datenbankpasswörter und Master-Keys; belassen Sie die Datei ausschließlich in der jeweiligen Zielumgebung.
-- **YAML expandiert kein `${VAR}`**: Ein Eintrag `${DB_PASSWORD}` in `config.yml` wird als wörtlicher Text gespeichert. Um Werte aus der Umgebung einzuspeisen, setzen Sie die deklarierte Umgebungsvariable direkt (`pnpm nocobase config env` listet alle unterstützten Namen auf).
-- **Vor dem Neustart validieren**: Änderungen auf Startebene erfordern einen Neustart; prüfen Sie Syntax, Regeln und Datenbankverbindung vorher mit `pnpm nocobase config check`.
+```yaml
+server:
+  host: 127.0.0.1
+  port: 13000
 
-## Laufzeit-Konfigurationsspeicher aktivieren
+app:
+  publicOrigin: https://apps.example.com
 
-Allein mit `config.yml` erfordert jede Änderung am App-Titel, an Anmeldeoptionen oder an E-Mail-Kanälen eine Dateibearbeitung auf dem Server samt Neustart. Damit Administratoren **Einstellungen online bearbeiten** können – persistent über Neustarts hinweg und synchronisiert zwischen Instanzen –, nutzt NocoBase einen Laufzeit-Konfigurationsspeicher (Store).
+database:
+  default: main
+  connections:
+    main:
+      dialect: postgres
+      host: 127.0.0.1
+      port: 5432
+      database: nocobase
+      username: nocobase
+      # Passwort über die Umgebungsvariable DB_PASSWORD injizieren
 
-Offizielle Vorlagen registrieren `@nocobase/app-plugin-config` mit einer Standard-Datenbankverbindung, sodass **`database` standardmäßig aktiv ist**. In eigenen Setups oder bei expliziter Konfiguration tragen Sie dies in `config.yml` ein:
+secrets:
+  keys:
+    - version: 1
+      key: "<64-stelliger Hex-Schlüssel, erzeugt mit openssl rand -hex 32>"
+
+users:
+  initialAdmin:
+    username: nocobase
+    email: admin@example.com
+    # Initiales Passwort über die Umgebungsvariable INITIAL_ADMIN_PASSWORD injizieren
+```
+
+> [!CAUTION] Schreibweise von `secrets.keys` in YAML und Umgebungsvariablen unterscheiden
+> In `config.yml` muss `secrets.keys` wie oben gezeigt als Array aus Objekten (`- version` / `key`) geschrieben werden, nicht als Zeichenketten im Format `version:key`. Nur die Umgebungsvariable `SECRETS_KEYS` verwendet kommagetrennte `version:key`-Paare (zum Beispiel `SECRETS_KEYS=2:<new-key>,1:<old-key>`).
+
+### 2. Optionale Infrastrukturkonfiguration
+
+Einzelinstanz-Deployments funktionieren sofort mit den Standardwerten. Ergänzen Sie bei Bedarf die folgenden Abschnitte in `config.yml` für den Produktivbetrieb:
+
+| Abschnitt | Wann konfigurieren | Hinweise |
+| --- | --- | --- |
+| `drive` | Speichern von Anhängen auf S3 oder Alibaba Cloud OSS | Verwendet standardmäßig das lokale Laufwerk `storage/`; die Admin-Seite [Dateispeicher](../foundation/file-storage.md) bietet schreibgeschützte Einsicht und Verbindungstests, während Laufwerksdefinitionen in `config.yml` bearbeitet werden |
+| `logging` | Anpassen von Aufbewahrungsdauer, maximaler Dateigröße oder Konsolenformatierung der Logs | `logging.level` lässt sich im laufenden Betrieb per CLI ändern; Dateirotation und Ausgabeformate erfordern eine Änderung in `config.yml` samt Neustart |
+| `api` | Durchsetzen globaler Request-Body-Limits, Timeouts oder API-Rate-Limits | Steuert `bodyLimit`, `timeout` und `rateLimit` (Umgebungsvariablen `API_BODY_LIMIT`, `API_TIMEOUT`) |
+| `audit.transports` | Aktivieren der Erfassung von Audit-Ereignissen | Standardmäßig deaktiviert; konfigurieren Sie lokale `.jsonl`-Dateien (`driver: file`) oder den Enterprise-Datenbank-Audit-Speicher (`driver: database`, siehe [Audit-Logs](../foundation/audit-logs.md)) |
+| **Gemeinsame Cluster-Backends** | Betrieb hochverfügbarer Multi-Instanz-Deployments | Umfasst die Zuordnung von `snowflake.workerId` pro Knoten sowie gemeinsame Enterprise-Redis-/RabbitMQ-Backends (`caching`, `concurrency`, `jobs`, `queue`, `realtime`, `messageBroker`); siehe [Cluster-Deployment](cluster/overview.md) |
+
+## `config.yml` initialisieren und bearbeiten
+
+Beim Erstellen und Initialisieren einer Anwendung erzeugt NocoBase im Stammverzeichnis die Datei `config.yml` zusammen mit der kommentierten Referenzvorlage `config.example.yml`. Falls ein Deployment-Verzeichnis noch keine Konfigurationsdatei enthält, führen Sie den Initialisierungsassistenten aus:
+
+```bash
+# Datenbankdialekt interaktiv wählen, Verbindung testen und den ersten secrets.keys-Master-Key erzeugen
+pnpm nocobase config init
+
+# Nicht-interaktive Umgebungen (Container oder Skripte): Dialekt direkt angeben
+pnpm nocobase config init --dialect sqlite
+pnpm nocobase config init --dialect postgres
+```
+
+Beachten Sie beim Pflegen von Konfigurationsdateien vier Regeln:
+
+- **Niemals `config.yml` oder `.env` in Git committen**: Beide enthalten in der Regel Datenbankpasswörter und Master-Keys. Behalten Sie sie ausschließlich im Deployment-Verzeichnis der jeweiligen Umgebung und committen Sie nur `config.example.yml`.
+- **YAML expandiert kein `${VAR}`**: Ein Eintrag `${DB_PASSWORD}` in `config.yml` wird als wörtliche Zeichenkette eingelesen (`config check` gibt eine Warnung aus). Um Werte aus der Umgebung einzuspeisen, hinterlegen Sie sie in `.env` / `.env.local` im Deployment-Verzeichnis oder übergeben Sie Prozess-Umgebungsvariablen direkt (Ladereihenfolge `.env < .env.local < Prozessumgebung`; `.env` unterstützt `$VAR`- / `${VAR}`-Expansion).
+- **Benutzerdefinierte Dateipfade werden unterstützt**: Setzen Sie `APP_CONFIG_FILE`, um eine Konfigurationsdatei von einem anderen Pfad zu laden (relative Pfade werden relativ zum Deployment-Stammverzeichnis aufgelöst). Ohne diese Variable sucht NocoBase der Reihe nach nach `config.yml`, `config.yaml`, `config.toml` und `config.json`. In minimalen Container- oder PaaS-Setups können Sie ganz auf `config.yml` verzichten und alles über Umgebungsvariablen konfigurieren.
+- **Dateiänderungen erfordern einen Neustart**: Starten Sie die Anwendung neu, nachdem Sie `config.yml`, `.env` oder Umgebungsvariablen geändert haben.
+
+## Einstellungen, die Sie direkt in der Oberfläche bearbeiten können (ohne `config.yml` anzufassen)
+
+Sobald die Anwendung läuft, werden Alltagseinstellungen der folgenden Module standardmäßig im Datenbank-Konfigurationsspeicher abgelegt. Administratoren können sie direkt unter **System settings** bearbeiten. Zugangsdaten werden automatisch verschlüsselt, einzelne Felder unterstützen **Reset to default**, und Änderungen synchronisieren sich automatisch über Multi-Instanz-Cluster hinweg (standardmäßig per Polling alle 30 Sekunden, ganz ohne Dateianpassungen pro Server):
+
+| Seite unter System settings | Online bearbeitbare Einstellungen | Wirksamkeit |
+| --- | --- | --- |
+| [Erscheinungsbild](../foundation/appearance.md) (`/settings/appearance`) | App-Titel, Standardsprache, Logo / Favicon / Wasserzeichen, Standard-Farbschema und Theme, Sidebar-Variante und Footer | Sofort (Live) |
+| [Authentifizierung](../foundation/authentication.md) (`/settings/authentication`) | Selbstregistrierung, Passwortrichtlinie und E-Mail-Reset, Sitzungsrichtlinie, OAuth- / SSO- / LDAP-Anmeldemethoden | Gängige Optionen sofort; tieferliegende Optionen nach Neustart |
+| [API-Schlüssel](../foundation/api-keys.md) (`/settings/api-keys`) | Maximale und Standard-Gültigkeit persönlicher Schlüssel, Option „Same as my permissions“ (gleiche Berechtigungen wie ich) erlauben, Tage bis zur automatischen Deaktivierung bei Inaktivität | Sofort (Live) |
+| [Benachrichtigungen](../foundation/notifications.md) (`/settings/notifications`) | In-App-Benachrichtigungen, E-Mail-Kanäle und gemeinsame Mailer, Webhooks, SMS- und Web-Push-Kanäle | Sofort (Live) |
+| [E-Mail](../foundation/mail.md) (`/settings/mail`) | Gmail- / Microsoft-365- / IMAP- / SMTP-Anbieter, Synchronisierungsrichtlinien und Kontoeinstellungen | Sofort (Live) |
+| [Geplante Aufgaben](../foundation/schedules.md) (`/settings/automation/schedules`) | Aufbewahrungsdauer der Ausführungsverläufe in Tagen, maximale gespeicherte Läufe pro Aufgabe und zugehörige Richtlinien | Sofort (Wechsel des Scheduler-Backends erfordert Neustart) |
+| [CLI und MCP](../foundation/cli-and-mcp.md) (`/settings/mcp`) | Globaler MCP-Server-Schalter, globaler Schreibschutzmodus und freigegebener Modulumfang | Sofort (Live) |
+| [Audit-Logs](../foundation/audit-logs.md) (`/settings/system/audit-logs`, Enterprise) | Aufbewahrungsdauer der Datenbank-Audit-Logs in Tagen | Sofort (Live) |
+
+## Erweiterte Steuerung, gängige Befehle und Schutz der Master-Keys
+
+### Vorrangreihenfolge und Betriebssperren
+
+Wenn dieselbe Einstellung an mehreren Stellen definiert ist, gilt stets folgende Vorrangreihenfolge von der niedrigsten zur höchsten Priorität:
+
+```text
+Code-Standardwerte  <  config.yml  <  Online-Admin-Änderungen (Datenbank)  <  Umgebungsvariablen
+```
+
+Beachten Sie drei Regeln für den täglichen Betrieb:
+
+- **Umgebungsvariablen sperren UI-Steuerelemente**: Wenn ein Container oder `.env` eine deklarierte Umgebungsvariable injiziert, überschreibt sie sowohl `config.yml` als auch Online-Änderungen, und das entsprechende Eingabefeld in System settings wird automatisch schreibgeschützt.
+- **Einzelne Einträge sperren oder alle UI-Bearbeitungen deaktivieren**: Tragen Sie Pfade unter `config.locked` in `config.yml` ein, um Administratoren daran zu hindern, Compliance-Baselines in der Oberfläche zu ändern. Für strikte GitOps-Deployments, die keinerlei Online-Bearbeitung zulassen, setzen Sie `config.store.type` auf `none` (oder `APP_CONFIG_STORE=none`):
 
 ```yaml
 config:
   store:
-    type: database # Standardmäßig aktiv; auf none setzen, um Online-Bearbeitung zu deaktivieren
-```
-
-Alternativ lässt sich das Verhalten über `APP_CONFIG_STORE=database` oder `APP_CONFIG_STORE=none` umschalten. Wichtige Eigenschaften:
-
-- **Secrets werden automatisch verschlüsselt**: Online gespeicherte sensitive Werte (SMTP-Passwörter, OAuth-Secrets, Web-Push-Private-Keys) werden vor dem Speichern in der Datenbank mit `secrets.keys` versiegelt und in UI sowie CLI maskiert dargestellt – halten Sie `secrets.keys` daher stets konfiguriert und gesichert.
-- **Multi-Instanz-Synchronisierung**: Sobald eine Instanz eine Änderung speichert, übernehmen andere Instanzen die neue Revision standardmäßig alle 30 Sekunden per Polling (`config.sync.pollIntervalMs`) – oder sofort, wenn ein gemeinsamer Notifier-Adapter (`config.notifier.adapter`) konfiguriert ist.
-- **Externe Konfigurationszentren**: Neben dem eingebauten `database`-Store können Plugins externe Backends wie Nacos oder Consul registrieren.
-- **Deaktivieren erhält gespeicherte Einträge**: Das Umstellen von `config.store.type` auf `none` pausiert Online-Überschreibungen und fällt auf `config.yml` zurück, ohne die gespeicherten Zeilen in der Datenbank zu löschen – beim erneuten Aktivieren greifen sie wieder. Zum endgültigen Löschen nutzen Sie `pnpm nocobase config store clear`.
-
-## Online bearbeitbare Einstellungen
-
-Bei aktiviertem Store verwaltet jede Funktion ihre beschreibbaren Einstellungen direkt auf der jeweiligen Seite unter **System settings** im Rahmen ihrer eigenen Zugriffsrechte:
-
-| Seite unter System settings | Online bearbeitbar | Wirksamkeit |
-| --- | --- | --- |
-| [Erscheinungsbild](../foundation/appearance.md) (`/settings/appearance`) | App-Titel, Standardsprache, Logos / Favicon / Wasserzeichen, Standard-Farbschema & Theme, Sidebar-Layout & Footer | Sofort (Live) |
-| [Authentifizierung](../foundation/authentication.md) (`/settings/authentication`) | Schalter für E-Mail/Passwort-Registrierung und -Anmeldung, Passwort-Reset, OAuth- / SSO- / LDAP-Authentifikatoren | Gängige Optionen sofort; tieferliegende Optionen nach Neustart |
-| [API-Schlüssel](../foundation/api-keys.md) (`/settings/api-keys`) | Maximale/Standard-Gültigkeit persönlicher Schlüssel, Option „gleiche Berechtigungen wie ich“, automatische Deaktivierung bei Inaktivität | Sofort (Live) |
-| [Benachrichtigungen](../foundation/notifications.md) (`/settings/notifications`) | In-App-Posteingang, E-Mail-Kanäle & Mailer, Webhooks, SMS- und Web-Push-Kanäle | Sofort (Live) |
-| [Postfächer](../foundation/mail.md) (`/settings/mail`) | Mail-Anbieter (OAuth / IMAP / SMTP), Synchronisierungsintervall und Batch-Einstellungen | Sofort (Live) |
-| [Zeitpläne](../foundation/schedules.md) (`/settings/automation/schedules`) | Aufbewahrungsdauer der Ausführungsverläufe und maximale Läufe pro Zeitplan | Sofort (Backend-Wechsel erfordert Neustart) |
-| [CLI und MCP](../foundation/cli-and-mcp.md) (`/settings/mcp`) | Bereitstellung der App als MCP-Server, Anfragelimits und erlaubte Tools | Sofort (Live) |
-| [Audit-Logs](../foundation/audit-logs.md) (`/settings/system/audit-logs`, Enterprise) | Aufbewahrungsdauer der Audit-Logs in Tagen | Sofort (Live) |
-
-Einige wenige beschreibbare Einstellungen ohne eigene Oberfläche (etwa `logging.level` oder `concurrency.default`) lassen sich ebenfalls online per `pnpm nocobase config set` ändern. Jede Online-Überschreibung kann jederzeit über **Reset to default** in der UI oder `pnpm nocobase config unset <path>` zurückgesetzt werden – **versuchen Sie nicht, eine Überschreibung durch das Speichern einer leeren Zeichenkette aufzuheben**.
-
-## Konfigurationsebenen und Überschreibungsreihenfolge
-
-Wenn Code-Standardwerte, `config.yml`, der Laufzeit-Store und Umgebungsvariablen zusammenwirken, zeigt das folgende Diagramm die Schichtung und welche Ebene Vorrang hat:
-
-::figure config-layers | Konfigurationsebenen und Zuständigkeiten in NocoBase 3
-
-### Vier Ebenen und drei Berechtigungsstufen
-
-Die Ebenen werden von **links nach rechts (niedrigste bis höchste Priorität)** zusammengeführt; spätere Ebenen überschreiben frühere:
-
-1. **Code-Standardwerte (`server/config/*.ts`)**: Definieren die eingebauten Standardwerte und ordnen jede Einstellung einer von drei Stufen zu (Betreiber können Rechte einschränken, aber niemals lockern):
-   - **Bootstrap**: Erforderlich vor dem Aufbau der Datenbankverbindung (`database`, `secrets`, `server`, `config`, `snowflake`) – **niemals online bearbeitbar**;
-   - **Schreibgeschützt (Standard)**: Statische Deployment-Einstellungen (`app.publicOrigin`, `drive`, `api`) – ausschließlich über `config.yml` oder Umgebungsvariablen konfigurierbar;
-   - **Beschreibbar**: Ausdrücklich für Änderungen zur Laufzeit über UI oder CLI freigegeben, sofern ein Store aktiv ist.
-2. **`config.yml`**: Die vom Betrieb verwaltete Deployment-Baseline. Enthält Bootstrap- und schreibgeschützte Schlüssel sowie optional Basiswerte für beschreibbare Schlüssel.
-3. **Store (standardmäßig `database` oder ein externes Plugin-Backend)**: Die Laufzeit-Überlagerung, die **ausschließlich beschreibbare Schlüssel speichert, die tatsächlich online geändert wurden**. Nach einem Reset oder `unset` greifen wieder `config.yml` oder die Code-Standardwerte.
-4. **Umgebungsvariablen (`ENV`)**: Höchste Priorität – überschreiben sowohl `config.yml` als auch den Store (ideal für Container-Secrets oder Notfall-Überschreibungen). Ausgelesen werden ausschließlich explizit deklarierte Variablennamen; überschriebene Felder erscheinen in der UI schreibgeschützt.
-
-*(Hinweis: Offline-CLI-Aufrufe können zusätzlich eine flüchtige `runtime`-Überschreibung für einen einzelnen Prozess anwenden, die niemals auf die Festplatte geschrieben wird.)*
-
-### Zwei Betriebsmodi: aufgeteilt vs. rein statisch
-
-- **Aufgeteilter Modus (Standard, empfohlen)**: Belassen Sie `config.store.type: database`. Der Betrieb verwaltet Datenbanken, Master-Keys, Speicher und Starteinstellungen in `config.yml` (oder Container-Umgebungsvariablen), während Administratoren Erscheinungsbild, Anmeldung, Benachrichtigungen und Mail online mit automatischer Verschlüsselung und Multi-Instanz-Sync pflegen.
-- **Rein statischer Modus (optional)**: Setzen Sie `config.store.type: none` (oder `APP_CONFIG_STORE=none`). Ideal für strikte GitOps-Workflows, in denen Laufzeitänderungen unerwünscht sind – jede benutzerdefinierte Einstellung liegt in `config.yml` und Umgebungsvariablen und wird beim Neustart ohne Drift wirksam.
-
-In minimalen Container- oder PaaS-Umgebungen können Sie auf `config.yml` auch vollständig verzichten und ausschließlich über Umgebungsvariablen in Kombination mit dem Store starten.
-
-### Betriebssperren, ENV-Überschreibungen und Fehlerbehebung
-
-- **Beschreibbare Schlüssel sperren (`config.locked`)**: Um zu verhindern, dass Administratoren bestimmte beschreibbare Einstellungen online ändern, tragen Sie deren Pfade in `config.yml` ein:
-
-```yaml
-config:
+    type: database # Auf none setzen, um alle Online-UI-Bearbeitungen zu deaktivieren (behält vorhandene Store-Zeilen)
   locked:
     - audit.retentionDays
     - apiKeys.personalMaxDays
 ```
 
-Gesperrte Felder werden sowohl in der UI als auch für Schreibzugriffe auf den Store schreibgeschützt.
+*(Das Deaktivieren von `store` löscht keine gespeicherten Überschreibungen in der Datenbank; beim Zurückschalten auf `database` werden sie wieder aktiv. Zum vollständigen Löschen führen Sie `pnpm nocobase config store clear` aus.)*
 
-- **Warum greift meine Änderung in `config.yml` nicht?** Meist liegt entweder eine Online-Überschreibung im Datenbank-Store vor oder eine Umgebungsvariable übersteuert den Wert. Eine einzige Explain-Abfrage zeigt den Wert jeder Ebene und welche Ebene gewinnt:
+- **Statische Dateien instanzübergreifend konsistent halten**: Alle Knoten in einem Cluster sollten dieselbe `config.yml` (oder statische Umgebungsvariablen) sowie exakt dieselben `secrets.keys` teilen und pro Knoten lediglich `APP_CONFIG_NODE_ID` (sowie im manuellen Modus `SNOWFLAKE_WORKER_ID`) injizieren.
 
-```bash
-pnpm nocobase config get logging.level --explain
-```
+### Gängige Betriebsbefehle
 
-Überschreibt der Store Ihre Baseline, entfernen Sie die Überschreibung mit `pnpm nocobase config unset logging.level --target store`, um auf `config.yml` zurückzufallen.
-
-- **Tipp für Multi-Instanz-Setups**: Pflegen Sie keine separaten `config.yml`-Dateien pro Server – teilen Sie eine identische `config.yml` (oder ein einheitliches ENV-Set) im gesamten Cluster, injizieren Sie nur instanzspezifische Variablen (`APP_CONFIG_NODE_ID`, `SNOWFLAKE_WORKER_ID`) und überlassen Sie die Synchronisierung von Laufzeitänderungen dem gemeinsamen Store.
-
-## Gängige CLI-Befehle und Schlüsselrotation
-
-Führen Sie `pnpm nocobase ...` in einem Quellcode-Projekt aus (bzw. `node dist/cli/index.js ...` in einem gebauten Produktions-Bundle):
+Führen Sie in einem Quellcode-Verzeichnis `pnpm nocobase ...` aus; ersetzen Sie in einem Produktions-Build-Verzeichnis (`dist/`) das Präfix durch `node dist/cli/index.js ...`.
 
 ```bash
-# 1. Prüfung vor dem Start (Konfigurationsregeln, Pflichtfelder und DB-Verbindung)
+# 1. Gesundheitsprüfung vor dem Neustart (prüft Syntax, Pflichtschlüssel, Secrets und Nicht-SQLite-DB-Verbindung)
 pnpm nocobase config check
+pnpm nocobase config check --connect      # Zusätzlich SQLite-Verbindung prüfen
+pnpm nocobase config check --no-connect   # Statische Offline-Prüfung ohne DB-Verbindung
+pnpm nocobase config check --strict       # Bei Warnungen mit Exit-Code ungleich null beenden
 
-# 2. Wirksame Werte/Quellen prüfen und fehlende Pflicht-Umgebungsvariablen anzeigen
-pnpm nocobase config get <path> --explain
-pnpm nocobase config env --missing-required
+# 2. Fehlerbehebung für „Änderung in config.yml greift nicht“ und Prüfung von Umgebungsvariablen
+pnpm nocobase config get logging.level --explain
+pnpm nocobase config list --status customized     # Alle online geänderten Einträge auflisten
+pnpm nocobase config env --missing-required       # Fehlende Pflicht-Umgebungsvariablen prüfen
 
-# 3. Sicher ändern oder zurücksetzen (--target auto leitet beschreibbare Schlüssel an den Store, andere an config.yml)
-pnpm nocobase config set logging.level=debug --dry-run
+# 3. Werte sicher setzen oder eine Online-Überschreibung auf die config.yml-Baseline zurücksetzen
 pnpm nocobase config set --from-env database.connections.main.password=DB_PASSWORD
-pnpm nocobase config unset logging.level
+pnpm nocobase config unset logging.level --target store
 
-# 4. Multi-Instanz-Synchronisierung, ausstehende Neustarts und Konfigurations-Drift prüfen
+# 4. Multi-Instanz-Konfigurationssync und Drift-Prüfung
 pnpm nocobase config status
 
-# 5. Laufzeit-Store exportieren, importieren oder leeren (nach dem Klonen einer DB in eine andere Umgebung leeren)
+# 5. Datenbank-Konfigurationsspeicher exportieren, importieren oder leeren (Leeren empfohlen nach Klonen einer DB in eine andere Umgebung)
 pnpm nocobase config store export --file config-store.json
 pnpm nocobase config store import config-store.json --dry-run
 pnpm nocobase config store clear
 ```
 
-> [!IMPORTANT]
-> **`secrets.keys` rotieren**: Setzen Sie den neuen Schlüssel mit höherer Versionsnummer (erzeugt mit `openssl rand -hex 32`) in `secrets.keys` an die erste Stelle und **behalten Sie den alten Schlüssel zunächst bei** (ENV-Format: `SECRETS_KEYS=2:<new>,1:<old>`). Führen Sie `pnpm nocobase secrets rotate --dry-run` und anschließend `pnpm nocobase secrets rotate` aus, um gespeicherte Secrets neu zu verschlüsseln, und prüfen Sie das Ergebnis mit `pnpm nocobase secrets status`, bevor Sie den alten Schlüssel entfernen. Ein Wechsel des aktuellen Schlüssels macht aktive Sitzungen ungültig, sodass sich Benutzer neu anmelden müssen.
+### `secrets.keys` schützen und rotieren
 
-Meldet das Protokoll nach dem Wiederherstellen einer Datenbank in einer anderen Umgebung `CONFIG_STORE_UNSEALABLE`, kann die `secrets.keys`-Konfiguration der Zielumgebung die andernorts versiegelten Werte nicht entschlüsseln – stellen Sie den ursprünglichen Schlüssel wieder her und rotieren Sie ihn, oder ersetzen bzw. leeren Sie die Einträge mit `config set --target store --from-env` oder `config store clear`.
+> [!IMPORTANT] Bestehende Master-Keys bei Upgrades und Migrationen stets aufbewahren
+> Behalten Sie bei Versions-Upgrades oder Server-Migrationen stets Ihre vorhandenen `secrets.keys` bei und überschreiben Sie sie niemals mit `config init --force`. Befolgen Sie beim Rotieren von Master-Keys strikt diese vier Schritte:
+>
+> 1. Erzeugen Sie einen neuen 32-Byte-Hex-Schlüssel (`openssl rand -hex 32`), setzen Sie ihn mit einer höheren Versionsnummer an die **erste Stelle** von `secrets.keys` und **behalten Sie den alten Schlüssel dahinter bei**;
+> 2. Führen Sie `pnpm nocobase secrets rotate --dry-run` aus, um eine Vorschau der neu zu verschlüsselnden Einträge zu erhalten;
+> 3. Führen Sie `pnpm nocobase secrets rotate` aus, um gespeicherte Secrets mit dem neuen Schlüssel neu zu verschlüsseln (im laufenden Betrieb sicher ausführbar und bei Unterbrechung fortsetzbar);
+> 4. Prüfen Sie mit `pnpm nocobase secrets status`, dass kein Eintrag mehr den alten Schlüssel verwendet, und entfernen Sie anschließend den alten Schlüssel.
+>
+> Ein Wechsel des aktiven Master-Keys macht bestehende Login-Sitzungen ungültig, sodass sich Benutzer neu anmelden müssen.
+
+Meldet der Start nach dem Wiederherstellen eines Datenbank-Backups in einer neuen Umgebung `CONFIG_STORE_UNSEALABLE`, können die `secrets.keys` der neuen Umgebung versiegelte Online-Einstellungen aus der ursprünglichen Umgebung nicht entschlüsseln:
+
+- **Ursprüngliche verschlüsselte Einstellungen behalten**: Hängen Sie den alten Schlüssel der Ursprungsumgebung an `secrets.keys` an und führen Sie die Rotation nach den vier obigen Schritten durch;
+- **Ursprüngliche Online-Überschreibungen verwerfen**: Führen Sie `pnpm nocobase config store clear` aus, um alte Überschreibungen zu entfernen, oder speichern Sie die betroffenen Einstellungen unter System settings neu ab.
+
+## Coding-Agent für Konfigurationsprüfungen und -änderungen nutzen
+
+In Ihrem Anwendungsquellcode- oder Deployment-Verzeichnis können Sie einen lokalen Coding-Agenten beauftragen, schreibgeschützte Prüfungen durchzuführen oder Konfigurationsänderungen zu entwerfen (injizieren Sie Passwörter und Secrets stets über Umgebungsvariablen; fügen Sie sie niemals in Prompts ein):
+
+```prompt
+Bitte führe eine schreibgeschützte Prüfung der aktuellen Anwendungskonfiguration durch: Führe config check, config list --status customized und config env --missing-required aus und fasse alle Warnungen, fehlenden Variablen oder ausstehenden Neustart-Einträge zusammen, ohne config.yml oder die Datenbank zu ändern.
+```
+
+```prompt
+Ich möchte die Produktionsdatenbank auf PostgreSQL umstellen und audit.retentionDays sowie apiKeys.personalMaxDays gegen Online-Bearbeitungen in der Oberfläche sperren. Gib mir den minimalen Diff für config.yml und die Verifizierungsschritte aus und injiziere das Passwort über Umgebungsvariablen, statt Klartext-Passwörter in irgendeine Datei zu schreiben.
+```
 
 ## Weiterführende Dokumentation
 
-- Branding und Standardsprache online anpassen: [Erscheinungsbild](../foundation/appearance.md)
-- Lokale Laufwerke und Objektspeicher einrichten: [Dateispeicher](../foundation/file-storage.md)
-- Produktiver Rollout und Multi-Instanz-Betrieb: [Produktions-Deployment](deployment/overview.md) und [Cluster-Deployment](cluster/overview.md)
-- Vollständige Konfigurationsfelder, Umgebungsvariablen und CLI-Referenz: [Konfigurationsreferenz](../../core/reference/configuration.md) und [CLI-Referenz](../../core/reference/cli.md)
-- Eigene Konfigurationsabschnitte oder externe Store-Backends im Code definieren: [Entwicklung der Anwendungskonfiguration](../../core/developing-apps/configuration-and-settings.md)
+- Branding, Erscheinungsbild und Standardsprache in der Oberfläche verwalten: [Erscheinungsbild](../foundation/appearance.md)
+- Objektspeicher konfigurieren und Verbindungstests in der Oberfläche ausführen: [Dateispeicher](../foundation/file-storage.md)
+- Produktiver Rollout und gemeinsame Cluster-Backends: [Produktions-Deployment](deployment/overview.md), [Cluster-Deployment](cluster/overview.md)
+- Alle 29 integrierten Abschnitte, Umgebungsvariablen und Fehlercode-Übersicht: [Konfigurationsreferenz](../../develop/reference/configuration.md), [CLI-Referenz](../../develop/reference/cli.md)
+- Vertiefung des 5-Schichten-Lademodells und Entwicklung eigener Konfigurationen: [Konfigurationsladung](../../develop/framework/configuration-loading.md), [Server-Konfiguration](../../develop/app/server/configuration.md)

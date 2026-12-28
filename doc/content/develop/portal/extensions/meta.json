@@ -1,0 +1,35 @@
+{
+  "title": "Extension capabilities",
+  "pages": [
+    {
+      "type": "page",
+      "path": "server",
+      "title": "Server"
+    },
+    {
+      "type": "page",
+      "path": "client",
+      "title": "Client"
+    },
+    {
+      "type": "page",
+      "path": "cli",
+      "title": "CLI"
+    },
+    {
+      "type": "page",
+      "path": "database",
+      "title": "Database"
+    },
+    {
+      "type": "page",
+      "path": "configuration",
+      "title": "Configuration"
+    },
+    {
+      "type": "page",
+      "path": "i18n",
+      "title": "Internationalization"
+    }
+  ]
+}

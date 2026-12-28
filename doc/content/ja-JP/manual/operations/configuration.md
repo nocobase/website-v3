@@ -1,153 +1,197 @@
 ---
 title: アプリ設定
-metaDescription: インストール時に生成される config.yml から始め、ランタイム設定ストア（config.store.type=database）の有効化、オンライン変更可能なシステム設定一覧、4 層の上書きルール、運用ロック、主要 CLI コマンドと secrets.keys ローテーションを解説します。
+metaDescription: "NocoBase 3 で config.yml や環境変数に必須となるデプロイパラメーターと初期化ルール、管理画面のシステム設定から直接編集できる日常設定、運用ロック、よく使うコマンド、secrets.keys マスターキーのローテーション手順を解説します。"
 ---
 
-アプリ設定では、データベース接続、暗号化マスターキー、ファイルストレージ、外観、認証方式、通知チャネルなど NocoBase 3 の動作パラメーターを管理します。インストール直後の手順に沿って、設定ファイル・オンライン変更・優先順位ルールを順に整理します。
+NocoBase 3 では既定でデータベース設定ストア（`config.store.type: database`）が有効になっています。本番デプロイや基盤インフラの調整時にデプロイディレクトリの `config.yml`（または環境変数）へ記述するのは、起動と基盤に不可欠な項目だけです。外観、認証方式、通知、メールなどの日常的な運用設定は**管理画面の「システム設定」から直接変更**でき、設定ファイルを手編集する必要はありません。
 
-## インストールと config.yml
+## `config.yml`（または環境変数）で必須となる設定
 
-アプリを作成・初期化すると、ルートディレクトリに `config.yml`（およびコメント付きのひな形 `config.example.yml`）が自動生成されます。未生成の場合は `pnpm nocobase config init` で作成できます。
+以下の項目は起動前に準備が必要なパラメーターや基盤インフラに該当するため、管理画面からは変更できません。`config.yml` に記述する（または環境変数で注入する）必要があり、変更後は**アプリの再起動で反映**されます。
 
-運用でよく調整する主要セクションは次のとおりです。
+### 1. 初回本番公開時の必須設定
 
-| セクション | 用途 |
-| --- | --- |
-| `app.publicOrigin` | ブラウザからアクセスするプロトコル・ドメイン・ポート（`/main` などのマウントパスは含めない）。コールバックや外部リンク生成に使用 |
-| `database` | 既定データベースの方言と接続情報（SQLite・PostgreSQL・MySQL など）。初回起動前に必須 |
-| `secrets.keys` | 暗号化マスターキー。ログインセッション鍵の派生と機密設定の暗号化に使用 |
-| `users.initialAdmin` | 空のユーザーテーブル初期化時に作成する管理者アカウント（あとから書き換えても既存アカウントはリセットされない） |
-| `drive` | ファイルストレージ。既定はローカル `storage/`、本番では S3 や Alibaba Cloud OSS へ切替可能（[ファイルストレージ](../foundation/file-storage.md)） |
-| `logging` / `api` | ログレベル・ローテーション、API リクエストサイズ上限・タイムアウト・レート制限 |
-| `config` | ランタイム設定ストア、運用ロック `config.locked`、複数インスタンス同期設定 |
+| 設定項目 | 用途 | 対応する環境変数 |
+| --- | --- | --- |
+| `server` | HTTP 待受アドレス（`host`、既定 `127.0.0.1`）とポート（`port`、既定 `13000`） | `APP_SERVER_HOST`、`APP_SERVER_PORT` |
+| `app.publicOrigin` | ブラウザーがアクセスするスキーム、ドメイン、ポート（**`/main` などのマウントパスは含めない**）。ログインコールバックとオリジン検証に使用され、不一致時はログインで `403 INVALID_ORIGIN` が返ります | `APP_PUBLIC_ORIGIN`（マウントパスは `APP_BASE_PATH`） |
+| `database` | 既定のデータベース接続と方言（SQLite、PostgreSQL、MySQL、SQL Server、Oracle） | `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE`、`DB_USERNAME`、`DB_PASSWORD`、`DB_SSL` |
+| `secrets.keys` | バージョン付き暗号化マスターキーの一覧（現行キーを先頭）。ログインセッション鍵の派生とデータベース保存時の認証情報暗号化に使用 | `SECRETS_KEYS` |
+| `users.initialAdmin` | 初回起動時にユーザーテーブルが空の場合のみ作成される初期管理者（運用開始後に変更しても既存アカウントはリセットされません） | `INITIAL_ADMIN_USERNAME`、`INITIAL_ADMIN_EMAIL`、`INITIAL_ADMIN_PASSWORD` |
 
-`config.yml` を扱う際の基本ルールは次の 3 点です。
+最小構成の本番用 `config.yml` の例は次のとおりです（パスワードはファイルへ平文で書かず、環境変数から注入することを推奨します）。
 
-- **Git にコミットしない**：データベースパスワードやマスターキーが含まれるため、各環境のデプロイ先にのみ配置します。
-- **YAML 内の `${VAR}` は自動展開されない**：`${DB_PASSWORD}` と書いても単なる文字列として扱われます。環境変数から渡す場合は対応する環境変数を直接設定します（一覧は `pnpm nocobase config env` で確認可能）。
-- **変更後は起動前にチェック**：起動レベルの設定変更は再起動で反映されます。事前に `pnpm nocobase config check` で構文と接続を確認してください。
+```yaml
+server:
+  host: 127.0.0.1
+  port: 13000
 
-## ランタイム設定ストアの有効化
+app:
+  publicOrigin: https://apps.example.com
 
-`config.yml` だけで管理すると、アプリ名やログイン設定・通知チャネルを変えるたびにサーバーへ入ってファイルを書き換え、再起動する必要があります。管理者が画面（または CLI）から**オンラインで設定変更**し、再起動後も保持・複数インスタンスへ自動同期できるようにするのがランタイム設定ストア（Store）です。
+database:
+  default: main
+  connections:
+    main:
+      dialect: postgres
+      host: 127.0.0.1
+      port: 5432
+      database: nocobase
+      username: nocobase
+      # パスワードは環境変数 DB_PASSWORD で注入
 
-公式テンプレートでは `@nocobase/app-plugin-config` が登録され既定データベースへ接続されるため、**既定で `database` ストアが有効**になっています。カスタムアプリや明示設定時は `config.yml` に次を記述します。
+secrets:
+  keys:
+    - version: 1
+      key: "<openssl rand -hex 32 で生成した 64 文字の 16 進キー>"
+
+users:
+  initialAdmin:
+    username: nocobase
+    email: admin@example.com
+    # 初期パスワードは環境変数 INITIAL_ADMIN_PASSWORD で注入
+```
+
+> [!CAUTION] `secrets.keys` の YAML と環境変数での書式の違いに注意
+> `config.yml` では、`secrets.keys` を上記のオブジェクト配列形式（`- version` / `key`）で記述する必要があり、`version:key` の文字列としては書けません。カンマ区切りの `version:key` 形式（例：`SECRETS_KEYS=2:<新キー>,1:<旧キー>`）を使うのは環境変数 `SECRETS_KEYS` の場合のみです。
+
+### 2. 必要に応じて設定するインフラ項目
+
+単一インスタンス構成は既定値のまま利用できます。本番環境の要件に応じて、次の設定を `config.yml` に追記してください。
+
+| 設定セクション | 設定が必要になる場面 | 説明 |
+| --- | --- | --- |
+| `drive` | 添付ファイルを S3 や Alibaba Cloud OSS に保存したいとき | 既定ではローカルの `storage/` ディスクを使用します。[ファイルストレージ](../foundation/file-storage.md)の管理画面は読み取り専用の点検と接続テストのみを提供し、ディスクの追加・変更は `config.yml` で行います |
+| `logging` | ログファイルの保持日数、単一ファイル上限、コンソール出力形式を調整したいとき | `logging.level` は CLI からオンライン変更できますが、ファイルローテーションや出力形式は `config.yml` を変更して再起動します |
+| `api` | API 全体のリクエストボディ上限、タイムアウト、レート制限を設けるとき | `bodyLimit`、`timeout`、`rateLimit` を制御します（環境変数 `API_BODY_LIMIT`、`API_TIMEOUT`） |
+| `audit.transports` | 操作監査ログの収集を有効にしたいとき | 既定では無効です。ローカルの `.jsonl` ファイル（`driver: file`）またはエンタープライズ版のデータベース監査ストア（`driver: database`、[監査ログ](../foundation/audit-logs.md) を参照）を設定できます |
+| **クラスター共有バックエンド** | マルチインスタンスの高可用性構成を行うとき | ノードごとの `snowflake.workerId` 割り当てに加え、エンタープライズ版の共有 Redis / RabbitMQ バックエンド（`caching`、`concurrency`、`jobs`、`queue`、`realtime`、`messageBroker`）を設定します。詳細は [クラスター構成概要](cluster/overview.md) を参照してください |
+
+## `config.yml` の初期化と編集
+
+アプリを作成・初期化すると、ルートディレクトリに `config.yml` とコメント付きの参考テンプレート `config.example.yml` が生成されます。デプロイ先に設定ファイルがない場合は初期化ウィザードを実行します。
+
+```bash
+# 対話形式で DB 方言を選択し、接続テストと最初の secrets.keys マスターキーを自動生成
+pnpm nocobase config init
+
+# 非対話環境（コンテナーやスクリプト）では方言を直接指定
+pnpm nocobase config init --dialect sqlite
+pnpm nocobase config init --dialect postgres
+```
+
+設定ファイルを管理する際は次の 4 点を守ってください。
+
+- **`config.yml` や `.env` を Git にコミットしない**：DB パスワードやマスターキーが含まれるため、各環境のデプロイディレクトリにのみ配置し、リポジトリには `config.example.yml` のみをコミットします。
+- **YAML は `${VAR}` を展開しない**：`config.yml` 内に `${DB_PASSWORD}` と記述するとリテラル文字列として読み込まれます（`config check` で警告されます）。環境変数から注入する場合は、デプロイディレクトリの `.env` / `.env.local` に書くかプロセス環境変数を直接渡してください（`.env < .env.local < プロセス環境変数` の順で自動読み込みされ、`.env` では `$VAR` / `${VAR}` の展開に対応しています）。
+- **別パスの設定ファイルに対応**：`APP_CONFIG_FILE` を指定すると任意のパスの設定ファイルを読み込めます（相対パスはデプロイルート基準）。未指定時は `config.yml`、`config.yaml`、`config.toml`、`config.json` の順に自動探索します。最小構成のコンテナーや PaaS では `config.yml` を置かず、環境変数のみで起動することも可能です。
+- **ファイル変更後は再起動が必要**：`config.yml`、`.env`、環境変数を変更した後はアプリを再起動して反映します。
+
+## 管理画面から直接変更できる設定（`config.yml` 不要）
+
+アプリの起動後、以下モジュールの日常設定は既定でデータベース設定ストアに保存されます。管理者は管理画面の「システム設定」から直接変更でき、認証情報は自動暗号化され、項目ごとの**既定値に戻す**にも対応します。マルチインスタンス構成でも自動で同期されるため（既定で 30 秒ごとのポーリング）、サーバーごとにファイルを書き換える必要はありません。
+
+| システム設定メニュー | オンライン編集できる内容 | 反映タイミング |
+| --- | --- | --- |
+| [外観](../foundation/appearance.md)（`/settings/appearance`） | アプリ名、既定言語、ロゴ / Favicon / ウォーターマーク、既定配色モードとテーマ、サイドバー様式とフッター | 即時反映 |
+| [認証](../foundation/authentication.md)（`/settings/authentication`） | セルフサインアップ、パスワードポリシーとメール再設定、セッションポリシー、OAuth / SSO / LDAP などのログイン方式 | 主な項目は即時反映、基盤項目は再起動が必要 |
+| [API キー](../foundation/api-keys.md)（`/settings/api-keys`） | 個人キーの最大・既定有効期間、「自分の権限と同じ」の許可可否、未使用自動無効化日数 | 即時反映 |
+| [通知](../foundation/notifications.md)（`/settings/notifications`） | アプリ内通知、メールチャネルと共有送信器、Webhook、SMS、ブラウザー通知チャネル | 即時反映 |
+| [メール](../foundation/mail.md)（`/settings/mail`） | Gmail / Microsoft 365 / IMAP / SMTP プロバイダー、同期ポリシー、アカウント設定 | 即時反映 |
+| [スケジュール実行](../foundation/schedules.md)（`/settings/automation/schedules`） | 実行履歴の保持日数、ジョブごとの最大保持件数などの運用ポリシー | 即時反映（スケジューラーバックエンド切替は再起動が必要） |
+| [CLI と MCP](../foundation/cli-and-mcp.md)（`/settings/mcp`） | MCP Server の有効化スイッチ、全体の読み取り専用モード、公開モジュール範囲 | 即時反映 |
+| [監査ログ](../foundation/audit-logs.md)（`/settings/system/audit-logs`、エンタープライズ版） | データベース監査ログの保持日数 | 即時反映 |
+
+## 高度な制御、よく使うコマンド、マスターキー保護
+
+### 優先順位と運用ロック
+
+同じ設定項目が複数箇所に存在する場合、反映される優先順位は常に次のとおりです。
+
+```text
+コード既定値  <  config.yml  <  管理画面のオンライン変更（データベース）  <  環境変数
+```
+
+日常運用では次の 3 点を覚えておいてください。
+
+- **環境変数は管理画面の入力欄をロックする**：コンテナーや `.env` で宣言済み環境変数が設定されている場合、`config.yml` やオンライン変更より常に優先され、管理画面の該当項目は自動で読み取り専用になります。
+- **個別項目または全項目のオンライン変更を禁止する**：コンプライアンス基準値などを管理画面から変更させたくない場合は、`config.yml` の `config.locked` にパスを追加します。厳格な GitOps 運用でオンライン編集を完全に禁止する場合は、`config.store.type` を `none`（または `APP_CONFIG_STORE=none`）に設定します。
 
 ```yaml
 config:
   store:
-    type: database # 既定で有効。none にするとオンライン変更を無効化
-```
-
-環境変数 `APP_CONFIG_STORE=database`（または `none`）でも切り替えられます。
-
-- **機密値の自動暗号化**：画面から保存した SMTP パスワード、OAuth シークレット、Web Push 秘密鍵などは `secrets.keys` で自動暗号化してデータベースに保存され、画面や CLI にはマスク表示されます。本番では `secrets.keys` を必ず設定・保全してください。
-- **複数インスタンス間の自動同期**：いずれかのインスタンスで変更を保存すると、他インスタンスは既定で 30 秒ごとのポーリング（`config.sync.pollIntervalMs`）で反映します。共有通知アダプター（`config.notifier.adapter`）を組み合わせると即時ブロードキャストできます。
-- **外部設定センターへの拡張**：組み込みの `database` に加え、プラグインで Nacos や Consul などの外部ストアも接続できます。
-- **無効化しても保存済みデータは消えない**：`config.store.type: none` にするとオンライン上書きを停止して `config.yml` に戻りますが、データベース内の保存値は残るため再有効化すると復帰します。完全に消す場合は `pnpm nocobase config store clear` を実行します。
-
-## 現在オンラインで変更できる設定
-
-ストアが有効な状態では、各機能が自身のシステム設定ページ内で権限を管理しながら設定を編集します。
-
-| システム設定メニュー | オンラインで変更できる項目 | 反映タイミング |
-| --- | --- | --- |
-| [外観](../foundation/appearance.md)（`/settings/appearance`） | アプリ名、既定言語、ロゴ・Favicon・透かし、既定配色・テーマ、サイドバーとフッター | 即時反映 |
-| [認証](../foundation/authentication.md)（`/settings/authentication`） | メール／パスワード登録・ログイン切替、パスワード再設定、OAuth / SSO / LDAP 認証器 | 主要項目は即時、基盤項目は再起動後 |
-| [API キー](../foundation/api-keys.md)（`/settings/api-keys`） | 個人キーの最大／既定有効期限、「自分と同じ権限」許可、未使用時の自動無効化日数 | 即時反映 |
-| [通知](../foundation/notifications.md)（`/settings/notifications`） | アプリ内通知、メールチャネル・送信サービス、Webhook、SMS、ブラウザプッシュ | 即時反映 |
-| [メール](../foundation/mail.md)（`/settings/mail`） | メールプロバイダー（OAuth / IMAP / SMTP）、自動同期間隔・バッチ設定 | 即時反映 |
-| [スケジュール](../foundation/schedules.md)（`/settings/automation/schedules`） | 実行履歴の保持日数、スケジュールごとの最大保持件数 | 即時反映（バックエンド変更は再起動後） |
-| [CLI と MCP](../foundation/cli-and-mcp.md)（`/settings/mcp`） | アプリの MCP サーバー公開スイッチ、リクエスト制限、公開ツールの範囲 | 即時反映 |
-| [監査ログ](../foundation/audit-logs.md)（`/settings/system/audit-logs`、Enterprise） | 監査ログの保持日数 | 即時反映 |
-
-専用画面がない一部の変更可能項目（`logging.level` や `concurrency.default` など）も `pnpm nocobase config set` でオンライン変更できます。オンラインで変更した値は、画面の **既定に戻す** または `pnpm nocobase config unset <パス>` でストア上書きを解除し下位レイヤーへ戻せます（**空文字を書き込んで消去しようとしないでください**）。
-
-## 設定レイヤーと上書き関係
-
-コード既定値、`config.yml`、ランタイム Store、環境変数がどのように重なり、どれが優先されるかを次の図にまとめました。
-
-::figure config-layers | NocoBase 3 設定レイヤーと優先順位
-
-### 4 層の設定元と 3 種類の権限
-
-設定は**左から右へ**（優先度の低い順）マージされ、右側が左側を上書きします。
-
-1. **コード内の config（`server/config/*.ts`）**：出荷時の既定値と 3 種類の権限を定義します（運用側で制限を強めることはできますが、緩めることはできません）。
-   - **起動項目（`bootstrap`）**：DB 接続前に確定が必要な基盤設定（`database`・`secrets`・`server`・`config`・`snowflake`）。**オンライン変更は常に不可**。
-   - **読み取り専用（既定）**：静的なデプロイ設定（`app.publicOrigin`・`drive`・`api`）。`config.yml` または環境変数でのみ変更可能。
-   - **変更可能（`writable`）**：ランタイム変更が許可された項目。Store 有効時に画面や CLI から変更可能。
-2. **`config.yml`**：運用担当が管理するデプロイ基準ファイル。起動項目・読み取り専用項目を記述し、必要に応じて変更可能項目の基準値も置けます。
-3. **Store（既定は `database`、外部拡張可）**：**オンラインで実際に変更した `writable` 項目のみ**を保存する上書き層。解除すると `config.yml` やコード既定値へ自動で戻ります。
-4. **環境変数（`ENV`）**：最優先。`config.yml` と Store の両方を強制上書きします（コンテナでのシークレット注入や緊急切替に最適）。宣言された変数名のみ読み込み、上書きされた項目は画面上では読み取り専用になります。
-
-*(補足：オフライン CLI 実行時などに、そのプロセス内のみで一時適用され保存されない `runtime` 上書き層がさらに上位に置かれる場合があります。)*
-
-### 2 つの運用スタイル：動的分離と純静的
-
-- **動的・静的の分離（既定・推奨）**：`config.store.type: database` のまま運用します。運用担当は `config.yml`（または環境変数）でデータベース・鍵・ストレージを管理し、管理者は各設定画面から外観・認証・通知・メールをオンライン調整します。
-- **純静的モード（任意）**：`config.store.type: none`（または `APP_CONFIG_STORE=none`）にします。GitOps など実行時変更を禁止したい環境に最適で、すべてのカスタム設定を `config.yml` と環境変数に集約して再起動で反映します。
-
-コンテナや PaaS など最小構成では、`config.yml` を置かずに環境変数だけで起動パラメーターを渡し、Store で動的設定を管理することもできます。
-
-### 運用ロック・環境変数による上書きと切り分け
-
-- **運用ロック（`config.locked`）**：本来オンライン変更できる項目を管理画面から触らせたくない場合は、`config.yml` でパスをロックします。
-
-```yaml
-config:
+    type: database # none に変更すると管理画面のオンライン変更を全面無効化（DB 履歴は消去しない）
   locked:
     - audit.retentionDays
     - apiKeys.personalMaxDays
 ```
 
-ロックされた項目は画面でも Store 書き込みでも読み取り専用になります。
+*(ストアを無効化してもデータベース内の保存済み上書き値は削除されないため、`database` に戻すと再び有効になります。完全に消去したい場合は `pnpm nocobase config store clear` を実行してください。)*
 
-- **`config.yml` を変えたのに反映されない場合**：多くの場合、データベース Store の保存値か環境変数が上書きしています。次のコマンドで各レイヤーの値と最終的な採用元を一目で確認できます。
+- **マルチインスタンスでは静的ファイルを統一する**：クラスター内の全インスタンスで同一の `config.yml`（または同じ静的環境変数セット）と同一の `secrets.keys` を共有し、ノードごとに異なる `APP_CONFIG_NODE_ID`（および手動モードの `SNOWFLAKE_WORKER_ID`）のみ個別に注入します。
 
-```bash
-pnpm nocobase config get logging.level --explain
-```
+### よく使う運用コマンド
 
-Store の上書きが原因であれば、`pnpm nocobase config unset logging.level --target store` で `config.yml` の基準値に戻せます。
-
-- **複数インスタンス運用時のポイント**：サーバーごとに別々の `config.yml` を作らず、全ノードで同一の `config.yml`（または共通環境変数）を共有し、ノード固有の `APP_CONFIG_NODE_ID` と `SNOWFLAKE_WORKER_ID` だけを個別に環境変数で注入してください。
-
-## よく使う設定コマンドと鍵ローテーション
-
-ソース環境では `pnpm nocobase ...`、本番ビルド成果物内では `node dist/cli/index.js ...` を実行します。
+ソースディレクトリでは `pnpm nocobase ...` を使用します。本番ビルド成果物ディレクトリ（`dist/`）では先頭を `node dist/cli/index.js ...` に置き換えてください。
 
 ```bash
-# 1. 起動前チェック（構文・必須項目・DB 接続を確認）
+# 1. 再起動前の総合チェック（構文、必須項目、シークレット、SQLite 以外の DB 接続を検証）
 pnpm nocobase config check
+pnpm nocobase config check --connect      # SQLite 接続も含めて検証
+pnpm nocobase config check --no-connect   # DB に接続しないオフライン静的チェック
+pnpm nocobase config check --strict       # 警告がある場合もエラー終了
 
-# 2. 有効値と採用レイヤーの確認、未設定の必須環境変数の確認
-pnpm nocobase config get <パス> --explain
-pnpm nocobase config env --missing-required
+# 2. 「config.yml を変更しても効かない」原因の切り分けと環境変数の確認
+pnpm nocobase config get logging.level --explain
+pnpm nocobase config list --status customized     # オンライン変更済みの項目を一覧表示
+pnpm nocobase config env --missing-required       # 未設定の必須環境変数をチェック
 
-# 3. 安全な変更・リセット（既定 --target auto で変更可能項目は Store、その他は config.yml へ自動振り分け）
-pnpm nocobase config set logging.level=debug --dry-run
+# 3. 安全な設定書き込み、またはオンライン上書きを解除して config.yml 基準値へ戻す
 pnpm nocobase config set --from-env database.connections.main.password=DB_PASSWORD
-pnpm nocobase config unset logging.level
+pnpm nocobase config unset logging.level --target store
 
-# 4. 複数インスタンスの同期状態・再起動待ち・設定ドリフトの確認
+# 4. マルチインスタンス間の設定同期とドリフト点検
 pnpm nocobase config status
 
-# 5. ランタイム設定ストアのエクスポート・インポート・初期化（DB 複製後は clear を推奨）
+# 5. データベース設定ストアのエクスポート、インポート、初期化（別環境へ DB を複製した後は clear を推奨）
 pnpm nocobase config store export --file config-store.json
 pnpm nocobase config store import config-store.json --dry-run
 pnpm nocobase config store clear
 ```
 
-> [!IMPORTANT]
-> **`secrets.keys` マスターキーのローテーション**：新しく生成した上位バージョンの鍵（例：`openssl rand -hex 32`）を `secrets.keys` の先頭に追加し、**旧鍵を残したまま**（環境変数形式：`SECRETS_KEYS=2:<新鍵>,1:<旧鍵>`）`pnpm nocobase secrets rotate --dry-run` → `pnpm nocobase secrets rotate` で既存データを再暗号化します。`pnpm nocobase secrets status` で旧鍵への依存がゼロであることを確認してから旧鍵を削除してください。現在の鍵を切り替えると既存セッションは無効になり、再サインインが必要です。
+### `secrets.keys` マスターキーの保護とローテーション
 
-別環境へデータベースを復元した際に `CONFIG_STORE_UNSEALABLE` が出る場合は、復元先環境の `secrets.keys` で旧環境の暗号化エントリを復号できていません。元の鍵を一時的に戻してローテーションするか、`config set --target store --from-env`／`config store clear` で上書き・削除すると解消します。
+> [!IMPORTANT] アップグレードや移行時は必ず既存のマスターキーを引き継ぐ
+> バージョンアップやサーバー移行では必ず既存の `secrets.keys` を保持し、`config init --force` で上書きしないでください。マスターキーを定期ローテーションする際は、次の 4 手順を厳守してください。
+>
+> 1. 新しい 32 バイトの 16 進キー（`openssl rand -hex 32`）を生成し、より大きいバージョン番号で `secrets.keys` の**先頭**に追加しつつ、**旧キーを後ろに残します**。
+> 2. `pnpm nocobase secrets rotate --dry-run` を実行して再暗号化対象を事前確認します。
+> 3. `pnpm nocobase secrets rotate` を実行し、既存の暗号化データを新キーで再暗号化します（アプリ稼働中でも安全に実行でき、中断しても再実行できます）。
+> 4. `pnpm nocobase secrets status` で旧キー参照が残っていないことを確認してから、旧キーを削除します。
+>
+> 現行のマスターキーを切り替えると既存のログインセッションが無効化されるため、メンバーは再ログインが必要です。
+
+データベースバックアップを別環境へリストアした際に起動ログへ `CONFIG_STORE_UNSEALABLE` が出力される場合、新環境の `secrets.keys` では元環境で暗号化された設定を復号できません。
+
+- **元環境の暗号化設定を維持したい場合**：元環境の旧キーを `secrets.keys` 末尾へ追加したうえで、上記 4 手順でローテーションしてください。
+- **元環境のオンライン上書きを引き継がない場合**：`pnpm nocobase config store clear` で旧上書き値を削除するか、該当するシステム設定画面から再保存してください。
+
+## Coding Agent で設定の点検や変更案を作成する
+
+アプリのソースディレクトリやデプロイディレクトリでは、ローカルの Coding Agent に読み取り専用の診断や設定変更案の作成を依頼できます（パスワードやシークレットは環境変数で注入し、プロンプトには貼り付けないでください）。
+
+```prompt
+現在のアプリ設定を読み取り専用で点検してください。config check、config list --status customized、config env --missing-required を実行し、警告、不足している環境変数、再起動待ちの項目がないかをまとめてください。config.yml やデータベースは変更しないでください。
+```
+
+```prompt
+本番環境のデータベースを PostgreSQL に切り替え、audit.retentionDays と apiKeys.personalMaxDays を管理画面から変更できないようロックしたいです。最小限の config.yml 変更案と検証手順を提示してください。パスワードは環境変数から注入し、ファイルへ平文で書かないでください。
+```
 
 ## 関連ドキュメント
 
-- 外観と既定言語をオンライン変更する：[外観](../foundation/appearance.md)
-- ローカルディスクとオブジェクトストレージを設定する：[ファイルストレージ](../foundation/file-storage.md)
-- 本番デプロイと複数インスタンス構成：[本番デプロイ](deployment/overview.md)・[クラスターデプロイ](cluster/overview.md)
-- 全設定項目・環境変数・CLI 詳細リファレンス：[設定項目リファレンス](../../core/reference/configuration.md)・[CLI リファレンス](../../core/reference/cli.md)
-- コードでの設定セクション追加や外部ストア拡張：[アプリ設定の開発](../../core/developing-apps/configuration-and-settings.md)
+- 管理画面からブランド外観と既定言語を直接管理：[外観](../foundation/appearance.md)
+- オブジェクトストレージの設定と管理画面での接続点検：[ファイルストレージ](../foundation/file-storage.md)
+- 本番運用とクラスター共有バックエンドの設定：[本番デプロイ概要](deployment/overview.md)、[クラスター構成概要](cluster/overview.md)
+- 組み込み 29 セクション、環境変数、エラーコード一覧：[設定リファレンス](../../develop/reference/configuration.md)、[CLI リファレンス](../../develop/reference/cli.md)
+- 5 層読み込みの仕組みとカスタム設定開発の詳細：[設定読み込みの仕組み](../../develop/framework/configuration-loading.md)、[サーバー設定](../../develop/app/server/configuration.md)

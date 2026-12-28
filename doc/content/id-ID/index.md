@@ -15,6 +15,14 @@ Buat dan jalankan aplikasi, bangun fitur bisnis bersama agen coding, konfigurasi
 
 <section class="doc-home-card">
 
+## [Pengembangan](develop/index.md)
+
+Bangun aplikasi, plugin, dan portal langsung di kode sumber, serta pelajari mekanisme framework dan referensi teknis.
+
+</section>
+
+<section class="doc-home-card">
+
 ## [NocoBase Studio](studio/index.md)
 
 Platform pengembangan dan pengiriman aplikasi AI tingkat enterprise yang di-deploy secara terpusat bersama NocoBase, dapat diadopsi sesuai kebutuhan.

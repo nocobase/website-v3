@@ -21,7 +21,7 @@ Créez un répertoire vide `itam-lite` et ouvrez-y une session avec votre agent 
 Crée une application NocoBase 3 dans le répertoire courant avec SQLite comme base de données. Une fois démarrée, donne-moi l'URL et le compte de connexion.
 ```
 
-L'agent vérifie les versions de Node.js et de pnpm, crée le projet, installe les dépendances, génère la configuration, puis démarre l'application et vous communique l'URL (par exemple `http://127.0.0.1:13000/main/`) ainsi que le compte de connexion. Pour créer l'application manuellement ou en cas de difficulté, consultez [Créer et démarrer l'application](../getting-started/develop-your-first-app.md#create-and-start-the-application) dans la documentation Core.
+L'agent vérifie les versions de Node.js et de pnpm, crée le projet, installe les dépendances, génère la configuration, puis démarre l'application et vous communique l'URL (par exemple `http://127.0.0.1:13000/main/`) ainsi que le compte de connexion. Pour créer l'application manuellement ou en cas de difficulté, consultez [Créer et démarrer l'application](../manual/start/create-and-start.md) dans la documentation Core.
 
 Connectez-vous avec `nocobase` / `admin123` pour afficher la page d'accueil.
 

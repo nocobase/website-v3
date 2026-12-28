@@ -21,7 +21,7 @@ Buat direktori kosong `itam-lite` lalu mulai sesi agen coding di dalamnya:
 Buat aplikasi NocoBase 3 di direktori saat ini menggunakan SQLite sebagai basis data. Setelah berjalan, beri tahu saya URL dan akun untuk masuk.
 ```
 
-Agen akan memeriksa versi Node.js dan pnpm, membuat proyek, memasang dependensi, menghasilkan konfigurasi, lalu menjalankan aplikasi dan memberikan URL (misalnya `http://127.0.0.1:13000/main/`) beserta akunnya. Untuk membuat aplikasi secara manual, atau jika Anda menemui kendala, lihat [Membuat aplikasi](../getting-started/develop-your-first-app.md#create-and-start-the-application) di dokumentasi Core.
+Agen akan memeriksa versi Node.js dan pnpm, membuat proyek, memasang dependensi, menghasilkan konfigurasi, lalu menjalankan aplikasi dan memberikan URL (misalnya `http://127.0.0.1:13000/main/`) beserta akunnya. Untuk membuat aplikasi secara manual, atau jika Anda menemui kendala, lihat [Membuat aplikasi](../manual/start/create-and-start.md) di dokumentasi Core.
 
 Masuk dengan `nocobase` / `admin123` dan Anda akan melihat halaman beranda.
 

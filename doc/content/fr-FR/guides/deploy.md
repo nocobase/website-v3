@@ -28,7 +28,7 @@ Ce que l'agent a effectué :
 | Exécution | Écrit `compose.yml` : la configuration est montée en lecture seule sur `/app/config.yml`, `storage/` est monté sur `/app/storage` et `APP_BASE_PATH` est défini à `/itam` |
 | Vérification | `config check --connect` contrôle la configuration et la connexion à la base de données, puis `up -d --wait` attend que le contrôle de santé réussisse |
 
-Pour consulter chaque commande et le fichier Compose complet, voir [Déployer avec Docker](../core/tutorials/deploy-with-docker.md#manual-deployment).
+Pour consulter chaque commande et le fichier Compose complet, voir [Déployer avec Docker](../manual/operations/deployment/docker.md).
 
 ## 3. Séparer la configuration, les données et l'image
 
@@ -48,7 +48,7 @@ Ouvrez `https://<domaine>/itam/`, connectez-vous en tant qu'administrateur et cr
 
 Après la recréation du conteneur par l'agent, l'équipement est toujours présent, tout comme la session de connexion.
 
-Pour déployer une nouvelle version, construisez une image avec un nouveau tag, sauvegardez d'abord le répertoire de déploiement, puis remplacez l'image tout en conservant la configuration et les données existantes ; consultez [Publier une nouvelle version](../core/tutorials/deploy-with-docker.md#deploy-a-new-version-manually).
+Pour déployer une nouvelle version, construisez une image avec un nouveau tag, sauvegardez d'abord le répertoire de déploiement, puis remplacez l'image tout en conservant la configuration et les données existantes ; consultez [Publier une nouvelle version](../manual/operations/deployment/docker.md).
 
 ## 5. Consigner le déploiement
 

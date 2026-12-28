@@ -22,7 +22,7 @@ Deux problèmes apparaissent :
 - Les anciennes demandes soumises dans les chapitres Demandes d'équipement et approbation et Rôles et permissions n'ont pas de date souhaitée, mais affichent `Jan 1, 1970, 7:30 AM`.
 - La nouvelle demande affiche `Nov 6, 2026, 8:00 AM`, avec une heure après la date.
 
-Lors de la réception, utilisez des données existantes et parcourez le travail quotidien de chaque rôle. Une fois un scénario stabilisé, vous pouvez demander à l'agent de le transformer en test navigateur ; consultez [Tests et réception](../core/developing-apps/testing-and-acceptance.md#automated-verification-with-playwright).
+Lors de la réception, utilisez des données existantes et parcourez le travail quotidien de chaque rôle. Une fois un scénario stabilisé, vous pouvez demander à l'agent de le transformer en test navigateur ; consultez [Tests et réception](../develop/app/testing.md).
 
 ## 3. Renvoyer pour correction
 

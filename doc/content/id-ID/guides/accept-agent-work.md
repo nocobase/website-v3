@@ -22,7 +22,7 @@ Ada dua masalah:
 - Permintaan lama yang diajukan pada bab Permintaan perangkat dan persetujuan serta Peran dan izin tidak memiliki tanggal dibutuhkan, tetapi justru menampilkan `Jan 1, 1970, 7:30 AM`.
 - Permintaan baru menampilkan `Nov 6, 2026, 8:00 AM`, lengkap dengan jam setelah tanggalnya.
 
-Saat melakukan penerimaan, gunakan data yang sudah ada dan telusuri alur kerja harian setiap peran. Setelah sebuah skenario mapan, Anda dapat meminta agen mengubahnya menjadi pengujian peramban otomatis; lihat [Pengujian](../core/developing-apps/testing-and-acceptance.md#automated-verification-with-playwright).
+Saat melakukan penerimaan, gunakan data yang sudah ada dan telusuri alur kerja harian setiap peran. Setelah sebuah skenario mapan, Anda dapat meminta agen mengubahnya menjadi pengujian peramban otomatis; lihat [Pengujian](../develop/app/testing.md).
 
 ## 3. Kembalikan untuk perbaikan
 

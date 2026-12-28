@@ -75,6 +75,6 @@ Untuk permintaan yang lebih besar, minta agen menyusun rencana terlebih dahulu d
 Jangan ubah kode dulu. Buat daftar bagian mana saja yang disentuh perubahan ini, pertanyaan yang perlu saya putuskan, dan cara Anda memverifikasinya.
 ```
 
-Untuk panduan menulis permintaan dan menerima hasilnya, lihat [Melanjutkan pengembangan aplikasi Anda](../getting-started/develop-your-first-app.md#refine-and-continue-developing).
+Untuk panduan menulis permintaan dan menerima hasilnya, lihat [Melanjutkan pengembangan aplikasi Anda](../manual/start/first-feature.md).
 
 **Selesai jika**: repositori memiliki `docs/design.md`, dokumen tersebut terdaftar di indeks dalam `AGENTS.md`, dan bagian akhirnya memuat rencana pengiriman bertahap beserta kriteria penerimaan untuk setiap langkah.

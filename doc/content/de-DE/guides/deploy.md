@@ -28,7 +28,7 @@ Was der Agent ausgeführt hat:
 | Betrieb | Schreibt `compose.yml`: die Konfiguration wird schreibgeschützt unter `/app/config.yml` eingehängt, `storage/` unter `/app/storage` eingebunden und `APP_BASE_PATH` auf `/itam` gesetzt |
 | Prüfung | `config check --connect` prüft Konfiguration und Datenbankverbindung, und `up -d --wait` wartet, bis der Health-Check besteht |
 
-Alle einzelnen Befehle sowie die vollständige Compose-Datei finden Sie unter [Mit Docker bereitstellen](../core/tutorials/deploy-with-docker.md#manual-deployment).
+Alle einzelnen Befehle sowie die vollständige Compose-Datei finden Sie unter [Mit Docker bereitstellen](../manual/operations/deployment/docker.md).
 
 ## 3. Konfiguration, Daten und Image getrennt halten
 
@@ -48,7 +48,7 @@ Die neue Datenbank enthält lediglich die durch Migrationen erzeugten Tabellen, 
 
 Nachdem der Agent den Container neu erstellt hat, ist das Gerät weiterhin vorhanden – ebenso die aktive Anmeldesitzung.
 
-Um eine neue Version auszuliefern, bauen Sie ein Image mit neuem Tag, sichern zuerst das Deployment-Verzeichnis und tauschen dann das Image aus, während Konfiguration und Daten unverändert bleiben; siehe [Ein neues Release veröffentlichen](../core/tutorials/deploy-with-docker.md#deploy-a-new-version-manually).
+Um eine neue Version auszuliefern, bauen Sie ein Image mit neuem Tag, sichern zuerst das Deployment-Verzeichnis und tauschen dann das Image aus, während Konfiguration und Daten unverändert bleiben; siehe [Ein neues Release veröffentlichen](../manual/operations/deployment/docker.md).
 
 ## 5. Deployment dokumentieren
 

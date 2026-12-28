@@ -28,7 +28,7 @@ Apa yang dilakukan oleh agen:
 | Jalankan | Menulis `compose.yml`: konfigurasi di-mount baca-saja ke `/app/config.yml`, `storage/` di-mount ke `/app/storage`, dan `APP_BASE_PATH` diatur ke `/itam` |
 | Periksa | `config check --connect` memeriksa konfigurasi dan koneksi basis data, lalu `up -d --wait` menunggu hingga pemeriksaan kesehatan lulus |
 
-Untuk seluruh perintah dan berkas Compose lengkapnya, lihat [Deploy dengan Docker](../core/tutorials/deploy-with-docker.md#manual-deployment).
+Untuk seluruh perintah dan berkas Compose lengkapnya, lihat [Deploy dengan Docker](../manual/operations/deployment/docker.md).
 
 ## 3. Pisahkan konfigurasi, data, dan image
 
@@ -48,7 +48,7 @@ Buka `https://<domain>/itam/`, masuk sebagai administrator, lalu buat satu peran
 
 Setelah agen membuat ulang kontainer, perangkat tersebut tetap ada, begitu pula sesi masuk Anda.
 
-Untuk merilis versi baru, bangun image dengan tag baru, cadangkan direktori deployment terlebih dahulu, lalu ganti image sambil mempertahankan konfigurasi dan data yang sudah ada; lihat [Menerbitkan rilis baru](../core/tutorials/deploy-with-docker.md#deploy-a-new-version-manually).
+Untuk merilis versi baru, bangun image dengan tag baru, cadangkan direktori deployment terlebih dahulu, lalu ganti image sambil mempertahankan konfigurasi dan data yang sudah ada; lihat [Menerbitkan rilis baru](../manual/operations/deployment/docker.md).
 
 ## 5. Catat hasil deployment
 

@@ -22,7 +22,7 @@ Zwei Probleme fallen auf:
 - Die älteren Anträge, die in „Geräteanträge und Freigabe“ sowie „Rollen und Berechtigungen“ eingereicht wurden, haben kein „Benötigt bis“-Datum, zeigen aber trotzdem `Jan 1, 1970, 7:30 AM` an.
 - Der neue Antrag zeigt `Nov 6, 2026, 8:00 AM` – also eine zusätzliche Uhrzeit hinter dem Datum.
 
-Verwenden Sie bei der Abnahme stets vorhandene Bestandsdaten und gehen Sie den Arbeitsalltag jeder Rolle durch. Sobald ein Szenario stabil steht, können Sie es vom Agenten in einen Browser-Test umwandeln lassen; siehe [Testing](../core/developing-apps/testing-and-acceptance.md#automated-verification-with-playwright).
+Verwenden Sie bei der Abnahme stets vorhandene Bestandsdaten und gehen Sie den Arbeitsalltag jeder Rolle durch. Sobald ein Szenario stabil steht, können Sie es vom Agenten in einen Browser-Test umwandeln lassen; siehe [Testing](../develop/app/testing.md).
 
 ## 3. Zur Überarbeitung zurückgeben
 

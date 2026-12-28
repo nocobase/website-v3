@@ -75,6 +75,6 @@ Pour les demandes plus importantes, demandez d'abord un plan à l'agent et ne la
 Ne modifie pas encore le code. Liste les parties touchées par cette évolution, les questions que je dois trancher et la façon dont tu prévois de vérifier le résultat.
 ```
 
-Pour savoir comment rédiger vos demandes et réceptionner les résultats, consultez [Poursuivre le développement de votre application](../getting-started/develop-your-first-app.md#refine-and-continue-developing).
+Pour savoir comment rédiger vos demandes et réceptionner les résultats, consultez [Poursuivre le développement de votre application](../manual/start/first-feature.md).
 
 **Terminé lorsque** : le dépôt contient `docs/design.md`, ce fichier est référencé dans l'index d'`AGENTS.md`, et le document se termine par un plan de livraison étape par étape accompagné de critères d'acceptation pour chaque étape.

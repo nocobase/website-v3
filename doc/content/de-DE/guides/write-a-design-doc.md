@@ -75,6 +75,6 @@ Lassen Sie sich bei größeren Anforderungen zuerst einen Plan vorschlagen und s
 Ändere noch keinen Code. Liste zuerst auf, welche Teile diese Änderung betrifft, welche Fragen ich entscheiden muss und wie du das Ergebnis verifizieren willst.
 ```
 
-Weitere Hinweise zum Formulieren von Anforderungen und zur Abnahme finden Sie unter [Ihre Anwendung weiterentwickeln](../getting-started/develop-your-first-app.md#refine-and-continue-developing).
+Weitere Hinweise zum Formulieren von Anforderungen und zur Abnahme finden Sie unter [Ihre Anwendung weiterentwickeln](../manual/start/first-feature.md).
 
 **Fertig, wenn**: das Repository `docs/design.md` enthält, das Dokument im Verzeichnis in `AGENTS.md` eingetragen ist und mit einem schrittweisen Umsetzungsplan samt Abnahmekriterien pro Schritt endet.

@@ -21,7 +21,7 @@ Legen Sie ein leeres Verzeichnis `itam-lite` an und starten Sie darin eine Sitzu
 Erstelle im aktuellen Verzeichnis eine NocoBase-3-Anwendung mit SQLite als Datenbank. Sobald sie läuft, teile mir die URL und das Anmeldekonto mit.
 ```
 
-Der Agent prüft die Versionen von Node.js und pnpm, legt das Projekt an, installiert die Abhängigkeiten, erzeugt die Konfiguration, startet die Anwendung und teilt Ihnen die URL (zum Beispiel `http://127.0.0.1:13000/main/`) sowie die Zugangsdaten mit. Wenn Sie die Anwendung manuell erstellen möchten oder auf Probleme stoßen, lesen Sie im Core-Leitfaden [Anwendung erstellen](../getting-started/develop-your-first-app.md#create-and-start-the-application).
+Der Agent prüft die Versionen von Node.js und pnpm, legt das Projekt an, installiert die Abhängigkeiten, erzeugt die Konfiguration, startet die Anwendung und teilt Ihnen die URL (zum Beispiel `http://127.0.0.1:13000/main/`) sowie die Zugangsdaten mit. Wenn Sie die Anwendung manuell erstellen möchten oder auf Probleme stoßen, lesen Sie im Core-Leitfaden [Anwendung erstellen](../manual/start/create-and-start.md).
 
 Melden Sie sich mit `nocobase` / `admin123` an – anschließend sehen Sie die Startseite.
 

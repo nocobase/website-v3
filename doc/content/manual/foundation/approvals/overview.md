@@ -60,4 +60,4 @@ The default application template includes Community approvals. Pro builds on it 
 | Applicants and handlers | [Approval center](center.md), [FAQ](faq.md) |
 | Flow designers | [Design with an Agent](design-with-agent.md), [Flow designer](designer.md), [Versions and releases](versions.md) |
 | Approval administrators | [Approval management](manage.md), [FAQ](faq.md) |
-| Application developers | [Approvals developer reference](../../../core/using-plugins/approvals/index.md) |
+| Application developers | [Approvals developer reference](reference/index.md) |

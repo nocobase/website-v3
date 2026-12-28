@@ -26,7 +26,7 @@ L'Agent active le plugin Approvals, crée le circuit de validation, exécute les
 
 Demandez ensuite à l'Agent de redémarrer l'application : la nouvelle validation apparaît dans la gestion des validations.
 
-Pour activer uniquement le plugin, demandez « Active le plugin Approvals pour moi ». Pour exécuter les commandes vous-même, consultez [Installation et enregistrement manuels](../../../core/using-plugins/approvals/index.md).
+Pour activer uniquement le plugin, demandez « Active le plugin Approvals pour moi ». Pour exécuter les commandes vous-même, consultez [Installation et enregistrement manuels](reference/index.md).
 
 ## Activer la validation
 
@@ -59,7 +59,7 @@ Pour aller plus loin, découvrez comment [concevoir un flux avec un Agent](desig
 Installez l'édition Pro lorsque vous avez besoin du concepteur visuel, de l'Agent en ligne, des transferts, de la délégation ou de l'impression. Préparez :
 
 - une licence commerciale NocoBase ;
-- [le registre de paquets commerciaux configuré](../../../core/developing-apps/overview.md) sur la machine où s'exécute l'Agent. Les administrateurs doivent configurer le jeton directement et ne jamais l'envoyer à l'Agent.
+- [le registre de paquets commerciaux configuré](../../operations/upgrade.md) sur la machine où s'exécute l'Agent. Les administrateurs doivent configurer le jeton directement et ne jamais l'envoyer à l'Agent.
 
 Demandez ensuite à l'Agent :
 

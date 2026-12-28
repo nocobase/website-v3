@@ -83,7 +83,7 @@ Trên nút phê duyệt hoặc nút xử lý, nhấn **Add people**. Bạn có t
 ![Thiết lập nút quản lý duyệt: menu Add people đang mở với ba nhóm tùy chọn, đặt cạnh nút Preview users](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee-20261225.webp)
 
 > [!NOTE]
-> Các quy trình chọn người theo phòng ban hoặc cấp trên hiện nên giữ và chỉnh sửa trực tiếp trong trình thiết kế, vì chưa hỗ trợ build từ kho mã nguồn ứng dụng; xem thêm [Chọn người theo phòng ban hoặc cấp trên](../../../core/using-plugins/approvals/files.md).
+> Các quy trình chọn người theo phòng ban hoặc cấp trên hiện nên giữ và chỉnh sửa trực tiếp trong trình thiết kế, vì chưa hỗ trợ build từ kho mã nguồn ứng dụng; xem thêm [Chọn người theo phòng ban hoặc cấp trên](reference/files.md).
 
 <span id="replace-a-person"></span>
 ### Thay thế một người dùng
@@ -106,7 +106,7 @@ Khi có nhiều người cùng duyệt ở một bước, chọn tiêu chí đ�
 
 ### Thao tác được phép và phạm vi nhân sự
 
-Thiết lập riêng cho từng bước xem có được phép từ chối, trả về, chuyển tiếp, ủy quyền hay thêm người ký không, và có bắt buộc nhập nhận xét không. Nếu ứng dụng có [thao tác phê duyệt tùy chỉnh](../../../core/using-plugins/approvals/actions.md), bạn cũng bật tại đây.
+Thiết lập riêng cho từng bước xem có được phép từ chối, trả về, chuyển tiếp, ủy quyền hay thêm người ký không, và có bắt buộc nhập nhận xét không. Nếu ứng dụng có [thao tác phê duyệt tùy chỉnh](reference/actions.md), bạn cũng bật tại đây.
 
 Nhấn **Set people** để giới hạn danh sách người có thể nhận chuyển tiếp, được thêm làm người ký hoặc tiếp nhận tác vụ khi quản trị viên gán lại hay bàn giao. Bạn có thể đặt phạm vi mặc định cho cả quy trình tại nút bắt đầu (bao gồm tùy chọn **Exclude the applicant**) rồi ghi đè riêng cho từng bước; danh sách "Specific users" trong phạm vi này được lưu tách biệt theo từng môi trường.
 
@@ -124,7 +124,7 @@ Trên tab Fields của một nút, đặt trạng thái cho từng trường là
 
 ### Trang biểu mẫu tùy chỉnh cho nút
 
-Khi cần bố cục nhiều cột, gom nhóm trường hoặc gợi ý nhập liệu trực tiếp, nhấn **Customize the interface with the Agent** trên tab Interface của nút, hoặc nhờ lập trình viên viết [trang biểu mẫu tùy chỉnh](../../../core/using-plugins/approvals/form-pages.md).
+Khi cần bố cục nhiều cột, gom nhóm trường hoặc gợi ý nhập liệu trực tiếp, nhấn **Customize the interface with the Agent** trên tab Interface của nút, hoặc nhờ lập trình viên viết [trang biểu mẫu tùy chỉnh](reference/form-pages.md).
 
 Nếu trang tùy chỉnh tải lỗi, hệ thống tự động quay về biểu mẫu chuẩn để người xử lý vẫn hoàn tất phê duyệt được bình thường.
 

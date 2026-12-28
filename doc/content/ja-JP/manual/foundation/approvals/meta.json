@@ -32,6 +32,10 @@
     {
       "type": "page",
       "path": "faq"
+    },
+    {
+      "type": "folder",
+      "path": "reference"
     }
   ]
 }

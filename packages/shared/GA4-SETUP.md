@@ -36,7 +36,7 @@
 | **L3 动手采用** | `doc_code_copy` | 文档站代码块 | `code_lang` | 复制文档代码/命令 |
 | **L4 商业转化** | `lead_submit_success` | 官网联系/咨询表单 | `form_lang`, `consult_code`, `milestones_count` | 提交商业咨询线索成功 |
 | **L4 商业转化** | `partner_apply_success` | 官网伙伴申请表单 | `form_type`, `form_lang`, `country_code`, `consult_code` | 提交伙伴申请成功 |
-| **L4 商业转化** | `wechat_qr_scan` | 手机扫码打开 `/cn/wechat-connect` | `consult_code`, `orig_source`, `orig_medium`, `orig_version`, `orig_landing`, `orig_milestones`, `orig_client_id` | 确认手机真实扫了微信咨询码（精确绑定桌面端来路与 V2/V3 版本） |
+| **L4 商业转化** | `wechat_qr_scan` | 手机扫码打开 `/zh-CN/wechat-connect/` | `consult_code`, `orig_source`, `orig_medium`, `orig_version`, `orig_landing`, `orig_milestones`, `orig_client_id` | 确认手机真实扫了微信咨询码（精确绑定桌面端来路与 V2/V3 版本） |
 | **L4 商业转化** | `customer_signup` / `commercial_order_paid` | Customer Portal（后端回传预留） | `site_version`, `first_version`, `first_source`, `consult_code` | 商业门户注册与付费成单 |
 | **异常与摩擦** | `lead_submit_error` / `partner_apply_error` | 表单提交失败 | `form_type`, `form_lang`, `reason` | 商机表单故障监控 |
 

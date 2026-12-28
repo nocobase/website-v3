@@ -147,3 +147,10 @@ Wenn mehrere Portale eine Host-Datenbank teilen und gemeinsame Stammdaten refere
 - **Eine gemeinsame Datenbank umgeht niemals die Autorisierung**: Selbst wenn zwei Portale dieselbe benannte Verbindung nutzen, muss jeder Lese- und Schreibzugriff Aufruferberechtigungen und Datenbereiche über `c.var.authz.policy(...)` und `repository.withPolicy(policy)` durchsetzen. Die Deklaration von `dependencies` gewährt niemals Datenzugriff.
 
 Nachdem Sie Migrationen und Persistenz umgesetzt haben, prüfen Sie Up-/Down-Migrationen, Erstellungs- und Leseabläufe sowie Ablehnungen unberechtigter Zugriffe gegen eine echte Testdatenbank (siehe [Testen](../delivery/testing.md)).
+
+## Weiterführende Dokumentation
+
+- Gemeinsame Tabellen portalübergreifend über `ServiceToken` und `dependencies` nutzen: [Server-Erweiterungen](server.md)
+- Sechsstufiger Portal-Lebenszyklus, Wiederholungsversuche und Datenaufbewahrung: [Lebenszyklus und Host](../lifecycle-and-host.md)
+- Portal-Migrationen, Seed-Wiederholungen und Persistenzgrenzen testen: [Testen](../delivery/testing.md)
+- Allgemeine Migrationsmuster und `describeMigration()`-Tests: [Datenbankmigrationen](../../app/database/migrations.md)

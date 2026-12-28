@@ -140,3 +140,10 @@ pnpm build
 | Ekspor publik atau publikasi eksternal | Verifikasi peta ekspor, kategori dependensi, dan isi tarball melalui `pnpm pack`, lalu validasi pemasangan di aplikasi terpisah |
 
 > `pnpm nocobase plugin inspect` hanya membaca metadata pendaftaran statis dan tidak dapat menggantikan pengujian maupun verifikasi runtime. Selanjutnya, lihat [Build dan publikasi](build-and-publish.md).
+
+## Dokumentasi terkait
+
+- Verifikasi ekspor tarball dan publikasikan paket ke registri privat: [Build dan publikasi](build-and-publish.md)
+- Tata letak paket, ekspor berpasangan, dan aturan penempatan dependensi: [Struktur plugin](../start/plugin-structure.md)
+- Validasi manifes `nocobase.ejectable` dan kompatibilitas rute yang di-eject: [Kustomisasi kode sumber](source-customization.md)
+- Infrastruktur pengujian Vitest dan Playwright di sisi aplikasi induk: [Pengujian](../../app/testing.md)

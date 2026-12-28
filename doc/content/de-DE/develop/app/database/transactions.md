@@ -111,3 +111,10 @@ Gegen Wiederholungen nach Netzwerk-Timeouts oder versehentliche Doppelklicks im 
 | **Idempotenz-Beleg** | Verhindert die doppelte Ausführung durch Netzwerk-Wiederholungen und Doppelübermittlungen | `executeIdempotentMutation()` + `Idempotency-Key` |
 | **Concurrency-Sperre** | Serialisiert kritische Abschnitte wie externe Synchronisierungen oder Nummernvergaben | `@nocobase/app-plugin-concurrency`, für Multi-Instanz-Deployments auf ein Redis-Backend umschaltbar; siehe [Concurrency-Sperren](../server/concurrency.md) |
 | **Migrations- / Seed-Sperre** | Verhindert, dass mehrere Prozesse Schemamigrationen oder Initialisierungen gleichzeitig ausführen | `__nocobase_migration_lock` / `__nocobase_seed_lock`, mit automatischer Übernahme nach Ablaufzeit; siehe [Datenbankmigrationen](migrations.md) |
+
+## Weiterführende Dokumentation
+
+- Repository-Zugriffe mit Berechtigungsrichtlinien und optimistischem Locking (`ifVersion`): [Lesen und Schreiben mit Repository](repositories.md)
+- Datenänderungsereignisse innerhalb der Transaktion und nach dem Commit: [Datenänderungsereignisse](events.md)
+- Verteilte Locks für kritische Abschnitte außerhalb einer einzelnen Transaktion: [Concurrency-Locks](../server/concurrency.md)
+- Idempotente Schreib-Endpunkte (`executeIdempotentMutation`) und Konfliktantworten: [Routen](../server/routes.md)

@@ -433,9 +433,7 @@ describe('order payment lifecycle', () => {
 
 ## 相关文档
 
-- [后台任务](jobs.md)：`jobExecutorServiceToken`、`JobExecutor` 与 `ScheduleExecutor` 用法
-- [实时通信](realtime.md)：将 `runtime.onChange()` 桥接到前端实时订阅
-- [路由](routes.md)：`ApiError` 标准错误返回与幂等写接口规范
-- [事务](../database/transactions.md) 与 [数据变更事件](../database/events.md)：数据库事务边界与仓库变更监听注意事项
-- [业务流转](../../../manual/foundation/lifecycles.md) 与 [概览](../../../manual/foundation/approvals/overview.md)：管理员界面中的流程查看与审批插件选型
-- [测试](../testing.md)：应用隔离测试环境的组织方式
+- 通过后台任务执行状态流转后的异步副作用：[后台任务](jobs.md)
+- 将 `runtime.onChange()` 状态变化桥接到前端实时订阅：[实时通信](realtime.md)
+- 数据库事务边界与仓储变更事件注意事项：[事务](../database/transactions.md)、[数据变更事件](../database/events.md)
+- 管理员界面中的业务流转查看与审批插件选型：[使用手册 › 业务流转](../../../manual/foundation/lifecycles.md)、[使用手册 › 审批](../../../manual/foundation/approvals/overview.md)

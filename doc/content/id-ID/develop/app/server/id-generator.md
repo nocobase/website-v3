@@ -253,9 +253,7 @@ describe('snowflake id generator', () => {
 
 ## Dokumentasi terkait
 
-- [Migrasi basis data](../database/migrations.md): Menggunakan ulang `idGeneratorToken` melalui container terbatas di migrasi dan backfill
-- [Konfigurasi](configuration.md): Konfigurasi baca-saja khusus bootstrap (`bootstrap: true`), `config.yml`, dan pemetaan variabel lingkungan
-- [Layanan dan container](services-and-container.md): Fase siklus hidup `ServiceProvider` serta pendaftaran dan resolusi token container
-- [Service token](../../reference/service-tokens.md): Referensi cepat jalur impor service token inti dan plugin
-- [Ringkasan deployment klaster](../../../manual/operations/cluster/overview.md): Halaman kesiapan klaster Enterprise dan diagnostik instans aktif
-- [Klaster PM2 dan Docker Compose](../../../manual/operations/cluster/pm2-and-docker.md): Penetapan `workerId` multi-replika dan praktik rollout
+- Gunakan ulang `idGeneratorToken` di dalam migrasi skema dan pengisian data: [Migrasi basis data](../database/migrations.md)
+- Konfigurasi bootstrap baca-saja (`snowflake.*`) dan pemetaan variabel lingkungan: [Konfigurasi](configuration.md)
+- Fase siklus hidup `ServiceProvider` dan resolusi token kontainer: [Layanan dan container](services-and-container.md)
+- Alokasi `workerId` otomatis dan diagnostik instans berjalan pada klaster: [Panduan › Ringkasan deployment klaster](../../../manual/operations/cluster/overview.md), [Panduan › Klaster PM2 dan Docker Compose](../../../manual/operations/cluster/pm2-and-docker.md)

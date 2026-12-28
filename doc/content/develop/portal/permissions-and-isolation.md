@@ -228,3 +228,9 @@ Before shipping, verify with an ordinary business role (never `root`):
 2. With `portalAccess` on and zero pages granted, opening `/portals/<key>` is denied.
 3. With page access only, the page opens while API requests return `403`; with business actions only, the page cannot open while API requests still obey row-level policies.
 4. After disabling or uninstalling the portal, every request—including from unrestricted administrators and existing API keys—is immediately rejected.
+
+## Related documentation
+
+- Enforce portal guards and record policies in API routes and services: [Server extensions](extensions/server.md), [Client extensions](extensions/client.md)
+- Portal installation state machine, enable/disable behavior, and host integration: [Lifecycle and host](lifecycle-and-host.md)
+- Choose between Multi-portal, Multi-app, and Multi-tenant isolation boundaries: [When to write a portal](start/when-to-write.md), [Manual › Multi-portal](../../manual/platform/multi-portal.md)

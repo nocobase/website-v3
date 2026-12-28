@@ -119,3 +119,10 @@ pnpm nocobase plugin eject --check
 ```
 
 Bedakan antara melakukan eject unit **milik portal bisnis sendiri** (`@my-company/app-portal-<name>`) dan melakukan eject halaman Portal Center serta endpoint manajemen milik `@nocobase/app-plugin-multi-portal` **host** (`pnpm nocobase plugin eject multi-portal --list`, didokumentasikan di [Siklus hidup dan host](../lifecycle-and-host.md)). Untuk kontrak eject secara umum, lihat [Kustomisasi kode sumber](../../plugins/delivery/source-customization.md).
+
+## Dokumentasi terkait
+
+- Jalankan pengujian otomatis dan daftar periksa siklus hidup sebelum rilis: [Pengujian](testing.md)
+- Tata letak direktori portal, metadata manifes `nocobase`, dan aturan dependensi: [Struktur portal](../start/portal-structure.md)
+- Tulis Skills paket yang dapat digunakan ulang dan unit `nocobase.ejectable` opsional: [Plugin Skills](../../plugins/delivery/plugin-skills.md), [Kustomisasi kode sumber](../../plugins/delivery/source-customization.md)
+- Kemas bundel portal ke dalam rilis aplikasi multi-tenant untuk pelanggan: [Panduan › Mengembangkan aplikasi tenant](../../../manual/platform/multi-tenant/tenant-app.md)

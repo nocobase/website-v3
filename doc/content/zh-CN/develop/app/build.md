@@ -135,3 +135,10 @@ pnpm check                                   # 运行完整静态检查、测试
 ```
 
 弹出单元的维护与合并原则详见 [源码定制](../plugins/delivery/source-customization.md)。
+
+## 相关文档
+
+- 生产运行契约、环境变量约定与多实例集群架构：[部署](deployment.md)
+- 发版前运行单元、集成、契约与端到端质量门禁测试：[测试](testing.md)
+- 在模板升级时核对并合并已弹出的插件源码单元：[开放源码定制](../plugins/delivery/source-customization.md)
+- 面向运维与应用维护者的版本升级与商业版切换指南：[使用手册 › 版本升级](../../manual/operations/upgrade.md)

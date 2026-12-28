@@ -150,3 +150,10 @@ Enterprise layers full control-plane plugins onto the host and enables them via 
 - **`@nocobase/app-plugin-multi-app`**: User-facing **My apps** workspace (`/multiApp/myApps`) and native SSO across independently deployed main and child applications.
 
 See [Multi-app management](../../manual/platform/multi-app.md) for platform architecture and operations.
+
+## Related documentation
+
+- Build relocatable `dist/` artifacts, retarget native addons, and package Docker images: [Build](build.md)
+- Multi-app hosting engine, cold activation, and embedded runtime contract: [App Host architecture](../framework/app-host.md)
+- Step-by-step operator guides for single-instance and cluster deployments: [Manual › Production deployment overview](../../manual/operations/deployment/overview.md), [Manual › Cluster deployment overview](../../manual/operations/cluster/overview.md)
+- Enterprise Multi-app platform setup and unified SSO management: [Manual › Multi-app](../../manual/platform/multi-app.md)

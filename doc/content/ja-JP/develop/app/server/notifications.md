@@ -480,11 +480,7 @@ this.app.container.resolve(smsProviderRegistryToken).register({
 
 ## 関連ドキュメント
 
-- [バックグラウンドジョブ](jobs.md)：通知の非同期配信と上限付きリトライを支えるエグゼキューターおよび Enterprise 版 Redis マルチインスタンス構成
-- [リアルタイム通信](realtime.md)：アプリ内受信箱の未読バッジをリアルタイム更新する WebSocket 無効化通知
-- [設定](configuration.md)：`defineConfigVariant`、シークレットマスキング、およびオンラインライブ更新の仕組み
-- [認可](authorization.md)：設定リソース `notification` の権限管理
-- [多言語対応](i18n.md)：サーバー側の通知文面レンダリングとクライアント側の多言語リソース
-- [サービストークン一覧](../../reference/service-tokens.md)：通知およびメーラー関連サービストークンのインポートパス早見表
-- [通知](../../../manual/foundation/notifications.md)：組み込みチャネル設定、通知テンプレートプレビュー、配信履歴、および個人設定の操作ガイド
-- [メール](../../../manual/foundation/mail.md)：個人およびチームの業務メールを送受信するための独立したメール同期プラグイン
+- 非同期配信とリトライを支えるバックグラウンドジョブ実行器と Redis 構成：[バックグラウンドジョブ](jobs.md)
+- アプリ内未読バッジを即時更新する WebSocket リアルタイム連携：[リアルタイム通信](realtime.md)
+- 動的チャネル設定（`defineConfigVariant`）と受信者言語での文面レンダリング：[設定](configuration.md)、[多言語対応](i18n.md)
+- 組み込みチャネル設定、テンプレート確認、独立メール同期プラグインの案内：[マニュアル › 通知](../../../manual/foundation/notifications.md)、[マニュアル › メール](../../../manual/foundation/mail.md)

@@ -331,9 +331,8 @@ Enterprise のマルチアプリ構成では、メインアプリで `@nocobase/
 
 ## 関連ドキュメント
 
-- [認可](authorization.md)：ページ権限と操作権限の宣言、4 層データルール、API 認可ガード
-- [ルート](routes.md)：カスタム API、リクエスト検証、`executeIdempotentMutation`、OpenAPI 契約
-- [認証と認可](../client/auth.md)：フロントエンドのセッション Hook、ヘッドレスログインアクション、フロントエンドルートガード
-- [ソースコードカスタマイズ](../../plugins/delivery/source-customization.md)：認証やユーザー管理の画面とルートをイジェクトしてソースコードをカスタマイズする方法
-- [サービストークン一覧](../../reference/service-tokens.md)：コアおよびプラグインサービストークンのインポートパス早見表
-- [認証](../../../manual/foundation/authentication.md) と [ユーザー](../../../manual/foundation/users.md)：管理者による管理画面での設定と運用ガイド
+- ページと操作権限、4 層データルール、ルート認可ガード：[認可](authorization.md)
+- カスタム API ルート、入力検証、べき等書き込み、OpenAPI 契約：[ルート](routes.md)
+- フロントエンドのセッションフック、ログインアクション、ルートガード：[認証と認可](../client/auth.md)
+- 認証やユーザー管理の画面と API をソースコードカスタマイズする：[ソースコードカスタマイズ](../../plugins/delivery/source-customization.md)
+- 管理画面でのログイン方式、API キー、メンバーアカウント管理：[マニュアル › 認証](../../../manual/foundation/authentication.md)、[マニュアル › ユーザー](../../../manual/foundation/users.md)

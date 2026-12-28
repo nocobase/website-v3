@@ -243,3 +243,9 @@ Community 公式プラグインは、サーバー側の業務サービスや拡�
 多くの公式プラグインは `/server/route-kit`（または `/server/route-kit/*`、`/server/picker-kit`）サブパスも公開しており、ルート単位の内部サービストークンを提供しています（例：`authentication` の `authenticatorAdministrationToken`、`notification` の `notificationRuntimeToken`、`scheduler` の `schedulerAdministrationToken`、`mail` の `mailAssemblyInfoToken`、`demo-mode` の `demoWriteGuardToken`、`deployment` の `daemonCredentialsToken`、`department-pro` の `directSuperiorsToken` と `changeLogExportsToken`）。
 
 これらのサブパスは `pnpm nocobase plugin eject` でアプリ側ソースへ取り出したルートファイル専用であり、カスタマイズ後もプラグイン固有のガードや内部サービスを共有し続けるためのものです。通常のアプリコードやサードパーティプラグインでは、上記の `/server`、`/server/tokens`、または `/client` の公開エントリを使用してください。エジェクト境界と互換性ルールは [ソースコードカスタマイズ](../plugins/delivery/source-customization.md) を参照してください。
+
+## 関連ドキュメント
+
+- 依存性注入コンテナの状態機械、トークン識別規約、テストダブル登録：[依存性注入コンテナ](../framework/dependency-injection.md)
+- アプリのサーバー側およびクライアント側でのサービス登録と解決：[サーバー › サービスとコンテナ](../app/server/services-and-container.md)、[クライアント › サービスとコンテナ](../app/client/services-and-container.md)
+- エジェクト済みルートで `route-kit` トークンを再利用する際の互換性規約：[ソースコードカスタマイズ](../plugins/delivery/source-customization.md)

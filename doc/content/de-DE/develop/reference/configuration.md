@@ -170,8 +170,8 @@ Gemeldet über `app.config.status().warnings`, `pnpm nocobase config check` oder
 
 ## Weiterführende Dokumentation
 
-- Tägliche Einrichtung von `config.yml` und Schlüsselrotation: [Konfiguration](../../manual/operations/configuration.md)
-- Eigene Anwendungskonfiguration und geschützte Einstellungsrouten: [Server > Konfiguration](../app/server/configuration.md), [Client > Konfiguration](../app/client/configuration.md)
-- Beidseitige Zero-Template-Plugin-Konfiguration, dynamische Varianten und Upgrade-Migrationen: [Konfigurationserweiterungen](../plugins/extensions/configuration.md)
-- Fünf-Schichten-Modell, Abgleichs-Engine und Erweiterungs-Tokens: [Konfigurationsladen](../framework/configuration-loading.md)
+- Tägliche Einrichtung von `config.yml` und Schlüsselrotation: [Handbuch › Anwendungskonfiguration](../../manual/operations/configuration.md)
+- Eigene Anwendungskonfiguration und geschützte Einstellungsrouten: [Server › Konfiguration](../app/server/configuration.md), [Client › Konfiguration](../app/client/configuration.md)
+- Beidseitige Zero-Template-Plugin-Konfiguration, dynamische Varianten und Upgrade-Migrationen: [Plugins entwickeln › Konfigurationserweiterungen](../plugins/extensions/configuration.md)
+- Fünf-Schichten-Modell, Abgleichs-Engine und Erweiterungs-Tokens: [Konfiguration laden](../framework/configuration-loading.md)
 - Vollständige CLI-Optionen: [CLI-Referenz](cli.md)

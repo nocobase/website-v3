@@ -173,7 +173,7 @@ Um die CLI-Registrierung wieder aus der Host-App zu entfernen, übergeben Sie eb
 
 ## Weiterführende Dokumentation
 
-- Vollständige Plugin-CLI-Funktionen (`devCommands`, `rootCommand`, `extendsTopic`, `buildHooks`, `devHooks`): [CLI-Erweiterungen](../../plugins/extensions/cli.md)
+- Vollständige Plugin-CLI-Funktionen (`devCommands`, `rootCommand`, `extendsTopic`, `buildHooks`, `devHooks`): [Plugins entwickeln › CLI-Erweiterungen](../../plugins/extensions/cli.md)
 - Testen von Portal-CLI-Befehlen (`bindAppCommand` und `runAppCommand`) und Verifizierung: [Testen](../delivery/testing.md)
 - Integrierte CLI-Befehle und JSON-Envelope-Referenz: [CLI-Referenz](../../reference/cli.md)
 - Paketaufbau, gepaarte Exporte und Abhängigkeitsgrenzen eines Portals: [Portal-Struktur](../start/portal-structure.md)

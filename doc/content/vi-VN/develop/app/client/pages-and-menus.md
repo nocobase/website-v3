@@ -199,3 +199,10 @@ export default defineClientRouteComponentOverrides([
 | `navigation` | Trang / nhóm | `{ title, icon?, order?, badge?, hidden? }` |
 | `parent` | Gắn kết liên gói | `routeId` của nhóm hoặc trang bố cục đích (tên thuần trỏ tới danh mục cài đặt dùng chung) |
 | `category` / `kind` / `submenu` / `defaultOpen` | Nhóm thuần cài đặt | Danh mục cấp cao nhất dùng `category: true`; nhóm con bắt buộc có `kind: 'module' | 'submenu'` |
+
+## Tài liệu liên quan
+
+- Xây dựng trang theo chuẩn shadcn và khối giao diện NocoBase UI Library: [Component giao diện](components.md)
+- Bảo vệ route bằng `auth` và `authz`, đồng thời kiểm tra quyền trên giao diện: [Xác thực và phân quyền](auth.md)
+- Đa ngôn ngữ hóa tiêu đề điều hướng, breadcrumb và nội dung trang: [Đa ngôn ngữ](i18n.md)
+- Hướng dẫn sử dụng về các khu vực bố cục mặc định và tổ chức menu: [Sổ tay › Trang và menu](../../../manual/foundation/pages-and-menus.md)

@@ -198,10 +198,7 @@ logging:
 
 ## 関連ドキュメント
 
-- [監査ログ](audit-logs.md)：業務書き込み操作のコンプライアンス証跡、マスキングと切り詰め、Enterprise 版データベース監査
-- [設定](configuration.md)：設定ファイルの優先順位、環境変数マッピング、オンラインライブ更新
-- [設定リファレンス](../../reference/configuration.md)：`logging` および全設定セクションの一覧
-- [ルート](routes.md)：`getRequestId`、`ApiError`、カスタム業務 API の実装方法
-- [サービスとコンテナ](services-and-container.md)：業務サービスへの `Logger` 注入と `ServiceProvider` ライフサイクル
-- [サービストークン一覧](../../reference/service-tokens.md)：`loggingToken` をはじめとするコアサービストークンのインポートパス
-- [テスト](../testing.md)：分離テスト環境とサーバー単体テストの構成方法
+- 業務書き込み操作の監査記録、マスキング、Enterprise データベース監査：[監査ログ](audit-logs.md)
+- 設定優先順位、`APP_LOG_LEVEL` 環境変数マッピング、ホットリロード：[設定](configuration.md)、[設定リファレンス](../../reference/configuration.md)
+- リクエスト追跡（`getRequestId`）、`ApiError`、カスタム HTTP ルート：[ルート](routes.md)
+- 業務サービスへの `Logger` 注入と `ServiceProvider` ライフサイクル：[サービスとコンテナ](services-and-container.md)

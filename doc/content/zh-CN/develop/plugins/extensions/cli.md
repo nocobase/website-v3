@@ -183,5 +183,5 @@ pnpm build && node dist/cli/index.js notice preview --text "Hello" --json
 ## 相关文档
 
 - 应用自有 `app` 命令编写：[编写应用命令](../../app/cli/app-commands.md)
-- 全部内置命令与 JSON 信封规范：[命令行参考](../../reference/cli.md)
-- 插件结构与测试：[插件结构](../start/plugin-structure.md)、[插件测试](../delivery/testing.md)
+- 全部内置命令与 JSON 信封规范：[CLI 命令参考](../../reference/cli.md)
+- 插件结构与测试：[插件结构](../start/plugin-structure.md)、[测试](../delivery/testing.md)

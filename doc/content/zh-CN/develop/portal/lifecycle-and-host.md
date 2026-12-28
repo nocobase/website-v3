@@ -197,3 +197,10 @@ pnpm nocobase plugin eject multi-portal myPortals portalsListMyPortals
 ```bash
 pnpm nocobase plugin eject --check
 ```
+
+## 相关文档
+
+- 门户权限开关、记录策略与停用/卸载后的访问拦截规则：[权限与边界](permissions-and-isolation.md)
+- 门户生命周期中的数据库迁移执行、失败恢复与卸载保留：[数据库扩展](extensions/database.md)
+- 通用的 `nocobase plugin eject` 源码接管契约与升级校验规范：[开放源码定制](../plugins/delivery/source-customization.md)
+- 门户安装、停用、卸载与重装的端到端测试验收清单：[测试](delivery/testing.md)

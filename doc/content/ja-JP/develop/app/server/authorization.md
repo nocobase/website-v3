@@ -437,9 +437,8 @@ pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts tests/
 
 ## 関連ドキュメント
 
-- [認証](authentication.md)：4 段階のルート認証ガード、宣言的認証器、API キー、ユーザー管理
-- [ルート](routes.md)：カスタム API、Repository ルートのマウント、冪等書き込み操作
-- [認証と認可](../client/auth.md)：フロントエンドのセッション Hook、`pageAccess` / `actionAccess` ルートガード、`useCan()`
-- [ロールと権限](../../../manual/foundation/roles-and-permissions.md)：管理者が管理画面でロールとデータルールを管理するための操作ガイド
-- [サービストークン一覧](../../reference/service-tokens.md)：コアおよびプラグインサービストークンのインポートパス早見表
-- [テスト](../testing.md)：分離テスト環境とアプリセキュリティテストの構成方法
+- 4 段階の認証ガード、宣言的認証器、API キー、ユーザー管理：[認証](authentication.md)
+- 認可ポリシーを Repository の読み書きへバインドする：[Repository によるデータ読み書き](../database/repositories.md)
+- カスタム API ルート、Repository ルート公開、権限ガード連携：[ルート](routes.md)
+- フロントエンドの `pageAccess` / `actionAccess` ガードと `useCan()`：[認証と認可](../client/auth.md)
+- 管理画面でのロールとデータルール設定ガイド：[マニュアル › ロールと権限](../../../manual/foundation/roles-and-permissions.md)

@@ -230,3 +230,10 @@ pnpm create @nocobase/portal@beta <name> [options]
 - **`status` の値:** `success`（成功）、`success-noop`（ドライランまたは変更不要）、`partial-success`（一部完了、`warnings` を確認）、`failure`（失敗、`error.code`、`error.suggestions`、`error.details` を確認）。
 - **終了コード:** `0` は成功、`1` は実行時失敗、`2` は使い方エラーまたは安全拒否（`INVALID_USAGE`、`FORCE_REQUIRED`、`CONFIG_SHADOWED` など）。
 - **診断:** 原因調査時は `NOCOBASE_CLI_DEBUG=1` を指定すると、機密情報をマスクした内部エラー詳細が stderr に出力されます。各コマンドの `--json`、`--dry-run`、`--force` 対応状況は `pnpm nocobase commands --json` で確認してください（`dev`、`build`、`start` などのパススルーコマンドは JSON エンベロープを出力しません）。
+
+## 関連ドキュメント
+
+- `cli/commands/` にアプリ独自の運用コマンドを作成する：[アプリコマンドの作成](../app/cli/app-commands.md)
+- 業務 API を利用者向けのアプリ専用 CLI として提供する：[アプリ専用 CLI](../app/cli/app-cli.md)
+- プラグインから CLI コマンド、ビルドフック、開発フックを提供する：[プラグイン開発 › CLI 拡張](../plugins/extensions/cli.md)
+- 組み込み設定セクション、環境変数、`CONFIG_*` エラーコード一覧：[設定リファレンス](configuration.md)

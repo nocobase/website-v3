@@ -243,3 +243,9 @@ Die folgenden öffentlichen Tokens werden von kommerziellen Plugins unter Profes
 Viele offizielle Plugins stellen zusätzlich Unterpfade wie `/server/route-kit` (oder `/server/route-kit/*`, `/server/picker-kit`) bereit, die routenbezogene interne Tokens exportieren (zum Beispiel `authenticatorAdministrationToken` in `authentication`, `notificationRuntimeToken` in `notification`, `schedulerAdministrationToken` in `scheduler`, `mailAssemblyInfoToken` in `mail`, `demoWriteGuardToken` in `demo-mode`, `daemonCredentialsToken` in `deployment` sowie `directSuperiorsToken` und `changeLogExportsToken` in `department-pro`).
 
 Diese Unterpfade sind für Routen reserviert, die per `pnpm nocobase plugin eject` in eine Anwendung übernommen wurden, damit angepasste Routendateien weiterhin die Guards und internen Services des Plugins mitnutzen können. Regulärer Anwendungs- und Plugin-Code sollte stattdessen auf `/server`, `/server/tokens` oder `/client` setzen. Siehe [Quellcode-Anpassung](../plugins/delivery/source-customization.md) für Eject-Grenzen und Kompatibilitätsregeln.
+
+## Weiterführende Dokumentation
+
+- Container-Zustandsautomat, Token-Identitätsregeln und Registrierung von Test-Doubles: [Dependency-Injection-Container](../framework/dependency-injection.md)
+- Anwendungsservices auf Server und Client registrieren und auflösen: [Server › Services und Container](../app/server/services-and-container.md), [Client › Services und Container](../app/client/services-and-container.md)
+- Regeln zur Wiederverwendung von `route-kit`-Tokens in ejecteten Plugin-Routen: [Quellcode-Anpassung](../plugins/delivery/source-customization.md)

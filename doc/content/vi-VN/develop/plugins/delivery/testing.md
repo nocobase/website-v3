@@ -140,3 +140,10 @@ pnpm build
 | Export công khai hoặc phát hành ra ngoài | Kiểm tra bảng exports, phân loại phụ thuộc và nội dung tarball qua `pnpm pack`, đồng thời kiểm chứng cài đặt trên một ứng dụng tách biệt |
 
 > `pnpm nocobase plugin inspect` chỉ đọc siêu dữ liệu đăng ký tĩnh và không thể thay thế cho kiểm thử hay xác minh lúc chạy. Tiếp theo, xem [Build và phát hành](build-and-publish.md).
+
+## Tài liệu liên quan
+
+- Kiểm tra nội dung gói tarball và phát hành lên registry nội bộ: [Build và phát hành](build-and-publish.md)
+- Cấu trúc gói, cổng xuất theo cặp và quy tắc phân loại gói phụ thuộc: [Cấu trúc plugin](../start/plugin-structure.md)
+- Xác thực bảng kê `nocobase.ejectable` và tương thích route tách mã nguồn: [Tùy biến mã nguồn](source-customization.md)
+- Hạ tầng kiểm thử Vitest và Playwright ở phía ứng dụng chủ: [Kiểm thử](../../app/testing.md)

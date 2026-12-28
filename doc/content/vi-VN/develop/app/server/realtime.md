@@ -250,11 +250,7 @@ Bốn ràng buộc quan trọng khi chạy Redis broker trên production:
 
 ## Tài liệu liên quan
 
-- [Đăng ký thời gian thực](../client/realtime.md): `useRealtimeRefresh`, `refreshRealtimeQueries` và khôi phục sau ngắt kết nối phía trình duyệt
-- [Giao dịch](../database/transactions.md): callback sau commit `tx.afterCommit` và ranh giới giao dịch
-- [Message broker](message-broker.md): sự kiện miền bền vững gắn nguyên tử với giao dịch cơ sở dữ liệu và tiêu thụ lũy đẳng
-- [Tác vụ nền](jobs.md): tác vụ bất đồng bộ chạy một lần và thực thi tác vụ định kỳ
-- [Hàng đợi](queues.md): điều tiết tải thông lượng cao và tiêu thụ có giới hạn tốc độ toàn cụm
-- [Cấu hình](configuration.md): mô hình cấu hình `config.yml` và quản lý bí mật
-- [Service tokens](../../reference/service-tokens.md): tra cứu nhanh đường dẫn import cho các service token cốt lõi và plugin
-- [Tổng quan triển khai cụm](../../../manual/operations/cluster/overview.md): kiểm tra sẵn sàng đa instance bản Enterprise và hạ tầng dùng chung
+- `useRealtimeRefresh`, `refreshRealtimeQueries` và khôi phục sau mất kết nối phía trình duyệt: [Đăng ký thời gian thực](../client/realtime.md)
+- Phát bản tin thời gian thực trong `tx.afterCommit` sau khi giao dịch đã lưu bền vững: [Giao dịch](../database/transactions.md)
+- Sự kiện nghiệp vụ bền vững theo giao dịch khi cần đảm bảo không mất tin lúc khởi động lại: [Message broker](message-broker.md)
+- Cấu hình reverse proxy WebSocket và phát tán Redis cụm bản Enterprise: [Sổ tay › Cấu hình reverse proxy và HTTPS](../../../manual/operations/deployment/reverse-proxy.md), [Sổ tay › Tổng quan triển khai cụm](../../../manual/operations/cluster/overview.md)

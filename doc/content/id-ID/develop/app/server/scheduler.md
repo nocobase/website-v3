@@ -164,8 +164,7 @@ Semua endpoint manajemen mengembalikan `Cache-Control: private, no-store`, dan s
 
 ## Dokumentasi terkait
 
-- [Tugas latar belakang](jobs.md): Tugas sekali jalan (`JobExecutor`), opsi aturan `ScheduleExecutor`, worker thread, backend Redis, dan pengujian unit
-- [Tugas terjadwal](../../../manual/foundation/schedules.md): Panduan administrator untuk melihat, mengaktifkan/menonaktifkan, dan menjalankan tugas terjadwal secara manual di UI
-- [Kustomisasi kode sumber](../../plugins/delivery/source-customization.md): Melakukan eject halaman admin jadwal dan rute server untuk kustomisasi kode sumber
-- [Token layanan](../../reference/service-tokens.md): Referensi cepat jalur impor token layanan inti dan plugin
-- [Pengujian](../testing.md): Lingkungan pengujian terisolasi dan penataan pengujian integrasi aplikasi
+- `JobExecutor` sekali jalan, opsi `ScheduleExecutor`, worker thread, dan backend Redis: [Tugas latar belakang](jobs.md)
+- Panduan admin untuk menjeda, menjalankan manual, dan memantau jadwal: [Panduan › Tugas terjadwal](../../../manual/foundation/schedules.md)
+- Eject halaman dan rute pengelolaan jadwal untuk kustomisasi kode sumber: [Kustomisasi kode sumber](../../plugins/delivery/source-customization.md)
+- Lingkungan uji terisolasi dan pola pengujian integrasi aplikasi: [Pengujian](../testing.md)

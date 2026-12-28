@@ -381,3 +381,10 @@ const downloadUrl = resolveAppUrl(
   `api${entry}/materials/${encodeURIComponent(materialId)}/attachments/${encodeURIComponent(fileId)}/file`,
 );
 ```
+
+## Documentation associée
+
+- Routes API, services métier et dépendances inter-portails : [Extensions serveur](server.md)
+- Portée des ressources i18n sur 12 langues et vérifications côté hôte : [Extensions d'internationalisation](i18n.md)
+- Contrôles d’accès au portail, onglets de rôles et règles d’isolation : [Permissions et limites](../permissions-and-isolation.md)
+- Conventions de composants shadcn partagées et NocoBase UI Library : [Composants frontend](../../app/client/components.md)

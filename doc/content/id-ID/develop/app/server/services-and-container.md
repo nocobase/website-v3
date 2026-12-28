@@ -271,8 +271,8 @@ await this.withApp(async ({ app }) => {
 
 ## Dokumentasi terkait
 
-- State machine container tingkat rendah, identitas token, dan test double: [Container injeksi dependensi](../../framework/dependency-injection.md)
+- State machine container tingkat rendah, identitas token, dan test double: [Container dependency injection](../../framework/dependency-injection.md)
 - Pembatas fase `ServiceProvider` dan urutan startup/shutdown tiga runtime: [Siklus hidup startup](../../framework/startup-lifecycle.md)
-- Indeks lengkap token framework dan plugin resmi: [Token layanan](../../reference/service-tokens.md)
-- Pendaftaran layanan sisi klien dan langganan status: [Layanan dan container klien](../client/services-and-container.md)
+- Indeks lengkap token framework dan plugin resmi: [Service token](../../reference/service-tokens.md)
+- Pendaftaran layanan sisi klien dan langganan status: [Klien › Layanan dan kontainer](../client/services-and-container.md)
 - Definisi rute HTTP, validasi, dan penjaga otorisasi: [Rute](routes.md), [Otorisasi](authorization.md)

@@ -204,4 +204,9 @@ packages/
 - **Nicht committen:** `dist/`, `node_modules/`, `storage/` (persistente Laufzeitdaten – generiert bedeutet nicht entbehrlich), `database/<connection>/collections/`, `.agents/skills/`, `.claude/skills/`, `config.yml`.
 - **Committen:** `config.example.yml` (ohne echte Secrets), `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.agents/rules/`, `AGENTS.md`, `ai/skills/`, `client/overrides/`, `server/overrides/` sowie `database/<connection>/metadata/` (für externe DBs).
 
-Siehe auch [Konfigurationsreferenz](configuration.md), [CLI-Referenz](cli.md) und [Kernpakete und Plugins](packages-and-plugins.md).
+## Weiterführende Dokumentation
+
+- Verzeichnisrollen, Pfad-Aliase und tägliche Projektbefehle: [Projektstruktur](../app/start/project-structure.md)
+- Integrierte Konfigurationsabschnitte, Umgebungsvariablen und Fehlercodes: [Konfigurationsreferenz](configuration.md)
+- Vollständige `pnpm nocobase`-Befehls- und JSON-Ausgabereferenz: [CLI-Referenz](cli.md)
+- Kernpakete des Frameworks und vorinstallierte Anwendungs-Plugins: [Kernpakete und Plugins](packages-and-plugins.md)

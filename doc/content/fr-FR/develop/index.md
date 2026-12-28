@@ -50,5 +50,5 @@ Le développement local sur le code source requiert **Node.js 24+** et **pnpm 11
 
 - **Vous venez de créer un projet et souhaitez une vue full-stack** : lisez [Structure du projet](app/start/project-structure.md) puis [Anatomie de votre première fonctionnalité](app/start/first-feature.md).
 - **Personnaliser uniquement quelques pages ou endpoints d'un plugin officiel** : utilisez `pnpm nocobase plugin eject` pour surcharger des pages client ou des endpoints serveur ; voir [Pages et menus](app/client/pages-and-menus.md) et [Routes](app/server/routes.md).
-- **Empaqueter un plugin inter-applications ou un portail Enterprise** : commencez par [Écrire votre premier plugin](plugins/start/first-plugin.md) ou [Écrire votre premier portail](portal/start/first-portal.md).
+- **Empaqueter un plugin inter-applications ou un portail Enterprise** : commencez par [Écrire votre premier plugin](plugins/start/first-plugin.md) ou [Créer votre premier portail](portal/start/first-portal.md).
 - **Consulter les contrats et commandes** : accédez directement à [Service tokens](reference/service-tokens.md), [Spécification de l'API HTTP](reference/http-api.md), [Référence de configuration](reference/configuration.md) et [Référence CLI](reference/cli.md).

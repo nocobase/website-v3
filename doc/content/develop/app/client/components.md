@@ -159,3 +159,10 @@ The following **7** files in `client/components/ui/` contain NocoBase integratio
 7. **`sidebar.tsx`** (exports `SidebarExpandedScope` required by Personal Settings dialog mode)
 
 When upgrading upstream primitives, inspect changes with `pnpm exec shadcn diff <name>`, merge manually, and verify with `pnpm lint` and `pnpm test`.
+
+## Related documentation
+
+- Semantic theme tokens, light/dark modes, and density presets: [Themes and styles](themes-and-styles.md)
+- Register routes, layouts, dialogs, drawers, and navigation entries: [Pages and menus](pages-and-menus.md)
+- Internationalize component labels, toast messages, and empty states: [Internationalization](i18n.md)
+- Visual catalog and usage overview of NocoBase UI Library: [Manual › UI component library](../../../manual/foundation/ui-components.md)

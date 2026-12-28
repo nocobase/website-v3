@@ -253,9 +253,7 @@ describe('snowflake id generator', () => {
 
 ## Related documentation
 
-- [Database migrations](../database/migrations.md): Reusing `idGeneratorToken` via the restricted container in migrations and backfills
-- [Configuration](configuration.md): Bootstrap-only read-only config (`bootstrap: true`), `config.yml`, and environment variable mapping
-- [Services and container](services-and-container.md): `ServiceProvider` lifecycle phases and container token registration and resolution
-- [Service tokens](../../reference/service-tokens.md): Quick reference for core and plugin service token import paths
-- [Cluster deployment overview](../../../manual/operations/cluster/overview.md): Enterprise cluster readiness page and running-instance diagnostics
-- [PM2 cluster and Docker Compose](../../../manual/operations/cluster/pm2-and-docker.md): Multi-replica `workerId` assignment and rollout practices
+- Reuse `idGeneratorToken` inside schema migrations and data backfills: [Database migrations](../database/migrations.md)
+- Bootstrap read-only configuration (`snowflake.*`) and environment mapping: [Configuration](configuration.md)
+- `ServiceProvider` lifecycle phases and container token resolution: [Services and container](services-and-container.md)
+- Automatic `workerId` allocation and running-instance diagnostics in clusters: [Manual › Cluster deployment overview](../../../manual/operations/cluster/overview.md), [Manual › PM2 cluster and Docker Compose](../../../manual/operations/cluster/pm2-and-docker.md)

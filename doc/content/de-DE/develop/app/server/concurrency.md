@@ -192,9 +192,7 @@ Vier zentrale Rahmenbedingungen beim Einsatz verteilter Redis-Locks in Produktio
 
 ## Weiterführende Dokumentation
 
-- [Transaktionen](../database/transactions.md): Grenzen von Datenbanktransaktionen, Unique-Constraints und optimistisches Sperren
-- [Message Broker](message-broker.md): Instanzübergreifende Koordination von Outbox-Relays mithilfe von Concurrency-Locks
-- [Cache](cache.md): Prozessinterne Bündelung gleichzeitiger Ladevorgänge und gemeinsam genutzter Enterprise-Redis-Cache
-- [Konfiguration](configuration.md): Konfigurationsdateien, Schwärzung von Secrets und Umgebungsvariablen-Zuordnungen
-- [Service-Tokens](../../reference/service-tokens.md): Kurzübersicht der Importpfade für Kern- und Plugin-Service-Tokens
-- [Überblick über Cluster-Deployments](../../../manual/operations/cluster/overview.md): Enterprise-Cluster-Tauglichkeitsprüfungen und gemeinsam genutzte Infrastruktur
+- Datenbanktransaktionsgrenzen, eindeutige Constraints und optimistisches Locking: [Transaktionen](../database/transactions.md)
+- Multi-Instanz-Outbox-Relay auf Basis gemeinsamer Locks: [Message Broker](message-broker.md)
+- In-Process-Cache-Bündelung und gemeinsamer Enterprise-Redis-Cache: [Cache](cache.md)
+- Enterprise-Cluster-Readiness-Prüfungen und gemeinsame Redis-Infrastruktur: [Handbuch › Überblick über Cluster-Deployments](../../../manual/operations/cluster/overview.md)

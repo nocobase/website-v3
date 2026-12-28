@@ -121,5 +121,5 @@ Saat mengimplementasikan `ServiceProvider.shutdown()`, selain mengikuti aturan d
 - Penggabungan konfigurasi lima lapisan, pemuatan dua fase, dan pemuatan ulang langsung: [Pemuatan konfigurasi](configuration-loading.md)
 - Isolasi multi-app, scope terkelola, dan manajemen proses: [Arsitektur App Host](app-host.md)
 - Tanggung jawab paket inti dan daftar plugin templat default: [Paket inti dan plugin](../reference/packages-and-plugins.md)
-- Token layanan bawaan framework: [Token layanan](../reference/service-tokens.md)
+- Token layanan bawaan framework: [Service token](../reference/service-tokens.md)
 - Opsi konfigurasi server default dan variabel lingkungan: [Referensi konfigurasi](../reference/configuration.md)

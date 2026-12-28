@@ -226,3 +226,10 @@ Lorsqu'une même requête accède à plusieurs tables et opère sur plusieurs Re
 
 - **`connection.withPolicies(policies, principal)`** : propage automatiquement les politiques associées par table dans les transactions tout en conservant les capacités bas niveau de la connexion.
 - **`connection.restrict(policies, principal)`** : renvoie un gestionnaire de base de données restreint qui n'autorise l'accès qu'aux Collections listées dans la table de politiques, adapté aux modules isolés ou non fiables.
+
+## Documentation associée
+
+- Définir les collections logiques, types de champs et associations : [Collections et champs](collections.md)
+- Écrire des jointures personnalisées, CTE et agrégations analytiques : [Requêtes bas niveau avec Query](query.md)
+- Transactions atomiques, verrouillage optimiste et événements de changement : [Transactions](transactions.md), [Événements de modification de données](events.md)
+- Générer les politiques de portée de lignes et de champs depuis les gardes : [Autorisation](../server/authorization.md)

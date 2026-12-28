@@ -247,11 +247,8 @@ it('nutzt einen isolierten In-Memory-Cache', async () => {
 
 ## Weiterführende Dokumentation
 
-- [Parallelitätssperren](concurrency.md): Instanzübergreifender gegenseitiger Ausschluss für kritische Abschnitte und synchrone Executoren
-- [Konfiguration](configuration.md): Deklarationen unter `server/config/`, explizite Umgebungsvariablen-Mappings und Secret-Schwärzung
-- [Authentifizierung](authentication.md): Instanzübergreifender Austausch von Authentifizierungszuständen und Abstimmung über `caching.describe()`
-- [Datenänderungsereignisse](../database/events.md): Präzise Cache-Invalidierung nach dem Commit von Datenbanktransaktionen
-- [Deployment](../deployment.md): Einzelknoten-Produktionssetups und zustandslose Enterprise-Multi-Instanz-Cluster
-- [Übersicht Cluster-Deployment](../../../manual/operations/cluster/overview.md): Enterprise-Cluster-Readiness-Prüfungen und gemeinsame Infrastruktur
-- [Service-Tokens](../../reference/service-tokens.md): Schnellreferenz der Importpfade für Kern- und Plugin-`ServiceToken`
-- [Testen](../testing.md): Anwendungstestschichten, isolierte Vitest-Umgebungen und Integrationsverifizierung
+- Instanzübergreifende Mutexe und synchronisierte Ausführungen: [Concurrency-Locks](concurrency.md)
+- Cache-Provider in `server/config/` deklarieren, Umgebungsvariablen zuordnen und Secrets schützen: [Konfiguration](configuration.md)
+- Gemeinsame Cache-Einträge nach Datenbank-Commits gezielt invalidieren: [Datenänderungsereignisse](../database/events.md)
+- Multi-Instanz-Session-Caching für die Authentifizierung: [Authentifizierung](authentication.md)
+- Enterprise-Cluster-Readiness-Prüfungen und gemeinsames Redis-Deployment: [Handbuch › Überblick über Cluster-Deployments](../../../manual/operations/cluster/overview.md)

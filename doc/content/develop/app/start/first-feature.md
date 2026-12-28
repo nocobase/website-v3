@@ -463,3 +463,10 @@ pnpm check                          # Full pre-commit engineering gate
 ```
 
 For full test helpers and local dev debugging, see [Testing](../testing.md). To explore individual layers in depth, continue with [Services and container](../server/services-and-container.md), [HTTP routes](../server/routes.md), and [Application CLI](../cli/app-cli.md).
+
+## Next steps
+
+- Model tables, field types, relations, and versioned migrations: [Collections and fields](../database/collections.md), [Database migrations](../database/migrations.md)
+- Organize domain services, HTTP routes, and authorization guards: [Services and container](../server/services-and-container.md), [Routes](../server/routes.md), [Authorization](../server/authorization.md)
+- Build frontend pages, menus, and typed API requests: [Pages and menus](../client/pages-and-menus.md), [API requests](../client/api-requests.md)
+- Set up isolated Vitest integration tests and Playwright E2E suites: [Testing](../testing.md)

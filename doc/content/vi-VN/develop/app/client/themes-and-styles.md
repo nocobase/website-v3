@@ -141,3 +141,10 @@ Thực hiện ba bước kiểm tra sau khi thay đổi chủ đề hoặc nhậ
 1. Chạy `pnpm test` để xác minh `tests/client/theme-tokens.test.ts`.
 2. Chạy `pnpm lint` để bảo đảm các trang nghiệp vụ không chứa màu viết cứng hoặc giá trị khoảng cách tùy ý.
 3. Kiểm tra thực tế cả chế độ sáng và tối trên `compact`, `default` cùng các bộ chủ đề tùy chỉnh với bảng dữ liệu, công tắc, hộp thoại, nhãn trạng thái và khung thương hiệu trang đăng nhập.
+
+## Tài liệu liên quan
+
+- Quy ước component, tệp nền được bảo vệ và tích hợp UI Library: [Component giao diện](components.md)
+- Đọc cấu hình runtime `client.app.*` cho thương hiệu và chủ đề mặc định: [Cấu hình](configuration.md)
+- Cấu hình kiểu thanh bên, bố cục trang và cấu trúc điều hướng: [Trang và menu](pages-and-menus.md)
+- Hướng dẫn quản trị chỉnh logo, hình mờ, chủ đề mặc định và kiểu thanh bên: [Sổ tay › Giao diện](../../../manual/foundation/appearance.md)

@@ -119,3 +119,10 @@ pnpm nocobase plugin eject --check
 ```
 
 Unterscheiden Sie das Auslagern der **eigenen Einheiten eines Geschäftsportals** (`@my-company/app-portal-<name>`) vom Auslagern der Portal-Center-Seiten und Verwaltungsendpunkte des **Hosts** `@nocobase/app-plugin-multi-portal` (`pnpm nocobase plugin eject multi-portal --list`, dokumentiert unter [Lebenszyklus und Host](../lifecycle-and-host.md)). Allgemeine Auslagerungsverträge finden Sie unter [Quellcode-Anpassung](../../plugins/delivery/source-customization.md).
+
+## Weiterführende Dokumentation
+
+- Automatisierte Portal-Tests und Lebenszyklus-Prüflisten vor dem Release ausführen: [Testen](testing.md)
+- Portal-Verzeichnisstruktur, `nocobase`-Metadaten und Abhängigkeitsregeln: [Portal-Struktur](../start/portal-structure.md)
+- Wiederverwendbare Paket-Skills und optionale `nocobase.ejectable`-Einheiten pflegen: [Plugin-Skills](../../plugins/delivery/plugin-skills.md), [Quellcode-Anpassung](../../plugins/delivery/source-customization.md)
+- Portal-Pakete in Multi-Tenant-Releases für Kundenauslieferung einbinden: [Handbuch › Mandanten-Apps entwickeln](../../../manual/platform/multi-tenant/tenant-app.md)

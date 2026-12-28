@@ -521,7 +521,7 @@ export default migration;
 
 - Ne renommez jamais directement un chemin en clair vers un chemin secret (le démarrage échouera avec `CONFIG_STORE_UNSEALABLE`). `seedConfigStoreEntries()` ignore les valeurs `null` / `undefined`, est idempotent par défaut (ignore les clés existantes sauf si `{ overwrite: true }` est passé) et interrompt l'opération avec `CONFIG_SECRET_REQUIRES_SEALED_STORE` si `secret: true` est utilisé alors que `secrets.keys` n'est pas prêt.
 
-## Liste de vérification et documentation associée
+## Liste de vérification
 
 Avant de publier un plugin, couvrez trois catégories de tests :
 
@@ -529,10 +529,9 @@ Avant de publier un plugin, couvrez trois catégories de tests :
 2. **Tests de fusion et de sûreté des types côté client** : vérifiez la priorité `config du plugin < client/config/ de l'hôte < client.* côté serveur`, la surcharge du hook `formatTitle`, l'autocomplétion des chemins `ClientAppConfig` et l'isolation de `app.config.public`.
 3. **Tests de conflit et de reprise** : vérifiez que le démarrage échoue lorsque deux plugins revendiquent la même section sans `replaces`, que la reprise avec `replaces` est déterministe quel que soit l'ordre d'enregistrement, et que `server/config/` de l'hôte conserve toujours la priorité de surcharge maximale.
 
-Documentation associée :
+## Documentation associée
 
-- Guides de configuration d'application : [Configuration serveur](../../app/server/configuration.md), [Configuration client](../../app/client/configuration.md)
-- Points d'entrée serveur et client des plugins : [Extensions serveur](server.md), [Extensions client](client.md)
-- Modèle en cinq couches, moteur de réconciliation et synchronisation multi-instances : [Chargement de la configuration](../../framework/configuration-loading.md)
-- Sections intégrées et dictionnaire des codes d'erreur : [Référence de configuration](../../reference/configuration.md)
-- Spécificités de configuration des portails et sémantique de rétention : [Extensions de configuration des portails](../../portal/extensions/configuration.md)
+- Guides de configuration serveur et client au niveau applicatif : [Serveur › Configuration](../../app/server/configuration.md), [Client › Configuration](../../app/client/configuration.md)
+- Points d’entrée serveur et client des plugins : [Extensions serveur](server.md), [Extensions client](client.md)
+- Modèle en cinq couches, moteur de réconciliation et sections intégrées : [Chargement de la configuration](../../framework/configuration-loading.md), [Référence de configuration](../../reference/configuration.md)
+- Spécificités de configuration des portails et sémantique de rétention : [Développer des portails › Extensions configuration](../../portal/extensions/configuration.md)

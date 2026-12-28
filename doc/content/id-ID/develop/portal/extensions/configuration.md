@@ -99,6 +99,6 @@ Saat Anda menonaktifkan atau mencopot portal di pengelolaan Portal, sistem mengh
 
 ## Dokumentasi terkait
 
-- Factory konfigurasi dua sisi tanpa templat, aturan override, varian dinamis, dan migrasi upgrade: [Pengembangan plugin > Ekstensi konfigurasi](../../plugins/extensions/configuration.md)
-- Dasar konfigurasi server dan client tingkat aplikasi: [Konfigurasi server](../../app/server/configuration.md), [Konfigurasi client](../../app/client/configuration.md)
+- Factory konfigurasi dua sisi tanpa templat, aturan override, varian dinamis, dan migrasi upgrade: [Pengembangan plugin › Ekstensi konfigurasi](../../plugins/extensions/configuration.md)
+- Dasar konfigurasi server dan client tingkat aplikasi: [Server › Konfigurasi](../../app/server/configuration.md), [Klien › Konfigurasi](../../app/client/configuration.md)
 - Titik masuk server portal dan ekstensi basis data: [Ekstensi server](server.md), [Ekstensi basis data](database.md)

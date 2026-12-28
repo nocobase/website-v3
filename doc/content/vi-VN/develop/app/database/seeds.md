@@ -339,3 +339,10 @@ describe('order seeds', () => {
 Để kiểm thử đầu-cuối các tác vụ `sampleDataToken` có phụ thuộc dịch vụ nghiệp vụ, hãy dùng `createAppTest({ createServer, config: { app: { sampleData: true } } })` từ `@nocobase/app-testing/server` để khởi động một ứng dụng kiểm thử cô lập, sau đó kiểm chứng cả bản ghi nghiệp vụ thông qua dịch vụ lẫn dòng lịch sử `sample-data:<name>` qua `seeder.history()`.
 
 Bạn có thể chạy cùng bộ kiểm thử này trên các cơ sở dữ liệu khác nhau bằng cách chuyển `NOCOBASE_TEST_DB_DIALECT=postgres pnpm test ...`. Để biết thêm các công cụ kiểm thử, xem [Kiểm thử](../testing.md).
+
+## Tài liệu liên quan
+
+- Quản lý thay đổi lược đồ, checksum và khóa migration: [Migration cơ sở dữ liệu](migrations.md)
+- Định nghĩa collection logic, trường và quan hệ cho tập lệnh seed: [Collection và trường dữ liệu](collections.md)
+- Thực hiện đọc và ghi bất biến thông qua API Repository: [Đọc và ghi dữ liệu với Repository](repositories.md)
+- Môi trường kiểm thử cô lập và tổ chức bộ kiểm thử ứng dụng: [Kiểm thử](../testing.md)

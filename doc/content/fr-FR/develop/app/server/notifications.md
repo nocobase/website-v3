@@ -480,11 +480,7 @@ Après l'enregistrement, configurez `type: sms`, `service: acme` et le bloc d'op
 
 ## Documentation associée
 
-- [Tâches en arrière-plan](jobs.md) : l'exécuteur et la configuration multi-instances Redis Enterprise sous-jacents à l'envoi asynchrone des notifications et aux tentatives bornées
-- [Temps réel](realtime.md) : signaux d'invalidation WebSocket alimentant en direct les badges de messages non lus de la boîte de réception interne
-- [Configuration](configuration.md) : `defineConfigVariant`, masquage des secrets et mises à jour de configuration en ligne à chaud
-- [Autorisation](authorization.md) : contrôle d'accès sur la ressource de paramètres `notification`
-- [Internationalisation](i18n.md) : rendu des notifications côté serveur et ressources de langue côté client
-- [Service tokens](../../reference/service-tokens.md) : référence rapide des chemins d'importation des ServiceTokens de notifications et de messagerie
-- [Notifications](../../../manual/foundation/notifications.md) : guide administrateur pour la configuration des canaux intégrés, les aperçus de modèles, les journaux d'envoi et les préférences personnelles
-- [Messagerie](../../../manual/foundation/mail.md) : plugin autonome de synchronisation de boîtes aux lettres pour les échanges d'e-mails personnels et d'équipe
+- Exécuteur de tâches et backend Redis pour l’envoi asynchrone des notifications : [Tâches en arrière-plan](jobs.md)
+- Événements WebSocket pour la mise à jour en temps réel des badges non lus : [Temps réel](realtime.md)
+- Variantes dynamiques (`defineConfigVariant`) et rendu dans la langue du destinataire : [Configuration](configuration.md), [Internationalisation](i18n.md)
+- Guide admin des canaux intégrés, modèles et du plugin de messagerie dédié : [Manuel › Notifications](../../../manual/foundation/notifications.md), [Manuel › Messagerie (Mail)](../../../manual/foundation/mail.md)

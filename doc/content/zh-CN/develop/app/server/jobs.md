@@ -369,8 +369,7 @@ it('runs a scheduled job via triggerNow', async () => {
 
 ## 相关文档
 
-- [定时任务](scheduler.md)：定时任务管理页、分布式租约防重入、历史记录与在线配置
-- [队列](queues.md)：支持延迟、优先级、去重与全局限速的任务队列
-- [消息代理](message-broker.md)：基于事务发件箱与幂等收件箱的跨模块异步事件
-- [服务 Token 索引](../../reference/service-tokens.md)：核心与插件服务 Token 导入路径速查
-- [测试](../testing.md)：隔离测试环境与集成测试组织方式
+- 带管理界面、分布式租约防重入与运行历史的定时任务插件：[定时任务](scheduler.md)
+- 支持延迟投递、优先级、去重与跨实例限速的消息队列：[队列](queues.md)
+- 基于事务发件箱与幂等收件箱的跨模块异步领域事件：[消息代理](message-broker.md)
+- 企业版多实例集群就绪检查与共享 Redis 配置：[使用手册 › 集群部署概览](../../../manual/operations/cluster/overview.md)

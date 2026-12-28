@@ -331,9 +331,8 @@ In Enterprise-Multi-App-Deployments kann die Hauptanwendung `@nocobase/app-plugi
 
 ## Weiterführende Dokumentation
 
-- [Autorisierung](authorization.md): Deklaration von Seiten- und Aktionsberechtigungen, vierschichtige Datenregeln und Endpoint-Autorisierungs-Guards
-- [Routen](routes.md): Eigene APIs, Request-Validierung, `executeIdempotentMutation` und OpenAPI-Verträge
-- [Authentifizierung und Autorisierung](../client/auth.md): Frontend-Session-Hooks, Headless-Sign-in-Aktionen und Client-Route-Guards
-- [Quellcode-Anpassung](../../plugins/delivery/source-customization.md): Seiten und Routen für Authentifizierung oder Benutzerverwaltung zur Anpassung ejecten
-- [Service-Tokens](../../reference/service-tokens.md): Schnellreferenz der Importpfade für Kern- und Plugin-Service-Tokens
-- [Authentifizierung](../../../manual/foundation/authentication.md) und [Benutzer](../../../manual/foundation/users.md): Administrator-Anleitungen für Oberfläche und Betrieb
+- Seiten- und Aktionsberechtigungen, vierschichtige Datenregeln und Routen-Guards: [Autorisierung](authorization.md)
+- Eigene API-Routen, Anfragevalidierung, idempotente Schreibvorgänge und OpenAPI: [Routen](routes.md)
+- Frontend-Session-Hooks, Headless-Login-Aktionen und Client-Routen-Guards: [Authentifizierung und Autorisierung](../client/auth.md)
+- Authentifizierungs- oder Benutzerverwaltungsseiten und Routen per Eject anpassen: [Quellcode-Anpassung](../../plugins/delivery/source-customization.md)
+- Verwaltung von Anmeldemethoden, API-Schlüsseln und Benutzerkonten in der Oberfläche: [Handbuch › Authentifizierung](../../../manual/foundation/authentication.md), [Handbuch › Benutzer](../../../manual/foundation/users.md)

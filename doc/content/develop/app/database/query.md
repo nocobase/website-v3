@@ -184,3 +184,9 @@ const totalRow = await countQuery.executeTakeFirst();
 - **Connection-level naming normalization**: Query accepts logical identifiers relative to the connection (such as `orders` and `orderNo`) and automatically applies the connection's `underscored` and `tablePrefix` settings. Do not prepend the connection prefix manually, and note that Query does not read Collection-level local `tablePrefix` overrides.
 - **`BIGINT` returns strings**: under the default drivers, physical `BIGINT` columns (including aliases and joined columns) are consistently returned as exact strings so values beyond `Number.MAX_SAFE_INTEGER` never lose precision. On SQLite, auto-increment `INTEGER` columns cannot be distinguished as logical `bigInt` at the Query layer; use Repository when decoding by logical Collection types is required.
 - **`DECIMAL` returns strings**: `DECIMAL` columns and aggregate results are consistently returned as strings or `null` (without forcing uniform trailing-zero formatting, so `'42.00'` and `'42'` are numerically equal). Avoid blindly coercing monetary values with `Number()`.
+
+## Related documentation
+
+- Standard business CRUD with relation loading and policy enforcement: [Reading and writing with Repository](repositories.md)
+- Run multi-statement queries inside database transactions: [Transactions](transactions.md)
+- Dialect differences, connection drivers, and external database queries: [Database connections and dialects](connections-and-dialects.md), [Connecting external databases](external-databases.md)

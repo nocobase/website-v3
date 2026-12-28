@@ -267,5 +267,5 @@ export const crmOrderRoutes = defineRepositoryApiRoutes({
 
 - 主数据库驱动、连接参数与版本限制：[数据库连接配置](connections-and-dialects.md)
 - 表结构定义、迁移与初始数据：[数据表与字段](collections.md)、[数据库迁移](migrations.md)、[初始数据与示例数据](seeds.md)
-- Repository 读写、权限策略与事务：[Repository 读写](repositories.md)、[事务](transactions.md)
-- 暴露数据接口与服务端配置：[路由](../server/routes.md)、[服务端配置](../server/configuration.md)
+- Repository 读写、权限策略与事务：[使用 Repository 读写数据](repositories.md)、[事务](transactions.md)
+- 暴露数据接口与服务端配置：[路由](../server/routes.md)、[服务端 › 配置](../server/configuration.md)

@@ -209,3 +209,10 @@ Für `reactProviders` gelten drei strenge Regeln:
 - **Strikte Schichtenzugehörigkeit**: Das Deklarieren von `layer: 'extension'` im Anwendungscode oder von `layer: 'root' | 'application'` in einem Plugin wirft beim Start einen Fehler.
 - **Topologische Reihenfolge innerhalb derselben Schicht**: `before` und `after` erfordern paketqualifizierte IDs (`<packageName>:<name>`), dürfen keine Provider aus einer anderen Schicht referenzieren und weisen Zyklen ab.
 - **Innerster `QueryClient`**: Da `<RoutesQueryClientProvider>` die Routen innerhalb aller `reactProviders` umschließt, **können React Provider nicht auf den TanStack-Query-Cache der Routen zugreifen**. Teilen Sie routenübergreifenden Zustand über Client-Services oder innerhalb der Routen eingebundene Komponenten.
+
+## Weiterführende Dokumentation
+
+- Serverseitiger Dependency-Injection-Container und `ServiceProvider`-Lebenszyklus: [Server › Services und Container](../server/services-and-container.md)
+- Anwendungsseiten, verschachtelte Routen und Navigationsmenüs deklarieren: [Seiten und Menüs](pages-and-menus.md)
+- Container-Zustandsautomat, Token-Identität und Startphasen-Barrieren: [Dependency-Injection-Container](../../framework/dependency-injection.md), [Start-Lebenszyklus](../../framework/startup-lifecycle.md)
+- Nachschlagetabelle für integrierte Client- und Server-Service-Tokens: [Service-Tokens](../../reference/service-tokens.md)

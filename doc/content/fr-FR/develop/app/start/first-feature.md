@@ -463,3 +463,10 @@ pnpm check                          # Porte d'ingénierie complète avant commit
 ```
 
 Pour tous les utilitaires de test et le débogage local, voir [Tests](../testing.md). Pour approfondir chaque couche individuellement, poursuivez avec [Services et conteneur](../server/services-and-container.md), [Routes HTTP](../server/routes.md) et [CLI applicative](../cli/app-cli.md).
+
+## Étapes suivantes
+
+- Approfondir la modélisation des tables, les relations et les migrations versionnées : [Collections et champs](../database/collections.md), [Migrations de base de données](../database/migrations.md)
+- Structurer les services métier, les routes HTTP et les gardes d’autorisation : [Services et conteneur](../server/services-and-container.md), [Routes](../server/routes.md), [Autorisation](../server/authorization.md)
+- Développer les pages frontend, menus et requêtes API typées : [Pages et menus](../client/pages-and-menus.md), [Requêtes API](../client/api-requests.md)
+- Mettre en place les tests d’intégration Vitest isolés et E2E Playwright : [Tests](../testing.md)

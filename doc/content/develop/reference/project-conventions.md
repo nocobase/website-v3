@@ -204,4 +204,9 @@ packages/
 - **Do not commit:** `dist/`, `node_modules/`, `storage/` (persistent runtime data — generated does not mean disposable), `database/<connection>/collections/`, `.agents/skills/`, `.claude/skills/`, `config.yml`.
 - **Commit:** `config.example.yml` (without real secrets), `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.agents/rules/`, `AGENTS.md`, `ai/skills/`, `client/overrides/`, `server/overrides/`, and `database/<connection>/metadata/` (for external DBs).
 
-See also [Configuration reference](configuration.md), [CLI reference](cli.md) and [Core packages and plugins](packages-and-plugins.md).
+## Related documentation
+
+- Directory roles, path aliases, and everyday project commands: [Project structure](../app/start/project-structure.md)
+- Built-in configuration sections, environment variables, and error codes: [Configuration reference](configuration.md)
+- Complete `pnpm nocobase` CLI command and JSON output reference: [CLI reference](cli.md)
+- Core framework packages and preinstalled application plugins: [Core packages and plugins](packages-and-plugins.md)

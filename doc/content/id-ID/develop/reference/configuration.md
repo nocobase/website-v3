@@ -170,8 +170,8 @@ Dilaporkan oleh `app.config.status().warnings`, `pnpm nocobase config check`, at
 
 ## Dokumentasi terkait
 
-- Pengaturan `config.yml` sehari-hari dan rotasi kunci: [Konfigurasi](../../manual/operations/configuration.md)
-- Konfigurasi aplikasi kustom dan rute pengaturan terlindungi: [Server > Konfigurasi](../app/server/configuration.md), [Klien > Konfigurasi](../app/client/configuration.md)
-- Konfigurasi plugin dua sisi tanpa templat, varian dinamis, dan migrasi upgrade: [Ekstensi konfigurasi](../plugins/extensions/configuration.md)
+- Pengaturan `config.yml` sehari-hari dan rotasi kunci: [Panduan › Konfigurasi aplikasi](../../manual/operations/configuration.md)
+- Konfigurasi aplikasi kustom dan rute pengaturan terlindungi: [Server › Konfigurasi](../app/server/configuration.md), [Klien › Konfigurasi](../app/client/configuration.md)
+- Konfigurasi plugin dua sisi tanpa templat, varian dinamis, dan migrasi upgrade: [Pengembangan plugin › Ekstensi konfigurasi](../plugins/extensions/configuration.md)
 - Model lima lapis, mesin rekonsiliasi, dan token ekstensi: [Pemuatan konfigurasi](../framework/configuration-loading.md)
 - Opsi CLI lengkap: [Referensi CLI](cli.md)

@@ -198,3 +198,10 @@ my-app update
 | 某条新路由没有出现在 `my-app --help` | 确认路由添加了 `describeRoute()` 且未标记 `cliRoute(false)`，检查当前用户是否拥有对应权限，并核对模块是否在 `excludedModules` 中或处于 `readOnly` 模式 |
 | 执行 `pnpm nocobase openapi check` 报缺少 CLI action | 为声明了 `{ runToken: [] }` 的路由补充 `...cliRoute({ action: '<resource>/<action>' })` |
 | Windows 本机无法直接构建或运行安装脚本 | 跨平台构建目标仅支持 macOS 与 Linux（`darwin-*`、`linux-*`），Windows 环境请在 WSL 中安装与使用 |
+
+## 相关文档
+
+- 在 `cli/commands/` 中编写面向运维与开发者的应用命令：[编写应用命令](app-commands.md)
+- 在服务端路由中声明 `describeRoute`、`cliRoute` 与 `credentialRouteSecurity`：[路由](../server/routes.md)、[认证](../server/authentication.md)
+- 在 `pnpm build` 中打包分发产物并校验跨平台构建目标：[构建](../build.md)
+- 管理员启用应用 CLI、MCP 访问与终端连接的操作指南：[使用手册 › CLI 与 MCP](../../../manual/foundation/cli-and-mcp.md)

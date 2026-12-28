@@ -190,3 +190,9 @@ metaDescription: NocoBase 3 のランタイム、コアライブラリ、オー�
 - 各パッケージは独立したバージョン番号を持ち、メジャーバージョンだけでは NocoBase 2 と 3 を判別できません。依存の再現には `pnpm-lock.yaml` を使い、アップグレード時はテンプレート、ランタイム、プラグインのピア依存、データベース方言をあわせて確認してください。
 - 新規アプリ作成には `pnpm create @nocobase/app@beta`（`@nocobase/create-app`）、新規プラグイン作成には `pnpm create @nocobase/plugin@beta`（`@nocobase/create-plugin`）を使用します。Enterprise の Multi-portal アプリ内に業務ポータルを作成する場合は `@nocobase/create-portal` を使用します。
 - `plugin register`、`plugin unregister`、`plugin remove`、`plugin update`、`plugin inspect`、`plugin eject` の詳細は [CLI リファレンス](cli.md)、マルチインスタンス構成での Redis、RabbitMQ、Snowflake Worker、Cluster Readiness の組み合わせは [クラスター対応](../app/deployment.md) を参照してください。
+
+## 関連ドキュメント
+
+- `pnpm nocobase` コマンドによるプラグイン登録、更新、検査、エジェクト：[CLI リファレンス](cli.md)
+- クライアント、サーバー、DB、CLI をまたぐプラグインの組み立て順序と上書き仕様：[プラグインのアセンブリ仕組み](../framework/plugin-assembly.md)
+- マルチインスタンス構成での Enterprise 分散プラグイン組み合わせ：[デプロイ](../app/deployment.md)

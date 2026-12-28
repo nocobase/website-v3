@@ -184,4 +184,4 @@ pnpm build && node dist/cli/index.js notice preview --text "Hello" --json
 
 - Perintah `app` milik aplikasi: [Menulis perintah aplikasi](../../app/cli/app-commands.md)
 - Referensi CLI bawaan dan amplop JSON: [Referensi CLI](../../reference/cli.md)
-- Struktur dan pengujian: [Struktur plugin](../start/plugin-structure.md), [Pengujian plugin](../delivery/testing.md)
+- Struktur dan pengujian: [Struktur plugin](../start/plugin-structure.md), [Pengujian](../delivery/testing.md)

@@ -111,3 +111,10 @@ try {
 | **冪等レシート** | ネットワーク再送や重複送信による二重書き込み防止 | `executeIdempotentMutation()` + `Idempotency-Key` |
 | **並行制御ロック** | 外部同期や採番などクリティカルセクションの直列化 | `@nocobase/app-plugin-concurrency`（マルチインスタンスでは Redis バックエンドへ切替可能。詳細は [並行制御ロック](../server/concurrency.md)） |
 | **マイグレーション／Seed ロック** | 複数プロセスによるスキーマ移行や初期化の同時実行防止 | `__nocobase_migration_lock` / `__nocobase_seed_lock`（無応答タイムアウト時に自動引き継ぎ。詳細は [データベースマイグレーション](migrations.md)） |
+
+## 関連ドキュメント
+
+- 権限ポリシー付き Repository の読み書きと楽観ロック（`ifVersion`）：[Repository によるデータ読み書き](repositories.md)
+- トランザクション内およびコミット後のデータ変更イベント：[データ変更イベント](events.md)
+- 単一トランザクション外での排他制御と分散ロック：[並行制御ロック](../server/concurrency.md)
+- べき等な書き込みルート（`executeIdempotentMutation`）と競合エラー応答：[ルート](../server/routes.md)

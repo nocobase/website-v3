@@ -480,11 +480,7 @@ After registering, configure `type: sms`, `service: acme`, and the corresponding
 
 ## Related documentation
 
-- [Background jobs](jobs.md): The executor and Enterprise Redis multi-instance setup behind asynchronous notification delivery and bounded retries
-- [Realtime](realtime.md): WebSocket invalidation signals powering live in-app inbox unread badges
-- [Configuration](configuration.md): `defineConfigVariant`, secret redaction, and live online configuration updates
-- [Authorization](authorization.md): Access control for the `notification` settings resource
-- [Internationalization](i18n.md): Server-side notification rendering and client locale resources
-- [Service tokens](../../reference/service-tokens.md): Quick reference for notification and mailer service token import paths
-- [Notifications](../../../manual/foundation/notifications.md): Admin guide to built-in channel setup, template previews, delivery logs, and personal preferences
-- [Mail](../../../manual/foundation/mail.md): Standalone mailbox synchronization plugin for personal and team email threads
+- Background job executor and Enterprise Redis backend for async notification delivery: [Background jobs](jobs.md)
+- WebSocket invalidation events for live in-app unread badge updates: [Realtime](realtime.md)
+- Dynamic channel variants (`defineConfigVariant`) and recipient-locale rendering: [Configuration](configuration.md), [Internationalization](i18n.md)
+- Admin UI guide for built-in channels, templates, and personal mailbox sync: [Manual › Notifications](../../../manual/foundation/notifications.md), [Manual › Mail](../../../manual/foundation/mail.md)

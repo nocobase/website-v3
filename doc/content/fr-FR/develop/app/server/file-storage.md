@@ -383,11 +383,7 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 
 ## Documentation associée
 
-- [Stockage de fichiers](../../../manual/foundation/file-storage.md) : inspection des disques par les administrateurs, statistiques d'utilisation, séparation des permissions et tests de connectivité
-- [Routes](routes.md) : API métier personnalisées, montage de routes Repository et surcharge sûre des routes de plugins
-- [Authentification](authentication.md) et [Autorisation](authorization.md) : ajout de gardes de connexion et de politiques de données par enregistrement aux routes de téléversement et de téléchargement privé
-- [Configuration](configuration.md) : couches de configuration, `config.yml` et correspondances de variables d'environnement, masquage des secrets et magasin de configuration d'exécution
-- [Migrations de base de données](../database/migrations.md) : écriture des migrations et index pour les tables de fichiers métier
-- [Transactions](../database/transactions.md) : périmètres transactionnels, callbacks `afterRollback` et sémantique des savepoints imbriqués
-- [Déploiement](../deployment.md) : exigences de stockage partagé multi-instances et limites de taille de corps du reverse proxy
-- [Service tokens](../../reference/service-tokens.md) : référence rapide des chemins d'importation des ServiceTokens du cœur et des plugins
+- Guide admin pour la gestion des disques, le suivi d’usage et les tests de connectivité : [Manuel › Stockage de fichiers](../../../manual/foundation/file-storage.md)
+- Protéger les routes de téléversement et téléchargement privé avec authentification et autorisation : [Routes](routes.md), [Autorisation](authorization.md)
+- Écrire les migrations de tables de fichiers et gérer le nettoyage en cas de rollback : [Migrations de base de données](../database/migrations.md), [Transactions](../database/transactions.md)
+- Configuration de `drive.disks.*`, masquage des secrets et stockage partagé multi-instances : [Configuration](configuration.md), [Déploiement](../deployment.md)

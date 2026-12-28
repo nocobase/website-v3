@@ -79,5 +79,5 @@ metaDescription: "@nocobase/service-provider のアーキテクチャを詳し�
 - 3 ランタイムの起動順序、グローバルフェーズバリア、失敗ロールバック：[起動ライフサイクル](startup-lifecycle.md)
 - プラグインの 3 ランタイム組み立てと React Provider の整列：[プラグインのアセンブリ仕組み](plugin-assembly.md)
 - フレームワーク組み込みサービストークン一覧：[サービストークン一覧](../reference/service-tokens.md)
-- アプリ側の実装ガイド：[サーバーのサービスとコンテナ](../app/server/services-and-container.md)、[クライアントのサービスとコンテナ](../app/client/services-and-container.md)
-- プラグイン側の拡張規約：[サーバー拡張](../plugins/extensions/server.md)、[クライアント拡張](../plugins/extensions/client.md)
+- アプリ側の実装ガイド：[サーバー › サービスとコンテナ](../app/server/services-and-container.md)、[クライアント › サービスとコンテナ](../app/client/services-and-container.md)
+- プラグイン側の拡張規約：[プラグイン開発 › サーバー拡張](../plugins/extensions/server.md)、[プラグイン開発 › クライアント拡張](../plugins/extensions/client.md)

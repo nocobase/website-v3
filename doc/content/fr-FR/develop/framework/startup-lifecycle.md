@@ -120,6 +120,6 @@ Lors de l'implémentation de `ServiceProvider.shutdown()`, en plus de respecter 
 - Assemblage des plugins sur trois runtimes, conflits de routes et surcharges : [Assemblage des plugins](plugin-assembly.md)
 - Fusion de configuration sur cinq couches, chargement en deux phases et rechargement à chaud : [Chargement de la configuration](configuration-loading.md)
 - Isolation multi-application, scopes managés et gestion de processus : [Architecture App Host](app-host.md)
-- Responsabilités des paquets centraux et inventaire des plugins du modèle par défaut : [Paquets centraux et plugins](../reference/packages-and-plugins.md)
-- Tokens de services intégrés au framework : [Tokens de services](../reference/service-tokens.md)
+- Responsabilités des paquets centraux et inventaire des plugins du modèle par défaut : [Packages cœur et plugins](../reference/packages-and-plugins.md)
+- Tokens de services intégrés au framework : [Service tokens](../reference/service-tokens.md)
 - Options de configuration serveur par défaut et variables d'environnement : [Référence de configuration](../reference/configuration.md)

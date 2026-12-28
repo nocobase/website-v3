@@ -385,3 +385,10 @@ NOCOBASE_TEST_DB_DIALECT=postgres pnpm test tests/database/migrations.test.ts
 ```
 
 テストフィクスチャや分離モードの詳細は [テスト](../testing.md) を参照してください。
+
+## 関連ドキュメント
+
+- 論理テーブル、フィールド型、インデックス、リレーションの定義：[コレクションとフィールド](collections.md)
+- 必須の初期データと任意のサンプルデータをべき等に投入する：[初期データとサンプルデータ](seeds.md)
+- トランザクション境界、一意制約、並行ロックの使い分け：[トランザクション](transactions.md)
+- 隔離データベーステスト環境と複数方言でのテスト構成：[テスト](../testing.md)

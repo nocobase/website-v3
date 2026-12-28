@@ -159,3 +159,10 @@ yes n | pnpm exec shadcn add @nocobase/auth-forms
 7. **`sidebar.tsx`** (xuất `SidebarExpandedScope` cần thiết cho chế độ hộp thoại Cài đặt cá nhân)
 
 Khi nâng cấp các component nền tảng từ thượng nguồn, hãy kiểm tra thay đổi bằng `pnpm exec shadcn diff <name>`, hợp nhất thủ công rồi xác minh lại bằng `pnpm lint` và `pnpm test`.
+
+## Tài liệu liên quan
+
+- Biến chủ đề ngữ nghĩa, chế độ sáng/tối và cấu hình mật độ hiển thị: [Chủ đề và kiểu dáng](themes-and-styles.md)
+- Đăng ký route, bố cục, hộp thoại, ngăn kéo và mục menu: [Trang và menu](pages-and-menus.md)
+- Đa ngôn ngữ hóa nhãn component, thông báo toast và trạng thái trống: [Đa ngôn ngữ](i18n.md)
+- Tổng quan khối giao diện nghiệp vụ và cách sử dụng thư viện UI: [Sổ tay › Thư viện component giao diện](../../../manual/foundation/ui-components.md)

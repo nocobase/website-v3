@@ -228,3 +228,10 @@ Nên bao phủ bốn kiểm tra sau trong bài kiểm thử tích hợp và ki�
 2. **Trạng thái danh sách**: xác nhận các mã `401`, `403`, `500`, danh sách trống và bộ lọc không có kết quả ánh xạ đúng sang giá trị `resolveListState` kỳ vọng, đồng thời xóa sạch dữ liệu cũ khi gặp `401/403`.
 3. **Gửi lũy đẳng và khôi phục**: mô phỏng `503 REQUEST_TIMEOUT` hoặc phản hồi bị ngắt để chắc chắn bản nháp và trạng thái `pending` được giữ lại, lần thử lại tái sử dụng chính xác `Idempotency-Key`, và thành công thì dọn sạch `sessionStorage`.
 4. **Tương thích HTTP thuần**: xác minh `createUuid()` cùng nhánh dự phòng của `copyText()` hoạt động bên ngoài ngữ cảnh bảo mật và báo kết quả qua `toaster.show(...)`.
+
+## Tài liệu liên quan
+
+- Định nghĩa route server, kiểm tra Zod và `executeIdempotentMutation`: [Định tuyến](../server/routes.md)
+- Định dạng phản hồi, mã lỗi, phân trang và tiêu đề `Idempotency-Key`: [Đặc tả HTTP API](../../reference/http-api.md)
+- Tự động làm mới bộ nhớ đệm TanStack Query từ sự kiện chủ đề WebSocket: [Đăng ký thời gian thực](realtime.md)
+- Trạng thái phiên phía client và kiểm tra quyền quanh các lời gọi API: [Xác thực và phân quyền](auth.md)

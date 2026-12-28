@@ -204,4 +204,9 @@ packages/
 - **Git に含めない:** `dist/`、`node_modules/`、`storage/`（永続的な実行時データであり、自動生成でも安易に削除不可）、`database/<connection>/collections/`、`.agents/skills/`、`.claude/skills/`、`config.yml`。
 - **Git に含める:** `config.example.yml`（実際の機密値を含まないこと）、`pnpm-lock.yaml`、`pnpm-workspace.yaml`、`.agents/rules/`、`AGENTS.md`、`ai/skills/`、`client/overrides/`、`server/overrides/`、外部 DB 用の `database/<connection>/metadata/`。
 
-[設定リファレンス](configuration.md)、[CLI リファレンス](cli.md)、[コアパッケージとプラグイン一覧](packages-and-plugins.md) も参照してください。
+## 関連ドキュメント
+
+- アプリソース構成、パスエイリアス、日常の開発コマンド：[プロジェクト構成](../app/start/project-structure.md)
+- 組み込み設定セクション、環境変数、エラーコード一覧：[設定リファレンス](configuration.md)
+- `pnpm nocobase` コマンド一覧と JSON 出力仕様：[CLI リファレンス](cli.md)
+- コアパッケージと公式プリインストールプラグイン一覧：[コアパッケージとプラグイン一覧](packages-and-plugins.md)

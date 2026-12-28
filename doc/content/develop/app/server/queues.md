@@ -221,7 +221,7 @@ queue:
 
 ## Related documentation
 
-- [Background jobs](jobs.md): Ordinary one-off background jobs, recurring schedule executors, and worker threads
-- [Message broker](message-broker.md): Cross-module asynchronous events backed by transactional Outbox and idempotent Inbox
-- [Service tokens](../../reference/service-tokens.md): Quick reference for core and plugin service token import paths
-- [Testing](../testing.md): Isolated test environments, single-node queue tests, and multi-instance Redis integration tests
+- Standard one-off background jobs, schedule executor, and worker threads: [Background jobs](jobs.md)
+- Transactional outbox and idempotent inbox for durable domain events: [Message broker](message-broker.md)
+- Shared Redis setup and multi-instance readiness checks: [Manual › Cluster deployment overview](../../../manual/operations/cluster/overview.md)
+- Isolated queue tests and Redis multi-instance integration testing: [Testing](../testing.md)

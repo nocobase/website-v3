@@ -120,3 +120,10 @@ pnpm build
 ```
 
 For subsequent releases, increment `version` and publish a new version instead of overwriting an already published one. Consuming Apps upgrade with `pnpm nocobase plugin update`, then rebuild and redeploy (see [CLI reference](../../reference/cli.md)).
+
+## Related documentation
+
+- Run plugin tests and pre-delivery verification checklists: [Testing](testing.md)
+- Package metadata, `publishConfig.exports`, and `files` whitelist rules: [Plugin structure](../start/plugin-structure.md)
+- Ship AI Skills inside published plugin packages: [Plugin Skills](plugin-skills.md)
+- Consumer commands (`plugin register`, `plugin update`, `plugin inspect`): [CLI reference](../../reference/cli.md)

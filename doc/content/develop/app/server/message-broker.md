@@ -243,9 +243,7 @@ Four key boundaries for RabbitMQ production deployments:
 
 ## Related documentation
 
-- [Concurrency locks](concurrency.md): Configuring shared locks for multi-instance outbox relays
-- [Queues](queues.md): Queues with delayed delivery, priorities, rate limiting, and `jobIdProducer` deduplication
-- [Background jobs](jobs.md): Ordinary one-off background jobs and recurring schedules
-- [Realtime](realtime.md): Lightweight realtime push notifications for active browsers
-- [Service tokens](../../reference/service-tokens.md): Quick reference for core and plugin service token import paths
-- [Testing](../testing.md): Isolated database test environments and application integration test organization
+- Shared concurrency lock configuration for multi-instance outbox relay: [Concurrency locks](concurrency.md)
+- Hand off slow consumer workloads to delayed, prioritized, or rate-limited queues: [Queues](queues.md), [Background jobs](jobs.md)
+- Lightweight WebSocket notifications for connected browser clients: [Realtime](realtime.md)
+- Database transactions used to atomically stage outbox messages: [Transactions](../database/transactions.md)

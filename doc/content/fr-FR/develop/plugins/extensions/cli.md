@@ -184,4 +184,4 @@ pnpm build && node dist/cli/index.js notice preview --text "Hello" --json
 
 - Commandes `app` propres à une application : [Écrire des commandes d'application](../../app/cli/app-commands.md)
 - Référence de la CLI intégrée et de l'enveloppe JSON : [Référence CLI](../../reference/cli.md)
-- Structure et tests : [Structure d'un plugin](../start/plugin-structure.md), [Tests de plugin](../delivery/testing.md)
+- Structure et tests : [Structure d'un plugin](../start/plugin-structure.md), [Tests](../delivery/testing.md)

@@ -226,3 +226,10 @@ const scopedOrders = db.repository('orders').withPolicy({
 
 - **`connection.withPolicies(policies, principal)`**：トランザクション内へ各テーブルのバインド済みポリシーを自動継承しつつ、下層接続の機能も維持します。
 - **`connection.restrict(policies, principal)`**：ポリシーマップに列挙された Collection へのアクセスのみを許可する制限付きデータベースハンドルを返します。隔離モジュールや非信頼モジュールへ渡す用途に適しています。
+
+## 関連ドキュメント
+
+- 論理テーブル、フィールド型、アソシエーション定義：[コレクションとフィールド](collections.md)
+- カスタム結合、CTE、集計クエリを書く：[Query による低レベルクエリ](query.md)
+- トランザクション境界、楽観ロック、データ変更イベント：[トランザクション](transactions.md)、[データ変更イベント](events.md)
+- 認可ガードから行スコープとフィールド許可リストポリシーを生成する：[認可](../server/authorization.md)

@@ -463,3 +463,10 @@ pnpm check                          # Vollständiges Pre-Commit-Qualitäts-Gate
 ```
 
 Alle Test-Hilfsfunktionen und das lokale Debugging im Entwicklungsserver finden Sie unter [Testen](../testing.md). Um die einzelnen Schichten im Detail zu vertiefen, fahren Sie mit [Services und Container](../server/services-and-container.md), [HTTP-Routen](../server/routes.md) und [App-CLI](../cli/app-cli.md) fort.
+
+## Nächste Schritte
+
+- Tabellen, Feldtypen, Relationen und versionierte Migrationen vertiefen: [Collections und Felder](../database/collections.md), [Datenbankmigrationen](../database/migrations.md)
+- Domänen-Services, HTTP-Routen und Autorisierungs-Guards strukturieren: [Services und Container](../server/services-and-container.md), [Routen](../server/routes.md), [Autorisierung](../server/authorization.md)
+- Frontend-Seiten, Menüs und typisierte API-Anfragen entwickeln: [Seiten und Menüs](../client/pages-and-menus.md), [API-Anfragen](../client/api-requests.md)
+- Isolierte Vitest-Integrationstests und Playwright-E2E-Tests aufsetzen: [Testen](../testing.md)

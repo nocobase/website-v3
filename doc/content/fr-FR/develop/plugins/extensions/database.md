@@ -130,6 +130,6 @@ describeMigration('202611040020_notice_data_create_categories', {
 
 ## Documentation associée
 
-- Guides principaux de base de données : [Collections et champs](../../app/database/collections.md), [Migrations de base de données](../../app/database/migrations.md), [Données initiales et données d'exemple](../../app/database/seeds.md), [Repositories](../../app/database/repositories.md)
+- Guides principaux de base de données : [Collections et champs](../../app/database/collections.md), [Migrations de base de données](../../app/database/migrations.md), [Données initiales et données d'exemple](../../app/database/seeds.md), [Lire et écrire avec Repository](../../app/database/repositories.md)
 - Point d'entrée de plugin serveur et autorisation des routes : [Extensions serveur](server.md)
-- Structure, tests et publication : [Structure d'un plugin](../start/plugin-structure.md), [Tests de plugin](../delivery/testing.md), [Build et publication](../delivery/build-and-publish.md)
+- Structure, tests et publication : [Structure d'un plugin](../start/plugin-structure.md), [Tests](../delivery/testing.md), [Build et publication](../delivery/build-and-publish.md)

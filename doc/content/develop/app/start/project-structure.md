@@ -83,4 +83,10 @@ When you are ready to start building, follow [Anatomy of your first feature](fir
 | `pnpm fix` | Automatically fix lint issues and format code |
 | `pnpm test` / `pnpm test:e2e` | Run Vitest unit and integration tests, or Playwright end-to-end tests |
 | `pnpm build` / `pnpm start` | Build the relocatable production `dist/` output and start the service (see [Build](../build.md) and [Deployment](../deployment.md)) |
-| `pnpm nocobase <command>` | Run application CLI commands such as database migrations, configuration management, plugin management, and locale checks (run `pnpm nocobase --help` to view all commands; see [Application CLI](../cli/app-cli.md)) |
+| `pnpm nocobase <command>` | Run application CLI commands such as database migrations, configuration management, plugin management, and locale checks (run `pnpm nocobase --help` to view all commands; see [CLI reference](../../reference/cli.md)) |
+
+## Next steps
+
+- Trace a complete feature across migrations, routes, permissions, and React pages: [Anatomy of your first feature](first-feature.md)
+- Start building data models and backend services: [Collections and fields](../database/collections.md), [Services and container](../server/services-and-container.md)
+- Check directory conventions, generated paths, and Git ignore rules: [Project conventions](../../reference/project-conventions.md)

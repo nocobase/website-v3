@@ -198,10 +198,7 @@ Cần lưu ý ba ràng buộc khi dùng `transport` tùy chỉnh:
 
 ## Tài liệu liên quan
 
-- [Nhật ký kiểm toán](audit-logs.md): dấu vết tuân thủ cho thao tác ghi nghiệp vụ, che ẩn và cắt gọn dữ liệu, cùng kiểm toán cơ sở dữ liệu bản Enterprise
-- [Cấu hình](configuration.md): thứ tự ưu tiên tệp cấu hình, ánh xạ biến môi trường và tải lại trực tuyến
-- [Tham chiếu cấu hình](../../reference/configuration.md): mục lục `logging` và toàn bộ các mục cấu hình
-- [Routes](routes.md): `getRequestId`, `ApiError` và các mẫu endpoint nghiệp vụ tùy chỉnh
-- [Dịch vụ và container](services-and-container.md): tiêm `Logger` vào dịch vụ và vòng đời `ServiceProvider`
-- [Service tokens](../../reference/service-tokens.md): `loggingToken` và đường dẫn import các service token cốt lõi
-- [Kiểm thử](../testing.md): môi trường kiểm thử cô lập và mẫu kiểm thử đơn vị phía server
+- Lưu vết kiểm toán thao tác nghiệp vụ, che dữ liệu nhạy cảm và lưu trữ kiểm toán Enterprise: [Nhật ký kiểm toán](audit-logs.md)
+- Thứ tự ưu tiên cấu hình, ánh xạ biến `APP_LOG_LEVEL` và tải nóng trực tuyến: [Cấu hình](configuration.md), [Tham chiếu cấu hình](../../reference/configuration.md)
+- Truy vết yêu cầu (`getRequestId`), `ApiError` và định tuyến HTTP tùy chỉnh: [Định tuyến](routes.md)
+- Tiêm `Logger` vào dịch vụ nghiệp vụ qua các giai đoạn của `ServiceProvider`: [Dịch vụ và container](services-and-container.md)

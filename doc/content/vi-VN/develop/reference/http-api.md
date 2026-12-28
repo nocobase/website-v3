@@ -253,9 +253,7 @@ Xem [Routes](../app/server/routes.md), [Đọc và ghi với Repository](../app/
 
 ## Tài liệu liên quan
 
-- [Routes](../app/server/routes.md): hướng dẫn trọn vẹn về route server tùy chỉnh, middleware và endpoint Repository.
-- [Yêu cầu API](../app/client/api-requests.md): gọi API từ client với `useApiClient()`, TanStack Query và `useSubmission()`.
-- [Dependency injection container](../framework/dependency-injection.md): `ServiceContainer`, hook vòng đời `ServiceProvider` và DI phía client/server.
-- [Service tokens](service-tokens.md): mục lục tra cứu các service token công khai của framework và plugin tích hợp sẵn.
-- [Đọc và ghi với Repository](../app/database/repositories.md): `databaseManagerToken`, truy vấn, ghi dữ liệu, giao dịch và chính sách phân quyền của Repository.
-- [Tham chiếu CLI](cli.md): các lệnh `pnpm nocobase`, bao gồm `openapi check` và `openapi export`.
+- Quy trình đầy đủ phía server cho route tùy chỉnh, middleware và endpoint Repository: [Định tuyến](../app/server/routes.md)
+- Gọi API từ React với `useApiClient()`, TanStack Query và gửi biểu mẫu chống trùng lặp: [Yêu cầu API](../app/client/api-requests.md)
+- Truy vấn, ghi dữ liệu, giao dịch và chính sách quyền đằng sau endpoint Repository: [Đọc và ghi dữ liệu với Repository](../app/database/repositories.md)
+- Danh sách lệnh gồm `openapi check` và `openapi export`: [Tham chiếu CLI](cli.md)

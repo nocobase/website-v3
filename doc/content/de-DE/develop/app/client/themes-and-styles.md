@@ -141,3 +141,10 @@ Führen Sie nach Änderungen an Themes oder Branding drei Prüfungen durch:
 1. Führen Sie `pnpm test` aus, um `tests/client/theme-tokens.test.ts` zu verifizieren.
 2. Führen Sie `pnpm lint` aus, um sicherzustellen, dass Geschäftsseiten keine fest kodierten Farben oder willkürlichen Abstandswerte enthalten.
 3. Prüfen Sie den Hell- und Dunkelmodus über `compact`, `default` und eigene Presets hinweg an Tabellen, Schaltern, Dialogen, Status-Badges und Anmelde-Branding-Panels.
+
+## Weiterführende Dokumentation
+
+- Komponentenkonventionen, geschützte Basis-Komponenten und UI Library: [Frontend-Komponenten](components.md)
+- Laufzeitkonfiguration `client.app.*` für Branding und Standard-Theme lesen: [Konfiguration](configuration.md)
+- Seitenleisten-Varianten, Seitenlayouts und Navigationsstruktur konfigurieren: [Seiten und Menüs](pages-and-menus.md)
+- Admin-Handbuch für Logos, Wasserzeichen, Standard-Themes und Seitenleisten: [Handbuch › Erscheinungsbild](../../../manual/foundation/appearance.md)

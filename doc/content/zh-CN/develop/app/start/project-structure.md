@@ -83,4 +83,10 @@ my-app/
 | `pnpm fix` | 自动修复 Lint 问题并格式化代码 |
 | `pnpm test` / `pnpm test:e2e` | 运行 Vitest 单元与集成测试，或 Playwright 端到端测试 |
 | `pnpm build` / `pnpm start` | 构建可重定位生产产物 `dist/` 并启动服务（详见 [构建与产物验证](../build.md)、[部署与运维](../deployment.md)） |
-| `pnpm nocobase <命令>` | 执行数据库迁移、配置管理、插件管理、多语言检查等应用 CLI 命令（运行 `pnpm nocobase --help` 查看全部，见 [CLI 参考](../cli/app-cli.md)） |
+| `pnpm nocobase <命令>` | 执行数据库迁移、配置管理、插件管理、多语言检查等应用 CLI 命令（运行 `pnpm nocobase --help` 查看全部，见 [CLI 命令参考](../../reference/cli.md)） |
+
+## 下一步
+
+- 沿着一个完整业务功能串起迁移、接口、权限与前端页面：[解剖第一个业务功能](first-feature.md)
+- 从数据建模与服务端依赖注入开始编写业务代码：[数据表与字段](../database/collections.md)、[服务与容器](../server/services-and-container.md)
+- 查阅目录命名约定、生成产物与 Git 提交边界：[工程约定](../../reference/project-conventions.md)

@@ -140,5 +140,5 @@ Các đảm bảo kiến trúc cốt lõi của nó bao phủ bốn khía cạnh
 - Hợp nhất cấu hình năm tầng, `config.preview()` và cập nhật trực tuyến: [Tải cấu hình](configuration-loading.md)
 - Hợp đồng production đơn node, biến môi trường và triển khai cụm: [Triển khai](../app/deployment.md)
 - Các gói lõi và danh mục plugin thương mại: [Các gói lõi và plugin](../reference/packages-and-plugins.md)
-- Hướng dẫn nền tảng đa ứng dụng Enterprise: [Multi-app](../../manual/platform/multi-app.md)
-- Cô lập đa khách thuê và vận hành node từ xa bản Enterprise: [Tổng quan đa khách thuê](../../manual/platform/multi-tenant/overview.md)
+- Hướng dẫn nền tảng đa ứng dụng Enterprise: [Sổ tay › Multi-app](../../manual/platform/multi-app.md)
+- Cô lập đa khách thuê và vận hành node từ xa bản Enterprise: [Sổ tay › Đa khách thuê](../../manual/platform/multi-tenant/overview.md)

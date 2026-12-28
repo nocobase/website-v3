@@ -140,3 +140,10 @@ pnpm build
 | Öffentliche Exporte oder externe Veröffentlichung | Export-Maps, Abhängigkeitskategorien und Tarball-Inhalt mit `pnpm pack` prüfen sowie Installation in einer separaten Anwendung validieren |
 
 > `pnpm nocobase plugin inspect` liest ausschließlich statische Registrierungsmetadaten aus und ersetzt weder Tests noch Laufzeitprüfungen. Lesen Sie als Nächstes [Build und Veröffentlichung](build-and-publish.md).
+
+## Weiterführende Dokumentation
+
+- Tarball-Exporte prüfen und Pakete in eine private Registry veröffentlichen: [Build und Veröffentlichung](build-and-publish.md)
+- Paketaufbau, gepaarte Exporte und Regeln für Abhängigkeiten: [Plugin-Struktur](../start/plugin-structure.md)
+- `nocobase.ejectable`-Manifeste und Kompatibilität ejecteter Routen prüfen: [Quellcode-Anpassung](source-customization.md)
+- Anwendungsseitige Vitest- und Playwright-Testinfrastruktur: [Testen](../../app/testing.md)

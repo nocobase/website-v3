@@ -197,3 +197,10 @@ Ikuti dua aturan saat menyunting berkas hasil eject agar upgrade di masa depan t
 ```bash
 pnpm nocobase plugin eject --check
 ```
+
+## Dokumentasi terkait
+
+- Sakelar akses portal, kebijakan rekaman, dan pemblokiran saat portal nonaktif: [Izin dan batasan](permissions-and-isolation.md)
+- Migrasi basis data dalam siklus hidup, pemulihan galat, dan retensi data: [Ekstensi basis data](extensions/database.md)
+- Kontrak umum `nocobase plugin eject` dan pemeriksaan kompatibilitas upgrade: [Kustomisasi kode sumber](../plugins/delivery/source-customization.md)
+- Daftar periksa verifikasi end-to-end siklus hidup portal: [Pengujian](delivery/testing.md)

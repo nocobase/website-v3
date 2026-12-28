@@ -184,4 +184,4 @@ pnpm build && node dist/cli/index.js notice preview --text "Hello" --json
 
 - アプリ固有 `app` コマンド：[アプリコマンドの作成](../../app/cli/app-commands.md)
 - 組み込み CLI と JSON エンベロープ：[CLI リファレンス](../../reference/cli.md)
-- 全体構成とテスト：[プラグイン構成](../start/plugin-structure.md)、[プラグインテスト](../delivery/testing.md)
+- 全体構成とテスト：[プラグイン構成](../start/plugin-structure.md)、[テスト](../delivery/testing.md)

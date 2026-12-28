@@ -159,6 +159,7 @@ App ローカルプラグインではワークスペース内パッケージに 
 
 ## 次のステップ
 
-- 各ランタイムの拡張実装へ進む：[データベース拡張](../extensions/database.md)、[サーバー拡張](../extensions/server.md)、[クライアント拡張](../extensions/client.md)、[設定拡張](../extensions/configuration.md)、[多言語拡張](../extensions/i18n.md)、[CLI 拡張](../extensions/cli.md)
-- ソース公開・Skill 整備・テスト・公開：[ソースコードカスタマイズ](../delivery/source-customization.md)、[プラグイン Skill](../delivery/plugin-skills.md)、[テスト](../delivery/testing.md)、[ビルドと公開](../delivery/build-and-publish.md)
-- `@nocobase/create-plugin` の全 CLI オプション：[CLI リファレンス](../../reference/cli.md)
+- プラグインのサーバー、クライアント、データベース拡張を実装する：[サーバー拡張](../extensions/server.md)、[クライアント拡張](../extensions/client.md)、[データベース拡張](../extensions/database.md)
+- ゼロテンプレート設定、12 言語対応、CLI コマンド拡張を追加する：[設定拡張](../extensions/configuration.md)、[多言語拡張](../extensions/i18n.md)、[CLI 拡張](../extensions/cli.md)
+- ソースコードカスタマイズ対応、プラグイン Skills 作成、テスト、公開を進める：[ソースコードカスタマイズ](../delivery/source-customization.md)、[プラグイン Skills](../delivery/plugin-skills.md)、[テスト](../delivery/testing.md)、[ビルドと公開](../delivery/build-and-publish.md)
+- プラグイン作成や管理コマンドの全オプション一覧：[CLI リファレンス](../../reference/cli.md)

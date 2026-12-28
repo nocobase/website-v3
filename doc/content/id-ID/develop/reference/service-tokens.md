@@ -243,3 +243,9 @@ Token publik berikut diekspor oleh plugin komersial di bawah lisensi Professiona
 Banyak plugin resmi juga mengekspos subpath `/server/route-kit` (atau `/server/route-kit/*`, `/server/picker-kit`) yang mengekspor token internal berlingkup rute (misalnya `authenticatorAdministrationToken` pada `authentication`, `notificationRuntimeToken` pada `notification`, `schedulerAdministrationToken` pada `scheduler`, `mailAssemblyInfoToken` pada `mail`, `demoWriteGuardToken` pada `demo-mode`, `daemonCredentialsToken` pada `deployment`, serta `directSuperiorsToken` dan `changeLogExportsToken` pada `department-pro`).
 
 Subpath ini dicadangkan bagi rute yang di-eject ke dalam aplikasi melalui `pnpm nocobase plugin eject` agar file rute hasil kustomisasi tetap berbagi guard dan layanan internal milik plugin. Kode aplikasi dan plugin umum sebaiknya bergantung pada `/server`, `/server/tokens`, atau `/client`. Lihat [Kustomisasi sumber](../plugins/delivery/source-customization.md) untuk batasan eject dan aturan kompatibilitas.
+
+## Dokumentasi terkait
+
+- Mesin status kontainer, aturan identitas token, dan pendaftaran test double: [Container dependency injection](../framework/dependency-injection.md)
+- Daftarkan dan resolusi layanan aplikasi pada server dan klien: [Server › Layanan dan container](../app/server/services-and-container.md), [Klien › Layanan dan kontainer](../app/client/services-and-container.md)
+- Aturan penggunaan ulang token `route-kit` pada rute plugin yang di-eject: [Kustomisasi kode sumber](../plugins/delivery/source-customization.md)

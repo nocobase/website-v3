@@ -240,9 +240,7 @@ Der Generator richtet gepaarte Einträge in `imports` und `publishConfig.imports
 
 ## Nächste Schritte
 
-- Prüfen Sie Portal-API-Konventionen, Server-Services und portalübergreifende Abhängigkeiten: [Server-Erweiterungen](../extensions/server.md)
-- Passen Sie Portalseiten, Navigationsmenüs, `PortalLayout` und `usePortalApi()` an: [Client-Erweiterungen](../extensions/client.md)
-- Ergänzen Sie Portal-Collections, Migrationen für benannte Verbindungen und Installations-Seeds: [Datenbankerweiterungen](../extensions/database.md)
-- Nutzen Sie CLI-Befehle, App-Konfigurationsabschnitte und Portal-i18n-Scoping: [CLI-Erweiterungen](../extensions/cli.md), [Konfigurationserweiterungen](../extensions/configuration.md), [Internationalisierungserweiterungen](../extensions/i18n.md)
-- Vertiefen Sie Portal-Berechtigungsoberflächen, Datensatzrichtlinien und Host-Lebenszyklussteuerung: [Berechtigungen und Grenzen](../permissions-and-isolation.md), [Lebenszyklus und Host](../lifecycle-and-host.md)
-- Schreiben Sie Portal-Tests und prüfen Sie Anwendungs-Builds: [Testen](../delivery/testing.md), [Build und Veröffentlichung](../delivery/build-and-publish.md)
+- Portal-APIs, Domänen-Services, Layouts und Navigationsmenüs umsetzen: [Server-Erweiterungen](../extensions/server.md), [Client-Erweiterungen](../extensions/client.md)
+- Datenbankmigrationen, Konfigurationsabschnitte, i18n und CLI-Befehle ergänzen: [Datenbankerweiterungen](../extensions/database.md), [Konfigurationserweiterungen](../extensions/configuration.md), [Internationalisierungserweiterungen](../extensions/i18n.md), [CLI-Erweiterungen](../extensions/cli.md)
+- Portal-Berechtigungsgrenzen, Isolation und Host-Lebenszyklus verstehen: [Berechtigungen und Grenzen](../permissions-and-isolation.md), [Lebenszyklus und Host](../lifecycle-and-host.md)
+- Portal-Lebenszyklen testen und Pakete für die Auslieferung bauen: [Testen](../delivery/testing.md), [Build und Veröffentlichung](../delivery/build-and-publish.md)

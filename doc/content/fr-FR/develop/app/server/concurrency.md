@@ -192,9 +192,7 @@ Quatre contraintes majeures s'appliquent aux verrous distribués Redis en produc
 
 ## Documentation associée
 
-- [Transactions](../database/transactions.md) : périmètres transactionnels en base de données, contraintes d'unicité et verrouillage optimiste
-- [Courtier de messages](message-broker.md) : coordination multi-instances du relais outbox à l'aide de verrous de concurrence
-- [Cache](cache.md) : regroupement des chargements concurrents intra-processus et cache Redis partagé Enterprise
-- [Configuration](configuration.md) : fichiers de configuration, masquage des secrets et correspondances de variables d'environnement
-- [Service tokens](../../reference/service-tokens.md) : référence rapide des chemins d'importation des ServiceTokens du cœur et des plugins
-- [Présentation du déploiement en cluster](../../../manual/operations/cluster/overview.md) : vérifications de préparation au cluster Enterprise et infrastructure partagée
+- Frontières de transactions, contraintes d’unicité et verrouillage optimiste : [Transactions](../database/transactions.md)
+- Relais outbox multi-instances coordonné par verrous partagés : [Courtier de messages](message-broker.md)
+- Mutualisation des chargements en cache et cache Redis partagé Enterprise : [Cache](cache.md)
+- Vérifications de préparation au cluster et infrastructure Redis partagée : [Manuel › Vue d'ensemble du déploiement en cluster](../../../manual/operations/cluster/overview.md)

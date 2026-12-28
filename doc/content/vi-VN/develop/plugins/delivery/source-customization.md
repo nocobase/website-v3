@@ -242,5 +242,5 @@ describe('ejectable units', () => {
 
 ## Tài liệu liên quan
 
-- Quy tắc eject và ghi đè phía ứng dụng: [Routes](../../app/server/routes.md), [Trang và menu](../../app/client/pages-and-menus.md), [Tài liệu tham khảo CLI](../../reference/cli.md)
+- Quy tắc eject và ghi đè phía ứng dụng: [Định tuyến](../../app/server/routes.md), [Trang và menu](../../app/client/pages-and-menus.md), [Tham chiếu CLI](../../reference/cli.md)
 - Kiểm thử và phát hành plugin: [Kiểm thử](testing.md), [Build và phát hành](build-and-publish.md)

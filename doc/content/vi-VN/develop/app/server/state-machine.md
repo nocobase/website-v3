@@ -433,9 +433,7 @@ describe('order payment lifecycle', () => {
 
 ## Tài liệu liên quan
 
-- [Tác vụ nền](jobs.md): cách sử dụng `jobExecutorServiceToken`, `JobExecutor` và `ScheduleExecutor`
-- [Thời gian thực](realtime.md): nối `runtime.onChange()` sang các kênh đăng ký cập nhật trực tiếp trên frontend
-- [Routes](routes.md): phản hồi lỗi `ApiError` chuẩn và quy ước endpoint ghi lũy đẳng
-- [Giao dịch](../database/transactions.md) và [Sự kiện thay đổi dữ liệu](../database/events.md): ranh giới giao dịch cơ sở dữ liệu và lưu ý với listener theo dõi biến đổi Repository
-- [Vòng đời bản ghi](../../../manual/foundation/lifecycles.md) và [Tổng quan](../../../manual/foundation/approvals/overview.md): xem quy trình trên giao diện quản trị và lựa chọn giữa vòng đời bản ghi với plugin phê duyệt
-- [Kiểm thử](../testing.md): tổ chức môi trường kiểm thử ứng dụng cô lập
+- Thực thi tác vụ phụ bất đồng bộ sau chuyển trạng thái bằng tác vụ nền: [Tác vụ nền](jobs.md)
+- Chuyển tiếp sự kiện `runtime.onChange()` sang đăng ký thời gian thực phía trình duyệt: [Thời gian thực](realtime.md)
+- Ranh giới giao dịch cơ sở dữ liệu và lưu ý khi dùng sự kiện thay đổi dữ liệu: [Giao dịch](../database/transactions.md), [Sự kiện thay đổi dữ liệu](../database/events.md)
+- Tổng quan giao diện quản trị giữa quy trình nghiệp vụ và phê duyệt thủ công: [Sổ tay › Vòng đời bản ghi](../../../manual/foundation/lifecycles.md), [Sổ tay › Phê duyệt](../../../manual/foundation/approvals/overview.md)

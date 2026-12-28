@@ -334,12 +334,7 @@ audit:
 
 ## 関連ドキュメント
 
-- [ログ](logging.md)：構造化実行ログ、HTTP アクセスログ、Pino マスキング設定
-- [ルート](routes.md)：カスタム業務 API、Repository データルート、冪等書き込み
-- [認証](authentication.md)：本人確認、スコープ付き API キー、信頼プロキシによる IP 解決
-- [認可](authorization.md)：ページおよび操作権限、`risk` 分類、API キーと Agent の権限境界
-- [設定](configuration.md)：設定ファイルの階層、`AUDIT_RETENTION_DAYS` 環境変数、`config.locked` ロック
-- [バックグラウンドジョブ](jobs.md)：非同期エクスポートワーカー、日次クリーンアップ定期ジョブ、Enterprise 版 Redis バックエンド
-- [ファイルストレージ](file-storage.md)：監査エクスポート向けの非公開ローカルまたは S3 / OSS ディスク設定
-- [サービストークン一覧](../../reference/service-tokens.md)：`auditServiceToken` などコアおよびプラグインのサービストークン一覧
-- [監査ログ](../../../manual/foundation/audit-logs.md)：管理者がシステム設定で検索、絞り込み、エクスポート、保持期間の調整を行う操作ガイド
+- 構造化ランタイムログ、HTTP アクセスログ、Pino マスキング設定：[ログ](logging.md)
+- カスタムルートでの認証、認可ガード、リスク分類と監査記録の連携：[ルート](routes.md)、[認可](authorization.md)
+- 非同期エクスポートジョブ、保持期間クリーンアップ、専用ストレージディスク：[バックグラウンドジョブ](jobs.md)、[ファイルストレージ](file-storage.md)
+- 管理画面での監査ログ検索、絞り込み、エクスポート、保持期間設定：[マニュアル › 監査ログ](../../../manual/foundation/audit-logs.md)

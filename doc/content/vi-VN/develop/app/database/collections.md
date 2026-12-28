@@ -381,7 +381,7 @@ Khi mã phía máy chủ cần đọc hoặc bảo trì siêu dữ liệu bằng
 
 ## Bước tiếp theo
 
-- [Migration cơ sở dữ liệu](migrations.md): tổ chức thao tác tạo, sửa Collection và backfill dữ liệu thành các tác vụ migration có theo dõi
-- [Đọc và ghi dữ liệu với Repository](repositories.md): thực hiện CRUD nghiệp vụ và lọc phân quyền dựa trên các Collection, enum, trường thời gian và quan hệ đã định nghĩa
-- [Kết nối cơ sở dữ liệu và dialect](connections-and-dialects.md): cấu hình driver cơ sở dữ liệu, tham số kết nối và yêu cầu phiên bản
-- [Kết nối cơ sở dữ liệu ngoài](external-databases.md): cấu hình thêm cơ sở dữ liệu được quản lý hoặc viết ánh xạ đặt tên và siêu dữ liệu cho cơ sở dữ liệu ngoài sẵn có
+- Tổ chức tạo bảng, sửa cấu trúc và bổ sung dữ liệu thành các migration có thể truy vết: [Migration cơ sở dữ liệu](migrations.md)
+- Đọc và ghi dữ liệu nghiệp vụ kèm quan hệ và chính sách phân quyền: [Đọc và ghi dữ liệu với Repository](repositories.md)
+- Cấu hình driver cơ sở dữ liệu, tham số kết nối và tương thích dialect: [Kết nối cơ sở dữ liệu và dialect](connections-and-dialects.md)
+- Kết nối thêm cơ sở dữ liệu được quản lý hoặc ánh xạ cơ sở dữ liệu ngoài hiện có: [Kết nối cơ sở dữ liệu ngoài](external-databases.md)

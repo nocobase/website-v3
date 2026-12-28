@@ -383,11 +383,7 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 
 ## Tài liệu liên quan
 
-- [Lưu trữ tệp](../../../manual/foundation/file-storage.md): kiểm tra ổ đĩa cho quản trị viên, thống kê sử dụng, tách biệt phân quyền và kiểm tra kết nối
-- [Routes](routes.md): API nghiệp vụ tùy chỉnh, gắn route Repository và ghi đè an toàn route của plugin
-- [Xác thực](authentication.md) và [Phân quyền](authorization.md): gắn lớp bảo vệ đăng nhập và chính sách dữ liệu cấp bản ghi cho route tải lên và tải xuống riêng tư
-- [Cấu hình](configuration.md): các tầng cấu hình, `config.yml` và ánh xạ biến môi trường, che ẩn bí mật và kho cấu hình lúc chạy
-- [Database migrations](../database/migrations.md): viết migration và chỉ mục cho bảng tệp nghiệp vụ
-- [Giao dịch](../database/transactions.md): ranh giới giao dịch cơ sở dữ liệu, callback `afterRollback` và ngữ nghĩa savepoint lồng nhau
-- [Triển khai](../deployment.md): yêu cầu lưu trữ tệp dùng chung đa instance và giới hạn kích thước body ở reverse proxy
-- [Service tokens](../../reference/service-tokens.md): tra cứu nhanh đường dẫn import cho các service token cốt lõi và plugin
+- Hướng dẫn quản trị ổ đĩa, theo dõi nơi sử dụng và kiểm tra kết nối trên giao diện: [Sổ tay › Lưu trữ tệp](../../../manual/foundation/file-storage.md)
+- Bảo vệ route tải lên và tải xuống riêng tư bằng xác thực và phân quyền bản ghi: [Định tuyến](routes.md), [Phân quyền](authorization.md)
+- Viết migration bảng tệp nghiệp vụ và dọn dẹp khi rollback giao dịch: [Migration cơ sở dữ liệu](../database/migrations.md), [Giao dịch](../database/transactions.md)
+- Cấu hình `drive.disks.*`, ẩn thông tin mật và yêu cầu lưu trữ dùng chung đa instance: [Cấu hình](configuration.md), [Triển khai](../deployment.md)

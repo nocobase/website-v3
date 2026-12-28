@@ -228,3 +228,9 @@ router.get('/materials', authz.guard(MATERIALS.view), async (c) => {
 2. 开启 `portalAccess` 但未勾选任何页面时，访问 `/portals/<key>` 被整站拒绝。
 3. 仅勾选页面未勾业务操作时，页面可打开但业务接口返回 `403`；仅授业务操作未开页面时，页面打不开，直接调用接口仍受行级数据策略约束。
 4. 停用或卸载门户后，所有访问（包括系统管理员与已签发的 API 密钥）立即被拒绝。
+
+## 相关文档
+
+- 在门户服务端路由与领域服务中落实权限守卫与数据策略：[服务端扩展](extensions/server.md)、[客户端扩展](extensions/client.md)
+- 门户安装/停用/卸载状态机与宿主控制面集成：[生命周期与宿主](lifecycle-and-host.md)
+- 对比多门户、多应用与多租户的隔离边界与适用场景：[何时开发门户](start/when-to-write.md)、[使用手册 › 多门户](../../manual/platform/multi-portal.md)

@@ -230,3 +230,10 @@ Passez `--json` à toute commande prise en charge (ou définissez `NOCOBASE_CONT
 - **Valeurs de `status` :** `success`, `success-noop` (prévisualisation ou rien à modifier), `partial-success` (inspectez `warnings` et les éléments restants) ou `failure` (inspectez `error.code`, `error.suggestions` et `error.details`).
 - **Codes de sortie :** `0` en cas de succès, `1` en cas d'erreur d'exécution, `2` en cas d'utilisation invalide (comme `INVALID_USAGE`, `FORCE_REQUIRED` ou `CONFIG_SHADOWED`).
 - **Diagnostics :** définissez `NOCOBASE_CLI_DEBUG=1` pour afficher les détails masqués d'erreurs sous-jacentes sur stderr lors d'un diagnostic d'échec. Inspectez `pnpm nocobase commands --json` pour vérifier quelles commandes prennent en charge `--json`, `--dry-run` et `--force` (les commandes relais `dev`, `build` et `start` n'émettent pas l'enveloppe JSON).
+
+## Documentation associée
+
+- Écrire des commandes applicatives personnalisées sous `cli/commands/` : [Écrire des commandes d'application](../app/cli/app-commands.md)
+- Exposer vos API métier sous forme de CLI applicative dédiée : [CLI applicative](../app/cli/app-cli.md)
+- Fournir des commandes CLI, hooks de build et hooks dev depuis un plugin : [Développer des plugins › Extensions CLI](../plugins/extensions/cli.md)
+- Sections de configuration intégrées, variables d’environnement et codes `CONFIG_*` : [Référence de configuration](configuration.md)

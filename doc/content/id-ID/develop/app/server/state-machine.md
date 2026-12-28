@@ -433,9 +433,7 @@ describe('order payment lifecycle', () => {
 
 ## Dokumentasi terkait
 
-- [Tugas latar belakang](jobs.md): penggunaan `jobExecutorServiceToken`, `JobExecutor`, dan `ScheduleExecutor`
-- [Realtime](realtime.md): menjembatani `runtime.onChange()` ke langganan frontend langsung
-- [Rute](routes.md): respons galat `ApiError` standar dan konvensi endpoint tulis idempoten
-- [Transaksi](../database/transactions.md) dan [Event perubahan data](../database/events.md): batasan transaksi basis data dan peringatan listener mutasi repository
-- [Siklus hidup rekaman](../../../manual/foundation/lifecycles.md) dan [Ringkasan](../../../manual/foundation/approvals/overview.md): melihat alur kerja di UI admin serta memilih antara siklus hidup dan plugin persetujuan
-- [Pengujian](../testing.md): menyusun lingkungan pengujian aplikasi terisolasi
+- Jalankan efek samping asinkron dari transisi status dengan tugas latar belakang: [Tugas latar belakang](jobs.md)
+- Jembatani perubahan `runtime.onChange()` ke langganan realtime di browser: [Realtime](realtime.md)
+- Batas transaksi basis data dan catatan peristiwa perubahan data: [Transaksi](../database/transactions.md), [Event perubahan data](../database/events.md)
+- Ringkasan antarmuka admin untuk alur bisnis dibanding persetujuan: [Panduan › Siklus hidup rekaman](../../../manual/foundation/lifecycles.md), [Panduan › Persetujuan](../../../manual/foundation/approvals/overview.md)

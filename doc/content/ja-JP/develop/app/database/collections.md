@@ -381,7 +381,7 @@ pnpm nocobase collections doctor --connection main
 
 ## 次のステップ
 
-- [データベースマイグレーション](migrations.md)：Collection のテーブル作成、変更、データ補完を追跡可能なマイグレーションタスクとして整理する
-- [Repository によるデータ読み書き](repositories.md)：定義済み Collection、列挙型、日時型、リレーションを使って業務 CRUD と権限フィルタリングを実行する
-- [データベース接続と方言](connections-and-dialects.md)：各データベースドライバー、接続パラメータ、バージョン要件を設定する
-- [外部データベースの接続](external-databases.md)：追加の管理対象データベースを設定する、または既存の外部データベース向けに命名マッピングとメタデータを作成する
+- Collection の作成、変更、データ補完を追跡可能なマイグレーションにまとめる：[データベースマイグレーション](migrations.md)
+- 定義済み Collection、リレーション、権限ポリシーを用いて業務データを読み書きする：[Repository によるデータ読み書き](repositories.md)
+- データベースドライバー、接続パラメータ、方言ごとの対応要件を設定する：[データベース接続と方言](connections-and-dialects.md)
+- 追加の管理対象 DB を接続し、既存外部 DB のマッピングとメタデータを定義する：[外部データベースの接続](external-databases.md)

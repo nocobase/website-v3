@@ -250,5 +250,5 @@ database:
 
 - Mehrere Datenbankverbindungen und Lesen bestehender externer Datenbanken: [Externe Datenbanken anbinden](external-databases.md)
 - Modellierung, Migrationen und Anfangsdaten: [Collections und Felder](collections.md), [Datenbankmigrationen](migrations.md), [Seeds und Beispieldaten](seeds.md)
-- Vollständige Konfigurationsrangfolge, Umgebungsvariablen und Schlüsselrotation: [Handbuch > Anwendungskonfiguration](../../../manual/operations/configuration.md), [Konfigurationsreferenz](../../reference/configuration.md)
-- Plattformübergreifende Builds und Produktiv-Deployment: [Build](../build.md), [Handbuch > Überblick über das Produktions-Deployment](../../../manual/operations/deployment/overview.md)
+- Vollständige Konfigurationsrangfolge, Umgebungsvariablen und Schlüsselrotation: [Handbuch › Anwendungskonfiguration](../../../manual/operations/configuration.md), [Konfigurationsreferenz](../../reference/configuration.md)
+- Plattformübergreifende Builds und Produktiv-Deployment: [Build](../build.md), [Handbuch › Überblick über das Produktions-Deployment](../../../manual/operations/deployment/overview.md)

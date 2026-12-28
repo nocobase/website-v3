@@ -331,3 +331,9 @@ Verifikasi perilaku browser nyata untuk perubahan UI portal (lihat [Ekstensi cli
 - **Pemindaian kelas Tailwind**: jika halaman atau komponen baru kehilangan gaya Tailwind, pastikan pemindaian sumber Tailwind aplikasi induk menyertakan `packages/app-portal-*`.
 
 Setelah semua pengujian dan pemeriksaan runtime lolos, lanjutkan ke [Build dan publikasi](build-and-publish.md).
+
+## Dokumentasi terkait
+
+- Build, periksa tarball, publikasikan paket portal bersama, dan sinkronkan Skills portal: [Build dan publikasi](build-and-publish.md)
+- Batas otorisasi portal dan transisi siklus hidup yang diuji: [Izin dan batasan](../permissions-and-isolation.md), [Siklus hidup dan host](../lifecycle-and-host.md)
+- Lapisan pengujian plugin umum dan praktik sebelum publikasi: [Pengembangan plugin › Pengujian](../../plugins/delivery/testing.md)

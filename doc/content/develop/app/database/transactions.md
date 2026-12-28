@@ -111,3 +111,10 @@ Against network timeout retries or accidental double submissions from the fronte
 | **Idempotency receipt** | Prevents network retries and duplicate submissions from executing twice | `executeIdempotentMutation()` + `Idempotency-Key` |
 | **Concurrency lock** | Serializes critical sections such as external sync or sequence allocation | `@nocobase/app-plugin-concurrency`, switchable to a Redis backend for multi-instance deployments; see [Concurrency locks](../server/concurrency.md) |
 | **Migration / seed lock** | Prevents multiple processes from running schema migrations or initialization concurrently | `__nocobase_migration_lock` / `__nocobase_seed_lock`, with automatic stale timeout takeover; see [Database migrations](migrations.md) |
+
+## Related documentation
+
+- Scoped Repository reads, writes, and optimistic locking (`ifVersion`): [Reading and writing with Repository](repositories.md)
+- In-transaction and post-commit data change hooks: [Data change events](events.md)
+- Distributed locks for critical sections outside a single database transaction: [Concurrency locks](../server/concurrency.md)
+- Idempotent HTTP mutations (`executeIdempotentMutation`) and conflict error responses: [Routes](../server/routes.md)

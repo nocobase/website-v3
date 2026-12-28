@@ -190,3 +190,10 @@ Lưu ý các lỗi thường gặp sau:
 - **Vượt qua âm thầm với `passWithNoTests`**: Khi bật `passWithNoTests: true` hoặc cờ `--pass-with-no-tests`, việc gõ sai đường dẫn tệp kiểm thử sẽ khớp 0 bài test nhưng vẫn thoát với mã `0`. Luôn kiểm tra số bài kiểm thử thực tế đã chạy khi nhắm vào một tệp đơn lẻ.
 - **Kiểm tra khởi chạy với cấu hình tối giản**: `tests/server/app-server.test.ts` khởi chạy server với tập plugin tối thiểu để đảm bảo mã lõi vẫn vận hành ổn định khi thiếu các dịch vụ tùy chọn như `authorizationToken`. Luôn kiểm tra các token tùy chọn trong container bằng `app.container.has(token)`.
 - **Kiểm tra hợp đồng dự án**: `tests/project/` giám sát `config.example.yml`, các phần ghi đè plugin và các ràng buộc bất biến của bản build. Sau khi sửa schema cấu hình hoặc script build, hãy chạy `pnpm check` hoặc chạy lại `tests/project/` song song với các bước kiểm tra trong [Build](build.md).
+
+## Tài liệu liên quan
+
+- Xác minh sản phẩm `dist/`, gói phụ thuộc native và nâng cấp bản mẫu: [Build](build.md)
+- Viết kiểm thử migration hai chiều (`describeMigration`) và kiểm tra tính bất biến của seed: [Migration cơ sở dữ liệu](database/migrations.md), [Seed và dữ liệu mẫu](database/seeds.md)
+- Kiểm thử route tùy chỉnh, cấp độ xác thực và ranh giới phân quyền: [Định tuyến](server/routes.md), [Phân quyền](server/authorization.md)
+- Thực hành kiểm thử cho plugin và danh sách kiểm tra trước khi phát hành: [Phát triển plugin › Kiểm thử](../plugins/delivery/testing.md)

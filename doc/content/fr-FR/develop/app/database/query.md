@@ -184,3 +184,9 @@ const totalRow = await countQuery.executeTakeFirst();
 - **Normalisation de nommage au niveau de la connexion** : Query accepte des identifiants logiques relatifs à la connexion (tels que `orders` et `orderNo`) et applique automatiquement les paramètres `underscored` et `tablePrefix` de la connexion. N'ajoutez pas manuellement le préfixe de la connexion, et notez que Query ne lit pas les surcharges locales `tablePrefix` au niveau Collection.
 - **`BIGINT` renvoie des chaînes** : avec les pilotes par défaut, les colonnes physiques `BIGINT` (y compris les alias et colonnes jointes) sont systématiquement renvoyées sous forme de chaînes exactes afin que les valeurs supérieures à `Number.MAX_SAFE_INTEGER` ne perdent jamais en précision. Sous SQLite, les colonnes `INTEGER` auto-incrémentées ne peuvent pas être distinguées en tant que `bigInt` logique dans la couche Query ; utilisez Repository lorsque le décodage selon les types logiques de Collection est nécessaire.
 - **`DECIMAL` renvoie des chaînes** : les colonnes `DECIMAL` et les résultats d'agrégats sont systématiquement renvoyés sous forme de chaînes ou `null` (sans imposer un format uniforme de zéros finaux, si bien que `'42.00'` et `'42'` sont numériquement égaux). Évitez de convertir aveuglément des valeurs monétaires avec `Number()`.
+
+## Documentation associée
+
+- CRUD métier standard avec chargement des relations et politiques d’accès : [Lire et écrire avec Repository](repositories.md)
+- Exécuter plusieurs requêtes au sein d’une transaction de base de données : [Transactions](transactions.md)
+- Différences de dialectes, pilotes de connexion et requêtes sur bases externes : [Connexions et dialectes de base de données](connections-and-dialects.md), [Connecter des bases de données externes](external-databases.md)

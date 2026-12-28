@@ -45,6 +45,8 @@ Hãy bắt đầu bằng việc tạo và cài đặt một ứng dụng (xem [T
 
 Plugin chỉ là một trong nhiều công cụ tổ chức mã nguồn. Những trang và luồng xử lý đơn giản đặc thù cho một ứng dụng nên đặt trực tiếp trong ứng dụng; các hàm tiện ích thuần túy hoặc kiểu dữ liệu dùng chung phù hợp làm mô-đun thông thường hoặc gói tiện ích dùng chung. Hãy chọn plugin khi bạn cần một năng lực khép kín, bật theo nhu cầu, có ranh giới runtime rõ ràng hoặc cần tái sử dụng giữa nhiều ứng dụng.
 
-- Tiếp theo, hãy thực hành theo [Viết plugin đầu tiên của bạn](first-plugin.md) để khởi tạo khung plugin và đi trọn quy trình từ API route, trang giao diện, menu, kiểm thử cho đến đăng ký vào ứng dụng.
-- Sau khi chạy thành công plugin đầu tiên, hãy xem [Cấu trúc plugin](plugin-structure.md) để nắm đầy đủ bố cục thư mục, ánh xạ năng lực, quy tắc phụ thuộc và ranh giới build.
-- Khi đã sẵn sàng chia sẻ và quản lý phiên bản giữa nhiều ứng dụng, hãy đọc [Build và phát hành](../delivery/build-and-publish.md).
+## Bước tiếp theo
+
+- Khởi tạo khung plugin và đi trọn quy trình từ API, trang giao diện, menu, kiểm thử đến đăng ký: [Viết plugin đầu tiên của bạn](first-plugin.md)
+- Nắm đầy đủ bố cục thư mục, ánh xạ năng lực, quy tắc phụ thuộc và ranh giới build: [Cấu trúc plugin](plugin-structure.md)
+- Đóng gói, kiểm tra tarball và phát hành plugin dùng chung nhiều ứng dụng: [Build và phát hành](../delivery/build-and-publish.md)

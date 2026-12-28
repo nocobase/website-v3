@@ -135,3 +135,10 @@ pnpm check                                   # Run full static, test, and build 
 ```
 
 See [Source customization](../plugins/delivery/source-customization.md) for maintaining ejected units.
+
+## Related documentation
+
+- Runtime deployment contract, environment variables, and multi-instance scaling: [Deployment](deployment.md)
+- Run unit, integration, contract, and E2E gates before building releases: [Testing](testing.md)
+- Inspect and reconcile ejected plugin units across template upgrades: [Source customization](../plugins/delivery/source-customization.md)
+- Operator guide for upgrading NocoBase versions and switching editions: [Manual › Upgrading versions](../../manual/operations/upgrade.md)

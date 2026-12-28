@@ -147,3 +147,10 @@ export default seed;
 - **同一 DB の共有は認可の省略を意味しない**：同じ名前付き接続を共有していても、すべてのデータ読み書きは `c.var.authz.policy(...)` と `repository.withPolicy(policy)` で呼び出し元の権限とデータ範囲を検証する必要があります。`dependencies` の宣言によってデータアクセス権が自動付与されることはありません。
 
 マイグレーションと永続化を実装したら、テストデータベースに対して正逆マイグレーション、作成から参照までの永続化、権限外の拒否パスを検証してください（[テスト](../delivery/testing.md)を参照）。
+
+## 関連ドキュメント
+
+- `ServiceToken` と `dependencies` によるポータル間の共有テーブル連携：[サーバー拡張](server.md)
+- ポータルの 6 状態ライフサイクル、失敗時リトライ、アンインストール時のデータ保持：[ライフサイクルとホスト](../lifecycle-and-host.md)
+- テスト用データベースでのポータルマイグレーションと永続性検証：[テスト](../delivery/testing.md)
+- 汎用データベースマイグレーションと `describeMigration()` テスト：[データベースマイグレーション](../../app/database/migrations.md)

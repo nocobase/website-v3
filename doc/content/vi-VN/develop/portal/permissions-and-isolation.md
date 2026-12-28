@@ -228,3 +228,9 @@ Trước khi bàn giao, hãy xác minh bằng một vai trò nghiệp vụ thôn
 2. Khi bật `portalAccess` nhưng không cấp trang nào, việc mở `/portals/<key>` bị từ chối.
 3. Khi chỉ cấp quyền trang, trang mở được nhưng yêu cầu API trả về `403`; khi chỉ cấp thao tác nghiệp vụ, trang không mở được nhưng yêu cầu API vẫn tuân theo chính sách cấp dòng.
 4. Sau khi tắt hoặc gỡ cài đặt portal, mọi yêu cầu — bao gồm cả từ quản trị viên không giới hạn và các API key hiện có — đều bị từ chối ngay lập tức.
+
+## Tài liệu liên quan
+
+- Áp dụng lớp bảo vệ portal và chính sách bản ghi trong route API và dịch vụ: [Mở rộng Server](extensions/server.md), [Mở rộng Client](extensions/client.md)
+- Máy trạng thái cài đặt, bật/tắt và tích hợp với ứng dụng chủ: [Vòng đời và tích hợp ứng dụng chủ](lifecycle-and-host.md)
+- So sánh ranh giới cô lập giữa Multi-portal, Multi-app và Đa khách thuê: [Khi nào nên viết portal](start/when-to-write.md), [Sổ tay › Multi-portal](../../manual/platform/multi-portal.md)

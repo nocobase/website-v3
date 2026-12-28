@@ -49,6 +49,6 @@ Phát triển mã nguồn cục bộ yêu cầu **Node.js 24+** và **pnpm 11** 
 ## Liên kết nhanh
 
 - **Vừa tạo dự án và muốn nắm tổng quan full-stack**: Đọc [Cấu trúc dự án](app/start/project-structure.md), tiếp theo là [Giải phẫu tính năng đầu tiên](app/start/first-feature.md).
-- **Chỉ tùy chỉnh một vài trang hoặc endpoint trong plugin chính thức**: Dùng `pnpm nocobase plugin eject` để ghi đè trang client hoặc endpoint server; xem [Trang và menu](app/client/pages-and-menus.md) và [Route](app/server/routes.md).
-- **Đóng gói plugin dùng chung nhiều ứng dụng hoặc portal Enterprise**: Bắt đầu với [Viết plugin đầu tiên](plugins/start/first-plugin.md) hoặc [Viết portal đầu tiên](portal/start/first-portal.md).
-- **Tra cứu hợp đồng API và lệnh**: Đi thẳng tới [Service token](reference/service-tokens.md), [Đặc tả HTTP API](reference/http-api.md), [Tham chiếu cấu hình](reference/configuration.md) và [Tham chiếu CLI](reference/cli.md).
+- **Chỉ tùy chỉnh một vài trang hoặc endpoint trong plugin chính thức**: Dùng `pnpm nocobase plugin eject` để ghi đè trang client hoặc endpoint server; xem [Trang và menu](app/client/pages-and-menus.md) và [Định tuyến](app/server/routes.md).
+- **Đóng gói plugin dùng chung nhiều ứng dụng hoặc portal Enterprise**: Bắt đầu với [Viết plugin đầu tiên của bạn](plugins/start/first-plugin.md) hoặc [Viết portal đầu tiên](portal/start/first-portal.md).
+- **Tra cứu hợp đồng API và lệnh**: Đi thẳng tới [Service tokens](reference/service-tokens.md), [Đặc tả HTTP API](reference/http-api.md), [Tham chiếu cấu hình](reference/configuration.md) và [Tham chiếu CLI](reference/cli.md).

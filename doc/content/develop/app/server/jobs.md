@@ -369,8 +369,7 @@ Multi-instance competing consumption and failover recovery must be verified agai
 
 ## Related documentation
 
-- [Scheduler](scheduler.md): Schedule admin UI, distributed overlap leases, run history, and online configuration
-- [Queues](queues.md): Task queues supporting delays, priorities, deduplication, and global rate limiting
-- [Message broker](message-broker.md): Cross-module asynchronous events backed by transactional Outbox and idempotent Inbox
-- [Service tokens](../../reference/service-tokens.md): Quick reference for core and plugin service token import paths
-- [Testing](../testing.md): Isolated test environments and integration test organization
+- Managed schedules with admin UI, distributed leases, and run history: [Scheduler](scheduler.md)
+- Delayed jobs, priorities, deduplication, and cluster-wide rate limits: [Queues](queues.md)
+- Transactional outbox and idempotent inbox for cross-module domain events: [Message broker](message-broker.md)
+- Cluster readiness checks and shared Redis setup for Enterprise multi-instance deployments: [Manual › Cluster deployment overview](../../../manual/operations/cluster/overview.md)

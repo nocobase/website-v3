@@ -250,5 +250,5 @@ database:
 
 - Koneksi multi-basis data dan membaca basis data eksternal yang sudah ada: [Menghubungkan basis data eksternal](external-databases.md)
 - Pemodelan, migrasi, dan data awal: [Collection dan field](collections.md), [Migrasi basis data](migrations.md), [Seed dan data sampel](seeds.md)
-- Prioritas konfigurasi lengkap, variabel lingkungan, dan rotasi kunci: [Manual > Konfigurasi](../../../manual/operations/configuration.md), [Referensi konfigurasi](../../reference/configuration.md)
-- Build lintas platform dan deployment produksi: [Build](../build.md), [Manual > Ringkasan deployment produksi](../../../manual/operations/deployment/overview.md)
+- Prioritas konfigurasi lengkap, variabel lingkungan, dan rotasi kunci: [Panduan › Konfigurasi aplikasi](../../../manual/operations/configuration.md), [Referensi konfigurasi](../../reference/configuration.md)
+- Build lintas platform dan deployment produksi: [Build](../build.md), [Panduan › Ringkasan deployment produksi](../../../manual/operations/deployment/overview.md)

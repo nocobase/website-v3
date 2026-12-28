@@ -227,3 +227,10 @@ pnpm build && node dist/cli/index.js app orders summary --json  # Verify built C
 ```
 
 See [Testing](../testing.md) for additional testing helpers.
+
+## Related documentation
+
+- Build a user-facing branded CLI from your OpenAPI endpoints: [Application CLI](app-cli.md)
+- Full built-in `pnpm nocobase` command list and `--json` envelope contract: [CLI reference](../../reference/cli.md)
+- Extend topics, dev commands, and build hooks from reusable plugins: [Developing plugins › CLI extensions](../../plugins/extensions/cli.md)
+- Isolated test setup for CLI, server, and database suites: [Testing](../testing.md)

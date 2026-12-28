@@ -171,7 +171,7 @@ pnpm build && node dist/cli/index.js inventory status --json
 
 ## Tài liệu liên quan
 
-- Toàn bộ năng lực CLI cho plugin (`devCommands`, `rootCommand`, `extendsTopic`, `buildHooks`, `devHooks`): [Mở rộng CLI](../../plugins/extensions/cli.md)
+- Toàn bộ năng lực CLI cho plugin (`devCommands`, `rootCommand`, `extendsTopic`, `buildHooks`, `devHooks`): [Phát triển plugin › Mở rộng CLI](../../plugins/extensions/cli.md)
 - Kiểm thử lệnh CLI của portal (`bindAppCommand` và `runAppCommand`) cùng xác minh: [Kiểm thử](../delivery/testing.md)
 - Tham chiếu các lệnh CLI tích hợp sẵn và cấu trúc JSON: [Tham chiếu CLI](../../reference/cli.md)
 - Bố cục gói portal, cặp export và ranh giới phụ thuộc: [Cấu trúc portal](../start/portal-structure.md)

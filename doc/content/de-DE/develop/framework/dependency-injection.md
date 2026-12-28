@@ -79,5 +79,5 @@ Da `ServiceContainer` das doppelte Binden desselben Tokens ablehnt, müssen Test
 - Startsequenz der drei Laufzeitumgebungen, globale Phasenbarrieren und Fehler-Rollback: [Start-Lebenszyklus](startup-lifecycle.md)
 - Drei-Laufzeiten-Plugin-Assemblierung und Reihenfolge von React-Providern: [Plugin-Assemblierung](plugin-assembly.md)
 - Integrierte Framework-Service-Tokens: [Service-Tokens](../reference/service-tokens.md)
-- Praxis-Anleitungen für Anwendungen: [Server-Services und Container](../app/server/services-and-container.md), [Client-Services und Container](../app/client/services-and-container.md)
-- Erweiterungs-Anleitungen für Plugins: [Server-Erweiterungen](../plugins/extensions/server.md), [Client-Erweiterungen](../plugins/extensions/client.md)
+- Praxis-Anleitungen für Anwendungen: [Server › Services und Container](../app/server/services-and-container.md), [Client › Services und Container](../app/client/services-and-container.md)
+- Erweiterungs-Anleitungen für Plugins: [Plugins entwickeln › Server-Erweiterungen](../plugins/extensions/server.md), [Plugins entwickeln › Client-Erweiterungen](../plugins/extensions/client.md)

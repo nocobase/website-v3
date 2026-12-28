@@ -409,6 +409,6 @@ pnpm build
 
 ## 次のステップ
 
-- 全体ディレクトリ構成、全 12 種類の `--with` 能力対応、エクスポート・依存分類ルールを把握する：[プラグイン構成](plugin-structure.md)
+- 全体ディレクトリ構成、全 12 種類の `--with` 能力対応、エクスポートと依存分類ルールを把握する：[プラグイン構成](plugin-structure.md)
 - DB テーブル、サーバー認可、カスタム設定、CLI コマンドを追加する：[データベース拡張](../extensions/database.md)、[サーバー拡張](../extensions/server.md)、[クライアント拡張](../extensions/client.md)、[設定拡張](../extensions/configuration.md)
-- 複数アプリへ配布・バージョン公開する：[ビルドと公開](../delivery/build-and-publish.md)
+- 複数アプリへの配布とバージョン公開を行う：[ビルドと公開](../delivery/build-and-publish.md)

@@ -99,6 +99,6 @@ Wenn Sie ein Portal in der Portalverwaltung deaktivieren oder deinstallieren, st
 
 ## Weiterführende Dokumentation
 
-- Vorlagenfreie Konfigurations-Factories für Client und Server, Überschreibungsregeln, dynamische Varianten und Upgrade-Migrationen: [Plugin-Entwicklung > Konfigurationserweiterungen](../../plugins/extensions/configuration.md)
-- Grundlagen der Server- und Client-Konfiguration auf Anwendungsebene: [Server-Konfiguration](../../app/server/configuration.md), [Client-Konfiguration](../../app/client/configuration.md)
+- Vorlagenfreie Konfigurations-Factories für Client und Server, Überschreibungsregeln, dynamische Varianten und Upgrade-Migrationen: [Plugins entwickeln › Konfigurationserweiterungen](../../plugins/extensions/configuration.md)
+- Grundlagen der Server- und Client-Konfiguration auf Anwendungsebene: [Server › Konfiguration](../../app/server/configuration.md), [Client › Konfiguration](../../app/client/configuration.md)
 - Server-Einstiegspunkte und Datenbankerweiterungen eines Portals: [Server-Erweiterungen](server.md), [Datenbankerweiterungen](database.md)

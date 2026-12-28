@@ -253,9 +253,7 @@ describe('snowflake id generator', () => {
 
 ## Tài liệu liên quan
 
-- [Database migrations](../database/migrations.md): tái sử dụng `idGeneratorToken` qua container giới hạn trong migration và cập nhật bù dữ liệu
-- [Cấu hình](configuration.md): cấu hình chỉ đọc pha khởi động (`bootstrap: true`), `config.yml` và ánh xạ biến môi trường
-- [Dịch vụ và container](services-and-container.md): các giai đoạn vòng đời `ServiceProvider`, đăng ký và resolve token trong container
-- [Service tokens](../../reference/service-tokens.md): tra cứu nhanh đường dẫn import cho các service token cốt lõi và plugin
-- [Tổng quan triển khai cụm](../../../manual/operations/cluster/overview.md): trang kiểm tra sẵn sàng cụm bản Enterprise và chẩn đoán các instance đang chạy
-- [Cụm PM2 và Docker Compose](../../../manual/operations/cluster/pm2-and-docker.md): gán `workerId` cho nhiều bản sao và thực hành triển khai cuốn chiếu
+- Tái sử dụng `idGeneratorToken` trong migration lược đồ và bổ sung dữ liệu: [Migration cơ sở dữ liệu](../database/migrations.md)
+- Cấu hình khởi động chỉ đọc (`snowflake.*`) và ánh xạ biến môi trường: [Cấu hình](configuration.md)
+- Các giai đoạn vòng đời `ServiceProvider` và phân giải token trong container: [Dịch vụ và container](services-and-container.md)
+- Cấp phát `workerId` tự động và chẩn đoán instance đang chạy trong cụm: [Sổ tay › Tổng quan triển khai cụm](../../../manual/operations/cluster/overview.md), [Sổ tay › PM2 cluster và Docker Compose](../../../manual/operations/cluster/pm2-and-docker.md)

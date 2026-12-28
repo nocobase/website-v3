@@ -120,3 +120,10 @@ pnpm build
 ```
 
 Pour les versions suivantes, incrémentez `version` et publiez une nouvelle version plutôt que d'écraser une version déjà publiée. Les applications consommatrices se mettent à jour avec `pnpm nocobase plugin update`, puis recompilent et redéploient (voir [Référence CLI](../../reference/cli.md)).
+
+## Documentation associée
+
+- Exécuter les tests de plugin et listes de contrôle avant livraison : [Tests](testing.md)
+- Métadonnées de paquet, `publishConfig.exports` et règles de liste `files` : [Structure d'un plugin](../start/plugin-structure.md)
+- Distribuer des Skills IA dans les paquets de plugins publiés : [Skills de plugin](plugin-skills.md)
+- Commandes côté application consommatrice (`plugin register`, `plugin update`) : [Référence CLI](../../reference/cli.md)

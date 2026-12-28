@@ -243,9 +243,7 @@ Vier zentrale Grenzen für produktive RabbitMQ-Deployments:
 
 ## Weiterführende Dokumentation
 
-- [Parallelitätssperren](concurrency.md): Gemeinsame Sperren für Multi-Instanz-Outbox-Relays konfigurieren
-- [Queues](queues.md): Queues mit verzögerter Zustellung, Prioritäten, Rate Limiting und Deduplizierung per `jobIdProducer`
-- [Hintergrundjobs](jobs.md): Reguläre einmalige Hintergrundjobs und wiederkehrende Zeitpläne
-- [Realtime](realtime.md): Leichtgewichtige Realtime-Push-Benachrichtigungen für aktive Browser
-- [Service-Tokens](../../reference/service-tokens.md): Schnellreferenz der Importpfade für Kern- und Plugin-Service-Tokens
-- [Testen](../testing.md): Isolierte Datenbank-Testumgebungen und Organisation von Anwendungs-Integrationstests
+- Gemeinsame Concurrency-Locks für das Multi-Instanz-Outbox-Relay: [Concurrency-Locks](concurrency.md)
+- Aufwendige Consumer-Arbeit an verzögerte, priorisierte Queues oder Hintergrundjobs übergeben: [Queues](queues.md), [Hintergrundjobs](jobs.md)
+- Leichtgewichtige WebSocket-Benachrichtigungen für verbundene Browser-Clients: [Realtime](realtime.md)
+- Datenbanktransaktionen für das atomare Schreiben von Outbox-Nachrichten: [Transaktionen](../database/transactions.md)

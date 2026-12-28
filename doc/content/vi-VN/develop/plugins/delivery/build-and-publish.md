@@ -120,3 +120,10 @@ pnpm build
 ```
 
 Với các bản phát hành tiếp theo, hãy tăng `version` và phát hành phiên bản mới thay vì ghi đè lên phiên bản đã phát hành. Các ứng dụng sử dụng sẽ nâng cấp bằng `pnpm nocobase plugin update`, sau đó build lại và triển khai lại (xem [Tài liệu tham khảo CLI](../../reference/cli.md)).
+
+## Tài liệu liên quan
+
+- Chạy kiểm thử plugin và danh sách rà soát trước khi phát hành: [Kiểm thử](testing.md)
+- Siêu dữ liệu gói, `publishConfig.exports` và quy tắc danh sách `files`: [Cấu trúc plugin](../start/plugin-structure.md)
+- Đóng gói và phân phối AI Skills kèm theo gói plugin phát hành: [Plugin Skills](plugin-skills.md)
+- Các lệnh phía ứng dụng sử dụng (`plugin register`, `plugin update`, `plugin inspect`): [Tham chiếu CLI](../../reference/cli.md)

@@ -339,3 +339,10 @@ describe('Bestell-Seeds', () => {
 Um `sampleDataToken`-Aufgaben mit Abhängigkeiten zu Fach-Services End-to-End zu testen, starten Sie über `createAppTest({ createServer, config: { app: { sampleData: true } } })` aus `@nocobase/app-testing/server` eine isolierte Testanwendung und prüfen anschließend sowohl die Fachdatensätze über den Service als auch den Verlaufseintrag `sample-data:<name>` über `seeder.history()`.
 
 Führen Sie dieselbe Testsuite gegen verschiedene Datenbanken aus, indem Sie `NOCOBASE_TEST_DB_DIALECT=postgres pnpm test ...` setzen. Weitere Test-Hilfsmittel finden Sie unter [Testen](../testing.md).
+
+## Weiterführende Dokumentation
+
+- Schema-Änderungen, Prüfsummen und Migrations-Locks verwalten: [Datenbankmigrationen](migrations.md)
+- Logische Collections, Felder und Relationen für Seed-Skripte definieren: [Collections und Felder](collections.md)
+- Idempotente Lese- und Schreibvorgänge über die Repository-API: [Lesen und Schreiben mit Repository](repositories.md)
+- Isolierte Testumgebungen und Aufbau von Anwendungstests: [Testen](../testing.md)

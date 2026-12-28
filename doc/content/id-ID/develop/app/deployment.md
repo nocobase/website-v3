@@ -150,3 +150,10 @@ Enterprise melapisi host dengan plugin control plane penuh dan mengaktifkannya m
 - **`@nocobase/app-plugin-multi-app`**: Ruang kerja pengguna **My apps** (`/multiApp/myApps`) dan SSO bawaan di seluruh aplikasi utama serta aplikasi anak yang di-deploy secara independen.
 
 Lihat [Manajemen multi-app](../../manual/platform/multi-app.md) untuk arsitektur dan operasional platform.
+
+## Dokumentasi terkait
+
+- Bangun artefak `dist/` relocatable, sesuaikan modul native, dan kemas image Docker: [Build](build.md)
+- Mesin hosting multi-aplikasi, aktivasi dingin, dan kontrak runtime tertanam: [Arsitektur App Host](../framework/app-host.md)
+- Panduan operasional untuk deployment satu instans dan klaster Enterprise: [Panduan › Ringkasan deployment produksi](../../manual/operations/deployment/overview.md), [Panduan › Ringkasan deployment klaster](../../manual/operations/cluster/overview.md)
+- Pengaturan platform Multi-app Enterprise dan pengelolaan SSO terpadu: [Panduan › Multi-app](../../manual/platform/multi-app.md)

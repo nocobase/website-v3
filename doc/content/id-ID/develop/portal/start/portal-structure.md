@@ -240,9 +240,7 @@ Scaffolder mengonfigurasi pasangan `imports` dan `publishConfig.imports` di dala
 
 ## Langkah selanjutnya
 
-- Tinjau konvensi API portal, layanan server, dan dependensi lintas portal: [Ekstensi server](../extensions/server.md)
-- Kustomisasi halaman portal, menu navigasi, `PortalLayout`, dan `usePortalApi()`: [Ekstensi client](../extensions/client.md)
-- Tambahkan koleksi portal, migrasi koneksi bernama, dan seed instalasi: [Ekstensi basis data](../extensions/database.md)
-- Gunakan ulang perintah CLI, bagian konfigurasi aplikasi, dan cakupan i18n portal: [Ekstensi CLI](../extensions/cli.md), [Ekstensi konfigurasi](../extensions/configuration.md), [Ekstensi internasionalisasi](../extensions/i18n.md)
-- Pelajari lebih dalam surface otorisasi portal, kebijakan rekaman, dan kontrol siklus hidup host: [Izin dan batasan](../permissions-and-isolation.md), [Siklus hidup dan host](../lifecycle-and-host.md)
-- Tulis pengujian portal dan verifikasi build aplikasi: [Pengujian](../delivery/testing.md), [Build dan publikasi](../delivery/build-and-publish.md)
+- Implementasikan API, layanan domain, tata letak, dan menu portal: [Ekstensi server](../extensions/server.md), [Ekstensi client](../extensions/client.md)
+- Tambahkan migrasi basis data, konfigurasi, i18n, dan perintah CLI portal: [Ekstensi basis data](../extensions/database.md), [Ekstensi konfigurasi](../extensions/configuration.md), [Ekstensi internasionalisasi](../extensions/i18n.md), [Ekstensi CLI](../extensions/cli.md)
+- Pahami batas otorisasi, isolasi data, dan siklus hidup portal pada host: [Izin dan batasan](../permissions-and-isolation.md), [Siklus hidup dan host](../lifecycle-and-host.md)
+- Uji siklus hidup portal dan kemas paket untuk distribusi: [Pengujian](../delivery/testing.md), [Build dan publikasi](../delivery/build-and-publish.md)

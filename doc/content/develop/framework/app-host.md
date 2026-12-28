@@ -140,5 +140,5 @@ Its core architectural guarantees cover four areas:
 - Five-layer configuration merging, `config.preview()`, and live reload: [Configuration loading](configuration-loading.md)
 - Single-node production contract, environment variables, and cluster deployment: [Deployment](../app/deployment.md)
 - Core packages and commercial plugin inventory: [Core packages and plugins](../reference/packages-and-plugins.md)
-- Enterprise multi-app platform guide: [Multi-app](../../manual/platform/multi-app.md)
-- Enterprise multi-tenant isolation and remote node operations: [Multi-tenant overview](../../manual/platform/multi-tenant/overview.md)
+- Enterprise multi-app platform guide: [Manual › Multi-app](../../manual/platform/multi-app.md)
+- Enterprise multi-tenant isolation and remote node operations: [Manual › Multi-tenant](../../manual/platform/multi-tenant/overview.md)

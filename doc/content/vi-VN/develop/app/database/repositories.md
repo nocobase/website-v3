@@ -226,3 +226,10 @@ Khi một yêu cầu tác động đến nhiều bảng và làm việc với nh
 
 - **`connection.withPolicies(policies, principal)`**: tự động truyền các chính sách theo từng bảng đã gắn vào bên trong giao dịch trong khi vẫn giữ lại các năng lực cấp thấp của kết nối.
 - **`connection.restrict(policies, principal)`**: trả về một đối tượng cơ sở dữ liệu bị giới hạn chỉ cho phép truy cập những Collection có trong bản đồ chính sách, phù hợp cho các phân hệ cô lập hoặc không tin cậy.
+
+## Tài liệu liên quan
+
+- Định nghĩa collection logic, kiểu trường và mối quan hệ: [Collection và trường dữ liệu](collections.md)
+- Viết truy vấn join tùy chỉnh, CTE và tổng hợp thống kê: [Truy vấn cấp thấp với Query](query.md)
+- Giao dịch nguyên tử, khóa lạc quan và sự kiện thay đổi dữ liệu: [Giao dịch](transactions.md), [Sự kiện thay đổi dữ liệu](events.md)
+- Tạo chính sách phạm vi dòng và danh sách trường cho phép từ lớp phân quyền: [Phân quyền](../server/authorization.md)

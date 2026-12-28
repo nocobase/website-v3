@@ -170,8 +170,8 @@ metaDescription: NocoBase 3 既定テンプレートの組み込みサーバー�
 
 ## 関連ドキュメント
 
-- 日常の `config.yml` 設定とキーローテーション：[アプリ設定](../../manual/operations/configuration.md)
+- 日常の `config.yml` 設定とキーローテーション：[マニュアル › アプリ設定](../../manual/operations/configuration.md)
 - アプリ独自のカスタム設定と設定 API：[サーバー › 設定](../app/server/configuration.md)、[クライアント › 設定](../app/client/configuration.md)
-- プラグイン両端のゼロテンプレート設定、動的変種、アップグレード移行：[設定拡張](../plugins/extensions/configuration.md)
-- 5 層モデル・リコンサイルエンジン・拡張トークン：[設定読み込みの仕組み](../framework/configuration-loading.md)
+- プラグイン両端のゼロテンプレート設定、動的変種、アップグレード移行：[プラグイン開発 › 設定拡張](../plugins/extensions/configuration.md)
+- 5 層モデル、リコンサイルエンジン、拡張トークン：[設定読み込みの仕組み](../framework/configuration-loading.md)
 - CLI オプション全体：[CLI リファレンス](cli.md)

@@ -192,9 +192,7 @@ Empat batasan utama saat menggunakan kunci terdistribusi Redis di produksi:
 
 ## Dokumentasi terkait
 
-- [Transaksi](../database/transactions.md): batasan transaksi basis data, batasan unik, dan penguncian optimistik
-- [Message broker](message-broker.md): koordinasi outbox relay multi-instans menggunakan kunci konkurensi
-- [Cache](cache.md): penggabungan pemuatan bersamaan dalam satu proses dan cache Redis bersama Enterprise
-- [Konfigurasi](configuration.md): berkas konfigurasi, penyensoran secret, dan pemetaan variabel lingkungan
-- [Service token](../../reference/service-tokens.md): pencarian cepat jalur impor service token inti dan plugin
-- [Ringkasan deployment klaster](../../../manual/operations/cluster/overview.md): pemeriksaan kesiapan klaster Enterprise dan infrastruktur bersama
+- Batas transaksi basis data, konstrain unik, dan penguncian optimistik: [Transaksi](../database/transactions.md)
+- Relay outbox multi-instans yang dikoordinasikan oleh kunci bersama: [Message broker](message-broker.md)
+- Penggabungan baca cache dalam proses dan cache Redis bersama Enterprise: [Cache](cache.md)
+- Pemeriksaan kesiapan klaster Enterprise dan infrastruktur Redis bersama: [Panduan › Ringkasan deployment klaster](../../../manual/operations/cluster/overview.md)

@@ -140,3 +140,10 @@ pnpm build
 | 公开导出或对外发布 | 通过 `pnpm pack` 核对导出映射、依赖分类与 tarball 内容，并在独立 App 中安装验证 |
 
 > `pnpm nocobase plugin inspect` 只读取静态注册信息，不能替代测试与运行时验证。下一步见[构建与发布](build-and-publish.md)。
+
+## 相关文档
+
+- 核对 tarball 导出产物并发布到团队私有 npm 源：[构建与发布](build-and-publish.md)
+- 插件包目录结构、成对导出与依赖分类规则：[插件结构](../start/plugin-structure.md)
+- 校验 `nocobase.ejectable` 清单与弹出页面及路由兼容性：[开放源码定制](source-customization.md)
+- 宿主应用侧 Vitest 隔离测试与 Playwright 端到端测试基础：[测试](../../app/testing.md)

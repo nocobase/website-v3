@@ -229,3 +229,10 @@ pnpm build && node dist/cli/index.js app orders summary --json  # 验证编译�
 ```
 
 更多测试工具见 [测试](../testing.md)。
+
+## 相关文档
+
+- 基于 OpenAPI 接口自动生成面向业务用户的应用专属 CLI：[应用专属 CLI](app-cli.md)
+- 全部内置 `pnpm nocobase` 命令清单与 `--json` 输出信封规范：[CLI 命令参考](../../reference/cli.md)
+- 在插件中扩展 CLI 主题、开发态命令与构建钩子：[开发插件 › CLI 扩展](../../plugins/extensions/cli.md)
+- CLI、服务端与数据库的隔离测试环境与组织方式：[测试](../testing.md)

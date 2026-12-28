@@ -521,7 +521,7 @@ export default migration;
 
 - 切勿将明文路径直接重命名为密文路径（启动时会报 `CONFIG_STORE_UNSEALABLE`）；`seedConfigStoreEntries()` 省略空值（`null` / `undefined`），默认幂等（已存在时跳过，传 `{ overwrite: true }` 才覆盖），在 `secrets.keys` 未就绪时遇到 `secret: true` 会以 `CONFIG_SECRET_REQUIRES_SEALED_STORE` 中止迁移。
 
-## 验证清单与相关文档
+## 验证清单
 
 插件发布前建议覆盖三类测试：
 
@@ -529,10 +529,9 @@ export default migration;
 2. **客户端合并与类型安全测试**：验证 `插件 config < 宿主 client/config/ < 服务端 client.*` 优先级、`formatTitle` 钩子覆写、`ClientAppConfig` 路径补全与 `app.config.public` 隔离。
 3. **冲突与接管测试**：验证同名分区无 `replaces` 时启动报错、声明 `replaces` 时与注册顺序无关地正确接管、以及宿主 `server/config/` 始终拥有最高覆写权。
 
-相关文档：
+## 相关文档
 
-- 应用侧配置指南：[服务端配置](../../app/server/configuration.md)、[客户端配置](../../app/client/configuration.md)
-- 插件服务端与客户端入口：[服务端扩展](server.md)、[客户端扩展](client.md)
-- 五层模型、对账引擎与多实例同步：[配置加载机制](../../framework/configuration-loading.md)
-- 默认模板内置分区与错误码速查：[配置项参考](../../reference/configuration.md)
-- 门户配置差异与保留语义：[门户配置扩展](../../portal/extensions/configuration.md)
+- 应用侧服务端与客户端配置指南：[服务端 › 配置](../../app/server/configuration.md)、[客户端 › 配置](../../app/client/configuration.md)
+- 插件服务端与客户端扩展入口：[服务端扩展](server.md)、[客户端扩展](client.md)
+- 五层加载模型、对账引擎与默认模板内置配置分区速查：[配置加载机制](../../framework/configuration-loading.md)、[配置项参考](../../reference/configuration.md)
+- 企业版门户配置差异与卸载保留语义：[开发门户 › 配置扩展](../../portal/extensions/configuration.md)

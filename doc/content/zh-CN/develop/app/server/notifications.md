@@ -480,11 +480,7 @@ this.app.container.resolve(smsProviderRegistryToken).register({
 
 ## 相关文档
 
-- [后台任务](jobs.md)：通知异步投递与有界重试所依赖的执行器与 Redis 多实例配置
-- [实时通信](realtime.md)：站内信未读角标实时刷新的 WebSocket 失效通知
-- [配置](configuration.md)：`defineConfigVariant`、密钥脱敏与在线热更新机制
-- [授权](authorization.md)：设置资源 `notification` 的权限控制
-- [多语言](i18n.md)：服务端通知文案渲染与客户端多语言资源
-- [服务 Token 索引](../../reference/service-tokens.md)：通知与发信器相关服务 Token 导入路径速查
-- [通知](../../../manual/foundation/notifications.md)：内置渠道配置、通知模板预览、发送记录与个人偏好指南
-- [邮箱](../../../manual/foundation/mail.md)：面向个人与团队收发往来邮件的独立邮箱同步插件
+- 通知异步投递与有界重试所依赖的后台任务执行器与 Redis 配置：[后台任务](jobs.md)
+- 站内信未读角标实时刷新的 WebSocket 通知机制：[实时通信](realtime.md)
+- 动态渠道变体（`defineConfigVariant`）配置与按接收人语言渲染文案：[配置](configuration.md)、[多语言](i18n.md)
+- 内置渠道配置、通知模板预览以及独立工作邮箱插件指南：[使用手册 › 通知](../../../manual/foundation/notifications.md)、[使用手册 › 邮箱](../../../manual/foundation/mail.md)

@@ -240,9 +240,7 @@ The scaffolder configures paired `imports` and `publishConfig.imports` in the po
 
 ## Next steps
 
-- Review portal API conventions, server services, and cross-portal dependencies: [Server extensions](../extensions/server.md)
-- Customize portal pages, navigation menus, `PortalLayout`, and `usePortalApi()`: [Client extensions](../extensions/client.md)
-- Add portal collections, named-connection migrations, and installation seeds: [Database extensions](../extensions/database.md)
-- Reuse CLI commands, app configuration sections, and portal i18n scoping: [CLI extensions](../extensions/cli.md), [Configuration extensions](../extensions/configuration.md), [Internationalization extensions](../extensions/i18n.md)
-- Dive into portal authorization surfaces, record policies, and host lifecycle control: [Permissions](../permissions-and-isolation.md), [Lifecycle and host](../lifecycle-and-host.md)
-- Write portal tests and verify application builds: [Testing](../delivery/testing.md), [Build and publish](../delivery/build-and-publish.md)
+- Implement portal APIs, domain services, layouts, and navigation menus: [Server extensions](../extensions/server.md), [Client extensions](../extensions/client.md)
+- Add portal database migrations, configuration sections, i18n, and CLI commands: [Database extensions](../extensions/database.md), [Configuration extensions](../extensions/configuration.md), [Internationalization extensions](../extensions/i18n.md), [CLI extensions](../extensions/cli.md)
+- Understand portal authorization surfaces, isolation boundaries, and host lifecycle: [Permissions and boundaries](../permissions-and-isolation.md), [Lifecycle and host](../lifecycle-and-host.md)
+- Test portal lifecycles and package releases for delivery: [Testing](../delivery/testing.md), [Build and publish](../delivery/build-and-publish.md)

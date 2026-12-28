@@ -339,3 +339,10 @@ describe('seeds de commandes', () => {
 Pour tester de bout en bout des tâches `sampleDataToken` dépendant de services métier, utilisez `createAppTest({ createServer, config: { app: { sampleData: true } } })` de `@nocobase/app-testing/server` afin de démarrer une application de test isolée, puis vérifiez à la fois les enregistrements métier via le service et la ligne d'historique `sample-data:<name>` via `seeder.history()`.
 
 Exécutez la même suite de tests sur différents moteurs de base de données en changeant `NOCOBASE_TEST_DB_DIALECT=postgres pnpm test ...`. Pour d'autres utilitaires de test, consultez [Tests](../testing.md).
+
+## Documentation associée
+
+- Gérer les évolutions de schéma, sommes de contrôle et verrous de migration : [Migrations de base de données](migrations.md)
+- Définir les collections logiques, champs et relations utilisés par les seeds : [Collections et champs](collections.md)
+- Effectuer des lectures et écritures idempotentes via l’API Repository : [Lire et écrire avec Repository](repositories.md)
+- Environnements de test isolés et organisation des tests applicatifs : [Tests](../testing.md)

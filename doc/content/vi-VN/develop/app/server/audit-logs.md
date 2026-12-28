@@ -334,12 +334,7 @@ audit:
 
 ## Tài liệu liên quan
 
-- [Ghi nhật ký](logging.md): nhật ký vận hành có cấu trúc, nhật ký truy cập HTTP và cấu hình che ẩn Pino
-- [Routes](routes.md): endpoint nghiệp vụ tùy chỉnh, route dữ liệu Repository và thao tác ghi lũy đẳng
-- [Xác thực](authentication.md): phân giải danh tính, scoped API key và trích xuất IP từ proxy tin cậy
-- [Phân quyền](authorization.md): quyền trang và hành động, các mức `risk` và ranh giới phân quyền của API key / Agent
-- [Cấu hình](configuration.md): phân tầng cấu hình, biến môi trường `AUDIT_RETENTION_DAYS` và `config.locked`
-- [Tác vụ nền](jobs.md): worker xuất tệp bất đồng bộ, lịch dọn dẹp hằng ngày và backend Redis bản Enterprise
-- [Lưu trữ tệp](file-storage.md): cấu hình ổ đĩa cục bộ riêng tư hoặc S3 / OSS cho tệp xuất nhật ký kiểm toán
-- [Service tokens](../../reference/service-tokens.md): mục lục nhanh `auditServiceToken` và các service token lõi/plugin
-- [Nhật ký kiểm toán](../../../manual/foundation/audit-logs.md): hướng dẫn quản trị viên truy vấn, lọc, xuất tệp và điều chỉnh thời hạn lưu trữ trong System settings
+- Log vận hành có cấu trúc, log truy cập HTTP và che dữ liệu nhạy cảm với Pino: [Ghi nhật ký](logging.md)
+- Kết hợp ngữ cảnh kiểm toán cùng route, xác thực và lớp phân quyền: [Định tuyến](routes.md), [Phân quyền](authorization.md)
+- Tác vụ xuất dữ liệu bất đồng bộ, dọn dẹp theo thời hạn và ổ đĩa lưu trữ riêng tư: [Tác vụ nền](jobs.md), [Lưu trữ tệp](file-storage.md)
+- Hướng dẫn quản trị tra cứu, lọc, xuất dữ liệu và chỉnh thời gian lưu trữ: [Sổ tay › Nhật ký kiểm toán](../../../manual/foundation/audit-logs.md)

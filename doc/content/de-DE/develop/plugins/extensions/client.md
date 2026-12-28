@@ -188,6 +188,6 @@ pnpm --filter @nocobase/app-plugin-help-center check
 
 ## Weiterführende Dokumentation
 
-- Zentrale Client-Anleitungen: [Seiten und Menüs](../../app/client/pages-and-menus.md), [Client-Services und Container](../../app/client/services-and-container.md), [Komponenten](../../app/client/components.md)
+- Zentrale Client-Anleitungen: [Seiten und Menüs](../../app/client/pages-and-menus.md), [Client › Services und Container](../../app/client/services-and-container.md), [Frontend-Komponenten](../../app/client/components.md)
 - Begleitende Plugin-Erweiterungen: [Server-Erweiterungen](server.md), [Konfigurationserweiterungen](configuration.md), [Internationalisierungserweiterungen](i18n.md)
 - Auslagerbare Seiten und Aufbau: [Quellcode-Anpassung](../delivery/source-customization.md), [Plugin-Struktur](../start/plugin-structure.md)

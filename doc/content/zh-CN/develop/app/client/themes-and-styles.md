@@ -141,3 +141,10 @@ client:
 1. 运行 `pnpm test` 通过 `tests/client/theme-tokens.test.ts` 变量完整性与编译映射测试。
 2. 运行 `pnpm lint` 确认新增业务页面未引入硬编码颜色或非法任意尺寸。
 3. 在浏览器中分别切换亮色 / 暗色与 `compact` / `default`（及自定义预设），抽检表格悬停、开关、弹窗、状态标签与登录页品牌面板的对比度与对齐效果。
+
+## 相关文档
+
+- shadcn 组件约定、受保护基础组件与 UI Library 接入：[前端组件](components.md)
+- 读取服务端动态下发的 `client.app.*` 品牌与默认主题配置：[配置](configuration.md)
+- 配置侧边栏变体、页面布局与导航菜单结构：[页面与菜单](pages-and-menus.md)
+- 管理员在后台直接修改品牌 Logo、水印、默认主题与侧栏样式：[使用手册 › 外观](../../../manual/foundation/appearance.md)

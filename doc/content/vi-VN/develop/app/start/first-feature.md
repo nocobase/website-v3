@@ -463,3 +463,10 @@ pnpm check                          # Cổng kiểm tra kỹ thuật đầy đ�
 ```
 
 Để xem đầy đủ các hàm hỗ trợ kiểm thử và cách gỡ lỗi dev cục bộ, đọc [Kiểm thử](../testing.md). Để khám phá chuyên sâu từng tầng, tiếp tục với [Service và container](../server/services-and-container.md), [HTTP route](../server/routes.md) và [CLI ứng dụng](../cli/app-cli.md).
+
+## Bước tiếp theo
+
+- Tìm hiểu sâu về mô hình bảng, quan hệ và migration có phiên bản: [Collection và trường dữ liệu](../database/collections.md), [Migration cơ sở dữ liệu](../database/migrations.md)
+- Tổ chức dịch vụ nghiệp vụ, định tuyến HTTP và lớp bảo vệ phân quyền: [Dịch vụ và container](../server/services-and-container.md), [Định tuyến](../server/routes.md), [Phân quyền](../server/authorization.md)
+- Xây dựng trang giao diện, menu và lời gọi API an toàn kiểu: [Trang và menu](../client/pages-and-menus.md), [Yêu cầu API](../client/api-requests.md)
+- Thiết lập kiểm thử tích hợp Vitest cô lập và kiểm thử E2E Playwright: [Kiểm thử](../testing.md)

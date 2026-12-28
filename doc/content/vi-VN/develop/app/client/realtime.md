@@ -156,9 +156,7 @@ Bên ngoài cây component React (chẳng hạn trong một `ServiceProvider` ph
 
 ## Tài liệu liên quan
 
-- [Thời gian thực](../server/realtime.md): khai báo chủ đề phía máy chủ, kiểm tra lại quyền ở cấp tài nguyên, phát tín hiệu sau khi commit và mở rộng Redis trên bản Enterprise
-- [Yêu cầu API](api-requests.md): `useApiClient`, yêu cầu Repository, TanStack Query và gửi biểu mẫu
-- [Dịch vụ và container](services-and-container.md): `ServiceProvider` phía client, phân giải token trong container và vòng đời khởi động/tắt
-- [Cấu hình](configuration.md): giá trị mặc định trong `client/config/` và ranh giới mục `client` trong `config.yml`
-- [Xác thực và phân quyền](auth.md): theo dõi trạng thái phiên ở frontend và làm mới phân quyền theo thời gian thực
-- [Service token](../../reference/service-tokens.md): tra cứu nhanh đường dẫn import cho các token lõi phía client và server
+- Khai báo chủ đề, xác thực lại tài nguyên, phát tin sau commit và mở rộng Redis phía server: [Thời gian thực](../server/realtime.md)
+- `useApiClient`, truy vấn Repository, TanStack Query và gửi biểu mẫu: [Yêu cầu API](api-requests.md)
+- `ServiceProvider` phía client, phân giải token và vòng đời khởi chạy: [Dịch vụ và container](services-and-container.md)
+- Theo dõi trạng thái phiên và làm mới quyền trực tiếp trên trình duyệt: [Xác thực và phân quyền](auth.md)

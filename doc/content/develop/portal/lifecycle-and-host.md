@@ -197,3 +197,10 @@ Follow two rules when editing ejected files so future upgrades stay maintainable
 ```bash
 pnpm nocobase plugin eject --check
 ```
+
+## Related documentation
+
+- Portal access switches, record policies, and disabled-portal enforcement: [Permissions and boundaries](permissions-and-isolation.md)
+- Lifecycle database migrations, failure recovery, and uninstall retention: [Database extensions](extensions/database.md)
+- General `nocobase plugin eject` contract and upgrade compatibility checks: [Source customization](../plugins/delivery/source-customization.md)
+- End-to-end portal lifecycle verification checklist: [Testing](delivery/testing.md)

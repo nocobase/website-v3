@@ -253,9 +253,7 @@ Siehe [Routen](../app/server/routes.md), [Lesen und Schreiben mit Repository](..
 
 ## Weiterführende Dokumentation
 
-- [Routen](../app/server/routes.md): Durchgängiger Leitfaden für eigene Server-Routen, Middleware und Repository-Endpoints.
-- [API-Anfragen](../app/client/api-requests.md): API-Aufrufe vom Client mit `useApiClient()`, TanStack Query und `useSubmission()`.
-- [Dependency-Injection-Container](../framework/dependency-injection.md): `ServiceContainer`, `ServiceProvider`-Lebenszyklus-Hooks sowie Client- und Server-DI.
-- [Service-Tokens](service-tokens.md): Referenzindex öffentlicher Framework- und integrierter Plugin-Service-Tokens.
-- [Lesen und Schreiben mit Repository](../app/database/repositories.md): `databaseManagerToken`, Repository-Queries, Schreibvorgänge, Transaktionen und Berechtigungs-Policies.
-- [CLI-Referenz](cli.md): `pnpm nocobase`-Befehle einschließlich `openapi check` und `openapi export`.
+- Vollständiger Server-Workflow für eigene Routen, Middleware und Repository-Endpunkte: [Routen](../app/server/routes.md)
+- API-Aufrufe aus React mit `useApiClient()`, TanStack Query und idempotenter Übermittlung: [API-Anfragen](../app/client/api-requests.md)
+- Abfragen, Schreibvorgänge, Transaktionen und Policies hinter Repository-Endpunkten: [Lesen und Schreiben mit Repository](../app/database/repositories.md)
+- Befehle zur OpenAPI-Prüfung und zum Export (`openapi check`, `openapi export`): [CLI-Referenz](cli.md)

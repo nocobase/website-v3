@@ -331,3 +331,9 @@ test('calls /api/portals/<key>, applies portal namespace, and classifies access 
 - **Tailwind 样式类扫描**：若新增页面或组件缺失样式类，检查宿主应用的 Tailwind 扫描源配置是否覆盖 `packages/app-portal-*` 目录。
 
 测试与验收全部通过后，继续阅读[构建与发布](build-and-publish.md)。
+
+## 相关文档
+
+- 门户构建打包、核对归档发布与同步门户专属 Skills：[构建与发布](build-and-publish.md)
+- 门户测试覆盖的权限边界与六态生命周期语义：[权限与边界](../permissions-and-isolation.md)、[生命周期与宿主](../lifecycle-and-host.md)
+- 通用的插件分层测试策略与交付前核对方法：[开发插件 › 测试](../../plugins/delivery/testing.md)

@@ -111,3 +111,10 @@ try {
 | **幂等回执** | 防止网络重试与重复提交触发二次写入 | `executeIdempotentMutation()` + `Idempotency-Key` |
 | **并发锁** | 串行化外部同步、单号分配等临界区 | `@nocobase/app-plugin-concurrency`，多实例可切换 Redis 后端，详见 [并发锁](../server/concurrency.md) |
 | **迁移 / Seed 锁** | 防止多进程同时执行结构迁移或初始化 | `__nocobase_migration_lock` / `__nocobase_seed_lock`，失联超时自动接管，详见 [数据库迁移](migrations.md) |
+
+## 相关文档
+
+- 带权限策略的 Repository 读写与乐观锁（`ifVersion`）：[使用 Repository 读写数据](repositories.md)
+- 事务内同步与提交后异步数据变更事件监听：[数据变更事件](events.md)
+- 跨实例临界区互斥与共享并发锁：[并发锁](../server/concurrency.md)
+- 幂等写接口（`executeIdempotentMutation`）与冲突错误响应规范：[路由](../server/routes.md)

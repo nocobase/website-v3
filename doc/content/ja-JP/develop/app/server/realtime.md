@@ -250,11 +250,7 @@ realtime:
 
 ## 関連ドキュメント
 
-- [リアルタイム購読](../client/realtime.md)：ブラウザー側の `useRealtimeRefresh`、`refreshRealtimeQueries`、および切断からの復旧
-- [トランザクション](../database/transactions.md)：`tx.afterCommit` コミット後コールバックとトランザクション境界
-- [メッセージブローカー](message-broker.md)：データベーストランザクションと原子的に結び付く永続ドメインイベントと冪等消費
-- [バックグラウンドジョブ](jobs.md)：単発の非同期ジョブと定期タスクの実行
-- [キュー](queues.md)：高スループットな負荷平準化とインスタンス横断のレート制限制御消費
-- [設定](configuration.md)：`config.yml` 設定モデルとシークレット管理
-- [サービストークン一覧](../../reference/service-tokens.md)：コアおよびプラグインのサービストークンのインポートパス早見表
-- [クラスター構成概要](../../../manual/operations/cluster/overview.md)：Enterprise 版マルチインスタンスの準備状況チェックと共有インフラ
+- ブラウザー側の `useRealtimeRefresh`、`refreshRealtimeQueries`、再接続リカバリー：[リアルタイム購読](../client/realtime.md)
+- `tx.afterCommit` で永続化確定後にリアルタイム通知を送る：[トランザクション](../database/transactions.md)
+- 再起動をまたいで到達保証が必要な場合の永続ドメインイベント：[メッセージブローカー](message-broker.md)
+- WebSocket リバースプロキシ設定と Enterprise Redis クラスター配信：[マニュアル › リバースプロキシと HTTPS の設定](../../../manual/operations/deployment/reverse-proxy.md)、[マニュアル › クラスター構成概要](../../../manual/operations/cluster/overview.md)

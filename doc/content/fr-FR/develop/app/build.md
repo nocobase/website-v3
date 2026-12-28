@@ -135,3 +135,10 @@ pnpm check                                   # Exécuter la porte complète stat
 ```
 
 Voir [Personnalisation du code source](../plugins/delivery/source-customization.md) pour la maintenance des unités éjectées.
+
+## Documentation associée
+
+- Contrat de déploiement, variables d’environnement et montée en charge multi-instances : [Déploiement](deployment.md)
+- Exécuter les tests unitaires, d’intégration, de contrat et E2E avant la mise en build : [Tests](testing.md)
+- Vérifier et réconcilier les unités de plugins éjectées lors des mises à niveau : [Personnalisation du code source](../plugins/delivery/source-customization.md)
+- Guide d’exploitation pour les mises à niveau et changements d’édition : [Manuel › Mise à niveau de version](../../manual/operations/upgrade.md)

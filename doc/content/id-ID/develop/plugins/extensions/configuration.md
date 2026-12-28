@@ -521,7 +521,7 @@ export default migration;
 
 - Jangan pernah mengganti nama path teks biasa secara langsung menjadi path rahasia (startup akan gagal dengan `CONFIG_STORE_UNSEALABLE`). `seedConfigStoreEntries()` mengabaikan nilai `null` / `undefined`, bersifat idempoten secara default (melewati kunci yang sudah ada kecuali `{ overwrite: true }` dikirimkan), dan membatalkan eksekusi dengan `CONFIG_SECRET_REQUIRES_SEALED_STORE` jika `secret: true` digunakan saat `secrets.keys` belum siap.
 
-## Daftar periksa verifikasi dan dokumentasi terkait
+## Daftar periksa verifikasi
 
 Sebelum memublikasikan plugin, cakup tiga kategori pengujian berikut:
 
@@ -529,10 +529,9 @@ Sebelum memublikasikan plugin, cakup tiga kategori pengujian berikut:
 2. **Pengujian penggabungan client dan keamanan tipe**: verifikasi prioritas `konfigurasi plugin < client/config/ host < client.* server`, override hook `formatTitle`, pelengkapan otomatis path `ClientAppConfig`, serta isolasi `app.config.public`.
 3. **Pengujian konflik dan pengambilalihan**: verifikasi startup gagal ketika dua plugin mengklaim bagian yang sama tanpa `replaces`, pengambilalihan deterministik dengan `replaces` terlepas dari urutan pendaftaran, dan `server/config/` milik host selalu mempertahankan prioritas override tertinggi.
 
-Dokumentasi terkait:
+## Dokumentasi terkait
 
-- Panduan konfigurasi aplikasi: [Konfigurasi server](../../app/server/configuration.md), [Konfigurasi client](../../app/client/configuration.md)
-- Titik masuk server dan client plugin: [Ekstensi Server](server.md), [Ekstensi Client](client.md)
-- Model lima lapis, mesin rekonsiliasi, dan sinkronisasi multi-instans: [Pemuatan konfigurasi](../../framework/configuration-loading.md)
-- Bagian bawaan dan daftar kode galat: [Referensi konfigurasi](../../reference/configuration.md)
-- Perbedaan konfigurasi khusus Portal dan semantik retensi: [Ekstensi konfigurasi Portal](../../portal/extensions/configuration.md)
+- Panduan konfigurasi server dan klien di tingkat aplikasi: [Server › Konfigurasi](../../app/server/configuration.md), [Klien › Konfigurasi](../../app/client/configuration.md)
+- Titik masuk server dan klien untuk plugin: [Ekstensi Server](server.md), [Ekstensi Client](client.md)
+- Model lima lapis, mesin rekonsiliasi, dan referensi bagian bawaan: [Pemuatan konfigurasi](../../framework/configuration-loading.md), [Referensi konfigurasi](../../reference/configuration.md)
+- Batas konfigurasi khusus portal dan semantik retensi saat pencopotan: [Pengembangan portal › Ekstensi konfigurasi](../../portal/extensions/configuration.md)

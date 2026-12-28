@@ -140,5 +140,5 @@ Managed 模式提供五项核心控制面能力：
 - 五层配置合并、`config.preview()` 与热重载：[配置加载机制](configuration-loading.md)
 - 单机生产契约、环境变量与集群部署：[部署](../app/deployment.md)
 - 核心包与商业版插件总览：[核心包与插件索引](../reference/packages-and-plugins.md)
-- 企业版多应用平台操作指南：[多应用](../../manual/platform/multi-app.md)
-- 企业版多租户隔离与远程节点运维：[多租户概览](../../manual/platform/multi-tenant/overview.md)
+- 企业版多应用平台操作指南：[使用手册 › 多应用](../../manual/platform/multi-app.md)
+- 企业版多租户隔离与远程节点运维：[使用手册 › 多租户](../../manual/platform/multi-tenant/overview.md)

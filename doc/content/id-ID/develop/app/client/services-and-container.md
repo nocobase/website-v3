@@ -209,3 +209,10 @@ Tiga aturan keras mengatur `reactProviders`:
 - **Kepemilikan lapisan yang ketat**: mendeklarasikan `layer: 'extension'` di kode aplikasi atau `layer: 'root' | 'application'` di plugin akan melempar galat saat startup.
 - **Pengurutan topologis dalam satu lapisan**: `before` dan `after` mewajibkan ID berkualifikasi paket (`<packageName>:<name>`), tidak dapat merujuk ke provider di lapisan lain, dan menolak siklus.
 - **`QueryClient` paling dalam**: karena `<RoutesQueryClientProvider>` membungkus rute di dalam semua `reactProviders`, **React Provider tidak dapat membaca cache TanStack Query milik rute**. Bagikan state lintas rute melalui layanan klien atau komponen yang dipasang di dalam rute.
+
+## Dokumentasi terkait
+
+- Kontainer injeksi dependensi dan siklus hidup `ServiceProvider` di sisi server: [Server › Layanan dan container](../server/services-and-container.md)
+- Deklarasikan halaman aplikasi, rute bersarang, dan menu navigasi: [Halaman dan menu](pages-and-menus.md)
+- Mesin status kontainer, identitas token, dan penghalang fase startup: [Container dependency injection](../../framework/dependency-injection.md), [Siklus hidup startup](../../framework/startup-lifecycle.md)
+- Indeks service token bawaan untuk klien dan server: [Service token](../../reference/service-tokens.md)

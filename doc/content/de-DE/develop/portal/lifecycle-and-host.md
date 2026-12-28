@@ -197,3 +197,10 @@ Befolgen Sie beim Bearbeiten ausgelagerter Dateien zwei Regeln, damit künftige 
 ```bash
 pnpm nocobase plugin eject --check
 ```
+
+## Weiterführende Dokumentation
+
+- Portal-Zugriffsschalter, Datensatzrichtlinien und Sperren bei deaktivierten Portalen: [Berechtigungen und Grenzen](permissions-and-isolation.md)
+- Datenbankmigrationen im Lebenszyklus, Fehlerbehebung und Datenaufbewahrung: [Datenbankerweiterungen](extensions/database.md)
+- Allgemeiner `nocobase plugin eject`-Vertrag und Upgrade-Kompatibilitätsprüfungen: [Quellcode-Anpassung](../plugins/delivery/source-customization.md)
+- End-to-End-Prüfliste für den gesamten Portal-Lebenszyklus: [Testen](delivery/testing.md)

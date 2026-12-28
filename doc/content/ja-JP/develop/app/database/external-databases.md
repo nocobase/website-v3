@@ -268,4 +268,4 @@ export const crmOrderRoutes = defineRepositoryApiRoutes({
 - メインデータベースのドライバー、接続パラメータ、バージョン制限：[データベース接続と方言](connections-and-dialects.md)
 - テーブル構造定義、マイグレーション、初期データ：[コレクションとフィールド](collections.md)、[データベースマイグレーション](migrations.md)、[初期データとサンプルデータ](seeds.md)
 - Repository 読み書き、権限ポリシー、トランザクション：[Repository によるデータ読み書き](repositories.md)、[トランザクション](transactions.md)
-- データ API の公開とサーバー設定：[ルート](../server/routes.md)、[設定](../server/configuration.md)
+- データ API の公開とサーバー設定：[ルート](../server/routes.md)、[サーバー › 設定](../server/configuration.md)

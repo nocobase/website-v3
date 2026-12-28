@@ -134,7 +134,7 @@ Hono ルーターは登録順にリクエストを照合するため、同名の
 - フェーズバリアと 3 ランタイムの起動順序：[起動ライフサイクル](startup-lifecycle.md)
 - コンテナ状態機械とパッケージ間のトークン統一：[依存性注入コンテナ](dependency-injection.md)
 - 5 層設定マージ、テンプレート不要のプラグイン設定と変種：[設定読み込みの仕組み](configuration-loading.md)
-- プラグイン設定宣言、プラグイン間置換、マイグレーション：[プラグインの設定拡張](../plugins/extensions/configuration.md)
+- プラグイン設定宣言、プラグイン間置換、マイグレーション：[プラグイン開発 › 設定拡張](../plugins/extensions/configuration.md)
 - プラグインパッケージのディレクトリ構成、エクスポート面、メタデータ規約：[プラグイン構成](../plugins/start/plugin-structure.md)
 - `plugin eject` を使ったプラグインページとサーバー API の引き継ぎ：[ソースコードカスタマイズ](../plugins/delivery/source-customization.md)
 - コアパッケージ一覧と組み込みプラグイン概要：[コアパッケージとプラグイン一覧](../reference/packages-and-plugins.md)

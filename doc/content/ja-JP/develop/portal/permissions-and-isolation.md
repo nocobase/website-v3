@@ -228,3 +228,9 @@ router.get('/materials', authz.guard(MATERIALS.view), async (c) => {
 2. `portalAccess` がオンでもページ権限が 0 件の場合、`/portals/<key>` のアクセスが拒否されること。
 3. ページ権限のみでは画面が開けても API が `403` を返し、業務操作のみでは画面が開けず API 呼び出しには行ポリシーが適用されること。
 4. ポータルを無効化またはアンインストールした直後から、無制限管理者や既存 API キーを含む全リクエストが拒否されること。
+
+## 関連ドキュメント
+
+- ポータル API ルートとサービスでの権限ガードとデータポリシー適用：[サーバー拡張](extensions/server.md)、[クライアント拡張](extensions/client.md)
+- ポータルのインストール、無効化、アンインストール状態遷移とホスト連携：[ライフサイクルとホスト](lifecycle-and-host.md)
+- マルチポータル、マルチアプリ、マルチテナントの分離境界と選定基準：[ポータルを書くべき場面](start/when-to-write.md)、[マニュアル › マルチポータル](../../manual/platform/multi-portal.md)

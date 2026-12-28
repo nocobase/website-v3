@@ -184,3 +184,9 @@ const totalRow = await countQuery.executeTakeFirst();
 - **Namensnormalisierung auf Verbindungsebene**: Query akzeptiert logische Bezeichner relativ zur Verbindung (wie `orders` und `orderNo`) und wendet automatisch die Einstellungen `underscored` und `tablePrefix` der Verbindung an. Stellen Sie das Verbindungspräfix nicht manuell voran, und beachten Sie, dass Query keine lokalen `tablePrefix`-Überschreibungen auf Collection-Ebene ausliest.
 - **`BIGINT` gibt Zeichenketten zurück**: Unter den Standardtreibern werden physische `BIGINT`-Spalten (einschließlich Aliase und gejointer Spalten) einheitlich als exakte Zeichenketten zurückgegeben, damit Werte jenseits von `Number.MAX_SAFE_INTEGER` keine Genauigkeit verlieren. Unter SQLite lassen sich automatisch hochzählende `INTEGER`-Spalten auf der Query-Ebene nicht als logisches `bigInt` unterscheiden; nutzen Sie Repository, wenn eine Dekodierung anhand logischer Collection-Typen erforderlich ist.
 - **`DECIMAL` gibt Zeichenketten zurück**: `DECIMAL`-Spalten und Aggregatergebnisse werden einheitlich als Zeichenketten oder `null` zurückgegeben (ohne erzwungene Vereinheitlichung nachgestellter Nullen, sodass `'42.00'` und `'42'` numerisch identisch sind). Vermeiden Sie eine blinde Umwandlung von Geldbeträgen mit `Number()`.
+
+## Weiterführende Dokumentation
+
+- Standard-CRUD mit Relationen und Durchsetzung von Berechtigungsrichtlinien: [Lesen und Schreiben mit Repository](repositories.md)
+- Mehrere Abfragen innerhalb von Datenbanktransaktionen bündeln: [Transaktionen](transactions.md)
+- Dialektunterschiede, Verbindungstreiber und Abfragen auf externen Datenbanken: [Datenbankverbindungen und Dialekte](connections-and-dialects.md), [Externe Datenbanken anbinden](external-databases.md)

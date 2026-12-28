@@ -139,9 +139,9 @@ export class ExternalConfigProvider extends ServiceProvider {
 
 ## 関連ドキュメント
 
-- アプリ側での設定宣言と読み取り：[サーバー設定](../app/server/configuration.md)、[クライアント設定](../app/client/configuration.md)
-- プラグインのテンプレート不要設定、動的変種、マイグレーション：[プラグインの設定拡張](../plugins/extensions/configuration.md)
-- 本番運用の `config.yml` とマスターキーのローテーション：[アプリ設定](../../manual/operations/configuration.md)
+- アプリ側での設定宣言と読み取り：[サーバー › 設定](../app/server/configuration.md)、[クライアント › 設定](../app/client/configuration.md)
+- プラグインのテンプレート不要設定、動的変種、マイグレーション：[プラグイン開発 › 設定拡張](../plugins/extensions/configuration.md)
+- 本番運用の `config.yml` とマスターキーのローテーション：[マニュアル › アプリ設定](../../manual/operations/configuration.md)
 - 既定テンプレートの全 29 組み込みセクション、容量上限、エラーコード：[設定リファレンス](../reference/configuration.md)
 - サーバーの 2 段階起動とフェーズバリア：[起動ライフサイクル](startup-lifecycle.md)
 - プラグインの 3 ランタイム設定と提供内容のアセンブリ：[プラグインのアセンブリ仕組み](plugin-assembly.md)

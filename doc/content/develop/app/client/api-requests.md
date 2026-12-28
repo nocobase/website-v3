@@ -228,3 +228,10 @@ Cover four checks in integration and unit tests:
 2. **List states**: verify `401`, `403`, `500`, empty list, and zero-match filters map to the expected `resolveListState` output and clear stale data on `401/403`.
 3. **Idempotent submit & recovery**: simulate `503 REQUEST_TIMEOUT` or a dropped response to confirm drafts and `pending` persist, retries reuse the exact `Idempotency-Key`, and success clears `sessionStorage`.
 4. **Plain-HTTP compatibility**: verify `createUuid()` and the `copyText()` fallback work outside secure contexts and report feedback via `toaster.show(...)`.
+
+## Related documentation
+
+- Define server routes, Zod validation, and `executeIdempotentMutation`: [Routes](../server/routes.md)
+- Response envelopes, error codes, pagination, and `Idempotency-Key` headers: [HTTP API specification](../../reference/http-api.md)
+- Refresh TanStack Query caches automatically from WebSocket topic events: [Realtime subscriptions](realtime.md)
+- Client session state and permission checks around API calls: [Authentication and authorization](auth.md)

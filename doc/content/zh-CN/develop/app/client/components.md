@@ -159,3 +159,10 @@ yes n | pnpm exec shadcn add @nocobase/auth-forms
 7. **`sidebar.tsx`**（导出 `SidebarExpandedScope`，供个人设置弹窗模式使用）
 
 升级上游组件时，先通过 `pnpm exec shadcn diff <name>` 检查差异，再手工合并到业务定制代码中并运行 `pnpm lint` 与 `pnpm test` 验证。
+
+## 相关文档
+
+- 语义主题变量、亮暗色切换与紧凑/默认密度预设：[主题与样式](themes-and-styles.md)
+- 注册页面路由、布局、弹窗/抽屉呈现方式与菜单入口：[页面与菜单](pages-and-menus.md)
+- 为组件文案、轻提示与空状态接入前端多语言翻译：[多语言](i18n.md)
+- NocoBase UI 组件库的业务区块与页面形态总览：[使用手册 › UI 组件库](../../../manual/foundation/ui-components.md)

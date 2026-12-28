@@ -156,9 +156,7 @@ Outside the React component tree (such as in a client `ServiceProvider`, an in-a
 
 ## Related documentation
 
-- [Realtime](../server/realtime.md): server topic declarations, resource-level re-authorization, post-commit publishing, and Enterprise Redis scaling
-- [API requests](api-requests.md): `useApiClient`, Repository requests, TanStack Query, and form submissions
-- [Services and container](services-and-container.md): client `ServiceProvider`, container token resolution, and start/stop lifecycle
-- [Configuration](configuration.md): `client/config/` defaults and the `client` section boundary in `config.yml`
-- [Authentication and authorization](auth.md): frontend session state monitoring and realtime permission refresh
-- [Service tokens](../../reference/service-tokens.md): quick lookup of import paths for core client and server tokens
+- Server-side topic declarations, resource re-checks, post-commit publishing, and Redis scaling: [Realtime](../server/realtime.md)
+- `useApiClient`, Repository queries, TanStack Query, and form submissions: [API requests](api-requests.md)
+- Client `ServiceProvider`, container token resolution, and lifecycle hooks: [Services and container](services-and-container.md)
+- Session state monitoring and live permission refresh in the browser: [Authentication and authorization](auth.md)

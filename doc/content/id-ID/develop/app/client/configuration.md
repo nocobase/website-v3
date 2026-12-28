@@ -210,7 +210,7 @@ Saat administrator menyesuaikan nama aplikasi, merek, skema warna default, atau 
 
 ## Dokumentasi terkait
 
-- Deklarasi konfigurasi server, variabel lingkungan, dan pembaruan langsung: [Server > Konfigurasi](../server/configuration.md)
-- Konfigurasi dan override plugin dua sisi tanpa templat: [Mengembangkan plugin > Ekstensi konfigurasi](../../plugins/extensions/configuration.md)
+- Deklarasi konfigurasi server, variabel lingkungan, dan pembaruan langsung: [Server › Konfigurasi](../server/configuration.md)
+- Konfigurasi dan override plugin dua sisi tanpa templat: [Pengembangan plugin › Ekstensi konfigurasi](../../plugins/extensions/configuration.md)
 - Kontainer klien, provider, dan penyuntikan HTML: [Layanan dan kontainer](services-and-container.md), [Pemuatan konfigurasi](../../framework/configuration-loading.md)
 - Bagian bawaan dan kamus `client.*`: [Referensi konfigurasi](../../reference/configuration.md)

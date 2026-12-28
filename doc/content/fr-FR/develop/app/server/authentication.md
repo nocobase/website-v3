@@ -331,9 +331,8 @@ Dans les déploiements multi-applications Enterprise, l'application principale p
 
 ## Documentation associée
 
-- [Autorisation](authorization.md) : déclarations de permissions de pages et d'actions, règles de données à quatre couches et gardes d'autorisation d'endpoints
-- [Routes](routes.md) : API personnalisées, validation des requêtes, `executeIdempotentMutation` et contrats OpenAPI
-- [Authentification et autorisation](../client/auth.md) : hooks de session frontend, actions de connexion sans interface et gardes de routes client
-- [Personnalisation du code source](../../plugins/delivery/source-customization.md) : éjection des pages et routes d'authentification ou de gestion des utilisateurs pour personnalisation du code source
-- [Tokens de services](../../reference/service-tokens.md) : référence rapide des chemins d'import des tokens de services principaux et de plugins
-- [Authentification](../../../manual/foundation/authentication.md) et [Utilisateurs](../../../manual/foundation/users.md) : guides de configuration dans l'interface administrateur et d'exploitation
+- Permissions de pages et d’actions, règles de données et gardes d’autorisation : [Autorisation](authorization.md)
+- Routes API personnalisées, validation, mutations idempotentes et contrats OpenAPI : [Routes](routes.md)
+- Hooks de session frontend, actions de connexion et gardes de routes client : [Authentification et autorisation](../client/auth.md)
+- Éjecter les pages et endpoints d’authentification ou d’utilisateurs pour personnalisation : [Personnalisation du code source](../../plugins/delivery/source-customization.md)
+- Configuration des méthodes de connexion, clés API et comptes dans l’interface admin : [Manuel › Authentification](../../../manual/foundation/authentication.md), [Manuel › Utilisateurs](../../../manual/foundation/users.md)

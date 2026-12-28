@@ -226,3 +226,10 @@ Ketika satu permintaan menyentuh beberapa tabel dan mengoperasikan beberapa Repo
 
 - **`connection.withPolicies(policies, principal)`**: meneruskan kebijakan per tabel yang terikat ke dalam transaksi secara otomatis sambil mempertahankan kapabilitas koneksi tingkat rendah.
 - **`connection.restrict(policies, principal)`**: mengembalikan handle basis data terbatas yang hanya mengizinkan akses ke Collection yang tercantum dalam peta kebijakan, cocok untuk modul terisolasi atau tidak tepercaya.
+
+## Dokumentasi terkait
+
+- Definisikan collection logis, tipe field, dan relasi: [Collection dan field](collections.md)
+- Tulis join kustom, CTE, dan agregasi pelaporan: [Kueri tingkat rendah dengan Query](query.md)
+- Transaksi atomik, penguncian optimistik, dan peristiwa perubahan data: [Transaksi](transactions.md), [Event perubahan data](events.md)
+- Hasilkan kebijakan cakupan baris dan daftar izin field dari penjaga otorisasi: [Otorisasi](../server/authorization.md)

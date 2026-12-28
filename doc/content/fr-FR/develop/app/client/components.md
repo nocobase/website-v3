@@ -159,3 +159,10 @@ Les **7** fichiers suivants dans `client/components/ui/` contiennent des intégr
 7. **`sidebar.tsx`** (exporte `SidebarExpandedScope`, indispensable au mode boîte de dialogue des paramètres personnels)
 
 Lors de la mise à niveau des primitives amont, inspectez les différences avec `pnpm exec shadcn diff <name>`, fusionnez manuellement les changements et vérifiez avec `pnpm lint` et `pnpm test`.
+
+## Documentation associée
+
+- Tokens de thème sémantiques, modes clair/sombre et préréglages de densité : [Thèmes et styles](themes-and-styles.md)
+- Enregistrer routes, mises en page, dialogues, tiroirs et entrées de menu : [Pages et menus](pages-and-menus.md)
+- Internationaliser les libellés de composants, toasts et états vides : [Internationalisation](i18n.md)
+- Présentation des blocs et usages de la bibliothèque de composants UI : [Manuel › Bibliothèque de composants UI](../../../manual/foundation/ui-components.md)

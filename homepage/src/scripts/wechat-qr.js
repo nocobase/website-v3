@@ -1,10 +1,10 @@
 /* 中文官网微信咨询二维码（方案三 + 6 位数字咨询码）：
    1. 联系页（data-wechat-qr="contact"）：
-      - 桌面端页面加载后直接渲染清晰可扫的动态 SVG 二维码，指向 /zh-CN/wechat-connect/?c=<6位数字咨询码>&s=<首次来源>&m=<媒介>&v=<首次版本>...，
+      - 桌面端直接渲染清晰可扫的动态 SVG 二维码，指向 /zh-CN/wechat-connect/?c=<6位数字咨询码>&s=<首次来源>&m=<媒介>&v=<首次版本>...，
         访客举起手机直接扫即可完成归因，联系页本身不展示咨询码；
-      - 手机端 / 微信内直接展示清晰原微信二维码方便长按识别，并在长按（contextmenu）时记录意向事件。
+      - 手机端 / 微信内渲染「添加顾问微信」按钮，点击直接跳转到 /zh-CN/wechat-connect/，免去在手机上截屏扫码的步骤。
    2. 扫码落地页（data-wechat-qr="landing"，即 /zh-CN/wechat-connect/）：
-      - 手机扫码打开后立即上报 wechat_qr_scan（携带桌面端首次来源、V2/V3 版本、着陆页、站内里程碑与咨询码）；
+      - 手机扫码或点击按钮打开后立即上报 wechat_qr_scan（携带首次来源、V2/V3 版本、着陆页、站内里程碑与咨询码）；
       - 将 6 位数字咨询码与一键复制按钮置于顶部第一步高亮展示，紧随其后展示高清个人微信二维码引导长按识别。 */
 import { renderSVG } from 'uqr';
 
@@ -79,13 +79,14 @@ export function buildScanUrl(code, attr = {}) {
   return `${origin}/zh-CN/wechat-connect/?${params.toString()}`;
 }
 
-function isMobileOrWechat() {
-  const ua = navigator.userAgent || '';
-  if (/MicroMessenger|Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
-  if (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches) {
-    return true;
-  }
-  return window.innerWidth > 0 && window.innerWidth < 768;
+export function isMobileOrWechat(uaOverride) {
+  const ua =
+    typeof uaOverride === 'string'
+      ? uaOverride
+      : typeof navigator !== 'undefined'
+        ? navigator.userAgent || ''
+        : '';
+  return /MicroMessenger|Android|iPhone|iPad|iPod|Mobile/i.test(ua);
 }
 
 function bindCopyButton(btn, code, placement) {
@@ -111,6 +112,7 @@ function initContactBoxes() {
     if (box.dataset.bound) return;
     box.dataset.bound = '1';
 
+    const stage = box.querySelector('.wx-qr-stage');
     const frame = box.querySelector('[data-wx-frame]');
     const meta = box.querySelector('[data-wx-meta]');
     const hintEl = box.querySelector('[data-wx-hint]');
@@ -118,10 +120,10 @@ function initContactBoxes() {
 
     const code = getConsultCode();
     const attr = getAttr();
+    const scanUrl = buildScanUrl(code, attr);
     const mobile = isMobileOrWechat();
 
     if (!mobile) {
-      const scanUrl = buildScanUrl(code, attr);
       const svg = renderSVG(scanUrl, { ecc: 'M', border: 2 });
       const slot = document.createElement('div');
       slot.className = 'wx-qr-svg';
@@ -131,25 +133,16 @@ function initContactBoxes() {
       frame.innerHTML = '';
       frame.appendChild(slot);
       if (hintEl) hintEl.textContent = '微信扫码添加顾问';
+      if (meta) meta.hidden = false;
     } else {
-      if (hintEl) hintEl.textContent = '长按二维码识别添加顾问微信';
-      let trackedPress = false;
-      frame.addEventListener('contextmenu', () => {
-        if (trackedPress) return;
-        trackedPress = true;
-        if (window.nbTrack) {
-          window.nbTrack('wechat_qr_scan', {
-            consult_code: code,
-            orig_source: attr.first_source || '(direct)',
-            orig_medium: attr.first_medium || '(none)',
-            orig_version: attr.first_version || 'v3',
-            device_mode: 'mobile_longpress',
-          });
-        }
-      });
+      if (stage) stage.hidden = true;
+      if (meta) meta.hidden = true;
+      const btn = document.createElement('a');
+      btn.className = 'wx-mobile-btn';
+      btn.href = `${scanUrl}&dm=mobile_btn`;
+      btn.textContent = '添加顾问微信';
+      box.appendChild(btn);
     }
-
-    if (meta) meta.hidden = false;
   });
 }
 
@@ -168,6 +161,7 @@ function initLandingPage() {
   const origLanding = (q.get('lp') || '/').slice(0, 80);
   const origMilestones = (q.get('ms') || '').slice(0, 80);
   const origClientId = (q.get('cid') || '').slice(0, 40);
+  const deviceMode = (q.get('dm') || '').slice(0, 24);
 
   if (window.nbTrack) {
     window.nbTrack('wechat_qr_scan', {
@@ -179,6 +173,7 @@ function initLandingPage() {
       orig_landing: origLanding,
       orig_milestones: origMilestones,
       orig_client_id: origClientId,
+      ...(deviceMode ? { device_mode: deviceMode } : {}),
     });
   }
 

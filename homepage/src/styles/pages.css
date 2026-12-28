@@ -23,6 +23,8 @@
 .wx-qr-svg svg { width: 100%; height: 100%; display: block; }
 .wx-qr-meta { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
 .wx-qr-hint { margin: 0; font-weight: 500; color: var(--ink); }
+.ct dd a.wx-mobile-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 8px; background: var(--brand); color: #fff; font-size: 14px; font-weight: 500; line-height: 1.2; text-decoration: none; transition: background .15s ease; }
+.ct dd a.wx-mobile-btn:hover { background: var(--brand-hover); text-decoration: none; }
 
 .wx-land { padding: 24px 0 48px; display: flex; justify-content: center; }
 .wx-land-card { width: 100%; max-width: 392px; padding: 22px 20px 24px; border: 1px solid var(--rule); border-radius: 16px; background: var(--card); text-align: center; }

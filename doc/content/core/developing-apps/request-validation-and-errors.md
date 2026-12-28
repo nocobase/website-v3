@@ -1,6 +1,7 @@
 ---
 title: Request validation and error handling
 description: Validate request input, distinguish field errors from business failures and unexpected exceptions, and verify responses and stored data with an order API.
+deprecated: true
 ---
 
 The order API example supports listing, creating and editing orders. Requests are validated before the business service checks customer availability and whether an order can be edited. Failures use a standard error body so clients can identify a field or explain a business restriction. Find the [example source and run instructions](#example-source-and-running) at the end.

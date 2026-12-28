@@ -1,6 +1,7 @@
 ---
 title: Server localization
 description: Configure server locale resources, choose request and recipient languages, override plugin wording and return localized error messages.
+deprecated: true
 ---
 
 Server-generated mail, notifications and exports use `server/locales/`. These resources load independently of `client/locales/`: a key available on a page must still be declared on the server.

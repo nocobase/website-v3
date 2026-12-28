@@ -1,6 +1,7 @@
 ---
 title: プラグインのコマンドを組み込む
 description: 既存のプラグインのコマンドを cli/plugins.ts で登録し、名前空間、開発用コマンド、ビルドフック、デプロイ時の動作を確認します。
+deprecated: true
 ---
 
 プラグインは `./cli` の入口からコマンドを公開します。アプリは `cli/plugins.ts` で提供内容を選びます。このガイドではアプリ側での登録と利用を扱います。プラグインのコマンドの実装とエクスポートについては [CLI を拡張する](../extension-development/extend-command-line.md) を参照してください。

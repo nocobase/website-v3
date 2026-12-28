@@ -1,6 +1,7 @@
 ---
 title: Build reliable enterprise apps with NocoBase 3
 metaDescription: NocoBase Core is the open-source foundation for developing and running business systems with AI, and NocoBase Studio is the governance platform where people and agents develop together.
+deprecated: true
 ---
 
 ## Introduction

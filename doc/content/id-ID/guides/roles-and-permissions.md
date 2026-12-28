@@ -1,6 +1,7 @@
 ---
 title: Peran dan izin
 metaDescription: "Masuk dengan masing-masing dari ketiga akun dan cocokkan dengan matriks izin pada dokumen desain, agar karyawan hanya melihat datanya sendiri, tombol mengikuti peran, dan API menolak pelampauan izin yang sama."
+deprecated: true
 ---
 
 Bab ini memeriksa setiap butir terhadap matriks izin di bagian 6 [dokumen desain](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md) dengan berganti-ganti akun, lalu meminta agen memperbaiki ketidaksesuaian yang Anda temukan.

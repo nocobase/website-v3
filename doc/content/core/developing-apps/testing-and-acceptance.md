@@ -1,6 +1,7 @@
 ---
 title: Testing
 description: Test components, APIs, commands, and databases, then verify the UI and complete workflows with Playwright, an Agent, and manual checks.
+deprecated: true
 ---
 
 ## What to test in an application

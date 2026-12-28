@@ -1,6 +1,7 @@
 ---
 title: Querying and manipulating data
 description: Use Repositories for business records, relations, pagination, transactions and bulk operations, and decide when to use Query.
+deprecated: true
 ---
 
 Start data access with a Repository. It understands Collection fields and relations and supports reading, creating and changing business records. Query operates on tables and result sets, for reports and aggregations that Repository cannot express. Both require callers to establish identity and permissions first.

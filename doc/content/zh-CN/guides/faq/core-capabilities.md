@@ -1,5 +1,6 @@
 ---
 title: "NocoBase 3 只是 Skills 吗？用户、组织和权限需要自己开发吗？"
+deprecated: true
 ---
 
 NocoBase Core 提供应用运行时、数据库等基础库，以及认证、用户、权限、文件和通知等插件。Skills 指引 Agent 使用这些能力开发应用，应用运行时仍依赖 Core，并非只有一组提示词。

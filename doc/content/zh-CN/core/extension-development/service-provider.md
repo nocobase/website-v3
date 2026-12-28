@@ -1,6 +1,7 @@
 ---
 title: ServiceProvider 与服务生命周期
 description: 一起理解前后端的服务契约、Token、容器注册与生命周期。
+deprecated: true
 ---
 
 ServiceProvider 把插件提供的服务接入 App 的容器，并管理服务需要的启动与清理工作。前端和后端使用相同的基本机制，但运行在不同环境，容器和实例互不共享。

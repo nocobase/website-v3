@@ -1,6 +1,7 @@
 ---
 title: 审批目录文件
 description: 审批目录 approvals/<key>/ 中各文件的格式：approval.json、model.json、flow.json、permissions.json、locales、人员文件和测试用例。
+deprecated: true
 ---
 
 每个审批是应用仓库里 `approvals/<key>/` 下的一组文本文件，目录名就是审批的 key。`pnpm nocobase approvals check` 按格式检查每个文件，并给出文件、行号和 JSON 路径；以检查结果为准。本页用一个费用报销审批做例子：经理审批，金额超过 1000 美元时再由财务审批，最后抄送应付会计。

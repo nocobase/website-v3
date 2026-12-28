@@ -1,6 +1,7 @@
 ---
 title: Plugin Skills
 description: Describe public capabilities for App Agents and maintain, synchronize and verify plugin Skills.
+deprecated: true
 ---
 
 A plugin Skill tells an App Agent which implemented capabilities exist, which public entries to call, who owns the data and how to verify success. It neither implements the feature nor registers the plugin automatically.

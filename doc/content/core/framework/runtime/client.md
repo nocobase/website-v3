@@ -1,5 +1,6 @@
 ---
 title: Client runtime
+deprecated: true
 ---
 
 The client runtime composes configuration, services, plugins, routes and React extensions into a browser application. Apps and plugins contribute to the same runtime; the application decides the final layout and components.

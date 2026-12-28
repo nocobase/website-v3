@@ -1,6 +1,7 @@
 ---
 title: テスト
 description: コンポーネント、API、コマンド、データベースをテストし、Playwright、Agent、手動操作で UI と業務フロー全体を検証します。
+deprecated: true
 ---
 
 ## アプリケーションでテストする内容

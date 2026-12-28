@@ -1,6 +1,7 @@
 ---
 title: "En quoi NocoBase diffère-t-il du vibe coding ?"
 metaDescription: "Comparez le vibe coding direct et la création de systèmes métier avec NocoBase Core et Studio : briques prêtes à l'emploi, standards d'architecture, workflows de développement, tests qualité et collaboration d'équipe."
+deprecated: true
 ---
 
 Le vibe coding accélère considérablement le développement logiciel. Mais dès qu'un projet comporte une logique métier complexe, plusieurs intervenants et plusieurs années d'évolution, du code généré par l'IA seul ne suffit plus. Vous avez également besoin d'un socle applicatif fiable, de workflows structurés et de tests qualité automatisés.

@@ -1,6 +1,7 @@
 ---
 title: "API キー"
 description: "API キーを発行・取り消し、連携の権限を制限します。"
+deprecated: true
 ---
 
 ## 機能

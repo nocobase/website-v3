@@ -1,6 +1,7 @@
 ---
 title: 测试
 description: 编写组件、接口、命令和数据库测试，通过 Playwright、Agent 和人工操作验证 UI 与完整业务流程。
+deprecated: true
 ---
 
 ## 应用可以测试哪些内容

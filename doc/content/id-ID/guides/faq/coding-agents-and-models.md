@@ -1,5 +1,6 @@
 ---
 title: "Bisakah saya tetap menggunakan agen coding dan model pilihan saya?"
+deprecated: true
 ---
 
 Ya. NocoBase tidak mewajibkan satu penyedia model tertentu. Dengan Core, Anda dapat menggunakan alat coding seperti Claude Code atau Codex di direktori aplikasi Anda dan meminta agen mengikuti panduan pengembangan serta Skills proyek. Lihat [Kembangkan aplikasi pertama Anda](../../getting-started/develop-your-first-app.md).

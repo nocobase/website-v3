@@ -1,5 +1,6 @@
 ---
 title: "Où trouver de l'aide pour l'installation, le développement ou les tâches ?"
+deprecated: true
 ---
 
 Identifiez d'abord si le problème survient dans votre application métier ou dans le workflow de développement de Studio, puis ouvrez le guide de dépannage correspondant.

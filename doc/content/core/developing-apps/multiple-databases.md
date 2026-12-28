@@ -1,6 +1,7 @@
 ---
 title: Multiple database connections
 description: Configure named connections, organize their migrations and Seeds, and select connections explicitly at runtime.
+deprecated: true
 ---
 
 An application can use several database connections. This guide stores application data in `main` and separate analytics data in `analytics`; the app manages both schemas. Connection names correspond to `database/<connection>/`, not automatic module or tenant isolation.

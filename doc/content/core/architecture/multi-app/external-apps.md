@@ -1,5 +1,6 @@
 ---
 title: Connect existing applications
+deprecated: true
 ---
 
 ## Choose a link or single sign-on

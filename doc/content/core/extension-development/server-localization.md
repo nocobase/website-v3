@@ -1,6 +1,7 @@
 ---
 title: Server localization
 description: Declare plugin Server resources and use the correct namespace and language in requests and background jobs.
+deprecated: true
 ---
 
 Plugins maintain Server copy in `server/locales/` and contribute it through `locales` in `server/plugin.ts`. Client pages use separate [Client resources](localization.md); registering the Client plugin does not register Server resources.

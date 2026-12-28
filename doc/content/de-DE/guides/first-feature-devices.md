@@ -1,6 +1,7 @@
 ---
 title: "Erste Funktion: das Geräteverzeichnis"
 metaDescription: Lassen Sie den Agenten das Geräteverzeichnis auf Basis des Design-Dokuments umsetzen, testen Sie es in der laufenden Anwendung und fordern Sie gezielte Anpassungen an.
+deprecated: true
 ---
 
 Der erste Schritt im Design-Dokument ist das Geräteverzeichnis. Die Anforderungen stehen bereits im [Dokument](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md), sodass der Prompt lediglich darauf verweisen muss.

@@ -1,6 +1,7 @@
 ---
 title: 設定リファレンス
 description: ファイルと環境変数の優先順位、よく使うセクション、ブラウザーから見える値、独自のルール、検証のコマンド。
+deprecated: true
 ---
 
 設定は、アプリと組み込まれたモジュールが一緒に定義します。このページは既定のテンプレートのよく使うフィールドの索引です。インストールされたアプリのメタデータの全体は、`pnpm nocobase config variables --json` で確認してください。開発の流れについては [アプリの設定（config.yml）](../developing-apps/configuration-and-settings.md) を参照してください。

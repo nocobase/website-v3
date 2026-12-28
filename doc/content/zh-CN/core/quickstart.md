@@ -1,6 +1,7 @@
 ---
 title: 快速开始
 metaDescription: "通过 Coding Agent 或命令行创建并启动 NocoBase Core 应用，在几分钟内进入本地开发。"
+deprecated: true
 ---
 
 通过 Coding Agent 或命令行创建一个 NocoBase Core 应用并在本地运行。

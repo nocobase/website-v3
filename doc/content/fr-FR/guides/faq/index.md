@@ -1,5 +1,6 @@
 ---
 title: "Foire aux questions"
+deprecated: true
 ---
 
 ## Produit et sélection

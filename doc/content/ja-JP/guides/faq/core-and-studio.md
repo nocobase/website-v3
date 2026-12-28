@@ -1,5 +1,6 @@
 ---
 title: "Core を使うには Studio のインストールが必要ですか？"
+deprecated: true
 ---
 
 必要ありません。Core 単体でも、アプリのディレクトリで Claude Code や Codex などのコーディングツールを使って業務機能を開発し、チームでテスト、レビュー、デプロイを進められます。[Core で最初のアプリを開発する](../../getting-started/develop-your-first-app.md)から始めてください。

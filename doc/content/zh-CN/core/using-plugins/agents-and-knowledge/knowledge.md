@@ -1,6 +1,7 @@
 ---
 title: "知识库"
 description: "接入知识空间、文档版本、搜索、权限和变更审阅。"
+deprecated: true
 ---
 
 ## 提供的能力

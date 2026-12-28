@@ -1,6 +1,7 @@
 ---
 title: Manage deployment nodes and instances
 metaDescription: In the operations monitor, view each deployment node's state, details and resources, handle node problems and resource limits, configure default nodes, maintenance and node variables, and view, filter and operate instances.
+deprecated: true
 ---
 
 Platform-hosted tenant instances run on **deployment nodes**. The platform includes a local node, `Local Host`, which runs on the same server as the platform. When you need more resources, or want to place some customers on a separate server, [connect remote nodes](remote-nodes.md).

@@ -1,6 +1,7 @@
 ---
 title: HTTP 路由与接口
 description: 注册服务端 Web 路由、自定义 API 和 Repository 数据接口，处理页面、重定向、下载、权限与接口文档。
+deprecated: true
 ---
 
 应用可以直接返回 HTML、重定向和文件，也可以提供供页面或其他客户端调用的 JSON 接口。下面用 Product Catalog 示例展示这些用法；[完整源码与启动方式](#示例源码与运行)见文末。

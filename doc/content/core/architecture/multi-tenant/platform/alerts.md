@@ -1,6 +1,7 @@
 ---
 title: Configure alerts and notifications
 metaDescription: View and handle operations alerts, learn each alert's default threshold, choose who receives alerts and whom to notify when nobody handles them, and silence alerts during maintenance or temporarily.
+deprecated: true
 ---
 
 Every minute the platform checks instances, nodes, resources, licenses and backups. When a threshold is reached, it raises an alert and notifies the people you choose. Alerts are viewed and handled in the **Alerts** tab of the **Operations monitor**, where recipients and thresholds are also set.

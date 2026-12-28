@@ -1,6 +1,7 @@
 ---
 title: Xây dựng ứng dụng doanh nghiệp đáng tin cậy với NocoBase 3
 metaDescription: "NocoBase Core là nền móng mã nguồn mở để phát triển và vận hành các hệ thống nghiệp vụ cùng AI, còn NocoBase Studio là nền tảng quản trị nơi con người và các agent cùng nhau phát triển phần mềm."
+deprecated: true
 ---
 
 ## Giới thiệu

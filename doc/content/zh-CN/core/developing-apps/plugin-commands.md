@@ -1,6 +1,7 @@
 ---
 title: 接入插件命令
 description: 通过 cli/plugins.ts 接入已有插件的命令，理解命名空间、开发命令、构建钩子和部署验证。
+deprecated: true
 ---
 
 插件通过 `./cli` 入口提供命令，应用在 `cli/plugins.ts` 中选择接入哪些贡献。本篇关注应用侧的安装、注册与使用；命令实现和插件发布契约见[命令行扩展](../extension-development/extend-command-line.md)。

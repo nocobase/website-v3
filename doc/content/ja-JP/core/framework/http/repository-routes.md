@@ -1,5 +1,6 @@
 ---
 title: Repository のデータ API
+deprecated: true
 ---
 
 `defineRepositoryApiRoutes()` は、選んだコレクションの Repository の操作に対して HTTP のエンドポイントを宣言します。クライアントは `api.repository(name)` を呼び出し、サーバーが照会の入力を解析し、ポリシーを適用し、Repository を呼び出して、標準の結果を返します。アプリとプラグインは同じ宣言を使います。

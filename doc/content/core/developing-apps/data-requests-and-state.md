@@ -1,6 +1,7 @@
 ---
 title: Data requests and state
 description: Use the application API Client, template list hooks, and useSubmission to synchronize queries, handle request races, recover submissions, and refresh saved data.
+deprecated: true
 ---
 
 The Customer Directory example follows data through search, pagination, details, and editing: query conditions belong in the URL, records come from the server, and unsaved fields stay in the form. It uses a real database, application permissions, and mutation receipts; demonstration controls introduce slow requests, rejected writes, and lost responses. [Source and setup](#example-source-and-setup) are at the end.

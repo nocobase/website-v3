@@ -1,6 +1,7 @@
 ---
 title: Server-side services
 description: Define and register reusable services, call them from HTTP, application commands and jobs, and manage policies, transactions and lifecycle.
+deprecated: true
 ---
 
 ## Service responsibilities

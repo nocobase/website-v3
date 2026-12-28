@@ -1,5 +1,6 @@
 ---
 title: Develop and deploy child applications
+deprecated: true
 ---
 
 ## Create a child project

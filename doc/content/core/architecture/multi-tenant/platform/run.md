@@ -1,6 +1,7 @@
 ---
 title: Deploy the platform
 metaDescription: Deploy the platform from the delivered image with Docker Compose, enter the License Key, confirm the platform time zone and deployment node, connect external monitoring, and upgrade the platform.
+deprecated: true
 ---
 
 ## Prepare for deployment

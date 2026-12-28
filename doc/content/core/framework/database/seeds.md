@@ -1,6 +1,7 @@
 ---
 title: Seed data
 description: Install defaults with defineSeed, handling existing records, configuration, optional samples, history and retries.
+deprecated: true
 ---
 
 Seeds install initial records an application or plugin needs, such as default states and categories. Schema changes and upgrade backfills belong in [Migrations](migrations.md); business services handle everyday records such as user-created orders.

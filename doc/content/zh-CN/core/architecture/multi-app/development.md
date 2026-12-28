@@ -1,5 +1,6 @@
 ---
 title: 开发与部署子应用
+deprecated: true
 ---
 
 ## 创建子应用项目

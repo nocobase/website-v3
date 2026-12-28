@@ -1,6 +1,7 @@
 ---
 title: 升级 NocoBase Core
 description: 使用 Agent 或手动合并新模板，升级应用使用的 NocoBase Core，保留业务代码并验证数据与权限。
+deprecated: true
 ---
 
 本文介绍如何升级当前应用使用的 NocoBase Core 及相关依赖。升级在应用源码项目中进行；完成验证后，再按照原来的方式[部署应用](../deployment/choose-a-deployment-method.md)。

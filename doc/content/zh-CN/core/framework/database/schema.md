@@ -1,6 +1,7 @@
 ---
 title: 数据表与字段
 description: 使用 CollectionBuilder 创建和修改集合、字段、索引与约束，并检查命名、元数据和数据库能力。
+deprecated: true
 ---
 
 `CollectionBuilder` 把逻辑集合定义转换为数据库结构，并同步模型所需的元数据。应用和插件都在 [Migration](migrations.md) 的 `up({ builder })`、`down({ builder })` 中使用它；以下代码片段均放在这些回调中。

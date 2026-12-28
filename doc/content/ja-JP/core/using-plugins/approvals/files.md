@@ -1,6 +1,7 @@
 ---
 title: 承認ディレクトリのファイル
 description: "承認ディレクトリ approvals/<key>/ の各ファイルの形式: approval.json、model.json、flow.json、permissions.json、locales、ユーザーファイル、テストケース。"
+deprecated: true
 ---
 
 各承認は、アプリリポジトリの `approvals/<key>/` にある一連のテキストファイルで、ディレクトリ名が承認のキーです。`pnpm nocobase approvals check` は各ファイルを形式に沿ってチェックし、ファイル、行番号、JSON パスを示します。最終的にはチェック結果に従ってください。このページでは経費精算の承認を例にします。マネージャーが承認し、金額が 1000 ドルを超える場合は財務も承認し、最後に買掛金担当に CC します。

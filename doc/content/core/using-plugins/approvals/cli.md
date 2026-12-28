@@ -1,6 +1,7 @@
 ---
 title: Command line and configuration
 description: Approval command line, config.yml settings and environment variables, permissions and error codes.
+deprecated: true
 ---
 
 ## CLI

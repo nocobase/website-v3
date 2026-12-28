@@ -1,6 +1,7 @@
 ---
 title: Mettre en production
 metaDescription: "En prenant le lancement de l'inventaire des équipements comme exemple, déployez sur l'environnement de staging hébergé par Studio après fusion pour que l'équipe teste d'abord, sélectionnez les tâches de cette version parmi celles en attente de publication et créez le tag dans le dépôt, puis déployez sur votre propre serveur avec le guide de déploiement de Studio et consignez la version en production."
+deprecated: true
 ---
 
 Maintenant que le projet est dans Studio, chaque étape de mise en ligne apparaît sur la page **Releases** du projet : dans quel environnement se trouve une évolution, quelles tâches composent cette version et quelle version tourne en production.

@@ -1,6 +1,7 @@
 ---
 title: "Application foundation"
 description: "Inspect integrated Core capabilities, usage evidence and business-module associations."
+deprecated: true
 ---
 
 ## Capabilities

@@ -1,6 +1,7 @@
 ---
 title: "最初の機能：デバイス台帳"
 metaDescription: 設計書に基づいてエージェントにデバイス台帳を構築させ、動作中のアプリで試して、修正を依頼します。
+deprecated: true
 ---
 
 設計書の最初のステップはデバイス台帳です。要件はすでに [設計書](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md) に書かれているので、プロンプトではそれを指し示すだけで済みます。

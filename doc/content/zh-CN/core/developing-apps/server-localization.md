@@ -1,6 +1,7 @@
 ---
 title: 服务端多语言
 description: 配置服务端语言资源，在请求和后台消息中选择语言，覆盖插件文案并返回本地化错误提示。
+deprecated: true
 ---
 
 服务端生成的邮件、通知和导出内容使用 `server/locales/`。它与 `client/locales/` 独立加载：页面上能翻译的 key，服务端仍需声明。

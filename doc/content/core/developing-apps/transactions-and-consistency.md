@@ -1,6 +1,7 @@
 ---
 title: Transactions and data consistency
 description: Define service transaction boundaries and verify rollback, concurrency and cross-connection or external effects.
+deprecated: true
 ---
 
 A transaction commits or rolls back a group of operations on one database connection. Organize it around a business result, such as checking that a task and target project are eligible before saving an assignment.

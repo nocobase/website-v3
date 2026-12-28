@@ -2,6 +2,7 @@
 title: 監査ログ
 description: 業務操作の監査を設定し、システム設定でログを確認、絞り込み、エクスポートします。
 minimumEdition: enterprise
+deprecated: true
 ---
 
 ## 提供する機能

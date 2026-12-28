@@ -1,5 +1,6 @@
 ---
 title: Background jobs
+deprecated: true
 ---
 
 Use `@nocobase/jobs` for work that should outlive an HTTP request. Resolve `jobExecutorServiceToken` from `@nocobase/app-server/jobs` to obtain executors scoped to a plugin or business area.

@@ -2,6 +2,7 @@
 title: Org chart and reporting
 description: "Integrate the Enterprise departments plugin: how it plugs into the Community edition's extension points, placing the org chart and reporting pages, querying direct superiors and reporting chains with fallback, handling paused direct superiors, reading and exporting the change log, and planning upgrades, downgrades and re-enabling."
 minimumEdition: enterprise
+deprecated: true
 ---
 
 ## Capabilities

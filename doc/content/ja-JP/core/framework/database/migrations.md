@@ -1,6 +1,7 @@
 ---
 title: データベースのマイグレーション
 description: マイグレーションを定義し、マイグレーションのコンテキストでスキーマと過去のデータを変更し、順序、トランザクション、ロールバック、チェックサムを理解します。
+deprecated: true
 ---
 
 マイグレーションは、固定のスキーマや過去のデータの変更を記録します。アプリとプラグインは、同じ `defineMigration()` の API を使います。ファイルの場所と組み込みについては、[テーブルを作成してデータを初期化する](../../developing-apps/data-models-and-migrations.md) と [プラグインのデータベースのリソース](../../extension-development/database-and-migrations.md) を参照してください。

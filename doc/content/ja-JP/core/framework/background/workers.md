@@ -1,5 +1,6 @@
 ---
 title: Worker スレッド
+deprecated: true
 ---
 
 [バックグラウンドジョブ](jobs.md)と[タスクキュー](task-queues.md)のハンドラーは、既定ではメインスレッドで実行されます。ハンドラーの中で長い同期処理を行うとイベントループがブロックされ、処理が終わるまでアプリは他のリクエストに応答できません。`@nocobase/jobs` と `@nocobase/queue` はどちらも `createWorker` を提供しており、こうした処理を Node.js の Worker スレッドで実行できます。投入、再試行、終了の流れはそのまま使えます。どちらも `@nocobase/worker-thread` を基盤としており、Node.js 24 以降が必要です。

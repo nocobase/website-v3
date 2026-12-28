@@ -1,6 +1,7 @@
 ---
 title: 开发门户
 metaDescription: 了解门户的目录结构，用 definePortalRoutes 声明页面、授权和导航，调整门户布局，用 definePortalApiRoutes 定义门户接口并在页面中调用。
+deprecated: true
 ---
 
 下面以[快速开始](quickstart.md)中生成的库存门户（`@nocobase/app-portal-inventory`，地址 `/portals/inventory`）为例，给它加一个物料页面和对应的接口。门户是应用中的本地包，随应用一起构建和部署；页面沿用 shadcn/ui 组件约定，优先复用应用已有的组件和 NocoBase UI Library。

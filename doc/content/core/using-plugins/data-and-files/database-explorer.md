@@ -1,6 +1,7 @@
 ---
 title: "Database explorer"
 description: "Inspect application connections, Collection definitions and physical schemas."
+deprecated: true
 ---
 
 ## Capabilities

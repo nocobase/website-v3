@@ -1,6 +1,7 @@
 ---
 title: React Context and Providers
 description: Define plugin display preferences, contribute a React Provider and verify shared state and mounting scope.
+deprecated: true
 ---
 
 This article gives announcement pages a compact-display preference, connecting `contexts.ts`, a Provider component and `react-providers/`. React owns the state; no database, API or ServiceProvider is needed. General Context usage belongs in [UI components and interactions](../developing-apps/pages-and-interactions.md); mounting and ordering belong in [React Provider registration](../framework/runtime/react-providers.md).

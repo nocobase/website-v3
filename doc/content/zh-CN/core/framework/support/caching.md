@@ -1,5 +1,6 @@
 ---
 title: 缓存
+deprecated: true
 ---
 
 `@nocobase/caching` 提供带命名空间的缓存、计数器和布隆过滤器。应用使用 `@nocobase/app-server/caching` 的 `cachingToken` 复用宿主实例；缓存用于加速读取，不能成为业务数据唯一来源。

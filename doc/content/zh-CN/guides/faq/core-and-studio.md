@@ -1,5 +1,6 @@
 ---
 title: "使用 Core 必须安装 Studio 吗？"
+deprecated: true
 ---
 
 不必。你可以只使用 Core，在应用目录中通过 Claude Code、Codex 等编码工具开发业务功能，并由团队自行组织测试、评审和部署。开始操作见[用 Core 开发第一个应用](../../getting-started/develop-your-first-app.md)。

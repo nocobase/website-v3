@@ -1,6 +1,7 @@
 ---
 title: Construire des applications d'entreprise fiables avec NocoBase 3
 metaDescription: NocoBase Core est le socle open source pour développer et exécuter des systèmes métier avec l'IA, et NocoBase Studio est la plateforme de gouvernance où humains et agents développent ensemble.
+deprecated: true
 ---
 
 ## Introduction

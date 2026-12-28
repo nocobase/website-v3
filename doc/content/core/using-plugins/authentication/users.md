@@ -1,6 +1,7 @@
 ---
 title: "User management"
 description: "Integrate user administration, invitations, role assignments and preferences."
+deprecated: true
 ---
 
 ## Capabilities

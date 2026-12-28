@@ -1,5 +1,6 @@
 ---
 title: "Lassen sich entwickelte Anwendungen eigenständig deployen und betreiben?"
+deprecated: true
 ---
 
 Ja. Eine auf Core aufgebaute Geschäftsanwendung kann nach dem Deployment auf Ihren eigenen Servern laufen. Die täglichen Geschäftsanfragen laufen nicht über Studio. Wer Studio für die Entwicklung nutzt, muss die Produktivanwendung nicht innerhalb von Studio betreiben.

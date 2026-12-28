@@ -1,6 +1,7 @@
 ---
 title: Background jobs and scheduled execution
 description: Define and submit background jobs, configure schedules, retries and graceful recovery, and choose an execution backend.
+deprecated: true
 ---
 
 Use `JobExecutor` to generate reports in the background while the business entry point acknowledges the request. Use `ScheduleExecutor` to trigger work at a fixed interval or a specified time each day. Business code generates the report, handles repeated execution and saves the result.

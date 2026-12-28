@@ -1,6 +1,7 @@
 ---
 title: 组件与样式
 description: 组织插件组件、接入宿主样式与主题、公开组件，并按需通过 UI Registry 分发源码资产。
+deprecated: true
 ---
 
 开发应用和插件时，前端组件可以自由编写和组织，唯一约束是**基础组件使用 shadcn**。构建模块化界面时，优先参考 [NocoBase UI Library](https://ui.nocobase.com/) 中的组件和区块。

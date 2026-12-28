@@ -2,6 +2,7 @@
 title: Custom form pages
 minimumEdition: professional
 description: Write a form page for an approval step with steps/*.tsx — when you need one, the @nocobase/approval-ui components, common patterns, what a page can import, compiling and previewing, limits and a complete expense claim example.
+deprecated: true
 ---
 
 Each step's form is generated from the field permissions by default, with no code. Custom form pages come with Pro: when the generated form is not enough, write a form page for the step: a React component that only decides how the fields are laid out and shown. The approval plugin still handles the form state, the action buttons, comments and submission, and the field permissions still decide what can be seen and written.

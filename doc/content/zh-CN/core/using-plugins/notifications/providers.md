@@ -1,6 +1,7 @@
 ---
 title: "通知渠道"
 description: "配置邮件、飞书群机器人、钉钉群机器人与短信通知渠道。"
+deprecated: true
 ---
 
 ## 提供的能力

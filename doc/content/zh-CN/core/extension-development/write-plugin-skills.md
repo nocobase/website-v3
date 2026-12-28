@@ -1,6 +1,7 @@
 ---
 title: 插件 Skill
 description: 为 App Agent 描述插件的公开能力，维护、同步并验证插件 Skill。
+deprecated: true
 ---
 
 插件 Skill 是给使用插件的 Agent 的说明：有哪些已经实现的能力、从哪个公开入口调用、由谁维护数据，以及如何判断操作成功。它不负责实现功能，也不会自动注册插件。

@@ -1,6 +1,7 @@
 ---
 title: Command-line reference
 description: Application command entry points, source/deployment differences, configuration, databases, plugins and JSON output.
+deprecated: true
 ---
 
 This page covers the application's `nocobase` command. Separate tools create apps and plugins or install production releases: see [Create an app](../../getting-started/develop-your-first-app.md#create-and-start-the-application), [Create a plugin](../extension-development/create-plugin.md) and [Deploy with PM2](../tutorials/deploy-with-app-installer.md).

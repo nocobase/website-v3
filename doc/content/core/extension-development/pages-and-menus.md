@@ -1,6 +1,7 @@
 ---
 title: Pages, routes and menus
 description: Add plugin pages, navigation and nested views in an App, with default routes and access rules.
+deprecated: true
 ---
 
 A plugin contributes pages through route declarations, which also supply the App's menus. This article builds a help center with one sidebar entry and two views: Guide and FAQ. Refreshing or sharing a link preserves the selected view.

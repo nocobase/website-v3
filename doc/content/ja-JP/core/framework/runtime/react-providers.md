@@ -1,5 +1,6 @@
 ---
 title: React の Provider の登録とマウント
+deprecated: true
 ---
 
 React の Provider は、フォーム、テーマ、共有の操作の状態など、ページのツリーのコンテキストを提供します。`children` を受け取る React コンポーネントで、アプリのサービスを登録する ServiceProvider とは役割が異なります。

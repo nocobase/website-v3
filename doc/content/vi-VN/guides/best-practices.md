@@ -1,6 +1,7 @@
 ---
 title: Trau chuốt yêu cầu và làm việc hằng ngày trong Studio
 metaDescription: "Những thói quen thực tế giúp định hình yêu cầu rõ ràng, đặt câu hỏi trực tiếp về dự án và tiếp nhận yêu cầu mạch lạc từ các phòng ban khác vào NocoBase Studio."
+deprecated: true
 ---
 
 ## Trong Studio, hãy trao đổi kỹ yêu cầu trước khi tạo issue

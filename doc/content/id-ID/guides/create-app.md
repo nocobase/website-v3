@@ -1,6 +1,7 @@
 ---
 title: Membuat aplikasi
 metaDescription: "Minta agen membuat aplikasi NocoBase dengan SQLite di direktori kosong, masuk ke aplikasi, kenali AGENTS.md, aturan, skills, dan App foundation bawaannya, lalu buat commit Git pertama."
+deprecated: true
 ---
 
 Halaman ini membuat aplikasi ITAM `itam-lite`. Setiap halaman berikutnya akan terus mengembangkan aplikasi di atas proyek ini.

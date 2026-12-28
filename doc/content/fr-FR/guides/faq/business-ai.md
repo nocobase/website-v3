@@ -1,5 +1,6 @@
 ---
 title: "Comment ajouter un assistant IA à mon application ? Puis-je réutiliser les employés IA ?"
+deprecated: true
 ---
 
 Le plugin Agents ajoute à une application métier les conversations IA, les connexions aux modèles, les Skills et les appels d'outils. Il s'adresse aux utilisateurs de l'application, un rôle différent de celui d'un agent de code modifiant le code source dans votre répertoire de développement. Voir le [plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md).

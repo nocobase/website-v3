@@ -1,6 +1,7 @@
 ---
 title: "应用底座"
 description: "查看应用已接入的 Core 能力、使用证据和业务模块关联。"
+deprecated: true
 ---
 
 ## 提供的能力

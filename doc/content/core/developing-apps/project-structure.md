@@ -1,6 +1,7 @@
 ---
 title: Project structure
 description: Find the pages, APIs, migrations, tests and plugins in your application.
+deprecated: true
 ---
 
 ## Directory overview

@@ -1,5 +1,6 @@
 ---
 title: "Can I use NocoBase without knowing how to code?"
+deprecated: true
 ---
 
 You can participate in application development by describing business needs in natural language, asking an agent to implement them, and trying the result. For customer management, for example, specify which details to store, which customers sales staff can see, and what managers can do. The agent implements the features; you confirm the business rules and accept the result.

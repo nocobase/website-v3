@@ -1,6 +1,7 @@
 ---
 title: Approval actions
 description: See the supported approval actions and their settings for applicants, handlers, added signers, CC recipients and administrators, and add custom actions to approvals with plugin code.
+deprecated: true
 ---
 
 ## Supported actions

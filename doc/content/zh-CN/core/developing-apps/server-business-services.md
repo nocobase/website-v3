@@ -1,6 +1,7 @@
 ---
 title: 服务端服务
 description: 定义和注册可复用的服务，在 HTTP、应用命令和后台任务中调用，并处理权限策略、事务与生命周期。
+deprecated: true
 ---
 
 ## 服务的职责

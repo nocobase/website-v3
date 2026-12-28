@@ -1,5 +1,6 @@
 ---
 title: "Can developers take over an application built with AI?"
+deprecated: true
 ---
 
 Yes. People and AI can also alternate development work. A Core application's pages, APIs, business logic, and database migrations live in your source repository. Developers can edit, test, and release the application directly, without converting the project into another format.

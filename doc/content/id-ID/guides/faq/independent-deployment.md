@@ -1,5 +1,6 @@
 ---
 title: "Bisakah aplikasi yang dikembangkan di-deploy dan dijalankan secara independen?"
+deprecated: true
 ---
 
 Ya. Aplikasi bisnis yang dibangun di atas Core dapat berjalan di server Anda sendiri setelah deployment. Permintaan bisnis sehari-hari tidak melewati Studio. Menggunakan Studio untuk pengembangan tidak mengharuskan aplikasi produksi berjalan di dalam Studio.

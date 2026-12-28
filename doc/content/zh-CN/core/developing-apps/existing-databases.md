@@ -1,6 +1,7 @@
 ---
 title: 接入已有数据库
 description: 以 external 连接读取已有结构，补充元数据与关联，并验证命名映射和访问权限。
+deprecated: true
 ---
 
 如果数据库结构由 CRM、ERP 等其他系统维护，应用可以通过 `schemaManagement: 'external'` 接入。框架读取已有结构，再叠加应用维护的元数据；不通过这个连接运行迁移、Seed 或 Builder DDL。

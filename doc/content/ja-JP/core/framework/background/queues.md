@@ -1,5 +1,6 @@
 ---
 title: メッセージキュー
+deprecated: true
 ---
 
 `@nocobase/message-broker` は、アプリ内、アプリ間、アプリと外部システムの間でメッセージを公開・受信します。業務コードはパブリッシャーと購読の論理名だけを使い、どのミドルウェアでメッセージを運ぶか、どのエクスチェンジやキューに対応させるかはアプリの設定で決めます。Default テンプレートには、ホストのメッセージブローカーサービスと、Outbox と Inbox を提供する `@nocobase/app-plugin-message-broker` が登録済みです。

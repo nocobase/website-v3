@@ -1,6 +1,7 @@
 ---
 title: FAQ
 description: Common questions about apps, plugins, UI assets, configuration, commands, databases, upgrades and deployment.
+deprecated: true
 ---
 
 ## Should a feature live in the app or a plugin?

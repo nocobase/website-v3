@@ -1,5 +1,6 @@
 ---
 title: NocoBase 2 et NocoBase 3
+deprecated: true
 ---
 
 ## Produits et approches de développement

@@ -1,6 +1,7 @@
 ---
 title: "Files"
 description: "Integrate file uploads, metadata, content access and previews."
+deprecated: true
 ---
 
 ## Capabilities

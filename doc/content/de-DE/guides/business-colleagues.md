@@ -1,6 +1,7 @@
 ---
 title: Fachkollegen einbinden
 metaDescription: Laden Sie den Asset-Manager in Studio ein, damit er in My sessions Anforderungen in Fachsprache formuliert und unter My issues Rückfragen beantwortet, Entscheidungen trifft und Ergebnisse abnimmt – ganz ohne eigenen Agenten zu installieren.
+deprecated: true
 ---
 
 Die Anforderung zur Geräteinventur kam vom Asset-Manager – trotzdem waren Sie die Person, die sie weitergereicht, Rückfragen beantwortet und das Ergebnis abgenommen hat. Auf dieser Seite laden Sie Xu Ning, den Asset-Manager (einen Fachkollegen), direkt in das Projekt `itam-lite` ein: So kann Xu Ning Anforderungen direkt in der Studio-Weboberfläche einreichen, fachliche Rückfragen der Agenten beantworten und Ergebnisse selbst abnehmen – ohne Code zu schreiben oder einen Agenten zu installieren.

@@ -1,6 +1,7 @@
 ---
 title: Mematangkan permintaan dan bekerja sehari-hari di Studio
 metaDescription: "Kebiasaan praktis untuk mematangkan permintaan, menanyakan hal seputar proyek, dan membawa kebutuhan lintas tim yang jelas ke NocoBase Studio."
+deprecated: true
 ---
 
 ## Di Studio, diskusikan permintaan terlebih dahulu sebelum membuat issue

@@ -1,6 +1,7 @@
 ---
 title: "邮箱"
 description: "连接用户邮箱，收发邮件、同步历史并集成邮箱工作台与团队邮箱。"
+deprecated: true
 ---
 
 ## 提供的能力

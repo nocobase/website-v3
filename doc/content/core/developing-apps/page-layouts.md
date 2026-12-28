@@ -1,6 +1,7 @@
 ---
 title: Page layouts
 description: Compose page containers, responsive columns, application shells and child views using a product catalog example, with predictable scrolling and navigation.
+deprecated: true
 ---
 
 Business pages compose existing containers, headings and content areas. The application shell owns branding, navigation and global actions. These components are application-owned source, with shadcn conventions for interactive components. See [UI components and interactions](pages-and-interactions.md) for adding components.

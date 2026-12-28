@@ -1,5 +1,6 @@
 ---
 title: "Können Entwickler eine mit KI erstellte Anwendung übernehmen?"
+deprecated: true
 ---
 
 Ja. Menschen und KI können die Entwicklungsarbeit auch im Wechsel fortführen. Die Seiten, APIs, Geschäftslogik und Datenbankmigrationen einer Core-Anwendung liegen direkt in Ihrem Quellcode-Repository. Entwickler können die Anwendung unmittelbar bearbeiten, testen und veröffentlichen, ohne das Projekt in ein anderes Format konvertieren zu müssen.

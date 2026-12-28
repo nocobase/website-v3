@@ -1,5 +1,6 @@
 ---
 title: "Pertanyaan yang sering diajukan"
+deprecated: true
 ---
 
 ## Produk dan pemilihan

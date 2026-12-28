@@ -1,5 +1,6 @@
 ---
 title: WebSocket protocols and adapters
+deprecated: true
 ---
 
 `@nocobase/app-websocket` defines the socket interface shared by hosts and applications and adapts Node HTTP Server upgrades. Prefer [Realtime topics](topics.md) for page updates; use this layer when implementing a host or another protocol.

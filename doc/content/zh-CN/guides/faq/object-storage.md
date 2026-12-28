@@ -1,5 +1,6 @@
 ---
 title: "文件可以存到阿里云 OSS 等对象存储吗？"
+deprecated: true
 ---
 
 可以。Core 的文件存储基础库提供原生 `oss` 驱动，也支持 `s3` 驱动连接 S3 兼容服务。文件插件在存储驱动之上提供文件记录、上传、下载和访问控制，见[文件存储与驱动](../../core/framework/file-storage.md)及[文件管理](../../core/using-plugins/data-and-files/file-management.md)。

@@ -1,6 +1,7 @@
 ---
 title: 前后端服务接入
 description: 将共用服务契约接入客户端和服务端容器，明确应用、插件、请求与组件的资源归属。
+deprecated: true
 ---
 
 `@nocobase/service-provider` 为应用和插件提供同一套容器、Token 与生命周期机制。浏览器和服务端各自拥有容器；“共享契约”不表示共享跨网络的实例。

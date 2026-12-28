@@ -1,6 +1,7 @@
 ---
 title: What is NocoBase 3
 metaDescription: "NocoBase is the open-source platform for enterprises to build and run business systems with AI. People define needs and make decisions; agents write code and execute; NocoBase keeps systems reliable and the process under control."
+deprecated: true
 ---
 
 NocoBase is the open-source platform for enterprises to build and run business systems with AI. People define needs and make decisions; agents write code and execute; NocoBase keeps systems reliable and the process under control.

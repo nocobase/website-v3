@@ -1,6 +1,7 @@
 ---
 title: "Default data access"
 description: "Configure default data access while preserving operation permissions."
+deprecated: true
 ---
 
 ## Capabilities

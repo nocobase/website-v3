@@ -1,5 +1,6 @@
 ---
 title: "アプリに AI アシスタントを追加するには？従来の AI 従業員は使えますか？"
+deprecated: true
 ---
 
 Agents プラグインで、業務アプリに AI 会話、モデル接続、Skills、ツール呼び出しを追加できます。アプリ利用者に機能を提供するもので、開発ディレクトリ内のコードを変更する Coding Agent とは用途が異なります。[Agents プラグイン](../../core/using-plugins/agents-and-knowledge/agents.md)を参照してください。

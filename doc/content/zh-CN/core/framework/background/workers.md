@@ -1,5 +1,6 @@
 ---
 title: Worker 线程
+deprecated: true
 ---
 
 [后台任务](jobs.md)和[任务队列](task-queues.md)的处理函数默认运行在主线程。处理函数中的长时间同步计算会阻塞事件循环，在计算结束前，应用无法响应其他请求。`@nocobase/jobs` 和 `@nocobase/queue` 都提供 `createWorker`，可以把这类计算放到 Node.js 的 Worker 线程中运行，同时保留原有的投递、重试和关闭流程。两者都基于 `@nocobase/worker-thread`，要求 Node.js 24 或更高版本。

@@ -1,5 +1,6 @@
 ---
 title: Database overview
+deprecated: true
 ---
 
 `@nocobase/db` provides logical models, data access, schema evolution and transactions. Dialect packages connect specific databases; the application runtime owns configuration, resource discovery and lifecycle.

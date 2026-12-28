@@ -1,6 +1,7 @@
 ---
 title: プラグインを作成する
 description: 既存のアプリの中で @nocobase/create-plugin を使い、ローカルのプラグインのひな形を生成して、機能を選び、workspace につなぎます。エージェントを使う方法と使わない方法があります。
+deprecated: true
 ---
 
 まず [アプリを作成](../../getting-started/develop-your-first-app.md#アプリを作成して起動する) し、その依存関係をインストールします。プラグインはこのアプリの `packages/` ディレクトリの下に生成され、アプリと一緒に開発、ビルドされます。

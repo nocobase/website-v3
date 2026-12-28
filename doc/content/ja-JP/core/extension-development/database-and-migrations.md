@@ -1,6 +1,7 @@
 ---
 title: データベースのリソースとマイグレーション
 description: プラグインのマイグレーションとシードのディレクトリを宣言し、アプリの既定の接続に組み込んで、ビルド、インストール、アップグレードを確認します。
+deprecated: true
 ---
 
 プラグインは、Server の宣言でマイグレーションとシードを提供し、インストールしたアプリがそれを実行します。この例では、`notice-data` にお知らせのカテゴリーの辞書を追加します。モデリング、Context、実行のルールはアプリと共通です。[テーブルとフィールド](../framework/database/schema.md)、[データベースのマイグレーション](../framework/database/migrations.md)、[シードデータ](../framework/database/seeds.md) を参照してください。

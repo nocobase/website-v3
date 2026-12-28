@@ -1,5 +1,6 @@
 ---
 title: "Apakah NocoBase 3 hanya berupa Skills? Apakah saya harus membangun pengguna, organisasi, dan izin sendiri?"
+deprecated: true
 ---
 
 NocoBase Core menyediakan runtime aplikasi, pustaka fondasi seperti lapisan basis data, serta plugin untuk autentikasi, pengguna, otorisasi, file, dan notifikasi. Skills memandu agen dalam memanfaatkan kapabilitas tersebut. Aplikasi yang berjalan tetap bergantung pada Core; NocoBase 3 bukan sekadar kumpulan prompt.

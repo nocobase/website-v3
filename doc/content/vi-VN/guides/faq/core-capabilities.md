@@ -1,5 +1,6 @@
 ---
 title: "NocoBase 3 có phải chỉ là bộ Skills không? Tôi có cần tự xây dựng người dùng, cơ cấu tổ chức và phân quyền không?"
+deprecated: true
 ---
 
 NocoBase Core cung cấp runtime ứng dụng, các thư viện nền tảng như tầng cơ sở dữ liệu cùng các plugin về xác thực, người dùng, phân quyền, tệp tin và thông báo. Bộ Skills hướng dẫn agent cách sử dụng những năng lực này. Ứng dụng khi chạy vẫn phụ thuộc vào Core chứ không chỉ là một tập hợp prompt.

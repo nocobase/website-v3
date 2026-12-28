@@ -1,6 +1,7 @@
 ---
 title: Learning path
 metaDescription: "Explore the documentation map and choose a reading route for app development, Studio collaboration, complete projects, and deployment."
+deprecated: true
 ---
 
 ## Documentation map

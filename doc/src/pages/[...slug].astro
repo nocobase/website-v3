@@ -33,9 +33,12 @@ if (page.placeholder && empty) {
   hint = other ? ui.untranslated.replace('{href}', site.urlOf(other.code, key)).replace('{current}', name(lang)).replace('{language}', name(other.code)) : ui.unwritten;
 }
 
-// Previous / next: only inside the section (inside an app, only that app's pages), and only between pages that are written
+// Previous / next: only inside the section (inside an app, only that app's pages), and only between active pages that are written
 const appDir = menuEntryDir(site, { sectionId: page.section, pageKey: key });
-const order = section.order.filter(k => !site.page(lang, k)!.placeholder && (!appDir || k.startsWith(appDir)));
+const order = section.order.filter(k => {
+  const item = site.page(lang, k)!;
+  return !item.placeholder && !item.deprecated && (!appDir || k.startsWith(appDir));
+});
 const i = order.indexOf(key);
 const link = (k?: string) => (k ? { href: site.urlOf(lang, k), title: site.page(lang, k)!.title } : undefined);
 const prev = i > 0 ? link(order[i - 1]) : undefined;

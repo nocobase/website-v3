@@ -1,6 +1,7 @@
 ---
 title: Database migrations
 description: Define migrations, change schema and historical data through Migration Context, and understand ordering, transactions, rollback and checksums.
+deprecated: true
 ---
 
 A Migration records a fixed schema or historical data change. Applications and plugins use the same `defineMigration()` API. For file locations and integration, see [Create tables and initialize data](../../developing-apps/data-models-and-migrations.md) and [Plugin database resources](../../extension-development/database-and-migrations.md).

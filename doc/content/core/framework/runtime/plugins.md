@@ -1,5 +1,6 @@
 ---
 title: Plugin loading and extensions
+deprecated: true
 ---
 
 Plugins declare contributions through public entries and are explicitly assembled by the target application. Dependency installation, runtime registration and business integration are separate steps.

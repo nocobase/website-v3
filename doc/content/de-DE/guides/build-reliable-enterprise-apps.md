@@ -1,6 +1,7 @@
 ---
 title: Zuverlässige Enterprise-Anwendungen mit NocoBase 3 entwickeln
 metaDescription: NocoBase Core ist das Open-Source-Fundament für die Entwicklung und den Betrieb von Geschäftssystemen mit KI, und NocoBase Studio ist die Governance-Plattform, auf der Menschen und Agenten gemeinsam entwickeln.
+deprecated: true
 ---
 
 ## Einführung

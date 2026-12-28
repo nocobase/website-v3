@@ -1,6 +1,7 @@
 ---
 title: アプリのコマンドを書く
 description: cli/commands に AppCommand クラスを書き、アプリのサービスにアクセスし、パスと JSON 出力を扱い、デプロイ環境でコマンドを確認します。
+deprecated: true
 ---
 
 アプリが所有するコマンドは `cli/commands/` に置きます。データのエクスポート、診断、一度きりの保守に使います。たとえば `pnpm nocobase app statuses export` は、ステータス辞書を読み取ってファイルに保存します。

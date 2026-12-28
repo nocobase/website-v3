@@ -1,5 +1,6 @@
 ---
 title: NocoBase 2 与 NocoBase 3
+deprecated: true
 ---
 
 ## 产品与开发方式的区别

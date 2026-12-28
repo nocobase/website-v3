@@ -1,5 +1,6 @@
 ---
 title: ID generation
+deprecated: true
 ---
 
 `@nocobase/snowflake` produces time-ordered JavaScript-safe integer IDs. Applications share a generator through `idGeneratorToken` from `@nocobase/app-server/id-generator`.

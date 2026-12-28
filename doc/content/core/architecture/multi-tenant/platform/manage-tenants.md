@@ -1,6 +1,7 @@
 ---
 title: Manage tenants
 metaDescription: In the tenant details on the platform, edit basic information, adjust portal licenses and renew with a recorded basis, view resources and usage, manage tenant administrators, troubleshoot, and suspend or delete tenants.
+deprecated: true
 ---
 
 After provisioning, day-to-day maintenance happens in the tenant details. Click a tenant's name in **Tenants** to open them.

@@ -1,6 +1,7 @@
 ---
 title: 部署上线
 metaDescription: 让 Agent 用应用自带的 Dockerfile 构建 itam-lite 镜像，在服务器上用 Docker Compose 运行；配置、数据和镜像分开保存，上线后应用独立运行。
+deprecated: true
 ---
 
 开发时 itam-lite 跑在 `pnpm dev` 里，用的是开发数据库。这一篇把它用 Docker 部署到服务器，独立运行。应用自带 `Dockerfile` 和部署技能 `nocobase-deployment`，Agent 照着做。Docker 和 PM2 两种方式怎样选，见 [选择部署方式](../core/deployment/choose-a-deployment-method.md)。

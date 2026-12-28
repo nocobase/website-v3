@@ -1,6 +1,7 @@
 ---
 title: Migrate legacy portals
 metaDescription: Restore the application's default layout and migrate existing portals to a package manifest, client-declared routes and PortalLayout.
+deprecated: true
 ---
 
 ## Identify portals that need migration

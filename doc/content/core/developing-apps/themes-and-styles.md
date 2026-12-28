@@ -1,6 +1,7 @@
 ---
 title: Themes and styles
 description: Build components with semantic styles, customize theme presets, switch appearance through hooks, and configure defaults for new visitors.
+deprecated: true
 ---
 
 Build business interfaces with the application's existing shadcn components and semantic theme tokens. Change colors, spacing, fonts, and radii in the theme files so lists, forms, and dialogs adapt together. NocoBase UI Library components and business blocks follow the same component conventions.

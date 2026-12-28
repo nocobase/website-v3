@@ -1,5 +1,6 @@
 ---
 title: Single sign-on and business permissions
+deprecated: true
 ---
 
 ## Platform identities and child accounts

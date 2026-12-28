@@ -1,5 +1,6 @@
 ---
 title: 概要
+deprecated: true
 ---
 
 ## マルチアプリが適している場面

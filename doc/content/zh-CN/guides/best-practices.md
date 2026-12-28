@@ -1,6 +1,7 @@
 ---
 title: 在 Studio 中梳理需求与日常协作
 metaDescription: 用 NocoBase Studio 梳理需求、围绕项目提问，以及跨团队提出清晰需求的实用技巧。
+deprecated: true
 ---
 
 ## 在 Studio 里先聊清楚需求，再建任务

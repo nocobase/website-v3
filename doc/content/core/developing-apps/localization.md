@@ -1,6 +1,7 @@
 ---
 title: Localization
 description: Organize application translations, format localized data, add languages and configure the default locale.
+deprecated: true
 ---
 
 Use `client/locales/` to organize application copy and reuse the existing translation and language-switching mechanisms. Menus, forms, empty states and errors should follow the same locale. For appearance, see [Themes and styles](themes-and-styles.md).

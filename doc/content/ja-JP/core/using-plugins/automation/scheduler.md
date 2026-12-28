@@ -1,6 +1,7 @@
 ---
 title: "定期タスク"
 description: "業務のスケジュールを宣言し、起動の記録を確認し、実行を制御します。"
+deprecated: true
 ---
 
 ## 機能

@@ -1,6 +1,7 @@
 ---
 title: Authentication, permissions and data scopes
 description: Authenticate application endpoints, declare business operations, and enforce record and field access through Repository policies.
+deprecated: true
 ---
 
 In the Customer Access example, sales representatives maintain their own customers and change the customer associated with their orders. Read-only sales users can only view records. The app uses real authentication, authorization and database storage, with the default template's shadcn components and user/role administration. See [Example source and setup](#example-source-and-setup) for the complete app.

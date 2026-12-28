@@ -1,6 +1,7 @@
 ---
 title: 项目结构
 description: 了解 NocoBase 应用的主要目录，以及页面、接口、数据和测试分别写在哪里。
+deprecated: true
 ---
 
 ## 目录概览

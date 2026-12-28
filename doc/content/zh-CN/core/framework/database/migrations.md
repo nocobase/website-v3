@@ -1,6 +1,7 @@
 ---
 title: 数据库迁移
 description: 定义迁移，使用 Migration Context 修改结构和历史数据，并理解执行顺序、事务、回退与校验和。
+deprecated: true
 ---
 
 Migration 记录一次固定的结构或历史数据变更。应用与插件使用同一个 `defineMigration()` API；文件位置和资源接入分别见[建表与数据初始化](../../developing-apps/data-models-and-migrations.md)和[插件数据库资源](../../extension-development/database-and-migrations.md)。

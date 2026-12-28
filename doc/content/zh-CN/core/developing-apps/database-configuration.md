@@ -1,6 +1,7 @@
 ---
 title: 使用不同数据库创建应用
 metaDescription: 使用已有数据库连接信息创建 NocoBase 应用，配置 SQLite、PostgreSQL、MySQL、SQL Server、Oracle 及商业数据库驱动。
+deprecated: true
 ---
 
 ## 准备数据库连接信息

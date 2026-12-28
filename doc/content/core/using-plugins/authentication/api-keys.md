@@ -1,6 +1,7 @@
 ---
 title: "API keys"
 description: "Issue and revoke API keys and constrain integration permissions."
+deprecated: true
 ---
 
 ## Capabilities

@@ -1,6 +1,7 @@
 ---
 title: 業務のサービスと ServiceProvider
 description: プラグインのサービスの実装、Token、Provider を整理し、取り決めを API、コマンド、ほかのプラグインに公開します。
+deprecated: true
 ---
 
 この記事では、お知らせのプラグインに、HTTP、CLI、ほかのプラグインが共有するテキストのプレビューのサービスを追加します。`services/` が実装を、`tokens.ts` が公開の取り決めを持ち、`providers/` がそれらをアプリのコンテナに登録します。データベースや Client のコードは必要ありません。

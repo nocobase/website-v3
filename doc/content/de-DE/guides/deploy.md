@@ -1,6 +1,7 @@
 ---
 title: Anwendung bereitstellen
 metaDescription: Lassen Sie den Agenten mit dem eigenen Dockerfile der Anwendung ein Image für itam-lite bauen und per Docker Compose auf einem Server starten – Konfiguration, Daten und Image bleiben sauber getrennt, und nach dem Go-live läuft die Anwendung eigenständig.
+deprecated: true
 ---
 
 Während der Entwicklung läuft `itam-lite` über `pnpm dev` mit der Entwicklungsdatenbank. In diesem Kapitel stellen Sie die Anwendung mit Docker auf einem Server bereit, wo sie eigenständig läuft. Die Anwendung bringt bereits ein `Dockerfile` sowie den Deployment-Skill `nocobase-deployment` mit, denen der Agent folgt. Hinweise zur Wahl zwischen Docker und PM2 finden Sie unter [Deployment-Methode wählen](../core/deployment/choose-a-deployment-method.md).

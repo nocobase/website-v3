@@ -1,6 +1,7 @@
 ---
 title: "NocoBase 和低代码平台有什么区别？"
 metaDescription: "从开发速度与能力上限、代码归属与运行方式、日常业务运行三个方面，说明 NocoBase 3 与传统低代码平台的本质区别。"
+deprecated: true
 ---
 
 NocoBase 3 与传统低代码、无代码平台在开发方式、交付速度、能力上限和系统形态上都有本质区别。

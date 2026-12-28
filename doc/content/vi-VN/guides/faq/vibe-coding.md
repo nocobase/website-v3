@@ -1,6 +1,7 @@
 ---
 title: "NocoBase khác gì với vibe coding?"
 metaDescription: "So sánh vibe coding trực tiếp với việc xây dựng hệ thống nghiệp vụ trên NocoBase Core và Studio về năng lực nền tảng, chuẩn kiến trúc, quy trình phát triển, kiểm thử chất lượng và cộng tác nhóm."
+deprecated: true
 ---
 
 Vibe coding giúp xây dựng phần mềm nhanh hơn rất nhiều. Tuy nhiên, khi dự án có logic nghiệp vụ phức tạp, nhiều người cùng tham gia và cần liên tục cải tiến trong nhiều năm, chỉ mã nguồn do AI sinh ra là chưa đủ. Bạn còn cần một nền móng ứng dụng đáng tin cậy, quy trình làm việc có cấu trúc và hệ thống kiểm thử chất lượng tự động.

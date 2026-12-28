@@ -1,5 +1,6 @@
 ---
 title: Connections and database dialects
+deprecated: true
 ---
 
 Connections bind logical database capabilities to a database and namespace. A manager can own multiple connections with independent dialects, transactions and model resolution.

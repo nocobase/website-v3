@@ -1,5 +1,6 @@
 ---
 title: Request validation and responses
+deprecated: true
 ---
 
 Validate external input before business logic and report outcomes through stable responses. TypeScript constrains development code, not runtime input.

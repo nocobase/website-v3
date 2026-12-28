@@ -1,6 +1,7 @@
 ---
 title: Write your first plugin
 description: Build an announcements plugin in an App, covering its API, page, navigation, tests and registration.
+deprecated: true
 ---
 
 Build an announcements plugin: open Announcements from the App menu, request the plugin's API and display the results. This example uses both Client and Server to show how a plugin adds a feature to an application.

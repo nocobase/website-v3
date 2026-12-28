@@ -1,6 +1,7 @@
 ---
 title: Impliquer les collègues métier
 metaDescription: "Invitez le gestionnaire d'actifs dans Studio, où il formule ses demandes en langage métier dans My sessions, puis répond aux questions, tranche les décisions et valide les livraisons dans My issues, sans installer d'agent."
+deprecated: true
 ---
 
 La demande d'inventaire des équipements provenait du gestionnaire d'actifs, mais c'est vous qui l'avez relayée, avez répondu aux questions et avez réceptionné le résultat. Cette page invite Xu Ning, le gestionnaire d'actifs (collègue métier), à rejoindre directement le projet `itam-lite` : il formule ses demandes dans l'interface web de Studio, répond aux questions métier des agents et valide lui-même les livraisons, sans écrire de code ni installer d'agent.

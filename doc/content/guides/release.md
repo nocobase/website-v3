@@ -1,6 +1,7 @@
 ---
 title: Release to production
 metaDescription: Using the device stocktake launch as the example, deploy to the staging environment Studio hosts after merging so the team can try it first, pick this release's issues from those pending release and tag it in the repository, then deploy to your own server with Studio's deployment guide and record the version production runs.
+deprecated: true
 ---
 
 Now that the project is in Studio, every step of going live shows on the project's **Releases** page: which environment a change is in, which issues this release includes, and which version production runs.

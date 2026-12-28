@@ -1,6 +1,7 @@
 ---
 title: Menerima hasil kerja agen
 metaDescription: "Menggunakan tanggal dibutuhkan pada permintaan perangkat sebagai contoh, jalankan sendiri dengan data yang ada, lalu kembalikan disertai langkah reproduksi dan hasil yang diharapkan jika ada yang keliru."
+deprecated: true
 ---
 
 Bab ini menambahkan tanggal "dibutuhkan paling lambat" pada permintaan perangkat, lalu mempraktikkan proses penerimaan dan pengembalian pekerjaan untuk diperbaiki.

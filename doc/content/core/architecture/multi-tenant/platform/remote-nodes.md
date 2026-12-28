@@ -1,6 +1,7 @@
 ---
 title: Connect remote nodes
 metaDescription: Connect another server to the platform as a remote node from the operations monitor, choose whether it takes new tenants right away, check that it works, reconnect it or revoke its credential, and maintain nocobase-daemon on the node server.
+deprecated: true
 ---
 
 Platform-hosted tenants run on the `Local Host` node, on the same server as the platform, by default. When you have more tenants, need more resources, or want to put some customers on a separate server, connect a remote node: install `nocobase-daemon` on another server, and once it registers with the platform you can provision tenants on that server. Tenants are still reached through the platform address, so customers never need to access the node directly.

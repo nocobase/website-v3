@@ -1,9 +1,9 @@
 /* 中文官网微信咨询二维码（方案三 + 咨询码，直接清晰展示、无需额外点击）：
    1. 联系页（data-wechat-qr="contact"）：
-      - 桌面端页面加载后直接渲染清晰可扫的动态 SVG 二维码，指向 /cn/wechat-connect?c=<4位咨询码>&s=<首次来源>&m=<媒介>&v=<首次版本>...，
+      - 桌面端页面加载后直接渲染清晰可扫的动态 SVG 二维码，指向 /zh-CN/wechat-connect/?c=<4位咨询码>&s=<首次来源>&m=<媒介>&v=<首次版本>...，
         访客举起手机直接扫即可完成归因，下方同时展示专属咨询码；
       - 手机端 / 微信内直接展示清晰原微信二维码方便长按识别，并在长按（contextmenu）或复制咨询码时记录意向事件。
-   2. 扫码落地页（data-wechat-qr="landing"，即 /cn/wechat-connect）：
+   2. 扫码落地页（data-wechat-qr="landing"，即 /zh-CN/wechat-connect/）：
       - 手机扫码打开后立即上报 wechat_qr_scan（携带桌面端首次来源、V2/V3 版本、着陆页、站内里程碑与咨询码）；
       - 展示高清个人微信二维码引导长按识别，并提供专属咨询码一键复制。 */
 import { renderSVG } from 'uqr';
@@ -50,11 +50,12 @@ function getAttr() {
   };
 }
 
-function buildScanUrl(code, attr) {
+export function buildScanUrl(code, attr = {}) {
   const digits = String(code || '').replace(/^NB-/i, '');
+  const currentOrigin = typeof location !== 'undefined' ? location.origin : '';
   const origin =
-    /^https?:\/\/(www\.)?nocobase\.com$/i.test(location.origin)
-      ? location.origin
+    /^https?:\/\/(www\.)?nocobase\.com$/i.test(currentOrigin)
+      ? currentOrigin
       : 'https://www.nocobase.com';
   const params = new URLSearchParams();
   if (digits) params.set('c', digits);
@@ -75,7 +76,7 @@ function buildScanUrl(code, attr) {
   if (attr.ga_client_id) {
     params.set('cid', String(attr.ga_client_id).slice(0, 32));
   }
-  return `${origin}/cn/wechat-connect?${params.toString()}`;
+  return `${origin}/zh-CN/wechat-connect/?${params.toString()}`;
 }
 
 function isMobileOrWechat() {
@@ -191,5 +192,7 @@ function initLandingPage() {
   bindCopyButton(copyBtn, code, 'wechat_landing');
 }
 
-initContactBoxes();
-initLandingPage();
+if (typeof document !== 'undefined') {
+  initContactBoxes();
+  initLandingPage();
+}

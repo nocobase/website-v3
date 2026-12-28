@@ -1,6 +1,6 @@
 ---
 title: Qu'est-ce que NocoBase
-metaDescription: "NocoBase est le socle applicatif open source pour développer des logiciels métier avec l'IA : plus de 30 capacités d'entreprise intégrées — authentification, permissions, gestion d'organisation et validations — pour permettre aux agents de code de livrer plus vite et de façon plus fiable."
+metaDescription: "Manuel NocoBase 3 : découvrez ce qu'est NocoBase, pourquoi les agents de code y livrent plus vite et quelles 30+ capacités d'entreprise sont intégrées."
 ---
 
 NocoBase est le socle applicatif open source pour développer des logiciels métier avec l'IA. Grâce à plus de 30 capacités d'entreprise intégrées — dont l'authentification, les permissions, la gestion d'organisation et les validations — les agents de code se concentrent directement sur votre logique métier, pour livrer plus vite et avec davantage de fiabilité.
@@ -32,5 +32,5 @@ Chaque application NocoBase embarque ces modules d'entreprise, prêts à être r
 
 - [Créer et démarrer une application](start/create-and-start.md)
 - [Interface de l'application](start/app-interface.md)
-- [Développer](../core/index.md) (API du framework, structure du projet et création de plugins)
+- [Développer](../develop/index.md) (structure du projet, API du framework et création de plugins)
 - [FAQ](../guides/faq/index.md)

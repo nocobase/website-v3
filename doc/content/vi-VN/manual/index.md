@@ -32,5 +32,5 @@ Mỗi ứng dụng NocoBase đều đi kèm các phân hệ doanh nghiệp sẵn
 
 - [Tạo và khởi chạy ứng dụng](start/create-and-start.md)
 - [Giao diện ứng dụng](start/app-interface.md)
-- [Phát triển](../core/index.md) (API của framework, cấu trúc dự án và viết plugin)
+- [Phát triển](../develop/index.md) (cấu trúc dự án, API của framework và viết plugin)
 - [Câu hỏi thường gặp](../guides/faq/index.md)

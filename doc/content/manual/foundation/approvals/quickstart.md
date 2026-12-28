@@ -26,7 +26,7 @@ The Agent enables the Approvals plugin, creates the approval, runs checks and te
 
 Finally, ask the Agent to restart the application, and the new approval appears in approval management.
 
-To enable only the plugin, say "Enable the Approvals plugin for me". To run the commands yourself, see [Install and register manually](../../../core/using-plugins/approvals/index.md#install-and-register-manually).
+To enable only the plugin, say "Enable the Approvals plugin for me". To run the commands yourself, see [Install and register manually](../../../develop/approvals/index.md#install-and-register-manually).
 
 ## Enable the approval
 

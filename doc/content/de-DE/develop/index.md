@@ -1,6 +1,6 @@
 ---
 title: Entwickler-Überblick
-metaDescription: "Einstiegspunkt in den NocoBase-3-Entwicklerleitfaden: Erkunden Sie die Full-Stack-Quellcodeentwicklung über Anwendungen entwickeln, Plugins entwickeln, Portale entwickeln und Framework & Referenz hinweg und verstehen Sie Code-Zuständigkeiten, Anpassungsgrenzen und den Tech-Stack."
+metaDescription: "Einstiegspunkt in den NocoBase-3-Entwicklerleitfaden: Erkunden Sie die Full-Stack-Quellcodeentwicklung über Anwendungen entwickeln, Plugins entwickeln, Freigaben entwickeln, Portale entwickeln und Framework & Referenz hinweg und verstehen Sie Code-Zuständigkeiten, Anpassungsgrenzen und den Tech-Stack."
 ---
 
 Eine NocoBase-3-Anwendung ist ein standardmäßiges, eigenständiges TypeScript-, React- und Node.js-Projekt. Ihre Anwendung besitzt ihren eigenen fachlichen Code (Datenbankmigrationen, API-Endpunkte, Services, Seiten und Tests), während gemeinsame Funktionen wie Authentifizierung, Autorisierung, Dateispeicher, Benachrichtigungen und geplante Aufgaben über Framework-Pakete und kombinierbare Plugins bereitgestellt werden, die sich über Releases hinweg weiterentwickeln.
@@ -9,7 +9,7 @@ Dieser Leitfaden richtet sich an Entwicklerinnen und Entwickler, die Quellcode l
 
 ## Bereiche dieses Leitfadens
 
-Dieser Leitfaden spiegelt die linke Seitenleiste wider und gliedert sich in vier Bereiche:
+Dieser Leitfaden spiegelt die linke Seitenleiste wider und gliedert sich in fünf Bereiche:
 
 <div class="learn">
 
@@ -17,6 +17,8 @@ Dieser Leitfaden spiegelt die linke Seitenleiste wider und gliedert sich in vier
   Durchgängige Full-Stack-Entwicklung für eine einzelne Geschäftsanwendung: Projektstruktur, Datenbankmigrationen und Datenzugriff, Server, Client, CLI, Konfiguration, Testen, Build und Deployment.
 - [**Plugins entwickeln**](plugins/start/when-to-write.md)
   Fassen Sie anwendungsübergreifend genutzte Funktionen in eigenständigen Plugin-Paketen zusammen – einschließlich Laufzeiterweiterungen, Quellcode-Anpassung, Plugin Skills, Testen, Build und Veröffentlichung.
+- [**Freigaben entwickeln**](approvals/index.md)
+  Erstellen, erweitern, testen und liefern Sie Freigabe-Workflows im Anwendungs-Repository mit deklarativen Definitionsdateien, Geschäftsdaten-Hooks, benutzerdefinierten Aktionen, eigenen Formularseiten und CLI-Befehlen.
 - [**Portale entwickeln (Enterprise)**](portal/start/when-to-write.md)
   Entwickeln Sie Geschäftsportale innerhalb einer einzelnen Enterprise-Anwendung mit eigenständigen Layouts, Routen-Namespaces, Berechtigungsisolation und Installations-Lebenszyklen.
 - [**Framework & Referenz**](framework/startup-lifecycle.md)

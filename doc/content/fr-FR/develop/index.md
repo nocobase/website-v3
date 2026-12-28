@@ -1,6 +1,6 @@
 ---
 title: Vue d'ensemble développeur
-metaDescription: "Point d'entrée du guide développeur NocoBase 3 : explorez le développement full-stack du code source à travers Développer des applications, Développer des plugins, Développer des portails et Framework et référence, et maîtrisez la propriété du code, les limites de personnalisation et la pile technique."
+metaDescription: "Point d'entrée du guide développeur NocoBase 3 : explorez le développement full-stack du code source à travers Développer des applications, Développer des plugins, Développer des approbations, Développer des portails et Framework et référence, et maîtrisez la propriété du code, les limites de personnalisation et la pile technique."
 ---
 
 Une application NocoBase 3 est un projet TypeScript, React et Node.js standard et autonome. Votre application possède son code métier (migrations de base de données, endpoints API, services, pages et tests), tandis que les capacités transverses telles que l'authentification, l'autorisation, le stockage de fichiers, les notifications et les tâches planifiées sont fournies par les paquets du framework et des plugins composables qui évoluent au fil des versions.
@@ -9,7 +9,7 @@ Ce guide s'adresse aux ingénieurs qui souhaitent lire et écrire du code source
 
 ## Sections du guide
 
-Ce guide reflète la barre latérale de gauche et s'organise en quatre sections :
+Ce guide reflète la barre latérale de gauche et s'organise en cinq sections :
 
 <div class="learn">
 
@@ -17,6 +17,8 @@ Ce guide reflète la barre latérale de gauche et s'organise en quatre sections 
   Développement full-stack de bout en bout pour une application métier unique : structure du projet, migrations de base de données et accès aux données, serveur, client, CLI, configuration, tests, build et déploiement.
 - [**Développer des plugins**](plugins/start/when-to-write.md)
   Empaquetez les capacités partagées entre plusieurs applications dans des paquets de plugins autonomes : extensions par runtime, personnalisation du code source, Plugin Skills, tests, build et publication.
+- [**Développer des approbations**](approvals/index.md)
+  Concevez, étendez, testez et livrez des flux d'approbation dans le dépôt de l'application avec des fichiers déclaratifs, des hooks métier, des actions personnalisées, des pages de formulaire sur mesure et la CLI.
 - [**Développer des portails (Enterprise)**](portal/start/when-to-write.md)
   Construisez des portails métier au sein d'une même application Enterprise avec des mises en page indépendantes, des espaces de noms de routes, une isolation des permissions et des cycles de vie d'installation dédiés.
 - [**Framework et référence**](framework/startup-lifecycle.md)

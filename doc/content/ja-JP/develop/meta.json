@@ -78,6 +78,36 @@
     },
     {
       "type": "group",
+      "title": "承認開発",
+      "pages": [
+        {
+          "type": "page",
+          "path": "approvals/index"
+        },
+        {
+          "type": "page",
+          "path": "approvals/files"
+        },
+        {
+          "type": "page",
+          "path": "approvals/hooks"
+        },
+        {
+          "type": "page",
+          "path": "approvals/actions"
+        },
+        {
+          "type": "page",
+          "path": "approvals/form-pages"
+        },
+        {
+          "type": "page",
+          "path": "approvals/cli"
+        }
+      ]
+    },
+    {
+      "type": "group",
       "title": "ポータル開発",
       "minimumEdition": "enterprise",
       "pages": [

@@ -26,7 +26,7 @@ Agen akan mengaktifkan plugin Approvals, membuat persetujuan, menjalankan pemeri
 
 Terakhir, minta Agen me-restart aplikasi, dan persetujuan baru akan muncul di manajemen persetujuan.
 
-Untuk mengaktifkan plugin saja, cukup katakan "Aktifkan plugin Approvals untuk saya". Jika ingin menjalankan perintah sendiri, lihat [Pasang dan daftarkan secara manual](../../../core/using-plugins/approvals/index.md).
+Untuk mengaktifkan plugin saja, cukup katakan "Aktifkan plugin Approvals untuk saya". Jika ingin menjalankan perintah sendiri, lihat [Pasang dan daftarkan secara manual](../../../develop/approvals/index.md).
 
 ## Aktifkan persetujuan
 

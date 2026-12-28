@@ -70,7 +70,7 @@ Les actions disponibles dépendent du type de nœud et des réglages du circuit 
 | Reject | Met fin à la demande |
 | Return | Renvoie la demande au demandeur ou à une étape antérieure |
 
-En cas de vote par ratio ou par nombre de voix, un rejet compte comme une voix contre et ne met pas immédiatement fin à la demande. L'application peut également proposer des [actions personnalisées](../../../core/using-plugins/approvals/actions.md), comme **Ask for feedback** dans la capture ci-dessous, qui permet de poser une question à un réviseur précédent.
+En cas de vote par ratio ou par nombre de voix, un rejet compte comme une voix contre et ne met pas immédiatement fin à la demande. L'application peut également proposer des [actions personnalisées](../../../develop/approvals/actions.md), comme **Ask for feedback** dans la capture ci-dessous, qui permet de poser une question à un réviseur précédent.
 
 **Action d'un nœud de traitement**
 

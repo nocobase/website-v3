@@ -1,6 +1,6 @@
 ---
 title: Developer overview
-metaDescription: "Entry point for the NocoBase 3 Developer Guide: explore full-stack source development across Developing apps, Developing plugins, Developing portals, and Framework and reference, and understand code ownership, customization boundaries, and the tech stack."
+metaDescription: "Entry point for the NocoBase 3 Developer Guide: explore full-stack source development across Developing apps, Developing plugins, Developing approvals, Developing portals, and Framework and reference, and understand code ownership, customization boundaries, and the tech stack."
 ---
 
 A NocoBase 3 application is a standard, standalone TypeScript, React, and Node.js project. Your application owns its business code (database migrations, API endpoints, services, pages, and tests), while shared capabilities such as authentication, authorization, file storage, notifications, and scheduled tasks are provided by framework packages and composable plugins that evolve across releases.
@@ -9,7 +9,7 @@ This guide is for engineers who need to read and write source code, review or ta
 
 ## Guide sections
 
-This guide mirrors the left sidebar and is organized into four sections:
+This guide mirrors the left sidebar and is organized into five sections:
 
 <div class="learn">
 
@@ -17,6 +17,8 @@ This guide mirrors the left sidebar and is organized into four sections:
   End-to-end full-stack development for a single business application: project structure, database migrations and data access, server, client, CLI, configuration, testing, build, and deployment.
 - [**Developing plugins**](plugins/start/when-to-write.md)
   Package capabilities shared across applications into standalone plugin packages, covering per-runtime extensions, source customization, Plugin Skills, testing, building, and publishing.
+- [**Developing approvals**](approvals/index.md)
+  Author, extend, test, and deliver approval workflows in your application repository with declarative approval files, business hooks, custom actions, custom form pages, and CLI tooling.
 - [**Developing portals (Enterprise)**](portal/start/when-to-write.md)
   Build business portals inside a single Enterprise application with independent layouts, route namespaces, permission isolation, and installation lifecycles.
 - [**Framework and reference**](framework/startup-lifecycle.md)

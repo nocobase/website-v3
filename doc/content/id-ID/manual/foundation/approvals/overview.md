@@ -60,4 +60,4 @@ Templat aplikasi bawaan sudah menyertakan persetujuan edisi Community. Edisi Pro
 | Pemohon dan penangan | [Pusat persetujuan](center.md), [FAQ](faq.md) |
 | Perancang alur | [Merancang dengan Agen](design-with-agent.md), [Desainer alur](designer.md), [Versi dan rilis](versions.md) |
 | Administrator persetujuan | [Manajemen persetujuan](manage.md), [FAQ](faq.md) |
-| Developer aplikasi | [Referensi developer persetujuan](../../../core/using-plugins/approvals/index.md) |
+| Developer aplikasi | [Referensi developer persetujuan](../../../develop/approvals/index.md) |

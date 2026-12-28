@@ -60,4 +60,4 @@ NocoBase 3 にはエンタープライズ向けの承認機能が組み込まれ
 | 申請者、処理者 | [承認センター](center.md)、[よくある質問](faq.md) |
 | フローの設計者 | [エージェントでフローを設計する](design-with-agent.md)、[フローデザイナー](designer.md)、[バージョンとリリース](versions.md) |
 | 承認管理者 | [承認管理](manage.md)、[よくある質問](faq.md) |
-| アプリ開発者 | [承認開発リファレンス](../../../core/using-plugins/approvals/index.md) |
+| アプリ開発者 | [承認開発リファレンス](../../../develop/approvals/index.md) |

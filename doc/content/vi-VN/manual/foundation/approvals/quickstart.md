@@ -26,7 +26,7 @@ Agent sẽ bật plugin Approvals, tạo quy trình phê duyệt, chạy kiểm 
 
 Cuối cùng, yêu cầu agent khởi động lại ứng dụng để quy trình phê duyệt mới xuất hiện trong phần quản lý phê duyệt.
 
-Nếu chỉ muốn bật riêng plugin, bạn có thể nhắn "Bật giúp tôi plugin Approvals". Nếu muốn tự chạy lệnh thủ công, xem [Cài đặt và đăng ký thủ công](../../../core/using-plugins/approvals/index.md).
+Nếu chỉ muốn bật riêng plugin, bạn có thể nhắn "Bật giúp tôi plugin Approvals". Nếu muốn tự chạy lệnh thủ công, xem [Cài đặt và đăng ký thủ công](../../../develop/approvals/index.md).
 
 ## Bật quy trình phê duyệt
 

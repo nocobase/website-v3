@@ -26,7 +26,7 @@ L'Agent active le plugin Approvals, crée le circuit de validation, exécute les
 
 Demandez ensuite à l'Agent de redémarrer l'application : la nouvelle validation apparaît dans la gestion des validations.
 
-Pour activer uniquement le plugin, demandez « Active le plugin Approvals pour moi ». Pour exécuter les commandes vous-même, consultez [Installation et enregistrement manuels](../../../core/using-plugins/approvals/index.md).
+Pour activer uniquement le plugin, demandez « Active le plugin Approvals pour moi ». Pour exécuter les commandes vous-même, consultez [Installation et enregistrement manuels](../../../develop/approvals/index.md).
 
 ## Activer la validation
 

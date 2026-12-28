@@ -26,7 +26,7 @@ Der Agent aktiviert das Approvals-Plugin, erstellt die Freigabe, führt Prüfung
 
 Bitten Sie den Agenten abschließend, die Anwendung neu zu starten – danach erscheint die neue Freigabe in der Freigabeverwaltung.
 
-Wenn Sie zunächst nur das Plugin aktivieren möchten, sagen Sie „Aktiviere das Approvals-Plugin für mich“. Um die Befehle selbst auszuführen, siehe [Manuell installieren und registrieren](../../../core/using-plugins/approvals/index.md).
+Wenn Sie zunächst nur das Plugin aktivieren möchten, sagen Sie „Aktiviere das Approvals-Plugin für mich“. Um die Befehle selbst auszuführen, siehe [Manuell installieren und registrieren](../../../develop/approvals/index.md).
 
 ## Die Freigabe aktivieren
 

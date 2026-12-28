@@ -95,7 +95,7 @@ Pengiriman mengikuti tiga aturan:
 - **Penangan terpisah di setiap lingkungan**: alur dirilis bersama kode, sedangkan penangan ditetapkan di masing-masing lingkungan.
 - **Perubahan online dikembalikan terlebih dahulu**: sinkronkan persetujuan yang diubah di desainer kembali ke repositori sebelum rilis berikutnya.
 
-Untuk perintah dan aturan impor, lihat [Build dan impor bersama aplikasi](../../../core/using-plugins/approvals/cli.md).
+Untuk perintah dan aturan impor, lihat [Build dan impor bersama aplikasi](../../../develop/approvals/cli.md).
 
 ### Melihat riwayat pengiriman
 
@@ -111,7 +111,7 @@ Perluas **Git deliveries** di **Version history** untuk melihat waktu, commit, d
 Alur dirilis bersama aplikasi, sementara penangan dipilih di masing-masing lingkungan. Misalnya, akun uji menyetujui di lingkungan pengujian, sedangkan manajer sebenarnya menyetujui di lingkungan produksi.
 
 - **Utamakan peran**: saat seseorang bergabung atau berganti jabatan, Anda cukup menyesuaikan anggota perannya tanpa mengubah alur.
-- **Jika harus menunjuk orang tertentu**: di Pro, pengguna dengan izin "Configure approval participants" memilihnya di desainer lingkungan tersebut. Di Community, lihat [Pengguna di beberapa lingkungan](../../../core/using-plugins/approvals/files.md).
+- **Jika harus menunjuk orang tertentu**: di Pro, pengguna dengan izin "Configure approval participants" memilihnya di desainer lingkungan tersebut. Di Community, lihat [Pengguna di beberapa lingkungan](../../../develop/approvals/files.md).
 - **Jangan simpan akun nyata di repositori**: cantumkan akun uji saja di sana.
 
 Versi yang kekurangan penangan tidak dapat digunakan. Setelah deployment, minta Agen online (Pro) atau Agen lokal yang [terhubung ke CLI aplikasi](../cli-and-mcp.md) untuk memeriksanya di lingkungan target:
@@ -120,7 +120,7 @@ Versi yang kekurangan penangan tidak dapat digunakan. Setelah deployment, minta 
 Periksa versi kandidat dari persetujuan pembelian peralatan. Apakah ada langkah yang belum memiliki penangan, atau terhubung ke akun yang salah maupun nonaktif? Periksa saja, jangan ubah apa pun, dan cantumkan hal yang perlu saya tangani.
 ```
 
-Orang yang sudah dipilih secara online akan tetap dipertahankan; rilis hanya mengisi langkah yang masih kosong. Untuk format filenya, lihat [File pengguna](../../../core/using-plugins/approvals/files.md).
+Orang yang sudah dipilih secara online akan tetap dipertahankan; rilis hanya mengisi langkah yang masih kosong. Untuk format filenya, lihat [File pengguna](../../../develop/approvals/files.md).
 
 ### Menyinkronkan perubahan online
 
@@ -149,4 +149,4 @@ Ketika alur diedit melalui desainer di aplikasi lokal, beri tahu Agen lokal:
 Saya mengubah persetujuan klaim biaya di desainer aplikasi lokal saya. Sinkronkan versi saat ini kembali ke repositori tanpa menghilangkan perubahan yang sudah ada di sana.
 ```
 
-Agen menggunakan `pull` untuk membawa versi tersebut ke dalam repositori. Sebaliknya, `push` menulis perubahan repositori kembali ke basis data pengembangan lokal. Jika kedua sisi sama-sama berubah, Agen akan mencantumkan konflik agar developer memutuskan bagian mana yang dipertahankan. Untuk perintahnya, lihat [Menyinkronkan file lokal dengan sebuah versi](../../../core/using-plugins/approvals/cli.md).
+Agen menggunakan `pull` untuk membawa versi tersebut ke dalam repositori. Sebaliknya, `push` menulis perubahan repositori kembali ke basis data pengembangan lokal. Jika kedua sisi sama-sama berubah, Agen akan mencantumkan konflik agar developer memutuskan bagian mana yang dipertahankan. Untuk perintahnya, lihat [Menyinkronkan file lokal dengan sebuah versi](../../../develop/approvals/cli.md).

@@ -70,7 +70,7 @@ Aksi yang tersedia bergantung pada jenis node dan pengaturan alur:
 | Reject | Mengakhiri pengajuan |
 | Return | Mengembalikan pengajuan ke pemohon atau ke tahap sebelumnya |
 
-Saat pemungutan suara menggunakan rasio atau jumlah, penolakan dihitung sebagai satu suara tidak setuju dan tidak langsung mengakhiri pengajuan. Aplikasi juga dapat menyediakan [aksi kustom](../../../core/using-plugins/approvals/actions.md), seperti **Ask for feedback** pada tangkapan layar di bawah ini, untuk menanyakan masukan kepada peninjau sebelumnya.
+Saat pemungutan suara menggunakan rasio atau jumlah, penolakan dihitung sebagai satu suara tidak setuju dan tidak langsung mengakhiri pengajuan. Aplikasi juga dapat menyediakan [aksi kustom](../../../develop/approvals/actions.md), seperti **Ask for feedback** pada tangkapan layar di bawah ini, untuk menanyakan masukan kepada peninjau sebelumnya.
 
 **Aksi node penanganan**
 

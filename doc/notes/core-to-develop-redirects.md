@@ -21,19 +21,17 @@
    - `doc/astro.config.ts` 仍按 `''`、`'/zh-CN'`、`'/ja-JP'` 展开。
 
 3. **总页数去向统计（168 个现存旧页，单语口径）**
-   - 迁往 `/develop/`：**102 页**（应用源码开发、插件开发、企业版门户开发、框架机制与参考索引）
-   - 迁往 `/manual/`（不含待迁出审批开发参考）：**57 页**（使用手册、界面配置、插件管理、多应用、多租户与部署运维）
+   - 迁往 `/develop/`：**108 页**（应用源码开发、插件开发、审批开发、企业版门户开发、框架机制与参考索引）
+   - 迁往 `/manual/`：**57 页**（使用手册、界面配置、插件管理、多应用、多租户与部署运维）
    - 迁往 `/studio/`：**2 页**（Studio 协作入口）
    - 迁往 `/guides/`：**1 页**（常见问题）
-   - **待迁出阻塞项（审批开发参考）**：**6 页**（`/core/using-plugins/approvals/*`，详见下一节）
 
 ## 二、下线前阻塞项（必须先处理）
 
-### 1. `/core/using-plugins/approvals/*`（6 页开发者参考尚未迁出）
+### 1. `/core/using-plugins/approvals/*`（已迁入 `/develop/approvals/*`）
 
-- 当前 `doc/content/manual/foundation/approvals/`（新版审批使用手册）的英文页中有 **14 处站内链接**（含 `#install-and-register-manually`、`#build-and-import-with-the-application`、`#people-files` 等精确锚点）直接指向 `core/using-plugins/approvals/{index,files,hooks,actions,form-pages,cli}.md`。
-- 同时，主仓库与商业仓库的审批插件 README（`app-plugin-approvals`、`app-plugin-approvals-pro`、`app-plugin-approval-flows-example`）也直接引用了这 6 个页面。
-- **处理要求**：删除 `/core/` 前，先决定这 6 页的新归属（例如迁入 `/develop/app/server/approvals/` 或 `/manual/foundation/approvals/reference/`），迁移正文并更新 `manual/foundation/approvals/` 与插件 README 中的链接，再将旧 URL 301 到新的开发者参考路径（不要简单折叠到使用手册概览页，以免丢失锚点与扩展契约文档）。
+- 6 页审批开发参考已迁入 `/develop/approvals/{index,files,hooks,actions,form-pages,cli}`，7 语种 `doc/content/*/manual/foundation/approvals/` 中的全部站内链接（含精确锚点）已同步改为直链 `/develop/approvals/*`。
+- **剩余跟进项**：主仓库与商业仓库的审批插件 README（`app-plugin-approvals`、`app-plugin-approvals-pro`、`app-plugin-approval-flows-example`）中引用旧 URL 的链接可同步改指向 `/develop/approvals/*`；下线 `/core/` 时按第五、七节配置旧 URL 301 到 `/develop/approvals/*`。
 
 ### 2. 清理站内旧直链（不依赖 301 硬扛）
 
@@ -215,12 +213,12 @@
 | `/core/using-plugins/application-support/audit-logs/` | 审计日志 | `/manual/foundation/audit-logs/` | `manual` |
 | `/core/using-plugins/application-support/foundation/` | 应用底座 | `/manual/foundation/plugins/` | `manual` |
 | `/core/using-plugins/application-support/i18n/` | 多语言 | `/manual/foundation/appearance/` | `manual` |
-| `/core/using-plugins/approvals/` | 审批开发参考（待迁出审批开发参考） | `/manual/foundation/approvals/overview/` | `manual` |
-| `/core/using-plugins/approvals/actions/` | 审批操作（待迁出审批开发参考） | `/manual/foundation/approvals/center/` | `manual` |
-| `/core/using-plugins/approvals/cli/` | 命令行与配置（待迁出审批开发参考） | `/manual/foundation/approvals/versions/` | `manual` |
-| `/core/using-plugins/approvals/files/` | 审批目录文件（待迁出审批开发参考） | `/manual/foundation/approvals/designer/` | `manual` |
-| `/core/using-plugins/approvals/form-pages/` | 自定义表单页（待迁出审批开发参考） | `/manual/foundation/approvals/designer/` | `manual` |
-| `/core/using-plugins/approvals/hooks/` | 钩子与通知事件（待迁出审批开发参考） | `/manual/foundation/approvals/manage/` | `manual` |
+| `/core/using-plugins/approvals/` | 审批开发参考 | `/develop/approvals/` | `develop` |
+| `/core/using-plugins/approvals/actions/` | 审批操作 | `/develop/approvals/actions/` | `develop` |
+| `/core/using-plugins/approvals/cli/` | 命令行与配置 | `/develop/approvals/cli/` | `develop` |
+| `/core/using-plugins/approvals/files/` | 审批目录文件 | `/develop/approvals/files/` | `develop` |
+| `/core/using-plugins/approvals/form-pages/` | 自定义表单页 | `/develop/approvals/form-pages/` | `develop` |
+| `/core/using-plugins/approvals/hooks/` | 钩子与通知事件 | `/develop/approvals/hooks/` | `develop` |
 | `/core/using-plugins/authentication/api-keys/` | API 密钥 | `/manual/foundation/api-keys/` | `manual` |
 | `/core/using-plugins/authentication/sign-in/` | 身份认证 | `/manual/foundation/authentication/` | `manual` |
 | `/core/using-plugins/authentication/users/` | 用户管理 | `/manual/foundation/users/` | `manual` |
@@ -355,8 +353,8 @@ if and(not(handled), match_re($uri, '^/en/(core|studio|guides|manual|develop|app
 2. 在映射表之后、第 4 步之前加入审批开发参考和目录兜底：
 
 ```text
-# 审批开发参考：改成迁出后的新地址
-approvals_ref = '/develop/app/server/approvals/'
+# 审批开发参考
+approvals_ref = '/develop/approvals/'
 if and(not(handled), match_re(key, '^/core/using-plugins/approvals$')) {
     rewrite(concat(lang, approvals_ref), 'redirect', 301)
     handled = true

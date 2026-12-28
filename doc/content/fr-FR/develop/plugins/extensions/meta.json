@@ -1,10 +1,10 @@
 {
-  "title": "Extension capabilities",
+  "title": "Capacités d'extension",
   "pages": [
     {
       "type": "page",
       "path": "server",
-      "title": "Server"
+      "title": "Serveur"
     },
     {
       "type": "page",
@@ -19,7 +19,7 @@
     {
       "type": "page",
       "path": "database",
-      "title": "Database"
+      "title": "Base de données"
     },
     {
       "type": "page",
@@ -29,7 +29,7 @@
     {
       "type": "page",
       "path": "i18n",
-      "title": "Internationalization"
+      "title": "Internationalisation"
     }
   ]
 }

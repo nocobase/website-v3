@@ -6,7 +6,7 @@
     },
     {
       "type": "group",
-      "title": "Developing apps",
+      "title": "Développer des applications",
       "pages": [
         {
           "type": "page",
@@ -40,7 +40,7 @@
     },
     {
       "type": "group",
-      "title": "Developing plugins",
+      "title": "Développer des plugins",
       "pages": [
         {
           "type": "page",
@@ -78,7 +78,7 @@
     },
     {
       "type": "group",
-      "title": "Developing portals",
+      "title": "Développer des portails",
       "minimumEdition": "enterprise",
       "pages": [
         {
@@ -117,7 +117,7 @@
     },
     {
       "type": "group",
-      "title": "Framework and reference",
+      "title": "Framework et référence",
       "pages": [
         {
           "type": "folder",

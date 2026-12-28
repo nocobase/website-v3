@@ -332,10 +332,13 @@ import FALLBACK_COUNTRIES from './country-codes.js';
           var mail = form.getAttribute('data-mail') || 'partner@nocobase.com';
           if (res === 'ok') {
             if (window.nbTrack) {
+              var attr = typeof window.nbAttr === 'function' ? window.nbAttr() : {};
               window.nbTrack('partner_apply_success', {
                 form_type: body.form || 'partner',
                 form_lang: body.language || LOCALE,
                 country_code: body.countryCode || '',
+                consult_code: attr.consult_code || '',
+                milestones_count: Array.isArray(attr.milestones) ? attr.milestones.length : 0,
               });
             }
             submissionId = null;

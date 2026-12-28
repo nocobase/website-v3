@@ -95,10 +95,13 @@ import COUNTRIES from './countries.js';
         .then(function (res) {
           if (res === 'ok') {
             if (window.nbTrack) {
+              var attr = typeof window.nbAttr === 'function' ? window.nbAttr() : {};
               window.nbTrack('lead_submit_success', {
                 form_lang: body.language || lang(),
                 intent_count: Array.isArray(body.intents) ? body.intents.length : 0,
                 intents: Array.isArray(body.intents) ? body.intents.join(',').slice(0, 100) : '',
+                consult_code: attr.consult_code || '',
+                milestones_count: Array.isArray(attr.milestones) ? attr.milestones.length : 0,
               });
             }
             submissionId = null;

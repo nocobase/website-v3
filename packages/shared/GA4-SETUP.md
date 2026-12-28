@@ -15,9 +15,12 @@
 | 层级 | 事件名（`eventName`） | 触发位置 | 携带的关键参数 | 业务含义 |
 | --- | --- | --- | --- | --- |
 | **L1 深度关注** | `engaged_read` | V3 官网/文档 & V2 站 | `read_sec`, `max_scroll` | 前台真实停留（官网/V2 ≥30s、文档 ≥45s）且滚动 ≥50%，每页一次 |
-| **L1 深度关注** | `video_play` | 官网主视频 | `video_src` | 开始观看品牌/演示主视频 |
-| **L1 深度关注** | `video_milestone` | 官网主视频 | `video_src`, `percent` (`50`) | 主视频观看到一半（50%） |
-| **L1 深度关注** | `video_complete` | 官网主视频 | `video_src` | 完整看完主视频 |
+| **L1 深度关注** | `video_play` | 官网首页主视频 | `video_src` | 开始观看首页品牌宣传片（主视频） |
+| **L1 深度关注** | `video_milestone` | 官网首页主视频 | `video_src`, `percent` (`50`) | 首页主视频观看到一半（50%） |
+| **L1 深度关注** | `video_complete` | 官网首页主视频 | `video_src` | 完整看完首页主视频 |
+| **L1 深度关注** | `solution_video_play` | Solution 方案详情页视频 | `solution_app`, `video_src` | 开始观看方案介绍视频（CRM/ITAM/Support/Reach），与首页主视频独立 |
+| **L1 深度关注** | `solution_video_milestone` | Solution 方案详情页视频 | `solution_app`, `video_src`, `percent` (`50`) | 方案介绍视频观看到一半（50%） |
+| **L1 深度关注** | `solution_video_complete` | Solution 方案详情页视频 | `solution_app`, `video_src` | 完整看完方案介绍视频 |
 | **L1 深度关注** | `wechat_official_open` | 中文站页脚公众号图标 | `placement` | 查看微信公众号二维码 |
 | **L2 主动评估** | `cta_click` | V3 & V2 关键 CTA | `cta_id` (`github`/`demo`/`pricing`/`contact`/`partner`/`customer_portal`) | 点击核心行动入口 |
 | **L2 主动评估** | `quickstart_open` | 官网 Quickstart 弹窗 | `modal_id` | 打开快速开始安装引导 |
@@ -26,7 +29,9 @@
 | **L2 主动评估** | `doc_search` / `doc_search_select` | 文档站搜索 | `search_term`, `result_count`, `zero_results`, `result_url` | 文档检索与内容缺口 |
 | **L2 主动评估** | `doc_ask_submit` / `doc_ask_citation_click` | 文档站 AI 助手 | `is_followup`, `has_quote`, `citation_href` | 文档 AI 问答与引用点击 |
 | **L2 主动评估** | `doc_ai_action` | 文档页 AI 快捷操作 | `action` (`copy_md`/`copy_md_link`/`open_chatgpt`/`open_claude`) | 用 AI 工具阅读文档 |
-| **L3 动手采用** | `demo_launch` | V2 / V3 在线 Demo 入口（`demo*.nocobase.com`） | `demo_url`, `demo_label` | 启动在线 Demo 体验 |
+| **L3 动手采用** | `solution_demo_try` | Solution 方案页 `Try It Online` | `solution_app`, `demo_url`, `demo_label` | 在方案详情页点击在线体验（滚动加载内嵌 Demo 或移动端打开） |
+| **L3 动手采用** | `solution_demo_open` | `solutions*.nocobase.com` 链接 | `solution_app`, `demo_url`, `demo_label` | 新窗口打开 V3 方案在线 Demo（方案页、总览页、文档、博客） |
+| **L3 动手采用** | `demo_launch` | V2 在线 Demo 入口（`demo*.nocobase.com`） | `demo_url`, `demo_label` | 启动 V2 在线 Demo 体验 |
 | **L3 动手采用** | `install_cmd_copy` | 官网 Quickstart | `target_id` | 复制安装/部署命令 |
 | **L3 动手采用** | `doc_code_copy` | 文档站代码块 | `code_lang` | 复制文档代码/命令 |
 | **L4 商业转化** | `lead_submit_success` | 官网联系/咨询表单 | `form_lang`, `consult_code`, `milestones_count` | 提交商业咨询线索成功 |

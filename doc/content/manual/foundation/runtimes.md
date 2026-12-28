@@ -41,4 +41,3 @@ Twenty-two major coding tools are supported out of the box (including Claude Cod
 - Connect cloud and local LLMs for Chat Agents and Knowledge base: [Model services](models.md)
 - Set pricing or subscription `$0` rules for coding tools: [Usage and pricing](usage.md)
 - Maintain shared SOPs and rules read by online agents: [Skills](skills.md)
-- Developer guide for runtime integration: [Develop › Agents plugin](../../core/using-plugins/agents-and-knowledge/agents.md)

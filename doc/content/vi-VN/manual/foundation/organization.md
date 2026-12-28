@@ -64,4 +64,3 @@ Quản lý kinh doanh được xem đơn hàng thuộc phòng ban của mình v�
 
 - Quản lý tài khoản thành viên và vai trò: [Người dùng](users.md)
 - Cấu hình phạm vi bản ghi theo phòng ban: [Vai trò và phân quyền](roles-and-permissions.md)
-- Tài liệu dành cho lập trình viên: [Phát triển › Phòng ban và thành viên](../../core/using-plugins/departments/members.md) · [Sơ đồ tổ chức và tuyến báo cáo](../../core/using-plugins/departments/org-chart-and-reporting.md)

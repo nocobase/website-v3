@@ -43,4 +43,4 @@ metaDescription: アプリの自社ブランド化（アプリ名・ロゴ・既
 - メニュー編成とレイアウト変更：[ページとメニュー](pages-and-menus.md)
 - ブランド画像アップロード先の既定ストレージ：[ファイルストレージ](file-storage.md)
 - 設定優先順位とロック：[設定管理](../operations/configuration.md)
-- 開発者向けリファレンス：[開発 › テーマとスタイル](../../core/developing-apps/themes-and-styles.md)
+- 開発者向けリファレンス：[開発マニュアル › テーマとスタイル](../../develop/app/client/themes-and-styles.md)

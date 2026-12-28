@@ -3,7 +3,7 @@ title: "Nâng cấp"
 description: "Sau khi tùy biến NocoITAM, cách hợp nhất phiên bản mới và nâng cấp nền móng NocoBase, cùng các tệp và dữ liệu cần giữ lại khi nâng cấp."
 ---
 
-Sau khi bạn tùy biến NocoITAM, mã nguồn của bạn và kho mã nguồn NocoITAM chính thức (gọi tắt là upstream bên dưới) sẽ phát triển song song độc lập. Trang này hướng dẫn cách hợp nhất phiên bản mới từ upstream mà vẫn giữ nguyên các thay đổi của bạn. Nếu chỉ cần triển khai một bản build mới, xem [Triển khai](../../core/deployment/choose-a-deployment-method.md).
+Sau khi bạn tùy biến NocoITAM, mã nguồn của bạn và kho mã nguồn NocoITAM chính thức (gọi tắt là upstream bên dưới) sẽ phát triển song song độc lập. Trang này hướng dẫn cách hợp nhất phiên bản mới từ upstream mà vẫn giữ nguyên các thay đổi của bạn. Nếu chỉ cần triển khai một bản build mới, xem [Triển khai](../../manual/operations/deployment/overview.md).
 
 **Phiên bản và thẻ (tag)**
 
@@ -17,7 +17,7 @@ Nếu bạn cài đặt NocoITAM bằng Docker và không chỉnh sửa mã ngu�
 
 Mỗi phiên bản NocoITAM được xây dựng trên một phiên bản mẫu ứng dụng NocoBase cụ thể, ghi trong `nocobase.defaultTemplateVersion` của tệp `package.json`. Số phiên bản này độc lập với số phiên bản của NocoITAM. Hợp nhất phiên bản mới từ upstream sẽ đồng thời nâng cấp cả nền móng NocoBase, và đó là cách được khuyến nghị.
 
-Nếu bạn cần gấp một bản sửa lỗi từ phiên bản NocoBase mới hơn khi upstream chưa nâng cấp, bạn có thể tự nâng cấp trước; xem [Nâng cấp NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md). Khi giao cho coding agent, bạn chỉ cần nói "nâng cấp NocoBase". Về sau khi bạn hợp nhất với upstream:
+Nếu bạn cần gấp một bản sửa lỗi từ phiên bản NocoBase mới hơn khi upstream chưa nâng cấp, bạn có thể tự nâng cấp trước; xem [Nâng cấp phiên bản](../../manual/operations/upgrade.md). Khi giao cho coding agent, bạn chỉ cần nói "nâng cấp NocoBase". Về sau khi bạn hợp nhất với upstream:
 
 - Các tệp `package.json`, `pnpm-lock.yaml` và mã khung nền (`client/routing/`, `client/layouts/`, v.v.) có thể phát sinh xung đột. Hãy chọn phiên bản cao hơn giữa hai bên cho các gói phụ thuộc và `defaultTemplateVersion`, sau đó tạo lại tệp khóa bằng `pnpm install`.
 - Sau khi nâng cấp, ngoài các bước kiểm tra thường lệ, hãy xác nhận Asset Steward, đồng bộ MDM, phê duyệt và thông báo đều hoạt động bình thường, đồng thời chạy `pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts`.

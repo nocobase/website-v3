@@ -155,7 +155,7 @@ description: NocoCRM のテーブル、フィールドと値、レコード同�
 - **生成されたファイルは変更しない**：`database/main/collections/` はマイグレーションから生成されます。
 - **テスト**：マイグレーションの `up` と `down` を実際のデータベースでテストします。`tests/logic/ai-watches-migration.test.ts` を参考にしてください。
 
-マイグレーションの書き方は [テーブルを作成してデータを初期化する](../../core/developing-apps/data-models-and-migrations.md) を参照してください。
+マイグレーションの書き方は [データベースマイグレーション](../../develop/app/database/migrations.md) を参照してください。
 
 ### フィールドを追加する
 

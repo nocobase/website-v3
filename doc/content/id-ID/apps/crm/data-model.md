@@ -157,7 +157,7 @@ Setiap perubahan pada model data dimulai dari migrasi basis data, dengan aturan 
 - **Jangan mengedit file hasil generate**: `database/main/collections/` dihasilkan otomatis dari migrasi.
 - **Pengujian**: uji `up` dan `down` migrasi pada basis data nyata; lihat `tests/logic/ai-watches-migration.test.ts`.
 
-Untuk panduan menulis migrasi, lihat [Membuat tabel dan menginisialisasi data](../../core/developing-apps/data-models-and-migrations.md).
+Untuk panduan menulis migrasi, lihat [Migrasi basis data](../../develop/app/database/migrations.md).
 
 <span id="add-a-field"></span>
 ### Menambahkan field

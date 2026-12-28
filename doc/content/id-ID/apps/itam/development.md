@@ -57,7 +57,7 @@ database/main/seeds/           Data awal: pengaturan, kategori, model, produk so
 tests/                         Pengujian logika, pengujian komponen, dan pengujian browser
 ```
 
-Direktori ini mengikuti struktur umum aplikasi NocoBase 3; lihat [Struktur proyek](../../core/developing-apps/project-structure.md). Untuk cara umum membangun halaman, API, izin, dan pengujian, lihat [Ringkasan pengembangan aplikasi](../../core/developing-apps/overview.md).
+Direktori ini mengikuti struktur umum aplikasi NocoBase 3; lihat [Struktur proyek](../../develop/app/start/project-structure.md). Untuk cara umum membangun halaman, API, izin, dan pengujian, lihat [Ringkasan pengembang](../../develop/index.md).
 
 **Perintah umum**
 

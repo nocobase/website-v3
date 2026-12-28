@@ -155,7 +155,7 @@ description: NocoCRM 的数据表、字段和取值，记录之间如何关联�
 - **不要改生成的文件**：`database/main/collections/` 由迁移生成。
 - **测试**：迁移要在真实数据库上测试 `up` 和 `down`，参考 `tests/logic/ai-watches-migration.test.ts`。
 
-迁移的写法见[建表与数据初始化](../../core/developing-apps/data-models-and-migrations.md)。
+迁移的写法见[数据库迁移](../../develop/app/database/migrations.md)。
 
 ### 加一个字段
 

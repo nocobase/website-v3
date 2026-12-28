@@ -74,4 +74,4 @@ Bật quyền truy cập bằng API key cho Đơn bán hàng: cho phép lấy da
 - Kiểm tra quyền thực tế của khóa: [Vai trò & phân quyền](roles-and-permissions.md)
 - Dùng API key trong CI không giao diện cùng CLI: [CLI của ứng dụng](cli-and-mcp.md)
 - Biến môi trường & khóa cấu hình: [Cấu hình](../operations/configuration.md)
-- Tài liệu cho nhà phát triển: [Phát triển › API keys](../../core/using-plugins/authentication/api-keys.md)
+- Tài liệu cho nhà phát triển: [Phát triển › API key và tài khoản dịch vụ](../../develop/app/server/authentication.md#api-key-và-tài-khoản-dịch-vụ)

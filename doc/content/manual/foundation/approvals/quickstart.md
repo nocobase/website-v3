@@ -58,7 +58,7 @@ Next, [design a flow with an Agent](design-with-agent.md) for actual business sc
 Install Pro when you need the designer, online Agent, transfers, delegation or printing. Prepare:
 
 - a NocoBase commercial license;
-- [the commercial package registry configured](../../../core/developing-apps/overview.md#configure-the-commercial-package-registry) on the machine where the Agent runs. Administrators should configure the token directly and never send it to the Agent.
+- [the commercial package registry configured](../../operations/upgrade.md#switch-to-professional-or-enterprise) on the machine where the Agent runs. Administrators should configure the token directly and never send it to the Agent.
 
 Then tell the Agent:
 

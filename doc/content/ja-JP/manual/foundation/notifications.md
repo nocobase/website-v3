@@ -56,4 +56,4 @@ metaDescription: NocoBase が対応する 5 つの通知チャネル（アプリ
 
 - 個人・チームメールボックス：[メール](mail.md)
 - 通知管理権限の割り当て：[ロールと権限](roles-and-permissions.md)
-- 開発者向けリファレンス：[開発 › 通知](../../core/using-plugins/notifications/notification.md) · [プロバイダー](../../core/using-plugins/notifications/providers.md) · [アプリ内通知](../../core/using-plugins/notifications/in-app.md) · [Web Push](../../core/using-plugins/notifications/web-push.md)
+- 開発者向けリファレンス：[開発マニュアル › 通知](../../develop/app/server/notifications.md)

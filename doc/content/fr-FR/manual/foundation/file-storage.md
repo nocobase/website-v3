@@ -56,4 +56,4 @@ Ajoute le téléversement, la liste et l'aperçu navigateur de pièces jointes p
 - FAQ stockage objet : [Peut-on stocker les fichiers dans Alibaba Cloud OSS ou S3 ?](../../guides/faq/object-storage.md)
 - Permissions et piste d'audit : [Rôles et permissions](roles-and-permissions.md) · [Journaux d'audit](audit-logs.md)
 - Cluster et configuration : [Déploiement en cluster](../operations/cluster/overview.md) · [Configuration](../operations/configuration.md)
-- Références développeur : [Développer › Stockage de fichiers](../../core/framework/file-storage.md) · [Gestion des fichiers](../../core/using-plugins/data-and-files/file-management.md)
+- Référence développeur : [Développer › Stockage de fichiers](../../develop/app/server/file-storage.md)

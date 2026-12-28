@@ -56,4 +56,4 @@ Verhindere doppelte Meldungen bei wiederholten Ereignissen und ermögliche Admin
 
 - Persönliche und Team-Postfächer: [E-Mail](mail.md)
 - Benachrichtigungsberechtigungen vergeben: [Rollen und Berechtigungen](roles-and-permissions.md)
-- Entwicklerreferenzen: [Entwickeln › Benachrichtigungen](../../core/using-plugins/notifications/notification.md) · [Anbieter](../../core/using-plugins/notifications/providers.md) · [In-App](../../core/using-plugins/notifications/in-app.md) · [Web-Push](../../core/using-plugins/notifications/web-push.md)
+- Entwicklerreferenz: [Entwickeln › Benachrichtigungen](../../develop/app/server/notifications.md)

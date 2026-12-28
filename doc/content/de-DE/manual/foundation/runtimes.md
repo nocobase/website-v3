@@ -41,4 +41,3 @@ Zweiundzwanzig verbreitete Coding-Tools werden ab Werk unterstützt (darunter Cl
 - Cloud- und lokale LLMs für Chat-Agenten und Wissensdatenbank anbinden: [Modelldienste](models.md)
 - Preisregeln oder `$0`-Abo-Regeln für Coding-Tools festlegen: [Nutzung und Preise](usage.md)
 - Gemeinsame SOPs und Regeln für Online-Agenten pflegen: [Skills](skills.md)
-- Entwicklerhandbuch zur Runtime-Integration: [Entwickeln › Agents-Plugin](../../core/using-plugins/agents-and-knowledge/agents.md)

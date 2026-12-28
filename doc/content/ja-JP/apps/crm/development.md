@@ -60,7 +60,7 @@ tests/                      ロジックテスト、コンポーネントテス�
 - `server/providers/crm/schema.ts`：6 種類の業務オブジェクトのフィールド定義です。サーバーでの検証、API ドキュメント、フォーム、一覧の列、インポートとエクスポート、Agent 向けのコマンド説明は、すべてここから生成されます。[データモデル](data-model.md) を参照してください。
 - `server/providers/crm/service.ts`：`CrmService` です。すべてのレコードの読み書きはここを経由し、レコードの権限、フィールドのルール、システムが管理するフィールドをここで処理します。
 
-これらのディレクトリは NocoBase 3 アプリ共通の構成です。[プロジェクト構成](../../core/developing-apps/project-structure.md) を参照してください。ページ、API、権限、テストの一般的な書き方は [アプリ開発の概要](../../core/developing-apps/overview.md) を参照してください。
+これらのディレクトリは NocoBase 3 アプリ共通の構成です。[プロジェクト構成](../../develop/app/start/project-structure.md) を参照してください。ページ、API、権限、テストの一般的な書き方は [開発概要](../../develop/index.md) を参照してください。
 
 ## よく使うコマンド
 

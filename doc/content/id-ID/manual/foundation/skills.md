@@ -58,4 +58,3 @@ Jangan pasang secara global—kaitkan hanya ke entri Agen Persetujuan di halaman
 - Konfigurasi asisten online yang membaca skill: [Agen bisnis](business-agents.md)
 - Simpan kebijakan tim dan file referensi yang dapat dicari: [Basis pengetahuan](knowledge.md)
 - Konfigurasi disk penyimpanan untuk aset skill: [Penyimpanan file](file-storage.md)
-- Panduan pengembang untuk pengaitan cakupan skill: [Develop › Agents plugin](../../core/using-plugins/agents-and-knowledge/agents.md)

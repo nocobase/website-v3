@@ -52,4 +52,4 @@ metaDescription: NocoBase 標準テンプレートの 4 つの画面領域、業
 - 既定の 4 領域の概要：[アプリ画面を知る](../start/app-interface.md)
 - ブランド・既定テーマ・サイドバースタイルの変更：[外観](appearance.md)
 - ページアクセス権と業務操作権限：[ロールと権限](roles-and-permissions.md)
-- 開発者向けリファレンス：[開発 › ページ・ルート・ナビゲーション](../../core/developing-apps/pages-routes-and-navigation.md)
+- 開発者向けリファレンス：[開発マニュアル › ページとメニュー](../../develop/app/client/pages-and-menus.md)

@@ -43,4 +43,4 @@ Füge ein eigenes Theme-Preset namens „Warm Slate“ mit größeren Eckenradie
 - Menüs strukturieren und Layout anpassen: [Seiten und Menüs](pages-and-menus.md)
 - Standarddatenträger für hochgeladene Marken-Assets: [Dateispeicher](file-storage.md)
 - Konfigurationsrangfolge und Sperren: [Konfiguration](../operations/configuration.md)
-- Entwicklerreferenz: [Entwickeln › Themes und Stile](../../core/developing-apps/themes-and-styles.md)
+- Entwicklerreferenz: [Entwickeln › Themes und Stile](../../develop/app/client/themes-and-styles.md)

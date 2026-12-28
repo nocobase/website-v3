@@ -3,7 +3,7 @@ title: Upgrading
 description: After customising NocoITAM, how to merge in a new version and upgrade the NocoBase foundation, and which files and data to keep when you upgrade.
 ---
 
-Once you customise NocoITAM, your code and the official NocoITAM repository (upstream, below) move forward separately. This page explains how to merge a new upstream version while keeping your own changes. To deploy a new build only, see [Deployment](../../core/deployment/choose-a-deployment-method.md).
+Once you customise NocoITAM, your code and the official NocoITAM repository (upstream, below) move forward separately. This page explains how to merge a new upstream version while keeping your own changes. To deploy a new build only, see [Deployment](../../manual/operations/deployment/overview.md).
 
 **Versions and tags**
 
@@ -17,7 +17,7 @@ If you installed NocoITAM with Docker and have not changed its code, see [Upgrad
 
 Each NocoITAM version is built on a NocoBase application template version, recorded in `nocobase.defaultTemplateVersion` in `package.json`. It is separate from NocoITAM's own version number. Merging a new upstream version upgrades the foundation along with it, and that is the recommended way.
 
-If you urgently need a fix from a newer NocoBase and upstream has not upgraded yet, you can upgrade first yourself; see [Upgrade NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md). When handing it to a coding agent, just say "upgrade NocoBase". When you later merge upstream:
+If you urgently need a fix from a newer NocoBase and upstream has not upgraded yet, you can upgrade first yourself; see [Upgrading versions](../../manual/operations/upgrade.md). When handing it to a coding agent, just say "upgrade NocoBase". When you later merge upstream:
 
 - `package.json`, `pnpm-lock.yaml` and the framework code (`client/routing/`, `client/layouts/` and so on) may conflict. Take the higher of the two sides for dependency versions and `defaultTemplateVersion`, and regenerate the lockfile with `pnpm install`.
 - After upgrading, besides the usual checks, confirm that Asset Steward, MDM sync, approvals and notifications work, and run `pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts`.

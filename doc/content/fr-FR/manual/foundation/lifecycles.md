@@ -47,4 +47,4 @@ Fais avancer le bon de commande dès que les deux réussissent ; si l'un échoue
 
 - Tâches récurrentes en arrière-plan et files d'attente : [Tâches planifiées](schedules.md)
 - Alertes multicanales lors des transitions : [Notifications](notifications.md)
-- Références développeur : [Développer › Workflows métier](../../core/developing-apps/lifecycle.md) · [Coordination de cycles de vie](../../core/using-plugins/collaboration/lifecycle-coordination.md)
+- Référence développeur : [Développer › Machines à états](../../develop/app/server/state-machine.md)

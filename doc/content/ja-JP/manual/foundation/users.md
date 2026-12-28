@@ -46,4 +46,4 @@ metaDescription: 「System settings › Users」でメンバーアカウント�
 - 部署・兼任・レポートラインの管理：[組織構造](organization.md)
 - 画面・業務操作・行レベル権限の設定：[ロールと権限](roles-and-permissions.md)
 - ログイン方式・セルフ登録・端末管理：[認証](authentication.md)
-- 開発者向けリファレンス：[開発 › ユーザー管理](../../core/using-plugins/authentication/users.md)
+- 開発者向けリファレンス：[開発マニュアル › ユーザー管理、招待、ユーザースコープ](../../develop/app/server/authentication.md#ユーザー管理招待ユーザースコープ)

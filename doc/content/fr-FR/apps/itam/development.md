@@ -57,7 +57,7 @@ database/main/seeds/           Données initiales : paramètres, catégories, mo
 tests/                         Tests de logique, tests de composants et tests navigateur
 ```
 
-Ces répertoires suivent la structure standard d’une application NocoBase 3 ; consultez [Structure du projet](../../core/developing-apps/project-structure.md). Pour la démarche générale de création de pages, d’API, de permissions et de tests, consultez [Vue d’ensemble du développement d’applications](../../core/developing-apps/overview.md).
+Ces répertoires suivent la structure standard d’une application NocoBase 3 ; consultez [Structure du projet](../../develop/app/start/project-structure.md). Pour la démarche générale de création de pages, d’API, de permissions et de tests, consultez [Vue d'ensemble développeur](../../develop/index.md).
 
 **Commandes courantes**
 

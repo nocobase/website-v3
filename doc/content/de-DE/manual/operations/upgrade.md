@@ -53,7 +53,7 @@ Nach meiner Bestätigung setze den Wechsel auf einem neuen Git-Branch um, behalt
 
 ## Referenz für manuelle Upgrades
 
-Wenn Sie ohne Coding-Agent aktualisieren oder die zugrunde liegenden Befehle nachvollziehen möchten, klappen Sie die Übersicht unten auf oder lesen Sie die vollständige Anleitung unter [Entwicklung › NocoBase aktualisieren](../../core/developing-apps/upgrade-nocobase-core.md).
+Wenn Sie ohne Coding-Agent aktualisieren oder die zugrunde liegenden Befehle nachvollziehen möchten, klappen Sie die Übersicht unten auf oder lesen Sie die vollständige Anleitung unter [Entwickeln › Vorlagen-Upgrades und Kompatibilitätsprüfungen](../../develop/app/build.md#vorlagen-upgrades-und-kompatibilitätsprüfungen).
 
 <details>
 <summary>Manuelle Upgrade-Schritte (zum Aufklappen klicken)</summary>
@@ -77,4 +77,4 @@ Wenn Sie ohne Coding-Agent aktualisieren oder die zugrunde liegenden Befehle nac
 - Neue Releases bauen und deployen: [Produktions-Deployment](deployment/overview.md)
 - Einzelne Plugins aktivieren oder aktualisieren: [Plugins](../foundation/plugins.md)
 - `config.yml` und Laufzeiteinstellungen prüfen: [Anwendungskonfiguration](configuration.md)
-- Vollständige Entwickler-Anleitung für Upgrades: [Entwicklung › NocoBase aktualisieren](../../core/developing-apps/upgrade-nocobase-core.md)
+- Vollständige Entwickler-Anleitung für Upgrades: [Entwickeln › Vorlagen-Upgrades und Kompatibilitätsprüfungen](../../develop/app/build.md#vorlagen-upgrades-und-kompatibilitätsprüfungen)

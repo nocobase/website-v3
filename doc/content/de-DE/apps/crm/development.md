@@ -60,7 +60,7 @@ Die zwei wichtigsten Dateien:
 - `server/providers/crm/schema.ts`: die Felddefinitionen der sechs Geschäftsobjekte. Daraus werden serverseitige Validierung, API-Dokumentation, Formulare, Listenspalten, Import und Export sowie die Befehlsbeschreibungen für die Agenten abgeleitet; siehe [Datenmodell](data-model.md).
 - `server/providers/crm/service.ts`: `CrmService`. Jeder Lese- und Schreibzugriff auf einen Datensatz läuft über diesen Service; er setzt Datensatzberechtigungen, Feldregeln und systemgepflegte Felder durch.
 
-Diese Verzeichnisse folgen der Standardstruktur einer NocoBase-3-Anwendung; siehe [Projektstruktur](../../core/developing-apps/project-structure.md). Allgemeine Grundlagen zu Seiten, APIs, Berechtigungen und Tests finden Sie in der [Übersicht zur Anwendungsentwicklung](../../core/developing-apps/overview.md).
+Diese Verzeichnisse folgen der Standardstruktur einer NocoBase-3-Anwendung; siehe [Projektstruktur](../../develop/app/start/project-structure.md). Allgemeine Grundlagen zu Seiten, APIs, Berechtigungen und Tests finden Sie in der [Entwickler-Überblick](../../develop/index.md).
 
 ## Wichtige Befehle
 

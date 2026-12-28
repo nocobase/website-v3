@@ -17,7 +17,7 @@ Wenn Sie NocoCRM per Docker installiert und den Code nicht verändert haben, fol
 
 Jede NocoCRM-Version basiert auf einer bestimmten Version des NocoBase-Anwendungstemplates, festgehalten in `nocobase.defaultTemplateVersion` in der `package.json`. Sie ist unabhängig von der eigenen NocoCRM-Versionsnummer. Wenn Sie eine neue Upstream-Version einpflegen, wird das Fundament gleich mitaktualisiert – das ist der empfohlene Weg.
 
-Benötigen Sie dringend eine Fehlerbehebung aus einer neueren NocoBase-Version, bevor der Upstream aktualisiert wurde, können Sie das Upgrade selbst vorziehen; siehe [NocoBase Core aktualisieren](../../core/developing-apps/upgrade-nocobase-core.md). Wenn Sie einen Coding-Agenten damit beauftragen, genügt der Auftrag „NocoBase aktualisieren“. Beim späteren Merge aus dem Upstream beachten Sie Folgendes:
+Benötigen Sie dringend eine Fehlerbehebung aus einer neueren NocoBase-Version, bevor der Upstream aktualisiert wurde, können Sie das Upgrade selbst vorziehen; siehe [Versions-Upgrades](../../manual/operations/upgrade.md). Wenn Sie einen Coding-Agenten damit beauftragen, genügt der Auftrag „NocoBase aktualisieren“. Beim späteren Merge aus dem Upstream beachten Sie Folgendes:
 
 - Bei `package.json`, `pnpm-lock.yaml` und dem Framework-Code (`client/routing/`, `client/layouts/` usw.) können Konflikte auftreten. Übernehmen Sie bei Abhängigkeitsversionen und `defaultTemplateVersion` jeweils die höhere Version und erzeugen Sie die Lockdatei mit `pnpm install` neu.
 - Prüfen Sie nach dem Upgrade neben den üblichen Checks ausdrücklich, dass Agenten, E-Mail, Freigaben und Benachrichtigungen funktionieren, und führen Sie `pnpm exec vitest run tests/logic/authorization-assignment-safety.test.ts` aus.
@@ -48,7 +48,7 @@ Benötigen Sie dringend eine Fehlerbehebung aus einer neueren NocoBase-Version, 
    ```
 
 6. **Prüfen**: Führen Sie `pnpm typecheck` und `pnpm test` aus, starten Sie anschließend die Anwendung und vergewissern Sie sich, dass Anmeldung, Ihre angepassten Seiten und Felder sowie die neuen Funktionen der Version wie erwartet laufen.
-7. Sobald alles stimmt, mergen Sie den Branch zurück in Ihren Hauptbranch und führen das [Deployment](../../core/deployment/choose-a-deployment-method.md) wie gewohnt durch.
+7. Sobald alles stimmt, mergen Sie den Branch zurück in Ihren Hauptbranch und führen das [Deployment](../../manual/operations/deployment/overview.md) wie gewohnt durch.
 
 So laufen künftige Merges reibungsloser:
 

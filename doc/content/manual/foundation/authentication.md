@@ -48,4 +48,4 @@ Add Feishu SSO sign-in to this app. Allow only members already invited in Users 
 - Manage accounts, invitations, and admin session revocation: [Users](users.md)
 - Configure email delivery for invitations and password resets: [Notifications](notifications.md)
 - Issue scoped credentials for scripts and integrations: [API keys](api-keys.md)
-- Developer reference: [Develop › Authentication](../../core/using-plugins/authentication/sign-in.md)
+- Developer reference: [Develop › Authentication](../../develop/app/server/authentication.md)

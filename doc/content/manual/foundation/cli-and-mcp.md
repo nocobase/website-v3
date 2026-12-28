@@ -90,4 +90,4 @@ Keep "Approve", "Reject", and "Cancel order" strictly human-only in the browser 
 - Grant "Use MCP" and "Use application CLI" permissions: [Roles and permissions](roles-and-permissions.md)
 - Collaborate with built-in agents inside the browser: [Business agents](business-agents.md)
 - Configure `agents.mcp` in `config.yml`: [Application configuration](../operations/configuration.md)
-- Developer guide for customizing the App CLI: [Develop › Application CLI client](../../core/developing-apps/cli-client.md)
+- Developer guide for customizing the App CLI: [Develop › Application CLI](../../develop/app/cli/app-cli.md)

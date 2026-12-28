@@ -46,4 +46,4 @@ Untuk menambahkan kolom tambahan seperti ID Karyawan atau tanggal bergabung ke l
 - Kelola departemen, jabatan, dan jalur pelaporan: [Organisasi](organization.md)
 - Konfigurasi izin halaman, aksi, dan tingkat baris: [Peran dan izin](roles-and-permissions.md)
 - Konfigurasi metode masuk, pendaftaran mandiri, dan pengelolaan perangkat: [Autentikasi](authentication.md)
-- Referensi pengembang: [Develop › Users](../../core/using-plugins/authentication/users.md)
+- Referensi pengembang: [Pengembangan › Manajemen pengguna, undangan, dan cakupan pengguna](../../develop/app/server/authentication.md#manajemen-pengguna-undangan-dan-cakupan-pengguna)

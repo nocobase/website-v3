@@ -48,4 +48,3 @@ DOCX と PDF の両方に対応し、一覧画面から複数受注を選んで�
 
 - 生成ファイルの保管・添付管理：[ファイルストレージ](file-storage.md)
 - レコード・フィールド権限の制御：[ロールと権限](roles-and-permissions.md)
-- 開発者向けリファレンス：[開発 › テンプレート印刷](../../core/using-plugins/automation/template-print.md)

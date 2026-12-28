@@ -69,7 +69,7 @@ Cài đặt và đăng ký plugin ngay trong **kho mã nguồn ứng dụng** r�
 | **Message Broker** | Sự kiện miền có giao dịch, truyền tin ra hệ thống ngoài | `@nocobase/app-plugin-message-broker-rabbitmq` | Giữ nguyên gói mã nguồn mở `@nocobase/app-plugin-message-broker`; tự kiểm tra exchange và queue đã tạo trước lúc khởi động |
 | **Cấp phát Snowflake worker ID tự động** | Khóa chính dạng số trên nhiều replica | `@nocobase/app-plugin-snowflake-worker` | Cấp phát 32 slot `workerId` (`0`–`31`) qua cơ sở dữ liệu máy chủ mặc định; đảm bảo đồng bộ đồng hồ NTP |
 
-Xem thứ tự đăng ký plugin và lược đồ `config.yml` đầy đủ tại [Phát triển › Triển khai đa instance](../../../core/deployment/multi-instance-deployment.md).
+Xem thứ tự đăng ký plugin và lược đồ `config.yml` đầy đủ tại [Phát triển › Lắp ráp plugin](../../../develop/framework/plugin-assembly.md), [Tham chiếu cấu hình](../../../develop/reference/configuration.md).
 
 ### Đồng bộ cấu hình runtime và tính nhất quán giữa các node
 
@@ -140,4 +140,4 @@ Cài đặt và đăng ký các plugin phân tán Enterprise cần thiết, tắ
 - Triển khai, rollout và đóng gói Helm chart trên Kubernetes: [Triển khai với Kubernetes và Helm](kubernetes.md)
 - Cấu hình phân lớp, kho runtime và xoay vòng `secrets.keys`: [Cấu hình ứng dụng](../configuration.md)
 - Triển khai đơn instance cơ bản và reverse proxy HTTPS: [Triển khai production](../deployment/overview.md), [Reverse proxy và HTTPS](../deployment/reverse-proxy.md)
-- Tài liệu đa instance và plugin phân tán ở tầng code: [Phát triển › Triển khai đa instance](../../../core/deployment/multi-instance-deployment.md)
+- Tài liệu đa instance và plugin phân tán ở tầng code: [Phát triển › Lắp ráp plugin](../../../develop/framework/plugin-assembly.md), [Tham chiếu cấu hình](../../../develop/reference/configuration.md)

@@ -56,4 +56,4 @@ Chặn gửi trùng nếu sự kiện bị kích hoạt lặp lại, và cho ph�
 
 - Hộp thư cá nhân và hộp thư nhóm: [Hộp thư](mail.md)
 - Gán phân quyền cho thông báo: [Vai trò và phân quyền](roles-and-permissions.md)
-- Tài liệu dành cho lập trình viên: [Phát triển › Thông báo](../../core/using-plugins/notifications/notification.md) · [Nhà cung cấp](../../core/using-plugins/notifications/providers.md) · [Trong ứng dụng](../../core/using-plugins/notifications/in-app.md) · [Web push](../../core/using-plugins/notifications/web-push.md)
+- Tài liệu dành cho lập trình viên: [Phát triển › Thông báo](../../develop/app/server/notifications.md)

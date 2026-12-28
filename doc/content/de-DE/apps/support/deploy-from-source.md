@@ -7,7 +7,7 @@ Stellen Sie NocoSupport aus dem Quellcode bereit, wenn Sie den Code von NocoSupp
 
 ## Bauen und bereitstellen
 
-Stellen Sie NocoSupport wie jede andere NocoBase-Anwendung bereit; siehe [Bereitstellungsmethode auswählen](../../core/deployment/choose-a-deployment-method.md). Empfohlen wird [Mit PM2 (app-installer) bereitstellen](../../core/tutorials/deploy-with-app-installer.md); hinter Nginx oder einem anderen Proxy hilft [Reverse-Proxy konfigurieren](../../core/deployment/reverse-proxy.md). Sie können diesen Schritt auch einem Coding-Agenten übergeben.
+Stellen Sie NocoSupport wie jede andere NocoBase-Anwendung bereit; siehe [Überblick über das Produktions-Deployment](../../manual/operations/deployment/overview.md). Empfohlen wird [Deployment mit PM2 (app-installer)](../../manual/operations/deployment/pm2.md); hinter Nginx oder einem anderen Proxy hilft [Reverse-Proxy und HTTPS konfigurieren](../../manual/operations/deployment/reverse-proxy.md). Sie können diesen Schritt auch einem Coding-Agenten übergeben.
 
 Ein Produktivsystem startet mit einer neuen Datenbank ohne Demodaten – setzen Sie `APP_SAMPLE_DATA` daher nicht. Wenn Sie PostgreSQL oder MySQL nutzen möchten, richten Sie die Datenbank vor dem Build ein; siehe [PostgreSQL oder MySQL verwenden](#use-postgresql-or-mysql).
 
@@ -36,5 +36,5 @@ Standardmäßig speichert NocoSupport seine Daten in SQLite, unterstützt aber a
    ```
 
    Ein Build enthält standardmäßig die Treiber für SQLite und PostgreSQL; bei MySQL übernimmt dieser Befehl zusätzlich den MySQL-Treiber in die Abhängigkeiten des Builds. Falls bereits eine `config.yml` existiert, überschreibt `--force` sie mitsamt den Verschlüsselungsschlüsseln – führen Sie diesen Schritt daher aus, bevor Sie Schlüssel oder Zugangsdaten hinterlegen.
-3. Tragen Sie die Verbindungsdaten wie unter [App mit einer anderen Datenbank erstellen](../../core/developing-apps/database-configuration.md) beschrieben in `config.yml` ein und prüfen Sie die Verbindung mit `pnpm nocobase config check`. Auf einem Server überschreiben die Umgebungsvariablen `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` und `DB_PASSWORD` die Werte aus `config.yml`.
+3. Tragen Sie die Verbindungsdaten wie unter [Datenbankverbindungen und Dialekte](../../develop/app/database/connections-and-dialects.md#postgresql) beschrieben in `config.yml` ein und prüfen Sie die Verbindung mit `pnpm nocobase config check`. Auf einem Server überschreiben die Umgebungsvariablen `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` und `DB_PASSWORD` die Werte aus `config.yml`.
 4. Starten Sie NocoSupport bzw. bauen und deployen Sie die Anwendung. Beim ersten Start werden die Tabellen automatisch angelegt.

@@ -60,7 +60,7 @@ Les deux fichiers les plus importants sont :
 - `server/providers/crm/schema.ts` : les définitions de champs des six objets métier. La validation côté serveur, la documentation API, les formulaires, les colonnes de listes, l'import-export et les descriptions de commandes destinées aux agents sont tous générés à partir de ce fichier ; consultez [Modèle de données](data-model.md).
 - `server/providers/crm/service.ts` : `CrmService`. Toute lecture et écriture de fiche passe par ce service, qui applique les permissions sur les fiches, les règles de champs et les champs gérés par le système.
 
-Ces répertoires suivent la structure standard d'une application NocoBase 3 ; consultez [Structure du projet](../../core/developing-apps/project-structure.md). Pour la démarche générale de création de pages, d'API, de permissions et de tests, consultez [Vue d'ensemble du développement d'applications](../../core/developing-apps/overview.md).
+Ces répertoires suivent la structure standard d'une application NocoBase 3 ; consultez [Structure du projet](../../develop/app/start/project-structure.md). Pour la démarche générale de création de pages, d'API, de permissions et de tests, consultez [Vue d'ensemble développeur](../../develop/index.md).
 
 ## Commandes courantes
 

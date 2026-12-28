@@ -70,4 +70,3 @@ Add a "Customer emails" section to Customer and Order detail pages showing the c
 - System invitations, password resets, and event alerts: [Notifications](notifications.md)
 - Assign personal, team, and admin mail permissions: [Roles & permissions](roles-and-permissions.md)
 - Multi-instance queues and locked config: [Configuration](../operations/configuration.md) · [Cluster deployment](../operations/cluster/overview.md)
-- Developer references: [Develop › Mail](../../core/using-plugins/notifications/mail.md)

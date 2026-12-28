@@ -59,7 +59,7 @@ Im nächsten Schritt erfahren Sie, wie Sie [einen Ablauf für reale Geschäftssz
 Installieren Sie Pro, sobald Sie den visuellen Designer, den Online-Agenten, Weiterleitungen, Vertretungen oder Druckvorlagen benötigen. Voraussetzungen:
 
 - eine kommerzielle NocoBase-Lizenz;
-- [die eingerichtete kommerzielle Paket-Registry](../../../core/developing-apps/overview.md) auf dem Rechner, auf dem der Agent läuft. Administratoren sollten das Token direkt selbst konfigurieren und es niemals an den Agenten senden.
+- [die eingerichtete kommerzielle Paket-Registry](../../operations/upgrade.md#auf-professional-oder-enterprise-wechseln) auf dem Rechner, auf dem der Agent läuft. Administratoren sollten das Token direkt selbst konfigurieren und es niemals an den Agenten senden.
 
 Weisen Sie den Agenten anschließend an:
 

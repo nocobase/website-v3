@@ -53,7 +53,7 @@ Hãy để coding agent đảm nhiệm phần hợp nhất (merge), còn bạn g
 
 ## Tham khảo nâng cấp thủ công
 
-Nếu bạn muốn tự nâng cấp không cần coding agent hoặc muốn xem các lệnh bên dưới, hãy mở rộng phần tóm tắt sau hoặc đọc hướng dẫn chi tiết tại [Phát triển › Nâng cấp NocoBase](../../core/developing-apps/upgrade-nocobase-core.md).
+Nếu bạn muốn tự nâng cấp không cần coding agent hoặc muốn xem các lệnh bên dưới, hãy mở rộng phần tóm tắt sau hoặc đọc hướng dẫn chi tiết tại [Phát triển › Nâng cấp bản mẫu và kiểm tra tương thích](../../develop/app/build.md#nâng-cấp-bản-mẫu-và-kiểm-tra-tương-thích).
 
 <details>
 <summary>Các bước nâng cấp thủ công (nhấn để mở rộng)</summary>
@@ -77,4 +77,4 @@ Nếu bạn muốn tự nâng cấp không cần coding agent hoặc muốn xem 
 - Build và triển khai bản phát hành mới: [Triển khai production](deployment/overview.md)
 - Bật hoặc cập nhật từng plugin riêng lẻ: [Plugin](../foundation/plugins.md)
 - Kiểm tra `config.yml` và cấu hình runtime: [Cấu hình ứng dụng](configuration.md)
-- Hướng dẫn nâng cấp đầy đủ cho lập trình viên: [Phát triển › Nâng cấp NocoBase](../../core/developing-apps/upgrade-nocobase-core.md)
+- Hướng dẫn nâng cấp đầy đủ cho lập trình viên: [Phát triển › Nâng cấp bản mẫu và kiểm tra tương thích](../../develop/app/build.md#nâng-cấp-bản-mẫu-và-kiểm-tra-tương-thích)

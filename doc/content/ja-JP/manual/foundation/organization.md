@@ -64,4 +64,3 @@ metaDescription: 「System settings › Departments」で部署ツリー、主�
 
 - ユーザーアカウントとロール割り当て：[ユーザー](users.md)
 - 部門ベースの行レベル権限設定：[ロールと権限](roles-and-permissions.md)
-- 開発者向けリファレンス：[開発 › 部門とメンバー](../../core/using-plugins/departments/members.md) · [組織図とレポート関係](../../core/using-plugins/departments/org-chart-and-reporting.md)

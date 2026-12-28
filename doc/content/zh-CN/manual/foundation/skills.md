@@ -58,4 +58,3 @@ metaDescription: "在 NocoBase 3 技能工作台集中维护符合 Agent Skills 
 - 配置使用技能的在线业务助手：[业务 Agent](business-agents.md)
 - 沉淀供人和 Agent 按权限检索的参考资料：[知识库](knowledge.md)
 - 配置技能文件存放的底层磁盘与容量上限：[文件存储](file-storage.md)
-- 面向开发者的技能作用域绑定参考：[开发 › Agents 插件](../../core/using-plugins/agents-and-knowledge/agents.md)

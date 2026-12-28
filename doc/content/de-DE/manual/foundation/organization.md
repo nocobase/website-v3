@@ -64,4 +64,3 @@ Vertriebsleiter sollen Aufträge ihrer Abteilung und Unterabteilungen sehen kön
 
 - Mitgliederkonten und Rollen verwalten: [Benutzer](users.md)
 - Abteilungsbasierte Zeilenberechtigungen einrichten: [Rollen und Berechtigungen](roles-and-permissions.md)
-- Entwicklerreferenzen: [Entwickeln › Abteilungen & Mitglieder](../../core/using-plugins/departments/members.md) · [Organigramm & Berichtslinien](../../core/using-plugins/departments/org-chart-and-reporting.md)

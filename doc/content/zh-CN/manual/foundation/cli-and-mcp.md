@@ -92,4 +92,4 @@ nocobase-app update
 - 为角色开启「使用 MCP」与「使用应用 CLI」权限：[角色与权限](roles-and-permissions.md)
 - 在应用内直接与 Chat / Coding Agent 协作：[业务 Agent](business-agents.md)
 - 了解 `agents.mcp` 配置文件参数：[应用配置](../operations/configuration.md)
-- 面向开发者的应用 CLI 定制参考：[开发 › 应用 CLI 客户端](../../core/developing-apps/cli-client.md)
+- 面向开发者的应用 CLI 定制参考：[开发手册 › 应用专属 CLI](../../develop/app/cli/app-cli.md)

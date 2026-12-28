@@ -46,4 +46,4 @@ metaDescription: 在「系统设置 › 用户」中管理成员账号、发送�
 - 维护部门、任职与汇报关系：[组织架构](organization.md)
 - 配置页面、业务操作与行级数据权限：[角色与权限](roles-and-permissions.md)
 - 配置登录方式、自助注册与个人设备管理：[身份认证](authentication.md)
-- 面向开发者的插件契约与选人接口：[开发 › 用户管理](../../core/using-plugins/authentication/users.md)
+- 面向开发者的插件契约与选人接口：[开发手册 › 用户管理、邀请与用户范围](../../develop/app/server/authentication.md#用户管理邀请与用户范围)

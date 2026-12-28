@@ -52,4 +52,4 @@ Affiche-la comme tâche métier sous Schedules, autorise les administrateurs à 
 - Attribuer les permissions des tâches planifiées : [Rôles et permissions](roles-and-permissions.md)
 - Auditer les actions sur les tâches planifiées : [Journaux d'audit](audit-logs.md)
 - Configuration Redis multi-instances et cluster : [Déploiement en cluster](../operations/cluster/overview.md) · [Configuration](../operations/configuration.md)
-- Références développeur : [Développer › Planificateur](../../core/using-plugins/automation/scheduler.md) · [Tâches en arrière-plan](../../core/developing-apps/background-tasks.md)
+- Références développeur : [Développer › Planificateur](../../develop/app/server/scheduler.md), [Tâches en arrière-plan](../../develop/app/server/jobs.md)

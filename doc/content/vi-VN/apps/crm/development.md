@@ -60,7 +60,7 @@ Hai tệp quan trọng nhất:
 - `server/providers/crm/schema.ts`: định nghĩa trường của sáu đối tượng nghiệp vụ. Cơ chế kiểm tra hợp lệ phía máy chủ, tài liệu API, biểu mẫu, cột danh sách, nhập/xuất dữ liệu và mô tả lệnh cho agent đều được sinh ra từ tệp này; xem [Mô hình dữ liệu](data-model.md).
 - `server/providers/crm/service.ts`: `CrmService`. Mọi thao tác đọc và ghi bản ghi đều đi qua lớp này để xử lý quyền bản ghi, quy tắc trường dữ liệu và các trường do hệ thống tự duy trì.
 
-Các thư mục trên tuân theo cấu trúc chuẩn của ứng dụng NocoBase 3; xem [Cấu trúc dự án](../../core/developing-apps/project-structure.md). Để nắm cách xây dựng trang, API, phân quyền và kiểm thử nói chung, xem [Tổng quan phát triển ứng dụng](../../core/developing-apps/overview.md).
+Các thư mục trên tuân theo cấu trúc chuẩn của ứng dụng NocoBase 3; xem [Cấu trúc dự án](../../develop/app/start/project-structure.md). Để nắm cách xây dựng trang, API, phân quyền và kiểm thử nói chung, xem [Tổng quan dành cho nhà phát triển](../../develop/index.md).
 
 ## Các lệnh phổ biến
 

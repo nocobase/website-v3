@@ -54,4 +54,4 @@ metaDescription: 了解 NocoBase 定时任务的核心能力：周期性业务�
 - 配置定时任务查看与管理权限：[角色与权限](roles-and-permissions.md)
 - 追踪启停、手动执行与重跑留痕：[审计日志](audit-logs.md)
 - 多实例共享 Redis 与集群部署：[集群部署](../operations/cluster/overview.md) · [应用配置](../operations/configuration.md)
-- 面向开发者的任务注册与配置参考：[开发 › 定时任务](../../core/using-plugins/automation/scheduler.md) · [后台任务](../../core/developing-apps/background-tasks.md)
+- 面向开发者的任务注册与配置参考：[开发手册 › 定时任务](../../develop/app/server/scheduler.md)、[后台任务](../../develop/app/server/jobs.md)

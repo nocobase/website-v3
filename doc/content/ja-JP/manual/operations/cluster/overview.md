@@ -69,7 +69,7 @@ Enterprise アプリには **クラスター準備状況**（`@nocobase/app-plug
 | **Message Broker（メッセージブローカー）** | トランザクション内ドメインイベント、外部システム連携 | `@nocobase/app-plugin-message-broker-rabbitmq` | `@nocobase/app-plugin-message-broker` を残したまま併用。起動時に Exchange と Queue の存在を検証 |
 | **Snowflake ID 自動割り当て** | 複数インスタンスでの数値主キー生成 | `@nocobase/app-plugin-snowflake-worker` | 既定のサーバー DB で `0`〜`31` の 32 枠を自動割り当て。全ノードで NTP 時刻同期を維持 |
 
-登録順序と詳細な `config.yml` 定義は[開発 › マルチインスタンスデプロイ](../../../core/deployment/multi-instance-deployment.md)を参照してください。
+登録順序と詳細な `config.yml` 定義は[開発マニュアル › プラグインのアセンブリ仕組み](../../../develop/framework/plugin-assembly.md)、[設定リファレンス](../../../develop/reference/configuration.md)を参照してください。
 
 ### 動的設定の同期とノード間の一貫性
 
@@ -139,4 +139,4 @@ database:
 - コンテナ基盤での展開、ローリング更新、Helm 化：[Kubernetes と Helm デプロイ](kubernetes.md)
 - `config.yml` の階層構造、動的設定ストア、鍵ローテーション：[アプリ設定](../configuration.md)
 - 単機デプロイの基礎と HTTPS リバースプロキシ：[本番デプロイ](../deployment/overview.md)、[リバースプロキシと HTTPS](../deployment/reverse-proxy.md)
-- ソースコードレベルのマルチインスタンスと分散プラグイン参照：[開発 › マルチインスタンスデプロイ](../../../core/deployment/multi-instance-deployment.md)
+- ソースコードレベルのマルチインスタンスと分散プラグイン参照：[開発マニュアル › プラグインのアセンブリ仕組み](../../../develop/framework/plugin-assembly.md)、[設定リファレンス](../../../develop/reference/configuration.md)

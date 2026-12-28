@@ -47,4 +47,4 @@ Chuyển đơn đặt mua sang bước tiếp theo khi cả hai nhánh đều đ
 
 - Tác vụ nền định kỳ và hàng đợi: [Tác vụ định kỳ](schedules.md)
 - Thông báo đa kênh khi chuyển trạng thái: [Thông báo](notifications.md)
-- Tài liệu dành cho lập trình viên: [Phát triển › Quy trình nghiệp vụ](../../core/developing-apps/lifecycle.md) · [Điều phối vòng đời](../../core/using-plugins/collaboration/lifecycle-coordination.md)
+- Tài liệu dành cho lập trình viên: [Phát triển › Máy trạng thái](../../develop/app/server/state-machine.md)

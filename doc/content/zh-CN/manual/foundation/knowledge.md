@@ -61,4 +61,3 @@ NocoBase 3 内置独立的 **知识库** 模块，把企业制度、操作手册
 - 配置角色空间权限与全局索引权限：[角色与权限](roles-and-permissions.md)
 - 了解上传文件磁盘与大小上限：[文件存储](file-storage.md)
 - 查看预装插件启停状态：[插件](plugins.md)
-- 面向开发者的空间接入与嵌入集成参考：[开发 › Knowledge 插件](../../core/using-plugins/agents-and-knowledge/knowledge.md)

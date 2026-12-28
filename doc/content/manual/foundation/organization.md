@@ -64,4 +64,3 @@ Sales managers can view orders for their department and subdepartments; orders o
 
 - Manage member accounts and roles: [Users](users.md)
 - Configure department-based row scopes: [Roles & permissions](roles-and-permissions.md)
-- Developer references: [Develop › Departments & members](../../core/using-plugins/departments/members.md) · [Org chart & reporting](../../core/using-plugins/departments/org-chart-and-reporting.md)

@@ -131,7 +131,7 @@ test('Studio pairs company-wide delivery with quality, parallel work and shared 
   for (const heading of ['企业统一部署，支持全员开发与自动上线', '全流程把关质量', '24&nbsp;小时并行推进<wbr>多个项目和任务', '组织规范、知识与经验持续沉淀', '私有部署，按需采用'])
     expect(main).toContain(heading);
   expect(main).toContain('Studio 可按需采用');
-  expect(main).toContain('href="https://docs.nocobase.com/studio/setup/"');
+  expect(main).toContain('href="https://docs.nocobase.com/studio/setup/install/"');
   expect(main).toMatch(/href="https:\/\/docs\.nocobase\.com\/studio\/"[^>]*><t-zh>详细了解/);
   for (const [first, ...rest] of [
     ['collab-request', 'collab-accept', 'collab-directory', 'collab-insights'],

@@ -37,8 +37,8 @@ export interface Menu {
   two?: boolean;
   groups?: { title: string; items: Item[] }[];
 }
-/** 手机菜单的一项：普通链接；有 items 时是可展开的分组（label 是组名，不用 href），含当前页的组默认展开 */
-export interface MobileLink { heading?: boolean; href?: string; label: string; small?: string; external?: boolean; active?: boolean; items?: MobileLink[] }
+/** 手机菜单的一项：普通链接或动作按钮；有 items 时是可展开的分组（label 是组名，不用 href），含当前页的组默认展开 */
+export interface MobileLink { heading?: boolean; href?: string; command?: string; commandfor?: string; trackCta?: string; qsTrigger?: string; label: string; small?: string; external?: boolean; active?: boolean; items?: MobileLink[] }
 export interface Language { code: string; name: string; html: string; url: string; current?: boolean }
 export interface SideLink { href: string; label?: string; icon?: 'github'; external?: boolean; small?: string }
 export interface Props {
@@ -85,5 +85,7 @@ const current = languages.find(l => l.current) ?? languages[0];
 <div class="container mnav" id="mnav">{mobile.map(l => l.items ? (
 <details class="mgrp" open={l.items.some(i => i.active)}><summary><Fragment set:html={l.label} /><Icon name="chevron-down" /></summary><div class="msub">{l.items.map(i => i.heading ? <div class="dd-heading" set:html={i.label} /> : (
 <a class:list={{ on: i.active }} href={i.href} target={i.external ? '_blank' : undefined} rel={i.external ? 'noopener' : undefined}><Fragment set:html={i.label} />{i.small && <small set:html={i.small}></small>}</a>))}</div></details>
+) : l.command ? (
+<button type="button" class="mnav-btn" command={l.command} commandfor={l.commandfor} data-track-cta={l.trackCta} data-qs-trigger={l.qsTrigger}><Fragment set:html={l.label} />{l.small && <small set:html={l.small}></small>}</button>
 ) : (
 <a class:list={{ on: l.active }} href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}><Fragment set:html={l.label} />{l.small && <small set:html={l.small}></small>}</a>))}</div></header>

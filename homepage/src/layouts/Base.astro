@@ -49,7 +49,7 @@ const isSolution = page.main.includes('sol-page');
 <body data-page={page.pageId || undefined} class={page.band ? 'has-band' : undefined}>
 {isSolution && <style is:inline set:html={solutionCss}></style>}
 <Fragment set:html={page.style} />
-<Header {...page.header}>{page.mainId === 'top' ? <button type="button" slot="action" class="nav-cta" command="show-modal" commandfor="qsCoreModal" set:html={page.header.cta.label} /> : page.header.cta && <a slot="action" class="nav-cta" href={page.header.cta.href} set:html={page.header.cta.label} />}</Header>
+<Header {...page.header}>{page.header.cta && <button type="button" slot="action" class="nav-cta" command="show-modal" commandfor="qsCoreModal" data-track-cta="get_started" data-qs-trigger="header" set:html={page.header.cta.label} />}</Header>
 <main id={page.mainId}><Fragment set:html={page.main} /></main>
 <Footer {...page.footer} />
 {hasFeatureViews && <script is:inline set:html={featureDemo}></script>}

@@ -40,7 +40,7 @@ document.addEventListener('click', e => {
     if (nav) setOpen(!nav.classList.contains('open'));
     return;
   }
-  if (target.closest('#mnav a')) {
+  if (target.closest('#mnav a, #mnav button.mnav-btn')) {
     setOpen(false);
     return;
   }

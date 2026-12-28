@@ -119,7 +119,7 @@ export function navSpec(active, { stars = headerStars(), changelog = hasChangelo
         ...m.items.filter(it => it.href).map(mItem),
       ] }
       : { href: m.href, label: m.label, external: /^https?:/.test(m.href || ''), active: m.active }),
-    { href: 'index.html#start', label: T('开始使用', 'Get Started') },
+    { command: 'show-modal', commandfor: 'qsCoreModal', trackCta: 'get_started', qsTrigger: 'mobile_menu', label: T('开始使用', 'Get Started') },
     { href: GITHUB, label: 'GitHub', small: stars, external: true },
   ];
   const footer = {

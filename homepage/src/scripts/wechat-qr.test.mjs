@@ -8,7 +8,7 @@ test('buildScanUrl targets the actual zh-CN wechat-connect route with attributio
   assert.ok(page, 'wechat-connect page should exist in site');
 
   const url = new URL(
-    buildScanUrl('NB-4829', {
+    buildScanUrl('482913', {
       first_source: 'google',
       first_medium: 'organic',
       first_version: 'v3',
@@ -21,7 +21,7 @@ test('buildScanUrl targets the actual zh-CN wechat-connect route with attributio
   assert.equal(url.origin, 'https://www.nocobase.com');
   assert.equal(url.pathname, page.path('zh'));
   assert.equal(url.pathname, '/zh-CN/wechat-connect/');
-  assert.equal(url.searchParams.get('c'), '4829');
+  assert.equal(url.searchParams.get('c'), '482913');
   assert.equal(url.searchParams.get('s'), 'google');
   assert.equal(url.searchParams.get('m'), 'organic');
   assert.equal(url.searchParams.get('v'), 'v3');

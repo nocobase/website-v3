@@ -128,9 +128,10 @@ test('Analytics.astro inline script parses cleanly and sends GA4 page_view and c
   assert.equal(typeof win.nbAttr, 'function');
   assert.equal(typeof win.nbConsultCode, 'function');
   const code = win.nbConsultCode();
-  assert.match(code, /^NB-\d{4}$/);
+  assert.match(code, /^\d{6}$/);
   assert.equal(win.nbConsultCode(), code);
   const attr = win.nbAttr();
+  assert.equal(attr.consult_code, code);
   assert.equal(attr.first_source, 'chatgpt');
   assert.equal(attr.first_medium, 'referral');
   assert.equal(attr.first_version, 'v3');

@@ -1,11 +1,11 @@
-/* 中文官网微信咨询二维码（方案三 + 咨询码，直接清晰展示、无需额外点击）：
+/* 中文官网微信咨询二维码（方案三 + 6 位数字咨询码）：
    1. 联系页（data-wechat-qr="contact"）：
-      - 桌面端页面加载后直接渲染清晰可扫的动态 SVG 二维码，指向 /zh-CN/wechat-connect/?c=<4位咨询码>&s=<首次来源>&m=<媒介>&v=<首次版本>...，
-        访客举起手机直接扫即可完成归因，下方同时展示专属咨询码；
-      - 手机端 / 微信内直接展示清晰原微信二维码方便长按识别，并在长按（contextmenu）或复制咨询码时记录意向事件。
+      - 桌面端页面加载后直接渲染清晰可扫的动态 SVG 二维码，指向 /zh-CN/wechat-connect/?c=<6位数字咨询码>&s=<首次来源>&m=<媒介>&v=<首次版本>...，
+        访客举起手机直接扫即可完成归因，联系页本身不展示咨询码；
+      - 手机端 / 微信内直接展示清晰原微信二维码方便长按识别，并在长按（contextmenu）时记录意向事件。
    2. 扫码落地页（data-wechat-qr="landing"，即 /zh-CN/wechat-connect/）：
       - 手机扫码打开后立即上报 wechat_qr_scan（携带桌面端首次来源、V2/V3 版本、着陆页、站内里程碑与咨询码）；
-      - 展示高清个人微信二维码引导长按识别，并提供专属咨询码一键复制。 */
+      - 将 6 位数字咨询码与一键复制按钮置于顶部第一步高亮展示，紧随其后展示高清个人微信二维码引导长按识别。 */
 import { renderSVG } from 'uqr';
 
 function copyText(text) {
@@ -32,8 +32,8 @@ function getConsultCode() {
   if (typeof window.nbConsultCode === 'function') {
     return window.nbConsultCode();
   }
-  const num = 1000 + Math.floor(Math.random() * 9000);
-  return 'NB-' + num;
+  const num = 100000 + Math.floor(Math.random() * 900000);
+  return String(num);
 }
 
 function getAttr() {
@@ -51,7 +51,7 @@ function getAttr() {
 }
 
 export function buildScanUrl(code, attr = {}) {
-  const digits = String(code || '').replace(/^NB-/i, '');
+  const digits = String(code || '').replace(/[^0-9]/g, '').slice(0, 6);
   const currentOrigin = typeof location !== 'undefined' ? location.origin : '';
   const origin =
     /^https?:\/\/(www\.)?nocobase\.com$/i.test(currentOrigin)
@@ -93,13 +93,15 @@ function bindCopyButton(btn, code, placement) {
   const orig = btn.textContent;
   btn.addEventListener('click', async () => {
     const ok = await copyText(code);
-    btn.textContent = ok ? '已复制' : '复制失败';
+    btn.textContent = ok ? '已复制 ✓' : '复制失败';
+    if (ok) btn.dataset.copied = '1';
     if (ok && window.nbTrack) {
       window.nbTrack('wechat_code_copy', { consult_code: code, placement });
     }
     setTimeout(() => {
       btn.textContent = orig;
-    }, 1800);
+      delete btn.dataset.copied;
+    }, 2000);
   });
 }
 
@@ -112,8 +114,6 @@ function initContactBoxes() {
     const frame = box.querySelector('[data-wx-frame]');
     const meta = box.querySelector('[data-wx-meta]');
     const hintEl = box.querySelector('[data-wx-hint]');
-    const codeEl = box.querySelector('[data-wx-code]');
-    const copyBtn = box.querySelector('[data-wx-copy]');
     if (!frame) return;
 
     const code = getConsultCode();
@@ -149,9 +149,7 @@ function initContactBoxes() {
       });
     }
 
-    if (codeEl) codeEl.textContent = code;
     if (meta) meta.hidden = false;
-    bindCopyButton(copyBtn, code, 'contact_page');
   });
 }
 
@@ -162,7 +160,7 @@ function initLandingPage() {
 
   const q = new URLSearchParams(location.search || '');
   const rawDigits = (q.get('c') || '').replace(/[^0-9]/g, '').slice(0, 6);
-  const code = rawDigits ? 'NB-' + rawDigits : getConsultCode();
+  const code = rawDigits || getConsultCode();
   const origSource = (q.get('s') || '(direct)').slice(0, 60);
   const origMedium = (q.get('m') || '(none)').slice(0, 40);
   const origVersion = (q.get('v') || 'v3').slice(0, 12);

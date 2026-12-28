@@ -85,6 +85,7 @@ import COUNTRIES from './countries.js';
         if (v || el.name === 'website') body[el.name] = v;
       });
       body.pageUrl = location.href;
+      if (typeof window.nbAttr === 'function') body.attribution = window.nbAttr();
       submissionId = submissionId || uuid();
       body.submissionId = submissionId;
       var btn = form.querySelector('button[type="submit"]');

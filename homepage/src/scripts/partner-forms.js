@@ -321,6 +321,7 @@ import FALLBACK_COUNTRIES from './country-codes.js';
         return;
       }
       var body = collect(form);
+      if (typeof window.nbAttr === 'function') body.attribution = window.nbAttr();
       submissionId = submissionId || uuid();
       body.submissionId = submissionId;
       var btn = form.querySelector('button[type="submit"]');

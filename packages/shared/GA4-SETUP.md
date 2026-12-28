@@ -26,6 +26,7 @@
 | **L2 主动评估** | `doc_search` / `doc_search_select` | 文档站搜索 | `search_term`, `result_count`, `zero_results`, `result_url` | 文档检索与内容缺口 |
 | **L2 主动评估** | `doc_ask_submit` / `doc_ask_citation_click` | 文档站 AI 助手 | `is_followup`, `has_quote`, `citation_href` | 文档 AI 问答与引用点击 |
 | **L2 主动评估** | `doc_ai_action` | 文档页 AI 快捷操作 | `action` (`copy_md`/`copy_md_link`/`open_chatgpt`/`open_claude`) | 用 AI 工具阅读文档 |
+| **L3 动手采用** | `demo_launch` | V2 / V3 在线 Demo 入口（`demo*.nocobase.com`） | `demo_url`, `demo_label` | 启动在线 Demo 体验 |
 | **L3 动手采用** | `install_cmd_copy` | 官网 Quickstart | `target_id` | 复制安装/部署命令 |
 | **L3 动手采用** | `doc_code_copy` | 文档站代码块 | `code_lang` | 复制文档代码/命令 |
 | **L4 商业转化** | `lead_submit_success` | 官网联系/咨询表单 | `form_lang`, `consult_code`, `milestones_count` | 提交商业咨询线索成功 |
@@ -40,16 +41,23 @@
 
 ## 二、GA4 后台必配项 1：关键事件（Key Events）
 
-路径：**GA4 管理（Admin） → 数据显示（Data display） → 关键事件（Key events）**
+路径：**GA4 管理（Admin） → 数据显示（Data display） → 事件（Events）**
 
-1. **开启 6 个里程碑事件**（计数方式均选 **Once per session**）：
-   - `lead_submit_success`（提交咨询线索）
-   - `partner_apply_success`（提交伙伴申请）
-   - `wechat_qr_scan`（中文站微信真实扫码进入咨询页）
+1. **已上报的事件（在 `Recent events` 页签直接点亮左侧 ☆ 星标）**：
    - `install_cmd_copy`（复制安装命令）
    - `doc_code_copy`（复制文档代码）
    - `video_complete`（完整看完品牌主视频）
-2. **确认关闭所有自动事件**：`page_view`、`session_start`、`first_visit`、`user_engagement`、`scroll`、`click`。
+   - 点亮星标后，点击该行右侧 `⋮` → **Change counting method（更改计数方式）** → 选 **Once per session（每次会话一次）**。
+2. **尚未触发的新事件（切换到 `Key events` 页签 → 点右上角 `New key event` 提前建好）**：
+   - `lead_submit_success`（提交咨询线索）
+   - `partner_apply_success`（提交伙伴申请）
+   - `wechat_qr_scan`（中文站微信真实扫码进入咨询页）
+   - `demo_launch`（启动 V2/V3 在线 Demo）
+   - `customer_signup`（Customer Portal 新注册商业客户）
+   - `commercial_order_paid`（Customer Portal 商业订单完成支付）
+   - 同样将计数方式全部设为 **Once per session**。
+3. **确认关闭所有自动/噪音事件**：
+   - 检查 `Key events` 页签，确认没有点亮 `page_view`、`session_start`、`first_visit`、`user_engagement`、`scroll`、`click` 以及 **`ads_conversion_PAGE_VIEW_1`**（避免广告页浏览稀释真实转化率）。
 
 ---
 
@@ -82,26 +90,19 @@
 
 ---
 
-## 四、Customer Portal（`customer.nocobase.com`）全链路对接契约
+## 四、Customer Portal（`customer.nocobase.com`）全链路对接（已实现）
 
-因为 `customer.nocobase.com` 与官网/文档站共享根域 `.nocobase.com`，无需任何跨域跳转即可直接读取同一份第一方 Cookie `nb_attr`（URL-encoded JSON）：
+Customer Portal 已完成全链路归因存储与 GA4 Measurement Protocol 回传：
 
-```json
-{
-  "fs": "chatgpt.com",
-  "fm": "referral",
-  "fc": "",
-  "fl": "/cn/blog/...",
-  "fv": "v3",
-  "ft": "2026-12-27",
-  "ls": "google",
-  "lm": "organic",
-  "vs": ["v2", "v3"],
-  "ms": ["er", "vc", "ic", "wo"],
-  "cc": "4829"
-}
+1. **官网线索 / 伙伴申请 / 找伙伴表单（`POST /api/leads/submissions`）**：前端自动附带 `attribution: window.nbAttr()`，后端落库到 `leads`、`partnerApplications`、`partnerServiceRequests`；`leads.consultCode` 建了索引并接入销售线索搜索（可直接搜 `NB-4829` 找到微信加好友前的完整官网来路）。
+2. **客户注册（`POST /api/auth/sign-up/email`）**：自动读取同根域 `.nocobase.com` 的 `nb_attr` 和 `_ga` Cookie 写入 `accountProfiles`，并通过 GA4 Measurement Protocol 回传 `customer_signup`。
+3. **商业订单支付成功（`onOrderPaid`）**：自动关联该组织的线索或管理员注册归因，按首次支付事件幂等（退款/冲正重付不重复统计），通过 GA4 Measurement Protocol 回传 `commercial_order_paid`（含 `transaction_id`、`value`、`currency`、`first_version`、`first_source`、`consult_code` 与原始 `_ga` `client_id`）。
+
+### 生产环境上线前需配置 1 个环境变量
+
+在 GA4 后台：**管理（Admin） → 数据流（Data streams） → 点击 `website` 数据流 → Measurement Protocol API secrets → Create**，复制生成的 Secret，在 Customer Portal 生产环境配置：
+
+```bash
+GA4_API_SECRET=<刚创建的 secret>
+# GA4_MEASUREMENT_ID 默认已是 G-237XXSVYHE，无需重复配置
 ```
-
-建议 Customer Portal 侧后续做 2 件很小的改动即可彻底打通付费成单归因：
-1. **账号注册 / 线索提交 / 订单创建时**：读取请求头 `Cookie` 里的 `nb_attr` 和 `_ga`（取后两段作为 `ga_client_id`），保存到客户/订单表的归因字段；销售在微信通过好友后，也可把客户验证信息里的 `NB-4829` 关联到该客户。
-2. **商业订单支付成功时**：用保存的 `ga_client_id` 调 GA4 Measurement Protocol 回传 `commercial_order_paid`（参数带 `site_version`、`first_version`、`first_source`、`consult_code`、`value`、`currency`），NocoReach 的「事件」页与 V2/V3 对比会自动将其纳入 L4 商业转化与渠道归因。

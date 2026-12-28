@@ -140,9 +140,12 @@ test('Analytics.astro inline script parses cleanly and sends GA4 page_view and c
   const events = win.dataLayer.map((e) => Array.from(e));
   assert.ok(events.some((e) => e[0] === 'event' && e[1] === 'page_view' && e[2].site_version === 'v3' && e[2].first_source === 'chatgpt'));
   listeners.click({ target: { closest: () => ({ getAttribute: (k) => (k === 'href' ? 'https://github.com/nocobase/nocobase' : null), textContent: 'GitHub' }) } });
+  listeners.click({ target: { closest: () => ({ getAttribute: (k) => (k === 'href' ? 'https://demo.nocobase.com/new' : null), textContent: 'Live Demo' }) } });
   for (let i = 0; i < 6; i++) timers[0]();
   const after = win.dataLayer.map((e) => Array.from(e));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'github'));
+  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'demo_launch' && e[2].demo_url === 'https://demo.nocobase.com/new'));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'engaged_read' && e[2].read_sec === 30 && e[2].max_scroll >= 50));
   assert.ok(win.nbAttr().milestones.includes('er'));
+  assert.ok(win.nbAttr().milestones.includes('dm'));
 });

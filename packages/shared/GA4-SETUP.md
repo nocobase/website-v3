@@ -25,7 +25,7 @@
 | **L2 主动评估** | `cta_click` | V3 & V2 关键 CTA | `cta_id` (`github`/`demo`/`pricing`/`contact`/`partner`/`customer_portal`) | 点击核心行动入口 |
 | **L2 主动评估** | `quickstart_open` | 官网 Quickstart 弹窗 | `modal_id` | 打开快速开始安装引导 |
 | **L2 主动评估** | `wechat_qr_open` | 中文联系页点击模糊二维码 | `consult_code`, `device_mode` | 展开微信商业咨询二维码 |
-| **L2 主动评估** | `wechat_code_copy` | 联系页或扫码落地页 | `consult_code`, `placement` | 复制专属咨询码（如 `NB-4829`） |
+| **L2 主动评估** | `wechat_code_copy` | 扫码落地页 | `consult_code`, `placement` | 复制 6 位数字专属咨询码（如 `482913`） |
 | **L2 主动评估** | `doc_search` / `doc_search_select` | 文档站搜索 | `search_term`, `result_count`, `zero_results`, `result_url` | 文档检索与内容缺口 |
 | **L2 主动评估** | `doc_ask_submit` / `doc_ask_citation_click` | 文档站 AI 助手 | `is_followup`, `has_quote`, `citation_href` | 文档 AI 问答与引用点击 |
 | **L2 主动评估** | `doc_ai_action` | 文档页 AI 快捷操作 | `action` (`copy_md`/`copy_md_link`/`open_chatgpt`/`open_claude`) | 用 AI 工具阅读文档 |
@@ -86,7 +86,7 @@
 | `Doc AI Action` | `action` | 文档 AI 快捷动作 |
 | `Error Reason` | `reason` | 表单失败原因 |
 | `Video Percent` | `percent` | 主视频观看节点（`50`） |
-| `Consult Code` | `consult_code` | 微信/表单 4 位专属咨询码（如 `NB-4829`） |
+| `Consult Code` | `consult_code` | 微信/表单 6 位数字专属咨询码（如 `482913`） |
 | `Orig Source` | `orig_source` | 微信扫码页还原的桌面端首次来源 |
 | `Orig Version` | `orig_version` | 微信扫码页还原的桌面端首次版本（`v2`/`v3`） |
 
@@ -99,7 +99,7 @@
 
 Customer Portal 已完成全链路归因存储与 GA4 Measurement Protocol 回传：
 
-1. **官网线索 / 伙伴申请 / 找伙伴表单（`POST /api/leads/submissions`）**：前端自动附带 `attribution: window.nbAttr()`，后端落库到 `leads`、`partnerApplications`、`partnerServiceRequests`；`leads.consultCode` 建了索引并接入销售线索搜索（可直接搜 `NB-4829` 找到微信加好友前的完整官网来路）。
+1. **官网线索 / 伙伴申请 / 找伙伴表单（`POST /api/leads/submissions`）**：前端自动附带 `attribution: window.nbAttr()`，后端落库到 `leads`、`partnerApplications`、`partnerServiceRequests`；`leads.consultCode` 建了索引并接入销售线索搜索（可直接搜 `482913` 找到微信加好友前的完整官网来路）。
 2. **客户注册（`POST /api/auth/sign-up/email`）**：自动读取同根域 `.nocobase.com` 的 `nb_attr` 和 `_ga` Cookie 写入 `accountProfiles`，并通过 GA4 Measurement Protocol 回传 `customer_signup`。
 3. **商业订单支付成功（`onOrderPaid`）**：自动关联该组织的线索或管理员注册归因，按首次支付事件幂等（退款/冲正重付不重复统计），通过 GA4 Measurement Protocol 回传 `commercial_order_paid`（含 `transaction_id`、`value`、`currency`、`first_version`、`first_source`、`consult_code` 与原始 `_ga` `client_id`）。
 

@@ -148,12 +148,12 @@ const boot = (ga4 || clarity) && String.raw`(() => {
   };
 
   window.nbConsultCode = function () {
-    if (!attr.cc || !/^\d{4}$/.test(String(attr.cc))) {
-      var num = 1000 + Math.floor(Math.random() * 9000);
+    if (!attr.cc || !/^\d{6}$/.test(String(attr.cc))) {
+      var num = 100000 + Math.floor(Math.random() * 900000);
       attr.cc = String(num);
       saveAttr();
     }
-    return 'NB-' + attr.cc;
+    return attr.cc;
   };
 
   window.nbAttr = function () {
@@ -168,7 +168,7 @@ const boot = (ga4 || clarity) && String.raw`(() => {
       last_medium: attr.lm || attr.fm || '(none)',
       visited_versions: attr.vs.slice(),
       milestones: attr.ms.slice(),
-      consult_code: attr.cc ? 'NB-' + attr.cc : '',
+      consult_code: attr.cc && /^\d{6}$/.test(String(attr.cc)) ? String(attr.cc) : '',
       ga_client_id: gaClientId(),
     };
   };

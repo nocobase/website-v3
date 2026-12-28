@@ -46,13 +46,13 @@
       var targetUrl = SITES[lang()];
       if (window.nbTrack) {
         var label = (a.textContent || '').trim().slice(0, 60) || app;
-        window.nbTrack('demo_launch', {
-          demo_app: app,
+        window.nbTrack('solution_demo_try', {
+          solution_app: app,
           demo_url: targetUrl,
           demo_label: label,
         });
         window.nbTrack('cta_click', {
-          cta_id: 'demo',
+          cta_id: 'solution_try_online',
           cta_href: targetUrl,
           cta_text: label,
         });
@@ -85,19 +85,19 @@
   video.addEventListener('play', function () {
     if (videoPlayed) return;
     videoPlayed = true;
-    if (window.nbTrack) window.nbTrack('video_play', { video_src: videoSrc });
+    if (window.nbTrack) window.nbTrack('solution_video_play', { solution_app: page.dataset.app, video_src: videoSrc });
   });
   video.addEventListener('timeupdate', function () {
     if (videoHalf || !video.duration || !isFinite(video.duration)) return;
     if (video.currentTime / video.duration >= 0.5) {
       videoHalf = true;
-      if (window.nbTrack) window.nbTrack('video_milestone', { video_src: videoSrc, percent: 50 });
+      if (window.nbTrack) window.nbTrack('solution_video_milestone', { solution_app: page.dataset.app, video_src: videoSrc, percent: 50 });
     }
   });
   video.addEventListener('ended', function () {
     if (videoCompleted) return;
     videoCompleted = true;
-    if (window.nbTrack) window.nbTrack('video_complete', { video_src: videoSrc });
+    if (window.nbTrack) window.nbTrack('solution_video_complete', { solution_app: page.dataset.app, video_src: videoSrc });
   });
   play.addEventListener('click', function () {
     play.remove();

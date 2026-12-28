@@ -149,11 +149,15 @@ test('Analytics.astro inline script parses cleanly and sends GA4 page_view and c
   const after = win.dataLayer.map((e) => Array.from(e));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'github'));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'demo_launch' && e[2].demo_url === 'https://demo.nocobase.com/new'));
-  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'demo_launch' && e[2].demo_url === 'https://solutions.nocobase.com/crm/'));
+  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'demo' && e[2].cta_href === 'https://demo.nocobase.com/new'));
+  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'solution_demo_open' && e[2].solution_app === 'crm' && e[2].demo_url === 'https://solutions.nocobase.com/crm/'));
+  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'solution_demo' && e[2].cta_href === 'https://solutions.nocobase.com/crm/'));
+  assert.ok(!after.some((e) => e[0] === 'event' && e[1] === 'demo_launch' && e[2].demo_url === 'https://solutions.nocobase.com/crm/'));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'docs'));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'forum'));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'nocode_v2'));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'engaged_read' && e[2].read_sec === 30 && e[2].max_scroll >= 50));
   assert.ok(win.nbAttr().milestones.includes('er'));
   assert.ok(win.nbAttr().milestones.includes('dm'));
+  assert.ok(win.nbAttr().milestones.includes('so'));
 });

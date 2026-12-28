@@ -88,8 +88,13 @@ const boot = (ga4 || clarity) && String.raw`(() => {
     video_play: 'vp',
     video_milestone: 'vm',
     video_complete: 'vc',
+    solution_video_play: 'sp',
+    solution_video_milestone: 'sm',
+    solution_video_complete: 'sc',
     cta_click: 'ct',
     demo_launch: 'dm',
+    solution_demo_try: 'st',
+    solution_demo_open: 'so',
     quickstart_open: 'qs',
     install_cmd_copy: 'ic',
     doc_code_copy: 'dc',
@@ -315,11 +320,13 @@ const boot = (ga4 || clarity) && String.raw`(() => {
         if (!el) return;
         var explicit = el.getAttribute('data-track-cta');
         var href = el.getAttribute('href') || '';
-        var isDemo = /(?:demo[a-z0-9-]*|solutions(?:-cn)?)\.nocobase\.com/i.test(href);
+        var isV2Demo = /demo[a-z0-9-]*\.nocobase\.com/i.test(href);
+        var isSolutionDemo = /solutions(?:-cn)?\.nocobase\.com/i.test(href);
         var ctaId = explicit || '';
         if (!ctaId && href) {
           if (/github\.com\/nocobase/i.test(href)) ctaId = 'github';
-          else if (isDemo) ctaId = 'demo';
+          else if (isSolutionDemo) ctaId = 'solution_demo';
+          else if (isV2Demo) ctaId = 'demo';
           else if (/\/(pricing|commercial)\b/i.test(href)) ctaId = 'pricing';
           else if (/\/contact\b/i.test(href)) ctaId = 'contact';
           else if (/\/partner\b|\/find-partner\b/i.test(href)) ctaId = 'partner';
@@ -329,7 +336,17 @@ const boot = (ga4 || clarity) && String.raw`(() => {
           else if (/nocode\.nocobase\.com/i.test(href)) ctaId = 'nocode_v2';
         }
         var label = (el.textContent || '').trim().slice(0, 60);
-        if (isDemo || ctaId === 'demo') {
+        if (isSolutionDemo || ctaId === 'solution_demo') {
+          var solApp = '';
+          try {
+            solApp = (new URL(href, location.href).pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
+          } catch (_) {}
+          window.nbTrack('solution_demo_open', {
+            solution_app: solApp,
+            demo_url: href.slice(0, 200),
+            demo_label: label,
+          });
+        } else if (isV2Demo || ctaId === 'demo') {
           window.nbTrack('demo_launch', {
             demo_url: href.slice(0, 200),
             demo_label: label,

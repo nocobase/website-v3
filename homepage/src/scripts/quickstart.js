@@ -84,7 +84,13 @@
       if (event.command === '--copy' && event.source && event.target) {
         copy(event.source, event.target);
       } else if (event.command === 'show-modal' && event.target && event.target.classList && event.target.classList.contains('qs-modal')) {
-        if (window.nbTrack) window.nbTrack('quickstart_open', { modal_id: event.target.id || '' });
+        if (window.nbTrack) {
+          var srcTrigger = event.source && event.source.getAttribute ? event.source.getAttribute('data-qs-trigger') : '';
+          window.nbTrack('quickstart_open', {
+            modal_id: event.target.id || '',
+            trigger: srcTrigger || 'page',
+          });
+        }
       }
     }, true);
   } else {
@@ -101,7 +107,10 @@
         if (!target.open) {
           target.showModal();
           if (target.classList.contains('qs-modal') && window.nbTrack) {
-            window.nbTrack('quickstart_open', { modal_id: target.id || '' });
+            window.nbTrack('quickstart_open', {
+              modal_id: target.id || '',
+              trigger: button.getAttribute('data-qs-trigger') || 'page',
+            });
           }
         }
       } else if (cmd === 'close' && typeof target.close === 'function') {

@@ -92,3 +92,13 @@ test('quick-start modal fields are localized as plain text without <t-zh>/<t-en>
 test('the footer shows the overseas social accounts in every language, after the Chinese ones on Simplified Chinese pages', () => {
   for (const lang of ALL) assert.deepEqual(socialLinks(lang).map(s => s.icon), lang === 'zh' ? ['wechat', 'xiaohongshu', 'x', 'youtube', 'linkedin'] : ['x', 'youtube', 'linkedin'], lang);
 });
+
+test('mobile Get Started opens qsCoreModal with tracking metadata on every page', () => {
+  for (const page of ['home', 'pricing', 'blog']) {
+    const cta = navSpec(page).header.mobile.find(i => i.command === 'show-modal');
+    assert.ok(cta, `${page} mobile menu should have a Get Started modal button`);
+    assert.equal(cta.commandfor, 'qsCoreModal');
+    assert.equal(cta.trackCta, 'get_started');
+    assert.equal(cta.qsTrigger, 'mobile_menu');
+  }
+});

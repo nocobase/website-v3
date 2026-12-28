@@ -25,8 +25,8 @@
 .nav .right .plain svg { width: 16px; height: 16px; }
 .menu-btn { display: none; width: 40px; height: 40px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); place-items: center; cursor: pointer; }
 .mnav { display: none; border-top: 1px solid var(--rule); padding-block: 8px 20px; }
-.mnav a { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
-.mnav a small { color: var(--muted); margin-left: 8px; font-size: 13px; }
+.mnav a, .mnav button.mnav-btn { display: block; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; font: inherit; font-size: 15px; color: inherit; cursor: pointer; }
+.mnav a small, .mnav button.mnav-btn small { color: var(--muted); margin-left: 8px; font-size: 13px; }
 .mnav .off { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--muted); cursor: default; }
 /* 手机菜单的分组：点组名展开，箭头转向；组内链接缩进 */
 .mnav .mgrp { border-bottom: 1px solid var(--rule); }

@@ -11,7 +11,7 @@ description: Write, restructure, or review individual NocoBase 3 plugin usage gu
 
 ## 范围与依据
 
-- 目标是 `doc/content/zh-CN/core/using-plugins/` 与 `doc/content/core/using-plugins/` 下的单个插件指南。新写或整体重组时使用下述四章；局部纠错保持本次任务范围，不顺带改写其他文章。
+- 本规范仅适用于**明确要求维护遗留文档**的场景：`doc/content/<lang>/core/using-plugins/` 已废弃并处于 301 下线过渡期，不再新增文章或做常规维护。新增面向用户的能力指南请按 [write-docs](../write-docs/SKILL.md) 写入 `doc/content/<lang>/manual/foundation/`，开发文档写入 `doc/content/<lang>/develop/`。
 - 先遵循仓库 [AGENTS.md](../../../AGENTS.md) 与 [doc/README.md](../../../doc/README.md) 的双语、菜单、链接和资源约定。中文作为编写参考，示例代码、应用界面和截图使用英文。
 - 通用表达、开头、步骤和导航按 [write-docs](../write-docs/SKILL.md)；本 Skill 补充插件指南的四章结构、能力边界、示例和验证证据，不因通用导航建议增加第五章。
 - 编写或审阅提示词时，使用 [write-doc-prompts](../write-doc-prompts/SKILL.md)。提示词要像读者自然提出的需求；实现约束和详细验收要求分别放在本指南对应章节中。
@@ -79,7 +79,7 @@ description: Write, restructure, or review individual NocoBase 3 plugin usage gu
 
 提示词和 Skill 提供行为指引，代码中的校验、授权及测试才提供可执行的约束。不要声称插件或 Skill 自动保证代码正确、自动完成测试、提供未实现的沙箱或自动回滚。
 
-通用协作方法引用[持续开发应用](../../../doc/content/zh-CN/core/getting-started/develop-with-an-agent.md)，测试方法引用[测试与验收](../../../doc/content/zh-CN/core/developing-apps/testing-and-acceptance.md)。英文文章链接到对应英文页。保持本章聚焦插件的约束；需要验收提示词时，用自然语言说明本次要确认的行为，把检查方法、测试命令和证据要求留在正文中。
+通用协作方法引用 [持续开发与协作](../../../doc/content/zh-CN/manual/agent/workflow.md)，测试方法引用 [测试](../../../doc/content/zh-CN/develop/app/testing.md)。其他语种链接到对应语言页。保持本章聚焦插件的约束；需要验收提示词时，用自然语言说明本次要确认的行为，把检查方法、测试命令和证据要求留在正文中。
 
 ## 示例代码与证据
 

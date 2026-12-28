@@ -17,12 +17,12 @@ description: Write, restructure, or review reader-facing pages in website-v3's d
 
 ## 范围与配合
 
-- 适用于文档站各语言的正文。普通业务用户、应用开发者与运维人员需要的深度不同，不把面向用户的指南（`manual/`）写成源码开发教程；源码 API、扩展契约与底层配置字典留在开发文档（`core/`），指南文末给精准链接即可。
+- 适用于文档站各语言活跃目录的正文（`manual/`、`develop/`、`studio/`、`apps/` 与首页 `index.md`）。普通业务用户、应用开发者与运维人员需要的深度不同，不把面向用户的指南（`manual/`）写成源码开发教程；源码 API、扩展契约与底层配置字典留在开发文档（`develop/`），指南文末给精准链接即可。`core/`、`getting-started/`、`guides/` 为已废弃待下线目录，不要在其中新增或常规维护文章，也不要在活跃文档中新增指向它们的链接。
 - 遵循用户本次要求与仓库 [AGENTS.md](../../../AGENTS.md)。多语言同构、菜单、链接、重定向、资源、示例源码和检查命令以该文件及 [doc/README.md](../../../doc/README.md) 为准。
 - 只处理当前任务涉及的文章和必要关联修改。局部改标题、链接或段落时，不因使用本 Skill 就重组整篇、改换示例或迁移代码。
 - 编写或审阅读者提示词时，叠加 [write-doc-prompts](../write-doc-prompts/SKILL.md)，由它规定提示词与正文的分工。
 - 编写、重组或审阅“开发应用”的功能专题时，叠加 [write-app-development-docs](../write-app-development-docs/SKILL.md)，按一篇专题对应一个可运行 App、每种 API 用法有对应示例的要求组织内容。概览和项目结构等说明性文章不强制配独立 App。
-- 编写或重组单个插件使用指南时，叠加 [write-plugin-usage-docs](../write-plugin-usage-docs/SKILL.md)，沿用其四章结构和证据要求。下面的文章类型与导航建议不改变专项结构。
+- 仅在明确维护遗留 `core/using-plugins/` 插件指南时叠加 [write-plugin-usage-docs](../write-plugin-usage-docs/SKILL.md)；新增面向用户的能力指南写入 `manual/foundation/`，开发文档写入 `develop/`。
 
 ## 先确认大纲
 
@@ -54,7 +54,7 @@ description: Write, restructure, or review reader-facing pages in website-v3's d
   - 目录合并只合并强关联、同心智维度的内容（如「模型与用量」「组织架构」），职责截然不同的模块绝不为了减少页数硬合并在一篇（例如「运行环境」属主机算力运维，「技能」属团队业务规范包，应独立成篇）。
 - 页面应能从搜索或 AI 问答结果独立进入。把“上一篇”“前面的应用”等指代换成具体名称或链接，并说明必要的先修条件。
 - 不用“本篇介绍……”复述目录。`description` 和 `metaDescription` 都是元数据，不显示为正文导语；当前站点优先使用 `metaDescription`（含英文冒号时加双引号），没有时使用 `description`。
-- **严格对齐 NocoBase 3 统一口径**：统一表述为「用 AI 开发业务系统的开源底座」，**不再出现 `Core`、`NocoBase Core`、`NocoBase Solution`、`Studio` 等旧词**，不混链隐藏的 `develop/` 目录（统一链接到公开导航中的 `core/`）。同时明确「默认模板布局可按需改造」，不把默认布局或可选实践（如 `docs/design.md`）写成强制约束；写业务代码前推荐先让 Coding Agent 生成单文件 HTML 原型确认交互；遇到不了解的功能、换库、改布局或报错时，优先引导用户直接询问项目目录里的 Coding Agent。
+- **严格对齐 NocoBase 3 统一口径**：统一表述为「用 AI 开发业务系统的开源底座」，**不再出现 `Core`、`NocoBase Core`、`NocoBase Solution` 等旧词**，跨区引用一律链接到当前对外公开目录（使用与部署链 `manual/`，开发参考链 `develop/`，Studio 链 `studio/`，应用链 `apps/`），不再链接已废弃的 `core/`、`getting-started/`、`guides/` 目录。同时明确「默认模板布局可按需改造」，不把默认布局或可选实践（如 `docs/design.md`）写成强制约束；写业务代码前推荐先让 Coding Agent 生成单文件 HTML 原型确认交互；遇到不了解的功能、换库、改布局或报错时，优先引导用户直接询问项目目录里的 Coding Agent。
 
 ## 表达与标题
 
@@ -84,14 +84,14 @@ Skill 规定应该做什么，不证明 Agent 已经执行或结果正确。保�
 
 - 示例选用读者熟悉、适合当前功能的业务，选题遵循 [AGENTS.md 的示例项目约定](../../../AGENTS.md#documentation-example-projects)，尽量避免与 Studio 的任务、项目混淆。已有示例仅在当前任务涉及选题调整时更换。
 - 示例源码、固定提交、截图和验证范围按仓库规范维护。截图说明有助于理解的功能或状态；示例与读者结果会有差异时说明差异，不重复添加无用的截图来源声明。
-- 新增或重拍截图统一转换为 `.webp`（从原始无损截图一次转换，推荐 `quality: 85–90`，避免对已有 `.webp` 二次重压）。所有栏目的图片先上传到 OSS 的 `v3/<栏目>/` 目录（`manual`、`core`、`studio`、`apps`），再在正文中引用完整地址，例如 `https://static-docs.nocobase.com/v3/manual/…`；重拍时换新文件名，不覆盖已有文件，也不引用 `v3/` 目录以外的过时截图；默认使用 `1440 × 900` 视口、`deviceScaleFactor: 2`（输出 `2880 × 1800`）。截图前必须确保页面有真实业务演示数据，禁止截空白列表、未选中占位符或加载报错页。
+- 新增或重拍截图统一转换为 `.webp`（从原始无损截图一次转换，推荐 `quality: 85–90`，避免对已有 `.webp` 二次重压）。所有栏目的图片先上传到 OSS 的 `v3/<栏目>/` 目录（`manual`、`develop`、`studio`、`apps`；`core` 仅为历史兼容前缀，新图不再上传到 `core`），再在正文中引用完整地址，例如 `https://static-docs.nocobase.com/v3/manual/…`；重拍时换新文件名，不覆盖已有文件，也不引用 `v3/` 目录以外的过时截图；默认使用 `1440 × 900` 视口、`deviceScaleFactor: 2`（输出 `2880 × 1800`）。截图前必须确保页面有真实业务演示数据，禁止截空白列表、未选中占位符或加载报错页。
 - **上传截图到 OSS 并获取 CDN 链接**：使用本 Skill 自带脚本 `node .agents/skills/write-docs/scripts/upload-oss.mjs` 上传（零外部依赖，自动读取仓库根目录 `.env` 中的 `OSS_ACCESS_KEY_ID`、`OSS_ACCESS_KEY_SECRET`、`OSS_BUCKET`、`OSS_REGION` 与可选的 `OSS_CDN_BASE_URL`，也兼容 `ALI_*` 变量名，字段模板见根目录 `.env.example`）：
   ```bash
   # 按栏目上传到 v3/<栏目>/（默认禁止覆盖已有文件）
   node .agents/skills/write-docs/scripts/upload-oss.mjs --section manual ./shot-zh.webp ./shot.webp
 
   # 指定子目录或自定义前缀；加 --json 输出结构化结果，加 --dry-run 预检目标路径与 CDN 链接
-  node .agents/skills/write-docs/scripts/upload-oss.mjs --section core/multi-tenant --json ./list.webp
+  node .agents/skills/write-docs/scripts/upload-oss.mjs --section develop/app/server --json ./arch.webp
   node .agents/skills/write-docs/scripts/upload-oss.mjs --prefix v3/studio/quality ./overview.webp
   ```
   脚本默认携带 `x-oss-forbid-overwrite: true`，若目标文件已存在会直接报错；重拍时请使用新文件名，仅在确需覆盖时显式传入 `--overwrite`。上传完成后脚本输出可直接写入文档的完整 CDN 链接（默认前缀 `https://static-docs.nocobase.com`）。
@@ -125,4 +125,4 @@ Skill 规定应该做什么，不证明 Agent 已经执行或结果正确。保�
 - 页内小节与目录分组符合用户心智、逻辑并列清晰，无不同职责模块的生硬拼凑。
 - 中英双语截图与编号标注图均已逐张肉眼核对，无空白数据、错位或遮挡。
 - 删除、合并或拆分任何页面时，已在 `doc/astro.config.ts` 补齐三语重定向，并全局更新站内链接与官网 `homepage/src/lib/feature-content/*.mjs` 映射。
-- 三语文件集合与 `meta.json` 同构；`pnpm doc:test`、`pnpm homepage:test` 全绿；构建预览或发布站时注入 `DOCS_AI_API_URL` 与 `DOCS_AI_SITE_ID`，确保顶栏显示 **AI 问答** 而非降级成搜索框。
+- 各已配置语言的文件集合与 `meta.json` 同构；`pnpm doc:test`、`pnpm homepage:test` 全绿；构建预览或发布站时注入 `DOCS_AI_API_URL` 与 `DOCS_AI_SITE_ID`，确保顶栏显示 **AI 问答** 而非降级成搜索框。

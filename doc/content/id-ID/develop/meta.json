@@ -6,7 +6,7 @@
     },
     {
       "type": "group",
-      "title": "Developing apps",
+      "title": "Pengembangan aplikasi",
       "pages": [
         {
           "type": "page",
@@ -40,7 +40,7 @@
     },
     {
       "type": "group",
-      "title": "Developing plugins",
+      "title": "Pengembangan plugin",
       "pages": [
         {
           "type": "page",
@@ -78,7 +78,7 @@
     },
     {
       "type": "group",
-      "title": "Developing portals",
+      "title": "Pengembangan portal",
       "minimumEdition": "enterprise",
       "pages": [
         {
@@ -117,7 +117,7 @@
     },
     {
       "type": "group",
-      "title": "Framework and reference",
+      "title": "Framework dan referensi",
       "pages": [
         {
           "type": "folder",

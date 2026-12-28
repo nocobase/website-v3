@@ -1,5 +1,5 @@
 {
-  "title": "Extension capabilities",
+  "title": "Kapabilitas ekstensi",
   "pages": [
     {
       "type": "page",
@@ -19,17 +19,17 @@
     {
       "type": "page",
       "path": "database",
-      "title": "Database"
+      "title": "Basis data"
     },
     {
       "type": "page",
       "path": "configuration",
-      "title": "Configuration"
+      "title": "Konfigurasi"
     },
     {
       "type": "page",
       "path": "i18n",
-      "title": "Internationalization"
+      "title": "Internasionalisasi"
     }
   ]
 }

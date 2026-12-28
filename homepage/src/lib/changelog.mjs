@@ -1,6 +1,7 @@
 // 更新日志：content/changelog/ 里每个条目一组 Markdown 文件（<id>.md 英文，<id>.zh-CN.md、<id>.ja-JP.md 翻译，YAML front matter 加正文），生成分页的时间线 changelog、changelog/page/<n>，每页 PAGE_SIZE 条，每条直接显示完整的更新说明，没有单独的详情页。
 // 条目由 nocobase 仓库的发版流程自动提交（格式见 content/changelog/README.md）：
 // - NocoBase 发版条目（type: release，product 不写或写 nocobase）：<channel>-<version>.md，front matter 是标题、渠道（beta / stable）、日期、GitHub Release 地址，正文是这个版本在 CHANGELOG.md（翻译文件对应 CHANGELOG.zh-CN.md、CHANGELOG.ja-JP.md）里的那一节。
+// - 商业插件（Pro）发版条目（type: release，source: pro）：pro-<channel>-<version>.md，和同一批次的开源条目合成一张卡片，规则在 changelog-pro.mjs。只有 Pro 内容、也没有公开的 GitHub Release 时，标题不是链接，也不显示「在 GitHub 查看」。
 // - Studio 发版条目（type: release，product: studio）：studio-<version>.md，由 nocobase 仓库的 v3-studio-release.yml 提交。Studio 仓库是私有的，没有 url，卡片不显示「在 GitHub 查看」，正文里的相对链接不补全（显示成文字）。
 // - 公告条目（type: announcement）：大版本发布时手写的，只有标题和摘要（各语言文件各写各的），整张卡片链接到博客文章（href 写源文件名 blog/<slug>.html，或 https 地址）。
 // 两个产品的条目混在同一条时间线里。排序：date 倒序；同一天公告在前；再按 publishedAt 倒序；再按版本号的 <n> 倒序（只比 NocoBase 条目）；最后按 id。
@@ -14,6 +15,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { marked } from 'marked';
 import { parse } from 'yaml';
+import { BATCH, mergeProEntries } from './changelog-pro.mjs';
 import { escapeAttr, escapeText } from './html.mjs';
 import { CONTENT } from './paths.mjs';
 
@@ -97,7 +99,7 @@ export function readEntries(dir = changelogDir()) {
     if (!groups.has(id)) groups.set(id, {});
     groups.get(id)[lang] = { f, ...parseEntryFile(readFileSync(join(dir, f), 'utf8'), f) };
   }
-  return [...groups].map(([id, langs]) => {
+  return mergeProEntries([...groups].map(([id, langs]) => {
     const en = langs.en;
     if (!en) throw new Error(`更新日志条目 ${Object.values(langs)[0].f}：只有翻译，没有英文的 ${id}.md`);
     const bad = msg => new Error(`更新日志条目 ${en.f}：${msg}`);
@@ -109,6 +111,8 @@ export function readEntries(dir = changelogDir()) {
     if (e.type === 'release') {
       if (!['beta', 'stable'].includes(e.channel)) throw bad('channel 只能是 beta 或 stable');
       if (!e.title || !e.version) throw bad('发版条目要有 title 和 version');
+      if (e.source !== undefined && e.source !== 'pro') throw bad('source 只能是 pro（开源和 Studio 条目不写）');
+      if (e.source === 'pro' && (e.product !== 'nocobase' || !BATCH.test(e.version) || !BATCH.test(e.batch || ''))) throw bad('商业插件条目的 version 和 batch 要写成 YYYY-MM-DD.<n>，不写 product');
       if (!en.body) throw bad('发版条目的英文正文（更新说明）不能为空');
       e.notes = { en: en.body };
       for (const l of TRANSLATIONS) if (langs[l]?.body) e.notes[l] = langs[l].body;
@@ -118,7 +122,7 @@ export function readEntries(dir = changelogDir()) {
       for (const k of ['title', 'summary']) e[k] = Object.fromEntries([['en', en.data[k]], ...TRANSLATIONS.map(l => [l, langs[l]?.data[k]])].filter(([, v]) => v));
     } else throw bad('type 只能是 release 或 announcement');
     return e;
-  });
+  }));
 }
 
 // 同一天公告排在发版条目前面
@@ -164,6 +168,10 @@ const USER = String.raw`@[A-Za-z0-9-]+(?:\/[A-Za-z0-9-]+)?(?:\[bot\])?`;
 const AUTHOR = String.raw`(?:${USER}|\[${USER}\]\([^)\s]*\))`;
 const BY = new RegExp(String.raw`[ \t]+by[ \t]+${AUTHOR}(?:[ \t]*(?:,|and)[ \t]*${AUTHOR})*[ \t]*$`, 'gm');
 export const stripAuthors = md => md.replace(BY, '');
+// 也不显示 PR 链接：「 ([#123](https://github.com/<仓库>/pull/123))」去掉，同样是给旧数据兜底
+const PR = String.raw`\[#\d+\]\(https://github\.com/[\w.-]+/[\w.-]+/pull/\d+\)`;
+const PRS = new RegExp(String.raw`[ \t]*\(${PR}(?:,[ \t]*${PR})*\)`, 'g');
+export const stripPullRequests = md => md.replace(PRS, '');
 const safeUrl = (href, base) => {
   try {
     const u = new URL(href, base);
@@ -180,7 +188,7 @@ export function editionBadge(edition, lang = 'en') {
   return `<span class="edition-badge ${edition}" title="${escapeAttr(title[i])}" aria-label="${escapeAttr(title[i])}">${escapeText(badge[i])}</span>`;
 }
 export function renderNotes(md, tag = '', { lang = 'en', product = 'nocobase' } = {}) {
-  const base = product === 'studio' ? undefined : `${GITHUB}/blob/${tag || 'main'}/`;
+  const base = product === 'nocobase' ? `${GITHUB}/blob/${tag || 'main'}/` : undefined;
   const r = new marked.Renderer();
   r.text = t => t.replace(EDITION_MARK, (_, ed) => editionBadge(ed, lang));
   r.html = html => escapeText(html);
@@ -194,7 +202,7 @@ export function renderNotes(md, tag = '', { lang = 'en', product = 'nocobase' } 
     const u = safeUrl(href, base);
     return u && u.startsWith('https:') ? `<img src="${escapeAttr(u)}" alt="${escapeAttr(text || '')}" loading="lazy">` : escapeText(text || '');
   };
-  return marked.parse(stripAuthors(md), { renderer: r, gfm: true, headerIds: false, mangle: false }).trim();
+  return marked.parse(stripPullRequests(stripAuthors(md)), { renderer: r, gfm: true, headerIds: false, mangle: false }).trim();
 }
 
 // ======================= 页面 =======================
@@ -205,10 +213,14 @@ function releaseCard(e, lang) {
   const key = NOTE_KEY[lang];
   const own = typeof e.notes[key] === 'string' && e.notes[key].trim();
   const md = own ? e.notes[key] : e.notes.en;
-  const notes = renderNotes(md, e.tag, { lang, product: e.product });
+  const proOnly = e.source === 'pro';
+  const notes = renderNotes(md, e.tag, { lang, product: proOnly ? 'pro' : e.product });
+  const title = escapeText(e.title);
+  // 只有 Pro 内容、没有公开的 GitHub Release：标题是纯文字
+  const heading = proOnly && !e.url ? title : `<a href="${pageSrc(1)}#${e.id}" title="${escapeAttr(ui('permalink', lang))}">${title}</a>`;
   return `<article class="cl-item" id="${e.id}">
   <div class="cl-card">
-    <header class="cl-hd"><h2><a href="${pageSrc(1)}#${e.id}" title="${escapeAttr(ui('permalink', lang))}">${escapeText(e.title)}</a></h2><span class="pill ${e.channel === 'stable' ? 'pass' : 'beta'}">${ui(e.channel, lang)}</span></header>
+    <header class="cl-hd"><h2>${heading}</h2><span class="pill ${e.channel === 'stable' ? 'pass' : 'beta'}">${ui(e.channel, lang)}</span></header>
     <div class="cl-notes prose"${own ? '' : ' lang="en"'}>${notes}</div>
     ${e.url ? `<p class="cl-gh"><a href="${escapeAttr(safeUrl(e.url) || GITHUB + '/releases')}" target="_blank" rel="noopener"><i data-lucide="github"></i>${ui('github', lang)}<i data-lucide="arrow-up-right"></i></a></p>` : ''}
   </div>
@@ -260,11 +272,10 @@ const STYLE = `<style>
 .cl-item { scroll-margin-top: 90px; }
 .cl-date { position: sticky; top: 96px; align-self: start; font-size: 14px; line-height: 1.9; color: var(--muted); }
 .cl-card { display: block; min-width: 0; }
-.cl-item:target .cl-hd h2 { color: var(--brand); }
 .cl-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .cl-hd h2 { font-size: 19px; line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; }
 .cl-hd h2 a { color: inherit; }
-.cl-hd h2 a:hover { color: var(--brand); }
+.cl-hd h2 a:hover, .cl-item:target .cl-hd h2 a { color: var(--brand); }
 .pill.beta { border-color: transparent; background: var(--orange-tint); color: var(--orange-ink); }
 .cl-card .prose { max-width: 820px; margin-top: 6px; font-size: 14.5px; line-height: 1.75; }
 .cl-card .prose h3 { margin-top: 1.4em; font-size: 16px; }
@@ -278,6 +289,8 @@ const STYLE = `<style>
 .cl-gh svg.lucide { width: 15px; height: 15px; }
 /* 版本标签：和文档站的 .edition-badge 一样 */
 .edition-badge { display: inline-flex; align-items: center; padding: 2px 8px; border: 0; border-radius: 6px; font-size: 12px; line-height: 1.5; font-weight: 500; white-space: nowrap; }
+/* 写在一条更新最前面的标签（Pro 条目） */
+.cl-notes li > .edition-badge:first-child { margin-right: 3px; }
 .edition-badge.professional { background: var(--brand-tint); color: var(--brand); }
 .edition-badge.enterprise { background: var(--agent-tint); color: var(--agent-ink); }
 /* 大版本公告：浅色卡片，整张可点 */

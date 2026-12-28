@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'vitest';
 import { stringify } from 'yaml';
-import { changelogPages, groupByDay, hasChangelog, pageId, pageNumbers, paginate, parseEntryFile, readEntries, renderNotes, sortEntries, stripAuthors } from './changelog.mjs';
+import { mergeNotes, parseNotes } from './changelog-pro.mjs';
+import { changelogPages, groupByDay, hasChangelog, pageId, pageNumbers, paginate, parseEntryFile, readEntries, renderNotes, sortEntries, stripAuthors, stripPullRequests } from './changelog.mjs';
 
 const release = (channel, version, extra = {}) => ({
   type: 'release', tag: `${channel === 'beta' ? 'nocobase-v3-beta' : 'release'}/${version}`, channel, version,
@@ -17,6 +18,12 @@ const studio = (version, date, extra = {}) => ({
   type: 'release', product: 'studio', tag: `v${version}`, channel: /-beta\./.test(version) ? 'beta' : 'stable', version,
   title: `NocoBase Studio · v${version}`, date, publishedAt: `${date}T09:00:00Z`, notes: { en: `### 🎉 New Features\n\n- **[Quality]** Studio ${version}.` }, ...extra,
 });
+// Pro 发版条目：version 是 Pro 自己的批次，batch 是显示在哪个批次下面；和开源一起发的带开源的 GitHub Release 地址
+const pro = (version, batch, notes, extra = {}) => ({
+  type: 'release', source: 'pro', channel: 'beta', version, batch, title: `NocoBase · ${batch}`, date: batch.split('.')[0],
+  publishedAt: `${version.split('.')[0]}T10:00:00Z`, notes: typeof notes === 'string' ? { en: notes } : notes, ...extra,
+});
+const OSS_URL = 'https://github.com/nocobase/nocobase/releases/tag/x';
 // 条目对象 → 发版流程写出的文件：<id>.md（英文）和 <id>.<语言>.md，front matter 加正文
 const SUFFIX = { en: '', 'zh-CN': '.zh-CN', 'ja-JP': '.ja-JP' };
 const file = (data, body = '') => `---\n${stringify(data)}---\n\n${body}\n`;
@@ -128,10 +135,10 @@ test('page numbers keep the ends and the neighbours of the current page', () => 
 });
 
 test('release notes keep links but never raw HTML or script links', () => {
-  const html = renderNotes('- **[Server]** Fix ([#1](https://github.com/nocobase/nocobase/pull/1)) by @chenos\n- Fix <script>alert(1)</script> and [x](javascript:alert(1)) in `@nocobase/server`\n- [guide](docs/guide.md)\n\n<iframe src="https://example.com"></iframe>', 'release/2026-11-12.1');
+  const html = renderNotes('- **[Server]** Fix ([#1](https://github.com/nocobase/nocobase/pull/1)) by @chenos\n- Fix <script>alert(1)</script> and [x](javascript:alert(1)) in `@nocobase/server`\n- [guide](docs/guide.md) and [site](https://www.nocobase.com/)\n\n<iframe src="https://example.com"></iframe>', 'release/2026-11-12.1');
   assert.match(html, /<strong>\[Server\]<\/strong>/);
-  assert.match(html, /<a href="https:\/\/github.com\/nocobase\/nocobase\/pull\/1" target="_blank" rel="noopener">#1<\/a>/);
-  assert.doesNotMatch(html, /chenos|by/);
+  assert.match(html, /<a href="https:\/\/www\.nocobase\.com\/" target="_blank" rel="noopener">site<\/a>/);
+  assert.doesNotMatch(html, /chenos|by|pull/);
   assert.doesNotMatch(html, /<script|<iframe|javascript:/);
   assert.match(html, /and x in/);
   assert.match(html, /&lt;script&gt;/);
@@ -253,4 +260,108 @@ test('without entries there is one page with the empty state', () => {
   assert.equal(pages.length, 1);
   assert.match(pages[0].main, /cl-empty/);
   assert.doesNotMatch(pages[0].main, /<nav class="cl-pager"/);
+});
+
+test('pull request links are dropped, other links and # text stay', () => {
+  const pr = n => `[#${n}](https://github.com/nocobase/nocobase/pull/${n})`;
+  assert.equal(stripPullRequests([
+    `- **[Server]** Fix. (${pr(1)})`,
+    `  - 修复。 (${pr(2)}, ${pr(3)})`,
+    '- Private. ([#4](https://github.com/nocobase/nocobase3-pro/pull/4))',
+    '- Error #500 in [the guide](https://docs.nocobase.com/) (see [#5](https://example.com/5))',
+  ].join('\n')), [
+    '- **[Server]** Fix.',
+    '  - 修复。',
+    '- Private.',
+    '- Error #500 in [the guide](https://docs.nocobase.com/) (see [#5](https://example.com/5))',
+  ].join('\n'));
+});
+
+const P = '{{edition:professional}}';
+const E = '{{edition:enterprise}}';
+
+test('Pro items follow the open-source ones, same-name modules become one nested group, and only Pro items get the badge', () => {
+  const oss = '### 🎉 New Features\n\n- **[Mail]** OSS mail.\n- **[Agents]**\n  - OSS one.\n  - OSS two.\n\n### 🐛 Bug Fixes\n\n- **[Server]** OSS fix.';
+  const proNotes = '### 🎉 New Features\n\n- **[Approvals Pro]** Single.\n- **[Mail]** Pro mail.\n- **[Agents]** Pro agents.\n\n### 🚀 Improvements\n\n- **[Deployment]**\n  - Pro a.\n  - Pro b.';
+  assert.equal(mergeNotes([{ md: oss, file: 'o' }, { pro: true, md: proNotes, file: 'p' }], 'en'), [
+    '### 🎉 New Features', '',
+    '- **[Mail]**', '  - OSS mail.', `  - ${P} Pro mail.`,
+    '- **[Agents]**', '  - OSS one.', '  - OSS two.', `  - ${P} Pro agents.`,
+    `- ${P} **[Approvals Pro]** Single.`, '',
+    '### 🚀 Improvements', '',
+    '- **[Deployment]**', `  - ${P} Pro a.`, `  - ${P} Pro b.`, '',
+    '### 🐛 Bug Fixes', '',
+    '- **[Server]** OSS fix.',
+  ].join('\n'));
+  // 两个 Pro 文件的同名模块也合成一组
+  const one = t => ({ pro: true, md: `### 🐛 修复\n\n- **[部署]** ${t}`, file: t });
+  assert.equal(mergeNotes([one('甲。'), one('乙。')], 'zh-CN'), `### 🐛 修复\n\n- **[部署]**\n  - ${P} 甲。\n  - ${P} 乙。`);
+});
+
+test('a Pro item keeps the edition it names, before the module of a single item and before each nested item', () => {
+  const md = `### 🎉 New Features\n\n- **[Audit logs]** ${E} One.\n- **[Mail]** ${E} Pro mail.\n- **[Deployment]**\n  - ${E} A.\n  - ${P} B.\n  - C.`;
+  assert.equal(mergeNotes([{ md: '### 🎉 New Features\n\n- **[Mail]** OSS mail.', file: 'o' }, { pro: true, md, file: 'p' }], 'en'), [
+    '### 🎉 New Features', '',
+    '- **[Mail]**', '  - OSS mail.', `  - ${E} Pro mail.`,
+    `- ${E} **[Audit logs]** One.`,
+    '- **[Deployment]**', `  - ${E} A.`, `  - ${P} B.`, `  - ${P} C.`,
+  ].join('\n'));
+});
+
+test('a line the merge does not know fails the build instead of disappearing', () => {
+  for (const md of ['- **[A]** x', '### 🎉 New Features\n\n  - x', '### Other\n\n- **[A]** x', '### 🎉 New Features\n\nText', '### 🎉 New Features\n\n- no module'])
+    assert.throws(() => parseNotes(md, 'pro-beta-x.md'), /pro-beta-x\.md/, md);
+});
+
+test('a Pro entry merges into the open-source batch it names, whatever its own batch number', () => {
+  const d = dir({
+    'beta-2026-11-24.1': release('beta', '2026-11-24.1', { notes: { en: '### 🎉 New Features\n\n- **[A]** One.' } }),
+    'beta-2026-11-24.2': release('beta', '2026-11-24.2', { notes: { en: '### 🎉 New Features\n\n- **[A]** Two.', 'zh-CN': '### 🎉 新特性\n\n- **[A]** 二。' } }),
+    'stable-2026-11-24.2': release('stable', '2026-11-24.2', { notes: { en: '### 🎉 New Features\n\n- **[A]** Stable.' } }),
+    // 一个一起发的、两个单独发的，都落在同一个开源批次；按 Pro 自己的批次排
+    'pro-beta-2026-11-24.10': pro('2026-11-24.10', '2026-11-24.2', '### 🐛 Bug Fixes\n\n- **[P]** Ten.'),
+    'pro-beta-2026-11-24.1': pro('2026-11-24.1', '2026-11-24.2', { en: '### 🎉 New Features\n\n- **[P]** Joint.', 'ja-JP': '### 🎉 新機能\n\n- **[P]** 同時。' }, { url: OSS_URL }),
+    'pro-beta-2026-11-24.2': pro('2026-11-24.2', '2026-11-24.2', '### 🐛 Bug Fixes\n\n- **[P]** Two alone.'),
+  });
+  const entries = Object.fromEntries(readEntries(d).map(e => [e.id, e]));
+  assert.deepEqual(Object.keys(entries).sort(), ['beta-2026-11-24.1', 'beta-2026-11-24.2', 'stable-2026-11-24.2']);
+  assert.doesNotMatch(entries['beta-2026-11-24.1'].notes.en + entries['stable-2026-11-24.2'].notes.en, /edition/);
+  const e = entries['beta-2026-11-24.2'];
+  assert.equal(e.publishedAt, '2026-11-24T08:00:00Z');
+  assert.equal(e.source, undefined);
+  assert.equal(e.notes.en, `### 🎉 New Features\n\n- **[A]** Two.\n- ${P} **[P]** Joint.\n\n### 🐛 Bug Fixes\n\n- **[P]**\n  - ${P} Two alone.\n  - ${P} Ten.`);
+  // 中文只有开源有、日文只有一个 Pro 文件有：缺的那边用英文，小节标题按语言
+  assert.equal(e.notes['zh-CN'], `### 🎉 新特性\n\n- **[A]** 二。\n- ${P} **[P]** Joint.\n\n### 🐛 修复\n\n- **[P]**\n  - ${P} Two alone.\n  - ${P} Ten.`);
+  assert.match(e.notes['ja-JP'], /^### 🎉 新機能\n\n- \*\*\[A\]\*\* Two\.\n- \{\{edition:professional\}\} \*\*\[P\]\*\* 同時。/);
+});
+
+test('a Pro-only card keeps the anchor but has no links until the batch has a public release', () => {
+  const notes = { en: '### 🎉 New Features\n\n- **[Approvals Pro]** Alone.', 'zh-CN': '### 🎉 新特性\n\n- **[审批 Pro]** 单独。' };
+  const files = { 'pro-beta-2026-12-28.1': pro('2026-12-28.1', '2026-12-28.1', notes) };
+  const card = (f, lang) => {
+    const [page] = changelogPages(dir(f));
+    return /<article class="cl-item" id="beta-2026-12-28\.1">[\s\S]*?<\/article>/.exec(lang ? page.mains[lang] : page.main)[0];
+  };
+  const en = card(files);
+  assert.match(en, /<h2>NocoBase · 2026-12-28\.1<\/h2><span class="pill beta">Beta<\/span>/);
+  assert.doesNotMatch(en, /<a |cl-gh|github/i);
+  assert.match(en, /<li><span class="edition-badge professional"[^>]*>Professional\+<\/span> <strong>\[Approvals Pro\]<\/strong> Alone\./);
+  assert.match(card(files, 'zh'), /<li><span class="edition-badge professional"[^>]*>专业版\+<\/span> <strong>\[审批 Pro\]<\/strong> 单独。/);
+  assert.match(card(files, 'ja'), /lang="en"[\s\S]*>プロフェッショナル版\+<\/span> <strong>\[Approvals Pro\]/);
+  // 和开源一起发、但开源没有面向用户的变更：只有 Pro 内容，标题和 GitHub 链接照常
+  const joint = card({ 'pro-beta-2026-12-28.3': pro('2026-12-28.3', '2026-12-28.1', notes, { url: OSS_URL }) });
+  assert.match(joint, /<h2><a href="changelog\.html#beta-2026-12-28\.1"/);
+  assert.match(joint, /class="cl-gh"><a href="https:\/\/github\.com\/nocobase\/nocobase\/releases\/tag\/x"/);
+  // 开源后来发了这个批次：Pro 文件不动，自动并进去
+  const merged = card({ ...files, 'beta-2026-12-28.1': release('beta', '2026-12-28.1') });
+  assert.match(merged, /<h2><a href=/);
+  assert.match(merged, /class="cl-gh"/);
+  assert.match(merged, /<li><span class="edition-badge professional"/);
+});
+
+test('a malformed Pro entry fails the build', () => {
+  const ok = '### 🎉 New Features\n\n- **[A]** x';
+  assert.throws(() => readEntries(dir({ 'pro-a': pro('2026-12-28.1', '2026-12-28', ok) })), /pro-a\.md.*batch/);
+  assert.throws(() => readEntries(dir({ 'pro-a': pro('2026-12-28.1', '2026-12-28.1', ok, { product: 'studio' }) })), /pro-a\.md/);
+  assert.throws(() => readEntries(dir({ 'pro-a': pro('2026-12-28.1', '2026-12-28.1', ok, { source: 'oss' }) })), /pro-a\.md.*source/);
 });

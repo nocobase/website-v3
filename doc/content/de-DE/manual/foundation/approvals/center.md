@@ -70,7 +70,7 @@ Die verfügbaren Aktionen richten sich nach dem Knotentyp und den Ablauf-Einstel
 | Reject | Beendet den Antrag |
 | Return | Sendet den Antrag an den Antragsteller oder einen früheren Schritt zurück |
 
-Bei Abstimmungen nach Quote oder Anzahl zählt eine Ablehnung als Gegenstimme und beendet den Antrag nicht sofort. Darüber hinaus kann die Anwendung [benutzerdefinierte Aktionen](../../../develop/approvals/actions.md) bereitstellen – wie **Ask for feedback** im Screenshot unten, mit dem eine Rückfrage an einen früheren Prüfer gerichtet wird.
+Bei Abstimmungen nach Quote oder Anzahl zählt eine Ablehnung als Gegenstimme und beendet den Antrag nicht sofort. Darüber hinaus kann die Anwendung [benutzerdefinierte Aktionen](reference/actions.md) bereitstellen – wie **Ask for feedback** im Screenshot unten, mit dem eine Rückfrage an einen früheren Prüfer gerichtet wird.
 
 **Aktion an Bearbeitungsknoten**
 

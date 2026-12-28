@@ -1,6 +1,6 @@
 ---
 title: Ringkasan pengembang
-metaDescription: "Titik masuk Panduan Pengembang NocoBase 3: pelajari pengembangan kode sumber full-stack mencakup Pengembangan aplikasi, Pengembangan plugin, Pengembangan persetujuan, Pengembangan portal, serta Framework dan referensi, dan pahami kepemilikan kode, batas kustomisasi, serta stack teknologi."
+metaDescription: "Titik masuk Panduan Pengembang NocoBase 3: pelajari pengembangan kode sumber full-stack mencakup Pengembangan aplikasi, Pengembangan plugin, Pengembangan portal, serta Framework dan referensi, dan pahami kepemilikan kode, batas kustomisasi, serta stack teknologi."
 ---
 
 Aplikasi NocoBase 3 adalah proyek TypeScript, React, dan Node.js mandiri yang mengikuti standar modern. Aplikasi Anda memiliki sepenuhnya kode bisnisnya sendiri (migrasi basis data, endpoint API, layanan, halaman, dan pengujian), sementara kapabilitas bersama seperti autentikasi, otorisasi, penyimpanan berkas, notifikasi, dan tugas terjadwal disediakan oleh paket framework serta plugin modular yang terus berkembang lintas rilis.
@@ -9,7 +9,7 @@ Panduan ini ditujukan bagi engineer yang perlu membaca dan menulis kode sumber, 
 
 ## Bagian panduan
 
-Panduan ini mencerminkan struktur bilah sisi kiri dan dibagi menjadi lima bagian:
+Panduan ini mencerminkan struktur bilah sisi kiri dan dibagi menjadi empat bagian:
 
 <div class="learn">
 
@@ -17,8 +17,6 @@ Panduan ini mencerminkan struktur bilah sisi kiri dan dibagi menjadi lima bagian
   Pengembangan full-stack menyeluruh untuk satu aplikasi bisnis: struktur proyek, migrasi basis data dan akses data, server, klien, CLI, konfigurasi, pengujian, build, dan deployment.
 - [**Pengembangan plugin**](plugins/start/when-to-write.md)
   Mengemas kapabilitas yang digunakan bersama lintas aplikasi menjadi paket plugin mandiri, mencakup ekstensi per runtime, kustomisasi kode sumber, Plugin Skills, pengujian, build, dan publikasi.
-- [**Pengembangan persetujuan**](approvals/index.md)
-  Menyusun, memperluas, menguji, dan mengirimkan alur persetujuan di repositori aplikasi menggunakan berkas deklaratif, hook bisnis, aksi kustom, halaman formulir kustom, dan CLI.
 - [**Pengembangan portal (Enterprise)**](portal/start/when-to-write.md)
   Membangun portal bisnis di dalam satu aplikasi Enterprise dengan tata letak independen, namespace rute, isolasi izin, dan siklus hidup instalasi tersendiri.
 - [**Framework dan referensi**](framework/startup-lifecycle.md)

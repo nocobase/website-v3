@@ -60,4 +60,4 @@ Mẫu ứng dụng mặc định đi kèm tính năng phê duyệt của bản C
 | Người đề xuất và người xử lý | [Trung tâm phê duyệt](center.md), [Câu hỏi thường gặp](faq.md) |
 | Người thiết kế luồng | [Thiết kế cùng Agent](design-with-agent.md), [Trình thiết kế luồng](designer.md), [Phiên bản và phát hành](versions.md) |
 | Quản trị viên phê duyệt | [Quản lý phê duyệt](manage.md), [Câu hỏi thường gặp](faq.md) |
-| Lập trình viên ứng dụng | [Tài liệu lập trình phê duyệt](../../../develop/approvals/index.md) |
+| Lập trình viên ứng dụng | [Tài liệu lập trình phê duyệt](reference/index.md) |

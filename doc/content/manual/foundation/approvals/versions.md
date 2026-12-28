@@ -91,7 +91,7 @@ Delivery follows three rules:
 - **Handlers are separate in each environment**: the flow is released with the code, and handlers are set in each environment.
 - **Online changes come back first**: sync an approval changed in the designer to the repository before the next release.
 
-For the commands and import rules, see [Build and import with the application](../../../develop/approvals/cli.md#build-and-import-with-the-application).
+For the commands and import rules, see [Build and import with the application](reference/cli.md#build-and-import-with-the-application).
 
 ### View deliveries
 
@@ -106,7 +106,7 @@ Expand **Git deliveries** in **Version history** to see the time, commit and res
 The flow is released with the application, and handlers are chosen in each environment. For example, test accounts approve in the test environment, and the real manager approves in production.
 
 - **Prefer roles**: when someone joins or changes jobs, you only adjust the members of the role, not the flow.
-- **When it must be a specific person**: in Pro, someone with the "Configure approval participants" permission chooses them in that environment's designer. In Community, see [People in several environments](../../../develop/approvals/files.md#people-in-several-environments).
+- **When it must be a specific person**: in Pro, someone with the "Configure approval participants" permission chooses them in that environment's designer. In Community, see [People in several environments](reference/files.md#people-in-several-environments).
 - **Keep real people out of the repository**: put only test accounts there.
 
 A version that lacks a handler cannot be used. After deploying, have the online Agent (Pro), or a local Agent [connected to the application CLI](../cli-and-mcp.md), check it in the target environment:
@@ -115,7 +115,7 @@ A version that lacks a handler cannot be used. After deploying, have the online 
 Check the candidate version of the equipment purchase approval. Is any step missing a handler, or matched to the wrong or a disabled account? Only check, do not change anything, and list what I need to deal with.
 ```
 
-People already chosen online are kept; a release only fills in steps that are still empty. For the file format, see [People files](../../../develop/approvals/files.md#people-files).
+People already chosen online are kept; a release only fills in steps that are still empty. For the file format, see [People files](reference/files.md#people-files).
 
 ### Sync online changes
 
@@ -144,4 +144,4 @@ When a flow has been edited in the local application's designer, tell a local Ag
 I changed the expense claim approval in the designer of my local application. Sync the current version back to the repository without losing the changes already there.
 ```
 
-The Agent uses `pull` to bring the version into the repository. In the other direction, `push` writes repository changes back to the local development database. If both sides changed, the Agent lists the conflicts for a developer to decide which to keep. For the commands, see [Sync local files with a version](../../../develop/approvals/cli.md#sync-local-files-with-a-version).
+The Agent uses `pull` to bring the version into the repository. In the other direction, `push` writes repository changes back to the local development database. If both sides changed, the Agent lists the conflicts for a developer to decide which to keep. For the commands, see [Sync local files with a version](reference/cli.md#sync-local-files-with-a-version).

@@ -95,7 +95,7 @@ Die Auslieferung folgt drei Grundregeln:
 - **Bearbeiter bleiben umgebungsspezifisch**: Der Ablauf wird mit dem Code ausgeliefert, die Bearbeiter werden je Umgebung festgelegt.
 - **Online-Änderungen zuerst zurückführen**: Synchronisieren Sie im Designer vorgenommene Änderungen vor dem nächsten Release zurück ins Repository.
 
-Die genauen Befehle und Importregeln finden Sie unter [Mit der Anwendung bauen und importieren](../../../develop/approvals/cli.md).
+Die genauen Befehle und Importregeln finden Sie unter [Mit der Anwendung bauen und importieren](reference/cli.md).
 
 ### Auslieferungen einsehen
 
@@ -111,7 +111,7 @@ Klappen Sie in **Version history** den Bereich **Git deliveries** auf, um Zeitpu
 Der Ablauf wird mit der Anwendung ausgeliefert, die konkreten Bearbeiter hingegen je Umgebung hinterlegt – etwa Testkonten in der Testumgebung und die echte Führungskraft in Produktion.
 
 - **Rollen bevorzugen**: Bei Ein- oder Austritten passen Sie lediglich die Rollenmitgliedschaften an, nicht den Ablauf.
-- **Wenn es eine konkrete Person sein muss**: In Pro wählt eine Person mit der Berechtigung „Configure approval participants“ sie im Designer der jeweiligen Umgebung aus. Für Community siehe [Personen in verschiedenen Umgebungen](../../../develop/approvals/files.md).
+- **Wenn es eine konkrete Person sein muss**: In Pro wählt eine Person mit der Berechtigung „Configure approval participants“ sie im Designer der jeweiligen Umgebung aus. Für Community siehe [Personen in verschiedenen Umgebungen](reference/files.md).
 - **Keine echten Personen ins Repository**: Hinterlegen Sie dort ausschließlich Testkonten.
 
 Eine Version ohne vollständige Bearbeiter lässt sich nicht aktivieren. Lassen Sie nach dem Deployment den Online-Agenten (Pro) oder einen lokalen Agenten, der [mit der App-CLI verbunden ist](../cli-and-mcp.md), die Zielumgebung prüfen:
@@ -120,7 +120,7 @@ Eine Version ohne vollständige Bearbeiter lässt sich nicht aktivieren. Lassen 
 Prüfe die Kandidatenversion der Gerätebeschaffungs-Freigabe. Fehlt in irgendeinem Schritt ein Bearbeiter oder ist ein falsches bzw. deaktiviertes Konto zugewiesen? Nur prüfen, nichts ändern, und liste auf, was ich bereinigen muss.
 ```
 
-Online bereits ausgewählte Personen bleiben erhalten; ein Release befüllt ausschließlich noch leere Schritte. Das Dateiformat ist unter [Personendateien](../../../develop/approvals/files.md) dokumentiert.
+Online bereits ausgewählte Personen bleiben erhalten; ein Release befüllt ausschließlich noch leere Schritte. Das Dateiformat ist unter [Personendateien](reference/files.md) dokumentiert.
 
 ### Online-Änderungen synchronisieren
 
@@ -149,4 +149,4 @@ Wenn ein Ablauf im Designer der lokalen Anwendung bearbeitet wurde, weisen Sie e
 Ich habe die Spesenabrechnungs-Freigabe im Designer meiner lokalen Anwendung geändert. Synchronisiere die aktuelle Version zurück ins Repository, ohne bereits dort vorhandene Änderungen zu verlieren.
 ```
 
-Der Agent nutzt `pull`, um die Version ins Repository zu übernehmen. In umgekehrter Richtung überträgt `push` Änderungen aus dem Repository in die lokale Entwicklungsdatenbank. Wurden beide Seiten verändert, listet der Agent die Konflikte auf, damit eine Entwicklerin oder ein Entwickler entscheiden kann, welche Version Vorrang hat. Die zugehörigen Befehle finden Sie unter [Lokale Dateien mit einer Version synchronisieren](../../../develop/approvals/cli.md).
+Der Agent nutzt `pull`, um die Version ins Repository zu übernehmen. In umgekehrter Richtung überträgt `push` Änderungen aus dem Repository in die lokale Entwicklungsdatenbank. Wurden beide Seiten verändert, listet der Agent die Konflikte auf, damit eine Entwicklerin oder ein Entwickler entscheiden kann, welche Version Vorrang hat. Die zugehörigen Befehle finden Sie unter [Lokale Dateien mit einer Version synchronisieren](reference/cli.md).

@@ -70,7 +70,7 @@ Các hành động khả dụng phụ thuộc vào loại bước và cấu hìn
 | Reject | Kết thúc yêu cầu |
 | Return | Trả yêu cầu về cho người gửi hoặc một bước trước đó |
 
-Khi bỏ phiếu theo tỷ lệ hoặc số lượng, một phiếu từ chối chỉ tính là một phiếu không đồng ý chứ không lập tức kết thúc yêu cầu. Ứng dụng cũng có thể cung cấp các [hành động tùy chỉnh](../../../develop/approvals/actions.md), ví dụ nút **Ask for feedback** trong ảnh dưới đây để đặt câu hỏi ngược lại cho người rà soát ở bước trước.
+Khi bỏ phiếu theo tỷ lệ hoặc số lượng, một phiếu từ chối chỉ tính là một phiếu không đồng ý chứ không lập tức kết thúc yêu cầu. Ứng dụng cũng có thể cung cấp các [hành động tùy chỉnh](reference/actions.md), ví dụ nút **Ask for feedback** trong ảnh dưới đây để đặt câu hỏi ngược lại cho người rà soát ở bước trước.
 
 **Hành động ở bước xử lý**
 

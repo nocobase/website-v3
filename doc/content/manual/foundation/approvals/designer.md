@@ -81,7 +81,7 @@ On an approval or handling node, click **Add people**. You can combine several o
 ![Settings of the manager review node: the open Add people menu with its three groups of options, next to Preview users](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee-20261225.webp)
 
 > [!NOTE]
-> Keep approvals that choose people by department or superior in the designer. They cannot be built with the application repository yet; see [Choose people by department or superior](../../../develop/approvals/files.md#choose-people-by-department-or-superior).
+> Keep approvals that choose people by department or superior in the designer. They cannot be built with the application repository yet; see [Choose people by department or superior](reference/files.md#choose-people-by-department-or-superior).
 
 ### Replace a person
 
@@ -103,7 +103,7 @@ When several people approve together, choose what counts as approved:
 
 ### Allowed actions and people range
 
-Set, one by one, whether this step can reject, return, transfer, delegate and add signers, and whether a comment is required. If the application has [custom approval actions](../../../develop/approvals/actions.md), turn them on here too.
+Set, one by one, whether this step can reject, return, transfer, delegate and add signers, and whether a comment is required. If the application has [custom approval actions](reference/actions.md), turn them on here too.
 
 Click **Set people** to limit who can receive transfers, be added as a signer, or take over tasks through administrator reassignment and handover. You can set a default range for the whole approval on the start node (including **Exclude the applicant**) and override it on individual steps; "Specific users" in a range is stored separately per environment.
 
@@ -121,7 +121,7 @@ On a node's Fields tab, set each field to hidden, read-only, editable or require
 
 ### Custom node pages
 
-For columns, groups or live hints, click **Customize the interface with the Agent** on the node's Interface tab, or have a developer write a [custom form page](../../../develop/approvals/form-pages.md).
+For columns, groups or live hints, click **Customize the interface with the Agent** on the node's Interface tab, or have a developer write a [custom form page](reference/form-pages.md).
 
 If a custom page fails to load, the standard form is used automatically, so handlers can still finish the approval.
 

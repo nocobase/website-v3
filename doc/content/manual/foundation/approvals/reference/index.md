@@ -3,7 +3,7 @@ title: Approvals developer reference
 description: "An approvals reference for application developers: plugin packages and registration, approval center entry points, public extension APIs, and where to find approval directory files, hooks, custom actions, custom form pages and the command line."
 ---
 
-For using and managing approvals, see [Approvals](../../manual/foundation/approvals/overview.md) in the user guide. This section is for developers who write approvals in the application repository or extend approvals with plugin code.
+For using and managing approvals, see [Overview](../overview.md). This section is for developers who write approvals in the application repository or extend approvals with plugin code.
 
 ## Plugin packages and registration
 
@@ -18,7 +18,7 @@ The Approvals plugin shares no tables, routes or global names with the deprecate
 
 ## Install and register manually
 
-Usually an Agent does this; see [Quick start](../../manual/foundation/approvals/quickstart.md). Follow these steps to do it yourself.
+Usually an Agent does this; see [Quick start](../quickstart.md). Follow these steps to do it yourself.
 
 The default application template already includes the Community approvals package, but does not enable it automatically. From the application root, run:
 
@@ -30,7 +30,7 @@ This command writes the registration in three places (server, client and command
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-For Pro features such as the designer and the online Agent, register in two steps. The Pro package is installed from the NocoBase commercial package registry, so first [configure the registry](../../manual/operations/upgrade.md#switch-to-professional-or-enterprise) on the machine that runs the command.
+For Pro features such as the designer and the online Agent, register in two steps. The Pro package is installed from the NocoBase commercial package registry, so first [configure the registry](../../../operations/upgrade.md#switch-to-professional-or-enterprise) on the machine that runs the command.
 
 1. Install the packages used by the designer's code editor. They run in the application's own client, so keep them in its dependencies. pnpm installs missing peer dependencies by default; with that turned off, the client build fails when they are not listed:
 

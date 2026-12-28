@@ -1,6 +1,6 @@
 ---
 title: Tổng quan dành cho nhà phát triển
-metaDescription: "Điểm khởi đầu của Hướng dẫn phát triển NocoBase 3: khám phá quy trình phát triển mã nguồn full-stack qua Phát triển ứng dụng, Phát triển plugin, Phát triển phê duyệt, Phát triển portal và Framework và tham chiếu, đồng thời nắm rõ quyền sở hữu mã nguồn, ranh giới tùy chỉnh và ngăn xếp công nghệ."
+metaDescription: "Điểm khởi đầu của Hướng dẫn phát triển NocoBase 3: khám phá quy trình phát triển mã nguồn full-stack qua Phát triển ứng dụng, Phát triển plugin, Phát triển portal và Framework và tham chiếu, đồng thời nắm rõ quyền sở hữu mã nguồn, ranh giới tùy chỉnh và ngăn xếp công nghệ."
 ---
 
 Một ứng dụng NocoBase 3 là một dự án TypeScript, React và Node.js tiêu chuẩn, chạy độc lập. Ứng dụng của bạn sở hữu toàn bộ mã nghiệp vụ (migration cơ sở dữ liệu, API endpoint, service, trang giao diện và bài kiểm thử), trong khi các năng lực dùng chung như xác thực, phân quyền, lưu trữ tệp, thông báo và tác vụ định kỳ được cung cấp bởi các gói framework và plugin có thể lắp ghép, liên tục được nâng cấp qua từng phiên bản.
@@ -9,7 +9,7 @@ Hướng dẫn này dành cho các kỹ sư cần đọc và viết mã nguồn,
 
 ## Các phần trong hướng dẫn
 
-Hướng dẫn này phản ánh đúng thanh điều hướng bên trái và được tổ chức thành năm phần:
+Hướng dẫn này phản ánh đúng thanh điều hướng bên trái và được tổ chức thành bốn phần:
 
 <div class="learn">
 
@@ -17,8 +17,6 @@ Hướng dẫn này phản ánh đúng thanh điều hướng bên trái và đ�
   Phát triển full-stack từ đầu đến cuối cho một ứng dụng nghiệp vụ đơn lẻ: cấu trúc dự án, migration cơ sở dữ liệu và truy cập dữ liệu, server, client, CLI, cấu hình, kiểm thử, build và triển khai.
 - [**Phát triển plugin**](plugins/start/when-to-write.md)
   Đóng gói các năng lực dùng chung giữa nhiều ứng dụng thành các gói plugin độc lập, bao gồm phần mở rộng theo từng runtime, tùy chỉnh mã nguồn, Plugin Skills, kiểm thử, build và phát hành.
-- [**Phát triển phê duyệt**](approvals/index.md)
-  Xây dựng, mở rộng, kiểm thử và phát hành quy trình phê duyệt ngay trong kho mã nguồn ứng dụng với tệp định nghĩa khai báo, hook nghiệp vụ, thao tác tùy chỉnh, trang biểu mẫu tùy chỉnh và CLI.
 - [**Phát triển portal (Enterprise)**](portal/start/when-to-write.md)
   Xây dựng các portal nghiệp vụ ngay bên trong một ứng dụng Enterprise duy nhất với bố cục độc lập, không gian tên route riêng, cô lập phân quyền và vòng đời cài đặt riêng.
 - [**Framework và tham chiếu**](framework/startup-lifecycle.md)

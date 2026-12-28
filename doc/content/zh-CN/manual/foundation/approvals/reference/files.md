@@ -150,7 +150,7 @@ approvals/
 }
 ```
 
-申请人没有主部门、向上的级数超出部门层级，或一直到最上级都没有负责人时，按找不到处理人处理。上级的计算规则见[部门上级的计算规则](../../manual/foundation/organization.md#按部门控制数据范围与审批找人)。
+申请人没有主部门、向上的级数超出部门层级，或一直到最上级都没有负责人时，按找不到处理人处理。上级的计算规则见[部门上级的计算规则](../../organization.md#按部门控制数据范围与审批找人)。
 
 不带 `--offline` 的 `approvals check` 和运行中的应用都接受这些类型。`check --offline`、`approvals test`、`approvals build` 和 `pnpm build` 不加载部门插件，会在处理人的 `type` 上报 `FEATURE_UNAVAILABLE`，构建随之停止，注册专业版也一样。所以放在应用仓库 `approvals/` 里交付的审批，处理人用角色或 `env`；需要按部门或上级选人时，用专业版在目标环境的设计器里设置。部门 ID 因环境而异，不要从一个环境抄到另一个环境。
 

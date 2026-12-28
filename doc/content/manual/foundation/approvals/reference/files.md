@@ -150,7 +150,7 @@ For example, have the head of the applicant's primary department approve, lookin
 }
 ```
 
-If the applicant has no primary department, the level goes beyond the top department, or no department up to the top has a head, the rule for no handler found applies. For how superiors are worked out, see [How department superiors are resolved](../../manual/foundation/organization.md#department-data-scopes-and-approval-routing).
+If the applicant has no primary department, the level goes beyond the top department, or no department up to the top has a head, the rule for no handler found applies. For how superiors are worked out, see [How department superiors are resolved](../../organization.md#department-data-scopes-and-approval-routing).
 
 `approvals check` without `--offline` and the running application accept all of these types. `check --offline`, `approvals test`, `approvals build` and `pnpm build` do not load the departments plugin, so they report `FEATURE_UNAVAILABLE` on the handler's `type` and the build stops, with Pro registered too. For approvals delivered from `approvals/` in the application repository, use roles or `env` for handlers; to choose by department or superior, set it in the Pro designer of the target environment. Department IDs differ between environments, so do not copy them from one to another.
 

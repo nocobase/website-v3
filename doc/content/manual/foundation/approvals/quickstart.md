@@ -26,7 +26,7 @@ The Agent enables the Approvals plugin, creates the approval, runs checks and te
 
 Finally, ask the Agent to restart the application, and the new approval appears in approval management.
 
-To enable only the plugin, say "Enable the Approvals plugin for me". To run the commands yourself, see [Install and register manually](../../../develop/approvals/index.md#install-and-register-manually).
+To enable only the plugin, say "Enable the Approvals plugin for me". To run the commands yourself, see [Install and register manually](reference/index.md#install-and-register-manually).
 
 ## Enable the approval
 
@@ -58,7 +58,7 @@ Next, [design a flow with an Agent](design-with-agent.md) for actual business sc
 Install Pro when you need the designer, online Agent, transfers, delegation or printing. Prepare:
 
 - a NocoBase commercial license;
-- [the commercial package registry configured](../../../core/developing-apps/overview.md#configure-the-commercial-package-registry) on the machine where the Agent runs. Administrators should configure the token directly and never send it to the Agent.
+- [the commercial package registry configured](../../operations/upgrade.md#switch-to-professional-or-enterprise) on the machine where the Agent runs. Administrators should configure the token directly and never send it to the Agent.
 
 Then tell the Agent:
 

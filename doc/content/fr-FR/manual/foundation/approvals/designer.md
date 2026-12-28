@@ -83,7 +83,7 @@ Sur un nœud d'approbation ou de traitement, cliquez sur **Add people**. Plusieu
 ![Paramètres du nœud de revue responsable : menu Add people ouvert avec ses trois groupes d'options, à côté de Preview users](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee-20261225.webp)
 
 > [!NOTE]
-> Conservez dans le concepteur les validations qui désignent les intervenants par département ou supérieur hiérarchique. Elles ne peuvent pas encore être compilées depuis le dépôt de l'application ; voir [Choisir les intervenants par département ou supérieur](../../../develop/approvals/files.md).
+> Conservez dans le concepteur les validations qui désignent les intervenants par département ou supérieur hiérarchique. Elles ne peuvent pas encore être compilées depuis le dépôt de l'application ; voir [Choisir les intervenants par département ou supérieur](reference/files.md).
 
 <span id="replace-a-person"></span>
 ### Remplacer une personne
@@ -106,7 +106,7 @@ Lorsque plusieurs personnes valident conjointement une étape, définissez la r�
 
 ### Actions autorisées et périmètre des personnes
 
-Activez ou désactivez une par une les possibilités de rejeter, renvoyer, transférer, déléguer et ajouter des signataires à cette étape, et indiquez si un commentaire est obligatoire. Si l'application propose des [actions de validation personnalisées](../../../develop/approvals/actions.md), activez-les également ici.
+Activez ou désactivez une par une les possibilités de rejeter, renvoyer, transférer, déléguer et ajouter des signataires à cette étape, et indiquez si un commentaire est obligatoire. Si l'application propose des [actions de validation personnalisées](reference/actions.md), activez-les également ici.
 
 Cliquez sur **Set people** pour limiter qui peut recevoir un transfert, être ajouté comme signataire ou reprendre des tâches par réaffectation administrateur et passation de tâches. Vous pouvez définir un périmètre par défaut pour toute la validation sur le nœud de départ (y compris **Exclude the applicant**) et le surcharger étape par étape ; l'option « Specific users » d'un périmètre est enregistrée séparément pour chaque environnement.
 
@@ -124,7 +124,7 @@ Dans l'onglet **Fields** d'un nœud, définissez chaque champ comme masqué, lec
 
 ### Pages de nœud personnalisées
 
-Pour disposer des colonnes, des groupes ou des aides dynamiques, cliquez sur **Customize the interface with the Agent** dans l'onglet **Interface** du nœud, ou demandez à un développeur de créer une [page de formulaire personnalisée](../../../develop/approvals/form-pages.md).
+Pour disposer des colonnes, des groupes ou des aides dynamiques, cliquez sur **Customize the interface with the Agent** dans l'onglet **Interface** du nœud, ou demandez à un développeur de créer une [page de formulaire personnalisée](reference/form-pages.md).
 
 En cas d'erreur de chargement d'une page personnalisée, le formulaire standard prend automatiquement le relais afin que les intervenants puissent toujours finaliser la validation.
 

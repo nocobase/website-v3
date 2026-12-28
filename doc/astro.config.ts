@@ -18,7 +18,7 @@ import { getSite } from './src/lib/site.mjs';
 // DOCS_SITE_ORIGIN sets the site origin (docs.config.ts), DOCS_OUT_DIR the output directory (default doc/dist).
 const site = getSite();
 const { config } = site;
-// Approvals: the guide is in the User Guide under Application foundation (manual/foundation/approvals/) and the developer reference under Develop (core/using-plugins/approvals/).
+// Approvals: both the guide (manual/foundation/approvals/) and its developer reference (manual/foundation/approvals/reference/) live in the User Guide under Application foundation.
 // Former URLs (core/using-plugins/collaboration/approval-flows/, .../approvals/ as linked from the plugin READMEs, and manual/collaboration/approval-flows/) and the retired Approvals and Task Center guides redirect there in every language.
 const APPROVAL_PAGE_TARGETS: Record<string, string> = {
   '': 'manual/foundation/approvals/overview/',
@@ -30,9 +30,9 @@ const APPROVAL_PAGE_TARGETS: Record<string, string> = {
   'manage/': 'manual/foundation/approvals/manage/',
   'operations/': 'manual/foundation/approvals/manage/',
   'faq/': 'manual/foundation/approvals/faq/',
-  'actions-and-extensions/': 'core/using-plugins/approvals/actions/',
-  'form-pages/': 'core/using-plugins/approvals/form-pages/',
-  'reference/': 'core/using-plugins/approvals/cli/',
+  'actions-and-extensions/': 'manual/foundation/approvals/reference/actions/',
+  'form-pages/': 'manual/foundation/approvals/reference/form-pages/',
+  'reference/': 'manual/foundation/approvals/reference/cli/',
 };
 // Pages of the guide that were renamed or merged in place.
 const RENAMED_MANUAL_APPROVAL_PAGES: Record<string, string> = {

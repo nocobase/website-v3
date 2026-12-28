@@ -78,36 +78,6 @@
     },
     {
       "type": "group",
-      "title": "Pengembangan persetujuan",
-      "pages": [
-        {
-          "type": "page",
-          "path": "approvals/index"
-        },
-        {
-          "type": "page",
-          "path": "approvals/files"
-        },
-        {
-          "type": "page",
-          "path": "approvals/hooks"
-        },
-        {
-          "type": "page",
-          "path": "approvals/actions"
-        },
-        {
-          "type": "page",
-          "path": "approvals/form-pages"
-        },
-        {
-          "type": "page",
-          "path": "approvals/cli"
-        }
-      ]
-    },
-    {
-      "type": "group",
       "title": "Pengembangan portal",
       "minimumEdition": "enterprise",
       "pages": [

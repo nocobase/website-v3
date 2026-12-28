@@ -60,4 +60,4 @@ Die Standard-Anwendungsvorlage enthält Community-Freigaben. Pro erweitert sie u
 | Antragstellende und Bearbeiter | [Freigabecenter](center.md), [FAQ](faq.md) |
 | Ablauf-Designer | [Mit einem Agenten entwerfen](design-with-agent.md), [Ablauf-Designer](designer.md), [Versionen und Releases](versions.md) |
 | Freigabe-Administratoren | [Freigabeverwaltung](manage.md), [FAQ](faq.md) |
-| Anwendungsentwickler | [Entwicklerreferenz Freigaben](../../../develop/approvals/index.md) |
+| Anwendungsentwickler | [Entwicklerreferenz Freigaben](reference/index.md) |

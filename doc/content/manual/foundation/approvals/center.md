@@ -69,7 +69,7 @@ Available actions depend on the node type and flow settings:
 | Reject | Ends the request |
 | Return | Sends the request back to the applicant or an earlier step |
 
-When voting by ratio or count, a rejection counts as one vote against and does not end the request immediately. The application may also offer [custom actions](../../../develop/approvals/actions.md), such as **Ask for feedback** in the screenshot below, which asks an earlier reviewer a question.
+When voting by ratio or count, a rejection counts as one vote against and does not end the request immediately. The application may also offer [custom actions](reference/actions.md), such as **Ask for feedback** in the screenshot below, which asks an earlier reviewer a question.
 
 **Handling node action**
 

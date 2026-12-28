@@ -3,7 +3,7 @@ title: 审批开发参考
 description: 面向应用开发者的审批参考：插件包与注册、审批中心入口、公开的扩展接口，以及审批目录文件、钩子、自定义操作、自定义表单页和命令行的入口。
 ---
 
-审批的使用和管理见用户指南的[审批](../../manual/foundation/approvals/overview.md)。本节面向在应用仓库里编写审批、或用插件代码扩展审批的开发者。
+审批的使用和管理见[概览](../overview.md)。本节面向在应用仓库里编写审批、或用插件代码扩展审批的开发者。
 
 ## 插件包与注册
 
@@ -18,7 +18,7 @@ description: 面向应用开发者的审批参考：插件包与注册、审批�
 
 ## 手动安装与注册
 
-通常让 Agent 完成，见[快速开始](../../manual/foundation/approvals/quickstart.md)。要自己执行时按下面的步骤。
+通常让 Agent 完成，见[快速开始](../quickstart.md)。要自己执行时按下面的步骤。
 
 默认应用模板已经带上社区版审批包，但不会自动启用。在应用根目录执行：
 
@@ -30,7 +30,7 @@ pnpm nocobase plugin register approvals
 
 <span class="edition-badge professional" title="适用于专业版和企业版">专业版+</span>
 
-要用设计器、在线 Agent 等专业版能力，按下面两步注册。专业版包从 NocoBase 商业包授权源安装，先在执行命令的机器上[配置授权源](../../manual/operations/upgrade.md#切换为专业版或企业版)。
+要用设计器、在线 Agent 等专业版能力，按下面两步注册。专业版包从 NocoBase 商业包授权源安装，先在执行命令的机器上[配置授权源](../../../operations/upgrade.md#切换为专业版或企业版)。
 
 1. 安装设计器代码编辑器用到的包。它们运行在应用自己的客户端里，应写进应用的依赖。pnpm 默认会自动补装缺少的 peer 依赖；关闭自动补装后，没有写上这些包时客户端构建会失败：
 

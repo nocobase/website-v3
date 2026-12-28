@@ -141,10 +141,18 @@ test('Analytics.astro inline script parses cleanly and sends GA4 page_view and c
   assert.ok(events.some((e) => e[0] === 'event' && e[1] === 'page_view' && e[2].site_version === 'v3' && e[2].first_source === 'chatgpt'));
   listeners.click({ target: { closest: () => ({ getAttribute: (k) => (k === 'href' ? 'https://github.com/nocobase/nocobase' : null), textContent: 'GitHub' }) } });
   listeners.click({ target: { closest: () => ({ getAttribute: (k) => (k === 'href' ? 'https://demo.nocobase.com/new' : null), textContent: 'Live Demo' }) } });
+  listeners.click({ target: { closest: () => ({ getAttribute: (k) => (k === 'href' ? 'https://solutions.nocobase.com/crm/' : null), textContent: 'Open Demo' }) } });
+  listeners.click({ target: { closest: () => ({ getAttribute: (k) => (k === 'href' ? 'https://docs.nocobase.com/studio/setup/install/' : null), textContent: 'Install Studio' }) } });
+  listeners.click({ target: { closest: () => ({ getAttribute: (k) => (k === 'href' ? 'https://forum.nocobase.com/' : null), textContent: 'Forum' }) } });
+  listeners.click({ target: { closest: () => ({ getAttribute: (k) => (k === 'href' ? 'https://nocode.nocobase.com/' : null), textContent: 'NocoBase 2' }) } });
   for (let i = 0; i < 6; i++) timers[0]();
   const after = win.dataLayer.map((e) => Array.from(e));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'github'));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'demo_launch' && e[2].demo_url === 'https://demo.nocobase.com/new'));
+  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'demo_launch' && e[2].demo_url === 'https://solutions.nocobase.com/crm/'));
+  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'docs'));
+  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'forum'));
+  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'nocode_v2'));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'engaged_read' && e[2].read_sec === 30 && e[2].max_scroll >= 50));
   assert.ok(win.nbAttr().milestones.includes('er'));
   assert.ok(win.nbAttr().milestones.includes('dm'));

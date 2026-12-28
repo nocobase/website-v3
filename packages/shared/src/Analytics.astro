@@ -315,7 +315,7 @@ const boot = (ga4 || clarity) && String.raw`(() => {
         if (!el) return;
         var explicit = el.getAttribute('data-track-cta');
         var href = el.getAttribute('href') || '';
-        var isDemo = /demo[a-z0-9-]*\.nocobase\.com/i.test(href);
+        var isDemo = /(?:demo[a-z0-9-]*|solutions(?:-cn)?)\.nocobase\.com/i.test(href);
         var ctaId = explicit || '';
         if (!ctaId && href) {
           if (/github\.com\/nocobase/i.test(href)) ctaId = 'github';
@@ -324,6 +324,9 @@ const boot = (ga4 || clarity) && String.raw`(() => {
           else if (/\/contact\b/i.test(href)) ctaId = 'contact';
           else if (/\/partner\b|\/find-partner\b/i.test(href)) ctaId = 'partner';
           else if (/customer\.nocobase\.com/i.test(href)) ctaId = 'customer_portal';
+          else if (/(?:^https?:\/\/)docs\.nocobase\.com/i.test(href)) ctaId = 'docs';
+          else if (/forum\.nocobase\.com/i.test(href)) ctaId = 'forum';
+          else if (/nocode\.nocobase\.com/i.test(href)) ctaId = 'nocode_v2';
         }
         var label = (el.textContent || '').trim().slice(0, 60);
         if (isDemo || ctaId === 'demo') {

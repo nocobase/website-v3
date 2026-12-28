@@ -43,7 +43,21 @@
     a.addEventListener('click', function (e) {
       e.preventDefault();
       a.blur(); // no focus ring left on the button once the page has scrolled away and back
-      if (narrow() || down()) { window.open(SITES[lang()], '_blank', 'noopener'); return; }
+      var targetUrl = SITES[lang()];
+      if (window.nbTrack) {
+        var label = (a.textContent || '').trim().slice(0, 60) || app;
+        window.nbTrack('demo_launch', {
+          demo_app: app,
+          demo_url: targetUrl,
+          demo_label: label,
+        });
+        window.nbTrack('cta_click', {
+          cta_id: 'demo',
+          cta_href: targetUrl,
+          cta_text: label,
+        });
+      }
+      if (narrow() || down()) { window.open(targetUrl, '_blank', 'noopener'); return; }
       // Scroll first and load the demo once there: loading starts its sign-in, which puts the cursor in a field and would stop the scroll short.
       scrolling = true;
       section.querySelector('.ld-head').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -66,6 +80,25 @@
   var file = 'https://static-docs.nocobase.com/noco' + page.dataset.app + '-intro-' + lang;
   video.poster = file + '.jpg';
   video.src = file + '.mp4';
+  var videoSrc = 'noco' + page.dataset.app + '-intro-' + lang;
+  var videoPlayed = false, videoHalf = false, videoCompleted = false;
+  video.addEventListener('play', function () {
+    if (videoPlayed) return;
+    videoPlayed = true;
+    if (window.nbTrack) window.nbTrack('video_play', { video_src: videoSrc });
+  });
+  video.addEventListener('timeupdate', function () {
+    if (videoHalf || !video.duration || !isFinite(video.duration)) return;
+    if (video.currentTime / video.duration >= 0.5) {
+      videoHalf = true;
+      if (window.nbTrack) window.nbTrack('video_milestone', { video_src: videoSrc, percent: 50 });
+    }
+  });
+  video.addEventListener('ended', function () {
+    if (videoCompleted) return;
+    videoCompleted = true;
+    if (window.nbTrack) window.nbTrack('video_complete', { video_src: videoSrc });
+  });
   play.addEventListener('click', function () {
     play.remove();
     video.controls = true;

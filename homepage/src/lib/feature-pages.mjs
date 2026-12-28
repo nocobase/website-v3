@@ -52,7 +52,7 @@ function topicPage(f){
   const d = details[f.id];
   const lead = d.lead ?? f.intro;
   const heading = `<div><h1>${text(f.title)}</h1><p class="lead">${text(lead)}</p>
-        <div class="links"><button type="button" class="btn btn-pri" command="show-modal" commandfor="qsCoreModal">${icon('terminal')}${text(['用 Agent 安装','Install with an agent'])}</button>
+        <div class="links"><button type="button" class="btn btn-pri" command="show-modal" commandfor="qsCoreModal" data-track-cta="get_started_feature" data-qs-trigger="feature_page">${icon('terminal')}${text(['用 Agent 安装','Install with an agent'])}</button>
         ${docs(d.manual[0] ? docPath(d.manual[0][0]) : '')}</div>
       </div>`;
   return page('features/'+f.id,f.title,lead,`

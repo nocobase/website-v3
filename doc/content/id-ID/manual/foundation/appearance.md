@@ -43,4 +43,4 @@ Tambahkan preset tema kustom bernama "Warm Slate" dengan radius sudut lebih besa
 - Mengatur menu dan menyesuaikan tata letak: [Halaman dan menu](pages-and-menus.md)
 - Disk default untuk aset merek yang diunggah: [Penyimpanan file](file-storage.md)
 - Prioritas dan penguncian konfigurasi: [Konfigurasi](../operations/configuration.md)
-- Referensi pengembang: [Develop › Themes and styles](../../core/developing-apps/themes-and-styles.md)
+- Referensi pengembang: [Develop › Themes and styles](../../develop/app/client/themes-and-styles.md)

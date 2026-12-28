@@ -43,4 +43,4 @@ metaDescription: 了解如何把 NocoBase 应用替换为企业自有品牌、Lo
 - 编排菜单结构与调整布局：[页面与菜单](pages-and-menus.md)
 - 配置品牌图片上传依赖的默认存储：[文件存储](file-storage.md)
 - 配置优先级与运维锁定：[应用配置](../operations/configuration.md)
-- 面向开发者的主题变量与自定义预设：[开发 › 主题与样式](../../core/developing-apps/themes-and-styles.md)
+- 面向开发者的主题变量与自定义预设：[开发 › 主题与样式](../../develop/app/client/themes-and-styles.md)

@@ -101,7 +101,7 @@ Mọi thao tác gửi đi phải được thông báo kết quả thông qua `us
 
 ### Quy ước cho RouteDialog, RouteDrawer và RouteChildPage
 
-Các route con khai báo `presentation: { kind: 'dialog' | 'drawer' | 'child-page' }` phải kết xuất duy nhất một phần tử gốc ổn định là `<RouteDialog>`, `<RouteDrawer>` hoặc `<RouteChildPage>`, và có thể đọc trạng thái lớp phủ qua `useRouteOverlay()`. Với React Provider toàn cục và bảng cạnh bố cục, xem [Dịch vụ và container](services-and-container.md) và [Trang và menu](pages-and-menus.md).
+Các route con khai báo `presentation: { kind: 'dialog' | 'drawer' | 'child-page' }` phải kết xuất duy nhất một phần tử gốc ổn định là `<RouteDialog>`, `<RouteDrawer>` hoặc `<RouteChildPage>`, và có thể đọc trạng thái lớp phủ qua `useRouteOverlay()`. Với các wrapper React Context toàn cục và bảng cạnh bố cục, xem [React Provider toàn cục](#react-provider-toàn-cục) bên dưới và phần mở rộng bố cục trong [Trang và menu](pages-and-menus.md).
 
 ### DiscardScope tự động và đối chiếu giá trị trong FeedbackForm
 
@@ -131,6 +131,45 @@ export default function EditOrderDialog() {
 ```
 
 **Tuyệt đối không tự nối thêm một `AlertDialog`, `useNavigationGuard` và `beforeClose` thứ hai bên trong `<RouteDialog>`**: làm vậy sẽ xung đột với `DiscardScope` tích hợp sẵn và gây hiện hộp thoại xác nhận hủy hai lần.
+
+## React Provider toàn cục
+
+Khi bạn cần bao bọc toàn bộ cây component của ứng dụng bằng một React Context dùng chung, vùng hiển thị lớp phủ toàn cục hoặc Error Boundary, hãy khai báo trong `client/react-providers.ts` thông qua `defineClientReactProviders()` (các dịch vụ nghiệp vụ liên trang ngoài React cùng tài nguyên khởi động/tắt ứng dụng được quản lý ở `client/service-provider.ts`; xem [Dịch vụ và container](services-and-container.md)).
+
+Khi thêm component bao bọc tùy chỉnh, luôn giữ nguyên hai mục tích hợp sẵn của mẫu ứng dụng là `theme` (tầng `'root'`) và `toaster` (tầng `'application'`):
+
+```ts
+// client/react-providers.ts
+import {
+  defineClientReactProviders,
+  type AppClientReactProviderDefinition,
+} from '@nocobase/app-client/plugins';
+
+import { Toaster } from '#components/ui/toast';
+
+import { WorkspaceUiProvider } from './providers/workspace-ui-provider.js';
+import { AppThemeProvider } from './theme/theme-provider.js';
+
+export const reactProviders: readonly AppClientReactProviderDefinition[] =
+  defineClientReactProviders([
+    { name: 'theme', layer: 'root', component: AppThemeProvider },
+    // Vùng hiển thị toast duy nhất của mẫu ứng dụng; các trang không được gắn thêm Toaster thứ hai
+    { name: 'toaster', layer: 'application', component: Toaster },
+    {
+      name: 'workspace-ui',
+      layer: 'application',
+      component: WorkspaceUiProvider,
+    },
+  ]);
+
+export default reactProviders;
+```
+
+`<AppClientRoot>` kết xuất cây component theo thứ tự cố định từ ngoài vào trong: `<BrowserRouter>` -> `<ClientApplicationContext.Provider>` / `<NavigationGuardProvider>` -> lớp bọc cố định của mẫu (`AppI18nProvider`, `AppSidebarPreferenceProvider`) -> các `reactProviders` sắp theo tầng (`'root'` -> `'application'` -> `'extension'`) -> **`<RoutesQueryClientProvider>`** -> `<AppRouter>`. Khi cấu hình `client/react-providers.ts`, cần tuân thủ ba ràng buộc cứng:
+
+- **Cách ly theo tầng**: mã ứng dụng chỉ được khai báo `layer: 'root'` (như chủ đề toàn cục hoặc Error Boundary) hoặc `layer: 'application'` (tầng mặc định, dùng cho `toaster` và các ngữ cảnh giao diện). `'extension'` dành riêng cho plugin client (như provider xác thực và phân quyền); vi phạm tầng sẽ gây lỗi lúc khởi động.
+- **Sắp xếp tô-pô trong cùng tầng**: dùng `before` và `after` để kiểm soát thứ tự lồng nhau trong cùng một tầng, tham chiếu bằng ID đầy đủ kèm tên gói (`<packageName>:<name>`). Tham chiếu chéo tầng hoặc vòng lặp sẽ báo lỗi lúc khởi động (xem thuật toán sắp xếp tại [Lắp ráp plugin](../../framework/plugin-assembly.md)).
+- **Dùng được hook router và container nhưng không đọc được cache Query của trang**: vì `<BrowserRouter>` và `<ClientApplicationContext.Provider>` bao bên ngoài, bạn có thể gọi an toàn `useService()`, hook đa ngôn ngữ và hook React Router bên trong React Provider. Tuy nhiên `<RoutesQueryClientProvider>` nằm ở lớp trong cùng quanh các route (và được gắn lại mới hoàn toàn khi đổi phiên đăng nhập), nên không React Provider nào đọc được bộ nhớ đệm TanStack Query của trang route — hãy dùng dịch vụ client hoặc component trong route để chia sẻ dữ liệu giữa các trang.
 
 ## Sử dụng NocoBase UI Library và bảo trì mã nguồn component
 

@@ -15,8 +15,8 @@ test('home page title is not duplicated with siteTitle', () => {
   });
 });
 
-test('every active non-placeholder page in en, zh-CN, and ja-JP has a unique document title', () => {
-  for (const lang of ['en', 'zh-CN', 'ja-JP']) {
+test('every active non-placeholder page in every configured language has a unique document title', () => {
+  for (const lang of site.config.languages.map(l => l.code)) {
     const activePages = site.pages.filter(p => p.lang === lang && !p.placeholder && !isDeprecatedPage(p));
     const seen = new Map();
     const dups = [];
@@ -50,11 +50,22 @@ test('disambiguates colliding develop titles concisely without redundant shared 
 });
 
 test('hreflang alternates exclude placeholder (noindex) locales and omit clusters on noindex pages', () => {
-  const live = seoAlternates(site, { key: 'develop/app/server/routes', noindex: false });
-  expect(live.alternates.map(a => a.hreflang)).toEqual(['en', 'zh-CN', 'ja-JP']);
+  const key = 'develop/app/server/routes';
+  const expectedLangs = site.config.languages
+    .filter(l => {
+      const p = site.page(l.code, key);
+      return Boolean(p && !p.placeholder);
+    })
+    .map(l => l.hreflang);
+  const live = seoAlternates(site, { key, noindex: false });
+  expect(live.alternates.map(a => a.hreflang)).toEqual(expectedLangs);
   expect(live.xDefault).toBe('https://docs.nocobase.com/develop/app/server/routes/');
 
-  const placeholder = seoAlternates(site, { key: 'develop/app/server/routes', noindex: true });
+  // Also test on a page with placeholder locales (core/index stays placeholder in de/fr/id/vi)
+  const coreLive = seoAlternates(site, { key: 'core/index', noindex: false });
+  expect(coreLive.alternates.map(a => a.hreflang)).toEqual(['en', 'zh-CN', 'ja-JP']);
+
+  const placeholder = seoAlternates(site, { key, noindex: true });
   expect(placeholder).toEqual({ alternates: [], xDefault: null });
 });
 

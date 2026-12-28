@@ -11,6 +11,7 @@ import docs from './src/integrations/docs.mjs';
 import { docsFiles } from './src/lib/llms.mjs';
 import { createAiProxy } from './src/lib/ai-proxy.mjs';
 import { DIST } from './src/lib/paths.mjs';
+import { isDeprecatedPage } from './src/lib/seo.mjs';
 import { getSite } from './src/lib/site.mjs';
 
 // Output contract (the CDN's back-to-origin rules depend on it, see scripts/deploy-cdn/deploy-cdn.mjs): every page is <path>/index.html, addresses have no extension and end with /, English is at the root and other languages under /<dir>/, the root has one 404.html.
@@ -58,7 +59,8 @@ const approvalRedirects = Object.fromEntries(
     ];
   }),
 );
-const noindex = [...site.pages.filter(p => p.placeholder).map(p => p.url), '/404.html'];
+// Exclude placeholder pages and deprecated sections (/core/, /getting-started/) from sitemap-0.xml without adding noindex to deprecated pages before 301 cutover.
+const noindex = [...site.pages.filter(p => p.placeholder || isDeprecatedPage(p)).map(p => p.url), '/404.html'];
 
 export default defineConfig({
   site: config.site.origin,

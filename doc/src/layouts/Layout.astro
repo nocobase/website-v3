@@ -14,6 +14,7 @@ import Icon from '@nocobase/site-shared/Icon.astro';
 import Header from '@nocobase/site-shared/Header.astro';
 import SocialMeta from '@nocobase/site-shared/SocialMeta.astro';
 import { footerProps, headerProps, menuEntryDir, scopeTree } from '../lib/chrome.mjs';
+import { seoAlternates, seoJsonLd, seoTitle } from '../lib/seo.mjs';
 import { getSite } from '../lib/site.mjs';
 import Sidebar from '../components/Sidebar.astro';
 import DocChat from '../components/DocChat.astro';
@@ -41,7 +42,10 @@ const ui = config.byCode[lang].ui;
 const header = headerProps(site, { lang, sectionId, pageKey });
 const footer = footerProps(site, { lang });
 const abs = (path: string) => site.absolute(path);
-const alternates = pageKey ? config.languages.filter(l => site.page(l.code, pageKey)) : [];
+const { alternates, xDefault } = seoAlternates(site, { key: pageKey, noindex });
+const { docTitle, ogTitle } = seoTitle(site, { lang, key: pageKey, fallbackTitle: title });
+const jsonLd = seoJsonLd(site, { lang, key: pageKey, title, description, home, noindex });
+const canonicalUrl = pageKey && !noindex ? abs(site.urlOf(lang, pageKey)) : undefined;
 const siteTitle = config.siteTitle(lang);
 const section = !home && sectionId ? site.sections(lang).find(s => s.id === sectionId) : undefined;
 // On an app's pages (a dropdown entry of the section), the sidebar lists only that app's pages
@@ -58,13 +62,14 @@ const chat = askUi[lang] || askUi.en;
 <ClientRouter fallback="swap" />
 <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} - {siteTitle}</title>
+<title>{docTitle}</title>
 <meta name="description" content={description || title}>
 {noindex && <meta name="robots" content="noindex">}
-{pageKey && !noindex && <link rel="canonical" href={abs(site.urlOf(lang, pageKey))}>}
-{alternates.map(l => <link rel="alternate" hreflang={l.hreflang} href={abs(site.urlOf(l.code, pageKey!))}>)}
-{pageKey && <link rel="alternate" hreflang="x-default" href={abs(site.urlOf(config.defaultLanguage.code, pageKey))}>}
-<SocialMeta title={title} description={description} url={pageKey && abs(site.urlOf(lang, pageKey))} siteName={siteTitle} locale={config.byCode[lang].hreflang} />
+{canonicalUrl && <link rel="canonical" href={canonicalUrl}>}
+{alternates.map(l => <link rel="alternate" hreflang={l.hreflang} href={l.href}>)}
+{xDefault && <link rel="alternate" hreflang="x-default" href={xDefault}>}
+<SocialMeta title={ogTitle} description={description} url={canonicalUrl} type={home ? 'website' : 'article'} siteName={siteTitle} locale={config.byCode[lang].hreflang} />
+{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
 <Analytics {...config.analytics} siteApp="docs" />
 <link rel="icon" type="image/png" sizes="32x32" href="https://static-docs.nocobase.com/nocobase-favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://static-docs.nocobase.com/nocobase-favicon-16x16.png">

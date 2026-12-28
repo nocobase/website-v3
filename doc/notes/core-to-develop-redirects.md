@@ -4,7 +4,7 @@
 
 > **当前进展（与 PR #227 同步）**
 > - 新版 `/develop/`（82 页，中/英/日三语完整重写并配齐 7 张三语框架架构图）已完成并解除临时 SEO 保护，已在导航、首页卡片、站内搜索、sitemap、`llms.txt` 与官网路由中正式开放。
-> - 旧分区 `/getting-started/` 与 `/core/` 目前在 `doc/docs.config.ts` 中处于 `showInNav: false` 隐藏保留状态，将在后续独立下线 PR 中执行本文档清单。
+> - 旧分区 `/getting-started/` 与 `/core/` 已从 `sitemap-0.xml`、`llms.txt` 与 Pagefind 站内搜索中排除（页面本身不加 `noindex` 以保留原有外链权重，待 301 切换 PR 正式下线），在 `doc/docs.config.ts` 中保持 `showInNav: false`。
 
 ## 一、盘点概览与关键约束
 

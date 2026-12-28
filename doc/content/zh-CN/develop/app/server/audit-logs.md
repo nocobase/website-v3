@@ -334,12 +334,7 @@ audit:
 
 ## 相关文档
 
-- [日志](logging.md)：结构化运行日志、HTTP 访问日志与 Pino 脱敏配置
-- [路由](routes.md)：自定义业务接口、Repository 数据路由与幂等写入
-- [认证](authentication.md)：身份识别、作用域 API 密钥与信任代理 IP 解析
-- [授权](authorization.md)：页面与操作权限、`risk` 分级与 API 密钥 / Agent 权限边界
-- [配置](configuration.md)：配置文件分层、`AUDIT_RETENTION_DAYS` 环境变量与 `config.locked` 锁定
-- [后台任务](jobs.md)：异步导出执行器、每日清理定时任务与企业版 Redis 后端
-- [文件存储](file-storage.md)：配置私有本地或 S3 / OSS 磁盘以支持审计导出
-- [服务 Token 索引](../../reference/service-tokens.md)：`auditServiceToken` 等核心与插件服务 Token 速查
-- [审计日志](../../../manual/foundation/audit-logs.md)：管理员在系统设置中查询、筛选、导出与调整保留期的操作指南
+- 结构化运行日志、HTTP 访问日志与 Pino 脱敏配置：[日志](logging.md)
+- 在自定义业务路由中结合认证守卫与风险分级权限记录审计：[路由](routes.md)、[授权](authorization.md)
+- 异步导出后台任务、保留期清理与私有导出存储磁盘：[后台任务](jobs.md)、[文件存储](file-storage.md)
+- 管理员在系统设置中查询、筛选、导出与调整保留期的操作指南：[使用手册 › 审计日志](../../../manual/foundation/audit-logs.md)

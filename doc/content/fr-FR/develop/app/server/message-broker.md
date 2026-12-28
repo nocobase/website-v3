@@ -243,9 +243,7 @@ Quatre frontières essentielles pour les déploiements RabbitMQ en production :
 
 ## Documentation associée
 
-- [Verrous de concurrence](concurrency.md) : configurer des verrous partagés pour les relais Outbox multi-instances
-- [Files d'attente](queues.md) : files avec livraison différée, priorités, limitation de débit et déduplication `jobIdProducer`
-- [Tâches en arrière-plan](jobs.md) : tâches ponctuelles ordinaires et tâches planifiées récurrentes
-- [Temps réel](realtime.md) : notifications push légères en temps réel pour les navigateurs actifs
-- [Tokens de services](../../reference/service-tokens.md) : référence rapide des chemins d'import des tokens de services principaux et de plugins
-- [Tests](../testing.md) : environnements de test de base de données isolés et organisation des tests d'intégration applicatifs
+- Configuration des verrous partagés pour le relais outbox multi-instances : [Verrous de concurrence](concurrency.md)
+- Déléguer les traitements consommateurs lourds aux files ou tâches en arrière-plan : [Files d'attente](queues.md), [Tâches en arrière-plan](jobs.md)
+- Notifications WebSocket légères pour les navigateurs connectés : [Temps réel](realtime.md)
+- Transactions de base de données pour enregistrer atomiquement les messages outbox : [Transactions](../database/transactions.md)

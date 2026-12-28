@@ -198,3 +198,10 @@ Vérifications de dépannage courantes :
 | Une nouvelle route n'apparaît pas dans `my-app --help` | Vérifiez `describeRoute()` et assurez-vous que `cliRoute(false)` n'est pas défini, confirmez les permissions de l'utilisateur et vérifiez `excludedModules` ainsi que `readOnly` |
 | `pnpm nocobase openapi check` signale une action CLI manquante | Ajoutez `...cliRoute({ action: '<resource>/<action>' })` à chaque route déclarant `{ runToken: [] }` |
 | Le build ou le script d'installation échoue sous Windows natif | Les cibles prises en charge sont macOS et Linux (`darwin-*`, `linux-*`) ; exécutez dans WSL sous Windows |
+
+## Documentation associée
+
+- Écrire des commandes d’exploitation et de maintenance sous `cli/commands/` : [Écrire des commandes d'application](app-commands.md)
+- Déclarer `describeRoute`, `cliRoute` et `credentialRouteSecurity` sur les routes API : [Routes](../server/routes.md), [Authentification](../server/authentication.md)
+- Empaqueter les artefacts CLI autonomes lors de `pnpm build` : [Build](../build.md)
+- Guide admin pour activer l’App CLI, l’accès MCP et la connexion client : [Manuel › CLI et MCP](../../../manual/foundation/cli-and-mcp.md)

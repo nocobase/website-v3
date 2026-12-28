@@ -250,11 +250,7 @@ Empat batasan utama berlaku saat menjalankan broker Redis di produksi:
 
 ## Dokumentasi terkait
 
-- [Langganan realtime](../client/realtime.md): `useRealtimeRefresh`, `refreshRealtimeQueries`, dan pemulihan putus koneksi di sisi browser
-- [Transaksi](../database/transactions.md): callback pasca-commit `tx.afterCommit` dan batasan transaksi
-- [Message broker](message-broker.md): event domain tahan lama yang terikat secara atomik dengan transaksi basis data disertai konsumsi idempoten
-- [Tugas latar belakang](jobs.md): tugas asinkron sekali jalan dan eksekusi tugas berulang
-- [Antrean](queues.md): perataan beban berthroughput tinggi dan konsumsi berbatas laju lintas klaster
-- [Konfigurasi](configuration.md): model konfigurasi `config.yml` dan manajemen secret
-- [Service token](../../reference/service-tokens.md): referensi cepat jalur impor service token inti dan plugin
-- [Ringkasan deployment klaster](../../../manual/operations/cluster/overview.md): pemeriksaan kesiapan multi-instans Enterprise dan infrastruktur bersama
+- `useRealtimeRefresh`, `refreshRealtimeQueries`, dan pemulihan putus koneksi di browser: [Langganan realtime](../client/realtime.md)
+- Terbitkan pesan realtime melalui `tx.afterCommit` setelah transaksi berhasil disimpan: [Transaksi](../database/transactions.md)
+- Peristiwa domain transaksional persisten saat pengiriman harus tahan restart: [Message broker](message-broker.md)
+- Aturan reverse proxy WebSocket dan klaster Redis Pub/Sub Enterprise: [Panduan › Konfigurasi reverse proxy dan HTTPS](../../../manual/operations/deployment/reverse-proxy.md), [Panduan › Ringkasan deployment klaster](../../../manual/operations/cluster/overview.md)

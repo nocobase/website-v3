@@ -253,9 +253,7 @@ describe('snowflake id generator', () => {
 
 ## 相关文档
 
-- [数据库迁移](../database/migrations.md)：在迁移与数据回填中通过受限容器复用 `idGeneratorToken`
-- [配置](configuration.md)：启动期只读配置（`bootstrap: true`）、`config.yml` 与环境变量映射
-- [服务与容器](services-and-container.md)：`ServiceProvider` 生命周期阶段与容器 Token 注册解析
-- [服务 Token 索引](../../reference/service-tokens.md)：核心与插件服务 Token 导入路径速查
-- [集群部署概览](../../../manual/operations/cluster/overview.md)：企业版集群就绪检查页与运行中实例状态排查
-- [PM2 集群与 Docker Compose 多实例](../../../manual/operations/cluster/pm2-and-docker.md)：多副本部署下的 `workerId` 分配与上线实践
+- 在数据库迁移与数据回填中通过受限容器复用 `idGeneratorToken`：[数据库迁移](../database/migrations.md)
+- 启动期只读配置（`snowflake.*`）与环境变量映射：[配置](configuration.md)
+- `ServiceProvider` 生命周期阶段与容器 Token 注册解析：[服务与容器](services-and-container.md)
+- 企业版集群就绪检查与多副本 `workerId` 分配实践：[使用手册 › 集群部署概览](../../../manual/operations/cluster/overview.md)、[使用手册 › PM2 集群与 Docker Compose 多实例](../../../manual/operations/cluster/pm2-and-docker.md)

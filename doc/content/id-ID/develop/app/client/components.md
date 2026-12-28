@@ -159,3 +159,10 @@ Ketujuh (**7**) berkas berikut di `client/components/ui/` berisi integrasi NocoB
 7. **`sidebar.tsx`** (mengekspor `SidebarExpandedScope` yang dibutuhkan oleh mode dialog Personal Settings)
 
 Saat memperbarui primitif upstream, periksa perubahannya dengan `pnpm exec shadcn diff <name>`, gabungkan secara manual, lalu verifikasi dengan `pnpm lint` dan `pnpm test`.
+
+## Dokumentasi terkait
+
+- Token tema semantik, mode terang/gelap, dan preset kepadatan: [Tema dan gaya](themes-and-styles.md)
+- Daftarkan rute, tata letak, dialog, drawer, dan entri menu: [Halaman dan menu](pages-and-menus.md)
+- Internasionalisasikan label komponen, pesan toast, dan status kosong: [Internasionalisasi](i18n.md)
+- Ringkasan blok bisnis dan penggunaan NocoBase UI Library: [Panduan › Pustaka komponen UI](../../../manual/foundation/ui-components.md)

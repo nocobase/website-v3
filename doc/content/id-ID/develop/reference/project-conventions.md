@@ -204,4 +204,9 @@ packages/
 - **Jangan di-commit:** `dist/`, `node_modules/`, `storage/` (data runtime persisten, hasil generasi bukan berarti sekali pakai), `database/<connection>/collections/`, `.agents/skills/`, `.claude/skills/`, `config.yml`.
 - **Di-commit:** `config.example.yml` (tanpa secret asli), `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.agents/rules/`, `AGENTS.md`, `ai/skills/`, `client/overrides/`, `server/overrides/`, dan `database/<connection>/metadata/` (untuk DB eksternal).
 
-Lihat juga [Referensi konfigurasi](configuration.md), [Referensi CLI](cli.md), dan [Paket inti dan plugin](packages-and-plugins.md).
+## Dokumentasi terkait
+
+- Peran direktori, alias path, dan perintah proyek sehari-hari: [Struktur proyek](../app/start/project-structure.md)
+- Bagian konfigurasi bawaan, variabel lingkungan, dan kode galat: [Referensi konfigurasi](configuration.md)
+- Referensi lengkap perintah `pnpm nocobase` dan keluaran JSON: [Referensi CLI](cli.md)
+- Paket inti framework dan plugin aplikasi prainstal: [Paket inti dan plugin](packages-and-plugins.md)

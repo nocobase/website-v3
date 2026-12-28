@@ -134,7 +134,7 @@ Rund um die expliziten Composition Roots bietet die CLI drei automatisierte Quel
 - Phasenbarrieren und Startreihenfolge der drei Laufzeitumgebungen: [Start-Lebenszyklus](startup-lifecycle.md)
 - Container-State-Machine und paketübergreifende Token-Angleichung: [Dependency-Injection-Container](dependency-injection.md)
 - Fünfstufige Konfigurationszusammenführung, vorlagenfreie Plugin-Konfiguration und Varianten: [Konfiguration laden](configuration-loading.md)
-- Deklaration von Plugin-Konfiguration, pluginübergreifende Ersetzung und Migrationen: [Konfigurationserweiterungen](../plugins/extensions/configuration.md)
+- Deklaration von Plugin-Konfiguration, pluginübergreifende Ersetzung und Migrationen: [Plugins entwickeln › Konfigurationserweiterungen](../plugins/extensions/configuration.md)
 - Plugin-Verzeichnisstruktur, Export-Oberflächen und Manifest-Metadaten: [Plugin-Struktur](../plugins/start/plugin-structure.md)
 - Plugin-Seiten und Server-Routen mit `plugin eject` übernehmen: [Quellcode-Anpassung](../plugins/delivery/source-customization.md)
 - Übersicht der Kernpakete und integrierten Plugins: [Kernpakete und Plugins](../reference/packages-and-plugins.md)

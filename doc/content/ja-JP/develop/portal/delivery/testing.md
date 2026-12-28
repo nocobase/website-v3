@@ -331,3 +331,9 @@ test('calls /api/portals/<key>, applies portal namespace, and classifies access 
 - **Tailwind クラススキャン**：新しいページやコンポーネントでスタイルが当たらない場合は、ホストアプリの Tailwind ソーススキャン対象に `packages/app-portal-*` ディレクトリが含まれているか確認します。
 
 テストと実機確認が完了したら、[ビルドと公開](build-and-publish.md)へ進んでください。
+
+## 関連ドキュメント
+
+- ポータルのビルド、公開、ポータル専用 Skills 同期手順：[ビルドと公開](build-and-publish.md)
+- テスト対象となるポータル権限境界と 6 状態ライフサイクル仕様：[権限と境界](../permissions-and-isolation.md)、[ライフサイクルとホスト](../lifecycle-and-host.md)
+- 汎用プラグインのテスト階層と納品前チェック方針：[プラグイン開発 › テスト](../../plugins/delivery/testing.md)

@@ -188,6 +188,6 @@ pnpm --filter @nocobase/app-plugin-help-center check
 
 ## 関連ドキュメント
 
-- アプリ側のクライアント基礎：[ページとメニュー](../../app/client/pages-and-menus.md)、[クライアントサービスとコンテナ](../../app/client/services-and-container.md)、[コンポーネント](../../app/client/components.md)
+- アプリ側のクライアント基礎：[ページとメニュー](../../app/client/pages-and-menus.md)、[クライアント › サービスとコンテナ](../../app/client/services-and-container.md)、[フロントエンドコンポーネント](../../app/client/components.md)
 - プラグインの他拡張：[サーバー拡張](server.md)、[設定拡張](configuration.md)、[多言語拡張](i18n.md)
 - イジェクトと全体構成：[ソースコードカスタマイズ](../delivery/source-customization.md)、[プラグイン構成](../start/plugin-structure.md)

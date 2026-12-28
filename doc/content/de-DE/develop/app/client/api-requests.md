@@ -228,3 +228,10 @@ Decken Sie in Integrations- und Unit-Tests vier Prüfpunkte ab:
 2. **Listenzustände**: Prüfen Sie, dass `401`, `403`, `500`, leere Listen und Filter ohne Treffer auf die erwartete Ausgabe von `resolveListState` abgebildet werden und veraltete Daten bei `401`/`403` geleert werden.
 3. **Idempotente Übermittlung & Wiederherstellung**: Simulieren Sie `503 REQUEST_TIMEOUT` oder eine abgebrochene Antwort, um sicherzustellen, dass Entwürfe und `pending` erhalten bleiben, Wiederholungen exakt denselben `Idempotency-Key` nutzen und ein Erfolg `sessionStorage` bereinigt.
 4. **Kompatibilität mit unverschlüsseltem HTTP**: Prüfen Sie, dass `createUuid()` und der Fallback von `copyText()` außerhalb sicherer Kontexte funktionieren und Rückmeldung über `toaster.show(...)` geben.
+
+## Weiterführende Dokumentation
+
+- Server-Routen, Zod-Validierung und `executeIdempotentMutation` implementieren: [Routen](../server/routes.md)
+- Antwort-Envelopes, Fehlercodes, Paginierung und `Idempotency-Key`-Header: [HTTP-API-Spezifikation](../../reference/http-api.md)
+- TanStack-Query-Caches automatisch über WebSocket-Ereignisse aktualisieren: [Echtzeit-Abonnements](realtime.md)
+- Client-Session-Status und Berechtigungsprüfungen rund um API-Aufrufe: [Authentifizierung und Autorisierung](auth.md)

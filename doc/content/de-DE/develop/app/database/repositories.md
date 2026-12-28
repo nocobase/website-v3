@@ -226,3 +226,10 @@ Wenn eine einzelne Anfrage mehrere Tabellen berührt und innerhalb einer Transak
 
 - **`connection.withPolicies(policies, principal)`**: Propagiert die gebundenen tabellenbezogenen Richtlinien automatisch in Transaktionen hinein und behält gleichzeitig Low-Level-Fähigkeiten der Verbindung bei.
 - **`connection.restrict(policies, principal)`**: Gibt ein eingeschränktes Datenbank-Handle zurück, das ausschließlich den Zugriff auf die in der Richtlinien-Map aufgeführten Collections zulässt – geeignet für isolierte oder nicht vertrauenswürdige Module.
+
+## Weiterführende Dokumentation
+
+- Logische Collections, Feldtypen und Relationen definieren: [Collections und Felder](collections.md)
+- Benutzerdefinierte Joins, CTEs und Aggregationsabfragen schreiben: [Low-Level-Abfragen mit Query](query.md)
+- Atomare Transaktionen, optimistisches Locking und Datenänderungsereignisse: [Transaktionen](transactions.md), [Datenänderungsereignisse](events.md)
+- Zeilen-Scopes und Feld-Allowlists aus Autorisierungs-Guards ableiten: [Autorisierung](../server/authorization.md)

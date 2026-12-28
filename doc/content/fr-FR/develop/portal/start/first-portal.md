@@ -407,4 +407,4 @@ La réussite de ces trois contrôles confirme que le lint, les règles de compos
 - Consulter l'arborescence complète, les règles de métadonnées `package.json` et les frontières de dépendances : [Structure d'un portail](portal-structure.md)
 - Personnaliser la mise en page, la navigation et les appels client `usePortalApi()` : [Extensions client](../extensions/client.md)
 - Maîtriser les conventions d'API de portail, les domaines d'erreur et les services serveur : [Extensions serveur](../extensions/server.md)
-- Approfondir l'interrupteur principal, les politiques d'enregistrements et les limites des clés API : [Permissions](../permissions-and-isolation.md)
+- Approfondir l'interrupteur principal, les politiques d'enregistrements et les limites des clés API : [Permissions et limites](../permissions-and-isolation.md)

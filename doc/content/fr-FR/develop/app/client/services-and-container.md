@@ -209,3 +209,10 @@ Trois règles strictes régissent `reactProviders` :
 - **Propriété stricte des couches** : déclarer `layer: 'extension'` dans le code applicatif ou `layer: 'root' | 'application'` dans un plugin lève une erreur au démarrage.
 - **Ordre topologique intra-couche** : `before` et `after` exigent des identifiants qualifiés par le nom du paquet (`<packageName>:<name>`), ne peuvent pas référencer des providers d'une autre couche et rejettent les cycles.
 - **`QueryClient` au niveau le plus interne** : comme `<RoutesQueryClientProvider>` enveloppe les routes à l'intérieur de tous les `reactProviders`, **les React Providers ne peuvent pas lire le cache TanStack Query des routes**. Partagez l'état inter-routes au moyen de services client ou de composants montés à l'intérieur des routes.
+
+## Documentation associée
+
+- Conteneur d’injection de dépendances et cycle de vie `ServiceProvider` côté serveur : [Serveur › Services et conteneur](../server/services-and-container.md)
+- Déclarer les pages applicatives, routes imbriquées et menus de navigation : [Pages et menus](pages-and-menus.md)
+- Machine à états du conteneur, identité des tokens et barrières de démarrage : [Conteneur d'injection de dépendances](../../framework/dependency-injection.md), [Cycle de vie du démarrage](../../framework/startup-lifecycle.md)
+- Index des service tokens intégrés côté client et serveur : [Service tokens](../../reference/service-tokens.md)

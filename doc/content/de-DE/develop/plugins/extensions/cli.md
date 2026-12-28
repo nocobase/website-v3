@@ -182,6 +182,6 @@ pnpm build && node dist/cli/index.js notice preview --text "Hello" --json
 
 ## Weiterführende Dokumentation
 
-- Anwendungseigene `app`-Befehle: [App-Befehle schreiben](../../app/cli/app-commands.md)
+- Anwendungseigene `app`-Befehle: [Anwendungsbefehle schreiben](../../app/cli/app-commands.md)
 - Integrierte CLI und JSON-Umschlag-Referenz: [CLI-Referenz](../../reference/cli.md)
-- Struktur und Tests: [Plugin-Struktur](../start/plugin-structure.md), [Plugin-Tests](../delivery/testing.md)
+- Struktur und Tests: [Plugin-Struktur](../start/plugin-structure.md), [Testen](../delivery/testing.md)

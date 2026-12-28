@@ -247,11 +247,8 @@ it('menggunakan cache in-memory terisolasi', async () => {
 
 ## Dokumentasi terkait
 
-- [Kunci konkurensi](concurrency.md): eksklusi mutual bagian kritis lintas instans dan executor sinkron
-- [Konfigurasi](configuration.md): deklarasi `server/config/`, pemetaan variabel lingkungan eksplisit, dan penyensoran rahasia
-- [Autentikasi](authentication.md): berbagi status autentikasi multi-instans dan koordinasi dengan `caching.describe()`
-- [Event perubahan data](../database/events.md): invalidasi cache presisi setelah transaksi basis data commit
-- [Deployment](../deployment.md): penyiapan produksi satu node dan klaster multi-instans tanpa status Enterprise
-- [Ringkasan deployment klaster](../../../manual/operations/cluster/overview.md): pemeriksaan kesiapan klaster Enterprise dan infrastruktur bersama
-- [Token layanan](../../reference/service-tokens.md): pencarian cepat jalur impor `ServiceToken` inti dan plugin
-- [Pengujian](../testing.md): lapisan pengujian aplikasi, lingkungan Vitest terisolasi, dan verifikasi integrasi
+- Kunci mutex lintas instans dan eksekutor tersinkronisasi: [Kunci konkurensi](concurrency.md)
+- Deklarasikan penyedia cache di `server/config/`, petakan variabel lingkungan, dan samarkan rahasia: [Konfigurasi](configuration.md)
+- Batalkan entri cache bersama secara tepat setelah commit transaksi basis data: [Event perubahan data](../database/events.md)
+- Caching sesi autentikasi untuk penerapan multi-instans: [Autentikasi](authentication.md)
+- Pemeriksaan kesiapan klaster Enterprise dan deployment Redis bersama: [Panduan › Ringkasan deployment klaster](../../../manual/operations/cluster/overview.md)

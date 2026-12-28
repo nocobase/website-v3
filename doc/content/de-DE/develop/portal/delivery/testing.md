@@ -331,3 +331,9 @@ Prüfen Sie das reale Browser-Verhalten bei Änderungen an der Portal-UI (siehe 
 - **Tailwind-Klassen-Scanning**: Falls neuen Seiten oder Komponenten Tailwind-Stile fehlen, prüfen Sie, dass das Tailwind-Source-Scanning der Host-App `packages/app-portal-*` einschließt.
 
 Sobald Tests und Laufzeitprüfungen bestanden sind, fahren Sie mit [Build und Veröffentlichung](build-and-publish.md) fort.
+
+## Weiterführende Dokumentation
+
+- Portale bauen, Tarballs prüfen, veröffentlichen und Portal-Skills synchronisieren: [Build und Veröffentlichung](build-and-publish.md)
+- Zu testende Portal-Berechtigungsgrenzen und Lebenszyklusübergänge: [Berechtigungen und Grenzen](../permissions-and-isolation.md), [Lebenszyklus und Host](../lifecycle-and-host.md)
+- Allgemeine Plugin-Testschichten und Praktiken vor der Auslieferung: [Plugins entwickeln › Testen](../../plugins/delivery/testing.md)

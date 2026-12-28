@@ -186,3 +186,10 @@ Plugin bawaan `@nocobase/app-plugin-api-keys/client` terdaftar secara otomatis m
 - Menambahkan `'api-key'` (`apiKeyClient()`) ke `clientAuthenticatorTypesToken`, mengaktifkan `authClient.apiKey.*`.
 - Menambahkan `'systemKey'` dan `'personalKey'` ke `authorizationSettingsToken.checkSubjects` untuk simulasi Permission check.
 - Memasang `/me/api-keys` dan `/settings/api-keys` (`pageAccess('settings.apiKeys')`; pembuatan menggunakan `actionAccess('apiKeys', 'manage')`) serta mengekspor `API_KEY_ROUTES` dan helper kedaluwarsa.
+
+## Dokumentasi terkait
+
+- Penjaga autentikasi, autentikator, kunci API, dan manajemen pengguna di server: [Autentikasi](../server/authentication.md)
+- Deklarasi izin, penjaga rute, dan aturan data empat lapis di server: [Otorisasi](../server/authorization.md)
+- Pasang opsi `auth` dan `authz` pada rute halaman dan tab pengaturan: [Halaman dan menu](pages-and-menus.md)
+- Tangani respons `401` / `403` dan galat klien API secara konsisten: [Permintaan API](api-requests.md)

@@ -480,11 +480,7 @@ Setelah terdaftar, konfigurasikan `type: sms`, `service: acme`, beserta blok ops
 
 ## Dokumentasi terkait
 
-- [Tugas latar belakang](jobs.md): Eksekutor dan pengaturan multi-instans Redis Enterprise di balik pengiriman notifikasi asinkron dan percobaan ulang berbatas
-- [Realtime](realtime.md): Sinyal invalidasi WebSocket yang menggerakkan lencana pesan belum dibaca kotak masuk dalam aplikasi secara langsung
-- [Konfigurasi](configuration.md): `defineConfigVariant`, penyensoran secret, dan pembaruan konfigurasi langsung secara online
-- [Otorisasi](authorization.md): Kontrol akses untuk sumber daya pengaturan `notification`
-- [Internasionalisasi](i18n.md): Rendering notifikasi sisi server dan sumber daya lokal klien
-- [Service token](../../reference/service-tokens.md): Referensi cepat jalur impor service token notifikasi dan mailer
-- [Notifikasi](../../../manual/foundation/notifications.md): Panduan admin untuk pengaturan kanal bawaan, pratinjau templat, log pengiriman, dan preferensi pribadi
-- [Email](../../../manual/foundation/mail.md): Plugin sinkronisasi kotak surat mandiri untuk utas email pribadi dan tim
+- Eksekutor tugas latar belakang dan backend Redis untuk pengiriman notifikasi asinkron: [Tugas latar belakang](jobs.md)
+- Peristiwa invalidasi WebSocket untuk pembaruan langsung lencana belum dibaca: [Realtime](realtime.md)
+- Varian kanal dinamis (`defineConfigVariant`) dan perenderan bahasa penerima: [Konfigurasi](configuration.md), [Internasionalisasi](i18n.md)
+- Panduan admin untuk kanal bawaan, templat, serta plugin kotak surat terpisah: [Panduan › Notifikasi](../../../manual/foundation/notifications.md), [Panduan › Email](../../../manual/foundation/mail.md)

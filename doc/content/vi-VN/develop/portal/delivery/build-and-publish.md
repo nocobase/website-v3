@@ -119,3 +119,10 @@ pnpm nocobase plugin eject --check
 ```
 
 Phân biệt rõ việc tách các đơn vị **của chính portal nghiệp vụ** (`@my-company/app-portal-<name>`) với việc tách các trang Portal Center và endpoint quản lý **của plugin chủ** `@nocobase/app-plugin-multi-portal` (`pnpm nocobase plugin eject multi-portal --list`, xem tại [Vòng đời và tích hợp ứng dụng chủ](../lifecycle-and-host.md)). Để xem hợp đồng tách mã nguồn tổng quát, tham khảo [Tùy biến mã nguồn](../../plugins/delivery/source-customization.md).
+
+## Tài liệu liên quan
+
+- Chạy kiểm thử tự động và danh sách nghiệm thu vòng đời trước khi phát hành: [Kiểm thử](testing.md)
+- Bố cục thư mục portal, siêu dữ liệu `nocobase` và quy tắc phụ thuộc: [Cấu trúc portal](../start/portal-structure.md)
+- Viết Skills đóng gói kèm theo và hợp đồng tùy biến mã nguồn `nocobase.ejectable`: [Plugin Skills](../../plugins/delivery/plugin-skills.md), [Tùy biến mã nguồn](../../plugins/delivery/source-customization.md)
+- Đóng gói các portal thành phiên bản ứng dụng đa khách thuê để bàn giao: [Sổ tay › Phát triển ứng dụng tenant](../../../manual/platform/multi-tenant/tenant-app.md)

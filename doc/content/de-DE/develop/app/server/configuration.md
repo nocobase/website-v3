@@ -397,9 +397,9 @@ Auszug aus der Ausgabe von `config env` für `feature`:
 ## Weiterführende Dokumentation
 
 - Dual-Channel-Lesezugriffe im Browser und clientseitige Code-Konfiguration: [Client › Konfiguration](../client/configuration.md)
-- Betreiberhandbuch zu `config.yml` und Master-Key-Rotation: [Handbuch › Konfiguration](../../../manual/operations/configuration.md)
+- Betreiberhandbuch zu `config.yml` und Master-Key-Rotation: [Handbuch › Anwendungskonfiguration](../../../manual/operations/configuration.md)
 - Beidseitige Zero-Template-Plugin-Konfiguration, dynamische Varianten und Upgrade-Migrationen: [Plugins entwickeln › Konfigurationserweiterungen](../../plugins/extensions/configuration.md)
-- Konfigurationsgrenzen von Portals und Aufbewahrung bei Deinstallation: [Portals entwickeln › Konfigurationserweiterungen](../../portal/extensions/configuration.md)
-- Fünf-Schichten-Ladereihenfolge, Reconciliation-Engine, verschlüsselter Speicher und Multi-Instanz-Synchronisation: [Laden der Konfiguration](../../framework/configuration-loading.md)
+- Konfigurationsgrenzen von Portals und Aufbewahrung bei Deinstallation: [Portale entwickeln › Konfigurationserweiterungen](../../portal/extensions/configuration.md)
+- Fünf-Schichten-Ladereihenfolge, Reconciliation-Engine, verschlüsselter Speicher und Multi-Instanz-Synchronisation: [Konfiguration laden](../../framework/configuration-loading.md)
 - Integrierte Abschnitte, Umgebungsvariablen und Fehlercodes: [Konfigurationsreferenz](../../reference/configuration.md)
 - Vollständige CLI-Optionen: [CLI-Referenz](../../reference/cli.md)

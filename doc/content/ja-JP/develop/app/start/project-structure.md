@@ -83,4 +83,10 @@ my-app/
 | `pnpm fix` | Lint の問題を自動修正しコードをフォーマット |
 | `pnpm test` / `pnpm test:e2e` | Vitest の単体テストおよび結合テスト、または Playwright の E2E テストを実行 |
 | `pnpm build` / `pnpm start` | 再配置可能な本番成果物 `dist/` をビルドしてサービスを起動（詳細は [ビルド](../build.md)、[デプロイ](../deployment.md) を参照） |
-| `pnpm nocobase <command>` | データベースマイグレーション、設定管理、プラグイン管理、多言語検査などのアプリ CLI コマンドを実行（一覧は `pnpm nocobase --help` で確認。詳細は [アプリ専用 CLI](../cli/app-cli.md) を参照） |
+| `pnpm nocobase <command>` | データベースマイグレーション、設定管理、プラグイン管理、多言語検査などのアプリ CLI コマンドを実行（一覧は `pnpm nocobase --help` で確認。詳細は [CLI リファレンス](../../reference/cli.md) を参照） |
+
+## 次のステップ
+
+- マイグレーション、API、権限、React ページまで 1 つの機能をたどる：[最初の業務機能を解剖する](first-feature.md)
+- データモデリングとサーバー側サービス構築を始める：[コレクションとフィールド](../database/collections.md)、[サービスとコンテナ](../server/services-and-container.md)
+- ディレクトリ規約、生成物、Git 管理対象を確認する：[プロジェクト規約](../../reference/project-conventions.md)

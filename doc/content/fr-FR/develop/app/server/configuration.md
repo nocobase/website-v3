@@ -397,9 +397,9 @@ L'exécution de `pnpm build` génère automatiquement `dist/config-manifest.json
 ## Documentation associée
 
 - Lectures double canal côté navigateur et configuration client au niveau du code : [Client › Configuration](../client/configuration.md)
-- Guide d'exploitation pour `config.yml` et la rotation des clés maîtresses : [Manuel › Configuration](../../../manual/operations/configuration.md)
+- Guide d'exploitation pour `config.yml` et la rotation des clés maîtresses : [Manuel › Configuration de l'application](../../../manual/operations/configuration.md)
 - Configuration de plugin bi-côté sans modèle, variantes dynamiques et migrations de mise à niveau : [Développer des plugins › Extensions de configuration](../../plugins/extensions/configuration.md)
-- Frontières de configuration des portails et conservation lors de la désinstallation : [Développer des portails › Extensions de configuration](../../portal/extensions/configuration.md)
+- Frontières de configuration des portails et conservation lors de la désinstallation : [Développer des portails › Extensions configuration](../../portal/extensions/configuration.md)
 - Chargement en cinq couches, moteur de réconciliation, stockage chiffré et synchronisation multi-instances : [Chargement de la configuration](../../framework/configuration-loading.md)
 - Sections intégrées, variables d'environnement et codes d'erreur : [Référence de configuration](../../reference/configuration.md)
 - Ensemble des options CLI : [Référence CLI](../../reference/cli.md)

@@ -83,4 +83,10 @@ Lorsque vous êtes prêt à passer à la pratique, suivez [Anatomie de votre pre
 | `pnpm fix` | Corrige automatiquement les erreurs de lint et formate le code |
 | `pnpm test` / `pnpm test:e2e` | Exécute les tests unitaires et d'intégration Vitest, ou les tests de bout en bout Playwright |
 | `pnpm build` / `pnpm start` | Construit le dossier `dist/` de production relocalisable et démarre le service (voir [Build](../build.md) et [Déploiement](../deployment.md)) |
-| `pnpm nocobase <command>` | Exécute les commandes CLI de l'application telles que les migrations de base de données, la gestion de la configuration, la gestion des plugins et la vérification des locales (exécutez `pnpm nocobase --help` pour lister toutes les commandes ; voir [CLI applicative](../cli/app-cli.md)) |
+| `pnpm nocobase <command>` | Exécute les commandes CLI de l'application telles que les migrations de base de données, la gestion de la configuration, la gestion des plugins et la vérification des locales (exécutez `pnpm nocobase --help` pour lister toutes les commandes ; voir [Référence CLI](../../reference/cli.md)) |
+
+## Étapes suivantes
+
+- Parcourir une fonctionnalité complète à travers migrations, routes, permissions et pages React : [Anatomie de votre première fonctionnalité](first-feature.md)
+- Commencer la modélisation des données et les services serveur : [Collections et champs](../database/collections.md), [Services et conteneur](../server/services-and-container.md)
+- Consulter les conventions de répertoires, fichiers générés et règles Git : [Conventions de projet](../../reference/project-conventions.md)

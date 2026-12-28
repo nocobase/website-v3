@@ -381,7 +381,7 @@ Wenn serverseitiger Code Metadaten programmatisch lesen oder pflegen muss (ohne 
 
 ## Nächste Schritte
 
-- [Datenbankmigrationen](migrations.md): Erstellung, Änderungen von Collections und Daten-Backfills in nachverfolgten Migrationsaufgaben organisieren
-- [Lesen und Schreiben mit Repository](repositories.md): Fachliches CRUD und Berechtigungsfilterung mit definierten Collections, Enums, Zeitfeldern und Relationen ausführen
-- [Datenbankverbindungen und Dialekte](connections-and-dialects.md): Datenbanktreiber, Verbindungsparameter und Versionsanforderungen konfigurieren
-- [Externe Datenbanken anbinden](external-databases.md): Zusätzliche verwaltete Datenbanken einrichten oder Namenszuordnungen und Metadaten für bestehende externe Datenbanken verfassen
+- Collection-Änderungen und Daten-Backfills als nachvollziehbare Migrationen umsetzen: [Datenbankmigrationen](migrations.md)
+- Geschäftsdaten mit Relationen und Berechtigungsrichtlinien lesen und schreiben: [Lesen und Schreiben mit Repository](repositories.md)
+- Datenbanktreiber, Verbindungsparameter und Dialektkompatibilität konfigurieren: [Datenbankverbindungen und Dialekte](connections-and-dialects.md)
+- Zusätzliche verwaltete Datenbanken oder bestehende externe Datenbanken anbinden: [Externe Datenbanken anbinden](external-databases.md)

@@ -192,9 +192,7 @@ concurrency:
 
 ## 関連ドキュメント
 
-- [トランザクション](../database/transactions.md)：データベーストランザクション境界、一意制約、楽観ロック
-- [メッセージブローカー](message-broker.md)：並行制御ロックで実行権を調停するマルチインスタンス対応アウトボックスリレー
-- [キャッシュ](cache.md)：プロセス内の同時ロード統合と Enterprise 版共有 Redis キャッシュ
-- [設定](configuration.md)：設定ファイル、機密情報のマスク処理、環境変数マッピング
-- [サービストークン一覧](../../reference/service-tokens.md)：コアおよびプラグインのサービストークンインポートパス一覧
-- [クラスター構成概要](../../../manual/operations/cluster/overview.md)：Enterprise 版マルチインスタンスクラスターの準備チェックと共有インフラ
+- データベーストランザクション境界、一意制約、楽観ロック：[トランザクション](../database/transactions.md)
+- 共有ロックで制御するマルチインスタンスのアウトボックス中継：[メッセージブローカー](message-broker.md)
+- プロセス内の同時取得統合と Enterprise 共有 Redis キャッシュ：[キャッシュ](cache.md)
+- Enterprise マルチインスタンスのクラスター準備確認と共有インフラ：[マニュアル › クラスター構成概要](../../../manual/operations/cluster/overview.md)

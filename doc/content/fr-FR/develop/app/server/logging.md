@@ -198,10 +198,7 @@ Gardez trois contraintes à l'esprit lorsque vous utilisez un `transport` person
 
 ## Documentation associée
 
-- [Journaux d'audit](audit-logs.md) : traces de conformité des écritures métier, masquage et troncature, et audit en base de données Enterprise
-- [Configuration](configuration.md) : ordre de priorité des fichiers de configuration, correspondance des variables d'environnement et rechargement à chaud
-- [Référence de configuration](../../reference/configuration.md) : section `logging` et index complet des sections de configuration
-- [Routes](routes.md) : `getRequestId`, `ApiError` et modèles d'endpoints métier personnalisés
-- [Services et conteneur](services-and-container.md) : injection de `Logger` dans les services et cycle de vie `ServiceProvider`
-- [Service tokens](../../reference/service-tokens.md) : `loggingToken` et chemins d'importation des ServiceTokens du cœur
-- [Tests](../testing.md) : environnements de test isolés et modèles de tests unitaires serveur
+- Piste d’audit métier, masquage et stockage d’audit en base Enterprise : [Journaux d'audit](audit-logs.md)
+- Priorité de configuration, variable `APP_LOG_LEVEL` et rechargement à chaud : [Configuration](configuration.md), [Référence de configuration](../../reference/configuration.md)
+- Corrélation des requêtes (`getRequestId`), `ApiError` et routes HTTP personnalisées : [Routes](routes.md)
+- Injecter `Logger` dans les services métier au fil des phases `ServiceProvider` : [Services et conteneur](services-and-container.md)

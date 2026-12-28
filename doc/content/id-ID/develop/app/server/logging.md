@@ -198,10 +198,7 @@ Perhatikan tiga batasan saat menggunakan `transport` kustom:
 
 ## Dokumentasi terkait
 
-- [Log audit](audit-logs.md): jejak kepatuhan operasi tulis bisnis, penyensoran dan pemotongan, serta audit basis data Enterprise
-- [Konfigurasi](configuration.md): prioritas berkas konfigurasi, pemetaan variabel lingkungan, dan live reload
-- [Referensi konfigurasi](../../reference/configuration.md): indeks bagian konfigurasi `logging` dan konfigurasi lengkap
-- [Rute](routes.md): `getRequestId`, `ApiError`, dan pola endpoint bisnis kustom
-- [Layanan dan container](services-and-container.md): menyuntikkan `Logger` ke layanan dan siklus hidup `ServiceProvider`
-- [Service token](../../reference/service-tokens.md): jalur impor `loggingToken` dan service token inti
-- [Pengujian](../testing.md): lingkungan pengujian terisolasi dan pola pengujian unit server
+- Jejak audit operasi bisnis, penyamaran data, dan penyimpanan audit basis data Enterprise: [Log audit](audit-logs.md)
+- Prioritas konfigurasi, pemetaan `APP_LOG_LEVEL`, dan muat ulang langsung: [Konfigurasi](configuration.md), [Referensi konfigurasi](../../reference/configuration.md)
+- Korelasi permintaan (`getRequestId`), `ApiError`, dan rute HTTP kustom: [Rute](routes.md)
+- Suntikkan `Logger` ke layanan bisnis sepanjang fase `ServiceProvider`: [Layanan dan container](services-and-container.md)

@@ -120,3 +120,10 @@ pnpm build
 ```
 
 发布后续版本时递增 `version` 并发布新版本，绝不覆盖已发布版本；消费方通过 `pnpm nocobase plugin update` 升级后重新构建并部署应用（见[CLI 参考](../../reference/cli.md)）。
+
+## 相关文档
+
+- 发布前运行插件分层测试与交付核对清单：[测试](testing.md)
+- 包元信息、`publishConfig.exports` 与发布文件白名单规范：[插件结构](../start/plugin-structure.md)
+- 随插件包分发面向消费应用的 AI Skills：[插件 Skills](plugin-skills.md)
+- 消费应用侧的插件注册、更新与检查命令参考：[CLI 命令参考](../../reference/cli.md)

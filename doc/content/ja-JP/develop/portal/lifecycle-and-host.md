@@ -197,3 +197,10 @@ pnpm nocobase plugin eject multi-portal myPortals portalsListMyPortals
 ```bash
 pnpm nocobase plugin eject --check
 ```
+
+## 関連ドキュメント
+
+- ポータルアクセス制御、レコードポリシー、停止時のアクセス拒否仕様：[権限と境界](permissions-and-isolation.md)
+- ライフサイクル連動の DB マイグレーション、失敗復旧、アンインストール時保持：[データベース拡張](extensions/database.md)
+- 汎用 `nocobase plugin eject` 規約とアップグレード互換性検証：[ソースコードカスタマイズ](../plugins/delivery/source-customization.md)
+- ポータルのインストール、停止、アンインストール、再導入の検証チェックリスト：[テスト](delivery/testing.md)

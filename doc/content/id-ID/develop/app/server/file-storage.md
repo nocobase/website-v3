@@ -383,11 +383,7 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 
 ## Dokumentasi terkait
 
-- [Penyimpanan file](../../../manual/foundation/file-storage.md): inspeksi disk oleh administrator, statistik penggunaan, pemisahan izin, dan pemeriksaan konektivitas
-- [Rute](routes.md): API bisnis kustom, pemasangan rute repository, dan penimpaan rute plugin secara aman
-- [Autentikasi](authentication.md) dan [Otorisasi](authorization.md): memasang guard masuk dan kebijakan data tingkat rekaman pada rute unggah dan unduh privat
-- [Konfigurasi](configuration.md): lapisan konfigurasi, `config.yml` dan pemetaan variabel lingkungan, penyensoran secret, serta penyimpanan konfigurasi runtime
-- [Migrasi basis data](../database/migrations.md): menulis migrasi tabel file bisnis beserta indeksnya
-- [Transaksi](../database/transactions.md): batasan transaksi basis data, callback `afterRollback`, dan semantik savepoint bersarang
-- [Deployment](../deployment.md): persyaratan penyimpanan file bersama multi-instans dan batas ukuran body reverse proxy
-- [Service token](../../reference/service-tokens.md): pencarian cepat jalur impor service token inti dan plugin
+- Panduan admin untuk pengelolaan disk, pelacakan penggunaan, dan pemeriksaan konektivitas: [Panduan › Penyimpanan file](../../../manual/foundation/file-storage.md)
+- Amankan rute unggah dan unduh privat dengan penjaga autentikasi serta otorisasi: [Rute](routes.md), [Otorisasi](authorization.md)
+- Tulis migrasi tabel berkas bisnis dan pembersihan saat rollback transaksi: [Migrasi basis data](../database/migrations.md), [Transaksi](../database/transactions.md)
+- Konfigurasi `drive.disks.*`, penyamaran rahasia, dan persyaratan penyimpanan bersama multi-instans: [Konfigurasi](configuration.md), [Deployment](../deployment.md)

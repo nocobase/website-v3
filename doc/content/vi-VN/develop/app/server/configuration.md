@@ -397,9 +397,9 @@ Khi chạy `pnpm build`, hệ thống tự động sinh `dist/config-manifest.js
 ## Tài liệu liên quan
 
 - Đọc hai kênh trên trình duyệt và cấu hình client mức mã nguồn: [Client › Cấu hình](../client/configuration.md)
-- Hướng dẫn vận hành `config.yml` và xoay vòng khóa chính: [Hướng dẫn sử dụng › Cấu hình ứng dụng](../../../manual/operations/configuration.md)
+- Hướng dẫn vận hành `config.yml` và xoay vòng khóa chính: [Sổ tay › Cấu hình ứng dụng](../../../manual/operations/configuration.md)
 - Cấu hình plugin hai phía không cần mẫu, biến thể động và migration khi nâng cấp: [Phát triển plugin › Mở rộng cấu hình](../../plugins/extensions/configuration.md)
 - Ranh giới cấu hình Portal và lưu giữ khi gỡ cài đặt: [Phát triển portal › Mở rộng cấu hình](../../portal/extensions/configuration.md)
-- Nạp cấu hình năm lớp, bộ đối soát, lưu trữ mã hóa và đồng bộ đa instance: [Nạp cấu hình](../../framework/configuration-loading.md)
+- Nạp cấu hình năm lớp, bộ đối soát, lưu trữ mã hóa và đồng bộ đa instance: [Tải cấu hình](../../framework/configuration-loading.md)
 - Các mục tích hợp sẵn, biến môi trường và mã lỗi: [Tham chiếu cấu hình](../../reference/configuration.md)
 - Đầy đủ tùy chọn dòng lệnh: [Tham chiếu CLI](../../reference/cli.md)

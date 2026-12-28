@@ -385,3 +385,10 @@ NOCOBASE_TEST_DB_DIALECT=postgres pnpm test tests/database/migrations.test.ts
 ```
 
 Để biết thêm các test fixture và chế độ cô lập, xem [Kiểm thử](../testing.md).
+
+## Tài liệu liên quan
+
+- Định nghĩa collection logic, kiểu trường, chỉ mục và quan hệ: [Collection và trường dữ liệu](collections.md)
+- Khởi tạo dữ liệu nền bắt buộc và dữ liệu mẫu tùy chọn theo kiểu bất biến: [Seed và dữ liệu mẫu](seeds.md)
+- Ranh giới giao dịch, ràng buộc duy nhất và khóa đồng thời: [Giao dịch](transactions.md)
+- Môi trường kiểm thử cơ sở dữ liệu cô lập và kiểm thử đa dialect: [Kiểm thử](../testing.md)

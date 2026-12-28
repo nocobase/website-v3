@@ -274,5 +274,5 @@ await this.withApp(async ({ app }) => {
 - Low-level container state machine, token identity, and test doubles: [Dependency injection container](../../framework/dependency-injection.md)
 - `ServiceProvider` phase barriers and three-runtime startup/shutdown order: [Startup lifecycle](../../framework/startup-lifecycle.md)
 - Complete index of framework and official plugin tokens: [Service tokens](../../reference/service-tokens.md)
-- Client-side service registration and state subscriptions: [Client services and container](../client/services-and-container.md)
+- Client-side service registration and state subscriptions: [Client › Services and container](../client/services-and-container.md)
 - HTTP route definitions, validation, and authorization guards: [Routes](routes.md), [Authorization](authorization.md)

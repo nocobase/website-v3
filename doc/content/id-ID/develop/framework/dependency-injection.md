@@ -78,6 +78,6 @@ Karena `ServiceContainer` menolak pengikatan token yang sama dua kali, test doub
 
 - Urutan startup tiga runtime, penghalang fase global, dan rollback kegagalan: [Siklus hidup startup](startup-lifecycle.md)
 - Perakitan plugin tiga runtime dan urutan React Provider: [Perakitan plugin](plugin-assembly.md)
-- Token layanan bawaan framework: [Token layanan](../reference/service-tokens.md)
-- Panduan praktis aplikasi: [Layanan server dan container](../app/server/services-and-container.md), [Layanan klien dan container](../app/client/services-and-container.md)
-- Panduan ekstensi plugin: [Ekstensi server](../plugins/extensions/server.md), [Ekstensi klien](../plugins/extensions/client.md)
+- Token layanan bawaan framework: [Service token](../reference/service-tokens.md)
+- Panduan praktis aplikasi: [Server › Layanan dan container](../app/server/services-and-container.md), [Klien › Layanan dan kontainer](../app/client/services-and-container.md)
+- Panduan ekstensi plugin: [Pengembangan plugin › Ekstensi Server](../plugins/extensions/server.md), [Pengembangan plugin › Ekstensi Client](../plugins/extensions/client.md)

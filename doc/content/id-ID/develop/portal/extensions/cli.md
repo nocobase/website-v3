@@ -171,7 +171,7 @@ Untuk menghapus pendaftaran CLI dari aplikasi induk, berikan nama paket lengkap 
 
 ## Dokumentasi terkait
 
-- Kapabilitas CLI plugin lengkap (`devCommands`, `rootCommand`, `extendsTopic`, `buildHooks`, `devHooks`): [Ekstensi CLI](../../plugins/extensions/cli.md)
-- Pengujian perintah CLI portal (`bindAppCommand` dan `runAppCommand`) serta verifikasi: [Pengujian dan verifikasi](../delivery/testing.md)
+- Kapabilitas CLI plugin lengkap (`devCommands`, `rootCommand`, `extendsTopic`, `buildHooks`, `devHooks`): [Pengembangan plugin › Ekstensi CLI](../../plugins/extensions/cli.md)
+- Pengujian perintah CLI portal (`bindAppCommand` dan `runAppCommand`) serta verifikasi: [Pengujian](../delivery/testing.md)
 - Referensi perintah CLI bawaan dan envelope JSON: [Referensi CLI](../../reference/cli.md)
 - Struktur paket portal, pasangan ekspor, dan batas dependensi: [Struktur portal](../start/portal-structure.md)

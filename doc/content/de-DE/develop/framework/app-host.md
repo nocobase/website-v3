@@ -140,5 +140,5 @@ Ihre zentralen Architekturgarantien umfassen vier Bereiche:
 - Fünfstufige Konfigurationszusammenführung, `config.preview()` und Live-Reload: [Konfiguration laden](configuration-loading.md)
 - Produktionsvertrag für Einzelknoten, Umgebungsvariablen und Cluster-Deployment: [Deployment](../app/deployment.md)
 - Kernpakete und Übersicht kommerzieller Plugins: [Kernpakete und Plugins](../reference/packages-and-plugins.md)
-- Leitfaden zur Enterprise-Multi-App-Plattform: [Multi-App](../../manual/platform/multi-app.md)
-- Mandanten-Isolation und Betrieb von Remote-Knoten in Enterprise: [Multi-Tenant-Überblick](../../manual/platform/multi-tenant/overview.md)
+- Leitfaden zur Enterprise-Multi-App-Plattform: [Handbuch › Multi-App](../../manual/platform/multi-app.md)
+- Mandanten-Isolation und Betrieb von Remote-Knoten in Enterprise: [Handbuch › Multi-Tenant](../../manual/platform/multi-tenant/overview.md)

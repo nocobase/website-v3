@@ -242,5 +242,5 @@ describe('ejectable units', () => {
 
 ## 相关文档
 
-- 应用侧弹出路由与覆盖规则：[路由](../../app/server/routes.md)、[页面、路由与菜单](../../app/client/pages-and-menus.md)、[CLI 参考](../../reference/cli.md)
+- 应用侧弹出路由与覆盖规则：[路由](../../app/server/routes.md)、[页面与菜单](../../app/client/pages-and-menus.md)、[CLI 命令参考](../../reference/cli.md)
 - 插件测试与打包发布：[测试](testing.md)、[构建与发布](build-and-publish.md)

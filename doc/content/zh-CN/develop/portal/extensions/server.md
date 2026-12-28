@@ -321,3 +321,10 @@ export class PortalProvider extends ServiceProvider<AppPluginApplication> {
 - 不会替代 `package.json` 中的 npm 包依赖声明。
 
 关于使用 `createAppTest()` 为门户接口编写匿名、未安装、缺少总开关、缺少业务动作与正常访问测试，以及验证 `findUndeclaredApiRoutes(app)`，见[测试](../delivery/testing.md)。
+
+## 相关文档
+
+- 编写门户前端页面、导航菜单与 `usePortalApi()` 调用：[客户端扩展](client.md)
+- 门户数据库迁移、生命周期执行语义与共享表单一归属原则：[数据库扩展](database.md)
+- 门户总开关、记录权限边界与宿主生命周期状态机：[权限与边界](../permissions-and-isolation.md)、[生命周期与宿主](../lifecycle-and-host.md)
+- 编写门户权限矩阵测试与未声明路由校验：[测试](../delivery/testing.md)

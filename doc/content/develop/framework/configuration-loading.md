@@ -139,9 +139,9 @@ Then set `config.store.type` and `config.notifier.adapter` to `'nacos'` in `conf
 
 ## Related documentation
 
-- Declaring and reading configuration in apps: [Server configuration](../app/server/configuration.md), [Client configuration](../app/client/configuration.md)
-- Zero-template plugin config, dynamic variants, and migrations: [Configuration extensions](../plugins/extensions/configuration.md)
-- Production `config.yml` setup and master key rotation: [Configuration](../../manual/operations/configuration.md)
+- Declaring and reading configuration in apps: [Server › Configuration](../app/server/configuration.md), [Client › Configuration](../app/client/configuration.md)
+- Zero-template plugin config, dynamic variants, and migrations: [Developing plugins › Configuration extensions](../plugins/extensions/configuration.md)
+- Production `config.yml` setup and master key rotation: [Manual › Configuration](../../manual/operations/configuration.md)
 - All 29 default template sections, capacity limits, and error codes: [Configuration reference](../reference/configuration.md)
 - Server two-stage startup and phase barriers: [Startup lifecycle](startup-lifecycle.md)
 - Three-runtime plugin configuration and contribution assembly: [Plugin assembly](plugin-assembly.md)

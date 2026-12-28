@@ -321,3 +321,10 @@ Gardez à l'esprit ce que `dependencies` ne fait **pas** :
 - Il ne remplace pas les déclarations npm `dependencies` ou `peerDependencies` dans `package.json`.
 
 Pour les tests d'intégration serveur couvrant les appelants anonymes, les portails non installés, l'absence d'interrupteur principal, l'absence d'action métier, les appels autorisés et `findUndeclaredApiRoutes(app)`, consultez [Tests](../delivery/testing.md).
+
+## Documentation associée
+
+- Développer les pages, la navigation et les appels `usePortalApi()` du portail : [Extensions client](client.md)
+- Migrations du portail, exécution en cycle de vie et propriété unique des tables : [Extensions base de données](database.md)
+- Permissions de portail, politiques d’enregistrement et cycle de vie hôte : [Permissions et limites](../permissions-and-isolation.md), [Cycle de vie et hôte](../lifecycle-and-host.md)
+- Tester les niveaux d’autorisation du portail et les routes non déclarées : [Tests](../delivery/testing.md)

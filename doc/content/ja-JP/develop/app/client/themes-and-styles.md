@@ -138,3 +138,10 @@ client:
 1. `pnpm test` で `tests/client/theme-tokens.test.ts` が通ること。
 2. `pnpm lint` で業務画面に直書きカラーや任意寸法がないこと。
 3. ブラウザーでライト／ダークおよび `compact`／`default`（と独自プリセット）を切り替え、テーブルホバー・スイッチ・ダイアログ・ステータスバッジ・ログイン画面の視認性を確認すること。
+
+## 関連ドキュメント
+
+- shadcn コンポーネント規約、保護対象コンポーネント、UI Library 連携：[フロントエンドコンポーネント](components.md)
+- サーバーから配信される `client.app.*` ブランドと既定テーマ設定の取得：[設定](configuration.md)
+- サイドバー形式、ページレイアウト、ナビゲーション構造の設定：[ページとメニュー](pages-and-menus.md)
+- 管理画面でのロゴ、透かし、既定テーマ、サイドバースタイルの変更：[マニュアル › 外観](../../../manual/foundation/appearance.md)

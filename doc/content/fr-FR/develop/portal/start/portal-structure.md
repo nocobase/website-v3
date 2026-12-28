@@ -240,9 +240,7 @@ Le générateur configure des champs `imports` et `publishConfig.imports` appari
 
 ## Étapes suivantes
 
-- Consulter les conventions d'API de portail, les services serveur et les dépendances inter-portails : [Extensions serveur](../extensions/server.md)
-- Personnaliser les pages, les menus de navigation, `PortalLayout` et `usePortalApi()` : [Extensions client](../extensions/client.md)
-- Ajouter des collections de portail, des migrations sur connexions nommées et des seeds d'installation : [Extensions base de données](../extensions/database.md)
-- Réutiliser les commandes CLI, les sections de configuration applicative et la portée i18n des portails : [Extensions CLI](../extensions/cli.md), [Extensions configuration](../extensions/configuration.md), [Extensions d'internationalisation](../extensions/i18n.md)
-- Approfondir les surfaces d'autorisation, les politiques d'enregistrements et le contrôle du cycle de vie hôte : [Permissions](../permissions-and-isolation.md), [Cycle de vie et hôte](../lifecycle-and-host.md)
-- Écrire des tests de portail et vérifier les builds applicatifs : [Tests](../delivery/testing.md), [Compilation et publication](../delivery/build-and-publish.md)
+- Implémenter les API, services métier, mises en page et menus du portail : [Extensions serveur](../extensions/server.md), [Extensions client](../extensions/client.md)
+- Ajouter migrations de base, configuration, internationalisation et commandes CLI : [Extensions base de données](../extensions/database.md), [Extensions configuration](../extensions/configuration.md), [Extensions d'internationalisation](../extensions/i18n.md), [Extensions CLI](../extensions/cli.md)
+- Comprendre les frontières d’autorisation, l’isolation et le cycle de vie hôte : [Permissions et limites](../permissions-and-isolation.md), [Cycle de vie et hôte](../lifecycle-and-host.md)
+- Tester le cycle de vie du portail et empaqueter pour la livraison : [Tests](../delivery/testing.md), [Compilation et publication](../delivery/build-and-publish.md)

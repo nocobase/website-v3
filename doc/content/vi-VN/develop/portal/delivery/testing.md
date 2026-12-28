@@ -331,3 +331,9 @@ Kiểm chứng hành vi trên trình duyệt thực cho các thay đổi giao di
 - **Phạm vi quét lớp Tailwind**: nếu trang hoặc thành phần mới bị thiếu kiểu dáng Tailwind, xác nhận cấu hình quét mã nguồn Tailwind của ứng dụng chủ đã bao gồm `packages/app-portal-*`.
 
 Khi mọi kiểm thử và bước kiểm tra runtime đều đạt, hãy tiếp tục sang [Build và xuất bản](build-and-publish.md).
+
+## Tài liệu liên quan
+
+- Build, kiểm tra gói lưu trữ, phát hành portal dùng chung và đồng bộ Skills portal: [Build và xuất bản](build-and-publish.md)
+- Ranh giới phân quyền và các chuyển trạng thái vòng đời portal cần kiểm thử: [Phân quyền và ranh giới](../permissions-and-isolation.md), [Vòng đời và tích hợp ứng dụng chủ](../lifecycle-and-host.md)
+- Các tầng kiểm thử plugin chung và thực hành trước khi bàn giao: [Phát triển plugin › Kiểm thử](../../plugins/delivery/testing.md)

@@ -221,7 +221,7 @@ queue:
 
 ## Dokumentasi terkait
 
-- [Tugas latar belakang](jobs.md): Tugas latar belakang sekali jalan biasa, executor jadwal berkala, dan worker thread
-- [Message broker](message-broker.md): Event asinkron lintas modul yang didukung Outbox transaksional dan Inbox idempoten
-- [Token layanan](../../reference/service-tokens.md): Referensi cepat jalur impor token layanan inti dan plugin
-- [Pengujian](../testing.md): Lingkungan pengujian terisolasi, pengujian antrean satu node, dan pengujian integrasi Redis multi-instans
+- Tugas latar belakang sekali jalan, eksekutor jadwal, dan worker thread: [Tugas latar belakang](jobs.md)
+- Outbox transaksional dan inbox idempoten untuk peristiwa domain persisten: [Message broker](message-broker.md)
+- Konfigurasi Redis bersama dan pemeriksaan kesiapan klaster: [Panduan › Ringkasan deployment klaster](../../../manual/operations/cluster/overview.md)
+- Pengujian antrean terisolasi dan pengujian integrasi multi-instans Redis: [Pengujian](../testing.md)

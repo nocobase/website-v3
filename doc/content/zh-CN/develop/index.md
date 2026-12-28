@@ -51,4 +51,4 @@ NocoBase 3 应用是标准、独立运行的 TypeScript、React 与 Node.js 工�
 - **刚建好项目，先看清全栈骨架**：按顺序阅读 [项目结构](app/start/project-structure.md) 与 [解剖第一个业务功能](app/start/first-feature.md)。
 - **只改官方插件里的个别页面或接口**：使用 `pnpm nocobase plugin eject` 覆盖前端页面或服务端接口，详见 [页面与菜单](app/client/pages-and-menus.md) 与 [路由](app/server/routes.md)。
 - **封装跨应用插件或企业版门户**：从 [编写第一个插件](plugins/start/first-plugin.md) 或 [编写第一个门户](portal/start/first-portal.md) 开始。
-- **速查接口契约与命令**：直接检索 [服务 Token 索引](reference/service-tokens.md)、[HTTP API 规范](reference/http-api.md)、[配置参考](reference/configuration.md) 与 [CLI 参考](reference/cli.md)。
+- **速查接口契约与命令**：直接检索 [服务 Token 索引](reference/service-tokens.md)、[HTTP API 规范](reference/http-api.md)、[配置项参考](reference/configuration.md) 与 [CLI 命令参考](reference/cli.md)。

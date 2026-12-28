@@ -251,4 +251,4 @@ database:
 - 多数据库连接与读取已有外部库：[多数据库与外部数据库](external-databases.md)
 - 建模、迁移与初始数据：[数据表与字段](collections.md)、[数据库迁移](migrations.md)、[初始数据与示例数据](seeds.md)
 - 完整配置优先级、环境变量与密钥轮换：[使用手册 › 应用配置](../../../manual/operations/configuration.md)、[配置项参考](../../reference/configuration.md)
-- 跨平台构建与上线部署：[构建](../build.md)、[使用手册 › 生产部署](../../../manual/operations/deployment/overview.md)
+- 跨平台构建与上线部署：[构建](../build.md)、[使用手册 › 生产部署概览](../../../manual/operations/deployment/overview.md)

@@ -247,11 +247,8 @@ it('uses an isolated in-memory cache', async () => {
 
 ## 相关文档
 
-- [并发锁](concurrency.md)：跨实例临界区互斥与同步执行器
-- [配置](configuration.md)：`server/config/` 声明、环境变量显式映射与密钥脱敏
-- [认证](authentication.md)：多实例认证状态共享与 `caching.describe()` 协同
-- [数据变更事件](../database/events.md)：在数据库事务提交后精准失效缓存
-- [部署](../deployment.md)：生产单机与企业版多实例无状态集群架构
-- [集群部署概览](../../../manual/operations/cluster/overview.md)：企业版多实例集群就绪检查与共享基础设施
-- [服务 Token 索引](../../reference/service-tokens.md)：核心与插件 `ServiceToken` 导入路径速查
-- [测试](../testing.md)：应用测试分层、Vitest 隔离环境与集成验证
+- 跨实例临界区互斥与并发锁执行器：[并发锁](concurrency.md)
+- 在 `server/config/` 中声明缓存配置、映射环境变量与密钥脱敏：[配置](configuration.md)
+- 在数据库事务提交后精准失效共享缓存：[数据变更事件](../database/events.md)
+- 多实例认证会话缓存与 `caching.describe()` 协同：[认证](authentication.md)
+- 企业版多实例集群就绪检查与共享 Redis 部署：[使用手册 › 集群部署概览](../../../manual/operations/cluster/overview.md)

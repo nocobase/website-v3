@@ -369,8 +369,7 @@ Konsumsi bersaing multi-instans dan pemulihan failover harus diverifikasi terhad
 
 ## Dokumentasi terkait
 
-- [Penjadwal](scheduler.md): UI admin jadwal, lease tumpang tindih terdistribusi, riwayat eksekusi, dan konfigurasi online
-- [Antrean](queues.md): Antrean tugas yang mendukung penundaan, prioritas, deduplikasi, dan pembatasan laju global
-- [Message broker](message-broker.md): Event asinkron lintas modul yang didukung Outbox transaksional dan Inbox idempoten
-- [Token layanan](../../reference/service-tokens.md): Referensi cepat jalur impor token layanan inti dan plugin
-- [Pengujian](../testing.md): Lingkungan pengujian terisolasi dan penataan pengujian integrasi
+- Penjadwal terkelola dengan antarmuka admin, lease terdistribusi, dan riwayat eksekusi: [Penjadwal](scheduler.md)
+- Antrean dengan penundaan, prioritas, deduplikasi, dan pembatasan laju global: [Antrean](queues.md)
+- Outbox transaksional dan inbox idempoten untuk peristiwa domain lintas modul: [Message broker](message-broker.md)
+- Pemeriksaan kesiapan klaster dan konfigurasi Redis bersama untuk Enterprise: [Panduan › Ringkasan deployment klaster](../../../manual/operations/cluster/overview.md)

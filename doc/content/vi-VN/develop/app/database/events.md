@@ -313,3 +313,10 @@ Sự kiện thay đổi của Repository chỉ được phân phối **bên tron
 | `afterCommit` vô hiệu hóa [Cache](../server/cache.md) dùng chung (như Redis) | Hợp lệ | Bộ nhớ đệm được chia sẻ giữa các nút, và kết hợp với `keys: false` giúp tránh chi phí khóa dòng |
 | `afterCommit` đẩy tin nhắn [Realtime](../server/realtime.md) | Phụ thuộc triển khai | Đến được mọi client đang kết nối khi dịch vụ realtime được cấu hình phân phối liên nút |
 | `afterCommit` xóa bộ nhớ đệm cục bộ trong tiến trình | Không hợp lệ | Chỉ có hiệu lực trên nút xử lý lệnh ghi trong khi các nút khác vẫn giữ dữ liệu cũ; hãy chuyển sang bộ nhớ đệm dùng chung |
+
+## Tài liệu liên quan
+
+- Ranh giới giao dịch cơ sở dữ liệu và callback `afterCommit` / `afterRollback`: [Giao dịch](transactions.md)
+- Các phương thức ghi của Repository kích hoạt sự kiện thay đổi: [Đọc và ghi dữ liệu với Repository](repositories.md)
+- Chuyển giao xử lý sau commit đáng tin cậy sang tác vụ nền hoặc message broker: [Tác vụ nền](../server/jobs.md), [Message broker](../server/message-broker.md)
+- Vô hiệu hóa bộ nhớ đệm dùng chung và đẩy cập nhật thời gian thực sau commit: [Cache](../server/cache.md), [Thời gian thực](../server/realtime.md)

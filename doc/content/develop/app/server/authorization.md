@@ -437,9 +437,8 @@ pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts tests/
 
 ## Related documentation
 
-- [Authentication](authentication.md): Four-tier route authentication guards, declarative authenticators, API keys, and user management
-- [Routes](routes.md): Custom APIs, Repository route mounting, and idempotent writes
-- [Authentication and authorization](../client/auth.md): Frontend session hooks, `pageAccess` / `actionAccess` route guards, and `useCan()`
-- [Roles and permissions](../../../manual/foundation/roles-and-permissions.md): Administrator guide for managing roles and data rules in the UI
-- [Service tokens](../../reference/service-tokens.md): Quick reference of import paths for core and plugin service tokens
-- [Testing](../testing.md): Organizing isolated test environments and application security tests
+- Four-tier route authentication guards, authenticators, API keys, and user management: [Authentication](authentication.md)
+- Bind authorization policies to Repository reads and writes: [Reading and writing with Repository](../database/repositories.md)
+- Custom API routes, Repository route mounting, and permission guard wiring: [Routes](routes.md)
+- Client route guards (`pageAccess` / `actionAccess`) and `useCan()`: [Authentication and authorization](../client/auth.md)
+- Admin UI guide for roles, grants, and data rules: [Manual › Roles and permissions](../../../manual/foundation/roles-and-permissions.md)

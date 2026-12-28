@@ -184,4 +184,4 @@ pnpm build && node dist/cli/index.js notice preview --text "Hello" --json
 
 - App-owned `app` commands: [Writing app commands](../../app/cli/app-commands.md)
 - Built-in CLI and JSON envelope reference: [CLI reference](../../reference/cli.md)
-- Structure and tests: [Plugin structure](../start/plugin-structure.md), [Plugin testing](../delivery/testing.md)
+- Structure and tests: [Plugin structure](../start/plugin-structure.md), [Testing](../delivery/testing.md)

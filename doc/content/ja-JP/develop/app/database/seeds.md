@@ -339,3 +339,10 @@ describe('order seeds', () => {
 業務サービスに依存する `sampleDataToken` タスクをエンドツーエンドでテストしたい場合は、`@nocobase/app-testing/server` の `createAppTest({ createServer, config: { app: { sampleData: true } } })` で隔離テストアプリを起動し、業務 Service と `seeder.history()` を通じて業務データと `sample-data:<name>` 履歴レコードの両方が書き込まれていることをアサーションします。
 
 `NOCOBASE_TEST_DB_DIALECT=postgres pnpm test ...` でデータベース種別を切り替えて同じテストスイートを実行できます。その他のテストユーティリティの使い方は [テスト](../testing.md) を参照してください。
+
+## 関連ドキュメント
+
+- スキーマ変更、チェックサム検証、マイグレーションロックの管理：[データベースマイグレーション](migrations.md)
+- シードスクリプトが扱う論理テーブル、フィールド、リレーション：[コレクションとフィールド](collections.md)
+- Repository API を使ったべき等な読み書き：[Repository によるデータ読み書き](repositories.md)
+- 隔離テスト環境とアプリケーションテスト構成：[テスト](../testing.md)

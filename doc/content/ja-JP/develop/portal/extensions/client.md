@@ -380,3 +380,10 @@ const downloadUrl = resolveAppUrl(
   `api${entry}/materials/${encodeURIComponent(materialId)}/attachments/${encodeURIComponent(fileId)}/file`,
 );
 ```
+
+## 関連ドキュメント
+
+- ポータル業務 API、ドメインサービス、ポータル間依存関係：[サーバー拡張](server.md)
+- ポータル 12 言語リソーススコープと翻訳整合性検証：[多言語拡張](i18n.md)
+- ポータルアクセス制御、ロール設定、データ分離境界：[権限と境界](../permissions-and-isolation.md)
+- ホストアプリ共通の shadcn コンポーネント規約と UI Library：[フロントエンドコンポーネント](../../app/client/components.md)

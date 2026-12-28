@@ -135,3 +135,10 @@ pnpm check                                   # Jalankan gerbang statis, pengujia
 ```
 
 Lihat [Kustomisasi kode sumber](../plugins/delivery/source-customization.md) untuk memelihara unit yang di-eject.
+
+## Dokumentasi terkait
+
+- Kontrak deployment runtime, variabel lingkungan, dan penskalaan multi-instans: [Deployment](deployment.md)
+- Jalankan pengujian unit, integrasi, kontrak, dan E2E sebelum membangun rilis: [Pengujian](testing.md)
+- Periksa dan selaraskan unit plugin yang di-eject saat upgrade templat: [Kustomisasi kode sumber](../plugins/delivery/source-customization.md)
+- Panduan operasional untuk upgrade versi dan perpindahan edisi: [Panduan › Upgrade versi](../../manual/operations/upgrade.md)

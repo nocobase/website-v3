@@ -313,3 +313,10 @@ Repository-Änderungsereignisse werden ausschließlich **innerhalb des aktuellen
 | `afterCommit` invalidiert gemeinsamen [Cache](../server/cache.md) (wie Redis) | Gültig | Der Cache wird über alle Knoten geteilt, und in Kombination mit `keys: false` entfallen Zeilensperren |
 | `afterCommit` versendet [Realtime](../server/realtime.md)-Nachrichten | Abhängig vom Deployment | Erreicht alle verbundenen Clients, sofern der Realtime-Dienst mit knotenübergreifender Verteilung konfiguriert ist |
 | `afterCommit` leert einen prozessinternen Speicher-Cache | Ungültig | Wirkt nur auf dem Knoten, der den Schreibvorgang bearbeitet hat, während andere Knoten veraltete Einträge behalten; wechseln Sie auf einen gemeinsamen Cache |
+
+## Weiterführende Dokumentation
+
+- Transaktionsgrenzen sowie `afterCommit`- und `afterRollback`-Callbacks: [Transaktionen](transactions.md)
+- Repository-Schreibmethoden, die Änderungsereignisse auslösen: [Lesen und Schreiben mit Repository](repositories.md)
+- Nachgelagerte Aufgaben zuverlässig an Hintergrundjobs oder Message Broker übergeben: [Hintergrundjobs](../server/jobs.md), [Message Broker](../server/message-broker.md)
+- Gemeinsamen Cache invalidieren und Echtzeit-Updates nach Commit pushen: [Cache](../server/cache.md), [Realtime](../server/realtime.md)

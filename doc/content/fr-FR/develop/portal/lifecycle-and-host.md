@@ -197,3 +197,10 @@ Respectez deux règles lors de l'édition des fichiers éjectés afin que les fu
 ```bash
 pnpm nocobase plugin eject --check
 ```
+
+## Documentation associée
+
+- Contrôles d’accès, politiques de données et blocage des portails désactivés : [Permissions et limites](permissions-and-isolation.md)
+- Migrations de base en cycle de vie, reprise d’erreur et rétention à la désinstallation : [Extensions base de données](extensions/database.md)
+- Contrat général `nocobase plugin eject` et contrôles de compatibilité : [Personnalisation du code source](../plugins/delivery/source-customization.md)
+- Liste de contrôle de bout en bout du cycle de vie d’un portail : [Tests](delivery/testing.md)

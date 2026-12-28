@@ -159,6 +159,7 @@ Build an individual plugin with `pnpm --filter <package> build`, or build the en
 
 ## Next steps
 
-- Extend each runtime capability in depth: [Database extensions](../extensions/database.md), [Server extensions](../extensions/server.md), [Client extensions](../extensions/client.md), [Configuration extensions](../extensions/configuration.md), [Internationalization extensions](../extensions/i18n.md), [CLI extensions](../extensions/cli.md)
-- Open source customization, Plugin Skills, testing, and publishing: [Source customization](../delivery/source-customization.md), [Plugin Skills](../delivery/plugin-skills.md), [Testing](../delivery/testing.md), [Building and publishing](../delivery/build-and-publish.md)
-- Look up all `@nocobase/create-plugin` CLI options: [CLI reference](../../reference/cli.md)
+- Implement server services, routes, client pages, and database migrations in a plugin: [Server extensions](../extensions/server.md), [Client extensions](../extensions/client.md), [Database extensions](../extensions/database.md)
+- Add zero-template configuration, 12-locale i18n, and CLI commands: [Configuration extensions](../extensions/configuration.md), [Internationalization extensions](../extensions/i18n.md), [CLI extensions](../extensions/cli.md)
+- Declare ejectable units, author plugin Skills, test, and publish packages: [Source customization](../delivery/source-customization.md), [Plugin Skills](../delivery/plugin-skills.md), [Testing](../delivery/testing.md), [Build and publish](../delivery/build-and-publish.md)
+- Full command options for plugin scaffolding and lifecycle management: [CLI reference](../../reference/cli.md)

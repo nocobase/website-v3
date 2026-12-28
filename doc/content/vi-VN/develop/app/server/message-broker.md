@@ -243,9 +243,7 @@ Bốn ranh giới trọng yếu khi triển khai RabbitMQ trên production:
 
 ## Tài liệu liên quan
 
-- [Khóa đồng thời](concurrency.md): Cấu hình khóa dùng chung cho outbox relay trên nhiều instance
-- [Hàng đợi](queues.md): Hàng đợi hỗ trợ giao chậm, độ ưu tiên, giới hạn tần suất và khử trùng lặp bằng `jobIdProducer`
-- [Tác vụ nền](jobs.md): Tác vụ nền chạy một lần thông thường và tác vụ định kỳ
-- [Realtime](realtime.md): Thông báo đẩy thời gian thực gọn nhẹ cho trình duyệt đang hoạt động
-- [Danh mục Service token](../../reference/service-tokens.md): Tra cứu nhanh đường dẫn import cho các service token cốt lõi và plugin
-- [Kiểm thử](../testing.md): Môi trường kiểm thử CSDL cô lập và tổ chức kiểm thử tích hợp ứng dụng
+- Cấu hình khóa đồng thời dùng chung cho bộ chuyển tiếp outbox đa instance: [Khóa đồng thời](concurrency.md)
+- Chuyển giao tác vụ tiêu thụ nặng sang hàng đợi có độ ưu tiên hoặc tác vụ nền: [Hàng đợi](queues.md), [Tác vụ nền](jobs.md)
+- Đẩy thông báo WebSocket gọn nhẹ cho trình duyệt đang trực tuyến: [Thời gian thực](realtime.md)
+- Giao dịch cơ sở dữ liệu dùng để ghi nguyên tử bản tin outbox: [Giao dịch](../database/transactions.md)

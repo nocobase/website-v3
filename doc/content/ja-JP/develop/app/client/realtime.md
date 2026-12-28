@@ -156,9 +156,7 @@ React コンポーネントツリーの外側（クライアント側の `Servic
 
 ## 関連ドキュメント
 
-- [リアルタイム通信](../server/realtime.md)：サーバー側トピック宣言、リソース単位の再認可、トランザクション確定後の配信、Enterprise 版 Redis スケーリング
-- [API リクエスト](api-requests.md)：`useApiClient`、Repository リクエスト、TanStack Query、フォーム送信
-- [サービスとコンテナ](services-and-container.md)：クライアント `ServiceProvider`、コンテナトークン解決、起動／停止ライフサイクル
-- [設定](configuration.md)：`client/config/` の既定値と `config.yml` 内 `client` セクションの境界
-- [認証と認可](auth.md)：フロントエンドのセッション状態監視と権限のリアルタイム更新
-- [サービストークン一覧](../../reference/service-tokens.md)：クライアントおよびサーバーの主要トークンのインポートパス早見表
+- サーバー側のトピック定義、リソース再認可、コミット後配信、Redis 拡張：[リアルタイム通信](../server/realtime.md)
+- `useApiClient`、Repository リクエスト、TanStack Query、フォーム送信：[API リクエスト](api-requests.md)
+- クライアントの `ServiceProvider`、トークン解決、起動ライフサイクル：[サービスとコンテナ](services-and-container.md)
+- フロントエンドのセッション状態監視と権限の即時反映：[認証と認可](auth.md)

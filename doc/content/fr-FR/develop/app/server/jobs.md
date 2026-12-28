@@ -369,8 +369,7 @@ La consommation concurrente multi-instances et la reprise après basculement doi
 
 ## Documentation associée
 
-- [Planificateur](scheduler.md) : interface d'administration des tâches planifiées, baux distribués anti-chevauchement, historique d'exécution et configuration en ligne
-- [Files d'attente](queues.md) : files de tâches prenant en charge les délais, priorités, déduplication et limitation de débit globale
-- [Courtier de messages](message-broker.md) : événements asynchrones inter-modules adossés à une Outbox transactionnelle et une Inbox idempotente
-- [Tokens de services](../../reference/service-tokens.md) : référence rapide des chemins d'import des tokens de services principaux et de plugins
-- [Tests](../testing.md) : environnements de test isolés et organisation des tests d'intégration
+- Tâches planifiées avec interface admin, baux distribués et historique : [Planificateur](scheduler.md)
+- Tâches différées, priorités, déduplication et limitation de débit globale : [Files d'attente](queues.md)
+- Outbox transactionnelle et inbox idempotente pour événements métier inter-modules : [Courtier de messages](message-broker.md)
+- Vérifications de préparation au cluster et configuration Redis partagée en Enterprise : [Manuel › Vue d'ensemble du déploiement en cluster](../../../manual/operations/cluster/overview.md)

@@ -171,7 +171,7 @@ pnpm build && node dist/cli/index.js inventory status --json
 
 ## 相关文档
 
-- 完整插件 CLI 能力（`devCommands`、`rootCommand`、`extendsTopic`、`buildHooks`、`devHooks`）：[CLI 扩展](../../plugins/extensions/cli.md)
-- 门户命令测试（`bindAppCommand` 与 `runAppCommand`）与整体验收：[测试与验证](../delivery/testing.md)
-- 内置命令清单与 JSON 输出信封规范：[命令行参考](../../reference/cli.md)
+- 完整插件 CLI 能力（`devCommands`、`rootCommand`、`extendsTopic`、`buildHooks`、`devHooks`）：[开发插件 › CLI 扩展](../../plugins/extensions/cli.md)
+- 门户命令测试（`bindAppCommand` 与 `runAppCommand`）与整体验收：[测试](../delivery/testing.md)
+- 内置命令清单与 JSON 输出信封规范：[CLI 命令参考](../../reference/cli.md)
 - 门户包目录结构、成对导出与依赖分类：[门户结构](../start/portal-structure.md)

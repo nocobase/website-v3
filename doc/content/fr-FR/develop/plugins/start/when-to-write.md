@@ -45,6 +45,8 @@ Commencez par créer et installer une application (voir [Créer et démarrer une
 
 Les plugins constituent un outil d'organisation parmi d'autres. Des pages et workflows simples propres à une application ont directement leur place dans l'application ; des fonctions utilitaires pures ou des types partagés fonctionnent très bien sous forme de modules classiques ou de paquets utilitaires partagés. Choisissez un plugin lorsque vous recherchez une capacité autonome et activable à la demande, dotée de frontières d'exécution claires ou destinée à être réutilisée entre plusieurs applications.
 
-- Ensuite, suivez [Écrire votre premier plugin](first-plugin.md) pour générer le squelette d'un plugin et parcourir de bout en bout les routes API, les pages, les menus, les tests et l'enregistrement dans l'application.
-- Une fois votre premier plugin en fonctionnement, consultez [Structure d'un plugin](plugin-structure.md) pour obtenir l'arborescence complète, la correspondance des capacités, les règles de dépendances et les frontières de build.
-- Lorsque vous serez prêt à partager et versionner un plugin entre plusieurs applications, lisez [Build et publication](../delivery/build-and-publish.md).
+## Étapes suivantes
+
+- Générer un squelette de plugin et parcourir routes, pages, menus, tests et enregistrement : [Écrire votre premier plugin](first-plugin.md)
+- Consulter l’arborescence complète, les capacités, les règles de dépendances et les limites de build : [Structure d'un plugin](plugin-structure.md)
+- Empaqueter, vérifier les archives et publier un plugin pour plusieurs applications : [Build et publication](../delivery/build-and-publish.md)

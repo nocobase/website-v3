@@ -199,3 +199,10 @@ export default defineClientRouteComponentOverrides([
 | `navigation` | Page / groupe | `{ title, icon?, order?, badge?, hidden? }` |
 | `parent` | Montage inter-paquets | `routeId` du groupe ou de la page de mise en page cible (les noms nus ciblent les catégories de paramètres partagées) |
 | `category` / `kind` / `submenu` / `defaultOpen` | Groupe pur de paramètres | Les catégories de premier niveau utilisent `category: true` ; les sous-groupes exigent `kind: 'module' \| 'submenu'` |
+
+## Documentation associée
+
+- Construire des pages avec les conventions shadcn et NocoBase UI Library : [Composants frontend](components.md)
+- Protéger les routes avec `auth` / `authz` et vérifier les permissions dans l’UI : [Authentification et autorisation](auth.md)
+- Traduire les titres de navigation, fils d’Ariane et textes de pages : [Internationalisation](i18n.md)
+- Guide utilisateur des zones de mise en page et de l’organisation des menus : [Manuel › Pages et menus](../../../manual/foundation/pages-and-menus.md)

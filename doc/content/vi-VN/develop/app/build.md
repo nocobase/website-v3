@@ -135,3 +135,10 @@ pnpm check                                   # Chạy toàn bộ cổng kiểm t
 ```
 
 Xem [Tùy chỉnh mã nguồn](../plugins/delivery/source-customization.md) để bảo trì các đơn vị đã `eject`.
+
+## Tài liệu liên quan
+
+- Hợp đồng triển khai runtime, biến môi trường và mở rộng đa instance: [Triển khai](deployment.md)
+- Chạy kiểm thử đơn vị, tích hợp, hợp đồng và E2E trước khi build bản phát hành: [Kiểm thử](testing.md)
+- Kiểm tra và đối chiếu các đơn vị plugin đã tách mã khi nâng cấp bản mẫu: [Tùy biến mã nguồn](../plugins/delivery/source-customization.md)
+- Hướng dẫn vận hành nâng cấp phiên bản và chuyển đổi ấn bản: [Sổ tay › Nâng cấp phiên bản](../../manual/operations/upgrade.md)

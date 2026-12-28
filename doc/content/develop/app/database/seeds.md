@@ -339,3 +339,10 @@ describe('order seeds', () => {
 To test `sampleDataToken` tasks that depend on business services end-to-end, use `createAppTest({ createServer, config: { app: { sampleData: true } } })` from `@nocobase/app-testing/server` to boot an isolated test application, then assert both business records via the service and the `sample-data:<name>` history row via `seeder.history()`.
 
 Run the same test suite against different databases by switching `NOCOBASE_TEST_DB_DIALECT=postgres pnpm test ...`. For more testing utilities, see [Testing](../testing.md).
+
+## Related documentation
+
+- Manage schema changes, checksums, and migration locks: [Database migrations](migrations.md)
+- Define logical collections, fields, and relations used by seed scripts: [Collections and fields](collections.md)
+- Perform idempotent reads and upserts through Repository APIs: [Reading and writing with Repository](repositories.md)
+- Isolated database test fixtures and application test suites: [Testing](../testing.md)

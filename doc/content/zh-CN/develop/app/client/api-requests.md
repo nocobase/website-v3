@@ -228,3 +228,10 @@ const handleCopy = async (orderNo: string) => {
 2. **列表状态机**：分别模拟 `401`、`403`、`500`、空数据与带筛选无结果，确认 `resolveListState` 返回预期状态且 `401/403` 清空缓存数据。
 3. **幂等提交与恢复**：模拟 `503 REQUEST_TIMEOUT` 或响应丢失，确认保留 `pending` 与草稿、重试复用同一 `Idempotency-Key`、成功后清空 `sessionStorage` 回执。
 4. **HTTP 局域网兼容**：在非安全上下文单测中验证 `createUuid()` 与 `copyText()` 降级路径正常工作，且提示通过 `toaster.show(...)` 呈现。
+
+## 相关文档
+
+- 编写服务端自定义路由、Zod 校验与 `executeIdempotentMutation` 幂等写接口：[路由](../server/routes.md)
+- 统一响应信封、错误码、分页参数与 `Idempotency-Key` 协议规范：[HTTP API 规范](../../reference/http-api.md)
+- 结合实时主题事件自动刷新 TanStack Query 列表与详情缓存：[实时订阅](realtime.md)
+- 前端会话状态监听与调用前后的权限边界控制：[认证与授权](auth.md)

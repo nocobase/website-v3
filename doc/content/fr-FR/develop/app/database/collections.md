@@ -381,7 +381,7 @@ Lorsque du code serveur doit lire ou maintenir des métadonnées par programmati
 
 ## Étapes suivantes
 
-- [Migrations de base de données](migrations.md) : organiser la création de Collections, les modifications et les rattrapages de données dans des tâches de migration suivies
-- [Lire et écrire avec Repository](repositories.md) : effectuer les opérations CRUD métier et le filtrage par autorisation à l'aide des Collections, énumérations, champs temporels et relations définis
-- [Connexions et dialectes de base de données](connections-and-dialects.md) : configurer les pilotes de base de données, les paramètres de connexion et les versions requises
-- [Connecter des bases de données externes](external-databases.md) : configurer des bases de données gérées supplémentaires ou rédiger des correspondances de nommage et des métadonnées pour des bases externes existantes
+- Organiser créations, modifications de tables et reprises de données en migrations traçables : [Migrations de base de données](migrations.md)
+- Lire et écrire les données métier avec relations et politiques de permissions : [Lire et écrire avec Repository](repositories.md)
+- Configurer les pilotes, paramètres de connexion et compatibilités de dialectes : [Connexions et dialectes de base de données](connections-and-dialects.md)
+- Connecter des bases gérées supplémentaires ou mapper des bases externes existantes : [Connecter des bases de données externes](external-databases.md)

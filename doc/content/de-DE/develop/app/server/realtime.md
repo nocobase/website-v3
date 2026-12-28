@@ -250,11 +250,7 @@ Für den Betrieb des Redis-Brokers in Produktion gelten vier zentrale Einschrän
 
 ## Weiterführende Dokumentation
 
-- [Realtime-Abonnements](../client/realtime.md): Browserseitiges `useRealtimeRefresh`, `refreshRealtimeQueries` und Wiederherstellung nach Verbindungsabbrüchen
-- [Transaktionen](../database/transactions.md): `tx.afterCommit`-Callbacks nach dem Commit und Transaktionsgrenzen
-- [Message Broker](message-broker.md): Dauerhafte Domänenereignisse mit atomarer Bindung an Datenbanktransaktionen und idempotentem Konsum
-- [Hintergrundjobs](jobs.md): Einmalige asynchrone Jobs und wiederkehrende Aufgabenausführung
-- [Queues](queues.md): Lastglättung bei hohem Durchsatz und clusterweites ratenbegrenztes Konsumieren
-- [Konfiguration](configuration.md): Das Konfigurationsmodell über `config.yml` und Secret-Verwaltung
-- [Service-Tokens](../../reference/service-tokens.md): Kurzreferenz der Importpfade für Kern- und Plugin-Service-Tokens
-- [Überblick über Cluster-Deployments](../../../manual/operations/cluster/overview.md): Enterprise-Tauglichkeitsprüfungen für mehrere Instanzen und gemeinsam genutzte Infrastruktur
+- Browserseitiges `useRealtimeRefresh`, `refreshRealtimeQueries` und Wiederverbindung: [Echtzeit-Abonnements](../client/realtime.md)
+- Echtzeitnachrichten erst nach dem Commit über `tx.afterCommit` veröffentlichen: [Transaktionen](../database/transactions.md)
+- Beständige transaktionale Domänenereignisse bei garantierter Zustellung über Neustarts hinweg: [Message Broker](message-broker.md)
+- WebSocket-Reverse-Proxy-Regeln und Enterprise-Redis-Pub/Sub-Clustering: [Handbuch › Reverse-Proxy und HTTPS konfigurieren](../../../manual/operations/deployment/reverse-proxy.md), [Handbuch › Überblick über Cluster-Deployments](../../../manual/operations/cluster/overview.md)

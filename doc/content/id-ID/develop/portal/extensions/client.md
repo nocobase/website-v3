@@ -381,3 +381,10 @@ const downloadUrl = resolveAppUrl(
   `api${entry}/materials/${encodeURIComponent(materialId)}/attachments/${encodeURIComponent(fileId)}/file`,
 );
 ```
+
+## Dokumentasi terkait
+
+- Rute API, layanan domain, dan dependensi lintas portal: [Ekstensi server](server.md)
+- Cakupan sumber daya 12 bahasa portal dan pemeriksaan terjemahan di host: [Ekstensi internasionalisasi](i18n.md)
+- Kontrol akses portal, tab peran, dan aturan isolasi data: [Izin dan batasan](../permissions-and-isolation.md)
+- Konvensi komponen shadcn bersama dan NocoBase UI Library: [Komponen frontend](../../app/client/components.md)

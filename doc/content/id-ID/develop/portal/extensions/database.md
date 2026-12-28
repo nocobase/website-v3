@@ -147,3 +147,10 @@ Ketika beberapa portal berbagi satu basis data induk dan merujuk data master ber
 - **Berbagi basis data tidak pernah melewati otorisasi**: Meskipun dua portal berbagi satu koneksi bernama, setiap operasi baca dan tulis tetap wajib menegakkan izin pemanggil dan cakupan data melalui `c.var.authz.policy(...)` dan `repository.withPolicy(policy)`. Mendeklarasikan `dependencies` tidak pernah memberikan akses data.
 
 Setelah mengimplementasikan migrasi dan persistensi, verifikasi migrasi up/down, alur buat-dan-baca, serta penolakan akses tanpa izin terhadap basis data pengujian nyata (lihat [Pengujian](../delivery/testing.md)).
+
+## Dokumentasi terkait
+
+- Akses tabel bersama lintas portal melalui `ServiceToken` dan `dependencies`: [Ekstensi server](server.md)
+- Siklus hidup portal enam status, percobaan ulang, dan retensi data: [Siklus hidup dan host](../lifecycle-and-host.md)
+- Uji migrasi portal, pengulangan seed, dan batas persistensi: [Pengujian](../delivery/testing.md)
+- Pola migrasi skema umum dan pengujian `describeMigration()`: [Migrasi basis data](../../app/database/migrations.md)

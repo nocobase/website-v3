@@ -140,5 +140,5 @@ Jaminan arsitektur intinya mencakup empat bidang:
 - Penggabungan konfigurasi lima lapisan, `config.preview()`, dan pemuatan ulang langsung: [Pemuatan konfigurasi](configuration-loading.md)
 - Kontrak produksi satu node, variabel lingkungan, dan deployment klaster: [Deployment](../app/deployment.md)
 - Paket inti dan inventaris plugin komersial: [Paket inti dan plugin](../reference/packages-and-plugins.md)
-- Panduan platform multi-app Enterprise: [Multi-app](../../manual/platform/multi-app.md)
-- Isolasi multi-tenant Enterprise dan operasional node jarak jauh: [Ringkasan multi-tenant](../../manual/platform/multi-tenant/overview.md)
+- Panduan platform multi-app Enterprise: [Panduan › Multi-app](../../manual/platform/multi-app.md)
+- Isolasi multi-tenant Enterprise dan operasional node jarak jauh: [Panduan › Multi-tenant](../../manual/platform/multi-tenant/overview.md)

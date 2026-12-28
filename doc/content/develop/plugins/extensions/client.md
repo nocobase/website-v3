@@ -188,6 +188,6 @@ pnpm --filter @nocobase/app-plugin-help-center check
 
 ## Related documentation
 
-- Core client guides: [Pages and menus](../../app/client/pages-and-menus.md), [Client services and container](../../app/client/services-and-container.md), [Components](../../app/client/components.md)
+- Core client guides: [Pages and menus](../../app/client/pages-and-menus.md), [Client › Services and container](../../app/client/services-and-container.md), [Frontend components](../../app/client/components.md)
 - Companion plugin extensions: [Server extensions](server.md), [Configuration extensions](configuration.md), [Internationalization extensions](i18n.md)
 - Ejectable pages and layout: [Source customization](../delivery/source-customization.md), [Plugin structure](../start/plugin-structure.md)

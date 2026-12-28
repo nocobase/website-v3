@@ -79,5 +79,5 @@ metaDescription: 深入解析 @nocobase/service-provider 的架构设计：Servi
 - 三端启动顺序、全局阶段屏障与失败回滚：[启动生命周期](startup-lifecycle.md)
 - 插件三端贡献装配与 React Provider 排序：[插件装配机制](plugin-assembly.md)
 - 框架内置服务 Token 索引：[服务 Token 索引](../reference/service-tokens.md)
-- 应用侧上手实践：[服务端服务与容器](../app/server/services-and-container.md)、[客户端服务与容器](../app/client/services-and-container.md)
-- 插件侧扩展规范：[服务端扩展](../plugins/extensions/server.md)、[客户端扩展](../plugins/extensions/client.md)
+- 应用侧上手实践：[服务端 › 服务与容器](../app/server/services-and-container.md)、[客户端 › 服务与容器](../app/client/services-and-container.md)
+- 插件侧扩展规范：[开发插件 › 服务端扩展](../plugins/extensions/server.md)、[开发插件 › 客户端扩展](../plugins/extensions/client.md)

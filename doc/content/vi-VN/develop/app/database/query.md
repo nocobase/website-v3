@@ -184,3 +184,9 @@ const totalRow = await countQuery.executeTakeFirst();
 - **Chuẩn hóa đặt tên ở cấp kết nối**: Query nhận định danh logic tương đối theo kết nối (như `orders` và `orderNo`) và tự động áp dụng các thiết lập `underscored` cùng `tablePrefix` của kết nối. Không tự ghép thủ công tiền tố kết nối, và lưu ý rằng Query không đọc ghi đè `tablePrefix` cục bộ ở cấp Collection.
 - **`BIGINT` trả về chuỗi**: dưới các driver mặc định, cột `BIGINT` vật lý (kể cả bí danh và cột từ bảng join) luôn nhất quán trả về dạng chuỗi chính xác để giá trị vượt `Number.MAX_SAFE_INTEGER` không bao giờ bị mất độ chính xác. Trên SQLite, cột `INTEGER` tự tăng không thể phân biệt là `bigInt` logic ở tầng Query; hãy dùng Repository khi cần giải mã theo kiểu Collection logic.
 - **`DECIMAL` trả về chuỗi**: cột `DECIMAL` và kết quả tổng hợp luôn nhất quán trả về dạng chuỗi hoặc `null` (không ép định dạng số chữ số 0 ở cuối đồng nhất, nên `'42.00'` và `'42'` có giá trị số học bằng nhau). Tránh ép kiểu mù quáng các giá trị tiền tệ bằng `Number()`.
+
+## Tài liệu liên quan
+
+- Thao tác CRUD nghiệp vụ tiêu chuẩn kèm tải quan hệ và áp dụng chính sách quyền: [Đọc và ghi dữ liệu với Repository](repositories.md)
+- Thực thi nhiều câu lệnh đồng bộ trong cùng một giao dịch cơ sở dữ liệu: [Giao dịch](transactions.md)
+- Khác biệt giữa các dialect, driver kết nối và truy vấn cơ sở dữ liệu ngoài: [Kết nối cơ sở dữ liệu và dialect](connections-and-dialects.md), [Kết nối cơ sở dữ liệu ngoài](external-databases.md)

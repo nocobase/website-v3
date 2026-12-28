@@ -164,8 +164,7 @@ Mọi endpoint quản lý đều trả về `Cache-Control: private, no-store`, 
 
 ## Tài liệu liên quan
 
-- [Tác vụ nền](jobs.md): Tác vụ chạy một lần (`JobExecutor`), tùy chọn quy tắc `ScheduleExecutor`, worker thread, backend Redis và kiểm thử đơn vị
-- [Tác vụ định kỳ](../../../manual/foundation/schedules.md): Hướng dẫn cho quản trị viên xem, bật/tắt và chạy thủ công tác vụ định kỳ trên giao diện
-- [Tùy biến mã nguồn](../../plugins/delivery/source-customization.md): Tách mã nguồn trang quản trị tác vụ định kỳ và route máy chủ để tùy biến
-- [Danh mục Service token](../../reference/service-tokens.md): Tra cứu nhanh đường dẫn import cho các service token cốt lõi và plugin
-- [Kiểm thử](../testing.md): Môi trường kiểm thử cô lập và tổ chức kiểm thử tích hợp ứng dụng
+- `JobExecutor` chạy một lần, tùy chọn `ScheduleExecutor`, worker thread và backend Redis: [Tác vụ nền](jobs.md)
+- Hướng dẫn quản trị tạm dừng, chạy thủ công và theo dõi tác vụ định kỳ trên giao diện: [Sổ tay › Tác vụ định kỳ](../../../manual/foundation/schedules.md)
+- Tách mã nguồn trang và route quản lý tác vụ định kỳ để tùy biến: [Tùy biến mã nguồn](../../plugins/delivery/source-customization.md)
+- Môi trường kiểm thử cô lập và mẫu kiểm thử tích hợp ứng dụng: [Kiểm thử](../testing.md)

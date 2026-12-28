@@ -134,7 +134,7 @@ Hono 路由器按注册先后匹配请求，同名路由后注册者会静默失
 - 阶段屏障与三端启动顺序：[启动生命周期](startup-lifecycle.md)
 - 容器状态机与 Token 跨包对齐：[依赖注入容器](dependency-injection.md)
 - 五层配置合并、插件零模板配置与变体：[配置加载机制](configuration-loading.md)
-- 插件配置声明、跨插件替换与迁移：[插件配置扩展](../plugins/extensions/configuration.md)
+- 插件配置声明、跨插件替换与迁移：[开发插件 › 配置扩展](../plugins/extensions/configuration.md)
 - 插件包目录布局、导出面与元信息规范：[插件结构](../plugins/start/plugin-structure.md)
 - 使用 `plugin eject` 接管插件页面与服务端路由：[开放源码定制](../plugins/delivery/source-customization.md)
 - 核心包列表与内置插件总览：[核心包与插件索引](../reference/packages-and-plugins.md)

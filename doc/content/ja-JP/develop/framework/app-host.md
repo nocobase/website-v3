@@ -140,5 +140,5 @@ Managed モードが提供する 5 つの主要コントロールプレーン機
 - 5 層設定マージ、`config.preview()`、ホットリロード：[設定読み込みの仕組み](configuration-loading.md)
 - 単体ノードの本番契約、環境変数、クラスター構成：[デプロイ](../app/deployment.md)
 - コアパッケージと商用プラグイン一覧：[コアパッケージとプラグイン一覧](../reference/packages-and-plugins.md)
-- エンタープライズ版マルチアプリ基盤の運用ガイド：[マルチアプリ](../../manual/platform/multi-app.md)
-- エンタープライズ版マルチテナント分離とリモートノード運用：[マルチテナント概要](../../manual/platform/multi-tenant/overview.md)
+- エンタープライズ版マルチアプリ基盤の運用ガイド：[マニュアル › マルチアプリ](../../manual/platform/multi-app.md)
+- エンタープライズ版マルチテナント分離とリモートノード運用：[マニュアル › マルチテナント](../../manual/platform/multi-tenant/overview.md)

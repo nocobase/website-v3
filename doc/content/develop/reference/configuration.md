@@ -170,8 +170,8 @@ Reported by `app.config.status().warnings`, `pnpm nocobase config check`, or `pn
 
 ## Related documentation
 
-- Day-to-day `config.yml` setup and key rotation: [Configuration](../../manual/operations/configuration.md)
-- Custom app config and protected settings routes: [Server > Configuration](../app/server/configuration.md), [Client > Configuration](../app/client/configuration.md)
-- Dual-side zero-template plugin config, dynamic variants, and upgrade migrations: [Configuration extensions](../plugins/extensions/configuration.md)
+- Day-to-day `config.yml` setup and key rotation: [Manual › Configuration](../../manual/operations/configuration.md)
+- Custom app config and protected settings routes: [Server › Configuration](../app/server/configuration.md), [Client › Configuration](../app/client/configuration.md)
+- Dual-side zero-template plugin config, dynamic variants, and upgrade migrations: [Developing plugins › Configuration extensions](../plugins/extensions/configuration.md)
 - Five-layer model, reconciliation engine, and extension tokens: [Configuration loading](../framework/configuration-loading.md)
 - Full CLI options: [CLI reference](cli.md)

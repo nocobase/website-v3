@@ -190,3 +190,9 @@ Các plugin sau mang đánh dấu `nocobase.pluginPolicy: "deprecated"`. Các �
 - Các gói được đánh phiên bản độc lập; chỉ riêng số phiên bản chính (major) không phân biệt NocoBase 2 hay 3. Luôn tái lập cài đặt từ `pnpm-lock.yaml` và kiểm tra đồng bộ `peerDependencies` trong quá trình nâng cấp.
 - Tạo ứng dụng mới bằng `pnpm create @nocobase/app@beta` (`@nocobase/create-app`) và plugin mới bằng `pnpm create @nocobase/plugin@beta` (`@nocobase/create-plugin`); các ứng dụng Multi-portal bản Enterprise còn có thể khởi tạo portal nghiệp vụ bằng `@nocobase/create-portal`.
 - Xem [Tham chiếu CLI](cli.md) cho các lệnh `plugin register`, `plugin unregister`, `plugin remove`, `plugin update`, `plugin inspect` và `plugin eject`, cùng [Thích ứng triển khai cụm](../app/deployment.md) để kết hợp Redis, RabbitMQ, Snowflake Worker và Cluster Readiness trong mô hình đa instance.
+
+## Tài liệu liên quan
+
+- Đăng ký, cập nhật, kiểm tra và tách mã nguồn plugin qua lệnh `pnpm nocobase`: [Tham chiếu CLI](cli.md)
+- Cách plugin lắp ráp trên các điểm vào client, server, cơ sở dữ liệu và CLI: [Lắp ráp plugin](../framework/plugin-assembly.md)
+- Kết hợp các plugin phân tán Enterprise cho triển khai đa instance: [Triển khai](../app/deployment.md)

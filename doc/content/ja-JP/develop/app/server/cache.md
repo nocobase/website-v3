@@ -247,11 +247,8 @@ it('uses an isolated in-memory cache', async () => {
 
 ## 関連ドキュメント
 
-- [並行制御ロック](concurrency.md)：インスタンス横断のクリティカルセクション排他制御と同期実行器
-- [設定](configuration.md)：`server/config/` の宣言、環境変数の明示的マッピング、機密情報のマスク処理
-- [認証](authentication.md)：マルチインスタンス認証状態の共有と `caching.describe()` の連携
-- [データ変更イベント](../database/events.md)：DB トランザクションコミット後の的確なキャッシュ無効化
-- [デプロイ](../deployment.md)：本番シングルノード構成と Enterprise 版マルチインスタンスステートレスクラスター構成
-- [クラスター構成概要](../../../manual/operations/cluster/overview.md)：Enterprise 版マルチインスタンスクラスターの準備チェックと共有インフラ
-- [サービストークン一覧](../../reference/service-tokens.md)：コアおよびプラグインの `ServiceToken` インポートパス一覧
-- [テスト](../testing.md)：アプリテストの階層構造、Vitest 分離環境、統合検証
+- インスタンス間の排他制御と同期実行器：[並行制御ロック](concurrency.md)
+- `server/config/` での設定宣言、環境変数マッピング、機密情報のマスク：[設定](configuration.md)
+- トランザクションコミット後に共有キャッシュを確実に無効化する：[データ変更イベント](../database/events.md)
+- マルチインスタンスでの認証セッションキャッシュ連携：[認証](authentication.md)
+- Enterprise クラスター準備確認と共有 Redis のデプロイ：[マニュアル › クラスター構成概要](../../../manual/operations/cluster/overview.md)

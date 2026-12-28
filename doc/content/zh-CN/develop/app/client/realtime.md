@@ -156,9 +156,7 @@ export function LiveOrdersBoard() {
 
 ## 相关文档
 
-- [实时通信](../server/realtime.md)：服务端主题声明、资源级二次鉴权、事务提交后发布与企业版 Redis 扩展
-- [接口请求](api-requests.md)：`useApiClient`、Repository 请求、TanStack Query 与表单提交
-- [服务与容器](services-and-container.md)：客户端 `ServiceProvider`、容器 Token 解析与启停生命周期
-- [配置](configuration.md)：`client/config/` 默认值与 `config.yml` 中 `client` 配置段边界
-- [认证与授权](auth.md)：前端会话状态监听与权限实时刷新机制
-- [服务 Token 索引](../../reference/service-tokens.md)：客户端与服务端核心 Token 导入路径速查
+- 服务端主题声明、资源级二次鉴权、事务提交后发布与企业版 Redis 扩展：[实时通信](../server/realtime.md)
+- `useApiClient`、Repository 请求、TanStack Query 与表单提交：[接口请求](api-requests.md)
+- 客户端 `ServiceProvider`、容器 Token 解析与启停生命周期：[服务与容器](services-and-container.md)
+- 前端会话状态监听与权限实时刷新机制：[认证与授权](auth.md)

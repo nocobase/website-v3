@@ -141,3 +141,10 @@ Effectuez trois vérifications après toute modification de thème ou d'image de
 1. Exécutez `pnpm test` pour valider `tests/client/theme-tokens.test.ts`.
 2. Exécutez `pnpm lint` pour vérifier que les pages métier ne contiennent aucune couleur codée en dur ni valeur d'espacement arbitraire.
 3. Inspectez les modes clair et sombre sur les préréglages `compact`, `default` et personnalisés pour les tableaux, interrupteurs, boîtes de dialogue, badges de statut et panneaux de marque des pages de connexion.
+
+## Documentation associée
+
+- Conventions de composants, fichiers protégés et intégration UI Library : [Composants frontend](components.md)
+- Lire la configuration dynamique `client.app.*` de marque et de thème par défaut : [Configuration](configuration.md)
+- Configurer les variantes de barre latérale, mises en page et menus : [Pages et menus](pages-and-menus.md)
+- Guide admin pour modifier logos, filigranes, thèmes par défaut et barre latérale : [Manuel › Apparence](../../../manual/foundation/appearance.md)

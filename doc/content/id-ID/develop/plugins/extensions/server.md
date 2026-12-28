@@ -201,6 +201,6 @@ pnpm nocobase openapi check
 
 ## Dokumentasi terkait
 
-- API server inti: [Layanan dan container](../../app/server/services-and-container.md), [Rute](../../app/server/routes.md), [Otorisasi](../../app/server/authorization.md), [Job latar belakang](../../app/server/jobs.md)
+- API server inti: [Layanan dan container](../../app/server/services-and-container.md), [Rute](../../app/server/routes.md), [Otorisasi](../../app/server/authorization.md), [Tugas latar belakang](../../app/server/jobs.md)
 - Panduan ekstensi plugin terfokus: [Ekstensi basis data](database.md), [Ekstensi konfigurasi](configuration.md), [Ekstensi internasionalisasi](i18n.md)
 - Struktur dan API yang dapat di-eject: [Struktur plugin](../start/plugin-structure.md), [Kustomisasi kode sumber](../delivery/source-customization.md)

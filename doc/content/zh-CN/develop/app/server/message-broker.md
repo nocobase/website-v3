@@ -243,9 +243,7 @@ RabbitMQ 生产部署的四项关键边界：
 
 ## 相关文档
 
-- [并发锁](concurrency.md)：多实例发件箱中继抢占共享锁的配置方式
-- [队列](queues.md)：延迟投递、优先级、限速与 `jobIdProducer` 去重队列
-- [后台任务](jobs.md)：常规一次性后台任务与周期性定时任务
-- [实时通信](realtime.md)：面向在线浏览器的轻量实时推送
-- [服务 Token 索引](../../reference/service-tokens.md)：核心与插件服务 Token 导入路径速查
-- [测试](../testing.md)：隔离数据库测试环境与应用集成测试组织方式
+- 多实例发件箱中继抢占共享并发锁的配置方式：[并发锁](concurrency.md)
+- 将耗时消费工作转交支持延迟、优先级与限速的队列或后台任务：[队列](queues.md)、[后台任务](jobs.md)
+- 面向在线浏览器的轻量实时消息推送：[实时通信](realtime.md)
+- 与发件箱消息原子提交的数据库事务边界：[事务](../database/transactions.md)

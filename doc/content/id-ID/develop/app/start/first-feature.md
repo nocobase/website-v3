@@ -463,3 +463,10 @@ pnpm check                          # Gerbang rekayasa lengkap pra-commit
 ```
 
 Untuk helper pengujian lengkap dan debugging dev lokal, lihat [Pengujian](../testing.md). Untuk mendalami masing-masing lapisan secara terperinci, lanjutkan ke [Layanan dan container](../server/services-and-container.md), [Rute HTTP](../server/routes.md), dan [CLI aplikasi](../cli/app-cli.md).
+
+## Langkah selanjutnya
+
+- Pelajari pemodelan tabel, relasi, dan migrasi berversi secara mendalam: [Collection dan field](../database/collections.md), [Migrasi basis data](../database/migrations.md)
+- Susun layanan domain, rute HTTP, dan penjaga otorisasi: [Layanan dan container](../server/services-and-container.md), [Rute](../server/routes.md), [Otorisasi](../server/authorization.md)
+- Bangun halaman frontend, menu, dan permintaan API bertipe: [Halaman dan menu](../client/pages-and-menus.md), [Permintaan API](../client/api-requests.md)
+- Siapkan pengujian integrasi Vitest terisolasi dan E2E Playwright: [Pengujian](../testing.md)

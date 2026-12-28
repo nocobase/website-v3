@@ -164,8 +164,7 @@ Tous les endpoints de gestion renvoient `Cache-Control: private, no-store`, et t
 
 ## Documentation associée
 
-- [Tâches en arrière-plan](jobs.md) : tâches ponctuelles (`JobExecutor`), options des règles `ScheduleExecutor`, worker threads, backend Redis et tests unitaires
-- [Tâches planifiées](../../../manual/foundation/schedules.md) : guide administrateur pour consulter, activer/désactiver et exécuter manuellement des tâches planifiées dans l'interface
-- [Personnalisation du code source](../../plugins/delivery/source-customization.md) : éjection de la page d'administration et des routes serveur du planificateur pour personnalisation du code source
-- [Tokens de services](../../reference/service-tokens.md) : référence rapide des chemins d'import des tokens de services principaux et de plugins
-- [Tests](../testing.md) : environnements de test isolés et organisation des tests d'intégration applicatifs
+- `JobExecutor` ponctuel, options `ScheduleExecutor`, worker threads et backend Redis : [Tâches en arrière-plan](jobs.md)
+- Guide d’administration pour suspendre, lancer manuellement et suivre les tâches planifiées : [Manuel › Tâches planifiées](../../../manual/foundation/schedules.md)
+- Éjecter les pages et routes de gestion des tâches planifiées pour personnalisation : [Personnalisation du code source](../../plugins/delivery/source-customization.md)
+- Environnements de test isolés et modèles de tests d’intégration : [Tests](../testing.md)

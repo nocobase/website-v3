@@ -321,3 +321,10 @@ Beachten Sie, was `dependencies` **nicht** bewirkt:
 - Es ersetzt nicht die Deklaration von npm-`dependencies` oder `peerDependencies` in `package.json`.
 
 Server-Integrationstests für anonyme, nicht installierte, ohne Hauptschalter oder ohne Geschäftsaktion ausgeführte sowie erlaubte Aufrufe und `findUndeclaredApiRoutes(app)` finden Sie unter [Testen](../delivery/testing.md).
+
+## Weiterführende Dokumentation
+
+- Portal-Seiten, Navigation und `usePortalApi()`-Aufrufe entwickeln: [Client-Erweiterungen](client.md)
+- Portal-Migrationen, Datenbankausführung im Lebenszyklus und Eigentumsregeln für Tabellen: [Datenbankerweiterungen](database.md)
+- Portal-Zugriffsschalter, Datensatzrichtlinien und Host-Lebenszyklus: [Berechtigungen und Grenzen](../permissions-and-isolation.md), [Lebenszyklus und Host](../lifecycle-and-host.md)
+- Portal-Berechtigungsstufen und Prüfungen auf undeklarierte Routen testen: [Testen](../delivery/testing.md)

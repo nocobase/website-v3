@@ -139,9 +139,9 @@ Sau đó đặt `config.store.type` và `config.notifier.adapter` thành `'nacos
 
 ## Tài liệu liên quan
 
-- Khai báo và đọc cấu hình trong ứng dụng: [Cấu hình Server](../app/server/configuration.md), [Cấu hình Client](../app/client/configuration.md)
-- Cấu hình plugin không cần tệp mẫu, biến thể động và migration: [Mở rộng cấu hình](../plugins/extensions/configuration.md)
-- Thiết lập `config.yml` production và xoay vòng khóa chính: [Cấu hình ứng dụng](../../manual/operations/configuration.md)
+- Khai báo và đọc cấu hình trong ứng dụng: [Máy chủ › Cấu hình](../app/server/configuration.md), [Client › Cấu hình](../app/client/configuration.md)
+- Cấu hình plugin không cần tệp mẫu, biến thể động và migration: [Phát triển plugin › Mở rộng cấu hình](../plugins/extensions/configuration.md)
+- Thiết lập `config.yml` production và xoay vòng khóa chính: [Sổ tay › Cấu hình ứng dụng](../../manual/operations/configuration.md)
 - Toàn bộ 29 mục mặc định của mẫu, giới hạn dung lượng và mã lỗi: [Tham chiếu cấu hình](../reference/configuration.md)
 - Khởi động hai chặng phía server và rào chắn pha: [Vòng đời khởi động](startup-lifecycle.md)
 - Cấu hình plugin ba runtime và lắp ráp đóng góp: [Lắp ráp plugin](plugin-assembly.md)

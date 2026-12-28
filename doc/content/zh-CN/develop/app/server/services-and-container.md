@@ -274,5 +274,5 @@ await this.withApp(async ({ app }) => {
 - 底层容器状态机、Token 身份与测试替身：[依赖注入容器](../../framework/dependency-injection.md)
 - `ServiceProvider` 阶段屏障与三端启停时序：[启动生命周期](../../framework/startup-lifecycle.md)
 - 框架与官方插件 Token 全量查询：[服务 Token 索引](../../reference/service-tokens.md)
-- 客户端服务注册与状态订阅：[客户端服务与容器](../client/services-and-container.md)
+- 客户端服务注册与状态订阅：[客户端 › 服务与容器](../client/services-and-container.md)
 - HTTP 路由定义、校验与权限守卫：[路由](routes.md)、[授权](authorization.md)

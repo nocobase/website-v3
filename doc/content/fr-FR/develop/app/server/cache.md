@@ -247,11 +247,8 @@ it('utilise un cache en mémoire isolé', async () => {
 
 ## Documentation associée
 
-- [Verrous de concurrence](concurrency.md) : exclusion mutuelle de sections critiques inter-instances et exécuteurs synchrones
-- [Configuration](configuration.md) : déclarations `server/config/`, mappages explicites de variables d'environnement et masquage des secrets
-- [Authentification](authentication.md) : partage d'état d'authentification multi-instances et coordination avec `caching.describe()`
-- [Événements de modification de données](../database/events.md) : invalidation précise du cache après le commit des transactions en base de données
-- [Déploiement](../deployment.md) : configurations de production mono-nœud et clusters Enterprise sans état multi-instances
-- [Présentation du déploiement en cluster](../../../manual/operations/cluster/overview.md) : contrôles de disponibilité en cluster Enterprise et infrastructure partagée
-- [Tokens de services](../../reference/service-tokens.md) : consultation rapide des chemins d'import des `ServiceToken` principaux et de plugins
-- [Tests](../testing.md) : couches de tests applicatifs, environnements Vitest isolés et vérifications d'intégration
+- Verrous mutuels inter-instances et exécuteurs synchronisés : [Verrous de concurrence](concurrency.md)
+- Déclarer les fournisseurs dans `server/config/`, mapper les variables et masquer les secrets : [Configuration](configuration.md)
+- Invalider précisément les clés de cache partagé après validation de transaction : [Événements de modification de données](../database/events.md)
+- Mise en cache des sessions d’authentification en multi-instances : [Authentification](authentication.md)
+- Vérifications de préparation au cluster et déploiement Redis partagé : [Manuel › Vue d'ensemble du déploiement en cluster](../../../manual/operations/cluster/overview.md)

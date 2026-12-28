@@ -209,3 +209,10 @@ Ba quy tắc cứng chi phối `reactProviders`:
 - **Quyền sở hữu lớp nghiêm ngặt**: khai báo `layer: 'extension'` trong mã ứng dụng hoặc `layer: 'root' | 'application'` trong plugin sẽ ném lỗi khi khởi động.
 - **Sắp xếp tô-pô trong cùng một lớp**: `before` và `after` bắt buộc dùng ID đầy đủ kèm tên gói (`<packageName>:<name>`), không được tham chiếu provider ở lớp khác và từ chối phụ thuộc vòng.
 - **`QueryClient` nằm trong cùng**: do `<RoutesQueryClientProvider>` bọc các route ở bên trong toàn bộ `reactProviders`, nên **các React Provider không thể đọc bộ nhớ đệm TanStack Query của các route**. Hãy chia sẻ trạng thái liên route qua dịch vụ phía client hoặc các component gắn bên trong route.
+
+## Tài liệu liên quan
+
+- Container dependency injection và vòng đời `ServiceProvider` phía server: [Máy chủ › Dịch vụ và container](../server/services-and-container.md)
+- Khai báo trang ứng dụng, route lồng nhau và menu điều hướng: [Trang và menu](pages-and-menus.md)
+- Máy trạng thái container, định danh token và rào cản pha khởi động: [Container Dependency Injection](../../framework/dependency-injection.md), [Vòng đời khởi động](../../framework/startup-lifecycle.md)
+- Bảng tra cứu service token tích hợp sẵn cho client và server: [Service tokens](../../reference/service-tokens.md)

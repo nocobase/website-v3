@@ -243,3 +243,9 @@ Les tokens publics suivants sont exportés par les plugins commerciaux sous lice
 De nombreux plugins officiels exposent également des sous-chemins `/server/route-kit` (ou `/server/route-kit/*`, `/server/picker-kit`) qui exportent des tokens internes dédiés aux routes (par exemple `authenticatorAdministrationToken` dans `authentication`, `notificationRuntimeToken` dans `notification`, `schedulerAdministrationToken` dans `scheduler`, `mailAssemblyInfoToken` dans `mail`, `demoWriteGuardToken` dans `demo-mode`, `daemonCredentialsToken` dans `deployment`, ainsi que `directSuperiorsToken` et `changeLogExportsToken` dans `department-pro`).
 
 Ces sous-chemins sont réservés aux routes éjectées dans une application via `pnpm nocobase plugin eject` afin que les fichiers de routes personnalisés continuent de partager les gardes et services internes du plugin. Le code applicatif et les plugins ordinaires doivent dépendre de `/server`, `/server/tokens` ou `/client`. Consultez [Personnalisation du code source](../plugins/delivery/source-customization.md) pour les limites d'éjection et les règles de compatibilité.
+
+## Documentation associée
+
+- Machine à états du conteneur, identité des tokens et doublures de test : [Conteneur d'injection de dépendances](../framework/dependency-injection.md)
+- Enregistrer et résoudre les services applicatifs côté serveur et client : [Serveur › Services et conteneur](../app/server/services-and-container.md), [Client › Services et conteneur](../app/client/services-and-container.md)
+- Règles de réutilisation des tokens `route-kit` dans les routes de plugins éjectées : [Personnalisation du code source](../plugins/delivery/source-customization.md)

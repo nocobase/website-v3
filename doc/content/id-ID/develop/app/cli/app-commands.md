@@ -227,3 +227,10 @@ pnpm build && node dist/cli/index.js app orders summary --json  # Verifikasi art
 ```
 
 Lihat [Pengujian](../testing.md) untuk helper pengujian lainnya.
+
+## Dokumentasi terkait
+
+- Bangun CLI khusus aplikasi bagi pengguna akhir dari endpoint OpenAPI: [CLI aplikasi](app-cli.md)
+- Daftar lengkap perintah `pnpm nocobase` dan kontrak amplop `--json`: [Referensi CLI](../../reference/cli.md)
+- Perluas topik CLI, perintah dev, dan hook build dari plugin yang dapat digunakan ulang: [Pengembangan plugin › Ekstensi CLI](../../plugins/extensions/cli.md)
+- Penyiapan pengujian terisolasi untuk CLI, server, dan basis data: [Pengujian](../testing.md)

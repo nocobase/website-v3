@@ -150,3 +150,10 @@ Enterprise ergänzt den Host um vollständige Steuerungsebenen-Plugins und aktiv
 - **`@nocobase/app-plugin-multi-app`**: Benutzerarbeitsbereich **My Apps** (`/multiApp/myApps`) und natives SSO über unabhängig bereitgestellte Haupt- und Unteranwendungen hinweg.
 
 Informationen zur Plattformarchitektur und zum Betrieb finden Sie unter [Multi-App](../../manual/platform/multi-app.md).
+
+## Weiterführende Dokumentation
+
+- Verschiebbare `dist/`-Artefakte bauen, native Addons umzielen und Docker-Images erstellen: [Build](build.md)
+- Multi-App-Hosting-Engine, Kaltaktivierung und Embedded-Laufzeitvertrag: [App-Host-Architektur](../framework/app-host.md)
+- Schritt-für-Schritt-Anleitungen für Einzelinstanz- und Cluster-Deployments: [Handbuch › Überblick über das Produktions-Deployment](../../manual/operations/deployment/overview.md), [Handbuch › Überblick über Cluster-Deployments](../../manual/operations/cluster/overview.md)
+- Einrichtung der Enterprise-Multi-App-Plattform und zentrales SSO: [Handbuch › Multi-App](../../manual/platform/multi-app.md)

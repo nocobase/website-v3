@@ -50,5 +50,5 @@ Für die lokale Quellcodeentwicklung sind **Node.js 24+** und **pnpm 11** erford
 
 - **Projekt gerade erstellt und auf der Suche nach dem Full-Stack-Überblick**: Lesen Sie [Projektstruktur](app/start/project-structure.md) und anschließend [Aufbau Ihrer ersten Funktion](app/start/first-feature.md).
 - **Nur einzelne Seiten oder Endpunkte eines offiziellen Plugins anpassen**: Verwenden Sie `pnpm nocobase plugin eject`, um Client-Seiten oder Server-Endpunkte zu überschreiben; siehe [Seiten und Menüs](app/client/pages-and-menus.md) und [Routen](app/server/routes.md).
-- **Ein anwendungsübergreifendes Plugin oder ein Enterprise-Portal paketieren**: Starten Sie mit [Ihr erstes Plugin schreiben](plugins/start/first-plugin.md) oder [Ihr erstes Portal schreiben](portal/start/first-portal.md).
+- **Ein anwendungsübergreifendes Plugin oder ein Enterprise-Portal paketieren**: Starten Sie mit [Ihr erstes Plugin schreiben](plugins/start/first-plugin.md) oder [Ihr erstes Portal entwickeln](portal/start/first-portal.md).
 - **Verträge und Befehle nachschlagen**: Springen Sie direkt zu [Service-Tokens](reference/service-tokens.md), [HTTP-API-Spezifikation](reference/http-api.md), [Konfigurationsreferenz](reference/configuration.md) und [CLI-Referenz](reference/cli.md).

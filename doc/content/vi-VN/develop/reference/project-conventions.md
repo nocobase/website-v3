@@ -204,4 +204,9 @@ packages/
 - **Không commit:** `dist/`, `node_modules/`, `storage/` (dữ liệu runtime bền vững — tự sinh không có nghĩa là có thể xóa bỏ tùy tiện), `database/<connection>/collections/`, `.agents/skills/`, `.claude/skills/`, `config.yml`.
 - **Cần commit:** `config.example.yml` (không chứa bí mật thật), `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.agents/rules/`, `AGENTS.md`, `ai/skills/`, `client/overrides/`, `server/overrides/` và `database/<connection>/metadata/` (cho cơ sở dữ liệu ngoài).
 
-Xem thêm [Tham chiếu cấu hình](configuration.md), [Tham chiếu CLI](cli.md) và [Các gói lõi và plugin](packages-and-plugins.md).
+## Tài liệu liên quan
+
+- Vai trò các thư mục, bí danh đường dẫn và lệnh dự án hằng ngày: [Cấu trúc dự án](../app/start/project-structure.md)
+- Các mục cấu hình tích hợp sẵn, biến môi trường và mã lỗi: [Tham chiếu cấu hình](configuration.md)
+- Tham chiếu đầy đủ lệnh `pnpm nocobase` và định dạng đầu ra JSON: [Tham chiếu CLI](cli.md)
+- Các gói lõi framework và danh sách plugin ứng dụng cài sẵn: [Các gói lõi và plugin](packages-and-plugins.md)

@@ -198,3 +198,10 @@ Pemeriksaan pemecahan masalah yang umum:
 | Rute baru tidak muncul di `my-app --help` | Periksa `describeRoute()` dan pastikan `cliRoute(false)` tidak dipasang, verifikasi izin pengguna, serta periksa `excludedModules` dan `readOnly` |
 | `pnpm nocobase openapi check` melaporkan aksi CLI tidak ada | Tambahkan `...cliRoute({ action: '<resource>/<action>' })` pada setiap rute yang mendeklarasikan `{ runToken: [] }` |
 | Build atau skrip instalasi gagal di Windows native | Target yang didukung adalah macOS dan Linux (`darwin-*`, `linux-*`); jalankan di dalam WSL pada Windows |
+
+## Dokumentasi terkait
+
+- Tulis perintah operasional dan pemeliharaan lokal di bawah `cli/commands/`: [Menulis perintah aplikasi](app-commands.md)
+- Deklarasikan `describeRoute`, `cliRoute`, dan `credentialRouteSecurity` pada rute API: [Rute](../server/routes.md), [Autentikasi](../server/authentication.md)
+- Kemas artefak runner mandiri selama `pnpm build`: [Build](../build.md)
+- Panduan admin untuk mengaktifkan App CLI, akses MCP, dan pengaturan klien: [Panduan › CLI dan MCP](../../../manual/foundation/cli-and-mcp.md)

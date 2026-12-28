@@ -83,4 +83,10 @@ Khi bạn đã sẵn sàng bắt tay xây dựng, hãy theo dõi [Giải phẫu 
 | `pnpm fix` | Tự động sửa lỗi lint và định dạng mã nguồn |
 | `pnpm test` / `pnpm test:e2e` | Chạy kiểm thử đơn vị và tích hợp bằng Vitest, hoặc kiểm thử end-to-end bằng Playwright |
 | `pnpm build` / `pnpm start` | Build bản dựng production `dist/` có thể di chuyển linh hoạt và khởi chạy dịch vụ (xem [Build](../build.md) và [Triển khai](../deployment.md)) |
-| `pnpm nocobase <command>` | Chạy các lệnh CLI của ứng dụng như migration cơ sở dữ liệu, quản lý cấu hình, quản lý plugin và kiểm tra đa ngôn ngữ (chạy `pnpm nocobase --help` để xem toàn bộ lệnh; xem [CLI ứng dụng](../cli/app-cli.md)) |
+| `pnpm nocobase <command>` | Chạy các lệnh CLI của ứng dụng như migration cơ sở dữ liệu, quản lý cấu hình, quản lý plugin và kiểm tra đa ngôn ngữ (chạy `pnpm nocobase --help` để xem toàn bộ lệnh; xem [Tham chiếu CLI](../../reference/cli.md)) |
+
+## Bước tiếp theo
+
+- Theo dõi trọn vẹn một tính năng qua migration, route, phân quyền và trang React: [Giải phẫu tính năng đầu tiên](first-feature.md)
+- Bắt đầu xây dựng mô hình dữ liệu và dịch vụ phía server: [Collection và trường dữ liệu](../database/collections.md), [Dịch vụ và container](../server/services-and-container.md)
+- Tra cứu quy ước thư mục, tệp tự sinh và quy tắc quản lý Git: [Quy ước dự án](../../reference/project-conventions.md)

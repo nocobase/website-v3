@@ -209,3 +209,10 @@ export function DraftOrdersBadge() {
 - **层级隔离**：应用代码声明 `layer: 'extension'` 或插件声明 `layer: 'root' | 'application'` 均会在启动时抛错。
 - **同层拓扑排序**：`before` 与 `after` 必须使用完整包限定 ID（`<packageName>:<name>`），不可跨层引用，存在循环依赖会直接抛错。
 - **QueryClient 位于最内层**：由于 `<RoutesQueryClientProvider>` 处于所有 `reactProviders` 的最内层，**任何 React Provider 内部都无法直接读取路由页面的 TanStack Query 缓存**；跨路由共享数据请通过客户端服务或路由内部组件访问。
+
+## 相关文档
+
+- 服务端服务注册、容器解析与 `ServiceProvider` 生命周期：[服务端 › 服务与容器](../server/services-and-container.md)
+- 声明应用前端页面、嵌套路由与导航菜单：[页面与菜单](pages-and-menus.md)
+- 底层容器状态机、Token 身份与三端启动阶段屏障：[依赖注入容器](../../framework/dependency-injection.md)、[启动生命周期](../../framework/startup-lifecycle.md)
+- 客户端与服务端框架及内置插件服务 Token 速查：[服务 Token 索引](../../reference/service-tokens.md)

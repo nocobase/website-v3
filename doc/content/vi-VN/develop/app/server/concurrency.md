@@ -192,9 +192,7 @@ Bốn ràng buộc quan trọng khi dùng khóa phân tán Redis trên productio
 
 ## Tài liệu liên quan
 
-- [Giao dịch](../database/transactions.md): ranh giới giao dịch cơ sở dữ liệu, ràng buộc duy nhất và khóa lạc quan
-- [Message broker](message-broker.md): điều phối outbox relay đa instance bằng khóa đồng thời
-- [Cache](cache.md): gộp lượt tải đồng thời trong tiến trình và bộ nhớ đệm Redis dùng chung bản Enterprise
-- [Cấu hình](configuration.md): tệp cấu hình, che ẩn bí mật và ánh xạ biến môi trường
-- [Service tokens](../../reference/service-tokens.md): tra cứu nhanh đường dẫn import cho các service token cốt lõi và plugin
-- [Tổng quan triển khai cụm](../../../manual/operations/cluster/overview.md): kiểm tra mức độ sẵn sàng cụm bản Enterprise và hạ tầng dùng chung
+- Ranh giới giao dịch cơ sở dữ liệu, ràng buộc duy nhất và khóa lạc quan: [Giao dịch](../database/transactions.md)
+- Bộ chuyển tiếp outbox đa instance sử dụng khóa dùng chung: [Message broker](message-broker.md)
+- Gộp truy vấn cache trong tiến trình và bộ nhớ đệm Redis dùng chung bản Enterprise: [Cache](cache.md)
+- Kiểm tra mức sẵn sàng cụm Enterprise và hạ tầng Redis dùng chung: [Sổ tay › Tổng quan triển khai cụm](../../../manual/operations/cluster/overview.md)

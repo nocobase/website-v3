@@ -240,9 +240,7 @@ Trình khởi tạo cấu hình sẵn cặp `imports` và `publishConfig.imports
 
 ## Bước tiếp theo
 
-- Tìm hiểu quy ước API portal, service phía server và phụ thuộc giữa các portal: [Mở rộng Server](../extensions/server.md)
-- Tùy chỉnh trang portal, menu điều hướng, `PortalLayout` và `usePortalApi()`: [Mở rộng Client](../extensions/client.md)
-- Thêm collection của portal, migration trên kết nối định danh và seed cài đặt: [Mở rộng cơ sở dữ liệu](../extensions/database.md)
-- Tái sử dụng lệnh CLI, phân mục cấu hình ứng dụng và phạm vi đa ngôn ngữ của portal: [Mở rộng CLI](../extensions/cli.md), [Mở rộng cấu hình](../extensions/configuration.md), [Mở rộng đa ngôn ngữ](../extensions/i18n.md)
-- Đi sâu vào bề mặt phân quyền, chính sách bản ghi và cơ chế điều khiển vòng đời từ ứng dụng chủ: [Phân quyền và ranh giới](../permissions-and-isolation.md), [Vòng đời và tích hợp ứng dụng chủ](../lifecycle-and-host.md)
-- Viết kiểm thử cho portal và xác minh quy trình build ứng dụng: [Kiểm thử](../delivery/testing.md), [Build và xuất bản](../delivery/build-and-publish.md)
+- Triển khai API nghiệp vụ, dịch vụ, bố cục và menu của portal: [Mở rộng Server](../extensions/server.md), [Mở rộng Client](../extensions/client.md)
+- Bổ sung migration cơ sở dữ liệu, cấu hình, đa ngôn ngữ và lệnh CLI cho portal: [Mở rộng cơ sở dữ liệu](../extensions/database.md), [Mở rộng cấu hình](../extensions/configuration.md), [Mở rộng đa ngôn ngữ](../extensions/i18n.md), [Mở rộng CLI](../extensions/cli.md)
+- Nắm vững ranh giới phân quyền, cô lập dữ liệu và vòng đời trên ứng dụng chủ: [Phân quyền và ranh giới](../permissions-and-isolation.md), [Vòng đời và tích hợp ứng dụng chủ](../lifecycle-and-host.md)
+- Kiểm thử vòng đời portal và đóng gói phát hành: [Kiểm thử](../delivery/testing.md), [Build và xuất bản](../delivery/build-and-publish.md)

@@ -433,9 +433,7 @@ describe('cycle de vie de paiement de commande', () => {
 
 ## Documentation associée
 
-- [Tâches en arrière-plan](jobs.md) : utilisation de `jobExecutorServiceToken`, `JobExecutor` et `ScheduleExecutor`
-- [Temps réel](realtime.md) : relier `runtime.onChange()` aux abonnements frontend en direct
-- [Routes](routes.md) : réponses d'erreur `ApiError` standard et conventions d'endpoints d'écriture idempotents
-- [Transactions](../database/transactions.md) et [Événements de modification de données](../database/events.md) : périmètres transactionnels et précautions sur les écouteurs de mutation Repository
-- [Cycles de vie des enregistrements](../../../manual/foundation/lifecycles.md) et [Présentation](../../../manual/foundation/approvals/overview.md) : consultation des workflows dans l'interface d'administration et choix entre cycles de vie et plugin de validations
-- [Tests](../testing.md) : structuration d'environnements de test applicatifs isolés
+- Exécuter les effets de bord asynchrones des transitions via les tâches en arrière-plan : [Tâches en arrière-plan](jobs.md)
+- Relayer `runtime.onChange()` vers les abonnements temps réel du navigateur : [Temps réel](realtime.md)
+- Frontières de transactions et précautions sur les événements de changement : [Transactions](../database/transactions.md), [Événements de modification de données](../database/events.md)
+- Vue d’ensemble dans l’interface admin entre cycles de vie et workflows de validation : [Manuel › Cycles de vie des enregistrements](../../../manual/foundation/lifecycles.md), [Manuel › Validations](../../../manual/foundation/approvals/overview.md)

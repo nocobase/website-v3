@@ -397,7 +397,7 @@ Menjalankan `pnpm build` otomatis menuliskan `dist/config-manifest.json` dan `di
 ## Dokumentasi terkait
 
 - Pembacaan dua saluran browser dan konfigurasi klien tingkat kode: [Klien › Konfigurasi](../client/configuration.md)
-- Panduan operator untuk `config.yml` dan rotasi kunci utama: [Manual › Konfigurasi](../../../manual/operations/configuration.md)
+- Panduan operator untuk `config.yml` dan rotasi kunci utama: [Panduan › Konfigurasi aplikasi](../../../manual/operations/configuration.md)
 - Konfigurasi plugin dua sisi tanpa templat, varian dinamis, dan migrasi upgrade: [Pengembangan plugin › Ekstensi konfigurasi](../../plugins/extensions/configuration.md)
 - Batas konfigurasi portal dan retensi saat pencopotan: [Pengembangan portal › Ekstensi konfigurasi](../../portal/extensions/configuration.md)
 - Pemuatan lima lapis, mesin rekonsiliasi, penyimpanan terenkripsi, dan sinkronisasi multi-instans: [Pemuatan konfigurasi](../../framework/configuration-loading.md)

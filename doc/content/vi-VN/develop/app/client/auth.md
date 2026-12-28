@@ -186,3 +186,10 @@ Plugin cài sẵn `@nocobase/app-plugin-api-keys/client` tự động đăng ký
 - Thêm `'api-key'` (`apiKeyClient()`) vào `clientAuthenticatorTypesToken`, kích hoạt `authClient.apiKey.*`.
 - Thêm `'systemKey'` và `'personalKey'` vào `authorizationSettingsToken.checkSubjects` để mô phỏng trong công cụ Kiểm tra quyền.
 - Gắn `/me/api-keys` và `/settings/api-keys` (`pageAccess('settings.apiKeys')`; thao tác tạo dùng `actionAccess('apiKeys', 'manage')`) đồng thời xuất `API_KEY_ROUTES` và các hàm hỗ trợ thời hạn hết hiệu lực.
+
+## Tài liệu liên quan
+
+- Lớp bảo vệ xác thực, bộ xác thực, API key và quản lý người dùng phía server: [Xác thực](../server/authentication.md)
+- Khai báo quyền, lớp bảo vệ route và quy tắc dữ liệu bốn lớp phía server: [Phân quyền](../server/authorization.md)
+- Gắn tùy chọn `auth` và `authz` cho route trang và mục cài đặt: [Trang và menu](pages-and-menus.md)
+- Xử lý nhất quán phản hồi `401` / `403` và lỗi từ API client: [Yêu cầu API](api-requests.md)

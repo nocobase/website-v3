@@ -199,3 +199,10 @@ export default defineClientRouteComponentOverrides([
 | `navigation` | Seite / Gruppe | `{ title, icon?, order?, badge?, hidden? }` |
 | `parent` | Paketübergreifendes Einhängen | Ziel-`routeId` einer Gruppe oder Layout-Seite (reine Namen adressieren gemeinsame Einstellungskategorien) |
 | `category` / `kind` / `submenu` / `defaultOpen` | Reine Einstellungsgruppe | Kategorien auf oberster Ebene nutzen `category: true`; Untergruppen erfordern `kind: 'module' | 'submenu'` |
+
+## Weiterführende Dokumentation
+
+- Seiten nach shadcn-Konventionen und mit NocoBase UI Library-Blöcken bauen: [Frontend-Komponenten](components.md)
+- Routen mit `auth`- und `authz`-Guards schützen und Berechtigungen in der UI prüfen: [Authentifizierung und Autorisierung](auth.md)
+- Navigationstitel, Breadcrumbs und Seitentexte übersetzen: [Internationalisierung](i18n.md)
+- Handbuch zu den Standard-Layoutbereichen und der Menüstruktur: [Handbuch › Seiten und Menüs](../../../manual/foundation/pages-and-menus.md)

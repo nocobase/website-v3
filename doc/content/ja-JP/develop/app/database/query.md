@@ -184,3 +184,9 @@ const totalRow = await countQuery.executeTakeFirst();
 - **接続レベルの命名正規化**：Query は接続に対して相対的な論理識別子（`orders`、`orderNo` など）を受け取り、接続の `underscored` と `tablePrefix` を自動適用します。接続プレフィックスを手動で連結しないでください。なお、Collection レベルの局所的な `tablePrefix` 上書きは参照しません。
 - **`BIGINT` は文字列で返却**：既定ドライバでは、`Number.MAX_SAFE_INTEGER` を超える場合の精度劣化を防ぐため、物理 `BIGINT` 列（エイリアスや結合列を含む）は一律に正確な文字列として返されます。SQLite の自動採番 `INTEGER` 列は Query 層では論理 `bigInt` と区別できないため、Collection の論理型に従ったデコードが必要な場合は Repository を使用してください。
 - **`DECIMAL` は文字列で返却**：`DECIMAL` 列および集計結果は一律に文字列または `null` で返されます（末尾ゼロ形式の強制統一は行わないため、たとえば `'42.00'` と `'42'` は数値として等価です）。金額などを不用意に `Number()` で強制変換しないでください。
+
+## 関連ドキュメント
+
+- 通常の業務 CRUD、リレーション読み込み、権限ポリシー適用：[Repository によるデータ読み書き](repositories.md)
+- データベースとトランザクション内で複数クエリを一括実行する：[トランザクション](transactions.md)
+- データベース方言の差異、接続ドライバー、外部データベース参照：[データベース接続と方言](connections-and-dialects.md)、[外部データベースの接続](external-databases.md)

@@ -147,3 +147,10 @@ Lorsque plusieurs portails partagent une base de données hôte et référencent
 - **Partager une base de données ne contourne jamais l'autorisation** : même lorsque deux portails partagent une même connexion nommée, chaque lecture et écriture doit appliquer les permissions de l'appelant et les périmètres de données via `c.var.authz.policy(...)` et `repository.withPolicy(policy)`. Déclarer `dependencies` n'accorde jamais d'accès aux données.
 
 Une fois les migrations et la persistance implémentées, vérifiez l'application/annulation des migrations, les flux de création et de lecture ainsi que les refus d'accès non autorisés sur une véritable base de données de test (voir [Tests](../delivery/testing.md)).
+
+## Documentation associée
+
+- Consommer les tables partagées entre portails via `ServiceToken` et `dependencies` : [Extensions serveur](server.md)
+- Cycle de vie en six états, reprises après échec et conservation des données : [Cycle de vie et hôte](../lifecycle-and-host.md)
+- Tester les migrations de portail, la réexécution de seeds et les limites de persistance : [Tests](../delivery/testing.md)
+- Modèles généraux de migration et tests `describeMigration()` : [Migrations de base de données](../../app/database/migrations.md)

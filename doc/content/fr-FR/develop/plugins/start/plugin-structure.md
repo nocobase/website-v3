@@ -159,6 +159,7 @@ Compilez un plugin individuel avec `pnpm --filter <package> build`, ou compilez 
 
 ## Étapes suivantes
 
-- Approfondissez chaque capacité d'extension d'exécution : [Extensions de base de données](../extensions/database.md), [Extensions serveur](../extensions/server.md), [Extensions client](../extensions/client.md), [Extensions de configuration](../extensions/configuration.md), [Extensions d'internationalisation](../extensions/i18n.md), [Extensions CLI](../extensions/cli.md)
-- Ouvrez la personnalisation du code source, les Skills de plugin, les tests et la publication : [Personnalisation du code source](../delivery/source-customization.md), [Skills de plugin](../delivery/plugin-skills.md), [Tests](../delivery/testing.md), [Build et publication](../delivery/build-and-publish.md)
-- Consultez toutes les options CLI de `@nocobase/create-plugin` : [Référence CLI](../../reference/cli.md)
+- Implémenter les extensions serveur, client et base de données d’un plugin : [Extensions serveur](../extensions/server.md), [Extensions client](../extensions/client.md), [Extensions de base de données](../extensions/database.md)
+- Ajouter configuration sans modèle, internationalisation et commandes CLI : [Extensions de configuration](../extensions/configuration.md), [Extensions d'internationalisation](../extensions/i18n.md), [Extensions CLI](../extensions/cli.md)
+- Déclarer les unités éjectables, rédiger les Skills, tester et publier : [Personnalisation du code source](../delivery/source-customization.md), [Skills de plugin](../delivery/plugin-skills.md), [Tests](../delivery/testing.md), [Build et publication](../delivery/build-and-publish.md)
+- Toutes les options CLI pour la création et gestion des plugins : [Référence CLI](../../reference/cli.md)

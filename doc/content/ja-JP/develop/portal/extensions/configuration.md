@@ -100,5 +100,5 @@ const routes: AppApiRouteContribution<AppPluginApplication> = definePortalApiRou
 ## 関連ドキュメント
 
 - 両端ゼロテンプレート設定ファクトリ、上書きルール、動的変種、アップグレード移行：[プラグイン開発 › 設定拡張](../../plugins/extensions/configuration.md)
-- アプリ側のサーバーおよびクライアント設定の基礎：[サーバー設定](../../app/server/configuration.md)、[クライアント設定](../../app/client/configuration.md)
+- アプリ側のサーバーおよびクライアント設定の基礎：[サーバー › 設定](../../app/server/configuration.md)、[クライアント › 設定](../../app/client/configuration.md)
 - ポータルのサーバー入口とデータベース拡張：[サーバー拡張](server.md)、[データベース拡張](database.md)

@@ -139,9 +139,9 @@ Selanjutnya atur `config.store.type` dan `config.notifier.adapter` ke `'nacos'` 
 
 ## Dokumentasi terkait
 
-- Mendeklarasikan dan membaca konfigurasi di aplikasi: [Konfigurasi server](../app/server/configuration.md), [Konfigurasi klien](../app/client/configuration.md)
-- Konfigurasi plugin tanpa templat, varian dinamis, dan migrasi: [Ekstensi konfigurasi](../plugins/extensions/configuration.md)
-- Penyiapan `config.yml` produksi dan rotasi kunci utama: [Konfigurasi aplikasi](../../manual/operations/configuration.md)
+- Mendeklarasikan dan membaca konfigurasi di aplikasi: [Server › Konfigurasi](../app/server/configuration.md), [Klien › Konfigurasi](../app/client/configuration.md)
+- Konfigurasi plugin tanpa templat, varian dinamis, dan migrasi: [Pengembangan plugin › Ekstensi konfigurasi](../plugins/extensions/configuration.md)
+- Penyiapan `config.yml` produksi dan rotasi kunci utama: [Panduan › Konfigurasi aplikasi](../../manual/operations/configuration.md)
 - Seluruh 29 bagian templat default, batas kapasitas, dan kode galat: [Referensi konfigurasi](../reference/configuration.md)
 - Startup server dua tahap dan penghalang fase: [Siklus hidup startup](startup-lifecycle.md)
 - Konfigurasi plugin tiga runtime dan perakitan kontribusi: [Perakitan plugin](plugin-assembly.md)

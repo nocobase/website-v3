@@ -141,3 +141,10 @@ Jalankan tiga pemeriksaan setelah mengubah tema atau merek:
 1. Jalankan `pnpm test` untuk memverifikasi `tests/client/theme-tokens.test.ts`.
 2. Jalankan `pnpm lint` untuk memastikan halaman bisnis tidak memuat warna hardcoded atau nilai spasi arbitrer.
 3. Periksa mode terang/gelap di seluruh preset `compact`, `default`, dan preset kustom pada tabel, sakelar, dialog, lencana status, dan panel merek halaman masuk.
+
+## Dokumentasi terkait
+
+- Konvensi komponen, berkas dasar terlindungi, dan integrasi UI Library: [Komponen frontend](components.md)
+- Baca konfigurasi runtime `client.app.*` untuk branding dan tema bawaan: [Konfigurasi](configuration.md)
+- Konfigurasikan varian sidebar, tata letak halaman, dan struktur navigasi: [Halaman dan menu](pages-and-menus.md)
+- Panduan admin untuk mengubah logo, watermark, tema bawaan, dan gaya sidebar: [Panduan › Tampilan](../../../manual/foundation/appearance.md)

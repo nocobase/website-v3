@@ -228,3 +228,10 @@ Couvrez ces quatre points dans vos tests unitaires et d'intégration :
 2. **États de liste** : vérifiez que `401`, `403`, `500`, une liste vide et des filtres sans résultat produisent la sortie `resolveListState` attendue et effacent les données obsolètes sur `401/403`.
 3. **Soumission idempotente et reprise** : simulez un `503 REQUEST_TIMEOUT` ou une réponse perdue pour vérifier que les brouillons et `pending` persistent, que les relances réutilisent exactement le même `Idempotency-Key` et que le succès nettoie `sessionStorage`.
 4. **Compatibilité HTTP simple** : vérifiez que `createUuid()` et le repli de `copyText()` fonctionnent hors contexte sécurisé et signalent le résultat via `toaster.show(...)`.
+
+## Documentation associée
+
+- Définir les routes serveur, la validation Zod et `executeIdempotentMutation` : [Routes](../server/routes.md)
+- Enveloppes de réponse, codes d’erreur, pagination et en-tête `Idempotency-Key` : [Spécification de l'API HTTP](../../reference/http-api.md)
+- Actualiser automatiquement le cache TanStack Query via les événements WebSocket : [Abonnements temps réel](realtime.md)
+- État de session client et contrôles de permissions autour des appels API : [Authentification et autorisation](auth.md)

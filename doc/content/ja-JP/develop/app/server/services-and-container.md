@@ -272,7 +272,7 @@ await this.withApp(async ({ app }) => {
 ## 関連ドキュメント
 
 - 低レベルコンテナのステートマシン、トークン同一性、テストダブル：[依存性注入コンテナ](../../framework/dependency-injection.md)
-- `ServiceProvider` フェーズバリアと 3 ランタイムの起動・終了順序：[起動ライフサイクル](../../framework/startup-lifecycle.md)
+- `ServiceProvider` フェーズバリアと 3 ランタイムの起動と終了の順序：[起動ライフサイクル](../../framework/startup-lifecycle.md)
 - フレームワークおよび公式プラグイントークンの全量検索：[サービストークン一覧](../../reference/service-tokens.md)
-- クライアント側のサービス登録と状態購読：[クライアントのサービスとコンテナ](../client/services-and-container.md)
+- クライアント側のサービス登録と状態購読：[クライアント › サービスとコンテナ](../client/services-and-container.md)
 - HTTP ルート定義、入力検証、権限ガード：[ルート](routes.md)、[認可](authorization.md)

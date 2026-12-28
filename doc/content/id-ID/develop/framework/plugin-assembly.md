@@ -134,7 +134,7 @@ Dibangun di atas composition root eksplisit, CLI menyediakan tiga mekanisme orke
 - Penghalang fase dan urutan startup tiga runtime: [Siklus hidup startup](startup-lifecycle.md)
 - Mesin status container dan penyelarasan token lintas paket: [Container dependency injection](dependency-injection.md)
 - Penggabungan konfigurasi lima lapisan, konfigurasi plugin tanpa templat, dan varian: [Pemuatan konfigurasi](configuration-loading.md)
-- Mendeklarasikan konfigurasi plugin, penggantian lintas plugin, dan migrasi: [Ekstensi konfigurasi](../plugins/extensions/configuration.md)
+- Mendeklarasikan konfigurasi plugin, penggantian lintas plugin, dan migrasi: [Pengembangan plugin › Ekstensi konfigurasi](../plugins/extensions/configuration.md)
 - Tata letak direktori plugin, permukaan ekspor, dan metadata manifes: [Struktur plugin](../plugins/start/plugin-structure.md)
 - Mengambil alih halaman plugin dan rute server dengan `plugin eject`: [Kustomisasi kode sumber](../plugins/delivery/source-customization.md)
 - Inventaris paket inti dan plugin bawaan: [Paket inti dan plugin](../reference/packages-and-plugins.md)

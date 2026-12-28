@@ -433,9 +433,7 @@ describe('order payment lifecycle', () => {
 
 ## 関連ドキュメント
 
-- [バックグラウンドジョブ](jobs.md)：`jobExecutorServiceToken`、`JobExecutor`、`ScheduleExecutor` の使い方
-- [リアルタイム通信](realtime.md)：`runtime.onChange()` をフロントエンドのリアルタイム購読へ橋渡しする方法
-- [ルート](routes.md)：標準の `ApiError` エラー返却と冪等書き込み API の規約
-- [トランザクション](../database/transactions.md) と [データ変更イベント](../database/events.md)：データベーストランザクション境界とリポジトリ変更リスナーの注意点
-- [レコードライフサイクル](../../../manual/foundation/lifecycles.md) と [概要](../../../manual/foundation/approvals/overview.md)：管理画面でのフロー確認と承認プラグインとの使い分け
-- [テスト](../testing.md)：アプリ分離テスト環境の構成方法
+- 状態遷移後の非同期副作用をバックグラウンドジョブで実行する：[バックグラウンドジョブ](jobs.md)
+- `runtime.onChange()` の状態変化をフロントエンドのリアルタイム購読へ連携する：[リアルタイム通信](realtime.md)
+- データベーストランザクション境界とデータ変更イベントの注意点：[トランザクション](../database/transactions.md)、[データ変更イベント](../database/events.md)
+- 管理画面での業務フロー確認と承認プラグインの使い分け：[マニュアル › レコードライフサイクル](../../../manual/foundation/lifecycles.md)、[マニュアル › 承認](../../../manual/foundation/approvals/overview.md)

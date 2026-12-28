@@ -197,3 +197,10 @@ Tuân thủ hai quy tắc khi chỉnh sửa các tệp đã tách mã nguồn đ
 ```bash
 pnpm nocobase plugin eject --check
 ```
+
+## Tài liệu liên quan
+
+- Quyền truy cập portal, chính sách bản ghi và cơ chế chặn khi portal ngừng hoạt động: [Phân quyền và ranh giới](permissions-and-isolation.md)
+- Migration cơ sở dữ liệu theo vòng đời, khôi phục lỗi và giữ lại dữ liệu khi gỡ: [Mở rộng cơ sở dữ liệu](extensions/database.md)
+- Quy chuẩn chung của `nocobase plugin eject` và kiểm tra tương thích khi nâng cấp: [Tùy biến mã nguồn](../plugins/delivery/source-customization.md)
+- Danh sách kiểm tra end-to-end cho toàn bộ vòng đời portal: [Kiểm thử](delivery/testing.md)

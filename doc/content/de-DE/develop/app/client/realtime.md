@@ -156,9 +156,7 @@ Außerhalb des React-Komponentenbaums (etwa in einem Client-`ServiceProvider`, e
 
 ## Weiterführende Dokumentation
 
-- [Realtime](../server/realtime.md): Server-Topic-Deklarationen, ressourcenbezogene Neuautorisierung, Veröffentlichung nach Commit und Enterprise-Redis-Skalierung
-- [API-Anfragen](api-requests.md): `useApiClient`, Repository-Anfragen, TanStack Query und Formularübermittlungen
-- [Services und Container](services-and-container.md): Client-`ServiceProvider`, Auflösung von Container-Tokens und Start-/Stopp-Lebenszyklus
-- [Konfiguration](configuration.md): Standardwerte unter `client/config/` und die Grenze des Abschnitts `client` in `config.yml`
-- [Authentifizierung und Autorisierung](auth.md): Überwachung des Frontend-Sitzungszustands und Echtzeit-Aktualisierung von Berechtigungen
-- [Service-Tokens](../../reference/service-tokens.md): Schnelle Übersicht der Importpfade für zentrale Client- und Server-Tokens
+- Serverseitige Topic-Deklarationen, Nachautorisierung, Post-Commit-Publishing und Redis-Skalierung: [Realtime](../server/realtime.md)
+- `useApiClient`, Repository-Anfragen, TanStack Query und Formularübermittlung: [API-Anfragen](api-requests.md)
+- Client-`ServiceProvider`, Container-Token-Auflösung und Lebenszyklus: [Services und Container](services-and-container.md)
+- Überwachung des Session-Status und Live-Aktualisierung von Berechtigungen: [Authentifizierung und Autorisierung](auth.md)

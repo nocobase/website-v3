@@ -209,3 +209,10 @@ export function DraftOrdersBadge() {
 - **レイヤー所有の厳格化**：アプリ側で `layer: 'extension'`、またはプラグイン側で `layer: 'root' | 'application'` を宣言すると起動時にエラーになります。
 - **同一レイヤー内のトポロジカル順序**：`before` / `after` にはパッケージ修飾 ID（`<packageName>:<name>`）を使い、別レイヤー参照や循環依存は拒否されます。
 - **QueryClient は最内層**：`<RoutesQueryClientProvider>` はすべての `reactProviders` の内側に配置されるため、**React Provider 内からルートの TanStack Query キャッシュへ直接アクセスできません**。ルート横断の状態共有はクライアントサービスまたはルート配下のコンポーネントで行ってください。
+
+## 関連ドキュメント
+
+- サーバー側のサービス登録、コンテナ解決、`ServiceProvider` ライフサイクル：[サーバー › サービスとコンテナ](../server/services-and-container.md)
+- アプリのフロントエンドページ、ネストルート、ナビゲーションメニュー定義：[ページとメニュー](pages-and-menus.md)
+- 基盤コンテナの状態機械、トークン識別、三端起動フェーズバリア：[依存性注入コンテナ](../../framework/dependency-injection.md)、[起動ライフサイクル](../../framework/startup-lifecycle.md)
+- クライアントおよびサーバーの組み込みサービストークン一覧：[サービストークン一覧](../../reference/service-tokens.md)

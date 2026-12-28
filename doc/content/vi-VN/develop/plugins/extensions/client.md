@@ -188,6 +188,6 @@ pnpm --filter @nocobase/app-plugin-help-center check
 
 ## Tài liệu liên quan
 
-- Hướng dẫn Client cốt lõi: [Trang và menu](../../app/client/pages-and-menus.md), [Client service và container](../../app/client/services-and-container.md), [Thành phần giao diện](../../app/client/components.md)
+- Hướng dẫn Client cốt lõi: [Trang và menu](../../app/client/pages-and-menus.md), [Client › Dịch vụ và container](../../app/client/services-and-container.md), [Component giao diện](../../app/client/components.md)
 - Các hướng dẫn mở rộng plugin đi kèm: [Mở rộng Server](server.md), [Mở rộng cấu hình](configuration.md), [Mở rộng đa ngôn ngữ](i18n.md)
 - Trang có thể eject và cấu trúc thư mục: [Tùy biến mã nguồn](../delivery/source-customization.md), [Cấu trúc plugin](../start/plugin-structure.md)

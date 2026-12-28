@@ -147,3 +147,10 @@ export default seed;
 - **共享数据库不等于绕过权限**：即使两个门户共用同一个命名连接，任何数据读取与写入都必须通过 `c.var.authz.policy(...)` 与 `repository.withPolicy(policy)` 遵守调用方的权限和数据范围，声明 `dependencies` 也不会自动授予数据访问权限。
 
 完成迁移与持久化实现后，请在真实测试数据库中验证正反向迁移、创建读取闭环以及越权拒访路径（详见[测试](../delivery/testing.md)）。
+
+## 相关文档
+
+- 通过 `ServiceToken` 与前置门户 `dependencies` 跨门户协作读取共享表：[服务端扩展](server.md)
+- 门户六态生命周期状态机、失败重试与卸载数据保留语义：[生命周期与宿主](../lifecycle-and-host.md)
+- 在真实测试库验证门户正反向迁移与数据权限边界：[测试](../delivery/testing.md)
+- 通用的数据库迁移写法与 `describeMigration()` 闭环测试：[数据库迁移](../../app/database/migrations.md)

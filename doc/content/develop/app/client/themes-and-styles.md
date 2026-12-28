@@ -141,3 +141,10 @@ Run three checks after theme or branding changes:
 1. Run `pnpm test` to verify `tests/client/theme-tokens.test.ts`.
 2. Run `pnpm lint` to ensure business pages contain no hardcoded colors or arbitrary spacing values.
 3. Inspect light/dark modes across `compact`, `default`, and custom presets on tables, switches, dialogs, status badges, and sign-in branding panels.
+
+## Related documentation
+
+- Component conventions, shadcn overrides, and UI Library integration: [Frontend components](components.md)
+- Read runtime `client.app.*` branding and default theme configuration: [Configuration](configuration.md)
+- Configure sidebar variants, page layouts, and navigation structure: [Pages and menus](pages-and-menus.md)
+- Admin UI guide for logos, watermarks, default themes, and sidebar styles: [Manual › Appearance](../../../manual/foundation/appearance.md)

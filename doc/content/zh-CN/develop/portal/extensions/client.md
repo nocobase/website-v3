@@ -380,3 +380,10 @@ const downloadUrl = resolveAppUrl(
   `api${entry}/materials/${encodeURIComponent(materialId)}/attachments/${encodeURIComponent(fileId)}/file`,
 );
 ```
+
+## 相关文档
+
+- 门户业务接口、领域服务与跨门户依赖声明：[服务端扩展](server.md)
+- 门户 12 语种命名空间与宿主翻译完整性校验：[多语言扩展](i18n.md)
+- 门户准入开关、角色权限配置与数据隔离边界：[权限与边界](../permissions-and-isolation.md)
+- 主应用共用的 shadcn 组件约定与 NocoBase UI Library 规范：[前端组件](../../app/client/components.md)

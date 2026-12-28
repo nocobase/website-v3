@@ -226,3 +226,10 @@ const scopedOrders = db.repository('orders').withPolicy({
 
 - **`connection.withPolicies(policies, principal)`**：在事务中自动延续已绑定的各表策略，同时保留底层连接能力。
 - **`connection.restrict(policies, principal)`**：返回受限数据库句柄，仅允许访问策略表中列出的 Collection，适合传给隔离或不可信模块。
+
+## 相关文档
+
+- 定义逻辑数据表、字段类型与关联关系：[数据表与字段](collections.md)
+- 编写自定义多表联接、CTE 与统计聚合查询：[使用 Query 编写底层查询](query.md)
+- 事务原子边界、乐观锁冲突处理与数据变更事件：[事务](transactions.md)、[数据变更事件](events.md)
+- 从服务端授权守卫生成行级范围与字段白名单策略：[授权](../server/authorization.md)

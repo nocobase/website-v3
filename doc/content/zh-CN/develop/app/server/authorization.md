@@ -437,9 +437,8 @@ pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts tests/
 
 ## 相关文档
 
-- [认证](authentication.md)：四档路由认证守卫、声明式认证器、API 密钥与用户管理
-- [路由](routes.md)：自定义 API、Repository 路由挂载与幂等写操作
-- [认证与授权](../client/auth.md)：前端会话 Hooks、`pageAccess` / `actionAccess` 路由守卫与 `useCan()`
-- [角色与权限](../../../manual/foundation/roles-and-permissions.md)：管理员在后台界面中维护角色与数据规则的操作指南
-- [服务 Token 索引](../../reference/service-tokens.md)：核心与插件服务 Token 导入路径速查
-- [测试](../testing.md)：隔离测试环境与应用安全测试的组织方式
+- 四档路由认证守卫、声明式认证器、API 密钥与用户管理：[认证](authentication.md)
+- 将授权策略绑定到 Repository 读写并约束行级与字段白名单：[使用 Repository 读写数据](../database/repositories.md)
+- 自定义 API 路由、Repository 路由挂载与权限守卫接入：[路由](routes.md)
+- 前端会话状态、`pageAccess` / `actionAccess` 路由守卫与 `useCan()`：[认证与授权](../client/auth.md)
+- 管理员在后台界面中维护角色权限与数据规则的操作指南：[使用手册 › 角色与权限](../../../manual/foundation/roles-and-permissions.md)

@@ -159,6 +159,7 @@ Build satu plugin secara individual dengan `pnpm --filter <package> build`, atau
 
 ## Langkah selanjutnya
 
-- Pelajari perluasan setiap kapabilitas runtime secara mendalam: [Ekstensi basis data](../extensions/database.md), [Ekstensi Server](../extensions/server.md), [Ekstensi Client](../extensions/client.md), [Ekstensi konfigurasi](../extensions/configuration.md), [Ekstensi internasionalisasi](../extensions/i18n.md), [Ekstensi CLI](../extensions/cli.md)
-- Buka kustomisasi kode sumber, Plugin Skills, pengujian, dan publikasi: [Kustomisasi kode sumber](../delivery/source-customization.md), [Plugin Skills](../delivery/plugin-skills.md), [Pengujian](../delivery/testing.md), [Build dan publikasi](../delivery/build-and-publish.md)
-- Lihat seluruh opsi CLI `@nocobase/create-plugin`: [Referensi CLI](../../reference/cli.md)
+- Implementasikan ekstensi server, klien, dan basis data pada plugin: [Ekstensi Server](../extensions/server.md), [Ekstensi Client](../extensions/client.md), [Ekstensi basis data](../extensions/database.md)
+- Tambahkan konfigurasi tanpa templat, internasionalisasi, dan perintah CLI: [Ekstensi konfigurasi](../extensions/configuration.md), [Ekstensi internasionalisasi](../extensions/i18n.md), [Ekstensi CLI](../extensions/cli.md)
+- Deklarasikan unit ejectable, tulis Skills plugin, uji, dan publikasikan paket: [Kustomisasi kode sumber](../delivery/source-customization.md), [Plugin Skills](../delivery/plugin-skills.md), [Pengujian](../delivery/testing.md), [Build dan publikasi](../delivery/build-and-publish.md)
+- Opsi perintah lengkap untuk scaffolding dan pengelolaan siklus hidup plugin: [Referensi CLI](../../reference/cli.md)

@@ -321,3 +321,10 @@ Perhatikan hal-hal yang **tidak** dilakukan oleh `dependencies`:
 - Tidak menggantikan deklarasi `dependencies` atau `peerDependencies` npm di `package.json`.
 
 Untuk uji integrasi server yang mencakup pemanggil anonim, portal belum terpasang, tanpa sakelar utama, tanpa aksi bisnis, pemanggilan yang diizinkan, serta `findUndeclaredApiRoutes(app)`, lihat [Pengujian](../delivery/testing.md).
+
+## Dokumentasi terkait
+
+- Bangun halaman portal, navigasi, dan pemanggilan `usePortalApi()`: [Ekstensi client](client.md)
+- Migrasi portal, eksekusi basis data lintas siklus hidup, dan kepemilikan tunggal tabel: [Ekstensi basis data](database.md)
+- Sakelar akses portal, kebijakan rekaman, dan siklus hidup host: [Izin dan batasan](../permissions-and-isolation.md), [Siklus hidup dan host](../lifecycle-and-host.md)
+- Uji tingkat otorisasi portal dan pemeriksaan rute yang belum dideklarasikan: [Pengujian](../delivery/testing.md)

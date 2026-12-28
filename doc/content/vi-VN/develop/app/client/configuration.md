@@ -210,7 +210,7 @@ Khi quản trị viên điều chỉnh tên ứng dụng, tài nguyên thương 
 
 ## Tài liệu liên quan
 
-- Khai báo cấu hình máy chủ, biến môi trường và cập nhật trực tuyến: [Server > Cấu hình](../server/configuration.md)
-- Cấu hình plugin hai phía không cần mẫu và cơ chế ghi đè: [Phát triển plugin > Mở rộng cấu hình](../../plugins/extensions/configuration.md)
-- Container phía client, các provider và cơ chế nhúng HTML: [Dịch vụ và container](services-and-container.md), [Nạp cấu hình](../../framework/configuration-loading.md)
+- Khai báo cấu hình máy chủ, biến môi trường và cập nhật trực tuyến: [Máy chủ › Cấu hình](../server/configuration.md)
+- Cấu hình plugin hai phía không cần mẫu và cơ chế ghi đè: [Phát triển plugin › Mở rộng cấu hình](../../plugins/extensions/configuration.md)
+- Container phía client, các provider và cơ chế nhúng HTML: [Dịch vụ và container](services-and-container.md), [Tải cấu hình](../../framework/configuration-loading.md)
 - Các mục cấu hình tích hợp sẵn và từ điển khóa `client.*`: [Tham chiếu cấu hình](../../reference/configuration.md)

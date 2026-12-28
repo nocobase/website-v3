@@ -204,4 +204,9 @@ packages/
 - **Ne pas versionner :** `dist/`, `node_modules/`, `storage/` (données persistantes d'exécution — généré ne signifie pas jetable), `database/<connection>/collections/`, `.agents/skills/`, `.claude/skills/`, `config.yml`.
 - **Versionner :** `config.example.yml` (sans vrais secrets), `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `.agents/rules/`, `AGENTS.md`, `ai/skills/`, `client/overrides/`, `server/overrides/` et `database/<connection>/metadata/` (pour les bases externes).
 
-Voir aussi [Référence de configuration](configuration.md), [Référence CLI](cli.md) et [Packages cœur et plugins](packages-and-plugins.md).
+## Documentation associée
+
+- Rôles des répertoires, alias de chemins et commandes quotidiennes : [Structure du projet](../app/start/project-structure.md)
+- Sections de configuration intégrées, variables d’environnement et codes d’erreur : [Référence de configuration](configuration.md)
+- Référence complète des commandes `pnpm nocobase` et de la sortie JSON : [Référence CLI](cli.md)
+- Paquets cœur du framework et plugins applicatifs préinstallés : [Packages cœur et plugins](packages-and-plugins.md)

@@ -228,3 +228,10 @@ Cakup empat pemeriksaan dalam pengujian integrasi dan unit:
 2. **State daftar**: verifikasi bahwa `401`, `403`, `500`, daftar kosong, dan filter tanpa kecocokan terpetakan ke keluaran `resolveListState` yang diharapkan serta menghapus data usang saat `401/403`.
 3. **Pengiriman idempoten dan pemulihan**: simulasikan `503 REQUEST_TIMEOUT` atau respons terputus untuk memastikan draf dan `pending` bertahan, percobaan ulang menggunakan `Idempotency-Key` yang persis sama, dan keberhasilan membersihkan `sessionStorage`.
 4. **Kompatibilitas HTTP biasa**: verifikasi bahwa `createUuid()` dan fallback `copyText()` berjalan di luar konteks aman serta melaporkan umpan balik melalui `toaster.show(...)`.
+
+## Dokumentasi terkait
+
+- Definisikan rute server, validasi Zod, dan `executeIdempotentMutation`: [Rute](../server/routes.md)
+- Amplop respons, kode galat, paginasi, dan header `Idempotency-Key`: [Spesifikasi HTTP API](../../reference/http-api.md)
+- Segarkan cache TanStack Query secara otomatis dari peristiwa topik WebSocket: [Langganan realtime](realtime.md)
+- Status sesi klien dan pemeriksaan izin di sekitar pemanggilan API: [Autentikasi dan otorisasi](auth.md)

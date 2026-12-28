@@ -139,9 +139,9 @@ export class ExternalConfigProvider extends ServiceProvider {
 
 ## 相关文档
 
-- 应用侧声明与读取配置：[服务端配置](../app/server/configuration.md)、[客户端配置](../app/client/configuration.md)
-- 插件零模板配置、动态变体与迁移：[插件配置扩展](../plugins/extensions/configuration.md)
-- 运维部署 `config.yml` 与主密钥轮换：[应用配置](../../manual/operations/configuration.md)
+- 应用侧声明与读取配置：[服务端 › 配置](../app/server/configuration.md)、[客户端 › 配置](../app/client/configuration.md)
+- 插件零模板配置、动态变体与迁移：[开发插件 › 配置扩展](../plugins/extensions/configuration.md)
+- 运维部署 `config.yml` 与主密钥轮换：[使用手册 › 应用配置](../../manual/operations/configuration.md)
 - 默认模板 29 个内置分区、容量上限与错误码：[配置项参考](../reference/configuration.md)
 - 服务端分段启动与阶段屏障：[启动生命周期](startup-lifecycle.md)
 - 插件三端配置与贡献装配：[插件装配机制](plugin-assembly.md)

@@ -78,6 +78,6 @@ Comme `ServiceContainer` refuse de lier deux fois le même token, les doublures 
 
 - Séquence de démarrage des trois runtimes, barrières de phase globales et retour arrière en cas d'échec : [Cycle de vie du démarrage](startup-lifecycle.md)
 - Assemblage des plugins sur trois runtimes et ordonnancement des React Providers : [Assemblage des plugins](plugin-assembly.md)
-- Tokens de services intégrés au framework : [Tokens de services](../reference/service-tokens.md)
-- Guides pratiques applicatifs : [Services serveur et conteneur](../app/server/services-and-container.md), [Services client et conteneur](../app/client/services-and-container.md)
-- Guides d'extension par plugin : [Extensions serveur](../plugins/extensions/server.md), [Extensions client](../plugins/extensions/client.md)
+- Tokens de services intégrés au framework : [Service tokens](../reference/service-tokens.md)
+- Guides pratiques applicatifs : [Serveur › Services et conteneur](../app/server/services-and-container.md), [Client › Services et conteneur](../app/client/services-and-container.md)
+- Guides d'extension par plugin : [Développer des plugins › Extensions serveur](../plugins/extensions/server.md), [Développer des plugins › Extensions client](../plugins/extensions/client.md)

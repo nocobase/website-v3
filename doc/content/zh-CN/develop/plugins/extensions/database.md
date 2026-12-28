@@ -130,6 +130,6 @@ describeMigration('202611040020_notice_data_create_categories', {
 
 ## 相关文档
 
-- 应用侧数据库体系：[数据表与字段](../../app/database/collections.md)、[数据库迁移](../../app/database/migrations.md)、[初始数据与示例数据](../../app/database/seeds.md)、[数据仓储](../../app/database/repositories.md)
+- 应用侧数据库体系：[数据表与字段](../../app/database/collections.md)、[数据库迁移](../../app/database/migrations.md)、[初始数据与示例数据](../../app/database/seeds.md)、[使用 Repository 读写数据](../../app/database/repositories.md)
 - 插件服务端入口与路由权限：[服务端扩展](server.md)
-- 插件结构、测试与发布：[插件结构](../start/plugin-structure.md)、[插件测试](../delivery/testing.md)、[构建与发布](../delivery/build-and-publish.md)
+- 插件结构、测试与发布：[插件结构](../start/plugin-structure.md)、[测试](../delivery/testing.md)、[构建与发布](../delivery/build-and-publish.md)

@@ -190,3 +190,9 @@ Plugin berikut memiliki `nocobase.pluginPolicy: "deprecated"`. Aplikasi yang sud
 - Setiap paket diberi versi secara independen; nomor versi mayor paket saja tidak menunjukkan NocoBase 2 vs 3. Selalu reproduksi pemasangan dari `pnpm-lock.yaml`, dan periksa peer dependencies bersamaan saat melakukan upgrade.
 - Buat aplikasi baru dengan `pnpm create @nocobase/app@beta` (`@nocobase/create-app`) dan plugin baru dengan `pnpm create @nocobase/plugin@beta` (`@nocobase/create-plugin`); aplikasi Multi-portal Enterprise juga dapat membuat kerangka portal bisnis dengan `@nocobase/create-portal`.
 - Lihat [Referensi CLI](cli.md) untuk `plugin register`, `plugin unregister`, `plugin remove`, `plugin update`, `plugin inspect`, dan `plugin eject`, serta [Deployment](../app/deployment.md) untuk menggabungkan Redis, RabbitMQ, Snowflake Worker, dan Cluster Readiness pada deployment multi-instans.
+
+## Dokumentasi terkait
+
+- Daftarkan, perbarui, periksa, dan eject plugin melalui perintah `pnpm nocobase`: [Referensi CLI](cli.md)
+- Cara plugin dirakit lintas titik masuk klien, server, basis data, dan CLI: [Perakitan plugin](../framework/plugin-assembly.md)
+- Kombinasikan plugin terdistribusi Enterprise untuk deployment multi-instans: [Deployment](../app/deployment.md)

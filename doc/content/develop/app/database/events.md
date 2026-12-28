@@ -313,3 +313,10 @@ Repository change events deliver only **inside the current process that executed
 | `afterCommit` invalidates shared [Cache](../server/cache.md) (such as Redis) | Valid | Cache is shared across nodes, and pairing with `keys: false` avoids row-locking overhead |
 | `afterCommit` pushes [Realtime](../server/realtime.md) messages | Deployment-dependent | Reaches all connected clients when the realtime service is configured with cross-node distribution |
 | `afterCommit` clears an in-process memory cache | Invalid | Takes effect only on the node that handled the write while other nodes keep stale entries; switch to a shared cache |
+
+## Related documentation
+
+- Database transaction boundaries and `afterCommit` / `afterRollback` callbacks: [Transactions](transactions.md)
+- Repository write methods that emit change events: [Reading and writing with Repository](repositories.md)
+- Hand off post-commit work reliably with background jobs or transactional outbox: [Background jobs](../server/jobs.md), [Message broker](../server/message-broker.md)
+- Invalidate shared cache entries and push realtime UI updates after commit: [Cache](../server/cache.md), [Realtime](../server/realtime.md)

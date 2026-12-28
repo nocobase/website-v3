@@ -411,4 +411,4 @@ pnpm build
 
 - Review the full directory layout, all 12 `--with` capabilities, exports, and dependency rules: [Plugin structure](plugin-structure.md)
 - Add database tables, server permissions, custom configuration, or CLI commands: [Database extensions](../extensions/database.md), [Server extensions](../extensions/server.md), [Client extensions](../extensions/client.md), [Configuration extensions](../extensions/configuration.md)
-- Share and version across multiple apps: [Building and publishing](../delivery/build-and-publish.md)
+- Share and version across multiple apps: [Build and publish](../delivery/build-and-publish.md)

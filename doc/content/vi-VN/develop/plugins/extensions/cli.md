@@ -183,5 +183,5 @@ pnpm build && node dist/cli/index.js notice preview --text "Hello" --json
 ## Tài liệu liên quan
 
 - Lệnh `app` thuộc ứng dụng: [Viết lệnh ứng dụng](../../app/cli/app-commands.md)
-- Tài liệu tham khảo CLI tích hợp sẵn và lớp bọc JSON: [Tài liệu tham khảo CLI](../../reference/cli.md)
+- Tài liệu tham khảo CLI tích hợp sẵn và lớp bọc JSON: [Tham chiếu CLI](../../reference/cli.md)
 - Cấu trúc và kiểm thử: [Cấu trúc plugin](../start/plugin-structure.md), [Kiểm thử](../delivery/testing.md)

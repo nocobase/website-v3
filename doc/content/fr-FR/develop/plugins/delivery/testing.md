@@ -140,3 +140,10 @@ pnpm build
 | Exports publics ou publication externe | Vérifier les tables d'exports, les catégories de dépendances et le contenu de l'archive via `pnpm pack`, et valider l'installation dans une application distincte |
 
 > `pnpm nocobase plugin inspect` ne lit que les métadonnées statiques d'enregistrement et ne peut pas remplacer les tests ni la vérification au runtime. Ensuite, consultez [Build et publication](build-and-publish.md).
+
+## Documentation associée
+
+- Vérifier les exports du tarball et publier vers un registre privé : [Build et publication](build-and-publish.md)
+- Structure du paquet, exports appariés et règles de dépendances : [Structure d'un plugin](../start/plugin-structure.md)
+- Valider les manifestes `nocobase.ejectable` et la compatibilité des routes éjectées : [Personnalisation du code source](source-customization.md)
+- Infrastructure de tests Vitest et Playwright côté application hôte : [Tests](../../app/testing.md)

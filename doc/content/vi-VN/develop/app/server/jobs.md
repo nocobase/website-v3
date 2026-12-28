@@ -369,8 +369,7 @@ Kịch bản tiêu thụ cạnh tranh đa instance và khôi phục khi sự c�
 
 ## Tài liệu liên quan
 
-- [Bộ lập lịch](scheduler.md): Giao diện quản trị lịch định kỳ, lease chống chồng lấn phân tán, lịch sử chạy và cấu hình trực tuyến
-- [Hàng đợi](queues.md): Hàng đợi tác vụ hỗ trợ độ trễ, ưu tiên, khử trùng lặp và giới hạn tần suất toàn cục
-- [Message broker](message-broker.md): Sự kiện bất đồng bộ liên module dựa trên Outbox giao dịch và Inbox lũy đẳng
-- [Danh mục Service token](../../reference/service-tokens.md): Tra cứu nhanh đường dẫn import cho các service token cốt lõi và plugin
-- [Kiểm thử](../testing.md): Môi trường kiểm thử cô lập và tổ chức kiểm thử tích hợp
+- Tác vụ định kỳ có giao diện quản trị, khóa phân tán chống chạy trùng và lịch sử chạy: [Bộ lập lịch](scheduler.md)
+- Hàng đợi hỗ trợ trì hoãn, mức ưu tiên, chống trùng lặp và giới hạn tốc độ toàn cụm: [Hàng đợi](queues.md)
+- Outbox theo giao dịch và inbox bất biến cho sự kiện nghiệp vụ liên mô-đun: [Message broker](message-broker.md)
+- Kiểm tra mức sẵn sàng cụm và cấu hình Redis dùng chung cho bản Enterprise: [Sổ tay › Tổng quan triển khai cụm](../../../manual/operations/cluster/overview.md)

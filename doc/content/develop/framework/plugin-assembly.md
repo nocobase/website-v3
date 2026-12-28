@@ -134,7 +134,7 @@ Built around explicit composition roots, the CLI provides three automated source
 - Phase barriers and three-runtime startup order: [Startup lifecycle](startup-lifecycle.md)
 - Container state machine and cross-package token alignment: [Dependency injection container](dependency-injection.md)
 - Five-layer config merging, zero-template plugin config, and variants: [Configuration loading](configuration-loading.md)
-- Declaring plugin config, cross-plugin replacement, and migrations: [Configuration extensions](../plugins/extensions/configuration.md)
+- Declaring plugin config, cross-plugin replacement, and migrations: [Developing plugins › Configuration extensions](../plugins/extensions/configuration.md)
 - Plugin directory layout, export surfaces, and manifest metadata: [Plugin structure](../plugins/start/plugin-structure.md)
 - Taking over plugin pages and server routes with `plugin eject`: [Source customization](../plugins/delivery/source-customization.md)
 - Core package inventory and built-in plugins: [Core packages and plugins](../reference/packages-and-plugins.md)

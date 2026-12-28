@@ -209,3 +209,10 @@ Three hard rules govern `reactProviders`:
 - **Strict layer ownership**: declaring `layer: 'extension'` in application code or `layer: 'root' | 'application'` in a plugin throws at startup.
 - **Same-layer topological ordering**: `before` and `after` require package-qualified IDs (`<packageName>:<name>`), cannot reference providers in another layer, and reject cycles.
 - **Innermost QueryClient**: because `<RoutesQueryClientProvider>` wraps routes inside all `reactProviders`, **React Providers cannot read the routes' TanStack Query cache**. Share cross-route state through client services or components mounted inside routes.
+
+## Related documentation
+
+- Server-side dependency injection container and `ServiceProvider` lifecycle: [Server › Services and container](../server/services-and-container.md)
+- Declare application pages, nested routes, and navigation menus: [Pages and menus](pages-and-menus.md)
+- Underlying container state machine, token identity, and startup barriers: [Dependency injection container](../../framework/dependency-injection.md), [Startup lifecycle](../../framework/startup-lifecycle.md)
+- Lookup table for built-in client and server service tokens: [Service tokens](../../reference/service-tokens.md)

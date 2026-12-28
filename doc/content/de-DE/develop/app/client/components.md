@@ -159,3 +159,10 @@ Die folgenden **7** Dateien in `client/components/ui/` enthalten NocoBase-Integr
 7. **`sidebar.tsx`** (exportiert `SidebarExpandedScope`, erforderlich für den Dialogmodus der persönlichen Einstellungen)
 
 Prüfen Sie bei Upgrades von Upstream-Primitives die Änderungen mit `pnpm exec shadcn diff <name>`, führen Sie sie manuell zusammen und verifizieren Sie das Ergebnis mit `pnpm lint` und `pnpm test`.
+
+## Weiterführende Dokumentation
+
+- Semantische Theme-Tokens, Hell-/Dunkelmodus und Dichtevoreinstellungen: [Themes und Stile](themes-and-styles.md)
+- Routen, Layouts, Dialoge, Drawer und Menüeinträge registrieren: [Seiten und Menüs](pages-and-menus.md)
+- Komponentenbeschriftungen, Toast-Meldungen und Leerzustände übersetzen: [Internationalisierung](i18n.md)
+- Überblick über die Blöcke und Nutzung der NocoBase UI Library: [Handbuch › UI-Komponentenbibliothek](../../../manual/foundation/ui-components.md)

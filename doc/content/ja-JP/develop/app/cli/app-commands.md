@@ -227,3 +227,10 @@ pnpm build && node dist/cli/index.js app orders summary --json  # 本番ビル�
 ```
 
 テスト支援ツールの詳細は [テスト](../testing.md) を参照してください。
+
+## 関連ドキュメント
+
+- OpenAPI エンドポイントから利用者向けのアプリ専用 CLI を生成する：[アプリ専用 CLI](app-cli.md)
+- 組み込み `pnpm nocobase` コマンド一覧と `--json` 出力規約：[CLI リファレンス](../../reference/cli.md)
+- プラグインから CLI トピック、開発コマンド、ビルドフックを拡張する：[プラグイン開発 › CLI 拡張](../../plugins/extensions/cli.md)
+- CLI、サーバー、データベースの隔離テスト構成：[テスト](../testing.md)

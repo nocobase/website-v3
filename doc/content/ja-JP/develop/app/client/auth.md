@@ -186,3 +186,10 @@ export function OrderToolbar({ orderId }: { orderId: string }) {
 - `clientAuthenticatorTypesToken` に `'api-key'`（`apiKeyClient()`）を登録し、`authClient.apiKey.*` を有効化。
 - `authorizationSettingsToken.checkSubjects` に `'systemKey'` と `'personalKey'` を追加し、権限チェック画面で API キーを直接検証可能に。
 - 個人設定 `/me/api-keys` とシステム設定 `/settings/api-keys`（`pageAccess('settings.apiKeys')`、作成子ルートは `actionAccess('apiKeys', 'manage')`）をマウントし、`API_KEY_ROUTES` と有効期限ヘルパーをエクスポート。
+
+## 関連ドキュメント
+
+- サーバー側の認証ガード、宣言的認証器、API キー、ユーザー管理：[認証](../server/authentication.md)
+- サーバー側の権限リソース定義、ルートガード、4 層データルール：[認可](../server/authorization.md)
+- フロントエンドルートや設定メニューへの `auth` と `authz` の設定：[ページとメニュー](pages-and-menus.md)
+- API リクエストと一覧状態機械での `401` / `403` エラー処理：[API リクエスト](api-requests.md)

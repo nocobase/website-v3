@@ -228,3 +228,9 @@ Prüfen Sie vor der Auslieferung mit einer regulären Fachrolle (niemals mit `ro
 2. Ist `portalAccess` eingeschaltet, aber keine einzige Seite freigegeben, wird das Öffnen von `/portals/<key>` verweigert.
 3. Mit alleinigem Seitenzugriff öffnet sich die Seite, während API-Anfragen `403` zurückgeben; mit alleinigen Geschäftsaktionen lässt sich die Seite nicht öffnen, während API-Anfragen weiterhin Zeilenrichtlinien einhalten.
 4. Nach dem Deaktivieren oder Deinstallieren des Portals wird jede Anfrage – einschließlich der von uneingeschränkten Administratoren und bestehenden API-Schlüsseln – sofort abgelehnt.
+
+## Weiterführende Dokumentation
+
+- Portal-Guards und Datensatzrichtlinien in API-Routen und Services durchsetzen: [Server-Erweiterungen](extensions/server.md), [Client-Erweiterungen](extensions/client.md)
+- Installations-Zustandsautomat, Aktivieren/Deaktivieren und Host-Integration: [Lebenszyklus und Host](lifecycle-and-host.md)
+- Isolationsgrenzen zwischen Multi-Portal, Multi-App und Multi-Tenant vergleichen: [Wann ein Portal sinnvoll ist](start/when-to-write.md), [Handbuch › Multi-Portal](../../manual/platform/multi-portal.md)

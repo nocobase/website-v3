@@ -331,9 +331,8 @@ Trong mô hình triển khai đa ứng dụng Enterprise, ứng dụng chính c�
 
 ## Tài liệu liên quan
 
-- [Phân quyền](authorization.md): Khai báo quyền trang và hành động, bốn lớp quy tắc dữ liệu và guard phân quyền endpoint
-- [Định tuyến](routes.md): API tùy chỉnh, kiểm tra đầu vào, `executeIdempotentMutation` và hợp đồng OpenAPI
-- [Xác thực và phân quyền](../client/auth.md): Hook phiên phía frontend, hành động đăng nhập không giao diện và guard route phía client
-- [Tùy biến mã nguồn](../../plugins/delivery/source-customization.md): Tách mã nguồn các trang hoặc route xác thực và quản lý người dùng để tùy biến
-- [Danh mục Service token](../../reference/service-tokens.md): Tra cứu nhanh đường dẫn import cho các service token cốt lõi và plugin
-- [Xác thực](../../../manual/foundation/authentication.md) và [Người dùng](../../../manual/foundation/users.md): Hướng dẫn cấu hình và vận hành trên giao diện quản trị
+- Phân quyền trang và thao tác, quy tắc dữ liệu bốn lớp và lớp bảo vệ route: [Phân quyền](authorization.md)
+- Route API tùy chỉnh, kiểm tra đầu vào, ghi dữ liệu bất biến và hợp đồng OpenAPI: [Định tuyến](routes.md)
+- Hook phiên đăng nhập frontend, hành động đăng nhập và lớp bảo vệ route phía client: [Xác thực và phân quyền](../client/auth.md)
+- Tách mã nguồn trang và endpoint xác thực hoặc quản lý người dùng để tùy biến: [Tùy biến mã nguồn](../../plugins/delivery/source-customization.md)
+- Cấu hình phương thức đăng nhập, API key và tài khoản thành viên trên giao diện quản trị: [Sổ tay › Xác thực](../../../manual/foundation/authentication.md), [Sổ tay › Người dùng](../../../manual/foundation/users.md)

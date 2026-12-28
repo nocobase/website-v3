@@ -210,7 +210,7 @@ Wenn Administratoren unter **Systemeinstellungen › Erscheinungsbild** den Anwe
 
 ## Weiterführende Dokumentation
 
-- Server-Konfigurationsdeklarationen, Umgebungsvariablen und Live-Aktualisierungen: [Server > Konfiguration](../server/configuration.md)
-- Zweiseitige Plugin-Konfiguration ohne Vorlagenanpassung und Overrides: [Plugins entwickeln > Konfigurationserweiterungen](../../plugins/extensions/configuration.md)
-- Client-Container, Provider und HTML-Injektion: [Services und Container](services-and-container.md), [Laden der Konfiguration](../../framework/configuration-loading.md)
+- Server-Konfigurationsdeklarationen, Umgebungsvariablen und Live-Aktualisierungen: [Server › Konfiguration](../server/configuration.md)
+- Zweiseitige Plugin-Konfiguration ohne Vorlagenanpassung und Overrides: [Plugins entwickeln › Konfigurationserweiterungen](../../plugins/extensions/configuration.md)
+- Client-Container, Provider und HTML-Injektion: [Services und Container](services-and-container.md), [Konfiguration laden](../../framework/configuration-loading.md)
 - Integrierte Abschnitte und Wörterbuch für `client.*`: [Konfigurationsreferenz](../../reference/configuration.md)

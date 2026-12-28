@@ -150,3 +150,10 @@ node dist/cli/index.js snowflake-worker release <workerId>
 - **`@nocobase/app-plugin-multi-app`**：面向业务用户提供「我的应用」（`/multiApp/myApps`）工作台与原生单点登录（SSO），让主应用与子应用独立部署运行的同时共享统一身份入口。
 
 平台级多应用与租户架构指南详见 [多应用管理](../../manual/platform/multi-app.md)。
+
+## 相关文档
+
+- 构建可重定位 `dist/` 产物、切换原生依赖目标平台与打包镜像：[构建](build.md)
+- 开源多应用托管引擎、冷激活与嵌入式运行契约：[App Host 托管架构](../framework/app-host.md)
+- 单机生产部署与企业版多实例集群运维指南：[使用手册 › 生产部署概览](../../manual/operations/deployment/overview.md)、[使用手册 › 集群部署概览](../../manual/operations/cluster/overview.md)
+- 企业版多应用平台操作与统一单点登录管理：[使用手册 › 多应用](../../manual/platform/multi-app.md)

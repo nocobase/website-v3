@@ -159,3 +159,10 @@ yes n | pnpm exec shadcn add @nocobase/auth-forms
 7. **`sidebar.tsx`**（個人設定ダイアログモードで必須の `SidebarExpandedScope` を公開）
 
 上流更新を取り込む際は `pnpm exec shadcn diff <name>` で差分を確認し、手動マージのうえ `pnpm lint` と `pnpm test` で検証してください。
+
+## 関連ドキュメント
+
+- セマンティックテーマトークン、ライト/ダーク対応、密度プリセット：[テーマとスタイル](themes-and-styles.md)
+- ページルート、レイアウト、ダイアログやドロワー表示、メニュー登録：[ページとメニュー](pages-and-menus.md)
+- コンポーネント文言、トースト通知、空状態の多言語対応：[多言語対応](i18n.md)
+- NocoBase UI コンポーネントライブラリの概要と利用ガイド：[マニュアル › UI コンポーネントライブラリ](../../../manual/foundation/ui-components.md)

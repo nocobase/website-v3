@@ -271,8 +271,8 @@ await this.withApp(async ({ app }) => {
 
 ## Tài liệu liên quan
 
-- Máy trạng thái tầng thấp của container, danh tính token và đối tượng thay thế trong kiểm thử: [Container dependency injection](../../framework/dependency-injection.md)
+- Máy trạng thái tầng thấp của container, danh tính token và đối tượng thay thế trong kiểm thử: [Container Dependency Injection](../../framework/dependency-injection.md)
 - Rào chắn pha của `ServiceProvider` và thứ tự khởi động/tắt của ba runtime: [Vòng đời khởi động](../../framework/startup-lifecycle.md)
-- Danh mục đầy đủ các token của framework và plugin chính thức: [Danh mục Service token](../../reference/service-tokens.md)
-- Đăng ký dịch vụ phía trình duyệt và theo dõi trạng thái: [Dịch vụ và container phía client](../client/services-and-container.md)
+- Danh mục đầy đủ các token của framework và plugin chính thức: [Service tokens](../../reference/service-tokens.md)
+- Đăng ký dịch vụ phía trình duyệt và theo dõi trạng thái: [Client › Dịch vụ và container](../client/services-and-container.md)
 - Định nghĩa HTTP route, kiểm tra dữ liệu đầu vào và guard phân quyền: [Định tuyến](routes.md), [Phân quyền](authorization.md)

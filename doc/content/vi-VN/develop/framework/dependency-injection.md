@@ -78,6 +78,6 @@ Vì `ServiceContainer` từ chối liên kết cùng một token hai lần, test
 
 - Trình tự khởi động ba runtime, rào chắn pha toàn cục và hoàn tác khi lỗi: [Vòng đời khởi động](startup-lifecycle.md)
 - Lắp ráp plugin ba runtime và thứ tự React Provider: [Lắp ráp plugin](plugin-assembly.md)
-- Các service token tích hợp sẵn của framework: [Service token](../reference/service-tokens.md)
-- Hướng dẫn thực hành ứng dụng: [Service và container phía Server](../app/server/services-and-container.md), [Service và container phía Client](../app/client/services-and-container.md)
-- Hướng dẫn mở rộng plugin: [Mở rộng Server](../plugins/extensions/server.md), [Mở rộng Client](../plugins/extensions/client.md)
+- Các service token tích hợp sẵn của framework: [Service tokens](../reference/service-tokens.md)
+- Hướng dẫn thực hành ứng dụng: [Máy chủ › Dịch vụ và container](../app/server/services-and-container.md), [Client › Dịch vụ và container](../app/client/services-and-container.md)
+- Hướng dẫn mở rộng plugin: [Phát triển plugin › Mở rộng Server](../plugins/extensions/server.md), [Phát triển plugin › Mở rộng Client](../plugins/extensions/client.md)

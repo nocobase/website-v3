@@ -130,6 +130,6 @@ describeMigration('202611040020_notice_data_create_categories', {
 
 ## 関連ドキュメント
 
-- アプリ側のデータベース基盤：[コレクションとフィールド](../../app/database/collections.md)、[データベースマイグレーション](../../app/database/migrations.md)、[初期データとサンプルデータ](../../app/database/seeds.md)、[リポジトリ](../../app/database/repositories.md)
+- アプリ側のデータベース基盤：[コレクションとフィールド](../../app/database/collections.md)、[データベースマイグレーション](../../app/database/migrations.md)、[初期データとサンプルデータ](../../app/database/seeds.md)、[Repository によるデータ読み書き](../../app/database/repositories.md)
 - サーバー入口とルート認可：[サーバー拡張](server.md)
-- 構成・テスト・公開：[プラグイン構成](../start/plugin-structure.md)、[プラグインテスト](../delivery/testing.md)、[ビルドと公開](../delivery/build-and-publish.md)
+- 構成、テスト、公開：[プラグイン構成](../start/plugin-structure.md)、[テスト](../delivery/testing.md)、[ビルドと公開](../delivery/build-and-publish.md)

@@ -190,3 +190,9 @@ The following plugins carry `nocobase.pluginPolicy: "deprecated"`. Existing appl
 - Packages are versioned independently; a package's major version alone does not indicate NocoBase 2 vs 3. Always reproduce installations from `pnpm-lock.yaml`, and check peer dependencies together during upgrades.
 - Create a new application with `pnpm create @nocobase/app@beta` (`@nocobase/create-app`) and a new plugin with `pnpm create @nocobase/plugin@beta` (`@nocobase/create-plugin`); Enterprise Multi-portal applications can also scaffold business portals with `@nocobase/create-portal`.
 - See [CLI reference](cli.md) for `plugin register`, `plugin unregister`, `plugin remove`, `plugin update`, `plugin inspect` and `plugin eject`, and [Cluster adaptation](../app/deployment.md) for combining Redis, RabbitMQ, Snowflake Worker and Cluster Readiness in multi-instance deployments.
+
+## Related documentation
+
+- Register, update, inspect, and eject plugins via `pnpm nocobase` commands: [CLI reference](cli.md)
+- How plugins assemble across client, server, database, and CLI entry points: [Plugin assembly](../framework/plugin-assembly.md)
+- Combine Enterprise distributed plugins for multi-instance deployments: [Deployment](../app/deployment.md)

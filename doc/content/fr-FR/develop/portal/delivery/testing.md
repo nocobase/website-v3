@@ -331,3 +331,9 @@ Vérifiez le comportement réel dans le navigateur pour toute modification d'int
 - **Analyse des classes Tailwind** : si des classes Tailwind manquent sur de nouvelles pages ou de nouveaux composants, vérifiez que l'analyse des sources Tailwind de l'application hôte inclut `packages/app-portal-*`.
 
 Une fois les tests et les vérifications d'exécution réussis, poursuivez avec [Compilation et publication](build-and-publish.md).
+
+## Documentation associée
+
+- Construire, vérifier les archives, publier des portails partagés et synchroniser leurs Skills : [Compilation et publication](build-and-publish.md)
+- Frontières d’autorisation et transitions de cycle de vie couvertes par les tests : [Permissions et limites](../permissions-and-isolation.md), [Cycle de vie et hôte](../lifecycle-and-host.md)
+- Niveaux de test génériques des plugins et bonnes pratiques avant livraison : [Développer des plugins › Tests](../../plugins/delivery/testing.md)

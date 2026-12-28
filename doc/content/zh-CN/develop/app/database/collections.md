@@ -381,7 +381,7 @@ pnpm nocobase collections doctor --connection main
 
 ## 下一步
 
-- [数据库迁移](migrations.md)：将 Collection 建表、改表与数据回填组织成可追溯的迁移任务
-- [Repository 读写](repositories.md)：基于已定义的 Collection、枚举、时间与关系执行业务 CRUD 和权限过滤
-- [数据库连接配置](connections-and-dialects.md)：配置各数据库驱动、连接参数与版本要求
-- [多数据库与外部数据库](external-databases.md)：配置额外受管理库或为已有外部数据库编写命名映射与元数据
+- 将 Collection 建表、改表与数据回填组织成可追溯的迁移任务：[数据库迁移](migrations.md)
+- 基于已定义的 Collection、关系与权限策略执行业务读写：[使用 Repository 读写数据](repositories.md)
+- 配置各数据库驱动、连接参数与版本要求：[数据库连接配置](connections-and-dialects.md)
+- 配置额外受管理库或为已有外部数据库编写命名映射与元数据：[多数据库与外部数据库](external-databases.md)

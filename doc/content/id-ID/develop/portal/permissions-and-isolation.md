@@ -228,3 +228,9 @@ Sebelum merilis, verifikasi menggunakan peran bisnis biasa (jangan pernah `root`
 2. Saat `portalAccess` aktif tanpa satu pun halaman yang diizinkan, pembukaan `/portals/<key>` ditolak.
 3. Dengan akses halaman saja, halaman dapat dibuka sementara permintaan API mengembalikan `403`; dengan aksi bisnis saja, halaman tidak dapat dibuka sementara permintaan API tetap mematuhi kebijakan tingkat baris.
 4. Setelah menonaktifkan atau mencopot portal, setiap permintaan—termasuk dari administrator tanpa batasan dan API key yang ada—langsung ditolak.
+
+## Dokumentasi terkait
+
+- Terapkan penjaga portal dan kebijakan rekaman pada rute API dan layanan: [Ekstensi server](extensions/server.md), [Ekstensi client](extensions/client.md)
+- Mesin status instalasi, perilaku aktif/nonaktif, dan integrasi host: [Siklus hidup dan host](lifecycle-and-host.md)
+- Bandingkan batas isolasi antara Multi-portal, Multi-app, dan Multi-tenant: [Kapan membuat portal](start/when-to-write.md), [Panduan › Multi-portal](../../manual/platform/multi-portal.md)

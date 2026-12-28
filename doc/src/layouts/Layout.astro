@@ -73,7 +73,9 @@ const chat = askUi[lang] || askUi.en;
 <Analytics {...config.analytics} siteApp="docs" />
 <link rel="icon" type="image/png" sizes="32x32" href="https://static-docs.nocobase.com/nocobase-favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://static-docs.nocobase.com/nocobase-favicon-16x16.png">
-<link rel="icon" type="image/svg+xml" href="/favicon/nocobase-favicon.svg">
+{/* Two files, not one with a media query inside: Chrome caches the drawn icon by address, so one file kept its dark version in light mode. */}
+<link rel="icon" type="image/svg+xml" href="/favicon/nocobase-favicon-light.svg" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="/favicon/nocobase-favicon-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" sizes="180x180" href="https://static-docs.nocobase.com/nocobase-apple-touch-icon.png">
 </head>
 <body class:list={{ 'docs-home': home }}>

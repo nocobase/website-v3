@@ -67,10 +67,10 @@ Legal specialists can view and edit only their own contracts; legal managers can
 Mark "Void contract" as high risk and human-only for legal managers (blocked for API keys and business agents), and do not attach contract permissions to the built-in Member role.
 ```
 
-## Related docs
+## Related documentation
 
 - Manage accounts and role assignments: [Users](users.md)
 - Department-based row scopes: [Organization](organization.md)
 - Personal and system credentials: [API keys](api-keys.md)
 - Hiding menus vs. revoking access: [Pages and menus](pages-and-menus.md)
-- Developer reference: [Develop › Permissions](../../core/using-plugins/authorization/permissions.md)
+- Developer reference: [Develop › Authorization](../../develop/app/server/authorization.md)

@@ -93,7 +93,7 @@ Dans les architectures multi-applications, relayez également le chemin de monta
 
 ## Documentation associée
 
-- Vue d'ensemble du déploiement : [Déploiement en production](overview.md)
+- Vue d'ensemble du déploiement : [Vue d'ensemble du déploiement en production](overview.md)
 - Guides de déploiement : [Déployer avec Docker](docker.md) et [Déployer avec PM2 (app-installer)](pm2.md)
 - Ajuster `app.publicOrigin` et contrôler la configuration : [Configuration de l'application](../configuration.md)
 - Ajuster la taille maximale de téléversement : [Stockage de fichiers](../../foundation/file-storage.md)

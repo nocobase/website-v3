@@ -116,3 +116,9 @@ Stelle diese Anwendung zum ersten Mal mit Docker auf <benutzer>@<server> im Verz
 Belasse Konfiguration und Daten im Deployment-Verzeichnis, damit Daten beim Neuerstellen von Containern erhalten bleiben. Das Administratorpasswort übergebe ich separat – schreibe es niemals in Code oder Berichte.
 Prüfe nach dem Deployment die Anmeldung, fachliche Lese- und Schreibvorgänge sowie die Datenpersistenz nach einem Container-Neuaufbau und liste abschließend alle verbleibenden Punkte (wie HTTPS) auf.
 ```
+
+## Weiterführende Dokumentation
+
+- Iterativer Entwicklungs-Workflow, HTML-Prototypen und modellübergreifende Reviews: [Kontinuierliche Entwicklung und Zusammenarbeit](workflow.md)
+- Wiederverwendung integrierter Funktionen und Grenzen lokaler Anpassungen prüfen: [Integrierte Funktionen wiederverwenden und anpassen](built-in-capabilities.md)
+- Optionen für das Produktions-Deployment und Versions-Upgrades: [Überblick über das Produktions-Deployment](../operations/deployment/overview.md), [Versions-Upgrades](../operations/upgrade.md)

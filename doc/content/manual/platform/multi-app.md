@@ -107,10 +107,10 @@ Ask your Coding Agent in plain language to package, upload, and stage rollouts f
 Build and upload our "Warehouse Ops" child app to our Main platform, update the staging instance on our test node first, and confirm it starts cleanly before telling me how to roll out to production.
 ```
 
-## Related docs
+## Related documentation
 
 - Compare Multi-portal, Multi-app, and Multi-tenant: [Platform overview](overview.md)
 - Split workspaces inside one app: [Multi-portal](multi-portal.md)
 - Dedicated-instance SaaS delivery: [Multi-tenant](multi-tenant/overview.md)
-- Proxy paths and WebSocket forwarding: [Reverse proxy & HTTPS](../operations/deployment/reverse-proxy.md)
-- Role and key access control: [Roles & permissions](../foundation/roles-and-permissions.md) · [API keys](../foundation/api-keys.md)
+- Proxy paths and WebSocket forwarding: [Configure reverse proxy and HTTPS](../operations/deployment/reverse-proxy.md)
+- Role and key access control: [Roles & permissions](../foundation/roles-and-permissions.md), [API keys](../foundation/api-keys.md)

@@ -167,4 +167,9 @@ When everything passes, click **Use this version**.
 | Notification channels and texts | Updating business data |
 | Preview, simulate and test | Custom pages and actions |
 
-For how to ask, see [Design with an Agent](design-with-agent.md).
+## Related documentation
+
+- Create or substantially revise approval flows with an Agent: [Design with an Agent](design-with-agent.md)
+- Switch active versions, roll back, and deliver flows across environments: [Versions and releases](versions.md)
+- Manage approval roles, running requests, and default notifications: [Approval management](manage.md)
+- Experience how applicants and reviewers submit, approve, and print requests: [Approval center](center.md)

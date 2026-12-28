@@ -107,6 +107,4 @@ NocoBase 3 的业务 Agent 分为 **Chat Agent** 和 **Coding Agent** 两类，�
 - 维护业务规范并控制技能挂载范围：[技能](skills.md)
 - 让业务 Agent 按权限查阅团队文档：[知识库](knowledge.md)
 - 统计全团队 AI Token 消耗与动态费用：[用量与价格](usage.md)
-- 定制前端交互组件与页面形态：[UI 组件库](ui-components.md)
 - 把应用业务接口开放给外部 AI 客户端：[CLI 与 MCP](cli-and-mcp.md)
-- 面向开发者的扩展点、上下文与工具注册参考：[开发 › Agents 插件](../../core/using-plugins/agents-and-knowledge/agents.md)

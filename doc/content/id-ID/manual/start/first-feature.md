@@ -54,8 +54,7 @@ Masuk menggunakan akun tenaga penjualan sungguhan untuk memastikan **System sett
 
 Buka **System settings › Notifications › Notification templates** untuk memastikan templat pemberitahuan baru sudah terdaftar secara otomatis. Picu keputusan persetujuan, lalu masuk sebagai tenaga penjualan dan periksa **Inbox** di bilah atas untuk memastikan pesan masuk lengkap dengan tautan yang berfungsi.
 
-## Langkah berikutnya
+## Langkah selanjutnya
 
-- Pelajari cara beriterasi dengan prototipe HTML, umpan balik konkret, dan tinjauan lintas model: [Pengembangan berkelanjutan dan kolaborasi](../agent/workflow.md)
-- Lihat cara memverifikasi pemanfaatan fitur bawaan dan menyesuaikan halaman standar secara lokal: [Menggunakan ulang dan menyesuaikan kapabilitas bawaan](../agent/built-in-capabilities.md)
-- Siapkan templat prompt yang dapat dipakai ulang: [Prompt umum](../agent/prompts.md)
+- Tanyakan fitur, periksa kondisi aplikasi saat ini, dan selesaikan galat langsung bersama Agent: [Tanyakan ke Agen Coding Anda terlebih dahulu](../agent/ask-coding-agent.md)
+- Beriterasi dalam beberapa putaran dengan prototipe HTML dan tinjauan lintas model: [Pengembangan berkelanjutan dan kolaborasi](../agent/workflow.md)

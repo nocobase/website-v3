@@ -30,7 +30,7 @@ Mỗi ứng dụng NocoBase đều đi kèm các phân hệ doanh nghiệp sẵn
 
 ## Bước tiếp theo
 
-- [Tạo và khởi chạy ứng dụng](start/create-and-start.md)
-- [Giao diện ứng dụng](start/app-interface.md)
-- [Phát triển](../develop/index.md) (cấu trúc dự án, API của framework và viết plugin)
-- [Câu hỏi thường gặp](../guides/faq/index.md)
+- Tạo dự án và khởi chạy cục bộ: [Tạo và khởi chạy ứng dụng](start/create-and-start.md)
+- Xây dựng và nghiệm thu tính năng nghiệp vụ đầu tiên cùng Coding Agent: [Xây dựng tính năng nghiệp vụ đầu tiên](start/first-feature.md)
+- Tra cứu cấu trúc dự án, API của framework và cách phát triển plugin: [Phát triển › Tổng quan dành cho nhà phát triển](../develop/index.md)
+- Điều phối nhiều thành viên và nhiều Coding Agent trong cùng một không gian làm việc: [Studio là gì](../studio/index.md)

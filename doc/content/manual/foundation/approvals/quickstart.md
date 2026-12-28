@@ -58,7 +58,7 @@ Next, [design a flow with an Agent](design-with-agent.md) for actual business sc
 Install Pro when you need the designer, online Agent, transfers, delegation or printing. Prepare:
 
 - a NocoBase commercial license;
-- [the commercial package registry configured](../../../core/developing-apps/overview.md#configure-the-commercial-package-registry) on the machine where the Agent runs. Administrators should configure the token directly and never send it to the Agent.
+- [the commercial package registry configured](../../operations/upgrade.md#switch-to-professional-or-enterprise) on the machine where the Agent runs. Administrators should configure the token directly and never send it to the Agent.
 
 Then tell the Agent:
 
@@ -97,3 +97,9 @@ The online Agent needs a chat model. First [add a service and enable a chat mode
 3. Review the test results and click **Use this version** to activate V2. When finance opens a pending task in the approval center, Pro actions such as **Transfer** and **Add signer** are available under **More** on the task card.
 
    ![The Pro task card in the two-pane approval center: the More menu provides Transfer, and custom actions or Add signer appear when enabled on the step](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
+
+## Next steps
+
+- Design and evolve approval flows with local or online Agents: [Design with an Agent](design-with-agent.md)
+- Configure forms, conditions, handlers, and node notifications visually: [Flow designer](designer.md)
+- Submit requests, process tasks, and print records in daily use: [Approval center](center.md)

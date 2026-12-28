@@ -72,6 +72,6 @@ curl -H "x-api-key: <your-api-key>" https://your-app.example.com/api/swagger
 ## 関連ドキュメント
 
 - 実効権限の診断：[ロールと権限](roles-and-permissions.md)
-- CI や端末からの CLI 連携：[アプリ CLI](cli-and-mcp.md)
-- 環境変数と設定ロック：[設定管理](../operations/configuration.md)
-- 開発者向けリファレンス：[開発 › API キー](../../core/using-plugins/authentication/api-keys.md)
+- CI や端末からの CLI 連携：[CLI と MCP](cli-and-mcp.md)
+- 環境変数と設定ロック：[アプリ設定](../operations/configuration.md)
+- 開発者向けリファレンス：[開発マニュアル › API キーとサービスアカウント](../../develop/app/server/authentication.md#api-キーとサービスアカウント)

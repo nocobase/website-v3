@@ -46,5 +46,5 @@ minimumEdition: enterprise
 
 - 配置审计查看、导出与保留策略权限：[角色与权限](roles-and-permissions.md)
 - 配置导出所需的私有存储磁盘：[文件存储](file-storage.md)
-- 多实例队列与集群配置：[应用配置](../operations/configuration.md) · [集群部署](../operations/cluster/overview.md)
-- 面向开发者的审计声明与脱敏扩展：[开发 › 审计日志](../../core/using-plugins/application-support/audit-logs.md)
+- 多实例队列与集群配置：[应用配置](../operations/configuration.md)、[集群部署概览](../operations/cluster/overview.md)
+- 面向开发者的审计声明与脱敏扩展：[开发手册 › 审计日志](../../develop/app/server/audit-logs.md)

@@ -41,4 +41,3 @@ metaDescription: "连接服务器、虚拟机或本机的 nocobase-runner 运行
 - 为 Chat Agent 与知识库接入大模型：[模型服务](models.md)
 - 为编码工具配置单价或开启包月订阅不计费：[用量与价格](usage.md)
 - 为在线 Agent 统一维护业务规范与排查步骤：[技能](skills.md)
-- 面向开发者的运行环境接入参考：[开发 › Agents 插件](../../core/using-plugins/agents-and-knowledge/agents.md)

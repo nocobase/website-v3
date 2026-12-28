@@ -90,4 +90,4 @@ Garde « Approuver », « Rejeter » et « Annuler la commande » strictement r�
 - Accorder les permissions « Use MCP » et « Use application CLI » : [Rôles et permissions](roles-and-permissions.md)
 - Collaborer avec les agents intégrés dans le navigateur : [Agents métier](business-agents.md)
 - Configurer `agents.mcp` dans `config.yml` : [Configuration de l'application](../operations/configuration.md)
-- Guide développeur pour personnaliser l'App CLI : [Développer › Client CLI applicatif](../../core/developing-apps/cli-client.md)
+- Guide développeur pour personnaliser l'App CLI : [Développer › CLI applicative](../../develop/app/cli/app-cli.md)

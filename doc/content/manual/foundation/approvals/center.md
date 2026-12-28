@@ -142,3 +142,9 @@ The Standard document can show approval results in two ways: **Results of each s
 ![Print preview of the Standard document, with templates and contents on the left and the preview on the right](https://static-docs.nocobase.com/v3/manual/foundation/approvals/print-dialog-20261225.webp)
 
 To work with the approval history in a spreadsheet, click **More actions › Export approval record (CSV)**.
+
+## Related documentation
+
+- Design custom Word print templates for approval records: [Template printing](../template-print.md)
+- Handle overdue tasks, terminate requests, or transfer pending work as an admin: [Approval management](manage.md)
+- Common questions for applicants, reviewers, and administrators: [FAQ](faq.md)

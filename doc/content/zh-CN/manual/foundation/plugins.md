@@ -38,3 +38,9 @@ NocoBase 的内置能力与商业扩展（如审批、知识库、模板打印�
 | **已启用** | 依赖声明与所需运行入口均已正确注册 |
 | **未启用（已预装）** | 已随模板预装在开发依赖中，本地可随时启用，不会打进线上构建产物 |
 | **需要关注** | 装配不完整（如缺少服务端、前端或命令行入口，或缺少前置插件），条目下方写明原因，可点击 **命令** 复制修复命令或交给 Coding Agent 修复 |
+
+## 相关文档
+
+- 了解 Coding Agent 如何自动复用与局部定制内置能力：[内置能力的复用与定制](../agent/built-in-capabilities.md)
+- 升级 NocoBase 版本或切换为专业版、企业版：[版本升级](../operations/upgrade.md)
+- 面向开发者的插件封装与源码定制参考：[开发手册 › 何时开发插件](../../develop/plugins/start/when-to-write.md)、[开放源码定制](../../develop/plugins/delivery/source-customization.md)

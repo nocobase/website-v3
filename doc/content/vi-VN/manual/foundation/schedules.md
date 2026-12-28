@@ -51,5 +51,5 @@ Hiển thị dưới dạng tác vụ nghiệp vụ trong Schedules, cho phép q
 
 - Cấp quyền quản lý tác vụ định kỳ: [Vai trò và phân quyền](roles-and-permissions.md)
 - Tra cứu vết thao tác trên tác vụ định kỳ: [Nhật ký kiểm toán](audit-logs.md)
-- Thiết lập Redis đa phiên bản và triển khai cụm: [Triển khai cụm](../operations/cluster/overview.md) · [Cấu hình ứng dụng](../operations/configuration.md)
-- Tài liệu lập trình viên: [Phát triển › Bộ lập lịch](../../core/using-plugins/automation/scheduler.md) · [Tác vụ nền](../../core/developing-apps/background-tasks.md)
+- Thiết lập Redis đa phiên bản và triển khai cụm: [Tổng quan triển khai cụm](../operations/cluster/overview.md), [Cấu hình ứng dụng](../operations/configuration.md)
+- Tài liệu lập trình viên: [Phát triển › Bộ lập lịch](../../develop/app/server/scheduler.md), [Tác vụ nền](../../develop/app/server/jobs.md)

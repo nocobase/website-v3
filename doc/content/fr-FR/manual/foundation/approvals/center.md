@@ -143,3 +143,9 @@ Le document standard propose deux présentations des résultats de validation : 
 ![Aperçu avant impression du document standard, avec les modèles et le contenu à gauche et la prévisualisation à droite](https://static-docs.nocobase.com/v3/manual/foundation/approvals/print-dialog-20261225.webp)
 
 Pour exploiter l'historique des validations dans un tableur, cliquez sur **More actions › Export approval record (CSV)**.
+
+## Documentation associée
+
+- Concevoir des modèles d’impression Word personnalisés pour les fiches de validation : [Impression de modèles](../template-print.md)
+- Superviser les demandes en cours, les interrompre ou transférer des tâches en tant qu’administrateur : [Gestion des validations](manage.md)
+- Questions fréquentes pour les demandeurs, valideurs et administrateurs : [FAQ](faq.md)

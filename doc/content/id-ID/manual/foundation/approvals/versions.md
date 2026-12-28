@@ -150,3 +150,9 @@ Saya mengubah persetujuan klaim biaya di desainer aplikasi lokal saya. Sinkronka
 ```
 
 Agen menggunakan `pull` untuk membawa versi tersebut ke dalam repositori. Sebaliknya, `push` menulis perubahan repositori kembali ke basis data pengembangan lokal. Jika kedua sisi sama-sama berubah, Agen akan mencantumkan konflik agar developer memutuskan bagian mana yang dipertahankan. Untuk perintahnya, lihat [Menyinkronkan file lokal dengan sebuah versi](../../../core/using-plugins/approvals/cli.md).
+
+## Dokumentasi terkait
+
+- Edit draf, simulasikan pengajuan, dan perbarui penangan di desainer: [Desainer alur](designer.md)
+- Kelola izin persetujuan, pantau pengajuan berjalan, dan serah terimakan tugas: [Manajemen persetujuan](manage.md)
+- Atasi pertanyaan umum seputar versi kandidat, penangan yang kurang, dan aturan aktivasi: [FAQ](faq.md)

@@ -213,4 +213,4 @@ Xem cột `PORTS` trong kết quả `docker compose ps` để lấy cổng loopb
 
 - Kiểm tra mức độ sẵn sàng cụm, lựa chọn backend phân tán và nghiệm thu hai instance: [Tổng quan triển khai cụm](overview.md)
 - Điều phối container đa node và Helm chart: [Triển khai với Kubernetes và Helm](kubernetes.md)
-- Thiết lập đơn instance cơ bản và cấu hình reverse proxy: [Triển khai với PM2](../deployment/pm2.md), [Triển khai với Docker](../deployment/docker.md), [Reverse proxy và HTTPS](../deployment/reverse-proxy.md)
+- Thiết lập đơn instance cơ bản và cấu hình reverse proxy: [Triển khai bằng PM2 (app-installer)](../deployment/pm2.md), [Triển khai bằng Docker](../deployment/docker.md), [Cấu hình reverse proxy và HTTPS](../deployment/reverse-proxy.md)

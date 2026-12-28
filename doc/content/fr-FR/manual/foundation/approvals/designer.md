@@ -171,4 +171,9 @@ Une fois tous les voyants au vert, cliquez sur **Use this version**.
 | Canaux et textes de notification | Mise à jour de données métier |
 | Prévisualiser, simuler et tester | Pages et actions personnalisées |
 
-Pour formuler efficacement vos demandes, consultez [Concevoir avec un Agent](design-with-agent.md).
+## Documentation associée
+
+- Créer ou remanier en profondeur un workflow avec un Agent : [Concevoir avec un Agent](design-with-agent.md)
+- Activer une version, revenir en arrière et livrer les workflows entre environnements : [Versions et mises en ligne](versions.md)
+- Gérer les rôles de validation, les demandes en cours et les notifications par défaut : [Gestion des validations](manage.md)
+- Découvrir le parcours quotidien des demandeurs et valideurs (soumission, traitement, impression) : [Centre de validation](center.md)

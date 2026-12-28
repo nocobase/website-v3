@@ -42,9 +42,9 @@ Authentication, users, permissions, API keys, config changes, schedules, notific
 Add audit logging to Customers and Orders: record credit-limit updates, order cancellations, and refunds with actor, record number, and outcome so they are filterable in Audit logs. Skip plain list queries and never write customer phone numbers, ID numbers, or payment keys to logs.
 ```
 
-## Related docs
+## Related documentation
 
 - Assign view, export, and config permissions: [Roles & permissions](roles-and-permissions.md)
 - Private disk for audit exports: [File storage](file-storage.md)
-- Cluster and queue setup: [Configuration](../operations/configuration.md) · [Cluster deployment](../operations/cluster/overview.md)
-- Developer reference: [Develop › Audit logs](../../core/using-plugins/application-support/audit-logs.md)
+- Cluster and queue setup: [Configuration](../operations/configuration.md), [Cluster deployment overview](../operations/cluster/overview.md)
+- Developer reference: [Develop › Audit logs](../../develop/app/server/audit-logs.md)

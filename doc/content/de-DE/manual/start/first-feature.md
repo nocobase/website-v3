@@ -56,6 +56,5 @@ Melden Sie sich mit einem echten Vertriebsmitarbeiter-Konto an und bestätigen S
 
 ## Nächste Schritte
 
-- Erfahren Sie, wie Sie mit HTML-Prototypen, konkretem Feedback und modellübergreifenden Reviews iterieren: [Kontinuierliche Entwicklung und Zusammenarbeit](../agent/workflow.md)
-- Sehen Sie, wie Sie die Wiederverwendung integrierter Funktionen prüfen und Standardseiten lokal anpassen: [Integrierte Funktionen wiederverwenden und anpassen](../agent/built-in-capabilities.md)
-- Nutzen Sie bewährte Vorlagen für den Alltag: [Häufige Prompts](../agent/prompts.md)
+- Fragen klären, den aktuellen App-Stand prüfen und Fehler direkt mit dem Agenten beheben: [Fragen Sie zuerst Ihren Coding-Agenten](../agent/ask-coding-agent.md)
+- Über mehrere Runden mit HTML-Prototypen und modellübergreifenden Reviews iterieren: [Kontinuierliche Entwicklung und Zusammenarbeit](../agent/workflow.md)

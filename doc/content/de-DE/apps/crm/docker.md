@@ -27,7 +27,7 @@ Nach Abschluss zeigt das Installationsskript die Adresse, das Administratorkonto
 
 ## Zugriff von anderen Rechnern einrichten
 
-Standardmäßig ist NocoCRM nur lokal auf dem Server erreichbar. Damit Ihr Team darauf zugreifen kann, schalten Sie einen Reverse-Proxy wie Nginx vor den Port und geben Ihre Domain über `--origin` an; siehe [Reverse-Proxy konfigurieren](../../core/deployment/reverse-proxy.md). Ohne Proxy verwenden Sie `--host 0.0.0.0 --origin http://<server address>:<port>`.
+Standardmäßig ist NocoCRM nur lokal auf dem Server erreichbar. Damit Ihr Team darauf zugreifen kann, schalten Sie einen Reverse-Proxy wie Nginx vor den Port und geben Ihre Domain über `--origin` an; siehe [Reverse-Proxy und HTTPS konfigurieren](../../manual/operations/deployment/reverse-proxy.md). Ohne Proxy verwenden Sie `--host 0.0.0.0 --origin http://<server address>:<port>`.
 
 ## Dateien und Daten
 

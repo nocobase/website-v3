@@ -214,7 +214,7 @@ Um Port, Basispfad oder `APP_PUBLIC_ORIGIN` zu ändern, bearbeiten Sie `app.env`
 
 ## Weiterführende Dokumentation
 
-- Deployment-Überblick und Vergleich: [Produktions-Deployment](overview.md)
+- Deployment-Überblick und Vergleich: [Überblick über das Produktions-Deployment](overview.md)
 - Domain, HTTPS und WebSocket-Proxy: [Reverse-Proxy und HTTPS konfigurieren](reverse-proxy.md)
 - Konfigurationsebenen, Laufzeitspeicher und Master-Keys: [Anwendungskonfiguration](../configuration.md)
-- Framework-Upgrades und Skalierung: [Versions-Upgrades](../upgrade.md) und [Cluster-Deployment](../cluster/overview.md)
+- Framework-Upgrades und Skalierung: [Versions-Upgrades](../upgrade.md) und [Überblick über Cluster-Deployments](../cluster/overview.md)

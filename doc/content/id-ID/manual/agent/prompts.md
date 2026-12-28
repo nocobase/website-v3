@@ -116,3 +116,9 @@ Deploy aplikasi ini untuk pertama kalinya dengan Docker ke <user>@<server>, dire
 Simpan konfigurasi dan data di direktori deployment agar pembuatan ulang kontainer tidak menghapus data. Saya akan memberikan kata sandi admin secara terpisah—jangan pernah menuliskannya ke kode atau laporan.
 Setelah deployment, verifikasi proses masuk, baca/tulis data bisnis, dan ketahanan data setelah kontainer dibuat ulang, lalu sebutkan hal yang masih perlu diselesaikan (seperti HTTPS).
 ```
+
+## Dokumentasi terkait
+
+- Alur kerja iteratif, prototipe HTML, dan tinjauan lintas model: [Pengembangan berkelanjutan dan kolaborasi](workflow.md)
+- Periksa pemanfaatan kapabilitas bawaan dan batas penyesuaian lokal: [Menggunakan kembali dan menyesuaikan kapabilitas bawaan](built-in-capabilities.md)
+- Opsi deployment produksi dan prosedur upgrade versi: [Ringkasan deployment produksi](../operations/deployment/overview.md), [Upgrade versi](../operations/upgrade.md)

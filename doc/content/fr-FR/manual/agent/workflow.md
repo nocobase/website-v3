@@ -39,6 +39,7 @@ Relis les modifications non committées actuelles au regard de AGENTS.md. Vérif
 
 Corrigez les problèmes avérés, relancez les tests et vérifiez les parcours concernés dans le navigateur.
 
----
+## Étapes suivantes
 
-Poursuivez avec [Réutiliser et personnaliser les capacités intégrées](built-in-capabilities.md) ou gardez [Prompts courants](prompts.md) dans vos favoris.
+- Vérifier la réutilisation des capacités intégrées et personnaliser localement les écrans standard : [Réutiliser et personnaliser les capacités intégrées](built-in-capabilities.md)
+- Copier des prompts prêts à l’emploi par étape de développement et d’exploitation : [Prompts courants](prompts.md)

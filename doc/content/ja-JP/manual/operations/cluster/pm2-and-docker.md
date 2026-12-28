@@ -213,4 +213,4 @@ docker compose -p my-app ps
 
 - 準備状況診断、分散プラグイン選定、受け入れチェックリスト：[クラスター構成概要](overview.md)
 - マルチノードオーケストレーションと Helm 運用：[Kubernetes と Helm デプロイ](kubernetes.md)
-- 単機デプロイの基礎とリバースプロキシ設定：[PM2 によるデプロイ](../deployment/pm2.md)、[Docker によるデプロイ](../deployment/docker.md)、[リバースプロキシと HTTPS](../deployment/reverse-proxy.md)
+- 単機デプロイの基礎とリバースプロキシ設定：[PM2 でデプロイ（app-installer）](../deployment/pm2.md)、[Docker でデプロイ](../deployment/docker.md)、[リバースプロキシと HTTPS の設定](../deployment/reverse-proxy.md)

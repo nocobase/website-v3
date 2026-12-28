@@ -29,7 +29,7 @@ Khi hoàn tất, trình cài đặt hiển thị địa chỉ truy cập, tài k
 
 ## Truy cập từ máy tính khác
 
-Mặc định chỉ bản thân máy chủ mới mở được NocoITAM. Để đội ngũ của bạn truy cập từ bên ngoài, hãy đặt một reverse proxy như Nginx phía trước cổng này và truyền tên miền vào `--origin`; xem [Cấu hình reverse proxy](../../core/deployment/reverse-proxy.md). Nếu không dùng proxy, hãy dùng `--host 0.0.0.0 --origin http://<server address>:<port>`.
+Mặc định chỉ bản thân máy chủ mới mở được NocoITAM. Để đội ngũ của bạn truy cập từ bên ngoài, hãy đặt một reverse proxy như Nginx phía trước cổng này và truyền tên miền vào `--origin`; xem [Cấu hình reverse proxy và HTTPS](../../manual/operations/deployment/reverse-proxy.md). Nếu không dùng proxy, hãy dùng `--host 0.0.0.0 --origin http://<server address>:<port>`.
 
 ## Tệp cấu hình và dữ liệu
 

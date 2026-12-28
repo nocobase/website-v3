@@ -58,3 +58,9 @@ Stopping or upgrading the node daemon restarts tenants hosted on that node—cli
 | App host unhealthy or stuck starting | Inspect daemon status and logs on the node server; usually a port conflict |
 | Node shows **Disconnected** after reboot | Autostart is not configured; supervise the node daemon with `systemd` or another init service |
 | Node shows **Unavailable** or entry unreachable | Curl `<node-address>/__live` from the platform host (expects `{"status":"ok"}`), check firewall/proxy, then click **Re-check** |
+
+## Related documentation
+
+- Monitor node availability, resource thresholds, and maintenance silences: [Backups & alerts](backups-and-alerts.md)
+- Provision, migrate, and manage customer instances on these nodes: [Tenant management](tenants.md)
+- Platform upgrade flow and external health probe endpoints: [Deployment & initial setup](deploy.md)

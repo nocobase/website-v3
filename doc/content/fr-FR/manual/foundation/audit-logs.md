@@ -46,5 +46,5 @@ Ajoute la journalisation d'audit sur Clients et Commandes : enregistre les modif
 
 - Attribuer les permissions de consultation, d'export et de configuration : [Rôles et permissions](roles-and-permissions.md)
 - Disque privé pour les exports d'audit : [Stockage de fichiers](file-storage.md)
-- Configuration du cluster et des files de tâches : [Configuration](../operations/configuration.md) · [Déploiement en cluster](../operations/cluster/overview.md)
-- Référence développeur : [Développer › Journaux d'audit](../../core/using-plugins/application-support/audit-logs.md)
+- Configuration du cluster et des files de tâches : [Configuration de l'application](../operations/configuration.md), [Vue d'ensemble du déploiement en cluster](../operations/cluster/overview.md)
+- Référence développeur : [Développer › Journaux d'audit](../../develop/app/server/audit-logs.md)

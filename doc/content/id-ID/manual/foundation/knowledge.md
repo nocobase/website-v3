@@ -61,4 +61,3 @@ Arahkan asisten dukungan online kami agar mencari ruang pengetahuan "Product Doc
 - Mengonfigurasi tindakan ruang dan izin indeks global: [Peran dan izin](roles-and-permissions.md)
 - Mengonfigurasi disk penyimpanan file dan batas unggahan: [Penyimpanan file](file-storage.md)
 - Memeriksa status plugin bawaan: [Plugin](plugins.md)
-- Panduan pengembang untuk ruang kustom dan embedding: [Develop › Knowledge plugin](../../core/using-plugins/agents-and-knowledge/knowledge.md)

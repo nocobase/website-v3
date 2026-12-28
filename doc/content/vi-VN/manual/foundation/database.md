@@ -53,6 +53,7 @@ Mở **System settings › Database** (`/main/settings/database-explorer`), ch�
 
 ## Tài liệu liên quan
 
-- Cấp quyền cho trình khám phá cơ sở dữ liệu: [Vai trò và phân quyền](roles-and-permissions.md) · [API keys](api-keys.md)
-- Cấu hình nhiều cơ sở dữ liệu: [Phát triển › Cấu hình cơ sở dữ liệu](../../core/developing-apps/database-configuration.md) · [Nhiều cơ sở dữ liệu](../../core/developing-apps/multiple-databases.md) · [Cơ sở dữ liệu hiện có](../../core/developing-apps/existing-databases.md)
-- Migration và seed có phiên bản: [Phát triển › Mô hình dữ liệu và migration](../../core/developing-apps/data-models-and-migrations.md)
+- Cấp quyền truy cập trang và quyền xem trình khám phá cơ sở dữ liệu: [Vai trò và phân quyền](roles-and-permissions.md)
+- Quản lý các lớp cấu hình kết nối `config.yml` và biến môi trường cơ sở dữ liệu: [Cấu hình ứng dụng](../operations/configuration.md)
+- Cấu hình nhiều cơ sở dữ liệu: [Phát triển › Kết nối cơ sở dữ liệu và dialect](../../develop/app/database/connections-and-dialects.md), [Kết nối cơ sở dữ liệu ngoài](../../develop/app/database/external-databases.md)
+- Migration và seed có phiên bản: [Phát triển › Migration cơ sở dữ liệu](../../develop/app/database/migrations.md)

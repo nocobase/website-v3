@@ -7,7 +7,7 @@ NocoCRM のコードを変更した場合は、ソースコードからデプロ
 
 ## ビルドしてデプロイする
 
-ほかの NocoBase アプリケーションと同じように NocoCRM をデプロイします。[デプロイ方法を選ぶ](../../core/deployment/choose-a-deployment-method.md) を参照してください。おすすめは [PM2 でデプロイする（app-installer）](../../core/tutorials/deploy-with-app-installer.md) です。Nginx などのプロキシの後ろに置く場合は [リバースプロキシを設定する](../../core/deployment/reverse-proxy.md) を参照してください。コーディングエージェントに任せることもできます。
+ほかの NocoBase アプリケーションと同じように NocoCRM をデプロイします。[本番デプロイ概要](../../manual/operations/deployment/overview.md) を参照してください。おすすめは [PM2 でデプロイ（app-installer）](../../manual/operations/deployment/pm2.md) です。Nginx などのプロキシの後ろに置く場合は [リバースプロキシと HTTPS の設定](../../manual/operations/deployment/reverse-proxy.md) を参照してください。コーディングエージェントに任せることもできます。
 
 本番用のシステムはデモデータのない新しいデータベースで起動するため、`APP_SAMPLE_DATA` は設定しません。PostgreSQL または MySQL を使う場合は、ビルドの前に設定します。[PostgreSQL または MySQL を使う](#postgresql-または-mysql-を使う) を参照してください。
 
@@ -30,5 +30,5 @@ NocoCRM はデフォルトでデータを SQLite に保存し、PostgreSQL と M
    ```
 
    ビルドには SQLite と PostgreSQL のドライバーが含まれます。MySQL のドライバーは開発とテスト用にしかインストールされておらず、`--dialect mysql` はそれをビルドに含まれる依存関係にも移します。`config.yml` がすでにある場合、`--force` は暗号化キーごとそれを置き換えるので、キーを保存する前に行ってください。
-3. [別のデータベースでアプリを作成する](../../core/developing-apps/database-configuration.md#postgresql) のとおりに `config.yml` に接続情報を入力し、`pnpm nocobase config check` で確認します。サーバーでは、環境変数 `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE`、`DB_USERNAME`、`DB_PASSWORD` が `config.yml` より優先されます。
+3. [データベース接続と方言](../../develop/app/database/connections-and-dialects.md#postgresql) のとおりに `config.yml` に接続情報を入力し、`pnpm nocobase config check` で確認します。サーバーでは、環境変数 `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE`、`DB_USERNAME`、`DB_PASSWORD` が `config.yml` より優先されます。
 4. NocoCRM を起動するか、ビルドしてデプロイします。最初の起動でテーブルが作成されます。

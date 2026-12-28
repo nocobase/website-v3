@@ -143,3 +143,9 @@ Standard document dapat menampilkan hasil persetujuan dengan dua cara: **Results
 ![Pratinjau cetak Standard document dengan pilihan templat dan konten di kiri serta pratinjau di kanan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/print-dialog-20261225.webp)
 
 Untuk mengolah riwayat persetujuan di spreadsheet, klik **More actions › Export approval record (CSV)**.
+
+## Dokumentasi terkait
+
+- Rancang templat cetak Word kustom untuk dokumen persetujuan: [Cetak templat](../template-print.md)
+- Pantau pengajuan berjalan, hentikan proses, atau alihkan tugas sebagai admin: [Manajemen persetujuan](manage.md)
+- Pertanyaan umum bagi pemohon, peninjau, dan administrator: [FAQ](faq.md)

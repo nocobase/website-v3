@@ -3,7 +3,7 @@ title: "Upgrade"
 description: "Setelah mengkustomisasi NocoITAM, cara menggabungkan versi baru dan meng-upgrade fondasi NocoBase, serta file dan data mana yang harus dipertahankan saat upgrade."
 ---
 
-Begitu Anda mengkustomisasi NocoITAM, kode Anda dan repositori resmi NocoITAM (selanjutnya disebut upstream) berkembang secara terpisah. Halaman ini menjelaskan cara menggabungkan (merge) versi upstream baru sambil mempertahankan perubahan Anda sendiri. Jika Anda hanya ingin men-deploy build baru, lihat [Deployment](../../core/deployment/choose-a-deployment-method.md).
+Begitu Anda mengkustomisasi NocoITAM, kode Anda dan repositori resmi NocoITAM (selanjutnya disebut upstream) berkembang secara terpisah. Halaman ini menjelaskan cara menggabungkan (merge) versi upstream baru sambil mempertahankan perubahan Anda sendiri. Jika Anda hanya ingin men-deploy build baru, lihat [Deployment](../../manual/operations/deployment/overview.md).
 
 **Versi dan tag**
 
@@ -17,7 +17,7 @@ Jika Anda menginstal NocoITAM dengan Docker dan belum mengubah kodenya, lihat [U
 
 Setiap versi NocoITAM dibangun di atas satu versi templat aplikasi NocoBase, yang tercatat di `nocobase.defaultTemplateVersion` dalam `package.json`. Versi ini terpisah dari nomor versi NocoITAM sendiri. Menggabungkan versi upstream baru akan turut meng-upgrade fondasi tersebut, dan itulah cara yang direkomendasikan.
 
-Jika Anda sangat membutuhkan perbaikan dari NocoBase versi lebih baru sementara upstream belum meng-upgrade, Anda dapat meng-upgrade sendiri terlebih dahulu; lihat [Upgrade NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md). Saat menyerahkannya ke agen coding, cukup katakan "upgrade NocoBase". Nanti ketika Anda menggabungkan upstream:
+Jika Anda sangat membutuhkan perbaikan dari NocoBase versi lebih baru sementara upstream belum meng-upgrade, Anda dapat meng-upgrade sendiri terlebih dahulu; lihat [Upgrade versi](../../manual/operations/upgrade.md). Saat menyerahkannya ke agen coding, cukup katakan "upgrade NocoBase". Nanti ketika Anda menggabungkan upstream:
 
 - `package.json`, `pnpm-lock.yaml`, dan kode framework (`client/routing/`, `client/layouts/`, dan sebagainya) mungkin mengalami konflik. Pilih versi yang lebih tinggi di antara kedua sisi untuk versi dependensi dan `defaultTemplateVersion`, lalu buat ulang lockfile dengan `pnpm install`.
 - Setelah upgrade, selain pemeriksaan biasa, pastikan Asset Steward, sinkronisasi MDM, persetujuan, dan notifikasi berfungsi, lalu jalankan `pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts`.

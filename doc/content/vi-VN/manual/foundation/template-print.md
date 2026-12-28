@@ -48,4 +48,4 @@ Hãy kiểm tra nghiệm thu bằng cách mở trực tiếp tệp đã xuất �
 
 - Lưu trữ tệp đã xuất hoặc tệp đính kèm: [Lưu trữ tệp](file-storage.md)
 - Thiết lập quyền truy cập bản ghi và trường dữ liệu: [Vai trò và phân quyền](roles-and-permissions.md)
-- Tài liệu lập trình viên: [Phát triển › In theo mẫu](../../core/using-plugins/automation/template-print.md)
+- Dùng mẫu Word tùy chỉnh để in phiếu phê duyệt trong Trung tâm phê duyệt: [Trung tâm phê duyệt](approvals/center.md)

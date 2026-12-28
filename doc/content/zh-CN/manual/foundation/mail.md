@@ -69,5 +69,4 @@ metaDescription: 在 NocoBase 中连接 Gmail、Microsoft 365 或任意 IMAP/SMT
 
 - 配置系统邀请、找回密码与多渠道告警：[通知](notifications.md)
 - 分配个人邮箱、团队邮箱与后台管理权限：[角色与权限](roles-and-permissions.md)
-- 多实例队列与环境变量锁定：[应用配置](../operations/configuration.md) · [集群部署](../operations/cluster/overview.md)
-- 面向开发者的扩展点与自定义服务商：[开发 › 邮件](../../core/using-plugins/notifications/mail.md)
+- 多实例队列与环境变量锁定：[应用配置](../operations/configuration.md)、[集群部署概览](../operations/cluster/overview.md)

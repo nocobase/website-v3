@@ -69,7 +69,7 @@ Pasang dan daftarkan plugin di **repositori sumber aplikasi** lalu build ulang�
 | **Message Broker** | Event domain transaksional, olah pesan eksternal | `@nocobase/app-plugin-message-broker-rabbitmq` | Pertahankan paket open source `@nocobase/app-plugin-message-broker`; memverifikasi exchange dan queue yang sudah dibuat saat startup |
 | **Snowflake worker ID otomatis** | Primary key numerik lintas replika | `@nocobase/app-plugin-snowflake-worker` | Mengalokasikan 32 slot `workerId` (`0`–`31`) lewat basis data server default; jaga sinkronisasi jam NTP |
 
-Untuk urutan pendaftaran plugin dan skema lengkap `config.yml`, lihat [Develop › Multi-instance deployment](../../../core/deployment/multi-instance-deployment.md).
+Untuk urutan pendaftaran plugin dan skema lengkap `config.yml`, lihat [Pengembangan › Perakitan plugin](../../../develop/framework/plugin-assembly.md), [Referensi konfigurasi](../../../develop/reference/configuration.md).
 
 ### Sinkronisasi konfigurasi runtime dan konsistensi node
 
@@ -139,5 +139,5 @@ Pasang dan daftarkan plugin terdistribusi Enterprise yang dibutuhkan, nonaktifka
 - Menjalankan beberapa proses atau kontainer di host Linux: [Klaster PM2 dan Docker Compose](pm2-and-docker.md)
 - Deploy, rilis, dan pengemasan Helm Chart di Kubernetes: [Deployment Kubernetes dan Helm](kubernetes.md)
 - Konfigurasi berlapis, penyimpanan runtime, dan rotasi `secrets.keys`: [Konfigurasi aplikasi](../configuration.md)
-- Dasar deployment satu instans dan reverse proxy HTTPS: [Deployment produksi](../deployment/overview.md), [Reverse proxy dan HTTPS](../deployment/reverse-proxy.md)
-- Referensi multi-instans dan plugin terdistribusi tingkat kode: [Develop › Multi-instance deployment](../../../core/deployment/multi-instance-deployment.md)
+- Dasar deployment satu instans dan reverse proxy HTTPS: [Ringkasan deployment produksi](../deployment/overview.md), [Konfigurasi reverse proxy dan HTTPS](../deployment/reverse-proxy.md)
+- Referensi multi-instans dan plugin terdistribusi tingkat kode: [Pengembangan › Perakitan plugin](../../../develop/framework/plugin-assembly.md), [Referensi konfigurasi](../../../develop/reference/configuration.md)

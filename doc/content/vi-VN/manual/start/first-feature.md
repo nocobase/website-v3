@@ -56,6 +56,5 @@ Mở **System settings › Notifications › Notification templates** để ki�
 
 ## Bước tiếp theo
 
-- Tìm hiểu cách lặp và cải tiến với bản mẫu HTML, phản hồi cụ thể và rà soát chéo giữa nhiều model: [Phát triển liên tục và cộng tác](../agent/workflow.md)
-- Xem cách kiểm tra mức độ tái sử dụng năng lực có sẵn và tùy chỉnh trang tiêu chuẩn cục bộ: [Tái sử dụng và tùy chỉnh năng lực tích hợp sẵn](../agent/built-in-capabilities.md)
-- Lưu lại các mẫu yêu cầu dùng lại được: [Các prompt thường dùng](../agent/prompts.md)
+- Hỏi đáp chức năng, kiểm tra trạng thái ứng dụng và xử lý lỗi trực tiếp với Agent: [Hỏi Coding Agent trước tiên](../agent/ask-coding-agent.md)
+- Lặp và cải tiến qua nhiều vòng với bản mẫu HTML và rà soát chéo giữa các model: [Phát triển liên tục và cộng tác](../agent/workflow.md)

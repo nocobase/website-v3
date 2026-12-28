@@ -46,5 +46,5 @@ minimumEdition: enterprise
 
 - 閲覧・出力・設定権限の割り当て：[ロールと権限](roles-and-permissions.md)
 - エクスポート用プライベートストレージ：[ファイルストレージ](file-storage.md)
-- マルチインスタンス構成：[設定管理](../operations/configuration.md) · [クラスターデプロイ](../operations/cluster/overview.md)
-- 開発者向けリファレンス：[開発 › 監査ログ](../../core/using-plugins/application-support/audit-logs.md)
+- マルチインスタンス構成：[アプリ設定](../operations/configuration.md)、[クラスター構成概要](../operations/cluster/overview.md)
+- 開発者向けリファレンス：[開発マニュアル › 監査ログ](../../develop/app/server/audit-logs.md)

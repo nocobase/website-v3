@@ -3,7 +3,7 @@ title: "Nâng cấp"
 description: "Sau khi tùy chỉnh NocoSupport, cách hợp nhất các phiên bản mới từ bản gốc, nâng cấp nền tảng NocoBase và danh sách các tệp cùng dữ liệu cần giữ lại khi nâng cấp."
 ---
 
-Sau khi bạn đã tùy chỉnh NocoSupport, mã nguồn của bạn và kho lưu trữ NocoSupport chính thức (gọi là upstream bên dưới) sẽ phát triển song song theo hai nhánh riêng. Trang này hướng dẫn cách hợp nhất các phiên bản mới từ upstream trong khi vẫn giữ nguyên các thay đổi của bạn. Nếu chỉ cần triển khai bản build mới, xem [Triển khai](../../core/deployment/choose-a-deployment-method.md).
+Sau khi bạn đã tùy chỉnh NocoSupport, mã nguồn của bạn và kho lưu trữ NocoSupport chính thức (gọi là upstream bên dưới) sẽ phát triển song song theo hai nhánh riêng. Trang này hướng dẫn cách hợp nhất các phiên bản mới từ upstream trong khi vẫn giữ nguyên các thay đổi của bạn. Nếu chỉ cần triển khai bản build mới, xem [Triển khai](../../manual/operations/deployment/overview.md).
 
 **Nâng cấp bản cài đặt Docker**
 
@@ -17,7 +17,7 @@ Mỗi phiên bản NocoSupport đều được gắn tag trong kho mã nguồn t
 
 Mỗi phiên bản NocoSupport được xây dựng dựa trên một phiên bản mẫu ứng dụng NocoBase, được ghi nhận tại `nocobase.defaultTemplateVersion` trong `package.json`, tách biệt với số phiên bản riêng của NocoSupport. Khi bạn hợp nhất một phiên bản upstream mới, nền tảng cũng sẽ được nâng cấp theo; đây là cách được khuyến nghị.
 
-Nếu bạn cần gấp một bản vá trong phiên bản NocoBase mới hơn mà upstream chưa kịp nâng cấp, bạn có thể tự nâng cấp trước; xem [Nâng cấp NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md). Khi giao việc này cho coding agent, bạn chỉ cần nói "nâng cấp NocoBase". Đến khi hợp nhất upstream sau đó:
+Nếu bạn cần gấp một bản vá trong phiên bản NocoBase mới hơn mà upstream chưa kịp nâng cấp, bạn có thể tự nâng cấp trước; xem [Nâng cấp phiên bản](../../manual/operations/upgrade.md). Khi giao việc này cho coding agent, bạn chỉ cần nói "nâng cấp NocoBase". Đến khi hợp nhất upstream sau đó:
 
 - Các tệp `package.json`, `pnpm-lock.yaml` và mã framework (`client/routing/`, `client/layouts/`, v.v.) có thể phát sinh xung đột. Với phiên bản các gói phụ thuộc và `defaultTemplateVersion`, hãy chọn phiên bản cao hơn giữa hai bên, sau đó tạo lại tệp lock bằng `pnpm install`.
 - Sau khi nâng cấp, bên cạnh các bước kiểm tra thông thường, hãy xác nhận rằng việc gửi nhận email, các kênh chat, Agent, tính toán SLA và thông báo đều hoạt động bình thường, đồng thời chạy `pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts`.

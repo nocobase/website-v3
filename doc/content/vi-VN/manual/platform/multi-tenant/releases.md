@@ -45,3 +45,9 @@ Việc phát hành một phiên bản mới **không bao giờ** tự động é
 ## Nâng cấp triển khai riêng
 
 Nền tảng không nâng cấp từ xa đối với các bản triển khai riêng. Bạn tải gói nâng cấp tương ứng từ thẻ **Private** hoặc thẻ **Delivery & versions** của tenant, bàn giao cho khách hàng tự áp dụng sau khi đã sao lưu, rồi nhấn **Record delivery** trên nền tảng khi hoàn tất.
+
+## Bước tiếp theo
+
+- Khởi tạo khách thuê, điều chỉnh giấy phép trực tuyến và quản lý vòng đời khách thuê: [Quản lý tenant](tenants.md)
+- Xem lại quy tắc đóng gói và kỷ luật migration cho ứng dụng khách thuê trước khi build: [Phát triển ứng dụng tenant](tenant-app.md)
+- Thiết lập sao lưu trước khi nâng cấp và cảnh báo khi nâng cấp thất bại: [Sao lưu & cảnh báo](backups-and-alerts.md)

@@ -59,7 +59,7 @@ Tiếp theo, bạn có thể [thiết kế luồng cùng agent](design-with-agen
 Cài thêm Pro khi bạn cần trình thiết kế trực quan, agent trực tuyến, chuyển tiếp, ủy quyền hoặc in ấn. Hãy chuẩn bị:
 
 - giấy phép thương mại của NocoBase;
-- [cấu hình registry gói thương mại](../../../core/developing-apps/overview.md) trên máy nơi agent hoạt động. Quản trị viên nên tự cấu hình token trực tiếp và không bao giờ gửi token cho agent.
+- [cấu hình registry gói thương mại](../../operations/upgrade.md#chuyển-sang-bản-professional-hoặc-enterprise) trên máy nơi agent hoạt động. Quản trị viên nên tự cấu hình token trực tiếp và không bao giờ gửi token cho agent.
 
 Sau đó, nhắn cho agent:
 
@@ -98,3 +98,9 @@ Agent trực tuyến cần một model chat. Trước tiên, hãy [thêm dịch 
 3. Xem kết quả kiểm thử và nhấn **Use this version** để kích hoạt V2. Khi bộ phận tài chính mở một tác vụ chờ xử lý trong trung tâm phê duyệt, các thao tác của Pro như **Transfer** và **Add signer** sẽ có sẵn trong menu **More** trên thẻ tác vụ.
 
    ![Thẻ tác vụ bản Pro trong trung tâm phê duyệt hai khung: menu More cung cấp Transfer, còn thao tác tùy chỉnh hoặc Add signer sẽ hiển thị khi được bật cho bước đó](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
+
+## Bước tiếp theo
+
+- Thiết kế và điều chỉnh quy trình phê duyệt bằng Agent cục bộ hoặc trực tuyến: [Thiết kế cùng Agent](design-with-agent.md)
+- Cấu hình biểu mẫu, điều kiện, người xử lý và thông báo từng nút một cách trực quan: [Trình thiết kế luồng](designer.md)
+- Gửi yêu cầu, xử lý việc cần duyệt và in biểu mẫu trong vận hành hằng ngày: [Trung tâm phê duyệt](center.md)

@@ -130,3 +130,9 @@ The examples below use an equipment purchase approval. When using the online Age
 | Set field permissions | Let finance change the total amount and add attachments when approving. The department manager and general manager can only view. Do not show the reason to the purchasing team when they are copied. | Sets hidden, read-only and editable permissions per step. Everyone in the same step shares identical visibility; the Agent suggests splitting steps when views differ. |
 | Update business data after approval (Pro) | When a purchase is approved, deduct it from the requesting department's budget. Leave the budget alone if it is rejected or canceled. | Generates a business data hook to deduct the budget on approval, or lists developer prerequisites if the budget table is missing. See [Hooks and notification events](../../../core/using-plugins/approvals/hooks.md). |
 | Diagnose why a version cannot be used | Why can't this version of the equipment purchase approval be used yet? List what is missing and where to fill in each item. | The online Agent inspects the current environment's version; the local Agent checks repository files. For missing handlers, see [Handlers in several environments](versions.md#handlers-in-several-environments). |
+
+## Related documentation
+
+- Fine-tune fields, node permissions, and notifications visually: [Flow designer](designer.md)
+- Manage versions, Git delivery, and per-environment participants: [Versions and releases](versions.md)
+- Configure approval permissions, task handoff, and default notifications: [Approval management](manage.md)

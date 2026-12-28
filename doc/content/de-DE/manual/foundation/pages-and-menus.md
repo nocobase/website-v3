@@ -52,4 +52,5 @@ Stelle das Standardlayout mit linker Seitenleiste auf eine horizontale Top-Navig
 - Rundgang durch die vier Standardbereiche: [Anwendungsoberfläche](../start/app-interface.md)
 - Branding, Standard-Themes und Seitenleistenstile: [Erscheinungsbild](appearance.md)
 - Seiten- und Geschäftsoperations-Berechtigungen: [Rollen und Berechtigungen](roles-and-permissions.md)
-- Entwicklerreferenz: [Entwickeln › Seiten, Routen und Navigation](../../core/developing-apps/pages-routes-and-navigation.md)
+- Integrierte Geschäftsblöcke, Formulare und Tabellenkomponenten erkunden: [UI-Komponentenbibliothek](ui-components.md)
+- Entwicklerreferenz: [Entwickeln › Seiten und Menüs](../../develop/app/client/pages-and-menus.md)

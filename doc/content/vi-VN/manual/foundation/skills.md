@@ -58,4 +58,3 @@ Không gắn toàn cục — chỉ gắn skill này vào lối vào Approval Age
 - Cấu hình các trợ lý trực tuyến sử dụng skill: [Agent nghiệp vụ](business-agents.md)
 - Lưu trữ chính sách và tài liệu tham khảo có thể tìm kiếm của nhóm: [Kho tri thức](knowledge.md)
 - Cấu hình ổ lưu trữ cho các tệp tài nguyên của skill: [Lưu trữ tệp](file-storage.md)
-- Hướng dẫn lập trình viên về gắn phạm vi skill: [Phát triển › Plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md)

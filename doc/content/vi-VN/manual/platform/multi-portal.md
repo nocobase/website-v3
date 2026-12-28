@@ -84,6 +84,6 @@ Hãy bật Multi-portal trong ứng dụng Enterprise này và thêm portal "Inv
 ## Tài liệu liên quan
 
 - So sánh Multi-portal, Multi-app và Multi-tenant: [Tổng quan nền tảng](overview.md)
-- Tách ứng dụng độc lập hoặc thực thể riêng cho từng khách hàng: [Multi-app](multi-app.md) · [Đa khách thuê (Multi-tenant)](multi-tenant/overview.md)
-- Cấu hình quyền theo vai trò và API key: [Vai trò & phân quyền](../foundation/roles-and-permissions.md) · [API key](../foundation/api-keys.md)
-- Tài liệu lập trình portal: [Tổng quan phát triển ứng dụng](../../core/developing-apps/overview.md)
+- Tách ứng dụng độc lập hoặc thực thể riêng cho từng khách hàng: [Multi-app](multi-app.md), [Đa khách thuê (Multi-tenant)](multi-tenant/overview.md)
+- Cấu hình quyền theo vai trò và API key: [Vai trò & phân quyền](../foundation/roles-and-permissions.md), [API key](../foundation/api-keys.md)
+- Tài liệu lập trình portal: [Phát triển › Khi nào nên viết portal](../../develop/portal/start/when-to-write.md)

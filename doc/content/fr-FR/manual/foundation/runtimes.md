@@ -41,4 +41,3 @@ Vingt-deux outils de développement majeurs sont pris en charge nativement (dont
 - Connecter des LLM cloud et locaux pour les Chat Agents et la Base de connaissances : [Services de modèles](models.md)
 - Définir les tarifs ou les règles d'abonnement à `0 $` pour les outils de code : [Consommation et tarification](usage.md)
 - Maintenir des procédures (SOP) et règles partagées lues par les agents en ligne : [Skills](skills.md)
-- Guide développeur pour l'intégration des runtimes : [Développer › Plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md)

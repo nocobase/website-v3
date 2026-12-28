@@ -43,9 +43,10 @@ Under [Roles & permissions](roles-and-permissions.md), authentication administra
 Add Feishu SSO sign-in to this app. Allow only members already invited in Users to link and sign in (do not auto-create accounts), and show a Feishu sign-in button on the login page.
 ```
 
-## Related docs
+## Related documentation
 
 - Manage accounts, invitations, and admin session revocation: [Users](users.md)
 - Configure email delivery for invitations and password resets: [Notifications](notifications.md)
 - Issue scoped credentials for scripts and integrations: [API keys](api-keys.md)
-- Developer reference: [Develop › Authentication](../../core/using-plugins/authentication/sign-in.md)
+- Configure page access, business actions, and row-level scopes after sign-in: [Roles and permissions](roles-and-permissions.md)
+- Developer reference: [Develop › Authentication](../../develop/app/server/authentication.md)

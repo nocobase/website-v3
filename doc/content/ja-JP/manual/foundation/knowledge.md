@@ -61,4 +61,3 @@ NocoBase 3 には独立した **ナレッジベース** モジュールが同梱
 - スペース操作と全体インデックス権限の設定：[ロールと権限](roles-and-permissions.md)
 - 添付ファイルのディスクと容量上限設定：[ファイルストレージ](file-storage.md)
 - プリインストールプラグインの有効状態確認：[プラグイン](plugins.md)
-- 開発者向けスペース組み込み・拡張リファレンス：[開発 › Knowledge プラグイン](../../core/using-plugins/agents-and-knowledge/knowledge.md)

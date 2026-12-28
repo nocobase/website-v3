@@ -52,3 +52,9 @@ Les deux points de terminaison ne nécessitent aucune authentification et renvoi
 3. Pour les nœuds distants, passez-les un par un en maintenance, mettez à jour `nocobase-daemon`, puis sortez du mode maintenance (voir [Nœuds de déploiement](nodes.md#maintain-remote-nodes)).
 
 > La mise à niveau de la plateforme ne met **jamais** automatiquement à niveau les applications locataires des clients ; planifiez les mises à niveau des locataires par lots depuis [Releases et mises à niveau](releases.md).
+
+## Étapes suivantes
+
+- Adapter votre application Enterprise pour le multi-tenant et préparer ses paquets : [Développer des applications locataires](tenant-app.md)
+- Raccorder et gérer les nœuds locaux ou distants hébergeant les instances clients : [Nœuds de déploiement](nodes.md)
+- Mettre en place les sauvegardes planifiées et les alertes regroupées par cause racine : [Sauvegardes et alertes](backups-and-alerts.md)

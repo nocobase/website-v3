@@ -53,6 +53,7 @@ Ouvrez **System settings › Database** (`/main/settings/database-explorer`), ch
 
 ## Documentation associée
 
-- Attribuer les permissions de l'explorateur de base : [Rôles et permissions](roles-and-permissions.md) · [Clés API](api-keys.md)
-- Configuration multi-bases : [Développer › Configuration de base de données](../../core/developing-apps/database-configuration.md) · [Bases multiples](../../core/developing-apps/multiple-databases.md) · [Bases existantes](../../core/developing-apps/existing-databases.md)
-- Migrations versionnées et amorçage : [Développer › Modèles de données et migrations](../../core/developing-apps/data-models-and-migrations.md)
+- Attribuer les permissions d'accès et de consultation de l'explorateur de base : [Rôles et permissions](roles-and-permissions.md)
+- Gérer les couches de connexion `config.yml` et les variables d’environnement de base : [Configuration de l'application](../operations/configuration.md)
+- Configuration multi-bases : [Développer › Connexions et dialectes de base de données](../../develop/app/database/connections-and-dialects.md), [Connecter des bases de données externes](../../develop/app/database/external-databases.md)
+- Migrations versionnées et amorçage : [Développer › Migrations de base de données](../../develop/app/database/migrations.md)

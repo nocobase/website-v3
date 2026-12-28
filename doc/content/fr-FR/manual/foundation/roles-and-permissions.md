@@ -73,4 +73,4 @@ Marque « Annuler le contrat » comme action à haut risque et human-only pour l
 - Périmètres de lignes par département : [Organisation](organization.md)
 - Identifiants personnels et système : [Clés API](api-keys.md)
 - Masquer des menus vs révoquer un accès : [Pages et menus](pages-and-menus.md)
-- Référence développeur : [Développer › Permissions](../../core/using-plugins/authorization/permissions.md)
+- Référence développeur : [Développer › Autorisation](../../develop/app/server/authorization.md)

@@ -50,3 +50,9 @@ La plateforme contrôle chaque minute les nœuds, les instances, les ressources,
 
 - **Destinataires, escalade et mises en silence** : cliquez sur **Edit** à droite pour choisir les destinataires de notification (dans l'application + e-mail), personnaliser les seuils et activer l'**escalade** (relance d'un responsable d'escalade lorsqu'une alerte critique reste non traitée au-delà de 30 minutes). En plus des mises en silence automatiques liées à la maintenance, créez des mises en silence manuelles de `1 / 4 / 24` heures ciblant la plateforme, un nœud ou un locataire précis. Personnalisez le libellé des alertes sous **System settings › Notifications**.
 - **En cas d'arrêt de l'inspection des alertes** : si le contrôleur d'alertes s'arrête pendant plus de 5 minutes, un bandeau d'avertissement rouge s'affiche pour les administrateurs sur **Overview** et **Operations monitor** ; inspectez les journaux de la plateforme et associez une supervision externe sur `/main/api/platformHealth` (voir [Déploiement et configuration initiale](deploy.md#two-health-endpoints-do-not-mix-them)).
+
+## Documentation associée
+
+- Attribuer les rôles SRE et exploitation pour les sauvegardes, restaurations et alertes : [Sécurité et permissions](security-and-permissions.md)
+- Configurer les sondes externes (`/main/api/platformHealth`) et les mises à niveau de plateforme : [Déploiement et configuration initiale](deploy.md)
+- Utiliser le mode maintenance des nœuds pour suspendre les alertes lors des mises à jour : [Nœuds de déploiement](nodes.md)

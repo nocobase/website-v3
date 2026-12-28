@@ -52,4 +52,4 @@ Wenn Sie das NocoBase-Framework oder offizielle Plugin-Abhängigkeiten aktualisi
 - Node.js-Prozess-Deployment unter Linux: [Deployment mit PM2 (app-installer)](pm2.md)
 - Domain, HTTPS und WebSocket-Proxy: [Reverse-Proxy und HTTPS konfigurieren](reverse-proxy.md)
 - Konfigurationsebenen, Laufzeitspeicher und Master-Keys: [Anwendungskonfiguration](../configuration.md)
-- Framework-Upgrades und Skalierung: [Versions-Upgrades](../upgrade.md) und [Cluster-Deployment](../cluster/overview.md)
+- Framework-Upgrades und Skalierung: [Versions-Upgrades](../upgrade.md) und [Überblick über Cluster-Deployments](../cluster/overview.md)

@@ -112,5 +112,5 @@ Baue unsere Unteranwendung „Warehouse Ops“ und lade sie auf unsere Hauptplat
 - Multi-Portal, Multi-App und Multi-Tenant vergleichen: [Plattform-Überblick](overview.md)
 - Arbeitsbereiche innerhalb einer Anwendung trennen: [Multi-Portal](multi-portal.md)
 - SaaS-Auslieferung mit dedizierten Kundeninstanzen: [Multi-Tenant](multi-tenant/overview.md)
-- Proxy-Pfade und WebSocket-Weiterleitung: [Reverse-Proxy und HTTPS](../operations/deployment/reverse-proxy.md)
-- Rollen- und Schlüssel-Zugriffskontrolle: [Rollen & Berechtigungen](../foundation/roles-and-permissions.md) · [API-Schlüssel](../foundation/api-keys.md)
+- Proxy-Pfade und WebSocket-Weiterleitung: [Reverse-Proxy und HTTPS konfigurieren](../operations/deployment/reverse-proxy.md)
+- Rollen- und Schlüssel-Zugriffskontrolle: [Rollen & Berechtigungen](../foundation/roles-and-permissions.md), [API-Schlüssel](../foundation/api-keys.md)

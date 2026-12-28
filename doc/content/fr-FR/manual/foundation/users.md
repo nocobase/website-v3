@@ -46,4 +46,4 @@ Pour ajouter des colonnes supplémentaires telles que le matricule employé ou l
 - Gérer les départements, intitulés de poste et lignes hiérarchiques : [Organisation](organization.md)
 - Configurer les permissions de pages, d'actions et par ligne : [Rôles et permissions](roles-and-permissions.md)
 - Configurer les méthodes de connexion, l'auto-inscription et la gestion des appareils : [Authentification](authentication.md)
-- Référence développeur : [Développer › Utilisateurs](../../core/using-plugins/authentication/users.md)
+- Référence développeur : [Développer › Gestion des utilisateurs, invitations et périmètres utilisateur](../../develop/app/server/authentication.md#gestion-des-utilisateurs-invitations-et-périmètres-utilisateur)

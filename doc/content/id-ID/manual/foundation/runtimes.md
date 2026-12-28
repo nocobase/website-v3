@@ -41,4 +41,3 @@ Sebanyak dua puluh dua alat coding utama didukung secara bawaan (termasuk Claude
 - Hubungkan LLM cloud dan lokal untuk Agen Chat dan Basis pengetahuan: [Layanan model](models.md)
 - Atur harga atau aturan langganan `$0` untuk alat coding: [Penggunaan dan harga](usage.md)
 - Kelola SOP dan aturan bersama yang dibaca oleh agen online: [Skills](skills.md)
-- Panduan pengembang untuk integrasi runtime: [Develop › Agents plugin](../../core/using-plugins/agents-and-knowledge/agents.md)

@@ -39,6 +39,7 @@ Prüfe die aktuellen, noch nicht committeten Änderungen gegen AGENTS.md. Kontro
 
 Beheben Sie die relevanten Befunde, führen Sie die Tests erneut aus und überprüfen Sie die betroffenen Abläufe noch einmal im Browser.
 
----
+## Nächste Schritte
 
-Weiter geht es mit [Integrierte Funktionen wiederverwenden und anpassen](built-in-capabilities.md), oder legen Sie sich [Häufige Prompts](prompts.md) als Lesezeichen ab.
+- Wiederverwendung integrierter Funktionen prüfen und Standardseiten lokal anpassen: [Integrierte Funktionen wiederverwenden und anpassen](built-in-capabilities.md)
+- Fertige Prompts nach Entwicklungs- und Betriebsphase kopieren: [Häufige Prompts](prompts.md)

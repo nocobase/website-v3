@@ -39,6 +39,7 @@ Review toàn bộ các thay đổi chưa commit hiện tại dựa trên AGENTS.
 
 Xử lý các vấn đề thực sự phát sinh, chạy lại kiểm thử và xác minh lại các luồng bị ảnh hưởng ngay trên trình duyệt.
 
----
+## Bước tiếp theo
 
-Tiếp tục xem [Tái sử dụng và tùy chỉnh các tính năng dựng sẵn](built-in-capabilities.md) hoặc lưu lại [Các prompt thường dùng](prompts.md).
+- Kiểm tra mức độ tái sử dụng năng lực có sẵn và tùy chỉnh trang tiêu chuẩn cục bộ: [Tái sử dụng và tùy chỉnh các tính năng dựng sẵn](built-in-capabilities.md)
+- Sao chép các mẫu prompt dùng ngay theo từng giai đoạn phát triển và vận hành: [Các prompt thường dùng](prompts.md)

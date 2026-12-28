@@ -211,6 +211,6 @@ docker compose -p my-app ps
 
 ## 相关文档
 
-- 检查就绪状态、选择分布式插件与双实例验收清单：[集群部署总览](overview.md)
+- 检查就绪状态、选择分布式插件与双实例验收清单：[集群部署概览](overview.md)
 - 在 Kubernetes 集群中部署、滚动升级与管理 Helm Chart：[Kubernetes 与 Helm 部署](kubernetes.md)
-- 单机部署基础与反向代理配置：[使用 PM2 部署](../deployment/pm2.md)、[使用 Docker 部署](../deployment/docker.md)、[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)
+- 单机部署基础与反向代理配置：[使用 PM2 部署（app-installer）](../deployment/pm2.md)、[使用 Docker 部署](../deployment/docker.md)、[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)

@@ -88,7 +88,7 @@ When code does need to change, every change to the data model starts with a data
 - **Do not change generated files**: `database/main/collections/` is generated from the migrations.
 - **Testing**: test a migration's `up` and `down` against a real database.
 
-For how to write migrations, see [Create tables and initialize data](../../core/developing-apps/data-models-and-migrations.md).
+For how to write migrations, see [Database migrations](../../develop/app/database/migrations.md).
 
 **Add a field**, taking a new device field as an example:
 

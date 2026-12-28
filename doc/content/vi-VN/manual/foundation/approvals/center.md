@@ -143,3 +143,9 @@ Mẫu **Standard document** hỗ trợ hai kiểu hiển thị kết quả phê 
 ![Bản xem trước in của Standard document với danh sách mẫu và tùy chọn nội dung ở bên trái cùng khung xem trước ở bên phải](https://static-docs.nocobase.com/v3/manual/foundation/approvals/print-dialog-20261225.webp)
 
 Để xử lý lịch sử phê duyệt trong bảng tính, nhấn **More actions › Export approval record (CSV)**.
+
+## Tài liệu liên quan
+
+- Thiết kế mẫu in Word tùy chỉnh cho phiếu phê duyệt: [In theo mẫu](../template-print.md)
+- Quản trị viên theo dõi đơn đang xử lý, chấm dứt luồng hoặc bàn giao việc tồn đọng: [Quản lý phê duyệt](manage.md)
+- Câu hỏi thường gặp cho người gửi, người duyệt và quản trị viên: [Câu hỏi thường gặp](faq.md)

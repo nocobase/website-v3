@@ -27,7 +27,7 @@ When it finishes, the installer shows the address, the administrator account (`a
 
 ## Reach it from other computers
 
-By default only the server itself can open NocoSupport. For your team and your customers to reach it, put a reverse proxy such as Nginx in front of the port and give your domain in `--origin`; see [Configure a reverse proxy](../../core/deployment/reverse-proxy.md). Without a proxy, use `--host 0.0.0.0 --origin http://<server address>:<port>`.
+By default only the server itself can open NocoSupport. For your team and your customers to reach it, put a reverse proxy such as Nginx in front of the port and give your domain in `--origin`; see [Configure reverse proxy and HTTPS](../../manual/operations/deployment/reverse-proxy.md). Without a proxy, use `--host 0.0.0.0 --origin http://<server address>:<port>`.
 
 ## Files and data
 

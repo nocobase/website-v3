@@ -45,3 +45,9 @@ Merilis versi baru **tidak pernah** memaksa upgrade otomatis pada pelanggan yang
 ## Upgrade deployment privat
 
 Platform tidak melakukan upgrade jarak jauh pada deployment privat. Unduh paket upgrade yang sesuai dari tab **Private** atau tab **Delivery & versions** milik tenant, serahkan kepada pelanggan untuk diterapkan setelah melakukan backup, lalu klik **Record delivery** di platform setelah selesai.
+
+## Langkah selanjutnya
+
+- Buka tenant pelanggan, sesuaikan lisensi secara daring, dan kelola siklus hidupnya: [Manajemen tenant](tenants.md)
+- Tinjau aturan pengemasan dan disiplin migrasi aplikasi tenant sebelum membangun: [Mengembangkan aplikasi tenant](tenant-app.md)
+- Siapkan pencadangan sebelum upgrade dan peringatan kegagalan upgrade: [Cadangan & peringatan](backups-and-alerts.md)

@@ -116,3 +116,9 @@ Deploy this app for the first time with Docker to <user>@<server>, directory <pa
 Keep config and data in the deployment directory so container recreates preserve data. I will supply the admin password separately—never write it to code or reports.
 After deployment, verify sign-in, business read/write, and persistence across container recreate, then list anything remaining (such as HTTPS).
 ```
+
+## Related documentation
+
+- Iterative delivery workflow, HTML prototypes, and cross-model reviews: [Continuous development and collaboration](workflow.md)
+- Check built-in capability reuse and local customization boundaries: [Reusing and customizing built-in capabilities](built-in-capabilities.md)
+- Production deployment options and version upgrades: [Production deployment overview](../operations/deployment/overview.md), [Upgrading versions](../operations/upgrade.md)

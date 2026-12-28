@@ -52,4 +52,4 @@ Saat meningkatkan versi framework NocoBase atau dependensi plugin resmi, selesai
 - Deployment proses Node.js di Linux: [Deploy dengan PM2 (app-installer)](pm2.md)
 - Pengaturan domain, HTTPS, dan proxy WebSocket: [Konfigurasi reverse proxy dan HTTPS](reverse-proxy.md)
 - Lapisan konfigurasi, penyimpanan runtime, dan master key: [Konfigurasi aplikasi](../configuration.md)
-- Upgrade framework dan penskalaan: [Upgrade dan pemeliharaan](../upgrade.md) dan [Deployment klaster](../cluster/overview.md)
+- Upgrade framework dan penskalaan: [Upgrade versi](../upgrade.md) dan [Ringkasan deployment klaster](../cluster/overview.md)

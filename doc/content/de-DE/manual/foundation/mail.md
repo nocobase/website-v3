@@ -69,5 +69,4 @@ Füge auf den Detailseiten für Kunden und Aufträge einen Abschnitt „Kunden-E
 
 - Systemeinladungen, Passwort-Resets und Ereigniswarnungen: [Benachrichtigungen](notifications.md)
 - Persönliche, Team- und Admin-E-Mail-Berechtigungen vergeben: [Rollen und Berechtigungen](roles-and-permissions.md)
-- Multi-Instanz-Warteschlangen und gesperrte Konfiguration: [Konfiguration](../operations/configuration.md) · [Cluster-Deployment](../operations/cluster/overview.md)
-- Entwicklerreferenzen: [Entwickeln › E-Mail](../../core/using-plugins/notifications/mail.md)
+- Multi-Instanz-Warteschlangen und gesperrte Konfiguration: [Anwendungskonfiguration](../operations/configuration.md), [Überblick über Cluster-Deployments](../operations/cluster/overview.md)

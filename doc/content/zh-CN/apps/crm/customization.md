@@ -7,15 +7,15 @@ description: 给 NocoCRM 加页面和报表、调整审批与权限、修改 Age
 
 ## 改代码前的规则
 
-- **文案走翻译**：界面上的每个字符串都放在 `client/locales/crm/` 中。`index.ts` 是英文和中文，其余 10 种语言各一个文件，缺一个类型检查就不通过。AI 写出的文字（任务名称、阶段名称、计划标题、内置业务指导等）在 `server/locales/crm-ai/texts/` 中，12 种语言各一个文件，由测试检查每种语言是否齐全。见[多语言](../../core/developing-apps/localization.md)。
-- **接口自管安全**：新增的 `/api` 接口要自己做登录和权限检查，声明到 API 文档中，用统一的错误结构。见[HTTP 路由与接口](../../core/developing-apps/apis-and-services.md)和[认证、权限与数据范围](../../core/developing-apps/authentication-and-permissions.md)。
+- **文案走翻译**：界面上的每个字符串都放在 `client/locales/crm/` 中。`index.ts` 是英文和中文，其余 10 种语言各一个文件，缺一个类型检查就不通过。AI 写出的文字（任务名称、阶段名称、计划标题、内置业务指导等）在 `server/locales/crm-ai/texts/` 中，12 种语言各一个文件，由测试检查每种语言是否齐全。见[多语言](../../develop/app/client/i18n.md)。
+- **接口自管安全**：新增的 `/api` 接口要自己做登录和权限检查，声明到 API 文档中，用统一的错误结构。见[路由](../../develop/app/server/routes.md)和[授权](../../develop/app/server/authorization.md)。
 - **测试放在 `tests/`**：接口要测已登录、未登录和无权限三种情况。
 
 ## 加一个页面或报表
 
 **页面**
 
-1. 在 `client/pages/` 中新建页面组件并默认导出，写法见[页面、路由与导航](../../core/developing-apps/pages-routes-and-navigation.md)。页面有子页面或自己的辅助文件时，用一个文件夹加 `index.tsx`。
+1. 在 `client/pages/` 中新建页面组件并默认导出，写法见[页面与菜单](../../develop/app/client/pages-and-menus.md)。页面有子页面或自己的辅助文件时，用一个文件夹加 `index.tsx`。
 2. 在 `client/routes.ts` 中声明路由：名称、路径、`auth: 'required'`、`authz: page('<名称>')`、懒加载的 `componentLoader`，以及放在哪个菜单分组的 `navigation`。设置页在 `client/pages/settings/routes.ts` 中声明。
 3. 需要服务端数据时，在 `server/routes/` 中加接口，在 `server/routes/crm.ts` 中注册，并把路径加到 `server/routes/crm-paths.ts`，让登录检查覆盖它。业务逻辑放在 `server/providers/crm/` 的服务中，通过 `CrmService` 按当前用户读取数据，这样记录权限才会生效。
 4. **让销售角色看到页面**：没有授权的页面只有管理员能打开。把页面加到 `server/providers/crm/resources.ts` 的 `crmPages` 中，新安装的系统会自动授权；已有系统的权限集不会被改写，需要管理员在**系统设置 › 角色与权限**中勾选。

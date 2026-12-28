@@ -106,3 +106,10 @@ Community und Pro nutzen beide die Standardbenachrichtigungen der Anwendung, die
 - **Wirkung von Änderungen**: Auch laufende Anträge verwenden den neuen Text. Mit **Restore built-in text** stellen Sie den Originaltext wieder her.
 
 In Pro lassen sich [Benachrichtigungen je Ablauf oder Knoten individuell überschreiben](designer.md#notification-overrides).
+
+## Weiterführende Dokumentation
+
+- Benachrichtigungsvorlagen und -kanäle pro Ablauf oder Knoten überschreiben: [Ablauf-Designer](designer.md)
+- E-Mail-, In-App-, Web-Push- und Enterprise-IM-Benachrichtigungskanäle konfigurieren: [Benachrichtigungen](../notifications.md)
+- Freigabeverwaltungs- und Designer-Berechtigungen an Rollen vergeben: [Rollen und Berechtigungen](../roles-and-permissions.md)
+- Häufige Fragen zu fehlenden Menüs, Übergaben und Versionsaktivierung: [FAQ](faq.md)

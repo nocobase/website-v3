@@ -50,3 +50,9 @@ Ajoute un champ Matricule employé à la liste et au tiroir d'édition de Users 
 ```
 
 L'agent éjecte uniquement cette page ou cette route API dans votre dépôt : vous pouvez la faire évoluer librement pendant que le reste du socle continue de bénéficier des mises à niveau de NocoBase.
+
+## Étapes suivantes
+
+- Consulter l’état des plugins activés, préinstallés et commerciaux : [Plugins](../foundation/plugins.md)
+- Copier des prompts réutilisables pour le cadrage, la recette et les mises à niveau : [Prompts courants](prompts.md)
+- Référence développeur sur les contrats `plugin eject` et la compatibilité des mises à niveau : [Développer › Personnalisation du code source](../../develop/plugins/delivery/source-customization.md)

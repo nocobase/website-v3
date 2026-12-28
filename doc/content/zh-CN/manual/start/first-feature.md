@@ -56,6 +56,5 @@ metaDescription: 用自然语言让 Coding Agent 在 NocoBase 应用中开发销
 
 ## 下一步
 
-- 了解多轮迭代、原型确认与跨模型评审的方法：[持续开发与协作](../agent/workflow.md)
-- 掌握如何核对内置能力复用与局部定制：[内置能力的复用与定制](../agent/built-in-capabilities.md)
-- 收藏高频开发与运维提示词：[常用提示词](../agent/prompts.md)
+- 遇到功能疑问、报错或配置问题时直接排查：[遇到问题直接问 Coding Agent](../agent/ask-coding-agent.md)
+- 了解多轮迭代、HTML 原型确认与跨模型评审的方法：[持续开发与协作](../agent/workflow.md)

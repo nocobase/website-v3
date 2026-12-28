@@ -33,3 +33,9 @@ Cinq rôles prédéfinis correspondent aux équipes fournisseur habituelles et p
 
 - **Périmètre opérationnel de locataires** : au-delà des droits de menus et d'actions, chaque rôle définit **sur quels locataires il peut intervenir** — **All tenants** (requis pour créer de nouveaux locataires), **Specific applications** (une seule ligne de produits) ou **Specific tenants** (uniquement les comptes assignés à un ingénieur support). Utilisez **Permissions by user** pour vérifier les permissions combinées effectives d'un membre.
 - **Piste d'audit sur 180 jours** : **Logs** conserve pendant 180 jours l'historique des connexions et des opérations (provisionnements, renouvellements, modifications de licences, mises à niveau et sessions de dépannage) avec filtrage et export.
+
+## Documentation associée
+
+- Revenir à la vue d’ensemble multi-tenant et au guide en 7 étapes : [Multi-tenant](overview.md)
+- Effectuer un diagnostic en lecture seule audité et gérer le cycle de vie des tenants : [Gestion des locataires](tenants.md)
+- Gérer les sauvegardes, restaurations et politiques d’alertes regroupées : [Sauvegardes et alertes](backups-and-alerts.md)

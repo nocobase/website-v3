@@ -59,7 +59,7 @@ Pour aller plus loin, découvrez comment [concevoir un flux avec un Agent](desig
 Installez l'édition Pro lorsque vous avez besoin du concepteur visuel, de l'Agent en ligne, des transferts, de la délégation ou de l'impression. Préparez :
 
 - une licence commerciale NocoBase ;
-- [le registre de paquets commerciaux configuré](../../../core/developing-apps/overview.md) sur la machine où s'exécute l'Agent. Les administrateurs doivent configurer le jeton directement et ne jamais l'envoyer à l'Agent.
+- [le registre de paquets commerciaux configuré](../../operations/upgrade.md#passer-à-professional-ou-enterprise) sur la machine où s'exécute l'Agent. Les administrateurs doivent configurer le jeton directement et ne jamais l'envoyer à l'Agent.
 
 Demandez ensuite à l'Agent :
 
@@ -98,3 +98,9 @@ L'Agent en ligne s'appuie sur un modèle de chat. Commencez par [ajouter un four
 3. Consultez les résultats des tests, puis cliquez sur **Use this version** pour activer la V2. Lorsque la finance ouvre une tâche en attente dans le centre de validation, les actions Pro telles que **Transfer** et **Add signer** sont accessibles sous **More** sur la carte de tâche.
 
    ![La carte de tâche Pro dans le centre de validation à deux volets : le menu More propose Transfer, tandis que les actions personnalisées ou Add signer s'affichent lorsqu'elles sont activées sur l'étape](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
+
+## Étapes suivantes
+
+- Concevoir et faire évoluer vos workflows de validation avec un Agent local ou en ligne : [Concevoir avec un Agent](design-with-agent.md)
+- Configurer visuellement formulaires, conditions, intervenants et notifications de nœud : [Concepteur de flux](designer.md)
+- Soumettre des demandes, traiter les tâches et imprimer les fiches au quotidien : [Centre de validation](center.md)

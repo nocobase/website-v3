@@ -47,4 +47,4 @@ Lanjutkan pesanan pembelian setelah keduanya berhasil; jika salah satunya gagal 
 
 - Tugas latar belakang dan antrean berulang: [Tugas terjadwal](schedules.md)
 - Peringatan multi-kanal saat transisi: [Notifikasi](notifications.md)
-- Referensi pengembang: [Develop › Business workflows](../../core/developing-apps/lifecycle.md) · [Lifecycle coordination](../../core/using-plugins/collaboration/lifecycle-coordination.md)
+- Referensi pengembang: [Pengembangan › State machine](../../develop/app/server/state-machine.md)

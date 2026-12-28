@@ -38,3 +38,9 @@ Open **System settings › Plugins** (`/main/settings/plugins`) to audit every e
 | **Enabled** | Declared in `dependencies` and all required entrypoints are registered |
 | **Not enabled (preinstalled)** | Included in `devDependencies` by the template for quick local activation, excluded from production builds |
 | **Needs attention** | Missing an entrypoint (client, server, or CLI) or a required dependency; open **Commands** to run **Repair** or ask your coding agent to fix it |
+
+## Related documentation
+
+- Verify how Coding Agents reuse and locally customize built-in capabilities: [Reusing and customizing built-in capabilities](../agent/built-in-capabilities.md)
+- Upgrade NocoBase versions or switch to Professional and Enterprise: [Upgrading versions](../operations/upgrade.md)
+- Developer reference for authoring reusable plugins and ejectable units: [Develop › When to write a plugin](../../develop/plugins/start/when-to-write.md), [Source customization](../../develop/plugins/delivery/source-customization.md)

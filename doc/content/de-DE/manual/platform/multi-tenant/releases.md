@@ -45,3 +45,9 @@ Die Freigabe einer Version löst **niemals** automatische Upgrades bei bestehend
 ## Upgrades bei Private Deployments
 
 Die Plattform aktualisiert Private Deployments nicht aus der Ferne. Laden Sie das passende Upgrade-Paket über den Tab **Private** oder den Tab **Delivery & versions** des Mandanten herunter, übergeben Sie es dem Kunden zur Einspielung nach eigenem Backup und klicken Sie nach Abschluss auf der Plattform auf **Record delivery**.
+
+## Nächste Schritte
+
+- Kundenmandanten bereitstellen, Lizenzen online anpassen und Lebenszyklen verwalten: [Mandantenverwaltung](tenants.md)
+- Paketierungsregeln und Migrationsdisziplin für Mandanten-Apps prüfen: [Mandanten-Apps entwickeln](tenant-app.md)
+- Backups vor Upgrades und Warnmeldungen bei Upgrade-Fehlern einrichten: [Backups & Alarme](backups-and-alerts.md)

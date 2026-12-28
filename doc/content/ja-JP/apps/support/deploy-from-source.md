@@ -7,7 +7,7 @@ NocoSupport のコードを変更した場合は、ソースコードからデ�
 
 ## ビルドしてデプロイする
 
-ほかの NocoBase アプリケーションと同じように NocoSupport をデプロイします。[デプロイ方法を選ぶ](../../core/deployment/choose-a-deployment-method.md) を参照してください。おすすめは [PM2（app-installer）でデプロイする](../../core/tutorials/deploy-with-app-installer.md) です。Nginx などのプロキシの背後に置く場合は、[リバースプロキシを設定する](../../core/deployment/reverse-proxy.md) を参照してください。コーディングエージェントに任せることもできます。
+ほかの NocoBase アプリケーションと同じように NocoSupport をデプロイします。[本番デプロイ概要](../../manual/operations/deployment/overview.md) を参照してください。おすすめは [PM2 でデプロイ（app-installer）](../../manual/operations/deployment/pm2.md) です。Nginx などのプロキシの背後に置く場合は、[リバースプロキシと HTTPS の設定](../../manual/operations/deployment/reverse-proxy.md) を参照してください。コーディングエージェントに任せることもできます。
 
 本番用のシステムはデモデータのない新しいデータベースで起動するため、`APP_SAMPLE_DATA` は設定しません。PostgreSQL または MySQL を使う場合は、ビルドの前に設定します。[PostgreSQL または MySQL を使う](#postgresql-または-mysql-を使う) を参照してください。
 
@@ -34,5 +34,5 @@ NocoSupport は既定でデータを SQLite に保存しますが、PostgreSQL �
    ```
 
    ビルドには SQLite と PostgreSQL のドライバーが含まれます。MySQL を選んだ場合は、このコマンドが MySQL のドライバーもビルドに含まれる依存関係に移します。`config.yml` がすでにある場合、`--force` はその中の暗号化キーも含めてファイルを置き換えます。そのため、キーを保存する前にこの手順を行ってください。
-3. [異なるデータベースでアプリを作成する](../../core/developing-apps/database-configuration.md#postgresql) に従って `config.yml` に接続情報を入力し、`pnpm nocobase config check` で確認します。サーバー上では、環境変数 `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE`、`DB_USERNAME`、`DB_PASSWORD` が `config.yml` より優先されます。
+3. [データベース接続と方言](../../develop/app/database/connections-and-dialects.md#postgresql) に従って `config.yml` に接続情報を入力し、`pnpm nocobase config check` で確認します。サーバー上では、環境変数 `DB_DIALECT`、`DB_HOST`、`DB_PORT`、`DB_DATABASE`、`DB_USERNAME`、`DB_PASSWORD` が `config.yml` より優先されます。
 4. NocoSupport を起動するか、ビルドしてデプロイします。初回起動時にテーブルが作成されます。

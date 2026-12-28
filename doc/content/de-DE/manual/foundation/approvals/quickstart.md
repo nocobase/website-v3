@@ -59,7 +59,7 @@ Im nächsten Schritt erfahren Sie, wie Sie [einen Ablauf für reale Geschäftssz
 Installieren Sie Pro, sobald Sie den visuellen Designer, den Online-Agenten, Weiterleitungen, Vertretungen oder Druckvorlagen benötigen. Voraussetzungen:
 
 - eine kommerzielle NocoBase-Lizenz;
-- [die eingerichtete kommerzielle Paket-Registry](../../../core/developing-apps/overview.md) auf dem Rechner, auf dem der Agent läuft. Administratoren sollten das Token direkt selbst konfigurieren und es niemals an den Agenten senden.
+- [die eingerichtete kommerzielle Paket-Registry](../../operations/upgrade.md#auf-professional-oder-enterprise-wechseln) auf dem Rechner, auf dem der Agent läuft. Administratoren sollten das Token direkt selbst konfigurieren und es niemals an den Agenten senden.
 
 Weisen Sie den Agenten anschließend an:
 
@@ -98,3 +98,9 @@ Der Online-Agent benötigt ein Chat-Modell. [Fügen Sie zuerst unter **System se
 3. Prüfen Sie die Testergebnisse und klicken Sie auf **Use this version**, um V2 zu aktivieren. Öffnet die Finanzabteilung eine offene Aufgabe im Freigabecenter, stehen auf der Aufgabenkarte unter **More** nun Pro-Aktionen wie **Transfer** und **Add signer** bereit.
 
    ![Die Pro-Aufgabenkarte im zweispaltigen Freigabecenter: Das Menü More bietet Transfer, und benutzerdefinierte Aktionen oder Add signer erscheinen, sofern sie im Schritt aktiviert sind](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
+
+## Nächste Schritte
+
+- Freigabeabläufe mit lokalen oder Online-Agenten entwerfen und weiterentwickeln: [Mit einem Agenten entwerfen](design-with-agent.md)
+- Formulare, Bedingungen, Bearbeiter und Knotenbenachrichtigungen visuell konfigurieren: [Ablauf-Designer](designer.md)
+- Anträge einreichen, Aufgaben bearbeiten und Belege im Alltag drucken: [Freigabecenter](center.md)

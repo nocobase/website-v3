@@ -51,3 +51,9 @@ Cả hai endpoint đều không yêu cầu đăng nhập và trả về `200` kh
 3. Với các remote node, lần lượt chuyển từng node sang chế độ bảo trì, cập nhật `nocobase-daemon`, rồi thoát chế độ bảo trì (xem [Deployment node](nodes.md#maintain-remote-nodes)).
 
 > Nâng cấp nền tảng **không bao giờ** tự động nâng cấp ứng dụng khách thuê của khách hàng; hãy lên lịch nâng cấp khách thuê theo từng đợt trong [Phát hành & nâng cấp](releases.md).
+
+## Bước tiếp theo
+
+- Chuyển đổi ứng dụng Enterprise thành ứng dụng cho khách thuê và đóng gói bản phát hành: [Phát triển ứng dụng tenant](tenant-app.md)
+- Kết nối và quản lý các node triển khai cục bộ hoặc từ xa để chạy phiên bản khách thuê: [Deployment node](nodes.md)
+- Thiết lập sao lưu định kỳ và cảnh báo gom nhóm theo nguyên nhân gốc: [Sao lưu & cảnh báo](backups-and-alerts.md)

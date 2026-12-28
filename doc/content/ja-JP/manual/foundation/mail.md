@@ -69,5 +69,4 @@ metaDescription: NocoBase で Gmail・Microsoft 365・任意の IMAP/SMTP 業務
 
 - 招待・パスワード再設定・イベント通知：[通知](notifications.md)
 - 個人・チーム・管理権限の割り当て：[ロールと権限](roles-and-permissions.md)
-- マルチインスタンス用キューと設定固定：[設定管理](../operations/configuration.md) · [クラスターデプロイ](../operations/cluster/overview.md)
-- 開発者向けリファレンス：[開発 › メール](../../core/using-plugins/notifications/mail.md)
+- マルチインスタンス用キューと設定固定：[アプリ設定](../operations/configuration.md)、[クラスター構成概要](../operations/cluster/overview.md)

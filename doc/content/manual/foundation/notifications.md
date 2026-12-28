@@ -52,8 +52,8 @@ Add two notifications for purchase approvals:
 Prevent duplicate alerts on repeated events, and allow admins to customize template copy per language in System settings.
 ```
 
-## Related docs
+## Related documentation
 
 - Personal and team mailboxes: [Mail](mail.md)
 - Assign notification permissions: [Roles & permissions](roles-and-permissions.md)
-- Developer references: [Develop › Notifications](../../core/using-plugins/notifications/notification.md) · [Providers](../../core/using-plugins/notifications/providers.md) · [In-app](../../core/using-plugins/notifications/in-app.md) · [Web push](../../core/using-plugins/notifications/web-push.md)
+- Developer reference: [Develop › Notifications](../../develop/app/server/notifications.md)

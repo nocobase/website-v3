@@ -27,7 +27,7 @@ Une fois terminé, l’installateur affiche l’adresse, le compte administrateu
 
 ## Y accéder depuis d’autres ordinateurs
 
-Par défaut, seul le serveur lui-même peut ouvrir NocoSupport. Pour que votre équipe et vos clients puissent y accéder, placez un proxy inverse comme Nginx devant le port et indiquez votre nom de domaine dans `--origin` ; consultez [Configurer un proxy inverse](../../core/deployment/reverse-proxy.md). Sans proxy, utilisez `--host 0.0.0.0 --origin http://<server address>:<port>`.
+Par défaut, seul le serveur lui-même peut ouvrir NocoSupport. Pour que votre équipe et vos clients puissent y accéder, placez un proxy inverse comme Nginx devant le port et indiquez votre nom de domaine dans `--origin` ; consultez [Configurer le reverse proxy et HTTPS](../../manual/operations/deployment/reverse-proxy.md). Sans proxy, utilisez `--host 0.0.0.0 --origin http://<server address>:<port>`.
 
 ## Fichiers et données
 

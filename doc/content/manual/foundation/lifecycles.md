@@ -43,8 +43,8 @@ When a purchase order is submitted, launch parallel Legal review and Finance rev
 Advance the purchase order once both succeed; if either fails or the order is withdrawn, cancel the remaining branch and show the execution graph and branch progress on the detail page.
 ```
 
-## Related docs
+## Related documentation
 
 - Recurring background jobs and queues: [Scheduled jobs](schedules.md)
 - Multi-channel alerts on transitions: [Notifications](notifications.md)
-- Developer references: [Develop › Business workflows](../../core/developing-apps/lifecycle.md) · [Lifecycle coordination](../../core/using-plugins/collaboration/lifecycle-coordination.md)
+- Developer reference: [Develop › State machines](../../develop/app/server/state-machine.md)

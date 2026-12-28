@@ -59,7 +59,7 @@ Selanjutnya, pelajari cara [merancang alur dengan Agen](design-with-agent.md) un
 Pasang Pro saat Anda memerlukan desainer, Agen online, pengalihan, delegasi, atau pencetakan. Siapkan:
 
 - lisensi komersial NocoBase;
-- [registri paket komersial yang sudah dikonfigurasi](../../../core/developing-apps/overview.md) di mesin tempat Agen berjalan. Administrator harus mengatur token secara langsung dan tidak pernah mengirimkannya kepada Agen.
+- [registri paket komersial yang sudah dikonfigurasi](../../operations/upgrade.md#beralih-ke-professional-atau-enterprise) di mesin tempat Agen berjalan. Administrator harus mengatur token secara langsung dan tidak pernah mengirimkannya kepada Agen.
 
 Lalu beri tahu Agen:
 
@@ -98,3 +98,9 @@ Agen online memerlukan model chat. Pertama, [tambahkan layanan dan aktifkan mode
 3. Tinjau hasil pengujian lalu klik **Use this version** untuk mengaktifkan V2. Ketika keuangan membuka tugas tertunda di pusat persetujuan, tindakan Pro seperti **Transfer** dan **Add signer** tersedia di bawah menu **More** pada kartu tugas.
 
    ![Kartu tugas Pro di pusat persetujuan dua panel: menu More menyediakan Transfer, dan tindakan kustom atau Add signer muncul saat diaktifkan pada langkah tersebut](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
+
+## Langkah selanjutnya
+
+- Rancang dan kembangkan alur persetujuan bersama Agen lokal atau daring: [Merancang dengan Agen](design-with-agent.md)
+- Konfigurasikan formulir, kondisi, penangan, dan notifikasi node secara visual: [Desainer alur](designer.md)
+- Ajukan permohonan, proses tugas, dan cetak dokumen dalam operasional harian: [Pusat persetujuan](center.md)

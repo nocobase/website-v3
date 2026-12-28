@@ -43,3 +43,9 @@ NocoBase triển khai mô hình đa khách thuê theo kiến trúc **mỗi khác
 
 - **Multi-app + Multi-portal**: Ứng dụng chính lưu trữ nhiều ứng dụng con độc lập, và bên trong mỗi ứng dụng con lại dùng Multi-portal để phân tách không gian làm việc giữa các phòng ban.
 - **Multi-tenant + Multi-portal**: Xây dựng một sản phẩm khách thuê duy nhất với các tính năng đóng gói thành từng portal; khi cấp phát cho khách hàng chỉ cần chọn gói tính năng họ đã mua, và có thể bật thêm phân hệ mở rộng trực tiếp về sau mà không cần triển khai lại mã nguồn.
+
+## Bước tiếp theo
+
+- Tách nhiều không gian nghiệp vụ và nhận diện thương hiệu ngay trong một ứng dụng: [Multi-portal](multi-portal.md)
+- Vận hành nhiều ứng dụng độc lập với một hệ thống tài khoản và đăng nhập một lần (SSO): [Multi-app](multi-app.md)
+- Cung cấp mỗi khách hàng một phiên bản riêng cùng gói tính năng và vận hành tập trung: [Đa khách thuê](multi-tenant/overview.md)

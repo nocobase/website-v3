@@ -50,3 +50,9 @@ metaDescription: 了解 NocoBase 如何在你只描述业务需求时让 Coding 
 ```
 
 Coding Agent 会将对应的单个页面或接口单元接管（`eject`）到项目源码中供你长期维护，其余内置能力继续随 NocoBase 版本正常升级。
+
+## 下一步
+
+- 查看已启用、预装未启用及商业版插件状态：[插件](../foundation/plugins.md)
+- 按阶段复制需求、验收与升级提示词模板：[常用提示词](prompts.md)
+- 面向开发者的 `plugin eject` 接管机制与升级兼容契约：[开发手册 › 开放源码定制](../../develop/plugins/delivery/source-customization.md)

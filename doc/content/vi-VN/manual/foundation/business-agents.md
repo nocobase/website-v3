@@ -107,6 +107,4 @@ Thêm một avatar trợ lý thu gọn được ("Sales Copilot") nổi ở góc
 - Quản lý quy trình chuẩn nghiệp vụ và phạm vi gắn skill: [Skills](skills.md)
 - Cho agent tra cứu và trích dẫn tài liệu nhóm đúng phân quyền: [Kho tri thức](knowledge.md)
 - Theo dõi lượng token tiêu thụ toàn đội và ước tính chi phí động: [Mức sử dụng và chi phí](usage.md)
-- Tùy biến component giao diện và bố cục tương tác: [Thư viện component giao diện](ui-components.md)
 - Mở API ứng dụng cho các ứng dụng AI bên ngoài: [CLI và MCP](cli-and-mcp.md)
-- Hướng dẫn phát triển agent, ngữ cảnh và công cụ tùy chỉnh: [Phát triển › Plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md)

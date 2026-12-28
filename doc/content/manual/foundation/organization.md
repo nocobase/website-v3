@@ -60,8 +60,8 @@ Add an owning department field to Sales Orders defaulting to the creator's prima
 Sales managers can view orders for their department and subdepartments; orders over $500k go to the department head first, then the direct manager.
 ```
 
-## Related docs
+## Related documentation
 
 - Manage member accounts and roles: [Users](users.md)
 - Configure department-based row scopes: [Roles & permissions](roles-and-permissions.md)
-- Developer references: [Develop › Departments & members](../../core/using-plugins/departments/members.md) · [Org chart & reporting](../../core/using-plugins/departments/org-chart-and-reporting.md)
+- Route approval steps dynamically by department head or reporting line: [Approvals](approvals/overview.md)

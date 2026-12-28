@@ -53,7 +53,6 @@ Ergänze auf der Detailseite von Verträgen privaten Anhang-Upload, eine Dateili
 
 ## Weiterführende Dokumentation
 
-- FAQ zum Objektspeicher: [Können Dateien in Alibaba Cloud OSS oder S3 gespeichert werden?](../../guides/faq/object-storage.md)
-- Berechtigungen und Audit-Chronik: [Rollen und Berechtigungen](roles-and-permissions.md) · [Audit-Protokolle](audit-logs.md)
-- Cluster & Konfiguration: [Cluster-Deployment](../operations/cluster/overview.md) · [Konfiguration](../operations/configuration.md)
-- Entwicklerreferenzen: [Entwickeln › Dateispeicher](../../core/framework/file-storage.md) · [Dateiverwaltung](../../core/using-plugins/data-and-files/file-management.md)
+- Berechtigungen und Audit-Chronik: [Rollen und Berechtigungen](roles-and-permissions.md), [Audit-Protokolle](audit-logs.md)
+- Cluster & Konfiguration: [Überblick über Cluster-Deployments](../operations/cluster/overview.md), [Anwendungskonfiguration](../operations/configuration.md)
+- Entwicklerreferenz: [Entwickeln › Dateispeicher](../../develop/app/server/file-storage.md)

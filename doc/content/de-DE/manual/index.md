@@ -30,7 +30,7 @@ Jede NocoBase-Anwendung enthält diese Enterprise-Module, die direkt wiederverwe
 
 ## Nächste Schritte
 
-- [Anwendung erstellen und starten](start/create-and-start.md)
-- [Anwendungsoberfläche](start/app-interface.md)
-- [Entwickeln](../develop/index.md) (Projektstruktur, Framework-APIs und Plugin-Entwicklung)
-- [FAQ](../guides/faq/index.md)
+- Ein Projekt erstellen und lokal starten: [Anwendung erstellen und starten](start/create-and-start.md)
+- Die erste Geschäftsfunktion mit einem Coding-Agenten umsetzen und prüfen: [Erste Geschäftsfunktion entwickeln](start/first-feature.md)
+- Projektstruktur, Framework-APIs und Plugin-Entwicklung nachschlagen: [Entwickeln › Entwickler-Überblick](../develop/index.md)
+- Teamweite Zusammenarbeit mehrerer Entwickler und Coding-Agenten koordinieren: [Was ist Studio](../studio/index.md)

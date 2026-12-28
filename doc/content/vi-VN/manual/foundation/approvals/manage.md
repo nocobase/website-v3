@@ -106,3 +106,10 @@ Cả Community và Pro đều dùng bộ thông báo mặc định của ứng d
 - **Phạm vi ảnh hưởng khi sửa**: các yêu cầu đang chạy cũng áp dụng nội dung mới ngay. Nhấn **Restore built-in text** để khôi phục nội dung gốc.
 
 Bản Pro cho phép [thiết lập thông báo riêng theo từng quy trình hoặc từng nút](designer.md#notification-overrides).
+
+## Tài liệu liên quan
+
+- Ghi đè mẫu và kênh thông báo theo từng quy trình hoặc từng nút trong trình thiết kế: [Trình thiết kế luồng](designer.md)
+- Cấu hình kênh thông báo qua email, trong ứng dụng, web push và nền tảng chat doanh nghiệp: [Thông báo](../notifications.md)
+- Cấp quyền quản trị và thiết kế phê duyệt cho các vai trò: [Vai trò và phân quyền](../roles-and-permissions.md)
+- Giải đáp sự cố không thấy menu, phạm vi bàn giao và kích hoạt phiên bản: [Câu hỏi thường gặp](faq.md)

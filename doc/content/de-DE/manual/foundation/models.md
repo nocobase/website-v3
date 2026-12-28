@@ -58,4 +58,3 @@ Ergänze unser Modul für die Vertragsprüfung um eine automatisierte Risikoprü
 - Modellpreise pflegen und Teamverbrauch prüfen: [Nutzung und Preise](usage.md)
 - Semantische Suche mit Embedding- und Rerank-Modellen aktivieren: [Wissensdatenbank](knowledge.md)
 - Verschlüsselung und Rotation von `secrets.keys` verwalten: [Anwendungskonfiguration](../operations/configuration.md)
-- Entwicklerreferenz zum einheitlichen Modell-Gateway: [Entwickeln › Agents-Plugin](../../core/using-plugins/agents-and-knowledge/agents.md)

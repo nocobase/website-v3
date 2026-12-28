@@ -38,3 +38,9 @@ Ouvrez **System settings › Plugins** (`/main/settings/plugins`) pour auditer c
 | **Enabled** | Déclaré dans `dependencies` et tous les points d'entrée requis sont enregistrés |
 | **Not enabled (preinstalled)** | Inclus dans `devDependencies` par le modèle pour une activation locale rapide, exclu des builds de production |
 | **Needs attention** | Point d'entrée manquant (client, serveur ou CLI) ou dépendance requise absente ; ouvrez **Commands** pour lancer **Repair** ou demandez à votre agent de code de corriger le problème |
+
+## Documentation associée
+
+- Vérifier comment les Coding Agents réutilisent et personnalisent localement les capacités intégrées : [Réutiliser et personnaliser les capacités intégrées](../agent/built-in-capabilities.md)
+- Mettre à niveau NocoBase ou passer à Professional et Enterprise : [Mise à niveau de version](../operations/upgrade.md)
+- Référence développeur pour concevoir des plugins réutilisables et des unités éjectables : [Développer › Quand écrire un plugin](../../develop/plugins/start/when-to-write.md), [Personnalisation du code source](../../develop/plugins/delivery/source-customization.md)

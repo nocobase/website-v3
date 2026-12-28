@@ -7,7 +7,7 @@ Hãy triển khai từ mã nguồn khi bạn đã chỉnh sửa code của NocoC
 
 ## Build và triển khai
 
-Bạn triển khai NocoCRM giống như bất kỳ ứng dụng NocoBase nào khác; xem [Chọn phương thức triển khai](../../core/deployment/choose-a-deployment-method.md). Cách được khuyến nghị là [Triển khai với PM2 (app-installer)](../../core/tutorials/deploy-with-app-installer.md); nếu chạy sau Nginx hoặc một proxy khác, xem [Cấu hình reverse proxy](../../core/deployment/reverse-proxy.md). Bạn cũng có thể giao toàn bộ việc này cho một coding agent.
+Bạn triển khai NocoCRM giống như bất kỳ ứng dụng NocoBase nào khác; xem [Tổng quan triển khai production](../../manual/operations/deployment/overview.md). Cách được khuyến nghị là [Triển khai bằng PM2 (app-installer)](../../manual/operations/deployment/pm2.md); nếu chạy sau Nginx hoặc một proxy khác, xem [Cấu hình reverse proxy và HTTPS](../../manual/operations/deployment/reverse-proxy.md). Bạn cũng có thể giao toàn bộ việc này cho một coding agent.
 
 Hệ thống dùng cho vận hành thực tế cần khởi tạo trên một cơ sở dữ liệu mới không có dữ liệu mẫu, vì vậy không đặt biến `APP_SAMPLE_DATA`. Nếu chạy trên PostgreSQL hoặc MySQL, hãy thiết lập cơ sở dữ liệu trước khi build; xem [Dùng PostgreSQL hoặc MySQL](#use-postgresql-or-mysql).
 
@@ -31,5 +31,5 @@ Mặc định NocoCRM lưu dữ liệu trong SQLite và cũng hỗ trợ Postgre
    ```
 
    Bản build mặc định đã kèm driver SQLite và PostgreSQL; driver MySQL vốn chỉ cài cho môi trường phát triển và kiểm thử, nên cờ `--dialect mysql` cũng sẽ đưa driver này vào danh sách gói phụ thuộc của bản build. Nếu `config.yml` đã tồn tại, cờ `--force` sẽ ghi đè tệp này cùng toàn bộ khóa mã hóa bên trong, do đó hãy chạy bước này trước khi lưu bất kỳ khóa bí mật nào.
-3. Điền thông tin kết nối vào `config.yml` theo hướng dẫn tại [Tạo ứng dụng với cơ sở dữ liệu khác](../../core/developing-apps/database-configuration.md), sau đó kiểm tra bằng lệnh `pnpm nocobase config check`. Trên máy chủ, các biến môi trường `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` và `DB_PASSWORD` sẽ ghi đè cấu hình trong `config.yml`.
+3. Điền thông tin kết nối vào `config.yml` theo hướng dẫn tại [Kết nối cơ sở dữ liệu và dialect](../../develop/app/database/connections-and-dialects.md#postgresql), sau đó kiểm tra bằng lệnh `pnpm nocobase config check`. Trên máy chủ, các biến môi trường `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` và `DB_PASSWORD` sẽ ghi đè cấu hình trong `config.yml`.
 4. Khởi chạy NocoCRM, hoặc build rồi triển khai. Hệ thống sẽ tự tạo các bảng dữ liệu trong lần khởi động đầu tiên.

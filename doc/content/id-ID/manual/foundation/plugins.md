@@ -38,3 +38,9 @@ Buka **System settings › Plugins** (`/main/settings/plugins`) untuk mengaudit 
 | **Enabled** | Dideklarasikan di `dependencies` dan seluruh entrypoint yang diperlukan telah terdaftar |
 | **Not enabled (preinstalled)** | Disertakan di `devDependencies` oleh templat untuk aktivasi lokal cepat, dikecualikan dari build produksi |
 | **Needs attention** | Kekurangan entrypoint (client, server, atau CLI) atau dependensi wajib; buka **Commands** untuk menjalankan **Repair** atau minta agen coding Anda memperbaikinya |
+
+## Dokumentasi terkait
+
+- Cara Coding Agent memanfaatkan ulang dan menyesuaikan kapabilitas bawaan secara lokal: [Menggunakan kembali dan menyesuaikan kapabilitas bawaan](../agent/built-in-capabilities.md)
+- Upgrade versi NocoBase atau beralih ke Professional dan Enterprise: [Upgrade versi](../operations/upgrade.md)
+- Referensi pengembang untuk membuat plugin yang dapat digunakan ulang dan unit ejectable: [Pengembangan › Kapan perlu menulis plugin](../../develop/plugins/start/when-to-write.md), [Kustomisasi kode sumber](../../develop/plugins/delivery/source-customization.md)

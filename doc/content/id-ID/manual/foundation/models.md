@@ -58,4 +58,3 @@ Tambahkan pemindaian risiko otomatis ke modul peninjauan kontrak kami: setiap ka
 - Kelola tarif model dan periksa konsumsi tim: [Penggunaan dan harga](usage.md)
 - Aktifkan pencarian semantik dengan model embedding dan rerank: [Basis pengetahuan](knowledge.md)
 - Kelola enkripsi dan rotasi `secrets.keys`: [Konfigurasi aplikasi](../operations/configuration.md)
-- Referensi pengembang untuk gateway model terpadu: [Develop › Agents plugin](../../core/using-plugins/agents-and-knowledge/agents.md)

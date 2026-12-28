@@ -72,6 +72,6 @@ Active l'accès par clé API pour les commandes clients (Sales Orders) : autoris
 ## Documentation associée
 
 - Vérifier les permissions effectives d'une clé : [Rôles et permissions](roles-and-permissions.md)
-- Utiliser des clés API en CI sans interface avec la CLI : [App CLI](cli-and-mcp.md)
-- Variables d'environnement et verrouillage de configuration : [Configuration](../operations/configuration.md)
-- Référence développeur : [Développer › Clés API](../../core/using-plugins/authentication/api-keys.md)
+- Utiliser des clés API en CI sans interface avec la CLI : [CLI et MCP](cli-and-mcp.md)
+- Variables d'environnement et verrouillage de configuration : [Configuration de l'application](../operations/configuration.md)
+- Référence développeur : [Développer › Clés API et comptes de service](../../develop/app/server/authentication.md#clés-api-et-comptes-de-service)

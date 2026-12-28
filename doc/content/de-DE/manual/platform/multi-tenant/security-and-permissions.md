@@ -33,3 +33,9 @@ Fünf vordefinierte Rollen decken typische Anbieterteams ab und lassen sich dire
 
 - **Operativer Mandantenbereich**: Über Menü- und Aktionsrechte hinaus legt jede Rolle fest, **auf welche Mandanten sie zugreifen darf** – **All tenants** (erforderlich zum Anlegen neuer Mandanten), **Specific applications** (nur eine Produktlinie) oder **Specific tenants** (nur die zugewiesenen Kunden eines Support-Mitarbeitenden). Über **Permissions by user** prüfen Sie die effektiv kombinierten Berechtigungen jedes Mitglieds.
 - **180-Tage-Audit-Trail**: **Logs** bewahrt 180 Tage Anmelde- und Betriebsverlauf (Bereitstellungen, Verlängerungen, Lizenzänderungen, Upgrades und Fehleranalyse-Sitzungen) mit Filter- und Exportfunktion auf.
+
+## Weiterführende Dokumentation
+
+- Zurück zum Mandanten-Architekturüberblick und dem 7-Schritte-Leitfaden: [Multi-Tenant](overview.md)
+- Protokollierte schreibgeschützte Fehleranalyse und Mandantenlebenszyklus verwalten: [Mandantenverwaltung](tenants.md)
+- Backup-Zeitpläne, Wiederherstellungen und gruppierte Alarmregeln verwalten: [Backups & Alarme](backups-and-alerts.md)

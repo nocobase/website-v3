@@ -7,15 +7,15 @@ description: NocoCRM にページやレポートを追加する、承認と権�
 
 ## コードを変更する前のルール
 
-- **文言は翻訳を通す**：画面のすべての文字列は `client/locales/crm/` にあります。`index.ts` が英語と中国語で、残りの 10 言語はそれぞれ 1 ファイルです。1 つでも欠けると型チェックが通りません。AI が書く文言（タスク名、ステージ名、計画のタイトル、組み込みの業務ガイダンスなど）は `server/locales/crm-ai/texts/` にあり、12 言語それぞれ 1 ファイルです。すべての言語がそろっているかはテストで確認します。[多言語化](../../core/developing-apps/localization.md) を参照してください。
-- **API は自身で安全を守る**：新しく追加する `/api` の API は、ログインと権限のチェックを自分で行い、API ドキュメントに宣言し、共通のエラー構造を使います。[HTTP ルートと API](../../core/developing-apps/apis-and-services.md) と [認証、権限、データ範囲](../../core/developing-apps/authentication-and-permissions.md) を参照してください。
+- **文言は翻訳を通す**：画面のすべての文字列は `client/locales/crm/` にあります。`index.ts` が英語と中国語で、残りの 10 言語はそれぞれ 1 ファイルです。1 つでも欠けると型チェックが通りません。AI が書く文言（タスク名、ステージ名、計画のタイトル、組み込みの業務ガイダンスなど）は `server/locales/crm-ai/texts/` にあり、12 言語それぞれ 1 ファイルです。すべての言語がそろっているかはテストで確認します。[多言語対応](../../develop/app/client/i18n.md) を参照してください。
+- **API は自身で安全を守る**：新しく追加する `/api` の API は、ログインと権限のチェックを自分で行い、API ドキュメントに宣言し、共通のエラー構造を使います。[ルート](../../develop/app/server/routes.md) と [認可](../../develop/app/server/authorization.md) を参照してください。
 - **テストは `tests/` に置く**：API は、ログイン済み、未ログイン、権限なしの 3 つの場合をテストします。
 
 ## ページやレポートを追加する
 
 **ページ**
 
-1. `client/pages/` にページコンポーネントを作成し、デフォルトエクスポートします。書き方は [ページ、ルート、ナビゲーション](../../core/developing-apps/pages-routes-and-navigation.md) を参照してください。子ページや専用の補助ファイルがあるページは、フォルダーと `index.tsx` にします。
+1. `client/pages/` にページコンポーネントを作成し、デフォルトエクスポートします。書き方は [ページとメニュー](../../develop/app/client/pages-and-menus.md) を参照してください。子ページや専用の補助ファイルがあるページは、フォルダーと `index.tsx` にします。
 2. `client/routes.ts` でルートを宣言します。名前、パス、`auth: 'required'`、`authz: page('<名前>')`、遅延読み込みの `componentLoader`、どのメニューグループに置くかを示す `navigation` を指定します。設定ページは `client/pages/settings/routes.ts` で宣言します。
 3. サーバーのデータが必要な場合は、`server/routes/` に API を追加して `server/routes/crm.ts` に登録し、そのパスを `server/routes/crm-paths.ts` に加えて、ログインチェックの対象にします。業務ロジックは `server/providers/crm/` のサービスに置き、`CrmService` を通して現在のユーザーとしてデータを読み取ります。こうすることでレコードの権限が適用されます。
 4. **営業ロールにページを表示する**：権限が付与されていないページは管理者しか開けません。ページを `server/providers/crm/resources.ts` の `crmPages` に追加すると、新規インストールでは自動的に付与されます。既存システムの権限セットは書き換えられないため、管理者が **システム設定 › Roles & permissions** でチェックを入れる必要があります。

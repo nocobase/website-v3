@@ -43,4 +43,4 @@ Thêm một bộ chủ đề tùy chỉnh tên là "Warm Slate" với độ bo g
 - Sắp xếp menu và tùy chỉnh bố cục: [Trang và menu](pages-and-menus.md)
 - Ổ đĩa mặc định cho tài nguyên thương hiệu tải lên: [Lưu trữ tệp](file-storage.md)
 - Thứ tự ưu tiên cấu hình và cơ chế khóa: [Cấu hình ứng dụng](../operations/configuration.md)
-- Tài liệu dành cho nhà phát triển: [Phát triển › Giao diện và kiểu dáng](../../core/developing-apps/themes-and-styles.md)
+- Tài liệu dành cho nhà phát triển: [Phát triển › Chủ đề và kiểu dáng](../../develop/app/client/themes-and-styles.md)

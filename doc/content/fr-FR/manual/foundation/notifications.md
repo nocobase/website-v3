@@ -56,4 +56,4 @@ Empêche les alertes en double lors d'événements répétés et permets aux adm
 
 - Boîtes mail personnelles et d'équipe : [Messagerie (Mail)](mail.md)
 - Attribuer les permissions de notification : [Rôles et permissions](roles-and-permissions.md)
-- Références développeur : [Développer › Notifications](../../core/using-plugins/notifications/notification.md) · [Fournisseurs](../../core/using-plugins/notifications/providers.md) · [In-app](../../core/using-plugins/notifications/in-app.md) · [Web push](../../core/using-plugins/notifications/web-push.md)
+- Référence développeur : [Développer › Notifications](../../develop/app/server/notifications.md)

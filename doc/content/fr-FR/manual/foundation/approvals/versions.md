@@ -150,3 +150,9 @@ J'ai modifié la validation de note de frais dans le concepteur de mon applicati
 ```
 
 L'Agent utilise `pull` pour rapatrier la version dans le dépôt. En sens inverse, `push` applique les changements du dépôt à la base locale de développement. Si les deux côtés ont évolué, l'Agent liste les conflits afin qu'un développeur tranche ce qu'il faut conserver. Pour les commandes, consultez [Synchroniser les fichiers locaux avec une version](../../../core/using-plugins/approvals/cli.md).
+
+## Documentation associée
+
+- Modifier les brouillons, simuler des soumissions et ajuster les intervenants dans le concepteur : [Concepteur de flux](designer.md)
+- Gérer les permissions d’administration, suivre les demandes en cours et transférer les tâches : [Gestion des validations](manage.md)
+- Résoudre les questions courantes sur les versions candidates, les intervenants manquants et l’activation : [FAQ](faq.md)

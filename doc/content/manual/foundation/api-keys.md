@@ -69,9 +69,9 @@ Business endpoints reject scoped API keys by default until explicitly wired with
 Enable API key access for Sales Orders: allow listing orders and updating shipment status via API keys while respecting role or selected-record scopes; keep "Void order" and "Refund" human-only in the browser.
 ```
 
-## Related docs
+## Related documentation
 
 - Verify effective key permissions: [Roles & permissions](roles-and-permissions.md)
-- Use API keys in headless CI with CLI: [App CLI](cli-and-mcp.md)
+- Use API keys in headless CI with CLI: [CLI and MCP](cli-and-mcp.md)
 - Environment variables & config locks: [Configuration](../operations/configuration.md)
-- Developer reference: [Develop › API keys](../../core/using-plugins/authentication/api-keys.md)
+- Developer reference: [Develop › API keys and service accounts](../../develop/app/server/authentication.md#api-keys-and-service-accounts)

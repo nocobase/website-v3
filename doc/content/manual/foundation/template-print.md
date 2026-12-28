@@ -44,8 +44,8 @@ Support both DOCX and PDF downloads, plus batch export for selected orders in th
 
 Verify by opening the generated files directly—check repeating rows, totals, images, fonts, and page breaks—and confirm that a user without access to another salesperson's order receives a forbidden error.
 
-## Related docs
+## Related documentation
 
 - Store generated files or attachments: [File storage](file-storage.md)
 - Enforce record and field access: [Roles & permissions](roles-and-permissions.md)
-- Developer reference: [Develop › Template printing](../../core/using-plugins/automation/template-print.md)
+- Use custom Word templates to print approval records: [Approval center](approvals/center.md)

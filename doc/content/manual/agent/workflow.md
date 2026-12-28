@@ -38,6 +38,7 @@ Review the current uncommitted changes against AGENTS.md. Check permission bound
 
 Address the real issues, re-run tests, and verify the affected flows in the browser.
 
----
+## Next steps
 
-Continue to [Reusing and customizing built-in capabilities](built-in-capabilities.md) or bookmark [Common prompts](prompts.md).
+- Verify built-in capability reuse and customize standard pages locally: [Reusing and customizing built-in capabilities](built-in-capabilities.md)
+- Copy ready-to-use prompts by development and operations stage: [Common prompts](prompts.md)

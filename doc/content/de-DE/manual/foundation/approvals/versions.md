@@ -150,3 +150,9 @@ Ich habe die Spesenabrechnungs-Freigabe im Designer meiner lokalen Anwendung ge�
 ```
 
 Der Agent nutzt `pull`, um die Version ins Repository zu übernehmen. In umgekehrter Richtung überträgt `push` Änderungen aus dem Repository in die lokale Entwicklungsdatenbank. Wurden beide Seiten verändert, listet der Agent die Konflikte auf, damit eine Entwicklerin oder ein Entwickler entscheiden kann, welche Version Vorrang hat. Die zugehörigen Befehle finden Sie unter [Lokale Dateien mit einer Version synchronisieren](../../../core/using-plugins/approvals/cli.md).
+
+## Weiterführende Dokumentation
+
+- Entwürfe bearbeiten, Einreichungen simulieren und Bearbeiter im Designer anpassen: [Ablauf-Designer](designer.md)
+- Freigaberechte verwalten, laufende Anträge überwachen und Aufgaben übergeben: [Freigabeverwaltung](manage.md)
+- Häufige Fragen zu Kandidatenversionen, fehlenden Bearbeitern und Aktivierungsregeln: [FAQ](faq.md)

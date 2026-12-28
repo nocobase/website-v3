@@ -53,7 +53,7 @@ npm login --registry=https://pkg-v3.nocobase.com/ --scope=@nocobase
 
 ## 手動アップグレード参考
 
-Coding Agent を使わずに手動で進めたい場合は以下を展開してください。詳細手順は[開発 › NocoBase のアップグレード](../../core/developing-apps/upgrade-nocobase-core.md)を参照してください。
+Coding Agent を使わずに手動で進めたい場合は以下を展開してください。詳細手順は[開発マニュアル › テンプレートアップグレードと互換性検証](../../develop/app/build.md#テンプレートアップグレードと互換性検証)を参照してください。
 
 <details>
 <summary>手動アップグレードの主な手順（クリックで展開）</summary>
@@ -74,7 +74,7 @@ Coding Agent を使わずに手動で進めたい場合は以下を展開して�
 
 ## 関連ドキュメント
 
-- 新バージョンのビルドと公開：[本番デプロイ](deployment/overview.md)
+- 新バージョンのビルドと公開：[本番デプロイ概要](deployment/overview.md)
 - プラグインの有効化と個別更新：[プラグイン](../foundation/plugins.md)
-- `config.yml` と実行時設定の確認：[設定管理](configuration.md)
-- 開発者向け詳細手順：[開発 › NocoBase のアップグレード](../../core/developing-apps/upgrade-nocobase-core.md)
+- `config.yml` と実行時設定の確認：[アプリ設定](configuration.md)
+- 開発者向け詳細手順：[開発マニュアル › テンプレートアップグレードと互換性検証](../../develop/app/build.md#テンプレートアップグレードと互換性検証)

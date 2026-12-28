@@ -48,4 +48,4 @@ Prüfen Sie die erzeugten Dateien direkt nach dem Export – kontrollieren Sie w
 
 - Erzeugte Dateien oder Anhänge speichern: [Dateispeicher](file-storage.md)
 - Datensatz- und Feldzugriffe durchsetzen: [Rollen und Berechtigungen](roles-and-permissions.md)
-- Entwicklerreferenz: [Entwickeln › Vorlagendruck](../../core/using-plugins/automation/template-print.md)
+- Eigene Word-Vorlagen zum Drucken von Freigabebelegen verwenden: [Freigabecenter](approvals/center.md)

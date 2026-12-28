@@ -329,5 +329,4 @@ curl --fail https://apps.example.com/main/api/healthz
 - クラスター準備状況診断、分散プラグイン選定、2 インスタンス検証：[クラスター構成概要](overview.md)
 - 従来サーバーでのマルチプロセス / コンテナ構成：[PM2 クラスターと Docker Compose 複数インスタンス](pm2-and-docker.md)
 - 設定階層、環境変数、マスターキー管理：[アプリ設定](../configuration.md)
-- リバースプロキシ、HTTPS、WebSocket 透過：[リバースプロキシと HTTPS](../deployment/reverse-proxy.md)
-- 開発者向け Kubernetes デプロイリファレンス：[開発 › Kubernetes でデプロイ](../../../core/deployment/deploy-with-kubernetes.md)
+- リバースプロキシ、HTTPS、WebSocket 透過：[リバースプロキシと HTTPS の設定](../deployment/reverse-proxy.md)

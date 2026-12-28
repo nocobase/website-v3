@@ -107,6 +107,4 @@ Ajoute un avatar d'assistant repliable (« Sales Copilot ») flottant en bas à 
 - Gérer les procédures métier et portées d'attachement des Skills : [Skills](skills.md)
 - Permettre aux agents de rechercher et citer la documentation interne selon les permissions : [Base de connaissances](knowledge.md)
 - Suivre la consommation de jetons de l'équipe et l'estimation dynamique des coûts : [Consommation et tarification](usage.md)
-- Personnaliser les composants front-end et mises en page : [Bibliothèque de composants UI](ui-components.md)
 - Exposer les API de l'application aux clients IA externes : [CLI et MCP](cli-and-mcp.md)
-- Guide développeur pour les agents, contextes et outils sur mesure : [Développer › Plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md)

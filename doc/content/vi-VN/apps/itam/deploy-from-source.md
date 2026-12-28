@@ -7,7 +7,7 @@ Hãy triển khai từ mã nguồn khi bạn đã chỉnh sửa code của NocoI
 
 ## Build và triển khai
 
-Triển khai NocoITAM tương tự như mọi ứng dụng NocoBase khác; xem [Chọn phương thức triển khai](../../core/deployment/choose-a-deployment-method.md). Cách được khuyến nghị là [Triển khai với PM2 (app-installer)](../../core/tutorials/deploy-with-app-installer.md); nếu đặt sau Nginx hoặc reverse proxy khác, hãy xem [Cấu hình reverse proxy](../../core/deployment/reverse-proxy.md). Bạn cũng có thể giao việc này cho một coding agent.
+Triển khai NocoITAM tương tự như mọi ứng dụng NocoBase khác; xem [Tổng quan triển khai production](../../manual/operations/deployment/overview.md). Cách được khuyến nghị là [Triển khai bằng PM2 (app-installer)](../../manual/operations/deployment/pm2.md); nếu đặt sau Nginx hoặc reverse proxy khác, hãy xem [Cấu hình reverse proxy và HTTPS](../../manual/operations/deployment/reverse-proxy.md). Bạn cũng có thể giao việc này cho một coding agent.
 
 Hệ thống dùng cho vận hành thực tế phải khởi chạy trên cơ sở dữ liệu mới không có dữ liệu mẫu, vì vậy không đặt biến `APP_SAMPLE_DATA`. Nếu muốn chạy trên PostgreSQL hoặc MySQL, hãy thiết lập trước khi build; xem [Sử dụng PostgreSQL hoặc MySQL](#use-postgresql-or-mysql).
 
@@ -33,5 +33,5 @@ NocoITAM lưu dữ liệu bằng SQLite theo mặc định, đồng thời hỗ 
    ```
 
    Bản build đi kèm sẵn driver SQLite và PostgreSQL; driver MySQL mặc định chỉ cài cho môi trường phát triển và kiểm thử, và `--dialect mysql` sẽ đồng thời chuyển nó vào nhóm phụ thuộc đi kèm bản build. Nếu tệp `config.yml` đã tồn tại, `--force` sẽ ghi đè tệp này cùng với các khóa mã hóa bên trong, nên hãy làm bước này trước khi lưu bất kỳ khóa nào.
-3. Điền thông tin kết nối trong `config.yml` theo hướng dẫn tại [Tạo ứng dụng với cơ sở dữ liệu khác](../../core/developing-apps/database-configuration.md), sau đó kiểm tra bằng lệnh `pnpm nocobase config check`. Trên máy chủ, các biến môi trường `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` và `DB_PASSWORD` sẽ ghi đè cấu hình trong `config.yml`.
+3. Điền thông tin kết nối trong `config.yml` theo hướng dẫn tại [Kết nối cơ sở dữ liệu và dialect](../../develop/app/database/connections-and-dialects.md#postgresql), sau đó kiểm tra bằng lệnh `pnpm nocobase config check`. Trên máy chủ, các biến môi trường `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` và `DB_PASSWORD` sẽ ghi đè cấu hình trong `config.yml`.
 4. Khởi chạy NocoITAM, hoặc build và triển khai ứng dụng. Lần khởi chạy đầu tiên sẽ tự động tạo các bảng dữ liệu.

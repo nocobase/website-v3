@@ -50,3 +50,9 @@ Add an Employee ID field to the Users list and edit drawer by ejecting only the 
 ```
 
 The agent ejects only that page or API route into your repository so you can evolve it freely while the rest of the foundation continues upgrading with NocoBase.
+
+## Next steps
+
+- Inspect enabled, preinstalled, and commercial plugins: [Plugins](../foundation/plugins.md)
+- Copy reusable prompts for requirements, verification, and upgrades: [Common prompts](prompts.md)
+- Developer guide to `plugin eject` contracts and upgrade compatibility: [Develop › Source customization](../../develop/plugins/delivery/source-customization.md)

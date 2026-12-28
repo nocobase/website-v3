@@ -50,3 +50,9 @@ Ergänze die Benutzerliste und den Bearbeitungs-Drawer um ein Feld für die Pers
 ```
 
 Der Agent lagert ausschließlich diese eine Seite oder API-Route in Ihr Repository aus, sodass Sie sie frei weiterentwickeln können, während der Rest des Fundaments weiterhin reibungslos mit NocoBase aktualisiert wird.
+
+## Nächste Schritte
+
+- Aktivierte, vorinstallierte und kommerzielle Plugins prüfen: [Plugins](../foundation/plugins.md)
+- Wiederverwendbare Prompts für Anforderungen, Abnahme und Upgrades kopieren: [Häufige Prompts](prompts.md)
+- Entwicklerreferenz zu `plugin eject`-Verträgen und Upgrade-Kompatibilität: [Entwickeln › Quellcode-Anpassung](../../develop/plugins/delivery/source-customization.md)

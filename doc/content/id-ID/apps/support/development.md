@@ -71,7 +71,7 @@ packages/                      Plugin lokal
 tests/                         Pengujian logika, pengujian komponen, dan pengujian peramban
 ```
 
-Direktori-direktori ini mengikuti struktur umum aplikasi NocoBase 3; lihat [Struktur proyek](../../core/developing-apps/project-structure.md). Untuk cara umum membuat halaman, API, izin akses, dan pengujian, lihat [Ringkasan pengembangan aplikasi](../../core/developing-apps/overview.md).
+Direktori-direktori ini mengikuti struktur umum aplikasi NocoBase 3; lihat [Struktur proyek](../../develop/app/start/project-structure.md). Untuk cara umum membuat halaman, API, izin akses, dan pengujian, lihat [Ringkasan pengembang](../../develop/index.md).
 
 **Perintah umum**
 

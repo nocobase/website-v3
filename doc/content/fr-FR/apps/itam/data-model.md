@@ -89,7 +89,7 @@ Lorsqu’une modification du code est nécessaire, toute évolution du modèle d
 - **Ne modifiez pas les fichiers générés** : `database/main/collections/` est généré à partir des migrations.
 - **Tests** : testez le `up` et le `down` d’une migration sur une vraie base de données.
 
-Pour savoir comment rédiger des migrations, consultez [Créer des tables et initialiser les données](../../core/developing-apps/data-models-and-migrations.md).
+Pour savoir comment rédiger des migrations, consultez [Migrations de base de données](../../develop/app/database/migrations.md).
 
 **Ajouter un champ**, en prenant comme exemple un nouveau champ sur les équipements :
 

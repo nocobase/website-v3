@@ -110,5 +110,5 @@ minimumEdition: enterprise
 - 3 構成の比較：[プラットフォーム概要](overview.md)
 - 単一アプリ内の複数入口：[マルチポータル](multi-portal.md)
 - 顧客単位の独立 SaaS 基盤：[マルチテナント](multi-tenant/overview.md)
-- プロキシ転送と WebSocket：[リバースプロキシと HTTPS](../operations/deployment/reverse-proxy.md)
-- ロール・キー権限：[ロールと権限](../foundation/roles-and-permissions.md) · [API キー](../foundation/api-keys.md)
+- プロキシ転送と WebSocket：[リバースプロキシと HTTPS の設定](../operations/deployment/reverse-proxy.md)
+- ロールとキー権限：[ロールと権限](../foundation/roles-and-permissions.md)、[API キー](../foundation/api-keys.md)

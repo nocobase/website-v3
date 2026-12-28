@@ -57,4 +57,4 @@ Tôi muốn bảng dữ liệu hiển thị gọn mật độ hơn: thu nhỏ ch
 - Khung bốn vùng mặc định và cách tổ chức menu: [Trang và menu](pages-and-menus.md)
 - Nhận diện thương hiệu, giao diện mặc định và kiểu thanh bên: [Giao diện](appearance.md)
 - Dựng bản mẫu HTML cho màn hình trước khi lập trình: [Phát triển liên tục](../agent/workflow.md)
-- Tài liệu lập trình viên về quy ước component và bố cục: [Phát triển › Component giao diện và tương tác](../../core/developing-apps/pages-and-interactions.md) · [Phát triển › Bố cục trang](../../core/developing-apps/page-layouts.md)
+- Tài liệu lập trình viên về quy ước component và bố cục: [Phát triển › Component giao diện](../../develop/app/client/components.md), [Trang và menu](../../develop/app/client/pages-and-menus.md)

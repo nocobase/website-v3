@@ -41,4 +41,3 @@ metaDescription: "サーバー・VM・ローカル端末の nocobase-runner を�
 - Chat Agent やナレッジベース用の LLM を接続する：[モデルサービス](models.md)
 - コーディングツールの単価やサブスクリプション `$0` ルールを設定する：[利用量と料金](usage.md)
 - オンライン Agent の共通手順・業務ルールを管理する：[スキル](skills.md)
-- 開発者向けランタイム連携リファレンス：[開発 › Agents プラグイン](../../core/using-plugins/agents-and-knowledge/agents.md)

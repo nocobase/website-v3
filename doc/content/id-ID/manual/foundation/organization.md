@@ -64,4 +64,4 @@ Manajer penjualan dapat melihat pesanan di departemen dan subdepartemennya; pesa
 
 - Kelola akun anggota dan peran: [Pengguna](users.md)
 - Konfigurasi cakupan baris berbasis departemen: [Peran dan izin](roles-and-permissions.md)
-- Referensi pengembang: [Develop › Departments & members](../../core/using-plugins/departments/members.md) · [Org chart & reporting](../../core/using-plugins/departments/org-chart-and-reporting.md)
+- Arahkan langkah persetujuan secara dinamis berdasarkan kepala departemen atau garis pelaporan: [Persetujuan](approvals/overview.md)

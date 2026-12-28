@@ -45,3 +45,9 @@ Releasing a version **never** forces automatic upgrades on existing customers—
 ## Private deployment upgrades
 
 The platform does not remotely upgrade private deployments. Download the matching upgrade package from the **Private** tab or the tenant's **Delivery & versions** tab, deliver it to the customer to apply after backing up, and click **Record delivery** on the platform once complete.
+
+## Next steps
+
+- Provision customer tenants, adjust licenses online, and manage lifecycles: [Tenant management](tenants.md)
+- Check tenant app packaging rules and migration discipline before building: [Develop tenant apps](tenant-app.md)
+- Configure pre-upgrade backups and upgrade failure alerts: [Backups & alerts](backups-and-alerts.md)

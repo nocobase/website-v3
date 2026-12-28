@@ -50,6 +50,6 @@ NocoBase 本体や公式プラグインのバージョンを上げる場合は�
 
 - コンテナ運用で公開する：[Docker でデプロイ](docker.md)
 - Linux サーバーで Node.js プロセスを直接管理する：[PM2 でデプロイ（app-installer）](pm2.md)
-- ドメイン・HTTPS・WebSocket 転送を設定する：[リバースプロキシと HTTPS の設定](reverse-proxy.md)
-- 設定レイヤー・ランタイムストア・マスターキー管理：[アプリ設定](../configuration.md)
-- フレームワーク更新と複数インスタンス構成：[アップグレードと保守](../upgrade.md)・[クラスターデプロイ](../cluster/overview.md)
+- ドメイン、HTTPS、WebSocket 転送を設定する：[リバースプロキシと HTTPS の設定](reverse-proxy.md)
+- 設定レイヤー、ランタイムストア、マスターキー管理：[アプリ設定](../configuration.md)
+- フレームワーク更新と複数インスタンス構成：[バージョンアップグレード](../upgrade.md)、[クラスター構成概要](../cluster/overview.md)

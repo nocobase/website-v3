@@ -33,3 +33,9 @@ Five preset roles match typical provider teams and can be assigned directly or c
 
 - **Operational tenant scope**: Beyond menu and action grants, every role defines **which tenants it can operate on**—**All tenants** (required to create new tenants), **Specific applications** (one product line only), or **Specific tenants** (only a support engineer's assigned accounts). Use **Permissions by user** to verify any member's effective combined permissions.
 - **180-day audit trail**: **Logs** retains 180 days of sign-in and operational history (provisioning, renewals, license edits, upgrades, and troubleshooting sessions) with filtering and export.
+
+## Related documentation
+
+- Return to the full multi-tenant architecture overview and 7-step guide map: [Multi-tenant](overview.md)
+- Perform audited read-only troubleshooting and manage tenant lifecycles: [Tenant management](tenants.md)
+- Manage backup schedules, restore drills, and grouped alert policies: [Backups & alerts](backups-and-alerts.md)

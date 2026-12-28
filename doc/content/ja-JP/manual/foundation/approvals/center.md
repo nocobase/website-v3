@@ -142,3 +142,9 @@ CC された承認申請は確認するだけでよく、処理は不要です�
 ![標準の帳票の印刷プレビュー。左側でテンプレートと印刷する内容を選び、右側にプレビューが表示される](https://static-docs.nocobase.com/v3/manual/foundation/approvals/print-dialog-20261225-ja.webp)
 
 承認の経過を表計算ソフトで扱うには、**More actions › Export approval record (CSV)** をクリックします。
+
+## 関連ドキュメント
+
+- 承認伝票向けのカスタム Word 印刷テンプレートを作成する：[テンプレート印刷](../template-print.md)
+- 管理者による進行中リクエストの監視、強制終了、タスク引き継ぎ：[承認管理](manage.md)
+- 申請者、処理者、管理者向けのよくある質問：[よくある質問](faq.md)

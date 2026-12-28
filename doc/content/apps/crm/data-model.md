@@ -155,7 +155,7 @@ Every change to the data model starts with a database migration, under these rul
 - **Do not edit generated files**: `database/main/collections/` is generated from the migrations.
 - **Testing**: test a migration's `up` and `down` against a real database; see `tests/logic/ai-watches-migration.test.ts`.
 
-For how to write migrations, see [Create tables and initialize data](../../core/developing-apps/data-models-and-migrations.md).
+For how to write migrations, see [Database migrations](../../develop/app/database/migrations.md).
 
 ### Add a field
 

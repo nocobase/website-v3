@@ -329,5 +329,4 @@ Khi cần tái sử dụng cấu hình triển khai này cho các môi trường
 - Kiểm tra mức độ sẵn sàng cụm, lựa chọn backend phân tán và nghiệm thu hai instance: [Tổng quan triển khai cụm](overview.md)
 - Chạy đa instance trên máy chủ Linux truyền thống: [PM2 cluster và Docker Compose](pm2-and-docker.md)
 - Các lớp cấu hình, biến môi trường và khóa chính: [Cấu hình ứng dụng](../configuration.md)
-- Header reverse proxy, HTTPS và WebSocket: [Reverse proxy và HTTPS](../deployment/reverse-proxy.md)
-- Tài liệu Kubernetes chuyên sâu cho lập trình viên: [Phát triển › Triển khai với Kubernetes](../../../core/deployment/deploy-with-kubernetes.md)
+- Header reverse proxy, HTTPS và WebSocket: [Cấu hình reverse proxy và HTTPS](../deployment/reverse-proxy.md)

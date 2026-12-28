@@ -116,3 +116,9 @@ Déploie cette application pour la première fois avec Docker sur <utilisateur>@
 Conserve la configuration et les données dans le répertoire de déploiement afin que les recréations de conteneurs préservent les données. Je fournirai le mot de passe administrateur séparément — ne l'écris jamais dans le code ni dans les rapports.
 Après le déploiement, vérifie la connexion, la lecture/écriture métier et la persistance après recréation du conteneur, puis liste ce qu'il reste à finaliser (comme HTTPS).
 ```
+
+## Documentation associée
+
+- Workflow itératif, prototypes HTML et revues croisées entre modèles : [Développement continu et collaboration](workflow.md)
+- Vérifier la réutilisation des capacités intégrées et les limites de personnalisation locale : [Réutiliser et personnaliser les capacités intégrées](built-in-capabilities.md)
+- Options de déploiement en production et mises à niveau de version : [Vue d'ensemble du déploiement en production](../operations/deployment/overview.md), [Mise à niveau de version](../operations/upgrade.md)

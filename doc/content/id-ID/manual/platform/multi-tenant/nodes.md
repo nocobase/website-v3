@@ -60,3 +60,9 @@ Menghentikan atau meng-upgrade daemon node akan me-restart tenant yang di-host d
 | Host aplikasi tidak sehat atau macet saat start | Periksa status daemon dan log di server node; umumnya disebabkan bentrok port |
 | Node berstatus **Disconnected** setelah reboot | Autostart belum dikonfigurasi; kelola daemon node dengan `systemd` atau layanan init lainnya |
 | Node berstatus **Unavailable** atau titik masuk tidak terjangkau | Jalankan `curl <node-address>/__live` dari host platform (harus mengembalikan `{"status":"ok"}`), periksa firewall/proxy, lalu klik **Re-check** |
+
+## Dokumentasi terkait
+
+- Pantau ketersediaan node, ambang sumber daya, dan peredaman otomatis saat pemeliharaan: [Cadangan & peringatan](backups-and-alerts.md)
+- Buka, migrasikan, dan kelola instans pelanggan pada node yang terhubung: [Manajemen tenant](tenants.md)
+- Alur upgrade platform dan endpoint pemeriksaan kesehatan eksternal: [Deployment & pengaturan awal](deploy.md)

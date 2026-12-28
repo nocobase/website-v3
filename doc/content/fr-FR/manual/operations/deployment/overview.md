@@ -52,4 +52,4 @@ Pour mettre à niveau le framework NocoBase ou des dépendances de plugins offic
 - Déploiement de processus Node.js sur Linux : [Déployer avec PM2 (app-installer)](pm2.md)
 - Domaine, HTTPS et proxy WebSocket : [Configurer le reverse proxy et HTTPS](reverse-proxy.md)
 - Couches de configuration, store dynamique et clés maîtresses : [Configuration de l'application](../configuration.md)
-- Mises à niveau du framework et passage à l'échelle : [Mise à niveau de version](../upgrade.md) et [Déploiement en cluster](../cluster/overview.md)
+- Mises à niveau du framework et passage à l'échelle : [Mise à niveau de version](../upgrade.md) et [Vue d'ensemble du déploiement en cluster](../cluster/overview.md)

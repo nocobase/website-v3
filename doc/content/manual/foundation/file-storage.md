@@ -51,9 +51,8 @@ Add an Alibaba Cloud OSS disk as the default storage in config.yml (using placeh
 Add private attachment upload, list, and browser preview to the Contract detail page using the default disk under contracts/, allowing downloads only for members authorized to view that contract.
 ```
 
-## Related docs
+## Related documentation
 
-- Object storage FAQ: [Can files be stored in Alibaba Cloud OSS or S3?](../../guides/faq/object-storage.md)
-- Permissions and audit trail: [Roles & permissions](roles-and-permissions.md) · [Audit logs](audit-logs.md)
-- Cluster & config: [Cluster deployment](../operations/cluster/overview.md) · [Configuration](../operations/configuration.md)
-- Developer references: [Develop › File storage](../../core/framework/file-storage.md) · [File management](../../core/using-plugins/data-and-files/file-management.md)
+- Permissions and audit trail: [Roles & permissions](roles-and-permissions.md), [Audit logs](audit-logs.md)
+- Cluster & config: [Cluster deployment overview](../operations/cluster/overview.md), [Configuration](../operations/configuration.md)
+- Developer reference: [Develop › File storage](../../develop/app/server/file-storage.md)

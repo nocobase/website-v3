@@ -59,4 +59,3 @@ Ajoute une analyse automatisée des risques dans notre module de revue de contra
 - Maintenir les tarifs des modèles et suivre la consommation d'équipe : [Consommation et tarification](usage.md)
 - Activer la recherche sémantique avec des modèles d'embedding et de rerank : [Base de connaissances](knowledge.md)
 - Gérer le chiffrement et la rotation de `secrets.keys` : [Configuration applicative](../operations/configuration.md)
-- Référence développeur sur la passerelle de modèles unifiée : [Développer › Plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md)

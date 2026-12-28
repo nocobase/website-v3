@@ -47,9 +47,10 @@ Promote Users and Roles & permissions into a "Team" group in the main menu, hide
 Switch the default left sidebar layout to a top horizontal navigation bar with a wide dashboard layout and a deep-navy enterprise look. Share a plan first before editing.
 ```
 
-## Related docs
+## Related documentation
 
 - Tour the four default areas: [Application interface](../start/app-interface.md)
 - Branding, default themes, and sidebar styles: [Appearance](appearance.md)
 - Page and business operation permissions: [Roles & permissions](roles-and-permissions.md)
-- Developer reference: [Develop › Pages, routes, and navigation](../../core/developing-apps/pages-routes-and-navigation.md)
+- Explore built-in business blocks, forms, and table components: [UI component library](ui-components.md)
+- Developer reference: [Develop › Pages and menus](../../develop/app/client/pages-and-menus.md)

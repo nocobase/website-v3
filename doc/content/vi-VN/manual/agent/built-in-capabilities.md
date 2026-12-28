@@ -50,3 +50,9 @@ Hãy thêm trường Mã nhân viên (Employee ID) vào danh sách Users và ng�
 ```
 
 Agent sẽ chỉ tách (eject) đúng trang hoặc API route đó vào kho mã nguồn của bạn để bạn tự do phát triển tiếp, trong khi phần còn lại của nền móng vẫn tiếp tục nâng cấp đồng bộ cùng NocoBase.
+
+## Bước tiếp theo
+
+- Xem trạng thái các plugin đã bật, cài sẵn và thương mại: [Plugin](../foundation/plugins.md)
+- Sao chép các mẫu prompt cho bước mô tả yêu cầu, nghiệm thu và nâng cấp: [Các prompt thường dùng](prompts.md)
+- Tài liệu lập trình viên về cơ chế `plugin eject` và tương thích khi nâng cấp: [Phát triển › Tùy biến mã nguồn](../../develop/plugins/delivery/source-customization.md)

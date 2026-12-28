@@ -132,3 +132,9 @@ Les exemples ci-dessous portent sur une validation d'achat d'équipement. Avec l
 | Définir des permissions par champ | Autorise la finance à modifier le montant total et à ajouter des pièces jointes lors de sa validation. Le responsable de département et la direction générale sont en lecture seule. Masque le motif à l'équipe achats lorsqu'elle est mise en copie. | Configure les permissions masqué, lecture seule et modifiable par étape. Tous les membres d'une même étape partagent la même visibilité ; l'Agent propose de scinder l'étape si les vues diffèrent. |
 | Mettre à jour des données métier après validation (Pro) | Lorsqu'un achat est approuvé, déduis son montant du budget du département demandeur. Ne touche pas au budget en cas de rejet ou d'annulation. | Génère un hook de données métier pour déduire le budget à l'approbation, ou liste les prérequis développeur si la table de budget n'existe pas. Voir [Hooks et événements de notification](../../../core/using-plugins/approvals/hooks.md). |
 | Diagnostiquer pourquoi une version ne peut pas être utilisée | Pourquoi cette version de la validation d'achat d'équipement ne peut-elle pas encore être utilisée ? Liste ce qui manque et où le renseigner. | L'Agent en ligne inspecte la version de l'environnement actif ; l'Agent local vérifie les fichiers du dépôt. Pour les intervenants manquants, voir [Intervenants dans plusieurs environnements](versions.md#handlers-in-several-environments). |
+
+## Documentation associée
+
+- Ajuster visuellement les champs, permissions de nœud et notifications : [Concepteur de flux](designer.md)
+- Gérer les versions, la livraison via Git et les intervenants par environnement : [Versions et mises en ligne](versions.md)
+- Configurer les permissions de validation, la passation des tâches et les notifications par défaut : [Gestion des validations](manage.md)

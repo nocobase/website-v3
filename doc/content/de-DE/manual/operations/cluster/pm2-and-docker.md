@@ -213,4 +213,4 @@ In der Spalte `PORTS` von `docker compose ps` sehen Sie den jeweils zugewiesenen
 
 - Cluster-Readiness-Prüfungen, Auswahl verteilter Backends und Zwei-Instanzen-Verifizierung: [Überblick über Cluster-Deployments](overview.md)
 - Multi-Node-Container-Orchestrierung und Helm-Charts: [Deployment mit Kubernetes und Helm](kubernetes.md)
-- Einzelinstanz-Grundlagen und Reverse-Proxy-Einrichtung: [Deployment mit PM2](../deployment/pm2.md), [Deployment mit Docker](../deployment/docker.md), [Reverse-Proxy und HTTPS konfigurieren](../deployment/reverse-proxy.md)
+- Einzelinstanz-Grundlagen und Reverse-Proxy-Einrichtung: [Deployment mit PM2 (app-installer)](../deployment/pm2.md), [Deployment mit Docker](../deployment/docker.md), [Reverse-Proxy und HTTPS konfigurieren](../deployment/reverse-proxy.md)

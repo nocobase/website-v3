@@ -82,3 +82,9 @@ minimumEdition: enterprise
    ```
 
 </details>
+
+## 下一步
+
+- 上传租户应用包、维护门户套餐并推进版本发布与升级：[版本与升级](releases.md)
+- 了解应用内多门户的业务划分与权限模式：[多门户](../multi-portal.md)
+- 面向开发者的门户边界与开发参考：[开发手册 › 何时开发门户](../../../develop/portal/start/when-to-write.md)

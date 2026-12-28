@@ -43,3 +43,9 @@ NocoBase menerapkan multi-tenant dengan model **satu-tenant-satu-aplikasi**: pen
 
 - **Multi-app + Multi-portal**: Aplikasi utama menghosting beberapa aplikasi anak yang independen, dan masing-masing aplikasi anak menggunakan Multi-portal secara internal untuk memisahkan ruang kerja tiap departemen.
 - **Multi-tenant + Multi-portal**: Bangun satu produk tenant yang fitur-fiturnya dikemas sebagai portal; pilih bundel yang dibeli pelanggan saat provisi, lalu aktifkan modul tambahan secara langsung nanti tanpa perlu men-deploy ulang kode.
+
+## Langkah selanjutnya
+
+- Pisahkan beberapa ruang kerja bisnis dan branding dalam satu aplikasi: [Multi-portal](multi-portal.md)
+- Jalankan beberapa aplikasi independen di bawah satu akun terpadu dan SSO: [Multi-app](multi-app.md)
+- Sediakan instans khusus per pelanggan dengan lisensi paket dan operasional terpusat: [Multi-tenant](multi-tenant/overview.md)

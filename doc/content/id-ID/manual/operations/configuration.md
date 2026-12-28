@@ -192,6 +192,6 @@ Saya ingin mengalihkan basis data produksi ke PostgreSQL serta mengunci audit.re
 
 - Kelola merek, tampilan, dan bahasa default di UI: [Tampilan](../foundation/appearance.md)
 - Konfigurasikan penyimpanan objek dan jalankan pemeriksaan konektivitas UI: [Penyimpanan berkas](../foundation/file-storage.md)
-- Peluncuran produksi dan backend klaster bersama: [Deployment produksi](deployment/overview.md), [Deployment klaster](cluster/overview.md)
-- Seluruh 29 bagian bawaan, variabel lingkungan, dan kamus kode galat: [Referensi konfigurasi](../../develop/reference/configuration.md), [Referensi CLI](../../develop/reference/cli.md)
-- Penjelasan mendalam tentang model pemuatan 5 lapisan dan pengembangan konfigurasi kustom: [Pemuatan konfigurasi](../../develop/framework/configuration-loading.md), [Konfigurasi server](../../develop/app/server/configuration.md)
+- Peluncuran produksi dan backend klaster bersama: [Ringkasan deployment produksi](deployment/overview.md), [Ringkasan deployment klaster](cluster/overview.md)
+- Seluruh 29 bagian bawaan, variabel lingkungan, dan kamus kode galat: [Pengembangan › Referensi konfigurasi](../../develop/reference/configuration.md), [Referensi CLI](../../develop/reference/cli.md)
+- Penjelasan mendalam tentang model pemuatan 5 lapisan dan pengembangan konfigurasi kustom: [Pengembangan › Pemuatan konfigurasi](../../develop/framework/configuration-loading.md), [Konfigurasi](../../develop/app/server/configuration.md)

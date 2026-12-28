@@ -67,7 +67,7 @@ metaDescription: "面向企业版多实例与高可用运维：使用集群就�
 | **Message Broker（消息代理）** | 事务内业务事件发布、外部系统集成 | `@nocobase/app-plugin-message-broker-rabbitmq` | 保留开源 `@nocobase/app-plugin-message-broker`，启动时校验交换机与队列是否存在 |
 | **Snowflake ID 自动分配** | 多实例并发生成数值型主键 ID | `@nocobase/app-plugin-snowflake-worker` | 通过默认服务端数据库自动分配 `0` 至 `31` 共 32 个 `workerId`，需保持各节点 NTP 时钟同步 |
 
-上述插件的注册顺序与完整 `config.yml` 配置细节，详见[开发 › 多实例部署](../../../core/deployment/multi-instance-deployment.md)。
+上述插件的注册顺序与完整 `config.yml` 配置细节，详见[开发手册 › 插件装配机制](../../../develop/framework/plugin-assembly.md)、[配置项参考](../../../develop/reference/configuration.md)。
 
 ### 运行时配置同步与多节点一致性
 
@@ -136,5 +136,5 @@ database:
 - 在单台或多台 Linux 主机运行多进程/多容器：[PM2 集群与 Docker Compose 多实例](pm2-and-docker.md)
 - 在容器编排平台部署、滚动升级与 Helm 化：[Kubernetes 与 Helm 部署](kubernetes.md)
 - 理解 `config.yml` 分层、运行时配置库与密钥轮换：[应用配置](../configuration.md)
-- 单机部署基础与反向代理 HTTPS 配置：[生产部署](../deployment/overview.md)、[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)
-- 源码级多实例部署与分布式插件配置参考：[开发 › 多实例部署](../../../core/deployment/multi-instance-deployment.md)
+- 单机部署基础与反向代理 HTTPS 配置：[生产部署概览](../deployment/overview.md)、[配置反向代理与 HTTPS](../deployment/reverse-proxy.md)
+- 源码级多实例部署与分布式插件配置参考：[开发手册 › 插件装配机制](../../../develop/framework/plugin-assembly.md)、[配置项参考](../../../develop/reference/configuration.md)

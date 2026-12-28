@@ -51,3 +51,9 @@ Lorsqu'un client signale un incident, le support n'a jamais besoin de demander l
 - **Migration entre nœuds** : pour rééquilibrer la capacité, retirer un serveur ou récupérer un locataire depuis un nœud distant hors ligne, cliquez sur **Migrate to another node** dans la fiche d'un locataire hébergé (voir [Nœuds de déploiement › Migrer des locataires entre nœuds](nodes.md#migrating-tenants-across-nodes)).
 - **Désactiver un locataire** : suspendez la licence d'un client et arrêtez son instance hébergée pour libérer la mémoire du nœud tout en préservant l'intégralité des données ; réactivez-le à tout moment.
 - **Suppression et Corbeille (Trash)** : seuls les locataires désactivés peuvent être supprimés. Les locataires supprimés sont d'abord déplacés dans **Trash** (en haut à droite de la liste) et peuvent encore être restaurés avant purge définitive.
+
+## Étapes suivantes
+
+- Gérer la capacité des nœuds, le mode maintenance et la migration des tenants : [Nœuds de déploiement](nodes.md)
+- Déployer les nouvelles versions par lots ou livrer des paquets de mise à niveau privés : [Releases et mises à niveau](releases.md)
+- Déléguer des périmètres clients et le diagnostic en lecture seule audité aux équipes support : [Sécurité et permissions](security-and-permissions.md)

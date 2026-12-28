@@ -41,4 +41,3 @@ Hệ thống hỗ trợ sẵn 22 công cụ lập trình phổ biến (bao gồm
 - Kết nối LLM đám mây và cục bộ cho Chat Agent và Kho tri thức: [Dịch vụ model](models.md)
 - Thiết lập đơn giá hoặc quy tắc gói thuê bao `$0` cho công cụ lập trình: [Mức sử dụng và đơn giá](usage.md)
 - Duy trì quy trình chuẩn và nguyên tắc dùng chung cho các agent trực tuyến: [Skills](skills.md)
-- Hướng dẫn lập trình viên về tích hợp runtime: [Phát triển › Plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md)

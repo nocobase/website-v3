@@ -150,3 +150,9 @@ Tôi đã sửa quy trình duyệt thanh toán chi phí trong trình thiết k�
 ```
 
 Agent sẽ dùng lệnh `pull` để kéo phiên bản về kho mã nguồn. Ở chiều ngược lại, lệnh `push` ghi thay đổi từ kho mã nguồn vào cơ sở dữ liệu phát triển cục bộ. Nếu cả hai bên đều có thay đổi, agent sẽ liệt kê xung đột để lập trình viên quyết định giữ phần nào. Về chi tiết lệnh, xem [Đồng bộ tệp cục bộ với một phiên bản](../../../core/using-plugins/approvals/cli.md).
+
+## Tài liệu liên quan
+
+- Chỉnh sửa bản nháp, mô phỏng gửi đơn và cập nhật người xử lý trong trình thiết kế: [Trình thiết kế luồng](designer.md)
+- Quản lý quyền phê duyệt, theo dõi đơn đang chạy và bàn giao việc chờ duyệt: [Quản lý phê duyệt](manage.md)
+- Giải đáp thắc mắc thường gặp về phiên bản ứng viên, thiếu người xử lý và quy tắc kích hoạt: [Câu hỏi thường gặp](faq.md)

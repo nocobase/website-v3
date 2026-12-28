@@ -171,4 +171,9 @@ Wenn alle Prüfungen bestanden sind, klicken Sie auf **Use this version**.
 | Benachrichtigungskanäle und -texte | Aktualisieren von Geschäftsdaten |
 | Vorschau, Simulation und Testläufe | Benutzerdefinierte Seiten und Aktionen |
 
-Wie Sie Anforderungen am besten formulieren, erfahren Sie unter [Mit einem Agenten entwerfen](design-with-agent.md).
+## Weiterführende Dokumentation
+
+- Neue Freigaben oder größere Änderungen mit einem Agenten umsetzen: [Mit einem Agenten entwerfen](design-with-agent.md)
+- Aktive Versionen umschalten, zurückrollen und Abläufe über Umgebungen ausliefern: [Versionen und Releases](versions.md)
+- Freigaberollen, laufende Anträge und Standardbenachrichtigungen verwalten: [Freigabeverwaltung](manage.md)
+- Wie Antragsteller und Prüfer Anträge einreichen, freigeben und drucken: [Freigabecenter](center.md)

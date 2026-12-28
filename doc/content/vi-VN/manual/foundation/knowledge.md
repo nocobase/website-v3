@@ -61,4 +61,3 @@ Cấu hình để trợ lý hỗ trợ trực tuyến luôn tra cứu không gia
 - Cấu hình hành động trên không gian và quyền chỉ mục toàn cục: [Vai trò và phân quyền](roles-and-permissions.md)
 - Cấu hình ổ đĩa lưu trữ tệp và giới hạn tải lên: [Lưu trữ tệp](file-storage.md)
 - Kiểm tra trạng thái các plugin cài sẵn: [Plugin](plugins.md)
-- Hướng dẫn tùy biến không gian và embedding cho nhà phát triển: [Phát triển › Plugin Knowledge](../../core/using-plugins/agents-and-knowledge/knowledge.md)

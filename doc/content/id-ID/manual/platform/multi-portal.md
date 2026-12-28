@@ -84,6 +84,6 @@ Aktifkan Multi-portal di aplikasi Enterprise ini dan tambahkan portal "Inventory
 ## Dokumentasi terkait
 
 - Bandingkan Multi-portal, Multi-app, dan Multi-tenant: [Ringkasan platform](overview.md)
-- Pisahkan aplikasi independen atau instance pelanggan: [Multi-app](multi-app.md) · [Multi-tenant](multi-tenant/overview.md)
-- Konfigurasi izin peran dan API key: [Peran & izin](../foundation/roles-and-permissions.md) · [API key](../foundation/api-keys.md)
-- Referensi pengembangan portal: [Ringkasan pengembangan aplikasi](../../core/developing-apps/overview.md)
+- Pisahkan aplikasi independen atau instance pelanggan: [Multi-app](multi-app.md), [Multi-tenant](multi-tenant/overview.md)
+- Konfigurasi izin peran dan API key: [Peran & izin](../foundation/roles-and-permissions.md), [API key](../foundation/api-keys.md)
+- Referensi pengembangan portal: [Pengembangan › Kapan membuat portal](../../develop/portal/start/when-to-write.md)

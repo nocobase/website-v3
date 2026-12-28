@@ -50,3 +50,9 @@ Tambahkan kolom ID Karyawan pada daftar Users dan drawer edit dengan melakukan e
 ```
 
 Agen hanya akan melakukan eject pada halaman atau rute API tersebut ke dalam repositori Anda agar dapat dikembangkan dengan leluasa, sementara bagian fondasi lainnya tetap mengikuti pembaruan NocoBase.
+
+## Langkah selanjutnya
+
+- Periksa status plugin yang aktif, prainstal, dan komersial: [Plugin](../foundation/plugins.md)
+- Salin templat prompt untuk kebutuhan, verifikasi, dan upgrade: [Prompt umum](prompts.md)
+- Referensi pengembang untuk kontrak `plugin eject` dan kompatibilitas upgrade: [Pengembangan › Kustomisasi kode sumber](../../develop/plugins/delivery/source-customization.md)

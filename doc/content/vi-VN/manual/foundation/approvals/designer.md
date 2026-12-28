@@ -171,4 +171,9 @@ Khi mọi mục đều đạt, nhấn **Use this version**.
 | Kênh và nội dung thông báo | Cập nhật dữ liệu nghiệp vụ |
 | Xem trước, mô phỏng và kiểm thử | Trang biểu mẫu tùy chỉnh và thao tác tùy chỉnh |
 
-Để biết cách mô tả yêu cầu hiệu quả, xem [Thiết kế cùng Agent](design-with-agent.md).
+## Tài liệu liên quan
+
+- Tạo mới hoặc chỉnh sửa quy mô lớn quy trình phê duyệt cùng Agent: [Thiết kế cùng Agent](design-with-agent.md)
+- Chuyển đổi phiên bản hiệu lực, hoàn tác và triển khai quy trình giữa các môi trường: [Phiên bản và phát hành](versions.md)
+- Quản lý quyền phê duyệt, đơn đang xử lý và thông báo mặc định: [Quản lý phê duyệt](manage.md)
+- Xem trải nghiệm gửi đơn, xử lý và in biểu mẫu hằng ngày của người gửi và người duyệt: [Trung tâm phê duyệt](center.md)

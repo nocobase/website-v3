@@ -73,4 +73,4 @@ metaDescription: 画面アクセス、業務操作、行レベルデータ範囲
 - 部門ベースのデータ範囲：[組織構造](organization.md)
 - 個人キー・システムキーの発行：[API キー](api-keys.md)
 - メニュー非表示と権限剥奪の違い：[ページとメニュー](pages-and-menus.md)
-- 開発者向けリファレンス：[開発 › 権限管理](../../core/using-plugins/authorization/permissions.md)
+- 開発者向けリファレンス：[開発マニュアル › 認可](../../develop/app/server/authorization.md)

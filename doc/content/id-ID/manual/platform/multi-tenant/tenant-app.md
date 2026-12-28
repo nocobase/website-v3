@@ -83,3 +83,9 @@ Saat bekerja tanpa agen coding atau menyiapkan pipeline CI:
    ```
 
 </details>
+
+## Langkah selanjutnya
+
+- Unggah paket rilis, kelola bundel portal, dan terbitkan pembaruan versi: [Rilis & upgrade](releases.md)
+- Pahami cara kerja multi-portal di dalam sebuah aplikasi: [Multi-portal](../multi-portal.md)
+- Referensi pengembang untuk batasan dan pengembangan portal: [Pengembangan › Kapan membuat portal](../../../develop/portal/start/when-to-write.md)

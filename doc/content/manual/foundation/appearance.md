@@ -38,9 +38,9 @@ Change the primary brand color to deep forest green across both light and dark m
 Add a custom theme preset called "Warm Slate" with larger border radii and light/dark palettes so I can select it under Appearance and Personal preferences.
 ```
 
-## Related docs
+## Related documentation
 
 - Organize menus and customize layout: [Pages and menus](pages-and-menus.md)
 - Default disk for uploaded brand assets: [File storage](file-storage.md)
 - Config precedence and locks: [Configuration](../operations/configuration.md)
-- Developer reference: [Develop › Themes and styles](../../core/developing-apps/themes-and-styles.md)
+- Developer reference: [Develop › Themes and styles](../../develop/app/client/themes-and-styles.md)

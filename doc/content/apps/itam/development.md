@@ -57,7 +57,7 @@ database/main/seeds/           Initial data: settings, categories, models, softw
 tests/                         Logic tests, component tests and browser tests
 ```
 
-These directories follow the common structure of a NocoBase 3 application; see [Project structure](../../core/developing-apps/project-structure.md). For the common way to build pages, APIs, permissions and tests, see [Application development overview](../../core/developing-apps/overview.md).
+These directories follow the common structure of a NocoBase 3 application; see [Project structure](../../develop/app/start/project-structure.md). For the common way to build pages, APIs, permissions and tests, see [Developer overview](../../develop/index.md).
 
 **Common commands**
 

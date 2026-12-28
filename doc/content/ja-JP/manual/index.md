@@ -30,7 +30,7 @@ NocoBase アプリを作成すると、以下の企業向けモジュールを�
 
 ## 次のステップ
 
-- [アプリの作成と起動](start/create-and-start.md)
-- [アプリ画面を知る](start/app-interface.md)
-- [開発マニュアル](../develop/index.md)（プロジェクト構造、フレームワーク API、プラグイン開発）
-- [FAQ](../guides/faq/index.md)
+- プロジェクトを作成してローカルで起動する：[アプリの作成と起動](start/create-and-start.md)
+- Coding Agent で最初の業務機能を作って検証する：[最初の業務機能を開発する](start/first-feature.md)
+- プロジェクト構成、フレームワーク API、プラグイン開発を見る：[開発マニュアル › 開発概要](../develop/index.md)
+- 複数メンバーと複数 Agent によるチーム開発とガバナンス：[Studio とは](../studio/index.md)

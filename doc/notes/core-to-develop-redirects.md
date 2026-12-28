@@ -5,17 +5,20 @@
 > **当前进展（与 PR #227 同步）**
 > - 新版 `/develop/`（82 页，中/英/日三语完整重写并配齐 7 张三语框架架构图）已完成并解除临时 SEO 保护，已在导航、首页卡片、站内搜索、sitemap、`llms.txt` 与官网路由中正式开放。
 > - 旧分区 `/getting-started/` 与 `/core/` 已从 `sitemap-0.xml`、`llms.txt` 与 Pagefind 站内搜索中排除（页面本身不加 `noindex` 以保留原有外链权重，待 301 切换 PR 正式下线），在 `doc/docs.config.ts` 中保持 `showInNav: false`。
+> - EdgeScript 第一阶段已在 `docs.nocobase.com` 上线：第六节的历史旧址一跳直达最终页面；`/en/` 加新分区名的地址去掉 `/en`；`/de/`、`/fr/`、`/id/`、`/vi/` 首页与 `/ja/` 一样 301 到新文档首页，内页仍去 `nocode.docs.nocobase.com`。
+> - EdgeScript 第二阶段（第四、五节的现存旧页）等待审批开发参考 6 页迁出和站内旧链接清理完成。
 
 ## 一、盘点概览与关键约束
 
 1. **真实 HTTP 301 与 Astro 静态跳页的区别**
    - 文档站通过阿里云 OSS + 阿里云 CDN 回源改写发布（见 `scripts/deploy-cdn/deploy-cdn.mjs`）。
    - `doc/astro.config.ts` 中的 `redirects` 在静态构建模式下输出的是 HTTP `200` 的 `<meta http-equiv="refresh">` + `<link rel="canonical">` 静态 HTML，**不会返回 HTTP 301**。
-   - 因此，线上 SEO 权重迁移必须在**阿里云 CDN EdgeScript** 中配置 `rewrite(..., 'permanent')`（先于回源改写执行）；`doc/astro.config.ts` 中的 `redirects` 同步保留，用于本地 `pnpm doc:preview` 与无 CDN 环境兼容。
+   - 因此，线上 SEO 权重迁移必须在**阿里云 CDN EdgeScript** 中配置 `rewrite(..., 'redirect', 301)`（先于回源改写执行）；`doc/astro.config.ts` 中的 `redirects` 同步保留，用于本地 `pnpm doc:preview` 与无 CDN 环境兼容。
 
 2. **语言覆盖范围**
-   - **精确 1 对 1 映射（3 语种）**：`en`（根路径）、`zh-CN`、`ja-JP` 为实际发布并被搜索引擎收录的语言，168 个现存旧页展开为 **504 个精确 URL**，叠加历史旧重定向拍平（43 组显式规则 + `approvalRedirects`）。
-   - **目录前缀兜底（全部 7 语种）**：`de-DE`、`fr-FR`、`id-ID`、`vi-VN` 中 `getting-started/` 与 `core/` 全部为 `status: placeholder` + `noindex`（未进入 sitemap），无需展开单页规则，统一由目录前缀 301 规则兜底即可。
+   - EdgeScript 先拆出语种前缀再查映射表，一条映射覆盖全部 7 个语种，不用按语种展开。
+   - `en`（根路径）、`zh-CN`、`ja-JP` 的 168 个旧页有正文并被搜索引擎收录，共 504 个 URL；`de-DE`、`fr-FR`、`id-ID`、`vi-VN` 的旧页全部是 `status: placeholder` + `noindex`，但新目录 7 个语种都有正文。
+   - `doc/astro.config.ts` 仍按 `''`、`'/zh-CN'`、`'/ja-JP'` 展开。
 
 3. **总页数去向统计（168 个现存旧页，单语口径）**
    - 迁往 `/develop/`：**102 页**（应用源码开发、插件开发、企业版门户开发、框架机制与参考索引）
@@ -28,7 +31,7 @@
 
 ### 1. `/core/using-plugins/approvals/*`（6 页开发者参考尚未迁出）
 
-- 当前 `doc/content/manual/foundation/approvals/`（新版审批使用手册）中有 **15 处站内链接**（含 `#install-and-register-manually`、`#build-and-import-with-the-application`、`#people-files` 等精确锚点）直接指向 `core/using-plugins/approvals/{index,files,hooks,actions,form-pages,cli}.md`。
+- 当前 `doc/content/manual/foundation/approvals/`（新版审批使用手册）的英文页中有 **14 处站内链接**（含 `#install-and-register-manually`、`#build-and-import-with-the-application`、`#people-files` 等精确锚点）直接指向 `core/using-plugins/approvals/{index,files,hooks,actions,form-pages,cli}.md`。
 - 同时，主仓库与商业仓库的审批插件 README（`app-plugin-approvals`、`app-plugin-approvals-pro`、`app-plugin-approval-flows-example`）也直接引用了这 6 个页面。
 - **处理要求**：删除 `/core/` 前，先决定这 6 页的新归属（例如迁入 `/develop/app/server/approvals/` 或 `/manual/foundation/approvals/reference/`），迁移正文并更新 `manual/foundation/approvals/` 与插件 README 中的链接，再将旧 URL 301 到新的开发者参考路径（不要简单折叠到使用手册概览页，以免丢失锚点与扩展契约文档）。
 
@@ -36,7 +39,7 @@
 
 截至当前基线，英文 `doc/content/` 中（不含 `core/` 与 `getting-started/` 目录自身）仍有 **147 处相对链接**指向旧目录（各已翻译语种同理）：
 
-- `doc/content/manual/`：53 处（31 个文件，含上述 15 处审批开发参考链接）
+- `doc/content/manual/`：53 处（31 个文件，含上述 14 处审批开发参考链接）
 - `doc/content/apps/`：37 处（16 个文件，覆盖 NocoCRM、NocoITAM、NocoSupport）
 - `doc/content/guides/`：57 处（23 个文件，含 FAQ）
 
@@ -45,16 +48,16 @@
 ## 三、正式下线切换清单
 
 1. **迁出审批开发参考 6 页**，并确定其最终目标路径，更新 `manual/foundation/approvals/` 内链与插件 README 外链。
-2. **清理全站内链**：将 `manual/`、`apps/`、`guides/`（全部语种）中指向 `/getting-started/` 与 `/core/` 的相对链接全部改为直链。
-3. **更新 `doc/docs.config.ts` 与首页归属**：
+2. **清理全站内链**：将 `manual/`、`apps/`、`guides/`（全部语种）中指向 `/getting-started/` 与 `/core/` 的相对链接全部改为直链；同时更新 `homepage/content/pages/core.body.html` 中指向 `/core/` 与 `/core/using-plugins/overview/` 的链接。
+3. **发布 EdgeScript 第二阶段**：前两步部署上线后，按第七节在模拟环境验证，再发布到生产环境。抽测高频 URL（含博客历史外链 `/core/`、`/core/quickstart/`、`/core/developing-apps/project-structure/`、`/core/using-plugins/agents-and-knowledge/agents/`）确认返回 HTTP `301` 且一跳直达 `200`。必须先于删除旧目录：这样没有 404 空窗，回滚规则后旧页面也还在。
+4. **更新 `doc/docs.config.ts` 与首页归属**：
    - 删除 `getting-started` 与 `core` 两个分区；
    - 将原挂在 `getting-started` 上的 `extra: ['index']` 移到 `manual` 分区；
    - 同步移除 `homepage/src/lib/config.mjs` 中 `DOCS_V3` 里不再需要的旧目录名（保留 `core` 与 `getting-started` 直至外链全部迁移完成，以确保旧文章的 `/zh-CN/core/`、`/ja-JP/core/` 能正确命中对应语种 301）。
-4. **写入精确映射并拍平历史跳链**：
+5. **写入精确映射并拍平历史跳链**：
    - 将下方「四、旧 `/getting-started/` 5 页」「五、旧 `/core/` 163 页」「六、历史旧重定向拍平表」写入 `doc/astro.config.ts`（展开至 `''`、`'/zh-CN'`、`'/ja-JP'`），消除全部二级跳链；
    - 同步将 `doc/astro.config.ts` 中的 `approvalRedirects` 指向审批开发参考的新路径。
-5. **删除旧目录并校验**：删除 `doc/content/{,zh-CN/,ja-JP/,de-DE/,fr-FR/,id-ID/,vi-VN/}{getting-started,core}/`，运行 `pnpm doc:test`、`pnpm doc:build`、`pnpm homepage:test`、`pnpm homepage:figs`、`pnpm homepage:build`。
-6. **上线阿里云 CDN EdgeScript 301 规则**：在回源改写前部署下方第七节的 301 规则，抽测高频 URL（含博客历史外链 `/core/`、`/core/quickstart/`、`/core/developing-apps/project-structure/`、`/core/using-plugins/agents-and-knowledge/agents/`）确认返回 HTTP `301` 且一跳直达 `200`。
+6. **删除旧目录并校验**：删除 `doc/content/{,zh-CN/,ja-JP/,de-DE/,fr-FR/,id-ID/,vi-VN/}{getting-started,core}/`，运行 `pnpm doc:test`、`pnpm doc:build`、`pnpm homepage:test`、`pnpm homepage:figs`、`pnpm homepage:build`。
 7. **搜索引擎提交与观察**：在 Google Search Console 与 Bing Webmaster 重新提交 `sitemap-index.xml`，持续观察 2 至 4 周的 404 与重定向报表。
 
 ## 四、旧 `/getting-started/` 5 页 1 对 1 映射表
@@ -241,12 +244,14 @@
 
 ## 六、历史旧重定向拍平表（消除 `doc/astro.config.ts` 二次跳链）
 
-以下规则已在 `doc/astro.config.ts` 中存在，但目前目标仍指向 `/getting-started/` 或 `/core/`。下线旧分区时需同步拍平为直指最终页面（均按对应语种展开）：
+`doc/astro.config.ts` 中的这些历史规则大多仍指向 `/getting-started/` 或 `/core/`，下线旧分区时需同步拍平为直指最终页面（均按对应语种展开）。除最后一行外，线上已由 EdgeScript 第一阶段一跳直达最终目标：
 
 | 历史旧路径 | 原指向（将失效） | 拍平后的最终目标 |
 | --- | --- | --- |
 | `/start/what-is-nocobase/` | `/getting-started/what-is-nocobase/` | `/manual/` |
 | `/start/glossary/` | `/getting-started/what-is-nocobase/` | `/manual/` |
+| `/start/`、`/getting-started/` | 无（原为 404） | `/manual/` |
+| `/start/from-v2/`、`/getting-started/from-v2/` | `/guides/faq/from-v2/`（已是最终页面） | `/guides/faq/from-v2/` |
 | `/getting-started/glossary/` | `/getting-started/what-is-nocobase/` | `/manual/` |
 | `/getting-started/quick-install-studio/` | `/getting-started/collaborate-with-studio/` | `/studio/` |
 | `/guides/upgrade-core/` | `/core/developing-apps/upgrade-nocobase-core/` | `/manual/operations/upgrade/` |
@@ -276,84 +281,122 @@
 | `/core/reference/database-configuration/` | `/core/developing-apps/database-configuration/` | `/develop/app/database/connections-and-dialects/` |
 | `/core/multi-app/*`（10 组） | `/core/architecture/multi-app/*` | `/manual/platform/multi-app/` |
 | `/core/architecture/multi-app/{deployment,environments,migration,templates}/`（4 组） | `/core/architecture/multi-app/{nodes,external-apps,artifacts}/` | `/manual/platform/multi-app/` |
+| `/core/using-plugins/collaboration/{approval,task-center}/` | `/manual/foundation/approvals/overview/`（已是最终页面） | 同左 |
+| `/core/using-plugins/collaboration/{approvals,approval-flows}/*`（使用手册部分） | `approvalRedirects` 中对应的 `/manual/foundation/approvals/*`（已是最终页面） | 同左 |
 | `approvalRedirects` 中的 `actions-and-extensions/`、`form-pages/`、`reference/`（3 组 × 3 个前缀） | `/core/using-plugins/approvals/{actions,form-pages,cli}/` | 随审批开发参考迁出后的新路径同步更新 |
 
 ## 七、阿里云 CDN EdgeScript 301 规则参考
 
-以下规则需配置在**回源改写规则之前**，使旧链接一跳返回 HTTP `301`。采用「提取语种前缀 + 整组正则收敛 + 高频精确映射 + 目录兜底」的写法，既覆盖已收录的 `en`、`zh-CN`、`ja-JP`，也自动兜底 `de-DE`、`fr-FR`、`id-ID`、`vi-VN`：
+### 规则配置
+
+`docs.nocobase.com` 只用一条规则 `v2_paths_to_nocode_301`：执行位置为请求处理开始（`head`），优先级 `0`，Break 开启。`head` 规则先于缓存和 `back_to_origin_url_rewrite` 执行，`deploy-cdn.mjs` 发版不会改动它。脚本按顺序执行，第一条命中的生效：
+
+| 顺序 | 内容 | 状态 |
+| --- | --- | --- |
+| 1 | `/v1/zh-CN`、`/v1/ja-JP` 到新文档首页 | 已上线 |
+| 2 | `/en/`、`/cn/`、`/ja/`、`/de/`、`/fr/`、`/id/`、`/vi/` 首页到新文档首页 | 已上线 |
+| 3 | 拆出语种和路径，查精确映射表 | 第一阶段已上线，第二阶段补全 |
+| 3 之后 | 审批开发参考、目录兜底 | 第二阶段 |
+| 4 | `/en/` 加新分区名的地址去掉 `/en` | 已上线 |
+| 5 | `packages/shared/v2-redirect-prefixes.txt` 中的路径和 `/en/` 到 `nocode.docs.nocobase.com` | 已上线 |
+
+第 3、4 步必须在第 5 步之前，否则 `/en/core/` 会被转到 `nocode.docs.nocobase.com` 并返回 404。
+
+### 语法要点
+
+- 301 写作 `rewrite(url, 'redirect', 301)`，保留原查询参数；没有 `'permanent'` 这个 flag。跳到其他域名时用 `'enhance_redirect'`，并自行拼上 `$request_uri`。
+- `match_re` 只返回真假。取捕获组用 `m = capture_re(...)`，再 `get(m, 1)`。
+- 每条规则都判断 `not(handled)`，命中后设 `handled = true`。
+- 映射表用字典字面量，可以跨行。脚本主函数最多 200 个局部变量，用 67 次 `set()` 建表会被控制台拒绝。
+
+### 第一阶段（已上线）
+
+第 3、4 步如下，映射表共 67 条，内容为第六节，这里只列几条。完整脚本在控制台的生产环境中查看。
 
 ```text
-# 1. 提取可选的语种前缀（英文为空字符串，其余为 /zh-CN、/ja-JP 等）
+# 3. lang 为语种前缀（英文和 /en/ 为空），key 为去掉语种、结尾的 /、/index.html、/index.md 和 .md 的路径
 lang = ''
 path = $uri
-if match_re($uri, '^/(zh-CN|ja-JP|de-DE|fr-FR|id-ID|vi-VN)(/.*)$') {
-  lang = concat('/', $1)
-  path = $2
+if match_re($uri, '^/(zh-CN|ja-JP|de-DE|fr-FR|id-ID|vi-VN)/') {
+    m = capture_re($uri, '^(/[^/]+)(/.*)$')
+    lang = get(m, 1)
+    path = get(m, 2)
+}
+if match_re($uri, '^/en/') {
+    m = capture_re($uri, '^/en(/.*)$')
+    path = get(m, 1)
+}
+m = capture_re(path, '^(/.*?)(/index\.html|/index\.md|\.md|/)?$')
+key = get(m, 1)
+
+if and(not(handled), match_re(key, '^/(core|getting-started|start|guides/upgrade-core)(/|$)')) {
+    to = [
+        '/core/tutorials/build-your-first-app' = '/manual/start/first-feature/',
+        '/guides/upgrade-core' = '/manual/operations/upgrade/',
+        '/start/from-v2' = '/guides/faq/from-v2/'
+    ]
+    target = get(to, key)
+    if target {
+        rewrite(concat(lang, target), 'redirect', 301)
+        handled = true
+    }
 }
 
-# 2. 整组收敛的高频前缀 301（先于通用兜底执行）
-if match_re(path, '^/core/(?:architecture/)?multi-app(?:/.*)?$') {
-  rewrite(concat(lang, '/manual/platform/multi-app/'), 'permanent')
-}
-if match_re(path, '^/core/using-plugins/authorization(?:/.*)?$') {
-  rewrite(concat(lang, '/manual/foundation/roles-and-permissions/'), 'permanent')
-}
-if match_re(path, '^/core/using-plugins/departments(?:/.*)?$') {
-  rewrite(concat(lang, '/manual/foundation/organization/'), 'permanent')
-}
-if match_re(path, '^/core/using-plugins/notifications/mail/?$') {
-  rewrite(concat(lang, '/manual/foundation/mail/'), 'permanent')
-}
-if match_re(path, '^/core/using-plugins/notifications(?:/.*)?$') {
-  rewrite(concat(lang, '/manual/foundation/notifications/'), 'permanent')
-}
-
-# 3. 高频单页精确 301（外部博客、README 与历史文档重点引用）
-if match_re(path, '^/getting-started/(?:collaborate-with-studio|from-core-to-studio|quick-install-studio)/?$') {
-  rewrite(concat(lang, '/studio/'), 'permanent')
-}
-if match_re(path, '^/getting-started/develop-your-first-app/?$') {
-  rewrite(concat(lang, '/manual/start/create-and-start/'), 'permanent')
-}
-if match_re(path, '^/core/quickstart/?$') {
-  rewrite(concat(lang, '/manual/start/create-and-start/'), 'permanent')
-}
-if match_re(path, '^/core/developing-apps/project-structure/?$') {
-  rewrite(concat(lang, '/develop/app/start/project-structure/'), 'permanent')
-}
-if match_re(path, '^/core/developing-apps/upgrade-nocobase-core/?$') {
-  rewrite(concat(lang, '/manual/operations/upgrade/'), 'permanent')
-}
-if match_re(path, '^/core/developing-apps/manage-plugins/?$') {
-  rewrite(concat(lang, '/manual/foundation/plugins/'), 'permanent')
-}
-if match_re(path, '^/core/using-plugins/agents-and-knowledge/agents/?$') {
-  rewrite(concat(lang, '/manual/foundation/business-agents/'), 'permanent')
-}
-if match_re(path, '^/core/reference/faq/?$') {
-  rewrite(concat(lang, '/guides/faq/'), 'permanent')
-}
-
-# 注：正式下线时可将第四、五、六节的全部精确路径一并生成进此处规则表，
-# 或对未放进 EdgeScript 的低频路径保留 doc/astro.config.ts 静态跳页。
-
-# 4. 目录级 301 兜底（覆盖全部 7 种语言及未命中的深层旧路径）
-if match_re(path, '^/(?:getting-started|start)(?:/.*)?$') {
-  rewrite(concat(lang, '/manual/'), 'permanent')
-}
-if match_re(path, '^/core/using-plugins(?:/.*)?$') {
-  rewrite(concat(lang, '/manual/foundation/plugins/'), 'permanent')
-}
-if match_re(path, '^/core/architecture/multi-tenant(?:/.*)?$') {
-  rewrite(concat(lang, '/manual/platform/multi-tenant/overview/'), 'permanent')
-}
-if match_re(path, '^/core/architecture/multi-portal(?:/.*)?$') {
-  rewrite(concat(lang, '/develop/portal/start/when-to-write/'), 'permanent')
-}
-if match_re(path, '^/core/deployment(?:/.*)?$') {
-  rewrite(concat(lang, '/manual/operations/deployment/overview/'), 'permanent')
-}
-if match_re(path, '^/core(?:/.*)?$') {
-  rewrite(concat(lang, '/develop/'), 'permanent')
+# 4. /en/ 加新分区名
+if and(not(handled), match_re($uri, '^/en/(core|studio|guides|manual|develop|apps|getting-started|faq|start)(/|$)')) {
+    rewrite(path, 'redirect', 301)
+    handled = true
 }
 ```
+
+### 第二阶段（下线时发布）
+
+1. 把第四、五节的映射加入 `to`，审批开发参考 6 页除外。与目录兜底结果相同的行可以省略。
+2. 在映射表之后、第 4 步之前加入审批开发参考和目录兜底：
+
+```text
+# 审批开发参考：改成迁出后的新地址
+approvals_ref = '/develop/app/server/approvals/'
+if and(not(handled), match_re(key, '^/core/using-plugins/approvals$')) {
+    rewrite(concat(lang, approvals_ref), 'redirect', 301)
+    handled = true
+}
+if and(not(handled), match_re(key, '^/core/using-plugins/approvals/(actions|cli|files|form-pages|hooks)$')) {
+    m = capture_re(key, '^/core/using-plugins/approvals/(.*)$')
+    rewrite(concat(lang, approvals_ref, get(m, 1), '/'), 'redirect', 301)
+    handled = true
+}
+
+# 目录兜底，每个目录一条，按下表顺序
+if and(not(handled), match_re(key, '^/core(/|$)')) {
+    rewrite(concat(lang, '/develop/'), 'redirect', 301)
+    handled = true
+}
+```
+
+`collaboration/{approvals,approval-flows}/` 下的 `actions-and-extensions`、`form-pages`、`reference` 分别到审批开发参考的 `actions/`、`form-pages/`、`cli/`，也写在兜底之前。
+
+| 顺序 | 兜底正则 | 目标 |
+| --- | --- | --- |
+| 1 | `^/core/(architecture/)?multi-app(/\|$)` | `/manual/platform/multi-app/` |
+| 2 | `^/core/using-plugins/authorization(/\|$)` | `/manual/foundation/roles-and-permissions/` |
+| 3 | `^/core/using-plugins/departments(/\|$)` | `/manual/foundation/organization/` |
+| 4 | `^/core/using-plugins/notifications(/\|$)` | `/manual/foundation/notifications/` |
+| 5 | `^/core/using-plugins/collaboration/approv` | `/manual/foundation/approvals/overview/` |
+| 6 | `^/(getting-started\|start)(/\|$)` | `/manual/` |
+| 7 | `^/core/using-plugins(/\|$)` | `/manual/foundation/plugins/` |
+| 8 | `^/core/architecture/multi-tenant(/\|$)` | `/manual/platform/multi-tenant/overview/` |
+| 9 | `^/core/architecture/multi-portal(/\|$)` | `/develop/portal/start/when-to-write/` |
+| 10 | `^/core/deployment(/\|$)` | `/manual/operations/deployment/overview/` |
+| 11 | `^/core(/\|$)` | `/develop/` |
+
+精确映射必须写进 EdgeScript，不能留给 `doc/astro.config.ts` 的静态跳页：`^/core(/|$)` 在回源前就返回 301，请求到不了 Astro 生成的页面。
+
+第二阶段脚本约 23 KB，第一阶段约 10 KB。阿里云能否接受这个大小，发布前要先在模拟环境确认。
+
+### 发布与验证
+
+1. 保存当前生产脚本，用于回滚。
+2. 在控制台的模拟环境中从生产环境复制规则，替换脚本，发布到模拟环境。
+3. 解析 `staging.myalicdn.com` 得到测试 IP，用 `curl -sI --resolve docs.nocobase.com:443:<IP> <URL>` 验证。本机有代理时 `--resolve` 可能不生效：把 IP 换成 `192.0.2.1`，仍有响应就说明请求没有到达模拟环境。
+4. 通过后发布所有规则到生产环境，再去掉 `--resolve` 验证一遍。

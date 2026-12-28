@@ -1,5 +1,6 @@
 ---
 title: "Puis-je utiliser NocoBase sans savoir coder ?"
+deprecated: true
 ---
 
 Vous pouvez participer au développement d'applications en décrivant vos besoins métier en langage naturel, en demandant à un agent de les implémenter, puis en testant le résultat. Pour une gestion de clients, par exemple, précisez quelles informations stocker, quels clients les commerciaux peuvent voir et quelles actions les responsables peuvent effectuer. L'agent implémente les fonctionnalités ; vous confirmez les règles métier et validez le résultat.

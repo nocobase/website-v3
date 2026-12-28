@@ -1,6 +1,7 @@
 ---
 title: Die Arbeit des Agenten abnehmen
 metaDescription: "Am Beispiel eines „Benötigt bis“-Datums bei Geräteanträgen: Spielen Sie den Ablauf selbst mit Bestandsdaten durch und geben Sie das Ergebnis bei Fehlern mit Reproduktionsschritten und erwartetem Verhalten zurück."
+deprecated: true
 ---
 
 In diesem Kapitel ergänzen Sie ein „Benötigt bis“-Datum bei Geräteanträgen und spielen den gesamten Ablauf aus Abnahme und Rückgabe zur Nachbesserung durch.

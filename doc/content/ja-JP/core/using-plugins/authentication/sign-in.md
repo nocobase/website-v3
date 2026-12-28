@@ -1,6 +1,7 @@
 ---
 title: "認証"
 description: "アプリのサインイン、セッション、登録、パスワードの再設定を設定します。"
+deprecated: true
 ---
 
 ## 機能

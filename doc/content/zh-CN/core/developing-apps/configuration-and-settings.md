@@ -1,6 +1,7 @@
 ---
 title: 应用配置（config.yml）
 description: 从 config.yml 修改现有配置，理解客户端与服务端代码配置，添加自己的配置分区并验证覆盖、校验和公开字段。
+deprecated: true
 ---
 
 `config.yml` 保存当前应用环境的配置，例如应用标题、数据库连接、默认语言和日志级别。`client/config/` 与 `server/config/` 则定义代码默认值，以及需要通过代码构造的配置。

@@ -1,6 +1,7 @@
 ---
 title: Install and use Studio
 metaDescription: "Install the free Studio Community Edition and a first project on your computer with one command, then submit a request and walk through Agent handoffs, reviews, and acceptance."
+deprecated: true
 ---
 
 Install the free Studio Community Edition and a starter project on your own computer with one command, then walk through submitting a request, Agent-driven development, checks and review, and acceptance from start to finish.

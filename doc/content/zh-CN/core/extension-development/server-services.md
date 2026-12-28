@@ -1,6 +1,7 @@
 ---
 title: 业务服务与 ServiceProvider
 description: 在插件中组织服务实现、Token 和 Provider，通过公开契约供接口、命令和其他插件使用。
+deprecated: true
 ---
 
 本篇为公告插件提供文本预览服务，让 HTTP、CLI 或其他插件复用同一实现。`services/` 放业务实现，`tokens.ts` 定义公开契约，`providers/` 把实现注册到应用容器。这里不访问数据库，也不需要客户端。

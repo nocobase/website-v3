@@ -1,6 +1,7 @@
 ---
 title: Build your first app with Core
 metaDescription: "Create and start a NocoBase app, using customer management as an example to build features with a Coding Agent, check permissions, and keep iterating."
+deprecated: true
 ---
 
 Create and start a NocoBase application, then use a Coding Agent to build business features in plain language. The steps below use customer management as an example to walk through describing requirements, checking role-based permissions, and iterating—you can replace it with your own business scenario at any time.

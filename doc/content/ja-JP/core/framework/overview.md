@@ -1,5 +1,6 @@
 ---
 title: フレームワークの概要
+deprecated: true
 ---
 
 この章では、アプリとプラグインが共有する仕組みと、主要な `@nocobase/*` パッケージの役割、使い方、実行時の境界を説明します。実装の流れは [アプリ開発](../developing-apps/overview.md) または [プラグイン開発](../extension-development/when-to-write-a-plugin.md) から始め、基盤の仕組みを知りたいときにここに戻ってきてください。

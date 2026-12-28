@@ -1,6 +1,7 @@
 ---
 title: NocoBase 3 是什么
 metaDescription: "NocoBase 是企业用 AI 开发和运行业务系统的开源平台。人提需求、做决策；Agent 写代码、做执行；NocoBase 确保系统可靠、过程可控。"
+deprecated: true
 ---
 
 NocoBase 是企业用 AI 开发和运行业务系统的开源平台。人提需求、做决策；Agent 写代码、做执行；NocoBase 确保系统可靠、过程可控。

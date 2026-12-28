@@ -1,5 +1,6 @@
 ---
 title: Aggregation and statistics
+deprecated: true
 ---
 
 Aggregation computes counts, sums, averages and extrema in the database. Statistics can reveal information too, so apply the same access scope as detail records.

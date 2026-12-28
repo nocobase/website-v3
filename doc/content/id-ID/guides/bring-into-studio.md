@@ -1,6 +1,7 @@
 ---
 title: Membawa proyek ke Studio
 metaDescription: "Bawa itam-lite ke NocoBase Studio agar tim agen dapat terus mengembangkannya."
+deprecated: true
 ---
 
 Begitu sebuah sistem memiliki versi pertama, ia memasuki fase iterasi berkelanjutan:

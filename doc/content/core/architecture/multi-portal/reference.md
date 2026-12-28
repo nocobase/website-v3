@@ -1,6 +1,7 @@
 ---
 title: Portal development reference
 metaDescription: Look up portal manifest fields, generator options, plugin exports, HTTP endpoints and error codes.
+deprecated: true
 ---
 
 ## Portal manifest

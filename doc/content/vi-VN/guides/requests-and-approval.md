@@ -1,6 +1,7 @@
 ---
 title: Yêu cầu cấp thiết bị và phê duyệt
 metaDescription: "Nhân viên gửi yêu cầu cấp thiết bị, các yêu cầu cần duyệt được chuyển đến quản lý tài sản, còn hỗ trợ IT thực hiện cấp phát và ghi nhận vào danh mục thiết bị; quy trình và thông báo tái sử dụng các plugin quy trình và thông báo tích hợp sẵn của Core."
+deprecated: true
 ---
 
 Chương này thực hiện bước 2 trong [tài liệu thiết kế](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md): nhân viên gửi yêu cầu cấp thiết bị; yêu cầu laptop, điện thoại và yêu cầu từ người đã sử dụng đủ hạn mức thiết bị sẽ chuyển đến quản lý tài sản phê duyệt; sau đó hỗ trợ IT cấp phát thiết bị và danh mục thiết bị tự động ghi nhận người đang sử dụng.

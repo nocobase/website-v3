@@ -1,6 +1,7 @@
 ---
 title: "Wie unterscheidet sich NocoBase von Vibe Coding?"
 metaDescription: "Vergleichen Sie direktes Vibe Coding mit dem Aufbau von Geschäftssystemen auf NocoBase Core und Studio anhand von Bausteinen, Architekturstandards, Entwicklungs-Workflows, Qualitätstests und Teamzusammenarbeit."
+deprecated: true
 ---
 
 Vibe Coding beschleunigt die Softwareentwicklung erheblich. Sobald ein Projekt jedoch komplexe Geschäftslogik, mehrere Beteiligte und jahrelange Weiterentwicklung umfasst, reicht KI-generierter Code allein nicht mehr aus. Sie benötigen zusätzlich ein verlässliches Anwendungsfundament, strukturierte Workflows und automatisierte Qualitätstests.

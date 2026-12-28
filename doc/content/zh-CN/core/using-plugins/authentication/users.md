@@ -1,6 +1,7 @@
 ---
 title: "用户管理"
 description: "接入用户管理、邀请、角色分配和个人偏好。"
+deprecated: true
 ---
 
 ## 提供的能力

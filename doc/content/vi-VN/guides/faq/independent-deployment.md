@@ -1,5 +1,6 @@
 ---
 title: "Ứng dụng sau khi phát triển có thể triển khai và chạy độc lập không?"
+deprecated: true
 ---
 
 Có. Một ứng dụng nghiệp vụ xây dựng trên Core hoàn toàn có thể chạy trên máy chủ của chính bạn sau khi triển khai. Các yêu cầu nghiệp vụ hằng ngày không đi qua Studio. Việc dùng Studio để phát triển không yêu cầu ứng dụng production phải chạy bên trong Studio.

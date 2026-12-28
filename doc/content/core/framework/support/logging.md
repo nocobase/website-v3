@@ -1,5 +1,6 @@
 ---
 title: Logging
+deprecated: true
 ---
 
 `@nocobase/logging` provides structured records, source labels, outputs and rotation. Resolve `loggingToken` from `@nocobase/app-server/logging` in an application.

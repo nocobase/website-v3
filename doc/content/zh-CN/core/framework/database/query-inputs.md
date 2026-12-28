@@ -1,5 +1,6 @@
 ---
 title: 查询输入与构造器
+deprecated: true
 ---
 
 `@nocobase/repository-input` 提供可在前后端使用的查询输入契约。构造器将代码表达转换为可序列化数据，数据库执行和授权仍在服务端完成。

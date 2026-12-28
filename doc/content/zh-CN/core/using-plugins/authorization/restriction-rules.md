@@ -1,6 +1,7 @@
 ---
 title: "限制规则"
 description: "配置限制规则，明确记录范围与操作授权的边界。"
+deprecated: true
 ---
 
 ## 提供的能力

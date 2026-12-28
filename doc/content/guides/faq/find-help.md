@@ -1,5 +1,6 @@
 ---
 title: "Where can I find help with installation, development, or tasks?"
+deprecated: true
 ---
 
 First identify whether the problem occurs in your business application or in Studio’s development workflow, then open the relevant troubleshooting guide.

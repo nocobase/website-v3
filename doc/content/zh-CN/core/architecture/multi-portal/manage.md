@@ -1,6 +1,7 @@
 ---
 title: 管理门户
 metaDescription: 在门户管理中安装、进入和卸载门户，查看操作状态，处理失败，并随应用升级和部署门户。
+deprecated: true
 ---
 
 ## 打开门户管理

@@ -1,6 +1,7 @@
 ---
 title: "NocoBase khác gì với các nền tảng low-code?"
 metaDescription: "Hiểu rõ sự khác biệt giữa NocoBase 3 và các nền tảng low-code truyền thống về tốc độ bàn giao, giới hạn năng lực, quyền sở hữu mã nguồn, môi trường chạy và vận hành hằng ngày."
+deprecated: true
 ---
 
 NocoBase 3 và các nền tảng low-code hoặc no-code truyền thống khác nhau căn bản về cách xây dựng phần mềm, tốc độ bàn giao, giới hạn mở rộng và cách hệ thống vận hành.

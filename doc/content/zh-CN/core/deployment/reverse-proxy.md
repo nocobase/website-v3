@@ -1,6 +1,7 @@
 ---
 title: 配置反向代理
 description: 配置 NocoBase 的公开地址和 Nginx HTTPS 入口，并验证登录、路径转发和 WebSocket 连接。
+deprecated: true
 ---
 
 ## 应用访问地址

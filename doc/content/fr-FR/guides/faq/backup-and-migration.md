@@ -1,5 +1,6 @@
 ---
 title: "Comment sauvegarder, restaurer et migrer les données d'une application ?"
+deprecated: true
 ---
 
 Planifiez ces opérations comme des tâches distinctes. Le code source ou une archive de build ne constituent pas à eux seuls une sauvegarde des données :

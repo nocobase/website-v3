@@ -1,6 +1,7 @@
 ---
 title: Rédiger d'abord un document de conception
 metaDescription: "Discutez de la conception d'ITAM avec l'agent et conservez le document de conception dans le dépôt, puis formulez chaque demande suivante en termes métier : qui l'utilise, que faire et quelles règles appliquer."
+deprecated: true
 ---
 
 Ne demandez pas à l'agent de générer l'ensemble du système en une seule phrase. « Construis un système de gestion des actifs informatiques » laisse des dizaines de questions métier ouvertes, et l'agent n'aura d'autre choix que de deviner à votre place. Travaillez d'abord la conception avec l'agent, consignez-la dans un document versionné dans le dépôt, puis appuyez chaque demande suivante sur cette référence.

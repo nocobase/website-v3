@@ -1,5 +1,6 @@
 ---
 title: "NocoBase 3 使用什么前后端技术栈，支持哪些数据库？"
+deprecated: true
 ---
 
 Core 应用的前端基于 React，服务端运行在 Node.js 上，使用 Hono 处理 HTTP 路由。默认 UI 遵循 shadcn/ui 组件约定，可以复用应用组件和 NocoBase UI Library，并通过主题调整样式。见[客户端运行时](../../core/framework/runtime/client.md)、[服务端运行时](../../core/framework/runtime/server.md)和[主题与样式](../../core/developing-apps/themes-and-styles.md)。

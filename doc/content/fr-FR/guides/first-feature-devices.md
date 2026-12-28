@@ -1,6 +1,7 @@
 ---
 title: "Première fonctionnalité : le registre des équipements"
 metaDescription: "Demandez à l'agent de construire le registre des équipements à partir du document de conception, testez-le dans l'application en cours d'exécution et demandez des ajustements."
+deprecated: true
 ---
 
 La première étape du document de conception est le registre des équipements. Les exigences étant déjà décrites dans le [document](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md), le prompt n'a qu'à y faire référence.

@@ -1,6 +1,7 @@
 ---
 title: 用 Core 开发第一个应用
 metaDescription: "创建并启动 NocoBase 应用，以客户管理为例演示如何用 Coding Agent 开发业务功能、检查权限并持续迭代。"
+deprecated: true
 ---
 
 创建并启动一个 NocoBase 应用，并用自然语言让 Coding Agent 开发业务功能。下文以“客户管理”为例，演示如何提出需求、验证角色权限并持续迭代；你也可以直接换成自己的业务场景。

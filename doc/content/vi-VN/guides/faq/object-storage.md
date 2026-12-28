@@ -1,5 +1,6 @@
 ---
 title: "Có thể lưu tệp trên Alibaba Cloud OSS hoặc các dịch vụ lưu trữ đối tượng khác không?"
+deprecated: true
 ---
 
 Có. Thư viện lưu trữ của Core cung cấp sẵn driver `oss` nguyên bản và driver `s3` cho các dịch vụ tương thích S3. Plugin tệp tin bổ sung thêm bản ghi tệp, tính năng tải lên, tải xuống và kiểm soát quyền truy cập ở lớp trên các driver lưu trữ. Xem [Lưu trữ tệp và các driver](../../core/framework/file-storage.md) và [Quản lý tệp](../../core/using-plugins/data-and-files/file-management.md).

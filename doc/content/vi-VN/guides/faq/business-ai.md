@@ -1,5 +1,6 @@
 ---
 title: "Làm sao thêm trợ lý AI vào ứng dụng? Có tái sử dụng được AI employee không?"
+deprecated: true
 ---
 
 Plugin Agents bổ sung hội thoại AI, kết nối model, Skills và gọi công cụ vào một ứng dụng nghiệp vụ. Nó phục vụ người dùng cuối của ứng dụng, khác với mục đích của một Coding Agent vốn chỉnh sửa mã nguồn trong thư mục phát triển của bạn. Xem [Plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md).

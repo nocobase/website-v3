@@ -1,5 +1,6 @@
 ---
 title: "既存の Java・Spring Boot などの業務システムと連携できますか？"
+deprecated: true
 ---
 
 既存システムを維持し、Core アプリから API を呼び出して業務ページや新機能を追加できます。たとえば品質・設備サービスは引き続き Spring Boot で管理し、NocoBase アプリでデータ表示、業務操作の送信、画面操作の組み合わせを実装します。実装場所は[サーバー側サービス](../../core/developing-apps/server-business-services.md)を参照してください。

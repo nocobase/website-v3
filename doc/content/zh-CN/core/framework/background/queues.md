@@ -1,5 +1,6 @@
 ---
 title: 消息队列
+deprecated: true
 ---
 
 `@nocobase/message-broker` 用于在应用内部、应用之间以及应用与外部系统之间发布和接收消息。业务代码只使用发布者和订阅的逻辑名称，由应用配置决定消息经由哪种中间件传递、对应哪些交换机和队列。默认模板已经注册了宿主的消息队列服务，以及提供 Outbox 和 Inbox 的 `@nocobase/app-plugin-message-broker`。

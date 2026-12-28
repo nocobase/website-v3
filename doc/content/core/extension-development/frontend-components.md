@@ -1,6 +1,7 @@
 ---
 title: Components and styles
 description: Organize plugin components, integrate host styles and themes, expose components and optionally distribute UI source assets.
+deprecated: true
 ---
 
 When developing applications and plugins, you can write and organize frontend components freely. The one constraint is to **use shadcn for UI primitives**. When composing modular interfaces, first consult the components and blocks in the [NocoBase UI Library](https://ui.nocobase.com/).

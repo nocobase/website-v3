@@ -1,6 +1,7 @@
 ---
 title: 使用 PM2 部署（app-installer）
 description: 构建应用部署包，上传到服务器后使用 app-installer 安装应用，由 PM2 管理运行并部署新版本。
+deprecated: true
 ---
 
 `app-installer` 将部署包安装到服务器，由 PM2 管理应用进程，并负责后续的版本切换、备份和回退。应用源码保留在开发机，服务器上的运行配置和业务数据独立于发布版本保存。

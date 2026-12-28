@@ -1,5 +1,6 @@
 ---
 title: Filtering, sorting and pagination
+deprecated: true
 ---
 
 Repository filters records, sorts them and then paginates. Lists, counts and exports should share authorization scope to avoid leaking totals or producing invalid pages.

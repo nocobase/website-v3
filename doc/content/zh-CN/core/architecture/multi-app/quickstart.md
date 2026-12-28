@@ -1,5 +1,6 @@
 ---
 title: 快速开始
+deprecated: true
 ---
 
 ## 开始前的准备

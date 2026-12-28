@@ -1,5 +1,6 @@
 ---
 title: "Bisakah saya menggunakan NocoBase tanpa menguasai pemrograman?"
+deprecated: true
 ---
 
 Anda dapat berpartisipasi dalam pengembangan aplikasi dengan menjelaskan kebutuhan bisnis dalam bahasa alami, meminta agen mengimplementasikannya, lalu mencoba hasilnya. Untuk manajemen pelanggan, misalnya, tentukan detail apa saja yang perlu disimpan, pelanggan mana yang dapat dilihat staf penjualan, dan tindakan apa yang boleh dilakukan manajer. Agen mengimplementasikan fiturnya, sementara Anda memastikan aturan bisnis dan menyetujui hasilnya.

@@ -1,6 +1,7 @@
 ---
 title: 使用 Docker 部署
 description: 创建应用并构建 Docker 镜像，在服务器配置持久化存储，通过 Docker Compose 首次部署应用和部署新版本。
+deprecated: true
 ---
 
 ## 部署前准备

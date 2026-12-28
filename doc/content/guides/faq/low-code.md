@@ -1,6 +1,7 @@
 ---
 title: "How is NocoBase different from low-code platforms?"
 metaDescription: "Understand how NocoBase 3 differs from traditional low-code platforms in delivery speed, capability ceiling, code ownership, runtime, and day-to-day operations."
+deprecated: true
 ---
 
 NocoBase 3 and traditional low-code or no-code platforms differ fundamentally in how software is built, how fast it ships, how far it can go, and how it runs.

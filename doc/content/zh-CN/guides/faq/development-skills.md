@@ -1,5 +1,6 @@
 ---
 title: "开发时需要指定 Skill 吗？与自己的 Skills 冲突怎么办？"
+deprecated: true
 ---
 
 通常可以直接描述业务需求，不必每次手动指定 Skill。前提是所用 Coding Agent 支持技能发现，且能读取项目里的技能。自动选择并非保证；发现 Agent 没有遵循项目约定时，可以明确要求它读取项目 `AGENTS.md` 和相关 Skill，并检查实际执行记录。

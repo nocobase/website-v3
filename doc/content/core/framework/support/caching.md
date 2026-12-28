@@ -1,5 +1,6 @@
 ---
 title: Caching
+deprecated: true
 ---
 
 `@nocobase/caching` provides namespaced caches, counters and Bloom filters. Applications share the host instance through `cachingToken` from `@nocobase/app-server/caching`. Caches accelerate reads and are not authoritative business storage.

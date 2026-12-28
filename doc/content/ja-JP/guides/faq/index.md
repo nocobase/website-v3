@@ -1,5 +1,6 @@
 ---
 title: "よくある質問"
+deprecated: true
 ---
 
 ## 製品と選定

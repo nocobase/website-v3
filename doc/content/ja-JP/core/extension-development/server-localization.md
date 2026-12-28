@@ -1,6 +1,7 @@
 ---
 title: サーバーの多言語化
 description: プラグインの Server のリソースを宣言し、リクエストとバックグラウンドジョブで正しい名前空間と言語を使います。
+deprecated: true
 ---
 
 プラグインは、Server の文言を `server/locales/` で管理し、`server/plugin.ts` の `locales` で提供します。Client のページは別の [Client のリソース](localization.md) を使います。Client のプラグインを登録しても、Server のリソースは登録されません。

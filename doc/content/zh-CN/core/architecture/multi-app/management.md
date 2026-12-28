@@ -1,5 +1,6 @@
 ---
 title: 管理应用实例
+deprecated: true
 ---
 
 ## 选择版本与运行节点，创建实例

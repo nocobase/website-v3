@@ -1,5 +1,6 @@
 ---
 title: "How do I back up, restore, and migrate application data?"
+deprecated: true
 ---
 
 Plan these as separate tasks. Source code or a build archive alone is not a data backup:

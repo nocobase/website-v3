@@ -1,5 +1,6 @@
 ---
 title: "Tôi có cần chọn Skill cho từng tác vụ không? Nếu Skill riêng của tôi bị xung đột thì sao?"
+deprecated: true
 ---
 
 Thông thường, bạn chỉ cần mô tả yêu cầu nghiệp vụ mà không phải chọn thủ công từng Skill ở mỗi lần thực hiện. Coding Agent của bạn cần hỗ trợ tự động khám phá skill và có khả năng đọc các skill của dự án. Tuy nhiên, việc tự động lựa chọn không phải lúc nào cũng đảm bảo tuyệt đối. Nếu agent bỏ sót quy ước của dự án, hãy yêu cầu rõ nó đọc tệp `AGENTS.md` của dự án cùng Skill liên quan, rồi kiểm tra lại nhật ký thực thi của nó.

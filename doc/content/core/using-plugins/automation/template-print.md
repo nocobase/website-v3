@@ -1,6 +1,7 @@
 ---
 title: "Template printing"
 description: "Use plugin Skills to implement DOCX templates and PDF output in an application."
+deprecated: true
 ---
 
 ## Capabilities

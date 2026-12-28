@@ -1,5 +1,6 @@
 ---
 title: Query inputs and builders
+deprecated: true
 ---
 
 `@nocobase/repository-input` provides portable query contracts for clients and servers. Builders turn code expressions into serializable data; execution and authorization remain server responsibilities.

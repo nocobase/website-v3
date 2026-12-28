@@ -1,6 +1,7 @@
 ---
 title: "Mailboxes"
 description: "Connect personal mailboxes, send and receive mail, synchronize history, and integrate the Mailboxes workspace and Team mailboxes."
+deprecated: true
 ---
 
 ## Capabilities

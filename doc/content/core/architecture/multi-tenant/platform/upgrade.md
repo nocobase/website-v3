@@ -1,6 +1,7 @@
 ---
 title: Upgrade tenants
 metaDescription: "Upgrade existing tenants to a new version from the version page or a tenant's details, register external backups for tenants you back up yourself, and handle failures, restores and rollbacks."
+deprecated: true
 ---
 
 Existing tenants are not upgraded automatically when a new version is released. The SRE team chooses which tenants to upgrade and when, and the platform upgrades them one by one. Tenants the platform backs up are backed up automatically before their upgrade and restored automatically if the upgrade fails.

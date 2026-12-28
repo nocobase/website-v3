@@ -1,6 +1,7 @@
 ---
 title: Manage plugins
 description: Inspect registered plugins, use existing capabilities, and manage registration, updates, removal and extension points.
+deprecated: true
 ---
 
 The default template already includes several plugins. Application development normally uses their authentication, user, authorization and file capabilities directly. Add a plugin only after confirming the needed capability is missing. Application-specific tasks and projects belong in application code without first becoming plugins.

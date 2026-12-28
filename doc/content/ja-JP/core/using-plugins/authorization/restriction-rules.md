@@ -1,6 +1,7 @@
 ---
 title: "制限ルール"
 description: "操作の権限を保ったまま、制限ルールを設定します。"
+deprecated: true
 ---
 
 ## 機能

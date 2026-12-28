@@ -1,5 +1,6 @@
 ---
 title: "Làm sao tích hợp với hệ thống Java, Spring Boot hoặc hệ thống nghiệp vụ hiện có?"
+deprecated: true
 ---
 
 Bạn có thể giữ nguyên các hệ thống hiện có và để ứng dụng Core gọi API của chúng nhằm bổ sung các trang nghiệp vụ hoặc tính năng mới. Ví dụ, Spring Boot có thể tiếp tục quản lý các dịch vụ chất lượng và thiết bị, trong khi ứng dụng NocoBase hiển thị dữ liệu, gửi thao tác và kết nối tương tác người dùng. Xem [Dịch vụ phía máy chủ](../../core/developing-apps/server-business-services.md) để biết nên đặt mã tích hợp ở đâu.

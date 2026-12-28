@@ -1,6 +1,7 @@
 ---
 title: "Authentication"
 description: "Configure application sign-in, sessions, registration and password recovery."
+deprecated: true
 ---
 
 ## Capabilities

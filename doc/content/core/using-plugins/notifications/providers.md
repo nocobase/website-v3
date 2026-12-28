@@ -1,6 +1,7 @@
 ---
 title: "Notification providers"
 description: "Configure email, Feishu group bot, DingTalk group bot and SMS notification channels."
+deprecated: true
 ---
 
 ## Capabilities

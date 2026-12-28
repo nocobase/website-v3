@@ -1,6 +1,7 @@
 ---
 title: "Restriction rules"
 description: "Configure restriction rules while preserving operation permissions."
+deprecated: true
 ---
 
 ## Capabilities

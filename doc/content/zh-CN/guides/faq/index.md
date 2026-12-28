@@ -1,5 +1,6 @@
 ---
 title: "常见问题"
+deprecated: true
 ---
 
 ## 产品与选型

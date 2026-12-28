@@ -1,5 +1,6 @@
 ---
 title: "Ai-je besoin de Studio pour utiliser Core ?"
+deprecated: true
 ---
 
 Non. Vous pouvez utiliser Core seul, développer des fonctionnalités métier avec des outils de code tels que Claude Code ou Codex dans le répertoire de votre application, et organiser les tests, les revues et le déploiement au sein de votre équipe. Commencez par [Créer votre première application avec Core](../../getting-started/develop-your-first-app.md).

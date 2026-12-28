@@ -1,6 +1,7 @@
 ---
 title: Das Projekt in Studio einbinden
 metaDescription: Binden Sie itam-lite in NocoBase Studio ein, damit das Agenten-Team die Weiterentwicklung übernehmen kann.
+deprecated: true
 ---
 
 Sobald ein System in einer ersten Version steht, beginnt die Phase der kontinuierlichen Weiterentwicklung:

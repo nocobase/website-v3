@@ -1,5 +1,6 @@
 ---
 title: "Häufig gestellte Fragen"
+deprecated: true
 ---
 
 ## Produkt und Auswahl

@@ -1,6 +1,7 @@
 ---
 title: 命令行扩展
 description: 为 App 注册插件命令，处理参数、JSON 输出、错误和构建钩子。
+deprecated: true
 ---
 
 插件可以给 App 增加自己的命令，用于诊断、生成文件或一次性维护。本篇添加 `notice-cli preview`，在终端检查文本并输出预览结果；它不启动应用服务，也不写入数据库。

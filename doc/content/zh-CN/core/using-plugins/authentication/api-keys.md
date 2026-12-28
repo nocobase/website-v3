@@ -1,6 +1,7 @@
 ---
 title: "API 密钥"
 description: "签发和撤销 API 密钥，并限制外部调用的权限范围。"
+deprecated: true
 ---
 
 ## 提供的能力

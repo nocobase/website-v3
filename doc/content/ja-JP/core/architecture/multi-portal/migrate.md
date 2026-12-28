@@ -1,6 +1,7 @@
 ---
 title: 旧版ポータルの移行
 metaDescription: アプリを既定のレイアウトに戻し、既存ポータルを package.json、クライアントで宣言するルート、PortalLayout に移行します。
+deprecated: true
 ---
 
 ## 移行が必要なポータルを確認する

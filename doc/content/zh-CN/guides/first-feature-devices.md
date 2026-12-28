@@ -1,6 +1,7 @@
 ---
 title: 第一个功能：设备台账
 metaDescription: 按设计文档让 Agent 做出设备台账，在运行的应用里试用，再提修改意见。
+deprecated: true
 ---
 
 设计文档的第一步是设备台账。需求已经写在[文档](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md)里，提示词只需指向它。

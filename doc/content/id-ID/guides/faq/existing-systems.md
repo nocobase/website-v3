@@ -1,5 +1,6 @@
 ---
 title: "Bagaimana cara mengintegrasikan sistem Java, Spring Boot, atau sistem bisnis lain yang sudah ada?"
+deprecated: true
 ---
 
 Pertahankan sistem yang sudah ada dan buat aplikasi Core memanggil API-nya untuk menambahkan halaman bisnis atau fitur baru. Misalnya, Spring Boot dapat tetap mengelola layanan kualitas dan peralatan, sementara aplikasi NocoBase menampilkan data, mengirimkan operasi, dan menggabungkan interaksi pengguna. Lihat [Layanan sisi server](../../core/developing-apps/server-business-services.md) untuk mengetahui tempat mengimplementasikan integrasi.

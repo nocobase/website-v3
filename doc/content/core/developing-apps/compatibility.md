@@ -1,6 +1,7 @@
 ---
 title: Database support and version compatibility
 description: Find supported databases, driver installation and connection settings, database version requirements, and guidance for runtime compatibility and upgrades.
+deprecated: true
 ---
 
 ## Supported databases

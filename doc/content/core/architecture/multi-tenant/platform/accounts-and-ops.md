@@ -1,6 +1,7 @@
 ---
 title: Manage platform accounts and settings
 metaDescription: Manage the provider team's accounts and roles on the platform, limit which tenants each person can manage, follow the platform's state through the platform overview and logs, and configure the platform settings.
+deprecated: true
 ---
 
 The platform is used by the provider's own team: create accounts for the members, give them roles that match their jobs, and follow the platform's state through the platform overview and the logs. Nodes, instances and alerts are covered in [Manage deployment nodes and instances](nodes.md). Customers' employee accounts are not managed here; tenant administrators create them in the tenant application.

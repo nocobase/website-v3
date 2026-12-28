@@ -1,6 +1,7 @@
 ---
 title: Demandes d'équipement et approbation
 metaDescription: "Les employés soumettent des demandes d'équipement, celles qui nécessitent une approbation sont transmises à un gestionnaire d'actifs et le support IT remet l'équipement puis l'enregistre dans le registre ; le workflow et les notifications s'appuient sur les plugins prêts à l'emploi de Core."
+deprecated: true
 ---
 
 Ce chapitre réalise l'étape 2 du [document de conception](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md) : les employés soumettent des demandes d'équipement ; les demandes d'ordinateurs portables et de téléphones, ainsi que celles émanant d'une personne ayant déjà atteint le nombre maximal d'équipements, passent en approbation auprès d'un gestionnaire d'actifs ; ensuite, le support IT remet l'équipement et le registre met automatiquement à jour l'utilisateur attribué.

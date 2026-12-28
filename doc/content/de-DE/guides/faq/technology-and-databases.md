@@ -1,5 +1,6 @@
 ---
 title: "Welches Frontend, welches Backend und welche Datenbanken nutzt NocoBase 3?"
+deprecated: true
 ---
 
 Core-Anwendungen verwenden React im Frontend und Node.js auf dem Server, wobei Hono die HTTP-Routen verarbeitet. Die Standardoberfläche folgt den Komponentenkonventionen von shadcn/ui. Nutzen Sie Anwendungskomponenten und die NocoBase UI Library wieder und passen Sie das Erscheinungsbild über Themes an. Siehe [Client-Laufzeit](../../core/framework/runtime/client.md), [Server-Laufzeit](../../core/framework/runtime/server.md) und [Themes und Stile](../../core/developing-apps/themes-and-styles.md).

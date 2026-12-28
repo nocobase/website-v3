@@ -1,6 +1,7 @@
 ---
 title: 初始数据
 description: 使用 defineSeed 安装默认记录，处理已有数据、配置、可选示例数据、执行历史与失败重试。
+deprecated: true
 ---
 
 Seed 安装应用或插件所需的初始记录，例如默认状态、分类。建表和升级中的历史数据回填属于 [Migration](migrations.md)，用户日常创建的订单等记录由业务服务处理。

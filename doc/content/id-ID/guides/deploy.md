@@ -1,6 +1,7 @@
 ---
 title: Deploy aplikasi
 metaDescription: "Minta agen membangun image itam-lite dengan Dockerfile bawaan aplikasi lalu menjalankannya di server dengan Docker Compose; konfigurasi, data, dan image dipisahkan, sehingga setelah aktif aplikasi berjalan mandiri."
+deprecated: true
 ---
 
 Selama pengembangan, itam-lite berjalan melalui `pnpm dev` dengan basis data pengembangan. Bab ini men-deploy aplikasi tersebut ke server menggunakan Docker agar berjalan secara mandiri. Aplikasi sudah dilengkapi `Dockerfile` dan skill deployment `nocobase-deployment`, dan agen akan mengikuti keduanya. Untuk memilih antara Docker dan PM2, lihat [Memilih metode deployment](../core/deployment/choose-a-deployment-method.md).

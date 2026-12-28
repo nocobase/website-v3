@@ -1,6 +1,7 @@
 ---
 title: 选择部署方式
 description: 选择 Docker 或 PM2（app-installer）独立部署生产应用，准备运行配置、持久化数据和后续更新。
+deprecated: true
 ---
 
 应用开发并通过测试后，可以在自己的服务器上使用 Docker 或 PM2 独立部署到生产环境。Docker 通过容器运行应用；PM2 托管 Node.js 进程，由 app-installer 完成安装和更新。

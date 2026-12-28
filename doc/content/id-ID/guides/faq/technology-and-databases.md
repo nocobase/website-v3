@@ -1,5 +1,6 @@
 ---
 title: "Frontend, backend, dan basis data apa yang digunakan NocoBase 3?"
+deprecated: true
 ---
 
 Aplikasi Core menggunakan React di sisi frontend dan Node.js di sisi server, dengan Hono untuk menangani rute HTTP. UI bawaan mengikuti konvensi komponen shadcn/ui. Gunakan ulang komponen aplikasi dan NocoBase UI Library, lalu sesuaikan tampilannya melalui tema. Lihat [Runtime klien](../../core/framework/runtime/client.md), [Runtime server](../../core/framework/runtime/server.md), dan [Tema dan gaya](../../core/developing-apps/themes-and-styles.md).

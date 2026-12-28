@@ -1,5 +1,6 @@
 ---
 title: Association queries
+deprecated: true
 ---
 
 Association queries read related records through declared metadata instead of manually assembling physical table names. Each relation needs metadata and permission to read the selected data.

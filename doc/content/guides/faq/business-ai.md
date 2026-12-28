@@ -1,5 +1,6 @@
 ---
 title: "How do I add an AI assistant to my app? Can I reuse AI employees?"
+deprecated: true
 ---
 
 The Agents plugin adds AI conversations, model connections, Skills, and tool calls to a business application. It serves application users, a different purpose from a Coding Agent modifying source code in your development directory. See the [Agents plugin](../../core/using-plugins/agents-and-knowledge/agents.md).

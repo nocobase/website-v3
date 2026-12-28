@@ -1,6 +1,7 @@
 ---
 title: Deploy with Docker
 description: Create an application, build and transfer its Docker image, and deploy it and subsequent versions with persistent storage using Docker Compose.
+deprecated: true
 ---
 
 ## Prerequisites

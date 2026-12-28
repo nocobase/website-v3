@@ -1,6 +1,7 @@
 ---
 title: "Agents"
 description: "给应用加入 AI 对话、业务 Skills 和机器上的编程助手，了解接入步骤、关键代码与验证方法。"
+deprecated: true
 ---
 
 `@nocobase/app-plugin-agents` 为应用提供 AI 对话、模型配置、业务 Skills 和机器 Agent。你可以给业务页面加一个聊天面板，让 Agent 按团队规范处理内容，或连接机器上的编程助手执行任务。

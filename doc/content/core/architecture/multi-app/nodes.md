@@ -1,5 +1,6 @@
 ---
 title: Configure Main and runtime nodes
+deprecated: true
 ---
 
 ## Configure Main's access address

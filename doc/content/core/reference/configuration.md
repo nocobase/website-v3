@@ -1,6 +1,7 @@
 ---
 title: Configuration reference
 description: File and environment precedence, common sections, browser-visible values, custom rules and validation commands.
+deprecated: true
 ---
 
 Applications and integrated modules define configuration together. This page indexes common default-template fields; inspect an installed application's complete metadata with `pnpm nocobase config variables --json`. For the development workflow, see [Application configuration (config.yml)](../developing-apps/configuration-and-settings.md).

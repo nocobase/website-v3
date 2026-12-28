@@ -1,6 +1,7 @@
 ---
 title: Configure a reverse proxy
 description: Set the public URL for NocoBase, configure an HTTPS endpoint with Nginx, and verify sign-in, routing and WebSocket connections.
+deprecated: true
 ---
 
 ## Application URL

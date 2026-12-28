@@ -1,6 +1,7 @@
 ---
 title: リレーションと関連
 description: belongsTo、hasOne、hasMany、belongsToMany のリレーションを、明示的な外部キーのフィールド、インデックス、制約とともに定義します。
+deprecated: true
 ---
 
 リレーションを使うと、Repository は論理モデルを通じて関連するレコードを読み書きできます。これらの例は、[テーブルとフィールド](schema.md) の、自動採番の `id` と NULL 許容の整数 `customerId` を持つ `orders` を使い、マイグレーションの `up({ builder })` のコールバックで実行します。

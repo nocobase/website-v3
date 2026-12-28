@@ -1,6 +1,7 @@
 ---
 title: React の Context と Provider
 description: プラグインの表示の設定を定義し、React の Provider を提供して、共有の状態とマウントの範囲を確認します。
+deprecated: true
 ---
 
 この記事では、お知らせのページにコンパクト表示の設定を追加し、`contexts.ts`、Provider のコンポーネント、`react-providers/` をつなぎます。状態は React が持ち、データベース、API、ServiceProvider は必要ありません。Context の一般的な使い方は [UI コンポーネントと操作](../developing-apps/pages-and-interactions.md) で、マウントと順序は [React の Provider の登録とマウント](../framework/runtime/react-providers.md) で扱います。

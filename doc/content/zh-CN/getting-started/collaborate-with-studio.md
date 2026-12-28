@@ -1,6 +1,7 @@
 ---
 title: 安装并使用 Studio
 metaDescription: "用一条命令在本机安装免费的 Studio 社区版和首个项目，提出需求，跟进 Agent 分工、检查评审与验收，走完一次完整交付。"
+deprecated: true
 ---
 
 用一条命令在自己的电脑上安装免费的 Studio 社区版和首个项目，并在 Studio 中完整走完一次需求提出、Agent 分工开发、检查评审与验收交付。

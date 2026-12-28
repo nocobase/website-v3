@@ -1,5 +1,6 @@
 ---
 title: "Wie füge ich meiner Anwendung einen KI-Assistenten hinzu? Kann ich KI-Mitarbeiter wiederverwenden?"
+deprecated: true
 ---
 
 Das Agents-Plugin erweitert eine Geschäftsanwendung um KI-Konversationen, Modellanbindungen, Skills und Tool-Aufrufe. Es richtet sich an die Benutzer der Anwendung und erfüllt damit einen anderen Zweck als ein Coding-Agent, der Quellcode in Ihrem Entwicklungsverzeichnis bearbeitet. Siehe [Agents-Plugin](../../core/using-plugins/agents-and-knowledge/agents.md).

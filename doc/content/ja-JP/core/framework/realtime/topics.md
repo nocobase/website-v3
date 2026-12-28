@@ -1,5 +1,6 @@
 ---
 title: リアルタイムのメッセージとトピックの購読
+deprecated: true
 ---
 
 `@nocobase/realtime` は、業務上の無効化の通知を、購読しているページに届けます。アプリは通常 `@nocobase/app-server/realtime` の `realtimeServiceToken` を共有し、コンポーネントはクライアントのランタイムの接続を再利用します。

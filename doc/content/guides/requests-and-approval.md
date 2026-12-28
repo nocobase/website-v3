@@ -1,6 +1,7 @@
 ---
 title: Device requests and approval
 metaDescription: Employees submit device requests, the ones that need approval go to an asset manager, and IT support issues the device and records it in the register; the workflow and notifications use Core's ready-made workflow and notification plugins.
+deprecated: true
 ---
 
 This chapter does step 2 of the [design document](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md): employees submit device requests; requests for laptops and phones, and requests from people who already have the maximum number of devices, go to an asset manager for approval; then IT support issues the device, and the register records the user automatically.

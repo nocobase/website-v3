@@ -1,5 +1,6 @@
 ---
 title: バックグラウンドジョブ
+deprecated: true
 ---
 
 HTTP リクエストより長く続くべき作業には `@nocobase/jobs` を使います。`@nocobase/app-server/jobs` から `jobExecutorServiceToken` を解決し、プラグインや業務領域の範囲を持つエグゼキューターを取得します。

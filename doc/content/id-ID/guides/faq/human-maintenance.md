@@ -1,5 +1,6 @@
 ---
 title: "Bisakah pengembang mengambil alih aplikasi yang dibangun dengan AI?"
+deprecated: true
 ---
 
 Ya. Manusia dan AI juga dapat bergantian mengerjakan pengembangan. Halaman, API, logika bisnis, dan migrasi basis data aplikasi Core tersimpan di repositori kode sumber Anda. Pengembang dapat menyunting, menguji, dan merilis aplikasi secara langsung tanpa mengonversi proyek ke format lain.

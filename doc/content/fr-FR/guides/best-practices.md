@@ -1,6 +1,7 @@
 ---
 title: Affiner les demandes et travailler au quotidien dans Studio
 metaDescription: "Bonnes pratiques concrètes pour structurer vos demandes, poser des questions sur un projet et recueillir des exigences claires auprès d'autres équipes dans NocoBase Studio."
+deprecated: true
 ---
 
 ## Dans Studio, clarifiez la demande avant de créer les tâches

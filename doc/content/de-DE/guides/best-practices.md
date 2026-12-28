@@ -1,6 +1,7 @@
 ---
 title: Anforderungen schärfen und im Alltag mit Studio arbeiten
 metaDescription: Praktische Gewohnheiten, um Anforderungen klar auszuarbeiten, Projektfragen zu stellen und saubere teamübergreifende Vorgaben in NocoBase Studio einzubringen.
+deprecated: true
 ---
 
 ## In Studio Anforderungen zuerst durchsprechen, bevor Issues entstehen

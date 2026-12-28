@@ -1,6 +1,7 @@
 ---
 title: Application configuration (config.yml)
 description: Modify config.yml, understand client and server code configuration, and add a configuration section with overrides, validation and public fields.
+deprecated: true
 ---
 
 `config.yml` contains configuration for the current application environment, such as the application title, database connections, default locale and logging level. `client/config/` and `server/config/` define code defaults and configuration that must be constructed in code.

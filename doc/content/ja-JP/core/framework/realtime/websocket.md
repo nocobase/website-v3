@@ -1,5 +1,6 @@
 ---
 title: WebSocket のプロトコルとアダプター
+deprecated: true
 ---
 
 `@nocobase/app-websocket` は、ホストとアプリが共有するソケットのインターフェースを定義し、Node の HTTP Server のアップグレードに合わせます。ページの更新には [リアルタイムのトピック](topics.md) を優先してください。この層は、ホストや別のプロトコルを実装するときに使います。

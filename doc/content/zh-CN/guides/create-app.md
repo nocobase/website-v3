@@ -1,6 +1,7 @@
 ---
 title: 创建应用
 metaDescription: 让 Agent 在空目录里创建一个用 SQLite 的 NocoBase 应用，登录，认识它带来的 AGENTS.md、规则、技能和应用底座，做第一次 Git 提交。
+deprecated: true
 ---
 
 这一篇创建 ITAM 应用 `itam-lite`，后面每一篇都在它上面继续开发。

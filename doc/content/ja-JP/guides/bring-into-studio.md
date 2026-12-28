@@ -1,6 +1,7 @@
 ---
 title: プロジェクトを Studio に取り込む
 metaDescription: itam-lite を NocoBase Studio に取り込み、エージェントチームが開発を進められるようにします。
+deprecated: true
 ---
 
 システムの最初のバージョンができると、継続的に改修するフェーズに入ります。

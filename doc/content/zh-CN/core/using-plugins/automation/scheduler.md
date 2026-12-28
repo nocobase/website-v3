@@ -1,6 +1,7 @@
 ---
 title: "定时任务"
 description: "声明业务计划任务，检查执行记录并管理启停。"
+deprecated: true
 ---
 
 ## 提供的能力

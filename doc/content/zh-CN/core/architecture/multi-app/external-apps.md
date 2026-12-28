@@ -1,5 +1,6 @@
 ---
 title: 接入已有应用
+deprecated: true
 ---
 
 ## 选择链接接入或统一登录

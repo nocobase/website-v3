@@ -1,5 +1,6 @@
 ---
 title: Repository 数据接口
+deprecated: true
 ---
 
 `defineRepositoryApiRoutes()` 把指定 Collection 的 Repository 操作声明为 HTTP 接口。客户端通过 `api.repository(name)` 调用，服务端负责解析查询输入、执行策略约束、调用 Repository 并返回统一结果。应用和插件使用同一套声明方式。

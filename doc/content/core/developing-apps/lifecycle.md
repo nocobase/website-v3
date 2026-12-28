@@ -1,6 +1,7 @@
 ---
 title: State machine
 description: Define state machine states, actions, conditions and versions for business records, integrate effects, external results, timeouts, recovery and administrator controls for running instances, and display progress and history.
+deprecated: true
 ---
 
 A state machine defines the states of a business record, the allowed transitions and the conditions that trigger them. It suits long-running business state transitions that span multiple requests and involve human actions, automated processing or external systems. For example, an order can wait for a customer to pay, receive a payment callback and then wait for someone to confirm shipment. While waiting, only the current state needs to be stored; no task needs to keep running. `@nocobase/lifecycle` declares these rules in code, while the application supplies storage, APIs and pages.

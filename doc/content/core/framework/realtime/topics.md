@@ -1,5 +1,6 @@
 ---
 title: Realtime messages and topic subscriptions
+deprecated: true
 ---
 
 `@nocobase/realtime` delivers business invalidations to subscribed pages. Applications normally share `realtimeServiceToken` from `@nocobase/app-server/realtime`; components reuse the client runtime's connection.

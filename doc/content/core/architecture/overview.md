@@ -1,6 +1,7 @@
 ---
 title: Overview
 metaDescription: Understand multi-portal, multi-app and multi-tenancy, and how business entry points, independent apps and tenant apps fit together.
+deprecated: true
 ---
 
 Multi-portal, multi-app and multi-tenancy address business entry points, application boundaries and customer isolation. They can be combined: organize several business areas within one app as portals, split apps when data, configuration and versions need separate management, and create an independent app for each tenant when serving multiple customers.

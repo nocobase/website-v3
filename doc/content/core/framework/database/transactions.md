@@ -1,5 +1,6 @@
 ---
 title: Transactions
+deprecated: true
 ---
 
 A transaction commits or rolls back operations on one connection together. Business services define its scope; Repository, Query and Builder work must use the callback connection.

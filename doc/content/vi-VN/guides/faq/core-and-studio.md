@@ -1,5 +1,6 @@
 ---
 title: "Dùng Core có bắt buộc phải có Studio không?"
+deprecated: true
 ---
 
 Không. Bạn hoàn toàn có thể sử dụng riêng Core, phát triển các tính năng nghiệp vụ bằng những công cụ lập trình như Claude Code hoặc Codex ngay trong thư mục ứng dụng, và tự tổ chức kiểm thử, rà soát mã nguồn cũng như triển khai trong đội ngũ của mình. Hãy bắt đầu với [Xây dựng ứng dụng đầu tiên với Core](../../getting-started/develop-your-first-app.md).

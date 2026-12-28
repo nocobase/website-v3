@@ -1,5 +1,6 @@
 ---
 title: SSO と業務権限
+deprecated: true
 ---
 
 ## プラットフォーム ID と子アプリのアカウント

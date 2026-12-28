@@ -1,5 +1,6 @@
 ---
 title: Routes and request context
+deprecated: true
 ---
 
 HTTP endpoints enter the application as route contributions. Factories resolve services during startup; handlers read input and identity for each request.

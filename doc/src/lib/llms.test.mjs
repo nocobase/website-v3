@@ -7,15 +7,16 @@ const pages = new Map(Object.entries({
   a: { title: 'A', metaDescription: '', mdUrl: '/a.md' },
   b: { title: 'B', metaDescription: 'bd', mdUrl: '/b.md' },
   p: { title: 'P', placeholder: true, mdUrl: '/p.md' },
+  d: { title: 'D', deprecated: true, mdUrl: '/d.md' },
 }));
 const pageOf = key => pages.get(key);
 
-test('llms groups: loose pages, groups and folders; planned entries and placeholders are left out', () => {
+test('llms groups: loose pages, groups and folders; planned entries, placeholders and deprecated pages are left out', () => {
   const tree = [
     { type: 'page', key: 'home' },
-    { type: 'group', title: 'G', children: [{ type: 'page', key: 'a' }, { type: 'planned', title: 'Soon' }, { type: 'page', key: 'p' }] },
+    { type: 'group', title: 'G', children: [{ type: 'page', key: 'a' }, { type: 'planned', title: 'Soon' }, { type: 'page', key: 'p' }, { type: 'page', key: 'd' }] },
     { type: 'folder', title: 'F', link: { key: 'b' }, children: [{ type: 'group', title: 'In', children: [{ type: 'page', key: 'a' }] }] },
-    { type: 'group', title: 'Empty', children: [{ type: 'planned', title: 'x' }] },
+    { type: 'group', title: 'Empty', children: [{ type: 'planned', title: 'x' }, { type: 'page', key: 'd' }] },
   ];
   expect(llmsGroups(tree, pageOf)).toEqual([
     { pages: [{ title: 'Home', description: 'd', path: '/index.md' }] },

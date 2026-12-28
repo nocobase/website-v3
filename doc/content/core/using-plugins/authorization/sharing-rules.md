@@ -1,6 +1,7 @@
 ---
 title: "Sharing rules"
 description: "Configure sharing rules while preserving operation permissions."
+deprecated: true
 ---
 
 ## Capabilities

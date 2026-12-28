@@ -1,5 +1,6 @@
 ---
 title: "Tôi có thể tiếp tục dùng coding agent và model yêu thích của mình không?"
+deprecated: true
 ---
 
 Có. NocoBase không ràng buộc vào một nhà cung cấp model duy nhất nào. Với Core, bạn có thể sử dụng các công cụ lập trình như Claude Code hoặc Codex ngay trong thư mục ứng dụng và yêu cầu agent tuân theo tài liệu hướng dẫn phát triển cùng bộ Skills của dự án. Xem [Phát triển ứng dụng đầu tiên](../../getting-started/develop-your-first-app.md).

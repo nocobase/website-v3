@@ -1,6 +1,7 @@
 ---
 title: NocoBase Core をアップグレードする
 description: エージェントまたは手動で、新しいテンプレートをマージして NocoBase Core をアップグレードし、業務コードを保ったまま、データと権限を検証します。
+deprecated: true
 ---
 
 このガイドでは、アプリが使っている NocoBase Core のフレームワークと関連する依存関係をアップグレードする方法を説明します。アプリのソースのプロジェクトで作業し、結果を検証してから、既存のデプロイ方法で [アプリをデプロイ](../deployment/choose-a-deployment-method.md) します。

@@ -1,5 +1,6 @@
 ---
 title: キャッシュ
+deprecated: true
 ---
 
 `@nocobase/caching` は、名前空間付きのキャッシュ、カウンター、ブルームフィルターを提供します。アプリは `@nocobase/app-server/caching` の `cachingToken` でホストのインスタンスを共有します。キャッシュは読み取りを速くするもので、正式な業務データの保存先ではありません。

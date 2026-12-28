@@ -1,6 +1,7 @@
 ---
 title: "Web プッシュ"
 description: "ブラウザーの購読、デバイスの設定、Web Push の配信を設定します。"
+deprecated: true
 ---
 
 ## 機能

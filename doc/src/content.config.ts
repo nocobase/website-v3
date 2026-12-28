@@ -10,6 +10,7 @@ const docs = defineCollection({
   loader: { name: 'docs', load: context => glob({ pattern: contentPattern(raw.languages), base: './content', generateId: ({ entry }) => entry.replace(/\.md$/, '') }).load(context) },
   schema: z.object({
     title: z.string(), description: z.string().optional(), metaDescription: z.string().optional(), status: z.string().optional(),
+    deprecated: z.boolean().optional(),
     minimumEdition: z.enum(['community', 'professional', 'enterprise']).optional(),
   }),
 });

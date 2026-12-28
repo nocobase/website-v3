@@ -1,5 +1,6 @@
 ---
 title: "NocoBase 3 sử dụng frontend, backend và cơ sở dữ liệu nào?"
+deprecated: true
 ---
 
 Ứng dụng Core sử dụng React ở frontend và Node.js ở phía máy chủ, với Hono đảm nhận định tuyến HTTP. Giao diện mặc định tuân theo các quy ước component của shadcn/ui. Bạn có thể tái sử dụng các component của ứng dụng và NocoBase UI Library, đồng thời tùy chỉnh giao diện thông qua chủ đề (theme). Xem [Client runtime](../../core/framework/runtime/client.md), [Server runtime](../../core/framework/runtime/server.md) và [Chủ đề và kiểu dáng](../../core/developing-apps/themes-and-styles.md).

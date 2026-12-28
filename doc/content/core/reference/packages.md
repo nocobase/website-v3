@@ -1,6 +1,7 @@
 ---
 title: Core and tool package index
 description: Find NocoBase Core runtimes, libraries, database dialects and development tools by responsibility.
+deprecated: true
 ---
 
 Use this index to map a capability to its package and public source. It is not a dependency list that every application must install; the application's manifest and lockfile determine its dependencies. See the [Plugin index](plugins.md) and [API reference](api.md) for plugins and common interfaces.

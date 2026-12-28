@@ -1,6 +1,7 @@
 ---
 title: ロールと権限
 metaDescription: 3 つのアカウントでそれぞれサインインし、設計書の権限マトリクスと照らし合わせて、従業員には自分のデータだけが見え、ボタンがロールに従い、API も同じ越権を拒否するようにします。
+deprecated: true
 ---
 
 この章では、アカウントを切り替えながら [設計書](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md) のセクション 6 の権限マトリクスを項目ごとに確認し、見つかった問題をエージェントに直してもらいます。

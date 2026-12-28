@@ -1,5 +1,6 @@
 ---
 title: Server runtime
+deprecated: true
 ---
 
 The server runtime owns configuration, resource paths, service lifecycle and HTTP/WebSocket integration. Separating the business application from the listening host allows the same application to run in standalone servers, commands and tests.

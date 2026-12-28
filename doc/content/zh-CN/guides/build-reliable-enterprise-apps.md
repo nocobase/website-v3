@@ -1,6 +1,7 @@
 ---
 title: 基于 NocoBase 3 开发可靠的企业应用
 metaDescription: NocoBase Core 是 AI 开发和运行业务系统的开源应用底座，NocoBase Studio 是人与 Agent 协同开发的治理平台。
+deprecated: true
 ---
 
 ## 前言

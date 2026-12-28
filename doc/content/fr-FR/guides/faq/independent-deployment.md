@@ -1,5 +1,6 @@
 ---
 title: "Les applications développées peuvent-elles être déployées et exécutées de manière autonome ?"
+deprecated: true
 ---
 
 Oui. Une application métier construite sur Core peut s'exécuter sur vos propres serveurs après déploiement. Les requêtes métier quotidiennes ne transitent pas par Studio. Utiliser Studio pour le développement n'impose pas d'exécuter l'application de production dans Studio.

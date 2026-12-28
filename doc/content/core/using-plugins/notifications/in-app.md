@@ -1,6 +1,7 @@
 ---
 title: "In-app notifications"
 description: "Deliver in-app messages with a built-in inbox page, header entry, unread counts and realtime refresh."
+deprecated: true
 ---
 
 ## Capabilities

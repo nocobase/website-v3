@@ -1,5 +1,6 @@
 ---
 title: "Câu hỏi thường gặp"
+deprecated: true
 ---
 
 ## Sản phẩm và lựa chọn

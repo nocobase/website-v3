@@ -1,5 +1,6 @@
 ---
 title: Repository data APIs
+deprecated: true
 ---
 
 `defineRepositoryApiRoutes()` declares HTTP endpoints for selected Collection Repository operations. Clients call `api.repository(name)`; the server parses query input, applies policies, calls the Repository and returns a standard result. Applications and plugins use the same declaration.

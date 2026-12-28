@@ -1,5 +1,6 @@
 ---
 title: Service contracts and tokens
+deprecated: true
 ---
 
 A service contract defines what consumers can do; a token locates its implementation in the container. Exporting both from a public module lets apps, plugins and tests share a contract without importing private classes.

@@ -1,6 +1,7 @@
 ---
 title: Capture methods and experience
 metaDescription: Put the asset management policies in the knowledge base, write the ITAM checklist as a skill and look at what agents noted in project memory, so the background and methods survive a change of person or agent.
+deprecated: true
 ---
 
 The rules Xu Ning (the business colleague) decided, such as the retirement ages and that stocktake discrepancies need a person to confirm them, are now scattered across the sessions and comments of two issues. Studio keeps them in three places:

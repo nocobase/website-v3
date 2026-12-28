@@ -1,6 +1,7 @@
 ---
 title: 编写应用命令
 description: 在 cli/commands 中编写 AppCommand，访问应用服务，处理参数、路径、JSON 输出与失败，并验证部署后的命令。
+deprecated: true
 ---
 
 应用自己的命令放在 `cli/commands/`，适合导出数据、诊断或一次性维护。例如，在应用目录执行 `pnpm nocobase app statuses export`，读取状态字典并保存为文件。

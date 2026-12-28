@@ -1,5 +1,6 @@
 ---
 title: "Can developed applications be deployed and run independently?"
+deprecated: true
 ---
 
 Yes. A business application built on Core can run on your own servers after deployment. Everyday business requests do not pass through Studio. Using Studio for development does not require running the production application inside Studio.

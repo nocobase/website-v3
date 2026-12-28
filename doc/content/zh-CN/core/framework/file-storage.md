@@ -1,5 +1,6 @@
 ---
 title: 文件存储与驱动
+deprecated: true
 ---
 
 `@nocobase/drive` 统一文件存储驱动，宿主通过 `@nocobase/app-server/drive` 的 `driveManagerToken` 提供管理器。文件插件在它上面提供文件记录、上传、下载和访问控制。

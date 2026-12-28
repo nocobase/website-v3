@@ -1,6 +1,7 @@
 ---
 title: アプリを作成する
 metaDescription: 空のディレクトリでエージェントに SQLite を使う NocoBase アプリを作成させてサインインし、付属の AGENTS.md、ルール、スキル、App foundation を把握して、最初の Git コミットを行います。
+deprecated: true
 ---
 
 このページでは、ITAM アプリ `itam-lite` を作成します。以降のページはすべて、このアプリの上で開発を続けます。

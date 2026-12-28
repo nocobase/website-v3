@@ -1,5 +1,6 @@
 ---
 title: "NocoBase 3 のフロントエンド・バックエンドと対応データベースは何ですか？"
+deprecated: true
 ---
 
 Core アプリのフロントエンドは React、サーバーは Node.js を使用し、HTTP ルーティングには Hono を利用します。既定の UI は shadcn/ui のコンポーネント規約に従います。アプリの既存コンポーネントや NocoBase UI Library を再利用し、テーマでスタイルを調整できます。[クライアントランタイム](../../core/framework/runtime/client.md)、[サーバーランタイム](../../core/framework/runtime/server.md)、[テーマとスタイル](../../core/developing-apps/themes-and-styles.md)を参照してください。

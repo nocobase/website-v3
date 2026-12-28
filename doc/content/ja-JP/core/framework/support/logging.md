@@ -1,5 +1,6 @@
 ---
 title: ログ
+deprecated: true
 ---
 
 `@nocobase/logging` は、構造化された記録、取得元のラベル、出力先、ローテーションを提供します。アプリでは `@nocobase/app-server/logging` から `loggingToken` を解決します。

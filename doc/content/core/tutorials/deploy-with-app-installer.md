@@ -1,6 +1,7 @@
 ---
 title: Deploy with PM2 (app-installer)
 description: Build an application archive and upload it to the server and install it there with app-installer, using PM2 to run it and manage new releases.
+deprecated: true
 ---
 
 `app-installer` installs a deployment archive on your server, runs the application under PM2, and manages version switches, backups and rollback. Source code stays on the development machine; runtime configuration and business data on the server are kept outside releases.

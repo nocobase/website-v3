@@ -1,6 +1,7 @@
 ---
 title: Client services
 description: Contribute a plugin Client service, share it through a Token and bridge change subscriptions into React.
+deprecated: true
 ---
 
 A plugin can provide change notifications when several pages need to refresh announcement lists. The service publishes “saved” notifications; pages load data and render feedback. This example keeps a revision number in one browser App instance. It does not implement saving, request caching or cross-browser synchronization.

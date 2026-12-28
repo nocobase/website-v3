@@ -1,6 +1,7 @@
 ---
 title: Write a system design document first
 metaDescription: Talk ITAM's design through with the agent and keep the design document in the repository, then describe every later request in business terms, covering who uses it, what to do and what the rules are.
+deprecated: true
 ---
 
 Don't ask the agent to generate the whole system in one sentence. "Build an IT asset management system" leaves dozens of business questions open, and the agent can only guess for you. Talk the design through with the agent first, write it up as a document in the repository, and base every later request on it.

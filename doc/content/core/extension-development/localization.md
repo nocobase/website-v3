@@ -1,6 +1,7 @@
 ---
 title: Client localization
 description: Organize Client resources, namespaces and public components, and verify rendering and language changes.
+deprecated: true
 ---
 
 Plugins own their copy. The App chooses which languages it offers and which language the user selects. This article maintains `client/locales/`; see [Server localization](server-localization.md) for request and background-message copy. Client and Server declare resources separately, using the full plugin package name as their namespace.

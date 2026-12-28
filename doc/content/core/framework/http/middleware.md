@@ -1,5 +1,6 @@
 ---
 title: Middleware
+deprecated: true
 ---
 
 Middleware handles cross-cutting request behavior such as identity parsing, limits and response headers. Register it with explicit paths and ordering while keeping business workflows in services.

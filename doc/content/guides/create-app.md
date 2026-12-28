@@ -1,6 +1,7 @@
 ---
 title: Create the app
 metaDescription: Have the agent create a NocoBase app with SQLite in an empty directory, sign in, get to know the AGENTS.md, rules, skills and App foundation it comes with, and make the first Git commit.
+deprecated: true
 ---
 
 This page creates the ITAM app `itam-lite`. Every later page keeps developing on top of it.

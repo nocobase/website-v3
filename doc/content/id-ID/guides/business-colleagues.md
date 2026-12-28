@@ -1,6 +1,7 @@
 ---
 title: Melibatkan rekan bisnis
 metaDescription: "Undang manajer aset ke Studio agar mereka dapat mengajukan permintaan dalam bahasa bisnis di My sessions serta menjawab pertanyaan, mengambil keputusan, dan menerima hasil di My issues tanpa perlu memasang agen."
+deprecated: true
 ---
 
 Permintaan opname perangkat datang dari manajer aset, tetapi Anda yang meneruskannya, menjawab pertanyaannya, dan menerima hasilnya. Halaman ini mengundang Xu Ning, sang manajer aset (rekan bisnis), untuk bergabung langsung ke proyek itam-lite: mengajukan permintaan melalui antarmuka web Studio, menjawab pertanyaan bisnis dari para agen, dan menerima hasilnya secara langsung, tanpa menulis kode maupun memasang agen.

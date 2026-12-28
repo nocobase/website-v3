@@ -1,6 +1,7 @@
 ---
 title: "Agents"
 description: "Add AI chat, business Skills and coding agents on machines to your app, with setup steps, key code and verification guidance."
+deprecated: true
 ---
 
 `@nocobase/app-plugin-agents` provides AI chat, model configuration, business Skills and machine Agents. Add chat beside a business page, have an Agent follow your team's writing rules, or connect a coding assistant on a machine to execute tasks.

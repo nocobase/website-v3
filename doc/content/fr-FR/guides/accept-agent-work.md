@@ -1,6 +1,7 @@
 ---
 title: Valider le travail de l'agent
 metaDescription: "En prenant comme exemple l'ajout d'une date souhaitée sur les demandes d'équipement, testez vous-même le résultat avec des données existantes et renvoyez-le à l'agent avec les étapes de reproduction et le résultat attendu en cas d'anomalie."
+deprecated: true
 ---
 
 Ce chapitre ajoute une date souhaitée aux demandes d'équipement et illustre la validation du travail livré ainsi que le renvoi pour correction.

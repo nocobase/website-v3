@@ -1,6 +1,7 @@
 ---
 title: Database resources and migrations
 description: Declare plugin migration and Seed directories, integrate with the application default connection, and verify builds, installation and upgrades.
+deprecated: true
 ---
 
 A plugin contributes migrations and Seeds through its Server declaration; the installing application executes them. This example adds an announcement category dictionary to `notice-data`. Modeling, Context and execution rules are shared with applications; see [Tables and fields](../framework/database/schema.md), [Migrations](../framework/database/migrations.md) and [Seed data](../framework/database/seeds.md).

@@ -1,6 +1,7 @@
 ---
 title: NocoBase Core
 description: NocoBase Core 是面向 AI 开发的开源应用底座。初始化即具备 30 多项基础能力、统一规范和 AI 接入，Agent 专注写业务，系统可独立起步、独立运行。
+deprecated: true
 ---
 
 ## 概览

@@ -1,5 +1,6 @@
 ---
 title: "ファイルを Alibaba Cloud OSS などのオブジェクトストレージに保存できますか？"
+deprecated: true
 ---
 
 はい。Core のストレージライブラリはネイティブの `oss` ドライバーと、S3 互換サービス向けの `s3` ドライバーを提供します。ファイルプラグインはその上でファイルレコード、アップロード、ダウンロード、アクセス制御を提供します。[ファイルストレージとドライバー](../../core/framework/file-storage.md)、[ファイル管理](../../core/using-plugins/data-and-files/file-management.md)を参照してください。

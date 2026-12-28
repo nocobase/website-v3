@@ -1,6 +1,7 @@
 ---
 title: Giao một yêu cầu cho đội agent
 metaDescription: "Lấy yêu cầu kiểm kê thiết bị làm ví dụ để đi trọn quy trình xử lý một issue trong Studio, từ nêu yêu cầu, khởi chạy, phân công và trả lời câu hỏi cho đến kiểm tra, review, nghiệm thu và merge."
+deprecated: true
 ---
 
 Quản lý tài sản có một yêu cầu mới: mỗi quý công ty đều phải kiểm kê thiết bị một lần, nhưng hiện tại vẫn phải xuất bảng tính rồi đánh dấu thủ công từng món nên rất dễ bỏ sót. Trang này giao yêu cầu đó cho đội agent và theo dõi xuyên suốt từ lúc đề xuất đến khi merge.

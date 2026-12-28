@@ -1,6 +1,7 @@
 ---
 title: "Apa perbedaan NocoBase dengan vibe coding?"
 metaDescription: "Bandingkan vibe coding langsung dengan membangun sistem bisnis di NocoBase Core dan Studio dari sisi blok penyusun, standar arsitektur, alur kerja pengembangan, pengujian kualitas, dan kolaborasi tim."
+deprecated: true
 ---
 
 Vibe coding membuat pembangunan perangkat lunak jauh lebih cepat. Namun begitu sebuah proyek melibatkan logika bisnis yang kompleks, banyak orang, dan iterasi bertahun-tahun, kode hasil AI saja tidak cukup. Anda juga memerlukan fondasi aplikasi yang andal, alur kerja yang terstruktur, dan pengujian kualitas otomatis.

@@ -1,6 +1,7 @@
 ---
 title: "Tính năng đầu tiên: danh mục thiết bị"
 metaDescription: "Yêu cầu agent xây dựng danh mục thiết bị từ tài liệu thiết kế, dùng thử trực tiếp trên ứng dụng đang chạy và gửi yêu cầu điều chỉnh."
+deprecated: true
 ---
 
 Bước đầu tiên trong tài liệu thiết kế là danh mục thiết bị. Các yêu cầu đã được ghi rõ trong [tài liệu thiết kế](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md), nên prompt chỉ cần trỏ thẳng vào đó.

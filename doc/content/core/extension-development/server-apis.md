@@ -1,6 +1,7 @@
 ---
 title: Routes and HTTP APIs
 description: Add plugin endpoints with validation, response contracts, access control and tests.
+deprecated: true
 ---
 
 A plugin API receives requests, validates input and access, then calls business logic. This example previews notice text: it trims surrounding whitespace and returns the text and its character count without saving anything.

@@ -1,6 +1,7 @@
 ---
 title: NocoBase 3 で信頼できるエンタープライズアプリを構築する
 metaDescription: NocoBase Core は AI で業務システムを開発・運用するためのオープンソースの基盤で、NocoBase Studio は人とエージェントが協働開発するためのガバナンスプラットフォームです。
+deprecated: true
 ---
 
 ## はじめに

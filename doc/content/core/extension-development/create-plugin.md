@@ -1,6 +1,7 @@
 ---
 title: Create a plugin
 description: Use @nocobase/create-plugin inside an existing App to generate a local plugin scaffold, select capabilities and connect the workspace, with or without an agent.
+deprecated: true
 ---
 
 First [create an application](../../getting-started/develop-your-first-app.md#create-and-start-the-application) and install its dependencies. Plugins are generated under this App's `packages/` directory and developed and built with the application.

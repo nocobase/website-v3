@@ -2,6 +2,7 @@
 title: 审计日志
 description: 配置业务操作的审计记录，在系统设置中查看、筛选和导出日志。
 minimumEdition: enterprise
+deprecated: true
 ---
 
 ## 提供的能力

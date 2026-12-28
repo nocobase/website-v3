@@ -1,6 +1,7 @@
 ---
 title: "Knowledge base"
 description: "Integrate spaces, document versions, search, permissions and change review."
+deprecated: true
 ---
 
 ## Capabilities

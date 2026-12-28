@@ -1,5 +1,6 @@
 ---
 title: Main と実行ノードの設定
+deprecated: true
 ---
 
 ## Main のアクセス URL を設定する

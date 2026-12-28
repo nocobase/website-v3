@@ -1,5 +1,6 @@
 ---
 title: "Bisakah file disimpan di Alibaba Cloud OSS atau penyimpanan objek lainnya?"
+deprecated: true
 ---
 
 Ya. Pustaka penyimpanan Core menyediakan driver native `oss` dan driver `s3` untuk layanan yang kompatibel dengan S3. Plugin file menambahkan pencatatan file, unggahan, unduhan, dan kontrol akses di atas driver penyimpanan. Lihat [Penyimpanan file dan driver](../../core/framework/file-storage.md) dan [Manajemen file](../../core/using-plugins/data-and-files/file-management.md).

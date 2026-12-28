@@ -1,5 +1,6 @@
 ---
 title: 既存アプリの接続
+deprecated: true
 ---
 
 ## リンクと SSO を選ぶ

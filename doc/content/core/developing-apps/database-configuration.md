@@ -1,6 +1,7 @@
 ---
 title: Create an app with a different database
 metaDescription: Create a NocoBase application using existing database connection details, with configuration examples for SQLite, PostgreSQL, MySQL, SQL Server, Oracle and commercial drivers.
+deprecated: true
 ---
 
 ## Prepare database connection details

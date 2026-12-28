@@ -1,5 +1,6 @@
 ---
 title: "Do I need to select a Skill for each task? What if my own Skills conflict?"
+deprecated: true
 ---
 
 Usually you can describe the business requirement without selecting a Skill manually each time. Your Coding Agent must support skill discovery and be able to read the project's skills. Automatic selection is not guaranteed. If the agent misses project conventions, explicitly ask it to read the project’s `AGENTS.md` and the relevant Skill, and check its execution record.

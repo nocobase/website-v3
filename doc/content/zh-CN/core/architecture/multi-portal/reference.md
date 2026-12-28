@@ -1,6 +1,7 @@
 ---
 title: 门户开发参考
 metaDescription: 门户清单与生成命令参数，多门户插件各导入入口的 API，HTTP 接口和错误码。
+deprecated: true
 ---
 
 ## 门户清单

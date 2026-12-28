@@ -1,5 +1,6 @@
 ---
 title: "使い慣れた Coding Agent やモデルを引き続き使えますか？"
+deprecated: true
 ---
 
 はい。NocoBase は特定のモデル提供元に限定されません。Core では、アプリのディレクトリで Claude Code や Codex などのコーディングツールを使い、プロジェクトの開発指針と Skills に従って作業を進められます。[最初のアプリを開発する](../../getting-started/develop-your-first-app.md)をご覧ください。

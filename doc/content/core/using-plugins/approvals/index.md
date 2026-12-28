@@ -1,6 +1,7 @@
 ---
 title: Approvals developer reference
 description: "An approvals reference for application developers: plugin packages and registration, approval center entry points, public extension APIs, and where to find approval directory files, hooks, custom actions, custom form pages and the command line."
+deprecated: true
 ---
 
 For using and managing approvals, see [Approvals](../../../manual/foundation/approvals/overview.md) in the user guide. This section is for developers who write approvals in the application repository or extend approvals with plugin code.

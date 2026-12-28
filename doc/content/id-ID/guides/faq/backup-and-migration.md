@@ -1,5 +1,6 @@
 ---
 title: "Bagaimana cara mencadangkan, memulihkan, dan memigrasikan data aplikasi?"
+deprecated: true
 ---
 
 Rencanakan ketiganya sebagai tugas terpisah. Kode sumber atau arsip build saja bukanlah cadangan data:

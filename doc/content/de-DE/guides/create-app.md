@@ -1,6 +1,7 @@
 ---
 title: Anwendung erstellen
 metaDescription: Lassen Sie den Agenten in einem leeren Verzeichnis eine NocoBase-Anwendung mit SQLite erstellen, melden Sie sich an, lernen Sie AGENTS.md, Regeln, Skills und App foundation kennen und erstellen Sie den ersten Git-Commit.
+deprecated: true
 ---
 
 Auf dieser Seite erstellen Sie die ITAM-Anwendung `itam-lite`. Alle folgenden Seiten entwickeln direkt darauf weiter.

@@ -1,5 +1,6 @@
 ---
 title: Overview
+deprecated: true
 ---
 
 ## When to use multiple applications

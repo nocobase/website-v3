@@ -1,6 +1,7 @@
 ---
 title: リバースプロキシを設定する
 description: NocoBase の公開 URL と Nginx の HTTPS 設定、ログインやパス転送、WebSocket 接続の確認方法を説明します。
+deprecated: true
 ---
 
 ## アプリの公開 URL

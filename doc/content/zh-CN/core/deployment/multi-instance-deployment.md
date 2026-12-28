@@ -2,6 +2,7 @@
 title: 多实例部署
 description: 检查应用的共享状态与后台任务，按需接入分布式插件，并使用 PM2 或 Docker Compose 运行多个实例。
 minimumEdition: enterprise
+deprecated: true
 ---
 
 当一个应用需要利用更多 CPU 核心、分担请求，或在停止一个实例时继续提供服务，可以让同一份应用运行多个实例，由反向代理把请求分配给它们。这些实例使用同一个业务数据库和访问地址，不是几套互不相关的应用。

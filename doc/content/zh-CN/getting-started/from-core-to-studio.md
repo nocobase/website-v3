@@ -1,6 +1,7 @@
 ---
 title: 最佳上手路径
 metaDescription: "从一个真实项目看 NocoBase 3 的最佳上手路径：探索期用本地 Coding Agent 和 Core 快速做出 MVP，交付试用、反馈涌来后直接把仓库接入 Studio 并行打磨并投产。"
+deprecated: true
 ---
 
 用 NocoBase 3 开发一个真实业务系统，不必一上来就搭建完整的团队流程，也不用担心后期切入 Studio 需要重写或改造。推荐采用**两阶段接力**的上手路径：**先在本地用 Coding Agent 和 Core 快速出 MVP，交付一线试用、反馈成批涌来后，再直接将代码仓库接入 Studio 并行打磨并投产。**

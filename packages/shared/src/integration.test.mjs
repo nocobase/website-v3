@@ -72,13 +72,32 @@ test('Analytics.astro inline script parses cleanly and sends GA4 page_view and c
   new vm.Script(rendered);
   const appended = [];
   const listeners = {};
+  const timers = [];
+  const winListeners = {};
+  let cookieJar = '_ga=GA1.2.123456789.987654321';
   const win = {
-    location: { hostname: 'www.nocobase.com', pathname: '/en/pricing', search: '', href: 'https://www.nocobase.com/en/pricing' },
+    location: { hostname: 'www.nocobase.com', pathname: '/en/pricing', search: '?utm_source=chatgpt&utm_medium=referral', href: 'https://www.nocobase.com/en/pricing?utm_source=chatgpt&utm_medium=referral', protocol: 'https:' },
     navigator: { userAgent: 'Mozilla/5.0', languages: ['en-US'] },
     screen: { width: 1920, height: 1080 },
+    innerHeight: 900,
+    scrollY: 1200,
+    addEventListener: (ev, fn) => { winListeners[ev] = fn; },
   };
   const doc = {
-    documentElement: { lang: 'en' },
+    get cookie() { return cookieJar; },
+    set cookie(v) {
+      const pair = String(v).split(';')[0];
+      const eq = pair.indexOf('=');
+      if (eq < 0) return;
+      const name = pair.slice(0, eq).trim();
+      const parts = cookieJar.split(';').map((x) => x.trim()).filter(Boolean).filter((x) => !x.startsWith(name + '='));
+      parts.push(pair.trim());
+      cookieJar = parts.join('; ');
+    },
+    referrer: '',
+    documentElement: { lang: 'en', scrollHeight: 2000, clientHeight: 900, scrollTop: 1200 },
+    body: { scrollHeight: 2000 },
+    visibilityState: 'visible',
     title: 'Pricing',
     head: { appendChild: (el) => appended.push(el) },
     createElement: (tag) => ({ tag }),
@@ -86,14 +105,47 @@ test('Analytics.astro inline script parses cleanly and sends GA4 page_view and c
   };
   vm.runInContext(
     rendered,
-    vm.createContext({ window: win, document: doc, location: win.location, navigator: win.navigator, screen: win.screen, Date, Object, String, encodeURIComponent }),
+    vm.createContext({
+      window: win,
+      document: doc,
+      location: win.location,
+      navigator: win.navigator,
+      screen: win.screen,
+      setInterval: (fn) => { timers.push(fn); return 1; },
+      URL,
+      URLSearchParams,
+      Math,
+      Date,
+      Object,
+      Array,
+      String,
+      JSON,
+      encodeURIComponent,
+      decodeURIComponent,
+    }),
   );
   assert.equal(typeof win.nbTrack, 'function');
+  assert.equal(typeof win.nbAttr, 'function');
+  assert.equal(typeof win.nbConsultCode, 'function');
+  const code = win.nbConsultCode();
+  assert.match(code, /^NB-\d{4}$/);
+  assert.equal(win.nbConsultCode(), code);
+  const attr = win.nbAttr();
+  assert.equal(attr.first_source, 'chatgpt');
+  assert.equal(attr.first_medium, 'referral');
+  assert.equal(attr.first_version, 'v3');
+  assert.equal(attr.ga_client_id, '123456789.987654321');
   assert.equal(appended.length, 1);
   assert.match(appended[0].src, /gtag\/js\?id=G-TEST123$/);
   const events = win.dataLayer.map((e) => Array.from(e));
-  assert.ok(events.some((e) => e[0] === 'event' && e[1] === 'page_view' && e[2].site_version === 'v3'));
+  assert.ok(events.some((e) => e[0] === 'event' && e[1] === 'page_view' && e[2].site_version === 'v3' && e[2].first_source === 'chatgpt'));
   listeners.click({ target: { closest: () => ({ getAttribute: (k) => (k === 'href' ? 'https://github.com/nocobase/nocobase' : null), textContent: 'GitHub' }) } });
+  listeners.click({ target: { closest: () => ({ getAttribute: (k) => (k === 'href' ? 'https://demo.nocobase.com/new' : null), textContent: 'Live Demo' }) } });
+  for (let i = 0; i < 6; i++) timers[0]();
   const after = win.dataLayer.map((e) => Array.from(e));
   assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'cta_click' && e[2].cta_id === 'github'));
+  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'demo_launch' && e[2].demo_url === 'https://demo.nocobase.com/new'));
+  assert.ok(after.some((e) => e[0] === 'event' && e[1] === 'engaged_read' && e[2].read_sec === 30 && e[2].max_scroll >= 50));
+  assert.ok(win.nbAttr().milestones.includes('er'));
+  assert.ok(win.nbAttr().milestones.includes('dm'));
 });

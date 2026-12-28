@@ -41,10 +41,16 @@ export class Page {
     return '/' + (d ? d + '/' : '') + (this.id ? this.id + '/' : '');
   }
 
-  // 没有这种语言的页面：繁体中文先退到简体中文，其余退到英文
+  // 没有这种语言的页面：繁体中文先退到简体中文，其余退到英文（单语种页退到它自身仅有的语言）
   url(lang) {
     if (this.langs.includes(lang)) return this.path(lang);
-    return this.path(lang === 'zh-TW' && this.langs.includes('zh') ? 'zh' : 'en');
+    return this.path(
+      lang === 'zh-TW' && this.langs.includes('zh')
+        ? 'zh'
+        : this.langs.includes('en')
+          ? 'en'
+          : this.langs[0],
+    );
   }
 }
 

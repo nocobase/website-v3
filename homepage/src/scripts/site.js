@@ -22,6 +22,7 @@ for (const previews of document.querySelectorAll('.studio-story .ss-previews, .p
 if (document.querySelector('form[data-public-form-zh][data-public-form-en]')) import('./public-form.js');
 if (document.querySelector('form[data-lead-form]')) import('./lead-form.js');
 if (document.querySelector('form[data-partner-form]')) import('./partner-forms.js');
+if (document.querySelector('[data-wechat-qr]')) import('./wechat-qr.js');
 
 (function () {
   var $ = function (id) { return document.getElementById(id); };

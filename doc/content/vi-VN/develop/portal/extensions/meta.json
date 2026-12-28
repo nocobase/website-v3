@@ -1,5 +1,5 @@
 {
-  "title": "Extension capabilities",
+  "title": "Năng lực mở rộng",
   "pages": [
     {
       "type": "page",
@@ -19,17 +19,17 @@
     {
       "type": "page",
       "path": "database",
-      "title": "Database"
+      "title": "Cơ sở dữ liệu"
     },
     {
       "type": "page",
       "path": "configuration",
-      "title": "Configuration"
+      "title": "Cấu hình"
     },
     {
       "type": "page",
       "path": "i18n",
-      "title": "Internationalization"
+      "title": "Đa ngôn ngữ"
     }
   ]
 }

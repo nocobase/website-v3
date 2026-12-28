@@ -1,5 +1,5 @@
 {
-  "title": "FAQ",
+  "title": "Câu hỏi thường gặp",
   "pages": [
     {
       "type": "page",
@@ -7,7 +7,7 @@
     },
     {
       "type": "group",
-      "title": "Product and selection",
+      "title": "Sản phẩm và lựa chọn",
       "pages": [
         {
           "type": "page",
@@ -17,89 +17,89 @@
         {
           "type": "page",
           "path": "low-code",
-          "title": "Low-code platforms"
+          "title": "Nền tảng low-code"
         },
         {
           "type": "page",
           "path": "from-v2",
-          "title": "V2 and V3"
+          "title": "V2 và V3"
         },
         {
           "type": "page",
           "path": "core-capabilities",
-          "title": "Core capabilities"
+          "title": "Năng lực của Core"
         },
         {
           "type": "page",
           "path": "technology-and-databases",
-          "title": "Stack and databases"
+          "title": "Công nghệ và cơ sở dữ liệu"
         },
         {
           "type": "page",
           "path": "core-and-studio",
-          "title": "Core and Studio"
+          "title": "Core và Studio"
         }
       ]
     },
     {
       "type": "group",
-      "title": "Development and integration",
+      "title": "Phát triển và tích hợp",
       "pages": [
         {
           "type": "page",
           "path": "coding-experience",
-          "title": "Coding experience"
+          "title": "Kinh nghiệm lập trình"
         },
         {
           "type": "page",
           "path": "human-maintenance",
-          "title": "Human maintenance"
+          "title": "Lập trình viên tiếp quản"
         },
         {
           "type": "page",
           "path": "coding-agents-and-models",
-          "title": "Agents and models"
+          "title": "Agent và model"
         },
         {
           "type": "page",
           "path": "development-skills",
-          "title": "Using Skills"
+          "title": "Sử dụng Skills"
         },
         {
           "type": "page",
           "path": "business-ai",
-          "title": "Business AI"
+          "title": "AI nghiệp vụ"
         },
         {
           "type": "page",
           "path": "existing-systems",
-          "title": "Existing systems"
+          "title": "Hệ thống hiện có"
         }
       ]
     },
     {
       "type": "group",
-      "title": "Deployment and maintenance",
+      "title": "Triển khai và bảo trì",
       "pages": [
         {
           "type": "page",
           "path": "independent-deployment",
-          "title": "Independent deployment"
+          "title": "Triển khai độc lập"
         },
         {
           "type": "page",
           "path": "object-storage",
-          "title": "Object storage"
+          "title": "Lưu trữ đối tượng"
         },
         {
           "type": "page",
           "path": "backup-and-migration",
-          "title": "Backup and migration"
+          "title": "Sao lưu và di chuyển"
         },
         {
           "type": "page",
           "path": "find-help",
-          "title": "Troubleshooting"
+          "title": "Khắc phục sự cố"
         }
       ]
     }

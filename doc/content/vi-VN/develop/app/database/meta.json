@@ -1,5 +1,5 @@
 {
-  "title": "Database",
+  "title": "Cơ sở dữ liệu",
   "pages": [
     {
       "type": "page",
@@ -8,7 +8,7 @@
     {
       "type": "page",
       "path": "migrations",
-      "title": "Migrations"
+      "title": "Migration"
     },
     {
       "type": "page",

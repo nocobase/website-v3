@@ -1,0 +1,161 @@
+<svg class="plugin-assembly" viewBox="0 0 1000 596" width="100%" role="img" aria-label="Lắp ráp tĩnh tường minh ba runtime và chuỗi công cụ CLI trong NocoBase 3: phần trên thể hiện các phần xuất client, server, cli và skills của gói plugin đi qua các điểm gốc lắp ráp ES tĩnh vào ba runtime cô lập; phần dưới thể hiện các công cụ điều phối mã nguồn CLI gồm plugin register, plugin eject và skills sync." xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" style="display:block;max-width:1000px;margin:0 auto;letter-spacing:0">
+<defs>
+  <filter id="pao-shadow-vi" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".06"/>
+  </filter>
+  <marker id="pao-arrow-vi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+    <path d="M2 1.5L8 5L2 8.5" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1000" height="596" rx="14" fill="#f8fafc"/>
+
+<!-- Title -->
+<text x="500" y="38" text-anchor="middle" font-size="19.5" font-weight="700" fill="#0f172a">Lắp ráp tĩnh tường minh ba runtime và công cụ CLI trong NocoBase 3</text>
+<text x="500" y="60" text-anchor="middle" font-size="11.8" fill="#64748b">Không quét ngầm node_modules; các điểm gốc lắp ráp ES tĩnh cấp dữ liệu tất định cho ba runtime cô lập</text>
+
+<!-- Col 1: Plugin Package Exports (x=28..292, w=264) -->
+<g filter="url(#pao-shadow-vi)">
+  <rect x="28" y="80" width="264" height="264" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+</g>
+<circle cx="50" cy="106" r="10.5" fill="none" stroke="#334155" stroke-width="1.5"/>
+<text x="50" y="110.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">1</text>
+<text x="68" y="111" font-size="14" font-weight="700" fill="#0f172a">Phần xuất gói plugin</text>
+<text x="42" y="131" font-size="10.2" fill="#64748b">@scope/app-plugin-* &amp; app-portal-*</text>
+
+<rect x="42" y="142" width="236" height="38" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+<text x="52" y="159" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700" fill="#065f46">./client</text>
+<text x="114" y="159" font-size="10.2" font-weight="600" fill="#047857">defineClientPlugin()</text>
+<text x="52" y="173.5" font-size="9.1" fill="#059669">Cấu hình, service, React Provider, ghi đè</text>
+
+<rect x="42" y="187" width="236" height="38" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="52" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700" fill="#1e3a8a">./server</text>
+<text x="114" y="204" font-size="10.2" font-weight="600" fill="#1d4ed8">defineServerPlugin()</text>
+<text x="52" y="218.5" font-size="9" fill="#2563eb">Cấu hình, biến thể, service, API, migration</text>
+
+<rect x="42" y="232" width="236" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="52" y="249" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700" fill="#1e293b">./cli</text>
+<text x="114" y="249" font-size="10.2" font-weight="600" fill="#334155">defineCliPlugin()</text>
+<text x="52" y="263.5" font-size="9.1" fill="#475569">Lệnh runtime/dev, topic &amp; build hook</text>
+
+<rect x="42" y="277" width="236" height="38" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="52" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="700" fill="#92400e">skills/</text>
+<text x="114" y="294" font-size="10.2" font-weight="600" fill="#b45309">nocobase-* skills</text>
+<text x="52" y="308.5" font-size="9" fill="#a16207">Skills AI dạng tài liệu; không cần entry runtime</text>
+
+<text x="160" y="334" text-anchor="middle" font-size="8.9" fill="#64748b">Xuất theo nhu cầu; đánh dấu bản cũ ở deprecatedEntries</text>
+
+<!-- Arrow 1 -> 2 (gap 292..340 = 48px, center 316) -->
+<text x="316" y="191" text-anchor="middle" font-size="9.4" font-weight="600" fill="#475569">Import</text>
+<text x="316" y="202" text-anchor="middle" font-size="9.4" font-weight="600" fill="#475569">tĩnh</text>
+<line x1="297" y1="210" x2="335" y2="210" stroke="#475569" stroke-width="1.6" marker-end="url(#pao-arrow-vi)"/>
+
+<!-- Col 2: Application Composition Roots (x=340..660, w=320) -->
+<g filter="url(#pao-shadow-vi)">
+  <rect x="340" y="80" width="320" height="264" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+</g>
+<circle cx="364" cy="106" r="10.5" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="364" y="110.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">2</text>
+<text x="382" y="111" font-size="14" font-weight="700" fill="#1e3a8a">Điểm gốc lắp ráp ứng dụng</text>
+<text x="356" y="131" font-size="10.2" fill="#2563eb">Chỉ tải plugin có mặt; mảng quyết định thứ tự</text>
+
+<rect x="356" y="144" width="288" height="50" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+<text x="368" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#065f46">client/plugins.ts</text>
+<rect x="552" y="151" width="82" height="18" rx="9" fill="#dcfce7"/>
+<text x="593" y="163.5" text-anchor="middle" font-size="9.3" font-weight="600" fill="#166534">Dạng gọi hàm</text>
+<text x="368" y="183" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#047857">defineClientPlugins([ users(), ... ])</text>
+
+<rect x="356" y="203" width="288" height="50" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+<text x="368" y="223" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#1e3a8a">server/plugins.ts</text>
+<rect x="552" y="210" width="82" height="18" rx="9" fill="#dbeafe"/>
+<text x="593" y="222.5" text-anchor="middle" font-size="9.3" font-weight="600" fill="#1d4ed8">Dạng giá trị</text>
+<text x="368" y="242" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#2563eb">defineServerPlugins([ users, ... ])</text>
+
+<rect x="356" y="262" width="288" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="368" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.2" font-weight="700" fill="#0f172a">cli/plugins.ts</text>
+<rect x="552" y="269" width="82" height="18" rx="9" fill="#f1f5f9"/>
+<text x="593" y="281.5" text-anchor="middle" font-size="9.3" font-weight="600" fill="#334155">Dạng giá trị</text>
+<text x="368" y="301" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#475569">defineCliPlugins([ agents, ... ])</text>
+
+<text x="500" y="334" text-anchor="middle" font-size="9.2" font-weight="600" fill="#1e40af">Phân tích lúc build, tất định, không tác dụng phụ khi import</text>
+
+<!-- Arrow 2 -> 3 (gap 660..708 = 48px, center 684) -->
+<text x="684" y="191" text-anchor="middle" font-size="9.4" font-weight="600" fill="#475569">Hợp</text>
+<text x="684" y="202" text-anchor="middle" font-size="9.4" font-weight="600" fill="#475569">nhất</text>
+<line x1="665" y1="210" x2="703" y2="210" stroke="#475569" stroke-width="1.6" marker-end="url(#pao-arrow-vi)"/>
+
+<!-- Col 3: Isolated Runtimes (x=708..972, w=264) -->
+<g filter="url(#pao-shadow-vi)">
+  <rect x="708" y="80" width="264" height="264" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+</g>
+<circle cx="730" cy="106" r="10.5" fill="none" stroke="#047857" stroke-width="1.5"/>
+<text x="730" y="110.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#047857">3</text>
+<text x="748" y="111" font-size="14" font-weight="700" fill="#065f46">Ba runtime cô lập</text>
+<text x="722" y="131" font-size="10" fill="#059669">Hợp nhất với host thành ngữ cảnh chỉ đọc</text>
+
+<rect x="722" y="144" width="236" height="50" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+<text x="733" y="164" font-size="11" font-weight="700" fill="#065f46">ClientApplication trình duyệt</text>
+<text x="733" y="182" font-size="9.4" fill="#047857">Provider 3 tầng, route &amp; ghi đè trang</text>
+
+<rect x="722" y="203" width="236" height="50" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+<text x="733" y="223" font-size="11" font-weight="700" fill="#1e3a8a">Server Application</text>
+<text x="733" y="241" font-size="9.3" fill="#2563eb">Cấu hình, biến thể, service, /api &amp; tác vụ DB</text>
+
+<rect x="722" y="262" width="236" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="733" y="282" font-size="11" font-weight="700" fill="#0f172a">AppCommand trên terminal</text>
+<text x="733" y="300" font-size="9.2" fill="#475569">Dẫn xuất topic, cắt devCommands &amp; hook</text>
+
+<text x="840" y="334" text-anchor="middle" font-size="9.1" font-weight="600" fill="#065f46">Xóa import &amp; phần tử để tắt trên runtime đó</text>
+
+<!-- Divider -->
+<line x1="28" y1="362" x2="972" y2="362" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- Lower Section -->
+<text x="28" y="387" font-size="12.2" font-weight="700" fill="#1e293b">Chuỗi công cụ điều phối mã nguồn CLI (duy trì điểm gốc lắp ráp, ghi đè eject &amp; Skills AI mà không phá mã tay)</text>
+
+<g filter="url(#pao-shadow-vi)">
+  <rect x="28" y="400" width="304" height="130" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+</g>
+<text x="44" y="425" font-size="12" font-weight="700" fill="#1e3a8a">plugin register / unregister</text>
+<rect x="242" y="410" width="76" height="20" rx="10" fill="#dbeafe"/>
+<text x="280" y="424" text-anchor="middle" font-size="9.6" font-weight="600" fill="#1d4ed8">Ghép AST</text>
+
+<circle cx="50" cy="451" r="2.6" fill="#2563eb"/>
+<text x="60" y="455" font-size="9.9" fill="#334155">Hai pha plan/apply: --dry-run &amp; hoàn tác</text>
+<circle cx="50" cy="476" r="2.6" fill="#2563eb"/>
+<text x="60" y="480" font-size="9.9" fill="#334155">Ghép AST hẹp giữ bình luận &amp; thứ tự</text>
+<circle cx="50" cy="501" r="2.6" fill="#2563eb"/>
+<text x="60" y="505" font-size="9.9" fill="#334155">Kiểm tra exports &amp; deprecated; gỡ an toàn</text>
+
+<g filter="url(#pao-shadow-vi)">
+  <rect x="348" y="400" width="304" height="130" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3"/>
+</g>
+<text x="364" y="425" font-size="13" font-weight="700" fill="#4c1d95">plugin eject</text>
+<rect x="548" y="410" width="90" height="20" rx="10" fill="#ede9fe"/>
+<text x="593" y="424" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6d28d9">Tách mã nguồn</text>
+
+<circle cx="370" cy="451" r="2.6" fill="#7c3aed"/>
+<text x="380" y="455" font-size="9.7" fill="#334155">Sao chép đơn vị vào client/ hay server/overrides/</text>
+<circle cx="370" cy="476" r="2.6" fill="#7c3aed"/>
+<text x="380" y="480" font-size="9.7" fill="#334155">Ghi header phiên bản + SHA-256; --status so lệch</text>
+<circle cx="370" cy="501" r="2.6" fill="#7c3aed"/>
+<text x="380" y="505" font-size="9.7" fill="#334155">Tái tạo toàn phần overrides/index.ts từ đĩa</text>
+
+<g filter="url(#pao-shadow-vi)">
+  <rect x="668" y="400" width="304" height="130" rx="12" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3"/>
+</g>
+<text x="684" y="425" font-size="13" font-weight="700" fill="#92400e">skills sync</text>
+<rect x="866" y="410" width="92" height="20" rx="10" fill="#fef3c7"/>
+<text x="912" y="424" text-anchor="middle" font-size="9.3" font-weight="600" fill="#b45309">Phản chiếu Skills</text>
+
+<circle cx="690" cy="451" r="2.6" fill="#d97706"/>
+<text x="700" y="455" font-size="9.6" fill="#334155">Đọc skills/nocobase-* từ gói trực tiếp &amp; đã bật</text>
+<circle cx="690" cy="476" r="2.6" fill="#d97706"/>
+<text x="700" y="480" font-size="9.6" fill="#334155">Đồng bộ vào .agents/skills/ kèm bảng sở hữu</text>
+<circle cx="690" cy="501" r="2.6" fill="#d97706"/>
+<text x="700" y="505" font-size="9.6" fill="#334155">Tạo symlink .claude/skills/ chia sẻ cho các AI</text>
+
+<!-- Bottom Guard Banner -->
+<rect x="28" y="544" width="944" height="36" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="500" y="566.5" text-anchor="middle" font-size="10.2" font-weight="600" fill="#92400e">Khuyến nghị nối cấu hình: ưu tiên defineServerPlugin({ config }) / defineClientPlugin({ config }) không cần mẫu; đánh dấu ghi đè giữa plugin bằng replaces</text>
+</svg>

@@ -43,4 +43,4 @@ Ajoute un préréglage de thème personnalisé nommé « Warm Slate » avec des 
 - Organiser les menus et personnaliser la mise en page : [Pages et menus](pages-and-menus.md)
 - Disque par défaut pour les fichiers de marque téléversés : [Stockage de fichiers](file-storage.md)
 - Ordre de priorité et verrouillage de configuration : [Configuration](../operations/configuration.md)
-- Référence développeur : [Développer › Thèmes et styles](../../core/developing-apps/themes-and-styles.md)
+- Référence développeur : [Développer › Thèmes et styles](../../develop/app/client/themes-and-styles.md)

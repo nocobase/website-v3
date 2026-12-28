@@ -1,37 +1,41 @@
 ---
 title: Dịch vụ và container
-metaDescription: "Đăng ký và phân giải service token phía client trong NocoBase 3, triển khai lớp ServiceProvider, đăng ký theo dõi trạng thái dùng chung, phân biệt app.config.get với app.config.public.get, đồng thời nắm vững vòng đời khởi động năm giai đoạn và ba lớp React Provider."
+metaDescription: "Nắm vững dịch vụ nghiệp vụ phía client và Dependency Injection trong NocoBase 3 từng bước: bốn khái niệm cốt lõi, tạo và đăng ký dịch vụ client đầu tiên trong bốn bước, các token và hook tích hợp phổ biến, thứ tự đăng ký và các lưu ý vòng đời, cùng kiểm thử component."
 ---
 
-Dịch vụ phía client chia sẻ các thao tác nghiệp vụ, trạng thái dùng chung giữa nhiều màn hình hoặc tài nguyên ở phạm vi toàn ứng dụng giữa các trang và component mà không gắn chặt chúng vào cây React. Các lớp `ServiceProvider` đăng ký dịch vụ vào container tiêm phụ thuộc `ClientApplication`, và các React component phân giải chúng thông qua hook.
+Đặt trạng thái dùng chung giữa nhiều trang, cơ chế polling hoặc đăng ký thời gian thực trực tiếp trong component React sẽ nhanh chóng gây khó đồng bộ giữa các màn hình. Gắn đối tượng vào biến toàn cục cấp module lại không thể truy cập `ApiClient`, cấu hình và dịch vụ plugin được lắp ráp ở thời điểm chạy, gây nhiễm chéo giữa các bài kiểm thử và không có cơ chế giải phóng tài nguyên theo thứ tự khi rollback lúc khởi động hoặc khi gỡ bỏ.
 
-Để tìm hiểu khái niệm container và vòng đời ở tầng framework, xem [Tiêm phụ thuộc và container dịch vụ](../../framework/dependency-injection.md) và [Khởi động và vòng đời](../../framework/startup-lifecycle.md).
+Không phải mọi logic giao diện đều nên đưa vào service container:
 
-## Khi nào nên dùng dịch vụ và các token tích hợp sẵn
+- **Hàm tiện ích thuần túy** (như định dạng hoặc kiểm tra không trạng thái) chỉ cần nhập trực tiếp bằng `export` TypeScript thông thường.
+- **Tải và lưu đệm dữ liệu từ máy chủ** nên ưu tiên dùng TanStack Query (xem [Yêu cầu API](api-requests.md)).
+- **React Context giao diện và các component bao bọc toàn cục** trong cây React (như chủ đề và vùng hiển thị toast) thuộc về `client/react-providers.ts` (xem [Component giao diện › React Provider toàn cục](components.md#react-provider-toàn-cục)).
 
-Hãy tách logic thành một dịch vụ phía client thay vì state cục bộ trong component hay React context tự phát khi:
+Khi một tính năng phụ thuộc vào `apiClientToken`, `realtimeClientToken` hoặc các dịch vụ plugin khác, chia sẻ trạng thái có thể thay đổi và thao tác trên nhiều trang, hoặc quản lý tài nguyên sống lâu dài theo vòng đời khởi động và tắt ứng dụng, hãy đóng gói thành dịch vụ client do `@nocobase/service-provider` quản lý. Mỗi `ClientApplication` duy trì một `ServiceContainer` singleton khởi tạo lười độc lập bên ngoài cây component React, và các component sẽ phân giải dịch vụ khi cần thông qua React Hooks.
 
-- Nhiều trang dùng chung trạng thái, bộ nhớ đệm hoặc kết nối theo dõi (ví dụ trạng thái kết nối thời gian thực, snapshot phân quyền hoặc bộ điều khiển toast toàn cục).
-- Logic cần đến `apiClientToken`, `realtimeClientToken` hay dịch vụ của plugin ngay khi khởi động và đòi hỏi dọn dẹp có thứ tự khi hoàn tác khởi động hoặc dọn dẹp sau kiểm thử.
-- Cả React component lẫn các hook `ServiceProvider` của plugin khác cùng cần sử dụng chung một module.
+> [!TIP]
+> Trang này tập trung vào thực hành phát triển ứng dụng phía client. Để tìm hiểu sâu về máy bốn trạng thái của container, sự tách danh tính token giữa các gói và thứ tự khởi động đầy đủ của ba runtime, xem [Container Dependency Injection](../../framework/dependency-injection.md) và [Vòng đời khởi động](../../framework/startup-lifecycle.md).
 
-Các client token lõi và của mẫu mặc định được tự động đăng ký khi khởi động:
+## Bốn khái niệm cốt lõi
 
-| Service token | Gói nguồn | Đăng ký bởi | Vai trò |
-| --- | --- | --- | --- |
-| `apiClientToken` | `@nocobase/app-client` | `CoreClientServiceProvider` | Singleton client cho HTTP và Repository; tự động đính kèm header `Accept-Language` |
-| `realtimeClientToken` | `@nocobase/app-client` | `CoreClientServiceProvider` | Singleton client thời gian thực WebSocket khởi tạo theo nhu cầu; tự đóng khi `shutdown()` |
-| `toasterToken` | `@nocobase/app-client` | `DefaultClientServiceProvider` của mẫu mặc định | Bộ điều khiển toast toàn cục (`show` / `close`) |
-| `authenticationClientToken` | `@nocobase/app-plugin-authentication/client` | Plugin xác thực phía client | Singleton trình duyệt cho Better Auth client |
-| `authorizationClientToken` | `@nocobase/app-plugin-authorization/client` | Plugin phân quyền phía client | Client quản lý snapshot quyền frontend và vô hiệu hóa theo thời gian thực |
+Trước khi viết mã, hãy phân rõ vai trò của bốn khái niệm ở phía client:
 
-## Viết và đăng ký dịch vụ phía client
+| Khái niệm | Vai trò | Cách viết phổ biến |
+| --- | --- | --- |
+| **Service (Dịch vụ client)** | Lớp TypeScript thông thường đóng gói thao tác liên màn hình, trạng thái bên ngoài hoặc tài nguyên sống lâu dài | `class OrderDraftService { ... }` |
+| **ServiceToken** | Khóa định kiểu chặt được đối chiếu theo tham chiếu đối tượng và bảo toàn đầy đủ kiểu dữ liệu | `createServiceToken<OrderDraftService>('app/order-draft-service')` |
+| **ServiceContainer** | Kho đăng ký singleton cấp ứng dụng quản lý thể hiện và phân giải phụ thuộc (giao diện chỉ đọc: `app.services`) | `container.singleton(...)` / `app.services.resolve(...)` |
+| **ServiceProvider** | Đăng ký dịch vụ vào container bên ngoài cây React và gắn vào vòng đời khởi động/tắt ứng dụng | `class OrdersClientProvider extends ServiceProvider<ClientApplication>` |
 
-### Định nghĩa token và triển khai ServiceProvider
+Toàn bộ luồng chỉ gồm bốn bước: **định nghĩa Service và Token -> đăng ký trong `register()` của Provider -> thêm Provider vào `client/service-provider.ts` -> phân giải và theo dõi trong component bằng `useService(token)`**.
 
-Tạo token định danh đối tượng bất biến bằng `createServiceToken<T>(name)` từ `@nocobase/service-provider` (gọi hai lần với cùng tên sẽ tạo ra hai token khác biệt, do đó luôn xuất và tái sử dụng đúng một token duy nhất).
+## Bắt đầu nhanh: tạo và gọi dịch vụ client đầu tiên
 
-Trong `ClientApplication`, hàm khởi tạo của provider còn nhận thêm tham số thứ hai tùy chọn `context` (`{ packageName, source, options }`) để đọc cấu hình truyền cho plugin:
+Ví dụ tối giản dưới đây dựng một dịch vụ client hoàn chỉnh để chia sẻ số lượng đơn hàng nháp giữa nhiều trang, tải dữ liệu khi mount và hủy yêu cầu đang chạy khi unmount.
+
+### Bước 1: Viết lớp dịch vụ và token
+
+Tạo `client/services/order-draft-service.ts`, nhận các phụ thuộc (như `ApiClient`) qua hàm khởi tạo và xuất `ServiceToken` tương ứng từ cùng một module:
 
 ```ts
 // client/services/order-draft-service.ts
@@ -47,32 +51,32 @@ export class OrderDraftService {
   private snapshot: OrderDraftSnapshot = { count: 0, syncing: false };
   private readonly listeners = new Set<() => void>();
 
-  public constructor(private readonly api: ApiClient) {}
+  constructor(private readonly api: ApiClient) {}
 
-  public getSnapshot = (): OrderDraftSnapshot => this.snapshot;
+  getSnapshot = (): OrderDraftSnapshot => this.snapshot;
 
-  public subscribe = (listener: () => void): (() => void) => {
+  subscribe = (listener: () => void): (() => void) => {
     this.listeners.add(listener);
     return () => {
       this.listeners.delete(listener);
     };
   };
 
-  public async refreshCount(signal?: AbortSignal): Promise<void> {
+  async refreshCount(signal?: AbortSignal): Promise<void> {
     this.update({ ...this.snapshot, syncing: true });
     try {
-      const count = await this.api.repository('orders').count({
-        filter: { status: 'draft' },
+      const response = await this.api.request<{ data: { count: number } }>({
+        path: '/orders/draft-summary',
         signal,
       });
-      this.update({ count, syncing: false });
+      this.update({ count: response.data.count, syncing: false });
     } catch (error) {
       this.update({ ...this.snapshot, syncing: false });
       throw error;
     }
   }
 
-  public dispose(): void {
+  dispose(): void {
     this.listeners.clear();
   }
 
@@ -86,67 +90,76 @@ export const orderDraftServiceToken =
   createServiceToken<OrderDraftService>('app/order-draft-service');
 ```
 
-Đăng ký dịch vụ trong `client/service-provider.ts` (hoặc đăng ký thêm provider trong `client/runtime.ts`):
+### Bước 2: Viết ServiceProvider để đăng ký vào container
+
+Tạo `client/providers/orders.ts`, đăng ký `OrderDraftService` dưới dạng singleton khởi tạo lười trong phương thức đồng bộ `register()` (tham số `resolver` của factory là giao diện chỉ đọc để phân giải các token tích hợp hoặc nghiệp vụ khác) và giải phóng tài nguyên tự tạo trong `shutdown()`:
 
 ```ts
-// client/service-provider.ts
+// client/providers/orders.ts
 import {
   apiClientToken,
   type ClientApplication,
 } from '@nocobase/app-client';
-import type { ClientServiceProviderContext } from '@nocobase/app-client/plugins';
 import { ServiceProvider } from '@nocobase/service-provider';
 import {
   OrderDraftService,
   orderDraftServiceToken,
-} from './services/order-draft-service.js';
+} from '../services/order-draft-service.js';
 
-export class OrdersClientServiceProvider extends ServiceProvider<ClientApplication> {
-  public readonly name = 'app/orders-client';
+export default class OrdersClientProvider extends ServiceProvider<ClientApplication> {
+  readonly name = 'app/orders-client';
 
-  public constructor(
-    app: ClientApplication,
-    private readonly context?: ClientServiceProviderContext,
-  ) {
-    super(app);
+  override register(): void {
+    this.app.container.singleton(
+      orderDraftServiceToken,
+      (resolver) => new OrderDraftService(resolver.resolve(apiClientToken)),
+    );
   }
 
-  public override register(): void {
-    this.app.container.singleton(orderDraftServiceToken, (resolver) => {
-      return new OrderDraftService(resolver.resolve(apiClientToken));
-    });
-  }
-
-  public override shutdown(): void {
-    // Luôn dùng resolveIfCreated để shutdown không vô tình khởi tạo một singleton chưa từng được dùng
+  override shutdown(): void {
+    // Luôn dùng resolveIfCreated để tránh vô tình khởi tạo singleton lười chưa từng dùng lúc tắt
     this.app.container.resolveIfCreated(orderDraftServiceToken)?.dispose();
   }
 }
 ```
 
-### singleton, instance và các ràng buộc của container
+Mỗi `name` của Provider phải là duy nhất trong toàn ứng dụng, nếu trùng sẽ báo lỗi ngay khi đăng ký. Khi các dịch vụ phụ thuộc lẫn nhau, chỉ cần gọi `resolver.resolve(otherToken)` trong factory. Khi viết Provider client bên trong plugin độc lập, bạn cũng có thể đọc tùy chọn plugin qua tham số thứ hai `context` của hàm khởi tạo (xem [Mở rộng Client](../../plugins/extensions/client.md)).
 
-Container phía client thực thi các bất biến nghiêm ngặt:
+### Bước 3: Thêm Provider vào danh sách của ứng dụng
 
-- **`singleton(token, factory)`**: khởi tạo theo yêu cầu trong lần gọi `resolve(token)` đầu tiên, lưu đệm cả thể hiện đã tạo lẫn lỗi khởi tạo (`state: 'failed'`) và tự phát hiện phụ thuộc vòng (`A -> B -> A`).
-- **`instance(token, value)`**: gắn trực tiếp một đối tượng đã khởi tạo sẵn (được mẫu mặc định dùng cho `toasterToken`).
-- **Không trùng token hoặc tên provider**: đăng ký cùng một `ServiceToken` hai lần hoặc đăng ký hai provider trùng `name` sẽ ném lỗi khi khởi động.
-- **`app.services` chỉ đọc**: ưu tiên truyền `ServiceResolver` (`has`, `resolve`, `resolveIfCreated`) khi phía tiêu thụ chỉ cần đọc dịch vụ.
+Thêm `OrdersClientProvider` vào mảng xuất mặc định trong `client/service-provider.ts` (`client/runtime.ts` tự động nhập xuất mặc định này nên không cần sửa `runtime.ts`):
 
-## Sử dụng dịch vụ trong component và kiểm thử
+```ts
+// client/service-provider.ts
+import { ClientApplication, toasterToken } from '@nocobase/app-client';
+import type { ClientServiceProviderConstructor } from '@nocobase/app-client/plugins';
+import { ServiceProvider } from '@nocobase/service-provider';
 
-### Sử dụng useService, useClientApplication và đăng ký theo dõi trạng thái
+import { createToaster } from './lib/toaster.js';
+import OrdersClientProvider from './providers/orders.js';
 
-`@nocobase/app-client` xuất bốn hook làm việc với container:
+export class DefaultClientServiceProvider extends ServiceProvider<ClientApplication> {
+  readonly name = '@nocobase/app-template-default/client';
+  // ... giữ nguyên phần cài đặt register / boot / shutdown mặc định của mẫu ứng dụng
+}
 
-- `useService(token)`: phân giải token từ `ClientApplication` đang hoạt động; ném lỗi nếu gọi ngoài `AppClientRoot` / `AppClientProviders`.
-- `useClientApplication()`: trả về `ClientApplication` hiện hành (`app.config`, `app.runtime`, `app.services`).
-- `useApiClient()`: hàm rút gọn phân giải `apiClientToken`.
-- `useToaster()`: phân giải `toasterToken`, tự rơi về bản ghi log ra console an toàn khi gọi ngoài ứng dụng hoặc trước khi đăng ký thay vì ném lỗi.
+const serviceProviders: readonly ClientServiceProviderConstructor[] = [
+  DefaultClientServiceProvider,
+  OrdersClientProvider,
+];
 
-Đăng ký component theo dõi trạng thái thay đổi của dịch vụ bằng `useSyncExternalStore` của React:
+export default serviceProviders;
+```
+
+> [!IMPORTANT]
+> Luôn giữ lại `DefaultClientServiceProvider` có sẵn của mẫu ứng dụng khi thêm Provider tùy chỉnh: lớp này đăng ký `toasterToken` (phục vụ `useToaster()` trên toàn ứng dụng) và đồng bộ `document.title` khi khởi động. Xóa nó sẽ làm mất toàn bộ thông báo toast toàn cục.
+
+### Bước 4: Phân giải và theo dõi trạng thái trong component
+
+Gọi `useService(orderDraftServiceToken)` trong trang hoặc component dùng chung để lấy singleton dịch vụ, rồi đăng ký nhận cập nhật bằng `useSyncExternalStore` của React:
 
 ```tsx
+// client/components/draft-orders-badge.tsx
 import { useEffect, useSyncExternalStore } from 'react';
 import { useService } from '@nocobase/app-client';
 import { orderDraftServiceToken } from '../services/order-draft-service.js';
@@ -165,54 +178,121 @@ export function DraftOrdersBadge() {
 }
 ```
 
-### Hủy yêu cầu và kiểm thử đơn vị với AppClientProviders
+`useService()` chỉ trả về tham chiếu dịch vụ từ container một cách đồng bộ; nó không theo dõi thuộc tính nội bộ và không tự kích hoạt kết xuất lại. Mọi trạng thái có thể thay đổi điều khiển giao diện phải được kết nối qua `useSyncExternalStore`.
 
-- **Hủy yêu cầu khi gỡ component**: nhận tham số tùy chọn `AbortSignal` trên các phương thức bất đồng bộ của dịch vụ và gọi `abort()` trong hàm dọn dẹp của component. Với các biểu mẫu ghi dữ liệu do người dùng gửi, kết hợp lời gọi dịch vụ với `useSubmission` trong [Yêu cầu API](api-requests.md) để bảo đảm khóa lũy đẳng và chống gửi trùng lặp.
-- **Gắn cây ứng dụng trong kiểm thử đơn vị**: điểm vào trên trình duyệt kết xuất `<AppClientRoot app={app} />` (sở hữu `<BrowserRouter basename>`). Trong kiểm thử Vitest / Testing Library, hãy tự bọc `<MemoryRouter>` quanh `<AppClientProviders app={app}>` và gọi `await app.shutdown()` trong `afterEach`.
+## Các service token tích hợp phổ biến và lưu ý vòng đời
 
-## Cấu hình phía client và cấu hình công khai do máy chủ phát hành
+### Token client tích hợp thường dùng và các hook truy cập
 
-Mã chạy trên trình duyệt truy cập hai không gian tên cấu hình tách biệt nghiêm ngặt qua `app.config`: `app.config.get(path)` đọc giá trị mặc định từ `client/config/index.ts` đã hợp nhất dưới lớp ghi đè `client.*` từ máy chủ, còn `app.config.public.get(path)` đọc các giá trị chỉ đọc được máy chủ công bố tường minh qua danh sách cho phép `public` (trộn lẫn hai kênh sẽ ném lỗi hoặc cảnh báo ở chế độ phát triển).
+Sử dụng các token tích hợp sau trong factory của `ServiceProvider` client, dịch vụ nghiệp vụ hoặc component (xem danh sách đầy đủ tại [Service tokens](../../reference/service-tokens.md)):
 
-Để xem cấu trúc thư mục `client/config/`, cách khai báo mục cấu hình client tùy chỉnh, cơ chế bảo vệ hai kênh và mở rộng kiểu `PublicAppConfig`, xem [Client > Cấu hình](configuration.md).
+| Token | Đường dẫn nhập | Công dụng và hook rút gọn |
+| --- | --- | --- |
+| `apiClientToken` | `@nocobase/app-client` | Client HTTP, streaming và Repository từ xa; tự động gửi `Accept-Language` (`useApiClient()` trong component) |
+| `realtimeClientToken` | `@nocobase/app-client` | Client WebSocket thời gian thực kết nối lười, tự đóng khi tắt (ưu tiên dùng hook trong [Đăng ký thời gian thực](realtime.md) để làm mới trang) |
+| `toasterToken` | `@nocobase/app-client` | Dịch vụ thông báo toast toàn cục (`useToaster()` trong component, `resolveToaster(app.services)` ngoài React) |
+| `authenticationClientToken` | `@nocobase/app-plugin-authentication/client` | Singleton trình duyệt của Better Auth (ưu tiên dùng `useAuthentication()` trong component) |
+| `authorizationClientToken` | `@nocobase/app-plugin-authorization/client` | Client chụp nhanh quyền hạn và kiểm tra truy cập phía giao diện (ưu tiên dùng `useCan()` trong component) |
 
-## Vòng đời khởi động và các lớp React Provider
+`@nocobase/app-client` xuất các hàm trợ giúp truy cập container sau:
 
-### Thứ tự khởi động năm giai đoạn và thời điểm tắt
+- **`useService(token)`**: phân giải token từ `ClientApplication` hiện tại; báo lỗi nếu gọi bên ngoài `<AppClientRoot>` / `<AppClientProviders>`.
+- **`useClientApplication()`**: trả về thể hiện `ClientApplication` hiện tại để truy cập `app.services` chỉ đọc, `app.runtime` hoặc `app.config` hai kênh (xem [Client › Cấu hình](configuration.md) để biết ranh giới giữa `app.config.get()` và `app.config.public.get()`).
+- **`useApiClient()`**: hàm rút gọn cho `useService(apiClientToken)`.
+- **`useToaster()` và `resolveToaster(app.services)`**: tương ứng cho component React và mã dịch vụ ngoài React; khi `toasterToken` chưa được đăng ký hoặc gọi ngoài cây ứng dụng, cả hai đều dự phòng an toàn bằng ghi log ra console mà không ném lỗi.
 
-Điểm vào trên trình duyệt (`client/index.tsx`) thực thi tuần tự `resolveAppRuntime(appRuntime)` -> `createApp(runtime)` -> `await app.start()` -> `root.render(<AppClientRoot app={app} />)`, đồng thời kết xuất `<AppStartupError>` và dọn dẹp nếu gặp lỗi.
+### Vòng đời client và các bẫy về thứ tự đăng ký
 
-Các provider được đăng ký theo thứ tự cố định: `CoreClientServiceProvider` (đầu tiên) -> `client/service-provider.ts` của ứng dụng -> `serviceProviders` của plugin theo thứ tự khai báo trong `client/plugins.ts`. Quá trình `app.start()` chạy theo đúng trình tự sau:
+Trong `ClientApplication.start()`, các Provider đi qua hàng rào pha toàn cục theo đúng thứ tự: `register()` -> `boot()` -> *(đóng băng `renderConfig` và chạy `runtime.validate`)* -> `start()` -> `ready()`, chỉ bàn giao cho `<AppClientRoot app={app} />` sau khi vào trạng thái `'started'` (xem [Vòng đời khởi động](../../framework/startup-lifecycle.md) và [Container Dependency Injection](../../framework/dependency-injection.md)). Cần tránh bốn lỗi phổ biến sau ở phía client:
 
-1. `register()` (đăng ký token đồng bộ)
-2. `await boot()` (khởi tạo bất đồng bộ và liên kết giữa các plugin)
-3. Đóng băng `renderConfig` (`createRenderConfig(this)`) và chạy `await runtime.validate?.(this)`
-4. `await start()` (khởi chạy các trình lắng nghe thời gian chạy, chẳng hạn `CoreClientServiceProvider` đồng bộ ngôn ngữ tài liệu)
-5. `await ready()` (hoàn tất công việc sẵn sàng; chuyển trạng thái sang `'started'`, việc đọc `app.renderConfig` trước bước này sẽ ném lỗi)
+- **Provider của ứng dụng đăng ký trước plugin (ngược với máy chủ)**: thứ tự phía client là lõi framework -> ứng dụng `client/service-provider.ts` -> plugin `client/plugins.ts` (nhờ vậy `toasterToken` của mẫu ứng dụng sẵn sàng trước khi plugin boot). Vì toàn bộ `register()` chạy xong trước khi bất kỳ `boot()` nào bắt đầu, factory `singleton()` lười của ứng dụng vẫn có thể phân giải token của plugin. Tuy nhiên **`boot()` của ứng dụng chạy trước `boot()` của plugin**, nên logic phụ thuộc vào đăng ký hoặc trạng thái được khởi tạo trong `boot()` của plugin cần đặt ở `start()`, `ready()` hoặc hoãn tới lần gọi đầu tiên.
+- **`register()` phải đồng bộ nghiêm ngặt và token đối chiếu theo tham chiếu**: trong `register()` chỉ gọi `singleton()` hoặc `instance()`, không gọi mạng hay xử lý bất đồng bộ. Luôn xuất và dùng lại cùng một đối tượng token từ một module duy nhất (gọi `createServiceToken('cung-ten')` hai lần tạo ra hai đối tượng khác nhau). Đăng ký trùng hoặc phụ thuộc vòng tròn sẽ báo lỗi ngay, và ngoại lệ từ factory sẽ được lưu đệm thành trạng thái lỗi.
+- **Đóng tab trình duyệt không kích hoạt `shutdown()`**: `shutdown()` chỉ chạy theo thứ tự ngược đăng ký khi rollback lỗi khởi động, dọn dẹp kiểm thử đơn vị và gỡ bỏ ứng dụng nhúng. Giữ `shutdown()` lũy đẳng, dùng `resolveIfCreated()` để tránh khởi tạo singleton lười khi dọn dẹp và chỉ giải phóng tài nguyên của riêng mình — không bao giờ đóng dịch vụ dùng chung của framework như `realtimeClientToken`.
+- **Singleton trong container không tự xóa khi đổi tài khoản**: khác với bộ nhớ đệm TanStack Query ở cấp route được gắn lại và xóa sạch mỗi khi phiên đăng nhập thay đổi, dịch vụ trong container tồn tại suốt vòng đời trang. Nếu dịch vụ lưu đệm dữ liệu hoặc đăng ký gắn với người dùng hiện tại, hãy đặt lại tường minh khi đăng xuất hoặc đổi phiên để tránh rò rỉ dữ liệu chéo tài khoản.
 
-Bất kỳ lỗi nào đều chuyển ứng dụng sang trạng thái `'failed'` và chạy `shutdown()` theo thứ tự ngược lại qua các provider đã khởi tạo (bỏ qua `'new'` và `'shutdown'`, gộp nhiều lỗi thành `AggregateError`). Lưu ý rằng **đóng tab trình duyệt không gọi `app.shutdown()`**; `shutdown()` chỉ chạy khi hoàn tác khởi động thất bại, dọn dẹp kiểm thử hoặc khi gỡ ứng dụng nhúng.
+## Thực hành sản xuất và kiểm thử
 
-### Ba lớp React Provider và vị trí đặt QueryClient
+### Ranh giới trách nhiệm giữa dịch vụ và component
 
-`<AppClientProviders>` gắn các provider theo thứ tự cố định từ ngoài vào trong:
+Giữ **trạng thái liên màn hình và thao tác dùng lại** ở dịch vụ client, và giữ **hiển thị cùng vòng đời tương tác** ở tầng component:
 
-1. `<ClientApplicationContext.Provider>` và `<NavigationGuardProvider>`
-2. Các provider vòng ngoài cố định của mẫu mặc định (`AppI18nProvider`, `AppSidebarPreferenceProvider`)
-3. Các `reactProviders` sắp xếp theo lớp:
-   - **Lớp `'root'`**: chỉ dành cho `client/react-providers.ts` của ứng dụng (ví dụ `theme`)
-   - **Lớp `'application'`**: chỉ dành cho `client/react-providers.ts` của ứng dụng (lớp mặc định, ví dụ `toaster`)
-   - **Lớp `'extension'`**: chỉ dành cho client plugin (ví dụ `authentication` -> `authorization`)
-4. **`<RoutesQueryClientProvider>` (trong cùng)** bao quanh `<AppRouter>`
+| Tầng | Chịu trách nhiệm | Không chịu trách nhiệm |
+| --- | --- | --- |
+| **Component (trang và component UI)** | Kết xuất giao diện, xử lý sự kiện người dùng, tạo và hủy `AbortController`, gửi biểu mẫu và phản hồi qua `useSubmission` và `useToaster` | Nhân bản logic đồng bộ trạng thái giữa các trang, lưu singleton hoặc kết nối dùng chung ở cấp module |
+| **Dịch vụ client** | Quản lý trạng thái dùng chung liên trang và điều phối thao tác, đóng gói lời gọi `ApiClient` / `RealtimeClient`, quản lý đăng ký và giải phóng tài nguyên | Lưu bản nháp cục bộ của một biểu mẫu đơn lẻ, thao tác DOM trực tiếp hoặc gắn chặt vào một bố cục trang cụ thể |
 
-Ba quy tắc cứng chi phối `reactProviders`:
+### Theo dõi trạng thái, hủy yêu cầu và tái sử dụng ngoài React
 
-- **Quyền sở hữu lớp nghiêm ngặt**: khai báo `layer: 'extension'` trong mã ứng dụng hoặc `layer: 'root' | 'application'` trong plugin sẽ ném lỗi khi khởi động.
-- **Sắp xếp tô-pô trong cùng một lớp**: `before` và `after` bắt buộc dùng ID đầy đủ kèm tên gói (`<packageName>:<name>`), không được tham chiếu provider ở lớp khác và từ chối phụ thuộc vòng.
-- **`QueryClient` nằm trong cùng**: do `<RoutesQueryClientProvider>` bọc các route ở bên trong toàn bộ `reactProviders`, nên **các React Provider không thể đọc bộ nhớ đệm TanStack Query của các route**. Hãy chia sẻ trạng thái liên route qua dịch vụ phía client hoặc các component gắn bên trong route.
+- **Giữ bản chụp của `useSyncExternalStore` ổn định tham chiếu**: `getSnapshot()` phải trả về đúng cùng một tham chiếu đối tượng khi trạng thái không đổi, chỉ thay bằng đối tượng mới khi cập nhật (ví dụ `this.snapshot = next`). Trả về đối tượng mới mỗi lần gọi (`() => ({ count: this.count })`) sẽ gây vòng lặp kết xuất vô hạn trong React.
+- **Nhận `AbortSignal` tùy chọn cho thao tác đọc bất đồng bộ**: giúp component gọi có thể hủy các yêu cầu cũ trong hàm dọn dẹp `useEffect` hoặc khi kích hoạt lại. Với thao tác ghi biểu mẫu, kết hợp `useSubmission` trong [Yêu cầu API](api-requests.md) để quản lý khóa lũy đẳng và thời gian chờ.
+- **Dùng lại dịch vụ container và toast ngoài React**: trong dịch vụ client khác hoặc hook của `ServiceProvider`, phân giải phụ thuộc qua `app.services` chỉ đọc hoặc tiêm qua hàm khởi tạo, và dùng `resolveToaster(app.services)` cùng `errorToastOptions(error)` để giữ lại `requestId` từ máy chủ:
+
+```ts
+import { errorToastOptions, resolveToaster } from '@nocobase/app-client';
+
+const toaster = resolveToaster(this.app.services);
+
+try {
+  await orderDrafts.refreshCount();
+} catch (error) {
+  toaster.show({
+    type: 'error',
+    title: 'Không thể làm mới số lượng đơn hàng nháp',
+    ...errorToastOptions(error),
+  });
+}
+```
+
+### Tiêm dịch vụ trong kiểm thử đơn vị và kiểm thử component
+
+Vì container từ chối ràng buộc trùng lặp cho cùng một token, hãy tiêm bản thay thế kiểm thử ngay ở giai đoạn lắp ráp theo ba cấp độ (hướng dẫn đầy đủ tại [Kiểm thử](../testing.md)):
+
+- **Kiểm thử đơn vị dịch vụ thuần túy**: bỏ qua container và truyền đối tượng giả tối giản trực tiếp vào `new OrderDraftService(fakeApi)` để kiểm tra chuyển đổi trạng thái, tín hiệu hủy và xử lý lỗi.
+- **Kiểm thử tích hợp component và container (khuyến nghị)**: dùng `renderWithApp()` và `answerApi()` từ `@nocobase/app-testing/client`. Hàm này tự khởi động một `ClientApplication` kiểm thử kèm `<MemoryRouter>`, `<AppClientProviders>`, `TestToaster` (kiểm tra qua `view.toasts()`) và tự gọi `app.shutdown()` khi kết thúc; dùng callback `services` để đăng ký dịch vụ hoặc bản giả ngay lúc khởi động:
+
+```tsx
+// tests/client/draft-orders-badge.test.tsx
+import { apiClientToken } from '@nocobase/app-client';
+import { answerApi, renderWithApp } from '@nocobase/app-testing/client';
+import { screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+
+import { DraftOrdersBadge } from '../../client/components/draft-orders-badge.js';
+import {
+  OrderDraftService,
+  orderDraftServiceToken,
+} from '../../client/services/order-draft-service.js';
+
+describe('DraftOrdersBadge', () => {
+  it('renders draft order count from client service', async () => {
+    await renderWithApp(<DraftOrdersBadge />, {
+      services: (app) => {
+        app.container.singleton(
+          orderDraftServiceToken,
+          (resolver) =>
+            new OrderDraftService(resolver.resolve(apiClientToken)),
+        );
+      },
+      fetch: answerApi((call) => {
+        if (call.method === 'GET' && call.path === 'orders/draft-summary') {
+          return { data: { count: 3 } };
+        }
+        throw new Error(`Unexpected request: ${call.method} ${call.path}`);
+      }),
+    });
+
+    expect(await screen.findByText('3')).toBeVisible();
+  });
+});
+```
+
+- **Kiểm thử lắp ráp runtime tùy chỉnh**: chỉ khi cần kiểm tra toàn bộ `client/runtime.ts` hoặc `createRenderConfig` tùy biến, hãy tự chạy `resolveAppRuntime()` -> `createApp()` -> `await app.start()`, bọc `<AppClientProviders app={app}>` bên trong `<MemoryRouter>` (do `<AppClientRoot>` đã tích hợp `<BrowserRouter>`) và gọi `await app.shutdown()` khi dọn dẹp.
 
 ## Tài liệu liên quan
 
-- Container dependency injection và vòng đời `ServiceProvider` phía server: [Máy chủ › Dịch vụ và container](../server/services-and-container.md)
-- Khai báo trang ứng dụng, route lồng nhau và menu điều hướng: [Trang và menu](pages-and-menus.md)
-- Máy trạng thái container, định danh token và rào cản pha khởi động: [Container Dependency Injection](../../framework/dependency-injection.md), [Vòng đời khởi động](../../framework/startup-lifecycle.md)
-- Bảng tra cứu service token tích hợp sẵn cho client và server: [Service tokens](../../reference/service-tokens.md)
+- Máy trạng thái container, danh tính token và đối tượng kiểm thử thay thế: [Container Dependency Injection](../../framework/dependency-injection.md)
+- Hàng rào pha `ServiceProvider` và thứ tự khởi động ba runtime: [Vòng đời khởi động](../../framework/startup-lifecycle.md)
+- Danh mục đầy đủ token của framework và plugin chính thức: [Service tokens](../../reference/service-tokens.md)
+- Đăng ký dịch vụ phía máy chủ và tái sử dụng đa điểm vào: [Máy chủ › Dịch vụ và container](../server/services-and-container.md)
+- React Context toàn cục và ràng buộc tầng: [Component giao diện › React Provider toàn cục](components.md#react-provider-toàn-cục), [Lắp ráp plugin](../../framework/plugin-assembly.md)
+- Cấu hình trình duyệt hai kênh, yêu cầu API và kiểm thử frontend: [Client › Cấu hình](configuration.md), [Yêu cầu API](api-requests.md), [Kiểm thử](../testing.md)

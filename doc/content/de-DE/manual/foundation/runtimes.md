@@ -28,6 +28,12 @@ Zweiundzwanzig verbreitete Coding-Tools werden ab Werk unterstützt (darunter Cl
 2. **Auf dem Zielrechner installieren und registrieren**: Übergeben Sie den generierten Prompt an einen Agenten auf dem Host, um **Node.js 24+**, Tool-Anmeldung und Daemon-Einrichtung (macOS `launchd` / Linux `systemd`) zu prüfen, oder führen Sie den Einzeiler-Installer unter `macOS`, `Linux` oder `Windows (WSL)` aus.
 3. **Coding-Agenten aktivieren**: Sobald der Host online ist, meldet er seine angemeldeten Coding-Tools und verfügbaren Modelle automatisch. Öffnen Sie **[System settings › AI › Agents](business-agents.md)**, klicken Sie auf **Add agent**, wählen Sie **Coding Agent** und haken Sie das gewünschte Tool und Modell an.
 
+> [!WARNING] App-CLI vorbereiten
+> Eine als online angezeigte Runtime bedeutet nur, dass der Host verbunden ist. Um eine Unterhaltung zu bearbeiten, installiert ein Online-Coding-Agent zusätzlich das Paket der App-CLI aus Ihrer Anwendung. Fehlt das Paket, bricht die Unterhaltung vor der ersten Antwort mit `cliUnavailable` ab.
+>
+> - **Produktion**: `pnpm build` paketiert die App-CLI automatisch.
+> - **Lokale Entwicklung**: `pnpm dev` paketiert sie nicht. Führen Sie zuerst `pnpm nocobase cli build --universal` im Stammverzeichnis der Anwendung aus; ein Neustart der Anwendung ist danach nicht nötig.
+
 ## Leitplanken im Betrieb
 
 - **Kontingentüberwachung und automatische Pause**: Tools, die Nutzungsfenster melden, zeigen Live-Auslastung und Reset-Zeiten an; legen Sie pro Tool einen Schwellenwert unter **Pause at** (`1–100%`) fest, um bis zum Reset keine neuen Läufe mehr anzunehmen.
@@ -41,4 +47,5 @@ Zweiundzwanzig verbreitete Coding-Tools werden ab Werk unterstützt (darunter Cl
 - Cloud- und lokale LLMs für Chat-Agenten und Wissensdatenbank anbinden: [Modelldienste](models.md)
 - Preisregeln oder `$0`-Abo-Regeln für Coding-Tools festlegen: [Nutzung und Preise](usage.md)
 - Gemeinsame SOPs und Regeln für Online-Agenten pflegen: [Skills](skills.md)
-- Entwicklerhandbuch zur Runtime-Integration: [Entwickeln › Agents-Plugin](../../core/using-plugins/agents-and-knowledge/agents.md)
+- App-CLI installieren und nutzen oder per MCP verbinden: [CLI und MCP](cli-and-mcp.md)
+- Entwicklerhandbuch zu Konfiguration, Paketierung und Verteilung der App-CLI: [Entwickeln › App-CLI](../../develop/app/cli/app-cli.md)

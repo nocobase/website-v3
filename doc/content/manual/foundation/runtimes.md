@@ -28,6 +28,12 @@ Twenty-two major coding tools are supported out of the box (including Claude Cod
 2. **Install and register on the target machine**: Hand the generated prompt to an agent on the host to verify **Node.js 24+**, tool sign-in, and daemon setup (macOS `launchd` / Linux `systemd`), or run the one-line installer on `macOS`, `Linux`, or `Windows (WSL)`.
 3. **Enable the Coding Agent**: Once online, the host reports its signed-in coding tools and available models automatically. Open **[System settings › AI › Agents](business-agents.md)**, click **Add agent**, choose **Coding Agent**, and check the tool and model you want to expose.
 
+> [!WARNING] Prepare the application CLI
+> An online runtime only means the host is connected. To handle a conversation, an online Coding Agent also installs the application CLI package from your app. If the package is missing, the conversation fails before any reply with `cliUnavailable`.
+>
+> - **Production**: `pnpm build` packages the application CLI automatically.
+> - **Local development**: `pnpm dev` does not package it. Run `pnpm nocobase cli build --universal` in the app root first; no app restart is needed afterwards.
+
 ## Operational guardrails
 
 - **Quota monitoring and auto-pause**: Tools reporting usage windows display live utilization and reset times; set a **Pause at** threshold (`1–100%`) per tool to stop claiming new runs until quota resets.
@@ -41,4 +47,5 @@ Twenty-two major coding tools are supported out of the box (including Claude Cod
 - Connect cloud and local LLMs for Chat Agents and Knowledge base: [Model services](models.md)
 - Set pricing or subscription `$0` rules for coding tools: [Usage and pricing](usage.md)
 - Maintain shared SOPs and rules read by online agents: [Skills](skills.md)
-- Developer guide for runtime integration: [Develop › Agents plugin](../../core/using-plugins/agents-and-knowledge/agents.md)
+- Install and use the application CLI, or connect over MCP: [CLI and MCP](cli-and-mcp.md)
+- Developer guide to configuring, packaging, and distributing the application CLI: [Develop › Application CLI](../../develop/app/cli/app-cli.md)

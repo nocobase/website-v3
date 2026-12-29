@@ -12,6 +12,7 @@
    - submissionId：一次提交一个 UUID，重试沿用，成功后清空。201、409（已收到过）都显示感谢；网络错误或 5xx 用同一个 submissionId 自动重试一次；
      400 提示检查填写，429 提示稍后再试，其余显示失败提示。 */
 import FALLBACK_COUNTRIES from './country-codes.js';
+import { sendConsultSnapshot } from './consult-snapshot.js';
 
 (function () {
   var forms = Array.prototype.slice.call(document.querySelectorAll('form[data-partner-form]'));
@@ -321,6 +322,7 @@ import FALLBACK_COUNTRIES from './country-codes.js';
         return;
       }
       var body = collect(form);
+      if (typeof window.nbConsultCode === 'function') window.nbConsultCode();
       if (typeof window.nbAttr === 'function') body.attribution = window.nbAttr();
       submissionId = submissionId || uuid();
       body.submissionId = submissionId;
@@ -341,6 +343,16 @@ import FALLBACK_COUNTRIES from './country-codes.js';
                 consult_code: attr.consult_code || '',
                 milestones_count: Array.isArray(attr.milestones) ? attr.milestones.length : 0,
               });
+              if (attr.consult_code) {
+                sendConsultSnapshot({
+                  consult_code: attr.consult_code,
+                  channel: 'form',
+                  stage: 'form_submitted',
+                  page_url: location.href,
+                  attribution: attr,
+                  journey: typeof window.nbJourney === 'function' ? window.nbJourney() : [],
+                });
+              }
             }
             submissionId = null;
             form.reset();

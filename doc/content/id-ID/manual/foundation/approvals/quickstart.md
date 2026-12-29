@@ -26,7 +26,7 @@ Agen akan mengaktifkan plugin Approvals, membuat persetujuan, menjalankan pemeri
 
 Terakhir, minta Agen me-restart aplikasi, dan persetujuan baru akan muncul di manajemen persetujuan.
 
-Untuk mengaktifkan plugin saja, cukup katakan "Aktifkan plugin Approvals untuk saya". Jika ingin menjalankan perintah sendiri, lihat [Pasang dan daftarkan secara manual](../../../core/using-plugins/approvals/index.md).
+Untuk mengaktifkan plugin saja, cukup katakan "Aktifkan plugin Approvals untuk saya". Jika ingin menjalankan perintah sendiri, lihat [Memasang dan mendaftarkan secara manual](reference/cli.md#memasang-dan-mendaftarkan-secara-manual).
 
 ## Aktifkan persetujuan
 
@@ -59,7 +59,7 @@ Selanjutnya, pelajari cara [merancang alur dengan Agen](design-with-agent.md) un
 Pasang Pro saat Anda memerlukan desainer, Agen online, pengalihan, delegasi, atau pencetakan. Siapkan:
 
 - lisensi komersial NocoBase;
-- [registri paket komersial yang sudah dikonfigurasi](../../../core/developing-apps/overview.md) di mesin tempat Agen berjalan. Administrator harus mengatur token secara langsung dan tidak pernah mengirimkannya kepada Agen.
+- registri paket komersial yang sudah dikonfigurasi di mesin tempat Agen berjalan (lihat [Upgrade versi](../../operations/upgrade.md)). Administrator harus mengatur token secara langsung dan tidak pernah mengirimkannya kepada Agen.
 
 Lalu beri tahu Agen:
 

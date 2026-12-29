@@ -18,8 +18,8 @@ import { getSite } from './src/lib/site.mjs';
 // DOCS_SITE_ORIGIN sets the site origin (docs.config.ts), DOCS_OUT_DIR the output directory (default doc/dist).
 const site = getSite();
 const { config } = site;
-// Approvals: the guide is in the User Guide under Application foundation (manual/foundation/approvals/) and the developer reference under Develop (core/using-plugins/approvals/).
-// Former URLs (core/using-plugins/collaboration/approval-flows/, .../approvals/ as linked from the plugin READMEs, and manual/collaboration/approval-flows/) and the retired Approvals and Task Center guides redirect there in every language.
+// Approvals: the guide and its five-page Developer reference folder (files, hooks, form-pages, extensions, cli) live in the User Manual (manual/foundation/approvals/).
+// Former URLs (core/using-plugins/collaboration/approval-flows/, .../approvals/ as linked from the plugin READMEs, manual/collaboration/approval-flows/, and develop/app/server/approvals/) and the retired Approvals and Task Center guides redirect there in every language.
 const APPROVAL_PAGE_TARGETS: Record<string, string> = {
   '': 'manual/foundation/approvals/overview/',
   'quickstart/': 'manual/foundation/approvals/quickstart/',
@@ -30,9 +30,9 @@ const APPROVAL_PAGE_TARGETS: Record<string, string> = {
   'manage/': 'manual/foundation/approvals/manage/',
   'operations/': 'manual/foundation/approvals/manage/',
   'faq/': 'manual/foundation/approvals/faq/',
-  'actions-and-extensions/': 'core/using-plugins/approvals/actions/',
-  'form-pages/': 'core/using-plugins/approvals/form-pages/',
-  'reference/': 'core/using-plugins/approvals/cli/',
+  'actions-and-extensions/': 'manual/foundation/approvals/reference/extensions/',
+  'form-pages/': 'manual/foundation/approvals/reference/form-pages/',
+  'reference/': 'manual/foundation/approvals/reference/files/',
 };
 // Pages of the guide that were renamed or merged in place.
 const RENAMED_MANUAL_APPROVAL_PAGES: Record<string, string> = {
@@ -40,15 +40,25 @@ const RENAMED_MANUAL_APPROVAL_PAGES: Record<string, string> = {
   'versions-and-release/': 'versions/',
   'notifications-and-operations/': 'manage/',
   'participate/': 'center/',
+  'reference/': 'reference/files/',
+  'reference/notifications/': 'manage/',
+  'mechanisms-and-config/': 'reference/files/',
 };
-const approvalRedirects = Object.fromEntries(
-  ['', '/zh-CN', '/ja-JP'].flatMap(lang => {
-    const from = `${lang}/core/using-plugins/collaboration`;
+const approvalLangPrefixes = config.languages.map(l => (l.dir ? `/${l.dir}` : ''));
+const approvalRedirects = Object.fromEntries([
+  ...approvalLangPrefixes.flatMap(lang => {
     const overview = `${lang}/${APPROVAL_PAGE_TARGETS['']}`;
     return [
       // The folder URL, linked from the plugin READMEs, leads to its overview page.
       [`${lang}/manual/foundation/approvals/`, overview],
+      [`${lang}/develop/app/server/approvals/`, `${lang}/manual/foundation/approvals/reference/extensions/`],
       ...Object.entries(RENAMED_MANUAL_APPROVAL_PAGES).map(([page, target]) => [`${lang}/manual/foundation/approvals/${page}`, `${lang}/manual/foundation/approvals/${target}`]),
+    ];
+  }),
+  ...['', '/zh-CN', '/ja-JP'].flatMap(lang => {
+    const from = `${lang}/core/using-plugins/collaboration`;
+    const overview = `${lang}/${APPROVAL_PAGE_TARGETS['']}`;
+    return [
       [`${from}/approval/`, overview],
       [`${from}/task-center/`, overview],
       ...Object.entries(APPROVAL_PAGE_TARGETS).flatMap(([page, target]) => [
@@ -58,7 +68,7 @@ const approvalRedirects = Object.fromEntries(
       ]),
     ];
   }),
-);
+]);
 // Exclude placeholder pages and deprecated sections (/core/, /getting-started/) from sitemap-0.xml without adding noindex to deprecated pages before 301 cutover.
 const noindex = [...site.pages.filter(p => p.placeholder || isDeprecatedPage(p)).map(p => p.url), '/404.html'];
 

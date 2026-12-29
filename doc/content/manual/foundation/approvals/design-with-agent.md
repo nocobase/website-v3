@@ -9,7 +9,7 @@ Orchestrating approvals with an Agent brings four key advantages:
 
 - **Understands business semantics directly**: describe roles, multi-condition branches and field permissions in plain language to generate the entire flow without configuring it node by node. Omitted details are filled in by common practice, and ambiguities are clarified before changes are applied.
 - **Generates and runs automated tests**: every business rule is turned into an automated test case and executed, verifying branch boundaries and permissions before release so existing rules are not broken.
-- **Supports code-level extensions and custom frontends**: beyond preset forms and nodes, Agents can write [business data hooks](../../../core/using-plugins/approvals/hooks.md) (Pro), [custom approval actions](../../../core/using-plugins/approvals/actions.md) and freely customized [custom form pages](../../../core/using-plugins/approvals/form-pages.md) (Pro).
+- **Supports code-level extensions and custom frontends**: beyond preset forms and nodes, Agents can write [business data hooks](reference/hooks.md) (Pro) and [custom form pages](reference/form-pages.md) (Pro), and developers can add [custom approval actions](reference/extensions.md#custom-approval-actions).
 - **Auditable changes with human sign-off**: every change produces a clear diff, test summary and data access report, while enabling or switching versions always requires human confirmation.
 
 ## Choose local or online Agent
@@ -46,11 +46,11 @@ Details left unspecified are filled in by common practice and listed in the Agen
 A local Agent operates inside the application's source directory in four stages:
 
 1. **State the requirement**: describe the approval to create or modify in plain language inside the source directory.
-2. **Generate and test**: the Agent writes or updates the approval files, runs validation checks and turns each business rule into an automated test. It asks before assuming when rules are ambiguous.
-3. **Preview and review**: inspect the form and flow in the local application, then verify two things in the Agent's reply and pull request:
+2. **Generate and test**: the Agent writes or updates the approval files and automatically runs the approval engineering commands in the background for static checks and isolated automated tests—you do not need to run CLI commands manually. It asks before assuming when rules are ambiguous.
+3. **Preview and review**: inspect the form and flow in the local application, then verify two things in the Agent's reply and pull request (see [Approval package layout](reference/files.md) to check which files changed):
    - **Diff**: changes stay scoped to the target approval, with accurate fields, steps, conditions and handlers. Pay special attention to newly added business data reads or writes.
    - **Test results**: every business rule has a corresponding test case and all tests pass.
-4. **Deliver and enable**: merge the changes and ship them via [Git delivery](versions.md#git-delivery), then have an administrator review and enable the version in the target environment.
+4. **Deliver and enable**: merge the changes and ship them via [Git delivery](versions.md#git-delivery), then follow [Verify before going live](versions.md#verify-before-going-live) in the target environment before enabling.
 
 If the code diff is hard to read directly, ask the Agent to summarize it:
 
@@ -128,5 +128,5 @@ The examples below use an equipment purchase approval. When using the online Age
 | Add a step for large amounts | For purchases over 50,000 in total, add a general manager approval after finance. Keep 50,000 or less as it is. | Adds an amount branch and general manager approval step, with boundary tests below, equal to and above 50,000. |
 | Approve by department head (Pro) | Change the first step so that the head of the applicant's department approves. If that department has no head, keep looking in the department above. | Resolves the head from the applicant's primary department and walks up if vacant. Currently configured in-app via the online Agent; requires the departments plugin. |
 | Set field permissions | Let finance change the total amount and add attachments when approving. The department manager and general manager can only view. Do not show the reason to the purchasing team when they are copied. | Sets hidden, read-only and editable permissions per step. Everyone in the same step shares identical visibility; the Agent suggests splitting steps when views differ. |
-| Update business data after approval (Pro) | When a purchase is approved, deduct it from the requesting department's budget. Leave the budget alone if it is rejected or canceled. | Generates a business data hook to deduct the budget on approval, or lists developer prerequisites if the budget table is missing. See [Hooks and notification events](../../../core/using-plugins/approvals/hooks.md). |
+| Update business data after approval (Pro) | When a purchase is approved, deduct it from the requesting department's budget. Leave the budget alone if it is rejected or canceled. | Generates a business data hook to deduct the budget on approval, or lists developer prerequisites if the budget table is missing. See [Business data hook mechanisms and boundaries](reference/hooks.md). |
 | Diagnose why a version cannot be used | Why can't this version of the equipment purchase approval be used yet? List what is missing and where to fill in each item. | The online Agent inspects the current environment's version; the local Agent checks repository files. For missing handlers, see [Handlers in several environments](versions.md#handlers-in-several-environments). |

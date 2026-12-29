@@ -87,22 +87,31 @@ Hal yang perlu diperhatikan:
 <span id="default-notifications"></span>
 ## Notifikasi bawaan
 
-Baik Community maupun Pro menggunakan notifikasi bawaan aplikasi yang dapat diubah di **System settings › Notifications › Notification templates**. Tersedia delapan jenis bawaan:
+Baik Community maupun Pro menggunakan notifikasi bawaan aplikasi yang dapat disunting per bahasa pada grup Approvals di **System settings › Notifications › Notification templates**. Perubahan langsung berlaku untuk pengiriman berikutnya, termasuk permohonan yang sedang berjalan; **Restore built-in text** mengembalikan teks ke bawaan aslinya.
 
-| Notifikasi | Penerima |
-| --- | --- |
-| New task | Penangan |
-| Copy | Penerima tembusan |
-| Approved | Pemohon |
-| Rejected | Pemohon |
-| Returned for changes | Pemohon |
-| Terminated | Pemohon |
-| Missing assignee (Pro) | Administrator |
-| Reminder (Pro) | Penangan |
+- **Kanal**: pesan dalam aplikasi, email, dan web push secara bawaan; tembusan tidak mengirim email secara bawaan.
+- **Penimpaan alur dan node (Pro)**: timpa pengaturan bawaan [per alur atau per node](designer.md#notification-overrides) di desainer, dengan pengaturan node diprioritaskan di atas pengaturan alur.
 
-- **Kanal**: pesan dalam aplikasi, email, dan web push secara bawaan. Tembusan tidak mengirim email secara bawaan.
-- **Bahasa**: setiap penerima mendapatkan bahasa pilihannya, dan teks setiap bahasa disimpan secara terpisah.
-- **Izin field**: field yang tidak boleh dilihat penerima pada langkah tersebut tidak akan muncul di dalam notifikasi.
-- **Dampak perubahan**: permohonan yang sedang berjalan juga langsung menggunakan teks baru. Klik **Restore built-in text** untuk mengembalikan teks aslinya.
+### Event notifikasi bawaan
 
-Edisi Pro dapat [mengatur notifikasi secara terpisah per alur atau node](designer.md#notification-overrides).
+| Notifikasi (event key) | Kapan dikirim | Penerima | Penimpaan node (Pro) |
+| --- | --- | --- | --- |
+| New task (`todo`) | Tugas menjadi siap ditangani, termasuk penandatangan berurutan berikutnya, pengalihan, atau penugasan | Penangan tugas | Approval, Handling |
+| Reminder (`urge`, Pro) | Pengingat tercatat | Penangan yang diingatkan | Approval, Handling |
+| Missing assignee (`unassigned`, Pro) | Tidak ada penangan ditemukan dan alur menyerahkannya kepada administrator | Administrator persetujuan | Approval, Handling |
+| Copy (`cc`) | Node tembusan mengirimkan tembusan | Penerima tembusan | Copy |
+| Approved (`approved`) | Permohonan disetujui | Pemohon | — |
+| Rejected (`rejected`) | Permohonan ditolak | Pemohon | — |
+| Returned for changes (`returned`) | Permohonan dikembalikan ke pemohon untuk revisi | Pemohon | — |
+| Terminated (`terminated`) | Permohonan dihentikan oleh administrator | Pemohon | — |
+
+- Penarikan kembali dan pembatalan yang dilakukan pemohon tidak mengirim notifikasi hasil.
+- Untuk menambahkan event notifikasi kustom (seperti pengingat keterlambatan atau pemberitahuan tindakan kustom), lihat [Referensi developer › Mendaftarkan event notifikasi kustom](reference/extensions.md#event-notifikasi-kustom).
+
+### Variabel templat dan visibilitas field
+
+Judul dan isi notifikasi mendukung placeholder dinamis:
+
+- **Metadata permohonan dan langkah**: `{{document.title}}`, `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}`, dan `{{actor.nickname}}`.
+- **Field formulir**: `{{values.<field>}}`, terbatas pada field yang boleh dilihat penerima pada langkah tersebut; field yang tersembunyi dari penerima tidak pernah muncul di dalam notifikasi.
+- **Lokalisasi dan key lokal**: setiap penerima menerima templat dalam bahasa pilihannya (disimpan terpisah per bahasa); pertahankan key lokalisasi yang ada saat mengganti nama atau memindahkan node agar penimpaan tingkat node tetap terhubung.

@@ -76,3 +76,33 @@ description: 申请人、处理人和审批管理员使用审批时的常见问�
 ### 交接后，原来那个人还会收到新审批
 
 [待办交接](manage.md#待办交接)只转已有的待办。请调整原处理人的角色；流程里直接指定了原处理人时，再[替换人员](designer.md#替换人员)。
+
+## 配置与启动排查
+
+### `config check` 提示 `approvals` 不是已知配置段
+
+应用尚未登记审批配置段（`config set` 也会报 `UNKNOWN_KEY`）。在应用根目录重新运行 `pnpm nocobase plugin register approvals`（专业版运行 `pnpm nocobase plugin register approvals approvals-pro`）补齐配置段登记即可。
+
+### 改了 `config.yml` 中的审批配置不生效
+
+环境中设置了对应的 `APPROVALS_*` 环境变量（例如 `APPROVALS_UI_PACKAGES`、`APPROVALS_DIR`）。环境变量会整项覆盖 `config.yml` 中的同名配置；检查运行环境变量并重启应用。
+
+### 启动时报 `APPROVALS_… is set but empty`
+
+对应的环境变量已定义但值为空。空值既不会沿用 `config.yml`，也不会回退到默认值，并会阻止应用启动。移除该环境变量或填入有效值后重启。
+
+## 常见错误码速查
+
+下表列出日常使用、审批管理与多环境部署中常见的运行期错误码；审批包编码、钩子类型与表单页编译期错误码见[开发参考 › 开发期与编译错误码](reference/cli.md#开发期与编译错误码)。
+
+| 错误码 | 含义与处理 |
+| --- | --- |
+| `NOT_INITIATOR` / `NOT_PARTICIPANT` / `APPROVAL_DISABLED` | 不在发起人范围内、不是审批单参与人或无查看权限，或审批尚未启用 |
+| `ACTION_NOT_ALLOWED` / `WITHDRAW_NOT_ALLOWED` / `COMMENT_REQUIRED` / `FIELD_NOT_WRITABLE` | 节点未开启该操作、撤回规则不允许、缺少必填意见，或提交了只读/隐藏字段 |
+| `URGE_TOO_FREQUENT` / `DOCUMENT_CHANGED` / `APPROVAL_BUSY` | 一小时内重复催办（专业版）、单据已被他人处理（刷新重试），或正在导入/切换版本 |
+| `NO_ASSIGNEE` | 环节找不到处理人且策略为失败回滚；补齐对应角色成员或处理人后重试 |
+| `ENV_MISSING` / `ENV_UNUSED` | 环节缺少本环境指定人员（补齐后方可启用），或人员文件残留已不再引用的名单 |
+| `VERSION_ACTIVE` / `VERSION_FROZEN` | 当前生效版本不能由 Agent 直接修改，已发起过单据的版本不可再改；先复制为新版本 |
+| `HOOK_REJECTED` / `HOOK_FAILED` | 业务联动钩子校验未通过而拦截操作，或同步钩子/外部函数执行失败并回滚 |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | 缺少“管理审批流程”或对应审批权限，或该高风险操作仅允许人执行 |
+| `KEY_EXISTS` | 审批标识（key）已被占用，请更换其他标识 |

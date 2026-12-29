@@ -30,6 +30,10 @@
       "path": "manage"
     },
     {
+      "type": "folder",
+      "path": "reference"
+    },
+    {
       "type": "page",
       "path": "faq"
     }

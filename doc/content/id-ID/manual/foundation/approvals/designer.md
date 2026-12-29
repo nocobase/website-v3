@@ -83,7 +83,7 @@ Pada node persetujuan atau penanganan, klik **Add people**. Anda dapat menggabun
 ![Pengaturan node tinjauan manajer: menu Add people yang terbuka dengan tiga kelompok opsi, di sebelah Preview users](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee-20261225.webp)
 
 > [!NOTE]
-> Pertahankan persetujuan yang memilih penangan berdasarkan departemen atau atasan di dalam desainer. Persetujuan jenis ini belum dapat di-build bersama repositori aplikasi; lihat [Memilih orang berdasarkan departemen atau atasan](../../../core/using-plugins/approvals/files.md).
+> Pertahankan persetujuan yang memilih penangan berdasarkan departemen atau atasan di dalam desainer pada lingkungan target. Pemeriksaan offline dan build repositori tidak memuat plugin departemen serta ID departemen berbeda di tiap lingkungan, sehingga aturan ini tidak dapat di-build bersama repositori aplikasi; lihat [Isolasi lingkungan untuk alur dan penangan](reference/files.md#isolasi-lingkungan-untuk-alur-dan-penangan).
 
 <span id="replace-a-person"></span>
 ### Mengganti seseorang
@@ -106,7 +106,7 @@ Saat beberapa orang menyetujui secara bersamaan, tentukan syarat agar langkah di
 
 ### Tindakan yang diizinkan dan jangkauan orang
 
-Atur satu per satu apakah langkah ini dapat menolak, mengembalikan, mengalihkan, mendelegasikan, dan menambahkan penandatangan, serta apakah komentar wajib diisi. Jika aplikasi memiliki [tindakan persetujuan kustom](../../../core/using-plugins/approvals/actions.md), aktifkan juga di sini.
+Atur satu per satu apakah langkah ini dapat menolak, mengembalikan, mengalihkan, mendelegasikan, dan menambahkan penandatangan, serta apakah komentar wajib diisi. Jika aplikasi memiliki [tindakan persetujuan kustom](reference/extensions.md#tindakan-persetujuan-kustom), aktifkan juga di sini.
 
 Klik **Set people** untuk membatasi siapa yang dapat menerima pengalihan, ditambahkan sebagai penandatangan, atau mengambil alih tugas melalui penugasan ulang administrator dan serah terima tugas. Anda dapat menetapkan jangkauan bawaan untuk seluruh persetujuan pada node Start (termasuk **Exclude the applicant**) dan menimpanya pada langkah tertentu; "Specific users" dalam jangkauan disimpan terpisah di tiap lingkungan.
 
@@ -124,7 +124,7 @@ Pada tab Fields di sebuah node, atur setiap field menjadi tersembunyi, hanya-bac
 
 ### Halaman node kustom
 
-Untuk tata letak kolom, pengelompokan, atau petunjuk langsung, klik **Customize the interface with the Agent** pada tab Interface di node, atau minta developer menulis [halaman formulir kustom](../../../core/using-plugins/approvals/form-pages.md).
+Untuk tata letak kolom, pengelompokan, atau petunjuk langsung, klik **Customize the interface with the Agent** pada tab Interface di node, atau minta Agen lokal mengelolanya. Untuk izin, pratinjau, dan batasan, lihat [Batasan dan fallback halaman formulir kustom](reference/form-pages.md) (untuk penyiapan host dan API developer, lihat [Pengembangan halaman formulir kustom](reference/form-pages.md)).
 
 Jika halaman kustom gagal dimuat, formulir standar akan digunakan secara otomatis agar penangan tetap dapat menyelesaikan persetujuan.
 
@@ -146,8 +146,8 @@ Desain alur memiliki dua tampilan tambahan untuk memeriksa persetujuan. Keduanya
 
 Sumber pada kedua tampilan ini bersifat hanya-baca, jadi serahkan perubahan hook event dan logika kode kepada Agen online atau lokal. Hanya `flow.json` yang dapat disesuaikan melalui panel node di sebelah kanan.
 
-- **Events**: menampilkan daftar hal yang dilakukan persetujuan secara otomatis pada setiap momen serta tabel yang dibaca atau ditulis. Aktifkan **Defined only** untuk menyembunyikan momen yang tidak digunakan. Untuk mengubahnya, klik **Ask the Agent to change it**.
-- **Code**: menampilkan setiap file milik persetujuan, lengkap dengan pencarian dan perbandingan terhadap versi saat ini. Ketika `flow.json` dibuka, pengaturan node yang sesuai muncul di sebelah kanan.
+- **Events**: menampilkan daftar hal yang dilakukan persetujuan secara otomatis pada setiap momen serta tabel yang dibaca atau ditulis. Aktifkan **Defined only** untuk menyembunyikan momen yang tidak digunakan. Untuk mengubahnya, klik **Ask the Agent to change it**; lihat [Mekanisme dan batasan hook data bisnis](reference/hooks.md) untuk momen pemicu dan poin pemeriksaan.
+- **Code**: menampilkan setiap file milik persetujuan, lengkap dengan pencarian dan perbandingan terhadap versi saat ini; lihat [Tata letak paket persetujuan](reference/files.md) untuk fungsi setiap file. Ketika `flow.json` dibuka, pengaturan node yang sesuai muncul di sebelah kanan.
 
 ![Tampilan Events, menampilkan tindakan otomatis berdasarkan momen, lengkap dengan pemicu dan tabel yang dibaca atau ditulis](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-events-20261225.webp)
 
@@ -157,7 +157,7 @@ Sumber pada kedua tampilan ini bersifat hanya-baca, jadi serahkan perubahan hook
 2. **Simulasikan**: masukkan beberapa set data yang umum untuk melihat langkah mana saja yang dilalui dan siapa yang menanganinya. Simulasi tidak membuat permohonan nyata.
 3. **Jalankan pengujian**: buka **More actions › Test results** lalu klik **Run tests** untuk memastikan aturan yang ada tetap berlaku.
 
-Setelah semuanya lulus, klik **Use this version**.
+Setelah semuanya lulus, klik **Use this version**; untuk langkah lengkap perbandingan, pergantian versi, dan rollback, lihat [Verifikasi sebelum digunakan](versions.md#verifikasi-sebelum-digunakan).
 
 ![Simulasi pengajuan: setelah Anda memasukkan data, langkah dan penangan yang dilalui akan ditampilkan](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-sim-20261225.webp)
 

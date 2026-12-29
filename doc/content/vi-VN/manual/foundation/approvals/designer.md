@@ -10,7 +10,7 @@ Chúng tôi khuyến nghị dùng agent trước để xây dựng quy trình ph
 - **Tinh chỉnh cục bộ nhanh và chắc chắn hơn**: đổi tên quy trình, thay người xử lý, sửa quyền một trường duy nhất, chỉnh nội dung thông báo hay tải lên mẫu in Word thường nhanh và dễ kiểm soát trên giao diện hơn là trao đổi qua chat.
 - **Xem trước và chạy thử ngay lập tức**: xem trước danh sách người xử lý cho bất kỳ người đề xuất nào, mô phỏng đường đi của yêu cầu và chạy kiểm thử tự động trước khi đưa vào vận hành.
 
-Trình thiết kế luồng đi kèm bản Pro; xem [Cài đặt Pro](quickstart.md#install-pro-optional).
+Trình thiết kế luồng đi kèm bản Pro; xem [Cài đặt Pro](quickstart.md#cài-đặt-pro-tùy-chọn).
 
 Trên tab Flows của **System settings › Approvals**, nhấn vào một quy trình phê duyệt để mở trình thiết kế, hoặc nhấn **New approval** để tạo mới từ đầu. Mọi thay đổi được lưu tự động vào phiên bản hiển thị trên thanh tiêu đề. Việc chỉnh sửa yêu cầu trình duyệt trên máy tính; trình duyệt di động chỉ hỗ trợ xem.
 
@@ -22,7 +22,7 @@ Trên tab Flows của **System settings › Approvals**, nhấn vào một quy t
 | Đang dùng, nhưng chưa có yêu cầu nào | Có, áp dụng từ yêu cầu tiếp theo |
 | Đã từng có yêu cầu | Không, cần sao chép trước |
 
-Nhấn **Copy as new version** rồi chỉnh sửa trên bản sao. Các yêu cầu mới chỉ đi theo phiên bản này sau khi có người chọn [sử dụng phiên bản](versions.md#switch-and-roll-back).
+Nhấn **Copy as new version** rồi chỉnh sửa trên bản sao. Các yêu cầu mới chỉ đi theo phiên bản này sau khi có người chọn [sử dụng phiên bản](versions.md#chuyển-đổi-và-rollback-phiên-bản).
 
 <span id="basic-information"></span>
 ## Thông tin cơ bản
@@ -83,7 +83,7 @@ Trên nút phê duyệt hoặc nút xử lý, nhấn **Add people**. Bạn có t
 ![Thiết lập nút quản lý duyệt: menu Add people đang mở với ba nhóm tùy chọn, đặt cạnh nút Preview users](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee-20261225.webp)
 
 > [!NOTE]
-> Các quy trình chọn người theo phòng ban hoặc cấp trên hiện nên giữ và chỉnh sửa trực tiếp trong trình thiết kế, vì chưa hỗ trợ build từ kho mã nguồn ứng dụng; xem thêm [Chọn người theo phòng ban hoặc cấp trên](../../../core/using-plugins/approvals/files.md).
+> Hãy duy trì các quy trình chọn người theo phòng ban hoặc cấp trên trực tiếp trong trình thiết kế của môi trường đích. Bước kiểm tra ngoại tuyến và quá trình build kho mã nguồn không nạp plugin phòng ban, đồng thời ID phòng ban khác nhau giữa các môi trường nên các quy tắc này không thể build cùng kho mã nguồn ứng dụng; xem [Cô lập môi trường cho luồng và người xử lý](reference/files.md#cô-lập-môi-trường-cho-luồng-và-người-xử-lý).
 
 <span id="replace-a-person"></span>
 ### Thay thế một người dùng
@@ -92,7 +92,7 @@ Khi có nhân sự chuyển vị trí, nhấn **Replace a person** trong góc nh
 
 - Thay đổi chỉ áp dụng cho phiên bản đang mở; các phiên bản khác và quy trình khác không bị ảnh hưởng.
 - Chỉ những người được chỉ định trực tiếp mới bị thay thế; quy tắc theo vai trò và phòng ban giữ nguyên.
-- Các yêu cầu đang chạy vẫn ở chỗ người xử lý ban đầu; nếu cần chuyển giao, hãy dùng tính năng [bàn giao tác vụ](manage.md#task-handover).
+- Các yêu cầu đang chạy vẫn ở chỗ người xử lý ban đầu; nếu cần chuyển giao, hãy dùng tính năng [bàn giao tác vụ](manage.md#bàn-giao-tác-vụ).
 
 ### Phương thức phê duyệt
 
@@ -106,7 +106,7 @@ Khi có nhiều người cùng duyệt ở một bước, chọn tiêu chí đ�
 
 ### Thao tác được phép và phạm vi nhân sự
 
-Thiết lập riêng cho từng bước xem có được phép từ chối, trả về, chuyển tiếp, ủy quyền hay thêm người ký không, và có bắt buộc nhập nhận xét không. Nếu ứng dụng có [thao tác phê duyệt tùy chỉnh](../../../core/using-plugins/approvals/actions.md), bạn cũng bật tại đây.
+Thiết lập riêng cho từng bước xem có được phép từ chối, trả về, chuyển tiếp, ủy quyền hay thêm người ký không, và có bắt buộc nhập nhận xét không. Nếu ứng dụng có [thao tác phê duyệt tùy chỉnh](reference/extensions.md#thao-tác-phê-duyệt-tùy-chỉnh), bạn cũng bật tại đây.
 
 Nhấn **Set people** để giới hạn danh sách người có thể nhận chuyển tiếp, được thêm làm người ký hoặc tiếp nhận tác vụ khi quản trị viên gán lại hay bàn giao. Bạn có thể đặt phạm vi mặc định cho cả quy trình tại nút bắt đầu (bao gồm tùy chọn **Exclude the applicant**) rồi ghi đè riêng cho từng bước; danh sách "Specific users" trong phạm vi này được lưu tách biệt theo từng môi trường.
 
@@ -124,14 +124,14 @@ Trên tab Fields của một nút, đặt trạng thái cho từng trường là
 
 ### Trang biểu mẫu tùy chỉnh cho nút
 
-Khi cần bố cục nhiều cột, gom nhóm trường hoặc gợi ý nhập liệu trực tiếp, nhấn **Customize the interface with the Agent** trên tab Interface của nút, hoặc nhờ lập trình viên viết [trang biểu mẫu tùy chỉnh](../../../core/using-plugins/approvals/form-pages.md).
+Khi cần bố cục nhiều cột, gom nhóm trường hoặc gợi ý nhập liệu trực tiếp, nhấn **Customize the interface with the Agent** trên tab Interface của nút, hoặc yêu cầu agent cục bộ duy trì. Về phân quyền, xem trước và các giới hạn, xem [Ranh giới và cơ chế dự phòng của trang biểu mẫu tùy chỉnh](reference/form-pages.md) (về thiết lập host và API cho lập trình viên, xem [Phát triển trang biểu mẫu tùy chỉnh](reference/form-pages.md)).
 
 Nếu trang tùy chỉnh tải lỗi, hệ thống tự động quay về biểu mẫu chuẩn để người xử lý vẫn hoàn tất phê duyệt được bình thường.
 
 <span id="notification-overrides"></span>
 ## Ghi đè thông báo
 
-Nếu không thiết lập riêng, quy trình phê duyệt sẽ dùng [thông báo mặc định](manage.md#default-notifications) của toàn ứng dụng. Để thay đổi người nhận, kênh gửi hoặc nội dung, bạn có thể ghi đè ở một trong hai nơi:
+Nếu không thiết lập riêng, quy trình phê duyệt sẽ dùng [thông báo mặc định](manage.md#thông-báo-mặc-định) của toàn ứng dụng. Để thay đổi người nhận, kênh gửi hoặc nội dung, bạn có thể ghi đè ở một trong hai nơi:
 
 - **Toàn quy trình**: tab Notifications của trình thiết kế.
 - **Một bước cụ thể**: tab Notifications của từng nút, có độ ưu tiên cao hơn thiết lập toàn quy trình.
@@ -146,8 +146,8 @@ Phần thiết kế luồng có thêm hai góc nhìn để kiểm tra chi tiết
 
 Mã nguồn trong cả hai góc nhìn đều ở chế độ chỉ đọc, nên mọi chỉnh sửa với hook sự kiện và code logic hãy giao cho agent trực tuyến hoặc agent cục bộ. Riêng `flow.json` có thể điều chỉnh gián tiếp qua bảng thiết lập nút ở bên phải.
 
-- **Events**: liệt kê các hành động tự động mà quy trình thực hiện tại từng thời điểm cùng danh sách bảng dữ liệu được đọc hoặc ghi. Bật **Defined only** để ẩn các mốc chưa sử dụng. Khi cần thay đổi, nhấn **Ask the Agent to change it**.
-- **Code**: hiển thị toàn bộ tệp của quy trình phê duyệt, hỗ trợ tìm kiếm và xem khác biệt so với phiên bản hiện tại. Khi mở `flow.json`, thiết lập của nút tương ứng sẽ hiện ở bên phải.
+- **Events**: liệt kê các hành động tự động mà quy trình thực hiện tại từng thời điểm cùng danh sách bảng dữ liệu được đọc hoặc ghi. Bật **Defined only** để ẩn các mốc chưa sử dụng. Khi cần thay đổi, nhấn **Ask the Agent to change it**; xem [Cơ chế và ranh giới của hook dữ liệu nghiệp vụ](reference/hooks.md) để biết các mốc kích hoạt và điểm cần rà soát.
+- **Code**: hiển thị toàn bộ tệp của quy trình phê duyệt, hỗ trợ tìm kiếm và xem khác biệt so với phiên bản hiện tại; xem [Cấu trúc gói phê duyệt](reference/files.md) để biết vai trò của từng tệp. Khi mở `flow.json`, thiết lập của nút tương ứng sẽ hiện ở bên phải.
 
 ![Góc nhìn Events liệt kê các hành động tự động theo từng thời điểm, kèm sự kiện kích hoạt và các bảng dữ liệu được đọc hoặc ghi](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-events-20261225.webp)
 
@@ -157,7 +157,7 @@ Mã nguồn trong cả hai góc nhìn đều ở chế độ chỉ đọc, nên 
 2. **Mô phỏng**: nhập một vài bộ dữ liệu mẫu tiêu biểu để xem yêu cầu đi qua bước nào và ai xử lý. Thao tác này không tạo yêu cầu thật.
 3. **Chạy kiểm thử**: mở **More actions › Test results** và nhấn **Run tests** để xác nhận các quy tắc sẵn có vẫn chạy đúng.
 
-Khi mọi mục đều đạt, nhấn **Use this version**.
+Khi mọi mục đều đạt, nhấn **Use this version**; để xem đầy đủ các bước so sánh, chuyển đổi và rollback, xem [Kiểm chứng trước khi đưa vào vận hành](versions.md#kiểm-chứng-trước-khi-đưa-vào-vận-hành).
 
 ![Mô phỏng gửi yêu cầu: sau khi nhập dữ liệu, hệ thống hiển thị các bước và người xử lý mà yêu cầu sẽ đi qua](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-sim-20261225.webp)
 

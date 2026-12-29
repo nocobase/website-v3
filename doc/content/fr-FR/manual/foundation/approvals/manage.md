@@ -87,22 +87,31 @@ Points d'attention :
 <span id="default-notifications"></span>
 ## Notifications par défaut
 
-Les éditions Community et Pro partagent les notifications par défaut de l'application, modifiables dans **System settings › Notifications › Notification templates**. Huit modèles intégrés sont disponibles :
+Les éditions Community et Pro utilisent toutes deux les notifications par défaut de l'application, modifiables par langue dans le groupe **Approvals** de **System settings › Notifications › Notification templates**. Les modifications prennent effet immédiatement pour tous les envois ultérieurs, y compris pour les demandes en cours ; le bouton **Restore built-in text** rétablit le texte d'origine.
 
-| Notification | Destinataires |
-| --- | --- |
-| New task | Intervenants |
-| Copy | Personnes en copie |
-| Approved | Demandeur |
-| Rejected | Demandeur |
-| Returned for changes | Demandeur |
-| Terminated | Demandeur |
-| Missing assignee (Pro) | Administrateurs |
-| Reminder (Pro) | Intervenants |
+- **Canaux** : notifications dans l'application, e-mail et web push par défaut ; les copies n'envoient pas d'e-mail par défaut.
+- **Surcharges par flux et par nœud (Pro)** : surchargez les modèles par défaut [par flux ou par nœud](designer.md#surcharges-de-notifications) dans le concepteur, les réglages de nœud prévalant sur ceux du flux.
 
-- **Canaux** : notifications dans l'application, e-mail et web push par défaut. Les copies n'envoient pas d'e-mail par défaut.
-- **Langue** : chaque destinataire reçoit la notification dans sa langue préférée ; le texte de chaque langue s'enregistre séparément.
-- **Permissions des champs** : les champs qu'un destinataire n'est pas autorisé à voir à cette étape sont omis de la notification.
-- **Portée d'une modification** : les demandes déjà en cours adoptent immédiatement le nouveau texte. Le bouton **Restore built-in text** rétablit le texte d'origine.
+### Événements de notification intégrés
 
-En édition Pro, vous pouvez [surcharger les notifications pour un flux ou un nœud précis](designer.md#notification-overrides).
+| Notification (clé d'événement) | Moment d'envoi | Destinataires | Surcharge par nœud (Pro) |
+| --- | --- | --- | --- |
+| New task (`todo`) | Une tâche devient traitable, y compris signataire séquentiel suivant, transfert ou assignation | Intervenant de la tâche | Approbation, Traitement |
+| Reminder (`urge`, Pro) | Une relance est enregistrée | Intervenant relancé | Approbation, Traitement |
+| Missing assignee (`unassigned`, Pro) | Aucun intervenant trouvé et le flux transmet aux administrateurs | Administrateurs de validation | Approbation, Traitement |
+| Copy (`cc`) | Un nœud de copie diffuse les copies | Destinataires en copie | Copie |
+| Approved (`approved`) | Demande approuvée | Demandeur | — |
+| Rejected (`rejected`) | Demande rejetée | Demandeur | — |
+| Returned for changes (`returned`) | Demande renvoyée au demandeur pour correction | Demandeur | — |
+| Terminated (`terminated`) | Demande interrompue par un administrateur | Demandeur | — |
+
+- Les retraits et annulations initiés par le demandeur n'envoient aucune notification de résultat.
+- Pour ajouter des événements de notification personnalisés (tels que des rappels d'échéance ou des notifications d'actions personnalisées), consultez [Référence développeur › Enregistrer des événements de notification personnalisés](reference/extensions.md#événements-de-notification-personnalisés).
+
+### Variables de modèle et visibilité des champs
+
+Les titres et corps de notification acceptent des variables dynamiques :
+
+- **Métadonnées de la demande et de l'étape** : `{{document.title}}`, `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}` et `{{actor.nickname}}`.
+- **Champs du formulaire** : `{{values.<field>}}`, restreints aux champs visibles par le destinataire à cette étape ; les champs masqués au destinataire n'apparaissent jamais dans la notification.
+- **Localisation et clés de traduction** : chaque destinataire reçoit le modèle dans sa langue préférée (enregistrée séparément pour chaque langue) ; conservez les clés de traduction existantes lors du renommage ou du déplacement de nœuds afin que les surcharges de nœud restent rattachées.

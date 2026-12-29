@@ -26,7 +26,7 @@ Der Agent aktiviert das Approvals-Plugin, erstellt die Freigabe, führt Prüfung
 
 Bitten Sie den Agenten abschließend, die Anwendung neu zu starten – danach erscheint die neue Freigabe in der Freigabeverwaltung.
 
-Wenn Sie zunächst nur das Plugin aktivieren möchten, sagen Sie „Aktiviere das Approvals-Plugin für mich“. Um die Befehle selbst auszuführen, siehe [Manuell installieren und registrieren](../../../core/using-plugins/approvals/index.md).
+Wenn Sie zunächst nur das Plugin aktivieren möchten, sagen Sie „Aktiviere das Approvals-Plugin für mich“. Um die Befehle selbst auszuführen, siehe [Manuell installieren und registrieren](reference/cli.md#manuell-installieren-und-registrieren).
 
 ## Die Freigabe aktivieren
 
@@ -59,7 +59,7 @@ Im nächsten Schritt erfahren Sie, wie Sie [einen Ablauf für reale Geschäftssz
 Installieren Sie Pro, sobald Sie den visuellen Designer, den Online-Agenten, Weiterleitungen, Vertretungen oder Druckvorlagen benötigen. Voraussetzungen:
 
 - eine kommerzielle NocoBase-Lizenz;
-- [die eingerichtete kommerzielle Paket-Registry](../../../core/developing-apps/overview.md) auf dem Rechner, auf dem der Agent läuft. Administratoren sollten das Token direkt selbst konfigurieren und es niemals an den Agenten senden.
+- die eingerichtete kommerzielle Paket-Registry auf dem Rechner, auf dem der Agent läuft (siehe [Versions-Upgrades](../../operations/upgrade.md)). Administratoren sollten das Token direkt selbst konfigurieren und es niemals an den Agenten senden.
 
 Weisen Sie den Agenten anschließend an:
 

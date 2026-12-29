@@ -22,10 +22,13 @@ Nếu chỉ cần một người đánh dấu xác nhận cho bản ghi, một t
 
 ## Cách phê duyệt vận hành
 
+- **Một lõi, hai quy trình làm việc**: Community và Pro dùng chung lõi phê duyệt và định dạng gói phê duyệt. Community sử dụng agent cục bộ trong kho mã nguồn ứng dụng cùng bàn giao bằng Git; Pro bổ sung trình thiết kế luồng trên trình duyệt, agent trực tuyến và các tính năng cộng tác doanh nghiệp ngay trên cùng một lõi đó.
 - **Điều phối bằng agent**: bạn mô tả yêu cầu nghiệp vụ bằng ngôn ngữ tự nhiên; agent cục bộ hoặc agent trực tuyến sẽ thiết kế biểu mẫu, luồng xử lý, người xử lý và phân quyền trường, sau đó chạy kiểm tra và kiểm thử trước khi bàn giao để bạn rà soát.
 - **Phiên bản đã dùng sẽ không bị sửa đổi**: một khi phiên bản đã phát sinh yêu cầu, phiên bản đó không thể chỉnh sửa nữa mà mọi thay đổi sẽ đi vào phiên bản mới. Các yêu cầu đã gửi vẫn chạy hết theo quy tắc ban đầu.
-- **Có thể liên kết dữ liệu nghiệp vụ**: dữ liệu yêu cầu được lưu tách biệt nên bạn không cần tạo sẵn bảng nghiệp vụ trước. Khi cần, các hook sẽ đọc hoặc ghi dữ liệu nghiệp vụ tại thời điểm gửi, phê duyệt, hủy hoặc các mốc sự kiện khác. Việc viết hook và đồng bộ với hệ thống bên ngoài yêu cầu Pro; bản Community chỉ chạy các hook được bàn giao sẵn trong kho mã nguồn và thao tác trên bảng nghiệp vụ cục bộ.
+- **Có thể liên kết dữ liệu nghiệp vụ**: dữ liệu yêu cầu được lưu tách biệt nên bạn không cần tạo sẵn bảng nghiệp vụ trước. Khi cần, các hook sẽ đọc hoặc ghi dữ liệu nghiệp vụ tại thời điểm gửi, phê duyệt, hủy hoặc các mốc sự kiện khác. Lõi bản Community chạy được các hook bàn giao cùng kho mã nguồn thao tác trên bảng nghiệp vụ cục bộ; góc nhìn Events trực tuyến, viết hook bằng agent và đồng bộ với hệ thống bên ngoài yêu cầu Pro.
 - **Con người luôn giữ quyền quyết định**: agent có thể tạo, chỉnh sửa và kiểm thử quy trình phê duyệt. Tuy nhiên, việc bật phê duyệt, chuyển sang phiên bản mới cũng như duyệt hay từ chối yêu cầu luôn do con người trực tiếp thực hiện.
+
+Về cấu trúc gói phê duyệt, các đảm bảo về dữ liệu và phân quyền, cũng như ranh giới CLI, xem [Tài liệu tham khảo lập trình › Tệp gói phê duyệt](reference/files.md).
 
 ## Community và Pro
 
@@ -39,7 +42,7 @@ Mẫu ứng dụng mặc định đi kèm tính năng phê duyệt của bản C
 | Nhiều người phê duyệt | Một người bất kỳ, tất cả, theo thứ tự | Theo tỷ lệ hoặc số lượng, gộp bước duyệt trùng |
 | Khi trống người xử lý | Thao tác báo lỗi | Chuyển quản trị viên xử lý, tự động duyệt |
 | Xử lý yêu cầu | Duyệt, từ chối, trả về, nhận xét | Chuyển tiếp, thêm người ký, nhắc duyệt, ủy quyền |
-| Dữ liệu nghiệp vụ | Chạy hook bảng cục bộ đã bàn giao | Viết hook, đồng bộ hệ thống bên ngoài |
+| Dữ liệu nghiệp vụ | Chạy hook bảng cục bộ đã bàn giao | Góc nhìn Events trực tuyến, skill viết hook, đồng bộ hệ thống bên ngoài |
 | Xuất dữ liệu | Xem trực tuyến | In ấn, mẫu Word, xuất CSV |
 | Phiên bản | Lịch sử, chuyển đổi, xóa | Sao chép, so sánh, nhập, xuất |
 | Quản trị | Xem tất cả, chấm dứt yêu cầu | Gán lại, chỉ định người xử lý, bàn giao tác vụ |
@@ -49,7 +52,7 @@ Mẫu ứng dụng mặc định đi kèm tính năng phê duyệt của bản C
 
 1. **Mô tả nhu cầu**: cho agent biết ai là người tạo yêu cầu, ai phê duyệt và theo điều kiện nào, để agent [tạo quy trình phê duyệt](quickstart.md).
 2. **Điều chỉnh luồng**: tiếp tục [yêu cầu agent chỉnh sửa](design-with-agent.md), hoặc sửa trực tiếp trong [trình thiết kế](designer.md) của bản Pro.
-3. **Rà soát và kích hoạt**: kiểm tra lại luồng, người xử lý và kết quả kiểm thử, sau đó [bật quy trình phê duyệt](versions.md#enable-an-approval).
+3. **Rà soát và kích hoạt**: kiểm tra lại luồng, người xử lý và kết quả kiểm thử, sau đó [bật quy trình phê duyệt](versions.md#bật-quy-trình-phê-duyệt).
 4. **Gửi và xử lý yêu cầu**: người đề xuất và người xử lý làm việc trong [trung tâm phê duyệt](center.md).
 
 ## Tài liệu theo vai trò
@@ -57,7 +60,7 @@ Mẫu ứng dụng mặc định đi kèm tính năng phê duyệt của bản C
 | Vai trò | Nên đọc |
 | --- | --- |
 | Mới làm quen với phê duyệt | [Bắt đầu nhanh](quickstart.md) |
-| Người đề xuất và người xử lý | [Trung tâm phê duyệt](center.md), [Câu hỏi thường gặp](faq.md) |
 | Người thiết kế luồng | [Thiết kế cùng Agent](design-with-agent.md), [Trình thiết kế luồng](designer.md), [Phiên bản và phát hành](versions.md) |
-| Quản trị viên phê duyệt | [Quản lý phê duyệt](manage.md), [Câu hỏi thường gặp](faq.md) |
-| Lập trình viên ứng dụng | [Tài liệu lập trình phê duyệt](../../../core/using-plugins/approvals/index.md) |
+| Quản trị viên phê duyệt | [Quản lý phê duyệt](manage.md), [Trung tâm phê duyệt](center.md), [Câu hỏi thường gặp](faq.md) |
+| Cơ chế bên trong và khắc phục sự cố | [Tài liệu tham khảo lập trình › Tệp gói phê duyệt](reference/files.md), [Câu hỏi thường gặp](faq.md) |
+| Lập trình viên ứng dụng và plugin | [Tài liệu tham khảo lập trình › Phát triển mở rộng](reference/extensions.md) |

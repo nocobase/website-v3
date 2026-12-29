@@ -76,3 +76,33 @@ Dialog konfirmasi di Pro mencantumkan akses data yang ditambahkan atau dihapus. 
 ### Setelah serah terima tugas, orang sebelumnya masih menerima persetujuan baru
 
 [Serah terima tugas](manage.md#task-handover) hanya memindahkan tugas yang sudah ada. Sesuaikan juga peran orang tersebut, dan jika sebuah alur mencantumkannya secara langsung, [ganti orang tersebut](designer.md#replace-a-person) di alur terkait.
+
+## Pemecahan masalah konfigurasi dan startup
+
+### `config check` menyatakan `approvals` bukan bagian yang dikenal
+
+Bagian konfigurasi persetujuan belum terdaftar (`config set` juga melaporkan `UNKNOWN_KEY`). Dari direktori root aplikasi, jalankan ulang `pnpm nocobase plugin register approvals` (atau `pnpm nocobase plugin register approvals approvals-pro` untuk Pro) guna mendaftarkan bagian konfigurasi tersebut.
+
+### Perubahan pada `approvals` di `config.yml` tidak berpengaruh
+
+Variabel lingkungan `APPROVALS_*` yang sesuai (seperti `APPROVALS_UI_PACKAGES` atau `APPROVALS_DIR`) sudah ditetapkan di lingkungan dan menggantikan nilai `config.yml` sepenuhnya. Perbarui atau hapus penetapan variabel lingkungan tersebut lalu restart aplikasi.
+
+### Startup gagal dengan pesan `APPROVALS_… is set but empty`
+
+Variabel lingkungan didefinisikan dengan string kosong. Nilai kosong tidak mempertahankan `config.yml` maupun jatuh kembali ke nilai bawaan dan mencegah aplikasi berjalan. Hapus penetapan variabel tersebut atau berikan nilai yang valid, lalu restart.
+
+## Kode kesalahan umum
+
+Tabel berikut mencantumkan kode kesalahan runtime yang mungkin Anda temui selama penggunaan sehari-hari, administrasi, atau deployment. Untuk kode kesalahan penulisan paket persetujuan, tipe hook, dan kompilasi halaman formulir kustom, lihat [Referensi developer › Kode kesalahan pengembangan dan kompilasi](reference/cli.md#kode-kesalahan-pengembangan-dan-kompilasi).
+
+| Kode kesalahan | Arti dan tindakan |
+| --- | --- |
+| `NOT_INITIATOR` / `NOT_PARTICIPANT` / `APPROVAL_DISABLED` | Di luar cakupan inisiator, bukan peserta atau pemirsa permohonan, atau persetujuan sedang nonaktif |
+| `ACTION_NOT_ALLOWED` / `WITHDRAW_NOT_ALLOWED` / `COMMENT_REQUIRED` / `FIELD_NOT_WRITABLE` | Tindakan dinonaktifkan pada node, aturan penarikan melarang penarikan, komentar wajib kosong, atau field hanya-baca/tersembunyi ikut dikirim |
+| `URGE_TOO_FREQUENT` / `DOCUMENT_CHANGED` / `APPROVAL_BUSY` | Sudah diingatkan dalam satu jam terakhir (Pro), permohonan diubah oleh orang lain (muat ulang lalu coba lagi), atau proses impor/pergantian versi sedang berlangsung |
+| `NO_ASSIGNEE` | Tidak ada penangan yang ditemukan dan kebijakan penangan kosong diatur ke gagal; isi peran atau penangan lalu coba lagi |
+| `ENV_MISSING` / `ENV_UNUSED` | Ada langkah yang belum memiliki penangan di lingkungan ini (tetapkan sebelum mengaktifkan), atau file pengguna masih berisi entri yang tidak terpakai |
+| `VERSION_ACTIVE` / `VERSION_FROZEN` | Versi aktif tidak dapat diedit langsung oleh Agen, dan versi yang sudah digunakan bersifat tetap; salin ke versi baru terlebih dahulu |
+| `HOOK_REJECTED` / `HOOK_FAILED` | Validasi hook data bisnis menolak tindakan, atau hook sinkron/fungsi eksternal gagal dan di-rollback |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Kurang izin "Manage approval flows" atau izin yang diperlukan, atau tindakan berisiko tinggi tersebut khusus manusia |
+| `KEY_EXISTS` | Key persetujuan sudah digunakan; pilih key lain |

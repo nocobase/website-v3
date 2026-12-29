@@ -83,7 +83,7 @@ Klicken Sie in einem Freigabe- oder Bearbeitungsknoten auf **Add people**. Mehre
 ![Einstellungen des Knotens Manager-Prüfung: das geöffnete Menü Add people mit seinen drei Optionsgruppen neben Preview users](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee-20261225.webp)
 
 > [!NOTE]
-> Belassen Sie Freigaben, die Bearbeiter nach Abteilung oder Führungskraft ermitteln, im Designer. Sie können derzeit noch nicht über das Anwendungs-Repository gebaut werden; siehe [Personen nach Abteilung oder Führungskraft wählen](../../../core/using-plugins/approvals/files.md).
+> Pflegen Sie Freigaben, die Bearbeiter nach Abteilung oder Führungskraft ermitteln, im Designer der Zielumgebung. Offline-Prüfungen und Repository-Builds laden das Abteilungs-Plugin nicht, und Abteilungs-IDs unterscheiden sich je Umgebung – diese Regeln lassen sich daher nicht über das Anwendungs-Repository bauen; siehe [Umgebungsisolation für Abläufe und Bearbeiter](reference/files.md#umgebungsisolation-für-abläufe-und-bearbeiter).
 
 <span id="replace-a-person"></span>
 ### Eine Person ersetzen
@@ -106,7 +106,7 @@ Wenn mehrere Personen gemeinsam freigeben, legen Sie fest, wann ein Schritt als 
 
 ### Zulässige Aktionen und Personenkreis
 
-Legen Sie einzeln fest, ob in diesem Schritt abgelehnt, zurückgewiesen, weitergeleitet, delegiert und ein Mitzeichner hinzugefügt werden darf und ob ein Kommentar verpflichtend ist. Verfügt die Anwendung über [benutzerdefinierte Freigabeaktionen](../../../core/using-plugins/approvals/actions.md), aktivieren Sie diese ebenfalls hier.
+Legen Sie einzeln fest, ob in diesem Schritt abgelehnt, zurückgewiesen, weitergeleitet, delegiert und ein Mitzeichner hinzugefügt werden darf und ob ein Kommentar verpflichtend ist. Verfügt die Anwendung über [benutzerdefinierte Freigabeaktionen](reference/extensions.md#benutzerdefinierte-freigabeaktionen), aktivieren Sie diese ebenfalls hier.
 
 Klicken Sie auf **Set people**, um einzugrenzen, wer Weiterleitungen empfangen, als Mitzeichner hinzugefügt werden oder Aufgaben über eine Administrator-Neuzuweisung bzw. Aufgabenübergabe übernehmen darf. Am Startknoten können Sie einen Standard-Personenkreis für die gesamte Freigabe festlegen (einschließlich **Exclude the applicant**) und diesen bei einzelnen Schritten überschreiben; „Specific users“ innerhalb eines Personenkreises werden je Umgebung separat gespeichert.
 
@@ -124,7 +124,7 @@ Stellen Sie im Tab **Fields** eines Knotens jedes Feld auf verborgen, schreibges
 
 ### Benutzerdefinierte Knotenseiten
 
-Für mehrspaltige Layouts, Gruppierungen oder Live-Hinweise klicken Sie im Tab **Interface** des Knotens auf **Customize the interface with the Agent**, oder lassen Sie eine [eigene Formularseite](../../../core/using-plugins/approvals/form-pages.md) entwickeln.
+Für mehrspaltige Layouts, Gruppierungen oder Live-Hinweise klicken Sie im Tab **Interface** des Knotens auf **Customize the interface with the Agent** oder beauftragen einen lokalen Agenten mit der Pflege. Zu Berechtigungen, Vorschau und Grenzen siehe [Grenzen und Fallback eigener Formularseiten](reference/form-pages.md) (zu Host-Einrichtung und Entwickler-APIs siehe [Entwicklung eigener Formularseiten](reference/form-pages.md)).
 
 Falls eine benutzerdefinierte Seite nicht geladen werden kann, greift automatisch das Standardformular, sodass Bearbeiter den Vorgang dennoch abschließen können.
 
@@ -146,8 +146,8 @@ Im Bereich **Flow design** stehen zwei zusätzliche Ansichten zur Prüfung einer
 
 Der Quelltext in beiden Ansichten ist schreibgeschützt – Änderungen an Ereignis-Hooks und Code-Logik überlassen Sie dem Online- oder einem lokalen Agenten. Lediglich `flow.json` lässt sich im rechten Knotenpanel direkt anpassen.
 
-- **Events**: Zeigt, was die Freigabe zu welchem Zeitpunkt automatisch ausführt und welche Tabellen dabei gelesen oder beschrieben werden. Aktivieren Sie **Defined only**, um ungenutzte Zeitpunkte auszublenden. Für Änderungen klicken Sie auf **Ask the Agent to change it**.
-- **Code**: Zeigt alle Dateien der Freigabe samt Suche und Unterschieden zur aktuellen Version. Ist `flow.json` geöffnet, erscheinen rechts die Einstellungen des passenden Knotens.
+- **Events**: Zeigt, was die Freigabe zu welchem Zeitpunkt automatisch ausführt und welche Tabellen dabei gelesen oder beschrieben werden. Aktivieren Sie **Defined only**, um ungenutzte Zeitpunkte auszublenden. Für Änderungen klicken Sie auf **Ask the Agent to change it**; Zeitpunkte und Prüfpunkte finden Sie unter [Mechanismen und Grenzen von Geschäftsdaten-Hooks](reference/hooks.md).
+- **Code**: Zeigt alle Dateien der Freigabe samt Suche und Unterschieden zur aktuellen Version; was jede Datei bewirkt, finden Sie unter [Aufbau eines Freigabepakets](reference/files.md). Ist `flow.json` geöffnet, erscheinen rechts die Einstellungen des passenden Knotens.
 
 ![Die Ansicht Events mit allen automatischen Aktionen nach Zeitpunkt samt Auslösern und den gelesenen oder beschriebenen Tabellen](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-events-20261225.webp)
 
@@ -157,7 +157,7 @@ Der Quelltext in beiden Ansichten ist schreibgeschützt – Änderungen an Ereig
 2. **Simulieren**: Geben Sie mehrere typische Datensätze ein, um zu prüfen, welche Schritte durchlaufen werden und wer sie bearbeitet. Dabei wird kein echter Antrag erzeugt.
 3. **Tests ausführen**: Öffnen Sie **More actions › Test results** und klicken Sie auf **Run tests**, um sicherzustellen, dass alle bestehenden Regeln weiterhin greifen.
 
-Wenn alle Prüfungen bestanden sind, klicken Sie auf **Use this version**.
+Wenn alle Prüfungen bestanden sind, klicken Sie auf **Use this version**; die vollständigen Schritte zum Vergleichen, Wechseln und Zurücksetzen finden Sie unter [Vor dem Livegang prüfen](versions.md#vor-dem-livegang-prüfen).
 
 ![Simulation einer Einreichung: Nach der Dateneingabe werden die durchlaufenen Schritte und Bearbeiter angezeigt](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-sim-20261225.webp)
 

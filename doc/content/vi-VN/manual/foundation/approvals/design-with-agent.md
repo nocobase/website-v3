@@ -9,7 +9,7 @@ Trong NocoBase 3, chúng tôi khuyến nghị dùng **agent** ngay từ đầu �
 
 - **Hiểu trực tiếp ngữ nghĩa nghiệp vụ**: mô tả vai trò, các nhánh đa điều kiện và quyền truy cập từng trường bằng ngôn ngữ tự nhiên để sinh ra toàn bộ luồng mà không phải cấu hình thủ công từng nút. Chi tiết nào bỏ sót sẽ được điền theo thông lệ phổ biến, còn điểm nào chưa rõ sẽ được hỏi lại trước khi áp dụng thay đổi.
 - **Tự sinh và chạy kiểm thử tự động**: mỗi quy tắc nghiệp vụ được chuyển thành ca kiểm thử tự động và thực thi trước khi phát hành, đảm bảo đúng biên điều kiện và phân quyền mà không làm hỏng quy tắc sẵn có.
-- **Hỗ trợ mở rộng ở mức code và giao diện tùy biến**: ngoài các biểu mẫu và nút có sẵn, agent có thể viết [hook dữ liệu nghiệp vụ](../../../core/using-plugins/approvals/hooks.md) (Pro), [thao tác phê duyệt tùy chỉnh](../../../core/using-plugins/approvals/actions.md) và [trang biểu mẫu tùy chỉnh](../../../core/using-plugins/approvals/form-pages.md) hoàn toàn linh hoạt (Pro).
+- **Hỗ trợ mở rộng ở mức code và giao diện tùy biến**: ngoài các biểu mẫu và nút có sẵn, agent có thể viết [hook dữ liệu nghiệp vụ](reference/hooks.md) (Pro) và [trang biểu mẫu tùy chỉnh](reference/form-pages.md) (Pro), còn lập trình viên có thể bổ sung [thao tác phê duyệt tùy chỉnh](reference/extensions.md#thao-tác-phê-duyệt-tùy-chỉnh).
 - **Thay đổi truy vết được, con người nghiệm thu**: mọi thay đổi đều đi kèm bản diff rõ ràng, tóm tắt kiểm thử và báo cáo truy cập dữ liệu, còn thao tác bật quy trình hay chuyển phiên bản luôn cần con người xác nhận.
 
 ## Chọn agent cục bộ hay agent trực tuyến
@@ -20,9 +20,9 @@ Cả hai lựa chọn đều dùng chung một định dạng định nghĩa ph�
 | --- | --- | --- |
 | Môi trường làm việc | Thư mục mã nguồn ứng dụng (ví dụ: Claude Code, Codex) | Giao diện quản trị trên trình duyệt |
 | Đối tượng chỉnh sửa | Tệp nguồn phê duyệt trong kho Git | Phiên bản phê duyệt trên môi trường đang chạy |
-| Cách thay đổi có hiệu lực | Commit, build và bàn giao qua [Bàn giao bằng Git](versions.md#git-delivery), rồi bật thủ công | Rà soát trong trình thiết kế, rồi kích hoạt qua **Use this version** |
+| Cách thay đổi có hiệu lực | Commit, build và bàn giao qua [Bàn giao bằng Git](versions.md#bàn-giao-bằng-git), rồi bật thủ công | Rà soát trong trình thiết kế, rồi kích hoạt qua **Use this version** |
 | Khả năng mở rộng | Thao tác tùy chỉnh; hook và trang biểu mẫu (Pro) | Hook, trang biểu mẫu, tự điền thông tin trường |
-| Điều kiện tiên quyết | Thư mục mã nguồn ứng dụng và một coding agent | [Cài đặt Pro](quickstart.md#install-pro-optional) và bật một model chat trong **System settings › AI › Model services** |
+| Điều kiện tiên quyết | Thư mục mã nguồn ứng dụng và một coding agent | [Cài đặt Pro](quickstart.md#cài-đặt-pro-tùy-chọn) và bật một model chat trong **System settings › AI › Model services** |
 | Phiên bản | Community và Pro | Pro |
 
 Dùng **agent cục bộ** khi quy trình phê duyệt được phát triển song song với mã ứng dụng, cần rà soát qua PR, triển khai qua nhiều môi trường hoặc cần tạo mới thao tác phê duyệt tùy chỉnh. Dùng **agent trực tuyến** khi quản trị viên muốn tạo mới, tinh chỉnh nhanh hoặc hoàn thiện nhãn trường trực tiếp trên môi trường đang vận hành.
@@ -47,11 +47,11 @@ Những chi tiết bạn chưa nêu sẽ được agent điền theo thông lệ
 Agent cục bộ làm việc trong thư mục mã nguồn ứng dụng theo bốn giai đoạn:
 
 1. **Nêu yêu cầu**: mô tả quy trình phê duyệt cần tạo hoặc sửa bằng ngôn ngữ tự nhiên ngay trong thư mục mã nguồn.
-2. **Tạo và kiểm thử**: agent tạo mới hoặc cập nhật các tệp phê duyệt, chạy kiểm tra hợp lệ và biến từng quy tắc nghiệp vụ thành ca kiểm thử tự động. Khi quy tắc còn mơ hồ, agent sẽ hỏi trước thay vì tự suy đoán.
-3. **Xem trước và rà soát**: kiểm tra biểu mẫu và luồng chạy trên ứng dụng cục bộ, sau đó đối chiếu hai nội dung trong phản hồi của agent và PR:
+2. **Tạo và kiểm thử**: agent tạo mới hoặc cập nhật các tệp phê duyệt và tự động chạy các lệnh kỹ thuật phê duyệt ở chế độ nền để kiểm tra tĩnh và chạy kiểm thử tự động tách biệt — bạn không cần tự chạy lệnh CLI thủ công. Khi quy tắc còn mơ hồ, agent sẽ hỏi trước thay vì tự suy đoán.
+3. **Xem trước và rà soát**: kiểm tra biểu mẫu và luồng chạy trên ứng dụng cục bộ, sau đó đối chiếu hai nội dung trong phản hồi của agent và PR (xem [Cấu trúc gói phê duyệt](reference/files.md) để kiểm tra những tệp nào đã thay đổi):
    - **Diff**: thay đổi chỉ nằm gọn trong quy trình mục tiêu, đúng trường, đúng bước, đúng điều kiện và người xử lý. Đặc biệt chú ý các thao tác đọc hoặc ghi dữ liệu nghiệp vụ mới thêm vào.
    - **Kết quả kiểm thử**: mọi quy tắc nghiệp vụ đều có ca kiểm thử tương ứng và tất cả đều vượt qua.
-4. **Bàn giao và kích hoạt**: merge thay đổi và đưa lên qua [Bàn giao bằng Git](versions.md#git-delivery), sau đó quản trị viên rà soát và kích hoạt phiên bản trên môi trường đích.
+4. **Bàn giao và kích hoạt**: merge thay đổi và bàn giao qua [Bàn giao bằng Git](versions.md#bàn-giao-bằng-git), sau đó thực hiện theo [Kiểm chứng trước khi đưa vào vận hành](versions.md#kiểm-chứng-trước-khi-đưa-vào-vận-hành) trên môi trường đích trước khi bật.
 
 Nếu diff code khó đọc trực tiếp, bạn có thể nhờ agent tóm tắt lại:
 
@@ -130,5 +130,5 @@ Các ví dụ dưới đây xoay quanh quy trình duyệt mua sắm thiết bị
 | Thêm bước cho khoản tiền lớn | Với đơn mua sắm có tổng tiền trên 50.000, thêm bước tổng giám đốc phê duyệt sau bước tài chính. Từ 50.000 trở xuống giữ nguyên như hiện tại. | Bổ sung nhánh điều kiện theo số tiền và bước tổng giám đốc duyệt, kèm ca kiểm thử biên dưới, bằng và trên 50.000. |
 | Duyệt theo trưởng phòng (Pro) | Đổi bước đầu tiên để trưởng phòng của người đề xuất phê duyệt. Nếu phòng đó chưa có trưởng phòng, tìm tiếp lên phòng cấp trên. | Xác định trưởng phòng từ phòng ban chính của người đề xuất và dò ngược lên trên nếu còn trống. Hiện cấu hình trong ứng dụng qua agent trực tuyến; cần plugin phòng ban. |
 | Thiết lập quyền trên trường | Cho phép tài chính sửa tổng tiền và thêm tệp đính kèm khi duyệt. Trưởng phòng và tổng giám đốc chỉ được xem. Không hiển thị lý do cho bộ phận mua hàng khi gửi bản sao. | Thiết lập ẩn, chỉ xem và cho phép sửa theo từng bước. Mọi người trong cùng một bước có góc nhìn giống hệt nhau; agent sẽ đề xuất tách bước nếu cần hiển thị khác nhau. |
-| Cập nhật dữ liệu nghiệp vụ sau khi duyệt (Pro) | Khi đơn mua sắm được phê duyệt, trừ số tiền đó khỏi ngân sách của phòng đề xuất. Giữ nguyên ngân sách nếu đơn bị từ chối hoặc hủy. | Tạo hook dữ liệu nghiệp vụ để trừ ngân sách khi được duyệt, hoặc liệt kê yêu cầu lập trình cần chuẩn bị nếu chưa có bảng ngân sách. Xem [Hook và sự kiện thông báo](../../../core/using-plugins/approvals/hooks.md). |
-| Chẩn đoán lý do chưa dùng được phiên bản | Vì sao phiên bản này của quy trình mua sắm thiết bị chưa dùng được? Liệt kê các mục còn thiếu và nơi cần điền từng mục. | Agent trực tuyến kiểm tra phiên bản trên môi trường hiện tại; agent cục bộ kiểm tra tệp trong kho mã nguồn. Nếu thiếu người xử lý, xem [Người xử lý trên nhiều môi trường](versions.md#handlers-in-several-environments). |
+| Cập nhật dữ liệu nghiệp vụ sau khi duyệt (Pro) | Khi đơn mua sắm được phê duyệt, trừ số tiền đó khỏi ngân sách của phòng đề xuất. Giữ nguyên ngân sách nếu đơn bị từ chối hoặc hủy. | Tạo hook dữ liệu nghiệp vụ để trừ ngân sách khi được duyệt, hoặc liệt kê yêu cầu lập trình cần chuẩn bị nếu chưa có bảng ngân sách. Xem [Cơ chế và ranh giới của hook dữ liệu nghiệp vụ](reference/hooks.md). |
+| Chẩn đoán lý do chưa dùng được phiên bản | Vì sao phiên bản này của quy trình mua sắm thiết bị chưa dùng được? Liệt kê các mục còn thiếu và nơi cần điền từng mục. | Agent trực tuyến kiểm tra phiên bản trên môi trường hiện tại; agent cục bộ kiểm tra tệp trong kho mã nguồn. Nếu thiếu người xử lý, xem [Người xử lý trên nhiều môi trường](versions.md#người-xử-lý-trên-nhiều-môi-trường). |

@@ -81,7 +81,7 @@ On an approval or handling node, click **Add people**. You can combine several o
 ![Settings of the manager review node: the open Add people menu with its three groups of options, next to Preview users](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee-20261225.webp)
 
 > [!NOTE]
-> Keep approvals that choose people by department or superior in the designer. They cannot be built with the application repository yet; see [Choose people by department or superior](../../../core/using-plugins/approvals/files.md#choose-people-by-department-or-superior).
+> Maintain approvals that choose people by department or superior in the target environment's designer. Offline checks and repository builds do not load the departments plugin and department IDs differ across environments, so these rules cannot be built with the application repository; see [Environment isolation for flows and handlers](reference/files.md#environment-isolation-for-flows-and-handlers).
 
 ### Replace a person
 
@@ -103,7 +103,7 @@ When several people approve together, choose what counts as approved:
 
 ### Allowed actions and people range
 
-Set, one by one, whether this step can reject, return, transfer, delegate and add signers, and whether a comment is required. If the application has [custom approval actions](../../../core/using-plugins/approvals/actions.md), turn them on here too.
+Set, one by one, whether this step can reject, return, transfer, delegate and add signers, and whether a comment is required. If the application has [custom approval actions](reference/extensions.md#custom-approval-actions), turn them on here too.
 
 Click **Set people** to limit who can receive transfers, be added as a signer, or take over tasks through administrator reassignment and handover. You can set a default range for the whole approval on the start node (including **Exclude the applicant**) and override it on individual steps; "Specific users" in a range is stored separately per environment.
 
@@ -121,7 +121,7 @@ On a node's Fields tab, set each field to hidden, read-only, editable or require
 
 ### Custom node pages
 
-For columns, groups or live hints, click **Customize the interface with the Agent** on the node's Interface tab, or have a developer write a [custom form page](../../../core/using-plugins/approvals/form-pages.md).
+For columns, groups or live hints, click **Customize the interface with the Agent** on the node's Interface tab, or ask a local Agent to maintain it. For permissions, previews, and limits, see [Custom form page boundaries and fallback](reference/form-pages.md) (for host setup and developer APIs, see [Custom form page development](reference/form-pages.md)).
 
 If a custom page fails to load, the standard form is used automatically, so handlers can still finish the approval.
 
@@ -142,8 +142,8 @@ Flow design has two more views for checking an approval. Only the Pro designer h
 
 The source in both views is read-only, so leave changes to event hooks and code logic to the online or a local Agent. Only `flow.json` can be adjusted, in the node panel on the right.
 
-- **Events**: lists what the approval does automatically at each moment and which tables it reads or writes. Turn on **Defined only** to hide the moments that are not used. To change something, click **Ask the Agent to change it**.
-- **Code**: shows every file of the approval, with search and the differences from the current version. When `flow.json` is open, the matching node's settings appear on the right.
+- **Events**: lists what the approval does automatically at each moment and which tables it reads or writes. Turn on **Defined only** to hide the moments that are not used. To change something, click **Ask the Agent to change it**; see [Business data hook mechanisms and boundaries](reference/hooks.md) for moments and review checkpoints.
+- **Code**: shows every file of the approval, with search and the differences from the current version; see [Approval package layout](reference/files.md) for what each file does. When `flow.json` is open, the matching node's settings appear on the right.
 
 ![The Events view, listing automatic actions by moment, with their triggers and the tables they read or write](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-events-20261225.webp)
 
@@ -153,7 +153,7 @@ The source in both views is read-only, so leave changes to event hooks and code 
 2. **Simulate**: enter a few typical sets of data to see which steps they go through and who handles them. No request is created.
 3. **Run the tests**: open **More actions › Test results** and click **Run tests** to confirm the existing rules still hold.
 
-When everything passes, click **Use this version**.
+When everything passes, click **Use this version**; for the full comparison, switching, and rollback steps, see [Verify before going live](versions.md#verify-before-going-live).
 
 ![Simulating a submission: after you enter data, the steps and handlers it goes through are shown](https://static-docs.nocobase.com/v3/manual/foundation/approvals/approvals-sim-20261225.webp)
 

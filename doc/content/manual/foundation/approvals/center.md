@@ -63,32 +63,32 @@ Available actions depend on the node type and flow settings:
 
 **Approval node actions**
 
-| Action | Result |
-| --- | --- |
-| Approve | Moves on, or waits for other approvers |
-| Reject | Ends the request |
-| Return | Sends the request back to the applicant or an earlier step |
+| Action | Result | Comment requirement |
+| --- | --- | --- |
+| Approve | Moves on, or waits for other approvers | Optional by default (configurable) |
+| Reject | Ends the request | Required by default (configurable or disableable) |
+| Return | Sends the request back to the applicant, previous step, or an earlier visited step | Always required |
 
-When voting by ratio or count, a rejection counts as one vote against and does not end the request immediately. The application may also offer [custom actions](../../../core/using-plugins/approvals/actions.md), such as **Ask for feedback** in the screenshot below, which asks an earlier reviewer a question.
+When voting by ratio or count, a rejection counts as one vote against and does not end the request immediately. The application may also offer [custom actions](reference/extensions.md#custom-approval-actions), such as **Ask for feedback** in the screenshot below, which asks an earlier reviewer a question.
 
 **Handling node action**
 
-A handling node is for filling in information or completing a task rather than voting to approve or reject. Once the required fields are completed, click **Complete** to advance the request to the next step.
+A handling node is for filling in information or completing a task rather than voting to approve or reject. Once the required fields are completed, click **Complete** (comment optional by default) to advance the request to the next step.
 
 **General action**
 
-**Comment** can be used at any stage to leave a message without affecting flow routing.
+**Comment** can be used at any stage to leave a message (comment required) without affecting flow routing.
 
 ### Transfer and add signers
 
 <span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
 
-Both actions are under **More** on the task card:
+Both actions are under **More** on the task card (comment optional):
 
 - **Transfer**: have someone else handle this step. Choose who takes over and explain why.
-- **Add signer**: have someone handle it with you, or give an opinion first. Choose who to add and say what they should confirm.
+- **Add signer**: works in one of two modes configured on the node—either **continue forward** (the added signer approves, rejects, returns, or completes the step just like the original handler) or **return for decision** (the added signer submits **Agree** or **Disagree**—with a comment required when disagreeing—without rejecting the request, and the original handler makes the final decision).
 
-When a people range is configured for the approval or step, the picker lists only people within that range. When you are added as a signer for an opinion, choose **Agree** or **Disagree** and explain; the original handler makes the final decision.
+When a people range is configured for the approval or step, the picker lists only people within that range.
 
 ![The Pro task card: the More menu provides Transfer and other collaboration actions, with the custom action Ask for feedback shown on the action bar](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
 

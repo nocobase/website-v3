@@ -22,10 +22,13 @@ Wenn lediglich eine einzelne Person einen Datensatz als bestätigt markiert, gen
 
 ## Funktionsweise von Freigaben
 
+- **Eine Engine, zwei Arbeitsweisen**: Community und Pro nutzen dieselbe Freigabe-Engine und dasselbe Freigabepaket-Format. Community setzt auf einen lokalen Agenten im Anwendungs-Repository mit Git-Auslieferung; Pro ergänzt denselben Kern um den visuellen Ablauf-Designer im Browser, den Online-Agenten und Enterprise-Funktionen für die Zusammenarbeit.
 - **Agenten-Orchestrierung**: Beschreiben Sie Geschäftsanforderungen in natürlicher Sprache, und ein lokaler oder Online-Agent entwirft Formular, Ablauf, Bearbeiter und Feldberechtigungen, führt Prüfungen und Tests aus und übergibt das Ergebnis zur Abnahme.
 - **Einmal genutzte Versionen bleiben unverändert**: Sobald zu einer Version ein Antrag eingegangen ist, lässt sie sich nicht mehr ändern; Anpassungen landen in einer neuen Version. Bereits gestartete Anträge laufen nach ihren ursprünglichen Regeln zu Ende.
-- **Geschäftsdaten optional verknüpfbar**: Antragsdaten werden separat gespeichert, sodass vorab keine Geschäftstabelle erforderlich ist. Bei Bedarf lesen oder schreiben Hooks beim Einreichen, Freigeben, Stornieren und weiteren Ereignissen Geschäftsdaten. Das Schreiben eigener Hooks und die Synchronisierung mit externen Systemen erfordern Pro; Community führt ausschließlich Hooks aus, die über das Code-Repository ausgeliefert werden und auf lokalen Geschäftstabellen arbeiten.
+- **Geschäftsdaten optional verknüpfbar**: Antragsdaten werden separat gespeichert, sodass vorab keine Geschäftstabelle erforderlich ist. Bei Bedarf lesen oder schreiben Hooks beim Einreichen, Freigeben, Stornieren und weiteren Ereignissen Geschäftsdaten. Die Community-Engine führt Hooks aus, die mit dem Code-Repository ausgeliefert werden und auf lokalen Geschäftstabellen arbeiten; die Online-Ansicht **Events**, Skills zum Schreiben von Hooks sowie die Synchronisierung mit externen Systemen erfordern Pro.
 - **Menschen treffen die Entscheidungen**: Ein Agent kann Freigaben erstellen, ändern und testen. Das Aktivieren einer Freigabe, das Einschalten einer neuen Version sowie das Freigeben oder Ablehnen eines Antrags bleiben stets Menschen vorbehalten.
+
+Details zum Aufbau von Freigabepaketen, zu Daten- und Berechtigungsgarantien sowie zu CLI-Grenzen finden Sie unter [Entwicklerreferenz › Freigabepaketdateien](reference/files.md).
 
 ## Community und Pro
 
@@ -39,7 +42,7 @@ Die Standard-Anwendungsvorlage enthält Community-Freigaben. Pro erweitert sie u
 | Mehrere Freigebende | Beliebige Person, alle, der Reihe nach | Nach Quote oder Anzahl, Zusammenfassen doppelter Schritte |
 | Vakanter Bearbeiter | Aktion schlägt fehl | Weiterleitung an Administrator, automatische Freigabe |
 | Bearbeitung | Freigeben, ablehnen, zurückweisen, kommentieren | Weiterleiten, Mitzeichner hinzufügen, erinnern, vertreten |
-| Geschäftsdaten | Führt ausgelieferte Hooks für lokale Tabellen aus | Hooks schreiben, externe Systeme synchronisieren |
+| Geschäftsdaten | Führt ausgelieferte Hooks für lokale Tabellen aus | Online-Ansicht Events, Skills zum Schreiben von Hooks, externe Synchronisierung |
 | Ausgabe | Online ansehen | Drucken, Word-Vorlagen, CSV |
 | Versionen | Verlauf, wechseln, löschen | Kopieren, vergleichen, importieren, exportieren |
 | Administration | Alle ansehen, abbrechen | Neu zuweisen, zuweisen, Aufgaben übergeben |
@@ -57,7 +60,7 @@ Die Standard-Anwendungsvorlage enthält Community-Freigaben. Pro erweitert sie u
 | Rolle | Empfohlene Kapitel |
 | --- | --- |
 | Neu bei Freigaben | [Schnellstart](quickstart.md) |
-| Antragstellende und Bearbeiter | [Freigabecenter](center.md), [FAQ](faq.md) |
 | Ablauf-Designer | [Mit einem Agenten entwerfen](design-with-agent.md), [Ablauf-Designer](designer.md), [Versionen und Releases](versions.md) |
-| Freigabe-Administratoren | [Freigabeverwaltung](manage.md), [FAQ](faq.md) |
-| Anwendungsentwickler | [Entwicklerreferenz Freigaben](../../../core/using-plugins/approvals/index.md) |
+| Freigabe-Administratoren | [Freigabeverwaltung](manage.md), [Freigabecenter](center.md), [FAQ](faq.md) |
+| Interne Mechanismen und Fehlerbehebung | [Entwicklerreferenz › Freigabepaketdateien](reference/files.md), [FAQ](faq.md) |
+| Anwendungs- und Plugin-Entwickler | [Entwicklerreferenz › Erweiterungsentwicklung](reference/extensions.md) |

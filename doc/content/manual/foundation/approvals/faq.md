@@ -76,3 +76,33 @@ The Pro confirmation dialog lists data access that was added or removed. If some
 ### After a handover, the original person still receives new approvals
 
 A [task handover](manage.md#task-handover) moves only existing tasks. Adjust the person's roles, and if a flow names them directly, [replace them](designer.md#replace-a-person) as well.
+
+## Configuration and startup troubleshooting
+
+### `config check` says `approvals` is not a known section
+
+The approvals config section has not been registered yet (`config set` also reports `UNKNOWN_KEY`). From the application root, re-run `pnpm nocobase plugin register approvals` (or `pnpm nocobase plugin register approvals approvals-pro` for Pro) to register the config section.
+
+### Changes to `approvals` in `config.yml` have no effect
+
+A matching `APPROVALS_*` environment variable (such as `APPROVALS_UI_PACKAGES` or `APPROVALS_DIR`) is set in the environment and replaces the `config.yml` value completely. Update or unset the environment variable and restart the application.
+
+### Startup fails with `APPROVALS_… is set but empty`
+
+The environment variable is defined with an empty string. Empty values neither keep `config.yml` nor fall back to defaults and prevent the application from starting. Unset the variable or provide a valid value, then restart.
+
+## Common error codes
+
+The table below lists runtime error codes you may encounter during daily use, administration, or deployment. For approval package authoring, hook type, and custom form page compilation error codes, see [Developer reference › Development and compilation error codes](reference/cli.md#development-and-compilation-error-codes).
+
+| Error code | Meaning and action |
+| --- | --- |
+| `NOT_INITIATOR` / `NOT_PARTICIPANT` / `APPROVAL_DISABLED` | Outside initiator scope, not a participant or viewer of the request, or the approval is disabled |
+| `ACTION_NOT_ALLOWED` / `WITHDRAW_NOT_ALLOWED` / `COMMENT_REQUIRED` / `FIELD_NOT_WRITABLE` | Action disabled on the node, withdrawal rule forbids withdrawal, required comment missing, or read-only/hidden field submitted |
+| `URGE_TOO_FREQUENT` / `DOCUMENT_CHANGED` / `APPROVAL_BUSY` | Already reminded within the last hour (Pro), request modified by someone else (refresh and retry), or import/version switch in progress |
+| `NO_ASSIGNEE` | No handler found and vacant-handler policy is set to fail; fill the role or handler and retry |
+| `ENV_MISSING` / `ENV_UNUSED` | A step lacks assignees in this environment (assign before activating), or the people file still contains unused entries |
+| `VERSION_ACTIVE` / `VERSION_FROZEN` | Active version cannot be edited directly by an Agent, and used versions are immutable; copy to a new version first |
+| `HOOK_REJECTED` / `HOOK_FAILED` | Business data hook validation rejected the action, or a synchronous hook/external function failed and rolled back |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Missing "Manage approval flows" or required permission, or the high-risk action is human-only |
+| `KEY_EXISTS` | Approval key is already taken; choose another key |

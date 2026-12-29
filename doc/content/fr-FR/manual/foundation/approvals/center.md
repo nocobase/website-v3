@@ -64,32 +64,32 @@ Les actions disponibles dépendent du type de nœud et des réglages du circuit 
 
 **Actions d'un nœud de validation**
 
-| Action | Effet |
-| --- | --- |
-| Approve | Fait avancer la demande, ou attend les autres valideurs |
-| Reject | Met fin à la demande |
-| Return | Renvoie la demande au demandeur ou à une étape antérieure |
+| Action | Effet | Commentaire |
+| --- | --- | --- |
+| Approve | Fait avancer la demande, ou attend les autres valideurs | Facultatif par défaut (configurable) |
+| Reject | Met fin à la demande | Obligatoire par défaut (configurable ou désactivable) |
+| Return | Renvoie la demande au demandeur, à l'étape précédente ou à une étape déjà traversée | Toujours obligatoire |
 
-En cas de vote par ratio ou par nombre de voix, un rejet compte comme une voix contre et ne met pas immédiatement fin à la demande. L'application peut également proposer des [actions personnalisées](../../../core/using-plugins/approvals/actions.md), comme **Ask for feedback** dans la capture ci-dessous, qui permet de poser une question à un réviseur précédent.
+En cas de vote par ratio ou par nombre de voix, un rejet compte comme une voix contre et ne met pas immédiatement fin à la demande. L'application peut également proposer des [actions personnalisées](reference/extensions.md#actions-de-validation-personnalisées), comme **Ask for feedback** dans la capture ci-dessous, qui permet de poser une question à un réviseur précédent.
 
 **Action d'un nœud de traitement**
 
-Un nœud de traitement sert à renseigner des informations ou à accomplir une opération plutôt qu'à voter pour approuver ou rejeter. Une fois les champs requis remplis, cliquez sur **Complete** pour faire passer la demande à l'étape suivante.
+Un nœud de traitement sert à renseigner des informations ou à accomplir une opération plutôt qu'à voter pour approuver ou rejeter. Une fois les champs requis remplis, cliquez sur **Complete** (commentaire facultatif par défaut) pour faire passer la demande à l'étape suivante.
 
 **Action générale**
 
-**Comment** est disponible à tout moment pour laisser un message sans modifier le routage du circuit.
+**Comment** peut être utilisé à tout moment pour laisser un message (commentaire obligatoire) sans modifier le routage du circuit.
 
 ### Transférer et ajouter des signataires
 
 <span class="edition-badge professional" title="Disponible dans les éditions Professional et Enterprise">Professional+</span>
 
-Ces deux actions figurent sous **More** sur la carte de tâche :
+Ces deux actions figurent sous **More** sur la carte de tâche (commentaire facultatif) :
 
 - **Transfer** : confier le traitement de cette étape à une autre personne. Choisissez le destinataire et précisez le motif.
-- **Add signer** : associer une autre personne à la décision, ou recueillir son avis au préalable. Choisissez la personne à ajouter et indiquez ce qu'elle doit confirmer.
+- **Add signer** : fonctionne selon l'un des deux modes configurés sur le nœud — soit **poursuivre vers l'avant** (le signataire ajouté approuve, rejette, renvoie ou termine l'étape exactement comme l'intervenant initial), soit **renvoyer pour décision** (le signataire ajouté soumet **Agree** ou **Disagree** — commentaire obligatoire en cas de désaccord — sans rejeter la demande, et l'intervenant initial prend la décision finale).
 
-Lorsqu'un périmètre des personnes est configuré pour la validation ou l'étape, le sélecteur ne propose que les personnes autorisées dans ce périmètre. Si vous êtes ajouté comme signataire pour avis, choisissez **Agree** ou **Disagree** en expliquant votre position ; l'intervenant initial prend la décision finale.
+Lorsqu'un périmètre des personnes est configuré pour la validation ou l'étape, le sélecteur ne propose que les personnes autorisées dans ce périmètre.
 
 ![La carte de tâche Pro : le menu More regroupe Transfer et les autres actions de collaboration, tandis que l'action personnalisée Ask for feedback s'affiche dans la barre d'actions](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
 

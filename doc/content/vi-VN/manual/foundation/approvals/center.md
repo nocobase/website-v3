@@ -64,32 +64,32 @@ Các hành động khả dụng phụ thuộc vào loại bước và cấu hìn
 
 **Hành động ở bước phê duyệt**
 
-| Hành động | Kết quả |
-| --- | --- |
-| Approve | Chuyển sang bước tiếp theo, hoặc chờ các người duyệt còn lại |
-| Reject | Kết thúc yêu cầu |
-| Return | Trả yêu cầu về cho người gửi hoặc một bước trước đó |
+| Hành động | Kết quả | Yêu cầu nhận xét |
+| --- | --- | --- |
+| Approve | Chuyển sang bước tiếp theo, hoặc chờ các người duyệt còn lại | Tùy chọn theo mặc định (có thể cấu hình) |
+| Reject | Kết thúc yêu cầu | Bắt buộc theo mặc định (có thể cấu hình hoặc tắt) |
+| Return | Trả yêu cầu về cho người đề xuất, bước trước hoặc một bước đã đi qua trước đó | Luôn bắt buộc |
 
-Khi bỏ phiếu theo tỷ lệ hoặc số lượng, một phiếu từ chối chỉ tính là một phiếu không đồng ý chứ không lập tức kết thúc yêu cầu. Ứng dụng cũng có thể cung cấp các [hành động tùy chỉnh](../../../core/using-plugins/approvals/actions.md), ví dụ nút **Ask for feedback** trong ảnh dưới đây để đặt câu hỏi ngược lại cho người rà soát ở bước trước.
+Khi bỏ phiếu theo tỷ lệ hoặc số lượng, một phiếu từ chối chỉ tính là một phiếu không đồng ý chứ không lập tức kết thúc yêu cầu. Ứng dụng cũng có thể cung cấp các [hành động tùy chỉnh](reference/extensions.md#thao-tác-phê-duyệt-tùy-chỉnh), ví dụ nút **Ask for feedback** trong ảnh dưới đây để đặt câu hỏi ngược lại cho người rà soát ở bước trước.
 
 **Hành động ở bước xử lý**
 
-Bước xử lý dùng để điền bổ sung thông tin hoặc hoàn thành một đầu việc thay vì bỏ phiếu duyệt hay từ chối. Sau khi điền đủ các trường bắt buộc, nhấn **Complete** để đẩy yêu cầu sang bước tiếp theo.
+Bước xử lý dùng để điền bổ sung thông tin hoặc hoàn thành một đầu việc thay vì bỏ phiếu duyệt hay từ chối. Sau khi điền đủ các trường bắt buộc, nhấn **Complete** (nhận xét tùy chọn theo mặc định) để đẩy yêu cầu sang bước tiếp theo.
 
 **Hành động chung**
 
-**Comment** có thể dùng ở bất kỳ giai đoạn nào để để lại trao đổi mà không ảnh hưởng đến luồng đi của phiếu.
+**Comment** có thể dùng ở bất kỳ giai đoạn nào để để lại trao đổi (bắt buộc nhập nhận xét) mà không ảnh hưởng đến luồng đi của phiếu.
 
 ### Chuyển giao và thêm người ký
 
 <span class="edition-badge professional" title="Khả dụng trên phiên bản Professional và Enterprise">Professional+</span>
 
-Cả hai thao tác đều nằm trong menu **More** trên thẻ tác vụ:
+Cả hai thao tác đều nằm trong menu **More** trên thẻ tác vụ (nhận xét tùy chọn):
 
 - **Transfer**: Chuyển bước này cho người khác xử lý thay. Chọn người tiếp nhận và ghi rõ lý do.
-- **Add signer**: Mời thêm người cùng xử lý với bạn hoặc cho ý kiến trước. Chọn người cần thêm và nêu rõ nội dung cần họ xác nhận.
+- **Add signer**: Hoạt động theo một trong hai chế độ được cấu hình trên nút — **đi tiếp về phía trước** (người ký được thêm có thể duyệt, từ chối, trả về hoặc hoàn thành bước giống hệt người xử lý gốc) hoặc **gửi về để quyết định** (người ký được thêm chọn **Agree** hoặc **Disagree** — bắt buộc nhập nhận xét khi chọn không đồng ý — mà không từ chối yêu cầu, còn người xử lý gốc đưa ra quyết định cuối cùng).
 
-Khi mẫu phê duyệt hoặc bước đó có cấu hình phạm vi nhân sự, danh sách chọn chỉ hiển thị những người thuộc phạm vi cho phép. Khi bạn được thêm vào để cho ý kiến, hãy chọn **Agree** hoặc **Disagree** kèm giải thích; người xử lý ban đầu vẫn là người đưa ra quyết định cuối cùng.
+Khi mẫu phê duyệt hoặc bước đó có cấu hình phạm vi nhân sự, danh sách chọn chỉ hiển thị những người thuộc phạm vi cho phép.
 
 ![Thẻ tác vụ phiên bản Pro: menu More cung cấp Transfer cùng các thao tác phối hợp khác, kèm hành động tùy chỉnh Ask for feedback trên thanh thao tác](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
 

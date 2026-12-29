@@ -95,7 +95,16 @@ La livraison respecte trois règles :
 - **Les intervenants sont propres à chaque environnement** : le flux est livré avec le code, mais les intervenants sont configurés dans chaque environnement.
 - **Les modifications en ligne reviennent d'abord dans le dépôt** : synchronisez dans Git toute validation modifiée depuis le concepteur avant la livraison suivante.
 
-Pour les commandes et règles d'importation, consultez [Compiler et importer avec l'application](../../../core/using-plugins/approvals/cli.md).
+### Règles d'importation au démarrage
+
+L'exécution de `pnpm build` revérifie et empaquette automatiquement toutes les validations — vous n'avez pas besoin de lancer les commandes d'ingénierie manuellement (pour les commandes de build et de vérification, voir [Référence développeur › Commandes locales et vérification de build](reference/cli.md#commandes-dingénierie-locales-et-vérification-de-build)). À chaque démarrage, l'application contrôle automatiquement toutes les validations présentes dans le répertoire de déploiement :
+
+- **Nouvelle validation** : importée en V1 et définie comme version active, tout en restant désactivée.
+- **Livraison modifiée** : crée une nouvelle version candidate (ou réutilise une candidate identique) sans modifier la version active.
+- **Livraison inchangée** : ignorée ; les modifications limitées au SHA de commit ou aux tests ne créent pas de nouvelle version.
+- **Validation en erreur** : consignée au démarrage tout en laissant intacte la version active et en poursuivant l'import des autres validations.
+
+Supprimer une version candidate livrée écarte cette livraison afin que les redémarrages suivants ne la recréent pas. Pro affiche les résultats d'import sous **Git deliveries** ; en Community, consultez les journaux de démarrage ou exécutez `nocobase-app approvals versions list <key> --json`.
 
 ### Consulter les livraisons
 
@@ -111,16 +120,24 @@ Dépliez **Git deliveries** dans **Version history** pour consulter la date, le 
 Le flux est déployé avec l'application, mais les intervenants sont choisis dans chaque environnement : par exemple, des comptes de test valident en préproduction et le vrai responsable valide en production.
 
 - **Privilégiez les rôles** : lorsqu'une personne arrive ou change de poste, il suffit de mettre à jour les membres du rôle sans toucher au flux.
-- **Lorsqu'une personne précise est indispensable** : en Pro, un utilisateur disposant de la permission « Configure approval participants » la sélectionne dans le concepteur de l'environnement cible. En Community, consultez [Intervenants dans plusieurs environnements](../../../core/using-plugins/approvals/files.md).
-- **Ne placez pas de vrais utilisateurs dans le dépôt** : ne référencez dans Git que des comptes de test.
+- **Lorsqu'une personne précise est indispensable** : en Pro, un utilisateur disposant de la permission « Configure approval participants » la sélectionne dans le concepteur de l'environnement cible. En Community (ou depuis un terminal), affectez les intervenants sur les versions non utilisées via l'[App CLI](../cli-and-mcp.md).
+- **Ne placez pas de vrais utilisateurs dans le dépôt** : ne placez que des comptes de test dans `env.json` (utilisez des identifiants de test clairement distincts des vrais comptes de production afin qu'ils ne correspondent jamais par erreur).
 
-Une version à laquelle il manque un intervenant ne peut pas être activée. Après déploiement, demandez à l'Agent en ligne (Pro) ou à un Agent local [connecté à l'App CLI](../cli-and-mcp.md) de la contrôler dans l'environnement cible :
+Les personnes déjà désignées en ligne sont conservées ; une nouvelle livraison ne renseigne que les étapes restées vides. Une version à laquelle il manque un intervenant ne peut pas être activée. Avant d'activer une version livrée, contrôlez ses intervenants :
 
-```prompt
-Vérifie la version candidate de la validation d'achat d'équipement. Manque-t-il un intervenant à une étape, ou une étape pointe-t-elle vers un compte erroné ou désactivé ? Fais uniquement la vérification, ne modifie rien, et liste ce que je dois corriger.
-```
+- **Pro (ou un Agent connecté à l'App CLI)** : demandez à l'Agent d'effectuer un contrôle en lecture seule pour détecter les comptes manquants ou désactivés :
 
-Les personnes déjà désignées en ligne sont conservées ; une nouvelle livraison ne renseigne que les étapes restées vides. Pour le format des fichiers, consultez [Fichiers d'intervenants](../../../core/using-plugins/approvals/files.md).
+  ```prompt
+  Vérifie la version candidate de la validation d'achat d'équipement. Manque-t-il un intervenant à une étape, ou une étape pointe-t-elle vers un compte erroné ou désactivé ? Fais uniquement la vérification, ne modifie rien, et liste ce que je dois corriger.
+  ```
+
+- **Community via l'App CLI** : connectez-vous à `nocobase-app` pour l'environnement cible, recherchez les ID utilisateur, inspectez la `revision` de la version et les étapes manquantes (vérifiez également `unknownUsers` dans les journaux de démarrage), puis affectez les intervenants :
+
+  ```bash
+  nocobase-app approvals people list --q mike
+  nocobase-app approvals versions get expense-claim 2 --json
+  nocobase-app approvals versions env set expense-claim 2 --revision 0 --nodes '{"mgr":{"users":["<ID utilisateur>"]}}'
+  ```
 
 ### Synchroniser les modifications en ligne
 
@@ -149,4 +166,4 @@ Si un flux a été modifié dans le concepteur de votre application locale, dema
 J'ai modifié la validation de note de frais dans le concepteur de mon application locale. Synchronise la version active vers le dépôt sans perdre les changements déjà présents dans le dépôt.
 ```
 
-L'Agent utilise `pull` pour rapatrier la version dans le dépôt. En sens inverse, `push` applique les changements du dépôt à la base locale de développement. Si les deux côtés ont évolué, l'Agent liste les conflits afin qu'un développeur tranche ce qu'il faut conserver. Pour les commandes, consultez [Synchroniser les fichiers locaux avec une version](../../../core/using-plugins/approvals/cli.md).
+L'Agent utilise `pull` en arrière-plan pour rapatrier la version dans le dépôt et `push` pour réécrire les modifications du dépôt dans la base de développement locale — vous n'avez pas besoin d'exécuter ces commandes manuellement. Si les deux côtés ont évolué, l'Agent liste les conflits afin que votre équipe tranche ce qu'il faut conserver. Pour les commandes de synchronisation manuelles, consultez [Référence développeur › Synchroniser les fichiers locaux avec une version](reference/cli.md#synchroniser-les-fichiers-locaux-avec-une-version).

@@ -95,7 +95,16 @@ Die Auslieferung folgt drei Grundregeln:
 - **Bearbeiter bleiben umgebungsspezifisch**: Der Ablauf wird mit dem Code ausgeliefert, die Bearbeiter werden je Umgebung festgelegt.
 - **Online-Änderungen zuerst zurückführen**: Synchronisieren Sie im Designer vorgenommene Änderungen vor dem nächsten Release zurück ins Repository.
 
-Die genauen Befehle und Importregeln finden Sie unter [Mit der Anwendung bauen und importieren](../../../core/using-plugins/approvals/cli.md).
+### Importregeln beim Start
+
+`pnpm build` prüft und paketiert alle Freigaben automatisch neu – Sie müssen keine Engineering-Befehle manuell ausführen (Befehle für Build und Prüfung finden Sie unter [Entwicklerreferenz › Lokale Befehle und Build-Prüfung](reference/cli.md#lokale-engineering-befehle-und-build-prüfung)). Bei jedem Start prüft die Anwendung automatisch jede Freigabe im Deployment-Verzeichnis:
+
+- **Neue Freigabe**: wird als V1 importiert und als aktuelle Version gesetzt, bleibt aber deaktiviert.
+- **Geänderte Auslieferung**: erzeugt eine neue Kandidatenversion (oder verwendet eine identische Kandidatenversion wieder), ohne die aktuelle Version zu ändern.
+- **Unveränderte Auslieferung**: wird übersprungen; reine Commit- oder Test-Änderungen erzeugen keine neue Version.
+- **Fehlerhafte Freigabe**: wird beim Start protokolliert; die aktuelle Version bleibt unberührt und weitere Freigaben werden normal verarbeitet.
+
+Das Löschen einer ausgelieferten Kandidatenversion verwirft diese Auslieferung, sodass Neustarts sie nicht erneut anlegen. Pro zeigt Importergebnisse unter **Git deliveries** an; in Community prüfen Sie die Startprotokolle oder führen `nocobase-app approvals versions list <key> --json` aus.
 
 ### Auslieferungen einsehen
 
@@ -111,16 +120,24 @@ Klappen Sie in **Version history** den Bereich **Git deliveries** auf, um Zeitpu
 Der Ablauf wird mit der Anwendung ausgeliefert, die konkreten Bearbeiter hingegen je Umgebung hinterlegt – etwa Testkonten in der Testumgebung und die echte Führungskraft in Produktion.
 
 - **Rollen bevorzugen**: Bei Ein- oder Austritten passen Sie lediglich die Rollenmitgliedschaften an, nicht den Ablauf.
-- **Wenn es eine konkrete Person sein muss**: In Pro wählt eine Person mit der Berechtigung „Configure approval participants“ sie im Designer der jeweiligen Umgebung aus. Für Community siehe [Personen in verschiedenen Umgebungen](../../../core/using-plugins/approvals/files.md).
-- **Keine echten Personen ins Repository**: Hinterlegen Sie dort ausschließlich Testkonten.
+- **Wenn es eine konkrete Person sein muss**: In Pro wählt eine Person mit der Berechtigung „Configure approval participants“ sie im Designer der jeweiligen Umgebung aus. In Community (oder über das Terminal) weisen Sie Bearbeiter für unbenutzte Versionen über die [App-CLI](../cli-and-mcp.md) zu.
+- **Keine echten Personen ins Repository**: Hinterlegen Sie in `env.json` ausschließlich Testkonten (verwenden Sie Test-Benutzernamen, die sich klar von echten Produktivkonten unterscheiden, damit es nie zu versehentlichen Übereinstimmungen kommt).
 
-Eine Version ohne vollständige Bearbeiter lässt sich nicht aktivieren. Lassen Sie nach dem Deployment den Online-Agenten (Pro) oder einen lokalen Agenten, der [mit der App-CLI verbunden ist](../cli-and-mcp.md), die Zielumgebung prüfen:
+Online bereits ausgewählte Personen bleiben erhalten; ein Release befüllt ausschließlich noch leere Schritte. Eine Version ohne vollständige Bearbeiter lässt sich nicht aktivieren. Prüfen Sie die Bearbeiter, bevor Sie eine ausgelieferte Version aktivieren:
 
-```prompt
-Prüfe die Kandidatenversion der Gerätebeschaffungs-Freigabe. Fehlt in irgendeinem Schritt ein Bearbeiter oder ist ein falsches bzw. deaktiviertes Konto zugewiesen? Nur prüfen, nichts ändern, und liste auf, was ich bereinigen muss.
-```
+- **Pro (oder ein mit der App-CLI verbundener Agent)**: Bitten Sie den Agenten um eine rein lesende Prüfung auf fehlende oder deaktivierte Konten:
 
-Online bereits ausgewählte Personen bleiben erhalten; ein Release befüllt ausschließlich noch leere Schritte. Das Dateiformat ist unter [Personendateien](../../../core/using-plugins/approvals/files.md) dokumentiert.
+  ```prompt
+  Prüfe die Kandidatenversion der Gerätebeschaffungs-Freigabe. Fehlt in irgendeinem Schritt ein Bearbeiter oder ist ein falsches bzw. deaktiviertes Konto zugewiesen? Nur prüfen, nichts ändern, und liste auf, was ich bereinigen muss.
+  ```
+
+- **Community über die App-CLI**: Melden Sie sich für die Zielumgebung bei `nocobase-app` an, schlagen Sie Benutzer-IDs nach, prüfen Sie die `revision` der Version sowie fehlende Schritte (kontrollieren Sie auch `unknownUsers` in den Startprotokollen) und weisen Sie Bearbeiter zu:
+
+  ```bash
+  nocobase-app approvals people list --q mike
+  nocobase-app approvals versions get expense-claim 2 --json
+  nocobase-app approvals versions env set expense-claim 2 --revision 0 --nodes '{"mgr":{"users":["<user ID>"]}}'
+  ```
 
 ### Online-Änderungen synchronisieren
 
@@ -149,4 +166,4 @@ Wenn ein Ablauf im Designer der lokalen Anwendung bearbeitet wurde, weisen Sie e
 Ich habe die Spesenabrechnungs-Freigabe im Designer meiner lokalen Anwendung geändert. Synchronisiere die aktuelle Version zurück ins Repository, ohne bereits dort vorhandene Änderungen zu verlieren.
 ```
 
-Der Agent nutzt `pull`, um die Version ins Repository zu übernehmen. In umgekehrter Richtung überträgt `push` Änderungen aus dem Repository in die lokale Entwicklungsdatenbank. Wurden beide Seiten verändert, listet der Agent die Konflikte auf, damit eine Entwicklerin oder ein Entwickler entscheiden kann, welche Version Vorrang hat. Die zugehörigen Befehle finden Sie unter [Lokale Dateien mit einer Version synchronisieren](../../../core/using-plugins/approvals/cli.md).
+Der Agent verwendet im Hintergrund `pull`, um die Version ins Repository zu übernehmen, und `push`, um Änderungen aus dem Repository in die lokale Entwicklungsdatenbank zurückzuschreiben – Sie müssen diese Befehle nicht manuell ausführen. Wurden beide Seiten verändert, listet der Agent die Konflikte auf, damit Ihr Team entscheiden kann, welche Version Vorrang hat. Manuelle Synchronisierungsbefehle finden Sie unter [Entwicklerreferenz › Lokale Dateien mit einer Version synchronisieren](reference/cli.md#lokale-dateien-mit-einer-version-synchronisieren).

@@ -76,3 +76,33 @@ description: 申請者、処理者、承認管理者が承認を使うときに�
 ### 引き継ぎ後も元の人に新しい承認が届く
 
 [ToDo の引き継ぎ](manage.md#todo-の引き継ぎ)で移るのは、すでにある ToDo だけです。その人のロールを調整し、フローで直接指定している場合は[担当者も置き換えます](designer.md#担当者を置き換える)。
+
+## 設定と起動時のトラブルシューティング
+
+### `config check` で `approvals` が既知の設定セクションではないと表示される
+
+承認の設定セクションがまだ登録されていません（`config set` でも `UNKNOWN_KEY` が報告されます）。アプリルートから `pnpm nocobase plugin register approvals`（プロフェッショナル版の場合は `pnpm nocobase plugin register approvals approvals-pro`）を再実行して設定セクションを登録してください。
+
+### `config.yml` の `approvals` を変更しても反映されない
+
+対応する `APPROVALS_*` 環境変数（`APPROVALS_UI_PACKAGES` や `APPROVALS_DIR` など）が設定されており、`config.yml` の値を完全に上書きしています。環境変数を更新または解除してアプリを再起動してください。
+
+### 起動時に `APPROVALS_… is set but empty` で失敗する
+
+環境変数が空文字列で定義されています。空の値は `config.yml` の維持やデフォルト値へのフォールバックを行わず、アプリの起動を妨げます。変数を削除するか有効な値を設定し、アプリを再起動してください。
+
+## よくあるエラーコード
+
+次の表は、日常利用、管理、またはデプロイ時に遭遇する実行時エラーコードの一覧です。承認パッケージの作成、フックの型チェック、カスタムフォームページのコンパイルに関するエラーコードについては、[開発リファレンス › 開発・コンパイル時のエラーコード](reference/cli.md#開発コンパイル時のエラーコード)を参照してください。
+
+| エラーコード | 意味と対処 |
+| --- | --- |
+| `NOT_INITIATOR` / `NOT_PARTICIPANT` / `APPROVAL_DISABLED` | 申請可能な範囲外、申請の参加者・閲覧者ではない、または承認が無効になっている |
+| `ACTION_NOT_ALLOWED` / `WITHDRAW_NOT_ALLOWED` / `COMMENT_REQUIRED` / `FIELD_NOT_WRITABLE` | ノードで操作が無効、取り下げルールにより取り下げ不可、必須コメントが未入力、または読み取り専用・非表示フィールドを送信した |
+| `URGE_TOO_FREQUENT` / `DOCUMENT_CHANGED` / `APPROVAL_BUSY` | 1 時間以内にすでに催促済み（プロフェッショナル版）、ほかのユーザーにより申請が変更された（再読み込みして再試行）、またはインポート・バージョン切り替えが進行中 |
+| `NO_ASSIGNEE` | 処理者が見つからず、処理者空席ポリシーが失敗に設定されている。ロールや処理者を補って再試行する |
+| `ENV_MISSING` / `ENV_UNUSED` | この環境で処理者が不足しているステップがある（有効化前に設定する）、またはユーザーファイルに未使用のエントリが残っている |
+| `VERSION_ACTIVE` / `VERSION_FROZEN` | 使用中のバージョンはエージェントから直接編集できず、使用済みバージョンは変更不可。先に新しいバージョンへ複製する |
+| `HOOK_REJECTED` / `HOOK_FAILED` | 業務データフックの検証が操作を拒否した、または同期フック・外部関数が失敗してロールバックした |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | 「Manage approval flows」など必要な権限が不足している、または高リスク操作のため人のみ実行可能 |
+| `KEY_EXISTS` | 承認キーがすでに使用されている。別のキーを選択する |

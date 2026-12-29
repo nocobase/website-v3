@@ -87,22 +87,31 @@ Beachten Sie dabei:
 <span id="default-notifications"></span>
 ## Standardbenachrichtigungen
 
-Community und Pro nutzen beide die Standardbenachrichtigungen der Anwendung, die Sie unter **System settings › Notifications › Notification templates** anpassen. Es gibt acht integrierte Benachrichtigungstypen:
+Community und Pro nutzen beide die Standardbenachrichtigungen der Anwendung, die Sie pro Sprache in der Gruppe Approvals unter **System settings › Notifications › Notification templates** bearbeiten. Änderungen wirken sofort für alle folgenden Zustellungen, einschließlich laufender Anträge; mit **Restore built-in text** stellen Sie den Standardtext wieder her.
 
-| Benachrichtigung | Empfänger |
-| --- | --- |
-| New task | Bearbeiter |
-| Copy | Personen in Kopie |
-| Approved | Antragsteller |
-| Rejected | Antragsteller |
-| Returned for changes | Antragsteller |
-| Terminated | Antragsteller |
-| Missing assignee (Pro) | Administratoren |
-| Reminder (Pro) | Bearbeiter |
+- **Kanäle**: Standardmäßig In-App-Nachrichten, E-Mail und Web-Push; Kopien versenden standardmäßig keine E-Mail.
+- **Überschreibungen je Ablauf und Knoten (Pro)**: Überschreiben Sie die Standards im Designer [je Ablauf oder je Knoten](designer.md#notification-overrides), wobei Knoteneinstellungen Vorrang vor Ablaufeinstellungen haben.
 
-- **Kanäle**: Standardmäßig In-App-Nachrichten, E-Mail und Web-Push. Kopien versenden standardmäßig keine E-Mail.
-- **Sprache**: Jeder Empfänger erhält Benachrichtigungen in seiner bevorzugten Sprache; Texte werden pro Sprache getrennt gespeichert.
-- **Feldberechtigungen**: Felder, die ein Empfänger in diesem Schritt nicht sehen darf, erscheinen nicht in der Benachrichtigung.
-- **Wirkung von Änderungen**: Auch laufende Anträge verwenden den neuen Text. Mit **Restore built-in text** stellen Sie den Originaltext wieder her.
+### Integrierte Benachrichtigungsereignisse
 
-In Pro lassen sich [Benachrichtigungen je Ablauf oder Knoten individuell überschreiben](designer.md#notification-overrides).
+| Benachrichtigung (Ereignisschlüssel) | Wann gesendet | Empfänger | Knoten-Überschreibung (Pro) |
+| --- | --- | --- | --- |
+| New task (`todo`) | Eine Aufgabe wird bearbeitbar, einschließlich nächster sequenzieller Mitzeichner, Weiterleitung oder Zuweisung | Bearbeiter der Aufgabe | Approval, Handling |
+| Reminder (`urge`, Pro) | Eine Erinnerung wird protokolliert | Erinnerter Bearbeiter | Approval, Handling |
+| Missing assignee (`unassigned`, Pro) | Kein Bearbeiter gefunden und der Ablauf übergibt an Administratoren | Freigabe-Administratoren | Approval, Handling |
+| Copy (`cc`) | Ein Kopieknoten versendet Kopien | Personen in Kopie | Copy |
+| Approved (`approved`) | Antrag genehmigt | Antragsteller | — |
+| Rejected (`rejected`) | Antrag abgelehnt | Antragsteller | — |
+| Returned for changes (`returned`) | Antrag zur Überarbeitung an Antragsteller zurückgewiesen | Antragsteller | — |
+| Terminated (`terminated`) | Antrag von einem Administrator abgebrochen | Antragsteller | — |
+
+- Vom Antragsteller ausgelöstes Zurückziehen oder Stornieren versendet keine Ergebnisbenachrichtigung.
+- Zum Hinzufügen eigener Benachrichtigungsereignisse (etwa Fristerinnerungen oder Hinweise zu benutzerdefinierten Aktionen) siehe [Entwicklerreferenz › Benutzerdefinierte Benachrichtigungsereignisse registrieren](reference/extensions.md#benutzerdefinierte-benachrichtigungsereignisse).
+
+### Vorlagenvariablen und Feldsichtbarkeit
+
+Benachrichtigungstitel und -texte unterstützen dynamische Platzhalter:
+
+- **Antrags- und Schrittmetadaten**: `{{document.title}}`, `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}` und `{{actor.nickname}}`.
+- **Formularfelder**: `{{values.<field>}}`, beschränkt auf die für den Empfänger in diesem Schritt sichtbaren Felder; für den Empfänger verborgene Felder erscheinen niemals in der Benachrichtigung.
+- **Lokalisierung und Sprachschlüssel**: Jeder Empfänger erhält die Vorlage in seiner bevorzugten Sprache (pro Sprache getrennt gespeichert); behalten Sie beim Umbenennen oder Verschieben von Knoten bestehende Sprachschlüssel bei, damit Überschreibungen auf Knotenebene zugeordnet bleiben.

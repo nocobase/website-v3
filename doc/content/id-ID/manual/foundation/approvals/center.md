@@ -64,32 +64,32 @@ Aksi yang tersedia bergantung pada jenis node dan pengaturan alur:
 
 **Aksi node persetujuan**
 
-| Aksi | Hasil |
-| --- | --- |
-| Approve | Melanjutkan ke tahap berikutnya, atau menunggu penyetuju lainnya |
-| Reject | Mengakhiri pengajuan |
-| Return | Mengembalikan pengajuan ke pemohon atau ke tahap sebelumnya |
+| Aksi | Hasil | Ketentuan komentar |
+| --- | --- | --- |
+| Approve | Melanjutkan ke tahap berikutnya, atau menunggu penyetuju lainnya | Opsional secara bawaan (dapat dikonfigurasi) |
+| Reject | Mengakhiri pengajuan | Wajib secara bawaan (dapat dikonfigurasi atau dinonaktifkan) |
+| Return | Mengembalikan pengajuan ke pemohon, tahap sebelumnya, atau tahap lebih awal yang pernah dilalui | Selalu wajib |
 
-Saat pemungutan suara menggunakan rasio atau jumlah, penolakan dihitung sebagai satu suara tidak setuju dan tidak langsung mengakhiri pengajuan. Aplikasi juga dapat menyediakan [aksi kustom](../../../core/using-plugins/approvals/actions.md), seperti **Ask for feedback** pada tangkapan layar di bawah ini, untuk menanyakan masukan kepada peninjau sebelumnya.
+Saat pemungutan suara menggunakan rasio atau jumlah, penolakan dihitung sebagai satu suara tidak setuju dan tidak langsung mengakhiri pengajuan. Aplikasi juga dapat menyediakan [aksi kustom](reference/extensions.md#tindakan-persetujuan-kustom), seperti **Ask for feedback** pada tangkapan layar di bawah ini, untuk menanyakan masukan kepada peninjau sebelumnya.
 
 **Aksi node penanganan**
 
-Node penanganan digunakan untuk melengkapi informasi atau menyelesaikan tugas, bukan untuk memberikan suara setuju atau tolak. Setelah semua bidang wajib diisi, klik **Complete** untuk meneruskan pengajuan ke tahap berikutnya.
+Node penanganan digunakan untuk melengkapi informasi atau menyelesaikan tugas, bukan untuk memberikan suara setuju atau tolak. Setelah semua bidang wajib diisi, klik **Complete** (komentar opsional secara bawaan) untuk meneruskan pengajuan ke tahap berikutnya.
 
 **Aksi umum**
 
-**Comment** dapat digunakan pada tahap mana pun untuk meninggalkan pesan tanpa memengaruhi rute alur.
+**Comment** dapat digunakan pada tahap mana pun untuk meninggalkan pesan (komentar wajib diisi) tanpa memengaruhi rute alur.
 
 ### Transfer dan tambah penanda tangan
 
 <span class="edition-badge professional" title="Tersedia pada edisi Professional dan Enterprise">Professional+</span>
 
-Kedua aksi ini berada di menu **More** pada kartu tugas:
+Kedua aksi ini berada di menu **More** pada kartu tugas (komentar opsional):
 
 - **Transfer**: meminta orang lain menangani tahap ini. Pilih pihak yang mengambil alih lalu jelaskan alasannya.
-- **Add signer**: meminta orang lain ikut menangani bersama Anda, atau memberikan pendapat terlebih dahulu. Pilih siapa yang ditambahkan lalu tuliskan hal yang perlu mereka konfirmasi.
+- **Add signer**: bekerja dalam salah satu dari dua mode yang dikonfigurasi pada node—baik **melanjutkan ke depan** (penanda tangan tambahan menyetujui, menolak, mengembalikan, atau menyelesaikan tahap sama seperti penanggung jawab asli) maupun **dikembalikan untuk keputusan** (penanda tangan tambahan mengirimkan **Agree** atau **Disagree**—dengan komentar wajib saat tidak setuju—tanpa menolak pengajuan, dan penanggung jawab asli mengambil keputusan akhir).
 
-Jika rentang orang dikonfigurasi untuk persetujuan atau tahap tersebut, pemilih hanya menampilkan orang di dalam rentang itu. Saat Anda ditambahkan sebagai penanda tangan untuk memberikan pendapat, pilih **Agree** atau **Disagree** beserta penjelasannya; penanggung jawab asli tetap mengambil keputusan akhir.
+Jika rentang orang dikonfigurasi untuk persetujuan atau tahap tersebut, pemilih hanya menampilkan orang di dalam rentang itu.
 
 ![Kartu tugas Pro: menu More menyediakan Transfer dan aksi kolaborasi lainnya, dengan aksi kustom Ask for feedback ditampilkan pada bilah aksi](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
 

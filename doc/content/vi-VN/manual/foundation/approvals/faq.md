@@ -19,7 +19,7 @@ Không. Tại thời điểm gửi, yêu cầu sẽ lưu lại bản chụp nộ
 
 ### Vì sao tôi không rút lại được yêu cầu?
 
-Có thể quy trình không cho phép rút lại, hoặc đã có người xử lý yêu cầu; thao tác chuyển tiếp và thêm người ký cũng được tính là đã xử lý. Di chuột lên nút rút lại để xem lý do cụ thể. Về quy tắc chi tiết, xem [Rút lại hoặc hủy yêu cầu](center.md#withdraw-or-cancel).
+Có thể quy trình không cho phép rút lại, hoặc đã có người xử lý yêu cầu; thao tác chuyển tiếp và thêm người ký cũng được tính là đã xử lý. Di chuột lên nút rút lại để xem lý do cụ thể. Về quy tắc chi tiết, xem [Thu hồi hoặc hủy yêu cầu](center.md#thu-hồi-hoặc-hủy-yêu-cầu).
 
 ### Nút nhắc duyệt không nhấn được
 
@@ -35,21 +35,21 @@ Có thể bạn đã thiết lập ủy quyền, hoặc quản trị viên đã 
 
 ### Không thấy mẫu in của công ty
 
-Có thể yêu cầu chưa ở trạng thái mà mẫu in cho phép, hoặc bạn nằm ngoài phạm vi được phép in. Hãy nhờ quản trị viên phê duyệt kiểm tra [thiết lập in ấn](designer.md#basic-information) trong trình thiết kế.
+Có thể yêu cầu chưa ở trạng thái mà mẫu in cho phép, hoặc bạn nằm ngoài phạm vi được phép in. Hãy nhờ quản trị viên phê duyệt kiểm tra [thiết lập in ấn](designer.md#thông-tin-cơ-bản) trong trình thiết kế.
 
 ## Quản trị viên phê duyệt
 
 ### Mục Approvals không xuất hiện trong System settings
 
-Vai trò của bạn cần được cấp cả quyền vào trang Approvals lẫn ít nhất một quyền xem. Xem [Phân quyền](manage.md#permissions).
+Vai trò của bạn cần được cấp cả quyền vào trang Approvals lẫn ít nhất một quyền xem. Xem [Phân quyền](manage.md#phân-quyền).
 
 ### Bản Community không có nút New approval
 
-Trên Community, [agent cục bộ](design-with-agent.md#local-orchestration-and-review) tạo và chỉnh sửa quy trình phê duyệt trực tiếp trong kho mã nguồn ứng dụng. Để thiết kế ngay trong ứng dụng, hãy [cài đặt Pro](quickstart.md#install-pro-optional).
+Trên Community, [agent cục bộ](design-with-agent.md#điều-phối-và-rà-soát-cục-bộ) tạo và chỉnh sửa quy trình phê duyệt trực tiếp trong kho mã nguồn ứng dụng. Để thiết kế ngay trong ứng dụng, hãy [cài đặt Pro](quickstart.md#cài-đặt-pro-tùy-chọn).
 
 ### Không thấy tùy chọn phòng ban và cấp trên khi chọn người xử lý
 
-Các tùy chọn này thuộc bản Pro và cần bật thêm plugin phòng ban. Xem [Quy tắc chọn người xử lý](designer.md#handler-rules).
+Các tùy chọn này thuộc bản Pro và cần bật thêm plugin phòng ban. Xem [Quy tắc chọn người xử lý](designer.md#quy-tắc-chọn-người-xử-lý).
 
 ### Thiếu bảng dữ liệu khi nhập trường
 
@@ -57,7 +57,7 @@ Hãy nhờ lập trình viên đăng ký bảng đó, đồng thời xác nhận
 
 ### Vì sao tôi không sửa được phiên bản này?
 
-Phiên bản này đã từng phát sinh yêu cầu nên mọi chỉnh sửa phải thực hiện trên phiên bản mới. Xem [Trạng thái phiên bản](versions.md#version-states).
+Phiên bản này đã từng phát sinh yêu cầu nên mọi chỉnh sửa phải thực hiện trên phiên bản mới. Xem [Trạng thái phiên bản](versions.md#trạng-thái-phiên-bản).
 
 ### Tôi đã triển khai hoặc nhập phiên bản mới, vì sao yêu cầu mới vẫn chạy theo phiên bản cũ?
 
@@ -67,7 +67,7 @@ Sau khi phiên bản mới có mặt trên môi trường, vẫn cần con ngư�
 - **Use this version**: con người chuyển phiên bản có hiệu lực; các yêu cầu khởi tạo từ thời điểm đó sẽ chạy theo phiên bản mới.
 - **Enable**: cho phép người dùng khởi tạo yêu cầu, không làm thay đổi phiên bản đang chạy.
 
-Hãy rà soát phiên bản ứng viên rồi nhấn **Use this version**. Xem [Chuyển đổi và rollback phiên bản](versions.md#switch-and-roll-back).
+Hãy rà soát phiên bản ứng viên rồi nhấn **Use this version**. Xem [Chuyển đổi và rollback phiên bản](versions.md#chuyển-đổi-và-rollback-phiên-bản).
 
 ### Làm sao kiểm tra trước phạm vi đọc và ghi dữ liệu nghiệp vụ của một phiên bản trước khi dùng?
 
@@ -75,4 +75,34 @@ Hộp thoại xác nhận trên bản Pro liệt kê đầy đủ quyền truy c
 
 ### Sau khi bàn giao tác vụ, người cũ vẫn tiếp tục nhận các yêu cầu phê duyệt mới
 
-[Bàn giao tác vụ](manage.md#task-handover) chỉ chuyển các tác vụ đang tồn đọng. Bạn cần điều chỉnh lại vai trò của người đó; nếu luồng có chỉ định đích danh họ thì hãy [thay thế người đó](designer.md#replace-a-person) trong trình thiết kế.
+[Bàn giao tác vụ](manage.md#bàn-giao-tác-vụ) chỉ chuyển các tác vụ đang tồn đọng. Bạn cần điều chỉnh lại vai trò của người đó; nếu luồng có chỉ định đích danh họ thì hãy [thay thế người đó](designer.md#thay-thế-một-người-dùng) trong trình thiết kế.
+
+## Khắc phục sự cố cấu hình và khởi động
+
+### `config check` báo `approvals` không phải là mục đã biết
+
+Mục cấu hình phê duyệt chưa được đăng ký (`config set` cũng báo `UNKNOWN_KEY`). Từ thư mục gốc ứng dụng, chạy lại `pnpm nocobase plugin register approvals` (hoặc `pnpm nocobase plugin register approvals approvals-pro` cho bản Pro) để đăng ký mục cấu hình.
+
+### Thay đổi `approvals` trong `config.yml` không có tác dụng
+
+Một biến môi trường `APPROVALS_*` tương ứng (chẳng hạn `APPROVALS_UI_PACKAGES` hoặc `APPROVALS_DIR`) đang được thiết lập trong môi trường và thay thế hoàn toàn giá trị trong `config.yml`. Hãy cập nhật hoặc bỏ đặt biến môi trường đó rồi khởi động lại ứng dụng.
+
+### Khởi động thất bại với lỗi `APPROVALS_… is set but empty`
+
+Biến môi trường được khai báo bằng chuỗi rỗng. Giá trị rỗng không giữ lại thiết lập trong `config.yml`, không quay về mặc định và ngăn ứng dụng khởi động. Hãy bỏ đặt biến đó hoặc cung cấp một giá trị hợp lệ, rồi khởi động lại.
+
+## Các mã lỗi thường gặp
+
+Bảng dưới đây liệt kê các mã lỗi lúc chạy mà bạn có thể gặp trong quá trình sử dụng hằng ngày, quản trị hoặc triển khai. Về mã lỗi khi viết gói phê duyệt, kiểm tra kiểu hook và biên dịch trang biểu mẫu tùy chỉnh, xem [Tài liệu tham khảo lập trình › Mã lỗi phát triển và biên dịch](reference/cli.md#mã-lỗi-phát-triển-và-biên-dịch).
+
+| Mã lỗi | Ý nghĩa và cách xử lý |
+| --- | --- |
+| `NOT_INITIATOR` / `NOT_PARTICIPANT` / `APPROVAL_DISABLED` | Ngoài phạm vi người khởi tạo, không phải người tham gia hay người xem của yêu cầu, hoặc quy trình phê duyệt đang tắt |
+| `ACTION_NOT_ALLOWED` / `WITHDRAW_NOT_ALLOWED` / `COMMENT_REQUIRED` / `FIELD_NOT_WRITABLE` | Thao tác bị tắt trên nút, quy tắc thu hồi không cho phép rút lại, thiếu nhận xét bắt buộc, hoặc gửi lên trường chỉ xem/ẩn |
+| `URGE_TOO_FREQUENT` / `DOCUMENT_CHANGED` / `APPROVAL_BUSY` | Đã nhắc duyệt trong vòng một giờ gần nhất (Pro), yêu cầu đã bị người khác chỉnh sửa (tải lại và thử lại), hoặc đang có tiến trình nhập/chuyển phiên bản |
+| `NO_ASSIGNEE` | Không tìm thấy người xử lý khi chính sách trống người xử lý đặt là báo lỗi; bổ sung thành viên vai trò hoặc người xử lý rồi thử lại |
+| `ENV_MISSING` / `ENV_UNUSED` | Một bước thiếu người xử lý trên môi trường này (cần gán trước khi kích hoạt), hoặc tệp nhân sự vẫn còn mục không dùng đến |
+| `VERSION_ACTIVE` / `VERSION_FROZEN` | Agent không thể sửa trực tiếp phiên bản đang hoạt động, còn phiên bản đã dùng là bất biến; sao chép thành phiên bản mới trước |
+| `HOOK_REJECTED` / `HOOK_FAILED` | Hook dữ liệu nghiệp vụ từ chối thao tác khi kiểm tra hợp lệ, hoặc hook đồng bộ/hàm ngoài thất bại và đã rollback |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Thiếu quyền "Manage approval flows" hoặc quyền bắt buộc, hoặc thao tác rủi ro cao chỉ dành cho con người |
+| `KEY_EXISTS` | Khóa phê duyệt đã được sử dụng; hãy chọn khóa khác |

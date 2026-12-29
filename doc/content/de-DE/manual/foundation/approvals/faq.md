@@ -76,3 +76,33 @@ Der Pro-Bestätigungsdialog listet alle hinzugefügten oder entfernten Datenzugr
 ### Nach einer Aufgabenübergabe erhält die ursprüngliche Person weiterhin neue Freigaben
 
 Eine [Aufgabenübergabe](manage.md#task-handover) verschiebt ausschließlich bereits bestehende Aufgaben. Passen Sie zusätzlich die Rollen der Person an – und falls ein Ablauf sie direkt nennt, [ersetzen Sie sie auch dort](designer.md#replace-a-person).
+
+## Fehlerbehebung bei Konfiguration und Start
+
+### `config check` meldet, dass `approvals` kein bekannter Abschnitt ist
+
+Der Konfigurationsabschnitt für Freigaben ist noch nicht registriert (`config set` meldet ebenfalls `UNKNOWN_KEY`). Führen Sie im Stammverzeichnis der Anwendung `pnpm nocobase plugin register approvals` (oder `pnpm nocobase plugin register approvals approvals-pro` für Pro) erneut aus, um den Konfigurationsabschnitt zu registrieren.
+
+### Änderungen an `approvals` in `config.yml` zeigen keine Wirkung
+
+Eine passende Umgebungsvariable `APPROVALS_*` (wie `APPROVALS_UI_PACKAGES` oder `APPROVALS_DIR`) ist in der Umgebung gesetzt und ersetzt den Wert aus `config.yml` vollständig. Aktualisieren oder entfernen Sie die Umgebungsvariable und starten Sie die Anwendung neu.
+
+### Der Start schlägt mit `APPROVALS_… is set but empty` fehl
+
+Die Umgebungsvariable ist mit einer leeren Zeichenkette definiert. Leere Werte übernehmen weder `config.yml` noch Standardwerte und verhindern den Start der Anwendung. Entfernen Sie die Variable oder setzen Sie einen gültigen Wert und starten Sie neu.
+
+## Häufige Fehlercodes
+
+Die folgende Tabelle listet Laufzeitfehlercodes auf, die im täglichen Betrieb, in der Administration oder beim Deployment auftreten können. Fehlercodes für das Erstellen von Freigabepaketen, Hook-Typprüfungen und die Kompilierung eigener Formularseiten finden Sie unter [Entwicklerreferenz › Entwicklungs- und Kompilierungsfehlercodes](reference/cli.md#entwicklungs--und-kompilierungsfehlercodes).
+
+| Fehlercode | Bedeutung und Maßnahme |
+| --- | --- |
+| `NOT_INITIATOR` / `NOT_PARTICIPANT` / `APPROVAL_DISABLED` | Außerhalb des Starterkreises, kein Beteiligter oder Betrachter des Antrags oder die Freigabe ist deaktiviert |
+| `ACTION_NOT_ALLOWED` / `WITHDRAW_NOT_ALLOWED` / `COMMENT_REQUIRED` / `FIELD_NOT_WRITABLE` | Aktion am Knoten deaktiviert, Rückzugsregel verbietet das Zurückziehen, Pflichtkommentar fehlt oder schreibgeschütztes/verborgenes Feld übermittelt |
+| `URGE_TOO_FREQUENT` / `DOCUMENT_CHANGED` / `APPROVAL_BUSY` | Innerhalb der letzten Stunde bereits erinnert (Pro), Antrag wurde von jemand anderem geändert (neu laden und wiederholen) oder Import bzw. Versionswechsel läuft |
+| `NO_ASSIGNEE` | Kein Bearbeiter gefunden und die Richtlinie für vakante Bearbeiter steht auf Fehlschlagen; Rolle oder Bearbeiter ergänzen und erneut versuchen |
+| `ENV_MISSING` / `ENV_UNUSED` | Einem Schritt fehlen Bearbeiter in dieser Umgebung (vor der Aktivierung zuweisen) oder die Personendatei enthält noch ungenutzte Einträge |
+| `VERSION_ACTIVE` / `VERSION_FROZEN` | Die aktive Version kann nicht direkt von einem Agenten bearbeitet werden, und genutzte Versionen sind unveränderlich; zuerst als neue Version kopieren |
+| `HOOK_REJECTED` / `HOOK_FAILED` | Validierung im Geschäftsdaten-Hook hat die Aktion abgelehnt, oder ein synchroner Hook bzw. externer Funktionsaufruf ist fehlgeschlagen und wurde zurückgerollt |
+| `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Fehlende Berechtigung „Manage approval flows“ oder andere erforderliche Berechtigung, oder die kritische Aktion ist Menschen vorbehalten |
+| `KEY_EXISTS` | Freigabeschlüssel ist bereits vergeben; wählen Sie einen anderen Schlüssel |

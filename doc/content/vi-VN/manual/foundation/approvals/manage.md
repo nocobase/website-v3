@@ -87,22 +87,31 @@ Lưu ý:
 <span id="default-notifications"></span>
 ## Thông báo mặc định
 
-Cả Community và Pro đều dùng bộ thông báo mặc định của ứng dụng, cấu hình tại **System settings › Notifications › Notification templates**. Hệ thống có sẵn tám loại thông báo:
+Cả Community và Pro đều dùng bộ thông báo mặc định của ứng dụng, được chỉnh sửa theo từng ngôn ngữ trong nhóm Approvals tại **System settings › Notifications › Notification templates**. Thay đổi có hiệu lực ngay với mọi lượt gửi tiếp theo, bao gồm cả các yêu cầu đang chạy; nhấn **Restore built-in text** để khôi phục nội dung gốc.
 
-| Loại thông báo | Người nhận |
-| --- | --- |
-| Tác vụ mới (New task) | Người xử lý |
-| Bản sao (Copy) | Người nhận bản sao |
-| Đã phê duyệt (Approved) | Người đề xuất |
-| Bị từ chối (Rejected) | Người đề xuất |
-| Trả về chỉnh sửa (Returned for changes) | Người đề xuất |
-| Đã chấm dứt (Terminated) | Người đề xuất |
-| Thiếu người xử lý (Missing assignee, Pro) | Quản trị viên |
-| Nhắc duyệt (Reminder, Pro) | Người xử lý |
+- **Kênh gửi**: mặc định gồm thông báo trong ứng dụng, email và thông báo đẩy trên web; bản sao mặc định không gửi email.
+- **Ghi đè theo quy trình và theo nút (Pro)**: ghi đè mặc định [theo từng quy trình hoặc từng nút](designer.md#ghi-đè-thông-báo) trong trình thiết kế, trong đó thiết lập ở cấp nút ưu tiên hơn cấp quy trình.
 
-- **Kênh gửi**: mặc định gồm thông báo trong ứng dụng, email và thông báo đẩy trên web. Loại bản sao mặc định không gửi email.
-- **Ngôn ngữ**: mỗi người nhận sẽ nhận thông báo theo ngôn ngữ họ chọn, và nội dung từng ngôn ngữ được lưu riêng.
-- **Phân quyền trường**: trường nào người nhận không được xem ở bước đó sẽ không xuất hiện trong thông báo.
-- **Phạm vi ảnh hưởng khi sửa**: các yêu cầu đang chạy cũng áp dụng nội dung mới ngay. Nhấn **Restore built-in text** để khôi phục nội dung gốc.
+### Sự kiện thông báo tích hợp sẵn
 
-Bản Pro cho phép [thiết lập thông báo riêng theo từng quy trình hoặc từng nút](designer.md#notification-overrides).
+| Thông báo (khóa sự kiện) | Thời điểm gửi | Người nhận | Ghi đè theo nút (Pro) |
+| --- | --- | --- | --- |
+| Tác vụ mới (`todo`) | Một tác vụ sẵn sàng xử lý, bao gồm người duyệt tuần tự kế tiếp, chuyển tiếp hoặc chỉ định | Người xử lý tác vụ | Phê duyệt, Xử lý |
+| Nhắc duyệt (`urge`, Pro) | Khi ghi nhận lượt nhắc duyệt | Người xử lý được nhắc | Phê duyệt, Xử lý |
+| Thiếu người xử lý (`unassigned`, Pro) | Không tìm thấy người xử lý và luồng chuyển sang quản trị viên | Quản trị viên phê duyệt | Phê duyệt, Xử lý |
+| Bản sao (`cc`) | Nút gửi bản sao phát gửi bản sao | Người nhận bản sao | Gửi bản sao |
+| Đã phê duyệt (`approved`) | Yêu cầu được phê duyệt | Người đề xuất | — |
+| Bị từ chối (`rejected`) | Yêu cầu bị từ chối | Người đề xuất | — |
+| Trả về chỉnh sửa (`returned`) | Yêu cầu bị trả về để người đề xuất chỉnh sửa | Người đề xuất | — |
+| Đã chấm dứt (`terminated`) | Yêu cầu bị quản trị viên chấm dứt | Người đề xuất | — |
+
+- Các thao tác thu hồi hoặc hủy do người đề xuất tự thực hiện sẽ không gửi thông báo kết quả.
+- Để thêm sự kiện thông báo tùy chỉnh (như nhắc quá hạn hoặc thông báo cho thao tác tùy chỉnh), xem [Tài liệu tham khảo lập trình › Đăng ký sự kiện thông báo tùy chỉnh](reference/extensions.md#sự-kiện-thông-báo-tùy-chỉnh).
+
+### Biến mẫu và quyền hiển thị trường
+
+Tiêu đề và nội dung thông báo hỗ trợ các biến giữ chỗ động:
+
+- **Siêu dữ liệu yêu cầu và bước**: `{{document.title}}`, `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}` và `{{actor.nickname}}`.
+- **Trường biểu mẫu**: `{{values.<field>}}`, giới hạn trong các trường mà người nhận được phép xem ở bước đó; trường bị ẩn đối với người nhận sẽ không xuất hiện trong thông báo.
+- **Đa ngôn ngữ và khóa bản dịch**: mỗi người nhận nhận mẫu thông báo theo ngôn ngữ ưu tiên của họ (lưu tách biệt theo từng ngôn ngữ); hãy giữ nguyên các khóa bản dịch hiện có khi đổi tên hoặc di chuyển nút để bản ghi đè cấp nút vẫn gắn kết đúng chỗ.

@@ -84,22 +84,31 @@ Keep in mind:
 
 ## Default notifications
 
-Community and Pro both use the application's default notifications, which you change in **System settings › Notifications › Notification templates**. There are eight built-in kinds:
+Community and Pro both use the application's default notifications, which you edit per language under the Approvals group in **System settings › Notifications › Notification templates**. Changes take effect immediately for subsequent deliveries, including requests in progress; **Restore built-in text** resets to the default copy.
 
-| Notification | Who receives it |
-| --- | --- |
-| New task | Handlers |
-| Copy | Copied people |
-| Approved | Applicant |
-| Rejected | Applicant |
-| Returned for changes | Applicant |
-| Terminated | Applicant |
-| Missing assignee (Pro) | Administrators |
-| Reminder (Pro) | Handlers |
+- **Channels**: in-app messages, email, and web push by default; copies do not send email by default.
+- **Flow and node overrides (Pro)**: override defaults [per flow or per node](designer.md#notification-overrides) in the designer, with node settings taking precedence over flow settings.
 
-- **Channels**: in-app messages, email and web push by default. Copies do not send email by default.
-- **Language**: each recipient gets their preferred language, and each language's text is saved separately.
-- **Field permissions**: fields a recipient cannot see at that step do not appear in the notification.
-- **What a change affects**: requests in progress also use the new text. **Restore built-in text** brings back the original.
+### Built-in notification events
 
-Pro can [set notifications separately for a flow or node](designer.md#notification-overrides).
+| Notification (event key) | When sent | Recipients | Node override (Pro) |
+| --- | --- | --- | --- |
+| New task (`todo`) | A task becomes actionable, including next sequential signer, transfer, or assignment | Task handler | Approval, Handling |
+| Reminder (`urge`, Pro) | A reminder is recorded | Urged handler | Approval, Handling |
+| Missing assignee (`unassigned`, Pro) | No handler is found and the flow hands off to administrators | Approval administrators | Approval, Handling |
+| Copy (`cc`) | A copy node dispatches copies | Copied people | Copy |
+| Approved (`approved`) | Request is approved | Applicant | — |
+| Rejected (`rejected`) | Request is rejected | Applicant | — |
+| Returned for changes (`returned`) | Request is returned to the applicant for revision | Applicant | — |
+| Terminated (`terminated`) | Request is terminated by an administrator | Applicant | — |
+
+- Applicant-initiated withdrawals and cancellations send no outcome notification.
+- To add custom notification events (such as overdue reminders or custom-action notices), see [Developer reference › Register custom notification events](reference/extensions.md#custom-notification-events).
+
+### Template variables and field visibility
+
+Notification titles and bodies support dynamic placeholders:
+
+- **Request and step metadata**: `{{document.title}}`, `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}`, and `{{actor.nickname}}`.
+- **Form fields**: `{{values.<field>}}`, restricted to fields visible to the recipient at that step; fields hidden from the recipient never appear in the notification.
+- **Localization and locale keys**: each recipient receives the template in their preferred language (saved separately per language); keep existing locale keys when renaming or moving nodes so node-level overrides stay attached.

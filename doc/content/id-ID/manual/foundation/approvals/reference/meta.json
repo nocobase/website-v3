@@ -1,0 +1,26 @@
+{
+  "title": "Referensi developer",
+  "defaultOpen": false,
+  "pages": [
+    {
+      "type": "page",
+      "path": "files"
+    },
+    {
+      "type": "page",
+      "path": "hooks"
+    },
+    {
+      "type": "page",
+      "path": "form-pages"
+    },
+    {
+      "type": "page",
+      "path": "extensions"
+    },
+    {
+      "type": "page",
+      "path": "cli"
+    }
+  ]
+}

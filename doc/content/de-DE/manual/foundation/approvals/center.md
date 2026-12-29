@@ -64,32 +64,32 @@ Die verfügbaren Aktionen richten sich nach dem Knotentyp und den Ablauf-Einstel
 
 **Aktionen an Freigabeknoten**
 
-| Aktion | Ergebnis |
-| --- | --- |
-| Approve | Leitet an den nächsten Schritt weiter oder wartet auf weitere Freigebende |
-| Reject | Beendet den Antrag |
-| Return | Sendet den Antrag an den Antragsteller oder einen früheren Schritt zurück |
+| Aktion | Ergebnis | Kommentarpflicht |
+| --- | --- | --- |
+| Approve | Leitet an den nächsten Schritt weiter oder wartet auf weitere Freigebende | Standardmäßig optional (konfigurierbar) |
+| Reject | Beendet den Antrag | Standardmäßig erforderlich (konfigurierbar oder deaktivierbar) |
+| Return | Sendet den Antrag an den Antragsteller, den vorherigen Schritt oder einen früher durchlaufenen Schritt zurück | Immer erforderlich |
 
-Bei Abstimmungen nach Quote oder Anzahl zählt eine Ablehnung als Gegenstimme und beendet den Antrag nicht sofort. Darüber hinaus kann die Anwendung [benutzerdefinierte Aktionen](../../../core/using-plugins/approvals/actions.md) bereitstellen – wie **Ask for feedback** im Screenshot unten, mit dem eine Rückfrage an einen früheren Prüfer gerichtet wird.
+Bei Abstimmungen nach Quote oder Anzahl zählt eine Ablehnung als Gegenstimme und beendet den Antrag nicht sofort. Darüber hinaus kann die Anwendung [benutzerdefinierte Aktionen](reference/extensions.md#benutzerdefinierte-freigabeaktionen) bereitstellen – wie **Ask for feedback** im Screenshot unten, mit dem eine Rückfrage an einen früheren Prüfer gerichtet wird.
 
 **Aktion an Bearbeitungsknoten**
 
-Ein Bearbeitungsknoten dient dem Ergänzen von Informationen oder Erledigen einer Aufgabe anstelle einer Freigabe- oder Ablehnungsentscheidung. Sobald alle Pflichtfelder ausgefüllt sind, klicken Sie auf **Complete**, um den Antrag weiterzuleiten.
+Ein Bearbeitungsknoten dient dem Ergänzen von Informationen oder Erledigen einer Aufgabe anstelle einer Freigabe- oder Ablehnungsentscheidung. Sobald alle Pflichtfelder ausgefüllt sind, klicken Sie auf **Complete** (Kommentar standardmäßig optional), um den Antrag an den nächsten Schritt weiterzuleiten.
 
 **Allgemeine Aktion**
 
-Mit **Comment** können Sie in jeder Phase eine Nachricht hinterlassen, ohne die Ablaufsteuerung zu beeinflussen.
+Mit **Comment** können Sie in jeder Phase eine Nachricht hinterlassen (Kommentar erforderlich), ohne die Ablaufsteuerung zu beeinflussen.
 
 ### Weiterleiten und Mitzeichner hinzufügen
 
 <span class="edition-badge professional" title="Verfügbar in der Professional- und Enterprise-Edition">Professional+</span>
 
-Beide Aktionen finden Sie unter **More** auf der Aufgabenkarte:
+Beide Aktionen finden Sie unter **More** auf der Aufgabenkarte (Kommentar optional):
 
 - **Transfer**: Lassen Sie diesen Schritt von einer anderen Person übernehmen. Wählen Sie die übernehmende Person aus und nennen Sie den Grund.
-- **Add signer**: Ziehen Sie jemanden hinzu, der gemeinsam mit Ihnen entscheidet oder vorab eine Einschätzung abgibt. Wählen Sie die Person aus und geben Sie an, was bestätigt werden soll.
+- **Add signer**: Arbeitet in einem von zwei am Knoten konfigurierten Modi – entweder **continue forward** (der hinzugefügte Mitzeichner gibt frei, lehnt ab, weist zurück oder schließt den Schritt wie der ursprüngliche Bearbeiter ab) oder **return for decision** (der hinzugefügte Mitzeichner übermittelt **Agree** oder **Disagree** – bei Ablehnung mit Pflichtkommentar –, ohne den Antrag abzulehnen, und der ursprüngliche Bearbeiter trifft die endgültige Entscheidung).
 
-Ist für die Freigabe oder den Schritt ein Personenkreis festgelegt, listet die Auswahl nur Personen innerhalb dieses Kreises auf. Wenn Sie für eine Einschätzung als Mitzeichner hinzugefügt werden, wählen Sie **Agree** oder **Disagree** samt Begründung; die endgültige Entscheidung trifft weiterhin der ursprüngliche Bearbeiter.
+Ist für die Freigabe oder den Schritt ein Personenkreis festgelegt, listet die Auswahl nur Personen innerhalb dieses Kreises auf.
 
 ![Die Pro-Aufgabenkarte: Das Menü More bietet Transfer und weitere Zusammenarbeitsaktionen, und in der Aktionsleiste erscheint die benutzerdefinierte Aktion Ask for feedback](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
 

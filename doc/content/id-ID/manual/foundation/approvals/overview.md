@@ -22,10 +22,13 @@ Jika hanya satu orang yang menandai sebuah data sebagai terkonfirmasi, cukup gun
 
 ## Cara kerja persetujuan
 
+- **Satu mesin, dua alur kerja**: Community dan Pro berbagi mesin persetujuan serta format paket persetujuan yang sama. Community menggunakan Agen lokal di dalam repositori aplikasi dengan pengiriman Git; Pro menambahkan desainer alur di browser, Agen online, dan fitur kolaborasi enterprise di atas inti yang sama.
 - **Orkestrasi Agen**: jelaskan kebutuhan bisnis dalam bahasa sehari-hari, lalu Agen lokal atau online merancang formulir, alur, penangan, dan izin field, kemudian menjalankan pemeriksaan dan pengujian sebelum menyerahkan hasilnya untuk ditinjau.
 - **Versi tidak berubah setelah digunakan**: begitu sebuah versi pernah menerima permohonan, versi tersebut tidak dapat diedit lagi dan perubahan masuk ke versi baru. Permohonan yang sudah berjalan tetap selesai mengikuti aturan aslinya.
-- **Data bisnis dapat ditautkan**: data permohonan disimpan secara terpisah, sehingga tabel bisnis tidak wajib dibuat terlebih dahulu. Saat diperlukan, hook dapat membaca atau menulis data bisnis pada saat pengajuan, persetujuan, pembatalan, dan momen lainnya. Menulis hook dan melakukan sinkronisasi dengan sistem eksternal memerlukan edisi Pro; edisi Community hanya menjalankan hook yang dikirimkan bersama repositori kode dan bekerja pada tabel bisnis lokal.
+- **Data bisnis dapat ditautkan**: data permohonan disimpan secara terpisah, sehingga tabel bisnis tidak wajib dibuat terlebih dahulu. Saat diperlukan, hook dapat membaca atau menulis data bisnis pada saat pengajuan, persetujuan, pembatalan, dan momen lainnya. Mesin Community menjalankan hook yang dikirimkan bersama repositori kode yang bekerja pada tabel bisnis lokal; tampilan Events online, penulisan hook oleh Agen, serta sinkronisasi dengan sistem eksternal memerlukan Pro.
 - **Manusia yang mengambil keputusan**: Agen dapat membuat, mengubah, dan menguji persetujuan. Mengaktifkan persetujuan, menggunakan versi baru, serta menyetujui atau menolak permohonan selalu dilakukan oleh manusia.
+
+Untuk struktur paket persetujuan, jaminan data dan izin, serta batasan CLI, lihat [Referensi developer › File paket persetujuan](reference/files.md).
 
 ## Community dan Pro
 
@@ -39,7 +42,7 @@ Templat aplikasi bawaan sudah menyertakan persetujuan edisi Community. Edisi Pro
 | Beberapa penyetuju | Salah satu, semua orang, berurutan | Berdasarkan rasio atau jumlah, penggabungan berulang |
 | Penangan kosong | Tindakan gagal | Alihkan ke administrator, setujui otomatis |
 | Penanganan | Setujui, tolak, kembalikan, komentar | Alihkan, tambah penandatangan, ingatkan, delegasikan |
-| Data bisnis | Menjalankan hook tabel lokal bawaan kode | Menulis hook, sinkronisasi sistem eksternal |
+| Data bisnis | Menjalankan hook tabel lokal bawaan kode | Tampilan Events online, skill penulisan hook, sinkronisasi eksternal |
 | Output | Lihat online | Cetak, templat Word, CSV |
 | Versi | Riwayat, beralih, hapus | Salin, bandingkan, impor, ekspor |
 | Administrasi | Lihat semua, hentikan | Tugaskan ulang, tugaskan, serah terima tugas |
@@ -57,7 +60,7 @@ Templat aplikasi bawaan sudah menyertakan persetujuan edisi Community. Edisi Pro
 | Peran | Bacaan yang disarankan |
 | --- | --- |
 | Baru mengenal persetujuan | [Mulai cepat](quickstart.md) |
-| Pemohon dan penangan | [Pusat persetujuan](center.md), [FAQ](faq.md) |
 | Perancang alur | [Merancang dengan Agen](design-with-agent.md), [Desainer alur](designer.md), [Versi dan rilis](versions.md) |
-| Administrator persetujuan | [Manajemen persetujuan](manage.md), [FAQ](faq.md) |
-| Developer aplikasi | [Referensi developer persetujuan](../../../core/using-plugins/approvals/index.md) |
+| Administrator persetujuan | [Manajemen persetujuan](manage.md), [Pusat persetujuan](center.md), [FAQ](faq.md) |
+| Mekanisme internal dan pemecahan masalah | [Referensi developer › File paket persetujuan](reference/files.md), [FAQ](faq.md) |
+| Developer aplikasi dan plugin | [Referensi developer › Pengembangan ekstensi](reference/extensions.md) |

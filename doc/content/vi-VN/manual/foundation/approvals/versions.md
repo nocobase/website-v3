@@ -95,7 +95,16 @@ Quá trình bàn giao tuân theo ba nguyên tắc:
 - **Người xử lý tách riêng theo từng môi trường**: luồng được phát hành kèm code, còn người xử lý được thiết lập riêng tại từng môi trường.
 - **Đồng bộ thay đổi trực tuyến về trước**: nếu quy trình từng được sửa trực tiếp trong trình thiết kế, hãy đồng bộ về kho mã nguồn trước đợt phát hành kế tiếp.
 
-Về câu lệnh và quy tắc nhập dữ liệu, xem [Build và nhập cùng ứng dụng](../../../core/using-plugins/approvals/cli.md).
+### Quy tắc nhập khi khởi động
+
+Chạy `pnpm build` sẽ tự động kiểm tra lại và đóng gói toàn bộ quy trình phê duyệt — bạn không cần chạy thủ công các lệnh kỹ thuật (về câu lệnh build và kiểm chứng, xem [Tài liệu tham khảo lập trình › Lệnh cục bộ và kiểm chứng bản dựng](reference/cli.md#lệnh-kỹ-thuật-cục-bộ-và-kiểm-chứng-bản-dựng)). Mỗi khi ứng dụng khởi động, hệ thống sẽ tự động kiểm tra mọi quy trình phê duyệt trong thư mục triển khai:
+
+- **Quy trình mới**: được nhập làm V1 và đặt làm phiên bản hiện hành, nhưng vẫn ở trạng thái tắt.
+- **Bản bàn giao có thay đổi**: tạo một phiên bản ứng viên mới (hoặc tái sử dụng phiên bản ứng viên trùng khớp) mà không làm đổi phiên bản hiện hành.
+- **Bản bàn giao không đổi**: được bỏ qua; chỉ thay đổi commit hoặc chỉ sửa tệp kiểm thử sẽ không tạo phiên bản mới.
+- **Quy trình bị lỗi**: ghi vào nhật ký khởi động, giữ nguyên phiên bản hiện hành và tiếp tục nhập các quy trình khác.
+
+Xóa một phiên bản ứng viên được bàn giao sẽ hủy bỏ bản bàn giao đó để các lần khởi động lại sau không tạo lại nữa. Bản Pro hiển thị kết quả nhập trong mục **Git deliveries**; bản Community kiểm tra qua nhật ký khởi động hoặc chạy `nocobase-app approvals versions list <key> --json`.
 
 ### Xem lịch sử bàn giao
 
@@ -111,16 +120,24 @@ Mở rộng mục **Git deliveries** trong **Version history** để xem thời 
 Luồng xử lý đi theo mã nguồn ứng dụng, còn người xử lý được chọn riêng ở từng môi trường. Ví dụ: môi trường kiểm thử dùng tài khoản thử nghiệm để duyệt, còn production dùng đúng quản lý thật.
 
 - **Ưu tiên dùng vai trò**: khi nhân sự gia nhập hoặc chuyển vị trí, bạn chỉ cần cập nhật thành viên của vai trò mà không phải đụng vào luồng.
-- **Khi bắt buộc chỉ định đích danh**: trên Pro, người có quyền "Configure approval participants" chọn trực tiếp trong trình thiết kế của môi trường đó. Trên Community, xem [Người xử lý trên nhiều môi trường](../../../core/using-plugins/approvals/files.md).
-- **Không đưa người thật vào kho mã nguồn**: chỉ lưu tài khoản kiểm thử trong kho mã nguồn.
+- **Khi bắt buộc chỉ định đích danh**: trên Pro, người có quyền "Configure approval participants" chọn trực tiếp trong trình thiết kế của môi trường đó. Trên Community (hoặc từ dòng lệnh), gán người xử lý trên các phiên bản chưa sử dụng thông qua [CLI ứng dụng](../cli-and-mcp.md).
+- **Không đưa người thật vào kho mã nguồn**: chỉ lưu tài khoản kiểm thử trong `env.json` (dùng tên đăng nhập kiểm thử khác biệt rõ ràng với tài khoản thật trên production để không bao giờ khớp nhầm).
 
-Phiên bản bị thiếu người xử lý sẽ không thể kích hoạt. Sau khi triển khai, hãy nhờ agent trực tuyến (Pro) hoặc agent cục bộ [kết nối với CLI ứng dụng](../cli-and-mcp.md) kiểm tra trên môi trường đích:
+Những người đã được chọn trực tuyến sẽ được giữ nguyên; bản phát hành mới chỉ điền vào các bước còn trống. Phiên bản bị thiếu người xử lý sẽ không thể kích hoạt. Trước khi kích hoạt một phiên bản đã bàn giao, hãy kiểm tra danh sách người xử lý của nó:
 
-```prompt
-Kiểm tra phiên bản ứng viên của quy trình duyệt mua sắm thiết bị. Có bước nào bị thiếu người xử lý, gán nhầm người hay trỏ vào tài khoản đã bị vô hiệu hóa không? Chỉ kiểm tra, đừng chỉnh sửa gì và liệt kê những mục tôi cần xử lý.
-```
+- **Pro (hoặc Agent kết nối với CLI ứng dụng)**: yêu cầu agent chạy kiểm tra chỉ đọc để phát hiện bước thiếu người hoặc tài khoản bị vô hiệu hóa:
 
-Những người đã được chọn trực tuyến sẽ được giữ nguyên; bản phát hành mới chỉ điền vào các bước còn trống. Về định dạng tệp, xem [Tệp cấu hình người xử lý](../../../core/using-plugins/approvals/files.md).
+  ```prompt
+  Kiểm tra phiên bản ứng viên của quy trình duyệt mua sắm thiết bị. Có bước nào bị thiếu người xử lý, gán nhầm người hay trỏ vào tài khoản đã bị vô hiệu hóa không? Chỉ kiểm tra, đừng chỉnh sửa gì và liệt kê những mục tôi cần xử lý.
+  ```
+
+- **Community qua CLI ứng dụng**: đăng nhập `nocobase-app` vào môi trường đích, tra cứu ID người dùng, kiểm tra `revision` và các bước còn thiếu của phiên bản (đồng thời kiểm tra `unknownUsers` trong nhật ký khởi động), rồi gán người xử lý:
+
+  ```bash
+  nocobase-app approvals people list --q mike
+  nocobase-app approvals versions get expense-claim 2 --json
+  nocobase-app approvals versions env set expense-claim 2 --revision 0 --nodes '{"mgr":{"users":["<user ID>"]}}'
+  ```
 
 ### Đồng bộ thay đổi trực tuyến
 
@@ -149,4 +166,4 @@ Khi luồng được chỉnh sửa ngay trong trình thiết kế của ứng d�
 Tôi đã sửa quy trình duyệt thanh toán chi phí trong trình thiết kế trên ứng dụng cục bộ. Hãy đồng bộ phiên bản hiện hành ngược về kho mã nguồn mà không làm mất các thay đổi đã có trong kho.
 ```
 
-Agent sẽ dùng lệnh `pull` để kéo phiên bản về kho mã nguồn. Ở chiều ngược lại, lệnh `push` ghi thay đổi từ kho mã nguồn vào cơ sở dữ liệu phát triển cục bộ. Nếu cả hai bên đều có thay đổi, agent sẽ liệt kê xung đột để lập trình viên quyết định giữ phần nào. Về chi tiết lệnh, xem [Đồng bộ tệp cục bộ với một phiên bản](../../../core/using-plugins/approvals/cli.md).
+Agent tự chạy `pull` ở chế độ nền để kéo phiên bản về kho mã nguồn và dùng `push` để ghi thay đổi từ kho mã nguồn ngược vào cơ sở dữ liệu phát triển cục bộ — bạn không cần tự chạy thủ công các lệnh này. Nếu cả hai bên đều có thay đổi, agent sẽ liệt kê xung đột để nhóm của bạn quyết định giữ phần nào. Về câu lệnh đồng bộ thủ công, xem [Tài liệu tham khảo lập trình › Đồng bộ tệp cục bộ với một phiên bản](reference/cli.md#đồng-bộ-tệp-cục-bộ-với-một-phiên-bản).

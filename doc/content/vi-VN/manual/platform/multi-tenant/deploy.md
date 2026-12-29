@@ -47,7 +47,7 @@ Cả hai endpoint đều không yêu cầu đăng nhập và trả về `200` kh
 ### Nâng cấp Multi-tenant Platform
 
 1. Chạy một bản sao lưu nền tảng mới nhất và sao lưu thư mục `storage/` cùng tệp `config.yml` trong thư mục triển khai.
-2. Cập nhật thẻ phiên bản image của nền tảng trong `docker-compose.yml` rồi chạy `docker compose -p multi-tenant up -d --wait --wait-timeout 180` (migration cơ sở dữ liệu nền tảng sẽ tự động chạy khi khởi động).
+2. Image của nền tảng trong `docker-compose.yml` dùng thẻ `latest`: chạy `docker compose -p multi-tenant pull`, rồi chạy `docker compose -p multi-tenant up -d --wait --wait-timeout 180` (migration cơ sở dữ liệu nền tảng sẽ tự động chạy khi khởi động).
 3. Với các remote node, lần lượt chuyển từng node sang chế độ bảo trì, cập nhật `nocobase-daemon`, rồi thoát chế độ bảo trì (xem [Deployment node](nodes.md#maintain-remote-nodes)).
 
 > Nâng cấp nền tảng **không bao giờ** tự động nâng cấp ứng dụng khách thuê của khách hàng; hãy lên lịch nâng cấp khách thuê theo từng đợt trong [Phát hành & nâng cấp](releases.md).

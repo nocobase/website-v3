@@ -47,7 +47,7 @@ Kedua endpoint ini tidak memerlukan login dan mengembalikan `200` saat sehat ata
 ### Meng-upgrade Platform Multi-tenant
 
 1. Picu cadangan platform terbaru serta cadangkan `storage/` dan `config.yml` dari direktori deployment.
-2. Perbarui tag image platform di `docker-compose.yml` lalu jalankan `docker compose -p multi-tenant up -d --wait --wait-timeout 180` (migrasi basis data platform berjalan otomatis saat startup).
+2. Dengan image platform di `docker-compose.yml` memakai tag `latest`, jalankan `docker compose -p multi-tenant pull`, lalu `docker compose -p multi-tenant up -d --wait --wait-timeout 180` (migrasi basis data platform berjalan otomatis saat startup).
 3. Untuk node jarak jauh, masukkan ke mode pemeliharaan satu per satu, perbarui `nocobase-daemon`, lalu keluar dari mode pemeliharaan (lihat [Node deployment](nodes.md#maintain-remote-nodes)).
 
 > Meng-upgrade platform **tidak pernah** meng-upgrade aplikasi tenant pelanggan secara otomatis; jadwalkan upgrade tenant secara bertahap di [Rilis & upgrade](releases.md).

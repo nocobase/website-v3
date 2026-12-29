@@ -1,4 +1,4 @@
-// 链接：源文件里的站内链接（core.html、blog/<slug>.html）换成各语言的地址，文档站链接按语言处理；构建后检查站内链接。
+// 链接：源文件里的站内链接（studio.html、blog/<slug>.html）换成各语言的地址，文档站链接按语言处理；构建后检查站内链接。
 import { DOCS_V3, V2_DOC_PREFIXES } from './config.mjs';
 import { unescape } from './html.mjs';
 
@@ -76,7 +76,7 @@ export function docLinksFor(lang) {
   return text => text.replace(/https:\/\/docs\.nocobase\.com\/(?!zh-CN\/|ja-JP\/)([^"'\s<>]*)/g, (m, path) => (DOCS_V3.has(path.split(/[/#?]/)[0]) ? `https://docs.nocobase.com/${dir}/${path}` : m));
 }
 
-// 源文件里的站内链接：core.html、index.html、blog/<slug>.html、changelog/page/<n>.html，前面可能带 ../
+// 源文件里的站内链接：studio.html、index.html、blog/<slug>.html、changelog/page/<n>.html，前面可能带 ../
 const SRC_LINK = String.raw`(?:\.\./)*(changelog/page/\d+|(?:blog|customers|changelog|features)/[^"'#?/\s]+|[a-z][a-z0-9-]*)\.html((?:#[^"'\s]*)?)`;
 
 // resolve(源文件名) 返回该页在本页语言的地址，没有这页时返回 null（链接保留原样，由 check 报错）
@@ -104,7 +104,7 @@ export function check(files, exists, isArticle, isDraft = () => false) {
       const u = unescape(m[1]);
       if (!u || /^(#|mailto:|tel:|javascript:|data:|[a-z][a-z0-9+.-]*:|\/\/)/i.test(u)) continue;
       if (!u.startsWith('/')) {
-        (isArticle(url) ? warnings : errors).push(`${url}: 相对链接 ${u}` + (isArticle(url) ? '（文章正文里的，在 CMS 里改）' : '（站内链接写成 core.html 这样的源文件名，构建时换成根路径）'));
+        (isArticle(url) ? warnings : errors).push(`${url}: 相对链接 ${u}` + (isArticle(url) ? '（文章正文里的，在 CMS 里改）' : '（站内链接写成 studio.html 这样的源文件名，构建时换成根路径）'));
         continue;
       }
       const path = u.split(/[?#]/)[0];

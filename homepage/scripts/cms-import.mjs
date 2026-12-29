@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { marked } from 'marked';
 import { articleSlugs } from '../src/lib/blog.mjs';
-import { legacyDocLinks, legacySiteLinks } from '../src/lib/links.mjs';
+import { legacyDocLinks, legacySiteLinks, movedPageLinks } from '../src/lib/links.mjs';
 import { CONTENT } from '../src/lib/paths.mjs';
 
 const here = join(CONTENT, 'blog');
@@ -95,7 +95,7 @@ for (const slug of [...newest.values()].map(v => v.slug).sort()) {
 // 博客的全部文章（含手工抓取的）和客户案例（cs-posts.json）都换；构建生成页面时再按同样的规则换一次。
 const site = articleSlugs(posts, cs);
 for (const entry of [...Object.values(posts), ...Object.values(cs)]) {
-  for (const l of ['en', 'cn', 'ja']) for (const f of ['desc', 'body']) if (entry[l] && entry[l][f]) entry[l][f] = legacySiteLinks(entry[l][f], site);
+  for (const l of ['en', 'cn', 'ja']) for (const f of ['desc', 'body']) if (entry[l] && entry[l][f]) entry[l][f] = legacySiteLinks(movedPageLinks(entry[l][f], l === 'cn' ? 'zh' : l), site);
 }
 
 // 按 slug 排序写出，每次运行结果一样，diff 里只有真正改动的文章

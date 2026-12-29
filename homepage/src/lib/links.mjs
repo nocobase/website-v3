@@ -1,5 +1,5 @@
-// 链接：源文件里的站内链接（core.html、blog/<slug>.html）换成各语言的地址，文档站链接按语言处理；构建后检查站内链接。
-import { DOCS_V3, V2_DOC_PREFIXES } from './config.mjs';
+// 链接：源文件里的站内链接（studio.html、blog/<slug>.html）换成各语言的地址，文档站链接按语言处理；构建后检查站内链接。
+import { BY_CODE, DOCS_V3, V2_DOC_PREFIXES } from './config.mjs';
 import { unescape } from './html.mjs';
 
 const NOCODE_DOCS = 'https://nocode.docs.nocobase.com';
@@ -68,6 +68,26 @@ export function siteLinksIn(text, site) {
   return [...text.matchAll(SITE_URL)].map(([m]) => ({ from: urlParts(m)[0], ...siteLink(urlParts(m)[0], site) }));
 }
 
+// 下线的页面 → 接替它的页面。CMS 里的文章可能还链着旧页面，构建时换掉，不然链接检查会挡住整个官网的发布。CDN EdgeScript 上有同样的跳转。
+const MOVED_PAGES = { core: 'features' };
+const OLD_LANG_CODES = { cn: 'zh', tw: 'zh-TW' };
+const NEW_DIRS = Object.values(BY_CODE).map(l => l.dir).filter(Boolean);
+// 路径只能正好是这一页（/core、/core/、/core/index.html），/core/foo、/core-app、/core.html 不算；后面的查询串和锚点原样留着
+const MOVED_PATH = String.raw`\/(?:(${[...NEW_DIRS, ...LEGACY_LANGS].join('|')})\/)?(${Object.keys(MOVED_PAGES).join('|')})(?:\/index\.html|\/)?(?![\w/-]|\.\w)`;
+const MOVED_ABSOLUTE = new RegExp(String.raw`https?:\/\/(?:www\.)?nocobase\.com${MOVED_PATH}`, 'g');
+const MOVED_RELATIVE = new RegExp(`(?<=href=")${MOVED_PATH}`, 'g');
+
+// lang 是正文的语言。没写语言的换成正文语言的页面；写了新站语言目录的（/zh-CN/core/）保留该语言；
+// 旧语言前缀：带主机的换成对应的语言（和 siteLink 一致），不带主机的换成正文语言（和 blog.mjs 的 prefixedPageLinks 一致）。要在 legacySiteLinks 之前调用，它会把带主机的旧前缀地址换到 nocode.nocobase.com。
+export function movedPageLinks(text, lang) {
+  const path = (dir, page) => `/${dir ? dir + '/' : ''}${MOVED_PAGES[page]}/`;
+  const own = BY_CODE[lang].dir;
+  const dirOf = prefix => (NEW_DIRS.includes(prefix) ? prefix : BY_CODE[OLD_LANG_CODES[prefix] ?? prefix].dir);
+  return text
+    .replace(MOVED_ABSOLUTE, (m, prefix, page) => SITE + path(prefix ? dirOf(prefix) : own, page))
+    .replace(MOVED_RELATIVE, (m, prefix, page) => path(NEW_DIRS.includes(prefix) ? prefix : own, page));
+}
+
 // 文档站有简体中文（zh-CN/）和日文（ja-JP/）版，英文在根目录。简体中文、日文页面上指向 v3 文档站的链接补上该语言的目录，其他语言（繁体中文也是）链到英文文档。
 const DOCS_LANG_DIRS = { zh: 'zh-CN', ja: 'ja-JP' };
 export function docLinksFor(lang) {
@@ -76,7 +96,7 @@ export function docLinksFor(lang) {
   return text => text.replace(/https:\/\/docs\.nocobase\.com\/(?!zh-CN\/|ja-JP\/)([^"'\s<>]*)/g, (m, path) => (DOCS_V3.has(path.split(/[/#?]/)[0]) ? `https://docs.nocobase.com/${dir}/${path}` : m));
 }
 
-// 源文件里的站内链接：core.html、index.html、blog/<slug>.html、changelog/page/<n>.html，前面可能带 ../
+// 源文件里的站内链接：studio.html、index.html、blog/<slug>.html、changelog/page/<n>.html，前面可能带 ../
 const SRC_LINK = String.raw`(?:\.\./)*(changelog/page/\d+|(?:blog|customers|changelog|features)/[^"'#?/\s]+|[a-z][a-z0-9-]*)\.html((?:#[^"'\s]*)?)`;
 
 // resolve(源文件名) 返回该页在本页语言的地址，没有这页时返回 null（链接保留原样，由 check 报错）
@@ -104,7 +124,7 @@ export function check(files, exists, isArticle, isDraft = () => false) {
       const u = unescape(m[1]);
       if (!u || /^(#|mailto:|tel:|javascript:|data:|[a-z][a-z0-9+.-]*:|\/\/)/i.test(u)) continue;
       if (!u.startsWith('/')) {
-        (isArticle(url) ? warnings : errors).push(`${url}: 相对链接 ${u}` + (isArticle(url) ? '（文章正文里的，在 CMS 里改）' : '（站内链接写成 core.html 这样的源文件名，构建时换成根路径）'));
+        (isArticle(url) ? warnings : errors).push(`${url}: 相对链接 ${u}` + (isArticle(url) ? '（文章正文里的，在 CMS 里改）' : '（站内链接写成 studio.html 这样的源文件名，构建时换成根路径）'));
         continue;
       }
       const path = u.split(/[?#]/)[0];

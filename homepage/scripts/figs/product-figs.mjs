@@ -1,11 +1,7 @@
-// Core、Studio 产品页的几张图，以及产品页共用的样式。
-//   coreStack   Core 首屏：上面是 Agent 写的业务，下面是就绪的 Core（统一的项目结构和开发规范 + 基础能力）。
-//               和首页 Core 段的图是同一张（首页由 pages/home.html 里的 coreFig() 现场渲染），两处的数据要一起改。
-//   coreRepo    Core「为 Agent 提供统一的架构和规范」：新建应用的目录（谁提供、谁编写）和 nocobase-app-development 技能。
-//               目录、技能名和规则对照 NocoBase 3 应用模板的 AGENTS.md 与 .agents/skills/（nocobase-studio 仓库里就是一份）。
+// Studio 产品页的一张图，以及产品页共用的样式。
 //   studioDash  Studio「各项进展一目了然」：仪表盘（交付的四个数字和模型用量）与一个任务的推进详情（现在、接下来、执行计划）。
 //               字段对照 nocobase-studio 仓库 dev 分支的 client/pages/dashboard、agents 插件的用量页和任务页的「现在」一栏。
-// 输出到 content/pages/snips/，正文里用 {{SNIP:coreStack:1270}} 等引用；product-pages.css 同步到 src/styles/site.css 末尾（/* PRODUCT-PAGES */ 标记之间）。
+// 输出到 content/pages/snips/，正文里用 {{SNIP:studioDash:<宽度>}} 引用；product-pages.css 同步到 src/styles/site.css 末尾（/* PRODUCT-PAGES */ 标记之间）。
 // 目录默认是 homepage/，可用环境变量 NB_HOMEPAGE_DIR 指向别的目录（例如在临时副本里验证输出）。
 // 用法（在 homepage 目录下）：node scripts/figs/product-figs.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -15,86 +11,6 @@ import { CONTENT, STYLES } from '../../src/lib/paths.mjs';
 const here = join(CONTENT, 'pages');
 const T = (zh, en) => `<t-zh>${zh}</t-zh><t-en>${en}</t-en>`;
 const I = (n) => `<i data-lucide="${n}"></i>`;
-
-// ---------- coreStack ----------
-const CAPS = [
-  ['data', 'database', '数据建模', 'Data Model', '数据表、字段、关联关系与迁移', 'Tables, fields, relations &amp; migrations'],
-  ['file', 'file', '文件管理', 'Files', '上传、多端存储、在线预览与权限', 'Storage providers, preview &amp; ACL'],
-  ['org', 'users', '用户与组织', 'Users &amp; Org', '账号体系、部门架构与成员管理', 'Accounts, departments &amp; roles'],
-  ['acl', 'key-round', '权限控制', 'Permissions', '页面、操作与数据范围，人与 Agent 同一套', 'Pages, actions &amp; records, for people and agents'],
-  ['wf', 'workflow', '工作流与审批', 'Workflows', '多阶段流转、条件分支与审批', 'Stages, branching &amp; approvals'],
-  ['ai', 'bot', 'AI 与 Agent', 'AI &amp; Agents', '模型接入、工具调用与 Agent 接口', 'Models, tools &amp; agent runtime'],
-  ['kb', 'book-open', '知识库', 'Knowledge', '业务文档沉淀与受控检索', 'Domain docs &amp; scoped retrieval'],
-  ['mail', 'mail', '邮件互通', 'Email', '收发邮件并自动关联业务记录', 'Two-way sync tied to records'],
-  ['notify', 'bell', '消息通知', 'Notifications', '站内信、邮件与群消息', 'In-app, email &amp; group chats'],
-  ['ext', 'plug', '外部集成', 'Integrations', 'API、API Key 与外部数据库', 'APIs, API keys &amp; external DBs'],
-  ['ui', 'layout-dashboard', '界面与配置', 'UI &amp; Views', '页面布局、导航菜单与多语言', 'Pages, blocks, nav &amp; i18n'],
-  ['audit', 'history', '处理记录', 'Records', '流程、审批与 Agent 运行都有记录', 'Workflow, approval &amp; agent-run history'],
-  ['ops', 'wrench', '部署与升级', 'Deployment', '部署、升级与回滚', 'Deploys, upgrades &amp; rollback'],
-];
-const CAPNAME = Object.fromEntries(CAPS.map((c) => [c[0], [c[2], c[3]]]));
-const MODS = [
-  ['客户分级', 'Customer tiers', '按合同额分 A/B/C，每月重算', 'A/B/C by contract value, monthly', ['data', 'wf', 'acl']],
-  ['折扣审批', 'Discount approval', '折扣超 15% 须经理审批', 'Over 15% needs a manager', ['wf', 'acl', 'notify']],
-  ['续约提醒', 'Renewal reminders', '到期前 60 天起草续约方案', 'Drafts renewals 60 days out', ['ai', 'kb', 'mail']],
-  ['供应商评分', 'Supplier scoring', '汇总交期与质检记录打分', 'Scores delivery and QA records', ['data', 'file', 'ext']],
-];
-const coreStack =
-  '<div class="cx">' +
-  '<div class="cx-h"><b>' + I('bot') + T('你的业务 · Agent 编写', 'Your business logic · written by agents') + '</b></div>' +
-  '<div class="cx-mods">' +
-  MODS.map((m, i) => `<div class="cx-mod" tabindex="0" data-m="${i}" data-caps="${m[4].join(' ')}"><div class="t"><b>${T(m[0], m[1])}</b></div><p>${T(m[2], m[3])}</p><div class="u">${m[4].map((k) => `<span>${T(...CAPNAME[k])}</span>`).join('')}</div></div>`).join('') +
-  '</div>' +
-  '<div class="plate cx-plate"><div class="plate-h"><b>' + I('layers') + 'NocoBase Core<em>' + T('已就绪', 'Ready') + '</em></b></div>' +
-  '<div class="cx-std"><div class="l"><b>' + I('ruler') + T('统一的项目结构和开发规范', 'One project structure and one set of standards') + '</b><span>' +
-  T('换人、换模型，项目架构都能保持统一、受控', 'New people or new models, the architecture stays consistent and under control') + '</span></div>' +
-  '<div class="its"><span>' + I('folder-tree') + T('项目脚手架', 'Project scaffold') + '</span><span>' + I('file-check-2') + T('架构规范', 'Architecture rules') +
-  '</span><span>' + I('sparkles') + T('开发技能', 'Dev skills') + '</span></div></div>' +
-  '<div class="caps">' + CAPS.map(([k, ic, zh, en, dzh, den]) => `<div data-cap="${k}"><b>${I(ic)}${T(zh, en)}</b><span>${T(dzh, den)}</span></div>`).join('') +
-  '<div class="more"><b>' + I('plus') + T('30 多项基础能力', '30+ capabilities') + '</b><span>' + T('由 NocoBase 持续维护和升级', 'Maintained and upgraded by NocoBase') + '</span></div></div>' +
-  '</div></div>';
-
-// ---------- coreRepo ----------
-function node(depth, icon, name, zh, en, who = null, cls = '') {
-  const tag = { core: `<em class="rp-who fc">${T('Core 提供', 'From Core')}</em>`, biz: `<em class="rp-who wr">${T('Agent 编写', 'Written by agents')}</em>` }[who] ?? '';
-  return `<div class="rp-row d${depth}${cls ? ' ' + cls : ''}">${I(icon)}<code>${name}</code><span>${T(zh, en)}</span>${tag}</div>`;
-}
-const repo =
-  '<div class="rp-card rp-tree"><div class="rp-h">' + I('folder-git-2') + '<b>crm-app</b><span>' + T('新建应用的目录', 'A new app, as created') + '</span>' +
-  '<span class="r"><em class="rp-who fc">' + T('Core 提供', 'From Core') + '</em><em class="rp-who wr">' + T('Agent 编写', 'Written by agents') + '</em></span></div>' +
-  node(0, 'file-text', 'AGENTS.md', '开发规则：业务代码放在哪里，哪些地方不能改', 'Rules: where business code goes and what to leave alone', 'core') +
-  node(0, 'folder', '.agents/skills/', '开发技能，安装依赖时自动同步', 'Development skills, synced on every install', 'core') +
-  node(1, 'sparkles', 'nocobase-app-development', '页面、接口、数据、迁移、测试', 'Pages, endpoints, data, migrations, tests') +
-  node(1, 'sparkles', 'nocobase-app-plugin-authorization', '权限', 'Permissions') +
-  node(1, 'sparkles', 'nocobase-app-plugin-notification', '通知', 'Notifications') +
-  node(1, 'sparkles', 'nocobase-deployment', '部署', 'Deployment') +
-  node(1, 'ellipsis', '', '每个插件各带一份技能', 'One skill for every plugin', null, 'more') +
-  node(0, 'folder', 'client/', '页面、组件和界面文字', 'Pages, components, and UI text', 'biz') +
-  node(0, 'folder', 'server/', '接口与服务', 'Endpoints and services', 'biz') +
-  node(0, 'folder', 'database/main/', '表结构变更与初始数据', 'Schema changes and required data', 'biz') +
-  node(0, 'folder', 'tests/', '测试', 'Tests', 'biz') +
-  node(0, 'package', 'package.json', 'Core 的基础能力以 @nocobase/* 包引入', 'Core’s building blocks come in as @nocobase/* packages', 'core') +
-  '</div>';
-const ROUTES = [
-  ['页面、路由、组件、界面文字', 'Pages, routes, components, UI text', 'frontend/ui-workflow.md'],
-  ['新增接口', 'Add an endpoint', 'server-routes.md'],
-  ['读写数据', 'Read or write data', 'database-and-data.md'],
-  ['修改表结构', 'Change the schema', 'migrations.md'],
-  ['测试与验证', 'Test and verify', 'testing.md'],
-];
-const RULES = [
-  ['权限、通知、登录、文件已有插件：先读它的技能，不要自己重写', 'Permissions, notifications, sign-in, and files already have plugins: read their skill before writing your own'],
-  ['迁移合并后不再修改，每次修正都写成新的迁移', 'A merged migration never changes; every fix is a new migration'],
-  ['每个接口自己负责身份验证和权限检查', 'Every endpoint owns its own authentication and permission checks'],
-];
-const skill =
-  '<div class="rp-card rp-skill"><div class="rp-h">' + I('sparkles') + '<b>nocobase-app-development</b><span>SKILL.md</span></div>' +
-  '<p class="rp-sub">' + T('Agent 先读这里，再按任务读对应的一篇', 'Agents start here, then read the one page their task needs') + '</p>' +
-  '<table class="rp-tbl"><thead><tr><th>' + T('要做的事', 'Task') + '</th><th>' + T('读哪一篇', 'Reference') + '</th></tr></thead><tbody>' +
-  ROUTES.map(([zh, en, f]) => `<tr><td>${T(zh, en)}</td><td><code>${f}</code></td></tr>`).join('') + '</tbody></table>' +
-  '<div class="rp-rules"><div class="h">' + I('file-check-2') + T('AGENTS.md 里的规则', 'Rules in AGENTS.md') + '</div>' +
-  RULES.map(([zh, en]) => `<p>${I('check')}${T(zh, en)}</p>`).join('') + '</div></div>';
-const coreRepo = '<div class="rp">' + repo + skill + '</div>';
 
 // ---------- studioDash ----------
 // 左：仪表盘（交付的四个数字 + 模型用量）；右：一个任务的推进详情（「现在」「接下来」、执行计划、动态）。
@@ -170,8 +86,6 @@ const studioDash = '<div class="db">' + dash + task + '</div>';
 
 const snipdir = join(here, 'snips');
 for (const [name, html] of [
-  ['coreStack', coreStack],
-  ['coreRepo', coreRepo],
   ['studioDash', studioDash],
 ]) {
   writeFileSync(join(snipdir, name + '.html'), html, 'utf8');
@@ -188,4 +102,4 @@ if (!n) c = c.replace(/\n+$/, '') + '\n' + block;
 writeFileSync(cp, c, 'utf8');
 // 长度按码点计，与 Python 的 len() 一致
 const len = (s) => [...s].length;
-console.log(`snips {'coreStack': ${len(coreStack)}, 'coreRepo': ${len(coreRepo)}, 'studioDash': ${len(studioDash)}} css ${len(css)}`);
+console.log(`snips {'studioDash': ${len(studioDash)}} css ${len(css)}`);

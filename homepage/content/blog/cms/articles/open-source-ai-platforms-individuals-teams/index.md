@@ -78,7 +78,7 @@ A Coding Agent can build the first version of a CRM, procurement, or ticketing s
 
 ![image](https://static-docs.nocobase.com/image-oxqk94.png)
 
-NocoBase therefore offers two core parts. [NocoBase Core](https://www.nocobase.com/core/) is the open-source application foundation, providing data management, role permissions, workflows, approvals, and deployment so Coding Agents can concentrate on business features rather than rebuilding infrastructure each time. [NocoBase Studio](https://www.nocobase.com/studio/) focuses on collaboration between people and Agents during development. It can coordinate multiple Agents for development, testing, and review, and brings checks, human acceptance, and release approvals into one process, preventing unapproved changes from reaching production.
+NocoBase therefore offers two core parts. [NocoBase 3](https://www.nocobase.com/features/) is the open-source application foundation, providing data management, role permissions, workflows, approvals, and deployment so Coding Agents can concentrate on business features rather than rebuilding infrastructure each time. [NocoBase Studio](https://www.nocobase.com/studio/) focuses on collaboration between people and Agents during development. It can coordinate multiple Agents for development, testing, and review, and brings checks, human acceptance, and release approvals into one process, preventing unapproved changes from reaching production.
 
 ![image](https://static-docs.nocobase.com/image-mxxyt2.png)
 
@@ -373,7 +373,7 @@ Cherry Studio is a desktop AI workspace for Windows, macOS, and Linux. It brings
 - [8 Open-Source AI Agent Platforms for Internal Tools](/en/blog/8-open-source-ai-agent-platforms-for-internal-tools/)
 - [Top 5 Open-Source AI Internal Tools on GitHub](/en/blog/top-5-open-source-ai-internal-tools-on-github/)
 - [Add AI to Existing Enterprise Systems with NocoBase](/en/blog/add-ai-to-existing-enterprise-systems-with-nocobase/)
-- [NocoBase Core: Application Foundation for Business Systems](/en/core/)
+- [NocoBase 3 Features: Application Foundation for Business Systems](/en/features/)
 - [NocoBase Studio: Human–Agent Development and Controlled Releases](/en/studio/)
 - [NocoBase Solutions: Open-Source Business Applications](/en/solutions/)
 - [Plans and Pricing](/en/pricing/)

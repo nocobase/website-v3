@@ -52,7 +52,7 @@ GitHub には企業向け AI に関するプロジェクトが数多くありま
 
 ### 概要
 
-NocoBase は、企業の業務システムを対象としたオープンソースの開発プラットフォームです。AI を活用して、CRM、購買管理、チケット管理、IT 資産管理などのアプリケーションを構築し、継続的に改善していくことができます。アプリケーションの基盤として [NocoBase Core](https://www.nocobase.com/core/) を採用し、企業開発に必要な共通機能を提供するため、Coding Agent は具体的な業務機能の実装に集中できます。
+NocoBase は、企業の業務システムを対象としたオープンソースの開発プラットフォームです。AI を活用して、CRM、購買管理、チケット管理、IT 資産管理などのアプリケーションを構築し、継続的に改善していくことができます。アプリケーションの基盤として [NocoBase 3 の標準機能](https://www.nocobase.com/ja-JP/features/) を採用し、企業開発に必要な共通機能を提供するため、Coding Agent は具体的な業務機能の実装に集中できます。
 
 さらに NocoBase は、複数の Agent が協調して開発を進めるための [Studio](https://www.nocobase.com/studio/) や、[NocoCRM](https://www.nocobase.com/solution-crm/)、[NocoITAM](https://www.nocobase.com/solution-itam/) といったすぐに使える [Solutions](https://www.nocobase.com/solutions/) も提供しており、アプリケーションの構築からその後の保守、継続的な改善までを支えます。
 
@@ -62,7 +62,7 @@ NocoBase は、企業の業務システムを対象としたオープンソー�
 
 **1. AI を業務機能の開発に集中させる**
 
-[NocoBase Core](https://www.nocobase.com/core/) は、データモデル、ロールと権限、ワークフロー、承認、ファイル管理など、企業アプリケーションでよく使われる基盤機能を提供します。Coding Agent はこれらの機能の上で、具体的な業務機能を直接開発できます。業務コードは Core と分けて保守するため、重複した開発を減らせるだけでなく、後から機能を追加したり、業務ロジックを調整したり、基盤をアップグレードしたりするのも容易です。下図の NocoITAM は NocoBase Core 上に構築されており、下層の基盤機能はそのまま Core を利用しています。
+[NocoBase 3](https://www.nocobase.com/ja-JP/features/) は、データモデル、ロールと権限、ワークフロー、承認、ファイル管理など、企業アプリケーションでよく使われる基盤機能を提供します。Coding Agent はこれらの機能の上で、具体的な業務機能を直接開発できます。業務コードは Core と分けて保守するため、重複した開発を減らせるだけでなく、後から機能を追加したり、業務ロジックを調整したり、基盤をアップグレードしたりするのも容易です。下図の NocoITAM は NocoBase Core 上に構築されており、下層の基盤機能はそのまま Core を利用しています。
 
 ![image (1)-s0rl11.png](https://static-docs.nocobase.com/2-htv83c.png)
 

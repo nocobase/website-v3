@@ -1,6 +1,6 @@
 // 官网的顶部导航和页脚：内容（中英双语的 T(中文, 英文)）和 Header.astro、Footer.astro 的参数。首页和所有子页面共用，只有这一份。
 // 其他语言的译文在 content/i18n/site.<语言>.yaml（键是这里的英文原文，pnpm i18n:extract 从这里抽取）。
-// 站内链接写成 core.html 这样的源文件名，生成页面时换成各语言的地址。
+// 站内链接写成 studio.html 这样的源文件名，生成页面时换成各语言的地址。
 import { X_HANDLE } from '@nocobase/site-shared/config';
 import { headerStars } from './github-stats.mjs';
 import { hasChangelog } from './changelog.mjs';
@@ -39,7 +39,7 @@ const APPS = [
   ['support', 'solution-support.html', 'headset', 'NocoSupport', T('客户支持工单，Agent 帮你分诊、调查和起草回复', 'Support desk with agents that triage, investigate, and draft replies')],
 ];
 
-// 站内链接 core.html#x 换成 lang 的地址；resolve(源文件名) 返回地址或 null。其他链接原样，简体中文、日文页面的文档站链接补 zh-CN/、ja-JP/（见 links.mjs 的 docLinksFor）。
+// 站内链接 studio.html#x 换成 lang 的地址；resolve(源文件名) 返回地址或 null。其他链接原样，简体中文、日文页面的文档站链接补 zh-CN/、ja-JP/（见 links.mjs 的 docLinksFor）。
 export function makeHref(resolve, lang) {
   return h => {
     const m = /^((?:features\/)?[a-z][a-z0-9-]*)\.html(#.*)?$/.exec(h);
@@ -49,7 +49,7 @@ export function makeHref(resolve, lang) {
 }
 
 /**
- * 导航和页脚的参数，文字还是中英双语的 HTML。active 是本页的 page（core、blog……，首页是 home）。
+ * 导航和页脚的参数，文字还是中英双语的 HTML。active 是本页的 page（studio、blog……，首页是 home）。
  * changelog：content/changelog/ 里有没有条目；有才把「更新日志」做成链接，没有时置灰（空的更新日志页不值得从导航点进去）。
  * 返回 { header, footer }，字符串字段里的 <t-zh>/<t-en> 由调用方一次处理完（见 site.mjs 的 localizeAll），href 是源文件名。
  */

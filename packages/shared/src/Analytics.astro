@@ -101,8 +101,59 @@ const boot = (ga4 || clarity) && String.raw`(() => {
     doc_ask_submit: 'da',
     wechat_qr_open: 'wo',
     wechat_qr_scan: 'ws',
+    email_contact_click: 'ec',
     lead_submit_success: 'ld',
     partner_apply_success: 'pa',
+  };
+
+  var TRAIL_EVENTS = {
+    video_complete: 'vc',
+    solution_video_complete: 'sc',
+    demo_launch: 'dm',
+    solution_demo_try: 'st',
+    solution_demo_open: 'so',
+    quickstart_open: 'qs',
+    install_cmd_copy: 'ic',
+    doc_code_copy: 'dc',
+    doc_ask_submit: 'da',
+    wechat_qr_open: 'wo',
+    wechat_qr_scan: 'ws',
+    email_contact_click: 'ec',
+    lead_submit_success: 'ld',
+    partner_apply_success: 'pa',
+  };
+
+  var TRAIL_CODE_TO_EVENT = {
+    vc: 'video_complete',
+    sc: 'solution_video_complete',
+    dm: 'demo_launch',
+    st: 'solution_demo_try',
+    so: 'solution_demo_open',
+    qs: 'quickstart_open',
+    ic: 'install_cmd_copy',
+    dc: 'doc_code_copy',
+    da: 'doc_ask_submit',
+    wo: 'wechat_qr_open',
+    ws: 'wechat_qr_scan',
+    ec: 'email_contact_click',
+    ld: 'lead_submit_success',
+    pa: 'partner_apply_success',
+  };
+
+  var trailPath = function () {
+    var p = String(location.pathname || '/');
+    if (p.length > 1 && p.charAt(p.length - 1) === '/') p = p.slice(0, -1);
+    var prefix = siteApp === 'docs' ? 'docs:' : (siteVersion === 'v2' ? 'v2:' : '');
+    return (prefix + p).slice(0, 64);
+  };
+
+  var serializeAttr = function (a) {
+    var json = JSON.stringify(a);
+    while (Array.isArray(a.tr) && a.tr.length > 1 && encodeURIComponent(json).length > 2800) {
+      a.tr.shift();
+      json = JSON.stringify(a);
+    }
+    return json;
   };
 
   var loadAttr = function () {
@@ -128,13 +179,14 @@ const boot = (ga4 || clarity) && String.raw`(() => {
     if (!Array.isArray(a.vs)) a.vs = [];
     if (a.vs.indexOf(siteVersion) === -1) a.vs.push(siteVersion);
     if (!Array.isArray(a.ms)) a.ms = [];
-    writeCookie('nb_attr', JSON.stringify(a), 7776000);
+    if (!Array.isArray(a.tr)) a.tr = [];
+    writeCookie('nb_attr', serializeAttr(a), 7776000);
     return a;
   };
 
   var attr = loadAttr();
   var saveAttr = function () {
-    writeCookie('nb_attr', JSON.stringify(attr), 7776000);
+    writeCookie('nb_attr', serializeAttr(attr), 7776000);
   };
 
   var recordMilestone = function (eventName) {
@@ -147,6 +199,18 @@ const boot = (ga4 || clarity) && String.raw`(() => {
     }
   };
 
+  var recordTrail = function (eventName) {
+    var code = eventName === 'page_view' ? '' : (TRAIL_EVENTS[eventName] || '');
+    if (eventName !== 'page_view' && !code) return;
+    var p = trailPath();
+    var last = attr.tr.length ? attr.tr[attr.tr.length - 1] : null;
+    if (last && last[1] === p && (last[2] || '') === code) return;
+    var ts = Math.floor(Date.now() / 1000);
+    attr.tr.push(code ? [ts, p, code] : [ts, p]);
+    if (attr.tr.length > 20) attr.tr = attr.tr.slice(-20);
+    saveAttr();
+  };
+
   window.nbConsultCode = function () {
     if (!attr.cc || !/^\d{6}$/.test(String(attr.cc))) {
       var num = 100000 + Math.floor(Math.random() * 900000);
@@ -154,6 +218,20 @@ const boot = (ga4 || clarity) && String.raw`(() => {
       saveAttr();
     }
     return attr.cc;
+  };
+
+  window.nbJourney = function () {
+    var journey = [];
+    for (var i = 0; i < attr.tr.length; i++) {
+      var item = attr.tr[i];
+      if (!Array.isArray(item) || item.length < 2) continue;
+      journey.push({
+        ts: item[0],
+        path: item[1],
+        event: item[2] ? (TRAIL_CODE_TO_EVENT[item[2]] || item[2]) : 'page_view',
+      });
+    }
+    return journey;
   };
 
   window.nbAttr = function () {
@@ -214,6 +292,7 @@ const boot = (ga4 || clarity) && String.raw`(() => {
   window.nbTrack = function (eventName, params) {
     if (!eventName) return;
     recordMilestone(eventName);
+    recordTrail(eventName);
     if (!enabled || typeof window.gtag !== 'function') return;
     try {
       window.gtag('event', eventName, Object.assign(baseParams(), params || {}));

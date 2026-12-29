@@ -7,6 +7,7 @@
       - 手机扫码或点击按钮打开后立即上报 wechat_qr_scan（携带首次来源、V2/V3 版本、着陆页、站内里程碑与咨询码）；
       - 将 6 位数字咨询码与一键复制按钮置于顶部第一步高亮展示，紧随其后展示高清个人微信二维码引导长按识别。 */
 import { renderSVG } from 'uqr';
+import { sendConsultSnapshot } from './consult-snapshot.js';
 
 function copyText(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -48,6 +49,13 @@ function getAttr() {
     milestones: [],
     ga_client_id: '',
   };
+}
+
+function getJourney() {
+  if (typeof window !== 'undefined' && typeof window.nbJourney === 'function') {
+    return window.nbJourney();
+  }
+  return [];
 }
 
 export function buildScanUrl(code, attr = {}) {
@@ -106,6 +114,59 @@ function bindCopyButton(btn, code, placement) {
   });
 }
 
+export function buildLandingSnapshotPayload(search, localAttr = {}, pageUrl = '', localJourney = []) {
+  const q = new URLSearchParams(search || '');
+  const rawDigits = (q.get('c') || '').replace(/[^0-9]/g, '').slice(0, 6);
+  const code = rawDigits || (localAttr.consult_code && /^\d{6}$/.test(String(localAttr.consult_code)) ? String(localAttr.consult_code) : '');
+  const sameDevice = Boolean(code && localAttr.consult_code && String(localAttr.consult_code) === code);
+
+  const urlMilestones = (q.get('ms') || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const localMilestones = sameDevice && Array.isArray(localAttr.milestones) ? localAttr.milestones : [];
+  const milestones = [...new Set([...urlMilestones, ...localMilestones, 'ws'])];
+
+  const origClientId = (q.get('cid') || '').slice(0, 40);
+  const deviceMode = (q.get('dm') || '').slice(0, 24);
+  const attribution = {
+    first_source: (q.get('s') || (sameDevice ? localAttr.first_source : '') || '(direct)').slice(0, 60),
+    first_medium: (q.get('m') || (sameDevice ? localAttr.first_medium : '') || '(none)').slice(0, 40),
+    first_version: (q.get('v') || (sameDevice ? localAttr.first_version : '') || 'v3').slice(0, 12),
+    first_landing: (q.get('lp') || (sameDevice ? localAttr.first_landing : '') || '/').slice(0, 80),
+    milestones,
+    consult_code: code,
+    ga_client_id: origClientId || (sameDevice ? String(localAttr.ga_client_id || '') : ''),
+  };
+
+  let journey;
+  // 仅同设备直点（如手机端点击「添加顾问微信」）时补充本地扩展字段；
+  // 桌面扫码到手机的跨设备场景不携带手机端无关的 journey/first_seen，避免覆盖桌面端 qr_shown 已上传的完整路径。
+  if (sameDevice) {
+    if (localAttr.first_campaign) attribution.first_campaign = localAttr.first_campaign;
+    if (localAttr.first_seen) attribution.first_seen = localAttr.first_seen;
+    if (localAttr.last_source) attribution.last_source = localAttr.last_source;
+    if (localAttr.last_medium) attribution.last_medium = localAttr.last_medium;
+    if (Array.isArray(localAttr.visited_versions) && localAttr.visited_versions.length) {
+      attribution.visited_versions = localAttr.visited_versions;
+    }
+    const candidateJourney = Array.isArray(localJourney) && localJourney.length ? localJourney : localAttr.journey;
+    if (Array.isArray(candidateJourney) && candidateJourney.length) {
+      journey = candidateJourney;
+    }
+  }
+
+  return {
+    consult_code: code,
+    channel: 'wechat',
+    stage: 'qr_scanned',
+    ...(deviceMode ? { device_mode: deviceMode } : {}),
+    ...(pageUrl ? { page_url: pageUrl } : {}),
+    attribution,
+    ...(journey ? { journey } : {}),
+  };
+}
+
 function initContactBoxes() {
   const boxes = document.querySelectorAll('[data-wechat-qr="contact"]');
   boxes.forEach((box) => {
@@ -134,6 +195,17 @@ function initContactBoxes() {
       frame.appendChild(slot);
       if (hintEl) hintEl.textContent = '微信扫码添加顾问';
       if (meta) meta.hidden = false;
+      sendConsultSnapshot(
+        {
+          consult_code: code,
+          channel: 'wechat',
+          stage: 'qr_shown',
+          page_url: location.href,
+          attribution: attr,
+          journey: getJourney(),
+        },
+        { dedupKey: `qr_shown:${code}` },
+      );
     } else {
       if (stage) stage.hidden = true;
       if (meta) meta.hidden = true;
@@ -176,6 +248,11 @@ function initLandingPage() {
       ...(deviceMode ? { device_mode: deviceMode } : {}),
     });
   }
+
+  sendConsultSnapshot(
+    buildLandingSnapshotPayload(location.search, getAttr(), location.href, getJourney()),
+    { dedupKey: `qr_scanned:${code}` },
+  );
 
   const codeEl = root.querySelector('[data-wx-code]');
   const copyBtn = root.querySelector('[data-wx-copy]');

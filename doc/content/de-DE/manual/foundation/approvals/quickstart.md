@@ -26,7 +26,7 @@ Der Agent aktiviert das Approvals-Plugin, erstellt die Freigabe, führt Prüfung
 
 Bitten Sie den Agenten abschließend, die Anwendung neu zu starten – danach erscheint die neue Freigabe in der Freigabeverwaltung.
 
-Wenn Sie zunächst nur das Plugin aktivieren möchten, sagen Sie „Aktiviere das Approvals-Plugin für mich“. Um die Befehle selbst auszuführen, siehe [Manuell installieren und registrieren](reference/cli.md#manuell-installieren-und-registrieren).
+Wenn Sie zunächst nur das Plugin aktivieren möchten, sagen Sie „Aktiviere das Approvals-Plugin für mich“. Um die Befehle selbst auszuführen, siehe [Manuell installieren und registrieren](../../../develop/app/approvals/cli.md#manuell-installieren-und-registrieren).
 
 ## Die Freigabe aktivieren
 
@@ -49,7 +49,7 @@ V1 einer neuen Freigabe ist bereits als aktuelle Version gesetzt, die Freigabe s
 4. Liegt der Betrag über 1.000 Dollar, geben Sie ihn anschließend nochmals als Finanzprüfer frei.
 5. Zurück im Mitarbeiterkonto erscheint der Antrag unter **Started by me** als freigegeben. Die Kreditorenbuchhaltung findet ihn unter **Copied to me**.
 
-Im nächsten Schritt erfahren Sie, wie Sie [einen Ablauf für reale Geschäftsszenarien mit einem Agenten entwerfen](design-with-agent.md) oder [Freigaben per Git in weitere Umgebungen ausliefern](versions.md#git-delivery).
+Im nächsten Schritt erfahren Sie, wie Sie [einen Ablauf für reale Geschäftsszenarien mit einem Agenten entwerfen](agent.md) oder [Freigaben per Git in weitere Umgebungen ausliefern](config.md#versionskontrolle).
 
 <span id="install-pro-optional"></span>
 ## Pro installieren (optional)
@@ -83,7 +83,7 @@ Nutzen Sie die oben erstellte Spesenabrechnung weiter, um den visuellen Designer
 
 ### Pro-Funktionen mit dem Online-Agenten ergänzen
 
-Der Online-Agent benötigt ein Chat-Modell. [Fügen Sie zuerst unter **System settings › AI › Model services** einen Dienst hinzu und aktivieren Sie ein Chat-Modell](../models.md#setup-and-operational-essentials). Ein neuer Agent besitzt standardmäßig keine Freigabeverwaltungsrechte – ein Administrator muss ihn daher unter **System settings › AI › Agents** öffnen, unter **Action permissions** die Option **Custom scope** wählen und „View approval flows“ sowie „Manage approval flows“ anhaken; siehe [Berechtigungen und Grenzen des Online-Agenten](design-with-agent.md#online-agent-permissions-and-limits). Anschließend erweitern Sie die bestehende Freigabe direkt im Browser mit dem Online-Agenten um Pro-Funktionen:
+Der Online-Agent benötigt ein Chat-Modell. [Fügen Sie zuerst unter **System settings › AI › Model services** einen Dienst hinzu und aktivieren Sie ein Chat-Modell](../models.md#setup-and-operational-essentials). Ein neuer Agent besitzt standardmäßig keine Freigabeverwaltungsrechte – ein Administrator muss ihn daher unter **System settings › AI › Agents** öffnen, unter **Action permissions** die Option **Custom scope** wählen und „View approval flows“ sowie „Manage approval flows“ anhaken; siehe [Berechtigungen und Grenzen des Online-Agenten](agent.md#freigaben-mit-dem-online-agenten-konfigurieren). Anschließend erweitern Sie die bestehende Freigabe direkt im Browser mit dem Online-Agenten um Pro-Funktionen:
 
 1. Klicken Sie im Designer der Spesenabrechnung auf **Ask Agent** und senden Sie:
 

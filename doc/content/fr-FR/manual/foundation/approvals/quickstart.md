@@ -26,7 +26,7 @@ L'Agent active le plugin Approvals, crée le circuit de validation, exécute les
 
 Demandez ensuite à l'Agent de redémarrer l'application : la nouvelle validation apparaît dans la gestion des validations.
 
-Pour activer uniquement le plugin, demandez « Active le plugin Approvals pour moi ». Pour exécuter les commandes vous-même, consultez [Installation et enregistrement manuels](reference/cli.md#installation-et-enregistrement-manuels).
+Pour activer uniquement le plugin, demandez « Active le plugin Approvals pour moi ». Pour exécuter les commandes vous-même, consultez [Installation et enregistrement manuels](../../../develop/app/approvals/cli.md#installation-et-enregistrement-manuels).
 
 ## Activer la validation
 
@@ -49,7 +49,7 @@ La V1 d'une nouvelle validation est déjà définie comme version active, mais l
 4. Si le montant dépasse 1 000 dollars, approuvez une seconde fois avec le compte finance.
 5. De retour sur le compte du collaborateur, **Started by me** indique que la demande est approuvée. La comptabilité fournisseurs la retrouve dans **Copied to me**.
 
-Pour aller plus loin, découvrez comment [concevoir un flux avec un Agent](design-with-agent.md) pour vos vrais cas métier, ou comment [livrer des validations vers d'autres environnements avec Git](versions.md#git-delivery).
+Pour aller plus loin, découvrez comment [concevoir un flux avec un Agent](agent.md) pour vos vrais cas métier, ou comment [livrer des validations vers d'autres environnements avec Git](config.md#gestion-des-versions).
 
 <span id="install-pro-optional"></span>
 ## Installer Pro (facultatif)
@@ -83,7 +83,7 @@ Reprenez la validation de note de frais créée plus haut pour tester le concept
 
 ### Ajouter des capacités Pro avec l'Agent en ligne
 
-L'Agent en ligne s'appuie sur un modèle de chat. Commencez par [ajouter un fournisseur et activer un modèle de chat](../models.md#setup-and-operational-essentials) dans **System settings › AI › Model services**. Un nouvel Agent n'a par défaut aucune permission de gestion des validations : un administrateur doit donc également l'ouvrir dans **System settings › AI › Agents**, choisir **Custom scope** sous **Action permissions** et cocher « View approval flows » ainsi que « Manage approval flows » ; voir [Permissions et limites de l'Agent en ligne](design-with-agent.md#online-agent-permissions-and-limits). Utilisez ensuite l'Agent en ligne directement depuis le navigateur pour enrichir votre validation avec des fonctions Pro :
+L'Agent en ligne s'appuie sur un modèle de chat. Commencez par [ajouter un fournisseur et activer un modèle de chat](../models.md#setup-and-operational-essentials) dans **System settings › AI › Model services**. Un nouvel Agent n'a par défaut aucune permission de gestion des validations : un administrateur doit donc également l'ouvrir dans **System settings › AI › Agents**, choisir **Custom scope** sous **Action permissions** et cocher « View approval flows » ainsi que « Manage approval flows » ; voir [Permissions et limites de l'Agent en ligne](agent.md#configurer-les-validations-avec-lagent-en-ligne). Utilisez ensuite l'Agent en ligne directement depuis le navigateur pour enrichir votre validation avec des fonctions Pro :
 
 1. Dans le concepteur de la note de frais, cliquez sur **Ask Agent** et envoyez :
 

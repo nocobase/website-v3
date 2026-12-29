@@ -7,7 +7,7 @@ deprecated: true
 
 Each step's form is generated from the field permissions by default, with no code. Custom form pages come with Pro: when the generated form is not enough, write a form page for the step: a React component that only decides how the fields are laid out and shown. The approval plugin still handles the form state, the action buttons, comments and submission, and the field permissions still decide what can be seen and written.
 
-An Agent can write the page for you (click **Customize the interface with the Agent** in the designer, or ask a Coding Agent in the application repository; see [Design with an Agent](../../../manual/foundation/approvals/design-with-agent.md)), or a developer can write it directly in the approval's directory in the application repository. Writing and saving page code needs the "Manage approval flows" permission (`manage` on `approvalFlows.flows`). Code in the designer can be read but not edited there.
+An Agent can write the page for you (click **Customize the interface with the Agent** in the designer, or ask a Coding Agent in the application repository; see [Design with an Agent](../../../manual/foundation/approvals/agent.md)), or a developer can write it directly in the approval's directory in the application repository. Writing and saving page code needs the "Manage approval flows" permission (`manage` on `approvalFlows.flows`). Code in the designer can be read but not edited there.
 
 ## Setup
 

@@ -1,6 +1,6 @@
 ---
 title: Freigabecenter
-description: Freigaben starten, Fortschritt verfolgen, Anträge zurückziehen oder stornieren, Aufgaben bearbeiten, Vertretungen einrichten, Kopien einsehen sowie Anträge drucken und exportieren.
+description: "Freigaben starten, Fortschritt verfolgen, Anträge zurückziehen oder stornieren, Aufgaben bearbeiten, Vertretungen einrichten, Kopien einsehen sowie Anträge drucken und exportieren."
 ---
 
 Klicken Sie im Hauptmenü auf **Approvals**, um das Freigabecenter zu öffnen. Jeder angemeldete Benutzer hat Zugriff und sieht ausschließlich Anträge, die ihn betreffen. Das Freigabecenter nutzt einen zweispaltigen Arbeitsbereich – eine Seitenleiste, eine Antragsliste und das ausgewählte Dokument daneben –, sodass Sie mit `J` und `K` schnell zwischen den Einträgen wechseln können. Zähler-Badges im Menü und in der Seitenleiste weisen auf offene Aufgaben, zurückgewiesene Anträge und ungelesene Kopien hin.
@@ -13,7 +13,7 @@ Klicken Sie im Hauptmenü auf **Approvals**, um das Freigabecenter zu öffnen. J
 | Copied to me | Anträge, die Ihnen zur Kenntnis (Kopie) gesendet wurden |
 | Delegated by me (Pro) | Anträge, die von Ihren Vertretungen bearbeitet werden, mit den Tabs **Needs assignee**, **Pending** und **Handled** |
 
-In Pro befindet sich außerdem ganz unten in der Seitenleiste **Delegation rules**, um Ihre persönlichen Vertretungsregeln zu verwalten.
+Persönliche Delegierungsregeln während Abwesenheiten finden Sie unter [Freigabedelegierung](delegations.md).
 
 ## Eine Freigabe starten
 
@@ -70,7 +70,7 @@ Die verfügbaren Aktionen richten sich nach dem Knotentyp und den Ablauf-Einstel
 | Reject | Beendet den Antrag | Standardmäßig erforderlich (konfigurierbar oder deaktivierbar) |
 | Return | Sendet den Antrag an den Antragsteller, den vorherigen Schritt oder einen früher durchlaufenen Schritt zurück | Immer erforderlich |
 
-Bei Abstimmungen nach Quote oder Anzahl zählt eine Ablehnung als Gegenstimme und beendet den Antrag nicht sofort. Darüber hinaus kann die Anwendung [benutzerdefinierte Aktionen](reference/extensions.md#benutzerdefinierte-freigabeaktionen) bereitstellen – wie **Ask for feedback** im Screenshot unten, mit dem eine Rückfrage an einen früheren Prüfer gerichtet wird.
+Bei Abstimmungen nach Quote oder Anzahl zählt eine Ablehnung als Gegenstimme und beendet den Antrag nicht sofort. Darüber hinaus kann die Anwendung [benutzerdefinierte Aktionen](../../../develop/app/approvals/extensions.md#benutzerdefinierte-freigabeaktionen) bereitstellen – wie **Ask for feedback** im Screenshot unten, mit dem eine Rückfrage an einen früheren Prüfer gerichtet wird.
 
 **Aktion an Bearbeitungsknoten**
 
@@ -92,36 +92,6 @@ Beide Aktionen finden Sie unter **More** auf der Aufgabenkarte (Kommentar option
 Ist für die Freigabe oder den Schritt ein Personenkreis festgelegt, listet die Auswahl nur Personen innerhalb dieses Kreises auf.
 
 ![Die Pro-Aufgabenkarte: Das Menü More bietet Transfer und weitere Zusammenarbeitsaktionen, und in der Aktionsleiste erscheint die benutzerdefinierte Aktion Ask for feedback](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
-
-## Freigabevertretung
-
-<span class="edition-badge professional" title="Verfügbar in der Professional- und Enterprise-Edition">Professional+</span>
-
-Vor einer Dienstreise oder einem Urlaub können Sie festlegen, wer eingehende Freigaben während Ihrer Abwesenheit übernimmt. Vertretungen nutzen zwei Bereiche im Freigabecenter: Über **Delegation rules** ganz unten in der Seitenleiste verwalten Sie Ihre Regeln, und **Delegated by me** listet die delegierten Anträge neben dem jeweiligen Dokument auf.
-
-### Vertretungsregeln
-
-Öffnen Sie **Delegation rules** am unteren Ende der Seitenleiste; der Bereich umfasst zwei Tabs:
-
-- **My delegations**: Klicken Sie auf **New delegation**, wählen Sie die Vertretung sowie Start- und Enddatum (beide Tage eingeschlossen) aus und speichern Sie.
-  - Nur Freigaben, die während des aktiven Zeitraums eingehen, werden an die Vertretung weitergeleitet; bereits zugewiesene Aufgaben bleiben beim ursprünglichen Bearbeiter.
-  - Schritte, die keine Vertretung zulassen, müssen weiterhin vom ursprünglichen Bearbeiter erledigt werden, und eine Vertretung entscheidet niemals über ihren eigenen Antrag.
-  - Vertretungen gelten nur einstufig: Freigaben, die Ihnen jemand anders übertragen hat, werden nicht an Ihre eigene Vertretung weitergereicht.
-  - Noch nicht begonnene Vertretungen lassen sich bearbeiten oder stornieren. Bei bereits laufenden Vertretungen nutzen Sie **Change end date** oder **End now**.
-- **Delegated to me**: Listet Vertretungen auf, die andere Personen Ihnen übertragen haben. Delegierte Anträge erscheinen direkt unter **Waiting for me**, versehen mit dem Namen der vertretenen Person, und das Aktivitätsprotokoll vermerkt, in wessen Auftrag gehandelt wurde.
-
-![Seitenleiste New delegation: Auswahl von Vertretung, Zeitraum und Zeitzone samt Vorschau des Gültigkeitszeitraums darunter](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegation-new-20261225.webp)
-
-### Von mir delegiert und Rückruf
-
-Öffnen Sie **Delegated by me** in der Seitenleiste des Freigabecenters, um delegierte Anträge neben dem jeweiligen Dokument unter **All**, **Needs assignee**, **Pending** und **Handled** zu verfolgen. Endet eine Vertretung, kehren noch nicht bearbeitete Anträge nicht automatisch zurück:
-
-- **Sie holen sie zurück**: Wählen Sie den Antrag unter **Delegated by me** aus und klicken Sie im Kopf auf **Recall**, um ihn selbst zu bearbeiten.
-- **Die Vertretung gibt sie zurück**: Die Vertretung klickt auf der Aufgabenkarte unter **More** auf **Give back**.
-
-Ist das Konto einer Vertretung deaktiviert oder ist die Vertretung selbst der Antragsteller, greift die Vertretung nicht und der Antrag erscheint mit einem roten Badge unter **Needs assignee**. Öffnen Sie ihn und klicken Sie auf **Choose an assignee**, um ihn sich selbst oder einer anderen Person zuzuweisen.
-
-![Die zweispaltige Liste Delegated by me mit den Tabs All, Needs assignee, Pending und Handled sowie Choose an assignee auf der rechten Seite](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegated-list-20261225.webp)
 
 ## Kopien
 

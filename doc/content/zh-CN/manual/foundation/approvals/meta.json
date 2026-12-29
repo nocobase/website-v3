@@ -11,15 +11,15 @@
     },
     {
       "type": "page",
-      "path": "design-with-agent"
+      "path": "config"
     },
     {
       "type": "page",
-      "path": "designer"
+      "path": "nodes"
     },
     {
       "type": "page",
-      "path": "versions"
+      "path": "manage"
     },
     {
       "type": "page",
@@ -27,11 +27,11 @@
     },
     {
       "type": "page",
-      "path": "manage"
+      "path": "delegations"
     },
     {
-      "type": "folder",
-      "path": "reference"
+      "type": "page",
+      "path": "agent"
     },
     {
       "type": "page",

@@ -1,11 +1,12 @@
 ---
 title: Gestion des validations
-description: Configurer les permissions d'administration des validations, consulter toutes les demandes, débloquer les demandes en souffrance, interrompre des demandes, effectuer une passation de tâches et personnaliser les notifications par défaut de l'application.
+description: "Configurer les permissions de gestion des validations, consulter et traiter toutes les demandes (réaffectation, poste vacant, nouvelle tentative externe, interruption) et transférer les tâches."
 ---
 
 Dans **System settings › Approvals**, les administrateurs de validation ont une vue d'ensemble sur tous les circuits et toutes les demandes de l'application et peuvent débloquer celles qui sont en attente. Si vous n'avez qu'à traiter vos propres demandes, le [centre de validation](center.md) suffit.
 
 <span id="permissions"></span>
+
 ## Permissions
 
 Dans l'onglet **System settings** de **System settings › Roles & permissions**, autorisez le rôle à accéder à la page **Approvals**, puis cochez ses permissions. Au moins l'une des deux permissions « View approval flows » ou « View all approvals » est requise pour ouvrir la gestion des validations.
@@ -23,15 +24,13 @@ Dans l'onglet **System settings** de **System settings › Roles & permissions**
 - La modification des intervenants de la version active requiert également « Manage approval flows ».
 - « Manage approval flows » équivaut à un droit d'administrateur système : réservez-la strictement aux administrateurs système.
 
-## Consulter toutes les demandes
+## Gestion des demandes
 
 Ouvrez l'onglet **Items** pour parcourir les demandes par statut. Vous pouvez filtrer par circuit de validation ou rechercher par numéro, titre ou demandeur. Triez par **Waiting longest** pour repérer en priorité les demandes les plus anciennes.
 
 Cliquez sur une ligne pour ouvrir la demande et consulter son contenu ainsi que les commentaires de chaque étape.
 
 ![L'onglet Items de la gestion des validations, listant l'ensemble des demandes par statut avec leur étape en cours](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-items-20261225.webp)
-
-## Débloquer des demandes en souffrance
 
 ### Réaffecter en tant qu'administrateur
 
@@ -59,11 +58,12 @@ Si l'envoi d'un résultat de validation vers un système externe échoue encore 
 
 Une fois le système externe rétabli par son équipe technique, cliquez sur **Retry external sync** dans la demande et vérifiez que le journal affiche « External sync complete ». Si le bouton n'apparaît pas, le message est configuré comme pouvant être ignoré et aucune action n'est nécessaire.
 
-## Interrompre une demande
+### Interrompre une demande
 
 Ouvrez une demande en cours ou en attente de révision, cliquez sur **More actions › Terminate** et saisissez un motif. La demande prend fin immédiatement, le demandeur est notifié et le motif est conservé dans le journal d'activité.
 
 <span id="task-handover"></span>
+
 ## Passation de tâches
 
 <span class="edition-badge professional" title="Disponible dans les éditions Professional et Enterprise">Professional+</span>
@@ -85,33 +85,3 @@ Points d'attention :
 - Si le repreneur est en dehors du périmètre des personnes d'une étape ou dispose déjà d'une tâche dans la même étape, l'aperçu répertorie ces tâches à part comme ignorées avec le motif correspondant, tandis que les tâches éligibles peuvent tout de même être transférées.
 
 <span id="default-notifications"></span>
-## Notifications par défaut
-
-Les éditions Community et Pro utilisent toutes deux les notifications par défaut de l'application, modifiables par langue dans le groupe **Approvals** de **System settings › Notifications › Notification templates**. Les modifications prennent effet immédiatement pour tous les envois ultérieurs, y compris pour les demandes en cours ; le bouton **Restore built-in text** rétablit le texte d'origine.
-
-- **Canaux** : notifications dans l'application, e-mail et web push par défaut ; les copies n'envoient pas d'e-mail par défaut.
-- **Surcharges par flux et par nœud (Pro)** : surchargez les modèles par défaut [par flux ou par nœud](designer.md#surcharges-de-notifications) dans le concepteur, les réglages de nœud prévalant sur ceux du flux.
-
-### Événements de notification intégrés
-
-| Notification (clé d'événement) | Moment d'envoi | Destinataires | Surcharge par nœud (Pro) |
-| --- | --- | --- | --- |
-| New task (`todo`) | Une tâche devient traitable, y compris signataire séquentiel suivant, transfert ou assignation | Intervenant de la tâche | Approbation, Traitement |
-| Reminder (`urge`, Pro) | Une relance est enregistrée | Intervenant relancé | Approbation, Traitement |
-| Missing assignee (`unassigned`, Pro) | Aucun intervenant trouvé et le flux transmet aux administrateurs | Administrateurs de validation | Approbation, Traitement |
-| Copy (`cc`) | Un nœud de copie diffuse les copies | Destinataires en copie | Copie |
-| Approved (`approved`) | Demande approuvée | Demandeur | — |
-| Rejected (`rejected`) | Demande rejetée | Demandeur | — |
-| Returned for changes (`returned`) | Demande renvoyée au demandeur pour correction | Demandeur | — |
-| Terminated (`terminated`) | Demande interrompue par un administrateur | Demandeur | — |
-
-- Les retraits et annulations initiés par le demandeur n'envoient aucune notification de résultat.
-- Pour ajouter des événements de notification personnalisés (tels que des rappels d'échéance ou des notifications d'actions personnalisées), consultez [Référence développeur › Enregistrer des événements de notification personnalisés](reference/extensions.md#événements-de-notification-personnalisés).
-
-### Variables de modèle et visibilité des champs
-
-Les titres et corps de notification acceptent des variables dynamiques :
-
-- **Métadonnées de la demande et de l'étape** : `{{document.title}}`, `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}` et `{{actor.nickname}}`.
-- **Champs du formulaire** : `{{values.<field>}}`, restreints aux champs visibles par le destinataire à cette étape ; les champs masqués au destinataire n'apparaissent jamais dans la notification.
-- **Localisation et clés de traduction** : chaque destinataire reçoit le modèle dans sa langue préférée (enregistrée séparément pour chaque langue) ; conservez les clés de traduction existantes lors du renommage ou du déplacement de nœuds afin que les surcharges de nœud restent rattachées.

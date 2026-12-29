@@ -25,10 +25,10 @@ Jika hanya satu orang yang menandai sebuah data sebagai terkonfirmasi, cukup gun
 - **Satu mesin, dua alur kerja**: Community dan Pro berbagi mesin persetujuan serta format paket persetujuan yang sama. Community menggunakan Agen lokal di dalam repositori aplikasi dengan pengiriman Git; Pro menambahkan desainer alur di browser, Agen online, dan fitur kolaborasi enterprise di atas inti yang sama.
 - **Orkestrasi Agen**: jelaskan kebutuhan bisnis dalam bahasa sehari-hari, lalu Agen lokal atau online merancang formulir, alur, penangan, dan izin field, kemudian menjalankan pemeriksaan dan pengujian sebelum menyerahkan hasilnya untuk ditinjau.
 - **Versi tidak berubah setelah digunakan**: begitu sebuah versi pernah menerima permohonan, versi tersebut tidak dapat diedit lagi dan perubahan masuk ke versi baru. Permohonan yang sudah berjalan tetap selesai mengikuti aturan aslinya.
-- **Data bisnis dapat ditautkan**: data permohonan disimpan secara terpisah, sehingga tabel bisnis tidak wajib dibuat terlebih dahulu. Saat diperlukan, hook dapat membaca atau menulis data bisnis pada saat pengajuan, persetujuan, pembatalan, dan momen lainnya. Mesin Community menjalankan hook yang dikirimkan bersama repositori kode yang bekerja pada tabel bisnis lokal; tampilan Events online, penulisan hook oleh Agen, serta sinkronisasi dengan sistem eksternal memerlukan Pro.
+- **Event dan data bisnis**: data permohonan disimpan terpisah sehingga tidak memerlukan tabel bisnis terlebih dahulu. Bila diperlukan, event membaca atau menulis data bisnis saat pengajuan, persetujuan, atau pembatalan. Community mendukung penulisan dan eksekusi event dasar pada tabel lokal dan fungsi server sinkron lewat Agen lokal; Pro menambahkan tampilan Event online, penulisan oleh Agen online, penulisan balik basis data eksternal, dan sinkronisasi eksternal asinkron.
 - **Manusia yang mengambil keputusan**: Agen dapat membuat, mengubah, dan menguji persetujuan. Mengaktifkan persetujuan, menggunakan versi baru, serta menyetujui atau menolak permohonan selalu dilakukan oleh manusia.
 
-Untuk struktur paket persetujuan, jaminan data dan izin, serta batasan CLI, lihat [Referensi developer › File paket persetujuan](reference/files.md).
+Untuk struktur paket persetujuan, jaminan data dan izin, serta batasan CLI, lihat [Pengembangan › Definisi](../../../develop/app/approvals/definition.md).
 
 ## Community dan Pro
 
@@ -42,7 +42,7 @@ Templat aplikasi bawaan sudah menyertakan persetujuan edisi Community. Edisi Pro
 | Beberapa penyetuju | Salah satu, semua orang, berurutan | Berdasarkan rasio atau jumlah, penggabungan berulang |
 | Penangan kosong | Tindakan gagal | Alihkan ke administrator, setujui otomatis |
 | Penanganan | Setujui, tolak, kembalikan, komentar | Alihkan, tambah penandatangan, ingatkan, delegasikan |
-| Data bisnis | Menjalankan hook tabel lokal bawaan kode | Tampilan Events online, skill penulisan hook, sinkronisasi eksternal |
+| Event | Menulis dan menjalankan event dasar lewat Agen lokal (tabel lokal & panggilan sinkron) | Tampilan Event online, Agen online, penulisan balik DB eksternal, sinkronisasi asinkron |
 | Output | Lihat online | Cetak, templat Word, CSV |
 | Versi | Riwayat, beralih, hapus | Salin, bandingkan, impor, ekspor |
 | Administrasi | Lihat semua, hentikan | Tugaskan ulang, tugaskan, serah terima tugas |
@@ -51,8 +51,8 @@ Templat aplikasi bawaan sudah menyertakan persetujuan edisi Community. Edisi Pro
 ## Langkah memulai
 
 1. **Jelaskan kebutuhan Anda**: beri tahu Agen siapa yang memulai permohonan, siapa yang menyetujui, dan berdasarkan kondisi apa, lalu biarkan Agen [membuat persetujuan](quickstart.md).
-2. **Sesuaikan alur**: terus [minta Agen melakukan perubahan](design-with-agent.md), atau ubah langsung di [desainer](designer.md) Pro.
-3. **Tinjau dan aktifkan**: periksa alur, penangan, dan hasil pengujian, lalu [aktifkan persetujuan](versions.md#enable-an-approval).
+2. **Sesuaikan alur**: terus [minta Agen melakukan perubahan](agent.md), atau ubah langsung di [desainer](config.md) Pro.
+3. **Tinjau dan aktifkan**: periksa alur, penangan, dan hasil pengujian, lalu [aktifkan persetujuan](config.md#kontrol-versi).
 4. **Mulai dan tangani permohonan**: pemohon dan penangan bekerja melalui [pusat persetujuan](center.md).
 
 ## Panduan bacaan menurut peran
@@ -60,7 +60,7 @@ Templat aplikasi bawaan sudah menyertakan persetujuan edisi Community. Edisi Pro
 | Peran | Bacaan yang disarankan |
 | --- | --- |
 | Baru mengenal persetujuan | [Mulai cepat](quickstart.md) |
-| Perancang alur | [Merancang dengan Agen](design-with-agent.md), [Desainer alur](designer.md), [Versi dan rilis](versions.md) |
-| Administrator persetujuan | [Manajemen persetujuan](manage.md), [Pusat persetujuan](center.md), [FAQ](faq.md) |
-| Mekanisme internal dan pemecahan masalah | [Referensi developer › File paket persetujuan](reference/files.md), [FAQ](faq.md) |
-| Developer aplikasi dan plugin | [Referensi developer › Pengembangan ekstensi](reference/extensions.md) |
+| Perancang alur | [Menggunakan Agen](agent.md), [Konfigurasi persetujuan](config.md), [Jenis node](nodes.md) |
+| Pengaju dan penangan | [Pusat persetujuan](center.md), [Delegasi persetujuan](delegations.md) |
+| Administrator persetujuan | [Manajemen persetujuan](manage.md), [FAQ](faq.md) |
+| Developer aplikasi dan plugin | [Pengembangan › Definisi](../../../develop/app/approvals/definition.md), [Pengembangan ekstensi](../../../develop/app/approvals/extensions.md) |

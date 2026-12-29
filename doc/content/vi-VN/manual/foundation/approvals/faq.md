@@ -35,7 +35,7 @@ Có thể bạn đã thiết lập ủy quyền, hoặc quản trị viên đã 
 
 ### Không thấy mẫu in của công ty
 
-Có thể yêu cầu chưa ở trạng thái mà mẫu in cho phép, hoặc bạn nằm ngoài phạm vi được phép in. Hãy nhờ quản trị viên phê duyệt kiểm tra [thiết lập in ấn](designer.md#thông-tin-cơ-bản) trong trình thiết kế.
+Có thể yêu cầu chưa ở trạng thái mà mẫu in cho phép, hoặc bạn nằm ngoài phạm vi được phép in. Hãy nhờ quản trị viên phê duyệt kiểm tra [thiết lập in ấn](config.md#thông-tin-cơ-bản) trong trình thiết kế.
 
 ## Quản trị viên phê duyệt
 
@@ -45,11 +45,11 @@ Vai trò của bạn cần được cấp cả quyền vào trang Approvals lẫ
 
 ### Bản Community không có nút New approval
 
-Trên Community, [agent cục bộ](design-with-agent.md#điều-phối-và-rà-soát-cục-bộ) tạo và chỉnh sửa quy trình phê duyệt trực tiếp trong kho mã nguồn ứng dụng. Để thiết kế ngay trong ứng dụng, hãy [cài đặt Pro](quickstart.md#cài-đặt-pro-tùy-chọn).
+Trên Community, [agent cục bộ](agent.md#cấu-hình-phê-duyệt-bằng-agent-cục-bộ) tạo và chỉnh sửa quy trình phê duyệt trực tiếp trong kho mã nguồn ứng dụng. Để thiết kế ngay trong ứng dụng, hãy [cài đặt Pro](quickstart.md#cài-đặt-pro-tùy-chọn).
 
 ### Không thấy tùy chọn phòng ban và cấp trên khi chọn người xử lý
 
-Các tùy chọn này thuộc bản Pro và cần bật thêm plugin phòng ban. Xem [Quy tắc chọn người xử lý](designer.md#quy-tắc-chọn-người-xử-lý).
+Các tùy chọn này thuộc bản Pro và cần bật thêm plugin phòng ban. Xem [Quy tắc chọn người xử lý](nodes.md#phê-duyệt).
 
 ### Thiếu bảng dữ liệu khi nhập trường
 
@@ -57,7 +57,7 @@ Hãy nhờ lập trình viên đăng ký bảng đó, đồng thời xác nhận
 
 ### Vì sao tôi không sửa được phiên bản này?
 
-Phiên bản này đã từng phát sinh yêu cầu nên mọi chỉnh sửa phải thực hiện trên phiên bản mới. Xem [Trạng thái phiên bản](versions.md#trạng-thái-phiên-bản).
+Phiên bản này đã từng phát sinh yêu cầu nên mọi chỉnh sửa phải thực hiện trên phiên bản mới. Xem [Trạng thái phiên bản](config.md#kiểm-soát-phiên-bản).
 
 ### Tôi đã triển khai hoặc nhập phiên bản mới, vì sao yêu cầu mới vẫn chạy theo phiên bản cũ?
 
@@ -67,7 +67,7 @@ Sau khi phiên bản mới có mặt trên môi trường, vẫn cần con ngư�
 - **Use this version**: con người chuyển phiên bản có hiệu lực; các yêu cầu khởi tạo từ thời điểm đó sẽ chạy theo phiên bản mới.
 - **Enable**: cho phép người dùng khởi tạo yêu cầu, không làm thay đổi phiên bản đang chạy.
 
-Hãy rà soát phiên bản ứng viên rồi nhấn **Use this version**. Xem [Chuyển đổi và rollback phiên bản](versions.md#chuyển-đổi-và-rollback-phiên-bản).
+Hãy rà soát phiên bản ứng viên rồi nhấn **Use this version**. Xem [Chuyển đổi và rollback phiên bản](config.md#kiểm-soát-phiên-bản).
 
 ### Làm sao kiểm tra trước phạm vi đọc và ghi dữ liệu nghiệp vụ của một phiên bản trước khi dùng?
 
@@ -75,7 +75,7 @@ Hộp thoại xác nhận trên bản Pro liệt kê đầy đủ quyền truy c
 
 ### Sau khi bàn giao tác vụ, người cũ vẫn tiếp tục nhận các yêu cầu phê duyệt mới
 
-[Bàn giao tác vụ](manage.md#bàn-giao-tác-vụ) chỉ chuyển các tác vụ đang tồn đọng. Bạn cần điều chỉnh lại vai trò của người đó; nếu luồng có chỉ định đích danh họ thì hãy [thay thế người đó](designer.md#thay-thế-một-người-dùng) trong trình thiết kế.
+[Bàn giao tác vụ](manage.md#bàn-giao-tác-vụ) chỉ chuyển các tác vụ đang tồn đọng. Bạn cần điều chỉnh lại vai trò của người đó; nếu luồng có chỉ định đích danh họ thì hãy [thay thế người đó](config.md#thiết-kế-luồng) trong trình thiết kế.
 
 ## Khắc phục sự cố cấu hình và khởi động
 
@@ -93,7 +93,7 @@ Biến môi trường được khai báo bằng chuỗi rỗng. Giá trị rỗn
 
 ## Các mã lỗi thường gặp
 
-Bảng dưới đây liệt kê các mã lỗi lúc chạy mà bạn có thể gặp trong quá trình sử dụng hằng ngày, quản trị hoặc triển khai. Về mã lỗi khi viết gói phê duyệt, kiểm tra kiểu hook và biên dịch trang biểu mẫu tùy chỉnh, xem [Tài liệu tham khảo lập trình › Mã lỗi phát triển và biên dịch](reference/cli.md#mã-lỗi-phát-triển-và-biên-dịch).
+Bảng dưới đây liệt kê các mã lỗi lúc chạy mà bạn có thể gặp trong quá trình sử dụng hằng ngày, quản trị hoặc triển khai. Về mã lỗi khi viết gói phê duyệt, kiểm tra kiểu hook và biên dịch trang biểu mẫu tùy chỉnh, xem [Phát triển › Mã lỗi phát triển và biên dịch](../../../develop/app/approvals/cli.md#mã-lỗi-phát-triển-và-biên-dịch).
 
 | Mã lỗi | Ý nghĩa và cách xử lý |
 | --- | --- |
@@ -103,6 +103,6 @@ Bảng dưới đây liệt kê các mã lỗi lúc chạy mà bạn có thể g
 | `NO_ASSIGNEE` | Không tìm thấy người xử lý khi chính sách trống người xử lý đặt là báo lỗi; bổ sung thành viên vai trò hoặc người xử lý rồi thử lại |
 | `ENV_MISSING` / `ENV_UNUSED` | Một bước thiếu người xử lý trên môi trường này (cần gán trước khi kích hoạt), hoặc tệp nhân sự vẫn còn mục không dùng đến |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | Agent không thể sửa trực tiếp phiên bản đang hoạt động, còn phiên bản đã dùng là bất biến; sao chép thành phiên bản mới trước |
-| `HOOK_REJECTED` / `HOOK_FAILED` | Hook dữ liệu nghiệp vụ từ chối thao tác khi kiểm tra hợp lệ, hoặc hook đồng bộ/hàm ngoài thất bại và đã rollback |
+| `HOOK_REJECTED` / `HOOK_FAILED` | Kiểm tra của sự kiện từ chối thao tác, hoặc sự kiện đồng bộ / hàm ngoài gặp lỗi và rollback |
 | `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Thiếu quyền "Manage approval flows" hoặc quyền bắt buộc, hoặc thao tác rủi ro cao chỉ dành cho con người |
 | `KEY_EXISTS` | Khóa phê duyệt đã được sử dụng; hãy chọn khóa khác |

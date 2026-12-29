@@ -1,0 +1,25 @@
+{
+  "title": "Persetujuan",
+  "pages": [
+    {
+      "type": "page",
+      "path": "definition"
+    },
+    {
+      "type": "page",
+      "path": "hooks"
+    },
+    {
+      "type": "page",
+      "path": "form-pages"
+    },
+    {
+      "type": "page",
+      "path": "extensions"
+    },
+    {
+      "type": "page",
+      "path": "cli"
+    }
+  ]
+}

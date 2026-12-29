@@ -26,7 +26,7 @@ The Agent enables the Approvals plugin, creates the approval, runs checks and te
 
 Finally, ask the Agent to restart the application, and the new approval appears in approval management.
 
-To enable only the plugin, say "Enable the Approvals plugin for me". To run the commands yourself, see [Install and register manually](reference/cli.md#install-and-register-manually).
+To enable only the plugin, say "Enable the Approvals plugin for me". To run the commands yourself, see [Install and register manually](../../../develop/app/approvals/cli.md#install-and-register-manually).
 
 ## Enable the approval
 
@@ -49,7 +49,7 @@ V1 of a new approval is already the current version, but the approval is not ena
 4. If the amount is over 1,000 dollars, approve once more as finance.
 5. Back in the employee account, **Started by me** shows the request as approved. Accounts payable can see it in **Copied to me**.
 
-Next, [design a flow with an Agent](design-with-agent.md) for actual business scenarios, or learn how to [deliver approvals to other environments with Git](versions.md#git-delivery).
+Next, [design a flow with an Agent](agent.md) for actual business scenarios, or learn how to [deliver approvals to other environments with Git](config.md#version-control).
 
 ## Install Pro (optional)
 
@@ -82,7 +82,7 @@ Continue with the expense claim approval created above to try Pro's visual desig
 
 ### Add Pro capabilities with the online Agent
 
-The online Agent needs a chat model. First [add a service and enable a chat model](../models.md#setup-and-operational-essentials) in **System settings › AI › Model services**. A new Agent has no approval management permission by default, so an administrator also needs to open it in **System settings › AI › Agents**, choose **Custom scope** under **Action permissions**, and select "View approval flows" and "Manage approval flows"; see [Online Agent permissions and limits](design-with-agent.md#online-agent-permissions-and-limits). Then use the online Agent directly in the browser to add Pro capabilities to the existing approval:
+The online Agent needs a chat model. First [add a service and enable a chat model](../models.md#setup-and-operational-essentials) in **System settings › AI › Model services**. A new Agent has no approval management permission by default, so an administrator also needs to open it in **System settings › AI › Agents**, choose **Custom scope** under **Action permissions**, and select "View approval flows" and "Manage approval flows"; see [Online Agent permissions and limits](agent.md#configure-approvals-with-the-online-agent). Then use the online Agent directly in the browser to add Pro capabilities to the existing approval:
 
 1. In the expense claim designer, click **Ask Agent** and send:
 

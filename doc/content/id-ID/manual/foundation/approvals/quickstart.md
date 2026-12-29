@@ -26,7 +26,7 @@ Agen akan mengaktifkan plugin Approvals, membuat persetujuan, menjalankan pemeri
 
 Terakhir, minta Agen me-restart aplikasi, dan persetujuan baru akan muncul di manajemen persetujuan.
 
-Untuk mengaktifkan plugin saja, cukup katakan "Aktifkan plugin Approvals untuk saya". Jika ingin menjalankan perintah sendiri, lihat [Memasang dan mendaftarkan secara manual](reference/cli.md#memasang-dan-mendaftarkan-secara-manual).
+Untuk mengaktifkan plugin saja, cukup katakan "Aktifkan plugin Approvals untuk saya". Jika ingin menjalankan perintah sendiri, lihat [Memasang dan mendaftarkan secara manual](../../../develop/app/approvals/cli.md#memasang-dan-mendaftarkan-secara-manual).
 
 ## Aktifkan persetujuan
 
@@ -49,7 +49,7 @@ V1 dari persetujuan baru otomatis menjadi versi saat ini, tetapi persetujuan ter
 4. Jika nominal di atas 1.000 dolar, setujui sekali lagi sebagai akun keuangan.
 5. Kembali ke akun karyawan, **Started by me** menampilkan permohonan tersebut telah disetujui. Bagian utang usaha dapat melihatnya di **Copied to me**.
 
-Selanjutnya, pelajari cara [merancang alur dengan Agen](design-with-agent.md) untuk skenario bisnis nyata, atau cara [mengirimkan persetujuan ke lingkungan lain dengan Git](versions.md#git-delivery).
+Selanjutnya, pelajari cara [merancang alur dengan Agen](agent.md) untuk skenario bisnis nyata, atau cara [mengirimkan persetujuan ke lingkungan lain dengan Git](config.md#kontrol-versi).
 
 <span id="install-pro-optional"></span>
 ## Pasang Pro (opsional)
@@ -83,7 +83,7 @@ Lanjutkan dengan persetujuan klaim biaya yang dibuat di atas untuk mencoba desai
 
 ### Tambahkan kemampuan Pro dengan Agen online
 
-Agen online memerlukan model chat. Pertama, [tambahkan layanan dan aktifkan model chat](../models.md#setup-and-operational-essentials) di **System settings › AI › Model services**. Agen baru secara bawaan belum memiliki izin manajemen persetujuan, sehingga administrator juga perlu membukanya di **System settings › AI › Agents**, memilih **Custom scope** pada bagian **Action permissions**, lalu mencentang "View approval flows" dan "Manage approval flows"; lihat [Izin dan batasan Agen online](design-with-agent.md#online-agent-permissions-and-limits). Setelah itu, gunakan Agen online langsung di browser untuk menambahkan kemampuan Pro ke persetujuan yang ada:
+Agen online memerlukan model chat. Pertama, [tambahkan layanan dan aktifkan model chat](../models.md#setup-and-operational-essentials) di **System settings › AI › Model services**. Agen baru secara bawaan belum memiliki izin manajemen persetujuan, sehingga administrator juga perlu membukanya di **System settings › AI › Agents**, memilih **Custom scope** pada bagian **Action permissions**, lalu mencentang "View approval flows" dan "Manage approval flows"; lihat [Izin dan batasan Agen online](agent.md#konfigurasi-persetujuan-dengan-agen-online). Setelah itu, gunakan Agen online langsung di browser untuk menambahkan kemampuan Pro ke persetujuan yang ada:
 
 1. Di desainer klaim biaya, klik **Ask Agent** lalu kirimkan:
 

@@ -34,6 +34,10 @@
         },
         {
           "type": "folder",
+          "path": "app/approvals"
+        },
+        {
+          "type": "folder",
           "path": "app/delivery"
         }
       ]

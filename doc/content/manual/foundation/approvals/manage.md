@@ -1,6 +1,6 @@
 ---
 title: Approval management
-description: Set approval management permissions, view all requests, deal with stuck requests, terminate requests, hand over tasks, and set the application's default approval notifications.
+description: "Configure approval management permissions, view and manage all requests including reassignment, vacant handlers, external sync retries, termination, and task handover."
 ---
 
 In **System settings › Approvals**, approval administrators see every approval and request in the application and deal with the ones that are stuck. If you only handle your own approvals, the [approval center](center.md) is all you need.
@@ -22,15 +22,13 @@ On the System settings tab of **System settings › Roles & permissions**, let t
 - Changing the handlers of the current version also needs "Manage approval flows".
 - "Manage approval flows" is equivalent to system administrator permission. Grant it only to system administrators.
 
-## View all requests
+## Document management
 
 Open the Items tab to view requests by status. You can filter by approval, or search by number, title or applicant. Sort by Waiting longest to see the slowest ones first.
 
 Click a row to open the request and see its details and the comments at each step.
 
 ![The Items tab of approval management, listing all requests by status with their current step](https://static-docs.nocobase.com/v3/manual/foundation/approvals/admin-items-20261225.webp)
-
-## Deal with stuck requests
 
 ### Reassign as an administrator
 
@@ -58,7 +56,7 @@ When an approval result is sent to an external system and still fails after seve
 
 Have the person who maintains the external system restore it, then click **Retry external sync** in the request and confirm that the activity shows "External sync complete". If the button is missing, the message is allowed to be lost and needs no action.
 
-## Terminate a request
+### Terminate a request
 
 Open a request that is in progress or waiting to be revised, click **More actions › Terminate** and enter a reason. The request ends immediately, the applicant is notified, and the reason stays in the activity.
 
@@ -81,34 +79,3 @@ Keep in mind:
 - If the person handing over has an active delegation, the page tells you. It is not moved with the tasks and does not end automatically, so deal with it separately.
 - Later approvals still find people by role, so adjust the roles of the person handing over as well.
 - If the recipient is outside a step's people range or already has a task in the same step, the preview lists those tasks separately as skipped with the reason, while the eligible tasks can still be handed over.
-
-## Default notifications
-
-Community and Pro both use the application's default notifications, which you edit per language under the Approvals group in **System settings › Notifications › Notification templates**. Changes take effect immediately for subsequent deliveries, including requests in progress; **Restore built-in text** resets to the default copy.
-
-- **Channels**: in-app messages, email, and web push by default; copies do not send email by default.
-- **Flow and node overrides (Pro)**: override defaults [per flow or per node](designer.md#notification-overrides) in the designer, with node settings taking precedence over flow settings.
-
-### Built-in notification events
-
-| Notification (event key) | When sent | Recipients | Node override (Pro) |
-| --- | --- | --- | --- |
-| New task (`todo`) | A task becomes actionable, including next sequential signer, transfer, or assignment | Task handler | Approval, Handling |
-| Reminder (`urge`, Pro) | A reminder is recorded | Urged handler | Approval, Handling |
-| Missing assignee (`unassigned`, Pro) | No handler is found and the flow hands off to administrators | Approval administrators | Approval, Handling |
-| Copy (`cc`) | A copy node dispatches copies | Copied people | Copy |
-| Approved (`approved`) | Request is approved | Applicant | — |
-| Rejected (`rejected`) | Request is rejected | Applicant | — |
-| Returned for changes (`returned`) | Request is returned to the applicant for revision | Applicant | — |
-| Terminated (`terminated`) | Request is terminated by an administrator | Applicant | — |
-
-- Applicant-initiated withdrawals and cancellations send no outcome notification.
-- To add custom notification events (such as overdue reminders or custom-action notices), see [Developer reference › Register custom notification events](reference/extensions.md#custom-notification-events).
-
-### Template variables and field visibility
-
-Notification titles and bodies support dynamic placeholders:
-
-- **Request and step metadata**: `{{document.title}}`, `{{approval.name}}`, `{{node.name}}`, `{{action.comment}}`, `{{document.url}}`, and `{{actor.nickname}}`.
-- **Form fields**: `{{values.<field>}}`, restricted to fields visible to the recipient at that step; fields hidden from the recipient never appear in the notification.
-- **Localization and locale keys**: each recipient receives the template in their preferred language (saved separately per language); keep existing locale keys when renaming or moving nodes so node-level overrides stay attached.

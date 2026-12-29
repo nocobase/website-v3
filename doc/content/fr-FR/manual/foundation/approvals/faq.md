@@ -35,7 +35,7 @@ Vous avez peut-être mis en place une délégation, ou un administrateur a réaf
 
 ### Un modèle d'impression de l'entreprise n'apparaît pas
 
-La demande n'est peut-être pas dans un statut autorisé par le modèle, ou vous ne faites pas partie des personnes autorisées à l'imprimer. Demandez à un administrateur de validation de vérifier les [paramètres d'impression](designer.md#informations-générales) dans le concepteur.
+La demande n'est peut-être pas dans un statut autorisé par le modèle, ou vous ne faites pas partie des personnes autorisées à l'imprimer. Demandez à un administrateur de validation de vérifier les [paramètres d'impression](config.md#informations-générales) dans le concepteur.
 
 ## Administrateurs de validation
 
@@ -45,11 +45,11 @@ Votre rôle doit disposer à la fois de l'accès à la page **Approvals** et d'a
 
 ### Le bouton New approval est absent en édition Community
 
-En édition Community, un [Agent local](design-with-agent.md#orchestration-et-revue-en-local) crée et modifie les validations dans le dépôt de l'application. Pour les concevoir directement dans l'interface, [installez Pro](quickstart.md#installer-pro-facultatif).
+En édition Community, un [Agent local](agent.md#configurer-les-validations-avec-un-agent-local) crée et modifie les validations dans le dépôt de l'application. Pour les concevoir directement dans l'interface, [installez Pro](quickstart.md#installer-pro-facultatif).
 
 ### Les départements et supérieurs n'apparaissent pas lors du choix des intervenants
 
-Ces options sont fournies par l'édition Pro et nécessitent également le plugin départements. Voir [Règles d'affectation des intervenants](designer.md#règles-daffectation-des-intervenants).
+Ces options sont fournies par l'édition Pro et nécessitent également le plugin départements. Voir [Règles d'affectation des intervenants](nodes.md#validation).
 
 ### Une table n'apparaît pas lors de l'importation de champs
 
@@ -57,7 +57,7 @@ Demandez à un développeur d'enregistrer la table et vérifiez que vous dispose
 
 ### Pourquoi ne puis-je pas modifier cette version ?
 
-Elle a déjà reçu au moins une demande : toute modification doit donc être apportée dans une nouvelle version. Voir [États d'une version](versions.md#états-dune-version).
+Elle a déjà reçu au moins une demande : toute modification doit donc être apportée dans une nouvelle version. Voir [États d'une version](config.md#gestion-des-versions).
 
 ### J'ai déployé ou importé une nouvelle version. Pourquoi les nouvelles demandes suivent-elles toujours l'ancienne ?
 
@@ -67,7 +67,7 @@ Lorsqu'une nouvelle version arrive dans un environnement, un utilisateur humain 
 - **Use this version** : un administrateur bascule la version active ; les demandes soumises à partir de ce moment la suivent.
 - **Activer la validation (Enable)** : autorise les utilisateurs à initier des demandes, mais ne change pas de version.
 
-Vérifiez la version candidate puis cliquez sur **Use this version**. Voir [Basculer et revenir en arrière](versions.md#basculer-et-revenir-en-arrière).
+Vérifiez la version candidate puis cliquez sur **Use this version**. Voir [Basculer et revenir en arrière](config.md#gestion-des-versions).
 
 ### Comment vérifier quelles données métier une version lit ou écrit avant de l'activer ?
 
@@ -75,7 +75,7 @@ La boîte de confirmation Pro récapitule les accès aux données ajoutés ou su
 
 ### Après une passation de tâches, l'ancienne personne reçoit encore de nouvelles validations
 
-Une [passation de tâches](manage.md#passation-de-tâches) ne déplace que les tâches déjà créées. Mettez également à jour les rôles de la personne et, si un flux la nomme directement, [remplacez-la](designer.md#remplacer-une-personne) dans le flux.
+Une [passation de tâches](manage.md#passation-de-tâches) ne déplace que les tâches déjà créées. Mettez également à jour les rôles de la personne et, si un flux la nomme directement, [remplacez-la](config.md#conception-du-flux) dans le flux.
 
 ## Dépannage de configuration et de démarrage
 
@@ -93,7 +93,7 @@ La variable d'environnement est définie avec une chaîne vide. Les valeurs vide
 
 ## Codes d'erreur courants
 
-Le tableau ci-dessous recense les codes d'erreur d'exécution que vous pouvez rencontrer lors de l'utilisation quotidienne, de l'administration ou du déploiement. Pour les codes d'erreur liés à la rédaction des paquets de validation, aux types de hooks et à la compilation des pages de formulaire personnalisées, consultez [Référence développeur › Codes d'erreur de développement et de compilation](reference/cli.md#codes-derreur-de-développement-et-de-compilation).
+Le tableau ci-dessous recense les codes d'erreur d'exécution que vous pouvez rencontrer lors de l'utilisation quotidienne, de l'administration ou du déploiement. Pour les codes d'erreur liés à la rédaction des paquets de validation, aux types de hooks et à la compilation des pages de formulaire personnalisées, consultez [Développement › Codes d'erreur de développement et de compilation](../../../develop/app/approvals/cli.md#codes-derreur-de-développement-et-de-compilation).
 
 | Code d'erreur | Signification et action |
 | --- | --- |
@@ -103,6 +103,6 @@ Le tableau ci-dessous recense les codes d'erreur d'exécution que vous pouvez re
 | `NO_ASSIGNEE` | Aucun intervenant trouvé alors que la politique en cas d'intervenant vacant échoue ; renseignez le rôle ou l'intervenant puis réessayez |
 | `ENV_MISSING` / `ENV_UNUSED` | Une étape manque d'intervenants dans cet environnement (affectez-les avant d'activer) ou le fichier d'intervenants contient encore des entrées inutilisées |
 | `VERSION_ACTIVE` / `VERSION_FROZEN` | La version active ne peut pas être modifiée directement par un Agent, et les versions déjà utilisées sont immuables ; dupliquez d'abord vers une nouvelle version |
-| `HOOK_REJECTED` / `HOOK_FAILED` | La validation d'un hook de données métier a rejeté l'action, ou un hook / une fonction externe synchrone a échoué et déclenché un rollback |
+| `HOOK_REJECTED` / `HOOK_FAILED` | La validation d'un événement a bloqué l'action, ou un événement synchrone / une fonction externe a échoué et annulé la transaction |
 | `CODE_NOT_ALLOWED` / `AGENT_NOT_ALLOWED` / `PERMISSION_DENIED` | Permission « Manage approval flows » ou permission requise manquante, ou action à haut risque réservée aux humains |
 | `KEY_EXISTS` | La clé de validation est déjà prise ; choisissez une autre clé |

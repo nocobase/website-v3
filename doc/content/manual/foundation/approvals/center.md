@@ -1,6 +1,6 @@
 ---
 title: Approval center
-description: Start approvals, follow progress, withdraw or cancel requests, handle tasks, set up delegation, view copies, and print and export requests in the approval center.
+description: "Start approvals, follow progress, withdraw or cancel requests, handle tasks, set up delegation, view copies, and print and export requests in the approval center."
 ---
 
 Click **Approvals** in the main menu to open the approval center. Every signed-in user has access, and you see only requests related to you. The approval center uses a two-pane workspace—a sidebar, a request list and the selected document beside it—so you can move through items with `J` and `K`. Badges in the menu and sidebar show pending tasks, returned requests and unread copies.
@@ -13,7 +13,7 @@ Click **Approvals** in the main menu to open the approval center. Every signed-i
 | Copied to me | Requests copied to you |
 | Delegated by me (Pro) | Requests handled by your delegates, with tabs for Needs assignee, Pending and Handled |
 
-Pro also places **Delegation rules** at the bottom of the sidebar to manage your personal delegation rules.
+For personal delegation rules while away, see [Approval delegations](delegations.md).
 
 ## Start an approval
 
@@ -69,7 +69,7 @@ Available actions depend on the node type and flow settings:
 | Reject | Ends the request | Required by default (configurable or disableable) |
 | Return | Sends the request back to the applicant, previous step, or an earlier visited step | Always required |
 
-When voting by ratio or count, a rejection counts as one vote against and does not end the request immediately. The application may also offer [custom actions](reference/extensions.md#custom-approval-actions), such as **Ask for feedback** in the screenshot below, which asks an earlier reviewer a question.
+When voting by ratio or count, a rejection counts as one vote against and does not end the request immediately. The application may also offer [custom actions](../../../develop/app/approvals/extensions.md#custom-approval-actions), such as **Ask for feedback** in the screenshot below, which asks an earlier reviewer a question.
 
 **Handling node action**
 
@@ -91,36 +91,6 @@ Both actions are under **More** on the task card (comment optional):
 When a people range is configured for the approval or step, the picker lists only people within that range.
 
 ![The Pro task card: the More menu provides Transfer and other collaboration actions, with the custom action Ask for feedback shown on the action bar](https://static-docs.nocobase.com/v3/manual/foundation/approvals/task-more-menu-20261225.webp)
-
-## Approval delegation
-
-<span class="edition-badge professional" title="Available in Professional and Enterprise editions">Professional+</span>
-
-Before you travel or take leave, you can have someone else handle the approvals that arrive while you are away. Delegation uses two entries in the approval center: **Delegation rules** at the bottom of the sidebar manages your rules, and **Delegated by me** lists the requests delegated away beside each document.
-
-### Delegation rules
-
-Open **Delegation rules** at the bottom of the sidebar, which contains two tabs:
-
-- **My delegations**: click **New delegation**, choose the delegate and the start and end dates (both days included), and save.
-  - Only approvals arriving during the active period go to the delegate; those already assigned remain with the original handler.
-  - Steps that disallow delegation still require the original handler, and a delegate never decides their own request.
-  - Delegation applies one level only: approvals someone else delegated to you are not forwarded to your own delegate.
-  - You can edit or cancel a delegation that has not started. For one already in effect, use **Change end date** or **End now**.
-- **Delegated to me**: lists delegations others assigned to you. Delegated requests appear directly in **Waiting for me**, labeled with the person you are handling them for, and the activity log records on whose behalf the action was taken.
-
-![New delegation drawer: choose the delegate, dates and time zone, with a preview of the period below](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegation-new-20261225.webp)
-
-### Delegated by me and recall
-
-Open **Delegated by me** in the approval center sidebar to track delegated requests beside each document under **All**, **Needs assignee**, **Pending** and **Handled**. When a delegation ends, requests the delegate has not yet handled do not return automatically:
-
-- **You recall them**: select the request in **Delegated by me** and click **Recall** in the header to handle it yourself.
-- **The delegate returns them**: the delegate clicks **Give back** under **More** on the task card.
-
-If a delegate's account is disabled or the delegate is the applicant, the delegation does not apply and the request appears under **Needs assignee** with a red badge. Open it and click **Choose an assignee** to assign it to yourself or someone else.
-
-![The two-pane Delegated by me list, with tabs for All, Needs assignee, Pending and Handled, and Choose an assignee on the right](https://static-docs.nocobase.com/v3/manual/foundation/approvals/delegated-list-20261225.webp)
 
 ## Copies
 

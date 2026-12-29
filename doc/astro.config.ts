@@ -18,31 +18,33 @@ import { getSite } from './src/lib/site.mjs';
 // DOCS_SITE_ORIGIN sets the site origin (docs.config.ts), DOCS_OUT_DIR the output directory (default doc/dist).
 const site = getSite();
 const { config } = site;
-// Approvals: the guide and its five-page Developer reference folder (files, hooks, form-pages, extensions, cli) live in the User Manual (manual/foundation/approvals/).
-// Former URLs (core/using-plugins/collaboration/approval-flows/, .../approvals/ as linked from the plugin READMEs, manual/collaboration/approval-flows/, and develop/app/server/approvals/) and the retired Approvals and Task Center guides redirect there in every language.
+// Approvals: the nine-page user guide lives in the User Manual (manual/foundation/approvals/) and the five-page developer reference lives under Develop (develop/app/approvals/).
+// Former URLs (core/using-plugins/collaboration/approval-flows/, .../approvals/ as linked from the plugin READMEs, manual/collaboration/approval-flows/, develop/app/server/approvals/, and manual/foundation/approvals/reference/*) and the retired Approvals and Task Center guides redirect there in every language.
 const APPROVAL_PAGE_TARGETS: Record<string, string> = {
   '': 'manual/foundation/approvals/overview/',
   'quickstart/': 'manual/foundation/approvals/quickstart/',
-  'design-with-agent/': 'manual/foundation/approvals/design-with-agent/',
-  'designer/': 'manual/foundation/approvals/designer/',
-  'versions/': 'manual/foundation/approvals/versions/',
+  'design-with-agent/': 'manual/foundation/approvals/agent/',
+  'designer/': 'manual/foundation/approvals/config/',
+  'versions/': 'manual/foundation/approvals/config/',
   'participate/': 'manual/foundation/approvals/center/',
   'manage/': 'manual/foundation/approvals/manage/',
   'operations/': 'manual/foundation/approvals/manage/',
   'faq/': 'manual/foundation/approvals/faq/',
-  'actions-and-extensions/': 'manual/foundation/approvals/reference/extensions/',
-  'form-pages/': 'manual/foundation/approvals/reference/form-pages/',
-  'reference/': 'manual/foundation/approvals/reference/files/',
+  'actions-and-extensions/': 'develop/app/approvals/extensions/',
+  'form-pages/': 'develop/app/approvals/form-pages/',
+  'reference/': 'develop/app/approvals/definition/',
 };
 // Pages of the guide that were renamed or merged in place.
 const RENAMED_MANUAL_APPROVAL_PAGES: Record<string, string> = {
-  'form-and-flow/': 'designer/',
-  'versions-and-release/': 'versions/',
+  'form-and-flow/': 'config/',
+  'designer/': 'config/',
+  'versions/': 'config/',
+  'versions-and-release/': 'config/',
+  'design-with-agent/': 'agent/',
   'notifications-and-operations/': 'manage/',
   'participate/': 'center/',
-  'reference/': 'reference/files/',
-  'reference/notifications/': 'manage/',
-  'mechanisms-and-config/': 'reference/files/',
+  'mechanisms-and-config/': 'config/',
+  'reference/notifications/': 'config/',
 };
 const approvalLangPrefixes = config.languages.map(l => (l.dir ? `/${l.dir}` : ''));
 const approvalRedirects = Object.fromEntries([
@@ -51,7 +53,15 @@ const approvalRedirects = Object.fromEntries([
     return [
       // The folder URL, linked from the plugin READMEs, leads to its overview page.
       [`${lang}/manual/foundation/approvals/`, overview],
-      [`${lang}/develop/app/server/approvals/`, `${lang}/manual/foundation/approvals/reference/extensions/`],
+      [`${lang}/manual/foundation/approvals/reference/`, `${lang}/develop/app/approvals/definition/`],
+      [`${lang}/manual/foundation/approvals/reference/files/`, `${lang}/develop/app/approvals/definition/`],
+      [`${lang}/manual/foundation/approvals/reference/hooks/`, `${lang}/develop/app/approvals/hooks/`],
+      [`${lang}/manual/foundation/approvals/reference/form-pages/`, `${lang}/develop/app/approvals/form-pages/`],
+      [`${lang}/manual/foundation/approvals/reference/extensions/`, `${lang}/develop/app/approvals/extensions/`],
+      [`${lang}/manual/foundation/approvals/reference/cli/`, `${lang}/develop/app/approvals/cli/`],
+      [`${lang}/develop/app/server/approvals/`, `${lang}/develop/app/approvals/definition/`],
+      [`${lang}/develop/app/approvals/`, `${lang}/develop/app/approvals/definition/`],
+      [`${lang}/develop/app/approvals/files/`, `${lang}/develop/app/approvals/definition/`],
       ...Object.entries(RENAMED_MANUAL_APPROVAL_PAGES).map(([page, target]) => [`${lang}/manual/foundation/approvals/${page}`, `${lang}/manual/foundation/approvals/${target}`]),
     ];
   }),

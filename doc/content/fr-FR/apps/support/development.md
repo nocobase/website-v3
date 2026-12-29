@@ -71,7 +71,7 @@ packages/                      Plugins locaux
 tests/                         Tests logiques, tests de composants et tests navigateur
 ```
 
-Ces dossiers correspondent à la structure générale d'une application NocoBase 3 ; consultez [Structure du projet](../../core/developing-apps/project-structure.md). Pour la manière générale d'écrire des pages, des API, des permissions et des tests, consultez [Vue d'ensemble du développement d'applications](../../core/developing-apps/overview.md).
+Ces dossiers correspondent à la structure générale d'une application NocoBase 3 ; consultez [Structure du projet](../../develop/app/start/project-structure.md). Pour la manière générale d'écrire des pages, des API, des permissions et des tests, consultez [Vue d'ensemble développeur](../../develop/index.md).
 
 **Commandes courantes**
 

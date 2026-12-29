@@ -109,4 +109,4 @@ Füge unten rechts im Vertriebs-Arbeitsbereich einen einklappbaren Assistenten-A
 - Teamweiten Token-Verbrauch und dynamische Kostenschätzungen verfolgen: [Nutzung und Preise](usage.md)
 - Frontend-Komponenten und Interaktions-Layouts anpassen: [UI-Komponentenbibliothek](ui-components.md)
 - Anwendungs-APIs für externe KI-Clients freigeben: [CLI und MCP](cli-and-mcp.md)
-- Entwicklerleitfaden für eigene Agenten, Kontexte und Tools: [Entwickeln › Agents-Plugin](../../core/using-plugins/agents-and-knowledge/agents.md)
+- Entwicklerreferenz: [Entwickeln › Service-Tokens](../../develop/reference/service-tokens.md)

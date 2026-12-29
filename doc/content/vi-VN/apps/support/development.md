@@ -71,7 +71,7 @@ packages/                      Các plugin cục bộ
 tests/                         Kiểm thử logic, kiểm thử thành phần và kiểm thử trình duyệt
 ```
 
-Các thư mục này tuân theo cấu trúc chung của một ứng dụng NocoBase 3; xem [Cấu trúc dự án](../../core/developing-apps/project-structure.md). Để nắm cách viết trang, API, phân quyền và kiểm thử nói chung, xem [Tổng quan phát triển ứng dụng](../../core/developing-apps/overview.md).
+Các thư mục này tuân theo cấu trúc chung của một ứng dụng NocoBase 3; xem [Cấu trúc dự án](../../develop/app/start/project-structure.md). Để nắm cách viết trang, API, phân quyền và kiểm thử nói chung, xem [Tổng quan dành cho nhà phát triển](../../develop/index.md).
 
 **Các lệnh phổ biến**
 

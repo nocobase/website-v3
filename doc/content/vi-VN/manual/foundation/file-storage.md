@@ -53,7 +53,6 @@ Thêm tính năng tải lên, liệt kê và xem trước trên trình duyệt c
 
 ## Tài liệu liên quan
 
-- Câu hỏi thường gặp về lưu trữ đối tượng: [Có thể lưu tệp trên Alibaba Cloud OSS hoặc S3 không?](../../guides/faq/object-storage.md)
 - Phân quyền và dấu vết kiểm toán: [Vai trò và phân quyền](roles-and-permissions.md) · [Nhật ký kiểm toán](audit-logs.md)
 - Triển khai cụm và cấu hình: [Triển khai cụm](../operations/cluster/overview.md) · [Cấu hình ứng dụng](../operations/configuration.md)
-- Tài liệu dành cho nhà phát triển: [Phát triển › Lưu trữ tệp](../../core/framework/file-storage.md) · [Quản lý tệp](../../core/using-plugins/data-and-files/file-management.md)
+- Tài liệu dành cho nhà phát triển: [Phát triển › Lưu trữ tệp](../../develop/app/server/file-storage.md)

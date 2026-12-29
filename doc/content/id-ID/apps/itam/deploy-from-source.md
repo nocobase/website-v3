@@ -7,7 +7,7 @@ Deploy dari kode sumber jika Anda telah memodifikasi kode NocoITAM. Jika tidak, 
 
 ## Build dan deploy
 
-Deploy NocoITAM seperti halnya aplikasi NocoBase lainnya; lihat [Pilih metode deployment](../../core/deployment/choose-a-deployment-method.md). Cara yang direkomendasikan adalah [Deploy dengan PM2 (app-installer)](../../core/tutorials/deploy-with-app-installer.md); jika berjalan di belakang Nginx atau proxy lainnya, lihat [Konfigurasi reverse proxy](../../core/deployment/reverse-proxy.md). Anda juga dapat menyerahkan proses ini ke agen coding.
+Deploy NocoITAM seperti halnya aplikasi NocoBase lainnya; lihat [Ringkasan deployment produksi](../../manual/operations/deployment/overview.md). Cara yang direkomendasikan adalah [Deploy dengan PM2 (app-installer)](../../manual/operations/deployment/pm2.md); jika berjalan di belakang Nginx atau proxy lainnya, lihat [Konfigurasi reverse proxy dan HTTPS](../../manual/operations/deployment/reverse-proxy.md). Anda juga dapat menyerahkan proses ini ke agen coding.
 
 Sistem untuk penggunaan nyata harus dimulai dari basis data baru tanpa data demo, jadi jangan setel `APP_SAMPLE_DATA`. Untuk menjalankan di PostgreSQL atau MySQL, siapkan basis datanya sebelum melakukan build; lihat [Menggunakan PostgreSQL atau MySQL](#use-postgresql-or-mysql).
 
@@ -33,5 +33,5 @@ Secara default, NocoITAM menyimpan datanya di SQLite, tetapi juga dapat berjalan
    ```
 
    Hasil build sudah menyertakan driver SQLite dan PostgreSQL; driver MySQL secara default hanya terpasang untuk pengembangan dan pengujian, dan opsi `--dialect mysql` juga memindahkannya ke dalam dependensi yang ikut dibawa hasil build. Jika `config.yml` sudah ada, `--force` akan menggantinya beserta kunci enkripsinya, jadi lakukan langkah ini sebelum Anda menyimpan kunci apa pun.
-3. Isi detail koneksi di `config.yml` seperti dijelaskan pada [Membuat aplikasi dengan basis data lain](../../core/developing-apps/database-configuration.md), lalu periksa dengan `pnpm nocobase config check`. Di server, variabel lingkungan `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` akan menimpa pengaturan di `config.yml`.
+3. Isi detail koneksi di `config.yml` seperti dijelaskan pada [Koneksi dan dialek basis data](../../develop/app/database/connections-and-dialects.md#postgresql), lalu periksa dengan `pnpm nocobase config check`. Di server, variabel lingkungan `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` akan menimpa pengaturan di `config.yml`.
 4. Jalankan NocoITAM, atau lakukan build lalu deploy. Saat dijalankan pertama kali, tabel-tabel akan dibuat secara otomatis.

@@ -61,7 +61,7 @@ test('the Apps tab is a dropdown of the apps, current within its section', () =>
 
   // The tab opens the first app; elsewhere the tab and its entries are not current.
   expect(header.menu.find(m => m.label === '应用').href).toBe('/zh-CN/apps/crm/');
-  const other = headerProps(docs, { lang: 'en', sectionId: 'core', pageKey: 'core/index' });
+  const other = headerProps(docs, { lang: 'en', sectionId: 'develop', pageKey: 'develop/index' });
   const tab = other.menu.find(m => m.label === 'Apps');
   expect(tab.active).toBe(false);
   expect(tab.items.some(i => i.active)).toBe(false);
@@ -70,7 +70,7 @@ test('the Apps tab is a dropdown of the apps, current within its section', () =>
 test('a page below an app names the app in its crumb', () => {
   const docs = site();
   expect(menuEntryTitle(docs, { lang: 'zh-CN', sectionId: 'apps', pageKey: 'apps/crm/leads' })).toBe('NocoCRM');
-  expect(menuEntryTitle(docs, { lang: 'en', sectionId: 'core', pageKey: 'core/index' })).toBeUndefined();
+  expect(menuEntryTitle(docs, { lang: 'en', sectionId: 'develop', pageKey: 'develop/index' })).toBeUndefined();
 });
 
 test("an app's pages list only that app in the sidebar", () => {
@@ -82,5 +82,5 @@ test("an app's pages list only that app in the sidebar", () => {
   expect(keys(scopeTree(section.tree, dir))).toEqual(['apps/itam/index', 'apps/itam/devices']);
   expect(keys(scopeTree(section.tree, menuEntryDir(docs, { sectionId: 'apps', pageKey: 'apps/crm/leads' })))).not.toContain('apps/itam/devices');
   // Outside a dropdown entry the whole section is listed.
-  expect(menuEntryDir(docs, { sectionId: 'core', pageKey: 'core/index' })).toBeUndefined();
+  expect(menuEntryDir(docs, { sectionId: 'develop', pageKey: 'develop/index' })).toBeUndefined();
 });

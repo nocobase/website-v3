@@ -157,7 +157,7 @@ Mọi thay đổi đối với mô hình dữ liệu đều bắt đầu bằng 
 - **Không chỉnh sửa các tệp tự sinh**: thư mục `database/main/collections/` được sinh ra từ các migration.
 - **Kiểm thử**: kiểm thử cả `up` lẫn `down` của migration trên cơ sở dữ liệu thật; xem `tests/logic/ai-watches-migration.test.ts`.
 
-Để tìm hiểu cách viết migration, xem [Tạo bảng và khởi tạo dữ liệu](../../core/developing-apps/data-models-and-migrations.md).
+Để tìm hiểu cách viết migration, xem [Migration cơ sở dữ liệu](../../develop/app/database/migrations.md).
 
 <span id="add-a-field"></span>
 ### Thêm một trường

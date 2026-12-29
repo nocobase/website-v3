@@ -53,7 +53,6 @@ Tambahkan unggah lampiran privat, daftar lampiran, dan pratinjau browser pada ha
 
 ## Dokumentasi terkait
 
-- FAQ penyimpanan objek: [Bisakah file disimpan di Alibaba Cloud OSS atau S3?](../../guides/faq/object-storage.md)
 - Izin dan jejak audit: [Peran dan izin](roles-and-permissions.md) · [Log audit](audit-logs.md)
 - Klaster & konfigurasi: [Deployment klaster](../operations/cluster/overview.md) · [Konfigurasi](../operations/configuration.md)
-- Referensi pengembang: [Develop › File storage](../../core/framework/file-storage.md) · [File management](../../core/using-plugins/data-and-files/file-management.md)
+- Referensi pengembang: [Pengembangan › Penyimpanan file](../../develop/app/server/file-storage.md)

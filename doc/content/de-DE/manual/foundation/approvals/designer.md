@@ -83,7 +83,7 @@ Klicken Sie in einem Freigabe- oder Bearbeitungsknoten auf **Add people**. Mehre
 ![Einstellungen des Knotens Manager-Prüfung: das geöffnete Menü Add people mit seinen drei Optionsgruppen neben Preview users](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee-20261225.webp)
 
 > [!NOTE]
-> Belassen Sie Freigaben, die Bearbeiter nach Abteilung oder Führungskraft ermitteln, im Designer. Sie können derzeit noch nicht über das Anwendungs-Repository gebaut werden; siehe [Personen nach Abteilung oder Führungskraft wählen](../../../core/using-plugins/approvals/files.md).
+> Belassen Sie Freigaben, die Bearbeiter nach Abteilung oder Führungskraft ermitteln, im Designer. Sie können derzeit noch nicht über das Anwendungs-Repository gebaut werden.
 
 <span id="replace-a-person"></span>
 ### Eine Person ersetzen
@@ -106,7 +106,7 @@ Wenn mehrere Personen gemeinsam freigeben, legen Sie fest, wann ein Schritt als 
 
 ### Zulässige Aktionen und Personenkreis
 
-Legen Sie einzeln fest, ob in diesem Schritt abgelehnt, zurückgewiesen, weitergeleitet, delegiert und ein Mitzeichner hinzugefügt werden darf und ob ein Kommentar verpflichtend ist. Verfügt die Anwendung über [benutzerdefinierte Freigabeaktionen](../../../core/using-plugins/approvals/actions.md), aktivieren Sie diese ebenfalls hier.
+Legen Sie einzeln fest, ob in diesem Schritt abgelehnt, zurückgewiesen, weitergeleitet, delegiert und ein Mitzeichner hinzugefügt werden darf und ob ein Kommentar verpflichtend ist. Verfügt die Anwendung über benutzerdefinierte Freigabeaktionen, aktivieren Sie diese ebenfalls hier.
 
 Klicken Sie auf **Set people**, um einzugrenzen, wer Weiterleitungen empfangen, als Mitzeichner hinzugefügt werden oder Aufgaben über eine Administrator-Neuzuweisung bzw. Aufgabenübergabe übernehmen darf. Am Startknoten können Sie einen Standard-Personenkreis für die gesamte Freigabe festlegen (einschließlich **Exclude the applicant**) und diesen bei einzelnen Schritten überschreiben; „Specific users“ innerhalb eines Personenkreises werden je Umgebung separat gespeichert.
 
@@ -124,7 +124,7 @@ Stellen Sie im Tab **Fields** eines Knotens jedes Feld auf verborgen, schreibges
 
 ### Benutzerdefinierte Knotenseiten
 
-Für mehrspaltige Layouts, Gruppierungen oder Live-Hinweise klicken Sie im Tab **Interface** des Knotens auf **Customize the interface with the Agent**, oder lassen Sie eine [eigene Formularseite](../../../core/using-plugins/approvals/form-pages.md) entwickeln.
+Für mehrspaltige Layouts, Gruppierungen oder Live-Hinweise klicken Sie im Tab **Interface** des Knotens auf **Customize the interface with the Agent**, oder lassen Sie eine eigene Formularseite entwickeln.
 
 Falls eine benutzerdefinierte Seite nicht geladen werden kann, greift automatisch das Standardformular, sodass Bearbeiter den Vorgang dennoch abschließen können.
 

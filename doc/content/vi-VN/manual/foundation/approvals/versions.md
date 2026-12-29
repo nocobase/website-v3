@@ -95,8 +95,6 @@ Quá trình bàn giao tuân theo ba nguyên tắc:
 - **Người xử lý tách riêng theo từng môi trường**: luồng được phát hành kèm code, còn người xử lý được thiết lập riêng tại từng môi trường.
 - **Đồng bộ thay đổi trực tuyến về trước**: nếu quy trình từng được sửa trực tiếp trong trình thiết kế, hãy đồng bộ về kho mã nguồn trước đợt phát hành kế tiếp.
 
-Về câu lệnh và quy tắc nhập dữ liệu, xem [Build và nhập cùng ứng dụng](../../../core/using-plugins/approvals/cli.md).
-
 ### Xem lịch sử bàn giao
 
 <span class="edition-badge professional" title="Có sẵn trên phiên bản Professional và Enterprise">Professional+</span>
@@ -111,7 +109,7 @@ Mở rộng mục **Git deliveries** trong **Version history** để xem thời 
 Luồng xử lý đi theo mã nguồn ứng dụng, còn người xử lý được chọn riêng ở từng môi trường. Ví dụ: môi trường kiểm thử dùng tài khoản thử nghiệm để duyệt, còn production dùng đúng quản lý thật.
 
 - **Ưu tiên dùng vai trò**: khi nhân sự gia nhập hoặc chuyển vị trí, bạn chỉ cần cập nhật thành viên của vai trò mà không phải đụng vào luồng.
-- **Khi bắt buộc chỉ định đích danh**: trên Pro, người có quyền "Configure approval participants" chọn trực tiếp trong trình thiết kế của môi trường đó. Trên Community, xem [Người xử lý trên nhiều môi trường](../../../core/using-plugins/approvals/files.md).
+- **Khi bắt buộc chỉ định đích danh**: trên Pro, người có quyền "Configure approval participants" chọn trực tiếp trong trình thiết kế của môi trường đó. Trên Community, chỉ định họ trong môi trường đó bằng `approvals versions env set` qua [CLI ứng dụng](../cli-and-mcp.md) trước khi phiên bản có yêu cầu đầu tiên.
 - **Không đưa người thật vào kho mã nguồn**: chỉ lưu tài khoản kiểm thử trong kho mã nguồn.
 
 Phiên bản bị thiếu người xử lý sẽ không thể kích hoạt. Sau khi triển khai, hãy nhờ agent trực tuyến (Pro) hoặc agent cục bộ [kết nối với CLI ứng dụng](../cli-and-mcp.md) kiểm tra trên môi trường đích:
@@ -120,7 +118,7 @@ Phiên bản bị thiếu người xử lý sẽ không thể kích hoạt. Sau 
 Kiểm tra phiên bản ứng viên của quy trình duyệt mua sắm thiết bị. Có bước nào bị thiếu người xử lý, gán nhầm người hay trỏ vào tài khoản đã bị vô hiệu hóa không? Chỉ kiểm tra, đừng chỉnh sửa gì và liệt kê những mục tôi cần xử lý.
 ```
 
-Những người đã được chọn trực tuyến sẽ được giữ nguyên; bản phát hành mới chỉ điền vào các bước còn trống. Về định dạng tệp, xem [Tệp cấu hình người xử lý](../../../core/using-plugins/approvals/files.md).
+Những người đã được chọn trực tuyến sẽ được giữ nguyên; bản phát hành mới chỉ điền vào các bước còn trống.
 
 ### Đồng bộ thay đổi trực tuyến
 
@@ -149,4 +147,4 @@ Khi luồng được chỉnh sửa ngay trong trình thiết kế của ứng d�
 Tôi đã sửa quy trình duyệt thanh toán chi phí trong trình thiết kế trên ứng dụng cục bộ. Hãy đồng bộ phiên bản hiện hành ngược về kho mã nguồn mà không làm mất các thay đổi đã có trong kho.
 ```
 
-Agent sẽ dùng lệnh `pull` để kéo phiên bản về kho mã nguồn. Ở chiều ngược lại, lệnh `push` ghi thay đổi từ kho mã nguồn vào cơ sở dữ liệu phát triển cục bộ. Nếu cả hai bên đều có thay đổi, agent sẽ liệt kê xung đột để lập trình viên quyết định giữ phần nào. Về chi tiết lệnh, xem [Đồng bộ tệp cục bộ với một phiên bản](../../../core/using-plugins/approvals/cli.md).
+Agent sẽ dùng lệnh `pull` để kéo phiên bản về kho mã nguồn. Ở chiều ngược lại, lệnh `push` ghi thay đổi từ kho mã nguồn vào cơ sở dữ liệu phát triển cục bộ. Nếu cả hai bên đều có thay đổi, agent sẽ liệt kê xung đột để lập trình viên quyết định giữ phần nào.

@@ -60,7 +60,7 @@ The two most important files:
 - `server/providers/crm/schema.ts`: the field definitions of the six business objects. Server validation, the API document, forms, list columns, import and export, and the command descriptions for agents are all generated from it; see [Data model](data-model.md).
 - `server/providers/crm/service.ts`: `CrmService`. Every read and write of a record goes through it, and it handles record permissions, field rules and system-maintained fields.
 
-These directories follow the common structure of a NocoBase 3 application; see [Project structure](../../core/developing-apps/project-structure.md). For the common way to build pages, APIs, permissions and tests, see [Application development overview](../../core/developing-apps/overview.md).
+These directories follow the common structure of a NocoBase 3 application; see [Project structure](../../develop/app/start/project-structure.md). For the common way to build pages, APIs, permissions and tests, see [Developer overview](../../develop/index.md).
 
 ## Common commands
 

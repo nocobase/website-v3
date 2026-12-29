@@ -7,15 +7,15 @@ Trang này liệt kê những tùy chỉnh phổ biến nhất và vị trí th�
 
 ## Quy tắc trước khi sửa mã nguồn
 
-- **Mọi chuỗi hiển thị đều phải đi qua hệ thống dịch**: mọi chuỗi trên giao diện nằm trong `client/locales/crm/`. Tệp `index.ts` chứa tiếng Anh và tiếng Trung, còn 10 ngôn ngữ khác mỗi ngôn ngữ có tệp riêng; nếu thiếu bất kỳ mục nào, bước kiểm tra kiểu sẽ báo lỗi. Nội dung do AI viết (tên tác vụ, tên giai đoạn, tiêu đề kế hoạch, hướng dẫn nghiệp vụ tích hợp sẵn, v.v.) nằm trong `server/locales/crm-ai/texts/`, mỗi ngôn ngữ trong 12 ngôn ngữ có một tệp riêng, và có bài kiểm thử rà soát độ đầy đủ của tất cả ngôn ngữ. Xem [Bản địa hóa](../../core/developing-apps/localization.md).
-- **Mỗi endpoint tự chịu trách nhiệm bảo mật**: mọi endpoint `/api` mới phải tự kiểm tra đăng nhập và phân quyền, được khai báo trong tài liệu API và sử dụng cấu trúc lỗi dùng chung. Xem [HTTP routes và APIs](../../core/developing-apps/apis-and-services.md) và [Xác thực, phân quyền và phạm vi dữ liệu](../../core/developing-apps/authentication-and-permissions.md).
+- **Mọi chuỗi hiển thị đều phải đi qua hệ thống dịch**: mọi chuỗi trên giao diện nằm trong `client/locales/crm/`. Tệp `index.ts` chứa tiếng Anh và tiếng Trung, còn 10 ngôn ngữ khác mỗi ngôn ngữ có tệp riêng; nếu thiếu bất kỳ mục nào, bước kiểm tra kiểu sẽ báo lỗi. Nội dung do AI viết (tên tác vụ, tên giai đoạn, tiêu đề kế hoạch, hướng dẫn nghiệp vụ tích hợp sẵn, v.v.) nằm trong `server/locales/crm-ai/texts/`, mỗi ngôn ngữ trong 12 ngôn ngữ có một tệp riêng, và có bài kiểm thử rà soát độ đầy đủ của tất cả ngôn ngữ. Xem [Đa ngôn ngữ](../../develop/app/client/i18n.md).
+- **Mỗi endpoint tự chịu trách nhiệm bảo mật**: mọi endpoint `/api` mới phải tự kiểm tra đăng nhập và phân quyền, được khai báo trong tài liệu API và sử dụng cấu trúc lỗi dùng chung. Xem [Định tuyến](../../develop/app/server/routes.md) và [Phân quyền](../../develop/app/server/authorization.md).
 - **Bài kiểm thử đặt trong `tests/`**: kiểm thử từng endpoint trong ba trường hợp: đã đăng nhập, chưa đăng nhập và không đủ quyền.
 
 ## Thêm trang hoặc báo cáo
 
 **Trang**
 
-1. Tạo thành phần trang trong `client/pages/` và export mặc định (`default export`); xem [Trang, định tuyến và điều hướng](../../core/developing-apps/pages-routes-and-navigation.md). Khi trang có các trang con hoặc tệp hỗ trợ riêng, hãy tổ chức thành thư mục chứa `index.tsx`.
+1. Tạo thành phần trang trong `client/pages/` và export mặc định (`default export`); xem [Trang và menu](../../develop/app/client/pages-and-menus.md). Khi trang có các trang con hoặc tệp hỗ trợ riêng, hãy tổ chức thành thư mục chứa `index.tsx`.
 2. Khai báo route trong `client/routes.ts`: tên, đường dẫn, `auth: 'required'`, `authz: page('<name>')`, `componentLoader` tải lười (lazy load) và `navigation` cho nhóm menu tương ứng. Các trang cài đặt được khai báo trong `client/pages/settings/routes.ts`.
 3. Khi trang cần dữ liệu từ máy chủ, hãy thêm endpoint trong `server/routes/`, đăng ký trong `server/routes/crm.ts` và thêm đường dẫn vào `server/routes/crm-paths.ts` để bước kiểm tra đăng nhập bao phủ nó. Đặt logic nghiệp vụ trong một dịch vụ thuộc `server/providers/crm/` và đọc dữ liệu qua `CrmService` dưới ngữ cảnh người dùng hiện tại để quy tắc quyền bản ghi được áp dụng.
 4. **Cho phép các vai trò bán hàng mở trang**: một trang chưa được cấp quyền sẽ chỉ mở được với quản trị viên. Thêm trang vào `crmPages` trong `server/providers/crm/resources.ts` để các bản cài mới tự động cấp quyền. Bộ quyền của hệ thống hiện có sẽ không bị ghi đè, nên quản trị viên cần tích chọn thủ công trong **System settings › Roles & permissions**.

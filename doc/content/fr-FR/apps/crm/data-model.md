@@ -157,7 +157,7 @@ Toute évolution du modèle de données commence par une migration de base de do
 - **Ne modifiez pas les fichiers générés** : `database/main/collections/` est généré à partir des migrations.
 - **Tests** : testez les méthodes `up` et `down` de votre migration sur une véritable base de données ; consultez `tests/logic/ai-watches-migration.test.ts`.
 
-Pour apprendre à rédiger des migrations, consultez [Créer des tables et initialiser des données](../../core/developing-apps/data-models-and-migrations.md).
+Pour apprendre à rédiger des migrations, consultez [Migrations de base de données](../../develop/app/database/migrations.md).
 
 <span id="add-a-field"></span>
 ### Ajouter un champ

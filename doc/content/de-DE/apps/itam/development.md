@@ -57,7 +57,7 @@ database/main/seeds/           Initialdaten: Einstellungen, Kategorien, Modelle,
 tests/                         Logiktests, Komponententests und Browsertests
 ```
 
-Diese Verzeichnisse folgen der Standardstruktur einer NocoBase-3-Anwendung; siehe [Projektstruktur](../../core/developing-apps/project-structure.md). Allgemeine Grundlagen zu Seiten, APIs, Berechtigungen und Tests finden Sie in der [Übersicht zur Anwendungsentwicklung](../../core/developing-apps/overview.md).
+Diese Verzeichnisse folgen der Standardstruktur einer NocoBase-3-Anwendung; siehe [Projektstruktur](../../develop/app/start/project-structure.md). Allgemeine Grundlagen zu Seiten, APIs, Berechtigungen und Tests finden Sie in der [Entwickler-Überblick](../../develop/index.md).
 
 **Wichtige Befehle**
 

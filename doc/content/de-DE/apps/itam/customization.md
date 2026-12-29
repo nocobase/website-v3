@@ -26,13 +26,13 @@ Ein integrierter Skill, den Sie bearbeitet haben, wird bei künftigen Upgrades n
 
 **Regeln vor Codeänderungen**
 
-- **Alle Texte werden lokalisiert**: Jede Zeichenkette der Oberfläche liegt in `client/locales/`, mit einer eigenen Datei für jede der 12 Sprachen. Siehe [Lokalisierung](../../core/developing-apps/localization.md).
-- **APIs sichern sich selbst ab**: Jede neue `/api`-Route prüft Anmeldung und Berechtigungen eigenständig, ist in der API-Dokumentation deklariert und nutzt die standardisierte Fehlerstruktur. Die Geschäftslogik gehört in die Services unter `server/providers/itam/`. Siehe [HTTP-Routen und APIs](../../core/developing-apps/apis-and-services.md) und [Authentifizierung, Berechtigungen und Datenbereiche](../../core/developing-apps/authentication-and-permissions.md).
+- **Alle Texte werden lokalisiert**: Jede Zeichenkette der Oberfläche liegt in `client/locales/`, mit einer eigenen Datei für jede der 12 Sprachen. Siehe [Internationalisierung](../../develop/app/client/i18n.md).
+- **APIs sichern sich selbst ab**: Jede neue `/api`-Route prüft Anmeldung und Berechtigungen eigenständig, ist in der API-Dokumentation deklariert und nutzt die standardisierte Fehlerstruktur. Die Geschäftslogik gehört in die Services unter `server/providers/itam/`. Siehe [Routen](../../develop/app/server/routes.md) und [Autorisierung](../../develop/app/server/authorization.md).
 - **Tests gehören nach `tests/`**: Testen Sie jede API angemeldet, abgemeldet und ohne Berechtigung.
 
 **Eine Seite hinzufügen**
 
-1. Erstellen Sie die Seitenkomponente in `client/pages/itam/` und exportieren Sie sie als Default-Export; siehe [Seiten, Routen und Navigation](../../core/developing-apps/pages-routes-and-navigation.md).
+1. Erstellen Sie die Seitenkomponente in `client/pages/itam/` und exportieren Sie sie als Default-Export; siehe [Seiten und Menüs](../../develop/app/client/pages-and-menus.md).
 2. Deklarieren Sie Route und Menüplatzierung in `client/routes.ts`. Jede Seite mit Menüeintrag wird automatisch zu einer Seitenberechtigung, identifiziert über ihren Routennamen.
 3. Benötigt die Seite Serverdaten, ergänzen Sie eine API in `server/routes/itam/` und lagern Sie die Geschäftslogik in einen Service aus.
 4. Machen Sie die Seite für die IT-Rollen sichtbar: Rollenberechtigungen bestehender Installationen werden nicht überschrieben; nehmen Sie die Seite daher entweder in `ADDED_PAGES` in `server/providers/itam/reconcile-grants.ts` auf (dann wird sie beim Start ergänzt) oder lassen Sie sie von einer Administratorin bzw. einem Administrator unter **System settings › Roles & permissions** aktivieren.

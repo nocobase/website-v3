@@ -88,7 +88,7 @@ description: NocoITAM のテーブル、主なフィールドと値、レコー�
 - **生成されたファイルは変更しない**：`database/main/collections/` はマイグレーションから生成されます。
 - **テスト**：マイグレーションは、実際のデータベースで `up` と `down` をテストします。
 
-マイグレーションの書き方は [テーブルを作成してデータを初期化する](../../core/developing-apps/data-models-and-migrations.md) を参照してください。
+マイグレーションの書き方は [データベースマイグレーション](../../develop/app/database/migrations.md) を参照してください。
 
 **フィールドを追加する**：デバイスにフィールドを 1 つ追加する場合を例にします。
 

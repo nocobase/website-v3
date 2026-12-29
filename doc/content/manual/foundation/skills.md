@@ -58,4 +58,4 @@ Do not attach it globally—bind it only to the Approval Agent entry on the Orde
 - Configure the online assistants that read skills: [Business agents](business-agents.md)
 - Store searchable team policies and reference files: [Knowledge base](knowledge.md)
 - Configure the underlying disk for skill assets: [File storage](file-storage.md)
-- Developer guide for skill scope binding: [Develop › Agents plugin](../../core/using-plugins/agents-and-knowledge/agents.md)
+- Developer reference: [Develop › Service tokens](../../develop/reference/service-tokens.md)

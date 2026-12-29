@@ -57,4 +57,4 @@ metaDescription: "了解 NocoBase 3 官方 UI 组件库（NocoBase UI Library）
 - 默认模板四区布局与菜单编排：[页面与菜单](pages-and-menus.md)
 - 在线修改品牌、默认主题与侧栏样式：[外观](appearance.md)
 - 先做 HTML 原型再实现页面：[持续开发与协作](../agent/workflow.md)
-- 面向开发者的组件规范与布局参考：[开发 › UI 组件与交互](../../core/developing-apps/pages-and-interactions.md) · [开发 › 页面布局](../../core/developing-apps/page-layouts.md)
+- 面向开发者的组件规范与布局参考：[开发 › 前端组件](../../develop/app/client/components.md) · [开发 › 页面与菜单](../../develop/app/client/pages-and-menus.md)

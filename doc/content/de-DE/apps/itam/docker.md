@@ -29,7 +29,7 @@ Nach Abschluss gibt der Installer die Adresse, das Administratorkonto (`admin` o
 
 ## Von anderen Rechnern zugreifen
 
-Standardmäßig lässt sich NocoITAM nur vom Server selbst aus öffnen. Damit Ihr Team darauf zugreifen kann, schalten Sie einen Reverse-Proxy wie Nginx vor den Port und geben Sie Ihre Domain über `--origin` an; siehe [Reverse-Proxy konfigurieren](../../core/deployment/reverse-proxy.md). Ohne Proxy verwenden Sie `--host 0.0.0.0 --origin http://<server address>:<port>`.
+Standardmäßig lässt sich NocoITAM nur vom Server selbst aus öffnen. Damit Ihr Team darauf zugreifen kann, schalten Sie einen Reverse-Proxy wie Nginx vor den Port und geben Sie Ihre Domain über `--origin` an; siehe [Reverse-Proxy und HTTPS konfigurieren](../../manual/operations/deployment/reverse-proxy.md). Ohne Proxy verwenden Sie `--host 0.0.0.0 --origin http://<server address>:<port>`.
 
 ## Dateien und Daten
 

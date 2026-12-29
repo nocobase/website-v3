@@ -33,4 +33,3 @@ Every NocoBase app comes with these enterprise modules ready to reuse or enable 
 - [Create and start an application](start/create-and-start.md)
 - [Application interface](start/app-interface.md)
 - [Develop](../develop/index.md) (project layout, framework APIs, and plugin authoring)
-- [FAQ](../guides/faq/index.md)

@@ -83,7 +83,7 @@ Pada node persetujuan atau penanganan, klik **Add people**. Anda dapat menggabun
 ![Pengaturan node tinjauan manajer: menu Add people yang terbuka dengan tiga kelompok opsi, di sebelah Preview users](https://static-docs.nocobase.com/v3/manual/foundation/approvals/designer-assignee-20261225.webp)
 
 > [!NOTE]
-> Pertahankan persetujuan yang memilih penangan berdasarkan departemen atau atasan di dalam desainer. Persetujuan jenis ini belum dapat di-build bersama repositori aplikasi; lihat [Memilih orang berdasarkan departemen atau atasan](../../../core/using-plugins/approvals/files.md).
+> Pertahankan persetujuan yang memilih penangan berdasarkan departemen atau atasan di dalam desainer. Persetujuan jenis ini belum dapat di-build bersama repositori aplikasi.
 
 <span id="replace-a-person"></span>
 ### Mengganti seseorang
@@ -106,7 +106,7 @@ Saat beberapa orang menyetujui secara bersamaan, tentukan syarat agar langkah di
 
 ### Tindakan yang diizinkan dan jangkauan orang
 
-Atur satu per satu apakah langkah ini dapat menolak, mengembalikan, mengalihkan, mendelegasikan, dan menambahkan penandatangan, serta apakah komentar wajib diisi. Jika aplikasi memiliki [tindakan persetujuan kustom](../../../core/using-plugins/approvals/actions.md), aktifkan juga di sini.
+Atur satu per satu apakah langkah ini dapat menolak, mengembalikan, mengalihkan, mendelegasikan, dan menambahkan penandatangan, serta apakah komentar wajib diisi. Jika aplikasi memiliki tindakan persetujuan kustom, aktifkan juga di sini.
 
 Klik **Set people** untuk membatasi siapa yang dapat menerima pengalihan, ditambahkan sebagai penandatangan, atau mengambil alih tugas melalui penugasan ulang administrator dan serah terima tugas. Anda dapat menetapkan jangkauan bawaan untuk seluruh persetujuan pada node Start (termasuk **Exclude the applicant**) dan menimpanya pada langkah tertentu; "Specific users" dalam jangkauan disimpan terpisah di tiap lingkungan.
 
@@ -124,7 +124,7 @@ Pada tab Fields di sebuah node, atur setiap field menjadi tersembunyi, hanya-bac
 
 ### Halaman node kustom
 
-Untuk tata letak kolom, pengelompokan, atau petunjuk langsung, klik **Customize the interface with the Agent** pada tab Interface di node, atau minta developer menulis [halaman formulir kustom](../../../core/using-plugins/approvals/form-pages.md).
+Untuk tata letak kolom, pengelompokan, atau petunjuk langsung, klik **Customize the interface with the Agent** pada tab Interface di node, atau minta developer menulis halaman formulir kustom.
 
 Jika halaman kustom gagal dimuat, formulir standar akan digunakan secara otomatis agar penangan tetap dapat menyelesaikan persetujuan.
 

@@ -3,7 +3,7 @@ title: "Upgrades"
 description: "Wie Sie nach eigenen Anpassungen an NocoITAM neue Versionen einpflegen, das NocoBase-Fundament aktualisieren und welche Dateien und Daten beim Upgrade erhalten bleiben müssen."
 ---
 
-Sobald Sie NocoITAM angepasst haben, entwickeln sich Ihr eigener Code und das offizielle NocoITAM-Repository (im Folgenden „Upstream“) getrennt weiter. Diese Seite erklärt, wie Sie eine neue Upstream-Version übernehmen und dabei Ihre eigenen Änderungen bewahren. Wenn Sie lediglich einen neuen Build ausrollen möchten, siehe [Deployment](../../core/deployment/choose-a-deployment-method.md).
+Sobald Sie NocoITAM angepasst haben, entwickeln sich Ihr eigener Code und das offizielle NocoITAM-Repository (im Folgenden „Upstream“) getrennt weiter. Diese Seite erklärt, wie Sie eine neue Upstream-Version übernehmen und dabei Ihre eigenen Änderungen bewahren. Wenn Sie lediglich einen neuen Build ausrollen möchten, siehe [Deployment](../../manual/operations/deployment/overview.md).
 
 **Versionen und Tags**
 
@@ -17,7 +17,7 @@ Wenn Sie NocoITAM per Docker installiert und den Code nicht verändert haben, si
 
 Jede NocoITAM-Version baut auf einer bestimmten Version des NocoBase-Anwendungstemplates auf, vermerkt unter `nocobase.defaultTemplateVersion` in `package.json`. Sie ist unabhängig von der eigenen Versionsnummer von NocoITAM. Wenn Sie eine neue Upstream-Version mergen, wird das Fundament gleich mitaktualisiert – das ist der empfohlene Weg.
 
-Benötigen Sie dringend eine Fehlerbehebung aus einer neueren NocoBase-Version, bevor der Upstream nachgezogen hat, können Sie selbst vorab aktualisieren; siehe [NocoBase Core aktualisieren](../../core/developing-apps/upgrade-nocobase-core.md). Wenn Sie einen Coding-Agenten beauftragen, genügt der Auftrag „NocoBase aktualisieren“. Beim späteren Merge aus dem Upstream beachten Sie Folgendes:
+Benötigen Sie dringend eine Fehlerbehebung aus einer neueren NocoBase-Version, bevor der Upstream nachgezogen hat, können Sie selbst vorab aktualisieren; siehe [Versions-Upgrades](../../manual/operations/upgrade.md). Wenn Sie einen Coding-Agenten beauftragen, genügt der Auftrag „NocoBase aktualisieren“. Beim späteren Merge aus dem Upstream beachten Sie Folgendes:
 
 - Bei `package.json`, `pnpm-lock.yaml` und dem Framework-Code (`client/routing/`, `client/layouts/` usw.) können Konflikte auftreten. Übernehmen Sie bei Abhängigkeitsversionen und `defaultTemplateVersion` jeweils die höhere Version und erzeugen Sie die Lockdatei mit `pnpm install` neu.
 - Prüfen Sie nach dem Upgrade neben den üblichen Checks ausdrücklich, dass Asset Steward, MDM-Synchronisierung, Freigaben und Benachrichtigungen funktionieren, und führen Sie `pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts` aus.

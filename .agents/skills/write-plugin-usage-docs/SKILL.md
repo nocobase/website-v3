@@ -11,7 +11,7 @@ description: Write, restructure, or review individual NocoBase 3 plugin usage gu
 
 ## 范围与依据
 
-- 本规范仅适用于**明确要求维护遗留文档**的场景：`doc/content/<lang>/core/using-plugins/` 已废弃并处于 301 下线过渡期，不再新增文章或做常规维护。新增面向用户的能力指南请按 [write-docs](../write-docs/SKILL.md) 写入 `doc/content/<lang>/manual/foundation/`，开发文档写入 `doc/content/<lang>/develop/`。
+- 本规范对应的 `doc/content/<lang>/core/using-plugins/` 已下线，仅供查阅原有写法。新增面向用户的能力指南请按 [write-docs](../write-docs/SKILL.md) 写入 `doc/content/<lang>/manual/foundation/`，开发文档写入 `doc/content/<lang>/develop/`。
 - 先遵循仓库 [AGENTS.md](../../../AGENTS.md) 与 [doc/README.md](../../../doc/README.md) 的双语、菜单、链接和资源约定。中文作为编写参考，示例代码、应用界面和截图使用英文。
 - 通用表达、开头、步骤和导航按 [write-docs](../write-docs/SKILL.md)；本 Skill 补充插件指南的四章结构、能力边界、示例和验证证据，不因通用导航建议增加第五章。
 - 编写或审阅提示词时，使用 [write-doc-prompts](../write-doc-prompts/SKILL.md)。提示词要像读者自然提出的需求；实现约束和详细验收要求分别放在本指南对应章节中。
@@ -91,7 +91,7 @@ description: Write, restructure, or review individual NocoBase 3 plugin usage gu
 - 实测结论注明有关版本和执行范围。模型说“已完成”、截图中出现成功提示、测试命令退出成功，都需要与实际验证对象对应；不要用它们代替持久化、权限、工具执行或测试用例的证据。
 - 仅修改文章时可以验证文档结构与链接，不必重新创建应用或调用外部服务；报告中区分本次文档检查与原有运行记录。
 
-可参考 [Agents 中文指南](../../../doc/content/zh-CN/core/using-plugins/agents-and-knowledge/agents.md) 与 [Agents 核验记录](../../../doc/notes/agents-plugin-verification.md) 如何关联场景、截图、代码和检查；参考其组织方式，不照搬环境配置或验证结论。
+可参考 [Agents 核验记录](../../../doc/notes/agents-plugin-verification.md) 如何关联场景、截图、代码和检查；参考其组织方式，不照搬环境配置或验证结论。
 
 ## 完成检查
 

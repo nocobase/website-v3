@@ -48,4 +48,3 @@ Verify by opening the generated files directly—check repeating rows, totals, i
 
 - Store generated files or attachments: [File storage](file-storage.md)
 - Enforce record and field access: [Roles & permissions](roles-and-permissions.md)
-- Developer reference: [Develop › Template printing](../../core/using-plugins/automation/template-print.md)

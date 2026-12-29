@@ -17,7 +17,7 @@ NocoCRM 的每个版本都在仓库中打了标签，格式为 `v1.0.0-beta.N`�
 
 NocoCRM 的每个版本都基于一个 NocoBase 应用模板版本，记在 `package.json` 的 `nocobase.defaultTemplateVersion` 中，和 NocoCRM 自己的版本号是两回事。合并上游的新版本，底座就一起升级了，这是推荐的方式。
 
-如果急需某个新版本 NocoBase 的修复，而上游还没有升级，可以自己先升级，方法见[升级 NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md)，交给编程 Agent 时说“升级 NocoBase”即可。之后再合并上游时：
+如果急需某个新版本 NocoBase 的修复，而上游还没有升级，可以自己先升级，方法见[版本升级](../../manual/operations/upgrade.md)，交给编程 Agent 时说“升级 NocoBase”即可。之后再合并上游时：
 
 - `package.json`、`pnpm-lock.yaml` 和框架代码（`client/routing/`、`client/layouts/` 等）可能冲突。依赖版本和 `defaultTemplateVersion` 取两边较高的一方，锁文件用 `pnpm install` 重新生成。
 - 升级后除了通用的检查，还要确认 Agent、邮件、审批和通知正常，并运行 `pnpm exec vitest run tests/logic/authorization-assignment-safety.test.ts`。
@@ -48,7 +48,7 @@ NocoCRM 的每个版本都基于一个 NocoBase 应用模板版本，记在 `pac
    ```
 
 6. **检查**：运行 `pnpm typecheck` 和 `pnpm test`，再启动应用，确认登录、你定制过的页面和字段、新版本的功能都正常。
-7. 确认无误后，把分支合并回你的主分支，再按平常的方式[部署](../../core/deployment/choose-a-deployment-method.md)。
+7. 确认无误后，把分支合并回你的主分支，再按平常的方式[部署](../../manual/operations/deployment/overview.md)。
 
 为了让以后的合并更顺利：
 

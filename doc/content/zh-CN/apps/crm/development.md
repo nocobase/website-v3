@@ -60,7 +60,7 @@ tests/                      逻辑测试、组件测试和浏览器测试
 - `server/providers/crm/schema.ts`：六类业务对象的字段定义。服务端校验、接口文档、表单、列表列、导入导出和 Agent 的命令说明都从这里生成；见[数据模型](data-model.md)。
 - `server/providers/crm/service.ts`：`CrmService`，所有记录的读写都经过它，记录权限、字段规则和系统维护的字段都在这里处理。
 
-这些目录是 NocoBase 3 应用的通用结构，见[项目结构](../../core/developing-apps/project-structure.md)；页面、接口、权限和测试的通用写法，见[应用开发概览](../../core/developing-apps/overview.md)。
+这些目录是 NocoBase 3 应用的通用结构，见[项目结构](../../develop/app/start/project-structure.md)；页面、接口、权限和测试的通用写法，见[开发概览](../../develop/index.md)。
 
 ## 常用命令
 

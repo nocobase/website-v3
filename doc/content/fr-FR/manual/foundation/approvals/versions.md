@@ -95,8 +95,6 @@ La livraison respecte trois règles :
 - **Les intervenants sont propres à chaque environnement** : le flux est livré avec le code, mais les intervenants sont configurés dans chaque environnement.
 - **Les modifications en ligne reviennent d'abord dans le dépôt** : synchronisez dans Git toute validation modifiée depuis le concepteur avant la livraison suivante.
 
-Pour les commandes et règles d'importation, consultez [Compiler et importer avec l'application](../../../core/using-plugins/approvals/cli.md).
-
 ### Consulter les livraisons
 
 <span class="edition-badge professional" title="Disponible dans les éditions Professional et Enterprise">Professional+</span>
@@ -111,7 +109,7 @@ Dépliez **Git deliveries** dans **Version history** pour consulter la date, le 
 Le flux est déployé avec l'application, mais les intervenants sont choisis dans chaque environnement : par exemple, des comptes de test valident en préproduction et le vrai responsable valide en production.
 
 - **Privilégiez les rôles** : lorsqu'une personne arrive ou change de poste, il suffit de mettre à jour les membres du rôle sans toucher au flux.
-- **Lorsqu'une personne précise est indispensable** : en Pro, un utilisateur disposant de la permission « Configure approval participants » la sélectionne dans le concepteur de l'environnement cible. En Community, consultez [Intervenants dans plusieurs environnements](../../../core/using-plugins/approvals/files.md).
+- **Lorsqu'une personne précise est indispensable** : en Pro, un utilisateur disposant de la permission « Configure approval participants » la sélectionne dans le concepteur de l'environnement cible. En Community, désignez-la dans cet environnement avec `approvals versions env set` depuis l'[App CLI](../cli-and-mcp.md), avant la première demande sur cette version.
 - **Ne placez pas de vrais utilisateurs dans le dépôt** : ne référencez dans Git que des comptes de test.
 
 Une version à laquelle il manque un intervenant ne peut pas être activée. Après déploiement, demandez à l'Agent en ligne (Pro) ou à un Agent local [connecté à l'App CLI](../cli-and-mcp.md) de la contrôler dans l'environnement cible :
@@ -120,7 +118,7 @@ Une version à laquelle il manque un intervenant ne peut pas être activée. Apr
 Vérifie la version candidate de la validation d'achat d'équipement. Manque-t-il un intervenant à une étape, ou une étape pointe-t-elle vers un compte erroné ou désactivé ? Fais uniquement la vérification, ne modifie rien, et liste ce que je dois corriger.
 ```
 
-Les personnes déjà désignées en ligne sont conservées ; une nouvelle livraison ne renseigne que les étapes restées vides. Pour le format des fichiers, consultez [Fichiers d'intervenants](../../../core/using-plugins/approvals/files.md).
+Les personnes déjà désignées en ligne sont conservées ; une nouvelle livraison ne renseigne que les étapes restées vides.
 
 ### Synchroniser les modifications en ligne
 
@@ -149,4 +147,4 @@ Si un flux a été modifié dans le concepteur de votre application locale, dema
 J'ai modifié la validation de note de frais dans le concepteur de mon application locale. Synchronise la version active vers le dépôt sans perdre les changements déjà présents dans le dépôt.
 ```
 
-L'Agent utilise `pull` pour rapatrier la version dans le dépôt. En sens inverse, `push` applique les changements du dépôt à la base locale de développement. Si les deux côtés ont évolué, l'Agent liste les conflits afin qu'un développeur tranche ce qu'il faut conserver. Pour les commandes, consultez [Synchroniser les fichiers locaux avec une version](../../../core/using-plugins/approvals/cli.md).
+L'Agent utilise `pull` pour rapatrier la version dans le dépôt. En sens inverse, `push` applique les changements du dépôt à la base locale de développement. Si les deux côtés ont évolué, l'Agent liste les conflits afin qu'un développeur tranche ce qu'il faut conserver.

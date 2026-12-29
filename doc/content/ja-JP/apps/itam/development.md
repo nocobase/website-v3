@@ -57,7 +57,7 @@ database/main/seeds/           初期データ：設定、カテゴリ、モデ�
 tests/                         ロジックテスト、コンポーネントテスト、ブラウザーテスト
 ```
 
-これらのディレクトリは NocoBase 3 アプリの共通の構成です。[プロジェクト構成](../../core/developing-apps/project-structure.md) を参照してください。ページ、API、権限、テストの一般的な書き方は [アプリ開発の概要](../../core/developing-apps/overview.md) を参照してください。
+これらのディレクトリは NocoBase 3 アプリの共通の構成です。[プロジェクト構成](../../develop/app/start/project-structure.md) を参照してください。ページ、API、権限、テストの一般的な書き方は [開発概要](../../develop/index.md) を参照してください。
 
 **よく使うコマンド**
 

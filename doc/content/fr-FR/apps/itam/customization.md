@@ -26,13 +26,13 @@ Un skill intégré que vous avez modifié n’est plus écrasé lors des mises �
 
 **Règles à respecter avant de modifier le code**
 
-- **Les textes passent par la traduction** : chaque chaîne affichée dans l’interface se trouve dans `client/locales/`, à raison d’un fichier par langue parmi les 12 langues prises en charge. Consultez [Localisation](../../core/developing-apps/localization.md).
-- **Les API gèrent leur propre sécurité** : toute nouvelle API `/api` effectue ses propres vérifications d’authentification et de permissions, est déclarée dans la documentation API et renvoie la structure d’erreur standard. La logique métier se place dans les services sous `server/providers/itam/`. Consultez [Routes HTTP et API](../../core/developing-apps/apis-and-services.md) et [Authentification, permissions et périmètres de données](../../core/developing-apps/authentication-and-permissions.md).
+- **Les textes passent par la traduction** : chaque chaîne affichée dans l’interface se trouve dans `client/locales/`, à raison d’un fichier par langue parmi les 12 langues prises en charge. Consultez [Internationalisation](../../develop/app/client/i18n.md).
+- **Les API gèrent leur propre sécurité** : toute nouvelle API `/api` effectue ses propres vérifications d’authentification et de permissions, est déclarée dans la documentation API et renvoie la structure d’erreur standard. La logique métier se place dans les services sous `server/providers/itam/`. Consultez [Routes](../../develop/app/server/routes.md) et [Autorisation](../../develop/app/server/authorization.md).
 - **Les tests vont dans `tests/`** : testez chaque API en étant connecté, déconnecté et sans permission.
 
 **Ajouter une page**
 
-1. Créez le composant de page dans `client/pages/itam/` et exportez-le par défaut ; consultez [Pages, routes et navigation](../../core/developing-apps/pages-routes-and-navigation.md).
+1. Créez le composant de page dans `client/pages/itam/` et exportez-le par défaut ; consultez [Pages et menus](../../develop/app/client/pages-and-menus.md).
 2. Déclarez la route et son emplacement dans le menu dans `client/routes.ts`. Une page dotée d’une entrée de menu devient automatiquement une autorisation de page, identifiée par le nom de la route.
 3. Si la page a besoin de données serveur, ajoutez une API dans `server/routes/itam/` et placez la logique métier dans un service.
 4. Rendez la page accessible aux rôles IT : les autorisations de rôle des instances existantes n’étant pas réécrites, ajoutez la page dans `ADDED_PAGES` dans `server/providers/itam/reconcile-grants.ts` pour qu’elle soit ajoutée au démarrage, ou demandez à un administrateur de la cocher dans **System settings › Roles & permissions**.

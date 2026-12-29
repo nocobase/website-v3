@@ -109,4 +109,4 @@ NocoBase 3 的业务 Agent 分为 **Chat Agent** 和 **Coding Agent** 两类，�
 - 统计全团队 AI Token 消耗与动态费用：[用量与价格](usage.md)
 - 定制前端交互组件与页面形态：[UI 组件库](ui-components.md)
 - 把应用业务接口开放给外部 AI 客户端：[CLI 与 MCP](cli-and-mcp.md)
-- 面向开发者的扩展点、上下文与工具注册参考：[开发 › Agents 插件](../../core/using-plugins/agents-and-knowledge/agents.md)
+- 面向开发者的参考：[开发 › 服务 Token 索引](../../develop/reference/service-tokens.md)

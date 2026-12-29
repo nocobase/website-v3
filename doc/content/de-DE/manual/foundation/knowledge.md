@@ -61,4 +61,4 @@ Unser Online-Support-Assistent soll vor dem Beantworten von Kundenfragen den Wis
 - Space-Aktionen und globale Index-Berechtigungen konfigurieren: [Rollen und Berechtigungen](roles-and-permissions.md)
 - Dateispeicher und Upload-Limits festlegen: [Dateispeicher](file-storage.md)
 - Status vorinstallierter Plugins prüfen: [Plugins](plugins.md)
-- Entwicklerhandbuch für eigene Spaces und Einbettung: [Entwickeln › Knowledge-Plugin](../../core/using-plugins/agents-and-knowledge/knowledge.md)
+- Entwicklerreferenz: [Entwickeln › Service-Tokens](../../develop/reference/service-tokens.md)

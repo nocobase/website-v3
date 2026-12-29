@@ -53,7 +53,7 @@ Laissez l'agent de code réaliser la fusion et gardez un contrôle humain sur qu
 
 ## Référence de mise à niveau manuelle
 
-Si vous préférez effectuer la mise à niveau sans agent de code ou consulter les commandes sous-jacentes, dépliez le résumé ci-dessous ou lisez le guide complet dans [Développer › Mettre à niveau NocoBase](../../core/developing-apps/upgrade-nocobase-core.md).
+Si vous préférez effectuer la mise à niveau sans agent de code ou consulter les commandes sous-jacentes, dépliez le résumé ci-dessous.
 
 <details>
 <summary>Étapes de mise à niveau manuelle (cliquer pour déplier)</summary>
@@ -77,4 +77,3 @@ Si vous préférez effectuer la mise à niveau sans agent de code ou consulter l
 - Compiler et déployer de nouvelles releases : [Déploiement en production](deployment/overview.md)
 - Activer ou mettre à jour des plugins individuellement : [Plugins](../foundation/plugins.md)
 - Contrôler `config.yml` et les réglages dynamiques : [Configuration](configuration.md)
-- Guide complet de mise à niveau pour développeurs : [Développer › Mettre à niveau NocoBase](../../core/developing-apps/upgrade-nocobase-core.md)

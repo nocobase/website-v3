@@ -33,4 +33,3 @@ Chaque application NocoBase embarque ces modules d'entreprise, prêts à être r
 - [Créer et démarrer une application](start/create-and-start.md)
 - [Interface de l'application](start/app-interface.md)
 - [Développer](../develop/index.md) (structure du projet, API du framework et création de plugins)
-- [FAQ](../guides/faq/index.md)

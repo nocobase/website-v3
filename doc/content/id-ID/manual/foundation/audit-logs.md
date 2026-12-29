@@ -47,4 +47,4 @@ Tambahkan pencatatan audit pada Customers dan Orders: catat pembaruan batas kred
 - Menetapkan izin lihat, ekspor, dan konfigurasi: [Peran dan izin](roles-and-permissions.md)
 - Disk privat untuk ekspor audit: [Penyimpanan file](file-storage.md)
 - Pengaturan klaster dan antrean: [Konfigurasi](../operations/configuration.md) · [Deployment klaster](../operations/cluster/overview.md)
-- Referensi pengembang: [Develop › Audit logs](../../core/using-plugins/application-support/audit-logs.md)
+- Referensi pengembang: [Pengembangan › Log audit](../../develop/app/server/audit-logs.md)

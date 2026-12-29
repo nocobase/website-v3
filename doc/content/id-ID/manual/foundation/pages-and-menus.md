@@ -52,4 +52,4 @@ Ubah tata letak bilah sisi kiri bawaan menjadi bilah navigasi horizontal atas de
 - Jelajahi empat area bawaan: [Antarmuka aplikasi](../start/app-interface.md)
 - Branding, tema bawaan, dan gaya bilah sisi: [Tampilan](appearance.md)
 - Izin halaman dan operasi bisnis: [Peran dan izin](roles-and-permissions.md)
-- Referensi pengembang: [Develop › Pages, routes, and navigation](../../core/developing-apps/pages-routes-and-navigation.md)
+- Referensi pengembang: [Pengembangan › Halaman dan menu](../../develop/app/client/pages-and-menus.md)

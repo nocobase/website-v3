@@ -54,5 +54,5 @@ NocoBase 官方支持 8 种数据库方言，本地开发默认使用 SQLite 开
 ## 相关文档
 
 - 分配数据库浏览权限：[角色与权限](roles-and-permissions.md) · [API 密钥](api-keys.md)
-- 配置多数据库与连接参数：[开发 › 数据库配置](../../core/developing-apps/database-configuration.md) · [多数据库连接](../../core/developing-apps/multiple-databases.md) · [接入已有数据库](../../core/developing-apps/existing-databases.md)
-- 版本化迁移与种子数据：[开发 › 数据模型与迁移](../../core/developing-apps/data-models-and-migrations.md)
+- 配置多数据库与连接参数：[开发 › 数据库连接配置](../../develop/app/database/connections-and-dialects.md) · [多数据库与外部数据库](../../develop/app/database/external-databases.md)
+- 版本化迁移与种子数据：[开发 › 数据库迁移](../../develop/app/database/migrations.md)

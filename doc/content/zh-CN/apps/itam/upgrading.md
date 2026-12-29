@@ -3,7 +3,7 @@ title: 升级
 description: 二次开发之后，如何把 NocoITAM 的新版本合并进来、升级 NocoBase 底座，升级时要保留哪些文件和数据。
 ---
 
-二次开发之后，你的代码和 NocoITAM 官方仓库（下称上游）会各自前进。本页说明如何把上游的新版本合并进来，同时保留你自己的改动。只是部署新的构建，见[部署](../../core/deployment/choose-a-deployment-method.md)。
+二次开发之后，你的代码和 NocoITAM 官方仓库（下称上游）会各自前进。本页说明如何把上游的新版本合并进来，同时保留你自己的改动。只是部署新的构建，见[部署](../../manual/operations/deployment/overview.md)。
 
 **版本和标签**
 
@@ -17,7 +17,7 @@ NocoITAM 的每个版本都在仓库中打了标签，格式为 `v1.0.0-beta.N`�
 
 NocoITAM 的每个版本都基于一个 NocoBase 应用模板版本，记在 `package.json` 的 `nocobase.defaultTemplateVersion` 中，和 NocoITAM 自己的版本号是两回事。合并上游的新版本，底座就一起升级了，这是推荐的方式。
 
-如果急需某个新版本 NocoBase 的修复，而上游还没有升级，可以自己先升级，方法见[升级 NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md)，交给编程 Agent 时说“升级 NocoBase”即可。之后再合并上游时：
+如果急需某个新版本 NocoBase 的修复，而上游还没有升级，可以自己先升级，方法见[版本升级](../../manual/operations/upgrade.md)，交给编程 Agent 时说“升级 NocoBase”即可。之后再合并上游时：
 
 - `package.json`、`pnpm-lock.yaml` 和框架代码（`client/routing/`、`client/layouts/` 等）可能冲突。依赖版本和 `defaultTemplateVersion` 取两边较高的一方，锁文件用 `pnpm install` 重新生成。
 - 升级后除了通用的检查，还要确认资产管家、MDM 同步、审批和通知正常，并运行 `pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts`。

@@ -3,7 +3,7 @@ title: "Mise à niveau"
 description: "Après avoir personnalisé NocoITAM, découvrez comment fusionner une nouvelle version, mettre à niveau le socle NocoBase et identifier les fichiers et données à conserver."
 ---
 
-Une fois que vous avez personnalisé NocoITAM, votre code et le dépôt officiel NocoITAM (désigné ci-dessous par « upstream ») évoluent séparément. Cette page explique comment fusionner une nouvelle version upstream tout en conservant vos propres modifications. Pour déployer simplement un nouveau build, consultez [Déploiement](../../core/deployment/choose-a-deployment-method.md).
+Une fois que vous avez personnalisé NocoITAM, votre code et le dépôt officiel NocoITAM (désigné ci-dessous par « upstream ») évoluent séparément. Cette page explique comment fusionner une nouvelle version upstream tout en conservant vos propres modifications. Pour déployer simplement un nouveau build, consultez [Déploiement](../../manual/operations/deployment/overview.md).
 
 **Versions et tags**
 
@@ -17,7 +17,7 @@ Si vous avez installé NocoITAM avec Docker et n’avez pas modifié son code, c
 
 Chaque version de NocoITAM repose sur une version précise du modèle d’application NocoBase, consignée sous `nocobase.defaultTemplateVersion` dans `package.json`. Elle est distincte du numéro de version de NocoITAM. Fusionner une nouvelle version upstream met à niveau le socle applicatif en même temps : c’est la méthode recommandée.
 
-Si vous avez besoin de toute urgence d’un correctif issu d’une version plus récente de NocoBase sans attendre la mise à niveau upstream, vous pouvez effectuer la mise à niveau vous-même au préalable ; consultez [Mettre à niveau NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md). Si vous confiez l’opération à un agent de code, demandez-lui simplement « upgrade NocoBase ». Lorsque vous fusionnerez ensuite upstream :
+Si vous avez besoin de toute urgence d’un correctif issu d’une version plus récente de NocoBase sans attendre la mise à niveau upstream, vous pouvez effectuer la mise à niveau vous-même au préalable ; consultez [Mise à niveau de version](../../manual/operations/upgrade.md). Si vous confiez l’opération à un agent de code, demandez-lui simplement « upgrade NocoBase ». Lorsque vous fusionnerez ensuite upstream :
 
 - Des conflits peuvent survenir dans `package.json`, `pnpm-lock.yaml` et le code du framework (`client/routing/`, `client/layouts/`, etc.). Retenez la version la plus élevée des deux côtés pour les dépendances et `defaultTemplateVersion`, puis régénérez le lockfile avec `pnpm install`.
 - Après la mise à niveau, outre les vérifications habituelles, assurez-vous qu’Asset Steward, la synchronisation MDM, les validations et les notifications fonctionnent, puis exécutez `pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts`.

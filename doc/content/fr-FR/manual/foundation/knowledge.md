@@ -61,4 +61,4 @@ Fais en sorte que notre assistant de support en ligne recherche dans l'espace de
 - Configurer les actions par espace et les permissions de l'index global : [Rôles et permissions](roles-and-permissions.md)
 - Configurer les disques de stockage et les limites de téléversement : [Stockage de fichiers](file-storage.md)
 - Vérifier l'état des plugins préinstallés : [Plugins](plugins.md)
-- Guide développeur pour les espaces personnalisés et l'embedding : [Développer › Plugin Knowledge](../../core/using-plugins/agents-and-knowledge/knowledge.md)
+- Référence développeur : [Développer › Service tokens](../../develop/reference/service-tokens.md)

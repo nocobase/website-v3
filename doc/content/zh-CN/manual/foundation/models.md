@@ -59,4 +59,4 @@ metaDescription: "在 NocoBase 3 中集中接入 9 类云端与本地大模型�
 - 配置模型单价并查看全团队消耗报表：[用量与价格](usage.md)
 - 为知识库开启基于向量与重排序模型的语义检索：[知识库](knowledge.md)
 - 了解 `secrets.keys` 密钥配置与轮换：[应用配置](../operations/configuration.md)
-- 面向开发者的模型网关调用参考：[开发 › Agents 插件](../../core/using-plugins/agents-and-knowledge/agents.md)
+- 面向开发者的参考：[开发 › 服务 Token 索引](../../develop/reference/service-tokens.md)

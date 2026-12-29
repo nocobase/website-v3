@@ -70,4 +70,4 @@ Tambahkan bagian "Email pelanggan" pada halaman detail Pelanggan dan Pesanan yan
 - Undangan sistem, atur ulang kata sandi, dan peringatan peristiwa: [Notifikasi](notifications.md)
 - Atur izin email pribadi, tim, dan admin: [Peran dan izin](roles-and-permissions.md)
 - Antrean multi-instance dan konfigurasi terkunci: [Konfigurasi aplikasi](../operations/configuration.md) · [Deployment cluster](../operations/cluster/overview.md)
-- Referensi pengembang: [Develop › Mail](../../core/using-plugins/notifications/mail.md)
+- Referensi pengembang: [Pengembangan › Service token](../../develop/reference/service-tokens.md)

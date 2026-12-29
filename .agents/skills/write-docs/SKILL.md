@@ -17,12 +17,12 @@ description: Write, restructure, or review reader-facing pages in website-v3's d
 
 ## 范围与配合
 
-- 适用于文档站各语言活跃目录的正文（`manual/`、`develop/`、`studio/`、`apps/` 与首页 `index.md`）。普通业务用户、应用开发者与运维人员需要的深度不同，不把面向用户的指南（`manual/`）写成源码开发教程；源码 API、扩展契约与底层配置字典留在开发文档（`develop/`），指南文末给精准链接即可。`core/`、`getting-started/`、`guides/` 为已废弃待下线目录，不要在其中新增或常规维护文章，也不要在活跃文档中新增指向它们的链接。
+- 适用于文档站各语言活跃目录的正文（`manual/`、`develop/`、`studio/`、`apps/` 与首页 `index.md`）。普通业务用户、应用开发者与运维人员需要的深度不同，不把面向用户的指南（`manual/`）写成源码开发教程；源码 API、扩展契约与底层配置字典留在开发文档（`develop/`），指南文末给精准链接即可。`core/`、`getting-started/`、`guides/` 已下线，地址由 CDN 301 到新页面，不要重建这些目录，也不要链接到旧地址。
 - 遵循用户本次要求与仓库 [AGENTS.md](../../../AGENTS.md)。多语言同构、菜单、链接、重定向、资源、示例源码和检查命令以该文件及 [doc/README.md](../../../doc/README.md) 为准。
 - 只处理当前任务涉及的文章和必要关联修改。局部改标题、链接或段落时，不因使用本 Skill 就重组整篇、改换示例或迁移代码。
 - 编写或审阅读者提示词时，叠加 [write-doc-prompts](../write-doc-prompts/SKILL.md)，由它规定提示词与正文的分工。
 - 编写、重组或审阅“开发应用”的功能专题时，叠加 [write-app-development-docs](../write-app-development-docs/SKILL.md)，按一篇专题对应一个可运行 App、每种 API 用法有对应示例的要求组织内容。概览和项目结构等说明性文章不强制配独立 App。
-- 仅在明确维护遗留 `core/using-plugins/` 插件指南时叠加 [write-plugin-usage-docs](../write-plugin-usage-docs/SKILL.md)；新增面向用户的能力指南写入 `manual/foundation/`，开发文档写入 `develop/`。
+- 面向用户的能力指南写入 `manual/foundation/`，开发文档写入 `develop/`。
 
 ## 先确认大纲
 
@@ -54,7 +54,7 @@ description: Write, restructure, or review reader-facing pages in website-v3's d
   - 目录合并只合并强关联、同心智维度的内容（如「模型与用量」「组织架构」），职责截然不同的模块绝不为了减少页数硬合并在一篇（例如「运行环境」属主机算力运维，「技能」属团队业务规范包，应独立成篇）。
 - 页面应能从搜索或 AI 问答结果独立进入。把“上一篇”“前面的应用”等指代换成具体名称或链接，并说明必要的先修条件。
 - 不用“本篇介绍……”复述目录。`description` 和 `metaDescription` 都是元数据，不显示为正文导语；当前站点优先使用 `metaDescription`（含英文冒号时加双引号），没有时使用 `description`。
-- **严格对齐 NocoBase 3 统一口径**：统一表述为「用 AI 开发业务系统的开源底座」，**不再出现 `Core`、`NocoBase Core`、`NocoBase Solution` 等旧词**，跨区引用一律链接到当前对外公开目录（使用与部署链 `manual/`，开发参考链 `develop/`，Studio 链 `studio/`，应用链 `apps/`），不再链接已废弃的 `core/`、`getting-started/`、`guides/` 目录。同时明确「默认模板布局可按需改造」，不把默认布局或可选实践（如 `docs/design.md`）写成强制约束；写业务代码前推荐先让 Coding Agent 生成单文件 HTML 原型确认交互；遇到不了解的功能、换库、改布局或报错时，优先引导用户直接询问项目目录里的 Coding Agent。
+- **严格对齐 NocoBase 3 统一口径**：统一表述为「用 AI 开发业务系统的开源底座」，**不再出现 `Core`、`NocoBase Core`、`NocoBase Solution` 等旧词**，跨区引用一律链接到当前对外公开目录（使用与部署链 `manual/`，开发参考链 `develop/`，Studio 链 `studio/`，应用链 `apps/`），不链接已下线的 `core/`、`getting-started/`、`guides/` 地址。同时明确「默认模板布局可按需改造」，不把默认布局或可选实践（如 `docs/design.md`）写成强制约束；写业务代码前推荐先让 Coding Agent 生成单文件 HTML 原型确认交互；遇到不了解的功能、换库、改布局或报错时，优先引导用户直接询问项目目录里的 Coding Agent。
 
 ## 表达与标题
 

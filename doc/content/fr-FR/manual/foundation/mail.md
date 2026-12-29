@@ -70,4 +70,4 @@ Ajoute une section « E-mails client » sur les pages de détail Client et Comma
 - Invitations système, réinitialisations de mot de passe et alertes événementielles : [Notifications](notifications.md)
 - Attribuer les permissions de messagerie personnelle, d'équipe et d'administration : [Rôles et permissions](roles-and-permissions.md)
 - Files multi-instances et configuration verrouillée : [Configuration](../operations/configuration.md) · [Déploiement en cluster](../operations/cluster/overview.md)
-- Références développeur : [Développer › Messagerie (Mail)](../../core/using-plugins/notifications/mail.md)
+- Référence développeur : [Développer › Service tokens](../../develop/reference/service-tokens.md)

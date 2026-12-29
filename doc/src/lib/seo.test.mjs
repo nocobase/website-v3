@@ -61,9 +61,9 @@ test('hreflang alternates exclude placeholder (noindex) locales and omit cluster
   expect(live.alternates.map(a => a.hreflang)).toEqual(expectedLangs);
   expect(live.xDefault).toBe('https://docs.nocobase.com/develop/app/server/routes/');
 
-  // Also test on a page with placeholder locales (core/index stays placeholder in de/fr/id/vi)
-  const coreLive = seoAlternates(site, { key: 'core/index', noindex: false });
-  expect(coreLive.alternates.map(a => a.hreflang)).toEqual(['en', 'zh-CN', 'ja-JP']);
+  // Locales whose page is a placeholder drop out of the cluster
+  const partly = { ...site, page: (lang, k) => (['de-DE', 'vi-VN'].includes(lang) ? { ...site.page(lang, k), placeholder: true } : site.page(lang, k)) };
+  expect(seoAlternates(partly, { key, noindex: false }).alternates.map(a => a.hreflang)).toEqual(['en', 'zh-CN', 'ja-JP', 'fr-FR', 'id-ID']);
 
   const placeholder = seoAlternates(site, { key, noindex: true });
   expect(placeholder).toEqual({ alternates: [], xDefault: null });
@@ -97,21 +97,9 @@ test('JSON-LD emits WebSite on home, BreadcrumbList + TechArticle on doc pages, 
   expect(seoJsonLd(site, { lang: 'de-DE', key: 'develop/app/server/routes', title: 'Routes', noindex: true })).toBeNull();
 });
 
-test('docs home page (index) is never treated as deprecated even while attached to getting-started', () => {
+test('only front matter marks a page as deprecated', () => {
+  expect(isDeprecatedPage({ key: 'manual/index', deprecated: true })).toBe(true);
+  expect(isDeprecatedPage({ key: 'manual/index', deprecated: false })).toBe(false);
+  expect(isDeprecatedPage(undefined)).toBe(false);
   expect(isDeprecatedPage(site.page('en', 'index'))).toBe(false);
-  expect(isDeprecatedPage(site.page('zh-CN', 'index'))).toBe(false);
-  expect(isDeprecatedPage(site.page('en', 'getting-started/what-is-nocobase'))).toBe(true);
-  expect(isDeprecatedPage(site.page('en', 'core/index'))).toBe(true);
-  expect(isDeprecatedPage(site.page('en', 'guides/build-reliable-enterprise-apps'))).toBe(true);
-  expect(isDeprecatedPage(site.page('en', 'develop/index'))).toBe(false);
-});
-
-test('deprecated sections (guides, getting-started, core) are marked deprecated across all configured languages', () => {
-  const deprecatedDirs = ['guides/', 'getting-started/', 'core/'];
-  for (const page of site.pages) {
-    if (page.key === 'index') expect(page.deprecated, `${page.relPath} home must not be deprecated`).toBe(false);
-    else if (deprecatedDirs.some(prefix => page.key.startsWith(prefix))) {
-      expect(page.deprecated, `${page.relPath} deprecated flag`).toBe(true);
-    }
-  }
 });

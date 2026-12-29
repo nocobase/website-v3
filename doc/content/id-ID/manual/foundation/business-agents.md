@@ -109,4 +109,4 @@ Tambahkan avatar persona yang bisa diciutkan ("Sales Copilot") mengambang di kan
 - Melacak konsumsi token seluruh tim dan estimasi biaya dinamis: [Penggunaan dan harga](usage.md)
 - Menyesuaikan komponen frontend dan tata letak interaksi: [Pustaka komponen UI](ui-components.md)
 - Mengekspos API aplikasi ke klien AI eksternal: [CLI dan MCP](cli-and-mcp.md)
-- Panduan pengembang untuk agen, konteks, dan alat kustom: [Develop › Agents plugin](../../core/using-plugins/agents-and-knowledge/agents.md)
+- Referensi pengembang: [Pengembangan › Service token](../../develop/reference/service-tokens.md)

@@ -198,3 +198,10 @@ Các bước xử lý sự cố thường gặp:
 | Route mới không xuất hiện trong `my-app --help` | Kiểm tra `describeRoute()` để đảm bảo không đặt `cliRoute(false)`, xác nhận quyền của người dùng, và kiểm tra `excludedModules` cùng `readOnly` |
 | `pnpm nocobase openapi check` báo thiếu CLI action | Thêm `...cliRoute({ action: '<resource>/<action>' })` vào mọi route có khai báo `{ runToken: [] }` |
 | Script build hoặc cài đặt lỗi trên Windows thuần | Các nền tảng được hỗ trợ là macOS và Linux (`darwin-*`, `linux-*`); trên Windows hãy chạy bên trong WSL |
+
+## Tài liệu liên quan
+
+- Viết lệnh vận hành và bảo trì cục bộ trong thư mục `cli/commands/`: [Viết lệnh ứng dụng](app-commands.md)
+- Khai báo `describeRoute`, `cliRoute` và `credentialRouteSecurity` trên route API: [Định tuyến](../server/routes.md), [Xác thực](../server/authentication.md)
+- Đóng gói sản phẩm CLI độc lập trong quá trình `pnpm build`: [Build](../build.md)
+- Hướng dẫn quản trị bật App CLI, truy cập MCP và thiết lập máy khách: [Sổ tay › CLI và MCP](../../../manual/foundation/cli-and-mcp.md)

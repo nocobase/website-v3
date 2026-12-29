@@ -1,6 +1,7 @@
 ---
 title: Rôles et permissions
 metaDescription: "Connectez-vous avec chacun des trois comptes et vérifiez chaque point au regard de la matrice de permissions du document de conception, afin que les employés ne voient que leurs propres données, que les boutons s'adaptent au rôle et que l'API refuse tout dépassement de droits."
+deprecated: true
 ---
 
 Ce chapitre vérifie chaque point de la matrice de permissions figurant à la section 6 du [document de conception](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md), en changeant de compte, puis fait corriger par l'agent les écarts constatés.

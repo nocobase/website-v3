@@ -1,6 +1,7 @@
 ---
 title: Manage portals
 metaDescription: Install, open and uninstall portals, inspect their status, retry failed operations and deploy updates with the application.
+deprecated: true
 ---
 
 ## Open Portal management

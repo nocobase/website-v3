@@ -4,8 +4,8 @@ import { menuEntryDir, menuEntryTitle } from './chrome.mjs';
 /** Deprecated sections kept live temporarily until 301 redirects cut over; excluded from sitemap, llms.txt, and site search (without adding noindex so PageRank transfers cleanly on 301). */
 export const DEPRECATED_SECTIONS = new Set(['core', 'getting-started']);
 
-/** True for deprecated pages, never for the docs home page (`index`, which still hangs off `getting-started.extra` until cutover). */
-export const isDeprecatedPage = page => Boolean(page && page.key !== 'index' && DEPRECATED_SECTIONS.has(page.section));
+/** True for deprecated pages (by front matter `deprecated: true` or legacy section fallback), never for the docs home page (`index`, which still hangs off `getting-started.extra` until cutover). */
+export const isDeprecatedPage = page => Boolean(page && page.key !== 'index' && (page.deprecated || DEPRECATED_SECTIONS.has(page.section)));
 
 const titleCache = new WeakMap();
 

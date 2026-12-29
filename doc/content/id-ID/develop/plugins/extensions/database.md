@@ -130,6 +130,6 @@ describeMigration('202611040020_notice_data_create_categories', {
 
 ## Dokumentasi terkait
 
-- Panduan basis data inti: [Koleksi dan field](../../app/database/collections.md), [Migrasi basis data](../../app/database/migrations.md), [Seed dan data contoh](../../app/database/seeds.md), [Repository](../../app/database/repositories.md)
+- Panduan basis data inti: [Collection dan field](../../app/database/collections.md), [Migrasi basis data](../../app/database/migrations.md), [Seed dan data sampel](../../app/database/seeds.md), [Membaca dan menulis dengan Repository](../../app/database/repositories.md)
 - Entri plugin server dan otorisasi rute: [Ekstensi Server](server.md)
-- Struktur, pengujian, dan publikasi: [Struktur plugin](../start/plugin-structure.md), [Pengujian plugin](../delivery/testing.md), [Build dan publikasi](../delivery/build-and-publish.md)
+- Struktur, pengujian, dan publikasi: [Struktur plugin](../start/plugin-structure.md), [Pengujian](../delivery/testing.md), [Build dan publikasi](../delivery/build-and-publish.md)

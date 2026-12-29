@@ -321,3 +321,10 @@ export class PortalProvider extends ServiceProvider<AppPluginApplication> {
 - `package.json` における npm パッケージ依存宣言の代わりにはなりません。
 
 `createAppTest()` を用いた匿名、未インストール、総スイッチなし、業務権限なし、許可済みのテスト作成や `findUndeclaredApiRoutes(app)` の検証手順は[テスト](../delivery/testing.md)を参照してください。
+
+## 関連ドキュメント
+
+- ポータル画面、ナビゲーション、`usePortalApi()` 呼び出しの実装：[クライアント拡張](client.md)
+- ポータル DB マイグレーション、ライフサイクル実行仕様、共有テーブル所有原則：[データベース拡張](database.md)
+- ポータル権限境界、レコードポリシー、ホストライフサイクル状態機械：[権限と境界](../permissions-and-isolation.md)、[ライフサイクルとホスト](../lifecycle-and-host.md)
+- ポータル権限マトリクステストと未宣言ルート検証：[テスト](../delivery/testing.md)

@@ -1,5 +1,6 @@
 ---
 title: NocoBase 2 và NocoBase 3
+deprecated: true
 ---
 
 ## Sản phẩm và phương thức phát triển

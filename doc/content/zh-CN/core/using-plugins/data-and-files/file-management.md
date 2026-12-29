@@ -1,6 +1,7 @@
 ---
 title: "文件"
 description: "接入文件上传、元数据、内容访问与文件预览。"
+deprecated: true
 ---
 
 ## 提供的能力

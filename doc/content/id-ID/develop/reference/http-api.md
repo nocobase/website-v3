@@ -253,9 +253,7 @@ Lihat [Rute](../app/server/routes.md), [Membaca dan menulis dengan Repository](.
 
 ## Dokumentasi terkait
 
-- [Rute](../app/server/routes.md): panduan ujung ke ujung untuk rute server kustom, middleware, dan endpoint Repository.
-- [Permintaan API](../app/client/api-requests.md): memanggil API dari klien dengan `useApiClient()`, TanStack Query, dan `useSubmission()`.
-- [Container injeksi dependensi](../framework/dependency-injection.md): `ServiceContainer`, hook siklus hidup `ServiceProvider`, dan DI klien/server.
-- [Service token](service-tokens.md): indeks referensi service token publik milik framework dan plugin bawaan.
-- [Membaca dan menulis dengan Repository](../app/database/repositories.md): `databaseManagerToken`, kueri Repository, penulisan, transaksi, dan kebijakan izin.
-- [Referensi CLI](cli.md): perintah `pnpm nocobase`, termasuk `openapi check` dan `openapi export`.
+- Alur kerja server lengkap untuk rute kustom, middleware, dan endpoint Repository: [Rute](../app/server/routes.md)
+- Panggil API dari React dengan `useApiClient()`, TanStack Query, dan pengiriman idempoten: [Permintaan API](../app/client/api-requests.md)
+- Kueri, penulisan, transaksi, dan kebijakan di balik endpoint Repository: [Membaca dan menulis dengan Repository](../app/database/repositories.md)
+- Perintah validasi dan ekspor OpenAPI (`openapi check`, `openapi export`): [Referensi CLI](cli.md)

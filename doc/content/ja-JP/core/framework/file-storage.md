@@ -1,5 +1,6 @@
 ---
 title: ファイルストレージとドライバー
+deprecated: true
 ---
 
 `@nocobase/drive` はストレージのドライバーを提供します。ホストは `@nocobase/app-server/drive` の `driveManagerToken` でマネージャーを公開します。ファイルプラグインは、レコード、アップロード、ダウンロード、アクセス制御を加えます。

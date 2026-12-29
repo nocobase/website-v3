@@ -230,3 +230,10 @@ pnpm create @nocobase/portal@beta <name> [options]
 - **`status` 取值：** `success`（成功）、`success-noop`（预览或无需变更）、`partial-success`（部分完成，需检查 `warnings`）或 `failure`（失败，查看 `error.code`、`error.suggestions` 与 `error.details`）。
 - **退出码：** `0` 表示成功，`1` 表示运行时失败，`2` 表示用法错误或安全拒绝（如 `INVALID_USAGE`、`FORCE_REQUIRED`、`CONFIG_SHADOWED`）。
 - **排障诊断：** 设置 `NOCOBASE_CLI_DEBUG=1` 可在 stderr 输出脱敏后的底层异常信息。可通过 `pnpm nocobase commands --json` 查询各命令对 `--json`、`--dry-run` 与 `--force` 的支持情况（`dev`、`build`、`start` 等透传命令不输出 JSON 信封）。
+
+## 相关文档
+
+- 在 `cli/commands/` 下编写应用自定义维护命令：[编写应用命令](../app/cli/app-commands.md)
+- 将业务接口封装为面向终端用户的应用专属 CLI：[应用专属 CLI](../app/cli/app-cli.md)
+- 从插件贡献 CLI 命令、构建钩子与开发态钩子：[开发插件 › CLI 扩展](../plugins/extensions/cli.md)
+- 内置配置分区、环境变量映射与 `CONFIG_*` 错误码字典：[配置项参考](configuration.md)

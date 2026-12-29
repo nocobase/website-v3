@@ -331,3 +331,9 @@ Verify real browser behavior for portal UI changes (see [Client extensions](../e
 - **Tailwind class scanning**: if new pages or components miss Tailwind styles, confirm the host App's Tailwind source scanning includes `packages/app-portal-*`.
 
 Once tests and runtime checks pass, continue to [Build and publish](build-and-publish.md).
+
+## Related documentation
+
+- Build, check tarballs, publish shared portal packages, and sync portal Skills: [Build and publish](build-and-publish.md)
+- Portal authorization surfaces and lifecycle state transitions under test: [Permissions and boundaries](../permissions-and-isolation.md), [Lifecycle and host](../lifecycle-and-host.md)
+- General plugin testing layers and pre-delivery practices: [Developing plugins › Testing](../../plugins/delivery/testing.md)

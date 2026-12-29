@@ -1,6 +1,7 @@
 ---
 title: HTTP routes and APIs
 description: Register server Web routes, custom APIs and Repository data endpoints for pages, redirects, downloads, permissions and API documentation.
+deprecated: true
 ---
 
 An application can return HTML, redirects and files directly, as well as JSON APIs for pages and other clients. The Product Catalog example demonstrates these uses; see [Example source and setup](#example-source-and-setup) for the complete application.

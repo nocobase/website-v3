@@ -381,7 +381,7 @@ When server-side code needs to read or maintain metadata programmatically (witho
 
 ## Next steps
 
-- [Database migrations](migrations.md): organize Collection creation, alterations, and data backfills into tracked migration tasks
-- [Reading and writing with Repository](repositories.md): perform business CRUD and authorization filtering using defined Collections, enums, temporal fields, and relations
-- [Database connections and dialects](connections-and-dialects.md): configure database drivers, connection parameters, and version requirements
-- [Connecting external databases](external-databases.md): configure additional managed databases or author naming mappings and metadata for existing external databases
+- Turn collection definitions into traceable schema migrations and backfills: [Database migrations](migrations.md)
+- Read and write business data with relation loading and permission policies: [Reading and writing with Repository](repositories.md)
+- Configure database drivers, connection parameters, and dialect compatibility: [Database connections and dialects](connections-and-dialects.md)
+- Connect additional managed databases or map existing external databases: [Connecting external databases](external-databases.md)

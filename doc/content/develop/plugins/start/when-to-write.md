@@ -45,6 +45,8 @@ Start by creating and installing an application (see [Create and start an app](.
 
 Plugins are one organizational tool among several. Simple app-specific pages and workflows belong directly in the App; pure helper functions or shared types work well as ordinary modules or shared utility packages. Choose a plugin when you want a self-contained, opt-in capability with clear runtime boundaries or cross-app reuse.
 
-- Next, follow [Write your first plugin](first-plugin.md) to scaffold a plugin and walk through API routes, pages, menus, tests, and App registration end to end.
-- After running your first plugin, review [Plugin structure](plugin-structure.md) for the full directory layout, capability mapping, dependency rules, and build boundaries.
-- When you are ready to share and version across apps, read [Building and publishing](../delivery/build-and-publish.md).
+## Next steps
+
+- Scaffold a plugin and walk through API routes, pages, menus, tests, and registration: [Write your first plugin](first-plugin.md)
+- Inspect the full directory layout, capability mapping, dependency rules, and build boundaries: [Plugin structure](plugin-structure.md)
+- Package, verify tarballs, and publish plugins across multiple applications: [Build and publish](../delivery/build-and-publish.md)

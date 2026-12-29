@@ -210,7 +210,7 @@ When administrators adjust the app name, branding, default color scheme, or navi
 
 ## Related documentation
 
-- Server config declarations, environment variables, and live updates: [Server > Configuration](../server/configuration.md)
-- Dual-side zero-template plugin config and overrides: [Developing plugins > Configuration extensions](../../plugins/extensions/configuration.md)
+- Server config declarations, environment variables, and live updates: [Server › Configuration](../server/configuration.md)
+- Dual-side zero-template plugin config and overrides: [Developing plugins › Configuration extensions](../../plugins/extensions/configuration.md)
 - Client container, providers, and HTML injection: [Services and container](services-and-container.md), [Configuration loading](../../framework/configuration-loading.md)
 - Built-in sections and `client.*` dictionary: [Configuration reference](../../reference/configuration.md)

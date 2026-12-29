@@ -198,10 +198,7 @@ logging:
 
 ## 相关文档
 
-- [审计日志](audit-logs.md)：业务写操作合规留痕、脱敏截断与企业版数据库审计
-- [配置](configuration.md)：配置文件优先级、环境变量映射与在线热更新
-- [配置项参考](../../reference/configuration.md)：`logging` 及全量配置段索引
-- [路由](routes.md)：`getRequestId`、`ApiError` 与自定义业务接口写法
-- [服务与容器](services-and-container.md)：业务服务注入 `Logger` 与 `ServiceProvider` 生命周期
-- [服务 Token 索引](../../reference/service-tokens.md)：`loggingToken` 及核心服务 Token 导入路径
-- [测试](../testing.md)：隔离测试环境与服务端单测组织方式
+- 业务写操作合规留痕、脱敏截断与企业版数据库审计：[审计日志](audit-logs.md)
+- 配置文件优先级、`APP_LOG_LEVEL` 环境变量映射与在线热更新：[配置](configuration.md)、[配置项参考](../../reference/configuration.md)
+- 请求链路追踪（`getRequestId`）、`ApiError` 与自定义业务接口：[路由](routes.md)
+- 在业务服务中注入 `Logger` 与 `ServiceProvider` 生命周期：[服务与容器](services-and-container.md)

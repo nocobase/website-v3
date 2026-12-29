@@ -1,6 +1,7 @@
 ---
 title: "浏览器推送"
 description: "配置浏览器订阅、设备管理和 Web Push 通知。"
+deprecated: true
 ---
 
 ## 提供的能力

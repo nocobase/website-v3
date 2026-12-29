@@ -82,6 +82,10 @@ test('buildObjectKey validates v3/<section> and rejects traversal or invalid sec
     'v3/manual/settings-zh.webp',
   );
   assert.equal(
+    buildObjectKey({ section: 'develop/app/server/', fileName: 'arch.webp' }),
+    'v3/develop/app/server/arch.webp',
+  );
+  assert.equal(
     buildObjectKey({ section: 'core/multi-tenant/', fileName: 'list.webp' }),
     'v3/core/multi-tenant/list.webp',
   );
@@ -102,7 +106,7 @@ test('buildObjectKey validates v3/<section> and rejects traversal or invalid sec
   );
 
   assert.throws(() => buildObjectKey({ prefix: 'manual', fileName: 'a.webp' }), /v3\/<section>/);
-  assert.throws(() => buildObjectKey({ section: 'mannual', fileName: 'a.webp' }), /manual, core, studio, apps/);
+  assert.throws(() => buildObjectKey({ section: 'mannual', fileName: 'a.webp' }), /manual, develop, core, studio, apps/);
   assert.throws(() => buildObjectKey({ section: 'manual/../core', fileName: 'a.webp' }), /path traversal/);
   assert.throws(() => buildObjectKey({ section: 'manual', fileName: '../a.webp' }), /Invalid target filename/);
 });

@@ -1,6 +1,7 @@
 ---
 title: "站内信"
 description: "投递用户站内信，提供内置收件箱页面、顶栏入口、未读数和实时刷新。"
+deprecated: true
 ---
 
 ## 提供的能力

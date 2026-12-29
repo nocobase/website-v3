@@ -385,3 +385,10 @@ NOCOBASE_TEST_DB_DIALECT=postgres pnpm test tests/database/migrations.test.ts
 ```
 
 Weitere Test-Fixtures und Isolationsmodi finden Sie unter [Testen](../testing.md).
+
+## Weiterführende Dokumentation
+
+- Logische Collections, Feldtypen, Indizes und Relationen definieren: [Collections und Felder](collections.md)
+- Erforderliche Stammdaten und optionale Beispieldaten idempotent initialisieren: [Seeds und Beispieldaten](seeds.md)
+- Transaktionsgrenzen, eindeutige Constraints und Concurrency-Locks: [Transaktionen](transactions.md)
+- Isolierte Datenbank-Testumgebungen und Multi-Dialekt-Tests: [Testen](../testing.md)

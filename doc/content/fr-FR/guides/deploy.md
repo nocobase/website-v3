@@ -1,6 +1,7 @@
 ---
 title: Déployer l'application
 metaDescription: "Demandez à l'agent de construire une image itam-lite à partir du Dockerfile de l'application et de la lancer sur un serveur avec Docker Compose ; configuration, données et image restent séparées, et une fois en ligne l'application fonctionne en toute autonomie."
+deprecated: true
 ---
 
 Pendant le développement, itam-lite tourne avec `pnpm dev` sur la base de données de développement. Ce chapitre la déploie sur un serveur avec Docker, où elle s'exécute en toute autonomie. L'application embarque un `Dockerfile` et la Skill de déploiement `nocobase-deployment`, que l'agent suit automatiquement. Pour choisir entre Docker et PM2, consultez [Choisir une méthode de déploiement](../core/deployment/choose-a-deployment-method.md).

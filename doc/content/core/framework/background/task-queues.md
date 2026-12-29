@@ -1,5 +1,6 @@
 ---
 title: Task queues
+deprecated: true
 ---
 
 `@nocobase/queue` provides message production and consumption. Start with [Jobs](jobs.md) for most background work; use queues directly when you need channels, delays, priorities, batching or rate limits. Use [message queues](queues.md) for events that must leave after the business transaction commits, that several subscriptions each handle, or that are exchanged with external systems.

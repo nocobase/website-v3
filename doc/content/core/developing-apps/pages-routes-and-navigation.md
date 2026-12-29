@@ -1,6 +1,7 @@
 ---
 title: Pages, routes and navigation
 description: Use a dedicated routing app to learn page registration, parameters, drawers and dialogs, tabs, navigation, breadcrumbs, access control and component overrides.
+deprecated: true
 ---
 
 Use `defineAppRoutes()` to declare page addresses, components, navigation and access rules. To run the [example app][app] and prepare an account, see [environment and startup](#environment-and-startup).

@@ -1,6 +1,7 @@
 ---
 title: Write application commands
 description: Write AppCommand classes in cli/commands, access application services, handle paths and JSON output, and verify commands in a deployment.
+deprecated: true
 ---
 
 Application-owned commands live in `cli/commands/`. Use them for data exports, diagnostics or one-off maintenance. For example, `pnpm nocobase app statuses export` reads a status dictionary and saves it to a file.

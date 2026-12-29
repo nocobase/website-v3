@@ -120,3 +120,10 @@ pnpm build
 ```
 
 以降のバージョンを公開する際は `version` を上げて新バージョンとして公開し、公開済みバージョンは決して上書きしないでください。利用側アプリは `pnpm nocobase plugin update` でアップグレードしたあと、再ビルドしてデプロイします（[CLI リファレンス](../../reference/cli.md)を参照）。
+
+## 関連ドキュメント
+
+- 公開前のプラグインテストと納品前チェックリスト：[テスト](testing.md)
+- パッケージメタデータ、`publishConfig.exports`、配布ファイル規定：[プラグイン構成](../start/plugin-structure.md)
+- 公開プラグインパッケージに AI Skills を同梱する：[プラグイン Skills](plugin-skills.md)
+- 利用側アプリでの `plugin register` や `plugin update` コマンド一覧：[CLI リファレンス](../../reference/cli.md)

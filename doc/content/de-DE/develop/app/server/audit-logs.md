@@ -334,12 +334,7 @@ Zur Konfigurationsschichtung und zum Sperren über `config.locked` siehe [Konfig
 
 ## Weiterführende Dokumentation
 
-- [Logging](logging.md): Strukturierte Laufzeitprotokolle, HTTP-Zugriffsprotokolle und Pino-Schwärzungskonfiguration
-- [Routen](routes.md): Eigene Geschäfts-Endpoints, Repository-Datenrouten und idempotente Mutationen
-- [Authentifizierung](authentication.md): Identitätsauflösung, Scoped API Keys und IP-Extraktion hinter vertrauenswürdigen Proxys
-- [Autorisierung](authorization.md): Seiten- und Aktionsberechtigungen, `risk`-Stufen sowie Berechtigungsgrenzen für API-Schlüssel und Agenten
-- [Konfiguration](configuration.md): Konfigurationsschichtung, Umgebungsvariable `AUDIT_RETENTION_DAYS` und `config.locked`
-- [Hintergrundjobs](jobs.md): Asynchrone Export-Worker, tägliche Bereinigungszeitpläne und Enterprise-Redis-Backend
-- [Dateispeicher](file-storage.md): Private lokale oder S3-/OSS-Datenträger für Audit-Exporte konfigurieren
-- [Service-Tokens](../../reference/service-tokens.md): Kurzübersicht zu `auditServiceToken` sowie Kern- und Plugin-Service-Tokens
-- [Audit-Protokolle](../../../manual/foundation/audit-logs.md): Administratorleitfaden zum Suchen, Filtern, Exportieren und Anpassen der Aufbewahrungsdauer in den Systemeinstellungen
+- Strukturierte Laufzeitprotokolle, HTTP-Zugriffslogs und Pino-Schwärzung: [Logging](logging.md)
+- Audit-Kontext gemeinsam mit Authentifizierung und Autorisierung an Routen anbinden: [Routen](routes.md), [Autorisierung](authorization.md)
+- Asynchrone Export-Jobs, Aufbewahrungsbereinigung und private Export-Datenträger: [Hintergrundjobs](jobs.md), [Dateispeicher](file-storage.md)
+- Admin-Handbuch zum Filtern, Exportieren und Anpassen der Aufbewahrungsfrist: [Handbuch › Audit-Protokolle](../../../manual/foundation/audit-logs.md)

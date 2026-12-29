@@ -1,5 +1,6 @@
 ---
 title: "Wie integriere ich bestehende Java-, Spring-Boot- oder andere Geschäftssysteme?"
+deprecated: true
 ---
 
 Behalten Sie Ihre bestehenden Systeme bei und lassen Sie eine Core-Anwendung deren APIs aufrufen, um Geschäftsseiten oder neue Funktionen zu ergänzen. So kann Spring Boot beispielsweise weiterhin die Qualitäts- und Anlagenservices verantworten, während die NocoBase-Anwendung Daten anzeigt, Aktionen übermittelt und Benutzerinteraktionen zusammenführt. Wo Integrationen umgesetzt werden, erfahren Sie unter [Serverseitige Services](../../core/developing-apps/server-business-services.md).

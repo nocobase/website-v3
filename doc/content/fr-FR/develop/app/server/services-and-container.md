@@ -272,7 +272,7 @@ await this.withApp(async ({ app }) => {
 ## Documentation associée
 
 - Machine à états bas niveau du conteneur, identité des tokens et doublures de test : [Conteneur d'injection de dépendances](../../framework/dependency-injection.md)
-- Barrières de phase de `ServiceProvider` et ordre de démarrage/arrêt des trois environnements d'exécution : [Cycle de vie au démarrage](../../framework/startup-lifecycle.md)
-- Index complet des tokens du framework et des plugins officiels : [Tokens de services](../../reference/service-tokens.md)
-- Enregistrement de services côté client et abonnements d'état : [Services et conteneur côté client](../client/services-and-container.md)
+- Barrières de phase de `ServiceProvider` et ordre de démarrage/arrêt des trois environnements d'exécution : [Cycle de vie du démarrage](../../framework/startup-lifecycle.md)
+- Index complet des tokens du framework et des plugins officiels : [Service tokens](../../reference/service-tokens.md)
+- Enregistrement de services côté client et abonnements d'état : [Client › Services et conteneur](../client/services-and-container.md)
 - Définitions de routes HTTP, validation et gardes d'autorisation : [Routes](routes.md), [Autorisation](authorization.md)

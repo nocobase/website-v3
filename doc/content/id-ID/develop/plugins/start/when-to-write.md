@@ -45,6 +45,8 @@ Mulailah dengan membuat dan memasang sebuah aplikasi (lihat [Membuat dan menjala
 
 Plugin adalah salah satu alat pengorganisasian di antara beberapa pilihan lainnya. Halaman dan alur kerja sederhana yang spesifik pada satu aplikasi sebaiknya ditempatkan langsung di dalam aplikasi; fungsi bantu murni atau tipe bersama cocok sebagai modul biasa atau paket utilitas bersama. Pilih plugin ketika Anda menginginkan kapabilitas mandiri yang bersifat opsional (opt-in) dengan batas runtime yang jelas atau untuk penggunaan ulang lintas aplikasi.
 
-- Selanjutnya, ikuti [Menulis plugin pertama Anda](first-plugin.md) untuk membuat kerangka (scaffold) plugin dan mempelajari rute API, halaman, menu, pengujian, serta pendaftaran di aplikasi secara menyeluruh.
-- Setelah menjalankan plugin pertama Anda, tinjau [Struktur plugin](plugin-structure.md) untuk tata letak direktori lengkap, pemetaan kapabilitas, aturan dependensi, dan batas build.
-- Ketika Anda siap berbagi dan mengelola versi lintas aplikasi, baca [Build dan publikasi](../delivery/build-and-publish.md).
+## Langkah selanjutnya
+
+- Buat kerangka plugin dan ikuti alur rute API, halaman, menu, pengujian, serta pendaftaran: [Menulis plugin pertama Anda](first-plugin.md)
+- Pelajari tata letak direktori lengkap, pemetaan kapabilitas, aturan dependensi, dan batas build: [Struktur plugin](plugin-structure.md)
+- Kemas, verifikasi tarball, dan publikasikan plugin lintas aplikasi: [Build dan publikasi](../delivery/build-and-publish.md)

@@ -99,6 +99,6 @@ Khi bạn tắt hoặc gỡ cài đặt một portal trong trình quản lý Por
 
 ## Tài liệu liên quan
 
-- Factory cấu hình hai phía không cần mẫu, quy tắc ghi đè, biến thể động và migration khi nâng cấp: [Phát triển plugin > Mở rộng cấu hình](../../plugins/extensions/configuration.md)
-- Kiến thức cơ bản về cấu hình server và client ở cấp ứng dụng: [Cấu hình server](../../app/server/configuration.md), [Cấu hình client](../../app/client/configuration.md)
+- Factory cấu hình hai phía không cần mẫu, quy tắc ghi đè, biến thể động và migration khi nâng cấp: [Phát triển plugin › Mở rộng cấu hình](../../plugins/extensions/configuration.md)
+- Kiến thức cơ bản về cấu hình server và client ở cấp ứng dụng: [Máy chủ › Cấu hình](../../app/server/configuration.md), [Client › Cấu hình](../../app/client/configuration.md)
 - Điểm vào server và mở rộng cơ sở dữ liệu cho portal: [Mở rộng Server](server.md), [Mở rộng cơ sở dữ liệu](database.md)

@@ -253,9 +253,7 @@ describe('snowflake id generator', () => {
 
 ## 関連ドキュメント
 
-- [データベースマイグレーション](../database/migrations.md)：マイグレーションおよびデータバックフィルで制限付きコンテナ経由の `idGeneratorToken` を再利用する方法
-- [設定](configuration.md)：起動時読み取り専用設定（`bootstrap: true`）、`config.yml`、および環境変数マッピング
-- [サービスとコンテナ](services-and-container.md)：`ServiceProvider` のライフサイクル段階とコンテナトークンの登録および解決
-- [サービストークン一覧](../../reference/service-tokens.md)：コアおよびプラグインのサービストークンのインポートパス早見表
-- [クラスター構成概要](../../../manual/operations/cluster/overview.md)：Enterprise 版のクラスター準備状況画面と稼働インスタンスの状態確認
-- [PM2 クラスターと Docker Compose 複数インスタンス](../../../manual/operations/cluster/pm2-and-docker.md)：複数レプリカ構成での `workerId` 割り当てと本番展開の実践
+- マイグレーションやデータ補完で制限付きコンテナから `idGeneratorToken` を使う：[データベースマイグレーション](../database/migrations.md)
+- 起動時読み取り専用設定（`snowflake.*`）と環境変数マッピング：[設定](configuration.md)
+- `ServiceProvider` ライフサイクル段階とコンテナトークンの解決：[サービスとコンテナ](services-and-container.md)
+- Enterprise クラスター準備確認と複数レプリカの `workerId` 割り当て：[マニュアル › クラスター構成概要](../../../manual/operations/cluster/overview.md)、[マニュアル › PM2 クラスターと Docker Compose 複数インスタンス](../../../manual/operations/cluster/pm2-and-docker.md)

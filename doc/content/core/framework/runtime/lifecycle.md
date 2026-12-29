@@ -1,5 +1,6 @@
 ---
 title: Application startup and lifecycle
+deprecated: true
 ---
 
 Lifecycle stages separate service declarations, asynchronous initialization, consumer startup and cleanup. Apps and plugins share this order, making dependency readiness explicit.

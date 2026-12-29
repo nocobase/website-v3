@@ -1,5 +1,6 @@
 ---
 title: "Muss ich für jede Aufgabe einen Skill auswählen? Was passiert bei Konflikten mit eigenen Skills?"
+deprecated: true
 ---
 
 In der Regel können Sie die fachliche Anforderung beschreiben, ohne jedes Mal manuell einen Skill auszuwählen. Ihr Coding-Agent muss Skill-Erkennung unterstützen und die Skills des Projekts lesen können. Eine automatische Auswahl ist jedoch nicht garantiert. Falls der Agent Projektkonventionen übersieht, weisen Sie ihn ausdrücklich an, die `AGENTS.md` des Projekts sowie den jeweiligen Skill zu lesen, und prüfen Sie das Ausführungsprotokoll.

@@ -2,6 +2,7 @@
 title: Multi-instance deployment
 description: Review shared state and background tasks, add distributed plugins as needed, and run multiple instances with PM2 or Docker Compose.
 minimumEdition: enterprise
+deprecated: true
 ---
 
 To use more CPU cores, distribute requests, or keep serving users when one instance stops, you can run multiple instances of the same application behind a reverse proxy. These instances share a business database and a public URL; they are not separate, unrelated applications.

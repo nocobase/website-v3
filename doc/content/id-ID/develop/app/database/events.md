@@ -313,3 +313,10 @@ Event perubahan Repository hanya dikirimkan **di dalam proses saat ini yang meng
 | `afterCommit` membatalkan validitas [Cache](../server/cache.md) bersama (seperti Redis) | Valid | Cache dibagikan lintas node, dan memadukannya dengan `keys: false` menghindari overhead penguncian baris |
 | `afterCommit` mendorong pesan [Realtime](../server/realtime.md) | Bergantung pada deployment | Menjangkau semua klien terhubung jika layanan realtime dikonfigurasi dengan distribusi lintas node |
 | `afterCommit` membersihkan cache memori dalam proses | Tidak valid | Hanya berlaku pada node yang menangani penulisan sementara node lain menyimpan entri usang; beralihlah ke cache bersama |
+
+## Dokumentasi terkait
+
+- Batas transaksi basis data serta callback `afterCommit` dan `afterRollback`: [Transaksi](transactions.md)
+- Metode penulisan Repository yang memicu peristiwa perubahan: [Membaca dan menulis dengan Repository](repositories.md)
+- Serahkan pekerjaan pasca-commit ke tugas latar belakang atau message broker: [Tugas latar belakang](../server/jobs.md), [Message broker](../server/message-broker.md)
+- Batalkan cache bersama dan kirim pembaruan realtime setelah commit: [Cache](../server/cache.md), [Realtime](../server/realtime.md)

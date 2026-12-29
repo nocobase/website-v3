@@ -240,9 +240,7 @@ export default defineServerPlugins([
 
 ## 次のステップ
 
-- ポータル業務 API 規約、サーバーサービス、ポータル間依存を学ぶ：[サーバー拡張](../extensions/server.md)
-- ポータル画面、メニュー、`PortalLayout`、`usePortalApi()` を設計する：[クライアント拡張](../extensions/client.md)
-- コレクション永続化、名前付き接続のマイグレーションとシードを追加する：[データベース拡張](../extensions/database.md)
-- CLI コマンド、アプリ設定セクション、ポータル多言語スコープを再利用する：[CLI 拡張](../extensions/cli.md)、[設定拡張](../extensions/configuration.md)、[多言語拡張](../extensions/i18n.md)
-- 認可サーフェス、レコード範囲ポリシー、ホスト統合とライフサイクルを整理する：[権限と境界](../permissions-and-isolation.md)、[ライフサイクルとホスト](../lifecycle-and-host.md)
-- テスト作成とアプリ一体のビルド検証を行う：[テスト](../delivery/testing.md)、[ビルドと公開](../delivery/build-and-publish.md)
+- ポータルの業務 API、ドメインサービス、レイアウト、メニューを実装する：[サーバー拡張](../extensions/server.md)、[クライアント拡張](../extensions/client.md)
+- ポータルの DB マイグレーション、設定、多言語、CLI コマンドを追加する：[データベース拡張](../extensions/database.md)、[設定拡張](../extensions/configuration.md)、[多言語拡張](../extensions/i18n.md)、[CLI 拡張](../extensions/cli.md)
+- ポータルの認可境界、データ分離、ホストライフサイクル制御を理解する：[権限と境界](../permissions-and-isolation.md)、[ライフサイクルとホスト](../lifecycle-and-host.md)
+- ポータルのテストを実施し、ビルドと公開へ進む：[テスト](../delivery/testing.md)、[ビルドと公開](../delivery/build-and-publish.md)

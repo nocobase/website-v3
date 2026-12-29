@@ -1,6 +1,7 @@
 ---
 title: Application development overview
 description: Understand the parts of a NocoBase application, how to implement business features, where code belongs, and how to develop with an Agent.
+deprecated: true
 ---
 
 NocoBase Core and its plugins provide the foundations for business applications, including database, server, client, authentication and permission capabilities. Developers can use these capabilities directly and focus on business features without building the infrastructure from scratch.

@@ -1,6 +1,7 @@
 ---
 title: "模板打印"
 description: "使用插件 Skills 在应用中实现 DOCX 模板和 PDF 输出。"
+deprecated: true
 ---
 
 ## 提供的能力

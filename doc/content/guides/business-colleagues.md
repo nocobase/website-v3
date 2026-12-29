@@ -1,6 +1,7 @@
 ---
 title: Bring business colleagues in
 metaDescription: Invite the asset manager to Studio, where they raise requests in business language in My sessions and answer questions, make decisions and accept results in My issues, without installing an agent.
+deprecated: true
 ---
 
 The device stocktake request came from the asset manager, yet you were the one relaying it, answering the questions and accepting the result. This page invites Xu Ning, the asset manager (a business colleague), to join the itam-lite project directly: raising requests in the Studio web interface, answering the agents' business questions and accepting the results in person, without writing code or installing an agent.

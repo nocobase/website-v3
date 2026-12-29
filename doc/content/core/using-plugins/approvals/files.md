@@ -1,6 +1,7 @@
 ---
 title: Approval directory files
 description: "The format of each file in the approval directory approvals/<key>/: approval.json, model.json, flow.json, permissions.json, locales, people files and test cases."
+deprecated: true
 ---
 
 Each approval is a set of text files under `approvals/<key>/` in the application repository, and the directory name is the approval's key. `pnpm nocobase approvals check` checks each file against its format and reports the file, line number and JSON path; the check result is authoritative. This page uses an expense claim approval as the example: the manager approves, finance also approves when the amount is over $1,000, and finally accounts payable gets a copy.

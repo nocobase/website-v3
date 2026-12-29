@@ -1,6 +1,7 @@
 ---
 title: 角色与权限
 metaDescription: 用三个账号分别登录，对照设计文档的权限矩阵检查，让员工只看自己的数据、按钮跟着角色走，并确认接口同样拒绝越权。
+deprecated: true
 ---
 
 这一步对照[设计文档](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md)第 6 节的权限矩阵，换账号逐项检查，发现问题再让 Agent 改。

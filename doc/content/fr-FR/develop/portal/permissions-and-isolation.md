@@ -228,3 +228,9 @@ Avant livraison, effectuez les vérifications suivantes avec un rôle métier or
 2. Avec `portalAccess` activé et aucune page accordée, l'ouverture de `/portals/<key>` est refusée.
 3. Avec l'accès aux pages seul, la page s'ouvre tandis que les requêtes API retournent `403` ; avec les actions métier seules, la page ne peut pas s'ouvrir tandis que les requêtes API continuent de respecter les politiques par ligne.
 4. Après désactivation ou désinstallation du portail, toute requête — y compris celles des administrateurs sans restriction et des clés API existantes — est immédiatement rejetée.
+
+## Documentation associée
+
+- Appliquer les gardes de portail et politiques de données dans les routes et services : [Extensions serveur](extensions/server.md), [Extensions client](extensions/client.md)
+- Machine à états d’installation, activation/désactivation et intégration hôte : [Cycle de vie et hôte](lifecycle-and-host.md)
+- Comparer les frontières d’isolation entre Multi-portal, Multi-app et Multi-tenant : [Quand créer un portail](start/when-to-write.md), [Manuel › Multi-portal](../../manual/platform/multi-portal.md)

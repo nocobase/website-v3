@@ -1,6 +1,7 @@
 ---
 title: When to write a plugin
 description: Use plugins to reuse code or organize features into modules that are easier to install and maintain.
+deprecated: true
 ---
 
 In NocoBase, a plugin packages a feature independently so an App can integrate it as needed. There are two main reasons to write one: **code reuse** and **modular code organization**. Either can be a reason to choose a plugin.

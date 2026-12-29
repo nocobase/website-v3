@@ -228,3 +228,10 @@ const handleCopy = async (orderNo: string) => {
 2. **一覧状態マッピング**：`401`・`403`・`500`・空データ・絞り込み 0 件が `resolveListState` で期待状態になり、`401/403` で旧データが消去されること。
 3. **冪等送信とリカバリー**：`503 REQUEST_TIMEOUT` や応答欠損を模擬し、`pending` と下書き保持・同一 `Idempotency-Key` 再送・成功時の `sessionStorage` 削除を確認すること。
 4. **HTTP 環境フォールバック**：非セキュアコンテキストで `createUuid()` と `copyText()` が機能し、`toaster.show(...)` で通知されること。
+
+## 関連ドキュメント
+
+- サーバー側カスタムルート、Zod 検証、`executeIdempotentMutation` の実装：[ルート](../server/routes.md)
+- 統一レスポンス形式、エラーコード、ページネーション、`Idempotency-Key` 規約：[HTTP API 規約](../../reference/http-api.md)
+- リアルタイムトピック通知で TanStack Query キャッシュを自動更新する：[リアルタイム購読](realtime.md)
+- API 呼び出し前後のセッション状態管理と権限判定：[認証と認可](auth.md)

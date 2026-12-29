@@ -383,11 +383,7 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 
 ## Weiterführende Dokumentation
 
-- [Dateispeicher](../../../manual/foundation/file-storage.md): Administratorübersicht für Datenträger, Nutzungsstatistiken, Berechtigungstrennung und Verbindungsprüfungen
-- [Routen](routes.md): Eigene Geschäfts-APIs, Einbindung von Repository-Routen und sicheres Überschreiben von Plugin-Routen
-- [Authentifizierung](authentication.md) und [Autorisierung](authorization.md): Anmelde-Guards und Datenpolicies auf Datensatzebene für Upload- und private Download-Routen
-- [Konfiguration](configuration.md): Konfigurationsschichten, `config.yml` und Umgebungsvariablen-Zuordnungen, Schwärzung von Secrets und Laufzeit-Konfigurationsspeicher
-- [Datenbankmigrationen](../database/migrations.md): Migrationen und Indizes für Geschäfts-Dateitabellen schreiben
-- [Transaktionen](../database/transactions.md): Grenzen von Datenbanktransaktionen, `afterRollback`-Callbacks und Semantik verschachtelter Savepoints
-- [Deployment](../deployment.md): Anforderungen an gemeinsamen Dateispeicher bei mehreren Instanzen und Body-Größenlimits im Reverse-Proxy
-- [Service-Tokens](../../reference/service-tokens.md): Kurzübersicht der Importpfade für Kern- und Plugin-Service-Tokens
+- Admin-Handbuch für Laufwerksverwaltung, Nutzungsübersicht und Verbindungstests: [Handbuch › Dateispeicher](../../../manual/foundation/file-storage.md)
+- Upload- und private Download-Routen mit Authentifizierung und Autorisierung absichern: [Routen](routes.md), [Autorisierung](authorization.md)
+- Dateitabellen-Migrationen schreiben und Bereinigung bei Transaktions-Rollbacks: [Datenbankmigrationen](../database/migrations.md), [Transaktionen](../database/transactions.md)
+- `drive.disks.*`, Geheimnisschutz und gemeinsame Speichervorgaben im Cluster: [Konfiguration](configuration.md), [Deployment](../deployment.md)

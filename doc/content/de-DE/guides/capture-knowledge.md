@@ -1,6 +1,7 @@
 ---
 title: Methoden und Erfahrung festhalten
 metaDescription: Hinterlegen Sie die Richtlinien zum Asset-Management in der Wissensdatenbank, formulieren Sie die ITAM-Checkliste als Skill und werfen Sie einen Blick auf das von Agenten gepflegte Projektgedächtnis – damit Fachwissen und Arbeitsweisen jeden Wechsel von Personen oder Agenten überdauern.
+deprecated: true
 ---
 
 Die Regeln, die Xu Ning (der Fachkollege) festgelegt hat – etwa die Ausmusterungsfristen oder dass Abweichungen aus Inventuren von einem Menschen bestätigt werden müssen –, sind derzeit über Sitzungen und Kommentare zweier Issues verstreut. Studio bewahrt solches Wissen an drei Orten auf:

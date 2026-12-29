@@ -204,4 +204,9 @@ packages/
 - **不提交到 Git：** `dist/`、`node_modules/`、`storage/`（运行期持久化数据，生成目录不等于可随意删除）、`database/<connection>/collections/`、`.agents/skills/`、`.claude/skills/`、`config.yml`。
 - **应提交到 Git：** `config.example.yml`（不含真实密钥）、`pnpm-lock.yaml`、`pnpm-workspace.yaml`、`.agents/rules/`、`AGENTS.md`、`ai/skills/`、`client/overrides/`、`server/overrides/` 以及外部库的 `database/<connection>/metadata/`。
 
-另见[配置项参考](configuration.md)、[CLI 命令参考](cli.md)与[核心包与插件索引](packages-and-plugins.md)。
+## 相关文档
+
+- 应用源码目录职责、路径别名与日常工程命令：[项目结构](../app/start/project-structure.md)
+- 内置配置分区、环境变量映射与错误码速查：[配置项参考](configuration.md)
+- 完整的 `pnpm nocobase` 命令清单与 JSON 输出规范：[CLI 命令参考](cli.md)
+- 框架核心包职责与官方预装应用插件索引：[核心包与插件索引](packages-and-plugins.md)

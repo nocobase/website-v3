@@ -139,9 +139,9 @@ Setzen Sie anschließend `config.store.type` und `config.notifier.adapter` in `c
 
 ## Weiterführende Dokumentation
 
-- Konfigurationen in Anwendungen deklarieren und lesen: [Server-Konfiguration](../app/server/configuration.md), [Client-Konfiguration](../app/client/configuration.md)
-- Vorlagenfreie Plugin-Konfiguration, dynamische Varianten und Migrationen: [Konfigurationserweiterungen](../plugins/extensions/configuration.md)
-- Produktive Einrichtung von `config.yml` und Rotation der Master-Keys: [Anwendungskonfiguration](../../manual/operations/configuration.md)
+- Konfigurationen in Anwendungen deklarieren und lesen: [Server › Konfiguration](../app/server/configuration.md), [Client › Konfiguration](../app/client/configuration.md)
+- Vorlagenfreie Plugin-Konfiguration, dynamische Varianten und Migrationen: [Plugins entwickeln › Konfigurationserweiterungen](../plugins/extensions/configuration.md)
+- Produktive Einrichtung von `config.yml` und Rotation der Master-Keys: [Handbuch › Anwendungskonfiguration](../../manual/operations/configuration.md)
 - Alle 29 Abschnitte der Standardvorlage, Kapazitätsgrenzen und Fehlercodes: [Konfigurationsreferenz](../reference/configuration.md)
 - Zweistufiger Serverstart und Phasenbarrieren: [Start-Lebenszyklus](startup-lifecycle.md)
 - Drei-Laufzeiten-Plugin-Konfiguration und Beitragsassemblierung: [Plugin-Assemblierung](plugin-assembly.md)

@@ -1,6 +1,7 @@
 ---
 title: Publish an application release
 description: Rebuild after changing your code, then update the existing application using its original deployment method.
+deprecated: true
 ---
 
 Publishing a new application release means rebuilding verified code and updating the existing production application with Docker or PM2 (app-installer). Keep the production database, runtime configuration and file storage. The application URL usually stays the same.

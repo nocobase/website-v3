@@ -1,6 +1,7 @@
 ---
 title: Develop portals
 metaDescription: Explore the portal package, declare pages, permissions and navigation with definePortalRoutes, customize the layout, and define and call portal endpoints with definePortalApiRoutes.
+deprecated: true
 ---
 
 Add a Materials page and its API to the Inventory portal from the [quick start](quickstart.md) (`@nocobase/app-portal-inventory` at `/portals/inventory`). A portal is a local package built and deployed with the application. Follow shadcn/ui conventions for pages and reuse existing application components and the NocoBase UI Library.

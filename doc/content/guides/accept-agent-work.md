@@ -1,6 +1,7 @@
 ---
 title: Accept the agent's work
 metaDescription: Using a "needed by" date on device requests as the example, run it yourself with existing data, and send it back with steps to reproduce and the expected result when something is wrong.
+deprecated: true
 ---
 
 This chapter adds a "needed by" date to device requests and goes through acceptance and sending work back.

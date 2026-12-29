@@ -230,3 +230,10 @@ Berikan `--json` ke perintah mana pun yang mendukungnya (atau atur `NOCOBASE_CON
 - **Nilai `status`:** `success`, `success-noop` (pratinjau atau tidak ada yang perlu diubah), `partial-success` (periksa `warnings` dan item tersisa), atau `failure` (periksa `error.code`, `error.suggestions`, dan `error.details`).
 - **Kode keluar:** `0` untuk berhasil, `1` untuk kegagalan runtime, `2` untuk penggunaan tidak valid (seperti `INVALID_USAGE`, `FORCE_REQUIRED`, atau `CONFIG_SHADOWED`).
 - **Diagnostik:** Atur `NOCOBASE_CLI_DEBUG=1` untuk mencetak detail galat mendasar yang tersensor ke stderr saat memecahkan kegagalan. Periksa `pnpm nocobase commands --json` untuk memastikan perintah mana saja yang mendukung `--json`, `--dry-run`, dan `--force` (perintah passthrough `dev`, `build`, dan `start` tidak mengeluarkan amplop JSON).
+
+## Dokumentasi terkait
+
+- Tulis perintah pemeliharaan kustom aplikasi di bawah `cli/commands/`: [Menulis perintah aplikasi](../app/cli/app-commands.md)
+- Ekspos API bisnis sebagai CLI bermerek untuk pengguna akhir: [CLI aplikasi](../app/cli/app-cli.md)
+- Sediakan perintah CLI, hook build, dan hook dev dari plugin: [Pengembangan plugin › Ekstensi CLI](../plugins/extensions/cli.md)
+- Bagian konfigurasi bawaan, variabel lingkungan, dan kode galat `CONFIG_*`: [Referensi konfigurasi](configuration.md)

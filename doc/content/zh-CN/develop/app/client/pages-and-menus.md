@@ -199,3 +199,10 @@ export default defineClientRouteComponentOverrides([
 | `navigation` | 页面 / 分组 | `{ title, icon?, order?, badge?, hidden? }` |
 | `parent` | 跨包挂载项 | 目标分组或布局页的 `routeId`（设置区裸名指向共享分类） |
 | `category` / `kind` / `submenu` / `defaultOpen` | 设置区纯分组 | 顶层分类用 `category: true`；子分组用 `kind: 'module' | 'submenu'` |
+
+## 相关文档
+
+- 基于 shadcn 规范与 NocoBase UI Library 业务区块构建页面：[前端组件](components.md)
+- 配置页面认证与权限守卫，并在组件内按权限控制交互：[认证与授权](auth.md)
+- 为导航标题、面包屑与页面文案配置前端多语言：[多语言](i18n.md)
+- 面向管理员与应用使用者的界面区域与菜单编排说明：[使用手册 › 页面与菜单](../../../manual/foundation/pages-and-menus.md)

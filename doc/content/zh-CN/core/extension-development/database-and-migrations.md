@@ -1,6 +1,7 @@
 ---
 title: 数据库资源与迁移
 description: 为插件声明迁移和 Seed 目录，接入应用默认连接，并验证资源构建、安装和升级。
+deprecated: true
 ---
 
 插件通过 Server 声明提供迁移和 Seed，由安装它的应用统一执行。下面以 `notice-data` 插件的公告分类字典为例；建模、Context 和执行规则与应用共用，详细用法见[数据表与字段](../framework/database/schema.md)、[数据库迁移](../framework/database/migrations.md)和[初始数据](../framework/database/seeds.md)。

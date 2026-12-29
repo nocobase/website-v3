@@ -268,4 +268,4 @@ export const crmOrderRoutes = defineRepositoryApiRoutes({
 - Driver cơ sở dữ liệu chính, tham số kết nối và giới hạn phiên bản: [Kết nối cơ sở dữ liệu và dialect](connections-and-dialects.md)
 - Định nghĩa lược đồ, migration và dữ liệu khởi tạo: [Collection và trường dữ liệu](collections.md), [Migration cơ sở dữ liệu](migrations.md), [Seed và dữ liệu mẫu](seeds.md)
 - Đọc ghi Repository, chính sách phân quyền và giao dịch: [Đọc và ghi dữ liệu với Repository](repositories.md), [Giao dịch](transactions.md)
-- Mở API dữ liệu và cấu hình máy chủ: [Routes](../server/routes.md), [Cấu hình](../server/configuration.md)
+- Mở API dữ liệu và cấu hình máy chủ: [Định tuyến](../server/routes.md), [Máy chủ › Cấu hình](../server/configuration.md)

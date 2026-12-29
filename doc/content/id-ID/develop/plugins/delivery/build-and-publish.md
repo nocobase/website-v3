@@ -120,3 +120,10 @@ pnpm build
 ```
 
 Untuk rilis berikutnya, naikkan `version` dan publikasikan versi baru alih-alih menimpa versi yang sudah dipublikasikan. Aplikasi pengguna melakukan upgrade dengan `pnpm nocobase plugin update`, lalu melakukan build ulang dan deploy ulang (lihat [Referensi CLI](../../reference/cli.md)).
+
+## Dokumentasi terkait
+
+- Jalankan pengujian plugin dan daftar periksa sebelum publikasi: [Pengujian](testing.md)
+- Metadata paket, `publishConfig.exports`, dan aturan daftar `files`: [Struktur plugin](../start/plugin-structure.md)
+- Sertakan AI Skills di dalam paket plugin yang dipublikasikan: [Plugin Skills](plugin-skills.md)
+- Perintah di aplikasi konsumen (`plugin register`, `plugin update`, `plugin inspect`): [Referensi CLI](../../reference/cli.md)

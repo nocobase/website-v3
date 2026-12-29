@@ -28,6 +28,12 @@ Vingt-deux outils de développement majeurs sont pris en charge nativement (dont
 2. **Installer et enregistrer sur la machine cible** : transmettez le prompt généré à un agent sur l'hôte afin qu'il vérifie **Node.js 24+**, l'authentification des outils et la configuration du démon (`launchd` sur macOS / `systemd` sur Linux), ou exécutez l'installateur en une ligne sur `macOS`, `Linux` ou `Windows (WSL)`.
 3. **Activer l'agent de code** : une fois en ligne, l'hôte remonte automatiquement ses outils de code authentifiés et leurs modèles disponibles. Ouvrez **[System settings › AI › Agents](business-agents.md)**, cliquez sur **Add agent**, choisissez **Coding Agent**, puis cochez l'outil et le modèle à exposer.
 
+> [!WARNING] Préparer la CLI applicative
+> Un runtime affiché en ligne indique seulement que l'hôte est connecté. Pour traiter une conversation, un agent de code en ligne installe aussi le paquet de la CLI applicative depuis votre application. Si ce paquet manque, la conversation échoue avant toute réponse avec `cliUnavailable`.
+>
+> - **Production** : `pnpm build` empaquette automatiquement la CLI applicative.
+> - **Développement local** : `pnpm dev` ne l'empaquette pas. Exécutez d'abord `pnpm nocobase cli build --universal` à la racine de l'application ; aucun redémarrage de l'application n'est ensuite nécessaire.
+
 ## Garde-fous d'exploitation
 
 - **Suivi de quota et mise en pause automatique** : les outils qui exposent leurs fenêtres d'utilisation affichent en direct le taux de consommation et l'heure de réinitialisation ; définissez un seuil **Pause at** (`1–100%`) par outil pour interrompre la prise de nouvelles exécutions jusqu'à la réinitialisation du quota.
@@ -41,4 +47,5 @@ Vingt-deux outils de développement majeurs sont pris en charge nativement (dont
 - Connecter des LLM cloud et locaux pour les Chat Agents et la Base de connaissances : [Services de modèles](models.md)
 - Définir les tarifs ou les règles d'abonnement à `0 $` pour les outils de code : [Consommation et tarification](usage.md)
 - Maintenir des procédures (SOP) et règles partagées lues par les agents en ligne : [Skills](skills.md)
-- Guide développeur pour l'intégration des runtimes : [Développer › Plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md)
+- Installer et utiliser la CLI applicative, ou se connecter via MCP : [CLI et MCP](cli-and-mcp.md)
+- Guide développeur pour configurer, empaqueter et distribuer la CLI applicative : [Développer › CLI applicative](../../develop/app/cli/app-cli.md)

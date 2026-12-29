@@ -1,5 +1,6 @@
 ---
 title: File storage and drivers
+deprecated: true
 ---
 
 `@nocobase/drive` provides storage drivers. The host exposes a manager through `driveManagerToken` from `@nocobase/app-server/drive`. The file plugin adds records, uploads, downloads and access control.

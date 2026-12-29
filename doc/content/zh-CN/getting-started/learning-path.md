@@ -1,6 +1,7 @@
 ---
 title: 学习路径
 metaDescription: "查看文档站全貌，按应用开发、Studio 协作、完整项目和部署维护选择阅读路线。"
+deprecated: true
 ---
 
 ## 文档全貌

@@ -101,7 +101,7 @@ Melden Sie jede abgeschickte Aktion über `useToaster()` aus `@nocobase/app-clie
 
 ### Verträge für RouteDialog, RouteDrawer und RouteChildPage
 
-Unterrouten mit `presentation: { kind: 'dialog' | 'drawer' | 'child-page' }` müssen eine einzelne stabile Wurzelkomponente `<RouteDialog>`, `<RouteDrawer>` oder `<RouteChildPage>` rendern und können den Overlay-Zustand über `useRouteOverlay()` auslesen. Globale React Provider und seitliche Layout-Panels finden Sie unter [Services und Container](services-and-container.md) sowie [Seiten und Menüs](pages-and-menus.md).
+Unterrouten mit `presentation: { kind: 'dialog' | 'drawer' | 'child-page' }` müssen eine einzelne stabile Wurzelkomponente `<RouteDialog>`, `<RouteDrawer>` oder `<RouteChildPage>` rendern und können den Overlay-Zustand über `useRouteOverlay()` auslesen. Globale React-Context-Wrapper und seitliche Layout-Panels finden Sie unten unter [Globale React Provider](#globale-react-provider) sowie bei den Layout-Erweiterungen unter [Seiten und Menüs](pages-and-menus.md).
 
 ### Automatischer DiscardScope und Wertevergleich in FeedbackForm
 
@@ -132,6 +132,45 @@ export default function EditOrderDialog() {
 
 **Verdrahten Sie niemals manuell einen zweiten `AlertDialog` zusammen mit `useNavigationGuard` und `beforeClose` innerhalb von `<RouteDialog>`**: Das kollidiert mit dem integrierten `DiscardScope` und löst doppelte Verwerfen-Bestätigungen aus.
 
+## Globale React Provider
+
+Wenn Sie den gesamten Komponentenbaum der Anwendung mit einem gemeinsamen React Context, einem globalen Overlay-Host oder einer Error Boundary umschließen möchten, registrieren Sie diesen in `client/react-providers.ts` über `defineClientReactProviders()` (seitenübergreifende Nicht-React-Geschäftsservices und Start-/Stopp-Ressourcen gehören in `client/service-provider.ts`; siehe [Services und Container](services-and-container.md)).
+
+Behalten Sie beim Hinzufügen eigener Wrapper-Komponenten stets die integrierten Einträge `theme` (Ebene `'root'`) und `toaster` (Ebene `'application'`) der Vorlage bei:
+
+```ts
+// client/react-providers.ts
+import {
+  defineClientReactProviders,
+  type AppClientReactProviderDefinition,
+} from '@nocobase/app-client/plugins';
+
+import { Toaster } from '#components/ui/toast';
+
+import { WorkspaceUiProvider } from './providers/workspace-ui-provider.js';
+import { AppThemeProvider } from './theme/theme-provider.js';
+
+export const reactProviders: readonly AppClientReactProviderDefinition[] =
+  defineClientReactProviders([
+    { name: 'theme', layer: 'root', component: AppThemeProvider },
+    // Einziger Toast-Host der Vorlage; Seiten dürfen keinen zweiten Toaster einbinden
+    { name: 'toaster', layer: 'application', component: Toaster },
+    {
+      name: 'workspace-ui',
+      layer: 'application',
+      component: WorkspaceUiProvider,
+    },
+  ]);
+
+export default reactProviders;
+```
+
+`<AppClientRoot>` rendert den Komponentenbaum fest von außen nach innen: `<BrowserRouter>` -> `<ClientApplicationContext.Provider>` / `<NavigationGuardProvider>` -> feste Vorlagen-Wrapper (`AppI18nProvider`, `AppSidebarPreferenceProvider`) -> nach Ebenen sortierte `reactProviders` (`'root'` -> `'application'` -> `'extension'`) -> **`<RoutesQueryClientProvider>`** -> `<AppRouter>`. Beachten Sie bei `client/react-providers.ts` drei strikte Regeln:
+
+- **Ebenen-Isolation**: Anwendungscode darf nur `layer: 'root'` (z. B. globales Theme oder Error Boundary) oder `layer: 'application'` (Standardebene, etwa für `toaster` und UI-Kontexte) verwenden. `'extension'` ist ausschließlich Client-Plugins vorbehalten (z. B. Authentifizierungs- und Autorisierungs-Provider); Ebenenverstöße werfen beim Start einen Fehler.
+- **Topologische Sortierung innerhalb derselben Ebene**: Mit `before` und `after` steuern Sie die Schachtelung innerhalb derselben Ebene über die vollständige paketqualifizierte ID (`<packageName>:<name>`). Ebenenübergreifende Verweise und Zyklen führen zu einem Startfehler (Details zum Sortieralgorithmus unter [Plugin-Assemblierung](../../framework/plugin-assembly.md)).
+- **Router- und Container-Hooks funktionieren, Seiten-Query-Caches nicht**: Da `<BrowserRouter>` und `<ClientApplicationContext.Provider>` außen liegen, können Sie in einem React Provider sicher `useService()`, Übersetzungs-Hooks und React-Router-Hooks verwenden. `<RoutesQueryClientProvider>` liegt jedoch ganz innen um die Routen (und wird bei einem Sitzungswechsel neu gemountet), sodass kein React Provider den TanStack-Query-Cache von Routenseiten lesen kann — nutzen Sie für routenübergreifende Daten einen Client-Service oder Komponenten innerhalb der Routen.
+
 ## NocoBase UI Library nutzen und Komponenten-Quellcode pflegen
 
 ### Registry-Konfiguration, Blöcke hinzufügen und devDependencies verwalten
@@ -159,3 +198,10 @@ Die folgenden **7** Dateien in `client/components/ui/` enthalten NocoBase-Integr
 7. **`sidebar.tsx`** (exportiert `SidebarExpandedScope`, erforderlich für den Dialogmodus der persönlichen Einstellungen)
 
 Prüfen Sie bei Upgrades von Upstream-Primitives die Änderungen mit `pnpm exec shadcn diff <name>`, führen Sie sie manuell zusammen und verifizieren Sie das Ergebnis mit `pnpm lint` und `pnpm test`.
+
+## Weiterführende Dokumentation
+
+- Semantische Theme-Tokens, Hell-/Dunkelmodus und Dichtevoreinstellungen: [Themes und Stile](themes-and-styles.md)
+- Routen, Layouts, Dialoge, Drawer und Menüeinträge registrieren: [Seiten und Menüs](pages-and-menus.md)
+- Komponentenbeschriftungen, Toast-Meldungen und Leerzustände übersetzen: [Internationalisierung](i18n.md)
+- Überblick über die Blöcke und Nutzung der NocoBase UI Library: [Handbuch › UI-Komponentenbibliothek](../../../manual/foundation/ui-components.md)

@@ -1,5 +1,6 @@
 ---
 title: React Provider 的注册与挂载
+deprecated: true
 ---
 
 React Provider 为页面树提供上下文，例如表单状态、主题或共享交互。它是接收 `children` 的 React 组件，和注册应用服务的 ServiceProvider 各有职责。

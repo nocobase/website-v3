@@ -313,3 +313,10 @@ Les événements de modification Repository ne sont délivrés **qu'au sein du p
 | `afterCommit` invalide un [Cache](../server/cache.md) partagé (tel que Redis) | Valide | Le cache est partagé entre nœuds, et l'association avec `keys: false` évite le coût de verrouillage des lignes |
 | `afterCommit` diffuse des messages [Temps réel](../server/realtime.md) | Dépend du déploiement | Atteint tous les clients connectés lorsque le service temps réel est configuré avec une distribution inter-nœuds |
 | `afterCommit` vide un cache mémoire interne au processus | Invalide | Ne prend effet que sur le nœud ayant traité l'écriture tandis que les autres nœuds conservent des entrées obsolètes ; basculez sur un cache partagé |
+
+## Documentation associée
+
+- Frontières de transaction et callbacks `afterCommit` / `afterRollback` : [Transactions](transactions.md)
+- Méthodes d’écriture Repository qui déclenchent les événements de changement : [Lire et écrire avec Repository](repositories.md)
+- Déléguer de façon fiable les traitements post-commit aux tâches ou au courtier de messages : [Tâches en arrière-plan](../server/jobs.md), [Courtier de messages](../server/message-broker.md)
+- Invalider le cache partagé et diffuser des mises à jour temps réel après validation : [Cache](../server/cache.md), [Temps réel](../server/realtime.md)

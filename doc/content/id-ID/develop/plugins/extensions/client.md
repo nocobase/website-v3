@@ -188,6 +188,6 @@ pnpm --filter @nocobase/app-plugin-help-center check
 
 ## Dokumentasi terkait
 
-- Panduan client inti: [Halaman dan menu](../../app/client/pages-and-menus.md), [Layanan dan container Client](../../app/client/services-and-container.md), [Komponen](../../app/client/components.md)
+- Panduan client inti: [Halaman dan menu](../../app/client/pages-and-menus.md), [Klien › Layanan dan kontainer](../../app/client/services-and-container.md), [Komponen frontend](../../app/client/components.md)
 - Ekstensi plugin pendamping: [Ekstensi Server](server.md), [Ekstensi konfigurasi](configuration.md), [Ekstensi internasionalisasi](i18n.md)
 - Halaman yang dapat di-eject dan tata letak: [Kustomisasi kode sumber](../delivery/source-customization.md), [Struktur plugin](../start/plugin-structure.md)

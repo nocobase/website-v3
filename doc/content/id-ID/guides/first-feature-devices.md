@@ -1,6 +1,7 @@
 ---
 title: "Fitur pertama: daftar perangkat"
 metaDescription: "Minta agen membangun daftar perangkat dari dokumen desain, coba langsung di aplikasi yang berjalan, lalu minta penyesuaian."
+deprecated: true
 ---
 
 Langkah pertama dalam dokumen desain adalah daftar perangkat. Kebutuhannya sudah tertulis di [dokumen desain](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md), sehingga prompt cukup merujuk ke sana.

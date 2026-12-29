@@ -1,5 +1,6 @@
 ---
 title: Worker threads
+deprecated: true
 ---
 
 Handlers for [background jobs](jobs.md) and [task queues](task-queues.md) run on the main thread by default. A long synchronous computation in a handler blocks the event loop, and the application cannot answer other requests until it ends. `@nocobase/jobs` and `@nocobase/queue` both provide `createWorker`, which runs such work in a Node.js Worker thread while keeping the existing submission, retry and shutdown flow. Both are built on `@nocobase/worker-thread` and require Node.js 24 or later.

@@ -480,11 +480,7 @@ Nach der Registrierung konfigurieren Sie `type: sms`, `service: acme` sowie den 
 
 ## Weiterführende Dokumentation
 
-- [Hintergrundjobs](jobs.md): Der Executor und die Enterprise-Redis-Multi-Instanz-Einrichtung hinter asynchroner Benachrichtigungszustellung und begrenzten Wiederholungen
-- [Realtime](realtime.md): WebSocket-Invalidierungssignale für Live-Zähler ungelesener Nachrichten im In-App-Posteingang
-- [Konfiguration](configuration.md): `defineConfigVariant`, Secret-Schwärzung und Live-Aktualisierungen der Online-Konfiguration
-- [Autorisierung](authorization.md): Zugriffskontrolle für die Einstellungsressource `notification`
-- [Internationalisierung](i18n.md): Serverseitiges Rendern von Benachrichtigungen und Client-Sprachressourcen
-- [Service-Tokens](../../reference/service-tokens.md): Kurzreferenz der Importpfade für Benachrichtigungs- und Mailer-Service-Tokens
-- [Benachrichtigungen](../../../manual/foundation/notifications.md): Administratorleitfaden für integrierte Kanäle, Vorlagenvorschau, Zustellprotokolle und persönliche Einstellungen
-- [E-Mail](../../../manual/foundation/mail.md): Eigenständiges Postfach-Synchronisations-Plugin für persönliche und Team-E-Mail-Verläufe
+- Hintergrundjob-Ausführung und Redis-Backend für asynchrone Benachrichtigungszustellung: [Hintergrundjobs](jobs.md)
+- WebSocket-Invalidierungsereignisse für Live-Updates der In-App-Benachrichtigungen: [Realtime](realtime.md)
+- Dynamische Kanalvarianten (`defineConfigVariant`) und Rendering in der Empfängersprache: [Konfiguration](configuration.md), [Internationalisierung](i18n.md)
+- Admin-Handbuch zu integrierten Kanälen, Vorlagen und dem eigenständigen E-Mail-Plugin: [Handbuch › Benachrichtigungen](../../../manual/foundation/notifications.md), [Handbuch › E-Mail](../../../manual/foundation/mail.md)

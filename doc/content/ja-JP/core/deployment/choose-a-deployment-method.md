@@ -1,6 +1,7 @@
 ---
 title: デプロイ方法を選ぶ
 description: Docker または PM2（app-installer）で本番アプリを独立してデプロイし、実行時の設定、永続データ、以降の更新を分けて管理します。
+deprecated: true
 ---
 
 アプリを開発してテストしたら、Docker または PM2 で自社のサーバーの本番環境に独立してデプロイします。Docker はアプリをコンテナで動かします。PM2 は Node.js のプロセスを監視し、app-installer がインストールと更新を担います。

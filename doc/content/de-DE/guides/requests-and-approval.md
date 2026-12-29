@@ -1,6 +1,7 @@
 ---
 title: Geräteanträge und Freigabe
 metaDescription: Mitarbeiter stellen Geräteanträge, genehmigungspflichtige Anträge gehen an einen Asset-Manager, und der IT-Support gibt das Gerät aus und trägt es im Verzeichnis ein; Workflow und Benachrichtigungen nutzen die fertigen Core-Plugins.
+deprecated: true
 ---
 
 Dieses Kapitel setzt Schritt 2 des [Design-Dokuments](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md) um: Mitarbeiter reichen Geräteanträge ein; Anträge auf Laptops und Mobiltelefone sowie Anträge von Personen, die bereits die maximale Geräteanzahl besitzen, gehen zur Freigabe an einen Asset-Manager; danach gibt der IT-Support das Gerät aus, und das Verzeichnis trägt den Benutzer automatisch ein.

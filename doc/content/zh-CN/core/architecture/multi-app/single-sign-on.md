@@ -1,5 +1,6 @@
 ---
 title: 统一登录与业务权限
+deprecated: true
 ---
 
 ## 平台身份与子应用账号

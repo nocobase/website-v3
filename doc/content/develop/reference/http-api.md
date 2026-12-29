@@ -251,11 +251,9 @@ export async function loadAnnouncements(api: ApiClient) {
 
 See [Routes](../app/server/routes.md), [Reading and writing with Repository](../app/database/repositories.md), [Server extensions](../plugins/extensions/server.md) and [Configuration reference](configuration.md).
 
-## Related docs
+## Related documentation
 
-- [Routes](../app/server/routes.md): end-to-end guide for custom server routes, middleware and Repository endpoints.
-- [API requests](../app/client/api-requests.md): calling APIs from the client with `useApiClient()`, TanStack Query and `useSubmission()`.
-- [Dependency injection container](../framework/dependency-injection.md): `ServiceContainer`, `ServiceProvider` lifecycle hooks and client/server DI.
-- [Service tokens](service-tokens.md): reference index of public framework and built-in plugin service tokens.
-- [Reading and writing with Repository](../app/database/repositories.md): `databaseManagerToken`, Repository queries, writes, transactions and permission policies.
-- [CLI reference](cli.md): `pnpm nocobase` commands, including `openapi check` and `openapi export`.
+- Full server workflow for custom routes, middleware, validation, and Repository endpoints: [Routes](../app/server/routes.md)
+- Call APIs from React with `useApiClient()`, TanStack Query, and idempotent submissions: [API requests](../app/client/api-requests.md)
+- Query, write, transactions, and policy scoping behind Repository endpoints: [Reading and writing with Repository](../app/database/repositories.md)
+- OpenAPI contract validation and export commands (`openapi check`, `openapi export`): [CLI reference](cli.md)

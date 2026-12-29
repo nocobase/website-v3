@@ -253,9 +253,7 @@ describe('snowflake id generator', () => {
 
 ## Weiterführende Dokumentation
 
-- [Datenbankmigrationen](../database/migrations.md): Wiederverwendung von `idGeneratorToken` über den eingeschränkten Container in Migrationen und Backfills
-- [Konfiguration](configuration.md): Reine Bootstrap-Konfiguration (`bootstrap: true`), `config.yml` und Umgebungsvariablen-Zuordnung
-- [Services und Container](services-and-container.md): Lebenszyklusphasen von `ServiceProvider` sowie Registrierung und Auflösung von Container-Tokens
-- [Service-Tokens](../../reference/service-tokens.md): Kurzreferenz der Importpfade für Kern- und Plugin-Service-Tokens
-- [Überblick über Cluster-Deployments](../../../manual/operations/cluster/overview.md): Enterprise-Seite zur Cluster-Tauglichkeit und Diagnose laufender Instanzen
-- [PM2-Cluster und Docker Compose](../../../manual/operations/cluster/pm2-and-docker.md): Zuweisung von `workerId` über mehrere Replikate und Rollout-Praxis
+- `idGeneratorToken` in Datenbankmigrationen und Backfills wiederverwenden: [Datenbankmigrationen](../database/migrations.md)
+- Schreibgeschützte Bootstrap-Konfiguration (`snowflake.*`) und Umgebungsvariablen: [Konfiguration](configuration.md)
+- `ServiceProvider`-Lebenszyklusphasen und Auflösung von Container-Tokens: [Services und Container](services-and-container.md)
+- Automatische `workerId`-Zuweisung und Instanzdiagnose im Cluster: [Handbuch › Überblick über Cluster-Deployments](../../../manual/operations/cluster/overview.md), [Handbuch › PM2-Cluster und Docker Compose](../../../manual/operations/cluster/pm2-and-docker.md)

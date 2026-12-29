@@ -101,7 +101,7 @@ import { PageHeader } from '#components/page-header';
 
 ### RouteDialog、RouteDrawer、RouteChildPage の契約
 
-`presentation: { kind: 'dialog' | 'drawer' | 'child-page' }` の子ルートでは、単一の安定した `<RouteDialog>`・`<RouteDrawer>`・`<RouteChildPage>` ルートを返し、必要に応じて `useRouteOverlay()` を参照します。グローバル React Providers とレイアウトサイドパネルは [サービスとコンテナ](services-and-container.md) および [ページとメニュー](pages-and-menus.md) を参照してください。
+`presentation: { kind: 'dialog' | 'drawer' | 'child-page' }` の子ルートでは、単一の安定した `<RouteDialog>`、`<RouteDrawer>`、`<RouteChildPage>` ルートを返し、必要に応じて `useRouteOverlay()` を参照します。グローバル React Context の注入やレイアウトサイドパネルについては、下記の [グローバル React Provider](#グローバル-react-provider) および [ページとメニュー](pages-and-menus.md) のレイアウト拡張を参照してください。
 
 ### 自動 DiscardScope と FeedbackForm による差分判定
 
@@ -132,6 +132,45 @@ export default function EditOrderDialog() {
 
 **`<RouteDialog>` 内に独自の `AlertDialog`・`useNavigationGuard`・`beforeClose` を二重実装しないでください**。組み込み `DiscardScope` と競合し、確認ダイアログが 2 回連続表示されます。
 
+## グローバル React Provider
+
+アプリ全体のコンポーネントツリーの外側を共有 React Context やグローバルオーバーレイホスト、ErrorBoundary などでラップしたい場合は、`client/react-providers.ts` で `defineClientReactProviders()` を使って宣言します（ページ横断の非 React 業務サービスや起動・終了リソースは `client/service-provider.ts` で管理します。詳細は [サービスとコンテナ](services-and-container.md) を参照してください）。
+
+カスタムのラッパーコンポーネントを追加する際は、デフォルトテンプレート組み込みの `theme`（`'root'` レイヤー）と `toaster`（`'application'` レイヤー）を必ず残してください。
+
+```ts
+// client/react-providers.ts
+import {
+  defineClientReactProviders,
+  type AppClientReactProviderDefinition,
+} from '@nocobase/app-client/plugins';
+
+import { Toaster } from '#components/ui/toast';
+
+import { WorkspaceUiProvider } from './providers/workspace-ui-provider.js';
+import { AppThemeProvider } from './theme/theme-provider.js';
+
+export const reactProviders: readonly AppClientReactProviderDefinition[] =
+  defineClientReactProviders([
+    { name: 'theme', layer: 'root', component: AppThemeProvider },
+    // テンプレート唯一の Toast ホスト。ページ側で 2 つ目の Toaster をマウントしないでください
+    { name: 'toaster', layer: 'application', component: Toaster },
+    {
+      name: 'workspace-ui',
+      layer: 'application',
+      component: WorkspaceUiProvider,
+    },
+  ]);
+
+export default reactProviders;
+```
+
+`<AppClientRoot>` が描画するコンポーネントツリーは外側から内側へ `<BrowserRouter>` → `<ClientApplicationContext.Provider>` / `<NavigationGuardProvider>` → テンプレート固定層（`AppI18nProvider`、`AppSidebarPreferenceProvider`）→ レイヤー順の `reactProviders`（`'root'` → `'application'` → `'extension'`）→ **`<RoutesQueryClientProvider>`** → `<AppRouter>` の順に固定されています。`client/react-providers.ts` を記述する際は次の 3 つの制約を守ってください。
+
+- **レイヤー分離**：アプリコードが宣言できるのは `layer: 'root'`（グローバルテーマやエラー境界など）と `layer: 'application'`（既定レイヤー、`toaster` や業務 UI コンテキスト）のみです。`'extension'` はクライアントプラグイン専用（認証・認可 Provider など）であり、レイヤー違反は起動時に例外になります。
+- **同一レイヤー内のトポロジカルソート**：`before` と `after` で同一レイヤー内のネスト順を指定できます。対象は完全なパッケージ修飾 ID（`<packageName>:<name>`）で記述し、別レイヤー参照や循環依存は起動時エラーになります（並べ替え規則の詳細は [プラグインのアセンブリ仕組み](../../framework/plugin-assembly.md) を参照）。
+- **ルーターとコンテナの Hooks は使えるが、ページの Query キャッシュは参照不可**：`<BrowserRouter>` と `<ClientApplicationContext.Provider>` が外側にあるため、React Provider 内で `useService()`、翻訳 Hooks、React Router Hooks は安全に利用できます。一方、`<RoutesQueryClientProvider>` はすべての `reactProviders` の最内層に配置される（さらにセッション切替時に再マウントされてクリアされる）ため、React Provider 内部からルートページの TanStack Query キャッシュを読み取ることはできません。ルート横断のデータ共有にはクライアントサービスかルート内コンポーネントを使用してください。
+
 ## NocoBase UI Library の利用とコンポーネント保守
 
 ### Registry 設定、ブロック追加、devDependencies 管理
@@ -159,3 +198,10 @@ yes n | pnpm exec shadcn add @nocobase/auth-forms
 7. **`sidebar.tsx`**（個人設定ダイアログモードで必須の `SidebarExpandedScope` を公開）
 
 上流更新を取り込む際は `pnpm exec shadcn diff <name>` で差分を確認し、手動マージのうえ `pnpm lint` と `pnpm test` で検証してください。
+
+## 関連ドキュメント
+
+- セマンティックテーマトークン、ライト/ダーク対応、密度プリセット：[テーマとスタイル](themes-and-styles.md)
+- ページルート、レイアウト、ダイアログやドロワー表示、メニュー登録：[ページとメニュー](pages-and-menus.md)
+- コンポーネント文言、トースト通知、空状態の多言語対応：[多言語対応](i18n.md)
+- NocoBase UI コンポーネントライブラリの概要と利用ガイド：[マニュアル › UI コンポーネントライブラリ](../../../manual/foundation/ui-components.md)

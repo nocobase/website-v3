@@ -521,7 +521,7 @@ export default migration;
 
 - Never rename a plaintext path directly into a secret path (startup will fail with `CONFIG_STORE_UNSEALABLE`). `seedConfigStoreEntries()` ignores `null` / `undefined` values, is idempotent by default (skipping existing keys unless `{ overwrite: true }` is passed), and aborts with `CONFIG_SECRET_REQUIRES_SEALED_STORE` if `secret: true` is used when `secrets.keys` is not ready.
 
-## Verification checklist and related documentation
+## Verification checklist
 
 Before publishing a plugin, cover three categories of tests:
 
@@ -529,10 +529,9 @@ Before publishing a plugin, cover three categories of tests:
 2. **Client merging and type-safety tests**: verify `plugin config < host client/config/ < server client.*` precedence, `formatTitle` hook overrides, `ClientAppConfig` path autocompletion, and `app.config.public` isolation.
 3. **Conflict and takeover tests**: verify startup fails when two plugins claim the same section without `replaces`, deterministic takeover with `replaces` regardless of registration order, and host `server/config/` always retaining top override precedence.
 
-Related documentation:
+## Related documentation
 
-- Application configuration guides: [Server configuration](../../app/server/configuration.md), [Client configuration](../../app/client/configuration.md)
+- Application configuration guides on the server and client: [Server › Configuration](../../app/server/configuration.md), [Client › Configuration](../../app/client/configuration.md)
 - Plugin server and client entry points: [Server extensions](server.md), [Client extensions](client.md)
-- Five-layer model, reconciliation engine, and multi-instance sync: [Configuration loading](../../framework/configuration-loading.md)
-- Built-in sections and error code lookup: [Configuration reference](../../reference/configuration.md)
-- Portal-specific config differences and retention semantics: [Portal configuration extensions](../../portal/extensions/configuration.md)
+- Five-layer model, reconciliation engine, and built-in section reference: [Configuration loading](../../framework/configuration-loading.md), [Configuration reference](../../reference/configuration.md)
+- Portal-specific configuration boundaries and uninstall retention semantics: [Developing portals › Configuration extensions](../../portal/extensions/configuration.md)

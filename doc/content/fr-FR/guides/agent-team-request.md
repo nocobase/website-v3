@@ -1,6 +1,7 @@
 ---
 title: Confier une demande à l'équipe d'agents
 metaDescription: "En prenant la demande d'inventaire des équipements comme exemple, suivez le cycle complet d'une tâche dans Studio : formulation, démarrage, affectation, réponses aux questions, contrôles et revue, réception et fusion."
+deprecated: true
 ---
 
 Le gestionnaire d'actifs formule un nouveau besoin : les équipements sont inventoriés une fois par trimestre, ce qui oblige aujourd'hui à exporter une feuille de calcul et à pointer les lignes à la main, avec un risque élevé d'oubli. Cette page confie la demande à l'équipe d'agents et la suit de sa formulation jusqu'à sa fusion.

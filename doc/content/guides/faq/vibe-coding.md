@@ -1,6 +1,7 @@
 ---
 title: "How is NocoBase different from vibe coding?"
 metaDescription: "Compare direct vibe coding with building business systems on NocoBase Core and Studio across building blocks, architecture standards, development workflows, quality testing, and team collaboration."
+deprecated: true
 ---
 
 Vibe coding makes building software much faster. But once a project involves complex business logic, multiple people, and years of iteration, AI-generated code alone is not enough. You also need a reliable application foundation, structured workflows, and automated quality testing.

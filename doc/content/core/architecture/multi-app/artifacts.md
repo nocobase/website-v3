@@ -1,5 +1,6 @@
 ---
 title: Manage build artifacts
+deprecated: true
 ---
 
 ## Application packages, versions and artifacts

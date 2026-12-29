@@ -1,5 +1,6 @@
 ---
 title: "Apakah saya perlu memilih Skill untuk setiap tugas? Bagaimana jika Skill milik saya sendiri saling bertentangan?"
+deprecated: true
 ---
 
 Biasanya Anda cukup menjelaskan kebutuhan bisnis tanpa harus memilih Skill secara manual setiap kali. Coding Agent Anda harus mendukung penemuan skill dan dapat membaca skill milik proyek. Pemilihan otomatis tidak selalu terjamin. Jika agen melewatkan konvensi proyek, minta secara eksplisit agar agen membaca `AGENTS.md` proyek serta Skill terkait, lalu periksa catatan eksekusinya.

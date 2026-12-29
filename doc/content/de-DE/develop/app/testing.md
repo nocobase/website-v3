@@ -190,3 +190,10 @@ Achten Sie auf diese wiederkehrenden Fallstricke:
 - **Stiller Erfolg durch `passWithNoTests`**: Wenn `passWithNoTests: true` oder `--pass-with-no-tests` aktiv ist, trifft ein Tippfehler im Testdateipfad null Tests und endet dennoch mit Exit-Code `0`. Prüfen Sie beim gezielten Ausführen einzelner Dateien stets die Anzahl tatsächlich ausgeführter Tests.
 - **Minimal-Kompositions-Guard**: `tests/server/app-server.test.ts` startet den Server mit minimalen Plugins, um zu verifizieren, dass Kerncode fehlende optionale Services wie `authorizationToken` toleriert. Sichern Sie optionale Container-Tokens mit `app.container.has(token)` ab.
 - **Projektvertragsprüfungen**: `tests/project/` prüft `config.example.yml`, Plugin-Overrides und Build-Invarianten. Führen Sie nach Änderungen an Konfigurationsschemas oder Build-Skripten `pnpm check` aus oder starten Sie `tests/project/` zusammen mit den Prüfungen aus [Build](build.md) erneut.
+
+## Weiterführende Dokumentation
+
+- Produktions-Bundles in `dist/`, native Abhängigkeiten und Vorlagen-Upgrades prüfen: [Build](build.md)
+- Reversible Migrationstests (`describeMigration`) und Seed-Idempotenztests schreiben: [Datenbankmigrationen](database/migrations.md), [Seeds und Beispieldaten](database/seeds.md)
+- Eigene Routen, Authentifizierungsstufen und Berechtigungsgrenzen testen: [Routen](server/routes.md), [Autorisierung](server/authorization.md)
+- Plugin-spezifische Testpraktiken und Prüfungen vor der Veröffentlichung: [Plugins entwickeln › Testen](../plugins/delivery/testing.md)

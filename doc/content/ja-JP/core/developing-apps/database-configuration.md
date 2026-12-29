@@ -1,6 +1,7 @@
 ---
 title: 異なるデータベースでアプリを作成する
 metaDescription: 既存の接続情報を使って NocoBase アプリを作成し、SQLite、PostgreSQL、MySQL、SQL Server、Oracle、商用データベースドライバーを設定します。
+deprecated: true
 ---
 
 ## データベースの接続情報を準備する

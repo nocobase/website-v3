@@ -83,4 +83,10 @@ Saat Anda siap mulai membangun, ikuti [Anatomi fitur pertama Anda](first-feature
 | `pnpm fix` | Memperbaiki masalah lint dan memformat kode secara otomatis |
 | `pnpm test` / `pnpm test:e2e` | Menjalankan pengujian unit dan integrasi Vitest, atau pengujian end-to-end Playwright |
 | `pnpm build` / `pnpm start` | Membangun keluaran produksi `dist/` yang dapat direlokasi dan menjalankan layanan (lihat [Build](../build.md) dan [Deployment](../deployment.md)) |
-| `pnpm nocobase <command>` | Menjalankan perintah CLI aplikasi seperti migrasi basis data, pengelolaan konfigurasi, pengelolaan plugin, dan pemeriksaan locale (jalankan `pnpm nocobase --help` untuk melihat semua perintah; lihat [CLI aplikasi](../cli/app-cli.md)) |
+| `pnpm nocobase <command>` | Menjalankan perintah CLI aplikasi seperti migrasi basis data, pengelolaan konfigurasi, pengelolaan plugin, dan pemeriksaan locale (jalankan `pnpm nocobase --help` untuk melihat semua perintah; lihat [Referensi CLI](../../reference/cli.md)) |
+
+## Langkah selanjutnya
+
+- Telusuri satu fitur lengkap dari migrasi, rute, izin, hingga halaman React: [Anatomi fitur pertama Anda](first-feature.md)
+- Mulai membangun model data dan layanan server: [Collection dan field](../database/collections.md), [Layanan dan container](../server/services-and-container.md)
+- Periksa konvensi direktori, berkas hasil generasi, dan aturan Git: [Konvensi proyek](../../reference/project-conventions.md)

@@ -1,6 +1,7 @@
 ---
 title: 配置项参考
 description: 配置文件与环境变量的覆盖顺序、常用分区、浏览器公开配置、自定义规则与检查命令。
+deprecated: true
 ---
 
 配置由应用及已接入模块共同定义。本页列出默认模板中的常用字段；已安装应用的完整配置元数据通过 `pnpm nocobase config variables --json` 查询。配置开发流程见[应用配置（config.yml）](../developing-apps/configuration-and-settings.md)。

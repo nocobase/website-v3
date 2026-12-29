@@ -130,6 +130,6 @@ describeMigration('202611040020_notice_data_create_categories', {
 
 ## Weiterführende Dokumentation
 
-- Zentrale Datenbank-Anleitungen: [Collections und Felder](../../app/database/collections.md), [Datenbank-Migrationen](../../app/database/migrations.md), [Seeds und Beispieldaten](../../app/database/seeds.md), [Repositories](../../app/database/repositories.md)
+- Zentrale Datenbank-Anleitungen: [Collections und Felder](../../app/database/collections.md), [Datenbankmigrationen](../../app/database/migrations.md), [Seeds und Beispieldaten](../../app/database/seeds.md), [Lesen und Schreiben mit Repository](../../app/database/repositories.md)
 - Server-Plugin-Einstiegspunkt und Routenautorisierung: [Server-Erweiterungen](server.md)
-- Struktur, Tests und Veröffentlichung: [Plugin-Struktur](../start/plugin-structure.md), [Plugin-Tests](../delivery/testing.md), [Build und Veröffentlichung](../delivery/build-and-publish.md)
+- Struktur, Tests und Veröffentlichung: [Plugin-Struktur](../start/plugin-structure.md), [Testen](../delivery/testing.md), [Build und Veröffentlichung](../delivery/build-and-publish.md)

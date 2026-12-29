@@ -381,3 +381,10 @@ const downloadUrl = resolveAppUrl(
   `api${entry}/materials/${encodeURIComponent(materialId)}/attachments/${encodeURIComponent(fileId)}/file`,
 );
 ```
+
+## Tài liệu liên quan
+
+- Route API, dịch vụ nghiệp vụ và phụ thuộc liên portal: [Mở rộng Server](server.md)
+- Phạm vi tài nguyên 12 ngôn ngữ của portal và kiểm tra bản dịch tại ứng dụng chủ: [Mở rộng đa ngôn ngữ](i18n.md)
+- Kiểm soát truy cập portal, thẻ phân quyền và quy tắc cô lập dữ liệu: [Phân quyền và ranh giới](../permissions-and-isolation.md)
+- Quy ước component shadcn dùng chung và NocoBase UI Library: [Component giao diện](../../app/client/components.md)

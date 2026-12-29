@@ -331,9 +331,8 @@ export default defineAuthConfig({
 
 ## 相关文档
 
-- [授权](authorization.md)：页面与操作权限声明、四层数据规则及接口授权守卫
-- [路由](routes.md)：自定义 API、请求校验、`executeIdempotentMutation` 与 OpenAPI 契约
-- [认证与授权](../client/auth.md)：前端会话 Hooks、无头登录动作与前端路由守卫
-- [开放源码定制](../../plugins/delivery/source-customization.md)：弹出认证或用户管理页面与路由进行源码定制
-- [服务 Token 索引](../../reference/service-tokens.md)：核心与插件服务 Token 导入路径速查
-- [身份认证](../../../manual/foundation/authentication.md) 与 [用户](../../../manual/foundation/users.md)：管理员在后台界面中的配置与运维说明
+- 页面与操作权限声明、四层数据规则及接口授权守卫：[授权](authorization.md)
+- 自定义 API 路由、请求校验、幂等写接口与 OpenAPI 契约：[路由](routes.md)
+- 前端会话 Hooks、无头登录动作与前端路由守卫：[认证与授权](../client/auth.md)
+- 弹出认证或用户管理页面与服务端路由进行源码定制：[开放源码定制](../../plugins/delivery/source-customization.md)
+- 管理员在后台界面中配置登录方式、API 密钥与成员账号：[使用手册 › 身份认证](../../../manual/foundation/authentication.md)、[使用手册 › 用户](../../../manual/foundation/users.md)

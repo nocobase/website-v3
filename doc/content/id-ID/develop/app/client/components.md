@@ -101,7 +101,7 @@ Laporkan setiap aksi yang dikirimkan melalui `useToaster()` dari `@nocobase/app-
 
 ### Kontrak RouteDialog, RouteDrawer, dan RouteChildPage
 
-Rute turunan yang mendeklarasikan `presentation: { kind: 'dialog' | 'drawer' | 'child-page' }` harus merender satu root `<RouteDialog>`, `<RouteDrawer>`, atau `<RouteChildPage>` yang stabil dan dapat membaca state overlay melalui `useRouteOverlay()`. Untuk React Provider global dan panel samping tata letak, lihat [Layanan dan kontainer](services-and-container.md) dan [Halaman dan menu](pages-and-menus.md).
+Rute turunan yang mendeklarasikan `presentation: { kind: 'dialog' | 'drawer' | 'child-page' }` harus merender satu root `<RouteDialog>`, `<RouteDrawer>`, atau `<RouteChildPage>` yang stabil dan dapat membaca state overlay melalui `useRouteOverlay()`. Untuk wrapper React Context global dan panel samping tata letak, lihat [React Provider global](#react-provider-global) di bawah serta ekstensi tata letak di [Halaman dan menu](pages-and-menus.md).
 
 ### DiscardScope otomatis dan perbandingan nilai FeedbackForm
 
@@ -132,6 +132,45 @@ export default function EditOrderDialog() {
 
 **Jangan pernah memasang manual `AlertDialog`, `useNavigationGuard`, dan `beforeClose` kedua di dalam `<RouteDialog>`**: hal ini berbenturan dengan `DiscardScope` bawaan dan memicu konfirmasi pembuangan ganda.
 
+## React Provider global
+
+Saat Anda perlu membungkus seluruh pohon komponen aplikasi dengan React Context bersama, host overlay global, atau Error Boundary, daftarkan di `client/react-providers.ts` melalui `defineClientReactProviders()` (layanan bisnis lintas halaman di luar React serta sumber daya startup/shutdown dikelola di `client/service-provider.ts`; lihat [Layanan dan kontainer](services-and-container.md)).
+
+Saat menambahkan komponen wrapper kustom, selalu pertahankan entri bawaan templat `theme` (lapisan `'root'`) dan `toaster` (lapisan `'application'`):
+
+```ts
+// client/react-providers.ts
+import {
+  defineClientReactProviders,
+  type AppClientReactProviderDefinition,
+} from '@nocobase/app-client/plugins';
+
+import { Toaster } from '#components/ui/toast';
+
+import { WorkspaceUiProvider } from './providers/workspace-ui-provider.js';
+import { AppThemeProvider } from './theme/theme-provider.js';
+
+export const reactProviders: readonly AppClientReactProviderDefinition[] =
+  defineClientReactProviders([
+    { name: 'theme', layer: 'root', component: AppThemeProvider },
+    // Satu-satunya host toast templat; halaman tidak boleh memasang Toaster kedua
+    { name: 'toaster', layer: 'application', component: Toaster },
+    {
+      name: 'workspace-ui',
+      layer: 'application',
+      component: WorkspaceUiProvider,
+    },
+  ]);
+
+export default reactProviders;
+```
+
+`<AppClientRoot>` merender pohon komponen dengan urutan tetap dari luar ke dalam: `<BrowserRouter>` -> `<ClientApplicationContext.Provider>` / `<NavigationGuardProvider>` -> wrapper tetap templat (`AppI18nProvider`, `AppSidebarPreferenceProvider`) -> `reactProviders` berurutan menurut lapisan (`'root'` -> `'application'` -> `'extension'`) -> **`<RoutesQueryClientProvider>`** -> `<AppRouter>`. Patuhi tiga aturan ketat saat mengonfigurasi `client/react-providers.ts`:
+
+- **Isolasi lapisan**: kode aplikasi hanya boleh mendeklarasikan `layer: 'root'` (seperti tema global atau Error Boundary) atau `layer: 'application'` (lapisan default untuk `toaster` dan konteks UI bisnis). `'extension'` khusus untuk plugin klien (seperti provider autentikasi dan otorisasi); pelanggaran lapisan akan melempar galat saat startup.
+- **Pengurutan topologis dalam lapisan yang sama**: gunakan `before` dan `after` untuk mengatur urutan pembungkusan dalam lapisan yang sama dengan ID penuh berkualifikasi paket (`<packageName>:<name>`). Referensi lintas lapisan dan siklus akan gagal saat startup (lihat [Perakitan plugin](../../framework/plugin-assembly.md)).
+- **Hook router dan kontainer tersedia, tetapi cache Query halaman tidak dapat diakses**: karena `<BrowserRouter>` dan `<ClientApplicationContext.Provider>` membungkus di luar, Anda dapat memanggil `useService()`, hook i18n, dan hook React Router dengan aman di dalam React Provider. Namun `<RoutesQueryClientProvider>` berada di bagian terdalam mengelilingi rute (dan dipasang ulang bersih saat sesi berganti), sehingga tidak ada React Provider yang dapat membaca cache TanStack Query halaman rute — gunakan layanan klien atau komponen di dalam rute untuk berbagi data lintas halaman.
+
 ## Menggunakan NocoBase UI Library dan memelihara kode sumber komponen
 
 ### Konfigurasi registry, menambahkan blok, dan mengelola devDependencies
@@ -159,3 +198,10 @@ Ketujuh (**7**) berkas berikut di `client/components/ui/` berisi integrasi NocoB
 7. **`sidebar.tsx`** (mengekspor `SidebarExpandedScope` yang dibutuhkan oleh mode dialog Personal Settings)
 
 Saat memperbarui primitif upstream, periksa perubahannya dengan `pnpm exec shadcn diff <name>`, gabungkan secara manual, lalu verifikasi dengan `pnpm lint` dan `pnpm test`.
+
+## Dokumentasi terkait
+
+- Token tema semantik, mode terang/gelap, dan preset kepadatan: [Tema dan gaya](themes-and-styles.md)
+- Daftarkan rute, tata letak, dialog, drawer, dan entri menu: [Halaman dan menu](pages-and-menus.md)
+- Internasionalisasikan label komponen, pesan toast, dan status kosong: [Internasionalisasi](i18n.md)
+- Ringkasan blok bisnis dan penggunaan NocoBase UI Library: [Panduan › Pustaka komponen UI](../../../manual/foundation/ui-components.md)

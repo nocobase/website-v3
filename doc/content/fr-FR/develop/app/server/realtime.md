@@ -250,11 +250,7 @@ Quatre contraintes majeures s'appliquent au courtier Redis en production :
 
 ## Documentation associée
 
-- [Abonnements temps réel](../client/realtime.md) : `useRealtimeRefresh`, `refreshRealtimeQueries` et reprise après déconnexion côté navigateur
-- [Transactions](../database/transactions.md) : callbacks post-validation `tx.afterCommit` et périmètres transactionnels
-- [Courtier de messages](message-broker.md) : événements de domaine durables liés atomiquement aux transactions de base de données avec consommation idempotente
-- [Tâches en arrière-plan](jobs.md) : tâches asynchrones ponctuelles et exécution de tâches récurrentes
-- [Files d'attente](queues.md) : lissage de charge à fort débit et consommation à débit limité à l'échelle du cluster
-- [Configuration](configuration.md) : modèle de configuration `config.yml` et gestion des secrets
-- [Service tokens](../../reference/service-tokens.md) : référence rapide des chemins d'importation des ServiceTokens du cœur et des plugins
-- [Présentation du déploiement en cluster](../../../manual/operations/cluster/overview.md) : vérifications de préparation multi-instances Enterprise et infrastructure partagée
+- `useRealtimeRefresh`, `refreshRealtimeQueries` et reprise après déconnexion côté navigateur : [Abonnements temps réel](../client/realtime.md)
+- Publier les messages temps réel dans `tx.afterCommit` après écriture validée : [Transactions](../database/transactions.md)
+- Événements métier transactionnels durables lorsque la livraison doit survivre aux redémarrages : [Courtier de messages](message-broker.md)
+- Règles de reverse proxy WebSocket et diffusion Redis en cluster Enterprise : [Manuel › Configurer le reverse proxy et HTTPS](../../../manual/operations/deployment/reverse-proxy.md), [Manuel › Vue d'ensemble du déploiement en cluster](../../../manual/operations/cluster/overview.md)

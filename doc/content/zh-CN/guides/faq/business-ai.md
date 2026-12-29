@@ -1,5 +1,6 @@
 ---
 title: "如何在应用中加入 AI 助手，原来的 AI 员工还能使用吗？"
+deprecated: true
 ---
 
 通过 Agents 插件，可以在业务应用里加入 AI 对话、模型连接、Skills 和工具调用。它面向应用的使用者，与在开发目录中修改代码的 Coding Agent 是不同用途。见 [Agents 插件](../../core/using-plugins/agents-and-knowledge/agents.md)。

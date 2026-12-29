@@ -1,6 +1,7 @@
 ---
 title: Relationships and associations
 description: Define belongsTo, hasOne, hasMany and belongsToMany relations with explicit foreign-key fields, indexes and constraints.
+deprecated: true
 ---
 
 Relations let Repository read and write related records through a logical model. Run these examples in a migration's `up({ builder })` callback, using `orders` from [Tables and fields](schema.md), with its auto-incrementing `id` and nullable integer `customerId`.

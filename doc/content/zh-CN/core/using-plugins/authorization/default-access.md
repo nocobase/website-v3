@@ -1,6 +1,7 @@
 ---
 title: "默认数据范围"
 description: "配置默认数据范围，明确记录范围与操作授权的边界。"
+deprecated: true
 ---
 
 ## 提供的能力

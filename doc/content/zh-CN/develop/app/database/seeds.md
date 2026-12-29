@@ -339,3 +339,10 @@ describe('order seeds', () => {
 如果需要端到端测试依赖业务服务的 `sampleDataToken` 任务，可使用 `@nocobase/app-testing/server` 的 `createAppTest({ createServer, config: { app: { sampleData: true } } })` 启动隔离测试应用，再通过业务 Service 与 `seeder.history()` 断言业务数据与 `sample-data:<name>` 历史记录均已写入。
 
 可通过 `NOCOBASE_TEST_DB_DIALECT=postgres pnpm test ...` 切换不同数据库类型执行同一套测试，更多测试工具用法见 [测试](../testing.md)。
+
+## 相关文档
+
+- 管理表结构演进、产物校验和与迁移并发锁：[数据库迁移](migrations.md)
+- 定义种子脚本所依赖的逻辑数据表、字段与关系：[数据表与字段](collections.md)
+- 通过 Repository 接口执行幂等查询与写入：[使用 Repository 读写数据](repositories.md)
+- 隔离测试环境与完整应用测试组织方式：[测试](../testing.md)

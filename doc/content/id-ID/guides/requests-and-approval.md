@@ -1,6 +1,7 @@
 ---
 title: Permintaan perangkat dan persetujuan
 metaDescription: "Karyawan mengajukan permintaan perangkat, permintaan yang memerlukan persetujuan diteruskan ke manajer aset, lalu dukungan TI menyerahkan perangkat dan mencatatnya di daftar perangkat; alur kerja dan notifikasi menggunakan plugin alur kerja dan notifikasi bawaan Core."
+deprecated: true
 ---
 
 Bab ini mengerjakan langkah 2 dari [dokumen desain](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md): karyawan mengajukan permintaan perangkat; permintaan untuk laptop dan ponsel, serta permintaan dari pengguna yang sudah mencapai batas maksimum jumlah perangkat, diteruskan ke manajer aset untuk disetujui; kemudian dukungan TI menyerahkan perangkat tersebut, dan daftar perangkat mencatat penggunanya secara otomatis.

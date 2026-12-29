@@ -1,6 +1,7 @@
 ---
 title: Portal permissions
 metaDescription: Grant roles access to portals and pages, declare page permissions, and protect business APIs and scoped API keys.
+deprecated: true
 ---
 
 Portals share the application's sign-in and roles. Administrators grant portal and page access to roles. Developers declare page permissions in code and enforce business permissions on the server.

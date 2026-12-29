@@ -1,6 +1,7 @@
 ---
 title: Command-line extensions
 description: Register plugin commands with arguments, JSON output, errors and build hooks.
+deprecated: true
 ---
 
 Plugins can contribute App commands for diagnostics, artifact generation and one-off maintenance. This example adds `notice-cli preview`, which validates text and returns a preview without starting the application or writing database records.

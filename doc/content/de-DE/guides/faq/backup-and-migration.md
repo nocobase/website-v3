@@ -1,5 +1,6 @@
 ---
 title: "Wie lassen sich Anwendungsdaten sichern, wiederherstellen und migrieren?"
+deprecated: true
 ---
 
 Planen Sie diese Punkte als getrennte Aufgaben. Quellcode oder ein Build-Archiv allein sind keine Datensicherung:

@@ -1,5 +1,6 @@
 ---
 title: "Lập trình viên có thể tiếp quản ứng dụng do AI xây dựng không?"
+deprecated: true
 ---
 
 Có. Con người và AI thậm chí có thể luân phiên cùng phát triển. Toàn bộ trang, API, logic nghiệp vụ và migration cơ sở dữ liệu của một ứng dụng Core đều nằm trong kho mã nguồn của bạn. Lập trình viên có thể trực tiếp chỉnh sửa, kiểm thử và phát hành ứng dụng mà không cần chuyển đổi dự án sang định dạng khác.

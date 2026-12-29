@@ -121,5 +121,5 @@ Khi triển khai `ServiceProvider.shutdown()`, ngoài việc tuân thủ các qu
 - Hợp nhất cấu hình năm tầng, tải hai pha và cập nhật trực tuyến: [Tải cấu hình](configuration-loading.md)
 - Cô lập đa ứng dụng, scope được quản lý và quản lý tiến trình: [Kiến trúc App Host](app-host.md)
 - Trách nhiệm các gói lõi và danh mục plugin mẫu mặc định: [Các gói lõi và plugin](../reference/packages-and-plugins.md)
-- Các service token tích hợp sẵn của framework: [Service token](../reference/service-tokens.md)
+- Các service token tích hợp sẵn của framework: [Service tokens](../reference/service-tokens.md)
 - Các tùy chọn cấu hình server mặc định và biến môi trường: [Tham chiếu cấu hình](../reference/configuration.md)

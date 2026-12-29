@@ -8,7 +8,7 @@
  *
  * Usage:
  *   node .agents/skills/write-docs/scripts/upload-oss.mjs --section manual ./shot-zh.webp
- *   node .agents/skills/write-docs/scripts/upload-oss.mjs --prefix v3/core/multi-tenant ./a.webp ./b.webp
+ *   node .agents/skills/write-docs/scripts/upload-oss.mjs --prefix v3/develop/app/server ./a.webp ./b.webp
  */
 
 import crypto from 'node:crypto';
@@ -19,7 +19,7 @@ import { parseArgs as nodeParseArgs, parseEnv } from 'node:util';
 
 const DEFAULT_CDN_BASE_URL = 'https://static-docs.nocobase.com';
 
-export const ALLOWED_SECTIONS = Object.freeze(['manual', 'core', 'studio', 'apps']);
+export const ALLOWED_SECTIONS = Object.freeze(['manual', 'develop', 'core', 'studio', 'apps']);
 
 const MIME_TYPES = {
   '.webp': 'image/webp',
@@ -460,7 +460,7 @@ Usage:
   node .agents/skills/write-docs/scripts/upload-oss.mjs --section <section> [options] <file...>
 
 Options:
-  -s, --section <name>   Docs section under v3/ (${ALLOWED_SECTIONS.join(', ')}, or subpath e.g. core/multi-tenant)
+  -s, --section <name>   Docs section under v3/ (${ALLOWED_SECTIONS.join(', ')}, or subpath e.g. develop/app/server)
   -p, --prefix <dir>     Custom OSS directory prefix under v3/<section>/ (overrides --section)
   --name <filename>      Custom target filename (only valid when uploading a single file)
   --overwrite            Allow overwriting an existing OSS object (default: forbidden)

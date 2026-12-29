@@ -243,3 +243,9 @@ const db = app.container.resolve(databaseManagerToken);
 部分官方插件还提供 `/server/route-kit`（或 `/server/route-kit/*`、`/server/picker-kit`）子路径，专门导出仅供接管后的路由源码复用的内部服务 Token（例如 `authentication` 的 `authenticatorAdministrationToken`、`notification` 的 `notificationRuntimeToken`、`scheduler` 的 `schedulerAdministrationToken`、`mail` 的 `mailAssemblyInfoToken`、`demo-mode` 的 `demoWriteGuardToken`、`deployment` 的 `daemonCredentialsToken` 以及 `department-pro` 的 `directSuperiorsToken` 与 `changeLogExportsToken`）。
 
 这些子路径只面向通过 `pnpm nocobase plugin eject` 接管到应用源码中的路由文件，以便定制路由继续复用插件自身的权限校验与内部状态。常规应用代码与第三方插件开发请使用上文列出的 `/server`、`/server/tokens` 或 `/client` 公开入口。接管机制与兼容约束见[开放源码定制](../plugins/delivery/source-customization.md)。
+
+## 相关文档
+
+- 依赖注入容器状态机、Token 身份语义与测试替身注册：[依赖注入容器](../framework/dependency-injection.md)
+- 在应用服务端与客户端注册和解析业务服务：[服务端 › 服务与容器](../app/server/services-and-container.md)、[客户端 › 服务与容器](../app/client/services-and-container.md)
+- 在弹出插件路由中复用 `route-kit` 内部 Token 的兼容约束：[开放源码定制](../plugins/delivery/source-customization.md)

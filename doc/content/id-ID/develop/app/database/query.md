@@ -184,3 +184,9 @@ const totalRow = await countQuery.executeTakeFirst();
 - **Normalisasi penamaan tingkat koneksi**: Query menerima pengenal logis relatif terhadap koneksi (seperti `orders` dan `orderNo`) lalu otomatis menerapkan pengaturan `underscored` dan `tablePrefix` koneksi. Jangan menambahkan prefiks koneksi secara manual, dan ingat bahwa Query tidak membaca penimpaan `tablePrefix` lokal tingkat Collection.
 - **`BIGINT` mengembalikan string**: pada driver default, kolom fisik `BIGINT` (termasuk alias dan kolom hasil join) secara konsisten dikembalikan sebagai string eksak agar nilai di atas `Number.MAX_SAFE_INTEGER` tidak pernah kehilangan presisi. Di SQLite, kolom `INTEGER` auto-increment tidak dapat dibedakan sebagai `bigInt` logis pada lapisan Query; gunakan Repository saat pendekodean berdasarkan tipe Collection logis diperlukan.
 - **`DECIMAL` mengembalikan string**: kolom `DECIMAL` dan hasil agregat secara konsisten dikembalikan sebagai string atau `null` (tanpa memaksakan pemformatan nol akhir yang seragam, sehingga `'42.00'` dan `'42'` bernilai sama secara numerik). Hindari mengonversi nilai moneter secara sembarangan menggunakan `Number()`.
+
+## Dokumentasi terkait
+
+- CRUD bisnis standar dengan pemuatan relasi dan penerapan kebijakan izin: [Membaca dan menulis dengan Repository](repositories.md)
+- Jalankan beberapa kueri secara atomik di dalam transaksi basis data: [Transaksi](transactions.md)
+- Perbedaan dialek, driver koneksi, dan kueri pada basis data eksternal: [Koneksi dan dialek basis data](connections-and-dialects.md), [Menghubungkan basis data eksternal](external-databases.md)

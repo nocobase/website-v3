@@ -1,6 +1,7 @@
 ---
 title: 把项目接入 Studio
 metaDescription: 把 itam-lite 接入 NocoBase Studio，让 Agent 团队接着推进。
+deprecated: true
 ---
 
 当一个系统已经搭建出初始的版本之后，接下来就会进入一个持续迭代的阶段：

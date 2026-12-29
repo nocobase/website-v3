@@ -111,3 +111,10 @@ Face aux nouvelles tentatives réseau après expiration ou aux doubles soumissio
 | **Reçu d'idempotence** | Empêche les reprises réseau et doubles soumissions de s'exécuter deux fois | `executeIdempotentMutation()` + `Idempotency-Key` |
 | **Verrou de concurrence** | Sérialise les sections critiques telles que les synchronisations externes ou l'attribution de séquences | `@nocobase/app-plugin-concurrency`, basculable sur un backend Redis pour les déploiements multi-instances ; voir [Verrous de concurrence](../server/concurrency.md) |
 | **Verrou de migration / seed** | Empêche plusieurs processus d'exécuter simultanément des migrations de schéma ou l'initialisation | `__nocobase_migration_lock` / `__nocobase_seed_lock`, avec reprise automatique des verrous expirés ; voir [Migrations de base de données](migrations.md) |
+
+## Documentation associée
+
+- Lectures, écritures Repository avec politiques et verrouillage optimiste (`ifVersion`) : [Lire et écrire avec Repository](repositories.md)
+- Événements de changement dans la transaction et après validation : [Événements de modification de données](events.md)
+- Verrous distribués pour les sections critiques hors transaction unique : [Verrous de concurrence](../server/concurrency.md)
+- Mutations HTTP idempotentes (`executeIdempotentMutation`) et réponses de conflit : [Routes](../server/routes.md)

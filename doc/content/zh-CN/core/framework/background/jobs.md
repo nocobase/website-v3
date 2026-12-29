@@ -1,5 +1,6 @@
 ---
 title: 后台任务
+deprecated: true
 ---
 
 耗时处理可以交给 `@nocobase/jobs`，让请求只负责接收任务。宿主的 `jobExecutorServiceToken` 位于 `@nocobase/app-server/jobs`；通过它取得按插件或业务范围隔离的执行器。

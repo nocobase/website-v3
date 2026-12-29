@@ -1,6 +1,7 @@
 ---
 title: 迁移旧版门户
 metaDescription: 把旧版多门户应用恢复为默认布局，并把已有门户改为 package.json 清单、在 client/routes.ts 中声明页面的 definePortalRoutes 和 PortalLayout 的写法。
+deprecated: true
 ---
 
 ## 哪些门户需要迁移

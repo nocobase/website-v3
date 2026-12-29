@@ -221,7 +221,7 @@ queue:
 
 ## Documentation associée
 
-- [Tâches en arrière-plan](jobs.md) : tâches ponctuelles ordinaires, exécuteurs de tâches planifiées récurrentes et worker threads
-- [Courtier de messages](message-broker.md) : événements asynchrones inter-modules adossés à une Outbox transactionnelle et une Inbox idempotente
-- [Tokens de services](../../reference/service-tokens.md) : référence rapide des chemins d'import des tokens de services principaux et de plugins
-- [Tests](../testing.md) : environnements de test isolés, tests de files mono-nœud et tests d'intégration Redis multi-instances
+- Tâches en arrière-plan ponctuelles, exécuteur planifié et worker threads : [Tâches en arrière-plan](jobs.md)
+- Outbox transactionnelle et inbox idempotente pour événements métier durables : [Courtier de messages](message-broker.md)
+- Configuration Redis partagée et vérifications de préparation au cluster : [Manuel › Vue d'ensemble du déploiement en cluster](../../../manual/operations/cluster/overview.md)
+- Tests de files isolés et tests d’intégration multi-instances avec Redis : [Tests](../testing.md)

@@ -1,6 +1,7 @@
 ---
 title: Integrate plugin commands
 description: Register existing plugin commands through cli/plugins.ts and verify namespaces, development commands, build hooks and deployment behavior.
+deprecated: true
 ---
 
 Plugins expose commands through their `./cli` entry. The application chooses contributions in `cli/plugins.ts`. This guide covers application-side registration and use; see [Extend the CLI](../extension-development/extend-command-line.md) for implementing and exporting plugin commands.

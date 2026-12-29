@@ -1,5 +1,6 @@
 ---
 title: Scheduled jobs
+deprecated: true
 ---
 
 `ScheduleExecutor` triggers work using Cron or fixed intervals. Use it for code-defined cleanup, summaries and synchronization. Use the scheduler plugin when operators need task lists, enable/disable controls and execution records.

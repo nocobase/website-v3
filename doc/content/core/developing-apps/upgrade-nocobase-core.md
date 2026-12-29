@@ -1,6 +1,7 @@
 ---
 title: Upgrade NocoBase Core
 description: Upgrade NocoBase Core with an agent or manually by merging a newer template, preserving business code, and verifying data and permissions.
+deprecated: true
 ---
 
 This guide explains how to upgrade the NocoBase Core framework and related dependencies used by your application. Work in the application's source project, verify the result, then [deploy your app](../deployment/choose-a-deployment-method.md) using your existing deployment method.

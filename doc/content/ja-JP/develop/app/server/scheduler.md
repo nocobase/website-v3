@@ -164,8 +164,7 @@ await this.schedule.addJob({
 
 ## 関連ドキュメント
 
-- [バックグラウンドジョブ](jobs.md)：単発ジョブ（`JobExecutor`）、`ScheduleExecutor` のルールオプション、ワーカースレッド、Redis バックエンド、および単体テスト
-- [スケジュール実行](../../../manual/foundation/schedules.md)：管理者が管理画面で定期タスクを確認、有効化／停止、および手動実行するための操作ガイド
-- [ソースコードカスタマイズ](../../plugins/delivery/source-customization.md)：定期タスク管理画面とサーバールートをイジェクトしてソースコードをカスタマイズする方法
-- [サービストークン一覧](../../reference/service-tokens.md)：コアおよびプラグインのサービストークンのインポートパス早見表
-- [テスト](../testing.md)：分離テスト環境とアプリ統合テストの構成方法
+- 単発 `JobExecutor`、`ScheduleExecutor` オプション、ワーカースレッド、Redis バックエンド：[バックグラウンドジョブ](jobs.md)
+- 管理画面での定期タスク確認、停止、手動実行ガイド：[マニュアル › スケジュール実行](../../../manual/foundation/schedules.md)
+- 定期タスクの管理画面とサーバー API をソースコードカスタマイズする：[ソースコードカスタマイズ](../../plugins/delivery/source-customization.md)
+- 隔離テスト環境とアプリ結合テストの書き方：[テスト](../testing.md)

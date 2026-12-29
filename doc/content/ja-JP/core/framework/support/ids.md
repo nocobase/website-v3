@@ -1,5 +1,6 @@
 ---
 title: ID の生成
+deprecated: true
 ---
 
 `@nocobase/snowflake` は、時刻の順に並ぶ、JavaScript で安全な整数の ID を生成します。アプリは `@nocobase/app-server/id-generator` の `idGeneratorToken` で生成器を共有します。

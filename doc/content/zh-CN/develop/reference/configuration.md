@@ -170,8 +170,8 @@ metaDescription: 查阅 NocoBase 3 默认模板全部内置配置分区、config
 
 ## 相关文档
 
-- 日常部署 `config.yml` 与密钥轮换：[应用配置](../../manual/operations/configuration.md)
+- 日常部署 `config.yml` 与密钥轮换：[使用手册 › 应用配置](../../manual/operations/configuration.md)
 - 自定义应用配置与受保护设置接口：[服务端 › 配置](../app/server/configuration.md)、[客户端 › 配置](../app/client/configuration.md)
-- 插件双端零模板配置、动态变体与升级迁移：[配置扩展](../plugins/extensions/configuration.md)
+- 插件双端零模板配置、动态变体与升级迁移：[开发插件 › 配置扩展](../plugins/extensions/configuration.md)
 - 五层模型、对账引擎与扩展点：[配置加载机制](../framework/configuration-loading.md)
-- 全部配置命令行选项：[命令行参考](cli.md)
+- 全部配置命令行选项：[CLI 命令参考](cli.md)

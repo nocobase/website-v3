@@ -1,5 +1,6 @@
 ---
 title: "如何与已有的 Java、Spring Boot 等业务系统集成？"
+deprecated: true
 ---
 
 可以保留已有系统，由 Core 应用通过 API 调用其服务，补充业务页面或新功能。例如，质量和设备服务继续由 Spring Boot 维护，NocoBase 应用负责展示数据、提交业务操作和组合交互。服务端接入位置见[服务端服务](../../core/developing-apps/server-business-services.md)。

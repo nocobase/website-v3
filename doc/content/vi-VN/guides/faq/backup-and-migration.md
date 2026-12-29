@@ -1,5 +1,6 @@
 ---
 title: "Làm sao sao lưu, khôi phục và di chuyển dữ liệu ứng dụng?"
+deprecated: true
 ---
 
 Hãy lập kế hoạch riêng cho từng nhóm công việc này. Chỉ riêng mã nguồn hoặc gói build không phải là bản sao lưu dữ liệu:

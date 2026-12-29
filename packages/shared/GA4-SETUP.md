@@ -25,7 +25,7 @@
 | **L2 主动评估** | `cta_click` | V3 & V2 关键 CTA | `cta_id` (`github`/`demo`/`pricing`/`contact`/`partner`/`customer_portal`) | 点击核心行动入口 |
 | **L2 主动评估** | `quickstart_open` | 官网 Quickstart 弹窗 | `modal_id` | 打开快速开始安装引导 |
 | **L2 主动评估** | `wechat_qr_open` | 中文联系页点击模糊二维码 | `consult_code`, `device_mode` | 展开微信商业咨询二维码 |
-| **L2 主动评估** | `wechat_code_copy` | 联系页或扫码落地页 | `consult_code`, `placement` | 复制专属咨询码（如 `NB-4829`） |
+| **L2 主动评估** | `wechat_code_copy` | 扫码落地页 | `consult_code`, `placement` | 复制 6 位数字专属咨询码（如 `482913`） |
 | **L2 主动评估** | `doc_search` / `doc_search_select` | 文档站搜索 | `search_term`, `result_count`, `zero_results`, `result_url` | 文档检索与内容缺口 |
 | **L2 主动评估** | `doc_ask_submit` / `doc_ask_citation_click` | 文档站 AI 助手 | `is_followup`, `has_quote`, `citation_href` | 文档 AI 问答与引用点击 |
 | **L2 主动评估** | `doc_ai_action` | 文档页 AI 快捷操作 | `action` (`copy_md`/`copy_md_link`/`open_chatgpt`/`open_claude`) | 用 AI 工具阅读文档 |
@@ -36,7 +36,8 @@
 | **L3 动手采用** | `doc_code_copy` | 文档站代码块 | `code_lang` | 复制文档代码/命令 |
 | **L4 商业转化** | `lead_submit_success` | 官网联系/咨询表单 | `form_lang`, `consult_code`, `milestones_count` | 提交商业咨询线索成功 |
 | **L4 商业转化** | `partner_apply_success` | 官网伙伴申请表单 | `form_type`, `form_lang`, `country_code`, `consult_code` | 提交伙伴申请成功 |
-| **L4 商业转化** | `wechat_qr_scan` | 手机扫码打开 `/cn/wechat-connect` | `consult_code`, `orig_source`, `orig_medium`, `orig_version`, `orig_landing`, `orig_milestones`, `orig_client_id` | 确认手机真实扫了微信咨询码（精确绑定桌面端来路与 V2/V3 版本） |
+| **L4 商业转化** | `wechat_qr_scan` | 手机扫码打开 `/zh-CN/wechat-connect/` | `consult_code`, `orig_source`, `orig_medium`, `orig_version`, `orig_landing`, `orig_milestones`, `orig_client_id` | 确认手机真实扫了微信咨询码（精确绑定桌面端来路与 V2/V3 版本，并同步上报归因快照到 Customer Portal） |
+| **L4 商业转化** | `email_contact_click` | 联系页/伙伴页点击 `mailto:` 商业邮箱 | `consult_code`, `email_to` | 点击商业邮箱发信（无感预填邮件主题 `[6位码]`，并同步上报归因快照到 Customer Portal） |
 | **L4 商业转化** | `customer_signup` / `commercial_order_paid` | Customer Portal（后端回传预留） | `site_version`, `first_version`, `first_source`, `consult_code` | 商业门户注册与付费成单 |
 | **异常与摩擦** | `lead_submit_error` / `partner_apply_error` | 表单提交失败 | `form_type`, `form_lang`, `reason` | 商机表单故障监控 |
 
@@ -57,6 +58,7 @@
    - `lead_submit_success`（提交咨询线索）
    - `partner_apply_success`（提交伙伴申请）
    - `wechat_qr_scan`（中文站微信真实扫码进入咨询页）
+   - `email_contact_click`（联系/伙伴页点击商业咨询邮箱）
    - `demo_launch`（启动 V2/V3 在线 Demo）
    - `customer_signup`（Customer Portal 新注册商业客户）
    - `commercial_order_paid`（Customer Portal 商业订单完成支付）
@@ -86,7 +88,8 @@
 | `Doc AI Action` | `action` | 文档 AI 快捷动作 |
 | `Error Reason` | `reason` | 表单失败原因 |
 | `Video Percent` | `percent` | 主视频观看节点（`50`） |
-| `Consult Code` | `consult_code` | 微信/表单 4 位专属咨询码（如 `NB-4829`） |
+| `Consult Code` | `consult_code` | 微信/邮件/表单 6 位数字专属咨询码（如 `482913`） |
+| `Email To` | `email_to` | 邮件咨询点击的目标邮箱（`hello@nocobase.com` / `partner@nocobase.com`） |
 | `Orig Source` | `orig_source` | 微信扫码页还原的桌面端首次来源 |
 | `Orig Version` | `orig_version` | 微信扫码页还原的桌面端首次版本（`v2`/`v3`） |
 
@@ -95,13 +98,14 @@
 
 ---
 
-## 四、Customer Portal（`customer.nocobase.com`）全链路对接（已实现）
+## 四、Customer Portal（`customer.nocobase.com`）全链路对接
 
-Customer Portal 已完成全链路归因存储与 GA4 Measurement Protocol 回传：
+Customer Portal 已完成表单/注册/订单基础归因与 GA4 Measurement Protocol 回传，详见完整对接规范 [CUSTOMER-PORTAL-ATTRIBUTION.md](./CUSTOMER-PORTAL-ATTRIBUTION.md)：
 
-1. **官网线索 / 伙伴申请 / 找伙伴表单（`POST /api/leads/submissions`）**：前端自动附带 `attribution: window.nbAttr()`，后端落库到 `leads`、`partnerApplications`、`partnerServiceRequests`；`leads.consultCode` 建了索引并接入销售线索搜索（可直接搜 `NB-4829` 找到微信加好友前的完整官网来路）。
-2. **客户注册（`POST /api/auth/sign-up/email`）**：自动读取同根域 `.nocobase.com` 的 `nb_attr` 和 `_ga` Cookie 写入 `accountProfiles`，并通过 GA4 Measurement Protocol 回传 `customer_signup`。
-3. **商业订单支付成功（`onOrderPaid`）**：自动关联该组织的线索或管理员注册归因，按首次支付事件幂等（退款/冲正重付不重复统计），通过 GA4 Measurement Protocol 回传 `commercial_order_paid`（含 `transaction_id`、`value`、`currency`、`first_version`、`first_source`、`consult_code` 与原始 `_ga` `client_id`）。
+1. **官网线索 / 伙伴申请 / 找伙伴表单（`POST /api/leads/submissions`）**：前端自动附带 `attribution: window.nbAttr()`（现已包含带时间戳的 20 步站内路径 `journey`），后端落库到 `leads`、`partnerApplications`、`partnerServiceRequests`；`leads.consultCode` 建了索引并接入销售线索搜索（可直接搜 `482913` 找到微信加好友前的完整官网来路）。
+2. **微信扫码 / 邮件点击快照（`POST /api/attribution/consult-codes`，官网已上报，待 Portal 落库）**：未提交 Contact 表单但扫码加微信或点击 `mailto:` 发邮件的访客，官网已自动按 6 位 `consult_code` 上报完整归因快照；运营在 Portal 人工录入线索时填 6 位码即可自动回填完整来路与 `journey`。
+3. **客户注册（`POST /api/auth/sign-up/email`）**：自动读取同根域 `.nocobase.com` 的 `nb_attr`（现含 `tr` 紧凑路径）和 `_ga` Cookie 写入 `accountProfiles`，并通过 GA4 Measurement Protocol 回传 `customer_signup`。
+4. **商业订单支付成功（`onOrderPaid`）**：自动关联该组织的线索或管理员注册归因，按首次支付事件幂等（退款/冲正重付不重复统计），通过 GA4 Measurement Protocol 回传 `commercial_order_paid`（含 `transaction_id`、`value`、`currency`、`first_version`、`first_source`、`consult_code` 与原始 `_ga` `client_id`）。
 
 ### 生产环境上线前需配置 1 个环境变量
 

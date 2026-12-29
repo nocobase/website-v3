@@ -334,12 +334,7 @@ Pour la superposition des configurations et le verrouillage via `config.locked`,
 
 ## Documentation associée
 
-- [Journalisation](logging.md) : journaux d'exécution structurés, journaux d'accès HTTP et configuration de masquage Pino
-- [Routes](routes.md) : endpoints métier personnalisés, routes de données Repository et mutations idempotentes
-- [Authentification](authentication.md) : résolution d'identité, clés API à périmètre et extraction de l'IP derrière proxy de confiance
-- [Autorisation](authorization.md) : permissions de pages et d'actions, niveaux `risk` et limites de permissions des clés API / Agents
-- [Configuration](configuration.md) : couches de configuration, variable d'environnement `AUDIT_RETENTION_DAYS` et `config.locked`
-- [Tâches en arrière-plan](jobs.md) : workers d'export asynchrone, planifications de purge quotidienne et backend Redis Enterprise
-- [Stockage de fichiers](file-storage.md) : configuration de disques privés locaux ou S3 / OSS pour les exports d'audit
-- [Service tokens](../../reference/service-tokens.md) : index rapide de `auditServiceToken` et des ServiceTokens du cœur et des plugins
-- [Journaux d'audit](../../../manual/foundation/audit-logs.md) : guide administrateur pour consulter, filtrer, exporter et ajuster la rétention dans les paramètres système
+- Journaux structurés d’exécution, journaux d’accès HTTP et masquage Pino : [Journalisation](logging.md)
+- Associer le contexte d’audit aux routes, à l’authentification et à l’autorisation : [Routes](routes.md), [Autorisation](authorization.md)
+- Tâches d’export asynchrone, purge par rétention et disques de stockage privés : [Tâches en arrière-plan](jobs.md), [Stockage de fichiers](file-storage.md)
+- Guide admin pour consulter, filtrer, exporter et régler la durée de conservation : [Manuel › Journaux d'audit](../../../manual/foundation/audit-logs.md)

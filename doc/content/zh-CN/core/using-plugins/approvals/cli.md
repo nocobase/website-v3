@@ -1,6 +1,7 @@
 ---
 title: 命令行与配置
 description: 审批的命令行、config.yml 配置项与环境变量、权限和错误码。
+deprecated: true
 ---
 
 ## CLI

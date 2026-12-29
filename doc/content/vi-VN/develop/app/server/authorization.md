@@ -437,9 +437,8 @@ pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts tests/
 
 ## Tài liệu liên quan
 
-- [Xác thực](authentication.md): Bốn tầng guard xác thực route, authenticator khai báo, API key và quản lý người dùng
-- [Định tuyến](routes.md): API tùy chỉnh, gắn route Repository và thao tác ghi lũy đẳng
-- [Xác thực và phân quyền](../client/auth.md): Hook phiên phía frontend, guard route `pageAccess` / `actionAccess` và `useCan()`
-- [Vai trò và phân quyền](../../../manual/foundation/roles-and-permissions.md): Hướng dẫn quản trị vai trò và quy tắc dữ liệu trên giao diện
-- [Danh mục Service token](../../reference/service-tokens.md): Tra cứu nhanh đường dẫn import cho các service token cốt lõi và plugin
-- [Kiểm thử](../testing.md): Tổ chức môi trường kiểm thử cô lập và kiểm thử bảo mật ứng dụng
+- Lớp bảo vệ xác thực bốn cấp, bộ xác thực, API key và quản lý người dùng: [Xác thực](authentication.md)
+- Gắn chính sách phân quyền vào các thao tác đọc và ghi của Repository: [Đọc và ghi dữ liệu với Repository](../database/repositories.md)
+- Route API tùy chỉnh, gắn route Repository và tích hợp lớp kiểm tra quyền: [Định tuyến](routes.md)
+- Lớp bảo vệ route phía client (`pageAccess` / `actionAccess`) và `useCan()`: [Xác thực và phân quyền](../client/auth.md)
+- Hướng dẫn quản trị vai trò, quyền và quy tắc dữ liệu trên giao diện: [Sổ tay › Vai trò và phân quyền](../../../manual/foundation/roles-and-permissions.md)

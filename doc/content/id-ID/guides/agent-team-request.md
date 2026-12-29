@@ -1,6 +1,7 @@
 ---
 title: Menyerahkan permintaan ke tim agen
 metaDescription: "Gunakan permintaan opname perangkat untuk mengikuti alur lengkap sebuah issue di Studio, mulai dari pengajuan, memulai, penugasan, dan menjawab pertanyaan hingga pemeriksaan dan tinjauan, penerimaan, serta merge."
+deprecated: true
 ---
 
 Manajer aset memiliki permintaan baru: perangkat dihitung satu kali setiap kuartal, dan selama ini pekerjaan tersebut dilakukan dengan mengekspor lembar sebar lalu mencentang satu per satu secara manual, sehingga mudah terlewat. Halaman ini menyerahkan permintaan tersebut ke tim agen dan mengikuti perjalanannya dari saat diajukan hingga di-merge.

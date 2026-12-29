@@ -198,10 +198,7 @@ Keep three constraints in mind when using a custom `transport`:
 
 ## Related documentation
 
-- [Audit logs](audit-logs.md): business write compliance trails, redaction and truncation, and Enterprise database auditing
-- [Configuration](configuration.md): config file precedence, environment variable mapping, and live reload
-- [Configuration reference](../../reference/configuration.md): `logging` and full configuration section index
-- [Routes](routes.md): `getRequestId`, `ApiError`, and custom business endpoint patterns
-- [Services and container](services-and-container.md): injecting `Logger` into services and `ServiceProvider` lifecycle
-- [Service tokens](../../reference/service-tokens.md): `loggingToken` and core service token import paths
-- [Testing](../testing.md): isolated test environments and server unit testing patterns
+- Business write audit trails, redaction, and Enterprise database audit storage: [Audit logs](audit-logs.md)
+- Configuration precedence, `APP_LOG_LEVEL` mapping, and live reload: [Configuration](configuration.md), [Configuration reference](../../reference/configuration.md)
+- Request correlation (`getRequestId`), `ApiError`, and custom HTTP routes: [Routes](routes.md)
+- Inject `Logger` into business services across `ServiceProvider` phases: [Services and container](services-and-container.md)

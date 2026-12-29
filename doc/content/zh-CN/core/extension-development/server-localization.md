@@ -1,6 +1,7 @@
 ---
 title: 服务端多语言
 description: 声明插件的服务端语言资源，在请求和后台任务中使用正确的命名空间与语言。
+deprecated: true
 ---
 
 插件在 `server/locales/` 维护服务端文案，通过 `server/plugin.ts` 的 `locales` 接入应用。客户端页面使用独立的 [Client 语言资源](localization.md)，注册 Client 插件不会替代 Server 资源注册。

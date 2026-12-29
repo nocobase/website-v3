@@ -1,5 +1,6 @@
 ---
 title: "可以继续使用自己习惯的 Coding Agent 和模型吗？"
+deprecated: true
 ---
 
 可以。NocoBase 不要求绑定单一模型厂商。使用 Core 时，你可以在应用目录中使用 Claude Code、Codex 等编码工具，并让 Agent 按项目提供的开发指引和 Skills 工作。创建与开发流程见[开发第一个应用](../../getting-started/develop-your-first-app.md)。

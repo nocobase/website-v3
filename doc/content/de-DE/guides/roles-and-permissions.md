@@ -1,6 +1,7 @@
 ---
 title: Rollen und Berechtigungen
 metaDescription: Melden Sie sich nacheinander mit allen drei Konten an und prüfen Sie das Verhalten gegen die Berechtigungsmatrix des Design-Dokuments – damit Mitarbeiter nur eigene Daten sehen, Schaltflächen der Rolle folgen und auch die API unbefugte Aufrufe ablehnt.
+deprecated: true
 ---
 
 In diesem Kapitel prüfen Sie jeden Punkt anhand der Berechtigungsmatrix in Abschnitt 6 des [Design-Dokuments](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md), indem Sie die Konten wechseln und gefundene Lücken vom Agenten beheben lassen.

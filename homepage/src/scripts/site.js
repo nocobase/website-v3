@@ -23,6 +23,7 @@ if (document.querySelector('form[data-public-form-zh][data-public-form-en]')) im
 if (document.querySelector('form[data-lead-form]')) import('./lead-form.js');
 if (document.querySelector('form[data-partner-form]')) import('./partner-forms.js');
 if (document.querySelector('[data-wechat-qr]')) import('./wechat-qr.js');
+if (document.querySelector('a[href^="mailto:"]')) import('./contact-email.js');
 
 (function () {
   var $ = function (id) { return document.getElementById(id); };

@@ -369,8 +369,7 @@ Konkurrierender Multi-Instanz-Konsum und Failover-Wiederherstellung müssen gege
 
 ## Weiterführende Dokumentation
 
-- [Scheduler](scheduler.md): Admin-Oberfläche für Zeitpläne, verteilte Überlappungs-Leases, Ausführungsverlauf und Online-Konfiguration
-- [Queues](queues.md): Aufgaben-Queues mit Verzögerungen, Prioritäten, Deduplizierung und globalem Rate Limiting
-- [Message Broker](message-broker.md): Modulübergreifende asynchrone Ereignisse auf Basis von transaktionaler Outbox und idempotenter Inbox
-- [Service-Tokens](../../reference/service-tokens.md): Schnellreferenz der Importpfade für Kern- und Plugin-Service-Tokens
-- [Testen](../testing.md): Isolierte Testumgebungen und Aufbau von Integrationstests
+- Verwaltete Zeitpläne mit Oberfläche, verteilten Leases und Ausführungsverlauf: [Scheduler](scheduler.md)
+- Verzögerte Jobs, Prioritäten, Deduplizierung und clusterweite Ratenbegrenzung: [Queues](queues.md)
+- Transaktionale Outbox und idempotente Inbox für modulübergreifende Domänenereignisse: [Message Broker](message-broker.md)
+- Cluster-Readiness-Prüfungen und gemeinsames Redis-Setup für Enterprise-Cluster: [Handbuch › Überblick über Cluster-Deployments](../../../manual/operations/cluster/overview.md)

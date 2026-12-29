@@ -1,6 +1,7 @@
 ---
 title: Capitaliser les méthodes et l'expérience
 metaDescription: "Consignez les politiques de gestion des actifs dans la base de connaissances, formalisez la check-list ITAM sous forme de Skill et consultez ce que les agents ont noté dans la mémoire de projet, afin que le contexte et les méthodes survivent aux changements de personnes ou d'agents."
+deprecated: true
 ---
 
 Les règles tranchées par Xu Ning (collègue métier) — comme les durées avant mise au rebut ou la confirmation manuelle des écarts d'inventaire — sont pour l'instant dispersées dans les sessions et les commentaires de deux tâches. Studio les organise en trois emplacements :

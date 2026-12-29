@@ -1,6 +1,7 @@
 ---
 title: "Scheduled tasks"
 description: "Declare business schedules, inspect occurrences and control execution."
+deprecated: true
 ---
 
 ## Capabilities

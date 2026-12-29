@@ -1,6 +1,7 @@
 ---
 title: "权限管理"
 description: "配置权限集、页面与业务操作权限，并在服务端落实数据访问。"
+deprecated: true
 ---
 
 ## 提供的能力

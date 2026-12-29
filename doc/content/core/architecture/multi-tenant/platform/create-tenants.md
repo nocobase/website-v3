@@ -1,6 +1,7 @@
 ---
 title: Provision tenants
 metaDescription: Prepare tenant administrator accounts for a customer, create a production or test tenant on the platform, choose a deployment node, follow the provisioning progress and handle failures.
+deprecated: true
 ---
 
 Provisioning a tenant deploys a dedicated tenant application for the customer, licenses its portals, and sets its administrators and expiry date as chosen. You need an available version first; see [Publish tenant application versions](publish-versions.md).

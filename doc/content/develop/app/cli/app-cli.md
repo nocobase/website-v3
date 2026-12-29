@@ -198,3 +198,10 @@ Common troubleshooting checks:
 | New route missing from `my-app --help` | Check `describeRoute()` and ensure `cliRoute(false)` is not set, confirm user permissions, and check `excludedModules` and `readOnly` |
 | `pnpm nocobase openapi check` reports missing CLI action | Add `...cliRoute({ action: '<resource>/<action>' })` to every route declaring `{ runToken: [] }` |
 | Build or install script fails on native Windows | Supported targets are macOS and Linux (`darwin-*`, `linux-*`); run inside WSL on Windows |
+
+## Related documentation
+
+- Write local operator and maintenance commands under `cli/commands/`: [Writing app commands](app-commands.md)
+- Declare `describeRoute`, `cliRoute`, and `credentialRouteSecurity` on API routes: [Routes](../server/routes.md), [Authentication](../server/authentication.md)
+- Package standalone runner artifacts during `pnpm build`: [Build](../build.md)
+- Admin UI guide for enabling App CLI, MCP access, and client setup: [Manual › CLI and MCP](../../../manual/foundation/cli-and-mcp.md)

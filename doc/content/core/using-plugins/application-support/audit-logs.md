@@ -2,6 +2,7 @@
 title: Audit logs
 description: Configure auditing for business operations, then view, filter and export logs in System settings.
 minimumEdition: enterprise
+deprecated: true
 ---
 
 ## Capabilities

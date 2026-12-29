@@ -1,6 +1,7 @@
 ---
 title: Quickstart
 metaDescription: "Create and start a NocoBase Core application with a Coding Agent or the CLI, and begin local development in minutes."
+deprecated: true
 ---
 
 Create a NocoBase Core application and run it locally with a Coding Agent or the CLI.

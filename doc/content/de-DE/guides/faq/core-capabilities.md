@@ -1,5 +1,6 @@
 ---
 title: "Besteht NocoBase 3 nur aus Skills? Muss ich Benutzer, Organisationen und Berechtigungen selbst bauen?"
+deprecated: true
 ---
 
 NocoBase Core stellt die Anwendungslaufzeit, Basisbibliotheken wie die Datenbankschicht sowie Plugins für Authentifizierung, Benutzer, Autorisierung, Dateien und Benachrichtigungen bereit. Skills leiten einen Agenten dabei an, diese Funktionen korrekt zu nutzen. Die laufende Anwendung basiert weiterhin auf Core und ist weit mehr als eine Sammlung von Prompts.

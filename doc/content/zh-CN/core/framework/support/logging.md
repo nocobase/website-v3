@@ -1,5 +1,6 @@
 ---
 title: 日志
+deprecated: true
 ---
 
 `@nocobase/logging` 提供结构化日志、来源标记、输出和轮换。应用通过 `@nocobase/app-server/logging` 的 `loggingToken` 取得服务。

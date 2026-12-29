@@ -1,5 +1,6 @@
 ---
 title: 实时消息与主题订阅
+deprecated: true
 ---
 
 `@nocobase/realtime` 将业务变更推送到订阅页面。应用通常复用 `@nocobase/app-server/realtime` 的 `realtimeServiceToken`，组件复用客户端运行时中的连接。

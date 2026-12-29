@@ -1,5 +1,6 @@
 ---
 title: Manage application instances
+deprecated: true
 ---
 
 ## Choose a version and runtime node to create an instance

@@ -134,7 +134,7 @@ Xoay quanh các điểm gốc lắp ráp tường minh, CLI cung cấp ba cơ ch
 - Rào chắn pha và thứ tự khởi động ba runtime: [Vòng đời khởi động](startup-lifecycle.md)
 - Máy trạng thái container và đồng nhất token giữa các gói: [Container Dependency Injection](dependency-injection.md)
 - Hợp nhất cấu hình năm tầng, cấu hình plugin không cần tệp mẫu và biến thể: [Tải cấu hình](configuration-loading.md)
-- Khai báo cấu hình plugin, thay thế giữa các plugin và migration: [Mở rộng cấu hình](../plugins/extensions/configuration.md)
+- Khai báo cấu hình plugin, thay thế giữa các plugin và migration: [Phát triển plugin › Mở rộng cấu hình](../plugins/extensions/configuration.md)
 - Bố cục thư mục plugin, bề mặt xuất và siêu dữ liệu manifest: [Cấu trúc plugin](../plugins/start/plugin-structure.md)
 - Tiếp quản trang và route server của plugin bằng `plugin eject`: [Tùy biến mã nguồn](../plugins/delivery/source-customization.md)
 - Danh mục gói lõi và plugin tích hợp sẵn: [Các gói lõi và plugin](../reference/packages-and-plugins.md)

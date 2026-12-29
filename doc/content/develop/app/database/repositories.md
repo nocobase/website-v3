@@ -226,3 +226,10 @@ When a single request touches multiple tables and operates on several Repositori
 
 - **`connection.withPolicies(policies, principal)`**: propagates the bound per-table policies into transactions automatically while retaining low-level connection capabilities.
 - **`connection.restrict(policies, principal)`**: returns a restricted database handle that permits access only to Collections listed in the policy map, suitable for isolated or untrusted modules.
+
+## Related documentation
+
+- Define logical collections, field types, and associations: [Collections and fields](collections.md)
+- Write custom joins, CTEs, and reporting aggregations: [Low-level queries with Query](query.md)
+- Atomic transactions, optimistic locking, and data change events: [Transactions](transactions.md), [Data change events](events.md)
+- Derive row-scope and field-allowlist policies from route guards: [Authorization](../server/authorization.md)

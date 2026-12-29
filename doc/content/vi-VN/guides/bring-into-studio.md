@@ -1,6 +1,7 @@
 ---
 title: Đưa dự án vào Studio
 metaDescription: "Đưa dự án itam-lite vào NocoBase Studio để đội agent có thể tiếp tục phát triển và bảo trì ứng dụng lâu dài."
+deprecated: true
 ---
 
 Khi một hệ thống đã có phiên bản đầu tiên, nó bước vào giai đoạn lặp và cải tiến liên tục:

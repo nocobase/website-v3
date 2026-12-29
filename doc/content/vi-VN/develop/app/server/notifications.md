@@ -480,11 +480,7 @@ Sau khi đăng ký, cấu hình `type: sms`, `service: acme` và khối tùy ch�
 
 ## Tài liệu liên quan
 
-- [Tác vụ nền](jobs.md): bộ thực thi và thiết lập đa instance Redis bản Enterprise đứng sau việc gửi thông báo bất đồng bộ và thử lại có giới hạn
-- [Thời gian thực](realtime.md): tín hiệu làm mới WebSocket cập nhật trực tiếp số thông báo chưa đọc trong hộp thư ứng dụng
-- [Cấu hình](configuration.md): `defineConfigVariant`, che ẩn bí mật và cập nhật cấu hình trực tuyến
-- [Phân quyền](authorization.md): kiểm soát truy cập đối với tài nguyên cài đặt `notification`
-- [Đa ngôn ngữ](i18n.md): kết xuất thông báo phía server và tài nguyên ngôn ngữ phía client
-- [Service tokens](../../reference/service-tokens.md): tra cứu nhanh đường dẫn import cho các service token thông báo và gửi thư
-- [Thông báo](../../../manual/foundation/notifications.md): hướng dẫn quản trị viên thiết lập kênh tích hợp sẵn, xem trước mẫu, nhật ký gửi và tùy chọn cá nhân
-- [Thư tín](../../../manual/foundation/mail.md): plugin đồng bộ hộp thư độc lập cho các luồng email cá nhân và nhóm
+- Bộ thực thi tác vụ nền và backend Redis cho việc gửi thông báo bất đồng bộ: [Tác vụ nền](jobs.md)
+- Sự kiện WebSocket cập nhật trực tiếp số thông báo chưa đọc trong ứng dụng: [Thời gian thực](realtime.md)
+- Biến thể kênh động (`defineConfigVariant`) và hiển thị nội dung theo ngôn ngữ người nhận: [Cấu hình](configuration.md), [Đa ngôn ngữ](i18n.md)
+- Hướng dẫn quản trị kênh có sẵn, mẫu thông báo và plugin hộp thư độc lập: [Sổ tay › Thông báo](../../../manual/foundation/notifications.md), [Sổ tay › Hộp thư](../../../manual/foundation/mail.md)

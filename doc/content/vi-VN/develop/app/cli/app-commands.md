@@ -227,3 +227,10 @@ pnpm build && node dist/cli/index.js app orders summary --json  # Xác minh sả
 ```
 
 Xem [Kiểm thử](../testing.md) để tham khảo thêm các hàm hỗ trợ kiểm thử khác.
+
+## Tài liệu liên quan
+
+- Tạo CLI riêng cho người dùng cuối từ các endpoint OpenAPI của ứng dụng: [CLI ứng dụng](app-cli.md)
+- Danh sách đầy đủ lệnh `pnpm nocobase` và quy chuẩn đầu ra `--json`: [Tham chiếu CLI](../../reference/cli.md)
+- Mở rộng nhóm lệnh CLI, lệnh phát triển và build hook từ plugin tái sử dụng: [Phát triển plugin › Mở rộng CLI](../../plugins/extensions/cli.md)
+- Thiết lập môi trường kiểm thử cô lập cho CLI, server và cơ sở dữ liệu: [Kiểm thử](../testing.md)

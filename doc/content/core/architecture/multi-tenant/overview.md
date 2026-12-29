@@ -1,6 +1,7 @@
 ---
 title: Multi-tenancy overview
 metaDescription: Learn what the platform and the tenant application each do, how tenants are isolated, and which permissions the service provider and each customer manage.
+deprecated: true
 ---
 
 Multi-tenancy delivers one business application to many customers. The service provider deploys one platform and provisions a separately running tenant application for each customer (tenant). Each tenant's data, configuration and files are isolated from the others, and each tenant can have its own modules, its own expiry date and its own upgrade schedule.

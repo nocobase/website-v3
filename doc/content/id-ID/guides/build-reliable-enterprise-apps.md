@@ -1,6 +1,7 @@
 ---
 title: Membangun aplikasi enterprise yang andal dengan NocoBase 3
 metaDescription: "NocoBase Core adalah fondasi open source untuk mengembangkan dan menjalankan sistem bisnis bersama AI, sedangkan NocoBase Studio adalah platform tata kelola tempat manusia dan agen mengembangkan perangkat lunak bersama."
+deprecated: true
 ---
 
 ## Pendahuluan

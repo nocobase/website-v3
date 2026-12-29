@@ -247,11 +247,8 @@ it('uses an isolated in-memory cache', async () => {
 
 ## Tài liệu liên quan
 
-- [Khóa đồng thời](concurrency.md): loại trừ tương hỗ đoạn găng giữa nhiều instance và bộ thực thi đồng bộ
-- [Cấu hình](configuration.md): khai báo trong `server/config/`, ánh xạ biến môi trường tường minh và che dữ liệu bí mật
-- [Xác thực](authentication.md): chia sẻ trạng thái xác thực đa instance và phối hợp qua `caching.describe()`
-- [Sự kiện thay đổi dữ liệu](../database/events.md): hủy hiệu lực cache chính xác sau khi giao dịch cơ sở dữ liệu commit
-- [Triển khai](../deployment.md): thiết lập production đơn node và cụm đa instance không trạng thái bản Enterprise
-- [Tổng quan triển khai cụm](../../../manual/operations/cluster/overview.md): kiểm tra sẵn sàng cụm Enterprise và hạ tầng dùng chung
-- [Danh mục Service token](../../reference/service-tokens.md): tra cứu nhanh đường dẫn import của `ServiceToken` cốt lõi và plugin
-- [Kiểm thử](../testing.md): các tầng kiểm thử ứng dụng, môi trường Vitest cô lập và kiểm chứng tích hợp
+- Khóa loại trừ tương hỗ liên instance và bộ thực thi đồng bộ: [Khóa đồng thời](concurrency.md)
+- Khai báo cấu hình cache trong `server/config/`, ánh xạ biến môi trường và ẩn khóa bí mật: [Cấu hình](configuration.md)
+- Vô hiệu hóa khóa bộ nhớ đệm dùng chung chính xác sau khi commit giao dịch: [Sự kiện thay đổi dữ liệu](../database/events.md)
+- Bộ nhớ đệm phiên xác thực trong triển khai đa instance: [Xác thực](authentication.md)
+- Kiểm tra mức sẵn sàng cụm Enterprise và triển khai Redis dùng chung: [Sổ tay › Tổng quan triển khai cụm](../../../manual/operations/cluster/overview.md)

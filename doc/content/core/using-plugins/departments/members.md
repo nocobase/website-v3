@@ -1,6 +1,7 @@
 ---
 title: Departments and members
 description: Integrate the Community edition Departments plugin, place its pages, add departmentId to business collections for department-based permissions, backfill existing data, write the department on new records, filter lists by department, query members, heads and superiors on the server, and embed components or take over pages and APIs.
+deprecated: true
 ---
 
 ## Capabilities

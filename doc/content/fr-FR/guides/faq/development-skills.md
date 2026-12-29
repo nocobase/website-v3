@@ -1,5 +1,6 @@
 ---
 title: "Dois-je sélectionner un Skill pour chaque tâche ? Que faire si mes propres Skills entrent en conflit ?"
+deprecated: true
 ---
 
 En règle générale, vous pouvez décrire votre besoin métier sans sélectionner manuellement un Skill à chaque fois. Votre agent de code doit prendre en charge la découverte de Skills et être capable de lire les Skills du projet. La sélection automatique n'est pas garantie. Si l'agent passe à côté des conventions du projet, demandez-lui explicitement de lire le fichier `AGENTS.md` du projet ainsi que le Skill concerné, puis vérifiez son journal d'exécution.

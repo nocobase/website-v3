@@ -1,6 +1,7 @@
 ---
 title: Connect an existing database
 description: Connect to an externally managed schema, supply metadata and relations, and verify naming and access permissions.
+deprecated: true
 ---
 
 When another system such as a CRM or ERP owns the schema, connect with `schemaManagement: 'external'`. The framework reads existing structure and overlays application-maintained metadata. It does not run migrations, Seeds or Builder DDL on this connection.

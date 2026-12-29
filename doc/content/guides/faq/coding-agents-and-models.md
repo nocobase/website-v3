@@ -1,5 +1,6 @@
 ---
 title: "Can I keep using my preferred coding agent and model?"
+deprecated: true
 ---
 
 Yes. NocoBase does not require a single model provider. With Core, you can use coding tools such as Claude Code or Codex in your application directory and have the agent follow the project’s development guidance and Skills. See [Develop your first app](../../getting-started/develop-your-first-app.md).

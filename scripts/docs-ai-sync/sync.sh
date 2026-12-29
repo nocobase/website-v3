@@ -36,9 +36,25 @@ ssh_args=(-p "$port" -i "$scratch/key" -o BatchMode=yes -o IdentitiesOnly=yes
   -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$scratch/known_hosts"
   -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=3)
 
-# Preserve the original source and every language, including front matter.
-# A fresh snapshot ensures deleted/renamed documents disappear from current.
-find doc/content -type f -name '*.md' -printf '%P\0' > "$scratch/files"
+# Preserve the original source and every language, including front matter,
+# while excluding pages marked `deprecated: true` in their leading front matter.
+# A fresh snapshot ensures deleted, renamed, or deprecated documents disappear from current.
+(
+  cd doc/content
+  find . -type f -name '*.md' -print0 | while IFS= read -r -d '' file; do
+    rel="${file#./}"
+    if awk '
+      NR == 1 { sub(/\r$/, ""); if ($0 !~ /^---[ \t]*$/) exit 1; next }
+      { sub(/\r$/, "") }
+      /^---[ \t]*$/ { exit 1 }
+      /^deprecated[ \t]*:[ \t]*true([ \t]*(#.*)?)?$/ { found = 1; exit 0 }
+      END { exit (found ? 0 : 1) }
+    ' "$rel"; then
+      continue
+    fi
+    printf '%s\0' "$rel"
+  done
+) > "$scratch/files"
 [[ -s "$scratch/files" ]] || { echo 'No Markdown files found; refusing to publish an empty snapshot.'; exit 1; }
 tar -czf "$scratch/content.tar.gz" -C doc/content --null -T "$scratch/files"
 

@@ -1,6 +1,7 @@
 ---
 title: Triển khai ứng dụng
 metaDescription: "Yêu cầu agent đóng gói image itam-lite từ Dockerfile sẵn có của ứng dụng và chạy trên máy chủ bằng Docker Compose; cấu hình, dữ liệu và image được tách biệt hoàn toàn để ứng dụng vận hành độc lập sau khi đưa vào hoạt động."
+deprecated: true
 ---
 
 Trong quá trình phát triển, `itam-lite` chạy ở chế độ `pnpm dev` cùng cơ sở dữ liệu phát triển. Chương này triển khai ứng dụng lên máy chủ bằng Docker để ứng dụng chạy độc lập. Bản thân ứng dụng đã đi kèm tệp `Dockerfile` và skill triển khai `nocobase-deployment`, nên agent sẽ làm theo đúng chuẩn đó. Để cân nhắc giữa Docker và PM2, xem [Chọn phương thức triển khai](../core/deployment/choose-a-deployment-method.md).

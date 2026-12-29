@@ -150,3 +150,10 @@ Bản Enterprise bổ sung các plugin tầng điều khiển đầy đủ lên 
 - **`@nocobase/app-plugin-multi-app`**: Không gian làm việc **My apps** cho người dùng (`/multiApp/myApps`) và SSO tích hợp sẵn xuyên suốt ứng dụng chính và các ứng dụng con triển khai độc lập.
 
 Xem [Quản lý đa ứng dụng](../../manual/platform/multi-app.md) để tìm hiểu kiến trúc và vận hành nền tảng.
+
+## Tài liệu liên quan
+
+- Build sản phẩm `dist/` linh hoạt, chuyển nền tảng mô-đun native và đóng gói Docker: [Build](build.md)
+- Nền tảng lưu trữ đa ứng dụng, kích hoạt lạnh và hợp đồng runtime nhúng: [Kiến trúc App Host](../framework/app-host.md)
+- Hướng dẫn vận hành chi tiết cho triển khai đơn instance và cụm Enterprise: [Sổ tay › Tổng quan triển khai production](../../manual/operations/deployment/overview.md), [Sổ tay › Tổng quan triển khai cụm](../../manual/operations/cluster/overview.md)
+- Vận hành nền tảng Multi-app Enterprise và quản lý SSO tập trung: [Sổ tay › Multi-app](../../manual/platform/multi-app.md)

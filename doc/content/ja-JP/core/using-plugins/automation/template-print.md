@@ -1,6 +1,7 @@
 ---
 title: "テンプレート印刷"
 description: "プラグインのスキルを使って、アプリで DOCX のテンプレートと PDF の出力を実装します。"
+deprecated: true
 ---
 
 ## 機能

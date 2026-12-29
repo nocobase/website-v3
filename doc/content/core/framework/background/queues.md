@@ -1,5 +1,6 @@
 ---
 title: Message queues
+deprecated: true
 ---
 
 `@nocobase/message-broker` publishes and receives messages within an application, between applications, and between an application and external systems. Business code uses only the logical names of publishers and subscriptions; the application's configuration decides which middleware carries the messages and which exchanges and queues they map to. The Default template already registers the host message broker service and `@nocobase/app-plugin-message-broker`, which provides the outbox and the inbox.

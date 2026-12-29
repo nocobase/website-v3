@@ -1,5 +1,6 @@
 ---
 title: "Tôi có thể tìm hỗ trợ về cài đặt, phát triển hoặc xử lý tác vụ ở đâu?"
+deprecated: true
 ---
 
 Trước tiên, hãy xác định sự cố xảy ra trong ứng dụng nghiệp vụ của bạn hay trong quy trình phát triển của Studio, sau đó mở đúng hướng dẫn khắc phục sự cố tương ứng.

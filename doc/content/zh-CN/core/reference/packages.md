@@ -1,6 +1,7 @@
 ---
 title: 核心包与工具包索引
 description: 按职责查找 NocoBase Core 的运行时、基础库、数据库方言和开发工具。
+deprecated: true
 ---
 
 本页用于从功能找到包名和公开源码。它是包索引，不是每个应用都需要安装的依赖清单；应用实际依赖以 `package.json` 和锁文件为准。插件清单见[插件索引](plugins.md)，常用接口见 [API 参考](api.md)。

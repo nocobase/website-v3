@@ -250,5 +250,5 @@ database:
 
 - Connexions multi-bases et lecture de bases externes existantes : [Connecter des bases de données externes](external-databases.md)
 - Modélisation, migrations et données initiales : [Collections et champs](collections.md), [Migrations de base de données](migrations.md), [Données initiales et données d'exemple](seeds.md)
-- Ordre complet de priorité de configuration, variables d'environnement et rotation de clés : [Manuel > Configuration](../../../manual/operations/configuration.md), [Référence de configuration](../../reference/configuration.md)
-- Builds multiplateformes et déploiement en production : [Build](../build.md), [Manuel > Vue d'ensemble du déploiement en production](../../../manual/operations/deployment/overview.md)
+- Ordre complet de priorité de configuration, variables d'environnement et rotation de clés : [Manuel › Configuration de l'application](../../../manual/operations/configuration.md), [Référence de configuration](../../reference/configuration.md)
+- Builds multiplateformes et déploiement en production : [Build](../build.md), [Manuel › Vue d'ensemble du déploiement en production](../../../manual/operations/deployment/overview.md)

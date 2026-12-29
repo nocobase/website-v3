@@ -433,9 +433,7 @@ describe('order payment lifecycle', () => {
 
 ## Related documentation
 
-- [Background jobs](jobs.md): `jobExecutorServiceToken`, `JobExecutor`, and `ScheduleExecutor` usage
-- [Realtime](realtime.md): bridging `runtime.onChange()` to live frontend subscriptions
-- [Routes](routes.md): standard `ApiError` error responses and idempotent write endpoint conventions
-- [Transactions](../database/transactions.md) and [Data change events](../database/events.md): database transaction boundaries and repository mutation listener caveats
-- [Record lifecycles](../../../manual/foundation/lifecycles.md) and [Overview](../../../manual/foundation/approvals/overview.md): viewing workflows in the admin UI and choosing between lifecycles and the approvals plugin
-- [Testing](../testing.md): structuring isolated application test environments
+- Run asynchronous state transition side effects with background jobs: [Background jobs](jobs.md)
+- Bridge `runtime.onChange()` transitions to browser realtime subscriptions: [Realtime](realtime.md)
+- Database transactions and repository change hooks: [Transactions](../database/transactions.md), [Data change events](../database/events.md)
+- Admin UI overview for lifecycles vs. human approval workflows: [Manual › Record lifecycles](../../../manual/foundation/lifecycles.md), [Manual › Approvals](../../../manual/foundation/approvals/overview.md)

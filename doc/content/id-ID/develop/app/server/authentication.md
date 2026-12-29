@@ -331,9 +331,8 @@ Pada deployment multi-aplikasi Enterprise, aplikasi utama dapat mengaktifkan `@n
 
 ## Dokumentasi terkait
 
-- [Otorisasi](authorization.md): Deklarasi izin halaman dan aksi, aturan data empat lapis, serta penjaga otorisasi endpoint
-- [Rute](routes.md): API kustom, validasi permintaan, `executeIdempotentMutation`, dan kontrak OpenAPI
-- [Autentikasi dan otorisasi](../client/auth.md): Hook sesi frontend, aksi masuk headless, dan penjaga rute klien
-- [Kustomisasi kode sumber](../../plugins/delivery/source-customization.md): Melakukan eject halaman dan rute autentikasi atau manajemen pengguna untuk kustomisasi kode sumber
-- [Token layanan](../../reference/service-tokens.md): Referensi cepat jalur impor untuk token layanan inti dan plugin
-- [Autentikasi](../../../manual/foundation/authentication.md) dan [Pengguna](../../../manual/foundation/users.md): Panduan konfigurasi UI dan operasional bagi administrator
+- Izin halaman dan aksi, aturan data empat lapis, dan penjaga otorisasi rute: [Otorisasi](authorization.md)
+- Rute API kustom, validasi permintaan, mutasi idempoten, dan kontrak OpenAPI: [Rute](routes.md)
+- Hook sesi frontend, aksi login headless, dan penjaga rute klien: [Autentikasi dan otorisasi](../client/auth.md)
+- Eject halaman dan endpoint autentikasi atau manajemen pengguna untuk kustomisasi kode: [Kustomisasi kode sumber](../../plugins/delivery/source-customization.md)
+- Pengaturan metode masuk, kunci API, dan akun anggota di antarmuka admin: [Panduan › Autentikasi](../../../manual/foundation/authentication.md), [Panduan › Pengguna](../../../manual/foundation/users.md)

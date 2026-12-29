@@ -119,3 +119,10 @@ pnpm nocobase plugin eject --check
 ```
 
 **業務ポータル自身**のページと API のイジェクト（`@my-company/app-portal-<name>`）は、**ホスト側**の `@nocobase/app-plugin-multi-portal` が提供するポータルセンター画面および管理 API のイジェクト（`pnpm nocobase plugin eject multi-portal --list`、[ライフサイクルとホスト](../lifecycle-and-host.md)を参照）とは独立しています。一般的なイジェクト契約は[ソースコードカスタマイズ](../../plugins/delivery/source-customization.md)を参照してください。
+
+## 関連ドキュメント
+
+- 公開前のポータル自動テストとライフサイクル受け入れチェック：[テスト](testing.md)
+- ポータルディレクトリ構成、`nocobase` メタデータ、依存関係ルール：[ポータル構成](../start/portal-structure.md)
+- パッケージ同梱のプラグイン Skills と任意のソースコードカスタマイズ規約：[プラグイン Skills](../../plugins/delivery/plugin-skills.md)、[ソースコードカスタマイズ](../../plugins/delivery/source-customization.md)
+- マルチポータル対応アプリをマルチテナント配信パッケージへ組み込む：[マニュアル › テナントアプリ開発](../../../manual/platform/multi-tenant/tenant-app.md)

@@ -230,3 +230,10 @@ Truyền `--json` cho bất kỳ lệnh được hỗ trợ nào (hoặc đặt 
 - **Các giá trị `status`:** `success`, `success-noop` (xem trước hoặc không có gì thay đổi), `partial-success` (kiểm tra `warnings` và các mục còn lại) hoặc `failure` (kiểm tra `error.code`, `error.suggestions` và `error.details`).
 - **Mã thoát (exit codes):** `0` khi thành công, `1` khi lỗi lúc chạy, `2` khi sai cú pháp sử dụng (như `INVALID_USAGE`, `FORCE_REQUIRED` hoặc `CONFIG_SHADOWED`).
 - **Chẩn đoán:** đặt `NOCOBASE_CLI_DEBUG=1` để in chi tiết lỗi tầng dưới đã che ẩn bí mật ra stderr khi gỡ lỗi. Kiểm tra `pnpm nocobase commands --json` để xác định những lệnh nào hỗ trợ `--json`, `--dry-run` và `--force` (các lệnh chuyển tiếp như `dev`, `build` và `start` không xuất vỏ JSON).
+
+## Tài liệu liên quan
+
+- Viết các lệnh bảo trì tùy chỉnh của ứng dụng trong `cli/commands/`: [Viết lệnh ứng dụng](../app/cli/app-commands.md)
+- Mở rộng API nghiệp vụ thành CLI mang thương hiệu riêng cho người dùng: [CLI ứng dụng](../app/cli/app-cli.md)
+- Bổ sung lệnh CLI, build hook và dev hook từ plugin: [Phát triển plugin › Mở rộng CLI](../plugins/extensions/cli.md)
+- Các mục cấu hình tích hợp sẵn, biến môi trường và mã lỗi `CONFIG_*`: [Tham chiếu cấu hình](configuration.md)

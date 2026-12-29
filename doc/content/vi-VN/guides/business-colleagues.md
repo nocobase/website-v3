@@ -1,6 +1,7 @@
 ---
 title: Mời đồng nghiệp khối nghiệp vụ tham gia
 metaDescription: "Mời quản lý tài sản vào Studio để họ trực tiếp nêu yêu cầu bằng ngôn ngữ nghiệp vụ trong My sessions, đồng thời trả lời câu hỏi, ra quyết định và nghiệm thu kết quả trong My issues mà không cần cài đặt agent."
+deprecated: true
 ---
 
 Yêu cầu kiểm kê thiết bị xuất phát từ quản lý tài sản, nhưng trước đó bạn lại là người phải chuyển lời, trả lời câu hỏi thay và đứng ra nghiệm thu. Trang này mời Xu Ning — quản lý tài sản (đồng nghiệp khối nghiệp vụ) — tham gia trực tiếp vào dự án `itam-lite`: tự gửi yêu cầu trên giao diện web của Studio, trả lời các câu hỏi nghiệp vụ của agent và trực tiếp nghiệm thu kết quả mà không cần viết code hay cài đặt bất kỳ agent nào.

@@ -119,3 +119,10 @@ pnpm nocobase plugin eject --check
 ```
 
 Distinguez l'éjection d'unités propres à un **portail métier** (`@my-company/app-portal-<name>`) de l'éjection des pages et endpoints d'administration du Portal Center de l'**hôte** `@nocobase/app-plugin-multi-portal` (`pnpm nocobase plugin eject multi-portal --list`, documentée dans [Cycle de vie et hôte](../lifecycle-and-host.md)). Pour les contrats généraux d'éjection, consultez [Personnalisation du code source](../../plugins/delivery/source-customization.md).
+
+## Documentation associée
+
+- Exécuter les tests automatisés et listes de vérification avant publication : [Tests](testing.md)
+- Structure du portail, métadonnées `nocobase` et règles de dépendances : [Structure d'un portail](../start/portal-structure.md)
+- Rédiger des Skills de paquet et des unités `nocobase.ejectable` optionnelles : [Skills de plugin](../../plugins/delivery/plugin-skills.md), [Personnalisation du code source](../../plugins/delivery/source-customization.md)
+- Intégrer des portails dans les versions d’application multi-tenant : [Manuel › Développer des applications locataires](../../../manual/platform/multi-tenant/tenant-app.md)

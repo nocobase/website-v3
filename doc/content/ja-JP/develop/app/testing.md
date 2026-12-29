@@ -190,3 +190,10 @@ CLI テストは `tests/cli/` に配置し、`@nocobase/app-testing/cli` の `cr
 - **`passWithNoTests` による無音通過**：設定やコマンド引数で `--pass-with-no-tests` が有効な場合、ファイルパスの打ち間違いで 0 件一致になっても終了コード `0` で通過します。単体ファイル実行時は実行件数を必ず確認してください。
 - **最小構成ガード**：`tests/server/app-server.test.ts` は最小限のプラグイン構成でサーバーを起動し、`authorizationToken` などの任意サービスが無い状態でも落ちないかを検査します。任意トークンは常に `app.container.has(token)` で確認してください。
 - **プロジェクト契約テスト**：`tests/project/` が `config.example.yml`、プラグイン上書き、ビルド規約を検証します。設定スキーマやビルドスクリプトを変更したら `pnpm check` または `tests/project/` と [ビルド](build.md) チェックを実行してください。
+
+## 関連ドキュメント
+
+- 本番 `dist/` 成果物、ネイティブ依存関係、テンプレート更新の検証：[ビルド](build.md)
+- 昇降級テスト（`describeMigration`）とシードのべき等性検証：[データベースマイグレーション](database/migrations.md)、[初期データとサンプルデータ](database/seeds.md)
+- カスタム API ルート、認証ガード、ロールデータ境界のテスト：[ルート](server/routes.md)、[認可](server/authorization.md)
+- プラグイン固有のテスト戦略と公開前チェックリスト：[プラグイン開発 › テスト](../plugins/delivery/testing.md)

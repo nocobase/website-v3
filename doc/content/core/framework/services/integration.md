@@ -1,6 +1,7 @@
 ---
 title: Client and server service integration
 description: Integrate shared service contracts with client and server containers and clarify application, plugin, request and component ownership.
+deprecated: true
 ---
 
 `@nocobase/service-provider` supplies the same containers, Tokens and lifecycle mechanisms to applications and plugins. Browsers and servers own separate containers; a shared contract does not share an instance across the network.

@@ -1,5 +1,6 @@
 ---
 title: "Können Dateien in Alibaba Cloud OSS oder einem anderen Objektspeicher abgelegt werden?"
+deprecated: true
 ---
 
 Ja. Die Speicherbibliothek von Core stellt einen nativen `oss`-Treiber sowie einen `s3`-Treiber für S3-kompatible Dienste bereit. Das Datei-Plugin ergänzt darauf aufbauend Dateidatensätze, Uploads, Downloads und Zugriffskontrolle. Siehe [Dateispeicher und Treiber](../../core/framework/file-storage.md) und [Dateiverwaltung](../../core/using-plugins/data-and-files/file-management.md).

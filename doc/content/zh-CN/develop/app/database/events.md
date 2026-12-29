@@ -313,3 +313,10 @@ Repository 变更事件只在**执行该次写入的当前进程内**投递，�
 | `afterCommit` 清理共享 [缓存](../server/cache.md)（如 Redis） | 正确 | 缓存本身跨节点共享，且配合 `keys: false` 无锁行开销 |
 | `afterCommit` 推送 [实时推送](../server/realtime.md) | 视部署方式 | 当实时服务自身配置跨节点分发时可触达所有在线客户端 |
 | `afterCommit` 清理进程内内存缓存 | 错误 | 仅执行写入的节点生效，其余节点仍持有旧缓存；应改用共享缓存 |
+
+## 相关文档
+
+- 数据库事务边界与 `afterCommit` / `afterRollback` 回调：[事务](transactions.md)
+- 会触发变更事件的 Repository 写入方法：[使用 Repository 读写数据](repositories.md)
+- 将提交后副作用可靠转交给后台任务或事务型消息代理：[后台任务](../server/jobs.md)、[消息代理](../server/message-broker.md)
+- 在事务提交后清理共享缓存并向在线客户端推送实时更新：[缓存](../server/cache.md)、[实时通信](../server/realtime.md)

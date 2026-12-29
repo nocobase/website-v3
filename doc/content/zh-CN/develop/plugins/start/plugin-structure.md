@@ -159,6 +159,7 @@ packages/app-plugin-demo/
 
 ## 下一步
 
-- 按各端深入扩展插件能力：[数据库扩展](../extensions/database.md)、[服务端扩展](../extensions/server.md)、[客户端扩展](../extensions/client.md)、[配置扩展](../extensions/configuration.md)、[多语言扩展](../extensions/i18n.md)、[CLI 扩展](../extensions/cli.md)
-- 开放页面与接口源码定制、维护插件 Skill 与发版：[开放源码定制](../delivery/source-customization.md)、[插件 Skill](../delivery/plugin-skills.md)、[测试](../delivery/testing.md)、[构建与发布](../delivery/build-and-publish.md)
-- 查看 `@nocobase/create-plugin` 全部命令行选项：[命令行参考](../../reference/cli.md)
+- 为插件编写服务端、客户端与数据库扩展：[服务端扩展](../extensions/server.md)、[客户端扩展](../extensions/client.md)、[数据库扩展](../extensions/database.md)
+- 补充零模板配置、12 语种多语言与 CLI 命令扩展：[配置扩展](../extensions/configuration.md)、[多语言扩展](../extensions/i18n.md)、[CLI 扩展](../extensions/cli.md)
+- 开放源码定制、编写插件 Skills、运行测试并构建发布：[开放源码定制](../delivery/source-customization.md)、[插件 Skills](../delivery/plugin-skills.md)、[测试](../delivery/testing.md)、[构建与发布](../delivery/build-and-publish.md)
+- 查看插件脚手架与注册管理相关的全部命令行选项：[CLI 命令参考](../../reference/cli.md)

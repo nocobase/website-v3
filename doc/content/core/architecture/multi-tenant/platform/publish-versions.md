@@ -1,6 +1,7 @@
 ---
 title: Publish tenant application versions
 metaDescription: Upload a tenant application's version package manually or push it from CI, rename the application, organize the portal catalog, and release a version to production tenants after testing.
+deprecated: true
 ---
 
 Once the platform is deployed and its deployment nodes are ready, publish the tenant application on it before provisioning any customer.

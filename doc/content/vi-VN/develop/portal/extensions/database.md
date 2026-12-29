@@ -147,3 +147,10 @@ Khi nhiều portal chia sẻ một cơ sở dữ liệu của ứng dụng chủ
 - **Dùng chung cơ sở dữ liệu không bao giờ bỏ qua phân quyền**: Ngay cả khi hai portal dùng chung một kết nối định danh, mọi thao tác đọc và ghi đều phải thực thi quyền và phạm vi dữ liệu của bên gọi qua `c.var.authz.policy(...)` và `repository.withPolicy(policy)`. Khai báo `dependencies` không bao giờ tự động cấp quyền truy cập dữ liệu.
 
 Sau khi hoàn thiện migration và lớp lưu trữ, hãy kiểm chứng migration up/down, luồng tạo và đọc bản ghi cũng như các trường hợp từ chối truy cập trái phép trên một cơ sở dữ liệu kiểm thử thực (xem [Kiểm thử](../delivery/testing.md)).
+
+## Tài liệu liên quan
+
+- Sử dụng bảng dùng chung giữa các portal qua `ServiceToken` và `dependencies`: [Mở rộng Server](server.md)
+- Vòng đời portal sáu trạng thái, thử lại khi lỗi và chính sách giữ lại dữ liệu: [Vòng đời và tích hợp ứng dụng chủ](../lifecycle-and-host.md)
+- Kiểm thử migration portal, chạy lại seed và ranh giới lưu trữ dữ liệu: [Kiểm thử](../delivery/testing.md)
+- Mẫu viết migration chung và kiểm thử bằng `describeMigration()`: [Migration cơ sở dữ liệu](../../app/database/migrations.md)

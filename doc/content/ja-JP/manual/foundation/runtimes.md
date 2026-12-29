@@ -28,6 +28,12 @@ metaDescription: "サーバー・VM・ローカル端末の nocobase-runner を�
 2. **対象マシンでインストールと登録**：生成されたプロンプトを対象マシンの Agent に渡して **Node.js 24+**、ツールのログイン状態、常駐サービス（macOS `launchd` / Linux `systemd`）を一括セットアップするか、`macOS` / `Linux` / `Windows (WSL)` で 1 行インストールスクリプトを実行します。
 3. **Agent 画面で Coding Agent を有効化**：ノードがオンラインになると、ログイン済みツールと利用可能モデルが自動報告されます。**[システム設定 › AI › Agent](business-agents.md)** で **Agent を追加** → **Coding Agent** を選び、公開するツールとモデルをチェックすれば利用可能になります。
 
+> [!WARNING] アプリ CLI を準備する
+> ランタイムのオンライン表示は、マシンが接続済みであることを示すだけです。オンラインの Coding Agent が会話を処理するには、アプリからアプリ CLI パッケージもインストールする必要があります。パッケージがないと、会話は返信前に `cliUnavailable` で失敗します。
+>
+> - **本番環境**：`pnpm build` がアプリ CLI を自動でパッケージ化します。
+> - **ローカル開発**：`pnpm dev` では自動でパッケージ化されません。先にアプリのルートで `pnpm nocobase cli build --universal` を実行してください。実行後にアプリを再起動する必要はありません。
+
 ## 安全運用のポイント
 
 - **クォータ監視と自動一時停止**：使用量ウィンドウを報告するツールは消化率とリセット時刻をリアルタイム表示します。ツールごとに `1–100%` の **一時停止しきい値** を設定でき、到達時は新規受信を自動停止しリセット後に自動再開します。
@@ -41,4 +47,5 @@ metaDescription: "サーバー・VM・ローカル端末の nocobase-runner を�
 - Chat Agent やナレッジベース用の LLM を接続する：[モデルサービス](models.md)
 - コーディングツールの単価やサブスクリプション `$0` ルールを設定する：[利用量と料金](usage.md)
 - オンライン Agent の共通手順・業務ルールを管理する：[スキル](skills.md)
-- 開発者向けランタイム連携リファレンス：[開発 › Agents プラグイン](../../core/using-plugins/agents-and-knowledge/agents.md)
+- アプリ CLI をインストールして使う、または MCP で接続する：[CLI と MCP](cli-and-mcp.md)
+- 開発者向けのアプリ CLI の設定・パッケージ化・配布：[開発 › アプリ専用 CLI](../../develop/app/cli/app-cli.md)

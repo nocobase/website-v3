@@ -1,6 +1,7 @@
 ---
 title: 插件开发指引（AGENTS.md）
 description: 在插件 AGENTS.md 中维护职责、修改约定、兼容要求与验证方法，帮助 Agent 持续维护插件源码。
+deprecated: true
 ---
 
 插件的 `AGENTS.md` 面向维护源码的 Agent：让它知道这个插件负责什么，修改一项能力时需要检查哪些文件，以及如何验证结果。指引应记录跨任务仍然有效的约定，并随插件源码维护。

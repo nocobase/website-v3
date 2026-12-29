@@ -1,5 +1,6 @@
 ---
 title: Quickstart
+deprecated: true
 ---
 
 ## Before you start

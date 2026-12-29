@@ -2,11 +2,12 @@
 
 本文档记录下线废弃分区 `/getting-started/`（5 页）与 `/core/`（163 页）时的完整 301 重定向规划、前置阻塞项、历史旧链拍平清单、以及阿里云 CDN EdgeScript 规则参考。
 
-> **当前进展（与 PR #227 同步）**
+> **当前进展**
 > - 新版 `/develop/`（82 页，中/英/日三语完整重写并配齐 7 张三语框架架构图）已完成并解除临时 SEO 保护，已在导航、首页卡片、站内搜索、sitemap、`llms.txt` 与官网路由中正式开放。
-> - 旧分区 `/getting-started/` 与 `/core/` 已从 `sitemap-0.xml`、`llms.txt` 与 Pagefind 站内搜索中排除（页面本身不加 `noindex` 以保留原有外链权重，待 301 切换 PR 正式下线），在 `doc/docs.config.ts` 中保持 `showInNav: false`。
-> - EdgeScript 第一阶段已在 `docs.nocobase.com` 上线：第六节的历史旧址一跳直达最终页面；`/en/` 加新分区名的地址去掉 `/en`；`/de/`、`/fr/`、`/id/`、`/vi/` 首页与 `/ja/` 一样 301 到新文档首页，内页仍去 `nocode.docs.nocobase.com`。
-> - EdgeScript 第二阶段（第四、五节的现存旧页）等待其余站内旧链接清理完成（审批开发参考 6 页已迁出至 `/manual/foundation/approvals/reference/{files,hooks,form-pages,extensions,cli}/`）。
+> - 旧分区 `/getting-started/` 与 `/core/` 已从 `sitemap-0.xml`、`llms.txt` 与 Pagefind 站内搜索中排除（页面本身不加 `noindex` 以保留原有外链权重，待旧目录删除时一并下线），在 `doc/docs.config.ts` 中保持 `showInNav: false`。
+> - `docs.nocobase.com` 生产环境已运行完整的 301 脚本：`/getting-started/` 与 `/core/` 的 162 个旧页，在 7 个语种和 `/en/` 前缀下都一跳直达最终页面；第六节的历史旧址同样如此。`/de/`、`/fr/`、`/id/`、`/vi/` 首页 301 到对应语种的新文档首页，内页仍去 `nocode.docs.nocobase.com`。
+> - 审批开发参考 6 页（`/core/using-plugins/approvals/*`）已迁出至 `/manual/foundation/approvals/reference/{files,hooks,form-pages,extensions,cli}/`；旧路径及其 3 组旧别名（`collaboration/{approvals,approval-flows}/{actions-and-extensions,form-pages,reference}/`）当前仍返回 200，待上线对应 301。
+> - 删除旧目录前还剩两件事：清理剩余站内旧链接与插件 README 外链、把审批开发参考 6 页及其别名切换为 301。
 
 ## 一、盘点概览与关键约束
 
@@ -52,7 +53,7 @@
 
 1. **迁出审批开发参考 6 页**，并确定其最终目标路径，更新 `manual/foundation/approvals/` 内链与插件 README 外链。
 2. **清理全站内链**：将 `manual/`、`apps/`、`guides/`（全部语种）中指向 `/getting-started/` 与 `/core/` 的相对链接全部改为直链；同时更新 `homepage/content/pages/core.body.html` 中指向 `/core/` 与 `/core/using-plugins/overview/` 的链接。
-3. **发布 EdgeScript 第二阶段**：前两步部署上线后，按第七节在模拟环境验证，再发布到生产环境。抽测高频 URL（含博客历史外链 `/core/`、`/core/quickstart/`、`/core/developing-apps/project-structure/`、`/core/using-plugins/agents-and-knowledge/agents/`）确认返回 HTTP `301` 且一跳直达 `200`。必须先于删除旧目录：这样没有 404 空窗，回滚规则后旧页面也还在。
+3. **切换审批开发参考的 301**：前两步部署上线后，按第七节更新 EdgeScript，在模拟环境验证后发布到生产环境，确认 6 页及其旧别名返回 `301` 且一跳直达 `200`。必须先于删除旧目录：这样没有 404 空窗，回滚规则后旧页面也还在。
 4. **更新 `doc/docs.config.ts` 与首页归属**：
    - 删除 `getting-started` 与 `core` 两个分区；
    - 将原挂在 `getting-started` 上的 `extra: ['index']` 移到 `manual` 分区；
@@ -247,7 +248,7 @@
 
 ## 六、历史旧重定向拍平表（消除 `doc/astro.config.ts` 二次跳链）
 
-`doc/astro.config.ts` 中的这些历史规则大多仍指向 `/getting-started/` 或 `/core/`，下线旧分区时需同步拍平为直指最终页面（均按对应语种展开）。除最后一行外，线上已由 EdgeScript 第一阶段一跳直达最终目标：
+`doc/astro.config.ts` 中的这些历史规则大多仍指向 `/getting-started/` 或 `/core/`，下线旧分区时需同步拍平为直指最终页面（均按对应语种展开）。除最后一行外，线上已由 EdgeScript 一跳直达最终目标：
 
 | 历史旧路径 | 原指向（将失效） | 拍平后的最终目标 |
 | --- | --- | --- |
@@ -298,8 +299,7 @@
 | --- | --- | --- |
 | 1 | `/v1/zh-CN`、`/v1/ja-JP` 到新文档首页 | 已上线 |
 | 2 | `/en/`、`/cn/`、`/ja/`、`/de/`、`/fr/`、`/id/`、`/vi/` 首页到新文档首页 | 已上线 |
-| 3 | 拆出语种和路径，查精确映射表 | 第一阶段已上线，第二阶段补全 |
-| 3 之后 | 审批开发参考、目录兜底 | 第二阶段 |
+| 3 | 拆出语种和路径，先查精确映射表，再走目录兜底；审批开发参考及其旧别名除外 | 已上线 |
 | 4 | `/en/` 加新分区名的地址去掉 `/en` | 已上线 |
 | 5 | `packages/shared/v2-redirect-prefixes.txt` 中的路径和 `/en/` 到 `nocode.docs.nocobase.com` | 已上线 |
 
@@ -310,11 +310,12 @@
 - 301 写作 `rewrite(url, 'redirect', 301)`，保留原查询参数；没有 `'permanent'` 这个 flag。跳到其他域名时用 `'enhance_redirect'`，并自行拼上 `$request_uri`。
 - `match_re` 只返回真假。取捕获组用 `m = capture_re(...)`，再 `get(m, 1)`。
 - 每条规则都判断 `not(handled)`，命中后设 `handled = true`。
-- 映射表用字典字面量，可以跨行。脚本主函数最多 200 个局部变量，用 67 次 `set()` 建表会被控制台拒绝。
+- 映射表用字典字面量，可以跨行。脚本主函数最多 200 个局部变量，逐条 `set()` 建表会被控制台拒绝。
+- 当前脚本约 23.5 KB，单条规则加字典字面量，阿里云 CDN 可以直接接受，不用拆分。
 
-### 第一阶段（已上线）
+### 映射表与目录兜底（已上线）
 
-第 3、4 步如下，映射表共 67 条，内容为第六节，这里只列几条。完整脚本在控制台的生产环境中查看。
+第 3、4 步如下。映射表共 178 条，内容为第四、五、六节，与目录兜底结果相同的行已省略，这里只列几条。完整脚本在控制台的生产环境中查看。
 
 ```text
 # 3. lang 为语种前缀（英文和 /en/ 为空），key 为去掉语种、结尾的 /、/index.html、/index.md 和 .md 的路径
@@ -332,15 +333,24 @@ if match_re($uri, '^/en/') {
 m = capture_re(path, '^(/.*?)(/index\.html|/index\.md|\.md|/)?$')
 key = get(m, 1)
 
-if and(not(handled), match_re(key, '^/(core|getting-started|start|guides/upgrade-core)(/|$)')) {
-    to = [
-        '/core/tutorials/build-your-first-app' = '/manual/start/first-feature/',
-        '/guides/upgrade-core' = '/manual/operations/upgrade/',
-        '/start/from-v2' = '/guides/faq/from-v2/'
-    ]
-    target = get(to, key)
-    if target {
-        rewrite(concat(lang, target), 'redirect', 301)
+# 审批开发参考及其旧别名保持 200
+if not(match_re(key, '^/core/using-plugins/(approvals(/|$)|collaboration/(approvals|approval-flows)/(actions-and-extensions|form-pages|reference)$)')) {
+    if and(not(handled), match_re(key, '^/(core|getting-started|start|guides/upgrade-core)(/|$)')) {
+        to = [
+            '/core/developing-apps/project-structure' = '/develop/app/start/project-structure/',
+            '/guides/upgrade-core' = '/manual/operations/upgrade/',
+            '/start/from-v2' = '/guides/faq/from-v2/'
+        ]
+        target = get(to, key)
+        if target {
+            rewrite(concat(lang, target), 'redirect', 301)
+            handled = true
+        }
+    }
+
+    # 目录兜底，每个目录一条，按下表顺序
+    if and(not(handled), match_re(key, '^/core(/|$)')) {
+        rewrite(concat(lang, '/develop/'), 'redirect', 301)
         handled = true
     }
 }
@@ -351,36 +361,6 @@ if and(not(handled), match_re($uri, '^/en/(core|studio|guides|manual|develop|app
     handled = true
 }
 ```
-
-### 第二阶段（下线时发布）
-
-1. 把第四、五节的映射加入 `to`，审批开发参考 6 页除外。与目录兜底结果相同的行可以省略。
-2. 在映射表之后、第 4 步之前加入审批开发参考和目录兜底：
-
-```text
-# 审批旧页面映射（统一指向使用手册 › 审批 › 开发参考）
-if and(not(handled), match_re(key, '^/core/using-plugins/approvals$')) {
-    rewrite(concat(lang, '/manual/foundation/approvals/reference/files/'), 'redirect', 301)
-    handled = true
-}
-if and(not(handled), match_re(key, '^/core/using-plugins/approvals/actions$')) {
-    rewrite(concat(lang, '/manual/foundation/approvals/reference/extensions/'), 'redirect', 301)
-    handled = true
-}
-if and(not(handled), match_re(key, '^/core/using-plugins/approvals/(files|cli|hooks|form-pages)$')) {
-    m = capture_re(key, '^/core/using-plugins/approvals/(.*)$')
-    rewrite(concat(lang, '/manual/foundation/approvals/reference/', get(m, 1), '/'), 'redirect', 301)
-    handled = true
-}
-
-# 目录兜底，每个目录一条，按下表顺序
-if and(not(handled), match_re(key, '^/core(/|$)')) {
-    rewrite(concat(lang, '/develop/'), 'redirect', 301)
-    handled = true
-}
-```
-
-`collaboration/{approvals,approval-flows}/` 下的 `actions-and-extensions`、`form-pages`、`reference` 分别到 `/manual/foundation/approvals/reference/extensions/`、`/manual/foundation/approvals/reference/form-pages/`、`/manual/foundation/approvals/reference/files/`，也写在兜底之前。
 
 | 顺序 | 兜底正则 | 目标 |
 | --- | --- | --- |
@@ -398,7 +378,28 @@ if and(not(handled), match_re(key, '^/core(/|$)')) {
 
 精确映射必须写进 EdgeScript，不能留给 `doc/astro.config.ts` 的静态跳页：`^/core(/|$)` 在回源前就返回 301，请求到不了 Astro 生成的页面。
 
-第二阶段脚本约 23 KB，第一阶段约 10 KB。阿里云能否接受这个大小，发布前要先在模拟环境确认。
+### 审批开发参考（迁出后发布）
+
+去掉第 3 步外层的 `if not(...)`，在映射表之后、目录兜底之前加入：
+
+```text
+# 审批旧页面映射（统一指向使用手册 › 审批 › 开发参考）
+if and(not(handled), match_re(key, '^/core/using-plugins/approvals$')) {
+    rewrite(concat(lang, '/manual/foundation/approvals/reference/files/'), 'redirect', 301)
+    handled = true
+}
+if and(not(handled), match_re(key, '^/core/using-plugins/approvals/actions$')) {
+    rewrite(concat(lang, '/manual/foundation/approvals/reference/extensions/'), 'redirect', 301)
+    handled = true
+}
+if and(not(handled), match_re(key, '^/core/using-plugins/approvals/(files|cli|hooks|form-pages)$')) {
+    m = capture_re(key, '^/core/using-plugins/approvals/(.*)$')
+    rewrite(concat(lang, '/manual/foundation/approvals/reference/', get(m, 1), '/'), 'redirect', 301)
+    handled = true
+}
+```
+
+`collaboration/{approvals,approval-flows}/` 下的 `actions-and-extensions`、`form-pages`、`reference` 分别到 `/manual/foundation/approvals/reference/extensions/`、`/manual/foundation/approvals/reference/form-pages/`、`/manual/foundation/approvals/reference/files/`，写在同一位置。
 
 ### 发布与验证
 

@@ -1,6 +1,7 @@
 ---
 title: Using plugins overview
 description: Find NocoBase plugins by function and learn about their purposes, configuration and usage.
+deprecated: true
 ---
 
 NocoBase provides plugins for users, authentication, permissions, files, notifications, Agents and other common application features. This section covers what each plugin does, how to configure it, and how to use its pages, components, APIs, services or Skills in your application.

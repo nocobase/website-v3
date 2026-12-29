@@ -198,10 +198,7 @@ Beachten Sie bei eigenen `transport`-Konfigurationen drei Einschränkungen:
 
 ## Weiterführende Dokumentation
 
-- [Audit-Protokolle](audit-logs.md): Compliance-Nachweise für geschäftliche Schreibvorgänge, Schwärzung und Kürzung sowie Enterprise-Datenbank-Auditing
-- [Konfiguration](configuration.md): Rangfolge von Konfigurationsdateien, Umgebungsvariablen-Zuordnung und Live-Reload
-- [Konfigurationsreferenz](../../reference/configuration.md): Abschnitt `logging` und vollständiger Index aller Konfigurationsabschnitte
-- [Routen](routes.md): `getRequestId`, `ApiError` und Muster für eigene Geschäfts-Endpoints
-- [Services und Container](services-and-container.md): Injektion von `Logger` in Services und Lebenszyklus von `ServiceProvider`
-- [Service-Tokens](../../reference/service-tokens.md): `loggingToken` und Importpfade der Kern-Service-Tokens
-- [Tests](../testing.md): Isolierte Testumgebungen und Muster für Server-Unit-Tests
+- Geschäftliche Audit-Protokolle, Schwärzung und Enterprise-Datenbank-Auditing: [Audit-Protokolle](audit-logs.md)
+- Konfigurationspriorität, `APP_LOG_LEVEL`-Zuordnung und Live-Reload: [Konfiguration](configuration.md), [Konfigurationsreferenz](../../reference/configuration.md)
+- Anfragekorrelation (`getRequestId`), `ApiError` und eigene HTTP-Routen: [Routen](routes.md)
+- `Logger` in Geschäftsservices über `ServiceProvider`-Phasen injizieren: [Services und Container](services-and-container.md)

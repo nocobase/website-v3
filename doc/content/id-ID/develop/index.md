@@ -50,5 +50,5 @@ Pengembangan kode sumber lokal memerlukan **Node.js 24+** dan **pnpm 11** (di Wi
 
 - **Baru membuat proyek dan ingin gambaran full-stack**: Baca [Struktur proyek](app/start/project-structure.md) lalu lanjutkan ke [Anatomi fitur pertama Anda](app/start/first-feature.md).
 - **Hanya ingin mengustomisasi beberapa halaman atau endpoint pada plugin resmi**: Gunakan `pnpm nocobase plugin eject` untuk menimpa halaman klien atau endpoint server; lihat [Halaman dan menu](app/client/pages-and-menus.md) dan [Rute](app/server/routes.md).
-- **Mengemas plugin lintas aplikasi atau portal Enterprise**: Mulailah dari [Menulis plugin pertama Anda](plugins/start/first-plugin.md) atau [Menulis portal pertama Anda](portal/start/first-portal.md).
+- **Mengemas plugin lintas aplikasi atau portal Enterprise**: Mulailah dari [Menulis plugin pertama Anda](plugins/start/first-plugin.md) atau [Membuat portal pertama Anda](portal/start/first-portal.md).
 - **Menelusuri kontrak dan perintah**: Langsung menuju [Service token](reference/service-tokens.md), [Spesifikasi HTTP API](reference/http-api.md), [Referensi konfigurasi](reference/configuration.md), dan [Referensi CLI](reference/cli.md).

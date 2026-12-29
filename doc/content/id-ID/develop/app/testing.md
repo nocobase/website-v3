@@ -190,3 +190,10 @@ Waspadai beberapa jebakan yang sering terjadi berikut:
 - **Lolos tanpa menjalankan uji akibat `passWithNoTests`**: Ketika `passWithNoTests: true` atau `--pass-with-no-tests` aktif, kesalahan ketik pada path berkas uji akan mencocokkan nol pengujian namun tetap keluar dengan kode `0`. Selalu periksa jumlah pengujian yang benar-benar dijalankan saat menargetkan satu berkas saja.
 - **Pengaman komposisi minimal**: `tests/server/app-server.test.ts` menjalankan server dengan plugin minimal untuk memastikan kode inti tetap toleran bila layanan opsional seperti `authorizationToken` tidak tersedia. Lindungi akses ke token container opsional dengan `app.container.has(token)`.
 - **Pemeriksaan kontrak proyek**: `tests/project/` menegakkan invarian `config.example.yml`, penimpaan plugin, dan build. Setelah menyunting skema konfigurasi atau skrip build, jalankan `pnpm check` atau jalankan ulang `tests/project/` bersama pemeriksaan [Build](build.md).
+
+## Dokumentasi terkait
+
+- Verifikasi bundel produksi `dist/`, dependensi native, dan upgrade templat: [Build](build.md)
+- Tulis pengujian migrasi bolak-balik (`describeMigration`) dan uji idempotensi seed: [Migrasi basis data](database/migrations.md), [Seed dan data sampel](database/seeds.md)
+- Uji rute kustom, tingkat autentikasi, dan batas izin peran: [Rute](server/routes.md), [Otorisasi](server/authorization.md)
+- Praktik pengujian khusus plugin dan verifikasi sebelum publikasi: [Pengembangan plugin › Pengujian](../plugins/delivery/testing.md)

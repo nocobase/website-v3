@@ -1,6 +1,7 @@
 ---
 title: "En quoi NocoBase diffère-t-il des plateformes low-code ?"
 metaDescription: "Comprenez en quoi NocoBase 3 diffère des plateformes low-code traditionnelles en matière de vitesse de livraison, de plafond fonctionnel, de propriété du code, d'exécution et d'exploitation au quotidien."
+deprecated: true
 ---
 
 NocoBase 3 et les plateformes low-code ou no-code traditionnelles diffèrent fondamentalement par la manière dont le logiciel est construit, la vitesse à laquelle il est livré, son potentiel d'évolution et son mode d'exécution.

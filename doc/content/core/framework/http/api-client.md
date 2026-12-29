@@ -1,5 +1,6 @@
 ---
 title: API Client
+deprecated: true
 ---
 
 API Client centralizes application HTTP addresses, credentials and request formatting. Components should use the configured runtime client instead of assembling server URLs individually.

@@ -1,5 +1,6 @@
 ---
 title: "Les fichiers peuvent-ils être stockés sur Alibaba Cloud OSS ou un autre stockage objet ?"
+deprecated: true
 ---
 
 Oui. La bibliothèque de stockage de Core fournit un pilote natif `oss` ainsi qu'un pilote `s3` pour les services compatibles S3. Le plugin de fichiers ajoute la gestion des enregistrements de fichiers, les téléversements, les téléchargements et le contrôle d'accès par-dessus les pilotes de stockage. Voir [Stockage de fichiers et pilotes](../../core/framework/file-storage.md) et [Gestion des fichiers](../../core/using-plugins/data-and-files/file-management.md).

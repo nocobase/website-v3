@@ -186,3 +186,10 @@ Le plugin préinstallé `@nocobase/app-plugin-api-keys/client` s'enregistre auto
 - Ajoute `'api-key'` (`apiKeyClient()`) à `clientAuthenticatorTypesToken`, ce qui active `authClient.apiKey.*`.
 - Ajoute `'systemKey'` et `'personalKey'` à `authorizationSettingsToken.checkSubjects` pour la simulation dans la Vérification des permissions.
 - Monte `/me/api-keys` et `/settings/api-keys` (`pageAccess('settings.apiKeys')` ; la création utilise `actionAccess('apiKeys', 'manage')`) et exporte `API_KEY_ROUTES` ainsi que les utilitaires d'expiration.
+
+## Documentation associée
+
+- Gardes d’authentification, authentificateurs, clés API et utilisateurs côté serveur : [Authentification](../server/authentication.md)
+- Déclarations de permissions, gardes de routes et règles de données côté serveur : [Autorisation](../server/authorization.md)
+- Configurer `auth` et `authz` sur les routes de pages et onglets de paramètres : [Pages et menus](pages-and-menus.md)
+- Gérer uniformément les réponses `401` / `403` et les erreurs client API : [Requêtes API](api-requests.md)

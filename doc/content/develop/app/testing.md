@@ -190,3 +190,10 @@ Watch out for these recurring pitfalls:
 - **Silent pass with `passWithNoTests`**: When `passWithNoTests: true` or `--pass-with-no-tests` is active, a typo in a test file path matches zero tests and still exits `0`. Always confirm the executed test count when targeting a single file.
 - **Minimal composition guard**: `tests/server/app-server.test.ts` boots the server with minimal plugins to verify core code tolerates missing optional services such as `authorizationToken`. Guard optional container tokens with `app.container.has(token)`.
 - **Project contract checks**: `tests/project/` enforces `config.example.yml`, plugin overrides, and build invariants. After editing config schemas or build scripts, run `pnpm check` or re-run `tests/project/` alongside [Build](build.md) checks.
+
+## Related documentation
+
+- Verify production `dist/` bundles, native dependencies, and template upgrades: [Build](build.md)
+- Write reversible migration tests (`describeMigration`) and seed idempotency checks: [Database migrations](database/migrations.md), [Seeds and sample data](database/seeds.md)
+- Test custom routes, authentication tiers, and permission boundaries: [Routes](server/routes.md), [Authorization](server/authorization.md)
+- Plugin-specific testing practices and pre-publish verification: [Developing plugins › Testing](../plugins/delivery/testing.md)

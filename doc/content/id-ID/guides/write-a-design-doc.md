@@ -1,6 +1,7 @@
 ---
 title: Tulis dokumen desain sistem terlebih dahulu
 metaDescription: "Diskusikan desain ITAM bersama agen dan simpan dokumen desainnya di repositori, lalu jelaskan setiap permintaan berikutnya dalam bahasa bisnis—mencakup siapa penggunanya, apa yang dilakukan, dan aturannya."
+deprecated: true
 ---
 
 Jangan meminta agen menghasilkan seluruh sistem dalam satu kalimat. "Bangun sistem manajemen aset TI" menyisakan puluhan pertanyaan bisnis yang belum terjawab, sehingga agen hanya bisa menebak untuk Anda. Diskusikan desainnya bersama agen terlebih dahulu, tuliskan sebagai dokumen di repositori, lalu jadikan dasar untuk setiap permintaan berikutnya.

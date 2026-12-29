@@ -1,6 +1,7 @@
 ---
 title: In Produktion freigeben
 metaDescription: "Am Beispiel des Go-lives der Geräteinventur: Nach dem Merge in die von Studio gehostete Staging-Umgebung deployen, die auslieferungsreifen Issues auswählen und im Repository taggen, anschließend mit dem Deployment-Leitfaden von Studio auf dem eigenen Server ausrollen und die laufende Produktivversion festhalten."
+deprecated: true
 ---
 
 Da das Projekt nun in Studio verwaltet wird, zeigt die Seite **Releases** des Projekts jeden Schritt auf dem Weg in die Produktion: In welcher Umgebung sich eine Änderung befindet, welche Issues zu einem Release gehören und welche Version aktuell produktiv läuft.

@@ -227,3 +227,10 @@ pnpm build && node dist/cli/index.js app orders summary --json  # Gebautes CLI-A
 ```
 
 Weitere Test-Hilfsfunktionen finden Sie unter [Testen](../testing.md).
+
+## Weiterführende Dokumentation
+
+- Eine anwendungsspezifische CLI für Endnutzer aus OpenAPI-Endpunkten erstellen: [App-CLI](app-cli.md)
+- Vollständige `pnpm nocobase`-Befehlsliste und `--json`-Ausgabeformat: [CLI-Referenz](../../reference/cli.md)
+- CLI-Themen, Dev-Befehle und Build-Hooks aus wiederverwendbaren Plugins erweitern: [Plugins entwickeln › CLI-Erweiterungen](../../plugins/extensions/cli.md)
+- Isolierte Testumgebungen für CLI-, Server- und Datenbank-Tests: [Testen](../testing.md)

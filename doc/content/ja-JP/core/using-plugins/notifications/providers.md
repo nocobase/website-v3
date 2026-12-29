@@ -1,6 +1,7 @@
 ---
 title: "通知チャネル"
 description: "メール、Feishu グループボット、DingTalk グループボット、SMS の通知チャネルを設定します。"
+deprecated: true
 ---
 
 ## 機能

@@ -1,5 +1,6 @@
 ---
 title: "Kann ich meinen bevorzugten Coding-Agenten und mein bevorzugtes Modell weiterverwenden?"
+deprecated: true
 ---
 
 Ja. NocoBase schreibt keinen bestimmten Modellanbieter vor. Mit Core können Sie Coding-Tools wie Claude Code oder Codex direkt in Ihrem Anwendungsverzeichnis einsetzen, sodass der Agent den Entwicklungsrichtlinien und Skills des Projekts folgt. Siehe [Erste Anwendung entwickeln](../../getting-started/develop-your-first-app.md).

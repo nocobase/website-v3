@@ -111,3 +111,10 @@ Terhadap percobaan ulang timeout jaringan atau klik kirim ganda yang tidak disen
 | **Tanda terima idempotensi** | Mencegah percobaan ulang jaringan dan pengiriman ganda tereksekusi dua kali | `executeIdempotentMutation()` + `Idempotency-Key` |
 | **Kunci konkurensi** | Menyerialisasi bagian kritis seperti sinkronisasi eksternal atau alokasi urutan | `@nocobase/app-plugin-concurrency`, dapat beralih ke backend Redis untuk deployment multi-instans; lihat [Kunci konkurensi](../server/concurrency.md) |
 | **Kunci migrasi / seed** | Mencegah beberapa proses menjalankan migrasi skema atau inisialisasi secara bersamaan | `__nocobase_migration_lock` / `__nocobase_seed_lock`, dengan pengambilalihan otomatis saat usang kedaluwarsa; lihat [Migrasi basis data](migrations.md) |
+
+## Dokumentasi terkait
+
+- Operasi Repository berizin dan penguncian optimistik (`ifVersion`): [Membaca dan menulis dengan Repository](repositories.md)
+- Peristiwa perubahan data di dalam transaksi dan setelah commit: [Event perubahan data](events.md)
+- Kunci terdistribusi untuk bagian kritis di luar satu transaksi basis data: [Kunci konkurensi](../server/concurrency.md)
+- Mutasi HTTP idempoten (`executeIdempotentMutation`) dan respons galat konflik: [Rute](../server/routes.md)

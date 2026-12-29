@@ -201,6 +201,6 @@ pnpm nocobase openapi check
 
 ## Tài liệu liên quan
 
-- Các API server cốt lõi: [Service và container](../../app/server/services-and-container.md), [Routes](../../app/server/routes.md), [Phân quyền](../../app/server/authorization.md), [Tác vụ nền](../../app/server/jobs.md)
+- Các API server cốt lõi: [Dịch vụ và container](../../app/server/services-and-container.md), [Định tuyến](../../app/server/routes.md), [Phân quyền](../../app/server/authorization.md), [Tác vụ nền](../../app/server/jobs.md)
 - Hướng dẫn mở rộng plugin chuyên sâu: [Mở rộng cơ sở dữ liệu](database.md), [Mở rộng cấu hình](configuration.md), [Mở rộng đa ngôn ngữ](i18n.md)
 - Cấu trúc và API có thể eject: [Cấu trúc plugin](../start/plugin-structure.md), [Tùy biến mã nguồn](../delivery/source-customization.md)

@@ -1,5 +1,6 @@
 ---
 title: Command-line runtime
+deprecated: true
 ---
 
 `@nocobase/app-cli` combines framework commands, application business commands and plugin commands into one tree. Application metadata determines whether it loads source or deployment entries.

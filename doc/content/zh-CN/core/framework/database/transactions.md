@@ -1,5 +1,6 @@
 ---
 title: 事务
+deprecated: true
 ---
 
 事务让同一个数据库连接上的一组操作共同提交或回滚。业务服务负责定义事务范围，Repository、Query 和 Builder 必须使用回调提供的事务连接。

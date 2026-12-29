@@ -1,6 +1,7 @@
 ---
 title: Quick start
 metaDescription: Create a multi-portal application, generate and install your first portal, and open it from My portals.
+deprecated: true
 ---
 
 Create a multi-portal application and add an inventory portal. Once installed, you can open it from **My portals**. It has its own logo, sidebar and home page, ready for you to build on.

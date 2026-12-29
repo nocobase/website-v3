@@ -463,3 +463,10 @@ pnpm check                          # 提交前运行完整工程门禁
 ```
 
 更多测试工具与本地调试技巧见 [测试](../testing.md)；若需要深入单个子系统，可继续阅读 [服务与容器](../server/services-and-container.md)、[HTTP 路由与接口](../server/routes.md) 与 [应用专属 CLI](../cli/app-cli.md)。
+
+## 下一步
+
+- 深入掌握数据表建模、关系定义与版本化迁移：[数据表与字段](../database/collections.md)、[数据库迁移](../database/migrations.md)
+- 组织领域服务、自定义 HTTP 路由与权限守卫：[服务与容器](../server/services-and-container.md)、[路由](../server/routes.md)、[授权](../server/authorization.md)
+- 编写前端页面路由、菜单挂载与类型安全接口请求：[页面与菜单](../client/pages-and-menus.md)、[接口请求](../client/api-requests.md)
+- 搭建隔离数据库集成测试与 Playwright 端到端测试：[测试](../testing.md)

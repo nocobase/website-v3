@@ -201,6 +201,6 @@ pnpm nocobase openapi check
 
 ## Documentation associée
 
-- API serveur principales : [Services et conteneur](../../app/server/services-and-container.md), [Routes](../../app/server/routes.md), [Autorisation](../../app/server/authorization.md), [Tâches d'arrière-plan](../../app/server/jobs.md)
+- API serveur principales : [Services et conteneur](../../app/server/services-and-container.md), [Routes](../../app/server/routes.md), [Autorisation](../../app/server/authorization.md), [Tâches en arrière-plan](../../app/server/jobs.md)
 - Guides d'extension de plugin dédiés : [Extensions de base de données](database.md), [Extensions de configuration](configuration.md), [Extensions d'internationalisation](i18n.md)
 - Structure et API éjectables : [Structure d'un plugin](../start/plugin-structure.md), [Personnalisation du code source](../delivery/source-customization.md)

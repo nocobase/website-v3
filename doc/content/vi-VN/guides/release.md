@@ -1,6 +1,7 @@
 ---
 title: Phát hành lên production
 metaDescription: "Lấy đợt ra mắt tính năng kiểm kê thiết bị làm ví dụ: triển khai lên môi trường staging do Studio lưu trữ sau khi merge để cả đội dùng thử trước, chọn các issue của đợt phát hành từ danh sách chờ phát hành và gắn tag trong kho mã nguồn, sau đó triển khai lên máy chủ riêng theo hướng dẫn của Studio rồi ghi nhận phiên bản production đang chạy."
+deprecated: true
 ---
 
 Khi dự án đã nằm trong Studio, mọi chặng đưa sản phẩm lên vận hành đều hiển thị rõ trên trang **Releases** của dự án: thay đổi đang ở môi trường nào, đợt phát hành này gồm những issue nào và môi trường production đang chạy phiên bản nào.

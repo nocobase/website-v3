@@ -1,6 +1,7 @@
 ---
 title: Docker でデプロイする
 description: アプリを作成して Docker イメージをビルド・転送し、Docker Compose と永続ストレージで初回デプロイと新しいバージョンのデプロイを行います。
+deprecated: true
 ---
 
 ## 前提条件

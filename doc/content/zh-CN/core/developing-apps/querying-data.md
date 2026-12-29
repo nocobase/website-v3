@@ -1,6 +1,7 @@
 ---
 title: 查询与操作数据
 description: 使用 Repository 查询和修改业务记录，处理关联、分页、事务与批量操作，并判断何时使用 Query。
+deprecated: true
 ---
 
 数据访问通常从 Repository 开始：它理解 Collection 的字段和关系，适合读取、创建和修改业务记录。Query 面向表和结果集，适合 Repository 不能表达的报表与聚合。两者都需要调用方先确定身份与权限。

@@ -1,6 +1,7 @@
 ---
 title: 部署平台端
 metaDescription: 使用交付的平台端镜像，通过 Docker Compose 部署平台端，填写 License Key、确认平台时区和部署节点，接入外部监控，以及升级平台端。
+deprecated: true
 ---
 
 ## 部署前准备

@@ -277,5 +277,5 @@ await this.withApp(async ({ app }) => {
 - Container-State-Machine, Token-Identität und Test-Doubles auf Framework-Ebene: [Dependency-Injection-Container](../../framework/dependency-injection.md)
 - `ServiceProvider`-Phasenbarrieren und Start-/Shutdown-Reihenfolge der drei Laufzeiten: [Start-Lebenszyklus](../../framework/startup-lifecycle.md)
 - Vollständiger Index aller Framework- und offiziellen Plugin-Tokens: [Service-Tokens](../../reference/service-tokens.md)
-- Clientseitige Service-Registrierung und Zustandsabonnements: [Client-Services und Container](../client/services-and-container.md)
+- Clientseitige Service-Registrierung und Zustandsabonnements: [Client › Services und Container](../client/services-and-container.md)
 - HTTP-Routendefinitionen, Validierung und Autorisierungs-Guards: [Routen](routes.md), [Autorisierung](authorization.md)

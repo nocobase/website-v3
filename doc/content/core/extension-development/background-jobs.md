@@ -1,6 +1,7 @@
 ---
 title: Background jobs and executors
 description: Define a plugin announcement-summary job, obtain an executor from the App and register, enqueue and release owned resources.
+deprecated: true
 ---
 
 This article generates announcement summaries asynchronously, connecting `server/jobs/`, a Provider and the App's Jobs service. The example takes the first 80 Unicode code points and logs them. It uses no AI or database and provides no task-management page. Replace the logging callback with a business service when durable results are needed.

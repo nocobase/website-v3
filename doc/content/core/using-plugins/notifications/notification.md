@@ -1,6 +1,7 @@
 ---
 title: "Notifications"
 description: "Send notifications through named channels and notification templates, manage channels and runtime settings, and inspect delivery outcomes and retries."
+deprecated: true
 ---
 
 ## Capabilities

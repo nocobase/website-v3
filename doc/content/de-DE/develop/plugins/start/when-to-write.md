@@ -45,6 +45,8 @@ Beginnen Sie damit, eine Anwendung zu erstellen und zu installieren (siehe [Anwe
 
 Plugins sind eines von mehreren Organisationsmitteln. Einfache anwendungsspezifische Seiten und Abläufe gehören direkt in die Anwendung; reine Hilfsfunktionen oder gemeinsame Typen eignen sich gut als reguläre Module oder gemeinsam genutzte Utility-Pakete. Wählen Sie ein Plugin, wenn Sie eine in sich geschlossene, bei Bedarf zuschaltbare Funktion mit klaren Laufzeitgrenzen oder anwendungsübergreifender Wiederverwendung benötigen.
 
-- Folgen Sie als Nächstes [Ihr erstes Plugin schreiben](first-plugin.md), um ein Plugin-Grundgerüst zu erstellen und API-Routen, Seiten, Menüs, Tests sowie die Registrierung in der Anwendung durchgängig durchzuspielen.
-- Nachdem Ihr erstes Plugin läuft, liefert [Plugin-Struktur](plugin-structure.md) die vollständige Übersicht zu Verzeichnisaufbau, Fähigkeitszuordnung, Abhängigkeitsregeln und Build-Grenzen.
-- Wenn Sie bereit sind, Plugins anwendungsübergreifend zu teilen und zu versionieren, lesen Sie [Build und Veröffentlichung](../delivery/build-and-publish.md).
+## Nächste Schritte
+
+- Ein Plugin-Grundgerüst erstellen und Routen, Seiten, Menüs, Tests und Registrierung durchlaufen: [Ihr erstes Plugin schreiben](first-plugin.md)
+- Vollständigen Verzeichnisaufbau, Fähigkeitszuordnung, Abhängigkeitsregeln und Build-Grenzen prüfen: [Plugin-Struktur](plugin-structure.md)
+- Plugins paketieren, Tarballs prüfen und anwendungsübergreifend veröffentlichen: [Build und Veröffentlichung](../delivery/build-and-publish.md)

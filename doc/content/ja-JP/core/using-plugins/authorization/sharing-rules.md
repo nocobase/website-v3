@@ -1,6 +1,7 @@
 ---
 title: "共有ルール"
 description: "操作の権限を保ったまま、共有ルールを設定します。"
+deprecated: true
 ---
 
 ## 機能

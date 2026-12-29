@@ -9,7 +9,7 @@ description: Write, restructure, or review functional topics under website-v3's 
 
 ## 适用范围
 
-- 用于 `doc/content/core/developing-apps/` 和 `doc/content/zh-CN/core/developing-apps/` 下的功能专题，包括子目录中的页面、路由、数据、接口、权限等指南。
+- 用于 `doc/content/develop/app/` 及各语种 `doc/content/<lang>/develop/app/` 下的功能专题，包括子目录中的页面、路由、数据、接口、权限等指南。旧路径 `core/developing-apps/` 已废弃，不再新增或常规维护。
 - 概览、项目结构等说明性文章不强制配独立 App。入门教程、框架参考和插件使用指南按各自规范编写。
 - 通用表达、文章目的与导航沿用 [write-docs](../write-docs/SKILL.md)；出现读者提示词时使用 [write-doc-prompts](../write-doc-prompts/SKILL.md)，不要求每篇增加 Agent 章节。
 - 新写或整体重组专题时落实本规范。局部纠错、修改标题或链接只处理当前范围；审阅时列出覆盖缺口，不自动重建示例或迁移其他文章。

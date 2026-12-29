@@ -381,7 +381,7 @@ Saat kode sisi server perlu membaca atau memelihara metadata secara terprogram (
 
 ## Langkah selanjutnya
 
-- [Migrasi basis data](migrations.md): susun pembuatan Collection, perubahan struktur, dan pengisian balik (backfill) data ke dalam tugas migrasi yang terlacak
-- [Membaca dan menulis dengan Repository](repositories.md): lakukan CRUD bisnis dan pemfilteran otorisasi menggunakan Collection, enum, field temporal, dan relasi yang telah didefinisikan
-- [Koneksi dan dialek basis data](connections-and-dialects.md): konfigurasikan driver basis data, parameter koneksi, dan persyaratan versi
-- [Menghubungkan basis data eksternal](external-databases.md): konfigurasikan basis data terkelola tambahan atau tulis pemetaan penamaan dan metadata untuk basis data eksternal yang sudah ada
+- Susun pembuatan, perubahan tabel, dan pengisian data menjadi migrasi yang terlacak: [Migrasi basis data](migrations.md)
+- Baca dan tulis data bisnis beserta relasi serta kebijakan izin: [Membaca dan menulis dengan Repository](repositories.md)
+- Konfigurasikan driver basis data, parameter koneksi, dan kompatibilitas dialek: [Koneksi dan dialek basis data](connections-and-dialects.md)
+- Hubungkan basis data terkelola tambahan atau petakan basis data eksternal yang ada: [Menghubungkan basis data eksternal](external-databases.md)

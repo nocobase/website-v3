@@ -1,5 +1,6 @@
 ---
 title: 配置主应用与运行节点
+deprecated: true
 ---
 
 ## 配置主应用访问地址

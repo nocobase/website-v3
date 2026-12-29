@@ -1,6 +1,7 @@
 ---
 title: "数据库浏览"
 description: "查看应用数据库连接、Collection 定义和物理结构。"
+deprecated: true
 ---
 
 ## 提供的能力

@@ -247,11 +247,8 @@ it('uses an isolated in-memory cache', async () => {
 
 ## Related documentation
 
-- [Concurrency locks](concurrency.md): cross-instance critical section mutual exclusion and synchronous executors
-- [Configuration](configuration.md): `server/config/` declarations, explicit environment variable mappings, and secret redaction
-- [Authentication](authentication.md): multi-instance authentication state sharing and coordination with `caching.describe()`
-- [Data change events](../database/events.md): precise cache invalidation after database transactions commit
-- [Deployment](../deployment.md): single-node production setups and Enterprise stateless multi-instance clusters
-- [Cluster deployment overview](../../../manual/operations/cluster/overview.md): Enterprise cluster readiness checks and shared infrastructure
-- [Service tokens](../../reference/service-tokens.md): quick lookup for core and plugin `ServiceToken` import paths
-- [Testing](../testing.md): application test layers, isolated Vitest environments, and integration verification
+- Cross-instance mutex locks and synchronized executors: [Concurrency locks](concurrency.md)
+- Declare cache providers in `server/config/`, map env vars, and redact secrets: [Configuration](configuration.md)
+- Invalidate shared cache keys reliably after database transaction commits: [Data change events](../database/events.md)
+- Multi-instance authentication session caching: [Authentication](authentication.md)
+- Enterprise cluster readiness checks and shared Redis deployment: [Manual › Cluster deployment overview](../../../manual/operations/cluster/overview.md)

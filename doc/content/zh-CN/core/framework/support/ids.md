@@ -1,5 +1,6 @@
 ---
 title: ID 生成
+deprecated: true
 ---
 
 `@nocobase/snowflake` 生成带时间顺序的 JavaScript 安全整数 ID。应用通过 `@nocobase/app-server/id-generator` 的 `idGeneratorToken` 共享生成器。

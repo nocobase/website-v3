@@ -1,6 +1,7 @@
 ---
 title: React Context 与 Provider
 description: 在插件中定义显示偏好上下文，通过 reactProviders 接入应用组件树，并验证共享状态与挂载范围。
+deprecated: true
 ---
 
 本篇为公告页面提供紧凑显示偏好，重点说明 `contexts.ts`、Provider 组件和 `react-providers/` 怎样连接。状态由 React 树维护，不需要数据库、HTTP 接口或 ServiceProvider。React Context 的一般使用见[UI 组件与交互](../developing-apps/pages-and-interactions.md)，挂载与排序机制见[React Provider 的注册与挂载](../framework/runtime/react-providers.md)。

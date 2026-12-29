@@ -1,5 +1,6 @@
 ---
 title: Repository 与数据操作
+deprecated: true
 ---
 
 Repository 按 Collection 的逻辑字段和关系读写数据，处理字段编解码、查询输入和绑定的策略。取得 Repository 不会创建表，也不会替调用方完成身份认证。

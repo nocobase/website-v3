@@ -221,7 +221,7 @@ queue:
 
 ## Weiterführende Dokumentation
 
-- [Hintergrundjobs](jobs.md): Reguläre einmalige Hintergrundjobs, wiederkehrende Schedule-Executoren und Worker-Threads
-- [Message Broker](message-broker.md): Modulübergreifende asynchrone Ereignisse auf Basis von transaktionaler Outbox und idempotenter Inbox
-- [Service-Tokens](../../reference/service-tokens.md): Schnellreferenz der Importpfade für Kern- und Plugin-Service-Tokens
-- [Testen](../testing.md): Isolierte Testumgebungen, Einzelknoten-Queue-Tests und Multi-Instanz-Redis-Integrationstests
+- Reguläre einmalige Hintergrundjobs, Zeitplan-Ausführung und Worker-Threads: [Hintergrundjobs](jobs.md)
+- Transaktionale Outbox und idempotente Inbox für beständige Domänenereignisse: [Message Broker](message-broker.md)
+- Gemeinsame Redis-Konfiguration und Cluster-Readiness-Prüfungen: [Handbuch › Überblick über Cluster-Deployments](../../../manual/operations/cluster/overview.md)
+- Isolierte Queue-Tests und Multi-Instanz-Integrationstests mit Redis: [Testen](../testing.md)

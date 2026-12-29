@@ -334,12 +334,7 @@ For configuration layering and `config.locked` locking, see [Configuration](conf
 
 ## Related documentation
 
-- [Logging](logging.md): structured runtime logs, HTTP access logs, and Pino redaction config
-- [Routes](routes.md): custom business endpoints, Repository data routes, and idempotent mutations
-- [Authentication](authentication.md): identity resolution, scoped API keys, and trusted proxy IP extraction
-- [Authorization](authorization.md): page and action permissions, `risk` tiers, and API key / Agent permission boundaries
-- [Configuration](configuration.md): config layering, `AUDIT_RETENTION_DAYS` environment variable, and `config.locked`
-- [Background jobs](jobs.md): async export workers, daily cleanup schedules, and Enterprise Redis backend
-- [File storage](file-storage.md): configuring private local or S3 / OSS disks for audit exports
-- [Service tokens](../../reference/service-tokens.md): quick index of `auditServiceToken` and core/plugin service tokens
-- [Audit logs](../../../manual/foundation/audit-logs.md): administrator guide to querying, filtering, exporting, and adjusting retention in System settings
+- Structured runtime logs, HTTP access logs, and Pino redaction: [Logging](logging.md)
+- Attach audit context alongside route authentication and authorization guards: [Routes](routes.md), [Authorization](authorization.md)
+- Async export jobs, retention cleanup, and private export storage disks: [Background jobs](jobs.md), [File storage](file-storage.md)
+- Admin UI guide for querying, filtering, exporting, and retention settings: [Manual › Audit logs](../../../manual/foundation/audit-logs.md)

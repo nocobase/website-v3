@@ -171,7 +171,7 @@ To remove the CLI registration from the host App, pass the full scoped package n
 
 ## Related documentation
 
-- Full plugin CLI capabilities (`devCommands`, `rootCommand`, `extendsTopic`, `buildHooks`, `devHooks`): [CLI extensions](../../plugins/extensions/cli.md)
-- Portal CLI command testing (`bindAppCommand` and `runAppCommand`) and verification: [Testing and verification](../delivery/testing.md)
+- Full plugin CLI capabilities (`devCommands`, `rootCommand`, `extendsTopic`, `buildHooks`, `devHooks`): [Developing plugins › CLI extensions](../../plugins/extensions/cli.md)
+- Portal CLI command testing (`bindAppCommand` and `runAppCommand`) and verification: [Testing](../delivery/testing.md)
 - Built-in CLI commands and JSON envelope reference: [CLI reference](../../reference/cli.md)
 - Portal package layout, paired exports, and dependency boundaries: [Portal structure](../start/portal-structure.md)

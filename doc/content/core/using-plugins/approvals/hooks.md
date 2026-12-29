@@ -1,6 +1,7 @@
 ---
 title: Hooks and notification events
 description: Use hooks to validate, compute, and read and write business data at each moment of an approval, learn the built-in notification events and their variables, and register custom notification events with plugin code.
+deprecated: true
 ---
 
 ## Hooks

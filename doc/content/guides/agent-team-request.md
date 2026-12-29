@@ -1,6 +1,7 @@
 ---
 title: Hand a request to the agent team
 metaDescription: Use the device stocktake request to walk an issue through its whole flow in Studio, from raising it, starting, assigning and answering questions to checks and review, acceptance and merging.
+deprecated: true
 ---
 
 The asset manager has a new request: devices are counted once a quarter, and today that means exporting a spreadsheet and ticking items off by hand, which makes it easy to miss some. This page hands the request to the agent team and follows it from raising it to merging it.

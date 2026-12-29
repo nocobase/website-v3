@@ -250,5 +250,5 @@ database:
 
 - Kết nối nhiều cơ sở dữ liệu và đọc cơ sở dữ liệu ngoài sẵn có: [Kết nối cơ sở dữ liệu ngoài](external-databases.md)
 - Mô hình hóa, migration và dữ liệu khởi tạo: [Collection và trường dữ liệu](collections.md), [Migration cơ sở dữ liệu](migrations.md), [Seed và dữ liệu mẫu](seeds.md)
-- Thứ tự ưu tiên cấu hình đầy đủ, biến môi trường và xoay vòng khóa: [Hướng dẫn sử dụng > Cấu hình](../../../manual/operations/configuration.md), [Tham chiếu cấu hình](../../reference/configuration.md)
-- Build đa nền tảng và triển khai production: [Build](../build.md), [Hướng dẫn sử dụng > Tổng quan triển khai production](../../../manual/operations/deployment/overview.md)
+- Thứ tự ưu tiên cấu hình đầy đủ, biến môi trường và xoay vòng khóa: [Sổ tay › Cấu hình ứng dụng](../../../manual/operations/configuration.md), [Tham chiếu cấu hình](../../reference/configuration.md)
+- Build đa nền tảng và triển khai production: [Build](../build.md), [Sổ tay › Tổng quan triển khai production](../../../manual/operations/deployment/overview.md)

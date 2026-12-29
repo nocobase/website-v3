@@ -1,6 +1,7 @@
 ---
 title: "Permission management"
 description: "Configure permission sets, page and business access, and server-side data policies."
+deprecated: true
 ---
 
 ## Capabilities

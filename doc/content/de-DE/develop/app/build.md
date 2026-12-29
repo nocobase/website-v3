@@ -135,3 +135,10 @@ pnpm check                                   # Vollständiges Statik-, Test- und
 ```
 
 Hinweise zur Pflege per Eject übernommener Einheiten finden Sie unter [Quellcode-Anpassung](../plugins/delivery/source-customization.md).
+
+## Weiterführende Dokumentation
+
+- Laufzeit-Deployment-Vertrag, Umgebungsvariablen und Multi-Instanz-Skalierung: [Deployment](deployment.md)
+- Unit-, Integrations-, Vertrags- und E2E-Tests vor dem Release-Build ausführen: [Testen](testing.md)
+- Ejectete Plugin-Einheiten bei Vorlagen-Upgrades prüfen und abgleichen: [Quellcode-Anpassung](../plugins/delivery/source-customization.md)
+- Betriebshandbuch für Versions-Upgrades und Editionswechsel: [Handbuch › Versions-Upgrades](../../manual/operations/upgrade.md)

@@ -321,3 +321,10 @@ Lưu ý những gì `dependencies` **không** làm:
 - Không thay thế khai báo `dependencies` hoặc `peerDependencies` npm trong `package.json`.
 
 Để viết kiểm thử tích hợp server bao phủ các trường hợp ẩn danh, chưa cài đặt, thiếu công tắc tổng, thiếu thao tác nghiệp vụ, lời gọi hợp lệ và `findUndeclaredApiRoutes(app)`, hãy xem [Kiểm thử](../delivery/testing.md).
+
+## Tài liệu liên quan
+
+- Xây dựng trang giao diện, điều hướng và lời gọi `usePortalApi()` của portal: [Mở rộng Client](client.md)
+- Migration của portal, thực thi theo vòng đời và nguyên tắc sở hữu đơn nhất bảng dùng chung: [Mở rộng cơ sở dữ liệu](database.md)
+- Quyền truy cập portal, chính sách bản ghi và vòng đời trên ứng dụng chủ: [Phân quyền và ranh giới](../permissions-and-isolation.md), [Vòng đời và tích hợp ứng dụng chủ](../lifecycle-and-host.md)
+- Kiểm thử các cấp phân quyền portal và kiểm tra route chưa khai báo: [Kiểm thử](../delivery/testing.md)

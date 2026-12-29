@@ -1,6 +1,7 @@
 ---
 title: Backup and recovery
 metaDescription: See which data the platform backs up automatically, set the platform time zone and the platform's own daily backups, adjust tenant backup policies and restores, and register external backups for tenants you currently back up yourself.
+deprecated: true
 ---
 
 The platform has two kinds of backups: **platform backups** keep the platform's own data, such as tenant records, licenses, accounts and settings; **tenant backups** keep each hosted tenant's database and uploaded files. They are set up separately and do not contain each other.

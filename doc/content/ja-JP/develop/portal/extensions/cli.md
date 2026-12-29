@@ -171,7 +171,7 @@ pnpm build && node dist/cli/index.js inventory status --json
 
 ## 関連ドキュメント
 
-- プラグイン CLI の全機能（`devCommands`、`rootCommand`、`extendsTopic`、`buildHooks`、`devHooks`）：[CLI 拡張](../../plugins/extensions/cli.md)
-- ポータル CLI コマンドのテスト（`bindAppCommand` と `runAppCommand`）と検証：[テストと検証](../delivery/testing.md)
+- プラグイン CLI の全機能（`devCommands`、`rootCommand`、`extendsTopic`、`buildHooks`、`devHooks`）：[プラグイン開発 › CLI 拡張](../../plugins/extensions/cli.md)
+- ポータル CLI コマンドのテスト（`bindAppCommand` と `runAppCommand`）と検証：[テスト](../delivery/testing.md)
 - 組み込みコマンド一覧と JSON エンベロープ仕様：[CLI リファレンス](../../reference/cli.md)
 - ポータルパッケージの構成、対エクスポート、依存区分：[ポータル構成](../start/portal-structure.md)

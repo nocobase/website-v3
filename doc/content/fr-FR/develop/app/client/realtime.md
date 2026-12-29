@@ -156,9 +156,7 @@ En dehors de l'arbre de composants React (par exemple dans un `ServiceProvider` 
 
 ## Documentation associée
 
-- [Temps réel](../server/realtime.md) : déclaration des topics côté serveur, ré-autorisation au niveau des ressources, publication post-commit et mise à l'échelle Redis Enterprise
-- [Requêtes API](api-requests.md) : `useApiClient`, requêtes Repository, TanStack Query et soumissions de formulaires
-- [Services et conteneur](services-and-container.md) : `ServiceProvider` client, résolution de tokens du conteneur et cycle de vie démarrage/arrêt
-- [Configuration](configuration.md) : valeurs par défaut de `client/config/` et frontière de la section `client` dans `config.yml`
-- [Authentification et autorisation](auth.md) : surveillance de l'état de session frontend et actualisation des permissions en temps réel
-- [Tokens de service](../../reference/service-tokens.md) : aide-mémoire des chemins d'import des principaux tokens client et serveur
+- Déclaration des topics, revérification des droits, publication post-commit et Redis côté serveur : [Temps réel](../server/realtime.md)
+- `useApiClient`, requêtes Repository, TanStack Query et soumission de formulaires : [Requêtes API](api-requests.md)
+- `ServiceProvider` client, résolution de tokens et cycle de vie : [Services et conteneur](services-and-container.md)
+- Suivi de session et rafraîchissement en direct des permissions dans le navigateur : [Authentification et autorisation](auth.md)

@@ -221,7 +221,7 @@ queue:
 
 ## 相关文档
 
-- [后台任务](jobs.md)：常规一次性后台任务、定时任务执行器与工作线程
-- [消息代理](message-broker.md)：基于事务发件箱与幂等收件箱的跨模块异步事件
-- [服务 Token 索引](../../reference/service-tokens.md)：核心与插件服务 Token 导入路径速查
-- [测试](../testing.md)：隔离测试环境、单机队列测试与多实例 Redis 集成测试
+- 常规一次性后台任务、定时任务执行器与工作线程：[后台任务](jobs.md)
+- 基于事务发件箱与幂等收件箱的跨模块持久化领域事件：[消息代理](message-broker.md)
+- 企业版共享 Redis 配置与多实例集群就绪检查：[使用手册 › 集群部署概览](../../../manual/operations/cluster/overview.md)
+- 隔离测试环境、单机队列测试与多实例集成验证：[测试](../testing.md)

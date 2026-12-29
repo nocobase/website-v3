@@ -253,9 +253,7 @@ export async function loadAnnouncements(api: ApiClient) {
 
 ## 相关文档
 
-- [路由](../app/server/routes.md)：服务端自定义路由、中间件与 Repository 接口的完整开发流程。
-- [接口请求](../app/client/api-requests.md)：客户端通过 `useApiClient()`、TanStack Query 与 `useSubmission()` 发起请求和防重复提交。
-- [依赖注入容器](../framework/dependency-injection.md)：`ServiceContainer`、`ServiceProvider` 生命周期与前后端依赖注入机制。
-- [服务 Token 索引](service-tokens.md)：框架与内置插件公开的服务 Token 速查表。
-- [使用 Repository 读写数据](../app/database/repositories.md)：`databaseManagerToken`、Repository 查询、写入、事务与权限策略。
-- [CLI 命令参考](cli.md)：包含 `openapi check`、`openapi export` 在内的 `pnpm nocobase` 命令清单。
+- 服务端自定义路由、中间件、请求校验与 Repository 接口的完整开发流程：[路由](../app/server/routes.md)
+- 客户端通过 `useApiClient()`、TanStack Query 与 `useSubmission()` 发起请求和防重复提交：[接口请求](../app/client/api-requests.md)
+- Repository 接口底层的读写查询、事务与权限策略：[使用 Repository 读写数据](../app/database/repositories.md)
+- 包含 `openapi check` 与 `openapi export` 在内的命令清单：[CLI 命令参考](cli.md)

@@ -253,9 +253,7 @@ Consultez [Routes](../app/server/routes.md), [Lire et écrire avec Repository](.
 
 ## Documentation associée
 
-- [Routes](../app/server/routes.md) : guide complet sur les routes serveur personnalisées, middlewares et endpoints Repository.
-- [Requêtes API](../app/client/api-requests.md) : appeler les API côté client avec `useApiClient()`, TanStack Query et `useSubmission()`.
-- [Conteneur d'injection de dépendances](../framework/dependency-injection.md) : `ServiceContainer`, hooks de cycle de vie `ServiceProvider` et DI client/serveur.
-- [Service tokens](service-tokens.md) : index de référence des ServiceTokens publics du framework et des plugins intégrés.
-- [Lire et écrire avec Repository](../app/database/repositories.md) : `databaseManagerToken`, requêtes Repository, écritures, transactions et politiques de permissions.
-- [Référence CLI](cli.md) : commandes `pnpm nocobase`, y compris `openapi check` et `openapi export`.
+- Workflow serveur complet pour routes personnalisées, middlewares et endpoints Repository : [Routes](../app/server/routes.md)
+- Appeler les API depuis React avec `useApiClient()`, TanStack Query et `useSubmission()` : [Requêtes API](../app/client/api-requests.md)
+- Lectures, écritures, transactions et politiques derrière les endpoints Repository : [Lire et écrire avec Repository](../app/database/repositories.md)
+- Commandes de validation et d’export OpenAPI (`openapi check`, `openapi export`) : [Référence CLI](cli.md)

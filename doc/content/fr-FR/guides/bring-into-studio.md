@@ -1,6 +1,7 @@
 ---
 title: Intégrer le projet dans Studio
 metaDescription: "Intégrez itam-lite dans NocoBase Studio afin que l'équipe d'agents puisse poursuivre son développement."
+deprecated: true
 ---
 
 Une fois qu'un système dispose d'une première version, il entre dans une phase d'itération continue :

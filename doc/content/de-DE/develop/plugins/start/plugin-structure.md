@@ -159,6 +159,7 @@ Bauen Sie ein einzelnes Plugin mit `pnpm --filter <package> build` oder die gesa
 
 ## Nächste Schritte
 
-- Jede Laufzeitfähigkeit im Detail erweitern: [Datenbank-Erweiterungen](../extensions/database.md), [Server-Erweiterungen](../extensions/server.md), [Client-Erweiterungen](../extensions/client.md), [Konfigurationserweiterungen](../extensions/configuration.md), [Internationalisierungserweiterungen](../extensions/i18n.md), [CLI-Erweiterungen](../extensions/cli.md)
-- Quellcode-Anpassung, Plugin-Skills, Tests und Veröffentlichung: [Quellcode-Anpassung](../delivery/source-customization.md), [Plugin-Skills](../delivery/plugin-skills.md), [Testen](../delivery/testing.md), [Build und Veröffentlichung](../delivery/build-and-publish.md)
-- Alle CLI-Optionen von `@nocobase/create-plugin` nachschlagen: [CLI-Referenz](../../reference/cli.md)
+- Server-Services, Client-Seiten und Datenbankmigrationen im Plugin umsetzen: [Server-Erweiterungen](../extensions/server.md), [Client-Erweiterungen](../extensions/client.md), [Datenbank-Erweiterungen](../extensions/database.md)
+- Zero-Template-Konfiguration, Mehrsprachigkeit und CLI-Befehle ergänzen: [Konfigurationserweiterungen](../extensions/configuration.md), [Internationalisierungserweiterungen](../extensions/i18n.md), [CLI-Erweiterungen](../extensions/cli.md)
+- Ejectable-Einheiten deklarieren, Plugin-Skills pflegen, testen und veröffentlichen: [Quellcode-Anpassung](../delivery/source-customization.md), [Plugin-Skills](../delivery/plugin-skills.md), [Testen](../delivery/testing.md), [Build und Veröffentlichung](../delivery/build-and-publish.md)
+- Alle Befehlsoptionen für Plugin-Scaffolding und Lebenszyklusverwaltung: [CLI-Referenz](../../reference/cli.md)

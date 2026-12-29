@@ -140,3 +140,10 @@ pnpm build
 | 公開エクスポートまたは外部公開 | `pnpm pack` でエクスポート定義、依存分類、tarball の中身を確認し、独立した別アプリでのインストールを検証 |
 
 > `pnpm nocobase plugin inspect` は静的な登録情報を読み取るだけであり、テストや実行時検証の代わりにはなりません。次は[ビルドと公開](build-and-publish.md)を参照してください。
+
+## 関連ドキュメント
+
+- tarball の公開内容を確認し、プライベートレジストリへ公開する：[ビルドと公開](build-and-publish.md)
+- プラグインのディレクトリ構造、公開入口、依存関係の配置ルール：[プラグイン構成](../start/plugin-structure.md)
+- `nocobase.ejectable` マニフェストとエジェクト対象ルートの互換性検証：[ソースコードカスタマイズ](source-customization.md)
+- ホストアプリ側の Vitest 隔離テストと Playwright E2E テスト基盤：[テスト](../../app/testing.md)

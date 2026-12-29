@@ -334,12 +334,7 @@ Untuk lapisan konfigurasi dan penguncian `config.locked`, lihat [Konfigurasi](co
 
 ## Dokumentasi terkait
 
-- [Logging](logging.md): log runtime terstruktur, log akses HTTP, dan konfigurasi penyensoran Pino
-- [Rute](routes.md): endpoint bisnis kustom, rute data Repository, dan mutasi idempoten
-- [Autentikasi](authentication.md): resolusi identitas, API key berlingkup, dan ekstraksi IP proxy tepercaya
-- [Otorisasi](authorization.md): izin halaman dan aksi, tingkatan `risk`, serta batasan izin API key / Agen
-- [Konfigurasi](configuration.md): pelapisan konfigurasi, variabel lingkungan `AUDIT_RETENTION_DAYS`, dan `config.locked`
-- [Tugas latar belakang](jobs.md): worker ekspor asinkron, jadwal pembersihan harian, dan backend Redis Enterprise
-- [Penyimpanan file](file-storage.md): mengonfigurasi disk lokal privat atau S3 / OSS untuk ekspor audit
-- [Service token](../../reference/service-tokens.md): indeks cepat `auditServiceToken` serta service token inti dan plugin
-- [Log audit](../../../manual/foundation/audit-logs.md): panduan administrator untuk mencari, memfilter, mengekspor, dan menyesuaikan retensi di System settings
+- Log runtime terstruktur, log akses HTTP, dan penyamaran Pino: [Logging](logging.md)
+- Kaitkan konteks audit bersama rute, autentikasi, dan penjaga otorisasi: [Rute](routes.md), [Otorisasi](authorization.md)
+- Tugas ekspor asinkron, pembersihan retensi, dan disk penyimpanan ekspor privat: [Tugas latar belakang](jobs.md), [Penyimpanan file](file-storage.md)
+- Panduan admin untuk mencari, memfilter, mengekspor, dan mengatur masa simpan: [Panduan › Log audit](../../../manual/foundation/audit-logs.md)

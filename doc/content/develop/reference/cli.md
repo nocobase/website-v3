@@ -230,3 +230,10 @@ Pass `--json` to any supported command (or set `NOCOBASE_CONTENT_TYPE=json` for 
 - **`status` values:** `success`, `success-noop` (preview or nothing to change), `partial-success` (inspect `warnings` and remaining items) or `failure` (inspect `error.code`, `error.suggestions` and `error.details`).
 - **Exit codes:** `0` for success, `1` for runtime failure, `2` for invalid usage (such as `INVALID_USAGE`, `FORCE_REQUIRED` or `CONFIG_SHADOWED`).
 - **Diagnostics:** Set `NOCOBASE_CLI_DEBUG=1` to print redacted underlying error details on stderr when troubleshooting failures. Inspect `pnpm nocobase commands --json` to verify which commands support `--json`, `--dry-run` and `--force` (passthrough commands `dev`, `build` and `start` do not emit the JSON envelope).
+
+## Related documentation
+
+- Write custom project maintenance commands under `cli/commands/`: [Writing app commands](../app/cli/app-commands.md)
+- Expose business APIs as a branded end-user CLI: [Application CLI](../app/cli/app-cli.md)
+- Contribute CLI commands, build hooks, and dev hooks from plugins: [Developing plugins › CLI extensions](../plugins/extensions/cli.md)
+- Built-in configuration sections, environment variables, and `CONFIG_*` codes: [Configuration reference](configuration.md)

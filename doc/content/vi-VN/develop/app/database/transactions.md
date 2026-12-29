@@ -111,3 +111,10 @@ Trước tình huống thử lại do lỗi mạng quá thời gian chờ hoặc
 | **Biên nhận idempotency** | Ngăn thử lại mạng và gửi trùng lặp chạy hai lần | `executeIdempotentMutation()` + `Idempotency-Key` |
 | **Khóa đồng thời** | Tuần tự hóa đoạn găng như đồng bộ hệ thống ngoài hoặc cấp phát số thứ tự | `@nocobase/app-plugin-concurrency`, có thể chuyển sang backend Redis cho triển khai nhiều bản sao; xem [Khóa đồng thời](../server/concurrency.md) |
 | **Khóa migration / seed** | Ngăn nhiều tiến trình chạy migration lược đồ hoặc khởi tạo dữ liệu cùng lúc | `__nocobase_migration_lock` / `__nocobase_seed_lock`, tự động tiếp quản khi hết hạn khóa cũ; xem [Migration cơ sở dữ liệu](migrations.md) |
+
+## Tài liệu liên quan
+
+- Đọc ghi Repository theo chính sách quyền và khóa lạc quan (`ifVersion`): [Đọc và ghi dữ liệu với Repository](repositories.md)
+- Sự kiện thay đổi dữ liệu trong giao dịch và sau khi commit: [Sự kiện thay đổi dữ liệu](events.md)
+- Khóa phân tán cho đoạn xử lý tranh chấp nằm ngoài một giao dịch đơn lẻ: [Khóa đồng thời](../server/concurrency.md)
+- Ghi dữ liệu HTTP bất biến (`executeIdempotentMutation`) và phản hồi lỗi xung đột: [Định tuyến](../server/routes.md)

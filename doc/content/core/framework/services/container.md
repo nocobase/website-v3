@@ -1,5 +1,6 @@
 ---
 title: Service containers
+deprecated: true
 ---
 
 A service container separates consumers from construction. Consumers depend on interfaces and tokens; application composition selects implementations. Both client and server use this mechanism with independent instances.

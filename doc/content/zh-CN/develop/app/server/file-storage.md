@@ -382,11 +382,7 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 
 ## 相关文档
 
-- [文件存储](../../../manual/foundation/file-storage.md)：管理员巡检磁盘配置、使用方统计、权限拆分与连通性检查
-- [路由](routes.md)：自定义业务 API、Repository 接口挂载与安全覆盖插件路由
-- [认证](authentication.md) 与 [授权](authorization.md)：为上传和私有下载路由挂载登录守卫与记录级数据策略
-- [配置](configuration.md)：应用配置分层、`config.yml` 与环境变量映射、敏感字段脱敏及运行时配置存储
-- [数据库迁移](../database/migrations.md)：编写业务文件表迁移与索引
-- [事务](../database/transactions.md)：数据库事务边界、`afterRollback` 回调与嵌套 Savepoint 语义
-- [部署](../deployment.md)：多实例集群共享文件存储要求与反向代理请求体上限
-- [服务 Token 索引](../../reference/service-tokens.md)：核心与插件服务 Token 导入路径速查
+- 管理员巡检磁盘配置、使用方统计与连通性检查的操作指南：[使用手册 › 文件存储](../../../manual/foundation/file-storage.md)
+- 为上传和私有下载路由挂载认证守卫与记录级数据策略：[路由](routes.md)、[授权](authorization.md)
+- 编写业务文件表迁移与事务回滚后的存储清理：[数据库迁移](../database/migrations.md)、[事务](../database/transactions.md)
+- 配置 `drive.disks.*`、凭据脱敏与多实例共享存储要求：[配置](configuration.md)、[部署](../deployment.md)

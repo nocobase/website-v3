@@ -250,5 +250,5 @@ database:
 
 - Multi-database connections and reading existing external databases: [Connecting external databases](external-databases.md)
 - Modeling, migrations, and initial data: [Collections and fields](collections.md), [Database migrations](migrations.md), [Seeds and sample data](seeds.md)
-- Complete configuration precedence, environment variables, and key rotation: [Manual > Configuration](../../../manual/operations/configuration.md), [Configuration reference](../../reference/configuration.md)
-- Cross-platform builds and production deployment: [Build](../build.md), [Manual > Production deployment overview](../../../manual/operations/deployment/overview.md)
+- Complete configuration precedence, environment variables, and key rotation: [Manual › Configuration](../../../manual/operations/configuration.md), [Configuration reference](../../reference/configuration.md)
+- Cross-platform builds and production deployment: [Build](../build.md), [Manual › Production deployment overview](../../../manual/operations/deployment/overview.md)

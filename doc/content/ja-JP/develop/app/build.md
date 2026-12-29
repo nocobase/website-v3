@@ -135,3 +135,10 @@ pnpm check                                   # 静的検証・テスト・本番
 ```
 
 イジェクト済みユニットの保守方針は [ソースカスタマイズ](../plugins/delivery/source-customization.md) を参照してください。
+
+## 関連ドキュメント
+
+- 本番デプロイ契約、環境変数、マルチインスタンス構成：[デプロイ](deployment.md)
+- リリースビルド前に単体、結合、契約、E2E の品質ゲートを実行する：[テスト](testing.md)
+- テンプレート更新時にエジェクト済みプラグイン単位の互換性を確認する：[ソースコードカスタマイズ](../plugins/delivery/source-customization.md)
+- 運用担当者向けのバージョンアップグレードとエディション切り替えガイド：[マニュアル › バージョンアップグレード](../../manual/operations/upgrade.md)

@@ -1,6 +1,7 @@
 ---
 title: "アプリケーション基盤"
 description: "組み込まれた Core の機能、利用の根拠、業務モジュールとの関連を調べます。"
+deprecated: true
 ---
 
 ## 機能

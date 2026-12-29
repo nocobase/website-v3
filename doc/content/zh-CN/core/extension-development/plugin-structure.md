@@ -1,6 +1,7 @@
 ---
 title: 插件结构
 description: 了解插件在 App 中的位置、目录与入口的连接方式，以及源码和构建产物的关系。
+deprecated: true
 ---
 
 本篇以 create-app 创建的 App 为前提，说明本地插件的文件放在哪里、各自负责什么，以及怎样接入应用。插件位于 App 的 `packages/` 下，目录随所选能力变化，不要求每个插件都具备 Client、Server 和 CLI。

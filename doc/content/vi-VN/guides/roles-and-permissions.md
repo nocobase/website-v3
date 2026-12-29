@@ -1,6 +1,7 @@
 ---
 title: Vai trò và phân quyền
 metaDescription: "Đăng nhập lần lượt bằng cả ba tài khoản và đối chiếu với ma trận phân quyền trong tài liệu thiết kế để nhân viên chỉ thấy dữ liệu của chính mình, các nút thao tác hiển thị đúng theo vai trò và API từ chối mọi yêu cầu vượt quyền tương ứng."
+deprecated: true
 ---
 
 Chương này kiểm tra từng hạng mục theo ma trận phân quyền ở mục 6 của [tài liệu thiết kế](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md) bằng cách chuyển đổi qua lại giữa các tài khoản, sau đó yêu cầu agent sửa mọi sai lệch phát hiện được.

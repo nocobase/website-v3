@@ -1,6 +1,7 @@
 ---
 title: 关系与关联
 description: 定义多对一、一对一、一对多与多对多关联，并明确外键字段、索引和数据库约束。
+deprecated: true
 ---
 
 关联让 Repository 按逻辑模型读取和写入相关记录。以下示例在迁移的 `up({ builder })` 中执行，使用[数据表与字段](schema.md)中的 `orders`：包含自增 `id` 和可空整数 `customerId`。

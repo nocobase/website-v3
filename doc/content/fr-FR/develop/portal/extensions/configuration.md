@@ -99,6 +99,6 @@ Lorsque vous désactivez ou désinstallez un portail dans la gestion des portail
 
 ## Documentation associée
 
-- Fabriques de configuration double côté sans modèle, règles de surcharge, variantes dynamiques et migrations de mise à niveau : [Développement de plugins > Extensions configuration](../../plugins/extensions/configuration.md)
-- Bases de la configuration serveur et client au niveau applicatif : [Configuration serveur](../../app/server/configuration.md), [Configuration client](../../app/client/configuration.md)
+- Fabriques de configuration double côté sans modèle, règles de surcharge, variantes dynamiques et migrations de mise à niveau : [Développer des plugins › Extensions de configuration](../../plugins/extensions/configuration.md)
+- Bases de la configuration serveur et client au niveau applicatif : [Serveur › Configuration](../../app/server/configuration.md), [Client › Configuration](../../app/client/configuration.md)
 - Points d'entrée serveur et extensions base de données des portails : [Extensions serveur](server.md), [Extensions base de données](database.md)

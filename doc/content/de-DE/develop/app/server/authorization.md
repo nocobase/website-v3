@@ -437,9 +437,8 @@ pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts tests/
 
 ## Weiterführende Dokumentation
 
-- [Authentifizierung](authentication.md): Vierstufige Routen-Authentifizierungs-Guards, deklarative Authenticatoren, API-Schlüssel und Benutzerverwaltung
-- [Routen](routes.md): Eigene APIs, Einbinden von Repository-Routen und idempotente Schreiboperationen
-- [Authentifizierung und Autorisierung](../client/auth.md): Frontend-Session-Hooks, `pageAccess`- / `actionAccess`-Route-Guards und `useCan()`
-- [Rollen und Berechtigungen](../../../manual/foundation/roles-and-permissions.md): Administratorhandbuch zum Verwalten von Rollen und Datenregeln in der Oberfläche
-- [Service-Tokens](../../reference/service-tokens.md): Schnellreferenz der Importpfade für Kern- und Plugin-Service-Tokens
-- [Testen](../testing.md): Isolierte Testumgebungen und Sicherheitstests für Anwendungen organisieren
+- Vierstufige Authentifizierungs-Guards, Authentikatoren, API-Schlüssel und Benutzerverwaltung: [Authentifizierung](authentication.md)
+- Autorisierungsrichtlinien an Repository-Zugriffe binden: [Lesen und Schreiben mit Repository](../database/repositories.md)
+- Eigene API-Routen, Repository-Routen und Einbindung von Berechtigungs-Guards: [Routen](routes.md)
+- Client-Routen-Guards (`pageAccess` / `actionAccess`) und `useCan()`: [Authentifizierung und Autorisierung](../client/auth.md)
+- Admin-Handbuch zur Pflege von Rollen und Datenregeln in der Oberfläche: [Handbuch › Rollen und Berechtigungen](../../../manual/foundation/roles-and-permissions.md)

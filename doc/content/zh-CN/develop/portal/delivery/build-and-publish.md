@@ -119,3 +119,10 @@ pnpm nocobase plugin eject --check
 ```
 
 请注意区分弹出**业务门户自身**的页面与接口（`@my-company/app-portal-<name>`），以及弹出**宿主多门户中心插件** `@nocobase/app-plugin-multi-portal` 的页面与管理接口（`pnpm nocobase plugin eject multi-portal --list`，详见[生命周期与宿主](../lifecycle-and-host.md)）。通用弹出规范见[开放源码定制](../../plugins/delivery/source-customization.md)。
+
+## 相关文档
+
+- 发布前运行门户自动化测试与生命周期验收清单：[测试](testing.md)
+- 门户包目录布局、`nocobase` 清单元数据与依赖边界：[门户结构](../start/portal-structure.md)
+- 编写随包分发的插件 Skills 与可选的开放源码定制契约：[插件 Skills](../../plugins/delivery/plugin-skills.md)、[开放源码定制](../../plugins/delivery/source-customization.md)
+- 将企业版多门户应用打包为多租户租户应用版本：[使用手册 › 开发租户应用](../../../manual/platform/multi-tenant/tenant-app.md)

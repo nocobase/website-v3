@@ -1,6 +1,7 @@
 ---
 title: Tạo ứng dụng
 metaDescription: "Yêu cầu agent tạo một ứng dụng NocoBase sử dụng SQLite trong thư mục trống, đăng nhập, tìm hiểu các thành phần AGENTS.md, rules, skills và App foundation có sẵn, rồi thực hiện commit Git đầu tiên."
+deprecated: true
 ---
 
 Trang này tạo ứng dụng ITAM mang tên `itam-lite`. Toàn bộ các trang tiếp theo sẽ tiếp tục phát triển trên nền ứng dụng này.

@@ -1,5 +1,6 @@
 ---
 title: 管理构建产物
+deprecated: true
 ---
 
 ## 应用包、版本与构建产物的关系

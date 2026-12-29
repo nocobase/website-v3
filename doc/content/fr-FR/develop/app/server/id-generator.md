@@ -253,9 +253,7 @@ describe('générateur d’identifiants snowflake', () => {
 
 ## Documentation associée
 
-- [Migrations de base de données](../database/migrations.md) : réutilisation de `idGeneratorToken` via le conteneur restreint dans les migrations et rattrapages de données
-- [Configuration](configuration.md) : configuration de démarrage en lecture seule (`bootstrap: true`), `config.yml` et correspondances de variables d'environnement
-- [Services et conteneur](services-and-container.md) : phases du cycle de vie `ServiceProvider` et enregistrement / résolution des tokens de conteneur
-- [Service tokens](../../reference/service-tokens.md) : référence rapide des chemins d'importation des ServiceTokens du cœur et des plugins
-- [Présentation du déploiement en cluster](../../../manual/operations/cluster/overview.md) : page de préparation au cluster Enterprise et diagnostics des instances en cours d'exécution
-- [Cluster PM2 et Docker Compose](../../../manual/operations/cluster/pm2-and-docker.md) : attribution de `workerId` multi-réplicas et pratiques de déploiement
+- Réutiliser `idGeneratorToken` dans les migrations et reprises de données : [Migrations de base de données](../database/migrations.md)
+- Configuration de démarrage en lecture seule (`snowflake.*`) et variables d’environnement : [Configuration](configuration.md)
+- Phases du cycle de vie `ServiceProvider` et résolution des tokens du conteneur : [Services et conteneur](services-and-container.md)
+- Allocation automatique de `workerId` et diagnostic des instances en cluster : [Manuel › Vue d'ensemble du déploiement en cluster](../../../manual/operations/cluster/overview.md), [Manuel › PM2 cluster et Docker Compose](../../../manual/operations/cluster/pm2-and-docker.md)

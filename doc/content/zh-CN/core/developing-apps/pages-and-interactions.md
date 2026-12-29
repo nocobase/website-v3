@@ -1,6 +1,7 @@
 ---
 title: UI 组件与交互
 description: 遵循 shadcn 规范，接入 NocoBase UI Library 的源码组件、业务区块、路由弹窗和应用上下文。
+deprecated: true
 ---
 
 NocoBase 应用统一使用 shadcn 规范组织 UI。组件源码放在应用中，页面负责连接数据与操作，应用负责维护自己的组件和交互约定。

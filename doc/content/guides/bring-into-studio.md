@@ -1,6 +1,7 @@
 ---
 title: Bring the project into Studio
 metaDescription: Bring itam-lite into NocoBase Studio so the agent team can carry it forward.
+deprecated: true
 ---
 
 Once a system has a first version, it enters a phase of continuous iteration:

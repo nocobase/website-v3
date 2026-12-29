@@ -184,3 +184,9 @@ const totalRow = await countQuery.executeTakeFirst();
 - **连接级命名归一化**：Query 接受相对于连接的逻辑标识符（如 `orders`、`orderNo`），自动应用连接的 `underscored` 与 `tablePrefix`，不要手动拼接连接前缀；但不会读取 Collection 级的局部 `tablePrefix` 覆盖。
 - **BIGINT 返回字符串**：默认驱动下，物理 `BIGINT` 列（含别名与连接列）统一返回精确字符串，避免超过 `Number.MAX_SAFE_INTEGER` 时丢精度。SQLite 的自增 `INTEGER` 列在 Query 层无法区分逻辑 `bigInt`，需要按 Collection 逻辑类型解码时改用 Repository。
 - **DECIMAL 返回字符串**：`DECIMAL` 列及聚合结果统一返回字符串或 `null`（不强行统一末尾零格式，例如 `'42.00'` 与 `'42'` 数值相等），不要盲目用 `Number()` 强转金额。
+
+## 相关文档
+
+- 常规业务读写、关系加载与行级权限策略绑定：[使用 Repository 读写数据](repositories.md)
+- 在数据库事务中组合执行多条读写语句：[事务](transactions.md)
+- 数据库方言差异、连接驱动与外部数据库查询：[数据库连接配置](connections-and-dialects.md)、[多数据库与外部数据库](external-databases.md)

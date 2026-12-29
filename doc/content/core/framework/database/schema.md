@@ -1,6 +1,7 @@
 ---
 title: Tables and fields
 description: Create and change Collections, fields, indexes and constraints with CollectionBuilder, including naming, metadata and database capabilities.
+deprecated: true
 ---
 
 `CollectionBuilder` translates logical Collection definitions into database schema and synchronizes the metadata the model needs. Applications and plugins use it inside [Migration](migrations.md) callbacks, `up({ builder })` and `down({ builder })`. Place the following snippets inside those callbacks.

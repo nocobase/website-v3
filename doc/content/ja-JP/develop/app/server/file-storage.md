@@ -383,11 +383,7 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 
 ## 関連ドキュメント
 
-- [ファイルストレージ](../../../manual/foundation/file-storage.md)：管理者によるディスク設定点検、利用状況の確認、権限分離、接続テスト
-- [ルート](routes.md)：カスタム業務 API、Repository ルートのマウント、プラグインルートの安全な上書き
-- [認証](authentication.md) と [認可](authorization.md)：アップロードおよび非公開ダウンロードルートへのログインガードとレコード単位データポリシーの適用
-- [設定](configuration.md)：アプリ設定の階層構造、`config.yml` と環境変数マッピング、機密フィールドのマスク処理、実行時設定ストア
-- [データベースマイグレーション](../database/migrations.md)：業務ファイルテーブルのマイグレーションとインデックスの作成
-- [トランザクション](../database/transactions.md)：DB トランザクション境界、`afterRollback` コールバック、ネストされた Savepoint の仕様
-- [デプロイ](../deployment.md)：マルチインスタンスクラスターの共有ファイルストレージ要件とリバースプロキシのリクエストボディ上限
-- [サービストークン一覧](../../reference/service-tokens.md)：コアおよびプラグインのサービストークンインポートパス一覧
+- 管理画面でのディスク設定、利用状況確認、接続テストガイド：[マニュアル › ファイルストレージ](../../../manual/foundation/file-storage.md)
+- アップロードおよび非公開ダウンロードルートへの認証と認可ガード設定：[ルート](routes.md)、[認可](authorization.md)
+- 業務ファイルテーブルのマイグレーションとロールバック時の後処理：[データベースマイグレーション](../database/migrations.md)、[トランザクション](../database/transactions.md)
+- `drive.disks.*` 設定、認証情報マスク、マルチインスタンス共有ストレージ要件：[設定](configuration.md)、[デプロイ](../deployment.md)

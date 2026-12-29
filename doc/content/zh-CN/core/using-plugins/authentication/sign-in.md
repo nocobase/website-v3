@@ -1,6 +1,7 @@
 ---
 title: "身份认证"
 description: "配置应用登录、会话、注册与密码找回。"
+deprecated: true
 ---
 
 ## 提供的能力

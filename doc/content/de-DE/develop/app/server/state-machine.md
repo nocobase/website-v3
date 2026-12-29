@@ -433,9 +433,7 @@ describe('order payment lifecycle', () => {
 
 ## Weiterführende Dokumentation
 
-- [Hintergrundjobs](jobs.md): Nutzung von `jobExecutorServiceToken`, `JobExecutor` und `ScheduleExecutor`
-- [Realtime](realtime.md): Weiterleiten von `runtime.onChange()` an Live-Abonnements im Frontend
-- [Routen](routes.md): Standardisierte `ApiError`-Fehlerantworten und Konventionen für idempotente Schreib-Endpoints
-- [Transaktionen](../database/transactions.md) und [Datenänderungsereignisse](../database/events.md): Grenzen von Datenbanktransaktionen und Besonderheiten bei Repository-Änderungs-Listenern
-- [Datensatz-Lebenszyklen](../../../manual/foundation/lifecycles.md) und [Überblick](../../../manual/foundation/approvals/overview.md): Workflows in der Admin-Oberfläche einsehen und zwischen Lebenszyklen und dem Freigaben-Plugin wählen
-- [Tests](../testing.md): Isolierte Anwendungstestumgebungen strukturieren
+- Asynchrone Nebeneffekte von Zustandsübergängen über Hintergrundjobs ausführen: [Hintergrundjobs](jobs.md)
+- `runtime.onChange()`-Übergänge an Echtzeit-Abonnements im Browser weiterleiten: [Realtime](realtime.md)
+- Datenbanktransaktionsgrenzen und Hinweise zu Repository-Änderungsereignissen: [Transaktionen](../database/transactions.md), [Datenänderungsereignisse](../database/events.md)
+- Admin-Überblick zu Geschäftsabläufen im Vergleich zu Freigabe-Workflows: [Handbuch › Datensatz-Lebenszyklen](../../../manual/foundation/lifecycles.md), [Handbuch › Freigaben](../../../manual/foundation/approvals/overview.md)

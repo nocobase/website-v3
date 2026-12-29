@@ -199,3 +199,10 @@ export default defineClientRouteComponentOverrides([
 | `navigation` | Halaman / grup | `{ title, icon?, order?, badge?, hidden? }` |
 | `parent` | Pemasangan lintas paket | `routeId` grup target atau halaman tata letak (nama polos menargetkan kategori pengaturan bersama) |
 | `category` / `kind` / `submenu` / `defaultOpen` | Grup murni pengaturan | Kategori tingkat atas memakai `category: true`; sub-grup wajib menentukan `kind: 'module' | 'submenu'` |
+
+## Dokumentasi terkait
+
+- Bangun halaman mengikuti konvensi shadcn dan blok NocoBase UI Library: [Komponen frontend](components.md)
+- Lindungi rute dengan penjaga `auth` dan `authz` serta periksa izin di UI: [Autentikasi dan otorisasi](auth.md)
+- Terjemahkan judul navigasi, breadcrumb, dan teks halaman: [Internasionalisasi](i18n.md)
+- Panduan pengguna untuk area tata letak bawaan dan pengaturan menu: [Panduan › Halaman dan menu](../../../manual/foundation/pages-and-menus.md)

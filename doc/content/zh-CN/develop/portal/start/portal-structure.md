@@ -240,9 +240,7 @@ App 本地门户引用工作区包时使用 `workspace:*`，外部包保持从 A
 
 ## 下一步
 
-- 掌握门户业务接口规范、服务端服务与跨门户依赖：[服务端扩展](../extensions/server.md)
-- 深入定制门户页面、导航菜单、`PortalLayout` 与 `usePortalApi()`：[客户端扩展](../extensions/client.md)
-- 为门户增加数据库表、命名连接迁移与初始化种子：[数据库扩展](../extensions/database.md)
-- 复用 CLI 命令、应用配置分区与门户多语言作用域：[CLI 扩展](../extensions/cli.md)、[配置扩展](../extensions/configuration.md)、[多语言扩展](../extensions/i18n.md)
-- 了解门户授权面、记录策略与宿主生命周期控制：[权限与边界](../permissions-and-isolation.md)、[生命周期与宿主](../lifecycle-and-host.md)
-- 编写门户测试并随应用完成构建交付：[测试](../delivery/testing.md)、[构建与发布](../delivery/build-and-publish.md)
+- 编写门户业务接口、领域服务、前端布局与导航菜单：[服务端扩展](../extensions/server.md)、[客户端扩展](../extensions/client.md)
+- 补充门户数据库迁移、配置分区、多语言与 CLI 命令扩展：[数据库扩展](../extensions/database.md)、[配置扩展](../extensions/configuration.md)、[多语言扩展](../extensions/i18n.md)、[CLI 扩展](../extensions/cli.md)
+- 掌握门户权限边界、数据隔离策略与宿主生命周期管理：[权限与边界](../permissions-and-isolation.md)、[生命周期与宿主](../lifecycle-and-host.md)
+- 编写门户测试并随应用完成构建与发布交付：[测试](../delivery/testing.md)、[构建与发布](../delivery/build-and-publish.md)

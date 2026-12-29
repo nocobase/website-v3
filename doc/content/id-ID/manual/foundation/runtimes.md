@@ -28,6 +28,12 @@ Sebanyak dua puluh dua alat coding utama didukung secara bawaan (termasuk Claude
 2. **Pasang dan daftarkan di mesin target**: Berikan prompt yang dihasilkan kepada agen di host tersebut untuk memverifikasi **Node.js 24+**, status masuk alat coding, dan pengaturan daemon (`launchd` di macOS / `systemd` di Linux), atau jalankan skrip pemasangan satu baris di `macOS`, `Linux`, atau `Windows (WSL)`.
 3. **Aktifkan Agen Coding**: Setelah online, host secara otomatis melaporkan alat coding yang sudah masuk beserta model yang tersedia. Buka **[System settings › AI › Agents](business-agents.md)**, klik **Add agent**, pilih **Coding Agent**, lalu centang alat dan model yang ingin Anda sediakan.
 
+> [!WARNING] Siapkan CLI aplikasi
+> Runtime yang berstatus online hanya berarti host sudah terhubung. Untuk menangani percakapan, Agen Coding online juga memasang paket CLI aplikasi dari aplikasi Anda. Jika paket ini tidak ada, percakapan gagal sebelum ada balasan dengan `cliUnavailable`.
+>
+> - **Produksi**: `pnpm build` mengemas CLI aplikasi secara otomatis.
+> - **Pengembangan lokal**: `pnpm dev` tidak mengemasnya. Jalankan `pnpm nocobase cli build --universal` di direktori root aplikasi terlebih dahulu; setelah itu aplikasi tidak perlu dimulai ulang.
+
 ## Pengaman operasional
 
 - **Pemantauan kuota dan jeda otomatis**: Alat yang melaporkan jendela penggunaan akan menampilkan tingkat pemakaian langsung dan waktu reset; atur ambang **Pause at** (`1–100%`) per alat untuk berhenti mengambil eksekusi baru hingga kuota direset.
@@ -41,4 +47,5 @@ Sebanyak dua puluh dua alat coding utama didukung secara bawaan (termasuk Claude
 - Hubungkan LLM cloud dan lokal untuk Agen Chat dan Basis pengetahuan: [Layanan model](models.md)
 - Atur harga atau aturan langganan `$0` untuk alat coding: [Penggunaan dan harga](usage.md)
 - Kelola SOP dan aturan bersama yang dibaca oleh agen online: [Skills](skills.md)
-- Panduan pengembang untuk integrasi runtime: [Develop › Agents plugin](../../core/using-plugins/agents-and-knowledge/agents.md)
+- Pasang dan gunakan CLI aplikasi, atau hubungkan melalui MCP: [CLI dan MCP](cli-and-mcp.md)
+- Panduan pengembang untuk mengonfigurasi, mengemas, dan mendistribusikan CLI aplikasi: [Develop › CLI aplikasi](../../develop/app/cli/app-cli.md)

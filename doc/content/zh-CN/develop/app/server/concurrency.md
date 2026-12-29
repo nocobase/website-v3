@@ -192,9 +192,7 @@ concurrency:
 
 ## 相关文档
 
-- [事务](../database/transactions.md)：数据库事务边界、唯一约束与乐观锁
-- [消息代理](message-broker.md)：基于并发锁抢占的多实例发件箱中继
-- [缓存](cache.md)：进程内并发回源合并与企业版共享 Redis 缓存
-- [配置](configuration.md)：配置文件、密钥脱敏与环境变量映射
-- [服务 Token 索引](../../reference/service-tokens.md)：核心与插件服务 Token 导入路径速查
-- [集群部署概览](../../../manual/operations/cluster/overview.md)：企业版多实例集群就绪检查与共享基础设施
+- 数据库事务边界、唯一约束与乐观锁：[事务](../database/transactions.md)
+- 依赖共享并发锁抢占的多实例发件箱中继：[消息代理](message-broker.md)
+- 进程内并发回源合并与企业版共享 Redis 缓存：[缓存](cache.md)
+- 企业版多实例集群就绪检查与共享基础设施准备：[使用手册 › 集群部署概览](../../../manual/operations/cluster/overview.md)

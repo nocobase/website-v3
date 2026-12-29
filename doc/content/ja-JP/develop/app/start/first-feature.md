@@ -463,3 +463,10 @@ pnpm check                          # コミット前の全量ゲート
 ```
 
 テストヘルパーやローカル開発サーバーの詳細は [テスト](../testing.md) を参照してください。各層の深掘りには [サービスとコンテナ](../server/services-and-container.md)、[HTTP ルートと API](../server/routes.md)、[アプリ専用 CLI](../cli/app-cli.md) が役立ちます。
+
+## 次のステップ
+
+- テーブル定義、リレーション、バージョン管理マイグレーションを学ぶ：[コレクションとフィールド](../database/collections.md)、[データベースマイグレーション](../database/migrations.md)
+- ドメインサービス、カスタム HTTP ルート、認可ガードを設計する：[サービスとコンテナ](../server/services-and-container.md)、[ルート](../server/routes.md)、[認可](../server/authorization.md)
+- フロントエンドページ、メニュー配置、型安全な API リクエストを書く：[ページとメニュー](../client/pages-and-menus.md)、[API リクエスト](../client/api-requests.md)
+- 隔離データベースでの結合テストと Playwright E2E テストを整える：[テスト](../testing.md)

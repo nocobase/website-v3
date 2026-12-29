@@ -188,6 +188,6 @@ pnpm --filter @nocobase/app-plugin-help-center check
 
 ## 相关文档
 
-- 应用侧页面、容器与组件详解：[页面与菜单](../../app/client/pages-and-menus.md)、[客户端服务与容器](../../app/client/services-and-container.md)、[组件](../../app/client/components.md)
+- 应用侧页面、容器与组件详解：[页面与菜单](../../app/client/pages-and-menus.md)、[客户端 › 服务与容器](../../app/client/services-and-container.md)、[前端组件](../../app/client/components.md)
 - 插件其他扩展：[服务端扩展](server.md)、[配置扩展](configuration.md)、[多语言扩展](i18n.md)
 - 可弹出页面与插件结构：[开放源码定制](../delivery/source-customization.md)、[插件结构](../start/plugin-structure.md)

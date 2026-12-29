@@ -1,5 +1,6 @@
 ---
 title: "Di mana saya bisa menemukan bantuan untuk instalasi, pengembangan, atau tugas?"
+deprecated: true
 ---
 
 Identifikasi terlebih dahulu apakah masalah terjadi pada aplikasi bisnis Anda atau pada alur kerja pengembangan di Studio, lalu buka panduan pemecahan masalah yang relevan.

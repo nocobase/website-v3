@@ -164,8 +164,7 @@ All management endpoints return `Cache-Control: private, no-store`, and all writ
 
 ## Related documentation
 
-- [Background jobs](jobs.md): One-off jobs (`JobExecutor`), `ScheduleExecutor` rule options, worker threads, Redis backend, and unit testing
-- [Scheduled jobs](../../../manual/foundation/schedules.md): Administrator guide for viewing, enabling/disabling, and manually running scheduled jobs in the UI
-- [Source customization](../../plugins/delivery/source-customization.md): Ejecting the schedule admin page and server routes for source customization
-- [Service tokens](../../reference/service-tokens.md): Quick reference for core and plugin service token import paths
-- [Testing](../testing.md): Isolated test environments and application integration test organization
+- One-off `JobExecutor`, `ScheduleExecutor` options, worker threads, and Redis backend: [Background jobs](jobs.md)
+- Admin UI guide for pausing, manually running, and inspecting schedules: [Manual › Scheduled jobs](../../../manual/foundation/schedules.md)
+- Eject schedule management pages and server routes for source customization: [Source customization](../../plugins/delivery/source-customization.md)
+- Isolated application integration testing patterns: [Testing](../testing.md)

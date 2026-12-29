@@ -192,9 +192,7 @@ Four key constraints when using Redis distributed locks in production:
 
 ## Related documentation
 
-- [Transactions](../database/transactions.md): database transaction boundaries, unique constraints, and optimistic locking
-- [Message broker](message-broker.md): multi-instance outbox relay coordination using concurrency locks
-- [Cache](cache.md): in-process concurrent load coalescing and Enterprise shared Redis caching
-- [Configuration](configuration.md): configuration files, secret redaction, and environment variable mappings
-- [Service tokens](../../reference/service-tokens.md): quick lookup for core and plugin service token import paths
-- [Cluster deployment overview](../../../manual/operations/cluster/overview.md): Enterprise cluster readiness checks and shared infrastructure
+- Database transaction boundaries, unique constraints, and optimistic locking: [Transactions](../database/transactions.md)
+- Multi-instance transactional outbox relay powered by shared locks: [Message broker](message-broker.md)
+- In-process cache coalescing and Enterprise shared Redis caching: [Cache](cache.md)
+- Enterprise cluster readiness checks and shared Redis infrastructure: [Manual › Cluster deployment overview](../../../manual/operations/cluster/overview.md)

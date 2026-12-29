@@ -101,7 +101,7 @@ Report every submitted action via `useToaster()` from `@nocobase/app-client` (or
 
 ### RouteDialog, RouteDrawer, and RouteChildPage contracts
 
-Child routes declaring `presentation: { kind: 'dialog' | 'drawer' | 'child-page' }` must render a single stable `<RouteDialog>`, `<RouteDrawer>`, or `<RouteChildPage>` root and may read overlay state via `useRouteOverlay()`. For global React Providers and layout side panels, see [Services and container](services-and-container.md) and [Pages and menus](pages-and-menus.md).
+Child routes declaring `presentation: { kind: 'dialog' | 'drawer' | 'child-page' }` must render a single stable `<RouteDialog>`, `<RouteDrawer>`, or `<RouteChildPage>` root and may read overlay state via `useRouteOverlay()`. For global React Context wrappers and layout side panels, see [Global React Providers](#global-react-providers) below and layout extensions in [Pages and menus](pages-and-menus.md).
 
 ### Automatic DiscardScope and FeedbackForm value diffing
 
@@ -132,6 +132,45 @@ export default function EditOrderDialog() {
 
 **Never hand-wire a second `AlertDialog`, `useNavigationGuard`, and `beforeClose` inside `<RouteDialog>`**: it conflicts with the built-in `DiscardScope` and triggers double discard confirmations.
 
+## Global React Providers
+
+When you need to wrap the entire application component tree with a shared React Context, global overlay host, or error boundary, register it in `client/react-providers.ts` via `defineClientReactProviders()` (cross-page non-React business services and startup/shutdown resources belong in `client/service-provider.ts`; see [Services and container](services-and-container.md)).
+
+When adding custom wrapper components, always preserve the template's built-in `theme` (`'root'` layer) and `toaster` (`'application'` layer) entries:
+
+```ts
+// client/react-providers.ts
+import {
+  defineClientReactProviders,
+  type AppClientReactProviderDefinition,
+} from '@nocobase/app-client/plugins';
+
+import { Toaster } from '#components/ui/toast';
+
+import { WorkspaceUiProvider } from './providers/workspace-ui-provider.js';
+import { AppThemeProvider } from './theme/theme-provider.js';
+
+export const reactProviders: readonly AppClientReactProviderDefinition[] =
+  defineClientReactProviders([
+    { name: 'theme', layer: 'root', component: AppThemeProvider },
+    // Single toast host for the template; pages must not mount a second Toaster
+    { name: 'toaster', layer: 'application', component: Toaster },
+    {
+      name: 'workspace-ui',
+      layer: 'application',
+      component: WorkspaceUiProvider,
+    },
+  ]);
+
+export default reactProviders;
+```
+
+`<AppClientRoot>` renders the component tree in a fixed outside-in order: `<BrowserRouter>` -> `<ClientApplicationContext.Provider>` / `<NavigationGuardProvider>` -> fixed template wrappers (`AppI18nProvider`, `AppSidebarPreferenceProvider`) -> layered `reactProviders` (`'root'` -> `'application'` -> `'extension'`) -> **`<RoutesQueryClientProvider>`** -> `<AppRouter>`. Follow three hard constraints when configuring `client/react-providers.ts`:
+
+- **Layer isolation**: application code may only declare `layer: 'root'` (such as global themes or error boundaries) or `layer: 'application'` (the default layer, used by `toaster` and business UI contexts). `'extension'` is reserved exclusively for client plugins (such as authentication and authorization providers); violating layer ownership throws at startup.
+- **Same-layer topological ordering**: use `before` and `after` to control nesting order within the same layer, referencing targets by their full package-qualified ID (`<packageName>:<name>`). Cross-layer references and cycles throw at startup (see [Plugin assembly](../../framework/plugin-assembly.md) for the sorting algorithm).
+- **Router and container hooks work, but page query caches are unreachable**: because `<BrowserRouter>` and `<ClientApplicationContext.Provider>` wrap the providers, you can safely call `useService()`, i18n hooks, and React Router hooks inside a React Provider. However, `<RoutesQueryClientProvider>` sits innermost around the routes (and remounts cleanly when the signed-in session changes), so no React Provider can read route-level TanStack Query caches—use a client service or route-level components for cross-route shared data.
+
 ## Using NocoBase UI Library and maintaining component source
 
 ### Registry config, adding blocks, and managing devDependencies
@@ -159,3 +198,10 @@ The following **7** files in `client/components/ui/` contain NocoBase integratio
 7. **`sidebar.tsx`** (exports `SidebarExpandedScope` required by Personal Settings dialog mode)
 
 When upgrading upstream primitives, inspect changes with `pnpm exec shadcn diff <name>`, merge manually, and verify with `pnpm lint` and `pnpm test`.
+
+## Related documentation
+
+- Semantic theme tokens, light/dark modes, and density presets: [Themes and styles](themes-and-styles.md)
+- Register routes, layouts, dialogs, drawers, and navigation entries: [Pages and menus](pages-and-menus.md)
+- Internationalize component labels, toast messages, and empty states: [Internationalization](i18n.md)
+- Visual catalog and usage overview of NocoBase UI Library: [Manual › UI component library](../../../manual/foundation/ui-components.md)

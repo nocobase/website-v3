@@ -1,6 +1,7 @@
 ---
 title: 客户端多语言
 description: 组织插件的客户端语言资源、命名空间和公共组件，验证显示与语言切换。
+deprecated: true
 ---
 
 插件管理自己的文案，App 决定界面提供哪些语言以及用户当前选择的语言。本篇维护 `client/locales/`；请求和后台消息的文案见[服务端多语言](server-localization.md)。两端分别声明资源，使用相同的插件包名作为命名空间。

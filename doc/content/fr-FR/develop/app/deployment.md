@@ -150,3 +150,10 @@ Enterprise ajoute des plugins complets de plan de contrôle au-dessus de l'hôte
 - **`@nocobase/app-plugin-multi-app`** : espace utilisateur **My apps** (`/multiApp/myApps`) et SSO natif entre l'application principale et les applications enfants déployées indépendamment.
 
 Voir [Gestion multi-application](../../manual/platform/multi-app.md) pour l'architecture et l'exploitation de la plateforme.
+
+## Documentation associée
+
+- Construire des artefacts `dist/` relocalisables, cibler les modules natifs et empaqueter Docker : [Build](build.md)
+- Moteur d’hébergement multi-applications, activation à froid et contrat embarqué : [Architecture App Host](../framework/app-host.md)
+- Guides opérationnels pour les déploiements mono-instance et en cluster : [Manuel › Vue d'ensemble du déploiement en production](../../manual/operations/deployment/overview.md), [Manuel › Vue d'ensemble du déploiement en cluster](../../manual/operations/cluster/overview.md)
+- Exploitation de la plateforme Multi-app Enterprise et SSO unifié : [Manuel › Multi-app](../../manual/platform/multi-app.md)

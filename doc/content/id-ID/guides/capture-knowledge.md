@@ -1,6 +1,7 @@
 ---
 title: Mendokumentasikan metode dan pengalaman
 metaDescription: "Simpan kebijakan manajemen aset di basis pengetahuan, tulis daftar periksa ITAM sebagai skill, dan lihat hal yang dicatat agen di memori proyek agar latar belakang serta metode tetap terjaga meski orang atau agen berganti."
+deprecated: true
 ---
 
 Aturan yang diputuskan Xu Ning (rekan bisnis), seperti usia pensiun perangkat dan kewajiban konfirmasi manusia atas selisih opname, kini tersebar di sesi percakapan dan komentar dari dua issue. Studio menyimpannya di tiga tempat:

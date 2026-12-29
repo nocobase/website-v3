@@ -1,5 +1,6 @@
 ---
 title: Repositories and data operations
+deprecated: true
 ---
 
 Repository reads and writes logical Collection fields and relations, applying codecs, query contracts and bound policies. Obtaining one neither creates tables nor authenticates callers.

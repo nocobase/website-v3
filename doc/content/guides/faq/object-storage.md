@@ -1,5 +1,6 @@
 ---
 title: "Can files be stored in Alibaba Cloud OSS or other object storage?"
+deprecated: true
 ---
 
 Yes. Core's storage library provides a native `oss` driver and an `s3` driver for S3-compatible services. The file plugin adds file records, uploads, downloads, and access control on top of storage drivers. See [File storage and drivers](../../core/framework/file-storage.md) and [File management](../../core/using-plugins/data-and-files/file-management.md).

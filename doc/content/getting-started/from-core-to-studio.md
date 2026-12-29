@@ -1,6 +1,7 @@
 ---
 title: Best way to get started
 metaDescription: "See the best path to get started with NocoBase 3 through a real project: build an MVP locally with a Coding Agent and Core, then connect the same repository directly to Studio to polish in parallel and ship reliably."
+deprecated: true
 ---
 
 Building a real business system with NocoBase 3 does not require setting up heavy team processes on day one, nor does starting light require rewriting anything later. The best path is a **two-stage progression**: **build an MVP locally with a Coding Agent and Core first, then connect the same repository directly to Studio once frontline feedback pours in so an agent team can polish and ship it reliably.**

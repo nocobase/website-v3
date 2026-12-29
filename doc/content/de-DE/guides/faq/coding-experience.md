@@ -1,5 +1,6 @@
 ---
 title: "Kann ich NocoBase nutzen, ohne programmieren zu können?"
+deprecated: true
 ---
 
 Sie können sich an der Anwendungsentwicklung beteiligen, indem Sie fachliche Anforderungen in natürlicher Sprache beschreiben, einen Agenten mit der Umsetzung beauftragen und das Ergebnis direkt testen. Für eine Kundenverwaltung geben Sie zum Beispiel an, welche Angaben gespeichert werden sollen, welche Kunden Vertriebsmitarbeiter sehen dürfen und welche Aktionen Vorgesetzte ausführen können. Der Agent setzt die Funktionen um; Sie prüfen die Geschäftsregeln und nehmen das Ergebnis ab.

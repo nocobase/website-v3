@@ -1,6 +1,7 @@
 ---
 title: 多语言
 description: 组织应用文案和语言资源，格式化展示数据，添加语言并设置默认语言。
+deprecated: true
 ---
 
 应用通过 `client/locales/` 组织文案，沿用已有的翻译和语言切换机制，让菜单、表单、空状态和错误反馈保持一致。外观调整见[主题与样式](themes-and-styles.md)。

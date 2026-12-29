@@ -1,6 +1,7 @@
 ---
 title: "Web push"
 description: "Configure browser subscriptions, device preferences and Web Push delivery."
+deprecated: true
 ---
 
 ## Capabilities

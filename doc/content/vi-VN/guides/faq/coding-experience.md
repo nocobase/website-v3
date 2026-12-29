@@ -1,5 +1,6 @@
 ---
 title: "Không biết lập trình có dùng được NocoBase không?"
+deprecated: true
 ---
 
 Bạn có thể tham gia phát triển ứng dụng bằng cách mô tả nhu cầu nghiệp vụ bằng ngôn ngữ tự nhiên, yêu cầu agent triển khai và trải nghiệm kết quả. Chẳng hạn với quản lý khách hàng, bạn chỉ rõ cần lưu những thông tin nào, nhân viên kinh doanh được xem những khách hàng nào và quản lý được thực hiện thao tác nào. Agent sẽ triển khai các tính năng; còn bạn xác nhận quy tắc nghiệp vụ và nghiệm thu kết quả.

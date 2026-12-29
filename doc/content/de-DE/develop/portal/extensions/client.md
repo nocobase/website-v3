@@ -381,3 +381,10 @@ const downloadUrl = resolveAppUrl(
   `api${entry}/materials/${encodeURIComponent(materialId)}/attachments/${encodeURIComponent(fileId)}/file`,
 );
 ```
+
+## Weiterführende Dokumentation
+
+- Portal-API-Routen, Domänen-Services und Abhängigkeiten zwischen Portalen: [Server-Erweiterungen](server.md)
+- Portal-Übersetzungs-Scopes für 12 Sprachen und Konsistenzprüfungen: [Internationalisierungserweiterungen](i18n.md)
+- Portal-Zugriffsschalter, Rollen-Tabs und Datenisolationsregeln: [Berechtigungen und Grenzen](../permissions-and-isolation.md)
+- Gemeinsame shadcn-Komponentenkonventionen und NocoBase UI Library: [Frontend-Komponenten](../../app/client/components.md)

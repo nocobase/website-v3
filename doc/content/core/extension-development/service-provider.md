@@ -1,6 +1,7 @@
 ---
 title: ServiceProviders and service lifecycle
 description: Understand service contracts, Tokens, registration and lifecycle on both Client and Server.
+deprecated: true
 ---
 
 A ServiceProvider connects plugin services to the App container and owns their startup and cleanup. Client and Server use the same basic mechanism, but run in separate environments with separate containers and instances.

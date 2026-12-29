@@ -198,3 +198,10 @@ my-app update
 | 新規ルートが `my-app --help` に出ない | `describeRoute()` の有無と `cliRoute(false)` 未指定、ユーザー権限、`excludedModules`、`readOnly` を確認する |
 | `pnpm nocobase openapi check` で CLI action 不足エラー | `{ runToken: [] }` を宣言したルートに `...cliRoute({ action: '<resource>/<action>' })` を追記する |
 | Windows ネイティブ環境でビルド・インストールできない | 対応ターゲットは macOS と Linux（`darwin-*`、`linux-*`）のみのため、WSL 上で実行する |
+
+## 関連ドキュメント
+
+- `cli/commands/` に運用および開発者向けのアプリコマンドを書く：[アプリコマンドの作成](app-commands.md)
+- サーバールートでの `describeRoute`、`cliRoute`、`credentialRouteSecurity` 宣言：[ルート](../server/routes.md)、[認証](../server/authentication.md)
+- `pnpm build` での配布成果物ビルドとクロスプラットフォーム検証：[ビルド](../build.md)
+- 管理画面でのアプリ CLI および MCP 有効化と利用ガイド：[マニュアル › CLI と MCP](../../../manual/foundation/cli-and-mcp.md)

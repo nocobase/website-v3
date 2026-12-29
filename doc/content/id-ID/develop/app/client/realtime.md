@@ -156,9 +156,7 @@ Di luar pohon komponen React (seperti pada `ServiceProvider` klien, layanan kota
 
 ## Dokumentasi terkait
 
-- [Realtime](../server/realtime.md): deklarasi topik server, otorisasi ulang tingkat sumber daya, penerbitan pasca-commit, dan penskalaan Redis Enterprise
-- [Permintaan API](api-requests.md): `useApiClient`, permintaan Repository, TanStack Query, dan pengiriman formulir
-- [Layanan dan kontainer](services-and-container.md): `ServiceProvider` klien, resolusi token kontainer, dan siklus hidup start/stop
-- [Konfigurasi](configuration.md): nilai default `client/config/` dan batas bagian `client` di `config.yml`
-- [Autentikasi dan otorisasi](auth.md): pemantauan state sesi frontend dan penyegaran izin realtime
-- [Token layanan](../../reference/service-tokens.md): rujukan cepat path impor untuk token inti klien dan server
+- Deklarasi topik, verifikasi ulang izin, publikasi pasca-commit, dan skala Redis di server: [Realtime](../server/realtime.md)
+- `useApiClient`, permintaan Repository, TanStack Query, dan pengiriman formulir: [Permintaan API](api-requests.md)
+- `ServiceProvider` klien, resolusi token kontainer, dan siklus hidup: [Layanan dan kontainer](services-and-container.md)
+- Pemantauan status sesi dan pembaruan izin secara langsung di browser: [Autentikasi dan otorisasi](auth.md)

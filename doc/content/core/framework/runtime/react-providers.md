@@ -1,5 +1,6 @@
 ---
 title: React Provider registration and mounting
+deprecated: true
 ---
 
 A React Provider supplies page-tree context such as forms, themes or shared interaction state. It is a React component receiving `children`, with a different role from a ServiceProvider that registers application services.

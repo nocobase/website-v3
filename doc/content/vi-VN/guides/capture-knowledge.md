@@ -1,6 +1,7 @@
 ---
 title: Lưu giữ phương pháp và kinh nghiệm
 metaDescription: "Đưa các chính sách quản lý tài sản vào kho tri thức, viết danh mục kiểm tra ITAM thành một skill và rà soát những gì agent ghi nhận trong bộ nhớ dự án để bối cảnh nghiệp vụ và phương pháp làm việc không bị thất lạc khi đổi người hoặc đổi agent."
+deprecated: true
 ---
 
 Những quy tắc mà Xu Ning (đồng nghiệp khối nghiệp vụ) đã chốt — như thời hạn thanh lý thiết bị hay nguyên tắc sai lệch kiểm kê phải được con người xác nhận — hiện đang nằm rải rác trong các phiên trò chuyện và bình luận của hai issue khác nhau. Studio lưu giữ các tri thức này ở ba nơi:

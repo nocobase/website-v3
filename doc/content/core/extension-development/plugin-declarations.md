@@ -1,6 +1,7 @@
 ---
 title: Plugin declarations and public exports
 description: Declare a plugin's Client, Server and CLI contributions, expose public entries, and integrate with applications and other plugins.
+deprecated: true
 ---
 
 A plugin's pages, APIs, services and commands enter the application through its contribution declarations. Components, types and services intended for direct use by applications or other plugins also need public package exports.

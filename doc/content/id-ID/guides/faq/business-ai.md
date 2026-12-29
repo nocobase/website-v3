@@ -1,5 +1,6 @@
 ---
 title: "Bagaimana cara menambahkan asisten AI ke aplikasi saya? Bisakah saya menggunakan ulang karyawan AI?"
+deprecated: true
 ---
 
 Plugin Agents menambahkan percakapan AI, koneksi model, Skills, dan pemanggilan alat ke dalam aplikasi bisnis. Fungsinya melayani pengguna aplikasi, berbeda dari Coding Agent yang memodifikasi kode sumber di direktori pengembangan Anda. Lihat [plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md).

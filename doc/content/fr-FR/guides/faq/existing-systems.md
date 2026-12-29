@@ -1,5 +1,6 @@
 ---
 title: "Comment intégrer des systèmes métier existants en Java, Spring Boot ou autres ?"
+deprecated: true
 ---
 
 Conservez vos systèmes existants et faites appeler leurs API par une application Core afin d'ajouter des pages métier ou de nouvelles fonctionnalités. Par exemple, Spring Boot peut continuer à gérer les services de qualité et d'équipements tandis que l'application NocoBase affiche les données, soumet des opérations et combine les interactions utilisateur. Voir [Services côté serveur](../../core/developing-apps/server-business-services.md) pour savoir où implémenter ces intégrations.

@@ -79,5 +79,5 @@ Because `ServiceContainer` rejects binding the same token twice, test doubles mu
 - Three-runtime startup sequence, global phase barriers, and failure rollback: [Startup lifecycle](startup-lifecycle.md)
 - Three-runtime plugin assembly and React Provider ordering: [Plugin assembly](plugin-assembly.md)
 - Built-in framework service tokens: [Service tokens](../reference/service-tokens.md)
-- Application hands-on guides: [Server services and container](../app/server/services-and-container.md), [Client services and container](../app/client/services-and-container.md)
-- Plugin extension guides: [Server extensions](../plugins/extensions/server.md), [Client extensions](../plugins/extensions/client.md)
+- Application hands-on guides: [Server › Services and container](../app/server/services-and-container.md), [Client › Services and container](../app/client/services-and-container.md)
+- Plugin extension guides: [Developing plugins › Server extensions](../plugins/extensions/server.md), [Developing plugins › Client extensions](../plugins/extensions/client.md)

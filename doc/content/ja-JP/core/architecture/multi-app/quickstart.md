@@ -1,5 +1,6 @@
 ---
 title: クイックスタート
+deprecated: true
 ---
 
 ## 事前準備

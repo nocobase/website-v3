@@ -100,5 +100,5 @@ const routes: AppApiRouteContribution<AppPluginApplication> = definePortalApiRou
 ## 相关文档
 
 - 双端零模板配置工厂、覆盖规则、动态变体与升级迁移：[开发插件 › 配置扩展](../../plugins/extensions/configuration.md)
-- 应用侧服务端与客户端配置基础：[服务端配置](../../app/server/configuration.md)、[客户端配置](../../app/client/configuration.md)
+- 应用侧服务端与客户端配置基础：[服务端 › 配置](../../app/server/configuration.md)、[客户端 › 配置](../../app/client/configuration.md)
 - 门户服务端入口与数据库扩展：[服务端扩展](server.md)、[数据库扩展](database.md)

@@ -339,3 +339,10 @@ describe('order seeds', () => {
 Untuk menguji tugas `sampleDataToken` yang bergantung pada layanan bisnis secara ujung-ke-ujung (end-to-end), gunakan `createAppTest({ createServer, config: { app: { sampleData: true } } })` dari `@nocobase/app-testing/server` guna menjalankan aplikasi uji terisolasi, lalu lakukan asersi baik terhadap catatan bisnis melalui layanan maupun baris riwayat `sample-data:<name>` melalui `seeder.history()`.
 
 Jalankan rangkaian pengujian yang sama terhadap basis data berbeda dengan mengganti `NOCOBASE_TEST_DB_DIALECT=postgres pnpm test ...`. Untuk utilitas pengujian lainnya, lihat [Pengujian](../testing.md).
+
+## Dokumentasi terkait
+
+- Kelola perubahan skema, checksum, dan kunci migrasi: [Migrasi basis data](migrations.md)
+- Definisikan collection logis, field, dan relasi untuk skrip seed: [Collection dan field](collections.md)
+- Lakukan pembacaan dan penulisan idempoten melalui API Repository: [Membaca dan menulis dengan Repository](repositories.md)
+- Lingkungan uji terisolasi dan struktur pengujian aplikasi: [Pengujian](../testing.md)

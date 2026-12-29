@@ -250,11 +250,7 @@ realtime:
 
 ## 相关文档
 
-- [实时订阅](../client/realtime.md)：浏览器端 `useRealtimeRefresh`、`refreshRealtimeQueries` 与断线恢复
-- [事务](../database/transactions.md)：`tx.afterCommit` 事务提交后回调与事务边界
-- [消息代理](message-broker.md)：与数据库事务原子绑定的持久化领域事件与幂等消费
-- [后台任务](jobs.md)：单次异步任务与定时任务执行
-- [队列](queues.md)：高吞吐削峰与跨实例限速消费
-- [配置](configuration.md)：`config.yml` 配置体系与密钥管理
-- [服务 Token 索引](../../reference/service-tokens.md)：核心与插件服务 Token 导入路径速查
-- [集群部署概览](../../../manual/operations/cluster/overview.md)：企业版多实例就绪检查与共享基础设施
+- 浏览器端 `useRealtimeRefresh`、`refreshRealtimeQueries` 与断线恢复：[实时订阅](../client/realtime.md)
+- 在 `tx.afterCommit` 中待事务提交后再推送实时消息：[事务](../database/transactions.md)
+- 要求重启不丢消息时的持久化事务领域事件：[消息代理](message-broker.md)
+- WebSocket 反向代理转发与企业版 Redis 集群广播：[使用手册 › 配置反向代理与 HTTPS](../../../manual/operations/deployment/reverse-proxy.md)、[使用手册 › 集群部署概览](../../../manual/operations/cluster/overview.md)

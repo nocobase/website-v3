@@ -1,6 +1,7 @@
 ---
 title: Business services and ServiceProvider
 description: Organize plugin service implementations, Tokens and Providers and expose contracts to APIs, commands and other plugins.
+deprecated: true
 ---
 
 This article gives the announcements plugin a text-preview service shared by HTTP, CLI and other plugins. `services/` owns implementation, `tokens.ts` defines public contracts, and `providers/` registers them in the App container. No database or Client code is required.

@@ -1,6 +1,7 @@
 ---
 title: Nghiệm thu kết quả của agent
 metaDescription: "Lấy ví dụ bổ sung ngày cần nhận trên yêu cầu cấp thiết bị để tự chạy kiểm thử cùng dữ liệu hiện có, và trả lại yêu cầu sửa đổi kèm các bước tái hiện cùng kết quả kỳ vọng khi phát hiện sai sót."
+deprecated: true
 ---
 
 Chương này bổ sung trường "ngày cần nhận" vào yêu cầu cấp thiết bị, qua đó đi trọn quy trình nghiệm thu và trả lại công việc cho agent chỉnh sửa.

@@ -1,6 +1,7 @@
 ---
 title: NocoBase Core
 description: NocoBase Core is the open-source application foundation built for AI development. Every new app initializes with 30+ building blocks, consistent development standards, and built-in AI integration so agents focus on business logic and systems start and run independently.
+deprecated: true
 ---
 
 ## Overview

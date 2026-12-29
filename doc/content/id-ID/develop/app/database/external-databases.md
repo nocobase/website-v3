@@ -268,4 +268,4 @@ export const crmOrderRoutes = defineRepositoryApiRoutes({
 - Driver basis data utama, parameter koneksi, dan batasan versi: [Koneksi dan dialek basis data](connections-and-dialects.md)
 - Definisi skema, migrasi, dan data awal: [Collection dan field](collections.md), [Migrasi basis data](migrations.md), [Seed dan data sampel](seeds.md)
 - Pembacaan/penulisan Repository, kebijakan otorisasi, dan transaksi: [Membaca dan menulis dengan Repository](repositories.md), [Transaksi](transactions.md)
-- Mengekspos API data dan konfigurasi server: [Rute](../server/routes.md), [Konfigurasi](../server/configuration.md)
+- Mengekspos API data dan konfigurasi server: [Rute](../server/routes.md), [Server › Konfigurasi](../server/configuration.md)

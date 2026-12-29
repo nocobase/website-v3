@@ -1,6 +1,7 @@
 ---
 title: "NocoBase 和 Vibe Coding 有什么区别？"
 metaDescription: "对比直接 Vibe Coding 与基于 NocoBase Core 和 Studio 开发业务系统在基础能力、架构规范、开发流程、质量测试与团队协作上的区别。"
+deprecated: true
 ---
 
 Vibe Coding 让软件开发更加高效，但当项目涉及复杂业务、多人协作和长期迭代时，仅靠 AI 生成代码还不够，还需要可靠的应用底座、规范的开发流程和全自动的质量测试。

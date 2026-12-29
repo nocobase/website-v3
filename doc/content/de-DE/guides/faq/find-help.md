@@ -1,5 +1,6 @@
 ---
 title: "Wo finde ich Hilfe bei Installation, Entwicklung oder Aufgaben?"
+deprecated: true
 ---
 
 Grenzen Sie zunächst ein, ob das Problem in Ihrer Geschäftsanwendung oder im Entwicklungs-Workflow von Studio auftritt, und öffnen Sie anschließend die passende Anleitung zur Fehlerbehebung.

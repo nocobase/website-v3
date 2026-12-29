@@ -199,3 +199,10 @@ export default defineClientRouteComponentOverrides([
 | `navigation` | ページ / グループ | `{ title, icon?, order?, badge?, hidden? }` |
 | `parent` | パッケージ横断マウント | 対象グループまたはレイアウトページの `routeId`（設定領域の裸名は共有カテゴリー） |
 | `category` / `kind` / `submenu` / `defaultOpen` | 設定領域の純グループ | トップカテゴリーは `category: true`、配下グループは `kind: 'module' | 'submenu'` 必須 |
+
+## 関連ドキュメント
+
+- shadcn 規約と NocoBase UI Library ブロックを使ったページ構築：[フロントエンドコンポーネント](components.md)
+- ページの `auth` / `authz` ガード設定と UI での権限判定：[認証と認可](auth.md)
+- ナビゲーションタイトル、パンくず、画面文言の多言語化：[多言語対応](i18n.md)
+- 管理者や利用者向けの既定レイアウトとメニュー構成ガイド：[マニュアル › ページとメニュー](../../../manual/foundation/pages-and-menus.md)

@@ -212,5 +212,5 @@ const labelPrefix = app.config.get('feature.labelPrefix');
 
 - 服务端配置声明、环境变量与在线热更新：[服务端 › 配置](../server/configuration.md)
 - 插件双端零模板配置声明与覆写：[开发插件 › 配置扩展](../../plugins/extensions/configuration.md)
-- 客户端容器、Provider 与页面注入：[客户端服务与容器](services-and-container.md)、[配置加载机制](../../framework/configuration-loading.md)
+- 客户端容器、Provider 与页面注入：[服务与容器](services-and-container.md)、[配置加载机制](../../framework/configuration-loading.md)
 - 内置配置分区与 `client.*` 字典：[配置项参考](../../reference/configuration.md)

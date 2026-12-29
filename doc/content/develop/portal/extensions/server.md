@@ -321,3 +321,10 @@ Keep in mind what `dependencies` does **not** do:
 - It does not replace npm `dependencies` or `peerDependencies` declarations in `package.json`.
 
 For server integration tests covering anonymous, uninstalled, missing master switch, missing business action, permitted calls, and `findUndeclaredApiRoutes(app)`, see [Testing](../delivery/testing.md).
+
+## Related documentation
+
+- Build portal pages, navigation, and `usePortalApi()` calls: [Client extensions](client.md)
+- Shared-table single ownership, migrations, and lifecycle database execution: [Database extensions](database.md)
+- Portal access switches, record policies, and cross-portal lifecycle hooks: [Permissions and boundaries](../permissions-and-isolation.md), [Lifecycle and host](../lifecycle-and-host.md)
+- Test portal authorization tiers and undeclared route checks: [Testing](../delivery/testing.md)

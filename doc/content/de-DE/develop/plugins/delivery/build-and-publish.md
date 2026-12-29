@@ -120,3 +120,10 @@ pnpm build
 ```
 
 Erhöhen Sie für Folge-Releases stets `version` und veröffentlichen Sie eine neue Version, statt eine bereits veröffentlichte zu überschreiben. Nutzende Anwendungen aktualisieren mit `pnpm nocobase plugin update`, bauen neu und deployen anschließend erneut (siehe [CLI-Referenz](../../reference/cli.md)).
+
+## Weiterführende Dokumentation
+
+- Plugin-Tests und Checklisten vor der Auslieferung ausführen: [Testen](testing.md)
+- Paketmetadaten, `publishConfig.exports` und Regeln für `files`: [Plugin-Struktur](../start/plugin-structure.md)
+- AI-Skills gemeinsam mit veröffentlichten Plugin-Paketen ausliefern: [Plugin-Skills](plugin-skills.md)
+- Befehle für Verbraucher-Apps (`plugin register`, `plugin update`, `plugin inspect`): [CLI-Referenz](../../reference/cli.md)

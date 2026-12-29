@@ -383,11 +383,7 @@ if (this.app.container.has(serverFileRepositoryManagerToken)) {
 
 ## Related documentation
 
-- [File storage](../../../manual/foundation/file-storage.md): administrator disk inspection, usage statistics, permission separation, and connectivity checks
-- [Routes](routes.md): custom business APIs, repository route mounting, and safely overriding plugin routes
-- [Authentication](authentication.md) and [Authorization](authorization.md): attaching login guards and record-level data policies to upload and private download routes
-- [Configuration](configuration.md): configuration layers, `config.yml` and environment variable mappings, secret redaction, and runtime config storage
-- [Database migrations](../database/migrations.md): writing business file table migrations and indexes
-- [Transactions](../database/transactions.md): database transaction boundaries, `afterRollback` callbacks, and nested savepoint semantics
-- [Deployment](../deployment.md): multi-instance shared file storage requirements and reverse-proxy body size limits
-- [Service tokens](../../reference/service-tokens.md): quick lookup for core and plugin service token import paths
+- Admin UI guide for disk management, usage tracking, and connectivity checks: [Manual › File storage](../../../manual/foundation/file-storage.md)
+- Mount custom upload and private download routes with authentication and authorization guards: [Routes](routes.md), [Authorization](authorization.md)
+- Write business file-table migrations and handle transaction rollback cleanup: [Database migrations](../database/migrations.md), [Transactions](../database/transactions.md)
+- Configure `drive.disks.*`, secret redaction, and multi-instance shared storage: [Configuration](configuration.md), [Deployment](../deployment.md)

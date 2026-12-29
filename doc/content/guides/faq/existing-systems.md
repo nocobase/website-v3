@@ -1,5 +1,6 @@
 ---
 title: "How can I integrate existing Java, Spring Boot, or other business systems?"
+deprecated: true
 ---
 
 Keep your existing systems and have a Core application call their APIs to add business pages or new features. For example, Spring Boot can continue to own quality and equipment services while the NocoBase application displays data, submits operations, and combines user interactions. See [Server-side services](../../core/developing-apps/server-business-services.md) for where to implement integrations.

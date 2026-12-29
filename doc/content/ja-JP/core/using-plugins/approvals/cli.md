@@ -1,6 +1,7 @@
 ---
 title: コマンドラインと設定
 description: 承認のコマンドライン、config.yml の設定項目と環境変数、権限、エラーコードです。
+deprecated: true
 ---
 
 ## CLI

@@ -1,6 +1,7 @@
 ---
 title: Provide an application CLI client
 description: Give an application a standalone CLI using app-cli-client, connect to server business APIs, and test and package it for distribution.
+deprecated: true
 ---
 
 An application can have a standalone CLI such as `my-app`. Users sign in from their own computers and perform server-side business operations without application source code or database configuration. Agents can use the same interface.

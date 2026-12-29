@@ -164,8 +164,7 @@ Alle Verwaltungs-Endpoints liefern `Cache-Control: private, no-store`, und alle 
 
 ## Weiterführende Dokumentation
 
-- [Hintergrundjobs](jobs.md): Einmalige Jobs (`JobExecutor`), Regeloptionen für `ScheduleExecutor`, Worker-Threads, Redis-Backend und Unit-Tests
-- [Geplante Aufgaben](../../../manual/foundation/schedules.md): Administratorhandbuch zum Einsehen, Aktivieren/Deaktivieren und manuellen Ausführen geplanter Aufgaben in der Oberfläche
-- [Quellcode-Anpassung](../../plugins/delivery/source-customization.md): Admin-Seite und Server-Routen des Schedulers zur Anpassung ejecten
-- [Service-Tokens](../../reference/service-tokens.md): Schnellreferenz der Importpfade für Kern- und Plugin-Service-Tokens
-- [Testen](../testing.md): Isolierte Testumgebungen und Organisation von Anwendungs-Integrationstests
+- Einmalige `JobExecutor`, `ScheduleExecutor`-Optionen, Worker-Threads und Redis-Backend: [Hintergrundjobs](jobs.md)
+- Admin-Handbuch zum Pausieren, manuellen Starten und Prüfen von Zeitplänen: [Handbuch › Geplante Aufgaben](../../../manual/foundation/schedules.md)
+- Zeitplan-Verwaltungsseiten und Server-Routen per Eject anpassen: [Quellcode-Anpassung](../../plugins/delivery/source-customization.md)
+- Isolierte Testumgebungen und Muster für Anwendungstests: [Testen](../testing.md)

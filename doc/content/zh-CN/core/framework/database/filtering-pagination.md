@@ -1,5 +1,6 @@
 ---
 title: 过滤、排序与分页
+deprecated: true
 ---
 
 Repository 用 `filter` 选记录、`sort` 定顺序，再应用分页。列表、计数和导出应基于同一授权范围，避免显示越权数量或产生无效页码。

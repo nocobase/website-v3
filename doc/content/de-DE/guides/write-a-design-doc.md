@@ -1,6 +1,7 @@
 ---
 title: Zuerst ein System-Design-Dokument schreiben
 metaDescription: Stimmen Sie den Entwurf für ITAM mit dem Agenten ab, legen Sie das Design-Dokument im Repository ab und formulieren Sie jede weitere Anforderung fachlich – wer sie nutzt, was zu tun ist und welche Regeln gelten.
+deprecated: true
 ---
 
 Bitten Sie den Agenten nicht darum, das gesamte System in einem einzigen Satz zu generieren. „Baue ein IT-Asset-Management-System“ lässt Dutzende fachliche Fragen offen, sodass der Agent für Sie raten müsste. Stimmen Sie den Entwurf zuerst mit dem Agenten ab, halten Sie ihn als Dokument im Repository fest und beziehen Sie jede spätere Anforderung darauf.

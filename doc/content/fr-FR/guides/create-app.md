@@ -1,6 +1,7 @@
 ---
 title: Créer l'application
 metaDescription: "Demandez à l'agent de créer une application NocoBase avec SQLite dans un répertoire vide, connectez-vous, découvrez les fichiers AGENTS.md, rules, skills et App foundation fournis, puis effectuez le premier commit Git."
+deprecated: true
 ---
 
 Cette page crée l'application ITAM `itam-lite`. Toutes les étapes suivantes poursuivent le développement sur cette base.

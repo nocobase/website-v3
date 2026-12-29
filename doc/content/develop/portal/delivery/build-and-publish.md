@@ -119,3 +119,10 @@ pnpm nocobase plugin eject --check
 ```
 
 Distinguish ejecting a **business portal's own** units (`@my-company/app-portal-<name>`) from ejecting the **host** `@nocobase/app-plugin-multi-portal` Portal Center pages and management endpoints (`pnpm nocobase plugin eject multi-portal --list`, documented in [Lifecycle and host](../lifecycle-and-host.md)). For general ejection contracts, see [Source customization](../../plugins/delivery/source-customization.md).
+
+## Related documentation
+
+- Run portal automated tests and lifecycle verification checklists before release: [Testing](testing.md)
+- Portal directory layout, `nocobase` manifest metadata, and dependency rules: [Portal structure](../start/portal-structure.md)
+- Author reusable package Skills and optional `nocobase.ejectable` source units: [Plugin Skills](../../plugins/delivery/plugin-skills.md), [Source customization](../../plugins/delivery/source-customization.md)
+- Package portal bundles into multi-tenant releases for customer delivery: [Manual › Develop tenant apps](../../../manual/platform/multi-tenant/tenant-app.md)

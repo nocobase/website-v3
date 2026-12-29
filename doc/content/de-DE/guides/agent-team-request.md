@@ -1,6 +1,7 @@
 ---
 title: Eine Anforderung an das Agenten-Team übergeben
 metaDescription: Verfolgen Sie am Beispiel der Geräteinventur den gesamten Ablauf eines Issues in Studio – vom Einreichen, Starten, Zuweisen und Beantworten von Rückfragen über Prüfungen und Review bis zu Abnahme und Merge.
+deprecated: true
 ---
 
 Der Asset-Manager hat eine neue Anforderung: Einmal im Quartal werden alle Geräte gezählt. Bisher bedeutet das, eine Tabelle zu exportieren und Positionen von Hand abzuhaken, wodurch leicht Geräte übersehen werden. Auf dieser Seite übergeben Sie diese Anforderung an das Agenten-Team und begleiten sie vom Erstellen bis zum Merge.

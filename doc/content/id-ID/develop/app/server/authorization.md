@@ -437,9 +437,8 @@ pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts tests/
 
 ## Dokumentasi terkait
 
-- [Autentikasi](authentication.md): Penjaga autentikasi rute empat tingkat, autentikator deklaratif, kunci API, dan manajemen pengguna
-- [Rute](routes.md): API kustom, pemasangan rute Repository, dan penulisan idempoten
-- [Autentikasi dan otorisasi](../client/auth.md): Hook sesi frontend, penjaga rute `pageAccess` / `actionAccess`, dan `useCan()`
-- [Peran dan izin](../../../manual/foundation/roles-and-permissions.md): Panduan administrator untuk mengelola peran dan aturan data di UI
-- [Token layanan](../../reference/service-tokens.md): Referensi cepat jalur impor token layanan inti dan plugin
-- [Pengujian](../testing.md): Mengatur lingkungan pengujian terisolasi dan pengujian keamanan aplikasi
+- Penjaga autentikasi empat tingkat, autentikator, kunci API, dan manajemen pengguna: [Autentikasi](authentication.md)
+- Ikat kebijakan otorisasi pada pembacaan dan penulisan Repository: [Membaca dan menulis dengan Repository](../database/repositories.md)
+- Rute API kustom, pemasangan rute Repository, dan integrasi penjaga izin: [Rute](routes.md)
+- Penjaga rute klien (`pageAccess` / `actionAccess`) dan `useCan()`: [Autentikasi dan otorisasi](../client/auth.md)
+- Panduan admin untuk mengelola peran dan aturan data di antarmuka: [Panduan › Peran dan izin](../../../manual/foundation/roles-and-permissions.md)

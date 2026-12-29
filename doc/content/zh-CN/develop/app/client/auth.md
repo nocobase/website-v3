@@ -186,3 +186,10 @@ export function OrderToolbar({ orderId }: { orderId: string }) {
 - 向 `clientAuthenticatorTypesToken` 注册 `'api-key'`（`apiKeyClient()`），为 `authClient` 扩展 `authClient.apiKey.*` 方法。
 - 向 `authorizationSettingsToken.checkSubjects` 注册 `'systemKey'` 与 `'personalKey'`，支持在 **角色与权限 › 权限检查** 中直接模拟 API 密钥校验结果。
 - 挂载个人设置 `/me/api-keys` 与系统设置 `/settings/api-keys`（`pageAccess('settings.apiKeys')`，新建密钥子路由需 `actionAccess('apiKeys', 'manage')`），并导出 `API_KEY_ROUTES` 与过期时间辅助函数。
+
+## 相关文档
+
+- 服务端认证守卫、声明式认证器、API 密钥与用户管理：[认证](../server/authentication.md)
+- 服务端权限资源声明、路由守卫与四层数据范围规则：[授权](../server/authorization.md)
+- 在前端路由与系统设置菜单中挂载 `auth` 与 `authz` 规则：[页面与菜单](pages-and-menus.md)
+- 在接口请求与列表状态机中统一处理 `401` / `403` 错误：[接口请求](api-requests.md)

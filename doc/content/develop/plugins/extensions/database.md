@@ -130,6 +130,6 @@ describeMigration('202611040020_notice_data_create_categories', {
 
 ## Related documentation
 
-- Core database guides: [Collections and fields](../../app/database/collections.md), [Database migrations](../../app/database/migrations.md), [Seeds and sample data](../../app/database/seeds.md), [Repositories](../../app/database/repositories.md)
+- Core database guides: [Collections and fields](../../app/database/collections.md), [Database migrations](../../app/database/migrations.md), [Seeds and sample data](../../app/database/seeds.md), [Reading and writing with Repository](../../app/database/repositories.md)
 - Server plugin entry and route authorization: [Server extensions](server.md)
-- Structure, testing, and publishing: [Plugin structure](../start/plugin-structure.md), [Plugin testing](../delivery/testing.md), [Building and publishing](../delivery/build-and-publish.md)
+- Structure, testing, and publishing: [Plugin structure](../start/plugin-structure.md), [Testing](../delivery/testing.md), [Build and publish](../delivery/build-and-publish.md)

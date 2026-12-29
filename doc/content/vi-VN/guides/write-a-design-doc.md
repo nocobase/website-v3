@@ -1,6 +1,7 @@
 ---
 title: Viết tài liệu thiết kế hệ thống trước
 metaDescription: "Trao đổi kỹ thiết kế ITAM cùng agent và lưu tài liệu thiết kế ngay trong kho mã nguồn, sau đó mô tả mọi yêu cầu về sau bằng ngôn ngữ nghiệp vụ, bao gồm ai sử dụng, cần làm gì và các quy tắc áp dụng."
+deprecated: true
 ---
 
 Đừng yêu cầu agent tạo ra cả một hệ thống chỉ bằng một câu duy nhất. Yêu cầu kiểu "Xây dựng một hệ thống quản lý tài sản IT" bỏ ngỏ hàng chục câu hỏi nghiệp vụ, buộc agent chỉ có thể tự đoán thay bạn. Hãy thảo luận kỹ thiết kế với agent trước, ghi thành tài liệu ngay trong kho mã nguồn, rồi lấy đó làm căn cứ cho mọi yêu cầu về sau.

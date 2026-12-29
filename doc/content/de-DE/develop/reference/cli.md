@@ -230,3 +230,10 @@ Erzeugte Portale starten deinstalliert; installieren und aktivieren Sie sie nach
 - **`status`-Werte:** `success`, `success-noop` (Vorschau oder nichts zu ändern), `partial-success` (`warnings` und verbleibende Einträge prüfen) oder `failure` (`error.code`, `error.suggestions` und `error.details` prüfen).
 - **Exit-Codes:** `0` bei Erfolg, `1` bei Laufzeitfehler, `2` bei ungültiger Verwendung (etwa `INVALID_USAGE`, `FORCE_REQUIRED` oder `CONFIG_SHADOWED`).
 - **Diagnose:** Setzen Sie `NOCOBASE_CLI_DEBUG=1`, um bei der Fehleranalyse geschwärzte zugrunde liegende Fehlerdetails auf stderr auszugeben. Prüfen Sie `pnpm nocobase commands --json`, um festzustellen, welche Befehle `--json`, `--dry-run` und `--force` unterstützen (durchgereichte Befehle wie `dev`, `build` und `start` geben keinen JSON-Envelope aus).
+
+## Weiterführende Dokumentation
+
+- Eigene Projekt- und Wartungsbefehle unter `cli/commands/` schreiben: [Anwendungsbefehle schreiben](../app/cli/app-commands.md)
+- Geschäfts-APIs als gebrandete Endnutzer-CLI bereitstellen: [App-CLI](../app/cli/app-cli.md)
+- CLI-Befehle, Build-Hooks und Dev-Hooks über Plugins beisteuern: [Plugins entwickeln › CLI-Erweiterungen](../plugins/extensions/cli.md)
+- Integrierte Konfigurationsabschnitte, Umgebungsvariablen und `CONFIG_*`-Codes: [Konfigurationsreferenz](configuration.md)

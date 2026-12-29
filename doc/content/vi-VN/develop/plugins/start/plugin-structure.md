@@ -159,6 +159,7 @@ Build từng plugin riêng lẻ bằng `pnpm --filter <package> build`, hoặc b
 
 ## Bước tiếp theo
 
-- Tìm hiểu sâu từng năng lực mở rộng theo runtime: [Mở rộng cơ sở dữ liệu](../extensions/database.md), [Mở rộng Server](../extensions/server.md), [Mở rộng Client](../extensions/client.md), [Mở rộng cấu hình](../extensions/configuration.md), [Mở rộng đa ngôn ngữ](../extensions/i18n.md), [Mở rộng CLI](../extensions/cli.md)
-- Mở tùy biến mã nguồn, Plugin Skills, kiểm thử và phát hành: [Tùy biến mã nguồn](../delivery/source-customization.md), [Plugin Skills](../delivery/plugin-skills.md), [Kiểm thử](../delivery/testing.md), [Build và phát hành](../delivery/build-and-publish.md)
-- Tra cứu toàn bộ tùy chọn CLI của `@nocobase/create-plugin`: [Tài liệu tham khảo CLI](../../reference/cli.md)
+- Triển khai mở rộng server, client và cơ sở dữ liệu trong plugin: [Mở rộng Server](../extensions/server.md), [Mở rộng Client](../extensions/client.md), [Mở rộng cơ sở dữ liệu](../extensions/database.md)
+- Bổ sung cấu hình không tệp mẫu, đa ngôn ngữ và lệnh CLI mở rộng: [Mở rộng cấu hình](../extensions/configuration.md), [Mở rộng đa ngôn ngữ](../extensions/i18n.md), [Mở rộng CLI](../extensions/cli.md)
+- Khai báo tùy biến mã nguồn, viết Skills plugin, kiểm thử và phát hành gói: [Tùy biến mã nguồn](../delivery/source-customization.md), [Plugin Skills](../delivery/plugin-skills.md), [Kiểm thử](../delivery/testing.md), [Build và phát hành](../delivery/build-and-publish.md)
+- Toàn bộ tùy chọn lệnh để khởi tạo và quản lý vòng đời plugin: [Tham chiếu CLI](../../reference/cli.md)

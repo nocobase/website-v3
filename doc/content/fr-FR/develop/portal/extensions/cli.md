@@ -173,7 +173,7 @@ Pour retirer l'enregistrement CLI de l'application hôte, passez également le n
 
 ## Documentation associée
 
-- Capacités CLI complètes des plugins (`devCommands`, `rootCommand`, `extendsTopic`, `buildHooks`, `devHooks`) : [Extensions CLI](../../plugins/extensions/cli.md)
-- Tests des commandes CLI de portail (`bindAppCommand` et `runAppCommand`) et vérifications : [Tests et vérifications](../delivery/testing.md)
+- Capacités CLI complètes des plugins (`devCommands`, `rootCommand`, `extendsTopic`, `buildHooks`, `devHooks`) : [Développer des plugins › Extensions CLI](../../plugins/extensions/cli.md)
+- Tests des commandes CLI de portail (`bindAppCommand` et `runAppCommand`) et vérifications : [Tests](../delivery/testing.md)
 - Commandes CLI intégrées et référence de l'enveloppe JSON : [Référence CLI](../../reference/cli.md)
 - Organisation des paquets de portails, exports appariés et limites de dépendances : [Structure d'un portail](../start/portal-structure.md)

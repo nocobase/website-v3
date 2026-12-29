@@ -150,3 +150,10 @@ Enterprise 版では次の制御面プラグインを `pnpm run app:enable <pres
 - **`@nocobase/app-plugin-multi-app`**：利用者向けのマイアプリ一覧（`/multiApp/myApps`）と、独立稼働する親アプリ・子アプリ間のネイティブ SSO を提供します。
 
 プラットフォーム運用全体については [マルチアプリ管理](../../manual/platform/multi-app.md) を参照してください。
+
+## 関連ドキュメント
+
+- 再配置可能な `dist/` ビルド、ネイティブ依存のターゲット切替、Docker イメージ作成：[ビルド](build.md)
+- マルチアプリホスティング基盤、コールド起動、組み込みランタイム契約：[App Host ホスティングアーキテクチャ](../framework/app-host.md)
+- 単機本番デプロイおよび Enterprise クラスター運用ガイド：[マニュアル › 本番デプロイ概要](../../manual/operations/deployment/overview.md)、[マニュアル › クラスター構成概要](../../manual/operations/cluster/overview.md)
+- Enterprise マルチアプリ基盤の運用と SSO 統合管理：[マニュアル › マルチアプリ](../../manual/platform/multi-app.md)

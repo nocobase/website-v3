@@ -102,5 +102,16 @@ test('docs home page (index) is never treated as deprecated even while attached 
   expect(isDeprecatedPage(site.page('zh-CN', 'index'))).toBe(false);
   expect(isDeprecatedPage(site.page('en', 'getting-started/what-is-nocobase'))).toBe(true);
   expect(isDeprecatedPage(site.page('en', 'core/index'))).toBe(true);
+  expect(isDeprecatedPage(site.page('en', 'guides/build-reliable-enterprise-apps'))).toBe(true);
   expect(isDeprecatedPage(site.page('en', 'develop/index'))).toBe(false);
+});
+
+test('deprecated sections (guides, getting-started, core) are marked deprecated across all configured languages', () => {
+  const deprecatedDirs = ['guides/', 'getting-started/', 'core/'];
+  for (const page of site.pages) {
+    if (page.key === 'index') expect(page.deprecated, `${page.relPath} home must not be deprecated`).toBe(false);
+    else if (deprecatedDirs.some(prefix => page.key.startsWith(prefix))) {
+      expect(page.deprecated, `${page.relPath} deprecated flag`).toBe(true);
+    }
+  }
 });

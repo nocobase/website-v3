@@ -1,6 +1,7 @@
 ---
 title: クイックスタート
 metaDescription: "Coding Agent または CLI を使って NocoBase Core アプリを作成・起動し、数分でローカル開発を始めます。"
+deprecated: true
 ---
 
 Coding Agent または CLI を使って NocoBase Core アプリを作成し、ローカル環境で起動します。

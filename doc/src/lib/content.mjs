@@ -77,6 +77,9 @@ export function loadContent({ contentDir, languages, sections }) {
     for (const [key, page] of a.pages) {
       const other = b.pages.get(key);
       if (!other) { problems.push(`${page.relPath} has no counterpart in ${languages.find(l => l.code === code).dir || code}/ (every language must have the same pages; an untranslated page contains only front matter and "status: placeholder")`); continue; }
+      if (page.deprecated !== other.deprecated) {
+        problems.push(`${other.relPath}: deprecated (${other.deprecated}) differs from ${page.relPath} (${page.deprecated})`);
+      }
       if ((page.minimumEdition ?? null) !== (other.minimumEdition ?? null) || (page.ownMinimumEdition ?? null) !== (other.ownMinimumEdition ?? null)) {
         problems.push(`${other.relPath}: minimumEdition (${other.ownMinimumEdition ?? other.minimumEdition ?? 'none'}) differs from ${page.relPath} (${page.ownMinimumEdition ?? page.minimumEdition ?? 'none'})`);
       }
@@ -100,9 +103,13 @@ function loadLanguage({ root, prefix, code, skip, sections, problems }) {
       const { data, body } = parseFrontMatter(readFileSync(file, 'utf8'));
       if (typeof data.title !== 'string' || !data.title.trim()) problems.push(`${rel(`${key}.md`)}: the front matter needs a title`);
       for (const field of ['description', 'metaDescription']) if (data[field] !== undefined && typeof data[field] !== 'string') problems.push(`${rel(`${key}.md`)}: ${field} must be a string`);
+      if (data.deprecated !== undefined && typeof data.deprecated !== 'boolean') {
+        problems.push(`${rel(`${key}.md`)}: deprecated must be true or false`);
+      }
       if (data.minimumEdition !== undefined && (typeof data.minimumEdition !== 'string' || !EDITIONS.includes(data.minimumEdition))) {
         problems.push(`${rel(`${key}.md`)}: minimumEdition must be one of ${EDITIONS.join(', ')}`);
       }
+      const deprecated = data.deprecated === true;
       const minimumEdition = typeof data.minimumEdition === 'string' && EDITIONS.includes(data.minimumEdition) ? data.minimumEdition : undefined;
       const description = typeof data.description === 'string' ? data.description : '';
       pages.set(key, {
@@ -110,6 +117,7 @@ function loadLanguage({ root, prefix, code, skip, sections, problems }) {
         // Both summaries are metadata, not visible article text; metaDescription overrides description in the meta description, llms.txt and the .md copy.
         title: String(data.title ?? key), description, metaDescription: (typeof data.metaDescription === 'string' && data.metaDescription) || description,
         status: data.status === undefined ? '' : String(data.status), placeholder: data.status !== undefined && data.status !== null && data.status !== '',
+        deprecated,
         minimumEdition, ownMinimumEdition: minimumEdition,
         section: null, label: null, trail: [], refs: [],
       });

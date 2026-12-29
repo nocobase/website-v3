@@ -170,8 +170,8 @@ Các biến này được runtime hoặc chuỗi công cụ build đọc trực 
 
 ## Tài liệu liên quan
 
-- Thiết lập `config.yml` hằng ngày và xoay vòng khóa: [Cấu hình](../../manual/operations/configuration.md)
-- Cấu hình ứng dụng tùy chỉnh và route cài đặt được bảo vệ: [Server > Cấu hình](../app/server/configuration.md), [Client > Cấu hình](../app/client/configuration.md)
-- Cấu hình plugin hai phía không cần chỉnh bản mẫu, biến thể động và migration nâng cấp: [Mở rộng cấu hình](../plugins/extensions/configuration.md)
-- Mô hình năm lớp, bộ đối soát và các token mở rộng: [Nạp cấu hình](../framework/configuration-loading.md)
+- Thiết lập `config.yml` hằng ngày và xoay vòng khóa: [Sổ tay › Cấu hình ứng dụng](../../manual/operations/configuration.md)
+- Cấu hình ứng dụng tùy chỉnh và route cài đặt được bảo vệ: [Máy chủ › Cấu hình](../app/server/configuration.md), [Client › Cấu hình](../app/client/configuration.md)
+- Cấu hình plugin hai phía không cần chỉnh bản mẫu, biến thể động và migration nâng cấp: [Phát triển plugin › Mở rộng cấu hình](../plugins/extensions/configuration.md)
+- Mô hình năm lớp, bộ đối soát và các token mở rộng: [Tải cấu hình](../framework/configuration-loading.md)
 - Đầy đủ tùy chọn CLI: [Tham chiếu CLI](cli.md)

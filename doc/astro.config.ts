@@ -69,7 +69,7 @@ const approvalRedirects = Object.fromEntries([
     ];
   }),
 ]);
-// Exclude placeholder pages and deprecated sections (/core/, /getting-started/) from sitemap-0.xml without adding noindex to deprecated pages before 301 cutover.
+// Exclude placeholder and deprecated pages (/core/, /getting-started/, /guides/, or front matter `deprecated: true`) from sitemap-0.xml without adding noindex before 301 cutover.
 const noindex = [...site.pages.filter(p => p.placeholder || isDeprecatedPage(p)).map(p => p.url), '/404.html'];
 
 export default defineConfig({

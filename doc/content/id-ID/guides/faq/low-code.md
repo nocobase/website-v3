@@ -1,6 +1,7 @@
 ---
 title: "Apa perbedaan NocoBase dengan platform low-code?"
 metaDescription: "Pahami bagaimana NocoBase 3 berbeda dari platform low-code tradisional dalam hal kecepatan pengiriman, batas kapabilitas, kepemilikan kode, runtime, dan operasional sehari-hari."
+deprecated: true
 ---
 
 NocoBase 3 dan platform low-code atau no-code tradisional berbeda secara mendasar dalam cara perangkat lunak dibangun, seberapa cepat dapat dirilis, sejauh mana kapabilitasnya dapat berkembang, dan bagaimana sistemnya dijalankan.

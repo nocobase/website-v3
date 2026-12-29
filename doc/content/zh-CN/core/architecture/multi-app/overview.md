@@ -1,5 +1,6 @@
 ---
 title: 概述
+deprecated: true
 ---
 
 ## 多应用适用的场景

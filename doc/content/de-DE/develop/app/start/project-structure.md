@@ -83,4 +83,10 @@ Wenn Sie bereit sind loszulegen, folgen Sie [Aufbau Ihrer ersten Funktion](first
 | `pnpm fix` | Behebt Lint-Probleme und formatiert den Code automatisch |
 | `pnpm test` / `pnpm test:e2e` | Führt Vitest-Unit- und Integrationstests bzw. Playwright-End-to-End-Tests aus |
 | `pnpm build` / `pnpm start` | Erstellt das verschiebbare Produktions-Build unter `dist/` und startet den Dienst (siehe [Build](../build.md) und [Deployment](../deployment.md)) |
-| `pnpm nocobase <command>` | Führt Anwendungs-CLI-Befehle wie Datenbankmigrationen, Konfigurationsverwaltung, Plugin-Verwaltung und Sprachprüfungen aus (alle Befehle zeigt `pnpm nocobase --help`; siehe [App-CLI](../cli/app-cli.md)) |
+| `pnpm nocobase <command>` | Führt Anwendungs-CLI-Befehle wie Datenbankmigrationen, Konfigurationsverwaltung, Plugin-Verwaltung und Sprachprüfungen aus (alle Befehle zeigt `pnpm nocobase --help`; siehe [CLI-Referenz](../../reference/cli.md)) |
+
+## Nächste Schritte
+
+- Eine vollständige Funktion über Migrationen, Routen, Berechtigungen und React-Seiten nachvollziehen: [Aufbau Ihrer ersten Funktion](first-feature.md)
+- Mit Datenmodellen und serverseitigen Services starten: [Collections und Felder](../database/collections.md), [Services und Container](../server/services-and-container.md)
+- Verzeichniskonventionen, generierte Pfade und Git-Regeln prüfen: [Projektkonventionen](../../reference/project-conventions.md)

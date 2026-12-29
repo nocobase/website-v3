@@ -1,6 +1,7 @@
 ---
 title: "First feature: the device register"
 metaDescription: Have the agent build the device register from the design document, try it in the running app, and ask for changes.
+deprecated: true
 ---
 
 The first step in the design document is the device register. The requirements are already written in the [document](https://github.com/nocobase/docs-examples-v3/blob/main/apps/itam-lite/docs/design.md), so the prompt only needs to point to it.

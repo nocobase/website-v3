@@ -190,3 +190,10 @@ CLI 测试放在 `tests/cli/` 下，导入 `@nocobase/app-testing/cli` 的 `crea
 - **`passWithNoTests` 静默通过**：Vitest 配置或命令行使用 `--pass-with-no-tests` 时，如果输错单个测试文件路径导致匹配到 0 个用例，命令仍会以退出码 `0` 结束。定位运行单个测试时务必核对输出中的实际执行用例数。
 - **最小化装配守卫**：模板中的 `tests/server/app-server.test.ts` 会以最小化插件集启动应用，核查核心路由不会在未注册 `authorizationToken` 等可选服务时崩溃；自定义路由或提供者若依赖可选插件服务，须先检查 `app.container.has(token)`。
 - **构建产物一致性校验**：`tests/project/` 中包含对 `config.example.yml`、插件覆盖与产物结构的契约测试；修改配置项或构建脚本后，应运行 `pnpm check` 或至少重跑 `tests/project/` 与 [构建](build.md) 校验。
+
+## 相关文档
+
+- 校验生产 `dist/` 产物、原生依赖归位与模板升级兼容性：[构建](build.md)
+- 编写升降级闭环迁移测试（`describeMigration`）与种子幂等验证：[数据库迁移](database/migrations.md)、[初始数据与示例数据](database/seeds.md)
+- 测试自定义接口、四档认证守卫与角色数据范围边界：[路由](server/routes.md)、[授权](server/authorization.md)
+- 独立插件的分层测试策略与发布前核对清单：[开发插件 › 测试](../plugins/delivery/testing.md)

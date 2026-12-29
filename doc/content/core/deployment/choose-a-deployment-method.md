@@ -1,6 +1,7 @@
 ---
 title: Choose a deployment method
 description: Deploy a production application independently with Docker or PM2 (app-installer), with separate runtime configuration, persistent data, and subsequent updates.
+deprecated: true
 ---
 
 After developing and testing your application, deploy it independently to production on your own server with Docker or PM2. Docker runs the application in a container. PM2 supervises the Node.js process, while app-installer handles installation and updates.

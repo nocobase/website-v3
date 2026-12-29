@@ -1,6 +1,7 @@
 ---
 title: Rilis ke produksi
 metaDescription: "Menggunakan peluncuran opname perangkat sebagai contoh, deploy ke lingkungan staging yang di-host Studio setelah merge agar tim dapat mencobanya lebih dulu, pilih issue rilis ini dari daftar menunggu rilis dan beri tag di repositori, lalu deploy ke server Anda sendiri dengan panduan deployment Studio dan catat versi yang berjalan di produksi."
+deprecated: true
 ---
 
 Setelah proyek berada di Studio, setiap tahapan menuju produksi terlihat di halaman **Releases** milik proyek: lingkungan mana yang sudah memuat suatu perubahan, issue apa saja yang termasuk dalam rilis ini, dan versi berapa yang berjalan di produksi.

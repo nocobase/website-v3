@@ -253,9 +253,7 @@ export async function loadAnnouncements(api: ApiClient) {
 
 ## 関連ドキュメント
 
-- [ルート](../app/server/routes.md): サーバー側のカスタムルート、ミドルウェア、Repository エンドポイントの開発手順。
-- [API リクエスト](../app/client/api-requests.md): `useApiClient()`、TanStack Query、`useSubmission()` を使ったクライアントリクエストと重複送信防止。
-- [依存性注入コンテナ](../framework/dependency-injection.md): `ServiceContainer`、`ServiceProvider` のライフサイクル、クライアントおよびサーバーの DI 仕組み。
-- [サービストークン一覧](service-tokens.md): フレームワークおよび組み込みプラグインの公開サービストークン索引。
-- [Repository によるデータ読み書き](../app/database/repositories.md): `databaseManagerToken`、Repository のクエリ、書き込み、トランザクション、権限ポリシー。
-- [CLI リファレンス](cli.md): `openapi check` や `openapi export` を含む `pnpm nocobase` コマンド一覧。
+- サーバー側カスタムルート、ミドルウェア、入力検証、Repository API の実装手順：[ルート](../app/server/routes.md)
+- クライアントでの `useApiClient()`、TanStack Query、重複送信防止リクエスト：[API リクエスト](../app/client/api-requests.md)
+- Repository API の基盤となる読み書き、トランザクション、権限ポリシー：[Repository によるデータ読み書き](../app/database/repositories.md)
+- `openapi check` や `openapi export` を含む CLI コマンド一覧：[CLI リファレンス](cli.md)

@@ -1,5 +1,6 @@
 ---
 title: "Des développeurs peuvent-ils reprendre une application créée avec l'IA ?"
+deprecated: true
 ---
 
 Oui. Les humains et l'IA peuvent également alterner les phases de développement. Les pages, les API, la logique métier et les migrations de base de données d'une application Core résident dans votre dépôt source. Les développeurs peuvent modifier, tester et publier l'application directement, sans convertir le projet dans un autre format.

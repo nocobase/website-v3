@@ -521,7 +521,7 @@ export default migration;
 
 - Không bao giờ đổi tên trực tiếp một đường dẫn văn bản thuần thành đường dẫn secret (lúc khởi động sẽ lỗi `CONFIG_STORE_UNSEALABLE`). `seedConfigStoreEntries()` bỏ qua giá trị `null` / `undefined`, mặc định chạy lũy đẳng (bỏ qua khóa đã tồn tại trừ khi truyền `{ overwrite: true }`), và dừng kèm lỗi `CONFIG_SECRET_REQUIRES_SEALED_STORE` nếu dùng `secret: true` khi `secrets.keys` chưa sẵn sàng.
 
-## Danh sách kiểm tra xác minh và tài liệu liên quan
+## Danh sách kiểm tra xác minh
 
 Trước khi phát hành plugin, hãy bao phủ ba nhóm kiểm thử:
 
@@ -529,10 +529,9 @@ Trước khi phát hành plugin, hãy bao phủ ba nhóm kiểm thử:
 2. **Kiểm thử gộp cấu hình phía Client và an toàn kiểu**: xác minh thứ tự ưu tiên `cấu hình plugin < client/config/ của ứng dụng chủ < server client.*`, ghi đè móc `formatTitle`, tự động hoàn tất đường dẫn `ClientAppConfig` và sự cô lập của `app.config.public`.
 3. **Kiểm thử xung đột và tiếp quản**: xác minh ứng dụng lỗi khi khởi động nếu hai plugin cùng khai báo một mục mà không có `replaces`, tiếp quản tất định với `replaces` bất kể thứ tự đăng ký, và `server/config/` của ứng dụng chủ luôn giữ độ ưu tiên ghi đè cao nhất.
 
-Tài liệu liên quan:
+## Tài liệu liên quan
 
-- Hướng dẫn cấu hình ứng dụng: [Cấu hình server](../../app/server/configuration.md), [Cấu hình client](../../app/client/configuration.md)
-- Điểm vào server và client của plugin: [Mở rộng Server](server.md), [Mở rộng Client](client.md)
-- Mô hình 5 lớp, bộ đối soát và đồng bộ đa instance: [Nạp cấu hình](../../framework/configuration-loading.md)
-- Danh sách mục cấu hình tích hợp sẵn và tra cứu mã lỗi: [Tài liệu tham khảo cấu hình](../../reference/configuration.md)
-- Khác biệt cấu hình đặc thù của Portal và ngữ nghĩa giữ lại giá trị: [Mở rộng cấu hình Portal](../../portal/extensions/configuration.md)
+- Hướng dẫn cấu hình phía server và client ở cấp ứng dụng: [Máy chủ › Cấu hình](../../app/server/configuration.md), [Client › Cấu hình](../../app/client/configuration.md)
+- Điểm vào mở rộng server và client của plugin: [Mở rộng Server](server.md), [Mở rộng Client](client.md)
+- Mô hình năm lớp, bộ đối soát và danh sách mục cấu hình tích hợp sẵn: [Tải cấu hình](../../framework/configuration-loading.md), [Tham chiếu cấu hình](../../reference/configuration.md)
+- Khác biệt cấu hình đặc thù của portal và ngữ nghĩa giữ lại giá trị khi gỡ: [Phát triển portal › Mở rộng cấu hình](../../portal/extensions/configuration.md)

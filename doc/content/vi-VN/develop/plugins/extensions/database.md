@@ -130,6 +130,6 @@ describeMigration('202611040020_notice_data_create_categories', {
 
 ## Tài liệu liên quan
 
-- Hướng dẫn cơ sở dữ liệu cốt lõi: [Collection và trường dữ liệu](../../app/database/collections.md), [Migration cơ sở dữ liệu](../../app/database/migrations.md), [Seed và dữ liệu mẫu](../../app/database/seeds.md), [Repository](../../app/database/repositories.md)
+- Hướng dẫn cơ sở dữ liệu cốt lõi: [Collection và trường dữ liệu](../../app/database/collections.md), [Migration cơ sở dữ liệu](../../app/database/migrations.md), [Seed và dữ liệu mẫu](../../app/database/seeds.md), [Đọc và ghi dữ liệu với Repository](../../app/database/repositories.md)
 - Điểm vào plugin server và phân quyền route: [Mở rộng Server](server.md)
 - Cấu trúc, kiểm thử và phát hành: [Cấu trúc plugin](../start/plugin-structure.md), [Kiểm thử](../delivery/testing.md), [Build và phát hành](../delivery/build-and-publish.md)

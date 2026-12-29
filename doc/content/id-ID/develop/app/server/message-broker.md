@@ -243,9 +243,7 @@ Empat batasan penting untuk deployment RabbitMQ produksi:
 
 ## Dokumentasi terkait
 
-- [Kunci konkurensi](concurrency.md): Mengonfigurasi kunci bersama untuk relay outbox multi-instans
-- [Antrean](queues.md): Antrean dengan pengiriman tertunda, prioritas, pembatasan laju, dan deduplikasi `jobIdProducer`
-- [Tugas latar belakang](jobs.md): Tugas latar belakang sekali jalan biasa dan jadwal berkala
-- [Realtime](realtime.md): Notifikasi dorong realtime ringan untuk browser aktif
-- [Token layanan](../../reference/service-tokens.md): Referensi cepat jalur impor token layanan inti dan plugin
-- [Pengujian](../testing.md): Lingkungan pengujian basis data terisolasi dan penataan pengujian integrasi aplikasi
+- Konfigurasi kunci konkurensi bersama untuk relay outbox multi-instans: [Kunci konkurensi](concurrency.md)
+- Alihkan beban konsumen berat ke antrean tertunda, berprioritas, atau tugas latar belakang: [Antrean](queues.md), [Tugas latar belakang](jobs.md)
+- Notifikasi WebSocket ringan untuk klien browser yang terhubung: [Realtime](realtime.md)
+- Transaksi basis data untuk menulis pesan outbox secara atomik: [Transaksi](../database/transactions.md)

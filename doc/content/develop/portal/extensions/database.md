@@ -147,3 +147,10 @@ When multiple portals share a host database and reference common master data (fo
 - **Sharing a database never bypasses authorization**: Even when two portals share one named connection, every read and write must enforce caller permissions and data scopes through `c.var.authz.policy(...)` and `repository.withPolicy(policy)`. Declaring `dependencies` never grants data access.
 
 After implementing migrations and persistence, verify up/down migrations, create-and-read flows, and unauthorized-access denials against a real test database (see [Testing](../delivery/testing.md)).
+
+## Related documentation
+
+- Consume shared tables across portals via `ServiceToken` and `dependencies`: [Server extensions](server.md)
+- Six-state portal installation lifecycle, failure retries, and retention semantics: [Lifecycle and host](../lifecycle-and-host.md)
+- Test portal migrations, seed replay, and persistence boundaries: [Testing](../delivery/testing.md)
+- General schema migration patterns and `describeMigration()` testing: [Database migrations](../../app/database/migrations.md)

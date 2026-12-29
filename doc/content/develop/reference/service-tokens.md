@@ -243,3 +243,9 @@ The following public tokens are exported by commercial plugins under Professiona
 Many official plugins also expose `/server/route-kit` (or `/server/route-kit/*`, `/server/picker-kit`) subpaths that export route-scoped internal tokens (for example `authenticatorAdministrationToken` in `authentication`, `notificationRuntimeToken` in `notification`, `schedulerAdministrationToken` in `scheduler`, `mailAssemblyInfoToken` in `mail`, `demoWriteGuardToken` in `demo-mode`, `daemonCredentialsToken` in `deployment`, and `directSuperiorsToken` and `changeLogExportsToken` in `department-pro`).
 
 These subpaths are reserved for routes ejected into an application via `pnpm nocobase plugin eject` so customized route files continue sharing the plugin's guards and internal services. General application and plugin code should depend on `/server`, `/server/tokens`, or `/client` instead. See [Source customization](../plugins/delivery/source-customization.md) for ejection boundaries and compatibility rules.
+
+## Related documentation
+
+- Container state machine, token identity rules, and test double registration: [Dependency injection container](../framework/dependency-injection.md)
+- Register and resolve application services on the server and client: [Server › Services and container](../app/server/services-and-container.md), [Client › Services and container](../app/client/services-and-container.md)
+- Rules for reusing `route-kit` tokens inside ejected plugin routes: [Source customization](../plugins/delivery/source-customization.md)

@@ -521,7 +521,7 @@ export default migration;
 
 - Benennen Sie niemals einen Klartextpfad direkt in einen Secret-Pfad um (der Start schlägt dann mit `CONFIG_STORE_UNSEALABLE` fehl). `seedConfigStoreEntries()` ignoriert `null`-/`undefined`-Werte, arbeitet standardmäßig idempotent (überspringt bestehende Schlüssel, sofern nicht `{ overwrite: true }` übergeben wird) und bricht mit `CONFIG_SECRET_REQUIRES_SEALED_STORE` ab, wenn `secret: true` verwendet wird, ohne dass `secrets.keys` bereitsteht.
 
-## Verifizierungs-Checkliste und weiterführende Dokumentation
+## Verifizierungs-Checkliste
 
 Decken Sie vor dem Veröffentlichen eines Plugins drei Testkategorien ab:
 
@@ -529,10 +529,9 @@ Decken Sie vor dem Veröffentlichen eines Plugins drei Testkategorien ab:
 2. **Client-Tests für Zusammenführung und Typsicherheit**: Prüfen Sie die Vorrangreihenfolge `Plugin-Konfiguration < Host client/config/ < Server client.*`, das Überschreiben des `formatTitle`-Hooks, die Pfad-Autovervollständigung von `ClientAppConfig` und die Isolation von `app.config.public`.
 3. **Konflikt- und Übernahmetests**: Prüfen Sie, dass der Start fehlschlägt, wenn zwei Plugins denselben Abschnitt ohne `replaces` beanspruchen, dass Übernahmen mit `replaces` unabhängig von der Registrierungsreihenfolge deterministisch wirken und dass `server/config/` des Hosts stets höchste Priorität behält.
 
-Weiterführende Dokumentation:
+## Weiterführende Dokumentation
 
-- Konfigurationsanleitungen für Anwendungen: [Server-Konfiguration](../../app/server/configuration.md), [Client-Konfiguration](../../app/client/configuration.md)
+- Konfigurationsanleitungen für Server und Client in Anwendungen: [Server › Konfiguration](../../app/server/configuration.md), [Client › Konfiguration](../../app/client/configuration.md)
 - Server- und Client-Einstiegspunkte von Plugins: [Server-Erweiterungen](server.md), [Client-Erweiterungen](client.md)
-- Fünf-Schichten-Modell, Abgleich-Engine und Multi-Instanz-Synchronisierung: [Konfigurationsladung](../../framework/configuration-loading.md)
-- Integrierte Abschnitte und Fehlercode-Übersicht: [Konfigurationsreferenz](../../reference/configuration.md)
-- Portal-spezifische Konfigurationsunterschiede und Aufbewahrungssemantik: [Portal-Konfigurationserweiterungen](../../portal/extensions/configuration.md)
+- Fünf-Schichten-Modell, Abgleich-Engine und Übersicht integrierter Abschnitte: [Konfiguration laden](../../framework/configuration-loading.md), [Konfigurationsreferenz](../../reference/configuration.md)
+- Portal-spezifische Konfigurationsgrenzen und Aufbewahrungssemantik: [Portale entwickeln › Konfigurationserweiterungen](../../portal/extensions/configuration.md)

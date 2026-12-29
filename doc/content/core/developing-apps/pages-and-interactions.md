@@ -1,6 +1,7 @@
 ---
 title: UI components and interactions
 description: Follow shadcn conventions and integrate NocoBase UI Library source components, business blocks, route dialogs and application context.
+deprecated: true
 ---
 
 NocoBase applications follow shadcn conventions for UI. Component source lives in the application; pages connect it to data and actions, and the application maintains its own components and interaction patterns.

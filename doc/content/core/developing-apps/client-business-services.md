@@ -1,6 +1,7 @@
 ---
 title: Client services
 metaDescription: Register and consume NocoBase client services, inject the API Client, subscribe to shared state, and manage cancellation and cleanup.
+deprecated: true
 ---
 
 Client services share operations, coordinate state changes, or manage application-level resources across components and pages. They can encapsulate business operations or provide general capabilities such as caching and notifications. A ServiceProvider registers them in the application container.

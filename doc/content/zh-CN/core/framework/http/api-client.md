@@ -1,5 +1,6 @@
 ---
 title: API Client
+deprecated: true
 ---
 
 API Client 统一处理应用的 HTTP 地址、凭证和请求格式。应用组件优先取得运行时已经配置的客户端，避免在每个页面重新拼接服务端地址。

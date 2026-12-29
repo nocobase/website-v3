@@ -14,7 +14,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { blogPages } from './blog.mjs';
 import { changelogPages } from './changelog.mjs';
-import { ALL, BY_CODE, LANGS, LEADS_ENDPOINT, ORIGIN, ZH_EN } from './config.mjs';
+import { ALL, ATTRIBUTION_ENDPOINT, BY_CODE, LANGS, LEADS_ENDPOINT, ORIGIN, ZH_EN } from './config.mjs';
 import { Lingo, localize, unescape } from './html.mjs';
 import * as i18n from './i18n.mjs';
 import * as links from './links.mjs';
@@ -181,6 +181,9 @@ export function renderPage(page, lang) {
 
   let inline = `window.__lang = ${JSON.stringify(lang)};`;
   if (page.kind !== 'home' && /\bdata-(lead|partner)-form\b/.test(page.main)) inline += ` window.NB_LEADS_ENDPOINT = ${inlineJson(LEADS_ENDPOINT)};`;
+  if (page.kind !== 'home' && (/\bdata-(lead|partner)-form\b/.test(page.main) || /\bdata-wechat-qr\b/.test(page.main) || /\bmailto:(?:hello|partner)@nocobase\.com\b/i.test(page.main))) {
+    inline += ` window.NB_ATTRIBUTION_ENDPOINT = ${inlineJson(ATTRIBUTION_ENDPOINT)};`;
+  }
   if (page.kind !== 'home' && /\bdata-(public|lead|partner)-form\b/.test(page.main) && lang !== 'zh' && lang !== 'en') {
     // 表单脚本（public-form.js、lead-form.js、partner-forms.js）在浏览器里要用的译文（提示语、下拉和多选的选项）
     const keys = [...new Set([...i18n.formKeys('site'), ...(page.group ? i18n.formKeys(page.group) : [])])].sort();

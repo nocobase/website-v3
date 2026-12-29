@@ -250,11 +250,7 @@ Four key constraints apply when running the Redis broker in production:
 
 ## Related documentation
 
-- [Realtime subscriptions](../client/realtime.md): Browser-side `useRealtimeRefresh`, `refreshRealtimeQueries`, and disconnect recovery
-- [Transactions](../database/transactions.md): `tx.afterCommit` post-commit callbacks and transaction boundaries
-- [Message broker](message-broker.md): Durable domain events atomically bound to database transactions with idempotent consumption
-- [Background jobs](jobs.md): One-off asynchronous jobs and recurring task execution
-- [Queues](queues.md): High-throughput load smoothing and cluster-wide rate-limited consumption
-- [Configuration](configuration.md): The `config.yml` configuration model and secret management
-- [Service tokens](../../reference/service-tokens.md): Quick reference for core and plugin service token import paths
-- [Cluster deployment overview](../../../manual/operations/cluster/overview.md): Enterprise multi-instance readiness checks and shared infrastructure
+- Browser-side `useRealtimeRefresh`, `refreshRealtimeQueries`, and reconnect recovery: [Realtime subscriptions](../client/realtime.md)
+- Publish realtime messages inside `tx.afterCommit` after durable writes: [Transactions](../database/transactions.md)
+- Durable transactional domain events when delivery must survive restarts: [Message broker](message-broker.md)
+- WebSocket reverse proxy rules and Enterprise Redis pub/sub clustering: [Manual › Configure reverse proxy and HTTPS](../../../manual/operations/deployment/reverse-proxy.md), [Manual › Cluster deployment overview](../../../manual/operations/cluster/overview.md)

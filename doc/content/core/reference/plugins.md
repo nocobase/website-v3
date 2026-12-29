@@ -1,6 +1,7 @@
 ---
 title: Plugin index
 description: NocoBase 3 plugins, their purposes and whether they are built in.
+deprecated: true
 ---
 
 This inventory covers application plugins in the reviewed source: 24 in the main repository and 3 in the commercial repository. Entries are alphabetical by package name, with links where source is public.

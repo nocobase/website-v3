@@ -385,3 +385,10 @@ NOCOBASE_TEST_DB_DIALECT=postgres pnpm test tests/database/migrations.test.ts
 ```
 
 更多测试夹具与隔离模式配置见 [测试](../testing.md)。
+
+## 相关文档
+
+- 定义逻辑数据表、字段类型、索引与关系：[数据表与字段](collections.md)
+- 幂等初始化必需基础数据与按需启用的示例数据：[初始数据与示例数据](seeds.md)
+- 数据库事务边界、唯一约束与并发锁协同：[事务](transactions.md)
+- 隔离数据库测试夹具与多方言回归测试：[测试](../testing.md)

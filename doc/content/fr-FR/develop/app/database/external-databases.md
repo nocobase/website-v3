@@ -268,4 +268,4 @@ export const crmOrderRoutes = defineRepositoryApiRoutes({
 - Pilotes de la base principale, paramètres de connexion et limites de version : [Connexions et dialectes de base de données](connections-and-dialects.md)
 - Définitions de schéma, migrations et données initiales : [Collections et champs](collections.md), [Migrations de base de données](migrations.md), [Données initiales et données d'exemple](seeds.md)
 - Lectures/écritures Repository, politiques d'autorisation et transactions : [Lire et écrire avec Repository](repositories.md), [Transactions](transactions.md)
-- Exposition des API de données et configuration serveur : [Routes](../server/routes.md), [Configuration](../server/configuration.md)
+- Exposition des API de données et configuration serveur : [Routes](../server/routes.md), [Serveur › Configuration](../server/configuration.md)

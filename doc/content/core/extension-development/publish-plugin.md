@@ -1,6 +1,7 @@
 ---
 title: Build and publish
 description: Local plugins build and deploy with the App. Publish to a private npm registry when other applications need to share them.
+deprecated: true
 ---
 
 **A plugin can stay in an App without ever being published.** Local plugins live under `packages/` and connect through workspace dependencies and runtime registration. The App build builds its local dependencies, collects the plugin artifacts needed for delivery under `dist/vendor/`, and prepares deployment dependencies. Build and deploy the App normally; setting up an npm registry is unnecessary for this workflow.

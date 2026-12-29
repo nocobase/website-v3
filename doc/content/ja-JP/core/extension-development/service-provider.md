@@ -1,6 +1,7 @@
 ---
 title: ServiceProvider とサービスのライフサイクル
 description: Client と Server の両方で、サービスの取り決め、Token、登録、ライフサイクルを理解します。
+deprecated: true
 ---
 
 ServiceProvider は、プラグインのサービスをアプリのコンテナにつなぎ、その起動とクリーンアップを担います。Client と Server は同じ基本の仕組みを使いますが、別々の環境で、別々のコンテナとインスタンスを持って動きます。

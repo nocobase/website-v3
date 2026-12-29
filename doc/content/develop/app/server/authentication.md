@@ -331,9 +331,8 @@ In Enterprise multi-app deployments, the main application can enable `@nocobase/
 
 ## Related documentation
 
-- [Authorization](authorization.md): Page and action permission declarations, four-layer data rules, and endpoint authorization guards
-- [Routes](routes.md): Custom APIs, request validation, `executeIdempotentMutation`, and OpenAPI contracts
-- [Authentication and authorization](../client/auth.md): Frontend session hooks, headless sign-in actions, and client route guards
-- [Source customization](../../plugins/delivery/source-customization.md): Ejecting authentication or user management pages and routes for source customization
-- [Service tokens](../../reference/service-tokens.md): Quick reference of import paths for core and plugin service tokens
-- [Authentication](../../../manual/foundation/authentication.md) and [Users](../../../manual/foundation/users.md): Administrator UI configuration and operations guides
+- Page and action permissions, four-layer data rules, and route authorization guards: [Authorization](authorization.md)
+- Custom API routes, request validation, idempotent mutations, and OpenAPI contracts: [Routes](routes.md)
+- Frontend session hooks, headless sign-in actions, and client route guards: [Authentication and authorization](../client/auth.md)
+- Eject authentication or user management pages and endpoints for custom source code: [Source customization](../../plugins/delivery/source-customization.md)
+- Admin UI setup for sign-in methods, API keys, and member accounts: [Manual › Authentication](../../../manual/foundation/authentication.md), [Manual › Users](../../../manual/foundation/users.md)

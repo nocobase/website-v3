@@ -128,9 +128,10 @@ test('Analytics.astro inline script parses cleanly and sends GA4 page_view and c
   assert.equal(typeof win.nbAttr, 'function');
   assert.equal(typeof win.nbConsultCode, 'function');
   const code = win.nbConsultCode();
-  assert.match(code, /^NB-\d{4}$/);
+  assert.match(code, /^\d{6}$/);
   assert.equal(win.nbConsultCode(), code);
   const attr = win.nbAttr();
+  assert.equal(attr.consult_code, code);
   assert.equal(attr.first_source, 'chatgpt');
   assert.equal(attr.first_medium, 'referral');
   assert.equal(attr.first_version, 'v3');
@@ -160,4 +161,20 @@ test('Analytics.astro inline script parses cleanly and sends GA4 page_view and c
   assert.ok(win.nbAttr().milestones.includes('er'));
   assert.ok(win.nbAttr().milestones.includes('dm'));
   assert.ok(win.nbAttr().milestones.includes('so'));
+  win.nbTrack('email_contact_click', { consult_code: code, email_to: 'hello@nocobase.com' });
+  const finalAttr = win.nbAttr();
+  assert.ok(finalAttr.milestones.includes('ec'));
+  assert.equal('journey' in finalAttr, false);
+  assert.equal(typeof win.nbJourney, 'function');
+  const journey = win.nbJourney();
+  assert.deepEqual(
+    Array.from(journey, (step) => [step.path, step.event]),
+    [
+      ['/en/pricing', 'page_view'],
+      ['/en/pricing', 'demo_launch'],
+      ['/en/pricing', 'solution_demo_open'],
+      ['/en/pricing', 'email_contact_click'],
+    ],
+  );
+  assert.ok(Array.from(journey).every((step) => typeof step.ts === 'number' && step.ts > 0));
 });

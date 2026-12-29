@@ -1,5 +1,6 @@
 ---
 title: "Apakah saya memerlukan Studio untuk menggunakan Core?"
+deprecated: true
 ---
 
 Tidak. Anda dapat menggunakan Core secara mandiri, mengembangkan fitur bisnis dengan alat coding seperti Claude Code atau Codex di direktori aplikasi Anda, serta mengatur pengujian, peninjauan, dan deployment di dalam tim Anda. Mulailah dari [Bangun aplikasi pertama Anda dengan Core](../../getting-started/develop-your-first-app.md).

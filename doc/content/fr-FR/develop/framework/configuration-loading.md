@@ -139,9 +139,9 @@ Définissez ensuite `config.store.type` et `config.notifier.adapter` sur `'nacos
 
 ## Documentation associée
 
-- Déclarer et lire la configuration dans les applications : [Configuration serveur](../app/server/configuration.md), [Configuration client](../app/client/configuration.md)
-- Configuration de plugin sans modèle, variantes dynamiques et migrations : [Extensions de configuration](../plugins/extensions/configuration.md)
-- Configuration `config.yml` en production et rotation des clés maîtresses : [Configuration de l'application](../../manual/operations/configuration.md)
+- Déclarer et lire la configuration dans les applications : [Serveur › Configuration](../app/server/configuration.md), [Client › Configuration](../app/client/configuration.md)
+- Configuration de plugin sans modèle, variantes dynamiques et migrations : [Développer des plugins › Extensions de configuration](../plugins/extensions/configuration.md)
+- Configuration `config.yml` en production et rotation des clés maîtresses : [Manuel › Configuration de l'application](../../manual/operations/configuration.md)
 - Les 29 sections du modèle par défaut, limites de capacité et codes d'erreur : [Référence de configuration](../reference/configuration.md)
 - Démarrage serveur en deux temps et barrières de phase : [Cycle de vie du démarrage](startup-lifecycle.md)
 - Configuration des plugins sur trois runtimes et assemblage des contributions : [Assemblage des plugins](plugin-assembly.md)

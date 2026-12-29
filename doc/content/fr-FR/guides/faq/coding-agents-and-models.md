@@ -1,5 +1,6 @@
 ---
 title: "Puis-je continuer à utiliser mon agent de code et mon modèle préférés ?"
+deprecated: true
 ---
 
 Oui. NocoBase n'impose aucun fournisseur de modèles unique. Avec Core, vous pouvez utiliser des outils de code tels que Claude Code ou Codex dans le répertoire de votre application et demander à l'agent de suivre les consignes de développement et les Skills du projet. Voir [Développer votre première application](../../getting-started/develop-your-first-app.md).

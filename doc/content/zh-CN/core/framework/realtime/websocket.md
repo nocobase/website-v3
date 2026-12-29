@@ -1,5 +1,6 @@
 ---
 title: WebSocket 协议与适配
+deprecated: true
 ---
 
 `@nocobase/app-websocket` 定义宿主和应用共用的 WebSocket 接口，以及 Node HTTP Server 的升级适配。普通页面实时刷新优先使用[实时主题](topics.md)；需要自定义宿主或其他协议时再接触这一层。

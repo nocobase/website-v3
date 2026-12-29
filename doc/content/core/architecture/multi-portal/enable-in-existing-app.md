@@ -1,6 +1,7 @@
 ---
 title: Enable multi-portal in an existing application
 metaDescription: Upgrade an existing application to the latest Enterprise edition and enable multi-portal.
+deprecated: true
 ---
 
 Multi-portal is an Enterprise capability. Upgrade your application to the latest Enterprise version, then enable multi-portal. Enabling it registers the plugin and adds the portal generator dependency. Your layout, routes and business code stay in place.

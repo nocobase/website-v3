@@ -1,6 +1,7 @@
 ---
 title: Plugin development guidance (AGENTS.md)
 description: Maintain plugin responsibilities, change conventions, compatibility requirements and verification steps in AGENTS.md for Agents working on plugin source.
+deprecated: true
 ---
 
 A plugin's `AGENTS.md` guides Agents maintaining its source: what the plugin owns, which files a feature change affects, and how to verify the result. Keep conventions that remain useful across tasks alongside the plugin's code.

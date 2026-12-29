@@ -407,4 +407,4 @@ Passing all three checks confirms that linting, UI component rules, formatting, 
 - Review the full directory layout, `package.json` metadata rules, and dependency boundaries: [Portal structure](portal-structure.md)
 - Customize portal layouts, navigation, and client `usePortalApi()` calls: [Client extensions](../extensions/client.md)
 - Learn portal API conventions, error domains, and server services: [Server extensions](../extensions/server.md)
-- Master the portal master switch, record policies, and API key boundaries: [Permissions](../permissions-and-isolation.md)
+- Master the portal master switch, record policies, and API key boundaries: [Permissions and boundaries](../permissions-and-isolation.md)

@@ -1,6 +1,7 @@
 ---
 title: 客户端服务
 metaDescription: 注册和调用 NocoBase 客户端服务，注入 API Client，订阅共享状态，并管理请求取消和资源清理。
+deprecated: true
 ---
 
 客户端服务用于在多个组件或页面之间复用操作、协调状态变化，或管理应用级资源。服务可以封装业务操作，也可以提供缓存、通知等通用能力；ServiceProvider 负责把它注册到应用容器。

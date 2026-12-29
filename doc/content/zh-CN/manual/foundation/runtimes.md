@@ -28,6 +28,12 @@ metaDescription: "连接服务器、虚拟机或本机的 nocobase-runner 运行
 2. **在目标机器完成安装与注册**：把页面生成的提示词交给目标机器上的 Agent 自动检查 **Node.js 24+**、编码工具登录态并安装后台守护服务（macOS `launchd` / Linux `systemd`），或在 `macOS`、`Linux`、`Windows (WSL)` 终端直接执行单行安装脚本。
 3. **在 Agent 页启用 Coding Agent**：节点上线后会自动上报已登录的编码工具和可用模型。前往 **[系统设置 › AI › Agent](business-agents.md)** 点击 **添加 Agent**，选择 **Coding Agent** 并勾选对应的工具和模型，即可在对话面板或后台派单中使用。
 
+> [!WARNING] 准备应用 CLI
+> 运行环境显示在线，只说明机器已经连上。在线 Coding Agent 处理对话时，还要从应用安装应用 CLI 包；缺少这个包，对话会在回复前失败，并报 `cliUnavailable`。
+>
+> - **生产环境**：`pnpm build` 会自动打包应用 CLI。
+> - **本地开发**：`pnpm dev` 不会自动打包，请先在应用根目录执行 `pnpm nocobase cli build --universal`，完成后无需重启应用。
+
 ## 日常安全与运维要点
 
 - **额度监控与自动暂停接活**：上报了用量窗口的编码工具会实时展示已用比例与重置时间；可为单个工具设置 `1–100%` 的 **暂停接活阈值**，达到上限自动停止领新单，额度重置后自动恢复。
@@ -41,4 +47,5 @@ metaDescription: "连接服务器、虚拟机或本机的 nocobase-runner 运行
 - 为 Chat Agent 与知识库接入大模型：[模型服务](models.md)
 - 为编码工具配置单价或开启包月订阅不计费：[用量与价格](usage.md)
 - 为在线 Agent 统一维护业务规范与排查步骤：[技能](skills.md)
-- 面向开发者的运行环境接入参考：[开发 › Agents 插件](../../core/using-plugins/agents-and-knowledge/agents.md)
+- 安装使用应用 CLI 或通过 MCP 接入：[CLI 与 MCP](cli-and-mcp.md)
+- 面向开发者的应用 CLI 配置、打包与分发：[开发 › 应用专属 CLI](../../develop/app/cli/app-cli.md)

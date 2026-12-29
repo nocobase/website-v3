@@ -1,6 +1,7 @@
 ---
 title: アプリをデプロイする
 metaDescription: アプリ付属の Dockerfile でエージェントに itam-lite のイメージをビルドさせ、Docker Compose でサーバー上で動かします。設定、データ、イメージは分けて管理し、本番稼働後はアプリが独立して動作します。
+deprecated: true
 ---
 
 開発中、itam-lite は `pnpm dev` と開発用のデータベースで動いています。この章では Docker でサーバーにデプロイし、独立して動作させます。アプリには `Dockerfile` とデプロイ用のスキル `nocobase-deployment` が付属しており、エージェントはそれに従います。Docker と PM2 のどちらにするかは、[デプロイ方法を選ぶ](../core/deployment/choose-a-deployment-method.md) を参照してください。

@@ -170,8 +170,8 @@ Signalés par `app.config.status().warnings`, `pnpm nocobase config check` ou `p
 
 ## Documentation associée
 
-- Configuration quotidienne de `config.yml` et rotation des clés : [Configuration](../../manual/operations/configuration.md)
-- Configuration applicative personnalisée et routes de paramètres protégées : [Serveur > Configuration](../app/server/configuration.md), [Client > Configuration](../app/client/configuration.md)
-- Configuration biface sans modèle pour plugins, variantes dynamiques et migrations de mise à niveau : [Extensions de configuration](../plugins/extensions/configuration.md)
+- Configuration quotidienne de `config.yml` et rotation des clés : [Manuel › Configuration de l'application](../../manual/operations/configuration.md)
+- Configuration applicative personnalisée et routes de paramètres protégées : [Serveur › Configuration](../app/server/configuration.md), [Client › Configuration](../app/client/configuration.md)
+- Configuration biface sans modèle pour plugins, variantes dynamiques et migrations de mise à niveau : [Développer des plugins › Extensions de configuration](../plugins/extensions/configuration.md)
 - Modèle en cinq couches, moteur de réconciliation et tokens d'extension : [Chargement de la configuration](../framework/configuration-loading.md)
 - Options CLI complètes : [Référence CLI](cli.md)

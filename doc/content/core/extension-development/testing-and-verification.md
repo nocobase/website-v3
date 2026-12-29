@@ -1,6 +1,7 @@
 ---
 title: Testing and verification
 description: Separate plugin tests, App integration and delivery checks around observable behavior.
+deprecated: true
 ---
 
 Plugin checks, App registration and a working user flow are different results. Verify the boundaries affected by the change: the plugin first, then behavior in the App, and package contents when publishing.

@@ -210,7 +210,7 @@ Lorsque les administrateurs modifient le nom de l'application, les éléments de
 
 ## Documentation associée
 
-- Déclarations de configuration serveur, variables d'environnement et mises à jour en direct : [Serveur > Configuration](../server/configuration.md)
-- Configuration de plugin double côté sans modèle et surcharges : [Développer des plugins > Extensions de configuration](../../plugins/extensions/configuration.md)
+- Déclarations de configuration serveur, variables d'environnement et mises à jour en direct : [Serveur › Configuration](../server/configuration.md)
+- Configuration de plugin double côté sans modèle et surcharges : [Développer des plugins › Extensions de configuration](../../plugins/extensions/configuration.md)
 - Conteneur client, providers et injection HTML : [Services et conteneur](services-and-container.md), [Chargement de la configuration](../../framework/configuration-loading.md)
 - Sections intégrées et dictionnaire `client.*` : [Référence de configuration](../../reference/configuration.md)

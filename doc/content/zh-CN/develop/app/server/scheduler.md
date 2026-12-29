@@ -164,8 +164,7 @@ await this.schedule.addJob({
 
 ## 相关文档
 
-- [后台任务](jobs.md)：一次性任务（`JobExecutor`）、`ScheduleExecutor` 规则选项、工作线程、Redis 后端与单元测试
-- [定时任务](../../../manual/foundation/schedules.md)：管理员在后台界面查看、启停与手动运行定时任务的操作指南
-- [开放源码定制](../../plugins/delivery/source-customization.md)：弹出定时任务管理页面与服务端路由进行源码定制
-- [服务 Token 索引](../../reference/service-tokens.md)：核心与插件服务 Token 导入路径速查
-- [测试](../testing.md)：隔离测试环境与应用集成测试组织方式
+- 一次性任务（`JobExecutor`）、`ScheduleExecutor` 规则选项、工作线程与 Redis 后端：[后台任务](jobs.md)
+- 管理员在后台界面查看、启停与手动运行定时任务的操作指南：[使用手册 › 定时任务](../../../manual/foundation/schedules.md)
+- 弹出定时任务管理页面与服务端路由进行源码定制：[开放源码定制](../../plugins/delivery/source-customization.md)
+- 隔离测试环境与应用集成测试组织方式：[测试](../testing.md)

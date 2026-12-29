@@ -221,7 +221,7 @@ queue:
 
 ## Tài liệu liên quan
 
-- [Tác vụ nền](jobs.md): Tác vụ nền chạy một lần thông thường, bộ thực thi lịch định kỳ và worker thread
-- [Message broker](message-broker.md): Sự kiện bất đồng bộ liên module dựa trên Outbox giao dịch và Inbox lũy đẳng
-- [Danh mục Service token](../../reference/service-tokens.md): Tra cứu nhanh đường dẫn import cho các service token cốt lõi và plugin
-- [Kiểm thử](../testing.md): Môi trường kiểm thử cô lập, kiểm thử hàng đợi đơn nút và kiểm thử tích hợp Redis đa instance
+- Tác vụ nền chạy một lần, bộ thực thi định kỳ và worker thread: [Tác vụ nền](jobs.md)
+- Outbox theo giao dịch và inbox bất biến cho sự kiện nghiệp vụ bền vững: [Message broker](message-broker.md)
+- Cấu hình Redis dùng chung và kiểm tra mức sẵn sàng cụm: [Sổ tay › Tổng quan triển khai cụm](../../../manual/operations/cluster/overview.md)
+- Kiểm thử hàng đợi cô lập và kiểm thử tích hợp đa instance với Redis: [Kiểm thử](../testing.md)

@@ -190,3 +190,9 @@ metaDescription: 完整索引 NocoBase 3 应用运行时、核心库、开源与
 - 各包独立维护版本号，主版本号不代表 NocoBase 2 或 3。请始终通过 `pnpm-lock.yaml` 复现依赖，升级时一并核对模板、运行时、插件对等依赖与数据库方言。
 - 创建新应用使用 `pnpm create @nocobase/app@beta`（`@nocobase/create-app`），创建新插件使用 `pnpm create @nocobase/plugin@beta`（`@nocobase/create-plugin`）；在企业版多门户应用中创建业务门户可使用 `@nocobase/create-portal`。
 - 插件注册、注销、卸载、更新、检查与接管命令见[命令行参考](cli.md)；在多实例集群中组合使用 Redis、RabbitMQ、Snowflake Worker 与集群就绪检查见[集群适配](../app/deployment.md)。
+
+## 相关文档
+
+- 使用 `pnpm nocobase` 命令注册、更新、检查与弹出插件：[CLI 命令参考](cli.md)
+- 插件三端贡献装配顺序、冲突校验与覆写机制：[插件装配机制](../framework/plugin-assembly.md)
+- 在多实例部署中组合使用企业版 Redis、RabbitMQ 与 Snowflake 插件：[部署](../app/deployment.md)

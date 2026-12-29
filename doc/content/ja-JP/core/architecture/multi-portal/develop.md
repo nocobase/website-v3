@@ -1,6 +1,7 @@
 ---
 title: ポータルの開発
 metaDescription: ポータルの構成を確認し、definePortalRoutes でページ・権限・ナビゲーションを宣言し、レイアウトを調整して definePortalApiRoutes で定義した API をページから呼び出します。
+deprecated: true
 ---
 
 [クイックスタート](quickstart.md)で生成した在庫ポータル（`@nocobase/app-portal-inventory`、`/portals/inventory`）に、資材ページとその API を追加します。ポータルはアプリと一緒にビルド、デプロイするローカルパッケージです。画面は shadcn/ui の規約に従い、アプリの既存コンポーネントや NocoBase UI Library を優先して使います。

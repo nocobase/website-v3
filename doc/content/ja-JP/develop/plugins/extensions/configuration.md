@@ -521,7 +521,7 @@ export default migration;
 
 - 平文パスを直接シークレットパスへ改名しないでください（起動時に `CONFIG_STORE_UNSEALABLE` が発生します）。`seedConfigStoreEntries()` は空値（`null` / `undefined`）を無視し、既定で冪等（既存キーがあればスキップ、`{ overwrite: true }` 指定時のみ上書き）に動作します。また `secrets.keys` が未準備の状態で `secret: true` を処理すると `CONFIG_SECRET_REQUIRES_SEALED_STORE` で移行を中断します。
 
-## 検証チェックリストと関連ドキュメント
+## 検証チェックリスト
 
 プラグインの公開前に、次の 3 種類のテストを網羅しておくことを推奨します。
 
@@ -529,10 +529,9 @@ export default migration;
 2. **クライアントのマージと型安全テスト**：`プラグイン config < ホスト client/config/ < サーバー client.*` の優先順位、`formatTitle` フックの上書き、`ClientAppConfig` のパス補完、`app.config.public` の分離を確認します。
 3. **競合と引き継ぎテスト**：`replaces` なしで同名セクションが衝突した際に起動エラーになること、`replaces` 宣言時は登録順にかかわらず正しく引き継げること、ホストの `server/config/` が常に最優先の上書き権を持つことを確認します。
 
-関連ドキュメント：
+## 関連ドキュメント
 
-- アプリ側の設定ガイド：[サーバー設定](../../app/server/configuration.md)、[クライアント設定](../../app/client/configuration.md)
-- プラグインのサーバーおよびクライアント入口：[サーバー拡張](server.md)、[クライアント拡張](client.md)
-- 5 層モデル、リコンサイルエンジン、マルチインスタンス同期：[設定読み込みの仕組み](../../framework/configuration-loading.md)
-- 既定テンプレートの組み込みセクションとエラーコード早見表：[設定リファレンス](../../reference/configuration.md)
-- ポータルの設定差分と保持仕様：[ポータル設定拡張](../../portal/extensions/configuration.md)
+- アプリ側のサーバーおよびクライアント設定ガイド：[サーバー › 設定](../../app/server/configuration.md)、[クライアント › 設定](../../app/client/configuration.md)
+- プラグインのサーバーおよびクライアント拡張入口：[サーバー拡張](server.md)、[クライアント拡張](client.md)
+- 5 層読み込みモデル、リコンサイルエンジン、組み込み設定セクション一覧：[設定読み込みの仕組み](../../framework/configuration-loading.md)、[設定リファレンス](../../reference/configuration.md)
+- ポータル固有の設定境界とアンインストール時の保持仕様：[ポータル開発 › 設定拡張](../../portal/extensions/configuration.md)

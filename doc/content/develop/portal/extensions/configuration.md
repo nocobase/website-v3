@@ -99,6 +99,6 @@ When you disable or uninstall a portal in Portal management, the system stops it
 
 ## Related documentation
 
-- Dual-side zero-template config factories, override rules, dynamic variants, and upgrade migrations: [Developing plugins > Configuration extensions](../../plugins/extensions/configuration.md)
-- Application-level server and client configuration basics: [Server configuration](../../app/server/configuration.md), [Client configuration](../../app/client/configuration.md)
+- Dual-side zero-template config factories, override rules, dynamic variants, and upgrade migrations: [Developing plugins › Configuration extensions](../../plugins/extensions/configuration.md)
+- Application-level server and client configuration basics: [Server › Configuration](../../app/server/configuration.md), [Client › Configuration](../../app/client/configuration.md)
 - Portal server entry points and database extensions: [Server extensions](server.md), [Database extensions](database.md)

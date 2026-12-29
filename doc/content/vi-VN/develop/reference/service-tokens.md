@@ -243,3 +243,9 @@ Các token công khai sau được xuất từ các plugin thương mại theo g
 Nhiều plugin chính thức cũng mở các subpath `/server/route-kit` (hoặc `/server/route-kit/*`, `/server/picker-kit`) xuất các token nội bộ giới hạn trong phạm vi route (ví dụ `authenticatorAdministrationToken` trong `authentication`, `notificationRuntimeToken` trong `notification`, `schedulerAdministrationToken` trong `scheduler`, `mailAssemblyInfoToken` trong `mail`, `demoWriteGuardToken` trong `demo-mode`, `daemonCredentialsToken` trong `deployment`, và `directSuperiorsToken` cùng `changeLogExportsToken` trong `department-pro`).
 
 Những subpath này dành riêng cho các route đã được eject vào ứng dụng qua `pnpm nocobase plugin eject` để các tệp route tùy biến tiếp tục chia sẻ lớp bảo vệ và dịch vụ nội bộ của plugin. Mã nguồn ứng dụng và plugin thông thường nên phụ thuộc vào `/server`, `/server/tokens` hoặc `/client`. Xem [Tùy biến mã nguồn](../plugins/delivery/source-customization.md) để biết ranh giới eject và quy tắc tương thích.
+
+## Tài liệu liên quan
+
+- Máy trạng thái container, quy tắc định danh token và đăng ký bản thay thế kiểm thử: [Container Dependency Injection](../framework/dependency-injection.md)
+- Đăng ký và phân giải dịch vụ ứng dụng ở phía server và client: [Máy chủ › Dịch vụ và container](../app/server/services-and-container.md), [Client › Dịch vụ và container](../app/client/services-and-container.md)
+- Quy tắc tái sử dụng token `route-kit` trong các route plugin đã tách mã nguồn: [Tùy biến mã nguồn](../plugins/delivery/source-customization.md)

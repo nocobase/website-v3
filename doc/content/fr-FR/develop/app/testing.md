@@ -190,3 +190,10 @@ Prenez garde aux pièges récurrents suivants :
 - **Succès silencieux avec `passWithNoTests`** : lorsque `passWithNoTests: true` ou `--pass-with-no-tests` est actif, une faute de frappe dans un chemin de fichier de test ne sélectionne aucun test tout en renvoyant le code de sortie `0`. Vérifiez toujours le nombre de tests exécutés lorsque vous ciblez un fichier unique.
 - **Garde de composition minimale** : `tests/server/app-server.test.ts` démarre le serveur avec un ensemble minimal de plugins afin de vérifier que le code principal tolère l'absence de services optionnels comme `authorizationToken`. Protégez les tokens de conteneur optionnels avec `app.container.has(token)`.
 - **Contrôles des contrats du projet** : `tests/project/` vérifie `config.example.yml`, les surcharges de plugins et les invariants de build. Après avoir modifié des schémas de configuration ou des scripts de build, exécutez `pnpm check` ou relancez `tests/project/` en complément des vérifications de [Build](build.md).
+
+## Documentation associée
+
+- Vérifier les artefacts `dist/`, dépendances natives et mises à niveau de modèle : [Build](build.md)
+- Écrire des tests de migration réversibles (`describeMigration`) et d’idempotence de seeds : [Migrations de base de données](database/migrations.md), [Données initiales et données d'exemple](database/seeds.md)
+- Tester les routes personnalisées, niveaux d’authentification et limites de permissions : [Routes](server/routes.md), [Autorisation](server/authorization.md)
+- Pratiques de test propres aux plugins et vérifications avant publication : [Développer des plugins › Tests](../plugins/delivery/testing.md)

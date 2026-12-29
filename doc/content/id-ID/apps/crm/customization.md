@@ -7,15 +7,15 @@ Halaman ini mencantumkan kustomisasi yang paling sering dilakukan beserta lokasi
 
 ## Aturan sebelum mengubah kode
 
-- **Semua teks melalui terjemahan**: setiap string pada antarmuka disimpan di `client/locales/crm/`. `index.ts` memuat bahasa Inggris dan Mandarin, sementara 10 bahasa lainnya masing-masing memiliki file sendiri; jika ada satu saja yang kurang, pemeriksaan tipe data akan gagal. Teks yang ditulis AI (nama tugas, nama tahap, judul rencana, panduan bisnis bawaan, dan sebagainya) berada di `server/locales/crm-ai/texts/`, satu file untuk setiap 12 bahasa, dan sebuah pengujian memeriksa kelengkapan setiap bahasa. Lihat [Lokalisasi](../../core/developing-apps/localization.md).
-- **Endpoint bertanggung jawab atas keamanannya sendiri**: endpoint `/api` baru harus menjalankan pemeriksaan masuk akun dan izin aksesnya sendiri, dideklarasikan dalam dokumen API, serta menggunakan struktur galat bersama. Lihat [Rute HTTP dan API](../../core/developing-apps/apis-and-services.md) dan [Autentikasi, izin akses, dan cakupan data](../../core/developing-apps/authentication-and-permissions.md).
+- **Semua teks melalui terjemahan**: setiap string pada antarmuka disimpan di `client/locales/crm/`. `index.ts` memuat bahasa Inggris dan Mandarin, sementara 10 bahasa lainnya masing-masing memiliki file sendiri; jika ada satu saja yang kurang, pemeriksaan tipe data akan gagal. Teks yang ditulis AI (nama tugas, nama tahap, judul rencana, panduan bisnis bawaan, dan sebagainya) berada di `server/locales/crm-ai/texts/`, satu file untuk setiap 12 bahasa, dan sebuah pengujian memeriksa kelengkapan setiap bahasa. Lihat [Internasionalisasi](../../develop/app/client/i18n.md).
+- **Endpoint bertanggung jawab atas keamanannya sendiri**: endpoint `/api` baru harus menjalankan pemeriksaan masuk akun dan izin aksesnya sendiri, dideklarasikan dalam dokumen API, serta menggunakan struktur galat bersama. Lihat [Rute](../../develop/app/server/routes.md) dan [Otorisasi](../../develop/app/server/authorization.md).
 - **Pengujian disimpan di `tests/`**: uji setiap endpoint dalam kondisi sudah masuk, belum masuk, dan tanpa izin akses.
 
 ## Menambahkan halaman atau laporan
 
 **Halaman**
 
-1. Buat komponen halaman di `client/pages/` lalu ekspor sebagai default; lihat [Halaman, rute, dan navigasi](../../core/developing-apps/pages-routes-and-navigation.md). Jika halaman memiliki halaman turunan atau file pembantu sendiri, gunakan folder dengan `index.tsx`.
+1. Buat komponen halaman di `client/pages/` lalu ekspor sebagai default; lihat [Halaman dan menu](../../develop/app/client/pages-and-menus.md). Jika halaman memiliki halaman turunan atau file pembantu sendiri, gunakan folder dengan `index.tsx`.
 2. Deklarasikan rutenya di `client/routes.ts`: nama, path, `auth: 'required'`, `authz: page('<name>')`, `componentLoader` yang dimuat secara lazy, serta `navigation` untuk grup menu tujuannya. Halaman pengaturan dideklarasikan di `client/pages/settings/routes.ts`.
 3. Jika halaman memerlukan data dari server, tambahkan endpoint di `server/routes/`, daftarkan di `server/routes/crm.ts`, dan tambahkan path-nya ke `server/routes/crm-paths.ts` agar tercakup pemeriksaan masuk akun. Letakkan logika bisnis pada layanan di `server/providers/crm/`, dan baca data melalui `CrmService` sebagai pengguna saat ini agar izin akses rekaman tetap berlaku.
 4. **Izinkan peran penjualan melihat halaman**: halaman tanpa izin hanya terbuka bagi administrator. Tambahkan halaman ke `crmPages` di `server/providers/crm/resources.ts`, sehingga instalasi baru otomatis memberikan izinnya. Set izin akses pada sistem yang sudah ada tidak ditimpa ulang, jadi administrator perlu mencentangnya di **System settings › Roles & permissions**.

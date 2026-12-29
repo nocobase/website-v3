@@ -33,4 +33,3 @@ AI 写代码很快，但可靠的业务系统不能每次从零写起。
 - [创建并启动应用](start/create-and-start.md)
 - [认识应用界面](start/app-interface.md)
 - [开发手册](../develop/index.md)（查阅项目结构、框架 API 与插件开发）
-- [常见问题](../guides/faq/index.md)

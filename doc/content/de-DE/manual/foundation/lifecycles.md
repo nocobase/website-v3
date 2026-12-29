@@ -47,4 +47,4 @@ Schalte die Bestellung erst weiter, wenn beide erfolgreich abgeschlossen sind; s
 
 - Wiederkehrende Hintergrundaufgaben und Warteschlangen: [Geplante Aufgaben](schedules.md)
 - Mehrkanal-Benachrichtigungen bei Statusübergängen: [Benachrichtigungen](notifications.md)
-- Entwicklerreferenzen: [Entwickeln › Geschäfts-Workflows](../../core/developing-apps/lifecycle.md) · [Lebenszyklus-Koordination](../../core/using-plugins/collaboration/lifecycle-coordination.md)
+- Entwicklerreferenz: [Entwickeln › State Machines](../../develop/app/server/state-machine.md)

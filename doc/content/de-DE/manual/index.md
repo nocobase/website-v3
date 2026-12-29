@@ -33,4 +33,3 @@ Jede NocoBase-Anwendung enthält diese Enterprise-Module, die direkt wiederverwe
 - [Anwendung erstellen und starten](start/create-and-start.md)
 - [Anwendungsoberfläche](start/app-interface.md)
 - [Entwickeln](../develop/index.md) (Projektstruktur, Framework-APIs und Plugin-Entwicklung)
-- [FAQ](../guides/faq/index.md)

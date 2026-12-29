@@ -64,4 +64,4 @@ metaDescription: 在「系统设置 › 部门管理」中维护部门树、成�
 
 - 管理成员账号与角色分配：[用户](users.md)
 - 配置按部门的行级数据范围：[角色与权限](roles-and-permissions.md)
-- 面向开发者的部门字段、选人组件与汇报链接口：[开发 › 部门与成员](../../core/using-plugins/departments/members.md) · [组织架构与汇报关系](../../core/using-plugins/departments/org-chart-and-reporting.md)
+- 面向开发者的参考：[开发 › 服务 Token 索引](../../develop/reference/service-tokens.md)

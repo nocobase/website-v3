@@ -54,5 +54,5 @@ Open **System settings › Database** (`/main/settings/database-explorer`), pick
 ## Related docs
 
 - Assign database explorer permissions: [Roles & permissions](roles-and-permissions.md) · [API keys](api-keys.md)
-- Multi-database configuration: [Develop › Database configuration](../../core/developing-apps/database-configuration.md) · [Multiple databases](../../core/developing-apps/multiple-databases.md) · [Existing databases](../../core/developing-apps/existing-databases.md)
-- Versioned migrations and seeds: [Develop › Data models and migrations](../../core/developing-apps/data-models-and-migrations.md)
+- Multi-database configuration: [Develop › Database connections and dialects](../../develop/app/database/connections-and-dialects.md) · [Connecting external databases](../../develop/app/database/external-databases.md)
+- Versioned migrations and seeds: [Develop › Database migrations](../../develop/app/database/migrations.md)

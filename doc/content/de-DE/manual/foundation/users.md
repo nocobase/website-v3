@@ -46,4 +46,4 @@ Wenn Sie der Benutzeransicht zusätzliche Spalten wie Personalnummer oder Eintri
 - Abteilungen, Positionen und Berichtslinien pflegen: [Organisation](organization.md)
 - Seiten-, Aktions- und Zeilenberechtigungen konfigurieren: [Rollen und Berechtigungen](roles-and-permissions.md)
 - Anmeldemethoden, Selbstregistrierung und Geräteverwaltung einrichten: [Authentifizierung](authentication.md)
-- Entwicklerreferenz: [Entwickeln › Benutzer](../../core/using-plugins/authentication/users.md)
+- Entwicklerreferenz: [Entwickeln › Authentifizierung](../../develop/app/server/authentication.md)

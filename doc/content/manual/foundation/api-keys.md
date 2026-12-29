@@ -74,4 +74,4 @@ Enable API key access for Sales Orders: allow listing orders and updating shipme
 - Verify effective key permissions: [Roles & permissions](roles-and-permissions.md)
 - Use API keys in headless CI with CLI: [App CLI](cli-and-mcp.md)
 - Environment variables & config locks: [Configuration](../operations/configuration.md)
-- Developer reference: [Develop › API keys](../../core/using-plugins/authentication/api-keys.md)
+- Developer reference: [Develop › Authentication](../../develop/app/server/authentication.md)

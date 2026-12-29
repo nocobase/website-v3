@@ -157,7 +157,7 @@ Jede Änderung am Datenmodell beginnt mit einer Datenbankmigration und folgt die
 - **Generierte Dateien nicht bearbeiten**: `database/main/collections/` wird automatisch aus den Migrationen erzeugt.
 - **Testen**: Prüfen Sie `up` und `down` jeder Migration gegen eine echte Datenbank; ein Beispiel zeigt `tests/logic/ai-watches-migration.test.ts`.
 
-Wie Migrationen im Detail aufgebaut sind, lesen Sie unter [Tabellen erstellen und Daten initialisieren](../../core/developing-apps/data-models-and-migrations.md).
+Wie Migrationen im Detail aufgebaut sind, lesen Sie unter [Datenbankmigrationen](../../develop/app/database/migrations.md).
 
 <span id="add-a-field"></span>
 ### Ein Feld hinzufügen

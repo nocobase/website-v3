@@ -48,4 +48,3 @@ Vérifiez le résultat en ouvrant directement les fichiers générés — contr�
 
 - Stocker les fichiers générés ou pièces jointes : [Stockage de fichiers](file-storage.md)
 - Appliquer les droits par enregistrement et par champ : [Rôles et permissions](roles-and-permissions.md)
-- Référence développeur : [Développer › Impression de modèles](../../core/using-plugins/automation/template-print.md)

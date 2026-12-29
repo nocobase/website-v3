@@ -26,13 +26,13 @@ A built-in skill you have changed is no longer updated by upgrades; unchanged on
 
 **Rules before you change code**
 
-- **Text goes through translation**: every string in the interface lives in `client/locales/`, one file for each of the 12 languages. See [Localization](../../core/developing-apps/localization.md).
-- **APIs own their security**: a new `/api` API does its own sign-in and permission checks, is declared in the API document, and uses the standard error structure. Business logic goes in the services in `server/providers/itam/`. See [HTTP routes and APIs](../../core/developing-apps/apis-and-services.md) and [Authentication, permissions and data scopes](../../core/developing-apps/authentication-and-permissions.md).
+- **Text goes through translation**: every string in the interface lives in `client/locales/`, one file for each of the 12 languages. See [Internationalization](../../develop/app/client/i18n.md).
+- **APIs own their security**: a new `/api` API does its own sign-in and permission checks, is declared in the API document, and uses the standard error structure. Business logic goes in the services in `server/providers/itam/`. See [Routes](../../develop/app/server/routes.md) and [Authorization](../../develop/app/server/authorization.md).
 - **Tests go in `tests/`**: test an API signed in, signed out and without permission.
 
 **Add a page**
 
-1. Create the page component in `client/pages/itam/` and export it as the default; see [Pages, routes and navigation](../../core/developing-apps/pages-routes-and-navigation.md).
+1. Create the page component in `client/pages/itam/` and export it as the default; see [Pages and menus](../../develop/app/client/pages-and-menus.md).
 2. Declare the route and its place in the menu in `client/routes.ts`. A page with a menu item automatically becomes a page grant, identified by the route name.
 3. When the page needs server data, add an API in `server/routes/itam/` and put the business logic in a service.
 4. Let the IT roles see the page: role grants on existing systems are not rewritten, so either add the page to `ADDED_PAGES` in `server/providers/itam/reconcile-grants.ts`, which adds it on start, or have an administrator tick it in **System settings › Roles & permissions**.

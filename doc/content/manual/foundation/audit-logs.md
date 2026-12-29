@@ -47,4 +47,4 @@ Add audit logging to Customers and Orders: record credit-limit updates, order ca
 - Assign view, export, and config permissions: [Roles & permissions](roles-and-permissions.md)
 - Private disk for audit exports: [File storage](file-storage.md)
 - Cluster and queue setup: [Configuration](../operations/configuration.md) · [Cluster deployment](../operations/cluster/overview.md)
-- Developer reference: [Develop › Audit logs](../../core/using-plugins/application-support/audit-logs.md)
+- Developer reference: [Develop › Audit logs](../../develop/app/server/audit-logs.md)

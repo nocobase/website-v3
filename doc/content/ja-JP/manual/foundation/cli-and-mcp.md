@@ -90,4 +90,4 @@ nocobase-app update
 - 「MCP を使用」「アプリ CLI を使用」権限を付与する：[ロールと権限](roles-and-permissions.md)
 - アプリ内で Chat / Coding Agent と協働する：[業務エージェント](business-agents.md)
 - `config.yml` の `agents.mcp` 設定：[アプリ設定](../operations/configuration.md)
-- 開発者向けアプリ CLI カスタマイズ：[開発 › アプリ CLI クライアント](../../core/developing-apps/cli-client.md)
+- 開発者向けアプリ CLI カスタマイズ：[開発 › アプリ専用 CLI](../../develop/app/cli/app-cli.md)

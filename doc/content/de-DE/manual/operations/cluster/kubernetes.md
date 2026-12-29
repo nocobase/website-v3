@@ -330,4 +330,3 @@ Wenn Sie dieses Deployment über Staging, Vorproduktion und Produktion hinweg wi
 - Multi-Instanz-Betrieb auf klassischen Linux-Servern: [PM2-Cluster und Docker Compose](pm2-and-docker.md)
 - Konfigurationsebenen, Umgebungsvariablen und Master-Keys: [Anwendungskonfiguration](../configuration.md)
 - Reverse-Proxy-Header, HTTPS und WebSockets: [Reverse-Proxy und HTTPS konfigurieren](../deployment/reverse-proxy.md)
-- Kubernetes-Referenz für Entwickler: [Entwicklung › Deployment mit Kubernetes](../../../core/deployment/deploy-with-kubernetes.md)

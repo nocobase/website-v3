@@ -26,13 +26,13 @@ description: 按自己的业务调整 NocoITAM：哪些在界面中就能改，�
 
 **改代码前的规则**
 
-- **文案走翻译**：界面上的每个字符串都放在 `client/locales/` 中，12 种语言各一个文件。见[多语言](../../core/developing-apps/localization.md)。
-- **接口自管安全**：新增的 `/api` 接口要自己做登录和权限检查，声明到 API 文档中，用统一的错误结构。业务逻辑放在 `server/providers/itam/` 的服务中。见 [HTTP 路由与接口](../../core/developing-apps/apis-and-services.md)和[认证、权限与数据范围](../../core/developing-apps/authentication-and-permissions.md)。
+- **文案走翻译**：界面上的每个字符串都放在 `client/locales/` 中，12 种语言各一个文件。见[多语言](../../develop/app/client/i18n.md)。
+- **接口自管安全**：新增的 `/api` 接口要自己做登录和权限检查，声明到 API 文档中，用统一的错误结构。业务逻辑放在 `server/providers/itam/` 的服务中。见 [路由](../../develop/app/server/routes.md)和[授权](../../develop/app/server/authorization.md)。
 - **测试放在 `tests/`**：接口要测已登录、未登录和无权限三种情况。
 
 **加一个页面**
 
-1. 在 `client/pages/itam/` 中新建页面组件并默认导出，写法见[页面、路由与导航](../../core/developing-apps/pages-routes-and-navigation.md)。
+1. 在 `client/pages/itam/` 中新建页面组件并默认导出，写法见[页面与菜单](../../develop/app/client/pages-and-menus.md)。
 2. 在 `client/routes.ts` 中声明路由和它在菜单中的位置。有菜单项的页面自动成为一项页面授权，以路由名称为标识。
 3. 需要服务端数据时，在 `server/routes/itam/` 中加接口，业务逻辑放在服务中。
 4. 让 IT 角色看到页面：已有系统的角色授权不会被改写，可以把页面加到 `server/providers/itam/reconcile-grants.ts` 的 `ADDED_PAGES` 中，启动时自动补上；也可以由管理员在**系统设置 › 角色与权限**中勾选。

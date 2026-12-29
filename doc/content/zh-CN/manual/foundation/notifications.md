@@ -56,4 +56,4 @@ metaDescription: 了解 NocoBase 支持的 5 类通知渠道（站内信、邮�
 
 - 个人工作邮箱与团队邮箱：[邮箱](mail.md)
 - 分配通知查看、管理与配置权限：[角色与权限](roles-and-permissions.md)
-- 面向开发者的插件契约与渠道扩展：[开发 › 通知](../../core/using-plugins/notifications/notification.md) · [通知渠道](../../core/using-plugins/notifications/providers.md) · [站内信](../../core/using-plugins/notifications/in-app.md) · [浏览器推送](../../core/using-plugins/notifications/web-push.md)
+- 面向开发者的插件契约与渠道扩展：[开发 › 通知](../../develop/app/server/notifications.md)

@@ -54,5 +54,5 @@ Binde eine externe, schreibgeschützte PostgreSQL-Kundendatenbank namens externa
 ## Weiterführende Dokumentation
 
 - Berechtigungen für den Datenbank-Explorer vergeben: [Rollen und Berechtigungen](roles-and-permissions.md) · [API-Schlüssel](api-keys.md)
-- Multi-Datenbank-Konfiguration: [Entwickeln › Datenbankkonfiguration](../../core/developing-apps/database-configuration.md) · [Mehrere Datenbanken](../../core/developing-apps/multiple-databases.md) · [Bestehende Datenbanken](../../core/developing-apps/existing-databases.md)
-- Versionierte Migrationen und Seeds: [Entwickeln › Datenmodelle und Migrationen](../../core/developing-apps/data-models-and-migrations.md)
+- Multi-Datenbank-Konfiguration: [Entwickeln › Datenbankverbindungen und Dialekte](../../develop/app/database/connections-and-dialects.md) · [Externe Datenbanken anbinden](../../develop/app/database/external-databases.md)
+- Versionierte Migrationen und Seeds: [Entwickeln › Datenbankmigrationen](../../develop/app/database/migrations.md)

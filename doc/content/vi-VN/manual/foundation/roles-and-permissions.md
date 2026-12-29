@@ -73,4 +73,4 @@ Chuyên viên pháp chế chỉ được xem và sửa hợp đồng của chín
 - Phạm vi bản ghi theo phòng ban: [Cơ cấu tổ chức](organization.md)
 - Khóa xác thực cá nhân và hệ thống: [API key](api-keys.md)
 - Phân biệt ẩn menu với thu hồi quyền: [Trang và menu](pages-and-menus.md)
-- Tài liệu dành cho lập trình viên: [Phát triển › Phân quyền](../../core/using-plugins/authorization/permissions.md)
+- Tài liệu dành cho lập trình viên: [Phát triển › Phân quyền](../../develop/app/server/authorization.md)

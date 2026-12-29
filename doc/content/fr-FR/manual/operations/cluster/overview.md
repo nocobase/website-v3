@@ -69,7 +69,7 @@ Installez et enregistrez les plugins dans le **dépôt source de l'application**
 | **Message Broker** | Événements de domaine transactionnels, messagerie externe | `@nocobase/app-plugin-message-broker-rabbitmq` | Conservez le plugin open source `@nocobase/app-plugin-message-broker` ; vérifie les exchanges et files pré-créés au démarrage |
 | **IDs de worker Snowflake automatiques** | Clés primaires numériques sur plusieurs réplicas | `@nocobase/app-plugin-snowflake-worker` | Alloue 32 emplacements `workerId` (`0`–`31`) via la base serveur par défaut ; maintenez les horloges NTP synchronisées |
 
-Pour l'ordre d'enregistrement des plugins et les schémas complets de `config.yml`, consultez [Développer › Déploiement multi-instances](../../../core/deployment/multi-instance-deployment.md).
+Pour l'ordre d'enregistrement des plugins et les schémas complets de `config.yml`, consultez [Développer › Déploiement](../../../develop/app/deployment.md).
 
 ### Synchronisation de configuration à chaud et cohérence des nœuds
 
@@ -140,4 +140,4 @@ Installe et enregistre les plugins distribués Enterprise requis, désactive les
 - Déployer, mettre à jour et empaqueter en Chart Helm sur Kubernetes : [Déploiement avec Kubernetes et Helm](kubernetes.md)
 - Configuration en couches, store dynamique et rotation de `secrets.keys` : [Configuration de l'application](../configuration.md)
 - Bases du déploiement mono-instance et reverse proxy HTTPS : [Déploiement en production](../deployment/overview.md), [Configurer le reverse proxy et HTTPS](../deployment/reverse-proxy.md)
-- Référence code pour le déploiement multi-instances et les plugins distribués : [Développer › Déploiement multi-instances](../../../core/deployment/multi-instance-deployment.md)
+- Référence code pour le déploiement multi-instances et les plugins distribués : [Développer › Déploiement](../../../develop/app/deployment.md)

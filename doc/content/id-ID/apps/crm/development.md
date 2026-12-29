@@ -60,7 +60,7 @@ Dua file terpenting:
 - `server/providers/crm/schema.ts`: definisi field dari enam objek bisnis. Validasi server, dokumen API, formulir, kolom daftar, impor dan ekspor, serta deskripsi perintah untuk agen semuanya dihasilkan dari file ini; lihat [Model data](data-model.md).
 - `server/providers/crm/service.ts`: `CrmService`. Setiap operasi baca dan tulis rekaman melewati layanan ini, yang menangani izin akses rekaman, aturan field, dan field yang dikelola sistem.
 
-Direktori-direktori ini mengikuti struktur umum aplikasi NocoBase 3; lihat [Struktur proyek](../../core/developing-apps/project-structure.md). Untuk cara umum membangun halaman, API, izin akses, dan pengujian, lihat [Ringkasan pengembangan aplikasi](../../core/developing-apps/overview.md).
+Direktori-direktori ini mengikuti struktur umum aplikasi NocoBase 3; lihat [Struktur proyek](../../develop/app/start/project-structure.md). Untuk cara umum membangun halaman, API, izin akses, dan pengujian, lihat [Ringkasan pengembang](../../develop/index.md).
 
 ## Perintah umum
 

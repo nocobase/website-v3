@@ -330,4 +330,3 @@ When reusing this deployment across staging, pre-production, and production, wra
 - Multi-instance hosting on traditional Linux servers: [PM2 cluster and Docker Compose](pm2-and-docker.md)
 - Configuration layers, environment variables, and master keys: [Application configuration](../configuration.md)
 - Reverse proxy headers, HTTPS, and WebSockets: [Reverse proxy and HTTPS](../deployment/reverse-proxy.md)
-- Developer Kubernetes reference: [Develop › Deploy with Kubernetes](../../../core/deployment/deploy-with-kubernetes.md)

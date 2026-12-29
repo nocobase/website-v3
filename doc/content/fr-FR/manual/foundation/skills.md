@@ -58,4 +58,4 @@ Ne l'attache pas globalement — lie-la uniquement au point d'entrée de l'Agent
 - Configurer les assistants en ligne qui lisent les Skills : [Agents métier](business-agents.md)
 - Stocker les politiques d'équipe et documents de référence consultables : [Base de connaissances](knowledge.md)
 - Configurer le disque sous-jacent pour les ressources des Skills : [Stockage de fichiers](file-storage.md)
-- Guide développeur pour la liaison par périmètre : [Développer › Plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md)
+- Référence développeur : [Développer › Service tokens](../../develop/reference/service-tokens.md)

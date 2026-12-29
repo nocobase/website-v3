@@ -58,4 +58,4 @@ Binde ihn nicht global ein, sondern ausschließlich an den Einstiegspunkt des Fr
 - Online-Assistenten konfigurieren, die Skills nutzen: [Geschäfts-Agenten](business-agents.md)
 - Durchsuchbare Teamrichtlinien und Referenzdateien speichern: [Wissensdatenbank](knowledge.md)
 - Zugrunde liegenden Speicher für Skill-Dateien konfigurieren: [Dateispeicher](file-storage.md)
-- Entwicklerhandbuch zur Skill-Scope-Bindung: [Entwickeln › Agents-Plugin](../../core/using-plugins/agents-and-knowledge/agents.md)
+- Entwicklerreferenz: [Entwickeln › Service-Tokens](../../develop/reference/service-tokens.md)

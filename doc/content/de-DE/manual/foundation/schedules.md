@@ -52,4 +52,4 @@ Zeige den Job als Geschäftsaufgabe unter Schedules an, erlaube Administratoren 
 - Berechtigungen für geplante Aufgaben vergeben: [Rollen und Berechtigungen](roles-and-permissions.md)
 - Aktionen an Zeitplänen nachvollziehen: [Audit-Logs](audit-logs.md)
 - Multi-Instanz-Redis und Cluster-Setup: [Cluster-Deployment](../operations/cluster/overview.md) · [Konfiguration](../operations/configuration.md)
-- Entwicklerreferenzen: [Entwickeln › Scheduler](../../core/using-plugins/automation/scheduler.md) · [Hintergrundaufgaben](../../core/developing-apps/background-tasks.md)
+- Entwicklerreferenzen: [Entwickeln › Scheduler](../../develop/app/server/scheduler.md) · [Hintergrundjobs](../../develop/app/server/jobs.md)

@@ -53,7 +53,7 @@ Biarkan agen coding menangani proses merge, sementara Anda memegang kendali atas
 
 ## Referensi upgrade manual
 
-Jika Anda ingin melakukan upgrade tanpa agen coding atau ingin melihat perintah di balik layar, buka ringkasan di bawah ini atau baca panduan lengkap di [Develop › Upgrade NocoBase](../../core/developing-apps/upgrade-nocobase-core.md).
+Jika Anda ingin melakukan upgrade tanpa agen coding atau ingin melihat perintah di balik layar, buka ringkasan di bawah ini.
 
 <details>
 <summary>Langkah upgrade manual (klik untuk membuka)</summary>
@@ -77,4 +77,3 @@ Jika Anda ingin melakukan upgrade tanpa agen coding atau ingin melihat perintah 
 - Membangun dan men-deploy rilis baru: [Deployment produksi](deployment/overview.md)
 - Mengaktifkan atau memperbarui plugin individual: [Plugin](../foundation/plugins.md)
 - Memeriksa `config.yml` dan pengaturan runtime: [Konfigurasi aplikasi](configuration.md)
-- Panduan upgrade lengkap untuk pengembang: [Develop › Upgrade NocoBase](../../core/developing-apps/upgrade-nocobase-core.md)

@@ -7,7 +7,7 @@ Stellen Sie NocoITAM aus dem Quellcode bereit, wenn Sie den Code von NocoITAM se
 
 ## Erstellen und bereitstellen
 
-Stellen Sie NocoITAM wie jede andere NocoBase-Anwendung bereit; siehe [Bereitstellungsmethode wählen](../../core/deployment/choose-a-deployment-method.md). Der empfohlene Weg ist [Mit PM2 bereitstellen (app-installer)](../../core/tutorials/deploy-with-app-installer.md); für den Betrieb hinter Nginx oder einem anderen Proxy siehe [Reverse-Proxy konfigurieren](../../core/deployment/reverse-proxy.md). Sie können diese Aufgabe auch einem Coding-Agenten übergeben.
+Stellen Sie NocoITAM wie jede andere NocoBase-Anwendung bereit; siehe [Überblick über das Produktions-Deployment](../../manual/operations/deployment/overview.md). Der empfohlene Weg ist [Deployment mit PM2 (app-installer)](../../manual/operations/deployment/pm2.md); für den Betrieb hinter Nginx oder einem anderen Proxy siehe [Reverse-Proxy und HTTPS konfigurieren](../../manual/operations/deployment/reverse-proxy.md). Sie können diese Aufgabe auch einem Coding-Agenten übergeben.
 
 Ein Produktivsystem startet mit einer frischen Datenbank ohne Demodaten – setzen Sie `APP_SAMPLE_DATA` daher nicht. Wenn Sie PostgreSQL oder MySQL nutzen möchten, richten Sie die Datenbank vor dem Build ein; siehe [PostgreSQL oder MySQL verwenden](#use-postgresql-or-mysql).
 
@@ -33,5 +33,5 @@ Standardmäßig speichert NocoITAM seine Daten in SQLite, unterstützt aber eben
    ```
 
    Ein Build enthält bereits die Treiber für SQLite und PostgreSQL; der MySQL-Treiber ist standardmäßig nur für Entwicklung und Tests installiert und wird durch `--dialect mysql` ebenfalls in die Build-Abhängigkeiten aufgenommen. Existiert bereits eine `config.yml`, ersetzt `--force` sie samt den darin enthaltenen Verschlüsselungsschlüsseln – führen Sie diesen Schritt daher aus, bevor Sie Schlüssel speichern.
-3. Tragen Sie die Verbindungsdaten gemäß [Eine Anwendung mit einer anderen Datenbank erstellen](../../core/developing-apps/database-configuration.md) in `config.yml` ein und prüfen Sie sie mit `pnpm nocobase config check`. Auf einem Server überschreiben die Umgebungsvariablen `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` und `DB_PASSWORD` die Werte in `config.yml`.
+3. Tragen Sie die Verbindungsdaten gemäß [Datenbankverbindungen und Dialekte](../../develop/app/database/connections-and-dialects.md#postgresql) in `config.yml` ein und prüfen Sie sie mit `pnpm nocobase config check`. Auf einem Server überschreiben die Umgebungsvariablen `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` und `DB_PASSWORD` die Werte in `config.yml`.
 4. Starten Sie NocoITAM oder erstellen und deployen Sie die Anwendung. Beim ersten Start werden die Tabellen automatisch angelegt.

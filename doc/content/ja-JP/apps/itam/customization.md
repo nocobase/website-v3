@@ -26,13 +26,13 @@ description: 自社の業務に合わせて NocoITAM を調整します。画面
 
 **コードを変える前のルール**
 
-- **文言は翻訳を通す**：画面のすべての文字列は `client/locales/` に置き、12 言語でそれぞれ 1 ファイルです。[多言語化](../../core/developing-apps/localization.md) を参照してください。
-- **API は自分で安全性を確保する**：新しく追加する `/api` の API は、ログインと権限のチェックを自分で行い、API ドキュメントに宣言し、共通のエラー構造を使います。業務ロジックは `server/providers/itam/` のサービスに置きます。[HTTP ルートと API](../../core/developing-apps/apis-and-services.md) と [認証、権限、データ範囲](../../core/developing-apps/authentication-and-permissions.md) を参照してください。
+- **文言は翻訳を通す**：画面のすべての文字列は `client/locales/` に置き、12 言語でそれぞれ 1 ファイルです。[多言語対応](../../develop/app/client/i18n.md) を参照してください。
+- **API は自分で安全性を確保する**：新しく追加する `/api` の API は、ログインと権限のチェックを自分で行い、API ドキュメントに宣言し、共通のエラー構造を使います。業務ロジックは `server/providers/itam/` のサービスに置きます。[ルート](../../develop/app/server/routes.md) と [認可](../../develop/app/server/authorization.md) を参照してください。
 - **テストは `tests/` に置く**：API は、ログイン済み、未ログイン、権限なしの 3 つのケースをテストします。
 
 **ページを追加する**
 
-1. `client/pages/itam/` にページのコンポーネントを作成し、default export します。書き方は [ページ、ルート、ナビゲーション](../../core/developing-apps/pages-routes-and-navigation.md) を参照してください。
+1. `client/pages/itam/` にページのコンポーネントを作成し、default export します。書き方は [ページとメニュー](../../develop/app/client/pages-and-menus.md) を参照してください。
 2. `client/routes.ts` でルートと、メニューでの位置を宣言します。メニュー項目のあるページは自動的にページの付与の対象になり、ルート名で識別されます。
 3. サーバーのデータが必要な場合は、`server/routes/itam/` に API を追加し、業務ロジックはサービスに置きます。
 4. IT のロールにページを見せる：既存のシステムのロールの付与は書き換えられません。ページを `server/providers/itam/reconcile-grants.ts` の `ADDED_PAGES` に追加すると、起動時に自動で補われます。管理者が **システム設定 › ロールと権限** でチェックを入れることもできます。

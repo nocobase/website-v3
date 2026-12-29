@@ -17,7 +17,7 @@ Nếu bạn cài đặt NocoCRM bằng Docker và không chỉnh sửa mã ngu�
 
 Mỗi phiên bản NocoCRM được xây dựng trên một phiên bản mẫu ứng dụng NocoBase nhất định, ghi tại `nocobase.defaultTemplateVersion` trong `package.json`. Số phiên bản này độc lập với số phiên bản của chính NocoCRM. Hợp nhất phiên bản upstream mới sẽ tự động nâng cấp nền móng đi kèm, và đây là cách được khuyến nghị.
 
-Nếu bạn cần gấp một bản sửa lỗi từ phiên bản NocoBase mới hơn trong khi upstream chưa nâng cấp, bạn có thể chủ động nâng cấp trước; xem [Nâng cấp NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md). Khi giao việc này cho coding agent, bạn chỉ cần nói "nâng cấp NocoBase". Khi hợp nhất upstream sau đó:
+Nếu bạn cần gấp một bản sửa lỗi từ phiên bản NocoBase mới hơn trong khi upstream chưa nâng cấp, bạn có thể chủ động nâng cấp trước; xem [Nâng cấp phiên bản](../../manual/operations/upgrade.md). Khi giao việc này cho coding agent, bạn chỉ cần nói "nâng cấp NocoBase". Khi hợp nhất upstream sau đó:
 
 - `package.json`, `pnpm-lock.yaml` và mã framework (`client/routing/`, `client/layouts/`, v.v.) có thể phát sinh xung đột. Hãy chọn phiên bản cao hơn giữa hai bên cho các gói phụ thuộc và `defaultTemplateVersion`, sau đó tạo lại lockfile bằng `pnpm install`.
 - Sau khi nâng cấp, ngoài các bước kiểm tra thông thường, hãy xác nhận rằng các agent, email, phê duyệt và thông báo đều hoạt động bình thường, đồng thời chạy `pnpm exec vitest run tests/logic/authorization-assignment-safety.test.ts`.
@@ -48,7 +48,7 @@ Nếu bạn cần gấp một bản sửa lỗi từ phiên bản NocoBase mới
    ```
 
 6. **Kiểm tra**: chạy `pnpm typecheck` và `pnpm test`, sau đó khởi chạy ứng dụng để xác nhận việc đăng nhập, các trang và trường bạn tùy chỉnh cùng các tính năng của phiên bản mới đều hoạt động ổn định.
-7. Khi mọi thứ đã ổn thỏa, hợp nhất nhánh này trở lại nhánh chính của bạn và [triển khai](../../core/deployment/choose-a-deployment-method.md) như thường lệ.
+7. Khi mọi thứ đã ổn thỏa, hợp nhất nhánh này trở lại nhánh chính của bạn và [triển khai](../../manual/operations/deployment/overview.md) như thường lệ.
 
 Để các lần hợp nhất về sau diễn ra suôn sẻ hơn:
 

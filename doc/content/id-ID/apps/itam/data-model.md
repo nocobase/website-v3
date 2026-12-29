@@ -89,7 +89,7 @@ Jika kode memang perlu diubah, setiap perubahan model data dimulai dengan migras
 - **Jangan ubah file hasil generasi**: `database/main/collections/` dihasilkan otomatis dari migrasi.
 - **Pengujian**: uji fungsi `up` dan `down` migrasi pada basis data nyata.
 
-Untuk cara menulis migrasi, lihat [Membuat tabel dan menginisialisasi data](../../core/developing-apps/data-models-and-migrations.md).
+Untuk cara menulis migrasi, lihat [Migrasi basis data](../../develop/app/database/migrations.md).
 
 **Menambahkan bidang**, dengan contoh bidang perangkat baru:
 

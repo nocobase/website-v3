@@ -88,7 +88,7 @@ description: NocoITAM 的数据表、主要字段和取值，记录之间如何�
 - **不要改生成的文件**：`database/main/collections/` 由迁移生成。
 - **测试**：迁移要在真实数据库上测试 `up` 和 `down`。
 
-迁移的写法见[建表与数据初始化](../../core/developing-apps/data-models-and-migrations.md)。
+迁移的写法见[数据库迁移](../../develop/app/database/migrations.md)。
 
 **加一个字段**，以给设备加一个字段为例：
 

@@ -27,7 +27,7 @@ Setelah selesai, installer akan menampilkan alamat akses, akun administrator (`a
 
 ## Mengakses dari komputer lain
 
-Secara default hanya server itu sendiri yang dapat membuka NocoSupport. Agar tim dan pelanggan Anda dapat mengaksesnya, pasang reverse proxy seperti Nginx di depan port tersebut dan cantumkan domain Anda pada `--origin`; lihat [Mengonfigurasi reverse proxy](../../core/deployment/reverse-proxy.md). Tanpa proxy, gunakan `--host 0.0.0.0 --origin http://<server address>:<port>`.
+Secara default hanya server itu sendiri yang dapat membuka NocoSupport. Agar tim dan pelanggan Anda dapat mengaksesnya, pasang reverse proxy seperti Nginx di depan port tersebut dan cantumkan domain Anda pada `--origin`; lihat [Konfigurasi reverse proxy dan HTTPS](../../manual/operations/deployment/reverse-proxy.md). Tanpa proxy, gunakan `--host 0.0.0.0 --origin http://<server address>:<port>`.
 
 ## Berkas dan data
 

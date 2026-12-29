@@ -73,4 +73,4 @@ Mark "Void contract" as high risk and human-only for legal managers (blocked for
 - Department-based row scopes: [Organization](organization.md)
 - Personal and system credentials: [API keys](api-keys.md)
 - Hiding menus vs. revoking access: [Pages and menus](pages-and-menus.md)
-- Developer reference: [Develop › Permissions](../../core/using-plugins/authorization/permissions.md)
+- Developer reference: [Develop › Authorization](../../develop/app/server/authorization.md)

@@ -3,7 +3,7 @@ title: "Upgrading"
 description: "After customizing NocoSupport, how to merge in its new versions and upgrade the NocoBase platform, and which files and data to keep when you upgrade."
 ---
 
-Once you have customized NocoSupport, your code and the official NocoSupport repository (upstream below) move forward separately. This page explains how to merge in upstream's new versions while keeping your own changes. To deploy a new build only, see [Deployment](../../core/deployment/choose-a-deployment-method.md).
+Once you have customized NocoSupport, your code and the official NocoSupport repository (upstream below) move forward separately. This page explains how to merge in upstream's new versions while keeping your own changes. To deploy a new build only, see [Deployment](../../manual/operations/deployment/overview.md).
 
 **Upgrade a Docker installation**
 
@@ -17,7 +17,7 @@ Every NocoSupport version is tagged in the repository in the form `v1.0.0-beta.N
 
 Each NocoSupport version is based on a NocoBase application template version, recorded in `nocobase.defaultTemplateVersion` in `package.json`, which is separate from NocoSupport's own version number. When you merge a new upstream version, the platform is upgraded with it; this is the recommended way.
 
-If you urgently need a fix in a newer NocoBase version and upstream has not upgraded yet, you can upgrade first yourself; see [Upgrade NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md). When handing it to a coding agent, just say "upgrade NocoBase". When you later merge upstream:
+If you urgently need a fix in a newer NocoBase version and upstream has not upgraded yet, you can upgrade first yourself; see [Upgrading versions](../../manual/operations/upgrade.md). When handing it to a coding agent, just say "upgrade NocoBase". When you later merge upstream:
 
 - `package.json`, `pnpm-lock.yaml` and the framework code (`client/routing/`, `client/layouts/` and so on) may conflict. For dependency versions and `defaultTemplateVersion`, take the higher of the two sides, and regenerate the lock file with `pnpm install`.
 - After the upgrade, besides the usual checks, confirm that mail sending and receiving, chat channels, the Agent, SLA calculation and notifications work, and run `pnpm exec vitest run tests/server/authorization-assignment-safety.test.ts`.

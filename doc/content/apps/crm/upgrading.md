@@ -17,7 +17,7 @@ If you installed NocoCRM with Docker and have not changed its code, see [Upgrade
 
 Each NocoCRM version is built on a NocoBase application template version, recorded in `nocobase.defaultTemplateVersion` in `package.json`. It is separate from NocoCRM's own version number. Merging a new upstream version upgrades the foundation along with it, and that is the recommended way.
 
-If you urgently need a fix from a newer NocoBase and upstream has not upgraded yet, you can upgrade first yourself; see [Upgrade NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md). When handing it to a coding agent, just say "upgrade NocoBase". When you later merge upstream:
+If you urgently need a fix from a newer NocoBase and upstream has not upgraded yet, you can upgrade first yourself; see [Upgrading versions](../../manual/operations/upgrade.md). When handing it to a coding agent, just say "upgrade NocoBase". When you later merge upstream:
 
 - `package.json`, `pnpm-lock.yaml` and the framework code (`client/routing/`, `client/layouts/` and so on) may conflict. Take the higher of the two sides for dependency versions and `defaultTemplateVersion`, and regenerate the lockfile with `pnpm install`.
 - After upgrading, besides the usual checks, confirm that the Agents, mail, approvals and notifications work, and run `pnpm exec vitest run tests/logic/authorization-assignment-safety.test.ts`.
@@ -48,7 +48,7 @@ If you urgently need a fix from a newer NocoBase and upstream has not upgraded y
    ```
 
 6. **Check**: run `pnpm typecheck` and `pnpm test`, then start the application and confirm that sign-in, the pages and fields you customised, and the new version's features all work.
-7. Once everything is right, merge the branch back into your main branch and [deploy](../../core/deployment/choose-a-deployment-method.md) as usual.
+7. Once everything is right, merge the branch back into your main branch and [deploy](../../manual/operations/deployment/overview.md) as usual.
 
 To make later merges smoother:
 

@@ -60,4 +60,3 @@ NocoBase 3 内置企业级审批能力：每个审批有独立的表单，可与
 | 申请人、处理人 | [审批中心](center.md)、[常见问题](faq.md) |
 | 流程设计者 | [用 Agent 设计流程](design-with-agent.md)、[流程设计器](designer.md)、[版本与发布](versions.md) |
 | 审批管理员 | [审批管理](manage.md)、[常见问题](faq.md) |
-| 应用开发者 | [审批开发参考](../../../core/using-plugins/approvals/index.md) |

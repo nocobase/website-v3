@@ -90,4 +90,4 @@ Pastikan "Approve", "Reject", dan "Cancel order" tetap khusus manusia di browser
 - Memberikan izin "Use MCP" dan "Use application CLI": [Peran dan izin](roles-and-permissions.md)
 - Berkolaborasi dengan agen bawaan di dalam browser: [Agen bisnis](business-agents.md)
 - Mengonfigurasi `agents.mcp` di `config.yml`: [Konfigurasi aplikasi](../operations/configuration.md)
-- Panduan pengembang untuk menyesuaikan App CLI: [Develop › Application CLI client](../../core/developing-apps/cli-client.md)
+- Panduan pengembang untuk menyesuaikan App CLI: [Pengembangan › CLI aplikasi](../../develop/app/cli/app-cli.md)

@@ -57,4 +57,4 @@ shadcn 基本部品に加え、[NocoBase UI Library](https://ui.nocobase.com/) �
 - 既定テンプレートの 4 領域とメニュー構成：[ページとメニュー](pages-and-menus.md)
 - ブランド・既定テーマ・サイドバー設定：[外観](appearance.md)
 - HTML プロトタイプから画面を仕上げる手順：[継続開発と協働](../agent/workflow.md)
-- 開発者向けコンポーネント規約とレイアウト詳細：[開発 › UI コンポーネントと操作](../../core/developing-apps/pages-and-interactions.md) · [開発 › ページレイアウト](../../core/developing-apps/page-layouts.md)
+- 開発者向けコンポーネント規約とレイアウト詳細：[開発 › フロントエンドコンポーネント](../../develop/app/client/components.md) · [開発 › ページとメニュー](../../develop/app/client/pages-and-menus.md)

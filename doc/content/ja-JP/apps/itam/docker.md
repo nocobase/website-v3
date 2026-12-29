@@ -29,7 +29,7 @@ curl -fsSL https://raw.githubusercontent.com/nocobase/NocoITAM/main/scripts/get-
 
 ## ほかのコンピューターからアクセスする
 
-既定では、サーバー自身からしか NocoITAM を開けません。チームからアクセスできるようにするには、Nginx などのリバースプロキシをポートの前に置き、`--origin` に自社のドメインを指定します。[リバースプロキシを設定する](../../core/deployment/reverse-proxy.md) を参照してください。プロキシを使わない場合は `--host 0.0.0.0 --origin http://<サーバーのアドレス>:<ポート>` を付けます。
+既定では、サーバー自身からしか NocoITAM を開けません。チームからアクセスできるようにするには、Nginx などのリバースプロキシをポートの前に置き、`--origin` に自社のドメインを指定します。[リバースプロキシと HTTPS の設定](../../manual/operations/deployment/reverse-proxy.md) を参照してください。プロキシを使わない場合は `--host 0.0.0.0 --origin http://<サーバーのアドレス>:<ポート>` を付けます。
 
 ## ファイルとデータ
 

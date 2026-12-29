@@ -330,4 +330,3 @@ Pour réutiliser ce déploiement en recette, préproduction et production, encap
 - Hébergement multi-instances sur serveurs Linux classiques : [PM2 cluster et Docker Compose](pm2-and-docker.md)
 - Couches de configuration, variables d'environnement et clés maîtresses : [Configuration de l'application](../configuration.md)
 - En-têtes reverse proxy, HTTPS et WebSockets : [Configurer le reverse proxy et HTTPS](../deployment/reverse-proxy.md)
-- Référence Kubernetes pour développeurs : [Développer › Déployer avec Kubernetes](../../../core/deployment/deploy-with-kubernetes.md)

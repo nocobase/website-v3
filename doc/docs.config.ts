@@ -493,41 +493,20 @@ export default defineDocsConfig({
       },
     },
   ],
-  // The section tabs. A section's menu is the meta.json in its `dir`; Getting started includes the standalone docs home and getting-started/.
+  // The section tabs. A section's menu is the meta.json in its `dir`; the manual also owns the standalone docs home (`extra`).
   sections: [
-    {
-      id: 'getting-started',
-      showInNav: false,
-      dir: 'getting-started',
-      extra: ['index'],
-      home: 'getting-started/what-is-nocobase',
-      title: { en: 'Getting started', 'zh-CN': '开始', 'ja-JP': 'はじめに', 'de-DE': 'Erste Schritte', 'fr-FR': 'Démarrage', 'id-ID': 'Mulai', 'vi-VN': 'Bắt đầu' },
-    },
     {
       id: 'manual',
       dir: 'manual',
+      extra: ['index'],
       home: 'manual/index',
       title: { en: 'Manual', 'zh-CN': '使用手册', 'ja-JP': 'マニュアル', 'de-DE': 'Handbuch', 'fr-FR': 'Manuel', 'id-ID': 'Panduan', 'vi-VN': 'Sổ tay' },
-    },
-    {
-      id: 'core',
-      showInNav: false,
-      dir: 'core',
-      home: 'core/index',
-      title: { en: 'Develop', 'zh-CN': '开发', 'ja-JP': '開発', 'de-DE': 'Entwickeln', 'fr-FR': 'Développer', 'id-ID': 'Pengembangan', 'vi-VN': 'Phát triển' },
     },
     {
       id: 'develop',
       dir: 'develop',
       home: 'develop/index',
       title: { en: 'Develop', 'zh-CN': '开发手册', 'ja-JP': '開発マニュアル', 'de-DE': 'Entwickeln', 'fr-FR': 'Développer', 'id-ID': 'Pengembangan', 'vi-VN': 'Phát triển' },
-    },
-    {
-      id: 'guides',
-      showInNav: false,
-      dir: 'guides',
-      home: 'guides/build-reliable-enterprise-apps',
-      title: { en: 'Best Practices', 'zh-CN': '最佳实践', 'ja-JP': 'ベストプラクティス', 'de-DE': 'Best Practices', 'fr-FR': 'Bonnes pratiques', 'id-ID': 'Praktik Terbaik', 'vi-VN': 'Thực hành tốt nhất' },
     },
     {
       id: 'studio',

@@ -73,4 +73,4 @@ Tandai "Batalkan kontrak" sebagai berisiko tinggi dan khusus manusia untuk manaj
 - Cakupan baris berbasis departemen: [Organisasi](organization.md)
 - Kredensial pribadi dan sistem: [Kunci API](api-keys.md)
 - Menyembunyikan menu vs. mencabut akses: [Halaman dan menu](pages-and-menus.md)
-- Referensi pengembang: [Develop › Permissions](../../core/using-plugins/authorization/permissions.md)
+- Referensi pengembang: [Pengembangan › Otorisasi](../../develop/app/server/authorization.md)

@@ -60,4 +60,3 @@ Le modèle d'application par défaut inclut les validations Community. L'éditio
 | Demandeurs et intervenants | [Centre de validation](center.md), [FAQ](faq.md) |
 | Concepteurs de flux | [Concevoir avec un Agent](design-with-agent.md), [Concepteur de flux](designer.md), [Versions et mises en ligne](versions.md) |
 | Administrateurs de validation | [Gestion des validations](manage.md), [FAQ](faq.md) |
-| Développeurs d'applications | [Référence développeur Validations](../../../core/using-plugins/approvals/index.md) |

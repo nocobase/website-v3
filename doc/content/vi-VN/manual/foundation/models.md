@@ -58,4 +58,4 @@ Thêm tính năng quét rủi ro tự động cho phân hệ rà soát hợp đ�
 - Quản lý bảng giá model và theo dõi mức tiêu thụ của nhóm: [Mức sử dụng và đơn giá](usage.md)
 - Bật tìm kiếm ngữ nghĩa với model embedding và rerank: [Kho tri thức](knowledge.md)
 - Quản lý mã hóa và xoay vòng `secrets.keys`: [Cấu hình ứng dụng](../operations/configuration.md)
-- Tài liệu lập trình viên về cổng model thống nhất: [Phát triển › Plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md)
+- Tài liệu dành cho nhà phát triển: [Phát triển › Service tokens](../../develop/reference/service-tokens.md)

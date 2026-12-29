@@ -17,7 +17,7 @@ Docker で NocoCRM をインストールし、コードを変更していない�
 
 NocoCRM の各バージョンは、NocoBase のアプリテンプレートのバージョンに基づいています。これは `package.json` の `nocobase.defaultTemplateVersion` に記録されており、NocoCRM 自身のバージョン番号とは別のものです。上流の新しいバージョンをマージすれば、基盤も一緒にアップグレードされます。これがおすすめの方法です。
 
-新しい NocoBase の修正が急ぎで必要なのに上流がまだアップグレードしていない場合は、先に自分でアップグレードできます。方法は [NocoBase Core をアップグレードする](../../core/developing-apps/upgrade-nocobase-core.md) を参照してください。コーディングエージェントに任せる場合は「NocoBase をアップグレードして」と伝えるだけです。その後に上流をマージするときは、次の点に注意します。
+新しい NocoBase の修正が急ぎで必要なのに上流がまだアップグレードしていない場合は、先に自分でアップグレードできます。方法は [バージョンアップグレード](../../manual/operations/upgrade.md) を参照してください。コーディングエージェントに任せる場合は「NocoBase をアップグレードして」と伝えるだけです。その後に上流をマージするときは、次の点に注意します。
 
 - `package.json`、`pnpm-lock.yaml`、フレームワークのコード（`client/routing/`、`client/layouts/` など）が競合することがあります。依存関係のバージョンと `defaultTemplateVersion` は両方のうち高い方を採用し、ロックファイルは `pnpm install` で作り直します。
 - アップグレード後は、通常のチェックに加えて、Agent、メール、承認、通知が正常に動くことを確認し、`pnpm exec vitest run tests/logic/authorization-assignment-safety.test.ts` を実行します。
@@ -48,7 +48,7 @@ NocoCRM の各バージョンは、NocoBase のアプリテンプレートのバ
    ```
 
 6. **確認**：`pnpm typecheck` と `pnpm test` を実行してからアプリを起動し、ログイン、カスタマイズしたページとフィールド、新しいバージョンの機能が正常に動くことを確認します。
-7. 問題がなければ、ブランチを自分のメインブランチにマージし、いつもの方法で [デプロイ](../../core/deployment/choose-a-deployment-method.md) します。
+7. 問題がなければ、ブランチを自分のメインブランチにマージし、いつもの方法で [デプロイ](../../manual/operations/deployment/overview.md) します。
 
 今後のマージを楽にするために：
 

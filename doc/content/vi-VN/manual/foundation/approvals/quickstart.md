@@ -26,7 +26,7 @@ Agent sẽ bật plugin Approvals, tạo quy trình phê duyệt, chạy kiểm 
 
 Cuối cùng, yêu cầu agent khởi động lại ứng dụng để quy trình phê duyệt mới xuất hiện trong phần quản lý phê duyệt.
 
-Nếu chỉ muốn bật riêng plugin, bạn có thể nhắn "Bật giúp tôi plugin Approvals". Nếu muốn tự chạy lệnh thủ công, xem [Cài đặt và đăng ký thủ công](../../../core/using-plugins/approvals/index.md).
+Nếu chỉ muốn bật riêng plugin, bạn có thể nhắn "Bật giúp tôi plugin Approvals".
 
 ## Bật quy trình phê duyệt
 
@@ -59,7 +59,7 @@ Tiếp theo, bạn có thể [thiết kế luồng cùng agent](design-with-agen
 Cài thêm Pro khi bạn cần trình thiết kế trực quan, agent trực tuyến, chuyển tiếp, ủy quyền hoặc in ấn. Hãy chuẩn bị:
 
 - giấy phép thương mại của NocoBase;
-- [cấu hình registry gói thương mại](../../../core/developing-apps/overview.md) trên máy nơi agent hoạt động. Quản trị viên nên tự cấu hình token trực tiếp và không bao giờ gửi token cho agent.
+- [cấu hình registry gói thương mại](../../operations/upgrade.md#chuyển-sang-bản-professional-hoặc-enterprise) trên máy nơi agent hoạt động. Quản trị viên nên tự cấu hình token trực tiếp và không bao giờ gửi token cho agent.
 
 Sau đó, nhắn cho agent:
 

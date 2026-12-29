@@ -1,11 +1,8 @@
 // SEO metadata helpers for docs pages: unique context-aware titles, indexable-only hreflang clusters, and schema.org JSON-LD.
 import { menuEntryDir, menuEntryTitle } from './chrome.mjs';
 
-/** Deprecated sections kept live temporarily until 301 redirects cut over; excluded from sitemap, llms.txt, and site search (without adding noindex so PageRank transfers cleanly on 301). */
-export const DEPRECATED_SECTIONS = new Set(['core', 'getting-started']);
-
-/** True for deprecated pages (by front matter `deprecated: true` or legacy section fallback), never for the docs home page (`index`, which still hangs off `getting-started.extra` until cutover). */
-export const isDeprecatedPage = page => Boolean(page && page.key !== 'index' && (page.deprecated || DEPRECATED_SECTIONS.has(page.section)));
+/** True for pages with front matter `deprecated: true`: still served until their 301 redirect is live, but kept out of the sitemap, llms.txt and site search (without noindex, so PageRank transfers cleanly on 301). */
+export const isDeprecatedPage = page => Boolean(page?.deprecated);
 
 const titleCache = new WeakMap();
 
@@ -32,7 +29,7 @@ function buildTitleMap(site, lang) {
   const entries = pages.map(page => {
     const section = sectionById.get(page.section);
     const app = menuEntryTitle(site, { lang, sectionId: page.section, pageKey: page.key });
-    const topLabel = app || (section && section.id !== config.sections[0].id ? section.title : '');
+    const topLabel = app || (section ? section.title : '');
     const active = !isDeprecatedPage(page);
     return {
       page,
@@ -55,7 +52,7 @@ function buildTitleMap(site, lang) {
   };
 
   // Resolve collisions among active (non-deprecated) pages first, then among deprecated pages separately
-  // so legacy /core/ pages never bloat active /develop/ titles.
+  // so deprecated pages never bloat active titles.
   for (const activeFlag of [true, false]) {
     const groupEntries = entries.filter(e => e.active === activeFlag);
     for (let pass = 0; pass < 4; pass++) {
@@ -181,7 +178,7 @@ export function seoJsonLd(site, { lang, key, title, description, home = false, n
     if (appDir && appTitle) {
       const appHomeKey = `${appDir}index`;
       if (site.page(lang, appHomeKey)) pushCrumb(appTitle, site.absolute(site.urlOf(lang, appHomeKey)));
-    } else if (section && section.id !== config.sections[0].id && section.home && site.page(lang, section.home)) {
+    } else if (section && section.home && site.page(lang, section.home)) {
       pushCrumb(section.title, site.absolute(site.urlOf(lang, section.home)));
     }
     pushCrumb(page.title, canonical);

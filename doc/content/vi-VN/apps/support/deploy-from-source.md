@@ -7,7 +7,7 @@ Hãy triển khai từ mã nguồn khi bạn đã chỉnh sửa code của NocoS
 
 ## Build và triển khai
 
-Bạn triển khai NocoSupport tương tự bất kỳ ứng dụng NocoBase nào khác; xem [Chọn phương thức triển khai](../../core/deployment/choose-a-deployment-method.md). Cách được khuyến nghị là [Triển khai bằng PM2 (app-installer)](../../core/tutorials/deploy-with-app-installer.md); khi đặt sau Nginx hoặc một proxy khác, xem [Cấu hình reverse proxy](../../core/deployment/reverse-proxy.md). Bạn cũng có thể giao bước này cho coding agent.
+Bạn triển khai NocoSupport tương tự bất kỳ ứng dụng NocoBase nào khác; xem [Tổng quan triển khai production](../../manual/operations/deployment/overview.md). Cách được khuyến nghị là [Triển khai bằng PM2 (app-installer)](../../manual/operations/deployment/pm2.md); khi đặt sau Nginx hoặc một proxy khác, xem [Cấu hình reverse proxy và HTTPS](../../manual/operations/deployment/reverse-proxy.md). Bạn cũng có thể giao bước này cho coding agent.
 
 Hệ thống vận hành chính thức nên khởi chạy trên cơ sở dữ liệu mới không có dữ liệu mẫu, vì vậy đừng đặt `APP_SAMPLE_DATA`. Nếu chạy bằng PostgreSQL hoặc MySQL, hãy thiết lập trước khi build; xem [Sử dụng PostgreSQL hoặc MySQL](#use-postgresql-or-mysql).
 
@@ -36,5 +36,5 @@ Mặc định NocoSupport lưu dữ liệu bằng SQLite, đồng thời hỗ tr
    ```
 
    Bản build mặc định đóng gói sẵn driver SQLite và PostgreSQL; riêng với MySQL, lệnh trên còn đưa driver MySQL vào danh sách phụ thuộc được đóng gói khi build. Nếu `config.yml` đã tồn tại, cờ `--force` sẽ ghi đè tệp này cùng khóa mã hóa bên trong, vì vậy hãy thực hiện bước này trước khi lưu bất kỳ khóa bí mật nào.
-3. Điền thông tin kết nối vào `config.yml` theo hướng dẫn tại [Tạo ứng dụng với cơ sở dữ liệu khác](../../core/developing-apps/database-configuration.md), sau đó kiểm tra bằng lệnh `pnpm nocobase config check`. Trên máy chủ, các biến môi trường `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` và `DB_PASSWORD` sẽ ghi đè cấu hình trong `config.yml`.
+3. Điền thông tin kết nối vào `config.yml` theo hướng dẫn tại [Kết nối cơ sở dữ liệu và dialect](../../develop/app/database/connections-and-dialects.md#postgresql), sau đó kiểm tra bằng lệnh `pnpm nocobase config check`. Trên máy chủ, các biến môi trường `DB_DIALECT`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` và `DB_PASSWORD` sẽ ghi đè cấu hình trong `config.yml`.
 4. Khởi chạy NocoSupport, hoặc build rồi triển khai. Lần khởi chạy đầu tiên sẽ tự động tạo các bảng dữ liệu.

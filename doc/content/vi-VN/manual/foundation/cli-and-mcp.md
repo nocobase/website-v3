@@ -90,4 +90,4 @@ Giữ các thao tác "Phê duyệt", "Từ chối" và "Hủy đơn hàng" ở c
 - Cấp quyền "Use MCP" và "Use application CLI": [Vai trò và phân quyền](roles-and-permissions.md)
 - Cộng tác với agent tích hợp ngay trên trình duyệt: [Agent nghiệp vụ](business-agents.md)
 - Cấu hình `agents.mcp` trong `config.yml`: [Cấu hình ứng dụng](../operations/configuration.md)
-- Hướng dẫn tùy chỉnh App CLI cho nhà phát triển: [Phát triển › CLI ứng dụng](../../core/developing-apps/cli-client.md)
+- Hướng dẫn tùy chỉnh App CLI cho nhà phát triển: [Phát triển › CLI ứng dụng](../../develop/app/cli/app-cli.md)

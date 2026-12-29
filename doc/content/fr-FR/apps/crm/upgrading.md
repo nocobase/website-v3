@@ -17,7 +17,7 @@ Si vous avez installé NocoCRM avec Docker sans modifier son code, consultez [Me
 
 Chaque version de NocoCRM repose sur une version du modèle d'application NocoBase, consignée dans `nocobase.defaultTemplateVersion` dans `package.json`. Ce numéro est distinct de la version propre à NocoCRM. La fusion d'une nouvelle version upstream met à niveau le socle en même temps : c'est la méthode recommandée.
 
-Si vous avez un besoin urgent d'un correctif issu d'une version plus récente de NocoBase avant qu'upstream ne soit mis à jour, vous pouvez effectuer la mise à niveau vous-même ; consultez [Mettre à niveau NocoBase Core](../../core/developing-apps/upgrade-nocobase-core.md). Si vous confiez l'opération à un agent de code, dites-lui simplement « upgrade NocoBase ». Lorsque vous fusionnerez ensuite upstream :
+Si vous avez un besoin urgent d'un correctif issu d'une version plus récente de NocoBase avant qu'upstream ne soit mis à jour, vous pouvez effectuer la mise à niveau vous-même ; consultez [Mise à niveau de version](../../manual/operations/upgrade.md). Si vous confiez l'opération à un agent de code, dites-lui simplement « upgrade NocoBase ». Lorsque vous fusionnerez ensuite upstream :
 
 - `package.json`, `pnpm-lock.yaml` et le code du framework (`client/routing/`, `client/layouts/`, etc.) peuvent entrer en conflit. Conservez la version la plus élevée des deux côtés pour les dépendances et `defaultTemplateVersion`, puis régénérez le lockfile avec `pnpm install`.
 - Après la mise à niveau, en plus des vérifications habituelles, assurez-vous que les Agents, la messagerie, les validations et les notifications fonctionnent correctement, et exécutez `pnpm exec vitest run tests/logic/authorization-assignment-safety.test.ts`.
@@ -48,7 +48,7 @@ Si vous avez un besoin urgent d'un correctif issu d'une version plus récente de
    ```
 
 6. **Vérifier** : lancez `pnpm typecheck` et `pnpm test`, puis démarrez l'application pour confirmer que la connexion, les pages et champs personnalisés ainsi que les nouveautés de la version fonctionnent correctement.
-7. Une fois tout validé, fusionnez la branche dans votre branche principale et [déployez](../../core/deployment/choose-a-deployment-method.md) comme à votre habitude.
+7. Une fois tout validé, fusionnez la branche dans votre branche principale et [déployez](../../manual/operations/deployment/overview.md) comme à votre habitude.
 
 Pour faciliter les fusions ultérieures :
 

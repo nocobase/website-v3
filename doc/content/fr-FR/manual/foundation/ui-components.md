@@ -57,4 +57,4 @@ Je préfère une mise en page de tableau plus dense : réduis la hauteur par dé
 - Coque par défaut en quatre zones et organisation des menus : [Pages et menus](pages-and-menus.md)
 - Image de marque en direct, thème par défaut et styles de barre latérale : [Apparence](appearance.md)
 - Prototyper des écrans en HTML avant l'implémentation : [Développement continu](../agent/workflow.md)
-- Référence développeur sur les conventions de composants et mises en page : [Développer › Composants UI et interactions](../../core/developing-apps/pages-and-interactions.md) · [Développer › Mises en page](../../core/developing-apps/page-layouts.md)
+- Référence développeur sur les conventions de composants et mises en page : [Développer › Composants frontend](../../develop/app/client/components.md) · [Développer › Pages et menus](../../develop/app/client/pages-and-menus.md)

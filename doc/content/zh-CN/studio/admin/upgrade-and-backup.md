@@ -32,7 +32,7 @@ printf '%s\n' "$BACKUP_FILE"
 Compose 文件默认使用 `latest` 标签（见[部署 Studio](../setup/install.md)），升级时重新拉取镜像即可：
 
 1. 完成数据库、配置、密钥和持久化文件的完整备份，并记下当前的 Studio 版本号，回滚时要用。
-2. 确认部署目录中 Compose 文件的 `services.studio.image` 使用 `latest` 标签。只有需要指定版本时才改用版本号标签，例如商业授权的升级有效期已过。
+2. 确认部署目录中 Compose 文件的 `services.studio.image` 使用 `latest` 标签。只有需要指定版本时才改用版本号标签。
 3. 拉取新镜像并重建 Studio 容器：
 
 ```bash

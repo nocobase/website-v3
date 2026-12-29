@@ -32,7 +32,7 @@ Thay tên người dùng và tên cơ sở dữ liệu cho khớp với môi tr�
 Tệp Compose mặc định dùng thẻ `latest` (xem [Triển khai Studio](../setup/install.md)), nên khi nâng cấp chỉ cần kéo lại image:
 
 1. Hoàn tất sao lưu đầy đủ cơ sở dữ liệu, cấu hình, khóa mã hóa và các tệp lưu trữ bền vững, đồng thời ghi lại phiên bản Studio hiện tại để dùng khi cần khôi phục.
-2. Kiểm tra `services.studio.image` trong tệp Compose đang dùng thẻ `latest`. Chỉ dùng thẻ phiên bản khi cần một phiên bản cụ thể, chẳng hạn khi thời hạn nâng cấp của giấy phép thương mại đã hết.
+2. Kiểm tra `services.studio.image` trong tệp Compose đang dùng thẻ `latest`. Chỉ dùng thẻ phiên bản khi cần một phiên bản cụ thể.
 3. Kéo image mới về và tạo lại container Studio:
 
 ```bash

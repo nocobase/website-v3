@@ -32,7 +32,7 @@ Replace the database username and database name to match your environment. To ke
 The Compose file uses the `latest` tag by default (see [Deploy Studio](../setup/install.md)), so an upgrade only needs a new pull:
 
 1. Complete a full backup of the database, configuration, encryption keys, and persistent files, and note the current Studio version in case you need to roll back.
-2. Check that `services.studio.image` in your Compose file uses the `latest` tag. Use a version tag only when you need a specific version, for example when your commercial license's upgrade period has ended.
+2. Check that `services.studio.image` in your Compose file uses the `latest` tag. Use a version tag only when you need a specific version.
 3. Pull the new image and recreate the Studio container:
 
 ```bash

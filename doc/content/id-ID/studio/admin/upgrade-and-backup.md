@@ -32,7 +32,7 @@ Sesuaikan nama pengguna dan nama basis data dengan lingkungan Anda. Untuk menjag
 Berkas Compose secara bawaan memakai tag `latest` (lihat [Deploy Studio](../setup/install.md)), jadi untuk upgrade Anda cukup menarik ulang image:
 
 1. Selesaikan pencadangan lengkap atas basis data, konfigurasi, kunci enkripsi, dan berkas persisten, lalu catat versi Studio saat ini untuk berjaga-jaga jika perlu rollback.
-2. Pastikan `services.studio.image` pada berkas Compose Anda memakai tag `latest`. Gunakan tag versi hanya jika Anda memerlukan versi tertentu, misalnya saat periode upgrade lisensi komersial Anda sudah berakhir.
+2. Pastikan `services.studio.image` pada berkas Compose Anda memakai tag `latest`. Gunakan tag versi hanya jika Anda memerlukan versi tertentu.
 3. Tarik image baru dan buat ulang kontainer Studio:
 
 ```bash

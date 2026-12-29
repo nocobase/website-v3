@@ -32,7 +32,7 @@ Passen Sie Datenbankbenutzer und Datenbankname an Ihre Umgebung an. Um Konsisten
 Die Compose-Datei verwendet standardmäßig das Tag `latest` (siehe [Studio bereitstellen](../setup/install.md)); für ein Upgrade laden Sie das Image einfach neu:
 
 1. Erstellen Sie ein vollständiges Backup von Datenbank, Konfiguration, Verschlüsselungsschlüsseln und persistenten Dateien und notieren Sie die aktuelle Studio-Version für ein mögliches Rollback.
-2. Prüfen Sie, ob `services.studio.image` in Ihrer Compose-Datei das Tag `latest` verwendet. Verwenden Sie ein Versions-Tag nur, wenn Sie eine bestimmte Version benötigen, etwa wenn der Upgrade-Zeitraum Ihrer kommerziellen Lizenz abgelaufen ist.
+2. Prüfen Sie, ob `services.studio.image` in Ihrer Compose-Datei das Tag `latest` verwendet. Verwenden Sie ein Versions-Tag nur, wenn Sie eine bestimmte Version benötigen.
 3. Laden Sie das neue Image herunter und erstellen Sie den Studio-Container neu:
 
 ```bash

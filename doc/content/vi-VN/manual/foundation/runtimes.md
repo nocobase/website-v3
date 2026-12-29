@@ -28,6 +28,12 @@ Hệ thống hỗ trợ sẵn 22 công cụ lập trình phổ biến (bao gồm
 2. **Cài đặt và đăng ký trên máy đích**: Đưa prompt vừa tạo cho một agent trên máy chủ đích để kiểm tra **Node.js 24+**, trạng thái đăng nhập công cụ và thiết lập tiến trình nền (`launchd` trên macOS / `systemd` trên Linux), hoặc chạy lệnh cài đặt một dòng trên `macOS`, `Linux` hay `Windows (WSL)`.
 3. **Bật Coding Agent**: Khi đã trực tuyến, máy chủ tự động báo cáo các công cụ lập trình đã đăng nhập và danh sách model khả dụng. Mở **[System settings › AI › Agents](business-agents.md)**, nhấn **Add agent**, chọn **Coding Agent**, rồi đánh dấu công cụ và model bạn muốn cung cấp cho người dùng.
 
+> [!WARNING] Chuẩn bị CLI ứng dụng
+> Runtime hiển thị trực tuyến chỉ có nghĩa là máy chủ đã kết nối. Để xử lý hội thoại, Coding Agent trực tuyến còn phải cài gói CLI ứng dụng từ ứng dụng của bạn. Nếu thiếu gói này, hội thoại sẽ thất bại trước khi có phản hồi với lỗi `cliUnavailable`.
+>
+> - **Production**: `pnpm build` tự động đóng gói CLI ứng dụng.
+> - **Phát triển cục bộ**: `pnpm dev` không tự đóng gói. Hãy chạy `pnpm nocobase cli build --universal` tại thư mục gốc của ứng dụng trước; sau đó không cần khởi động lại ứng dụng.
+
 ## Cơ chế an toàn khi vận hành
 
 - **Theo dõi hạn mức và tự động tạm dừng**: Các công cụ có báo cáo chu kỳ hạn mức sẽ hiển thị tỷ lệ sử dụng trực tiếp và thời điểm đặt lại; bạn có thể cấu hình ngưỡng **Pause at** (`1–100%`) cho từng công cụ để ngừng nhận lượt chạy mới cho đến khi hạn mức được làm mới.
@@ -41,4 +47,5 @@ Hệ thống hỗ trợ sẵn 22 công cụ lập trình phổ biến (bao gồm
 - Kết nối LLM đám mây và cục bộ cho Chat Agent và Kho tri thức: [Dịch vụ model](models.md)
 - Thiết lập đơn giá hoặc quy tắc gói thuê bao `$0` cho công cụ lập trình: [Mức sử dụng và đơn giá](usage.md)
 - Duy trì quy trình chuẩn và nguyên tắc dùng chung cho các agent trực tuyến: [Skills](skills.md)
-- Hướng dẫn lập trình viên về tích hợp runtime: [Phát triển › Plugin Agents](../../core/using-plugins/agents-and-knowledge/agents.md)
+- Cài đặt và sử dụng CLI ứng dụng, hoặc kết nối qua MCP: [CLI và MCP](cli-and-mcp.md)
+- Hướng dẫn lập trình viên về cấu hình, đóng gói và phân phối CLI ứng dụng: [Phát triển › CLI ứng dụng](../../develop/app/cli/app-cli.md)

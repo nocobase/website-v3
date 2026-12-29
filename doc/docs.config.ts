@@ -566,9 +566,9 @@ export default defineDocsConfig({
             },
           },
           {
+            page: 'apps/reach/index',
             icon: 'megaphone',
             title: 'NocoReach',
-            soon: true,
             desc: {
               en: 'Content and growth. Agents run your content',
               'zh-CN': '内容与增长，Agent 帮你做内容运营',

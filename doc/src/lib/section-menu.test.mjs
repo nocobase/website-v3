@@ -22,7 +22,7 @@ function site() {
   };
   for (const lang of config.languages) {
     const prefix = lang.dir ? `${lang.dir}/` : '';
-    for (const key of [...new Set([...config.sections.map(s => s.home), 'apps/crm/leads', 'apps/itam/index', 'apps/itam/devices', 'apps/support/index'])]) {
+    for (const key of [...new Set([...config.sections.map(s => s.home), 'apps/crm/leads', 'apps/itam/index', 'apps/itam/devices', 'apps/support/index', 'apps/reach/index'])]) {
       write(`${prefix}${key}.md`, `---\ntitle: "Fixture ${lang.code} ${key}"\n---\n`);
     }
     for (const section of config.sections) {
@@ -34,6 +34,7 @@ function site() {
               { type: 'page', path: 'crm/leads' },
               { type: 'group', title: 'ITAM', pages: [{ type: 'page', path: 'itam/index' }, { type: 'page', path: 'itam/devices' }] },
               { type: 'page', path: 'support/index' },
+              { type: 'page', path: 'reach/index' },
             ]
           : []),
       ] }));
@@ -53,9 +54,7 @@ test('the Apps tab is a dropdown of the apps, current within its section', () =>
   expect(crm).toMatchObject({ href: '/zh-CN/apps/crm/', active: true });
   expect(itam).toMatchObject({ href: '/zh-CN/apps/itam/', active: false });
   expect(support).toMatchObject({ href: '/zh-CN/apps/support/', active: false });
-  // Not available yet: no link, the language's label.
-  expect(reach.href).toBeUndefined();
-  expect(reach.soon).toBe('即将推出');
+  expect(reach).toMatchObject({ href: '/zh-CN/apps/reach/', active: false });
   // Phones list the same entries as a group, without the separator.
   expect(header.mobile.find(m => m.label === '应用').items.map(i => i.label)).toEqual(['NocoCRM', 'NocoITAM', 'NocoSupport', 'NocoReach']);
 

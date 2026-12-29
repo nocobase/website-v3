@@ -63,6 +63,14 @@ IT 资产管理，业务 Agent 帮你管好设备、采购和授权。
 
 </section>
 
+<section class="doc-home-card">
+
+### [NocoReach](apps/reach/index.md)
+
+AI 增长运营，AI 每天找出增长机会，交给 Agent 执行。
+
+</section>
+
 </div>
 
 </section>

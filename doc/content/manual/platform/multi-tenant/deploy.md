@@ -46,7 +46,7 @@ Both endpoints require no login and return `200` when healthy or `503` when unhe
 ### Upgrading the Multi-tenant Platform
 
 1. Trigger a fresh platform backup and back up `storage/` and `config.yml` from the deployment directory.
-2. Update the platform image tag in `docker-compose.yml` and run `docker compose -p multi-tenant up -d --wait --wait-timeout 180` (platform database migrations run automatically on startup).
+2. With the platform image in `docker-compose.yml` on the `latest` tag, run `docker compose -p multi-tenant pull`, then `docker compose -p multi-tenant up -d --wait --wait-timeout 180` (platform database migrations run automatically on startup).
 3. For remote nodes, enter maintenance one by one, update `nocobase-daemon`, and exit maintenance (see [Deployment nodes](nodes.md#maintain-remote-nodes)).
 
 > Upgrading the platform **never** upgrades customer tenant apps automatically; schedule tenant upgrades in batches under [Releases & upgrades](releases.md).

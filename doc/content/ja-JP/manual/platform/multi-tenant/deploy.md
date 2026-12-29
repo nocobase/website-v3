@@ -46,7 +46,7 @@ Docker と Docker Compose を備えた Linux サーバーを用意し（オフ�
 ### プラットフォーム本体のアップグレード
 
 1. 先にプラットフォームの即時バックアップを実行し、デプロイディレクトリの `storage/` と `config.yml` をバックアップします。
-2. `docker-compose.yml` のイメージタグを新バージョンへ更新し、`docker compose -p multi-tenant up -d --wait --wait-timeout 180` を実行します（DB マイグレーションは起動時に自動実行）。
+2. `docker-compose.yml` のプラットフォームイメージには `latest` タグを使い、`docker compose -p multi-tenant pull` で新バージョンを取得してから `docker compose -p multi-tenant up -d --wait --wait-timeout 180` を実行します（DB マイグレーションは起動時に自動実行）。
 3. リモートノードがある場合は 1 台ずつメンテナンスへ入れ、`nocobase-daemon` を更新してからメンテナンスを終了します（[デプロイノード](nodes.md#リモートノードの保守)参照）。
 
 > プラットフォーム本体を更新しても**顧客テナントアプリは自動アップグレードされません**。テナント更新は[バージョンとアップグレード](releases.md)から計画的に進めてください。

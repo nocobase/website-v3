@@ -48,7 +48,7 @@ Les deux points de terminaison ne nécessitent aucune authentification et renvoi
 ### Mettre à niveau la Multi-tenant Platform
 
 1. Déclenchez une sauvegarde fraîche de la plateforme et sauvegardez `storage/` ainsi que `config.yml` depuis le répertoire de déploiement.
-2. Mettez à jour l'étiquette d'image de la plateforme dans `docker-compose.yml` et exécutez `docker compose -p multi-tenant up -d --wait --wait-timeout 180` (les migrations de la base de données de la plateforme s'exécutent automatiquement au démarrage).
+2. L'image de la plateforme utilisant l'étiquette `latest` dans `docker-compose.yml`, exécutez `docker compose -p multi-tenant pull`, puis `docker compose -p multi-tenant up -d --wait --wait-timeout 180` (les migrations de la base de données de la plateforme s'exécutent automatiquement au démarrage).
 3. Pour les nœuds distants, passez-les un par un en maintenance, mettez à jour `nocobase-daemon`, puis sortez du mode maintenance (voir [Nœuds de déploiement](nodes.md#maintain-remote-nodes)).
 
 > La mise à niveau de la plateforme ne met **jamais** automatiquement à niveau les applications locataires des clients ; planifiez les mises à niveau des locataires par lots depuis [Releases et mises à niveau](releases.md).

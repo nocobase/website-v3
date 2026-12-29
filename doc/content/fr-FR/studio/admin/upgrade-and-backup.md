@@ -29,10 +29,10 @@ Adaptez le nom d'utilisateur et le nom de la base de données à votre environne
 
 ## Mettre à niveau Studio
 
-Une fois le tag d'image cible choisi (voir [Déployer Studio](../setup/install.md)), mettez le serveur à niveau comme suit :
+Le fichier Compose utilise par défaut le tag `latest` (voir [Déployer Studio](../setup/install.md)) : pour mettre à niveau, il suffit de récupérer de nouveau l'image.
 
-1. Réalisez une sauvegarde complète de la base de données, de la configuration, des clés de chiffrement et des fichiers persistants.
-2. Mettez à jour `services.studio.image` dans votre fichier Compose avec le tag d'image cible.
+1. Réalisez une sauvegarde complète de la base de données, de la configuration, des clés de chiffrement et des fichiers persistants, et notez la version actuelle de Studio en cas de retour arrière.
+2. Vérifiez que `services.studio.image` utilise le tag `latest` dans votre fichier Compose. N'utilisez un tag de version que si vous avez besoin d'une version précise, par exemple lorsque la période de mises à jour de votre licence commerciale est terminée.
 3. Téléchargez la nouvelle image et recréez le conteneur Studio :
 
 ```bash

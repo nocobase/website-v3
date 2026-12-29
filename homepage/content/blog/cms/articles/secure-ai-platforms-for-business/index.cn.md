@@ -50,7 +50,7 @@ NocoBase 是一个让企业使用 AI 构建、运行和持续改进业务系统�
 
 NocoBase 3 提供两个核心产品：
 
-* [**NocoBase Core**](https://www.nocobase.com/core/)：面向 AI 开发的开源应用底座，提供数据模型、角色权限、身份认证、工作流、审批和 AI 集成等基础能力，让 Agent 专注于企业自身的业务逻辑，无需反复开发通用模块。
+* [**NocoBase 3 应用底座**](https://www.nocobase.com/zh-CN/features/)：面向 AI 开发的开源应用底座，提供数据模型、角色权限、身份认证、工作流、审批和 AI 集成等基础能力，让 Agent 专注于企业自身的业务逻辑，无需反复开发通用模块。
 
 ![nocobase-01-core-business-application-m1x2jt.png](https://static-docs.nocobase.com/nocobase-01-core-business-application-m1x2jt.png)
 

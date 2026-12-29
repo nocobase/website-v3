@@ -1,7 +1,7 @@
 // 正文里指向旧官网的地址的替换（legacySiteLinks、siteLink），CMS 导入和构建生成文章页都用它（pnpm test）。
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
-import { check, legacySiteLinks, siteLink, siteLinksIn } from './links.mjs';
+import { check, legacySiteLinks, movedPageLinks, siteLink, siteLinksIn } from './links.mjs';
 
 const site = { blog: new Set(['what-is-ai-no-code']), customers: new Set(['astrolab-nocobase']) };
 const to = url => siteLink(url, site);
@@ -86,4 +86,43 @@ test('a broken link fails the build, except on a CMS draft preview page', () => 
   const { errors, warnings } = check(files, () => false, () => true, url => url === '/blog/draft/');
   assert.deepEqual(errors, ['/blog/a/: 链接指向不存在的地址 /missing.png']);
   assert.equal(warnings.length, 1);
+});
+
+// 已下线的 /core/ 换成 /features/：CMS 同步回来的旧链接不能挡住构建
+const moved = (url, lang) => /href="([^"]*)"/.exec(movedPageLinks(`<a href="${url}">x</a>`, lang))[1];
+
+test('relative links to the removed Core page lead to Features in the right language', () => {
+  for (const [lang, own] of [['en', '/features/'], ['zh', '/zh-CN/features/'], ['ja', '/ja-JP/features/']]) {
+    for (const p of ['/core', '/core/', '/core/index.html', '/en/core/', '/cn/core', '/ja/core/']) assert.equal(moved(p, lang), own, `${lang} ${p}`);
+    assert.equal(moved('/core/?utm_source=x&amp;b=1#blocks', lang), `${own}?utm_source=x&amp;b=1#blocks`);
+    assert.equal(moved('/en/core#blocks', lang), `${own}#blocks`);
+    assert.equal(moved('/zh-CN/core/', lang), '/zh-CN/features/');
+    assert.equal(moved('/de-DE/core?a=1', lang), '/de-DE/features/?a=1');
+  }
+});
+
+test('absolute links to the removed Core page keep their language, or take the language of the article', () => {
+  assert.equal(moved('https://www.nocobase.com/core/', 'en'), 'https://www.nocobase.com/features/');
+  assert.equal(moved('https://www.nocobase.com/core/', 'zh'), 'https://www.nocobase.com/zh-CN/features/');
+  assert.equal(moved('http://nocobase.com/core?a=1#x', 'ja'), 'https://www.nocobase.com/ja-JP/features/?a=1#x');
+  assert.equal(moved('https://www.nocobase.com/zh-CN/core/', 'en'), 'https://www.nocobase.com/zh-CN/features/');
+  assert.equal(moved('https://www.nocobase.com/en/core/', 'zh'), 'https://www.nocobase.com/features/');
+  assert.equal(moved('https://www.nocobase.com/tw/core', 'en'), 'https://www.nocobase.com/zh-TW/features/');
+  // 在 legacySiteLinks 之前换，旧前缀的地址就不会去 nocode.nocobase.com
+  assert.equal(legacySiteLinks(movedPageLinks('https://www.nocobase.com/ja/core/', 'ja'), site), 'https://www.nocobase.com/ja-JP/features/');
+  assert.equal(movedPageLinks('See https://www.nocobase.com/core. Next', 'en'), 'See https://www.nocobase.com/features/. Next');
+});
+
+test('addresses that only look like the Core page are left alone', () => {
+  for (const u of ['https://docs.nocobase.com/core/', 'https://docs.nocobase.com/zh-CN/core/quickstart/', 'https://nocode.docs.nocobase.com/core', 'https://client.docs.nocobase.com/core/application/application', 'https://www.nocobase.com.cn/core/', 'https://example.com/core/', 'https://github.com/LibreOffice/core',
+    '/blog/core-app-dashboard-building-tools/', '/en/blog/core-app-dashboard-building-tools', 'https://www.nocobase.com/blog/core-app-dashboard-building-tools/', '/core-app/', '/core/foo/', '/core.html', 'https://www.nocobase.com/core.html', '/zh-CN/core/foo', '/studio/', '/features/']) assert.equal(moved(u, 'zh'), u);
+  const text = '<p>/core/ and <code>packages/core/client</code></p>';
+  assert.equal(movedPageLinks(text, 'en'), text);
+});
+
+test('an article that still links to /core/ passes the link check once rewritten', () => {
+  const exists = p => ['/features/', '/zh-CN/features/', '/ja-JP/features/'].includes(p);
+  const links = '<a href="/core/">a</a><a href="/en/core/#x">b</a><a href="/zh-CN/core/?a=1">c</a><a href="/ja/core/">d</a><a href="https://www.nocobase.com/core/">e</a>';
+  assert.ok(check({ '/blog/x/': links }, exists, () => true).errors.length > 0);
+  assert.deepEqual(check({ '/blog/x/': movedPageLinks(links, 'en') }, exists, () => true), { errors: [], warnings: [] });
 });

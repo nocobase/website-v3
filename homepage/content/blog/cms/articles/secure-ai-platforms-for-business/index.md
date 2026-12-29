@@ -48,7 +48,7 @@ NocoBase 2 and NocoBase 3 currently follow different development approaches. [No
 
 NocoBase 3 offers two core products:
 
-- [**NocoBase Core**](https://www.nocobase.com/core/): An open-source application foundation designed for AI-driven development. It provides essential capabilities such as data modeling, role-based permissions, authentication, workflows, approvals, and AI integration, allowing Agents to focus on enterprise-specific business logic without repeatedly building common modules from scratch.
+- [**NocoBase 3 Foundation**](https://www.nocobase.com/features/): An open-source application foundation designed for AI-driven development. It provides essential capabilities such as data modeling, role-based permissions, authentication, workflows, approvals, and AI integration, allowing Agents to focus on enterprise-specific business logic without repeatedly building common modules from scratch.
 
 ![nocobase-01-core-business-application-m1x2jt.png](https://static-docs.nocobase.com/nocobase-01-core-business-application-m1x2jt.png)
 

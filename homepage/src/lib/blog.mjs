@@ -4,7 +4,7 @@
 // 站内链接写成源文件名（blog/<slug>.html、customers.html、contact.html#contact），构建时换成各语言的地址。
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { legacyDocLinks, legacySiteLinks } from './links.mjs';
+import { legacyDocLinks, legacySiteLinks, movedPageLinks } from './links.mjs';
 import { CONTENT } from './paths.mjs';
 
 let ja = false;
@@ -60,7 +60,7 @@ export function withIds(body, prefix) {
 const zip = (a, b) => a.slice(0, Math.min(a.length, b.length)).map((x, i) => [x, b[i]]);
 
 // 新官网的文章：posts.json 里打了 Customer Stories 标签的和 cs-posts.json 的（加上阳光电源）是客户案例 /customers/<slug>/，其余是博客 /blog/<slug>/，都有英文和 zh-CN 版。正文里旧博客地址的替换（lib/links.mjs 的 legacySiteLinks）按它判断。
-// 不带主机、带旧语言前缀的新官网页面（/en/core/、/ja/pricing/）换成源文件名，构建时按本页语言换成 /core/、/ja-JP/pricing/；没有这页时构建报错
+// 不带主机、带旧语言前缀的新官网页面（/en/studio/、/ja/pricing/）换成源文件名，构建时按本页语言换成 /studio/、/ja-JP/pricing/；没有这页时构建报错
 export const prefixedPageLinks = body => body.replace(/href="\/(?:en|cn|ja)\/([a-z][a-z0-9-]*)\/?(#[^"]*)?"/g, (m, name, hash = '') => `href="${name}.html${hash}"`);
 
 export function articleSlugs(allposts, cs) {
@@ -106,7 +106,10 @@ function generate(posts, stories, site) {
   // 旧官网 hideOnBlog 的文章（onBlog：false）不进博客列表「全部」，按标签筛选时显示，和旧官网的 /blog 首页与标签页一致
   const onHome = k => posts[k] ? (posts[k].onBlog ?? true) : true;
 
-  function localLinks(body) {
+  // lang 是正文的语言；日文那一轮的正文都是日文
+  function localLinks(body, lang) {
+    // 指向下线页面（/core/）的换成接替它的页面
+    body = movedPageLinks(body, ja ? 'ja' : lang);
     // 指向 v2 文档的旧地址换成 nocode.docs.nocobase.com，指向旧官网的换成新地址或 nocode.nocobase.com（CMS 导入时已经换过，这里再保险一次）
     body = legacySiteLinks(legacyDocLinks(body), site);
     // 不带主机的旧博客地址换成站内链接
@@ -174,8 +177,8 @@ function generate(posts, stories, site) {
   // 详情页
   for (const slug of order) {
     const e = posts[slug].en, c = posts[slug].cn;
-    const [bz, tz] = withIds(localLinks(c.body), 'zh');
-    const [be, te] = withIds(localLinks(e.body), 'en');
+    const [bz, tz] = withIds(localLinks(c.body, 'zh'), 'zh');
+    const [be, te] = withIds(localLinks(e.body, 'en'), 'en');
     const same = listed.filter(s => s !== slug && posts[s].en.tags.some(t => e.tags.includes(t)));
     const rest = listed.filter(s => s !== slug && !same.includes(s));
     const related = [...same, ...rest].slice(0, 3);
@@ -234,8 +237,8 @@ function generate(posts, stories, site) {
   for (const slug of [...corder, ...Object.keys(stories).filter(k => stories[k].draft)]) {
     if (ja && !stories[slug].ja) continue;
     const e = stories[slug].en, c = stories[slug].cn;
-    const [bz, tz] = withIds(localLinks(c.body), 'zh');
-    const [be, te] = withIds(localLinks(e.body), 'en');
+    const [bz, tz] = withIds(localLinks(c.body, 'zh'), 'zh');
+    const [be, te] = withIds(localLinks(e.body, 'en'), 'en');
     const related = corder.filter(k => k !== slug).slice(0, 3);
     const nav = tz.length ? `<nav class="toc" aria-label="Contents"><b>${T('本文目录', 'On this page')}</b><div class="zh-only">${toc(tz)}</div><div class="en-only">${toc(te)}</div></nav>` : '<div></div>';
     const body = `<div class="container">

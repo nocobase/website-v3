@@ -2,8 +2,8 @@
 
 本文档记录 `/getting-started/`（5 页）、`/core/`（163 页）和 `/guides/`（31 页）下线后的 301 映射，以及阿里云 CDN EdgeScript 规则。
 
-- 三个目录在 7 个语种中的内容都已删除，地址由 CDN 301 到新页面。
-- `/core/` 和 `/getting-started/` 逐页映射，审批开发参考转到使用手册的审批页面，没有保留独立的开发参考。
+- 三个目录在 7 个语种中的内容都已删除。301 已于 2026-12-29 在 `docs.nocobase.com` 生产环境上线并验证。
+- `/core/` 和 `/getting-started/` 逐页映射。审批开发参考直接下线，没有替代页面，也没有专门的规则。
 - `/guides/` 和 `/faq/` 整体转到 `/manual/`，只有 6 个更早的旧址保留各自的目标。
 
 ## 一、关键约束
@@ -22,25 +22,19 @@
 | `/guides/prompts/` | `/manual/agent/prompts/` |
 | `/guides/operate-studio-with-local-agent/` | `/studio/admin/local-agent-ops/` |
 | `/guides/optimize-studio-runtimes/` | `/studio/configure/runtime-tuning/` |
+| `/guides/upgrade-core/` | `/manual/operations/upgrade/` |
 | `/guides/`、`/faq/` 及其余所有页面 | `/manual/` |
 
 ## 三、审批开发参考
 
-| 页面 | 旧别名 | 目标路径 |
-| --- | --- | --- |
-| `/` | | `/manual/foundation/approvals/overview/` |
-| `actions/` | `actions-and-extensions/` | `/manual/foundation/approvals/center/` |
-| `cli/` | `reference/` | `/manual/foundation/approvals/versions/` |
-| `files/` | | `/manual/foundation/approvals/designer/` |
-| `form-pages/` | `form-pages/` | `/manual/foundation/approvals/designer/` |
-| `hooks/` | | `/manual/foundation/approvals/manage/` |
+`/core/using-plugins/approvals/` 下的 6 页不单独映射，由已有的目录兜底处理：
 
-以下 4 个前缀都适用，使用手册的旧页名（`quickstart/`、`participate/`、`operations/` 等）也在同一张表里，其余转到 `overview/`：
+| 旧路径 | 目标路径 |
+| --- | --- |
+| `/core/using-plugins/approvals/` 及其 5 个子页面 | `/manual/foundation/plugins/` |
+| `/core/using-plugins/collaboration/{approvals,approval-flows}/{actions-and-extensions,form-pages,reference}/` | `/manual/foundation/approvals/overview/` |
 
-- `/core/using-plugins/approvals/`
-- `/core/using-plugins/collaboration/approvals/`
-- `/core/using-plugins/collaboration/approval-flows/`
-- `/manual/collaboration/approval-flows/`
+使用手册的旧址 `/manual/collaboration/approval-flows/` 不在 EdgeScript 中，由 `doc/astro.config.ts` 的静态跳页处理。
 
 ## 四、旧 `/getting-started/` 5 页 1 对 1 映射表
 
@@ -197,12 +191,12 @@
 | `/core/using-plugins/application-support/audit-logs/` | 审计日志 | `/manual/foundation/audit-logs/` | `manual` |
 | `/core/using-plugins/application-support/foundation/` | 应用底座 | `/manual/foundation/plugins/` | `manual` |
 | `/core/using-plugins/application-support/i18n/` | 多语言 | `/manual/foundation/appearance/` | `manual` |
-| `/core/using-plugins/approvals/` | 审批开发参考 | `/manual/foundation/approvals/overview/` | `manual` |
-| `/core/using-plugins/approvals/actions/` | 审批操作 | `/manual/foundation/approvals/center/` | `manual` |
-| `/core/using-plugins/approvals/cli/` | 命令行与配置 | `/manual/foundation/approvals/versions/` | `manual` |
-| `/core/using-plugins/approvals/files/` | 审批目录文件 | `/manual/foundation/approvals/designer/` | `manual` |
-| `/core/using-plugins/approvals/form-pages/` | 自定义表单页 | `/manual/foundation/approvals/designer/` | `manual` |
-| `/core/using-plugins/approvals/hooks/` | 钩子与通知事件 | `/manual/foundation/approvals/manage/` | `manual` |
+| `/core/using-plugins/approvals/` | 审批开发参考 | `/manual/foundation/plugins/` | `manual` |
+| `/core/using-plugins/approvals/actions/` | 审批操作 | `/manual/foundation/plugins/` | `manual` |
+| `/core/using-plugins/approvals/cli/` | 命令行与配置 | `/manual/foundation/plugins/` | `manual` |
+| `/core/using-plugins/approvals/files/` | 审批目录文件 | `/manual/foundation/plugins/` | `manual` |
+| `/core/using-plugins/approvals/form-pages/` | 自定义表单页 | `/manual/foundation/plugins/` | `manual` |
+| `/core/using-plugins/approvals/hooks/` | 钩子与通知事件 | `/manual/foundation/plugins/` | `manual` |
 | `/core/using-plugins/authentication/api-keys/` | API 密钥 | `/manual/foundation/api-keys/` | `manual` |
 | `/core/using-plugins/authentication/sign-in/` | 身份认证 | `/manual/foundation/authentication/` | `manual` |
 | `/core/using-plugins/authentication/users/` | 用户管理 | `/manual/foundation/users/` | `manual` |
@@ -274,7 +268,7 @@
 | --- | --- |
 | 1 | `/v1/zh-CN`、`/v1/ja-JP` 到新文档首页 |
 | 2 | `/en/`、`/cn/`、`/ja/`、`/de/`、`/fr/`、`/id/`、`/vi/` 首页到新文档首页 |
-| 3 | 拆出语种和路径，依次匹配审批旧址、精确映射表、目录兜底 |
+| 3 | 拆出语种和路径，先查精确映射表，再走目录兜底 |
 | 4 | `/en/` 加新分区名的地址去掉 `/en` |
 | 5 | `packages/shared/v2-redirect-prefixes.txt` 中的路径和 `/en/` 到 `nocode.docs.nocobase.com` |
 
@@ -286,7 +280,7 @@
 - `match_re` 只返回真假。取捕获组用 `m = capture_re(...)`，再 `get(m, 1)`。
 - 每条规则都判断 `not(handled)`，命中后设 `handled = true`。
 - 映射表用字典字面量，可以跨行。脚本主函数最多 200 个局部变量，逐条 `set()` 建表会被控制台拒绝。
-- 当前脚本约 21.9 KB。单条规则加字典字面量，阿里云 CDN 接受过 23.5 KB 的版本，不用拆分。
+- 当前脚本约 22.6 KB。单条规则加字典字面量，阿里云 CDN 可以直接接受，不用拆分。
 
 ### 映射表与目录兜底
 
@@ -294,22 +288,6 @@
 
 ```text
 # lang 为语种前缀（英文和 /en/ 为空），key 为去掉语种、结尾的 /、/index.html、/index.md 和 .md 的路径
-
-# 审批旧址，4 个前缀共用一张表，必须在 /core/using-plugins/ 兜底之前
-if and(not(handled), match_re(key, '^/(core/using-plugins/(approvals|collaboration/(approvals|approval-flows))|manual/collaboration/approval-flows)(/|$)')) {
-    to = [
-        'actions' = 'center',
-        'hooks' = 'manage'
-    ]
-    m = capture_re(key, '/([^/]+)$')
-    page = 'overview'
-    target = get(to, get(m, 1))
-    if target {
-        page = target
-    }
-    rewrite(concat(lang, '/manual/foundation/approvals/', page, '/'), 'redirect', 301)
-    handled = true
-}
 
 # 精确映射，包括 6 个保留目标的 /guides/ 旧址，必须在 /guides/ 兜底之前
 if and(not(handled), match_re(key, '^/(core|getting-started|start|guides)(/|$)')) {

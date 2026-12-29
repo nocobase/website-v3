@@ -26,8 +26,23 @@ const RENAMED_APPROVAL_PAGES: Record<string, string> = {
   'notifications-and-operations/': 'manage/',
   'participate/': 'center/',
 };
+// Pages of the guide at its former address, /manual/collaboration/approval-flows/.
+const MOVED_APPROVAL_PAGES: Record<string, string> = {
+  '': 'overview/',
+  'quickstart/': 'quickstart/',
+  'design-with-agent/': 'design-with-agent/',
+  'designer/': 'designer/',
+  'versions/': 'versions/',
+  'participate/': 'center/',
+  'manage/': 'manage/',
+  'operations/': 'manage/',
+  'faq/': 'faq/',
+};
 const approvalRedirects = Object.fromEntries(
-  ['', '/zh-CN', '/ja-JP'].flatMap(lang => Object.entries(RENAMED_APPROVAL_PAGES).map(([page, target]) => [`${lang}/manual/foundation/approvals/${page}`, `${lang}/manual/foundation/approvals/${target}`])),
+  ['', '/zh-CN', '/ja-JP'].flatMap(lang => [
+    ...Object.entries(RENAMED_APPROVAL_PAGES).map(([page, target]) => [`${lang}/manual/foundation/approvals/${page}`, `${lang}/manual/foundation/approvals/${target}`]),
+    ...Object.entries(MOVED_APPROVAL_PAGES).map(([page, target]) => [`${lang}/manual/collaboration/approval-flows/${page}`, `${lang}/manual/foundation/approvals/${target}`]),
+  ]),
 );
 // Exclude placeholder pages and pages with front matter `deprecated: true` from sitemap-0.xml, without adding noindex to the deprecated ones before their 301 cutover.
 const noindex = [...site.pages.filter(p => p.placeholder || isDeprecatedPage(p)).map(p => p.url), '/404.html'];
@@ -36,7 +51,7 @@ export default defineConfig({
   site: config.site.origin,
   outDir: DIST,
   trailingSlash: 'always',
-  // Former addresses under /core/, /getting-started/, /start/, /guides/, /faq/ and /manual/collaboration/approval-flows/ are redirected with a 301 by the CDN (see notes/core-to-develop-redirects.md), not here.
+  // Former addresses under /core/, /getting-started/, /start/, /guides/ and /faq/ are redirected with a 301 by the CDN (see notes/core-to-develop-redirects.md), not here.
   redirects: {
     ...approvalRedirects,
     '/apps/support/workflows/': '/apps/support/ticket-rules/',

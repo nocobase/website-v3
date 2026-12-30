@@ -10,7 +10,7 @@ metaDescription: 人事システムなどの外部システムのユーザーと
 
 ## 人事システムのサンプルを動かす
 
-[人事システムのサンプル](https://github.com/nocobase/nocobase/tree/9fe0d7d5a8ae8569c3a360ef163f09f36e359456/packages/examples/app-plugin-user-sync-example)は、模擬 API を内蔵した最小構成の完全な同期元プラグインです。npm には公開していないため、NocoBase のソースリポジトリで実行します。
+[人事システムのサンプル](https://github.com/nocobase/nocobase/tree/914da4ef1a5e417119059f67aee44e7455bd9e41/packages/plugins/app-plugin-user-sync/examples/hr)は、模擬 API を内蔵した最小構成の完全な同期元です。ユーザー同期プラグインのソースに含まれるサンプルで、公開される npm パッケージには含まれないため、NocoBase のソースリポジトリで実行します。
 
 1. リポジトリのルートで依存関係をインストールし、既定のテンプレートに移動して設定を生成します。ここでは SQLite を例にします。
 
@@ -20,23 +20,32 @@ metaDescription: 人事システムなどの外部システムのユーザーと
    pnpm nocobase config init --dialect sqlite
    ```
 
-2. ユーザー同期プラグインとサンプルプラグインを登録し、アプリを起動します。
+2. ユーザー同期プラグインを登録し、サンプルをアプリにコピーします。
 
    ```bash
    pnpm nocobase plugin register user-sync --workspace-root ../../.. --app app-template-default
-   pnpm nocobase plugin register @nocobase/app-plugin-user-sync-example --workspace-root ../../.. --app app-template-default
-   pnpm dev
+   cp -R ../../plugins/app-plugin-user-sync/examples/hr server/hr-example
    ```
 
-3. 管理者アカウントでログインし、**System settings › User sync** を開いて **Add source** をクリックし、種類に **HR system** を選びます。
-4. **API URL** には、起動時に表示される `Local:` のアドレスに `/api/userSyncExample` を付けて入力します（例：`http://127.0.0.1:13000/main/api/userSyncExample`）。**API key** には `demo-hr-key` を入力します。
-5. **Test connection** をクリックし、続けて **Save and start sync** をクリックします。プレビューで **Confirm and write** をクリックします。
+3. `server/app.ts` にサンプルを追加し、`pnpm dev` でアプリを起動します。
+
+   ```ts
+   import { addHrExample } from './hr-example/index.js';
+
+   // createApp() の中：
+   app.addRuntimeContributions(runtime);
+   addHrExample(app);
+   ```
+
+4. 管理者アカウントでログインし、**System settings › User sync** を開いて **Add source** をクリックし、種類に **HR system** を選びます。
+5. **API URL** には、起動時に表示される `Local:` のアドレスに `/api/userSyncExample` を付けて入力します（例：`http://127.0.0.1:13000/main/api/userSyncExample`）。**API key** には `demo-hr-key` を入力します。
+6. **Test connection** をクリックし、続けて **Save and start sync** をクリックします。プレビューで **Confirm and write** をクリックします。
 
 ![人事システムの同期元を追加：API の URL とキーを入力し、接続テストに成功（スクリーンショットは中国語の画面です）](/assets/develop/plugins/user-sync-hr-source-zh.webp)
 
 **完了の条件**：空のアプリでは、プレビューに新規作成として 4 部署と 7 ユーザーが表示されます。書き込み後にもう一度同期すると「Everything is up to date」と表示されます。
 
-サンプルデータには、メールのない社員、メールを共有する社員、ユーザー名が規則に合わない社員、退職済みの社員が含まれます。プレビューの説明と照らし合わせて処理結果を確認できます。上記のコマンドはテンプレートの `package.json`、プラグイン登録ファイル、ロックファイルを変更するため、コードをコミットする前に元に戻してください。
+サンプルデータには、メールのない社員、メールを共有する社員、ユーザー名が規則に合わない社員、退職済みの社員が含まれます。プレビューの説明と照らし合わせて処理結果を確認できます。上記の手順はテンプレートの `package.json`、プラグイン登録ファイル、`server/app.ts`、ロックファイルを変更します。コードをコミットする前に元に戻し、`server/hr-example` を削除してください。
 
 ## 同期元プラグインを作成する
 
@@ -310,7 +319,7 @@ issues: [{ item: '研究開発部 / 王芳', code: 'UNREADABLE' }];
 
 ## テストと確認
 
-自動テストでは、外部システムの代わりにローカルの HTTP サーバーを起動できます。[人事システムのサンプルのテスト](https://github.com/nocobase/nocobase/blob/9fe0d7d5a8ae8569c3a360ef163f09f36e359456/packages/examples/app-plugin-user-sync-example/tests/hr-source.test.ts)を参考にしてください。少なくとも次の内容を確認します。
+自動テストでは、外部システムの代わりにローカルの HTTP サーバーを起動できます。[人事システムのサンプルのテスト](https://github.com/nocobase/nocobase/blob/914da4ef1a5e417119059f67aee44e7455bd9e41/packages/plugins/app-plugin-user-sync/tests/server/hr-example.test.ts)を参考にしてください。少なくとも次の内容を確認します。
 
 - 正しいキーと誤ったキー、接続できない場合、返却形式の誤り
 - ユーザーだけの同期、部署だけの同期

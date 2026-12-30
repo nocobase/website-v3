@@ -10,7 +10,7 @@ Un plugin source relie un système externe, comme un système RH ou un annuaire 
 
 ## Exécuter l'exemple RH
 
-L'[exemple RH](https://github.com/nocobase/nocobase/tree/9fe0d7d5a8ae8569c3a360ef163f09f36e359456/packages/examples/app-plugin-user-sync-example) est un plugin source minimal et complet, avec sa propre API RH simulée. Il n'est pas publié sur npm et s'exécute dans le dépôt source de NocoBase.
+L'[exemple RH](https://github.com/nocobase/nocobase/tree/914da4ef1a5e417119059f67aee44e7455bd9e41/packages/plugins/app-plugin-user-sync/examples/hr) est une source de synchronisation minimale et complète, avec sa propre API RH simulée. C'est un exemple dans le code source du plugin de synchronisation des utilisateurs ; il ne fait pas partie du paquet npm publié et s'exécute dans le dépôt source de NocoBase.
 
 1. Installez les dépendances à la racine du dépôt, placez-vous dans le modèle par défaut et générez sa configuration, ici avec SQLite :
 
@@ -20,23 +20,32 @@ L'[exemple RH](https://github.com/nocobase/nocobase/tree/9fe0d7d5a8ae8569c3a360e
    pnpm nocobase config init --dialect sqlite
    ```
 
-2. Enregistrez le plugin de synchronisation des utilisateurs et le plugin d'exemple, puis démarrez l'application :
+2. Enregistrez le plugin de synchronisation des utilisateurs et copiez l'exemple dans l'application :
 
    ```bash
    pnpm nocobase plugin register user-sync --workspace-root ../../.. --app app-template-default
-   pnpm nocobase plugin register @nocobase/app-plugin-user-sync-example --workspace-root ../../.. --app app-template-default
-   pnpm dev
+   cp -R ../../plugins/app-plugin-user-sync/examples/hr server/hr-example
    ```
 
-3. Connectez-vous en tant qu'administrateur, ouvrez **System settings › User sync**, cliquez sur **Add source** et choisissez le type **HR system**.
-4. Dans **API URL**, saisissez l'adresse `Local:` affichée au démarrage suivie de `/api/userSyncExample`, par exemple `http://127.0.0.1:13000/main/api/userSyncExample`. Dans **API key**, saisissez `demo-hr-key`.
-5. Cliquez sur **Test connection**, puis sur **Save and start sync**, et enfin sur **Confirm and write** dans l'aperçu.
+3. Ajoutez l'exemple dans `server/app.ts`, puis démarrez l'application avec `pnpm dev` :
+
+   ```ts
+   import { addHrExample } from './hr-example/index.js';
+
+   // Dans createApp() :
+   app.addRuntimeContributions(runtime);
+   addHrExample(app);
+   ```
+
+4. Connectez-vous en tant qu'administrateur, ouvrez **System settings › User sync**, cliquez sur **Add source** et choisissez le type **HR system**.
+5. Dans **API URL**, saisissez l'adresse `Local:` affichée au démarrage suivie de `/api/userSyncExample`, par exemple `http://127.0.0.1:13000/main/api/userSyncExample`. Dans **API key**, saisissez `demo-hr-key`.
+6. Cliquez sur **Test connection**, puis sur **Save and start sync**, et enfin sur **Confirm and write** dans l'aperçu.
 
 ![Ajout d'une source RH : saisie de l'URL et de la clé de l'API, test de connexion réussi (la capture montre l'interface en chinois)](/assets/develop/plugins/user-sync-hr-source-zh.webp)
 
 **Terminé lorsque**: dans une application vide, l'aperçu annonce la création de 4 départements et de 7 utilisateurs. Après l'écriture, une nouvelle synchronisation affiche « Everything is up to date ».
 
-Les données d'exemple comprennent des employés sans e-mail, partageant un e-mail, dont l'identifiant est invalide ou ayant quitté l'entreprise. Les remarques de l'aperçu montrent comment chaque cas est traité. Les commandes ci-dessus modifient le `package.json` du modèle, les fichiers d'enregistrement des plugins et le fichier de verrouillage. Restaurez-les avant de valider du code.
+Les données d'exemple comprennent des employés sans e-mail, partageant un e-mail, dont l'identifiant est invalide ou ayant quitté l'entreprise. Les remarques de l'aperçu montrent comment chaque cas est traité. Les étapes ci-dessus modifient le `package.json` du modèle, les fichiers d'enregistrement des plugins, `server/app.ts` et le fichier de verrouillage. Restaurez-les et supprimez `server/hr-example` avant de valider du code.
 
 ## Créer un plugin source
 
@@ -310,7 +319,7 @@ Les autres exceptions sont écrites dans le journal du serveur, et l'administrat
 
 ## Tester et vérifier
 
-Les tests automatisés peuvent démarrer un serveur HTTP local à la place du système externe. Voir les [tests de l'exemple RH](https://github.com/nocobase/nocobase/blob/9fe0d7d5a8ae8569c3a360ef163f09f36e359456/packages/examples/app-plugin-user-sync-example/tests/hr-source.test.ts). Couvrez au minimum :
+Les tests automatisés peuvent démarrer un serveur HTTP local à la place du système externe. Voir les [tests de l'exemple RH](https://github.com/nocobase/nocobase/blob/914da4ef1a5e417119059f67aee44e7455bd9e41/packages/plugins/app-plugin-user-sync/tests/server/hr-example.test.ts). Couvrez au minimum :
 
 - une clé correcte et une clé incorrecte, un serveur injoignable et un format de réponse incorrect ;
 - la synchronisation des utilisateurs seuls et des départements seuls ;

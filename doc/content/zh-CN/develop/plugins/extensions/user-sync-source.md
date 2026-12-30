@@ -10,7 +10,7 @@ metaDescription: 编写 NocoBase 3 用户同步来源插件，把 HR 等外部�
 
 ## 运行 HR 示例
 
-[HR 示例](https://github.com/nocobase/nocobase/tree/9fe0d7d5a8ae8569c3a360ef163f09f36e359456/packages/examples/app-plugin-user-sync-example)是一个完整的最小来源插件，自带模拟的 HR 接口。它没有发布到 npm，需要在 NocoBase 源码仓库中运行。
+[HR 示例](https://github.com/nocobase/nocobase/tree/914da4ef1a5e417119059f67aee44e7455bd9e41/packages/plugins/app-plugin-user-sync/examples/hr)是一个完整的最小同步来源，自带模拟的 HR 接口。它是用户同步插件源码中的示例，不包含在发布的 npm 包里，需要在 NocoBase 源码仓库中运行。
 
 1. 在仓库根目录安装依赖，进入默认模板并生成配置，这里以 SQLite 为例：
 
@@ -20,23 +20,32 @@ metaDescription: 编写 NocoBase 3 用户同步来源插件，把 HR 等外部�
    pnpm nocobase config init --dialect sqlite
    ```
 
-2. 注册用户同步插件和示例插件，然后启动应用：
+2. 注册用户同步插件，并把示例复制到应用中：
 
    ```bash
    pnpm nocobase plugin register user-sync --workspace-root ../../.. --app app-template-default
-   pnpm nocobase plugin register @nocobase/app-plugin-user-sync-example --workspace-root ../../.. --app app-template-default
-   pnpm dev
+   cp -R ../../plugins/app-plugin-user-sync/examples/hr server/hr-example
    ```
 
-3. 用管理员账号登录，打开 **系统设置 › 用户同步**，点击 **添加来源**，来源类型选择 **HR 系统**。
-4. **接口地址** 填写启动时显示的 `Local:` 地址加上 `/api/userSyncExample`，例如 `http://127.0.0.1:13000/main/api/userSyncExample`；**接口密钥** 填写 `demo-hr-key`。
-5. 点击 **测试连接**，再点击 **保存并开始同步**，在预览中点击 **确认写入**。
+3. 在 `server/app.ts` 中加入示例，然后运行 `pnpm dev` 启动应用：
+
+   ```ts
+   import { addHrExample } from './hr-example/index.js';
+
+   // 在 createApp() 中：
+   app.addRuntimeContributions(runtime);
+   addHrExample(app);
+   ```
+
+4. 用管理员账号登录，打开 **系统设置 › 用户同步**，点击 **添加来源**，来源类型选择 **HR 系统**。
+5. **接口地址** 填写启动时显示的 `Local:` 地址加上 `/api/userSyncExample`，例如 `http://127.0.0.1:13000/main/api/userSyncExample`；**接口密钥** 填写 `demo-hr-key`。
+6. 点击 **测试连接**，再点击 **保存并开始同步**，在预览中点击 **确认写入**。
 
 ![添加 HR 系统来源：填写接口地址和密钥，测试连接成功](/assets/develop/plugins/user-sync-hr-source-zh.webp)
 
 **完成的标志**：在空应用中，预览显示新建 4 个部门和 7 个用户；写入后再次同步，页面显示“数据已是最新”。
 
-示例数据包含没有邮箱、共用邮箱、用户名不合规则和已离职的员工，可以对照预览中的说明查看处理结果。上述命令会修改模板的 `package.json`、插件注册文件和锁文件，提交代码前请还原。
+示例数据包含没有邮箱、共用邮箱、用户名不合规则和已离职的员工，可以对照预览中的说明查看处理结果。上述步骤会修改模板的 `package.json`、插件注册文件、`server/app.ts` 和锁文件，提交代码前请还原，并删除 `server/hr-example`。
 
 ## 创建来源插件
 
@@ -310,7 +319,7 @@ issues: [{ item: '研发部 / 王芳', code: 'UNREADABLE' }];
 
 ## 测试与验证
 
-自动化测试可以启动一个本地 HTTP 服务代替外部系统，参考 [HR 示例的测试](https://github.com/nocobase/nocobase/blob/9fe0d7d5a8ae8569c3a360ef163f09f36e359456/packages/examples/app-plugin-user-sync-example/tests/hr-source.test.ts)。至少覆盖：
+自动化测试可以启动一个本地 HTTP 服务代替外部系统，参考 [HR 示例的测试](https://github.com/nocobase/nocobase/blob/914da4ef1a5e417119059f67aee44e7455bd9e41/packages/plugins/app-plugin-user-sync/tests/server/hr-example.test.ts)。至少覆盖：
 
 - 正确和错误的密钥、无法连接、返回格式错误；
 - 只同步用户、只同步部门；

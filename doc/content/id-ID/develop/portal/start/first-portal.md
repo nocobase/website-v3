@@ -74,11 +74,7 @@ import {
   portalSurface,
 } from '@nocobase/app-plugin-multi-portal/shared';
 import manifest from '../../package.json' with { type: 'json' };
-import {
-  MATERIALS_RESOURCE,
-  OVERVIEW_RESOURCE,
-  PORTAL_ID,
-} from '../access.js';
+import { MATERIALS_RESOURCE, OVERVIEW_RESOURCE, PORTAL_ID } from '../access.js';
 
 export class PortalProvider extends ServiceProvider<AppPluginApplication> {
   public readonly name: string = '@nocobase/app-portal-inventory';
@@ -174,7 +170,10 @@ const routes: AppApiRouteContribution<AppPluginApplication> =
             operationId: 'inventoryGetSummary',
             summary: 'Ambil ringkasan portal',
             description: `Memerlukan aksi view pada ${OVERVIEW_RESOURCE}.`,
-            responses: { 200: dataResponse(summarySchema), ...apiErrorResponses },
+            responses: {
+              200: dataResponse(summarySchema),
+              ...apiErrorResponses,
+            },
           }),
           (c) => c.json({ data: { portal: c.var.portal.id } }),
         )
@@ -210,12 +209,47 @@ export default routes;
 
 ## 4. Tambahkan halaman Materials, rute, dan terjemahan
 
-Templat `minimal` tidak mendeklarasikan `@tanstack/react-query`, `lucide-react`, atau `react` terlebih dahulu di `peerDependencies`. Sebelum menambahkan impor halaman dan ikon, deklarasikan ketiga paket tersebut di `packages/app-portal-inventory/package.json` di bawah `peerDependencies` (sesuaikan dengan versi aplikasi) lalu jalankan `pnpm install` dari root aplikasi.
+Daftar di halaman ini menggunakan `DataTable`, komponen yang diwajibkan pemeriksaan portal untuk daftar data. Portal hanya mengimpor komponen dari paketnya sendiri, jadi salin `DataTable` beserta komponen yang dibutuhkannya dari aplikasi:
+
+```bash
+mkdir -p packages/app-portal-inventory/client/components/ui
+cp -R client/components/data-table packages/app-portal-inventory/client/components/
+cp client/components/{brand-loading-mark.tsx,brand-mark-geometry.ts,list-feedback.tsx,loading.tsx,pending-button.tsx} \
+  packages/app-portal-inventory/client/components/
+cp client/components/ui/{alert,button,drawer,dropdown-menu,empty,input-group,input,popover,select,table,textarea}.tsx \
+  packages/app-portal-inventory/client/components/ui/
+```
+
+Komponen yang disalin adalah berkas sumber shadcn/ui yang mengekspor varian bersama komponen dan tidak menuliskan tipe kembalian secara eksplisit. Izinkan keduanya di paket portal. Ganti isi `packages/app-portal-inventory/oxlint.config.ts` dengan kode berikut, yang menerapkan pengecualian yang sama seperti di aplikasi:
+
+```ts
+import {
+  createClientLibraryConfig,
+  createShadcnRegistryConfig,
+} from '@nocobase/dev-config/oxlint';
+
+export default createClientLibraryConfig({
+  overrides: createShadcnRegistryConfig(),
+});
+```
+
+Lalu tambahkan `isolatedDeclarations` ke `compilerOptions` di `packages/app-portal-inventory/tsconfig.json` dan pertahankan opsi lainnya:
+
+```json
+{
+  "compilerOptions": {
+    "isolatedDeclarations": false
+  }
+}
+```
+
+Selanjutnya, deklarasikan paket klien yang diimpor oleh halaman dan komponen tersebut. Di `packages/app-portal-inventory/package.json`, tambahkan `@base-ui/react`, `@tanstack/react-query`, `@tanstack/react-table`, `class-variance-authority`, `cn`, `lucide-react`, `react`, dan `react-router` ke `peerDependencies`, dengan menyalin setiap rentang versi dari `package.json` di root aplikasi. Kemudian jalankan `pnpm install` dari root aplikasi.
 
 Buat `packages/app-portal-inventory/client/pages/materials.tsx`, menggunakan `usePortalApi()` dan `api.portalQueryKey('materials')` bersama TanStack Query:
 
 ```tsx
 import type { ReactElement } from 'react';
+import type { ColumnDef } from '@tanstack/react-table';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from '@nocobase/i18n/client';
 import {
@@ -223,6 +257,7 @@ import {
   usePortalApi,
 } from '@nocobase/app-plugin-multi-portal/client/layout';
 import { PortalPage } from '@nocobase/app-plugin-multi-portal/client/page';
+import { DataTable } from '#components/data-table/data-table';
 
 interface Material {
   readonly id: string;
@@ -247,7 +282,17 @@ export default function MaterialsPage(): ReactElement | null {
 
   if (!portal) return null;
 
-  const items = data?.data ?? [];
+  const columns: ColumnDef<Material>[] = [
+    { accessorKey: 'name', header: t('name') },
+    { accessorKey: 'sku', header: t('sku') },
+    {
+      accessorKey: 'quantity',
+      header: t('quantity'),
+      cell: ({ row }) => (
+        <span className='tabular-nums'>{row.original.quantity}</span>
+      ),
+    },
+  ];
 
   return (
     <PortalPage portal={portal} title={t('materials')}>
@@ -260,20 +305,12 @@ export default function MaterialsPage(): ReactElement | null {
           {t('loadFailed')}
         </p>
       ) : (
-        <ul className='space-y-2'>
-          {items.map((item) => (
-            <li
-              key={item.id}
-              className='flex items-center justify-between rounded-lg border px-4 py-3 text-sm'
-            >
-              <span>
-                <span className='font-medium'>{item.name}</span>{' '}
-                <span className='text-muted-foreground'>({item.sku})</span>
-              </span>
-              <span className='tabular-nums'>{item.quantity}</span>
-            </li>
-          ))}
-        </ul>
+        <DataTable
+          columns={columns}
+          data={data.data}
+          getRowId={(item) => item.id}
+          pagination={false}
+        />
       )}
     </PortalPage>
   );
@@ -317,7 +354,7 @@ const routes: AppClientRouteContribution = definePortalRoutes({
 export default routes;
 ```
 
-Perbarui `packages/app-portal-inventory/client/locales/index.ts` untuk menambahkan terjemahan `materials`, `loading`, dan `loadFailed` sambil tetap mendaftarkan semua 12 kunci locale yang didukung untuk `locales check` (lengkapi locale sisanya sebelum rilis produksi):
+Perbarui `packages/app-portal-inventory/client/locales/index.ts` untuk menambahkan terjemahan judul halaman, status pemuatan, dan judul kolom sambil tetap mendaftarkan semua 12 kunci locale yang didukung untuk `locales check` (lengkapi locale sisanya sebelum rilis produksi):
 
 ```ts
 import type { LocaleLoaders } from '@nocobase/i18n';
@@ -345,6 +382,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: 'Materials',
     loading: 'Loading materials…',
     loadFailed: 'Could not load materials. Please try again.',
+    name: 'Name',
+    sku: 'SKU',
+    quantity: 'Quantity',
   },
   'zh-CN': {
     overview: '概览',
@@ -353,6 +393,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: '物料清单',
     loading: '正在加载物料…',
     loadFailed: '物料加载失败，请重试。',
+    name: '名称',
+    sku: 'SKU',
+    quantity: '库存数量',
   },
   'ja-JP': {
     overview: '概要',
@@ -361,6 +404,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: '資材一覧',
     loading: '資材を読み込み中…',
     loadFailed: '資材を読み込めませんでした。再試行してください。',
+    name: '名称',
+    sku: 'SKU',
+    quantity: '在庫数',
   },
 };
 

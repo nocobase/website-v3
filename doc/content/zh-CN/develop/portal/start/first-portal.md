@@ -74,11 +74,7 @@ import {
   portalSurface,
 } from '@nocobase/app-plugin-multi-portal/shared';
 import manifest from '../../package.json' with { type: 'json' };
-import {
-  MATERIALS_RESOURCE,
-  OVERVIEW_RESOURCE,
-  PORTAL_ID,
-} from '../access.js';
+import { MATERIALS_RESOURCE, OVERVIEW_RESOURCE, PORTAL_ID } from '../access.js';
 
 export class PortalProvider extends ServiceProvider<AppPluginApplication> {
   public readonly name: string = '@nocobase/app-portal-inventory';
@@ -174,7 +170,10 @@ const routes: AppApiRouteContribution<AppPluginApplication> =
             operationId: 'inventoryGetSummary',
             summary: 'Get the portal summary',
             description: `Requires the ${OVERVIEW_RESOURCE} view action.`,
-            responses: { 200: dataResponse(summarySchema), ...apiErrorResponses },
+            responses: {
+              200: dataResponse(summarySchema),
+              ...apiErrorResponses,
+            },
           }),
           (c) => c.json({ data: { portal: c.var.portal.id } }),
         )
@@ -210,12 +209,47 @@ export default routes;
 
 ## 4. 添加物料页面、路由与语言资源
 
-`minimal` 骨架默认不会预先在 `peerDependencies` 中写入 `@tanstack/react-query`、`lucide-react` 与 `react`。由于新页面会使用 `useQuery` 和图标组件，先在 `packages/app-portal-inventory/package.json` 的 `peerDependencies` 中添加这三项（版本范围与 App 根 `package.json` 保持一致），并在 App 根目录运行 `pnpm install`。
+本页的列表使用 `DataTable`，这也是门户检查对记录列表的要求。门户只能从自己的包中导入组件，因此先从 App 复制 `DataTable` 及其依赖的组件：
+
+```bash
+mkdir -p packages/app-portal-inventory/client/components/ui
+cp -R client/components/data-table packages/app-portal-inventory/client/components/
+cp client/components/{brand-loading-mark.tsx,brand-mark-geometry.ts,list-feedback.tsx,loading.tsx,pending-button.tsx} \
+  packages/app-portal-inventory/client/components/
+cp client/components/ui/{alert,button,drawer,dropdown-menu,empty,input-group,input,popover,select,table,textarea}.tsx \
+  packages/app-portal-inventory/client/components/ui/
+```
+
+这些组件是 shadcn/ui 源码，会在同一文件中同时导出组件和样式变体，也没有显式标注返回类型，需要在门户包中放行这两种写法。将 `packages/app-portal-inventory/oxlint.config.ts` 替换为以下内容，沿用 App 自身的例外规则：
+
+```ts
+import {
+  createClientLibraryConfig,
+  createShadcnRegistryConfig,
+} from '@nocobase/dev-config/oxlint';
+
+export default createClientLibraryConfig({
+  overrides: createShadcnRegistryConfig(),
+});
+```
+
+再在 `packages/app-portal-inventory/tsconfig.json` 的 `compilerOptions` 中加入 `isolatedDeclarations`，其余选项保持不变：
+
+```json
+{
+  "compilerOptions": {
+    "isolatedDeclarations": false
+  }
+}
+```
+
+接着声明页面和这些组件用到的客户端依赖：在 `packages/app-portal-inventory/package.json` 的 `peerDependencies` 中添加 `@base-ui/react`、`@tanstack/react-query`、`@tanstack/react-table`、`class-variance-authority`、`cn`、`lucide-react`、`react` 与 `react-router`，版本范围照抄 App 根 `package.json`，然后在 App 根目录运行 `pnpm install`。
 
 新增 `packages/app-portal-inventory/client/pages/materials.tsx`，通过 `usePortalApi()` 请求门户业务接口，并用 `api.portalQueryKey('materials')` 隔离 TanStack Query 缓存键：
 
 ```tsx
 import type { ReactElement } from 'react';
+import type { ColumnDef } from '@tanstack/react-table';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from '@nocobase/i18n/client';
 import {
@@ -223,6 +257,7 @@ import {
   usePortalApi,
 } from '@nocobase/app-plugin-multi-portal/client/layout';
 import { PortalPage } from '@nocobase/app-plugin-multi-portal/client/page';
+import { DataTable } from '#components/data-table/data-table';
 
 interface Material {
   readonly id: string;
@@ -247,7 +282,17 @@ export default function MaterialsPage(): ReactElement | null {
 
   if (!portal) return null;
 
-  const items = data?.data ?? [];
+  const columns: ColumnDef<Material>[] = [
+    { accessorKey: 'name', header: t('name') },
+    { accessorKey: 'sku', header: t('sku') },
+    {
+      accessorKey: 'quantity',
+      header: t('quantity'),
+      cell: ({ row }) => (
+        <span className='tabular-nums'>{row.original.quantity}</span>
+      ),
+    },
+  ];
 
   return (
     <PortalPage portal={portal} title={t('materials')}>
@@ -260,20 +305,12 @@ export default function MaterialsPage(): ReactElement | null {
           {t('loadFailed')}
         </p>
       ) : (
-        <ul className='space-y-2'>
-          {items.map((item) => (
-            <li
-              key={item.id}
-              className='flex items-center justify-between rounded-lg border px-4 py-3 text-sm'
-            >
-              <span>
-                <span className='font-medium'>{item.name}</span>{' '}
-                <span className='text-muted-foreground'>({item.sku})</span>
-              </span>
-              <span className='tabular-nums'>{item.quantity}</span>
-            </li>
-          ))}
-        </ul>
+        <DataTable
+          columns={columns}
+          data={data.data}
+          getRowId={(item) => item.id}
+          pagination={false}
+        />
       )}
     </PortalPage>
   );
@@ -317,7 +354,7 @@ const routes: AppClientRouteContribution = definePortalRoutes({
 export default routes;
 ```
 
-更新 `packages/app-portal-inventory/client/locales/index.ts`，为新增的 `materials`、`loading` 与 `loadFailed` 键补充翻译（保留 12 种支持语言键以通过语言一致性检查，对外发布前再补齐其余语种文案）：
+更新 `packages/app-portal-inventory/client/locales/index.ts`，补充页面标题、加载状态和列标题的翻译（保留 12 种支持语言键以通过语言一致性检查，对外发布前再补齐其余语种文案）：
 
 ```ts
 import type { LocaleLoaders } from '@nocobase/i18n';
@@ -345,6 +382,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: 'Materials',
     loading: 'Loading materials…',
     loadFailed: 'Could not load materials. Please try again.',
+    name: 'Name',
+    sku: 'SKU',
+    quantity: 'Quantity',
   },
   'zh-CN': {
     overview: '概览',
@@ -353,6 +393,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: '物料清单',
     loading: '正在加载物料…',
     loadFailed: '物料加载失败，请重试。',
+    name: '名称',
+    sku: 'SKU',
+    quantity: '库存数量',
   },
   'ja-JP': {
     overview: '概要',
@@ -361,6 +404,9 @@ const messages: Record<string, Record<string, string>> = {
     materials: '資材一覧',
     loading: '資材を読み込み中…',
     loadFailed: '資材を読み込めませんでした。再試行してください。',
+    name: '名称',
+    sku: 'SKU',
+    quantity: '在庫数',
   },
 };
 

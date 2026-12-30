@@ -13,6 +13,14 @@ Di folder kosong atau ruang kerja aplikasi Enterprise yang sudah ada, minta agen
 > [!NOTE] Hindari deklarasi NOCOBASE_TENANT_ID ganda
 > Kapabilitas `tenant` mendeklarasikan `NOCOBASE_TENANT_ID` secara otomatis—hapus deklarasi manual sebelumnya agar proses startup tidak gagal. Platform memvalidasi deklarasi ini saat unggah dan menolak arsip yang tidak menyertakannya.
 
+Templat Enterprise standar `tenant` mencakup tenant yang **dihosting platform**: sinkronisasi lisensi online, Platform SSO, pemberian lisensi portal secara langsung, dan peningkatan versi. Fitur platform berikut juga bergantung pada dukungan protokol terkait di versi aplikasi. Templat saat ini belum menyertakannya, jadi implementasikan dan verifikasi sebelum menawarkannya kepada pelanggan:
+
+- **Deployment privat**: mengimpor dan memvalidasi lisensi offline
+- **Reset kata sandi admin awal**: menerapkan reset kata sandi admin lokal yang dikirim platform
+- **Pemecahan masalah hanya-baca**: menerima akses hanya-baca yang diaudit dari staf platform
+- **Pengguna aktif 7 hari**: melaporkan jumlahnya saat sinkronisasi lisensi
+- **Isolasi keluar untuk tenant uji**: mendeklarasikan `NOCOBASE_TEST_COPY` dan memblokir pesan keluar serta panggilan eksternal saat variabel itu disetel
+
 ## Memisahkan modul jual dengan Multi-portal
 
 Untuk menjual modul bisnis per kontrak dan mengaktifkan modul tambahan secara langsung, minta agen coding Anda mengaktifkan [Multi-portal](../multi-portal.md) **setelah** mengaktifkan `tenant`, lalu tambahkan setiap modul sebagai portal (lihat [Multi-portal](../multi-portal.md) untuk cara membuat dan mengembangkan portal). Ikuti tiga aturan rilis untuk Multi-tenant Platform berikut:
@@ -62,15 +70,19 @@ Saat bekerja tanpa agen coding atau menyiapkan pipeline CI:
    ```bash
    # Proyek baru
    pnpm create @nocobase/app@beta my-tenant-app --template tenant --template-tag beta
-   cd my-tenant-app && pnpm nocobase config init && pnpm nocobase config check
+   cd my-tenant-app && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
 
    # Aplikasi Enterprise yang sudah ada
    pnpm app:enable tenant && pnpm app:enable tenant --apply
-   pnpm install && pnpm nocobase config init && pnpm nocobase config check
+   pnpm install && pnpm nocobase config init --dialect sqlite && pnpm nocobase config check
    ```
+
+   `--dialect` memilih database target dan memindahkan driver-nya ke `dependencies` root agar ikut dikemas dalam arsip. Contoh ini menggunakan `sqlite`; ganti dengan `postgres`, `mysql`, atau database lain sesuai kebutuhan. Tanpa opsi ini, skrip dan CI berhenti dengan `DIALECT_REQUIRED`. Untuk database selain SQLite, isi `database.connections.main` di `config.yml` sebelum menjalankan `config check`. Jika aplikasi yang ada sudah memiliki `config.yml`, masukkan database yang sedang digunakan.
+
 2. **Mengaktifkan Multi-portal dan membuat kerangka portal**:
    ```bash
    pnpm app:enable multi-portal && pnpm app:enable multi-portal --apply
+   pnpm install
    pnpm create @nocobase/portal@beta inventory \
      --title 'en-US=Spare Parts' --title 'zh-CN=备件库存' --icon Warehouse
    ```

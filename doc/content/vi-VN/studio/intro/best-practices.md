@@ -105,42 +105,42 @@ Quy trình phát triển hằng ngày diễn ra theo ba bước rõ ràng (xem [
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Nguyên tắc 01</span>
-      <div class="sbp-rule-title">Không bỏ sót ngữ cảnh</div>
+      <div class="sbp-rule-title">Mô tả tự đầy đủ, không còn TBD — làm rõ phân quyền và trường hợp biên</div>
     </div>
-    <p>Mỗi nhiệm vụ thực thi độc lập và không thể đoán ra các quyết định ngầm trong phiên trao đổi nếu chúng không được viết vào nhiệm vụ.</p>
+    <p>Mỗi nhiệm vụ thực thi độc lập và không nhớ các thỏa thuận ngầm trong phiên trao đổi. Chốt mọi quyết định (không còn TBD) trước khi chạy, nêu rõ <strong>phân quyền, tác động lên dữ liệu cũ, phần ngoài phạm vi (Out of Scope) và tiêu chí nghiệm thu kiểm chứng được</strong>.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Nên</span>Viết mô tả tự đầy đủ: mục tiêu, phạm vi, phần không làm và tiêu chí nghiệm thu.</div>
-      <div><span class="sbp-no">Tránh</span>Chỉ viết một dòng tiêu đề rồi kỳ vọng nhiệm vụ tự suy đoán quy tắc và ràng buộc.</div>
+      <div><span class="sbp-ok">Nên</span>Viết đầy đủ mục tiêu, phạm vi, quy tắc phân quyền/dữ liệu cũ và tiêu chí kiểm thử được ngay trong nội dung nhiệm vụ.</div>
+      <div><span class="sbp-no">Tránh</span>Chỉ ghi một dòng tiêu đề hoặc luồng thuận lợi rồi để bỏ ngỏ các câu hỏi cho nhiệm vụ tự đoán.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Nguyên tắc 02</span>
-      <div class="sbp-rule-title">Chốt kế hoạch không còn điểm mở; tránh tài liệu cồng kềnh &amp; ZIP</div>
+      <div class="sbp-rule-title">Đọc mã nguồn hiện có trước khi thiết kế, ưu tiên tái sử dụng năng lực sẵn có</div>
     </div>
-    <p>Chốt mọi quyết định, không để lại mục TBD nào trước khi khởi chạy. Ghi thẳng logic cốt lõi, quy tắc trường dữ liệu và tiêu chí nghiệm thu vào nội dung nhiệm vụ, tối đa đính kèm thêm một nguyên mẫu gọn nhẹ.</p>
+    <p>Chọn đúng dự án trong <strong>My Sessions</strong> và để Agent kiểm tra bảng dữ liệu, thành phần cùng năng lực có sẵn (như phân quyền, phê duyệt, lưu trữ tệp) trước khi chốt phương án — bảo đảm khớp kiến trúc thực tế thay vì làm lại từ đầu.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Nên</span>Đưa kế hoạch đã chốt trực tiếp vào nội dung nhiệm vụ (không TBD) + nguyên mẫu một trang gọn nhẹ.</div>
-      <div><span class="sbp-no">Tránh</span>Khởi chạy khi còn câu hỏi bỏ ngỏ hoặc thả tài liệu hàng chục trang hay tệp <code>.zip</code> vào nhiệm vụ.</div>
+      <div><span class="sbp-ok">Nên</span>Nhờ Agent trong phiên rà soát mã nguồn hiện tại và chỉ ra các phân hệ tái sử dụng được trước khi chốt kế hoạch.</div>
+      <div><span class="sbp-no">Tránh</span>Thiết kế mà không chọn dự án hoặc tự đoán tên API, bảng dữ liệu theo trí nhớ.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Nguyên tắc 03</span>
-      <div class="sbp-rule-title">Không dán trực tiếp liên kết bên ngoài</div>
+      <div class="sbp-rule-title">Tóm lược tài liệu trong My Sessions; tránh tài liệu đồ sộ, ZIP và liên kết bị chặn</div>
     </div>
-    <p>Môi trường chạy cô lập không có phiên đăng nhập cá nhân của bạn để đọc các liên kết hạn chế quyền, và tài liệu ngoài cũng có thể thay đổi theo thời gian.</p>
+    <p>Môi trường chạy cô lập không có phiên đăng nhập cá nhân của bạn để mở liên kết hạn chế quyền và tài liệu ngoài cũng dễ thay đổi; PRD hàng chục trang hay tệp <code>.zip</code> cũng làm loãng ràng buộc chính và dễ gây hiểu sai.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Nên</span>Đọc và tóm lược tài liệu ngoài trong <strong>My Sessions</strong> trước rồi dán kết luận đã chốt vào nội dung nhiệm vụ.</div>
-      <div><span class="sbp-no">Tránh</span>Dán URL wiki, tài liệu hoặc Figma làm đặc tả duy nhất của nhiệm vụ.</div>
+      <div><span class="sbp-ok">Nên</span>Đọc và tiêu hóa tài liệu ngoài, bản thiết kế hay tệp nén trong <strong>My Sessions</strong> trước rồi dán kết luận cô đọng đã chốt vào nhiệm vụ.</div>
+      <div><span class="sbp-no">Tránh</span>Đính kèm PRD đồ sộ hay tệp <code>.zip</code>, hoặc chỉ dán URL wiki, tài liệu, Figma làm đặc tả duy nhất.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Nguyên tắc 04</span>
-      <div class="sbp-rule-title">Tuân thủ quy ước frontend sẵn có của dự án trong nguyên mẫu</div>
+      <div class="sbp-rule-title">Dựng nguyên mẫu gọn nhẹ trước cho thay đổi giao diện và theo quy ước dự án</div>
     </div>
-    <p>Đồng bộ nguyên mẫu với hệ thống giao diện sẵn có của dự án ngay từ đầu để tránh lệch phong cách, tự tạo thành phần trùng lặp hoặc phải làm lại. Với ứng dụng NocoBase, thường tái sử dụng:</p>
+    <p>Bố cục trang và tương tác phức tạp rất khó thống nhất chỉ bằng chữ — khi có thay đổi UI, hãy tạo trước nguyên mẫu HTML một trang gọn nhẹ trong <strong>My Sessions</strong> và căn theo hệ thống giao diện sẵn có của dự án. Với ứng dụng NocoBase, thường tái sử dụng:</p>
     <div class="sbp-pills" aria-label="Ví dụ quy ước frontend của dự án">
       <span class="sbp-pill">Thành phần shadcn/ui</span>
       <span class="sbp-pill">Token chủ đề ngữ nghĩa</span>
@@ -149,8 +149,8 @@ Quy trình phát triển hằng ngày diễn ra theo ba bước rõ ràng (xem [
       <span class="sbp-pill">Dùng Dialog / Sheet nhất quán</span>
     </div>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Nên</span>Tái sử dụng bố cục, thành phần chuẩn và token giao diện sẵn có để giảm sai lệch và công sức làm lại.</div>
-      <div><span class="sbp-no">Tránh</span>Tự sáng tạo kiểu dáng riêng xung đột với phần còn lại của ứng dụng.</div>
+      <div><span class="sbp-ok">Nên</span>Chốt bố cục bằng nguyên mẫu một trang tái sử dụng thành phần và token sẵn có để giảm sai lệch và làm lại.</div>
+      <div><span class="sbp-no">Tránh</span>Mô tả giao diện phức tạp hoàn toàn bằng chữ hoặc tự chế kiểu dáng xung đột với phần còn lại của ứng dụng.</div>
     </div>
   </div>
 </div>

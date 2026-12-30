@@ -105,42 +105,42 @@ metaDescription: 明确「我的会话」与「我的任务」的分工，理解
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">注意 01</span>
-      <div class="sbp-rule-title">上下文不能有遗漏</div>
+      <div class="sbp-rule-title">上下文自包含、无「待确认」，补齐权限与边界</div>
     </div>
-    <p>任务是独立执行的子 Agent，它不会自动补全你在会话里口头约定、但未写入任务说明的背景信息。</p>
+    <p>任务是独立执行的子 Agent，不会记住会话里的口头约定。启动前把方案全部确定、不留「待确认 / TBD」项，并重点补齐最容易遗漏的<strong>权限边界、存量数据影响、不做事项（Out of Scope）和可验证的验收标准</strong>。</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">推荐</span>目标背景、改动范围、边界/不做事项、验收标准全部自包含写进任务。</div>
-      <div><span class="sbp-no">避免</span>只写一句话标题，指望任务自己猜出前置条件和业务口径。</div>
+      <div><span class="sbp-ok">推荐</span>目标、改动范围、权限与存量数据规则、可测验收标准全部自包含写入任务正文。</div>
+      <div><span class="sbp-no">避免</span>只写一句话标题或正常流程，带着「待确认」启动任务让 Agent 自行猜测边界。</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">注意 02</span>
-      <div class="sbp-rule-title">实施方案写清无「待确认」，<span style="white-space:nowrap">拒绝大文档与 ZIP</span></div>
+      <div class="sbp-rule-title">先读现有代码定方案，优先复用已有能力</div>
     </div>
-    <p>开始任务前，方案必须全部确定、不留任何「待确认 / TBD」项，并把核心逻辑、字段规则与验收标准直接写在任务描述正文里；视觉或交互可附一份简易原型。</p>
+    <p>在「我的会话」选定目标项目，先让 Agent 读取现有表结构、组件与内置能力（如权限、审批、文件存储），再基于真实架构敲定改动方案，避免脱离现状凭空设计或重复造轮子。</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">推荐</span>正文写清已确定的实施方案（无待确认项）+ 轻量单页原型附件，确认无歧义再开始任务。</div>
-      <div><span class="sbp-no">避免</span>带着「待定 / 待确认」启动任务，或直接附带几十页文档附件 / <code>.zip</code> 压缩包让任务自行整理。</div>
+      <div><span class="sbp-ok">推荐</span>先让会话 Agent 查清项目现状、指出可复用的现有模块，再共同确定改动路径。</div>
+      <div><span class="sbp-no">避免</span>不选项目直接口述方案，或凭印象指定接口与表结构，导致方案与现有架构冲突。</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">注意 03</span>
-      <div class="sbp-rule-title">不要直接给外部链接</div>
+      <div class="sbp-rule-title">先在会话消化提炼，拒绝大文档、ZIP 与受限外链</div>
     </div>
-    <p>独立执行环境往往没有你的个人登录权限，无法稳定读取受限外链；且外链内容可能随时变动，导致执行依据失真。</p>
+    <p>独立运行环境没有你的个人登录态，无法稳定读取受限外链，外链内容也可能随时变动；几十页原始文档或 <code>.zip</code> 压缩包同样会稀释关键约束、增加误读风险。</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">推荐</span>先在「我的会话」消化外部资料，将确认结论直接提炼写入任务描述。</div>
-      <div><span class="sbp-no">避免</span>任务描述里只贴语雀 / 飞书 / Figma / 外部文档链接让 Agent 自己看。</div>
+      <div><span class="sbp-ok">推荐</span>先在「我的会话」消化外部文档、设计稿或压缩包，将确认后的精炼结论写入任务正文。</div>
+      <div><span class="sbp-no">避免</span>任务描述里直接附带几十页 PRD / <code>.zip</code> 包，或只贴语雀 / 飞书 / Figma 链接让 Agent 自己看。</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">注意 04</span>
-      <div class="sbp-rule-title">原型设计遵循项目既有前端规范</div>
+      <div class="sbp-rule-title">涉及界面先出轻量原型，并遵循项目既有前端规范</div>
     </div>
-    <p>原型阶段就与项目现有的界面体系对齐，避免落地时出现样式割裂、重复造组件或反复返工。以 NocoBase 应用为例，通常复用以下约定：</p>
+    <p>页面布局与复杂交互很难靠纯文字说清——涉及界面改动时，先在「我的会话」生成单页 HTML 原型确认效果，并从原型阶段对齐项目既有界面体系。以 NocoBase 应用为例，通常复用以下约定：</p>
     <div class="sbp-pills" aria-label="项目前端规范示例">
       <span class="sbp-pill">shadcn/ui 组件</span>
       <span class="sbp-pill">语义化主题 Token</span>
@@ -149,8 +149,8 @@ metaDescription: 明确「我的会话」与「我的任务」的分工，理解
       <span class="sbp-pill">弹窗 / 抽屉规范</span>
     </div>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">推荐</span>复用项目既有布局、组件库与主题 Token 出简易原型，减少从原型到实现的偏差与返工。</div>
-      <div><span class="sbp-no">避免</span>脱离项目规范另行设计定制样式，导致实现与现有界面风格冲突。</div>
+      <div><span class="sbp-ok">推荐</span>先用轻量单页原型对齐布局与交互，并复用项目既有组件和主题 Token，减少落地偏差。</div>
+      <div><span class="sbp-no">避免</span>纯靠文字盲写复杂界面，或脱离项目规范另行设计定制样式导致返工。</div>
     </div>
   </div>
 </div>

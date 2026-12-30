@@ -105,42 +105,42 @@ metaDescription: マイセッションとマイタスクの役割分担、所要
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">注意 01</span>
-      <div class="sbp-rule-title">コンテキストを漏らさない</div>
+      <div class="sbp-rule-title">コンテキストを完結させ未確認事項ゼロに、権限と境界を明記する</div>
     </div>
-    <p>タスクは独立して動作するサブエージェントであり、会話の中で暗黙に合意した前提を自動で補完することはできません。</p>
+    <p>タスクは独立して動くサブエージェントであり、会話中の暗黙の合意を引き継ぎません。開始前にすべての判断を確定させ（TBD ゼロ）、見落としやすい<strong>権限境界、既存データへの影響、対象外（Out of Scope）、検証可能な検収基準</strong>まで本文へ明記します。</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">推奨</span>目的・対象範囲・対象外・検収基準までタスク説明だけで完結するよう明記する。</div>
-      <div><span class="sbp-no">回避</span>短いタイトルだけ書き、前提条件や業務ルールをエージェントの推測に任せる。</div>
+      <div><span class="sbp-ok">推奨</span>目的・対象範囲・権限や既存データの扱い・検証可能な検収基準をタスク本文だけで完結させる。</div>
+      <div><span class="sbp-no">回避</span>短いタイトルや正常系だけ書き、未確定事項を残したままエージェントの推測に任せる。</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">注意 02</span>
-      <div class="sbp-rule-title">実装方針を未確認事項なしで書き切り、巨大な資料や ZIP を避ける</div>
+      <div class="sbp-rule-title">まず既存コードを読んでから設計し、既存機能を優先再利用する</div>
     </div>
-    <p>開始前にすべての判断を確定させ、「要確認 / TBD」を残さないこと。主要ロジック、項目ルール、検収基準は本文へ直接記載し、UI 補足は軽量な簡易プロトタイプにとどめます。</p>
+    <p><strong>マイセッション</strong>で対象プロジェクトを選び、既存のテーブル構造・コンポーネント・組み込み機能（権限、承認、ファイルストレージなど）をエージェントに確認させてから変更方針を固めます。現状と乖離した設計や車輪の再発明を防げます。</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">推奨</span>確定済みの実装方針を本文へ構造化して記載（TBD ゼロ）＋軽量な単一ページプロトタイプ。</div>
-      <div><span class="sbp-no">回避</span>未確定事項を残したまま開始する、または数十ページの仕様書や <code>.zip</code> を丸投げする。</div>
+      <div><span class="sbp-ok">推奨</span>セッションのエージェントに現状コードと再利用可能なモジュールを確認させたうえで方針を確定する。</div>
+      <div><span class="sbp-no">回避</span>プロジェクトを選ばずに口頭だけで設計したり、記憶頼りに API やテーブルを指定して既存構成と衝突させる。</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">注意 03</span>
-      <div class="sbp-rule-title">外部リンクをそのまま貼らない</div>
+      <div class="sbp-rule-title">外部資料はセッションで消化し、巨大文書・ZIP・制限リンクを避ける</div>
     </div>
-    <p>独立した実行環境は個人のログイン状態を持たず閲覧制限リンクを開けないことが多く、リンク先が後から書き換わるリスクもあります。</p>
+    <p>独立した実行環境は個人のログイン状態を持たず閲覧制限リンクを開けないことが多く、リンク先が後から変わるリスクもあります。数十ページの仕様書や <code>.zip</code> の丸投げも重要条件が埋もれて誤読を招きます。</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">推奨</span>先に<strong>マイセッション</strong>で外部資料を読み解き、確定したルールだけをタスク本文へ書き出す。</div>
-      <div><span class="sbp-no">回避</span>外部 Wiki や Figma などの URL だけを貼ってエージェントに読ませる。</div>
+      <div><span class="sbp-ok">推奨</span>先に<strong>マイセッション</strong>で外部資料やアーカイブを読み解き、確定した要点だけをタスク本文へ書き出す。</div>
+      <div><span class="sbp-no">回避</span>数十ページの PRD や <code>.zip</code> をそのまま添付する、または外部 Wiki や Figma の URL だけを貼る。</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">注意 04</span>
-      <div class="sbp-rule-title">プロトタイプはプロジェクト既存のフロントエンド規約に従う</div>
+      <div class="sbp-rule-title">UI 変更は先に軽量プロトタイプを作り、プロジェクト規約に沿わせる</div>
     </div>
-    <p>設計段階からプロジェクト既存の UI 体系に揃えておけば、実装時のスタイル不整合や作り直しを防げます。NocoBase アプリでは主に次を再利用します。</p>
+    <p>画面構成や複雑な操作は文章だけでは認識がズレやすいため、UI 変更時は先に<strong>マイセッション</strong>で単一ページの HTML プロトタイプを作って合意し、プロジェクト既存の UI 体系に揃えます。NocoBase アプリでは主に次を再利用します。</p>
     <div class="sbp-pills" aria-label="プロジェクトのフロントエンド規約例">
       <span class="sbp-pill">shadcn/ui コンポーネント</span>
       <span class="sbp-pill">セマンティック Token</span>
@@ -149,8 +149,8 @@ metaDescription: マイセッションとマイタスクの役割分担、所要
       <span class="sbp-pill">Dialog / Sheet の一貫した使い分け</span>
     </div>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">推奨</span>既存レイアウト・コンポーネント・テーマ Token を再利用して簡易プロトタイプを作り、実装時のズレと手戻りを減らす。</div>
-      <div><span class="sbp-no">回避</span>プロジェクト規約から外れた独自デザインを描き、既存画面と浮いた実装や手戻りを招く。</div>
+      <div><span class="sbp-ok">推奨</span>軽量な単一ページプロトタイプで配置と操作を先に揃え、既存コンポーネントとテーマ Token を再利用する。</div>
+      <div><span class="sbp-no">回避</span>文章だけで複雑な画面を実装させたり、プロジェクト規約から外れた独自スタイルで手戻りを招く。</div>
     </div>
   </div>
 </div>

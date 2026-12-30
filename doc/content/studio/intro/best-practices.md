@@ -105,42 +105,42 @@ Daily development follows three clear steps (see [PR Previews](../configure/pr-p
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Rule 01</span>
-      <div class="sbp-rule-title">Leave no context out</div>
+      <div class="sbp-rule-title">Keep briefs self-contained with zero TBD—cover permissions and edge cases</div>
     </div>
-    <p>Each task executes independently and cannot guess implicit decisions discussed in a session unless they are written into the task.</p>
+    <p>Each task executes independently and cannot recall implicit session agreements. Settle every decision with zero TBD items before starting, explicitly covering <strong>permissions, impact on existing data, out-of-scope items, and verifiable acceptance criteria</strong>.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Do</span>Make the brief self-contained: goal, scope, non-goals, and acceptance criteria.</div>
-      <div><span class="sbp-no">Avoid</span>Writing a one-line title and expecting the task to infer rules or constraints.</div>
+      <div><span class="sbp-ok">Do</span>Put goals, scope, permission and legacy-data rules, and testable acceptance criteria directly in the brief.</div>
+      <div><span class="sbp-no">Avoid</span>Writing only a one-line title or happy path and leaving open questions for the task to guess.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Rule 02</span>
-      <div class="sbp-rule-title">Finalize the plan with zero open items; skip bulky docs &amp; ZIPs</div>
+      <div class="sbp-rule-title">Read the codebase first and reuse existing capabilities</div>
     </div>
-    <p>Settle every decision with zero TBD items before starting. Write core logic, field rules, and acceptance criteria directly in the body, with at most a lightweight prototype.</p>
+    <p>Select the target project in <strong>My Sessions</strong> and have the Agent inspect existing tables, components, and built-in capabilities (such as permissions, approvals, and file storage) before designing changes—so plans fit the real architecture instead of reinventing wheels.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Do</span>Put the finalized plan directly in the task body (zero TBD) + a lightweight single-page prototype.</div>
-      <div><span class="sbp-no">Avoid</span>Starting with unresolved questions or dropping a huge doc or <code>.zip</code> archive for the task to unpack.</div>
+      <div><span class="sbp-ok">Do</span>Have the session Agent inspect the current codebase and identify reusable modules before finalizing the plan.</div>
+      <div><span class="sbp-no">Avoid</span>Designing without selecting the project or guessing APIs and tables from memory.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Rule 03</span>
-      <div class="sbp-rule-title">Do not paste external links directly</div>
+      <div class="sbp-rule-title">Digest materials in My Sessions; skip bulky docs, ZIPs, and restricted links</div>
     </div>
-    <p>Isolated runtimes lack your personal login session to read restricted links, and external documents can drift over time.</p>
+    <p>Isolated runtimes lack your personal login session to open restricted links, and external docs can drift over time; bulky multi-page PRDs or <code>.zip</code> archives also bury key constraints and invite misreads.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Do</span>Digest external references in <strong>My Sessions</strong> first and paste confirmed conclusions into the task body.</div>
-      <div><span class="sbp-no">Avoid</span>Dropping wiki, doc, or Figma URLs as the task's only specification.</div>
+      <div><span class="sbp-ok">Do</span>Digest external docs, specs, or archives in <strong>My Sessions</strong> first and paste concise confirmed conclusions into the task body.</div>
+      <div><span class="sbp-no">Avoid</span>Attaching huge PRDs or <code>.zip</code> files, or dropping wiki, doc, or Figma URLs as the only specification.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Rule 04</span>
-      <div class="sbp-rule-title">Follow your project's frontend conventions in prototypes</div>
+      <div class="sbp-rule-title">Prototype UI changes first and follow project frontend conventions</div>
     </div>
-    <p>Align prototypes with your existing UI system from the start to avoid mismatched styles, duplicate components, or rework. For NocoBase apps, this typically means reusing:</p>
+    <p>Layouts and complex interactions are hard to align through text alone—generate a lightweight single-page HTML prototype in <strong>My Sessions</strong> first, aligned with your project's UI system. For NocoBase apps, this typically means reusing:</p>
     <div class="sbp-pills" aria-label="Example project frontend conventions">
       <span class="sbp-pill">shadcn/ui primitives</span>
       <span class="sbp-pill">Semantic theme tokens</span>
@@ -149,8 +149,8 @@ Daily development follows three clear steps (see [PR Previews](../configure/pr-p
       <span class="sbp-pill">Consistent Dialog / Sheet usage</span>
     </div>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Do</span>Reuse existing layouts, component primitives, and theme tokens to cut implementation drift and rework.</div>
-      <div><span class="sbp-no">Avoid</span>Inventing bespoke styling that conflicts with the rest of the application.</div>
+      <div><span class="sbp-ok">Do</span>Align layouts with a lightweight single-page prototype reusing existing components and theme tokens to cut rework.</div>
+      <div><span class="sbp-no">Avoid</span>Describing complex UIs purely in text or inventing bespoke styling that conflicts with the rest of the app.</div>
     </div>
   </div>
 </div>

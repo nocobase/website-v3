@@ -105,42 +105,42 @@ Pengembangan harian mengikuti tiga langkah jelas (lihat [Pratinjau PR](../config
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Aturan 01</span>
-      <div class="sbp-rule-title">Jangan tinggalkan konteks apa pun</div>
+      <div class="sbp-rule-title">Deskripsi mandiri tanpa TBD—lengkapi izin dan kasus tepi</div>
     </div>
-    <p>Setiap tugas berjalan mandiri dan tidak dapat menebak kesepakatan tersirat dari sesi jika tidak dituliskan dalam deskripsi tugas.</p>
+    <p>Setiap tugas berjalan mandiri dan tidak mengingat kesepakatan tersirat dalam sesi. Putuskan seluruh hal tanpa butir TBD sebelum mulai, serta cantumkan secara eksplisit <strong>batasan izin, dampak pada data lama, di luar cakupan (Out of Scope), dan kriteria penerimaan yang dapat diuji</strong>.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Lakukan</span>Buat deskripsi mandiri: tujuan, cakupan, di luar cakupan, dan kriteria penerimaan.</div>
-      <div><span class="sbp-no">Hindari</span>Menulis judul satu baris sambil berharap tugas menebak sendiri aturan dan batasannya.</div>
+      <div><span class="sbp-ok">Lakukan</span>Tulis tujuan, cakupan, aturan izin dan data lama, serta kriteria penerimaan terukur langsung di isi tugas.</div>
+      <div><span class="sbp-no">Hindari</span>Hanya menulis judul satu baris atau alur normal lalu menyisakan pertanyaan terbuka untuk ditebak Agen.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Aturan 02</span>
-      <div class="sbp-rule-title">Tuntaskan rencana tanpa butir terbuka; hindari dokumen besar &amp; ZIP</div>
+      <div class="sbp-rule-title">Baca kode yang ada dulu dan utamakan pemakaian ulang kapabilitas bawaan</div>
     </div>
-    <p>Putuskan semua pilihan tanpa menyisakan butir TBD sebelum memulai. Tulis logika inti, aturan kolom, dan kriteria penerimaan langsung di isi tugas, maksimal ditemani prototipe ringan.</p>
+    <p>Pilih proyek tujuan di <strong>My Sessions</strong> lalu minta Agen meninjau tabel, komponen, dan kapabilitas bawaan yang sudah ada (seperti izin, persetujuan, dan penyimpanan berkas) sebelum merancang perubahan—agar rencana cocok dengan arsitektur nyata dan tidak membangun ulang hal yang sudah ada.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Lakukan</span>Cantumkan rencana final langsung di isi tugas (nol TBD) + prototipe satu halaman yang ringan.</div>
-      <div><span class="sbp-no">Hindari</span>Memulai dengan pertanyaan yang belum selesai atau melempar dokumen tebal maupun arsip <code>.zip</code>.</div>
+      <div><span class="sbp-ok">Lakukan</span>Minta Agen sesi memeriksa basis kode terkini dan mengidentifikasi modul yang dapat digunakan ulang sebelum mematangkan rencana.</div>
+      <div><span class="sbp-no">Hindari</span>Merancang tanpa memilih proyek atau menebak API dan tabel berdasarkan ingatan.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Aturan 03</span>
-      <div class="sbp-rule-title">Jangan menempelkan tautan eksternal mentah</div>
+      <div class="sbp-rule-title">Cerna materi di My Sessions; hindari dokumen besar, ZIP, dan tautan terbatas</div>
     </div>
-    <p>Runtime terisolasi tidak memiliki sesi login pribadi Anda untuk membuka tautan terbatas, dan dokumen eksternal bisa berubah sewaktu-waktu.</p>
+    <p>Runtime terisolasi tidak memiliki sesi login pribadi Anda untuk membuka tautan terbatas, dan dokumen eksternal bisa berubah sewaktu-waktu; PRD puluhan halaman atau arsip <code>.zip</code> juga mengubur batasan inti dan memicu salah tafsir.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Lakukan</span>Pahami referensi eksternal di <strong>My Sessions</strong> terlebih dahulu lalu tempelkan kesimpulan final ke isi tugas.</div>
-      <div><span class="sbp-no">Hindari</span>Menempelkan URL wiki, dokumen, atau Figma sebagai satu-satunya spesifikasi tugas.</div>
+      <div><span class="sbp-ok">Lakukan</span>Pahami dokumen eksternal, desain, atau arsip di <strong>My Sessions</strong> terlebih dahulu lalu tempelkan kesimpulan ringkas yang sudah final ke isi tugas.</div>
+      <div><span class="sbp-no">Hindari</span>Melampirkan PRD tebal atau berkas <code>.zip</code>, atau hanya menempelkan URL wiki, dokumen, maupun Figma sebagai spesifikasi.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Aturan 04</span>
-      <div class="sbp-rule-title">Ikuti konvensi frontend proyek pada prototipe</div>
+      <div class="sbp-rule-title">Buat prototipe ringan dulu untuk perubahan UI dan ikuti konvensi proyek</div>
     </div>
-    <p>Selaraskan prototipe dengan sistem UI proyek Anda sejak awal agar terhindar dari gaya yang timpang, komponen duplikat, dan revisi berulang. Untuk aplikasi NocoBase, biasanya menggunakan kembali:</p>
+    <p>Tata letak halaman dan interaksi kompleks sulit disepakati hanya lewat teks—untuk perubahan UI, buat dulu prototipe HTML satu halaman yang ringan di <strong>My Sessions</strong> dan selaraskan dengan sistem UI proyek Anda. Untuk aplikasi NocoBase, biasanya menggunakan kembali:</p>
     <div class="sbp-pills" aria-label="Contoh konvensi frontend proyek">
       <span class="sbp-pill">Komponen shadcn/ui</span>
       <span class="sbp-pill">Token tema semantik</span>
@@ -149,8 +149,8 @@ Pengembangan harian mengikuti tiga langkah jelas (lihat [Pratinjau PR](../config
       <span class="sbp-pill">Penggunaan Dialog / Sheet konsisten</span>
     </div>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Lakukan</span>Gunakan ulang tata letak, komponen standar, dan token tema proyek untuk mengurangi selisih implementasi dan pekerjaan ulang.</div>
-      <div><span class="sbp-no">Hindari</span>Membuat gaya khusus yang bertabrakan dengan bagian lain aplikasi.</div>
+      <div><span class="sbp-ok">Lakukan</span>Selaraskan tata letak lewat prototipe satu halaman yang memakai ulang komponen dan token tema proyek untuk menekan revisi.</div>
+      <div><span class="sbp-no">Hindari</span>Menjelaskan UI kompleks hanya dengan teks atau membuat gaya khusus yang bertabrakan dengan bagian lain aplikasi.</div>
     </div>
   </div>
 </div>

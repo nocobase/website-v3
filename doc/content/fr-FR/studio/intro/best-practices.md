@@ -105,42 +105,42 @@ Le développement quotidien suit trois étapes claires (voir [Aperçus de PR](..
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Règle 01</span>
-      <div class="sbp-rule-title">Ne laisser aucun contexte de côté</div>
+      <div class="sbp-rule-title">Fiche autonome et zéro TBD : préciser permissions et cas limites</div>
     </div>
-    <p>Chaque tâche s'exécute de manière isolée et ne peut pas deviner les décisions implicites d'une session si elles ne figurent pas dans sa description.</p>
+    <p>Chaque tâche s'exécute de manière isolée et ne retient pas les accords implicites d'une session. Tranchez tout point ouvert (zéro TBD) avant le lancement en détaillant <strong>les permissions, l'impact sur les données existantes, le hors-périmètre et des critères d'acceptation vérifiables</strong>.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">À faire</span>Rendre la fiche autonome : objectif, périmètre, hors-périmètre et critères d'acceptation.</div>
-      <div><span class="sbp-no">À éviter</span>Écrire un titre d'une ligne en espérant que la tâche devine les règles et contraintes.</div>
+      <div><span class="sbp-ok">À faire</span>Inclure objectifs, périmètre, règles de permissions et données existantes ainsi que critères testables directement dans la fiche.</div>
+      <div><span class="sbp-no">À éviter</span>N'écrire qu'un titre ou le cas nominal en laissant la tâche deviner les cas limites.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Règle 02</span>
-      <div class="sbp-rule-title">Arrêter le plan sans point ouvert ; éviter les gros documents et archives ZIP</div>
+      <div class="sbp-rule-title">Lire le code existant d'abord et réutiliser les capacités en place</div>
     </div>
-    <p>Tranchez chaque décision sans aucun élément « à confirmer / TBD » avant le démarrage. Rédigez la logique clé, les règles de champs et les critères d'acceptation directement dans le corps de la tâche, avec au plus un prototype léger.</p>
+    <p>Sélectionnez le projet cible dans <strong>My Sessions</strong> et faites inspecter les tables, composants et capacités intégrées (permissions, approbations, stockage de fichiers) avant d'arrêter le plan — pour concevoir selon l'architecture réelle sans réinventer l'existant.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">À faire</span>Mettre le plan finalisé directement dans la tâche (zéro TBD) + un prototype léger sur une page.</div>
-      <div><span class="sbp-no">À éviter</span>Démarrer avec des questions ouvertes ou déposer un gros document ou une archive <code>.zip</code>.</div>
+      <div><span class="sbp-ok">À faire</span>Demander à l'agent de session d'analyser le code actuel et de repérer les modules réutilisables avant de figer le plan.</div>
+      <div><span class="sbp-no">À éviter</span>Concevoir sans sélectionner le projet ou deviner API et tables de mémoire.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Règle 03</span>
-      <div class="sbp-rule-title">Ne pas coller directement de liens externes</div>
+      <div class="sbp-rule-title">Synthétiser en session : éviter gros documents, ZIP et liens restreints</div>
     </div>
-    <p>Les runtimes isolés ne disposent pas de votre session personnelle pour lire des liens protégés, et les documents externes peuvent évoluer au fil du temps.</p>
+    <p>Les runtimes isolés ne disposent pas de votre session personnelle pour lire des liens protégés, et les documents externes évoluent ; déposer des PRD de dizaines de pages ou des archives <code>.zip</code> noie aussi les règles clés et favorise les contresens.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">À faire</span>Synthétiser d'abord les sources externes dans <strong>My Sessions</strong> puis coller les conclusions validées dans la tâche.</div>
-      <div><span class="sbp-no">À éviter</span>Coller des URL de wiki, de documents ou de Figma comme unique spécification.</div>
+      <div><span class="sbp-ok">À faire</span>Digérer d'abord documents, maquettes et archives dans <strong>My Sessions</strong>, puis coller des conclusions concises et validées dans la tâche.</div>
+      <div><span class="sbp-no">À éviter</span>Joindre de lourds PRD ou fichiers <code>.zip</code>, ou coller des URL de wiki/Figma comme unique spécification.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Règle 04</span>
-      <div class="sbp-rule-title">Respecter les conventions frontend du projet dans les prototypes</div>
+      <div class="sbp-rule-title">Prototyper d'abord les changements d'UI selon les conventions du projet</div>
     </div>
-    <p>Alignez les prototypes sur le système d'interface existant de votre projet dès le départ pour éviter les ruptures visuelles, les composants redondants et les reprises. Pour les applications NocoBase, cela implique généralement :</p>
+    <p>Mises en page et interactions complexes se décrivent mal par texte seul — créez d'abord un prototype HTML léger sur une page dans <strong>My Sessions</strong> pour aligner l'interface sur le système existant du projet. Pour les applications NocoBase, cela implique généralement :</p>
     <div class="sbp-pills" aria-label="Exemples de conventions frontend">
       <span class="sbp-pill">Composants shadcn/ui</span>
       <span class="sbp-pill">Tokens de thème sémantiques</span>
@@ -149,8 +149,8 @@ Le développement quotidien suit trois étapes claires (voir [Aperçus de PR](..
       <span class="sbp-pill">Usage cohérent Dialog / Sheet</span>
     </div>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">À faire</span>Réutiliser les mises en page, composants et tokens existants pour limiter les écarts et les reprises.</div>
-      <div><span class="sbp-no">À éviter</span>Inventer un style sur mesure en conflit avec le reste de l'application.</div>
+      <div><span class="sbp-ok">À faire</span>Valider l'agencement via un prototype léger réutilisant composants et tokens existants pour limiter les reprises.</div>
+      <div><span class="sbp-no">À éviter</span>Spécifier une interface complexe uniquement par texte ou inventer un style en conflit avec l'application.</div>
     </div>
   </div>
 </div>

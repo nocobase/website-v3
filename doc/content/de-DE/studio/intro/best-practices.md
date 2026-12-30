@@ -105,42 +105,42 @@ Die tägliche Entwicklung folgt drei klaren Schritten (siehe [PR-Vorschauen](../
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Regel 01</span>
-      <div class="sbp-rule-title">Keinen Kontext auslassen</div>
+      <div class="sbp-rule-title">Eigenständige Beschreibung ohne TBD – Berechtigungen und Grenzen klären</div>
     </div>
-    <p>Jede Aufgabe läuft isoliert und kann implizite Absprachen aus einer Sitzung nicht erraten, wenn sie nicht in der Aufgabe stehen.</p>
+    <p>Jede Aufgabe läuft isoliert und kennt keine unausgesprochenen Absprachen aus einer Sitzung. Legen Sie vor dem Start alles ohne TBD-Punkte fest und nennen Sie explizit <strong>Berechtigungen, Auswirkungen auf Bestandsdaten, Out-of-Scope-Punkte und prüfbare Abnahmekriterien</strong>.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Empfohlen</span>Die Beschreibung vollständig halten: Ziel, Umfang, Nicht-Ziele und Abnahmekriterien.</div>
-      <div><span class="sbp-no">Vermeiden</span>Einen einzeiligen Titel schreiben und erwarten, dass die Aufgabe Regeln selbst errät.</div>
+      <div><span class="sbp-ok">Empfohlen</span>Ziele, Umfang, Berechtigungs- und Bestandsdatenregeln sowie testbare Abnahmekriterien vollständig in die Aufgabe schreiben.</div>
+      <div><span class="sbp-no">Vermeiden</span>Nur einen einzeiligen Titel oder den Normalfall notieren und offene Fragen dem Agenten überlassen.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Regel 02</span>
-      <div class="sbp-rule-title">Plan ohne offene Punkte abschließen; keine riesigen Dokumente oder ZIPs</div>
+      <div class="sbp-rule-title">Zuerst Codebasis lesen und vorhandene Funktionen wiederverwenden</div>
     </div>
-    <p>Klären Sie vor dem Start jede Entscheidung ohne offene TBD-Punkte. Schreiben Sie Kernlogik, Feldregeln und Abnahmekriterien direkt in den Aufgabentext und fügen Sie höchstens einen schlanken Prototyp an.</p>
+    <p>Wählen Sie in <strong>My Sessions</strong> das Zielprojekt aus und lassen Sie den Agenten bestehende Tabellen, Komponenten und eingebaute Funktionen (z. B. Berechtigungen, Freigaben, Dateispeicher) prüfen, bevor Sie Änderungen planen – so passt der Entwurf zur realen Architektur statt das Rad neu zu erfinden.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Empfohlen</span>Den finalen Plan direkt in die Aufgabe schreiben (null TBD) + einen schlanken Einzelseiten-Prototyp.</div>
-      <div><span class="sbp-no">Vermeiden</span>Mit ungeklärten Punkten starten oder umfangreiche Dokumente bzw. <code>.zip</code>-Archive anhängen.</div>
+      <div><span class="sbp-ok">Empfohlen</span>Den Sitzungs-Agenten zuerst den Ist-Zustand und wiederverwendbare Module ermitteln lassen, dann den Plan festlegen.</div>
+      <div><span class="sbp-no">Vermeiden</span>Ohne Projektauswahl planen oder APIs und Tabellen aus dem Gedächtnis vorgeben.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Regel 03</span>
-      <div class="sbp-rule-title">Keine externen Links direkt einfügen</div>
+      <div class="sbp-rule-title">Material in My Sessions verdichten – keine Großdokumente, ZIPs oder geschützten Links</div>
     </div>
-    <p>Isolierte Runtimes haben keinen Zugriff auf Ihre persönliche Anmeldung für geschützte Links, und externe Dokumente können sich nachträglich ändern.</p>
+    <p>Isolierte Runtimes haben keinen Zugriff auf Ihre persönliche Anmeldung für geschützte Links, und externe Dokumente ändern sich oft nachträglich; auch Dutzende Seiten Rohdokumentation oder <code>.zip</code>-Archive verwässern Kernregeln und fördern Fehlinterpretationen.</p>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Empfohlen</span>Externe Quellen zuerst in <strong>My Sessions</strong> auswerten und die bestätigten Ergebnisse in die Aufgabe übernehmen.</div>
-      <div><span class="sbp-no">Vermeiden</span>Wiki-, Dokument- oder Figma-URLs als alleinige Spezifikation einfügen.</div>
+      <div><span class="sbp-ok">Empfohlen</span>Externe Quellen, Entwürfe und Archive zuerst in <strong>My Sessions</strong> auswerten und die bestätigten Kernaussagen in die Aufgabe schreiben.</div>
+      <div><span class="sbp-no">Vermeiden</span>Riesige PRDs oder <code>.zip</code>-Archive anhängen oder Wiki-, Dokument- bzw. Figma-URLs als alleinige Spezifikation einfügen.</div>
     </div>
   </div>
   <div class="sbp-rule">
     <div class="sbp-rule-head">
       <span class="sbp-rule-num">Regel 04</span>
-      <div class="sbp-rule-title">Frontend-Konventionen des Projekts im Prototyp einhalten</div>
+      <div class="sbp-rule-title">Bei UI-Änderungen erst schlanken Prototyp bauen und Projektkonventionen einhalten</div>
     </div>
-    <p>Richten Sie Prototypen von Anfang an am bestehenden UI-System Ihres Projekts aus, um Stilbrüche, doppelte Komponenten und Nacharbeit zu vermeiden. Bei NocoBase-Anwendungen bedeutet das typischerweise:</p>
+    <p>Seitenlayouts und komplexe Interaktionen lassen sich per Text allein kaum abstimmen – erstellen Sie bei UI-Änderungen zuerst einen einseitigen HTML-Prototyp in <strong>My Sessions</strong> und richten Sie ihn am bestehenden UI-System Ihres Projekts aus. Bei NocoBase-Anwendungen bedeutet das typischerweise:</p>
     <div class="sbp-pills" aria-label="Beispielhafte Frontend-Konventionen">
       <span class="sbp-pill">shadcn/ui-Komponenten</span>
       <span class="sbp-pill">Semantische Theme-Tokens</span>
@@ -149,8 +149,8 @@ Die tägliche Entwicklung folgt drei klaren Schritten (siehe [PR-Vorschauen](../
       <span class="sbp-pill">Konsistente Dialoge / Sheets</span>
     </div>
     <div class="sbp-dodont">
-      <div><span class="sbp-ok">Empfohlen</span>Vorhandene Layouts, Basiskomponenten und Theme-Tokens wiederverwenden, um Abweichungen und Nacharbeit zu reduzieren.</div>
-      <div><span class="sbp-no">Vermeiden</span>Eigenes Styling erfinden, das mit dem Rest der Anwendung bricht.</div>
+      <div><span class="sbp-ok">Empfohlen</span>Layout und Interaktion zuerst per Einzelseiten-Prototyp abstimmen und bestehende Komponenten sowie Theme-Tokens wiederverwenden.</div>
+      <div><span class="sbp-no">Vermeiden</span>Komplexe Oberflächen nur textlich beschreiben oder eigenes Styling erfinden, das mit dem Rest der Anwendung bricht.</div>
     </div>
   </div>
 </div>

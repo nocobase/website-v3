@@ -30,6 +30,11 @@
       "type": "page",
       "path": "i18n",
       "title": "Đa ngôn ngữ"
+    },
+    {
+      "type": "page",
+      "path": "user-sync-source",
+      "title": "Nguồn đồng bộ người dùng"
     }
   ]
 }

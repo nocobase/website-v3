@@ -30,6 +30,11 @@
       "type": "page",
       "path": "i18n",
       "title": "Internationalisation"
+    },
+    {
+      "type": "page",
+      "path": "user-sync-source",
+      "title": "Source de synchronisation"
     }
   ]
 }

@@ -30,6 +30,11 @@
       "type": "page",
       "path": "i18n",
       "title": "多语言"
+    },
+    {
+      "type": "page",
+      "path": "user-sync-source",
+      "title": "用户同步来源"
     }
   ]
 }

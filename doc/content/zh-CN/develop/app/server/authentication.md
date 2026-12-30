@@ -1,6 +1,6 @@
 ---
 title: 认证
-metaDescription: "在 NocoBase 3 服务端集成四档路由认证守卫、声明式热更新 auth.authenticators（含内置双因素认证）、API 密钥与服务账号、用户管理与用户范围选择器，以及 LDAP、验证码与企业版平台 SSO 扩展。"
+metaDescription: "在 NocoBase 3 服务端集成四档路由认证守卫、声明式热更新 auth.authenticators（含内置双因素认证、通行密钥插件与专业版飞书/钉钉/企业微信插件）、API 密钥与服务账号、用户管理与用户范围选择器，以及 LDAP、验证码与企业版平台 SSO 扩展。"
 ---
 
 NocoBase 3 默认模板将身份认证、API 密钥与成员管理拆分为三个预装启用的核心插件，回答「请求者是谁」以及「使用什么凭证访问」；登录后的页面准入、操作与行级数据边界由 [授权](authorization.md) 负责。
@@ -163,7 +163,7 @@ export default auth;
 
 声明式认证器的核心行为：
 
-- **内置类型与热更新**：内置支持 `username`、`two-factor`（TOTP 双因素认证，自带 `twoFactor` 表迁移，默认关闭，管理员可在 **系统设置 › 身份认证** 开启）、`device-authorization`（供 CLI 通过 `/device` 登录，默认已启用并自带迁移）、`bearer`、`social`（`github`、`google`、`microsoft`、`apple`、`gitlab`、`discord`、`slack`、`wechat`、`line`）、`oidc`，以及由 `@nocobase/app-plugin-api-keys` 注册的 `api-key`。在 `config.yml`、环境变量或 **系统设置 › 身份认证** 中修改 `auth.authenticators.*` 会触发 `Auth.reconfigure()` 在线热生效，无需重启。
+- **内置类型与热更新**：内置支持 `username`、`two-factor`（TOTP 双因素认证，自带 `twoFactor` 表迁移，默认关闭，管理员可在 **系统设置 › 身份认证** 开启）、`device-authorization`（供 CLI 通过 `/device` 登录，默认已启用并自带迁移）、`bearer`、`social`（`github`、`google`、`microsoft`、`apple`、`gitlab`、`discord`、`slack`、`wechat`、`line`）、`oidc`，以及由 `@nocobase/app-plugin-api-keys` 注册的 `api-key`。在 `config.yml`、环境变量或 **系统设置 › 身份认证** 双栏设置页（**认证器** / **会话与安全**）中修改 `auth.authenticators.*` 或启停 `auth.emailAndPassword.enabled` 会触发 `Auth.reconfigure()` 在线热生效，无需重启；关闭或删除最后一种可独立登录的方式会被拒绝并返回 `400 AUTHENTICATION_LAST_SIGN_IN_METHOD`。
 - **优先级与故障隔离**：代码层 `auth.plugins` 与 `auth.socialProviders` 始终优先于同 ID 的声明式条目；单个声明式认证器配置出错时，损坏项会被隔离跳过，不会阻断账号密码登录。
 - **托管账号绑定原则**：受管理的社交与 OIDC 认证器在登录时不会仅凭邮箱自动合并已有账号，只有已登录用户在 `/me/security` 主动绑定时才建立关联。
 
@@ -179,10 +179,11 @@ export default auth;
 
 多实例部署时，只要 [缓存](cache.md) 配置了共享驱动（例如企业版 Redis，`caching.describe().sharing === 'shared'`），`AuthenticationProvider` 会自动为 Better Auth 挂载 `secondaryStorage`；Cookie 前缀也会按应用名、基础路径与端口自动隔离。切勿在服务端安装 Better Auth 的 `openAPI()` 插件，它会在未鉴权状态下暴露 `/api/auth/reference`。
 
-### 扩展自定义认证器与原生 Better Auth 插件
+### 扩展自定义认证器、通行密钥与原生 Better Auth 插件
 
 - **推荐：注册自定义声明式认证器类型**：插件通过 `defineAuthenticatorVariant()`（来自 `@nocobase/app-plugin-authentication/server`）声明配置变体，在服务端 `boot()` 调用 `authenticatorTypesToken.register(...)` 注册构造器，在客户端通过 `clientAuthenticatorTypesToken` 注册对应前端适配，即可统一接入热更新与认证设置页。
-- **接入未内置的原生 Better Auth 插件**：启用如 `passkey()` 等尚未内置为声明式类型的官方 Better Auth 插件时，在 `server/config/auth.ts` 的 `auth.plugins` 与 `client/config/auth.ts` 中成对配置，并在 `database/main/migrations/` 中手动编写对应数据表或字段迁移，切勿修改插件自带迁移或让 Better Auth 自动改表（双因素认证已内置为 `type: 'two-factor'`，无需再手动接入 `twoFactor()` 插件或手写迁移）。
+- **通行密钥插件（`@nocobase/app-plugin-auth-passkey`）**：默认模板已预装但不注册（`pluginPolicy: "preinstall-only"`）。运行 `pnpm nocobase plugin register auth-passkey` 写入 `server/plugins.ts` 与 `client/plugins.ts`，重启并确认 `202612290002_create_passkey` 迁移执行后，即可在 **系统设置 › 身份认证** 通过 `+` 添加 `type: 'passkey'` 认证器（或在 `config.yml` 的 `auth.authenticators.passkey` 下配置 `rpName`、`rpID`、`origin`；页面与接口仅允许修改 `rpName`，`rpID` 与 `origin` 仅支持部署配置）。通行密钥不计入最后一种可独立登录的方式，登录时不触发 2FA，且拒绝 API 密钥访问。无需在应用内手动调用 `passkey()` 或手写迁移。
+- **接入未内置的原生 Better Auth 插件**：仅当需要官方尚未封装为声明式插件的 Better Auth 扩展时，在 `server/config/auth.ts` 的 `auth.plugins` 与 `client/config/auth.ts` 中成对配置，并在 `database/main/migrations/` 中手动编写对应数据表或字段迁移，切勿修改插件自带迁移或让 Better Auth 自动改表（双因素认证已内置为 `type: 'two-factor'`，通行密钥已由 `@nocobase/app-plugin-auth-passkey` 提供）。
 
 ## API 密钥与服务账号
 
@@ -292,6 +293,14 @@ const userIds = await container
 - **个人偏好与前端配合**：后台任务发送通知或邮件时，通过 `@nocobase/app-plugin-users/server` 导出的 `resolveUserLocale(...)` 读取接收人偏好语言；前端则可使用 `@nocobase/app-plugin-users/client` 的 `<UserScopePicker />` 与 `@nocobase/app-plugin-users/client/preferences` 的 `useUserPreference(key, { defaultValue })`。
 
 ## 可选与企业版认证扩展
+
+### 专业版办公平台认证与通知（飞书 / 钉钉 / 企业微信）
+
+专业版与企业版应用模板预装了 `@nocobase/app-plugin-feishu`（`type: 'feishu'`）、`@nocobase/app-plugin-dingtalk`（`type: 'dingtalk'`）与 `@nocobase/app-plugin-wecom`（`type: 'wecom'`），均为 `edition: "pro"` 且 `pluginPolicy: "preinstall-only"`（不建表，注册前由 `@nocobase/im-platform` 在认证设置页 `+` 菜单展示占位激活命令）。
+
+- **注册与配置**：运行 `pnpm nocobase plugin register feishu`、`dingtalk` 或 `wecom`（自动注册服务端与客户端入口）并重启后，即可在 **系统设置 › 身份认证** 在线配置并热生效，或在 `config.yml` 的 `auth.authenticators.<name>` 下声明并通过 `defineAuthConfig({ env: ... })` 从环境变量注入密钥（`appSecret` / `clientSecret` / `secret`）。
+- **多应用与免登**：三者均支持同一平台配置多个认证器（`multiple: true`），但每个平台最多仅允许一个认证器开启客户端内自动登录（飞书/企业微信为 `inApp.enabled: true`，钉钉为 `inApp.mode: 'oauth' | 'microapp'`）。钉钉启用 `signUp: 'create'` 或 `inApp.mode: 'microapp'` 时必须提供 `corpId`。
+- **同源通知渠道**：每个插件同时向通知系统注册同类型渠道（`notification.channels.<name>` 的 `type` 为 `feishu` / `dingtalk` / `wecom`，通过 `authenticator` 字段引用认证器名称），直接复用认证器密钥并在认证器仍被引用时阻止删除。
 
 ### LDAP 与 Active Directory
 

@@ -30,6 +30,11 @@
       "type": "page",
       "path": "i18n",
       "title": "Internasionalisasi"
+    },
+    {
+      "type": "page",
+      "path": "user-sync-source",
+      "title": "Sumber sinkronisasi pengguna"
     }
   ]
 }

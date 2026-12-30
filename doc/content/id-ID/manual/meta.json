@@ -71,6 +71,10 @@
         },
         {
           "type": "page",
+          "path": "foundation/user-sync"
+        },
+        {
+          "type": "page",
           "path": "foundation/api-keys"
         },
         {

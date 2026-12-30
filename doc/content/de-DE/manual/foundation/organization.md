@@ -63,5 +63,6 @@ Vertriebsleiter sollen Aufträge ihrer Abteilung und Unterabteilungen sehen kön
 ## Weiterführende Dokumentation
 
 - Mitgliederkonten und Rollen verwalten: [Benutzer](users.md)
+- Abteilungen und Hauptabteilungen aus LDAP / Active Directory synchronisieren: [Benutzersynchronisierung](user-sync.md)
 - Abteilungsbasierte Zeilenberechtigungen einrichten: [Rollen und Berechtigungen](roles-and-permissions.md)
 - Entwicklerreferenz: [Entwickeln › Service-Tokens](../../develop/reference/service-tokens.md)

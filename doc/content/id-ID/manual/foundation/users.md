@@ -44,6 +44,7 @@ Untuk menambahkan kolom tambahan seperti ID Karyawan atau tanggal bergabung ke l
 ## Dokumentasi terkait
 
 - Kelola departemen, jabatan, dan jalur pelaporan: [Organisasi](organization.md)
+- Menyinkronkan akun dan departemen dari LDAP / Active Directory: [Sinkronisasi pengguna](user-sync.md)
 - Konfigurasi izin halaman, aksi, dan tingkat baris: [Peran dan izin](roles-and-permissions.md)
 - Konfigurasi metode masuk, pendaftaran mandiri, dan pengelolaan perangkat: [Autentikasi](authentication.md)
 - Referensi pengembang: [Pengembangan › Autentikasi](../../develop/app/server/authentication.md)

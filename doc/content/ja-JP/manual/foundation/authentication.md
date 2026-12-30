@@ -46,6 +46,7 @@ metaDescription: NocoBase が対応するログイン方式（パスワード、
 ## 関連ドキュメント
 
 - メンバー招待・アカウント停止・管理者によるセッション失効：[ユーザー](users.md)
+- LDAP / Active Directory からのユーザーと部署の事前同期：[ユーザー同期](user-sync.md)
 - パスワード再設定や招待のメールチャネル設定：[通知](notifications.md)
 - スクリプトや外部連携向け認証キー：[API キー](api-keys.md)
 - 開発者向けリファレンス：[開発 › 認証](../../develop/app/server/authentication.md)

@@ -79,5 +79,6 @@ metaDescription: 「System settings › Departments」で部署ツリー、主�
 ## 関連ドキュメント
 
 - ユーザーアカウントとロール割り当て：[ユーザー](users.md)
+- LDAP / Active Directory からの部署と主所属の同期：[ユーザー同期](user-sync.md)
 - 部門ベースの行レベル権限設定：[ロールと権限](roles-and-permissions.md)
 - 開発者向けリファレンス：[開発 › サービストークン一覧](../../develop/reference/service-tokens.md)

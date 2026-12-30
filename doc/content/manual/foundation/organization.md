@@ -79,5 +79,6 @@ Sales managers can view orders for their department and subdepartments; orders o
 ## Related docs
 
 - Manage member accounts and roles: [Users](users.md)
+- Sync departments and primary departments from LDAP / Active Directory: [User sync](user-sync.md)
 - Configure department-based row scopes: [Roles & permissions](roles-and-permissions.md)
 - Developer reference: [Develop › Service tokens](../../develop/reference/service-tokens.md)

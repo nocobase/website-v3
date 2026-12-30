@@ -30,6 +30,11 @@
       "type": "page",
       "path": "i18n",
       "title": "多言語"
+    },
+    {
+      "type": "page",
+      "path": "user-sync-source",
+      "title": "ユーザー同期の同期元"
     }
   ]
 }

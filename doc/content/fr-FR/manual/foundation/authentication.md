@@ -46,6 +46,7 @@ Ajoute la connexion SSO Feishu à cette application. Autorise uniquement les mem
 ## Documentation associée
 
 - Gérer les comptes, invitations et révocations de session par un administrateur : [Utilisateurs](users.md)
+- Synchroniser à l'avance les utilisateurs et les départements depuis LDAP / Active Directory : [Synchronisation des utilisateurs](user-sync.md)
 - Configurer l'envoi d'e-mails pour les invitations et réinitialisations : [Notifications](notifications.md)
 - Émettre des identifiants à portée limitée pour scripts et intégrations : [Clés API](api-keys.md)
 - Référence développeur : [Développer › Authentification](../../develop/app/server/authentication.md)

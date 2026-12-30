@@ -46,6 +46,7 @@ Füge Feishu-SSO-Anmeldung zu dieser Anwendung hinzu. Erlaube nur Mitgliedern, d
 ## Weiterführende Dokumentation
 
 - Konten, Einladungen und administratives Beenden von Sitzungen: [Benutzer](users.md)
+- Benutzer und Abteilungen vorab aus LDAP / Active Directory synchronisieren: [Benutzersynchronisierung](user-sync.md)
 - E-Mail-Versand für Einladungen und Passwort-Resets konfigurieren: [Benachrichtigungen](notifications.md)
 - Eingeschränkte Zugangsdaten für Skripte und Integrationen ausstellen: [API-Schlüssel](api-keys.md)
 - Entwicklerreferenz: [Entwickeln › Authentifizierung](../../develop/app/server/authentication.md)

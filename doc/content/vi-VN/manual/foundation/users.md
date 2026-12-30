@@ -44,6 +44,7 @@ Nếu muốn bổ sung các cột riêng như Mã nhân viên hoặc ngày vào 
 ## Tài liệu liên quan
 
 - Quản lý phòng ban, chức danh và tuyến báo cáo: [Cơ cấu tổ chức](organization.md)
+- Đồng bộ tài khoản và phòng ban từ LDAP / Active Directory: [Đồng bộ người dùng](user-sync.md)
 - Cấu hình quyền trang, thao tác và phân quyền theo dòng: [Vai trò và phân quyền](roles-and-permissions.md)
 - Cấu hình phương thức đăng nhập, tự đăng ký và quản lý thiết bị: [Xác thực](authentication.md)
 - Tài liệu lập trình viên: [Phát triển › Xác thực](../../develop/app/server/authentication.md)

@@ -63,5 +63,6 @@ Quản lý kinh doanh được xem đơn hàng thuộc phòng ban của mình v�
 ## Tài liệu liên quan
 
 - Quản lý tài khoản thành viên và vai trò: [Người dùng](users.md)
+- Đồng bộ phòng ban và phòng ban chính từ LDAP / Active Directory: [Đồng bộ người dùng](user-sync.md)
 - Cấu hình phạm vi bản ghi theo phòng ban: [Vai trò và phân quyền](roles-and-permissions.md)
 - Tài liệu dành cho nhà phát triển: [Phát triển › Service tokens](../../develop/reference/service-tokens.md)

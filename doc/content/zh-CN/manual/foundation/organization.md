@@ -79,5 +79,6 @@ metaDescription: 在「系统设置 › 部门管理」中维护部门树、成�
 ## 相关文档
 
 - 管理成员账号与角色分配：[用户](users.md)
+- 从 LDAP / Active Directory 同步部门和主部门：[用户同步](user-sync.md)
 - 配置按部门的行级数据范围：[角色与权限](roles-and-permissions.md)
 - 面向开发者的参考：[开发 › 服务 Token 索引](../../develop/reference/service-tokens.md)
